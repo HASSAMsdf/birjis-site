@@ -19,38 +19,60 @@
   "أن يطبّق ترتيب الفك والتركيب بأمان، مع ضبط أذرع تحكم المحرك.",
   "أن يشرح ما يلزم قبل التشغيل الأول وبعده: التزييت المسبق، والتشغيل والتسربات، والتشغيل الأولي، والتسجيل."
  ],
+ "objectives_en": [
+  "List the common reasons for removing the engine and relate them to the manufacturer's instructions and the records.",
+  "Plan the removal: documents, parts, equipment, tail support and labeling the connections.",
+  "Apply the removal and installation sequence safely, including engine control rigging.",
+  "Explain what is needed before and after the first run: pre-oiling, the run and leak checks, break-in, and the record entry."
+ ],
  "summary_ar": "فك محرك سيسنا 172S وتركيبه خطوة بخطوة: لماذا يُفك المحرك، والتخطيط وإسناد الذيل، وترتيب فصل الأنظمة ورفع المحرك، وما يُفحص والمحرك خارج الطائرة، والتركيب وضبط أذرع التحكم، والتزييت المسبق والتشغيل والتسجيل.",
+ "summary_en": "Removing and installing the Cessna 172S engine step by step: why the engine is removed, planning and tail support, the order of disconnecting the systems and lifting the engine, what is inspected while the engine is out of the airplane, installation and engine control rigging, and pre-oiling, the run and the record entry.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يُفك المحرك؟",
-   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل الثامن أسباب فك المحرك. أشهرها بلوغ المدة التي يوصي بها الصانع بين العَمرات (Overhaul / TBO). ومنها أسباب مفاجئة: اصطدام المروحة بالأرض أو توقف المحرك المفاجئ، وقد تفرض تعليمات الصانع عندها فحصاً داخلياً؛ وبرادة معدنية في مرشح الزيت؛ وانضغاط ضعيف في عدة أسطوانات؛ واستهلاك زيت يرتفع؛ ونتائج تحليل الزيت (Oil analysis, ATA 79) التي تتغير؛ وتآكل بعد وقوف طويل. القرار يأتي من تعليمات الصانع ومن السجلات، لا من ساعات التشغيل وحدها."
+   "heading_en": "Why is the engine removed?",
+   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل الثامن أسباب فك المحرك. أشهرها بلوغ المدة التي يوصي بها الصانع بين العَمرات (Overhaul / TBO). ومنها أسباب مفاجئة: اصطدام المروحة بالأرض أو توقف المحرك المفاجئ، وقد تفرض تعليمات الصانع عندها فحصاً داخلياً؛ وبرادة معدنية في مرشح الزيت؛ وانضغاط ضعيف في عدة أسطوانات؛ واستهلاك زيت يرتفع؛ ونتائج تحليل الزيت (Oil analysis, ATA 79) التي تتغير؛ وتآكل بعد وقوف طويل. القرار يأتي من تعليمات الصانع ومن السجلات، لا من ساعات التشغيل وحدها.",
+   "text_en": "The eighth chapter of the Powerplant Handbook explains the reasons for removing an engine. The best known is reaching the time between overhauls (TBO) the manufacturer recommends. There are also sudden reasons: a propeller ground strike or a sudden engine stoppage, after which the manufacturer's instructions may require an internal inspection; metal particles in the oil filter; weak compression in several cylinders; rising oil consumption; changing oil analysis (ATA 79) results; and corrosion after a long period of inactivity. The decision comes from the manufacturer's instructions and from the records, not from operating hours alone."
   },
   {
    "type": "steps",
    "title": "التخطيط قبل أن تبدأ",
+   "title_en": "Planning before you start",
    "items": [
     "اجمع الوثائق: دليل صيانة الطائرة، ودليل المحرك وكتالوج قطعه، وتوجيهات الصلاحية ونشرات الخدمة المنطبقة.",
     "جهّز القطع التي لا يُعاد استعمالها حسب الصانع: الحشوات، والمسامير الفاصلة، وسلك الأمان، والعوازل إن كانت مطلوبة.",
     "جهّز رافعة المحرك (Engine hoist, ATA 71) وحبل رفعها بقدرة تحمل أكبر من وزن المحرك، وحاملاً للمحرك، وحامل الذيل (Tail stand, ATA 07).",
     "إن كان المحرك البديل جديداً أو معمّراً، طابق لوحة بياناته وسجله مع ما تسمح به صحيفة بيانات الطائرة.",
     "صوّر كل وصلة قبل فصلها، وضع على كل طرف بطاقة."
+   ],
+   "items_en": [
+    "Gather the documents: the airplane Maintenance Manual, the engine manual and its parts catalog, and the applicable airworthiness directives and service bulletins.",
+    "Have ready the parts that the manufacturer says must not be reused: gaskets, cotter pins, safety wire, and the isolators if required.",
+    "Have ready an engine hoist (ATA 71) and its lifting sling with a capacity greater than the engine's weight, an engine stand, and a tail stand (ATA 07).",
+    "If the replacement engine is new or overhauled, match its data plate and its logbook against what the airplane's type certificate data sheet allows.",
+    "Photograph every connection before disconnecting it, and put a tag on each end."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الذيل ينزل",
-   "text": "المحرك أثقل ما في مقدمة الطائرة. حين يُرفع، ينتقل مركز الثقل إلى الخلف كثيراً، وقد تجلس الطائرة على ذيلها فتتضرر. ركّب حامل الذيل أو ثقلاً حسب الدليل قبل رفع المحرك. ولا يقف أحد تحت محرك معلّق، ولا تعتمد على رافعة لم تُفحص."
+   "title_en": "The tail goes down",
+   "text": "المحرك أثقل ما في مقدمة الطائرة. حين يُرفع، ينتقل مركز الثقل إلى الخلف كثيراً، وقد تجلس الطائرة على ذيلها فتتضرر. ركّب حامل الذيل أو ثقلاً حسب الدليل قبل رفع المحرك. ولا يقف أحد تحت محرك معلّق، ولا تعتمد على رافعة لم تُفحص.",
+   "text_en": "The engine is the heaviest item in the nose of the airplane. When it is lifted, the center of gravity moves far aft, and the airplane can sit on its tail and be damaged. Install the tail stand or a weight according to the manual before lifting the engine. No one stands under a suspended engine, and do not rely on a hoist that has not been inspected."
   },
   {
    "type": "text",
    "heading": "ترتيب الفك",
-   "text": "ابدأ بجعل الطائرة آمنة: افصل البطارية، وأطفئ الإشعال وانزع المفتاح، وأرّض المغناطيسين بسلكيهما، واقطع الوقود. ثم انزع الغطاء، ثم المروحة ومخروطها حسب تعليمات صانعها، ثم صرّف الزيت.\n\nبعدها افصل الأنظمة واحداً واحداً: كابلا الخانق والخليط، وخطوط الوقود مع سدها فوراً بسدادات مناسبة لا بشريط لاصق، وخطوط الزيت، والكهرباء من كابل بادئ التشغيل والمولد والمجسات، وسلكا تأريض المغناطيسين، ومجرى السحب، والعادم، وأنابيب التدفئة وإزالة الضباب، وفتحة التهوية، وشريط التأريض.\n\nثم علّق المحرك من نقطة الرفع التي يحددها الصانع، وخذ وزنه بالرافعة قبل فك براغي القاعدة. ارفعه ببطء، وتوقف مع أي مقاومة: غالباً هي وصلة لم تُفصل."
+   "heading_en": "The removal sequence",
+   "text": "ابدأ بجعل الطائرة آمنة: افصل البطارية، وأطفئ الإشعال وانزع المفتاح، وأرّض المغناطيسين بسلكيهما، واقطع الوقود. ثم انزع الغطاء، ثم المروحة ومخروطها حسب تعليمات صانعها، ثم صرّف الزيت.\n\nبعدها افصل الأنظمة واحداً واحداً: كابلا الخانق والخليط، وخطوط الوقود مع سدها فوراً بسدادات مناسبة لا بشريط لاصق، وخطوط الزيت، والكهرباء من كابل بادئ التشغيل والمولد والمجسات، وسلكا تأريض المغناطيسين، ومجرى السحب، والعادم، وأنابيب التدفئة وإزالة الضباب، وفتحة التهوية، وشريط التأريض.\n\nثم علّق المحرك من نقطة الرفع التي يحددها الصانع، وخذ وزنه بالرافعة قبل فك براغي القاعدة. ارفعه ببطء، وتوقف مع أي مقاومة: غالباً هي وصلة لم تُفصل.",
+   "text_en": "Start by making the airplane safe: disconnect the battery, turn off the ignition and remove the key, ground both magnetos through their P-leads, and shut off the fuel. Then remove the cowling, then the propeller and its spinner according to the propeller manufacturer's instructions, then drain the oil.\n\nNext, disconnect the systems one by one: the throttle and mixture cables; the fuel lines, capping them immediately with suitable caps, not with adhesive tape; the oil lines; the electrical connections of the starter cable, the alternator and the sensors; the two magneto ground leads; the induction duct; the exhaust; the heating and defrost ducts; the breather; and the ground strap.\n\nThen hang the engine from the lifting point the manufacturer specifies, and take its weight with the hoist before removing the mount bolts. Lift it slowly, and stop at any resistance: it is usually a connection that was not disconnected."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والمروحة وقاعدة المحرك والجدار الناري عند الفك",
+   "label_en": "Show on the airplane: the engine, the propeller, the engine mount and the firewall during removal",
    "parts": [
     "engine_io360",
     "propeller",
@@ -63,16 +85,21 @@
   {
    "type": "text",
    "heading": "والمحرك خارج الطائرة",
-   "text": "هذه فرصة نادرة. افحص قاعدة المحرك (Engine mount, ATA 71) ولحاماتها كما في الدرس E069، والجدار الناري وموانع الثقوب فيه، والخراطيم والأسلاك التي يصعب الوصول إليها عادة. واستبدل ما بلغ عمره أو ساءت حالته حسب الصانع. وغطِّ كل فتحة مكشوفة في المحرك والطائرة حتى لا تدخلها أجسام غريبة."
+   "heading_en": "With the engine out of the airplane",
+   "text": "هذه فرصة نادرة. افحص قاعدة المحرك (Engine mount, ATA 71) ولحاماتها كما في الدرس E069، والجدار الناري وموانع الثقوب فيه، والخراطيم والأسلاك التي يصعب الوصول إليها عادة. واستبدل ما بلغ عمره أو ساءت حالته حسب الصانع. وغطِّ كل فتحة مكشوفة في المحرك والطائرة حتى لا تدخلها أجسام غريبة.",
+   "text_en": "This is a rare opportunity. Inspect the engine mount and its welds as in lesson E069, the firewall and the seals of the openings in it, and the hoses and wires that are usually hard to reach. Replace whatever has reached its life limit or is in poor condition, according to the manufacturer. Cover every exposed opening in the engine and the airplane so that no foreign objects get in."
   },
   {
    "type": "text",
    "heading": "التركيب وضبط أذرع التحكم",
-   "text": "التركيب عكس الفك، مع ثلاث نقاط تحتاج انتباهاً. الأولى: العوازل في اتجاهها الصحيح، والبراغي بالعزم الذي يحدده الدليل ومؤمنة. الثانية: مسار كل خط وسلك بعيداً عن العادم وعن الاحتكاك. الثالثة: ضبط أذرع تحكم المحرك (Engine control rigging, ATA 76): يجب أن يصل ذراع الخانق والخليط في وحدة التحكم بالوقود والهواء إلى نهايتي مداهما قبل أن يصل المقبض في القمرة إلى نهايته، فيبقى هامش صغير عند المقبض يضمن بلوغ القدرة الكاملة والقطع الكامل. الطريقة والهامش من دليل الصيانة."
+   "heading_en": "Installation and engine control rigging",
+   "text": "التركيب عكس الفك، مع ثلاث نقاط تحتاج انتباهاً. الأولى: العوازل في اتجاهها الصحيح، والبراغي بالعزم الذي يحدده الدليل ومؤمنة. الثانية: مسار كل خط وسلك بعيداً عن العادم وعن الاحتكاك. الثالثة: ضبط أذرع تحكم المحرك (Engine control rigging, ATA 76): يجب أن يصل ذراع الخانق والخليط في وحدة التحكم بالوقود والهواء إلى نهايتي مداهما قبل أن يصل المقبض في القمرة إلى نهايته، فيبقى هامش صغير عند المقبض يضمن بلوغ القدرة الكاملة والقطع الكامل. الطريقة والهامش من دليل الصيانة.",
+   "text_en": "Installation is the reverse of removal, with three points that need attention. First: the isolators in their correct orientation, and the bolts torqued to the value the manual specifies and safetied. Second: the routing of every line and wire away from the exhaust and from chafing. Third: engine control rigging (ATA 76): the throttle and mixture arms on the fuel/air control unit must reach the ends of their travel before the knob in the cockpit reaches its end, leaving a small margin (cushion) at the knob that ensures full power and full cutoff are reached. The method and the margin come from the Maintenance Manual."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبضا الخانق والخليط اللذان يُضبط مداهما بعد التركيب",
+   "label_en": "Show in the cockpit: the throttle and mixture knobs whose travel is rigged after installation",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -82,6 +109,7 @@
   {
    "type": "steps",
    "title": "قبل التشغيل الأول وبعده",
+   "title_en": "Before and after the first run",
    "items": [
     "املأ الزيت بالنوع الذي يحدده الصانع لفترة التشغيل الأولي، وسعة الحوض حسب دليل المعلومات {{fact:oil.sump}}.",
     "نفّذ التزييت المسبق (Pre-oiling, ATA 79) إن طلبه الصانع، حتى لا تدور المحامل جافة في أول تشغيل.",
@@ -89,22 +117,36 @@
     "أوقف المحرك وافحص كل وصلة بحثاً عن التسرب، وتأكد من التأمين.",
     "اتبع إجراء التشغيل الأولي للمحرك (Engine break-in, ATA 71) الذي يحدده الصانع في الطيران الأول.",
     "سجّل العمل في سجل الصيانة (Maintenance record)، وحدّث الوزن والاتزان (Weight and balance) إن تغير، وتأكد من انتقال سجل المحرك معه."
+   ],
+   "items_en": [
+    "Fill the engine with the oil type the manufacturer specifies for the break-in period; according to the Information Manual, the sump capacity is {{fact:oil.sump}}.",
+    "Perform pre-oiling if the manufacturer requires it, so the bearings do not turn dry on the first start.",
+    "Inspect the fuel system for leaks before the run, then run the engine and check it as in lesson E071.",
+    "Shut down the engine and inspect every connection for leaks, and confirm the safetying.",
+    "Follow the engine break-in procedure the manufacturer specifies on the first flight.",
+    "Record the work in the maintenance record, update the weight and balance if it changed, and make sure the engine logbook goes with the engine."
    ]
   },
   {
    "type": "text",
    "heading": "التسجيل والموافقة",
-   "text": "تبيّن النشرة الاستشارية AC 43-9D ما يُكتب في سجل الصيانة حسب 14 CFR 43.9: وصف العمل، وتاريخ إنجازه، واسم من أداه إن لم يكن هو من يوافق على الإعادة إلى الخدمة (Approval for return to service)، وتوقيع من يوافق على الإعادة إلى الخدمة ورقم شهادته ونوعها. أما النموذج FAA Form 337 للإصلاحات والتعديلات الكبيرة فتشرح AC 43.9-1G طريقة تعبئته. وإن رُكّب محرك من طراز مختلف عما في صحيفة بيانات الطائرة فهذا تعديل يحتاج موافقة معتمدة، كما في الدرس E007. وفي العراق تحكم هذه المسائل أنظمة سلطة الطيران المدني."
+   "heading_en": "Record entry and approval",
+   "text": "تبيّن النشرة الاستشارية AC 43-9D ما يُكتب في سجل الصيانة حسب 14 CFR 43.9: وصف العمل، وتاريخ إنجازه، واسم من أداه إن لم يكن هو من يوافق على الإعادة إلى الخدمة (Approval for return to service)، وتوقيع من يوافق على الإعادة إلى الخدمة ورقم شهادته ونوعها. أما النموذج FAA Form 337 للإصلاحات والتعديلات الكبيرة فتشرح AC 43.9-1G طريقة تعبئته. وإن رُكّب محرك من طراز مختلف عما في صحيفة بيانات الطائرة فهذا تعديل يحتاج موافقة معتمدة، كما في الدرس E007. وفي العراق تحكم هذه المسائل أنظمة سلطة الطيران المدني.",
+   "text_en": "Advisory Circular AC 43-9D explains what is written in the maintenance record under 14 CFR 43.9: a description of the work, the date it was completed, the name of the person who performed it if that person is not the one approving the return to service, and the signature, certificate number and kind of certificate of the person approving the return to service. As for FAA Form 337 for major repairs and alterations, AC 43.9-1G explains how to fill it out. If an engine of a model different from the one in the airplane's type certificate data sheet is installed, this is an alteration that requires formal approval, as in lesson E007. In Iraq, these matters are governed by the regulations of the Iraqi Civil Aviation Authority."
   },
   {
    "type": "check",
    "q_ar": "رفعت المحرك قليلاً بالرافعة فشعرت بمقاومة من جهة واحدة. ما التصرف الصحيح؟",
-   "a_ar": "أتوقف وأُنزل الحمل قليلاً، ثم أبحث عن وصلة لم تُفصل: خط أو سلك أو كابل أو شريط تأريض. لا أكمل الرفع بالقوة."
+   "q_en": "You lifted the engine slightly with the hoist and felt resistance on one side. What is the correct action?",
+   "a_ar": "أتوقف وأُنزل الحمل قليلاً، ثم أبحث عن وصلة لم تُفصل: خط أو سلك أو كابل أو شريط تأريض. لا أكمل الرفع بالقوة.",
+   "a_en": "I stop and lower the load a little, then look for a connection that was not disconnected: a line, a wire, a cable or a ground strap. I do not continue lifting by force."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "فك المحرك يبدأ بسبب موثق وخطة: وثائق وقطع ورافعة وحامل ذيل وتعليم لكل وصلة. اجعل الطائرة آمنة، وافصل الأنظمة واحداً واحداً، وارفع ببطء. استغل غياب المحرك لفحص القاعدة والجدار. ركّب بالعزوم والتأمين الصحيحين، واضبط الخانق والخليط، ثم زيّت مسبقاً وشغّل وافحص التسربات، وسجّل العمل."
+   "heading_en": "Summary",
+   "text": "فك المحرك يبدأ بسبب موثق وخطة: وثائق وقطع ورافعة وحامل ذيل وتعليم لكل وصلة. اجعل الطائرة آمنة، وافصل الأنظمة واحداً واحداً، وارفع ببطء. استغل غياب المحرك لفحص القاعدة والجدار. ركّب بالعزوم والتأمين الصحيحين، واضبط الخانق والخليط، ثم زيّت مسبقاً وشغّل وافحص التسربات، وسجّل العمل.",
+   "text_en": "Engine removal starts with a documented reason and a plan: documents, parts, a hoist, a tail stand and a label on every connection. Make the airplane safe, disconnect the systems one by one, and lift slowly. Use the engine's absence to inspect the mount and the firewall. Install with the correct torque values and safetying, rig the throttle and mixture, then pre-oil, run the engine, check for leaks, and record the work."
   }
  ],
  "key_terms": [
@@ -143,58 +185,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يُركَّب حامل الذيل قبل رفع المحرك من الطائرة؟",
+   "q_en": "Why is the tail stand installed before the engine is lifted out of the airplane?",
    "choices_ar": [
     "لأن رفع المحرك ينقل مركز الثقل إلى الخلف فقد تجلس الطائرة على ذيلها",
     "لتسهيل فك المروحة",
     "لأن الدليل يطلب رفع العجلات عن الأرض",
     "لمنع تسرب الوقود من الخزانين"
    ],
+   "choices_en": [
+    "Because lifting the engine moves the center of gravity aft, so the airplane may sit on its tail",
+    "To make removing the propeller easier",
+    "Because the manual requires the wheels to be lifted off the ground",
+    "To keep fuel from leaking out of the tanks"
+   ],
    "answer": 0,
-   "explain_ar": "المحرك أثقل ما في المقدمة، وبغيابه يصبح الذيل أثقل نسبياً فتميل الطائرة إلى الخلف."
+   "explain_ar": "المحرك أثقل ما في المقدمة، وبغيابه يصبح الذيل أثقل نسبياً فتميل الطائرة إلى الخلف.",
+   "explain_en": "The engine is the heaviest item in the nose, and without it the tail becomes relatively heavier, so the airplane tips backward."
   },
   {
    "q_ar": "كيف تُسد خطوط الوقود بعد فصلها؟",
+   "q_en": "How are the fuel lines closed after they are disconnected?",
    "choices_ar": [
     "بشريط لاصق قوي",
     "بقطعة قماش نظيفة",
     "بسدادات أو أغطية مناسبة فوراً",
     "تُترك مفتوحة لتجف"
    ],
+   "choices_en": [
+    "With strong adhesive tape",
+    "With a clean piece of cloth",
+    "With suitable plugs or caps, immediately",
+    "They are left open to dry"
+   ],
    "answer": 2,
-   "explain_ar": "الشريط يترك بقايا لاصقة تدخل النظام، والقماش يترك أليافاً. السدادات المناسبة تمنع الأوساخ والتسرب."
+   "explain_ar": "الشريط يترك بقايا لاصقة تدخل النظام، والقماش يترك أليافاً. السدادات المناسبة تمنع الأوساخ والتسرب.",
+   "explain_en": "Tape leaves adhesive residue that gets into the system, and cloth leaves fibers. Suitable plugs prevent dirt and leaks."
   },
   {
    "q_ar": "ما المقصود بالهامش عند ضبط أذرع الخانق والخليط؟",
+   "q_en": "What is meant by the margin when rigging the throttle and mixture controls?",
    "choices_ar": [
     "أن يبقى ذراع وحدة الوقود قبل نهاية مداه",
     "أن يصل ذراع وحدة التحكم بالوقود والهواء إلى نهايته قبل أن يصل المقبض في القمرة إلى نهايته",
     "أن يُترك الكابل مرتخياً حتى لا ينقطع",
     "أن يُضبط المقبض حسب رغبة الطيار"
    ],
+   "choices_en": [
+    "That the fuel unit arm stops short of the end of its travel",
+    "That the arm on the fuel/air control unit reaches its end before the knob in the cockpit reaches its end",
+    "That the cable is left slack so it does not break",
+    "That the knob is adjusted to the pilot's preference"
+   ],
    "answer": 1,
-   "explain_ar": "الهامش عند المقبض يضمن أن ذراع الوحدة يبلغ القدرة الكاملة والقطع الكامل. الطريقة وقيمته من دليل الصيانة."
+   "explain_ar": "الهامش عند المقبض يضمن أن ذراع الوحدة يبلغ القدرة الكاملة والقطع الكامل. الطريقة وقيمته من دليل الصيانة.",
+   "explain_en": "The margin at the knob ensures that the unit's arm reaches full power and full cutoff. The method and its value come from the Maintenance Manual."
   },
   {
    "q_ar": "لماذا يُطلب التزييت المسبق قبل أول تشغيل لمحرك معمّر في بعض الحالات؟",
+   "q_en": "Why is pre-oiling required in some cases before the first start of an overhauled engine?",
    "choices_ar": [
     "لتنظيف خزانات الوقود",
     "لتبريد الأسطوانات",
     "لاختبار مضخة الوقود",
     "حتى لا تدور المحامل وأجزاء المحرك جافة قبل أن يصلها ضغط الزيت"
    ],
+   "choices_en": [
+    "To clean the fuel tanks",
+    "To cool the cylinders",
+    "To test the fuel pump",
+    "So the bearings and engine parts do not turn dry before oil pressure reaches them"
+   ],
    "answer": 3,
-   "explain_ar": "المحرك المعمّر أو المخزن قد تكون ممراته جافة، فالتزييت المسبق يملؤها قبل الدوران الأول. الطريقة من تعليمات الصانع."
+   "explain_ar": "المحرك المعمّر أو المخزن قد تكون ممراته جافة، فالتزييت المسبق يملؤها قبل الدوران الأول. الطريقة من تعليمات الصانع.",
+   "explain_en": "An overhauled or stored engine may have dry passages, and pre-oiling fills them before the first rotation. The method comes from the manufacturer's instructions."
   },
   {
    "q_ar": "رُكّب محرك من طراز يختلف عن المذكور لطراز الطائرة في صحيفة بياناتها. ما المطلوب؟",
+   "q_en": "An engine of a model different from the one listed for the airplane model in its type certificate data sheet was installed. What is required?",
    "choices_ar": [
     "يكفي قيد عادي في سجل المحرك",
     "موافقة معتمدة للتعديل، مثل شهادة نوع إضافية، مع تسجيله حسب الأنظمة",
     "لا شيء ما دام المحرك يعمل جيداً",
     "إبلاغ الطيار فقط"
    ],
+   "choices_en": [
+    "An ordinary entry in the engine logbook is enough",
+    "An approval for the alteration, such as a supplemental type certificate, with the alteration recorded according to the regulations",
+    "Nothing, as long as the engine runs well",
+    "Telling the pilot only"
+   ],
    "answer": 1,
-   "explain_ar": "الطائرة يجب أن تطابق تصميم نوعها أو تعديلاً معتمداً عليه. محرك من طراز مختلف تغيير في التصميم يحتاج موافقة."
+   "explain_ar": "الطائرة يجب أن تطابق تصميم نوعها أو تعديلاً معتمداً عليه. محرك من طراز مختلف تغيير في التصميم يحتاج موافقة.",
+   "explain_en": "The airplane must conform to its type design or to an approved alteration of it. An engine of a different model is a change to the design that needs approval."
   }
  ],
  "sources": [

@@ -7,8 +7,11 @@
  "name_ar": "باب الهواء البديل",
  "name_en": "Alternate air door",
  "function_ar": "باب بنابض في صندوق الهواء يفتح تلقائياً إن انسد مرشح السحب، فيأخذ المحرك هواءه من داخل غطاء المحرك.",
+ "function_en": "A spring-loaded door in the air box that opens automatically if the induction filter becomes blocked, so the engine takes its air from inside the cowling.",
  "description_ar": "باب الهواء البديل (Alternate air door, ATA 71) باب صغير في صندوق الهواء يمسكه نابض مغلقاً. في الطيران العادي يبقى مغلقاً ويمر كل الهواء عبر المرشح. فإن انسد المرشح، بجليد الصدم في المطر البارد أو بالثلج أو بالغبار الكثيف، زادت الخلخلة خلف المرشح حتى تغلب النابض، فينفتح الباب تلقائياً ويسحب المحرك هواءً غير مرشح من داخل غطاء المحرك. يشرح PHAK في فصل أنظمة الطائرة أن محركات الحقن تحتاج مصدراً بديلاً للهواء لأن جليد الصدم قد يسد مدخلها، ويشرح كتاب محرك الطائرة في فصل أنظمة السحب والعادم مصادر الهواء البديل. والهواء من داخل الغطاء أدفأ ولا يأتي من مدخل الصدم، فيقل فيه الجليد، لكنه أقل كثافة، فيفقد المحرك جزءاً من قدرته: حسب دليل المعلومات نحو {{fact:induction.alt_air_power_loss}} عند كامل الخانق والباب مفتوح. وفي 172S لا ذراع لهذا الباب في القمرة، فعمله تلقائي. لكن الباب نفسه قد يعلق: مغلقاً فلا يفتح عند الحاجة، أو مفتوحاً فيدخل هواء غير مرشح باستمرار. مثال من الهنجر: باب بديل يتحرك بصعوبة لتآكل مفصله، فيصلحه الفني حسب الدليل ويتأكد أنه يُغلق على مقعده تماماً ويفتح بحرية.",
+ "description_en": "The alternate air door (ATA 71) is a small door in the air box that a spring holds closed. In normal flight it stays closed and all the air passes through the filter. If the filter becomes blocked, by impact ice in cold rain, by snow or by heavy dust, the suction behind the filter increases until it overcomes the spring, so the door opens automatically and the engine draws unfiltered air from inside the cowling. The PHAK, in its chapter on aircraft systems, explains that fuel-injected engines need an alternate air source because impact ice can block their inlet, and the Powerplant Handbook, in its chapter on induction and exhaust systems, explains alternate air sources. Air from inside the cowling is warmer and does not come through the ram air inlet, so it is less prone to icing, but it is less dense, so the engine loses part of its power: according to the Information Manual, about {{fact:induction.alt_air_power_loss}} at full throttle with the door open. In the 172S there is no cockpit control for this door, so it works automatically. But the door itself can stick: closed, so it does not open when needed, or open, so unfiltered air keeps coming in. A hangar example: an alternate door that moves stiffly because its hinge is worn; the technician repairs it per the manual and makes sure it closes fully on its seat and opens freely.",
  "location_ar": "على صندوق الهواء في أسفل مقدمة حجرة المحرك، خلف المرشح، ويفتح نحو داخل غطاء المحرك.",
+ "location_en": "On the air box at the bottom front of the engine compartment, behind the filter; it opens toward the inside of the cowling.",
  "mesh_nodes": [
   "alternate_air_door"
  ],
@@ -35,10 +38,21 @@
   "غبار داخل صندوق الهواء مع مرشح سليم قد يعني باباً لا يُغلق تماماً.",
   "اختبار فتح الباب وقوة نابضه يتم بالطريقة التي يحددها دليل الصيانة، ضمن فحص مجموعة المحرك في الفقرة (d) من الملحق D في Part 43."
  ],
+ "inspection_en": [
+  "Move the door by hand: it opens freely, springs back closed, and closes on its seat with no gap.",
+  "Inspect the hinge, the spring and the seal for wear, cracks and breakage, and replace damaged items with approved parts.",
+  "Dust inside the air box with an intact filter may mean a door that does not close fully.",
+  "Test the door opening and its spring force by the method the maintenance manual specifies, as part of the engine and nacelle group inspection in paragraph (d) of Part 43 Appendix D."
+ ],
  "pilot_notes_ar": [
   "لا تحكم لك بهذا الباب في 172S؛ إن فقد المحرك قدرة تدريجياً في رطوبة مرئية مع حرارة قريبة من التجمد فقد يكون المرشح انسد والباب انفتح: اتبع POH واخرج من ظروف التجمد.",
   "مع الباب مفتوحاً توقع فقد نحو {{fact:induction.alt_air_power_loss}} من القدرة عند كامل الخانق، وخطط للصعود على هذا الأساس.",
   "في الفحص الخارجي افحص مدخل الهواء في مقدمة الغطاء؛ مدخل مسدود قد يجعل الطائرة تقلع بالهواء البديل وقدرة أقل."
+ ],
+ "pilot_notes_en": [
+  "You have no control over this door in the 172S; if the engine gradually loses power in visible moisture with temperatures near freezing, the filter may have become blocked and the door opened: follow the POH and get out of the icing conditions.",
+  "With the door open, expect to lose about {{fact:induction.alt_air_power_loss}} of power at full throttle, and plan your climb on that basis.",
+  "On the preflight inspection, check the air inlet at the front of the cowling; a blocked inlet can make the airplane take off on alternate air with less power."
  ],
  "related": [
   "air_box",

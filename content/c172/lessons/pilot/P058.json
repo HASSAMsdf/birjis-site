@@ -17,21 +17,33 @@
   "أن يحسب الوقود اللازم مع الاحتياطي القانوني والشخصي.",
   "أن يشرح محتوى خطة الطيران للطيران بالرؤية وغرضها، وكيف تُفعَّل وتُغلق وتُعدَّل."
  ],
+ "objectives_en": [
+  "Put in order the steps for planning a complete cross-country flight, from the route to the alternate.",
+  "Choose a cruising altitude based on terrain, weather and the VFR cruising altitude rule, which is based on the magnetic course.",
+  "Compute the fuel required with the legal and personal reserves.",
+  "Explain the content and purpose of a VFR flight plan, and how it is activated, closed and amended."
+ ],
  "summary_ar": "كيف تخطط رحلة ملاحية كاملة: المسار والارتفاع وقاعدة ارتفاعات الطيران المستوي، وقائمة التخطيط من الطقس إلى الوزن والوقود والبديل، ثم خطة الطيران للطيران بالرؤية: محتواها وتفعيلها وإغلاقها وصلتها بالبحث والإنقاذ.",
+ "summary_en": "How to plan a complete cross-country flight: the route, the altitude and the VFR cruising altitude rule, the planning checklist from weather to weight, fuel and the alternate, and then the VFR flight plan: its content, activating and closing it, and its link to search and rescue.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "رحلتك الملاحية (Cross-country flight) الأولى إلى مطار آخر لا تبدأ عند تشغيل المحرك، بل قبلها على طاولة. هناك تقرر المسار والارتفاع ونقاط المراجعة والوقود والبديل، فلا يبقى في الجو إلا التنفيذ والمراقبة. تتوقع مهمة تخطيط الرحلة في ACS (المنطقة الأولى، المهمة D) خطة كاملة كهذه، ويشرح PHAK في الفصل السادس عشر خطواتها. وفي نموذج FAA تطلب اللائحة 91.103 أن يطّلع قائد الطائرة قبل الرحلة على كل المعلومات المتاحة عنها، ومنها الطقس والوقود والبدائل وأطوال المدارج وبيانات الإقلاع والهبوط."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "رحلتك الملاحية (Cross-country flight) الأولى إلى مطار آخر لا تبدأ عند تشغيل المحرك، بل قبلها على طاولة. هناك تقرر المسار والارتفاع ونقاط المراجعة والوقود والبديل، فلا يبقى في الجو إلا التنفيذ والمراقبة. تتوقع مهمة تخطيط الرحلة في ACS (المنطقة الأولى، المهمة D) خطة كاملة كهذه، ويشرح PHAK في الفصل السادس عشر خطواتها. وفي نموذج FAA تطلب اللائحة 91.103 أن يطّلع قائد الطائرة قبل الرحلة على كل المعلومات المتاحة عنها، ومنها الطقس والوقود والبدائل وأطوال المدارج وبيانات الإقلاع والهبوط.",
+   "text_en": "Your first cross-country flight to another airport does not start when you start the engine, but before that, at a table. There you decide the route, the altitude, the checkpoints, the fuel and the alternate, so that all that is left in the air is execution and monitoring. The cross-country flight planning task in the ACS (Area of Operation I, Task D) expects a complete plan like this, and the PHAK explains its steps in its sixteenth chapter. Under the FAA model, regulation 91.103 requires the pilot in command to become familiar before the flight with all available information concerning it, including weather, fuel, alternatives, runway lengths and takeoff and landing data."
   },
   {
    "type": "text",
    "heading": "المسار والارتفاع",
-   "text": "ابدأ بالخريطة القطاعية (P053): ارسم خطاً من المغادرة إلى الوصول، ثم عدّله ليتجنب المجالات المقيدة والتضاريس العالية والمساحات الخالية من أماكن الهبوط، وليمر قرب مطارات تصلح للتحويل. أحياناً يكون المسار الأطول قليلاً هو الأذكى.\n\nثم اختر الارتفاع: فوق أرقام أقصى ارتفاع على المسار بهامش، وتحت الغيوم بالبعد المطلوب، وحيث الريح أنسب. وفي نموذج FAA، حين تطير مستوياً على ارتفاع يزيد على {{fact:vfr.cruise_alt_min_agl}} فوق السطح وتحت المجال الجوي من الفئة A، تتبع قاعدة ارتفاعات الطيران المستوي بالرؤية (VFR cruising altitudes). للمسار المغناطيسي (Magnetic course, MC) من الشمال مروراً بالشرق حتى ما قبل الجنوب ارتفاع بآلاف فردية زائد {{fact:vfr.cruise_alt_offset}}، ومن الجنوب مروراً بالغرب حتى ما قبل الشمال آلاف زوجية زائد المقدار نفسه. القاعدة تعتمد على المسار المغناطيسي، لا على اتجاه المقدمة."
+   "heading_en": "Route and altitude",
+   "text": "ابدأ بالخريطة القطاعية (P053): ارسم خطاً من المغادرة إلى الوصول، ثم عدّله ليتجنب المجالات المقيدة والتضاريس العالية والمساحات الخالية من أماكن الهبوط، وليمر قرب مطارات تصلح للتحويل. أحياناً يكون المسار الأطول قليلاً هو الأذكى.\n\nثم اختر الارتفاع: فوق أرقام أقصى ارتفاع على المسار بهامش، وتحت الغيوم بالبعد المطلوب، وحيث الريح أنسب. وفي نموذج FAA، حين تطير مستوياً على ارتفاع يزيد على {{fact:vfr.cruise_alt_min_agl}} وتحت المجال الجوي من الفئة A، تتبع قاعدة ارتفاعات الطيران المستوي بالرؤية (VFR cruising altitudes). للمسار المغناطيسي (Magnetic course, MC) من الشمال مروراً بالشرق حتى ما قبل الجنوب ارتفاع بآلاف فردية زائد {{fact:vfr.cruise_alt_offset}}، ومن الجنوب مروراً بالغرب حتى ما قبل الشمال آلاف زوجية زائد المقدار نفسه. القاعدة تعتمد على المسار المغناطيسي، لا على اتجاه المقدمة.",
+   "text_en": "Start with the sectional chart (P053): draw a line from departure to destination, then adjust it to avoid restricted areas, high terrain and stretches with no places to land, and to pass near airports suitable for a diversion. Sometimes a slightly longer route is the smarter one.\n\nThen choose the altitude: above the Maximum Elevation Figures along the route with a margin, below the clouds by the required distance, and where the wind is most favorable. Under the FAA model, when you are in level cruising flight more than {{fact:vfr.cruise_alt_min_agl}} and below Class A airspace, you follow the VFR cruising altitude rule. For a magnetic course (MC) from north through east to just short of south, the altitude is odd thousands plus {{fact:vfr.cruise_alt_offset}}, and from south through west to just short of north, even thousands plus the same amount. The rule is based on the magnetic course, not on the nose heading."
   },
   {
    "type": "steps",
    "title": "قائمة التخطيط",
+   "title_en": "The planning checklist",
    "items": [
     "الطقس على المسار وفي الوجهة والبديل، وقرار الإقلاع بحدودك الشخصية (P052).",
     "النوتام (NOTAM) وقيود الطيران المؤقتة على المسار وفي المطارات.",
@@ -41,16 +53,29 @@
     "نقاط المراجعة وسجل الملاحة (Navigation log) بالريح المتوقعة لكل جزء (P054 وP055).",
     "الوقود من الوقود القابل للاستعمال (Usable fuel) {{fact:fuel.usable}}، مع الاحتياطي القانوني واحتياطك الشخصي.",
     "المطار البديل ومطارات التحويل على المسار."
+   ],
+   "items_en": [
+    "The weather along the route, at the destination and at the alternate, and the go/no-go decision against your personal minimums (P052).",
+    "NOTAMs and temporary flight restrictions along the route and at the airports.",
+    "Airport data from the Chart Supplement: runways, frequencies, lighting and fuel availability.",
+    "Performance: takeoff and landing distances for the density altitude, and climb and cruise performance.",
+    "Weight and balance: the weight does not exceed {{fact:weight.max_takeoff_landing}}, and the center of gravity stays within its limits.",
+    "Checkpoints and the navigation log with the expected wind for each leg (P054 and P055).",
+    "Fuel, based on the usable fuel of {{fact:fuel.usable}}, with the legal reserve and your personal reserve.",
+    "The alternate airport and diversion airports along the route."
    ]
   },
   {
    "type": "text",
    "heading": "الوقود والاحتياطي",
-   "text": "احسب الوقود لكل جزء من زمنه بالسرعة الأرضية ومن تدفق الوقود في جدول الأداء، وأضف التشغيل والدرج والصعود. في نموذج FAA لا يقل الاحتياطي للطيران بالرؤية عن {{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً بسرعة الطيران المستوي العادية. هذا أدنى ما يُقبل. وإن كانت الرحلة طويلة فخطط لهبوط وسيط للتزود بالوقود بدل أن تطير على الحد."
+   "heading_en": "Fuel and reserve",
+   "text": "احسب الوقود لكل جزء من زمنه بالسرعة الأرضية ومن تدفق الوقود في جدول الأداء، وأضف التشغيل والدرج والصعود. في نموذج FAA لا يقل الاحتياطي للطيران بالرؤية عن {{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً بسرعة الطيران المستوي العادية. هذا أدنى ما يُقبل. وإن كانت الرحلة طويلة فخطط لهبوط وسيط للتزود بالوقود بدل أن تطير على الحد.",
+   "text_en": "Compute the fuel for each leg from its time at the groundspeed and from the fuel flow in the performance table, and add the fuel for engine start, taxi and climb. Under the FAA model, the VFR reserve is not less than {{fact:reg.vfr_reserve_day}} by day and {{fact:reg.vfr_reserve_night}} at night at normal cruising speed. That is the least that is acceptable. If the flight is long, plan an intermediate landing to refuel instead of flying right at the limit."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانات الوقود وحجرة الأمتعة، وكلاهما يدخل في حساب الوقود والوزن والاتزان",
+   "label_en": "Show on the airplane: the fuel tanks and the baggage compartment, both of which go into the fuel and weight-and-balance calculations",
    "parts": [
     "fuel_tank",
     "baggage_compartment"
@@ -60,11 +85,14 @@
   {
    "type": "text",
    "heading": "خطة الطيران المقدَّمة",
-   "text": "خطة الطيران للطيران بالرؤية في نموذج FAA اختيارية في أغلب الرحلات، لكنها شبكة أمان. تقدّمها إلى محطة خدمات الطيران (Flight Service Station, FSS) بالهاتف أو عبر الإنترنت، وتذكر فيها: تسجيل الطائرة وطرازها ومعداتها، والسرعة الحقيقية، ومطار المغادرة ووقتها، والارتفاع، والمسار، والوجهة، والزمن المقدر، والوقود على متنها بالساعات، وعدد الأشخاص، ولون الطائرة، واسمك ووسيلة الاتصال بك.\n\nالخطة لا تُفعَّل وحدها: بعد الإقلاع اتصل بمحطة خدمات الطيران لتفعيلها، وبعد الهبوط أغلقها. إن لم تُغلق خلال {{fact:flightplan.sar_after_eta}} بعد الوقت المقدر للوصول (Estimated time of arrival) تبدأ إجراءات البحث والإنقاذ (Search and rescue)، أولاً بالاتصالات، ثم بالبحث على طول مسارك المقدَّم. لذلك إن غيّرت مسارك أو وجهتك فأبلغهم.\n\nوتذكّر أن الخطة التي تدخلها في نظام الملاحة (P033) شيء آخر، لا تعرفها محطة خدمات الطيران."
+   "heading_en": "The filed flight plan",
+   "text": "خطة الطيران للطيران بالرؤية في نموذج FAA اختيارية في أغلب الرحلات، لكنها شبكة أمان. تقدّمها إلى محطة خدمات الطيران (Flight Service Station, FSS) بالهاتف أو عبر الإنترنت، وتذكر فيها: تسجيل الطائرة وطرازها ومعداتها، والسرعة الحقيقية، ومطار المغادرة ووقتها، والارتفاع، والمسار، والوجهة، والزمن المقدر، والوقود على متنها بالساعات، وعدد الأشخاص، ولون الطائرة، واسمك ووسيلة الاتصال بك.\n\nالخطة لا تُفعَّل وحدها: بعد الإقلاع اتصل بمحطة خدمات الطيران لتفعيلها، وبعد الهبوط أغلقها. إن لم تُغلق خلال {{fact:flightplan.sar_after_eta}} بعد الوقت المقدر للوصول (Estimated time of arrival) تبدأ إجراءات البحث والإنقاذ (Search and rescue)، أولاً بالاتصالات، ثم بالبحث على طول مسارك المقدَّم. لذلك إن غيّرت مسارك أو وجهتك فأبلغهم.\n\nوتذكّر أن الخطة التي تدخلها في نظام الملاحة (P033) شيء آخر، لا تعرفها محطة خدمات الطيران.",
+   "text_en": "Under the FAA model, a VFR flight plan is optional for most flights, but it is a safety net. You file it with a Flight Service Station (FSS) by phone or online, and in it you state: the airplane's registration, type and equipment, the true airspeed, the departure airport and time, the altitude, the route, the destination, the estimated time en route, the fuel on board in hours, the number of persons on board, the airplane's color, and your name and how to contact you.\n\nThe flight plan does not activate itself: after takeoff, contact the Flight Service Station to activate it, and after landing, close it. If it is not closed within {{fact:flightplan.sar_after_eta}} after the estimated time of arrival, search and rescue procedures begin, first with communications, then with a search along your filed route. So if you change your route or your destination, let them know.\n\nAnd remember that the flight plan you enter in the navigation system (P033) is something else; the Flight Service Station does not know about it."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح صفحة الخطة ومقبض إدارة الرحلة والخريطة، لتدخل المسار نفسه الذي في سجلك",
+   "label_en": "Show in the cockpit: the flight plan (FPL) key, the FMS knob and the map, to enter the same route that is in your log",
    "panel": "nxi",
    "hotspots": [
     "fpl",
@@ -76,28 +104,38 @@
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "في كثير من الدول التي تتبع قواعد ICAO، ومنها العراق، قد تكون خطة الطيران إلزامية لرحلات معينة، وتُقدَّم بالصيغة الدولية إلى مكتب خدمات الحركة الجوية. ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية لمتطلبات التقديم وصيغته."
+   "title_en": "Outside the United States",
+   "text": "في كثير من الدول التي تتبع قواعد ICAO، ومنها العراق، قد تكون خطة الطيران إلزامية لرحلات معينة، وتُقدَّم بالصيغة الدولية إلى مكتب خدمات الحركة الجوية. ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية لمتطلبات التقديم وصيغته.",
+   "text_en": "In many countries that follow ICAO rules, Iraq among them, a flight plan may be mandatory for certain flights, and it is filed in the international format with an air traffic services reporting office. Refer to the Iraq AIP and the instructions of the Iraqi Civil Aviation Authority for the filing requirements and format."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "أخبر أحداً، وأغلق خطتك",
-   "text": "إن لم تقدّم خطة طيران فأخبر شخصاً موثوقاً بمسارك ووقت وصولك، واطلب منه أن يتصل بالجهات المختصة إن تأخرت. وأغلق خطتك فور الهبوط: خطة منسية تشغل فرق البحث وتؤخرها عن طائرة تحتاجها فعلاً."
+   "title_en": "Tell someone, and close your flight plan",
+   "text": "إن لم تقدّم خطة طيران فأخبر شخصاً موثوقاً بمسارك ووقت وصولك، واطلب منه أن يتصل بالجهات المختصة إن تأخرت. وأغلق خطتك فور الهبوط: خطة منسية تشغل فرق البحث وتؤخرها عن طائرة تحتاجها فعلاً.",
+   "text_en": "If you do not file a flight plan, tell a trusted person your route and arrival time, and ask them to contact the proper authorities if you are late. And close your flight plan as soon as you land: a forgotten flight plan ties up search teams and delays them from reaching an airplane that really needs them."
   },
   {
    "type": "check",
    "q_ar": "مسارك المغناطيسي نحو الغرب، وستطير مستوياً فوق الحد الذي تبدأ عنده قاعدة ارتفاعات الطيران بالرؤية. أي نوع من الارتفاعات تختار؟",
-   "a_ar": "آلافاً زوجية زائد المقدار الإضافي، لأن المسار في النصف الغربي من البوصلة، مع مراعاة أرقام أقصى ارتفاع والبعد عن الغيوم."
+   "q_en": "Your magnetic course is westward, and you will be in level cruise above the height at which the VFR cruising altitude rule begins. What kind of altitude do you choose?",
+   "a_ar": "آلافاً زوجية زائد المقدار الإضافي، لأن المسار في النصف الغربي من البوصلة، مع مراعاة أرقام أقصى ارتفاع والبعد عن الغيوم.",
+   "a_en": "Even thousands plus the additional amount, because the course is in the western half of the compass, while also taking into account the Maximum Elevation Figures and cloud clearance."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "اختيار الارتفاع باتجاه المقدمة بدل المسار المغناطيسي. ونسيان تفعيل خطة الطيران أو إغلاقها. والتخطيط بلا ريح، أو بالسعة الكلية للوقود. وإهمال النوتام وقيود الطيران المؤقتة. وعدم اختيار بديل قبل الإقلاع. وخطة على الورق لا تطابق ما أُدخل في نظام الملاحة."
+   "heading_en": "Common mistakes",
+   "text": "اختيار الارتفاع باتجاه المقدمة بدل المسار المغناطيسي. ونسيان تفعيل خطة الطيران أو إغلاقها. والتخطيط بلا ريح، أو بالسعة الكلية للوقود. وإهمال النوتام وقيود الطيران المؤقتة. وعدم اختيار بديل قبل الإقلاع. وخطة على الورق لا تطابق ما أُدخل في نظام الملاحة.",
+   "text_en": "Choosing the altitude by the nose heading instead of the magnetic course. Forgetting to activate or close the flight plan. Planning with no wind, or with the total fuel capacity. Neglecting NOTAMs and temporary flight restrictions. Not choosing an alternate before takeoff. A plan on paper that does not match what was entered in the navigation system."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "التخطيط يحوّل الرحلة إلى قرارات اتخذتها مسبقاً: المسار، والارتفاع حسب المسار المغناطيسي، ونقاط المراجعة، والأداء والوزن، والوقود بالاحتياطي، والبديل. وخطة الطيران المقدَّمة تجعل البحث يبدأ إن تأخرت، بشرط أن تفعّلها وتغلقها وتحدّثها إن تغيّر شيء."
+   "heading_en": "Summary",
+   "text": "التخطيط يحوّل الرحلة إلى قرارات اتخذتها مسبقاً: المسار، والارتفاع حسب المسار المغناطيسي، ونقاط المراجعة، والأداء والوزن، والوقود بالاحتياطي، والبديل. وخطة الطيران المقدَّمة تجعل البحث يبدأ إن تأخرت، بشرط أن تفعّلها وتغلقها وتحدّثها إن تغيّر شيء.",
+   "text_en": "Planning turns the flight into decisions you made in advance: the route, the altitude based on the magnetic course, the checkpoints, performance and weight, fuel with a reserve, and the alternate. A filed flight plan makes a search begin if you are overdue, provided you activate it, close it and update it if something changes."
   }
  ],
  "key_terms": [
@@ -136,58 +174,98 @@
  "quiz": [
   {
    "q_ar": "ما الغرض الأساسي من خطة الطيران للطيران بالرؤية في نموذج FAA؟",
+   "q_en": "What is the main purpose of a VFR flight plan under the FAA model?",
    "choices_ar": [
     "الحصول على تصريح لدخول كل المجالات الجوية",
     "أن تفصلك المراقبة الجوية عن الطائرات الأخرى",
     "بدء البحث والإنقاذ إن لم تصل ولم تُغلق الخطة",
     "تحديث قاعدة بيانات نظام الملاحة"
    ],
+   "choices_en": [
+    "To obtain a clearance to enter all airspace",
+    "So that air traffic control separates you from other aircraft",
+    "To start search and rescue if you do not arrive and the flight plan is not closed",
+    "To update the navigation system's database"
+   ],
    "answer": 2,
-   "explain_ar": "خطة الطيران بالرؤية لا تعطي تصريحاً ولا فصلاً. غرضها أن يعرف أحد مسارك ووقت وصولك، فيبدأ البحث إن تأخرت دون إغلاقها."
+   "explain_ar": "خطة الطيران بالرؤية لا تعطي تصريحاً ولا فصلاً. غرضها أن يعرف أحد مسارك ووقت وصولك، فيبدأ البحث إن تأخرت دون إغلاقها.",
+   "explain_en": "A VFR flight plan gives neither a clearance nor separation. Its purpose is for someone to know your route and arrival time, so a search begins if you are overdue without closing it."
   },
   {
    "q_ar": "هبطت في وجهتك ونسيت إغلاق خطة الطيران. ماذا يحدث؟",
+   "q_en": "You landed at your destination and forgot to close the flight plan. What happens?",
    "choices_ar": [
     "لا شيء، فالخطة تُغلق تلقائياً عند الهبوط",
     "بعد مدة محددة من الوقت المقدر للوصول تبدأ إجراءات البحث، أولاً بالاتصالات",
     "تُعلَّق شهادتك فوراً",
     "يرسل البرج رسالة إلى الطائرة فتُغلق"
    ],
+   "choices_en": [
+    "Nothing, because the flight plan closes automatically on landing",
+    "After a set time past the estimated time of arrival, search procedures begin, first with communications",
+    "Your certificate is suspended immediately",
+    "The tower sends a message to the airplane and the flight plan is closed"
+   ],
    "answer": 1,
-   "explain_ar": "الخطة لا تعرف أنك هبطت. بعد المدة المحددة يبدأ البحث بالاتصالات ثم قد يتطور، وتُشغل موارد قد تحتاجها طائرة أخرى."
+   "explain_ar": "الخطة لا تعرف أنك هبطت. بعد المدة المحددة يبدأ البحث بالاتصالات ثم قد يتطور، وتُشغل موارد قد تحتاجها طائرة أخرى.",
+   "explain_en": "The flight plan does not know you have landed. After the set time, the search begins with communications and may then escalate, tying up resources that another airplane may need."
   },
   {
    "q_ar": "مسارك المغناطيسي في النصف الشرقي من البوصلة، وستطير فوق الحد الذي تبدأ عنده قاعدة الارتفاعات. ما الارتفاع المناسب في نموذج FAA؟",
+   "q_en": "Your magnetic course is in the eastern half of the compass, and you will fly above the height at which the altitude rule begins. What is the appropriate altitude under the FAA model?",
    "choices_ar": [
     "آلاف زوجية زائد المقدار الإضافي",
     "آلاف فردية تماماً",
     "أي ارتفاع ما دام فوق رقم أقصى ارتفاع",
     "آلاف فردية زائد المقدار الإضافي"
    ],
+   "choices_en": [
+    "Even thousands plus the additional amount",
+    "Exactly odd thousands",
+    "Any altitude as long as it is above the Maximum Elevation Figure",
+    "Odd thousands plus the additional amount"
+   ],
    "answer": 3,
-   "explain_ar": "النصف الشرقي للمسار المغناطيسي يأخذ الآلاف الفردية زائد المقدار الإضافي، والغربي الآلاف الزوجية زائده. والآلاف الكاملة للطيران بالأجهزة."
+   "explain_ar": "النصف الشرقي للمسار المغناطيسي يأخذ الآلاف الفردية زائد المقدار الإضافي، والغربي الآلاف الزوجية زائده. والآلاف الكاملة للطيران بالأجهزة.",
+   "explain_en": "The eastern half of the magnetic course takes odd thousands plus the additional amount, and the western half even thousands plus it. Whole thousands are for IFR flight."
   },
   {
    "q_ar": "حسب 91.103 في نموذج FAA، ماذا يشمل اطلاع قائد الطائرة قبل رحلة ليست في جوار المطار؟",
+   "q_en": "Under 91.103 of the FAA model, what must the pilot in command become familiar with before a flight not in the vicinity of an airport?",
    "choices_ar": [
     "الطقس فقط",
     "الطقس والوقود والبدائل والتأخيرات المعروفة، مع أطوال المدارج وبيانات الإقلاع والهبوط",
     "سجلات الصيانة فقط",
     "أسماء الركاب وأوزانهم فقط"
    ],
+   "choices_en": [
+    "Weather only",
+    "Weather, fuel, alternatives and known delays, along with runway lengths and takeoff and landing data",
+    "Maintenance records only",
+    "Passenger names and weights only"
+   ],
    "answer": 1,
-   "explain_ar": "اللائحة تطلب الاطلاع على كل المعلومات المتاحة، وتذكر منها الطقس والوقود والبدائل والتأخيرات المعروفة، وأطوال المدارج وبيانات الإقلاع والهبوط."
+   "explain_ar": "اللائحة تطلب الاطلاع على كل المعلومات المتاحة، وتذكر منها الطقس والوقود والبدائل والتأخيرات المعروفة، وأطوال المدارج وبيانات الإقلاع والهبوط.",
+   "explain_en": "The regulation requires familiarity with all available information, and among it names weather, fuel, alternatives and known delays, as well as runway lengths and takeoff and landing data."
   },
   {
    "q_ar": "أدخلت المسار في صفحة الخطة في نظام الملاحة. هل يعني ذلك أنك قدّمت خطة طيران؟",
+   "q_en": "You entered the route on the flight plan page of the navigation system. Does that mean you have filed a flight plan?",
    "choices_ar": [
     "نعم، فالنظام يرسلها تلقائياً",
     "نعم إن كانت الطائرة مزودة بـADS-B",
     "لا؛ خطة نظام الملاحة منفصلة، وخطة الطيران تُقدَّم إلى محطة خدمات الطيران أو الجهة المختصة",
     "لا، لأن خطط الطيران لم تعد مستعملة"
    ],
+   "choices_en": [
+    "Yes, because the system sends it automatically",
+    "Yes, if the airplane is equipped with ADS-B",
+    "No; the navigation system's flight plan is separate, and a flight plan is filed with a Flight Service Station or the proper authority",
+    "No, because flight plans are no longer used"
+   ],
    "answer": 2,
-   "explain_ar": "الخطة في الشاشة توجّه أجهزة الطائرة فقط. خطة الطيران المقدَّمة شيء منفصل تقدّمه بنفسك إلى الجهة المختصة، وتفعّله وتغلقه."
+   "explain_ar": "الخطة في الشاشة توجّه أجهزة الطائرة فقط. خطة الطيران المقدَّمة شيء منفصل تقدّمه بنفسك إلى الجهة المختصة، وتفعّله وتغلقه.",
+   "explain_en": "The flight plan on the display guides only the airplane's equipment. A filed flight plan is a separate thing that you file yourself with the proper authority, and that you activate and close."
   }
  ],
  "sources": [

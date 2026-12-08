@@ -7,8 +7,11 @@
  "name_ar": "مبرّد الزيت",
  "name_en": "Oil cooler",
  "function_ar": "مبادل حراري يمر فيه زيت المحرك الساخن وهواء التبريد، فينقل الحرارة من الزيت إلى الهواء ويحفظ حرارته في حدودها.",
+ "function_en": "A heat exchanger through which hot engine oil and cooling air pass, transferring heat from the oil to the air to keep the oil temperature within its limits.",
  "description_ar": "مبرّد الزيت (Oil cooler, ATA 79) مبادل حراري: زيت المحرك يمر في ممرات أو أنابيب رقيقة بين زعانف معدنية، وهواء التبريد يعبر بين هذه الزعانف فيحمل معه جزءاً من الحرارة. يشرح كتاب محرك الطائرة في فصل التزييت والتبريد أن الزيت لا يزيّت فقط، بل يحمل الحرارة من المكابس والمحامل، فيحتاج إلى مكان يتخلص فيه منها، وإلا ارتفعت حرارته وقلّت لزوجته وضعفت الطبقة التي تحمي المحامل. وحسب دليل المعلومات أقصى حرارة للزيت {{fact:oil.temp_max_f}}. وفي 172S يأخذ المبرّد هواءه من الهواء الذي تدفعه حواجز التبريد حول الأسطوانات، فحالة الحواجز ومانعاتها تؤثر في تبريد الزيت أيضاً. ومعه صمام تجاوز حراري يمنع مرور الزيت البارد فيه حتى يسخن المحرك. والمبرّد معرّض للاهتزاز والتعب المعدني، فتظهر فيه الشقوق والتسربات، ويُسد من الخارج بالغبار والحشرات ومن الداخل بالرواسب أو بالبرادة بعد عطل داخلي في المحرك. مثال من الساحة: حرارة زيت ترتفع ببطء في الصعود الطويل صيفاً من رحلة إلى أخرى، والسبب زعانف مبرّد مسدودة بالغبار وحاجز مانع متمزق أمامه.",
+ "description_en": "The oil cooler (ATA 79) is a heat exchanger: engine oil passes through thin passages or tubes between metal fins, and the cooling air flows between these fins and carries away part of the heat. The Powerplant Handbook, in its chapter on lubrication and cooling, explains that oil does not only lubricate but also carries heat away from the pistons and bearings, so it needs a place to get rid of that heat; otherwise its temperature rises, its viscosity drops, and the film that protects the bearings weakens. According to the Information Manual, the maximum oil temperature is {{fact:oil.temp_max_f}}. On the 172S the cooler takes its air from the air that the cooling baffles push around the cylinders, so the condition of the baffles and their seals affects oil cooling too. It works with a thermostatic bypass valve that keeps cold oil out of the cooler until the engine warms up. The cooler is exposed to vibration and metal fatigue, so cracks and leaks appear in it, and it gets blocked from the outside by dust and insects and from the inside by deposits or by metal particles after an internal engine failure. A flight line example: in long summer climbs the oil temperature creeps up a little more from one flight to the next, and the cause is cooler fins clogged with dust and a torn baffle seal in front of it.",
  "location_ar": "في حجرة المحرك قرب مؤخرته، مثبت على حواجز التبريد في مسار هواء التبريد، ويتصل بالمحرك بخرطومين للزيت.",
+ "location_en": "In the engine compartment near its rear, mounted on the cooling baffles in the path of the cooling air, and connected to the engine by two oil hoses.",
  "mesh_nodes": [
   "oil_cooler"
  ],
@@ -35,10 +38,21 @@
   "نظّف الزعانف من الغبار والحشرات بالطريقة التي يحددها الدليل، وتأكد أن الحواجز ومانعاتها حوله سليمة ولا تسمح للهواء بالالتفاف عليه.",
   "بعد عطل داخلي في المحرك أو برادة كثيرة في المرشح، يحدد دليل الصيانة ومنشورات صانع المحرك إن كان المبرّد يُنظف أو يُستبدل، فالبرادة المحبوسة فيه قد تعود إلى المحرك."
  ],
+ "inspection_en": [
+  "Inspect the cooler body and its connections for cracks, leaks and congealed oil between the fins, and inspect the mounting brackets and their cushions.",
+  "Inspect both hoses, their fittings and their clamps for cracking, hardening and chafing against the baffles or hot parts, as the inspection of lines and hoses requires.",
+  "Clean the fins of dust and insects by the method the manual specifies, and make sure the baffles and seals around it are intact and do not let air bypass it.",
+  "After an internal engine failure or a lot of metal in the filter, the maintenance manual and the engine manufacturer's publications determine whether the cooler is cleaned or replaced, because metal particles trapped in it can return to the engine."
+ ],
  "pilot_notes_ar": [
   "راقب حرارة الزيت على عرض المحرك، ولا تتجاوز {{fact:oil.temp_max_f}}؛ وحرارة ترتفع مع ضغط ينخفض علامة خطيرة تُعامل حسب POH.",
   "في الصعود الطويل في الجو الحار، إن ارتفعت حرارة الزيت فخفف زاوية الصعود لتزيد السرعة وهواء التبريد، حسب توصيات POH.",
   "زيت على الغطاء السفلي أو على حواجز المحرك يُبلَّغ عنه قبل الطيران."
+ ],
+ "pilot_notes_en": [
+  "Watch the oil temperature on the engine display and do not exceed {{fact:oil.temp_max_f}}; a rising temperature together with falling pressure is a serious sign, handled per the POH.",
+  "In a long climb in hot weather, if the oil temperature rises, reduce the climb angle to increase airspeed and cooling air, as the POH recommends.",
+  "Oil on the lower cowling or on the engine baffles is reported before flight."
  ],
  "related": [
   "oil_cooler_bypass_valve",

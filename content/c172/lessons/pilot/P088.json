@@ -18,46 +18,68 @@
   "أن يقسم انتباهه بين المسار الأرضي والتحكم بالطائرة ومراقبة الحركة الجوية، دون انعطاف غير متناسق.",
   "أن يربط هذه المناورات بدائرة المطار والاقتراب."
  ],
+ "objectives_en": [
+  "Explain how the wind changes the groundspeed and the ground track, and why the bank needed changes with the heading.",
+  "Choose a suitable area and altitude for the maneuver while complying with the minimum safe altitudes.",
+  "Fly the rectangular course, S-turns and turns around a point while correcting for wind drift.",
+  "Divide attention between the ground track, airplane control and scanning for traffic, without uncoordinated turns.",
+  "Relate these maneuvers to the traffic pattern and the approach."
+ ],
  "summary_ar": "كيف تطير مساراً محدداً فوق الأرض مع وجود ريح: المسار المستطيل ومنعطفات S والدوران حول نقطة في سيسنا 172S، ولماذا يتغير الميلان مع السرعة الأرضية، واختيار المنطقة والارتفاع، والأخطاء الشائعة.",
+ "summary_en": "How to fly a defined path over the ground in the presence of wind: the rectangular course, S-turns and turns around a point in the Cessna 172S, why the bank changes with groundspeed, choosing the area and the altitude, and the common mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في دائرة المطار (Traffic pattern) تطير أضلاعاً مستقيمة وانعطافات حول مدرج ثابت، والريح تدفعك طوال الوقت. إن لم تصحح الانجراف ضاقت الدائرة أو اتسعت، وتجاوزت خط المدرج في الانعطاف الأخير. مناورات المرجع الأرضي (Ground reference maneuvers) تدربك على ذلك بعيداً عن المطار، على ارتفاع منخفض نسبياً، وانتباهك مقسوم بين الطائرة والأرض والحركة.\n\nمهمة ACS (Area V, Task B) يختار فيها الفاحص مناورة على الأقل: المسار المستطيل (Rectangular course)، أو منعطفات S (S-turns across a road)، أو الدوران حول نقطة (Turns around a point). والمعايير: تصحيح انجراف كافٍ، والطيران المتناسق (Coordinated flight)، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}. نشرحها من AFH الفصل 7، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في دائرة المطار (Traffic pattern) تطير أضلاعاً مستقيمة وانعطافات حول مدرج ثابت، والريح تدفعك طوال الوقت. إن لم تصحح الانجراف ضاقت الدائرة أو اتسعت، وتجاوزت خط المدرج في الانعطاف الأخير. مناورات المرجع الأرضي (Ground reference maneuvers) تدربك على ذلك بعيداً عن المطار، على ارتفاع منخفض نسبياً، وانتباهك مقسوم بين الطائرة والأرض والحركة.\n\nمهمة ACS (Area V, Task B) يختار فيها الفاحص مناورة على الأقل: المسار المستطيل (Rectangular course)، أو منعطفات S (S-turns across a road)، أو الدوران حول نقطة (Turns around a point). والمعايير: تصحيح انجراف كافٍ، والطيران المتناسق (Coordinated flight)، والارتفاع {{fact:acs.altitude_tol}}، والسرعة {{fact:acs.airspeed_tol}}. نشرحها من AFH الفصل 7، بكلماتنا.",
+   "text_en": "In the traffic pattern you fly straight legs and turns around a fixed runway, and the wind pushes you the whole time. If you do not correct for drift, the pattern gets tighter or wider, and you overshoot the runway centerline on the turn to final. Ground reference maneuvers train you for this away from the airport, at a relatively low altitude, with your attention divided between the airplane, the ground and the traffic.\n\nIn the ACS task (Area V, Task B), the examiner selects at least one maneuver: the rectangular course, S-turns across a road, or turns around a point. The standards: adequate wind drift correction, coordinated flight, altitude {{fact:acs.altitude_tol}}, and airspeed {{fact:acs.airspeed_tol}}. We explain them from AFH Chapter 7, in our own words."
   },
   {
    "type": "text",
    "heading": "الريح والسرعة الأرضية",
-   "text": "الطائرة تطير داخل كتلة الهواء، والهواء كله يتحرك مع الريح. لذلك تختلف السرعة الأرضية (Groundspeed) حسب اتجاهك: أعلى ما تكون والريح خلفك، وأدنى ما تكون والريح أمامك. وفي الأضلاع المستقيمة تحتاج زاوية تصحيح الريح (Wind correction angle) نحو الريح حتى يبقى المسار الأرضي (Ground track) على الخط الذي تريده.\n\nوفي الانعطاف حول مرجع ثابت تأتي القاعدة الأهم: كلما زادت السرعة الأرضية احتجت ميلاناً أشد لتبقى على نصف القطر نفسه فوق الأرض. فأشد ميلان يكون والريح خلفك، وأخفه والريح أمامك، ويتغير الميلان بالتدريج بينهما."
+   "heading_en": "Wind and groundspeed",
+   "text": "الطائرة تطير داخل كتلة الهواء، والهواء كله يتحرك مع الريح. لذلك تختلف السرعة الأرضية (Groundspeed) حسب اتجاهك: أعلى ما تكون والريح خلفك، وأدنى ما تكون والريح أمامك. وفي الأضلاع المستقيمة تحتاج زاوية تصحيح الريح (Wind correction angle) نحو الريح حتى يبقى المسار الأرضي (Ground track) على الخط الذي تريده.\n\nوفي الانعطاف حول مرجع ثابت تأتي القاعدة الأهم: كلما زادت السرعة الأرضية احتجت ميلاناً أشد لتبقى على نصف القطر نفسه فوق الأرض. فأشد ميلان يكون والريح خلفك، وأخفه والريح أمامك، ويتغير الميلان بالتدريج بينهما.",
+   "text_en": "The airplane flies within the air mass, and the whole air mass moves with the wind. That is why your groundspeed differs depending on your heading: it is highest with the wind behind you and lowest with the wind ahead of you. On the straight legs you need a wind correction angle into the wind so that the ground track stays on the line you want.\n\nWhen you turn around a fixed reference, the most important rule applies: the higher the groundspeed, the steeper the bank you need to stay on the same radius over the ground. So the steepest bank is with the wind behind you, the shallowest with the wind ahead of you, and the bank changes gradually in between."
   },
   {
    "type": "text",
    "heading": "قبل أن تبدأ",
-   "text": "حسب ACS، ادخل على ارتفاع {{fact:acs.ground_ref_alt_agl}}. اختر منطقة بعيدة عن الناس والمباني والمركبات لتلتزم بالارتفاعات الدنيا الآمنة (الدرس P009)، وفيها حقل يصلح لهبوط اضطراري. انتبه للأسلاك والأبراج والطيور، فأنت أقرب إلى الأرض من المعتاد.\n\nنفّذ منعطفات الاستطلاع (Clearing turn)، وحدد اتجاه الريح من الدخان أو الماء أو انجراف الطائرة. ويوصي AFH بالدخول في الانعطافات والريح خلفك، فيأتي أشد ميلان في البداية."
+   "heading_en": "Before you start",
+   "text": "حسب ACS، ادخل على ارتفاع {{fact:acs.ground_ref_alt_agl}}. اختر منطقة بعيدة عن الناس والمباني والمركبات لتلتزم بالارتفاعات الدنيا الآمنة (الدرس P009)، وفيها حقل يصلح لهبوط اضطراري. انتبه للأسلاك والأبراج والطيور، فأنت أقرب إلى الأرض من المعتاد.\n\nنفّذ منعطفات الاستطلاع (Clearing turn)، وحدد اتجاه الريح من الدخان أو الماء أو انجراف الطائرة. ويوصي AFH بالدخول في الانعطافات والريح خلفك، فيأتي أشد ميلان في البداية.",
+   "text_en": "According to the ACS, enter at {{fact:acs.ground_ref_alt_agl}}. Choose an area that is away from people, buildings and vehicles, so that you comply with the minimum safe altitudes (lesson P009), and that has a field suitable for an emergency landing. Watch for wires, towers and birds, because you are closer to the ground than usual.\n\nFly clearing turns, and determine the wind direction from smoke, water or the airplane's drift. The AFH recommends entering the turns with the wind behind you, so that the steepest bank comes at the beginning."
   },
   {
    "type": "text",
    "heading": "المسار المستطيل",
-   "text": "تختار حقلاً مستطيلاً أو مساحة تحدها طرق، وتطير حوله على بُعد ثابت من حدوده، كأنها دائرة مطار. في كل ضلع ضع زاوية تصحيح نحو الريح ليبقى المسار موازياً للحد. وفي كل زاوية: إن كانت الريح خلفك عند بدء الانعطاف فابدأ بميلان أشد، وإن كانت أمامك فبميلان أخف. وخطط الانعطاف لينتهي والتصحيح المناسب للضلع التالي جاهز."
+   "heading_en": "Rectangular course",
+   "text": "تختار حقلاً مستطيلاً أو مساحة تحدها طرق، وتطير حوله على بُعد ثابت من حدوده، كأنها دائرة مطار. في كل ضلع ضع زاوية تصحيح نحو الريح ليبقى المسار موازياً للحد. وفي كل زاوية: إن كانت الريح خلفك عند بدء الانعطاف فابدأ بميلان أشد، وإن كانت أمامك فبميلان أخف. وخطط الانعطاف لينتهي والتصحيح المناسب للضلع التالي جاهز.",
+   "text_en": "You choose a rectangular field or an area bounded by roads, and fly around it at a constant distance from its boundaries, as if it were a traffic pattern. On each leg, set a wind correction angle into the wind so that the track stays parallel to the boundary. At each corner: if the wind is behind you as you start the turn, start with a steeper bank; if it is ahead of you, with a shallower bank. Plan the turn so that it ends with the right correction for the next leg already set."
   },
   {
    "type": "text",
    "heading": "منعطفات S",
-   "text": "تختار خطاً مستقيماً على الأرض، كطريق، عمودياً على الريح. تعبره والجناحان مستويان والريح خلفك، ثم تبدأ فوراً نصف دائرة بأشد ميلان، وتخففه تدريجياً كلما اتجهت نحو الريح، حتى تعبر الخط مرة أخرى والجناحان مستويان. بعدها تبدأ نصف الدائرة الثانية في الجهة الأخرى بميلان خفيف، وتزيده كلما عادت الريح خلفك. الهدف نصفا دائرة متساويان على جانبي الخط."
+   "heading_en": "S-turns",
+   "text": "تختار خطاً مستقيماً على الأرض، كطريق، عمودياً على الريح. تعبره والجناحان مستويان والريح خلفك، ثم تبدأ فوراً نصف دائرة بأشد ميلان، وتخففه تدريجياً كلما اتجهت نحو الريح، حتى تعبر الخط مرة أخرى والجناحان مستويان. بعدها تبدأ نصف الدائرة الثانية في الجهة الأخرى بميلان خفيف، وتزيده كلما عادت الريح خلفك. الهدف نصفا دائرة متساويان على جانبي الخط.",
+   "text_en": "You choose a straight line on the ground, such as a road, perpendicular to the wind. You cross it with the wings level and the wind behind you, then immediately start a half circle with the steepest bank, shallowing it gradually as you turn into the wind, until you cross the line again with the wings level. Then you start the second half circle in the other direction with a shallow bank, and steepen it as the wind comes around behind you again. The goal is two equal half circles on either side of the line."
   },
   {
    "type": "text",
    "heading": "الدوران حول نقطة",
-   "text": "تختار نقطة واضحة، كشجرة منفردة أو تقاطع طرق، وتدور حولها على بُعد ثابت. ادخل والريح خلفك بأشد ميلان، ثم خففه حتى تصبح الريح أمامك، ثم زده من جديد. اختر بُعداً يجعل أشد ميلان معتدلاً لا حاداً. وفي 172S الجناح فوقك، فقد يحجب النقطة في بعض المواضع؛ احفظ موقعها بالنسبة إلى طرف الجناح."
+   "heading_en": "Turns around a point",
+   "text": "تختار نقطة واضحة، كشجرة منفردة أو تقاطع طرق، وتدور حولها على بُعد ثابت. ادخل والريح خلفك بأشد ميلان، ثم خففه حتى تصبح الريح أمامك، ثم زده من جديد. اختر بُعداً يجعل أشد ميلان معتدلاً لا حاداً. وفي 172S الجناح فوقك، فقد يحجب النقطة في بعض المواضع؛ احفظ موقعها بالنسبة إلى طرف الجناح.",
+   "text_en": "You choose a distinct point, such as a lone tree or a road intersection, and circle it at a constant distance. Enter with the wind behind you at the steepest bank, then shallow it until the wind is ahead of you, then steepen it again. Choose a distance that makes the steepest bank moderate, not steep. In the 172S the wing is above you, so it may hide the point in some positions; keep track of where the point is relative to the wingtip."
   },
   {
    "type": "diagram",
    "diagram": "wind_triangle",
-   "caption": "الريح تغيّر المسار الأرضي والسرعة الأرضية؛ زاوية التصحيح نحو الريح تبقيك على الخط الذي تريده."
+   "caption": "الريح تغيّر المسار الأرضي والسرعة الأرضية؛ زاوية التصحيح نحو الريح تبقيك على الخط الذي تريده.",
+   "caption_en": "The wind changes the ground track and the groundspeed; a wind correction angle into the wind keeps you on the line you want."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح العلوي والجنيح ودفة الاتجاه",
+   "label_en": "Show on the airplane: the high wing, the aileron and the rudder",
    "parts": [
     "wing",
     "wingtip",
@@ -69,6 +91,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف وشريطي الارتفاع والسرعة ومؤشر الوضع الأفقي",
+   "label_en": "Show in the cockpit: the attitude indicator, the altitude and airspeed tapes, and the horizontal situation indicator",
    "panel": "nxi",
    "hotspots": [
     "attitude",
@@ -81,17 +104,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "انتبه لنفسك قرب الأرض",
-   "text": "التركيز على النقطة قد ينسيك الطائرة. لا تشد الانعطاف بالدواسة لتلحق بالمسار؛ هذا هو الانعطاف المنحرف الذي يقود إلى انهيار متقاطع الأوامر (Cross-controlled stall) (الدرس P017). إن انحرف المسار كثيراً فاخرج من المناورة وابدأ من جديد. وراقب الحركة الجوية، فمنطقة التدريب يستعملها غيرك."
+   "title_en": "Watch yourself close to the ground",
+   "text": "التركيز على النقطة قد ينسيك الطائرة. لا تشد الانعطاف بالدواسة لتلحق بالمسار؛ هذا هو الانعطاف المنحرف الذي يقود إلى انهيار متقاطع الأوامر (Cross-controlled stall) (الدرس P017). إن انحرف المسار كثيراً فاخرج من المناورة وابدأ من جديد. وراقب الحركة الجوية، فمنطقة التدريب يستعملها غيرك.",
+   "text_en": "Concentrating on the point can make you forget the airplane. Do not tighten the turn with rudder to catch up with the track; that is the skidding turn that leads to a cross-controlled stall (lesson P017). If the track drifts far off, exit the maneuver and start again. And scan for traffic, because others use the practice area too."
   },
   {
    "type": "check",
    "q_ar": "في الدوران حول نقطة، أين يكون أشد ميلان، ولماذا؟",
-   "a_ar": "حين تكون الريح خلفك، لأن السرعة الأرضية أعلى ما تكون، فتحتاج ميلاناً أشد لتبقى على نصف القطر نفسه. وأخف ميلان حين تكون الريح أمامك."
+   "q_en": "In turns around a point, where is the bank steepest, and why?",
+   "a_ar": "حين تكون الريح خلفك، لأن السرعة الأرضية أعلى ما تكون، فتحتاج ميلاناً أشد لتبقى على نصف القطر نفسه. وأخف ميلان حين تكون الريح أمامك.",
+   "a_en": "When the wind is behind you, because the groundspeed is at its highest, so you need a steeper bank to stay on the same radius. The shallowest bank is when the wind is ahead of you."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "ميلان ثابت طوال الانعطاف فيتشوه المسار. ونسيان زاوية التصحيح في الأضلاع. وفقد الارتفاع لأن النظر كله على الأرض. والانعطاف غير المتناسق. وعبور الخط في منعطفات S والجناحان مائلان. واختيار بُعد يجعل الميلان حاداً.\n\nالخلاصة: السرعة الأرضية تحدد الميلان؛ أشده والريح خلفك وأخفه والريح أمامك. صحح الانجراف في الأضلاع، وقسم انتباهك، وابقَ متناسقاً. وهذه المهارات نفسها تجعل دائرة المطار دقيقة. والمرجع مدربك."
+   "heading_en": "Common mistakes and summary",
+   "text": "ميلان ثابت طوال الانعطاف فيتشوه المسار. ونسيان زاوية التصحيح في الأضلاع. وفقد الارتفاع لأن النظر كله على الأرض. والانعطاف غير المتناسق. وعبور الخط في منعطفات S والجناحان مائلان. واختيار بُعد يجعل الميلان حاداً.\n\nالخلاصة: السرعة الأرضية تحدد الميلان؛ أشده والريح خلفك وأخفه والريح أمامك. صحح الانجراف في الأضلاع، وقسم انتباهك، وابقَ متناسقاً. وهذه المهارات نفسها تجعل دائرة المطار دقيقة. والمرجع مدربك.",
+   "text_en": "A constant bank throughout the turn, so the track gets distorted. Forgetting the wind correction angle on the legs. Losing altitude because all your attention is on the ground. Uncoordinated turns. Crossing the line in S-turns with the wings banked. Choosing a distance that makes the bank steep.\n\nIn summary: the groundspeed determines the bank; steepest with the wind behind you and shallowest with the wind ahead of you. Correct for drift on the legs, divide your attention, and stay coordinated. These same skills make your traffic pattern precise. Your reference is your instructor."
   }
  ],
  "key_terms": [
@@ -131,58 +160,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يتغير الميلان اللازم أثناء الدوران حول نقطة مع وجود ريح؟",
+   "q_en": "Why does the bank needed change during turns around a point when there is wind?",
    "choices_ar": [
     "لأن السرعة الجوية تتغير كثيراً مع الاتجاه",
     "لأن المحرك يعطي قدرة مختلفة حسب الاتجاه",
     "لأن السرعة الأرضية تتغير مع الاتجاه، والميلان اللازم لنصف قطر ثابت يزيد معها",
     "لأن الريح تغير وزن الطائرة"
    ],
+   "choices_en": [
+    "Because the airspeed changes a lot with the heading",
+    "Because the engine produces different power depending on the heading",
+    "Because the groundspeed changes with the heading, and the bank needed for a constant radius increases with it",
+    "Because the wind changes the airplane's weight"
+   ],
    "answer": 2,
-   "explain_ar": "السرعة الجوية ثابتة تقريباً، أما السرعة الأرضية فتزيد والريح خلفك وتنقص والريح أمامك. وللبقاء على نصف قطر ثابت فوق الأرض يجب أن يزيد الميلان مع السرعة الأرضية."
+   "explain_ar": "السرعة الجوية ثابتة تقريباً، أما السرعة الأرضية فتزيد والريح خلفك وتنقص والريح أمامك. وللبقاء على نصف قطر ثابت فوق الأرض يجب أن يزيد الميلان مع السرعة الأرضية.",
+   "explain_en": "The airspeed stays roughly constant, but the groundspeed increases with the wind behind you and decreases with the wind ahead of you. To stay on a constant radius over the ground, the bank must increase with the groundspeed."
   },
   {
    "q_ar": "في منعطفات S عبر طريق، كيف تعبر الطريق؟",
+   "q_en": "In S-turns across a road, how do you cross the road?",
    "choices_ar": [
     "والجناحان مستويان، والطريق عمودي على الريح",
     "بأشد ميلان ممكن",
     "بزاوية تصحيح كبيرة والجناحان مائلان",
     "والطريق موازٍ للريح دائماً"
    ],
+   "choices_en": [
+    "With the wings level, and the road perpendicular to the wind",
+    "At the steepest bank possible",
+    "With a large wind correction angle and the wings banked",
+    "Always with the road parallel to the wind"
+   ],
    "answer": 0,
-   "explain_ar": "يُختار الطريق عمودياً على الريح، ويُعبر والجناحان مستويان لحظة العبور، ثم يبدأ نصف الدائرة التالي في الجهة الأخرى. العبور بميلان يعني أن نصفي الدائرة غير متساويين."
+   "explain_ar": "يُختار الطريق عمودياً على الريح، ويُعبر والجناحان مستويان لحظة العبور، ثم يبدأ نصف الدائرة التالي في الجهة الأخرى. العبور بميلان يعني أن نصفي الدائرة غير متساويين.",
+   "explain_en": "The road is chosen perpendicular to the wind, and it is crossed with the wings level at the moment of crossing, then the next half circle starts in the other direction. Crossing while banked means the two half circles are not equal."
   },
   {
    "q_ar": "في المسار المستطيل، ماذا تفعل في الأضلاع المستقيمة مع ريح مستعرضة؟",
+   "q_en": "On the rectangular course, what do you do on the straight legs with a crosswind?",
    "choices_ar": [
     "تميل الطائرة نحو الريح طوال الضلع",
     "تضع زاوية تصحيح نحو الريح ليبقى المسار موازياً للحد",
     "تضغط الدواسة نحو الريح والجناحان مستويان",
     "لا تصحح، فالانعطافات تعوض الانجراف"
    ],
+   "choices_en": [
+    "Bank the airplane into the wind for the whole leg",
+    "Set a wind correction angle into the wind so that the track stays parallel to the boundary",
+    "Press the rudder pedal into the wind with the wings level",
+    "Do not correct, because the turns make up for the drift"
+   ],
    "answer": 1,
-   "explain_ar": "في الأضلاع المستقيمة تستعمل زاوية التصحيح والطيران متناسق، فيبقى المسار الأرضي موازياً للحد. الميلان المستمر يجعلك تنعطف، والدواسة وحدها طيران غير متناسق، وترك الانجراف يغير بُعدك عن الحد."
+   "explain_ar": "في الأضلاع المستقيمة تستعمل زاوية التصحيح والطيران متناسق، فيبقى المسار الأرضي موازياً للحد. الميلان المستمر يجعلك تنعطف، والدواسة وحدها طيران غير متناسق، وترك الانجراف يغير بُعدك عن الحد.",
+   "explain_en": "On the straight legs you use the wind correction angle in coordinated flight, so the ground track stays parallel to the boundary. A continuous bank makes you turn, rudder alone is uncoordinated flight, and letting the airplane drift changes your distance from the boundary."
   },
   {
    "q_ar": "تأخرت في الانعطاف حول النقطة والريح تدفعك بعيداً عنها. ما التصرف الخاطئ؟",
+   "q_en": "You are late in the turn around the point and the wind is pushing you away from it. Which action is wrong?",
    "choices_ar": [
     "زيادة الميلان بالجنيحات مع التنسيق بالدواسة",
     "الخروج من المناورة والبدء من جديد إن انحرف المسار كثيراً",
     "مراقبة الارتفاع أثناء التصحيح",
     "شد الانعطاف بالدواسة وحدها مع الجنيح المعاكس"
    ],
+   "choices_en": [
+    "Increasing the bank with the ailerons, coordinated with the rudder",
+    "Exiting the maneuver and starting again if the track has drifted far off",
+    "Watching the altitude while correcting",
+    "Tightening the turn with rudder alone while holding opposite aileron"
+   ],
    "answer": 3,
-   "explain_ar": "الدواسة الزائدة مع الجنيح المعاكس انعطاف منحرف غير متناسق، وقرب الأرض قد يقود إلى انهيار متقاطع الأوامر. أما الخيارات الأخرى فتصحيح صحيح أو قرار آمن."
+   "explain_ar": "الدواسة الزائدة مع الجنيح المعاكس انعطاف منحرف غير متناسق، وقرب الأرض قد يقود إلى انهيار متقاطع الأوامر. أما الخيارات الأخرى فتصحيح صحيح أو قرار آمن.",
+   "explain_en": "Excessive rudder with opposite aileron is an uncoordinated skidding turn, and close to the ground it can lead to a cross-controlled stall. The other choices are proper corrections or a safe decision."
   },
   {
    "q_ar": "لماذا يوصي AFH بالدخول في الدوران حول نقطة والريح خلفك؟",
+   "q_en": "Why does the AFH recommend entering turns around a point with the wind behind you?",
    "choices_ar": [
     "لأن السرعة الجوية تكون أعلى",
     "لأن أشد ميلان يأتي في البداية، فتعرف مقداره مبكراً وتخففه بعد ذلك",
     "لأن الريح الخلفية تمنع الانجراف",
     "لأن هذا يقلل معامل الحمل"
    ],
+   "choices_en": [
+    "Because the airspeed is higher",
+    "Because the steepest bank comes at the beginning, so you find out early how much bank you need and then shallow it",
+    "Because a tailwind prevents drift",
+    "Because this reduces the load factor"
+   ],
    "answer": 1,
-   "explain_ar": "الدخول والريح خلفك يضع أشد ميلان في بداية المناورة، فتضبطه مباشرة ثم تخففه تدريجياً، ويسهل الحكم على البُعد المناسب. والسرعة الجوية لا تتغير بالريح، والريح الخلفية لا تمنع الانجراف."
+   "explain_ar": "الدخول والريح خلفك يضع أشد ميلان في بداية المناورة، فتضبطه مباشرة ثم تخففه تدريجياً، ويسهل الحكم على البُعد المناسب. والسرعة الجوية لا تتغير بالريح، والريح الخلفية لا تمنع الانجراف.",
+   "explain_en": "Entering with the wind behind you puts the steepest bank at the start of the maneuver, so you set it right away and then shallow it gradually, and it is easier to judge the right distance. The airspeed does not change with the wind, and a tailwind does not prevent drift."
   }
  ],
  "sources": [

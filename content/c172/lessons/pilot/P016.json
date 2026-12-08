@@ -16,26 +16,41 @@
   "أن يميّز خطر الإقلاع المبكر الذي لا تستطيع الطائرة بعده الصعود خارج التأثير الأرضي.",
   "أن يطبّق استعمال التأثير الأرضي للتسارع في الإقلاع من أرض لينة."
  ],
+ "objectives_en": [
+  "Explain how nearness to the surface changes the airflow around the wing so that induced drag decreases.",
+  "Identify the height at which ground effect begins and when it becomes strong.",
+  "Anticipate floating when landing with excess airspeed, and respond without pushing the control wheel forward.",
+  "Recognize the danger of a premature liftoff after which the airplane cannot climb out of ground effect.",
+  "Apply the use of ground effect to accelerate during a soft-field takeoff."
+ ],
  "summary_ar": "لماذا تطفو الطائرة فوق المدرج حين تقترب بسرعة زائدة، ولماذا قد ترتفع عن الأرض قبل أوانها ثم تعجز عن الصعود: شرح التأثير الأرضي في سيسنا 172S وكيف تستفيد منه في الإقلاع من أرض لينة وتتجنب فخاخه.",
+ "summary_en": "Why the airplane floats over the runway when you approach with excess airspeed, and why it may lift off too early and then be unable to climb: ground effect in the Cessna 172S, how to use it on a soft-field takeoff and how to avoid its traps.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "طالب يقترب بسرعة أعلى قليلاً من المطلوب، ويبدأ التسوية (Round out / Flare) فوق بداية المدرج، فتسبح الطائرة فوق الإسفلت وتتجاوز نصف المدرج قبل أن تلمسه. وطالب آخر في يوم حار يرفع الطائرة عن الأرض مبكراً، فترتفع قليلاً ثم ترفض الصعود. في الحالتين السبب واحد: التأثير الأرضي (Ground effect).\n\nنعتمد هنا شرح PHAK في الفصل 5، وتطبيقاته في AFH، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "طالب يقترب بسرعة أعلى قليلاً من المطلوب، ويبدأ التسوية (Round out / Flare) فوق بداية المدرج، فتسبح الطائرة فوق الإسفلت وتتجاوز نصف المدرج قبل أن تلمسه. وطالب آخر في يوم حار يرفع الطائرة عن الأرض مبكراً، فترتفع قليلاً ثم ترفض الصعود. في الحالتين السبب واحد: التأثير الأرضي (Ground effect).\n\nنعتمد هنا شرح PHAK في الفصل 5، وتطبيقاته في AFH، بكلماتنا.",
+   "text_en": "A student approaches slightly faster than required and starts the round out (flare) over the runway threshold; the airplane floats over the asphalt and is past the halfway point of the runway before it touches down. Another student, on a hot day, lifts the airplane off early; it rises a little, then refuses to climb. In both cases the cause is the same: ground effect.\n\nHere we follow the PHAK's explanation in Chapter 5, and its applications in the AFH, in our own words."
   },
   {
    "type": "text",
    "heading": "ماذا يحدث قرب السطح؟",
-   "text": "الجناح الذي يصنع الرفع يدفع الهواء خلفه إلى الأسفل، وهذا هو التيار الهابط (Downwash). وعند طرفيه يلتف الهواء من تحت الجناح إلى فوقه فيصنع دوامات أطراف الجناح (Wingtip vortices). التيار الهابط يميل الريح النسبية (Relative wind) التي يلقاها الجناح فعلياً، فيميل الرفع قليلاً إلى الخلف، وهذا الميل هو المقاومة المستحثة (Induced drag).\n\nحين يقترب الجناح من الأرض لا يجد الهواء مكاناً كافياً ليتجه إلى الأسفل، فيضعف التيار الهابط وتضعف الدوامات. النتيجة كما يشرحها PHAK: تقل المقاومة المستحثة، ويصنع الجناح رفعاً أكبر عند زاوية الهجوم (Angle of attack) نفسها، أو الرفع نفسه بزاوية هجوم أصغر، وتحتاج دفعاً أقل لتحافظ على السرعة."
+   "heading_en": "What happens near the surface?",
+   "text": "الجناح الذي يصنع الرفع يدفع الهواء خلفه إلى الأسفل، وهذا هو التيار الهابط (Downwash). وعند طرفيه يلتف الهواء من تحت الجناح إلى فوقه فيصنع دوامات أطراف الجناح (Wingtip vortices). التيار الهابط يميل الريح النسبية (Relative wind) التي يلقاها الجناح فعلياً، فيميل الرفع قليلاً إلى الخلف، والمركّبة الخلفية لهذا الرفع المائل هي المقاومة المستحثة (Induced drag).\n\nحين يقترب الجناح من الأرض لا يجد الهواء مكاناً كافياً ليتجه إلى الأسفل، فيضعف التيار الهابط وتضعف الدوامات. النتيجة كما يشرحها PHAK: تقل المقاومة المستحثة، ويصنع الجناح رفعاً أكبر عند زاوية الهجوم (Angle of attack) نفسها، أو الرفع نفسه بزاوية هجوم أصغر، وتحتاج دفعاً أقل لتحافظ على السرعة.",
+   "text_en": "A wing that produces lift pushes the air behind it downward; this is the downwash. At the tips, the air curls from beneath the wing to above it, forming the wingtip vortices. The downwash tilts the relative wind that the wing actually meets, so lift tilts slightly rearward, and the rearward component of this tilted lift is induced drag.\n\nWhen the wing comes close to the ground, the air does not have enough room to move downward, so the downwash weakens, and so do the vortices. The result, as the PHAK explains: induced drag decreases, the wing produces more lift at the same angle of attack, or the same lift at a smaller angle of attack, and you need less thrust to maintain airspeed."
   },
   {
    "type": "text",
    "heading": "متى يبدأ ومتى يقوى؟",
-   "text": "يبدأ التأثير الأرضي حين يقترب الجناح من السطح بمسافة تقارب طول الجناحين من الطرف إلى الطرف، وهو في 172 نحو {{fact:dim.c172_span}}. لكنه ضعيف عند هذا الحد، ويقوى بسرعة كلما اقترب الجناح أكثر، فيكون أوضح في آخر لحظات التسوية وأول لحظات الإقلاع.\n\nوله أثر على الأجهزة أيضاً. يذكر PHAK أن تغيّر جريان الهواء قرب الأرض يغيّر الضغط عند فتحة الضغط الساكن (Static port)، فقد تقرأ السرعة والارتفاع أقل قليلاً داخل التأثير الأرضي، ثم ترتفع القراءة حين تخرج منه. لا تعتمد على شريط السرعة وحده في هذه اللحظات، بل على الوضع والإحساس بالطائرة."
+   "heading_en": "When does it begin, and when does it become strong?",
+   "text": "يبدأ التأثير الأرضي حين يقترب الجناح من السطح بمسافة تقارب طول الجناحين من الطرف إلى الطرف، وهو في 172 نحو {{fact:dim.c172_span}}. لكنه ضعيف عند هذا الحد، ويقوى بسرعة كلما اقترب الجناح أكثر، فيكون أوضح في آخر لحظات التسوية وأول لحظات الإقلاع.\n\nوله أثر على الأجهزة أيضاً. يذكر PHAK أن تغيّر جريان الهواء قرب الأرض يغيّر الضغط عند فتحة الضغط الساكن (Static port)، فقد تقرأ السرعة والارتفاع أقل قليلاً داخل التأثير الأرضي، ثم ترتفع القراءة حين تخرج منه. لا تعتمد على شريط السرعة وحده في هذه اللحظات، بل على الوضع والإحساس بالطائرة.",
+   "text_en": "Ground effect begins when the wing comes within a distance of the surface about equal to the wingspan, tip to tip, which on the 172 is about {{fact:dim.c172_span}}. But it is weak at that height, and it grows quickly as the wing gets closer, so it is most noticeable in the last moments of the flare and the first moments of the takeoff.\n\nIt affects the instruments too. The PHAK notes that the change in airflow near the ground changes the pressure at the static port, so airspeed and altitude may read slightly low inside ground effect, and the readings then rise when you leave it. Do not rely on the airspeed tape alone in these moments; rely on the attitude and the feel of the airplane."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح وطرفاه والقلّابات",
+   "label_en": "Show on the airplane: the wing, its two tips and the flaps",
    "parts": [
     "wing",
     "wingtip",
@@ -46,21 +61,28 @@
   {
    "type": "text",
    "heading": "في الهبوط: الطفو",
-   "text": "في الاقتراب تحمل الطائرة طاقة الحركة. حين تدخل التأثير الأرضي تقل المقاومة فجأة، فإن كانت سرعتك أعلى من المطلوب طفت الطائرة فوق المدرج طويلاً قبل أن تنقص سرعتها. لذلك تأتي دقة سرعة الاقتراب قبل المدرج بكثير: بالقلّابات الكاملة يذكر IM لطائرة 172S سرعة اقتراب {{fact:speed.approach_flaps30}}.\n\nإن طفوت فلا تدفع المقود لتجبر الطائرة على النزول؛ هذا يضع العجلة الأمامية أولاً على المدرج وقد يبدأ تأرجحاً طولياً. حافظ على الوضع وزد السحب تدريجياً مع نقص السرعة، والخانق في أدناه. وإن كان المدرج المتبقي لا يكفي فأعد المحاولة. التسوية والملامسة (Touchdown) مفصلتان في الدرس P077."
+   "heading_en": "On landing: floating",
+   "text": "في الاقتراب تحمل الطائرة طاقة الحركة. حين تدخل التأثير الأرضي تقل المقاومة فجأة، فإن كانت سرعتك أعلى من المطلوب طفت الطائرة فوق المدرج طويلاً قبل أن تنقص سرعتها. لذلك تأتي دقة سرعة الاقتراب قبل المدرج بكثير: بالقلّابات الكاملة يذكر IM لطائرة 172S سرعة اقتراب {{fact:speed.approach_flaps30}}.\n\nإن طفوت فلا تدفع المقود لتجبر الطائرة على النزول؛ هذا يضع العجلة الأمامية أولاً على المدرج وقد يبدأ تأرجحاً طولياً. حافظ على الوضع وزد السحب تدريجياً مع نقص السرعة، والخانق في أدناه. وإن كان المدرج المتبقي لا يكفي فأعد المحاولة. التسوية والملامسة (Touchdown) مفصلتان في الدرس P077.",
+   "text_en": "On the approach the airplane carries kinetic energy. When it enters ground effect, drag suddenly decreases, so if your airspeed is higher than required, the airplane floats over the runway for a long time before its airspeed bleeds off. That is why an accurate approach speed matters long before the runway: with full flaps, the IM for the 172S gives an approach speed of {{fact:speed.approach_flaps30}}.\n\nIf you float, do not push the control wheel forward to force the airplane down; that puts the nosewheel on the runway first and can start porpoising. Hold the attitude and increase the back pressure gradually as the airspeed decreases, with the throttle at idle. If the remaining runway is not enough, go around. The flare and the touchdown are covered in detail in lesson P077."
   },
   {
    "type": "text",
    "heading": "في الإقلاع: الارتفاع المبكر",
-   "text": "لأن الطائرة تحتاج رفعاً ودفعاً أقل قرب الأرض، قد ترتفع عن المدرج قبل السرعة الموصى بها إن سحبت المقود مبكراً. ما دامت قريبة من الأرض تطير، لكن حين تصعد وتخرج من التأثير الأرضي تزيد المقاومة المستحثة، وتحتاج زاوية هجوم أكبر للرفع نفسه، ودفعاً أكبر. يذكر PHAK أيضاً أن الطائرة تميل إلى رفع أنفها قليلاً عند الخروج منه.\n\nإن كانت السرعة غير كافية، أو القدرة محدودة بسبب الحرارة والارتفاع الكثافي (Density altitude) أو الوزن الكبير، فقد تهبط الطائرة إلى المدرج ثانية أو تقترب من الانهيار الهوائي. الحل أن تقلع بالسرعة الموصى بها في POH، لا قبلها."
+   "heading_en": "On takeoff: the premature liftoff",
+   "text": "لأن الطائرة تحتاج رفعاً ودفعاً أقل قرب الأرض، قد ترتفع عن المدرج قبل السرعة الموصى بها إن سحبت المقود مبكراً. ما دامت قريبة من الأرض تطير، لكن حين تصعد وتخرج من التأثير الأرضي تزيد المقاومة المستحثة، وتحتاج زاوية هجوم أكبر للرفع نفسه، ودفعاً أكبر. يذكر PHAK أيضاً أن الطائرة تميل إلى رفع أنفها قليلاً عند الخروج منه.\n\nإن كانت السرعة غير كافية، أو كان الأداء محدوداً بسبب الحرارة والارتفاع الكثافي (Density altitude) أو الوزن الكبير، فقد تهبط الطائرة إلى المدرج ثانية أو تقترب من الانهيار الهوائي. الحل أن تقلع بالسرعة الموصى بها في POH، لا قبلها.",
+   "text_en": "Because the airplane needs less lift and thrust near the ground, it may lift off the runway before the recommended speed if you pull the control wheel back too early. As long as it stays close to the ground it flies, but when it climbs out of ground effect, induced drag increases, and it needs a higher angle of attack for the same lift, and more thrust. The PHAK also notes that the airplane tends to pitch nose-up slightly as it leaves ground effect.\n\nIf the airspeed is not enough, or the performance is limited because of heat and high density altitude or a heavy weight, the airplane may settle back onto the runway or approach a stall. The solution is to lift off at the speed recommended in the POH, not before it."
   },
   {
    "type": "text",
    "heading": "الاستفادة منه: الإقلاع من أرض لينة",
-   "text": "في المدرج العشبي أو الرملي يقاوم السطح العجلات. يصف AFH تقنية تستفيد من التأثير الأرضي: ترفع الطائرة عن السطح بأقل سرعة ممكنة، ثم تخفض الأنف قليلاً لتبقى طائرة قريبة من الأرض بلا مقاومة العجلات، حتى تتسارع إلى سرعة أفضل زاوية صعود {{fact:speed.vx_sl}} أو أفضل معدل صعود {{fact:speed.vy_sl}} عند مستوى البحر، ثم تصعد. التفاصيل في الدرس P079."
+   "heading_en": "Using it: the soft-field takeoff",
+   "text": "في المدرج العشبي أو الرملي يقاوم السطح العجلات. يصف AFH تقنية تستفيد من التأثير الأرضي: ترفع الطائرة عن السطح بأقل سرعة ممكنة، ثم تخفض الأنف قليلاً لتبقى طائرة قريبة من الأرض بلا مقاومة العجلات، حتى تتسارع إلى سرعة أفضل زاوية صعود {{fact:speed.vx_sl}} أو أفضل معدل صعود {{fact:speed.vy_sl}} عند مستوى البحر، ثم تصعد. التفاصيل في الدرس P079.",
+   "text_en": "On a grass or sand runway, the surface resists the wheels. The AFH describes a technique that uses ground effect: you lift the airplane off the surface at the lowest possible airspeed, then lower the nose slightly to stay airborne close to the ground, free of the wheels' drag, until it accelerates to the best angle-of-climb speed, {{fact:speed.vx_sl}}, or the best rate-of-climb speed, {{fact:speed.vy_sl}}, at sea level, and then you climb. The details are in lesson P079."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريطا السرعة والارتفاع",
+   "label_en": "Show in the cockpit: the airspeed and altitude tapes",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -71,17 +93,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "لا تخدعك الطائرة الطافية",
-   "text": "ارتفاع الطائرة عن الأرض لا يعني أنها قادرة على الصعود. في يوم حار أو بوزن كبير أو على مدرج مرتفع، تحقق من الأداء في POH قبل الإقلاع. وإن ارتفعت الطائرة ولم تتسارع، فلا تسحب المقود لتجبرها على الصعود؛ ابقَ قريباً من الأرض لتتسارع إن كان أمامك مجال آمن، أو أعدها إلى المدرج ما دام طوله يسمح."
+   "title_en": "Do not be fooled by a floating airplane",
+   "text": "ارتفاع الطائرة عن الأرض لا يعني أنها قادرة على الصعود. في يوم حار أو بوزن كبير أو على مدرج مرتفع، تحقق من الأداء في POH قبل الإقلاع. وإن ارتفعت الطائرة ولم تتسارع، فلا تسحب المقود لتجبرها على الصعود؛ ابقَ قريباً من الأرض لتتسارع إن كان أمامك مجال آمن، أو أعدها إلى المدرج ما دام طوله يسمح.",
+   "text_en": "An airplane that is off the ground is not necessarily able to climb. On a hot day, at a high weight or on a high-elevation runway, check the performance in the POH before takeoff. If the airplane lifts off and does not accelerate, do not pull the control wheel back to force it to climb; stay close to the ground so it can accelerate if there is safe room ahead, or put it back on the runway while enough runway remains."
   },
   {
    "type": "check",
    "q_ar": "أنهيت التسوية فوق المدرج، والطائرة تطفو ولا تنزل. ما الذي لا يجب أن تفعله؟",
-   "a_ar": "لا يجب أن تدفع المقود لتجبرها على الملامسة. ذلك يضع العجلة الأمامية أولاً وقد يسبب ارتدادات. حافظ على الوضع وزد السحب تدريجياً، أو أعد المحاولة إن لم يكفِ المدرج."
+   "q_en": "You have completed the flare over the runway, and the airplane is floating and not coming down. What must you not do?",
+   "a_ar": "لا يجب أن تدفع المقود لتجبرها على الملامسة. ذلك يضع العجلة الأمامية أولاً وقد يسبب ارتدادات. حافظ على الوضع وزد السحب تدريجياً، أو أعد المحاولة إن لم يكفِ المدرج.",
+   "a_en": "You must not push the control wheel forward to force it to touch down. That puts the nosewheel down first and may cause bounces. Hold the attitude and increase the back pressure gradually, or go around if the runway is not long enough."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "قرب السطح يضعف التيار الهابط ودوامات الأطراف، فتقل المقاومة المستحثة ويصنع الجناح رفعاً أكبر بالزاوية نفسها. لذلك تطفو الطائرة إن هبطت بسرعة زائدة، وقد ترتفع مبكراً في الإقلاع ثم تعجز عن الصعود. اضبط سرعتك في الاقتراب، وأقلع بالسرعة الموصى بها، واستعمل التأثير الأرضي عمداً فقط في الإقلاع من أرض لينة. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "قرب السطح يضعف التيار الهابط ودوامات الأطراف، فتقل المقاومة المستحثة ويصنع الجناح رفعاً أكبر بالزاوية نفسها. لذلك تطفو الطائرة إن هبطت بسرعة زائدة، وقد ترتفع مبكراً في الإقلاع ثم تعجز عن الصعود. اضبط سرعتك في الاقتراب، وأقلع بالسرعة الموصى بها، واستعمل التأثير الأرضي عمداً فقط في الإقلاع من أرض لينة. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Near the surface, the downwash and the wingtip vortices weaken, so induced drag decreases and the wing produces more lift at the same angle. That is why the airplane floats if you land with excess airspeed, and why it may lift off early on takeoff and then be unable to climb. Control your airspeed on the approach, lift off at the recommended speed, and use ground effect deliberately only on a soft-field takeoff. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -116,58 +144,98 @@
  "quiz": [
   {
    "q_ar": "ما السبب الرئيسي لنقص المقاومة المستحثة داخل التأثير الأرضي؟",
+   "q_en": "What is the main reason induced drag decreases inside ground effect?",
    "choices_ar": [
     "زيادة كثافة الهواء قرب الأرض",
     "ضعف التيار الهابط ودوامات أطراف الجناح بسبب قرب السطح",
     "زيادة قدرة المحرك قرب الأرض",
     "انخفاض وزن الطائرة قرب الأرض"
    ],
+   "choices_en": [
+    "Air density increases near the ground",
+    "The downwash and the wingtip vortices weaken because the surface is close",
+    "Engine power increases near the ground",
+    "The airplane's weight decreases near the ground"
+   ],
    "answer": 1,
-   "explain_ar": "السطح يحدّ من اتجاه الهواء إلى الأسفل، فيضعف التيار الهابط والدوامات، فيقل ميل الرفع إلى الخلف أي المقاومة المستحثة. الكثافة والقدرة والوزن لا تتغير بسبب القرب من الأرض."
+   "explain_ar": "السطح يحدّ من اتجاه الهواء إلى الأسفل، فيضعف التيار الهابط والدوامات، فيقل ميل الرفع إلى الخلف أي المقاومة المستحثة. الكثافة والقدرة والوزن لا تتغير بسبب القرب من الأرض.",
+   "explain_en": "The surface limits how far the air can move downward, so the downwash and the vortices weaken, and the rearward tilt of lift, that is, induced drag, decreases. Density, power and weight do not change because of nearness to the ground."
   },
   {
    "q_ar": "اقتربت بسرعة أعلى من سرعة الاقتراب المطلوبة. ماذا تتوقع حين تدخل التأثير الأرضي؟",
+   "q_en": "You approached at an airspeed higher than the required approach speed. What do you expect when you enter ground effect?",
    "choices_ar": [
     "ملامسة مبكرة قبل نقطة التصويب",
     "انهياراً هوائياً مفاجئاً فوق المدرج",
     "زيادة كبيرة في المقاومة توقف الطائرة بسرعة",
     "طفواً طويلاً فوق المدرج قبل الملامسة"
    ],
+   "choices_en": [
+    "An early touchdown before the aiming point",
+    "A sudden stall over the runway",
+    "A large increase in drag that stops the airplane quickly",
+    "A long float over the runway before touchdown"
+   ],
    "answer": 3,
-   "explain_ar": "داخل التأثير الأرضي تقل المقاومة، فتحتاج الطاقة الزائدة وقتاً أطول لتُستهلك، فتطفو الطائرة وتلمس المدرج بعيداً."
+   "explain_ar": "داخل التأثير الأرضي تقل المقاومة، فتحتاج الطاقة الزائدة وقتاً أطول لتُستهلك، فتطفو الطائرة وتلمس المدرج بعيداً.",
+   "explain_en": "Inside ground effect drag decreases, so the excess energy takes longer to dissipate; the airplane floats and touches down far along the runway."
   },
   {
    "q_ar": "رفعت الطائرة عن المدرج مبكراً بسرعة أقل من الموصى بها. ماذا يحدث حين تصعد خارج التأثير الأرضي؟",
+   "q_en": "You lifted the airplane off the runway early, below the recommended speed. What happens when you climb out of ground effect?",
    "choices_ar": [
     "تزيد المقاومة المستحثة وتحتاج زاوية هجوم ودفعاً أكبر، فقد تهبط ثانية أو تقترب من الانهيار",
     "تقل المقاومة فتتسارع الطائرة تلقائياً",
     "لا يتغير شيء لأن التأثير الأرضي لا يؤثر في الإقلاع",
     "ترتفع سرعة الانهيار إلى الضعف"
    ],
+   "choices_en": [
+    "Induced drag increases and you need a higher angle of attack and more thrust, so the airplane may settle back or approach a stall",
+    "Drag decreases, so the airplane accelerates by itself",
+    "Nothing changes, because ground effect plays no part in the takeoff",
+    "The stall speed doubles"
+   ],
    "answer": 0,
-   "explain_ar": "الخروج من التأثير الأرضي يعيد المقاومة المستحثة كاملة، فتحتاج زاوية هجوم أكبر للرفع نفسه ودفعاً أكبر. بسرعة غير كافية أو قدرة محدودة قد لا تصعد الطائرة."
+   "explain_ar": "الخروج من التأثير الأرضي يعيد المقاومة المستحثة كاملة، فتحتاج زاوية هجوم أكبر للرفع نفسه ودفعاً أكبر. بسرعة غير كافية أو قدرة محدودة قد لا تصعد الطائرة.",
+   "explain_en": "Leaving ground effect brings back the full induced drag, so you need a higher angle of attack for the same lift, and more thrust. With too little airspeed or limited power, the airplane may not climb."
   },
   {
    "q_ar": "في الإقلاع من أرض لينة، لماذا تبقى الطائرة قريبة من الأرض بعد ارتفاعها عن السطح؟",
+   "q_en": "On a soft-field takeoff, why does the airplane stay close to the ground after lifting off the surface?",
    "choices_ar": [
     "لتتجنب الريح فوق المدرج",
     "لتقلل استهلاك الوقود",
     "لتتسارع داخل التأثير الأرضي بلا مقاومة العجلات حتى تبلغ سرعة الصعود",
     "لأن الأجهزة لا تعمل قبل ارتفاع معين"
    ],
+   "choices_en": [
+    "To avoid the wind over the runway",
+    "To reduce fuel consumption",
+    "To accelerate inside ground effect, free of the wheels' drag, until it reaches climb speed",
+    "Because the instruments do not work below a certain height"
+   ],
    "answer": 2,
-   "explain_ar": "الطائرة ترتفع بأقل سرعة ممكنة لتتخلص من مقاومة السطح اللين، ثم تبقى قريبة من الأرض حيث المقاومة المستحثة أقل، فتتسارع حتى سرعة الصعود المطلوبة ثم تصعد."
+   "explain_ar": "الطائرة ترتفع بأقل سرعة ممكنة لتتخلص من مقاومة السطح اللين، ثم تبقى قريبة من الأرض حيث المقاومة المستحثة أقل، فتتسارع حتى سرعة الصعود المطلوبة ثم تصعد.",
+   "explain_en": "The airplane lifts off at the lowest possible airspeed to get rid of the drag of the soft surface, then stays close to the ground, where induced drag is lower, and accelerates to the required climb speed before it climbs."
   },
   {
    "q_ar": "حسب PHAK، كيف قد تتغير قراءة السرعة حين تخرج الطائرة من التأثير الأرضي بعد الإقلاع؟",
+   "q_en": "According to the PHAK, how may the airspeed reading change when the airplane leaves ground effect after takeoff?",
    "choices_ar": [
     "تنخفض القراءة فجأة إلى الصفر",
     "قد ترتفع القراءة قليلاً لأن الضغط عند فتحة الضغط الساكن يتغير",
     "لا تتغير القراءة أبداً",
     "تتأرجح القراءة بين القوسين الأبيض والأخضر"
    ],
+   "choices_en": [
+    "The reading suddenly drops to zero",
+    "The reading may rise slightly, because the pressure at the static port changes",
+    "The reading never changes",
+    "The reading swings between the white and green arcs"
+   ],
    "answer": 1,
-   "explain_ar": "قرب الأرض قد يرتفع الضغط عند فتحة الضغط الساكن فتقرأ السرعة أقل قليلاً، وحين تخرج الطائرة من التأثير الأرضي يعود الضغط فترتفع القراءة قليلاً."
+   "explain_ar": "قرب الأرض قد يرتفع الضغط عند فتحة الضغط الساكن فتقرأ السرعة أقل قليلاً، وحين تخرج الطائرة من التأثير الأرضي يعود الضغط فترتفع القراءة قليلاً.",
+   "explain_en": "Near the ground the pressure at the static port may rise, so the airspeed reads slightly low; when the airplane leaves ground effect the pressure returns to normal and the reading rises slightly."
   }
  ],
  "sources": [

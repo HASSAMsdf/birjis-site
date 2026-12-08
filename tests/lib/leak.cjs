@@ -7,9 +7,11 @@
 //   - \uXXXX escapes are decoded (esbuild's default ASCII output hides Arabic that way).
 const zlib = require("zlib");
 // lesson bodies (objectives, quiz choices and explanations), the detailed part card (description, location, inspection, pilot notes) and the
-// cockpit's subscriber modes (content/c172/cockpit-modes.json: checklist phases and steps, simulation and failure explanations)
-const PAID_FIELDS = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
+// cockpit's subscriber modes (content/c172/cockpit-modes.json: checklist phases and steps, simulation and failure explanations), and the
+// English sibling of each (objectives_en …, CLAUDE.md: a *_en field is paid exactly where its Arabic is)
+const PAID_AR = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
   "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar"];
+const PAID_FIELDS = [...PAID_AR, ...PAID_AR.map((k) => k.replace(/_ar$/, "_en"))];
 const TRIP = new RegExp(`BIRJIS_C172_REVIEW|(?<![.\\w$])(["']?)(?:${PAID_FIELDS.join("|")})\\1\\s*:`);
 const unescapeJs = (t) => t.replace(/\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4})/g, (m, a, b) => { const c = parseInt(a || b, 16); return c <= 0x10ffff ? String.fromCodePoint(c) : m; });
 // every z:"<base64>" with an n: or zn: byte count next to it (before or after, as {n:1,z:"…"} and {z:"…",zn:1} both occur)
@@ -33,4 +35,16 @@ const expand = (txt, stats) => expandParts(txt, 3, stats).join("\n");
 // the tripwire hits in a text as it is (hitsIn) or with its payloads opened and escapes decoded (tripHits): a snippet each, [] when clean
 const hitsIn = (t) => [...t.matchAll(new RegExp(TRIP.source, "g"))].map((m) => t.slice(Math.max(0, m.index - 30), m.index + m[0].length + 10).replace(/\s+/g, " "));
 const tripHits = (txt, stats) => expandParts(txt, 3, stats).flatMap(hitsIn);
-module.exports = { PAID_FIELDS, TRIP, payloads, expandParts, expand, hitsIn, tripHits, unescapeJs };
+// many probes over big texts at once (thousands of sentences over the 8 MB page): a rolling hash of each probe's first W characters is
+// looked up at every position of each text, and a match is then compared in full. Returns [[probe index, text index], ...], each probe once
+// per text; a probe shorter than W is never found (callers keep probes of W characters or more).
+function probeHits(texts, probes, W = 30) {
+  const B = 131, map = new Map(), out = []; let BW = 1; for (let i = 0; i < W - 1; i++) BW = Math.imul(BW, B) >>> 0;
+  const h0 = (s) => { let h = 0; for (let i = 0; i < W; i++) h = (Math.imul(h, B) + s.charCodeAt(i)) >>> 0; return h; };
+  probes.forEach((p, i) => { if (typeof p !== "string" || p.length < W) return; const h = h0(p); if (!map.has(h)) map.set(h, []); map.get(h).push(i); });
+  texts.forEach((t, ti) => { if (typeof t !== "string" || t.length < W) return; const seen = new Set(); let h = h0(t);
+    for (let i = 0; ; i++) { const c = map.get(h); if (c) for (const pi of c) if (!seen.has(pi) && t.startsWith(probes[pi], i)) { seen.add(pi); out.push([pi, ti]); }
+      if (i + W >= t.length) break; h = (Math.imul((h - Math.imul(t.charCodeAt(i), BW)) >>> 0, B) + t.charCodeAt(i + W)) >>> 0; } });
+  return out;
+}
+module.exports = { PAID_FIELDS, TRIP, payloads, expandParts, expand, hitsIn, tripHits, unescapeJs, probeHits };

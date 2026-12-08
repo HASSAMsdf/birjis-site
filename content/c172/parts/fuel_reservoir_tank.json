@@ -7,8 +7,11 @@
  "name_ar": "خزان الوقود الاحتياطي الصغير",
  "name_en": "Fuel reservoir tank",
  "function_ar": "وعاء صغير تحت أرضية المقصورة بعد منتقي الوقود، يبقي خط التغذية ممتلئاً ويجمع الماء والرواسب لتصريفها.",
+ "function_en": "A small container under the cabin floor, after the fuel selector, that keeps the feed line full and collects water and sediment so they can be drained.",
  "description_ar": "خزان الوقود الاحتياطي (Fuel reservoir tank, ATA 28) وعاء صغير تحت أرضية المقصورة، يأتي في المسار بعد صمام الانتقاء وقبل المضخة الإضافية، حسب وصف دليل المعلومات لنظام 172S. وهو ليس خزاناً ثالثاً تُخطط عليه الرحلة، فكل التخطيط على الوقود القابل للاستعمال في الجناحين. وظيفته أن يبقى خط التغذية إلى المحرك ممتلئاً: فإن انكشف مخرج الخزان في الجناح لحظات، كما قد يحدث في الانزلاق الطويل أو الاضطراب مع وقود قليل، وجد المحرك وقوداً في الخزان الاحتياطي حتى يعود الوقود إلى المخرج، فيقل دخول الهواء إلى الخطوط. ولأنه من أخفض أجزاء النظام قبل المحرك يتجمع فيه الماء والرواسب، فله صمام تصريف سريع تحت جسم الطائرة يدخل ضمن نقاط أخذ العينات قبل الطيران. ويذكر كتاب هيكل الطائرة في فصل نظام الوقود أن الأنظمة تُصمم كي يُصرَّف الماء والشوائب من أخفض النقاط. ولا يغني هذا الخزان عن إدارة الوقود الصحيحة؛ فإن فرغ الخزان المختار توقف المحرك بعد قليل. مثال من الهنجر: عينة الخزان الاحتياطي فيها رواسب سوداء دقيقة بعد إصلاح في أحد الخزانين، فيصرّفه الفني ويفحص المصفاة، ثم يبحث عن المصدر داخل الخزان المصلَح.",
+ "description_en": "The fuel reservoir tank (ATA 28) is a small container under the cabin floor that comes in the fuel path after the selector valve and before the auxiliary pump, according to the Information Manual's description of the 172S system. It is not a third tank to plan a flight on; all planning is based on the usable fuel in the two wings. Its job is to keep the feed line to the engine full: if the outlet of a wing tank is uncovered for a few moments, as can happen in a prolonged slip or in turbulence with little fuel, the engine still finds fuel in the reservoir tank until fuel returns to the outlet, so less air gets into the lines. Because it is one of the lowest points of the system before the engine, water and sediment collect in it, so it has a quick-drain valve under the fuselage that is one of the sampling points before flight. The Airframe Handbook, in its chapter on the fuel system, notes that systems are designed so that water and contaminants are drained from the lowest points. This tank is no substitute for correct fuel management: if the selected tank runs dry, the engine stops shortly afterward. A hangar example: the reservoir tank sample shows fine black sediment after a repair to one of the two tanks, so the technician drains it and inspects the strainer, then looks for the source inside the repaired tank.",
  "location_ar": "تحت أرضية المقصورة في الجزء الأمامي من جسم الطائرة، بين منتقي الوقود والجدار الناري، وصمام تصريفه تحت جسم الطائرة.",
+ "location_en": "Under the cabin floor in the forward fuselage, between the fuel selector and the firewall; its drain valve is under the fuselage.",
  "mesh_nodes": [
   "fuel_reservoir_tank"
  ],
@@ -35,10 +38,21 @@
   "إن ظهرت رواسب أو ماء في عيناته بشكل متكرر فافحص المصفاة والخزانين ومصدر الوقود، وسجّل النتائج.",
   "بعد أي عمل على الخطوط حوله تأكد من خروج الهواء من النظام ومن عدم التسرب في التشغيل، بالطريقة التي يحددها الدليل."
  ],
+ "inspection_en": [
+  "Inspect the drain valve under the fuselage: it closes fully and does not drip, with no seepage or corrosion around it.",
+  "When the floor panels are open, inspect the tank, its connections, its vent line and its mounting for leaks, corrosion and chafing.",
+  "If sediment or water shows up in its samples repeatedly, inspect the strainer, both tanks and the fuel source, and record the findings.",
+  "After any work on the lines around it, make sure all air is out of the system and that nothing leaks with the engine running, by the method the manual specifies."
+ ],
  "pilot_notes_ar": [
   "خذ عينة من صمام تصريف الخزان الاحتياطي ضمن نقاط التصريف التي تحددها قائمة POH قبل كل رحلة.",
   "لا تحسب الخزان الاحتياطي وقوداً إضافياً؛ خطط بالوقود القابل للاستعمال فقط.",
   "مع وقود قليل في الخزان المختار تجنب الانزلاق الجانبي الطويل حسب POH، فالخزان الاحتياطي يغطي لحظات فقط."
+ ],
+ "pilot_notes_en": [
+  "Take a sample from the reservoir tank drain valve, as one of the drain points the POH checklist specifies, before every flight.",
+  "Do not count the reservoir tank as extra fuel; plan with usable fuel only.",
+  "With little fuel in the selected tank, avoid prolonged sideslips as the POH directs; the reservoir tank covers only a few moments."
  ],
  "related": [
   "fuel_selector_valve",

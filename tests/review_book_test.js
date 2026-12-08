@@ -37,6 +37,14 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     `atlas.html: the review payload holds the 200 lessons with their facts, glossary terms and sources (${nL} lessons, ${RVP.lessons ? Object.keys(RVP.lessons.glossary).length : 0} terms)`);
   ok(nC === 100 && Object.values(RVP.parts.parts).every((P) => typeof P.description_ar === 'string' && P.description_ar.length > 80), `atlas.html: the review payload holds the 100 detailed part cards (${nC})`);
   ok(!!RVP.ck && RVP.ck.checklist.length === CKSRC.checklist.length && RVP.ck.checklist[0].step_ar === CKSRC.checklist[0].step_ar && typeof RVP.ck.fail_intro_ar === 'string', `atlas.html: the review payload holds the cockpit mode texts (${RVP.ck ? RVP.ck.checklist.length : 0} checklist steps)`);
+  // the English of the paid texts (*_en, CLAUDE.md) travels with its Arabic into this private copy, every one as the content file has it
+  { const ens = (o, p = '$', out = []) => { if (Array.isArray(o)) o.forEach((x, i) => ens(x, p + '[' + i + ']', out)); else if (o && typeof o === 'object') for (const k of Object.keys(o)) { if (/_en$/.test(k) && k !== 'title_en' && k !== 'name_en') out.push(p + '.' + k + '=' + JSON.stringify(o[k])); else ens(o[k], p + '.' + k, out); } return out; };
+    const rdc = (f) => JSON.parse(fs.readFileSync(ROOT + '/' + f, 'utf8')), bad = []; let n = 0;
+    for (const t of ['engineer', 'pilot']) for (const f of fs.readdirSync(ROOT + '/content/c172/lessons/' + t).filter((x) => x.endsWith('.json'))) { const L = rdc(`content/c172/lessons/${t}/${f}`), a = ens(L), b = RVP.lessons ? ens(RVP.lessons.lessons[L.id] || {}) : []; n += a.length; if (a.join() !== b.join()) bad.push(L.id); }
+    for (const f of fs.readdirSync(ROOT + '/content/c172/parts').filter((x) => x.endsWith('.json'))) { const P = rdc('content/c172/parts/' + f), a = ens(P), b = RVP.parts ? ens(RVP.parts.parts[P.id] || {}) : []; n += a.length; if (a.join() !== b.join()) bad.push(P.id); }
+    { const a = ens({ checklist: CKSRC.checklist, failures: CKSRC.failures, sim_intro_en: CKSRC.sim_intro_en, sim_realign_en: CKSRC.sim_realign_en, fail_intro_en: CKSRC.fail_intro_en }).filter((x) => !/=undefined$/.test(x));
+      const b = RVP.ck ? ens({ checklist: RVP.ck.checklist, failures: RVP.ck.failures, sim_intro_en: RVP.ck.sim_intro_en, sim_realign_en: RVP.ck.sim_realign_en, fail_intro_en: RVP.ck.fail_intro_en }).filter((x) => !/=undefined$/.test(x)) : []; n += a.length; if (a.join() !== b.join()) bad.push('cockpit modes'); }
+    ok(!bad.length, `atlas.html: the review payload carries every English text of the lessons, part cards and cockpit modes as the content files have it (${n} today) ${bad.slice(0, 6).join(' ')}`); }
   ok(/<\/script>\n<script>\/\* the owner's private review copy only[^\n]*\nwindow\.BIRJIS_C172_REVIEW=\{lessons:\{n:\d+,z:"/.test(AT) && (AT.match(/<\/script>/g) || []).length === (fs.readFileSync(ROOT + '/dist/aircraft-atlas.html', 'utf8').match(/<\/script>/g) || []).length + 2 && LEAK.tripHits(AT).length > 0,
     'atlas.html: the payload is its own script right after the app\'s, and the leak tripwire sees inside it');
   // every page of both copies stays far below the artifact limit (16 MB)
@@ -214,6 +222,13 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       const plain = ROOT + '/dist/aircraft-atlas.html', trips = [...files.map((f) => ['dist/app/' + f, app[f]]), ...(fs.existsSync(plain) ? [['dist/aircraft-atlas.html', fs.readFileSync(plain, 'utf8')]] : [])]
         .flatMap(([f, t]) => LEAK.tripHits(t).map((h) => `${f}: ${h}`));
       ok(fs.existsSync(plain) && !trips.length, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key (${LEAK.PAID_FIELDS.join(', ')}) in dist/app or dist/aircraft-atlas.html ${trips.slice(0, 3).join(' | ')}`);
+      // the paragraphs above come from the Arabic review book: the English of every kind is probed too (tests/lib/en_probes.cjs: each *_en
+      // sentence of the lessons, the free ones included since this copy carries no lesson text, of the part cards and of the cockpit modes),
+      // in each file as it is, its payloads opened, and its text without tags
+      { const EP = require('./lib/en_probes.cjs')({ free: true }), ET = EP.probes.map((p) => p[2]), raws = [...files.map((f) => ['dist/app/' + f, app[f]]), ...(fs.existsSync(plain) ? [['dist/aircraft-atlas.html', fs.readFileSync(plain, 'utf8')]] : [])];
+        const texts = raws.flatMap(([f, t]) => { const x = LEAK.expand(t); return [[f, x], [f + ' (text)', flat(x)]]; }), hits = LEAK.probeHits(texts.map((x) => x[1]), ET);
+        ok(ET.length > 15000 && ['text_en', 'items_en', 'q_en', 'choices_en', 'explain_en', 'objectives_en', 'description_en', 'inspection_en', 'step_en'].every((k) => EP.kinds.includes(k)) && !hits.length,
+          `dist/app and dist/aircraft-atlas.html hold no paid Cessna English (${ET.length} sentences of ${EP.kinds.length} *_en kinds) ${hits.slice(0, 3).map(([pi, ti]) => `${EP.probes[pi][0]} ${EP.probes[pi][1]} in ${texts[ti][0]}: «${ET[pi].slice(0, 40)}»`).join(' | ')}`); }
       // the markup of the two new pages (their styles hold the site's .badge-draft class, unused), and the app's links
       const markup = (h) => h.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '');
       const bad = [...['c172.html', 'lessons.html'].filter((f) => /نسخة المراجعة|مسودة|قيد المراجعة|class="badge-draft"|href="index\.html#|href="atlas\.html"/.test(markup(app[f]))),

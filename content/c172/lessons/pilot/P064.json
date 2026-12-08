@@ -15,21 +15,33 @@
   "أن يعيد قراءة التعليمات التي تجب إعادتها، وخاصة تعليمات الانتظار قبل المدرج.",
   "أن يميّز متى يُعدّ الاتصال الثنائي قائماً قبل دخول مجال يتطلبه، والفرق بين Contact وMonitor."
  ],
+ "objectives_en": [
+  "Put the initial call to any ATC facility in the right order: who you are calling, who you are, where you are, and what you want.",
+  "Use the phonetic alphabet, number pronunciation and standard words such as Roger, Wilco and Unable correctly.",
+  "Read back the instructions that must be read back, especially hold short instructions.",
+  "Recognize when two-way communication is established before entering airspace that requires it, and the difference between Contact and Monitor."
+ ],
  "summary_ar": "كيف تتكلم مع المراقبة الجوية بعبارات قصيرة واضحة: جهات المراقبة ونشرة المعلومات الآلية، وترتيب النداء، والأبجدية الصوتية ونطق الأرقام، والكلمات المعيارية، وإعادة القراءة، ومتى يُعد الاتصال قائماً، وأخطاء الراديو الشائعة.",
+ "summary_en": "How to talk to air traffic control in short, clear phrases: ATC facilities and the automated information broadcast, the order of a call, the phonetic alphabet and number pronunciation, standard words, readback, when communication is established, and common radio mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا لغة مختصرة؟",
-   "text": "التردد الواحد يتقاسمه البرج وعشرات الطائرات، ولا يستطيع أن يتكلم عليه إلا واحد في كل لحظة. الرسالة الطويلة المرتبكة تحجب غيرك، والكلمة الغامضة قد تُفهم عكس معناها. لذلك وُضعت عبارات معيارية يشرحها AIM في الفصل الرابع، ومعها مسرد مصطلحات الطيار والمراقب. والهدف ثلاثة أشياء: الإيجاز، والوضوح، والتأكد من الفهم."
+   "heading_en": "Why a condensed language?",
+   "text": "التردد الواحد يتقاسمه البرج وعشرات الطائرات، ولا يستطيع أن يتكلم عليه إلا واحد في كل لحظة. الرسالة الطويلة المرتبكة تحجب غيرك، والكلمة الغامضة قد تُفهم عكس معناها. لذلك وُضعت عبارات معيارية يشرحها AIM في الفصل الرابع، ومعها مسرد مصطلحات الطيار والمراقب. والهدف ثلاثة أشياء: الإيجاز، والوضوح، والتأكد من الفهم.",
+   "text_en": "A single frequency is shared by the tower and dozens of aircraft, and only one of them can talk on it at any moment. A long, confused message blocks others, and an ambiguous word may be understood as the opposite of what it means. That is why standard phraseology was established, explained in the fourth chapter of the AIM together with the Pilot/Controller Glossary. The aim is threefold: brevity, clarity, and making sure the message is understood."
   },
   {
    "type": "text",
    "heading": "من تكلم؟",
-   "text": "في المطار ذي البرج تبدأ عادة بنشرة معلومات المطار الآلية (ATIS): تسجيل للطقس والمدرج المستعمل وملاحظات مهمة، يحمل حرفاً من الأبجدية يتغير مع كل تحديث. ثم المراقبة الأرضية (Ground control) للدرج على الممرات، ثم برج المراقبة (Tower) للإقلاع والهبوط وما حول المطار. وبعيداً عن المطار مراقبة الاقتراب أو مركز مراقبة الطرق الجوية، ومحطة خدمات الطيران للمعلومات وخطط الطيران.\n\nأما المطار بلا برج فتعلن فيه على التردد المشترك لإعلان الحركة (CTAF)، وقد تجيبك محطة يونيكوم (UNICOM) بمعلومات، لكنها لا تعطي تصاريح."
+   "heading_en": "Who do you talk to?",
+   "text": "في المطار ذي البرج تبدأ عادة بنشرة معلومات المطار الآلية (ATIS): تسجيل للطقس والمدرج المستعمل وملاحظات مهمة، يحمل حرفاً من الأبجدية يتغير مع كل تحديث. ثم المراقبة الأرضية (Ground control) للدرج على الممرات، ثم برج المراقبة (Tower) للإقلاع والهبوط وما حول المطار. وبعيداً عن المطار مراقبة الاقتراب أو مركز مراقبة الطرق الجوية، ومحطة خدمات الطيران للمعلومات وخطط الطيران.\n\nأما المطار بلا برج فتعلن فيه على التردد المشترك لإعلان الحركة (CTAF)، وقد تجيبك محطة يونيكوم (UNICOM) بمعلومات، لكنها لا تعطي تصاريح.",
+   "text_en": "At a towered airport you usually start with the Automatic Terminal Information Service (ATIS): a recording of the weather, the runway in use and important remarks, identified by a letter of the alphabet that changes with each update. Then comes ground control for taxiing on the taxiways, then the tower for takeoff, landing and the area around the airport. Away from the airport there is approach control or an air route traffic control center, and a flight service station for information and flight plans.\n\nAt an airport without a tower, you make your announcements on the Common Traffic Advisory Frequency (CTAF), and a UNICOM station may answer you with information, but it does not issue clearances."
   },
   {
    "type": "steps",
    "title": "ترتيب النداء الأول",
+   "title_en": "The order of the initial call",
    "items": [
     "استمع قبل أن تتكلم حتى لا تقاطع مراقباً ينتظر رداً، وفكّر في رسالتك كاملة قبل الضغط.",
     "من تنادي: اسم الجهة، مثل برج المطار أو المراقبة الأرضية.",
@@ -37,42 +49,63 @@
     "أين أنت: موقعك وارتفاعك إن كنت في الجو، أو مكانك في الساحة إن كنت على الأرض.",
     "ماذا تريد: طلبك أو نيتك، مع حرف نشرة المعلومات التي استمعت إليها.",
     "ارفع إصبعك عن مفتاح الإرسال (Push-to-talk switch) فوراً، وانتظر الرد."
+   ],
+   "items_en": [
+    "Listen before you talk so you do not interrupt a controller who is waiting for a reply, and think through your whole message before keying the microphone.",
+    "Who you are calling: the name of the facility, such as the airport tower or ground control.",
+    "Who you are: your full aircraft call sign on the first contact.",
+    "Where you are: your position and altitude if you are airborne, or your location on the ramp if you are on the ground.",
+    "What you want: your request or intention, together with the letter of the ATIS broadcast you listened to.",
+    "Release the push-to-talk switch immediately, and wait for the reply."
    ]
   },
   {
    "type": "callout",
    "tone": "tip",
    "title": "مثال افتراضي",
-   "text": "طائرة نداؤها الافتراضي Cessna One Two Three Alpha Bravo على الأرض قرب الساحة تقول: Example Ground, Cessna One Two Three Alpha Bravo, at the flight school ramp, with information Bravo, request taxi for departure. اسم المطار والنداء هنا للتمرين فقط."
+   "title_en": "A hypothetical example",
+   "text": "طائرة نداؤها الافتراضي Cessna One Two Three Alpha Bravo على الأرض قرب الساحة تقول: Example Ground, Cessna One Two Three Alpha Bravo, at the flight school ramp, with information Bravo, request taxi for departure. اسم المطار والنداء هنا للتمرين فقط.",
+   "text_en": "An airplane with the hypothetical call sign Cessna One Two Three Alpha Bravo, on the ground near the ramp, says: Example Ground, Cessna One Two Three Alpha Bravo, at the flight school ramp, with information Bravo, request taxi for departure. The airport name and call sign here are for practice only."
   },
   {
    "type": "text",
    "heading": "الحروف والأرقام",
-   "text": "الحروف تُنطق بالأبجدية الصوتية (Phonetic alphabet): Alfa وBravo وCharlie وغيرها، فلا تختلط الحروف المتشابهة صوتاً. والأرقام تُنطق رقماً رقماً في الترددات والاتجاهات ورموز المرسل المجيب، ويُنطق التسعة Niner حتى لا يُخلط بكلمة أخرى. أما الارتفاعات فتُقال بالآلاف والمئات، والاتجاه دائماً بثلاثة أرقام، والوقت بتوقيت UTC.\n\nلا تختصر نداء طائرتك في أول اتصال، وفي نموذج FAA تستعمل الصيغة المختصرة فقط بعد أن يستعملها المراقب."
+   "heading_en": "Letters and numbers",
+   "text": "الحروف تُنطق بالأبجدية الصوتية (Phonetic alphabet): Alfa وBravo وCharlie وغيرها، فلا تختلط الحروف المتشابهة صوتاً. والأرقام تُنطق رقماً رقماً في الترددات والاتجاهات ورموز المرسل المجيب، ويُنطق التسعة Niner حتى لا يُخلط بكلمة أخرى. أما الارتفاعات فتُقال بالآلاف والمئات، والاتجاه دائماً بثلاثة أرقام، والوقت بتوقيت UTC.\n\nلا تختصر نداء طائرتك في أول اتصال، وفي نموذج FAA تستعمل الصيغة المختصرة فقط بعد أن يستعملها المراقب.",
+   "text_en": "Letters are spoken with the phonetic alphabet: Alfa, Bravo, Charlie and so on, so that letters that sound alike are not confused. Numbers are spoken digit by digit in frequencies, headings and transponder codes, and nine is pronounced Niner so it is not confused with another word. Altitudes, however, are said in thousands and hundreds, a heading always has three digits, and time is given in UTC.\n\nDo not abbreviate your call sign on the first contact; in the FAA model you use the abbreviated form only after the controller has used it."
   },
   {
    "type": "text",
    "heading": "الكلمات المعيارية",
-   "text": "Roger تعني: استلمت رسالتك كلها، ولا تعني الموافقة ولا الإجابة بنعم. Wilco تعني: فهمت وسأنفذ. Affirmative نعم، وNegative لا. Say again كرر. Unable تعني أنك لا تستطيع التنفيذ، وهي حقك بل واجبك حين تكون التعليمات غير آمنة. Standby تعني انتظر، وليست موافقة على طلبك.\n\nوانتبه للفرق بين Contact وMonitor: الأولى تعني أن تنتقل إلى التردد الجديد وتنادي، والثانية أن تنتقل إليه وتستمع دون أن تنادي حتى يُطلب منك."
+   "heading_en": "Standard words",
+   "text": "Roger تعني: استلمت رسالتك كلها، ولا تعني الموافقة ولا الإجابة بنعم. Wilco تعني: فهمت وسأنفذ. Affirmative نعم، وNegative لا. Say again كرر. Unable تعني أنك لا تستطيع التنفيذ، وهي حقك بل واجبك حين تكون التعليمات غير آمنة. Standby تعني انتظر، وليست موافقة على طلبك.\n\nوانتبه للفرق بين Contact وMonitor: الأولى تعني أن تنتقل إلى التردد الجديد وتنادي، والثانية أن تنتقل إليه وتستمع دون أن تنادي حتى يُطلب منك.",
+   "text_en": "Roger means: I have received all of your message. It does not mean approval, and it does not mean yes. Wilco means: I understand and will comply. Affirmative is yes, and Negative is no. Say again means repeat. Unable means you cannot comply, and saying it is your right, indeed your duty, when the instructions are unsafe. Standby means wait, and it is not approval of your request.\n\nNote the difference between Contact and Monitor: the first means switch to the new frequency and call, and the second means switch to it and listen without calling until you are asked to."
   },
   {
    "type": "text",
    "heading": "إعادة القراءة",
-   "text": "إعادة القراءة (Readback) هي أن تكرر التعليمات المهمة بكلماتها، ثم نداء طائرتك، ليسمع المراقب ما فهمته ويصحح الخطأ في الحال. أعد قراءة تعيين المدرج، وتعليمات الانتظار قبل المدرج (Hold short instruction)، وتصاريح الدخول إلى المدرج أو عبوره أو الإقلاع أو الهبوط، والارتفاعات والاتجاهات والترددات ورموز المرسل المجيب.\n\nكلمة Roger لا تكفي أبداً رداً على تعليمات الانتظار قبل المدرج. وفي نموذج FAA تُلزم اللائحة 91.123 قائد الطائرة (Pilot in command, PIC) باتباع التصريح الذي قبله، فإن لم تفهمه فاسأل قبل أن تنفذ."
+   "heading_en": "Readback",
+   "text": "إعادة القراءة (Readback) هي أن تكرر التعليمات المهمة بكلماتها، ثم نداء طائرتك، ليسمع المراقب ما فهمته ويصحح الخطأ في الحال. أعد قراءة تعيين المدرج، وتعليمات الانتظار قبل المدرج (Hold short instruction)، وتصاريح الدخول إلى المدرج أو عبوره أو الإقلاع أو الهبوط، والارتفاعات والاتجاهات والترددات ورموز المرسل المجيب.\n\nكلمة Roger لا تكفي أبداً رداً على تعليمات الانتظار قبل المدرج. وفي نموذج FAA تُلزم اللائحة 91.123 قائد الطائرة (Pilot in command, PIC) باتباع التصريح الذي قبله، فإن لم تفهمه فاسأل قبل أن تنفذ.",
+   "text_en": "A readback means repeating the important instructions back word for word, followed by your call sign, so the controller hears what you understood and corrects any error at once. Read back runway assignments, hold short instructions, clearances to enter, cross, take off from or land on a runway, and altitudes, headings, frequencies and transponder codes.\n\nRoger is never enough as a reply to a hold short instruction. In the FAA model, section 91.123 requires the pilot in command (PIC) to comply with a clearance they have accepted, so if you do not understand it, ask before you act."
   },
   {
    "type": "check",
    "q_ar": "قال لك البرج: Cessna One Two Three Alpha Bravo, hold short runway two seven. ماذا ترد؟",
-   "a_ar": "Hold short runway two seven, Cessna One Two Three Alpha Bravo. أعيد قراءة التعليمات بكلماتها مع النداء، ولا أكتفي بكلمة Roger."
+   "q_en": "The tower tells you: Cessna One Two Three Alpha Bravo, hold short runway two seven. What do you reply?",
+   "a_ar": "Hold short runway two seven, Cessna One Two Three Alpha Bravo. أعيد قراءة التعليمات بكلماتها مع النداء، ولا أكتفي بكلمة Roger.",
+   "a_en": "Hold short runway two seven, Cessna One Two Three Alpha Bravo. I read back the instruction word for word with my call sign, and I do not settle for Roger."
   },
   {
    "type": "text",
    "heading": "متى يكون الاتصال قائماً؟",
-   "text": "في نموذج FAA يتطلب دخول المجال الجوي من الفئتين C وD اتصالاً ثنائياً قائماً مع المراقبة قبل الدخول. ويُعد الاتصال قائماً حين يرد المراقب مستعملاً نداء طائرتك، حتى لو قال انتظر. أما إن قال: الطائرة التي تنادي، انتظر، دون نداء طائرتك، فالاتصال غير قائم ولا تدخل. والفئة B أشد: تحتاج تصريحاً صريحاً بدخولها، لا مجرد اتصال."
+   "heading_en": "When is communication established?",
+   "text": "في نموذج FAA يتطلب دخول المجال الجوي من الفئتين C وD اتصالاً ثنائياً قائماً مع المراقبة قبل الدخول. ويُعد الاتصال قائماً حين يرد المراقب مستعملاً نداء طائرتك، حتى لو قال انتظر. أما إن قال: الطائرة التي تنادي، انتظر، دون نداء طائرتك، فالاتصال غير قائم ولا تدخل. والفئة B أشد: تحتاج تصريحاً صريحاً بدخولها، لا مجرد اتصال.",
+   "text_en": "In the FAA model, entering Class C or Class D airspace requires two-way radio communication to be established with ATC before entry. Communication is established when the controller responds using your aircraft's call sign, even if they say standby. But if they say \"Aircraft calling, standby\" without your call sign, communication is not established and you do not enter. Class B is stricter: it requires an explicit clearance to enter, not just communication."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحة الصوت ومقابض الاتصال ومفتاح التبديل ومفتاح الإرسال والميكروفون اليدوي",
+   "label_en": "Show in the cockpit: the audio panel, the com knobs, the frequency transfer key, the push-to-talk switch and the hand microphone",
    "panel": "nxi",
    "hotspots": [
     "audio_panel",
@@ -86,6 +119,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: عجلة التحكم التي يحمل مقبضها مفتاح الإرسال، ومفاتيح الإلكترونيات التي تشغّل أجهزة الاتصال",
+   "label_en": "Show on the airplane: the control wheel, whose grip carries the push-to-talk switch, and the avionics switches that power the communication radios",
    "parts": [
     "control_wheel",
     "master_avionics_switches"
@@ -96,23 +130,31 @@
    "type": "callout",
    "tone": "safety",
    "title": "إن شككت فاسأل",
-   "text": "أخطر أخطاء الراديو أن تسمع ما تتوقعه لا ما قيل: تتوقع تصريح الإقلاع فتسمع «ادخل المدرج وانتظر» كأنه إقلاع. إن لم تكن متأكداً فقل Say again أو اطلب التأكيد، ولا تدخل مدرجاً ولا تعبر خط انتظار على تخمين."
+   "title_en": "If in doubt, ask",
+   "text": "أخطر أخطاء الراديو أن تسمع ما تتوقعه لا ما قيل: تتوقع تصريح الإقلاع فتسمع «ادخل المدرج وانتظر» كأنه إقلاع. إن لم تكن متأكداً فقل Say again أو اطلب التأكيد، ولا تدخل مدرجاً ولا تعبر خط انتظار على تخمين.",
+   "text_en": "The most dangerous radio error is hearing what you expect rather than what was said: you are expecting a takeoff clearance and hear \"line up and wait\" as if it were a clearance to take off. If you are not sure, say \"Say again\" or ask for confirmation, and never enter a runway or cross a hold line on a guess."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الضغط على مفتاح الإرسال قبل الاستماع، فتقاطع غيرك. والرسالة الطويلة التي يمكن قولها بنصف كلماتها. والرد بكلمة Roger على ما يجب إعادة قراءته. والانتقال إلى تردد جديد دون إعادة قراءته، ثم النداء على التردد الخطأ. ونسيان رفع الإصبع عن المفتاح. والسكوت عن تعليمات غير مفهومة بدل السؤال عنها."
+   "heading_en": "Common mistakes",
+   "text": "الضغط على مفتاح الإرسال قبل الاستماع، فتقاطع غيرك. والرسالة الطويلة التي يمكن قولها بنصف كلماتها. والرد بكلمة Roger على ما يجب إعادة قراءته. والانتقال إلى تردد جديد دون إعادة قراءته، ثم النداء على التردد الخطأ. ونسيان رفع الإصبع عن المفتاح. والسكوت عن تعليمات غير مفهومة بدل السؤال عنها.",
+   "text_en": "Keying the push-to-talk switch before listening, so you cut off someone else. A long message that could be said in half the words. Replying Roger to something that must be read back. Switching to a new frequency without reading it back, then calling on the wrong frequency. Forgetting to release the switch. Staying silent about instructions you did not understand instead of asking about them."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "عبارات ICAO قريبة من عبارات FAA، لكن بينهما فروق، ومنها ضبط مقياس الارتفاع بوحدة الهكتوباسكال وبعض صيغ التصاريح. ويتطلب ICAO إتقاناً معتمداً للغة الإنجليزية في الاتصالات الدولية. في العراق ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية للعبارات والترددات المعتمدة."
+   "title_en": "Outside the United States",
+   "text": "عبارات ICAO قريبة من عبارات FAA، لكن بينهما فروق، ومنها ضبط مقياس الارتفاع بوحدة الهكتوباسكال وبعض صيغ التصاريح. ويتطلب ICAO إتقاناً معتمداً للغة الإنجليزية في الاتصالات الدولية. في العراق ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية للعبارات والترددات المعتمدة.",
+   "text_en": "ICAO phraseology is close to FAA phraseology, but there are differences between them, including altimeter settings in hectopascals and the wording of some clearances. ICAO also requires certified English language proficiency for international communications. In Iraq, refer to the Iraq AIP and the instructions of the Iraqi Civil Aviation Authority for the approved phraseology and frequencies."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "استمع ثم تكلم: من تنادي، ومن أنت، وأين أنت، وماذا تريد. استعمل الأبجدية الصوتية والكلمات المعيارية بمعناها الدقيق، وأعد قراءة كل ما يخص المدرجات والارتفاعات والترددات، وتأكد أن الاتصال قائم قبل دخول مجال يتطلبه. وإن لم تفهم فاسأل."
+   "heading_en": "Summary",
+   "text": "استمع ثم تكلم: من تنادي، ومن أنت، وأين أنت، وماذا تريد. استعمل الأبجدية الصوتية والكلمات المعيارية بمعناها الدقيق، وأعد قراءة كل ما يخص المدرجات والارتفاعات والترددات، وتأكد أن الاتصال قائم قبل دخول مجال يتطلبه. وإن لم تفهم فاسأل.",
+   "text_en": "Listen, then talk: who you are calling, who you are, where you are, and what you want. Use the phonetic alphabet and the standard words with their exact meanings, read back everything that concerns runways, altitudes and frequencies, and make sure communication is established before entering airspace that requires it. And if you do not understand, ask."
   }
  ],
  "key_terms": [
@@ -145,58 +187,98 @@
  "quiz": [
   {
    "q_ar": "ما الترتيب المناسب لنداء أول على برج المطار وأنت في الجو؟",
+   "q_en": "What is the proper order for an initial call to the airport tower while you are airborne?",
    "choices_ar": [
     "طلبك، ثم موقعك، ثم نداء طائرتك، ثم اسم البرج",
     "نداء طائرتك، ثم طلبك، ثم اسم البرج",
     "اسم البرج، ثم نداء طائرتك، ثم موقعك وارتفاعك، ثم طلبك مع حرف نشرة المعلومات",
     "موقعك فقط، لأن البرج يرى طائرتك على الرادار"
    ],
+   "choices_en": [
+    "Your request, then your position, then your call sign, then the tower's name",
+    "Your call sign, then your request, then the tower's name",
+    "The tower's name, then your call sign, then your position and altitude, then your request with the ATIS information letter",
+    "Only your position, because the tower sees your airplane on radar"
+   ],
    "answer": 2,
-   "explain_ar": "يعرف المراقب أولاً أنك تخاطبه، ثم من أنت، ثم أين أنت، ثم ماذا تريد. وحرف النشرة يخبره أنك سمعت الطقس والمدرج المستعمل."
+   "explain_ar": "يعرف المراقب أولاً أنك تخاطبه، ثم من أنت، ثم أين أنت، ثم ماذا تريد. وحرف النشرة يخبره أنك سمعت الطقس والمدرج المستعمل.",
+   "explain_en": "The controller first learns that you are addressing them, then who you are, then where you are, then what you want. The ATIS letter tells them you have heard the weather and the runway in use."
   },
   {
    "q_ar": "قال لك البرج أن تنتظر قبل المدرج. أي رد صحيح؟",
+   "q_en": "The tower told you to hold short of the runway. Which reply is correct?",
    "choices_ar": [
     "Roger",
     "إعادة قراءة تعليمات الانتظار ورقم المدرج ثم نداء طائرتك",
     "Affirmative",
     "لا حاجة للرد ما دمت ستتوقف"
    ],
+   "choices_en": [
+    "Roger",
+    "Read back the hold short instruction and the runway number, then your call sign",
+    "Affirmative",
+    "No reply is needed as long as you are going to stop"
+   ],
    "answer": 1,
-   "explain_ar": "تعليمات الانتظار قبل المدرج تُعاد قراءتها دائماً بكلماتها ومعها نداء الطائرة، حتى يتأكد المراقب أنك فهمت أي مدرج ستتوقف قبله."
+   "explain_ar": "تعليمات الانتظار قبل المدرج تُعاد قراءتها دائماً بكلماتها ومعها نداء الطائرة، حتى يتأكد المراقب أنك فهمت أي مدرج ستتوقف قبله.",
+   "explain_en": "Hold short instructions are always read back word for word together with the aircraft call sign, so the controller can be sure you understood which runway you will stop short of."
   },
   {
    "q_ar": "ناديت برج مطار في الفئة D فرد: «الطائرة التي تنادي، انتظر». هل تدخل المجال؟",
+   "q_en": "You called the tower of a Class D airport and it replied: \"Aircraft calling, standby.\" Do you enter the airspace?",
    "choices_ar": [
     "لا، لأن الرد لم يذكر نداء طائرتك فلم يُنشأ الاتصال الثنائي",
     "نعم، لأن البرج رد عليك",
     "نعم، إن كانت الرؤية جيدة",
     "نعم، إن أعلنت دخولك على التردد"
    ],
+   "choices_en": [
+    "No, because the reply did not include your call sign, so two-way communication was not established",
+    "Yes, because the tower answered you",
+    "Yes, if the visibility is good",
+    "Yes, if you announce your entry on the frequency"
+   ],
    "answer": 0,
-   "explain_ar": "في نموذج FAA يُعد الاتصال قائماً حين يرد المراقب بنداء طائرتك. الرد العام دون النداء لا يكفي، فتبقى خارج المجال حتى يرد عليك باسمك."
+   "explain_ar": "في نموذج FAA يُعد الاتصال قائماً حين يرد المراقب بنداء طائرتك. الرد العام دون النداء لا يكفي، فتبقى خارج المجال حتى يرد عليك باسمك.",
+   "explain_en": "In the FAA model, communication is established when the controller replies with your call sign. A general reply without the call sign is not enough, so you stay outside the airspace until the controller answers using your call sign."
   },
   {
    "q_ar": "ما معنى كلمة Wilco؟",
+   "q_en": "What does the word Wilco mean?",
    "choices_ar": [
     "استلمت رسالتك فقط",
     "نعم",
     "كرر رسالتك",
     "فهمت وسأنفذ"
    ],
+   "choices_en": [
+    "I have received your message, nothing more",
+    "Yes",
+    "Repeat your message",
+    "I understand and will comply"
+   ],
    "answer": 3,
-   "explain_ar": "Wilco تجمع الفهم والتنفيذ. أما Roger فتعني الاستلام فقط، وAffirmative تعني نعم، وSay again تعني كرر."
+   "explain_ar": "Wilco تجمع الفهم والتنفيذ. أما Roger فتعني الاستلام فقط، وAffirmative تعني نعم، وSay again تعني كرر.",
+   "explain_en": "Wilco combines understanding and compliance. Roger means receipt only, Affirmative means yes, and Say again means repeat."
   },
   {
    "q_ar": "طلب منك المراقب أن تراقب (Monitor) تردد البرج. ماذا تفعل بعد ضبطه؟",
+   "q_en": "The controller asked you to monitor the tower frequency. What do you do after setting it?",
    "choices_ar": [
     "تنادي البرج فوراً وتعطيه موقعك",
     "تستمع إلى التردد ولا تنادي حتى يناديك البرج",
     "تبقى على التردد القديم حتى يُطلب منك غير ذلك",
     "تضغط IDENT على المرسل المجيب"
    ],
+   "choices_en": [
+    "Call the tower immediately and give your position",
+    "Listen on the frequency and do not call until the tower calls you",
+    "Stay on the old frequency until told otherwise",
+    "Press IDENT on the transponder"
+   ],
    "answer": 1,
-   "explain_ar": "Monitor تعني الاستماع دون نداء، بخلاف Contact التي تعني الانتقال إلى التردد والنداء عليه."
+   "explain_ar": "Monitor تعني الاستماع دون نداء، بخلاف Contact التي تعني الانتقال إلى التردد والنداء عليه.",
+   "explain_en": "Monitor means listening without calling, unlike Contact, which means switching to the frequency and calling on it."
   }
  ],
  "sources": [

@@ -6,7 +6,9 @@
  "order": 3,
  "title_ar": "الجزء 43: من يصون ومن يعيد الطائرة للخدمة",
  "title_en": "Part 43: who may maintain, and who approves return to service",
- "ata": ["00"],
+ "ata": [
+  "00"
+ ],
  "level": "beginner",
  "duration_min": 14,
  "objectives_ar": [
@@ -15,52 +17,77 @@
   "أن يحدد من يوقّع الإعادة إلى الخدمة في كل حالة، ومتى يلزم تفويض الفحص.",
   "أن يشرح شروط الإعادة إلى الخدمة وعلاقتها بمتطلبات الفحص في 91.409."
  ],
+ "objectives_en": [
+  "Distinguish between maintenance, preventive maintenance and alteration, and between minor and major work.",
+  "List the persons whom Part 43 authorizes to perform work, and the limits of working under supervision.",
+  "Identify who signs the approval for return to service in each case, and when an Inspection Authorization is required.",
+  "Explain the conditions for return to service and how they relate to the inspection requirements of 91.409."
+ ],
  "summary_ar": "في نموذج FAA يفصل Part 43 بين من يجوز له أداء الصيانة ومن يجوز له الموافقة على إعادة الطائرة إلى الخدمة. الدرس يشرح المخوّلين وحدود العمل تحت الإشراف ودور تفويض الفحص وشروط الإعادة إلى الخدمة وصلتها بالفحص السنوي.",
+ "summary_en": "In the FAA model, Part 43 separates who may perform maintenance from who may approve the aircraft for return to service. The lesson explains the authorized persons, the limits of work under supervision, the role of the Inspection Authorization, and the conditions for return to service and their link to the annual inspection.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "متدرب في الورشة استبدل إطار العجلة الرئيسية لطائرة 172S تحت نظر مهندسه، ثم سأل: «من يوقّع؟». سؤاله في محله. في نموذج FAA يفصل Part 43 بين سؤالين: من يجوز له أداء العمل، ومن يجوز له الموافقة على إعادة الطائرة إلى الخدمة (Approval for return to service). قد يكون الجواب شخصين مختلفين، والطائرة لا تطير قبل التوقيع الثاني."
+   "heading_en": "Why does this matter?",
+   "text": "متدرب في الورشة استبدل إطار العجلة الرئيسية لطائرة 172S تحت نظر مهندسه، ثم سأل: «من يوقّع؟». سؤاله في محله. في نموذج FAA يفصل Part 43 بين سؤالين: من يجوز له أداء العمل، ومن يجوز له الموافقة على إعادة الطائرة إلى الخدمة (Approval for return to service). قد يكون الجواب شخصين مختلفين، والطائرة لا تطير قبل التوقيع الثاني.",
+   "text_en": "A trainee in the shop replaced the main wheel tire of a 172S under the eye of his engineer, then asked: “Who signs?” It is a fair question. In the FAA model, Part 43 separates two questions: who may perform the work, and who may give the approval for return to service. The answer may be two different people, and the aircraft does not fly before the second signature."
   },
   {
    "type": "text",
    "heading": "أنواع العمل",
-   "text": "تعرّف اللوائح الصيانة (Maintenance) بأنها الفحص والعَمرة والإصلاح والحفظ واستبدال القطع، ولا تدخل فيها الصيانة الوقائية (Preventive maintenance)، وهي عمليات حفظ بسيطة واستبدال قطع قياسية صغيرة دون تجميع معقد. ويضاف إليهما التعديل، أي تغيير الطائرة أو قطعة منها عن حالتها المعتمدة.\n\nوالإصلاح والتعديل نوعان: بسيط وكبير. الإصلاح الكبير (Major repair) إصلاح لو نُفّذ خطأً قد يؤثر تأثيراً ملموساً في الوزن أو الاتزان أو المتانة الإنشائية أو الأداء أو عمل المحرك أو خصائص الطيران أو غيرها من صفات الصلاحية، أو إصلاح لا يُنجز بممارسات مقبولة ولا بعمليات بسيطة. والتعديل الكبير (Major alteration) تغيير غير مذكور في مواصفات الطائرة أو المحرك أو المروحة، قد يؤثر تأثيراً ملموساً في هذه الصفات نفسها، أو لا يُنجز بممارسات مقبولة ولا بعمليات بسيطة. هذا التصنيف يحدد من يوقّع، وتفاصيله في الدرس E007."
+   "heading_en": "Types of work",
+   "text": "تعرّف اللوائح الصيانة (Maintenance) بأنها الفحص والعَمرة والإصلاح والحفظ واستبدال القطع، ولا تدخل فيها الصيانة الوقائية (Preventive maintenance)، وهي عمليات حفظ بسيطة واستبدال قطع قياسية صغيرة دون تجميع معقد. ويضاف إليهما التعديل، أي تغيير الطائرة أو قطعة منها عن حالتها المعتمدة.\n\nوالإصلاح والتعديل نوعان: بسيط وكبير. الإصلاح الكبير (Major repair) إصلاح لو نُفّذ خطأً قد يؤثر تأثيراً ملموساً في الوزن أو الاتزان أو المتانة الإنشائية أو الأداء أو عمل المحرك أو خصائص الطيران أو غيرها من صفات الصلاحية، أو إصلاح لا يُنجز بممارسات مقبولة ولا بعمليات بسيطة. والتعديل الكبير (Major alteration) تغيير غير مذكور في مواصفات الطائرة أو المحرك أو المروحة، قد يؤثر تأثيراً ملموساً في هذه الصفات نفسها، أو لا يُنجز بممارسات مقبولة ولا بعمليات بسيطة. هذا التصنيف يحدد من يوقّع، وتفاصيله في الدرس E007.",
+   "text_en": "The regulations define maintenance as inspection, overhaul, repair, preservation and the replacement of parts. It does not include preventive maintenance, which consists of simple preservation operations and the replacement of small standard parts not involving complex assembly. Added to these is alteration, that is, changing the aircraft or one of its parts from its approved condition.\n\nRepairs and alterations come in two kinds: minor and major. A major repair is a repair that, if improperly done, might appreciably affect weight, balance, structural strength, performance, powerplant operation, flight characteristics or other qualities affecting airworthiness, or a repair that is not done according to accepted practices or cannot be done by elementary operations. A major alteration is a change not listed in the aircraft, engine or propeller specifications that might appreciably affect these same qualities, or that is not done according to accepted practices or cannot be done by elementary operations. This classification determines who signs; the details are in lesson E007."
   },
   {
    "type": "text",
    "heading": "من يجوز له أداء العمل؟",
-   "text": "تعدد الفقرة 43.3 الأشخاص المخوّلين. أهمهم لطائرة مثل 172S:\n\nفني الصيانة (Mechanic) الذي يحمل شهادة بتأهيل الهيكل أو المحرك أو كليهما، في حدود ما يجيزه Part 65 (الدرس E008).\n\nشخص يعمل تحت إشراف فني صيانة: يجوز له أداء ما يجوز لمشرفه، بشرط أن يراقب المشرف العمل بنفسه بالقدر الذي يضمن صحته، وأن يكون حاضراً للاستشارة. لكن هذا الإذن لا يشمل الفحوص التي يطلبها Part 91، ولا الفحص بعد إصلاح أو تعديل كبير.\n\nمحطة الإصلاح المعتمدة (Repair station) في حدود تقديراتها.\n\nحامل شهادة طيار، عدا الطيار الرياضي: الصيانة الوقائية فقط، على طائرة يملكها أو يشغّلها، بشرط ألا تُستعمل في النقل التجاري تحت Part 121 أو Part 135 (الدرس E004).\n\nوتذكر الفقرة جهات أخرى، مثل المصنّع وحامل شهادة الناقل الجوي، كلٌّ في حدوده."
+   "heading_en": "Who may perform the work?",
+   "text": "تعدد الفقرة 43.3 الأشخاص المخوّلين. أهمهم لطائرة مثل 172S:\n\nفني الصيانة (Mechanic) الذي يحمل شهادة بتأهيل الهيكل أو المحرك أو كليهما، في حدود ما يجيزه Part 65 (الدرس E008).\n\nشخص يعمل تحت إشراف فني صيانة: يجوز له أداء ما يجوز لمشرفه، بشرط أن يراقب المشرف العمل بنفسه بالقدر الذي يضمن صحته، وأن يكون حاضراً للاستشارة. لكن هذا الإذن لا يشمل الفحوص التي يطلبها Part 91، ولا الفحص بعد إصلاح أو تعديل كبير.\n\nمحطة الإصلاح المعتمدة (Repair station) في حدود تقديراتها.\n\nحامل شهادة طيار، عدا الطيار الرياضي: الصيانة الوقائية فقط، على طائرة يملكها أو يشغّلها، بشرط ألا تُستعمل في النقل التجاري تحت Part 121 أو Part 135 أو الجزء الخاص بالناقلين الأجانب (الدرس E004).\n\nوتذكر الفقرة جهات أخرى، مثل المصنّع وحامل شهادة الناقل الجوي، كلٌّ في حدوده.",
+   "text_en": "Section 43.3 lists the authorized persons. The most important for an aircraft such as the 172S are:\n\nA mechanic holding a certificate with an airframe or powerplant rating, or both, within the limits that Part 65 allows (lesson E008).\n\nA person working under the supervision of a mechanic: they may perform what their supervisor may perform, provided the supervisor personally observes the work to the extent necessary to ensure it is done properly and is on hand for consultation. But this permission does not cover the inspections required by Part 91, or the inspection after a major repair or alteration.\n\nA certificated repair station, within the limits of its ratings.\n\nThe holder of a pilot certificate, other than a sport pilot: preventive maintenance only, on an aircraft they own or operate, provided it is not used in commercial air transport under Part 121 or Part 135, or under the part for foreign air carriers (lesson E004).\n\nThe section also names others, such as the manufacturer and the holder of an air carrier certificate, each within its own limits."
   },
   {
    "type": "diagram",
    "diagram": "airworthiness_chain",
-   "caption": "الصيانة تحفظ مطابقة الطائرة وحالتها الآمنة، والموافقة على الإعادة إلى الخدمة هي التوقيع الذي يشهد بذلك قبل أن تطير."
+   "caption": "الصيانة تحفظ مطابقة الطائرة وحالتها الآمنة، والموافقة على الإعادة إلى الخدمة هي التوقيع الذي يشهد بذلك قبل أن تطير.",
+   "caption_en": "Maintenance keeps the aircraft conforming and in a safe condition, and the approval for return to service is the signature that attests to this before it flies."
   },
   {
    "type": "text",
    "heading": "من يوقّع الإعادة إلى الخدمة؟",
-   "text": "تحدد الفقرة 43.7 من يجوز له الموافقة على الإعادة إلى الخدمة (Approval for return to service):\n\nفني الصيانة يوقّع بعد صيانة أو إصلاح أو تعديل بسيط أداه أو أشرف عليه أو فحصه، في حدود تأهيله. ولا يوقّع بعد إصلاح أو تعديل كبير.\n\nحامل تفويض الفحص (Inspection Authorization, IA)، وهو فني صيانة بالتأهيلين أضيفت إليه صلاحيات: يوقّع الإعادة إلى الخدمة بعد الإصلاح أو التعديل الكبير إن أُنجز وفق بيانات معتمدة، ويجري الفحص السنوي (Annual inspection).\n\nمحطة الإصلاح المعتمدة في حدود تقديراتها.\n\nالطيار الذي يحمل شهادة طيار خاص على الأقل يوقّع الإعادة إلى الخدمة بعد صيانة وقائية أداها هو."
+   "heading_en": "Who signs the approval for return to service?",
+   "text": "تحدد الفقرة 43.7 من يجوز له الموافقة على الإعادة إلى الخدمة (Approval for return to service):\n\nفني الصيانة يوقّع بعد صيانة أو إصلاح أو تعديل بسيط أداه أو أشرف عليه أو فحصه، في حدود تأهيله. ولا يوقّع بعد إصلاح أو تعديل كبير.\n\nحامل تفويض الفحص (Inspection Authorization, IA)، وهو فني صيانة بالتأهيلين أضيفت إليه صلاحيات: يوقّع الإعادة إلى الخدمة بعد الإصلاح أو التعديل الكبير إن أُنجز وفق بيانات معتمدة، ويجري الفحص السنوي (Annual inspection).\n\nمحطة الإصلاح المعتمدة في حدود تقديراتها.\n\nالطيار الذي يحمل شهادة طيار خاص على الأقل يوقّع الإعادة إلى الخدمة بعد صيانة وقائية أداها هو.",
+   "text_en": "Section 43.7 sets who may give the approval for return to service:\n\nA mechanic signs after maintenance or a minor repair or alteration that they performed, supervised or inspected, within the limits of their rating. A mechanic does not sign after a major repair or alteration.\n\nThe holder of an Inspection Authorization (IA), a mechanic holding both ratings who has been granted additional privileges, signs the approval for return to service after a major repair or alteration if it was done in accordance with approved data, and performs the annual inspection.\n\nA certificated repair station, within the limits of its ratings.\n\nA pilot holding at least a private pilot certificate signs the approval for return to service after preventive maintenance that the pilot personally performed."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح من نطاق تأهيل الهيكل، والمحرك من نطاق تأهيل المحرك",
-   "parts": ["wing", "engine_io360"],
+   "label_en": "Show on the aircraft: the wing, within the scope of the airframe rating, and the engine, within the scope of the powerplant rating",
+   "parts": [
+    "wing",
+    "engine_io360"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "شروط الإعادة إلى الخدمة",
-   "text": "لا يكفي أن يكون الموقّع مخوّلاً. تشترط الفقرة 43.5 قبل الإعادة إلى الخدمة ثلاثة أمور: أن يُدوَّن قيد الصيانة أو الفحص في سجلات الطائرة، وأن يُكمَل نموذج الإصلاح والتعديل الكبير الذي تطلبه السلطة (Form 337) إن كان العمل كبيراً، وأن تُعدَّل حدود التشغيل أو بيانات الطيران في دليل الطيران المعتمد إن غيّرها العمل.\n\nوفي Part 91 الوجه الآخر للقاعدة: لا يشغّل أحد طائرة بعد صيانة قبل الموافقة على إعادتها إلى الخدمة وتدوين القيد. وإن كان العمل قد يغيّر خصائص الطيران تغييراً ملموساً، فلا تحمل الطائرة ركاباً قبل أن يطير بها طيار يحمل شهادة طيار خاص على الأقل، ويتحقق من العمل في الجو، ويدوّن الرحلة في السجلات."
+   "heading_en": "Conditions for return to service",
+   "text": "لا يكفي أن يكون الموقّع مخوّلاً. تشترط الفقرة 43.5 قبل الإعادة إلى الخدمة ثلاثة أمور: أن يُدوَّن قيد الصيانة أو الفحص في سجلات الطائرة، وأن يُكمَل نموذج الإصلاح والتعديل الكبير الذي تطلبه السلطة (Form 337) إن كان العمل كبيراً، وأن تُعدَّل حدود التشغيل أو بيانات الطيران في دليل الطيران المعتمد إن غيّرها العمل.\n\nوفي Part 91 الوجه الآخر للقاعدة: لا يشغّل أحد طائرة بعد صيانة قبل الموافقة على إعادتها إلى الخدمة وتدوين القيد. وإن كان العمل قد يغيّر خصائص الطيران تغييراً ملموساً، فلا تحمل الطائرة ركاباً قبل أن يطير بها طيار يحمل شهادة طيار خاص على الأقل، ويتحقق من العمل في الجو، ويدوّن الرحلة في السجلات.",
+   "text_en": "It is not enough for the signer to be authorized. Before return to service, section 43.5 requires three things: the maintenance or inspection entry has been made in the aircraft records; the major repair and alteration form that the authority requires (Form 337) has been completed if the work is major; and the operating limitations or flight data in the approved flight manual have been revised if the work changed them.\n\nPart 91 holds the other side of the rule: no one may operate an aircraft after maintenance before it has been approved for return to service and the entry has been made. And if the work may have appreciably changed the flight characteristics, the aircraft may not carry passengers until a pilot holding at least a private pilot certificate has flown it, checked the work in flight, and logged the flight in the records."
   },
   {
    "type": "text",
    "heading": "وأين تقع الفقرة 91.409؟",
-   "text": "Part 91 يقول متى تُفحص الطائرة، وPart 43 يقول من يفحص وكيف. تشترط الفقرة 91.409 أن تكون الطائرة قد اجتازت فحصاً سنوياً خلال {{fact:reg.annual_months}} الماضية، وأعادها للخدمة شخص مخوّل بموجب 43.7. وإن كانت تحمل أحداً غير الطاقم بأجر، أو يقدّم فيها مدرّب تدريباً بأجر في طائرة يوفّرها هو، فلا بد كذلك من فحص سنوي أو فحص 100 ساعة خلال آخر {{fact:reg.hundred_hour}} من الوقت في الخدمة. ويبقى المالك أو المشغّل المسؤول الأول عن إبقاء الطائرة صالحة للطيران (Airworthiness). التفاصيل في الدرس E009."
+   "heading_en": "And where does section 91.409 fit in?",
+   "text": "Part 91 يقول متى تُفحص الطائرة، وPart 43 يقول من يفحص وكيف. تشترط الفقرة 91.409 أن تكون الطائرة قد اجتازت فحصاً سنوياً خلال {{fact:reg.annual_months}} الماضية، وأعادها للخدمة شخص مخوّل بموجب 43.7. وإن كانت تحمل أحداً غير الطاقم بأجر، أو يقدّم فيها مدرّب تدريباً بأجر في طائرة يوفّرها هو، فلا بد كذلك من فحص سنوي أو فحص 100 ساعة خلال آخر {{fact:reg.hundred_hour}} من الوقت في الخدمة. ويبقى المالك أو المشغّل المسؤول الأول عن إبقاء الطائرة صالحة للطيران (Airworthiness). التفاصيل في الدرس E009.",
+   "text_en": "Part 91 says when the aircraft is inspected, and Part 43 says who inspects and how. Section 91.409 requires that the aircraft has passed an annual inspection within the preceding {{fact:reg.annual_months}} and has been approved for return to service by a person authorized under 43.7. If it carries any person other than a crewmember for hire, or is provided by a flight instructor who gives flight instruction for hire in it, it also needs an annual or 100-hour inspection within the last {{fact:reg.hundred_hour}} of time in service. The owner or operator remains primarily responsible for keeping the aircraft airworthy. The details are in lesson E009."
   },
   {
    "type": "steps",
    "title": "قبل أن توقّع",
+   "title_en": "Before you sign",
    "items": [
     "حدد نوع العمل: صيانة، أم صيانة وقائية، أم إصلاح، أم تعديل، وهل هو بسيط أم كبير.",
     "تأكد أن من أدى العمل مخوّل، وأنك أشرفت عليه فعلاً إن كان تحت إشرافك.",
@@ -68,34 +95,52 @@
     "افحص العمل بنفسك قبل التوقيع.",
     "دوّن القيد بمحتواه الكامل، وأكمل نموذج 337 للعمل الكبير، وحدّث الوزن والاتزان ودليل الطيران إن تغيّرا.",
     "إن كان العمل كبيراً فالتوقيع لحامل تفويض الفحص أو لمحطة إصلاح مخوّلة."
+   ],
+   "items_en": [
+    "Identify the type of work: maintenance, preventive maintenance, repair or alteration, and whether it is minor or major.",
+    "Make sure that whoever performed the work is authorized, and that you actually supervised it if it was done under your supervision.",
+    "Verify that the work followed the manufacturer's current manual or acceptable data, with the proper tools.",
+    "Inspect the work yourself before signing.",
+    "Make the maintenance entry in full, fill out Form 337 for major work, and update the weight and balance and the flight manual if they changed.",
+    "If the work is major, the signature belongs to an Inspection Authorization holder or an authorized repair station."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "توقيعك شهادة",
-   "text": "التوقيع على الإعادة إلى الخدمة ليس إجراءً إدارياً. أنت تشهد أن العمل أُنجز وفق بيانات صحيحة، وأن ما عملت عليه في حالة آمنة. لا توقّع على عمل لم تؤدّه أو تشرف عليه أو تفحصه، ولا خارج حدود شهادتك."
+   "title_en": "Your signature is a certification",
+   "text": "التوقيع على الإعادة إلى الخدمة ليس إجراءً إدارياً. أنت تشهد أن العمل أُنجز وفق بيانات صحيحة، وأن ما عملت عليه في حالة آمنة. لا توقّع على عمل لم تؤدّه أو تشرف عليه أو تفحصه، ولا خارج حدود شهادتك.",
+   "text_en": "Signing the approval for return to service is not an administrative formality. You are certifying that the work was done in accordance with proper data, and that what you worked on is in a safe condition. Do not sign for work you did not perform, supervise or inspect, or beyond the limits of your certificate."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: أن يوقّع المتدرب الذي يعمل تحت الإشراف بدلاً من مشرفه.\n\nثانياً: أن يجري شخص تحت الإشراف فحصاً سنوياً أو فحص 100 ساعة، أو أن يوقّع فني صيانة الإعادة إلى الخدمة بعد إصلاح كبير.\n\nثالثاً: أن يتجاوز الطيار المالك قائمة الصيانة الوقائية لأن العمل «سهل».\n\nرابعاً: أن تطير الطائرة بعد العمل قبل تدوين القيد، بحجة أن الأوراق ستُكتب لاحقاً."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: أن يوقّع المتدرب الذي يعمل تحت الإشراف بدلاً من مشرفه.\n\nثانياً: أن يجري شخص تحت الإشراف فحصاً سنوياً أو فحص 100 ساعة، أو أن يوقّع فني صيانة الإعادة إلى الخدمة بعد إصلاح كبير.\n\nثالثاً: أن يتجاوز الطيار المالك قائمة الصيانة الوقائية لأن العمل «سهل».\n\nرابعاً: أن تطير الطائرة بعد العمل قبل تدوين القيد، بحجة أن الأوراق ستُكتب لاحقاً.",
+   "text_en": "First: the trainee working under supervision signs instead of the supervisor.\n\nSecond: a person under supervision performs an annual or 100-hour inspection, or a mechanic signs the approval for return to service after a major repair.\n\nThird: the pilot-owner goes beyond the preventive maintenance list because the job is “easy.”\n\nFourth: the aircraft flies after the work before the entry has been made, on the grounds that the paperwork will be written up later."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "نستعمل Part 43 وPart 91 هنا نموذجاً مرجعياً. أنظمة سلطة الطيران المدني العراقية قد تحدد فئات الرخص ومن يوقّع شهادة الإعادة إلى الخدمة بطريقة مختلفة، فارجع إليها دائماً."
+   "title_en": "Outside the United States",
+   "text": "نستعمل Part 43 وPart 91 هنا نموذجاً مرجعياً. أنظمة سلطة الطيران المدني العراقية قد تحدد فئات الرخص ومن يوقّع شهادة الإعادة إلى الخدمة بطريقة مختلفة، فارجع إليها دائماً.",
+   "text_en": "We use Part 43 and Part 91 here as a reference model. The regulations of the Iraqi Civil Aviation Authority may define license categories, and who signs the certificate of return to service, differently, so always refer to them."
   },
   {
    "type": "check",
    "q_ar": "فني صيانة بتأهيل الهيكل فقط استبدل لوحة وصول تالفة في جناح 172S بقطعة مطابقة وفق دليل الصيانة. هل يوقّع الإعادة إلى الخدمة بنفسه؟",
-   "a_ar": "نعم، إن كان العمل بسيطاً وضمن تأهيله، وأداه وفق دليل الصيانة وفحصه، ودوّن القيد كاملاً. لو كان إصلاحاً كبيراً لاحتاج توقيع حامل تفويض فحص."
+   "q_en": "A mechanic with only an airframe rating replaced a damaged access panel on a 172S wing with a matching part, following the maintenance manual. Does the mechanic sign the approval for return to service personally?",
+   "a_ar": "نعم، إن كان العمل بسيطاً وضمن تأهيله، وأداه وفق دليل الصيانة وفحصه، ودوّن القيد كاملاً. لو كان إصلاحاً كبيراً لاحتاج توقيع حامل تفويض فحص.",
+   "a_en": "Yes, if the work is minor and within the mechanic's rating, was done according to the maintenance manual and inspected, and a complete entry was made. If it were a major repair, it would need the signature of an Inspection Authorization holder."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اسأل دائماً سؤالين: من يجوز له أداء هذا العمل؟ ومن يجوز له الموافقة على إعادة الطائرة إلى الخدمة؟ فني الصيانة يوقّع العمل البسيط ضمن تأهيله، وحامل تفويض الفحص يوقّع العمل الكبير والفحص السنوي، والطيار المالك يوقّع صيانته الوقائية فقط. ولا إعادة إلى الخدمة دون قيد مكتمل."
+   "heading_en": "Summary",
+   "text": "اسأل دائماً سؤالين: من يجوز له أداء هذا العمل؟ ومن يجوز له الموافقة على إعادة الطائرة إلى الخدمة؟ فني الصيانة يوقّع العمل البسيط ضمن تأهيله، وحامل تفويض الفحص يوقّع العمل الكبير والفحص السنوي، والطيار المالك يوقّع صيانته الوقائية فقط. ولا إعادة إلى الخدمة دون قيد مكتمل.",
+   "text_en": "Always ask two questions: who may perform this work? And who may approve the aircraft for return to service? A mechanic signs for minor work within their rating, an Inspection Authorization holder signs for major work and the annual inspection, and the pilot-owner signs only for their own preventive maintenance. And there is no return to service without a complete entry."
   }
  ],
  "key_terms": [
@@ -114,69 +159,122 @@
   "reg.annual_months",
   "reg.hundred_hour"
  ],
- "parts": ["wing", "engine_io360", "main_wheel_tire"],
+ "parts": [
+  "wing",
+  "engine_io360",
+  "main_wheel_tire"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "فني صيانة بتأهيلي الهيكل والمحرك أنجز إصلاحاً كبيراً في دعامة جناح وفق بيانات معتمدة. من يوقّع الإعادة إلى الخدمة؟",
+   "q_en": "A mechanic with airframe and powerplant ratings completed a major repair to a wing strut in accordance with approved data. Who signs the approval for return to service?",
    "choices_ar": [
     "الفني نفسه لأنه يحمل التأهيلين",
     "حامل تفويض فحص أو محطة إصلاح مخوّلة",
     "مالك الطائرة بعد أن يراجع العمل",
     "أي طيار بعد رحلة اختبار"
    ],
+   "choices_en": [
+    "The mechanic, because they hold both ratings",
+    "An Inspection Authorization holder or an authorized repair station",
+    "The aircraft owner, after reviewing the work",
+    "Any pilot, after a test flight"
+   ],
    "answer": 1,
-   "explain_ar": "فني الصيانة لا يوقّع الإعادة إلى الخدمة بعد إصلاح أو تعديل كبير، حتى لو كان يحمل التأهيلين. هذا لحامل تفويض الفحص أو لمحطة إصلاح في حدود تقديراتها."
+   "explain_ar": "فني الصيانة لا يوقّع الإعادة إلى الخدمة بعد إصلاح أو تعديل كبير، حتى لو كان يحمل التأهيلين. هذا لحامل تفويض الفحص أو لمحطة إصلاح في حدود تقديراتها.",
+   "explain_en": "A mechanic does not sign the approval for return to service after a major repair or alteration, even with both ratings. That belongs to an Inspection Authorization holder, or to a repair station within the limits of its ratings."
   },
   {
    "q_ar": "متدرب يعمل تحت إشراف فني صيانة. أي عمل لا يجيزه له الإشراف؟",
+   "q_en": "A trainee works under the supervision of a mechanic. Which work does the supervision not allow the trainee to do?",
    "choices_ar": [
     "استبدال إطار العجلة الرئيسية",
     "تبديل مرشح الزيت",
     "تنظيف مرشح هواء السحب",
     "أداء الفحص السنوي أو فحص 100 ساعة"
    ],
+   "choices_en": [
+    "Replacing the main wheel tire",
+    "Changing the oil filter",
+    "Cleaning the induction air filter",
+    "Performing the annual or 100-hour inspection"
+   ],
    "answer": 3,
-   "explain_ar": "العمل تحت الإشراف يجيز أداء ما يجوز للمشرف من صيانة، لكنه لا يشمل الفحوص التي يطلبها Part 91 ولا الفحص بعد إصلاح أو تعديل كبير."
+   "explain_ar": "العمل تحت الإشراف يجيز أداء ما يجوز للمشرف من صيانة، لكنه لا يشمل الفحوص التي يطلبها Part 91 ولا الفحص بعد إصلاح أو تعديل كبير.",
+   "explain_en": "Working under supervision allows performing the maintenance the supervisor may perform, but it does not cover the inspections required by Part 91, or the inspection after a major repair or alteration."
   },
   {
    "q_ar": "أي مما يلي ليس من شروط الإعادة إلى الخدمة في 43.5؟",
+   "q_en": "Which of the following is not a condition for return to service under 43.5?",
    "choices_ar": [
     "تدوين قيد الصيانة في سجلات الطائرة",
     "رحلة تجريبية بعد كل تبديل لمرشح الزيت",
     "إكمال نموذج 337 للإصلاح أو التعديل الكبير",
     "تعديل دليل الطيران إن غيّر العمل حدود التشغيل"
    ],
+   "choices_en": [
+    "Making the maintenance entry in the aircraft records",
+    "A test flight after every oil filter change",
+    "Completing Form 337 for a major repair or alteration",
+    "Revising the flight manual if the work changed the operating limitations"
+   ],
    "answer": 1,
-   "explain_ar": "الشروط الثلاثة هي القيد، والنموذج للعمل الكبير، وتعديل دليل الطيران عند الحاجة. رحلة الاختبار في Part 91 لا تلزم إلا إن كان العمل قد يغيّر خصائص الطيران تغييراً ملموساً."
+   "explain_ar": "الشروط الثلاثة هي القيد، والنموذج للعمل الكبير، وتعديل دليل الطيران عند الحاجة. رحلة الاختبار في Part 91 لا تلزم إلا إن كان العمل قد يغيّر خصائص الطيران تغييراً ملموساً.",
+   "explain_en": "The three conditions are the entry, the form for major work, and revising the flight manual when needed. The Part 91 test flight is required only if the work may have appreciably changed the flight characteristics."
   },
   {
    "q_ar": "ما الفرق بين دور Part 91 ودور Part 43 في موضوع الفحص؟",
+   "q_en": "What is the difference between the role of Part 91 and the role of Part 43 when it comes to inspections?",
    "choices_ar": [
     "Part 91 يحدد متى تُفحص الطائرة ومسؤولية المالك، وPart 43 يحدد من يفحص وكيف يُنجز العمل ويُسجَّل",
     "Part 91 يحدد من يفحص، وPart 43 يحدد متى",
     "كلاهما يخص الطيار فقط",
     "Part 43 يخص الطائرات التجارية فقط"
    ],
+   "choices_en": [
+    "Part 91 sets when the aircraft is inspected and the owner's responsibility, and Part 43 sets who inspects and how the work is done and recorded",
+    "Part 91 sets who inspects, and Part 43 sets when",
+    "Both concern only the pilot",
+    "Part 43 concerns only commercial aircraft"
+   ],
    "answer": 0,
-   "explain_ar": "الفقرة 91.409 تقول متى يلزم الفحص، وتجعل المالك أو المشغّل مسؤولاً. أما Part 43 فيحدد المخوّلين وطريقة الأداء وتدوين القيود."
+   "explain_ar": "الفقرة 91.409 تقول متى يلزم الفحص، وتجعل المالك أو المشغّل مسؤولاً. أما Part 43 فيحدد المخوّلين وطريقة الأداء وتدوين القيود.",
+   "explain_en": "Section 91.409 says when an inspection is required and makes the owner or operator responsible. Part 43 sets the authorized persons, how the work is performed, and how the entries are recorded."
   },
   {
    "q_ar": "مدرّب طيران يقدّم تدريباً بأجر في طائرة 172S يوفّرها هو. أي فحص تحتاجه الطائرة إضافة إلى الفحص السنوي؟",
+   "q_en": "A flight instructor gives flight instruction for hire in a 172S that the instructor provides. Which inspection does the aircraft need in addition to the annual inspection?",
    "choices_ar": [
     "لا شيء غير الفحص السنوي",
     "فحص تدريجي إلزامي",
     "فحص سنوي أو فحص 100 ساعة خلال آخر {{fact:reg.hundred_hour}} من الوقت في الخدمة",
     "فحص شهري تجريه سلطة الطيران"
    ],
+   "choices_en": [
+    "Nothing beyond the annual inspection",
+    "A mandatory progressive inspection",
+    "An annual or 100-hour inspection within the last {{fact:reg.hundred_hour}} of time in service",
+    "A monthly inspection performed by the aviation authority"
+   ],
    "answer": 2,
-   "explain_ar": "الفقرة 91.409 تطلب هذا الفحص حين تُستعمل الطائرة لحمل أحد بأجر أو لتدريب بأجر في طائرة يوفّرها المدرّب. والفحص التدريجي خيار بديل لا إلزام."
+   "explain_ar": "الفقرة 91.409 تطلب هذا الفحص حين تُستعمل الطائرة لحمل أحد بأجر أو لتدريب بأجر في طائرة يوفّرها المدرّب. والفحص التدريجي خيار بديل لا إلزام.",
+   "explain_en": "Section 91.409 requires this inspection when the aircraft is used to carry anyone for hire, or for flight instruction for hire in an aircraft provided by the instructor. The progressive inspection is an alternative option, not a requirement."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "GEN", "loc": "Chapter 13"},
-  {"id": "91.409", "loc": "(a)(b)"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "91.409",
+   "loc": "(a)(b)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

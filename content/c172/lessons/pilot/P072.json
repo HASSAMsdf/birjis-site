@@ -18,21 +18,34 @@
   "أن يميّز التشغيل الساخن والمحرك المغمور بالوقود ويعرف منطق كل منهما.",
   "أن يقرر إيقاف المحرك فوراً حين لا يرتفع ضغط الزيت أو يظهر حريق."
  ],
+ "objectives_en": [
+  "Explain why preparing the fuel-injected IO-360-L2A engine differs from a carbureted engine, and why there is no carburetor heat in the 172S checklist.",
+  "Prepare the cockpit and the airplane's position for a safe start, with attention to the propeller and to the people and obstacles around it.",
+  "Apply the cold-engine starting sequence and explain it in their own words, knowing that the reference is their airplane's POH checklist.",
+  "Distinguish a hot start from a flooded engine and know the logic behind each.",
+  "Decide to shut the engine down immediately when the oil pressure does not rise or a fire appears."
+ ],
  "summary_ar": "كيف تشغّل محرك 172S بحقن الوقود بأمان: تجهيز القمرة ومكان الطائرة، والتحضير بمضخة الوقود الإضافية للمحرك البارد، والتشغيل الساخن والمغمور، وما تراقبه بعد الدوران ومتى توقف المحرك.",
+ "summary_en": "How to start the fuel-injected 172S engine safely: preparing the cockpit and the airplane's position, priming a cold engine with the auxiliary fuel pump, hot and flooded starts, and what to monitor once the engine is running and when to shut it down.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "توقفت للتزود بالوقود في ظهيرة حارة، وعدت إلى الطائرة بعد قليل. تدير مفتاح التشغيل فيدور المحرك ولا يشتغل، فتعيد المحاولة مرة بعد مرة حتى تضعف البطارية ويسخن بادئ التشغيل (Starter). العيب لم يكن في الطائرة، بل في أسلوب لا يناسب محركاً ساخناً بحقن الوقود (Fuel injection).\n\nتشغيل المحرك مهمة في ACS (Area II, Task C): أن تضع الطائرة في مكان مناسب، وتستعمل القائمة الصحيحة، وتعرف حدود التشغيل ومتى تلغيه، وتحمي من حولك من المروحة. نشرح هنا محرك 172S من طراز IO-360-L2A كما يصفه AFH وIM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "توقفت للتزود بالوقود في ظهيرة حارة، وعدت إلى الطائرة بعد قليل. تدير مفتاح التشغيل فيدور المحرك ولا يشتغل، فتعيد المحاولة مرة بعد مرة حتى تضعف البطارية ويسخن بادئ التشغيل (Starter). العيب لم يكن في الطائرة، بل في أسلوب لا يناسب محركاً ساخناً بحقن الوقود (Fuel injection).\n\nتشغيل المحرك مهمة في ACS (Area II, Task C): أن تضع الطائرة في مكان مناسب، وتستعمل القائمة الصحيحة، وتعرف حدود التشغيل ومتى تلغيه، وتحمي من حولك من المروحة. نشرح هنا محرك 172S من طراز IO-360-L2A كما يصفه AFH وIM، بكلماتنا.",
+   "text_en": "You stopped to refuel on a hot afternoon and came back to the airplane a short while later. You turn the key: the engine cranks but does not start, so you try again and again until the battery weakens and the starter gets hot. The fault was not in the airplane but in a technique that does not suit a hot fuel-injected engine.\n\nEngine starting is an ACS task (Area II, Task C): position the airplane in a suitable place, use the correct checklist, know the starting limitations and when to abort the start, and protect the people around you from the propeller. Here we explain the 172S's IO-360-L2A engine as the AFH and the IM describe it, in our own words."
   },
   {
    "type": "text",
    "heading": "كيف يصل الوقود إلى محرك بحقن الوقود؟",
-   "text": "في هذا المحرك لا يوجد كاربوريتر. المضخة التي يديرها المحرك (Engine-driven fuel pump) ترسل الوقود إلى وحدة التحكم بالوقود والهواء، فتقيسه حسب الهواء الداخل ووضع الخليط (Mixture)، ثم يوزعه صمام التوزيع على فوهة عند مدخل كل أسطوانة. هذا هو حقن الوقود، وتفاصيله في الدرس P019.\n\nلكن مضخة المحرك لا تعمل قبل أن يدور المحرك. لذلك توجد مضخة الوقود الإضافية (Auxiliary fuel pump) الكهربائية، وبها يتم التحضير (Priming) للمحرك البارد: تشغّل المضخة، وتقدّم الخليط لحظات قليلة حتى يظهر تدفق الوقود على شريط مؤشرات المحرك، ثم تعيد الخليط إلى قطع الخمول (Idle cutoff) وتطفئ المضخة. هكذا يصل قليل من الوقود إلى مداخل الأسطوانات وينتظر الشرارة.\n\nولأن المحرك بلا كاربوريتر، فلا تسخين للكاربوريتر في قائمة 172S، ولا مضخة تحضير يدوية. أما 172N/P الأقدم فمحركها بكاربوريتر، وتحضيرها وإجراءاتها مختلفة؛ وهذا قيد التحقق، فارجع إلى POH طرازك."
+   "heading_en": "How does fuel reach a fuel-injected engine?",
+   "text": "في هذا المحرك لا يوجد كاربوريتر. المضخة التي يديرها المحرك (Engine-driven fuel pump) ترسل الوقود إلى وحدة التحكم بالوقود والهواء، فتقيسه حسب الهواء الداخل ووضع الخليط (Mixture)، ثم يوزعه صمام التوزيع على فوهة عند مدخل كل أسطوانة. هذا هو حقن الوقود، وتفاصيله في الدرس P019.\n\nلكن مضخة المحرك لا تعمل قبل أن يدور المحرك. لذلك توجد مضخة الوقود الإضافية (Auxiliary fuel pump) الكهربائية، وبها يتم التحضير (Priming) للمحرك البارد: تشغّل المضخة، وتقدّم الخليط لحظات قليلة حتى يظهر تدفق الوقود على شريط مؤشرات المحرك، ثم تعيد الخليط إلى قطع الخمول (Idle cutoff) وتطفئ المضخة. هكذا يصل قليل من الوقود إلى مداخل الأسطوانات وينتظر الشرارة.\n\nولأن المحرك بلا كاربوريتر، فلا تسخين للكاربوريتر في قائمة 172S، ولا مضخة تحضير يدوية. أما 172N/P الأقدم فمحركها بكاربوريتر، وتحضيرها وإجراءاتها مختلفة؛ وهذا قيد التحقق، فارجع إلى POH طرازك.",
+   "text_en": "This engine has no carburetor. The engine-driven fuel pump sends fuel to the fuel/air control unit, which meters it according to the incoming air and the mixture setting, and then the distribution valve distributes it to a nozzle at the intake of each cylinder. This is fuel injection, and the details are in lesson P019.\n\nBut the engine-driven pump does not work until the engine turns. That is why there is an electric auxiliary fuel pump, and it is used to prime a cold engine: turn the pump on and advance the mixture for a few moments until fuel flow appears on the engine indication strip, then return the mixture to idle cutoff and turn the pump off. This way a small amount of fuel reaches the cylinder intakes, ready for the spark.\n\nBecause the engine has no carburetor, there is no carburetor heat in the 172S checklist, and no manual primer. The older 172N/P, on the other hand, has a carbureted engine, and its priming and procedures are different; this is still being verified, so refer to the POH for your model."
   },
   {
    "type": "steps",
    "title": "قبل التشغيل: القمرة ومكان الطائرة",
+   "title_en": "Before the start: the cockpit and the airplane's position",
    "items": [
     "الفحص الخارجي مكتمل، والركاب أُحيطوا، والمقاعد مقفلة في سككها والأحزمة مربوطة.",
     "المكان: تيار المروحة لا يصيب الناس أو الطائرات أو أبواب الهنجر خلفك، والأرض أمام المروحة خالية من الحصى والأجسام الغريبة.",
@@ -41,11 +54,21 @@
     "منتقي الوقود على BOTH، وصمام قطع الوقود مدفوع للداخل.",
     "الخانق مفتوح فتحة صغيرة كما تحدد القائمة، والخليط على قطع الخمول.",
     "اختبر البطارية الاحتياطية (Standby battery) ثم ضعها على ARM، وراجع مؤشرات المحرك والجهد كما تطلب القائمة، وتأكد أن لا علامات X حمراء."
+   ],
+   "items_en": [
+    "The preflight inspection is complete, the passengers have been briefed, the seats are locked on their rails and the belts are fastened.",
+    "The area: the propeller blast will not hit people, aircraft or hangar doors behind you, and the ground in front of the propeller is clear of gravel and foreign objects.",
+    "The brakes are held or the parking brake is set, because the airplane may move as soon as the propeller turns.",
+    "The circuit breakers are in, the electrical equipment is off, and the avionics switch is off so the equipment is not exposed to voltage fluctuations during the start.",
+    "The fuel selector is on BOTH, and the fuel shutoff valve is pushed in.",
+    "The throttle is open a small amount, as the checklist specifies, and the mixture is at idle cutoff.",
+    "Test the standby battery, then set it to ARM, review the engine indications and the voltage as the checklist requires, and make sure there are no red X marks."
    ]
   },
   {
    "type": "steps",
    "title": "تسلسل التشغيل بكلماتنا (استعمل قائمة POH لطائرتك)",
+   "title_en": "The starting sequence in our words (use your airplane's POH checklist)",
    "items": [
     "انظر حول الطائرة كلها، ونادِ بصوت عالٍ لينتبه الجميع للمروحة، وانتظر لحظة.",
     "شغّل المفتاح الرئيسي (Master switch) ثم ضوء المنارة، ليعرف من حولك أن المحرك سيدور.",
@@ -54,11 +77,21 @@
     "قدّم الخليط بسلاسة إلى الغني حين يشتغل المحرك، وإلا توقف بعد لحظات.",
     "راقب ضغط الزيت فوراً: يجب أن يرتفع إلى القوس الأخضر خلال المدة التي يحددها POH، وإلا فأوقف المحرك.",
     "تأكد أن مقياس التيار يُظهر شحناً، وأن تنبيه LOW VOLTS غير ظاهر (يظهر حين ينخفض الجهد تحت {{fact:elec.low_volts}})، ثم شغّل الإلكترونيات والأضواء التي تحتاجها."
+   ],
+   "items_en": [
+    "Look all around the airplane, call out loudly so that everyone is alert to the propeller, and wait a moment.",
+    "Turn on the master switch, then the beacon light, so the people around you know the engine is about to turn.",
+    "If the engine is cold, prime it with the auxiliary fuel pump and the mixture as explained above, then turn the pump off.",
+    "Turn the ignition switch, whose positions are {{fact:ignition.positions}}, to START, and release it as soon as the engine starts so that it springs back to BOTH.",
+    "Advance the mixture smoothly to rich when the engine starts; otherwise it will stop after a few moments.",
+    "Check the oil pressure immediately: it must rise into the green arc within the time the POH specifies; otherwise, shut the engine down.",
+    "Make sure the ammeter shows a charge and that the LOW VOLTS annunciation is not displayed (it appears when the voltage drops below {{fact:elec.low_volts}}), then turn on the avionics and the lights you need."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المضختين ووحدة التحكم بالوقود والهواء وصمام التوزيع والفوهات وبادئ التشغيل",
+   "label_en": "Show on the airplane: the two fuel pumps, the fuel/air control unit, the distribution valve, the nozzles and the starter",
    "parts": [
     "engine_io360",
     "aux_fuel_pump",
@@ -73,6 +106,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: البطارية الاحتياطية والمفتاح الرئيسي وصف المفاتيح ومفتاح الإشعال والخانق والخليط وشريط المحرك",
+   "label_en": "Show in the cockpit: the standby battery, the master switch, the switch row, the ignition switch, the throttle, the mixture and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "stby_batt_switch",
@@ -88,34 +122,46 @@
   {
    "type": "text",
    "heading": "المحرك الساخن والمغمور والبارد جداً",
-   "text": "المحرك الساخن: بعد توقف قصير تبقى الأنابيب حول المحرك ساخنة، فيتبخر بعض الوقود فيها ويصعب التشغيل. في الغالب لا يحتاج المحرك الساخن إلى تحضير؛ اتبع ما يقوله POH لطائرتك عن التشغيل الساخن، ولا تحضّر محركاً ساخناً من باب العادة.\n\nالمحرك المغمور بالوقود (Flooded engine): إن زاد التحضير امتلأت الأسطوانات بوقود أكثر مما يحترق. المنطق المعروف: المضخة مطفأة، والخليط على قطع الخمول، والخانق مفتوح كثيراً، ثم تدير المحرك ليدخل هواء كثير يطرد الوقود الزائد. وحين يشتغل تقدّم الخليط إلى الغني وتُرجع الخانق بسرعة حتى لا تقفز الدورات.\n\nالبرد الشديد: قد يحتاج المحرك إلى تسخين مسبق (Preheat) حسب POH، والبطارية تضعف في البرد. وإن كان في طائرتك مقبس طاقة خارجية فاتبع خطوات POH لاستعماله.\n\nوفي كل الحالات لا تُدِر بادئ التشغيل مدة طويلة متصلة: اتبع حدود POH لمدة كل محاولة وفترة التبريد بعدها، فبادئ التشغيل يسخن ويتلف والبطارية تفرغ."
+   "heading_en": "Hot, flooded and very cold engines",
+   "text": "المحرك الساخن: بعد توقف قصير تبقى الأنابيب حول المحرك ساخنة، فيتبخر بعض الوقود فيها ويصعب التشغيل. في الغالب لا يحتاج المحرك الساخن إلى تحضير؛ اتبع ما يقوله POH لطائرتك عن التشغيل الساخن، ولا تحضّر محركاً ساخناً من باب العادة.\n\nالمحرك المغمور بالوقود (Flooded engine): إن زاد التحضير امتلأت الأسطوانات بوقود أكثر مما يحترق. المنطق المعروف: المضخة مطفأة، والخليط على قطع الخمول، والخانق مفتوح كثيراً، ثم تدير المحرك ليدخل هواء كثير يطرد الوقود الزائد. وحين يشتغل تقدّم الخليط إلى الغني وتُرجع الخانق بسرعة حتى لا تقفز الدورات.\n\nالبرد الشديد: قد يحتاج المحرك إلى تسخين مسبق (Preheat) حسب POH، والبطارية تضعف في البرد. وإن كان في طائرتك مقبس طاقة خارجية فاتبع خطوات POH لاستعماله.\n\nوفي كل الحالات لا تُدِر بادئ التشغيل مدة طويلة متصلة: اتبع حدود POH لمدة كل محاولة وفترة التبريد بعدها، فبادئ التشغيل يسخن ويتلف والبطارية تفرغ.",
+   "text_en": "Hot engine: after a short stop the fuel lines around the engine stay hot, so some of the fuel in them vaporizes and starting becomes difficult. A hot engine usually does not need priming; follow what your airplane's POH says about hot starts, and do not prime a hot engine out of habit.\n\nFlooded engine: if you prime too much, the cylinders fill with more fuel than can burn. The well-known logic: pump off, mixture at idle cutoff, throttle well open, then crank the engine so that plenty of air comes in and clears out the excess fuel. When it starts, advance the mixture to rich and quickly pull the throttle back so the RPM does not surge.\n\nSevere cold: the engine may need preheat according to the POH, and the battery weakens in the cold. If your airplane has an external power receptacle, follow the POH steps for using it.\n\nIn every case, do not run the starter for a long continuous period: follow the POH limits for the length of each attempt and the cooling period after it, because the starter overheats and can be damaged, and the battery runs down."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "كل مروحة حية",
-   "text": "لا تقترب من مروحة ولا تسمح لأحد بالاقتراب منها، حتى والمفتاح على OFF: إن انقطع السلك الأرضي للمغناطيس (P-lead) بقي المغناطيس حياً، وقد يشتغل المحرك إن حُرّكت المروحة باليد (الدرس P022). ويشرح AFH التشغيل بتدوير المروحة باليد (Hand propping)، وهو خطر لا يُفعل إلا بتدريب، ومع شخص مؤهل على أدوات التحكم والفرامل مثبتة. وإن ظهر حريق عند التشغيل فاتبع قائمة الطوارئ في POH فوراً (الدرس P096)."
+   "title_en": "Every propeller is live",
+   "text": "لا تقترب من مروحة ولا تسمح لأحد بالاقتراب منها، حتى والمفتاح على OFF: إن انقطع السلك الأرضي للمغناطيس (P-lead) بقي المغناطيس حياً، وقد يشتغل المحرك إن حُرّكت المروحة باليد (الدرس P022). ويشرح AFH التشغيل بتدوير المروحة باليد (Hand propping)، وهو خطر لا يُفعل إلا بتدريب، ومع شخص مؤهل على أدوات التحكم والفرامل مثبتة. وإن ظهر حريق عند التشغيل فاتبع قائمة الطوارئ في POH فوراً (الدرس P096).",
+   "text_en": "Do not go near a propeller or let anyone go near one, even with the switch at OFF: if the magneto ground lead (P-lead) is broken, the magneto stays hot, and the engine may start if the propeller is moved by hand (lesson P022). The AFH explains hand propping; it is dangerous and is done only with training, with a qualified person at the controls and the brakes set. If a fire appears during the start, follow the emergency checklist in the POH immediately (lesson P096)."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "الطراز يغيّر الإجراء",
-   "text": "ما سبق لطائرة 172S بمحرك IO-360-L2A ومغناطيسين. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فقد يختلف فيها مفتاح التشغيل وخطواته. ومكان مفتاح مضخة الوقود الإضافية في صف المفاتيح قد يختلف بين اللوحات. القاعدة واحدة: قائمة POH للطائرة التي أمامك."
+   "title_en": "The model changes the procedure",
+   "text": "ما سبق لطائرة 172S بمحرك IO-360-L2A ومغناطيسين. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فقد يختلف فيها مفتاح التشغيل وخطواته. ومكان مفتاح مضخة الوقود الإضافية في صف المفاتيح قد يختلف بين اللوحات. القاعدة واحدة: قائمة POH للطائرة التي أمامك.",
+   "text_en": "The above is for a 172S with an IO-360-L2A engine and two magnetos. According to earlier research that is still being verified, dual electronic ignition became standard on new Skyhawk airplanes from {{fact:eis.skyhawk_standard_year}}, so their start switch and its steps may differ. The location of the auxiliary fuel pump switch in the switch row may also differ between panels. The rule is the same: the POH checklist for the airplane in front of you."
   },
   {
    "type": "check",
    "q_ar": "اشتغل المحرك ثم توقف بعد ثانيتين أو ثلاث. ما أرجح سبب في 172S؟",
-   "a_ar": "نسيان تقديم الخليط من قطع الخمول إلى الغني بعد الاشتغال: الوقود الذي وصل بالتحضير احترق، ولم يتدفق غيره."
+   "q_en": "The engine starts, then stops after two or three seconds. What is the most likely cause in a 172S?",
+   "a_ar": "نسيان تقديم الخليط من قطع الخمول إلى الغني بعد الاشتغال: الوقود الذي وصل بالتحضير احترق، ولم يتدفق غيره.",
+   "a_en": "Forgetting to advance the mixture from idle cutoff to rich after the engine started: the fuel delivered by priming burned, and no more fuel flowed."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "نسيان تقديم الخليط بعد اشتغال المحرك فيتوقف. وتحضير محرك ساخن من باب العادة فيُغمر. وترك مضخة الوقود الإضافية تعمل بعد التحضير. وإبقاء المفتاح على START بعد الاشتغال. وتشغيل الإلكترونيات قبل التشغيل. وإدارة بادئ التشغيل مدة طويلة متصلة. وبدء التشغيل دون النظر حول الطائرة أو دون تثبيت الفرامل. والانشغال بالشاشات عن ضغط الزيت في اللحظات الأولى."
+   "heading_en": "Common mistakes",
+   "text": "نسيان تقديم الخليط بعد اشتغال المحرك فيتوقف. وتحضير محرك ساخن من باب العادة فيُغمر. وترك مضخة الوقود الإضافية تعمل بعد التحضير. وإبقاء المفتاح على START بعد الاشتغال. وتشغيل الإلكترونيات قبل التشغيل. وإدارة بادئ التشغيل مدة طويلة متصلة. وبدء التشغيل دون النظر حول الطائرة أو دون تثبيت الفرامل. والانشغال بالشاشات عن ضغط الزيت في اللحظات الأولى.",
+   "text_en": "Forgetting to advance the mixture after the engine starts, so it stops. Priming a hot engine out of habit, so it floods. Leaving the auxiliary fuel pump on after priming. Holding the switch at START after the engine starts. Turning on the avionics before the start. Running the starter for a long continuous period. Starting without looking around the airplane or without setting the brakes. Focusing on the displays instead of the oil pressure in the first few moments."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "محرك 172S بحقن الوقود: لا تسخين للكاربوريتر ولا مضخة تحضير يدوية، والتحضير للمحرك البارد بالمضخة الإضافية والخليط لحظات قليلة. جهّز المكان والقمرة، وانظر حولك ونادِ قبل التشغيل، وقدّم الخليط حين يشتغل، وراقب ضغط الزيت فوراً. الساخن غالباً بلا تحضير، والمغمور بخليط مقطوع وخانق مفتوح. والمرجع دائماً قائمة POH لطائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "محرك 172S بحقن الوقود: لا تسخين للكاربوريتر ولا مضخة تحضير يدوية، والتحضير للمحرك البارد بالمضخة الإضافية والخليط لحظات قليلة. جهّز المكان والقمرة، وانظر حولك ونادِ قبل التشغيل، وقدّم الخليط حين يشتغل، وراقب ضغط الزيت فوراً. الساخن غالباً بلا تحضير، والمغمور بخليط مقطوع وخانق مفتوح. والمرجع دائماً قائمة POH لطائرتك ومدربك.",
+   "text_en": "The 172S engine is fuel-injected: no carburetor heat and no manual primer, and a cold engine is primed with the auxiliary fuel pump and the mixture for a few moments. Prepare the area and the cockpit, look around and call out before starting, advance the mixture when the engine starts, and check the oil pressure immediately. A hot engine usually needs no priming, and a flooded one is started with the mixture at cutoff and the throttle open. The reference is always your airplane's POH checklist and your instructor."
   }
  ],
  "key_terms": [
@@ -171,58 +217,98 @@
  "quiz": [
   {
    "q_ar": "لماذا لا تجد خطوة تسخين الكاربوريتر في قائمة تشغيل 172S الحديثة؟",
+   "q_en": "Why will you not find a carburetor heat step in the modern 172S starting checklist?",
    "choices_ar": [
     "لأن التسخين يعمل تلقائياً مع المفتاح الرئيسي",
     "لأن محركها IO-360-L2A بحقن الوقود ولا كاربوريتر فيه",
     "لأن تسخين الكاربوريتر لا يُستعمل على الأرض في أي طراز",
     "لأن الجليد لا يتكوّن إلا في الطقس الحار"
    ],
+   "choices_en": [
+    "Because the heat comes on automatically with the master switch",
+    "Because its IO-360-L2A engine is fuel-injected and has no carburetor",
+    "Because carburetor heat is never used on the ground in any model",
+    "Because ice forms only in hot weather"
+   ],
    "answer": 1,
-   "explain_ar": "تسخين الكاربوريتر يعالج جليد الكاربوريتر، ومحرك 172S بحقن الوقود لا كاربوريتر فيه. أما الخيارات الأخرى فخاطئة: لا تسخين تلقائياً، وفي الطرازات بالكاربوريتر قد تطلب القائمة فحص التسخين على الأرض، وجليد الكاربوريتر لا يقتصر على الطقس الحار، بل يكثر في الهواء الرطب المعتدل أو البارد."
+   "explain_ar": "تسخين الكاربوريتر يعالج جليد الكاربوريتر، ومحرك 172S بحقن الوقود لا كاربوريتر فيه. أما الخيارات الأخرى فخاطئة: لا تسخين تلقائياً، وفي الطرازات بالكاربوريتر قد تطلب القائمة فحص التسخين على الأرض، وجليد الكاربوريتر لا يقتصر على الطقس الحار، بل يكثر في الهواء الرطب المعتدل أو البارد.",
+   "explain_en": "Carburetor heat deals with carburetor ice, and the fuel-injected 172S engine has no carburetor. The other choices are wrong: there is no automatic heat, in carbureted models the checklist may call for a carburetor heat check on the ground, and carburetor ice is not limited to hot weather; it is more common in moist air at moderate or cool temperatures."
   },
   {
    "q_ar": "محرك 172S بارد في صباح عادي. ما طريقة التحضير التي يصفها الدرس؟",
+   "q_en": "The 172S engine is cold on an ordinary morning. Which priming method does the lesson describe?",
    "choices_ar": [
     "سحب مضخة تحضير يدوية ودفعها عدة مرات",
     "إدارة بادئ التشغيل مدة أطول حتى يسحب المحرك الوقود وحده",
     "لا تحضير أبداً في محركات حقن الوقود مهما كانت الحرارة",
     "تشغيل المضخة الإضافية وتقديم الخليط لحظات حتى يظهر تدفق الوقود، ثم القطع وإطفاء المضخة"
    ],
+   "choices_en": [
+    "Pulling and pushing a manual primer pump several times",
+    "Cranking the starter longer until the engine draws in the fuel by itself",
+    "Never priming a fuel-injected engine, whatever the temperature",
+    "Turning on the auxiliary fuel pump and advancing the mixture for a few moments until fuel flow appears, then returning the mixture to idle cutoff and turning off the pump"
+   ],
    "answer": 3,
-   "explain_ar": "مضخة المحرك لا تعمل قبل الدوران، فالمضخة الإضافية الكهربائية مع الخليط المقدَّم لحظات توصل قليلاً من الوقود إلى مداخل الأسطوانات. المضخة اليدوية من طرازات الكاربوريتر، والإدارة الطويلة تتلف بادئ التشغيل، والمحرك البارد يحتاج التحضير عادة."
+   "explain_ar": "مضخة المحرك لا تعمل قبل الدوران، فالمضخة الإضافية الكهربائية مع الخليط المقدَّم لحظات توصل قليلاً من الوقود إلى مداخل الأسطوانات. المضخة اليدوية من طرازات الكاربوريتر، والإدارة الطويلة تتلف بادئ التشغيل، والمحرك البارد يحتاج التحضير عادة.",
+   "explain_en": "The engine-driven pump does not work before the engine turns, so the electric auxiliary pump, with the mixture advanced for a few moments, delivers a small amount of fuel to the cylinder intakes. The manual primer belongs to carbureted models, long cranking damages the starter, and a cold engine usually needs priming."
   },
   {
    "q_ar": "تظن أن المحرك مغمور بالوقود بعد تحضير زائد. ما المنطق الصحيح للتشغيل؟",
+   "q_en": "You think the engine is flooded after too much priming. What is the correct logic for starting it?",
    "choices_ar": [
     "المضخة مطفأة والخليط على قطع الخمول والخانق مفتوح كثيراً، ثم الخليط إلى الغني والخانق للخلف حين يشتغل",
     "تحضير إضافي حتى يتوازن الخليط",
     "الخليط غني والخانق مغلق تماماً، ثم إدارة بادئ التشغيل دون توقف حتى يشتغل",
     "الانتظار حتى يجف المحرك ثم التدرج دون أي فحص"
    ],
+   "choices_en": [
+    "Pump off, mixture at idle cutoff and throttle well open, then mixture to rich and throttle back when it starts",
+    "Additional priming until the mixture balances out",
+    "Mixture rich and throttle fully closed, then crank the starter nonstop until it starts",
+    "Wait until the engine dries out, then taxi without any check"
+   ],
    "answer": 0,
-   "explain_ar": "الوقود الزائد يحتاج هواءً كثيراً بلا وقود جديد: خليط مقطوع وخانق مفتوح. وحين يشتغل تقدّم الخليط وتُرجع الخانق حتى لا تقفز الدورات. التحضير الإضافي يزيد الغمر، والإدارة المتصلة تتلف بادئ التشغيل."
+   "explain_ar": "الوقود الزائد يحتاج هواءً كثيراً بلا وقود جديد: خليط مقطوع وخانق مفتوح. وحين يشتغل تقدّم الخليط وتُرجع الخانق حتى لا تقفز الدورات. التحضير الإضافي يزيد الغمر، والإدارة المتصلة تتلف بادئ التشغيل.",
+   "explain_en": "The excess fuel needs plenty of air and no new fuel: mixture at cutoff and throttle open. When the engine starts, advance the mixture and pull the throttle back so the RPM does not surge. Additional priming makes the flooding worse, and continuous cranking damages the starter."
   },
   {
    "q_ar": "اشتغل المحرك، لكن ضغط الزيت لم يرتفع إلى القوس الأخضر خلال المدة التي يحددها POH. ماذا تفعل؟",
+   "q_en": "The engine starts, but the oil pressure does not rise into the green arc within the time the POH specifies. What do you do?",
    "choices_ar": [
     "ترفع الدورات ليرتفع الضغط",
     "تنتظر حتى يسخن الزيت ثم تتدرج",
     "توقف المحرك فوراً بالخليط وتطلب فحص الصيانة",
     "تتدرج إلى نقطة الانتظار وتراقبه هناك"
    ],
+   "choices_en": [
+    "Increase the RPM to raise the pressure",
+    "Wait for the oil to warm up, then taxi",
+    "Shut the engine down immediately with the mixture and ask for a maintenance inspection",
+    "Taxi to the runway holding position and watch it there"
+   ],
    "answer": 2,
-   "explain_ar": "غياب ضغط الزيت يعني أن المحرك يدور بلا تزييت كافٍ، وكل ثانية تزيد الضرر. رفع الدورات أو الانتظار أو التدرج يزيد الخطر. أوقف المحرك وابحث عن السبب مع الصيانة."
+   "explain_ar": "غياب ضغط الزيت يعني أن المحرك يدور بلا تزييت كافٍ، وكل ثانية تزيد الضرر. رفع الدورات أو الانتظار أو التدرج يزيد الخطر. أوقف المحرك وابحث عن السبب مع الصيانة.",
+   "explain_en": "No oil pressure means the engine is turning without adequate lubrication, and every second adds to the damage. Increasing the RPM, waiting or taxiing increases the risk. Shut the engine down and find the cause with maintenance."
   },
   {
    "q_ar": "لماذا يبقى مفتاح الإلكترونيات مطفأً أثناء تشغيل المحرك؟",
+   "q_en": "Why does the avionics switch stay off during engine start?",
    "choices_ar": [
     "لأن الإلكترونيات تستهلك وقوداً من الخزانين",
     "لأن مفتاح الإلكترونيات هو الذي يشغّل بادئ التشغيل",
     "لأن الاتصال اللاسلكي ممنوع قبل التشغيل في كل المطارات",
     "لحماية الأجهزة من تذبذب الجهد أثناء التشغيل"
    ],
+   "choices_en": [
+    "Because the avionics consume fuel from the tanks",
+    "Because the avionics switch is what operates the starter",
+    "Because radio communication before engine start is prohibited at all airports",
+    "To protect the equipment from voltage fluctuations during the start"
+   ],
    "answer": 3,
-   "explain_ar": "بادئ التشغيل يسحب تياراً كبيراً، فيتذبذب الجهد في النظام الكهربائي، وهذا قد يضر الأجهزة الحساسة. لذلك تُشغَّل الإلكترونيات بعد استقرار المحرك. الخيارات الأخرى لا علاقة لها بالمفتاح."
+   "explain_ar": "بادئ التشغيل يسحب تياراً كبيراً، فيتذبذب الجهد في النظام الكهربائي، وهذا قد يضر الأجهزة الحساسة. لذلك تُشغَّل الإلكترونيات بعد استقرار المحرك. الخيارات الأخرى لا علاقة لها بالمفتاح.",
+   "explain_en": "The starter draws a large current, so the voltage in the electrical system fluctuates, and this can harm sensitive equipment. That is why the avionics are turned on after the engine has settled. The other choices have nothing to do with the switch."
   }
  ],
  "sources": [

@@ -7,8 +7,11 @@
  "name_ar": "باب المقصورة",
  "name_en": "Cabin door",
  "function_ar": "بابان على جانبي المقصورة للدخول والخروج، لكل منهما مزلاج ومانع تسرب ونافذة تُفتح.",
+ "function_en": "Two doors, one on each side of the cabin, for getting in and out; each has a latch, a seal and a window that opens.",
  "description_ar": "باب المقصورة (Cabin door, ATA 52) في 172 بابان، أيسر وأيمن، يدخل منهما الطيار والركاب إلى المقاعد الأمامية والخلفية. يتصل كل باب بالجسم بمفصلات، ويُحكم إغلاقه بمزلاج (Door latch) يُشغَّل بمقبض من الداخل والخارج، ويحيط بحافته مانع تسرب (Door seal) يمنع الماء والهواء والضجيج. وفي كل باب نافذة تُفتح للتهوية على الأرض، ويسمح دليل المعلومات بفتحها في الطيران حتى {{fact:speed.windows_open_max}}. والباب فتحة كبيرة في جسم الطائرة، فإطاره في الجسم مقوّى ليعيد المتانة التي أخذتها الفتحة، ويقع قريباً من وصلات الجناح في سقف المقصورة. لذلك لا يقتصر ضرر المانع التالف على الإزعاج: الماء الذي يدخل منه قد يصل إلى البنية فوق البطانة ويسبب تآكلاً لا يُرى. أما الباب الذي ينفتح بعد الإقلاع فلا يجعل الطائرة غير قابلة للتحكم، لكنه يشتت الطيار في أخطر لحظة. مثال من المطار: طيار يغلق الباب بسرعة دون أن يتأكد من دخول المزلاج كاملاً، فينفتح الباب مع أول رفع للأنف.",
+ "description_en": "The 172 has two cabin doors (ATA 52), left and right, through which the pilot and passengers reach the front and rear seats. Each door is attached to the fuselage with hinges and is held closed by a door latch operated by a handle from inside and outside, and a door seal around its edge keeps out water, air and noise. Each door has a window that opens for ventilation on the ground, and the Information Manual allows opening it in flight up to {{fact:speed.windows_open_max}}. The door is a large opening in the fuselage, so its frame in the fuselage is reinforced to restore the strength that the opening took away, and it sits close to the wing attach points in the cabin roof. That is why a damaged seal is more than a nuisance: water that gets in through it can reach the structure behind the interior lining and cause corrosion that cannot be seen. A door that comes open after takeoff does not make the airplane uncontrollable, but it distracts the pilot at the most critical moment. An airport example: a pilot closes the door quickly without making sure the latch is fully engaged, and the door pops open as soon as the nose comes up for rotation.",
  "location_ar": "على جانبي المقصورة تحت جذري الجناحين، باب أيسر للطيار وباب أيمن للراكب الأمامي.",
+ "location_en": "On both sides of the cabin below the wing roots: a left door for the pilot and a right door for the front passenger.",
  "mesh_nodes": [
   "cabin_door"
  ],
@@ -36,10 +39,22 @@
   "افحص النافذة القابلة للفتح ومزلاجها وإطارها البلاستيكي بحثاً عن الشقوق والتشقق الشعري.",
   "افحص إطار الباب في الجسم وزواياه بحثاً عن الشقوق، فالزوايا تركّز الإجهاد."
  ],
+ "inspection_en": [
+  "Inspect the hinges and their pins for looseness and wear, and for cracks at their attach points on the door and the fuselage.",
+  "Make sure the latch engages fully and locks from inside and outside, and that the door does not move when it is closed.",
+  "Inspect the seal: no cracking, no separation and no missing pieces, and look inside the cabin for signs of water under the lining near the door.",
+  "Inspect the openable window, its latch and its plastic frame for cracks and crazing.",
+  "Inspect the door frame in the fuselage and its corners for cracks, because corners concentrate stress."
+ ],
  "pilot_notes_ar": [
   "قبل الإقلاع تأكد أن البابين مغلقان ومقفلان بدفعهما من الداخل، وأن حزاماً أو طرف ملابس لم يعلق في الباب.",
   "إن انفتح باب في الطيران فطِر بالطائرة أولاً: حافظ على السرعة والوضع، ولا تفك حزامك لتصل إليه، واتبع إجراء POH؛ الأسلم غالباً إكمال الدائرة والهبوط ثم إغلاقه على الأرض.",
   "النافذة القابلة للفتح لها حد سرعة في دليل المعلومات ({{fact:speed.windows_open_max}})؛ تحقق منه في POH طائرتك."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff, make sure both doors are closed and latched by pushing on them from inside, and that no belt or piece of clothing is caught in the door.",
+  "If a door comes open in flight, fly the airplane first: maintain airspeed and attitude, do not unfasten your belt to reach it, and follow the POH procedure; it is usually safest to complete the traffic pattern and land, then close it on the ground.",
+  "The openable window has a speed limit in the Information Manual ({{fact:speed.windows_open_max}}); check it in your airplane's POH."
  ],
  "related": [
   "fuselage",

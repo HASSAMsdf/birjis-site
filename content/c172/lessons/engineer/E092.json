@@ -19,27 +19,41 @@
   "أن يفحص الأسلاك وحزمها ومشابكها وموصلاتها وأطرافها كما تطلب الفقرتان (e) و(i) من الملحق D في Part 43.",
   "أن يشخّص قاطعاً يفصل بتكرار بالقياس المنظم، ويعرف ما يلزم قبل إضافة حمل جديد."
  ],
+ "objectives_en": [
+  "Explain that the circuit breaker and the fuse protect the wire first, and tell their types apart.",
+  "Apply the rule of finding the cause before resetting any tripped circuit breaker, and never replace a protective device with a larger one.",
+  "Inspect wires, wire bundles, clamps, connectors and terminals as paragraphs (e) and (i) of Appendix D to Part 43 require.",
+  "Troubleshoot a circuit breaker that trips repeatedly by systematic measurement, and know what is required before adding a new load."
+ ],
  "summary_ar": "حماية الدوائر وفحص الأسلاك في سيسنا 172S لمهندس الصيانة: ماذا يحمي القاطع والمصهر، وقاعدة عدم إعادة القاطع قبل معرفة السبب، وفحص الحزم والمشابك والموصلات والأطراف، وتشخيص القاطع الذي يفصل، وإضافة الأحمال.",
+ "summary_en": "Circuit protection and wiring inspection on the Cessna 172S for the maintenance engineer: what the circuit breaker and the fuse protect, the rule of not resetting a breaker before the cause is known, inspecting bundles, clamps, connectors and terminals, troubleshooting a breaker that trips, and adding loads.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الفحص السنوي يرفع الفني حزمة أسلاك (Wire bundle, ATA 20) خلف الجدار الناري فيجد عازل سلك قد تآكل حتى ظهر النحاس، في موضع كان يحتك فيه بحافة معدنية مع كل اهتزاز. لو لامس النحاس الهيكل في الطيران لفصل قاطع، أو لسخن السلك في مكان لا يراه أحد. معظم الحرائق الكهربائية في الطائرات الصغيرة تبدأ هكذا: سلك محتك أو طرف مرتخٍ. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في الفصل التاسع، وAC 43.13-1B في الفصل الحادي عشر، والملحق D في Part 43، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "في الفحص السنوي يرفع الفني حزمة أسلاك (Wire bundle, ATA 20) خلف الجدار الناري فيجد عازل سلك قد تآكل حتى ظهر النحاس، في موضع كان يحتك فيه بحافة معدنية مع كل اهتزاز. لو لامس النحاس الهيكل في الطيران لفصل قاطع، أو لسخن السلك في مكان لا يراه أحد. معظم الحرائق الكهربائية في الطائرات الصغيرة تبدأ هكذا: سلك محتك أو طرف مرتخٍ. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في الفصل التاسع، وAC 43.13-1B في الفصل الحادي عشر، والملحق D في Part 43، بكلماتنا.",
+   "text_en": "During the annual inspection, the technician lifts a wire bundle (ATA 20) behind the firewall and finds a wire whose insulation has worn through to bare copper, at a spot where it rubbed against a metal edge with every vibration. Had the copper touched the airframe in flight, a circuit breaker would have tripped, or the wire would have heated up in a place no one can see. Most electrical fires in small airplanes start this way: a chafed wire or a loose terminal. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), Chapter Nine; AC 43.13-1B, Chapter Eleven; and Appendix D to Part 43, in our own words."
   },
   {
    "type": "text",
    "heading": "القاطع يحمي السلك",
-   "text": "قاطع الدائرة (Circuit breaker, ATA 24) والمصهر (Fuse, ATA 24) يحميان السلك قبل الجهاز: إن مر تيار أكبر مما يتحمله السلك، بسبب قصر إلى الهيكل أو حمل زائد، فصلا الدائرة قبل أن يسخن العازل ويحترق. لذلك تُختار قيمة القاطع مع مقاس السلك وحمل الدائرة معاً، كما يشرح AC 43.13-1B. أمثلة من دليل المعلومات لنظام {{fact:elec.system}}: قاطع تسخين أنبوب بيتو {{fact:cb.pitot_heat}}، وقاطع القلابات {{fact:cb.flaps}}.\n\nالمصهر عنصر يذوب مرة واحدة ثم يُستبدل. والقاطع الحراري يفصل ويرتفع زره، ثم يمكن إعادته. والقاطع حر الفصل (Trip-free circuit breaker, ATA 24) يفصل داخلياً عند العطل حتى لو أمسك أحد زره مدفوعاً، فلا يمكن إجباره على حمل عطل. وفي بعض اللوحات التناظرية يجمع مفتاح الأضواء المفتاح والقاطع في قطعة واحدة."
+   "heading_en": "The circuit breaker protects the wire",
+   "text": "قاطع الدائرة (Circuit breaker, ATA 24) والمصهر (Fuse, ATA 24) يحميان السلك قبل الجهاز: إن مر تيار أكبر مما يتحمله السلك، بسبب قصر إلى الهيكل أو حمل زائد، فصلا الدائرة قبل أن يسخن العازل ويحترق. لذلك تُختار قيمة القاطع مع مقاس السلك وحمل الدائرة معاً، كما يشرح AC 43.13-1B. أمثلة من دليل المعلومات لنظام {{fact:elec.system}}: قاطع تسخين أنبوب بيتو {{fact:cb.pitot_heat}}، وقاطع القلابات {{fact:cb.flaps}}.\n\nالمصهر عنصر يذوب مرة واحدة ثم يُستبدل. والقاطع الحراري يفصل ويرتفع زره، ثم يمكن إعادته. والقاطع حر الفصل (Trip-free circuit breaker, ATA 24) يفصل داخلياً عند العطل حتى لو أمسك أحد زره مدفوعاً، فلا يمكن إجباره على حمل عطل. وفي بعض اللوحات التناظرية يجمع مفتاح الأضواء المفتاح والقاطع في قطعة واحدة.",
+   "text_en": "The circuit breaker (ATA 24) and the fuse protect the wire before the equipment: if more current flows than the wire can carry, because of a short to the airframe or an overload, they open the circuit before the insulation heats up and burns. That is why the breaker rating is chosen together with the wire size and the circuit load, as AC 43.13-1B explains. Examples from the Information Manual for the {{fact:elec.system}} system: the pitot heat circuit breaker is {{fact:cb.pitot_heat}}, and the flaps circuit breaker is {{fact:cb.flaps}}.\n\nA fuse is an element that melts once and is then replaced. A thermal circuit breaker trips and its button pops out, and it can then be reset. A trip-free circuit breaker opens internally on a fault even if someone holds its button pushed in, so it cannot be forced to carry a fault. On some analog panels, the light switches are switch-breakers: the switch and the circuit breaker combined in a single unit."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "ثلاث قواعد لا استثناء فيها",
-   "text": "لا تستبدل قاطعاً أو مصهراً بقيمة أكبر لأنه يفصل كثيراً، فأنت بذلك تنقل الاحتراق من القاطع إلى السلك. ولا تتجاوز مصهراً بسلك أو رقاقة. ولا تعد القاطع الذي فصل قبل أن تعرف لماذا فصل؛ أما الطيار في الجو فيتبع ما يسمح به POH."
+   "title_en": "Three rules with no exceptions",
+   "text": "لا تستبدل قاطعاً أو مصهراً بقيمة أكبر لأنه يفصل كثيراً، فأنت بذلك تنقل الاحتراق من القاطع إلى السلك. ولا تتجاوز مصهراً بسلك أو رقاقة. ولا تعد القاطع الذي فصل قبل أن تعرف لماذا فصل؛ أما الطيار في الجو فيتبع ما يسمح به POH.",
+   "text_en": "Do not replace a circuit breaker or fuse with a higher rating because it trips often: by doing so you let the wire burn instead of the breaker. Do not bypass a fuse with a wire or a piece of foil. And do not reset a breaker that has tripped before you know why it tripped; the pilot in flight, however, follows what the POH allows."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحات القواطع حسب النواقل",
+   "label_en": "Show in the cockpit: the circuit breaker panels by bus",
    "panel": "nxi",
    "hotspots": [
     "cb_ess_bus",
@@ -53,11 +67,14 @@
   {
    "type": "text",
    "heading": "ماذا يطلب الملحق D؟",
-   "text": "تطلب الفقرة (i) من الملحق D في Part 43، في مجموعة الراديو، فحص الأسلاك وقنواتها لسوء المسار وضعف التثبيت والعيوب الظاهرة، والربط الكهربائي (Bonding) والتدريع (Shielding) لسوء التركيب وسوء الحالة. وتطلب الفقرة (e) في مجموعة جهاز الهبوط فحص النظام الكهربائي للاحتكاك وسوء عمل المفاتيح، وهو محدود في جهاز هبوط 172S الثابت. وبنود كل الأنظمة في المجموعات الأخرى تشمل الأسلاك أيضاً، فالأسلاك تُفحص أينما مرت، لا في مجموعة واحدة."
+   "heading_en": "What does Appendix D require?",
+   "text": "تطلب الفقرة (i) من الملحق D في Part 43، في مجموعة الراديو، فحص الأسلاك وقنواتها لسوء المسار وضعف التثبيت والعيوب الظاهرة، والربط الكهربائي (Bonding) والتدريع (Shielding) لسوء التركيب وسوء الحالة. وتطلب الفقرة (e) في مجموعة جهاز الهبوط فحص النظام الكهربائي للاحتكاك وسوء عمل المفاتيح، وهو محدود في جهاز هبوط 172S الثابت. وبنود كل الأنظمة في المجموعات الأخرى تشمل الأسلاك أيضاً، فالأسلاك تُفحص أينما مرت، لا في مجموعة واحدة.",
+   "text_en": "Paragraph (i) of Appendix D to Part 43, in the radio group, requires wiring and conduits to be inspected for improper routing, insecure mounting and obvious defects, and bonding and shielding to be inspected for improper installation and poor condition. Paragraph (e), in the landing gear group, requires the electrical system to be inspected for chafing and improper operation of switches, which is limited on the fixed landing gear of the 172S. The items for every system in the other groups cover wiring too, so wiring is inspected wherever it runs, not in just one group."
   },
   {
    "type": "steps",
    "title": "فحص الأسلاك خطوة خطوة",
+   "title_en": "Wiring inspection step by step",
    "items": [
     "اعزل الطاقة حسب الدليل، وافتح ألواح الوصول، وخذ إضاءة ومرآة.",
     "تتبع كل حزمة أسلاك: العازل المتشقق أو المتصلب أو المتغير اللون بالحرارة، والملوث بالزيت أو الوقود.",
@@ -67,11 +84,22 @@
     "الموصلات: التآكل، والدبابيس المنحنية، والقفل، وحلقة التقطير (Drip loop, ATA 20) التي تمنع الماء من السيلان إليها.",
     "الأطراف المكبوسة (Crimp terminal) على المرابط: محكمة، بلا تغير لون، وبلا سلك مكسور عند العنق.",
     "أشرطة الربط والأرضي: سليمة ونظيفة ومشدودة، وانظر إلى كل سلك أُضيف حديثاً: هل له حماية وتثبيت وتوثيق؟"
+   ],
+   "items_en": [
+    "Isolate power according to the manual, open the access panels, and bring a light and a mirror.",
+    "Trace each wire bundle: look for insulation that is cracked, hardened or discolored by heat, or contaminated with oil or fuel.",
+    "Look for chafing: a bundle resting on a metal edge, a rivet or a fluid line, or near moving parts such as control cables, flaps and rudder pedals.",
+    "Clamps: present, cushioned, and tight without crushing the bundle; a cushion clamp that has lost its cushion becomes the source of chafing itself.",
+    "Routing: wires kept away from the exhaust, above fuel and oil lines rather than below them where possible, and with suitable slack at moving parts.",
+    "Connectors: corrosion, bent pins, proper locking, and the drip loop that keeps water from running into them.",
+    "Crimped terminals on studs: tight, not discolored, and with no broken strands at the neck.",
+    "Bonding straps and grounds: sound, clean and tight. Look at every recently added wire: does it have protection, support and documentation?"
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: وحدة توزيع الطاقة والجدار الناري والبطارية والقلابات حيث تمر الأسلاك قرب أجزاء متحركة",
+   "label_en": "Show on the airplane: the power distribution unit, the firewall, the battery, and the flaps, where wires run near moving parts",
    "parts": [
     "power_distribution_jbox",
     "firewall",
@@ -84,28 +112,38 @@
   {
    "type": "text",
    "heading": "قاطع يفصل بتكرار",
-   "text": "مثال: قاطع القلابات يفصل كلما شُغّلت. القاطع هنا أدى عمله، والسؤال أين العطل. افصل الحمل وقس مقاومة السلك إلى الهيكل والطاقة معزولة: قراءة منخفضة تعني قصراً، فتتبع الحزمة إلى مواضع الاحتكاك، خصوصاً حيث تتحرك الأسلاك مع القلابات. إن كان السلك سليماً فابحث في الحمل نفسه: محرك القلابات وآليته ومفاتيح الحد كما في E051، فالآلية التي تعلق تسحب تياراً أكبر. واختبار الاستمرارية والطاقة معزولة، وقياس هبوط الجهد (Voltage drop, ATA 24) والدائرة تحت الحمل، أداتان تكمل إحداهما الأخرى. ولا تُغلق المهمة حتى يعمل الحمل دورة كاملة دون أن يفصل القاطع."
+   "heading_en": "A circuit breaker that trips repeatedly",
+   "text": "مثال: قاطع القلابات يفصل كلما شُغّلت. القاطع هنا أدى عمله، والسؤال أين العطل. افصل الحمل وقس مقاومة السلك إلى الهيكل والطاقة معزولة: قراءة منخفضة تعني قصراً، فتتبع الحزمة إلى مواضع الاحتكاك، خصوصاً حيث تتحرك الأسلاك مع القلابات. إن كان السلك سليماً فابحث في الحمل نفسه: محرك القلابات وآليته ومفاتيح الحد كما في E051، فالآلية التي تعلق تسحب تياراً أكبر. واختبار الاستمرارية والطاقة معزولة، وقياس هبوط الجهد (Voltage drop, ATA 24) والدائرة تحت الحمل، أداتان تكمل إحداهما الأخرى. ولا تُغلق المهمة حتى يعمل الحمل دورة كاملة دون أن يفصل القاطع.",
+   "text_en": "Example: the flaps circuit breaker trips every time the flaps are operated. The breaker has done its job here; the question is where the fault is. Disconnect the load and, with power isolated, measure the resistance from the wire to the airframe: a low reading means a short, so trace the bundle to the chafe points, especially where the wires move with the flaps. If the wire is sound, look in the load itself: the flap motor, its mechanism and the limit switches, as in E051, because a mechanism that binds draws more current. A continuity test with power isolated and a voltage drop measurement with the circuit under load are two tools that complement each other. Do not close the task until the load runs a full cycle without the breaker tripping."
   },
   {
    "type": "text",
    "heading": "الإصلاح والإضافة",
-   "text": "السلك التالف يُستبدل أو يُوصل بوصلة معتمدة من النوع الذي يسمح به AC 43.13-1B ودليل الصيانة، بالمقاس والنوع نفسيهما، لا بسلك سيارات ولا بلف وشريط. وكل جهاز يُضاف إلى ناقل قائم يحتاج تحليل الأحمال الكهربائية (Electrical load analysis, ATA 24) ليتأكد أن المولد والناقل يتحملان، وقاطعاً مناسباً لسلكه، وبيانات مقبولة أو معتمدة للتركيب، وقد يكون تعديلاً كبيراً. والأجهزة المضافة سابقاً بلا توثيق من أشيع مصادر الأعطال."
+   "heading_en": "Repair and additions",
+   "text": "السلك التالف يُستبدل أو يُوصل بوصلة معتمدة من النوع الذي يسمح به AC 43.13-1B ودليل الصيانة، بالمقاس والنوع نفسيهما، لا بسلك سيارات ولا بلف وشريط. وكل جهاز يُضاف إلى ناقل قائم يحتاج تحليل الأحمال الكهربائية (Electrical load analysis, ATA 24) ليتأكد أن المولد والناقل يتحملان، وقاطعاً مناسباً لسلكه، وبيانات مقبولة أو معتمدة للتركيب، وقد يكون تعديلاً كبيراً. والأجهزة المضافة سابقاً بلا توثيق من أشيع مصادر الأعطال.",
+   "text_en": "A damaged wire is replaced, or joined with an approved splice of the type AC 43.13-1B and the maintenance manual allow, using the same size and type, never with automotive wire or a twist-and-tape joint. Every piece of equipment added to an existing bus needs an electrical load analysis to confirm that the alternator and the bus can carry it, a circuit breaker suited to its wire, and acceptable or approved data for the installation, and it may be a major alteration. Equipment added in the past without documentation is one of the most common sources of faults."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "رائحة عازل محترق",
-   "text": "رائحة عازل محترق أو دخان خلف اللوحة على الأرض تعني: افصل المصادر كلها، ومنها البطارية الاحتياطية، ولا تعد أي قاطع حتى تجد الموضع. وفي حجرة المحرك قد توجد أبخرة وقود، فلا تختبر دائرة تصدر شرراً قبل التهوية والتنظيف."
+   "title_en": "Smell of burning insulation",
+   "text": "رائحة عازل محترق أو دخان خلف اللوحة على الأرض تعني: افصل المصادر كلها، ومنها البطارية الاحتياطية، ولا تعد أي قاطع حتى تجد الموضع. وفي حجرة المحرك قد توجد أبخرة وقود، فلا تختبر دائرة تصدر شرراً قبل التهوية والتنظيف.",
+   "text_en": "A smell of burning insulation or smoke behind the panel on the ground means: disconnect all sources, including the standby battery, and do not reset any circuit breaker until you find the spot. In the engine compartment there may be fuel vapors, so do not test a circuit that makes sparks until the area has been ventilated and cleaned."
   },
   {
    "type": "check",
    "q_ar": "الطيار كتب: «قاطع تسخين البيتو فصل في الطيران، أعدته فعمل». هل تعيد الطائرة إلى الخدمة إن عمل التسخين على الأرض؟",
-   "a_ar": "لا قبل البحث. افحص السلك من القاطع إلى الأنبوب، خصوصاً عند مروره في الجناح، والموصل وعنصر التسخين، وقس العزل. العطل المتقطع يظهر في الطيران مع الاهتزاز والرطوبة ويختفي على الأرض."
+   "q_en": "The pilot wrote: “The pitot heat circuit breaker tripped in flight; I reset it and it worked.” Do you return the airplane to service if the heat works on the ground?",
+   "a_ar": "لا قبل البحث. افحص السلك من القاطع إلى الأنبوب، خصوصاً عند مروره في الجناح، والموصل وعنصر التسخين، وقس العزل. العطل المتقطع يظهر في الطيران مع الاهتزاز والرطوبة ويختفي على الأرض.",
+   "a_en": "Not before investigating. Inspect the wire from the circuit breaker to the pitot tube, especially where it runs through the wing, then the connector and the heating element, and measure the insulation resistance. An intermittent fault shows up in flight with vibration and moisture and disappears on the ground."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "القاطع والمصهر يحميان السلك، فلا تكبّر قيمتهما ولا تتجاوزهما، ولا تعد القاطع قبل معرفة السبب. افحص الأسلاك أينما مرت: الاحتكاك والمشابك والمسار والموصلات والأطراف والأرضي. وشخّص بالقياس، وأصلح بالطرق المعتمدة، ولا تضف حملاً دون تحليل وحماية وتوثيق."
+   "heading_en": "Summary",
+   "text": "القاطع والمصهر يحميان السلك، فلا تكبّر قيمتهما ولا تتجاوزهما، ولا تعد القاطع قبل معرفة السبب. افحص الأسلاك أينما مرت: الاحتكاك والمشابك والمسار والموصلات والأطراف والأرضي. وشخّص بالقياس، وأصلح بالطرق المعتمدة، ولا تضف حملاً دون تحليل وحماية وتوثيق.",
+   "text_en": "The circuit breaker and the fuse protect the wire, so do not increase their ratings or bypass them, and do not reset a breaker before you know the cause. Inspect wiring wherever it runs: chafing, clamps, routing, connectors, terminals and grounds. Troubleshoot by measurement, repair by approved methods, and do not add a load without analysis, protection and documentation."
   }
  ],
  "key_terms": [
@@ -149,58 +187,98 @@
  "quiz": [
   {
    "q_ar": "ماذا يحمي قاطع الدائرة أولاً؟",
+   "q_en": "What does a circuit breaker protect first?",
    "choices_ar": [
     "الجهاز من أعطاله الداخلية",
     "البطارية من التفريغ",
     "الطيار من الصدمة الكهربائية",
     "السلك من السخونة الزائدة بسبب تيار زائد أو قصر إلى الهيكل"
    ],
+   "choices_en": [
+    "The equipment from its internal faults",
+    "The battery from discharging",
+    "The pilot from electric shock",
+    "The wire from overheating caused by overcurrent or a short to the airframe"
+   ],
    "answer": 3,
-   "explain_ar": "قيمة القاطع تُختار مع مقاس السلك. إن فصل فقد منع السلك من أن يسخن ويحرق عازله، وقد يحترق الجهاز رغم ذلك."
+   "explain_ar": "قيمة القاطع تُختار مع مقاس السلك. إن فصل فقد منع السلك من أن يسخن ويحرق عازله، وقد يحترق الجهاز رغم ذلك.",
+   "explain_en": "The breaker rating is chosen with the wire size. If it trips, it has kept the wire from heating up and burning its insulation, and the equipment may burn out anyway."
   },
   {
    "q_ar": "قاطع القلابات {{fact:cb.flaps}} يفصل كلما شُغّلت القلابات. ما القرار الصحيح للمهندس؟",
+   "q_en": "The {{fact:cb.flaps}} flaps circuit breaker trips every time the flaps are operated. What is the right decision for the engineer?",
    "choices_ar": [
     "استبداله بقاطع أكبر قيمة",
     "دفعه مرات حتى يثبت",
     "البحث عن السبب: سلك محتك يلامس الهيكل، أو آلية تعلق فتسحب تياراً أكبر، قبل أي إعادة",
     "تثبيت زره مدفوعاً بشريط"
    ],
+   "choices_en": [
+    "Replace it with a breaker of a higher rating",
+    "Push it in several times until it stays in",
+    "Find the cause before any reset: a chafed wire touching the airframe, or a binding mechanism drawing more current",
+    "Tape its button in the pushed-in position"
+   ],
    "answer": 2,
-   "explain_ar": "القاطع أدى عمله. تكبيره أو إجباره ينقل الخطر إلى السلك، والصحيح إيجاد القصر أو الحمل الزائد."
+   "explain_ar": "القاطع أدى عمله. تكبيره أو إجباره ينقل الخطر إلى السلك، والصحيح إيجاد القصر أو الحمل الزائد.",
+   "explain_en": "The breaker has done its job. Upsizing it or forcing it moves the danger to the wire; the right course is to find the short or the overload."
   },
   {
    "q_ar": "ما المقصود بالقاطع حر الفصل؟",
+   "q_en": "What is meant by a trip-free circuit breaker?",
    "choices_ar": [
     "قاطع يفصل داخلياً عند العطل حتى لو أُمسك زره مدفوعاً",
     "قاطع بلا زر خارجي",
     "قاطع يُستعمل مفتاحاً للتشغيل اليومي",
     "قاطع لا يمكن إعادته بعد الفصل"
    ],
+   "choices_en": [
+    "A breaker that opens internally on a fault even if its button is held pushed in",
+    "A breaker with no external button",
+    "A breaker used as a switch for everyday operation",
+    "A breaker that cannot be reset after it trips"
+   ],
    "answer": 0,
-   "explain_ar": "آلية الفصل فيه مستقلة عن الزر، فلا يستطيع أحد إجباره على إبقاء دائرة فيها عطل موصولة."
+   "explain_ar": "آلية الفصل فيه مستقلة عن الزر، فلا يستطيع أحد إجباره على إبقاء دائرة فيها عطل موصولة.",
+   "explain_en": "Its trip mechanism is independent of the button, so no one can force it to keep a faulty circuit connected."
   },
   {
    "q_ar": "في حجرة المحرك وجدت حزمة أسلاك تستند على خط وقود ومشبكها مفقود. ما الإجراء؟",
+   "q_en": "In the engine compartment you found a wire bundle resting on a fuel line, with its clamp missing. What is the action?",
    "choices_ar": [
     "لفّها بشريط لاصق وتابع الفحص",
     "افحص العازل والخط بحثاً عن أثر احتكاك، وأصلح ما تلف، وأعد المسار والتثبيت بمشبك مبطن مع إبعاد الأسلاك عن الخط حسب AC 43.13-1B والدليل",
     "اتركها لأن خط الوقود معدني",
     "اقطع الجزء الملامس للخط"
    ],
+   "choices_en": [
+    "Wrap it in adhesive tape and continue the inspection",
+    "Inspect the insulation and the line for signs of chafing, repair whatever is damaged, and restore the routing and support with a cushion clamp, keeping the wires away from the line according to AC 43.13-1B and the manual",
+    "Leave it, because the fuel line is metal",
+    "Cut out the part that touches the line"
+   ],
    "answer": 1,
-   "explain_ar": "الاحتكاك قد يكون أتلف العازل أو جدار الخط. الإصلاح يشمل الضرر والسبب معاً: المسار والتثبيت والفصل عن خطوط السوائل."
+   "explain_ar": "الاحتكاك قد يكون أتلف العازل أو جدار الخط. الإصلاح يشمل الضرر والسبب معاً: المسار والتثبيت والفصل عن خطوط السوائل.",
+   "explain_en": "The chafing may have damaged the insulation or the wall of the line. The repair covers both the damage and its cause: routing, support and separation from fluid lines."
   },
   {
    "q_ar": "مالك يريد تركيب جهاز إضافي على ناقل قائم في طائرته. ما الذي يلزم؟",
+   "q_en": "An owner wants to install an additional piece of equipment on an existing bus in his airplane. What is required?",
    "choices_ar": [
     "يكفي وصله بأقرب قاطع فيه مكان",
     "يكفي أن يعمل الجهاز في تجربة أرضية",
     "تحليل الأحمال الكهربائية، وقاطع مناسب لسلكه، وبيانات مقبولة أو معتمدة للتركيب وتوثيق العمل",
     "وصله بالبطارية مباشرة دون قاطع حتى لا يتأثر بالنواقل"
    ],
+   "choices_en": [
+    "Connecting it to the nearest circuit breaker with a free slot is enough",
+    "It is enough that the equipment works in a ground test",
+    "An electrical load analysis, a circuit breaker suited to its wire, acceptable or approved data for the installation, and documentation of the work",
+    "Connect it directly to the battery without a circuit breaker so it is not affected by the buses"
+   ],
    "answer": 2,
-   "explain_ar": "الحمل الجديد يغيّر ما يتحمله المولد والناقل، والسلك الجديد يحتاج حمايته. والتوثيق يمنع أن يصبح الجهاز عطلاً مجهولاً لمن يأتي بعدك."
+   "explain_ar": "الحمل الجديد يغيّر ما يتحمله المولد والناقل، والسلك الجديد يحتاج حمايته. والتوثيق يمنع أن يصبح الجهاز عطلاً مجهولاً لمن يأتي بعدك.",
+   "explain_en": "A new load changes what the alternator and the bus must carry, and a new wire needs its own protection. Documentation keeps the equipment from becoming an unknown fault for whoever comes after you."
   }
  ],
  "sources": [

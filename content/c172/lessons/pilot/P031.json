@@ -15,21 +15,33 @@
   "أن يستعمل صفحة الإفقار لضبط الخليط، ويضبط مجمّع الوقود على الكمية الفعلية.",
   "أن يطبّق مراجعة الشريط في مراحل الرحلة، ويعرف أين يظهر عند تعطل الشاشة."
  ],
+ "objectives_en": [
+  "Describe how the multi-function display is organized in the G1000 NXi cockpit and how to move between its pages.",
+  "Read the engine indication strip in the 172S and its colors, and recognize what a red X means.",
+  "Use the lean page to set the mixture, and set the fuel totalizer to the actual fuel quantity.",
+  "Check the strip at each phase of flight, and know where it appears if a display fails."
+ ],
  "summary_ar": "جولة في الشاشة متعددة الوظائف بنمط G1000 NXi في سيسنا 172S: صفحاتها والتنقل بينها، وشريط مؤشرات المحرك وألوانه، وصفحة الإفقار ومجمّع الوقود، ومعنى علامة X الحمراء، والوضع الاحتياطي.",
+ "summary_en": "A tour of the multi-function display in the G1000 NXi cockpit of the Cessna 172S: its pages and how to move between them, the engine indication strip and its colors, the lean page and the fuel totalizer, what a red X means, and reversionary mode.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في اللوحة الكلاسيكية كانت عدادات المحرك إبراً متفرقة تمر عليها عيناك. في 172S بنمط G1000 NXi صارت شريطاً ضيقاً على حافة الشاشة اليمنى، بجانب خريطة ملونة تجذب نظرك. الخطر أن تنشغل بالخريطة فيفوتك ضغط زيت ينخفض ببطء.\n\nالشاشة متعددة الوظائف (Multi-Function Display, MFD, ATA 31/34) هي الشاشة اليمنى، وقياسها {{fact:cockpit.display_size}} مثل شاشة الطيران الرئيسية، وتشير المراجع إلى أن وحدتها من طراز {{fact:cockpit.mfd_unit}}، وهذا قيد التحقق. نتعلم هنا تنظيمها، ثم نركز على نظام عرض بيانات المحرك (Engine Indication System, EIS, ATA 77)."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في اللوحة الكلاسيكية كانت عدادات المحرك إبراً متفرقة تمر عليها عيناك. في 172S بنمط G1000 NXi صارت شريطاً ضيقاً على حافة الشاشة اليمنى، بجانب خريطة ملونة تجذب نظرك. الخطر أن تنشغل بالخريطة فيفوتك ضغط زيت ينخفض ببطء.\n\nالشاشة متعددة الوظائف (Multi-Function Display, MFD, ATA 31/34) هي الشاشة اليمنى، وقياسها {{fact:cockpit.display_size}} مثل شاشة الطيران الرئيسية، وتشير المراجع إلى أن وحدتها من طراز {{fact:cockpit.mfd_unit}}، وهذا قيد التحقق. نتعلم هنا تنظيمها، ثم نركز على نظام عرض بيانات المحرك (Engine Indication System, EIS, ATA 77).",
+   "text_en": "In the classic panel, the engine gauges were separate needles that your eyes swept across. In a 172S with the G1000 NXi, they have become a narrow strip along the edge of the right-hand display, next to a colorful map that draws your eye. The danger is that you get absorbed in the map and miss oil pressure slowly dropping.\n\nThe multi-function display (MFD, ATA 31/34) is the right-hand display. It is {{fact:cockpit.display_size}}, like the primary flight display, and references indicate that its display unit is the {{fact:cockpit.mfd_unit}}; this is still being verified. Here we learn how it is organized, then focus on the Engine Indication System (EIS, ATA 77)."
   },
   {
    "type": "text",
    "heading": "تنظيم الشاشة",
-   "text": "تعرض الشاشة عادةً الخريطة المتحركة (Moving map): موقع الطائرة ومسارها والمطارات والمجال الجوي. الصفحات مرتبة في مجموعات، مثل مجموعة الخريطة ومجموعة نقاط الطريق والمجموعة المساعدة ومجموعة الأقرب. تتنقل بين المجموعات بالحلقة الكبيرة لمقبض FMS، وبين صفحات المجموعة بالحلقة الصغيرة، ويظهر اسم المجموعة ورقم الصفحة في أسفل الشاشة.\n\nتكبّر الخريطة وتصغّرها بتدوير عصا الخريطة، وتعود إلى الخريطة الافتراضية بضغط مطوّل على CLR. وفي أسفل الشاشة صف المفاتيح الوظيفية (Softkeys)، ومنها مفتاح يفتح صفحات المحرك."
+   "heading_en": "How the display is organized",
+   "text": "تعرض الشاشة عادةً الخريطة المتحركة (Moving map): موقع الطائرة ومسارها والمطارات والمجال الجوي. الصفحات مرتبة في مجموعات، مثل مجموعة الخريطة ومجموعة نقاط الطريق والمجموعة المساعدة ومجموعة الأقرب. تتنقل بين المجموعات بالحلقة الكبيرة لمقبض FMS، وبين صفحات المجموعة بالحلقة الصغيرة، ويظهر اسم المجموعة ورقم الصفحة في أسفل الشاشة.\n\nتكبّر الخريطة وتصغّرها بتدوير عصا الخريطة، وتعود إلى الخريطة الافتراضية بضغط مطوّل على CLR. وفي أسفل الشاشة صف المفاتيح الوظيفية (Softkeys)، ومنها مفتاح يفتح صفحات المحرك.",
+   "text_en": "The display normally shows the moving map: the airplane's position and route, airports and airspace. The pages are arranged in groups, such as the map group, the waypoint group, the auxiliary group and the nearest group. You move between groups with the large FMS knob and between the pages of a group with the small FMS knob, and the group name and page number appear at the bottom of the display.\n\nYou zoom the map in and out by turning the map joystick, and you return to the default map by pressing and holding CLR. At the bottom of the display is the row of softkeys, one of which opens the engine pages."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف ومقبض FMS وعصا الخريطة ومفتاح CLR",
+   "label_en": "Show in the cockpit: the multi-function display, the FMS knob, the map joystick and the CLR key",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -41,11 +53,14 @@
   {
    "type": "text",
    "heading": "شريط مؤشرات المحرك",
-   "text": "على الحافة اليسرى للشاشة عمود يعرض في 172S: دورات المحرك، وتدفق الوقود (Fuel flow)، وضغط الزيت وحرارته، وكمية الوقود في كل خزان، وحرارة غازات العادم (Exhaust gas temperature, EGT) وحرارة رأس الأسطوانة (Cylinder head temperature, CHT)، وجهد الناقلين الرئيسي والأساسي، وتيار البطاريتين الرئيسية والاحتياطية.\n\nالألوان لغة الشريط: الأخضر للتشغيل العادي، والأصفر للحذر، والأحمر للحد أو التحذير. حين تتجاوز قيمة حدها يتغير لون رقمها أو مؤشرها، وقد يومض. مثال: خط الدورات الأحمر عند {{fact:engine.tach_redline}}، ويومض الرقم بالأحمر فوق {{fact:engine.tach_flash_above}}. وضغط الزيت الطبيعي {{fact:oil.press_normal}}، وحدّه الأدنى {{fact:oil.press_min}} والأعلى {{fact:oil.press_max}}، وأقصى حرارة للزيت {{fact:oil.temp_max_f}}. القيم من دليل المعلومات وللتدريب فقط."
+   "heading_en": "The engine indication strip",
+   "text": "على الحافة اليسرى للشاشة عمود يعرض في 172S: دورات المحرك، وتدفق الوقود (Fuel flow)، وضغط الزيت وحرارته، وكمية الوقود في كل خزان، وحرارة غازات العادم (Exhaust gas temperature, EGT) وحرارة رأس الأسطوانة (Cylinder head temperature, CHT)، وجهد الناقلين الرئيسي والأساسي، وتيار البطاريتين الرئيسية والاحتياطية.\n\nالألوان لغة الشريط: الأخضر للتشغيل العادي، والأصفر للحذر، والأحمر للحد أو التحذير. حين تتجاوز قيمة حدها يتغير لون رقمها أو مؤشرها، وقد يومض. مثال: خط الدورات الأحمر عند {{fact:engine.tach_redline}}، ويومض الرقم بالأحمر فوق {{fact:engine.tach_flash_above}}. وضغط الزيت الطبيعي {{fact:oil.press_normal}}، وحدّه الأدنى {{fact:oil.press_min}} والأعلى {{fact:oil.press_max}}، وأقصى حرارة للزيت {{fact:oil.temp_max_f}}. القيم من دليل المعلومات وللتدريب فقط.",
+   "text_en": "Along the left edge of the display is a column that, in the 172S, shows: engine RPM, fuel flow, oil pressure and temperature, the fuel quantity in each tank, exhaust gas temperature (EGT) and cylinder head temperature (CHT), the voltage of the main and essential buses, and the current of the main and standby batteries.\n\nColors are the language of the strip: green for normal operation, yellow for caution, and red for a limit or warning. When a value passes its limit, the color of its number or pointer changes, and it may flash. For example, the RPM red line is at {{fact:engine.tach_redline}}, and the number flashes red above {{fact:engine.tach_flash_above}}. Normal oil pressure is {{fact:oil.press_normal}}, its minimum limit is {{fact:oil.press_min}} and its maximum {{fact:oil.press_max}}, and the maximum oil temperature is {{fact:oil.temp_max_f}}. The values come from the Information Manual and are for training only."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "eis_strip"
@@ -54,6 +69,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: العدادات التي حلّ الشريط محلها",
+   "label_en": "On the analog panel: the gauges that the strip replaced",
    "panel": "classic",
    "hotspots": [
     "tach",
@@ -66,11 +82,14 @@
   {
    "type": "text",
    "heading": "صفحات المحرك ومجمّع الوقود",
-   "text": "بمفتاح المحرك تفتح صفحات إضافية. صفحة الإفقار تعرض حرارة العادم لكل أسطوانة من الأربع مع حرارة رؤوسها، وتساعدك على إيجاد قمة حرارة العادم عند الإفقار (Leaning) ثم ضبط الخليط حسب طريقة POH. وصفحة النظام تعرض الجهد والتيار بأرقام أدق، ومعها مجمّع الوقود (Fuel totalizer).\n\nمجمّع الوقود لا يقيس ما في الخزانات، بل يحسب ما استهلكه المحرك من تدفق الوقود ويطرحه من الكمية التي أدخلتها أنت. إذا ملأت الخزانين فاضبطه على {{fact:fuel.totalizer_preset_full}}، وإذا عبأت حتى علامة التعبئة المخفضة فاضبطه على {{fact:fuel.totalizer_preset_reduced}}، وإلا فأدخل الكمية الفعلية. رقم خاطئ في البداية يبقى خاطئاً طوال الرحلة."
+   "heading_en": "The engine pages and the fuel totalizer",
+   "text": "بمفتاح المحرك تفتح صفحات إضافية. صفحة الإفقار تعرض حرارة العادم لكل أسطوانة من الأربع مع حرارة رؤوسها، وتساعدك على إيجاد قمة حرارة العادم عند الإفقار (Leaning) ثم ضبط الخليط حسب طريقة POH. وصفحة النظام تعرض الجهد والتيار بأرقام أدق، ومعها مجمّع الوقود (Fuel totalizer).\n\nمجمّع الوقود لا يقيس ما في الخزانات، بل يحسب ما استهلكه المحرك من تدفق الوقود ويطرحه من الكمية التي أدخلتها أنت. إذا ملأت الخزانين فاضبطه على {{fact:fuel.totalizer_preset_full}}، وإذا عبأت حتى علامة التعبئة المخفضة فاضبطه على {{fact:fuel.totalizer_preset_reduced}}، وإلا فأدخل الكمية الفعلية. رقم خاطئ في البداية يبقى خاطئاً طوال الرحلة.",
+   "text_en": "The engine softkey opens additional pages. The lean page shows the exhaust gas temperature of each of the four cylinders along with their cylinder head temperatures, and it helps you find peak exhaust gas temperature when leaning, then set the mixture according to the POH method. The system page shows voltage and current in more precise figures, together with the fuel totalizer.\n\nThe fuel totalizer does not measure what is in the tanks; it calculates what the engine has consumed from fuel flow and subtracts it from the quantity you entered. If you filled both tanks, set it to {{fact:fuel.totalizer_preset_full}}; if you filled to the reduced fill indicator, set it to {{fact:fuel.totalizer_preset_reduced}}; otherwise, enter the actual quantity. A wrong number at the start stays wrong for the whole flight."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك والخزانات ومصادر الكهرباء التي يراقبها الشريط",
+   "label_en": "Show on the airplane: the engine, the tanks and the electrical sources that the strip monitors",
    "parts": [
     "engine_io360",
     "fuel_tank",
@@ -82,11 +101,14 @@
   {
    "type": "text",
    "heading": "العلامة الحمراء والوضع الاحتياطي",
-   "text": "إذا ظهرت علامة X حمراء على قيمة في الشريط فالنظام فقد إشارة ذلك المستشعر. هذا لا يعني أن المحرك تعطل، لكنه يعني أنك فقدت المعلومة. قارن بالمؤشرات الأخرى: ضغط زيت مفقود مع حرارة زيت طبيعية ومحرك يعمل بسلاسة يرجّح عطل المستشعر، لكن تعامل معه بجدية واتبع POH.\n\nوإذا تعطلت الشاشة متعددة الوظائف ينتقل الشريط إلى شاشة الطيران الرئيسية في الوضع الاحتياطي (Reversionary mode)، تلقائياً أو بالزر الأحمر DISPLAY BACKUP في لوحة الصوت."
+   "heading_en": "The red X and reversionary mode",
+   "text": "إذا ظهرت علامة X حمراء على قيمة في الشريط فالنظام فقد إشارة ذلك المستشعر. هذا لا يعني أن المحرك تعطل، لكنه يعني أنك فقدت المعلومة. قارن بالمؤشرات الأخرى: ضغط زيت مفقود مع حرارة زيت طبيعية ومحرك يعمل بسلاسة يرجّح عطل المستشعر، لكن تعامل معه بجدية واتبع POH.\n\nوإذا تعطلت الشاشة متعددة الوظائف ينتقل الشريط إلى شاشة الطيران الرئيسية في الوضع الاحتياطي (Reversionary mode)، تلقائياً أو بالزر الأحمر DISPLAY BACKUP في لوحة الصوت.",
+   "text_en": "If a red X appears over a value on the strip, the system has lost the signal from that sensor. This does not mean the engine has failed, but it does mean you have lost that information. Compare with the other indications: a missing oil pressure reading with normal oil temperature and a smoothly running engine points to a sensor failure, but treat it seriously and follow the POH.\n\nIf the multi-function display fails, the strip moves to the primary flight display in reversionary mode, either automatically or with the red DISPLAY BACKUP button on the audio panel."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: زر DISPLAY BACKUP",
+   "label_en": "Show in the cockpit: the DISPLAY BACKUP button",
    "panel": "nxi",
    "hotspots": [
     "display_backup"
@@ -95,6 +117,7 @@
   {
    "type": "steps",
    "title": "متى تنظر إلى الشريط؟",
+   "title_en": "When do you look at the strip?",
    "items": [
     "قبل التشغيل: لا علامات X حمراء، وراجع جهد الناقل الأساسي وتيار البطارية الاحتياطية حسب القائمة.",
     "بعد التشغيل مباشرة: يجب أن يظهر ضغط الزيت خلال المهلة المحددة في POH، وإلا فأطفئ المحرك.",
@@ -102,34 +125,52 @@
     "قبل الإقلاع: الدورات وحرارة الزيت وضغطه في الأخضر.",
     "في الصعود والطيران المستوي: مرّ على الشريط ضمن مسحك المعتاد، واستعمل صفحة الإفقار لضبط الخليط.",
     "بعد التزود بالوقود: اضبط مجمّع الوقود على الكمية الفعلية."
+   ],
+   "items_en": [
+    "Before engine start: no red X flags; check the essential bus voltage and the standby battery current per the checklist.",
+    "Immediately after start: oil pressure must come up within the time specified in the POH; otherwise, shut down the engine.",
+    "After start: the main battery current is positive, and there is no low-voltage alert.",
+    "Before takeoff: RPM, oil temperature and oil pressure in the green.",
+    "In the climb and in level flight: sweep the strip as part of your normal scan, and use the lean page to set the mixture.",
+    "After refueling: set the fuel totalizer to the actual quantity."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تتجاهل اللون",
-   "text": "اللون الأحمر في الشريط ليس معلومة للأرشيف. ضغط زيت منخفض أو حرارة مرتفعة أو تيار بطارية سالب يعني أن تفكر الآن: هل أهبط في أقرب مطار مناسب؟ اتبع قائمة POH لطائرتك، ولا تؤجل القرار حتى يتأكد العطل."
+   "title_en": "Do not ignore the color",
+   "text": "اللون الأحمر في الشريط ليس معلومة للأرشيف. ضغط زيت منخفض أو حرارة مرتفعة أو تيار بطارية سالب يعني أن تفكر الآن: هل أهبط في أقرب مطار مناسب؟ اتبع قائمة POH لطائرتك، ولا تؤجل القرار حتى يتأكد العطل.",
+   "text_en": "Red on the strip is not information to file away. Low oil pressure, a high temperature or a negative battery current means you must think now: should I land at the nearest suitable airport? Follow the POH checklist for your airplane, and do not delay the decision until the failure is confirmed."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الانشغال بالخريطة وترك الشريط دون نظر مدة طويلة. الثقة بمجمّع الوقود دون ضبطه بعد التزود. اعتبار علامة X عطلاً مؤكداً في المحرك، أو تجاهلها تماماً. الخلط بين جهد الناقل الرئيسي M والأساسي E. الإفقار بالتقدير دون صفحة الإفقار."
+   "heading_en": "Common mistakes",
+   "text": "الانشغال بالخريطة وترك الشريط دون نظر مدة طويلة. الثقة بمجمّع الوقود دون ضبطه بعد التزود. اعتبار علامة X عطلاً مؤكداً في المحرك، أو تجاهلها تماماً. الخلط بين جهد الناقل الرئيسي M والأساسي E. الإفقار بالتقدير دون صفحة الإفقار.",
+   "text_en": "Getting absorbed in the map and leaving the strip unchecked for a long time. Trusting the fuel totalizer without setting it after refueling. Treating a red X as a confirmed engine failure, or ignoring it completely. Confusing the main bus voltage M with the essential bus voltage E. Leaning by guesswork without the lean page."
   },
   {
    "type": "check",
    "q_ar": "بعد التزود بالوقود حتى الامتلاء نسيت ضبط مجمّع الوقود، وما زال يعرض ما تبقى من الرحلة السابقة. ما الخطر؟",
-   "a_ar": "سيعرض الوقود المتبقي والمدى بناءً على رقم خاطئ، فيطمئنك أو يقلقك بلا سبب. اضبطه على الكمية الفعلية، وتأكد من الوقود بعينك قبل الرحلة وبالوقت أثناءها."
+   "q_en": "After refueling to full, you forgot to set the fuel totalizer, and it still shows what was left from the previous flight. What is the danger?",
+   "a_ar": "سيعرض الوقود المتبقي والمدى بناءً على رقم خاطئ، فيطمئنك أو يقلقك بلا سبب. اضبطه على الكمية الفعلية، وتأكد من الوقود بعينك قبل الرحلة وبالوقت أثناءها.",
+   "a_en": "It will show fuel remaining and range based on a wrong number, giving you false reassurance or needless worry. Set it to the actual quantity, and verify the fuel visually before the flight and track it by elapsed time during the flight."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "عن التسمية والتفاصيل",
-   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. أسماء الصفحات والمفاتيح قد تختلف حسب إصدار البرنامج، فارجع إلى دليل نظامك وPOH طائرتك."
+   "title_en": "About names and details",
+   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. أسماء الصفحات والمفاتيح قد تختلف حسب إصدار البرنامج، فارجع إلى دليل نظامك وPOH طائرتك.",
+   "text_en": "The description of the G1000 NXi is in our own words, and Birjis is not affiliated with Garmin. Page and key names may differ with the software version, so refer to the guide for your system and the POH for your airplane."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الشاشة متعددة الوظائف خريطة وصفحات منظمة في مجموعات، وعلى حافتها شريط المحرك. اقرأ الألوان، وافهم أن علامة X فقدٌ للمعلومة، واستعمل صفحة الإفقار، واضبط مجمّع الوقود بنفسك. وإذا تعطلت الشاشة انتقل الشريط إلى الشاشة الأخرى."
+   "heading_en": "Summary",
+   "text": "الشاشة متعددة الوظائف خريطة وصفحات منظمة في مجموعات، وعلى حافتها شريط المحرك. اقرأ الألوان، وافهم أن علامة X فقدٌ للمعلومة، واستعمل صفحة الإفقار، واضبط مجمّع الوقود بنفسك. وإذا تعطلت الشاشة انتقل الشريط إلى الشاشة الأخرى.",
+   "text_en": "The multi-function display is a map plus pages organized in groups, with the engine indication strip along its edge. Read the colors, understand that a red X is a loss of information, use the lean page, and set the fuel totalizer yourself. If the display fails, the strip moves to the other display."
   }
  ],
  "key_terms": [
@@ -181,58 +222,98 @@
  "quiz": [
   {
    "q_ar": "ما الذي يحسبه مجمّع الوقود فعلاً؟",
+   "q_en": "What does the fuel totalizer actually calculate?",
    "choices_ar": [
     "كمية الوقود في الخزانين بعوامات داخلها",
     "الوقود المستهلك من تدفق الوقود، مطروحاً من الكمية التي أدخلها الطيار",
     "ضغط الوقود عند المضخة الميكانيكية",
     "حرارة الوقود في الخزانين"
    ],
+   "choices_en": [
+    "The fuel quantity in the two tanks, using floats inside them",
+    "The fuel consumed, from fuel flow, subtracted from the quantity the pilot entered",
+    "The fuel pressure at the engine-driven pump",
+    "The fuel temperature in the two tanks"
+   ],
    "answer": 1,
-   "explain_ar": "المجمّع لا يرى الخزانات؛ يجمع الاستهلاك من تدفق الوقود ويطرحه من الرقم الذي أدخلته. لذلك يجب ضبطه على الكمية الفعلية بعد كل تزود."
+   "explain_ar": "المجمّع لا يرى الخزانات؛ يجمع الاستهلاك من تدفق الوقود ويطرحه من الرقم الذي أدخلته. لذلك يجب ضبطه على الكمية الفعلية بعد كل تزود.",
+   "explain_en": "The totalizer cannot see the tanks; it adds up consumption from fuel flow and subtracts it from the number you entered. That is why you must set it to the actual quantity after every refueling."
   },
   {
    "q_ar": "ظهرت علامة X حمراء على ضغط الزيت في الشريط، وحرارة الزيت طبيعية والمحرك يعمل بسلاسة. ما التقدير الصحيح؟",
+   "q_en": "A red X has appeared over oil pressure on the strip, while oil temperature is normal and the engine is running smoothly. What is the correct assessment?",
    "choices_ar": [
     "المحرك سيتوقف حالاً فأطفئه فوراً في الجو",
     "لا شيء، فالعلامة تختفي وحدها",
     "فقد النظام إشارة المستشعر؛ قارن بالمؤشرات الأخرى، وتعامل بجدية واتبع POH",
     "الشاشة متعددة الوظائف تعطلت بالكامل"
    ],
+   "choices_en": [
+    "The engine is about to stop, so shut it down immediately in flight",
+    "Nothing, since the flag disappears by itself",
+    "The system has lost the sensor signal; compare with the other indications, take it seriously and follow the POH",
+    "The multi-function display has failed completely"
+   ],
    "answer": 2,
-   "explain_ar": "العلامة تعني فقد المعلومة لا عطلاً مؤكداً في المحرك. المؤشرات الأخرى تساعدك على التقدير، لكن ضغط الزيت معلومة حرجة، فاتبع POH وفكر في الهبوط في أقرب مطار مناسب."
+   "explain_ar": "العلامة تعني فقد المعلومة لا عطلاً مؤكداً في المحرك. المؤشرات الأخرى تساعدك على التقدير، لكن ضغط الزيت معلومة حرجة، فاتبع POH وفكر في الهبوط في أقرب مطار مناسب.",
+   "explain_en": "The flag means a loss of information, not a confirmed engine failure. The other indications help your assessment, but oil pressure is critical information, so follow the POH and consider landing at the nearest suitable airport."
   },
   {
    "q_ar": "تعطلت الشاشة متعددة الوظائف في الطيران. أين تجد مؤشرات المحرك؟",
+   "q_en": "The multi-function display has failed in flight. Where do you find the engine indications?",
    "choices_ar": [
     "على شاشة الطيران الرئيسية في الوضع الاحتياطي",
     "لن تكون متاحة حتى الهبوط",
     "على الجهاز الاحتياطي فقط",
     "في لوحة الصوت"
    ],
+   "choices_en": [
+    "On the primary flight display, in reversionary mode",
+    "They will not be available until landing",
+    "On the standby instrument only",
+    "On the audio panel"
+   ],
    "answer": 0,
-   "explain_ar": "في الوضع الاحتياطي تعرض الشاشة السليمة أجهزة الطيران ومؤشرات المحرك معاً، وينتقل إليه النظام تلقائياً أو بزر DISPLAY BACKUP."
+   "explain_ar": "في الوضع الاحتياطي تعرض الشاشة السليمة أجهزة الطيران ومؤشرات المحرك معاً، وينتقل إليه النظام تلقائياً أو بزر DISPLAY BACKUP.",
+   "explain_en": "In reversionary mode, the working display shows the flight instruments and the engine indications together; the system switches to it automatically or with the DISPLAY BACKUP button."
   },
   {
    "q_ar": "أي صفحة تساعدك على ضبط الخليط بالنسبة إلى قمة حرارة العادم في كل أسطوانة؟",
+   "q_en": "Which page helps you set the mixture relative to peak exhaust gas temperature in each cylinder?",
    "choices_ar": [
     "صفحة الخريطة",
     "صفحة نقاط الطريق",
     "صفحة المطارات الأقرب",
     "صفحة الإفقار ضمن صفحات المحرك"
    ],
+   "choices_en": [
+    "The map page",
+    "The waypoint page",
+    "The nearest airports page",
+    "The lean page, among the engine pages"
+   ],
    "answer": 3,
-   "explain_ar": "صفحة الإفقار تعرض حرارة العادم لكل أسطوانة فتحدد القمة بدقة، ثم تضبط الخليط حسب طريقة POH."
+   "explain_ar": "صفحة الإفقار تعرض حرارة العادم لكل أسطوانة فتحدد القمة بدقة، ثم تضبط الخليط حسب طريقة POH.",
+   "explain_en": "The lean page shows the exhaust gas temperature of each cylinder, so you can identify the peak precisely and then set the mixture according to the POH method."
   },
   {
    "q_ar": "رأيت رقم الدورات في الشريط يومض بالأحمر. ماذا يعني؟",
+   "q_en": "You see the RPM number on the strip flashing red. What does it mean?",
    "choices_ar": [
     "الدورات أقل من حد الخمول",
     "الدورات تجاوزت الحد الأقصى تجاوزاً واضحاً، فأنقص القدرة",
     "مستشعر الدورات فقد الإشارة",
     "المحرك يحتاج إفقاراً فورياً"
    ],
+   "choices_en": [
+    "RPM is below the idle limit",
+    "RPM has clearly exceeded the maximum limit, so reduce power",
+    "The RPM sensor has lost its signal",
+    "The engine needs immediate leaning"
+   ],
    "answer": 1,
-   "explain_ar": "الخط الأحمر للدورات هو الحد الأقصى، والوميض الأحمر يظهر عند تجاوزه بوضوح. فقد الإشارة يظهر بعلامة X لا بالوميض."
+   "explain_ar": "الخط الأحمر للدورات هو الحد الأقصى، والوميض الأحمر يظهر عند تجاوزه بوضوح. فقد الإشارة يظهر بعلامة X لا بالوميض.",
+   "explain_en": "The RPM red line is the maximum limit, and the red flashing appears when it is clearly exceeded. A lost signal shows as a red X, not as flashing."
   }
  ],
  "sources": [

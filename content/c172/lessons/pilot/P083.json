@@ -18,26 +18,41 @@
   "أن يذكر ما يقوله دليل 172S عن الانزلاق مع القلابات وعن الطيران غير المتناسق بوقود قليل.",
   "أن يقرر إعادة المحاولة حين لا يكفي الانزلاق لإصلاح اقتراب عالٍ."
  ],
+ "objectives_en": [
+  "Explain how a forward slip increases the rate of descent without increasing the airspeed, and when it is used.",
+  "Distinguish between the forward slip and the sideslip in terms of the direction of the nose and the airplane's flight path.",
+  "Enter the forward slip and recover from it before the flare while staying on the runway centerline.",
+  "State what the 172S manual says about slipping with flaps and about uncoordinated flight with low fuel.",
+  "Decide to go around when the slip is not enough to fix a high approach."
+ ],
  "summary_ar": "كيف تفقد ارتفاعاً زائداً في الاقتراب النهائي دون أن تزيد سرعتك: الانزلاق الأمامي في سيسنا 172S، والفرق بينه وبين الانزلاق الجانبي، وخطوات الدخول والخروج، وخطأ مؤشر السرعة، وتوصية الدليل مع القلابات، ومتى تعيد المحاولة.",
+ "summary_en": "How to lose excess altitude on final approach without increasing your airspeed: the forward slip in the Cessna 172S, how it differs from the sideslip, the steps to enter and recover, airspeed indicator error, the manual's recommendation with flaps, and when to go around.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في الاقتراب النهائي تكتشف أنك أعلى من المسار بكثير. الخانق في الخمول والقلابات (Flaps, ATA 27) نازلة، والمدرج يقترب. إن دفعت المقود لتنزل زادت السرعة فطفوت فوق نصف المدرج. وقد تتعطل القلابات الكهربائية أصلاً فتقترب بلا قلابات ومسارك مسطح. هنا يفيدك الانزلاق الأمامي (Forward slip): طريقة لزيادة معدل النزول دون زيادة السرعة.\n\nمهمة ACS (Area IV, Task M) تطلب أن تختار نقطة الملامسة، وأن تدخل الانزلاق وتخرج منه بسلاسة، وأن تلمس المدرج بالسرعة والوضع المناسبين، بلا انجراف وعلى خط المنتصف. نشرح ذلك من AFH الفصل 9، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الاقتراب النهائي تكتشف أنك أعلى من المسار بكثير. الخانق في الخمول والقلابات (Flaps, ATA 27) نازلة، والمدرج يقترب. إن دفعت المقود لتنزل زادت السرعة فطفوت فوق نصف المدرج. وقد تتعطل القلابات الكهربائية أصلاً فتقترب بلا قلابات ومسارك مسطح. هنا يفيدك الانزلاق الأمامي (Forward slip): طريقة لزيادة معدل النزول دون زيادة السرعة.\n\nمهمة ACS (Area IV, Task M) تطلب أن تختار نقطة الملامسة، وأن تدخل الانزلاق وتخرج منه بسلاسة، وأن تلمس المدرج بالسرعة والوضع المناسبين، بلا انجراف وعلى خط المنتصف. نشرح ذلك من AFH الفصل 9، بكلماتنا.",
+   "text_en": "On final approach you discover you are well above the glidepath. The throttle is at idle, the flaps (ATA 27) are down, and the runway is getting closer. If you push the yoke to descend, the airspeed increases and you float over half the runway. Or the electric flaps may have failed, leaving you to approach with no flaps on a flat path. This is where the forward slip helps: a way to increase the rate of descent without increasing the airspeed.\n\nThe ACS task (Area IV, Task M) requires you to select the touchdown point, enter and recover from the slip smoothly, and touch down at the appropriate airspeed and attitude, with no drift and on the centerline. We explain this from AFH Chapter 9, in our own words."
   },
   {
    "type": "text",
    "heading": "ما الانزلاق الأمامي؟",
-   "text": "الانزلاق طيران غير متناسق مقصود. تُميل الجناح بالجنيحات (Aileron, ATA 27)، وتضغط دواسة دفة الاتجاه (Rudder, ATA 27) في الجهة المعاكسة، فلا تنعطف الطائرة. يتعرض جانب الجسم للريح النسبية، فتكبر المقاومة كثيراً، وتنزل الطائرة بزاوية أشد والسرعة ثابتة تقريباً.\n\nفي الانزلاق الأمامي يبقى مسار الطائرة فوق امتداد المدرج، أما الأنف فيدور بعيداً عن المدرج نحو جهة الدواسة. والغاية هي النزول. أما الانزلاق الجانبي (Sideslip) الذي درسته في P078 فأدواته نفسها تقريباً، لكن الأنف يبقى موازياً للمدرج والطائرة تتحرك جانبياً في الهواء لتلغي انجراف الريح. الفرق إذن في الغاية وفي اتجاه الأنف.\n\nفي الحالتين تكون كرة مؤشر الانزلاق (Slip/skid indicator) خارج الوسط. هذا متوقع هنا، لأنك تقصد الطيران غير المتناسق."
+   "heading_en": "What is a forward slip?",
+   "text": "الانزلاق طيران غير متناسق مقصود. تُميل الجناح بالجنيحات (Aileron, ATA 27)، وتضغط دواسة دفة الاتجاه (Rudder, ATA 27) في الجهة المعاكسة، فلا تنعطف الطائرة. يتعرض جانب الجسم للريح النسبية، فتكبر المقاومة كثيراً، وتنزل الطائرة بزاوية أشد والسرعة ثابتة تقريباً.\n\nفي الانزلاق الأمامي يبقى مسار الطائرة فوق امتداد المدرج، أما الأنف فيدور بعيداً عن المدرج نحو جهة الدواسة. والغاية هي النزول. أما الانزلاق الجانبي (Sideslip) الذي درسته في P078 فأدواته نفسها تقريباً، لكن الأنف يبقى موازياً للمدرج والطائرة تتحرك جانبياً في الهواء لتلغي انجراف الريح. الفرق إذن في الغاية وفي اتجاه الأنف.\n\nفي الحالتين تكون كرة مؤشر الانزلاق (Slip/skid indicator) خارج الوسط. هذا متوقع هنا، لأنك تقصد الطيران غير المتناسق.",
+   "text_en": "A slip is deliberate uncoordinated flight. You lower one wing with the ailerons and press the opposite rudder pedal, so the airplane does not turn. The side of the fuselage is exposed to the relative wind, so drag increases a great deal, and the airplane descends at a steeper angle while the airspeed stays roughly constant.\n\nIn a forward slip, the airplane's flight path stays over the extended runway, while the nose yaws away from the runway toward the side of the rudder you are pressing. The goal is to descend. The sideslip you studied in P078 uses nearly the same control inputs, but the nose stays parallel to the runway and the airplane moves sideways through the air to cancel the wind drift. So the difference is in the goal and in the direction of the nose.\n\nIn both cases the ball of the slip/skid indicator is off center. That is expected here, because you are flying uncoordinated on purpose."
   },
   {
    "type": "text",
    "heading": "متى تستعمله؟",
-   "text": "يذكر AFH أن الانزلاق مفيد خاصة في الطائرات التي لا قلابات فيها، وفي 172S يفيدك حين تتعطل القلابات أو حين تبقى عالياً رغم نزولها. ويفيد أيضاً في الهبوط الاضطراري حين تصل فوق الحقل بارتفاع زائد (الدرس P095).\n\nومع وجود ريح مستعرضة أنزل الجناح المواجه للريح. بذلك يصحح الانزلاق الانجراف أيضاً، ويصبح الانتقال إلى الانزلاق الجانبي قبل الملامسة سهلاً: تخفف الميلان والدواسة حتى يتوازى الأنف مع المدرج، ويبقى الجناح المواجه للريح منخفضاً بالقدر اللازم."
+   "heading_en": "When do you use it?",
+   "text": "يذكر AFH أن الانزلاق مفيد خاصة في الطائرات التي لا قلابات فيها، وفي 172S يفيدك حين تتعطل القلابات أو حين تبقى عالياً رغم نزولها. ويفيد أيضاً في الهبوط الاضطراري حين تصل فوق الحقل بارتفاع زائد (الدرس P095).\n\nومع وجود ريح مستعرضة أنزل الجناح المواجه للريح. بذلك يصحح الانزلاق الانجراف أيضاً، ويصبح الانتقال إلى الانزلاق الجانبي قبل الملامسة سهلاً: تخفف الميلان والدواسة حتى يتوازى الأنف مع المدرج، ويبقى الجناح المواجه للريح منخفضاً بالقدر اللازم.",
+   "text_en": "The AFH states that the slip is especially useful in airplanes without flaps; in the 172S it helps you when the flaps fail or when you are still high even with them down. It also helps in a forced landing when you arrive over the field with excess altitude (lesson P095).\n\nWith a crosswind, lower the upwind wing. That way the slip also corrects the drift, and the transition to a sideslip before touchdown becomes easy: you ease off the bank and the rudder until the nose is parallel to the runway, keeping the upwind wing as low as needed."
   },
   {
    "type": "steps",
    "title": "الانزلاق الأمامي خطوة خطوة (بكلماتنا؛ اتبع مدربك وPOH طائرتك)",
+   "title_en": "The forward slip step by step (in our own words; follow your instructor and your airplane's POH)",
    "items": [
     "قرر مبكراً: أنت عالٍ والسرعة صحيحة، والخانق في الخمول عادة.",
     "أمِل الجناح المواجه للريح بالجنيحات، واضغط الدواسة المعاكسة في الوقت نفسه حتى يبقى مسارك فوق خط المنتصف.",
@@ -45,23 +60,36 @@
     "تحكم في معدل النزول بمقدار الانزلاق: ميلان ودواسة أكثر يعني نزولاً أشد. راقب نقطة التصويب (Aiming point).",
     "حين تقترب من المسار الصحيح، وقبل التسوية بوقت كافٍ، سوِّ الجناحين وحرر الدواسة معاً وبنعومة، وأعد الأنف إلى وضع الاقتراب العادي.",
     "مع ريح مستعرضة انتقل إلى الانزلاق الجانبي، والمس المدرج ومحور الطائرة موازٍ له."
+   ],
+   "items_en": [
+    "Decide early: you are high, the airspeed is correct, and the throttle is usually at idle.",
+    "Lower the upwind wing with the ailerons, and at the same time press the opposite rudder pedal so your path stays over the centerline.",
+    "Adjust the pitch attitude to stay at the approach speed. The nose is usually slightly lower than the normal attitude.",
+    "Control the rate of descent with the amount of slip: more bank and more rudder mean a steeper descent. Watch the aiming point.",
+    "When you are close to the correct path, and well before the flare, level the wings and release the rudder together and smoothly, and return the nose to the normal approach attitude.",
+    "With a crosswind, transition to a sideslip and touch down with the airplane's longitudinal axis parallel to the runway."
    ]
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "لا تثق بمؤشر السرعة كثيراً في الانزلاق",
-   "text": "يذكر AFH أن مؤشر السرعة في بعض الطائرات قد يخطئ كثيراً أثناء الانزلاق، لأن الهواء يصل مائلاً إلى أنبوب بيتو وفتحة الضغط الساكن. فاحكم على السرعة أيضاً من وضع الأنف على الأفق، وصوت الهواء، وإحساس أدوات التحكم. وبعد الخروج من الانزلاق يعود المؤشر إلى قراءته الصحيحة، فتحقق منه قبل التسوية."
+   "title_en": "Do not trust the airspeed indicator too much in a slip",
+   "text": "يذكر AFH أن مؤشر السرعة في بعض الطائرات قد يخطئ كثيراً أثناء الانزلاق، لأن الهواء يصل مائلاً إلى أنبوب بيتو وفتحة الضغط الساكن. فاحكم على السرعة أيضاً من وضع الأنف على الأفق، وصوت الهواء، وإحساس أدوات التحكم. وبعد الخروج من الانزلاق يعود المؤشر إلى قراءته الصحيحة، فتحقق منه قبل التسوية.",
+   "text_en": "The AFH states that in some airplanes the airspeed indicator can be significantly in error during a slip, because the air reaches the pitot tube and the static port at an angle. So also judge the airspeed from the nose attitude against the horizon, the sound of the air and the feel of the controls. After you recover from the slip the indicator returns to its correct reading, so check it before the flare."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "ماذا يقول دليل 172S؟",
-   "text": "حسب IM، في شرح الهبوط العادي، يُنصح بتجنب الانزلاق الحاد إذا كانت القلابات أكثر من {{fact:flaps.setting_20}}، لأن دفة الارتفاع قد تميل إلى الاهتزاز قليلاً مع بعض تركيبات السرعة وزاوية الانزلاق وموقع مركز الثقل. هذه توصية في الإجراءات الموسعة، لا حد مكتوب في قسم الحدود، وهي قيد التحقق في POH طائرتك.\n\nويحذّر IM أيضاً من إطالة الطيران غير المتناسق، انزلاقاً كان أو انحرافاً، حين يكون الوقود قليلاً في الخزان الذي تستعمله، لأن مخرج الخزان قد ينكشف. فأبقِ الانزلاق قصيراً، ومنتقي الوقود كما تطلب قائمة الهبوط."
+   "title_en": "What does the 172S manual say?",
+   "text": "حسب IM، في شرح الهبوط العادي، يُنصح بتجنب الانزلاق الحاد إذا كانت القلابات أكثر من {{fact:flaps.setting_20}}، لأن دفة الارتفاع قد تميل إلى الاهتزاز قليلاً مع بعض تركيبات السرعة وزاوية الانزلاق وموقع مركز الثقل. هذه توصية في الإجراءات الموسعة، لا حد مكتوب في قسم الحدود، وهي قيد التحقق في POH طائرتك.\n\nويحذّر IM أيضاً من إطالة الطيران غير المتناسق، انزلاقاً كان أو انحرافاً، حين يكون الوقود قليلاً في الخزان الذي تستعمله، لأن مخرج الخزان قد ينكشف. فأبقِ الانزلاق قصيراً، ومنتقي الوقود كما تطلب قائمة الهبوط.",
+   "text_en": "According to the IM, in its discussion of the normal landing, steep slips should be avoided with more than {{fact:flaps.setting_20}} of flaps, because the elevator may tend to oscillate slightly under some combinations of airspeed, sideslip angle and center of gravity position. This is a recommendation in the amplified procedures, not a limit written in the limitations section, and it is still to be verified in your airplane's POH.\n\nThe IM also warns against prolonged uncoordinated flight, whether slipping or skidding, when the tank you are using is low on fuel, because the tank outlet may be uncovered. So keep the slip short, and keep the fuel selector as the before-landing checklist requires."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيح ودفة الاتجاه والقلابات وأنبوب بيتو وفتحة الضغط الساكن",
+   "label_en": "Show on the airplane: the aileron, the rudder, the flaps, the pitot tube and the static port",
    "parts": [
     "aileron",
     "rudder",
@@ -75,6 +103,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف ومؤشر الانزلاق في أعلاه تحت مؤشر الميلان، وشريط السرعة ومؤشر زاوية الهجوم والخانق وذراع القلابات",
+   "label_en": "Show in the cockpit: the attitude indicator with the slip/skid indicator at its top under the bank pointer, the airspeed tape, the angle of attack indicator, the throttle and the flap lever",
    "panel": "nxi",
    "hotspots": [
     "attitude",
@@ -88,22 +117,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "انزلاق لا انحراف، والسرعة أولاً",
-   "text": "الانزلاق الأمامي يكون في خط مستقيم على الاقتراب، والسرعة لا تنقص عن سرعة الاقتراب. لا تخلطه بالانعطاف المنحرف قرب الأرض: دواسة زائدة نحو جهة الانعطاف مع سحب المقود قد تقود إلى انهيار متقاطع الأوامر (Cross-controlled stall) ثم دوران لولبي غير مقصود (الدرس P017). وإن لم يكفِ الانزلاق لتصل مستقراً إلى بوابتك، فأعد المحاولة (Go-around) ولا تجبر الطائرة على المدرج (الدرسان P084 وP085)."
+   "title_en": "A slip, not a skid, and airspeed first",
+   "text": "الانزلاق الأمامي يكون في خط مستقيم على الاقتراب، والسرعة لا تنقص عن سرعة الاقتراب. لا تخلطه بالانعطاف المنحرف قرب الأرض: دواسة زائدة نحو جهة الانعطاف مع سحب المقود قد تقود إلى انهيار متقاطع الأوامر (Cross-controlled stall) ثم دوران لولبي غير مقصود (الدرس P017). وإن لم يكفِ الانزلاق لتصل مستقراً إلى بوابتك، فأعد المحاولة (Go-around) ولا تجبر الطائرة على المدرج (الدرسان P084 وP085).",
+   "text_en": "The forward slip is flown in a straight line on the approach, and the airspeed does not drop below the approach speed. Do not confuse it with a skidding turn close to the ground: too much rudder toward the direction of the turn while pulling back on the yoke can lead to a cross-controlled stall and then an inadvertent spin (lesson P017). If the slip is not enough to get you to your gate stabilized, go around and do not force the airplane onto the runway (lessons P084 and P085)."
   },
   {
    "type": "check",
    "q_ar": "أنت في انزلاق أمامي بلا ريح مستعرضة، وقد وصلت إلى المسار الصحيح قبل المدرج. ماذا تفعل الآن، ولماذا بنعومة؟",
-   "a_ar": "تسوّي الجناحين وتحرر الدواسة معاً بنعومة، وتعيد الأنف إلى وضع الاقتراب العادي. لو حررت الدواسة فجأة لدار الأنف بسرعة إلى خط المسار، وقد تزيد السرعة أو تبدأ التسوية بوضع غير مستقر."
+   "q_en": "You are in a forward slip with no crosswind, and you have reached the correct path before the runway. What do you do now, and why smoothly?",
+   "a_ar": "تسوّي الجناحين وتحرر الدواسة معاً بنعومة، وتعيد الأنف إلى وضع الاقتراب العادي. لو حررت الدواسة فجأة لدار الأنف بسرعة إلى خط المسار، وقد تزيد السرعة أو تبدأ التسوية بوضع غير مستقر.",
+   "a_en": "Level the wings and release the rudder together and smoothly, and return the nose to the normal approach attitude. If you released the rudder suddenly, the nose would swing quickly back to the line of flight, and the airspeed might increase or the flare might begin from an unstable attitude."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "التأخر في القرار حتى يصبح الوقت أقصر من أن يكفي الانزلاق. وترك الأنف يرتفع فتنقص السرعة، أو ينخفض كثيراً فتزيد. وإنزال الجناح البعيد عن الريح، فيزيد الانجراف بدل أن يصححه. والخروج المتأخر أو المفاجئ قرب الأرض. والاعتماد على مؤشر السرعة وحده. والملامسة والطائرة ما زالت منزلقة نحو الجانب أو محورها مائل عن المدرج، فيتحمل جهاز الهبوط حملاً جانبياً."
+   "heading_en": "Common mistakes",
+   "text": "التأخر في القرار حتى يصبح الوقت أقصر من أن يكفي الانزلاق. وترك الأنف يرتفع فتنقص السرعة، أو ينخفض كثيراً فتزيد. وإنزال الجناح البعيد عن الريح، فيزيد الانجراف بدل أن يصححه. والخروج المتأخر أو المفاجئ قرب الأرض. والاعتماد على مؤشر السرعة وحده. والملامسة والطائرة ما زالت منزلقة نحو الجانب أو محورها مائل عن المدرج، فيتحمل جهاز الهبوط حملاً جانبياً.",
+   "text_en": "Deciding so late that there is not enough time for the slip to work. Letting the nose rise so the airspeed decreases, or drop too far so it increases. Lowering the downwind wing, which increases the drift instead of correcting it. Recovering late or abruptly close to the ground. Relying on the airspeed indicator alone. Touching down while the airplane is still slipping sideways or with its longitudinal axis angled to the runway, so the landing gear takes a side load."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الانزلاق الأمامي يزيد النزول دون أن يزيد السرعة: جناح منخفض نحو الريح، ودواسة معاكسة، ومسار فوق خط المنتصف، وسرعة اقتراب ثابتة. اخرج منه بنعومة وفي وقت كافٍ قبل التسوية. تذكر توصية الدليل مع القلابات الكبيرة، وأبقِ الانزلاق قصيراً حين يكون الوقود قليلاً. وإن بقي الاقتراب غير مستقر فإعادة المحاولة (Go-around) هي القرار. والمرجع مدربك وPOH طائرتك."
+   "heading_en": "Summary",
+   "text": "الانزلاق الأمامي يزيد النزول دون أن يزيد السرعة: جناح منخفض نحو الريح، ودواسة معاكسة، ومسار فوق خط المنتصف، وسرعة اقتراب ثابتة. اخرج منه بنعومة وفي وقت كافٍ قبل التسوية. تذكر توصية الدليل مع القلابات الكبيرة، وأبقِ الانزلاق قصيراً حين يكون الوقود قليلاً. وإن بقي الاقتراب غير مستقر فإعادة المحاولة (Go-around) هي القرار. والمرجع مدربك وPOH طائرتك.",
+   "text_en": "The forward slip increases the descent without increasing the airspeed: a wing lowered into the wind, opposite rudder, a path over the centerline, and a constant approach speed. Recover from it smoothly and well before the flare. Remember the manual's recommendation with large flap settings, and keep the slip short when fuel is low. If the approach stays unstabilized, a go-around is the decision. Your references are your instructor and your airplane's POH."
   }
  ],
  "key_terms": [
@@ -145,58 +182,98 @@
  "quiz": [
   {
    "q_ar": "ما الذي يميز الانزلاق الأمامي عن الانزلاق الجانبي؟",
+   "q_en": "What distinguishes the forward slip from the sideslip?",
    "choices_ar": [
     "في الانزلاق الأمامي لا تُستعمل دواسة دفة الاتجاه",
     "في الانزلاق الأمامي يبقى المسار فوق المدرج والأنف منحرف عنه، والغاية زيادة النزول",
     "الانزلاق الجانبي يُستعمل فقط بلا ريح",
     "الانزلاق الأمامي يتم بالقدرة الكاملة"
    ],
+   "choices_en": [
+    "The rudder pedal is not used in a forward slip",
+    "In a forward slip the path stays over the runway while the nose points away from it, and the goal is to increase the descent",
+    "The sideslip is used only when there is no wind",
+    "The forward slip is flown at full power"
+   ],
    "answer": 1,
-   "explain_ar": "الأدوات متشابهة: جناح منخفض ودواسة معاكسة. في الانزلاق الأمامي يدور الأنف بعيداً عن المدرج والمسار فوقه، والغاية فقد الارتفاع. في الانزلاق الجانبي يبقى الأنف موازياً للمدرج والغاية إلغاء الانجراف بالريح المستعرضة."
+   "explain_ar": "الأدوات متشابهة: جناح منخفض ودواسة معاكسة. في الانزلاق الأمامي يدور الأنف بعيداً عن المدرج والمسار فوقه، والغاية فقد الارتفاع. في الانزلاق الجانبي يبقى الأنف موازياً للمدرج والغاية إلغاء الانجراف بالريح المستعرضة.",
+   "explain_en": "The control inputs are similar: a lowered wing and opposite rudder. In a forward slip the nose yaws away from the runway while the path stays over it, and the goal is to lose altitude. In a sideslip the nose stays parallel to the runway, and the goal is to cancel the drift from a crosswind."
   },
   {
    "q_ar": "مع ريح مستعرضة من اليسار، أي جناح تُنزل في الانزلاق الأمامي؟",
+   "q_en": "With a crosswind from the left, which wing do you lower in a forward slip?",
    "choices_ar": [
     "الجناح الأيمن، لأن الدواسة اليسرى أقوى",
     "لا فرق، فالمهم مقدار الانزلاق",
     "لا تنزل أي جناح، بل تستعمل الدواسة وحدها",
     "الجناح الأيسر المواجه للريح"
    ],
+   "choices_en": [
+    "The right wing, because the left pedal is stronger",
+    "It makes no difference; what matters is the amount of slip",
+    "You do not lower either wing; you use the rudder alone",
+    "The left wing, the one facing the wind"
+   ],
    "answer": 3,
-   "explain_ar": "إنزال الجناح المواجه للريح يجعل الانزلاق يصحح الانجراف أيضاً، ثم يسهل الانتقال إلى الانزلاق الجانبي قبل الملامسة. إنزال الجناح الآخر يزيد الانجراف. والدواسة وحدها تجعل الطائرة تنعرج دون انزلاق مضبوط."
+   "explain_ar": "إنزال الجناح المواجه للريح يجعل الانزلاق يصحح الانجراف أيضاً، ثم يسهل الانتقال إلى الانزلاق الجانبي قبل الملامسة. إنزال الجناح الآخر يزيد الانجراف. والدواسة وحدها تجعل الطائرة تنعرج دون انزلاق مضبوط.",
+   "explain_en": "Lowering the upwind wing makes the slip correct the drift as well, and then makes the transition to a sideslip before touchdown easy. Lowering the other wing increases the drift. Rudder alone makes the airplane yaw without a controlled slip."
   },
   {
    "q_ar": "أثناء الانزلاق الأمامي تلاحظ أن قراءة السرعة غريبة. ما التصرف الأنسب؟",
+   "q_en": "During a forward slip you notice that the airspeed reading looks strange. What is the most appropriate action?",
    "choices_ar": [
     "احكم أيضاً بوضع الأنف وصوت الهواء وإحساس أدوات التحكم، وتحقق من المؤشر بعد الخروج",
     "ارفع الأنف فوراً حتى تنخفض القراءة",
     "زد القدرة إلى الكاملة",
     "شغّل تسخين بيتو لأن الأنبوب مسدود"
    ],
+   "choices_en": [
+    "Also judge by the nose attitude, the sound of the air and the feel of the controls, and check the indicator after recovering",
+    "Raise the nose immediately until the reading drops",
+    "Increase power to full",
+    "Turn on the pitot heat, because the tube is blocked"
+   ],
    "answer": 0,
-   "explain_ar": "يذكر AFH أن مؤشر السرعة في بعض الطائرات قد يخطئ أثناء الانزلاق لأن الهواء يصل مائلاً إلى أنبوب بيتو وفتحة الضغط الساكن. لذلك تُستعمل مراجع أخرى. رفع الأنف قد ينقص السرعة الحقيقية، والقدرة الكاملة تلغي غاية الانزلاق، وليست المشكلة انسداداً."
+   "explain_ar": "يذكر AFH أن مؤشر السرعة في بعض الطائرات قد يخطئ أثناء الانزلاق لأن الهواء يصل مائلاً إلى أنبوب بيتو وفتحة الضغط الساكن. لذلك تُستعمل مراجع أخرى. رفع الأنف قد ينقص السرعة الحقيقية، والقدرة الكاملة تلغي غاية الانزلاق، وليست المشكلة انسداداً.",
+   "explain_en": "The AFH states that in some airplanes the airspeed indicator can be in error during a slip, because the air reaches the pitot tube and the static port at an angle. That is why other references are used. Raising the nose may reduce the actual airspeed, full power defeats the purpose of the slip, and the problem is not a blockage."
   },
   {
    "q_ar": "ما الذي يذكره IM عن الانزلاق مع القلابات في 172S، حسب ما ورد في الدرس؟",
+   "q_en": "What does the IM say about slipping with flaps in the 172S, according to this lesson?",
    "choices_ar": [
     "الانزلاق ممنوع منعاً تاماً في كل أوضاع القلابات",
     "لا يذكر شيئاً، فالانزلاق مسموح بلا تحفظ",
     "يُنصح بتجنب الانزلاق الحاد مع قلابات أكثر من {{fact:flaps.setting_20}} لاحتمال اهتزاز طفيف في دفة الارتفاع",
     "يجب سحب القلابات كاملة قبل أي انزلاق"
    ],
+   "choices_en": [
+    "Slips are strictly prohibited at all flap settings",
+    "It says nothing, so slips are allowed without reservation",
+    "Steep slips should be avoided with more than {{fact:flaps.setting_20}} of flaps, because of a possible slight elevator oscillation",
+    "The flaps must be fully retracted before any slip"
+   ],
    "answer": 2,
-   "explain_ar": "هي توصية في شرح الهبوط العادي، وليست حداً في قسم الحدود، وسببها ميل طفيف لاهتزاز دفة الارتفاع مع بعض التركيبات. الدرس يضعها قيد التحقق في POH طائرتك، ولا يقول إن الانزلاق ممنوع أو إن القلابات يجب سحبها."
+   "explain_ar": "هي توصية في شرح الهبوط العادي، وليست حداً في قسم الحدود، وسببها ميل طفيف لاهتزاز دفة الارتفاع مع بعض التركيبات. الدرس يضعها قيد التحقق في POH طائرتك، ولا يقول إن الانزلاق ممنوع أو إن القلابات يجب سحبها.",
+   "explain_en": "It is a recommendation in the discussion of the normal landing, not a limit in the limitations section, and its reason is a slight tendency of the elevator to oscillate under some combinations. The lesson marks it as still to be verified in your airplane's POH, and does not say that slips are prohibited or that the flaps must be retracted."
   },
   {
    "q_ar": "انزلقت حتى قرب المدرج وما زلت عالياً وسريعاً قليلاً، والطفو سيكون طويلاً. ما القرار؟",
+   "q_en": "You slipped until close to the runway and are still a little high and fast, and the float will be long. What is the decision?",
    "choices_ar": [
     "زيادة الانزلاق حتى لحظة الملامسة",
     "إعادة المحاولة",
     "دفع المقود لإجبار الطائرة على المدرج",
     "انعطاف حاد قرب الأرض لزيادة المسافة"
    ],
+   "choices_en": [
+    "Increase the slip all the way to touchdown",
+    "Go around",
+    "Push the yoke to force the airplane onto the runway",
+    "Make a steep turn close to the ground to add distance"
+   ],
    "answer": 1,
-   "explain_ar": "الانزلاق أداة لإصلاح اقتراب عالٍ مبكراً، لا لإنقاذ اقتراب غير مستقر في اللحظة الأخيرة. الملامسة في انزلاق تحمّل جهاز الهبوط حملاً جانبياً، ودفع المقود قد يضع العجلة الأمامية أولاً، والانعطاف الحاد قرب الأرض بسرعة منخفضة خطر انهيار."
+   "explain_ar": "الانزلاق أداة لإصلاح اقتراب عالٍ مبكراً، لا لإنقاذ اقتراب غير مستقر في اللحظة الأخيرة. الملامسة في انزلاق تحمّل جهاز الهبوط حملاً جانبياً، ودفع المقود قد يضع العجلة الأمامية أولاً، والانعطاف الحاد قرب الأرض بسرعة منخفضة خطر انهيار.",
+   "explain_en": "The slip is a tool for fixing a high approach early, not for rescuing an unstabilized approach at the last moment. Touching down in a slip puts a side load on the landing gear, pushing the yoke may put the nosewheel down first, and a steep turn close to the ground at low airspeed risks a stall."
   }
  ],
  "sources": [

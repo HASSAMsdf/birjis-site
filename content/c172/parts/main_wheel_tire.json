@@ -7,8 +7,11 @@
  "name_ar": "العجلة والإطار الرئيسي",
  "name_en": "Main wheel and tire (6.00-6)",
  "function_ar": "عجلة منقسمة عليها إطار في نهاية كل دعامة رئيسية، تحمل معظم وزن الطائرة على الأرض وتنقل قوة الفرملة إلى المدرج.",
+ "function_en": "A split wheel with a tire at the end of each main strut that carries most of the airplane's weight on the ground and transfers the braking force to the runway.",
  "description_ar": "العجلة والإطار الرئيسي (Main wheel and tire, ATA 32) في 172S اثنان، واحد في نهاية كل دعامة رئيسية، ويحملان معظم وزن الطائرة على الأرض وكل قوة الفرملة. حسب دليل المعلومات مقاس الإطار الرئيسي {{fact:tire.main_size}} وضغطه {{fact:tire.main_pressure}}. يصف كتاب هيكل الطائرة في فصله الثالث عشر العجلة المنقسمة (Split wheel) الشائعة في الطائرات الخفيفة: نصفان من سبيكة خفيفة يجمعهما براغي ربط، والإطار بينهما، فيُفك دون أدوات خلع الإطار المعروفة في السيارات. وفي كل عجلة محملان من نوع البكرات المخروطية تدور بهما على محور الدعامة، وقرص المكبح مثبت بالعجلة فيدور معها. والإطار في الطائرات الخفيفة غالباً بأنبوب داخلي يحبس الهواء، والإطار يحميه ويحمل الحمل. والإطار أول ما يخبرك بحالة ما فوقه: اهتراء الكتفين يدل على ضغط ناقص، واهتراء الوسط على ضغط زائد، واهتراء حافة واحدة على اختلال المحاذاة أو دعامة منحنية، والبقعة المسطحة على عجلة انزلقت وهي مفرملة. مثال من الساحة: بقعة مسطحة على الإطار الأيسر بعد درج طويل، سببها فرامل وقوف لم تتحرر تماماً.",
+ "description_en": "The 172S has two main wheels and tires (ATA 32), one at the end of each main strut, and they carry most of the airplane's weight on the ground and all of the braking force. According to the Information Manual, the main tire size is {{fact:tire.main_size}} and its pressure is {{fact:tire.main_pressure}}. The Airframe Handbook, in its thirteenth chapter, describes the split wheel common on light aircraft: two halves of light alloy held together by tie bolts, with the tire between them, so the tire can be removed without the tire-removal tools familiar from cars. Each wheel turns on the strut axle on two tapered roller bearings, and the brake disc is attached to the wheel and turns with it. The tire on light aircraft usually has an inner tube that holds the air, while the tire protects the tube and carries the load. The tire is the first thing to tell you about the condition of what is above it: wear on both shoulders indicates underinflation, wear in the center overinflation, wear on one edge misalignment or a bent strut, and a flat spot a wheel that skidded while braked. A flight line example: a flat spot on the left tire after a long taxi, caused by a parking brake that had not fully released.",
  "location_ar": "في نهاية كل دعامة رئيسية على جانبي جسم الطائرة تحت المقصورة، وغالباً داخل غطاء العجلة الانسيابي.",
+ "location_en": "At the end of each main strut on both sides of the fuselage under the cabin, usually inside the wheel fairing.",
  "mesh_nodes": [
   "main_wheel_tire"
  ],
@@ -37,10 +40,23 @@
   "عند فك العجلة فرّغ الإطار تماماً قبل فك براغي الربط، ثم افحص نصفي العجلة بحثاً عن الشقوق والتآكل حول مقعد الإطار وثقوب البراغي، وافحص المحامل بحثاً عن الانطباع وتقشر السطح وتغير اللون.",
   "شحّم المحامل بالشحم المعتمد، واضبط صامولة المحور وأمّنها بمسمار فاصل جديد، وشد براغي الربط بالترتيب والعزم اللذين يحددهما دليل الصيانة."
  ],
+ "inspection_en": [
+  "Measure the pressure with the tire cold, using a calibrated gauge, and compare it with {{fact:tire.main_pressure}}; do not measure it right after taxiing, and do not judge it by eye.",
+  "Read the wear pattern: both shoulders for underinflation, the center for overinflation, one edge for misalignment or a bent strut, and a flat spot for a wheel that skidded while braked.",
+  "Inspect both sidewalls for sun and ozone cracks, bulges that indicate ply separation, deep cuts and exposed cord; remove objects stuck in the tread.",
+  "Inspect the slippage mark between the tire and the wheel, if there is one; if it has moved, the tire has turned on the wheel and may drag the tube's valve stem with it.",
+  "When removing the wheel, deflate the tire completely before loosening the tie bolts, then inspect both wheel halves for cracks and corrosion around the tire bead seat and the bolt holes, and inspect the bearings for brinelling, spalling and discoloration.",
+  "Grease the bearings with the approved grease, adjust the axle nut and secure it with a new cotter pin, and tighten the tie bolts in the sequence and to the torque the maintenance manual specifies."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى الإطارين: انتفاخ زائد عند الأرض، وقطوع، وظهور النسيج، وبقع مسطحة. الجزء المخفي داخل الغطاء الانسيابي يظهر إن حُرّكت الطائرة قليلاً.",
   "تجنب الفرملة الشديدة عند الملامسة وفي الدرج؛ العجلة التي تنزلق وهي مفرملة تصنع بقعة مسطحة بسرعة.",
   "تأكد من تحرير فرامل الوقوف قبل الدرج، وأبلغ الصيانة عن أي اهتزاز أو سحب إلى جهة واحدة أثناء الدرج."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, look at both tires for excessive bulging at the ground, cuts, exposed cord and flat spots. The part hidden inside the wheel fairing comes into view if the airplane is moved a little.",
+  "Avoid heavy braking at touchdown and while taxiing; a wheel that skids while braked makes a flat spot quickly.",
+  "Make sure the parking brake is released before taxiing, and report to maintenance any vibration or pulling to one side while taxiing."
  ],
  "related": [
   "main_gear_strut",

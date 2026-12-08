@@ -18,42 +18,62 @@
   "أن يرفع الأنف عند السرعة الصحيحة، ويصعد بالسرعة المناسبة، ويسحب القلابات في وقتها.",
   "أن يشرح ما يفعله إن تعطل المحرك بعد الإقلاع مباشرة."
  ],
+ "objectives_en": [
+  "Prepare the airplane on the runway and line up on the centerline in the correct takeoff configuration.",
+  "Verify engine power and the indications early in the takeoff roll, and decide to reject the takeoff when necessary.",
+  "Maintain directional control with the rudder pedals against the left-turning tendencies.",
+  "Rotate at the correct airspeed, climb at the appropriate airspeed, and retract the flaps at the right time.",
+  "Explain what to do if the engine fails immediately after takeoff."
+ ],
  "summary_ar": "كيف تقلع بطائرة 172S إقلاعاً عادياً وتصعد: الاصطفاف والتهيئة، وفحص المحرك المبكر في درج الإقلاع، والتحكم بالاتجاه، ورفع الأنف، وسرعات الصعود، وسحب القلابات، ومتى تلغي الإقلاع.",
+ "summary_en": "How to fly a normal takeoff and climb in the 172S: lining up and configuration, the early engine check during the takeoff roll, directional control, rotation, climb speeds, flap retraction, and when to reject the takeoff.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في الإقلاع تكون الطائرة ثقيلة بالوقود، والمحرك على أقصى قدرته، والسرعة ترتفع والمدرج يقصر أمامك. خطأ صغير في الاتجاه أو في رفع الأنف (Rotation) يصير مشكلة كبيرة بسرعة، وعطل في المحرك قرب الأرض لا يترك وقتاً للتفكير.\n\nمهمة ACS (Area IV, Task A) تنتظر منك أن تستعمل القائمة، وتضع أدوات التحكم حسب الريح، وتصطف على خط المنتصف، وتتأكد من قدرة الإقلاع والمؤشرات قبل رفع الأنف، ثم تصعد بالسرعة الصحيحة مع تصحيح الانجراف. نشرح ذلك من AFH وIM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في الإقلاع تكون الطائرة ثقيلة بالوقود، والمحرك على أقصى قدرته، والسرعة ترتفع والمدرج يقصر أمامك. خطأ صغير في الاتجاه أو في رفع الأنف (Rotation) يصير مشكلة كبيرة بسرعة، وعطل في المحرك قرب الأرض لا يترك وقتاً للتفكير.\n\nمهمة ACS (Area IV, Task A) تنتظر منك أن تستعمل القائمة، وتضع أدوات التحكم حسب الريح، وتصطف على خط المنتصف، وتتأكد من قدرة الإقلاع والمؤشرات قبل رفع الأنف، ثم تصعد بالسرعة الصحيحة مع تصحيح الانجراف. نشرح ذلك من AFH وIM، بكلماتنا.",
+   "text_en": "During takeoff the airplane is heavy with fuel, the engine is at full power, the airspeed is building and the runway ahead of you is getting shorter. A small error in direction or in rotation quickly becomes a big problem, and an engine failure close to the ground leaves no time to think.\n\nThe ACS task (Area IV, Task A) expects you to use the checklist, position the flight controls for the wind, line up on the centerline, confirm takeoff power and the proper indications before rotation, and then climb at the correct airspeed while correcting for drift. We explain this from the AFH and the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "قبل أن تدفع الخانق",
-   "text": "أكمل فحص ما قبل الإقلاع وإحاطة الإقلاع (Takeoff briefing) (الدرس P074). انظر إلى الاقتراب النهائي والمدرج، وخذ الإذن أو أعلن نيتك. اصطف على خط المنتصف واستعمل طول المدرج كله، فما خلفك من المدرج لا فائدة منه. وتأكد أن مؤشر الاتجاه يوافق رقم المدرج.\n\nالقلابات (Flaps) للإقلاع العادي في 172S من صفر حتى {{fact:flaps.setting_10}} حسب POH، ولا يُعتمد الإقلاع بأكثر من ذلك. ضع عجلة التحكم حسب الريح، والجنيح نحو الريح إن كانت جانبية (الدرس P078). واجعل كعبيك على الأرض لا على الفرامل، حتى لا تفرمل دون قصد."
+   "heading_en": "Before you advance the throttle",
+   "text": "أكمل فحص ما قبل الإقلاع وإحاطة الإقلاع (Takeoff briefing) (الدرس P074). انظر إلى الاقتراب النهائي والمدرج، وخذ الإذن أو أعلن نيتك. اصطف على خط المنتصف واستعمل طول المدرج كله، فما خلفك من المدرج لا فائدة منه. وتأكد أن مؤشر الاتجاه يوافق رقم المدرج.\n\nالقلابات (Flaps) للإقلاع العادي في 172S من صفر حتى {{fact:flaps.setting_10}} حسب POH، ولا يُعتمد الإقلاع بأكثر من ذلك. ضع عجلة التحكم حسب الريح، والجنيح نحو الريح إن كانت جانبية (الدرس P078). واجعل كعبيك على الأرض لا على الفرامل، حتى لا تفرمل دون قصد.",
+   "text_en": "Complete the before-takeoff check and the takeoff briefing (lesson P074). Look at the final approach path and the runway, and get your clearance or announce your intentions. Line up on the centerline and use the full length of the runway: the runway behind you is of no use. Confirm that the heading indicator agrees with the runway number.\n\nFor a normal takeoff in the 172S the flaps are set from zero to {{fact:flaps.setting_10}} according to the POH, and a takeoff with more flap than that is not approved. Position the control wheel for the wind, with the aileron into the wind if there is a crosswind (lesson P078). Keep your heels on the floor, not on the brakes, so you do not brake unintentionally."
   },
   {
    "type": "text",
    "heading": "درج الإقلاع",
-   "text": "ادفع الخانق إلى أقصاه بسلاسة، لا بضربة واحدة. وفي الثواني الأولى افحص: الدورات بكامل الخانق قريبة مما يتوقعه POH (المدى الثابت في IM {{fact:engine.static_rpm}})، وضغط الزيت وحرارته في الأخضر، والسرعة الجوية بدأت ترتفع. المحرك الخشن أو الدورات المنخفضة أو السرعة التي لا تتحرك سبب لإلغاء الإقلاع (Rejected takeoff): الخانق إلى الخمول، والفرامل بالقدر اللازم، والطائرة على خط المنتصف.\n\nمع ازدياد القدرة تميل الطائرة إلى اليسار بفعل رد فعل العزم (Torque reaction) والتيار الحلزوني (Spiraling slipstream) والحمل غير المتماثل للمروحة (P-factor) (الدرس P014). صحّح بدواسة اليمين، ونظرك إلى طرف المدرج البعيد لا إلى الأنف. وكلما زادت السرعة احتجت دواسة أقل، لأن دفة الاتجاه صارت أقوى أثراً. أبقِ دفة الارتفاع قرب الوسط، ولا تضغط العجلة الأمامية على المدرج بدفع المقود."
+   "heading_en": "The takeoff roll",
+   "text": "ادفع الخانق إلى أقصاه بسلاسة، لا بضربة واحدة. وفي الثواني الأولى افحص: الدورات بكامل الخانق قريبة مما يتوقعه POH (المدى الثابت في IM {{fact:engine.static_rpm}})، وضغط الزيت وحرارته في الأخضر، والسرعة الجوية بدأت ترتفع. المحرك الخشن أو الدورات المنخفضة أو السرعة التي لا تتحرك سبب لإلغاء الإقلاع (Rejected takeoff): الخانق إلى الخمول، والفرامل بالقدر اللازم، والطائرة على خط المنتصف.\n\nمع ازدياد القدرة تميل الطائرة إلى اليسار بفعل رد فعل العزم (Torque reaction) والتيار الحلزوني (Spiraling slipstream) والحمل غير المتماثل للمروحة (P-factor) (الدرس P014). صحّح بدواسة اليمين، ونظرك إلى طرف المدرج البعيد لا إلى الأنف. وكلما زادت السرعة احتجت دواسة أقل، لأن دفة الاتجاه صارت أقوى أثراً. أبقِ دفة الارتفاع قرب الوسط، ولا تضغط العجلة الأمامية على المدرج بدفع المقود.",
+   "text_en": "Advance the throttle to full smoothly, not all at once. In the first few seconds check: full-throttle RPM close to what the POH expects (the static range in the IM is {{fact:engine.static_rpm}}), oil pressure and temperature in the green, and the airspeed starting to rise. A rough engine, low RPM or an airspeed that does not move is a reason to reject the takeoff: throttle to idle, brakes as needed, and keep the airplane on the centerline.\n\nAs power increases, the airplane tends to turn left because of torque reaction, the spiraling slipstream and P-factor (lesson P014). Correct with right rudder, and keep your eyes on the far end of the runway, not on the nose. The faster you go, the less rudder you need, because the rudder becomes more effective. Keep the elevator near neutral, and do not press the nosewheel onto the runway by pushing the yoke forward."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "السرعات في 172S",
-   "text": "حسب دليل المعلومات IM، وبعضها قيد التحقق: رفع الأنف في الإقلاع العادي عند {{fact:speed.rotate_normal}}، والصعود بعد الإقلاع بسرعة {{fact:speed.takeoff_climb}}. وسرعة أفضل معدل صعود (Best rate-of-climb speed, VY) عند سطح البحر {{fact:speed.vy_sl}}، وسرعة أفضل زاوية صعود (Best angle-of-climb speed, VX) {{fact:speed.vx_sl}}، والصعود في الطريق (Cruise climb) {{fact:speed.climb_normal}}. هذه أرقام للتدريب فقط: المرجع POH طائرتك، خصوصاً طائرات G1000 NXi."
+   "title_en": "Speeds in the 172S",
+   "text": "حسب دليل المعلومات IM، وبعضها قيد التحقق: رفع الأنف في الإقلاع العادي عند {{fact:speed.rotate_normal}}، والصعود بعد الإقلاع بسرعة {{fact:speed.takeoff_climb}}. وسرعة أفضل معدل صعود (Best rate-of-climb speed, VY) عند سطح البحر {{fact:speed.vy_sl}}، وسرعة أفضل زاوية صعود (Best angle-of-climb speed, VX) {{fact:speed.vx_sl}}، والصعود في الطريق (Cruise climb) {{fact:speed.climb_normal}}. هذه أرقام للتدريب فقط: المرجع POH طائرتك، خصوصاً طائرات G1000 NXi.",
+   "text_en": "According to the Information Manual (IM), with some values still being verified: rotation for a normal takeoff at {{fact:speed.rotate_normal}}, and the climb after takeoff at {{fact:speed.takeoff_climb}}. The best rate-of-climb speed (VY) at sea level is {{fact:speed.vy_sl}}, the best angle-of-climb speed (VX) is {{fact:speed.vx_sl}}, and the cruise climb is {{fact:speed.climb_normal}}. These numbers are for training only: the reference is your airplane's POH, especially for G1000 NXi airplanes."
   },
   {
    "type": "text",
    "heading": "رفع الأنف والصعود",
-   "text": "عند سرعة رفع الأنف اسحب المقود بسلاسة حتى ترتفع العجلة الأمامية، وثبّت وضع الإقلاع، فتغادر الطائرة الأرض حين تكون جاهزة. لا تنتزعها مبكراً، فتطفو في التأثير الأرضي (Ground effect) ثم تهبط ثانية، ولا تبقيها على الأرض أكثر من اللازم.\n\nبعد مغادرة الأرض ثبّت وضع الصعود بالنظر إلى الأفق، ثم راجع السرعة واضبط الوضع بقدر صغير حتى تستقر على سرعة الصعود، واضبط الموازنة. ابقَ على امتداد خط منتصف المدرج، وصحّح الانجراف بزاوية تصحيح نحو الريح، ودواسة اليمين ما زالت لازمة ليبقى مؤشر الانزلاق في الوسط. إن أقلعت بقلابات فاسحبها بعد تجاوز العوائق وبلوغ ارتفاع آمن وسرعة كافية حسب POH، وتوقّع هبوطاً خفيفاً في الوضع حين تُسحب.\n\nبعد بلوغ ارتفاع آمن انتقل إلى الصعود في الطريق: أنف أخفض قليلاً يعطيك رؤية أفضل للحركة أمامك وتبريداً أفضل للمحرك. راقب حرارة الزيت ورؤوس الأسطوانات، وأفقر الخليط في الارتفاع حسب POH. وانعطف من ضلع المغادرة (Departure leg) حسب إجراءات دائرة المطار (الدرس P063)."
+   "heading_en": "Rotation and climb",
+   "text": "عند سرعة رفع الأنف اسحب المقود بسلاسة حتى ترتفع العجلة الأمامية، وثبّت وضع الإقلاع، فتغادر الطائرة الأرض حين تكون جاهزة. لا تنتزعها مبكراً، فتطفو في التأثير الأرضي (Ground effect) ثم تهبط ثانية، ولا تبقيها على الأرض أكثر من اللازم.\n\nبعد مغادرة الأرض ثبّت وضع الصعود بالنظر إلى الأفق، ثم راجع السرعة واضبط الوضع بقدر صغير حتى تستقر على سرعة الصعود، واضبط الموازنة. ابقَ على امتداد خط منتصف المدرج، وصحّح الانجراف بزاوية تصحيح نحو الريح، ودواسة اليمين ما زالت لازمة ليبقى مؤشر الانزلاق في الوسط. إن أقلعت بقلابات فاسحبها بعد تجاوز العوائق وبلوغ ارتفاع آمن وسرعة كافية حسب POH، وتوقّع هبوطاً خفيفاً في الوضع حين تُسحب.\n\nبعد بلوغ ارتفاع آمن انتقل إلى الصعود في الطريق: أنف أخفض قليلاً يعطيك رؤية أفضل للحركة أمامك وتبريداً أفضل للمحرك. راقب حرارة الزيت ورؤوس الأسطوانات، وأفقر الخليط في الارتفاع حسب POH. وانعطف من ضلع المغادرة (Departure leg) حسب إجراءات دائرة المطار (الدرس P063).",
+   "text_en": "At rotation speed, pull the yoke back smoothly until the nosewheel lifts, and hold the takeoff attitude; the airplane will leave the ground when it is ready. Do not pull it off early, or it will float in ground effect and then settle back onto the runway, and do not hold it on the ground longer than necessary.\n\nAfter liftoff, set the climb attitude by reference to the horizon, then check the airspeed and adjust the attitude in small amounts until it settles at climb speed, and trim. Stay on the extended runway centerline and correct for drift with a wind correction angle into the wind; right rudder is still needed to keep the slip/skid indicator centered. If you took off with flaps, retract them after clearing obstacles and reaching a safe altitude and sufficient airspeed according to the POH, and expect the attitude to drop slightly as they come up.\n\nOnce at a safe altitude, transition to the cruise climb: a slightly lower nose gives you a better view of traffic ahead and better engine cooling. Monitor oil temperature and cylinder head temperature, and lean the mixture at altitude according to the POH. Turn from the departure leg according to the airport's traffic pattern procedures (lesson P063)."
   },
   {
    "type": "diagram",
    "diagram": "traffic_pattern",
-   "caption": "بعد الإقلاع تصعد على امتداد المدرج في ضلع المغادرة، ثم تنعطف حسب إجراءات دائرة المطار أو تغادرها."
+   "caption": "بعد الإقلاع تصعد على امتداد المدرج في ضلع المغادرة، ثم تنعطف حسب إجراءات دائرة المطار أو تغادرها.",
+   "caption_en": "After takeoff you climb along the extended runway on the departure leg, then turn according to the traffic pattern procedures or depart the pattern."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها ودفة الاتجاه والمروحة",
+   "label_en": "Show on the airplane: the flaps, the elevator and its trim tab, the rudder and the propeller",
    "parts": [
     "wing_flaps",
     "elevator",
@@ -67,6 +87,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وشريط المحرك وشريط السرعة ومؤشر الموقف وعجلة الموازنة وذراع القلابات",
+   "label_en": "Show in the cockpit: the throttle, mixture, engine indication strip, airspeed tape, attitude indicator, trim wheel and flap lever",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -82,22 +103,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "إن تعطل المحرك بعد الإقلاع",
-   "text": "قرر قبل الإقلاع، لا بعده. إن تعطل المحرك والمدرج أمامك فأغلق الخانق واهبط عليه. وإن تعطل بعد مغادرة الأرض فأخفض الأنف فوراً لتحافظ على السرعة: في IM {{fact:speed.engine_fail_after_to_noflap}} بلا قلابات و{{fact:speed.engine_fail_after_to_flaps}} بالقلابات. ثم اهبط أمامك تقريباً بانعطافات صغيرة فقط لتتجنب العوائق. الانعطاف للعودة إلى المدرج من ارتفاع منخفض يقود إلى انهيار هوائي (Stall) قرب الأرض. التفاصيل في الدرس P094 وقائمة POH لطائرتك."
+   "title_en": "If the engine fails after takeoff",
+   "text": "قرر قبل الإقلاع، لا بعده. إن تعطل المحرك والمدرج أمامك فأغلق الخانق واهبط عليه. وإن تعطل بعد مغادرة الأرض فأخفض الأنف فوراً لتحافظ على السرعة: في IM {{fact:speed.engine_fail_after_to_noflap}} بلا قلابات و{{fact:speed.engine_fail_after_to_flaps}} بالقلابات. ثم اهبط أمامك تقريباً بانعطافات صغيرة فقط لتتجنب العوائق. الانعطاف للعودة إلى المدرج من ارتفاع منخفض يقود إلى انهيار هوائي (Stall) قرب الأرض. التفاصيل في الدرس P094 وقائمة POH لطائرتك.",
+   "text_en": "Decide before takeoff, not after. If the engine fails with runway still ahead of you, close the throttle and land on it. If it fails after liftoff, lower the nose immediately to maintain airspeed: in the IM, {{fact:speed.engine_fail_after_to_noflap}} with flaps up and {{fact:speed.engine_fail_after_to_flaps}} with flaps down. Then land more or less straight ahead, with only small turns to avoid obstacles. Turning back to the runway from a low altitude leads to a stall close to the ground. The details are in lesson P094 and in your airplane's POH checklist."
   },
   {
    "type": "check",
    "q_ar": "بعد مغادرة الأرض لاحظت أن السرعة تتناقص والأنف مرتفع جداً في الزجاج. ما التصحيح؟",
-   "a_ar": "أخفض الأنف قليلاً إلى وضع الصعود حتى تعود السرعة إلى سرعة الصعود، ثم اضبط الموازنة. الأنف المرتفع جداً بعد الإقلاع يقرّب الطائرة من الانهيار الهوائي قرب الأرض."
+   "q_en": "After liftoff you notice the airspeed decreasing and the nose very high in the windshield. What is the correction?",
+   "a_ar": "أخفض الأنف قليلاً إلى وضع الصعود حتى تعود السرعة إلى سرعة الصعود، ثم اضبط الموازنة. الأنف المرتفع جداً بعد الإقلاع يقرّب الطائرة من الانهيار الهوائي قرب الأرض.",
+   "a_en": "Lower the nose slightly to the climb attitude until the airspeed returns to climb speed, then trim. A nose that is too high after takeoff brings the airplane close to a stall near the ground."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "دواسة يمين غير كافية فتنحرف الطائرة يساراً. والنظر إلى الأنف أو إلى شريط السرعة بدل طرف المدرج. وانتزاع الطائرة قبل سرعتها. ورفع الأنف كثيراً بعد مغادرة الأرض. ونسيان الموازنة فيتعب الطيار ويتذبذب الوضع. وسحب القلابات قريباً من الأرض. وإهمال الفحص المبكر للمحرك في درج الإقلاع. وإهمال تصحيح الانجراف في الصعود."
+   "heading_en": "Common mistakes",
+   "text": "دواسة يمين غير كافية فتنحرف الطائرة يساراً. والنظر إلى الأنف أو إلى شريط السرعة بدل طرف المدرج. وانتزاع الطائرة قبل سرعتها. ورفع الأنف كثيراً بعد مغادرة الأرض. ونسيان الموازنة فيتعب الطيار ويتذبذب الوضع. وسحب القلابات قريباً من الأرض. وإهمال الفحص المبكر للمحرك في درج الإقلاع. وإهمال تصحيح الانجراف في الصعود.",
+   "text_en": "Not enough right rudder, so the airplane veers left. Looking at the nose or the airspeed tape instead of the far end of the runway. Pulling the airplane off before it reaches its speed. Raising the nose too high after liftoff. Forgetting to trim, so the pilot tires and the attitude wanders. Retracting the flaps close to the ground. Skipping the early engine check during the takeoff roll. Neglecting drift correction in the climb."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اصطف على خط المنتصف بالتهيئة الصحيحة، وادفع الخانق بسلاسة، وافحص المحرك والسرعة مبكراً، وألغِ الإقلاع دون تردد إن لم يكن كل شيء طبيعياً. حافظ على الاتجاه بدواسة اليمين، وارفع الأنف عند سرعته، واصعد بالسرعة الصحيحة مع تصحيح الانجراف، واسحب القلابات في وقتها. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "اصطف على خط المنتصف بالتهيئة الصحيحة، وادفع الخانق بسلاسة، وافحص المحرك والسرعة مبكراً، وألغِ الإقلاع دون تردد إن لم يكن كل شيء طبيعياً. حافظ على الاتجاه بدواسة اليمين، وارفع الأنف عند سرعته، واصعد بالسرعة الصحيحة مع تصحيح الانجراف، واسحب القلابات في وقتها. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Line up on the centerline in the correct configuration, advance the throttle smoothly, check the engine and the airspeed early, and reject the takeoff without hesitation if anything is not normal. Maintain direction with right rudder, rotate at rotation speed, climb at the correct airspeed while correcting for drift, and retract the flaps at the right time. Your references are your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -151,58 +180,98 @@
  "quiz": [
   {
    "q_ar": "في بداية درج الإقلاع بدأت الطائرة تنحرف إلى اليسار. ما السبب الأرجح وما التصحيح؟",
+   "q_en": "Early in the takeoff roll the airplane starts to veer to the left. What is the most likely cause, and what is the correction?",
    "choices_ar": [
     "ريح من اليمين؛ أدر عجلة التحكم إلى اليسار",
     "الفرامل اليسرى عالقة؛ أوقف الإقلاع دائماً",
     "ميول الانعطاف إلى اليسار مع القدرة الكاملة؛ صحّح بدواسة اليمين",
     "العجلة الأمامية غير مضغوطة؛ ادفع المقود إلى الأمام"
    ],
+   "choices_en": [
+    "A wind from the right; turn the control wheel to the left",
+    "The left brake is stuck; always reject the takeoff",
+    "The left-turning tendencies at full power; correct with right rudder",
+    "The nosewheel is not loaded; push the yoke forward"
+   ],
    "answer": 2,
-   "explain_ar": "رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة تدفع الطائرة إلى اليسار مع القدرة العالية، والتصحيح المعتاد دواسة اليمين. الفرامل العالقة ممكنة لكنها ليست السبب الأرجح، ودفع المقود يحمّل العجلة الأمامية ويجعل التحكم أسوأ."
+   "explain_ar": "رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة تدفع الطائرة إلى اليسار مع القدرة العالية، والتصحيح المعتاد دواسة اليمين. الفرامل العالقة ممكنة لكنها ليست السبب الأرجح، ودفع المقود يحمّل العجلة الأمامية ويجعل التحكم أسوأ.",
+   "explain_en": "Torque reaction, the spiraling slipstream and P-factor push the airplane to the left at high power, and the usual correction is right rudder. A stuck brake is possible but is not the most likely cause, and pushing the yoke forward loads the nosewheel and makes control worse."
   },
   {
    "q_ar": "ما الذي تفحصه في الثواني الأولى من درج الإقلاع؟",
+   "q_en": "What do you check in the first few seconds of the takeoff roll?",
    "choices_ar": [
     "أن الدورات بكامل الخانق كما يتوقع POH، ومؤشرات المحرك في الأخضر، والسرعة الجوية ترتفع",
     "خطة الرحلة على الشاشة ومسارها",
     "ترددات الاتصال والملاحة",
     "كمية الوقود في كل خزان بالتفصيل"
    ],
+   "choices_en": [
+    "That full-throttle RPM is what the POH expects, the engine indications are in the green, and the airspeed is rising",
+    "The flight plan on the display and its route",
+    "The communication and navigation frequencies",
+    "The fuel quantity in each tank in detail"
+   ],
    "answer": 0,
-   "explain_ar": "قبل أن ترتفع السرعة كثيراً تتأكد أن المحرك يعطي القدرة المتوقعة وأن السرعة الجوية تعمل، فإن لم يكن كذلك ألغيت الإقلاع والمدرج ما زال أمامك. باقي البنود مكانها قبل دخول المدرج."
+   "explain_ar": "قبل أن ترتفع السرعة كثيراً تتأكد أن المحرك يعطي القدرة المتوقعة وأن السرعة الجوية تعمل، فإن لم يكن كذلك ألغيت الإقلاع والمدرج ما زال أمامك. باقي البنود مكانها قبل دخول المدرج.",
+   "explain_en": "Before the airspeed builds much, you confirm that the engine is producing the expected power and that the airspeed indicator is working; if not, you reject the takeoff while the runway is still ahead of you. The other items belong before you enter the runway."
   },
   {
    "q_ar": "في إقلاع عادي من مدرج طويل بلا عوائق، بأي سرعة تصعد عادة بعد مغادرة الأرض؟",
+   "q_en": "On a normal takeoff from a long runway with no obstacles, at what airspeed do you usually climb after liftoff?",
    "choices_ar": [
     "بأقل سرعة تبقيك في الهواء لتصعد بأكبر زاوية",
     "بسرعة الصعود التي يذكرها POH، وهي قريبة من سرعة أفضل معدل صعود",
     "بأعلى سرعة ممكنة والأنف منخفض جداً",
     "بسرعة الانزلاق الأفضل"
    ],
+   "choices_en": [
+    "At the lowest airspeed that keeps you in the air, to climb at the steepest angle",
+    "At the climb speed the POH gives, which is close to the best rate-of-climb speed",
+    "At the highest possible airspeed with the nose very low",
+    "At the best glide speed"
+   ],
    "answer": 1,
-   "explain_ar": "سرعة أفضل معدل صعود تعطيك أكبر ارتفاع في أقل زمن، فتبتعد عن الأرض بسرعة مع هامش جيد فوق سرعة الانهيار. سرعة أفضل زاوية صعود للعوائق (الدرس P081)، والسرعة الأدنى أو الأعلى من اللازم كلاهما خطأ."
+   "explain_ar": "سرعة أفضل معدل صعود تعطيك أكبر ارتفاع في أقل زمن، فتبتعد عن الأرض بسرعة مع هامش جيد فوق سرعة الانهيار. سرعة أفضل زاوية صعود للعوائق (الدرس P081)، والسرعة الأدنى أو الأعلى من اللازم كلاهما خطأ.",
+   "explain_en": "The best rate-of-climb speed gives you the most altitude in the least time, so you get away from the ground quickly with a good margin above the stall speed. The best angle-of-climb speed is for obstacles (lesson P081), and an airspeed that is too low or too high is wrong either way."
   },
   {
    "q_ar": "لماذا لا تنتزع الطائرة من المدرج قبل سرعة رفع الأنف؟",
+   "q_en": "Why should you not pull the airplane off the runway before rotation speed?",
    "choices_ar": [
     "لأن ذلك يحرق وقوداً أكثر",
     "لأن الشاشات تعطي تحذيراً عند كل إقلاع مبكر",
     "لأن ذلك يمنع سحب القلابات بعد الإقلاع",
     "لأنها قد تطفو في التأثير الأرضي ثم تهبط ثانية أو تقترب من الانهيار الهوائي"
    ],
+   "choices_en": [
+    "Because it burns more fuel",
+    "Because the displays give a warning on every early takeoff",
+    "Because it prevents retracting the flaps after takeoff",
+    "Because it may float in ground effect and then settle back down, or approach a stall"
+   ],
    "answer": 3,
-   "explain_ar": "قرب الأرض تقل المقاومة المستحثة، فقد تطير الطائرة بسرعة لا تكفيها خارج التأثير الأرضي، فتهبط ثانية على المدرج أو تقترب من الانهيار الهوائي. الوقود والشاشات والقلابات لا علاقة لها بذلك."
+   "explain_ar": "قرب الأرض تقل المقاومة المستحثة، فقد تطير الطائرة بسرعة لا تكفيها خارج التأثير الأرضي، فتهبط ثانية على المدرج أو تقترب من الانهيار الهوائي. الوقود والشاشات والقلابات لا علاقة لها بذلك.",
+   "explain_en": "Close to the ground, induced drag is reduced, so the airplane may become airborne at an airspeed too low to keep it flying outside ground effect; it then settles back onto the runway or approaches a stall. Fuel, the displays and the flaps have nothing to do with it."
   },
   {
    "q_ar": "تعطل المحرك على ارتفاع منخفض بعد الإقلاع بقليل. ما التصرف الأسلم في الغالب؟",
+   "q_en": "The engine fails at a low altitude shortly after takeoff. What is usually the safest action?",
    "choices_ar": [
     "انعطاف حاد للعودة إلى المدرج",
     "إخفاض الأنف فوراً للحفاظ على السرعة، والهبوط أمامك تقريباً بانعطافات صغيرة",
     "سحب المقود للحفاظ على الارتفاع حتى يعود المحرك",
     "محاولة إعادة التشغيل أولاً ثم التفكير في الهبوط"
    ],
+   "choices_en": [
+    "A steep turn back to the runway",
+    "Lower the nose immediately to maintain airspeed, and land more or less straight ahead with only small turns",
+    "Pull back on the yoke to hold altitude until the engine comes back",
+    "Try a restart first, then think about landing"
+   ],
    "answer": 1,
-   "explain_ar": "بلا قدرة يجب أن تحافظ على السرعة فوراً. الانعطاف الحاد للعودة من ارتفاع منخفض يزيد سرعة الانهيار ويستهلك الارتفاع، وسحب المقود يقود إلى الانهيار الهوائي. الهبوط أمامك تقريباً هو الأسلم عادة، والتفاصيل في الدرس P094."
+   "explain_ar": "بلا قدرة يجب أن تحافظ على السرعة فوراً. الانعطاف الحاد للعودة من ارتفاع منخفض يزيد سرعة الانهيار ويستهلك الارتفاع، وسحب المقود يقود إلى الانهيار الهوائي. الهبوط أمامك تقريباً هو الأسلم عادة، والتفاصيل في الدرس P094.",
+   "explain_en": "Without power you must maintain airspeed immediately. A steep turn back from a low altitude raises the stall speed and uses up altitude, and pulling back on the yoke leads to a stall. Landing more or less straight ahead is usually the safest choice, and the details are in lesson P094."
   }
  ],
  "sources": [

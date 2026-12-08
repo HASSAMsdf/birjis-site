@@ -6,7 +6,9 @@
  "order": 6,
  "title_ar": "فئات المجال الجوي",
  "title_en": "Airspace classes",
- "acs": ["I.E"],
+ "acs": [
+  "I.E"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,82 +17,124 @@
   "أن يقرأ حدود الفئات العليا والدنيا ويفرّق بين الارتفاع فوق سطح البحر وفوق الأرض.",
   "أن يطبّق تخطيطاً لرحلة تقترب من مجال مراقب، مع بديل إن رُفض الدخول."
  ],
+ "objectives_en": [
+  "Distinguish controlled from uncontrolled airspace, and list the airspace classes under the FAA model.",
+  "Identify the entry requirements for each class: a clearance or communication, and equipment.",
+  "Read the upper and lower limits of the classes, and tell altitude above sea level from height above the ground.",
+  "Apply planning for a flight that approaches controlled airspace, with an alternative if entry is refused."
+ ],
  "summary_ar": "كيف تُقسم السماء إلى فئات من A إلى G في نموذج FAA: حدود كل فئة وشروط دخولها من تصريح واتصال ومعدات، وقراءتها على الخريطة، والتخطيط لرحلة قرب مجال مراقب، مع تنبيه إلى دليل معلومات الطيران في العراق.",
+ "summary_en": "How the sky is divided into Classes A through G under the FAA model: each class's limits and entry requirements (clearance, communication and equipment), reading them on the chart, and planning a flight near controlled airspace, with a reminder about the Aeronautical Information Publication in Iraq.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا قُسّمت السماء؟",
-   "text": "تخطط لرحلة بطائرة 172S من مطار صغير بلا برج إلى مطار دولي مزدحم. في الطريق تعبر سماءً تبدو واحدة، لكنها على الخريطة طبقات وحدود، لكل منها قواعد: أين تحتاج تصريحاً، وأين يكفي أن تتصل بالراديو، وأين لا يلزمك شيء. معرفة هذه الفئات تحدد ما تحتاجه من معدات واتصال وطقس قبل أن تقلع."
+   "heading_en": "Why is the sky divided?",
+   "text": "تخطط لرحلة بطائرة 172S من مطار صغير بلا برج إلى مطار دولي مزدحم. في الطريق تعبر سماءً تبدو واحدة، لكنها على الخريطة طبقات وحدود، لكل منها قواعد: أين تحتاج تصريحاً، وأين يكفي أن تتصل بالراديو، وأين لا يلزمك شيء. معرفة هذه الفئات تحدد ما تحتاجه من معدات واتصال وطقس قبل أن تقلع.",
+   "text_en": "You are planning a flight in a 172S from a small airport without a tower to a busy international airport. On the way you cross a sky that looks like a single space, but on the chart it is layers and boundaries, each with its own rules: where you need a clearance, where a radio call is enough, and where nothing is required of you. Knowing these classes determines the equipment, communication and weather you need before you take off."
   },
   {
    "type": "text",
    "heading": "المراقَب وغير المراقَب",
-   "text": "المجال الجوي الخاضع للمراقبة (Controlled airspace) هو حيث تقدم المراقبة الجوية خدماتها، وأهمها فصل الطائرات التي تطير بقواعد الطيران الآلي. ولا يعني ذلك أن كل طائرة فيه تحت المراقبة؛ فالطيران بالرؤية مسموح في أغلبه. في نموذج FAA الفئات المراقبة خمس: A وB وC وD وE. والمجال الجوي غير الخاضع للمراقبة (Uncontrolled airspace) هو الفئة G. أما الفئة F في تصنيف ICAO فلا تُستعمل في الولايات المتحدة.\n\nوتُذكر حدود الطبقات إما فوق متوسط مستوى سطح البحر (MSL) وإما فوق مستوى سطح الأرض (AGL). ولكل فئة أيضاً حدود رؤية وبعد عن السحب نشرحها في الدرس P008."
+   "heading_en": "Controlled and uncontrolled",
+   "text": "المجال الجوي الخاضع للمراقبة (Controlled airspace) هو حيث تقدم المراقبة الجوية خدماتها، وأهمها فصل الطائرات التي تطير بقواعد الطيران الآلي. ولا يعني ذلك أن كل طائرة فيه تحت المراقبة؛ فالطيران بالرؤية مسموح في أغلبه. في نموذج FAA الفئات المراقبة خمس: A وB وC وD وE. والمجال الجوي غير الخاضع للمراقبة (Uncontrolled airspace) هو الفئة G. أما الفئة F في تصنيف ICAO فلا تُستعمل في الولايات المتحدة.\n\nوتُذكر حدود الطبقات إما فوق متوسط مستوى سطح البحر (MSL) وإما فوق مستوى سطح الأرض (AGL). ولكل فئة أيضاً حدود رؤية وبعد عن السحب نشرحها في الدرس P008.",
+   "text_en": "Controlled airspace is where air traffic control provides its services, the most important of which is separating aircraft flying under instrument flight rules. That does not mean every aircraft in it is under ATC control; VFR flight is allowed in most of it. Under the FAA model there are five controlled classes: A, B, C, D and E. Uncontrolled airspace is Class G. Class F of the ICAO classification is not used in the United States.\n\nLayer limits are given either above mean sea level (MSL) or above ground level (AGL). Each class also has its own visibility and cloud clearance minimums, which we explain in lesson P008."
   },
   {
    "type": "diagram",
    "diagram": "airspace_classes",
-   "caption": "فئات المجال الجوي في نموذج FAA: A في الأعلى، وB وC وD حول المطارات بحسب ازدحامها، وE تملأ معظم المجال المراقب، وG تحتها قرب الأرض."
+   "caption": "فئات المجال الجوي في نموذج FAA: A في الأعلى، وB وC وD حول المطارات بحسب ازدحامها، وE تملأ معظم المجال المراقب، وG تحتها قرب الأرض.",
+   "caption_en": "Airspace classes under the FAA model: A at the top; B, C and D around airports according to how busy they are; E filling most of the controlled airspace; and G beneath it near the ground."
   },
   {
    "type": "text",
    "heading": "الفئات من الأعلى إلى الأسفل",
-   "text": "الفئة A: من {{fact:airspace.class_a_floor}} حتى {{fact:airspace.class_a_ceiling}}. الطيران فيها بقواعد الطيران الآلي فقط، فلا يدخلها من يطير بالرؤية.\n\nالفئة B: حول أكثر المطارات ازدحاماً، من السطح حتى {{fact:airspace.class_b_ceiling_typical}} في الغالب، بشكل كعكة مقلوبة تتسع طبقاتها كلما ارتفعت. لدخولها تحتاج تصريح المراقبة الجوية (ATC clearance) صريحاً، وراديو باتجاهين، وجهاز المرسل المجيب (Transponder) الذي يرسل الارتفاع، مع البث التلقائي المعتمد للمراقبة (ADS-B Out)، وشهادة طيار خاص أو تظهيراً خاصاً للطالب. ويلزم الترانسبوندر نفسه داخل دائرة حول المطار نصف قطرها {{fact:airspace.mode_c_veil}} ولو لم تدخل الفئة B.\n\nالفئة C: حول مطارات ببرج مراقبة ورادار، من السطح حتى {{fact:airspace.class_c_ceiling_typical}} في الغالب، بقلب داخلي ورفّ خارجي. تحتاج اتصالاً لاسلكياً باتجاهين قائماً قبل الدخول، وترانسبوندر مع ADS-B Out.\n\nالفئة D: حول مطارات ببرج مراقبة، من السطح حتى {{fact:airspace.class_d_ceiling_typical}} في الغالب، وتحتاج اتصالاً باتجاهين قبل الدخول. وحين يُغلق البرج تتحول عادة إلى الفئة E أو G.\n\nوانتبه: حدّا الفئتين C وD يُقاسان فوق ارتفاع المطار، لا فوق الأرض التي تحت طائرتك، وتكتبهما الخريطة بقيمة MSL.\n\nالفئة E: كل مجال مراقب ليس من الفئات السابقة. تبدأ في الغالب من {{fact:airspace.class_e_floor_common}}، وفي بعض المطارات من السطح، وتمتد حتى أسفل الفئة A. ولا تحتاج فيها اتصالاً للطيران بالرؤية.\n\nالفئة G: غير مراقبة، تحت الفئة E قرب الأرض. لا فصل فيها بين الطائرات، وأنت مسؤول عن الرؤية والتجنب."
+   "heading_en": "The classes from top to bottom",
+   "text": "الفئة A: من {{fact:airspace.class_a_floor}} حتى {{fact:airspace.class_a_ceiling}}. الطيران فيها بقواعد الطيران الآلي فقط، فلا يدخلها من يطير بالرؤية.\n\nالفئة B: حول أكثر المطارات ازدحاماً، من السطح حتى {{fact:airspace.class_b_ceiling_typical}} في الغالب، بشكل كعكة مقلوبة تتسع طبقاتها كلما ارتفعت. لدخولها تحتاج تصريح المراقبة الجوية (ATC clearance) صريحاً، وراديو باتجاهين، وجهاز المرسل المجيب (Transponder) الذي يرسل الارتفاع، مع البث التلقائي المعتمد للمراقبة (ADS-B Out)، وشهادة طيار خاص أو تظهيراً خاصاً للطالب. ويلزم الترانسبوندر نفسه داخل دائرة حول المطار نصف قطرها {{fact:airspace.mode_c_veil}} ولو لم تدخل الفئة B.\n\nالفئة C: حول مطارات ببرج مراقبة ورادار، من السطح حتى {{fact:airspace.class_c_ceiling_typical}} في الغالب، بقلب داخلي ورفّ خارجي. تحتاج اتصالاً لاسلكياً باتجاهين قائماً قبل الدخول، وترانسبوندر مع ADS-B Out.\n\nالفئة D: حول مطارات ببرج مراقبة، من السطح حتى {{fact:airspace.class_d_ceiling_typical}} في الغالب، وتحتاج اتصالاً باتجاهين قبل الدخول. وحين يُغلق البرج تتحول عادة إلى الفئة E أو G.\n\nوانتبه: حدّا الفئتين C وD يُقاسان فوق ارتفاع المطار، لا فوق الأرض التي تحت طائرتك، وتكتبهما الخريطة بقيمة MSL.\n\nالفئة E: كل مجال مراقب ليس من الفئات السابقة. تبدأ في الغالب من {{fact:airspace.class_e_floor_common}}، وفي بعض المطارات من السطح، وتمتد حتى أسفل الفئة A. ولا تحتاج فيها اتصالاً للطيران بالرؤية.\n\nالفئة G: غير مراقبة، تحت الفئة E قرب الأرض. لا فصل فيها بين الطائرات، وأنت مسؤول عن الرؤية والتجنب.",
+   "text_en": "Class A: from {{fact:airspace.class_a_floor}} up to {{fact:airspace.class_a_ceiling}}. Flight in it is under instrument flight rules only, so a VFR pilot does not enter it.\n\nClass B: around the busiest airports, usually from the surface up to {{fact:airspace.class_b_ceiling_typical}}, shaped like an upside-down wedding cake whose layers widen as they rise. To enter it you need an explicit ATC clearance, a two-way radio, an altitude-reporting transponder together with ADS-B Out, and a private pilot certificate or a specific student endorsement. The same transponder requirement applies within a circle around the airport with a radius of {{fact:airspace.mode_c_veil}}, even if you do not enter Class B.\n\nClass C: around airports with a control tower and radar, usually from the surface up to {{fact:airspace.class_c_ceiling_typical}}, with an inner core and an outer shelf. You need two-way radio communication established before entering, and a transponder with ADS-B Out.\n\nClass D: around airports with a control tower, usually from the surface up to {{fact:airspace.class_d_ceiling_typical}}, and you need two-way radio communication established before entering. When the tower closes, it usually reverts to Class E or G.\n\nNote: the limits of Classes C and D are measured above the airport elevation, not above the ground beneath your airplane, and the chart shows them as MSL values.\n\nClass E: all controlled airspace that does not belong to the previous classes. It usually begins at {{fact:airspace.class_e_floor_common}}, or at the surface at some airports, and extends up to the base of Class A. No communication is required in it for VFR flight.\n\nClass G: uncontrolled, beneath Class E near the ground. There is no separation between aircraft in it, and you are responsible for seeing and avoiding other aircraft."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "سماع نداء طائرتك ليس تصريحاً للفئة B",
-   "text": "في الفئتين C وD يُعدّ الاتصال قائماً حين يرد المراقب مستعملاً نداء طائرتك، حتى لو قال «انتظر». وإن رد دون نداء طائرتك فالاتصال لم يُقم بعد. أما الفئة B فلا تدخلها حتى تسمع تصريحاً صريحاً بالدخول."
+   "title_en": "Hearing your call sign is not a Class B clearance",
+   "text": "في الفئتين C وD يُعدّ الاتصال قائماً حين يرد المراقب مستعملاً نداء طائرتك، حتى لو قال «انتظر». وإن رد دون نداء طائرتك فالاتصال لم يُقم بعد. أما الفئة B فلا تدخلها حتى تسمع تصريحاً صريحاً بالدخول.",
+   "text_en": "In Classes C and D, communication is considered established when the controller responds using your aircraft's call sign, even if they say \"stand by.\" If they respond without your call sign, communication has not yet been established. Class B, however, you do not enter until you hear an explicit clearance to enter."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: أدوات الاتصال اللاسلكي باتجاهين، والخريطة التي ترسم حدود المجالات",
+   "label_en": "Show in the cockpit: the two-way radio communication controls, and the map that draws the airspace boundaries",
    "panel": "nxi",
-   "hotspots": ["com_knob", "com_ff_transfer", "audio_panel", "mfd"]
+   "hotspots": [
+    "com_knob",
+    "com_ff_transfer",
+    "audio_panel",
+    "mfd"
+   ]
   },
   {
    "type": "text",
    "heading": "الفئات على الخريطة",
-   "text": "في خرائط الطيران بالرؤية الأمريكية تُرسم الفئة B بخطوط زرقاء متصلة، والفئة C بخطوط أرجوانية متصلة، والفئة D بخطوط زرقاء متقطعة، والفئة E التي تبدأ من السطح بخطوط أرجوانية متقطعة، ويُظلَّل بلون متدرج حد الفئة E التي تبدأ فوق السطح. وتُكتب حدود الطبقات كسراً: الحد الأعلى فوق الحد الأدنى، بمئات الأقدام فوق متوسط سطح البحر. ارجع إلى دليل مستخدم الخرائط لكل رمز."
+   "heading_en": "The classes on the chart",
+   "text": "في خرائط الطيران بالرؤية الأمريكية تُرسم الفئة B بخطوط زرقاء متصلة، والفئة C بخطوط أرجوانية متصلة، والفئة D بخطوط زرقاء متقطعة، والفئة E التي تبدأ من السطح بخطوط أرجوانية متقطعة، ويُظلَّل بلون متدرج حد الفئة E التي تبدأ فوق السطح. وتُكتب حدود الطبقات كسراً: الحد الأعلى فوق الحد الأدنى، بمئات الأقدام فوق متوسط سطح البحر. ارجع إلى دليل مستخدم الخرائط لكل رمز.",
+   "text_en": "On U.S. VFR charts, Class B is drawn with solid blue lines, Class C with solid magenta lines, Class D with dashed blue lines, and Class E that begins at the surface with dashed magenta lines, while the boundary of Class E that begins above the surface is shaded with a fading band of color. Layer limits are written as a fraction: the upper limit over the lower limit, in hundreds of feet above mean sea level. Refer to the chart user's guide for each symbol."
   },
   {
    "type": "steps",
    "title": "قبل رحلة تقترب من مجال مراقب",
+   "title_en": "Before a flight that approaches controlled airspace",
    "items": [
     "ارسم المسار على الخريطة، وحدد كل فئة تعبرها أو تمر تحتها، مع حدودها العليا والدنيا.",
     "اكتب ترددات المراقبة لكل مجال ستدخله أو تقترب منه.",
     "تأكد أن الترانسبوندر وADS-B Out يعملان إن كان مسارك يحتاجهما.",
     "إن لم تنوِ الدخول، فاختر ارتفاعاً يبقيك تحت الرفوف أو خارجها بهامش واضح.",
     "جهّز بديلاً إن رُفض تصريحك للفئة B أو طُلب منك البقاء خارج الفئة C."
+   ],
+   "items_en": [
+    "Draw the route on the chart, and identify every class you will cross or pass beneath, with its upper and lower limits.",
+    "Write down the ATC frequencies for every airspace you will enter or approach.",
+    "Make sure the transponder and ADS-B Out are working if your route requires them.",
+    "If you do not intend to enter, choose an altitude that keeps you below the shelves or outside them, with a clear margin.",
+    "Prepare an alternative in case your Class B clearance is refused or you are told to remain outside Class C."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الحدود ليست جدران أمان",
-   "text": "حتى في الفئتين E وG، تمر الطائرات السريعة القادمة من المطارات القريبة قرب رفوف المجال. اطلب خدمة متابعة الحركة الجوية متى أمكن، وأبقِ الترانسبوندر يعمل، وابحث بعينيك دائماً."
+   "title_en": "Boundaries are not safety walls",
+   "text": "حتى في الفئتين E وG، تمر الطائرات السريعة القادمة من المطارات القريبة قرب رفوف المجال. اطلب خدمة متابعة الحركة الجوية متى أمكن، وأبقِ الترانسبوندر يعمل، وابحث بعينيك دائماً.",
+   "text_en": "Even in Classes E and G, fast aircraft coming from nearby airports pass close to the airspace shelves. Request flight following whenever possible, keep the transponder on, and keep scanning outside at all times."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "تعتمد ICAO الفئات من A إلى G، وتحدد كل دولة أبعادها وشروطها في دليل معلومات الطيران الخاص بها (AIP). في العراق ارجع إلى AIP العراق وأنظمة سلطة الطيران المدني العراقية؛ الارتفاعات والمتطلبات في هذا الدرس من نموذج FAA ولا تنطبق كما هي."
+   "title_en": "Outside the United States",
+   "text": "تعتمد ICAO الفئات من A إلى G، وتحدد كل دولة أبعادها وشروطها في دليل معلومات الطيران الخاص بها (AIP). في العراق ارجع إلى AIP العراق وأنظمة سلطة الطيران المدني العراقية؛ الارتفاعات والمتطلبات في هذا الدرس من نموذج FAA ولا تنطبق كما هي.",
+   "text_en": "ICAO uses Classes A through G, and each country defines their dimensions and requirements in its own Aeronautical Information Publication (AIP). In Iraq, refer to the Iraq AIP and the regulations of the Iraqi Civil Aviation Authority; the altitudes and requirements in this lesson come from the FAA model and do not apply as they are."
   },
   {
    "type": "check",
    "q_ar": "تطير بالرؤية تحت رفّ الفئة C ولا تنوي دخولها. هل يلزمك الاتصال بمراقبتها؟ وماذا لو أردت الهبوط في مطارها الرئيسي؟",
-   "a_ar": "تحت الرف أنت خارج الفئة C، فلا يلزمك الاتصال بها، مع انتباه لقواعد المجال الذي أنت فيه. وللهبوط في مطارها الرئيسي يجب أن يكون الاتصال باتجاهين قائماً قبل دخولها، مع ترانسبوندر وADS-B Out."
+   "q_en": "You are flying VFR beneath a Class C shelf and do not intend to enter it. Must you contact its controllers? And what if you want to land at its primary airport?",
+   "a_ar": "تحت الرف أنت خارج الفئة C، فلا يلزمك الاتصال بها، مع انتباه لقواعد المجال الذي أنت فيه. وللهبوط في مطارها الرئيسي يجب أن يكون الاتصال باتجاهين قائماً قبل دخولها، مع ترانسبوندر وADS-B Out.",
+   "a_en": "Beneath the shelf you are outside Class C, so you do not need to contact it, while still following the rules of the airspace you are in. To land at its primary airport, two-way communication must be established before you enter, and you need a transponder and ADS-B Out."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: دخول الفئة B دون تصريح صريح.\n\nثانياً: الظن أن المجال المراقب يعني أن المراقب يفصلك عن غيرك وأنت تطير بالرؤية.\n\nثالثاً: الخلط بين الارتفاع فوق سطح البحر وفوق الأرض عند قراءة حدود الطبقات.\n\nرابعاً: نسيان أن الفئة D قد تتغير حين يُغلق البرج.\n\nخامساً: تطبيق أبعاد FAA على مجال جوي في بلد آخر."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: دخول الفئة B دون تصريح صريح.\n\nثانياً: الظن أن المجال المراقب يعني أن المراقب يفصلك عن غيرك وأنت تطير بالرؤية.\n\nثالثاً: الخلط بين الارتفاع فوق سطح البحر وفوق الأرض عند قراءة حدود الطبقات.\n\nرابعاً: نسيان أن الفئة D قد تتغير حين يُغلق البرج.\n\nخامساً: تطبيق أبعاد FAA على مجال جوي في بلد آخر.",
+   "text_en": "First: entering Class B without an explicit clearance.\n\nSecond: thinking that controlled airspace means the controller separates you from other traffic while you fly VFR.\n\nThird: confusing altitude above sea level with height above the ground when reading layer limits.\n\nFourth: forgetting that Class D may change when the tower closes.\n\nFifth: applying FAA dimensions to airspace in another country."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "المجال الجوي فئات: A للطيران الآلي فقط، وB تحتاج تصريحاً صريحاً، وC وD تحتاجان اتصالاً قائماً قبل الدخول، وE مراقبة بلا شرط اتصال للطيران بالرؤية، وG غير مراقبة. لكل فئة حدودها ومعداتها وطقسها، والأرقام هنا من نموذج FAA، وفي العراق المرجع AIP العراق."
+   "heading_en": "Summary",
+   "text": "المجال الجوي فئات: A للطيران الآلي فقط، وB تحتاج تصريحاً صريحاً، وC وD تحتاجان اتصالاً قائماً قبل الدخول، وE مراقبة بلا شرط اتصال للطيران بالرؤية، وG غير مراقبة. لكل فئة حدودها ومعداتها وطقسها، والأرقام هنا من نموذج FAA، وفي العراق المرجع AIP العراق.",
+   "text_en": "Airspace comes in classes: A is for instrument flight only, B requires an explicit clearance, C and D require communication established before entry, E is controlled with no communication requirement for VFR flight, and G is uncontrolled. Each class has its own limits, equipment and weather minimums; the numbers here come from the FAA model, and in Iraq the reference is the Iraq AIP."
   }
  ],
  "key_terms": [
@@ -113,69 +157,126 @@
   "airspace.class_e_floor_common"
  ],
  "parts": [],
- "cockpit": ["com_knob", "com_ff_transfer", "audio_panel", "mfd"],
+ "cockpit": [
+  "com_knob",
+  "com_ff_transfer",
+  "audio_panel",
+  "mfd"
+ ],
  "quiz": [
   {
    "q_ar": "أي فئة مجال جوي لا يدخلها من يطير بالرؤية في نموذج FAA؟",
+   "q_en": "Under the FAA model, which airspace class may a VFR pilot not enter?",
    "choices_ar": [
     "الفئة B",
     "الفئة A",
     "الفئة C",
     "الفئة G"
    ],
+   "choices_en": [
+    "Class B",
+    "Class A",
+    "Class C",
+    "Class G"
+   ],
    "answer": 1,
-   "explain_ar": "الفئة A للطيران بقواعد الطيران الآلي فقط. الفئتان B وC تسمحان بالطيران بالرؤية بشروط الدخول، والفئة G غير مراقبة."
+   "explain_ar": "الفئة A للطيران بقواعد الطيران الآلي فقط. الفئتان B وC تسمحان بالطيران بالرؤية بشروط الدخول، والفئة G غير مراقبة.",
+   "explain_en": "Class A is for flight under instrument flight rules only. Classes B and C allow VFR flight subject to their entry requirements, and Class G is uncontrolled."
   },
   {
    "q_ar": "تقترب من الفئة C وناديت المراقب. أي رد يعني أن الاتصال قائم ويجوز الدخول؟",
+   "q_en": "You are approaching Class C and have called the controller. Which response means communication is established and you may enter?",
    "choices_ar": [
     "«الطائرة التي تنادي، انتظر» دون ذكر نداء طائرتك",
     "«جميع الطائرات، انتظروا»",
     "رد يذكر نداء طائرتك ثم «انتظر»",
     "لا رد بعد ندائين"
    ],
+   "choices_en": [
+    "\"Aircraft calling, stand by,\" without your call sign",
+    "\"All aircraft, stand by\"",
+    "A response that states your call sign and then \"stand by\"",
+    "No response after two calls"
+   ],
    "answer": 2,
-   "explain_ar": "الاتصال باتجاهين قائم حين يرد المراقب مستعملاً نداء طائرتك، حتى مع «انتظر». الرد العام أو الرد دون نداء الطائرة أو غياب الرد لا يقيم الاتصال."
+   "explain_ar": "الاتصال باتجاهين قائم حين يرد المراقب مستعملاً نداء طائرتك، حتى مع «انتظر». الرد العام أو الرد دون نداء الطائرة أو غياب الرد لا يقيم الاتصال.",
+   "explain_en": "Two-way communication is established when the controller responds using your call sign, even with \"stand by.\" A general response, a response without the aircraft's call sign, or no response at all does not establish communication."
   },
   {
    "q_ar": "ما الذي يلزمك لدخول الفئة B بطائرة 172S وأنت تطير بالرؤية؟",
+   "q_en": "What do you need to enter Class B in a 172S while flying VFR?",
    "choices_ar": [
     "اتصال باتجاهين فقط",
     "تصريح صريح من المراقبة، وراديو باتجاهين، وترانسبوندر يرسل الارتفاع مع ADS-B Out",
     "لا شيء إن كان الطقس صافياً",
     "خطة طيران آلي مقدّمة مسبقاً"
    ],
+   "choices_en": [
+    "Two-way communication only",
+    "An explicit ATC clearance, a two-way radio, and a transponder that reports altitude together with ADS-B Out",
+    "Nothing, if the weather is clear",
+    "An IFR flight plan filed in advance"
+   ],
    "answer": 1,
-   "explain_ar": "الفئة B وحدها تشترط تصريحاً صريحاً بالدخول، إضافة إلى الراديو والترانسبوندر وADS-B Out وشهادة مناسبة. الاتصال وحده يكفي في C وD لا في B."
+   "explain_ar": "الفئة B وحدها تشترط تصريحاً صريحاً بالدخول، إضافة إلى الراديو والترانسبوندر وADS-B Out وشهادة مناسبة. الاتصال وحده يكفي في C وD لا في B.",
+   "explain_en": "Only Class B requires an explicit clearance to enter, in addition to the radio, the transponder, ADS-B Out and an appropriate certificate. Communication alone is enough in C and D, but not in B."
   },
   {
    "q_ar": "أي عبارة صحيحة عن الفئة G؟",
+   "q_en": "Which statement about Class G is correct?",
    "choices_ar": [
     "تقدم فيها المراقبة فصلاً بين كل الطائرات",
     "تحتاج تصريحاً للدخول",
     "تقع فوق الفئة A",
     "غير مراقبة، والطيار مسؤول عن الرؤية والتجنب"
    ],
+   "choices_en": [
+    "ATC provides separation between all aircraft in it",
+    "It requires a clearance to enter",
+    "It lies above Class A",
+    "It is uncontrolled, and the pilot is responsible for see and avoid"
+   ],
    "answer": 3,
-   "explain_ar": "الفئة G غير خاضعة للمراقبة، تقع تحت الفئة E قرب الأرض، ولا تصريح فيها ولا فصل؛ الرؤية والتجنب مسؤولية كل طيار."
+   "explain_ar": "الفئة G غير خاضعة للمراقبة، تقع تحت الفئة E قرب الأرض، ولا تصريح فيها ولا فصل؛ الرؤية والتجنب مسؤولية كل طيار.",
+   "explain_en": "Class G is uncontrolled airspace that lies beneath Class E near the ground; there is no clearance and no separation in it, and see and avoid is every pilot's responsibility."
   },
   {
    "q_ar": "أي فئة تحيط عادة بمطار له برج مراقبة لكنه ليس من المطارات التي تحيطها الفئة B أو C، وتتحول غالباً إلى E أو G حين يُغلق البرج؟",
+   "q_en": "Which class usually surrounds an airport that has a control tower but is not one of the airports surrounded by Class B or C, and often reverts to E or G when the tower closes?",
    "choices_ar": [
     "الفئة D",
     "الفئة A",
     "الفئة E دائماً",
     "الفئة F"
    ],
+   "choices_en": [
+    "Class D",
+    "Class A",
+    "Always Class E",
+    "Class F"
+   ],
    "answer": 0,
-   "explain_ar": "الفئة D مرتبطة بوجود برج مراقبة عامل، فإذا أُغلق البرج تتحول عادة إلى E أو G. والفئة F لا تُستعمل في الولايات المتحدة، والفئة A للطيران الآلي في الارتفاعات العالية."
+   "explain_ar": "الفئة D مرتبطة بوجود برج مراقبة عامل، فإذا أُغلق البرج تتحول عادة إلى E أو G. والفئة F لا تُستعمل في الولايات المتحدة، والفئة A للطيران الآلي في الارتفاعات العالية.",
+   "explain_en": "Class D is tied to an operating control tower, so when the tower closes it usually reverts to E or G. Class F is not used in the United States, and Class A is for instrument flight at high altitudes."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area I, Task E"},
-  {"id": "PHAK", "loc": "Chapter 15"},
-  {"id": "AIM", "loc": "Chapter 3, Sections 1-2"},
-  {"id": "CUG", "loc": "VFR Terms and Symbols: Airspace"}
+  {
+   "id": "ACS",
+   "loc": "Area I, Task E"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 15"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 3, Sections 1-2"
+  },
+  {
+   "id": "CUG",
+   "loc": "VFR Terms and Symbols: Airspace"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -7,8 +7,11 @@
  "name_ar": "كاتم الصوت مع غلاف التسخين",
  "name_en": "Muffler with heat shroud",
  "function_ar": "يجمع العادم من الأنابيب الصاعدة ويخفض صوته، ويسخّن غلافه الخارجي هواءً نقياً لتدفئة المقصورة وإزالة الضباب.",
+ "function_en": "It collects the exhaust from the risers and lowers its noise, and its outer shroud heats clean air for cabin heating and defrosting.",
  "description_ar": "كاتم الصوت (Muffler, ATA 78) وعاء معدني يتجمع فيه العادم القادم من الأنابيب الصاعدة، وفي داخله حواجز وممرات تخفض الصوت قبل أن يخرج العادم من أنبوب العادم الخلفي. وحول الكاتم غلاف التسخين (Heat shroud, ATA 21)، وهو غلاف من صفيحة معدنية لا يتصل بالعادم: يدخل بينه وبين جدار الكاتم هواء خارجي من مقدمة غطاء المحرك، فيسخن بملامسة الجدار الساخن من الخارج، ثم يمضي في أنبوب مرن إلى صمام التدفئة عند الجدار الناري، ومنه إلى المقصورة وفتحات إزالة الضباب. يشرح PHAK في فصل أنظمة الطائرة أن هذا التصميم يجعل أي شق في جدار الكاتم طريقاً لأول أكسيد الكربون إلى هواء التدفئة نفسه، ولذلك يُفحص بعناية. ويشرح كتاب محرك الطائرة في فصل أنظمة السحب والعادم خطراً آخر: حواجز الكاتم الداخلية قد تنفصل وتسد مخرجه جزئياً، فتنقص قدرة المحرك. مثال من الهنجر: في الفحص السنوي يفك الفني الغلاف فيجد على جدار الكاتم بقعة متغيرة اللون وشقاً شعرياً قرب اللحام، فيُستبدل الكاتم أو يُصلَح بالطريقة المعتمدة قبل أي طيران.",
+ "description_en": "The muffler (ATA 78) is a metal container where the exhaust from the risers collects; inside it, baffles and passages lower the noise before the exhaust leaves through the tailpipe. Around the muffler is the heat shroud (ATA 21), a sheet metal jacket that is not connected to the exhaust: outside air from the front of the cowling enters the space between the shroud and the muffler wall, heats up by contact with the outside of the hot wall, and then travels through a flexible duct to the cabin heat valve at the firewall, and from there to the cabin and the defroster outlets. The PHAK, in its chapter on aircraft systems, explains that this design makes any crack in the muffler wall a path for carbon monoxide into the heating air itself, which is why it is inspected carefully. The Powerplant Handbook, in its chapter on induction and exhaust systems, explains another hazard: the muffler's internal baffles can come loose and partially block its outlet, reducing engine power. A hangar example: during the annual inspection the technician removes the shroud and finds a discolored spot and a hairline crack near a weld on the muffler wall, so the muffler is replaced or repaired by the approved method before any flight.",
  "location_ar": "في أسفل حجرة المحرك تحت المحرك، بين الأنابيب الصاعدة وأنبوب العادم الخلفي، ويخرج من غلافه أنبوب هواء التدفئة نحو الجدار الناري.",
+ "location_en": "At the bottom of the engine compartment under the engine, between the exhaust risers and the tailpipe; the heating air duct runs from its shroud toward the firewall.",
  "mesh_nodes": [
   "muffler_heat_shroud"
  ],
@@ -36,10 +39,22 @@
   "افحص الغلاف نفسه وأنبوب الهواء المرن ومشابكه وصمام التدفئة عند الجدار الناري؛ الأنبوب الممزق يسحب هواء حجرة المحرك إلى المقصورة.",
   "سجّل أي رائحة عادم أبلغ عنها الطيار، ولا تُعِد الطائرة إلى الخدمة قبل أن تجد مصدرها."
  ],
+ "inspection_en": [
+  "Remove the heat shroud and inspect the entire muffler surface under good lighting for cracks, bulging, corrosion, discolored spots and holes, especially near the welds and the pipe connections.",
+  "Use the inspection method the maintenance manual or the applicable directive specifies, since some defects do not show to the eye alone; and look up the airworthiness directives and service bulletins for the exhaust system.",
+  "Look inside the outlet if possible: loose internal baffles or a partially blocked outlet are a cause of power loss.",
+  "Inspect the shroud itself, the flexible air duct and its clamps, and the cabin heat valve at the firewall; a torn duct draws engine compartment air into the cabin.",
+  "Record any exhaust smell the pilot reported, and do not approve the airplane for return to service before you find its source."
+ ],
  "pilot_notes_ar": [
   "الكاتم وغلافه لا يُريان في الفحص الخارجي؛ الكاشف الذي يعمل داخل المقصورة هو وسيلتك لكشف أول أكسيد الكربون.",
   "صداع أو نعاس غير معتاد أو رائحة عادم بعد تشغيل التدفئة: أغلق التدفئة وافتح الهواء الخارجي حسب POH، واهبط في أقرب مطار مناسب، واطلب فحص العادم.",
   "في حريق المحرك في الجو تطلب قائمة POH إغلاق التدفئة والهواء، لأن أنبوب التدفئة يعبر الجدار الناري."
+ ],
+ "pilot_notes_en": [
+  "The muffler and its shroud cannot be seen during the exterior preflight inspection; a working detector inside the cabin is your means of detecting carbon monoxide.",
+  "Headache, unusual drowsiness or an exhaust smell after turning on the cabin heat: close the cabin heat and open the cabin air per the POH, land at the nearest suitable airport, and ask for an exhaust inspection.",
+  "In an engine fire in flight, the POH checklist calls for closing the cabin heat and cabin air, because the heating duct passes through the firewall."
  ],
  "related": [
   "exhaust_riser",

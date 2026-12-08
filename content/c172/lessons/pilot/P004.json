@@ -17,26 +17,40 @@
   "أن يطبّق طريقة القرار للطيران بجهاز معطل في طائرة بلا قائمة حد أدنى من المعدات.",
   "أن يقيّم هل الرحلة القانونية بجهاز معطل مناسبة عملياً."
  ],
+ "objectives_en": [
+  "List the four sources that determine the equipment required for a given flight.",
+  "Distinguish day VFR equipment from the additional equipment required at night in an airplane such as the 172S.",
+  "Apply the decision method for flying with inoperative equipment in an airplane without a minimum equipment list.",
+  "Assess whether a legal flight with inoperative equipment is appropriate in practice."
+ ],
  "summary_ar": "كيف تقرر الطيران حين تجد جهازاً معطلاً في طائرة 172S: مصادر المعدات المطلوبة، ومعدات النهار والليل بالرؤية، والأسئلة الأربعة ولوحة «معطل»، والفرق بين الطائرة التي لها قائمة MEL والتي لا تملكها.",
+ "summary_en": "How to decide whether to fly when you find inoperative equipment in a 172S: the sources of required equipment, day and night VFR equipment, the four questions and the \"INOPERATIVE\" placard, and the difference between an airplane that has an MEL and one that does not.",
  "body": [
   {
    "type": "text",
    "heading": "عطل صغير وسؤال كبير",
-   "text": "في الفحص قبل الطيران تشغّل تسخين أنبوب بيتو (Pitot tube) فلا يسخن الأنبوب. الطقس صافٍ وحار، والرحلة نهارية بالرؤية. هل تطير؟ الجواب ليس «نعم لأنه لا يلزم اليوم»، ولا «لا لأن شيئاً معطلاً». في نموذج FAA طريقة منظمة لتقرر، وبعدها خطوات تنفذها قبل الإقلاع."
+   "heading_en": "A small failure and a big question",
+   "text": "في الفحص قبل الطيران تشغّل تسخين أنبوب بيتو (Pitot tube) فلا يسخن الأنبوب. الطقس صافٍ وحار، والرحلة نهارية بالرؤية. هل تطير؟ الجواب ليس «نعم لأنه لا يلزم اليوم»، ولا «لا لأن شيئاً معطلاً». في نموذج FAA طريقة منظمة لتقرر، وبعدها خطوات تنفذها قبل الإقلاع.",
+   "text_en": "During the preflight inspection you turn on the pitot heat, and the tube does not heat up. The weather is clear and hot, and the flight is a daytime VFR flight. Do you fly? The answer is not \"yes, because it is not needed today,\" nor \"no, because something is inoperative.\" The FAA model has an organized method for deciding, followed by steps you carry out before takeoff."
   },
   {
    "type": "text",
    "heading": "من أين يأتي «المطلوب»؟",
-   "text": "المعدات المطلوبة لا تأتي من مصدر واحد. أولاً قواعد التشغيل: يحدد Part 91 قائمة لمعدات الطيران بالرؤية نهاراً، وإضافات للطيران ليلاً، وغيرها للطيران الآلي. ثانياً دليل الطائرة: في القسم 2 من الأدلة الحديثة جدول يبيّن ما يلزم لكل نوع تشغيل، هو قائمة المعدات حسب نوع التشغيل (Kinds of Operations Equipment List, KOEL). ثالثاً توجيهات صلاحية الطيران (Airworthiness Directive) قد تشترط جهازاً بعينه. رابعاً متطلبات شهادة النوع وصحيفة بياناتها (TCDS). وهناك قواعد أخرى تشترط جهازاً لمجال جوي معين، كالترانسبوندر."
+   "heading_en": "Where does \"required\" come from?",
+   "text": "المعدات المطلوبة لا تأتي من مصدر واحد. أولاً قواعد التشغيل: يحدد Part 91 قائمة لمعدات الطيران بالرؤية نهاراً، وإضافات للطيران ليلاً، وغيرها للطيران الآلي. ثانياً دليل الطائرة: في القسم 2 من الأدلة الحديثة جدول يبيّن ما يلزم لكل نوع تشغيل، هو قائمة المعدات حسب نوع التشغيل (Kinds of Operations Equipment List, KOEL). ثالثاً توجيهات صلاحية الطيران (Airworthiness Directive) قد تشترط جهازاً بعينه. رابعاً متطلبات شهادة النوع وصحيفة بياناتها (TCDS). وهناك قواعد أخرى تشترط جهازاً لمجال جوي معين، كالترانسبوندر.",
+   "text_en": "Required equipment does not come from a single source. First, the operating rules: Part 91 sets a list of equipment for day VFR flight, additions for night flight, and others for instrument flight. Second, the airplane's manual: Section 2 of modern manuals contains a table showing what is required for each kind of operation, the Kinds of Operations Equipment List (KOEL). Third, airworthiness directives may require a specific item of equipment. Fourth, the type certification requirements and the type certificate data sheet (TCDS). There are also other rules that require equipment for certain airspace, such as the transponder."
   },
   {
    "type": "text",
    "heading": "معدات النهار والليل في 172S",
-   "text": "قائمة الطيران بالرؤية نهاراً في Part 91 تشمل لطائرة مثل 172S: مؤشر السرعة الجوية، ومقياس الارتفاع، والبوصلة المغناطيسية، وعداد دورات المحرك، ومؤشري ضغط الزيت وحرارته، ومؤشر كمية الوقود لكل خزان، وأحزمة الأمان، وأحزمة الكتف لكل المقاعد (للطائرات المصنوعة بعد تاريخ تحدده اللائحة، ومنها كل 172S)، وجهاز ELT، وأضواء منع التصادم (Anticollision lights) للطائرات الصغيرة التي صدرت شهادتها بعد تاريخ تحدده اللائحة، ومنها 172S. وفي القائمة بنود لا تنطبق على 172S، كمؤشر وضع جهاز الهبوط القابل للطي.\n\nوليلاً تضاف: أضواء الموقع (Position lights)، ومصدر كافٍ للطاقة الكهربائية، ومصهرات احتياطية إن كانت الطائرة تستعمل مصهرات. أما ضوء الهبوط فيلزم ليلاً إن كانت الرحلة بأجر."
+   "heading_en": "Day and night equipment in the 172S",
+   "text": "قائمة الطيران بالرؤية نهاراً في Part 91 تشمل لطائرة مثل 172S: مؤشر السرعة الجوية، ومقياس الارتفاع، والبوصلة المغناطيسية، وعداد دورات المحرك، ومؤشري ضغط الزيت وحرارته، ومؤشر كمية الوقود لكل خزان، وأحزمة الأمان، وأحزمة الكتف لكل المقاعد (للطائرات المصنوعة بعد تاريخ تحدده اللائحة، ومنها كل 172S)، وجهاز ELT، وأضواء منع التصادم (Anticollision lights) للطائرات الصغيرة التي صدرت شهادتها بعد تاريخ تحدده اللائحة، ومنها 172S. وفي القائمة بنود لا تنطبق على 172S، كمؤشر وضع جهاز الهبوط القابل للطي.\n\nوليلاً تضاف: أضواء الموقع (Position lights)، ومصدر كافٍ للطاقة الكهربائية، ومصهرات احتياطية إن كانت الطائرة تستعمل مصهرات. أما ضوء الهبوط فيلزم ليلاً إن كانت الرحلة بأجر.",
+   "text_en": "For an airplane such as the 172S, the day VFR list in Part 91 includes: an airspeed indicator, an altimeter, a magnetic compass, an engine tachometer, oil pressure and oil temperature gauges, a fuel quantity gauge for each tank, safety belts, shoulder harnesses for all seats (for airplanes manufactured after a date set by the regulation, which includes every 172S), an ELT, and anticollision lights for small airplanes certificated after a date set by the regulation, which includes the 172S. The list also has items that do not apply to the 172S, such as a landing gear position indicator for retractable gear.\n\nAt night, add: position lights, an adequate source of electrical energy, and spare fuses if the airplane uses fuses. A landing light is required at night if the flight is for hire."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة الكلاسيكية: عدادات الطيران بالرؤية نهاراً",
+   "label_en": "Show in the classic cockpit: the day VFR instruments",
    "panel": "classic",
    "hotspots": [
     "asi",
@@ -49,6 +63,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في قمرة NXi: الشاشتان اللتان تعرضان هذه المعلومات، والبوصلة، ومفاتيح الأضواء وتسخين البيتو",
+   "label_en": "Show in the NXi cockpit: the two displays that present this information, the compass, and the light and pitot heat switches",
    "panel": "nxi",
    "hotspots": [
     "pfd",
@@ -60,22 +75,33 @@
   {
    "type": "text",
    "heading": "طريقة القرار: أربعة أسئلة",
-   "text": "أغلب طائرات 172 تعمل بلا قائمة حد أدنى من المعدات (Minimum Equipment List, MEL). في هذه الحالة يسمح نموذج FAA بالطيران مع المعدات المعطلة (Inoperative equipment) بشروط، تشرحها النشرة الاستشارية AC 91-67A. اسأل عن الجهاز المعطل أربعة أسئلة: هل تشترطه قواعد التشغيل لهذا النوع من الطيران؟ هل هو في قائمة KOEL أو قائمة معدات الدليل لهذا النوع من التشغيل؟ هل يشترطه توجيه صلاحية؟ هل تشترطه شهادة النوع؟\n\nإن كان الجواب «نعم» لأي سؤال، فالطائرة غير صالحة لهذه الرحلة حتى يُصلح الجهاز أو يصدر تصريح الطيران الخاص (Special flight permit). وإن كانت الأجوبة كلها «لا»، فيجب قبل الطيران أن يُزال الجهاز أو يُعطَّل، وأن توضع عليه لوحة إرشادية (Placard) مكتوب عليها «معطل» (INOPERATIVE)، وأن يقرر الطيار أو فني مؤهل أن العطل لا يشكل خطراً على الرحلة."
+   "heading_en": "The decision method: four questions",
+   "text": "أغلب طائرات 172 تعمل بلا قائمة حد أدنى من المعدات (Minimum Equipment List, MEL). في هذه الحالة يسمح نموذج FAA بالطيران مع المعدات المعطلة (Inoperative equipment) بشروط، تشرحها النشرة الاستشارية AC 91-67A. اسأل عن الجهاز المعطل أربعة أسئلة: هل تشترطه قواعد التشغيل لهذا النوع من الطيران؟ هل هو في قائمة KOEL أو قائمة معدات الدليل لهذا النوع من التشغيل؟ هل يشترطه توجيه صلاحية؟ هل تشترطه شهادة النوع؟\n\nإن كان الجواب «نعم» لأي سؤال، فالطائرة غير صالحة لهذه الرحلة حتى يُصلح الجهاز أو يصدر تصريح الطيران الخاص (Special flight permit). وإن كانت الأجوبة كلها «لا»، فيجب قبل الطيران أن يُزال الجهاز أو يُعطَّل، وأن توضع عليه لوحة إرشادية (Placard) مكتوب عليها «معطل» (INOPERATIVE)، وأن يقرر الطيار أو فني مؤهل أن العطل لا يشكل خطراً على الرحلة.",
+   "text_en": "Most 172s operate without a minimum equipment list (MEL). In that case, the FAA model allows flight with inoperative equipment under conditions that Advisory Circular AC 91-67A explains. Ask four questions about the inoperative equipment: Do the operating rules require it for this kind of flight? Is it on the KOEL or the manual's equipment list for this kind of operation? Does an airworthiness directive require it? Do the type certification requirements call for it?\n\nIf the answer to any question is \"yes,\" the airplane is not airworthy for this flight until the equipment is repaired or a special flight permit is issued. If all the answers are \"no,\" then before flight the equipment must be removed or deactivated, a placard reading \"INOPERATIVE\" must be placed on it, and the pilot or a qualified mechanic must determine that the failure does not create a hazard for the flight."
   },
   {
    "type": "steps",
    "title": "مثال: تسخين البيتو معطل في رحلة نهارية",
+   "title_en": "Example: pitot heat inoperative on a daytime flight",
    "items": [
     "قواعد التشغيل: تسخين البيتو غير مطلوب للطيران بالرؤية نهاراً.",
     "قائمة KOEL في دليل طائرتك: انظر عمود الطيران بالرؤية نهاراً وتأكد أنه غير مطلوب.",
     "توجيهات الصلاحية وشهادة النوع: تأكد من السجلات أنها لا تشترطه.",
     "الأجوبة كلها «لا»: يُعطَّل النظام، مثلاً بسحب قاطع الدائرة (Circuit breaker) وتثبيته إن لم يكن ذلك عملاً من أعمال الصيانة، وتوضع لوحة «معطل» على المفتاح.",
     "يُسجَّل العطل لإصلاحه، وتقرر أنت أن الرحلة آمنة: لا طيران في رطوبة مرئية قرب التجمد."
+   ],
+   "items_en": [
+    "Operating rules: pitot heat is not required for day VFR flight.",
+    "The KOEL in your airplane's manual: look at the day VFR column and confirm that it is not required.",
+    "Airworthiness directives and type certification: confirm from the records that they do not require it.",
+    "All the answers are \"no\": the system is deactivated, for example by pulling and securing the circuit breaker if doing so does not involve maintenance, and an \"INOPERATIVE\" placard is placed on the switch.",
+    "The failure is recorded for repair, and you determine that the flight is safe: no flying in visible moisture near freezing temperatures."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أنبوب بيتو المسخّن، وطرف الجناح حيث أضواء الموقع، وجهاز ELT",
+   "label_en": "Show on the airplane: the heated pitot tube, the wingtip where the position lights are, and the ELT",
    "parts": [
     "pitot_static",
     "wingtip",
@@ -86,34 +112,46 @@
   {
    "type": "text",
    "heading": "وماذا عن قائمة MEL؟",
-   "text": "قائمة الحد الأدنى من المعدات وثيقة خاصة بطائرة بعينها، تُبنى على قائمة رئيسية للطراز وتعتمدها السلطة بخطاب تفويض. إن كانت لطائرتك قائمة MEL فهي مرجعك للمعدات المعطلة، وتتبع إجراءاتها بدل الأسئلة الأربعة. وأغلب طائرات التدريب الصغيرة لا تملكها."
+   "heading_en": "What about an MEL?",
+   "text": "قائمة الحد الأدنى من المعدات وثيقة خاصة بطائرة بعينها، تُبنى على قائمة رئيسية للطراز وتعتمدها السلطة بخطاب تفويض. إن كانت لطائرتك قائمة MEL فهي مرجعك للمعدات المعطلة، وتتبع إجراءاتها بدل الأسئلة الأربعة. وأغلب طائرات التدريب الصغيرة لا تملكها.",
+   "text_en": "A minimum equipment list is a document specific to one particular airplane; it is built on a master list for the model and approved by the authority through a letter of authorization. If your airplane has an MEL, it is your reference for inoperative equipment, and you follow its procedures instead of the four questions. Most small training airplanes do not have one."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "القانوني ليس دائماً مناسباً",
-   "text": "قد تكون الرحلة قانونية مع جهاز معطل وغير مناسبة. ضوء هبوط معطل لا يمنع رحلة نهارية، لكن لا تخطط لعودة بعد الغروب. وتسخين بيتو معطل يعني أن تبتعد عن السحب والرطوبة المرئية قرب التجمد. اسأل نفسك: ماذا لو تأخرت الرحلة أو تغير الطقس؟"
+   "title_en": "Legal is not always appropriate",
+   "text": "قد تكون الرحلة قانونية مع جهاز معطل وغير مناسبة. ضوء هبوط معطل لا يمنع رحلة نهارية، لكن لا تخطط لعودة بعد الغروب. وتسخين بيتو معطل يعني أن تبتعد عن السحب والرطوبة المرئية قرب التجمد. اسأل نفسك: ماذا لو تأخرت الرحلة أو تغير الطقس؟",
+   "text_en": "A flight with inoperative equipment can be legal yet inappropriate. An inoperative landing light does not prevent a daytime flight, but do not plan a return after sunset. Inoperative pitot heat means staying away from clouds and visible moisture near freezing temperatures. Ask yourself: what if the flight is delayed or the weather changes?"
   },
   {
    "type": "check",
    "q_ar": "اكتشفت قبل رحلة ليلية أن ضوء الموقع الأيسر لا يعمل، والطائرة بلا قائمة MEL. هل تطير؟",
-   "a_ar": "لا. أضواء الموقع مطلوبة ليلاً في قواعد التشغيل، فالجواب «نعم» على السؤال الأول، والطائرة غير صالحة لهذه الرحلة حتى يُصلح الضوء. نهاراً قد يختلف الحكم بعد الأسئلة الأربعة."
+   "q_en": "Before a night flight, you discover that the left position light does not work, and the airplane has no MEL. Do you fly?",
+   "a_ar": "لا. أضواء الموقع مطلوبة ليلاً في قواعد التشغيل، فالجواب «نعم» على السؤال الأول، والطائرة غير صالحة لهذه الرحلة حتى يُصلح الضوء. نهاراً قد يختلف الحكم بعد الأسئلة الأربعة.",
+   "a_en": "No. Position lights are required at night by the operating rules, so the answer to the first question is \"yes,\" and the airplane is not airworthy for this flight until the light is repaired. By day, the outcome may differ after the four questions."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الاكتفاء بقائمة Part 91 ونسيان KOEL وتوجيهات الصلاحية وشهادة النوع.\n\nثانياً: الطيران دون لوحة «معطل»، فيظن الطيار التالي أن الجهاز يعمل.\n\nثالثاً: أن يزيل الطيار جهازاً بنفسه، والإزالة صيانة يجريها فني ويسجلها.\n\nرابعاً: تطبيق الأسئلة الأربعة على طائرة لها قائمة MEL.\n\nخامساً: نسيان أن ما يجوز نهاراً قد لا يجوز ليلاً."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الاكتفاء بقائمة Part 91 ونسيان KOEL وتوجيهات الصلاحية وشهادة النوع.\n\nثانياً: الطيران دون لوحة «معطل»، فيظن الطيار التالي أن الجهاز يعمل.\n\nثالثاً: أن يزيل الطيار جهازاً بنفسه، والإزالة صيانة يجريها فني ويسجلها.\n\nرابعاً: تطبيق الأسئلة الأربعة على طائرة لها قائمة MEL.\n\nخامساً: نسيان أن ما يجوز نهاراً قد لا يجوز ليلاً.",
+   "text_en": "First: relying only on the Part 91 list and forgetting the KOEL, airworthiness directives and type certification.\n\nSecond: flying without an \"INOPERATIVE\" placard, so the next pilot assumes the equipment works.\n\nThird: the pilot removing equipment on their own, when removal is maintenance that a mechanic performs and records.\n\nFourth: applying the four questions to an airplane that has an MEL.\n\nFifth: forgetting that what is allowed by day may not be allowed at night."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "في العراق تحدد سلطة الطيران المدني العراقية المعدات المطلوبة وشروط الطيران بمعدات معطلة، وقد تختلف قوائمها عن Part 91. ارجع إليها وإلى دليل طائرتك."
+   "title_en": "Outside the United States",
+   "text": "في العراق تحدد سلطة الطيران المدني العراقية المعدات المطلوبة وشروط الطيران بمعدات معطلة، وقد تختلف قوائمها عن Part 91. ارجع إليها وإلى دليل طائرتك.",
+   "text_en": "In Iraq, the Iraqi Civil Aviation Authority sets the required equipment and the conditions for flying with inoperative equipment, and its lists may differ from Part 91. Refer to its regulations and to your airplane's manual."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "المعدات المطلوبة تأتي من أربعة مصادر: قواعد التشغيل، وقائمة KOEL في الدليل، وتوجيهات الصلاحية، وشهادة النوع. إن اشترط أحدها الجهاز المعطل فلا طيران حتى يُصلح أو يصدر تصريح خاص. وإن لم يشترطه أحد، فأزله أو عطّله، وضع لوحة «معطل»، وقرر أن الرحلة آمنة. والطائرة التي لها قائمة MEL تتبعها هي."
+   "heading_en": "Summary",
+   "text": "المعدات المطلوبة تأتي من أربعة مصادر: قواعد التشغيل، وقائمة KOEL في الدليل، وتوجيهات الصلاحية، وشهادة النوع. إن اشترط أحدها الجهاز المعطل فلا طيران حتى يُصلح أو يصدر تصريح خاص. وإن لم يشترطه أحد، فليُزَل أو يُعطَّل، وضع لوحة «معطل»، وقرر أن الرحلة آمنة. والطائرة التي لها قائمة MEL تتبعها هي.",
+   "text_en": "Required equipment comes from four sources: the operating rules, the KOEL in the manual, airworthiness directives and type certification. If any of them requires the inoperative equipment, there is no flight until it is repaired or a special flight permit is issued. If none of them requires it, have it removed or deactivated, place an \"INOPERATIVE\" placard, and determine that the flight is safe. An airplane that has an MEL follows its MEL."
   }
  ],
  "key_terms": [
@@ -150,58 +188,98 @@
  "quiz": [
   {
    "q_ar": "طائرة 172S بلا قائمة MEL وفيها جهاز معطل. أي مما يلي ليس من الأسئلة الأربعة لتقرير الطيران؟",
+   "q_en": "A 172S without an MEL has an inoperative item of equipment. Which of the following is NOT one of the four questions for deciding whether to fly?",
    "choices_ar": [
     "هل تشترطه قواعد التشغيل لهذا النوع من الطيران؟",
     "هل يشترطه توجيه صلاحية؟",
     "هل يستطيع الطيار إصلاحه بنفسه قبل الإقلاع؟",
     "هل هو في قائمة KOEL لهذا النوع من التشغيل؟"
    ],
+   "choices_en": [
+    "Do the operating rules require it for this kind of flight?",
+    "Does an airworthiness directive require it?",
+    "Can the pilot repair it themselves before takeoff?",
+    "Is it on the KOEL for this kind of operation?"
+   ],
    "answer": 2,
-   "explain_ar": "الأسئلة الأربعة: قواعد التشغيل، وقائمة KOEL أو معدات الدليل، وتوجيهات الصلاحية، وشهادة النوع. أما الإصلاح فصيانة لها قواعدها، وليس جزءاً من قرار الطيران بالجهاز المعطل."
+   "explain_ar": "الأسئلة الأربعة: قواعد التشغيل، وقائمة KOEL أو معدات الدليل، وتوجيهات الصلاحية، وشهادة النوع. أما الإصلاح فصيانة لها قواعدها، وليس جزءاً من قرار الطيران بالجهاز المعطل.",
+   "explain_en": "The four questions are: the operating rules, the KOEL or the manual's equipment list, airworthiness directives, and type certification. Repair, by contrast, is maintenance with its own rules, and it is not part of the decision to fly with inoperative equipment."
   },
   {
    "q_ar": "تبيّن بعد الأسئلة الأربعة أن الجهاز المعطل غير مطلوب لرحلتك. ما الذي يلزم قبل الطيران؟",
+   "q_en": "After the four questions, it turns out that the inoperative equipment is not required for your flight. What is required before flight?",
    "choices_ar": [
     "إزالة الجهاز أو تعطيله، ووضع لوحة «معطل»، وقرار بأن العطل لا يشكل خطراً",
     "لا شيء، يكفي أن تتذكر العطل",
     "إبلاغ المراقب الجوي فقط",
     "طلب تصريح الطيران الخاص"
    ],
+   "choices_en": [
+    "Removing or deactivating the equipment, placing an \"INOPERATIVE\" placard, and a determination that the failure does not create a hazard",
+    "Nothing; it is enough to remember the failure",
+    "Only informing air traffic control",
+    "Requesting a special flight permit"
+   ],
    "answer": 0,
-   "explain_ar": "الطيران بجهاز معطل غير مطلوب مشروط بإزالته أو تعطيله، واللوحة الإرشادية، وقرار الطيار أو الفني أنه لا يشكل خطراً. تصريح الطيران الخاص للطائرة غير الصالحة، لا لهذه الحالة."
+   "explain_ar": "الطيران بجهاز معطل غير مطلوب مشروط بإزالته أو تعطيله، واللوحة الإرشادية، وقرار الطيار أو الفني أنه لا يشكل خطراً. تصريح الطيران الخاص للطائرة غير الصالحة، لا لهذه الحالة.",
+   "explain_en": "Flying with inoperative equipment that is not required depends on removing or deactivating it, the placard, and a determination by the pilot or a mechanic that it does not create a hazard. A special flight permit is for an unairworthy airplane, not for this case."
   },
   {
    "q_ar": "أي جهاز مما يلي مطلوب للطيران بالرؤية ليلاً لا نهاراً، لطائرة مثل 172S في رحلة خاصة بلا أجر؟",
+   "q_en": "Which of the following is required for VFR flight at night but not by day, for an airplane such as the 172S on a private flight not for hire?",
    "choices_ar": [
     "مؤشر السرعة الجوية",
     "ضوء الهبوط",
     "البوصلة المغناطيسية",
     "أضواء الموقع"
    ],
+   "choices_en": [
+    "The airspeed indicator",
+    "A landing light",
+    "The magnetic compass",
+    "Position lights"
+   ],
    "answer": 3,
-   "explain_ar": "مؤشر السرعة والبوصلة مطلوبان نهاراً وليلاً. ضوء الهبوط يلزم ليلاً في الرحلات بأجر فقط. أما أضواء الموقع فمن إضافات الطيران الليلي."
+   "explain_ar": "مؤشر السرعة والبوصلة مطلوبان نهاراً وليلاً. ضوء الهبوط يلزم ليلاً في الرحلات بأجر فقط. أما أضواء الموقع فمن إضافات الطيران الليلي.",
+   "explain_en": "The airspeed indicator and the compass are required both by day and at night. A landing light is required at night only on flights for hire. Position lights, however, are among the additions for night flight."
   },
   {
    "q_ar": "طائرة لها قائمة MEL معتمدة، وتعطل فيها جهاز. ما المرجع للقرار؟",
+   "q_en": "An airplane has an approved MEL, and one of its items of equipment has failed. What is the reference for the decision?",
    "choices_ar": [
     "الأسئلة الأربعة في AC 91-67A",
     "قائمة MEL الخاصة بها وإجراءاتها",
     "رأي الطيار وحده",
     "قائمة Part 91 وحدها"
    ],
+   "choices_en": [
+    "The four questions in AC 91-67A",
+    "The airplane's own MEL and its procedures",
+    "The pilot's opinion alone",
+    "The Part 91 list alone"
+   ],
    "answer": 1,
-   "explain_ar": "الأسئلة الأربعة للطائرات التي لا تملك قائمة MEL. إن وُجدت القائمة المعتمدة للطائرة فهي المرجع وتُتبع إجراءاتها."
+   "explain_ar": "الأسئلة الأربعة للطائرات التي لا تملك قائمة MEL. إن وُجدت القائمة المعتمدة للطائرة فهي المرجع وتُتبع إجراءاتها.",
+   "explain_en": "The four questions are for airplanes that do not have an MEL. If the airplane has its own approved list, that list is the reference and its procedures are followed."
   },
   {
    "q_ar": "تسخين البيتو معطل، والرحلة نهارية بالرؤية، وأكملت الخطوات القانونية. أي قرار تشغيلي هو الأنسب؟",
+   "q_en": "The pitot heat is inoperative, the flight is a daytime VFR flight, and you have completed the legal steps. Which operational decision is most appropriate?",
    "choices_ar": [
     "إلغاء الرحلة دائماً مهما كان الطقس",
     "تشغيل المفتاح مراراً أثناء الطيران حتى يعمل",
     "الابتعاد عن السحب والرطوبة المرئية قرب التجمد، ووضع خطة بديلة إن تغير الطقس",
     "الطيران قرب قواعد السحب في يوم بارد ما دامت الرحلة قانونية"
    ],
+   "choices_en": [
+    "Always cancel the flight, whatever the weather",
+    "Keep cycling the switch in flight until it works",
+    "Stay away from clouds and visible moisture near freezing temperatures, and have an alternate plan if the weather changes",
+    "Fly near cloud bases on a cold day as long as the flight is legal"
+   ],
    "answer": 2,
-   "explain_ar": "الرحلة قانونية، لكن غياب تسخين البيتو يجعل الرطوبة المرئية قرب التجمد خطراً على قراءة السرعة. الإلغاء الدائم ليس لازماً، وتشغيل مفتاح معطل لا يحل المشكلة."
+   "explain_ar": "الرحلة قانونية، لكن غياب تسخين البيتو يجعل الرطوبة المرئية قرب التجمد خطراً على قراءة السرعة. الإلغاء الدائم ليس لازماً، وتشغيل مفتاح معطل لا يحل المشكلة.",
+   "explain_en": "The flight is legal, but without pitot heat, visible moisture near freezing temperatures is a hazard to the airspeed reading. Canceling every time is not necessary, and cycling an inoperative switch does not solve the problem."
   }
  ],
  "sources": [

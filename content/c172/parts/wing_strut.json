@@ -7,8 +7,11 @@
  "name_ar": "دعامة الجناح",
  "name_en": "Wing strut",
  "function_ar": "أنبوب انسيابي يربط الجناح بأسفل الجسم، فيأخذ جزءاً من حمل الجناح ويخفف الانحناء عند جذره.",
+ "function_en": "A streamlined tube that connects the wing to the lower fuselage, taking part of the wing load and reducing the bending at the wing root.",
  "description_ar": "دعامة الجناح (Wing strut, ATA 57) في 172 أنبوب من سبيكة ألومنيوم بمقطع انسيابي، يمتد من السطح السفلي للجناح إلى أسفل جسم الطائرة، وعند طرفيه وصلتا تثبيت تُربطان ببراغٍ، وفوقهما أغطية انسيابية صغيرة غير حاملة. في الطيران يدفع الرفع الجناح إلى الأعلى، فتُشد الدعامة وتنقل جزءاً من الحمل إلى الجسم، فيخف الانحناء عند الجذر. وعلى الأرض ينعكس الحمل، فتُضغط الدعامة تحت وزن الجناح ووقوده. لهذا يهم أن تبقى مستقيمة: الانبعاج أو الانحناء يضعف قدرتها على حمل الضغط، ولو بدا صغيراً. والخطر الآخر داخلها: الرطوبة التي تدخل الأنبوب وتبقى فيه تسبب تآكلاً لا يُرى من الخارج حتى يتقدم، فيُفحص بالطرق العامة لفحص التآكل. ولا يُعرف توجيه صلاحية من FAA لتآكل أنبوب الدعامة في 172R/S. أما في طرازات 172 أقدم فيطلب توجيه الصلاحية AD 2020-18-01 (قيد التحقق) فحص عمود الباب الأمامي عند وصلة الدعامة السفلية بحثاً عن الشقوق، وهو عن وصلة الجسم لا عن تآكل الدعامة. ابحث دائماً بالطراز والرقم التسلسلي. مثال من الورشة: أثر داكن كالمسحوق يسيل من حافة الوصلة السفلية غالباً علامة تآكل احتكاكي، لا اتساخ يُمسح.",
+ "description_en": "The wing strut (ATA 57) on the 172 is an aluminum alloy tube with a streamlined cross-section that runs from the lower surface of the wing to the lower fuselage; at each end is an attach fitting secured with bolts, covered by small non-structural fairings. In flight, lift pushes the wing upward, so the strut is in tension and carries part of the load to the fuselage, reducing the bending at the root. On the ground the load reverses, and the strut is compressed under the weight of the wing and its fuel. That is why it matters that it stays straight: a dent or bend weakens its ability to carry compression, even if it looks small. The other hazard is inside it: moisture that enters the tube and stays there causes corrosion that cannot be seen from the outside until it is advanced, so the strut is inspected using the general methods of corrosion inspection. No FAA airworthiness directive is known for corrosion of the strut tube on the 172R/S. On older 172 models, however, airworthiness directive AD 2020-18-01 (pending verification) requires inspecting the forward door post at the lower strut fitting for cracks; it concerns the fuselage fitting, not strut corrosion. Always search by model and serial number. A shop example: a dark, powdery trace running from the edge of the lower fitting is usually a sign of fretting corrosion, not dirt to be wiped off.",
  "location_ar": "تحت كل جناح، تمتد مائلة من السطح السفلي للجناح إلى أسفل جسم الطائرة قرب جهاز الهبوط الرئيسي.",
+ "location_en": "Under each wing, running diagonally from the lower surface of the wing to the lower fuselage near the main landing gear.",
  "mesh_nodes": [
   "wing_strut"
  ],
@@ -37,10 +40,23 @@
   "في طرازات 172 الأقدم التي يشملها توجيه وصلة الدعامة افحص عمود الباب الأمامي السفلي حول الوصلة بحثاً عن الشقوق حسب التوجيه نفسه.",
   "لا تفك برغياً من وصلة الدعامة قبل إسناد الجناح بالحوامل التي يحددها الدليل، ولا تستبدل برغياً ببرغي لا يطابق المواصفة."
  ],
+ "inspection_en": [
+  "Remove the fairings at both ends of the strut and inspect both fittings: the bolts, nuts and cotter pins, elongated holes, and radial cracks from the edges of the holes.",
+  "Look for galvanic corrosion around the steel bolts in the aluminum fittings, and for dark powder that indicates fretting corrosion.",
+  "Inspect the strut along its length for dents, bends and deep scratches, and make sure the drain holes are open and the paint and sealant are intact at both ends.",
+  "Apply the internal corrosion inspection method specified by the maintenance manual or your airplane's supplemental inspection program, because internal corrosion cannot be seen by eye, and check the airworthiness directives that apply to its model and serial number.",
+  "On older 172 models covered by the strut fitting directive, inspect the lower forward door post around the fitting for cracks as that directive requires.",
+  "Do not remove a bolt from a strut fitting before supporting the wing with the stands the manual specifies, and do not replace a bolt with one that does not meet the specification."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر على طول الدعامة: انبعاج أو انحناء أو خدش عميق يُبلَّغ للصيانة قبل الطيران، فالدعامة تحمل جزءاً كبيراً من حمل الجناح.",
   "تأكد أن الأغطية الانسيابية عند طرفي الدعامة مثبتة غير مكسورة، وأن لا أثر داكناً يسيل من الوصلتين.",
   "حلقة ربط الجناح قريبة من الطرف العلوي للدعامة؛ استعملها لتأمين الطائرة في الرياح حسب دليل طائرتك."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, look along the strut: a dent, bend or deep scratch must be reported to maintenance before flight, because the strut carries a large part of the wing load.",
+  "Make sure the fairings at both ends of the strut are secure and not broken, and that no dark trace is running from the two fittings.",
+  "The wing tie-down ring is near the upper end of the strut; use it to secure the airplane in wind as your airplane's manual describes."
  ],
  "related": [
   "wing",

@@ -356,7 +356,12 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       // checklist, simulation and failures are section 1 (the lock in the light DOM, slotted in); the texts of check / sim / fail come
       // from /api/cockpit/1 only for section 1 or the owner; leaving the tab removes it and stops its loop. Same page as above (the
       // visibility meta injected), every other /api/ answer a 404.
-      const CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKBODY = JSON.stringify({ modes: { checklist: CKM.checklist, sim_intro_ar: CKM.sim_intro_ar, sim_realign_ar: CKM.sim_realign_ar, fail_intro_ar: CKM.fail_intro_ar, failures: CKM.failures, facts_used: CKM.facts_used || [] }, facts: FACTS });
+      // the served modes carry their English (*_en: tools/pages/paid.mjs cockpitModesPayload). Synthetic here (tests/lib/c7fixture.cjs: the
+      // file's own English set aside by enStrip, every text given a marked one by enFill), so the checks below find the served English
+      // whatever the file holds, before and after its translation
+      const C7F = require('./lib/c7fixture.cjs'), CKM = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit-modes.json', 'utf8')), CKE = C7F.enFill(C7F.enStrip(CKM));
+      const CKBODY = JSON.stringify({ modes: { checklist: CKE.checklist, sim_intro_ar: CKE.sim_intro_ar, sim_intro_en: CKE.sim_intro_en, sim_realign_ar: CKE.sim_realign_ar, sim_realign_en: CKE.sim_realign_en,
+        fail_intro_ar: CKE.fail_intro_ar, fail_intro_en: CKE.fail_intro_en, failures: CKE.failures, facts_used: CKM.facts_used || [] }, facts: FACTS });
       for (const [who, ent] of [['anonymous', null], ['free user', {}], ['section 1', { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } }], ['owner', 'owner']]) {
         const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = [], asked = [];
         pg.on('pageerror', (e) => errs.push(String(e))); pg.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
@@ -377,6 +382,14 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             return { host: !!sr, hs: sr ? sr.querySelectorAll('.hs').length : 0, airliner: !!document.querySelector('#tp .ck'), ltr: !!w && w.getAttribute('dir') === 'ltr', app: !!sr && sr.querySelector('.cockpit-app').getAttribute('dir') === 'rtl',
               foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '', m: !!CK7.m, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
           ok(c.host && c.hs >= 60 && !c.airliner && c.ltr && c.app && c.m && c.sideways <= 0, `${T}: the Cockpit tab holds the Cessna cockpit in a shadow root (${c.hs} hotspots, panel ltr, no airliner panel, no sideways scroll ${c.sideways})`);
+          // on a phone the zoom buttons are a bar under the panel: at the start zoom and zoomed out to fit, no hotspot drawn on screen is under
+          // them (over the panel they took the taps of DISPLAY BACKUP, CLR, ENT and the FMS knob, and of the hour meter once zoomed out)
+          if (who === 'anonymous') { const zc = []; for (const z of ['start', 'fit']) { if (z === 'fit') { await pg.evaluate(() => document.querySelector('#tp .ck7host').shadowRoot.querySelector('.ck-zoom [data-z="0"]').click()); await pg.waitForTimeout(300); }
+              zc.push(await pg.evaluate((z) => { const R = document.querySelector('#tp .ck7host').shadowRoot; R.querySelector('.ck-svgwrap').scrollIntoView({ block: 'center' }); const w = R.querySelector('.ck-svgwrap').getBoundingClientRect(), zb = R.querySelector('.ck-zoom').getBoundingClientRect(), cov = []; let n = 0;
+                R.querySelectorAll('g.hs[data-id]').forEach((g) => { const b = g.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; if (!b.width || x < w.left || x > w.right || y < w.top || y > w.bottom) return; n++; const h = R.elementFromPoint(x, y); if (h && h.closest && h.closest('.ck-zoom')) cov.push(g.dataset.id); });
+                return { z, n, cov, apart: zb.top >= w.bottom - 0.5 || zb.bottom <= w.top }; }, z)); }
+            ok(zc.every((x) => x.n >= 20 && !x.cov.length && x.apart), `${T}: 390 px: the zoom buttons sit apart from the panel and cover no hotspot on screen ${JSON.stringify(zc)}`);
+            await pg.evaluate(() => { CK7.m.setState({ vb: [0, 60, 860, 483.75] }); }); }
           ok(/Garmin وG1000 علامتان تجاريتان/.test(c.foot), `${T}: the trademark line is under the cockpit`);
           // explore: free for everybody, a tap opens the hotspot's card
           const ex = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, k = sr.querySelector('.hs[data-id="fuel_selector"]') || sr.querySelector('.hs[data-id]'); k.dispatchEvent(new MouseEvent('click', { bubbles: true }));
@@ -387,8 +400,76 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
             if (!open) ok(!!x.lock && x.slotted && x.lock.h > 20 && x.lock.href === '/account/?buy=1' && /سيسنا 172/.test(x.lock.t) && !/737|A380/.test(x.lock.t), `${T}: ${m} is locked, the light-DOM lock box names section 1 and buys it ${JSON.stringify(x.lock)}`);
             else if (m === 'quiz') ok(!x.lock && /أين:/.test(x.mode), `${T}: the quiz is open «${x.mode.slice(0, 50)}»`);
             else ok(!x.lock && x.mode.includes(CKM.checklist[0].phase_ar) && /الخطوة 1 من/.test(x.mode), `${T}: the checklist shows its steps from /api/cockpit/1 «${x.mode.slice(0, 70)}»`);
+            // a tap on the panel under the locked quiz opens that device's card (no quiz runs: it used to throw on QZ null)
+            if (!open && m === 'quiz') { const tq = await pg.evaluate(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, k = sr.querySelector('.hs[data-id="master_switch"]') || sr.querySelectorAll('.hs[data-id]')[3];
+                sr.querySelector('#ckCard').hidden = true; k.dispatchEvent(new MouseEvent('click', { bubbles: true })); return { id: k.dataset.id, card: !sr.querySelector('#ckCard').hidden }; }); await pg.waitForTimeout(100);
+              ok(tq.card && !errs.length, `${T}: a tap on ${tq.id} under the locked quiz opens its card, no page error ${errs.slice(0, 1).join('')}`); }
           }
           ok(open ? asked.join() === '/api/cockpit/1' : !asked.length, `${T}: /api/cockpit/1 asked ${open ? 'once' : 'never'} (${asked.join(' ') || 'none'})`);
+          if (who === 'section 1') {
+            // English (embed.js lang "en", 186k): the cockpit is mounted again on the open checklist; its phase and step are the served English,
+            // the failure's explanation too, no «Arabic only» line and no second request; a hotspot card shows its English name and description
+            // (without its desc_en, its Arabic marked and the line once); back in Arabic, the Arabic steps
+            // (cardAr: the device card opened above, kept open across the switch, shows a text without its English: the line is for it)
+            const ck = () => pg.evaluate(() => { const r = CK7.m.root, m = r.querySelector('#ckMode'); return { mode: CK7.m.mode, lang: r.getAttribute('lang'), t: m.innerText.replace(/\s+/g, ' '), n: document.querySelectorAll('#ck7Ar').length,
+              cardAr: !!r.querySelector('#ckCard:not([hidden]) [lang=ar]'), ar: (m.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5) }; });
+            await pg.evaluate('ilSetLang("en",{save:false})'); await pg.waitForTimeout(1200);
+            const s0 = CKE.checklist.find((x) => (x.panels || []).includes('nxi')), ce = await ck();
+            ok(ce.mode === 'check' && ce.lang === 'en' && ce.t.includes(s0.phase_en) && /step 1 of \d+/.test(ce.t) && /Synthetic English/.test(ce.t.split('step 1 of')[1] || '') && ce.n === (ce.cardAr ? 1 : 0) && !ce.ar.length && asked.join() === '/api/cockpit/1',
+              `${T}: in English the open checklist shows the served English step and phase, no «Arabic only» line but for an Arabic card, no second request ${JSON.stringify(ce).slice(0, 260)} ${asked.join(' ')}`);
+            await pg.evaluate('CK7.m.setMode("fail")'); await pg.waitForTimeout(300);
+            await pg.evaluate(() => CK7.m.root.querySelector('#ckMode [data-f="alt_static"]').click()); await pg.waitForTimeout(200);
+            const fe = await ck(); ok(fe.t.includes(CKE.fail_intro_en.replace(/\{\{[^}]+\}\}/g, '').replace(/\s+/g, ' ').trim().split(' ').slice(0, 2).join(' ')) && /Alternate static source/.test(fe.t) && /Synthetic English/.test((await pg.evaluate(() => CK7.m.root.querySelector('#failOut').textContent))) && fe.n === (fe.cardAr ? 1 : 0) && !fe.ar.length,
+              `${T}: in English the failures mode, its intro and the failure's explanation are the served English ${JSON.stringify(fe).slice(0, 260)}`);
+            // a failure switched on looks pressed (the buttons looked the same on and off), and the simulator readout says what the VSI shows
+            // and the actual rate in English words («VSI shows 66 of 0 ft/min» read as a fraction)
+            await pg.waitForTimeout(300);
+            const fp = await pg.evaluate(() => { const r = CK7.m.root; return { bs: [...r.querySelectorAll('#ckMode [data-f]')].map((b) => [b.dataset.f, b.getAttribute('aria-pressed'), getComputedStyle(b).backgroundColor, getComputedStyle(b).color]), sim: (r.querySelector('#simOut') || {}).textContent || '' }; });
+            const on = fp.bs.find((x) => x[1] === 'true'), off = fp.bs.find((x) => x[1] === 'false');
+            ok(on && off && on[0] === 'alt_static' && on[2] !== off[2] && on[3] !== off[3], `${T}: a failure switched on looks pressed, another one does not ${JSON.stringify(fp.bs)}`);
+            ok(/VSI shows −?-?\d+ ft\/min \(actual −?-?\d+ ft\/min; it lags a little\)/.test(fp.sim) && !/ of /.test(fp.sim), `${T}: the English simulator readout: «VSI shows N ft/min (actual M ft/min; …)» ${JSON.stringify(fp.sim)}`);
+            await pg.evaluate('CK7.m.setMode("explore"); CK7.m.highlight("fuel_selector")'); await pg.waitForTimeout(300);
+            // (the hotspots are the app's own, content/c172/cockpit.json in 186i: the fuel selector's description has its English or not)
+            const FS_EN = !!((JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.find((h) => h.id === 'fuel_selector') || {}).desc_en || '').trim();
+            const he = await pg.evaluate(() => { const c = CK7.m.root.querySelector('#ckCard'), d = c.querySelector('h3 + p'); return { n: document.querySelectorAll('#ck7Ar').length, h: (c.querySelector('h3') || {}).textContent, ar: !!d && d.getAttribute('lang') === 'ar' && d.getAttribute('dir') === 'rtl',
+              en: !!d && !d.hasAttribute('lang') && d.textContent.trim().length > 10 && !/[\u0600-\u06FF]/.test(d.textContent) }; });
+            ok(he.h === await pg.evaluate('C7D.hotspots_en.fuel_selector') && (FS_EN ? he.n === 0 && he.en : he.n === 1 && he.ar), `${T}: in English the fuel selector's card: the English name, ${FS_EN ? 'its English description, no «Arabic only» line' : 'without its English the Arabic description marked, the «Arabic only» line once'} ${JSON.stringify(he)}`);
+            // a device card in English: its checklist steps are whole sentences one after the other, never joined by commas («…then press ENT.,
+            // Set the fuel totalizer…» on the MFD's card)
+            const ms = await pg.evaluate(() => { const r = CK7.m.root; r.querySelector('.hs[data-id="mfd"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); return [...r.querySelectorAll('#ckCard p')].map((p) => p.textContent).find((t) => /^In the checklist: /.test(t)) || ''; });
+            ok(/^In the checklist: \S.*\. [A-Z]/.test(ms) && !/[.!?],/.test(ms), `${T}: in English the MFD card's checklist steps follow one another as sentences ${JSON.stringify(ms)}`);
+            await pg.evaluate('CK7.m.setMode("check")'); await pg.waitForTimeout(300); await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.waitForTimeout(1200);
+            const ca = await ck(); ok(ca.mode === 'check' && ca.lang === 'ar' && /الخطوة 1 من/.test(ca.t) && ca.t.includes(s0.phase_ar) && !ca.n, `${T}: back in Arabic the checklist is Arabic again, no note ${JSON.stringify(ca).slice(0, 200)}`);
+            // a language change keeps what the cockpit showed (embed.js getState/setState, 186k): the checklist step, the open card, the lit
+            // hotspot, the slider, the failure with its explanation and the zoom, both ways, with no second request (it used to come back on
+            // step 1 with the card closed)
+            const sv = () => pg.evaluate(() => { const r = CK7.m.root, c = r.querySelector('#ckCard'), f = r.querySelector('#ckMode [data-f="alt_static"]');
+              return { lang: r.getAttribute('lang'), mode: CK7.m.mode, t: r.querySelector('#ckMode').innerText.replace(/\s+/g, ' '), card: c.hidden ? '' : (c.querySelector('h3') || {}).textContent, sel: [...r.querySelectorAll('.hs.sel')].map((x) => x.dataset.id).join(),
+                hl: [...r.querySelectorAll('.hs.hl')].map((x) => x.dataset.id).join(), ias: CK7.m.S.ias, fail: CK7.m.S.alt_static, pressed: f ? f.getAttribute('aria-pressed') : '', out: (r.querySelector('#failOut') || {}).textContent || '',
+                vb: r.querySelector('.ck-svg').getAttribute('viewBox'), en: C7D.hotspots_en.master_switch }; });
+            const MS_AR = JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.find((h) => h.id === 'master_switch').name_ar, EFF_AR = CKE.failures.alt_static.effect_ar.split('{{')[0].trim().slice(0, 24);
+            await pg.evaluate(() => { const r = CK7.m.root; CK7.m.setMode('sim'); const s = r.querySelector('#ckMode input[data-k="ias"]'); s.value = '123'; s.dispatchEvent(new Event('input', { bubbles: true }));
+              CK7.m.setMode('fail'); if (!CK7.m.S.alt_static) r.querySelector('#ckMode [data-f="alt_static"]').click(); r.querySelector('.ck-zoom [data-z="in"]').click();
+              CK7.m.setMode('check'); r.querySelector('#ckNext').click(); r.querySelector('#ckNext').click(); CK7.m.highlight('fuel_selector'); r.querySelector('.hs[data-id="master_switch"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+            await pg.waitForTimeout(200); const s1 = await sv();
+            await pg.evaluate('ilSetLang("en",{save:false})'); await pg.waitForTimeout(1200); const s2 = await sv();
+            ok(/الخطوة 3 من/.test(s1.t) && s2.lang === 'en' && s2.mode === 'check' && /step 3 of \d+/.test(s2.t) && s2.card === s2.en && s2.sel === 'master_switch' && s2.hl === 'fuel_selector' && s2.ias === 123 && s2.fail === true && s2.vb === s1.vb && Number(s1.vb.split(' ')[2]) < 860 && asked.join() === '/api/cockpit/1',
+              `${T}: switched to English the cockpit keeps the checklist step, the open card, the lit hotspot, the slider, the failure and the zoom ${JSON.stringify([s1, s2]).slice(0, 400)} ${asked.join(' ')}`);
+            await pg.evaluate('CK7.m.setMode("fail")'); await pg.waitForTimeout(300); const s3 = await sv();
+            await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.waitForTimeout(1200); const s4 = await sv();
+            ok(s3.pressed === 'true' && /Synthetic English/.test(s3.out) && s4.lang === 'ar' && s4.mode === 'fail' && s4.pressed === 'true' && EFF_AR.length > 10 && s4.out.includes(EFF_AR) && s4.card === MS_AR && s4.hl === 'fuel_selector' && s4.ias === 123 && s4.vb === s1.vb && asked.join() === '/api/cockpit/1',
+              `${T}: back in Arabic the failures mode keeps the failure on with its explanation, the card, the lit hotspot, the slider and the zoom ${JSON.stringify([s3, s4]).slice(0, 400)}`);
+            await pg.evaluate(() => { CK7.m.root.querySelector('#ckMode [data-f="alt_static"]').click(); });
+            // the quiz too: the same questions, the one on screen and the score, both ways
+            await pg.evaluate('CK7.m.setMode("quiz")'); await pg.waitForTimeout(300); const q0 = await pg.evaluate(() => CK7.m.getState().quiz);
+            await pg.evaluate((id) => CK7.m.root.querySelector(`.hs[data-id="${id}"]`).dispatchEvent(new MouseEvent('click', { bubbles: true })), q0.ids[0]); await pg.waitForTimeout(1000);
+            const qz = () => pg.evaluate(() => ({ q: CK7.m.getState().quiz, lang: CK7.m.root.getAttribute('lang'), t: CK7.m.root.querySelector('#ckMode').innerText.replace(/\s+/g, ' ') }));
+            await pg.evaluate('ilSetLang("en",{save:false})'); await pg.waitForTimeout(1200); const q1 = await qz(), qn = await pg.evaluate((id) => C7D.hotspots_en[id], q0.ids[1]);
+            await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.waitForTimeout(1200); const q2 = await qz();
+            ok(q0.ids.length > 2 && q1.lang === 'en' && q1.q && q1.q.ids.join() === q0.ids.join() && q1.q.i === 1 && q1.q.score === 1 && new RegExp(`Question 2 of ${q0.ids.length} · points 1`).test(q1.t) && q1.t.includes(`Where is the ${qn}?`)
+              && q2.lang === 'ar' && q2.q && q2.q.ids.join() === q0.ids.join() && q2.q.i === 1 && new RegExp(`السؤال 2 من ${q0.ids.length} · النقاط 1`).test(q2.t) && asked.join() === '/api/cockpit/1',
+              `${T}: the quiz keeps its questions, the second one on screen and the score of 1 into English and back ${JSON.stringify([q0, q1.t.slice(0, 80), q2.t.slice(0, 80)])}`);
+          }
           if (ent && !open) {   // a payment while the tab is open: the "acct" event opens the mode and asks for the texts
             bought = true; await pg.evaluate('ACCT.user={...ACCT.user,ent:{1:{live:true,expires_at:"2027-12-01T00:00:00Z"}}}; acRefresh()'); await pg.waitForTimeout(600);
             const y = await box(); ok(!y.slotted && /الخطوة 1 من/.test(y.mode) && asked.join() === '/api/cockpit/1', `${T}: after section 1 is bought the open checklist is drawn with its steps «${y.mode.slice(0, 50)}» ${asked.join(' ')}`);
@@ -408,7 +489,9 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       // 404 → «قيد المراجعة» (never «أعد المحاولة»); 401 → sign in; no answer → «أعد المحاولة». The answers mimic content.mjs. The lesson's lab
       // (its canvas) shows only with the text, after a 200.
       { const LF = require('./lib/c7fixture.cjs')(['E001', 'E002']), FREE = { E001: true, E002: false }, S1 = { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' } };
-        const ans = (id) => { const L = LF.lessons[id], used = new Set([...JSON.stringify(L).matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => m[1]));
+        // E002 as the section-1 subscriber gets it: with its English (*_en, synthetic where the file has none yet: tests/lib/c7fixture.cjs)
+        const LFE = { E002: require('./lib/c7fixture.cjs').enFill(LF.lessons.E002) };
+        const ans = (id, en) => { const L = (en && LFE[id]) || LF.lessons[id], used = new Set([...JSON.stringify(L).matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => m[1]));
           return { lesson: { ...L, free: FREE[id] }, facts: Object.fromEntries([...used].filter((k) => LF.facts[k]).map((k) => [k, LF.facts[k]])), glossary: Object.fromEntries((L.key_terms || []).filter((t) => LF.glossary[t]).map((t) => [t, LF.glossary[t]])),
             sources: Object.fromEntries((L.sources || []).filter((x) => LF.sources[x.id]).map((x) => [x.id, LF.sources[x.id]])), draft: L.status === 'draft' }; };
         const INJL = PAGE.replace('<meta name="birjis-c7l" content="">', '<meta name="birjis-c7l" content="E001,E002">');
@@ -432,7 +515,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           await pg.route('**/api/auth/me', (r) => { me++; r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user, config: {} }) }); });
           await pg.route('**/api/lesson/**', (r) => { const id = r.request().url().split('/').pop(); asked.push(id); const a = A[id] ?? 404;
             if (a === 'down') return r.abort('failed');
-            if (a === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(ans(id)) });
+            if (a === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'cache-control': 'private, no-store' }, body: JSON.stringify(ans(id, who === 'section 1')) });
             r.fulfill({ status: a, contentType: 'application/json', body: a === 404 ? '{"error":"not_found"}' : a === 402 ? '{"error":"subscribers_only","section":1}' : '{"error":"signin"}' }); });
           // settled: no request on the way and no loading skeleton (the answers are mocked, but the page can be slow under load)
           const settle = async (also = 'true') => { await pg.waitForTimeout(250); await pg.waitForFunction(`!Object.keys(C7L_NET.busy).length&&!document.querySelector("#lArt .c7skel")&&(${also})`, null, { timeout: 10000 }).catch(() => {}); await pg.waitForTimeout(250); };
@@ -450,6 +533,16 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
               const z = await open(2); ok(z.st === 'review' && /الدرس قيد المراجعة/.test(z.t) && !z.buy && !z.lock && z.pill && z.pill.rv && !z.cv && !z.lcv && asked.join() === 'E001', `${T}: E003 (not in the meta) is «قيد المراجعة», no buy button, no lab, never asked for ${asked.join(' ')}`);
             } else if (who === 'section 1') {
               const x = await open(1); ok(body(x, 'E002') && asked.join() === 'E002', `${T}: E002 comes from /api/lesson/1/E002 and is shown (${x.body} chars) ${asked.join(' ')}`);
+              // the paid lesson in English: the API's answer carries its English; English mode shows it (no second request, no «Arabic only»
+              // line), then Arabic again
+              await pg.evaluate('ilSetLang("en",{save:false})'); await settle('LRN.i===1&&!!document.querySelector("#lArt .c7l[lang=en]")');
+              const xe = await pg.evaluate((D) => { const a = document.getElementById('lArt'), c = a.querySelector('.c7l'), L = LESSONS.c7e[1], R = L._R, tx = (e) => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
+                const en = (t) => { const d = document.createElement('div'); d.innerHTML = C7R.inline(t, L._ctx.facts, true); return tx(d); }, held = (t) => [...String(t).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].some((m) => !R[m[1]] || R[m[1]].status !== 'verified');
+                const k = D.quiz.filter((q) => ![q.q_ar, ...q.choices_ar].some(held)), cl = c ? c.cloneNode(true) : null; if (cl) cl.querySelectorAll('.terms [lang=ar]').forEach((e) => e.remove());
+                return { lang: c && c.getAttribute('lang'), note: a.querySelectorAll('.c7lar').length, intro: !!c && tx(a.querySelector('.lintro')) === en(D.summary_en), q: !!k.length && tx(a.querySelector('.lquiz .lq p')) === en(k[0].q_en),
+                  ar: cl ? (cl.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5) : ['no .c7l'] }; }, LFE.E002);
+              ok(xe.lang === 'en' && !xe.note && xe.intro && xe.q && !xe.ar.length && asked.join() === 'E002', `${T}: in English the paid E002 from /api/lesson/1 shows its own English, no «Arabic only» line, no second request ${JSON.stringify(xe)} ${asked.join(' ')}`);
+              await pg.evaluate('ilSetLang("ar",{save:false})'); await settle('!document.querySelector("#lArt .c7l[lang]")');
               await open(0); const y = await open(1); ok(body(y, 'E002') && asked.join() === 'E002,E001', `${T}: a lesson already fetched opens again without a second request ${asked.join(' ')}`);
               // C6: the lesson's links act inside the app (186l c7lLinks + the one click listener): E001's «اعرض على الطائرة» (engine and
               // propeller) picks the Cessna, opens Parts and selects the engine; back in the Lessons tab (it reopens E001), its «اعرض في القمرة»

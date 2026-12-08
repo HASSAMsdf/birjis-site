@@ -7,8 +7,11 @@
  "name_ar": "صمام توزيع الوقود (المشعب)",
  "name_en": "Fuel distribution valve (fuel manifold)",
  "function_ar": "صمام فوق المحرك يستقبل الوقود المقاس ويقسمه على خطوط الفوهات، ويقطعها كلها حين يُسحب الخليط إلى القطع.",
+ "function_en": "A valve on top of the engine that receives the metered fuel, divides it among the nozzle lines, and shuts off all of them when the mixture is pulled to cutoff.",
  "description_ar": "صمام توزيع الوقود (Fuel distribution valve, ATA 73)، ويسمى مشعب الوقود أو مقسّم التدفق (Flow divider)، يأتي بعد وحدة التحكم بالوقود والهواء، فيستقبل الوقود المقاس ويرسله إلى الأسطوانات عبر خطوط رفيعة من الفولاذ المقاوم للصدأ، خط لكل فوهة. يشرح كتاب محرك الطائرة في فصل أنظمة الوقود عمله في ثلاث مهام: يُبقي الوقود المقاس تحت ضغط، ويقسمه على الأسطوانات في كل سرعات المحرك، ويقطع خطوط الفوهات كلها حين يُسحب الخليط إلى القطع. وفي داخله غشاء وصمام بنابض: عند التدفق المنخفض في الخمول يحدد الصمام الضغط ويوزع الوقود، وعند التدفق الأعلى تتولى فتحات الفوهات المعايرة معظم التوزيع. ولهذا يكون قطع الوقود عند الإيقاف حاداً، فلا تبقى الفوهات تقطر في الأسطوانات. وخلل هذا الصمام يظهر غالباً على الأسطوانات كلها، بينما يظهر انسداد فوهة على أسطوانة واحدة، وهذا يساعد الفني في التشخيص. والخطوط الرفيعة حساسة للاهتزاز، فلها مشابك تثبيت بمواضع محددة. مثال من الهنجر: أثر أزرق جاف عند وصلة خط فوق المحرك يدل على تسرب وقود قديم؛ يفحص الفني الوصلة والخط والمشبك قبل الطيران.",
+ "description_en": "The fuel distribution valve (ATA 73), also called the fuel manifold or flow divider, comes after the fuel/air control unit: it receives the metered fuel and sends it to the cylinders through thin stainless steel lines, one line for each nozzle. The Powerplant Handbook, in its chapter on fuel systems, describes its work as three tasks: it keeps the metered fuel under pressure, divides it among the cylinders at all engine speeds, and shuts off all the nozzle lines when the mixture is pulled to cutoff. Inside it are a diaphragm and a spring-loaded valve: at the low flow of idle, the valve sets the pressure and distributes the fuel, and at higher flow the calibrated nozzle orifices take over most of the distribution. That is why the fuel cutoff at shutdown is sharp, so the nozzles do not keep dripping into the cylinders. A fault in this valve usually shows up on all the cylinders, while a clogged nozzle shows up on one cylinder, and this helps the technician troubleshoot. The thin lines are sensitive to vibration, so they have support clamps at specified locations. A hangar example: a dry blue stain at a line fitting on top of the engine points to an old fuel leak; the technician inspects the fitting, the line and the clamp before flight.",
  "location_ar": "فوق المحرك في وسطه بين صفي الأسطوانات، وتخرج منه خطوط الوقود الرفيعة إلى رؤوس الأسطوانات.",
+ "location_en": "On top of the engine, in the middle between the two cylinder banks; the thin fuel lines run from it to the cylinder heads.",
  "mesh_nodes": [
   "fuel_distribution_valve"
  ],
@@ -36,9 +39,20 @@
   "خلل يظهر على كل الأسطوانات معاً يوجّه الفحص إلى الوحدة والصمام، وخلل في أسطوانة واحدة يوجّهه إلى فوهتها أو خطها.",
   "فك الصمام الداخلي وإصلاحه عمل ورشة معتمدة لهذا النوع؛ اتبع منشورات صانع النظام ودليل الصيانة."
  ],
+ "inspection_en": [
+  "Inspect the valve and its inlet and outlet fittings for leaks and for the dry colored stains that evaporated fuel leaves behind.",
+  "Inspect the thin nozzle lines: no kinks, no flattening and no chafing, and all clamps in place and intact; a line without its clamp cracks from vibration.",
+  "Inspect the mounting of the valve and the security of its fittings per the engine and nacelle group inspection in paragraph (d) of Appendix D to Part 43.",
+  "A fault that shows on all cylinders at once points the inspection to the control unit and this valve; a fault on a single cylinder points it to that cylinder's nozzle or line.",
+  "Internal disassembly and repair of the valve is work for a repair station rated for this type; follow the system manufacturer's publications and the maintenance manual."
+ ],
  "pilot_notes_ar": [
   "رائحة وقود قوية بعد إيقاف المحرك أو أثناء الدرج تُبلَّغ للصيانة قبل الطيران التالي.",
   "يتوقف المحرك بسحب الخليط إلى القطع لأن هذا الصمام يقطع الوقود عن الفوهات؛ اتبع ترتيب الإيقاف في POH."
+ ],
+ "pilot_notes_en": [
+  "A strong fuel smell after engine shutdown or during taxi is reported to maintenance before the next flight.",
+  "The engine stops when you pull the mixture to cutoff because this valve shuts off fuel to the nozzles; follow the shutdown sequence in the POH."
  ],
  "related": [
   "fuel_air_control_unit",

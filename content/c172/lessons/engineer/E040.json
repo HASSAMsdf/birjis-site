@@ -6,7 +6,9 @@
  "order": 40,
  "title_ar": "دعامات الجناح ووصلاتها والعارضة العابرة",
  "title_en": "Wing struts, attach fittings and carry-through spar",
- "ata": ["57"],
+ "ata": [
+  "57"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,42 +17,68 @@
   "أن يشرح لماذا تُعد العارضة العابرة والدعامة من مواضع التآكل المخفي في 172.",
   "أن يطبّق تسلسلاً لفحص الدعامات والوصلات والعارضة العابرة مع إسناد الجناح قبل أي فك."
  ],
+ "objectives_en": [
+  "Explain the load path from the wing to the fuselage through the root attach fittings, the carry-through spar and the wing strut.",
+  "Recognize the signs of galvanic corrosion, fretting corrosion and cracks in the attach fittings.",
+  "Explain why the carry-through spar and the strut are among the sites of hidden corrosion in the 172.",
+  "Apply a sequence for inspecting the struts, the fittings and the carry-through spar, supporting the wing before any disassembly."
+ ],
  "summary_ar": "كيف ينتقل حمل جناح سيسنا 172 إلى الجسم عبر دعامة الجناح ووصلات التثبيت والعارضة العابرة في سقف المقصورة، وما علامات التآكل والشقوق فيها، ولماذا يحتاج فحصها إلى إزالة الأغطية والبطانة والبحث في توجيهات الصلاحية.",
+ "summary_en": "How the Cessna 172 wing load passes to the fuselage through the wing strut, the attach fittings and the carry-through spar in the cabin roof, what the signs of corrosion and cracking in them are, and why inspecting them requires removing the fairings and the headliner and researching the airworthiness directives.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "جناح 172 لا يمسكه بالجسم إلا عدد قليل من الوصلات والبراغي: عند جذره في سقف المقصورة، وعند طرفي دعامته. كل الرفع الذي يحمل الطائرة يمر عبر هذه النقاط. لذلك فالشق الصغير في وصلة، أو التآكل المخفي تحت بطانة السقف (Headliner, ATA 25)، ليس عيباً عادياً.\n\nتخيّل طائرة قضت سنوات في العراء قرب البحر، وموانع تسرب أبوابها وزجاجها متعبة. في كل مطرة يتسرب الماء إلى أعلى المقصورة، وهناك، فوق البطانة، تمر العارضة العابرة (Carry-through spar, ATA 57) التي لا يراها أحد في الفحص الخارجي."
+   "heading_en": "Why does it matter?",
+   "text": "جناح 172 لا يمسكه بالجسم إلا عدد قليل من الوصلات والبراغي: عند جذره في سقف المقصورة، وعند طرفي دعامته. كل الرفع الذي يحمل الطائرة يمر عبر هذه النقاط. لذلك فالشق الصغير في وصلة، أو التآكل المخفي تحت بطانة السقف (Headliner, ATA 25)، ليس عيباً عادياً.\n\nتخيّل طائرة قضت سنوات في العراء قرب البحر، وموانع تسرب أبوابها وزجاجها متعبة. في كل مطرة يتسرب الماء إلى أعلى المقصورة، وهناك، فوق البطانة، تمر العارضة العابرة (Carry-through spar, ATA 57) التي لا يراها أحد في الفحص الخارجي.",
+   "text_en": "The 172 wing is held to the fuselage by only a few fittings and bolts: at its root in the cabin roof, and at the two ends of its strut. All the lift that carries the aircraft passes through these points. That is why a small crack in a fitting, or hidden corrosion under the headliner (ATA 25), is not an ordinary defect.\n\nImagine an aircraft that spent years outdoors near the sea, with worn door and window seals. Every time it rains, water leaks into the top of the cabin, and there, above the headliner, runs the carry-through spar (ATA 57), which no one sees during an external inspection."
   },
   {
    "type": "text",
    "heading": "مسار الحمل",
-   "text": "في الطيران يرتفع الجناح بقوة الرفع. جزء من الحمل يذهب عبر جذر الجناح إلى وصلات العارضتين بالجسم، وجزء يذهب عبر دعامة الجناح (Wing strut, ATA 57) إلى أسفل الجسم. الدعامة مشدودة في الطيران بمعامل حمل موجب، ومضغوطة على الأرض حين يتدلى وزن الجناح ووقوده، وفي كل جناح خزان سعته {{fact:fuel.per_tank}}.\n\nفي سقف المقصورة يقع القسم الأوسط (Center section, ATA 57)، وفيه العارضة العابرة التي تربط نقطتي تثبيت الجناحين ببعضهما وبجسم الطائرة. وعند كل وصلة تثبيت (Attach fitting, ATA 57) يتركز الحمل في براغٍ قليلة وثقوب قليلة، فيكون العيب الصغير هناك أخطر من مثله في القشرة."
+   "heading_en": "The load path",
+   "text": "في الطيران يرتفع الجناح بقوة الرفع. جزء من الحمل يذهب عبر جذر الجناح إلى وصلات العارضتين بالجسم، وجزء يذهب عبر دعامة الجناح (Wing strut, ATA 57) إلى أسفل الجسم. الدعامة مشدودة في الطيران بمعامل حمل موجب، ومضغوطة على الأرض حين يتدلى وزن الجناح ووقوده، وفي كل جناح خزان سعته {{fact:fuel.per_tank}}.\n\nفي سقف المقصورة يقع القسم الأوسط (Center section, ATA 57)، وفيه العارضة العابرة التي تربط نقطتي تثبيت الجناحين ببعضهما وبجسم الطائرة. وعند كل وصلة تثبيت (Attach fitting, ATA 57) يتركز الحمل في براغٍ قليلة وثقوب قليلة، فيكون العيب الصغير هناك أخطر من مثله في القشرة.",
+   "text_en": "In flight, lift raises the wing. Part of the load goes through the wing root to the fittings that attach the two spars to the fuselage, and part goes through the wing strut to the lower fuselage. The strut is in tension in flight at a positive load factor, and in compression on the ground, when the weight of the wing and its fuel hangs down; each wing holds a tank with a capacity of {{fact:fuel.per_tank}}.\n\nThe center section is in the cabin roof, and it contains the carry-through spar that ties the attach points of the two wings to each other and to the fuselage. At each attach fitting the load is concentrated in a few bolts and a few holes, so a small defect there is more serious than the same defect in the skin."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دعامة الجناح ونقطتا تثبيتها، وعارضتا الجناح عند الجذر فوق باب المقصورة",
-   "parts": ["wing_strut", "wing", "front_spar", "rear_spar", "fuselage", "cabin_door"],
+   "label_en": "Show on the aircraft: the wing strut and its two attach points, and the two wing spars at the root above the cabin door",
+   "parts": [
+    "wing_strut",
+    "wing",
+    "front_spar",
+    "rear_spar",
+    "fuselage",
+    "cabin_door"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "الدعامة نفسها",
-   "text": "دعامة الجناح في 172 أنبوب من سبيكة ألومنيوم بمقطع انسيابي، وعند طرفيها وصلتان تُثبتان ببراغٍ، وفوقهما أغطية انسيابية صغيرة غير حاملة. الخطر الأكبر داخلها: الرطوبة التي تدخل الأنبوب وتبقى فيه تسبب تآكلاً لا يُرى من الخارج حتى يتقدم. لذلك تهم فتحات التصريف في أسفلها، وسلامة الطلاء والمانع عند طرفيها.\n\nوقد صدرت عن FAA في الماضي توجيهات صلاحية الطيران (Airworthiness Directive) بشأن تآكل دعامات الجناح في طائرات سيسنا ذات الجناح العلوي. لا تفترض أنها لا تنطبق؛ ابحث بالطراز والرقم التسلسلي كما في E006."
+   "heading_en": "The strut itself",
+   "text": "دعامة الجناح في 172 أنبوب من سبيكة ألومنيوم بمقطع انسيابي، وعند طرفيها وصلتان تُثبتان ببراغٍ، وفوقهما أغطية انسيابية صغيرة غير حاملة. الخطر الأكبر داخلها: الرطوبة التي تدخل الأنبوب وتبقى فيه تسبب تآكلاً لا يُرى من الخارج حتى يتقدم. لذلك تهم فتحات التصريف في أسفلها، وسلامة الطلاء والمانع عند طرفيها.\n\nوقد صدرت عن FAA في الماضي توجيهات صلاحية الطيران (Airworthiness Directive) بشأن تآكل دعامات الجناح في طائرات سيسنا ذات الجناح العلوي. لا تفترض أنها لا تنطبق؛ ابحث بالطراز والرقم التسلسلي كما في E006.",
+   "text_en": "The 172 wing strut is an aluminum-alloy tube with a streamlined section. At its two ends are fittings attached with bolts, covered by small non-load-carrying fairings. The greatest danger is inside it: moisture that enters the tube and stays there causes corrosion that cannot be seen from the outside until it is advanced. That is why the drain holes at its lower end matter, as does the condition of the paint and the sealant at its two ends.\n\nThe FAA has in the past issued airworthiness directives on wing strut corrosion in high-wing Cessna aircraft. Do not assume they do not apply; search by model and serial number, as in E006."
   },
   {
    "type": "text",
    "heading": "الوصلات والبراغي",
-   "text": "افحص كل وصلة تثبيت بعد إزالة أغطيتها الانسيابية، وابحث عن:\n\nالتآكل الغلفاني (Galvanic corrosion, ATA 51) حول البراغي الفولاذية في الوصلات الألومنيوم، ويظهر انتفاخاً في الطلاء أو مسحوقاً أبيض.\n\nالتآكل الاحتكاكي (Fretting corrosion, ATA 51): حين يتحرك سطحان متلامسان حركة صغيرة متكررة، يظهر مسحوق داكن يسيل من حافة الوصلة.\n\nالثقوب التي استطالت، والشقوق الشعاعية الخارجة من حافة الثقب، والبراغي المنحنية أو المتآكلة، والمسمار الفاصل (Cotter pin, ATA 20) الناقص.\n\nإن شككت في شق فاستعمل الفحص غير الإتلافي (NDI, ATA 51) بالطريقة التي يحددها الدليل، كالتيارات الدوامية في E034. والبرغي يُستبدل بالعُدد المحددة في كتالوج القطع، ويُشد بالعزم الذي يحدده الدليل، ولا نذكر هنا قيماً."
+   "heading_en": "The fittings and bolts",
+   "text": "افحص كل وصلة تثبيت بعد إزالة أغطيتها الانسيابية، وابحث عن:\n\nالتآكل الغلفاني (Galvanic corrosion, ATA 51) حول البراغي الفولاذية في الوصلات الألومنيوم، ويظهر انتفاخاً في الطلاء أو مسحوقاً أبيض.\n\nالتآكل الاحتكاكي (Fretting corrosion, ATA 51): حين يتحرك سطحان متلامسان حركة صغيرة متكررة، يظهر مسحوق داكن يسيل من حافة الوصلة.\n\nالثقوب التي استطالت، والشقوق الشعاعية الخارجة من حافة الثقب، والبراغي المنحنية أو المتآكلة، والمسمار الفاصل (Cotter pin, ATA 20) الناقص.\n\nإن شككت في شق فاستعمل الفحص غير الإتلافي (NDI, ATA 51) بالطريقة التي يحددها الدليل، كالتيارات الدوامية في E034. والبرغي يُستبدل بالعُدد المحددة في كتالوج القطع، ويُشد بالعزم الذي يحدده الدليل، ولا نذكر هنا قيماً.",
+   "text_en": "Inspect each attach fitting after removing its fairings, and look for:\n\nGalvanic corrosion (ATA 51) around steel bolts in aluminum fittings; it shows as blistering in the paint or a white powder.\n\nFretting corrosion: when two surfaces in contact make small, repeated movements, a dark powder appears, running from the edge of the fitting.\n\nElongated holes, radial cracks running out from the edge of a hole, bent or corroded bolts, and a missing cotter pin (ATA 20).\n\nIf you suspect a crack, use nondestructive inspection by the method the manual specifies, such as eddy current in E034. A bolt is replaced with the hardware specified in the parts catalog and torqued to the value the manual specifies; we give no values here."
   },
   {
    "type": "text",
    "heading": "العارضة العابرة في سقف المقصورة",
-   "text": "العارضة العابرة مخفية فوق بطانة السقف والألواح الداخلية. الماء الذي يتسرب من موانع الزجاج الأمامي والأبواب أو من فتحات التهوية قد يصل إليها ويبقى. وقد نشرت سلطة الطيران المدني الأسترالية نشرة صلاحية عن تآكل العارضة العابرة في طائرات 172، حسب بحث سابق قيد التحقق، وتتناول برامج الفحص الإضافي للطائرات المتقادمة هذه المنطقة كما في E018.\n\nلفحصها تُزال البطانة أو الألواح التي يحددها الدليل، ثم تُفحص العارضة ووصلاتها بإضاءة جيدة ومرآة. يشرح الفصل 6 من AC 43.13 التعرف على التآكل وإزالته وحماية المعدن بعده، أما التآكل الذي تجاوز حدود الدليل في هذه العارضة فيُرفع إلى الصانع أو يُصلح ببيانات معتمدة."
+   "heading_en": "The carry-through spar in the cabin roof",
+   "text": "العارضة العابرة مخفية فوق بطانة السقف والألواح الداخلية. الماء الذي يتسرب من موانع الزجاج الأمامي والأبواب أو من فتحات التهوية قد يصل إليها ويبقى. وقد نشرت سلطة الطيران المدني الأسترالية نشرة صلاحية عن تآكل العارضة العابرة في طائرات 172، حسب بحث سابق قيد التحقق، وتتناول برامج الفحص الإضافي للطائرات المتقادمة هذه المنطقة كما في E018.\n\nلفحصها تُزال البطانة أو الألواح التي يحددها الدليل، ثم تُفحص العارضة ووصلاتها بإضاءة جيدة ومرآة. يشرح الفصل 6 من AC 43.13 التعرف على التآكل وإزالته وحماية المعدن بعده، أما التآكل الذي تجاوز حدود الدليل في هذه العارضة فيُرفع إلى الصانع أو يُصلح ببيانات معتمدة.",
+   "text_en": "The carry-through spar is hidden above the headliner and the interior panels. Water that leaks past the windshield and door seals or through the air vents may reach it and stay there. The Australian Civil Aviation Safety Authority has published an airworthiness bulletin on carry-through spar corrosion in 172 aircraft, according to earlier research that is still being verified, and the supplemental inspection programs for aging aircraft cover this area, as in E018.\n\nTo inspect it, the headliner or the panels specified by the manual are removed, and then the spar and its attachments are inspected with good lighting and a mirror. Chapter 6 of AC 43.13 explains how to identify corrosion, remove it and protect the metal afterward; corrosion in this spar that exceeds the manual's limits is referred to the manufacturer or repaired with approved data."
   },
   {
    "type": "steps",
    "title": "تسلسل الفحص",
+   "title_en": "Inspection sequence",
    "items": [
     "راجع السجلات وتوجيهات صلاحية الطيران ونشرات الخدمة التي تخص الدعامات والعارضة العابرة لرقمك التسلسلي.",
     "أزل الأغطية الانسيابية عند طرفي الدعامة، ونظّف الوصلات بما يسمح به الدليل.",
@@ -58,28 +86,44 @@
     "افحص الدعامة على طولها، وتأكد أن فتحات تصريفها مفتوحة، واستعمل طريقة الفحص الداخلي التي يحددها الدليل إن وُجدت.",
     "من داخل المقصورة أزل الألواح المحددة، وافحص العارضة العابرة ووصلات العارضتين، وابحث عن آثار ماء.",
     "سجّل ما وجدت، وأعد الألواح والأغطية، وتأكد أن موانع التسرب في الأبواب والزجاج سليمة."
+   ],
+   "items_en": [
+    "Review the records, the airworthiness directives and the service bulletins that concern the struts and the carry-through spar for your serial number.",
+    "Remove the fairings at both ends of the strut, and clean the fittings using only what the manual allows.",
+    "Inspect the bolts, nuts, cotter pins, holes and fittings for cracks, corrosion and dark powder.",
+    "Inspect the strut along its length, make sure its drain holes are open, and use the internal inspection method the manual specifies, if there is one.",
+    "From inside the cabin, remove the specified panels, inspect the carry-through spar and the spar attachments, and look for traces of water.",
+    "Record your findings, reinstall the panels and fairings, and make sure the door and window seals are in good condition."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "اسند الجناح قبل أي فك",
-   "text": "لا تفك برغياً من وصلة دعامة أو وصلة جناح دون إسناد الجناح بالحوامل التي يحددها الدليل؛ قد يسقط الجناح أو يلتوي. ولا تُترك صامولة وصلة أساسية بلا قفل. هذا الدرس للاستخدام التعليمي فقط، والإجراء والقيم في دليل الصيانة."
+   "title_en": "Support the wing before any disassembly",
+   "text": "لا تفك برغياً من وصلة دعامة أو وصلة جناح دون إسناد الجناح بالحوامل التي يحددها الدليل؛ قد يسقط الجناح أو يلتوي. ولا تُترك صامولة وصلة أساسية بلا قفل. هذا الدرس للاستخدام التعليمي فقط، والإجراء والقيم في دليل الصيانة.",
+   "text_en": "Do not remove a bolt from a strut fitting or a wing fitting without supporting the wing with the stands the manual specifies; the wing may fall or twist. Never leave the nut on a primary fitting without its locking device. This lesson is for educational use only; the procedure and the values are in the maintenance manual."
   },
   {
    "type": "check",
    "q_ar": "لاحظت أثراً داكناً كالمسحوق يسيل من حافة الوصلة السفلية للدعامة على الطلاء. ماذا يعني غالباً؟",
-   "a_ar": "تآكلاً احتكاكياً من حركة صغيرة متكررة بين السطحين، وقد يدل على ارتخاء أو تآكل في البرغي أو الثقب. أسند الجناح، ثم أفك الوصلة حسب الدليل وأفحص الثقب والبرغي."
+   "q_en": "You notice a dark, powder-like trace running onto the paint from the edge of the strut's lower fitting. What does it most likely mean?",
+   "a_ar": "تآكلاً احتكاكياً من حركة صغيرة متكررة بين السطحين، وقد يدل على ارتخاء أو تآكل في البرغي أو الثقب. أسند الجناح، ثم أفك الوصلة حسب الدليل وأفحص الثقب والبرغي.",
+   "a_en": "Fretting corrosion from small, repeated movement between the two surfaces, and it may indicate looseness or wear in the bolt or the hole. I support the wing, then take the joint apart according to the manual and inspect the hole and the bolt."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الاكتفاء بالنظر إلى الدعامة من الخارج.\n\nثانياً: ترك العارضة العابرة خارج الفحص لأنها «داخل المقصورة».\n\nثالثاً: مسح الأثر الداكن حول الوصلة واعتباره اتساخاً.\n\nرابعاً: استبدال برغي وصلة ببرغي من الرف لا يطابق المواصفة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الاكتفاء بالنظر إلى الدعامة من الخارج.\n\nثانياً: ترك العارضة العابرة خارج الفحص لأنها «داخل المقصورة».\n\nثالثاً: مسح الأثر الداكن حول الوصلة واعتباره اتساخاً.\n\nرابعاً: استبدال برغي وصلة ببرغي من الرف لا يطابق المواصفة.",
+   "text_en": "First: only looking at the strut from the outside.\n\nSecond: leaving the carry-through spar out of the inspection because it is “inside the cabin”.\n\nThird: wiping off the dark trace around the fitting and treating it as dirt.\n\nFourth: replacing a fitting bolt with an off-the-shelf bolt that does not match the specification."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "حمل جناح 172 يمر عبر وصلات قليلة: وصلات العارضتين والعارضة العابرة في السقف، ووصلتا الدعامة. الدعامة مشدودة في الطيران ومضغوطة على الأرض، وقد تتآكل من الداخل. افحص الوصلات بعد إزالة أغطيتها، وافتح السقف للعارضة العابرة، وابحث في التوجيهات بالرقم التسلسلي، واسند الجناح قبل أي فك."
+   "heading_en": "Summary",
+   "text": "حمل جناح 172 يمر عبر وصلات قليلة: وصلات العارضتين والعارضة العابرة في السقف، ووصلتا الدعامة. الدعامة مشدودة في الطيران ومضغوطة على الأرض، وقد تتآكل من الداخل. افحص الوصلات بعد إزالة أغطيتها، وافتح السقف للعارضة العابرة، وابحث في التوجيهات بالرقم التسلسلي، واسند الجناح قبل أي فك.",
+   "text_en": "The 172 wing load passes through only a few fittings: the spar attachments and the carry-through spar in the roof, and the two strut fittings. The strut is in tension in flight and in compression on the ground, and it can corrode from the inside. Inspect the fittings after removing their fairings, open the roof for the carry-through spar, search the directives by serial number, and support the wing before any disassembly."
   }
  ],
  "key_terms": [
@@ -99,70 +143,131 @@
  "facts_used": [
   "fuel.per_tank"
  ],
- "parts": ["wing_strut", "wing", "front_spar", "rear_spar", "fuselage", "cabin_door", "windshield", "fuel_tank"],
+ "parts": [
+  "wing_strut",
+  "wing",
+  "front_spar",
+  "rear_spar",
+  "fuselage",
+  "cabin_door",
+  "windshield",
+  "fuel_tank"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "ما حالة دعامة جناح 172 والطائرة واقفة على الأرض وخزاناتها ممتلئة؟",
+   "q_en": "What is the state of the 172 wing strut when the aircraft is standing on the ground with full tanks?",
    "choices_ar": [
     "مشدودة",
     "مضغوطة",
     "بلا أي حمل",
     "ملتوية فقط دون شد أو ضغط"
    ],
+   "choices_en": [
+    "In tension",
+    "In compression",
+    "Carrying no load at all",
+    "Only twisted, without tension or compression"
+   ],
    "answer": 1,
-   "explain_ar": "على الأرض يتدلى وزن الجناح ووقوده، فتدفعه الدعامة إلى الأعلى وهي مضغوطة. وفي الطيران بمعامل حمل موجب تنعكس الحالة فتصبح مشدودة."
+   "explain_ar": "على الأرض يتدلى وزن الجناح ووقوده، فتدفعه الدعامة إلى الأعلى وهي مضغوطة. وفي الطيران بمعامل حمل موجب تنعكس الحالة فتصبح مشدودة.",
+   "explain_en": "On the ground, the weight of the wing and its fuel hangs down, so the strut pushes it upward while in compression. In flight at a positive load factor the situation reverses and the strut is in tension."
   },
   {
    "q_ar": "أين تقع العارضة العابرة في 172؟",
+   "q_en": "Where is the carry-through spar located in the 172?",
    "choices_ar": [
     "تحت أرضية المقصورة",
     "في مخروط الذيل",
     "في سقف المقصورة فوق البطانة",
     "داخل دعامة الجناح"
    ],
+   "choices_en": [
+    "Under the cabin floor",
+    "In the tailcone",
+    "In the cabin roof, above the headliner",
+    "Inside the wing strut"
+   ],
    "answer": 2,
-   "explain_ar": "في الطائرة ذات الجناح العلوي يقع القسم الأوسط في سقف المقصورة، وفيه العارضة العابرة التي تربط الجناحين بالجسم، ولذلك تحتاج إزالة البطانة لفحصها."
+   "explain_ar": "في الطائرة ذات الجناح العلوي يقع القسم الأوسط في سقف المقصورة، وفيه العارضة العابرة التي تربط الجناحين بالجسم، ولذلك تحتاج إزالة البطانة لفحصها.",
+   "explain_en": "In a high-wing aircraft the center section is in the cabin roof, and it contains the carry-through spar that ties the wings to the fuselage; that is why inspecting it requires removing the headliner."
   },
   {
    "q_ar": "ما العلامة المميزة للتآكل الاحتكاكي عند وصلة تثبيت؟",
+   "q_en": "What is the characteristic sign of fretting corrosion at an attach fitting?",
    "choices_ar": [
     "مسحوق داكن يسيل من حافة الوصلة نتيجة حركة صغيرة متكررة",
     "خيوط دقيقة تحت الطلاء تبدأ من حافة لوح",
     "صدأ أحمر على سطح الألومنيوم",
     "تشقق شعري في سطح بلاستيكي"
    ],
+   "choices_en": [
+    "A dark powder running from the edge of the fitting, caused by small, repeated movement",
+    "Fine threads under the paint starting from the edge of a panel",
+    "Red rust on the aluminum surface",
+    "Crazing in a plastic surface"
+   ],
    "answer": 0,
-   "explain_ar": "التآكل الاحتكاكي ينتج عن حركة صغيرة متكررة بين سطحين متلامسين، ويترك مسحوقاً داكناً. الخيوط تحت الطلاء تآكل خيطي، والتشقق الشعري عيب في البلاستيك، والألومنيوم لا يصدأ صدأً أحمر."
+   "explain_ar": "التآكل الاحتكاكي ينتج عن حركة صغيرة متكررة بين سطحين متلامسين، ويترك مسحوقاً داكناً. الخيوط تحت الطلاء تآكل خيطي، والتشقق الشعري عيب في البلاستيك، والألومنيوم لا يصدأ صدأً أحمر.",
+   "explain_en": "Fretting corrosion results from small, repeated movement between two surfaces in contact, and it leaves a dark powder. Threads under the paint are filiform corrosion, crazing is a defect in plastic, and aluminum does not form red rust."
   },
   {
    "q_ar": "لماذا يهمك تسرب الماء من مانع الزجاج الأمامي عند فحص الهيكل؟",
+   "q_en": "Why does a water leak at the windshield seal matter to you when inspecting the structure?",
    "choices_ar": [
     "لأنه يغيّر وزن الطائرة تغييراً كبيراً",
     "لأنه يسبب تشقق الزجاج مباشرة",
     "لأنه يدخل خزان الوقود",
     "لأنه قد يصل إلى العارضة العابرة المخفية فيسبب تآكلها"
    ],
+   "choices_en": [
+    "Because it changes the weight of the aircraft significantly",
+    "Because it cracks the windshield directly",
+    "Because it enters the fuel tank",
+    "Because it may reach the hidden carry-through spar and corrode it"
+   ],
    "answer": 3,
-   "explain_ar": "الماء الذي يتسرب إلى أعلى المقصورة قد يبقى حول العارضة العابرة فوق البطانة، حيث لا يُرى، فيتآكل جزء أساسي من مسار حمل الجناح."
+   "explain_ar": "الماء الذي يتسرب إلى أعلى المقصورة قد يبقى حول العارضة العابرة فوق البطانة، حيث لا يُرى، فيتآكل جزء أساسي من مسار حمل الجناح.",
+   "explain_en": "Water that leaks into the top of the cabin may stay around the carry-through spar above the headliner, where it cannot be seen, and corrode a primary part of the wing load path."
   },
   {
    "q_ar": "تريد فك برغي الوصلة العليا للدعامة لفحص ثقبه. ما الذي يجب قبل ذلك؟",
+   "q_en": "You want to remove the bolt of the strut's upper fitting to inspect its hole. What must be done first?",
    "choices_ar": [
     "تعبئة خزانات الوقود لتثبيت الجناح بثقلها",
     "إسناد الجناح بالحوامل التي يحددها الدليل",
     "إزالة الطلاء عن الدعامة كلها",
     "فك الجنيح من الجناح أولاً"
    ],
+   "choices_en": [
+    "Fill the fuel tanks so their weight holds the wing steady",
+    "Support the wing with the stands the manual specifies",
+    "Strip the paint from the whole strut",
+    "Remove the aileron from the wing first"
+   ],
    "answer": 1,
-   "explain_ar": "الدعامة جزء من مسار حمل الجناح، وفك برغيها دون إسناد قد يُسقط الجناح أو يلويه. وتعبئة الخزانات تزيد الحمل بدل أن تثبته."
+   "explain_ar": "الدعامة جزء من مسار حمل الجناح، وفك برغيها دون إسناد قد يُسقط الجناح أو يلويه. وتعبئة الخزانات تزيد الحمل بدل أن تثبته.",
+   "explain_en": "The strut is part of the wing load path, and removing its bolt without support may drop or twist the wing. Filling the tanks adds load instead of holding the wing steady."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "AC43.13", "loc": "Chapter 6"},
-  {"id": "GEN", "loc": "Chapter 8"},
-  {"id": "CASA-57", "loc": ""}
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "CASA-57",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -134,7 +134,8 @@ function ilN(n,one,two,few,many){ return IL.lang==="en"?(n+" "+(ilT(n===1?one:ma
 /* ---- DOM translation ---- */
 function ilSkipEl(e){ return IL_SKIPTAG.has(e.tagName)||e.hasAttribute("data-il-skip"); }
 function ilTextNode(n){
-  const s=n.data; if(!s||!IL_AR.test(s)) return;
+  const s=n.data; if(!s) return;
+  if(!IL_AR.test(s)){ const p=n.parentNode; if(p&&p.nodeType===1&&p.hasAttribute("data-il-dup")&&p.matches(".en,.len")) ilDupSub(p); return; }   /* a sub-line given new English: hidden again only if it still repeats its title */
   const r=IL.tn.get(n); if(r&&r.en===s) return;
   const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s), t=ilTrans(ilC(m[2]),false);
   if(t==null){ if(IL.miss) IL.miss.add(ilC(m[2])); return; }
@@ -145,9 +146,21 @@ function ilDup(n){
   const p=n.parentNode, eq=(a,b)=>a.trim().toLowerCase()===b.trim().toLowerCase(); if(!p||p.nodeType!==1||!p.matches) return;
   /* a book's name translated over a sub-line already in English (nothing in it to translate, so the check below never runs for it) */
   if(p.matches(".lbk b")){ const nx=p.nextElementSibling; if(nx&&nx.matches("small")&&eq(nx.textContent,p.textContent)) nx.setAttribute("data-il-dup",""); return; }
-  if(!p.matches(".en,.len,.lbk small,.sub,.uiEn")) return;
+  if(!p.matches(".en,.len,.lbk small,.sub,.uiEn")){
+    /* a title translated over its English sub-line (a part card's #cTitle over #cEn, a lesson's header h3 over .len): the sub-line is
+       already English, so nothing in it is translated and the check below never runs for it */
+    const sb=p.nextElementSibling&&p.nextElementSibling.matches(".en,.len")?p.nextElementSibling:p.parentElement&&p.parentElement.matches(".lhrow")&&p.matches("h2,h3")?p.parentElement.nextElementSibling:null;
+    if(sb&&sb.matches(".en,.len")) ilDupSub(sb);
+    return;
+  }
   const pv=p.previousElementSibling; if(!pv) return;
   if(eq(pv.textContent,n.data)) p.setAttribute("data-il-dup","");
+}
+/* the title a sub-line (.en, .len) sits under: the element before it, or the heading of a lesson header's .lhrow (h3 + the star button);
+   the sub-line is hidden when it repeats that title, shown again when it no longer does (the card or the header was filled anew) */
+function ilDupSub(sb){
+  const pv=sb.previousElementSibling, t=pv&&pv.matches(".lhrow")?pv.querySelector("h2,h3"):pv;
+  if(t&&sb.textContent.trim()&&t.textContent.trim().toLowerCase()===sb.textContent.trim().toLowerCase()) sb.setAttribute("data-il-dup",""); else sb.removeAttribute("data-il-dup");
 }
 function ilAttrs(e){
   for(let i=0;i<IL_ATTRS.length;i++){ const a=IL_ATTRS[i]; const v=e.getAttribute(a); if(v&&IL_AR.test(v)) ilAttr(e,a,v); }
@@ -254,7 +267,11 @@ html[lang="en"] [data-il-dup]{display:none!important}
 html[lang="en"] :is(p,li,h1,h2,h3,h4,h5,td,th,label,summary,dd,dt,small,em,.status,.en){unicode-bidi:plaintext}
 html[lang="en"] .uiPeekBack svg,html[lang="en"] .uiGoI svg,html[lang="en"] .uiGo,html[lang="en"] .uiBk svg{transform:scaleX(-1)}
 html[lang="en"] .uiCl{animation-name:uiDriftR}
-html[lang="en"] .tsub button#t-ckpt::after{content:"New"}`;
+html[lang="en"] .tsub button#t-ckpt::after{content:"New"}
+@media (max-width:999px){html[lang="en"] .bobw,html[lang="en"] .bobcap{left:auto;right:max(10px,env(safe-area-inset-right))}html[lang="en"] .bobw{align-items:flex-end}
+html[lang="en"] .bobtab{left:auto;right:max(8px,env(safe-area-inset-right))}html[lang="en"] .bobcap{border-radius:16px 16px 4px 16px}}`;
+/* (the last rule: without the side rail, Maysaloon's corner button sits on the end side of a line, bottom right in English, as it sits
+   bottom left in Arabic: bottom left it covered the first words of the English line under it, «Make» of a checklist step) */
 function ilCss(){
   if(!document.getElementById("ilStyleBtn")){ const s=document.createElement("style"); s.id="ilStyleBtn"; s.textContent=IL_CSS_BTN; document.head.appendChild(s); }
   if(IL.lang==="en"&&!document.getElementById("ilStyleEn")){ const s=document.createElement("style"); s.id="ilStyleEn"; s.textContent=IL_CSS_EN+(typeof IL_CSS_X!=="undefined"?IL_CSS_X:""); document.head.appendChild(s); }

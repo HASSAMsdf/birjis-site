@@ -71,11 +71,23 @@
    "minLength": 5,
    "maxLength": 160
   },
+  "function_en": {
+   "type": "string",
+   "minLength": 1
+  },
   "description_ar": {
    "type": "string",
    "minLength": 1
   },
+  "description_en": {
+   "type": "string",
+   "minLength": 1
+  },
   "location_ar": {
+   "type": "string",
+   "minLength": 1
+  },
+  "location_en": {
    "type": "string",
    "minLength": 1
   },
@@ -130,7 +142,21 @@
     "minLength": 1
    }
   },
+  "inspection_en": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
   "pilot_notes_ar": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "pilot_notes_en": {
    "type": "array",
    "items": {
     "type": "string",
@@ -144,7 +170,21 @@
     "minLength": 1
    }
   },
+  "materials_en": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
   "fasteners_ar": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "fasteners_en": {
    "type": "array",
    "items": {
     "type": "string",

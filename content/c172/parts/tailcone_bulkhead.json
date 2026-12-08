@@ -7,8 +7,11 @@
  "name_ar": "الحاجز (حاجز مخروط الذيل)",
  "name_en": "Bulkhead (tailcone bulkhead)",
  "function_ar": "إطار عرضي داخل مخروط الذيل يحفظ شكل الجسم، ويستقبل أحمال المثبتين ويسند بكرات كابلات التحكم.",
+ "function_en": "A transverse frame inside the tailcone that keeps the fuselage in shape, takes the loads from the two stabilizers, and supports the control cable pulleys.",
  "description_ar": "الحاجز (Bulkhead, ATA 53) عضو عرضي يقطع جسم الطائرة، وتتتابع الحواجز داخل مخروط الذيل ويصغر مقطعها كلما اتجهنا إلى الخلف. تربط بينها المقويات الطولية والقشرة، فتكوّن معها بنية شبه أحادية القشرة تحمل الذيل. الحواجز الخلفية أقواها، لأن عليها نقاط تثبيت المثبت الأفقي (Horizontal stabilizer, ATA 55) والمثبت العمودي (Vertical stabilizer, ATA 55)، ومنها تدخل أحمال الذيل إلى الجسم. وتُثبت على بعض الحواجز بكرات وأدلة تمر عليها كابلات دفتي الارتفاع والاتجاه ولسان الموازنة، فالضرر في حاجز قد يمس هذه الكابلات أيضاً. والحاجز مخفي تحت القشرة، فلا يُرى إلا من ألواح الوصول أو من داخل حجرة الأمتعة الخلفية. مثال من التدريب: طالب يرفع الأنف كثيراً في التسوية فيلمس أسفل الذيل المدرج بصوت خفيف وخدش صغير. لكن الصدمة قد تنتقل إلى الحواجز الخلفية ونقاط تثبيت المثبتين، فيُفحص ما تحت القشرة حسب الدليل قبل الطيران التالي، لا الخدش وحده.",
+ "description_en": "The bulkhead (ATA 53) is a transverse member across the fuselage; the bulkheads follow one another inside the tailcone, their cross-section getting smaller toward the rear. The stringers and the skin link them together, forming with them the semi-monocoque structure that carries the tail. The aft bulkheads are the strongest, because they carry the attachment points for the horizontal stabilizer (ATA 55) and the vertical stabilizer (ATA 55), and the tail loads enter the fuselage through them. Some bulkheads carry pulleys and fairleads over which the elevator, rudder and trim tab cables pass, so damage to a bulkhead may affect these cables as well. The bulkhead is hidden under the skin, so it can only be seen through the access panels or from inside the rear baggage compartment. A training example: a student raises the nose too much in the flare, and the bottom of the tail touches the runway with a light sound and leaves a small scratch. But the impact may have traveled to the aft bulkheads and the stabilizer attachment points, so what lies under the skin is inspected per the manual before the next flight, not just the scratch.",
  "location_ar": "داخل مخروط الذيل خلف حجرة الأمتعة، حواجز متتابعة حتى نقاط تثبيت المثبتين. في المجسم تظهر تخطيطياً داخل الجسم.",
+ "location_en": "Inside the tailcone behind the baggage compartment: a series of bulkheads up to the stabilizer attachment points. In the model they are shown schematically inside the fuselage.",
  "mesh_nodes": [
   "tailcone_bulkhead"
  ],
@@ -33,13 +36,24 @@
  "inspection_ar": [
   "من ألواح الوصول افحص الحواجز الخلفية ونقاط تثبيت المثبتين بحثاً عن الشقوق والتجعد والبراغي المرتخية.",
   "بعد أي اصطدام للذيل بالمدرج افحص الحواجز ونقاط التثبيت والكابلات والبكرات حسب الدليل قبل الطيران، ولو كان الخدش الخارجي صغيراً.",
-  "تأكد أن البكرات والأدلة المثبتة على الحواجز تدور بحرية، وأن الكابلات لا تحتك بحافة الحاجز.",
+  "تأكد أن البكرات المثبتة على الحواجز تدور بحرية، وأن الكابلات تمر في الأدلة بحرية، ولا تحتك بحافة الحاجز.",
   "ابحث عن التآكل في أسفل الحواجز حيث يتجمع الغبار والرطوبة داخل مخروط الذيل.",
   "عند إسناد الذيل استعمل حامل الذيل والنقاط التي يحددها الدليل، لا أطراف المثبت."
+ ],
+ "inspection_en": [
+  "Through the access panels, inspect the aft bulkheads and the stabilizer attachment points for cracks, wrinkling and loose bolts.",
+  "After any tail strike on the runway, inspect the bulkheads, the attachment points, the cables and the pulleys per the manual before flight, even if the external scratch is small.",
+  "Make sure the pulleys mounted on the bulkheads turn freely and the cables run freely through the fairleads, and that the cables do not rub against the edge of a bulkhead.",
+  "Look for corrosion at the bottom of the bulkheads, where dust and moisture collect inside the tailcone.",
+  "When supporting the tail, use the tail stand and the points the manual specifies, not the stabilizer tips."
  ],
  "pilot_notes_ar": [
   "إن لمس الذيل المدرج في الإقلاع أو الهبوط فأبلغ الصيانة ولا تطِر قبل الفحص، فالضرر الحقيقي قد يكون داخلياً.",
   "عند تحريك الطائرة على الأرض لا تضغط على أطراف المثبت الأفقي أو على الدفات؛ اتبع دليل طائرتك في نقاط المناولة."
+ ],
+ "pilot_notes_en": [
+  "If the tail touches the runway on takeoff or landing, report it to maintenance and do not fly before it is inspected, because the real damage may be internal.",
+  "When moving the airplane on the ground, do not push on the horizontal stabilizer tips or on the control surfaces; follow your airplane's manual for the handling points."
  ],
  "related": [
   "fuselage",

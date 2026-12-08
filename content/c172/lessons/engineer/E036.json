@@ -6,7 +6,10 @@
  "order": 36,
  "title_ar": "مواد الطائرات ومواصفات القطع",
  "title_en": "Aircraft materials and hardware specs",
- "ata": ["20", "51"],
+ "ata": [
+  "20",
+  "51"
+ ],
  "level": "intermediate",
  "duration_min": 14,
  "objectives_ar": [
@@ -15,69 +18,105 @@
   "أن يميّز استعمالات الفولاذ والمواد المركبة والبلاستيك والمطاط في طائرة مثل 172S.",
   "أن يطبّق قاعدة المواصفة والتتبع: لا مادة ولا قطعة دون مواصفة معروفة ومصدر موثق وبيانات تسمح بها."
  ],
+ "objectives_en": [
+  "Explain the material properties on which the designer bases a choice: strength, hardness, ductility, fatigue strength and weight.",
+  "Read an aluminum alloy designation and its temper designation, and recognize clad aluminum.",
+  "Distinguish the uses of steel, composite materials, plastics and rubber on an aircraft such as the 172S.",
+  "Apply the rule of specification and traceability: no material or part without a known specification, a documented source and data that allows it."
+ ],
  "summary_ar": "المواد التي تُبنى منها طائرة مثل سيسنا 172S: سبائك الألومنيوم وتسمياتها وحالات معالجتها، والألومنيوم المكسو، والفولاذ، والمواد المركبة والبلاستيك والمطاط، والمعالجة الحرارية والصلادة، ولماذا لا تُستعمل مادة أو قطعة دون مواصفة ومصدر موثق.",
+ "summary_en": "The materials an aircraft such as the Cessna 172S is built from: aluminum alloys, their designations and tempers, clad aluminum, steel, composite materials, plastics and rubber, heat treatment and hardness, and why no material or part is used without a specification and a documented source.",
  "body": [
   {
    "type": "text",
    "heading": "لوحان متشابهان",
-   "text": "في رف الورشة لوحا ألومنيوم بالسماكة واللون نفسيهما. أحدهما سبيكة قوية معالجة حرارياً، والآخر سبيكة لينة تصلح لغطاء غير حامل. إن صُنع لوح تقوية لإصلاح هيكلي من اللوح الخطأ، فسيبدو الإصلاح ممتازاً، لكنه لن يحمل ما صُمم له. في الطائرة لا تكفي العين؛ المادة تُعرف بمواصفتها."
+   "heading_en": "Two similar sheets",
+   "text": "في رف الورشة لوحا ألومنيوم بالسماكة واللون نفسيهما. أحدهما سبيكة قوية معالجة حرارياً، والآخر سبيكة لينة تصلح لغطاء غير حامل. إن صُنع لوح تقوية لإصلاح هيكلي من اللوح الخطأ، فسيبدو الإصلاح ممتازاً، لكنه لن يحمل ما صُمم له. في الطائرة لا تكفي العين؛ المادة تُعرف بمواصفتها.",
+   "text_en": "On the shop rack are two aluminum sheets of the same thickness and color. One is a strong, heat-treated alloy, and the other a soft alloy suitable for a nonstructural cover. If a doubler for a structural repair is made from the wrong sheet, the repair will look excellent, but it will not carry what it was designed for. On an aircraft the eye is not enough; a material is known by its specification."
   },
   {
    "type": "text",
    "heading": "ماذا يريد المصمم من المادة؟",
-   "text": "يصف كتاب المهندس العام خصائص يوازن بينها المصمم: المتانة في الشد والضغط والقص، والصلادة أي مقاومة الخدش والتشوه، والمطيلية أي قابلية التشكيل دون تشقق، والمرونة أي العودة إلى الشكل بعد زوال الحمل، والمتانة أمام الصدمة، ومقاومة التعب المعدني (Metal fatigue, ATA 51) تحت الأحمال المتكررة، والموصلية، والوزن. لا توجد مادة تجمعها كلها، فيختار المصمم لكل قطعة ما يناسب حملها وبيئتها."
+   "heading_en": "What does the designer want from a material?",
+   "text": "يصف كتاب المهندس العام خصائص يوازن بينها المصمم: المتانة في الشد والضغط والقص، والصلادة أي مقاومة الخدش والتشوه، والمطيلية أي قابلية التشكيل دون تشقق، والمرونة أي العودة إلى الشكل بعد زوال الحمل، والمتانة أمام الصدمة، ومقاومة التعب المعدني (Metal fatigue, ATA 51) تحت الأحمال المتكررة، والموصلية، والوزن. لا توجد مادة تجمعها كلها، فيختار المصمم لكل قطعة ما يناسب حملها وبيئتها.",
+   "text_en": "The Aviation Maintenance Technician Handbook—General describes properties the designer balances: strength in tension, compression and shear; hardness, meaning resistance to scratching and deformation; ductility, meaning the ability to be formed without cracking; elasticity, meaning the return to shape once the load is removed; toughness against impact; resistance to metal fatigue (ATA 51) under repeated loads; conductivity; and weight. No material combines them all, so the designer chooses for each part what suits its load and environment."
   },
   {
    "type": "text",
    "heading": "سبائك الألومنيوم",
-   "text": "سبيكة الألومنيوم (Aluminum alloy, ATA 51) هي المادة الأساسية في هيكل 172S. تُسمى السبائك المشكّلة بأربعة أرقام، أولها يدل على العنصر الرئيسي المضاف: 1xxx ألومنيوم نقي، و2xxx نحاس مثل 2024 القوية المقاومة للتعب والضعيفة أمام التآكل، و3xxx منغنيز، و4xxx سيليكون، و5xxx مغنيسيوم، و6xxx مغنيسيوم وسيليكون مثل 6061 القابلة للحام، و7xxx زنك مثل 7075 الأقوى.\n\nبعد الرقم شرطة ورمز حالة المعالجة (Temper designation, ATA 51): O للمادة الملدّنة اللينة، وH للمقسّاة بالتشغيل على البارد، وT للمعالجة حرارياً بأرقام تفصّل الطريقة. مثلاً 2024-T3 معالجة بالمحلول ثم مشغّلة على البارد، و6061-T6 معالجة بالمحلول ثم مُعتّقة صناعياً.\n\nوالألومنيوم المكسو (Alclad, ATA 51) سبيكة قوية على وجهيها طبقة رقيقة من ألومنيوم نقي تقاوم التآكل. لذلك لا تكشطها بلا داعٍ، كما رأيت في E033."
+   "heading_en": "Aluminum alloys",
+   "text": "سبيكة الألومنيوم (Aluminum alloy, ATA 51) هي المادة الأساسية في هيكل 172S. تُسمى السبائك المشكّلة بأربعة أرقام، أولها يدل على العنصر الرئيسي المضاف: 1xxx ألومنيوم نقي، و2xxx نحاس مثل 2024 القوية المقاومة للتعب والضعيفة أمام التآكل، و3xxx منغنيز، و4xxx سيليكون، و5xxx مغنيسيوم، و6xxx مغنيسيوم وسيليكون مثل 6061 القابلة للحام، و7xxx زنك مثل 7075 الأقوى.\n\nبعد الرقم شرطة ورمز حالة المعالجة (Temper designation, ATA 51): O للمادة الملدّنة اللينة، وH للمقسّاة بالتشغيل على البارد، وT للمعالجة حرارياً بأرقام تفصّل الطريقة. مثلاً 2024-T3 معالجة بالمحلول ثم مشغّلة على البارد، و6061-T6 معالجة بالمحلول ثم مُعتّقة صناعياً.\n\nوالألومنيوم المكسو (Alclad, ATA 51) سبيكة قوية على وجهيها طبقة رقيقة من ألومنيوم نقي تقاوم التآكل. لذلك لا تكشطها بلا داعٍ، كما رأيت في E033.",
+   "text_en": "Aluminum alloy is the basic material of the 172S structure. Wrought alloys are designated by four digits, the first of which indicates the main added element: 1xxx pure aluminum; 2xxx copper, such as 2024, strong and fatigue-resistant but with poor corrosion resistance; 3xxx manganese; 4xxx silicon; 5xxx magnesium; 6xxx magnesium and silicon, such as the weldable 6061; and 7xxx zinc, such as 7075, the strongest.\n\nAfter the number come a dash and the temper designation: O for annealed, soft material; H for strain-hardened by cold working; and T for heat-treated, with digits that detail the method. For example, 2024-T3 is solution heat-treated and then cold-worked, and 6061-T6 is solution heat-treated and then artificially aged.\n\nClad aluminum, known as Alclad, is a strong alloy with a thin layer of pure aluminum on both faces that resists corrosion. So do not abrade it unnecessarily, as you saw in E033."
   },
   {
    "type": "text",
    "heading": "الفولاذ والمعادن الأخرى",
-   "text": "يُسمى الفولاذ أيضاً بأرقام يدل أولها على نوعه، وسلسلة 41xx من فولاذ الكروم والموليبدنوم شائعة في الأنابيب الملحومة، كقواعد المحركات، وفي الوصلات. وأرجل جهاز الهبوط الرئيسي في 172S من فولاذ نابضي. والفولاذ المقاوم للصدأ حيث الحرارة والتآكل.\n\nوالتيتانيوم قوي خفيف يتحمل الحرارة. والمغنيسيوم خفيف جداً لكنه سريع التآكل وقابل للاشتعال على شكل برادة. والنحاس وسبائكه للأسلاك والجلب والمحامل."
+   "heading_en": "Steel and other metals",
+   "text": "يُسمى الفولاذ أيضاً بأرقام يدل أولها على نوعه، وسلسلة 41xx من فولاذ الكروم والموليبدنوم شائعة في الأنابيب الملحومة، كقواعد المحركات، وفي الوصلات. وأرجل جهاز الهبوط الرئيسي في 172S من فولاذ نابضي. والفولاذ المقاوم للصدأ حيث الحرارة والتآكل.\n\nوالتيتانيوم قوي خفيف يتحمل الحرارة. والمغنيسيوم خفيف جداً لكنه سريع التآكل وقابل للاشتعال على شكل برادة. والنحاس وسبائكه للأسلاك والجلب والمحامل.",
+   "text_en": "Steel is also designated by numbers, the first of which indicates its type, and the 41xx series of chromium-molybdenum steel is common in welded tubing, such as engine mounts, and in fittings. The main landing gear legs of the 172S are spring steel. Stainless steel is used where there is heat and corrosion.\n\nTitanium is strong, light and tolerates heat. Magnesium is very light, but it corrodes quickly and is flammable in the form of filings. Copper and its alloys are used for wires, bushings and bearings."
   },
   {
    "type": "text",
    "heading": "المعالجة الحرارية والصلادة",
-   "text": "المعالجة الحرارية (Heat treatment, ATA 51) تغيّر خصائص المعدن دون أن تغيّر شكله. في الألومنيوم: معالجة بالمحلول ثم تعتيق يرفع المتانة، أو تلدين يجعله ليناً للتشكيل. وفي الفولاذ: تقسية بالتبريد السريع ثم مراجعة تخفف الهشاشة، وتطبيع يزيل إجهادات اللحام.\n\nلا تُرى حالة المعالجة بالعين. تُعرف من العلامة المطبوعة على المادة الأصلية، وتُتحقق باختبار الصلادة (Hardness test, ATA 51) بطرق مثل روكويل وبرينل، أو بقياس الموصلية بالتيارات الدوامية في الألومنيوم كما في E034. ولهذا لا تُسخّن قطعة ألومنيوم معالجة لتقويمها، ولا تلحم وصلة فولاذية معالجة، إلا بإجراء معتمد؛ الحرارة تغيّر المادة دون أن يظهر ذلك."
+   "heading_en": "Heat treatment and hardness",
+   "text": "المعالجة الحرارية (Heat treatment, ATA 51) تغيّر خصائص المعدن دون أن تغيّر شكله. في الألومنيوم: معالجة بالمحلول ثم تعتيق يرفع المتانة، أو تلدين يجعله ليناً للتشكيل. وفي الفولاذ: تقسية بالتبريد السريع ثم مراجعة تخفف الهشاشة، وتطبيع يزيل إجهادات اللحام.\n\nلا تُرى حالة المعالجة بالعين. تُعرف من العلامة المطبوعة على المادة الأصلية، وتُتحقق باختبار الصلادة (Hardness test, ATA 51) بطرق مثل روكويل وبرينل، أو بقياس الموصلية بالتيارات الدوامية في الألومنيوم كما في E034. ولهذا لا تُسخّن قطعة ألومنيوم معالجة لتقويمها، ولا تلحم وصلة فولاذية معالجة، إلا بإجراء معتمد؛ الحرارة تغيّر المادة دون أن يظهر ذلك.",
+   "text_en": "Heat treatment changes the properties of a metal without changing its shape. In aluminum: solution treatment followed by aging raises strength, and annealing makes it soft for forming. In steel: hardening by rapid quenching followed by tempering, which reduces brittleness, and normalizing, which removes welding stresses.\n\nThe heat-treat condition cannot be seen with the eye. It is known from the marking printed on the original material, and verified by a hardness test using methods such as Rockwell and Brinell, or by measuring conductivity with eddy current in aluminum, as in E034. That is why a heat-treated aluminum part is not heated to straighten it, and a heat-treated steel joint is not welded, except with an approved procedure; heat changes the material without it showing."
   },
   {
    "type": "text",
    "heading": "المواد المركبة والبلاستيك والمطاط",
-   "text": "المادة المركبة (Composite material, ATA 51) ألياف، من الزجاج أو الكربون أو غيرهما، في راتنج يربطها. في 172S تظهر في أجزاء غير حاملة مثل أغطية العجلات الانسيابية. عيبها الشائع الانفصال بين الطبقات والتشقق، ويُكشف بالنظر والنقر الخفيف.\n\nالزجاج الأمامي (Windshield, ATA 56) من بلاستيك شفاف يتأثر بالمذيبات والحرارة فيصيبه التشقق الشعري (Crazing, ATA 56)؛ نظّفه بالمواد المسموحة فقط. والمطاط في الموانع والخراطيم يتقادم، ويجب أن يناسب السائل الذي يلامسه."
+   "heading_en": "Composites, plastics and rubber",
+   "text": "المادة المركبة (Composite material, ATA 51) ألياف، من الزجاج أو الكربون أو غيرهما، في راتنج يربطها. في 172S تظهر في أجزاء غير حاملة مثل أغطية العجلات الانسيابية. عيبها الشائع الانفصال بين الطبقات والتشقق، ويُكشف بالنظر والنقر الخفيف.\n\nالزجاج الأمامي (Windshield, ATA 56) من بلاستيك شفاف يتأثر بالمذيبات والحرارة فيصيبه التشقق الشعري (Crazing, ATA 56)؛ نظّفه بالمواد المسموحة فقط. والمطاط في الموانع والخراطيم يتقادم، ويجب أن يناسب السائل الذي يلامسه.",
+   "text_en": "A composite material is fibers, of glass, carbon or others, in a resin that binds them. On the 172S it appears in nonstructural parts such as the streamlined wheel fairings. Its common defects are delamination and cracking, detected by visual inspection and tap testing.\n\nThe windshield (ATA 56) is made of a transparent plastic that is affected by solvents and heat, which cause crazing; clean it only with the permitted materials. The rubber in seals and hoses ages, and must suit the fluid it contacts."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قشرة الجناح الألومنيوم، وقاعدة المحرك الفولاذية، وأرجل جهاز الهبوط، والزجاج الأمامي، وأغطية العجلات",
-   "parts": ["wing_skin", "engine_mount", "main_gear_strut", "windshield", "wheel_fairing"],
+   "label_en": "Show on the aircraft: the aluminum wing skin, the steel engine mount, the landing gear legs, the windshield and the wheel fairings",
+   "parts": [
+    "wing_skin",
+    "engine_mount",
+    "main_gear_strut",
+    "windshield",
+    "wheel_fairing"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "المواصفة والتتبع",
-   "text": "كل مادة وقطعة في الطائرة معرّفة بمواصفة: العُدد القياسية للطائرات (Standard hardware, ATA 20) برموزها كما في E028، والمواد بمواصفات صناعية أو عسكرية تحدد التركيب والحالة والأبعاد. والاستبدال بمادة أو قطعة أخرى لا يجوز إلا بما تسمح به البيانات المعتمدة أو المقبولة: دليل الصانع، أو AC 43.13 حيث يُقبل، أو موافقة هندسية.\n\nوعند الاستلام، تأكد من وثيقة المصدر التي تربط المادة بمواصفتها. في نموذج FAA تُرفق بالقطع عادة وثيقة إفراج مثل Form 8130-3، وقد تختلف الوثائق المقبولة لدى سلطة الطيران المدني العراقية. المادة بلا وثيقة تُعزل، والقطعة المريبة تُعامل كقطعة مشتبه بعدم اعتمادها (Suspected unapproved part, ATA 20)."
+   "heading_en": "Specification and traceability",
+   "text": "كل مادة وقطعة في الطائرة معرّفة بمواصفة: العُدد القياسية للطائرات (Standard hardware, ATA 20) برموزها كما في E028، والمواد بمواصفات صناعية أو عسكرية تحدد التركيب والحالة والأبعاد. والاستبدال بمادة أو قطعة أخرى لا يجوز إلا بما تسمح به البيانات المعتمدة أو المقبولة: دليل الصانع، أو AC 43.13 حيث يُقبل، أو موافقة هندسية.\n\nوعند الاستلام، تأكد من وثيقة المصدر التي تربط المادة بمواصفتها. في نموذج FAA تُرفق بالقطع عادة وثيقة إفراج مثل Form 8130-3، وقد تختلف الوثائق المقبولة لدى سلطة الطيران المدني العراقية. المادة بلا وثيقة تُعزل، والقطعة المريبة تُعامل كقطعة مشتبه بعدم اعتمادها (Suspected unapproved part, ATA 20).",
+   "text_en": "Every material and part on the aircraft is identified by a specification: standard aircraft hardware (ATA 20) by its designations, as in E028, and materials by industry or military specifications that define composition, condition and dimensions. Substituting another material or part is permitted only as allowed by approved or acceptable data: the manufacturer's manual, AC 43.13 where it is acceptable, or an engineering approval.\n\nOn receipt, verify the source document that ties the material to its specification. In the FAA model, parts usually come with a release document such as Form 8130-3, and the documents accepted by the Iraqi Civil Aviation Authority may differ. Material without a document is quarantined, and a questionable part is treated as a suspected unapproved part."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "يبدو مثله ليس دليلاً",
-   "text": "لا تصنع ولا تركّب من مادة لا تعرف سبيكتها وحالتها ومصدرها. وتعامل بحذر مع برادة المغنيسيوم، فهي قابلة للاشتعال ولها مطفأة خاصة. هذا الدرس للاستخدام التعليمي فقط؛ مواد طائرتك وبدائلها المسموحة في دليل الصانع وكتالوج قطعها."
+   "title_en": "“Looks the same” is not proof",
+   "text": "لا تصنع ولا تركّب من مادة لا تعرف سبيكتها وحالتها ومصدرها. وتعامل بحذر مع برادة المغنيسيوم، فهي قابلة للاشتعال ولها مطفأة خاصة. هذا الدرس للاستخدام التعليمي فقط؛ مواد طائرتك وبدائلها المسموحة في دليل الصانع وكتالوج قطعها.",
+   "text_en": "Do not fabricate or install anything from a material whose alloy, condition and source you do not know. Handle magnesium filings with care, because they are flammable and need a special extinguisher. This lesson is for educational use only; your aircraft's materials and their permitted substitutes are in the manufacturer's manual and parts catalog."
   },
   {
    "type": "check",
    "q_ar": "تحتاج لوح تقوية من 2024-T3، ووجدت في الورشة لوحاً بلا علامات يبدو مطابقاً. هل تستعمله؟",
-   "a_ar": "لا. لا أعرف سبيكته ولا حالته، والاختبار في الورشة لا يعطيه مواصفة موثقة. أعزله، وأستعمل مادة متتبعة المصدر بمواصفتها المطلوبة."
+   "q_en": "You need a doubler of 2024-T3, and you find an unmarked sheet in the shop that looks identical. Do you use it?",
+   "a_ar": "لا. لا أعرف سبيكته ولا حالته، والاختبار في الورشة لا يعطيه مواصفة موثقة. أعزله، وأستعمل مادة متتبعة المصدر بمواصفتها المطلوبة.",
+   "a_en": "No. I do not know its alloy or its temper, and a test in the shop does not give it a documented specification. I quarantine it, and use traceable material of the required specification."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الحكم على المادة بالشكل واللون.\n\nثانياً: تسخين قطعة معالجة حرارياً لتقويمها.\n\nثالثاً: كشط الطبقة النقية عن الألومنيوم المكسو.\n\nرابعاً: تنظيف الزجاج الأمامي بمذيب غير مسموح.\n\nخامساً: قبول مادة أو قطعة دون وثيقة مصدر."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الحكم على المادة بالشكل واللون.\n\nثانياً: تسخين قطعة معالجة حرارياً لتقويمها.\n\nثالثاً: كشط الطبقة النقية عن الألومنيوم المكسو.\n\nرابعاً: تنظيف الزجاج الأمامي بمذيب غير مسموح.\n\nخامساً: قبول مادة أو قطعة دون وثيقة مصدر.",
+   "text_en": "First: judging a material by its shape and color.\n\nSecond: heating a heat-treated part to straighten it.\n\nThird: abrading the pure layer off clad aluminum.\n\nFourth: cleaning the windshield with a solvent that is not permitted.\n\nFifth: accepting a material or part without a source document."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "المادة تُختار لخصائصها وتُعرف بمواصفتها. اقرأ تسمية سبيكة الألومنيوم وحالة معالجتها، واحترم الطبقة الواقية في المكسو، وتذكّر أن الحرارة تغيّر المعدن دون أن يظهر ذلك. ولا تستعمل مادة أو قطعة دون مواصفة ومصدر موثق وبيانات تسمح بها."
+   "heading_en": "Summary",
+   "text": "المادة تُختار لخصائصها وتُعرف بمواصفتها. اقرأ تسمية سبيكة الألومنيوم وحالة معالجتها، واحترم الطبقة الواقية في المكسو، وتذكّر أن الحرارة تغيّر المعدن دون أن يظهر ذلك. ولا تستعمل مادة أو قطعة دون مواصفة ومصدر موثق وبيانات تسمح بها.",
+   "text_en": "A material is chosen for its properties and identified by its specification. Read the aluminum alloy designation and its temper, respect the protective layer on clad sheet, and remember that heat changes a metal without it showing. Do not use a material or part without a specification, a documented source and data that allows it."
   }
  ],
  "key_terms": [
@@ -94,69 +133,125 @@
   "crazing"
  ],
  "facts_used": [],
- "parts": ["wing_skin", "engine_mount", "main_gear_strut", "windshield", "wheel_fairing", "fuselage"],
+ "parts": [
+  "wing_skin",
+  "engine_mount",
+  "main_gear_strut",
+  "windshield",
+  "wheel_fairing",
+  "fuselage"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "في تسمية سبيكة ألومنيوم مشكّلة من أربعة أرقام، علامَ يدل الرقم الأول؟",
+   "q_en": "In the four-digit designation of a wrought aluminum alloy, what does the first digit indicate?",
    "choices_ar": [
     "سماكة اللوح",
     "العنصر الرئيسي المضاف إلى الألومنيوم",
     "سنة إنتاج السبيكة",
     "عدد مرات المعالجة الحرارية"
    ],
+   "choices_en": [
+    "The thickness of the sheet",
+    "The main element added to the aluminum",
+    "The year the alloy was produced",
+    "The number of times it was heat-treated"
+   ],
    "answer": 1,
-   "explain_ar": "الرقم الأول يحدد السلسلة حسب العنصر الرئيسي المضاف، كالنحاس في سلسلة 2024. أما حالة المعالجة فتأتي في الرمز بعد الشرطة."
+   "explain_ar": "الرقم الأول يحدد السلسلة حسب العنصر الرئيسي المضاف، كالنحاس في سلسلة 2024. أما حالة المعالجة فتأتي في الرمز بعد الشرطة.",
+   "explain_en": "The first digit defines the series according to the main added element, such as copper in alloy 2024. The temper comes in the code after the dash."
   },
   {
    "q_ar": "في التسمية 2024-T3، علامَ يدل الجزء بعد الشرطة؟",
+   "q_en": "In the designation 2024-T3, what does the part after the dash indicate?",
    "choices_ar": [
     "حالة المعالجة: معالجة حرارية بالمحلول مع تشغيل على البارد",
     "عدد طبقات الكسوة",
     "سماكة اللوح",
     "رمز الشركة المصنعة"
    ],
+   "choices_en": [
+    "The temper: solution heat treatment with cold working",
+    "The number of cladding layers",
+    "The thickness of the sheet",
+    "The manufacturer's code"
+   ],
    "answer": 0,
-   "explain_ar": "الحرف T يعني معالجة حرارية، والرقم يفصّل الطريقة. السماكة والكسوة والمصنع تُذكر في المواصفة أو العلامة، لا في رمز الحالة."
+   "explain_ar": "الحرف T يعني معالجة حرارية، والرقم يفصّل الطريقة. السماكة والكسوة والمصنع تُذكر في المواصفة أو العلامة، لا في رمز الحالة.",
+   "explain_en": "The letter T means heat treatment, and the digit details the method. Thickness, cladding and manufacturer are stated in the specification or the marking, not in the temper code."
   },
   {
    "q_ar": "لماذا يُكسى لوح من سبيكة 2024 بطبقة رقيقة من ألومنيوم نقي؟",
+   "q_en": "Why is a sheet of 2024 alloy clad with a thin layer of pure aluminum?",
    "choices_ar": [
     "لزيادة متانته في الشد",
     "لتسهيل لحامه",
     "لحماية السبيكة من التآكل",
     "لجعله مغناطيسياً"
    ],
+   "choices_en": [
+    "To increase its tensile strength",
+    "To make it easier to weld",
+    "To protect the alloy from corrosion",
+    "To make it magnetic"
+   ],
    "answer": 2,
-   "explain_ar": "سبائك النحاس قوية لكنها ضعيفة أمام التآكل، والألومنيوم النقي يقاومه. لذلك تُحمى السبيكة بطبقة نقية، ولا تُكشط هذه الطبقة بلا داعٍ."
+   "explain_ar": "سبائك النحاس قوية لكنها ضعيفة أمام التآكل، والألومنيوم النقي يقاومه. لذلك تُحمى السبيكة بطبقة نقية، ولا تُكشط هذه الطبقة بلا داعٍ.",
+   "explain_en": "Aluminum-copper alloys are strong but have poor corrosion resistance, and pure aluminum resists it. That is why the alloy is protected by a pure layer, and this layer is not abraded unnecessarily."
   },
   {
    "q_ar": "فني يريد تقويم قطعة ألومنيوم معالجة حرارياً بتسخينها بالشعلة. ما المشكلة؟",
+   "q_en": "A technician wants to straighten a heat-treated aluminum part by heating it with a torch. What is the problem?",
    "choices_ar": [
     "لا مشكلة إن بردت ببطء",
     "الحرارة تجعل الألومنيوم مغناطيسياً",
     "الشعلة تترك لوناً يصعب طلاؤه، ولا شيء غير ذلك",
     "الحرارة تغيّر حالة المعالجة فقد تضعف القطعة دون أن يظهر ذلك، والعمل يحتاج إجراءً معتمداً"
    ],
+   "choices_en": [
+    "No problem if it cools slowly",
+    "Heat makes aluminum magnetic",
+    "The torch leaves a discoloration that is hard to paint over, and nothing more",
+    "Heat changes the temper, so the part may be weakened without it showing, and the work needs an approved procedure"
+   ],
    "answer": 3,
-   "explain_ar": "خصائص السبيكة المعالجة تعتمد على تاريخها الحراري. التسخين غير المضبوط يغيّرها، والعين لا ترى الفرق. لذلك لا يُعمل ذلك إلا بإجراء معتمد."
+   "explain_ar": "خصائص السبيكة المعالجة تعتمد على تاريخها الحراري. التسخين غير المضبوط يغيّرها، والعين لا ترى الفرق. لذلك لا يُعمل ذلك إلا بإجراء معتمد.",
+   "explain_en": "The properties of a heat-treated alloy depend on its thermal history. Uncontrolled heating changes them, and the eye cannot see the difference. That is why this is done only with an approved procedure."
   },
   {
    "q_ar": "تحتاج مادة لإصلاح هيكلي، وفي الورشة لوح بلا علامات يبدو مطابقاً. ما الصحيح؟",
+   "q_en": "You need material for a structural repair, and there is an unmarked sheet in the shop that looks identical. What is correct?",
    "choices_ar": [
     "أستعمله إن كانت سماكته مطابقة",
     "أستعمل مادة معروفة المواصفة ومتتبعة المصدر، وأعزل اللوح المجهول",
     "أختبر صلادته وأستعمله إن كانت النتيجة قريبة",
     "أستعمله في الأجزاء الداخلية فقط"
    ],
+   "choices_en": [
+    "I use it if its thickness matches",
+    "I use material of known specification and traceable source, and quarantine the unknown sheet",
+    "I test its hardness and use it if the result is close",
+    "I use it in internal parts only"
+   ],
    "answer": 1,
-   "explain_ar": "الإصلاح الهيكلي يحتاج مادة بمواصفة محددة ومصدر موثق. اختبار الصلادة يساعد في التحقق لكنه لا يحدد السبيكة والمواصفة كاملة، والأجزاء الداخلية تحمل أحمالاً أيضاً."
+   "explain_ar": "الإصلاح الهيكلي يحتاج مادة بمواصفة محددة ومصدر موثق. اختبار الصلادة يساعد في التحقق لكنه لا يحدد السبيكة والمواصفة كاملة، والأجزاء الداخلية تحمل أحمالاً أيضاً.",
+   "explain_en": "A structural repair needs material of a defined specification and a documented source. A hardness test helps with verification but does not fully establish the alloy and specification, and internal parts carry loads too."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 7"},
-  {"id": "AC43.13", "loc": "Chapter 4"},
-  {"id": "AC43.13", "loc": "Chapter 7"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

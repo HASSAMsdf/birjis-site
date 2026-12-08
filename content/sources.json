@@ -10,6 +10,7 @@
  {
   "id": "PHAK8",
   "title": "PHAK الفصل 8",
+  "title_en": "PHAK Chapter 8",
   "publisher": "FAA / eCFR (U.S. Government)",
   "url": "https://www.faa.gov/sites/faa.gov/files/10_phak_ch8.pdf",
   "license": "us-gov-public-domain",
@@ -202,6 +203,7 @@
  {
   "id": "NAV3-IM",
   "title": "172S NAV III IM (2005/2006)، Figure 7-2",
+  "title_en": "172S NAV III IM (2005/2006), Figure 7-2",
   "publisher": "Cessna Aircraft Company",
   "url": "https://kerrville.cap.gov/media/cms/C172SP_IM_2005_navIII_B45C89F810DC8.pdf",
   "license": "copyrighted-facts-only",
@@ -426,6 +428,7 @@
  {
   "id": "ALECSO",
   "title": "المعجم الموحد لمصطلحات الطيران المدني",
+  "title_en": "Unified Dictionary of Civil Aviation Terms (ALECSO / ACAO)",
   "publisher": "ALECSO / ACAO",
   "url": "https://www.alecso.org/nsite/en/newscat/2665-مكتب-تنسيق-التعريب-بالرباط-يصدر-المعجم-الموحد-لمصطلحات-الطيران-المدني-عربي،-فرنسي،-إنجليزي-2",
   "license": "copyrighted-facts-only",
@@ -434,6 +437,7 @@
  {
   "id": "PRIOR",
   "title": "بحث سابق مذكور في برومبت المالك (docs/BRIEF.md) بلا مرجع منشور",
+  "title_en": "Earlier research cited in the owner's brief (docs/BRIEF.md), with no published reference",
   "publisher": "Birjis owner brief",
   "url": "",
   "license": "copyrighted-facts-only",

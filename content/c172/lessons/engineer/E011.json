@@ -6,7 +6,10 @@
  "order": 11,
  "title_ar": "التحضير للفحص ومجموعة جسم الطائرة",
  "title_en": "Inspection preparation and fuselage group",
- "ata": ["05", "53"],
+ "ata": [
+  "05",
+  "53"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,58 +18,89 @@
   "أن يعدّد بنود مجموعة جسم الطائرة ويميّز ما ينطبق منها على 172S.",
   "أن يتعرف على علامات العيوب في القشرة والبنية: التجاعيد والشقوق والبرشامة المتحركة والتآكل."
  ],
+ "objectives_en": [
+  "Explain the preparation that Appendix D requires before an annual or 100-hour inspection.",
+  "Apply a safe sequence for preparing a 172S: the records, safety, looking before washing, and opening and cleaning.",
+  "List the items of the fuselage group and tell which of them apply to the 172S.",
+  "Recognize the signs of defects in the skin and structure: wrinkles, cracks, working rivets and corrosion."
+ ],
  "summary_ar": "كيف تُحضَّر سيسنا 172S للفحص السنوي أو فحص 100 ساعة كما يطلب Appendix D في Part 43، وكيف تُفحص مجموعة جسم الطائرة: القشرة والبنية والجدار الناري ومخروط الذيل، مع أهم علامات العيوب والأخطاء الشائعة.",
+ "summary_en": "How a Cessna 172S is prepared for an annual or 100-hour inspection as Appendix D of Part 43 requires, and how the fuselage group is inspected: the skin, the structure, the firewall and the tailcone, with the most important signs of defects and the common mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "لا تستطيع أن تفحص ما لا تراه. شق صغير عند برشامة تحت طبقة من الزيت والغبار، أو تآكل (Corrosion, ATA 51) خلف لوح لم يُفتح، يمرّ دون أن يُلاحظ في فحص مستعجل. لذلك يبدأ Appendix D في Part 43 بالتحضير قبل الفحص، ثم ينتقل إلى أول مجموعة: جسم الطائرة (Fuselage, ATA 53). هذا الدرس يغطي الاثنين لطائرة 172S."
+   "heading_en": "Why does this matter?",
+   "text": "لا تستطيع أن تفحص ما لا تراه. شق صغير عند برشامة تحت طبقة من الزيت والغبار، أو تآكل (Corrosion, ATA 51) خلف لوح لم يُفتح، يمرّ دون أن يُلاحظ في فحص مستعجل. لذلك يبدأ Appendix D في Part 43 بالتحضير قبل الفحص، ثم ينتقل إلى أول مجموعة: جسم الطائرة (Fuselage, ATA 53). هذا الدرس يغطي الاثنين لطائرة 172S.",
+   "text_en": "You cannot inspect what you cannot see. A small crack at a rivet under a layer of oil and dust, or corrosion (ATA 51) behind a panel that was never opened, goes unnoticed in a rushed inspection. That is why Appendix D of Part 43 begins with preparation before the inspection, and then moves to the first group: the fuselage (ATA 53). This lesson covers both for the 172S."
   },
   {
    "type": "text",
    "heading": "ما يطلبه Appendix D قبل الفحص",
-   "text": "تطلب الفقرة (a) ممن يجري الفحص السنوي (Annual inspection) أو فحص 100 ساعة (100-hour inspection) أن يزيل أو يفتح، قبل الفحص، كل ما يلزم من ألواح الوصول (Inspection plates) وأبواب الفحص والكسوات وغطاء المحرك (Cowling, ATA 71)، وأن ينظّف الطائرة والمحرك تنظيفاً جيداً. فالفحص يبدأ بطائرة مكشوفة ونظيفة، لا بنظرة من الخارج."
+   "heading_en": "What Appendix D requires before the inspection",
+   "text": "تطلب الفقرة (a) ممن يجري الفحص السنوي (Annual inspection) أو فحص 100 ساعة (100-hour inspection) أن يزيل أو يفتح، قبل الفحص، كل ما يلزم من ألواح الوصول (Inspection plates) وأبواب الفحص والكسوات وغطاء المحرك (Cowling, ATA 71)، وأن ينظّف الطائرة والمحرك تنظيفاً جيداً. فالفحص يبدأ بطائرة مكشوفة ونظيفة، لا بنظرة من الخارج.",
+   "text_en": "Paragraph (a) requires whoever performs an annual inspection or a 100-hour inspection to remove or open, before the inspection, all necessary inspection plates, access doors, fairings and the cowling (ATA 71), and to clean the aircraft and engine thoroughly. The inspection starts with an aircraft that is opened up and clean, not with a look from the outside."
   },
   {
    "type": "text",
    "heading": "التحضير على الورق",
-   "text": "قبل أن تمسك المفك، اجمع سجلات الطائرة وآخر قائمة عيوب (Discrepancy list)، وحالة توجيهات الصلاحية (Airworthiness Directive) والقطع محددة العمر (Life-limited part)، ونماذج 337 للتعديلات الكبيرة، ودليل الصيانة (Maintenance Manual) الحالي، وقائمة فحص تغطي Appendix D على الأقل. هكذا تعرف أين تنظر بعناية أكبر: إصلاح سابق في الذيل، أو منطقة ذكرها تنبيه من المصنّع أو السلطة."
+   "heading_en": "Preparation on paper",
+   "text": "قبل أن تمسك المفك، اجمع سجلات الطائرة وآخر قائمة عيوب (Discrepancy list)، وحالة توجيهات الصلاحية (Airworthiness Directive) والقطع محددة العمر (Life-limited part)، ونماذج 337 للإصلاحات والتعديلات الكبيرة، ودليل الصيانة (Maintenance Manual) الحالي، وقائمة فحص تغطي Appendix D على الأقل. هكذا تعرف أين تنظر بعناية أكبر: إصلاح سابق في الذيل، أو منطقة ذكرها تنبيه من المصنّع أو السلطة.",
+   "text_en": "Before you pick up a screwdriver, gather the aircraft records and the latest list of discrepancies, the status of airworthiness directives and life-limited parts, the Form 337s for major repairs and alterations, the current Maintenance Manual, and a checklist that covers at least Appendix D. That way you know where to look more carefully: a previous repair in the tail, or an area named in an alert from the manufacturer or the authority."
   },
   {
    "type": "text",
    "heading": "التحضير في الهنجر",
-   "text": "ثبّت الطائرة بالأسافين، وتأكد أن مفتاح الإشعال مطفأ ومسحوب والمفتاح الرئيسي مطفأ، وتعامل مع المروحة كأن المحرك قد يدور. ثم انظر قبل الغسيل: بقع الزيت على بطن الطائرة، وآثار العادم، وخطوط السوائل على الجدار الناري (Firewall) دليل على تسرب أو شق قد يمحوه الغسيل. صوّرها ودوّن مواقعها.\n\nبعدها افتح غطاء المحرك وألواح الوصول في الأجنحة والبطن ومخروط الذيل، والكسوات الداخلية التي تكشف منطقة الأمتعة ومؤخرة الجسم. ضع براغي كل لوح في كيس معلّم بموقعه، فأطوالها تختلف، والبرغي الأطول في غير مكانه قد يلمس سلكاً أو كابلاً. نظّف بمنظفات يقبلها دليل الصيانة، وغطِّ فتحة الضغط الساكن (Static port) وأنبوب بيتو (Pitot tube) ومدخل هواء السحب قبل الغسيل، ولا توجّه الماء بقوة نحو ملحقات المحرك الكهربائية."
+   "heading_en": "Preparation in the hangar",
+   "text": "ثبّت الطائرة بالأسافين، وتأكد أن مفتاح الإشعال مطفأ ومسحوب والمفتاح الرئيسي مطفأ، وتعامل مع المروحة كأن المحرك قد يدور. ثم انظر قبل الغسيل: بقع الزيت على بطن الطائرة، وآثار العادم، وخطوط السوائل على الجدار الناري (Firewall) دليل على تسرب أو شق قد يمحوه الغسيل. صوّرها ودوّن مواقعها.\n\nبعدها افتح غطاء المحرك وألواح الوصول في الأجنحة والبطن ومخروط الذيل، والكسوات الداخلية التي تكشف منطقة الأمتعة ومؤخرة الجسم. ضع براغي كل لوح في كيس معلّم بموقعه، فأطوالها تختلف، والبرغي الأطول في غير مكانه قد يلمس سلكاً أو كابلاً. نظّف بمنظفات يقبلها دليل الصيانة، وغطِّ فتحة الضغط الساكن (Static port) وأنبوب بيتو (Pitot tube) ومدخل هواء السحب قبل الغسيل، ولا توجّه الماء بقوة نحو ملحقات المحرك الكهربائية.",
+   "text_en": "Chock the aircraft, make sure the ignition switch is off with the key removed and the master switch is off, and treat the propeller as if the engine could start. Then look before washing: oil stains on the belly, exhaust traces, and fluid streaks on the firewall are evidence of a leak or crack that washing may erase. Photograph them and note their locations.\n\nNext, open the cowling and the access panels in the wings, the belly and the tailcone, and the interior trim panels that expose the baggage area and the aft fuselage. Put the screws of each panel in a bag marked with its location, because their lengths differ, and a longer screw in the wrong place may touch a wire or a cable. Clean with cleaning agents the Maintenance Manual permits, cover the static port, the pitot tube and the induction air inlet before washing, and do not aim a strong water jet at the engine's electrical accessories."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال والمفتاح الرئيسي، وتحقق أنهما مطفآن قبل الاقتراب من المروحة",
+   "label_en": "Show in the cockpit: the ignition switch and the master switch, and confirm both are off before going near the propeller",
    "panel": "nxi",
-   "hotspots": ["ignition_switch", "master_switch"]
+   "hotspots": [
+    "ignition_switch",
+    "master_switch"
+   ]
   },
   {
    "type": "text",
    "heading": "مجموعة جسم الطائرة",
-   "text": "تطلب الفقرة (b) فحص ما ينطبق من مكونات جسم الطائرة: النسيج والقشرة بحثاً عن التلف والتشوّه وأي دليل آخر على الإخفاق، وعن الوصلات المعيبة أو غير المثبتة جيداً؛ والأنظمة والمكونات بحثاً عن التركيب غير الصحيح والعيوب الظاهرة والتشغيل غير المرضي. وفيها بند ثالث للأغلفة وأكياس الغاز وخزانات الصابورة، وهو للمناطيد ولا ينطبق على 172S."
+   "heading_en": "The fuselage group",
+   "text": "تطلب الفقرة (b) فحص ما ينطبق من مكونات جسم الطائرة: النسيج والقشرة بحثاً عن التلف والتشوّه وأي دليل آخر على الإخفاق، وعن الوصلات المعيبة أو غير المثبتة جيداً؛ والأنظمة والمكونات بحثاً عن التركيب غير الصحيح والعيوب الظاهرة والتشغيل غير المرضي. وفيها بند ثالث للأغلفة وأكياس الغاز وخزانات الصابورة، وهو للمناطيد ولا ينطبق على 172S.",
+   "text_en": "Paragraph (b) requires inspecting the applicable components of the fuselage: the fabric and skin for deterioration, distortion and any other evidence of failure, and for defective or insecure attachment of fittings; and the systems and components for improper installation, apparent defects and unsatisfactory operation. It has a third item for envelopes, gas bags and ballast tanks, which is for airships and does not apply to the 172S."
   },
   {
    "type": "text",
    "heading": "ماذا يعني ذلك على 172S؟",
-   "text": "جسم 172S معدني ذو بنية شبه أحادية القشرة (Semi-monocoque): القشرة تحمل جزءاً من الأحمال مع الحواجز (Bulkhead) والمقويات الطولية (Stringer). لذلك قد يكون عيب القشرة علامة على حمل زائد في البنية تحتها. ابحث عن:\n\nالتجاعيد والانبعاجات، خاصة قرب مناطق تثبيت جهاز الهبوط والأجنحة، فقد تدل على هبوط قاسٍ.\n\nالشقوق عند حواف الصفائح وحول ثقوب البراشيم.\n\nالبرشامة المتحركة (Working rivet, ATA 51): أثر داكن كالمسحوق حول رأسها، أو رأس مائل أو مرتخٍ.\n\nالتآكل، خاصة في البطن حيث تتجمع الرطوبة وآثار العادم، مع التأكد أن فتحات التصريف مفتوحة.\n\nالجدار الناري: الشقوق والتشوّه وثقوب العبور غير المحكمة.\n\nداخل مخروط الذيل: الحواجز والمقويات، والكابلات المارة فيه، وأي جسم غريب.\n\nوثبات الهوائيات (Antenna) وسلامة القشرة حول قواعدها."
+   "heading_en": "What does that mean on the 172S?",
+   "text": "جسم 172S معدني ذو بنية شبه أحادية القشرة (Semi-monocoque): القشرة تحمل جزءاً من الأحمال مع الحواجز (Bulkhead) والمقويات الطولية (Stringer). لذلك قد يكون عيب القشرة علامة على حمل زائد في البنية تحتها. ابحث عن:\n\nالتجاعيد والانبعاجات، خاصة قرب مناطق تثبيت جهاز الهبوط والأجنحة، فقد تدل على هبوط قاسٍ.\n\nالشقوق عند حواف الصفائح وحول ثقوب البراشيم.\n\nالبرشامة المتحركة (Working rivet, ATA 51): أثر داكن كالمسحوق حول رأسها، أو رأس مائل أو مرتخٍ.\n\nالتآكل، خاصة في البطن حيث تتجمع الرطوبة وآثار العادم، مع التأكد أن فتحات التصريف مفتوحة.\n\nالجدار الناري: الشقوق والتشوّه وثقوب العبور غير المحكمة.\n\nداخل مخروط الذيل: الحواجز والمقويات، والكابلات المارة فيه، وأي جسم غريب.\n\nوثبات الهوائيات (Antenna) وسلامة القشرة حول قواعدها.",
+   "text_en": "The 172S fuselage is metal, with a semi-monocoque structure: the skin carries part of the loads together with the bulkheads and stringers. So a skin defect may be a sign of an overload in the structure beneath it. Look for:\n\nWrinkles and dents, especially near the landing gear and wing attachment areas, as they may indicate a hard landing.\n\nCracks at the edges of sheets and around rivet holes.\n\nWorking rivets: a dark, powder-like trace around the head, or a tilted or loose head.\n\nCorrosion, especially in the belly where moisture and exhaust residue collect; make sure the drain holes are open.\n\nThe firewall: cracks, distortion, and pass-through holes that are not sealed.\n\nInside the tailcone: the bulkheads and stringers, the cables that run through it, and any foreign object.\n\nThe security of the antennas and the condition of the skin around their bases."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قشرة الجسم وبنيته الداخلية والجدار الناري وحاجز مخروط الذيل",
-   "parts": ["fuselage", "stringer", "tailcone_bulkhead", "firewall"],
+   "label_en": "Show on the aircraft: the fuselage skin and its internal structure, the firewall and the tailcone bulkhead",
+   "parts": [
+    "fuselage",
+    "stringer",
+    "tailcone_bulkhead",
+    "firewall"
+   ],
    "mode": "xray"
   },
   {
    "type": "diagram",
    "diagram": "semi_monocoque",
-   "caption": "البنية شبه الأحادية القشرة: القشرة والحواجز والمقويات الطولية تحمل الأحمال معاً، فعيب أي منها يظهر غالباً على القشرة."
+   "caption": "البنية شبه الأحادية القشرة: القشرة والحواجز والمقويات الطولية تحمل الأحمال معاً، فعيب أي منها يظهر غالباً على القشرة.",
+   "caption_en": "Semi-monocoque structure: the skin, bulkheads and stringers carry the loads together, so a defect in any of them usually shows on the skin."
   },
   {
    "type": "steps",
    "title": "تسلسل عملي",
+   "title_en": "A practical sequence",
    "items": [
     "راجع السجلات، وجهّز قائمة الفحص ودليل الصيانة الحالي.",
     "ثبّت الطائرة، وتحقق من مفتاح الإشعال والمفتاح الرئيسي.",
@@ -75,34 +109,53 @@
     "افحص القشرة بترتيب ثابت من الأمام إلى الخلف ومن الأعلى إلى الأسفل، بمصباح ومرآة وعدسة مكبرة.",
     "افحص داخل مخروط الذيل من ألواح الوصول.",
     "دوّن كل ملاحظة بموقعها ووصفها قبل أن تصلح شيئاً."
+   ],
+   "items_en": [
+    "Review the records, and have the checklist and the current Maintenance Manual ready.",
+    "Secure the aircraft, and check the ignition switch and the master switch.",
+    "Look for leak and exhaust traces and photograph them before washing.",
+    "Open the cowlings and panels and label the screws, then clean, with the openings protected.",
+    "Inspect the skin in a fixed order, front to back and top to bottom, with a flashlight, a mirror and a magnifying glass.",
+    "Inspect the inside of the tailcone through the access panels.",
+    "Record every finding with its location and description before you repair anything."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المذيبات والمروحة",
-   "text": "استعمل المذيبات في مكان جيد التهوية بعيداً عن مصادر الاشتعال، وارتدِ القفازات ونظارات الحماية. ولا تحرّك المروحة يدوياً قبل التأكد من حالة الإشعال؛ دائرة إشعال غير مؤرَّضة قد تشعل أسطوانة."
+   "title_en": "Solvents and the propeller",
+   "text": "استعمل المذيبات في مكان جيد التهوية بعيداً عن مصادر الاشتعال، وارتدِ القفازات ونظارات الحماية. ولا تحرّك المروحة يدوياً قبل التأكد من حالة الإشعال؛ دائرة إشعال غير مؤرَّضة قد تشعل أسطوانة.",
+   "text_en": "Use solvents in a well-ventilated place away from ignition sources, and wear gloves and safety glasses. Do not move the propeller by hand before you have confirmed the state of the ignition; an ungrounded ignition circuit can fire a cylinder."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الغسيل قبل البحث عن آثار التسرب.\n\nثانياً: فتح الألواح السهلة فقط وترك ألواح مخروط الذيل والبطن.\n\nثالثاً: إهمال انبعاج صغير قرب خط براشيم.\n\nرابعاً: نسيان أداة أو قطعة قماش داخل الهيكل؛ عُدّ أدواتك قبل الإغلاق.\n\nخامساً: إعادة البراغي إلى غير أماكنها."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الغسيل قبل البحث عن آثار التسرب.\n\nثانياً: فتح الألواح السهلة فقط وترك ألواح مخروط الذيل والبطن.\n\nثالثاً: إهمال انبعاج صغير قرب خط براشيم.\n\nرابعاً: نسيان أداة أو قطعة قماش داخل الهيكل؛ عُدّ أدواتك قبل الإغلاق.\n\nخامساً: إعادة البراغي إلى غير أماكنها.",
+   "text_en": "First: washing before looking for leak traces.\n\nSecond: opening only the easy panels and leaving the tailcone and belly panels closed.\n\nThird: ignoring a small dent near a rivet line.\n\nFourth: leaving a tool or a rag inside the structure; count your tools before closing up.\n\nFifth: putting screws back in the wrong places."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "Appendix D نطاق أدنى في نموذج FAA. برنامج الصيانة الذي تعتمده سلطة الطيران المدني العراقية، ودليل المصنّع، قد يضيفان بنوداً أو يرتبانها بطريقة أخرى، فارجع إليهما."
+   "title_en": "Outside the United States",
+   "text": "Appendix D نطاق أدنى في نموذج FAA. برنامج الصيانة الذي تعتمده سلطة الطيران المدني العراقية، ودليل المصنّع، قد يضيفان بنوداً أو يرتبانها بطريقة أخرى، فارجع إليهما.",
+   "text_en": "Appendix D is a minimum scope in the FAA model. The maintenance program approved by the Iraqi Civil Aviation Authority, and the manufacturer's manual, may add items or arrange them differently, so refer to them."
   },
   {
    "type": "check",
    "q_ar": "وجدت تحت بطن 172S خطاً من الزيت يمتد من حجرة المحرك إلى الخلف، وأنت على وشك الغسيل. ماذا تفعل أولاً؟",
-   "a_ar": "أصوّر الأثر وأدوّن موقعه، ثم أتتبع مصدره في حجرة المحرك قبل الغسيل، لأن الغسيل يمحو الدليل الذي يقودني إلى التسرب."
+   "q_en": "Under the belly of a 172S you find a line of oil running aft from the engine compartment, and you are about to wash the aircraft. What do you do first?",
+   "a_ar": "أصوّر الأثر وأدوّن موقعه، ثم أتتبع مصدره في حجرة المحرك قبل الغسيل، لأن الغسيل يمحو الدليل الذي يقودني إلى التسرب.",
+   "a_en": "I photograph the trace and note its location, then trace its source in the engine compartment before washing, because washing erases the evidence that leads me to the leak."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الفحص الجيد يبدأ قبل الفحص: سجلات مراجَعة، وطائرة آمنة، وآثار مصوّرة قبل الغسيل، وألواح مفتوحة، وهيكل نظيف. ثم تُفحص قشرة الجسم وبنيته وأنظمته بترتيب ثابت، بحثاً عن التجاعيد والشقوق والبرشامة المتحركة والتآكل، وتُدوَّن كل ملاحظة بموقعها."
+   "heading_en": "Summary",
+   "text": "الفحص الجيد يبدأ قبل الفحص: سجلات مراجَعة، وطائرة آمنة، وآثار مصوّرة قبل الغسيل، وألواح مفتوحة، وهيكل نظيف. ثم تُفحص قشرة الجسم وبنيته وأنظمته بترتيب ثابت، بحثاً عن التجاعيد والشقوق والبرشامة المتحركة والتآكل، وتُدوَّن كل ملاحظة بموقعها.",
+   "text_en": "A good inspection starts before the inspection: reviewed records, a safe aircraft, traces photographed before washing, open panels, and a clean structure. Then the fuselage skin, structure and systems are inspected in a fixed order for wrinkles, cracks, working rivets and corrosion, and every finding is recorded with its location."
   }
  ],
  "key_terms": [
@@ -120,69 +173,129 @@
   "hundred_hour_inspection"
  ],
  "facts_used": [],
- "parts": ["fuselage", "stringer", "tailcone_bulkhead", "firewall", "cowling_baffling", "pitot_static", "baggage_compartment"],
- "cockpit": ["ignition_switch", "master_switch"],
+ "parts": [
+  "fuselage",
+  "stringer",
+  "tailcone_bulkhead",
+  "firewall",
+  "cowling_baffling",
+  "pitot_static",
+  "baggage_compartment"
+ ],
+ "cockpit": [
+  "ignition_switch",
+  "master_switch"
+ ],
  "quiz": [
   {
    "q_ar": "ما أول ما يطلبه Appendix D قبل الفحص السنوي أو فحص 100 ساعة؟",
+   "q_en": "What is the first thing Appendix D requires before an annual or 100-hour inspection?",
    "choices_ar": [
     "تشغيل المحرك بكامل القدرة",
     "فتح أو إزالة ألواح الوصول والكسوات وغطاء المحرك اللازمة، وتنظيف الطائرة والمحرك جيداً",
     "وزن الطائرة من جديد",
     "رحلة تجريبية قبل الفحص"
    ],
+   "choices_en": [
+    "Running the engine at full power",
+    "Opening or removing the necessary access panels, fairings and cowling, and cleaning the aircraft and engine thoroughly",
+    "Weighing the aircraft again",
+    "A test flight before the inspection"
+   ],
    "answer": 1,
-   "explain_ar": "الفقرة (a) من Appendix D تبدأ بالفتح والتنظيف، لأن الفحص يحتاج رؤية الأجزاء. تشغيل المحرك يأتي لاحقاً ضمن الفحص."
+   "explain_ar": "الفقرة (a) من Appendix D تبدأ بالفتح والتنظيف، لأن الفحص يحتاج رؤية الأجزاء. تشغيل المحرك يأتي لاحقاً ضمن الفحص.",
+   "explain_en": "Paragraph (a) of Appendix D starts with opening and cleaning, because the inspection requires seeing the parts. The engine run comes later as part of the inspection."
   },
   {
    "q_ar": "لماذا تنظر إلى بطن الطائرة وغطاء المحرك قبل الغسيل؟",
+   "q_en": "Why do you look at the belly and the cowling before washing?",
    "choices_ar": [
     "لأن الغسيل يتلف الطلاء",
     "لأن المالك يطلب ذلك عادة",
     "لأن اللائحة تمنع الغسيل",
     "لأن آثار تسرب الزيت والعادم دليل يضيع بالغسيل"
    ],
+   "choices_en": [
+    "Because washing damages the paint",
+    "Because the owner usually asks for it",
+    "Because the regulation prohibits washing",
+    "Because oil leak and exhaust traces are evidence that washing removes"
+   ],
    "answer": 3,
-   "explain_ar": "الغسيل مطلوب، لكنه يمحو خطوط الزيت وآثار العادم التي تدل على مصدر التسرب أو الشق. لذلك تُرى وتُصوَّر أولاً."
+   "explain_ar": "الغسيل مطلوب، لكنه يمحو خطوط الزيت وآثار العادم التي تدل على مصدر التسرب أو الشق. لذلك تُرى وتُصوَّر أولاً.",
+   "explain_en": "Washing is required, but it erases the oil streaks and exhaust traces that point to the source of a leak or crack. That is why they are looked at and photographed first."
   },
   {
    "q_ar": "وجدت حول رأس برشامة في قشرة الجسم أثراً داكناً كالمسحوق. ماذا يدل عليه غالباً؟",
+   "q_en": "Around the head of a rivet in the fuselage skin you find a dark, powder-like trace. What does it usually indicate?",
    "choices_ar": [
     "قد تكون البرشامة متحركة تحت الحمل، فتستحق فحصاً أدق",
     "طلاء زائد لا أهمية له",
     "علامة تصنيع طبيعية",
     "تسرب وقود من خزان الجناح"
    ],
+   "choices_en": [
+    "The rivet may be working under load, so it deserves a closer inspection",
+    "Excess paint of no importance",
+    "A normal manufacturing mark",
+    "A fuel leak from the wing tank"
+   ],
    "answer": 0,
-   "explain_ar": "الأثر الداكن حول البرشامة علامة معروفة على حركتها واحتكاكها تحت الحمل. وخزانات الوقود في الجناح لا في قشرة الجسم."
+   "explain_ar": "الأثر الداكن حول البرشامة علامة معروفة على حركتها واحتكاكها تحت الحمل. وخزانات الوقود في الجناح لا في قشرة الجسم.",
+   "explain_en": "A dark trace around a rivet is a well-known sign that it is moving and rubbing under load. And the fuel tanks are in the wing, not in the fuselage skin."
   },
   {
    "q_ar": "أي بند من مجموعة جسم الطائرة في Appendix D لا ينطبق على 172S؟",
+   "q_en": "Which item of the fuselage group in Appendix D does not apply to the 172S?",
    "choices_ar": [
     "القشرة",
     "الأنظمة والمكونات",
     "الأغلفة وأكياس الغاز وخزانات الصابورة",
     "تثبيت الوصلات"
    ],
+   "choices_en": [
+    "The skin",
+    "Systems and components",
+    "Envelopes, gas bags and ballast tanks",
+    "Security of attachment fittings"
+   ],
    "answer": 2,
-   "explain_ar": "هذا البند للمناطيد. أما القشرة ووصلاتها والأنظمة والمكونات فتنطبق على جسم 172S المعدني."
+   "explain_ar": "هذا البند للمناطيد. أما القشرة ووصلاتها والأنظمة والمكونات فتنطبق على جسم 172S المعدني.",
+   "explain_en": "This item is for airships. The skin and its fittings, and the systems and components, apply to the metal fuselage of the 172S."
   },
   {
    "q_ar": "لماذا تضع براغي كل لوح وصول في كيس معلّم بموقعه؟",
+   "q_en": "Why do you put the screws of each access panel in a bag marked with its location?",
    "choices_ar": [
     "لتسريع الطلاء بعد الفحص",
     "لأن أطوال البراغي تختلف، والبرغي الأطول في غير مكانه قد يلمس سلكاً أو كابلاً",
     "لأن اللائحة تحدد لون الأكياس",
     "لتقليل وزن الطائرة"
    ],
+   "choices_en": [
+    "To speed up painting after the inspection",
+    "Because screw lengths differ, and a longer screw in the wrong place may touch a wire or a cable",
+    "Because the regulation specifies the color of the bags",
+    "To reduce the aircraft's weight"
+   ],
    "answer": 1,
-   "explain_ar": "إعادة كل برغي إلى مكانه تمنع ضرراً خفياً خلف القشرة، مثل احتكاك برغي طويل بسلك أو كابل تحكم."
+   "explain_ar": "إعادة كل برغي إلى مكانه تمنع ضرراً خفياً خلف القشرة، مثل احتكاك برغي طويل بسلك أو كابل تحكم.",
+   "explain_en": "Returning each screw to its place prevents hidden damage behind the skin, such as a long screw rubbing against a wire or a control cable."
   }
  ],
  "sources": [
-  {"id": "P43D", "loc": "(a)(b)"},
-  {"id": "GEN", "loc": "Chapter 10"},
-  {"id": "AF", "loc": "Chapter 1"}
+  {
+   "id": "P43D",
+   "loc": "(a)(b)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 10"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

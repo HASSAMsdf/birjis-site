@@ -6,7 +6,11 @@
  "order": 17,
  "title_ar": "العمر بين العَمرات والقطع محددة العمر",
  "title_en": "Engine TBO and life-limited items",
- "ata": ["04", "05", "72"],
+ "ata": [
+  "04",
+  "05",
+  "72"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,26 +19,40 @@
   "أن يشرح المؤشرات التي يُبنى عليها قرار العَمرة أو الاستمرار.",
   "أن يطبّق تتبّع القطع محددة العمر والمدد الزمنية في سجلات طائرة 172S."
  ],
+ "objectives_en": [
+  "Define overhaul and time between overhauls, and distinguish an overhaul from a rebuild.",
+  "Distinguish a mandatory limit from a manufacturer's recommendation, and identify the documents that make an interval mandatory.",
+  "Explain the indicators on which the decision to overhaul or to continue is based.",
+  "Apply the tracking of life-limited parts and time limits in the records of a 172S."
+ ],
  "summary_ar": "ما المدة بين العَمرات لمحرك سيسنا 172S، ومتى تكون توصية ومتى تصبح إلزامية، وما القطع محددة العمر وكيف تُتبَّع في السجلات، وما المؤشرات التي تبني قرار العَمرة، مع التنبيه إلى أن السلطة المحلية قد تفرض غير ذلك.",
+ "summary_en": "What the time between overhauls is for the Cessna 172S engine, when it is a recommendation and when it becomes mandatory, what life-limited parts are and how they are tracked in the records, and which indicators the overhaul decision rests on, with a reminder that the local authority may require otherwise.",
  "body": [
   {
    "type": "text",
    "heading": "سؤال يتكرر في الهنجر",
-   "text": "مالك طائرة 172S يسأل: «محركي بلغ المدة الموصى بها للعَمرة (Overhaul, ATA 72)، هل يجب أن أوقفه اليوم؟». الجواب يحتاج تمييزين: بين ما هو إلزامي وما هو توصية، وبين ما يحدده الصانع وما تفرضه السلطة. هذا الدرس يرسم الخريطة، ولا يعطي قيماً من وثائق مدفوعة."
+   "heading_en": "A question asked again and again in the hangar",
+   "text": "مالك طائرة 172S يسأل: «محركي بلغ المدة الموصى بها للعَمرة (Overhaul, ATA 72)، هل يجب أن أوقفه اليوم؟». الجواب يحتاج تمييزين: بين ما هو إلزامي وما هو توصية، وبين ما يحدده الصانع وما تفرضه السلطة. هذا الدرس يرسم الخريطة، ولا يعطي قيماً من وثائق مدفوعة.",
+   "text_en": "The owner of a 172S asks: \"My engine has reached the recommended overhaul (ATA 72) interval; do I have to ground it today?\" The answer needs two distinctions: between what is mandatory and what is a recommendation, and between what the manufacturer sets and what the authority requires. This lesson draws the map, and does not give values from paid documents."
   },
   {
    "type": "text",
    "heading": "العَمرة والمدة بين العَمرات",
-   "text": "العَمرة فك المحرك أو القطعة، وتنظيفها، وفحصها، وإصلاح ما يلزم أو استبداله، ثم تجميعها واختبارها وفق معايير معتمدة. والمدة بين العَمرات (TBO) عدد ساعات التشغيل التي يوصي الصانع بإجراء العَمرة عندها. وتختلف العَمرة عن إعادة البناء (rebuild) التي يجريها الصانع أو من يعتمده بحدود القطع الجديدة، ولها في لوائح FAA أثر خاص على سجلات المحرك.\n\nتنشر لايكومنغ جدول المدد لمحركاتها في SI 1009. وحسب بحث سابق قيد التحقق، المدة المذكورة للمحرك {{fact:engine.model}} الجديد أو المعاد بناؤه في المصنع {{fact:engine.tbo}}، بشروط منها قطع الصانع الأصلية والصيانة المعتمدة؛ أما المحرك الذي عُمِر خارج المصنع فمدته في النشرة أدنى. وتذكر النشرة أيضاً حداً بالسنوات يسري على كل محرك مع حد الساعات، أيهما أسبق، ويبلغه أولاً المحرك قليل الاستعمال، لأن المحرك الواقف طويلاً قد يتآكل من الداخل. تحقق دائماً من المراجعة الحالية للنشرة ومن شروطها."
+   "heading_en": "Overhaul and time between overhauls",
+   "text": "العَمرة فك المحرك أو القطعة، وتنظيفها، وفحصها، وإصلاح ما يلزم أو استبداله، ثم تجميعها واختبارها وفق معايير معتمدة. والمدة بين العَمرات (TBO) عدد ساعات التشغيل التي يوصي الصانع بإجراء العَمرة عندها. وتختلف العَمرة عن إعادة البناء (rebuild) التي يجريها الصانع أو من يعتمده بحدود القطع الجديدة، ولها في لوائح FAA أثر خاص على سجلات المحرك.\n\nتنشر لايكومنغ جدول المدد لمحركاتها في SI 1009. وحسب بحث سابق قيد التحقق، المدة المذكورة للمحرك {{fact:engine.model}} الجديد أو المعاد بناؤه في المصنع {{fact:engine.tbo}}، بشروط منها قطع الصانع الأصلية والصيانة المعتمدة؛ أما المحرك الذي عُمِر خارج المصنع فمدته في النشرة أدنى. وتذكر النشرة أيضاً حداً بالسنوات يسري على كل محرك مع حد الساعات، أيهما أسبق، ويبلغه أولاً المحرك قليل الاستعمال، لأن المحرك الواقف طويلاً قد يتآكل من الداخل. تحقق دائماً من المراجعة الحالية للنشرة ومن شروطها.",
+   "text_en": "An overhaul is disassembling the engine or part, cleaning it, inspecting it, repairing or replacing what is needed, then reassembling and testing it to approved standards. The time between overhauls (TBO) is the number of operating hours at which the manufacturer recommends the overhaul. An overhaul differs from a rebuild, which is done by the manufacturer or an agency it approves to new-part limits, and which has a special effect on the engine records under the FAA regulations.\n\nLycoming publishes the TBO table for its engines in SI 1009. According to earlier research that is still being verified, the figure given for a new or factory-rebuilt {{fact:engine.model}} engine is {{fact:engine.tbo}}, under conditions that include original manufacturer parts and approved maintenance; an engine overhauled outside the factory has a lower figure in the instruction. The instruction also gives a limit in years that applies to every engine alongside the hours limit, whichever comes first, and a lightly used engine reaches it first, because an engine that sits idle for a long time can corrode inside. Always check the current revision of the instruction and its conditions."
   },
   {
    "type": "text",
    "heading": "إلزامي أم توصية؟",
-   "text": "في نموذج FAA، لمالك يشغّل طائرته تشغيلاً خاصاً وفق Part 91، المدة بين العَمرات توصية من الصانع وليست حداً إلزامياً بذاتها. وتصبح إلزامية حين تفرضها وثيقة ملزمة: قسم حدود صلاحية الطيران (Airworthiness Limitations section, ATA 04) في تعليمات استمرار صلاحية الطيران (ICA)، أو توجيه صلاحية الطيران (Airworthiness Directive)، أو برنامج صيانة معتمد لمشغّل تجاري.\n\nوقد تجعل سلطة محلية، مثل سلطة الطيران المدني العراقية، مدد الصانع إلزامية لبعض أنواع التشغيل، فارجع إلى أنظمتها قبل أي قرار. وحتى حين لا تكون المدة إلزامية، فتجاوزها قرار هندسي يحتاج دليلاً، لا مجرد أن المحرك «ما زال يعمل»."
+   "heading_en": "Mandatory or recommended?",
+   "text": "في نموذج FAA، لمالك يشغّل طائرته تشغيلاً خاصاً وفق Part 91، المدة بين العَمرات توصية من الصانع وليست حداً إلزامياً بذاتها. وتصبح إلزامية حين تفرضها وثيقة ملزمة: قسم حدود صلاحية الطيران (Airworthiness Limitations section, ATA 04) في تعليمات استمرار صلاحية الطيران (ICA)، أو توجيه صلاحية الطيران (Airworthiness Directive)، أو برنامج صيانة معتمد لمشغّل تجاري.\n\nوقد تجعل سلطة محلية، مثل سلطة الطيران المدني العراقية، مدد الصانع إلزامية لبعض أنواع التشغيل، فارجع إلى أنظمتها قبل أي قرار. وحتى حين لا تكون المدة إلزامية، فتجاوزها قرار هندسي يحتاج دليلاً، لا مجرد أن المحرك «ما زال يعمل».",
+   "text_en": "In the FAA model, for an owner operating the aircraft privately under Part 91, the time between overhauls is a manufacturer's recommendation and not a mandatory limit in itself. It becomes mandatory when a binding document imposes it: the Airworthiness Limitations section (ATA 04) of the Instructions for Continued Airworthiness (ICA), an airworthiness directive, or an approved maintenance program of a commercial operator.\n\nA local authority, such as the Iraqi Civil Aviation Authority, may make the manufacturer's intervals mandatory for some kinds of operation, so refer to its regulations before any decision. And even when the interval is not mandatory, going beyond it is an engineering decision that needs evidence, not just the fact that the engine \"still runs\"."
   },
   {
    "type": "steps",
    "title": "المؤشرات التي يُبنى عليها القرار",
+   "title_en": "The indicators the decision rests on",
    "items": [
     "اتجاه استهلاك الزيت عبر الساعات، لا قراءة واحدة.",
     "نتائج تحليل الزيت (Oil analysis, ATA 79) المتتالية من المختبر نفسه.",
@@ -42,59 +60,91 @@
     "نتائج اختبار الانضغاط وتغيّرها بين فحص وآخر.",
     "أداء المحرك في التشغيل الأرضي: دورات التشغيل الثابت، وضغط الزيت وحرارته.",
     "صور المنظار الداخلي للأسطوانات عند الشك."
+   ],
+   "items_en": [
+    "The trend of oil consumption over the hours, not a single reading.",
+    "Successive oil analysis (ATA 79) results from the same laboratory.",
+    "What shows up in the oil filter and screens at each change.",
+    "Compression test results and how they change from one inspection to the next.",
+    "Engine performance in the ground run: static RPM, and oil pressure and temperature.",
+    "Borescope images of the cylinders when in doubt."
    ]
   },
   {
    "type": "text",
-   "text": "قراءة واحدة سيئة تستحق التحقق قبل الحكم. أما التغيّر المستمر في عدة مؤشرات معاً فهو ما يدل على أن المحرك يقترب من حاجته للعَمرة، قبل المدة أو بعدها."
+   "text": "قراءة واحدة سيئة تستحق التحقق قبل الحكم. أما التغيّر المستمر في عدة مؤشرات معاً فهو ما يدل على أن المحرك يقترب من حاجته للعَمرة، قبل المدة أو بعدها.",
+   "text_en": "A single bad reading deserves verification before judgment. It is a sustained change in several indicators together that shows the engine is getting close to needing an overhaul, whether before the interval or after it."
   },
   {
    "type": "text",
    "heading": "القطع محددة العمر",
-   "text": "القطعة محددة العمر (Life-limited part, ATA 05) قطعة لها حد استبدال إلزامي بالساعات أو الدورات أو الزمن التقويمي، يأتي من تصميم النوع أو قسم حدود صلاحية الطيران أو توجيه صلاحية. حين تبلغ حدها تُستبدل، ولا يمدّها فحص جيد.\n\nوبجانبها مدد يوصي بها الصانع لمكونات مختلفة، يجمعها دليل الصيانة (Maintenance Manual, ATA 05) عادة في فصل ATA 05 للحدود الزمنية وفحوص الصيانة، بينما تُفرد حدود الصلاحية الإلزامية في فصل ATA 04. هذه الوثائق مدفوعة، فلا ننقل قيمها هنا.\n\nأمثلة في 172S تختلف قوة مراجعها: مرشح هواء السحب يُستبدل حسب حالته دون أن يتجاوز {{fact:filter.induction_max}} حسب دليل المعلومات؛ وصانعو المغناطيس يحددون فحصاً داخلياً دورياً؛ وبطارية ELT لها تاريخ انتهاء تفرضه اللائحة؛ وصانع المروحة يحدد متى تعود إلى الورشة. اعرف لكل بند مرجعه وقوة إلزامه."
+   "heading_en": "Life-limited parts",
+   "text": "القطعة محددة العمر (Life-limited part, ATA 05) قطعة لها حد استبدال إلزامي بالساعات أو الدورات أو الزمن التقويمي، يأتي من تصميم النوع أو قسم حدود صلاحية الطيران أو توجيه صلاحية. حين تبلغ حدها تُستبدل، ولا يمدّها فحص جيد.\n\nوبجانبها مدد يوصي بها الصانع لمكونات مختلفة، يجمعها دليل الصيانة (Maintenance Manual, ATA 05) عادة في فصل ATA 05 للحدود الزمنية وفحوص الصيانة، بينما تُفرد حدود الصلاحية الإلزامية في فصل ATA 04. هذه الوثائق مدفوعة، فلا ننقل قيمها هنا.\n\nأمثلة في 172S تختلف قوة مراجعها: مرشح هواء السحب يُستبدل حسب حالته دون أن يتجاوز {{fact:filter.induction_max}} حسب دليل المعلومات؛ وصانعو المغناطيس يحددون فحصاً داخلياً دورياً؛ وبطارية ELT لها تاريخ انتهاء تفرضه اللائحة؛ وصانع المروحة يحدد متى تعود إلى الورشة. اعرف لكل بند مرجعه وقوة إلزامه.",
+   "text_en": "A life-limited part (ATA 05) is a part with a mandatory replacement limit in hours, cycles or calendar time, coming from the type design, the Airworthiness Limitations section or an airworthiness directive. When it reaches its limit it is replaced, and no inspection, however good, extends it.\n\nAlongside them are intervals the manufacturer recommends for various components, which the Maintenance Manual usually gathers in the ATA 05 chapter for time limits and maintenance checks, while the mandatory airworthiness limitations are set apart in the ATA 04 chapter. These are paid documents, so we do not reproduce their values here.\n\nExamples on the 172S whose references differ in strength: the induction air filter is replaced on condition, at intervals not exceeding {{fact:filter.induction_max}}, according to the Information Manual; magneto manufacturers specify a periodic internal inspection; the ELT battery has an expiration date that the regulation imposes; and the propeller manufacturer specifies when the propeller goes back to the shop. Know the reference for each item and how binding it is."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك وملحقات لها مدد أو حدود زمنية",
-   "parts": ["engine_io360", "magnetos", "induction_air_filter", "propeller", "elt"],
+   "label_en": "Show on the aircraft: the engine and accessories that have intervals or time limits",
+   "parts": [
+    "engine_io360",
+    "magnetos",
+    "induction_air_filter",
+    "propeller",
+    "elt"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "السجلات تحمل الحدود",
-   "text": "لا يكفي أن تعرف الحدود؛ يجب أن تُرى في السجلات. في نموذج FAA تطلب لوائح Part 91 أن تبيّن سجلات الطائرة: الوقت الكلي في الخدمة، وحالة القطع محددة العمر، والوقت منذ آخر عَمرة لكل ما يُعمَر على أساس زمني، وحالة الفحص الحالية، وحالة توجيهات الصلاحية.\n\nوالوقت في الخدمة (Time in service) يُحسب للصيانة من إقلاع الطائرة إلى هبوطها. اعرف أي عدّاد تعتمده سجلات طائرتك، والتزم به في كل الإدخالات."
+   "heading_en": "The records carry the limits",
+   "text": "لا يكفي أن تعرف الحدود؛ يجب أن تُرى في السجلات. في نموذج FAA تطلب لوائح Part 91 أن تبيّن سجلات الطائرة: الوقت الكلي في الخدمة، وحالة القطع محددة العمر، والوقت منذ آخر عَمرة لكل ما يُعمَر على أساس زمني، وحالة الفحص الحالية، وحالة توجيهات الصلاحية.\n\nوالوقت في الخدمة (Time in service) يُحسب للصيانة من إقلاع الطائرة إلى هبوطها. اعرف أي عدّاد تعتمده سجلات طائرتك، والتزم به في كل الإدخالات.",
+   "text_en": "Knowing the limits is not enough; they must be visible in the records. In the FAA model, the Part 91 regulations require the aircraft records to show: the total time in service, the status of life-limited parts, the time since last overhaul of every item overhauled on a time basis, the current inspection status, and the status of airworthiness directives.\n\nFor maintenance purposes, time in service is counted from when the aircraft takes off until it lands. Know which meter your aircraft's records rely on, and use it consistently in every entry."
   },
   {
    "type": "diagram",
    "diagram": "maintenance_docs",
-   "caption": "وثائق الصيانة: من حدود الصلاحية الإلزامية وتوجيهات الصلاحية إلى توصيات الصانع وسجلات الطائرة."
+   "caption": "وثائق الصيانة: من حدود الصلاحية الإلزامية وتوجيهات الصلاحية إلى توصيات الصانع وسجلات الطائرة.",
+   "caption_en": "Maintenance documents: from mandatory airworthiness limitations and airworthiness directives to manufacturer recommendations and the aircraft records."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عدّاد الساعات الذي قد تعتمده السجلات",
+   "label_en": "Show in the cockpit: the hour meter the records may rely on",
    "panel": "nxi",
-   "hotspots": ["hour_meter"]
+   "hotspots": [
+    "hour_meter"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تمدّ حداً إلزامياً",
-   "text": "القطعة محددة العمر التي بلغت حدها تُستبدل مهما بدت سليمة، وتُعلَّم وتُعزل حتى لا تعود إلى طائرة أخرى. ومحرك تجاوز مدته بلا دليل على حالته ليس قراراً للمالك وحده؛ من يوقّع على الإعادة إلى الخدمة (Return to service) مسؤول عن حكمه. هذا الدرس تعليمي؛ ارجع إلى وثائق الصانع وأنظمة سلطتك."
+   "title_en": "Do not extend a mandatory limit",
+   "text": "القطعة محددة العمر التي بلغت حدها تُستبدل مهما بدت سليمة، وتُعلَّم وتُعزل حتى لا تعود إلى طائرة أخرى. ومحرك تجاوز مدته بلا دليل على حالته ليس قراراً للمالك وحده؛ من يوقّع على الإعادة إلى الخدمة (Return to service) مسؤول عن حكمه. هذا الدرس تعليمي؛ ارجع إلى وثائق الصانع وأنظمة سلطتك.",
+   "text_en": "A life-limited part that has reached its limit is replaced however sound it looks, and is marked and segregated so it does not end up on another aircraft. And an engine past its interval with no evidence of its condition is not the owner's decision alone; whoever signs the approval for return to service is responsible for that judgment. This lesson is for educational use; refer to the manufacturer's documents and your authority's regulations."
   },
   {
    "type": "check",
    "q_ar": "محرك 172S في تشغيل خاص بلغ المدة الموصى بها، وتحليل الزيت مستقر والانضغاط جيد والاستهلاك ثابت. ما الإطار الصحيح لقرار الاستمرار؟",
-   "a_ar": "في نموذج FAA لتشغيل خاص قد يستمر المحرك إن لم تفرض وثيقة ملزمة المدة، مع مراقبة لصيقة للمؤشرات وتوثيقها. لكن أتحقق أولاً من أنظمة السلطة المحلية، ومن أي توجيه صلاحية، ومن الحد بالسنوات في نشرة الصانع."
+   "q_en": "A 172S engine in private operation has reached the recommended interval, and the oil analysis is stable, compression is good and consumption is steady. What is the right framework for a decision to continue?",
+   "a_ar": "في نموذج FAA لتشغيل خاص قد يستمر المحرك إن لم تفرض وثيقة ملزمة المدة، مع مراقبة لصيقة للمؤشرات وتوثيقها. لكن أتحقق أولاً من أنظمة السلطة المحلية، ومن أي توجيه صلاحية، ومن الحد بالسنوات في نشرة الصانع.",
+   "a_en": "In the FAA model, for private operation the engine may remain in service if no binding document imposes the interval, with close monitoring of the indicators and documentation of them. But first I check the local authority's regulations, any airworthiness directive, and the limit in years in the manufacturer's instruction."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: معاملة كل مدة في وثائق الصانع كأنها إلزامية، أو العكس.\n\nثانياً: الحكم على المحرك بقراءة واحدة من مؤشر واحد.\n\nثالثاً: نسيان الحد بالسنوات، وهو يسري مع حد الساعات على كل محرك، فيبلغه أولاً المحرك الذي طار قليلاً.\n\nرابعاً: سجلات لا تبيّن حالة القطع محددة العمر والوقت منذ العَمرة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: معاملة كل مدة في وثائق الصانع كأنها إلزامية، أو العكس.\n\nثانياً: الحكم على المحرك بقراءة واحدة من مؤشر واحد.\n\nثالثاً: نسيان الحد بالسنوات، وهو يسري مع حد الساعات على كل محرك، فيبلغه أولاً المحرك الذي طار قليلاً.\n\nرابعاً: سجلات لا تبيّن حالة القطع محددة العمر والوقت منذ العَمرة.",
+   "text_en": "First: treating every interval in the manufacturer's documents as mandatory, or the opposite.\n\nSecond: judging the engine by a single reading of a single indicator.\n\nThird: forgetting the limit in years, which applies to every engine alongside the hours limit, so the engine that has flown little reaches it first.\n\nFourth: records that do not show the status of life-limited parts and the time since overhaul."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "المدة بين العَمرات توصية من الصانع تصبح إلزامية حين تفرضها وثيقة ملزمة أو سلطة محلية. والقطعة محددة العمر حدها إلزامي لا يُمدّ. وبين الاثنين يقف المهندس بالمؤشرات والسجلات: يعرف مصدر كل حد وقوته، ويوثّق كل قرار."
+   "heading_en": "Summary",
+   "text": "المدة بين العَمرات توصية من الصانع تصبح إلزامية حين تفرضها وثيقة ملزمة أو سلطة محلية. والقطعة محددة العمر حدها إلزامي لا يُمدّ. وبين الاثنين يقف المهندس بالمؤشرات والسجلات: يعرف مصدر كل حد وقوته، ويوثّق كل قرار.",
+   "text_en": "The time between overhauls is a manufacturer's recommendation that becomes mandatory when a binding document or a local authority imposes it. A life-limited part has a mandatory limit that cannot be extended. Between the two, the engineer works with the indicators and the records: knowing where each limit comes from and how binding it is, and documenting every decision."
   }
  ],
  "key_terms": [
@@ -127,65 +177,117 @@
  "quiz": [
   {
    "q_ar": "في نموذج FAA، طائرة 172S في تشغيل خاص وفق Part 91 بلغ محركها المدة الموصى بها في نشرة الصانع، ولا توجد وثيقة ملزمة أخرى. ما وضع هذه المدة؟",
+   "q_en": "In the FAA model, a 172S in private operation under Part 91 has an engine that has reached the interval recommended in the manufacturer's instruction, and there is no other binding document. What is the status of this interval?",
    "choices_ar": [
     "حد إلزامي يوقف الطائرة فوراً",
     "توصية من الصانع، والقرار يُبنى على حالة المحرك",
     "لا قيمة لها إطلاقاً",
     "تصبح إلزامية بعد سنة من بلوغها"
    ],
+   "choices_en": [
+    "A mandatory limit that grounds the aircraft immediately",
+    "A manufacturer's recommendation, and the decision is based on the engine's condition",
+    "It has no value at all",
+    "It becomes mandatory a year after it is reached"
+   ],
    "answer": 1,
-   "explain_ar": "في التشغيل الخاص وفق Part 91 تبقى المدة توصية ما لم تفرضها وثيقة ملزمة أو سلطة محلية. لكنها ليست بلا قيمة: تجاوزها يحتاج دليلاً على حالة المحرك."
+   "explain_ar": "في التشغيل الخاص وفق Part 91 تبقى المدة توصية ما لم تفرضها وثيقة ملزمة أو سلطة محلية. لكنها ليست بلا قيمة: تجاوزها يحتاج دليلاً على حالة المحرك.",
+   "explain_en": "In private operation under Part 91, the interval remains a recommendation unless a binding document or a local authority imposes it. But it is not without value: going beyond it requires evidence of the engine's condition."
   },
   {
    "q_ar": "أي مما يلي يفرض حداً إلزامياً على قطعة؟",
+   "q_en": "Which of the following imposes a mandatory limit on a part?",
    "choices_ar": [
     "تفضيل شخصي للمهندس",
     "إعلان تجاري من بائع قطع",
     "عادة المطار المحلي",
     "قسم حدود صلاحية الطيران في تعليمات استمرار الصلاحية"
    ],
+   "choices_en": [
+    "The engineer's personal preference",
+    "A parts seller's advertisement",
+    "The custom at the local airport",
+    "The Airworthiness Limitations section of the Instructions for Continued Airworthiness"
+   ],
    "answer": 3,
-   "explain_ar": "حدود الصلاحية وتوجيهات الصلاحية وتصميم النوع مصادر ملزمة. أما التفضيلات والعادات والإعلانات فلا تنشئ حداً."
+   "explain_ar": "حدود الصلاحية وتوجيهات الصلاحية وتصميم النوع مصادر ملزمة. أما التفضيلات والعادات والإعلانات فلا تنشئ حداً.",
+   "explain_en": "Airworthiness limitations, airworthiness directives and the type design are binding sources. Preferences, customs and advertisements do not create a limit."
   },
   {
    "q_ar": "لماذا يبلغ محرك طار ساعات قليلة حد السنوات في نشرة الصانع قبل حد الساعات؟",
+   "q_en": "Why does an engine that has flown few hours reach the limit in years in the manufacturer's instruction before the hours limit?",
    "choices_ar": [
     "لأن حد السنوات يسري على كل محرك مع حد الساعات أيهما أسبق، وساعاته تتراكم ببطء",
     "لأن حد السنوات يخص المحركات قليلة الاستعمال وحدها",
     "لأن ساعات المحرك قليل الاستعمال لا تُسجَّل",
     "لأن حد الساعات يُلغى إذا قلّ التشغيل"
    ],
+   "choices_en": [
+    "Because the limit in years applies to every engine alongside the hours limit, whichever comes first, and its hours build up slowly",
+    "Because the limit in years applies only to lightly used engines",
+    "Because the hours of a lightly used engine are not recorded",
+    "Because the hours limit is canceled if the engine is run less"
+   ],
    "answer": 0,
-   "explain_ar": "الحد بالسنوات يسري على كل محرك، والموعد هو الأسبق منه ومن حد الساعات. المحرك قليل الاستعمال تتراكم ساعاته ببطء فيبلغ حد السنوات أولاً. وسبب هذا الحد أن قلة التشغيل تترك الأسطح الداخلية بلا طبقة زيت متجددة، فتتعرض للرطوبة والتآكل."
+   "explain_ar": "الحد بالسنوات يسري على كل محرك، والموعد هو الأسبق منه ومن حد الساعات. المحرك قليل الاستعمال تتراكم ساعاته ببطء فيبلغ حد السنوات أولاً. وسبب هذا الحد أن قلة التشغيل تترك الأسطح الداخلية بلا طبقة زيت متجددة، فتتعرض للرطوبة والتآكل.",
+   "explain_en": "The limit in years applies to every engine, and the engine is due at whichever comes first: that limit or the hours limit. A lightly used engine builds up hours slowly, so it reaches the limit in years first. The reason for this limit is that infrequent running leaves the internal surfaces without a renewed oil film, exposing them to moisture and corrosion."
   },
   {
    "q_ar": "ما الذي يجب أن تبيّنه سجلات الطائرة بشأن القطع محددة العمر في نموذج FAA؟",
+   "q_en": "In the FAA model, what must the aircraft records show about life-limited parts?",
    "choices_ar": [
     "اسم من اشتراها فقط",
     "سعرها عند الشراء",
     "حالتها الحالية بالنسبة إلى حدها",
     "لونها ومكان تخزينها"
    ],
+   "choices_en": [
+    "Only the name of whoever bought them",
+    "Their purchase price",
+    "Their current status relative to their limit",
+    "Their color and where they are stored"
+   ],
    "answer": 2,
-   "explain_ar": "السجلات تبيّن حالة القطع محددة العمر، أي ما مضى من عمرها وما بقي، إلى جانب الوقت الكلي والوقت منذ العَمرة وحالة الفحص وتوجيهات الصلاحية."
+   "explain_ar": "السجلات تبيّن حالة القطع محددة العمر، أي ما مضى من عمرها وما بقي، إلى جانب الوقت الكلي والوقت منذ العَمرة وحالة الفحص وتوجيهات الصلاحية.",
+   "explain_en": "The records show the status of life-limited parts, that is, how much of their life has been used and how much remains, along with the total time, the time since overhaul, the inspection status and the airworthiness directives."
   },
   {
    "q_ar": "أي حالة تدل أكثر على أن المحرك يقترب من حاجته للعَمرة؟",
+   "q_en": "Which situation best indicates that the engine is getting close to needing an overhaul?",
    "choices_ar": [
     "قراءة انضغاط منخفضة مرة واحدة في يوم بارد",
     "تغيّر مستمر في عدة مؤشرات معاً: استهلاك زيت يزداد وبرادة في المرشح وانضغاط يتراجع",
     "اتساخ غطاء المحرك",
     "بلوغ نصف المدة الموصى بها"
    ],
+   "choices_en": [
+    "One low compression reading on a cold day",
+    "A sustained change in several indicators together: rising oil consumption, metal particles in the filter, and declining compression",
+    "A dirty cowling",
+    "Reaching half of the recommended interval"
+   ],
    "answer": 1,
-   "explain_ar": "القراءة الواحدة قد تخطئ وتحتاج تحققاً. الاتجاه المستمر في أكثر من مؤشر هو الدليل الهندسي على تراجع حالة المحرك."
+   "explain_ar": "القراءة الواحدة قد تخطئ وتحتاج تحققاً. الاتجاه المستمر في أكثر من مؤشر هو الدليل الهندسي على تراجع حالة المحرك.",
+   "explain_en": "A single reading can be wrong and needs verification. A sustained trend in more than one indicator is the engineering evidence that the engine's condition is declining."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 10"},
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "SI1009", "loc": "SI 1009BF"},
-  {"id": "IM", "loc": "Section 8"}
+  {
+   "id": "PP",
+   "loc": "Chapter 10"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "SI1009",
+   "loc": "SI 1009BF"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -7,8 +7,11 @@
  "name_ar": "المفتاح الرئيسي ومفتاح الإلكترونيات",
  "name_en": "Master switch (BAT/ALT) and Avionics Master switch",
  "function_ar": "المفتاح الرئيسي يصل البطارية ويشغّل المولد، ومفتاح الإلكترونيات يصل نواقل الأجهزة الإلكترونية بعد تشغيل المحرك.",
+ "function_en": "The master switch connects the battery and turns on the alternator, and the avionics master switch connects the avionics buses after the engine is started.",
  "description_ar": "المفتاح الرئيسي (Master switch, ATA 24) مفتاح مزدوج بنصفين. نصف BAT يغلق مرحّل البطارية فيصلها بالنظام الكهربائي، ونصف ALT يصل دائرة ملف المجال في المولد المتناوب عبر وحدة التحكم فيشغّله. والنصفان مربوطان بحيث لا يُشغَّل ALT وحده: تشغيله يشغّل BAT معه، وإطفاء BAT يطفئ ALT معه، أما ALT فيمكن إطفاؤه وحده عند عطل المولد. ومفتاح الإلكترونيات (Avionics master switch) يصل نواقل الإلكترونيات التي تغذي الراديو والملاحة وغيرهما من الأجهزة، وفي لوحة NXi له نصفان BUS 1 وBUS 2. يبقى مطفأً أثناء تشغيل المحرك حتى لا تتعرض الأجهزة الحساسة لتذبذب الجهد عند دوران البادئ، ثم يُشغَّل بعد استقرار المحرك. يشرح PHAK في فصل أنظمة الطائرة وظيفة المفتاح الرئيسي ومفتاح الإلكترونيات، ويبين دليل المعلومات توزيع الأحمال على النواقل. وبجوارهما في طائرات G1000 مفتاح البطارية الاحتياطية، وهو مفتاح مستقل له إجراء اختبار في القائمة. مثال من الساحة: طالب يرى شاشة الطيران الرئيسية مضاءة قبل تشغيل المفتاح الرئيسي فيظنه عطلاً؛ المدرب يذكّره أن البطارية الاحتياطية تغذي الناقل الأساسي في الاختبار حسب القائمة.",
+ "description_en": "The master switch (ATA 24) is a split switch with two halves. The BAT half closes the battery contactor, connecting the battery to the electrical system, and the ALT half connects the alternator's field circuit through the control unit, turning the alternator on. The two halves are interlocked so that ALT cannot be on by itself: turning it on also turns on BAT, and turning BAT off also turns ALT off, while ALT can be turned off by itself if the alternator fails. The avionics master switch connects the avionics buses that power the radios, the navigation equipment and the other avionics, and on the NXi panel it has two halves, BUS 1 and BUS 2. It stays off during engine start so that the sensitive equipment is not exposed to voltage fluctuations while the starter turns, and it is turned on after the engine has settled. The PHAK, in its chapter on aircraft systems, explains the function of the master switch and the avionics master switch, and the Information Manual shows how the loads are distributed among the buses. Next to them on G1000 airplanes is the standby battery switch, a separate switch with a test procedure in the checklist. A flight line example: a student sees the primary flight display lit before turning on the master switch and thinks it is a fault; the instructor reminds the student that the standby battery powers the essential bus during the test, per the checklist.",
  "location_ar": "في اللوحة السفلى على يسار الطيار، في صف المفاتيح قرب مفتاح الإشعال ومفتاح البطارية الاحتياطية.",
+ "location_en": "On the lower panel to the pilot's left, in the row of switches near the ignition switch and the standby battery switch.",
  "mesh_nodes": [
   "master_avionics_switches"
  ],
@@ -35,10 +38,21 @@
   "افحص تثبيت المفاتيح في اللوحة والأسلاك خلفها: لا احتكاك ولا أطراف مرتخية ولا أثر سخونة.",
   "فحص المفاتيح وأجهزة اللوحة وأنظمتها جزء من فحص مجموعة المقصورة وحجرة القيادة في الفقرة (c) من الملحق D في Part 43، والاستبدال بقطع معتمدة فقط."
  ],
+ "inspection_en": [
+  "Test each half of the master switch: BAT closes the battery contactor, ALT turns on the alternator, and the mechanical interlock between the two halves works as it should.",
+  "Test both halves of the avionics master switch and make sure each half powers only its own bus and that the relays behind it work.",
+  "Inspect the mounting of the switches in the panel and the wiring behind them: no chafing, no loose terminals and no signs of overheating.",
+  "Inspecting the switches, the panel instruments and their systems is part of the cabin and cockpit group inspection in paragraph (c) of Appendix D to Part 43, and replacement is with approved parts only."
+ ],
  "pilot_notes_ar": [
   "رتّب المفاتيح حسب القائمة: مفتاح الإلكترونيات مطفأ قبل التشغيل، ثم المفتاح الرئيسي، ثم التشغيل، ثم الإلكترونيات بعد استقرار المحرك.",
   "عند تعطل المولد اتبع قائمة POH: إطفاء نصف ALT، وتفقّد قاطع ALT FIELD، ثم تشغيل ALT مرة واحدة، ثم تخفيف الأحمال إن بقي تنبيه الجهد المنخفض؛ لا تطفئ BAT في الطيران إلا بإجراء في POH.",
   "بعد الرحلة أطفئ مفتاح الإلكترونيات ثم المفتاح الرئيسي، وتأكد أن كل المفاتيح مطفأة قبل مغادرة الطائرة."
+ ],
+ "pilot_notes_en": [
+  "Sequence the switches per the checklist: avionics master off before engine start, then the master switch, then engine start, then the avionics once the engine has settled.",
+  "If the alternator fails, follow the POH checklist: turn off the ALT half, check the ALT FIELD circuit breaker, then turn ALT on once, then shed loads if the low-voltage annunciation remains; do not turn off BAT in flight unless a POH procedure calls for it.",
+  "After the flight, turn off the avionics master switch and then the master switch, and make sure all switches are off before leaving the airplane."
  ],
  "related": [
   "battery",

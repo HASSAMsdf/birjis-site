@@ -6,7 +6,10 @@
  "order": 46,
  "title_ar": "الطلاء والتشطيب وموازنة الأسطح",
  "title_en": "Painting, finishing and control-surface balance",
- "ata": ["51", "27"],
+ "ata": [
+  "51",
+  "27"
+ ],
  "level": "intermediate",
  "duration_min": 11,
  "objectives_ar": [
@@ -16,21 +19,34 @@
   "أن يشرح الموازنة الساكنة لسطح التحكم، ولماذا يلزم فحصها بعد الطلاء أو الإصلاح.",
   "أن يربط إعادة الطلاء بتحديث الوزن والاتزان والعلامات."
  ],
+ "objectives_en": [
+  "Explain the function of each layer in the finishing system: the conversion coating, the primer and the topcoat.",
+  "Put the finishing steps in order, while protecting whatever cannot tolerate the stripper or the paint.",
+  "Recognize the common paint defects and their causes.",
+  "Explain the static balance of a control surface, and why it must be checked after painting or repair.",
+  "Link repainting to updating the weight and balance and the markings."
+ ],
  "summary_ar": "لماذا نطلي الطائرة وكيف يُبنى نظام التشطيب من طلاء التحويل إلى الطلاء النهائي، وعيوب الطلاء الشائعة، وأثر الطلاء في الوزن والاتزان، ولماذا يجب فحص موازنة الجنيحات ودفتي الارتفاع والاتجاه بعد أي طلاء أو إصلاح.",
+ "summary_en": "Why we paint the aircraft and how the finishing system is built up from the conversion coating to the topcoat, the common paint defects, the effect of paint on weight and balance, and why the balance of the ailerons, elevator and rudder must be checked after any painting or repair.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "مالك 172S أرسل طائرته إلى ورشة طلاء، فعادت لامعة بألوان جديدة. لكن الورشة طلت الجنيحين ودفتي الارتفاع والاتجاه، ولم يفحص أحد موازنتها بعد الطلاء. طبقات الطلاء على سطح التحكم تضيف وزناً خلف خط المفصلة (Hinge line, ATA 27)، وقد تكفي لإخراجه من حدود الموازنة فيصبح معرضاً للرفرفة (Flutter, ATA 55). الطلاء ليس تجميلاً فقط: هو حماية للمعدن، وله أثر في الوزن والاتزان (Weight and balance) وفي موازنة الأسطح."
+   "heading_en": "Why does it matter?",
+   "text": "مالك 172S أرسل طائرته إلى ورشة طلاء، فعادت لامعة بألوان جديدة. لكن الورشة طلت الجنيحين ودفتي الارتفاع والاتجاه، ولم يفحص أحد موازنتها بعد الطلاء. طبقات الطلاء على سطح التحكم تضيف وزناً خلف خط المفصلة (Hinge line, ATA 27)، وقد تكفي لإخراجه من حدود الموازنة فيصبح معرضاً للرفرفة (Flutter, ATA 55). الطلاء ليس تجميلاً فقط: هو حماية للمعدن، وله أثر في الوزن والاتزان (Weight and balance) وفي موازنة الأسطح.",
+   "text_en": "The owner of a 172S sent his aircraft to a paint shop, and it came back shiny in new colors. But the shop painted the two ailerons, the elevator and the rudder, and no one checked their balance after painting. The layers of paint on a control surface add weight behind the hinge line (ATA 27), and they may be enough to take it out of its balance limits, so that it becomes prone to flutter (ATA 55). Paint is not just cosmetic: it protects the metal, and it affects weight and balance as well as the balance of the surfaces."
   },
   {
    "type": "text",
    "heading": "نظام التشطيب",
-   "text": "يشرح كتاب هيكل الطائرة في فصله الثامن التشطيب كنظام من طبقات متتالية لكل منها وظيفة. على الألومنيوم يأتي أولاً طلاء التحويل الكيميائي (Conversion coating, ATA 51) الذي رأيته في E033. ثم الطلاء الأساسي (Primer, ATA 51) الذي يلتصق بالسطح المعالَج ويحميه من التآكل ويمسك الطبقة التالية. ثم الطلاء النهائي (Topcoat, ATA 51) الذي يقاوم الشمس والسوائل والاحتكاك ويعطي اللون.\n\nأي طبقة ضعيفة تُسقط النظام كله: الطلاء النهائي فوق سطح غير مُعدّ يتقشر، ويبدأ تحته التآكل الخيطي (Filiform corrosion, ATA 51)."
+   "heading_en": "The finishing system",
+   "text": "يشرح كتاب هيكل الطائرة في فصله الثامن التشطيب كنظام من طبقات متتالية لكل منها وظيفة. على الألومنيوم يأتي أولاً طلاء التحويل الكيميائي (Conversion coating, ATA 51) الذي رأيته في E033. ثم الطلاء الأساسي (Primer, ATA 51) الذي يلتصق بالسطح المعالَج ويحميه من التآكل ويمسك الطبقة التالية. ثم الطلاء النهائي (Topcoat, ATA 51) الذي يقاوم الشمس والسوائل والاحتكاك ويعطي اللون.\n\nأي طبقة ضعيفة تُسقط النظام كله: الطلاء النهائي فوق سطح غير مُعدّ يتقشر، ويبدأ تحته التآكل الخيطي (Filiform corrosion, ATA 51).",
+   "text_en": "The Aviation Maintenance Technician Handbook—Airframe, in its eighth chapter, explains finishing as a system of successive layers, each with a function. On aluminum, the chemical conversion coating (ATA 51), which you saw in E033, comes first. Then the primer, which bonds to the treated surface, protects it from corrosion and holds the next layer. Then the topcoat, which resists sunlight, fluids and abrasion and gives the color.\n\nAny weak layer brings down the whole system: a topcoat over an unprepared surface peels, and filiform corrosion begins under it."
   },
   {
    "type": "steps",
    "title": "تسلسل التشطيب",
+   "title_en": "Finishing sequence",
    "items": [
     "اعرف نظام الطلاء الذي يحدده الصانع أو المورّد، ولا تخلط مواد أنظمة مختلفة.",
     "احمِ ما لا يُطلى ولا يتحمل المزيل: النوافذ البلاستيكية، والقطع المركبة، والموانع المطاطية، وفتحات الضغط الساكن وأنبوب بيتو.",
@@ -39,49 +55,78 @@
     "نظّف وأزل الشحوم، ثم ضع طلاء التحويل والطلاء الأساسي ضمن الزمن الذي يحدده المورّد.",
     "ضع الطلاء النهائي في الحرارة والرطوبة المناسبتين، ثم العلامات.",
     "تأكد بعد الطلاء أن فتحات التصريف مفتوحة، وأن اللوحات الإرشادية والعلامات المطلوبة في أماكنها."
+   ],
+   "items_en": [
+    "Know the paint system the manufacturer or the supplier specifies, and do not mix materials from different systems.",
+    "Protect whatever is not painted and cannot tolerate the stripper: the plastic windows, the composite parts, the rubber seals, and the static ports and the pitot tube.",
+    "Remove the old paint by the method the manual allows, and keep the stripper from seeping into joints and gaps.",
+    "Treat any corrosion that appears, and do not sand away the protective cladding of Alclad sheet.",
+    "Clean and degrease, then apply the conversion coating and the primer within the time the supplier specifies.",
+    "Apply the topcoat at suitable temperature and humidity, then the markings.",
+    "After painting, make sure the drain holes are open and that the required placards and markings are in place."
    ]
   },
   {
    "type": "text",
    "heading": "عيوب الطلاء",
-   "text": "من العيوب المعروفة: قشرة البرتقال، أي سطح متموج من رش غير مناسب. والسيلان من طبقة ثقيلة. وعين السمكة، أي حفر صغيرة يصنعها تلوث السطح بمادة كالسيليكون. والابيضاض من رطوبة عالية أثناء الجفاف. وضعف الالتصاق من إعداد سطح سيئ. أغلبها يعود إلى الإعداد والبيئة، لا إلى الطلاء نفسه."
+   "heading_en": "Paint defects",
+   "text": "من العيوب المعروفة: قشرة البرتقال، أي سطح متموج من رش غير مناسب. والسيلان من طبقة ثقيلة. وعين السمكة، أي حفر صغيرة يصنعها تلوث السطح بمادة كالسيليكون. والابيضاض من رطوبة عالية أثناء الجفاف. وضعف الالتصاق من إعداد سطح سيئ. أغلبها يعود إلى الإعداد والبيئة، لا إلى الطلاء نفسه.",
+   "text_en": "Among the known defects: orange peel, a wavy surface from improper spraying; runs, from a heavy coat; fisheyes, small craters caused by contamination of the surface with a substance such as silicone; blushing, from high humidity during drying; and poor adhesion, from bad surface preparation. Most of them come from the preparation and the environment, not from the paint itself."
   },
   {
    "type": "text",
    "heading": "الطلاء والوزن والاتزان",
-   "text": "إعادة طلاء الطائرة كلها تغيّر وزنها الفارغ وموضع مركز ثقلها، فيُحدَّث سجل الوزن والاتزان (Weight and balance) بالوزن أو بالحساب حسب ما يقبله الدليل، كما في E022. وتُعاد علامات الجنسية والتسجيل (Registration marks, ATA 11) بالمواضع والمقاسات المطلوبة، كما في E025."
+   "heading_en": "Paint and weight and balance",
+   "text": "إعادة طلاء الطائرة كلها تغيّر وزنها الفارغ وموضع مركز ثقلها، فيُحدَّث سجل الوزن والاتزان (Weight and balance) بالوزن أو بالحساب حسب ما يقبله الدليل، كما في E022. وتُعاد علامات الجنسية والتسجيل (Registration marks, ATA 11) بالمواضع والمقاسات المطلوبة، كما في E025.",
+   "text_en": "Repainting the whole aircraft changes its empty weight and the location of its center of gravity, so the weight and balance record is updated by weighing or by calculation, whichever the manual accepts, as in E022. The nationality and registration marks (ATA 11) are reapplied in the required locations and sizes, as in E025."
   },
   {
    "type": "text",
    "heading": "موازنة أسطح التحكم",
-   "text": "الموازنة الساكنة (Static balance, ATA 27) تصف ميل سطح التحكم حين يُسند عند خط المفصلة فقط. إن مالت حافته الخلفية إلى الأسفل فهو ناقص الموازنة، أي ثقيل الحافة الخلفية، وإن مالت حافته الأمامية فهو زائد الموازنة. السطح الثقيل الحافة الخلفية أكثر عرضة للرفرفة، ولهذا تُوضع أثقال الموازنة (Balance weight) أمام المفصلة كما في E042.\n\nبعد طلاء سطح تحكم أو إصلاحه يُفحص بالطريقة التي يحددها دليل الصيانة: يُسند السطح عند خط مفصلته على حامل أو حواف ارتكاز، ويُقاس العزم اللازم لموازنته، ويُقارن بالحدود. إن خرج عنها صُحّح بالطريقة التي يسمح بها الدليل، كتعديل الأثقال أو إزالة الطلاء (Paint stripping, ATA 51) الزائد. لا نذكر هنا حدوداً ولا أوزاناً؛ هي في دليل الصيانة."
+   "heading_en": "Control surface balance",
+   "text": "الموازنة الساكنة (Static balance, ATA 27) تصف ميل سطح التحكم حين يُسند عند خط المفصلة فقط. إن مالت حافته الخلفية إلى الأسفل فهو ناقص الموازنة، أي ثقيل الحافة الخلفية، وإن مالت حافته الأمامية فهو زائد الموازنة. السطح الثقيل الحافة الخلفية أكثر عرضة للرفرفة، ولهذا تُوضع أثقال الموازنة (Balance weight) أمام المفصلة كما في E042.\n\nبعد طلاء سطح تحكم أو إصلاحه يُفحص بالطريقة التي يحددها دليل الصيانة: يُسند السطح عند خط مفصلته على حامل أو حواف ارتكاز، ويُقاس العزم اللازم لموازنته، ويُقارن بالحدود. إن خرج عنها صُحّح بالطريقة التي يسمح بها الدليل، كتعديل الأثقال أو إزالة الطلاء (Paint stripping, ATA 51) الزائد. لا نذكر هنا حدوداً ولا أوزاناً؛ هي في دليل الصيانة.",
+   "text_en": "Static balance describes how a control surface tips when it is supported at the hinge line only. If its trailing edge tips down, it is underbalanced, that is, tail-heavy; if its leading edge tips down, it is overbalanced. A tail-heavy surface is more prone to flutter, which is why balance weights are placed ahead of the hinge, as in E042.\n\nAfter a control surface is painted or repaired, it is checked by the method the maintenance manual specifies: the surface is supported at its hinge line on a stand or knife edges, the moment needed to balance it is measured, and it is compared with the limits. If it is outside them, it is corrected by a method the manual allows, such as adjusting the weights or removing excess paint by paint stripping. We do not give limits or weights here; they are in the maintenance manual."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أسطح التحكم التي تُفحص موازنتها بعد الطلاء أو الإصلاح",
-   "parts": ["aileron", "elevator", "elevator_trim_tab", "rudder"],
+   "label_en": "Show on the aircraft: the control surfaces whose balance is checked after painting or repair",
+   "parts": [
+    "aileron",
+    "elevator",
+    "elevator_trim_tab",
+    "rudder"
+   ],
    "mode": "focus"
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الطلاء مادة خطرة",
-   "text": "بعض الطلاءات الحديثة ومحفزاتها تحتوي مواد تضر الجهاز التنفسي بشدة عند الرش، والمذيبات قابلة للاشتعال. اطلِ فقط في مكان مهوّى مخصص، بجهاز تنفس يناسب المادة حسب صحيفة بيانات السلامة، مع قفازات ونظارات، وأبعد مصادر الشرر. ولا تطِر بسطح تحكم مطلي قبل فحص موازنته. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "Paint is a hazardous material",
+   "text": "بعض الطلاءات الحديثة ومحفزاتها تحتوي مواد تضر الجهاز التنفسي بشدة عند الرش، والمذيبات قابلة للاشتعال. اطلِ فقط في مكان مهوّى مخصص، بجهاز تنفس يناسب المادة حسب صحيفة بيانات السلامة، مع قفازات ونظارات، وأبعد مصادر الشرر. ولا تطِر بسطح تحكم مطلي قبل فحص موازنته. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Some modern paints and their activators contain substances that seriously harm the respiratory system when sprayed, and the solvents are flammable. Paint only in a dedicated ventilated area, with a respirator suited to the material according to the safety data sheet, together with gloves and goggles, and keep sources of sparks away. Do not fly with a painted control surface before its balance has been checked. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "ورشة طلاء تريد طلاء الجنيحين وهما مركّبان على الجناح لتوفير الوقت. ما الذي تشترطه؟",
-   "a_ar": "أن يُتبع ما يحدده الدليل لطلاء الأسطح، وأن يُفحص كل سطح بعد الطلاء بطريقة الدليل وحدوده، وأن يُصحَّح ما خرج عنها قبل الطيران."
+   "q_en": "A paint shop wants to paint the two ailerons while they are installed on the wing, to save time. What do you require?",
+   "a_ar": "أن يُتبع ما يحدده الدليل لطلاء الأسطح، وأن يُفحص كل سطح بعد الطلاء بطريقة الدليل وحدوده، وأن يُصحَّح ما خرج عنها قبل الطيران.",
+   "a_en": "That the manual's requirements for painting the surfaces are followed, that the balance of each surface is checked after painting by the manual's method and against its limits, and that anything out of limits is corrected before flight."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: طلاء أسطح التحكم دون فحص موازنتها.\n\nثانياً: ترك المزيل يدخل الوصلات أو يلمس النوافذ البلاستيكية.\n\nثالثاً: سد فتحات التصريف وفتحات الضغط الساكن بالطلاء.\n\nرابعاً: عدم تحديث الوزن والاتزان بعد طلاء كامل."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: طلاء أسطح التحكم دون فحص موازنتها.\n\nثانياً: ترك المزيل يدخل الوصلات أو يلمس النوافذ البلاستيكية.\n\nثالثاً: سد فتحات التصريف وفتحات الضغط الساكن بالطلاء.\n\nرابعاً: عدم تحديث الوزن والاتزان بعد طلاء كامل.",
+   "text_en": "First: painting control surfaces without checking their balance.\n\nSecond: letting the stripper get into joints or touch the plastic windows.\n\nThird: blocking the drain holes and the static ports with paint.\n\nFourth: not updating the weight and balance after a complete paint job."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التشطيب نظام: طلاء تحويل، ثم أساسي، ثم نهائي، فوق سطح مُعدّ جيداً. أغلب عيوب الطلاء من الإعداد والبيئة. والطلاء يغيّر الوزن والاتزان، ويغيّر موازنة أسطح التحكم، فيُحدَّث السجل ويُفحص كل سطح مطلي أو مُصلح بطريقة الدليل وحدوده قبل الطيران."
+   "heading_en": "Summary",
+   "text": "التشطيب نظام: طلاء تحويل، ثم أساسي، ثم نهائي، فوق سطح مُعدّ جيداً. أغلب عيوب الطلاء من الإعداد والبيئة. والطلاء يغيّر الوزن والاتزان، ويغيّر موازنة أسطح التحكم، فيُحدَّث السجل ويُفحص كل سطح مطلي أو مُصلح بطريقة الدليل وحدوده قبل الطيران.",
+   "text_en": "Finishing is a system: a conversion coating, then primer, then topcoat, over a well-prepared surface. Most paint defects come from the preparation and the environment. Paint changes the weight and balance and changes the balance of the control surfaces, so the record is updated and every painted or repaired surface is checked by the manual's method and against its limits before flight."
   }
  ],
  "key_terms": [
@@ -99,68 +144,121 @@
   "registration_marks"
  ],
  "facts_used": [],
- "parts": ["aileron", "elevator", "elevator_trim_tab", "rudder", "pitot_static", "windshield"],
+ "parts": [
+  "aileron",
+  "elevator",
+  "elevator_trim_tab",
+  "rudder",
+  "pitot_static",
+  "windshield"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "سطح تحكم أُسند عند خط مفصلته فمالت حافته الخلفية إلى الأسفل. ماذا يعني ذلك؟",
+   "q_en": "A control surface was supported at its hinge line, and its trailing edge tipped down. What does this mean?",
    "choices_ar": [
     "أنه زائد الموازنة",
     "أنه ناقص الموازنة، أي ثقيل الحافة الخلفية",
     "أنه متوازن تماماً",
     "أن المفصلة مرتخية فقط"
    ],
+   "choices_en": [
+    "That it is overbalanced",
+    "That it is underbalanced, that is, tail-heavy",
+    "That it is perfectly balanced",
+    "Only that the hinge is loose"
+   ],
    "answer": 1,
-   "explain_ar": "حين يُسند السطح عند المفصلة وحدها، تميل الجهة الأثقل إلى الأسفل. ميل الحافة الخلفية يعني نقص الموازنة، وهي الحالة التي تزيد خطر الرفرفة."
+   "explain_ar": "حين يُسند السطح عند المفصلة وحدها، تميل الجهة الأثقل إلى الأسفل. ميل الحافة الخلفية يعني نقص الموازنة، وهي الحالة التي تزيد خطر الرفرفة.",
+   "explain_en": "When the surface is supported at the hinge alone, the heavier side tips down. The trailing edge tipping down means underbalance, which is the condition that increases the risk of flutter."
   },
   {
    "q_ar": "لماذا يُفحص توازن الجنيح بعد إعادة طلائه؟",
+   "q_en": "Why is the balance of the aileron checked after it is repainted?",
    "choices_ar": [
     "لأن الطلاء يغيّر لونه فقط",
     "لأن الطلاء يقوي المفصلات",
     "لأن الطلاء يزيد الرفع على الجناح",
     "لأن الطلاء يضيف وزناً خلف خط المفصلة غالباً، فقد يخرجه عن الحدود ويعرّضه للرفرفة"
    ],
+   "choices_en": [
+    "Because the paint only changes its color",
+    "Because the paint strengthens the hinges",
+    "Because the paint increases the lift on the wing",
+    "Because the paint mostly adds weight behind the hinge line, which may take it out of limits and make it prone to flutter"
+   ],
    "answer": 3,
-   "explain_ar": "معظم مساحة السطح خلف خط المفصلة، فالطلاء الجديد يزيد ثقل الحافة الخلفية. الفحص بطريقة الدليل يبيّن هل بقي السطح ضمن الحدود."
+   "explain_ar": "معظم مساحة السطح خلف خط المفصلة، فالطلاء الجديد يزيد ثقل الحافة الخلفية. الفحص بطريقة الدليل يبيّن هل بقي السطح ضمن الحدود.",
+   "explain_en": "Most of the surface area is behind the hinge line, so new paint makes the trailing edge heavier. The check by the manual's method shows whether the surface stayed within limits."
   },
   {
    "q_ar": "أي ترتيب صحيح لطبقات نظام التشطيب على الألومنيوم؟",
+   "q_en": "What is the correct order of the layers of the finishing system on aluminum?",
    "choices_ar": [
     "طلاء التحويل، ثم الطلاء الأساسي، ثم الطلاء النهائي",
     "الطلاء النهائي، ثم الطلاء الأساسي",
     "الطلاء الأساسي فوق التآكل مباشرة دون معالجة",
     "الطلاء النهائي مباشرة على المعدن العاري"
    ],
+   "choices_en": [
+    "Conversion coating, then primer, then topcoat",
+    "Topcoat, then primer",
+    "Primer directly over corrosion without treatment",
+    "Topcoat directly on bare metal"
+   ],
    "answer": 0,
-   "explain_ar": "طلاء التحويل يحمي الألومنيوم ويحسّن الالتصاق، والأساسي يحمي ويمسك الطبقة النهائية، والنهائي يقاوم البيئة. والتآكل يُزال ويُعالج قبل أي طبقة."
+   "explain_ar": "طلاء التحويل يحمي الألومنيوم ويحسّن الالتصاق، والأساسي يحمي ويمسك الطبقة النهائية، والنهائي يقاوم البيئة. والتآكل يُزال ويُعالج قبل أي طبقة.",
+   "explain_en": "The conversion coating protects the aluminum and improves adhesion, the primer protects and holds the topcoat, and the topcoat resists the environment. Corrosion is removed and treated before any layer."
   },
   {
    "q_ar": "ما السبب الأرجح لعيب «عين السمكة» في الطلاء؟",
+   "q_en": "What is the most likely cause of the “fisheye” paint defect?",
    "choices_ar": [
     "طبقة ثقيلة جداً",
     "رطوبة عالية أثناء الجفاف",
     "تلوث السطح بمادة كالسيليكون",
     "حرارة منخفضة في الهنجر"
    ],
+   "choices_en": [
+    "A coat that is too heavy",
+    "High humidity during drying",
+    "Contamination of the surface with a substance such as silicone",
+    "Low temperature in the hangar"
+   ],
    "answer": 2,
-   "explain_ar": "التلوث بالسيليكون أو الزيت يمنع الطلاء من تبليل السطح فتتكون حفر صغيرة. الطبقة الثقيلة تسبب السيلان، والرطوبة العالية تسبب الابيضاض."
+   "explain_ar": "التلوث بالسيليكون أو الزيت يمنع الطلاء من تبليل السطح فتتكون حفر صغيرة. الطبقة الثقيلة تسبب السيلان، والرطوبة العالية تسبب الابيضاض.",
+   "explain_en": "Contamination with silicone or oil keeps the paint from wetting the surface, so small craters form. A heavy coat causes runs, and high humidity causes blushing."
   },
   {
    "q_ar": "بعد إعادة طلاء الطائرة كاملة، ماذا يلزم في السجلات؟",
+   "q_en": "After the whole aircraft has been repainted, what is required in the records?",
    "choices_ar": [
     "لا شيء ما دام اللون نفسه",
     "تحديث الوزن والاتزان بالوزن أو بالحساب حسب ما يقبله الدليل",
     "تغيير رقم التسجيل",
     "طلب شهادة نوع جديدة"
    ],
+   "choices_en": [
+    "Nothing, as long as the color is the same",
+    "Updating the weight and balance by weighing or by calculation, whichever the manual accepts",
+    "Changing the registration number",
+    "Applying for a new type certificate"
+   ],
    "answer": 1,
-   "explain_ar": "الطلاء الكامل يغيّر الوزن الفارغ وموضع مركز الثقل، حتى لو بقي اللون نفسه. أما التسجيل وشهادة النوع فلا يتغيران بالطلاء."
+   "explain_ar": "الطلاء الكامل يغيّر الوزن الفارغ وموضع مركز الثقل، حتى لو بقي اللون نفسه. أما التسجيل وشهادة النوع فلا يتغيران بالطلاء.",
+   "explain_en": "A complete paint job changes the empty weight and the location of the center of gravity, even if the color stays the same. The registration and the type certificate do not change with painting."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 8"},
-  {"id": "GEN", "loc": "Chapter 8"}
+  {
+   "id": "AF",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

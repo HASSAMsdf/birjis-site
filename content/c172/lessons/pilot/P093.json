@@ -18,49 +18,77 @@
   "أن يقرأ أضواء الطائرات الأخرى ليعرف اتجاه حركتها.",
   "أن يخطط للطوارئ ليلاً، خصوصاً عطل المحرك والعطل الكهربائي."
  ],
+ "objectives_en": [
+  "Explain how the eye sees at night, why a pilot looks to the side of an object, and how to preserve dark adaptation.",
+  "Recognize night visual illusions, such as autokinesis, the false horizon and the black-hole approach, and know how to counter them.",
+  "Apply night flight preparation: recent flight experience, fuel, weather, flashlights and checking the airplane's lights.",
+  "Read the lights of other aircraft to tell their direction of travel.",
+  "Plan for emergencies at night, especially an engine failure and an electrical failure."
+ ],
  "summary_ar": "الطيران الليلي في سيسنا 172S: كيف ترى العين في الظلام وكيف تحافظ على تكيفها، وخدع الليل مثل الاقتراب فوق منطقة مظلمة، والتحضير والفحص بالمصباح، وقراءة أضواء الطائرات، والتخطيط لعطل المحرك أو الكهرباء ليلاً.",
+ "summary_en": "Night flying in the Cessna 172S: how the eye sees in the dark and how to preserve its adaptation, night illusions such as the approach over a dark area, preparation and the flashlight preflight, reading aircraft lights, and planning for an engine or electrical failure at night.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "تقلع ليلاً من مدينة مضاءة، وبعد دقائق تصير تحتك صحراء سوداء بلا ضوء واحد. لا أفق، ولا معالم، والمدرج البعيد خط صغير من الأضواء وسط الظلام. الطائرة نفسها والقوانين نفسها، لكن عينك وأذنك الداخلية تعملان بطريقة أخرى. الطيران الليلي ممتع وهادئ، لكنه يحتاج تحضيراً أدق وحدوداً شخصية أعلى.\n\nنعتمد هنا AFH (Chapter 11, Night Operations) وPHAK (Chapter 17) وفصل الطب الجوي في AIM، بكلماتنا، ومهمة ACS في Area XI."
+   "heading_en": "Why does this lesson matter?",
+   "text": "تقلع ليلاً من مدينة مضاءة، وبعد دقائق تصير تحتك صحراء سوداء بلا ضوء واحد. لا أفق، ولا معالم، والمدرج البعيد خط صغير من الأضواء وسط الظلام. الطائرة نفسها والقوانين نفسها، لكن عينك وأذنك الداخلية تعملان بطريقة أخرى. الطيران الليلي ممتع وهادئ، لكنه يحتاج تحضيراً أدق وحدوداً شخصية أعلى.\n\nنعتمد هنا AFH (Chapter 11, Night Operations) وPHAK (Chapter 17) وفصل الطب الجوي في AIM، بكلماتنا، ومهمة ACS في Area XI.",
+   "text_en": "You take off at night from a brightly lit city, and a few minutes later there is black desert below you without a single light. No horizon, no landmarks, and the distant runway is a small line of lights in the middle of the darkness. It is the same airplane and the same rules, but your eyes and your inner ear work differently. Night flying is enjoyable and calm, but it needs more careful preparation and higher personal minimums.\n\nHere we rely on the AFH (Chapter 11, Night Operations), the PHAK (Chapter 17) and the aeromedical chapter of the AIM, in our own words, and on the ACS task in Area XI."
   },
   {
    "type": "text",
    "heading": "العين في الظلام",
-   "text": "في الشبكية نوعان من الخلايا. المخاريط في المركز ترى اللون والتفاصيل، لكنها ضعيفة في الضوء الخافت. والعصيّ في الأطراف ترى في الضوء الخافت وتلتقط الحركة، لكنها لا ترى اللون. لذلك في مركز النظر نقطة عمياء ليلية (Night blind spot): قد يختفي ضوء خافت إن نظرت إليه مباشرة. انظر جانباً عن الجسم بنحو {{fact:vision.off_center_deg}}، وحرّك نظرك ببطء على قطاعات.\n\nوتكيف العين مع الظلام (Dark adaptation) يحتاج نحو {{fact:vision.dark_adaptation_min}}، ويضيع في ثوانٍ أمام ضوء ساطع. تجنب الأضواء القوية قبل الإقلاع، وخفّض إضاءة الشاشات واللوحة إلى أقل سطوع مريح، وأغمض عيناً واحدة إن واجهت ضوءاً قوياً لتحفظ تكيفها. والضوء الأحمر يحفظ التكيف لكنه يغيّر ألوان الخريطة فيُخفي بعض رموزها.\n\nونقص الأكسجين يضعف الرؤية الليلية مبكراً، من ارتفاع مقصورة يبدأ قرب {{fact:aeromed.night_vision_hypoxia_alt}} حسب AIM، وأول أكسيد الكربون من التدخين يزيد ذلك (الدرس P100)."
+   "heading_en": "The eye in the dark",
+   "text": "في الشبكية نوعان من الخلايا. المخاريط في المركز ترى اللون والتفاصيل، لكنها ضعيفة في الضوء الخافت. والعصيّ في الأطراف ترى في الضوء الخافت وتلتقط الحركة، لكنها لا ترى اللون. لذلك في مركز النظر نقطة عمياء ليلية (Night blind spot): قد يختفي ضوء خافت إن نظرت إليه مباشرة. انظر جانباً عن الجسم بنحو {{fact:vision.off_center_deg}}، وحرّك نظرك ببطء على قطاعات.\n\nوتكيف العين مع الظلام (Dark adaptation) يحتاج نحو {{fact:vision.dark_adaptation_min}}، ويضيع في ثوانٍ أمام ضوء ساطع. تجنب الأضواء القوية قبل الإقلاع، وخفّض إضاءة الشاشات واللوحة إلى أقل سطوع مريح، وأغمض عيناً واحدة إن واجهت ضوءاً قوياً لتحفظ تكيفها. والضوء الأحمر يحفظ التكيف لكنه يغيّر ألوان الخريطة فيُخفي بعض رموزها.\n\nونقص الأكسجين يضعف الرؤية الليلية مبكراً، من ارتفاع مقصورة يبدأ قرب {{fact:aeromed.night_vision_hypoxia_alt}} حسب AIM، وأول أكسيد الكربون من التدخين يزيد ذلك (الدرس P100).",
+   "text_en": "The retina has two kinds of cells. The cones in the center see color and detail, but they are weak in dim light. The rods at the periphery see in dim light and pick up motion, but they do not see color. That is why there is a night blind spot at the center of your vision: a dim light can disappear if you look straight at it. Look about {{fact:vision.off_center_deg}} to the side of the object, and move your gaze slowly from sector to sector.\n\nDark adaptation takes about {{fact:vision.dark_adaptation_min}}, and it is lost in seconds on exposure to a bright light. Avoid strong lights before takeoff, dim the displays and the panel to the lowest comfortable brightness, and close one eye if you face a strong light to preserve its adaptation. Red light preserves adaptation, but it changes the colors of the chart and hides some of its symbols.\n\nHypoxia degrades night vision early, beginning at a cabin altitude of about {{fact:aeromed.night_vision_hypoxia_alt}} according to the AIM, and carbon monoxide from smoking makes this worse (lesson P100)."
   },
   {
    "type": "text",
    "heading": "خدع الليل",
-   "text": "الحركة الذاتية للضوء (Autokinesis): إن حدّقت في ضوء ثابت وحيد ثوانيَ طويلة بدا لك أنه يتحرك. الحل أن تحرك عينيك ولا تحدّق.\n\nالأفق الكاذب (False horizon): طبقة غيم مائلة، أو أضواء على الأرض تشبه النجوم، قد توهمك أن الأفق في غير مكانه، فتميل الطائرة دون أن تشعر. صدّق مؤشر الموقف.\n\nالاقتراب فوق ثقب أسود (Black-hole approach): تقترب فوق أرض مظلمة أو ماء نحو مدرج مضاء، ولا ترى شيئاً بينكما. يشعر الطيار أنه أعلى من الحقيقة فينزل أكثر من اللازم، وقد يلمس الأرض قبل المدرج. استعمل مؤشر الانحدار البصري (VGSI) إن وُجد، وراقب الارتفاع ومعدل النزول، وطِر اقتراباً مستقراً بالزاوية المعتادة.\n\nوالإقلاع نحو ظلام تام قد يوهمك أن المقدمة ترتفع كثيراً فتدفعها نحو الأرض؛ طِر بالأجهزة حتى تستقر في الصعود."
+   "heading_en": "Night illusions",
+   "text": "الحركة الذاتية للضوء (Autokinesis): إن حدّقت في ضوء ثابت وحيد ثوانيَ طويلة بدا لك أنه يتحرك. الحل أن تحرك عينيك ولا تحدّق.\n\nالأفق الكاذب (False horizon): طبقة غيم مائلة، أو أضواء على الأرض تشبه النجوم، قد توهمك أن الأفق في غير مكانه، فتميل الطائرة دون أن تشعر. صدّق مؤشر الموقف.\n\nالاقتراب فوق ثقب أسود (Black-hole approach): تقترب فوق أرض مظلمة أو ماء نحو مدرج مضاء، ولا ترى شيئاً بينكما. يشعر الطيار أنه أعلى من الحقيقة فينزل أكثر من اللازم، وقد يلمس الأرض قبل المدرج. استعمل مؤشر الانحدار البصري (VGSI) إن وُجد، وراقب الارتفاع ومعدل النزول، وطِر اقتراباً مستقراً بالزاوية المعتادة.\n\nوالإقلاع نحو ظلام تام قد يوهمك أن المقدمة ترتفع كثيراً فتدفعها نحو الأرض؛ طِر بالأجهزة حتى تستقر في الصعود.",
+   "text_en": "Autokinesis: if you stare at a single stationary light for many seconds, it appears to move. The solution is to keep your eyes moving and not to stare.\n\nFalse horizon: a sloping cloud layer, or lights on the ground that look like stars, can make you believe the horizon is somewhere it is not, so the airplane banks without you feeling it. Believe the attitude indicator.\n\nBlack-hole approach: you approach over dark terrain or water toward a lit runway, and you see nothing in between. The pilot feels higher than he really is, so he descends more than necessary, and he may touch down short of the runway. Use the visual glideslope indicator (VGSI) if there is one, watch the altitude and the rate of descent, and fly a stabilized approach at the usual angle.\n\nTaking off toward total darkness can give you the illusion that the nose is pitching up too much, so you push it toward the ground; fly by the instruments until you are established in the climb."
   },
   {
    "type": "steps",
    "title": "التحضير والفحص (بكلماتنا؛ المرجع POH طائرتك ومدربك)",
+   "title_en": "Preparation and preflight (in our own words; your references are your airplane's POH and your instructor)",
    "items": [
-    "الحداثة (Recent flight experience): لحمل ركاب ليلاً تحتاج {{fact:reg.pax_currency_landings}} إقلاعات وهبوطات حتى التوقف الكامل في الفترة الليلية التي تبدأ بعد الغروب بمدة {{fact:reg.night_currency_offset}} (الدرس P002).",
+    "الحداثة (Recent flight experience): لحمل ركاب ليلاً تحتاج {{fact:reg.pax_currency_landings}} إقلاعات وهبوطات حتى التوقف الكامل في آخر {{fact:reg.pax_currency_days}}، في الفترة الليلية التي تبدأ بعد الغروب بمدة {{fact:reg.night_currency_offset}} وتنتهي قبل الشروق بالمدة نفسها (الدرس P002).",
     "الوقود: احتياطي الطيران بالرؤية ليلاً في نموذج FAA أكبر منه نهاراً: {{fact:reg.vfr_reserve_night}}.",
-    "الطقس: الغيم لا يُرى ليلاً، والضباب يتكوّن حين يقترب الفرق بين الحرارة ونقطة الندى. ارفع حدودك الشخصية.",
+    "الطقس: الغيم يصعب رؤيته ليلاً، والضباب يتكوّن حين يقترب الفرق بين الحرارة ونقطة الندى. ارفع حدودك الشخصية.",
     "مصباحان يدويان على الأقل، واحد بضوء أبيض وأحمر، وبطاريات احتياطية، في متناول يدك.",
     "الفحص الخارجي بالمصباح، وتشغيل كل الأضواء الخارجية والتأكد منها: أضواء الموقع (Position lights)، والمنارة، والوميض، وأضواء الهبوط والتدرج.",
     "في المقصورة: اعرف مواضع المفاتيح باللمس، ورتّب الخرائط، وخفّض الإضاءة."
+   ],
+   "items_en": [
+    "Recent flight experience: to carry passengers at night you need {{fact:reg.pax_currency_landings}} takeoffs and landings to a full stop within the preceding {{fact:reg.pax_currency_days}}, during the night period that begins {{fact:reg.night_currency_offset}} after sunset and ends the same amount of time before sunrise (lesson P002).",
+    "Fuel: under the FAA rules we use as our model, the VFR fuel reserve at night is larger than during the day: {{fact:reg.vfr_reserve_night}}.",
+    "Weather: clouds are hard to see at night, and fog forms as the temperature/dew point spread narrows. Raise your personal minimums.",
+    "At least two flashlights, one of them with white and red light, and spare batteries, within reach.",
+    "Do the exterior inspection with a flashlight, and turn on and check all the exterior lights: the position lights, the beacon, the strobes, and the landing and taxi lights.",
+    "In the cabin: know where the switches are by touch, organize your charts, and dim the lighting."
    ]
   },
   {
    "type": "text",
    "heading": "على الأرض وفي الجو",
-   "text": "تخدعك المسافات ليلاً، فتدرّج ببطء أكبر، واستعمل ضوء التدرج، وانتبه لأضواء الممرات الزرقاء. في 172S منذ {{fact:cockpit.light_switch_since}} يُذكر مفتاح يجمع أضواء الهبوط والتعريف والتدرج، فتعرّف على تسمياته في طائرتك.\n\nفي الجو اقرأ أضواء الطائرات الأخرى: الأحمر على طرف الجناح الأيسر، والأخضر على الأيمن، والأبيض في الذيل. إن رأيت الأحمر والأخضر معاً فالطائرة تتجه نحوك. وإن رأيت ضوء الذيل الأبيض دون الأحمر والأخضر فهي تبتعد. وأضواء منع التصادم (Anticollision lights) الوامضة تُرى من كل الجهات فلا تدل على الاتجاه.\n\nالأرض المرتفعة والأبراج لا تُرى، فاعرف أعلى العوائق على مسارك وطِر فوقها بهامش، واستعمل صفحة التضاريس في الشاشة متعددة الوظائف إن وُجدت. وإن عكس الغيم أو الغبار ضوء الوميض عليك فأطفئه حتى لا يسبب دواراً."
+   "heading_en": "On the ground and in the air",
+   "text": "تخدعك المسافات ليلاً، فتدرّج ببطء أكبر، واستعمل ضوء التدرج، وانتبه لأضواء الممرات الزرقاء. في 172S منذ {{fact:cockpit.light_switch_since}} يُذكر مفتاح يجمع أضواء الهبوط والتعريف والتدرج، فتعرّف على تسمياته في طائرتك.\n\nفي الجو اقرأ أضواء الطائرات الأخرى: الأحمر على طرف الجناح الأيسر، والأخضر على الأيمن، والأبيض في الذيل. إن رأيت الأحمر والأخضر معاً فالطائرة تتجه نحوك. وإن رأيت ضوء الذيل الأبيض دون الأحمر والأخضر فهي تبتعد. وأضواء منع التصادم (Anticollision lights) الوامضة تُرى من كل الجهات فلا تدل على الاتجاه.\n\nالأرض المرتفعة والأبراج لا تُرى، فاعرف أعلى العوائق على مسارك وطِر فوقها بهامش، واستعمل صفحة التضاريس في الشاشة متعددة الوظائف إن وُجدت. وإن عكس الغيم أو الغبار ضوء الوميض عليك فأطفئه حتى لا يسبب دواراً.",
+   "text_en": "Distances are deceptive at night, so taxi more slowly, use the taxi light, and watch for the blue taxiway lights. In 172S airplanes from {{fact:cockpit.light_switch_since}} onward, sources describe a single switch that combines the landing, recognition and taxi lights, so learn how it is labeled in your airplane.\n\nIn the air, read the lights of other aircraft: red on the left wingtip, green on the right, and white on the tail. If you see red and green together, the aircraft is heading toward you. If you see the white tail light without the red and green, it is moving away. The flashing anticollision lights are visible from all directions, so they do not indicate the direction of travel.\n\nHigh terrain and towers cannot be seen, so know the highest obstacles along your route and fly above them with a margin, and use the terrain page on the multi-function display if there is one. If cloud or dust reflects the strobe lights back at you, turn them off so they do not cause vertigo."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الطوارئ ليلاً",
-   "text": "عطل المحرك ليلاً: السرعة {{fact:speed.best_glide}}، واتجه نحو مطار وابتعد عن المناطق المأهولة. وإن كنت تعرف الأرض فخطط للهبوط على جزء غير مضاء منها، فالأضواء تدل غالباً على مبانٍ وعوائق. استعمل ضوء الهبوط (Landing light) في الاقتراب الأخير إن كان يعمل، واتبع قائمة POH. لذلك طِر أعلى ليلاً لتكسب مسافة انزلاق أكبر. والعطل الكهربائي أخطر ليلاً: مصباحك جاهز، وشاشة الطيران الرئيسية تبقى على البطارية الاحتياطية مدة لا تقل عن {{fact:elec.stby_batt_min}} إن كان مفتاحها على ARM، والقلابات كهربائية فاستعد لهبوط بلا قلابات (الدرس P097)."
+   "title_en": "Emergencies at night",
+   "text": "عطل المحرك ليلاً: السرعة {{fact:speed.best_glide}}، واتجه نحو مطار وابتعد عن المناطق المأهولة؛ ولذلك طِر أعلى ليلاً لتكسب مسافة انزلاق أكبر. وإن كنت تعرف الأرض فخطط للهبوط على جزء غير مضاء منها، فالأضواء تدل غالباً على مبانٍ وعوائق. استعمل ضوء الهبوط (Landing light) في الاقتراب الأخير إن كان يعمل، واتبع قائمة POH. والعطل الكهربائي أخطر ليلاً: مصباحك جاهز، وشاشة الطيران الرئيسية تبقى على البطارية الاحتياطية مدة لا تقل عن {{fact:elec.stby_batt_min}} إن كان مفتاحها على ARM، والقلابات كهربائية فاستعد لهبوط بلا قلابات (الدرس P097).",
+   "text_en": "Engine failure at night: establish {{fact:speed.best_glide}}, and head toward an airport, away from populated areas; that is why you fly higher at night, to gain a longer glide distance. If you know the terrain, plan to land on an unlit part of it, because lights usually indicate buildings and obstacles. Use the landing light on final approach if it works, and follow the POH checklist. An electrical failure is more dangerous at night: have your flashlight ready; the primary flight display stays powered by the standby battery for at least {{fact:elec.stby_batt_min}} if the standby battery switch is in ARM; and the flaps are electric, so be ready for a no-flap landing (lesson P097)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحة التعتيم ومفاتيح الأضواء والمفتاح الرئيسي والبطارية الاحتياطية",
+   "label_en": "Show in the cockpit: the dimmer controls, the light switches, the master switch and the standby battery",
    "panel": "nxi",
    "hotspots": [
     "dimming_panel",
@@ -74,6 +102,7 @@
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: طرفا الجناحين (أضواء الموقع والوميض) والجناح والزعنفة",
+   "label_en": "Show on the airplane: the two wingtips (position lights and strobes), the wing and the vertical fin",
    "parts": [
     "wingtip",
     "wing",
@@ -84,12 +113,16 @@
   {
    "type": "check",
    "q_ar": "ليلاً ترى أمامك قليلاً ضوءاً أحمر وضوءاً أخضر معاً من طائرة أخرى. ماذا يعني ذلك؟",
-   "a_ar": "أنها تتجه نحوك تقريباً، فأنت ترى طرفي جناحيها معاً. انتبه، وتصرّف حسب قواعد أولوية المرور."
+   "q_en": "At night you see a red light and a green light together from another aircraft, slightly ahead of you. What does that mean?",
+   "a_ar": "أنها تتجه نحوك تقريباً، فأنت ترى طرفي جناحيها معاً. انتبه، وتصرّف حسب قواعد أولوية المرور.",
+   "a_en": "That it is heading roughly toward you, because you are seeing both of its wingtips at once. Stay alert, and act according to the right-of-way rules."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "إضاءة قمرة قوية تفسد التكيف؛ والتحديق في ضوء واحد؛ والاقتراب منخفضاً فوق منطقة مظلمة؛ والإقلاع دون مصباح احتياطي؛ وحدود شخصية نهارية في رحلة ليلية.\n\nالخلاصة: انظر جانباً وحرّك عينيك، واحمِ تكيفهما. اعرف خدع الليل وصدّق الأجهزة. حضّر الوقود والطقس والمصابيح بدقة أكبر، وطِر أعلى، وخطط للطوارئ قبل الإقلاع. والمرجع POH طائرتك ومدربك وأنظمة سلطتك المحلية."
+   "heading_en": "Common mistakes and summary",
+   "text": "إضاءة قمرة قوية تفسد التكيف؛ والتحديق في ضوء واحد؛ والاقتراب منخفضاً فوق منطقة مظلمة؛ والإقلاع دون مصباح احتياطي؛ وحدود شخصية نهارية في رحلة ليلية.\n\nالخلاصة: انظر جانباً وحرّك عينيك، واحمِ تكيفهما. اعرف خدع الليل وصدّق الأجهزة. حضّر الوقود والطقس والمصابيح بدقة أكبر، وطِر أعلى، وخطط للطوارئ قبل الإقلاع. والمرجع POH طائرتك ومدربك وأنظمة سلطتك المحلية.",
+   "text_en": "Bright cockpit lighting that ruins your adaptation; staring at a single light; approaching low over a dark area; taking off without a spare flashlight; and daytime personal minimums on a night flight.\n\nIn summary: look to the side and keep your eyes moving, and protect their adaptation. Know the night illusions and believe the instruments. Prepare the fuel, the weather and the flashlights more carefully, fly higher, and plan for emergencies before takeoff. Your references are your airplane's POH, your instructor and your local authority's regulations."
   }
  ],
  "key_terms": [
@@ -111,6 +144,7 @@
   "vision.dark_adaptation_min",
   "aeromed.night_vision_hypoxia_alt",
   "reg.pax_currency_landings",
+  "reg.pax_currency_days",
   "reg.night_currency_offset",
   "reg.vfr_reserve_night",
   "cockpit.light_switch_since",
@@ -137,58 +171,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يُنصح الطيار ليلاً بأن ينظر جانباً قليلاً عن الضوء الخافت لا إليه مباشرة؟",
+   "q_en": "Why is a pilot advised at night to look slightly to the side of a dim light rather than straight at it?",
    "choices_ar": [
     "لأن مركز الشبكية فيه المخاريط الضعيفة في الضوء الخافت، والعصيّ الحساسة له في الأطراف",
     "لأن النظر المباشر يسبب الحركة الذاتية للضوء دائماً",
     "لأن الزجاج الأمامي يعكس الضوء في المركز فقط",
     "لأن النظر المباشر يرهق العين فتتعب بسرعة"
    ],
+   "choices_en": [
+    "Because the center of the retina has the cones, which are weak in dim light, while the rods, which are sensitive to it, are at the periphery",
+    "Because looking straight at it always causes autokinesis",
+    "Because the windshield reflects light only in the center",
+    "Because looking straight at it strains the eye, so it tires quickly"
+   ],
    "answer": 0,
-   "explain_ar": "المخاريط في المركز تحتاج ضوءاً كافياً، فيصير مركز النظر نقطة عمياء ليلية. العصيّ في الأطراف أحسّ في الظلام، فالنظر الجانبي يضع الصورة عليها. والسبب ليس الإرهاق ولا انعكاس الزجاج."
+   "explain_ar": "المخاريط في المركز تحتاج ضوءاً كافياً، فيصير مركز النظر نقطة عمياء ليلية. العصيّ في الأطراف أحسّ في الظلام، فالنظر الجانبي يضع الصورة عليها. والسبب ليس الإرهاق ولا انعكاس الزجاج.",
+   "explain_en": "The cones in the center need enough light, so the center of your vision becomes a night blind spot. The rods at the periphery are more sensitive in the dark, so looking to the side places the image on them. The reason is neither eye strain nor reflections from the windshield."
   },
   {
    "q_ar": "تقترب ليلاً فوق صحراء مظلمة تماماً نحو مدرج مضاء. ما الخطر المعروف هنا؟",
+   "q_en": "At night you are approaching a lit runway over completely dark desert. What is the known hazard here?",
    "choices_ar": [
     "أن تشعر أنك أدنى من الحقيقة فتصعد بعيداً عن المدرج",
     "أن تنطفئ أضواء المدرج فجأة",
     "أن تشعر أنك أعلى من الحقيقة فتنزل أكثر من اللازم قبل المدرج",
     "أن يتوقف مؤشر الانحدار البصري عن العمل"
    ],
+   "choices_en": [
+    "Feeling lower than you really are, so you climb away from the runway",
+    "The runway lights suddenly going out",
+    "Feeling higher than you really are, so you descend too low before reaching the runway",
+    "The visual glideslope indicator failing"
+   ],
    "answer": 2,
-   "explain_ar": "في الاقتراب فوق ثقب أسود يغيب أي مرجع بين الطائرة والمدرج، فيظن الطيار أنه مرتفع وينزل منخفضاً. العلاج مؤشر الانحدار البصري ومراقبة الارتفاع واقتراب مستقر."
+   "explain_ar": "في الاقتراب فوق ثقب أسود يغيب أي مرجع بين الطائرة والمدرج، فيظن الطيار أنه مرتفع وينزل منخفضاً. العلاج مؤشر الانحدار البصري ومراقبة الارتفاع واقتراب مستقر.",
+   "explain_en": "In a black-hole approach there is no reference between the airplane and the runway, so the pilot thinks he is high and descends too low. The remedy is the visual glideslope indicator, watching the altitude, and a stabilized approach."
   },
   {
    "q_ar": "بعد دقائق من الجلوس في الظلام أضاء زميلك مصباحاً أبيض قوياً في وجهك. ما النتيجة؟",
+   "q_en": "After several minutes of sitting in the dark, your companion shines a bright white flashlight in your face. What is the result?",
    "choices_ar": [
     "لا أثر لأن التكيف يتحسن مع الضوء",
     "يضيع جزء من تكيف العين مع الظلام في ثوانٍ، ويحتاج وقتاً طويلاً ليعود",
     "يتحسن التكيف لأن العين تنشط",
     "تفقد الرؤية الطرفية نهائياً حتى الصباح"
    ],
+   "choices_en": [
+    "No effect, because adaptation improves with light",
+    "Part of your dark adaptation is lost in seconds, and it takes a long time to come back",
+    "Adaptation improves because the eye becomes more active",
+    "You lose your peripheral vision completely until morning"
+   ],
    "answer": 1,
-   "explain_ar": "التكيف مع الظلام بطيء، والضوء الساطع يفسده بسرعة. لذلك يُستعمل ضوء خافت، ويغمض الطيار عيناً واحدة أمام ضوء قوي ليحفظ تكيفها."
+   "explain_ar": "التكيف مع الظلام بطيء، والضوء الساطع يفسده بسرعة. لذلك يُستعمل ضوء خافت، ويغمض الطيار عيناً واحدة أمام ضوء قوي ليحفظ تكيفها.",
+   "explain_en": "Dark adaptation is slow, and bright light ruins it quickly. That is why dim light is used, and the pilot closes one eye in front of a strong light to preserve its adaptation."
   },
   {
    "q_ar": "ليلاً، أي أضواء الموقع تراها من طائرة أمامك تبتعد عنك في الاتجاه نفسه؟",
+   "q_en": "At night, which position lights do you see on an aircraft ahead of you that is moving away from you in the same direction?",
    "choices_ar": [
     "الأحمر والأخضر معاً",
     "الأحمر وحده",
     "ضوء الذيل الأبيض",
     "الأخضر وحده"
    ],
+   "choices_en": [
+    "Red and green together",
+    "Red alone",
+    "The white tail light",
+    "Green alone"
+   ],
    "answer": 2,
-   "explain_ar": "ضوء الذيل الأبيض يُرى من الخلف. رؤية الأحمر والأخضر معاً تعني أنها تتجه نحوك، ورؤية أحدهما فقط تعني أنها تعبر أمامك. وأضواء منع التصادم الوامضة تُرى من كل الجهات فلا تحدد الاتجاه."
+   "explain_ar": "ضوء الذيل الأبيض يُرى من الخلف. رؤية الأحمر والأخضر معاً تعني أنها تتجه نحوك، ورؤية أحدهما فقط تعني أنها تعبر أمامك. وأضواء منع التصادم الوامضة تُرى من كل الجهات فلا تحدد الاتجاه.",
+   "explain_en": "The white tail light is seen from behind. Seeing red and green together means the aircraft is heading toward you, and seeing only one of them means it is crossing in front of you. The flashing anticollision lights are visible from all directions, so they do not show the direction of travel."
   },
   {
    "q_ar": "لماذا يُنصح بالطيران أعلى ليلاً فوق مناطق مظلمة؟",
+   "q_en": "Why is it advisable to fly higher at night over dark areas?",
    "choices_ar": [
     "لأن المحرك يعمل أفضل في الليل على الارتفاع العالي فقط",
     "لأن أضواء الموقع لا تُرى إلا من الأعلى",
     "لأن القانون يمنع الطيار من الطيران المنخفض ليلاً في كل مكان",
     "ليكسب مسافة انزلاق أكبر عند عطل المحرك، ويبتعد عن عوائق وتضاريس لا يراها"
    ],
+   "choices_en": [
+    "Because the engine runs better at night only at high altitude",
+    "Because position lights can only be seen from above",
+    "Because the law prohibits pilots from flying low at night everywhere",
+    "To gain a longer glide distance in case of an engine failure, and to stay clear of obstacles and terrain you cannot see"
+   ],
    "answer": 3,
-   "explain_ar": "الارتفاع وقت ومسافة: يعطيك خيارات أكثر للوصول إلى مطار أو أرض مناسبة عند عطل المحرك، ويبعدك عن عوائق غير مرئية. وليس السبب أداء المحرك ولا رؤية الأضواء."
+   "explain_ar": "الارتفاع وقت ومسافة: يعطيك خيارات أكثر للوصول إلى مطار أو أرض مناسبة عند عطل المحرك، ويبعدك عن عوائق غير مرئية. وليس السبب أداء المحرك ولا رؤية الأضواء.",
+   "explain_en": "Altitude is time and distance: it gives you more options for reaching an airport or suitable terrain if the engine fails, and it keeps you away from unseen obstacles. The reason is neither engine performance nor the visibility of the lights."
   }
  ],
  "sources": [

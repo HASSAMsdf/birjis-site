@@ -7,8 +7,11 @@
  "name_ar": "مضخة الزيت",
  "name_en": "Oil pump",
  "function_ar": "مضخة تروس يديرها المحرك، تسحب الزيت من الحوض وتدفعه بضغط إلى المرشح والمحامل وأجزاء المحرك المتحركة.",
+ "function_en": "An engine-driven gear pump that draws oil from the sump and pushes it under pressure to the filter, the bearings and the engine's moving parts.",
  "description_ar": "مضخة الزيت (Oil pump, ATA 72-60) قلب نظام التزييت في محرك 172S. يشرح كتاب محرك الطائرة في فصل التزييت والتبريد أن المحركات المكبسية تستعمل غالباً مضخة تروس (Gear-type pump) موجبة الإزاحة: ترسان متعشقان يدوران داخل غلاف ضيق، فيحملان الزيت بين أسنانهما من جهة السحب إلى جهة الدفع، وتزيد كمية الزيت كلما زادت الدورات. وفي نظام الحوض الرطب (Wet sump) تسحب المضخة الزيت من الحوض عبر مصفاة الشفط، وتدفعه إلى المرشح ثم إلى ممرات علبة المرفق، فيصل إلى المحامل الرئيسية ومحامل الأذرع والرافعات وآلية الصمامات، ثم يعود بالجاذبية إلى الحوض. ولأن المضخة تدفع أكثر مما يحتاجه المحرك، يوجد صمام تنظيم الضغط (Pressure relief valve) يعيد الزيادة إلى جهة السحب أو الحوض فيبقى الضغط في مداه. وحسب دليل المعلومات المدى الطبيعي لضغط الزيت {{fact:oil.press_normal}}، وحده الأدنى {{fact:oil.press_min}}، والأعلى {{fact:oil.press_max}}. وفي محركات لايكومنغ تقع المضخة داخل علبة الملحقات. مثال من الساحة: ضغط زيت لا يرتفع بعد التشغيل، فيطفئ الطيار المحرك فوراً قبل أن تتلف المحامل.",
+ "description_en": "The oil pump (ATA 72-60) is the heart of the lubrication system on the 172S engine. The Powerplant Handbook, in its chapter on lubrication and cooling, explains that reciprocating engines usually use a positive-displacement gear-type pump: two meshing gears turning inside a close-fitting housing carry oil between their teeth from the inlet side to the outlet side, and the amount of oil increases as the RPM increases. In a wet sump system, the pump draws oil from the sump through the suction screen and pushes it to the filter and then into the crankcase passages, so it reaches the main bearings, the connecting rod bearings, the lifters and the valve mechanism, and then returns to the sump by gravity. Because the pump delivers more than the engine needs, there is a pressure relief valve that returns the excess to the inlet side or to the sump, keeping the pressure within its range. According to the Information Manual, the normal oil pressure range is {{fact:oil.press_normal}}, the minimum is {{fact:oil.press_min}}, and the maximum is {{fact:oil.press_max}}. On Lycoming engines the pump is located inside the accessory housing. A flight line example: the oil pressure does not come up after engine start, so the pilot shuts down the engine immediately, before the bearings are damaged.",
  "location_ar": "داخل علبة الملحقات في مؤخرة المحرك، قرب الجدار الناري، ولا تُرى من الخارج إلا قاعدتها وصمام تنظيم الضغط.",
+ "location_en": "Inside the accessory housing at the rear of the engine, near the firewall; from the outside only its mounting base and the pressure relief valve can be seen.",
  "mesh_nodes": [
   "oil_pump"
  ],
@@ -36,10 +39,22 @@
   "البرادة في المرشح ومصفاة الشفط قد تأتي من المضخة نفسها أو تمر بها فتتلفها؛ قيّمها حسب تعليمات الصانع.",
   "بعد أي عمل يفتح نظام الزيت تأكد من ارتفاع الضغط في التشغيل الأول خلال المدة المحددة، وافحص التسرب."
  ],
+ "inspection_en": [
+  "With the oil at operating temperature, compare the oil pressure with the {{fact:oil.press_normal}} range in flight and in ground runs above idle RPM; at idle it may be below this range, and the limit is that it must not fall below {{fact:oil.press_min}}. Follow its trend over the hours rather than a single reading.",
+  "Inspect for leaks around the pump housing and the pressure relief valve, and at their mounting on the accessory housing.",
+  "Adjust the pressure relief valve only by the method the manufacturer's manual specifies, and only after making sure the cause is not the indicator, the sensor, the oil level or the screen.",
+  "Metal in the filter and the suction screen may come from the pump itself, or may pass through it and damage it; assess it per the manufacturer's instructions.",
+  "After any work that opens the oil system, make sure the pressure comes up within the specified time on the first run, and check for leaks."
+ ],
  "pilot_notes_ar": [
   "بعد التشغيل مباشرة راقب ضغط الزيت؛ إن لم يرتفع خلال المدة التي تحددها قائمة POH فأطفئ المحرك.",
   "ضغط تحت {{fact:oil.press_min}} أو ضغط ينخفض مع حرارة ترتفع إشارة خطيرة؛ اتبع POH وجهّز لهبوط في أقرب مكان آمن.",
   "ضغط ينخفض والحرارة طبيعية قد يكون من المؤشر نفسه، لكن عامله كإنذار حقيقي حتى يثبت العكس."
+ ],
+ "pilot_notes_en": [
+  "Right after engine start, watch the oil pressure; if it does not come up within the time the POH checklist specifies, shut down the engine.",
+  "Pressure below {{fact:oil.press_min}}, or pressure falling while the temperature rises, is a serious sign; follow the POH and prepare to land at the nearest safe place.",
+  "Pressure falling while the temperature is normal may be caused by the indicator itself, but treat it as a real warning until proven otherwise."
  ],
  "related": [
   "oil_sump_screen",

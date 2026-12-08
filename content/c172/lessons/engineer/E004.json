@@ -6,7 +6,10 @@
  "order": 4,
  "title_ar": "الصيانة الوقائية التي يجريها المالك الطيار",
  "title_en": "Preventive maintenance by the pilot-owner",
- "ata": ["00", "12"],
+ "ata": [
+  "00",
+  "12"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,47 +18,74 @@
   "أن يميّز أعمال الصيانة الوقائية على طائرة 172S من الأعمال التي تحتاج فني صيانة.",
   "أن يكتب قيداً صحيحاً في سجل الصيانة بعد عمل وقائي."
  ],
+ "objectives_en": [
+  "Define preventive maintenance and explain that Part 43 gives it as a specific list.",
+  "Identify the conditions a pilot must meet to perform it and to approve the return to service afterwards.",
+  "Distinguish preventive maintenance tasks on a 172S from tasks that need a mechanic.",
+  "Write a correct maintenance record entry after preventive work."
+ ],
  "summary_ar": "ما الأعمال البسيطة التي يجوز للطيار المالك أن يجريها على طائرته سيسنا 172S دون فني صيانة، وبأي شروط، وما الذي يبقى خارجها، وكيف يوقّع ويدوّن العمل، حسب نموذج FAA.",
+ "summary_en": "Which simple tasks a pilot-owner may perform on their Cessna 172S without a mechanic, under what conditions, what stays outside them, and how to sign and record the work, following the FAA model.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "مالك طائرة 172S يحمل شهادة طيار خاص، لاحظ قبل الرحلة أن إطار العجلة الأمامية تآكل حتى ظهر نسيجه، وأن مصباح الهبوط لا يعمل. هل يحتاج فني صيانة (Mechanic)؟ نموذج FAA يسمح للطيار المالك بأعمال محددة تسمى الصيانة الوقائية (Preventive maintenance)، بشروط. معرفة الحد بين المسموح والممنوع تحمي الطائرة والطيار، وتحمي المهندس الذي سيفحص الطائرة بعد ذلك."
+   "heading_en": "Why does this matter?",
+   "text": "مالك طائرة 172S يحمل شهادة طيار خاص، لاحظ قبل الرحلة أن إطار العجلة الأمامية تآكل حتى ظهر نسيجه، وأن مصباح الهبوط لا يعمل. هل يحتاج فني صيانة (Mechanic)؟ نموذج FAA يسمح للطيار المالك بأعمال محددة تسمى الصيانة الوقائية (Preventive maintenance)، بشروط. معرفة الحد بين المسموح والممنوع تحمي الطائرة والطيار، وتحمي المهندس الذي سيفحص الطائرة بعد ذلك.",
+   "text_en": "The owner of a 172S, who holds a private pilot certificate, noticed before a flight that the nosewheel tire had worn down until its cords showed, and that the landing light did not work. Does he need a mechanic? The FAA model allows the pilot-owner to do specific tasks called preventive maintenance, under certain conditions. Knowing the line between what is allowed and what is not protects the aircraft and the pilot, and it protects the engineer who will inspect the aircraft afterwards."
   },
   {
    "type": "text",
    "heading": "ما الصيانة الوقائية؟",
-   "text": "تعرّفها اللوائح بأنها عمليات حفظ بسيطة واستبدال قطع قياسية صغيرة لا تحتاج تجميعاً معقداً. والأهم أن قائمتها محددة: الفقرة (c) من Appendix A في Part 43 تعدد الأعمال التي تُعد صيانة وقائية. ما ليس في القائمة ليس صيانة وقائية، مهما بدا سهلاً. وحتى العمل المذكور فيها يخرج منها إن احتاج تجميعاً معقداً، أو فك هيكل رئيسي أو نظام تشغيل، حسب نص البند نفسه."
+   "heading_en": "What is preventive maintenance?",
+   "text": "تعرّفها اللوائح بأنها عمليات حفظ بسيطة واستبدال قطع قياسية صغيرة لا تحتاج تجميعاً معقداً. والأهم أن قائمتها محددة: الفقرة (c) من Appendix A في Part 43 تعدد الأعمال التي تُعد صيانة وقائية. ما ليس في القائمة ليس صيانة وقائية، مهما بدا سهلاً. وحتى العمل المذكور فيها يخرج منها إن احتاج تجميعاً معقداً، أو فك هيكل رئيسي أو نظام تشغيل، حسب نص البند نفسه.",
+   "text_en": "The regulations define it as simple preservation operations and the replacement of small standard parts not involving complex assembly operations. Most importantly, its list is specific: paragraph (c) of Appendix A to Part 43 lists the tasks that count as preventive maintenance. Whatever is not on the list is not preventive maintenance, however easy it seems. And even a task on the list falls outside it if it requires complex assembly, or the disassembly of primary structure or an operating system, according to the wording of the item itself."
   },
   {
    "type": "text",
    "heading": "من يجوز له؟",
-   "text": "يجيز Part 43 لحامل شهادة طيار، عدا الطيار الرياضي، أن يجري الصيانة الوقائية على طائرة يملكها أو يشغّلها، بشرط ألا تُستعمل تحت Part 121 أو Part 129 أو Part 135. ويوقّع الإعادة إلى الخدمة (Approval for return to service) بنفسه إن كان يحمل شهادة طيار خاص على الأقل. فإن كانت الطائرة تُستعمل تحت Part 121 أو Part 129 أو Part 135، فلا يجري فيها هذه الأعمال بصفته طياراً، ويتركها لفني الصيانة. أما طائرة مؤجرة لمدرسة تدرّب بأجر تحت Part 91، فيبقى لمالكها الطيار هذا الحق."
+   "heading_en": "Who may do it?",
+   "text": "يجيز Part 43 لحامل شهادة طيار، عدا الطيار الرياضي، أن يجري الصيانة الوقائية على طائرة يملكها أو يشغّلها، بشرط ألا تُستعمل تحت Part 121 أو Part 129 أو Part 135. ويوقّع الإعادة إلى الخدمة (Approval for return to service) بنفسه إن كان يحمل شهادة طيار خاص على الأقل. فإن كانت الطائرة تُستعمل تحت Part 121 أو Part 129 أو Part 135، فلا يجري فيها هذه الأعمال بصفته طياراً، ويتركها لفني الصيانة. أما طائرة مؤجرة لمدرسة تدرّب بأجر تحت Part 91، فيبقى لمالكها الطيار هذا الحق.",
+   "text_en": "Part 43 allows the holder of a pilot certificate, other than a sport pilot, to perform preventive maintenance on an aircraft that the pilot owns or operates, provided it is not used under Part 121, Part 129 or Part 135. The pilot signs the approval for return to service personally if holding at least a private pilot certificate. If the aircraft is used under Part 121, Part 129 or Part 135, the pilot may not do this work on it under the pilot certificate, and leaves it to a mechanic. An aircraft leased to a school that gives instruction for hire under Part 91, however, keeps this right for its pilot-owner."
   },
   {
    "type": "text",
    "heading": "أمثلة من القائمة تناسب 172S",
-   "text": "إزالة إطارات جهاز الهبوط (Landing gear, ATA 32) وتركيبها وإصلاحها، وتنظيف محامل العجلات وتشحيمها. ضغط الإطار الأمامي في دليل المعلومات {{fact:tire.nose_pressure}}، والرئيسي {{fact:tire.main_pressure}}.\n\nخدمة دعامة العجلة الأمامية بإضافة الزيت أو الهواء أو كليهما. السائل {{fact:fluid.hydraulic}}، وضغط الهواء {{fact:strut.nose_pressure}} والدعامة غير محمّلة، حسب دليل المعلومات.\n\nاستبدال سلك الأمان (Safety wire, ATA 20) أو المسامير الفاصلة (Cotter pin) التالفة.\n\nتنظيف شمعات الإشعال (Spark plug, ATA 74) أو استبدالها وضبط فجوتها حسب وثائق مصنّع المحرك.\n\nتنظيف مصافي الوقود والزيت أو استبدال عناصر المرشحات.\n\nخدمة البطارية واستبدالها، واستبدال مصابيح أضواء الملاحة والهبوط وعدساتها، واستبدال أحزمة الأمان.\n\nاستبدال غطاء محرك لا يتطلب فك المروحة ولا فصل أدوات التحكم، وإصلاحات صغيرة في الكسوات والأغطية غير الإنشائية.\n\nوفي القائمة بند لتحديث قواعد بيانات الملاحة في أجهزة مثبتة في لوحة العدادات دون فكها، وتطبيقه على شاشات G1000 NXi-style يحتاج تحققاً من تعليمات مصنّعها واللوائح الحالية."
+   "heading_en": "Examples from the list that suit the 172S",
+   "text": "إزالة إطارات جهاز الهبوط (Landing gear, ATA 32) وتركيبها وإصلاحها، وتنظيف محامل العجلات وتشحيمها. ضغط الإطار الأمامي في دليل المعلومات {{fact:tire.nose_pressure}}، والرئيسي {{fact:tire.main_pressure}}.\n\nخدمة دعامة العجلة الأمامية بإضافة الزيت أو الهواء أو كليهما. السائل {{fact:fluid.hydraulic}}، وضغط الهواء {{fact:strut.nose_pressure}} والدعامة غير محمّلة، حسب دليل المعلومات.\n\nاستبدال سلك الأمان (Safety wire, ATA 20) أو المسامير الفاصلة (Cotter pin) التالفة.\n\nتنظيف شمعات الإشعال (Spark plug, ATA 74) أو استبدالها وضبط فجوتها حسب وثائق مصنّع المحرك.\n\nتنظيف مصافي الوقود والزيت أو استبدال عناصر المرشحات.\n\nخدمة البطارية واستبدالها، واستبدال مصابيح أضواء الملاحة والهبوط وعدساتها، واستبدال أحزمة الأمان.\n\nاستبدال غطاء محرك لا يتطلب فك المروحة ولا فصل أدوات التحكم، وإصلاحات صغيرة في الكسوات والأغطية غير الإنشائية.\n\nوفي القائمة بند لتحديث قواعد بيانات الملاحة في أجهزة مثبتة في لوحة العدادات دون فكها، وتطبيقه على شاشات G1000 NXi-style يحتاج تحققاً من تعليمات مصنّعها واللوائح الحالية.",
+   "text_en": "Removing, installing and repairing landing gear (ATA 32) tires, and cleaning and greasing the wheel bearings. The nose tire pressure in the Information Manual is {{fact:tire.nose_pressure}}, and the main tire pressure is {{fact:tire.main_pressure}}.\n\nServicing the nose gear strut by adding oil, air, or both. The fluid is {{fact:fluid.hydraulic}}, and the air pressure is {{fact:strut.nose_pressure}} with the strut unloaded, according to the Information Manual.\n\nReplacing defective safety wire (ATA 20) or cotter pins.\n\nCleaning or replacing spark plugs (ATA 74) and setting their gap according to the engine manufacturer's documents.\n\nCleaning fuel and oil strainers, or replacing filter elements.\n\nServicing and replacing the battery, replacing navigation and landing light bulbs and their lenses, and replacing safety belts.\n\nReplacing a cowling that does not require removing the propeller or disconnecting the flight controls, and making small repairs to non-structural fairings and cover plates.\n\nThe list also has an item for updating navigation databases in panel-mounted units without removing them; applying it to G1000 NXi-style displays requires checking the manufacturer's instructions and the current regulations."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قطع يخدمها الطيار المالك ضمن الصيانة الوقائية",
-   "parts": ["nose_wheel_tire", "main_wheel_tire", "nose_gear_strut", "spark_plug", "battery"],
+   "label_en": "Show on the aircraft: parts that the pilot-owner services as preventive maintenance",
+   "parts": [
+    "nose_wheel_tire",
+    "main_wheel_tire",
+    "nose_gear_strut",
+    "spark_plug",
+    "battery"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "ما ليس صيانة وقائية",
-   "text": "أعمال شائعة على 172S تقع خارج القائمة: فك المغناطيس (Magneto, ATA 74) أو ضبط توقيته، وضبط كابلات أدوات التحكم أو توترها، واستبدال وصلات الخراطيم الهيدروليكية مثل خراطيم المكابح، واستبدال عجلات يتطلب حساب وزن واتزان، وأي عمل يحتاج فك المروحة أو فصل أدوات التحكم، وأي إصلاح في الهيكل الرئيسي. هذه كلها لفني الصيانة."
+   "heading_en": "What is not preventive maintenance",
+   "text": "أعمال شائعة على 172S تقع خارج القائمة: فك المغناطيس (Magneto, ATA 74) أو ضبط توقيته، وضبط كابلات أدوات التحكم أو توترها، واستبدال وصلات الخراطيم الهيدروليكية مثل خراطيم المكابح، واستبدال عجلات يتطلب حساب وزن واتزان، وأي عمل يحتاج فك المروحة أو فصل أدوات التحكم، وأي إصلاح في الهيكل الرئيسي. هذه كلها لفني الصيانة.",
+   "text_en": "Common tasks on a 172S that fall outside the list: removing a magneto or setting its timing, adjusting control cables or their tension, replacing hydraulic hose connections such as brake hoses, replacing wheels where a weight and balance computation is required, any task that requires removing the propeller or disconnecting the flight controls, and any repair to primary structure. All of these are for a mechanic."
   },
   {
    "type": "text",
    "heading": "المعيار نفسه، والقيد نفسه",
-   "text": "الإذن لا يخفف المعيار. من يجري الصيانة الوقائية يلتزم بقواعد الأداء نفسها في Part 43: طرق دليل الصيانة الحالي، والأدوات المناسبة، ونتيجة لا تقل عن الحالة الأصلية. وتنصح النشرة الاستشارية AC 43-12A الطيار بألا يبدأ عملاً لا يملك له التدريب والبيانات والأدوات.\n\nوبعد العمل يُدوَّن قيد في سجل الصيانة فيه: وصف العمل، وتاريخ إنجازه، واسم من أداه، وتوقيع من وافق على الإعادة إلى الخدمة مع نوع شهادته ورقمها. بلا هذا القيد لا تعود الطائرة إلى الخدمة."
+   "heading_en": "The same standard, the same entry",
+   "text": "الإذن لا يخفف المعيار. من يجري الصيانة الوقائية يلتزم بقواعد الأداء نفسها في Part 43: طرق دليل الصيانة الحالي، والأدوات المناسبة، ونتيجة لا تقل عن الحالة الأصلية. وتنصح النشرة الاستشارية AC 43-12A الطيار بألا يبدأ عملاً لا يملك له التدريب والبيانات والأدوات.\n\nوبعد العمل يُدوَّن قيد في سجل الصيانة فيه: وصف العمل، وتاريخ إنجازه، واسم من أداه، وتوقيع من وافق على الإعادة إلى الخدمة مع نوع شهادته ورقمها. بلا هذا القيد لا تعود الطائرة إلى الخدمة.",
+   "text_en": "The permission does not lower the standard. Whoever performs preventive maintenance follows the same performance rules in Part 43: the methods of the current maintenance manual, the proper tools, and a result at least equal to the original condition. Advisory circular AC 43-12A advises the pilot not to start a task for which they lack the training, the data and the tools.\n\nAfter the work, an entry is made in the maintenance record containing: a description of the work, the date it was completed, the name of the person who performed it, and the signature of the person who approved the return to service, with their certificate type and number. Without this entry, the aircraft does not return to service."
   },
   {
    "type": "steps",
    "title": "قبل أن تبدأ: ستة أسئلة",
+   "title_en": "Before you start: six questions",
    "items": [
     "هل العمل مذكور في قائمة الصيانة الوقائية، ولا يحتاج تجميعاً معقداً؟",
     "هل أنا مالك الطائرة أو مشغّلها، وهي لا تُستعمل تحت Part 121 أو Part 129 أو Part 135؟",
@@ -63,35 +93,55 @@
     "هل أعرف الطريقة، أو تعلمتها تحت نظر فني صيانة؟",
     "بعد العمل: هل فحصت عملي بنفسي، وجربت ما يلزم تجربته؟",
     "هل دوّنت القيد كاملاً ووقّعته؟"
+   ],
+   "items_en": [
+    "Is the task on the preventive maintenance list, without requiring complex assembly?",
+    "Am I the owner or operator of the aircraft, and is it not used under Part 121, Part 129 or Part 135?",
+    "Do I have the current maintenance manual and the right tools, such as a calibrated pressure gauge?",
+    "Do I know the method, or have I learned it under the eye of a mechanic?",
+    "After the work: have I inspected my work myself, and tested whatever needs testing?",
+    "Have I made the complete entry and signed it?"
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح الرئيسي الذي يُطفأ قبل خدمة البطارية، ومفتاح الإشعال قبل أي عمل قرب المروحة",
+   "label_en": "Show in the cockpit: the master switch, turned off before servicing the battery, and the ignition switch, turned off before any work near the propeller",
    "panel": "nxi",
-   "hotspots": ["master_switch", "ignition_switch"]
+   "hotspots": [
+    "master_switch",
+    "ignition_switch"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المروحة والبطارية",
-   "text": "قبل أي عمل في حجرة المحرك تعامل مع المروحة كأن المحرك قد يدور: تأكد أن مفتاح الإشعال مطفأ والمفتاح مسحوب، ولا تقف في مسار المروحة. وعند خدمة البطارية أطفئ المفتاح الرئيسي، وابتعد بالشرر واللهب عنها، واتبع ترتيب فصل الأقطاب ووصلها كما في دليل الصيانة."
+   "title_en": "The propeller and the battery",
+   "text": "قبل أي عمل في حجرة المحرك تعامل مع المروحة كأن المحرك قد يدور: تأكد أن مفتاح الإشعال مطفأ والمفتاح مسحوب، ولا تقف في مسار المروحة. وعند خدمة البطارية أطفئ المفتاح الرئيسي، وابتعد بالشرر واللهب عنها، واتبع ترتيب فصل الأقطاب ووصلها كما في دليل الصيانة.",
+   "text_en": "Before any work in the engine compartment, treat the propeller as if the engine could start: make sure the ignition switch is off and the key is removed, and do not stand in the propeller's path. When servicing the battery, turn off the master switch, keep sparks and flames away from it, and follow the order for disconnecting and connecting the terminals given in the maintenance manual."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "قائمة الصيانة الوقائية وإذن الطيار بها من نموذج FAA. سلطة الطيران المدني العراقية قد لا تجيز للطيار هذه الأعمال، أو تجيزها بقائمة مختلفة، فتحقق من أنظمتها قبل أي عمل."
+   "title_en": "Outside the United States",
+   "text": "قائمة الصيانة الوقائية وإذن الطيار بها من نموذج FAA. سلطة الطيران المدني العراقية قد لا تجيز للطيار هذه الأعمال، أو تجيزها بقائمة مختلفة، فتحقق من أنظمتها قبل أي عمل.",
+   "text_en": "The preventive maintenance list and the pilot's permission to perform it come from the FAA model. The Iraqi Civil Aviation Authority may not allow the pilot to do this work, or may allow it with a different list, so check its regulations before doing any work."
   },
   {
    "type": "check",
    "q_ar": "مالك طيار يريد استبدال خرطوم مكابح متشقق في طائرته 172S. هل يستبدله بصفته طياراً؟",
-   "a_ar": "لا. استبدال وصلات الخراطيم الهيدروليكية مستثنى من قائمة الصيانة الوقائية، والمكابح تعمل بسائل هيدروليكي. يتركه لفني صيانة."
+   "q_en": "A pilot-owner wants to replace a cracked brake hose on his 172S. May he replace it himself under his pilot certificate?",
+   "a_ar": "لا. استبدال وصلات الخراطيم الهيدروليكية مستثنى من قائمة الصيانة الوقائية، والمكابح تعمل بسائل هيدروليكي. يتركه لفني صيانة.",
+   "a_en": "No. Replacing hydraulic hose connections is excluded from the preventive maintenance list, and the brakes work on hydraulic fluid. He leaves it to a mechanic."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الصيانة الوقائية قائمة محددة من أعمال بسيطة، يجريها الطيار المالك على طائرة لا تُستعمل تحت Part 121 أو Part 129 أو Part 135، بمعيار فني الصيانة نفسه، ثم يدوّن القيد ويوقّعه. وما ليس في القائمة، أو يحتاج تجميعاً معقداً، فليس له."
+   "heading_en": "Summary",
+   "text": "الصيانة الوقائية قائمة محددة من أعمال بسيطة، يجريها الطيار المالك على طائرة لا تُستعمل تحت Part 121 أو Part 129 أو Part 135، بمعيار فني الصيانة نفسه، ثم يدوّن القيد ويوقّعه. وما ليس في القائمة، أو يحتاج تجميعاً معقداً، فليس له.",
+   "text_en": "Preventive maintenance is a specific list of simple tasks that the pilot-owner performs on an aircraft not used under Part 121, Part 129 or Part 135, to the same standard as a mechanic, and then records and signs the entry. Whatever is not on the list, or requires complex assembly, is not the pilot's to do."
   }
  ],
  "key_terms": [
@@ -112,69 +162,129 @@
   "fluid.hydraulic",
   "strut.nose_pressure"
  ],
- "parts": ["nose_wheel_tire", "main_wheel_tire", "nose_gear_strut", "spark_plug", "battery", "oil_filter", "safety_belts"],
- "cockpit": ["master_switch", "ignition_switch"],
+ "parts": [
+  "nose_wheel_tire",
+  "main_wheel_tire",
+  "nose_gear_strut",
+  "spark_plug",
+  "battery",
+  "oil_filter",
+  "safety_belts"
+ ],
+ "cockpit": [
+  "master_switch",
+  "ignition_switch"
+ ],
  "quiz": [
   {
    "q_ar": "أي عمل مما يلي من الصيانة الوقائية في قائمة Part 43؟",
+   "q_en": "Which of the following tasks is preventive maintenance on the Part 43 list?",
    "choices_ar": [
     "تنظيف شمعات الإشعال أو استبدالها وضبط فجوتها",
     "فك المغناطيس وضبط توقيته",
     "ضبط توتر كابلات الجنيحات",
     "إصلاح شق في دعامة الجناح"
    ],
+   "choices_en": [
+    "Cleaning or replacing spark plugs and setting their gap",
+    "Removing a magneto and setting its timing",
+    "Adjusting the aileron cable tension",
+    "Repairing a crack in a wing strut"
+   ],
    "answer": 0,
-   "explain_ar": "شمعات الإشعال بند صريح في القائمة. أما توقيت المغناطيس وتوتر الكابلات وإصلاح الهيكل فأعمال صيانة تحتاج فني صيانة، وبعضها قد يكون إصلاحاً كبيراً."
+   "explain_ar": "شمعات الإشعال بند صريح في القائمة. أما توقيت المغناطيس وتوتر الكابلات وإصلاح الهيكل فأعمال صيانة تحتاج فني صيانة، وبعضها قد يكون إصلاحاً كبيراً.",
+   "explain_en": "Spark plugs are an explicit item on the list. Magneto timing, cable tension and structural repair are maintenance tasks that need a mechanic, and some of them may be a major repair."
   },
   {
    "q_ar": "مالك يحمل شهادة طيار خاص، وطائرته 172S مؤجرة لمشغّل يستعملها تحت Part 135. هل يستبدل شمعات الإشعال فيها بصفته طياراً؟",
+   "q_en": "An owner holds a private pilot certificate, and his 172S is leased to an operator who uses it under Part 135. May he replace its spark plugs under his pilot certificate?",
    "choices_ar": [
     "نعم، لأنه مالكها",
     "نعم، لأن العمل مذكور في القائمة",
     "لا، لأن إذن الطيار لا يشمل طائرة تُستعمل تحت Part 135",
     "نعم، بشرط رحلة اختبار بعد العمل"
    ],
+   "choices_en": [
+    "Yes, because he owns it",
+    "Yes, because the task is on the list",
+    "No, because the pilot's permission does not cover an aircraft used under Part 135",
+    "Yes, provided there is a test flight after the work"
+   ],
    "answer": 2,
-   "explain_ar": "إذن الطيار بالصيانة الوقائية مشروط بألا تُستعمل الطائرة تحت Part 121 أو Part 129 أو Part 135. الملكية وورود العمل في القائمة لا يكفيان."
+   "explain_ar": "إذن الطيار بالصيانة الوقائية مشروط بألا تُستعمل الطائرة تحت Part 121 أو Part 129 أو Part 135. الملكية وورود العمل في القائمة لا يكفيان.",
+   "explain_en": "The pilot's permission for preventive maintenance is conditional on the aircraft not being used under Part 121, Part 129 or Part 135. Ownership, and the task being on the list, are not enough."
   },
   {
    "q_ar": "بعد أن استبدل الطيار المالك أحزمة الأمان، ما الذي يكمل العمل قانونياً؟",
+   "q_en": "After the pilot-owner has replaced the safety belts, what legally completes the work?",
    "choices_ar": [
     "إخبار مدرّب الطيران شفهياً",
     "إكمال نموذج 337",
     "رحلة اختبار يدوّنها طيار تجاري",
     "قيد فيه وصف العمل وتاريخه واسم من أداه وتوقيع الموافق ونوع شهادته ورقمها"
    ],
+   "choices_en": [
+    "Telling the flight instructor verbally",
+    "Completing Form 337",
+    "A test flight logged by a commercial pilot",
+    "An entry with a description of the work, its date, the name of the person who performed it, and the approver's signature, certificate type and number"
+   ],
    "answer": 3,
-   "explain_ar": "الإعادة إلى الخدمة تحتاج قيداً في سجل الصيانة بهذه العناصر. نموذج 337 للإصلاح أو التعديل الكبير، واستبدال الأحزمة صيانة وقائية."
+   "explain_ar": "الإعادة إلى الخدمة تحتاج قيداً في سجل الصيانة بهذه العناصر. نموذج 337 للإصلاح أو التعديل الكبير، واستبدال الأحزمة صيانة وقائية.",
+   "explain_en": "Return to service requires an entry in the maintenance record with these elements. Form 337 is for a major repair or alteration, and replacing the safety belts is preventive maintenance."
   },
   {
    "q_ar": "لماذا لا يُعد استبدال خرطوم مكابح صيانة وقائية مع أنه يبدو بسيطاً؟",
+   "q_en": "Why is replacing a brake hose not preventive maintenance, even though it seems simple?",
    "choices_ar": [
     "لأن المكابح جزء من المحرك",
     "لأن القائمة تستثني وصلات الخراطيم الهيدروليكية، وما ليس فيها ليس صيانة وقائية",
     "لأن كل الخراطيم ممنوعة على الطيار",
     "لأن كل عمل في المكابح يحتاج نموذج 337"
    ],
+   "choices_en": [
+    "Because the brakes are part of the engine",
+    "Because the list excludes hydraulic hose connections, and whatever is not on the list is not preventive maintenance",
+    "Because all hoses are off-limits to the pilot",
+    "Because every brake job requires Form 337"
+   ],
    "answer": 1,
-   "explain_ar": "بند الخراطيم في القائمة يستثني الوصلات الهيدروليكية تحديداً، فاستبدال خرطوم غير هيدروليكي قد يكون مسموحاً. والعمل في المكابح ليس كبيراً بالضرورة."
+   "explain_ar": "بند الخراطيم في القائمة يستثني الوصلات الهيدروليكية تحديداً، فاستبدال خرطوم غير هيدروليكي قد يكون مسموحاً. والعمل في المكابح ليس كبيراً بالضرورة.",
+   "explain_en": "The hose item on the list specifically excludes hydraulic connections, so replacing a non-hydraulic hose may be allowed. And brake work is not necessarily major."
   },
   {
    "q_ar": "طيار مالك يخدم دعامة العجلة الأمامية. من أين يأخذ نوع السائل وضغط الهواء؟",
+   "q_en": "A pilot-owner is servicing the nose gear strut. Where does he get the fluid type and the air pressure?",
    "choices_ar": [
     "مما يستعمله زميله في طائرة أخرى",
     "من التخمين حسب ارتفاع الدعامة",
     "من دليل الصيانة ودليل المعلومات لطراز طائرته",
     "من أي سائل هيدروليكي متوفر في الورشة"
    ],
+   "choices_en": [
+    "From what a colleague uses on another aircraft",
+    "By guessing from the height of the strut",
+    "From the maintenance manual and the Information Manual for his aircraft's model",
+    "From any hydraulic fluid available in the shop"
+   ],
    "answer": 2,
-   "explain_ar": "قواعد الأداء تلزمه بطرق المصنّع وبياناته. نوع السائل وضغط الهواء يحددهما المصنّع لطرازه، والسائل الخطأ قد يتلف موانع التسرب."
+   "explain_ar": "قواعد الأداء تلزمه بطرق المصنّع وبياناته. نوع السائل وضغط الهواء يحددهما المصنّع لطرازه، والسائل الخطأ قد يتلف موانع التسرب.",
+   "explain_en": "The performance rules require him to use the manufacturer's methods and data. The fluid type and air pressure are specified by the manufacturer for his model, and the wrong fluid can damage the seals."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "AC43-12A", "loc": ""},
-  {"id": "IM", "loc": "Section 8"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AC43-12A",
+   "loc": ""
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

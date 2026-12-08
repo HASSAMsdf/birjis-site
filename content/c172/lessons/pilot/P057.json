@@ -15,26 +15,40 @@
   "أن يستعمل نمط OBS وقائمة أقرب المطارات في لوحة G1000 NXi-style ويعرف متى يخرج منها.",
   "أن يميّز علامات التشويش على إشارات الأقمار الصناعية وانتحالها، ويطبّق وسيلة ملاحة بديلة."
  ],
+ "objectives_en": [
+  "Explain how the receiver determines its position, and why it needs signal integrity monitoring.",
+  "Read the magenta needle, recognize how its sensitivity changes with the phase of flight, and match the ground track to the desired track.",
+  "Use OBS mode and the nearest airports list on the G1000 NXi-style panel, and know when to leave them.",
+  "Recognize the signs of GNSS jamming and spoofing, and apply an alternative means of navigation."
+ ],
  "summary_ar": "ما يجري خلف الخط الأرجواني: كيف يحدد جهاز الاستقبال الموقع ويراقب سلامة الإشارة، وحساسية الإبرة الأرجوانية حسب المرحلة، والمسار الأرضي والمطلوب، ونمط OBS وأقرب المطارات، والتشويش والانتحال ووسائل الملاحة البديلة.",
+ "summary_en": "What goes on behind the magenta line: how the receiver determines position and monitors signal integrity, the sensitivity of the magenta needle by phase of flight, the ground track and the desired track, OBS mode and the nearest airports, and jamming, spoofing and alternative means of navigation.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "في الدرس P033 تعلمت إدخال خطة الرحلة والتوجه المباشر (Direct-To). هنا تتعلم ما يجري خلف الخط الأرجواني: كيف يحدد النظام موقعك، وكيف تقرأ الإبرة الأرجوانية وحساسيتها، ومتى لا تثق بها. الملاحة بالأقمار الصناعية دقيقة وسهلة إلى حد يجعل الطيار يتوقف عن التفكير، وهذا خطرها الأكبر. يشرح PHAK في الفصل السادس عشر، وAIM في الفصل الأول، هذا النظام وحدوده."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "في الدرس P033 تعلمت إدخال خطة الرحلة والتوجه المباشر (Direct-To). هنا تتعلم ما يجري خلف الخط الأرجواني: كيف يحدد النظام موقعك، وكيف تقرأ الإبرة الأرجوانية وحساسيتها، ومتى لا تثق بها. الملاحة بالأقمار الصناعية دقيقة وسهلة إلى حد يجعل الطيار يتوقف عن التفكير، وهذا خطرها الأكبر. يشرح PHAK في الفصل السادس عشر، وAIM في الفصل الأول، هذا النظام وحدوده.",
+   "text_en": "In lesson P033 you learned to enter a flight plan and to use Direct-To. Here you learn what goes on behind the magenta line: how the system determines your position, how to read the magenta needle and its sensitivity, and when not to trust it. Satellite navigation is so accurate and easy that it can make the pilot stop thinking, and that is its biggest danger. The PHAK in its sixteenth chapter and the AIM in its first chapter explain this system and its limits."
   },
   {
    "type": "text",
    "heading": "كيف يعرف النظام موقعك",
-   "text": "تدور حول الأرض أقمار صناعية يبث كل منها وقته الدقيق وموقعه. يقيس جهاز الاستقبال زمن وصول كل إشارة فيحسب بُعده عن القمر، ومن أبعاد عدة أقمار يحسب موقعه. ويحتاج إلى {{fact:gps.min_sats_3d}} أقمار على الأقل ليحدد الموقع في ثلاثة أبعاد مع الوقت.\n\nلكن الدقة وحدها لا تكفي؛ يجب أن يعرف الجهاز إن كان أحد الأقمار يعطي بيانات خاطئة. لذلك يستعمل مراقبة سلامة الإشارة ذاتياً (Receiver Autonomous Integrity Monitoring, RAIM) بأقمار إضافية. وفي أمريكا الشمالية يضيف نظام التعزيز واسع النطاق (Wide Area Augmentation System, WAAS) تصحيحات ومعلومات سلامة من محطات أرضية وأقمار ثابتة، وفي مناطق أخرى أنظمة مشابهة بأسماء أخرى. إن فقد الجهاز القدرة على ضمان سلامة الإشارة أعطاك تنبيهاً؛ عندها لا تتابع الإبرة كأن شيئاً لم يكن."
+   "heading_en": "How the system knows your position",
+   "text": "تدور حول الأرض أقمار صناعية يبث كل منها وقته الدقيق وموقعه. يقيس جهاز الاستقبال زمن وصول كل إشارة فيحسب بُعده عن القمر، ومن أبعاد عدة أقمار يحسب موقعه. ويحتاج إلى {{fact:gps.min_sats_3d}} أقمار على الأقل ليحدد الموقع في ثلاثة أبعاد مع الوقت.\n\nلكن الدقة وحدها لا تكفي؛ يجب أن يعرف الجهاز إن كان أحد الأقمار يعطي بيانات خاطئة. لذلك يستعمل مراقبة سلامة الإشارة ذاتياً (Receiver Autonomous Integrity Monitoring, RAIM) بأقمار إضافية. وفي أمريكا الشمالية يضيف نظام التعزيز واسع النطاق (Wide Area Augmentation System, WAAS) تصحيحات ومعلومات سلامة من محطات أرضية وأقمار ثابتة، وفي مناطق أخرى أنظمة مشابهة بأسماء أخرى. إن فقد الجهاز القدرة على ضمان سلامة الإشارة أعطاك تنبيهاً؛ عندها لا تتابع الإبرة كأن شيئاً لم يكن.",
+   "text_en": "Satellites orbit the earth, each transmitting its precise time and its position. The receiver measures the arrival time of each signal and so computes its distance from the satellite, and from the distances to several satellites it computes its position. It needs at least {{fact:gps.min_sats_3d}} satellites to determine position in three dimensions plus time.\n\nBut accuracy alone is not enough; the receiver must know whether one of the satellites is giving wrong data. That is why it uses receiver autonomous integrity monitoring (RAIM) with additional satellites. In North America, the Wide Area Augmentation System (WAAS) adds corrections and integrity information from ground stations and geostationary satellites, and other regions have similar systems under other names. If the receiver loses the ability to guarantee signal integrity, it gives you an alert; at that point, do not keep following the needle as if nothing had happened."
   },
   {
    "type": "text",
    "heading": "الإبرة الأرجوانية وحساسيتها",
-   "text": "حين يكون مصدر مؤشر انحراف المسار هو الأقمار الصناعية تظهر الإبرة بالأرجواني. وتختلف عن إبرة VOR في أمر أساسي: انحرافها يقيس مسافة عن المسار المطلوب (DTK)، لا زاوية. وحساسيتها تتغير مع مرحلة الطيران، وهذا ما يسمى مقياس حساسية الإبرة (CDI scaling). في الطيران بين المطارات يقابل الانحراف الكامل نحو {{fact:nav.gps_cdi_enroute}}، وقرب مطاري المغادرة والوصول نحو {{fact:nav.gps_cdi_terminal}}، ويصغر أكثر في الاقتراب بالأجهزة. ويكتب النظام اسم المرحلة قرب المؤشر.\n\nالنتيجة: الانحراف نفسه قد يعني بُعداً مختلفاً عن المسار في مرحلتين. وانتبه لرقمين: المسار المطلوب والمسار الأرضي الفعلي (TRK). إن تساويا والإبرة في الوسط فأنت على المسار وتبقى عليه. وإن اختلفا فعدّل اتجاهك حتى يتساويا؛ هذا التعديل هو زاوية تصحيح الريح التي تحتاجها."
+   "heading_en": "The magenta needle and its sensitivity",
+   "text": "حين يكون مصدر مؤشر انحراف المسار هو الأقمار الصناعية تظهر الإبرة بالأرجواني. وتختلف عن إبرة VOR في أمر أساسي: انحرافها يقيس مسافة عن المسار المطلوب (DTK)، لا زاوية. وحساسيتها تتغير مع مرحلة الطيران، وهذا ما يسمى مقياس حساسية الإبرة (CDI scaling). في الطيران بين المطارات يقابل الانحراف الكامل نحو {{fact:nav.gps_cdi_enroute}}، وقرب مطاري المغادرة والوصول نحو {{fact:nav.gps_cdi_terminal}}، ويصغر أكثر في الاقتراب بالأجهزة. ويكتب النظام اسم المرحلة قرب المؤشر.\n\nالنتيجة: الانحراف نفسه قد يعني بُعداً مختلفاً عن المسار في مرحلتين. وانتبه لرقمين: المسار المطلوب والمسار الأرضي الفعلي (TRK). إن تساويا والإبرة في الوسط فأنت على المسار وتبقى عليه. وإن اختلفا فعدّل اتجاهك حتى يتساويا؛ هذا التعديل هو زاوية تصحيح الريح التي تحتاجها.",
+   "text_en": "When the source of the course deviation indicator is the satellites, the needle appears in magenta. It differs from the VOR needle in one basic way: its deflection measures a distance from the desired track (DTK), not an angle. Its sensitivity changes with the phase of flight, which is called CDI scaling. En route between airports, full-scale deflection corresponds to about {{fact:nav.gps_cdi_enroute}}; near the departure and arrival airports, about {{fact:nav.gps_cdi_terminal}}; and it becomes smaller still on an instrument approach. The system displays the name of the phase near the indicator.\n\nThe result: the same deflection can mean a different distance from the course in two phases. And pay attention to two numbers: the desired track and the actual ground track (TRK). If they are equal and the needle is centered, you are on the course and staying on it. If they differ, adjust your heading until they are equal; this adjustment is the wind correction angle you need."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي والإبرة الأرجوانية، والمفاتيح الوظيفية CDI وOBS وNearest، والخريطة المتحركة وعصا مداها",
+   "label_en": "Show in the cockpit: the HSI and the magenta needle, the CDI, OBS and Nearest softkeys, and the moving map and its range joystick",
    "panel": "nxi",
    "hotspots": [
     "hsi",
@@ -46,11 +60,14 @@
   {
    "type": "text",
    "heading": "نمط OBS وأقرب المطارات",
-   "text": "عادة ينتقل النظام تلقائياً من نقطة طريق إلى التالية في الخطة. المفتاح الوظيفي OBS يوقف هذا الانتقال، ويسمح لك باختيار مسار إلى النقطة النشطة أو منها بمقبض المسار، كأنها محطة VOR. هذا نمط OBS (OBS mode)، ويفيد حين تريد الاقتراب من مطار في مسار تختاره، أو البقاء قرب نقطة. ويظهر على الشاشة ما يدل على أن الانتقال معلّق؛ تذكّر أن تخرج منه، وإلا بقيت الإبرة على النقطة نفسها بعد تجاوزها.\n\nوالمفتاح الوظيفي Nearest يعرض أقرب المطارات بالاتجاه والمسافة وطول المدرج. تختار مطاراً ثم تتوجه إليه مباشرة. هذا أسرع طريق لبدء التحويل (P059)، لكنه لا يغني عن مراجعة الخريطة."
+   "heading_en": "OBS mode and the nearest airports",
+   "text": "عادة ينتقل النظام تلقائياً من نقطة طريق إلى التالية في الخطة. المفتاح الوظيفي OBS يوقف هذا الانتقال، ويسمح لك باختيار مسار إلى النقطة النشطة أو منها بمقبض المسار، كأنها محطة VOR. هذا نمط OBS (OBS mode)، ويفيد حين تريد الاقتراب من مطار في مسار تختاره، أو البقاء قرب نقطة. ويظهر على الشاشة ما يدل على أن الانتقال معلّق؛ تذكّر أن تخرج منه، وإلا بقيت الإبرة على النقطة نفسها بعد تجاوزها.\n\nوالمفتاح الوظيفي Nearest يعرض أقرب المطارات بالاتجاه والمسافة وطول المدرج. تختار مطاراً ثم تتوجه إليه مباشرة. هذا أسرع طريق لبدء التحويل (P059)، لكنه لا يغني عن مراجعة الخريطة.",
+   "text_en": "Normally the system sequences automatically from one waypoint to the next in the flight plan. The OBS softkey suspends this sequencing and lets you select a course to or from the active waypoint with the course knob, as if it were a VOR station. This is OBS mode, and it is useful when you want to approach an airport on a course you choose, or to stay near a waypoint. The display shows an indication that sequencing is suspended; remember to leave this mode, or the needle will stay on the same waypoint after you pass it.\n\nThe Nearest softkey shows the nearest airports with bearing, distance and runway length. You select an airport and then go direct to it. This is the fastest way to start a diversion (P059), but it does not replace checking the chart."
   },
   {
    "type": "steps",
    "title": "عادات الملاحة بالأقمار الصناعية",
+   "title_en": "Satellite navigation habits",
    "items": [
     "عند التشغيل راجع صلاحية قاعدة البيانات، ثم أكّد.",
     "قبل الإقلاع راجع الخطة نقطة نقطة، والخط كاملاً على الخريطة.",
@@ -58,16 +75,27 @@
     "طابق موقعك على الخريطة المتحركة بمعالم الأرض وبخريطتك، وبمحطة VOR إن أمكن.",
     "اقرأ كل رسالة أو تنبيه فور ظهوره، ولا تؤجله.",
     "بعد الخروج من نمط OBS أو تغيير الخطة تأكد من النقطة النشطة الجديدة."
+   ],
+   "items_en": [
+    "At power-up, check that the database is current, then acknowledge.",
+    "Before takeoff, review the flight plan waypoint by waypoint, and the whole route line on the map.",
+    "In flight, make sure the needle is magenta and the displayed phase is correct.",
+    "Match your position on the moving map with landmarks on the ground and with your chart, and with a VOR station if possible.",
+    "Read every message or alert as soon as it appears, and do not put it off.",
+    "After leaving OBS mode or changing the flight plan, confirm the new active waypoint."
    ]
   },
   {
    "type": "text",
    "heading": "التشويش والانتحال",
-   "text": "الإشارة القادمة من الفضاء ضعيفة جداً عند الأرض، فيسهل حجبها. التشويش على إشارات الأقمار الصناعية (GNSS jamming) يغرقها بضجيج، فيفقد الجهاز الموقع ويعطيك تنبيهاً عادة. أما انتحال إشارات الأقمار الصناعية (GNSS spoofing) فأخطر: يبث إشارات مزيفة، فيعرض الجهاز موقعاً خاطئاً يبدو معقولاً، وقد لا يظهر أي تنبيه. وقد تتأثر أنظمة أخرى في الطائرة تعتمد على الموقع أو الوقت.\n\nوفي الشرق الأوسط يُبلَّغ عن هذه الحوادث كثيراً. علاماتها: قفزة في الموقع، أو خريطة لا تطابق الأرض، أو مسار أرضي لا يتفق مع اتجاهك والريح المعروفة، أو سرعة أرضية غريبة. عندها انتقل إلى محطات VOR والملاحة بالمعالم والحساب الميت، وأبلغ المراقبة الجوية. وقبل الرحلة راجع النوتام عن مناطق التداخل المعروفة."
+   "heading_en": "Jamming and spoofing",
+   "text": "الإشارة القادمة من الفضاء ضعيفة جداً عند الأرض، فيسهل حجبها. التشويش على إشارات الأقمار الصناعية (GNSS jamming) يغرقها بضجيج، فيفقد الجهاز الموقع ويعطيك تنبيهاً عادة. أما انتحال إشارات الأقمار الصناعية (GNSS spoofing) فأخطر: يبث إشارات مزيفة، فيعرض الجهاز موقعاً خاطئاً يبدو معقولاً، وقد لا يظهر أي تنبيه. وقد تتأثر أنظمة أخرى في الطائرة تعتمد على الموقع أو الوقت.\n\nوفي الشرق الأوسط يُبلَّغ عن هذه الحوادث كثيراً. علاماتها: قفزة في الموقع، أو خريطة لا تطابق الأرض، أو مسار أرضي لا يتفق مع اتجاهك والريح المعروفة، أو سرعة أرضية غريبة. عندها انتقل إلى محطات VOR والملاحة بالمعالم والحساب الميت، وأبلغ المراقبة الجوية. وقبل الرحلة راجع النوتام عن مناطق التداخل المعروفة.",
+   "text_en": "The signal coming from space is very weak by the time it reaches the ground, so it is easy to block. GNSS jamming drowns the signals in noise, so the receiver loses its position and usually gives you an alert. GNSS spoofing is more dangerous: it transmits false signals, so the receiver shows a wrong position that looks reasonable, and there may be no alert at all. Other systems in the airplane that rely on position or time may also be affected.\n\nIn the Middle East these events are reported often. Their signs: a jump in position, a map that does not match the ground, a ground track that does not agree with your heading and the known wind, or a strange groundspeed. When that happens, switch to VOR stations, pilotage and dead reckoning, and inform air traffic control. Before the flight, check NOTAMs for known interference areas."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشتان اللتان تعرضان الخطة والخريطة والإبرة الأرجوانية",
+   "label_en": "Show on the airplane: the two displays that show the flight plan, the map and the magenta needle",
    "parts": [
     "g1000_displays_gi275"
    ],
@@ -77,22 +105,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "الخط الأرجواني لا يرى",
-   "text": "الخط الأرجواني يعرف أين تريد أن تذهب، لكنه لا يعرف الغيوم ولا العوائق الجديدة، ولا قيود الطيران المؤقتة إن لم تكن في البيانات. لا تتبعه إلى مجال جوي يحتاج تصريحاً، ولا فوق تضاريس أعلى من ارتفاعك. وأبقِ معك دائماً وسيلة ثانية: خريطة مطوية على المسار، وسجل ملاحة بأزمنة تقديرية."
+   "title_en": "The magenta line cannot see",
+   "text": "الخط الأرجواني يعرف أين تريد أن تذهب، لكنه لا يعرف الغيوم ولا العوائق الجديدة، ولا قيود الطيران المؤقتة إن لم تكن في البيانات. لا تتبعه إلى مجال جوي يحتاج تصريحاً، ولا فوق تضاريس أعلى من ارتفاعك. وأبقِ معك دائماً وسيلة ثانية: خريطة مطوية على المسار، وسجل ملاحة بأزمنة تقديرية.",
+   "text_en": "The magenta line knows where you want to go, but it knows nothing about clouds or new obstructions, or about temporary flight restrictions if they are not in the data. Do not follow it into airspace that requires a clearance, or over terrain higher than your altitude. And always keep a second means with you: a chart folded along the route, and a navigation log with estimated times."
   },
   {
    "type": "check",
    "q_ar": "الإبرة الأرجوانية منحرفة قليلاً وأنت تقترب من مطار الوصول، وكانت بالانحراف نفسه في منتصف الطريق. هل بُعدك عن المسار هو نفسه؟",
-   "a_ar": "ليس بالضرورة. قرب المطار تزيد حساسية الإبرة، فالانحراف نفسه يعني الآن بُعداً أصغر عن المسار مما كان في منتصف الطريق."
+   "q_en": "The magenta needle is slightly deflected as you approach the arrival airport, and it had the same deflection halfway along the route. Is your distance from the course the same?",
+   "a_ar": "ليس بالضرورة. قرب المطار تزيد حساسية الإبرة، فالانحراف نفسه يعني الآن بُعداً أصغر عن المسار مما كان في منتصف الطريق.",
+   "a_en": "Not necessarily. Near the airport the needle's sensitivity increases, so the same deflection now means a smaller distance from the course than it did halfway along the route."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "ترك مصدر الإبرة على جهاز الملاحة VOR، أو نسيان نمط OBS مفعّلاً. وقراءة الانحراف بمقياس مرحلة أخرى. وتجاهل الرسائل والتنبيهات. والانشغال بالأزرار في مرحلة حرجة من الطيران. والثقة بموقع لا يطابق الأرض لأن الشاشة «لا تخطئ»."
+   "heading_en": "Common mistakes",
+   "text": "ترك مصدر الإبرة على جهاز الملاحة VOR، أو نسيان نمط OBS مفعّلاً. وقراءة الانحراف بمقياس مرحلة أخرى. وتجاهل الرسائل والتنبيهات. والانشغال بالأزرار في مرحلة حرجة من الطيران. والثقة بموقع لا يطابق الأرض لأن الشاشة «لا تخطئ».",
+   "text_en": "Leaving the needle's source on the VOR navigation receiver, or forgetting that OBS mode is still active. Reading the deflection with the scale of another phase. Ignoring messages and alerts. Getting busy with buttons during a critical phase of flight. Trusting a position that does not match the ground because the display \"does not make mistakes\"."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الجهاز يحسب موقعك من أبعاد الأقمار، ويراقب سلامة الإشارة وينبهك إن فقدها. الإبرة الأرجوانية تقيس مسافة لا زاوية، وحساسيتها تتغير مع المرحلة. طابق المسار الأرضي بالمسار المطلوب، واستعمل نمط OBS وقائمة أقرب المطارات عند الحاجة. وتذكّر أن الإشارة يمكن تشويشها أو انتحالها، فأبقِ وسيلة ملاحة ثانية دائماً."
+   "heading_en": "Summary",
+   "text": "الجهاز يحسب موقعك من أبعاد الأقمار، ويراقب سلامة الإشارة وينبهك إن فقدها. الإبرة الأرجوانية تقيس مسافة لا زاوية، وحساسيتها تتغير مع المرحلة. طابق المسار الأرضي بالمسار المطلوب، واستعمل نمط OBS وقائمة أقرب المطارات عند الحاجة. وتذكّر أن الإشارة يمكن تشويشها أو انتحالها، فأبقِ وسيلة ملاحة ثانية دائماً.",
+   "text_en": "The receiver computes your position from the distances to the satellites, monitors signal integrity and alerts you if it is lost. The magenta needle measures a distance, not an angle, and its sensitivity changes with the phase of flight. Match the ground track with the desired track, and use OBS mode and the nearest airports list when needed. And remember that the signal can be jammed or spoofed, so always keep a second means of navigation."
   }
  ],
  "key_terms": [
@@ -126,58 +162,98 @@
  "quiz": [
   {
    "q_ar": "ما الفرق الأساسي بين انحراف الإبرة الأرجوانية وانحراف إبرة VOR؟",
+   "q_en": "What is the basic difference between the deflection of the magenta needle and that of the VOR needle?",
    "choices_ar": [
     "لا فرق، كلاهما يقيس زاوية",
     "الأرجوانية تقيس مسافة عن المسار وحساسيتها تتغير مع المرحلة، وإبرة VOR تقيس زاوية",
     "الأرجوانية لا تعمل إلا مع الطيار الآلي",
     "إبرة VOR تقيس مسافة ثابتة عن المسار"
    ],
+   "choices_en": [
+    "There is no difference; both measure an angle",
+    "The magenta needle measures a distance from the course and its sensitivity changes with the phase of flight, while the VOR needle measures an angle",
+    "The magenta needle works only with the autopilot",
+    "The VOR needle measures a fixed distance from the course"
+   ],
    "answer": 1,
-   "explain_ar": "إبرة VOR زاوية، فتزداد حساسيتها كلما اقتربت من المحطة. أما الأرجوانية فمسافة، ويغيّر النظام مقياسها حسب المرحلة: أوسع بين المطارات وأضيق قربها."
+   "explain_ar": "إبرة VOR زاوية، فتزداد حساسيتها كلما اقتربت من المحطة. أما الأرجوانية فمسافة، ويغيّر النظام مقياسها حسب المرحلة: أوسع بين المطارات وأضيق قربها.",
+   "explain_en": "The VOR needle is an angle, so its sensitivity increases the closer you get to the station. The magenta needle is a distance, and the system changes its scale by phase of flight: wider between airports and narrower near them."
   },
   {
    "q_ar": "ماذا يفعل نمط OBS في الملاحة بالأقمار الصناعية؟",
+   "q_en": "What does OBS mode do in satellite navigation?",
    "choices_ar": [
     "يطفئ جهاز الاستقبال لتوفير الطاقة",
     "يعرض أقرب المطارات",
     "يوقف الانتقال التلقائي بين نقاط الطريق، ويسمح باختيار مسار إلى النقطة النشطة أو منها",
     "يبدّل مصدر الإبرة إلى جهاز الملاحة VOR"
    ],
+   "choices_en": [
+    "It turns off the receiver to save power",
+    "It shows the nearest airports",
+    "It suspends automatic sequencing between waypoints and allows selecting a course to or from the active waypoint",
+    "It switches the needle's source to the VOR navigation receiver"
+   ],
    "answer": 2,
-   "explain_ar": "نمط OBS يجعل النقطة النشطة تعمل كمحطة تختار مسارها بمقبض المسار. ولأن الانتقال يبقى معلّقاً، يجب أن تخرج من النمط حين تنتهي حاجتك إليه."
+   "explain_ar": "نمط OBS يجعل النقطة النشطة تعمل كمحطة تختار مسارها بمقبض المسار. ولأن الانتقال يبقى معلّقاً، يجب أن تخرج من النمط حين تنتهي حاجتك إليه.",
+   "explain_en": "OBS mode makes the active waypoint work like a station whose course you select with the course knob. Because sequencing stays suspended, you must leave the mode when you no longer need it."
   },
   {
    "q_ar": "الخريطة المتحركة تضعك فوق بحيرة، وتحتك مدينة تعرفها، ولا تنبيه على الشاشة. ما الاحتمال الأخطر وما التصرف؟",
+   "q_en": "The moving map places you over a lake, while below you is a city you recognize, and there is no alert on the display. What is the most dangerous possibility, and what do you do?",
    "choices_ar": [
     "خطأ في الخريطة الورقية، فأتبع الشاشة",
     "انتحال لإشارات الأقمار الصناعية، فأنتقل إلى VOR والمعالم وأبلغ المراقبة الجوية",
     "عطل في البوصلة، فأعيد ضبطها",
     "تحديث لقاعدة البيانات أثناء الطيران، فأنتظر"
    ],
+   "choices_en": [
+    "An error in the paper chart, so I follow the display",
+    "Spoofing of the satellite signals, so I switch to VOR and landmarks and inform air traffic control",
+    "A compass failure, so I reset it",
+    "A database update in flight, so I wait"
+   ],
    "answer": 1,
-   "explain_ar": "الانتحال قد يعطي موقعاً خاطئاً معقولاً دون أي تنبيه. ما تراه على الأرض أصدق، فانتقل إلى وسيلة مستقلة وأبلغ المراقبة الجوية لتنبيه غيرك."
+   "explain_ar": "الانتحال قد يعطي موقعاً خاطئاً معقولاً دون أي تنبيه. ما تراه على الأرض أصدق، فانتقل إلى وسيلة مستقلة وأبلغ المراقبة الجوية لتنبيه غيرك.",
+   "explain_en": "Spoofing can give a wrong but reasonable-looking position without any alert. What you see on the ground is more trustworthy, so switch to an independent means and inform air traffic control to warn others."
   },
   {
    "q_ar": "المسار الأرضي TRK يختلف قليلاً عن المسار المطلوب DTK، والإبرة تنحرف ببطء. ما التصحيح؟",
+   "q_en": "The ground track (TRK) differs slightly from the desired track (DTK), and the needle is slowly deflecting. What is the correction?",
    "choices_ar": [
     "أعيد الإبرة إلى الوسط، ثم أعدّل الاتجاه حتى يساوي المسار الأرضي المسار المطلوب",
     "أغيّر المسار المطلوب ليساوي المسار الأرضي",
     "أضغط المفتاح الوظيفي OBS",
     "لا شيء ما دامت الإبرة لم تصل إلى الحافة"
    ],
+   "choices_en": [
+    "Bring the needle back to center, then adjust the heading until the ground track equals the desired track",
+    "Change the desired track to equal the ground track",
+    "Press the OBS softkey",
+    "Nothing, as long as the needle has not reached the edge"
+   ],
    "answer": 0,
-   "explain_ar": "الفرق بين الرقمين يعني أن الريح تدفعك عن المسار. بعد العودة إلى الوسط، اختر اتجاهاً يجعل المسار الأرضي مساوياً للمطلوب فتبقى الإبرة في الوسط."
+   "explain_ar": "الفرق بين الرقمين يعني أن الريح تدفعك عن المسار. بعد العودة إلى الوسط، اختر اتجاهاً يجعل المسار الأرضي مساوياً للمطلوب فتبقى الإبرة في الوسط.",
+   "explain_en": "The difference between the two numbers means the wind is pushing you off the course. After returning to center, choose a heading that makes the ground track equal to the desired track, so the needle stays centered."
   },
   {
    "q_ar": "قبل الرحلة، أين تبحث عن مناطق التداخل المعروفة مع إشارات الأقمار الصناعية؟",
+   "q_en": "Before the flight, where do you look for known areas of interference with satellite signals?",
    "choices_ar": [
     "في مفتاح رموز الخريطة",
     "في دليل المعلومات للطائرة",
     "في النوتام",
     "في سجل صيانة الطائرة"
    ],
+   "choices_en": [
+    "In the chart legend",
+    "In the airplane's Information Manual",
+    "In NOTAMs",
+    "In the airplane's maintenance records"
+   ],
    "answer": 2,
-   "explain_ar": "مناطق التداخل والاختبارات المعروفة تُنشر في النوتام لأنها تتغير باستمرار. الخريطة ودليل الطائرة وسجل الصيانة لا تحملها."
+   "explain_ar": "مناطق التداخل والاختبارات المعروفة تُنشر في النوتام لأنها تتغير باستمرار. الخريطة ودليل الطائرة وسجل الصيانة لا تحملها.",
+   "explain_en": "Known interference areas and tests are published in NOTAMs because they change constantly. The chart, the airplane's manual and the maintenance records do not carry them."
   }
  ],
  "sources": [

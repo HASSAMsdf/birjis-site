@@ -7,8 +7,11 @@
  "name_ar": "العارضة الأمامية",
  "name_en": "Front spar",
  "function_ar": "العضو الطولي الرئيسي في مقدمة الجناح: يحمل معظم انحناء الجناح وقصّه، وينقلهما إلى الجسم عند الجذر وإلى الدعامة.",
+ "function_en": "The main lengthwise member at the front of the wing; it carries most of the wing's bending and shear and passes them to the fuselage at the root and to the strut.",
  "description_ar": "العارضة الرئيسية (Spar, ATA 57) هي العمود الفقري للجناح، وفي جناح 172 عارضتان، أماميتهما تقع خلف الحافة الأمامية وتمتد من الجذر نحو الطرف. تتكون عادة من شفتين، عليا وسفلى، يصل بينهما جسد رقيق. الشفة (Spar cap) تحمل الشد والضغط الناتجين عن انحناء الجناح تحت الرفع، والجسد (Spar web) يحمل القص. تُبرشم بها الأضلاع والقشرة، فتكوّن معها ومع العارضة الخلفية صندوقاً يقاوم الالتواء. وعند الجذر تتصل العارضة بوصلة تثبيت في سقف المقصورة، ومنها ينتقل الحمل إلى العارضة العابرة (Carry-through spar, ATA 57) والجسم. ويُفهم أن دعامة الجناح في 172 تتصل بالجناح عند هذه العارضة، فتأخذ جزءاً من حملها في الطيران. العارضة مخفية تحت القشرة، فلا يراها الطيار، ويصل إليها الفني من ألواح الوصول. مثال من الورشة: تجعد في القشرة السفلى على خط العارضة قرب وصلة الدعامة بعد هبوط قاسٍ أو اضطراب شديد قد يكون إشارة إلى حمل زائد عليها، فيُفحص ما تحته قبل الطيران.",
+ "description_en": "The spar (ATA 57) is the backbone of the wing, and the 172 wing has two spars; the front one sits behind the leading edge and runs from the root toward the tip. It usually consists of two caps, an upper and a lower one, joined by a thin web. The spar caps carry the tension and compression produced when the wing bends under lift, and the spar web carries the shear. The ribs and skin are riveted to it, so together with them and the rear spar it forms a box that resists twisting. At the root the spar connects to an attach fitting in the cabin roof, and from there the load passes to the carry-through spar (ATA 57) and the fuselage. On the 172 the wing strut is understood to attach to the wing at this spar, so the strut takes part of the spar's load in flight. The spar is hidden under the skin, so the pilot cannot see it, and the technician reaches it through the access panels. A shop example: wrinkling in the lower skin along the spar line near the strut attachment after a hard landing or severe turbulence may be a sign that the spar was overloaded, so what lies beneath is inspected before flight.",
  "location_ar": "داخل الجناح خلف الحافة الأمامية، تمتد من الجذر عند سقف المقصورة نحو الطرف. في المجسم تظهر تخطيطياً داخل الجناح.",
+ "location_en": "Inside the wing behind the leading edge, running from the root at the cabin roof toward the tip. In the model it is shown schematically inside the wing.",
  "mesh_nodes": [
   "front_spar"
  ],
@@ -37,9 +40,20 @@
   "إن شككت في شق فاستعمل الفحص غير الإتلافي بالطريقة التي يحددها الدليل، وطبّق توجيهات الصلاحية ونشرات الفحص الإضافي التي تنطبق على الرقم التسلسلي.",
   "أي ضرر في العارضة إصلاح إنشائي يحتاج بيانات معتمدة، لا يُقدَّر في الورشة دون دليل."
  ],
+ "inspection_en": [
+  "Through the access panels, inspect the spar caps and web for corrosion and cracks, especially at the root and around the strut attachment, where the load is concentrated.",
+  "Inspect the bolts and holes at the root fitting and the strut fitting: an elongated hole, a radial crack from its edge and a worn bolt are all danger signs.",
+  "Look at the skin along the spar line from the outside: wrinkling or a working rivet over it calls for an inspection of what lies beneath.",
+  "If you suspect a crack, use nondestructive inspection by the method the manual specifies, and apply the airworthiness directives and supplemental inspection documents that apply to the serial number.",
+  "Any damage to the spar calls for a structural repair using approved data; do not assess it in the shop without the manual."
+ ],
  "pilot_notes_ar": [
   "لا ترى العارضة في الفحص الخارجي، لكن التجعد في القشرة على امتداد الجناح أو قرب وصلة الدعامة علامة تستحق إبلاغ الصيانة.",
   "بعد هبوط قاسٍ أو اضطراب شديد أو تجاوز لحدود معامل الحمل، سجّل ذلك وأبلغ الصيانة قبل الطيران التالي."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the spar during the exterior preflight inspection, but wrinkling in the skin along the wing or near the strut attachment is a sign worth reporting to maintenance.",
+  "After a hard landing, severe turbulence, or exceeding the load factor limits, write it down and report it to maintenance before the next flight."
  ],
  "related": [
   "wing",

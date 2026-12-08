@@ -17,31 +17,46 @@
   "أن يطبّق خطوات الوزن بالمبادئ: التحضير، والموازين، والتارة، والقراءة، والحساب، والتسجيل.",
   "أن يميّز متى يكفي الحساب ومتى تلزم إعادة الوزن الفعلي."
  ],
+ "objectives_en": [
+  "Explain the meaning of basic empty weight, its center of gravity and useful load, and why every loading calculation starts from them.",
+  "Show why the aircraft is leveled with the leveling means specified in the Type Certificate Data Sheet before it is weighed.",
+  "Apply the weighing steps in principle: preparation, scales, tare, readings, calculation and recording.",
+  "Distinguish when a calculation is enough and when an actual reweighing is required."
+ ],
  "summary_ar": "كيف تُسوّى سيسنا 172 وتُوزن لمعرفة وزنها الفارغ ومركز ثقله: تعريف الوزن الفارغ، ووسيلة التسوية في صحيفة البيانات، وتحضير الطائرة والموازين، وطرح التارة، والحساب والتسجيل، ومتى نعيد الوزن.",
+ "summary_en": "How a Cessna 172 is leveled and weighed to find its empty weight and its center of gravity: the definition of empty weight, the leveling means in the data sheet, preparing the aircraft and the scales, subtracting the tare, calculating and recording, and when to reweigh.",
  "body": [
   {
    "type": "text",
    "heading": "طائرة تغيّرت ولم يتغيّر رقمها",
-   "text": "في الهنجر طائرة سيسنا 172S خرجت للتو من إعادة طلاء كاملة، وقبلها رُكّبت فيها معدات جديدة وأزيلت أخرى. يسألك المالك: هل ما زال رقم الوزن الفارغ في سجلها صحيحاً؟ الطلاء وحده يضيف وزناً، وقد يزيح مركز الثقل (Center of gravity) نحو الذيل. والطيار يبدأ كل حساب حمولة من هذا الرقم ومن مركز ثقله، فإن كان خاطئاً كان كل حساب بعده خاطئاً.\n\nفصل التسوية والوزن ATA 08 يجيب عن سؤالين: كيف نضع الطائرة في الوضع المرجعي الذي حدده المصنّع؟ وكيف نزنها ونحسب مركز ثقلها بدقة؟"
+   "heading_en": "An aircraft that changed while its number did not",
+   "text": "في الهنجر طائرة سيسنا 172S خرجت للتو من إعادة طلاء كاملة، وقبلها رُكّبت فيها معدات جديدة وأزيلت أخرى. يسألك المالك: هل ما زال رقم الوزن الفارغ في سجلها صحيحاً؟ الطلاء وحده يضيف وزناً، وقد يزيح مركز الثقل (Center of gravity) نحو الذيل. والطيار يبدأ كل حساب حمولة من هذا الرقم ومن مركز ثقله، فإن كان خاطئاً كان كل حساب بعده خاطئاً.\n\nفصل التسوية والوزن ATA 08 يجيب عن سؤالين: كيف نضع الطائرة في الوضع المرجعي الذي حدده المصنّع؟ وكيف نزنها ونحسب مركز ثقلها بدقة؟",
+   "text_en": "In the hangar sits a Cessna 172S that has just come out of a complete repaint; before that, new equipment was installed and some other equipment removed. The owner asks you: is the empty weight figure in its records still correct? Paint alone adds weight, and may move the center of gravity aft. The pilot starts every loading calculation from this figure and its center of gravity, so if it is wrong, every calculation after it is wrong.\n\nThe leveling and weighing chapter, ATA 08, answers two questions: how do we put the aircraft in the reference attitude set by the manufacturer? And how do we weigh it and calculate its center of gravity accurately?"
   },
   {
    "type": "text",
    "heading": "الوزن الفارغ ومركز ثقله",
-   "text": "الوزن الفارغ الأساسي (Basic empty weight, ATA 08) هو وزن الطائرة بهيكلها ومحركها ومعداتها الثابتة المسجلة في قائمة المعدات، مع الوقود غير القابل للاستعمال (Unusable fuel, ATA 28) والسوائل اللازمة للتشغيل. وفي صيغة الأدلة الحديثة يدخل فيه الزيت كاملاً، أما بعض الطائرات الأقدم فكانت تعتمد تعريفاً لا يضم إلا الزيت الذي لا يمكن تصريفه. فاعرف التعريف الذي يعتمده دليل طائرتك قبل أن تقارن رقماً جديداً بقديم.\n\nالوقود غير القابل للاستعمال في 172S حسب دليل المعلومات {{fact:fuel.unusable}}، وهو جزء من الوزن الفارغ لأنه يبقى في الخزانات والأنابيب دائماً.\n\nأما مركز ثقل الوزن الفارغ (Empty-weight CG, ATA 08) فهو الذراع (Arm) الذي يتوازن عنده هذا الوزن، ويُحسب بقسمة مجموع العزوم (Moment) على مجموع الأوزان. والفرق بين أقصى وزن مسموح والوزن الفارغ الأساسي هو الحمولة المفيدة (Useful load, ATA 08): الطيار والركاب والأمتعة والوقود. أقصى وزن للإقلاع والهبوط لطائرة 172S في الفئة العادية حسب دليل المعلومات {{fact:weight.max_takeoff_landing}}، فكل خطأ في الوزن الفارغ إما ينقص الحمولة المفيدة بلا داعٍ، وإما يخفي حملاً زائداً."
+   "heading_en": "Empty weight and its center of gravity",
+   "text": "الوزن الفارغ الأساسي (Basic empty weight, ATA 08) هو وزن الطائرة بهيكلها ومحركها ومعداتها الثابتة المسجلة في قائمة المعدات، مع الوقود غير القابل للاستعمال (Unusable fuel, ATA 28) والسوائل اللازمة للتشغيل. وفي صيغة الأدلة الحديثة يدخل فيه الزيت كاملاً، أما بعض الطائرات الأقدم فكانت تعتمد تعريفاً لا يضم إلا الزيت الذي لا يمكن تصريفه. فاعرف التعريف الذي يعتمده دليل طائرتك قبل أن تقارن رقماً جديداً بقديم.\n\nالوقود غير القابل للاستعمال في 172S حسب دليل المعلومات {{fact:fuel.unusable}}، وهو جزء من الوزن الفارغ لأنه يبقى في الخزانات والأنابيب دائماً.\n\nأما مركز ثقل الوزن الفارغ (Empty-weight CG, ATA 08) فهو الذراع (Arm) الذي يتوازن عنده هذا الوزن، ويُحسب بقسمة مجموع العزوم (Moment) على مجموع الأوزان. والفرق بين أقصى وزن مسموح والوزن الفارغ الأساسي هو الحمولة المفيدة (Useful load, ATA 08): الطيار والركاب والأمتعة والوقود. أقصى وزن للإقلاع والهبوط لطائرة 172S في الفئة العادية حسب دليل المعلومات {{fact:weight.max_takeoff_landing}}، فكل خطأ في الوزن الفارغ إما ينقص الحمولة المفيدة بلا داعٍ، وإما يخفي حملاً زائداً.",
+   "text_en": "Basic empty weight is the weight of the aircraft with its airframe, engine and fixed equipment recorded in the equipment list, plus the unusable fuel (ATA 28) and the fluids needed for operation. In the format of modern manuals it includes full oil, whereas some older aircraft used a definition that included only undrainable oil. So know which definition your aircraft's manual uses before you compare a new figure with an old one.\n\nThe unusable fuel in the 172S according to the Information Manual is {{fact:fuel.unusable}}, and it is part of the empty weight because it always stays in the tanks and lines.\n\nThe empty-weight center of gravity is the arm at which this weight balances, and it is calculated by dividing the total moment by the total weight. The difference between the maximum allowed weight and the basic empty weight is the useful load: the pilot, passengers, baggage and fuel. The maximum takeoff and landing weight of a 172S in the normal category according to the Information Manual is {{fact:weight.max_takeoff_landing}}, so any error in the empty weight either reduces the useful load for no reason or hides an overload."
   },
   {
    "type": "diagram",
    "diagram": "weight_balance_cg",
-   "caption": "الوزن عند كل عجلة مضروباً في ذراعه من نقطة الإسناد يعطي عزماً، ومجموع العزوم مقسوماً على مجموع الأوزان يعطي مركز الثقل."
+   "caption": "الوزن عند كل عجلة مضروباً في ذراعه من نقطة الإسناد يعطي عزماً، ومجموع العزوم مقسوماً على مجموع الأوزان يعطي مركز الثقل.",
+   "caption_en": "The weight at each wheel multiplied by its arm from the datum gives a moment, and the total moment divided by the total weight gives the center of gravity."
   },
   {
    "type": "text",
    "heading": "لماذا نسوّي الطائرة قبل وزنها؟",
-   "text": "أذرع نقاط الوزن، أي مواضع العجلات، مقيسة أفقياً من نقطة الإسناد (Datum) والطائرة في وضع مرجعي محدد. إن رُفع الأنف أو خُفض تغيرت المسافات الأفقية بين العجلات، وانتقل جزء من الوزن من عجلة إلى أخرى، فيخرج مركز الثقل المحسوب مختلفاً عن الحقيقي.\n\nلذلك تحدد صحيفة بيانات شهادة النوع (TCDS) وسيلة التسوية (Leveling means, ATA 08): موضعاً على الطائرة يوضع عليه ميزان الماء، كبراغٍ معينة أو سطح محدد في جسم الطائرة. لا نذكر هنا وسيلة التسوية لطائرة 172؛ خذها من أحدث مراجعة للصحيفة ومن دليل الصيانة المعتمد.\n\nوتسوية الطائرة (Leveling, ATA 08) تكون طولياً من الأنف إلى الذيل، وعرضياً من جناح إلى جناح. وفي الطائرات الخفيفة تُضبط عادة بتعديل امتداد الدعامة الأمامية أو ضغط الإطارات، أو بحشوات تحت العجلات فوق الموازين، حسب ما يسمح به الدليل."
+   "heading_en": "Why do we level the aircraft before weighing it?",
+   "text": "أذرع نقاط الوزن، أي مواضع العجلات، مقيسة أفقياً من نقطة الإسناد (Datum) والطائرة في وضع مرجعي محدد. إن رُفع الأنف أو خُفض تغيرت المسافات الأفقية بين العجلات، وانتقل جزء من الوزن من عجلة إلى أخرى، فيخرج مركز الثقل المحسوب مختلفاً عن الحقيقي.\n\nلذلك تحدد صحيفة بيانات شهادة النوع (TCDS) وسيلة التسوية (Leveling means, ATA 08): موضعاً على الطائرة يوضع عليه ميزان الماء، كبراغٍ معينة أو سطح محدد في جسم الطائرة. لا نذكر هنا وسيلة التسوية لطائرة 172؛ خذها من أحدث مراجعة للصحيفة ومن دليل الصيانة المعتمد.\n\nوتسوية الطائرة (Leveling, ATA 08) تكون طولياً من الأنف إلى الذيل، وعرضياً من جناح إلى جناح. وفي الطائرات الخفيفة تُضبط عادة بتعديل امتداد الدعامة الأمامية أو ضغط الإطارات، أو بحشوات تحت العجلات فوق الموازين، حسب ما يسمح به الدليل.",
+   "text_en": "The arms of the weighing points, that is, the wheel positions, are measured horizontally from the datum with the aircraft in a specified reference attitude. If the nose is raised or lowered, the horizontal distances between the wheels change, and part of the weight shifts from one wheel to another, so the calculated center of gravity comes out different from the real one.\n\nThat is why the Type Certificate Data Sheet (TCDS) specifies the leveling means: a place on the aircraft where the spirit level is placed, such as particular screws or a specific surface on the fuselage. We do not give the leveling means for the 172 here; take it from the latest revision of the data sheet and from the approved Maintenance Manual.\n\nLeveling the aircraft is done longitudinally, from nose to tail, and laterally, from wing to wing. On light aircraft it is usually adjusted by changing the nose strut extension or the tire pressures, or with shims under the wheels on the scales, as the manual allows."
   },
   {
    "type": "steps",
    "title": "خطوات الوزن: المبادئ",
+   "title_en": "Weighing steps: the principles",
    "items": [
     "زن داخل هنجر مغلق بعيداً عن الريح وتيارات الهواء، على أرض مستوية صلبة.",
     "تأكد أن الموازين معايَرة وأن تاريخ معايرتها ساري، ثم صفّرها قبل وضع الطائرة عليها.",
@@ -53,11 +68,24 @@
     "حرّر الفرامل أثناء القراءة حتى لا تتولد قوى جانبية على الموازين، واقرأ كل ميزان أكثر من مرة.",
     "اطرح التارة (Tare, ATA 08) من كل قراءة، وقِس أذرع العجلات من نقطة الإسناد أو خذها من الدليل، ثم احسب العزوم والمجموع ومركز الثقل.",
     "سجّل التقرير: التاريخ، وحالة الطائرة، وقائمة المعدات، والقراءات، والحساب، وتوقيعك، واكتب أنه يحل محل التقرير السابق."
+   ],
+   "items_en": [
+    "Weigh inside a closed hangar, away from wind and drafts, on a firm, level floor.",
+    "Make sure the scales are calibrated and the calibration is current, then zero them before putting the aircraft on them.",
+    "Prepare the aircraft according to the weighing conditions in the manual: clean and dry, every item of equipment in its place as in the equipment list, and the cabin and baggage compartment empty of loose items.",
+    "Drain the fuel until only the unusable fuel remains, or follow the alternative method in the manual, and set the oil level according to the empty weight definition in use.",
+    "Service the tires and the nose strut: the Information Manual gives a main tire pressure of {{fact:tire.main_pressure}} and a nose tire pressure of {{fact:tire.nose_pressure}}; service the strut as the manual directs.",
+    "Place a scale under each wheel, or load cells under the jacks at the jack points as in lesson E021.",
+    "Level the aircraft with the leveling means, longitudinally and laterally, with the flaps retracted and the doors closed.",
+    "Release the brakes during the readings so no side loads act on the scales, and read each scale more than once.",
+    "Subtract the tare from each reading, measure the wheel arms from the datum or take them from the manual, then calculate the moments, the totals and the center of gravity.",
+    "Record the report: the date, the aircraft's condition, the equipment list, the readings, the calculation and your signature, and state that it supersedes the previous report."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: العجلات التي توضع تحتها الموازين، والدعامة الأمامية التي تؤثر في التسوية، وخزانات الوقود وصمامات تصريفه",
+   "label_en": "Show on the aircraft: the wheels the scales go under, the nose strut that affects leveling, and the fuel tanks and their drain valves",
    "parts": [
     "main_wheel_tire",
     "nose_wheel_tire",
@@ -70,33 +98,45 @@
   {
    "type": "text",
    "heading": "التارة",
-   "text": "التارة كل ما يوضع على الميزان مع الطائرة وليس منها: حواجز العجلات، والحشوات، والأحزمة. تُوزن وحدها وتُطرح من قراءة الميزان الذي كانت عليه. نسيانها يضيف إلى الطائرة وزناً ليس فيها، ويحرك مركز الثقل إن كانت على ميزان واحد دون غيره."
+   "heading_en": "Tare",
+   "text": "التارة كل ما يوضع على الميزان مع الطائرة وليس منها: حواجز العجلات، والحشوات، والأحزمة. تُوزن وحدها وتُطرح من قراءة الميزان الذي كانت عليه. نسيانها يضيف إلى الطائرة وزناً ليس فيها، ويحرك مركز الثقل إن كانت على ميزان واحد دون غيره.",
+   "text_en": "Tare is anything placed on the scale with the aircraft that is not part of it: wheel chocks, shims and straps. It is weighed on its own and subtracted from the reading of the scale it was on. Forgetting it credits the aircraft with weight it does not have, and moves the center of gravity if it was on one scale and not the others."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الوقود والرافعات",
-   "text": "تصريف الوقود قبل الوزن عمل فيه خطر حريق: اربط الطائرة والوعاء كهربائياً، وأبعد مصادر الشرر، واحفظ الوقود في أوعية معتمدة (انظر الدرس E027). وإن وُزنت الطائرة على رافعات فطبّق قواعد الرفع الآمن من الدرس E021. هذا الدرس تعليمي؛ الإجراء الملزم في دليل الصيانة المعتمد."
+   "title_en": "Fuel and jacks",
+   "text": "تصريف الوقود قبل الوزن عمل فيه خطر حريق: اربط الطائرة والوعاء كهربائياً، وأبعد مصادر الشرر، واحفظ الوقود في أوعية معتمدة (انظر الدرس E027). وإن وُزنت الطائرة على رافعات فطبّق قواعد الرفع الآمن من الدرس E021. هذا الدرس تعليمي؛ الإجراء الملزم في دليل الصيانة المعتمد.",
+   "text_en": "Draining fuel before weighing carries a fire risk: bond the aircraft and the container electrically, keep sources of sparks away, and keep the fuel in approved containers (see lesson E027). If the aircraft is weighed on jacks, apply the safe jacking rules from lesson E021. This lesson is for educational use; the binding procedure is in the approved Maintenance Manual."
   },
   {
    "type": "check",
    "q_ar": "بعد وضع الطائرة على الموازين لاحظت أن ميزان الماء على وسيلة التسوية يدل على أن الأنف أعلى من الوضع المرجعي. لماذا لا تكتفي بالقراءات؟",
-   "a_ar": "لأن أذرع العجلات محسوبة والطائرة مسوّاة. ميل الأنف يغير المسافات الأفقية ويوزع الوزن بين العجلات توزيعاً مختلفاً، فيخرج مركز الثقل خاطئاً. أسوّي الطائرة أولاً ثم أعيد القراءة."
+   "q_en": "After putting the aircraft on the scales, you notice that the spirit level on the leveling means shows the nose higher than the reference attitude. Why not just take the readings?",
+   "a_ar": "لأن أذرع العجلات محسوبة والطائرة مسوّاة. ميل الأنف يغير المسافات الأفقية ويوزع الوزن بين العجلات توزيعاً مختلفاً، فيخرج مركز الثقل خاطئاً. أسوّي الطائرة أولاً ثم أعيد القراءة.",
+   "a_en": "Because the wheel arms are calculated with the aircraft level. A nose-up attitude changes the horizontal distances and distributes the weight between the wheels differently, so the center of gravity comes out wrong. I level the aircraft first, then take the readings again."
   },
   {
    "type": "text",
    "heading": "متى نعيد الوزن؟",
-   "text": "ليس كل تغيير يحتاج وزناً فعلياً. إن أضفت معدة أو أزلتها وعرفت وزنها وذراعها، تحسب الوزن الفارغ الجديد ومركز ثقله حساباً وتسجله، وهذا موضوع الدرس E100. أما إعادة الوزن الفعلي فتلزم حين لا يُعرف تاريخ الطائرة أو يضيع سجل وزنها، أو بعد تغييرات كبيرة يصعب حسابها، كإعادة طلاء كاملة أو إصلاح كبير (Major repair) أو تعديل كبير (Major alteration). وقد تطلب سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، أو المشغل إعادة الوزن دورياً، فارجع إلى أنظمتها."
+   "heading_en": "When do we reweigh?",
+   "text": "ليس كل تغيير يحتاج وزناً فعلياً. إن أضفت معدة أو أزلتها وعرفت وزنها وذراعها، تحسب الوزن الفارغ الجديد ومركز ثقله حساباً وتسجله، وهذا موضوع الدرس E100. أما إعادة الوزن الفعلي فتلزم حين لا يُعرف تاريخ الطائرة أو يضيع سجل وزنها، أو بعد تغييرات كبيرة يصعب حسابها، كإعادة طلاء كاملة أو إصلاح كبير (Major repair) أو تعديل كبير (Major alteration). وقد تطلب سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، أو المشغل إعادة الوزن دورياً، فارجع إلى أنظمتها.",
+   "text_en": "Not every change needs an actual weighing. If you add or remove an item of equipment and know its weight and arm, you calculate the new empty weight and its center of gravity and record them; this is the subject of lesson E100. An actual reweighing is required when the aircraft's history is unknown or its weight records are lost, or after major changes that are hard to calculate, such as a complete repaint, a major repair or a major alteration. The local aviation authority, such as the Iraqi Civil Aviation Authority, or the operator may require periodic reweighing, so refer to its regulations."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الوزن في الخارج والريح تدفع الطائرة أو ترفع جناحها.\n\nثانياً: نسيان وقود في الخزانات أو أغراض في حجرة الأمتعة.\n\nثالثاً: الوزن والفرامل مشدودة، أو والطائرة غير مسوّاة.\n\nرابعاً: نسيان طرح التارة، أو الخطأ في إشارة ذراع يقع أمام نقطة الإسناد.\n\nخامساً: مقارنة رقم جديد بتقرير قديم يعتمد تعريفاً مختلفاً للوزن الفارغ."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الوزن في الخارج والريح تدفع الطائرة أو ترفع جناحها.\n\nثانياً: نسيان وقود في الخزانات أو أغراض في حجرة الأمتعة.\n\nثالثاً: الوزن والفرامل مشدودة، أو والطائرة غير مسوّاة.\n\nرابعاً: نسيان طرح التارة، أو الخطأ في إشارة ذراع يقع أمام نقطة الإسناد.\n\nخامساً: مقارنة رقم جديد بتقرير قديم يعتمد تعريفاً مختلفاً للوزن الفارغ.",
+   "text_en": "First: weighing outdoors while the wind pushes the aircraft or lifts a wing.\n\nSecond: forgetting fuel in the tanks or items in the baggage compartment.\n\nThird: weighing with the brakes set, or with the aircraft not level.\n\nFourth: forgetting to subtract the tare, or getting the sign wrong for an arm forward of the datum.\n\nFifth: comparing a new figure with an old report that uses a different empty weight definition."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الوزن الفارغ الأساسي ومركز ثقله أساس كل حساب حمولة. نسوّي الطائرة بوسيلة التسوية التي تحددها صحيفة البيانات، ونزنها في هنجر مغلق على موازين معايرة، ونطرح التارة، ونحسب مركز الثقل من العزوم، ثم نسجل تقريراً جديداً يحل محل القديم. ووسيلة التسوية ونقطة الإسناد لطائرتك تأتيان من صحيفة بياناتها ودليل صيانتها، لا من الذاكرة."
+   "heading_en": "Summary",
+   "text": "الوزن الفارغ الأساسي ومركز ثقله أساس كل حساب حمولة. نسوّي الطائرة بوسيلة التسوية التي تحددها صحيفة البيانات، ونزنها في هنجر مغلق على موازين معايرة، ونطرح التارة، ونحسب مركز الثقل من العزوم، ثم نسجل تقريراً جديداً يحل محل القديم. ووسيلة التسوية ونقطة الإسناد لطائرتك تأتيان من صحيفة بياناتها ودليل صيانتها، لا من الذاكرة.",
+   "text_en": "The basic empty weight and its center of gravity are the basis of every loading calculation. We level the aircraft with the leveling means specified in the data sheet, weigh it in a closed hangar on calibrated scales, subtract the tare, calculate the center of gravity from the moments, then record a new report that supersedes the old one. The leveling means and the datum for your aircraft come from its data sheet and its Maintenance Manual, not from memory."
   }
  ],
  "key_terms": [
@@ -131,58 +171,98 @@
  "quiz": [
   {
    "q_ar": "ما الذي تحدده وسيلة التسوية في صحيفة بيانات شهادة النوع؟",
+   "q_en": "What does the leveling means in the Type Certificate Data Sheet specify?",
    "choices_ar": [
     "أقصى وزن للإقلاع والهبوط",
     "الموضع على الطائرة الذي يُستعمل لضبط وضعها المرجعي قبل الوزن",
     "مكان وضع الموازين تحت العجلات",
     "ضغط الإطارات أثناء الوزن"
    ],
+   "choices_en": [
+    "The maximum takeoff and landing weight",
+    "The place on the aircraft used to set its reference attitude before weighing",
+    "Where the scales are placed under the wheels",
+    "The tire pressure during weighing"
+   ],
    "answer": 1,
-   "explain_ar": "وسيلة التسوية مرجع على الطائرة، كبراغٍ أو سطح محدد، يوضع عليه ميزان الماء حتى تكون الطائرة في الوضع الذي قيست فيه الأذرع. الأوزان القصوى وضغط الإطارات بيانات أخرى."
+   "explain_ar": "وسيلة التسوية مرجع على الطائرة، كبراغٍ أو سطح محدد، يوضع عليه ميزان الماء حتى تكون الطائرة في الوضع الذي قيست فيه الأذرع. الأوزان القصوى وضغط الإطارات بيانات أخرى.",
+   "explain_en": "The leveling means is a reference on the aircraft, such as screws or a specific surface, on which the spirit level is placed so the aircraft is in the attitude in which the arms were measured. Maximum weights and tire pressures are separate data."
   },
   {
    "q_ar": "لماذا يُطرح وزن حواجز العجلات الموضوعة على الميزان مع الطائرة؟",
+   "q_en": "Why is the weight of the wheel chocks placed on the scale with the aircraft subtracted?",
    "choices_ar": [
     "لأنها تزيد ضغط الإطار",
     "لأن الدليل يمنع استعمالها أثناء الوزن",
     "لأنها ليست من الطائرة، فإن لم تُطرح زاد الوزن الفارغ وقد يتحرك مركز الثقل",
     "لأنها تُحسب ضمن الحمولة المفيدة"
    ],
+   "choices_en": [
+    "Because they increase the tire pressure",
+    "Because the manual prohibits using them during weighing",
+    "Because they are not part of the aircraft, so if they are not subtracted the empty weight increases and the center of gravity may move",
+    "Because they count as part of the useful load"
+   ],
    "answer": 2,
-   "explain_ar": "الحواجز والحشوات تارة: تُوزن وحدها وتُطرح من قراءة الميزان الذي وُضعت عليه، وإلا دخل وزنها في الوزن الفارغ وفي عزم تلك العجلة."
+   "explain_ar": "الحواجز والحشوات تارة: تُوزن وحدها وتُطرح من قراءة الميزان الذي وُضعت عليه، وإلا دخل وزنها في الوزن الفارغ وفي عزم تلك العجلة.",
+   "explain_en": "The chocks and shims are tare: they are weighed on their own and subtracted from the reading of the scale they were placed on; otherwise their weight goes into the empty weight and into that wheel's moment."
   },
   {
    "q_ar": "زُنت طائرة وفي خزاناتها وقود أكثر من الكمية غير القابلة للاستعمال، ولم يُصحَّح ذلك في الحساب. ما النتيجة؟",
+   "q_en": "An aircraft was weighed with more fuel in its tanks than the unusable quantity, and this was not corrected in the calculation. What is the result?",
    "choices_ar": [
     "وزن فارغ مسجل أكبر من الحقيقي وحمولة مفيدة مسجلة أقل",
     "وزن فارغ مسجل أصغر من الحقيقي",
     "لا أثر، لأن الوقود يُطرح تلقائياً من القراءة",
     "يتغير أقصى وزن للإقلاع المسموح للطائرة"
    ],
+   "choices_en": [
+    "A recorded empty weight higher than the real one and a lower recorded useful load",
+    "A recorded empty weight lower than the real one",
+    "No effect, because the fuel is subtracted from the reading automatically",
+    "The aircraft's maximum allowed takeoff weight changes"
+   ],
    "answer": 0,
-   "explain_ar": "الوقود الزائد يُقرأ على الموازين كأنه جزء من الطائرة، فيكبر الوزن الفارغ المسجل وتنقص الحمولة المفيدة المحسوبة، ويتأثر مركز الثقل أيضاً. أقصى وزن للإقلاع حد معتمد لا يتغير بالوزن."
+   "explain_ar": "الوقود الزائد يُقرأ على الموازين كأنه جزء من الطائرة، فيكبر الوزن الفارغ المسجل وتنقص الحمولة المفيدة المحسوبة، ويتأثر مركز الثقل أيضاً. أقصى وزن للإقلاع حد معتمد لا يتغير بالوزن.",
+   "explain_en": "The extra fuel is read on the scales as if it were part of the aircraft, so the recorded empty weight grows and the calculated useful load shrinks, and the center of gravity is affected too. The maximum takeoff weight is an approved limit that does not change with weighing."
   },
   {
    "q_ar": "أضفت إلى 172S جهازاً معروف الوزن والموقع. ما الطريقة المقبولة عادة لتحديث الوزن الفارغ؟",
+   "q_en": "You installed a unit of known weight and location in a 172S. What is the usually accepted way to update the empty weight?",
    "choices_ar": [
     "إعادة وزن الطائرة كاملة في كل الأحوال",
     "لا شيء، لأن الأجهزة الصغيرة لا تُحسب",
     "تقدير الوزن الجديد بالنظر إلى حجم الجهاز",
     "حساب الوزن والعزم الجديدين من وزن الجهاز وذراعه وتسجيلهما"
    ],
+   "choices_en": [
+    "Reweigh the whole aircraft in every case",
+    "Nothing, because small units are not counted",
+    "Estimate the new weight by looking at the size of the unit",
+    "Calculate the new weight and moment from the unit's weight and arm, and record them"
+   ],
    "answer": 3,
-   "explain_ar": "حين يُعرف وزن المعدة وذراعها يُحسب الوزن الفارغ الجديد ومركز ثقله ويُسجّلان. إعادة الوزن الفعلي تلزم في حالات أخرى، مثل ضياع السجل أو تغييرات كبيرة يصعب حسابها."
+   "explain_ar": "حين يُعرف وزن المعدة وذراعها يُحسب الوزن الفارغ الجديد ومركز ثقله ويُسجّلان. إعادة الوزن الفعلي تلزم في حالات أخرى، مثل ضياع السجل أو تغييرات كبيرة يصعب حسابها.",
+   "explain_en": "When the weight and arm of the equipment are known, the new empty weight and its center of gravity are calculated and recorded. An actual reweighing is required in other cases, such as lost records or major changes that are hard to calculate."
   },
   {
    "q_ar": "لماذا يُفضَّل وزن الطائرة داخل هنجر مغلق؟",
+   "q_en": "Why is it preferable to weigh the aircraft inside a closed hangar?",
    "choices_ar": [
     "لأن الإضاءة أفضل للقراءة",
     "لأن الريح وتيارات الهواء قد تدفع الطائرة أو تغير القوى على الأجنحة فتتغير القراءات",
     "لأن الموازين لا تعمل في الخارج أصلاً",
     "لأن الوقود غير القابل للاستعمال يتبخر في الخارج"
    ],
+   "choices_en": [
+    "Because the lighting is better for reading",
+    "Because wind and drafts may push the aircraft or change the forces on the wings, so the readings change",
+    "Because the scales do not work outdoors at all",
+    "Because the unusable fuel evaporates outdoors"
+   ],
    "answer": 1,
-   "explain_ar": "حتى ريح خفيفة على الجناح تولد قوة رفع أو دفع تغير ما تقرؤه الموازين. الوزن في مكان مغلق يزيل هذا المصدر من الخطأ."
+   "explain_ar": "حتى ريح خفيفة على الجناح تولد قوة رفع أو دفع تغير ما تقرؤه الموازين. الوزن في مكان مغلق يزيل هذا المصدر من الخطأ.",
+   "explain_en": "Even a light wind on the wing produces lift or a push that changes what the scales read. Weighing in a closed space removes this source of error."
   }
  ],
  "sources": [

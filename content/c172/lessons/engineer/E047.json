@@ -6,7 +6,9 @@
  "order": 47,
  "title_ar": "بنية نظام التحكم: الكابلات والبكرات والأذرع",
  "title_en": "Control-system architecture: cables, pulleys, bellcranks",
- "ata": ["27"],
+ "ata": [
+  "27"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,128 +17,234 @@
   "أن يفسّر لماذا يعمل الكابل في حلقة مغلقة ولماذا يتغير شدّه مع الحرارة.",
   "أن يطبّق فحصاً بصرياً منظماً لمسار التحكم في سيسنا 172 دون فك أو ضبط."
  ],
+ "objectives_en": [
+  "Explain how movement of the control wheel and the rudder pedals reaches the control surfaces through cables, pulleys, bellcranks and rods.",
+  "Distinguish the function of each element: the cable, the pulley, the fairlead, the bellcrank, the push-pull rod, the turnbuckle and the control stop.",
+  "Explain why a cable works in a closed loop and why its tension changes with temperature.",
+  "Apply a systematic visual inspection of the Cessna 172 control run without disassembly or adjustment."
+ ],
  "summary_ar": "كيف تصل حركة يد الطيار وقدمه إلى الجنيحات ودفتي الارتفاع والاتجاه في سيسنا 172: الكابلات في حلقات مغلقة، والبكرات وأدلة الكابل، والأذرع الزاوية، وقضبان الدفع والسحب، ووصلات الشد ومصدّات الحركة، وما يفحصه المهندس في كل منها.",
+ "summary_en": "How the movement of the pilot's hand and feet reaches the ailerons, elevator and rudder of the Cessna 172: cables in closed loops, pulleys and fairleads, bellcranks, push-pull rods, turnbuckles and control stops, and what the engineer inspects in each of them.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الهنجر يحرّك طالب عجلة التحكم يميناً فيرتفع الجنيح (Aileron, ATA 27) الأيمن. حركة بسيطة، لكن بين يده والسطح أمتار من الكابلات، وعشرات البكرات والمسامير، وأذرع تغيّر اتجاه الحركة. إذا انقطع خيط واحد من هذه السلسلة أو احتكّ كابل بحافة معدنية، فقد يفقد الطيار السيطرة على محور كامل. لذلك يبدأ فهم نظام التحكم بالطيران (Flight controls, ATA 27) من فهم بنيته الميكانيكية."
+   "heading_en": "Why it matters",
+   "text": "في الهنجر يحرّك طالب عجلة التحكم يميناً فيرتفع الجنيح (Aileron, ATA 27) الأيمن. حركة بسيطة، لكن بين يده والسطح أمتار من الكابلات، وعشرات البكرات والمسامير، وأذرع تغيّر اتجاه الحركة. إذا انقطع خيط واحد من هذه السلسلة أو احتكّ كابل بحافة معدنية، فقد يفقد الطيار السيطرة على محور كامل. لذلك يبدأ فهم نظام التحكم بالطيران (Flight controls, ATA 27) من فهم بنيته الميكانيكية.",
+   "text_en": "In the hangar, a student turns the control wheel to the right and the right aileron (ATA 27) rises. A simple movement, yet between the student's hand and the surface there are meters of cable, dozens of pulleys and bolts, and bellcranks that change the direction of motion. If a single link in this chain fails, or a cable chafes against a metal edge, the pilot may lose control about an entire axis. That is why understanding the flight controls starts with understanding their mechanical architecture."
   },
   {
    "type": "text",
    "heading": "الفكرة العامة",
-   "text": "سيسنا 172S طائرة بأسطح تحكم تقليدية: الجنيحان للدوران حول المحور الطولي، ودفة الارتفاع (Elevator, ATA 27) للميل، ودفة الاتجاه (Rudder, ATA 27) للانعراج. لا توجد فيها أنظمة هيدروليكية أو معززات قوة للتحكم؛ قوة الطيار تنتقل ميكانيكياً إلى السطح. عجلة التحكم تحرك الجنيحين ودفة الارتفاع، والدواسات تحرك دفة الاتجاه.\n\nيشرح كتاب هيكل الطائرة في فصله الثاني أن هذه الأنظمة تُبنى من عناصر متكررة: كابلات تنقل القوة لمسافات طويلة، وقضبان صلبة لمسافات قصيرة، وأذرع تربط بينها وتغيّر اتجاه الحركة."
+   "heading_en": "The general idea",
+   "text": "سيسنا 172S طائرة بأسطح تحكم تقليدية: الجنيحان للدوران حول المحور الطولي، ودفة الارتفاع (Elevator, ATA 27) للميل، ودفة الاتجاه (Rudder, ATA 27) للانعراج. لا توجد فيها أنظمة هيدروليكية أو معززات قوة للتحكم؛ قوة الطيار تنتقل ميكانيكياً إلى السطح. عجلة التحكم تحرك الجنيحين ودفة الارتفاع، والدواسات تحرك دفة الاتجاه.\n\nيشرح كتاب هيكل الطائرة في فصله الثاني أن هذه الأنظمة تُبنى من عناصر متكررة: كابلات تنقل القوة لمسافات طويلة، وقضبان صلبة لمسافات قصيرة، وأذرع تربط بينها وتغيّر اتجاه الحركة.",
+   "text_en": "The Cessna 172S has conventional control surfaces: the two ailerons for roll about the longitudinal axis, the elevator for pitch, and the rudder for yaw. It has no hydraulic systems or power boosters in the controls; the pilot's force is transmitted mechanically to the surface. The control wheel moves the ailerons and the elevator, and the pedals move the rudder.\n\nThe second chapter of the Airframe Handbook explains that these systems are built from recurring elements: cables that carry force over long distances, rigid rods for short distances, and bellcranks that connect them and change the direction of motion."
   },
   {
    "type": "diagram",
    "diagram": "cable_pulley_bellcrank",
-   "caption": "كابل في حلقة مغلقة يمر على بكرات، ثم يحرك ذراعاً زاوياً يدفع قضيباً متصلاً بسطح التحكم."
+   "caption": "كابل في حلقة مغلقة يمر على بكرات، ثم يحرك ذراعاً زاوياً يدفع قضيباً متصلاً بسطح التحكم.",
+   "caption_en": "A cable in a closed loop runs over pulleys, then moves a bellcrank that pushes a rod connected to the control surface."
   },
   {
    "type": "text",
    "heading": "عناصر السلسلة",
-   "text": "كابل التحكم (Control cable, ATA 27): حبل فولاذي من ضفائر كثيرة من أسلاك رفيعة. الكابل يسحب ولا يدفع، لذلك يعمل كل سطح بكابلين في حلقة مغلقة: واحد يسحب في اتجاه، والآخر يسحب في الاتجاه المعاكس. وفي طرفي الكابل نهايات مكبوسة تُربط بالأذرع أو بوصلات الشد (Turnbuckle, ATA 27).\n\nالبكرة (Pulley): عجلة محززة يلتف عليها الكابل ليغيّر اتجاهه، ويحيط بها واقٍ يمنع الكابل من القفز خارج المجرى حين يرتخي.\n\nدليل الكابل (Fairlead, ATA 27): قطعة من مادة لينة يمر الكابل خلالها عبر حاجز أو ضلع، تمنعه من الاحتكاك بالمعدن وتغيّر اتجاهه بزاوية صغيرة فقط.\n\nالذراع الزاوي (Bellcrank, ATA 27): ذراع يدور حول محور، يستقبل الحركة من اتجاه ويخرجها في اتجاه آخر، وكثيراً ما يحوّل حركة الكابل إلى دفع وسحب لقضيب.\n\nقضيب الدفع والسحب (Push-pull rod, ATA 27): أنبوب صلب بطرفين ملولبين ينقل الحركة في الاتجاهين، وفي طرفه ثقب فحص يبيّن هل دخل الطرف الملولب بما يكفي.\n\nأنبوب الالتواء (Torque tube, ATA 27): أنبوب ينقل الحركة بالدوران حول محوره، مثل الأنبوب الذي يربط نصفي دفة الارتفاع.\n\nوصلة الشد: أسطوانة بلولب يميني في طرف ويساري في الطرف الآخر، تُستعمل لضبط شد الكابل ثم تُؤمَّن بسلك الأمان (Safety wire, ATA 20) أو بمشبك قفل.\n\nمصدّ الحركة (Control stop, ATA 27): نهاية صلبة تحدد أقصى حركة للسطح أو لأداة التحكم في القمرة."
+   "heading_en": "Elements of the chain",
+   "text": "كابل التحكم (Control cable, ATA 27): حبل فولاذي من ضفائر كثيرة من أسلاك رفيعة. الكابل يسحب ولا يدفع، لذلك يعمل كل سطح بكابلين في حلقة مغلقة: واحد يسحب في اتجاه، والآخر يسحب في الاتجاه المعاكس. وفي طرفي الكابل نهايات مكبوسة تُربط بالأذرع أو بوصلات الشد (Turnbuckle, ATA 27).\n\nالبكرة (Pulley): عجلة محززة يلتف عليها الكابل ليغيّر اتجاهه، ويحيط بها واقٍ يمنع الكابل من القفز خارج المجرى حين يرتخي.\n\nدليل الكابل (Fairlead, ATA 27): قطعة من مادة لينة يمر الكابل خلالها عبر حاجز أو ضلع، تمنعه من الاحتكاك بالمعدن وتغيّر اتجاهه بزاوية صغيرة فقط.\n\nالذراع الزاوي (Bellcrank, ATA 27): ذراع يدور حول محور، يستقبل الحركة من اتجاه ويخرجها في اتجاه آخر، وكثيراً ما يحوّل حركة الكابل إلى دفع وسحب لقضيب.\n\nقضيب الدفع والسحب (Push-pull rod, ATA 27): أنبوب صلب بطرفين ملولبين ينقل الحركة في الاتجاهين، وفي طرفه ثقب فحص يبيّن هل دخل الطرف الملولب بما يكفي.\n\nأنبوب الالتواء (Torque tube, ATA 27): أنبوب ينقل الحركة بالدوران حول محوره، مثل الأنبوب الذي يربط نصفي دفة الارتفاع.\n\nوصلة الشد: أسطوانة بلولب يميني في طرف ويساري في الطرف الآخر، تُستعمل لضبط شد الكابل ثم تُؤمَّن بسلك الأمان (Safety wire, ATA 20) أو بمشبك قفل.\n\nمصدّ الحركة (Control stop, ATA 27): نهاية صلبة تحدد أقصى حركة للسطح أو لأداة التحكم في القمرة.",
+   "text_en": "Control cable: a steel wire rope made of many strands of fine wire. A cable pulls but cannot push, so each surface works with two cables in a closed loop: one pulls in one direction and the other pulls in the opposite direction. At each end of the cable are swaged terminals that attach to bellcranks or to turnbuckles.\n\nPulley: a grooved wheel that the cable wraps around to change direction. A guard around it keeps the cable from jumping out of the groove when the cable goes slack.\n\nFairlead: a piece of soft material that guides the cable through a bulkhead or rib. It keeps the cable from rubbing against metal and changes its direction by only a small angle.\n\nBellcrank: a lever that pivots about an axis, takes in motion from one direction and passes it out in another; it often converts cable movement into the push and pull of a rod.\n\nPush-pull rod: a rigid tube with threaded ends that transmits motion in both directions. Its end has an inspection hole that shows whether the threaded end is screwed in far enough.\n\nTorque tube: a tube that transmits motion by rotating about its own axis, such as the tube that joins the two halves of the elevator.\n\nTurnbuckle: a barrel with a right-hand thread at one end and a left-hand thread at the other, used to adjust cable tension and then secured with safety wire (ATA 20) or a locking clip.\n\nControl stop: a rigid stop that limits the maximum travel of the surface or of the cockpit control."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الكابلات والبكرات والأذرع ووصلات الشد في مسار التحكم",
-   "parts": ["control_cable", "pulley", "bellcrank", "turnbuckle"],
+   "label_en": "Show on the airplane: the cables, pulleys, bellcranks and turnbuckles in the control run",
+   "parts": [
+    "control_cable",
+    "pulley",
+    "bellcrank",
+    "turnbuckle"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "الشد والحرارة",
-   "text": "الكابل الفولاذي يمر داخل هيكل من الألومنيوم، والمعدنان يتمددان بنسب مختلفة مع الحرارة. في يوم حار يتمدد الهيكل أكثر من الكابل فيزداد الشد، وفي البرد يرتخي الكابل. لذلك يُقاس شد الكابل (Cable tension) بمقياس شد الكابل (Tensiometer, ATA 27) ويُقارن بجدول في دليل الصيانة يربط القيمة بحرارة الهنجر. الشد الزائد يجعل التحكم ثقيلاً ويسرّع تآكل البكرات، والشد الناقص يترك ارتخاءً في الحركة. قيم الشد في دليل الصيانة المعتمد، ولا نذكرها هنا."
+   "heading_en": "Tension and temperature",
+   "text": "الكابل الفولاذي يمر داخل هيكل من الألومنيوم، والمعدنان يتمددان بنسب مختلفة مع الحرارة. في يوم حار يتمدد الهيكل أكثر من الكابل فيزداد الشد، وفي البرد يرتخي الكابل. لذلك يُقاس شد الكابل (Cable tension) بمقياس شد الكابل (Tensiometer, ATA 27) ويُقارن بجدول في دليل الصيانة يربط القيمة بحرارة الهنجر. الشد الزائد يجعل التحكم ثقيلاً ويسرّع تآكل البكرات، والشد الناقص يترك ارتخاءً في الحركة. قيم الشد في دليل الصيانة المعتمد، ولا نذكرها هنا.",
+   "text_en": "The steel cable runs inside an aluminum structure, and the two metals expand at different rates with temperature. On a hot day the structure expands more than the cable, so the tension rises; in the cold the cable goes slack. That is why cable tension is measured with a cable tensiometer and compared with a chart in the maintenance manual that relates the value to the hangar temperature. Too much tension makes the controls heavy and speeds up pulley wear; too little tension leaves slack in the controls. The tension values are in the approved maintenance manual, and we do not give them here."
   },
   {
    "type": "steps",
    "title": "جولة فحص بصري لمسار التحكم",
+   "title_en": "Visual inspection walk-through of the control run",
    "items": [
     "ركّب قفل أدوات التحكم أو اطلب من زميل أن يمسك العجلة، وافتح ألواح الوصول التي يسمح بها دليل الصيانة.",
     "اتبع كل كابل من القمرة إلى السطح، وتأكد أنه داخل مجرى كل بكرة وأن الواقي في مكانه.",
     "ابحث عن آثار احتكاك على الكابل أو على الهيكل قرب البكرات وأدلة الكابل.",
-    "حرّك أداة التحكم ببطء بين نهايتيها، وتأكد أن البكرات تدور بحرية وأن السطح يتحرك في الاتجاه الصحيح.",
+    "أزل قفل أدوات التحكم إن كان مركّباً، ثم حرّك أداة التحكم ببطء بين نهايتيها، وتأكد أن البكرات تدور بحرية وأن السطح يتحرك في الاتجاه الصحيح.",
     "افحص وصلات الشد: سلك الأمان أو مشبك القفل سليم، ولا يظهر لولب زائد خارج الأسطوانة.",
     "افحص مسامير الأذرع والقضبان: المسمار الفاصل أو الصامولة ذاتية القفل في مكانها، ولا ارتخاء في المحامل.",
     "سجّل كل ملاحظة، ولا تعدّل الشد أو الضبط إلا بإجراء دليل الصيانة."
+   ],
+   "items_en": [
+    "Install the control lock or have a colleague hold the wheel, and open the access panels that the maintenance manual allows.",
+    "Follow each cable from the cockpit to the surface, and make sure it sits in the groove of every pulley and that each guard is in place.",
+    "Look for signs of chafing on the cable, or on the structure near pulleys and fairleads.",
+    "Remove the control lock if it is installed, then move the control slowly from one end of its travel to the other, and make sure the pulleys turn freely and the surface moves in the correct direction.",
+    "Inspect the turnbuckles: the safety wire or locking clip is intact, and no excess thread shows outside the barrel.",
+    "Inspect the bellcrank and rod bolts: the cotter pin or self-locking nut is in place, and there is no looseness in the bearings.",
+    "Record every finding, and do not adjust tension or rigging except by the maintenance manual procedure."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "أداة منسية تساوي تحكماً مقفلاً",
-   "text": "مفك أو مصباح يُترك داخل الجناح أو مخروط الذيل قد يعلق بين بكرة وكابل فيقفل السطح في الجو. احسب أدواتك قبل إغلاق أي لوح وصول، وبعد أي عمل في نظام التحكم يجب فحص الحرية الكاملة للحركة واتجاهها الصحيح قبل الإعادة إلى الخدمة."
+   "title_en": "A forgotten tool means a jammed control",
+   "text": "مفك أو مصباح يُترك داخل الجناح أو مخروط الذيل قد يعلق بين بكرة وكابل فيقفل السطح في الجو. احسب أدواتك قبل إغلاق أي لوح وصول، وبعد أي عمل في نظام التحكم يجب فحص الحرية الكاملة للحركة واتجاهها الصحيح قبل الإعادة إلى الخدمة.",
+   "text_en": "A screwdriver or flashlight left inside the wing or the tailcone can lodge between a pulley and a cable and lock the surface in flight. Count your tools before closing any access panel, and after any work on the control system, the controls must be checked for full freedom of movement and correct direction before return to service."
   },
   {
    "type": "check",
    "q_ar": "لماذا يحتاج الجنيح إلى كابلين وليس كابلاً واحداً؟",
-   "a_ar": "لأن الكابل يسحب فقط ولا يستطيع الدفع. كابل يسحب السطح في اتجاه، والآخر يسحبه في الاتجاه المعاكس، فتتكون حلقة مغلقة."
+   "q_en": "Why does the aileron need two cables rather than one?",
+   "a_ar": "لأن الكابل يسحب فقط ولا يستطيع الدفع. كابل يسحب السطح في اتجاه، والآخر يسحبه في الاتجاه المعاكس، فتتكون حلقة مغلقة.",
+   "a_en": "Because a cable can only pull; it cannot push. One cable pulls the surface in one direction and the other pulls it in the opposite direction, forming a closed loop."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الحكم على الشد باللمس باليد بدل المقياس والجدول.\n\nثانياً: تجاهل الكابل حيث يلتف على البكرة، وهو المكان الذي تنقطع فيه الأسلاك أولاً.\n\nثالثاً: إعادة تركيب كابلين متبادلين، فيتحرك السطح عكس المطلوب. فحص اتجاه الحركة لا يُستغنى عنه أبداً.\n\nرابعاً: نسيان تأمين وصلة الشد بعد الضبط."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الحكم على الشد باللمس باليد بدل المقياس والجدول.\n\nثانياً: تجاهل الكابل حيث يلتف على البكرة، وهو المكان الذي تنقطع فيه الأسلاك أولاً.\n\nثالثاً: إعادة تركيب كابلين متبادلين، فيتحرك السطح عكس المطلوب. فحص اتجاه الحركة لا يُستغنى عنه أبداً.\n\nرابعاً: نسيان تأمين وصلة الشد بعد الضبط.",
+   "text_en": "First: judging tension by feel with the hand instead of with the tensiometer and the chart.\n\nSecond: overlooking the cable where it wraps around the pulley, which is where wires break first.\n\nThird: reinstalling two cables in each other's places, so the surface moves opposite to the control input. The direction-of-movement check can never be skipped.\n\nFourth: forgetting to secure the turnbuckle after adjustment."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "نظام التحكم في 172 سلسلة ميكانيكية: كابلات في حلقات مغلقة، وبكرات وأدلة تغيّر اتجاهها، وأذرع وقضبان توصل الحركة إلى السطح، ووصلات شد ومصدّات تضبطها. كل حلقة في السلسلة تُفحص، وكل تعديل يتبع دليل الصيانة، وينتهي بفحص اتجاه الحركة وحريتها."
+   "heading_en": "Summary",
+   "text": "نظام التحكم في 172 سلسلة ميكانيكية: كابلات في حلقات مغلقة، وبكرات وأدلة تغيّر اتجاهها، وأذرع وقضبان توصل الحركة إلى السطح، ووصلات شد ومصدّات تضبطها. كل حلقة في السلسلة تُفحص، وكل تعديل يتبع دليل الصيانة، وينتهي بفحص اتجاه الحركة وحريتها.",
+   "text_en": "The 172 control system is a mechanical chain: cables in closed loops, pulleys and fairleads that change their direction, bellcranks and rods that carry the motion to the surface, and turnbuckles and stops that adjust and limit it. Every link in the chain is inspected, every adjustment follows the maintenance manual, and every job ends with a check of the direction and freedom of movement."
   }
  ],
- "key_terms": ["control_cable", "pulley", "fairlead", "bellcrank", "push_pull_rod", "torque_tube", "turnbuckle", "control_stop", "cable_tension", "tensiometer", "safety_wire", "aileron"],
+ "key_terms": [
+  "control_cable",
+  "pulley",
+  "fairlead",
+  "bellcrank",
+  "push_pull_rod",
+  "torque_tube",
+  "turnbuckle",
+  "control_stop",
+  "cable_tension",
+  "tensiometer",
+  "safety_wire",
+  "aileron"
+ ],
  "facts_used": [],
- "parts": ["control_cable", "pulley", "bellcrank", "turnbuckle", "control_wheel", "rudder_pedals", "aileron", "elevator", "rudder"],
- "cockpit": ["control_wheel"],
+ "parts": [
+  "control_cable",
+  "pulley",
+  "bellcrank",
+  "turnbuckle",
+  "control_wheel",
+  "rudder_pedals",
+  "aileron",
+  "elevator",
+  "rudder"
+ ],
+ "cockpit": [
+  "control_wheel"
+ ],
  "quiz": [
   {
    "q_ar": "ما وظيفة الذراع الزاوي في مسار التحكم؟",
+   "q_en": "What is the function of the bellcrank in the control run?",
    "choices_ar": [
     "يقيس شد الكابل أثناء الطيران",
     "يغيّر اتجاه الحركة وقد يحوّل حركة الكابل إلى دفع وسحب لقضيب",
     "يمنع الكابل من الاحتكاك بالحاجز",
     "يحدد أقصى حركة للسطح"
    ],
+   "choices_en": [
+    "It measures cable tension in flight",
+    "It changes the direction of motion and may convert cable movement into the push and pull of a rod",
+    "It keeps the cable from rubbing against the bulkhead",
+    "It limits the maximum travel of the surface"
+   ],
    "answer": 1,
-   "explain_ar": "الذراع الزاوي يدور حول محور فيستقبل الحركة في اتجاه ويخرجها في آخر. منع الاحتكاك وظيفة دليل الكابل، وتحديد الحركة وظيفة المصدّ."
+   "explain_ar": "الذراع الزاوي يدور حول محور فيستقبل الحركة في اتجاه ويخرجها في آخر. منع الاحتكاك وظيفة دليل الكابل، وتحديد الحركة وظيفة المصدّ.",
+   "explain_en": "The bellcrank pivots about an axis, taking in motion in one direction and passing it out in another. Preventing chafing is the fairlead's job, and limiting travel is the stop's job."
   },
   {
    "q_ar": "قاس فني شد كابل في يوم حار جداً فوجده أعلى مما اعتاد عليه في الأيام الباردة. ما الخطوة الصحيحة؟",
+   "q_en": "A technician measured a cable's tension on a very hot day and found it higher than he was used to on cold days. What is the correct step?",
    "choices_ar": [
     "أرخِ الكابل حتى تصل إلى قيمة البرد",
     "تجاهل القياس لأن الحرارة لا تؤثر",
     "استبدل الكابل فوراً",
     "قارن القراءة بالقيمة المقابلة لحرارة الهنجر في جدول دليل الصيانة"
    ],
+   "choices_en": [
+    "Slacken the cable until it reaches the cold-day value",
+    "Ignore the reading, because temperature has no effect",
+    "Replace the cable immediately",
+    "Compare the reading with the value for the hangar temperature in the maintenance manual chart"
+   ],
    "answer": 3,
-   "explain_ar": "الهيكل الألومنيوم يتمدد أكثر من الكابل الفولاذي، فيتغير الشد مع الحرارة. لذلك تُقارن القراءة بجدول الحرارة في الدليل، لا برقم ثابت."
+   "explain_ar": "الهيكل الألومنيوم يتمدد أكثر من الكابل الفولاذي، فيتغير الشد مع الحرارة. لذلك تُقارن القراءة بجدول الحرارة في الدليل، لا برقم ثابت.",
+   "explain_en": "The aluminum structure expands more than the steel cable, so the tension changes with temperature. That is why the reading is compared with the temperature chart in the manual, not with a fixed number."
   },
   {
    "q_ar": "أين يبدأ انقطاع أسلاك الكابل غالباً؟",
+   "q_en": "Where do the wires of a cable most often start to break?",
    "choices_ar": [
     "حيث يمر الكابل على البكرات وأدلة الكابل",
     "في منتصف المسافة المستقيمة بين بكرتين",
     "داخل وصلة الشد",
     "عند عجلة التحكم فقط"
    ],
+   "choices_en": [
+    "Where the cable passes over pulleys and through fairleads",
+    "In the middle of the straight run between two pulleys",
+    "Inside the turnbuckle",
+    "Only at the control wheel"
+   ],
    "answer": 0,
-   "explain_ar": "الانثناء المتكرر والاحتكاك يتركزان حيث يلتف الكابل على بكرة أو يمر في دليل، فهذه المواضع تُفحص أولاً."
+   "explain_ar": "الانثناء المتكرر والاحتكاك يتركزان حيث يلتف الكابل على بكرة أو يمر في دليل، فهذه المواضع تُفحص أولاً.",
+   "explain_en": "Repeated bending and friction are concentrated where the cable wraps around a pulley or passes through a fairlead, so these spots are inspected first."
   },
   {
    "q_ar": "بعد استبدال كابل دفة الارتفاع، ما الفحص الذي لا يمكن الاستغناء عنه قبل الإعادة إلى الخدمة؟",
+   "q_en": "After replacing an elevator cable, which check can never be skipped before return to service?",
    "choices_ar": [
     "قياس ضغط الإطارات",
     "فحص الرؤية من الزجاج الأمامي",
     "التأكد أن السطح يتحرك بحرية كاملة وفي الاتجاه الصحيح",
     "تشغيل المحرك بكامل القدرة"
    ],
+   "choices_en": [
+    "Measuring the tire pressure",
+    "Checking the view through the windshield",
+    "Making sure the surface moves with full freedom and in the correct direction",
+    "Running the engine at full power"
+   ],
    "answer": 2,
-   "explain_ar": "تبادل الكابلين خطأ معروف يجعل السطح يتحرك عكس الأمر. فحص الحرية والاتجاه يكشفه على الأرض."
+   "explain_ar": "تبادل الكابلين خطأ معروف يجعل السطح يتحرك عكس الأمر. فحص الحرية والاتجاه يكشفه على الأرض.",
+   "explain_en": "Swapping the two cables is a known error that makes the surface move opposite to the control input. The freedom and direction check catches it on the ground."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 2"},
-  {"id": "AC43.13", "loc": "Chapter 7"},
-  {"id": "IM", "loc": "Section 7"}
+  {
+   "id": "AF",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -16,26 +16,40 @@
   "أن يميّز خطر السلك الأرضي المقطوع فيتعامل مع كل مروحة على أنها حية.",
   "أن يدرك أن الإشعال الإلكتروني في الطائرات الأحدث يغيّر الإجراءات فيرجع إلى POH الخاص بها."
  ],
+ "objectives_en": [
+  "Explain the components of the 172S dual ignition and why the magneto works independently of the electrical system.",
+  "Identify the positions of the ignition switch and the function of each position.",
+  "Apply the logic of the magneto check before takeoff and interpret its results.",
+  "Recognize the hazard of a broken ground lead and so treat every propeller as live.",
+  "Understand that electronic ignition in newer airplanes changes the procedures, and refer to their own POH."
+ ],
  "summary_ar": "نظام الإشعال في سيسنا 172S: المغناطيسان المستقلان عن كهرباء الطائرة، وشمعتا كل أسطوانة، ومفتاح الإشعال بمواقعه، ومنطق فحص المغانيط قبل الإقلاع وتفسير نتائجه، وخطر المروحة الحية، وما يتغير مع الإشعال الإلكتروني.",
+ "summary_en": "The ignition system of the Cessna 172S: the two magnetos, independent of the airplane's electrical power; the two spark plugs in each cylinder; the ignition switch and its positions; the logic of the magneto check before takeoff and how to interpret it; the hazard of a live propeller; and what changes with electronic ignition.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في فحص ما قبل الإقلاع يدير طالب مفتاح الإشعال إلى R ثم إلى L، فلا تتغير الدورات أبداً. يظن أن النتيجة ممتازة، والحقيقة أن المفتاح قد لا يطفئ أياً من المغناطيسين (Magneto, ATA 74) (سلكان أرضيان مقطوعان أو عطل في المفتاح)، وحينها قد يشتغل المحرك إن حرّك أحد المروحة على الأرض والمفتاح على OFF. وقد يكون السبب أيضاً أن توقيت المغناطيس متقدم أكثر من اللازم. وفي الحالتين لا إقلاع.\n\nنشرح هنا نظام الإشعال (Ignition system, ATA 74) في 172S وفحص المغانيط (Magneto check)، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في فحص ما قبل الإقلاع يدير طالب مفتاح الإشعال إلى R ثم إلى L، فلا تتغير الدورات أبداً. يظن أن النتيجة ممتازة، والحقيقة أن المفتاح قد لا يطفئ أياً من المغناطيسين (Magneto, ATA 74) (سلكان أرضيان مقطوعان أو عطل في المفتاح)، وحينها قد يشتغل المحرك إن حرّك أحد المروحة على الأرض والمفتاح على OFF. وقد يكون السبب أيضاً أن توقيت المغناطيس متقدم أكثر من اللازم. وفي الحالتين لا إقلاع.\n\nنشرح هنا نظام الإشعال (Ignition system, ATA 74) في 172S وفحص المغانيط (Magneto check)، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "During the before-takeoff check, a student turns the ignition switch to R and then to L, and the RPM does not change at all. The student thinks this is an excellent result, but in fact the switch may not be turning off either magneto (ATA 74), because of two broken ground leads or a faulty switch, and then the engine could start if someone moves the propeller on the ground with the switch OFF. The cause could also be magneto timing that is too far advanced. In either case, you do not take off.\n\nHere we explain the ignition system of the 172S and the magneto check, relying on Chapter 7 of the PHAK and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "إشعال مزدوج ومستقل",
-   "text": "في محرك {{fact:engine.model}} نظاما إشعال كاملان: عدد المغانيط {{fact:ignition.magnetos}}، وفي كل أسطوانة (Cylinder) {{fact:ignition.plugs_per_cylinder}} من شمعات الإشعال (Spark plug)، يغذي كل مغناطيس واحدة منهما عبر حزمة أسلاك الإشعال. هذا الإشعال المزدوج (Dual ignition) يرفع السلامة، فإن تعطل نظام بقي الآخر، ويحسّن الاحتراق لأن الخليط يشتعل من نقطتين فيحترق أسرع وأكمل.\n\nوالمغناطيس مولّد صغير يديره المحرك، فيه مغناطيس دائم يدور قرب ملفات فيولّد بنفسه الجهد العالي الذي يقفز شرارةً بين قطبي الشمعة. لذلك لا يحتاج إلى البطارية ولا إلى المولد المتناوب: لو انطفأ النظام الكهربائي كله في الطيران بقي المحرك يعمل. هذا حال المحركات بالمغناطيس؛ أما الإشعال الإلكتروني (Electronic ignition system) الأحدث فقد يختلف، وسنعود إليه."
+   "heading_en": "Dual and independent ignition",
+   "text": "في محرك {{fact:engine.model}} نظاما إشعال كاملان: عدد المغانيط {{fact:ignition.magnetos}}، وفي كل أسطوانة (Cylinder) {{fact:ignition.plugs_per_cylinder}} من شمعات الإشعال (Spark plug)، يغذي كل مغناطيس واحدة منهما عبر حزمة أسلاك الإشعال. هذا الإشعال المزدوج (Dual ignition) يرفع السلامة، فإن تعطل نظام بقي الآخر، ويحسّن الاحتراق لأن الخليط يشتعل من نقطتين فيحترق أسرع وأكمل.\n\nوالمغناطيس مولّد صغير يديره المحرك، فيه مغناطيس دائم يدور قرب ملفات فيولّد بنفسه الجهد العالي الذي يقفز شرارةً بين قطبي الشمعة. لذلك لا يحتاج إلى البطارية ولا إلى المولد المتناوب: لو انطفأ النظام الكهربائي كله في الطيران بقي المحرك يعمل. هذا حال المحركات بالمغناطيس؛ أما الإشعال الإلكتروني (Electronic ignition system) الأحدث فقد يختلف، وسنعود إليه.",
+   "text_en": "The {{fact:engine.model}} engine has two complete ignition systems: {{fact:ignition.magnetos}} magnetos, and {{fact:ignition.plugs_per_cylinder}} spark plugs in each cylinder, each magneto feeding one of them through the ignition harness. This dual ignition increases safety, because if one system fails the other remains, and it improves combustion, because the mixture ignites from two points and burns faster and more completely.\n\nThe magneto is a small engine-driven generator: a permanent magnet rotates near coils and produces, by itself, the high voltage that jumps as a spark between the electrodes of the spark plug. That is why it needs neither the battery nor the alternator: if the entire electrical system failed in flight, the engine would keep running. This is the case for engines with magnetos; the newer electronic ignition system may be different, and we will come back to it."
   },
   {
    "type": "diagram",
    "diagram": "ignition_system",
-   "caption": "الإشعال المزدوج: مغناطيسان يديرهما المحرك، ولكل منهما شمعة في كل أسطوانة، ومفتاح الإشعال يطفئ كل مغناطيس بوصله بالأرض."
+   "caption": "الإشعال المزدوج: مغناطيسان يديرهما المحرك، ولكل منهما شمعة في كل أسطوانة، ومفتاح الإشعال يطفئ كل مغناطيس بوصله بالأرض.",
+   "caption_en": "Dual ignition: two engine-driven magnetos, each with a spark plug in every cylinder; the ignition switch turns off each magneto by connecting it to ground."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المغناطيسان وأسلاك الإشعال والشمعات وبادئ التشغيل",
+   "label_en": "Show on the airplane: the two magnetos, the ignition harness, the spark plugs and the starter",
    "parts": [
     "magnetos",
     "ignition_harness",
@@ -48,11 +62,14 @@
   {
    "type": "text",
    "heading": "مفتاح الإشعال",
-   "text": "مفتاح الإشعال في اللوحة السفلى على يسار الطيار، يُدار بمفتاح معدني، ومواقعه {{fact:ignition.positions}}. في BOTH يعمل المغناطيسان معاً، وهو موقع الطيران العادي. في R أو L يعمل مغناطيس واحد، ويُستعملان في الفحص وفي تشخيص الأعطال. وفي OFF يُطفأ المغناطيسان.\n\nوموقع START يشغّل بادئ التشغيل (Starter)، وهو موقع مؤقت بنابض: حين تترك المفتاح بعد دوران المحرك يعود وحده إلى BOTH، فتأكد أنه عاد فعلاً."
+   "heading_en": "The ignition switch",
+   "text": "مفتاح الإشعال في اللوحة السفلى على يسار الطيار، يُدار بمفتاح معدني، ومواقعه {{fact:ignition.positions}}. في BOTH يعمل المغناطيسان معاً، وهو موقع الطيران العادي. في R أو L يعمل مغناطيس واحد، ويُستعملان في الفحص وفي تشخيص الأعطال. وفي OFF يُطفأ المغناطيسان.\n\nوموقع START يشغّل بادئ التشغيل (Starter)، وهو موقع مؤقت بنابض: حين تترك المفتاح بعد دوران المحرك يعود وحده إلى BOTH، فتأكد أنه عاد فعلاً.",
+   "text_en": "The ignition switch is on the lower panel to the pilot's left and is turned with a metal key; its positions are {{fact:ignition.positions}}. In BOTH, the two magnetos work together, and this is the normal flight position. In R or L, a single magneto works; these positions are used for the check and for troubleshooting. In OFF, both magnetos are turned off.\n\nThe START position engages the starter; it is a momentary, spring-loaded position: when you release the key after the engine starts, it returns by itself to BOTH, so make sure it actually did."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال وعداد الدورات على شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the ignition switch and the tachometer on the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "ignition_switch",
@@ -62,33 +79,48 @@
   {
    "type": "text",
    "heading": "كيف يُطفأ المغناطيس؟",
-   "text": "المفتاح لا يشغّل المغناطيس بل يطفئه: في OFF يصل دائرة المغناطيس بالأرض عبر السلك الأرضي للمغناطيس (P-lead)، فتتوقف الشرارة. فإن انقطع هذا السلك أو انفصل بقي المغناطيس يعمل مهما كان موقع المفتاح. ويحذّر PHAK من أن المحرك حينها قد يدور ويشتغل إن حُرّكت المروحة باليد والمفتاح على OFF."
+   "heading_en": "How is a magneto turned off?",
+   "text": "المفتاح لا يشغّل المغناطيس بل يطفئه: في OFF يصل دائرة المغناطيس بالأرض عبر السلك الأرضي للمغناطيس (P-lead)، فتتوقف الشرارة. فإن انقطع هذا السلك أو انفصل بقي المغناطيس يعمل مهما كان موقع المفتاح. ويحذّر PHAK من أن المحرك حينها قد يدور ويشتغل إن حُرّكت المروحة باليد والمفتاح على OFF.",
+   "text_en": "The switch does not turn the magneto on; it turns it off: in OFF it connects the magneto circuit to ground through the magneto ground lead (P-lead), and the spark stops. If this lead breaks or comes loose, the magneto keeps working whatever the switch position. The PHAK warns that the engine could then turn over and start if the propeller is moved by hand with the switch OFF."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "كل مروحة حية",
-   "text": "لا تقف في مسار المروحة ولا تمد يدك إليه، ولا تحرّكها باليد إلا بإجراء معتمد وبمعرفة مدربك أو فني الصيانة، حتى لو كان المفتاح على OFF والمفتاح المعدني في جيبك. وقبل التشغيل انظر حولك ونادِ بصوت عالٍ أن منطقة المروحة يجب أن تخلو."
+   "title_en": "Every propeller is live",
+   "text": "لا تقف في مسار المروحة ولا تمد يدك إليه، ولا تحرّكها باليد إلا بإجراء معتمد وبمعرفة مدربك أو فني الصيانة، حتى لو كان المفتاح على OFF والمفتاح المعدني في جيبك. وقبل التشغيل انظر حولك ونادِ بصوت عالٍ أن منطقة المروحة يجب أن تخلو.",
+   "text_en": "Do not stand in the propeller arc or reach into it, and do not move the propeller by hand except by an approved procedure and with the knowledge of your instructor or a maintenance technician, even if the switch is OFF and the key is in your pocket. Before engine start, look around and call out loudly that the propeller area must be clear."
   },
   {
    "type": "text",
    "heading": "منطق فحص المغانيط",
-   "text": "فحص المغانيط جزء من فحص التشغيل قبل الإقلاع، وقيمه كلها من قائمة POH لطائرتك: دورات الفحص، وأقصى هبوط مسموح لكل مغناطيس، وأقصى فرق بينهما.\n\nالمنطق بسيط: مع مغناطيس واحد تشتعل الشحنة من شمعة واحدة، فيبطؤ الاحتراق وتنقص القدرة قليلاً، فتنخفض الدورات قليلاً. هذا الهبوط الصغير المتقارب بين الجهتين هو الدليل على أن كل مغناطيس يعمل وحده، وأن المفتاح يطفئ الآخر."
+   "heading_en": "The logic of the magneto check",
+   "text": "فحص المغانيط جزء من فحص التشغيل قبل الإقلاع، وقيمه كلها من قائمة POH لطائرتك: دورات الفحص، وأقصى هبوط مسموح لكل مغناطيس، وأقصى فرق بينهما.\n\nالمنطق بسيط: مع مغناطيس واحد تشتعل الشحنة من شمعة واحدة، فيبطؤ الاحتراق وتنقص القدرة قليلاً، فتنخفض الدورات قليلاً. هذا الهبوط الصغير المتقارب بين الجهتين هو الدليل على أن كل مغناطيس يعمل وحده، وأن المفتاح يطفئ الآخر.",
+   "text_en": "The magneto check is part of the run-up before takeoff, and all its values come from your airplane's POH checklist: the check RPM, the maximum drop allowed for each magneto, and the maximum difference between them.\n\nThe logic is simple: with a single magneto, the charge ignites from one spark plug, so combustion is slower, power drops slightly, and RPM decreases slightly. This small drop, similar on both sides, is the evidence that each magneto works on its own and that the switch turns off the other one."
   },
   {
    "type": "steps",
    "title": "خطوات الفحص (الدورات والحدود من قائمة POH)",
+   "title_en": "Check steps (RPM and limits from the POH checklist)",
    "items": [
     "ثبّت الفرامل، وتأكد أن تيار المروحة لا يصيب أحداً خلفك، واضبط الدورات بالخانق على قيمة الفحص.",
     "أدر المفتاح إلى R، ولاحظ هبوط الدورات وسلاسة المحرك.",
     "أعده إلى BOTH حتى تعود الدورات وتستقر.",
     "أدره إلى L ولاحظ الهبوط بالطريقة نفسها.",
     "أعده إلى BOTH، وقارن الهبوطين والفرق بينهما بحدود POH."
+   ],
+   "items_en": [
+    "Hold the brakes, make sure the propeller blast is not hitting anyone behind you, and set the check RPM with the throttle.",
+    "Turn the switch to R, and note the RPM drop and the smoothness of the engine.",
+    "Return it to BOTH and let the RPM recover and stabilize.",
+    "Turn it to L and note the drop in the same way.",
+    "Return it to BOTH, and compare the two drops and the difference between them with the POH limits."
    ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: عداد الدورات الذي تقرأ عليه الهبوط",
+   "label_en": "On the analog panel: the tachometer on which you read the drop",
    "panel": "classic",
    "hotspots": [
     "tach"
@@ -97,32 +129,44 @@
   {
    "type": "text",
    "heading": "قراءة النتيجة",
-   "text": "هبوط صغير متقارب ومحرك سلس: نتيجة طبيعية.\n\nلا هبوط إطلاقاً في أحد الموقعين: علامة خطر لا علامة جودة. على R يجب أن يُطفأ المغناطيس الأيسر، وعلى L الأيمن؛ فغياب الهبوط في موقع واحد يعني أن السلك الأرضي للمغناطيس الآخر قد يكون مقطوعاً فلا يُطفأ، أو أن في التوقيت خللاً. وإن غاب الهبوط على R وعلى L معاً فالمفتاح لا يطفئ أياً من المغناطيسين (سلكان أرضيان مقطوعان أو عطل في المفتاح)، أو أن التوقيت متقدم. في كل ذلك لا تقلع، وأبلغ الصيانة.\n\nهبوط كبير أو خشونة: قد تكون شمعة متسخة بالرصاص أو بالكربون، أو عطل في المغناطيس أو أسلاكه. قد يسمح POH بمحاولة تنظيف الشمعات بدورات أعلى وخليط مُفقر ثم إعادة الفحص؛ فإن بقيت النتيجة خارج الحدود فلا تقلع.\n\nفرق كبير بين الجهتين يدل على مشكلة في جانب واحد، حتى لو كان كل هبوط وحده ضمن حده."
+   "heading_en": "Reading the result",
+   "text": "هبوط صغير متقارب ومحرك سلس: نتيجة طبيعية.\n\nلا هبوط إطلاقاً في أحد الموقعين: علامة خطر لا علامة جودة. على R يجب أن يُطفأ المغناطيس الأيسر، وعلى L الأيمن؛ فغياب الهبوط في موقع واحد يعني أن السلك الأرضي للمغناطيس الآخر قد يكون مقطوعاً فلا يُطفأ، أو أن في التوقيت خللاً. وإن غاب الهبوط على R وعلى L معاً فالمفتاح لا يطفئ أياً من المغناطيسين (سلكان أرضيان مقطوعان أو عطل في المفتاح)، أو أن التوقيت متقدم. في كل ذلك لا تقلع، وأبلغ الصيانة.\n\nهبوط كبير أو خشونة: قد تكون شمعة متسخة بالرصاص أو بالكربون، أو عطل في المغناطيس أو أسلاكه. قد يسمح POH بمحاولة تنظيف الشمعات بدورات أعلى وخليط مُفقر ثم إعادة الفحص؛ فإن بقيت النتيجة خارج الحدود فلا تقلع.\n\nفرق كبير بين الجهتين يدل على مشكلة في جانب واحد، حتى لو كان كل هبوط وحده ضمن حده.",
+   "text_en": "A small, similar drop and a smooth engine: a normal result.\n\nNo drop at all in one of the positions: a danger sign, not a sign of a healthy engine. On R, the left magneto must be turned off, and on L, the right one; so no drop in one position means that the other magneto may not be turning off because its ground lead is broken, or that the timing is faulty. If there is no drop on either R or L, the switch is not turning off either magneto (two broken ground leads or a faulty switch), or the timing is advanced. In all of these cases, do not take off, and report it to maintenance.\n\nA large drop or roughness: this may be a spark plug fouled with lead or carbon, or a fault in the magneto or its wiring. The POH may allow an attempt to clear the plugs with higher RPM and a leaned mixture and then a recheck; if the result is still outside the limits, do not take off.\n\nA large difference between the two sides indicates a problem on one side, even if each drop on its own is within its limit."
   },
   {
    "type": "text",
    "heading": "خشونة المحرك في الطيران",
-   "text": "الخشونة المفاجئة كثيراً ما يكون سببها في الإشعال. يدلّك تبديل المفتاح من BOTH إلى L ثم إلى R على الجهة المعطلة: الجهة التي يبقى عليها المحرك سلساً هي السليمة. جرّب أيضاً قدرة أخرى وخليطاً أغنى. فإن لم يعد المحرك سلساً على BOTH فطِر على المغناطيس السليم واهبط في أقرب مطار مناسب، حسب قائمة POH."
+   "heading_en": "Engine roughness in flight",
+   "text": "الخشونة المفاجئة كثيراً ما يكون سببها في الإشعال. يدلّك تبديل المفتاح من BOTH إلى L ثم إلى R على الجهة المعطلة: الجهة التي يبقى عليها المحرك سلساً هي السليمة. جرّب أيضاً قدرة أخرى وخليطاً أغنى. فإن لم يعد المحرك سلساً على BOTH فطِر على المغناطيس السليم واهبط في أقرب مطار مناسب، حسب قائمة POH.",
+   "text_en": "Sudden roughness is often caused by the ignition. Switching from BOTH to L and then to R points you to the faulty side: the side on which the engine stays smooth is the good one. Also try a different power setting and a richer mixture. If the engine does not run smoothly again on BOTH, fly on the good magneto and land at the nearest suitable airport, according to the POH checklist."
   },
   {
    "type": "text",
    "heading": "الإشعال الإلكتروني في الطائرات الأحدث",
-   "text": "حسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني (Electronic ignition) مزدوج قياسياً بدل المغناطيس في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات Cessna المكبسية الجديدة منذ {{fact:eis.standard_year}}. ومثل هذه الأنظمة قد تختلف عن المغناطيس في أمور تهم الطيار: مصدر الطاقة، وشكل المفتاح وتسمياته، وطريقة الفحص قبل الإقلاع وقيمه. فإن طرت طائرة منها فاتبع POH الخاص بها، ولا تنقل إليها ما تعلمته عن المغناطيس حرفياً."
+   "heading_en": "Electronic ignition in newer airplanes",
+   "text": "حسب بحث سابق قيد التحقق، صار نظام إشعال إلكتروني (Electronic ignition) مزدوج قياسياً بدل المغناطيس في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، ثم في بقية طائرات Cessna المكبسية الجديدة منذ {{fact:eis.standard_year}}. ومثل هذه الأنظمة قد تختلف عن المغناطيس في أمور تهم الطيار: مصدر الطاقة، وشكل المفتاح وتسمياته، وطريقة الفحص قبل الإقلاع وقيمه. فإن طرت طائرة منها فاتبع POH الخاص بها، ولا تنقل إليها ما تعلمته عن المغناطيس حرفياً.",
+   "text_en": "According to earlier research that is still being verified, a dual electronic ignition system became standard in place of magnetos in new Skyhawk airplanes from {{fact:eis.skyhawk_standard_year}}, and then in the rest of the new piston Cessna airplanes from {{fact:eis.standard_year}}. Such systems may differ from magnetos in ways that matter to the pilot: the power source, the shape and labels of the switch, and the method and values of the before-takeoff check. If you fly one of these airplanes, follow its own POH, and do not carry over word for word what you learned about magnetos."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "اعتبار غياب الهبوط نتيجة ممتازة؛ والانتقال من R إلى L مباشرة دون العودة إلى BOTH؛ وتجاوز BOTH إلى OFF بالخطأ أثناء الفحص؛ ونسيان المفتاح على مغناطيس واحد بعد الفحص؛ والاقتراب من المروحة لأن المفتاح على OFF."
+   "heading_en": "Common mistakes",
+   "text": "اعتبار غياب الهبوط نتيجة ممتازة؛ والانتقال من R إلى L مباشرة دون العودة إلى BOTH؛ وتجاوز R إلى OFF بالخطأ أثناء الفحص؛ ونسيان المفتاح على مغناطيس واحد بعد الفحص؛ والاقتراب من المروحة لأن المفتاح على OFF.",
+   "text_en": "Taking the absence of a drop as an excellent result; going from R to L directly without returning to BOTH; turning past R to OFF by mistake during the check; leaving the switch on a single magneto after the check; and approaching the propeller because the switch is OFF."
   },
   {
    "type": "check",
    "q_ar": "بعد فحص المغانيط أقلعت، وفي الصعود كانت الدورات أقل قليلاً من المعتاد والمحرك أقل سلاسة. ما أول ما تتحقق منه؟",
-   "a_ar": "موقع مفتاح الإشعال: ربما بقي على مغناطيس واحد بعد الفحص. أعده إلى BOTH، فإن بقيت الخشونة فاتبع منطق تشخيص الإشعال وقائمة POH."
+   "q_en": "After the magneto check you took off, and in the climb the RPM was slightly lower than usual and the engine less smooth. What do you check first?",
+   "a_ar": "موقع مفتاح الإشعال: ربما بقي على مغناطيس واحد بعد الفحص. أعده إلى BOTH، فإن بقيت الخشونة فاتبع منطق تشخيص الإشعال وقائمة POH.",
+   "a_en": "The position of the ignition switch: it may have been left on a single magneto after the check. I return it to BOTH, and if the roughness remains, I follow the ignition troubleshooting logic and the POH checklist."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في 172S بالمغناطيس نظاما إشعال مستقلان عن كهرباء الطائرة، وشمعتان لكل أسطوانة. المفتاح يطفئ المغناطيس بوصله بالأرض، فإن انقطع السلك بقي المغناطيس حياً، ولذلك فكل مروحة حية. في الفحص ابحث عن هبوط صغير متقارب، فلا هبوط أو هبوط كبير كلاهما سبب لعدم الإقلاع. وفي الطائرات بالإشعال الإلكتروني اتبع POH الخاص بها."
+   "heading_en": "Summary",
+   "text": "في 172S بالمغناطيس نظاما إشعال مستقلان عن كهرباء الطائرة، وشمعتان لكل أسطوانة. المفتاح يطفئ المغناطيس بوصله بالأرض، فإن انقطع السلك بقي المغناطيس حياً، ولذلك فكل مروحة حية. في الفحص ابحث عن هبوط صغير متقارب، فلا هبوط أو هبوط كبير كلاهما سبب لعدم الإقلاع. وفي الطائرات بالإشعال الإلكتروني اتبع POH الخاص بها.",
+   "text_en": "A 172S with magnetos has two ignition systems that are independent of the airplane's electrical power, and two spark plugs for each cylinder. The switch turns a magneto off by connecting it to ground, so if the lead breaks the magneto stays hot, and that is why every propeller is live. In the check, look for a small, similar drop; no drop and a large drop are both reasons not to take off. In airplanes with electronic ignition, follow their own POH."
   }
  ],
  "key_terms": [
@@ -159,58 +203,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يبقى محرك 172S بالمغناطيس يعمل إن تعطل النظام الكهربائي كله في الطيران؟",
+   "q_en": "Why does a 172S engine with magnetos keep running if the entire electrical system fails in flight?",
    "choices_ar": [
     "لأن البطارية الاحتياطية تغذي المغناطيس تلقائياً",
     "لأن بادئ التشغيل يتحول إلى مولّد في الطيران",
     "لأن الشمعات تحتفظ بشحنة تكفي الرحلة",
     "لأن المغناطيس يولّد جهد الشرارة بنفسه دون البطارية أو المولد"
    ],
+   "choices_en": [
+    "Because the standby battery automatically powers the magnetos",
+    "Because the starter turns into a generator in flight",
+    "Because the spark plugs hold enough charge for the flight",
+    "Because the magneto produces the spark voltage by itself, without the battery or the alternator"
+   ],
    "answer": 3,
-   "explain_ar": "المغناطيس مولّد مستقل يديره المحرك، فلا يعتمد على البطارية ولا على المولد المتناوب. لذلك لا يوقف العطل الكهربائي محركاً بالمغناطيس."
+   "explain_ar": "المغناطيس مولّد مستقل يديره المحرك، فلا يعتمد على البطارية ولا على المولد المتناوب. لذلك لا يوقف العطل الكهربائي محركاً بالمغناطيس.",
+   "explain_en": "The magneto is an independent engine-driven generator, so it depends neither on the battery nor on the alternator. That is why an electrical failure does not stop an engine with magnetos."
   },
   {
    "q_ar": "في فحص المغانيط لم تنخفض الدورات إطلاقاً على R ولا على L. ما الذي يجب أن تفترضه؟",
+   "q_en": "During the magneto check, the RPM did not drop at all on either R or L. What should you assume?",
    "choices_ar": [
     "أن المفتاح لا يطفئ أياً من المغناطيسين، أو أن في التوقيت خللاً",
     "أن المحرك في أفضل حالاته",
     "أن الخليط أغنى من اللازم",
     "أن عداد الدورات بطيء فيجب تكرار الفحص بسرعة أكبر"
    ],
+   "choices_en": [
+    "That the switch is not turning off either magneto, or that the timing is faulty",
+    "That the engine is in its best condition",
+    "That the mixture is richer than needed",
+    "That the tachometer is slow, so the check should be repeated faster"
+   ],
    "answer": 0,
-   "explain_ar": "على R يجب أن يُطفأ المغناطيس الأيسر، وعلى L الأيمن، والهبوط الصغير دليل على ذلك. غيابه في الموقعين يعني أن المفتاح لا يطفئ أياً منهما (سلكان أرضيان مقطوعان أو عطل في المفتاح)، فالمروحة حية حتى على OFF، أو أن توقيت المغناطيس متقدم. لا تقلع وأبلغ الصيانة."
+   "explain_ar": "على R يجب أن يُطفأ المغناطيس الأيسر، وعلى L الأيمن، والهبوط الصغير دليل على ذلك. غيابه في الموقعين يعني أن المفتاح لا يطفئ أياً منهما (سلكان أرضيان مقطوعان أو عطل في المفتاح)، فالمروحة حية حتى على OFF، أو أن توقيت المغناطيس متقدم. لا تقلع وأبلغ الصيانة.",
+   "explain_en": "On R the left magneto must be turned off, and on L the right one, and the small drop is the evidence of that. Its absence in both positions means the switch is not turning off either magneto (two broken ground leads or a faulty switch), so the propeller is live even with the switch OFF, or that the magneto timing is advanced. Do not take off, and report it to maintenance."
   },
   {
    "q_ar": "لماذا تنخفض الدورات قليلاً حين يعمل مغناطيس واحد؟",
+   "q_en": "Why does RPM drop slightly when a single magneto is working?",
    "choices_ar": [
     "لأن المغناطيس الواحد يسحب تياراً كبيراً من المولد",
     "لأن الخليط يصبح أفقر تلقائياً",
     "لأن الشحنة تشتعل من شمعة واحدة فتحترق أبطأ وتنقص القدرة قليلاً",
     "لأن نصف الأسطوانات تتوقف عن العمل"
    ],
+   "choices_en": [
+    "Because a single magneto draws a large current from the alternator",
+    "Because the mixture automatically becomes leaner",
+    "Because the charge ignites from one spark plug, so it burns more slowly and power drops slightly",
+    "Because half of the cylinders stop working"
+   ],
    "answer": 2,
-   "explain_ar": "كل مغناطيس يغذي شمعة في كل أسطوانة، فلا تتوقف أي أسطوانة، لكن الاشتعال من نقطة واحدة أبطأ وأقل كمالاً، فتنقص القدرة والدورات قليلاً."
+   "explain_ar": "كل مغناطيس يغذي شمعة في كل أسطوانة، فلا تتوقف أي أسطوانة، لكن الاشتعال من نقطة واحدة أبطأ وأقل كمالاً، فتنقص القدرة والدورات قليلاً.",
+   "explain_en": "Each magneto feeds a spark plug in every cylinder, so no cylinder stops, but ignition from a single point is slower and less complete, so power and RPM drop slightly."
   },
   {
    "q_ar": "لماذا تُعامَل المروحة على أنها حية حتى والمفتاح على OFF؟",
+   "q_en": "Why is the propeller treated as live even with the switch OFF?",
    "choices_ar": [
     "لأن البطارية تبقى موصولة ببادئ التشغيل دائماً",
     "لأن السلك الأرضي إن انقطع بقي المغناطيس يعمل، فقد يشتغل المحرك إن حُرّكت المروحة",
     "لأن المفتاح يعود وحده إلى BOTH بعد الإطفاء",
     "لأن المروحة ثابتة الخطوة تشغّل المحرك كلما هبت الريح"
    ],
+   "choices_en": [
+    "Because the battery always stays connected to the starter",
+    "Because if the ground lead is broken the magneto keeps working, so the engine could start if the propeller is moved",
+    "Because the switch returns by itself to BOTH after shutdown",
+    "Because a fixed-pitch propeller starts the engine whenever the wind blows"
+   ],
    "answer": 1,
-   "explain_ar": "المفتاح يطفئ المغناطيس بوصله بالأرض. انقطاع السلك الأرضي لا يظهر للطيار على OFF، لكنه يترك الشرارة ممكنة، فتحريك المروحة قد يشغّل المحرك."
+   "explain_ar": "المفتاح يطفئ المغناطيس بوصله بالأرض. انقطاع السلك الأرضي لا يظهر للطيار على OFF، لكنه يترك الشرارة ممكنة، فتحريك المروحة قد يشغّل المحرك.",
+   "explain_en": "The switch turns a magneto off by connecting it to ground. A broken ground lead gives the pilot no sign with the switch OFF, but it leaves a spark possible, so moving the propeller could start the engine."
   },
   {
    "q_ar": "في الطيران صار المحرك خشناً فجأة. على L بقي خشناً، وعلى R صار سلساً. ما الاستنتاج حسب هذا المنطق؟",
+   "q_en": "In flight, the engine suddenly runs rough. On L it stays rough, and on R it becomes smooth. What is the conclusion according to this logic?",
    "choices_ar": [
     "المغناطيس الأيمن معطل فيجب تجنبه",
     "المشكلة في الوقود لا في الإشعال",
     "يجب إطفاء المغناطيسين معاً ثم تشغيلهما من جديد",
     "الخلل في الجهة اليسرى (المغناطيس أو شمعاته)، والجهة اليمنى سليمة"
    ],
+   "choices_en": [
+    "The right magneto has failed, so it must be avoided",
+    "The problem is in the fuel, not the ignition",
+    "Both magnetos must be turned off together and then turned on again",
+    "The fault is on the left side (the magneto or its spark plugs), and the right side is good"
+   ],
    "answer": 3,
-   "explain_ar": "على L يعمل المغناطيس الأيسر وحده، والخشونة تشير إلى جهته. على R يعمل الأيمن وحده والمحرك سلس، فهو السليم. إن لم يعد المحرك سلساً على BOTH فطِر على R واهبط في أقرب مطار مناسب حسب POH."
+   "explain_ar": "على L يعمل المغناطيس الأيسر وحده، والخشونة تشير إلى جهته. على R يعمل الأيمن وحده والمحرك سلس، فهو السليم. إن لم يعد المحرك سلساً على BOTH فطِر على R واهبط في أقرب مطار مناسب حسب POH.",
+   "explain_en": "On L the left magneto works alone, and the roughness points to its side. On R the right one works alone and the engine is smooth, so it is the good one. If the engine does not run smoothly again on BOTH, fly on R and land at the nearest suitable airport as the POH specifies."
   }
  ],
  "sources": [

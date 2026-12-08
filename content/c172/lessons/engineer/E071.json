@@ -20,16 +20,27 @@
   "أن يفسّر أعطالاً شائعة كالشمعة المتسخة والمغناطيس غير المؤرَّض وتسرب السحب والدورات الثابتة المنخفضة.",
   "أن يشرح فكرة مراقبة اتجاه حالة المحرك للوقاية من فقد القدرة."
  ],
+ "objectives_en": [
+  "Apply the safety procedures for an engine ground run after maintenance.",
+  "List what is checked during the run: static RPM, idle RPM, both magnetos, oil pressure, temperatures and fuel flow.",
+  "Follow a systematic troubleshooting method: describe the symptom, gather the data, divide the engine into its systems, and change one thing at a time.",
+  "Interpret common faults such as a fouled spark plug, a hot (ungrounded) magneto, an induction leak and low static RPM.",
+  "Explain the idea of engine trend monitoring for preventing power loss."
+ ],
  "summary_ar": "التشغيل الأرضي لمحرك سيسنا 172S بعد الصيانة: السلامة، وما يُفحص من دورات ومغناطيسين وضغط وحرارة، ثم طريقة منظمة لتشخيص الأعطال الشائعة، ومراقبة اتجاه حالة المحرك للوقاية من فقد القدرة.",
+ "summary_en": "The ground run of the Cessna 172S engine after maintenance: safety; what is checked, namely RPM, both magnetos, pressure and temperatures; then a systematic method for troubleshooting common faults; and engine trend monitoring for preventing power loss.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "كتب الطيار في سجل الأعطال: «المحرك خشن على المغناطيس الأيسر». يستطيع المهندس أن يستبدل الشمعات كلها ويأمل، أو أن يشغّل المحرك ويقرأ ما يقوله. التشغيل الأرضي للمحرك (Engine run-up, ATA 71) هو أداة التشخيص الأولى وأداة التحقق الأخيرة: قبله تعرف العطل، وبعده تتأكد أن الإصلاح نجح. وفي نموذج FAA يُطلب تشغيل المحرك قبل إعادة الطائرة للخدمة بعد الفحص السنوي أو فحص 100 ساعة، للتأكد من أدائه حسب توصيات الصانع."
+   "heading_en": "Why it matters",
+   "text": "كتب الطيار في سجل الأعطال: «المحرك خشن على المغناطيس الأيسر». يستطيع المهندس أن يستبدل الشمعات كلها ويأمل، أو أن يشغّل المحرك ويقرأ ما يقوله. التشغيل الأرضي للمحرك (Engine run-up, ATA 71) هو أداة التشخيص الأولى وأداة التحقق الأخيرة: قبله تعرف العطل، وبعده تتأكد أن الإصلاح نجح. وفي نموذج FAA يُطلب تشغيل المحرك قبل إعادة الطائرة للخدمة بعد الفحص السنوي أو فحص 100 ساعة، للتأكد من أدائه حسب توصيات الصانع.",
+   "text_en": "The pilot wrote in the discrepancy log: “Engine rough on the left magneto.” The engineer can replace all the spark plugs and hope, or run the engine and read what it is saying. The engine run-up (ATA 71) is the first troubleshooting tool and the last verification tool: before it you identify the fault, and after it you confirm that the repair worked. Under FAA requirements, the engine must be run before the airplane is returned to service after an annual or 100-hour inspection, to make sure it performs according to the manufacturer's recommendations."
   },
   {
    "type": "steps",
    "title": "قبل التشغيل",
+   "title_en": "Before the run",
    "items": [
     "يجلس في المقعد شخص مؤهل ومخوّل بتشغيل المحرك، ومعه قائمة التحقق.",
     "وجّه الطائرة نحو الريح في مكان مخصص، وتأكد أن تيار المروحة خلفها لا يضرب طائرات أو أشخاصاً أو حصى.",
@@ -37,16 +48,27 @@
     "الغطاء مركّب ومقفل، فالتبريد يعتمد عليه، ولا أدوات أو أجسام سائبة في حجرة المحرك.",
     "مطفأة حريق قريبة، ومراقب في الخارج يتواصل مع من في المقعد بإشارات متفق عليها.",
     "راقب الحرارة طوال الوقت، وأوقف التشغيل إن اقتربت من حدودها."
+   ],
+   "items_en": [
+    "A qualified person authorized to run the engine sits in the seat, with the checklist.",
+    "Point the airplane into the wind in a designated area, and make sure the propeller blast behind it does not hit aircraft, people or gravel.",
+    "Chock the wheels, apply the brakes, and tie the airplane down if the run is at high power.",
+    "The cowling is installed and locked, because cooling depends on it, and there are no loose tools or objects in the engine compartment.",
+    "A fire extinguisher is nearby, and an observer outside communicates with the person in the seat using agreed signals.",
+    "Watch the temperatures the whole time, and stop the run if they approach their limits."
    ]
   },
   {
    "type": "text",
    "heading": "ماذا تفحص؟",
-   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل العاشر فحوص التشغيل. أهمها:\n\nالقدرة: بكامل الخانق والطائرة ثابتة تُقرأ الدورات الثابتة، وهي حسب دليل المعلومات {{fact:engine.static_rpm}}. الدورات الأقل تشير إلى نقص في القدرة، مع مراعاة أن الهواء الحار والمرتفعات تخفضها.\n\nالمغناطيسان: عند {{fact:runup.rpm}} يُشغَّل المحرك على كل مغناطيس وحده. يحدد دليل المعلومات للطيار ألا يزيد الهبوط عن {{fact:runup.mag_drop_max}} لكل مغناطيس، وألا يزيد الفرق بينهما عن {{fact:runup.mag_diff_max}}، وقد يحدد دليل الصيانة طريقته الخاصة. وغياب أي هبوط علامة خطر لا علامة جودة.\n\nالخمول والخليط: خمول سلس، ثم فحص خليط الخمول (Idle mixture check, ATA 73): يُسحب الخليط ببطء نحو القطع، ويقارن تغير الدورات بما يحدده الصانع.\n\nالزيت والحرارة والوقود: ضغط الزيت في مداه الطبيعي {{fact:oil.press_normal}} ولا يقل عن {{fact:oil.press_min}}، وحرارة الأسطوانات والزيت ضمن الحدود، وتدفق الوقود (Fuel flow, ATA 73) معقول. ثم بعد الإيقاف افحص التسربات والغطاء مفتوح."
+   "heading_en": "What do you check?",
+   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل العاشر فحوص التشغيل. أهمها:\n\nالقدرة: بكامل الخانق والطائرة ثابتة تُقرأ الدورات الثابتة، وهي حسب دليل المعلومات {{fact:engine.static_rpm}}. الدورات الأقل تشير إلى نقص في القدرة، مع مراعاة أن الهواء الحار والمرتفعات تخفضها.\n\nالمغناطيسان: عند {{fact:runup.rpm}} يُشغَّل المحرك على كل مغناطيس وحده. يحدد دليل المعلومات للطيار ألا يزيد الهبوط عن {{fact:runup.mag_drop_max}} لكل مغناطيس، وألا يزيد الفرق بينهما عن {{fact:runup.mag_diff_max}}، وقد يحدد دليل الصيانة طريقته الخاصة. وغياب أي هبوط علامة خطر لا علامة جودة.\n\nالخمول والخليط: خمول سلس، ثم فحص خليط الخمول (Idle mixture check, ATA 73): يُسحب الخليط ببطء نحو القطع، ويقارن تغير الدورات بما يحدده الصانع.\n\nالزيت والحرارة والوقود: ضغط الزيت في مداه الطبيعي {{fact:oil.press_normal}} ولا يقل عن {{fact:oil.press_min}}، وحرارة الأسطوانات والزيت ضمن الحدود، وتدفق الوقود (Fuel flow, ATA 73) معقول. ثم بعد الإيقاف افحص التسربات والغطاء مفتوح.",
+   "text_en": "The tenth chapter of the Powerplant Handbook explains the run-up checks. The most important are:\n\nPower: at full throttle with the airplane stationary, static RPM is read, which according to the Information Manual is {{fact:engine.static_rpm}}. Lower RPM points to a lack of power, bearing in mind that hot air and high elevations reduce it.\n\nThe magnetos: at {{fact:runup.rpm}} the engine is run on each magneto alone. The pilot's Information Manual specifies that the drop must not exceed {{fact:runup.mag_drop_max}} on either magneto and that the difference between them must not exceed {{fact:runup.mag_diff_max}}, and the Maintenance Manual may specify its own method. No drop at all is a danger sign, not a sign of quality.\n\nIdle and mixture: a smooth idle, then the idle mixture check (ATA 73): the mixture is pulled slowly toward cutoff, and the change in RPM is compared with what the manufacturer specifies.\n\nOil, temperatures and fuel: oil pressure in its normal range of {{fact:oil.press_normal}} and not below {{fact:oil.press_min}}, cylinder and oil temperatures within limits, and a reasonable fuel flow. Then, after shutdown, inspect for leaks with the cowling open."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الدورات وضغط الزيت وتدفق الوقود وحرارة العادم والأسطوانات، ومفتاح المغناطيسين",
+   "label_en": "Show in the cockpit: RPM, oil pressure, fuel flow, exhaust and cylinder temperatures, and the magneto switch",
    "panel": "nxi",
    "hotspots": [
     "eis_strip",
@@ -58,16 +80,21 @@
   {
    "type": "text",
    "heading": "طريقة التشخيص",
-   "text": "التشخيص الجيد يتبع ترتيباً. أولاً صف العرض بدقة: متى يظهر؟ عند أي دورات؟ على أي مغناطيس؟ والمحرك بارد أم حار؟ ثانياً اجمع البيانات: قراءات شريط مؤشرات المحرك، وخاصة حرارة العادم لكل أسطوانة، وسجلات الصيانة الأخيرة. ثالثاً قسّم المحرك إلى أنظمته: الإشعال، والوقود، والسحب، والحالة الميكانيكية. رابعاً ابدأ بالأرجح والأسهل فحصاً، وغيّر شيئاً واحداً في كل مرة، ثم أعد التشغيل لتتحقق. من يغيّر خمس قطع معاً لن يعرف أيها كان العطل."
+   "heading_en": "The troubleshooting method",
+   "text": "التشخيص الجيد يتبع ترتيباً. أولاً صف العرض بدقة: متى يظهر؟ عند أي دورات؟ على أي مغناطيس؟ والمحرك بارد أم حار؟ ثانياً اجمع البيانات: قراءات شريط مؤشرات المحرك، وخاصة حرارة العادم لكل أسطوانة، وسجلات الصيانة الأخيرة. ثالثاً قسّم المحرك إلى أنظمته: الإشعال، والوقود، والسحب، والحالة الميكانيكية. رابعاً ابدأ بالأرجح والأسهل فحصاً، وغيّر شيئاً واحداً في كل مرة، ثم أعد التشغيل لتتحقق. من يغيّر خمس قطع معاً لن يعرف أيها كان العطل.",
+   "text_en": "Good troubleshooting follows an order. First, describe the symptom precisely: when does it appear? At what RPM? On which magneto? With the engine cold or hot? Second, gather the data: the readings of the engine indication strip, especially the exhaust gas temperature of each cylinder, and the recent maintenance records. Third, divide the engine into its systems: ignition, fuel, induction and mechanical condition. Fourth, start with the most likely and easiest to check, change one thing at a time, then run the engine again to verify. Whoever changes five parts at once will never know which one was the fault."
   },
   {
    "type": "text",
    "heading": "أعطال شائعة",
-   "text": "خشونة على مغناطيس واحد فقط: غالباً شمعة متسخة (Fouled spark plug, ATA 74) أو سلك إشعال في الجهة التي يغذيها. حرارة العادم التي تهبط في أسطوانة بعينها تدلك عليها. وقد يزيل إجراء الإفقار الذي يذكره دليل الطائرة ترسبات الرصاص، وإلا تُنزع الشمعات وتُنظف وتُفحص.\n\nلا هبوط إطلاقاً عند اختيار مغناطيس: قد يكون سلكه الأرضي مقطوعاً، فهو مغناطيس غير مؤرَّض (Hot magneto, ATA 74) يبقى قادراً على الإشعال والمفتاح على OFF. لا يلمس أحد المروحة حتى يُصلح.\n\nخمول خشن يتحسن بالدورات الأعلى: قد يكون تسرب هواء في مجرى السحب يفقر الخليط عند الخمول، أو فوهة حقن مسدودة جزئياً تجعل أسطوانة فقيرة فترتفع حرارة عادمها.\n\nدورات ثابتة منخفضة: افحص مرشح الهواء وباب الهواء البديل، والمغناطيسين، وحالة الأسطوانات بالانضغاط كما في الدرس E067."
+   "heading_en": "Common faults",
+   "text": "خشونة على مغناطيس واحد فقط: غالباً شمعة متسخة (Fouled spark plug, ATA 74) أو سلك إشعال في الجهة التي يغذيها. حرارة العادم التي تهبط في أسطوانة بعينها تدلك عليها. وقد يزيل إجراء الإفقار الذي يذكره دليل الطائرة ترسبات الرصاص، وإلا تُنزع الشمعات وتُنظف وتُفحص.\n\nلا هبوط إطلاقاً عند اختيار مغناطيس: قد يكون سلكه الأرضي مقطوعاً، فهو مغناطيس غير مؤرَّض (Hot magneto, ATA 74) يبقى قادراً على الإشعال والمفتاح على OFF. لا يلمس أحد المروحة حتى يُصلح.\n\nخمول خشن يتحسن بالدورات الأعلى: قد يكون تسرب هواء في مجرى السحب يفقر الخليط عند الخمول، أو فوهة حقن مسدودة جزئياً تجعل أسطوانة فقيرة فترتفع حرارة عادمها.\n\nدورات ثابتة منخفضة: افحص مرشح الهواء وباب الهواء البديل، والمغناطيسين، وحالة الأسطوانات بالانضغاط كما في الدرس E067.",
+   "text_en": "Roughness on one magneto only: usually a fouled spark plug (ATA 74) or an ignition lead on the side that magneto feeds. An exhaust gas temperature that drops in one particular cylinder points you to it. The leaning procedure the airplane's manual describes may clear lead deposits; otherwise the spark plugs are removed, cleaned and inspected.\n\nNo drop at all when a magneto is selected: its ground lead (P-lead) may be broken, so it is a hot (ungrounded) magneto that can still fire with the switch OFF. No one touches the propeller until it is repaired.\n\nA rough idle that improves at higher RPM: it may be an air leak in the induction system that leans the mixture at idle, or a partly clogged injector nozzle that runs one cylinder lean, so its exhaust gas temperature rises.\n\nLow static RPM: check the air filter and the alternate air door, both magnetos, and the condition of the cylinders with a compression test as in lesson E067."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أنظمة الإشعال والوقود والسحب التي يقسّم إليها التشخيص",
+   "label_en": "Show on the airplane: the ignition, fuel and induction systems into which troubleshooting divides the engine",
    "parts": [
     "magnetos",
     "ignition_harness",
@@ -83,22 +110,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "المروحة لا ترحم",
-   "text": "لا يقترب أحد من مسار المروحة والمحرك يعمل، ولا تُلمس المروحة بعد الإيقاف إلا والمفتاح منزوع والمغناطيسان مؤرَّضان. وتيار المروحة بقدرة عالية يقذف الحصى ويقلب الأشياء الخفيفة. وأي تشغيل بالغطاء مفتوح أو لمدة طويلة على الأرض يحتاج مراقبة دقيقة للحرارة."
+   "title_en": "The propeller shows no mercy",
+   "text": "لا يقترب أحد من مسار المروحة والمحرك يعمل، ولا تُلمس المروحة بعد الإيقاف إلا والمفتاح منزوع والمغناطيسان مؤرَّضان. وتيار المروحة بقدرة عالية يقذف الحصى ويقلب الأشياء الخفيفة. وأي تشغيل بالغطاء مفتوح أو لمدة طويلة على الأرض يحتاج مراقبة دقيقة للحرارة.",
+   "text_en": "No one approaches the propeller arc while the engine is running, and the propeller is not touched after shutdown unless the key is removed and both magnetos are grounded. The propeller blast at high power throws gravel and overturns light objects. Any run with the cowling open or for a long time on the ground requires close monitoring of the temperatures."
   },
   {
    "type": "text",
    "heading": "مراقبة الاتجاه",
-   "text": "تتناول النشرة الاستشارية AC 20-105 الوقاية من حوادث فقد قدرة المحركات المكبسية، ومن أفكارها مراقبة اتجاه حالة المحرك (Trend monitoring, ATA 71): تُسجَّل القيم نفسها بانتظام، كالانضغاط واستهلاك الزيت ونتائج تحليل الزيت (Oil analysis, ATA 79) وهبوط المغناطيسين والحرارة، فيظهر التغير التدريجي قبل أن يصبح عطلاً. ومن الأسباب التي تذكرها لفقد القدرة أخطاء الصيانة نفسها، كوصلة لم تُشد أو قطعة لم تُؤمَّن، فالتحقق بعد العمل جزء من التشخيص."
+   "heading_en": "Trend monitoring",
+   "text": "تتناول النشرة الاستشارية AC 20-105 الوقاية من حوادث فقد قدرة المحركات المكبسية، ومن أفكارها مراقبة اتجاه حالة المحرك (Trend monitoring, ATA 71): تُسجَّل القيم نفسها بانتظام، كالانضغاط واستهلاك الزيت ونتائج تحليل الزيت (Oil analysis, ATA 79) وهبوط المغناطيسين والحرارة، فيظهر التغير التدريجي قبل أن يصبح عطلاً. ومن الأسباب التي تذكرها لفقد القدرة أخطاء الصيانة نفسها، كوصلة لم تُشد أو قطعة لم تُؤمَّن، فالتحقق بعد العمل جزء من التشخيص.",
+   "text_en": "Advisory Circular AC 20-105 addresses the prevention of power-loss accidents in reciprocating engines, and one of its ideas is engine trend monitoring: the same values are recorded regularly, such as compression, oil consumption, oil analysis results (ATA 79), the magneto drops and the temperatures, so a gradual change shows up before it becomes a failure. Among the causes of power loss it mentions are maintenance errors themselves, such as a connection that was not tightened or a part that was not safetied, so verification after the work is part of troubleshooting."
   },
   {
    "type": "check",
    "q_ar": "في التشغيل لم تهبط الدورات إطلاقاً عند اختيار المغناطيس الأيمن. لماذا تقلق؟",
-   "a_ar": "لأن ذلك قد يعني أن سلكه الأرضي مقطوع، فيبقى قادراً على إشعال المحرك حتى والمفتاح على OFF، فتدور المروحة إن حُرّكت باليد. يُصلح قبل أي عمل آخر."
+   "q_en": "During the run, RPM did not drop at all when the right magneto was selected. Why should this worry you?",
+   "a_ar": "لأن ذلك قد يعني أن سلكه الأرضي مقطوع، فيبقى قادراً على إشعال المحرك حتى والمفتاح على OFF، فتدور المروحة إن حُرّكت باليد. يُصلح قبل أي عمل آخر.",
+   "a_en": "Because that may mean its ground lead is broken, so it can still fire the engine even with the switch OFF, and the propeller may turn if it is moved by hand. It is repaired before any other work."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التشغيل الأرضي يحتاج مكاناً آمناً وشخصاً مؤهلاً وغطاءً مقفلاً ومراقبة للحرارة. افحص الدورات الثابتة والمغناطيسين والخمول والخليط والزيت والحرارة والتسربات. شخّص بترتيب: صف العرض، واجمع البيانات، وقسّم الأنظمة، وغيّر شيئاً واحداً ثم تحقق. وسجّل القيم بانتظام لترى الاتجاه قبل العطل. الأرقام النهائية من دليل الطائرة ودليل الصيانة وتعليمات صانع المحرك."
+   "heading_en": "Summary",
+   "text": "التشغيل الأرضي يحتاج مكاناً آمناً وشخصاً مؤهلاً وغطاءً مقفلاً ومراقبة للحرارة. افحص الدورات الثابتة والمغناطيسين والخمول والخليط والزيت والحرارة والتسربات. شخّص بترتيب: صف العرض، واجمع البيانات، وقسّم الأنظمة، وغيّر شيئاً واحداً ثم تحقق. وسجّل القيم بانتظام لترى الاتجاه قبل العطل. الأرقام النهائية من دليل الطائرة ودليل الصيانة وتعليمات صانع المحرك.",
+   "text_en": "A ground run needs a safe place, a qualified person, a locked cowling and monitoring of the temperatures. Check static RPM, both magnetos, the idle and the mixture, the oil, the temperatures and the leaks. Troubleshoot in order: describe the symptom, gather the data, divide the systems, change one thing and then verify. Record the values regularly so you see the trend before the failure. The final numbers come from the airplane's manual, the Maintenance Manual and the engine manufacturer's instructions."
   }
  ],
  "key_terms": [
@@ -147,58 +182,98 @@
  "quiz": [
   {
    "q_ar": "ما أهم ما يدل عليه انخفاض الدورات الثابتة بكامل الخانق عن مداها في دليل المعلومات؟",
+   "q_en": "What does full-throttle static RPM below its range in the Information Manual mainly indicate?",
    "choices_ar": [
     "أن المروحة أكبر من اللازم",
     "نقص في قدرة المحرك يستحق البحث، مع مراعاة حرارة الهواء والارتفاع",
     "أن ضغط الزيت مرتفع",
     "أن مجمّع الوقود غير مضبوط"
    ],
+   "choices_en": [
+    "That the propeller is too large",
+    "A lack of engine power that deserves investigation, taking the air temperature and the elevation into account",
+    "That oil pressure is high",
+    "That the fuel totalizer is set incorrectly"
+   ],
    "answer": 1,
-   "explain_ar": "مع مروحة ثابتة الخطوة تعكس الدورات الثابتة القدرة. الهواء الحار والمرتفعات تخفضها قليلاً، لكن الفرق الكبير يحتاج بحثاً في السحب والإشعال والأسطوانات."
+   "explain_ar": "مع مروحة ثابتة الخطوة تعكس الدورات الثابتة القدرة. الهواء الحار والمرتفعات تخفضها قليلاً، لكن الفرق الكبير يحتاج بحثاً في السحب والإشعال والأسطوانات.",
+   "explain_en": "With a fixed-pitch propeller, static RPM reflects power. Hot air and high elevations reduce it slightly, but a large difference needs investigation of the induction, the ignition and the cylinders."
   },
   {
    "q_ar": "الخشونة تظهر على المغناطيس الأيسر فقط، وحرارة عادم أسطوانة واحدة تهبط عندها. ما المشتبه الأول؟",
+   "q_en": "Roughness appears on the left magneto only, and the exhaust gas temperature of one cylinder drops when it does. What is the first suspect?",
    "choices_ar": [
     "فوهة حقن مسدودة في كل الأسطوانات",
     "عوازل اهتزاز هابطة",
     "شمعة متسخة أو سلك إشعال في تلك الأسطوانة على جهة ذلك المغناطيس",
     "مرشح هواء متسخ"
    ],
+   "choices_en": [
+    "A clogged injector nozzle in all the cylinders",
+    "Sagging vibration isolators",
+    "A fouled spark plug or an ignition lead in that cylinder on that magneto's side",
+    "A dirty air filter"
+   ],
    "answer": 2,
-   "explain_ar": "كل أسطوانة فيها شمعتان من مغناطيسين مختلفين. إن تعطلت شمعة أحدهما ظهرت الخشونة عليه وحده، وتبرد تلك الأسطوانة فتهبط حرارة عادمها."
+   "explain_ar": "كل أسطوانة فيها شمعتان من مغناطيسين مختلفين. إن تعطلت شمعة أحدهما ظهرت الخشونة عليه وحده، وتبرد تلك الأسطوانة فتهبط حرارة عادمها.",
+   "explain_en": "Each cylinder has two spark plugs fed by two different magnetos. If the plug of one of them fails, the roughness appears on that magneto alone, and that cylinder cools, so its exhaust gas temperature drops."
   },
   {
    "q_ar": "عند اختيار مغناطيس واحد لم تتغير الدورات أبداً. ما التفسير الأخطر؟",
+   "q_en": "When one magneto was selected, RPM did not change at all. What is the most dangerous explanation?",
    "choices_ar": [
     "السلك الأرضي لذلك المغناطيس مقطوع، فيبقى قادراً على الإشعال والمفتاح على OFF",
     "المحرك في أفضل حالاته",
     "الخليط غني جداً",
     "البطارية ضعيفة"
    ],
+   "choices_en": [
+    "The ground lead of that magneto is broken, so it can still fire with the switch OFF",
+    "The engine is in its best condition",
+    "The mixture is very rich",
+    "The battery is weak"
+   ],
    "answer": 0,
-   "explain_ar": "الهبوط الطبيعي يأتي من فقد شمعة في كل أسطوانة. غيابه قد يعني أن المفتاح لا يؤرّض المغناطيس، وهذا خطر على من يلمس المروحة."
+   "explain_ar": "الهبوط الطبيعي يأتي من فقد شمعة في كل أسطوانة. غيابه قد يعني أن المفتاح لا يؤرّض المغناطيس، وهذا خطر على من يلمس المروحة.",
+   "explain_en": "The normal drop comes from losing one spark plug in each cylinder. Its absence may mean that the switch does not ground the magneto, and that is a danger to anyone who touches the propeller."
   },
   {
    "q_ar": "لماذا يُنصح بتغيير شيء واحد فقط في كل مرة أثناء التشخيص؟",
+   "q_en": "Why is it recommended to change only one thing at a time during troubleshooting?",
    "choices_ar": [
     "لأن القطع غالية فقط",
     "لأن الدليل يمنع العمل على أكثر من قطعة",
     "لتوفير الوقت",
     "لتعرف بالتشغيل التالي أي تغيير أصلح العطل، فلا تخفي إصلاحاً حقيقياً بين تغييرات عشوائية"
    ],
+   "choices_en": [
+    "Only because parts are expensive",
+    "Because the manual forbids working on more than one part",
+    "To save time",
+    "So that the next run tells you which change fixed the fault, and a real fix is not hidden among random changes"
+   ],
    "answer": 3,
-   "explain_ar": "تغيير قطع كثيرة معاً قد يصلح العطل دون أن تعرف سببه، وقد يضيف عطلاً جديداً. خطوة ثم تحقق هي الطريقة المنظمة."
+   "explain_ar": "تغيير قطع كثيرة معاً قد يصلح العطل دون أن تعرف سببه، وقد يضيف عطلاً جديداً. خطوة ثم تحقق هي الطريقة المنظمة.",
+   "explain_en": "Changing many parts at once may fix the fault without you knowing its cause, and it may add a new fault. One step and then verification is the systematic method."
   },
   {
    "q_ar": "ما فكرة مراقبة اتجاه حالة المحرك كما تتناولها AC 20-105؟",
+   "q_en": "What is the idea of engine trend monitoring as AC 20-105 addresses it?",
    "choices_ar": [
     "استبدال المحرك كل سنة",
     "تسجيل القيم نفسها بانتظام ليظهر التغير التدريجي قبل أن يصبح عطلاً",
     "تشغيل المحرك على الأرض يومياً",
     "الاعتماد على شعور الطيار وحده"
    ],
+   "choices_en": [
+    "Replacing the engine every year",
+    "Recording the same values regularly so a gradual change shows up before it becomes a failure",
+    "Running the engine on the ground every day",
+    "Relying on the pilot's feel alone"
+   ],
    "answer": 1,
-   "explain_ar": "قراءة واحدة قد تكون طبيعية، لكن سلسلة قراءات تكشف اتجاهاً، كانضغاط يهبط أو استهلاك زيت يرتفع، فيُتدخل قبل فقد القدرة."
+   "explain_ar": "قراءة واحدة قد تكون طبيعية، لكن سلسلة قراءات تكشف اتجاهاً، كانضغاط يهبط أو استهلاك زيت يرتفع، فيُتدخل قبل فقد القدرة.",
+   "explain_en": "A single reading may be normal, but a series of readings reveals a trend, such as falling compression or rising oil consumption, so action is taken before power is lost."
   }
  ],
  "sources": [

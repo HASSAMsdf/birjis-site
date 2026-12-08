@@ -7,8 +7,11 @@
  "name_ar": "محرك بادئ التشغيل (السلف)",
  "name_en": "Starter motor",
  "function_ar": "محرك كهربائي يأخذ تياره من البطارية ويدير المحرك عند التشغيل حتى يعمل وحده، ثم يفصل تعشيقه.",
+ "function_en": "An electric motor that draws current from the battery and turns the engine during starting until it runs on its own, then disengages.",
  "description_ar": "محرك بادئ التشغيل (Starter, ATA 80) محرك كهربائي يعمل بالتيار المستمر، يدير عمود المرفق عند التشغيل بسرعة تكفي لسحب الخليط وإحداث أول اشتعالات، ثم ينفصل حين يعمل المحرك وحده. في محركات لايكومنغ من هذا النوع يركب البادئ في مقدمة المحرك من الأسفل، وتعشّق تروسه الصغيرة حلقة تروس كبيرة على عمود المرفق خلف المروحة، وفي آلية التعشيق قابض يمنع المحرك العامل من إدارة البادئ. ويحتاج البادئ تياراً كبيراً، فلا يمر في مفتاح الإشعال نفسه: موقع START يشغّل مرحّلاً (Starter contactor) يصل البطارية بالبادئ بكابل سميك قصير. يشرح كتاب محرك الطائرة في فصل أنظمة التشغيل أن البادئ مصمم لعمل قصير متقطع، فالتشغيل الطويل المتكرر يسخنه ويتلفه، ولذلك يضع POH حدوداً لمدة التشغيل وفترات التبريد. وضعف الدوران كثيراً ما يكون سببه البطارية أو أطراف الكابلات لا البادئ. مثال من الساحة: المحرك يدور ببطء ثم يصدر البادئ صوت طقطقة؛ يجد الفني بطارية ضعيفة وطرفاً متآكلاً على المرحّل، فيعالجهما قبل أن يتهم البادئ.",
+ "description_en": "The starter (ATA 80) is a direct-current electric motor that turns the crankshaft during starting fast enough to draw in the mixture and produce the first firing events, then disengages once the engine runs on its own. On Lycoming engines of this type the starter is mounted at the lower front of the engine, and its small pinion gear engages a large ring gear on the crankshaft behind the propeller; the engagement mechanism includes a clutch that keeps the running engine from driving the starter. The starter needs a large current, so that current does not pass through the ignition switch itself: the START position operates a starter contactor that connects the battery to the starter through a short, heavy cable. The Powerplant Handbook, in its chapter on starting systems, explains that the starter is designed for short, intermittent operation, so long, repeated cranking overheats and damages it, which is why the POH sets limits on cranking time and cooling periods. Slow cranking is often caused by the battery or the cable terminals rather than by the starter. A flight line example: the engine cranks slowly and then the starter makes a clicking sound; the technician finds a weak battery and a corroded terminal on the contactor, and fixes both before blaming the starter.",
  "location_ar": "في مقدمة المحرك من الأسفل خلف المروحة، تحت غطاء المحرك، ويتصل بكابل سميك من مرحّل البادئ.",
+ "location_en": "At the lower front of the engine behind the propeller, under the cowling, connected by a heavy cable from the starter contactor.",
  "mesh_nodes": [
   "starter_motor"
  ],
@@ -36,10 +39,22 @@
   "تأكد أن المرحّل يفتح عند ترك المفتاح: بادئ يبقى معشّقاً والمحرك يعمل يتلف نفسه وتروس المحرك.",
   "إصلاح البادئ أو استبداله حسب تعليمات صانع المحرك وصانع البادئ، وهو من ملحقات المحرك التي تشملها الفقرة (d) من الملحق D في Part 43."
  ],
+ "inspection_en": [
+  "Inspect the starter's mounting on the engine, and the condition of the main cable, its terminal and insulation, and its securing away from the exhaust and sharp edges.",
+  "Inspect the starter pinion and the ring gear as far as access allows: broken or worn teeth cause a grinding noise and incomplete engagement.",
+  "For a slow-cranking complaint, start with the battery, the cable terminals, the contactor and the battery voltage during cranking, and only then the starter.",
+  "Make sure the contactor opens when the key is released: a starter that stays engaged while the engine runs damages itself and the engine gears.",
+  "Repair or replacement of the starter follows the engine manufacturer's and the starter manufacturer's instructions, and the starter is one of the engine accessories covered by paragraph (d) of Part 43 Appendix D."
+ ],
  "pilot_notes_ar": [
   "التزم بحدود مدة التشغيل وفترات التبريد في POH؛ إن لم يعمل المحرك بعد محاولات معدودة فتوقف وفكر في السبب.",
   "اترك مفتاح الإشعال فور عمل المحرك وتأكد أنه عاد إلى BOTH.",
   "إن ظهر على الشاشة أو بالسمع ما يدل على أن البادئ ما زال يعمل بعد التشغيل، فاتبع POH وأطفئ المحرك وأبلغ الصيانة."
+ ],
+ "pilot_notes_en": [
+  "Observe the cranking time limits and cooling periods in the POH; if the engine does not start after a few attempts, stop and think about the cause.",
+  "Release the ignition key as soon as the engine starts and make sure it has returned to BOTH.",
+  "If the display or the sound indicates that the starter is still running after the engine has started, follow the POH, shut down the engine and report it to maintenance."
  ],
  "related": [
   "battery",

@@ -17,21 +17,33 @@
   "أن يميّز فحص وصلة الشد: دخول اللولب، وطرق تأمينها بسلك الأمان أو بمشبك القفل.",
   "أن يقرر متى يُرفض الكابل اعتماداً على حدود AC 43.13-1B ودليل الصيانة لا على التقدير."
  ],
+ "objectives_en": [
+  "Apply the method of inspecting a cable along its length to detect broken wires, wear and rust.",
+  "Read pulley wear patterns and link each pattern to its likely cause.",
+  "Distinguish the turnbuckle checks: thread engagement, and the methods of securing it with safety wire or a locking clip.",
+  "Decide when a cable is rejected based on the limits of AC 43.13-1B and the maintenance manual, not on guesswork."
+ ],
  "summary_ar": "كيف يفحص المهندس كابلات التحكم في سيسنا 172 ووصلات شدها حسب AC 43.13-1B: كشف الأسلاك المقطوعة والتآكل الداخلي، وقراءة آثار البكرات، وفحص النهايات المكبوسة، ودخول لولب وصلة الشد وتأمينها.",
+ "summary_en": "How the engineer inspects the Cessna 172 control cables and their turnbuckles according to AC 43.13-1B: detecting broken wires and internal corrosion, reading the marks on pulleys, inspecting swaged terminals, and checking turnbuckle thread engagement and safetying.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الفحص السنوي مرّر فني قطعة قماش على كابل دفة الارتفاع في مخروط الذيل، فعلق القماش عند بكرة (Pulley, ATA 27). هناك وجد أسلاكاً رفيعة مقطوعة لا تُرى بالعين بسهولة. الكابل لا ينقطع فجأة عادة؛ يضعف سلكاً بعد سلك حيث ينثني ويحتك. فحص كابل التحكم (Control cable, ATA 27) بطريقة منظمة يكشف الضعف قبل أن يصير انقطاعاً."
+   "heading_en": "Why it matters",
+   "text": "في الفحص السنوي مرّر فني قطعة قماش على كابل دفة الارتفاع في مخروط الذيل، فعلق القماش عند بكرة (Pulley, ATA 27). هناك وجد أسلاكاً رفيعة مقطوعة لا تُرى بالعين بسهولة. الكابل لا ينقطع فجأة عادة؛ يضعف سلكاً بعد سلك حيث ينثني ويحتك. فحص كابل التحكم (Control cable, ATA 27) بطريقة منظمة يكشف الضعف قبل أن يصير انقطاعاً.",
+   "text_en": "During the annual inspection, a technician ran a cloth along the elevator cable in the tailcone, and the cloth snagged at a pulley (ATA 27). There he found fine broken wires that are not easy to see with the eye. A cable does not usually break suddenly; it weakens wire by wire where it bends and rubs. Inspecting the control cable in a systematic way finds the weakness before it becomes a break."
   },
   {
    "type": "text",
    "heading": "المرجع",
-   "text": "تعطي النشرة الاستشارية AC 43.13-1B في فصلها السابع، في القسم الخاص بكابلات التحكم ووصلات الشد (Turnbuckle, ATA 27)، طرقاً مقبولة لفحص الكابلات والبكرات ووصلات الشد وتأمينها، ويكمّلها كتاب هيكل الطائرة في فصله الثاني. وهي بيانات مقبولة (Acceptable data) تُستعمل حين لا يعطي دليل الصيانة المعتمد للطائرة تعليمات أخرى. حدود رفض الكابل، أي عدد الأسلاك المقطوعة المسموح ومقدار التآكل، موجودة فيها وفي دليل الصيانة، فارجع إليها ولا تقدّر."
+   "heading_en": "The reference",
+   "text": "تعطي النشرة الاستشارية AC 43.13-1B في فصلها السابع، في القسم الخاص بكابلات التحكم ووصلات الشد (Turnbuckle, ATA 27)، طرقاً مقبولة لفحص الكابلات والبكرات ووصلات الشد وتأمينها، ويكمّلها كتاب هيكل الطائرة في فصله الثاني. وهي بيانات مقبولة (Acceptable data) تُستعمل حين لا يعطي دليل الصيانة المعتمد للطائرة تعليمات أخرى. حدود رفض الكابل، أي عدد الأسلاك المقطوعة المسموح ومقدار التآكل، موجودة فيها وفي دليل الصيانة، فارجع إليها ولا تقدّر.",
+   "text_en": "Advisory Circular AC 43.13-1B, in its seventh chapter, in the section on control cables and turnbuckles, gives acceptable methods for inspecting cables, pulleys and turnbuckles and for safetying them, and the second chapter of the Airframe Handbook complements it. It is acceptable data, used when the airplane's approved maintenance manual gives no other instructions. The cable rejection limits, that is the permitted number of broken wires and the amount of wear, are in it and in the maintenance manual, so refer to them and do not estimate."
   },
   {
    "type": "steps",
    "title": "فحص الكابل على طوله",
+   "title_en": "Inspecting the cable along its length",
    "items": [
     "أرخِ الضغط عن أداة التحكم وحرّكها حتى يمر كل جزء من الكابل، خصوصاً الجزء الذي يلتف على البكرات، أمام عينك.",
     "مرّر قطعة قماش على الكابل بدل يدك العارية؛ القماش يعلق بالسلك المقطوع ويحمي أصابعك.",
@@ -39,16 +51,27 @@
     "ابحث عن التآكل الخارجي: أسلاك مسطّحة لامعة حيث يحتك الكابل ببكرة أو دليل أو هيكل.",
     "ابحث عن التآكل الكيميائي (Corrosion)، أي الصدأ، خصوصاً في الأماكن الرطبة كأسفل مخروط الذيل. الصدأ الداخلي قد يختبئ بين الضفائر، فإذا شككت فاستعمل الطريقة التي يصفها المرجع لكشف الداخل.",
     "افحص النهاية المكبوسة (Swaged terminal, ATA 27): لا تشققات، ولا انزلاق للكابل من داخلها، ولا صدأ عند مدخلها."
+   ],
+   "items_en": [
+    "Release the pressure on the control and move it so that every part of the cable, especially the sections that wrap around the pulleys, comes into view.",
+    "Run a cloth along the cable instead of your bare hand; the cloth snags on a broken wire and protects your fingers.",
+    "Gently bend the cable at suspect spots; bending exposes the ends of broken wires.",
+    "Look for external wear: flattened, shiny wires where the cable rubs against a pulley, a fairlead or the structure.",
+    "Look for corrosion, that is rust, especially in damp places such as the bottom of the tailcone. Internal rust can hide between the strands, so if in doubt, use the method the reference describes for checking the inside of the cable.",
+    "Inspect the swaged terminal: no cracks, no slipping of the cable out of it, and no rust where the cable enters it."
    ]
   },
   {
    "type": "text",
    "heading": "البكرات تحكي القصة",
-   "text": "مجرى البكرة يحمل أثر ما يحدث للكابل. يعرض المرجعان أنماطاً معروفة: تآكل في جانب واحد من المجرى يدل على أن البكرة غير محاذية للكابل. ومجرى متآكل بشدة وكابل مشدود أكثر من اللازم يأتيان معاً. وبكرة عالقة لا تدور تترك سطحاً مسطحاً في مجراها، ويحتك الكابل بها بدل أن يدور معها. لذلك لا تكتفِ باستبدال الكابل المتآكل؛ ابحث عن البكرة أو الدليل الذي أتلفه، وإلا تلف الكابل الجديد بالطريقة نفسها.\n\nوافحص أيضاً واقي البكرة: إن كان مفقوداً أو منحنياً فقد يقفز الكابل خارج المجرى ويعلق."
+   "heading_en": "The pulleys tell the story",
+   "text": "مجرى البكرة يحمل أثر ما يحدث للكابل. يعرض المرجعان أنماطاً معروفة: تآكل في جانب واحد من المجرى يدل على أن البكرة غير محاذية للكابل. ومجرى متآكل بشدة وكابل مشدود أكثر من اللازم يأتيان معاً. وبكرة عالقة لا تدور تترك سطحاً مسطحاً في مجراها، ويحتك الكابل بها بدل أن يدور معها. لذلك لا تكتفِ باستبدال الكابل المتآكل؛ ابحث عن البكرة أو الدليل الذي أتلفه، وإلا تلف الكابل الجديد بالطريقة نفسها.\n\nوافحص أيضاً واقي البكرة: إن كان مفقوداً أو منحنياً فقد يقفز الكابل خارج المجرى ويعلق.",
+   "text_en": "A pulley groove carries the marks of what is happening to the cable. The two references describe well-known patterns: wear on one side of the groove indicates that the pulley is misaligned with the cable. A badly worn groove and an over-tensioned cable go together. A seized pulley that does not turn develops a flat surface in its groove, because the cable rubs on it instead of turning it. So do not simply replace the worn cable; find the pulley or fairlead that damaged it, or the new cable will be damaged the same way.\n\nAlso inspect the pulley guard: if it is missing or bent, the cable may jump out of the groove and jam."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الكابل والبكرة ووصلة الشد",
+   "label_en": "Show on the airplane: the cable, the pulley and the turnbuckle",
    "parts": [
     "control_cable",
     "pulley",
@@ -59,28 +82,38 @@
   {
    "type": "text",
    "heading": "وصلة الشد",
-   "text": "وصلة الشد أسطوانة بلولب يميني في طرف ويساري في الآخر، وعلى الأسطوانة علامة تميّز الطرف اليساري. بإدارة الأسطوانة يقترب الطرفان أو يبتعدان فيتغير شد الكابل (Cable tension).\n\nبعد الضبط تُفحص نقطتان. الأولى: دخول اللولب. يجب أن يدخل اللولب في الأسطوانة بما يكفي من الجهتين، وألا يظهر خارجها أكثر مما يسمح به المرجع. الثانية: التأمين. تُؤمَّن الوصلة إما بسلك الأمان (Safety wire, ATA 20) بطريقة اللف التي يصفها المرجع، مع لف الطرفين حول ساق الطرف الملولب، وإما بمشبك قفل وصلة الشد (Locking clip, ATA 27) يدخل في مجرى الأسطوانة والطرف معاً. سلك الأمان لا يُعاد استعماله، والمشبك يُفحص أنه داخل في مكانه كاملاً."
+   "heading_en": "The turnbuckle",
+   "text": "وصلة الشد أسطوانة بلولب يميني في طرف ويساري في الآخر، وعلى الأسطوانة علامة تميّز الطرف اليساري. بإدارة الأسطوانة يقترب الطرفان أو يبتعدان فيتغير شد الكابل (Cable tension).\n\nبعد الضبط تُفحص نقطتان. الأولى: دخول اللولب. يجب أن يدخل اللولب في الأسطوانة بما يكفي من الجهتين، وألا يظهر خارجها أكثر مما يسمح به المرجع. الثانية: التأمين. تُؤمَّن الوصلة إما بسلك الأمان (Safety wire, ATA 20) بطريقة اللف التي يصفها المرجع، مع لف الطرفين حول ساق الطرف الملولب، وإما بمشبك قفل وصلة الشد (Locking clip, ATA 27) يدخل في مجرى الأسطوانة والطرف معاً. سلك الأمان لا يُعاد استعماله، والمشبك يُفحص أنه داخل في مكانه كاملاً.",
+   "text_en": "A turnbuckle is a barrel with a right-hand thread at one end and a left-hand thread at the other, and the barrel carries a mark that identifies the left-hand end. Turning the barrel draws the two terminals together or moves them apart, which changes the cable tension.\n\nAfter adjustment, two points are checked. First: thread engagement. The threads must enter the barrel far enough at both ends, and no more thread may show outside it than the reference allows. Second: safetying. The turnbuckle is secured either with safety wire (ATA 20), using the wrapping method the reference describes, with both ends wrapped around the shank of the threaded terminal, or with a turnbuckle locking clip that fits into the groove of the barrel and of the terminal together. Safety wire is never reused, and the clip is checked to be fully seated."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تقدير في حدود الرفض",
-   "text": "كابل فيه سلك مقطوع (Broken wire) قرب بكرة قد يكون أقرب إلى الانقطاع مما يبدو. استعمل حدود AC 43.13-1B ودليل الصيانة، وإن شككت فاستبدل الكابل. ووصلة شد غير مؤمّنة قد تدور مع الاهتزاز فيرتخي الكابل. لا تُعِد الطائرة إلى الخدمة قبل التأمين وفحص الحركة والاتجاه."
+   "title_en": "No guesswork in rejection limits",
+   "text": "كابل فيه سلك مقطوع (Broken wire) قرب بكرة قد يكون أقرب إلى الانقطاع مما يبدو. استعمل حدود AC 43.13-1B ودليل الصيانة، وإن شككت فاستبدل الكابل. ووصلة شد غير مؤمّنة قد تدور مع الاهتزاز فيرتخي الكابل. لا تُعِد الطائرة إلى الخدمة قبل التأمين وفحص الحركة والاتجاه.",
+   "text_en": "A cable with a broken wire near a pulley may be closer to failure than it looks. Use the limits of AC 43.13-1B and the maintenance manual, and if in doubt, replace the cable. An unsecured turnbuckle can turn with vibration and let the cable go slack. Do not return the airplane to service before safetying and checking the movement and direction."
   },
   {
    "type": "check",
    "q_ar": "وجدت مجرى بكرة متآكلاً في جانب واحد فقط. هل يكفي استبدال البكرة؟",
-   "a_ar": "لا. التآكل الجانبي يدل على عدم محاذاة بين البكرة والكابل. تُصحَّح المحاذاة حسب الدليل ويُفحص الكابل نفسه، وإلا تتآكل البكرة الجديدة بالطريقة نفسها."
+   "q_en": "You found a pulley groove worn on one side only. Is replacing the pulley enough?",
+   "a_ar": "لا. التآكل الجانبي يدل على عدم محاذاة بين البكرة والكابل. تُصحَّح المحاذاة حسب الدليل ويُفحص الكابل نفسه، وإلا تتآكل البكرة الجديدة بالطريقة نفسها.",
+   "a_en": "No. Wear on one side indicates misalignment between the pulley and the cable. The alignment is corrected according to the manual and the cable itself is inspected; otherwise the new pulley will wear the same way."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: فحص الكابل وهو ساكن، فتبقى الأجزاء الملتفة على البكرات مخفية.\n\nثانياً: تمرير اليد العارية على الكابل.\n\nثالثاً: إعادة استعمال سلك أمان قديم.\n\nرابعاً: استبدال الكابل دون علاج سبب تآكله."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: فحص الكابل وهو ساكن، فتبقى الأجزاء الملتفة على البكرات مخفية.\n\nثانياً: تمرير اليد العارية على الكابل.\n\nثالثاً: إعادة استعمال سلك أمان قديم.\n\nرابعاً: استبدال الكابل دون علاج سبب تآكله.",
+   "text_en": "First: inspecting the cable while it is stationary, so the sections wrapped around the pulleys stay hidden.\n\nSecond: running a bare hand along the cable.\n\nThird: reusing old safety wire.\n\nFourth: replacing the cable without fixing the cause of its wear."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "افحص الكابل على طوله كله وهو يتحرك، بالقماش والانثناء والنظر، وركّز على مواضع البكرات والأدلة والنهايات. اقرأ آثار البكرات لتعرف السبب. وافحص في وصلة الشد دخول اللولب وتأمينها. وحدود الرفض من المرجع لا من التقدير."
+   "heading_en": "Summary",
+   "text": "افحص الكابل على طوله كله وهو يتحرك، بالقماش والانثناء والنظر، وركّز على مواضع البكرات والأدلة والنهايات. اقرأ آثار البكرات لتعرف السبب. وافحص في وصلة الشد دخول اللولب وتأمينها. وحدود الرفض من المرجع لا من التقدير.",
+   "text_en": "Inspect the cable along its whole length while it moves, with the cloth, by bending it and by eye, and concentrate on the points at pulleys, fairleads and terminals. Read the marks on the pulleys to find the cause. On the turnbuckle, check thread engagement and safetying. Rejection limits come from the reference, not from guesswork."
   }
  ],
  "key_terms": [
@@ -107,47 +140,79 @@
  "quiz": [
   {
    "q_ar": "لماذا تُمرَّر قطعة قماش على الكابل أثناء الفحص؟",
+   "q_en": "Why is a cloth run along the cable during inspection?",
    "choices_ar": [
     "لتنظيفه من الشحم قبل الطلاء",
     "لقياس شده",
     "لأن القماش يعلق بأطراف الأسلاك المقطوعة ويحمي اليد",
     "لتجفيفه من الماء فقط"
    ],
+   "choices_en": [
+    "To clean the grease off it before painting",
+    "To measure its tension",
+    "Because the cloth snags on the ends of broken wires and protects the hand",
+    "Only to dry water off it"
+   ],
    "answer": 2,
-   "explain_ar": "السلك المقطوع رفيع ويصعب رؤيته، لكنه يعلق بالقماش. واليد العارية قد تُجرح."
+   "explain_ar": "السلك المقطوع رفيع ويصعب رؤيته، لكنه يعلق بالقماش. واليد العارية قد تُجرح.",
+   "explain_en": "A broken wire is thin and hard to see, but it snags on the cloth. A bare hand can be cut."
   },
   {
    "q_ar": "أين تتركز الأسلاك المقطوعة عادة؟",
+   "q_en": "Where are broken wires usually concentrated?",
    "choices_ar": [
     "حيث يلتف الكابل على البكرات ويمر في الأدلة",
     "في الأجزاء المستقيمة البعيدة عن أي بكرة",
     "داخل أسطوانة وصلة الشد",
     "عند عجلة الموازنة فقط"
    ],
+   "choices_en": [
+    "Where the cable wraps around pulleys and passes through fairleads",
+    "In straight sections far from any pulley",
+    "Inside the turnbuckle barrel",
+    "Only at the trim wheel"
+   ],
    "answer": 0,
-   "explain_ar": "الانثناء المتكرر حول البكرة والاحتكاك في الدليل هما سبب التعب والتآكل، فيبدأ الانقطاع هناك."
+   "explain_ar": "الانثناء المتكرر حول البكرة والاحتكاك في الدليل هما سبب التعب والتآكل، فيبدأ الانقطاع هناك.",
+   "explain_en": "Repeated bending around the pulley and rubbing in the fairlead cause fatigue and wear, so breaks start there."
   },
   {
    "q_ar": "ما الذي يدل عليه تآكل في جانب واحد من مجرى البكرة؟",
+   "q_en": "What does wear on one side of a pulley groove indicate?",
    "choices_ar": [
     "أن البكرة جديدة",
     "أن الكابل صدئ من الداخل",
     "أن وصلة الشد غير مؤمّنة",
     "أن البكرة غير محاذية للكابل"
    ],
+   "choices_en": [
+    "That the pulley is new",
+    "That the cable is rusted inside",
+    "That the turnbuckle is not secured",
+    "That the pulley is misaligned with the cable"
+   ],
    "answer": 3,
-   "explain_ar": "حين لا يدخل الكابل المجرى في منتصفه يحتك بجانب واحد، فتظهر علامة تآكل جانبية."
+   "explain_ar": "حين لا يدخل الكابل المجرى في منتصفه يحتك بجانب واحد، فتظهر علامة تآكل جانبية.",
+   "explain_en": "When the cable does not enter the groove at its center, it rubs on one side, leaving a wear mark on that side."
   },
   {
    "q_ar": "بعد ضبط شد كابل بوصلة الشد، ما الذي يجب فحصه قبل إغلاق اللوح؟",
+   "q_en": "After adjusting a cable's tension with the turnbuckle, what must be checked before closing the panel?",
    "choices_ar": [
     "لون الأسطوانة فقط",
     "دخول اللولب بما يكفي وتأمين الوصلة بسلك أمان جديد أو بمشبك قفل",
     "ضغط الإطارات",
     "أن الكابل يمكن دفعه باليد"
    ],
+   "choices_en": [
+    "Only the color of the barrel",
+    "Sufficient thread engagement, and safetying of the turnbuckle with new safety wire or a locking clip",
+    "The tire pressure",
+    "That the cable can be pushed by hand"
+   ],
    "answer": 1,
-   "explain_ar": "وصلة الشد تحتاج لولباً داخلاً بما يكفي من الجهتين وتأميناً يمنعها من الدوران."
+   "explain_ar": "وصلة الشد تحتاج لولباً داخلاً بما يكفي من الجهتين وتأميناً يمنعها من الدوران.",
+   "explain_en": "A turnbuckle needs threads engaged far enough at both ends, and safetying that keeps it from turning."
   }
  ],
  "sources": [

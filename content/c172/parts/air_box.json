@@ -7,8 +7,11 @@
  "name_ar": "صندوق الهواء",
  "name_en": "Air box",
  "function_ar": "غرفة بين مرشح هواء السحب ووحدة الوقود والهواء، تجمع الهواء المرشح وتوجهه إليها، وتحمل باب الهواء البديل.",
+ "function_en": "A chamber between the induction air filter and the fuel/air control unit that collects the filtered air, directs it to the unit, and carries the alternate air door.",
  "description_ar": "صندوق الهواء (Air box, ATA 71) غرفة تقع بين مرشح هواء السحب ووحدة التحكم بالوقود والهواء، فيمر فيها هواء الاحتراق كله. وظيفته أن يجمع الهواء المرشح ويوجهه بانسيابية إلى مدخل وحدة الوقود والهواء، وأن يحمل باب الهواء البديل في 172S، فيكون للمحرك مصدران للهواء: المرشح في الطيران العادي، والباب البديل حين ينسد المرشح. يشرح كتاب محرك الطائرة في فصل أنظمة السحب والعادم مكونات نظام السحب من المدخل إلى مجمّع السحب، وأهمية أن يبقى الهواء بعد المرشح نظيفاً؛ فأي شق في الصندوق أو حشية تالفة أو مشبك مرتخٍ يصير طريقاً مختصراً لهواء غير مرشح يحمل الغبار إلى الأسطوانات. وفي طرازات 172 الأقدم ذات الكاربوريتر كان صندوق مشابه يضم صمام هواء التسخين الذي يتحكم به الطيار، أما في 172S بالحقن فالباب البديل يفتح تلقائياً. ويتعرض الصندوق للاهتزاز والحرارة في حجرة المحرك، فتظهر فيه الشقوق عند نقاط التثبيت. مثال من الهنجر: غبار ناعم في مدخل وحدة الوقود والهواء مع أن المرشح نظيف؛ يجد الفني شقاً صغيراً في الصندوق خلف المرشح يسحب منه هواء حجرة المحرك.",
+ "description_en": "The air box (ATA 71) is a chamber between the induction air filter and the fuel/air control unit, so all of the combustion air passes through it. Its job is to collect the filtered air and guide it smoothly to the inlet of the fuel/air control unit, and, in the 172S, to carry the alternate air door, so the engine has two air sources: the filter in normal flight, and the alternate door when the filter is blocked. The Powerplant Handbook, in its chapter on induction and exhaust systems, explains the parts of the induction system from the inlet to the intake manifold, and why the air must stay clean after the filter: any crack in the box, damaged gasket or loose clamp becomes a shortcut for unfiltered air that carries dust into the cylinders. On older carbureted 172 models, a similar box held the carburetor heat valve that the pilot controls, while on the fuel-injected 172S the alternate door opens automatically. The box is exposed to vibration and heat in the engine compartment, so cracks appear at its attach points. A hangar example: fine dust in the inlet of the fuel/air control unit even though the filter is clean; the technician finds a small crack in the box behind the filter that draws in air from the engine compartment.",
  "location_ar": "في أسفل مقدمة حجرة المحرك، بين المرشح خلف فتحة الهواء ووحدة التحكم بالوقود والهواء تحت المحرك.",
+ "location_en": "At the bottom front of the engine compartment, between the filter behind the air inlet and the fuel/air control unit under the engine.",
  "mesh_nodes": [
   "air_box"
  ],
@@ -36,9 +39,20 @@
   "داخل الصندوق يجب أن يكون نظيفاً؛ الغبار خلف المرشح علامة على طريق لهواء غير مرشح يجب إيجاده.",
   "انتبه ألا تسقط أي أداة أو قطعة صغيرة داخل الصندوق أثناء العمل، فطريقها التالي إلى المحرك."
  ],
+ "inspection_en": [
+  "Inspect the body of the box for cracks, distortion and corrosion, especially at the attach points and joints.",
+  "Inspect the gaskets and the flexible connection between the box and the fuel/air control unit, and make sure the clamps are tight and safetied.",
+  "Inspect the filter seat in the box, and make sure the alternate door closes tightly on its seat and moves freely.",
+  "The inside of the box must be clean; dust behind the filter is a sign of a path for unfiltered air that must be found.",
+  "Take care not to drop any tool or small part into the box during work, because its next stop is the engine."
+ ],
  "pilot_notes_ar": [
   "الصندوق لا يُرى في الفحص الخارجي، لكن مدخل الهواء أمامه يُرى: افحصه ولا تقلع إن كان فيه جسم غريب.",
   "فقد قدرة غير مفسر بعد الطيران في جليد أو غبار يُبلَّغ للصيانة ليُفحص نظام السحب كله."
+ ],
+ "pilot_notes_en": [
+  "The box cannot be seen on the preflight inspection, but the air inlet in front of it can: inspect it, and do not take off if there is a foreign object in it.",
+  "After a flight in icing or dust, report any unexplained loss of power to maintenance so that the whole induction system is inspected."
  ],
  "related": [
   "induction_air_filter",

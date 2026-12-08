@@ -7,8 +7,11 @@
  "name_ar": "فتحات إزالة الضباب",
  "name_en": "Defroster outlets",
  "function_ar": "فتحات عند قاعدة الزجاج الأمامي تنفخ عليه هواء المقصورة الدافئ، فتزيل الضباب والصقيع الخفيف عن سطحه الداخلي.",
+ "function_en": "Outlets at the base of the windshield that blow warm cabin air onto it, clearing fog and light frost from its inside surface.",
  "description_ar": "فتحات إزالة الضباب (Defroster outlets, ATA 21) مخارج صغيرة على قاعدة الزجاج الأمامي فوق لوحة العدادات، يصل إليها الهواء في أنبوبين من مجمّع هواء المقصورة خلف الجدار الناري. وفي 172S على كل فتحة مقبض صغير يحرك صماماً منزلقاً يضبط كمية الهواء الخارج منها، أما حرارته فيحددها مقبضا التدفئة (CABIN HT) والهواء (CABIN AIR). حين يُفتح الصمامان ويُسحب مقبض التدفئة يسخن الهواء الخارج منها، فيرفع حرارة الزجاج من الداخل ويمنع بخار الماء من التكاثف عليه. هذا مهم في صباح بارد رطب، أو حين يبرد الزجاج في الطيران وتتكاثف عليه رطوبة أنفاس الركاب، فيتكون ضباب داخلي يحجب الرؤية الأمامية في الاقتراب. لكن هذه الفتحات لا تُعد نظاماً لإزالة الجليد عن الزجاج من الخارج، والطائرة غير معتمدة للطيران في ظروف التجمد المعروفة. ولأن هواءها يأتي من نظام التدفئة نفسه، فهي تحمل الخطر نفسه: أي تسرب من كاتم العادم إلى غلاف التسخين يصل إلى وجه الطيار من هنا. مثال من الورشة: طيار يشكو أن لا هواء على الزجاج والتدفئة تعمل، والسبب صمام فتحة مغلق لا عطل في التدفئة؛ وقطعة نقدية سقطت في الفتحة قد تسد الأنبوب فتُزال لا تُترك.",
+ "description_en": "The defroster outlets (ATA 21) are small vents at the base of the windshield above the instrument panel; air reaches them through two ducts from the cabin air manifold behind the firewall. In the 172S each outlet has a small knob that moves a sliding valve to set the amount of air coming out, while its temperature is set by the cabin heat (CABIN HT) and cabin air (CABIN AIR) knobs. When the two valves are open and the heat knob is pulled, the air coming out is warm, so it warms the windshield from the inside and keeps water vapor from condensing on it. This matters on a cold, humid morning, or when the windshield cools in flight and the moisture from the occupants' breath condenses on it, forming fog on the inside that blocks the forward view on the approach. But these outlets are not a system for removing ice from the outside of the windshield, and the airplane is not approved for flight into known icing conditions. Because their air comes from the same heating system, they carry the same hazard: any leak from the exhaust muffler into the heat shroud reaches the pilot's face from here. A shop example: a pilot complains that no air reaches the windshield although the heat is working, and the cause is a closed outlet valve, not a heater fault; and a coin that has fallen into an outlet can block the duct, so it is removed, not left there.",
  "location_ar": "على قاعدة الزجاج الأمامي فوق لوحة العدادات، أمام الطيار والراكب الأمامي.",
+ "location_en": "At the base of the windshield above the instrument panel, in front of the pilot and the front passenger.",
  "mesh_nodes": [
   "defroster_outlets"
  ],
@@ -36,12 +39,26 @@
   "في تشغيل أرضي افتح صمامي الفتحتين ثم اسحب مقبض التدفئة، وتأكد أن هواءً دافئاً يخرج من الفتحتين بالتساوي تقريباً، وأن إغلاق الصمام يقطع هواء فتحته.",
   "تذكّر أن هواء الفتحات من نظام التدفئة بالعادم، ففحص كاتم الصوت وغلافه جزء من صلاحيتها."
  ],
+ "inspection_en": [
+  "Inspect the outlets, their mounting and their grilles, and make sure nothing has fallen into them or is blocking them.",
+  "From behind the panel, inspect the ducts that lead to the outlets: tight connections, with no tears, no disconnection and no rubbing on wiring.",
+  "Move each outlet's valve knob to both ends: the sliding valve opens and closes freely, and the knob is intact, not broken or missing.",
+  "During a ground run, open both outlet valves and then pull the heat knob, and make sure warm air comes out of both outlets about equally, and that closing a valve shuts off the air from its outlet.",
+  "Remember that the outlet air comes from the exhaust heating system, so inspecting the muffler and its shroud is part of the outlets' airworthiness."
+ ],
  "pilot_notes_ar": [
   "في صباح بارد رطب افتح صمامي الضباب واستعمل التدفئة قبل الإقلاع حتى يصفو الزجاج، ولا تقلع ورؤيتك الأمامية محجوبة بالضباب.",
   "إن لم يخرج هواء على الزجاج فتأكد أولاً أن صمامي الفتحتين مفتوحان قبل أن تظن أن التدفئة معطلة.",
   "لا تضع خرائط أو أشياء على قاعدة الزجاج فوق الفتحات؛ تسد الهواء وقد تخدش الزجاج.",
   "الصقيع أو الجليد على الزجاج من الخارج يُزال قبل الطيران، ولا تعتمد على هذه الفتحات لإزالته.",
   "إن شممت رائحة عادم قرب وجهك عند تشغيل التدفئة فأغلقها وافتح الهواء، وتصرف حسب POH."
+ ],
+ "pilot_notes_en": [
+  "On a cold, humid morning, open both defroster valves and use the heat before takeoff until the windshield is clear, and do not take off with your forward view blocked by fog.",
+  "If no air comes onto the windshield, first make sure both outlet valves are open before you assume the heat has failed.",
+  "Do not put charts or objects at the base of the windshield over the outlets; they block the air and may scratch the windshield.",
+  "Remove frost or ice from the outside of the windshield before flight; do not rely on these outlets to remove it.",
+  "If you smell exhaust near your face when the heat is on, turn it off, open the cabin air, and act per the POH."
  ],
  "related": [
   "windshield",

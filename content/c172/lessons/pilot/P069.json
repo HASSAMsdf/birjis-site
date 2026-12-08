@@ -17,27 +17,41 @@
   "أن يميّز ما يبحث عنه في كل منطقة ولماذا، مثل حرية أسطح التحكم وانسداد فتحات بيتو والضغط الساكن والتهوية.",
   "أن يقرر الصحيح حين يجد خللاً: لا طيران حتى يُحل أو يُعالج حسب الأنظمة."
  ],
+ "objectives_en": [
+  "Explain why the pilot in command performs a full preflight inspection before every flight, regardless of the airplane's recent history.",
+  "Perform a systematic inspection of the Cessna 172S in a fixed order: the cabin, then the tail, the wings and the nose, using the POH checklist.",
+  "Recognize what to look for in each area and why, such as free movement of the control surfaces and blockage of the pitot, static and vent openings.",
+  "Make the right decision on finding a fault: no flight until it is resolved or dealt with in accordance with the regulations."
+ ],
  "summary_ar": "كيف تفحص سيسنا 172S قبل الطيران بترتيب ثابت وبعين تبحث: الوثائق والمقصورة، ثم الذيل والجناحان والمقدمة، وما تبحث عنه في كل منطقة ولماذا، وأخطار المروحة، والنظرة الأخيرة، وماذا تفعل إن وجدت خللاً. ارجع دائماً إلى قائمة POH لطائرتك.",
+ "summary_en": "How to inspect the Cessna 172S before flight in a fixed order and with a searching eye: the documents and cabin, then the tail, wings and nose, what to look for in each area and why, the propeller hazards, the final look, and what to do if you find a fault. Always refer to your airplane's POH checklist.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا تفحص طائرة طارت قبل ساعة؟",
-   "text": "يقول لك زميلك: «الطائرة طارت قبل ساعة ولا مشكلة فيها». لكن في تلك الساعة ربما وضع أحدهم قفل أدوات التحكم، أو بنى طائر عشاً في مدخل الهواء، أو بقي غطاء الوقود مفتوحاً بعد التزود. في نموذج FAA قائد الطائرة (Pilot in command, PIC) هو المسؤول عن تقرير أنها في حالة تسمح بالطيران الآمن، والفحص الخارجي (Preflight inspection) أداته الأولى. تطلب مهمة ACS في المنطقة الثانية (المهمة A) أن تجريه بقائمة، وأن تقرر بعده هل الطائرة صالحة للرحلة."
+   "heading_en": "Why inspect an airplane that flew an hour ago?",
+   "text": "يقول لك زميلك: «الطائرة طارت قبل ساعة ولا مشكلة فيها». لكن في تلك الساعة ربما وضع أحدهم قفل أدوات التحكم، أو بنى طائر عشاً في مدخل الهواء، أو بقي غطاء الوقود مفتوحاً بعد التزود. في نموذج FAA قائد الطائرة (Pilot in command, PIC) هو المسؤول عن تقرير أنها في حالة تسمح بالطيران الآمن، والفحص الخارجي (Preflight inspection) أداته الأولى. تطلب مهمة ACS في المنطقة الثانية (المهمة A) أن تجريه بقائمة، وأن تقرر بعده هل الطائرة صالحة للرحلة.",
+   "text_en": "A colleague tells you: “The airplane flew an hour ago and there is nothing wrong with it.” But in that hour someone may have installed the control lock, a bird may have built a nest in an air inlet, or a fuel cap may have been left open after fueling. In the FAA model, the pilot in command (PIC) is responsible for determining that the airplane is in a condition for safe flight, and the preflight inspection is the primary tool for that. The ACS task in Area of Operation II (Task A) requires you to perform it with a checklist and then decide whether the airplane is airworthy for the flight."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "القائمة الرسمية لطائرتك",
-   "text": "نشرح هنا المنطق وما تبحث عنه بكلماتنا، ولا ننسخ قائمة الصانع. الترتيب والبنود الدقيقة في قائمة الفحص قبل الطيران في POH طائرتك، وقد تختلف حسب سنة الصنع والتجهيز. افتحها واتبعها بنداً بنداً."
+   "title_en": "Your airplane's official checklist",
+   "text": "نشرح هنا المنطق وما تبحث عنه بكلماتنا، ولا ننسخ قائمة الصانع. الترتيب والبنود الدقيقة في قائمة الفحص قبل الطيران في POH طائرتك، وقد تختلف حسب سنة الصنع والتجهيز. افتحها واتبعها بنداً بنداً.",
+   "text_en": "Here we explain the reasoning and what to look for in our own words; we do not copy the manufacturer's checklist. The exact order and items are in the preflight inspection checklist in your airplane's POH, and they may differ with model year and equipment. Open it and follow it item by item."
   },
   {
    "type": "text",
    "heading": "قبل أن تخرج: الوثائق والمقصورة",
-   "text": "تأكد أن الوثائق المطلوبة في الطائرة، وأن الفحوص الدورية سارية (الدرس P003)، واقرأ قائمة الأعطال المسجلة. ثم في المقصورة: أزل قفل أدوات التحكم (Control lock)، وتأكد أن الإشعال والإلكترونيات مطفأة. شغّل المفتاح الرئيسي لحظات لتقرأ كمية الوقود والتنبيهات على شريط مؤشرات المحرك، وأنزل القلابات إن طلبت قائمتك ذلك لتفحصها من الخارج، ثم أطفئه.\n\nوفي طائرات G1000 NXi انتبه لمفتاح البطارية الاحتياطية (Standby battery): إن بقي على ARM وأنت تطفئ المفتاح الرئيسي فستبقى شاشة الطيران الرئيسية تعمل على البطارية الاحتياطية فتستنزفها، فاتبع ترتيب قائمتك. وتأكد كذلك من منتقي الوقود وصمام القطع وعجلة الموازنة كما تطلب القائمة."
+   "heading_en": "Before you go outside: documents and cabin",
+   "text": "تأكد أن الوثائق المطلوبة في الطائرة، وأن الفحوص الدورية سارية (الدرس P003)، واقرأ قائمة الأعطال المسجلة. ثم في المقصورة: أزل قفل أدوات التحكم (Control lock)، وتأكد أن الإشعال والإلكترونيات مطفأة. شغّل المفتاح الرئيسي لحظات لتقرأ كمية الوقود والتنبيهات على شريط مؤشرات المحرك، وأنزل القلابات إن طلبت قائمتك ذلك لتفحصها من الخارج، ثم أطفئه.\n\nوفي طائرات G1000 NXi انتبه لمفتاح البطارية الاحتياطية (Standby battery): إن بقي على ARM وأنت تطفئ المفتاح الرئيسي فستبقى شاشة الطيران الرئيسية تعمل على البطارية الاحتياطية فتستنزفها، فاتبع ترتيب قائمتك. وتأكد كذلك من منتقي الوقود وصمام القطع وعجلة الموازنة كما تطلب القائمة.",
+   "text_en": "Make sure the required documents are on board and the periodic inspections are current (lesson P003), and read the list of recorded discrepancies. Then, in the cabin: remove the control lock, and make sure the ignition and avionics are off. Turn the master switch on for a moment to read the fuel quantity and the alerts on the engine indication strip, lower the flaps if your checklist calls for it so you can inspect them from outside, then turn it off.\n\nIn G1000 NXi airplanes, watch the standby battery switch: if it is left in ARM when you turn off the master switch, the primary flight display will keep running on the standby battery and drain it, so follow your checklist's sequence. Also check the fuel selector, the fuel shutoff valve and the trim wheel as the checklist requires."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح الرئيسي ومفتاح البطارية الاحتياطية وشريط مؤشرات المحرك، ومنتقي الوقود وصمام القطع وذراع القلابات وعجلة الموازنة",
+   "label_en": "Show in the cockpit: the master switch, the standby battery switch and the engine indication strip, plus the fuel selector, fuel shutoff valve, flap lever and trim wheel",
    "panel": "nxi",
    "hotspots": [
     "master_switch",
@@ -52,23 +66,35 @@
   {
    "type": "text",
    "heading": "الدورة حول الطائرة",
-   "text": "امشِ حول الطائرة بالترتيب نفسه في كل مرة، فالترتيب الثابت يمنع النسيان. وفي كل منطقة انظر بعين تبحث عن خلل، لا بعين تريد أن تنتهي: أضرار، وتسربات، وأجزاء غير مثبتة، وأشياء لا تنتمي إلى الطائرة. ولا تنسَ الصقيع (Frost) والجليد: يجب أن تكون الأسطح نظيفة منه تماماً قبل الإقلاع."
+   "heading_en": "The walk-around",
+   "text": "امشِ حول الطائرة بالترتيب نفسه في كل مرة، فالترتيب الثابت يمنع النسيان. وفي كل منطقة انظر بعين تبحث عن خلل، لا بعين تريد أن تنتهي: أضرار، وتسربات، وأجزاء غير مثبتة، وأشياء لا تنتمي إلى الطائرة. ولا تنسَ الصقيع (Frost) والجليد: يجب أن تكون الأسطح نظيفة منه تماماً قبل الإقلاع.",
+   "text_en": "Walk around the airplane in the same order every time; a fixed order prevents forgetting. In each area, look with an eye that is searching for a fault, not one that just wants to be done: damage, leaks, loose parts, and things that do not belong on the airplane. And do not forget frost and ice: the surfaces must be completely clear of them before takeoff."
   },
   {
    "type": "steps",
    "title": "ما تبحث عنه في كل منطقة",
+   "title_en": "What to look for in each area",
    "items": [
     "الذيل: فك ربط الذيل. دفة الاتجاه ودفة الارتفاع ولسان الموازنة تتحرك بحرية ومثبتة بمفصلاتها، والمسامير والأقفال في مكانها، والهوائيات والأضواء سليمة.",
     "الجناحان من الخلف: الجنيح والقلابات بلا أضرار، ومفصلاتها وأذرعها مثبتة، والجنيح يتحرك بحرية بعكس الجنيح الآخر.",
     "الجناحان: فك الربط، وافحص الدعامة والقشرة وطرف الجناح وأضواءه، والحافة الأمامية من الصدمات. ثم الوقود: الكمية بعينك، والغطاء محكم، والعينات (الدرس P070).",
-    "العجلات الرئيسية: الإطار منفوخ بلا تآكل أو شقوق، ولا بقع سائل فرامل حول المكبح.",
+    "العجلات الرئيسية: الإطار منفوخ بلا تآكل زائد أو شقوق، ولا بقع سائل فرامل حول المكبح.",
     "المقدمة: مستوى الزيت، والتسربات، ومداخل هواء التبريد خالية من الأعشاش، ومرشح الهواء نظيف، والمروحة ومخروطها بلا خدوش أو شقوق، ودعامة العجلة الأمامية وإطارها ومخمد الاهتزاز سليمة.",
     "الجانب الأيسر: فتحة الضغط الساكن (Static port) نظيفة. وتحت الجناح الأيسر: انزع غطاء أنبوب بيتو وتأكد أنه غير مسدود، وفتحة خط تهوية الوقود مفتوحة. وفي حافته الأمامية: فتحة منبه الانهيار نظيفة، واختبرها بالطريقة التي يعلمها مدربك."
+   ],
+   "items_en": [
+    "Tail: remove the tail tie-down. The rudder, elevator and trim tab move freely and are secure on their hinges, the bolts and locking devices are in place, and the antennas and lights are intact.",
+    "Wing trailing edges: the aileron and flaps are free of damage, their hinges and actuating arms are secure, and the aileron moves freely and opposite to the other aileron.",
+    "Wings: remove the tie-down, and check the strut, the skin, the wingtip and its lights, and the leading edge for dents. Then the fuel: check the quantity visually, make sure the cap is secure, and take the samples (lesson P070).",
+    "Main wheels: the tire is properly inflated with no excessive wear or cracks, and there are no brake fluid stains around the brake.",
+    "Nose: check the oil level and look for leaks; the cooling air inlets are free of nests, the air filter is clean, the propeller and spinner are free of nicks or cracks, and the nose gear strut, its tire and the shimmy damper are in good condition.",
+    "Left side: the static port is clean. Under the left wing: remove the pitot tube cover and make sure the tube is not blocked, and that the fuel vent line opening is clear. On its leading edge: the stall warning inlet is clean; test it the way your instructor teaches you."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أسطح التحكم والقلابات والإطارات والدعامات التي تمر عليها في الدورة",
+   "label_en": "Show on the airplane: the control surfaces, flaps, tires and struts you pass on the walk-around",
    "parts": [
     "rudder",
     "elevator",
@@ -85,11 +111,14 @@
   {
    "type": "text",
    "heading": "الزيت",
-   "text": "افتح باب الوصول إلى مقياس مستوى الزيت (Oil dipstick) واقرأه. حسب IM لا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}، وللرحلات الطويلة يُملأ نحو {{fact:oil.sump}}. أضف فقط الزيت من النوع والدرجة اللذين يعتمدهما POH، ثم تأكد أن غطاء المقياس محكم؛ غطاء مفتوح قد يرش الزيت على الزجاج ويفرغ المحرك."
+   "heading_en": "Oil",
+   "text": "افتح باب الوصول إلى مقياس مستوى الزيت (Oil dipstick) واقرأه. حسب IM لا يُشغَّل المحرك بأقل من {{fact:oil.min_operate}}، وللرحلات الطويلة يُملأ نحو {{fact:oil.sump}}. أضف فقط الزيت من النوع والدرجة اللذين يعتمدهما POH، ثم تأكد أن غطاء المقياس محكم؛ غطاء مفتوح قد يرش الزيت على الزجاج ويفرغ المحرك.",
+   "text_en": "Open the access door to the oil dipstick and read it. According to the Information Manual (IM), the engine is not to be operated with less than {{fact:oil.min_operate}}, and for long flights it is filled to about {{fact:oil.sump}}. Add only oil of the type and grade approved in the POH, then make sure the dipstick cap is secure; a loose cap can spray oil onto the windshield and let the engine lose its oil."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مقياس الزيت ومرشح الهواء والمروحة ومخروطها، وأنبوب بيتو وفتحة الضغط الساكن وغطاء الوقود وخط التهوية",
+   "label_en": "Show on the airplane: the oil dipstick, air filter, propeller and spinner, plus the pitot tube, static port, fuel cap and vent line",
    "parts": [
     "oil_filler_dipstick",
     "induction_air_filter",
@@ -105,27 +134,37 @@
    "type": "callout",
    "tone": "safety",
    "title": "المروحة دائماً حيّة",
-   "text": "لا تقف في مسار دوران المروحة، ولا تدرها باليد. إن انقطع سلك تأريض المغناطيس (P-lead) قد يبقى المغناطيس قادراً على الإشعال والمفتاح على OFF، فتكفي حركة صغيرة ليعمل المحرك. افحصها بعينك ويدك على حافتها دون أن تديرها، وأبعد الناس عنها."
+   "title_en": "The propeller is always live",
+   "text": "لا تقف في مسار دوران المروحة، ولا تدرها باليد. إن انقطع سلك تأريض المغناطيس (P-lead) قد يبقى المغناطيس قادراً على الإشعال والمفتاح على OFF، فتكفي حركة صغيرة ليعمل المحرك. افحصها بعينك ويدك على حافتها دون أن تديرها، وأبعد الناس عنها.",
+   "text_en": "Do not stand in the propeller's arc, and do not turn it by hand. If a magneto ground lead (P-lead) is broken, the magneto may still be able to fire with the switch at OFF, so a small movement is enough to start the engine. Inspect it visually and run your hand along its edge without turning it, and keep people away from it."
   },
   {
    "type": "text",
    "heading": "النظرة الأخيرة وإن وجدت خللاً",
-   "text": "بعد تحميل الأمتعة وقبل الصعود، دُر حول الطائرة نظرة أخيرة: الربط والحواجز وذراع السحب أُزيلت، وغطاء بيتو في جيبك لا على الأنبوب، والأبواب وباب الأمتعة مغلقة.\n\nوإن وجدت خللاً فلا تطِر حتى يُحل. سجّله وأبلغ الصيانة. فإن كان جهازاً معطلاً فقرار الطيران به يتبع قواعد المعدات المعطلة (الدرس P004)، لا رغبتك في إكمال الرحلة."
+   "heading_en": "The final look, and if you find a fault",
+   "text": "بعد تحميل الأمتعة وقبل الصعود، دُر حول الطائرة نظرة أخيرة: الربط والحواجز وذراع السحب أُزيلت، وغطاء بيتو في جيبك لا على الأنبوب، والأبواب وباب الأمتعة مغلقة.\n\nوإن وجدت خللاً فلا تطِر حتى يُحل. سجّله وأبلغ الصيانة. فإن كان جهازاً معطلاً فقرار الطيران به يتبع قواعد المعدات المعطلة (الدرس P004)، لا رغبتك في إكمال الرحلة.",
+   "text_en": "After loading the baggage and before boarding, walk around the airplane for one last look: tie-downs, chocks and tow bar removed, the pitot cover in your pocket and not on the tube, and the doors and baggage door closed.\n\nIf you find a fault, do not fly until it is resolved. Record it and report it to maintenance. If it is an inoperative instrument or piece of equipment, the decision to fly with it follows the inoperative equipment rules (lesson P004), not your wish to complete the flight."
   },
   {
    "type": "check",
    "q_ar": "وجدت في المقدمة بقعة زيت جديدة على الأرض تحت المحرك، ومستوى الزيت فوق الحد الأدنى. هل تطير؟",
-   "a_ar": "لا قبل أن أعرف مصدرها. المستوى المقبول الآن لا يعني أن التسرب لن يستمر في الجو. أبلغ الصيانة ليفحص المصدر."
+   "q_en": "At the nose you find a fresh oil spot on the ground under the engine, and the oil level is above the minimum. Do you fly?",
+   "a_ar": "لا قبل أن أعرف مصدرها. المستوى المقبول الآن لا يعني أن التسرب لن يستمر في الجو. أبلغ الصيانة ليفحص المصدر.",
+   "a_en": "Not before I know where it comes from. An acceptable level now does not mean the leak will not continue in flight. I report it to maintenance so they can inspect the source."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الفحص من الذاكرة دون قائمة. والاستعجال لأن الطائرة طارت قبل قليل. ونسيان قفل أدوات التحكم أو غطاء بيتو أو ذراع السحب. والاكتفاء بمؤشرات الوقود دون رؤية الكمية. وترك غطاء الوقود أو مقياس الزيت غير محكم. وقبول خلل صغير على أمل أن يُصلح لاحقاً."
+   "heading_en": "Common mistakes",
+   "text": "الفحص من الذاكرة دون قائمة. والاستعجال لأن الطائرة طارت قبل قليل. ونسيان قفل أدوات التحكم أو غطاء بيتو أو ذراع السحب. والاكتفاء بمؤشرات الوقود دون رؤية الكمية. وترك غطاء الوقود أو مقياس الزيت غير محكم. وقبول خلل صغير على أمل أن يُصلح لاحقاً.",
+   "text_en": "Inspecting from memory without a checklist. Rushing because the airplane flew a short while ago. Forgetting the control lock, the pitot cover or the tow bar. Relying on the fuel gauges without seeing the quantity. Leaving the fuel cap or the oil dipstick unsecured. Accepting a small fault in the hope that it will be fixed later."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الفحص الخارجي مسؤولية قائد الطائرة قبل كل رحلة. ابدأ بالوثائق والمقصورة، ثم دُر حول الطائرة بترتيب ثابت وبقائمة POH، وابحث عن الخلل لا عن الاطمئنان: أسطح حرة ومثبتة، وفتحات غير مسدودة، ووقود وزيت كافيان ونظيفان، ومروحة سليمة لا تقف أمامها. وإن وجدت خللاً فلا تطِر حتى يُحل."
+   "heading_en": "Summary",
+   "text": "الفحص الخارجي مسؤولية قائد الطائرة قبل كل رحلة. ابدأ بالوثائق والمقصورة، ثم دُر حول الطائرة بترتيب ثابت وبقائمة POH، وابحث عن الخلل لا عن الاطمئنان: أسطح حرة ومثبتة، وفتحات غير مسدودة، ووقود وزيت كافيان ونظيفان، ومروحة سليمة لا تقف أمامها. وإن وجدت خللاً فلا تطِر حتى يُحل.",
+   "text_en": "The preflight inspection is the pilot in command's responsibility before every flight. Start with the documents and the cabin, then walk around the airplane in a fixed order with the POH checklist, and look for faults, not for reassurance: surfaces free and secure, openings unblocked, enough clean fuel and oil, and a sound propeller that you never stand in front of. If you find a fault, do not fly until it is resolved."
   }
  ],
  "key_terms": [
@@ -179,58 +218,98 @@
  "quiz": [
   {
    "q_ar": "من المسؤول في نموذج FAA عن تقرير أن الطائرة في حالة تسمح بالطيران الآمن قبل الرحلة؟",
+   "q_en": "In the FAA model, who is responsible for determining before the flight that the airplane is in a condition for safe flight?",
    "choices_ar": [
     "مهندس الصيانة الذي أجرى آخر فحص",
     "المالك وحده",
     "قائد الطائرة",
     "المدرسة التي تؤجر الطائرة"
    ],
+   "choices_en": [
+    "The maintenance technician who performed the last inspection",
+    "The owner alone",
+    "The pilot in command",
+    "The school that rents out the airplane"
+   ],
    "answer": 2,
-   "explain_ar": "قائد الطائرة مسؤول عن تقرير حالتها قبل الطيران. الفحوص الدورية والصيانة ضرورية، لكنها لا تكشف ما حدث بعد آخر فحص."
+   "explain_ar": "قائد الطائرة مسؤول عن تقرير حالتها قبل الطيران. الفحوص الدورية والصيانة ضرورية، لكنها لا تكشف ما حدث بعد آخر فحص.",
+   "explain_en": "The pilot in command is responsible for determining the airplane's condition before flight. Periodic inspections and maintenance are essential, but they cannot reveal what happened after the last inspection."
   },
   {
    "q_ar": "طارت الطائرة قبل ساعة مع طيار آخر. ما الصحيح؟",
+   "q_en": "The airplane flew an hour ago with another pilot. What is correct?",
    "choices_ar": [
     "تجري فحصاً خارجياً كاملاً بالقائمة، لأن شيئاً قد تغيّر وأنت قائد هذه الرحلة",
     "يكفي فحص الوقود",
     "الفحص الأول في اليوم يغني عن غيره",
     "تفحص فقط إن طلب المدرب"
    ],
+   "choices_en": [
+    "You perform a full preflight inspection with the checklist, because something may have changed and you are the pilot in command of this flight",
+    "Checking the fuel is enough",
+    "The first inspection of the day makes any other unnecessary",
+    "You inspect only if the instructor asks"
+   ],
    "answer": 0,
-   "explain_ar": "قد يُترك قفل أو غطاء، أو يتغير الوقود والزيت، أو تتضرر الطائرة على الأرض. الفحص مسؤولية قائد كل رحلة."
+   "explain_ar": "قد يُترك قفل أو غطاء، أو يتغير الوقود والزيت، أو تتضرر الطائرة على الأرض. الفحص مسؤولية قائد كل رحلة.",
+   "explain_en": "A lock or cover may have been left on, the fuel and oil may have changed, or the airplane may have been damaged on the ground. The inspection is the responsibility of the pilot in command of every flight."
   },
   {
    "q_ar": "قرأت الزيت فوجدته تحت {{fact:oil.min_operate}}. ما القرار؟",
+   "q_en": "You check the oil and find it below {{fact:oil.min_operate}}. What is the decision?",
    "choices_ar": [
     "تطير رحلة قصيرة فقط",
     "تشغّل المحرك ثم تعيد القياس",
     "تضيف أي زيت متوفر في الهنجر",
     "لا تشغّل المحرك حتى يُضاف زيت من النوع والدرجة المعتمدين في POH"
    ],
+   "choices_en": [
+    "Fly a short flight only",
+    "Start the engine, then check the level again",
+    "Add whatever oil is available in the hangar",
+    "Do not start the engine until oil of the type and grade approved in the POH has been added"
+   ],
    "answer": 3,
-   "explain_ar": "حسب IM لا يُشغَّل المحرك تحت هذه الكمية، والزيت يجب أن يكون من النوع والدرجة المعتمدين لا أي زيت متوفر."
+   "explain_ar": "حسب IM لا يُشغَّل المحرك تحت هذه الكمية، والزيت يجب أن يكون من النوع والدرجة المعتمدين لا أي زيت متوفر.",
+   "explain_en": "According to the IM, the engine is not to be operated below this quantity, and the oil must be of the approved type and grade, not just any oil that happens to be available."
   },
   {
    "q_ar": "لماذا لا تقف في مسار المروحة ولا تديرها باليد أثناء الفحص؟",
+   "q_en": "Why should you not stand in the propeller's arc or turn it by hand during the inspection?",
    "choices_ar": [
     "لأن ذلك يفرغ البطارية",
     "لأن انقطاع سلك تأريض المغناطيس قد يجعل المحرك يعمل والمفتاح على OFF",
     "لأن ذلك يغير ضبط الخليط",
     "لأن المروحة تنكسر بسهولة باليد"
    ],
+   "choices_en": [
+    "Because that drains the battery",
+    "Because a broken magneto ground lead can let the engine start with the switch at OFF",
+    "Because that changes the mixture setting",
+    "Because the propeller breaks easily by hand"
+   ],
    "answer": 1,
-   "explain_ar": "المغناطيس يولد الشرارة دون بطارية، وسلك التأريض هو ما يوقفه. إن انقطع بقي المحرك قابلاً للتشغيل بحركة صغيرة للمروحة."
+   "explain_ar": "المغناطيس يولد الشرارة دون بطارية، وسلك التأريض هو ما يوقفه. إن انقطع بقي المحرك قابلاً للتشغيل بحركة صغيرة للمروحة.",
+   "explain_en": "The magneto produces its spark without the battery, and the ground lead is what stops it. If the lead is broken, the engine can still start with a small movement of the propeller."
   },
   {
    "q_ar": "بعد الإقلاع لاحظت أن مؤشر السرعة لا يتحرك. أي نسيان في الفحص الخارجي يفسر ذلك غالباً؟",
+   "q_en": "After takeoff you notice that the airspeed indicator does not move. Which preflight omission most likely explains this?",
    "choices_ar": [
     "غطاء أنبوب بيتو ما زال عليه",
     "غطاء الوقود مفتوح",
     "فتحة منبه الانهيار متسخة",
     "ربط الذيل لم يُفك"
    ],
+   "choices_en": [
+    "The pitot tube cover is still on",
+    "The fuel cap is open",
+    "The stall warning inlet is dirty",
+    "The tail tie-down was not removed"
+   ],
    "answer": 0,
-   "explain_ar": "مؤشر السرعة يأخذ الضغط الكلي من أنبوب بيتو، فإن بقي مغطى لم يصل الضغط. لهذا يُنزع الغطاء ويوضع في مكان يراه الطيار قبل الصعود."
+   "explain_ar": "مؤشر السرعة يأخذ الضغط الكلي من أنبوب بيتو، فإن بقي مغطى لم يصل الضغط. لهذا يُنزع الغطاء ويوضع في مكان يراه الطيار قبل الصعود.",
+   "explain_en": "The airspeed indicator takes total pressure from the pitot tube, so if the tube stays covered, that pressure does not reach it. That is why the cover is removed and put where the pilot will see it before boarding."
   }
  ],
  "sources": [

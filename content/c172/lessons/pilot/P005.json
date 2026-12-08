@@ -15,21 +15,33 @@
   "أن يشرح لماذا تغيّر الملاحق حدود الطائرة وإجراءاتها.",
   "أن يطبّق استعمال الدليل في التخطيط قبل الطيران وفي القمرة."
  ],
+ "objectives_en": [
+  "Distinguish between the Pilot's Operating Handbook, the approved Airplane Flight Manual and the Information Manual.",
+  "Identify which of the manual's nine sections contains a given piece of information.",
+  "Explain why supplements change the airplane's limitations and procedures.",
+  "Apply the manual in preflight planning and in the cockpit."
+ ],
  "summary_ar": "الكتاب الذي يجيب عن كل رقم في القمرة: الفرق بين دليل تشغيل الطيار ودليل الطيران المعتمد ودليل المعلومات، وأقسامه التسعة بأمثلة من سيسنا 172S، والملاحق، وطريقة استعماله على الأرض وفي الجو.",
+ "summary_en": "The book behind every number in the cockpit: the difference between the Pilot's Operating Handbook, the approved Airplane Flight Manual and the Information Manual, its nine sections with examples from the Cessna 172S, the supplements, and how to use it on the ground and in the air.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا هذا الكتاب؟",
-   "text": "قبل أول رحلة لك في 172S يضع المدرب أمامك كتاباً سميكاً ويقول: كل رقم في القمرة له أصل هنا. سرعة الإقلاع، وكمية الوقود، وأقصى حمولة للأمتعة، وما تفعله إن اشتعلت النار في المحرك. هذا الكتاب دليل تشغيل الطيار (Pilot's Operating Handbook, POH)، ومعرفة ترتيبه تجعلك تجد الجواب بسرعة، على الأرض وفي الجو."
+   "heading_en": "Why this book?",
+   "text": "قبل أول رحلة لك في 172S يضع المدرب أمامك كتاباً سميكاً ويقول: كل رقم في القمرة له أصل هنا. سرعة الإقلاع، وكمية الوقود، وأقصى حمولة للأمتعة، وما تفعله إن اشتعلت النار في المحرك. هذا الكتاب دليل تشغيل الطيار (Pilot's Operating Handbook, POH)، ومعرفة ترتيبه تجعلك تجد الجواب بسرعة، على الأرض وفي الجو.",
+   "text_en": "Before your first flight in a 172S, your instructor puts a thick book in front of you and says: every number in the cockpit has its origin here. The takeoff speed, the fuel quantity, the maximum baggage load, and what you do if the engine catches fire. This book is the Pilot's Operating Handbook (POH), and knowing how it is organized lets you find the answer quickly, on the ground and in the air."
   },
   {
    "type": "text",
    "heading": "ثلاثة أدلة بأسماء متقاربة",
-   "text": "دليل طيران الطائرة (Airplane Flight Manual, AFM) وثيقة يعتمدها FAA لطائرة بعينها، وتحمل حدود التشغيل (Operating limitations) التي يجب الالتزام بها. أما POH فهو كتاب المصنّع بالترتيب القياسي الذي وضعته رابطة مصنعي الطيران العام (GAMA). في أغلب الطائرات الصغيرة الحديثة، ومنها 172S، يكون POH هو AFM نفسه: يحمل رقم الطائرة التسلسلي وعلامة تسجيلها، والأقسام المعتمدة من FAA محددة فيه، ويجب أن يكون على متنها.\n\nوهناك دليل المعلومات (Information Manual): نسخة عامة لا تخص طائرة بعينها، ولا يُضمن أن تكون محدّثة، فتصلح للدراسة لا للتشغيل. والأرقام في دروس بيرجس مأخوذة من دليل معلومات 172S إصدار 2004، فهي للتعلم فقط."
+   "heading_en": "Three manuals with similar names",
+   "text": "دليل طيران الطائرة (Airplane Flight Manual, AFM) وثيقة يعتمدها FAA لطائرة بعينها، وتحمل حدود التشغيل (Operating limitations) التي يجب الالتزام بها. أما POH فهو كتاب المصنّع بالترتيب القياسي الذي وضعته رابطة مصنعي الطيران العام (GAMA). في أغلب الطائرات الصغيرة الحديثة، ومنها 172S، يكون POH هو AFM نفسه: يحمل رقم الطائرة التسلسلي وعلامة تسجيلها، والأقسام المعتمدة من FAA محددة فيه، ويجب أن يكون على متنها.\n\nوهناك دليل المعلومات (Information Manual): نسخة عامة لا تخص طائرة بعينها، ولا يُضمن أن تكون محدّثة، فتصلح للدراسة لا للتشغيل. والأرقام في دروس بيرجس مأخوذة من دليل معلومات 172S إصدار 2004، فهي للتعلم فقط.",
+   "text_en": "The Airplane Flight Manual (AFM) is a document approved by the FAA for a specific airplane, and it contains the operating limitations that must be complied with. The POH, on the other hand, is the manufacturer's handbook in the standard format set by the General Aviation Manufacturers Association (GAMA). In most modern small airplanes, including the 172S, the POH is the AFM itself: it carries the airplane's serial number and registration mark, the FAA-approved sections are identified in it, and it must be on board.\n\nThere is also the Information Manual: a general copy that does not belong to a specific airplane and is not guaranteed to be up to date, so it is suitable for study, not for operation. The numbers in Birjis lessons are taken from the 172S Information Manual, 2004 edition, so they are for learning only."
   },
   {
    "type": "steps",
    "title": "أقسام الدليل بالترتيب القياسي، مع أمثلة من 172S",
+   "title_en": "The manual's sections in the standard order, with examples from the 172S",
    "items": [
     "القسم 1، عام: وصف الطائرة والتعريفات والاختصارات. مثلاً: المحرك {{fact:engine.model}} بقدرة {{fact:engine.power}}، وسعة الوقود الكلية {{fact:fuel.total}} منها {{fact:fuel.usable}} قابلة للاستعمال.",
     "القسم 2، الحدود، وهو معتمد من FAA: حدود السرعة مثل سرعة عدم التجاوز {{fact:speed.vne}}، وعلامات العدادات، وحدود المحرك، والوزن الأقصى للإقلاع والهبوط {{fact:weight.max_takeoff_landing}}، وحدود مركز الثقل، والمناورات المسموحة، وأنواع التشغيل، واللوحات الإرشادية (Placard).",
@@ -40,11 +52,23 @@
     "القسم 7، وصف الطائرة وأنظمتها: مثلاً النظام الكهربائي {{fact:elec.system}}، وأنظمة الوقود والمحرك والإلكترونيات.",
     "القسم 8، التعامل والخدمة والصيانة: الخدمة الأرضية، مثل ضغط إطارات العجلات الرئيسية {{fact:tire.main_pressure}}، وسعة حوض الزيت {{fact:oil.sump}}.",
     "القسم 9، الملاحق: لكل جهاز اختياري أو تعديل مركّب ملحق بحدوده وإجراءاته، كالطيار الآلي أو جهاز مركّب بشهادة نوع إضافية."
+   ],
+   "items_en": [
+    "Section 1, General: a description of the airplane, definitions and abbreviations. For example: the engine is an {{fact:engine.model}} rated at {{fact:engine.power}}, and the total fuel capacity is {{fact:fuel.total}}, of which {{fact:fuel.usable}} is usable.",
+    "Section 2, Limitations, which is FAA approved: airspeed limitations such as the never-exceed speed of {{fact:speed.vne}}, instrument markings, engine limitations, the maximum takeoff and landing weight of {{fact:weight.max_takeoff_landing}}, center of gravity limits, approved maneuvers, kinds of operations, and placards.",
+    "Section 3, Emergency Procedures: abbreviated checklists followed by an amplified explanation of each situation.",
+    "Section 4, Normal Procedures: from the exterior preflight inspection to engine shutdown, along with the reference speeds, such as the best rate-of-climb speed of {{fact:speed.vy_sl}} at sea level.",
+    "Section 5, Performance: tables and charts for takeoff and landing distances, climb and cruise, calculated under test conditions with a new airplane and a skilled pilot.",
+    "Section 6, Weight and Balance and Equipment List: the calculation method and loading limits, such as the maximum load in the first baggage area of {{fact:bag.area1_max}}, and your airplane's actual empty weight.",
+    "Section 7, Airplane and Systems Description: for example, the {{fact:elec.system}} electrical system, plus the fuel, engine and avionics systems.",
+    "Section 8, Handling, Service and Maintenance: ground servicing, such as the main wheel tire pressure of {{fact:tire.main_pressure}} and the oil sump capacity of {{fact:oil.sump}}.",
+    "Section 9, Supplements: every optional piece of equipment or installed modification has a supplement with its own limitations and procedures, such as an autopilot or equipment installed under a supplemental type certificate."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزان الوقود ومنطقة الأمتعة والعجلة الرئيسية، وأرقامها في الأقسام 1 و6 و8",
+   "label_en": "Show on the airplane: the fuel tank, the baggage area and the main wheel, whose numbers are in Sections 1, 6 and 8",
    "parts": [
     "fuel_tank",
     "baggage_compartment",
@@ -55,6 +79,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ألوان شريط السرعة تأتي من القسم 2، وكذلك علامات حدود المحرك في شريط مؤشراته على حافة الشاشة متعددة الوظائف",
+   "label_en": "Show in the cockpit: the colors of the airspeed tape come from Section 2, as do the engine limit markings in the engine indication strip along the edge of the multi-function display",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -64,45 +89,61 @@
   {
    "type": "text",
    "heading": "الملاحق تغيّر القواعد",
-   "text": "ملحق الدليل (Supplement) ليس قراءة اختيارية. إن رُكّب في طائرتك جهاز له ملحق، فحدود الملحق وإجراءاته تضاف إلى الأقسام الأساسية أو تحل محل أجزاء منها. لذلك افتح القسم 9 أولاً حين تطير طائرة جديدة عليك، لتعرف ما فيها مما ليس في الدليل الأساسي."
+   "heading_en": "Supplements change the rules",
+   "text": "ملحق الدليل (Supplement) ليس قراءة اختيارية. إن رُكّب في طائرتك جهاز له ملحق، فحدود الملحق وإجراءاته تضاف إلى الأقسام الأساسية أو تحل محل أجزاء منها. لذلك افتح القسم 9 أولاً حين تطير طائرة جديدة عليك، لتعرف ما فيها مما ليس في الدليل الأساسي.",
+   "text_en": "A manual supplement is not optional reading. If equipment that has a supplement is installed in your airplane, the supplement's limitations and procedures are added to the basic sections or replace parts of them. So open Section 9 first when you fly an airplane that is new to you, to learn what it has that is not in the basic manual."
   },
   {
    "type": "text",
    "heading": "كيف تستعمله؟",
-   "text": "على الأرض: اقرأ القسمين 2 و7 لتفهم حدود الطائرة وأنظمتها، واحسب الأداء من القسم 5 والوزن من القسم 6 قبل كل رحلة.\n\nفي القمرة: قائمة التحقق (Checklist) المختصرة مأخوذة من القسمين 3 و4، أما الشرح الموسع فيقول لك لماذا تفعل كل خطوة. فاقرأ الشرح على الأرض حتى تفهم القائمة لا أن تحفظها فقط.\n\nوتحقق من قائمة المراجعات في أول الدليل: المالك مسؤول عن إدخال المراجعات التي يصدرها المصنّع، ودليل غير محدّث قد يحمل حداً أو إجراءً تغيّر."
+   "heading_en": "How do you use it?",
+   "text": "على الأرض: اقرأ القسمين 2 و7 لتفهم حدود الطائرة وأنظمتها، واحسب الأداء من القسم 5 والوزن من القسم 6 قبل كل رحلة.\n\nفي القمرة: قائمة التحقق (Checklist) المختصرة مأخوذة من القسمين 3 و4، أما الشرح الموسع فيقول لك لماذا تفعل كل خطوة. فاقرأ الشرح على الأرض حتى تفهم القائمة لا أن تحفظها فقط.\n\nوتحقق من قائمة المراجعات في أول الدليل: المالك مسؤول عن إدخال المراجعات التي يصدرها المصنّع، ودليل غير محدّث قد يحمل حداً أو إجراءً تغيّر.",
+   "text_en": "On the ground: read Sections 2 and 7 to understand the airplane's limitations and systems, and calculate performance from Section 5 and weight from Section 6 before every flight.\n\nIn the cockpit: the abbreviated checklist is taken from Sections 3 and 4, while the amplified explanation tells you why you do each step. So read the explanation on the ground so that you understand the checklist rather than just memorize it.\n\nAnd check the log of revisions at the front of the manual: the owner is responsible for inserting the revisions the manufacturer issues, and a manual that is not up to date may contain a limitation or procedure that has since changed."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "دليل المعلومات ليس دليل طائرتك",
-   "text": "لا تأخذ رقماً للتشغيل من دليل معلومات، أو من دليل طائرة أخرى، أو من هذا الموقع. حتى طائرتان من الطراز نفسه قد تختلفان في الوزن الفارغ والمعدات والملاحق. ارجع دائماً إلى الدليل المعتمد لطائرتك بعلامة تسجيلها."
+   "title_en": "The Information Manual is not your airplane's manual",
+   "text": "لا تأخذ رقماً للتشغيل من دليل معلومات، أو من دليل طائرة أخرى، أو من هذا الموقع. حتى طائرتان من الطراز نفسه قد تختلفان في الوزن الفارغ والمعدات والملاحق. ارجع دائماً إلى الدليل المعتمد لطائرتك بعلامة تسجيلها.",
+   "text_en": "Do not take a number for operation from an Information Manual, from another airplane's manual, or from this website. Even two airplanes of the same model may differ in empty weight, equipment and supplements. Always refer to the approved manual for your airplane, identified by its registration mark."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الطوارئ لا تنتظر البحث",
-   "text": "في الطوارئ لا وقت لتقليب الصفحات. تعلّم القسم 3 على الأرض: افهم منطق كل إجراء واحفظ خطواته الأولى، ثم استعمل القائمة للتأكد حين يسمح الوقت."
+   "title_en": "Emergencies do not wait while you search",
+   "text": "في الطوارئ لا وقت لتقليب الصفحات. تعلّم القسم 3 على الأرض: افهم منطق كل إجراء واحفظ خطواته الأولى، ثم استعمل القائمة للتأكد حين يسمح الوقت.",
+   "text_en": "In an emergency there is no time to flip through pages. Learn Section 3 on the ground: understand the logic of each procedure and memorize its first steps, then use the checklist to confirm when time allows."
   },
   {
    "type": "check",
    "q_ar": "تريد أن تعرف هل يسمح ارتفاع المطار وحرارة اليوم بالإقلاع من مدرج قصير، وهل يجوز تحميل حقيبة ثقيلة إضافية. أي قسمين تفتح؟",
-   "a_ar": "القسم 5 للأداء ومسافات الإقلاع، والقسم 6 لحساب الوزن والاتزان وحدود الأمتعة، مع التأكد من الوزن الأقصى في القسم 2."
+   "q_en": "You want to know whether the airport elevation and today's temperature allow a takeoff from a short runway, and whether you may load an extra heavy bag. Which two sections do you open?",
+   "a_ar": "القسم 5 للأداء ومسافات الإقلاع، والقسم 6 لحساب الوزن والاتزان وحدود الأمتعة، مع التأكد من الوزن الأقصى في القسم 2.",
+   "a_en": "Section 5 for performance and takeoff distances, and Section 6 to calculate weight and balance and check baggage limits, while confirming the maximum weight in Section 2."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الطيران بأرقام دليل معلومات أو دليل طائرة أخرى.\n\nثانياً: تجاهل القسم 9، فتفوتك حدود جهاز مركّب.\n\nثالثاً: الثقة بأرقام القسم 5 كما هي؛ هي لطائرة جديدة وطيار ماهر، فأضف هامشاً.\n\nرابعاً: حفظ القائمة المختصرة دون فهم الشرح الموسع."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الطيران بأرقام دليل معلومات أو دليل طائرة أخرى.\n\nثانياً: تجاهل القسم 9، فتفوتك حدود جهاز مركّب.\n\nثالثاً: الثقة بأرقام القسم 5 كما هي؛ هي لطائرة جديدة وطيار ماهر، فأضف هامشاً.\n\nرابعاً: حفظ القائمة المختصرة دون فهم الشرح الموسع.",
+   "text_en": "First: flying with numbers from an Information Manual or another airplane's manual.\n\nSecond: ignoring Section 9, so you miss the limitations of installed equipment.\n\nThird: trusting Section 5 numbers as they are; they are for a new airplane and a skilled pilot, so add a margin.\n\nFourth: memorizing the abbreviated checklist without understanding the amplified explanation."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "قد تشترط سلطة الطيران المحلية نسخة معتمدة من الدليل أو ترجمة أو ملحقاً وطنياً. ارجع إلى أنظمة سلطة الطيران المدني العراقية لطائرة مسجلة في العراق."
+   "title_en": "Outside the United States",
+   "text": "قد تشترط سلطة الطيران المحلية نسخة معتمدة من الدليل أو ترجمة أو ملحقاً وطنياً. ارجع إلى أنظمة سلطة الطيران المدني العراقية لطائرة مسجلة في العراق.",
+   "text_en": "The local aviation authority may require an approved copy of the manual, a translation or a national supplement. For an airplane registered in Iraq, refer to the regulations of the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "دليل تشغيل الطيار مرتب في تسعة أقسام قياسية: عام، والحدود، والطوارئ، والإجراءات العادية، والأداء، والوزن والاتزان (Weight and balance)، والأنظمة، والخدمة، والملاحق. في 172S هو الدليل المعتمد لطائرتك ويجب أن يكون على متنها. ودليل المعلومات للدراسة فقط، وأرقام هذا الموقع منه، فلا تشغّل بها."
+   "heading_en": "Summary",
+   "text": "دليل تشغيل الطيار مرتب في تسعة أقسام قياسية: عام، والحدود، والطوارئ، والإجراءات العادية، والأداء، والوزن والاتزان (Weight and balance)، والأنظمة، والخدمة، والملاحق. في 172S هو الدليل المعتمد لطائرتك ويجب أن يكون على متنها. ودليل المعلومات للدراسة فقط، وأرقام هذا الموقع منه، فلا تشغّل بها.",
+   "text_en": "The Pilot's Operating Handbook is organized into nine standard sections: General, Limitations, Emergency Procedures, Normal Procedures, Performance, Weight and Balance, Systems, Servicing and Supplements. In the 172S it is the approved manual for your airplane and must be on board. The Information Manual is for study only, and this website's numbers come from it, so do not operate by them."
   }
  ],
  "key_terms": [
@@ -142,58 +183,98 @@
  "quiz": [
   {
    "q_ar": "أي قسم من الدليل يحوي حدود السرعة والوزن الأقصى ومدى مركز الثقل، وهو معتمد من FAA؟",
+   "q_en": "Which section of the manual contains the airspeed limits, the maximum weight and the center of gravity range, and is FAA approved?",
    "choices_ar": [
     "القسم 1: عام",
     "القسم 2: الحدود",
     "القسم 4: الإجراءات العادية",
     "القسم 7: وصف الأنظمة"
    ],
+   "choices_en": [
+    "Section 1: General",
+    "Section 2: Limitations",
+    "Section 4: Normal Procedures",
+    "Section 7: Systems Description"
+   ],
    "answer": 1,
-   "explain_ar": "القسم 2 يجمع الحدود التي يجب الالتزام بها، ومنها السرعات والأوزان ومركز الثقل وحدود المحرك واللوحات. القسم 1 وصف عام، والقسم 4 إجراءات، والقسم 7 شرح للأنظمة."
+   "explain_ar": "القسم 2 يجمع الحدود التي يجب الالتزام بها، ومنها السرعات والأوزان ومركز الثقل وحدود المحرك واللوحات. القسم 1 وصف عام، والقسم 4 إجراءات، والقسم 7 شرح للأنظمة.",
+   "explain_en": "Section 2 gathers the limitations that must be complied with, including speeds, weights, center of gravity, engine limits and placards. Section 1 is a general description, Section 4 contains procedures, and Section 7 explains the systems."
   },
   {
    "q_ar": "ركّب المالك طياراً آلياً اختيارياً في طائرتك. أين تجد حدوده وإجراءاته؟",
+   "q_en": "The owner has installed an optional autopilot in your airplane. Where do you find its limitations and procedures?",
    "choices_ar": [
     "القسم 3: إجراءات الطوارئ",
     "القسم 8: الخدمة والصيانة",
     "لا يحتاج حدوداً لأنه اختياري",
     "القسم 9: الملاحق"
    ],
+   "choices_en": [
+    "Section 3: Emergency Procedures",
+    "Section 8: Service and Maintenance",
+    "It needs no limitations because it is optional",
+    "Section 9: Supplements"
+   ],
    "answer": 3,
-   "explain_ar": "لكل جهاز اختياري أو تعديل مركّب ملحق في القسم 9، وحدوده وإجراءاته تضاف إلى الأقسام الأساسية أو تحل محل أجزاء منها."
+   "explain_ar": "لكل جهاز اختياري أو تعديل مركّب ملحق في القسم 9، وحدوده وإجراءاته تضاف إلى الأقسام الأساسية أو تحل محل أجزاء منها.",
+   "explain_en": "Every optional piece of equipment or installed modification has a supplement in Section 9, and its limitations and procedures are added to the basic sections or replace parts of them."
   },
   {
    "q_ar": "لماذا لا يصلح دليل المعلومات للتشغيل؟",
+   "q_en": "Why is the Information Manual not suitable for operation?",
    "choices_ar": [
     "لأنه لا يخص طائرة بعينها ولا يُضمن أنه محدّث",
     "لأنه مكتوب بلغة غير الإنجليزية",
     "لأنه لا يحوي أي سرعات",
     "لأن قراءته ممنوعة على الطلاب"
    ],
+   "choices_en": [
+    "Because it does not belong to a specific airplane and is not guaranteed to be up to date",
+    "Because it is written in a language other than English",
+    "Because it contains no speeds",
+    "Because students are not allowed to read it"
+   ],
    "answer": 0,
-   "explain_ar": "دليل المعلومات نسخة عامة للدراسة، فلا يحمل الوزن الفارغ والمعدات والملاحق الخاصة بطائرتك، ولا يُضمن أنه يتضمن آخر المراجعات."
+   "explain_ar": "دليل المعلومات نسخة عامة للدراسة، فلا يحمل الوزن الفارغ والمعدات والملاحق الخاصة بطائرتك، ولا يُضمن أنه يتضمن آخر المراجعات.",
+   "explain_en": "The Information Manual is a general copy for study, so it does not contain your airplane's empty weight, equipment and supplements, and it is not guaranteed to include the latest revisions."
   },
   {
    "q_ar": "حسبت مسافة الإقلاع من القسم 5 فوجدتها قريبة جداً من طول المدرج المتاح. ما القرار الأحكم؟",
+   "q_en": "You calculated the takeoff distance from Section 5 and found it very close to the available runway length. What is the wisest decision?",
    "choices_ar": [
     "الإقلاع لأن الرقم المحسوب يسمح",
     "إضافة هامش أمان لأن الأرقام لطائرة جديدة وطيار ماهر، وإعادة التخطيط",
     "تجاهل القسم 5 والاعتماد على الخبرة",
     "استعمال دليل طائرة أخرى بأرقام أفضل"
    ],
+   "choices_en": [
+    "Take off, because the calculated number allows it",
+    "Add a safety margin, because the numbers are for a new airplane and a skilled pilot, and replan",
+    "Ignore Section 5 and rely on experience",
+    "Use another airplane's manual with better numbers"
+   ],
    "answer": 1,
-   "explain_ar": "أرقام الأداء حُسبت في ظروف اختبار مثالية. طائرة مستعملة وطيار عادي يحتاجان مسافة أطول، فالرقم القريب من حد المدرج يعني إعادة التخطيط: وزن أقل، أو وقت أبرد، أو مدرج أطول."
+   "explain_ar": "أرقام الأداء حُسبت في ظروف اختبار مثالية. طائرة مستعملة وطيار عادي يحتاجان مسافة أطول، فالرقم القريب من حد المدرج يعني إعادة التخطيط: وزن أقل، أو وقت أبرد، أو مدرج أطول.",
+   "explain_en": "Performance numbers were calculated under ideal test conditions. A used airplane and an average pilot need a longer distance, so a number close to the runway limit means replanning: less weight, a cooler time of day, or a longer runway."
   },
   {
    "q_ar": "أين تجد سبب كل خطوة في قائمة الإجراءات العادية؟",
+   "q_en": "Where do you find the reason for each step in the normal procedures checklist?",
    "choices_ar": [
     "في القائمة المختصرة نفسها",
     "في القسم 6: الوزن والاتزان",
     "في الشرح الموسع ضمن القسم 4",
     "في القسم 8: الخدمة والصيانة"
    ],
+   "choices_en": [
+    "In the abbreviated checklist itself",
+    "In Section 6: Weight and Balance",
+    "In the amplified explanation within Section 4",
+    "In Section 8: Service and Maintenance"
+   ],
    "answer": 2,
-   "explain_ar": "القائمة المختصرة تذكّرك بالخطوات، أما الشرح الموسع في القسم 4 فيبين سببها وتفاصيلها، ولذلك يُقرأ على الأرض قبل الطيران."
+   "explain_ar": "القائمة المختصرة تذكّرك بالخطوات، أما الشرح الموسع في القسم 4 فيبين سببها وتفاصيلها، ولذلك يُقرأ على الأرض قبل الطيران.",
+   "explain_en": "The abbreviated checklist reminds you of the steps, while the amplified explanation in Section 4 gives their reasons and details, which is why it is read on the ground before flight."
   }
  ],
  "sources": [

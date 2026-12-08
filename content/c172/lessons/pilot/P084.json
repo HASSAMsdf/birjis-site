@@ -18,48 +18,75 @@
   "أن يتحكم في ميل الأنف إلى الارتفاع والانعراج نحو اليسار عند إضافة القدرة الكاملة.",
   "أن يحافظ على مسار آمن بجانب المدرج ويتواصل مع المراقبة أو الحركة الأخرى."
  ],
+ "objectives_en": [
+  "List the situations that call for a go-around, and make the decision early and without hesitation.",
+  "Apply the go-around order: power, then attitude, then configuration.",
+  "Describe the flap and airspeed sequence for a balked landing in the 172S as the IM summarizes it.",
+  "Control the nose's tendency to pitch up and yaw to the left when full power is added.",
+  "Maintain a safe path to the side of the runway and communicate with the tower or other traffic."
+ ],
  "summary_ar": "متى وكيف تقطع الاقتراب وتعيد المحاولة في سيسنا 172S: القرار المبكر، والقدرة الكاملة أولاً ثم الوضع ثم التهيئة، وتسلسل القلابات والسرعات في الهبوط المرفوض، والتحكم في ميل الأنف والانعراج، والمسار بجانب المدرج، والأخطاء الشائعة.",
+ "summary_en": "When and how to discontinue the approach and go around in the Cessna 172S: an early decision, full power first, then attitude, then configuration, the flap and airspeed sequence for a balked landing, controlling the pitch-up and the yaw, the path to the side of the runway, and the common mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "أنت في الاقتراب النهائي القصير، وطائرة أخرى تدخل المدرج فجأة. أو اقترابك غير مستقر، أو ارتدت الطائرة بعد ملامسة قاسية. في هذه اللحظة لا يحتاج الموقف مهارة نادرة، بل قراراً سريعاً وتسلسلاً محفوظاً. إعادة المحاولة (Go-around) أو الهبوط المرفوض (Balked landing) ليست فشلاً؛ هي أداة أمان يجب أن تكون جاهزة في كل هبوط.\n\nمهمة ACS (Area IV, Task N) تطلب قراراً في وقته، وقدرة الإقلاع فوراً، والانتقال إلى وضع الصعود بسرعة أفضل زاوية أو أفضل معدل حسب الحاجة، وسحب القلابات في الوقت المناسب، والحفاظ على المسار، والالتزام بتعليمات المراقبة واستعمال قائمة الفحص. نعتمد AFH الفصل 9 وIM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "أنت في الاقتراب النهائي القصير، وطائرة أخرى تدخل المدرج فجأة. أو اقترابك غير مستقر، أو ارتدت الطائرة بعد ملامسة قاسية. في هذه اللحظة لا يحتاج الموقف مهارة نادرة، بل قراراً سريعاً وتسلسلاً محفوظاً. إعادة المحاولة (Go-around) أو الهبوط المرفوض (Balked landing) ليست فشلاً؛ هي أداة أمان يجب أن تكون جاهزة في كل هبوط.\n\nمهمة ACS (Area IV, Task N) تطلب قراراً في وقته، وقدرة الإقلاع فوراً، والانتقال إلى وضع الصعود بسرعة أفضل زاوية أو أفضل معدل حسب الحاجة، وسحب القلابات في الوقت المناسب، والحفاظ على المسار، والالتزام بتعليمات المراقبة واستعمال قائمة الفحص. نعتمد AFH الفصل 9 وIM، بكلماتنا.",
+   "text_en": "You are on short final, and another airplane suddenly enters the runway. Or your approach is unstabilized, or the airplane bounced after a hard touchdown. At this moment the situation does not call for rare skill, but for a quick decision and a memorized sequence. A go-around, or balked landing, is not a failure; it is a safety tool that must be ready on every landing.\n\nThe ACS task (Area IV, Task N) requires a timely decision, takeoff power immediately, a transition to the climb attitude at the best angle-of-climb or best rate-of-climb speed as appropriate, flap retraction at the right time, maintaining the flight path, and compliance with ATC instructions and use of the checklist. We rely on AFH Chapter 9 and the IM, in our own words."
   },
   {
    "type": "text",
    "heading": "متى تعيد المحاولة؟",
-   "text": "أعد المحاولة إذا لم تكن مستقراً عند البوابة التي حددتها (الدرس P085)، أو كان المدرج مشغولاً بطائرة أو مركبة أو حيوان، أو طلبت المراقبة ذلك، أو تجاوزت نقطة القرار وأنت ما زلت تطفو، أو ارتدت الطائرة ارتداداً كبيراً، أو صادفت هبّات أو ريحاً مستعرضة أكبر من قدرتك. والقاعدة الأهم: أي شك يعني إعادة المحاولة.\n\nيؤكد AFH أن القرار المبكر أفضل. كلما تأخرت قلّ ارتفاعك وسرعتك وصار الانتقال إلى الصعود أصعب. والتردد بين الهبوط وإعادة المحاولة أسوأ من أي قرار منهما."
+   "heading_en": "When do you go around?",
+   "text": "أعد المحاولة إذا لم تكن مستقراً عند البوابة التي حددتها (الدرس P085)، أو كان المدرج مشغولاً بطائرة أو مركبة أو حيوان، أو طلبت المراقبة ذلك، أو تجاوزت نقطة القرار وأنت ما زلت تطفو، أو ارتدت الطائرة ارتداداً كبيراً، أو صادفت هبّات أو ريحاً مستعرضة أكبر من قدرتك. والقاعدة الأهم: أي شك يعني إعادة المحاولة.\n\nيؤكد AFH أن القرار المبكر أفضل. كلما تأخرت قلّ ارتفاعك وسرعتك وصار الانتقال إلى الصعود أصعب. والتردد بين الهبوط وإعادة المحاولة أسوأ من أي قرار منهما.",
+   "text_en": "Go around if you are not stabilized at the gate you set (lesson P085), or the runway is occupied by an aircraft, a vehicle or an animal, or the tower tells you to, or you have passed the decision point while still floating, or the airplane has bounced badly, or you encounter gusts or a crosswind beyond your ability. And the most important rule: any doubt means a go-around.\n\nThe AFH stresses that an early decision is better. The later you are, the lower your altitude and airspeed, and the harder the transition to a climb. Hesitating between landing and going around is worse than either decision."
   },
   {
    "type": "text",
    "heading": "القدرة ثم الوضع ثم التهيئة",
-   "text": "القدرة أولاً. ادفع الخانق إلى القدرة الكاملة بسلاسة وبلا تردد. في 172S بمحركها IO-360-L2A ذي الحقن، الخليط يكون كما تطلب قائمة ما قبل الهبوط (غنياً عادة) فتتوفر القدرة فوراً.\n\nالوضع ثانياً. مع القدرة الكاملة والموازنة المضبوطة للاقتراب والقلابات النازلة، يميل الأنف إلى الارتفاع بقوة. أمسك المقود بضغط أمامي حازم، وضع الأنف على وضع يوقف النزول ثم يبدأ صعوداً معتدلاً. وفي الوقت نفسه يزداد ميل الطائرة إلى الانعراج نحو اليسار بسبب ميول الانعطاف لليسار (الدرس P014)، فاضغط الدواسة اليمنى لتبقى الكرة في الوسط. ثم اضبط لسان الموازنة (Trim tab, ATA 27) لتخفف الضغط عن يدك.\n\nالتهيئة ثالثاً. القلابات (Flaps, ATA 27) الكاملة تصنع مقاومة كبيرة، فتقلَّل على مراحل لا دفعة واحدة. السحب الكامل المفاجئ يقلل الرفع فجأة، فقد تهبط الطائرة نحو الأرض وهي قريبة منها."
+   "heading_en": "Power, then attitude, then configuration",
+   "text": "القدرة أولاً. ادفع الخانق إلى القدرة الكاملة بسلاسة وبلا تردد. في 172S بمحركها IO-360-L2A ذي الحقن، الخليط يكون كما تطلب قائمة ما قبل الهبوط (غنياً عادة) فتتوفر القدرة فوراً.\n\nالوضع ثانياً. مع القدرة الكاملة والموازنة المضبوطة للاقتراب والقلابات النازلة، يميل الأنف إلى الارتفاع بقوة. أمسك المقود بضغط أمامي حازم، وضع الأنف على وضع يوقف النزول ثم يبدأ صعوداً معتدلاً. وفي الوقت نفسه يزداد ميل الطائرة إلى الانعراج نحو اليسار بسبب ميول الانعطاف لليسار (الدرس P014)، فاضغط الدواسة اليمنى لتبقى الكرة في الوسط. ثم اضبط لسان الموازنة (Trim tab, ATA 27) لتخفف الضغط عن يدك.\n\nالتهيئة ثالثاً. القلابات (Flaps, ATA 27) الكاملة تصنع مقاومة كبيرة، فتقلَّل على مراحل لا دفعة واحدة. السحب الكامل المفاجئ يقلل الرفع فجأة، فقد تهبط الطائرة نحو الأرض وهي قريبة منها.",
+   "text_en": "Power first. Advance the throttle to full power smoothly and without hesitation. In the 172S, with its fuel-injected IO-360-L2A engine, the mixture is set as the before-landing checklist requires (usually rich), so full power is available immediately.\n\nAttitude second. With full power, the trim set for the approach and the flaps down, the nose tends to pitch up strongly. Hold the yoke with firm forward pressure, and put the nose in an attitude that stops the descent and then starts a moderate climb. At the same time the airplane's tendency to yaw to the left increases because of the left-turning tendencies (lesson P014), so press the right rudder pedal to keep the ball centered. Then retrim with the trim tab (ATA 27) to relieve the pressure on your hand.\n\nConfiguration third. Full flaps create a lot of drag, so they are reduced in stages, not all at once. Retracting them fully all at once reduces lift abruptly, so the airplane may sink toward the ground while it is close to it."
   },
   {
    "type": "steps",
    "title": "الهبوط المرفوض في 172S كما يلخصه IM (بكلماتنا؛ المرجع قائمة POH لطائرتك)",
+   "title_en": "The balked landing in the 172S as the IM summarizes it (in our own words; the reference is your airplane's POH checklist)",
    "items": [
     "الخانق إلى القدرة الكاملة.",
     "القلابات إلى {{fact:flaps.setting_20}} فور إضافة القدرة.",
     "الصعود بسرعة {{fact:speed.balked_landing}}.",
     "إن كانت أمامك عوائق، القلابات إلى {{fact:flaps.setting_10}} مع سرعة آمنة حتى تتجاوزها.",
     "بعد ارتفاع آمن وسرعة كافية حسب POH، اسحب القلابات كاملة بحذر، ثم دع الطائرة تتسارع إلى سرعة الصعود العادية."
+   ],
+   "items_en": [
+    "Throttle to full power.",
+    "Flaps to {{fact:flaps.setting_20}} as soon as power is added.",
+    "Climb at {{fact:speed.balked_landing}}.",
+    "If there are obstacles ahead, flaps to {{fact:flaps.setting_10}} at a safe airspeed until you clear them.",
+    "After reaching a safe altitude and sufficient airspeed according to the POH, retract the flaps fully with care, then let the airplane accelerate to the normal climb speed."
    ]
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "السرعات المرجعية",
-   "text": "بعد سحب القلابات يذكر IM سرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} عند مستوى البحر، وسرعة أفضل زاوية صعود (Best angle-of-climb speed, VX) {{fact:speed.vx_sl}} إن احتجت تجاوز عائق. هذه الأرقام من IM للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi."
+   "title_en": "Reference speeds",
+   "text": "بعد سحب القلابات يذكر IM سرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} عند مستوى البحر، وسرعة أفضل زاوية صعود (Best angle-of-climb speed, VX) {{fact:speed.vx_sl}} إن احتجت تجاوز عائق. هذه الأرقام من IM للتدريب فقط، والمرجع POH طائرتك، خصوصاً طائرات G1000 NXi.",
+   "text_en": "After the flaps are retracted, the IM gives the best rate-of-climb speed (VY) as {{fact:speed.vy_sl}} at sea level, and the best angle-of-climb speed (VX) as {{fact:speed.vx_sl}} if you need to clear an obstacle. These numbers from the IM are for training only, and the reference is your airplane's POH, especially for G1000 NXi airplanes."
   },
   {
    "type": "text",
    "heading": "المسار والاتصال",
-   "text": "بعد أن يستقر الصعود، ابتعد قليلاً إلى جانب المدرج كما يوصي AFH، خصوصاً إن كان السبب طائرة على المدرج أو تقلع منه. هكذا تراها ولا تصعد فوقها مباشرة. ثم تابع دائرة المطار (Traffic pattern) أو تعليمات المراقبة.\n\nالطيران قبل الكلام: أكمل القدرة والوضع والتهيئة أولاً، ثم أبلغ المراقبة أو حركة المطار أنك تعيد المحاولة. وفي لوحة NXi يوجد زر GA بجانب الخانق: يضع مرشد الطيران (Flight director, FD) في نمط إعادة المحاولة ليعرض وضع صعود، لكنه لا يضيف القدرة؛ القدرة بيدك دائماً."
+   "heading_en": "Flight path and communication",
+   "text": "بعد أن يستقر الصعود، ابتعد قليلاً إلى جانب المدرج كما يوصي AFH، خصوصاً إن كان السبب طائرة على المدرج أو تقلع منه. هكذا تراها ولا تصعد فوقها مباشرة. ثم تابع دائرة المطار (Traffic pattern) أو تعليمات المراقبة.\n\nالطيران قبل الكلام: أكمل القدرة والوضع والتهيئة أولاً، ثم أبلغ المراقبة أو حركة المطار أنك تعيد المحاولة. وفي لوحة NXi يوجد زر GA بجانب الخانق: يضع مرشد الطيران (Flight director, FD) في نمط إعادة المحاولة ليعرض وضع صعود، لكنه لا يضيف القدرة؛ القدرة بيدك دائماً.",
+   "text_en": "Once the climb is established, move slightly to the side of the runway as the AFH recommends, especially if the reason is an airplane on the runway or taking off from it. That way you can see it and you do not climb directly above it. Then continue in the traffic pattern or follow the tower's instructions.\n\nAviate before you communicate: complete power, attitude and configuration first, then tell the tower, or the other traffic at the airport, that you are going around. In the NXi panel there is a GA button next to the throttle: it puts the flight director (FD) in go-around mode to display a climb attitude, but it does not add power; power is always up to you."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ودفة الارتفاع ولسان موازنتها ودفة الاتجاه",
+   "label_en": "Show on the airplane: the flaps, the elevator and its trim tab, and the rudder",
    "parts": [
     "wing_flaps",
     "elevator",
@@ -72,6 +99,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق وزر GA وذراع القلابات وعجلة الموازنة وشريط السرعة ومؤشر الموقف",
+   "label_en": "Show in the cockpit: the throttle, GA button, flap lever, trim wheel, airspeed tape and attitude indicator",
    "panel": "nxi",
    "hotspots": [
     "throttle",
@@ -86,22 +114,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "لا ترفع الأنف أكثر من اللازم",
-   "text": "الخطر الأكبر في إعادة المحاولة أن يرتفع الأنف كثيراً والقلابات ما زالت نازلة والسرعة منخفضة، فتقترب من الانهيار الهوائي (Stall) قرب الأرض. وانهيار في هذا الوضع مع الانعراج قد يتحول إلى دوران لولبي غير مقصود (الدرس P017). راقب السرعة والوضع معاً، وأمسك الأنف بحزم، ولا تسحب القلابات كاملة قبل ارتفاع آمن وسرعة كافية."
+   "title_en": "Do not raise the nose more than necessary",
+   "text": "الخطر الأكبر في إعادة المحاولة أن يرتفع الأنف كثيراً والقلابات ما زالت نازلة والسرعة منخفضة، فتقترب من الانهيار الهوائي (Stall) قرب الأرض. وانهيار في هذا الوضع مع الانعراج قد يتحول إلى دوران لولبي غير مقصود (الدرس P017). راقب السرعة والوضع معاً، وأمسك الأنف بحزم، ولا تسحب القلابات كاملة قبل ارتفاع آمن وسرعة كافية.",
+   "text_en": "The greatest danger in a go-around is for the nose to rise too far while the flaps are still down and the airspeed is low, bringing you close to a stall near the ground. A stall in this situation, combined with yaw, can turn into an inadvertent spin (lesson P017). Watch the airspeed and the attitude together, hold the nose firmly, and do not retract the flaps fully before reaching a safe altitude and sufficient airspeed."
   },
   {
    "type": "check",
    "q_ar": "دفعت الخانق إلى القدرة الكاملة في إعادة المحاولة، فارتفع الأنف بسرعة وانحرفت الطائرة نحو اليسار. ما التصحيح؟",
-   "a_ar": "ضغط أمامي حازم على المقود لإبقاء الأنف على وضع الصعود المعتدل، ودواسة يمنى لإعادة الكرة إلى الوسط، ثم ضبط الموازنة. وبعدها تكمل تقليل القلابات على مراحل."
+   "q_en": "You advanced the throttle to full power for a go-around, and the nose rose quickly and the airplane yawed to the left. What is the correction?",
+   "a_ar": "ضغط أمامي حازم على المقود لإبقاء الأنف على وضع الصعود المعتدل، ودواسة يمنى لإعادة الكرة إلى الوسط، ثم ضبط الموازنة. وبعدها تكمل تقليل القلابات على مراحل.",
+   "a_en": "Firm forward pressure on the yoke to hold the nose in a moderate climb attitude, and right rudder to bring the ball back to center, then adjust the trim. After that, continue reducing the flaps in stages."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "التأخر في القرار ومحاولة إنقاذ هبوط سيئ. وإضافة قدرة ناقصة. ورفع الأنف كثيراً، أو تركه منخفضاً فتلمس الطائرة المدرج مرة أخرى. وسحب القلابات دفعة واحدة. ونسيان الدواسة اليمنى فتنحرف الطائرة. ونسيان الموازنة فيتعب الطيار ويفقد دقة الوضع. والانشغال بالراديو قبل استقرار الصعود. ونسيان سحب القلابات المتبقية لاحقاً."
+   "heading_en": "Common mistakes",
+   "text": "التأخر في القرار ومحاولة إنقاذ هبوط سيئ. وإضافة قدرة ناقصة. ورفع الأنف كثيراً، أو تركه منخفضاً فتلمس الطائرة المدرج مرة أخرى. وسحب القلابات دفعة واحدة. ونسيان الدواسة اليمنى فتنحرف الطائرة. ونسيان الموازنة فيتعب الطيار ويفقد دقة الوضع. والانشغال بالراديو قبل استقرار الصعود. ونسيان سحب القلابات المتبقية لاحقاً.",
+   "text_en": "Deciding late and trying to save a bad landing. Adding too little power. Raising the nose too far, or leaving it low so the airplane touches the runway again. Retracting the flaps all at once. Forgetting right rudder, so the airplane veers. Forgetting to trim, so the pilot tires and loses attitude precision. Getting busy with the radio before the climb is established. Forgetting to retract the remaining flaps later."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "إعادة المحاولة قرار أمان مبكر لا اعتراف بالفشل. رتّبها في ذهنك قبل كل هبوط: القدرة الكاملة، ثم الوضع بضغط أمامي ودواسة يمنى، ثم القلابات على مراحل والسرعة التي في POH، ثم الموازنة، ثم المسار بجانب المدرج والاتصال. والمرجع دائماً قائمة POH لطائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "إعادة المحاولة قرار أمان مبكر لا اعتراف بالفشل. رتّبها في ذهنك قبل كل هبوط: القدرة الكاملة، ثم الوضع بضغط أمامي ودواسة يمنى، ثم القلابات على مراحل والسرعة التي في POH، ثم الموازنة، ثم المسار بجانب المدرج والاتصال. والمرجع دائماً قائمة POH لطائرتك ومدربك.",
+   "text_en": "A go-around is an early safety decision, not an admission of failure. Rehearse it in your mind before every landing: full power, then attitude with forward pressure and right rudder, then the flaps in stages and the airspeed from the POH, then trim, then the path to the side of the runway and communication. Your references are always your airplane's POH checklist and your instructor."
   }
  ],
  "key_terms": [
@@ -149,58 +185,98 @@
  "quiz": [
   {
    "q_ar": "ما الترتيب الصحيح لعناصر إعادة المحاولة كما يشرحه AFH؟",
+   "q_en": "What is the correct order of the go-around elements as the AFH explains it?",
    "choices_ar": [
     "القلابات، ثم القدرة، ثم الاتصال",
     "الاتصال، ثم القدرة، ثم الوضع",
     "القدرة، ثم الوضع، ثم التهيئة",
     "الوضع، ثم القلابات كاملة، ثم القدرة"
    ],
+   "choices_en": [
+    "Flaps, then power, then communication",
+    "Communication, then power, then attitude",
+    "Power, then attitude, then configuration",
+    "Attitude, then full flap retraction, then power"
+   ],
    "answer": 2,
-   "explain_ar": "القدرة أولاً لأنها توقف النزول وتعطي الطاقة اللازمة، ثم الوضع الذي يحول الطاقة إلى صعود، ثم التهيئة بتقليل القلابات على مراحل. الاتصال يأتي بعد استقرار الصعود، وسحب القلابات قبل القدرة يُفقد الرفع والطائرة قريبة من الأرض."
+   "explain_ar": "القدرة أولاً لأنها توقف النزول وتعطي الطاقة اللازمة، ثم الوضع الذي يحول الطاقة إلى صعود، ثم التهيئة بتقليل القلابات على مراحل. الاتصال يأتي بعد استقرار الصعود، وسحب القلابات قبل القدرة يُفقد الرفع والطائرة قريبة من الأرض.",
+   "explain_en": "Power comes first because it stops the descent and provides the energy needed, then the attitude that turns that energy into a climb, then the configuration, reducing the flaps in stages. Communication comes after the climb is established, and retracting the flaps before adding power costs lift while the airplane is close to the ground."
   },
   {
    "q_ar": "لماذا لا تُسحب القلابات الكاملة دفعة واحدة عند بداية إعادة المحاولة؟",
+   "q_en": "Why are full flaps not retracted all at once at the start of a go-around?",
    "choices_ar": [
     "لأن الرفع يقل فجأة فقد تهبط الطائرة نحو الأرض وهي قريبة منها",
     "لأن محرك القلابات لا يعمل مع القدرة الكاملة",
     "لأن ذلك يزيد المقاومة",
     "لأن سرعة سحب القلابات أعلى من سرعة إنزالها"
    ],
+   "choices_en": [
+    "Because lift drops suddenly, so the airplane may sink toward the ground while it is close to it",
+    "Because the flap motor does not work at full power",
+    "Because that increases drag",
+    "Because the flaps retract faster than they extend"
+   ],
    "answer": 0,
-   "explain_ar": "القلابات تضيف رفعاً، وسحبها كاملة بسرعة منخفضة يقلل الرفع فجأة فتفقد الطائرة ارتفاعاً. لذلك تُقلل على مراحل بعد إضافة القدرة. وسحبها يقلل المقاومة لا يزيدها."
+   "explain_ar": "القلابات تضيف رفعاً، وسحبها كاملة بسرعة منخفضة يقلل الرفع فجأة فتفقد الطائرة ارتفاعاً. لذلك تُقلل على مراحل بعد إضافة القدرة. وسحبها يقلل المقاومة لا يزيدها.",
+   "explain_en": "The flaps add lift, and retracting them fully at a low airspeed suddenly reduces the lift, so the airplane loses altitude. That is why they are reduced in stages after power is added. Retracting them reduces drag; it does not increase it."
   },
   {
    "q_ar": "عند إضافة القدرة الكاملة والموازنة مضبوطة للاقتراب، ماذا تتوقع؟",
+   "q_en": "When you add full power with the trim set for the approach, what do you expect?",
    "choices_ar": [
     "انخفاض الأنف وانعراج نحو اليمين",
     "لا تغير يُذكر في الوضع",
     "زيادة السرعة فوراً فوق الحد الأقصى للقلابات",
     "ارتفاع الأنف بقوة وانعراج نحو اليسار، فتحتاج ضغطاً أمامياً ودواسة يمنى"
    ],
+   "choices_en": [
+    "The nose drops and the airplane yaws to the right",
+    "No noticeable change in attitude",
+    "An immediate increase in airspeed above the maximum flap speed",
+    "A strong pitch-up and a yaw to the left, so you need forward pressure and right rudder"
+   ],
    "answer": 3,
-   "explain_ar": "الموازنة المضبوطة للاقتراب مع القلابات والقدرة الكاملة ترفع الأنف، وميول الانعطاف لليسار تزيد مع القدرة الكبيرة والسرعة المنخفضة. التصحيح ضغط أمامي ودواسة يمنى ثم إعادة الموازنة."
+   "explain_ar": "الموازنة المضبوطة للاقتراب مع القلابات والقدرة الكاملة ترفع الأنف، وميول الانعطاف لليسار تزيد مع القدرة الكبيرة والسرعة المنخفضة. التصحيح ضغط أمامي ودواسة يمنى ثم إعادة الموازنة.",
+   "explain_en": "Approach trim combined with flaps and full power raises the nose, and the left-turning tendencies increase with high power and low airspeed. The correction is forward pressure and right rudder, then retrimming."
   },
   {
    "q_ar": "أعدت المحاولة لأن طائرة تقلع من المدرج نفسه. أين تطير بعد استقرار الصعود؟",
+   "q_en": "You went around because an airplane is taking off from the same runway. Where do you fly once the climb is established?",
    "choices_ar": [
     "فوق خط منتصف المدرج تماماً لتبقى على المسار",
     "إلى جانب المدرج قليلاً لترى الطائرة الأخرى ولا تصعد فوقها",
     "انعطاف حاد فوري بعيداً عن المطار",
     "تنزل تحت ارتفاع الطائرة الأخرى لتتجاوزها"
    ],
+   "choices_en": [
+    "Exactly over the runway centerline, to stay on the path",
+    "Slightly to the side of the runway, so you can see the other airplane and do not climb above it",
+    "An immediate steep turn away from the airport",
+    "Descend below the other airplane's altitude to pass it"
+   ],
    "answer": 1,
-   "explain_ar": "يوصي AFH بالابتعاد قليلاً إلى جانب المدرج بعد استقرار الصعود حتى ترى الحركة الأخرى ولا تكون فوقها مباشرة. الانعطاف الحاد بسرعة منخفضة وقرب الأرض خطر، والنزول نحو طائرة أخرى خطر أكبر."
+   "explain_ar": "يوصي AFH بالابتعاد قليلاً إلى جانب المدرج بعد استقرار الصعود حتى ترى الحركة الأخرى ولا تكون فوقها مباشرة. الانعطاف الحاد بسرعة منخفضة وقرب الأرض خطر، والنزول نحو طائرة أخرى خطر أكبر.",
+   "explain_en": "The AFH recommends moving slightly to the side of the runway once the climb is established, so you can see the other traffic and are not directly above it. A steep turn at low airspeed close to the ground is dangerous, and descending toward another airplane is even more dangerous."
   },
   {
    "q_ar": "ضغطت زر GA في لوحة NXi. ما الذي يجب أن تفعله بنفسك؟",
+   "q_en": "You pressed the GA button in the NXi panel. What must you do yourself?",
    "choices_ar": [
     "لا شيء، فالزر يضيف القدرة ويسحب القلابات تلقائياً",
     "انتظر حتى يرفع النظام الأنف ثم أضف القدرة",
     "أضف القدرة الكاملة بالخانق وتابع الوضع والقلابات بيدك",
     "اسحب القلابات كاملة لأن الزر يعدّل الموازنة"
    ],
+   "choices_en": [
+    "Nothing, because the button adds power and retracts the flaps automatically",
+    "Wait until the system raises the nose, then add power",
+    "Add full power with the throttle and handle the attitude and the flaps yourself",
+    "Retract the flaps fully, because the button adjusts the trim"
+   ],
    "answer": 2,
-   "explain_ar": "زر GA يضع مرشد الطيران في نمط إعادة المحاولة ليعرض وضع صعود، لكنه لا يحرك الخانق ولا القلابات. في 172S لا يوجد تحكم آلي بالقدرة، فالقدرة والتهيئة مسؤوليتك."
+   "explain_ar": "زر GA يضع مرشد الطيران في نمط إعادة المحاولة ليعرض وضع صعود، لكنه لا يحرك الخانق ولا القلابات. في 172S لا يوجد تحكم آلي بالقدرة، فالقدرة والتهيئة مسؤوليتك.",
+   "explain_en": "The GA button puts the flight director in go-around mode to display a climb attitude, but it does not move the throttle or the flaps. The 172S has no autothrottle, so power and configuration are your responsibility."
   }
  ],
  "sources": [

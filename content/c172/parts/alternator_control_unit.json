@@ -7,8 +7,11 @@
  "name_ar": "وحدة تحكم المولد",
  "name_en": "Alternator control unit (ACU)",
  "function_ar": "وحدة إلكترونية تضبط جهد المولد المتناوب، وتفصله عند الجهد الزائد، وتنبّه الطيار عند انخفاض الجهد.",
+ "function_en": "An electronic unit that regulates the alternator voltage, shuts the alternator off on overvoltage, and alerts the pilot to low voltage.",
  "description_ar": "وحدة تحكم المولد (Alternator control unit, ACU, ATA 24) هي العقل الذي يدير المولد المتناوب. المولد نفسه لا يعرف كم يجب أن يعطي: الوحدة تقيس جهد النظام باستمرار وتغيّر التيار الذي ترسله إلى ملف المجال، فإن زادت الأحمال أو قلّت الدورات رفعت تيار المجال، وإن زاد الجهد خفضته، فيبقى جهد الناقل قرب قيمة النظام {{fact:elec.system}}. ولها وظيفة حماية: إن ارتفع الجهد فوق حد معين، لعطل في المنظم مثلاً، فتحت الوحدة قاطع ALT FIELD فانقطع تيار المجال وتوقف المولد قبل أن يتلف البطارية والأجهزة. ولها وظيفة تنبيه: حسب دليل المعلومات يضيء تنبيه الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}. يشرح PHAK في فصل أنظمة الطائرة ضبط الجهد والحماية من الجهد الزائد، ويشرح كتاب محرك الطائرة في فصل الإشعال والنظم الكهربائية مبدأ التحكم بتيار المجال. ولذلك تطلب قائمة LOW VOLTS في POH عادةً إطفاء نصف ALT، والتأكد أن قاطع ALT FIELD مدفوع، ثم تشغيل ALT مرة واحدة، ولا يُعاد دفع القاطع إن فُصل مرة ثانية. مثال من الساحة: المولد يُفصل مرة بعد مرة في الطيران مع جهد مرتفع قبل كل فصل؛ يفحص الفني الأسلاك والأطراف والأرضي قبل أن يستبدل الوحدة حسب الدليل.",
+ "description_en": "The alternator control unit (ACU, ATA 24) is the brain that runs the alternator. The alternator itself does not know how much it should put out: the unit measures the system voltage continuously and changes the current it sends to the field winding; if the load increases or the RPM drops it raises the field current, and if the voltage rises it lowers it, so the bus voltage stays near the system value of {{fact:elec.system}}. It also has a protection function: if the voltage rises above a set limit, because of a regulator fault for example, the unit opens the ALT FIELD circuit breaker, which cuts off the field current and stops the alternator before it damages the battery and the equipment. And it has a warning function: according to the Information Manual, the low-voltage annunciation comes on when the voltage drops below {{fact:elec.low_volts}}. The PHAK, in its chapter on aircraft systems, explains voltage regulation and overvoltage protection, and the Powerplant Handbook, in its chapter on ignition and electrical systems, explains the principle of controlling the field current. That is why the LOW VOLTS checklist in the POH usually calls for turning off the ALT half of the master switch, checking that the ALT FIELD circuit breaker is in, and then turning ALT on once; the breaker is not reset if it opens a second time. A flight line example: the alternator trips off again and again in flight, with high voltage before each trip; the technician checks the wiring, the terminals and the ground before replacing the unit per the manual.",
  "location_ar": "في حجرة المحرك على الجدار الناري، داخل وحدة توزيع الطاقة أو قربها حسب التجهيز، وتتصل بالمولد وبالمفتاح الرئيسي.",
+ "location_en": "In the engine compartment on the firewall, inside or near the power distribution module depending on the installation; it connects to the alternator and to the master switch.",
  "mesh_nodes": [
   "alternator_control_unit"
  ],
@@ -35,10 +38,21 @@
   "قِس جهد الناقل بالمحرك يعمل بأداة معايرة، وقارنه بما يعرضه عرض المحرك وبحدود دليل الصيانة.",
   "استبدال الوحدة أو ضبطها حسب بيانات صانع الطائرة فقط؛ لا تُعدَّل قيمها في الساحة."
  ],
+ "inspection_en": [
+  "Inspect the unit's mounting, connectors, wiring and ground: a loose terminal or a weak ground causes fluctuating voltage or nuisance trips.",
+  "For a complaint of high or low voltage or repeated tripping, check in the order the maintenance manual specifies: the belt, the alternator, the wiring and the circuit breaker, then the unit.",
+  "Measure the bus voltage with the engine running using a calibrated meter, and compare it with what the engine display shows and with the maintenance manual limits.",
+  "Replace or adjust the unit only in accordance with the airplane manufacturer's data; do not alter its settings on the flight line."
+ ],
  "pilot_notes_ar": [
   "تنبيه الجهد المنخفض علامة على أن المولد لا يشحن، والجهد المرتفع قبل فصل المولد علامة على عطل في التنظيم؛ اتبع قائمة POH.",
   "اتبع قائمة LOW VOLTS في POH: ALT إلى OFF، وتفقّد قاطع ALT FIELD، ثم ALT إلى ON؛ وإن فُصل القاطع ثانيةً فلا تدفعه، وخفف الأحمال وخطط للهبوط قريباً.",
   "سجّل ما رأيته من قيم الجهد والتيار وتوقيتها، فهي أهم ما يحتاجه الفني لتشخيص العطل."
+ ],
+ "pilot_notes_en": [
+  "A low-voltage annunciation is a sign that the alternator is not charging, and high voltage before the alternator trips off is a sign of a regulation fault; follow the POH checklist.",
+  "Follow the LOW VOLTS checklist in the POH: ALT to OFF, check the ALT FIELD circuit breaker, then ALT to ON; if the breaker opens again, do not reset it, reduce the electrical load and plan to land soon.",
+  "Write down the voltage and current values you saw and when you saw them; they are what the technician needs most to diagnose the fault."
  ],
  "related": [
   "alternator_belt",

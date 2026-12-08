@@ -16,158 +16,312 @@
   "أن يميّز الاحتراق الانفجاري من الاشتعال المسبق ويعدّد طرق الوقاية منهما.",
   "أن يشرح عمل باب الهواء البديل وأثره على القدرة."
  ],
+ "objectives_en": [
+  "Describe the 172S engine: its type, number of cylinders, power and how it is fed with fuel.",
+  "Explain what the throttle controls and how RPM indicates power with a fixed-pitch propeller.",
+  "Explain why the mixture needs leaning as altitude increases, and apply the leaning logic using the exhaust gas temperature indication.",
+  "Distinguish detonation from preignition and list the ways to prevent them.",
+  "Explain how the alternate air door works and its effect on power."
+ ],
  "summary_ar": "محرك سيسنا 172S المكبسي بحقن الوقود: كيف يتحكم الخانق بالقدرة، ولماذا تُفقر الخليط مع الارتفاع وكيف، وما الاحتراق الانفجاري وكيف تتجنبه، ومتى يفتح باب الهواء البديل.",
+ "summary_en": "The fuel-injected reciprocating engine of the Cessna 172S: how the throttle controls power, why and how you lean the mixture as you climb, what detonation is and how to avoid it, and when the alternate air door opens.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "طالب يقلع من مطار مرتفع في يوم حار، والخليط (Mixture) غني كما اعتاد عند مستوى البحر. المحرك يعطي دورات أقل من المتوقع، والطائرة تتسارع ببطء. وطالب آخر يُفقر الخليط كثيراً في صعود طويل بالقدرة الكاملة، فترتفع حرارة الأسطوانات. في الحالتين الطائرة سليمة، لكن استعمال الذراعين كان خاطئاً.\n\nنشرح هنا المحرك وأداتي التحكم الرئيسيتين، الخانق (Throttle) والخليط، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "طالب يقلع من مطار مرتفع في يوم حار، والخليط (Mixture) غني كما اعتاد عند مستوى البحر. المحرك يعطي دورات أقل من المتوقع، والطائرة تتسارع ببطء. وطالب آخر يُفقر الخليط كثيراً في صعود طويل بالقدرة الكاملة، فترتفع حرارة الأسطوانات. في الحالتين الطائرة سليمة، لكن استعمال الذراعين كان خاطئاً.\n\nنشرح هنا المحرك وأداتي التحكم الرئيسيتين، الخانق (Throttle) والخليط، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "A student takes off from a high-elevation airport on a hot day with the mixture full rich, as the student is used to at sea level. The engine develops lower RPM than expected, and the airplane accelerates slowly. Another student leans the mixture too much during a long climb at full power, and the cylinder temperatures rise. In both cases the airplane is sound, but the two levers were used incorrectly.\n\nHere we explain the engine and its two main controls, the throttle and the mixture, relying on Chapter 7 of the PHAK and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "المحرك",
-   "text": "في 172S محرك مكبسي (Reciprocating engine) طرازه {{fact:engine.model}}، فيه {{fact:engine.cylinders}} أسطوانات متقابلة أفقياً، وسعته {{fact:engine.displacement}}، وقدرته المقننة {{fact:engine.power}} عند {{fact:engine.power_rpm}}. يُبرَّد بالهواء، ويدير المروحة مباشرة بلا علبة تروس، والمروحة ثابتة الخطوة (Fixed-pitch propeller).\n\nيعمل بالدورة الرباعية: سحب الهواء والوقود، ثم الضغط، ثم الاشتعال والتمدد، ثم العادم. ولكل أسطوانة (Cylinder) شمعتا إشعال تغذيهما مصدرا إشعال مستقلان، والتفاصيل في الدرس P022.\n\nوالمحرك بحقن الوقود (Fuel injection): مضخة يديرها المحرك ترسل الوقود إلى وحدة التحكم بالوقود والهواء، فتقيس الوقود حسب كمية الهواء ووضع الخليط، ثم يوزعه صمام توزيع على فوهة عند مدخل كل أسطوانة."
+   "heading_en": "The engine",
+   "text": "في 172S محرك مكبسي (Reciprocating engine) طرازه {{fact:engine.model}}، فيه {{fact:engine.cylinders}} أسطوانات متقابلة أفقياً، وسعته {{fact:engine.displacement}}، وقدرته المقننة {{fact:engine.power}} عند {{fact:engine.power_rpm}}. يُبرَّد بالهواء، ويدير المروحة مباشرة بلا علبة تروس، والمروحة ثابتة الخطوة (Fixed-pitch propeller).\n\nيعمل بالدورة الرباعية: سحب الهواء والوقود، ثم الضغط، ثم الاشتعال والتمدد، ثم العادم. ولكل أسطوانة (Cylinder) شمعتا إشعال تغذيهما مصدرا إشعال مستقلان، والتفاصيل في الدرس P022.\n\nوالمحرك بحقن الوقود (Fuel injection): مضخة يديرها المحرك ترسل الوقود إلى وحدة التحكم بالوقود والهواء، فتقيس الوقود حسب كمية الهواء ووضع الخليط، ثم يوزعه صمام توزيع على فوهة عند مدخل كل أسطوانة.",
+   "text_en": "The 172S has an {{fact:engine.model}} reciprocating engine with {{fact:engine.cylinders}} horizontally opposed cylinders, a displacement of {{fact:engine.displacement}}, and a rated power of {{fact:engine.power}} at {{fact:engine.power_rpm}}. It is air-cooled and drives a fixed-pitch propeller directly, with no gearbox.\n\nIt operates on the four-stroke cycle: intake of air and fuel, then compression, then ignition and expansion (power), then exhaust. Each cylinder has two spark plugs fed by two independent ignition sources; the details are in lesson P022.\n\nThe engine is fuel-injected: an engine-driven pump sends fuel to the fuel/air control unit, which meters the fuel according to the amount of air and the mixture setting; a distribution valve then divides it among the nozzles, one at the intake of each cylinder."
   },
   {
    "type": "diagram",
    "diagram": "engine_layout_io360",
-   "caption": "ترتيب محرك IO-360-L2A: أربع أسطوانات متقابلة أفقياً ووحدة الوقود والهواء وصمام التوزيع."
+   "caption": "ترتيب محرك IO-360-L2A: أربع أسطوانات متقابلة أفقياً ووحدة الوقود والهواء وصمام التوزيع.",
+   "caption_en": "Layout of the IO-360-L2A engine: four horizontally opposed cylinders, the fuel/air control unit and the distribution valve."
   },
   {
    "type": "text",
    "heading": "الخانق",
-   "text": "الخانق ذراع أسود في وسط اللوحة، دفعه إلى الأمام يزيد القدرة، وله حلقة احتكاك تمنعه من التحرك وحده. هو يفتح صماماً في وحدة الوقود والهواء فيدخل هواء أكثر، والوحدة تضيف وقوداً يناسبه.\n\nمع المروحة ثابتة الخطوة تدل الدورات (RPM) على القدرة مباشرة. الخط الأحمر لعداد الدورات {{fact:engine.tach_redline}}. وعلى الأرض بالخانق الكامل يذكر IM أن الدورات الثابتة تكون في المدى {{fact:engine.static_rpm}}؛ فإن رأيت في بداية الإقلاع دورات أقل بوضوح فهذه علامة على مشكلة، وأوقف الإقلاع ما دام المدرج يسمح."
+   "heading_en": "The throttle",
+   "text": "الخانق ذراع أسود في وسط اللوحة، دفعه إلى الأمام يزيد القدرة، وله حلقة احتكاك تمنعه من التحرك وحده. هو يفتح صماماً في وحدة الوقود والهواء فيدخل هواء أكثر، والوحدة تضيف وقوداً يناسبه.\n\nمع المروحة ثابتة الخطوة تدل الدورات (RPM) على القدرة مباشرة. الخط الأحمر لعداد الدورات {{fact:engine.tach_redline}}. وعلى الأرض بالخانق الكامل يذكر IM أن الدورات الثابتة تكون في المدى {{fact:engine.static_rpm}}؛ فإن رأيت في بداية الإقلاع دورات أقل بوضوح فهذه علامة على مشكلة، وأوقف الإقلاع ما دام المدرج يسمح.",
+   "text_en": "The throttle is a black control in the middle of the panel; pushing it forward increases power, and it has a friction lock that keeps it from moving on its own. It opens a valve in the fuel/air control unit to let in more air, and the unit adds the matching amount of fuel.\n\nWith a fixed-pitch propeller, RPM indicates power directly. The tachometer redline is {{fact:engine.tach_redline}}. On the ground at full throttle, the IM states that static RPM should be in the range {{fact:engine.static_rpm}}; if you see clearly lower RPM at the start of the takeoff roll, that is a sign of a problem, and you should abort the takeoff while there is still runway to do so."
   },
   {
    "type": "text",
    "heading": "الخليط ولماذا تُفقره",
-   "text": "ذراع الخليط أحمر، وهو من نوع التحكم الدقيق (Vernier control): فيه زر قفل تضغطه للحركة الكبيرة السريعة، أما التعديل الدقيق في الإفقار (Leaning) فبتدوير المقبض دون ضغط الزر. دفعه كاملاً إلى الأمام يعطي أغنى خليط، وسحبه كاملاً إلى الخلف يقطع الوقود عن الفوهات، وهي الطريقة العادية لإيقاف المحرك.\n\nكلما ارتفعت قلّت كثافة الهواء، فإن بقي الوقود كما هو صار الخليط أغنى من اللازم: تنقص القدرة، ويزيد الاستهلاك، وقد تتسخ الشموع. الإفقار يعيد النسبة الصحيحة بين الوقود والهواء. ويحدث الأمر نفسه على الأرض في مطار مرتفع أو في يوم حار، أي حين يرتفع الارتفاع الكثافي (Density altitude)؛ لذلك قد يطلب POH الإفقار قبل الإقلاع في هذه الحالة.\n\nأما الإفقار الزائد فيرفع حرارة الأسطوانات وقد يسبب خشونة أو احتراقاً انفجارياً، خصوصاً بالقدرة العالية."
+   "heading_en": "The mixture, and why you lean it",
+   "text": "ذراع الخليط أحمر، وهو من نوع التحكم الدقيق (Vernier control): فيه زر قفل تضغطه للحركة الكبيرة السريعة، أما التعديل الدقيق في الإفقار (Leaning) فبتدوير المقبض دون ضغط الزر. دفعه كاملاً إلى الأمام يعطي أغنى خليط، وسحبه كاملاً إلى الخلف يقطع الوقود عن الفوهات، وهي الطريقة العادية لإيقاف المحرك.\n\nكلما ارتفعت قلّت كثافة الهواء، فإن بقي الوقود كما هو صار الخليط أغنى من اللازم: تنقص القدرة، ويزيد الاستهلاك، وقد تتسخ الشموع. الإفقار يعيد النسبة الصحيحة بين الوقود والهواء. ويحدث الأمر نفسه على الأرض في مطار مرتفع أو في يوم حار، أي حين يرتفع الارتفاع الكثافي (Density altitude)؛ لذلك قد يطلب POH الإفقار قبل الإقلاع في هذه الحالة.\n\nأما الإفقار الزائد فيرفع حرارة الأسطوانات وقد يسبب خشونة أو احتراقاً انفجارياً، خصوصاً بالقدرة العالية.",
+   "text_en": "The mixture control is red and is a vernier-type control: it has a lock button that you press for large, quick movements, while fine adjustment during leaning is done by turning the knob without pressing the button. Pushing it fully forward gives the richest mixture, and pulling it fully aft cuts off fuel to the nozzles, which is the normal way to shut down the engine.\n\nThe higher you climb, the lower the air density, so if the fuel flow stays the same, the mixture becomes richer than needed: power drops, fuel consumption rises, and the spark plugs may foul. Leaning restores the correct fuel-air ratio. The same thing happens on the ground at a high-elevation airport or on a hot day, that is, whenever density altitude is high; that is why the POH may call for leaning before takeoff in that situation.\n\nExcessive leaning, on the other hand, raises cylinder temperatures and can cause roughness or detonation, especially at high power."
   },
   {
    "type": "steps",
    "title": "منطق الإفقار في الطيران المستوي (القيم والطريقة المعتمدة في POH طائرتك)",
+   "title_en": "Leaning logic in level flight (the values and method are those approved in your airplane's POH)",
    "items": [
     "اضبط قدرة الإبحار بالخانق، وانتظر حتى تستقر.",
     "أفقر الخليط ببطء بتدوير مقبضه، وراقب حرارة غازات العادم (EGT) على شريط المحرك وهي ترتفع.",
     "توقف حين تبلغ الحرارة أعلاها ثم تبدأ بالانخفاض؛ هذه القمة.",
     "أغنِ الخليط من القمة بالقدر الذي يحدده POH، وتأكد أن المحرك ناعم.",
     "أعد الإفقار بعد كل تغيير كبير في الارتفاع أو القدرة، وأغنِ الخليط قبل زيادة القدرة وأثناء النزول حسب POH."
+   ],
+   "items_en": [
+    "Set cruise power with the throttle and wait for it to stabilize.",
+    "Lean the mixture slowly by turning its knob, and watch the exhaust gas temperature (EGT) rise on the engine indication strip.",
+    "Stop when the temperature reaches its highest point and starts to drop; that is the peak.",
+    "Enrich the mixture from the peak by the amount the POH specifies, and confirm the engine runs smoothly.",
+    "Lean again after every large change in altitude or power, and enrich the mixture before increasing power and during descent, as the POH specifies."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك ونظام السحب ووحدة الوقود والهواء والفوهات",
-   "parts": ["engine_io360", "cylinder_assembly", "induction_air_filter", "air_box", "alternate_air_door", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle"],
+   "label_en": "Show on the airplane: the engine, the induction system, the fuel/air control unit and the nozzles",
+   "parts": [
+    "engine_io360",
+    "cylinder_assembly",
+    "induction_air_filter",
+    "air_box",
+    "alternate_air_door",
+    "fuel_air_control_unit",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "الاحتراق الانفجاري والاشتعال المسبق",
-   "text": "الاحتراق الانفجاري (Detonation) احتراق عنيف غير منتظم لبقية الخليط داخل الأسطوانة بعد الإشعال العادي، فيضرب المكبس ويرفع الحرارة بسرعة. يذكر PHAK من أسبابه: وقود بدرجة أقل من المعتمدة، والخليط الفقير بالقدرة العالية، والحرارة المرتفعة، والصعود الطويل بسرعة منخفضة. الوقاية: الوقود المعتمد، والخليط الغني بالقدرة العالية حسب POH، وسرعة صعود تكفي للتبريد، ومراقبة حرارة الأسطوانات.\n\nالاشتعال المسبق (Preignition) اشتعال الخليط قبل الشرارة بسبب نقطة ساخنة في الأسطوانة. قد يحدث مع الاحتراق الانفجاري، وكلاهما يضر المحرك."
+   "heading_en": "Detonation and preignition",
+   "text": "الاحتراق الانفجاري (Detonation) احتراق عنيف غير منتظم لبقية الخليط داخل الأسطوانة بعد الإشعال العادي، فيضرب المكبس ويرفع الحرارة بسرعة. يذكر PHAK من أسبابه: وقود بدرجة أقل من المعتمدة، والخليط الفقير بالقدرة العالية، والحرارة المرتفعة، والصعود الطويل بسرعة منخفضة. الوقاية: الوقود المعتمد، والخليط الغني بالقدرة العالية حسب POH، وسرعة صعود تكفي للتبريد، ومراقبة حرارة الأسطوانات.\n\nالاشتعال المسبق (Preignition) اشتعال الخليط قبل الشرارة بسبب نقطة ساخنة في الأسطوانة. قد يحدث مع الاحتراق الانفجاري، وكلاهما يضر المحرك.",
+   "text_en": "Detonation is the violent, uncontrolled burning of the remaining mixture inside the cylinder after normal ignition; it hammers the piston and raises temperatures quickly. The PHAK lists among its causes: fuel of a lower grade than approved, a lean mixture at high power, high temperatures, and a long climb at low airspeed. Prevention: the approved fuel, a rich mixture at high power as the POH specifies, a climb airspeed high enough for cooling, and monitoring cylinder temperatures.\n\nPreignition is ignition of the mixture before the spark, caused by a hot spot in the cylinder. It can occur together with detonation, and both damage the engine."
   },
   {
    "type": "text",
    "heading": "الهواء البديل",
-   "text": "يدخل هواء المحرك من مرشح في مقدمة غطاء المحرك إلى صندوق الهواء. إن انسد المرشح، بالجليد مثلاً، ينفتح باب الهواء البديل (Alternate air door) في صندوق الهواء بفعل الشفط، فيدخل هواء من داخل غطاء المحرك. يذكر IM أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}}، وقد تعوضها بالخانق.\n\nلا يوجد في 172S كاربوريتر، فلا جليد كاربوريتر ولا ذراع لتسخينه. أما 172N/P الأقدم فمحركها بكاربوريتر، ولها إجراءاتها في POH الخاص بها."
+   "heading_en": "Alternate air",
+   "text": "يدخل هواء المحرك من مرشح في مقدمة غطاء المحرك إلى صندوق الهواء. إن انسد المرشح، بالجليد مثلاً، ينفتح باب الهواء البديل (Alternate air door) في صندوق الهواء بفعل الشفط، فيدخل هواء من داخل غطاء المحرك. يذكر IM أن القدرة تنقص حينها بنحو {{fact:induction.alt_air_power_loss}} عند كامل الخانق.\n\nلا يوجد في 172S كاربوريتر، فلا جليد كاربوريتر ولا ذراع لتسخينه. أما 172N/P الأقدم فمحركها بكاربوريتر، ولها إجراءاتها في POH الخاص بها.",
+   "text_en": "Engine air enters through a filter at the front of the cowling and flows into the air box. If the filter becomes blocked, by ice for example, the alternate air door in the air box opens by suction and lets in air from inside the cowling. The IM states that power then drops by about {{fact:induction.alt_air_power_loss}} at full throttle.\n\nThe 172S has no carburetor, so there is no carburetor ice and no carburetor heat control. The older 172N/P, however, have carbureted engines, and their procedures are in their own POH."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط وشريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: the throttle, the mixture and the engine indication strip",
    "panel": "nxi",
-   "hotspots": ["throttle", "mixture", "eis_strip"]
+   "hotspots": [
+    "throttle",
+    "mixture",
+    "eis_strip"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: عداد الدورات ومؤشر حرارة العادم",
+   "label_en": "On the analog panel: the tachometer and the exhaust gas temperature gauge",
    "panel": "classic",
-   "hotspots": ["tach", "egt"]
+   "hotspots": [
+    "tach",
+    "egt"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الذراع الصحيح في الوقت الصحيح",
-   "text": "الخانق أسود والخليط أحمر بزر قفل، فالمسهما وانظر قبل أن تحركهما، لأن سحب الخليط بدل الخانق يوقف المحرك. لا تُفقر بالقدرة العالية إلا كما يطلب POH، وإن ظهرت خشونة بعد الإفقار فأغنِ الخليط فوراً. وإن نقصت القدرة في الطيران فتحقق من الخليط ضمن قائمة POH."
+   "title_en": "The right lever at the right time",
+   "text": "الخانق أسود والخليط أحمر بزر قفل، فالمسهما وانظر قبل أن تحركهما، لأن سحب الخليط بدل الخانق يوقف المحرك. لا تُفقر بالقدرة العالية إلا كما يطلب POH، وإن ظهرت خشونة بعد الإفقار فأغنِ الخليط فوراً. وإن نقصت القدرة في الطيران فتحقق من الخليط ضمن قائمة POH.",
+   "text_en": "The throttle is black and the mixture is red with a lock button, so touch them and look before you move them, because pulling the mixture instead of the throttle shuts down the engine. Do not lean at high power except as the POH calls for, and if roughness appears after leaning, enrich the mixture immediately. If power drops in flight, check the mixture as part of the POH checklist."
   },
   {
    "type": "check",
    "q_ar": "صعدت من مطار قريب من مستوى البحر إلى ارتفاع عالٍ دون أن تلمس الخليط. ما حالة الخليط الآن؟",
-   "a_ar": "أغنى من اللازم، لأن كثافة الهواء قلّت والوقود لم يتغير. النتيجة قدرة أقل واستهلاك أكبر، والعلاج الإفقار حسب POH."
+   "q_en": "You climbed from an airport near sea level to a high altitude without touching the mixture. What is the state of the mixture now?",
+   "a_ar": "أغنى من اللازم، لأن كثافة الهواء قلّت والوقود لم يتغير. النتيجة قدرة أقل واستهلاك أكبر، والعلاج الإفقار حسب POH.",
+   "a_en": "Richer than needed, because the air density decreased while the fuel flow did not change. The result is less power and higher fuel consumption, and the remedy is to lean as the POH specifies."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "محرك 172S مكبسي بحقن الوقود يدير مروحة ثابتة الخطوة، فالدورات دليل القدرة. الخانق يتحكم بكمية الهواء، والخليط بنسبة الوقود إليه، ويُفقر مع ارتفاع الارتفاع الكثافي، دون إفراط بالقدرة العالية. الوقود المعتمد والتبريد الكافي يمنعان الاحتراق الانفجاري. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "محرك 172S مكبسي بحقن الوقود يدير مروحة ثابتة الخطوة، فالدورات دليل القدرة. الخانق يتحكم بكمية الهواء، والخليط بنسبة الوقود إليه، ويُفقر مع ارتفاع الارتفاع الكثافي، دون إفراط بالقدرة العالية. الوقود المعتمد والتبريد الكافي يمنعان الاحتراق الانفجاري. والمرجع POH طائرتك ومدربك.",
+   "text_en": "The 172S engine is a fuel-injected reciprocating engine driving a fixed-pitch propeller, so RPM is the indication of power. The throttle controls the amount of air, and the mixture controls the ratio of fuel to air; lean it as density altitude increases, without overdoing it at high power. The approved fuel and adequate cooling prevent detonation. The reference is your airplane's POH and your instructor."
   }
  ],
- "key_terms": ["reciprocating_engine", "fuel_injection", "throttle", "mixture", "leaning", "exhaust_gas_temperature", "detonation", "preignition", "alternate_air", "density_altitude", "fixed_pitch_propeller", "cylinder"],
- "facts_used": ["engine.model", "engine.cylinders", "engine.displacement", "engine.power", "engine.power_rpm", "engine.tach_redline", "engine.static_rpm", "induction.alt_air_power_loss"],
- "parts": ["engine_io360", "cylinder_assembly", "induction_air_filter", "air_box", "alternate_air_door", "fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle", "engine_fuel_pump", "propeller"],
- "cockpit": ["throttle", "mixture", "eis_strip", "tach", "egt"],
+ "key_terms": [
+  "reciprocating_engine",
+  "fuel_injection",
+  "throttle",
+  "mixture",
+  "leaning",
+  "exhaust_gas_temperature",
+  "detonation",
+  "preignition",
+  "alternate_air",
+  "density_altitude",
+  "fixed_pitch_propeller",
+  "cylinder"
+ ],
+ "facts_used": [
+  "engine.model",
+  "engine.cylinders",
+  "engine.displacement",
+  "engine.power",
+  "engine.power_rpm",
+  "engine.tach_redline",
+  "engine.static_rpm",
+  "induction.alt_air_power_loss"
+ ],
+ "parts": [
+  "engine_io360",
+  "cylinder_assembly",
+  "induction_air_filter",
+  "air_box",
+  "alternate_air_door",
+  "fuel_air_control_unit",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "engine_fuel_pump",
+  "propeller"
+ ],
+ "cockpit": [
+  "throttle",
+  "mixture",
+  "eis_strip",
+  "tach",
+  "egt"
+ ],
  "quiz": [
   {
    "q_ar": "في 172S بمروحتها ثابتة الخطوة، ما الذي يدل مباشرة على القدرة التي تضبطها بالخانق؟",
+   "q_en": "In the 172S with its fixed-pitch propeller, what directly indicates the power you set with the throttle?",
    "choices_ar": [
     "ضغط الزيت",
     "الدورات على عداد الدورات",
     "حرارة الأسطوانات",
     "جهد الناقل الكهربائي"
    ],
+   "choices_en": [
+    "Oil pressure",
+    "RPM on the tachometer",
+    "Cylinder temperature",
+    "Electrical bus voltage"
+   ],
    "answer": 1,
-   "explain_ar": "مع المروحة ثابتة الخطوة تتغير الدورات مباشرة مع القدرة، فهي المؤشر الذي تضبط به القدرة. ضغط الزيت وحرارة الأسطوانات للمراقبة لا لضبط القدرة."
+   "explain_ar": "مع المروحة ثابتة الخطوة تتغير الدورات مباشرة مع القدرة، فهي المؤشر الذي تضبط به القدرة. ضغط الزيت وحرارة الأسطوانات للمراقبة لا لضبط القدرة.",
+   "explain_en": "With a fixed-pitch propeller, RPM changes directly with power, so it is the indication you set power by. Oil pressure and cylinder temperature are for monitoring, not for setting power."
   },
   {
    "q_ar": "لماذا يصبح الخليط غنياً أكثر من اللازم كلما ارتفعت دون أن تحرك ذراعه؟",
+   "q_en": "Why does the mixture become richer than needed as you climb without moving its control?",
    "choices_ar": [
     "لأن الوقود يصبح أثقل في الارتفاع",
     "لأن المضخة تزيد تدفقها تلقائياً",
     "لأن كثافة الهواء تقل بينما يبقى الوقود كما هو",
     "لأن حرارة المحرك تنخفض في الارتفاع"
    ],
+   "choices_en": [
+    "Because fuel becomes heavier at altitude",
+    "Because the pump automatically increases its flow",
+    "Because air density decreases while the fuel flow stays the same",
+    "Because engine temperature drops at altitude"
+   ],
    "answer": 2,
-   "explain_ar": "الهواء في الارتفاع أقل كثافة، فإن لم يقل الوقود بالنسبة نفسها صار الخليط أغنى من اللازم. الإفقار يعيد النسبة الصحيحة."
+   "explain_ar": "الهواء في الارتفاع أقل كثافة، فإن لم يقل الوقود بالنسبة نفسها صار الخليط أغنى من اللازم. الإفقار يعيد النسبة الصحيحة.",
+   "explain_en": "Air at altitude is less dense, so if the fuel is not reduced in the same proportion, the mixture becomes richer than needed. Leaning restores the correct ratio."
   },
   {
    "q_ar": "أي مما يلي يزيد احتمال الاحتراق الانفجاري؟",
+   "q_en": "Which of the following increases the likelihood of detonation?",
    "choices_ar": [
     "صعود طويل بالقدرة الكاملة وسرعة منخفضة وخليط فقير",
     "طيران مستوٍ بقدرة متوسطة وخليط مضبوط حسب POH",
     "استعمال الوقود بالدرجة المعتمدة",
     "زيادة سرعة الصعود لتحسين التبريد"
    ],
+   "choices_en": [
+    "A long climb at full power, low airspeed and a lean mixture",
+    "Level flight at moderate power with the mixture set as the POH specifies",
+    "Using fuel of the approved grade",
+    "Increasing climb airspeed to improve cooling"
+   ],
    "answer": 0,
-   "explain_ar": "القدرة العالية مع الخليط الفقير والتبريد الضعيف ترفع حرارة الأسطوانات، وهذه من أسباب الاحتراق الانفجاري. الخيارات الأخرى من طرق الوقاية."
+   "explain_ar": "القدرة العالية مع الخليط الفقير والتبريد الضعيف ترفع حرارة الأسطوانات، وهذه من أسباب الاحتراق الانفجاري. الخيارات الأخرى من طرق الوقاية.",
+   "explain_en": "High power with a lean mixture and poor cooling raises cylinder temperatures, and these are among the causes of detonation. The other choices are ways to prevent it."
   },
   {
    "q_ar": "انسد مرشح الهواء بالجليد في الطيران. ماذا يحدث في 172S؟",
+   "q_en": "The air filter becomes blocked by ice in flight. What happens in the 172S?",
    "choices_ar": [
     "يتوقف المحرك فوراً لأنه لا يوجد مصدر هواء آخر",
     "يتكون جليد في الكاربوريتر فتسحب ذراع التسخين",
     "يزيد الخليط فقراً فترتفع القدرة",
     "ينفتح باب الهواء البديل بفعل الشفط، وتنقص القدرة قليلاً"
    ],
+   "choices_en": [
+    "The engine stops immediately because there is no other air source",
+    "Ice forms in the carburetor, so you pull the carburetor heat control",
+    "The mixture becomes leaner, so power increases",
+    "The alternate air door opens by suction, and power drops slightly"
+   ],
    "answer": 3,
-   "explain_ar": "في 172S باب هواء بديل ينفتح بالشفط حين ينسد المرشح، فيدخل هواء من داخل غطاء المحرك مع نقص صغير في القدرة. لا يوجد كاربوريتر في هذا الطراز."
+   "explain_ar": "في 172S باب هواء بديل ينفتح بالشفط حين ينسد المرشح، فيدخل هواء من داخل غطاء المحرك مع نقص صغير في القدرة. لا يوجد كاربوريتر في هذا الطراز.",
+   "explain_en": "The 172S has an alternate air door that opens by suction when the filter is blocked, letting in air from inside the cowling with a small loss of power. This model has no carburetor."
   },
   {
    "q_ar": "في بداية الإقلاع بالخانق الكامل تجد الدورات أقل بوضوح من المدى الذي يذكره الدليل للدورات الثابتة. ما القرار الأسلم؟",
+   "q_en": "At the start of the takeoff roll at full throttle, you find the RPM clearly below the static RPM range the manual gives. What is the safest decision?",
    "choices_ar": [
     "تكمل الإقلاع لأن الدورات ستزيد مع السرعة",
     "تسحب الخليط قليلاً لترفع الدورات",
     "توقف الإقلاع ما دام المدرج يسمح، وتبحث عن السبب",
     "ترفع الأنف مبكراً لتقلل المسافة"
    ],
+   "choices_en": [
+    "Continue the takeoff, because RPM will increase with airspeed",
+    "Pull the mixture back a little to raise the RPM",
+    "Abort the takeoff while the runway allows, and look for the cause",
+    "Rotate early to shorten the distance"
+   ],
    "answer": 2,
-   "explain_ar": "الدورات الثابتة المنخفضة علامة على أن المحرك لا يعطي قدرته الكاملة. إيقاف الإقلاع مبكراً أسلم من اكتشاف المشكلة بعد الارتفاع عن الأرض. الإفقار بالقدرة الكاملة يكون فقط حين يطلبه POH، كما في المطار المرتفع."
+   "explain_ar": "الدورات الثابتة المنخفضة علامة على أن المحرك لا يعطي قدرته الكاملة. إيقاف الإقلاع مبكراً أسلم من اكتشاف المشكلة بعد الارتفاع عن الأرض. الإفقار بالقدرة الكاملة يكون فقط حين يطلبه POH، كما في المطار المرتفع.",
+   "explain_en": "Low static RPM is a sign that the engine is not producing its full power. Aborting the takeoff early is safer than discovering the problem after leaving the ground. Leaning at full power is done only when the POH calls for it, as at a high-elevation airport."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "AFH", "loc": "Chapter 6"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 4"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "CAPCL", "loc": ""}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "CAPCL",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",

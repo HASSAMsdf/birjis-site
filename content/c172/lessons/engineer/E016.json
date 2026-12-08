@@ -21,21 +21,33 @@
   "أن يشرح الغرض من الربط الكهربائي والتدريع وفحص الهوائيات وجهاز ELT.",
   "أن يحدد كيف تُفحص الأجهزة المضافة بشهادة نوع إضافية ضمن مجموعة المتفرقات."
  ],
+ "objectives_en": [
+  "List the items of the propeller, radio and miscellaneous groups in Appendix D and identify those that do not apply to a fixed-pitch propeller.",
+  "Apply the inspection of the 172S propeller and its spinner, and explain why a small nick is dressed only within the manufacturer's limits.",
+  "Explain the purpose of electrical bonding, shielding, and the inspection of the antennas and the ELT.",
+  "Determine how equipment added under a supplemental type certificate is inspected within the miscellaneous group."
+ ],
  "summary_ar": "ما الذي تطلبه الفقرات (h) و(i) و(j) من الملحق D لفحص المروحة والراديو والمتفرقات، وكيف يطبّقها المهندس على سيسنا 172S: الحزوز وتتبّع الشفرات، وتثبيت الإلكترونيات والأسلاك والهوائيات، وجهاز ELT، والتجهيزات المضافة.",
+ "summary_en": "What paragraphs (h), (i) and (j) of Appendix D require for inspecting the propeller, the radio and miscellaneous items, and how the engineer applies them to the Cessna 172S: nicks and blade track, the security of the avionics, wiring and antennas, the ELT, and added equipment.",
  "body": [
   {
    "type": "text",
    "heading": "ثلاث مجموعات صغيرة لكنها مهمة",
-   "text": "بعد الهيكل والمحرك وجهاز الهبوط، يُنهي الملحق D من Part 43 قائمته بثلاث مجموعات: المروحة (Propeller, ATA 61)، والراديو، والمتفرقات. تبدو صغيرة، لكن المروحة تدور أمام المحرك بسرعة عالية، وحزّ صغير على حافتها قد يكون بداية شق يفصل جزءاً من الشفرة. والراديو والهوائيات (Antenna) صلة الطائرة بالمراقبة الجوية وبفرق الإنقاذ. ولوائح FAA هنا نموذج مرجعي؛ الملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية."
+   "heading_en": "Three small groups that still matter",
+   "text": "بعد الهيكل والمحرك وجهاز الهبوط، يُنهي الملحق D من Part 43 قائمته بثلاث مجموعات: المروحة (Propeller, ATA 61)، والراديو، والمتفرقات. تبدو صغيرة، لكن المروحة تدور أمام المحرك بسرعة عالية، وحزّ صغير على حافتها قد يكون بداية شق يفصل جزءاً من الشفرة. والراديو والهوائيات (Antenna) صلة الطائرة بالمراقبة الجوية وبفرق الإنقاذ. ولوائح FAA هنا نموذج مرجعي؛ الملزم أنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية.",
+   "text_en": "After the structure, the engine and the landing gear, Appendix D of Part 43 ends its list with three groups: the propeller (ATA 61), the radio, and miscellaneous. They look small, but the propeller turns in front of the engine at high speed, and a small nick on its edge may be the start of a crack that separates part of the blade. And the radio and the antennas are the aircraft's link to air traffic control and to rescue teams. The FAA regulations here are a reference model; what is binding are the regulations of the local authority, such as the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "المروحة: الفقرة (h)",
-   "text": "تطلب الفقرة (h) فحص ما ينطبق من: مجموعة المروحة بحثاً عن الشقوق والحزوز والتعلّق وتسرب الزيت؛ والبراغي بحثاً عن الشد غير الصحيح ونقص التأمين؛ وأجهزة منع الجليد بحثاً عن سوء العمل والعيوب؛ وآليات التحكم بحثاً عن سوء العمل وضعف التثبيت وتقييد الحركة.\n\nمروحة 172S معدنية ثابتة الخطوة (Fixed-pitch propeller, ATA 61) بشفرتين، طرازها {{fact:prop.model}} وقطرها {{fact:prop.diameter}} حسب دليل المعلومات. لا آلية تحكم فيها ولا نظام منع جليد في التجهيز القياسي، فهذان البندان لا ينطبقان."
+   "heading_en": "The propeller: paragraph (h)",
+   "text": "تطلب الفقرة (h) فحص ما ينطبق من: مجموعة المروحة بحثاً عن الشقوق والحزوز والتعلّق وتسرب الزيت؛ والبراغي بحثاً عن الشد غير الصحيح ونقص التأمين؛ وأجهزة منع الجليد بحثاً عن سوء العمل والعيوب؛ وآليات التحكم بحثاً عن سوء العمل وضعف التثبيت وتقييد الحركة.\n\nمروحة 172S معدنية ثابتة الخطوة (Fixed-pitch propeller, ATA 61) بشفرتين، طرازها {{fact:prop.model}} وقطرها {{fact:prop.diameter}} حسب دليل المعلومات. لا آلية تحكم فيها ولا نظام منع جليد في التجهيز القياسي، فهذان البندان لا ينطبقان.",
+   "text_en": "Paragraph (h) requires inspecting, as applicable: the propeller assembly for cracks, nicks, binds and oil leakage; the bolts for improper torquing and lack of safetying; anti-icing devices for improper operation and obvious defects; and control mechanisms for improper operation, insecure mounting and restricted travel.\n\nThe 172S propeller is a metal, two-blade fixed-pitch propeller, model {{fact:prop.model}}, with a diameter of {{fact:prop.diameter}} according to the Information Manual. It has no control mechanism and, in the standard configuration, no anti-icing system, so those two items do not apply."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المروحة ومخروطها",
+   "label_en": "Show on the aircraft: the propeller and its spinner",
    "parts": [
     "propeller",
     "spinner"
@@ -45,21 +57,28 @@
   {
    "type": "text",
    "heading": "ماذا تبحث عنه في المروحة؟",
-   "text": "ابحث عن الحزوز والشقوق على الحافة الأمامية والوجهين، خصوصاً قرب الأطراف حيث السرعة أكبر. الحزّ يركّز الإجهاد فيبدأ منه الشق. الحزوز الصغيرة تُعالج بالتنعيم (Blending, ATA 61): إزالة المعدن يدوياً حتى يختفي الحزّ بانحناء سلس، ضمن الحدود التي يضعها صانع المروحة. وما تجاوز الحدود يذهب إلى ورشة مراوح معتمدة.\n\nثم افحص: التآكل تحت الطلاء، وارتخاء المروحة على شفة المحور، وشد البراغي وتأمينها حسب الدليل، وأي زيت خلف المروحة قد يأتي من مانع تسرب عمود المرفق. وافحص مخروط المروحة (Spinner, ATA 61) وصفيحته الخلفية بحثاً عن الشقوق حول البراغي.\n\nوتتبّع الشفرات (Blade track, ATA 61) يقارن موضع طرفي الشفرتين بنقطة ثابتة؛ اختلافهما يسبب اهتزازاً. الطريقة والحد المسموح من دليل الصيانة. وأي ضربة للمروحة بالأرض أو بجسم صلب تستلزم فحصاً حسب تعليمات صانعي المروحة والمحرك، ولو بدت الشفرة سليمة."
+   "heading_en": "What do you look for on the propeller?",
+   "text": "ابحث عن الحزوز والشقوق على الحافة الأمامية والوجهين، خصوصاً قرب الأطراف حيث السرعة أكبر. الحزّ يركّز الإجهاد فيبدأ منه الشق. الحزوز الصغيرة تُعالج بالتنعيم (Blending, ATA 61): إزالة المعدن يدوياً حتى يختفي الحزّ بانحناء سلس، ضمن الحدود التي يضعها صانع المروحة. وما تجاوز الحدود يذهب إلى ورشة مراوح معتمدة.\n\nثم افحص: التآكل تحت الطلاء، وارتخاء المروحة على شفة المحور، وشد البراغي وتأمينها حسب الدليل، وأي زيت خلف المروحة قد يأتي من مانع تسرب عمود المرفق. وافحص مخروط المروحة (Spinner, ATA 61) وصفيحته الخلفية بحثاً عن الشقوق حول البراغي.\n\nوتتبّع الشفرات (Blade track, ATA 61) يقارن موضع طرفي الشفرتين بنقطة ثابتة؛ اختلافهما يسبب اهتزازاً. الطريقة والحد المسموح من دليل الصيانة. وأي ضربة للمروحة بالأرض أو بجسم صلب تستلزم فحصاً حسب تعليمات صانعي المروحة والمحرك، ولو بدت الشفرة سليمة.",
+   "text_en": "Look for nicks and cracks on the leading edge and both faces, especially near the tips where the speed is highest. A nick concentrates stress, and a crack starts from it. Small nicks are treated by blending: removing metal by hand until the nick disappears into a smooth curve, within the limits set by the propeller manufacturer. Anything beyond the limits goes to an approved propeller shop.\n\nThen inspect: corrosion under the paint, looseness of the propeller on its mounting flange, the torque and safetying of the bolts according to the manual, and any oil behind the propeller, which may come from the crankshaft seal. Inspect the spinner and its back plate for cracks around the screws.\n\nBlade track compares the position of the two blade tips against a fixed point; a difference between them causes vibration. The method and the allowable limit come from the Maintenance Manual. And any propeller strike against the ground or a solid object requires an inspection according to the propeller and engine manufacturers' instructions, even if the blade looks undamaged."
   },
   {
    "type": "text",
    "heading": "الراديو: الفقرة (i)",
-   "text": "تطلب الفقرة (i) فحص: أجهزة الراديو والإلكترونيات بحثاً عن سوء التركيب وضعف التثبيت؛ والأسلاك وقنواتها بحثاً عن سوء المسار وضعف التثبيت والعيوب؛ والربط الكهربائي (Electrical bonding) والتدريع (Shielding) بحثاً عن سوء التركيب وسوء الحالة؛ والهوائيات بحثاً عن سوء الحالة وضعف التثبيت وسوء العمل.\n\nفي 172S بواجهة G1000 NXi-style معظم الإلكترونيات وحدات على حوامل خلف اللوحة وفي أماكن أخرى من الجسم، تتصل بحزم أسلاك ومقابس. افحص تثبيت كل وحدة في حاملها، والمقابس، ومسار الأسلاك ومشابكها: الاحتكاك، والقرب من خطوط الوقود أو الأجزاء الساخنة.\n\nالربط الكهربائي (Bonding) أشرطة توصل الأجزاء المعدنية بالهيكل لتوحيد جهدها وتقليل التشويش، والتدريع غلاف معدني يحمي كابلات الهوائيات وبعض الأسلاك. وفي كل هوائي افحص التشقق، والتآكل عند القاعدة، وإحكام التثبيت، وسلامة الكابل المحوري ومقبسه، ثم جرّب عمل الأجهزة."
+   "heading_en": "The radio: paragraph (i)",
+   "text": "تطلب الفقرة (i) فحص: أجهزة الراديو والإلكترونيات بحثاً عن سوء التركيب وضعف التثبيت؛ والأسلاك وقنواتها بحثاً عن سوء المسار وضعف التثبيت والعيوب؛ والربط الكهربائي (Electrical bonding) والتدريع (Shielding) بحثاً عن سوء التركيب وسوء الحالة؛ والهوائيات بحثاً عن سوء الحالة وضعف التثبيت وسوء العمل.\n\nفي 172S بواجهة G1000 NXi-style معظم الإلكترونيات وحدات على حوامل خلف اللوحة وفي أماكن أخرى من الجسم، تتصل بحزم أسلاك ومقابس. افحص تثبيت كل وحدة في حاملها، والمقابس، ومسار الأسلاك ومشابكها: الاحتكاك، والقرب من خطوط الوقود أو الأجزاء الساخنة.\n\nالربط الكهربائي (Bonding) أشرطة توصل الأجزاء المعدنية بالهيكل لتوحيد جهدها وتقليل التشويش، والتدريع غلاف معدني يحمي كابلات الهوائيات وبعض الأسلاك. وفي كل هوائي افحص التشقق، والتآكل عند القاعدة، وإحكام التثبيت، وسلامة الكابل المحوري ومقبسه، ثم جرّب عمل الأجهزة.",
+   "text_en": "Paragraph (i) requires inspecting: radio and electronic equipment for improper installation and insecure mounting; wiring and conduits for improper routing, insecure mounting and obvious defects; electrical bonding and shielding for improper installation and poor condition; and antennas for poor condition, insecure mounting and improper operation.\n\nIn a 172S with a G1000 NXi-style panel, most of the avionics are units in mounting racks behind the panel and elsewhere in the fuselage, connected by wire bundles and connectors. Inspect how each unit is secured in its rack, the connectors, and the routing of the wires and their clamps: chafing, and closeness to fuel lines or hot parts.\n\nElectrical bonding consists of straps that connect metal parts to the structure to equalize their potential and reduce interference, and shielding is a metal sheath that protects antenna cables and some wires. On each antenna, inspect for cracking, corrosion at the base, security of mounting, and the condition of the coaxial cable and its connector, then check that the equipment works."
   },
   {
    "type": "text",
    "heading": "جهاز ELT",
-   "text": "جهاز إرسال تحديد الموقع في الطوارئ (ELT, ATA 25) يرسل حسب دليل المعلومات 2004 على {{fact:elt.freqs_im}}، وكثير من الطائرات الأحدث تحمل أجهزة تعمل على {{fact:elt.freq_406}}. نوع الجهاز في طائرتك تحدده سجلاتها وملصقه، لا هذا الدرس.\n\nفي نموذج FAA تطلب لائحة خاصة بالجهاز فحصاً دورياً يشمل: تركيبه، وبطاريته، وأداة تشغيله ومستشعر الاصطدام، وكفاية الإشارة المرسلة. وحين تُستبدل البطارية أو يُعاد شحنها يُكتب تاريخ الاستبدال التالي بوضوح على الجهاز من الخارج، ويُدخَل في سجل الصيانة. وإن جرّبت الإرسال فاتبع قواعد AIM وتعليمات الصانع، لأن الإشارة تصل إلى أنظمة البحث والإنقاذ."
+   "heading_en": "The ELT",
+   "text": "جهاز إرسال تحديد الموقع في الطوارئ (ELT, ATA 25) يرسل حسب دليل المعلومات 2004 على {{fact:elt.freqs_im}}، وكثير من الطائرات الأحدث تحمل أجهزة تعمل على {{fact:elt.freq_406}}. نوع الجهاز في طائرتك تحدده سجلاتها وملصقه، لا هذا الدرس.\n\nفي نموذج FAA تطلب لائحة خاصة بالجهاز فحصاً دورياً يشمل: تركيبه، وبطاريته، وأداة تشغيله ومستشعر الاصطدام، وكفاية الإشارة المرسلة. وحين تُستبدل البطارية أو يُعاد شحنها يُكتب تاريخ الاستبدال التالي بوضوح على الجهاز من الخارج، ويُدخَل في سجل الصيانة. وإن جرّبت الإرسال فاتبع قواعد AIM وتعليمات الصانع، لأن الإشارة تصل إلى أنظمة البحث والإنقاذ.",
+   "text_en": "According to the 2004 Information Manual, the emergency locator transmitter (ELT, ATA 25) transmits on {{fact:elt.freqs_im}}, and many newer aircraft carry units that work on {{fact:elt.freq_406}}. The type of unit in your aircraft is determined by its records and its label, not by this lesson.\n\nIn the FAA model, a regulation specific to the ELT requires a periodic inspection that covers its installation, its battery, its operating controls and crash sensor, and whether the transmitted signal is sufficient. When the battery is replaced or recharged, the next replacement date is marked clearly on the outside of the unit and entered in the maintenance record. If you test the transmission, follow the AIM procedures and the manufacturer's instructions, because the signal reaches search and rescue systems."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز ELT والإلكترونيات",
+   "label_en": "Show on the aircraft: the ELT and the avionics",
    "parts": [
     "elt",
     "g1000_displays_gi275"
@@ -69,11 +88,14 @@
   {
    "type": "text",
    "heading": "المتفرقات: الفقرة (j)",
-   "text": "كل عنصر مركّب لا تغطيه المجموعات السابقة يُفحص لصحة تركيبه وعمله. أمثلة في 172S: مؤشر زاوية الهجوم القياسي منذ {{fact:cockpit.aoa_since}}، ومقبس الطاقة في المقصورة، والأضواء الداخلية، وطفاية الحريق اليدوية إن وُجدت، وأي جهاز أُضيف بشهادة نوع إضافية (Supplemental Type Certificate, STC). لهذه الإضافات تعليمات استمرار صلاحية خاصة بها، فارجع إليها؛ قائمة المصنّع الأصلية لا تعرفها."
+   "heading_en": "Miscellaneous: paragraph (j)",
+   "text": "كل عنصر مركّب لا تغطيه المجموعات السابقة يُفحص لصحة تركيبه وعمله. أمثلة في 172S: مؤشر زاوية الهجوم القياسي منذ {{fact:cockpit.aoa_since}}، ومقبس الطاقة في المقصورة، والأضواء الداخلية، وطفاية الحريق اليدوية إن وُجدت، وأي جهاز أُضيف بشهادة نوع إضافية (Supplemental Type Certificate, STC). لهذه الإضافات تعليمات استمرار صلاحية خاصة بها، فارجع إليها؛ قائمة المصنّع الأصلية لا تعرفها.",
+   "text_en": "Every installed item not covered by the earlier groups is inspected for proper installation and operation. Examples on the 172S: the angle of attack indicator, standard since {{fact:cockpit.aoa_since}}, the cabin power outlet, the interior lights, the hand fire extinguisher if one is carried, and any equipment added under a supplemental type certificate (STC). These additions have their own instructions for continued airworthiness, so refer to them; the original manufacturer's checklist does not include them."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: لوحة الصوت ومفتاح ELT ومؤشر زاوية الهجوم ومقبس الطاقة",
+   "label_en": "Show in the cockpit: the audio panel, the ELT switch, the angle of attack indicator and the power outlet",
    "panel": "nxi",
    "hotspots": [
     "audio_panel",
@@ -86,22 +108,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "قبل أن تلمس المروحة",
-   "text": "تأكد أن مفتاح الإشعال على OFF والمفتاح خارج القفل، والخليط على القطع، ثم عامل المروحة كأنها قادرة على الدوران. ولا تقوّم شفرة منحنية أبداً؛ الشفرة المنحنية تُرسل إلى ورشة معتمدة أو تُرفض. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع المروحة."
+   "title_en": "Before you touch the propeller",
+   "text": "تأكد أن مفتاح الإشعال على OFF والمفتاح خارج القفل، والخليط على القطع، ثم عامل المروحة كأنها قادرة على الدوران. ولا تقوّم شفرة منحنية أبداً؛ الشفرة المنحنية تُرسل إلى ورشة معتمدة أو تُرفض. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع المروحة.",
+   "text_en": "Make sure the ignition switch is at OFF with the key out, and the mixture at idle cutoff, then treat the propeller as if the engine could start. Never straighten a bent blade; a bent blade is sent to an approved shop or rejected. This lesson is for educational use; follow the Maintenance Manual and the propeller manufacturer's instructions."
   },
   {
    "type": "check",
    "q_ar": "وجدت حزّاً صغيراً على الحافة الأمامية قرب طرف الشفرة. هل تنعّمه بالمبرد حتى يختفي مهما صار التجويف عميقاً؟",
-   "a_ar": "لا. التنعيم مسموح فقط ضمن حدود صانع المروحة في العمق والطول والموقع. إن تجاوز الحزّ الحدود تُرسل المروحة إلى ورشة معتمدة، ويُسجَّل العمل في كل الحالات."
+   "q_en": "You find a small nick on the leading edge near the blade tip. Do you blend it with a file until it disappears, no matter how deep the cavity becomes?",
+   "a_ar": "لا. التنعيم مسموح فقط ضمن حدود صانع المروحة في العمق والطول والموقع. إن تجاوز الحزّ الحدود تُرسل المروحة إلى ورشة معتمدة، ويُسجَّل العمل في كل الحالات.",
+   "a_en": "No. Blending is allowed only within the propeller manufacturer's limits for depth, length and location. If the nick is beyond the limits, the propeller is sent to an approved shop, and the work is recorded in every case."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: اعتبار الحزوز الصغيرة «تجميلية» وتركها.\n\nثانياً: فحص الهوائي من الخارج دون النظر إلى الكابل والمقبس والتآكل عند القاعدة.\n\nثالثاً: نسيان الأجهزة المضافة لأن قائمة المصنّع لا تذكرها.\n\nرابعاً: تجربة إرسال ELT دون اتباع قواعد الاختبار."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: اعتبار الحزوز الصغيرة «تجميلية» وتركها.\n\nثانياً: فحص الهوائي من الخارج دون النظر إلى الكابل والمقبس والتآكل عند القاعدة.\n\nثالثاً: نسيان الأجهزة المضافة لأن قائمة المصنّع لا تذكرها.\n\nرابعاً: تجربة إرسال ELT دون اتباع قواعد الاختبار.",
+   "text_en": "First: treating small nicks as \"cosmetic\" and leaving them.\n\nSecond: inspecting an antenna from the outside without looking at the cable, the connector and corrosion at the base.\n\nThird: forgetting added equipment because the manufacturer's checklist does not mention it.\n\nFourth: test-transmitting the ELT without following the testing rules."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في مروحة 172S ثابتة الخطوة يتركز الفحص على الحزوز والشقوق والتثبيت والتتبع والمخروط. وفي الراديو على تثبيت الوحدات والأسلاك والربط والتدريع والهوائيات وجهاز ELT. وفي المتفرقات على كل ما بقي، وخصوصاً الإضافات بتعليماتها الخاصة. وكل حد أو قيمة تأتي من الدليل المعتمد."
+   "heading_en": "Summary",
+   "text": "في مروحة 172S ثابتة الخطوة يتركز الفحص على الحزوز والشقوق والتثبيت والتتبع والمخروط. وفي الراديو على تثبيت الوحدات والأسلاك والربط والتدريع والهوائيات وجهاز ELT. وفي المتفرقات على كل ما بقي، وخصوصاً الإضافات بتعليماتها الخاصة. وكل حد أو قيمة تأتي من الدليل المعتمد.",
+   "text_en": "On the fixed-pitch propeller of the 172S, the inspection focuses on nicks, cracks, security, track and the spinner. On the radio, it focuses on the security of the units, the wiring, bonding, shielding, the antennas and the ELT. In miscellaneous, it covers everything that is left, especially additions with their own instructions. Every limit or value comes from the approved manual."
   }
  ],
  "key_terms": [
@@ -140,58 +170,98 @@
  "quiz": [
   {
    "q_ar": "أي بندين من الفقرة (h) لا ينطبقان على مروحة 172S بتجهيزها القياسي؟",
+   "q_en": "Which two items of paragraph (h) do not apply to the 172S propeller in its standard configuration?",
    "choices_ar": [
     "الشقوق والحزوز",
     "شد البراغي وتأمينها",
     "الشقوق في مخروط المروحة",
     "أجهزة منع الجليد وآليات التحكم"
    ],
+   "choices_en": [
+    "Cracks and nicks",
+    "Bolt torque and safetying",
+    "Cracks in the spinner",
+    "Anti-icing devices and control mechanisms"
+   ],
    "answer": 3,
-   "explain_ar": "المروحة ثابتة الخطوة لا آلية تحكم فيها، والتجهيز القياسي لا يضم نظام منع جليد للمروحة. أما الحزوز والشقوق والبراغي والمخروط فتُفحص دائماً."
+   "explain_ar": "المروحة ثابتة الخطوة لا آلية تحكم فيها، والتجهيز القياسي لا يضم نظام منع جليد للمروحة. أما الحزوز والشقوق والبراغي والمخروط فتُفحص دائماً.",
+   "explain_en": "A fixed-pitch propeller has no control mechanism, and the standard configuration has no propeller anti-icing system. Nicks, cracks, bolts and the spinner are always inspected."
   },
   {
    "q_ar": "لماذا يُعالج حزّ صغير على حافة الشفرة ولا يُترك؟",
+   "q_en": "Why is a small nick on the blade edge treated rather than left alone?",
    "choices_ar": [
     "لأنه يركّز الإجهاد فقد يبدأ منه شق يكبر مع الاهتزاز",
     "لأنه يغيّر قطر المروحة",
     "لأنه يزيد استهلاك الزيت",
     "لأنه يمنع تشغيل المحرك"
    ],
+   "choices_en": [
+    "Because it concentrates stress, so a crack may start from it and grow with vibration",
+    "Because it changes the propeller diameter",
+    "Because it increases oil consumption",
+    "Because it prevents the engine from starting"
+   ],
    "answer": 0,
-   "explain_ar": "الحزّ نقطة تركيز إجهاد في شفرة تتعرض لأحمال متكررة، والشق الذي يبدأ منه قد يفصل جزءاً من الشفرة. التنعيم ضمن حدود الصانع يزيل نقطة التركيز."
+   "explain_ar": "الحزّ نقطة تركيز إجهاد في شفرة تتعرض لأحمال متكررة، والشق الذي يبدأ منه قد يفصل جزءاً من الشفرة. التنعيم ضمن حدود الصانع يزيل نقطة التركيز.",
+   "explain_en": "A nick is a stress concentration point in a blade subjected to repeated loads, and a crack that starts from it can separate part of the blade. Blending within the manufacturer's limits removes the concentration point."
   },
   {
    "q_ar": "ما الغرض الأساسي من أشرطة الربط الكهربائي بين الأجزاء المعدنية والهيكل؟",
+   "q_en": "What is the main purpose of the electrical bonding straps between metal parts and the structure?",
    "choices_ar": [
     "زيادة متانة الوصلة",
     "تثبيت الهوائيات",
     "توحيد الجهد الكهربائي بين الأجزاء وتقليل التشويش",
     "تبريد الإلكترونيات"
    ],
+   "choices_en": [
+    "Increasing the strength of the joint",
+    "Securing the antennas",
+    "Equalizing the electrical potential between the parts and reducing interference",
+    "Cooling the avionics"
+   ],
    "answer": 2,
-   "explain_ar": "الربط الكهربائي يجعل الأجزاء المعدنية بجهد واحد مع الهيكل، فيقل التشويش على الراديو وتتفرغ الشحنات الساكنة بأمان."
+   "explain_ar": "الربط الكهربائي يجعل الأجزاء المعدنية بجهد واحد مع الهيكل، فيقل التشويش على الراديو وتتفرغ الشحنات الساكنة بأمان.",
+   "explain_en": "Electrical bonding puts the metal parts at the same potential as the structure, so radio interference is reduced and static charges are discharged safely."
   },
   {
    "q_ar": "جهاز مراقبة أُضيف إلى الطائرة بشهادة نوع إضافية. كيف يُفحص في الفحص السنوي؟",
+   "q_en": "A monitoring device was added to the aircraft under a supplemental type certificate. How is it inspected in the annual inspection?",
    "choices_ar": [
     "لا يُفحص لأن قائمة المصنّع لا تذكره",
     "يُفحص ضمن مجموعة المتفرقات حسب تعليمات استمرار الصلاحية الخاصة به",
     "يُزال قبل كل فحص",
     "يُفحص فقط إن اشتكى الطيار منه"
    ],
+   "choices_en": [
+    "It is not inspected, because the manufacturer's checklist does not mention it",
+    "It is inspected within the miscellaneous group according to its own instructions for continued airworthiness",
+    "It is removed before every inspection",
+    "It is inspected only if the pilot complains about it"
+   ],
    "answer": 1,
-   "explain_ar": "الفقرة (j) تشمل كل عنصر مركّب لا تغطيه المجموعات الأخرى، والجهاز المضاف بشهادة نوع إضافية تأتي معه تعليمات استمرار صلاحية تحدد فحصه."
+   "explain_ar": "الفقرة (j) تشمل كل عنصر مركّب لا تغطيه المجموعات الأخرى، والجهاز المضاف بشهادة نوع إضافية تأتي معه تعليمات استمرار صلاحية تحدد فحصه.",
+   "explain_en": "Paragraph (j) covers every installed item not covered by the other groups, and equipment added under a supplemental type certificate comes with instructions for continued airworthiness that define its inspection."
   },
   {
    "q_ar": "دليل المعلومات 2004 يذكر ترددات معينة لجهاز ELT. كيف تعرف تردد الجهاز في طائرة محددة؟",
+   "q_en": "The 2004 Information Manual gives certain frequencies for the ELT. How do you find out the frequency of the unit in a specific aircraft?",
    "choices_ar": [
     "من سجلات الطائرة وملصق الجهاز نفسه",
     "من دليل المعلومات 2004 فقط",
     "من سنة صنع المحرك",
     "من لون الهوائي"
    ],
+   "choices_en": [
+    "From the aircraft's records and the label on the unit itself",
+    "From the 2004 Information Manual only",
+    "From the year the engine was made",
+    "From the color of the antenna"
+   ],
    "answer": 0,
-   "explain_ar": "الجهاز قد يكون استُبدل بنوع أحدث بعد صدور الدليل. السجلات وملصق الجهاز يحددان النوع والتردد الفعليين."
+   "explain_ar": "الجهاز قد يكون استُبدل بنوع أحدث بعد صدور الدليل. السجلات وملصق الجهاز يحددان النوع والتردد الفعليين.",
+   "explain_en": "The unit may have been replaced with a newer type after the manual was published. The records and the unit's label determine the actual type and frequency."
   }
  ],
  "sources": [

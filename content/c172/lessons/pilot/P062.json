@@ -6,7 +6,9 @@
  "order": 62,
  "title_ar": "علامات المطار ولوحاته وإنارته",
  "title_en": "Airport markings, signs and lighting",
- "acs": ["III.A"],
+ "acs": [
+  "III.A"
+ ],
  "level": "beginner",
  "duration_min": 15,
  "objectives_ar": [
@@ -15,93 +17,142 @@
   "أن يفسّر ألوان لوحات المطار الستة وما تطلبه كل لوحة منه.",
   "أن يقرأ إنارة المطار ومؤشرات الانحدار البصري ليلاً، ويشغّل الإنارة التي يتحكم بها الطيار."
  ],
+ "objectives_en": [
+  "Distinguish white runway markings from yellow taxiway markings, and explain what a displaced threshold and a yellow chevron area mean.",
+  "Recognize the runway holding position marking and apply the rule for stopping at it.",
+  "Interpret the colors of the six types of airport signs and what each sign requires of you.",
+  "Read airport lighting and visual glideslope indicators at night, and activate pilot-controlled lighting."
+ ],
  "summary_ar": "لغة المطار المرسومة والمضاءة: علامات المدرج والممرات، وعلامة موقع الانتظار التي لا تُعبر بلا تصريح، وأنواع اللوحات وألوانها، والمنارة وأضواء المدرج والممرات، ومؤشرات الانحدار البصري، وتشغيل إنارة المطار من الجو.",
+ "summary_en": "The painted and lighted language of the airport: runway and taxiway markings, the holding position marking that is never crossed without a clearance, sign types and their colors, the beacon and runway and taxiway lights, visual glideslope indicators, and turning on the airport lighting from the air.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا تهمك هذه اللغة؟",
-   "text": "تهبط ليلاً في مطار لم تزره من قبل. يطلب منك البرج أن تخرج من المدرج عند أول ممر وتنتظر قبل مدرج آخر. حولك خطوط صفراء وبيضاء، ولوحات حمراء وسوداء وصفراء، وأضواء زرقاء وخضراء. هذه لغة مكتوبة على الأرض، ومن يقرؤها جيداً لا يدخل مدرجاً بالخطأ ولا يلمس الأرض على جزء ممنوع.\n\nتطلب مهمة ACS في المنطقة الثالثة (المهمة A) أن تعرف أنظمة إنارة المدرج، ويشرح كتاب PHAK ودليل AIM العلامات واللوحات والإنارة بالتفصيل. نعتمد هنا نموذج FAA مرجعاً."
+   "heading_en": "Why does this language matter to you?",
+   "text": "تهبط ليلاً في مطار لم تزره من قبل. يطلب منك البرج أن تخرج من المدرج عند أول ممر وتنتظر قبل مدرج آخر. حولك خطوط صفراء وبيضاء، ولوحات حمراء وسوداء وصفراء، وأضواء زرقاء وخضراء. هذه لغة مكتوبة على الأرض، ومن يقرؤها جيداً لا يدخل مدرجاً بالخطأ ولا يلمس الأرض على جزء ممنوع.\n\nتطلب مهمة ACS في المنطقة الثالثة (المهمة A) أن تعرف أنظمة إنارة المدرج، ويشرح كتاب PHAK ودليل AIM العلامات واللوحات والإنارة بالتفصيل. نعتمد هنا نموذج FAA مرجعاً.",
+   "text_en": "You land at night at an airport you have never visited. The tower asks you to exit the runway at the first taxiway and hold short of another runway. Around you are yellow and white lines, red, black and yellow signs, and blue and green lights. This is a language written on the ground, and whoever reads it well does not enter a runway by mistake or touch down where touchdown is not allowed.\n\nACS Area of Operation III (Task A) requires you to know runway lighting systems, and the PHAK and the AIM explain markings, signs and lighting in detail. Here we use the FAA model as our reference."
   },
   {
    "type": "text",
    "heading": "قاعدة الألوان: أبيض للمدرج وأصفر للممرات",
-   "text": "علامات المدرج بيضاء، وعلامات الممرات ومواضع الانتظار صفراء. فإن رأيت خطاً أصفر فأنت على ممر، أو تقترب من حد يجب احترامه.\n\nعلى طرف كل مدرج رقم كبير مأخوذ من اتجاهه المغناطيسي بعد تقريبه وحذف الخانة الأخيرة، والطرف المقابل يحمل الاتجاه المعاكس. ويُضاف حرف L أو C أو R حين تتوازى المدرجات. وعلى المدرج خط منتصف أبيض متقطع، وقد تجد علامات العتبة على شكل خطوط طولية متوازية، وعلامة نقطة التصويب، وعلامات منطقة الملامسة، حسب نوع المدرج وتجهيزه."
+   "heading_en": "The color rule: white for the runway, yellow for taxiways",
+   "text": "علامات المدرج بيضاء، وعلامات الممرات ومواضع الانتظار صفراء. فإن رأيت خطاً أصفر فأنت على ممر، أو تقترب من حد يجب احترامه.\n\nعلى طرف كل مدرج رقم كبير مأخوذ من اتجاهه المغناطيسي بعد تقريبه وحذف الخانة الأخيرة، والطرف المقابل يحمل الاتجاه المعاكس. ويُضاف حرف L أو C أو R حين تتوازى المدرجات. وعلى المدرج خط منتصف أبيض متقطع، وقد تجد علامات العتبة على شكل خطوط طولية متوازية، وعلامة نقطة التصويب، وعلامات منطقة الملامسة، حسب نوع المدرج وتجهيزه.",
+   "text_en": "Runway markings are white, and taxiway and holding position markings are yellow. So if you see a yellow line, you are on a taxiway or approaching a boundary you must respect.\n\nAt each end of a runway is a large number taken from its magnetic direction, rounded, with the last digit dropped, and the opposite end carries the reciprocal direction. The letter L, C or R is added when runways are parallel. The runway has a dashed white centerline, and depending on the runway type and equipment you may find threshold markings in the form of parallel longitudinal stripes, an aiming point marking, and touchdown zone markings."
   },
   {
    "type": "text",
    "heading": "أجزاء من المدرج لا تلمس الأرض عليها",
-   "text": "العتبة المزاحة (Displaced threshold): أسهم بيضاء على خط المنتصف تقود إلى خط أبيض عرضي هو بداية جزء الهبوط. الجزء الذي قبل الخط يصلح للدرج وللإقلاع، ولإكمال الدرج بعد الهبوط من الاتجاه المعاكس، لكنه لا يصلح للملامسة.\n\nأما الأسهم الصفراء على شكل حرف V قبل طرف المدرج فتدل على منطقة حماية من نفث المحركات أو منطقة توقف، ولا تصلح للدرج ولا للإقلاع ولا للهبوط. وعلامة X كبيرة على مدرج أو ممر تعني أنه مغلق."
+   "heading_en": "Parts of the runway where you must not touch down",
+   "text": "العتبة المزاحة (Displaced threshold): أسهم بيضاء على خط المنتصف تقود إلى خط أبيض عرضي هو بداية جزء الهبوط. الجزء الذي قبل الخط يصلح للدرج وللإقلاع، ولإكمال الدرج بعد الهبوط من الاتجاه المعاكس، لكنه لا يصلح للملامسة.\n\nأما الأسهم الصفراء على شكل حرف V قبل طرف المدرج فتدل على منطقة حماية من نفث المحركات أو منطقة توقف، ولا تصلح للدرج ولا للإقلاع ولا للهبوط. وعلامة X كبيرة على مدرج أو ممر تعني أنه مغلق.",
+   "text_en": "Displaced threshold: white arrows on the centerline leading to a white transverse line that marks the start of the landing portion. The portion before the line may be used for taxiing and takeoff, and for the landing rollout after landing from the opposite direction, but not for touchdown.\n\nYellow V-shaped chevrons in the area leading up to the runway end mark a blast pad or stopway area, which may not be used for taxiing, takeoff or landing. A large X on a runway or taxiway means it is closed."
   },
   {
    "type": "text",
    "heading": "علامات الممرات وموقع الانتظار",
-   "text": "خط منتصف الممر أصفر متصل، فأبقِ العجلة الأمامية عليه. وحافة الممر بخطين أصفرين متصلين تعني أن ما بعدها ليس للطائرات، وبخطين متقطعين تعني أن الرصيف المجاور صالح للاستعمال.\n\nأهم علامة في المطار كله علامة موقع الانتظار عند المدرج (Runway holding position marking): أربعة خطوط صفراء عرضية، اثنان متصلان واثنان متقطعان. الخطان المتصلان من جهة الممر، وقبلهما تتوقف، ولا تعبر في المطار ذي البرج إلا بتصريح صريح. والخطان المتقطعان من جهة المدرج: تعبرهما وأنت خارج منه، ولا تعدّ نفسك خارج المدرج حتى تتجاوزهما الطائرة كلها.\n\nوقبل بعض مواضع الانتظار يُحاط خط المنتصف بخطين متقطعين على جانبيه، تنبيهاً إلى أن موقع الانتظار قريب. وفي بعض المطارات تُرسم اللوحة الحمراء على أرض الممر أيضاً."
+   "heading_en": "Taxiway markings and the holding position",
+   "text": "خط منتصف الممر أصفر متصل، فأبقِ العجلة الأمامية عليه. وحافة الممر بخطين أصفرين متصلين تعني أن ما بعدها ليس للطائرات، وبخطين متقطعين تعني أن الرصيف المجاور صالح للاستعمال.\n\nأهم علامة في المطار كله علامة موقع الانتظار عند المدرج (Runway holding position marking): أربعة خطوط صفراء عرضية، اثنان متصلان واثنان متقطعان. الخطان المتصلان من جهة الممر، وقبلهما تتوقف، ولا تعبر في المطار ذي البرج إلا بتصريح صريح. والخطان المتقطعان من جهة المدرج: تعبرهما وأنت خارج منه، ولا تعدّ نفسك خارج المدرج حتى تتجاوزهما الطائرة كلها.\n\nوقبل بعض مواضع الانتظار يُحاط خط المنتصف بخطين متقطعين على جانبيه، تنبيهاً إلى أن موقع الانتظار قريب. وفي بعض المطارات تُرسم اللوحة الحمراء على أرض الممر أيضاً.",
+   "text_en": "The taxiway centerline is a solid yellow line; keep the nosewheel on it. A taxiway edge marked with two solid yellow lines means the area beyond it is not for aircraft, and one marked with two dashed lines means the adjoining pavement is usable.\n\nThe most important marking at the entire airport is the runway holding position marking: four transverse yellow lines, two solid and two dashed. The solid lines are on the taxiway side. You stop before them, and at a towered airport you cross them only with an explicit clearance. The dashed lines are on the runway side: you cross them as you exit the runway, and you do not consider yourself clear of the runway until the entire airplane has passed them.\n\nBefore some holding positions, the centerline is flanked by a dashed line on each side, as a warning that a holding position is near. At some airports the red sign is also painted on the taxiway surface."
   },
   {
    "type": "steps",
    "title": "أنواع اللوحات وألوانها",
+   "title_en": "Sign types and their colors",
    "items": [
-    "لوحة التعليمات الإلزامية (Mandatory instruction sign): أرضية حمراء وكتابة بيضاء، مثل أرقام المدرج عند موقع الانتظار أو لوحة منع الدخول. لا تتجاوزها دون تصريح.",
+    "لوحة التعليمات الإلزامية (Mandatory instruction sign): أرضية حمراء وكتابة بيضاء، مثل أرقام المدرج عند موقع الانتظار أو لوحة منع الدخول. لا تتجاوز لوحة المدرج دون تصريح، ولا تدخل أبداً حيث لوحة منع الدخول.",
     "لوحة الموقع (Location sign): أرضية سوداء وكتابة صفراء بإطار أصفر، تقول لك على أي ممر أو مدرج أنت الآن. ومنها لوحة صفراء عليها رسم خطوط الانتظار تراها وأنت خارج من المدرج، وتجاوزها يعني أنك خرجت من منطقته.",
     "لوحة الاتجاه (Direction sign): أرضية صفراء وكتابة سوداء مع أسهم، تبيّن الممرات المتقاطعة واتجاه كل منها.",
     "لوحة الوجهة (Destination sign): صفراء بكتابة سوداء وسهم، تدلك على مكان مثل الساحة أو مدرج معين.",
     "لوحة المعلومات: صفراء بكتابة سوداء، مثل تردد أو تعليمات للحد من الضوضاء.",
     "لوحة المسافة المتبقية: سوداء برقم أبيض على جانب المدرج، تبيّن ما بقي منه بالآلاف من الأقدام."
+   ],
+   "items_en": [
+    "Mandatory instruction sign: red background with white lettering, such as the runway numbers at a holding position or a no-entry sign. Do not go past a runway holding position sign without a clearance, and never enter where a no-entry sign is posted.",
+    "Location sign: black background with yellow lettering and a yellow border; it tells you which taxiway or runway you are on right now. This group also includes a yellow sign that depicts the holding position lines, which you see as you exit the runway; passing it means you have left the runway area.",
+    "Direction sign: yellow background with black lettering and arrows; it shows the intersecting taxiways and the direction of each.",
+    "Destination sign: yellow with black lettering and an arrow; it points you to a place such as the ramp or a particular runway.",
+    "Information sign: yellow with black lettering, such as a frequency or noise abatement instructions.",
+    "Distance remaining sign: black with a white number, beside the runway; it shows how much runway is left, in thousands of feet."
    ]
   },
   {
    "type": "check",
    "q_ar": "تدرج على ممر وأمامك لوحة سوداء عليها حرف B أصفر، وبجانبها لوحة صفراء عليها حرف A وسهم إلى اليمين. أين أنت، وإلى أين يذهب الممر A؟",
-   "a_ar": "أنت الآن على الممر B (لوحة الموقع)، والممر A يتفرع إلى اليمين عند التقاطع (لوحة الاتجاه)."
+   "q_en": "You are taxiing on a taxiway. Ahead of you is a black sign with a yellow letter B, and next to it a yellow sign with the letter A and an arrow pointing right. Where are you, and where does taxiway A go?",
+   "a_ar": "أنت الآن على الممر B (لوحة الموقع)، والممر A يتفرع إلى اليمين عند التقاطع (لوحة الاتجاه).",
+   "a_en": "You are now on taxiway B (the location sign), and taxiway A branches off to the right at the intersection (the direction sign)."
   },
   {
    "type": "text",
    "heading": "إنارة المطار ليلاً",
-   "text": "منارة المطار (Airport beacon) تومض بالأبيض والأخضر بالتناوب في المطار المدني البري المضاء. وتشغيلها نهاراً في مطار داخل مجال خاضع للمراقبة قد يعني أن الطقس دون الحد الأساسي للطيران بالرؤية، لكنه ليس دليلاً ملزماً، فاعتمد على تقرير الطقس.\n\nأضواء حافة المدرج بيضاء، وفي المدرجات المجهزة للاقتراب الآلي يصير جزؤها الأخير أصفر تنبيهاً لقرب النهاية. أضواء العتبة خضراء لمن يقترب للهبوط، وأضواء نهاية المدرج حمراء لمن هو عليه. وأضواء تعريف طرف المدرج (REIL) ومضات بيضاء متزامنة على جانبي العتبة. أما الممرات فأضواء حافتها زرقاء، وأضواء منتصفها خضراء إن وُجدت. وزوج من الأضواء الصفراء الوامضة عند موقع الانتظار ينبهك أنك تقترب من مدرج."
+   "heading_en": "Airport lighting at night",
+   "text": "منارة المطار (Airport beacon) تومض بالأبيض والأخضر بالتناوب في المطار المدني البري المضاء. وتشغيلها نهاراً في مطار ضمن المنطقة السطحية لمجال خاضع للمراقبة قد يعني أن الطقس دون الحد الأساسي للطيران بالرؤية، لكنه ليس دليلاً ملزماً، فاعتمد على تقرير الطقس.\n\nأضواء حافة المدرج بيضاء، وفي المدرجات المجهزة للاقتراب الآلي يصير جزؤها الأخير أصفر تنبيهاً لقرب النهاية. أضواء العتبة خضراء لمن يقترب للهبوط، وأضواء نهاية المدرج حمراء لمن هو عليه. وأضواء تعريف طرف المدرج (REIL) ومضات بيضاء متزامنة على جانبي العتبة. أما الممرات فأضواء حافتها زرقاء، وأضواء منتصفها خضراء إن وُجدت. وزوج من الأضواء الصفراء الوامضة عند موقع الانتظار ينبهك أنك تقترب من مدرج.",
+   "text_en": "The airport beacon flashes white and green alternately at a lighted civil land airport. If it is on in daytime at an airport within the surface area of controlled airspace, that may mean the weather is below basic VFR minimums, but it is not conclusive, so rely on the weather report.\n\nRunway edge lights are white, and on runways equipped for instrument approaches the last part turns yellow to warn that the end is near. Threshold lights are green to an aircraft approaching to land, and runway end lights are red to an aircraft on the runway. Runway end identifier lights (REIL) are synchronized flashing white lights on each side of the threshold. Taxiway edge lights are blue, and taxiway centerline lights, where installed, are green. A pair of flashing yellow lights at the holding position warns you that you are approaching a runway."
   },
   {
    "type": "text",
    "heading": "مؤشرات الانحدار البصري",
-   "text": "مؤشر الانحدار البصري (VGSI) يقول لك إن كنت على مسار الاقتراب أم فوقه أم تحته. في الـVASI صفان من الأضواء: الأحمر فوق الأبيض يعني أنك على المسار، والأبيض كله يعني أنك عالٍ، والأحمر كله أنك منخفض.\n\nوفي مؤشر مسار الاقتراب الدقيق (PAPI) صف واحد من أربعة أضواء عادة: ضوءان أبيضان وضوءان أحمران يعني أنك على المسار، وزيادة الأبيض تعني أنك عالٍ، وزيادة الأحمر أنك منخفض. ابقَ على المسار أو فوقه حتى يلزم النزول للهبوط، فالمؤشر يضمن الابتعاد عن العوائق ضمن مجاله المنشور فقط."
+   "heading_en": "Visual glideslope indicators",
+   "text": "مؤشر الانحدار البصري (VGSI) يقول لك إن كنت على مسار الاقتراب أم فوقه أم تحته. في الـVASI صفان من الأضواء: الأحمر فوق الأبيض يعني أنك على المسار، والأبيض كله يعني أنك عالٍ، والأحمر كله أنك منخفض.\n\nوفي مؤشر مسار الاقتراب الدقيق (PAPI) صف واحد من أربعة أضواء عادة: ضوءان أبيضان وضوءان أحمران يعني أنك على المسار، وزيادة الأبيض تعني أنك عالٍ، وزيادة الأحمر أنك منخفض. ابقَ على المسار أو فوقه حتى يلزم النزول للهبوط، فالمؤشر يضمن الابتعاد عن العوائق ضمن مجاله المنشور فقط.",
+   "text_en": "The visual glideslope indicator (VGSI) tells you whether you are on, above or below the approach path. A VASI has two rows of lights: red over white means you are on the path, all white means you are high, and all red means you are low.\n\nThe precision approach path indicator (PAPI) usually has a single row of four lights: two white and two red means you are on the path, more white means you are high, and more red means you are low. Stay on or above the path until you need to descend for landing, because the indicator guarantees obstacle clearance only within its published coverage area."
   },
   {
    "type": "text",
    "heading": "إنارة يشغّلها الطيار",
-   "text": "في مطارات كثيرة بلا برج، أو بعد إغلاقه، تبقى الأضواء مطفأة، ويشغّلها الطيار من الجو بالضغط على مفتاح الإرسال على التردد المنشور في دليل المطارات (Chart Supplement)، وغالباً هو التردد المشترك لإعلان الحركة (CTAF). في نموذج FAA تضغط {{fact:pcl.clicks_high}} مرات خلال {{fact:pcl.click_window}} لأعلى شدة، و{{fact:pcl.clicks_medium}} مرات للمتوسطة، و{{fact:pcl.clicks_low}} مرات لأدناها، وتبقى الأضواء مضاءة {{fact:pcl.on_duration}} من آخر تشغيل. أعد التشغيل في الاقتراب حتى لا تنطفئ وأنت تهبط."
+   "heading_en": "Pilot-controlled lighting",
+   "text": "في مطارات كثيرة بلا برج، أو بعد إغلاقه، تبقى الأضواء مطفأة، ويشغّلها الطيار من الجو بالضغط على مفتاح الإرسال على التردد المنشور في دليل المطارات (Chart Supplement)، وغالباً هو التردد المشترك لإعلان الحركة (CTAF). في نموذج FAA تضغط {{fact:pcl.clicks_high}} مرات خلال {{fact:pcl.click_window}} لأعلى شدة، و{{fact:pcl.clicks_medium}} مرات للمتوسطة، و{{fact:pcl.clicks_low}} مرات لأدناها، وتبقى الأضواء مضاءة {{fact:pcl.on_duration}} من آخر تشغيل. أعد التشغيل في الاقتراب حتى لا تنطفئ وأنت تهبط.",
+   "text_en": "At many airports without a tower, or after the tower closes, the lights stay off, and the pilot turns them on from the air by keying the push-to-talk switch on the frequency published in the Chart Supplement, which is often the Common Traffic Advisory Frequency (CTAF). In the FAA model, you key the microphone {{fact:pcl.clicks_high}} times within {{fact:pcl.click_window}} for the highest intensity, {{fact:pcl.clicks_medium}} times for medium, and {{fact:pcl.clicks_low}} times for the lowest, and the lights stay on for {{fact:pcl.on_duration}} from the last activation. Activate them again on the approach so they do not go out while you are landing."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض الاتصال لضبط التردد، ومفتاح الإرسال الذي تشغّل به إنارة المطار، ومفاتيح أضواء الطائرة",
+   "label_en": "Show in the cockpit: the com knob for setting the frequency, the push-to-talk switch you use to turn on the airport lighting, and the airplane's light switches",
    "panel": "nxi",
-   "hotspots": ["com_knob", "mic_switch", "electrical_switches"]
+   "hotspots": [
+    "com_knob",
+    "mic_switch",
+    "electrical_switches"
+   ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح وطرفه، حيث أضواء الطائرة التي تجعلك مرئياً على أرض المطار",
-   "parts": ["wing", "wingtip"],
+   "label_en": "Show on the airplane: the wing and its tip, which carry the airplane's lights that make you visible on the airport surface",
+   "parts": [
+    "wing",
+    "wingtip"
+   ],
    "mode": "focus"
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "خط الانتظار حد لا يُعبر بلا تصريح",
-   "text": "كثير من حوادث التوغل على المدرج يبدأ بعبور خط انتظار دون قصد. إن شككت في مكانك فتوقف قبل الخطوط واسأل البرج. التفاصيل في الدرس P066."
+   "title_en": "The hold line is a boundary you do not cross without a clearance",
+   "text": "كثير من حوادث التوغل على المدرج يبدأ بعبور خط انتظار دون قصد. إن شككت في مكانك فتوقف قبل الخطوط واسأل البرج. التفاصيل في الدرس P066.",
+   "text_en": "Many runway incursions begin with an unintentional crossing of a hold line. If you are unsure where you are, stop before the lines and ask the tower. Details are in lesson P066."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الخلط بين لوحة الموقع السوداء ولوحة الاتجاه الصفراء. والتوقف بعد خط الانتظار بدل قبله. والتوقف بعد الهبوط وذيل الطائرة ما زال قبل الخطين المتقطعين. والهبوط على الجزء الذي قبل العتبة المزاحة. والنزول تحت مسار الـPAPI قرب العوائق. ونسيان إعادة تشغيل إنارة المطار قبل الهبوط."
+   "heading_en": "Common mistakes",
+   "text": "الخلط بين لوحة الموقع السوداء ولوحة الاتجاه الصفراء. والتوقف بعد خط الانتظار بدل قبله. والتوقف بعد الهبوط وذيل الطائرة ما زال قبل الخطين المتقطعين. والهبوط على الجزء الذي قبل العتبة المزاحة. والنزول تحت مسار الـPAPI قرب العوائق. ونسيان إعادة تشغيل إنارة المطار قبل الهبوط.",
+   "text_en": "Confusing the black location sign with the yellow direction sign. Stopping past the hold line instead of before it. Stopping after landing before the tail of the airplane has cleared the dashed lines. Landing on the portion before the displaced threshold. Descending below the PAPI path near obstacles. Forgetting to activate the airport lighting again before landing."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "معايير ICAO قريبة من هذه في الألوان والمعاني، لكن التفاصيل قد تختلف من دولة لأخرى. في العراق ارجع إلى AIP العراق ومخطط المطار الرسمي وتعليمات سلطة الطيران المدني العراقية."
+   "title_en": "Outside the United States",
+   "text": "معايير ICAO قريبة من هذه في الألوان والمعاني، لكن التفاصيل قد تختلف من دولة لأخرى. في العراق ارجع إلى AIP العراق ومخطط المطار الرسمي وتعليمات سلطة الطيران المدني العراقية.",
+   "text_en": "ICAO standards are close to these in colors and meanings, but the details may differ from one country to another. In Iraq, refer to the Iraq AIP, the official airport diagram and the instructions of the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الأبيض للمدرج والأصفر للممرات. خطوط الانتظار المتصلة تعني توقف حتى يأتي التصريح. الأحمر في اللوحات أمر، والأسود موقعك، والأصفر اتجاه أو معلومة. وليلاً: الأزرق ممر، والأبيض حافة مدرج، والأخضر عتبة، والأحمر نهاية، والـPAPI يخبرك بمسارك."
+   "heading_en": "Summary",
+   "text": "الأبيض للمدرج والأصفر للممرات. خطوط الانتظار المتصلة تعني توقف حتى يأتي التصريح. الأحمر في اللوحات أمر، والأسود موقعك، والأصفر اتجاه أو معلومة. وليلاً: الأزرق ممر، والأبيض حافة مدرج، والأخضر عتبة، والأحمر نهاية، والـPAPI يخبرك بمسارك.",
+   "text_en": "White is for the runway and yellow for taxiways. Solid hold lines mean stop until the clearance comes. On signs, red is an order, black is your location, and yellow is a direction or information. At night: blue is a taxiway, white is a runway edge, green is a threshold, red is the end, and the PAPI tells you where you are relative to the approach path."
   }
  ],
  "key_terms": [
@@ -125,70 +176,129 @@
   "pcl.click_window",
   "pcl.on_duration"
  ],
- "parts": ["wing", "wingtip"],
- "cockpit": ["com_knob", "mic_switch", "electrical_switches"],
+ "parts": [
+  "wing",
+  "wingtip"
+ ],
+ "cockpit": [
+  "com_knob",
+  "mic_switch",
+  "electrical_switches"
+ ],
  "quiz": [
   {
    "q_ar": "وصلت على الممر إلى أربعة خطوط صفراء عرضية، والخطان المتصلان في جهتك. ماذا تعني في مطار ذي برج؟",
+   "q_en": "On the taxiway you reach four transverse yellow lines, with the two solid lines on your side. What do they mean at a towered airport?",
    "choices_ar": [
     "موقع انتظار قبل مدرج: تتوقف قبل الخطوط ولا تعبر دون تصريح",
     "نهاية الممر، وما بعدها طريق للمركبات",
     "منطقة حماية من نفث المحركات تصلح للإقلاع فقط",
     "بداية عتبة مزاحة يُسمح بالهبوط بعدها"
    ],
+   "choices_en": [
+    "A holding position before a runway: stop before the lines and do not cross without a clearance",
+    "The end of the taxiway, with a vehicle roadway beyond it",
+    "A blast protection area usable for takeoff only",
+    "The start of a displaced threshold beyond which landing is allowed"
+   ],
    "answer": 0,
-   "explain_ar": "علامة موقع الانتظار أربعة خطوط صفراء، والمتصلان منها من جهة الممر. الطائرة القادمة من جهتهما تتوقف قبلها ولا تعبر إلا بتصريح صريح."
+   "explain_ar": "علامة موقع الانتظار أربعة خطوط صفراء، والمتصلان منها من جهة الممر. الطائرة القادمة من جهتهما تتوقف قبلها ولا تعبر إلا بتصريح صريح.",
+   "explain_en": "The holding position marking is four yellow lines, with the solid ones on the taxiway side. An airplane approaching from that side stops before the marking and crosses only with an explicit clearance."
   },
   {
    "q_ar": "ترى لوحة أرضيتها سوداء وكتابتها صفراء بإطار أصفر، عليها الحرف C. ماذا تخبرك؟",
+   "q_en": "You see a sign with a black background and yellow lettering with a yellow border, showing the letter C. What does it tell you?",
    "choices_ar": [
     "أن الممر C يتفرع إلى جهة السهم",
     "أن عليك التوقف قبل الممر C",
     "أنك الآن على الممر C",
     "أن الممر C مغلق"
    ],
+   "choices_en": [
+    "That taxiway C branches off in the direction of the arrow",
+    "That you must stop before taxiway C",
+    "That you are now on taxiway C",
+    "That taxiway C is closed"
+   ],
    "answer": 2,
-   "explain_ar": "الأسود مع الكتابة الصفراء لوحة موقع: تخبرك أين أنت. لوحة الاتجاه صفراء بكتابة سوداء وأسهم، واللوحة الحمراء أمر بالتوقف."
+   "explain_ar": "الأسود مع الكتابة الصفراء لوحة موقع: تخبرك أين أنت. لوحة الاتجاه صفراء بكتابة سوداء وأسهم، واللوحة الحمراء أمر بالتوقف.",
+   "explain_en": "Black with yellow lettering is a location sign: it tells you where you are. A direction sign is yellow with black lettering and arrows, and a red sign is an order to stop."
   },
   {
    "q_ar": "مدرج فيه عتبة مزاحة بأسهم بيضاء. أي استعمال للجزء الذي قبل الخط الأبيض العرضي غير مسموح؟",
+   "q_en": "A runway has a displaced threshold marked with white arrows. Which use of the portion before the white transverse line is not allowed?",
    "choices_ar": [
     "الدرج عليه",
     "ملامسة الأرض عليه عند الهبوط",
     "بدء الإقلاع منه",
     "إكمال الدرج عليه بعد الهبوط من الاتجاه المعاكس"
    ],
+   "choices_en": [
+    "Taxiing on it",
+    "Touching down on it when landing",
+    "Starting the takeoff from it",
+    "Completing the landing rollout on it after landing from the opposite direction"
+   ],
    "answer": 1,
-   "explain_ar": "الجزء الذي قبل العتبة المزاحة يصلح للدرج والإقلاع ولإكمال الدرج بعد الهبوط من الاتجاه المعاكس، لكنه لا يصلح للملامسة، وغالباً بسبب عوائق في الاقتراب."
+   "explain_ar": "الجزء الذي قبل العتبة المزاحة يصلح للدرج والإقلاع ولإكمال الدرج بعد الهبوط من الاتجاه المعاكس، لكنه لا يصلح للملامسة، وغالباً بسبب عوائق في الاقتراب.",
+   "explain_en": "The portion before a displaced threshold may be used for taxiing, for takeoff and for the landing rollout after landing from the opposite direction, but not for touchdown, usually because of obstacles on the approach."
   },
   {
    "q_ar": "في الاقتراب ترى في الـPAPI ثلاثة أضواء حمراء وضوءاً أبيض واحداً. ما الصحيح؟",
+   "q_en": "On the approach, the PAPI shows three red lights and one white light. Which statement is correct?",
    "choices_ar": [
     "أنت على المسار تماماً، فتابع دون تغيير",
     "أنت فوق المسار، فقلّل القدرة",
     "المؤشر معطل لأن الألوان يجب أن تتساوى دائماً",
     "أنت تحت المسار قليلاً، فصحّح بالقدرة والوضع لتعود إليه"
    ],
+   "choices_en": [
+    "You are exactly on the path, so continue without any change",
+    "You are above the path, so reduce power",
+    "The indicator is inoperative, because the colors must always be equal",
+    "You are slightly below the path, so correct with power and attitude to get back on it"
+   ],
    "answer": 3,
-   "explain_ar": "زيادة الأحمر تعني أنك منخفض. ضوءان أبيضان وضوءان أحمران هو المسار، فتزيد القدرة وتضبط الوضع حتى تعود إليه، ولا تنزل تحته قرب العوائق."
+   "explain_ar": "زيادة الأحمر تعني أنك منخفض. ضوءان أبيضان وضوءان أحمران هو المسار، فتزيد القدرة وتضبط الوضع حتى تعود إليه، ولا تنزل تحته قرب العوائق.",
+   "explain_en": "More red means you are low. Two white and two red lights means on the path, so add power and adjust the attitude until you are back on it, and do not descend below it near obstacles."
   },
   {
    "q_ar": "ليلاً ترى أمامك صفين من الأضواء الزرقاء على جانبي سطح مرصوف. ما هو هذا السطح؟",
+   "q_en": "At night you see ahead of you two rows of blue lights on both sides of a paved surface. What is this surface?",
    "choices_ar": [
     "مدرج للهبوط",
     "ممر للدرج",
     "منطقة توقف لا تصلح لأي استعمال",
     "الجزء المزاح قبل عتبة المدرج"
    ],
+   "choices_en": [
+    "A landing runway",
+    "A taxiway",
+    "A stopway area unusable for any purpose",
+    "The displaced portion before the runway threshold"
+   ],
    "answer": 1,
-   "explain_ar": "أضواء حافة الممرات زرقاء، أما أضواء حافة المدرج فبيضاء، وجزؤها الأخير أصفر في المدرجات المجهزة للاقتراب الآلي."
+   "explain_ar": "أضواء حافة الممرات زرقاء، أما أضواء حافة المدرج فبيضاء، وجزؤها الأخير أصفر في المدرجات المجهزة للاقتراب الآلي.",
+   "explain_en": "Taxiway edge lights are blue, while runway edge lights are white, with their last part yellow on runways equipped for instrument approaches."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area III, Task A (Communications, Light Signals, and Runway Lighting Systems)"},
-  {"id": "PHAK", "loc": "Chapter 14 (Airport Operations: airport markings and signs; airport lighting)"},
-  {"id": "AIM", "loc": "Chapter 2, Section 1 (airport lighting aids, VGSI, pilot control of airport lighting, beacons) and Section 3 (airport marking aids and signs) (verify paragraphs)"},
-  {"id": "CFR91", "loc": "91.129 (operations in Class D airspace: VGSI glide path) (verify)"}
+  {
+   "id": "ACS",
+   "loc": "Area III, Task A (Communications, Light Signals, and Runway Lighting Systems)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport Operations: airport markings and signs; airport lighting)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 2, Section 1 (airport lighting aids, VGSI, pilot control of airport lighting, beacons) and Section 3 (airport marking aids and signs) (verify paragraphs)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.129 (operations in Class D airspace: VGSI glide path) (verify)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

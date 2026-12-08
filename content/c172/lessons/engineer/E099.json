@@ -6,7 +6,11 @@
  "order": 99,
  "title_ar": "الحماية من الحريق: الجدار الناري والمطافئ",
  "title_en": "Fire protection: firewall and extinguishers (ATA 26)",
- "ata": ["26", "26-20", "53"],
+ "ata": [
+  "26",
+  "26-20",
+  "53"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,32 +19,52 @@
   "أن يطبّق فحص بنود الوقاية من الحريق أمام الجدار وخلفه، ومنها أدوات القطع التي يعتمد عليها الطيار.",
   "أن يحدد بنود صيانة المطفأة اليدوية في المقصورة دون أن يفترض نوعها أو موضعها في طائرة بعينها."
  ],
+ "objectives_en": [
+  "Explain why the engine compartment is treated as a fire zone, and what the fuel and ignition sources in it are.",
+  "Describe the two functions of the firewall and its materials, the difference between fireproof and fire-resistant material, and the importance of sealing every hole in it.",
+  "Apply the inspection of the fire prevention items ahead of and behind the firewall, including the shutoff controls the pilot relies on.",
+  "Identify the maintenance items for the portable fire extinguisher in the cabin without assuming its type or location in a particular airplane."
+ ],
  "summary_ar": "الحماية من الحريق في سيسنا 172 لمهندس الصيانة: حجرة المحرك منطقة حريق، والجدار الناري ومواده وختم ثقوبه، والوقاية بفحص الخطوط والعادم والأسلاك، وأدوات قطع الوقود والتدفئة، وصيانة المطفأة اليدوية في المقصورة.",
+ "summary_en": "Fire protection in the Cessna 172 for the maintenance engineer: the engine compartment as a fire zone, the firewall, its materials and the sealing of its holes, prevention through inspection of lines, exhaust and wiring, the fuel and cabin heat shutoff controls, and maintenance of the portable fire extinguisher in the cabin.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد تركيب جهاز إلكتروني جديد احتاج الفني إلى تمرير سلك من حجرة المحرك إلى المقصورة، فثقب الجدار الناري وسدّ الثقب بمانع تسرب سيليكوني عادي. الطائرة طارت شهوراً دون مشكلة. لكن في حريق محرك، هذا الثقب أول طريق للدخان واللهب إلى أرجل الطيار. الحماية من الحريق في 172 أكثرها وقاية وتصميم سليم، لا أجهزة إطفاء في حجرة المحرك، فعمل المهندس هو خط الدفاع الأول. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الحماية من الحريق، وكتاب فنيي المحركات (PP) في فصل حماية المحرك من الحريق، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "بعد تركيب جهاز إلكتروني جديد احتاج الفني إلى تمرير سلك من حجرة المحرك إلى المقصورة، فثقب الجدار الناري وسدّ الثقب بمانع تسرب سيليكوني عادي. الطائرة طارت شهوراً دون مشكلة. لكن في حريق محرك، هذا الثقب أول طريق للدخان واللهب إلى أرجل الطيار. الحماية من الحريق في 172 أكثرها وقاية وتصميم سليم، لا أجهزة إطفاء في حجرة المحرك، فعمل المهندس هو خط الدفاع الأول. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الحماية من الحريق، وكتاب فنيي المحركات (PP) في فصل حماية المحرك من الحريق، بكلماتنا.",
+   "text_en": "After installing a new electronic unit, a technician needed to run a wire from the engine compartment to the cabin, so he drilled through the firewall and sealed the hole with ordinary silicone sealant. The airplane flew for months without a problem. But in an engine fire, that hole is the first path for smoke and flame to the pilot's legs. Fire protection in the 172 is mostly prevention and sound design, not extinguishing equipment in the engine compartment, so the engineer's work is the first line of defense. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), its chapter on fire protection systems, and the Aviation Maintenance Technician Handbook—Powerplant (PP), its chapter on engine fire protection, in our own words."
   },
   {
    "type": "text",
    "heading": "حجرة المحرك منطقة حريق",
-   "text": "الحريق يحتاج وقوداً وهواءً ومصدر اشتعال، وحجرة المحرك فيها الثلاثة: وقود وزيت في خطوط ووصلات تهتز، وهواء التبريد، وأنابيب عادم شديدة الحرارة وأسلاك كهربائية. لذلك تُعامل في التصميم منطقة حريق محددة (Designated fire zone, ATA 26)، تُفصل عن المقصورة بالجدار الناري، وتُحمى خطوطها المرنة عادةً بغلاف الخرطوم المقاوم للنار (Fire sleeve, ATA 26) حيث يحدده التصميم.\n\nوفي 172 لا يوجد عادةً نظام كشف حريق أو مطفأة ثابتة في حجرة المحرك. الطيار يكتشف الحريق بالدخان أو الرائحة أو مؤشرات المحرك، ثم يقطع الوقود ويغلق التدفئة والهواء حسب قائمة POH، كما في الدرس P096. فإن لم يقطع صمام قطع الوقود تماماً، أو لم يغلق صمام التدفئة عند الجدار، فقد الطيار أهم أدواته."
+   "heading_en": "The engine compartment is a fire zone",
+   "text": "الحريق يحتاج وقوداً وهواءً ومصدر اشتعال، وحجرة المحرك فيها الثلاثة: وقود وزيت في خطوط ووصلات تهتز، وهواء التبريد، وأنابيب عادم شديدة الحرارة وأسلاك كهربائية. لذلك تُعامل في التصميم منطقة حريق محددة (Designated fire zone, ATA 26)، تُفصل عن المقصورة بالجدار الناري، وتُحمى خطوطها المرنة عادةً بغلاف الخرطوم المقاوم للنار (Fire sleeve, ATA 26) حيث يحدده التصميم.\n\nوفي 172 لا يوجد عادةً نظام كشف حريق أو مطفأة ثابتة في حجرة المحرك. الطيار يكتشف الحريق بالدخان أو الرائحة أو مؤشرات المحرك، ثم يقطع الوقود ويغلق التدفئة والهواء حسب قائمة POH، كما في الدرس P096. فإن لم يقطع صمام قطع الوقود تماماً، أو لم يغلق صمام التدفئة عند الجدار، فقد الطيار أهم أدواته.",
+   "text_en": "A fire needs fuel, air and a source of ignition, and the engine compartment has all three: fuel and oil in lines and fittings that vibrate; cooling air; and very hot exhaust pipes and electrical wiring. That is why the design treats it as a designated fire zone, separated from the cabin by the firewall, and its flexible lines are usually protected with fire sleeves where the design calls for them.\n\nThe 172 usually has no fire detection system or fixed extinguisher in the engine compartment. The pilot detects a fire by smoke, smell or the engine indications, then shuts off the fuel and closes the cabin heat and air according to the POH checklist, as in lesson P096. If the fuel shutoff valve does not shut off completely, or the cabin heat valve at the firewall does not close, the pilot has lost their most important tools."
   },
   {
    "type": "text",
    "heading": "الجدار الناري",
-   "text": "الجدار الناري (Firewall, ATA 53) حاجز معدني بين حجرة المحرك والمقصورة، وله وظيفتان. الأولى أن يحبس النار والحرارة والدخان في حجرة المحرك مدة تكفي للهبوط. والثانية إنشائية: عليه تُثبت قاعدة المحرك (Engine mount, ATA 71)، فيمر منه وزن المحرك ودفعه واهتزازه إلى الجسم.\n\nولذلك يُصنع من مادة مانعة للحريق (Fireproof, ATA 26)، والفولاذ المقاوم للصدأ والتيتانيوم مثالان يذكرهما كتاب AF. وفي تعريفات FAA المادة المانعة للحريق تصمد أمام حريق شديد طويل كما يصمد الفولاذ على الأقل، أما المقاومة للحريق (Fire resistant, ATA 26) فتصمد كما تصمد سبيكة الألومنيوم فقط. فالرقعة في الجدار تكون من مادة معتمدة لهذا الغرض، لا من أي صفيحة متوفرة.\n\nويعبر الجدار كثير من الأشياء: كابلات الخانق والخليط، وخطوط الوقود والزيت، والأسلاك، وقناة هواء التدفئة. كل عبور يُختم بحلقات ومواد مانعة للحريق معتمدة، والشريط اللاصق والسيليكون العادي لا يصمدان."
+   "heading_en": "The firewall",
+   "text": "الجدار الناري (Firewall, ATA 53) حاجز معدني بين حجرة المحرك والمقصورة، وله وظيفتان. الأولى أن يحبس النار والحرارة والدخان في حجرة المحرك مدة تكفي للهبوط. والثانية إنشائية: عليه تُثبت قاعدة المحرك (Engine mount, ATA 71)، فيمر منه وزن المحرك ودفعه واهتزازه إلى الجسم.\n\nولذلك يُصنع من مادة مانعة للحريق (Fireproof, ATA 26)، والفولاذ المقاوم للصدأ والتيتانيوم مثالان يذكرهما كتاب AF. وفي تعريفات FAA المادة المانعة للحريق تصمد أمام حريق شديد طويل كما يصمد الفولاذ على الأقل، أما المقاومة للحريق (Fire resistant, ATA 26) فيكفي أن تصمد كما تصمد سبيكة الألومنيوم. فالرقعة في الجدار تكون من مادة معتمدة لهذا الغرض، لا من أي صفيحة متوفرة.\n\nويعبر الجدار كثير من الأشياء: كابلات الخانق والخليط، وخطوط الوقود والزيت، والأسلاك، وقناة هواء التدفئة. كل عبور يُختم بحلقات ومواد مانعة للحريق معتمدة، والشريط اللاصق والسيليكون العادي لا يصمدان.",
+   "text_en": "The firewall (ATA 53) is a metal barrier between the engine compartment and the cabin, and it has two functions. The first is to confine fire, heat and smoke to the engine compartment long enough for a landing. The second is structural: the engine mount (ATA 71) is attached to it, so the weight, thrust and vibration of the engine pass through it into the fuselage.\n\nThat is why it is made of fireproof material; stainless steel and titanium are two examples the AF handbook gives. In the FAA definitions, fireproof material withstands a severe, prolonged fire at least as well as steel, while fire-resistant material need only withstand fire as well as aluminum alloy. So a patch in the firewall is made of a material approved for this purpose, not of whatever sheet happens to be at hand.\n\nMany things pass through the firewall: the throttle and mixture cables, the fuel and oil lines, the wiring, and the cabin heat air duct. Every pass-through is sealed with approved fireproof grommets and materials; adhesive tape and ordinary silicone do not hold up."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجدار الناري وقاعدة المحرك وحواجز التبريد وغلاف التسخين",
-   "parts": ["firewall", "engine_mount", "cowling_baffling", "muffler_heat_shroud"],
+   "label_en": "Show on the airplane: the firewall, the engine mount, the cooling baffles and the heat shroud",
+   "parts": [
+    "firewall",
+    "engine_mount",
+    "cowling_baffling",
+    "muffler_heat_shroud"
+   ],
    "mode": "explode"
   },
   {
    "type": "steps",
    "title": "فحص الوقاية من الحريق في الفحص الدوري",
+   "title_en": "Fire prevention inspection during periodic inspections",
    "items": [
     "افحص الجدار من الجهتين: الشقوق حول نقاط تثبيت قاعدة المحرك، والتآكل، وآثار الحرارة، وكل ثقب: حلقته ومادة ختمه سليمة ولا فجوات.",
     "ابحث عن ثقوب جديدة لم تُختم، خصوصاً بعد تركيب إلكترونيات أو أسلاك.",
@@ -49,103 +73,210 @@
     "افحص الأسلاك في حجرة المحرك وخلف اللوحة: الاحتكاك والعزل المحروق والتثبيت.",
     "شغّل صمام قطع الوقود ومقبضي التدفئة والهواء، وتأكد أنها تغلق تماماً.",
     "افحص المطفأة اليدوية في المقصورة إن وُجدت، كما في الفقرة التالية."
+   ],
+   "items_en": [
+    "Inspect the firewall from both sides: cracks around the engine mount attach points, corrosion, signs of heat, and every hole: its grommet and sealant intact, with no gaps.",
+    "Look for new holes that have not been sealed, especially after avionics or wiring were installed.",
+    "Inspect the fuel and oil lines and their fittings: leaks, stains, chafing and clamps, and the fire sleeves on hoses where they are fitted.",
+    "Inspect the exhaust: cracks, leaks and exhaust gas stains, and the clearance of lines and wires from it.",
+    "Inspect the wiring in the engine compartment and behind the panel: chafing, burned insulation and security.",
+    "Operate the fuel shutoff valve and the cabin heat and cabin air knobs, and make sure they close completely.",
+    "Inspect the portable fire extinguisher in the cabin, if there is one, as in the next section."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: صمام قطع الوقود والخليط ومقبضا التدفئة والهواء والمفتاح الرئيسي",
+   "label_en": "Show in the cockpit: the fuel shutoff valve, the mixture, the cabin heat and cabin air knobs, and the master switch",
    "panel": "nxi",
-   "hotspots": ["fuel_shutoff_valve", "mixture", "cabin_heat", "cabin_air", "master_switch"]
+   "hotspots": [
+    "fuel_shutoff_valve",
+    "mixture",
+    "cabin_heat",
+    "cabin_air",
+    "master_switch"
+   ]
   },
   {
    "type": "text",
    "heading": "المطفأة اليدوية في المقصورة",
-   "text": "تحمل كثير من طائرات 172 مطفأة حريق (Fire extinguisher, ATA 26) يدوية في المقصورة لحريق كهربائي أو حريق صغير داخلها. نوعها وعامل الإطفاء (Extinguishing agent, ATA 26) فيها وموضعها يختلف بين الطائرات، فخذها من قائمة المعدات ومن لوحة المطفأة نفسها، لا من الذاكرة. أما بنودها العامة كما يصفها كتاب AF: الحامل ثابت ويُفك بسرعة، ومؤشر الضغط في مداه إن وُجد، ومسمار الأمان والختم في مكانهما، وبطاقة الفحص بتاريخها، والوزن ضمن ما يحدده الصانع، والاختبار الهيدروستاتيكي (Hydrostatic test, ATA 26) للأسطوانة في موعده. والمطفأة التي استُعملت ولو قليلاً تُستبدل أو تُعاد تعبئتها عند جهة مختصة. وأصناف الحرائق ومطافئ الساحة في الدرس E027."
+   "heading_en": "The portable fire extinguisher in the cabin",
+   "text": "تحمل كثير من طائرات 172 مطفأة حريق (Fire extinguisher, ATA 26) يدوية في المقصورة لحريق كهربائي أو حريق صغير داخلها. نوعها وعامل الإطفاء (Extinguishing agent, ATA 26) فيها وموضعها يختلف بين الطائرات، فخذها من قائمة المعدات ومن لوحة المطفأة نفسها، لا من الذاكرة. أما بنودها العامة كما يصفها كتاب AF: الحامل ثابت ويُفك بسرعة، ومؤشر الضغط في مداه إن وُجد، ومسمار الأمان والختم في مكانهما، وبطاقة الفحص بتاريخها، والوزن ضمن ما يحدده الصانع، والاختبار الهيدروستاتيكي (Hydrostatic test, ATA 26) للأسطوانة في موعده. والمطفأة التي استُعملت ولو قليلاً تُستبدل أو تُعاد تعبئتها عند جهة مختصة. وأصناف الحرائق ومطافئ الساحة في الدرس E027.",
+   "text_en": "Many 172 airplanes carry a portable fire extinguisher in the cabin for an electrical fire or a small fire inside it. Its type, its extinguishing agent and its location vary between airplanes, so take them from the equipment list and from the extinguisher's own placard, not from memory. Its general inspection items, as the AF handbook describes them: the bracket is secure and quick to release, the pressure gauge is in range if there is one, the safety pin and the seal are in place, the inspection tag is dated, the weight is within what the manufacturer specifies, and the hydrostatic test of the cylinder is current. An extinguisher that has been used, even a little, is replaced or recharged by a qualified facility. Fire classes and ramp extinguishers are in lesson E027."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الوقاية أولاً، والتهوية بعد الإطفاء",
-   "text": "لا تشغّل محركاً فيه تسرب وقود ظاهر، ولا تترك قطعة قماش أو أداة في حجرة المحرك. عند فحص الجدار من جهة المقصورة أطفئ الطاقة، فخلف اللوحة أسلاك وبطارية قريبة. وبعد استعمال مطفأة في مقصورة مغلقة، بعض العوامل وغازات الحريق ضارة، فالتهوية حسب POH وتعليمات المطفأة. ولا تجرّب المطفأة بإطلاقها للتأكد من عملها."
+   "title_en": "Prevention first, ventilation after extinguishing",
+   "text": "لا تشغّل محركاً فيه تسرب وقود ظاهر، ولا تترك قطعة قماش أو أداة في حجرة المحرك. عند فحص الجدار من جهة المقصورة أطفئ الطاقة، فخلف اللوحة أسلاك وبطارية قريبة. وبعد استعمال مطفأة في مقصورة مغلقة، بعض العوامل وغازات الحريق ضارة، فالتهوية حسب POH وتعليمات المطفأة. ولا تجرّب المطفأة بإطلاقها للتأكد من عملها.",
+   "text_en": "Do not run an engine with a visible fuel leak, and do not leave a rag or a tool in the engine compartment. When inspecting the firewall from the cabin side, turn off the power, because there are wires and a nearby battery behind the panel. After an extinguisher is used in a closed cabin, some agents and fire gases are harmful, so ventilate according to the POH and the extinguisher's instructions. Do not test the extinguisher by discharging it to see if it works."
   },
   {
    "type": "check",
    "q_ar": "وجدت رقعة من الألومنيوم مثبتة على ثقب قديم في الجدار الناري، وحولها سيليكون عادي. ما المشكلة؟",
-   "a_ar": "الألومنيوم مادة مقاومة للحريق لا مانعة له، فيذوب قبل الفولاذ في حريق محرك، والسيليكون العادي لا يصمد. يُصلح الثقب بمادة ومانع معتمدين للجدار الناري حسب الدليل، ويُسجَّل."
+   "q_en": "You found an aluminum patch fastened over an old hole in the firewall, with ordinary silicone around it. What is the problem?",
+   "a_ar": "الألومنيوم مادة مقاومة للحريق لا مانعة له، فيذوب قبل الفولاذ في حريق محرك، والسيليكون العادي لا يصمد. يُصلح الثقب بمادة ومانع معتمدين للجدار الناري حسب الدليل، ويُسجَّل.",
+   "a_en": "Aluminum is a fire-resistant material, not a fireproof one, so it melts before steel does in an engine fire, and ordinary silicone does not hold up. The hole is repaired with a material and sealant approved for the firewall according to the manual, and the work is recorded."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "حجرة المحرك منطقة حريق فيها وقود وهواء ومصادر اشتعال، و172 لا تحمل عادةً كشفاً أو إطفاءً ثابتاً فيها، فالحماية وقاية: خطوط محكمة، وعادم سليم، وأسلاك مثبتة، وجدار ناري من مادة مانعة للحريق كل ثقب فيه مختوم بمادة معتمدة. وأدوات القطع في القمرة يجب أن تغلق تماماً، والمطفأة اليدوية تُفحص بنودها حسب صانعها، ونوعها وموضعها من قائمة المعدات."
+   "heading_en": "Summary",
+   "text": "حجرة المحرك منطقة حريق فيها وقود وهواء ومصادر اشتعال، و172 لا تحمل عادةً كشفاً أو إطفاءً ثابتاً فيها، فالحماية وقاية: خطوط محكمة، وعادم سليم، وأسلاك مثبتة، وجدار ناري من مادة مانعة للحريق كل ثقب فيه مختوم بمادة معتمدة. وأدوات القطع في القمرة يجب أن تغلق تماماً، والمطفأة اليدوية تُفحص بنودها حسب صانعها، ونوعها وموضعها من قائمة المعدات.",
+   "text_en": "The engine compartment is a fire zone with fuel, air and ignition sources, and the 172 usually carries no fixed detection or extinguishing in it, so protection means prevention: tight lines, a sound exhaust, secured wiring, and a firewall of fireproof material with every hole in it sealed with an approved material. The shutoff controls in the cockpit must close completely, the portable extinguisher's items are inspected according to its manufacturer, and its type and location come from the equipment list."
   }
  ],
- "key_terms": ["firewall", "fire_zone", "fireproof", "fire_resistant", "fire_sleeve", "engine_mount", "cabin_heat_valve", "fire_extinguisher", "extinguishing_agent", "hydrostatic_test", "wire_chafing"],
+ "key_terms": [
+  "firewall",
+  "fire_zone",
+  "fireproof",
+  "fire_resistant",
+  "fire_sleeve",
+  "engine_mount",
+  "cabin_heat_valve",
+  "fire_extinguisher",
+  "extinguishing_agent",
+  "hydrostatic_test",
+  "wire_chafing"
+ ],
  "facts_used": [],
- "parts": ["firewall", "engine_mount", "cowling_baffling", "muffler_heat_shroud", "exhaust_riser", "battery", "fuel_shutoff_valve", "cabin_heat_air_controls"],
- "cockpit": ["fuel_shutoff_valve", "mixture", "cabin_heat", "cabin_air", "master_switch", "cabin_heat_air"],
+ "parts": [
+  "firewall",
+  "engine_mount",
+  "cowling_baffling",
+  "muffler_heat_shroud",
+  "exhaust_riser",
+  "battery",
+  "fuel_shutoff_valve",
+  "cabin_heat_air_controls"
+ ],
+ "cockpit": [
+  "fuel_shutoff_valve",
+  "mixture",
+  "cabin_heat",
+  "cabin_air",
+  "master_switch",
+  "cabin_heat_air"
+ ],
  "quiz": [
   {
    "q_ar": "ما الفرق بين المادة المانعة للحريق والمقاومة له في تعريفات FAA؟",
+   "q_en": "What is the difference between fireproof and fire-resistant material in the FAA definitions?",
    "choices_ar": [
     "لا فرق، الكلمتان بمعنى واحد",
     "المانعة تصمد أمام الحريق كالفولاذ على الأقل، والمقاومة كسبيكة الألومنيوم",
     "المانعة لا تُستعمل إلا داخل المقصورة",
     "المقاومة أقوى من المانعة"
    ],
+   "choices_en": [
+    "There is no difference; the two words mean the same thing",
+    "Fireproof material withstands fire at least as well as steel, and fire-resistant material as well as aluminum alloy",
+    "Fireproof material is used only inside the cabin",
+    "Fire-resistant material is stronger than fireproof material"
+   ],
    "answer": 1,
-   "explain_ar": "الجدار الناري يحبس حريقاً شديداً طويلاً، فيحتاج مادة تصمد كالفولاذ. الألومنيوم مقاوم فقط، فيذوب في حريق محرك."
+   "explain_ar": "الجدار الناري يحبس حريقاً شديداً طويلاً، فيحتاج مادة تصمد كالفولاذ. الألومنيوم مقاوم فقط، فيذوب في حريق محرك.",
+   "explain_en": "The firewall confines a severe, prolonged fire, so it needs a material that holds up like steel. Aluminum is only fire resistant, so it melts in an engine fire."
   },
   {
    "q_ar": "ثقب جديد في الجدار الناري لتمرير سلك جهاز إلكتروني. كيف يُختم؟",
+   "q_en": "A new hole in the firewall to pass the wire of an electronic unit. How is it sealed?",
    "choices_ar": [
     "بشريط لاصق قوي",
     "بسيليكون عادي من متجر قطع السيارات",
     "بحلقة ومادة مانعة للحريق معتمدة لهذا الغرض حسب الدليل",
     "يُترك مفتوحاً لتهوية المقصورة"
    ],
+   "choices_en": [
+    "With strong adhesive tape",
+    "With ordinary silicone from an auto parts store",
+    "With a grommet and a fireproof material approved for this purpose according to the manual",
+    "It is left open to ventilate the cabin"
+   ],
    "answer": 2,
-   "explain_ar": "كل عبور في الجدار طريق محتمل للنار والدخان وأول أكسيد الكربون، فيُختم بوسائل مانعة للحريق معتمدة، ويُسجَّل العمل."
+   "explain_ar": "كل عبور في الجدار طريق محتمل للنار والدخان وأول أكسيد الكربون، فيُختم بوسائل مانعة للحريق معتمدة، ويُسجَّل العمل.",
+   "explain_en": "Every pass-through in the firewall is a possible path for fire, smoke and carbon monoxide, so it is sealed with approved fireproof means, and the work is recorded."
   },
   {
    "q_ar": "في 172 لا يوجد عادةً نظام كشف أو إطفاء ثابت في حجرة المحرك. ما الذي يعتمد عليه الطيار أساساً في حريق المحرك؟",
+   "q_en": "The 172 usually has no fixed detection or extinguishing system in the engine compartment. What does the pilot mainly rely on in an engine fire?",
    "choices_ar": [
     "قطع الوقود وإغلاق التدفئة والهواء حسب POH، ولذلك يجب أن تعمل هذه الأدوات وتغلق تماماً",
     "مطفأة المقصورة يوجهها من النافذة إلى المحرك",
     "مفتاح الإلكترونيات وحده",
     "زيادة القدرة لإطفاء اللهب"
    ],
+   "choices_en": [
+    "Shutting off the fuel and closing the cabin heat and air according to the POH, which is why these controls must work and close completely",
+    "The cabin extinguisher, aimed out of the window at the engine",
+    "The avionics switch alone",
+    "Adding power to blow out the flames"
+   ],
    "answer": 0,
-   "explain_ar": "منطق قائمة POH قطع الوقود عن النار ومنع الدخان من دخول المقصورة. صمام قطع الوقود وصمام التدفئة عند الجدار أداتان يفحصهما المهندس ليغلقا تماماً."
+   "explain_ar": "منطق قائمة POH قطع الوقود عن النار ومنع الدخان من دخول المقصورة. صمام قطع الوقود وصمام التدفئة عند الجدار أداتان يفحصهما المهندس ليغلقا تماماً.",
+   "explain_en": "The logic of the POH checklist is to cut off the fuel to the fire and keep smoke out of the cabin. The fuel shutoff valve and the cabin heat valve at the firewall are two controls the engineer inspects to make sure they close completely."
   },
   {
    "q_ar": "أي بند ليس من فحص المطفأة اليدوية في المقصورة؟",
+   "q_en": "Which item is not part of the inspection of the portable fire extinguisher in the cabin?",
    "choices_ar": [
     "ثبات الحامل وسرعة فكه",
     "مسمار الأمان والختم وبطاقة الفحص",
     "الوزن والاختبار الهيدروستاتيكي في موعدهما حسب الصانع",
     "إطلاق جزء منها في كل فحص للتأكد من عملها"
    ],
+   "choices_en": [
+    "A secure bracket that releases quickly",
+    "The safety pin, the seal and the inspection tag",
+    "The weight and the hydrostatic test, current according to the manufacturer",
+    "Discharging part of it at every inspection to make sure it works"
+   ],
    "answer": 3,
-   "explain_ar": "إطلاق المطفأة يفرغها جزئياً فتصبح غير صالحة، وتُستبدل أو يُعاد تعبئتها. الفحص يكون بالنظر والوزن والمؤشر والمواعيد."
+   "explain_ar": "إطلاق المطفأة يفرغها جزئياً فتصبح غير صالحة، وتُستبدل أو يُعاد تعبئتها. الفحص يكون بالنظر والوزن والمؤشر والمواعيد.",
+   "explain_en": "Discharging the extinguisher partly empties it, so it becomes unserviceable and must be replaced or recharged. The inspection is done by looking, weighing, reading the gauge and checking the dates."
   },
   {
    "q_ar": "خط وقود في حجرة المحرك يحتك بمشبك قرب أنبوب العادم، ولا تسرب بعد. ما التصرف؟",
+   "q_en": "A fuel line in the engine compartment is chafing against a clamp near the exhaust pipe, with no leak yet. What do you do?",
    "choices_ar": [
     "تركه حتى يظهر تسرب",
     "إصلاح التثبيت ومسار الخط وفحص الخط نفسه واستبداله إن تضرر، لأن الاحتكاك قرب مصدر حرارة يصنع حريقاً",
     "لفّه بشريط لاصق عادي",
     "تقصير الفحص التالي فقط"
    ],
+   "choices_en": [
+    "Leave it until a leak appears",
+    "Fix the support and the routing of the line, inspect the line itself and replace it if damaged, because chafing near a heat source causes fires",
+    "Wrap it in ordinary adhesive tape",
+    "Only shorten the interval to the next inspection"
+   ],
    "answer": 1,
-   "explain_ar": "الوقاية هي الحماية الأساسية في 172. احتكاك يثقب خطاً قرب العادم يجمع الوقود ومصدر الاشتعال، فيُصلح قبل أن يتسرب."
+   "explain_ar": "الوقاية هي الحماية الأساسية في 172. احتكاك يثقب خطاً قرب العادم يجمع الوقود ومصدر الاشتعال، فيُصلح قبل أن يتسرب.",
+   "explain_en": "Prevention is the main protection in the 172. Chafing that wears through a line near the exhaust brings fuel and an ignition source together, so it is fixed before it leaks."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 17 (Fire Protection Systems: fire zones, extinguishing agents, portable extinguishers, maintenance)"},
-  {"id": "PP", "loc": "Chapter 9 (Engine Fire Protection Systems)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "IM", "loc": "Section 3 (fires); Section 7 (cabin heating, fuel shutoff)"},
-  {"id": "GEN", "loc": "Chapter 1 (fire protection in the shop)"}
+  {
+   "id": "AF",
+   "loc": "Chapter 17 (Fire Protection Systems: fire zones, extinguishing agents, portable extinguishers, maintenance)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 9 (Engine Fire Protection Systems)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 3 (fires); Section 7 (cabin heating, fuel shutoff)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 1 (fire protection in the shop)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

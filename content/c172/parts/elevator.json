@@ -7,8 +7,11 @@
  "name_ar": "دفة الارتفاع (الرافع)",
  "name_en": "Elevator",
  "function_ar": "سطح متحرك خلف المثبت الأفقي يرفع أنف الطائرة ويخفضه حين يسحب الطيار عجلة التحكم أو يدفعها.",
- "description_ar": "دفة الارتفاع (Elevator, ATA 55/27) سطح متحرك معلّق بمفصلات على الحافة الخلفية للمثبت الأفقي (Horizontal stabilizer, ATA 55)، وبها يتحكم الطيار في الميل حول المحور العرضي. حين يسحب عجلة التحكم ترتفع حافتها الخلفية فتنقص قوة الذيل نحو الأعلى، فينخفض الذيل ويرتفع الأنف، والدفع يفعل العكس. في 172 نصفان، أيمن وأيسر، يربطهما عند الجذر أنبوب الالتواء (Torque tube, ATA 27) فيتحركان قطعة واحدة. وتصل الحركة من عمود التحكم بكابلين في حلقة مغلقة يمران على بكرات تحت أرضية المقصورة وفي مخروط الذيل حتى ذراع يدير الدفة حول خط مفصلتها، ومصدّات الحركة تحدد مداها. وعلى الحافة الخلفية لأحد النصفين لسان الموازنة، وفي طرفي الدفة امتدادان أمام خط المفصلة فيهما أثقال موازنة تقاوم الرفرفة (Flutter). والدفة سطح رقيق مغلق يتجمع فيه الماء إن انسدت فتحات التصريف، فيبدأ التآكل من الداخل. مثال من الورشة: بعد طلاء الدفة لا تُركّب قبل فحص موازنتها، لأن وزن الطلاء خلف المفصلة يغيّر اتزانها.",
+ "function_en": "A movable surface behind the horizontal stabilizer that raises and lowers the airplane's nose when the pilot pulls or pushes the control wheel.",
+ "description_ar": "دفة الارتفاع (Elevator, ATA 55/27) سطح متحرك معلّق بمفصلات على الحافة الخلفية للمثبت الأفقي (Horizontal stabilizer, ATA 55)، وبها يتحكم الطيار في الميل حول المحور العرضي. حين يسحب عجلة التحكم ترتفع حافتها الخلفية فتزداد القوة الهوائية على الذيل نحو الأسفل، فينخفض الذيل ويرتفع الأنف، والدفع يفعل العكس. في 172 نصفان، أيمن وأيسر، يربطهما عند الجذر أنبوب الالتواء (Torque tube, ATA 27) فيتحركان قطعة واحدة. وتصل الحركة من عمود التحكم بكابلين في حلقة مغلقة يمران على بكرات تحت أرضية المقصورة وفي مخروط الذيل حتى ذراع يدير الدفة حول خط مفصلتها، ومصدّات الحركة تحدد مداها. وعلى الحافة الخلفية لأحد النصفين لسان الموازنة، وفي طرفي الدفة امتدادان أمام خط المفصلة فيهما أثقال موازنة تقاوم الرفرفة (Flutter). والدفة سطح رقيق مغلق يتجمع فيه الماء إن انسدت فتحات التصريف، فيبدأ التآكل من الداخل. مثال من الورشة: بعد طلاء الدفة لا تُركّب قبل فحص موازنتها، لأن وزن الطلاء خلف المفصلة يغيّر اتزانها.",
+ "description_en": "The elevator (ATA 55/27) is a movable surface hinged to the trailing edge of the horizontal stabilizer (ATA 55), and with it the pilot controls pitch about the lateral axis. When the pilot pulls the control wheel, its trailing edge rises and the downward aerodynamic force on the tail increases, so the tail goes down and the nose comes up; pushing does the opposite. In the 172 it has two halves, right and left, joined at the root by a torque tube (ATA 27) so they move as one piece. The motion comes from the control column through two cables in a closed loop that pass over pulleys under the cabin floor and in the tailcone to an arm that turns the elevator about its hinge line, and travel stops limit its range. On the trailing edge of one half is the trim tab, and at the two outer ends of the elevator are extensions forward of the hinge line that hold balance weights to resist flutter. The elevator is a thin, closed surface in which water collects if the drain holes are blocked, so corrosion starts from the inside. A shop example: after the elevator is painted, it is not installed until its balance has been checked, because the weight of the paint behind the hinge line changes its balance.",
  "location_ar": "على الحافة الخلفية للمثبت الأفقي في مؤخرة الطائرة، نصف على كل جانب من مخروط الذيل.",
+ "location_en": "On the trailing edge of the horizontal stabilizer at the rear of the airplane, one half on each side of the tailcone.",
  "mesh_nodes": [
   "elevator"
  ],
@@ -37,10 +40,23 @@
   "تأكد أن أثقال الموازنة مثبتة وسليمة، ولا تُعِد الدفة إلى الخدمة بعد إصلاح أو طلاء قبل فحص موازنتها بإجراء الدليل.",
   "افحص ذراع الدفة ونقاط ربط الكابلات ومصدّات الحركة: لا آثار اصطدام قوي، وكل وصلة مؤمّنة."
  ],
+ "inspection_en": [
+  "Move the control wheel between its stops while a colleague watches: pulling raises the trailing edge and pushing lowers it, the motion is smooth up to both stops, and the two halves move together.",
+  "Inspect the hinges, their bolts and their bushings, and measure the free play against the maintenance manual limits, because excessive play is one of the causes of flutter.",
+  "Make sure the drain holes are open, and look for blistered paint and white powder around the rivets, because these are signs of corrosion that started on the inside.",
+  "Inspect the torque tube and its adapters at the root of the two halves with a strong light and an inspection mirror for corrosion, pitting and cracks; it may be necessary to remove the elevator per the manual to see them well.",
+  "Make sure the balance weights are secure and intact, and do not return the elevator to service after a repair or painting before checking its balance with the manual's procedure.",
+  "Inspect the elevator arm, the cable attach points and the travel stops: no signs of hard impact, and every connection safetied."
+ ],
  "pilot_notes_ar": [
   "أزل قفل أدوات التحكم، ثم اسحب العجلة وادفعها وراقب الدفة أو اطلب من أحد مراقبتها: حركة حرة كاملة في الاتجاه الصحيح.",
   "في الفحص الخارجي حرّك الدفة برفق باليد وانظر إلى المفصلات واللسان، ولا تستعملها مقبضاً لدفع الطائرة أو تدويرها.",
   "إن احتجت في الإقلاع قوة غير طبيعية لرفع الأنف فأوقف الإقلاع ما دام المدرج يسمح؛ قد يكون القفل منسياً أو الموازنة في غير موضعها."
+ ],
+ "pilot_notes_en": [
+  "Remove the control lock, then pull and push the control wheel and watch the elevator, or ask someone to watch it: full, free movement in the correct direction.",
+  "On the preflight inspection, move the elevator gently by hand and look at the hinges and the tab, and do not use it as a handle to push or turn the airplane.",
+  "If you need abnormal force to raise the nose on takeoff, abort the takeoff while the runway still allows it; the lock may have been forgotten or the trim may be out of position."
  ],
  "related": [
   "horizontal_stabilizer",

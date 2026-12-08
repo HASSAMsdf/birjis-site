@@ -16,46 +16,68 @@
   "أن يدخل الصعود والنزول ويخرج منهما بالترتيب الصحيح للوضع والقدرة والموازنة.",
   "أن يميّز الأخطاء الشائعة مثل التحديق في الأجهزة والطيران بعجلة الموازنة."
  ],
+ "objectives_en": [
+  "Apply the principle of attitude flying: attitude plus power gives performance, and trim holds it.",
+  "Maintain straight-and-level flight by outside references, with a quick cross-check of the instruments.",
+  "Fly coordinated turns at shallow and medium bank, and explain why a level turn needs slight back pressure.",
+  "Enter and exit climbs and descents in the correct order of attitude, power and trim.",
+  "Recognize common mistakes such as staring at the instruments and flying the airplane with the trim wheel."
+ ],
  "summary_ar": "المهارات الأربع التي تُبنى عليها كل مناورة في سيسنا 172S: الطيران المستقيم المستوي، والانعطاف المتناسق، والصعود، والنزول، بمبدأ الطيران بالوضع والقدرة والموازنة، مع المراجع الخارجية والأجهزة والأخطاء الشائعة.",
+ "summary_en": "The four skills that every maneuver in the Cessna 172S is built on: straight-and-level flight, coordinated turns, climbs and descents, using the principle of attitude, power and trim, with outside references, the instruments and the common mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "كل ما ستتعلمه لاحقاً، من دائرة المطار إلى الانعطافات الحادة والانهيار، مركّب من أربع مهارات: الطيران المستقيم المستوي، والانعطاف، والصعود، والنزول. يسميها AFH الفصل 3 المناورات الأساسية. الطالب الذي يتقنها يجد المناورات المتقدمة سهلة، والذي يتجاوزها يبقى يطارد الطائرة.\n\nيعتمد AFH التدريب المتكامل: تطير أساساً بالنظر إلى الخارج، وتستعمل الأجهزة لتتأكد. ونشرح ذلك هنا لطائرة 172S، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "كل ما ستتعلمه لاحقاً، من دائرة المطار إلى الانعطافات الحادة والانهيار، مركّب من أربع مهارات: الطيران المستقيم المستوي، والانعطاف، والصعود، والنزول. يسميها AFH الفصل 3 المناورات الأساسية. الطالب الذي يتقنها يجد المناورات المتقدمة سهلة، والذي يتجاوزها يبقى يطارد الطائرة.\n\nيعتمد AFH التدريب المتكامل: تطير أساساً بالنظر إلى الخارج، وتستعمل الأجهزة لتتأكد. ونشرح ذلك هنا لطائرة 172S، بكلماتنا.",
+   "text_en": "Everything you will learn later, from the traffic pattern to steep turns and stalls, is built from four skills: straight-and-level flight, turns, climbs and descents. AFH Chapter 3 calls them the basic flight maneuvers. The student who masters them finds the advanced maneuvers easy; the one who skips them keeps chasing the airplane.\n\nThe AFH uses integrated flight instruction: you fly mainly by looking outside, and you use the instruments to confirm. We explain it here for the 172S, in our own words."
   },
   {
    "type": "text",
    "heading": "الطيران بالوضع",
-   "text": "الطيران بالوضع (Attitude flying) يعني أن تضع الطائرة في وضع معروف بالنسبة إلى الأفق، وتضبط القدرة، فتحصل على أداء معروف: سرعة ومعدل صعود أو نزول. الوضع الطولي تراه في موقع غطاء المحرك من الأفق، والميلان تراه في زاوية الأفق مع أطراف الجناحين.\n\nالترتيب الذي يعلّمه AFH: ضع الوضع، وأمسكه، واترك السرعة تستقر، ثم اضبط لسان الموازنة (Trim tab, ATA 27) حتى يزول الضغط عن يدك. لا تطر بعجلة الموازنة؛ الموازنة تثبّت ما صنعته يدك، ولا تصنعه.\n\nوانظر إلى الخارج معظم الوقت، والقِ نظرة سريعة على الأجهزة لتتأكد، ثم عد إلى الخارج وتابع مراقبة الحركة الجوية."
+   "heading_en": "Attitude flying",
+   "text": "الطيران بالوضع (Attitude flying) يعني أن تضع الطائرة في وضع معروف بالنسبة إلى الأفق، وتضبط القدرة، فتحصل على أداء معروف: سرعة ومعدل صعود أو نزول. الوضع الطولي تراه في موقع غطاء المحرك من الأفق، والميلان تراه في زاوية الأفق مع أطراف الجناحين.\n\nالترتيب الذي يعلّمه AFH: ضع الوضع، وأمسكه، واترك السرعة تستقر، ثم اضبط لسان الموازنة (Trim tab, ATA 27) حتى يزول الضغط عن يدك. لا تطر بعجلة الموازنة؛ الموازنة تثبّت ما صنعته يدك، ولا تصنعه.\n\nوانظر إلى الخارج معظم الوقت، والقِ نظرة سريعة على الأجهزة لتتأكد، ثم عد إلى الخارج وتابع مراقبة الحركة الجوية.",
+   "text_en": "Attitude flying means placing the airplane in a known attitude relative to the horizon and setting the power, so that you get known performance: an airspeed and a rate of climb or descent. You judge pitch attitude by where the engine cowling sits relative to the horizon, and bank by the angle between the horizon and the wingtips.\n\nThe sequence the AFH teaches: set the attitude, hold it, let the airspeed stabilize, then adjust the trim tab (ATA 27) until the pressure on your hand goes away. Do not fly the airplane with the trim wheel. Trim holds what your hand has set; it does not set it.\n\nLook outside most of the time, take a quick glance at the instruments to confirm, then go back outside and keep scanning for traffic."
   },
   {
    "type": "text",
    "heading": "الطيران المستقيم المستوي",
-   "text": "اختر نقطة بعيدة أمامك على الأفق وأبقِ الأنف عليها؛ هكذا يبقى الاتجاه ثابتاً. أبقِ الجناحين على مسافة متساوية من الأفق، وغطاء المحرك في موقعه المعتاد للطيران المستوي. وإن بدأ الارتفاع يتغير فصحح الوضع قليلاً، ثم أعد الموازنة.\n\nتأكد بنظرة إلى شريط الارتفاع ومؤشر الاتجاه ومؤشر الموقف. وفي الطيران المتناسق (Coordinated flight) يكون مؤشر الانزلاق (Slip/skid indicator) في الوسط، وإلا فصححه بالدواسة في جهة انزياحه."
+   "heading_en": "Straight-and-level flight",
+   "text": "اختر نقطة بعيدة أمامك على الأفق وأبقِ الأنف عليها؛ هكذا يبقى الاتجاه ثابتاً. أبقِ الجناحين على مسافة متساوية من الأفق، وغطاء المحرك في موقعه المعتاد للطيران المستوي. وإن بدأ الارتفاع يتغير فصحح الوضع قليلاً، ثم أعد الموازنة.\n\nتأكد بنظرة إلى شريط الارتفاع ومؤشر الاتجاه ومؤشر الموقف. وفي الطيران المتناسق (Coordinated flight) يكون مؤشر الانزلاق (Slip/skid indicator) في الوسط، وإلا فصححه بالدواسة في جهة انزياحه.",
+   "text_en": "Pick a distant point ahead of you on the horizon and keep the nose on it; this keeps the heading constant. Keep both wings the same distance from the horizon, and the engine cowling in its usual position for level flight. If the altitude starts to change, correct the attitude slightly, then retrim.\n\nConfirm with a glance at the altitude tape, the heading indicator and the attitude indicator. In coordinated flight the slip/skid indicator is centered; if it is not, correct it with the rudder pedal on the side it has moved toward."
   },
   {
    "type": "text",
    "heading": "الانعطاف المتناسق",
-   "text": "تبدأ الانعطاف بالجنيحات (Aileron, ATA 27) ومعها دواسة دفة الاتجاه (Rudder, ATA 27) في الجهة نفسها، لتلغي الانعراج المعاكس (Adverse yaw) الذي يدير الأنف عكس الانعطاف. حين يبلغ الميلان القدر المطلوب أعد الجنيحات قرب الوسط.\n\nفي الانعطاف يميل الرفع مع الجناحين، فيقل جزؤه العمودي. لتبقى على ارتفاعك اسحب المقود قليلاً، فيرتفع معامل الحمل (Load factor) قليلاً (الدرس P015).\n\nيصف AFH ثلاث فئات للميلان. في الميلان الخفيف يميل الاستقرار الجانبي (Lateral stability) إلى إعادة الطائرة إلى المستوي. وفي المتوسط تبقى على ميلانها. وفي الحاد تميل إلى زيادة الميلان، فتحتاج جنيحاً معاكساً قليلاً (الدرس P087).\n\nللخروج ابدأ قبل الاتجاه المطلوب بمقدار يقارب نصف زاوية الميلان، بالجنيحات والدواسة معاً، وخفف السحب حتى لا تصعد. وفي الطيران بالأجهزة يُستعمل الانعطاف بالمعدل القياسي (Standard-rate turn) {{fact:phak.standard_rate}}."
+   "heading_en": "Coordinated turns",
+   "text": "تبدأ الانعطاف بالجنيحات (Aileron, ATA 27) ومعها دواسة دفة الاتجاه (Rudder, ATA 27) في الجهة نفسها، لتلغي الانعراج المعاكس (Adverse yaw) الذي يدير الأنف عكس الانعطاف. حين يبلغ الميلان القدر المطلوب أعد الجنيحات قرب الوسط.\n\nفي الانعطاف يميل الرفع مع الجناحين، فيقل جزؤه العمودي. لتبقى على ارتفاعك اسحب المقود قليلاً، فيرتفع معامل الحمل (Load factor) قليلاً (الدرس P015).\n\nيصف AFH ثلاث فئات للميلان. في الميلان الخفيف يميل الاستقرار الجانبي (Lateral stability) إلى إعادة الطائرة إلى المستوي. وفي المتوسط تبقى على ميلانها. وفي الحاد تميل إلى زيادة الميلان، فتحتاج جنيحاً معاكساً قليلاً (الدرس P087).\n\nللخروج ابدأ قبل الاتجاه المطلوب بمقدار يقارب نصف زاوية الميلان، بالجنيحات والدواسة معاً، وخفف السحب حتى لا تصعد. وفي الطيران بالأجهزة يُستعمل الانعطاف بالمعدل القياسي (Standard-rate turn) {{fact:phak.standard_rate}}.",
+   "text_en": "You start the turn with the ailerons, together with rudder in the same direction, to cancel the adverse yaw that swings the nose away from the turn. When the bank reaches the desired amount, return the ailerons to near neutral.\n\nIn a turn the lift tilts with the wings, so its vertical component decreases. To hold your altitude, pull back slightly on the control wheel, which increases the load factor slightly (lesson P015).\n\nThe AFH describes three categories of bank. In a shallow bank, lateral stability tends to return the airplane to level flight. In a medium bank, the airplane stays at its bank angle. In a steep bank, it tends to increase its bank (the overbanking tendency), so you need a little opposite aileron (lesson P087).\n\nTo roll out, start before the desired heading by about half the bank angle, with ailerons and rudder together, and relax the back pressure so you do not climb. In instrument flying, the standard-rate turn ({{fact:phak.standard_rate}}) is used."
   },
   {
    "type": "text",
    "heading": "الصعود",
-   "text": "للدخول في الصعود ارفع الأنف إلى وضع الصعود، واضبط قدرة الصعود التي يحددها POH، وتوقع انعراجاً نحو اليسار مع القدرة الكبيرة والسرعة الأقل (الدرس P014)، فاضغط الدواسة اليمنى. ثم اترك السرعة تستقر واضبط الموازنة.\n\nحسب IM: أفضل معدل صعود {{fact:speed.vy_sl}} وأفضل زاوية صعود {{fact:speed.vx_sl}} عند مستوى البحر، والصعود العادي في الطريق {{fact:speed.climb_normal}}، وهو يحسّن التبريد والرؤية أمامك. وللتسوية ابدأ قبل الارتفاع المطلوب بقليل: أخفض الأنف إلى الوضع المستوي، واترك السرعة تزيد، ثم خفّض القدرة إلى قدرة الطيران المستوي، ثم اضبط الموازنة."
+   "heading_en": "Climbs",
+   "text": "للدخول في الصعود ارفع الأنف إلى وضع الصعود، واضبط قدرة الصعود التي يحددها POH، وتوقع انعراجاً نحو اليسار مع القدرة الكبيرة والسرعة الأقل (الدرس P014)، فاضغط الدواسة اليمنى. ثم اترك السرعة تستقر واضبط الموازنة.\n\nحسب IM: أفضل معدل صعود {{fact:speed.vy_sl}} وأفضل زاوية صعود {{fact:speed.vx_sl}} عند مستوى البحر، والصعود العادي في الطريق {{fact:speed.climb_normal}}، وهو يحسّن التبريد والرؤية أمامك. وللتسوية ابدأ قبل الارتفاع المطلوب بقليل: أخفض الأنف إلى الوضع المستوي، واترك السرعة تزيد، ثم خفّض القدرة إلى قدرة الطيران المستوي، ثم اضبط الموازنة.",
+   "text_en": "To enter a climb, raise the nose to the climb attitude, set the climb power specified in the POH, and expect a yaw to the left with high power and lower airspeed (lesson P014), so apply right rudder. Then let the airspeed stabilize and trim.\n\nAccording to the IM, the best rate-of-climb speed is {{fact:speed.vy_sl}} and the best angle-of-climb speed is {{fact:speed.vx_sl}} at sea level, and a normal en route climb is flown at {{fact:speed.climb_normal}}, which improves engine cooling and your view ahead. To level off, start a little before the desired altitude: lower the nose to the level attitude, let the airspeed increase, then reduce the power to level-flight power, then trim."
   },
   {
    "type": "text",
    "heading": "النزول",
-   "text": "للنزول خفّض القدرة، وأمسك الوضع المستوي حتى تنقص السرعة إلى سرعة النزول، ثم أخفض الأنف وأعد الموازنة. ويمكنك النزول بقدرة جزئية وسرعة أعلى، لكن لا تدخل القوس الأصفر {{fact:speed.arc_yellow}} إلا في هواء هادئ.\n\nوفي الانزلاق بلا قدرة تُعطي سرعة أفضل انزلاق {{fact:speed.best_glide}} أبعد مسافة، حسب IM (الدرس P095). وللتسوية من النزول ابدأ قبل الارتفاع المطلوب: أضف القدرة وارفع الأنف معاً إلى الوضع المستوي، ثم اضبط الموازنة."
+   "heading_en": "Descents",
+   "text": "للنزول خفّض القدرة، وأمسك الوضع المستوي حتى تنقص السرعة إلى سرعة النزول، ثم أخفض الأنف وأعد الموازنة. ويمكنك النزول بقدرة جزئية وسرعة أعلى، لكن لا تدخل القوس الأصفر {{fact:speed.arc_yellow}} إلا في هواء هادئ.\n\nوفي الانزلاق بلا قدرة تُعطي سرعة أفضل انزلاق {{fact:speed.best_glide}} أبعد مسافة، حسب IM (الدرس P095). وللتسوية من النزول ابدأ قبل الارتفاع المطلوب: أضف القدرة وارفع الأنف معاً إلى الوضع المستوي، ثم اضبط الموازنة.",
+   "text_en": "To descend, reduce the power and hold the level attitude until the airspeed decreases to the descent airspeed, then lower the nose and retrim. You can also descend with partial power at a higher airspeed, but do not enter the yellow arc ({{fact:speed.arc_yellow}}) except in smooth air.\n\nIn a power-off glide, the best glide speed {{fact:speed.best_glide}} gives the greatest distance, according to the IM (lesson P095). To level off from a descent, start before the desired altitude: add power and raise the nose to the level attitude together, then trim."
   },
   {
    "type": "diagram",
    "diagram": "four_forces",
-   "caption": "القوى الأربع: في الطيران الثابت، مستوياً كان أو صاعداً أو نازلاً، تتوازن القوى، لكن مركّباتها تتغير في الصعود والنزول، وفي الانعطاف يلزم رفع إضافي."
+   "caption": "القوى الأربع: في الطيران الثابت، مستوياً كان أو صاعداً أو نازلاً، تتوازن القوى، لكن مركّباتها تتغير في الصعود والنزول، وفي الانعطاف يلزم رفع إضافي.",
+   "caption_en": "The four forces: in steady flight, whether level, climbing or descending, the forces are in balance, but their components change in climbs and descents, and a turn requires additional lift."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيح ودفة الارتفاع ودفة الاتجاه ولسان الموازنة",
+   "label_en": "Show on the airplane: the aileron, the elevator, the rudder and the trim tab",
    "parts": [
     "aileron",
     "elevator",
@@ -69,6 +91,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف وشريطي السرعة والارتفاع ومؤشر الوضع الأفقي والخانق وعجلة الموازنة",
+   "label_en": "Show in the cockpit: the attitude indicator, the airspeed and altitude tapes, the horizontal situation indicator, the throttle and the trim wheel",
    "panel": "nxi",
    "hotspots": [
     "attitude",
@@ -82,6 +105,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: الأجهزة الستة",
+   "label_en": "On the analog panel: the six flight instruments",
    "panel": "classic",
    "hotspots": [
     "ai",
@@ -96,17 +120,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "انظر إلى الخارج قبل كل مناورة",
-   "text": "قبل أي انعطاف أو صعود أو نزول تأكد أن المنطقة خالية. قبل المناورات في منطقة التدريب نفّذ منعطف استطلاع (Clearing turn) كما في الدرس P068. والتحديق في الأجهزة أخطر عادة يكتسبها الطالب، لأنه لا يرى الطائرات الأخرى."
+   "title_en": "Look outside before every maneuver",
+   "text": "قبل أي انعطاف أو صعود أو نزول تأكد أن المنطقة خالية. قبل المناورات في منطقة التدريب نفّذ منعطف استطلاع (Clearing turn) كما في الدرس P068. والتحديق في الأجهزة أخطر عادة يكتسبها الطالب، لأنه لا يرى الطائرات الأخرى.",
+   "text_en": "Before any turn, climb or descent, make sure the area is clear. Before maneuvers in the practice area, fly a clearing turn as in lesson P068. Staring at the instruments is the most dangerous habit a student can pick up, because it keeps you from seeing other aircraft."
   },
   {
    "type": "check",
    "q_ar": "دخلت انعطافاً متوسطاً إلى اليسار فبدأ الارتفاع ينقص ببطء. ما السبب، وما التصحيح؟",
-   "a_ar": "الرفع مال مع الجناحين فقلّ جزؤه العمودي. اسحب المقود قليلاً حتى يثبت الارتفاع، وأبقِ الكرة في الوسط بالدواسة. وعند الخروج خفف هذا السحب حتى لا تصعد."
+   "q_en": "You rolled into a medium-bank turn to the left, and the altitude started to decrease slowly. What is the cause, and what is the correction?",
+   "a_ar": "الرفع مال مع الجناحين فقلّ جزؤه العمودي. اسحب المقود قليلاً حتى يثبت الارتفاع، وأبقِ الكرة في الوسط بالدواسة. وعند الخروج خفف هذا السحب حتى لا تصعد.",
+   "a_en": "The lift tilted with the wings, so its vertical component decreased. Pull back slightly on the control wheel until the altitude holds steady, and keep the ball centered with the rudder pedal. When you roll out, relax this back pressure so you do not climb."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "التحديق في الأجهزة. والطيران بعجلة الموازنة بدل اليد. والانعطاف بالجنيحات وحدها فتنزلق الطائرة. ونسيان السحب في الانعطاف فينقص الارتفاع، أو نسيان تخفيفه عند الخروج فتصعد. ونسيان الدواسة اليمنى في الصعود.\n\nالخلاصة: الوضع مع القدرة يعطيان الأداء، والموازنة تثبّته. انظر إلى الخارج، وأكد بالأجهزة، وأبقِ الطيران متناسقاً. والمرجع مدربك وPOH طائرتك."
+   "heading_en": "Common mistakes and summary",
+   "text": "التحديق في الأجهزة. والطيران بعجلة الموازنة بدل اليد. والانعطاف بالجنيحات وحدها فتنزلق الطائرة. ونسيان السحب في الانعطاف فينقص الارتفاع، أو نسيان تخفيفه عند الخروج فتصعد. ونسيان الدواسة اليمنى في الصعود.\n\nالخلاصة: الوضع مع القدرة يعطيان الأداء، والموازنة تثبّته. انظر إلى الخارج، وأكد بالأجهزة، وأبقِ الطيران متناسقاً. والمرجع مدربك وPOH طائرتك.",
+   "text_en": "Staring at the instruments. Flying the airplane with the trim wheel instead of with your hand. Turning with the ailerons alone, so the airplane slips. Forgetting the back pressure in a turn, so the altitude decreases, or forgetting to relax it on the rollout, so the airplane climbs. Forgetting right rudder in a climb.\n\nIn summary: attitude plus power gives performance, and trim holds it. Look outside, confirm with the instruments, and keep the flight coordinated. Your references are your instructor and your airplane's POH."
   }
  ],
  "key_terms": [
@@ -158,58 +188,98 @@
  "quiz": [
   {
    "q_ar": "ما الترتيب الصحيح لاستعمال الموازنة حسب AFH بعد تغيير الوضع؟",
+   "q_en": "According to the AFH, what is the correct sequence for using trim after changing the attitude?",
    "choices_ar": [
     "ضع الوضع وأمسكه، واترك السرعة تستقر، ثم اضبط الموازنة",
     "اضبط الموازنة أولاً لتضع الطائرة في الوضع الجديد",
     "اضبط الموازنة قبل تغيير القدرة",
     "لا حاجة للموازنة إن كانت يدك قوية"
    ],
+   "choices_en": [
+    "Set the attitude and hold it, let the airspeed stabilize, then trim",
+    "Trim first to put the airplane in the new attitude",
+    "Trim before changing the power",
+    "There is no need for trim if your hand is strong"
+   ],
    "answer": 0,
-   "explain_ar": "الموازنة تثبّت الوضع الذي صنعته يدك بعد أن تستقر السرعة، ولا تُستعمل لتغيير الوضع. والطيران دون موازنة يتعب الطيار ويقلل الدقة."
+   "explain_ar": "الموازنة تثبّت الوضع الذي صنعته يدك بعد أن تستقر السرعة، ولا تُستعمل لتغيير الوضع. والطيران دون موازنة يتعب الطيار ويقلل الدقة.",
+   "explain_en": "Trim holds the attitude your hand has set, once the airspeed has stabilized; it is not used to change the attitude. Flying without trim tires the pilot and reduces precision."
   },
   {
    "q_ar": "لماذا تحتاج دواسة دفة الاتجاه عند بدء الانعطاف بالجنيحات؟",
+   "q_en": "Why do you need the rudder pedal when you start a turn with the ailerons?",
    "choices_ar": [
     "لزيادة السرعة في الانعطاف",
     "لإلغاء الانعراج المعاكس الذي يدير الأنف عكس جهة الانعطاف",
     "لأن الجنيحات لا تعمل دون الدواسة",
     "لتقليل معامل الحمل"
    ],
+   "choices_en": [
+    "To increase the airspeed in the turn",
+    "To cancel the adverse yaw that turns the nose opposite to the direction of the turn",
+    "Because the ailerons do not work without the rudder pedals",
+    "To reduce the load factor"
+   ],
    "answer": 1,
-   "explain_ar": "الجنيح النازل يصنع رفعاً ومقاومة أكبر، فيسحب الأنف عكس الانعطاف. الدواسة في جهة الانعطاف تلغي ذلك فيبقى الطيران متناسقاً. وهي لا تزيد السرعة ولا تقلل معامل الحمل."
+   "explain_ar": "الجنيح النازل يصنع رفعاً ومقاومة أكبر، فيسحب الأنف عكس الانعطاف. الدواسة في جهة الانعطاف تلغي ذلك فيبقى الطيران متناسقاً. وهي لا تزيد السرعة ولا تقلل معامل الحمل.",
+   "explain_en": "The lowered aileron produces more lift and more drag, so it pulls the nose opposite to the turn. Rudder pedal in the direction of the turn cancels this, so the flight stays coordinated. It neither increases the airspeed nor reduces the load factor."
   },
   {
    "q_ar": "في انعطاف بميلان حاد، ما الميل المتوقع للطائرة حسب AFH؟",
+   "q_en": "In a steep-bank turn, what tendency does the airplane have according to the AFH?",
    "choices_ar": [
     "العودة وحدها إلى المستوي",
     "البقاء على الميلان نفسه دون تدخل",
     "الصعود تلقائياً",
     "زيادة الميلان، فتحتاج جنيحاً معاكساً قليلاً"
    ],
+   "choices_en": [
+    "To return to level flight on its own",
+    "To stay at the same bank without any input",
+    "To climb automatically",
+    "To increase its bank, so you need a little opposite aileron"
+   ],
    "answer": 3,
-   "explain_ar": "في الميلان الحاد يتحرك الجناح الخارجي أسرع فيصنع رفعاً أكبر، فتميل الطائرة إلى زيادة الميلان. العودة إلى المستوي سلوك الميلان الخفيف، والبقاء على الميلان سلوك المتوسط."
+   "explain_ar": "في الميلان الحاد يتحرك الجناح الخارجي أسرع فيصنع رفعاً أكبر، فتميل الطائرة إلى زيادة الميلان. العودة إلى المستوي سلوك الميلان الخفيف، والبقاء على الميلان سلوك المتوسط.",
+   "explain_en": "In a steep bank the outside wing moves faster and produces more lift, so the airplane tends to increase its bank. Returning to level flight is the behavior of a shallow bank, and staying at the bank is the behavior of a medium bank."
   },
   {
    "q_ar": "تريد الانتقال من الطيران المستوي إلى النزول بالقدرة المخفضة. ما الطريقة التي يصفها الدرس؟",
+   "q_en": "You want to go from level flight to a descent at reduced power. What method does the lesson describe?",
    "choices_ar": [
     "أخفض الأنف بقوة ثم خفّض القدرة",
     "خفّض القدرة وأخفض الأنف وأضف قلابات كاملة معاً",
     "خفّض القدرة وأمسك الوضع المستوي حتى تنقص السرعة إلى سرعة النزول، ثم أخفض الأنف وأعد الموازنة",
     "اترك الموازنة تخفض الأنف وحدها"
    ],
+   "choices_en": [
+    "Lower the nose firmly, then reduce the power",
+    "Reduce the power, lower the nose and add full flaps all at once",
+    "Reduce the power and hold the level attitude until the airspeed decreases to the descent airspeed, then lower the nose and retrim",
+    "Let the trim lower the nose on its own"
+   ],
    "answer": 2,
-   "explain_ar": "إمساك الوضع حتى تنقص السرعة يمنع زيادتها عند إخفاض الأنف، ثم تثبّت الموازنة الوضع الجديد. إخفاض الأنف أولاً يزيد السرعة، والقلابات الكاملة ليست جزءاً من النزول العادي، والموازنة لا تُستعمل لتغيير الوضع."
+   "explain_ar": "إمساك الوضع حتى تنقص السرعة يمنع زيادتها عند إخفاض الأنف، ثم تثبّت الموازنة الوضع الجديد. إخفاض الأنف أولاً يزيد السرعة، والقلابات الكاملة ليست جزءاً من النزول العادي، والموازنة لا تُستعمل لتغيير الوضع.",
+   "explain_en": "Holding the attitude until the airspeed decreases keeps it from increasing when you lower the nose, and then trim holds the new attitude. Lowering the nose first increases the airspeed, full flaps are not part of a normal descent, and trim is not used to change the attitude."
   },
   {
    "q_ar": "عند بدء الصعود بقدرة كبيرة، ماذا تتوقع وما التصحيح؟",
+   "q_en": "When you start a climb with high power, what do you expect, and what is the correction?",
    "choices_ar": [
     "انعراجاً نحو اليمين، فتضغط الدواسة اليسرى",
     "انعراجاً نحو اليسار، فتضغط الدواسة اليمنى ليبقى مؤشر الانزلاق في الوسط",
     "لا انعراج، لأن المروحة متوازنة",
     "انخفاض الأنف، فتسحب المقود بقوة"
    ],
+   "choices_en": [
+    "A yaw to the right, so you apply left rudder",
+    "A yaw to the left, so you apply right rudder to keep the slip/skid indicator centered",
+    "No yaw, because the propeller is balanced",
+    "The nose drops, so you pull the control wheel hard"
+   ],
    "answer": 1,
-   "explain_ar": "ميول الانعطاف لليسار (رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة) تزيد مع القدرة الكبيرة والسرعة الأقل، فتنعرج الطائرة نحو اليسار وتحتاج دواسة يمنى."
+   "explain_ar": "ميول الانعطاف لليسار (رد فعل العزم والتيار الحلزوني والحمل غير المتماثل للمروحة) تزيد مع القدرة الكبيرة والسرعة الأقل، فتنعرج الطائرة نحو اليسار وتحتاج دواسة يمنى.",
+   "explain_en": "The left-turning tendencies (torque reaction, spiraling slipstream and asymmetric propeller loading, or P-factor) increase with high power and lower airspeed, so the airplane yaws to the left and needs right rudder."
   }
  ],
  "sources": [

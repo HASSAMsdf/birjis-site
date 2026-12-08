@@ -17,21 +17,33 @@
   "أن يستعمل صفحة المطارات الأقرب والتوجه المباشر في G1000 NXi-style، والخريطة الورقية عند الحاجة.",
   "أن يبلغ الجهات المختصة ويعدّل خطة الطيران بعد التحويل."
  ],
+ "objectives_en": [
+  "Recognize the reasons that call for a diversion, and make the decision early.",
+  "Estimate the heading, distance, time and fuel to an alternate airport quickly without neglecting to fly the airplane.",
+  "Use the nearest airports page and Direct-To on the G1000 NXi-style panel, and the paper chart when needed.",
+  "Inform the proper authorities and amend the flight plan after the diversion."
+ ],
  "summary_ar": "متى تترك وجهتك إلى مطار آخر، وكيف تقدّر الاتجاه والمسافة والزمن والوقود في الجو بسرعة، باستعمال صفحة المطارات الأقرب والتوجه المباشر أو الخريطة والقلم، مع ترتيب الأولويات: قيادة الطائرة أولاً، ثم الملاحة، ثم الاتصال.",
+ "summary_en": "When to leave your destination for another airport, and how to estimate heading, distance, time and fuel quickly in flight, using the nearest airports page and Direct-To or the chart and a pencil, with priorities in order: fly the airplane first, then navigate, then communicate.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "ليست كل رحلة تنتهي حيث خططت. التحويل (Diversion) هو أن تترك وجهتك المخططة أثناء الرحلة إلى مطار آخر، وتتوقع مهمة التحويل في ACS (المنطقة السادسة، المهمة C) أن تختار بديلاً مناسباً، وتتجه إليه فوراً، وتقدّر الزمن والوقود، وتبلغ الجهات المختصة. الطيار الذي يحوّل مبكراً لا يفشل في رحلته، بل ينجح في قراره."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "ليست كل رحلة تنتهي حيث خططت. التحويل (Diversion) هو أن تترك وجهتك المخططة أثناء الرحلة إلى مطار آخر، وتتوقع مهمة التحويل في ACS (المنطقة السادسة، المهمة C) أن تختار بديلاً مناسباً، وتتجه إليه فوراً، وتقدّر الزمن والوقود، وتبلغ الجهات المختصة. الطيار الذي يحوّل مبكراً لا يفشل في رحلته، بل ينجح في قراره.",
+   "text_en": "Not every flight ends where you planned. A diversion means leaving your planned destination during the flight for another airport, and the diversion task in the ACS (Area of Operation VI, Task C) expects you to choose a suitable alternate, turn toward it promptly, estimate the time and fuel, and inform the proper authorities. A pilot who diverts early has not failed the flight but has succeeded in the decision."
   },
   {
    "type": "text",
    "heading": "متى تحوّل؟",
-   "text": "الأسباب الشائعة: طقس يسوء أمامك أو في وجهتك، أو وقود أقل مما خططت بسبب ريح أقوى، أو عطل في الطائرة، أو راكب مريض، أو مدرج مغلق، أو نهار يقترب من نهايته. والعدو الحقيقي هنا الانحياز للاستمرار في الخطة (Plan continuation bias) (P052): كلما اقتربت من وجهتك صار تغيير القرار أصعب نفسياً.\n\nالعلاج أن تحدد قبل الإقلاع نقاط قرار على المسار، ومطاراً بديلاً (Alternate airport) لكل جزء من الرحلة، وشروطاً واضحة: إن انخفضت الغيوم تحت حدك الشخصي أو نقص الوقود عن المخطط عند نقطة معينة، تحوّل دون نقاش مع نفسك."
+   "heading_en": "When do you divert?",
+   "text": "الأسباب الشائعة: طقس يسوء أمامك أو في وجهتك، أو وقود أقل مما خططت بسبب ريح أقوى، أو عطل في الطائرة، أو راكب مريض، أو مدرج مغلق، أو نهار يقترب من نهايته. والعدو الحقيقي هنا الانحياز للاستمرار في الخطة (Plan continuation bias) (P052): كلما اقتربت من وجهتك صار تغيير القرار أصعب نفسياً.\n\nالعلاج أن تحدد قبل الإقلاع نقاط قرار على المسار، ومطاراً بديلاً (Alternate airport) لكل جزء من الرحلة، وشروطاً واضحة: إن انخفضت الغيوم تحت حدك الشخصي أو نقص الوقود عن المخطط عند نقطة معينة، تحوّل دون نقاش مع نفسك.",
+   "text_en": "The common reasons: weather deteriorating ahead of you or at your destination, less fuel than planned because of a stronger wind, an airplane malfunction, a sick passenger, a closed runway, or daylight coming to an end. The real enemy here is plan continuation bias (P052): the closer you get to your destination, the harder it becomes psychologically to change the decision.\n\nThe remedy is to set, before takeoff, decision points along the route, an alternate airport for each leg of the flight, and clear conditions: if the clouds drop below your personal minimum or the fuel is less than planned at a given point, you divert without arguing with yourself."
   },
   {
    "type": "steps",
    "title": "خطوات التحويل في الجو",
+   "title_en": "Diversion steps in flight",
    "items": [
     "قُد الطائرة أولاً: ثبّت الارتفاع والاتجاه، ولا تنشغل بالخريطة حتى تستقر.",
     "اختر البديل: الأقرب المناسب، بمدرج كافٍ وطقس أفضل، وتجنب المرور فيما تهرب منه.",
@@ -40,21 +52,35 @@
     "قدّر المسافة والسرعة الأرضية (Groundspeed, GS) والزمن والوقود اللازم، وتأكد أنك ستصل مع الاحتياطي.",
     "راجع بيانات البديل: المدرج وارتفاع المطار والترددات.",
     "أبلغ المراقبة الجوية أو محطة خدمات الطيران، وعدّل خطة الطيران إن كانت مفعّلة."
+   ],
+   "items_en": [
+    "Fly the airplane first: hold the altitude and heading, and do not get busy with the chart until the airplane is stable.",
+    "Choose the alternate: the nearest suitable one, with an adequate runway and better weather, and avoid passing through what you are escaping.",
+    "Turn promptly toward the alternate on the approximate heading, then correct once you are settled.",
+    "Note the time of the diversion and your position.",
+    "Estimate the distance, the groundspeed (GS), the time and the fuel required, and make sure you will arrive with the reserve.",
+    "Review the alternate's data: the runway, the airport elevation and the frequencies.",
+    "Inform air traffic control or the Flight Service Station, and amend the flight plan if it is active."
    ]
   },
   {
    "type": "text",
    "heading": "التقدير السريع بالخريطة",
-   "text": "في الجو لا وقت للمنقلة والحسابات الكاملة. لتقدير الاتجاه ضع قلماً على الخريطة من موقعك إلى البديل، وقارنه بوردة البوصلة المطبوعة حول أقرب محطة VOR، فهي موجهة إلى الشمال المغناطيسي، فتقرأ الاتجاه المغناطيسي مباشرة تقريباً. ولتقدير المسافة قِس بإبهامك أو بقلمك مقابل مقياس الخريطة. ثم احسب الزمن من السرعة الأرضية التي تعرفها من الجزء السابق من الرحلة، والوقود من الزمن وتدفق الوقود.\n\nبعد الاستدارة التقط أول نقطة مراجعة (Checkpoint) واضحة على المسار الجديد بالملاحة بالمعالم (Pilotage) (P054)، لتتأكد أنك على الخط الصحيح."
+   "heading_en": "Quick estimation with the chart",
+   "text": "في الجو لا وقت للمنقلة والحسابات الكاملة. لتقدير الاتجاه ضع قلماً على الخريطة من موقعك إلى البديل، وقارنه بوردة البوصلة المطبوعة حول أقرب محطة VOR، فهي موجهة إلى الشمال المغناطيسي، فتقرأ الاتجاه المغناطيسي مباشرة تقريباً. ولتقدير المسافة قِس بإبهامك أو بقلمك مقابل مقياس الخريطة. ثم احسب الزمن من السرعة الأرضية التي تعرفها من الجزء السابق من الرحلة، والوقود من الزمن وتدفق الوقود.\n\nبعد الاستدارة التقط أول نقطة مراجعة (Checkpoint) واضحة على المسار الجديد بالملاحة بالمعالم (Pilotage) (P054)، لتتأكد أنك على الخط الصحيح.",
+   "text_en": "In flight there is no time for the plotter and full calculations. To estimate the heading, lay a pencil on the chart from your position to the alternate, and compare it with the compass rose printed around the nearest VOR station: it is oriented to magnetic north, so you read the magnetic direction almost directly. To estimate the distance, measure with your thumb or your pencil against the chart's scale. Then compute the time from the groundspeed you know from the previous leg of the flight, and the fuel from the time and the fuel flow.\n\nAfter the turn, pick up the first clear checkpoint on the new course by pilotage (P054), to confirm you are on the right line."
   },
   {
    "type": "text",
    "heading": "التحويل على G1000 NXi-style",
-   "text": "في الشاشات الزجاجية تعرض صفحة المطارات الأقرب (Nearest airports page) قائمة بأقرب المطارات مع اتجاهها ومسافتها، وأحياناً أطوال مدارجها وتردداتها. تفتحها من المفاتيح البرمجية أو من صفحات الخريطة، ثم تختار المطار وتضغط مفتاح التوجه المباشر (Direct-To) لتظهر الإبرة والمسار على الشاشة (P057). ضع علامة الاتجاه (Heading bug) على الاتجاه الجديد، واقرأ الوقت المتوقع للوصول، وقارن الوقود المتبقي في شريط معلومات المحرك بما تحتاجه.\n\nلكن لا تنسَ أن التوجه المباشر يرسم خطاً مستقيماً قد يمر عبر مجال مقيد أو تضاريس عالية أو الطقس نفسه الذي تهرب منه، فانظر إلى الخريطة قبل أن تتبعه."
+   "heading_en": "Diverting on the G1000 NXi-style panel",
+   "text": "في الشاشات الزجاجية تعرض صفحة المطارات الأقرب (Nearest airports page) قائمة بأقرب المطارات مع اتجاهها ومسافتها، وأحياناً أطوال مدارجها وتردداتها. تفتحها من المفاتيح البرمجية أو من صفحات الخريطة، ثم تختار المطار وتضغط مفتاح التوجه المباشر (Direct-To) لتظهر الإبرة والمسار على الشاشة (P057). ضع علامة الاتجاه (Heading bug) على الاتجاه الجديد، واقرأ الوقت المتوقع للوصول، وقارن الوقود المتبقي في شريط معلومات المحرك بما تحتاجه.\n\nلكن لا تنسَ أن التوجه المباشر يرسم خطاً مستقيماً قد يمر عبر مجال مقيد أو تضاريس عالية أو الطقس نفسه الذي تهرب منه، فانظر إلى الخريطة قبل أن تتبعه.",
+   "text_en": "On glass displays, the nearest airports page shows a list of the nearest airports with their bearing and distance, and sometimes their runway lengths and frequencies. You open it from the softkeys or from the map pages, then select the airport and press the Direct-To key so the needle and the course appear on the display (P057). Set the heading bug to the new heading, read the estimated time of arrival, and compare the fuel remaining on the engine information strip with what you need.\n\nBut do not forget that Direct-To draws a straight line that may pass through restricted airspace, high terrain or the very weather you are escaping, so look at the map before you follow it."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح التحويل السريع: المفاتيح البرمجية والتوجه المباشر والخريطة وعلامة الاتجاه، ثم تردد الاتصال وشريط المحرك",
+   "label_en": "Show in the cockpit: the quick diversion controls: the softkeys, Direct-To, the map and the heading bug, then the COM frequency and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "pfd_softkeys",
@@ -68,11 +94,14 @@
   {
    "type": "text",
    "heading": "الوقود عند التحويل",
-   "text": "التحويل غالباً يزيد المسافة. احسب الوقود الذي ستصل به، لا الذي معك الآن. قاعدة الاحتياطي في نموذج FAA ({{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً) شرط لبدء الرحلة، لكن اجعلها هدفك عند التحويل أيضاً: خطّط لتصل إلى البديل وما زال معك احتياطي لا يقل عنها. وإن كان التحويل بسبب الوقود نفسه فاختر الأقرب ولا تساوم. راجع وضع مبدل خزانات الوقود حسب قائمة التدقيق المعتمدة للطائرة."
+   "heading_en": "Fuel when diverting",
+   "text": "التحويل غالباً يزيد المسافة. احسب الوقود الذي ستصل به، لا الذي معك الآن. قاعدة الاحتياطي في نموذج FAA ({{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً) شرط لبدء الرحلة، لكن اجعلها هدفك عند التحويل أيضاً: خطّط لتصل إلى البديل وما زال معك احتياطي لا يقل عنها. وإن كان التحويل بسبب الوقود نفسه فاختر الأقرب ولا تساوم. راجع وضع مبدل خزانات الوقود حسب قائمة التدقيق المعتمدة للطائرة.",
+   "text_en": "A diversion usually adds distance. Compute the fuel you will arrive with, not the fuel you have now. Under the FAA model, the reserve rule ({{fact:reg.vfr_reserve_day}} by day and {{fact:reg.vfr_reserve_night}} at night) is a condition for beginning the flight, but make it your target when diverting as well: plan to reach the alternate still holding a reserve no less than that. If the diversion is because of fuel itself, choose the nearest airport and do not compromise. Check the fuel selector position according to the airplane's approved checklist."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: خزانات الوقود ومبدل الخزانات، فالوقود المتبقي هو ما يقرر مداك عند التحويل",
+   "label_en": "Show on the airplane: the fuel tanks and the fuel selector, since the fuel remaining is what decides your range when diverting",
    "parts": [
     "fuel_tank",
     "fuel_selector_valve"
@@ -83,22 +112,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "الاستدارة إلى الخلف خيار شجاع",
-   "text": "إن ساء الطقس أمامك ولم تجد بديلاً واضحاً، فالمطار الذي أقلعت منه أو آخر مطار مررت به في طقس جيد غالباً هو الأفضل. الاستدارة إلى الخلف قرار، لا هزيمة. ولا تطر نحو بديل عبر الطقس نفسه الذي تهرب منه."
+   "title_en": "Turning back is a brave choice",
+   "text": "إن ساء الطقس أمامك ولم تجد بديلاً واضحاً، فالمطار الذي أقلعت منه أو آخر مطار مررت به في طقس جيد غالباً هو الأفضل. الاستدارة إلى الخلف قرار، لا هزيمة. ولا تطر نحو بديل عبر الطقس نفسه الذي تهرب منه.",
+   "text_en": "If the weather deteriorates ahead of you and you find no clear alternate, the airport you departed from, or the last airport you passed in good weather, is often the best choice. Turning back is a decision, not a defeat. And do not fly toward an alternate through the very weather you are escaping."
   },
   {
    "type": "check",
    "q_ar": "قررت التحويل. ما أول شيء تفعله قبل أن تفتح الخريطة أو صفحة المطارات الأقرب؟",
-   "a_ar": "أن تقود الطائرة: تثبّت الارتفاع والاتجاه وتطمئن أنها مستقرة، ثم تنتقل إلى الملاحة ثم إلى الاتصال."
+   "q_en": "You have decided to divert. What is the first thing you do before you open the chart or the nearest airports page?",
+   "a_ar": "أن تقود الطائرة: تثبّت الارتفاع والاتجاه وتطمئن أنها مستقرة، ثم تنتقل إلى الملاحة ثم إلى الاتصال.",
+   "a_en": "Fly the airplane: hold the altitude and heading and make sure it is stable, then move on to navigating and then to communicating."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "تأخير قرار التحويل على أمل أن يتحسن الطقس. والانشغال بالشاشة أو الخريطة حتى ينحرف الارتفاع أو الاتجاه. واتباع خط التوجه المباشر دون النظر إلى ما يمر عبره. ونسيان حساب الوقود الذي ستصل به. ونسيان تعديل خطة الطيران، فيبدأ البحث عنك وأنت آمن في مطار آخر. واختيار مطار بمدرج قصير أو بلا وقود دون مراجعة."
+   "heading_en": "Common mistakes",
+   "text": "تأخير قرار التحويل على أمل أن يتحسن الطقس. والانشغال بالشاشة أو الخريطة حتى ينحرف الارتفاع أو الاتجاه. واتباع خط التوجه المباشر دون النظر إلى ما يمر عبره. ونسيان حساب الوقود الذي ستصل به. ونسيان تعديل خطة الطيران، فيبدأ البحث عنك وأنت آمن في مطار آخر. واختيار مطار بمدرج قصير أو بلا وقود دون مراجعة.",
+   "text_en": "Delaying the decision to divert in the hope that the weather will improve. Getting so busy with the display or the chart that the altitude or heading wanders. Following the Direct-To line without looking at what it passes through. Forgetting to compute the fuel you will arrive with. Forgetting to amend the flight plan, so a search for you begins while you are safe at another airport. Choosing an airport with a short runway or no fuel without checking."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "حدد نقاط القرار والبدائل قبل الإقلاع، وحوّل مبكراً. في الجو: قُد الطائرة، واختر البديل، واستدر نحوه، ثم قدّر المسافة والزمن والوقود، وأبلغ الجهات المختصة. الشاشة تسرّع التقدير، والخريطة والقلم يبقيانك قادراً عليه إن تعطلت."
+   "heading_en": "Summary",
+   "text": "حدد نقاط القرار والبدائل قبل الإقلاع، وحوّل مبكراً. في الجو: قُد الطائرة، واختر البديل، واستدر نحوه، ثم قدّر المسافة والزمن والوقود، وأبلغ الجهات المختصة. الشاشة تسرّع التقدير، والخريطة والقلم يبقيانك قادراً عليه إن تعطلت.",
+   "text_en": "Set decision points and alternates before takeoff, and divert early. In flight: fly the airplane, choose the alternate, turn toward it, then estimate the distance, time and fuel, and inform the proper authorities. The display speeds up the estimate, and the chart and pencil keep you able to make it if the display fails."
   }
  ],
  "key_terms": [
@@ -133,58 +170,98 @@
  "quiz": [
   {
    "q_ar": "ما الطريقة الأفضل لمقاومة الانحياز للاستمرار في الخطة في رحلة ملاحية؟",
+   "q_en": "What is the best way to resist plan continuation bias on a cross-country flight?",
    "choices_ar": [
     "أن تقرر في الجو حسب شعورك",
     "أن تحدد قبل الإقلاع نقاط قرار وبدائل وشروطاً واضحة للتحويل",
     "أن تطير دائماً على أقل ارتفاع ممكن",
     "أن تعتمد على المراقبة الجوية لتقرر عنك"
    ],
+   "choices_en": [
+    "Decide in the air based on how you feel",
+    "Set decision points, alternates and clear diversion conditions before takeoff",
+    "Always fly at the lowest possible altitude",
+    "Rely on air traffic control to decide for you"
+   ],
    "answer": 1,
-   "explain_ar": "القرار المتخذ مسبقاً على الأرض أسهل تنفيذاً في الجو، لأنه يزيل التفاوض مع النفس حين يزداد الضغط."
+   "explain_ar": "القرار المتخذ مسبقاً على الأرض أسهل تنفيذاً في الجو، لأنه يزيل التفاوض مع النفس حين يزداد الضغط.",
+   "explain_en": "A decision made in advance on the ground is easier to carry out in the air, because it removes the bargaining with yourself when the pressure grows."
   },
   {
    "q_ar": "ما الترتيب الصحيح للأولويات عند التحويل؟",
+   "q_en": "What is the correct order of priorities when diverting?",
    "choices_ar": [
     "قيادة الطائرة، ثم الملاحة، ثم الاتصال",
     "الاتصال، ثم الملاحة، ثم قيادة الطائرة",
     "الملاحة، ثم الاتصال، ثم قيادة الطائرة",
     "تعديل خطة الطيران أولاً ثم كل شيء آخر"
    ],
+   "choices_en": [
+    "Fly the airplane, then navigate, then communicate",
+    "Communicate, then navigate, then fly the airplane",
+    "Navigate, then communicate, then fly the airplane",
+    "Amend the flight plan first, then everything else"
+   ],
    "answer": 0,
-   "explain_ar": "طائرة غير مستقرة تجعل كل خطوة أخرى خطرة. ثبّت الطائرة، ثم اتجه إلى البديل، ثم أبلغ."
+   "explain_ar": "طائرة غير مستقرة تجعل كل خطوة أخرى خطرة. ثبّت الطائرة، ثم اتجه إلى البديل، ثم أبلغ.",
+   "explain_en": "An unstable airplane makes every other step dangerous. Stabilize the airplane, then head for the alternate, then report."
   },
   {
    "q_ar": "كيف تقدّر الاتجاه المغناطيسي إلى البديل بسرعة على الخريطة القطاعية؟",
+   "q_en": "How do you quickly estimate the magnetic heading to the alternate on the sectional chart?",
    "choices_ar": [
     "من خطوط الطول وحدها دون أي تصحيح",
     "من لون المطار على الخريطة",
     "من رقم أقصى ارتفاع في المربع",
     "بمقارنة خط القلم بوردة البوصلة المطبوعة حول أقرب محطة VOR"
    ],
+   "choices_en": [
+    "From the meridians alone, without any correction",
+    "From the airport's color on the chart",
+    "From the Maximum Elevation Figure in the quadrangle",
+    "By comparing the pencil line with the compass rose printed around the nearest VOR station"
+   ],
    "answer": 3,
-   "explain_ar": "وردة البوصلة حول محطة VOR موجهة إلى الشمال المغناطيسي، فتعطيك اتجاهاً مغناطيسياً تقريبياً دون حساب الاختلاف."
+   "explain_ar": "وردة البوصلة حول محطة VOR موجهة إلى الشمال المغناطيسي، فتعطيك اتجاهاً مغناطيسياً تقريبياً دون حساب الاختلاف.",
+   "explain_en": "The compass rose around a VOR station is oriented to magnetic north, so it gives you an approximate magnetic direction without working out the variation."
   },
   {
    "q_ar": "اخترت مطاراً من صفحة المطارات الأقرب وضغطت التوجه المباشر. ما الذي يجب أن تتحقق منه قبل أن تتبع الخط؟",
+   "q_en": "You selected an airport from the nearest airports page and pressed Direct-To. What must you check before following the line?",
    "choices_ar": [
     "لا شيء، فالخط المباشر دائماً آمن",
     "لون الخط على الشاشة",
     "ما يمر عبره الخط من مجالات مقيدة وتضاريس وطقس",
     "عدد الأقمار الصناعية المرئية فقط"
    ],
+   "choices_en": [
+    "Nothing, because the direct line is always safe",
+    "The color of the line on the display",
+    "The restricted airspace, terrain and weather the line passes through",
+    "Only the number of satellites in view"
+   ],
    "answer": 2,
-   "explain_ar": "التوجه المباشر يرسم خطاً مستقيماً لا يعرف الطقس ولا التضاريس ولا المجالات المقيدة؛ أنت من يتحقق من ذلك."
+   "explain_ar": "التوجه المباشر يرسم خطاً مستقيماً لا يعرف الطقس ولا التضاريس ولا المجالات المقيدة؛ أنت من يتحقق من ذلك.",
+   "explain_en": "Direct-To draws a straight line that knows nothing about weather, terrain or restricted airspace; you are the one who checks that."
   },
   {
    "q_ar": "حوّلت إلى مطار آخر وكانت خطة الطيران مفعّلة. لماذا يجب أن تبلغ الجهة المختصة؟",
+   "q_en": "You diverted to another airport while your flight plan was active. Why must you inform the proper authority?",
    "choices_ar": [
     "لأن التحويل ممنوع بدون إذن مسبق دائماً",
     "حتى لا يبدأ البحث عنك في وجهتك الأصلية وأنت آمن في مطار آخر",
     "حتى تحصل على وقود مجاني",
     "لأن نظام الملاحة لا يعمل بدون ذلك"
    ],
+   "choices_en": [
+    "Because diverting is always prohibited without prior permission",
+    "So that a search for you does not begin at your original destination while you are safe at another airport",
+    "So that you get free fuel",
+    "Because the navigation system does not work without it"
+   ],
    "answer": 1,
-   "explain_ar": "خطة الطيران تُبنى على مسارك ووجهتك. إن تغيّرا دون إبلاغ يبدأ البحث في المكان الخطأ أو بلا داعٍ."
+   "explain_ar": "خطة الطيران تُبنى على مسارك ووجهتك. إن تغيّرا دون إبلاغ يبدأ البحث في المكان الخطأ أو بلا داعٍ.",
+   "explain_en": "The flight plan is built on your route and your destination. If they change without notice, the search begins in the wrong place or for no reason."
   }
  ],
  "sources": [

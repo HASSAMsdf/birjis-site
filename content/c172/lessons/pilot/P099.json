@@ -18,52 +18,81 @@
   "أن يتعرف على فخاخ القرار الشائعة، مثل الإصرار على الوصول، ويكسر سلسلة الأخطاء مبكراً.",
   "أن يستعمل أدوات إدارة موارد الطيار المنفرد: الوعي بالموقف وإدارة المهام والأتمتة."
  ],
+ "objectives_en": [
+  "Explain the difference between a hazard and a risk, and assess risk by likelihood and severity.",
+  "Apply the 3P model and the DECIDE model to a flight decision.",
+  "Recognize the five hazardous attitudes and know the antidote to each.",
+  "Recognize common decision traps, such as pressing on to reach the destination, and break the error chain early.",
+  "Use the tools of single-pilot resource management: situational awareness, task management and automation."
+ ],
  "summary_ar": "اتخاذ القرار الجوي وإدارة المخاطر للطيار الخاص: الخطر الكامن والمخاطرة، ومصفوفة التقييم، ونموذجا 3P وDECIDE، والمواقف الذهنية الخطرة وما يقابلها، وفخاخ القرار، وإدارة الموارد للطيار المنفرد.",
+ "summary_en": "Aeronautical decision-making and risk management for the private pilot: hazard and risk, the assessment matrix, the 3P and DECIDE models, hazardous attitudes and their antidotes, decision traps, and single-pilot resource management.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "أغلب الحوادث لا يسببها عطل مفاجئ، بل سلسلة قرارات صغيرة: إقلاع متأخر، ثم طقس أسوأ مما قيل، ثم وقود أقل، ثم «سأكمل، المطار قريب». كل قرار وحده يبدو معقولاً، لكن السلسلة تنتهي بحادث. اتخاذ القرار الجوي (Aeronautical decision-making) طريقة منظمة لتختار أفضل تصرف في كل موقف، ولتكسر السلسلة مبكراً.\n\nنعتمد PHAK (Chapter 2) وRMH ومهمة ACS في Area I, Task H، بكلماتنا. وقرار الإقلاع والحدود الشخصية (Personal minimums) في الدرس P052."
+   "heading_en": "Why does this lesson matter?",
+   "text": "أغلب الحوادث لا يسببها عطل مفاجئ، بل سلسلة قرارات صغيرة: إقلاع متأخر، ثم طقس أسوأ مما قيل، ثم وقود أقل، ثم «سأكمل، المطار قريب». كل قرار وحده يبدو معقولاً، لكن السلسلة تنتهي بحادث. اتخاذ القرار الجوي (Aeronautical decision-making) طريقة منظمة لتختار أفضل تصرف في كل موقف، ولتكسر السلسلة مبكراً.\n\nنعتمد PHAK (Chapter 2) وRMH ومهمة ACS في Area I, Task H، بكلماتنا. وقرار الإقلاع والحدود الشخصية (Personal minimums) في الدرس P052.",
+   "text_en": "Most accidents are not caused by a sudden failure but by a chain of small decisions: a late departure, then weather worse than you were told, then less fuel, then \"I'll press on, the airport is close.\" Each decision on its own seems reasonable, but the chain ends in an accident. Aeronautical decision-making is a systematic way to choose the best course of action in every situation, and to break the chain early.\n\nWe rely on the PHAK (Chapter 2), the RMH and the ACS task in Area I, Task H, in our own words. The go/no-go decision and personal minimums are covered in lesson P052."
   },
   {
    "type": "text",
    "heading": "الخطر الكامن والمخاطرة",
-   "text": "الخطر الكامن (Hazard) ظرف قد يقود إلى نتيجة سيئة: غبار متوقع، أو تعب، أو مدرج قصير. والمخاطرة (Risk) تقديرك لأثر هذا الخطر: ما احتمال وقوعه؟ وما شدة نتيجته إن وقع؟\n\nمصفوفة تقييم المخاطر (Risk assessment matrix) تجمع الاثنين: الاحتمال من مستبعد إلى مرجح، والشدة من مهملة إلى كارثية. خطر مرجح ونتيجته كارثية مخاطرة عالية لا تُقبل. وخطر مستبعد ونتيجته بسيطة مخاطرة منخفضة. وبينهما تخفف المخاطرة: تؤجل، أو تغيّر المسار، أو تأخذ وقوداً أكثر، أو تطير مع مدرب."
+   "heading_en": "Hazard and risk",
+   "text": "الخطر الكامن (Hazard) ظرف قد يقود إلى نتيجة سيئة: غبار متوقع، أو تعب، أو مدرج قصير. والمخاطرة (Risk) تقديرك لأثر هذا الخطر: ما احتمال وقوعه؟ وما شدة نتيجته إن وقع؟\n\nمصفوفة تقييم المخاطر (Risk assessment matrix) تجمع الاثنين: الاحتمال من مستبعد إلى مرجح، والشدة من مهملة إلى كارثية. خطر مرجح ونتيجته كارثية مخاطرة عالية لا تُقبل. وخطر مستبعد ونتيجته بسيطة مخاطرة منخفضة. وبينهما تخفف المخاطرة: تؤجل، أو تغيّر المسار، أو تأخذ وقوداً أكثر، أو تطير مع مدرب.",
+   "text_en": "A hazard is a condition that could lead to a bad outcome: expected dust, fatigue, or a short runway. Risk is your assessment of the effect of that hazard: how likely is it to happen? And how severe would the outcome be if it did?\n\nThe risk assessment matrix combines the two: likelihood from improbable to probable, and severity from negligible to catastrophic. A probable hazard with a catastrophic outcome is a high risk that is not accepted. An improbable hazard with a minor outcome is a low risk. In between, you mitigate the risk: delay, change the route, take more fuel, or fly with an instructor."
   },
   {
    "type": "text",
    "heading": "نموذجان للتفكير",
-   "text": "نموذج 3P (3P model) دورة تتكرر طوال الرحلة: أدرك (Perceive) الخطر الكامن في الطيار أو الطائرة أو البيئة أو الضغوط الخارجية (قائمة PAVE (PAVE checklist)). ثم عالج (Process): قيّم المخاطرة واسأل عن البدائل. ثم نفّذ (Perform): اتخذ ما يخفف المخاطرة، ثم عد إلى الإدراك.\n\nونموذج DECIDE (DECIDE model) يناسب الموقف المتغير: اكتشف (Detect) أن شيئاً تغيّر، وقدّر (Estimate) هل يحتاج تصرفاً، واختر (Choose) النتيجة التي تريدها، وحدد (Identify) الحلول الممكنة، ونفّذ (Do) أفضلها، وقيّم (Evaluate) أثرها."
+   "heading_en": "Two models for thinking",
+   "text": "نموذج 3P (3P model) دورة تتكرر طوال الرحلة: أدرك (Perceive) الخطر الكامن في الطيار أو الطائرة أو البيئة أو الضغوط الخارجية (قائمة PAVE (PAVE checklist)). ثم عالج (Process): قيّم المخاطرة واسأل عن البدائل. ثم نفّذ (Perform): اتخذ ما يخفف المخاطرة، ثم عد إلى الإدراك.\n\nونموذج DECIDE (DECIDE model) يناسب الموقف المتغير: اكتشف (Detect) أن شيئاً تغيّر، وقدّر (Estimate) هل يحتاج تصرفاً، واختر (Choose) النتيجة التي تريدها، وحدد (Identify) الحلول الممكنة، ونفّذ (Do) أفضلها، وقيّم (Evaluate) أثرها.",
+   "text_en": "The 3P model is a cycle that repeats throughout the flight: Perceive the hazards in the pilot, the aircraft, the environment or the external pressures (the PAVE checklist). Then Process: assess the risk and ask what the alternatives are. Then Perform: take the action that mitigates the risk, then go back to perceiving.\n\nThe DECIDE model suits a changing situation: Detect that something has changed, Estimate whether it calls for action, Choose the outcome you want, Identify the possible solutions, Do the best of them, and Evaluate its effect."
   },
   {
    "type": "steps",
    "title": "المواقف الذهنية الخطرة وما يقابلها (مكيّفة من PHAK)",
+   "title_en": "Hazardous attitudes and their antidotes (adapted from the PHAK)",
    "items": [
     "معاداة السلطة: «لا أحد يقول لي ماذا أفعل». ما يقابلها: اتبع القواعد، فهي صحيحة في الغالب.",
     "الاندفاع: «افعلها الآن». ما يقابلها: لا تتعجل، فكّر أولاً.",
     "الشعور بالحصانة: «لن يحدث لي». ما يقابلها: قد يحدث لي.",
     "التباهي: «أستطيع». ما يقابلها: المجازفة حماقة.",
     "الاستسلام: «ما الفائدة؟». ما يقابلها: لست عاجزاً، أستطيع أن أغيّر النتيجة."
+   ],
+   "items_en": [
+    "Anti-authority: \"Nobody tells me what to do.\" Antidote: follow the rules; they are usually right.",
+    "Impulsivity: \"Do it now.\" Antidote: not so fast; think first.",
+    "Invulnerability: \"It won't happen to me.\" Antidote: it could happen to me.",
+    "Macho: \"I can do it.\" Antidote: taking chances is foolish.",
+    "Resignation: \"What's the use?\" Antidote: I'm not helpless; I can change the outcome."
    ]
   },
   {
    "type": "check",
    "q_ar": "طيار يقول لنفسه: «الطقس يسوء، لكني طرت في أسوأ منه، ولن يحدث لي شيء». أي موقف ذهني خطر (Hazardous attitude) يظهر هنا، وما الذي يقابله؟",
-   "a_ar": "الشعور بالحصانة، ومعه شيء من التباهي. ما يقابله: «قد يحدث لي»، فيقيّم المخاطرة ويختار بديلاً."
+   "q_en": "A pilot thinks: \"The weather is getting worse, but I've flown in worse than this, and nothing will happen to me.\" Which hazardous attitude shows here, and what is its antidote?",
+   "a_ar": "الشعور بالحصانة، ومعه شيء من التباهي. ما يقابله: «قد يحدث لي»، فيقيّم المخاطرة ويختار بديلاً.",
+   "a_en": "Invulnerability, with a touch of macho. The antidote: \"It could happen to me,\" so the pilot assesses the risk and chooses an alternative."
   },
   {
    "type": "text",
    "heading": "فخاخ القرار",
-   "text": "الإصرار على الوصول (Plan continuation bias): كلما اقتربت من الهدف صعب عليك التحويل، حتى مع طقس أو وقود لا يسمحان. والطيران تحت السحب المنخفضة لتبقى ترى الأرض. والاستمرار بالرؤية في ظروف تتدهور. وضغط الركاب أو الموعد. والتوقع: أن ترى ما تنتظره لا ما هو موجود. والاعتماد الكامل على الأتمتة دون متابعة.\n\nالعلاج قرار مسبق: حدود شخصية مكتوبة، ونقطة على المسار تقرر عندها التحويل أو الاستمرار، وبديل جاهز. ومن السهل أن تقول «لا» على الأرض، والأصعب أن تقولها في الجو."
+   "heading_en": "Decision traps",
+   "text": "الإصرار على الوصول (Plan continuation bias): كلما اقتربت من الهدف صعب عليك التحويل، حتى مع طقس أو وقود لا يسمحان. والطيران تحت السحب المنخفضة لتبقى ترى الأرض. والاستمرار بالرؤية في ظروف تتدهور. وضغط الركاب أو الموعد. والتوقع: أن ترى ما تنتظره لا ما هو موجود. والاعتماد الكامل على الأتمتة دون متابعة.\n\nالعلاج قرار مسبق: حدود شخصية مكتوبة، ونقطة على المسار تقرر عندها التحويل أو الاستمرار، وبديل جاهز. ومن السهل أن تقول «لا» على الأرض، والأصعب أن تقولها في الجو.",
+   "text_en": "Plan continuation bias: the closer you get to the destination, the harder it becomes to divert, even when the weather or the fuel does not allow you to continue. Flying under low clouds to keep the ground in sight. Continuing VFR into deteriorating conditions. Pressure from passengers or a schedule. Expectation: seeing what you expect rather than what is actually there. And relying entirely on automation without monitoring it.\n\nThe remedy is a decision made in advance: written personal minimums, a point on the route at which you decide to divert or continue, and a ready alternative. It is easy to say \"no\" on the ground; it is harder to say it in the air."
   },
   {
    "type": "text",
    "heading": "إدارة موارد الطيار المنفرد",
-   "text": "إدارة موارد الطيار المنفرد (Single-pilot resource management) تعني استعمال كل ما معك: المراقبة الجوية، ومتابعة الرحلة، ومعلومات الطقس في الشاشة متعددة الوظائف، والطيار الآلي، والقوائم. ويقوم ذلك على الوعي بالموقف (Situational awareness): أين أنا، وماذا يحدث، وماذا سيحدث بعد قليل. وإدارة المهام: رتّب الأولويات، وأنجز العمل قبل أن يزدحم، مثل الإحاطة قبل الاقتراب. وإدارة الأتمتة: اعرف ماذا يفعل الطيار الآلي، ولا تدعه يقودك إلى حيث لا تريد."
+   "heading_en": "Single-pilot resource management",
+   "text": "إدارة موارد الطيار المنفرد (Single-pilot resource management) تعني استعمال كل ما معك: المراقبة الجوية، ومتابعة الرحلة، ومعلومات الطقس في الشاشة متعددة الوظائف، والطيار الآلي، والقوائم. ويقوم ذلك على الوعي بالموقف (Situational awareness): أين أنا، وماذا يحدث، وماذا سيحدث بعد قليل. وإدارة المهام: رتّب الأولويات، وأنجز العمل قبل أن يزدحم، مثل الإحاطة قبل الاقتراب. وإدارة الأتمتة: اعرف ماذا يفعل الطيار الآلي، ولا تدعه يقودك إلى حيث لا تريد.",
+   "text_en": "Single-pilot resource management means using everything you have: air traffic control, flight following, the weather information on the multi-function display, the autopilot, and the checklists. It rests on situational awareness: where am I, what is happening, and what will happen shortly. On task management: set priorities and get the work done before it piles up, such as briefing before the approach. And on automation management: know what the autopilot is doing, and do not let it take you where you do not want to go."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف وشريط المحرك ومفاتيح الطيار الآلي",
+   "label_en": "Show in the cockpit: the multi-function display, engine indication strip and autopilot keys",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -75,12 +104,16 @@
    "type": "callout",
    "tone": "safety",
    "title": "التحويل قرار ناجح",
-   "text": "الهبوط في مطار بديل، أو العودة، أو تأجيل الرحلة، ليس فشلاً. الطيار الذي يحوّل مبكراً لا يظهر في تقارير الحوادث. ضع بديلك قبل الإقلاع، وقرر عند النقطة التي حددتها، لا حين تضيق خياراتك."
+   "title_en": "Diverting is a successful decision",
+   "text": "الهبوط في مطار بديل، أو العودة، أو تأجيل الرحلة، ليس فشلاً. الطيار الذي يحوّل مبكراً لا يظهر في تقارير الحوادث. ضع بديلك قبل الإقلاع، وقرر عند النقطة التي حددتها، لا حين تضيق خياراتك.",
+   "text_en": "Landing at an alternate airport, turning back, or postponing the flight is not a failure. The pilot who diverts early does not appear in accident reports. Choose your alternate before takeoff, and decide at the point you have chosen, not when your options are running out."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة والخلاصة",
-   "text": "التقييم مرة واحدة قبل الإقلاع ثم التوقف عن التفكير؛ وعدم كتابة الحدود الشخصية؛ والسماح للموعد أو الركاب بالقرار؛ وعدم وجود بديل؛ وتجاهل التعب.\n\nالخلاصة: قيّم كل خطر بالاحتمال والشدة، وفكّر بنموذج 3P طوال الرحلة، واستعمل DECIDE حين يتغير الموقف. اعرف مواقفك الذهنية الخطرة وقل ما يقابلها. واستعمل كل مواردك، واجعل التحويل خياراً جاهزاً دائماً."
+   "heading_en": "Common mistakes and summary",
+   "text": "التقييم مرة واحدة قبل الإقلاع ثم التوقف عن التفكير؛ وعدم كتابة الحدود الشخصية؛ والسماح للموعد أو الركاب بالقرار؛ وعدم وجود بديل؛ وتجاهل التعب.\n\nالخلاصة: قيّم كل خطر بالاحتمال والشدة، وفكّر بنموذج 3P طوال الرحلة، واستعمل DECIDE حين يتغير الموقف. اعرف مواقفك الذهنية الخطرة وقل ما يقابلها. واستعمل كل مواردك، واجعل التحويل خياراً جاهزاً دائماً.",
+   "text_en": "Assessing the risk once before takeoff and then not thinking about it again; not writing down personal minimums; letting the schedule or the passengers make the decision; having no alternative; and ignoring fatigue.\n\nSummary: assess every hazard by likelihood and severity, think with the 3P model throughout the flight, and use DECIDE when the situation changes. Know your hazardous attitudes and tell yourself their antidotes. Use all your resources, and always keep diverting as a ready option."
   }
  ],
  "key_terms": [
@@ -108,58 +141,98 @@
  "quiz": [
   {
    "q_ar": "ما الفرق بين الخطر الكامن والمخاطرة؟",
+   "q_en": "What is the difference between a hazard and a risk?",
    "choices_ar": [
     "لا فرق بينهما",
     "الخطر الكامن ظرف قد يقود إلى نتيجة سيئة، والمخاطرة تقدير أثره بالاحتمال والشدة",
     "المخاطرة ظرف في الطائرة فقط، والخطر الكامن في الطقس فقط",
     "الخطر الكامن يُقاس بالأرقام والمخاطرة لا تُقاس"
    ],
+   "choices_en": [
+    "There is no difference between them",
+    "A hazard is a condition that could lead to a bad outcome, and risk is the assessment of its effect by likelihood and severity",
+    "Risk is a condition in the airplane only, and a hazard is in the weather only",
+    "A hazard is measured in numbers, and risk cannot be measured"
+   ],
    "answer": 1,
-   "explain_ar": "الخطر الكامن هو الظرف نفسه، مثل الغبار أو التعب. والمخاطرة تقديرك لأثره: ما احتماله وما شدة نتيجته. وكلاهما قد يكون في الطيار أو الطائرة أو البيئة."
+   "explain_ar": "الخطر الكامن هو الظرف نفسه، مثل الغبار أو التعب. والمخاطرة تقديرك لأثره: ما احتماله وما شدة نتيجته. وكلاهما قد يكون في الطيار أو الطائرة أو البيئة.",
+   "explain_en": "The hazard is the condition itself, such as dust or fatigue. Risk is your assessment of its effect: how likely it is and how severe its outcome would be. Both can lie in the pilot, the aircraft or the environment."
   },
   {
    "q_ar": "طيار يقول: «لنقلع الآن قبل أن يغلق المطار، سنفحص الوقود في الجو». أي موقف ذهني خطر هذا؟",
+   "q_en": "A pilot says: \"Let's take off now before the airport closes; we'll check the fuel in the air.\" Which hazardous attitude is this?",
    "choices_ar": [
     "الاستسلام",
     "معاداة السلطة",
     "الاندفاع",
     "الشعور بالحصانة"
    ],
+   "choices_en": [
+    "Resignation",
+    "Anti-authority",
+    "Impulsivity",
+    "Invulnerability"
+   ],
    "answer": 2,
-   "explain_ar": "التسرع إلى الفعل دون تفكير هو الاندفاع، وما يقابله: لا تتعجل، فكّر أولاً. والاستسلام شعور بالعجز، ومعاداة السلطة رفض للقواعد."
+   "explain_ar": "التسرع إلى الفعل دون تفكير هو الاندفاع، وما يقابله: لا تتعجل، فكّر أولاً. والاستسلام شعور بالعجز، ومعاداة السلطة رفض للقواعد.",
+   "explain_en": "Rushing into action without thinking is impulsivity, and its antidote is: not so fast, think first. Resignation is a feeling of helplessness, and anti-authority is a rejection of the rules."
   },
   {
    "q_ar": "في نموذج DECIDE، ما الخطوة الأولى؟",
+   "q_en": "In the DECIDE model, what is the first step?",
    "choices_ar": [
     "تنفيذ أفضل حل فوراً",
     "تقييم النتيجة",
     "اختيار النتيجة المرغوبة",
     "اكتشاف أن شيئاً قد تغيّر"
    ],
+   "choices_en": [
+    "Carry out the best solution immediately",
+    "Evaluate the outcome",
+    "Choose the desired outcome",
+    "Detect that something has changed"
+   ],
    "answer": 3,
-   "explain_ar": "يبدأ النموذج باكتشاف التغيير، ثم تقدير الحاجة إلى التصرف، ثم اختيار النتيجة، ثم تحديد الحلول، ثم التنفيذ، ثم التقييم."
+   "explain_ar": "يبدأ النموذج باكتشاف التغيير، ثم تقدير الحاجة إلى التصرف، ثم اختيار النتيجة، ثم تحديد الحلول، ثم التنفيذ، ثم التقييم.",
+   "explain_en": "The model begins with detecting the change, then estimating the need to act, then choosing the outcome, then identifying the solutions, then doing, then evaluating."
   },
   {
    "q_ar": "أنت على بعد مسافة قصيرة من مطار الوصول، والسحب تنخفض والرؤية تسوء. أي فخ قرار يهددك أكثر؟",
+   "q_en": "You are a short distance from your destination airport, the clouds are lowering and the visibility is getting worse. Which decision trap threatens you most?",
    "choices_ar": [
     "الإصرار على الوصول",
     "الاعتماد على القوائم",
     "الإحاطة قبل الاقتراب",
     "طلب متابعة الرحلة"
    ],
+   "choices_en": [
+    "Plan continuation bias",
+    "Relying on checklists",
+    "Briefing before the approach",
+    "Requesting flight following"
+   ],
    "answer": 0,
-   "explain_ar": "القرب من الهدف يجعل التحويل أصعب نفسياً، فيستمر الطيار في ظروف لا تسمح. القوائم والإحاطة ومتابعة الرحلة أدوات تساعد على القرار لا فخاخ."
+   "explain_ar": "القرب من الهدف يجعل التحويل أصعب نفسياً، فيستمر الطيار في ظروف لا تسمح. القوائم والإحاطة ومتابعة الرحلة أدوات تساعد على القرار لا فخاخ.",
+   "explain_en": "Being close to the destination makes diverting psychologically harder, so the pilot continues in conditions that do not allow it. Checklists, briefings and flight following are tools that help the decision, not traps."
   },
   {
    "q_ar": "ما الذي يميّز نموذج 3P في إدارة المخاطر؟",
+   "q_en": "What distinguishes the 3P model in risk management?",
    "choices_ar": [
     "يُستعمل مرة واحدة قبل تشغيل المحرك",
     "يستعمله المدرب فقط",
     "دورة مستمرة طوال الرحلة: أدرك الخطر، ثم عالج المخاطرة، ثم نفّذ ما يخففها",
     "يخص أعطال المحرك وحدها"
    ],
+   "choices_en": [
+    "It is used once, before starting the engine",
+    "Only the instructor uses it",
+    "It is a continuous cycle throughout the flight: perceive the hazard, then process the risk, then perform what mitigates it",
+    "It applies to engine failures only"
+   ],
    "answer": 2,
-   "explain_ar": "نموذج 3P دورة تتكرر مع كل تغيير في الرحلة، لا خطوة واحدة على الأرض. وهو للطيار في كل المواقف، لا للمدرب أو للأعطال وحدها."
+   "explain_ar": "نموذج 3P دورة تتكرر مع كل تغيير في الرحلة، لا خطوة واحدة على الأرض. وهو للطيار في كل المواقف، لا للمدرب أو للأعطال وحدها.",
+   "explain_en": "The 3P model is a cycle that repeats with every change during the flight, not a single step on the ground. And it is for the pilot in every situation, not only for the instructor or for failures."
   }
  ],
  "sources": [

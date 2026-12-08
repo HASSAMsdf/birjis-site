@@ -15,70 +15,108 @@
   "أن يميّز بين طريقة زاوية التصحيح وطريقة الانزلاق الجانبي في الاقتراب والهبوط بريح مستعرضة.",
   "أن يطبّق حدوداً شخصية للريح المستعرضة والهبّات، ويختار مدرجاً أو مطاراً بديلاً عند تجاوزها."
  ],
+ "objectives_en": [
+  "Resolve the reported wind into a headwind or tailwind component and a crosswind component using the wind component chart.",
+  "Explain what the maximum demonstrated crosswind velocity in the 172S manual means and why it is not an operating limit.",
+  "Distinguish between the crab method and the sideslip method for a crosswind approach and landing.",
+  "Apply personal minimums for crosswind and gusts, and choose another runway or an alternate airport when they are exceeded."
+ ],
  "summary_ar": "ما الريح المستعرضة وكيف تحسب مكوّنها على المدرج، وما معنى أقصى رياح مستعرضة مُثبتة في دليل سيسنا 172S، وكيف يُصحَّح لها في الدرج والإقلاع والاقتراب والهبوط، ومتى يكون القرار الصحيح مدرجاً آخر.",
+ "summary_en": "What a crosswind is and how to calculate its component on the runway, what the maximum demonstrated crosswind velocity in the Cessna 172S manual means, how to correct for it during taxi, takeoff, approach and landing, and when the right decision is another runway.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "يقرأ الطيار في نشرة المطار أن الريح ليست بعيدة عن اتجاه المدرج، فيطمئن. لكنها في الحقيقة تأتي بزاوية كبيرة، ومعها هبّات. على الاقتراب النهائي تنجرف الطائرة جانباً، وعند الملامسة تنحرف المقدمة نحو حافة المدرج.\n\nكثير من حوادث فقد السيطرة على المدرج سببها ريح مستعرضة لم تُحسب أو لم تُصحَّح. يشرح PHAK في الفصل الحادي عشر حساب مكوّنات الريح، ويشرح AFH في الفصل التاسع أسلوب الاقتراب والهبوط بها."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "يقرأ الطيار في نشرة المطار أن الريح ليست بعيدة عن اتجاه المدرج، فيطمئن. لكنها في الحقيقة تأتي بزاوية كبيرة، ومعها هبّات. على الاقتراب النهائي تنجرف الطائرة جانباً، وعند الملامسة تنحرف المقدمة نحو حافة المدرج.\n\nكثير من حوادث فقد السيطرة على المدرج سببها ريح مستعرضة لم تُحسب أو لم تُصحَّح. يشرح PHAK في الفصل الحادي عشر حساب مكوّنات الريح، ويشرح AFH في الفصل التاسع أسلوب الاقتراب والهبوط بها.",
+   "text_en": "The pilot reads in the airport weather report that the wind is not far from the runway heading, and feels reassured. But in reality it is coming at a large angle, with gusts. On final approach the airplane drifts sideways, and at touchdown the nose swings toward the edge of the runway.\n\nMany runway loss-of-control accidents are caused by a crosswind that was not calculated or not corrected for. The PHAK explains how to calculate wind components in its eleventh chapter, and the AFH explains crosswind approach and landing technique in its ninth chapter."
   },
   {
    "type": "text",
    "heading": "تحليل الريح إلى مكوّنين",
-   "text": "الريح المعلنة لها اتجاه وسرعة. بالنسبة إلى المدرج تنقسم إلى مكوّنين: مكوّن الرياح الأمامية (Headwind component) على طول المدرج، ومكوّن الرياح المستعرضة (Crosswind component) عمودياً عليه.\n\nكلما صغرت الزاوية بين الريح والمدرج كان معظمها أمامياً. وكلما اقتربت الزاوية من العمودية اقترب المكوّن المستعرض من سرعة الريح كلها. والعلاقة ليست خطية: المكوّن المستعرض يكبر بسرعة في الزوايا الصغيرة ثم يتباطأ نموه قرب العمودية، لأنه يتبع جيب الزاوية.\n\nفي PHAK وفي دليل الطائرة مخطط مكوّنات الريح: تدخل بالزاوية بين الريح والمدرج وبسرعة الريح، ثم تقرأ المكوّنين على المحورين. وتذكّر أن اتجاه الريح في تقارير الطقس المكتوبة يُعطى عادة بالنسبة إلى الشمال الحقيقي، وأرقام المدرج مغناطيسية، فانتبه للفرق حيث يكون الانحراف المغناطيسي كبيراً."
+   "heading_en": "Resolving the wind into two components",
+   "text": "الريح المعلنة لها اتجاه وسرعة. بالنسبة إلى المدرج تنقسم إلى مكوّنين: مكوّن الرياح الأمامية (Headwind component) على طول المدرج، ومكوّن الرياح المستعرضة (Crosswind component) عمودياً عليه.\n\nكلما صغرت الزاوية بين الريح والمدرج كان معظمها أمامياً. وكلما اقتربت الزاوية من العمودية اقترب المكوّن المستعرض من سرعة الريح كلها. والعلاقة ليست خطية: المكوّن المستعرض يكبر بسرعة في الزوايا الصغيرة ثم يتباطأ نموه قرب العمودية، لأنه يتبع جيب الزاوية.\n\nفي PHAK وفي دليل الطائرة مخطط مكوّنات الريح: تدخل بالزاوية بين الريح والمدرج وبسرعة الريح، ثم تقرأ المكوّنين على المحورين. وتذكّر أن اتجاه الريح في تقارير الطقس المكتوبة يُعطى عادة بالنسبة إلى الشمال الحقيقي، وأرقام المدرج مغناطيسية، فانتبه للفرق حيث يكون الانحراف المغناطيسي كبيراً.",
+   "text_en": "The reported wind has a direction and a speed. Relative to the runway, it splits into two components: the headwind component along the runway, and the crosswind component perpendicular to it.\n\nThe smaller the angle between the wind and the runway, the more of it is headwind. The closer the angle gets to perpendicular, the closer the crosswind component gets to the full wind speed. The relationship is not linear: the crosswind component grows quickly at small angles and then grows more slowly near perpendicular, because it follows the sine of the angle.\n\nThe PHAK and the airplane's manual contain a wind component chart: you enter it with the angle between the wind and the runway and with the wind speed, then read the two components on the two axes. And remember that the wind direction in written weather reports is usually given relative to true north, while runway numbers are magnetic, so watch for the difference where the magnetic variation is large."
   },
   {
    "type": "diagram",
    "diagram": "crosswind_components",
-   "caption": "الريح بالنسبة إلى المدرج تنقسم إلى مكوّن على طوله ومكوّن عمودي عليه يجب تصحيحه بأدوات التحكم."
+   "caption": "الريح بالنسبة إلى المدرج تنقسم إلى مكوّن على طوله ومكوّن عمودي عليه يجب تصحيحه بأدوات التحكم.",
+   "caption_en": "Relative to the runway, the wind splits into a component along it and a component perpendicular to it that must be corrected with the flight controls."
   },
   {
    "type": "text",
    "heading": "أقصى رياح مستعرضة مُثبتة",
-   "text": "في دليل المعلومات لطراز 172S قيمة أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind) هي {{fact:wind.max_demo_xwind}}. معناها أن طياري الاختبار أقلعوا وهبطوا بهذه الريح المستعرضة أثناء الاعتماد دون أن تحتاج الطائرة مهارة استثنائية.\n\nهذه القيمة ليست حداً تشغيلياً بالمعنى القانوني. لكنها لا تعني أن الطائرة تتحمل أكثر منها بسهولة، ولا أنك أنت تستطيع الهبوط بها. هي قيمة اختبرها طيارون محترفون في ظروف معروفة. وحدّك الشخصي يجب أن يكون أقل منها حتى تتدرب عليها مع مدرّب."
+   "heading_en": "Maximum demonstrated crosswind velocity",
+   "text": "في دليل المعلومات لطراز 172S قيمة أقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind) هي {{fact:wind.max_demo_xwind}}. معناها أن طياري الاختبار أقلعوا وهبطوا بهذه الريح المستعرضة أثناء الاعتماد دون أن تحتاج الطائرة مهارة استثنائية.\n\nهذه القيمة ليست حداً تشغيلياً بالمعنى القانوني. لكنها لا تعني أن الطائرة تتحمل أكثر منها بسهولة، ولا أنك أنت تستطيع الهبوط بها. هي قيمة اختبرها طيارون محترفون في ظروف معروفة. وحدّك الشخصي يجب أن يكون أقل منها حتى تتدرب عليها مع مدرّب.",
+   "text_en": "In the Information Manual for the 172S, the maximum demonstrated crosswind velocity is {{fact:wind.max_demo_xwind}}. It means that test pilots took off and landed in this crosswind during certification without requiring exceptional piloting skill.\n\nThis value is not an operating limit in the legal sense. But it does not mean the airplane can easily handle more than that, nor that you yourself can land in it. It is a value tested by professional pilots under known conditions. Your personal limit must be lower than it until you have trained up to it with an instructor."
   },
   {
    "type": "text",
    "heading": "على الأرض: الدرج والإقلاع",
-   "text": "الطائرة ذات الجناح العلوي تميل إلى أن تدير مقدمتها نحو الريح (Weathervaning) لأن مساحة الذيل الجانبية كبيرة، وقد ترفع الريح الجناح المواجه لها. في الدرج اضبط أدوات التحكم حسب جهة الريح: مع ريح أمامية جانبية أدر عجلة التحكم نحو الريح، ومع ريح خلفية جانبية أدرها بعيداً عن الريح وادفعها للأمام.\n\nفي بدء الإقلاع أدر الجنيحات (Aileron) كاملة نحو الريح، ثم أنقصها تدريجياً كلما زادت السرعة وصار للجنيحات أثر أكبر، واستعمل الدواسات لتبقى على خط الوسط. بعد مغادرة الأرض ستنجرف الطائرة مع الريح، فاتخذ زاوية تصحيح لتبقى على امتداد المدرج."
+   "heading_en": "On the ground: taxi and takeoff",
+   "text": "الطائرة ذات الجناح العلوي تميل إلى أن تدير مقدمتها نحو الريح (Weathervaning) لأن مساحة الذيل الجانبية كبيرة، وقد ترفع الريح الجناح المواجه لها. في الدرج اضبط أدوات التحكم حسب جهة الريح: مع ريح أمامية جانبية أدر عجلة التحكم نحو الريح، ومع ريح خلفية جانبية أدرها بعيداً عن الريح وادفعها للأمام.\n\nفي بدء الإقلاع أدر الجنيحات (Aileron) كاملة نحو الريح، ثم أنقصها تدريجياً كلما زادت السرعة وصار للجنيحات أثر أكبر، واستعمل الدواسات لتبقى على خط الوسط. بعد مغادرة الأرض ستنجرف الطائرة مع الريح، فاتخذ زاوية تصحيح لتبقى على امتداد المدرج.",
+   "text_en": "A high-wing airplane tends to turn its nose into the wind (weathervaning) because the side area of the tail is large, and the wind can lift the upwind wing. When taxiing, position the flight controls according to the wind's direction: with a quartering headwind, turn the control wheel into the wind; with a quartering tailwind, turn it away from the wind and push it forward.\n\nAt the start of the takeoff roll, hold full aileron into the wind, then reduce it gradually as the speed increases and the ailerons become more effective, and use the rudder pedals to stay on the centerline. After liftoff the airplane will drift with the wind, so set up a wind correction angle to stay aligned with the extended runway centerline."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيحات ودفة الاتجاه وعجلة التحكم والدواسات",
-   "parts": ["aileron", "rudder", "control_wheel", "rudder_pedals", "vertical_stabilizer"],
+   "label_en": "Show on the airplane: the ailerons, the rudder, the control wheel and the rudder pedals",
+   "parts": [
+    "aileron",
+    "rudder",
+    "control_wheel",
+    "rudder_pedals",
+    "vertical_stabilizer"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "الاقتراب والهبوط",
-   "text": "هناك طريقتان، ويجمعهما كثير من الطيارين. في طريقة زاوية التصحيح (Crab) تدير مقدمة الطائرة نحو الريح بقدر يلغي الانجراف، فتطير على امتداد المدرج والمقدمة منحرفة عنه. الطريقة مريحة على الاقتراب، لكن يجب إزالة الزاوية قبل الملامسة مباشرة، وإلا لامست العجلات المدرج جانبياً.\n\nفي طريقة الانزلاق الجانبي (Sideslip) أو الجناح المنخفض تُميل الجناح المواجه للريح بالجنيحات، وتُبقي محور الطائرة موازياً للمدرج بالدواسة المعاكسة. هكذا تلمس العجلة الرئيسية المواجهة للريح أولاً، ثم الأخرى، ثم الأمامية. وبعد الملامسة تزيد إدارة الجنيحات نحو الريح كلما تباطأت.\n\nإذا احتجت دواسة كاملة ولم تستطع إبقاء المحور موازياً للمدرج، فالريح أقوى مما تستطيع الطائرة أو أنت تصحيحه: أعد المحاولة واختر مدرجاً آخر."
+   "heading_en": "Approach and landing",
+   "text": "هناك طريقتان، ويجمعهما كثير من الطيارين. في طريقة زاوية التصحيح (Crab) تدير مقدمة الطائرة نحو الريح بقدر يلغي الانجراف، فتطير على امتداد المدرج والمقدمة منحرفة عنه. الطريقة مريحة على الاقتراب، لكن يجب إزالة الزاوية قبل الملامسة مباشرة، وإلا لامست العجلات المدرج جانبياً.\n\nفي طريقة الانزلاق الجانبي (Sideslip) أو الجناح المنخفض تُميل الجناح المواجه للريح بالجنيحات، وتُبقي محور الطائرة موازياً للمدرج بالدواسة المعاكسة. هكذا تلمس العجلة الرئيسية المواجهة للريح أولاً، ثم الأخرى، ثم الأمامية. وبعد الملامسة تزيد إدارة الجنيحات نحو الريح كلما تباطأت.\n\nإذا احتجت دواسة كاملة ولم تستطع إبقاء المحور موازياً للمدرج، فالريح أقوى مما تستطيع الطائرة أو أنت تصحيحه: أعد المحاولة واختر مدرجاً آخر.",
+   "text_en": "There are two methods, and many pilots combine them. In the crab method, you turn the airplane's nose into the wind just enough to cancel the drift, so you fly along the extended runway centerline with the nose pointed away from it. The method is comfortable on the approach, but the crab angle must be removed just before touchdown, or the wheels will touch the runway moving sideways.\n\nIn the sideslip, or wing-low, method, you lower the upwind wing with the ailerons and keep the airplane's longitudinal axis parallel to the runway with opposite rudder. This way the upwind main wheel touches down first, then the other one, then the nosewheel. After touchdown, increase the aileron input into the wind as you slow down.\n\nIf you need full rudder and still cannot keep the axis parallel to the runway, the wind is stronger than the airplane, or you, can correct for: go around and choose another runway."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة التحكم وذراع القلابات وشريط السرعة",
+   "label_en": "Show in the cockpit: the control wheel, the flap lever and the airspeed tape",
    "panel": "nxi",
-   "hotspots": ["control_wheel", "flap_lever_indicator", "airspeed_tape"]
+   "hotspots": [
+    "control_wheel",
+    "flap_lever_indicator",
+    "airspeed_tape"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الهبّات والحدود الشخصية",
-   "text": "مع الهبّات يوصي AFH بزيادة سرعة الاقتراب بجزء من فرق الهبّات (Gust factor)، أي الفرق بين الهبّة والريح الثابتة، ويذكر كثير من المدربين نصف هذا الفرق. وفي ريح مستعرضة قوية يستعمل بعض الطيارين قلابات (Flaps) أقل من {{fact:flaps.setting_30}} ليحسّنوا التحكم، ويفضلون ما يوصي به دليل طائرتهم. ضع لنفسك حداً شخصياً للمكوّن المستعرض وللهبّات، ولا ترفعه إلا بعد تدريب مع مدرّب. وإذا تجاوزت الريح حدك فاختر مدرجاً آخر يواجهها أو مطاراً بديلاً قبل الإقلاع، لا على الاقتراب."
+   "title_en": "Gusts and personal minimums",
+   "text": "مع الهبّات يوصي AFH بزيادة سرعة الاقتراب بجزء من فرق الهبّات (Gust factor)، أي الفرق بين الهبّة والريح الثابتة، ويذكر كثير من المدربين نصف هذا الفرق. وفي ريح مستعرضة قوية يستعمل بعض الطيارين قلابات (Flaps) أقل من {{fact:flaps.setting_30}} ليحسّنوا التحكم، ويفضلون ما يوصي به دليل طائرتهم. ضع لنفسك حداً شخصياً للمكوّن المستعرض وللهبّات، ولا ترفعه إلا بعد تدريب مع مدرّب. وإذا تجاوزت الريح حدك فاختر مدرجاً آخر يواجهها أو مطاراً بديلاً قبل الإقلاع، لا على الاقتراب.",
+   "text_en": "With gusts, the AFH recommends increasing the approach speed by part of the gust factor, that is, the difference between the gust and the steady wind, and many instructors use half of that difference. In a strong crosswind, some pilots use a flap setting of less than {{fact:flaps.setting_30}} to improve control, while giving priority to what their airplane's manual recommends. Set yourself a personal limit for the crosswind component and for gusts, and raise it only after training with an instructor. If the wind exceeds your limit, choose another runway that faces into it or an alternate airport before takeoff, not on the approach."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الاكتفاء بسرعة الريح دون حساب الزاوية. واعتبار القيمة المثبتة حداً آمناً لكل طيار. وإبقاء زاوية التصحيح حتى الملامسة. وترك إدارة الجنيحات بعد الملامسة فيرتفع الجناح المواجه للريح. وزيادة سرعة الاقتراب كثيراً دون سبب، فيطول الطفو وتطول مسافة الهبوط."
+   "heading_en": "Common mistakes",
+   "text": "الاكتفاء بسرعة الريح دون حساب الزاوية. واعتبار القيمة المثبتة حداً آمناً لكل طيار. وإبقاء زاوية التصحيح حتى الملامسة. وترك إدارة الجنيحات بعد الملامسة فيرتفع الجناح المواجه للريح. وزيادة سرعة الاقتراب كثيراً دون سبب، فيطول الطفو وتطول مسافة الهبوط.",
+   "text_en": "Looking only at the wind speed without working out the angle. Treating the demonstrated value as a safe limit for every pilot. Holding the crab angle all the way to touchdown. Releasing the aileron input after touchdown so the upwind wing rises. And adding a lot of approach speed for no reason, so the float and the landing distance both get longer."
   },
   {
    "type": "check",
    "q_ar": "على الاقتراب النهائي بطريقة الانزلاق الجانبي، تجد أنك تضغط الدواسة حتى نهايتها والطائرة ما زالت تنجرف. ما القرار؟",
-   "a_ar": "الريح أقوى من قدرة التصحيح المتاحة. أعيد المحاولة، ثم أختار مدرجاً يواجه الريح أكثر أو مطاراً بديلاً."
+   "q_en": "On final approach using the sideslip method, you find that you are pushing the rudder pedal to its stop and the airplane is still drifting. What is the decision?",
+   "a_ar": "الريح أقوى من قدرة التصحيح المتاحة. أعيد المحاولة، ثم أختار مدرجاً يواجه الريح أكثر أو مطاراً بديلاً.",
+   "a_en": "The wind is stronger than the correction available. I go around, then choose a runway more closely aligned with the wind or an alternate airport."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "حلّل الريح إلى مكوّنين قبل كل إقلاع وهبوط. القيمة المثبتة في الدليل ليست حداً قانونياً ولا ضماناً، وحدّك الشخصي أقل منها. صحّح على الأرض بأدوات التحكم، وفي الجو بزاوية التصحيح أو الانزلاق الجانبي، واجعل محور الطائرة موازياً للمدرج عند الملامسة. وإن نفد التصحيح فأعد المحاولة."
+   "heading_en": "Summary",
+   "text": "حلّل الريح إلى مكوّنين قبل كل إقلاع وهبوط. القيمة المثبتة في الدليل ليست حداً قانونياً ولا ضماناً، وحدّك الشخصي أقل منها. صحّح على الأرض بأدوات التحكم، وفي الجو بزاوية التصحيح أو الانزلاق الجانبي، واجعل محور الطائرة موازياً للمدرج عند الملامسة. وإن نفد التصحيح فأعد المحاولة.",
+   "text_en": "Resolve the wind into two components before every takeoff and landing. The demonstrated value in the manual is neither a legal limit nor a guarantee, and your personal limit is lower than it. On the ground, correct with the flight controls; in the air, with a crab angle or a sideslip; and keep the airplane's longitudinal axis parallel to the runway at touchdown. If you run out of correction, go around."
   }
  ],
  "key_terms": [
@@ -98,70 +136,133 @@
   "wind.max_demo_xwind",
   "flaps.setting_30"
  ],
- "parts": ["aileron", "rudder", "control_wheel", "rudder_pedals", "vertical_stabilizer", "main_wheel_tire"],
- "cockpit": ["control_wheel", "flap_lever_indicator", "airspeed_tape"],
+ "parts": [
+  "aileron",
+  "rudder",
+  "control_wheel",
+  "rudder_pedals",
+  "vertical_stabilizer",
+  "main_wheel_tire"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "flap_lever_indicator",
+  "airspeed_tape"
+ ],
  "quiz": [
   {
    "q_ar": "سرعة الريح ثابتة، والزاوية بينها وبين المدرج تكبر تدريجياً من الصفر إلى العمودية. ماذا يحدث للمكوّن المستعرض؟",
+   "q_en": "The wind speed is constant, and the angle between the wind and the runway gradually increases from zero to perpendicular. What happens to the crosswind component?",
    "choices_ar": [
     "يبقى ثابتاً لأن سرعة الريح ثابتة",
     "يكبر حتى يساوي سرعة الريح كلها عند العمودية",
     "يصغر كلما كبرت الزاوية",
     "يكبر حتى يصبح ضعف سرعة الريح"
    ],
+   "choices_en": [
+    "It stays constant because the wind speed is constant",
+    "It increases until it equals the full wind speed at perpendicular",
+    "It decreases as the angle increases",
+    "It increases until it becomes twice the wind speed"
+   ],
    "answer": 1,
-   "explain_ar": "المكوّن المستعرض يتبع جيب الزاوية: صفر حين تكون الريح على امتداد المدرج، ويساوي الريح كلها حين تكون عمودية عليه."
+   "explain_ar": "المكوّن المستعرض يتبع جيب الزاوية: صفر حين تكون الريح على امتداد المدرج، ويساوي الريح كلها حين تكون عمودية عليه.",
+   "explain_en": "The crosswind component follows the sine of the angle: zero when the wind is along the runway, and equal to the full wind when it is perpendicular to it."
   },
   {
    "q_ar": "ما المعنى الصحيح لقيمة أقصى رياح مستعرضة مُثبتة في دليل 172S؟",
+   "q_en": "What is the correct meaning of the maximum demonstrated crosswind velocity in the 172S manual?",
    "choices_ar": [
     "حد قانوني يُمنع الهبوط فوقه",
     "أقصى ريح تتحملها بنية الطائرة",
     "قيمة طار بها طيارو الاختبار بأمان أثناء الاعتماد، وليست حداً تشغيلياً",
     "القيمة التي يجب أن يتدرب عليها كل طالب في أول رحلة"
    ],
+   "choices_en": [
+    "A legal limit above which landing is prohibited",
+    "The maximum wind the airplane's structure can withstand",
+    "A value at which test pilots flew safely during certification; it is not an operating limit",
+    "The value every student should train at on their first flight"
+   ],
    "answer": 2,
-   "explain_ar": "القيمة نتيجة اختبار في الاعتماد، لا حد قانوني ولا حد بنيوي. والطيار يضع حداً شخصياً حسب خبرته وتدريبه."
+   "explain_ar": "القيمة نتيجة اختبار في الاعتماد، لا حد قانوني ولا حد بنيوي. والطيار يضع حداً شخصياً حسب خبرته وتدريبه.",
+   "explain_en": "The value is the result of a certification test, neither a legal limit nor a structural limit. The pilot sets a personal limit based on experience and training."
   },
   {
    "q_ar": "تهبط بطريقة زاوية التصحيح. متى يجب أن تزيل الزاوية وتجعل محور الطائرة موازياً للمدرج؟",
+   "q_en": "You are landing with the crab method. When must you remove the crab angle and make the airplane's longitudinal axis parallel to the runway?",
    "choices_ar": [
     "عند بداية الاقتراب النهائي",
     "بعد أن تلمس العجلات الأرض",
     "لا حاجة لإزالتها في طائرة ذات جهاز هبوط ثلاثي",
     "قبل الملامسة مباشرة، حتى لا تلمس العجلات المدرج وهي تتحرك جانبياً"
    ],
+   "choices_en": [
+    "At the start of the final approach",
+    "After the wheels touch the ground",
+    "There is no need to remove it in an airplane with tricycle landing gear",
+    "Just before touchdown, so the wheels do not touch the runway while moving sideways"
+   ],
    "answer": 3,
-   "explain_ar": "الملامسة بزاوية تصحيح تحمّل جهاز الهبوط حملاً جانبياً وقد تسبب انحرافاً مفاجئاً. لذلك تُزال الزاوية قبل الملامسة مباشرة."
+   "explain_ar": "الملامسة بزاوية تصحيح تحمّل جهاز الهبوط حملاً جانبياً وقد تسبب انحرافاً مفاجئاً. لذلك تُزال الزاوية قبل الملامسة مباشرة.",
+   "explain_en": "Touching down with a crab angle puts a side load on the landing gear and can cause a sudden swerve. That is why the angle is removed just before touchdown."
   },
   {
    "q_ar": "تدرج على الأرض وريح خلفية تأتي من اليسار. أي وضع لعجلة التحكم هو الصحيح؟",
+   "q_en": "You are taxiing with a tailwind coming from the left. Which control wheel position is correct?",
    "choices_ar": [
     "مدارة إلى اليمين بعيداً عن الريح ومدفوعة للأمام",
     "مدارة إلى اليسار نحو الريح ومشدودة للخلف",
     "مدارة إلى اليسار ومدفوعة للأمام",
     "في الوسط دائماً"
    ],
+   "choices_en": [
+    "Turned to the right, away from the wind, and pushed forward",
+    "Turned to the left, into the wind, and pulled back",
+    "Turned to the left and pushed forward",
+    "Always centered"
+   ],
    "answer": 0,
-   "explain_ar": "مع الريح الخلفية الجانبية تُدار العجلة بعيداً عن الريح وتُدفع للأمام، حتى لا ترفع الريح الجناح والذيل. أما مع الريح الأمامية الجانبية فتُدار نحو الريح."
+   "explain_ar": "مع الريح الخلفية الجانبية تُدار العجلة بعيداً عن الريح وتُدفع للأمام، حتى لا ترفع الريح الجناح والذيل. أما مع الريح الأمامية الجانبية فتُدار نحو الريح.",
+   "explain_en": "With a quartering tailwind, the wheel is turned away from the wind and pushed forward, so that the wind does not lift the wing and the tail. With a quartering headwind, it is turned into the wind."
   },
   {
    "q_ar": "تقرير الطقس يعطي ريحاً مع هبّات. ما التعديل الذي يوصي به AFH على سرعة الاقتراب؟",
+   "q_en": "The weather report gives a gusty wind. What adjustment to the approach speed does the AFH recommend?",
    "choices_ar": [
     "خفض السرعة لتقصير مسافة الهبوط",
     "زيادة السرعة بجزء من الفرق بين الهبّة والريح الثابتة",
     "مضاعفة سرعة الاقتراب",
     "لا تعديل لأن الهبّات تلغي بعضها"
    ],
+   "choices_en": [
+    "Reduce the speed to shorten the landing distance",
+    "Increase the speed by part of the difference between the gust and the steady wind",
+    "Double the approach speed",
+    "No adjustment, because the gusts cancel each other out"
+   ],
    "answer": 1,
-   "explain_ar": "الهبّة قد تتوقف فجأة فتنخفض السرعة الجوية. لذلك تضاف إلى سرعة الاقتراب زيادة صغيرة مرتبطة بفرق الهبّة، دون مبالغة تطيل الطفو والمسافة."
+   "explain_ar": "الهبّة قد تتوقف فجأة فتنخفض السرعة الجوية. لذلك تضاف إلى سرعة الاقتراب زيادة صغيرة مرتبطة بفرق الهبّة، دون مبالغة تطيل الطفو والمسافة.",
+   "explain_en": "A gust can stop suddenly, so the airspeed drops. That is why a small increase tied to the gust factor is added to the approach speed, without overdoing it, which would lengthen the float and the distance."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 11 (crosswind and headwind component chart)"},
-  {"id": "AFH", "loc": "Chapter 9 (crosswind approach and landing: crab and wing-low methods, gusty winds)"},
-  {"id": "AFH", "loc": "Chapter 2 (taxiing in wind: control positions; verify chapter)"},
-  {"id": "IM", "loc": "Section 4 (maximum demonstrated crosswind, crosswind takeoff and landing)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 11 (crosswind and headwind component chart)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (crosswind approach and landing: crab and wing-low methods, gusty winds)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (taxiing in wind: control positions; verify chapter)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4 (maximum demonstrated crosswind, crosswind takeoff and landing)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -6,7 +6,9 @@
  "order": 18,
  "title_ar": "الهيكل والأبواب والمقاعد والأحزمة",
  "title_en": "Airframe, doors, seats and belts",
- "acs": ["I.G"],
+ "acs": [
+  "I.G"
+ ],
  "level": "beginner",
  "duration_min": 13,
  "objectives_ar": [
@@ -16,58 +18,99 @@
   "أن يربط الأحزمة وأحزمة الكتف بطريقة صحيحة ويحيط الركاب بها.",
   "أن يتصرف بهدوء إن انفتح باب أو نافذة في الطيران."
  ],
+ "objectives_en": [
+  "Describe the structure of the 172S airframe: the strut-braced high wing, the semi-monocoque fuselage and the empennage.",
+  "List what the pilot inspects on the airframe, windshield and doors before flight.",
+  "Explain the hazard of the seat sliding on takeoff and perform the check that it is locked on its rail.",
+  "Fasten the seat belts and shoulder harnesses correctly and brief passengers on them.",
+  "Respond calmly if a door or window opens in flight."
+ ],
  "summary_ar": "كيف بُني هيكل سيسنا 172S وما الذي تفحصه فيه قبل الطيران، وكيف تتأكد من قفل الأبواب والمقعد على سكته وربط الأحزمة، ولماذا لا يكون الباب المفتوح في الجو سبباً للذعر.",
+ "summary_en": "How the Cessna 172S airframe is built and what you inspect on it before flight; how to make sure the doors are latched, the seat is locked on its rail and the belts are fastened; and why a door that opens in the air is no reason to panic.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في لحظة رفع الأنف للإقلاع ينزلق مقعد الطيار فجأة إلى الخلف. يمد الطيار يده ليتمسك بشيء، فيمسك المقود ويشده، فيرتفع الأنف أكثر والطائرة بطيئة قرب الأرض. وفي رحلة أخرى ينفتح الباب الأيمن بعد الإقلاع بصوت عالٍ، فينشغل الطيار به وينسى الطيران. كلا الموقفين يبدأ من فحص بسيط فاته قبل الإقلاع.\n\nيطلب ACS (Area I, Task G) أن تفهم أنظمة طائرتك. نبدأ هنا بالهيكل والمقصورة، معتمدين PHAK الفصل 3 وAFH ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في لحظة رفع الأنف للإقلاع ينزلق مقعد الطيار فجأة إلى الخلف. يمد الطيار يده ليتمسك بشيء، فيمسك المقود ويشده، فيرتفع الأنف أكثر والطائرة بطيئة قرب الأرض. وفي رحلة أخرى ينفتح الباب الأيمن بعد الإقلاع بصوت عالٍ، فينشغل الطيار به وينسى الطيران. كلا الموقفين يبدأ من فحص بسيط فاته قبل الإقلاع.\n\nيطلب ACS (Area I, Task G) أن تفهم أنظمة طائرتك. نبدأ هنا بالهيكل والمقصورة، معتمدين PHAK الفصل 3 وAFH ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "At the moment the nose comes up for takeoff, the pilot's seat suddenly slides backward. The pilot reaches out to hold on to something, grabs the control wheel and pulls it, and the nose rises further while the airplane is slow and close to the ground. On another flight, the right door pops open after takeoff with a loud noise; the pilot becomes absorbed in it and forgets to fly. Both situations begin with a simple check that was missed before takeoff.\n\nThe ACS (Area I, Task G) requires you to understand your airplane's systems. We start here with the airframe and the cabin, relying on Chapter 3 of the PHAK, the AFH and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "بنية الهيكل",
-   "text": "172S طائرة معدنية بجناح عالٍ، تحمله من كل جهة دعامة الجناح التي تنقل جزءاً من حمله إلى جسم الطائرة (Fuselage). داخل الجناح عارضتان رئيسيتان (Spar) أمامية وخلفية تمتدان على طوله، وأضلاع (Rib) تعطيه شكل المقطع، وقشرة معدنية تغطيه، وفيه خزانات الوقود.\n\nجسم الطائرة مبني بطريقة البنية شبه الأحادية القشرة (Semi-monocoque): القشرة تحمل جزءاً من الأحمال، ويساعدها حواجز (Bulkhead) عرضية تحفظ الشكل، ومقويات طولية (Stringer) تمنع القشرة من الالتواء. وفي المقدمة الجدار الناري (Firewall) يفصل المحرك عن المقصورة. وفي الخلف مجموعة الذيل (Empennage): المثبتان ودفتا الارتفاع والاتجاه. وتحت الطائرة جهاز هبوط (Landing gear) ثابت بعجلة أمامية."
+   "heading_en": "Airframe structure",
+   "text": "172S طائرة معدنية بجناح عالٍ، تحمله من كل جهة دعامة الجناح التي تنقل جزءاً من حمله إلى جسم الطائرة (Fuselage). داخل الجناح عارضتان رئيسيتان (Spar) أمامية وخلفية تمتدان على طوله، وأضلاع (Rib) تعطيه شكل المقطع، وقشرة معدنية تغطيه، وفيه خزانات الوقود.\n\nجسم الطائرة مبني بطريقة البنية شبه الأحادية القشرة (Semi-monocoque): القشرة تحمل جزءاً من الأحمال، ويساعدها حواجز (Bulkhead) عرضية تحفظ الشكل، ومقويات طولية (Stringer) تمنع القشرة من الالتواء. وفي المقدمة الجدار الناري (Firewall) يفصل المحرك عن المقصورة. وفي الخلف مجموعة الذيل (Empennage): المثبتان ودفتا الارتفاع والاتجاه. وتحت الطائرة جهاز هبوط (Landing gear) ثابت بعجلة أمامية.",
+   "text_en": "The 172S is a metal high-wing airplane. On each side, a wing strut supports the wing and carries part of its load to the fuselage. Inside the wing are two main spars, a front spar and a rear spar, running along its length; ribs that give it its airfoil shape; and a metal skin that covers it. The wing also holds the fuel tanks.\n\nThe fuselage is built as a semi-monocoque structure: the skin carries part of the loads, helped by transverse bulkheads that keep the shape and longitudinal stringers that keep the skin from buckling. At the front, the firewall separates the engine from the cabin. At the rear is the empennage (tail assembly): the stabilizers, the elevator and the rudder. Under the airplane is fixed landing gear with a nosewheel."
   },
   {
    "type": "diagram",
    "diagram": "semi_monocoque",
-   "caption": "البنية شبه الأحادية القشرة: القشرة والحواجز العرضية والمقويات الطولية تحمل الأحمال معاً."
+   "caption": "البنية شبه الأحادية القشرة: القشرة والحواجز العرضية والمقويات الطولية تحمل الأحمال معاً.",
+   "caption_en": "Semi-monocoque structure: the skin, the transverse bulkheads and the longitudinal stringers carry the loads together."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح وعارضتاه ودعامته وبنية جسم الطائرة",
-   "parts": ["wing", "front_spar", "rear_spar", "wing_rib", "wing_strut", "fuselage", "stringer", "tailcone_bulkhead", "firewall"],
+   "label_en": "Show on the airplane: the wing, its two spars, its strut and the fuselage structure",
+   "parts": [
+    "wing",
+    "front_spar",
+    "rear_spar",
+    "wing_rib",
+    "wing_strut",
+    "fuselage",
+    "stringer",
+    "tailcone_bulkhead",
+    "firewall"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "ما يراه الطيار في الفحص الخارجي",
-   "text": "لا تفكك شيئاً، لكن عينك أداة فحص. ابحث في القشرة عن انبعاجات أو تجاعيد أو شقوق، خصوصاً قرب نقاط تثبيت الدعامتين وجهاز الهبوط والذيل. والمسمار البرشامي الذي حوله أثر داكن قد يدل على حركة في الوصلة. وأي تجاعيد جديدة بعد هبوط قاسٍ تحتاج رأي الصيانة قبل الطيران.\n\nالزجاج الأمامي (Windshield) والنوافذ من مادة بلاستيكية شفافة تخدش بسهولة. نظّفها بالمنظف المناسب وقطعة قماش ناعمة، ولا تمسحها جافة. وابحث عن الشقوق والتشقق الشعري (Crazing) الذي يشوّه الرؤية خصوصاً مقابل الشمس."
+   "heading_en": "What the pilot sees on the exterior inspection",
+   "text": "لا تفكك شيئاً، لكن عينك أداة فحص. ابحث في القشرة عن انبعاجات أو تجاعيد أو شقوق، خصوصاً قرب نقاط تثبيت الدعامتين وجهاز الهبوط والذيل. والمسمار البرشامي الذي حوله أثر داكن قد يدل على حركة في الوصلة. وأي تجاعيد جديدة بعد هبوط قاسٍ تحتاج رأي الصيانة قبل الطيران.\n\nالزجاج الأمامي (Windshield) والنوافذ من مادة بلاستيكية شفافة تخدش بسهولة. نظّفها بالمنظف المناسب وقطعة قماش ناعمة، ولا تمسحها جافة. وابحث عن الشقوق والتشقق الشعري (Crazing) الذي يشوّه الرؤية خصوصاً مقابل الشمس.",
+   "text_en": "You do not take anything apart, but your eyes are an inspection tool. Look for dents, wrinkles or cracks in the skin, especially near the attach points of the struts, the landing gear and the tail. A rivet with a dark stain around it may indicate movement in the joint. Any new wrinkles after a hard landing must be evaluated by maintenance before flight.\n\nThe windshield and windows are made of a clear plastic that scratches easily. Clean them with the proper cleaner and a soft cloth, and never wipe them dry. Look for cracks and for crazing, which distorts your view, especially when you look toward the sun."
   },
   {
    "type": "text",
    "heading": "الأبواب والنوافذ وحجرة الأمتعة",
-   "text": "للمقصورة بابان، أيمن وأيسر، لكل منهما مقبض وقفل، وفي كل باب نافذة تُفتح. ويذكر IM أن النوافذ يمكن فتحها في الطيران حتى {{fact:speed.windows_open_max}}. وخلف المقصورة في الجهة اليسرى باب لحجرة الأمتعة.\n\nفي حجرة الأمتعة منطقتان: الأولى حدها {{fact:bag.area1_max}}، والثانية حدها {{fact:bag.area2_max}}، ومجموعهما لا يتجاوز {{fact:bag.total_max}}. اربط الأمتعة بالحلقات حتى لا تتحرك في الاضطراب أو تعيق الأوامر، وأدخلها في حساب الوزن والاتزان (الدرس P012).\n\nإن انفتح باب في الطيران فالطائرة تبقى قابلة للتحكم، والخطر الحقيقي تشتت الانتباه. يوصي AFH بأن تطير الطائرة أولاً، ولا تفك حزامك لتصل إلى الباب. اتبع إجراء POH، والأسلم غالباً أن تكمل الدائرة وتهبط ثم تغلقه على الأرض."
+   "heading_en": "Doors, windows and the baggage compartment",
+   "text": "للمقصورة بابان، أيمن وأيسر، لكل منهما مقبض وقفل، وفي كل باب نافذة تُفتح. ويذكر IM أن النوافذ يمكن فتحها في الطيران حتى {{fact:speed.windows_open_max}}. وخلف المقصورة في الجهة اليسرى باب لحجرة الأمتعة.\n\nفي حجرة الأمتعة منطقتان: الأولى حدها {{fact:bag.area1_max}}، والثانية حدها {{fact:bag.area2_max}}، ومجموعهما لا يتجاوز {{fact:bag.total_max}}. اربط الأمتعة بالحلقات حتى لا تتحرك في الاضطراب أو تعيق الأوامر، وأدخلها في حساب الوزن والاتزان (الدرس P012).\n\nإن انفتح باب في الطيران فالطائرة تبقى قابلة للتحكم، والخطر الحقيقي تشتت الانتباه. يوصي AFH بأن تطير الطائرة أولاً، ولا تفك حزامك لتصل إلى الباب. اتبع إجراء POH، والأسلم غالباً أن تكمل الدائرة وتهبط ثم تغلقه على الأرض.",
+   "text_en": "The cabin has two doors, left and right, each with a handle and a lock, and each door has a window that opens. The IM states that the windows can be opened in flight up to {{fact:speed.windows_open_max}}. Behind the cabin, on the left side, is the baggage compartment door.\n\nThe baggage compartment has two areas: the first is limited to {{fact:bag.area1_max}} and the second to {{fact:bag.area2_max}}, and together they must not exceed {{fact:bag.total_max}}. Secure the baggage to the tie-down rings so it cannot shift in turbulence or interfere with the controls, and include it in the weight and balance calculation (lesson P012).\n\nIf a door opens in flight, the airplane remains controllable; the real danger is distraction. The AFH recommends that you fly the airplane first and do not unfasten your belt to reach the door. Follow the POH procedure; often the safest course is to complete the traffic pattern, land, and close the door on the ground."
   },
   {
    "type": "text",
    "heading": "المقاعد على السكك",
-   "text": "يتحرك المقعدان الأماميان إلى الأمام والخلف على سكة المقعد (Seat rail)، ويثبتهما مسمار قفل يدخل في ثقب من ثقوب السكة. إن لم يدخل المسمار جيداً، أو كانت الثقوب متآكلة، فقد ينزلق المقعد إلى الخلف عند الإقلاع حين يرتفع الأنف ويدفعك التسارع إلى الخلف.\n\nتتناول نشرة صلاحية من سلطة الطيران الأسترالية هذه المشكلة في طائرات سيسنا: فحص القفل قبل كل طيران، وصيانة السكك، وحالة التعديلات عليها. بعد ضبط مقعدك حاول دفعه إلى الأمام والخلف بجسمك لتتأكد أنه ثابت."
+   "heading_en": "Seats on their rails",
+   "text": "يتحرك المقعدان الأماميان إلى الأمام والخلف على سكة المقعد (Seat rail)، ويثبتهما مسمار قفل يدخل في ثقب من ثقوب السكة. إن لم يدخل المسمار جيداً، أو كانت الثقوب متآكلة، فقد ينزلق المقعد إلى الخلف عند الإقلاع حين يرتفع الأنف ويدفعك التسارع إلى الخلف.\n\nتتناول نشرة صلاحية من سلطة الطيران الأسترالية هذه المشكلة في طائرات سيسنا: فحص القفل قبل كل طيران، وصيانة السكك، وحالة التعديلات عليها. بعد ضبط مقعدك حاول دفعه إلى الأمام والخلف بجسمك لتتأكد أنه ثابت.",
+   "text_en": "The two front seats move forward and aft on the seat rails, and a locking pin that engages one of the holes in the rail holds each seat in place. If the pin is not fully engaged, or the holes are worn, the seat may slide backward on takeoff, when the nose rises and acceleration pushes you back.\n\nAn airworthiness bulletin from Australia's aviation authority addresses this problem in Cessna airplanes: checking the lock before every flight, maintaining the rails, and the status of modifications made to them. After adjusting your seat, try to push it forward and back with your body to make sure it is secure."
   },
   {
    "type": "text",
    "heading": "الأحزمة وأحزمة الكتف",
-   "text": "لكل مقعد في 172S حزام أمان (Safety belt) حول الحوض وحزام كتف (Shoulder harness)، الأمامية والخلفية معاً، وفي بعض الطائرات أحزمة قابلة للنفخ. وتطلب لوائح FAA أحزمة الكتف في كل المقاعد للطائرات الصغيرة المصنوعة بعد تاريخ تحدده اللائحة، ومنها كل 172S. اربط الاثنين للإقلاع والهبوط، واضبطهما حتى يثبتاك دون أن يمنعاك من الوصول إلى كل الأوامر. حزام الكتف يمنع رأسك وصدرك من الاصطدام باللوحة أو بظهر المقعد الأمامي في التوقف المفاجئ. وتفاصيل ربطها تختلف بين الطائرات، فارجع إلى POH طائرتك.\n\nوقبل التشغيل أحِط الركاب: كيف يربطون الأحزمة ويفكونها، وكيف تُفتح الأبواب، وأين يجلسون، وألا يلمسوا الأوامر."
+   "heading_en": "Seat belts and shoulder harnesses",
+   "text": "لكل مقعد في 172S حزام أمان (Safety belt) حول الحوض وحزام كتف (Shoulder harness)، الأمامية والخلفية معاً، وفي بعض الطائرات أحزمة قابلة للنفخ. وتطلب لوائح FAA أحزمة الكتف في كل المقاعد للطائرات الصغيرة المصنوعة بعد تاريخ تحدده اللائحة، ومنها كل 172S. اربط الاثنين للإقلاع والهبوط، واضبطهما حتى يثبتاك دون أن يمنعاك من الوصول إلى كل الأوامر. حزام الكتف يمنع رأسك وصدرك من الاصطدام باللوحة أو بظهر المقعد الأمامي في التوقف المفاجئ. وتفاصيل ربطها تختلف بين الطائرات، فارجع إلى POH طائرتك.\n\nوقبل التشغيل أحِط الركاب: كيف يربطون الأحزمة ويفكونها، وكيف تُفتح الأبواب، وأين يجلسون، وألا يلمسوا الأوامر.",
+   "text_en": "Every seat in the 172S, front and rear alike, has a safety belt across the lap and a shoulder harness, and some airplanes have inflatable restraints. FAA regulations require shoulder harnesses at every seat in small airplanes manufactured after a date set by the regulation, which includes every 172S. Fasten both for takeoff and landing, and adjust them so they hold you firmly without keeping you from reaching all the controls. The shoulder harness keeps your head and chest from striking the panel or the back of the front seat in a sudden stop. Fastening details vary between airplanes, so refer to your airplane's POH.\n\nBefore engine start, brief your passengers: how to fasten and release the belts, how the doors open, where they sit, and that they must not touch the controls."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأبواب والمقاعد وسككها والأحزمة وحجرة الأمتعة والزجاج",
-   "parts": ["cabin_door", "seats_rails", "safety_belts", "baggage_compartment", "windshield", "control_lock"],
+   "label_en": "Show on the airplane: the doors, the seats and their rails, the belts, the baggage compartment and the windshield",
+   "parts": [
+    "cabin_door",
+    "seats_rails",
+    "safety_belts",
+    "baggage_compartment",
+    "windshield",
+    "control_lock"
+   ],
    "mode": "focus"
   },
   {
    "type": "steps",
    "title": "فحص الهيكل والمقصورة (ضمن قائمة POH لطائرتك)",
+   "title_en": "Airframe and cabin check (as part of your airplane's POH checklist)",
    "items": [
     "در حول الطائرة وافحص القشرة والدعامتين ونقاط تثبيتهما والذيل بحثاً عن ضرر.",
     "افحص الزجاج والنوافذ: نظيفة، بلا شقوق.",
@@ -77,97 +120,220 @@
     "اضبط المقعد وتأكد بدفعه أن مسمار القفل داخل في السكة.",
     "اربط حزام الأمان وحزام الكتف، وأحِط الركاب.",
     "قبل الإقلاع تأكد أن البابين مغلقان ومقفلان."
+   ],
+   "items_en": [
+    "Walk around the airplane and inspect the skin, both struts and their attach points, and the tail for damage.",
+    "Check the windshield and windows: clean, no cracks.",
+    "Test both door handles and latches, and close and lock the baggage door.",
+    "Secure the baggage within the limit of each area.",
+    "Remove the control lock and stow it in its place.",
+    "Adjust the seat and push on it to confirm the locking pin is engaged in the rail.",
+    "Fasten the safety belt and shoulder harness, and brief the passengers.",
+    "Before takeoff, confirm that both doors are closed and locked."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مقعد ثابت وباب مقفل",
-   "text": "المقعد المنزلق في الإقلاع قد يقودك إلى سحب المقود وانهيار قرب الأرض، فافحص قفله في كل رحلة، وأبلغ الصيانة عن أي سكة متآكلة. وإن انفتح باب في الجو فلا تنشغل به عن الطيران: حافظ على السرعة والوضع، ثم تصرف حسب POH."
+   "title_en": "A secure seat and a locked door",
+   "text": "المقعد المنزلق في الإقلاع قد يقودك إلى سحب المقود وانهيار قرب الأرض، فافحص قفله في كل رحلة، وأبلغ الصيانة عن أي سكة متآكلة. وإن انفتح باب في الجو فلا تنشغل به عن الطيران: حافظ على السرعة والوضع، ثم تصرف حسب POH.",
+   "text_en": "A seat that slides on takeoff can lead you to pull the control wheel and stall near the ground, so check its lock on every flight and report any worn rail to maintenance. If a door opens in the air, do not let it distract you from flying: maintain airspeed and attitude, then act according to the POH."
   },
   {
    "type": "check",
    "q_ar": "بعد الإقلاع مباشرة انفتح الباب الأيمن وصار الصوت عالياً. ما أولويتك الأولى؟",
-   "a_ar": "أن أطير الطائرة: أحافظ على السرعة والوضع وأكمل الصعود بأمان. الباب لا يمنع التحكم، ولا أفك حزامي لإغلاقه. بعدها أتبع POH، وغالباً أكمل الدائرة وأهبط وأغلقه على الأرض."
+   "q_en": "Right after takeoff, the right door opens and the noise becomes loud. What is your first priority?",
+   "a_ar": "أن أطير الطائرة: أحافظ على السرعة والوضع وأكمل الصعود بأمان. الباب لا يمنع التحكم، ولا أفك حزامي لإغلاقه. بعدها أتبع POH، وغالباً أكمل الدائرة وأهبط وأغلقه على الأرض.",
+   "a_en": "To fly the airplane: maintain airspeed and attitude and continue the climb safely. The door does not prevent control, and I do not unfasten my belt to close it. After that I follow the POH, and usually I complete the traffic pattern, land, and close it on the ground."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "هيكل 172S جناح عالٍ مدعوم وجسم شبه أحادي القشرة، والطيار يفحصه بعينه بحثاً عن الضرر. الأبواب المقفلة، والمقعد الثابت على سكته، والأحزمة المربوطة، والأمتعة المثبتة داخل حدودها، كلها فحوص قصيرة تمنع حوادث كبيرة. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "هيكل 172S جناح عالٍ مدعوم وجسم شبه أحادي القشرة، والطيار يفحصه بعينه بحثاً عن الضرر. الأبواب المقفلة، والمقعد الثابت على سكته، والأحزمة المربوطة، والأمتعة المثبتة داخل حدودها، كلها فحوص قصيرة تمنع حوادث كبيرة. والمرجع POH طائرتك ومدربك.",
+   "text_en": "The 172S airframe is a strut-braced high wing on a semi-monocoque fuselage, and the pilot inspects it by eye for damage. Locked doors, a seat secured on its rail, fastened belts, and baggage secured within its limits are all short checks that prevent serious accidents. The reference is your airplane's POH and your instructor."
   }
  ],
- "key_terms": ["fuselage", "semi_monocoque", "spar", "rib", "stringer", "bulkhead", "firewall", "empennage", "windshield", "crazing", "seat_rail", "safety_belt", "shoulder_harness", "control_lock"],
- "facts_used": ["speed.windows_open_max", "bag.area1_max", "bag.area2_max", "bag.total_max"],
- "parts": ["fuselage", "wing", "front_spar", "rear_spar", "wing_rib", "wing_skin", "wing_strut", "stringer", "tailcone_bulkhead", "firewall", "windshield", "cabin_door", "baggage_compartment", "seats_rails", "safety_belts", "control_lock"],
+ "key_terms": [
+  "fuselage",
+  "semi_monocoque",
+  "spar",
+  "rib",
+  "stringer",
+  "bulkhead",
+  "firewall",
+  "empennage",
+  "windshield",
+  "crazing",
+  "seat_rail",
+  "safety_belt",
+  "shoulder_harness",
+  "control_lock"
+ ],
+ "facts_used": [
+  "speed.windows_open_max",
+  "bag.area1_max",
+  "bag.area2_max",
+  "bag.total_max"
+ ],
+ "parts": [
+  "fuselage",
+  "wing",
+  "front_spar",
+  "rear_spar",
+  "wing_rib",
+  "wing_skin",
+  "wing_strut",
+  "stringer",
+  "tailcone_bulkhead",
+  "firewall",
+  "windshield",
+  "cabin_door",
+  "baggage_compartment",
+  "seats_rails",
+  "safety_belts",
+  "control_lock"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "ماذا يعني أن جسم 172S مبني بطريقة البنية شبه الأحادية القشرة؟",
+   "q_en": "What does it mean that the 172S fuselage is built as a semi-monocoque structure?",
    "choices_ar": [
     "أن القشرة تحمل جزءاً من الأحمال مع حواجز عرضية ومقويات طولية",
     "أن الجسم إطار أنابيب ملحومة مغطى بالقماش",
     "أن القشرة وحدها تحمل كل الأحمال بلا أي هيكل داخلي",
     "أن الجسم مصنوع من قطعة واحدة من المواد المركبة"
    ],
+   "choices_en": [
+    "The skin carries part of the loads together with transverse bulkheads and longitudinal stringers",
+    "The fuselage is a welded tube frame covered with fabric",
+    "The skin alone carries all the loads with no internal structure at all",
+    "The fuselage is made from a single piece of composite material"
+   ],
    "answer": 0,
-   "explain_ar": "في البنية شبه الأحادية القشرة تتعاون القشرة والحواجز والمقويات الطولية في حمل الأحمال. الإطار الأنبوبي بنية مختلفة، والقشرة وحدها بلا هيكل داخلي هي البنية الأحادية القشرة."
+   "explain_ar": "في البنية شبه الأحادية القشرة تتعاون القشرة والحواجز والمقويات الطولية في حمل الأحمال. الإطار الأنبوبي بنية مختلفة، والقشرة وحدها بلا هيكل داخلي هي البنية الأحادية القشرة.",
+   "explain_en": "In a semi-monocoque structure, the skin, the bulkheads and the longitudinal stringers share the loads. A tube frame is a different structure, and a skin alone with no internal structure is a monocoque structure."
   },
   {
    "q_ar": "لماذا يُعد انزلاق مقعد الطيار إلى الخلف أثناء الإقلاع خطراً كبيراً؟",
+   "q_en": "Why is the pilot's seat sliding backward during takeoff a serious hazard?",
    "choices_ar": [
     "لأنه يغيّر مركز الثقل خارج الحدود فوراً",
     "لأنه يغلق صمام الوقود",
     "لأن الطيار قد يشد المقود وهو يتمسك، فيرتفع الأنف والطائرة بطيئة قرب الأرض",
     "لأنه يفصل حزام الكتف تلقائياً"
    ],
+   "choices_en": [
+    "Because it immediately moves the center of gravity outside the limits",
+    "Because it closes the fuel valve",
+    "Because the pilot may pull the control wheel while holding on, so the nose rises while the airplane is slow and near the ground",
+    "Because it automatically releases the shoulder harness"
+   ],
    "answer": 2,
-   "explain_ar": "الطيار المنزلق إلى الخلف يتمسك بالمقود ويسحبه دون قصد، فيرتفع الأنف في أبطأ لحظة وأقربها إلى الأرض، وهذا قد يقود إلى انهيار. لذلك تفحص قفل المقعد في كل رحلة."
+   "explain_ar": "الطيار المنزلق إلى الخلف يتمسك بالمقود ويسحبه دون قصد، فيرتفع الأنف في أبطأ لحظة وأقربها إلى الأرض، وهذا قد يقود إلى انهيار. لذلك تفحص قفل المقعد في كل رحلة.",
+   "explain_en": "A pilot sliding backward holds on to the control wheel and pulls it unintentionally, so the nose rises at the slowest moment, closest to the ground, and this can lead to a stall. That is why you check the seat lock on every flight."
   },
   {
    "q_ar": "انفتح باب المقصورة في الطيران. أي تصرف هو الصحيح؟",
+   "q_en": "The cabin door opens in flight. Which action is correct?",
    "choices_ar": [
     "فك الحزام والميل لإغلاق الباب فوراً",
     "خفض الأنف بحدة لتقليل الضغط على الباب",
     "إيقاف المحرك لتخفيف الصوت",
     "الطيران أولاً بالمحافظة على السرعة والوضع، ثم اتباع POH والهبوط لإغلاقه غالباً"
    ],
+   "choices_en": [
+    "Unfasten your belt and lean over to close the door immediately",
+    "Lower the nose sharply to reduce the pressure on the door",
+    "Shut down the engine to reduce the noise",
+    "Fly the airplane first by maintaining airspeed and attitude, then follow the POH and usually land to close it"
+   ],
    "answer": 3,
-   "explain_ar": "الباب المفتوح لا يمنع التحكم، والخطر الحقيقي تشتت الانتباه. تطير الطائرة أولاً ولا تفك حزامك، ثم تتبع إجراء POH."
+   "explain_ar": "الباب المفتوح لا يمنع التحكم، والخطر الحقيقي تشتت الانتباه. تطير الطائرة أولاً ولا تفك حزامك، ثم تتبع إجراء POH.",
+   "explain_en": "An open door does not prevent control; the real danger is distraction. You fly the airplane first and do not unfasten your belt, then you follow the POH procedure."
   },
   {
    "q_ar": "كيف تنظف الزجاج الأمامي في 172S؟",
+   "q_en": "How do you clean the windshield of a 172S?",
    "choices_ar": [
     "بمسحه جافاً بأي قطعة قماش متاحة",
     "بالمنظف المناسب وقطعة قماش ناعمة، دون مسح جاف",
     "بمنظف الزجاج المنزلي وورق خشن",
     "بالوقود لإزالة الحشرات بسرعة"
    ],
+   "choices_en": [
+    "By wiping it dry with any cloth at hand",
+    "With the proper cleaner and a soft cloth, without wiping it dry",
+    "With household glass cleaner and coarse paper",
+    "With fuel, to remove bugs quickly"
+   ],
    "answer": 1,
-   "explain_ar": "الزجاج من مادة بلاستيكية تخدش بسهولة وقد تتضرر من بعض المواد الكيميائية. المسح الجاف يخدشها، والوقود والمنظفات غير المناسبة قد تسبب التشقق الشعري."
+   "explain_ar": "الزجاج من مادة بلاستيكية تخدش بسهولة وقد تتضرر من بعض المواد الكيميائية. المسح الجاف يخدشها، والوقود والمنظفات غير المناسبة قد تسبب التشقق الشعري.",
+   "explain_en": "The windshield is made of a plastic that scratches easily and can be damaged by some chemicals. Wiping it dry scratches it, and fuel and unsuitable cleaners can cause crazing."
   },
   {
    "q_ar": "وزعت أمتعة ثقيلة على منطقتي الأمتعة. ما الذي يجب أن تتحقق منه؟",
+   "q_en": "You have distributed heavy baggage between the two baggage areas. What must you check?",
    "choices_ar": [
     "أن الوزن الكلي للطائرة فقط تحت الحد",
     "أن الأمتعة كلها في المنطقة الخلفية لأنها أوسع",
     "حد كل منطقة والحد المجموع، وتثبيت الأمتعة، وأثرها على مركز الثقل",
     "ألا تزيد الأمتعة عن وزن راكب واحد"
    ],
+   "choices_en": [
+    "Only that the airplane's total weight is under the limit",
+    "That all the baggage is in the rear area because it is larger",
+    "The limit of each area and the combined limit, that the baggage is secured, and its effect on the center of gravity",
+    "That the baggage does not exceed the weight of one passenger"
+   ],
    "answer": 2,
-   "explain_ar": "لكل منطقة حد، وللمنطقتين حد مجموع، والأمتعة تحرك مركز الثقل إلى الخلف. ويجب تثبيتها حتى لا تتحرك. الوزن الكلي وحده لا يكفي."
+   "explain_ar": "لكل منطقة حد، وللمنطقتين حد مجموع، والأمتعة تحرك مركز الثقل إلى الخلف. ويجب تثبيتها حتى لا تتحرك. الوزن الكلي وحده لا يكفي.",
+   "explain_en": "Each area has its own limit and the two areas have a combined limit, and baggage moves the center of gravity aft. It must also be secured so it cannot shift. The total weight alone is not enough."
   }
  ],
  "sources": [
-  {"id": "ACS", "loc": "Area I, Task G"},
-  {"id": "PHAK", "loc": "Chapter 3"},
-  {"id": "AFH", "loc": "Chapter 2"},
-  {"id": "AFH", "loc": "Chapter 18"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 6"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "CASA-SEAT", "loc": ""},
-  {"id": "CFR91", "loc": "91.205(b)(16); 91.107"}
+  {
+   "id": "ACS",
+   "loc": "Area I, Task G"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 3"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 18"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 6"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "CASA-SEAT",
+   "loc": ""
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.205(b)(16); 91.107"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

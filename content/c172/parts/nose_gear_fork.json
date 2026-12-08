@@ -7,8 +7,11 @@
  "name_ar": "شوكة العجلة الأمامية",
  "name_en": "Nose gear fork",
  "function_ar": "قطعة بذراعين في أسفل الدعامة الأمامية تحمل محور العجلة الأمامية، وتنقل إليها الوزن والتوجيه.",
+ "function_en": "A two-armed part at the bottom of the nose strut that holds the nosewheel axle and passes the weight and the steering to the wheel.",
  "description_ar": "شوكة العجلة الأمامية (Nose gear fork, ATA 32) قطعة بذراعين تمسك محور العجلة الأمامية بينهما، وتُثبت في أسفل الجزء المنزلق من الدعامة الممتصة للصدمات (Shock strut, ATA 32). يصلها ذراع منع الدوران (Torque link) بالجزء العلوي من الدعامة، فيبقيها في اتجاه الدعامة وينقل إليها حركة التوجيه. وحسب دليل المعلومات الإطار الأمامي مقاسه {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}. تحمل الشوكة ثلاثة أحمال: رأسياً من الوزن والهبوط، وجانبياً من الانعطاف والرياح المستعرضة والسحب، ومتكرراً من الاهتزاز والحفر. والحمل المتكرر يصنع التعب المعدني (Metal fatigue): شق صغير يبدأ عند تركيز إجهاد، كزاوية حادة أو حفرة تآكل، ثم ينمو مع كل تحميل. وحين تنكسر الشوكة يسقط الأنف وقد تضرب المروحة الأرض. وذكر بحث سابق تنبيهات من سلطات طيران أجنبية تخص شوكات العجلة الأمامية وأنبوب التوجيه في طائرات سيسنا، ونصها وانطباقها قيد التحقق. مثال من الفحص: طالب يلاحظ خطاً رفيعاً من الصدأ قرب ثقب المحور بدا أثر طلاء، فيُنظف المكان ويُفحص فحصاً غير إتلافي فيتبين أنه شق.",
+ "description_en": "The nose gear fork (ATA 32) is a part with two arms that hold the nosewheel axle between them; it is attached to the bottom of the sliding part of the shock strut (ATA 32). A torque link connects it to the upper part of the strut, keeping it aligned with the strut and passing the steering motion to it. According to the Information Manual, the nose tire size is {{fact:tire.nose_size}} and its pressure is {{fact:tire.nose_pressure}}. The fork carries three kinds of load: vertical loads from the weight and from landings, side loads from turns, crosswinds and towing, and repeated loads from vibration and potholes. Repeated loading produces metal fatigue: a small crack starts at a stress concentration, such as a sharp corner or a corrosion pit, and then grows with every load cycle. When the fork breaks, the nose drops and the propeller may strike the ground. Earlier research mentioned alerts from foreign aviation authorities about nosewheel forks and the steering tube on Cessna airplanes; their text and applicability are pending verification. An inspection example: a student notices a thin line of rust near the axle hole that looked like a paint mark; the area is cleaned and given a nondestructive inspection, which shows that it is a crack.",
  "location_ar": "في أسفل الدعامة الأمامية تحت مقدمة الطائرة، حول العجلة الأمامية.",
+ "location_en": "At the bottom of the nose strut under the front of the airplane, around the nosewheel.",
  "mesh_nodes": [
   "nose_gear_fork"
  ],
@@ -36,10 +39,22 @@
   "ابحث عن آثار اصطدام بالمصدّات تدل على سحب تجاوز حد الانعطاف، وافحص بعدها الشوكة ومنطقة التوجيه كلها.",
   "لا تجلخ شقاً ولا تلحمه؛ الشوكة المتشققة تُستبدل عادة بقطعة معتمدة. وطبّق النشرات وتوجيهات الصلاحية التي تنطبق على الرقم التسلسلي بعد قراءة نصها الأصلي."
  ],
+ "inspection_en": [
+  "Clean the fork first, because mud and grease hide cracks, then inspect it with a magnifying glass and a light.",
+  "Concentrate on the axle holes, the torque link lugs, the places where the cross-section changes, and the edges: a thin rust line or paint cracking running in one direction deserves nondestructive inspection.",
+  "Inspect for corrosion under the paint, distortion, elongation of the bolt holes, and torque link play against the manual's limits.",
+  "Look for signs of contact with the stops that indicate towing past the turn limit, and if you find them, inspect the fork and the whole steering area.",
+  "Do not grind out or weld a crack; a cracked fork is usually replaced with an approved part. Apply the bulletins and airworthiness directives that apply to the serial number after reading their original text."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر إلى الشوكة حول المحور: شق أو خط صدأ أو انحناء يمنع الطيران حتى تراه الصيانة.",
   "افحص الإطار الأمامي: الضغط مناسب، ولا قطوع ولا اهتراء غير منتظم، والغطاء الانسيابي لا يحتك بالإطار.",
   "تجنّب الحفر والدرج السريع على الأرض الوعرة، وأبلغ عن أي اهتزاز للعجلة الأمامية أو اصطدام لها."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, look at the fork around the axle: a crack, a rust line or a bend means no flight until maintenance has seen it.",
+  "Check the nose tire: proper pressure, no cuts and no uneven wear, and the wheel fairing not rubbing on the tire.",
+  "Avoid potholes and fast taxiing on rough ground, and report any nosewheel vibration or impact."
  ],
  "related": [
   "nose_gear_strut",

@@ -6,7 +6,10 @@
  "order": 79,
  "title_ar": "هواء السحب: المرشح والباب البديل",
  "title_en": "Induction air: filter and alternate air",
- "ata": ["71", "71-60"],
+ "ata": [
+  "71",
+  "71-60"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,43 +18,70 @@
   "أن يصف عمل باب الهواء البديل وأثره في القدرة، ومتى ينفتح.",
   "أن يطبّق فحص المرشح والصندوق والباب البديل، ويحدد متى يُستبدل المرشح حسب الحالة والمدة القصوى."
  ],
+ "objectives_en": [
+  "Trace the induction air path in the 172S from the engine cowling inlet to the cylinders.",
+  "Explain why dust wears out the engine, and the effect of a punctured filter or of air bypassing it.",
+  "Describe how the alternate air door works, its effect on power, and when it opens.",
+  "Apply the inspection of the filter, the air box and the alternate air door, and determine when the filter is replaced, on condition and by the maximum interval."
+ ],
  "summary_ar": "نظام السحب في سيسنا 172S: مسار الهواء من مدخل غطاء المحرك عبر المرشح وصندوق الهواء، ولماذا يُبلي الغبار المحرك، وعمل باب الهواء البديل وأثره في القدرة، وطريقة فحص المرشح والباب وموعد استبدال المرشح.",
+ "summary_en": "The induction system of the Cessna 172S: the air path from the engine cowling inlet through the filter and the air box, why dust wears out the engine, how the alternate air door works and its effect on power, and how to inspect the filter and the door and when to replace the filter.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد موسم من العواصف الترابية لاحظ فني في الهنجر أن استهلاك الزيت في إحدى الطائرات ارتفع، وأن الانضغاط في أسطوانتين انخفض. المحرك لم يتعطل فجأة؛ لقد شرب الغبار ببطء من مرشح فيه شق صغير. نظام السحب (Induction system, ATA 71) يبدو بسيطاً، لكنه البوابة التي يدخل منها كل هواء الاحتراق، ومعه كل ما يحمله الهواء. نعتمد هنا كتاب فنيي صيانة المحركات في الفصل الثالث، وPHAK في الفصل السابع، ودليل المعلومات IM في القسمين السابع والثامن، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "بعد موسم من العواصف الترابية لاحظ فني في الهنجر أن استهلاك الزيت في إحدى الطائرات ارتفع، وأن الانضغاط في أسطوانتين انخفض. المحرك لم يتعطل فجأة؛ لقد شرب الغبار ببطء من مرشح فيه شق صغير. نظام السحب (Induction system, ATA 71) يبدو بسيطاً، لكنه البوابة التي يدخل منها كل هواء الاحتراق، ومعه كل ما يحمله الهواء. نعتمد هنا كتاب فنيي صيانة المحركات في الفصل الثالث، وPHAK في الفصل السابع، ودليل المعلومات IM في القسمين السابع والثامن، بكلماتنا.",
+   "text_en": "After a season of dust storms, a technician in the hangar noticed that oil consumption had risen in one of the airplanes and that compression had dropped in two cylinders. The engine did not fail suddenly; it had been slowly ingesting dust through a filter with a small tear in it. The induction system (ATA 71) looks simple, but it is the gateway through which all the combustion air enters, along with everything the air carries. Here we draw on Chapter Three of the Powerplant Handbook, Chapter Seven of the PHAK, and Sections Seven and Eight of the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "مسار الهواء",
-   "text": "حسب وصف دليل المعلومات، يدخل الهواء من فتحة في مقدمة غطاء المحرك السفلي، فيمر في مرشح هواء السحب (Induction air filter, ATA 71)، ثم في صندوق الهواء (Air box, ATA 71) الذي يوجهه إلى جسم الخانق في وحدة التحكم بالوقود والهواء. بعد الوحدة يتوزع الهواء في مجاري السحب إلى أنبوب لكل أسطوانة، وتضيف الفوهة الوقود عند منفذ السحب كما في الدرس E077.\n\nتذكّر الفرق بين موضعين للتسرب: هواء يدخل قبل الوحدة دون أن يمر في المرشح هو هواء غير مرشّح يحمل الغبار؛ وهواء يدخل بعد الوحدة هو هواء غير مقيس يُفقر الخليط. كلاهما عيب، لكن أثرهما مختلف."
+   "heading_en": "The air path",
+   "text": "حسب وصف دليل المعلومات، يدخل الهواء من فتحة في مقدمة غطاء المحرك السفلي، فيمر في مرشح هواء السحب (Induction air filter, ATA 71)، ثم في صندوق الهواء (Air box, ATA 71) الذي يوجهه إلى جسم الخانق في وحدة التحكم بالوقود والهواء. بعد الوحدة يتوزع الهواء في مجاري السحب إلى أنبوب لكل أسطوانة، وتضيف الفوهة الوقود عند منفذ السحب كما في الدرس E077.\n\nتذكّر الفرق بين موضعين للتسرب: هواء يدخل قبل الوحدة دون أن يمر في المرشح هو هواء غير مرشّح يحمل الغبار؛ وهواء يدخل بعد الوحدة هو هواء غير مقيس يُفقر الخليط. كلاهما عيب، لكن أثرهما مختلف.",
+   "text_en": "As the Information Manual describes it, air enters through an opening at the front of the lower engine cowling, passes through the induction air filter, and then through the air box, which directs it to the throttle body in the fuel/air control unit. After the unit, the induction system distributes the air to an intake pipe for each cylinder, and the nozzle adds fuel at the intake port, as in lesson E077.\n\nRemember the difference between two leak locations: air that enters upstream of the unit without passing through the filter is unfiltered air that carries dust; air that enters downstream of the unit is unmetered air that leans the mixture. Both are defects, but their effects are different."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المرشح وصندوق الهواء والباب البديل ووحدة التحكم وأنابيب السحب",
-   "parts": ["induction_air_filter", "air_box", "alternate_air_door", "fuel_air_control_unit", "intake_pipe"],
+   "label_en": "Show on the airplane: the filter, the air box, the alternate air door, the control unit and the intake pipes",
+   "parts": [
+    "induction_air_filter",
+    "air_box",
+    "alternate_air_door",
+    "fuel_air_control_unit",
+    "intake_pipe"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "لماذا يُبلي الغبار المحرك؟",
-   "text": "حبيبات الرمل الدقيقة أقسى من جدار الأسطوانة ومن الحلقات. حين تدخل مع الهواء تعلق في طبقة الزيت فتعمل كورق الصنفرة، وهذا هو البلى الكاشط (Abrasive wear): جدران الأسطوانات تتآكل، والحلقات تفقد إحكامها، وأدلة الصمامات تتسع. النتيجة بعد ساعات طويلة: استهلاك زيت أعلى، وانضغاط أضعف كما في الدرس E067، وعمر أقصر للمحرك. ويظهر الغبار أيضاً في تحليل الزيت (Oil analysis, ATA 79) على شكل ارتفاع في السيليكون، فيكون إنذاراً مبكراً قبل أن تظهر الأرقام في الانضغاط.\n\nلهذا تعامل مع المرشح على أنه قطعة حماية للمحرك كله، لا مجرد إسفنجة في مقدمة الغطاء."
+   "heading_en": "Why does dust wear out the engine?",
+   "text": "حبيبات الرمل الدقيقة أقسى من جدار الأسطوانة ومن الحلقات. حين تدخل مع الهواء تعلق في طبقة الزيت فتعمل كورق الصنفرة، وهذا هو البلى الكاشط (Abrasive wear): جدران الأسطوانات تتآكل، والحلقات تفقد إحكامها، وأدلة الصمامات تتسع. النتيجة بعد ساعات طويلة: استهلاك زيت أعلى، وانضغاط أضعف كما في الدرس E067، وعمر أقصر للمحرك. ويظهر الغبار أيضاً في تحليل الزيت (Oil analysis, ATA 79) على شكل ارتفاع في السيليكون، فيكون إنذاراً مبكراً قبل أن تظهر الأرقام في الانضغاط.\n\nلهذا تعامل مع المرشح على أنه قطعة حماية للمحرك كله، لا مجرد إسفنجة في مقدمة الغطاء.",
+   "text_en": "Fine grains of sand are harder than the cylinder walls and the rings. When they enter with the air, they get caught in the oil film and act like sandpaper; this is abrasive wear: the cylinder walls wear, the rings lose their seal, and the valve guides wear oversize. The result after many hours: higher oil consumption, weaker compression as in lesson E067, and a shorter engine life. Dust also shows up in oil analysis (ATA 79) as a rise in silicon, giving an early warning before it shows up in the compression readings.\n\nThat is why you treat the filter as a protective part for the whole engine, not just a sponge at the front of the cowling."
   },
   {
    "type": "text",
    "heading": "باب الهواء البديل",
-   "text": "ماذا لو انسد المرشح بالجليد أو الثلج أو كيس بلاستيك؟ في صندوق الهواء باب الهواء البديل (Alternate air door, ATA 71). يبقى مغلقاً في التشغيل العادي، فإذا انسد المرشح زاد شفط المحرك خلفه ففتح الباب، فيدخل هواء من داخل غطاء المحرك. يذكر دليل المعلومات أن انفتاح الباب يُنقص القدرة بكامل الخانق بنحو {{fact:induction.alt_air_power_loss}}، لأن هذا الهواء أدفأ وأقل كثافة ولا يستفيد من اندفاع الهواء في المدخل.\n\nالحقن يمنع جليد المكربن، لكنه لا يمنع جليد الارتطام (Impact ice, ATA 71) الذي يتراكم على المدخل والمرشح في الهطول البارد، كما يشرح PHAK. والباب البديل هو الذي يبقي المحرك يتنفس حينها. ولأن الهواء الداخل منه غير مرشّح، فالباب الذي لا يُحكم الغلق يُدخل الغبار في كل تشغيل أرضي."
+   "heading_en": "The alternate air door",
+   "text": "ماذا لو انسد المرشح بالجليد أو الثلج أو كيس بلاستيك؟ في صندوق الهواء باب الهواء البديل (Alternate air door, ATA 71). يبقى مغلقاً في التشغيل العادي، فإذا انسد المرشح زاد شفط المحرك خلفه ففتح الباب، فيدخل هواء من داخل غطاء المحرك. يذكر دليل المعلومات أن انفتاح الباب يُنقص القدرة بكامل الخانق بنحو {{fact:induction.alt_air_power_loss}}، لأن هذا الهواء أدفأ وأقل كثافة ولا يستفيد من اندفاع الهواء في المدخل.\n\nالحقن يمنع جليد المكربن، لكنه لا يمنع جليد الارتطام (Impact ice, ATA 71) الذي يتراكم على المدخل والمرشح في الهطول البارد، كما يشرح PHAK. والباب البديل هو الذي يبقي المحرك يتنفس حينها. ولأن الهواء الداخل منه غير مرشّح، فالباب الذي لا يُحكم الغلق يُدخل الغبار في كل تشغيل أرضي.",
+   "text_en": "What if the filter is blocked by ice, snow or a plastic bag? The air box has an alternate air door. It stays closed in normal operation; if the filter becomes blocked, the engine's suction behind it increases and opens the door, so air enters from inside the engine cowling. The Information Manual states that when the door opens, full-throttle power drops by about {{fact:induction.alt_air_power_loss}}, because this air is warmer and less dense and does not benefit from the ram air effect at the inlet.\n\nInjection prevents carburetor ice, but it does not prevent impact ice, which builds up on the inlet and the filter in cold precipitation, as the PHAK explains. The alternate air door is what keeps the engine breathing then. And because the air that comes in through it is unfiltered, a door that does not close tightly lets dust in on every ground run."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق ودورات المحرك في شريط المؤشرات",
+   "label_en": "Show in the cockpit: the throttle and engine RPM on the indication strip",
    "panel": "nxi",
-   "hotspots": ["throttle", "eis_strip"]
+   "hotspots": [
+    "throttle",
+    "eis_strip"
+   ]
   },
   {
    "type": "steps",
    "title": "فحص المرشح والباب البديل",
+   "title_en": "Inspecting the filter and the alternate air door",
    "items": [
     "افحص المرشح: الثقوب والشقوق والتشوه وتفكك الطبقات وانسداد السطح، وإطاره ومانع تسربه.",
     "تأكد أن المرشح يجلس في مكانه بإحكام، وأن لا فجوة يلتف منها الهواء حوله.",
@@ -60,98 +90,201 @@
     "افحص صندوق الهواء ووصلاته ومشابكه بحثاً عن الشقوق والاحتكاك والبراغي المرتخية.",
     "نظّف المرشح أو استبدله حسب نوعه وتعليمات صانعه ودليل الصيانة، ولا تغسله أو تزيّته إن لم يكن مصمماً لذلك.",
     "سجّل ساعات المرشح، وتأكد أن الاستبدال يتم حسب الحالة دون تجاوز {{fact:filter.induction_max}}، أو أقرب من ذلك في البيئة المغبرة."
+   ],
+   "items_en": [
+    "Inspect the filter: holes, tears, deformation, separating layers and a clogged surface, as well as its frame and its seal.",
+    "Make sure the filter sits tightly in place, with no gap through which air can bypass it.",
+    "Look inside the air box downstream of the filter: dust there means unfiltered air is getting in from somewhere.",
+    "Open the alternate air door by hand: it must move freely and then return and close tightly against its seal, without sticking and without opening at a light touch.",
+    "Inspect the air box, its connections and its clamps for cracks, chafing and loose screws.",
+    "Clean or replace the filter according to its type, its manufacturer's instructions and the maintenance manual, and do not wash or oil it if it is not designed for that.",
+    "Record the filter hours, and make sure it is replaced on condition without exceeding {{fact:filter.induction_max}}, or sooner in a dusty environment."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا شيء يُترك في مجرى الهواء",
-   "text": "لا تشغّل المحرك والمرشح منزوع، ولا تترك قطعة قماش أو أداة أو غطاء حماية في المدخل أو في صندوق الهواء. المحرك يبتلع ما يجده أمامه، وأي جسم غريب يصل إلى الوحدة أو الأسطوانات يعني ضرراً كبيراً. عُدّ أدواتك قبل إغلاق الغطاء."
+   "title_en": "Nothing is left in the airflow path",
+   "text": "لا تشغّل المحرك والمرشح منزوع، ولا تترك قطعة قماش أو أداة أو غطاء حماية في المدخل أو في صندوق الهواء. المحرك يبتلع ما يجده أمامه، وأي جسم غريب يصل إلى الوحدة أو الأسطوانات يعني ضرراً كبيراً. عُدّ أدواتك قبل إغلاق الغطاء.",
+   "text_en": "Do not run the engine with the filter removed, and do not leave a rag, a tool or a protective cover in the inlet or in the air box. The engine swallows whatever it finds in front of it, and any foreign object that reaches the unit or the cylinders means major damage. Count your tools before closing the cowling."
   },
   {
    "type": "text",
    "heading": "أعراض وأسبابها",
-   "text": "دورات ثابتة أقل من المتوقع بكامل الخانق، وهي حسب دليل المعلومات {{fact:engine.static_rpm}}: افحص المرشح شبه المسدود والباب البديل المفتوح قبل أن تتهم المحرك.\n\nارتفاع استهلاك الزيت وهبوط الانضغاط في طائرة تعمل في بيئة مغبرة: افحص المرشح وما بعده، واطلب تحليل الزيت.\n\nوفي العواصف الترابية قلّل التشغيل الأرضي، ولا تُجرِ فحص التشغيل فوق أرض رملية مكشوفة، وغطِّ المدخل بغطائه المعتمد والطائرة واقفة، ثم انزعه قبل التشغيل."
+   "heading_en": "Symptoms and their causes",
+   "text": "دورات ثابتة أقل من المتوقع بكامل الخانق، وهي حسب دليل المعلومات {{fact:engine.static_rpm}}: افحص المرشح شبه المسدود والباب البديل المفتوح قبل أن تتهم المحرك.\n\nارتفاع استهلاك الزيت وهبوط الانضغاط في طائرة تعمل في بيئة مغبرة: افحص المرشح وما بعده، واطلب تحليل الزيت.\n\nوفي العواصف الترابية قلّل التشغيل الأرضي، ولا تُجرِ فحص التشغيل فوق أرض رملية مكشوفة، وغطِّ المدخل بغطائه المعتمد والطائرة واقفة، ثم انزعه قبل التشغيل.",
+   "text_en": "Full-throttle static RPM lower than expected (the Information Manual gives {{fact:engine.static_rpm}}): check for a partly blocked filter and an open alternate air door before you blame the engine.\n\nRising oil consumption and falling compression in an airplane operating in a dusty environment: inspect the filter and what lies downstream of it, and request an oil analysis.\n\nIn dust storms, keep ground running to a minimum, do not do the run-up over exposed sandy ground, and cover the inlet with its approved cover while the airplane is parked, then remove it before starting."
   },
   {
    "type": "check",
    "q_ar": "طائرة تعمل من مطار مغبر، والمرشح سليم، لكنك وجدت غباراً داخل صندوق الهواء بعد المرشح. أين تبحث؟",
-   "a_ar": "عن هواء يلتف حول المرشح: مانع تسرب تالف، أو مرشح لا يجلس في مكانه، أو باب بديل لا يُحكم الغلق، أو شق في الصندوق نفسه."
+   "q_en": "An airplane operates from a dusty airport and its filter is intact, but you found dust inside the air box downstream of the filter. Where do you look?",
+   "a_ar": "عن هواء يلتف حول المرشح: مانع تسرب تالف، أو مرشح لا يجلس في مكانه، أو باب بديل لا يُحكم الغلق، أو شق في الصندوق نفسه.",
+   "a_en": "For air bypassing the filter: a damaged seal, a filter that does not sit in its place, an alternate air door that does not close tightly, or a crack in the box itself."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الهواء يدخل من مقدمة الغطاء عبر المرشح وصندوق الهواء إلى الوحدة ثم الأسطوانات. المرشح يحمي المحرك من البلى الكاشط، والباب البديل يفتح بالشفط إن انسد المرشح، مع نقص في القدرة. افحص المرشح ومانعه، وانظر داخل الصندوق، وتأكد أن الباب يتحرك بحرية ويُحكم الغلق، واستبدل المرشح حسب الحالة ضمن المدة القصوى."
+   "heading_en": "Summary",
+   "text": "الهواء يدخل من مقدمة الغطاء عبر المرشح وصندوق الهواء إلى الوحدة ثم الأسطوانات. المرشح يحمي المحرك من البلى الكاشط، والباب البديل يفتح بالشفط إن انسد المرشح، مع نقص في القدرة. افحص المرشح ومانعه، وانظر داخل الصندوق، وتأكد أن الباب يتحرك بحرية ويُحكم الغلق، واستبدل المرشح حسب الحالة ضمن المدة القصوى.",
+   "text_en": "Air enters at the front of the cowling and passes through the filter and the air box to the unit and then the cylinders. The filter protects the engine from abrasive wear, and the alternate air door opens by suction if the filter is blocked, with a loss of power. Inspect the filter and its seal, look inside the box, make sure the door moves freely and closes tightly, and replace the filter on condition within the maximum interval."
   }
  ],
- "key_terms": ["induction_system", "induction_air_filter", "air_box", "alternate_air_door", "alternate_air", "impact_ice", "induction_icing", "abrasive_wear", "oil_analysis", "static_rpm", "fod"],
- "facts_used": ["induction.alt_air_power_loss", "filter.induction_max", "engine.static_rpm"],
- "parts": ["induction_air_filter", "air_box", "alternate_air_door", "fuel_air_control_unit", "intake_pipe", "cowling_baffling", "cylinder_assembly", "piston_rings"],
- "cockpit": ["throttle", "eis_strip"],
+ "key_terms": [
+  "induction_system",
+  "induction_air_filter",
+  "air_box",
+  "alternate_air_door",
+  "alternate_air",
+  "impact_ice",
+  "induction_icing",
+  "abrasive_wear",
+  "oil_analysis",
+  "static_rpm",
+  "fod"
+ ],
+ "facts_used": [
+  "induction.alt_air_power_loss",
+  "filter.induction_max",
+  "engine.static_rpm"
+ ],
+ "parts": [
+  "induction_air_filter",
+  "air_box",
+  "alternate_air_door",
+  "fuel_air_control_unit",
+  "intake_pipe",
+  "cowling_baffling",
+  "cylinder_assembly",
+  "piston_rings"
+ ],
+ "cockpit": [
+  "throttle",
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "متى ينفتح باب الهواء البديل في 172S؟",
+   "q_en": "When does the alternate air door open in the 172S?",
    "choices_ar": [
     "حين يسحبه الطيار من القمرة قبل كل إقلاع",
     "حين ينسد المرشح فيفتحه شفط المحرك",
     "حين ترتفع حرارة الزيت فوق حدها",
     "في كل خمول على الأرض"
    ],
+   "choices_en": [
+    "When the pilot pulls it from the cockpit before every takeoff",
+    "When the filter is blocked and the engine's suction opens it",
+    "When the oil temperature rises above its limit",
+    "At every idle on the ground"
+   ],
    "answer": 1,
-   "explain_ar": "الباب يبقى مغلقاً ما دام المرشح يمرر الهواء، فإذا انسد زاد الشفط خلفه ففتح الباب وأدخل هواءً من داخل غطاء المحرك."
+   "explain_ar": "الباب يبقى مغلقاً ما دام المرشح يمرر الهواء، فإذا انسد زاد الشفط خلفه ففتح الباب وأدخل هواءً من داخل غطاء المحرك.",
+   "explain_en": "The door stays closed as long as the filter passes air; if the filter becomes blocked, the suction behind it increases and opens the door, letting in air from inside the engine cowling."
   },
   {
    "q_ar": "لماذا يُعدّ المرشح المثقوب خطراً حتى لو بدا المحرك سليماً؟",
+   "q_en": "Why is a punctured filter dangerous even if the engine seems healthy?",
    "choices_ar": [
     "لأنه يرفع استهلاك الوقود فوراً",
     "لأنه يسبب جليد المكربن في محرك الحقن",
     "لأن الغبار الكاشط يُبلي الأسطوانات والحلقات تدريجياً دون عرض واضح في البداية",
     "لأنه يرفع ضغط الزيت"
    ],
+   "choices_en": [
+    "Because it immediately increases fuel consumption",
+    "Because it causes carburetor ice in a fuel-injected engine",
+    "Because abrasive dust gradually wears the cylinders and rings without a clear symptom at first",
+    "Because it raises oil pressure"
+   ],
    "answer": 2,
-   "explain_ar": "الضرر بطيء: استهلاك زيت يرتفع وانضغاط يهبط بعد ساعات طويلة، وتحليل الزيت قد يكشفه مبكراً."
+   "explain_ar": "الضرر بطيء: استهلاك زيت يرتفع وانضغاط يهبط بعد ساعات طويلة، وتحليل الزيت قد يكشفه مبكراً.",
+   "explain_en": "The damage is slow: oil consumption rises and compression falls after many hours, and oil analysis may reveal it early."
   },
   {
    "q_ar": "ما أثر انفتاح باب الهواء البديل بكامل الخانق حسب دليل المعلومات؟",
+   "q_en": "According to the Information Manual, what is the effect of the alternate air door opening at full throttle?",
    "choices_ar": [
     "نقص في القدرة بنحو {{fact:induction.alt_air_power_loss}}",
     "زيادة طفيفة في القدرة لأن الهواء أدفأ",
     "توقف المحرك لأن الهواء غير مرشّح",
     "ارتفاع ضغط الزيت"
    ],
+   "choices_en": [
+    "A loss of power of about {{fact:induction.alt_air_power_loss}}",
+    "A slight increase in power because the air is warmer",
+    "The engine stops because the air is unfiltered",
+    "A rise in oil pressure"
+   ],
    "answer": 0,
-   "explain_ar": "الهواء من داخل الغطاء أدفأ وأقل كثافة ولا يستفيد من اندفاع المدخل، فتنقص القدرة، لكن المحرك يستمر في العمل."
+   "explain_ar": "الهواء من داخل الغطاء أدفأ وأقل كثافة ولا يستفيد من اندفاع المدخل، فتنقص القدرة، لكن المحرك يستمر في العمل.",
+   "explain_en": "Air from inside the cowling is warmer and less dense and does not benefit from the ram air effect at the inlet, so power is reduced, but the engine keeps running."
   },
   {
    "q_ar": "وجدت غباراً ناعماً داخل صندوق الهواء بعد المرشح. ما أول ما تشك فيه؟",
+   "q_en": "You found fine dust inside the air box downstream of the filter. What do you suspect first?",
    "choices_ar": [
     "تسرب وقود من وحدة التحكم",
     "ضبط الخمول",
     "مغناطيس غير مؤرَّض",
     "هواء يلتف حول المرشح من مانع تالف أو باب بديل لا يُحكم الغلق"
    ],
+   "choices_en": [
+    "A fuel leak from the control unit",
+    "The idle adjustment",
+    "An ungrounded magneto",
+    "Air bypassing the filter through a damaged seal or an alternate air door that does not close tightly"
+   ],
    "answer": 3,
-   "explain_ar": "الغبار بعد المرشح يعني أن هواءً دخل دون أن يمر فيه، فابحث عن الطريق الذي التف منه."
+   "explain_ar": "الغبار بعد المرشح يعني أن هواءً دخل دون أن يمر فيه، فابحث عن الطريق الذي التف منه.",
+   "explain_en": "Dust downstream of the filter means air entered without passing through it, so look for the path by which it got around the filter."
   },
   {
    "q_ar": "باب بديل ينفتح بأقل لمسة ولا يعود إلى موضعه. لماذا هذا عيب؟",
+   "q_en": "An alternate air door opens at the slightest touch and does not return to its position. Why is this a defect?",
    "choices_ar": [
     "ليس عيباً، فهذا يسهّل فتحه عند الجليد",
     "لأنه يسبب إغراق المحرك بالوقود",
     "لأنه قد ينفتح في التشغيل العادي فيُدخل هواءً غير مرشّح ويُنقص القدرة",
     "لأنه يرفع حرارة الزيت فقط"
    ],
+   "choices_en": [
+    "It is not a defect; it makes the door easier to open in icing",
+    "Because it floods the engine with fuel",
+    "Because it may open in normal operation, letting in unfiltered air and reducing power",
+    "Because it only raises the oil temperature"
+   ],
    "answer": 2,
-   "explain_ar": "الباب يجب أن يبقى مغلقاً حتى ينسد المرشح فعلاً؛ الباب الرخو يفتح دون حاجة فيمرر الغبار ويُنقص القدرة."
+   "explain_ar": "الباب يجب أن يبقى مغلقاً حتى ينسد المرشح فعلاً؛ الباب الرخو يفتح دون حاجة فيمرر الغبار ويُنقص القدرة.",
+   "explain_en": "The door must stay closed until the filter is actually blocked; a loose door opens when it is not needed, letting dust through and reducing power."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 3"},
-  {"id": "PHAK", "loc": "Chapter 7 (induction systems; induction icing)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "P43D", "loc": "(d)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 3"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (induction systems; induction icing)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

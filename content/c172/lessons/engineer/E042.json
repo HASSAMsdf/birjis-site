@@ -6,7 +6,10 @@
  "order": 42,
  "title_ar": "الذيل وتآكل دفة الارتفاع",
  "title_en": "Empennage and elevator corrosion (ATA 55)",
- "ata": ["55", "27"],
+ "ata": [
+  "55",
+  "27"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,32 +18,54 @@
   "أن يطبّق تسلسلاً لفحص دفة الارتفاع ولسان الموازنة، يشمل فتحات التصريف وأنبوب الالتواء ومحوّلاته والارتخاء والأثقال.",
   "أن يقرر متى يكفي العلاج السطحي ومتى يلزم الاستبدال أو فحص الموازنة."
  ],
+ "objectives_en": [
+  "Describe the components of the 172 empennage and the role of the balance weights in preventing flutter.",
+  "Explain why the elevator corrodes from the inside, and list the causes.",
+  "Apply a sequence for inspecting the elevator and the trim tab, covering the drain holes, the torque tube and its adapters, free play and the weights.",
+  "Decide when surface treatment is enough and when replacement or a balance check is required."
+ ],
  "summary_ar": "بنية مجموعة الذيل في سيسنا 172، ولماذا تتآكل دفة الارتفاع من الداخل بالماء المحبوس والأسطح المتلامسة والمعادن المختلفة، وعند أنبوب الالتواء، وكيف يفحصها المهندس ويعالج ما يجده، ولماذا يرتبط ذلك بالرفرفة وموازنة الأسطح.",
+ "summary_en": "The structure of the Cessna 172 empennage; why the elevator corrodes from the inside through trapped water, faying surfaces and dissimilar metals, and also at the torque tube; how the engineer inspects it and treats what is found; and why this is linked to flutter and control-surface balance.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "دفة الارتفاع (Elevator, ATA 27) هي التي يرفع بها الطيار الأنف ويخفضه في كل إقلاع وهبوط. وهي بنية خفيفة مغلقة، قشرتها رقيقة، وداخلها مكان مناسب لاحتباس الماء.\n\nوحسب بحث سابق قيد التحقق، أصدرت سلطة الطيران المدني الأسترالية (CASA) نشرة صلاحية (AWB 53-006، عام 2007) لطرازات 172 حتى 172N ولطراز 188، عن تآكل شديد في محوّل أنبوب الالتواء (Torque tube, ATA 27) الذي يحرك دفة الارتفاع، يصعب رؤيته في الفحص المعتاد. وأوصت بفحصه بضوء ومرآة، وقد يلزم فك الدفة لرؤيته جيداً. وقد تكون النشرة أُلغيت بعد ذلك، وانطباقها على 172S غير مؤكد. في هذا الدرس نتعلم بنية الذيل، ولماذا تتآكل دفة الارتفاع، وكيف نفحصها."
+   "heading_en": "Why does it matter?",
+   "text": "دفة الارتفاع (Elevator, ATA 27) هي التي يرفع بها الطيار الأنف ويخفضه في كل إقلاع وهبوط. وهي بنية خفيفة مغلقة، قشرتها رقيقة، وداخلها مكان مناسب لاحتباس الماء.\n\nوحسب بحث سابق قيد التحقق، أصدرت سلطة الطيران المدني الأسترالية (CASA) نشرة صلاحية (AWB 53-006، عام 2007) لطرازات 172 حتى 172N ولطراز 188، عن تآكل شديد في محوّل أنبوب الالتواء (Torque tube, ATA 27) الذي يحرك دفة الارتفاع، يصعب رؤيته في الفحص المعتاد. وأوصت بفحصه بضوء ومرآة، وقد يلزم فك الدفة لرؤيته جيداً. وقد تكون النشرة أُلغيت بعد ذلك، وانطباقها على 172S غير مؤكد. في هذا الدرس نتعلم بنية الذيل، ولماذا تتآكل دفة الارتفاع، وكيف نفحصها.",
+   "text_en": "The elevator (ATA 27) is what the pilot uses to raise and lower the nose on every takeoff and landing. It is a light, closed structure with a thin skin, and its interior is a convenient place for water to be trapped.\n\nAccording to earlier research that is still being verified, the Australian Civil Aviation Safety Authority (CASA) issued an airworthiness bulletin (AWB 53-006, in 2007) for the 172 models up to the 172N and for the model 188, about severe corrosion in the adapter of the torque tube that moves the elevator, which is hard to see in a routine inspection. It recommended inspecting it with a light and a mirror, and removing the elevator may be necessary to see it well. The bulletin may have been canceled since, and whether it applies to the 172S is not confirmed. In this lesson we learn the structure of the tail, why the elevator corrodes, and how we inspect it."
   },
   {
    "type": "text",
    "heading": "مكونات مجموعة الذيل",
-   "text": "مجموعة الذيل (Empennage, ATA 55) في 172 سطحان ثابتان وسطحان متحركان. المثبت الأفقي (Horizontal stabilizer, ATA 55) سطح ثابت له عوارض وأضلاع وقشرة، يُثبت بالحواجز الخلفية لمخروط الذيل كما في E041، وخلفه دفة الارتفاع على مفصلات. ودفة الارتفاع نصفان يربطهما عند جذرهما أنبوب الالتواء، فينقل إليهما الحركة بالدوران، ويتصل بكل نصف بمحوّل (Adapter) مثبت فيه. والمثبت العمودي (Vertical stabilizer, ATA 55) سطح ثابت خلفه دفة الاتجاه (Rudder, ATA 27).\n\nوعلى الحافة الخلفية لدفة الارتفاع لسان الموازنة (Trim tab, ATA 27) الذي يحركه الطيار بعجلة الموازنة. وفي طرفي دفة الارتفاع وأعلى دفة الاتجاه امتدادات أمام خط المفصلة فيها أثقال موازنة (Balance weight)، تقرّب مركز ثقل السطح من خط المفصلة. هذه الأثقال تقاوم الرفرفة (Flutter, ATA 55): اهتزاز متصاعد بين القوى الهوائية ومرونة الهيكل قد يكسر السطح بسرعة."
+   "heading_en": "Components of the empennage",
+   "text": "مجموعة الذيل (Empennage, ATA 55) في 172 سطحان ثابتان وسطحان متحركان. المثبت الأفقي (Horizontal stabilizer, ATA 55) سطح ثابت له عوارض وأضلاع وقشرة، يُثبت بالحواجز الخلفية لمخروط الذيل كما في E041، وخلفه دفة الارتفاع على مفصلات. ودفة الارتفاع نصفان يربطهما عند جذرهما أنبوب الالتواء، فينقل إليهما الحركة بالدوران، ويتصل بكل نصف بمحوّل (Adapter) مثبت فيه. والمثبت العمودي (Vertical stabilizer, ATA 55) سطح ثابت خلفه دفة الاتجاه (Rudder, ATA 27).\n\nوعلى الحافة الخلفية لدفة الارتفاع لسان الموازنة (Trim tab, ATA 27) الذي يحركه الطيار بعجلة الموازنة. وفي طرفي دفة الارتفاع وأعلى دفة الاتجاه امتدادات أمام خط المفصلة فيها أثقال موازنة (Balance weight)، تقرّب مركز ثقل السطح من خط المفصلة. هذه الأثقال تقاوم الرفرفة (Flutter, ATA 55): اهتزاز متصاعد بين القوى الهوائية ومرونة الهيكل قد يكسر السطح بسرعة.",
+   "text_en": "The empennage of the 172 consists of two fixed surfaces and two movable surfaces. The horizontal stabilizer is a fixed surface with spars, ribs and skin, attached to the aft bulkheads of the tailcone as in E041, with the elevator behind it on hinges. The elevator is made of two halves joined at their roots by the torque tube, which transmits motion to them by rotating and connects to each half through an adapter fixed in it. The vertical stabilizer is a fixed surface with the rudder behind it.\n\nOn the trailing edge of the elevator is the trim tab, which the pilot moves with the trim wheel. At the tips of the elevator and the top of the rudder are extensions ahead of the hinge line that hold balance weights, which bring the surface's center of gravity closer to the hinge line. These weights resist flutter: a growing oscillation, produced by the interaction of aerodynamic forces and structural flexibility, that can break the surface quickly."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المثبتان ودفتا الارتفاع والاتجاه ولسان الموازنة وحاجز مخروط الذيل",
-   "parts": ["horizontal_stabilizer", "elevator", "elevator_trim_tab", "vertical_stabilizer", "rudder", "tailcone_bulkhead"],
+   "label_en": "Show on the aircraft: the two stabilizers, the elevator and rudder, the trim tab and the tailcone bulkhead",
+   "parts": [
+    "horizontal_stabilizer",
+    "elevator",
+    "elevator_trim_tab",
+    "vertical_stabilizer",
+    "rudder",
+    "tailcone_bulkhead"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "لماذا تتآكل دفة الارتفاع؟",
-   "text": "ما يلي مبادئ عامة للتآكل من الفصل 8 من كتاب فنيي الصيانة العام (GEN) والفصل 6 من AC 43.13، تنطبق على أي سطح رقيق مغلق، وتجتمع كلها في هذا السطح:\n\nالماء: يدخل من فجوات المفصلات والحواف مع المطر والغسيل، ويتكاثف داخلها مع تغيّر الحرارة. إن انسدت فتحات التصريف (Drain hole) بالغبار أو الطلاء بقي الماء في أسفلها.\n\nالأسطح المتلامسة (Faying surface): حيث تلتقي القشرة بالأضلاع والعارضة، تبقى الرطوبة محبوسة في الفجوة الضيقة.\n\nالمعادن المختلفة: أثقال الموازنة وبراغي المفصلات ليست من الألومنيوم، فإن تلف العازل بينها وبين القشرة بدأ التآكل الغلفاني (Galvanic corrosion, ATA 51).\n\nوالتآكل الخيطي (Filiform corrosion, ATA 51) تحت الطلاء يظهر خيوطاً دقيقة تتقدم من حواف البرشام والوصلات.\n\nأما أنبوب الالتواء ومحوّلاته عند جذر الدفة فموضع مستقل: هو ما خصّته نشرة CASA في الطرازات الأقدم، ويختفي عن النظر المباشر، فيحتاج فحصاً خاصاً."
+   "heading_en": "Why does the elevator corrode?",
+   "text": "ما يلي مبادئ عامة للتآكل من الفصل 8 من كتاب فنيي الصيانة العام (GEN) والفصل 6 من AC 43.13، تنطبق على أي سطح رقيق مغلق، وتجتمع كلها في هذا السطح:\n\nالماء: يدخل من فجوات المفصلات والحواف مع المطر والغسيل، ويتكاثف داخلها مع تغيّر الحرارة. إن انسدت فتحات التصريف (Drain hole) بالغبار أو الطلاء بقي الماء في أسفلها.\n\nالأسطح المتلامسة (Faying surface): حيث تلتقي القشرة بالأضلاع والعارضة، تبقى الرطوبة محبوسة في الفجوة الضيقة.\n\nالمعادن المختلفة: أثقال الموازنة وبراغي المفصلات ليست من الألومنيوم، فإن تلف العازل بينها وبين القشرة بدأ التآكل الغلفاني (Galvanic corrosion, ATA 51).\n\nوالتآكل الخيطي (Filiform corrosion, ATA 51) تحت الطلاء يظهر خيوطاً دقيقة تتقدم من حواف البرشام والوصلات.\n\nأما أنبوب الالتواء ومحوّلاته عند جذر الدفة فموضع مستقل: هو ما خصّته نشرة CASA في الطرازات الأقدم، ويختفي عن النظر المباشر، فيحتاج فحصاً خاصاً.",
+   "text_en": "The following are general corrosion principles from chapter 8 of the Aviation Maintenance Technician Handbook—General (GEN) and chapter 6 of AC 43.13. They apply to any thin, closed surface, and all of them come together in this one:\n\nWater: it enters through the gaps at the hinges and edges with rain and washing, and condenses inside as the temperature changes. If the drain holes are blocked with dust or paint, the water stays at the bottom.\n\nFaying surfaces: where the skin meets the ribs and the spar, moisture stays trapped in the narrow gap.\n\nDissimilar metals: the balance weights and hinge bolts are not aluminum, so if the insulation between them and the skin is damaged, galvanic corrosion (ATA 51) begins.\n\nFiliform corrosion under the paint shows as fine threads advancing from the edges of rivets and joints.\n\nThe torque tube and its adapters at the root of the elevator are a separate location: this is what the CASA bulletin singled out in the older models, and it is hidden from direct view, so it needs a special inspection."
   },
   {
    "type": "steps",
    "title": "فحص دفة الارتفاع ومجموعة الذيل",
+   "title_en": "Inspecting the elevator and the empennage",
    "items": [
     "من الخارج: ابحث عن انتفاخ الطلاء، والمسحوق الأبيض على صفوف البرشام، والبرشام المرتخي، والانبعاجات.",
     "تأكد أن فتحات التصريف مفتوحة. وإن خرج ماء عند تحريك السطح فهذا دليل على أن الماء يدخله ويبقى فيه.",
@@ -49,39 +74,62 @@
     "افحص المفصلات وبراغيها وجلبها، وقِس الارتخاء (Free play, ATA 27) في دفة الارتفاع ولسان الموازنة مقابل حدود الدليل.",
     "تأكد أن أثقال الموازنة مثبتة وسليمة، وأن المصدّات والكابلات وأذرعها سليمة.",
     "حرّك الأسطح من القمرة وزميلك يراقب: الاتجاه، والوصول إلى المصدّات، وتطابق حركة عجلة الموازنة مع اللسان ومؤشره."
+   ],
+   "items_en": [
+    "From the outside: look for blistered paint, white powder on the rivet rows, loose rivets and dents.",
+    "Make sure the drain holes are open. If water comes out when you move the surface, that is evidence that water gets in and stays inside.",
+    "Look inside through the openings the manual allows, with a borescope (ATA 20) and lighting, especially at the spar and ribs and around the balance weights.",
+    "Inspect the torque tube and its adapters at the root of the two elevator halves with a strong light and an inspection mirror: look for corrosion powder, pitting and cracks at the joints and bolts. If you cannot see clearly, removing the elevator according to the maintenance manual may be necessary.",
+    "Inspect the hinges, their bolts and bushings, and measure the free play of the elevator and the trim tab against the manual's limits.",
+    "Make sure the balance weights are secure and undamaged, and that the stops, the cables and their arms are in good condition.",
+    "Move the surfaces from the cockpit while a colleague watches: check the direction of travel, that each surface reaches its stops, and that the trim wheel movement agrees with the tab and its indicator."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة التحكم وعجلة الموازنة ومؤشرها لفحص حركة دفة الارتفاع ولسانها",
+   "label_en": "Show in the cockpit: the control wheel, the trim wheel and its indicator, to check the movement of the elevator and its tab",
    "panel": "nxi",
-   "hotspots": ["control_wheel", "trim_wheel_indicator"]
+   "hotspots": [
+    "control_wheel",
+    "trim_wheel_indicator"
+   ]
   },
   {
    "type": "text",
    "heading": "بعد العثور على التآكل",
-   "text": "التآكل السطحي الخفيف يُزال ويُعالج حسب الدليل والفصل 6 من AC 43.13، ثم يُحمى المعدن ويُعاد طلاؤه. أما التآكل الذي ترك نقراً عميقة أو أنقص سماكة العارضة أو الأضلاع فوق حدود الدليل، فيُعالج باستبدال الجزء أو بإصلاح ببيانات معتمدة.\n\nوتذكّر: أي إصلاح أو طلاء في سطح تحكم يغيّر توزيع وزنه، فيجب بعده فحص موازنته حسب الدليل قبل الطيران، كما في E046."
+   "heading_en": "After finding corrosion",
+   "text": "التآكل السطحي الخفيف يُزال ويُعالج حسب الدليل والفصل 6 من AC 43.13، ثم يُحمى المعدن ويُعاد طلاؤه. أما التآكل الذي ترك نقراً عميقة أو أنقص سماكة العارضة أو الأضلاع فوق حدود الدليل، فيُعالج باستبدال الجزء أو بإصلاح ببيانات معتمدة.\n\nوتذكّر: أي إصلاح أو طلاء في سطح تحكم يغيّر توزيع وزنه، فيجب بعده فحص موازنته حسب الدليل قبل الطيران، كما في E046.",
+   "text_en": "Light surface corrosion is removed and treated according to the manual and chapter 6 of AC 43.13, and then the metal is protected and repainted. Corrosion that has left deep pits or has reduced the thickness of the spar or ribs beyond the manual's limits is dealt with by replacing the part or by a repair with approved data.\n\nRemember: any repair or painting of a control surface changes its weight distribution, so its balance must then be checked according to the manual before flight, as in E046."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الرفرفة لا تعطي إنذاراً",
-   "text": "لسان موازنة مرتخٍ، أو دفة ارتفاع خرجت موازنتها عن الحدود، قد يدخلان في رفرفة سريعة تكسر السطح. لا تعِد الطائرة إلى الخدمة إذا تجاوز الارتخاء حدود الدليل، ولا بعد إصلاح سطح تحكم أو طلائه دون فحص موازنته. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "Flutter gives no warning",
+   "text": "لسان موازنة مرتخٍ، أو دفة ارتفاع خرجت موازنتها عن الحدود، قد يدخلان في رفرفة سريعة تكسر السطح. لا تعِد الطائرة إلى الخدمة إذا تجاوز الارتخاء حدود الدليل، ولا بعد إصلاح سطح تحكم أو طلائه دون فحص موازنته. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "A loose trim tab, or an elevator whose balance is out of limits, may go into rapid flutter that breaks the surface. Do not return the aircraft to service if the free play exceeds the manual's limits, nor after repairing or painting a control surface without checking its balance. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "خرج قليل من الماء من فتحة تصريف دفة الارتفاع حين حرّكتها بعد غسيل الطائرة. هل هذا مطمئن؟",
-   "a_ar": "يعني أن الفتحة مفتوحة، وهذا جيد، لكنه يذكّر بأن الماء يدخل هذا السطح. أتأكد أن كل الفتحات مفتوحة، وأنظر إلى الداخل عند العارضة والأضلاع بحثاً عن التآكل، خصوصاً إن كانت الطائرة تقف في العراء."
+   "q_en": "A little water came out of the elevator drain hole when you moved it after the aircraft was washed. Is this reassuring?",
+   "a_ar": "يعني أن الفتحة مفتوحة، وهذا جيد، لكنه يذكّر بأن الماء يدخل هذا السطح. أتأكد أن كل الفتحات مفتوحة، وأنظر إلى الداخل عند العارضة والأضلاع بحثاً عن التآكل، خصوصاً إن كانت الطائرة تقف في العراء.",
+   "a_en": "It means the hole is open, which is good, but it is a reminder that water gets into this surface. I make sure all the holes are open, and I look inside at the spar and ribs for corrosion, especially if the aircraft is parked outdoors."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الحكم على دفة الارتفاع من مظهرها الخارجي فقط.\n\nثانياً: سد فتحات التصريف بالطلاء أو الشريط أثناء الطلاء.\n\nثالثاً: إهمال ارتخاء لسان الموازنة لأنه «صغير».\n\nرابعاً: طلاء سطح التحكم أو إصلاحه دون فحص موازنته.\n\nخامساً: نسيان أنبوب الالتواء ومحوّلاته لأنها مخفية عند جذر الدفة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الحكم على دفة الارتفاع من مظهرها الخارجي فقط.\n\nثانياً: سد فتحات التصريف بالطلاء أو الشريط أثناء الطلاء.\n\nثالثاً: إهمال ارتخاء لسان الموازنة لأنه «صغير».\n\nرابعاً: طلاء سطح التحكم أو إصلاحه دون فحص موازنته.\n\nخامساً: نسيان أنبوب الالتواء ومحوّلاته لأنها مخفية عند جذر الدفة.",
+   "text_en": "First: judging the elevator by its external appearance only.\n\nSecond: blocking the drain holes with paint or tape during painting.\n\nThird: ignoring trim tab free play because it is “small”.\n\nFourth: painting or repairing a control surface without checking its balance.\n\nFifth: forgetting the torque tube and its adapters because they are hidden at the root of the elevator."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مجموعة الذيل في 172 مثبتان ودفتان ولسان موازنة، وأثقال الموازنة تقاوم الرفرفة. دفة الارتفاع تتآكل من الداخل بالماء المحبوس والأسطح المتلامسة والمعادن المختلفة. راقب فتحات التصريف، وانظر إلى الداخل بالمنظار، وافحص أنبوب الالتواء ومحوّلاته بضوء ومرآة، وقِس الارتخاء، ولا تعِد سطحاً مُصلحاً أو مطلياً دون فحص موازنته."
+   "heading_en": "Summary",
+   "text": "مجموعة الذيل في 172 مثبتان ودفتان ولسان موازنة، وأثقال الموازنة تقاوم الرفرفة. دفة الارتفاع تتآكل من الداخل بالماء المحبوس والأسطح المتلامسة والمعادن المختلفة. راقب فتحات التصريف، وانظر إلى الداخل بالمنظار، وافحص أنبوب الالتواء ومحوّلاته بضوء ومرآة، وقِس الارتخاء، ولا تعِد سطحاً مُصلحاً أو مطلياً دون فحص موازنته.",
+   "text_en": "The 172 empennage consists of two stabilizers, two control surfaces and a trim tab, and the balance weights resist flutter. The elevator corrodes from the inside through trapped water, faying surfaces and dissimilar metals. Watch the drain holes, look inside with the borescope, inspect the torque tube and its adapters with a light and a mirror, measure the free play, and do not return a repaired or painted surface to service without checking its balance."
   }
  ],
  "key_terms": [
@@ -100,81 +148,154 @@
   "borescope"
  ],
  "facts_used": [],
- "parts": ["horizontal_stabilizer", "elevator", "elevator_trim_tab", "vertical_stabilizer", "rudder", "tailcone_bulkhead", "control_cable", "trim_wheel_indicator", "control_wheel"],
- "cockpit": ["control_wheel", "trim_wheel_indicator"],
+ "parts": [
+  "horizontal_stabilizer",
+  "elevator",
+  "elevator_trim_tab",
+  "vertical_stabilizer",
+  "rudder",
+  "tailcone_bulkhead",
+  "control_cable",
+  "trim_wheel_indicator",
+  "control_wheel"
+ ],
+ "cockpit": [
+  "control_wheel",
+  "trim_wheel_indicator"
+ ],
  "quiz": [
   {
    "q_ar": "ما وظيفة أثقال الموازنة في دفة الارتفاع؟",
+   "q_en": "What is the function of the balance weights in the elevator?",
    "choices_ar": [
     "زيادة قوة الرفع على الذيل",
     "تقريب مركز ثقل السطح من خط المفصلة لمقاومة الرفرفة",
     "تثبيت الطائرة على الأرض في الريح",
     "تعويض وزن الطلاء الجديد تلقائياً"
    ],
+   "choices_en": [
+    "To increase the lift on the tail",
+    "To bring the surface's center of gravity closer to the hinge line to resist flutter",
+    "To hold the aircraft on the ground in the wind",
+    "To compensate for the weight of new paint automatically"
+   ],
    "answer": 1,
-   "explain_ar": "السطح الذي يقع مركز ثقله بعيداً خلف خط المفصلة يميل إلى الرفرفة. الأثقال أمام المفصلة تعيد توازنه. ولا تعوّض الطلاء الجديد تلقائياً، لذلك يُفحص التوازن بعد الطلاء."
+   "explain_ar": "السطح الذي يقع مركز ثقله بعيداً خلف خط المفصلة يميل إلى الرفرفة. الأثقال أمام المفصلة تعيد توازنه. ولا تعوّض الطلاء الجديد تلقائياً، لذلك يُفحص التوازن بعد الطلاء.",
+   "explain_en": "A surface whose center of gravity lies far behind the hinge line tends to flutter. The weights ahead of the hinge restore its balance. They do not compensate for new paint automatically, which is why the balance is checked after painting."
   },
   {
    "q_ar": "أي مما يلي سبب رئيسي لبقاء الماء داخل دفة الارتفاع؟",
+   "q_en": "Which of the following is a main reason for water staying inside the elevator?",
    "choices_ar": [
     "قوة الرفع على الذيل",
     "تشغيل المحرك بقدرة عالية",
     "حركة عجلة الموازنة",
     "فتحات التصريف المسدودة بالغبار أو الطلاء"
    ],
+   "choices_en": [
+    "The lift on the tail",
+    "Running the engine at high power",
+    "Movement of the trim wheel",
+    "Drain holes blocked with dust or paint"
+   ],
    "answer": 3,
-   "explain_ar": "الماء يدخل السطح مع المطر والغسيل والتكاثف، وفتحات التصريف هي طريق خروجه. إن انسدت بقي في أسفل السطح وبدأ التآكل."
+   "explain_ar": "الماء يدخل السطح مع المطر والغسيل والتكاثف، وفتحات التصريف هي طريق خروجه. إن انسدت بقي في أسفل السطح وبدأ التآكل.",
+   "explain_en": "Water enters the surface with rain, washing and condensation, and the drain holes are its way out. If they are blocked, it stays at the bottom of the surface and corrosion begins."
   },
   {
    "q_ar": "وجدت ارتخاء لسان الموازنة أكبر من حد الدليل. ما الصحيح؟",
+   "q_en": "You found the trim tab free play greater than the manual's limit. What is correct?",
    "choices_ar": [
     "يُسجَّل ويُراقب في الفحص القادم",
     "يُعوَّض بشد كابلات الموازنة أكثر من قيمتها",
     "لا تعاد الطائرة إلى الخدمة حتى يُصلح، لأن الارتخاء قد يسبب الرفرفة",
     "يُطلى اللسان لتقويته"
    ],
+   "choices_en": [
+    "It is recorded and monitored at the next inspection",
+    "It is compensated for by tensioning the trim cables beyond their specified tension",
+    "The aircraft is not returned to service until it is repaired, because free play can cause flutter",
+    "The tab is painted to strengthen it"
+   ],
    "answer": 2,
-   "explain_ar": "ارتخاء لسان الموازنة فوق الحد من أسباب الرفرفة المعروفة. يُصلح بإصلاح سببه، كالمفصلات والجلب والوصلات، حسب الدليل، لا بشد الكابلات فوق قيمتها."
+   "explain_ar": "ارتخاء لسان الموازنة فوق الحد من أسباب الرفرفة المعروفة. يُصلح بإصلاح سببه، كالمفصلات والجلب والوصلات، حسب الدليل، لا بشد الكابلات فوق قيمتها.",
+   "explain_en": "Trim tab free play beyond the limit is one of the known causes of flutter. It is corrected by repairing its cause, such as the hinges, bushings and connections, according to the manual, not by tensioning the cables beyond their specified tension."
   },
   {
    "q_ar": "ما التآكل الذي يظهر خيوطاً دقيقة تحت الطلاء تتقدم من حواف البرشام؟",
+   "q_en": "Which corrosion shows as fine threads under the paint advancing from the edges of rivets?",
    "choices_ar": [
     "التآكل الخيطي",
     "التآكل الاحتكاكي",
     "التآكل بين الحبيبي",
     "التشقق الشعري"
    ],
+   "choices_en": [
+    "Filiform corrosion",
+    "Fretting corrosion",
+    "Intergranular corrosion",
+    "Crazing"
+   ],
    "answer": 0,
-   "explain_ar": "التآكل الخيطي يبدأ من حافة في الطلاء ويتقدم تحته خيوطاً. الاحتكاكي مسحوق داكن عند الوصلات، والبين حبيبي داخل المعدن، والتشقق الشعري عيب في البلاستيك."
+   "explain_ar": "التآكل الخيطي يبدأ من حافة في الطلاء ويتقدم تحته خيوطاً. الاحتكاكي مسحوق داكن عند الوصلات، والبين حبيبي داخل المعدن، والتشقق الشعري عيب في البلاستيك.",
+   "explain_en": "Filiform corrosion starts from an edge in the paint and advances under it as threads. Fretting corrosion is a dark powder at joints, intergranular corrosion is inside the metal, and crazing is a defect in plastic."
   },
   {
    "q_ar": "أعيد طلاء دفة الارتفاع كاملة بعد إزالة تآكل. ما الخطوة اللازمة قبل الطيران؟",
+   "q_en": "The whole elevator was repainted after corrosion was removed. What step is required before flight?",
    "choices_ar": [
     "قياس ضغط الإطارات",
     "فحص موازنة السطح حسب الدليل",
     "تحديث وزن الطائرة دون أي فحص للسطح",
     "لا شيء ما دام الطلاء متجانساً"
    ],
+   "choices_en": [
+    "Checking the tire pressure",
+    "Checking the balance of the surface according to the manual",
+    "Updating the aircraft weight without any check of the surface",
+    "Nothing, as long as the paint is even"
+   ],
    "answer": 1,
-   "explain_ar": "الطلاء يضيف وزناً خلف خط المفصلة غالباً، فيغيّر موازنة السطح. فحص الموازنة حسب الدليل يسبق الطيران مهما بدا الطلاء متجانساً."
+   "explain_ar": "الطلاء يضيف وزناً خلف خط المفصلة غالباً، فيغيّر موازنة السطح. فحص الموازنة حسب الدليل يسبق الطيران مهما بدا الطلاء متجانساً.",
+   "explain_en": "Paint adds weight, mostly behind the hinge line, so it changes the balance of the surface. The balance check according to the manual comes before flight, no matter how even the paint looks."
   },
   {
    "q_ar": "تريد فحص أنبوب الالتواء ومحوّلاته عند جذر دفة الارتفاع، والقشرة من الخارج تبدو سليمة. ما الأسلوب المناسب؟",
+   "q_en": "You want to inspect the torque tube and its adapters at the root of the elevator, and the skin looks undamaged from the outside. What is the appropriate method?",
    "choices_ar": [
     "الاكتفاء بمظهر القشرة، فالتآكل يظهر عليها دائماً",
     "تحريك عجلة الموازنة والاستماع إلى الصوت فقط",
     "ضوء قوي ومرآة فحص، وفك الدفة حسب الدليل إن لم تتضح الرؤية",
     "رش مانع تآكل على المنطقة دون فحصها"
    ],
+   "choices_en": [
+    "Rely on the appearance of the skin, since corrosion always shows on it",
+    "Only move the trim wheel and listen to the sound",
+    "A strong light and an inspection mirror, and removing the elevator according to the manual if you cannot see clearly",
+    "Spray a corrosion inhibitor on the area without inspecting it"
+   ],
    "answer": 2,
-   "explain_ar": "هذه المنطقة مخفية عند جذر الدفة، والتآكل فيها قد لا يظهر على القشرة. الضوء والمرآة يكشفان ما لا يُرى مباشرة، وفك الدفة يلزم أحياناً للرؤية الكاملة. ورش المانع دون فحص يخفي المشكلة ولا يعالجها."
+   "explain_ar": "هذه المنطقة مخفية عند جذر الدفة، والتآكل فيها قد لا يظهر على القشرة. الضوء والمرآة يكشفان ما لا يُرى مباشرة، وفك الدفة يلزم أحياناً للرؤية الكاملة. ورش المانع دون فحص يخفي المشكلة ولا يعالجها.",
+   "explain_en": "This area is hidden at the root of the elevator, and corrosion there may not show on the skin. The light and the mirror reveal what cannot be seen directly, and removing the elevator is sometimes needed for a full view. Spraying the inhibitor without an inspection hides the problem and does not treat it."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "AC43.13", "loc": "Chapter 6"},
-  {"id": "GEN", "loc": "Chapter 8"},
-  {"id": "CASA-53", "loc": "AWB 53-006 Issue 1"}
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "CASA-53",
+   "loc": "AWB 53-006 Issue 1"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -15,21 +15,33 @@
   "أن يطبّق التوجه المباشر إلى نقطة في الخطة أو إلى أقرب مطار عند التحويل.",
   "أن يميّز مصدر الملاحة على مؤشر انحراف المسار ويتجنب الأخطاء الشائعة في استعمال النظام."
  ],
+ "objectives_en": [
+  "Explain the relationship between planning the flight on the chart and the flight plan entered in the navigation system.",
+  "Enter a simple flight plan, review it and correct a wrong waypoint in it with the bezel knobs and keys.",
+  "Apply Direct-To to a waypoint in the plan or to the nearest airport when diverting.",
+  "Identify the navigation source on the course deviation indicator and avoid the common mistakes in using the system."
+ ],
  "summary_ar": "كيف تنقل خطة رحلتك من الخريطة إلى نظام الملاحة في سيسنا 172S بنمط G1000 NXi: إدخال نقاط الطريق ومراجعتها، والتوجه المباشر إلى نقطة أو إلى أقرب مطار، ومصدر الملاحة على مؤشر انحراف المسار، وأخطاء شائعة تجعل الخط الأرجواني مضللاً.",
+ "summary_en": "How to transfer your flight plan from the chart to the navigation system in a Cessna 172S with the G1000 NXi: entering and reviewing waypoints, going Direct-To a waypoint or the nearest airport, the navigation source on the course deviation indicator, and common mistakes that make the magenta line misleading.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "أنت في رحلة عبر البلاد، ويطلب منك المراقب أن تتوجه مباشرة إلى نقطة في مسارك، أو ترى سحباً أمامك فتقرر التحويل إلى مطار قريب. الطيار الذي يعرف صفحة الخطة ومفتاح التوجه المباشر ينجز ذلك في ثوانٍ وعيناه إلى الخارج أغلب الوقت. والطيار الذي لا يعرفهما يحني رأسه فوق الشاشة ويضغط أزراراً كثيرة، والطائرة تطير وحدها.\n\nلكن تذكّر من البداية: الشاشة تنفذ خطتك، ولا تضعها عنك."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "أنت في رحلة عبر البلاد، ويطلب منك المراقب أن تتوجه مباشرة إلى نقطة في مسارك، أو ترى سحباً أمامك فتقرر التحويل إلى مطار قريب. الطيار الذي يعرف صفحة الخطة ومفتاح التوجه المباشر ينجز ذلك في ثوانٍ وعيناه إلى الخارج أغلب الوقت. والطيار الذي لا يعرفهما يحني رأسه فوق الشاشة ويضغط أزراراً كثيرة، والطائرة تطير وحدها.\n\nلكن تذكّر من البداية: الشاشة تنفذ خطتك، ولا تضعها عنك.",
+   "text_en": "You are on a cross-country flight, and the controller asks you to proceed direct to a waypoint on your route, or you see clouds ahead and decide to divert to a nearby airport. A pilot who knows the flight plan page and the Direct-To key does this in seconds, with eyes outside most of the time. A pilot who does not know them bends over the display pressing many buttons while the airplane is left to fly itself.\n\nBut remember from the start: the display carries out your plan; it does not make it for you."
   },
   {
    "type": "text",
    "heading": "الخطة تبدأ على الخريطة",
-   "text": "التخطيط كما يشرحه PHAK في فصل الملاحة يبدأ بالخريطة: تختار المسار، وتحدد نقاط التفتيش المرئية، وتراجع المجالات الجوية والتضاريس والطقس، وتحسب الوقود من الوقود القابل للاستعمال {{fact:fuel.usable}} لا من السعة الكلية، وتملأ سجل الملاحة.\n\nبعدها تنقل المسار إلى نظام الملاحة. خطة الرحلة (Flight plan) فيه قائمة مرتبة من نقاط الطريق (Waypoint): مطارات، ومحطات VOR، وتقاطعات، ونقاط يصنعها المستخدم. يرسم النظام خطاً بين كل نقطتين على الخريطة المتحركة (Moving map)، ويلوّن الجزء النشط من المسار (Active leg) بالأرجواني، ويعرض لكل جزء المسار المطلوب (Desired track, DTK) والمسافة والزمن المقدر.\n\nالنقاط كلها من قاعدة بيانات الملاحة (Navigation database)، ولها فترة صلاحية. عند تشغيل الأجهزة تعرض الشاشة متعددة الوظائف (Multi-Function Display, MFD) صفحة القاعدة، فتراجع تواريخها قبل أن تضغط ENT. ونظام تحديد الموقع الذي يحسب موقعك هو النظام العالمي لتحديد المواقع (Global Positioning System, GPS, ATA 34)."
+   "heading_en": "The plan starts on the chart",
+   "text": "التخطيط كما يشرحه PHAK في فصل الملاحة يبدأ بالخريطة: تختار المسار، وتحدد نقاط التفتيش المرئية، وتراجع المجالات الجوية والتضاريس والطقس، وتحسب الوقود من الوقود القابل للاستعمال {{fact:fuel.usable}} لا من السعة الكلية، وتملأ سجل الملاحة.\n\nبعدها تنقل المسار إلى نظام الملاحة. خطة الرحلة (Flight plan) فيه قائمة مرتبة من نقاط الطريق (Waypoint): مطارات، ومحطات VOR، وتقاطعات، ونقاط يصنعها المستخدم. يرسم النظام خطاً بين كل نقطتين على الخريطة المتحركة (Moving map)، ويلوّن الجزء النشط من المسار (Active leg) بالأرجواني، ويعرض لكل جزء المسار المطلوب (Desired track, DTK) والمسافة والزمن المقدر.\n\nالنقاط كلها من قاعدة بيانات الملاحة (Navigation database)، ولها فترة صلاحية. عند تشغيل الأجهزة تعرض الشاشة متعددة الوظائف (Multi-Function Display, MFD) صفحة القاعدة، فتراجع تواريخها قبل أن تضغط ENT. ونظام تحديد الموقع الذي يحسب موقعك هو النظام العالمي لتحديد المواقع (Global Positioning System, GPS, ATA 34).",
+   "text_en": "Planning, as the PHAK explains it in its navigation chapter, starts with the chart: you choose the route, mark visual checkpoints, review the airspace, terrain and weather, base the fuel calculation on the usable fuel, {{fact:fuel.usable}}, not on the total capacity, and fill in the navigation log.\n\nThen you transfer the route to the navigation system. A flight plan in the system is an ordered list of waypoints: airports, VOR stations, intersections and user-defined points. The system draws a line between each pair of waypoints on the moving map, colors the active leg magenta, and shows the desired track (DTK), distance and estimated time for each leg.\n\nAll the waypoints come from the navigation database, which has a validity period. When the avionics are switched on, the multi-function display (MFD) shows the database page, so check its dates before you press ENT. Your position is computed by the Global Positioning System (GPS, ATA 34)."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح الخطة ومقبض إدارة الرحلة",
+   "label_en": "Show in the cockpit: the flight plan keys and the FMS knob",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -43,6 +55,7 @@
   {
    "type": "steps",
    "title": "إدخال خطة بسيطة على الأرض",
+   "title_en": "Entering a simple plan on the ground",
    "items": [
     "اضغط FPL لتفتح صفحة الخطة النشطة.",
     "اضغط المقبض الصغير في مقبض FMS ليظهر المؤشر على أول سطر فارغ.",
@@ -51,21 +64,35 @@
     "لحذف نقطة خاطئة ضع المؤشر عليها واضغط CLR ثم أكّد الحذف.",
     "طابق المسارات والمسافات مع سجل الملاحة، وراجع الخط على الخريطة.",
     "اضغط المقبض الصغير مرة أخرى لإخفاء المؤشر."
+   ],
+   "items_en": [
+    "Press FPL to open the active flight plan page.",
+    "Press the small FMS knob to show the cursor on the first empty line.",
+    "Enter the identifier of the departure point: the small knob changes the character, and the large knob moves you to the next position.",
+    "Check the waypoint's name and location in the window, then press ENT, and enter the rest of the waypoints in order.",
+    "To delete a wrong waypoint, place the cursor on it, press CLR, then confirm the deletion.",
+    "Compare the tracks and distances with the navigation log, and check the line on the map.",
+    "Press the small knob again to hide the cursor."
    ]
   },
   {
    "type": "text",
    "heading": "راجع ما أدخلت",
-   "text": "أشهر الأخطاء معرّف متشابه لنقطة في منطقة أخرى، فيقفز الخط فجأة عبر الخريطة. راجع اسم كل نقطة لا رمزها فقط. ثم انظر إلى الخط كاملاً: هل يمر في منطقة مقيدة، أو قيد طيران مؤقت، أو فوق تضاريس أعلى من ارتفاعك المخطط؟\n\nوتذكّر أن الخطة في الشاشة ليست خطة الرحلة المقدَّمة للمراقبة الجوية؛ هما شيئان منفصلان وإن تشابه الاسم."
+   "heading_en": "Review what you entered",
+   "text": "أشهر الأخطاء معرّف متشابه لنقطة في منطقة أخرى، فيقفز الخط فجأة عبر الخريطة. راجع اسم كل نقطة لا رمزها فقط. ثم انظر إلى الخط كاملاً: هل يمر في منطقة مقيدة، أو قيد طيران مؤقت، أو فوق تضاريس أعلى من ارتفاعك المخطط؟\n\nوتذكّر أن الخطة في الشاشة ليست خطة الرحلة المقدَّمة للمراقبة الجوية؛ هما شيئان منفصلان وإن تشابه الاسم.",
+   "text_en": "The most common mistake is a similar identifier for a waypoint in another region, so the line suddenly jumps across the map. Check the name of each waypoint, not just its identifier. Then look at the whole line: does it pass through a restricted area or a temporary flight restriction, or over terrain higher than your planned altitude?\n\nAnd remember that the flight plan in the display is not the flight plan filed with air traffic control; they are two separate things even though they share a name."
   },
   {
    "type": "text",
    "heading": "التوجه المباشر",
-   "text": "مفتاح التوجه المباشر (Direct-To) يحمل حرف D وسهماً. تضغطه فتفتح نافذة فيها معرّف مقترح، غالباً النقطة النشطة أو النقطة التي اخترتها على الخريطة. تكتب المعرّف الذي تريده أو تقبل المقترح، ثم ENT، ثم ENT مرة ثانية للتفعيل. يرسم النظام خطاً أرجوانياً من موقعك الحالي إلى النقطة، ويوجّه مؤشر انحراف المسار (Course Deviation Indicator, CDI) نحوها.\n\nإذا كانت النقطة جزءاً من خطتك فظلّلها في صفحة الخطة واضغط المفتاح، فتطير إليها مباشرة وتبقى النقاط بعدها كما هي. وللتحويل السريع افتح قائمة المطارات القريبة من المفتاح الوظيفي (Softkey) Nearest، واختر مطاراً، ثم توجّه إليه مباشرة."
+   "heading_en": "Direct-To",
+   "text": "مفتاح التوجه المباشر (Direct-To) يحمل حرف D وسهماً. تضغطه فتفتح نافذة فيها معرّف مقترح، غالباً النقطة النشطة أو النقطة التي اخترتها على الخريطة. تكتب المعرّف الذي تريده أو تقبل المقترح، ثم ENT، ثم ENT مرة ثانية للتفعيل. يرسم النظام خطاً أرجوانياً من موقعك الحالي إلى النقطة، ويوجّه مؤشر انحراف المسار (Course Deviation Indicator, CDI) نحوها.\n\nإذا كانت النقطة جزءاً من خطتك فظلّلها في صفحة الخطة واضغط المفتاح، فتطير إليها مباشرة وتبقى النقاط بعدها كما هي. وللتحويل السريع افتح قائمة المطارات القريبة من المفتاح الوظيفي (Softkey) Nearest، واختر مطاراً، ثم توجّه إليه مباشرة.",
+   "text_en": "The Direct-To key is marked with the letter D and an arrow. Press it and a window opens with a suggested identifier, usually the active waypoint or the point you selected on the map. Type the identifier you want or accept the suggestion, then press ENT, then ENT a second time to activate. The system draws a magenta line from your present position to the waypoint and drives the course deviation indicator (CDI) to guide you to it.\n\nIf the waypoint is part of your plan, highlight it on the flight plan page and press the key; you fly directly to it, and the waypoints after it stay as they are. For a quick diversion, open the list of nearby airports with the Nearest softkey, choose an airport, then go direct to it."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح التوجه المباشر والمفاتيح الوظيفية ومؤشر الوضع الأفقي",
+   "label_en": "Show in the cockpit: the Direct-To key, the softkeys and the horizontal situation indicator",
    "panel": "nxi",
    "hotspots": [
     "direct_to",
@@ -77,11 +104,14 @@
   {
    "type": "text",
    "heading": "من يقود الإبرة؟",
-   "text": "مؤشر انحراف المسار في مؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI) يتبع مصدراً واحداً تختاره بمفتاح CDI: أرجواني للملاحة بالأقمار الصناعية، وأخضر لمحطة VOR أو LOC. إذا كان المصدر محطة VOR فقد ترى خط التوجه المباشر على الخريطة بينما الإبرة تتبع شيئاً آخر. والطيار الآلي في نمط NAV يتبع المصدر المختار نفسه، فراجع اللون قبل أن تعتمد على الإبرة أو تشغّل الطيار الآلي."
+   "heading_en": "Who is driving the needle?",
+   "text": "مؤشر انحراف المسار في مؤشر الوضع الأفقي (Horizontal Situation Indicator, HSI) يتبع مصدراً واحداً تختاره بمفتاح CDI: أرجواني للملاحة بالأقمار الصناعية، وأخضر لمحطة VOR أو LOC. إذا كان المصدر محطة VOR فقد ترى خط التوجه المباشر على الخريطة بينما الإبرة تتبع شيئاً آخر. والطيار الآلي في نمط NAV يتبع المصدر المختار نفسه، فراجع اللون قبل أن تعتمد على الإبرة أو تشغّل الطيار الآلي.",
+   "text_en": "The course deviation indicator on the horizontal situation indicator (HSI) follows one source that you select with the CDI softkey: magenta for satellite navigation, and green for a VOR or LOC station. If the source is a VOR station, you may see the Direct-To line on the map while the needle follows something else. The autopilot in NAV mode follows the same selected source, so check the color before you rely on the needle or engage the autopilot."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشاشتان اللتان تعرضان الخطة والخريطة",
+   "label_en": "Show on the airplane: the two displays that show the flight plan and the map",
    "parts": [
     "g1000_displays_gi275"
    ],
@@ -91,28 +121,38 @@
    "type": "callout",
    "tone": "safety",
    "title": "الخط المستقيم ليس طريقاً آمناً دائماً",
-   "text": "التوجه المباشر يرسم أقصر خط، ولا يعرف السحب ولا العوائق ولا المناطق المقيدة. قبل أن تتبعه راجع الخريطة المتحركة والخريطة الورقية، وحافظ على البعد عن السحب وعلى الارتفاع الآمن. وإذا احتاج إدخال ما أكثر من لحظات، فطِر بالطائرة أولاً وانظر إلى الخارج، ثم أكمل الإدخال على مراحل."
+   "title_en": "A straight line is not always a safe route",
+   "text": "التوجه المباشر يرسم أقصر خط، ولا يعرف السحب ولا العوائق ولا المناطق المقيدة. قبل أن تتبعه راجع الخريطة المتحركة والخريطة الورقية، وحافظ على البعد عن السحب وعلى الارتفاع الآمن. وإذا احتاج إدخال ما أكثر من لحظات، فطِر بالطائرة أولاً وانظر إلى الخارج، ثم أكمل الإدخال على مراحل.",
+   "text_en": "Direct-To draws the shortest line, and it knows nothing about clouds, obstacles or restricted areas. Before you follow it, check the moving map and the paper chart, and maintain cloud clearance and a safe altitude. If an entry needs more than a few moments, fly the airplane first and look outside, then finish the entry in stages."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "قبول أول نقطة يقترحها النظام دون قراءة اسمها؛ ونسيان التفعيل فتبقى الإبرة على النقطة القديمة؛ وترك مصدر CDI على VOR؛ والطيران بقاعدة بيانات منتهية دون الانتباه؛ والانشغال بالشاشة في دائرة المطار؛ والاعتماد على GPS وحده دون خريطة ونقاط تفتيش مرئية تتابع بها موقعك إذا تعطل."
+   "heading_en": "Common mistakes",
+   "text": "قبول أول نقطة يقترحها النظام دون قراءة اسمها؛ ونسيان التفعيل فتبقى الإبرة على النقطة القديمة؛ وترك مصدر CDI على VOR؛ والطيران بقاعدة بيانات منتهية دون الانتباه؛ والانشغال بالشاشة في دائرة المطار؛ والاعتماد على GPS وحده دون خريطة ونقاط تفتيش مرئية تتابع بها موقعك إذا تعطل.",
+   "text_en": "Accepting the first waypoint the system suggests without reading its name; forgetting to activate, so the needle stays on the old waypoint; leaving the CDI source on VOR; flying with an expired database without noticing; getting absorbed in the display in the traffic pattern; and relying on GPS alone, without a chart and visual checkpoints to track your position if it fails."
   },
   {
    "type": "check",
    "q_ar": "طلب منك المراقب التوجه مباشرة إلى النقطة الثالثة في خطتك. ما الطريقة الأسرع؟",
-   "a_ar": "ظلّل النقطة في صفحة الخطة، واضغط مفتاح التوجه المباشر ثم ENT مرتين. تطير إليها مباشرة وتبقى بقية الخطة بعدها. ثم راجع الخط الأرجواني وتأكد أن الطريق خالٍ من المخاطر."
+   "q_en": "The controller has asked you to proceed direct to the third waypoint in your plan. What is the quickest way?",
+   "a_ar": "ظلّل النقطة في صفحة الخطة، واضغط مفتاح التوجه المباشر ثم ENT مرتين. تطير إليها مباشرة وتبقى بقية الخطة بعدها. ثم راجع الخط الأرجواني وتأكد أن الطريق خالٍ من المخاطر.",
+   "a_en": "Highlight the waypoint on the flight plan page, press the Direct-To key, then ENT twice. You fly directly to it, and the rest of the plan after it remains. Then check the magenta line and make sure the route is clear of hazards."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "عن التسمية والتفاصيل",
-   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. تسلسل الضغطات قد يختلف حسب إصدار البرنامج، فارجع إلى دليل نظامك وPOH طائرتك."
+   "title_en": "About names and details",
+   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. تسلسل الضغطات قد يختلف حسب إصدار البرنامج، فارجع إلى دليل نظامك وPOH طائرتك.",
+   "text_en": "The description of the G1000 NXi is in our own words, and Birjis is not affiliated with Garmin. The sequence of key presses may differ with the software version, so refer to the guide for your system and the POH for your airplane."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "خطط على الخريطة أولاً، ثم أدخل النقاط وراجع أسماءها والخط كاملاً. التوجه المباشر يأخذك في خط مستقيم إلى أي نقطة أو إلى أقرب مطار، لكنه لا يرى المخاطر عنك. وراجع دائماً لون مؤشر انحراف المسار قبل أن تتبعه."
+   "heading_en": "Summary",
+   "text": "خطط على الخريطة أولاً، ثم أدخل النقاط وراجع أسماءها والخط كاملاً. التوجه المباشر يأخذك في خط مستقيم إلى أي نقطة أو إلى أقرب مطار، لكنه لا يرى المخاطر عنك. وراجع دائماً لون مؤشر انحراف المسار قبل أن تتبعه.",
+   "text_en": "Plan on the chart first, then enter the waypoints and check their names and the whole line. Direct-To takes you in a straight line to any waypoint or to the nearest airport, but it does not see the hazards for you. And always check the color of the course deviation indicator before you follow it."
   }
  ],
  "key_terms": [
@@ -150,58 +190,98 @@
  "quiz": [
   {
    "q_ar": "ما الخطوة الأولى في تخطيط رحلة بالرؤية بطائرة مجهزة بشاشات من نمط G1000 NXi؟",
+   "q_en": "What is the first step in planning a VFR flight in an airplane equipped with G1000 NXi displays?",
    "choices_ar": [
     "إدخال الوجهة في الشاشة ثم اتباع الخط الأرجواني",
     "دراسة المسار على الخريطة والمجال الجوي والطقس والوقود، ثم إدخاله في النظام",
     "التوجه المباشر من مطار المغادرة إلى الوجهة",
     "طلب مسار من المراقبة الجوية بعد الإقلاع"
    ],
+   "choices_en": [
+    "Entering the destination in the display and then following the magenta line",
+    "Studying the route on the chart, the airspace, the weather and the fuel, then entering it in the system",
+    "Going Direct-To from the departure airport to the destination",
+    "Requesting a route from air traffic control after takeoff"
+   ],
    "answer": 1,
-   "explain_ar": "النظام ينفذ خطة يضعها الطيار. التخطيط يبدأ بالخريطة ومراجعة المجال الجوي والتضاريس والطقس والوقود، ثم يُنقل المسار إلى الشاشة ويُطابق معها."
+   "explain_ar": "النظام ينفذ خطة يضعها الطيار. التخطيط يبدأ بالخريطة ومراجعة المجال الجوي والتضاريس والطقس والوقود، ثم يُنقل المسار إلى الشاشة ويُطابق معها.",
+   "explain_en": "The system carries out a plan the pilot makes. Planning starts with the chart and a review of the airspace, terrain, weather and fuel; then the route is transferred to the display and checked against it."
   },
   {
    "q_ar": "ترى خط التوجه المباشر على الخريطة، لكن مؤشر انحراف المسار أخضر ولا يتبعه. ما السبب الأرجح؟",
+   "q_en": "You see the Direct-To line on the map, but the course deviation indicator is green and is not following it. What is the most likely cause?",
    "choices_ar": [
     "قاعدة بيانات الملاحة منتهية الصلاحية",
     "الخطة غير محفوظة في الذاكرة",
     "مصدر الملاحة على مؤشر انحراف المسار محطة VOR لا GPS",
     "الطيار الآلي مفصول"
    ],
+   "choices_en": [
+    "The navigation database has expired",
+    "The flight plan is not saved in memory",
+    "The navigation source on the course deviation indicator is a VOR station, not GPS",
+    "The autopilot is disengaged"
+   ],
    "answer": 2,
-   "explain_ar": "اللون الأخضر يعني أن المؤشر يتبع محطة VOR أو LOC. بدّل المصدر بمفتاح CDI إلى الملاحة بالأقمار الصناعية ليتبع الخط الأرجواني."
+   "explain_ar": "اللون الأخضر يعني أن المؤشر يتبع محطة VOR أو LOC. بدّل المصدر بمفتاح CDI إلى الملاحة بالأقمار الصناعية ليتبع الخط الأرجواني.",
+   "explain_en": "Green means the indicator is following a VOR or LOC station. Switch the source to satellite navigation with the CDI softkey so that it follows the magenta line."
   },
   {
    "q_ar": "لماذا تراجع خط التوجه المباشر على الخريطة قبل أن تتبعه؟",
+   "q_en": "Why do you check the Direct-To line on the map before you follow it?",
    "choices_ar": [
     "لأن النظام يغيّر النقطة المختارة من تلقاء نفسه",
     "لأن التوجه المباشر يطفئ الخريطة المتحركة",
     "لأن الخط يطول كلما اقتربت من النقطة",
     "لأن الخط المستقيم لا يراعي التضاريس والعوائق والمناطق المقيدة والسحب"
    ],
+   "choices_en": [
+    "Because the system changes the selected waypoint on its own",
+    "Because Direct-To turns off the moving map",
+    "Because the line gets longer as you approach the waypoint",
+    "Because a straight line does not take terrain, obstacles, restricted areas or clouds into account"
+   ],
    "answer": 3,
-   "explain_ar": "النظام يحسب أقصر خط هندسياً فقط. مسؤولية تجنب التضاريس والعوائق والمناطق المقيدة والسحب تبقى على الطيار."
+   "explain_ar": "النظام يحسب أقصر خط هندسياً فقط. مسؤولية تجنب التضاريس والعوائق والمناطق المقيدة والسحب تبقى على الطيار.",
+   "explain_en": "The system computes only the geometrically shortest line. Responsibility for avoiding terrain, obstacles, restricted areas and clouds stays with the pilot."
   },
   {
    "q_ar": "كتبت معرّف نقطة فظهر في النافذة اسم مطار لا تعرفه في منطقة بعيدة. ماذا تفعل؟",
+   "q_en": "You typed a waypoint identifier, and the window shows the name of an airport you do not know in a distant region. What do you do?",
    "choices_ar": [
     "تراجع المعرّف وتتأكد من الاسم والموقع قبل أن تضغط ENT",
     "تضغط ENT لأن النظام يختار النقطة الأقرب دائماً",
     "تضغط CLR مرتين لحذف الخطة كلها والبدء من جديد",
     "تكمل الإدخال وتصحح لاحقاً في الجو"
    ],
+   "choices_en": [
+    "Check the identifier and confirm the name and location before you press ENT",
+    "Press ENT, because the system always picks the nearest waypoint",
+    "Press CLR twice to delete the whole plan and start over",
+    "Continue the entry and correct it later in the air"
+   ],
    "answer": 0,
-   "explain_ar": "المعرّفات المتشابهة مصدر شائع للخطأ. مراجعة الاسم والموقع قبل التأكيد تمنع قفزة الخط عبر الخريطة، والتصحيح على الأرض أسهل وأسلم من التصحيح في الجو."
+   "explain_ar": "المعرّفات المتشابهة مصدر شائع للخطأ. مراجعة الاسم والموقع قبل التأكيد تمنع قفزة الخط عبر الخريطة، والتصحيح على الأرض أسهل وأسلم من التصحيح في الجو.",
+   "explain_en": "Similar identifiers are a common source of error. Checking the name and location before confirming prevents the line from jumping across the map, and correcting on the ground is easier and safer than correcting in the air."
   },
   {
    "q_ar": "تحتاج إلى تحويل سريع إلى أقرب مطار مناسب. أي طريقة أنسب؟",
+   "q_en": "You need to divert quickly to the nearest suitable airport. Which method is most appropriate?",
    "choices_ar": [
     "إنشاء خطة رحلة جديدة كاملة في صفحة FPL",
     "تغيير مصدر مؤشر انحراف المسار إلى VOR",
     "فتح قائمة المطارات القريبة من المفتاح الوظيفي Nearest ثم التوجه المباشر إلى المطار المختار",
     "الضغط على PROC واختيار إجراء اقتراب"
    ],
+   "choices_en": [
+    "Creating a complete new flight plan on the FPL page",
+    "Changing the course deviation indicator source to VOR",
+    "Opening the list of nearby airports with the Nearest softkey, then going Direct-To the selected airport",
+    "Pressing PROC and selecting an approach procedure"
+   ],
    "answer": 2,
-   "explain_ar": "قائمة المطارات القريبة مع التوجه المباشر تعطيك مساراً إلى المطار بضغطات قليلة، فتبقى عيناك إلى الخارج. إنشاء خطة كاملة يأخذ وقتاً، وتغيير المصدر أو اختيار إجراء اقتراب لا يحدد الوجهة."
+   "explain_ar": "قائمة المطارات القريبة مع التوجه المباشر تعطيك مساراً إلى المطار بضغطات قليلة، فتبقى عيناك إلى الخارج. إنشاء خطة كاملة يأخذ وقتاً، وتغيير المصدر أو اختيار إجراء اقتراب لا يحدد الوجهة.",
+   "explain_en": "The nearby airports list with Direct-To gives you a route to the airport in a few key presses, so your eyes stay outside. Creating a complete plan takes time, and changing the source or selecting an approach procedure does not set the destination."
   }
  ],
  "sources": [

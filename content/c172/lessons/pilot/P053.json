@@ -16,41 +16,61 @@
   "أن يميّز رسوم فئات المجال الجوي والمناطق الخاصة على الخريطة، ويعرف ما لا يظهر عليها.",
   "أن يطبّق قراءة منظمة للخريطة على مسار رحلة قبل الطيران."
  ],
+ "objectives_en": [
+  "Explain the sectional chart's scale and grid, why its current edition matters, and its legend.",
+  "Read the Maximum Elevation Figure and the obstruction symbol, and tell height above sea level from height above ground.",
+  "Interpret airport symbols and airport data, and know when to turn to the Chart Supplement.",
+  "Distinguish how airspace classes and special use airspace are drawn on the chart, and know what does not appear on it.",
+  "Apply an organized chart reading to a planned route before flight."
+ ],
  "summary_ar": "كيف تقرأ الخريطة الجوية القطاعية للطيران بالرؤية: المقياس والشبكة والطبعة، والتضاريس ورقم أقصى ارتفاع والعوائق، ورموز المطارات وبياناتها، وألوان المجال الجوي والمناطق الخاصة، وما لا تعرضه الخريطة فتجده في النوتام.",
+ "summary_en": "How to read the VFR sectional aeronautical chart: its scale, grid and edition; terrain, the Maximum Elevation Figure and obstructions; airport symbols and data; airspace colors and special use airspace; and what the chart does not show, which you find in NOTAMs.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "في رحلتك الأولى خارج منطقة التدريب ترى أمامك برجاً عالياً وتلالاً، وعلى يمينك مدينة. هل البرج أعلى من ارتفاعك؟ هل فوق المدينة مجال جوي يحتاج تصريحاً؟ وأين أقرب مطار إن احتجته؟ هذه الإجابات كلها مرسومة على ورقة واحدة: الخريطة الجوية القطاعية (Sectional chart).\n\nيشرح PHAK في الفصل السادس عشر الخرائط الجوية، ويفسّر دليل مستخدم الخرائط (Chart User's Guide) الصادر عن FAA كل رمز عليها. الخريطة المتحركة في الشاشة تعرض كثيراً من الرموز نفسها، لكن الخريطة المعتمدة، ورقية أو إلكترونية، تبقى مرجعك في التخطيط وعند تعطل الأجهزة."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "في رحلتك الأولى خارج منطقة التدريب ترى أمامك برجاً عالياً وتلالاً، وعلى يمينك مدينة. هل البرج أعلى من ارتفاعك؟ هل فوق المدينة مجال جوي يحتاج تصريحاً؟ وأين أقرب مطار إن احتجته؟ هذه الإجابات كلها مرسومة على ورقة واحدة: الخريطة الجوية القطاعية (Sectional chart).\n\nيشرح PHAK في الفصل السادس عشر الخرائط الجوية، ويفسّر دليل مستخدم الخرائط (Chart User's Guide) الصادر عن FAA كل رمز عليها. الخريطة المتحركة في الشاشة تعرض كثيراً من الرموز نفسها، لكن الخريطة المعتمدة، ورقية أو إلكترونية، تبقى مرجعك في التخطيط وعند تعطل الأجهزة.",
+   "text_en": "On your first flight outside the practice area, you see a tall tower and hills ahead of you, and a city off to your right. Is the tower higher than your altitude? Is there airspace over the city that requires a clearance? And where is the nearest airport if you need it? All of these answers are drawn on a single sheet: the sectional aeronautical chart.\n\nThe PHAK explains aeronautical charts in its sixteenth chapter, and the FAA's Chart User's Guide explains every symbol on them. The moving map on the display shows many of the same symbols, but the approved chart, paper or electronic, remains your reference for planning and for when the equipment fails."
   },
   {
    "type": "text",
    "heading": "المقياس والشبكة والطبعة",
-   "text": "الخريطة القطاعية مصممة للطيران بالرؤية في الطائرات البطيئة والمتوسطة، ومقياسها {{fact:chart.sectional_scale}}. شبكتها من خطوط العرض (Latitude) الممتدة شرقاً وغرباً، وتقيس البعد عن خط الاستواء، وخطوط الطول (Longitude) الممتدة شمالاً وجنوباً. بها تحدد موقع أي نقطة، وتقيس المسار الحقيقي بالمنقلة على خط طول (Longitude) قريب من منتصف المسار.\n\nولكل خريطة طبعة بتاريخ، وتُستبدل الطبعات كل {{fact:chart.sectional_cycle_days}} تقريباً. الطيران بطبعة منتهية يعني أبراجاً جديدة غير مرسومة وتغييرات في المجال الجوي والترددات. وما يتغير بين الطبعات تجده في دليل المطارات (Chart Supplement) وفي النوتام (NOTAM). وقبل أي شيء اقرأ مفتاح الرموز في الخريطة نفسها، ففيه تفسير كل ما يأتي."
+   "heading_en": "Scale, grid and edition",
+   "text": "الخريطة القطاعية مصممة للطيران بالرؤية في الطائرات البطيئة والمتوسطة، ومقياسها {{fact:chart.sectional_scale}}. شبكتها من خطوط العرض (Latitude) الممتدة شرقاً وغرباً، وتقيس البعد عن خط الاستواء، وخطوط الطول (Longitude) الممتدة شمالاً وجنوباً. بها تحدد موقع أي نقطة، وتقيس المسار الحقيقي بالمنقلة على خط طول (Longitude) قريب من منتصف المسار.\n\nولكل خريطة طبعة بتاريخ، وتُستبدل الطبعات كل {{fact:chart.sectional_cycle_days}} تقريباً. الطيران بطبعة منتهية يعني أبراجاً جديدة غير مرسومة وتغييرات في المجال الجوي والترددات. وما يتغير بين الطبعات تجده في دليل المطارات (Chart Supplement) وفي النوتام (NOTAM). وقبل أي شيء اقرأ مفتاح الرموز في الخريطة نفسها، ففيه تفسير كل ما يأتي.",
+   "text_en": "The sectional chart is designed for VFR flight in slow and medium-speed airplanes, and its scale is {{fact:chart.sectional_scale}}. Its grid is made of lines of latitude, which run east and west and measure distance from the equator, and lines of longitude, which run north and south. With them you locate any point, and you measure the true course with a plotter at a meridian near the middle of the route.\n\nEvery chart has a dated edition, and editions are replaced about every {{fact:chart.sectional_cycle_days}}. Flying with an expired edition means new towers that are not drawn and changes to airspace and frequencies. What changes between editions you find in the Chart Supplement and in NOTAMs. And before anything else, read the legend on the chart itself: it explains everything that follows."
   },
   {
    "type": "text",
    "heading": "التضاريس والعوائق",
-   "text": "تُرسم التضاريس بخطوط ارتفاع متساوٍ وبألوان تتدرج من الأخضر في المنخفضات إلى البني في المرتفعات، مع ارتفاعات نقاط بارزة.\n\nوفي كل مربع تحده خطوط العرض والطول رقم كبير هو رقم أقصى ارتفاع (Maximum Elevation Figure, MEF): الرقم الكبير بالآلاف والصغير بالمئات من الأقدام فوق متوسط مستوى سطح البحر (MSL). يمثل أعلى تضاريس أو عائق معروف في المربع مع هامش إضافي. هو رقم للوعي السريع، لا ارتفاع آمن مضمون، فقد توجد عوائق غير مرسومة.\n\nوالعوائق كالأبراج والهوائيات لها رمز بجانبه رقمان: رقم بخط عريض هو ارتفاع قمتها فوق متوسط مستوى سطح البحر، ورقم بين قوسين هو ارتفاعها فوق سطح الأرض (AGL). مقياس الارتفاع يقرأ فوق متوسط مستوى سطح البحر، فالرقم العريض هو الذي تقارنه به مباشرة."
+   "heading_en": "Terrain and obstructions",
+   "text": "تُرسم التضاريس بخطوط ارتفاع متساوٍ وبألوان تتدرج من الأخضر في المنخفضات إلى البني في المرتفعات، مع ارتفاعات نقاط بارزة.\n\nوفي كل مربع تحده خطوط العرض والطول رقم كبير هو رقم أقصى ارتفاع (Maximum Elevation Figure, MEF): الرقم الكبير بالآلاف والصغير بالمئات من الأقدام فوق متوسط مستوى سطح البحر (MSL). يمثل أعلى تضاريس أو عائق معروف في المربع مع هامش إضافي. هو رقم للوعي السريع، لا ارتفاع آمن مضمون، فقد توجد عوائق غير مرسومة.\n\nوالعوائق كالأبراج والهوائيات لها رمز بجانبه رقمان: رقم بخط عريض هو ارتفاع قمتها فوق متوسط مستوى سطح البحر، ورقم بين قوسين هو ارتفاعها فوق سطح الأرض (AGL). مقياس الارتفاع يقرأ فوق متوسط مستوى سطح البحر، فالرقم العريض هو الذي تقارنه به مباشرة.",
+   "text_en": "Terrain is drawn with contour lines and with colors that shade from green in the lowlands to brown in the high ground, along with the elevations of prominent points.\n\nIn each quadrangle bounded by lines of latitude and longitude there is a large number, the Maximum Elevation Figure (MEF): the large digit is thousands and the small digit is hundreds of feet above mean sea level (MSL). It represents the highest known terrain or obstruction in the quadrangle plus an added margin. It is a number for quick awareness, not a guaranteed safe altitude, because there may be obstructions that are not charted.\n\nObstructions such as towers and antennas have a symbol with two numbers beside it: the number in bold type is the height of the top above mean sea level, and the number in parentheses is its height above ground level (AGL). The altimeter reads your altitude above mean sea level, so the bold number is the one you compare with it directly."
   },
   {
    "type": "text",
    "heading": "المطارات",
-   "text": "رمز المطار الأزرق يعني مطاراً فيه برج مراقبة، والأرجواني مطاراً بلا برج. والمطار ذو المدارج المعبدة الطويلة يُرسم بشكل مدارجه، وغيره بدائرة. ونجمة صغيرة فوق الرمز تعني منارة دوارة.\n\nوبجانب كل مطار مجموعة بيانات: الاسم والمعرّف، وتردد البرج إن وُجد، والتردد المشترك لإعلان الحركة (CTAF) ويُعلَّم بحرف C في دائرة، وارتفاع المطار، وحرف L إن كانت فيه إنارة، وطول أطول مدرج بمئات الأقدام، وأحياناً ترددات أخرى كالنشرة الآلية. لكن الخريطة ملخص؛ قبل الرحلة تحقق من التفاصيل في دليل المطارات."
+   "heading_en": "Airports",
+   "text": "رمز المطار الأزرق يعني مطاراً فيه برج مراقبة، والأرجواني مطاراً بلا برج. والمطار ذو المدارج المعبدة الطويلة يُرسم بشكل مدارجه، وغيره بدائرة. ونجمة صغيرة فوق الرمز تعني منارة دوارة.\n\nوبجانب كل مطار مجموعة بيانات: الاسم والمعرّف، وتردد البرج إن وُجد، والتردد المشترك لإعلان الحركة (CTAF) ويُعلَّم بحرف C في دائرة، وارتفاع المطار، وحرف L إن كانت فيه إنارة، وطول أطول مدرج بمئات الأقدام، وأحياناً ترددات أخرى كالنشرة الآلية. لكن الخريطة ملخص؛ قبل الرحلة تحقق من التفاصيل في دليل المطارات.",
+   "text_en": "A blue airport symbol means an airport with a control tower, and a magenta one means an airport without a tower. An airport with long hard-surfaced runways is drawn in the shape of its runways, and other airports as a circle. A small star above the symbol means a rotating beacon.\n\nNext to each airport is a group of data: the name and identifier, the tower frequency if there is one, the Common Traffic Advisory Frequency (CTAF), marked with a C in a circle, the airport elevation, the letter L if it has lighting, the length of the longest runway in hundreds of feet, and sometimes other frequencies such as the automated weather broadcast. But the chart is a summary; before the flight, verify the details in the Chart Supplement."
   },
   {
    "type": "text",
    "heading": "المجال الجوي والملاحة",
-   "text": "حدود الفئة B خطوط زرقاء متصلة عريضة، والفئة C خطوط أرجوانية متصلة، والفئة D خط أزرق متقطع. وفي كل قطاع من الفئتين B وC رقمان، الأعلى للحد الأعلى والأسفل للحد الأدنى، بمئات الأقدام فوق متوسط مستوى سطح البحر. ورقم الفئة D في مربع صغير يعطي حدها الأعلى.\n\nالفئة E التي تبدأ من السطح يحددها خط أرجواني متقطع. وحيث تبدأ الفئة E فوق السطح عند أحد حدّيها الشائعين {{fact:airspace.class_e_floor_common}}، يدل الظل الأرجواني المتدرج على الحد الأدنى منهما، والظل الأزرق على الأعلى. وتُرسم المناطق المحظورة والمقيدة والتحذيرية بحدود زرقاء مخططة، ومناطق العمليات العسكرية والتنبيه بحدود أرجوانية مخططة. أما قيود الطيران المؤقتة فلا تظهر على الخريطة أصلاً؛ تجدها في النوتام.\n\nوللملاحة: محطات VOR محاطة بوردة بوصلة موجهة إلى الشمال المغناطيسي، والطرق الجوية فيكتور (Victor airway) خطوط زرقاء فاتحة بينها. وخطوط تساوي الاختلاف المغناطيسي (Isogonic line) أرجوانية متقطعة، يُكتب عليها الاختلاف المغناطيسي (Magnetic variation) بين الشمال الحقيقي والمغناطيسي، شرقاً أو غرباً."
+   "heading_en": "Airspace and navigation",
+   "text": "حدود الفئة B خطوط زرقاء متصلة عريضة، والفئة C خطوط أرجوانية متصلة، والفئة D خط أزرق متقطع. وفي كل قطاع من الفئتين B وC رقمان، الأعلى للحد الأعلى والأسفل للحد الأدنى، بمئات الأقدام فوق متوسط مستوى سطح البحر. ورقم الفئة D في مربع صغير يعطي حدها الأعلى.\n\nالفئة E التي تبدأ من السطح يحددها خط أرجواني متقطع. وحيث تبدأ الفئة E فوق السطح عند أحد حدّيها الشائعين {{fact:airspace.class_e_floor_common}}، يدل الظل الأرجواني المتدرج على الحد الأدنى منهما، والظل الأزرق على الأعلى. وتُرسم المناطق المحظورة والمقيدة والتحذيرية بحدود زرقاء مخططة، ومناطق العمليات العسكرية والتنبيه بحدود أرجوانية مخططة. أما قيود الطيران المؤقتة فلا تظهر على الخريطة أصلاً؛ تجدها في النوتام.\n\nوللملاحة: محطات VOR محاطة بوردة بوصلة موجهة إلى الشمال المغناطيسي، والطرق الجوية فيكتور (Victor airway) خطوط زرقاء فاتحة بينها. وخطوط تساوي الاختلاف المغناطيسي (Isogonic line) أرجوانية متقطعة، يُكتب عليها الاختلاف المغناطيسي (Magnetic variation) بين الشمال الحقيقي والمغناطيسي، شرقاً أو غرباً.",
+   "text_en": "Class B boundaries are wide solid blue lines, Class C solid magenta lines, and Class D a dashed blue line. In each sector of Class B and Class C there are two numbers, the upper for the ceiling and the lower for the floor, in hundreds of feet above mean sea level. The Class D number in a small box gives its ceiling.\n\nClass E that begins at the surface is outlined by a dashed magenta line. Where Class E begins above the surface at one of its two common floors, {{fact:airspace.class_e_floor_common}}, fading magenta shading (a vignette) marks the lower of the two, and blue shading the higher. Prohibited, restricted and warning areas are drawn with hatched blue borders, and military operations areas and alert areas with hatched magenta borders. Temporary flight restrictions do not appear on the chart at all; you find them in NOTAMs.\n\nFor navigation: VOR stations are surrounded by a compass rose oriented to magnetic north, and Victor airways are light blue lines between them. Isogonic lines are dashed magenta lines labeled with the magnetic variation between true and magnetic north, east or west."
   },
   {
    "type": "diagram",
    "diagram": "airspace_classes",
-   "caption": "مقطع جانبي لفئات المجال الجوي؛ على الخريطة القطاعية تراها من الأعلى بخطوط وألوان، وتقرأ حدودها العليا والدنيا من الأرقام المكتوبة."
+   "caption": "مقطع جانبي لفئات المجال الجوي؛ على الخريطة القطاعية تراها من الأعلى بخطوط وألوان، وتقرأ حدودها العليا والدنيا من الأرقام المكتوبة.",
+   "caption_en": "A side profile of the airspace classes; on the sectional chart you see them from above as lines and colors, and you read their ceilings and floors from the printed numbers."
   },
   {
    "type": "steps",
    "title": "قراءة الخريطة قبل رحلة",
+   "title_en": "Reading the chart before a flight",
    "items": [
     "تأكد أن الطبعة سارية، واقرأ مفتاح الرموز.",
     "ارسم خط المسار، وقس المسار الحقيقي على خط طول قريب من منتصفه.",
@@ -58,11 +78,20 @@
     "علّم كل مجال جوي يقطعه المسار أو يقترب منه، وحدّيه الأعلى والأدنى، وما يلزم لدخوله.",
     "اختر معالم واضحة لنقاط المراجعة، وحدّد المطارات على الطريق للتحويل عند الحاجة.",
     "اكتب الترددات والاختلاف المغناطيسي، ثم راجع دليل المطارات والنوتام للتغييرات."
+   ],
+   "items_en": [
+    "Make sure the edition is current, and read the legend.",
+    "Draw the course line, and measure the true course at a meridian near its middle.",
+    "Read the Maximum Elevation Figure in every quadrangle the route crosses, and identify the tall obstructions near it.",
+    "Mark every airspace the route crosses or comes close to, its ceiling and floor, and what it takes to enter it.",
+    "Choose prominent landmarks as checkpoints, and identify the airports along the way for a diversion if needed.",
+    "Write down the frequencies and the magnetic variation, then check the Chart Supplement and NOTAMs for changes."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخريطة المتحركة وعصا مداها، وشريط الارتفاع الذي تقارنه بأرقام الخريطة",
+   "label_en": "Show in the cockpit: the moving map and its range joystick, and the altitude tape you compare with the chart's numbers",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -74,28 +103,38 @@
    "type": "callout",
    "tone": "safety",
    "title": "الخريطة لا تعرف كل شيء",
-   "text": "الأبراج الجديدة قد لا تظهر في الطبعة التي بيدك، والأسلاك لا تُرسم غالباً. رقم أقصى ارتفاع والارتفاعات الدنيا الآمنة (P009) حدود دنيا، فاترك هامشاً فوقها، خصوصاً ليلاً وفي الرؤية الضعيفة. ولا تعتمد على الخريطة المتحركة وحدها: إن تعطلت الشاشة فخريطتك المطوية على المسار هي ما يبقى معك."
+   "title_en": "The chart does not know everything",
+   "text": "الأبراج الجديدة قد لا تظهر في الطبعة التي بيدك، والأسلاك لا تُرسم غالباً. رقم أقصى ارتفاع والارتفاعات الدنيا الآمنة (P009) حدود دنيا، فاترك هامشاً فوقها، خصوصاً ليلاً وفي الرؤية الضعيفة. ولا تعتمد على الخريطة المتحركة وحدها: إن تعطلت الشاشة فخريطتك المطوية على المسار هي ما يبقى معك.",
+   "text_en": "New towers may not appear on the edition in your hands, and wires are usually not charted. The Maximum Elevation Figure and the minimum safe altitudes (P009) are minimums, so leave a margin above them, especially at night and in poor visibility. And do not rely on the moving map alone: if the display fails, your chart folded to the route is what you still have."
   },
   {
    "type": "check",
    "q_ar": "بجانب برج على مسارك رقمان: أحدهما بخط عريض والآخر بين قوسين. أيهما تقارنه بمقياس الارتفاع لتعرف هل أنت فوق قمته؟",
-   "a_ar": "الرقم العريض، لأنه ارتفاع القمة فوق متوسط مستوى سطح البحر، وهو ما يقرؤه مقياس الارتفاع. الرقم بين القوسين ارتفاع البرج فوق الأرض."
+   "q_en": "Beside a tower on your route are two numbers: one in bold type and the other in parentheses. Which one do you compare with the altimeter to know whether you are above its top?",
+   "a_ar": "الرقم العريض، لأنه ارتفاع القمة فوق متوسط مستوى سطح البحر، وهو ما يقرؤه مقياس الارتفاع. الرقم بين القوسين ارتفاع البرج فوق الأرض.",
+   "a_en": "The bold number, because it is the height of the top above mean sea level, which is what the altimeter reads. The number in parentheses is the tower's height above the ground."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الطيران بطبعة منتهية. وقراءة رقم العائق بين القوسين كأنه ارتفاع فوق سطح البحر. والخلط بين الظل الأرجواني والأزرق للفئة E. ونسيان أن قيود الطيران المؤقتة لا تظهر على الخريطة. وقياس المسار على خط طول بعيد عن منتصفه في مسار طويل. والاعتماد على بيانات المطار في الخريطة دون مراجعة دليل المطارات."
+   "heading_en": "Common mistakes",
+   "text": "الطيران بطبعة منتهية. وقراءة رقم العائق بين القوسين كأنه ارتفاع فوق سطح البحر. والخلط بين الظل الأرجواني والأزرق للفئة E. ونسيان أن قيود الطيران المؤقتة لا تظهر على الخريطة. وقياس المسار على خط طول بعيد عن منتصفه في مسار طويل. والاعتماد على بيانات المطار في الخريطة دون مراجعة دليل المطارات.",
+   "text_en": "Flying with an expired edition. Reading the obstruction number in parentheses as if it were a height above sea level. Confusing the magenta and blue shading of Class E. Forgetting that temporary flight restrictions do not appear on the chart. Measuring a long course at a meridian far from its middle. Relying on the airport data on the chart without checking the Chart Supplement."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "الرموز هنا لخرائط FAA. خرائط ICAO للطيران بالرؤية في دول أخرى تستعمل رموزاً قريبة لكنها ليست متطابقة، وقد تكتب الارتفاعات بالأمتار. في العراق ارجع إلى الخرائط والمعلومات المنشورة في AIP العراق."
+   "title_en": "Outside the United States",
+   "text": "الرموز هنا لخرائط FAA. خرائط ICAO للطيران بالرؤية في دول أخرى تستعمل رموزاً قريبة لكنها ليست متطابقة، وقد تكتب الارتفاعات بالأمتار. في العراق ارجع إلى الخرائط والمعلومات المنشورة في AIP العراق.",
+   "text_en": "The symbols here are for FAA charts. ICAO VFR charts in other countries use similar but not identical symbols, and may give heights in meters. In Iraq, refer to the charts and information published in the Iraq AIP."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الخريطة القطاعية ورقة واحدة فيها التضاريس والعوائق والمطارات والمجال الجوي ووسائل الملاحة. اقرأ مفتاحها وتحقق من طبعتها، وقارن الرقم العريض للعائق ورقم أقصى ارتفاع بمقياس ارتفاعك، واقرأ ألوان المجال الجوي وأرقامه، وتذكّر أن ما لا يظهر عليها، كقيود الطيران المؤقتة، تجده في النوتام."
+   "heading_en": "Summary",
+   "text": "الخريطة القطاعية ورقة واحدة فيها التضاريس والعوائق والمطارات والمجال الجوي ووسائل الملاحة. اقرأ مفتاحها وتحقق من طبعتها، وقارن الرقم العريض للعائق ورقم أقصى ارتفاع بمقياس ارتفاعك، واقرأ ألوان المجال الجوي وأرقامه، وتذكّر أن ما لا يظهر عليها، كقيود الطيران المؤقتة، تجده في النوتام.",
+   "text_en": "The sectional chart is a single sheet holding terrain, obstructions, airports, airspace and navigation aids. Read its legend and verify its edition, compare the bold obstruction number and the Maximum Elevation Figure with your altimeter, read the airspace colors and numbers, and remember that what does not appear on it, such as temporary flight restrictions, you find in NOTAMs."
   }
  ],
  "key_terms": [
@@ -128,58 +167,98 @@
  "quiz": [
   {
    "q_ar": "ماذا يمثل رقم أقصى ارتفاع (MEF) في مربع على الخريطة القطاعية؟",
+   "q_en": "What does the Maximum Elevation Figure (MEF) in a quadrangle on the sectional chart represent?",
    "choices_ar": [
     "أعلى تضاريس أو عائق معروف في المربع مع هامش، بالآلاف والمئات من الأقدام فوق مستوى سطح البحر",
     "الارتفاع الأدنى الذي يسمح به القانون في المربع",
     "ارتفاع أعلى مطار في المربع",
     "الحد الأعلى للمجال الجوي المراقَب فوق المربع"
    ],
+   "choices_en": [
+    "The highest known terrain or obstruction in the quadrangle plus a margin, in thousands and hundreds of feet above sea level",
+    "The lowest altitude the regulations allow in the quadrangle",
+    "The elevation of the highest airport in the quadrangle",
+    "The upper limit of the controlled airspace over the quadrangle"
+   ],
    "answer": 0,
-   "explain_ar": "الرقم أداة وعي سريع بأعلى ما في المربع من تضاريس أو عوائق معروفة مع هامش. ليس ارتفاعاً قانونياً ولا ضماناً، فاترك فوقه هامشاً وراجع الارتفاعات الدنيا الآمنة."
+   "explain_ar": "الرقم أداة وعي سريع بأعلى ما في المربع من تضاريس أو عوائق معروفة مع هامش. ليس ارتفاعاً قانونياً ولا ضماناً، فاترك فوقه هامشاً وراجع الارتفاعات الدنيا الآمنة.",
+   "explain_en": "The figure is a tool for quick awareness of the highest known terrain or obstructions in the quadrangle plus a margin. It is neither a legal altitude nor a guarantee, so leave a margin above it and check the minimum safe altitudes."
   },
   {
    "q_ar": "رمز مطار مرسوم باللون الأزرق. ماذا يعني اللون؟",
+   "q_en": "An airport symbol is drawn in blue. What does the color mean?",
    "choices_ar": [
     "مطار عسكري",
     "مطار مدارجه عشبية",
     "مطار فيه برج مراقبة",
     "مطار مغلق"
    ],
+   "choices_en": [
+    "A military airport",
+    "An airport with turf runways",
+    "An airport with a control tower",
+    "A closed airport"
+   ],
    "answer": 2,
-   "explain_ar": "الأزرق للمطارات التي فيها برج مراقبة، والأرجواني للمطارات بلا برج. ساعات عمل البرج وتفاصيله في دليل المطارات."
+   "explain_ar": "الأزرق للمطارات التي فيها برج مراقبة، والأرجواني للمطارات بلا برج. ساعات عمل البرج وتفاصيله في دليل المطارات.",
+   "explain_en": "Blue is for airports with a control tower, and magenta for airports without a tower. The tower's hours of operation and details are in the Chart Supplement."
   },
   {
    "q_ar": "خط أزرق متقطع حول مطار، وبجانبه رقم في مربع صغير. ما الذي يحدده؟",
+   "q_en": "A dashed blue line surrounds an airport, with a number in a small box beside it. What does it define?",
    "choices_ar": [
     "حدود الفئة B ورقم حدها الأدنى",
     "حدود الفئة D، والرقم حدها الأعلى بمئات الأقدام فوق مستوى سطح البحر",
     "منطقة عمليات عسكرية",
     "الفئة E التي تبدأ فوق السطح"
    ],
+   "choices_en": [
+    "Class B boundaries, and the number is its floor",
+    "Class D boundaries, and the number is its ceiling in hundreds of feet above sea level",
+    "A military operations area",
+    "Class E that begins above the surface"
+   ],
    "answer": 1,
-   "explain_ar": "الخط الأزرق المتقطع للفئة D، والرقم في المربع حدها الأعلى بمئات الأقدام. الفئة B خطوط زرقاء متصلة، ومناطق العمليات العسكرية بحدود أرجوانية مخططة."
+   "explain_ar": "الخط الأزرق المتقطع للفئة D، والرقم في المربع حدها الأعلى بمئات الأقدام. الفئة B خطوط زرقاء متصلة، ومناطق العمليات العسكرية بحدود أرجوانية مخططة.",
+   "explain_en": "The dashed blue line is for Class D, and the number in the box is its ceiling in hundreds of feet. Class B is solid blue lines, and military operations areas have hatched magenta borders."
   },
   {
    "q_ar": "تخطط لرحلة غداً فوق منطقة فيها حدث كبير. أين تبحث عن قيد طيران مؤقت محتمل؟",
+   "q_en": "You are planning a flight tomorrow over an area hosting a major event. Where do you look for a possible temporary flight restriction?",
    "choices_ar": [
     "في مفتاح رموز الخريطة القطاعية",
     "في الحدود الأرجوانية المخططة على الخريطة",
     "في رقم أقصى ارتفاع",
     "في النوتام، لأن هذه القيود لا تُرسم على الخريطة"
    ],
+   "choices_en": [
+    "In the sectional chart's legend",
+    "In the hatched magenta borders on the chart",
+    "In the Maximum Elevation Figure",
+    "In NOTAMs, because these restrictions are not drawn on the chart"
+   ],
    "answer": 3,
-   "explain_ar": "قيود الطيران المؤقتة تصدر وتنتهي بين الطبعات، فلا تُرسم على الخريطة. تُنشر في النوتام، فراجعها قبل كل رحلة."
+   "explain_ar": "قيود الطيران المؤقتة تصدر وتنتهي بين الطبعات، فلا تُرسم على الخريطة. تُنشر في النوتام، فراجعها قبل كل رحلة.",
+   "explain_en": "Temporary flight restrictions are issued and expire between editions, so they are not drawn on the chart. They are published in NOTAMs, so check them before every flight."
   },
   {
    "q_ar": "منطقة محاطة بظل أرجواني متدرج على الخريطة. ماذا يعني؟",
+   "q_en": "An area on the chart is surrounded by fading magenta shading (a vignette). What does it mean?",
    "choices_ar": [
     "منطقة محظورة",
     "حدود الفئة C",
     "منطقة يُمنع فيها الطيران بالرؤية",
     "الفئة E تبدأ فيها من الأدنى بين حدّيها الشائعين فوق السطح"
    ],
+   "choices_en": [
+    "A prohibited area",
+    "Class C boundaries",
+    "An area where VFR flight is not allowed",
+    "Class E begins there at the lower of its two common floors above the surface"
+   ],
    "answer": 3,
-   "explain_ar": "الظل الأرجواني يدل على أن الفئة E تبدأ عند الحد الأدنى الشائع فوق السطح، والظل الأزرق على أنها تبدأ عند الحد الأعلى. والمعنى العملي أن حدود الطقس للطيران بالرؤية تتغير عند ذلك الارتفاع."
+   "explain_ar": "الظل الأرجواني يدل على أن الفئة E تبدأ عند الحد الأدنى الشائع فوق السطح، والظل الأزرق على أنها تبدأ عند الحد الأعلى. والمعنى العملي أن حدود الطقس للطيران بالرؤية تتغير عند ذلك الارتفاع.",
+   "explain_en": "The magenta shading shows that Class E begins at the lower common floor above the surface, and the blue shading that it begins at the higher one. In practice, this means the VFR weather minimums change at that altitude."
   }
  ],
  "sources": [

@@ -875,25 +875,29 @@ var rkCheck=(function(){
     step:function(st,dt){ st.ph+=dt; },
     draw:function(g,W,H,st,C){
       var M=K.m(W,H), top=cap(g,W,M,C,CAP), fy=top+(M.fs+12)/2, by=top+M.fs+22, bh=H-M.pad-by, i;
-      var cw=Math.min(W*0.56,340), cx1=W-M.pad, cx0=cx1-cw, rh=Math.min(bh/(IT.length+1),26), cy0=by+(bh-rh*(IT.length+1))/2;
-      box(g,cx0,cy0,cw,rh*(IT.length+1),8,K.surf(C,0.04),C.line,1.2);
-      K.tx(g,st.rd?SRD:SDV,cx1-10,cy0+rh*0.55,{c:C.accent,s:M.sm,w:700,a:"right",mw:cw-20});
+      /* the list reads from its start edge: the right in Arabic, the left in English (K.ltr), its circles at the start of each line and
+         the pointer beside its end. X mirrors an x position and A an anchor about the canvas' middle, so one layout serves both; the
+         briefing ring only changes side (its S-A-F-E-T-Y still runs clockwise) */
+      var L=K.ltr(), X=function(x){ return L?W-x:x; }, A=function(a){ return L?(a==="right"?"left":a==="left"?"right":a):a; };
+      var cw=Math.min(W*0.56,340), cx1=W-M.pad, cx0=cx1-cw, rh=Math.min(bh/(IT.length+1),26), cy0=by+(bh-rh*(IT.length+1))/2, bx0=L?W-cx1:cx0;
+      box(g,bx0,cy0,cw,rh*(IT.length+1),8,K.surf(C,0.04),C.line,1.2);
+      K.tx(g,st.rd?SRD:SDV,X(cx1-10),cy0+rh*0.55,{c:C.accent,s:M.sm,w:700,a:A("right"),mw:cw-20});
       var flowF=(st.ph*0.6)%1.6;
       for(i=0;i<IT.length;i++){ var y=cy0+rh*(i+1.5), cur=i===st.ptr, done=i<st.ptr, lost=st.back&&i>3&&i<=st.n;
-        if(cur){ box(g,cx0+3,y-rh/2+1,cw-6,rh-2,5,K.mix(C.panel,C.accent,0.18),C.accent,1.2); }
-        seg(g,cx0+8,y+rh/2,cx1-8,y+rh/2,K.alpha(C.ink,0.08),1);
-        K.tx(g,IT[i][0],cx1-12-rh*0.7,y,{c:cur?C.ink:lost?C.power:done?C.ink:C.muted,s:Math.min(M.fs,rh*0.5),w:cur?700:400,a:"right",mw:cw*0.62});
-        var bx=cx1-10-rh*0.35; if(done&&!lost) K.tick(g,bx,y,Math.min(7,rh*0.28),C); else if(lost){ K.tx(g,"?",bx,y,{c:C.power,s:M.fs,w:700,m:true}); } else ring(g,bx,y,Math.min(6,rh*0.25),K.alpha(C.ink,0.35),1.2);
-        if(!st.rd){ var fd=cl(flowF*IT.length-i,0,1); if(fd>0&&fd<1||flowF*IT.length>i) dot(g,cx0+14,y,3,K.alpha(C.sys,fd>=1?0.5:0.9)); } }
-      if(!st.rd&&!M.ph) K.tx(g,SFLOW,cx0+10,cy0+rh*0.55,{c:C.sys,s:M.sm,a:"left",mw:cw*0.4});
+        if(cur){ box(g,bx0+3,y-rh/2+1,cw-6,rh-2,5,K.mix(C.panel,C.accent,0.18),C.accent,1.2); }
+        seg(g,bx0+8,y+rh/2,bx0+cw-8,y+rh/2,K.alpha(C.ink,0.08),1);
+        K.tx(g,IT[i][0],X(cx1-12-rh*0.7),y,{c:cur?C.ink:lost?C.power:done?C.ink:C.muted,s:Math.min(M.fs,rh*0.5),w:cur?700:400,a:A("right"),mw:cw*0.62});
+        var bx=X(cx1-10-rh*0.35); if(done&&!lost) K.tick(g,bx,y,Math.min(7,rh*0.28),C); else if(lost){ K.tx(g,"?",bx,y,{c:C.power,s:M.fs,w:700,m:true}); } else ring(g,bx,y,Math.min(6,rh*0.25),K.alpha(C.ink,0.35),1.2);
+        if(!st.rd){ var fd=cl(flowF*IT.length-i,0,1); if(fd>0&&fd<1||flowF*IT.length>i) dot(g,X(cx0+14),y,3,K.alpha(C.sys,fd>=1?0.5:0.9)); } }
+      if(!st.rd&&!M.ph) K.tx(g,SFLOW,X(cx0+10),cy0+rh*0.55,{c:C.sys,s:M.sm,a:A("left"),mw:cw*0.4});
       /* the finger on the current line, with what it is doing now */
       var py=cy0+rh*(st.ptr+1.5); st.py=st.py<0?py:st.py+(py-st.py)*0.2; var phs=Math.floor(st.ph*1.2)%3, wd=st.rd?[SREAD,SDO,S.yes][phs]:[SVER,SVER,S.yes][phs];
-      g.save(); g.fillStyle=C.accent; g.beginPath(); g.moveTo(cx0-2,st.py); g.lineTo(cx0-12,st.py-6); g.lineTo(cx0-12,st.py+6); g.closePath(); g.fill(); g.restore();
-      if(phs<2) K.plate(g,wd,cx0-16,st.py,C,{s:M.sm,a:"right",line:C.accent,c:C.accent}); else K.tick(g,cx0-24,st.py,6,C);
-      if(st.intr){ var iy=cy0+rh*(4+1.0); seg(g,cx0+4,iy,cx1-4,iy,C.power,2,[5,3]); K.plate(g,SIN,cx0+cw*0.3,iy,C,{s:M.sm,line:C.power,c:C.power});
-        if(st.back){ var fy2=cy0+rh*(st.n+1.5), ty=cy0+rh*(3+1.5); g.save(); g.strokeStyle=C.power; g.lineWidth=2; g.beginPath(); g.moveTo(cx0-4,fy2); g.bezierCurveTo(cx0-30,fy2,cx0-30,ty,cx0-6,ty); g.stroke(); g.restore(); K.arrow(g,cx0-14,ty,cx0-4,ty,C.power,2,7); } }
+      g.save(); g.fillStyle=C.accent; g.beginPath(); g.moveTo(X(cx0-2),st.py); g.lineTo(X(cx0-12),st.py-6); g.lineTo(X(cx0-12),st.py+6); g.closePath(); g.fill(); g.restore();
+      if(phs<2) K.plate(g,wd,X(cx0-16),st.py,C,{s:M.sm,a:A("right"),line:C.accent,c:C.accent}); else K.tick(g,X(cx0-24),st.py,6,C);
+      if(st.intr){ var iy=cy0+rh*(4+1.0); seg(g,bx0+4,iy,bx0+cw-4,iy,C.power,2,[5,3]); K.plate(g,SIN,X(cx0+cw*0.3),iy,C,{s:M.sm,line:C.power,c:C.power});
+        if(st.back){ var fy2=cy0+rh*(st.n+1.5), ty=cy0+rh*(3+1.5); g.save(); g.strokeStyle=C.power; g.lineWidth=2; g.beginPath(); g.moveTo(X(cx0-4),fy2); g.bezierCurveTo(X(cx0-30),fy2,X(cx0-30),ty,X(cx0-6),ty); g.stroke(); g.restore(); K.arrow(g,X(cx0-14),ty,X(cx0-4),ty,C.power,2,7); } }
       /* the SAFETY briefing ring */
-      var rx1=cx0-(M.ph?56:84), rcx=M.pad+(rx1-M.pad)/2, rR=Math.max(22,Math.min((rx1-M.pad)/2-6,bh/2-M.sm-6)), rcy=by+bh/2, lit=Math.floor(st.ph/1.4)%6;
+      var rx1=cx0-(M.ph?56:84), rcx=X(M.pad+(rx1-M.pad)/2), rR=Math.max(22,Math.min((rx1-M.pad)/2-6,bh/2-M.sm-6)), rcy=by+bh/2, lit=Math.floor(st.ph/1.4)%6;
       if(rR>18){ ring(g,rcx,rcy,rR,K.alpha(C.ink,0.2),1.4);
         for(i=0;i<6;i++){ var a=-Math.PI/2+i/6*PI2, px=rcx+Math.cos(a)*rR, pyy=rcy+Math.sin(a)*rR, on=i===lit;
           dot(g,px,pyy,Math.max(8,rR*0.2),on?C.accent:K.mix(C.panel,C.ink,0.15)); K.tx(g,BR[i][0],px,pyy,{c:on?C.panel:C.ink,s:Math.max(9,rR*0.2),w:700,m:true}); }

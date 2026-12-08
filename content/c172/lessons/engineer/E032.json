@@ -6,7 +6,9 @@
  "order": 32,
  "title_ar": "الأنابيب والخراطيم والوصلات",
  "title_en": "Fluid lines, hoses and fittings",
- "ata": ["20"],
+ "ata": [
+  "20"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,42 +17,71 @@
   "أن يطبّق مبادئ تركيب الخرطوم: بلا التواء، مع ارتخاء كافٍ، وانحناء لا يتجاوز الحد، وتثبيت يمنع الاحتكاك.",
   "أن يفحص الخطوط والخراطيم والمرابط كما يطلب الملحق D في Part 43، ويقرر متى تُستبدل."
  ],
+ "objectives_en": [
+  "Distinguish rigid tubing from flexible hoses, and when each is used on an aircraft such as the 172S.",
+  "Explain the difference between flared and flareless fittings, and why aircraft fittings are not mixed with automotive fittings.",
+  "Apply the principles of hose installation: no twist, enough slack, a bend no tighter than the limit, and support that prevents chafing.",
+  "Inspect lines, hoses and clamps as Appendix D to Part 43 requires, and decide when they are replaced."
+ ],
  "summary_ar": "كيف تنقل الأنابيب الصلبة والخراطيم المرنة الوقود والزيت وسائل المكابح في سيسنا 172S، وكيف تُركّب الوصلات المبوّقة وغير المبوّقة وتُشد، وكيف يُفحص الخرطوم ويُركّب بلا التواء، وما الذي يطلبه الفحص الدوري في هذه الخطوط.",
+ "summary_en": "How rigid tubing and flexible hoses carry fuel, oil and brake fluid in the Cessna 172S, how flared and flareless fittings are installed and tightened, how a hose is inspected and installed without twist, and what the periodic inspection requires for these lines.",
  "body": [
   {
    "type": "text",
    "heading": "قطرة تحت مقدمة الطائرة",
-   "text": "قبل رحلة تدريب صباحية، يلاحظ المهندس قطرات زيت على الأرض تحت مقدمة 172S، وأثراً لامعاً على خرطوم قرب مبرّد الزيت (Oil cooler, ATA 79). قد يكون السبب وصلة مرتخية، أو خرطوماً تشقق من الحرارة والعمر. الخطوط التي تنقل الوقود والزيت وسائل المكابح شرايين الطائرة، وأي ثقب فيها يعني فقد سائل، وقد يعني حريقاً في حجرة المحرك.\n\nلذلك تطلب الفقرة (d) من الملحق D في Part 43، في الفحص السنوي وفحص 100 ساعة، فحص الخطوط والخراطيم والمرابط في مجموعة المحرك والكنّة (Nacelle, ATA 54) بحثاً عن التسرب وسوء الحالة والارتخاء. ونموذج FAA هنا مرجعي؛ الملزم أنظمة سلطة الطيران المحلية."
+   "heading_en": "A drop under the nose",
+   "text": "قبل رحلة تدريب صباحية، يلاحظ المهندس قطرات زيت على الأرض تحت مقدمة 172S، وأثراً لامعاً على خرطوم قرب مبرّد الزيت (Oil cooler, ATA 79). قد يكون السبب وصلة مرتخية، أو خرطوماً تشقق من الحرارة والعمر. الخطوط التي تنقل الوقود والزيت وسائل المكابح شرايين الطائرة، وأي ثقب فيها يعني فقد سائل، وقد يعني حريقاً في حجرة المحرك.\n\nلذلك تطلب الفقرة (d) من الملحق D في Part 43، في الفحص السنوي وفحص 100 ساعة، فحص الخطوط والخراطيم والمرابط في مجموعة المحرك والكنّة (Nacelle, ATA 54) بحثاً عن التسرب وسوء الحالة والارتخاء. ونموذج FAA هنا مرجعي؛ الملزم أنظمة سلطة الطيران المحلية.",
+   "text_en": "Before a morning training flight, the engineer notices drops of oil on the ground under the nose of a 172S, and a shiny trace on a hose near the oil cooler (ATA 79). The cause may be a loose fitting, or a hose that has cracked from heat and age. The lines that carry fuel, oil and brake fluid are the aircraft's arteries, and any hole in them means loss of fluid, and may mean a fire in the engine compartment.\n\nThat is why paragraph (d) of Appendix D to Part 43 requires, in the annual and 100-hour inspections, inspecting the lines, hoses and clamps in the engine and nacelle (ATA 54) group for leaks, improper condition and looseness. The FAA model is a reference here; what is binding is the regulations of the local civil aviation authority."
   },
   {
    "type": "text",
    "heading": "الأنابيب الصلبة",
-   "text": "خط السوائل (Fluid line, ATA 20) إما أنبوب صلب أو خرطوم مرن (Flexible hose, ATA 20). الأنابيب الصلبة في الطائرات الخفيفة غالباً من سبائك الألومنيوم، ومن الفولاذ المقاوم للصدأ حيث الحرارة أو الضغط أعلى. يُعرَّف الأنبوب بمادته وقطره الخارجي وسماكة جداره، ويُكتب حجمه عادة برقم بعد شرطة يدل على القطر بأجزاء من ستة عشر من الإنش.\n\nفي 172S تمر خطوط الوقود من الخزانين في الجناحين إلى صمام الانتقاء ثم إلى مقدمة الطائرة، وتنزل خطوط المكابح على أرجل جهاز الهبوط الرئيسي، وتغذي خطوط رفيعة من الفولاذ المقاوم للصدأ فوهات الحقن من صمام التوزيع.\n\nالخدش أو الانبعاج في الأنبوب يُقاس ويُقارن بحدود المرجع والدليل. ما تجاوز الحد يُستبدل، ولا يُصلح أنبوب منبعج بالطرق. وعند تشكيل أنبوب جديد يُثنى بأداة ثني ونصف قطر صحيح، دون تسطيح أو تجعّد."
+   "heading_en": "Rigid tubing",
+   "text": "خط السوائل (Fluid line, ATA 20) إما أنبوب صلب أو خرطوم مرن (Flexible hose, ATA 20). الأنابيب الصلبة في الطائرات الخفيفة غالباً من سبائك الألومنيوم، ومن الفولاذ المقاوم للصدأ حيث الحرارة أو الضغط أعلى. يُعرَّف الأنبوب بمادته وقطره الخارجي وسماكة جداره، ويُكتب حجمه عادة برقم بعد شرطة يدل على القطر بأجزاء من ستة عشر من الإنش.\n\nفي 172S تمر خطوط الوقود من الخزانين في الجناحين إلى صمام الانتقاء ثم إلى مقدمة الطائرة، وتنزل خطوط المكابح على أرجل جهاز الهبوط الرئيسي، وتغذي خطوط رفيعة من الفولاذ المقاوم للصدأ فوهات الحقن من صمام التوزيع.\n\nالخدش أو الانبعاج في الأنبوب يُقاس ويُقارن بحدود المرجع والدليل. ما تجاوز الحد يُستبدل، ولا يُصلح أنبوب منبعج بالطرق. وعند تشكيل أنبوب جديد يُثنى بأداة ثني ونصف قطر صحيح، دون تسطيح أو تجعّد.",
+   "text_en": "A fluid line (ATA 20) is either a rigid tube or a flexible hose. Rigid tubing in light aircraft is usually aluminum alloy, and corrosion-resistant steel where temperature or pressure is higher. A tube is identified by its material, outside diameter and wall thickness, and its size is usually written as a dash number indicating the diameter in sixteenths of an inch.\n\nIn the 172S, the fuel lines run from the two tanks in the wings to the fuel selector valve and then to the front of the aircraft, the brake lines run down the main landing gear legs, and thin stainless steel lines feed the injector nozzles from the distribution valve.\n\nA scratch or dent in a tube is measured and compared with the limits of the reference and the manual. Anything beyond the limit is replaced, and a dented tube is not repaired by hammering. When a new tube is formed, it is bent with a bending tool at the correct radius, without flattening or wrinkling."
   },
   {
    "type": "text",
    "heading": "الوصلات",
-   "text": "تُربط الأنابيب بطريقتين أساسيتين. في الوصلة المبوّقة (Flared fitting, ATA 20) يُفتح طرف الأنبوب على شكل بوق بأداة خاصة، ثم تضغطه صامولة وجلبة على مخروط الوصلة. زاوية البوق في وصلات الطائرات القياسية تختلف عن زاوية وصلات السيارات والتبريد، فلا تخلط بينهما حتى لو بدت متشابهة؛ الوصلة غير المطابقة تتسرب أو تتشقق.\n\nوفي الوصلة غير المبوّقة (Flareless fitting, ATA 20) تُضغط جلبة على الأنبوب المستقيم فتعضّه عند الشد. تركيبها أول مرة يحتاج إجراءً خاصاً من المرجع.\n\nفي الحالتين اشدد بمفتاحين، واحد يمسك جسم الوصلة حتى لا يلتوي الأنبوب، وبالعزم الذي يحدده الدليل. الشد الزائد لا يوقف التسرب، بل يرقق البوق أو يشقه. ولا يوضع مانع تسرب على سطح البوق. أما الأسنان المخروطية للأنابيب فيوضع المانع المناسب على أسنانها الخارجية فقط، مع ترك أول سن نظيفاً حتى لا يدخل المانع إلى النظام."
+   "heading_en": "Fittings",
+   "text": "تُربط الأنابيب بطريقتين أساسيتين. في الوصلة المبوّقة (Flared fitting, ATA 20) يُفتح طرف الأنبوب على شكل بوق بأداة خاصة، ثم تضغطه صامولة وجلبة على مخروط الوصلة. زاوية البوق في وصلات الطائرات القياسية تختلف عن زاوية وصلات السيارات والتبريد، فلا تخلط بينهما حتى لو بدت متشابهة؛ الوصلة غير المطابقة تتسرب أو تتشقق.\n\nوفي الوصلة غير المبوّقة (Flareless fitting, ATA 20) تُضغط جلبة على الأنبوب المستقيم فتعضّه عند الشد. تركيبها أول مرة يحتاج إجراءً خاصاً من المرجع.\n\nفي الحالتين اشدد بمفتاحين، واحد يمسك جسم الوصلة حتى لا يلتوي الأنبوب، وبالعزم الذي يحدده الدليل. الشد الزائد لا يوقف التسرب، بل يرقق البوق أو يشقه. ولا يوضع مانع تسرب على سطح البوق. أما الأسنان المخروطية للأنابيب فيوضع المانع المناسب على أسنانها الخارجية فقط، مع ترك أول سن نظيفاً حتى لا يدخل المانع إلى النظام.",
+   "text_en": "Tubes are joined in two basic ways. In a flared fitting, the end of the tube is opened into a flare with a special tool, and then a nut and sleeve press it against the cone of the fitting. The flare angle of standard aircraft fittings differs from that of automotive and refrigeration fittings, so do not mix them up even if they look alike; a mismatched fitting leaks or cracks.\n\nIn a flareless fitting, a sleeve is pressed onto the straight tube and bites into it when tightened. Installing it for the first time needs a special procedure from the reference.\n\nIn both cases, tighten with two wrenches, one holding the body of the fitting so that the tube does not twist, and to the torque the manual specifies. Overtightening does not stop a leak; it thins or splits the flare. No sealant is put on the flare surface. For tapered pipe threads, however, the appropriate sealant is put on the male threads only, leaving the first thread clean so that the sealant does not enter the system."
   },
   {
    "type": "text",
    "heading": "الخراطيم المرنة",
-   "text": "الخرطوم المرن يُستعمل حيث توجد حركة أو اهتزاز، كما بين المحرك المثبت على وسائد مرنة وجسم الطائرة. حجمه يُعرّف بقطره الداخلي، ومادته حسب السائل والحرارة: مطاط صناعي بأنواع، أو PTFE بغلاف معدني مجدول. أمام الجدار الناري (Firewall, ATA 53) تُستعمل خراطيم مقاومة للنار أو مغطاة بغلاف مقاوم، حسب الدليل.\n\nعلى كثير من الخراطيم خط مطبوع على طولها هو خط الالتواء (Lay line, ATA 20). إن ظهر حلزونياً بعد التركيب فالخرطوم ملتوٍ، والالتواء يضعفه تحت الضغط وقد يفك وصلته. وعند التركيب: اترك ارتخاءً كافياً لأن الخرطوم يقصر قليلاً تحت الضغط، ولا تثنه أضيق من نصف القطر الأدنى المسموح، وثبّته بمرابط مبطنة حتى لا يحتك، وأبعده عن العادم.\n\nويحمل الخرطوم عادة علامة بتاريخ تصنيعه. الخراطيم المطاطية تتقادم حتى في المخزن، وبعض الأدلة تحدد عمراً لخراطيم حجرة المحرك."
+   "heading_en": "Flexible hoses",
+   "text": "الخرطوم المرن يُستعمل حيث توجد حركة أو اهتزاز، كما بين المحرك المثبت على وسائد مرنة وجسم الطائرة. حجمه يُعرّف بقطره الداخلي، ومادته حسب السائل والحرارة: مطاط صناعي بأنواع، أو PTFE بغلاف معدني مجدول. أمام الجدار الناري (Firewall, ATA 53) تُستعمل خراطيم مقاومة للنار أو مغطاة بغلاف مقاوم، حسب الدليل.\n\nعلى كثير من الخراطيم خط مطبوع على طولها هو خط الالتواء (Lay line, ATA 20). إن ظهر حلزونياً بعد التركيب فالخرطوم ملتوٍ، والالتواء يضعفه تحت الضغط وقد يفك وصلته. وعند التركيب: اترك ارتخاءً كافياً لأن الخرطوم يقصر قليلاً تحت الضغط، ولا تثنه أضيق من نصف القطر الأدنى المسموح، وثبّته بمرابط مبطنة حتى لا يحتك، وأبعده عن العادم.\n\nويحمل الخرطوم عادة علامة بتاريخ تصنيعه. الخراطيم المطاطية تتقادم حتى في المخزن، وبعض الأدلة تحدد عمراً لخراطيم حجرة المحرك.",
+   "text_en": "A flexible hose is used where there is movement or vibration, as between the engine, which sits on flexible mounts, and the airframe. Its size is identified by its inside diameter, and its material depends on the fluid and the temperature: synthetic rubber of various kinds, or PTFE with a braided metal cover. Forward of the firewall (ATA 53), fire-resistant hoses or hoses covered with a fire-resistant sleeve are used, as the manual specifies.\n\nMany hoses have a line printed along their length, the lay line. If it appears as a spiral after installation, the hose is twisted, and the twist weakens it under pressure and may loosen its fitting. When installing: leave enough slack, because the hose shortens slightly under pressure; do not bend it tighter than the minimum allowed bend radius; support it with cushioned clamps so that it does not chafe; and keep it away from the exhaust.\n\nA hose usually carries a marking with its date of manufacture. Rubber hoses age even on the shelf, and some manuals set a service life for engine compartment hoses."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مسار الوقود من الخزان إلى فوهات الحقن، ومبرّد الزيت، وخطوط المكابح",
-   "parts": ["fuel_tank", "fuel_selector_valve", "fuel_strainer", "engine_fuel_pump", "fuel_distribution_valve", "fuel_injection_nozzle", "oil_cooler", "brake_master_cylinder", "disc_brake"],
+   "label_en": "Show on the aircraft: the fuel path from the tank to the injector nozzles, the oil cooler and the brake lines",
+   "parts": [
+    "fuel_tank",
+    "fuel_selector_valve",
+    "fuel_strainer",
+    "engine_fuel_pump",
+    "fuel_distribution_valve",
+    "fuel_injection_nozzle",
+    "oil_cooler",
+    "brake_master_cylinder",
+    "disc_brake"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "اعرف الخط قبل أن تفكه",
-   "text": "في الطائرات التي تتبع المواصفات العسكرية والصناعية، يُلف على الخط شريط تعريف فيه اسم السائل ولون ورمز، وسهم لاتجاه الجريان. وحيث لا توجد أشرطة، اعرف كل خط من مخطط النظام في الدليل: وقود، أم زيت، أم سائل المكابح. السائل الهيدروليكي (Hydraulic fluid, ATA 29) في مكابح 172S ودعامة الأنف من نوع {{fact:fluid.hydraulic}}، ولا يوضع مكانه سائل مكابح السيارات، لأن السائل غير المطابق قد يتلف الموانع المطاطية."
+   "heading_en": "Know the line before you disconnect it",
+   "text": "في الطائرات التي تتبع المواصفات العسكرية والصناعية، يُلف على الخط شريط تعريف فيه اسم السائل ولون ورمز، وسهم لاتجاه الجريان. وحيث لا توجد أشرطة، اعرف كل خط من مخطط النظام في الدليل: وقود، أم زيت، أم سائل المكابح. السائل الهيدروليكي (Hydraulic fluid, ATA 29) في مكابح 172S ودعامة الأنف من نوع {{fact:fluid.hydraulic}}، ولا يوضع مكانه سائل مكابح السيارات، لأن السائل غير المطابق قد يتلف الموانع المطاطية.",
+   "text_en": "On aircraft that follow military and industry specifications, an identification tape is wrapped around the line with the name of the fluid, a color and a symbol, and an arrow for the direction of flow. Where there are no tapes, identify each line from the system diagram in the manual: fuel, oil or brake fluid. The hydraulic fluid (ATA 29) in the 172S brakes and nose gear strut is {{fact:fluid.hydraulic}}, and automotive brake fluid must not be used in its place, because a fluid that does not match can damage the rubber seals."
   },
   {
    "type": "steps",
    "title": "الفك والفحص والتركيب",
+   "title_en": "Removal, inspection and installation",
    "items": [
     "أزل الضغط، وصرّف السائل أو اسدد الخط حسب الدليل قبل الفك، واحذر الوقود وأبخرته.",
     "غطِّ كل فتحة فوراً بغطاء مناسب، لا بشريط لاصق يترك بقايا داخل الخط.",
@@ -59,28 +90,45 @@
     "ركّب البديل بالمواصفة المطلوبة نفسها، بلا التواء، وبالارتخاء والانحناء الصحيحين.",
     "اشدد بمفتاحين وبالعزم المحدد، ثم شغّل النظام أو اختبره بالضغط حسب الدليل، وابحث عن التسرب.",
     "سجّل العمل والقطعة ومصدرها."
+   ],
+   "items_en": [
+    "Relieve the pressure, drain the fluid or plug the line as the manual specifies before disconnecting, and beware of fuel and its vapors.",
+    "Cap every opening immediately with a suitable cap, not with adhesive tape that leaves residue inside the line.",
+    "Inspect the tube: dents, scratches, corrosion, and chafing at the clamps and pass-through points.",
+    "Inspect the hose: cracking, hardening or softening, bulging, external wear, the lay line, and leaks at the fittings.",
+    "Install the replacement to the same required specification, without twist, and with the correct slack and bend.",
+    "Tighten with two wrenches to the specified torque, then operate the system or pressure-test it as the manual specifies, and look for leaks.",
+    "Record the work, the part and its source."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الوقود والحرارة",
-   "text": "تسرب الوقود أو الزيت في حجرة المحرك قرب العادم الساخن خطر حريق مباشر. لا تعِد الطائرة للخدمة وفيها تسرب لم يُعرف مصدره، ولا تستبدل خرطوماً بآخر «يبدو مثله» دون مطابقة المواصفة. العمل على خطوط الوقود يحتاج تهوية وتأريضاً ومطفأة قريبة. هذا الدرس للاستخدام التعليمي فقط؛ المواصفات والعزوم من دليل الصيانة المعتمد."
+   "title_en": "Fuel and heat",
+   "text": "تسرب الوقود أو الزيت في حجرة المحرك قرب العادم الساخن خطر حريق مباشر. لا تعِد الطائرة للخدمة وفيها تسرب لم يُعرف مصدره، ولا تستبدل خرطوماً بآخر «يبدو مثله» دون مطابقة المواصفة. العمل على خطوط الوقود يحتاج تهوية وتأريضاً ومطفأة قريبة. هذا الدرس للاستخدام التعليمي فقط؛ المواصفات والعزوم من دليل الصيانة المعتمد.",
+   "text_en": "A fuel or oil leak in the engine compartment near the hot exhaust is a direct fire hazard. Do not return the aircraft to service with a leak whose source has not been found, and do not replace a hose with another that “looks the same” without matching the specification. Work on fuel lines needs ventilation, grounding and a fire extinguisher nearby. This lesson is for educational use only; the specifications and torques come from the approved maintenance manual."
   },
   {
    "type": "check",
    "q_ar": "بعد تركيب خرطوم زيت جديد، لاحظت أن الخط المطبوع عليه يلتف حوله. ماذا يعني ذلك وماذا تفعل؟",
-   "a_ar": "الخرطوم ملتوٍ، والالتواء يضعفه تحت الضغط وقد يفك وصلته. أفك إحدى الوصلتين وأعيد التركيب حتى يستقيم الخط، ثم أشد بالعزم المحدد وأختبر التسرب."
+   "q_en": "After installing a new oil hose, you notice that the line printed on it winds around it. What does this mean, and what do you do?",
+   "a_ar": "الخرطوم ملتوٍ، والالتواء يضعفه تحت الضغط وقد يفك وصلته. أفك إحدى الوصلتين وأعيد التركيب حتى يستقيم الخط، ثم أشد بالعزم المحدد وأختبر التسرب.",
+   "a_en": "The hose is twisted, and the twist weakens it under pressure and may loosen its fitting. I loosen one of the two fittings and reinstall the hose until the line is straight, then tighten to the specified torque and check for leaks."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: وصلة سيارات في نظام طائرة لأنها «تركب».\n\nثانياً: زيادة الشد لإيقاف تسرب سببه بوق تالف.\n\nثالثاً: خرطوم مشدود بلا ارتخاء، أو مثني أضيق من الحد.\n\nرابعاً: خط يحتك بالهيكل أو بسلك كهربائي دون مربط.\n\nخامساً: مانع تسرب على سطح البوق أو على أول سن."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: وصلة سيارات في نظام طائرة لأنها «تركب».\n\nثانياً: زيادة الشد لإيقاف تسرب سببه بوق تالف.\n\nثالثاً: خرطوم مشدود بلا ارتخاء، أو مثني أضيق من الحد.\n\nرابعاً: خط يحتك بالهيكل أو بسلك كهربائي دون مربط.\n\nخامساً: مانع تسرب على سطح البوق أو على أول سن.",
+   "text_en": "First: an automotive fitting in an aircraft system because it “fits”.\n\nSecond: more tightening to stop a leak caused by a damaged flare.\n\nThird: a hose pulled tight with no slack, or bent tighter than the limit.\n\nFourth: a line chafing against the structure or an electrical wire with no clamp.\n\nFifth: sealant on the flare surface or on the first thread."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الأنبوب الصلب للمسارات الثابتة، والخرطوم المرن حيث الحركة والاهتزاز. الوصلة المبوّقة تحتاج بوقاً سليماً بزاوية الطائرات، وتُشد بمفتاحين وبالعزم المحدد. والخرطوم يُركّب بلا التواء، مع ارتخاء وانحناء صحيحين، بعيداً عن الاحتكاك والحرارة. وكل تسرب في حجرة المحرك يُعامل كخطر حريق حتى يُعرف مصدره ويُصلح."
+   "heading_en": "Summary",
+   "text": "الأنبوب الصلب للمسارات الثابتة، والخرطوم المرن حيث الحركة والاهتزاز. الوصلة المبوّقة تحتاج بوقاً سليماً بزاوية الطائرات، وتُشد بمفتاحين وبالعزم المحدد. والخرطوم يُركّب بلا التواء، مع ارتخاء وانحناء صحيحين، بعيداً عن الاحتكاك والحرارة. وكل تسرب في حجرة المحرك يُعامل كخطر حريق حتى يُعرف مصدره ويُصلح.",
+   "text_en": "Rigid tubing is for fixed runs, and flexible hose for places with movement and vibration. A flared fitting needs a sound flare at the aircraft angle, and is tightened with two wrenches to the specified torque. A hose is installed without twist, with the correct slack and bend, away from chafing and heat. Every leak in the engine compartment is treated as a fire hazard until its source is found and repaired."
   }
  ],
  "key_terms": [
@@ -94,70 +142,132 @@
   "nacelle",
   "oil_cooler"
  ],
- "facts_used": ["fluid.hydraulic"],
- "parts": ["fuel_tank", "fuel_selector_valve", "fuel_strainer", "engine_fuel_pump", "fuel_distribution_valve", "fuel_injection_nozzle", "oil_cooler", "brake_master_cylinder", "disc_brake", "firewall"],
+ "facts_used": [
+  "fluid.hydraulic"
+ ],
+ "parts": [
+  "fuel_tank",
+  "fuel_selector_valve",
+  "fuel_strainer",
+  "engine_fuel_pump",
+  "fuel_distribution_valve",
+  "fuel_injection_nozzle",
+  "oil_cooler",
+  "brake_master_cylinder",
+  "disc_brake",
+  "firewall"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "لماذا تُشد الوصلة المبوّقة بمفتاحين؟",
+   "q_en": "Why is a flared fitting tightened with two wrenches?",
    "choices_ar": [
     "لمضاعفة العزم الواصل إلى الصامولة",
     "ليمسك أحدهما جسم الوصلة فلا يلتوي الأنبوب أو تدور الوصلة",
     "لأن مفتاحاً واحداً لا يناسب صواميل الطائرات",
     "حتى يُستغنى عن مفتاح العزم"
    ],
+   "choices_en": [
+    "To double the torque reaching the nut",
+    "So that one holds the body of the fitting, keeping the tube from twisting and the fitting from turning",
+    "Because a single wrench does not fit aircraft nuts",
+    "So that the torque wrench is no longer needed"
+   ],
    "answer": 1,
-   "explain_ar": "المفتاح الثاني يمنع جسم الوصلة من الدوران، فلا يلتوي الأنبوب ولا يتشقق البوق. أما قيمة الشد فتأتي من الدليل وتُقاس بالطريقة المحددة."
+   "explain_ar": "المفتاح الثاني يمنع جسم الوصلة من الدوران، فلا يلتوي الأنبوب ولا يتشقق البوق. أما قيمة الشد فتأتي من الدليل وتُقاس بالطريقة المحددة.",
+   "explain_en": "The second wrench stops the body of the fitting from turning, so the tube does not twist and the flare does not crack. The tightening value comes from the manual and is measured in the specified way."
   },
   {
    "q_ar": "وصلة مبوّقة رُكّبت بالعزم الصحيح لكنها ما زالت تتسرب قليلاً. ما الخطوة الصحيحة؟",
+   "q_en": "A flared fitting was installed at the correct torque but still leaks slightly. What is the correct step?",
    "choices_ar": [
     "زيادة الشد حتى يتوقف التسرب",
     "وضع مانع تسرب على سطح البوق",
     "فك الوصلة وفحص البوق والمخروط، ثم إعادة العمل أو الاستبدال حسب الدليل",
     "ترك التسرب لأنه خفيف"
    ],
+   "choices_en": [
+    "Tighten more until the leak stops",
+    "Put sealant on the flare surface",
+    "Disconnect the fitting and inspect the flare and the cone, then redo the work or replace parts as the manual specifies",
+    "Leave the leak, because it is light"
+   ],
    "answer": 2,
-   "explain_ar": "التسرب بعد العزم الصحيح يدل غالباً على بوق أو مخروط تالف أو غير مطابق. الشد الزائد يرقق البوق، والمانع على سطحه غير مسموح، والتسرب لا يُترك."
+   "explain_ar": "التسرب بعد العزم الصحيح يدل غالباً على بوق أو مخروط تالف أو غير مطابق. الشد الزائد يرقق البوق، والمانع على سطحه غير مسموح، والتسرب لا يُترك.",
+   "explain_en": "A leak after the correct torque usually indicates a damaged or mismatched flare or cone. Overtightening thins the flare, sealant on its surface is not allowed, and a leak is not left alone."
   },
   {
    "q_ar": "لماذا يُترك ارتخاء في الخرطوم المرن بين المحرك وجسم الطائرة؟",
+   "q_en": "Why is slack left in the flexible hose between the engine and the airframe?",
    "choices_ar": [
     "لأن الخرطوم يقصر قليلاً تحت الضغط، والمحرك يتحرك على وسائده",
     "ليسهل تعليقه قرب العادم",
     "حتى يُستغنى عن المرابط",
     "لأن الخرطوم المشدود يرفع الضغط في النظام"
    ],
+   "choices_en": [
+    "Because the hose shortens slightly under pressure, and the engine moves on its mounts",
+    "To make it easier to hang near the exhaust",
+    "So that clamps are no longer needed",
+    "Because a tight hose raises the pressure in the system"
+   ],
    "answer": 0,
-   "explain_ar": "تحت الضغط يتمدد الخرطوم قطرياً ويقصر طولياً، والمحرك يهتز ويتحرك. الخرطوم المشدود يُحمّل الوصلات ويشقها، والارتخاء لا يغني عن التثبيت والإبعاد عن العادم."
+   "explain_ar": "تحت الضغط يتمدد الخرطوم قطرياً ويقصر طولياً، والمحرك يهتز ويتحرك. الخرطوم المشدود يُحمّل الوصلات ويشقها، والارتخاء لا يغني عن التثبيت والإبعاد عن العادم.",
+   "explain_en": "Under pressure, a hose expands in diameter and shortens in length, and the engine vibrates and moves. A tight hose loads the fittings and cracks them, and slack does not replace securing the hose and keeping it away from the exhaust."
   },
   {
    "q_ar": "زميل يقترح تعبئة خزان المكابح بسائل مكابح سيارات لأنه متوفر. لماذا ترفض؟",
+   "q_en": "A colleague suggests filling the brake reservoir with automotive brake fluid because it is available. Why do you refuse?",
    "choices_ar": [
     "لأن لونه مختلف فقط",
     "لأن سائل السيارات أغلى ثمناً",
     "لأن سائل السيارات يصلح للمكابح الأسطوانية فقط",
     "لأن الدليل يحدد سائلاً من نوع آخر، والسائل غير المطابق قد يتلف الموانع المطاطية"
    ],
+   "choices_en": [
+    "Only because its color is different",
+    "Because automotive fluid is more expensive",
+    "Because automotive fluid is suitable only for drum brakes",
+    "Because the manual specifies a fluid of another type, and a fluid that does not match can damage the rubber seals"
+   ],
    "answer": 3,
-   "explain_ar": "يُستعمل في النظام السائل الذي يحدده الدليل فقط. سائل من أساس كيميائي مختلف قد يتلف الموانع ويسبب تسرباً أو فقد المكابح."
+   "explain_ar": "يُستعمل في النظام السائل الذي يحدده الدليل فقط. سائل من أساس كيميائي مختلف قد يتلف الموانع ويسبب تسرباً أو فقد المكابح.",
+   "explain_en": "Only the fluid the manual specifies is used in the system. A fluid with a different chemical base can damage the seals and cause a leak or loss of brakes."
   },
   {
    "q_ar": "ماذا يعني أن يظهر خط الالتواء حلزونياً على خرطوم بعد تركيبه؟",
+   "q_en": "What does it mean when the lay line appears as a spiral on a hose after installation?",
    "choices_ar": [
     "أن الخرطوم من نوع مقاوم للنار",
     "أن الخرطوم ملتوٍ ويجب إعادة تركيبه",
     "أن الخرطوم تجاوز عمره في المخزن",
     "أن الضغط في النظام أعلى من الحد"
    ],
+   "choices_en": [
+    "That the hose is a fire-resistant type",
+    "That the hose is twisted and must be reinstalled",
+    "That the hose has exceeded its shelf life",
+    "That the pressure in the system is above the limit"
+   ],
    "answer": 1,
-   "explain_ar": "خط الالتواء مستقيم على الخرطوم غير الملتوي، فظهوره حلزونياً علامة التواء أثناء التركيب. عمر الخرطوم يُعرف من علامة تاريخ التصنيع لا من هذا الخط."
+   "explain_ar": "خط الالتواء مستقيم على الخرطوم غير الملتوي، فظهوره حلزونياً علامة التواء أثناء التركيب. عمر الخرطوم يُعرف من علامة تاريخ التصنيع لا من هذا الخط.",
+   "explain_en": "The lay line is straight on a hose that is not twisted, so a spiral is a sign of twisting during installation. The hose's age is known from its date-of-manufacture marking, not from this line."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 9"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "IM", "loc": "Section 7, Section 8"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 9"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7, Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

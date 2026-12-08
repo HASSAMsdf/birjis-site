@@ -6,7 +6,9 @@
  "order": 6,
  "title_ar": "توجيهات صلاحية الطيران: البحث والامتثال",
  "title_en": "Airworthiness Directives: research and compliance",
- "ata": ["00"],
+ "ata": [
+  "00"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,47 +17,73 @@
   "أن يقرأ أقسام التوجيه ويحدد انطباقه وموعد الامتثال له.",
   "أن يطبّق طرق الامتثال ويدوّن حالة التوجيهات في السجلات."
  ],
+ "objectives_en": [
+  "Explain what an airworthiness directive is and why it is binding, and distinguish it from a service bulletin and a special airworthiness information bulletin.",
+  "Search for the directives that apply to a 172S and its engine, propeller and appliances.",
+  "Read the sections of a directive and determine whether it applies and when compliance is due.",
+  "Apply the methods of compliance and record the status of directives in the records."
+ ],
  "summary_ar": "كيف يبحث مهندس الصيانة عن توجيهات صلاحية الطيران التي تنطبق على سيسنا 172S ومحركها ومروحتها وأجهزتها، وكيف يقرأ التوجيه ويحسب موعده وينفّذه أو يطلب طريقة بديلة، وكيف يدوّن حالة التوجيهات في السجلات.",
+ "summary_en": "How a maintenance engineer searches for the airworthiness directives that apply to a Cessna 172S and its engine, propeller and appliances; how to read a directive, work out when it is due, and comply with it or request an alternative method; and how to record directive status in the records.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "طائرة 172S جاءت لفحصها السنوي. حالتها ممتازة: لا تسرّب ولا تآكل، ومحركها يعمل بسلاسة. لكن المهندس يجد في بحثه توجيه صلاحية طيران (Airworthiness Directive) منطبقاً عليها، ولا أثر في السجلات لتنفيذه، وقد فات موعد امتثاله. النتيجة: الطائرة غير صالحة للطيران (Airworthiness) حتى يُنفَّذ، مهما كانت حالتها الظاهرة. البحث عن التوجيهات ليس عملاً مكتبياً جانبياً، بل جزء من الحكم على الصلاحية نفسه."
+   "heading_en": "Why does this matter?",
+   "text": "طائرة 172S جاءت لفحصها السنوي. حالتها ممتازة: لا تسرّب ولا تآكل، ومحركها يعمل بسلاسة. لكن المهندس يجد في بحثه توجيه صلاحية طيران (Airworthiness Directive) منطبقاً عليها، ولا أثر في السجلات لتنفيذه، وقد فات موعد امتثاله. النتيجة: الطائرة غير صالحة للطيران (Airworthiness) حتى يُنفَّذ، مهما كانت حالتها الظاهرة. البحث عن التوجيهات ليس عملاً مكتبياً جانبياً، بل جزء من الحكم على الصلاحية نفسه.",
+   "text_en": "A 172S has come in for its annual inspection. Its condition is excellent: no leaks, no corrosion, and the engine runs smoothly. But while researching, the engineer finds an Airworthiness Directive that applies to it, with no record of compliance, and its compliance time has passed. The result: the aircraft is not airworthy until the directive is complied with, whatever its apparent condition. Researching directives is not a clerical side task; it is part of the airworthiness judgment itself."
   },
   {
    "type": "text",
    "heading": "ما التوجيه؟",
-   "text": "توجيه صلاحية الطيران في نموذج FAA قاعدة قانونية تصدر بموجب Part 39، حين تجد السلطة حالة غير آمنة في منتج، ويُرجَّح وجودها أو نشوؤها في منتجات أخرى من تصميم النوع نفسه. والمنتج الطائرة أو المحرك أو المروحة (Propeller, ATA 61)، وتصدر توجيهات أيضاً لأجهزة وقطع تُركَّب على طرازات كثيرة.\n\nيصدر التوجيه عادة بعد إشعار مقترح يتيح التعليق، ثم قاعدة نهائية. وحين يكون الخطر عاجلاً قد يصدر نافذاً فوراً مع قبول التعليقات بعده، أو توجيهاً طارئاً يُرسل إلى المالكين المعروفين ويسري عند تسلمه. ويتكوّن رقمه من السنة ثم رقم فترة الأسبوعين من السنة ثم رقم تسلسلي.\n\nلا تخلطه بنشرة معلومات الصلاحية الخاصة (Special Airworthiness Information Bulletin, SAIB)، فهي تنبيه إرشادي من السلطة لا يفرض إجراء، ولا بنشرة الخدمة (Service Bulletin) التي يصدرها المصنّع."
+   "heading_en": "What is a directive?",
+   "text": "توجيه صلاحية الطيران في نموذج FAA قاعدة قانونية تصدر بموجب Part 39، حين تجد السلطة حالة غير آمنة في منتج، ويُرجَّح وجودها أو نشوؤها في منتجات أخرى من تصميم النوع نفسه. والمنتج الطائرة أو المحرك أو المروحة (Propeller, ATA 61)، وتصدر توجيهات أيضاً لأجهزة وقطع تُركَّب على طرازات كثيرة.\n\nيصدر التوجيه عادة بعد إشعار مقترح يتيح التعليق، ثم قاعدة نهائية. وحين يكون الخطر عاجلاً قد يصدر نافذاً فوراً مع قبول التعليقات بعده، أو توجيهاً طارئاً يُرسل إلى المالكين المعروفين ويسري عند تسلمه. ويتكوّن رقمه من السنة ثم رقم فترة الأسبوعين من السنة ثم رقم تسلسلي.\n\nلا تخلطه بنشرة معلومات الصلاحية الخاصة (Special Airworthiness Information Bulletin, SAIB)، فهي تنبيه إرشادي من السلطة لا يفرض إجراء، ولا بنشرة الخدمة (Service Bulletin) التي يصدرها المصنّع.",
+   "text_en": "In the FAA model, an airworthiness directive is a legally binding rule issued under Part 39 when the authority finds an unsafe condition in a product, and that condition is likely to exist or develop in other products of the same type design. The product is the aircraft, the engine or the propeller (ATA 61), and directives are also issued for appliances and parts installed on many models.\n\nA directive is usually issued after a notice of proposed rulemaking that invites comment, followed by a final rule. When the danger is urgent, it may be issued effective immediately with comments accepted afterwards, or as an emergency directive sent to the known owners and effective upon receipt. Its number is made up of the year, then the number of the biweekly period within that year, then a sequence number.\n\nDo not confuse it with a Special Airworthiness Information Bulletin (SAIB), which is an advisory alert from the authority that does not require any action, or with a Service Bulletin, which is issued by the manufacturer."
   },
   {
    "type": "text",
    "heading": "أين تبحث؟",
-   "text": "تنشر FAA التوجيهات في نظامها الإلكتروني للوثائق التنظيمية DRS، ويُبحث فيه بالمصنّع والطراز. ولطائرة 172S لا يكفي بحث واحد:\n\nالهيكل: الطراز ونطاق الأرقام التسلسلية.\n\nالمحرك {{fact:engine.model}} برقمه التسلسلي، فبعض التوجيهات يخص دفعات إنتاج محددة.\n\nالمروحة طرازها {{fact:prop.model}}.\n\nالأجهزة والقطع المركّبة: المغناطيس (Magneto, ATA 74) أو نظام الإشعال، وجهاز إرسال تحديد الموقع في الطوارئ (ELT, ATA 25)، ومضخات الوقود، والإلكترونيات، وكل ما رُكّب بموجب شهادة نوع إضافية (STC). توجيهات الأجهزة تنطبق أينما رُكّب الجهاز، ولذلك تُنسى كثيراً."
+   "heading_en": "Where do you search?",
+   "text": "تنشر FAA التوجيهات في نظامها الإلكتروني للوثائق التنظيمية DRS، ويُبحث فيه بالمصنّع والطراز. ولطائرة 172S لا يكفي بحث واحد:\n\nالهيكل: الطراز ونطاق الأرقام التسلسلية.\n\nالمحرك {{fact:engine.model}} برقمه التسلسلي، فبعض التوجيهات يخص دفعات إنتاج محددة.\n\nالمروحة طرازها {{fact:prop.model}}.\n\nالأجهزة والقطع المركّبة: المغناطيس (Magneto, ATA 74) أو نظام الإشعال، وجهاز إرسال تحديد الموقع في الطوارئ (ELT, ATA 25)، ومضخات الوقود، والإلكترونيات، وكل ما رُكّب بموجب شهادة نوع إضافية (STC). توجيهات الأجهزة تنطبق أينما رُكّب الجهاز، ولذلك تُنسى كثيراً.",
+   "text_en": "The FAA publishes directives in its electronic regulatory document system, DRS, which can be searched by manufacturer and model. For a 172S, a single search is not enough:\n\nThe airframe: the model and the serial number range.\n\nThe {{fact:engine.model}} engine, by its serial number, since some directives cover specific production batches.\n\nThe propeller, model {{fact:prop.model}}.\n\nThe installed appliances and parts: the magnetos (ATA 74) or the ignition system, the emergency locator transmitter (ELT, ATA 25), the fuel pumps, the avionics, and everything installed under a Supplemental Type Certificate (STC). Appliance directives apply wherever the appliance is installed, which is why they are often forgotten."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قطع قد تخضع لتوجيهات تخص الهيكل أو المحرك أو الجهاز نفسه",
-   "parts": ["seats_rails", "magnetos", "elt", "propeller"],
+   "label_en": "Show on the aircraft: parts that may be subject to directives issued for the airframe, the engine or the appliance itself",
+   "parts": [
+    "seats_rails",
+    "magnetos",
+    "elt",
+    "propeller"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "اقرأ التوجيه كاملاً",
-   "text": "لكل توجيه أقسام ثابتة تقريباً: تاريخ النفاذ، والانطباق (الطرازات والأرقام التسلسلية، وأحياناً أرقام قطع)، ووصف الحالة غير الآمنة، ومواعيد الامتثال، والإجراءات المطلوبة، وطرق الامتثال البديلة، ومعلومات ذات صلة. اقرأ قسم الانطباق بدقة، فرقم تسلسلي واحد خارج النطاق يغيّر الحكم.\n\nوالمواعيد تُكتب غالباً بمعيارين، مثل مدة من الوقت في الخدمة (Time in service) بعد تاريخ النفاذ أو الفحص السنوي التالي، أيهما يحل أولاً. ويبقى التوجيه منطبقاً حتى لو عُدّلت الطائرة أو القطعة؛ فإن منع التعديلُ تنفيذ الإجراء كما كُتب، فاطلب طريقة امتثال بديلة (Alternative Method of Compliance, AMOC). وإن خالفت نشرة الخدمة التي بُني عليها التوجيه نصَّه، فالعمل بالتوجيه."
+   "heading_en": "Read the whole directive",
+   "text": "لكل توجيه أقسام ثابتة تقريباً: تاريخ النفاذ، والانطباق (الطرازات والأرقام التسلسلية، وأحياناً أرقام قطع)، ووصف الحالة غير الآمنة، ومواعيد الامتثال، والإجراءات المطلوبة، وطرق الامتثال البديلة، ومعلومات ذات صلة. اقرأ قسم الانطباق بدقة، فرقم تسلسلي واحد خارج النطاق يغيّر الحكم.\n\nوالمواعيد تُكتب غالباً بمعيارين، مثل مدة من الوقت في الخدمة (Time in service) بعد تاريخ النفاذ أو الفحص السنوي التالي، أيهما يحل أولاً. ويبقى التوجيه منطبقاً حتى لو عُدّلت الطائرة أو القطعة؛ فإن منع التعديلُ تنفيذ الإجراء كما كُتب، فاطلب طريقة امتثال بديلة (Alternative Method of Compliance, AMOC). وإن خالفت نشرة الخدمة التي بُني عليها التوجيه نصَّه، فالعمل بالتوجيه.",
+   "text_en": "Every directive has more or less fixed sections: the effective date; applicability (models and serial numbers, and sometimes part numbers); a description of the unsafe condition; compliance times; the required actions; alternative methods of compliance; and related information. Read the applicability section carefully, because a single serial number outside the range changes the verdict.\n\nCompliance times are often written with two criteria, such as a period of time in service after the effective date or the next annual inspection, whichever comes first. The directive still applies even if the aircraft or the part has been altered; if the alteration prevents the action from being done as written, request an Alternative Method of Compliance (AMOC). And if the service bulletin on which the directive is based differs from the directive's text, follow the directive."
   },
   {
    "type": "text",
    "heading": "طرق الامتثال",
-   "text": "قد يكون التوجيه لمرة واحدة، أو متكرراً بفترات ثابتة حتى يُنفَّذ إجراء نهائي يوقف التكرار إن نص عليه التوجيه. وقد يُحتسب عمل سابق إن سمح التوجيه بذلك.\n\nطريقة الامتثال البديلة (Alternative Method of Compliance, AMOC) لا يقررها المهندس ولا المالك، بل يوافق عليها مكتب FAA المذكور في التوجيه. وإن احتاجت الطائرة الطيران إلى مكان التنفيذ قبل الامتثال، فقد يُصدر لها تصريح الطيران الخاص (Special flight permit)، ما لم يمنعه التوجيه."
+   "heading_en": "Methods of compliance",
+   "text": "قد يكون التوجيه لمرة واحدة، أو متكرراً بفترات ثابتة حتى يُنفَّذ إجراء نهائي يوقف التكرار إن نص عليه التوجيه. وقد يُحتسب عمل سابق إن سمح التوجيه بذلك.\n\nطريقة الامتثال البديلة (Alternative Method of Compliance, AMOC) لا يقررها المهندس ولا المالك، بل يوافق عليها مكتب FAA المذكور في التوجيه. وإن احتاجت الطائرة الطيران إلى مكان التنفيذ قبل الامتثال، فقد يُصدر لها تصريح الطيران الخاص (Special flight permit)، ما لم يمنعه التوجيه.",
+   "text_en": "A directive may be a one-time action, or recurring at fixed intervals until a terminating action that ends the repetition is done, if the directive provides one. Previous work may count toward compliance if the directive allows it.\n\nAn Alternative Method of Compliance (AMOC) is not decided by the engineer or the owner; it is approved by the FAA office named in the directive. And if the aircraft needs to fly to the place where the work will be done before compliance, it may be issued a special flight permit, unless the directive prohibits it."
   },
   {
    "type": "text",
    "heading": "التسجيل والمسؤولية",
-   "text": "بعد التنفيذ يُدوَّن قيد صيانة للعمل (الدرس E005)، ويُحدَّث سجل حالة التوجيهات: رقم التوجيه وتاريخ مراجعته، وطريقة الامتثال، وتاريخ التنفيذ والوقت في الخدمة (Time in service)، وموعد الإجراء التالي إن كان متكرراً. ويبقى المالك أو المشغّل المسؤول الأول عن الامتثال، حتى إن الطيار نفسه يُسأل عن التوجيهات في معيار اختبار الطيار الخاص."
+   "heading_en": "Recording and responsibility",
+   "text": "بعد التنفيذ يُدوَّن قيد صيانة للعمل (الدرس E005)، ويُحدَّث سجل حالة التوجيهات: رقم التوجيه وتاريخ مراجعته، وطريقة الامتثال، وتاريخ التنفيذ والوقت في الخدمة (Time in service)، وموعد الإجراء التالي إن كان متكرراً. ويبقى المالك أو المشغّل المسؤول الأول عن الامتثال، حتى إن الطيار نفسه يُسأل عن التوجيهات في معيار اختبار الطيار الخاص.",
+   "text_en": "After compliance, a maintenance entry is made for the work (lesson E005), and the directive status record is updated: the directive number and its revision date, the method of compliance, the date of compliance and the time in service, and the time of the next action if it is recurring. The owner or operator remains primarily responsible for compliance, and even the pilot is tested on directives in the Private Pilot Airman Certification Standards."
   },
   {
    "type": "steps",
    "title": "بحث عملي قبل الفحص السنوي",
+   "title_en": "Hands-on research before the annual inspection",
    "items": [
     "اجمع بيانات التعريف: طراز الطائرة ورقمها التسلسلي من لوحة التعريف، وطراز المحرك والمروحة ورقماهما، وقائمة الأجهزة والتعديلات المركّبة.",
     "ابحث عن التوجيهات لكل بند، وانتبه للمراجعات وللتوجيهات التي حلّت محل أخرى.",
@@ -63,34 +91,52 @@
     "قارن بالسجلات: طريقة الامتثال، والتاريخ، والوقت في الخدمة، والتوقيع.",
     "احسب الموعد التالي للتوجيهات المتكررة بالمعيار الذي يحل أولاً.",
     "حدّث قائمة حالة التوجيهات، وسلّم المالك كتابةً ما لم يُنفَّذ."
+   ],
+   "items_en": [
+    "Gather the identification data: the aircraft's model and serial number from the identification plate, the engine and propeller models and their serial numbers, and the list of installed appliances and alterations.",
+    "Search for directives for each item, and watch for revisions and for directives that have superseded others.",
+    "Decide applicability for each directive, and write down the reason when it does not apply, such as a serial number outside the range.",
+    "Compare with the records: the method of compliance, the date, the time in service and the signature.",
+    "Calculate the next due time for recurring directives using whichever criterion comes first.",
+    "Update the directive status list, and give the owner a written list of whatever has not been complied with."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا إعادة إلى الخدمة قبل الامتثال",
-   "text": "طائرة عليها توجيه منطبق فات موعده دون تنفيذ ليست صالحة للطيران، ولا يغيّر ذلك حسن حالتها الظاهرة. والتوجيه الطارئ قد يوقف الطائرة فوراً. لا تعِد الطائرة إلى الخدمة قبل الامتثال، ولا تنقلها جواً إلا بتصريح طيران خاص، ما لم يمنعه التوجيه."
+   "title_en": "No return to service before compliance",
+   "text": "طائرة عليها توجيه منطبق فات موعده دون تنفيذ ليست صالحة للطيران، ولا يغيّر ذلك حسن حالتها الظاهرة. والتوجيه الطارئ قد يوقف الطائرة فوراً. لا تعِد الطائرة إلى الخدمة قبل الامتثال، ولا تنقلها جواً إلا بتصريح طيران خاص، ما لم يمنعه التوجيه.",
+   "text_en": "An aircraft with an applicable directive that is past due and has not been complied with is not airworthy, and its good apparent condition does not change that. An emergency directive may ground the aircraft immediately. Do not return the aircraft to service before compliance, and do not fly it anywhere except under a special flight permit, which is possible only if the directive does not prohibit one."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: البحث بطراز الطائرة وحده ونسيان المحرك والمروحة والأجهزة.\n\nثانياً: كتابة «لا ينطبق» دون سبب.\n\nثالثاً: حساب التوجيه المتكرر من تاريخ خاطئ، أو بمعيار واحد مع أن التوجيه يذكر معيارين.\n\nرابعاً: العمل بمراجعة قديمة من التوجيه.\n\nخامساً: افتراض أن القطعة المستبدلة خالية من التوجيه دون التحقق من رقمها."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: البحث بطراز الطائرة وحده ونسيان المحرك والمروحة والأجهزة.\n\nثانياً: كتابة «لا ينطبق» دون سبب.\n\nثالثاً: حساب التوجيه المتكرر من تاريخ خاطئ، أو بمعيار واحد مع أن التوجيه يذكر معيارين.\n\nرابعاً: العمل بمراجعة قديمة من التوجيه.\n\nخامساً: افتراض أن القطعة المستبدلة خالية من التوجيه دون التحقق من رقمها.",
+   "text_en": "First: searching by aircraft model alone and forgetting the engine, the propeller and the appliances.\n\nSecond: writing “not applicable” without a reason.\n\nThird: calculating a recurring directive from the wrong date, or by a single criterion when the directive states two.\n\nFourth: working from an old revision of the directive.\n\nFifth: assuming that a replacement part is not subject to the directive without checking its number."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "يطلب الملحق 8 لاتفاقية شيكاغو من دولة التسجيل أن تأخذ في الحسبان معلومات استمرار الصلاحية الإلزامية التي تصدرها دولة التصميم. سلطة الطيران المدني العراقية قد تتبنى توجيهات FAA مباشرة أو تصدر توجيهاتها الخاصة، فارجع إلى أنظمتها."
+   "title_en": "Outside the United States",
+   "text": "يطلب الملحق 8 لاتفاقية شيكاغو من دولة التسجيل أن تأخذ في الحسبان معلومات استمرار الصلاحية الإلزامية التي تصدرها دولة التصميم. سلطة الطيران المدني العراقية قد تتبنى توجيهات FAA مباشرة أو تصدر توجيهاتها الخاصة، فارجع إلى أنظمتها.",
+   "text_en": "Annex 8 to the Chicago Convention requires the state of registry to take into account the mandatory continuing airworthiness information issued by the state of design. The Iraqi Civil Aviation Authority may adopt FAA directives directly or issue its own, so refer to its regulations."
   },
   {
    "type": "check",
    "q_ar": "تبيّن أن جهاز إرسال الطوارئ في طائرة 172S صدر له توجيه، مع أن بحثك في توجيهات طراز الطائرة لم يُظهره. لماذا؟",
-   "a_ar": "لأن توجيهات الأجهزة تصدر للجهاز نفسه لا لطراز الطائرة، فتنطبق أينما رُكّب. لذلك يُبحث عن كل جهاز مركّب على حدة."
+   "q_en": "It turns out that a directive has been issued for the emergency locator transmitter in a 172S, even though your search of the aircraft model's directives did not show it. Why?",
+   "a_ar": "لأن توجيهات الأجهزة تصدر للجهاز نفسه لا لطراز الطائرة، فتنطبق أينما رُكّب. لذلك يُبحث عن كل جهاز مركّب على حدة.",
+   "a_en": "Because appliance directives are issued for the appliance itself, not for the aircraft model, so they apply wherever it is installed. That is why each installed appliance is searched separately."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التوجيه قاعدة ملزمة تعالج حالة غير آمنة. ابحث عنه للهيكل والمحرك والمروحة وكل جهاز مركّب، واقرأ انطباقه ومواعيده بدقة، ونفّذه كما كُتب أو بطريقة بديلة موافَق عليها، ثم دوّن طريقة الامتثال والموعد التالي. توجيه واحد منسي يكفي لإيقاف طائرة سليمة المظهر."
+   "heading_en": "Summary",
+   "text": "التوجيه قاعدة ملزمة تعالج حالة غير آمنة. ابحث عنه للهيكل والمحرك والمروحة وكل جهاز مركّب، واقرأ انطباقه ومواعيده بدقة، ونفّذه كما كُتب أو بطريقة بديلة موافَق عليها، ثم دوّن طريقة الامتثال والموعد التالي. توجيه واحد منسي يكفي لإيقاف طائرة سليمة المظهر.",
+   "text_en": "A directive is a binding rule that addresses an unsafe condition. Search for directives for the airframe, the engine, the propeller and every installed appliance; read their applicability and compliance times carefully; comply as written or by an approved alternative method; then record the method of compliance and the next due time. A single forgotten directive is enough to ground an aircraft that looks sound."
   }
  ],
  "key_terms": [
@@ -110,69 +156,124 @@
   "engine.model",
   "prop.model"
  ],
- "parts": ["seats_rails", "magnetos", "elt", "propeller", "engine_io360"],
+ "parts": [
+  "seats_rails",
+  "magnetos",
+  "elt",
+  "propeller",
+  "engine_io360"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "لماذا لا يكفي البحث عن توجيهات طراز الطائرة وحده؟",
+   "q_en": "Why is it not enough to search for the directives for the aircraft model alone?",
    "choices_ar": [
     "لأن FAA لا تصدر توجيهات للطائرات الخفيفة",
     "لأن للمحرك والمروحة والأجهزة المركّبة توجيهات مستقلة تنطبق أينما رُكّبت",
     "لأن التوجيهات تخص الطيارين لا الطائرات",
     "لأن التوجيه يسقط تلقائياً بعد مدة من صدوره"
    ],
+   "choices_en": [
+    "Because the FAA does not issue directives for light aircraft",
+    "Because the engine, the propeller and the installed appliances have their own directives that apply wherever they are installed",
+    "Because directives concern pilots, not aircraft",
+    "Because a directive lapses automatically some time after it is issued"
+   ],
    "answer": 1,
-   "explain_ar": "التوجيه يصدر للمنتج الذي فيه الحالة غير الآمنة: طائرة أو محرك أو مروحة أو جهاز. توجيهات المحرك والأجهزة لا تظهر في بحث طراز الطائرة."
+   "explain_ar": "التوجيه يصدر للمنتج الذي فيه الحالة غير الآمنة: طائرة أو محرك أو مروحة أو جهاز. توجيهات المحرك والأجهزة لا تظهر في بحث طراز الطائرة.",
+   "explain_en": "A directive is issued for the product that has the unsafe condition: an aircraft, an engine, a propeller or an appliance. Engine and appliance directives do not show up in a search by aircraft model."
   },
   {
    "q_ar": "يخالف إجراء في نشرة خدمة ما يطلبه توجيه صلاحية بُني عليها. بأيهما تعمل؟",
+   "q_en": "A procedure in a service bulletin conflicts with what an airworthiness directive based on that bulletin requires. Which one do you follow?",
    "choices_ar": [
     "بالتوجيه",
     "بالنشرة لأنها من المصنّع",
     "بالأسهل تنفيذاً",
     "بما يختاره المالك"
    ],
+   "choices_en": [
+    "The directive",
+    "The bulletin, because it comes from the manufacturer",
+    "Whichever is easier to carry out",
+    "Whichever the owner chooses"
+   ],
    "answer": 0,
-   "explain_ar": "التوجيه هو القاعدة الملزمة، وعند التعارض يُعمل بنصه لا بنص النشرة."
+   "explain_ar": "التوجيه هو القاعدة الملزمة، وعند التعارض يُعمل بنصه لا بنص النشرة.",
+   "explain_en": "The directive is the binding rule, and when the two conflict, its text is followed, not the bulletin's."
   },
   {
    "q_ar": "طائرتك معدّلة بطريقة تمنع تنفيذ إجراء التوجيه كما كُتب. ما الطريق الصحيح؟",
+   "q_en": "Your aircraft has been altered in a way that prevents the directive's action from being done as written. What is the correct path?",
    "choices_ar": [
     "اعتبار التوجيه غير منطبق لأن الطائرة معدّلة",
     "تنفيذ الجزء الممكن منه فقط",
     "تأجيله حتى الفحص السنوي التالي",
     "طلب طريقة امتثال بديلة يوافق عليها مكتب FAA المذكور في التوجيه"
    ],
+   "choices_en": [
+    "Treat the directive as not applicable because the aircraft has been altered",
+    "Do only the part of it that is possible",
+    "Postpone it until the next annual inspection",
+    "Request an alternative method of compliance approved by the FAA office named in the directive"
+   ],
    "answer": 3,
-   "explain_ar": "التعديل لا يُسقط التوجيه. حين يتعذر التنفيذ كما كُتب، يُطلب امتثال بديل موافَق عليه قبل موعد الامتثال."
+   "explain_ar": "التعديل لا يُسقط التوجيه. حين يتعذر التنفيذ كما كُتب، يُطلب امتثال بديل موافَق عليه قبل موعد الامتثال.",
+   "explain_en": "An alteration does not cancel a directive. When the action cannot be done as written, an approved alternative method of compliance is requested before the compliance time."
   },
   {
    "q_ar": "توجيه متكرر موعده مدة من الوقت في الخدمة أو مدة زمنية، أيهما يحل أولاً. كيف تحسب الموعد التالي؟",
+   "q_en": "A recurring directive is due after a period of time in service or a calendar period, whichever comes first. How do you calculate the next due time?",
    "choices_ar": [
     "بالوقت في الخدمة فقط لأنه أدق",
     "بالتاريخ فقط لأنه أسهل",
     "بالمعيار الذي يحل أولاً، محسوباً من آخر تنفيذ حسب نص التوجيه",
     "بما يختاره المالك من المعيارين"
    ],
+   "choices_en": [
+    "By time in service only, because it is more precise",
+    "By date only, because it is easier",
+    "By whichever criterion comes first, counted from the last compliance as the directive's text specifies",
+    "By whichever of the two criteria the owner chooses"
+   ],
    "answer": 2,
-   "explain_ar": "عبارة «أيهما يحل أولاً» تعني أن المعيار الأقرب هو الملزم. والاكتفاء بمعيار واحد قد يجعل الطائرة تتجاوز الموعد دون أن ينتبه أحد."
+   "explain_ar": "عبارة «أيهما يحل أولاً» تعني أن المعيار الأقرب هو الملزم. والاكتفاء بمعيار واحد قد يجعل الطائرة تتجاوز الموعد دون أن ينتبه أحد.",
+   "explain_en": "The phrase “whichever comes first” means the nearer criterion is the binding one. Relying on a single criterion can let the aircraft pass the due time without anyone noticing."
   },
   {
    "q_ar": "ما الفرق بين توجيه الصلاحية ونشرة معلومات الصلاحية الخاصة (SAIB)؟",
+   "q_en": "What is the difference between an airworthiness directive and a Special Airworthiness Information Bulletin (SAIB)?",
    "choices_ar": [
     "لا فرق بينهما",
     "التوجيه ملزم قانوناً، والنشرة الخاصة تنبيه إرشادي لا يفرض إجراء",
     "النشرة الخاصة ملزمة والتوجيه إرشادي",
     "كلاهما يصدره المصنّع"
    ],
+   "choices_en": [
+    "There is no difference between them",
+    "The directive is legally binding, while the SAIB is an advisory alert that does not require any action",
+    "The SAIB is binding and the directive is advisory",
+    "Both are issued by the manufacturer"
+   ],
    "answer": 1,
-   "explain_ar": "التوجيه قاعدة بموجب Part 39. أما نشرة المعلومات الخاصة فتصدرها السلطة لتنبيه المالكين والمهندسين إلى أمر دون أن تلزمهم بإجراء."
+   "explain_ar": "التوجيه قاعدة بموجب Part 39. أما نشرة المعلومات الخاصة فتصدرها السلطة لتنبيه المالكين والمهندسين إلى أمر دون أن تلزمهم بإجراء.",
+   "explain_en": "A directive is a rule under Part 39. A Special Airworthiness Information Bulletin is issued by the authority to alert owners and engineers to an issue without obliging them to take any action."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "AC39-7D", "loc": ""},
-  {"id": "ACS", "loc": "Area I, Task B"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AC39-7D",
+   "loc": ""
+  },
+  {
+   "id": "ACS",
+   "loc": "Area I, Task B"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

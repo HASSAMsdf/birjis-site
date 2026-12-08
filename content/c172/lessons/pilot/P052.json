@@ -18,26 +18,41 @@
   "أن يكتب مجموعة حدود شخصية أولية تشمل الطقس والريح والوقود والحداثة.",
   "أن يتخذ قرار الإقلاع أو الإلغاء، ويضع نقاط قرار للرحلة نفسها."
  ],
+ "objectives_en": [
+  "Explain the difference between legal weather minimums and personal minimums, and why personal minimums are set in advance, on the ground.",
+  "Apply the PAVE checklist and the IMSAFE checklist to identify the risks of a specific flight.",
+  "Assess risks by their likelihood and severity, and recognize the effect of several small risks adding up.",
+  "Write an initial set of personal minimums covering weather, wind, fuel and recent flight experience.",
+  "Make the go/no-go decision, and set decision points for the flight itself."
+ ],
  "summary_ar": "كيف تقرر أن تطير أو لا تطير: الفرق بين الحدود القانونية للطقس والحدود الشخصية، وقائمتا PAVE وIMSAFE لتحديد المخاطر، وتقدير احتمالها وشدتها وتراكمها، وكتابة حدودك الشخصية مسبقاً، ونقاط القرار أثناء الرحلة.",
+ "summary_en": "How to decide whether to fly or not: the difference between legal weather minimums and personal minimums, the PAVE and IMSAFE checklists for identifying risks, assessing their likelihood, severity and accumulation, writing your personal minimums in advance, and decision points during the flight.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "صباح يوم عطلة. الركاب في المطار، والحقائب في الطائرة، ونشرة الطقس تقول إن السقف (Ceiling) في الوجهة منخفض لكنه فوق الحد القانوني، ويُتوقع أن يتحسن بعد الظهر. يقول أحدهم: «الطقس قانوني، فلماذا ننتظر؟» هذه اللحظة، على الأرض، هي أسهل مكان لكسر سلسلة حادث. في الجو يصبح كل خيار أصعب وأغلى.\n\nيشرح PHAK في الفصل الثاني اتخاذ القرار الجوي (Aeronautical decision-making, ADM)، ويقدّم دليل إدارة المخاطر (RMH) أدوات عملية له. وتتوقع مهمة معلومات الطقس في ACS (المنطقة الأولى، المهمة C) أن يتخذ الطيار قرار الإقلاع أو الإلغاء بناءً على المعلومات التي جمعها، لا على رغبته في الطيران."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "صباح يوم عطلة. الركاب في المطار، والحقائب في الطائرة، ونشرة الطقس تقول إن السقف (Ceiling) في الوجهة منخفض لكنه فوق الحد القانوني، ويُتوقع أن يتحسن بعد الظهر. يقول أحدهم: «الطقس قانوني، فلماذا ننتظر؟» هذه اللحظة، على الأرض، هي أسهل مكان لكسر سلسلة حادث. في الجو يصبح كل خيار أصعب وأغلى.\n\nيشرح PHAK في الفصل الثاني اتخاذ القرار الجوي (Aeronautical decision-making, ADM)، ويقدّم دليل إدارة المخاطر (RMH) أدوات عملية له. وتتوقع مهمة معلومات الطقس في ACS (المنطقة الأولى، المهمة C) أن يتخذ الطيار قرار الإقلاع أو الإلغاء بناءً على المعلومات التي جمعها، لا على رغبته في الطيران.",
+   "text_en": "A weekend morning. The passengers are at the airport, the bags are in the airplane, and the weather briefing says the ceiling at the destination is low but above the legal minimum, and is expected to improve in the afternoon. Someone says, “The weather is legal, so why wait?” This moment, on the ground, is the easiest place to break an accident chain. In the air, every option becomes harder and more costly.\n\nThe second chapter of the PHAK explains aeronautical decision-making (ADM), and the Risk Management Handbook (RMH) offers practical tools for it. The weather information task in the ACS (Area I, Task C) expects the pilot to make the go/no-go decision based on the information gathered, not on the desire to fly."
   },
   {
    "type": "text",
    "heading": "القانوني ليس آمناً بالضرورة",
-   "text": "الحدود الدنيا للطقس للطيران بالرؤية (الدرس P008) هي أدنى ما يسمح به القانون، لا ما يناسب كل طيار. ففي نموذج FAA لا تقل الرؤية في معظم المجال الخاضع للمراقبة عن {{fact:vfr.vis_basic}}، ولا تطير بالرؤية تحت السقف داخل حدود المنطقة السطحية لمطار في مجال مراقَب إن كان السقف أقل من {{fact:vfr.ceiling_surface_area}}، إلا بتصريح الطيران بالرؤية الخاص (Special VFR). هذه الأرقام وُضعت لطيار مؤهل في ظروف عادية. هي لا تعرف أنك لم تطر منذ أسابيع، ولا أن الرحلة ليلاً فوق أرض بلا أضواء، ولا أنك متعب.\n\nلذلك يضع الطيار الحكيم حدوده الشخصية (Personal minimums): حدوداً يكتبها لنفسه مسبقاً، أعلى من القانونية، تناسب تدريبه وخبرته وحداثته والطائرة التي يطير بها. ميزتها أنها تُقرَّر وأنت هادئ على الأرض، لا وأنت تحت ضغط الركاب والوقت."
+   "heading_en": "Legal is not necessarily safe",
+   "text": "الحدود الدنيا للطقس للطيران بالرؤية (الدرس P008) هي أدنى ما يسمح به القانون، لا ما يناسب كل طيار. ففي نموذج FAA لا تقل الرؤية في معظم المجال الخاضع للمراقبة عن {{fact:vfr.vis_basic}}، ولا تطير بالرؤية تحت السقف داخل حدود المنطقة السطحية لمطار في مجال مراقَب إن كان السقف أقل من {{fact:vfr.ceiling_surface_area}}، إلا بتصريح الطيران بالرؤية الخاص (Special VFR). هذه الأرقام وُضعت لطيار مؤهل في ظروف عادية. هي لا تعرف أنك لم تطر منذ أسابيع، ولا أن الرحلة ليلاً فوق أرض بلا أضواء، ولا أنك متعب.\n\nلذلك يضع الطيار الحكيم حدوده الشخصية (Personal minimums): حدوداً يكتبها لنفسه مسبقاً، أعلى من القانونية، تناسب تدريبه وخبرته وحداثته والطائرة التي يطير بها. ميزتها أنها تُقرَّر وأنت هادئ على الأرض، لا وأنت تحت ضغط الركاب والوقت.",
+   "text_en": "The VFR weather minimums (lesson P008) are the lowest the regulations allow, not what suits every pilot. In the FAA model, visibility in most controlled airspace must be at least {{fact:vfr.vis_basic}}, and you may not fly VFR beneath the ceiling within the lateral boundaries of the surface area of an airport in controlled airspace when the ceiling is less than {{fact:vfr.ceiling_surface_area}}, except with a special VFR clearance. These numbers were set for a qualified pilot in normal conditions. They do not know that you have not flown for weeks, that the flight is at night over unlit terrain, or that you are tired.\n\nThat is why a wise pilot sets personal minimums: limits the pilot writes down in advance, higher than the legal ones, to fit their own training, experience, recency and the airplane they fly. Their advantage is that they are decided while you are calm on the ground, not while you are under pressure from passengers and the clock."
   },
   {
    "type": "text",
    "heading": "قائمة PAVE: أين تبحث عن المخاطر",
-   "text": "قبل أن تقرر، ابحث عن المخاطر في أربعة مجالات تجمعها قائمة PAVE (PAVE checklist):\n\nالطيار (Pilot): هل أنت لائق اليوم؟ راجع قائمة IMSAFE (IMSAFE checklist): المرض، والأدوية، والضغط النفسي، والكحول، والإرهاق، والحالة العاطفية والأكل. وراجع حداثتك وخبرتك على هذا الطراز وفي هذا النوع من الرحلات.\n\nالطائرة (Aircraft): صلاحيتها ووثائقها، والمعدات اللازمة للرحلة، والوقود، والأداء مع الوزن والارتفاع الكثافي.\n\nالبيئة (enVironment): الطقس على المسار وفي الوجهة والبديل، والتضاريس، وطول المدرج وحالته، والمجال الجوي، والليل.\n\nالضغوط الخارجية (External pressures): ركاب ينتظرون، وموعد عمل، وحجز فندق، ورغبة في إثبات النفس. هذا البند هو الأخطر غالباً، لأنه يجعلك ترى البنود الأخرى أفضل مما هي."
+   "heading_en": "The PAVE checklist: where to look for risks",
+   "text": "قبل أن تقرر، ابحث عن المخاطر في أربعة مجالات تجمعها قائمة PAVE (PAVE checklist):\n\nالطيار (Pilot): هل أنت لائق اليوم؟ راجع قائمة IMSAFE (IMSAFE checklist): المرض، والأدوية، والضغط النفسي، والكحول، والإرهاق، والحالة العاطفية والأكل. وراجع حداثتك وخبرتك على هذا الطراز وفي هذا النوع من الرحلات.\n\nالطائرة (Aircraft): صلاحيتها ووثائقها، والمعدات اللازمة للرحلة، والوقود، والأداء مع الوزن والارتفاع الكثافي.\n\nالبيئة (enVironment): الطقس على المسار وفي الوجهة والبديل، والتضاريس، وطول المدرج وحالته، والمجال الجوي، والليل.\n\nالضغوط الخارجية (External pressures): ركاب ينتظرون، وموعد عمل، وحجز فندق، ورغبة في إثبات النفس. هذا البند هو الأخطر غالباً، لأنه يجعلك ترى البنود الأخرى أفضل مما هي.",
+   "text_en": "Before you decide, look for risks in four areas, gathered in the PAVE checklist:\n\nPilot: are you fit to fly today? Go through the IMSAFE checklist: illness, medication, stress, alcohol, fatigue, and emotional state and eating. And review your recency, and your experience in this model and on this kind of flight.\n\nAircraft: its airworthiness and documents, the equipment required for the flight, the fuel, and its performance given the weight and the density altitude.\n\nEnVironment: the weather along the route and at the destination and alternate, the terrain, the runway length and condition, the airspace, and night.\n\nExternal pressures: passengers who are waiting, a business appointment, a hotel reservation, a wish to prove yourself. This item is often the most dangerous, because it makes you see the other items as better than they are."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الطائرة جزء من القرار، ومنها الوقود والإطارات وأنبوب بيتو التي تفحصها قبل كل رحلة",
+   "label_en": "Show on the airplane: the airplane is part of the decision, including the fuel, the tires and the pitot tube that you check before every flight",
    "parts": [
     "fuel_tank",
     "main_wheel_tire",
@@ -48,6 +63,7 @@
   {
    "type": "steps",
    "title": "كيف تكتب حدودك الشخصية",
+   "title_en": "How to write your personal minimums",
    "items": [
     "اكتبها على ورقة أو في دفترك، مع مدربك، قبل أن تحتاجها.",
     "السقف والرؤية: قيمتان أعلى من القانونيتين للنهار، وأعلى منهما لليل وللمطارات والمناطق التي لا تعرفها.",
@@ -55,22 +71,35 @@
     "الوقود: احتياطي فوق الحد القانوني، وهو في نموذج FAA {{fact:reg.vfr_reserve_day}} نهاراً و{{fact:reg.vfr_reserve_night}} ليلاً.",
     "الحداثة: كم مضى على آخر رحلة لك، وعلى آخر هبوط بريح مستعرضة أو على مدرج قصير.",
     "شدّد حدودك إذا اجتمعت عوامل عدة، ولا تخففها إلا بعد تدريب مع مدرّب، وأبداً ليس يوم الرحلة."
+   ],
+   "items_en": [
+    "Write them on paper or in your notebook, with your instructor, before you need them.",
+    "Ceiling and visibility: two values above the legal ones for day, and higher still for night and for airports and areas you do not know.",
+    "Wind: a limit for the total wind, the crosswind component and the gusts, below the maximum demonstrated crosswind velocity in the POH ({{fact:wind.max_demo_xwind}}) and below what you have practiced recently.",
+    "Fuel: a reserve above the legal minimum, which in the FAA model is {{fact:reg.vfr_reserve_day}} by day and {{fact:reg.vfr_reserve_night}} at night.",
+    "Recency: how long it has been since your last flight, and since your last crosswind landing or short-runway landing.",
+    "Tighten your minimums when several factors combine, and relax them only after training with an instructor, and never on the day of the flight."
    ]
   },
   {
    "type": "text",
    "heading": "تقدير المخاطر واتخاذ القرار",
-   "text": "إدارة المخاطر (Risk management) تبدأ بسؤالين عن كل خطر، كما يقترح RMH: ما احتمال وقوعه؟ وما شدة نتيجته إن وقع؟ خطر محتمل ونتيجته خطيرة لا يُقبل؛ وخطر بعيد ونتيجته بسيطة يمكن قبوله مع الانتباه.\n\nوالمهم أن المخاطر تتراكم. سقف منخفض لكنه ضمن حدودك، وطيار متعب قليلاً، ومطار لا تعرفه، وركاب ينتظرون: كل بند وحده مقبول، ومجموعها رحلة خطرة. لذلك لا تسأل «هل تجاوزت حداً؟» فقط، بل «كم بنداً اقترب من حدّه؟».\n\nبعدها خفّف ما تستطيع: أخّر الإقلاع حتى يتحسن الطقس، أو غيّر المسار، أو خذ وقوداً أكثر، أو قلّل الحمولة، أو اطلب مدرّباً معك. وإن بقيت المخاطر عالية فالقرار الصحيح هو الإلغاء. ويصف PHAK دورة بسيطة تتكرر طوال الرحلة: لاحظ الخطر، ثم قيّمه، ثم تصرّف، ثم راجع النتيجة."
+   "heading_en": "Assessing risk and making the decision",
+   "text": "إدارة المخاطر (Risk management) تبدأ بسؤالين عن كل خطر، كما يقترح RMH: ما احتمال وقوعه؟ وما شدة نتيجته إن وقع؟ خطر محتمل ونتيجته خطيرة لا يُقبل؛ وخطر بعيد ونتيجته بسيطة يمكن قبوله مع الانتباه.\n\nوالمهم أن المخاطر تتراكم. سقف منخفض لكنه ضمن حدودك، وطيار متعب قليلاً، ومطار لا تعرفه، وركاب ينتظرون: كل بند وحده مقبول، ومجموعها رحلة خطرة. لذلك لا تسأل «هل تجاوزت حداً؟» فقط، بل «كم بنداً اقترب من حدّه؟».\n\nبعدها خفّف ما تستطيع: أخّر الإقلاع حتى يتحسن الطقس، أو غيّر المسار، أو خذ وقوداً أكثر، أو قلّل الحمولة، أو اطلب مدرّباً معك. وإن بقيت المخاطر عالية فالقرار الصحيح هو الإلغاء. ويصف PHAK دورة بسيطة تتكرر طوال الرحلة: لاحظ الخطر، ثم قيّمه، ثم تصرّف، ثم راجع النتيجة.",
+   "text_en": "Risk management starts with two questions about every hazard, as the RMH suggests: How likely is it to happen? And how severe would the outcome be if it did? A likely hazard with a serious outcome is not accepted; an unlikely hazard with a minor outcome can be accepted with attention.\n\nImportantly, risks add up. A low ceiling that is still within your minimums, a slightly tired pilot, an unfamiliar airport, and passengers who are waiting: each item alone is acceptable, but together they make a dangerous flight. So do not ask only “Have I exceeded a limit?” but also “How many items are close to their limit?”\n\nThen mitigate what you can: delay the takeoff until the weather improves, change the route, take more fuel, reduce the load, or ask an instructor to come with you. If the risk remains high, the right decision is to cancel. The PHAK describes a simple cycle that repeats throughout the flight: perceive the hazard, then process it, then act, then review the result."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "القرار لا ينتهي عند الإقلاع",
-   "text": "ضع في خطتك نقاط قرار: «إن كان السقف عند هذه النقطة أدنى من حدي فسأعود أو أحوّل». الانحياز للاستمرار في الخطة (Plan continuation bias) يدفع الطيار إلى الإكمال كلما اقترب من الوجهة، حتى حين تسوء الظروف. والطيران بالرؤية إلى ظروف لا تسمح بها من أخطر أسباب الحوادث القاتلة في الطيران العام. الإلغاء أو العودة ليس فشلاً؛ هو القرار الذي يجعلك تطير غداً."
+   "title_en": "The decision does not end at takeoff",
+   "text": "ضع في خطتك نقاط قرار: «إن كان السقف عند هذه النقطة أدنى من حدي فسأعود أو أحوّل». الانحياز للاستمرار في الخطة (Plan continuation bias) يدفع الطيار إلى الإكمال كلما اقترب من الوجهة، حتى حين تسوء الظروف. والطيران بالرؤية إلى ظروف لا تسمح بها من أخطر أسباب الحوادث القاتلة في الطيران العام. الإلغاء أو العودة ليس فشلاً؛ هو القرار الذي يجعلك تطير غداً.",
+   "text_en": "Build decision points into your plan: “If the ceiling at this point is below my minimum, I will turn back or divert.” Plan continuation bias pushes pilots to press on the closer they get to the destination, even when conditions deteriorate. And continued VFR flight into conditions that do not permit it is one of the most dangerous causes of fatal accidents in general aviation. Canceling or turning back is not a failure; it is the decision that lets you fly tomorrow."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف التي قد تعرض طقساً محدَّثاً، وشريط المحرك حيث تراقب الوقود في الجو",
+   "label_en": "Show in the cockpit: the multi-function display, which may show updated weather, and the engine indication strip, where you monitor fuel in flight",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -80,23 +109,31 @@
   {
    "type": "check",
    "q_ar": "حدّك الشخصي للمكوّن المستعرض أقل من القيمة المثبتة في الدليل. الريح المتوقعة على مدرج الوجهة تقع بين حدك والقيمة المثبتة، والطقس عدا ذلك جيد. ماذا تفعل؟",
-   "a_ar": "لا أخطط للهبوط على ذلك المدرج بهذه الريح. أبحث عن مطار بمدرج يواجه الريح، أو أؤجل الرحلة، أو أطير مع مدرّب لأتدرب. القيمة المثبتة ليست حداً شخصياً لي."
+   "q_en": "Your personal limit for the crosswind component is below the demonstrated value in the POH. The expected wind on the destination runway falls between your limit and the demonstrated value, and the weather is otherwise good. What do you do?",
+   "a_ar": "لا أخطط للهبوط على ذلك المدرج بهذه الريح. أبحث عن مطار بمدرج يواجه الريح، أو أؤجل الرحلة، أو أطير مع مدرّب لأتدرب. القيمة المثبتة ليست حداً شخصياً لي.",
+   "a_en": "I do not plan to land on that runway in that wind. I look for an airport with a runway into the wind, postpone the flight, or fly with an instructor to practice. The demonstrated value is not a personal limit for me."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "اعتبار الحد القانوني حداً شخصياً. وتخفيف الحدود صباح الرحلة لأن «الطقس قريب منها». والحكم على كل بند منفرداً وإهمال اجتماعها. وترك الضغوط الخارجية تقرر عنك، ومنها المال الذي دفعته لاستئجار الطائرة. والإقلاع دون خطة بديلة: مطار بديل، أو مبيت، أو العودة بالسيارة."
+   "heading_en": "Common mistakes",
+   "text": "اعتبار الحد القانوني حداً شخصياً. وتخفيف الحدود صباح الرحلة لأن «الطقس قريب منها». والحكم على كل بند منفرداً وإهمال اجتماعها. وترك الضغوط الخارجية تقرر عنك، ومنها المال الذي دفعته لاستئجار الطائرة. والإقلاع دون خطة بديلة: مطار بديل، أو مبيت، أو العودة بالسيارة.",
+   "text_en": "Treating the legal minimum as a personal minimum. Relaxing your minimums on the morning of the flight because “the weather is close to them.” Judging each item on its own and ignoring how they combine. Letting external pressures decide for you, including the money you paid to rent the airplane. Taking off without a backup plan: an alternate airport, an overnight stay, or driving back."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "نستعمل لوائح FAA وأدلتها نموذجاً مرجعياً. الحدود الدنيا للطقس في العراق تحددها أنظمة سلطة الطيران المدني العراقية، وقد تختلف قيمها ووحداتها. أما مبدأ الحدود الشخصية فينطبق في كل مكان."
+   "title_en": "Outside the United States",
+   "text": "نستعمل لوائح FAA وأدلتها نموذجاً مرجعياً. الحدود الدنيا للطقس في العراق تحددها أنظمة سلطة الطيران المدني العراقية، وقد تختلف قيمها ووحداتها. أما مبدأ الحدود الشخصية فينطبق في كل مكان.",
+   "text_en": "We use the FAA regulations and handbooks as a reference model. Weather minimums in Iraq are set by the regulations of the Iraqi Civil Aviation Authority, and their values and units may differ. The principle of personal minimums, however, applies everywhere."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "القانون يعطيك الحد الأدنى، وحدودك الشخصية تعطيك هامش الأمان. ابحث عن المخاطر بقائمة PAVE، وافحص نفسك بقائمة IMSAFE، وقدّر احتمال كل خطر وشدته، وانتبه إلى تراكمها. خفّف ما تستطيع، وألغِ إن بقيت عالية. وقرّر حدودك مسبقاً على الأرض، وضع نقاط قرار للرحلة نفسها."
+   "heading_en": "Summary",
+   "text": "القانون يعطيك الحد الأدنى، وحدودك الشخصية تعطيك هامش الأمان. ابحث عن المخاطر بقائمة PAVE، وافحص نفسك بقائمة IMSAFE، وقدّر احتمال كل خطر وشدته، وانتبه إلى تراكمها. خفّف ما تستطيع، وألغِ إن بقيت عالية. وقرّر حدودك مسبقاً على الأرض، وضع نقاط قرار للرحلة نفسها.",
+   "text_en": "The regulations give you the minimum; your personal minimums give you the safety margin. Look for risks with the PAVE checklist, check yourself with the IMSAFE checklist, assess the likelihood and severity of each hazard, and watch how they add up. Mitigate what you can, and cancel if the risk remains high. Decide your minimums in advance on the ground, and set decision points for the flight itself."
   }
  ],
  "key_terms": [
@@ -132,58 +169,98 @@
  "quiz": [
   {
    "q_ar": "ما العلاقة الصحيحة بين الحدود الشخصية والحدود الدنيا القانونية للطقس؟",
+   "q_en": "What is the correct relationship between personal minimums and legal weather minimums?",
    "choices_ar": [
     "الحدود الشخصية تحل محل القانونية لمن له خبرة كافية",
     "الحدود الشخصية أعلى من القانونية أو مساوية لها، ويضعها الطيار مسبقاً حسب خبرته وحداثته",
     "الحدود القانونية أعلى دائماً لأنها مكتوبة للطيار المبتدئ",
     "الحدود الشخصية تُحدَّد صباح كل رحلة حسب الطقس المتوقع"
    ],
+   "choices_en": [
+    "Personal minimums replace the legal ones for pilots with enough experience",
+    "Personal minimums are higher than or equal to the legal ones, and the pilot sets them in advance according to experience and recency",
+    "Legal minimums are always higher because they are written for beginner pilots",
+    "Personal minimums are set on the morning of each flight according to the expected weather"
+   ],
    "answer": 1,
-   "explain_ar": "القانون يحدد الأدنى المسموح لأي طيار مؤهل. الحدود الشخصية لا تنزل تحته أبداً، بل تضيف هامشاً يناسب خبرتك، وتُكتب مسبقاً حتى لا تعدّلها ضغوط يوم الرحلة."
+   "explain_ar": "القانون يحدد الأدنى المسموح لأي طيار مؤهل. الحدود الشخصية لا تنزل تحته أبداً، بل تضيف هامشاً يناسب خبرتك، وتُكتب مسبقاً حتى لا تعدّلها ضغوط يوم الرحلة.",
+   "explain_en": "The regulations set the minimum allowed for any qualified pilot. Personal minimums never go below it; they add a margin that suits your experience, and they are written in advance so that the pressures of flight day do not change them."
   },
   {
    "q_ar": "في قائمة PAVE، تحت أي بند يقع ركاب ينتظرونك في الوجهة لموعد مهم؟",
+   "q_en": "In the PAVE checklist, which item covers passengers waiting for you at the destination for an important appointment?",
    "choices_ar": [
     "الطيار",
     "الطائرة",
     "البيئة",
     "الضغوط الخارجية"
    ],
+   "choices_en": [
+    "Pilot",
+    "Aircraft",
+    "EnVironment",
+    "External pressures"
+   ],
    "answer": 3,
-   "explain_ar": "الضغوط الخارجية عوامل من خارج الرحلة تدفعك إلى الإكمال، مثل الركاب والمواعيد والمال. خطورتها أنها تغيّر حكمك على البنود الأخرى."
+   "explain_ar": "الضغوط الخارجية عوامل من خارج الرحلة تدفعك إلى الإكمال، مثل الركاب والمواعيد والمال. خطورتها أنها تغيّر حكمك على البنود الأخرى.",
+   "explain_en": "External pressures are factors from outside the flight that push you to continue, such as passengers, appointments and money. Their danger is that they change your judgment of the other items."
   },
   {
    "q_ar": "كل عامل في رحلتك الليلة ضمن حدودك الشخصية، لكن ثلاثة منها قريبة من حدودها: السقف، وتعبك، ومطار لم تزره. ما التقدير الأصح؟",
+   "q_en": "Every factor in tonight's flight is within your personal minimums, but three of them are close to their limits: the ceiling, your fatigue, and an airport you have not visited. What is the most accurate assessment?",
    "choices_ar": [
     "الرحلة مقبولة لأن أي حد لم يُتجاوز",
     "المخاطر تتراكم، فالرحلة أخطر من كل عامل وحده، ويلزم تخفيفها أو الإلغاء",
     "التعب لا يُحسب لأنه ليس من الطقس",
     "يكفي أن تأخذ وقوداً إضافياً لتلغي كل المخاطر"
    ],
+   "choices_en": [
+    "The flight is acceptable, because no limit has been exceeded",
+    "The risks add up, so the flight is riskier than any one factor alone; the risk must be reduced or the flight canceled",
+    "Fatigue does not count, because it is not weather",
+    "Taking extra fuel is enough to eliminate all the risks"
+   ],
    "answer": 1,
-   "explain_ar": "المخاطر الصغيرة المجتمعة ترفع الخطر الكلي. لذلك تُشدَّد الحدود حين تجتمع عوامل عدة، ويُبحث عن تخفيف كتأجيل الرحلة أو أخذ مدرّب، وإلا فالإلغاء."
+   "explain_ar": "المخاطر الصغيرة المجتمعة ترفع الخطر الكلي. لذلك تُشدَّد الحدود حين تجتمع عوامل عدة، ويُبحث عن تخفيف كتأجيل الرحلة أو أخذ مدرّب، وإلا فالإلغاء.",
+   "explain_en": "Small risks combined raise the total risk. That is why minimums are tightened when several factors combine, and you look for mitigation, such as postponing the flight or taking an instructor along; otherwise, the flight is canceled."
   },
   {
    "q_ar": "متى يُفضَّل أن تخفف حدودك الشخصية فتقبل ظروفاً أصعب؟",
+   "q_en": "When is it preferable to relax your personal minimums and accept more difficult conditions?",
    "choices_ar": [
     "صباح الرحلة بعد قراءة الطقس",
     "في الجو حين تقترب من الوجهة",
     "حين يطلب الركاب ذلك",
     "على الأرض بعد تدريب مع مدرّب يثبت أنك تستطيع ذلك"
    ],
+   "choices_en": [
+    "On the morning of the flight, after reading the weather",
+    "In the air, as you approach the destination",
+    "When the passengers ask for it",
+    "On the ground, after training with an instructor has shown that you can handle it"
+   ],
    "answer": 3,
-   "explain_ar": "تخفيف الحدود قرار يُتخذ بهدوء وبعد تدريب يثبت المهارة، لا تحت ضغط يوم الرحلة ولا في الجو. أما تشديدها فممكن في أي وقت تقل فيه حداثتك أو تجتمع العوامل."
+   "explain_ar": "تخفيف الحدود قرار يُتخذ بهدوء وبعد تدريب يثبت المهارة، لا تحت ضغط يوم الرحلة ولا في الجو. أما تشديدها فممكن في أي وقت تقل فيه حداثتك أو تجتمع العوامل.",
+   "explain_en": "Relaxing your minimums is a decision made calmly, after training that proves the skill, not under the pressure of flight day and not in the air. Tightening them, on the other hand, is possible at any time your recency drops or factors combine."
   },
   {
    "q_ar": "ما الذي يصفه مفهوم الانحياز للاستمرار في الخطة؟",
+   "q_en": "What does the concept of plan continuation bias describe?",
    "choices_ar": [
     "الميل إلى إكمال الرحلة كلما اقتربت الوجهة، حتى مع ظروف تسوء",
     "ميل الطيار إلى الإلغاء المبكر دون سبب",
     "تفضيل الطيار الآلي على الطيران اليدوي",
     "الاعتماد على خطة الطيران المقدَّمة بدل الخريطة"
    ],
+   "choices_en": [
+    "The tendency to complete the flight the closer the destination gets, even as conditions deteriorate",
+    "A pilot's tendency to cancel early for no reason",
+    "Preferring the autopilot to hand flying",
+    "Relying on the filed flight plan instead of the chart"
+   ],
    "answer": 0,
-   "explain_ar": "كلما استثمر الطيار وقتاً وجهداً في الرحلة واقترب من وجهته ازداد ميله إلى الإكمال. نقاط القرار المكتوبة مسبقاً تقاوم هذا الميل."
+   "explain_ar": "كلما استثمر الطيار وقتاً وجهداً في الرحلة واقترب من وجهته ازداد ميله إلى الإكمال. نقاط القرار المكتوبة مسبقاً تقاوم هذا الميل.",
+   "explain_en": "The more time and effort a pilot has invested in the flight and the closer the destination, the stronger the urge to continue. Decision points written in advance counter this tendency."
   }
  ],
  "sources": [

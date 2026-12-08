@@ -15,53 +15,88 @@
   "أن يطبّق فحص العجلات والدعامات والمكابح قبل الطيران.",
   "أن يستعمل المكابح وفرامل الوقوف استعمالاً صحيحاً ويتجنب أخطاء التدرج الشائعة."
  ],
+ "objectives_en": [
+  "Describe the fixed tricycle landing gear of the 172S and its main components.",
+  "Explain steering the airplane on the ground with the pedals and differential braking, and the limits of each.",
+  "Perform the preflight check of the wheels, struts and brakes.",
+  "Use the brakes and the parking brake correctly and avoid common taxi mistakes."
+ ],
  "summary_ar": "جهاز الهبوط والمكابح والتوجيه في سيسنا 172S: الدعامتان الرئيسيتان النابضيتان ودعامة الأنف الممتصة للصدمات، وتوجيه العجلة الأمامية بالدواسات والفرملة التفاضلية، والمكابح القرصية وفرامل الوقوف، والفحص قبل الطيران وأخطاء التدرج.",
+ "summary_en": "The landing gear, brakes and steering of the Cessna 172S: the two spring-steel main gear legs and the nose shock strut, nosewheel steering with the pedals and differential braking, the disc brakes and the parking brake, the preflight check, and taxi mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "يتدرج طالب إلى نقطة الانتظار بسرعة، ويبقي قدميه على المكابح ليبطئ. بعد قليل تضعف المكابح ولا تتوقف الطائرة كما يتوقع، لأنها سخنت. وآخر ينعطف بحدة على عجلة واقفة فيتلف الإطار. في الحالتين لم يُفهم نظام يُستعمل في كل رحلة.\n\nنشرح هنا جهاز الهبوط (Landing gear, ATA 32) والمكابح والتوجيه في 172S، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "يتدرج طالب إلى نقطة الانتظار بسرعة، ويبقي قدميه على المكابح ليبطئ. بعد قليل تضعف المكابح ولا تتوقف الطائرة كما يتوقع، لأنها سخنت. وآخر ينعطف بحدة على عجلة واقفة فيتلف الإطار. في الحالتين لم يُفهم نظام يُستعمل في كل رحلة.\n\nنشرح هنا جهاز الهبوط (Landing gear, ATA 32) والمكابح والتوجيه في 172S، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "A student taxis quickly to the runway holding position and keeps both feet on the brakes to slow down. After a while the brakes fade and the airplane does not stop as expected, because they have overheated. Another student turns sharply on a locked wheel and damages the tire. In both cases, a system used on every flight was not understood.\n\nHere we explain the landing gear (ATA 32), brakes and steering of the 172S, relying on Chapter 7 of the PHAK and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "جهاز هبوط ثلاثي ثابت",
-   "text": "في 172S جهاز هبوط ثلاثي (Tricycle landing gear) ثابت: عجلتان رئيسيتان خلف مركز الثقل وعجلة أمامية. يذكر PHAK من مزايا هذا الترتيب: رؤية أفضل للأمام على الأرض، واستعمال المكابح بقوة دون خطر انقلاب الطائرة على مقدمتها، وثبات اتجاهي أفضل يقلل الانحراف الدائري على الأرض.\n\nكل عجلة رئيسية على دعامة من الفولاذ النابضي تمتص الصدمة بانثنائها. أما العجلة الأمامية فعلى دعامة ممتصة للصدمات (Shock strut) تعمل بالهواء والزيت، ومعها مخمد الاهتزاز (Shimmy damper) الذي يمنع العجلة من التذبذب السريع يميناً ويساراً على المدرج. وأغلب الطائرات تحمل أغطية انسيابية للعجلات تقلل المقاومة."
+   "heading_en": "Fixed tricycle landing gear",
+   "text": "في 172S جهاز هبوط ثلاثي (Tricycle landing gear) ثابت: عجلتان رئيسيتان خلف مركز الثقل وعجلة أمامية. يذكر PHAK من مزايا هذا الترتيب: رؤية أفضل للأمام على الأرض، واستعمال المكابح بقوة دون خطر انقلاب الطائرة على مقدمتها، وثبات اتجاهي أفضل يقلل الانحراف الدائري على الأرض.\n\nكل عجلة رئيسية على دعامة من الفولاذ النابضي تمتص الصدمة بانثنائها. أما العجلة الأمامية فعلى دعامة ممتصة للصدمات (Shock strut) تعمل بالهواء والزيت، ومعها مخمد الاهتزاز (Shimmy damper) الذي يمنع العجلة من التذبذب السريع يميناً ويساراً على المدرج. وأغلب الطائرات تحمل أغطية انسيابية للعجلات تقلل المقاومة.",
+   "text_en": "The 172S has fixed tricycle landing gear: two main wheels behind the center of gravity and a nosewheel. The PHAK lists among the advantages of this arrangement: better forward visibility on the ground, the ability to use the brakes firmly without the risk of the airplane nosing over, and better directional stability that reduces ground looping.\n\nEach main wheel is on a spring-steel leg that absorbs the shock by flexing. The nosewheel, however, is on an air/oil shock strut fitted with a shimmy damper, which keeps the wheel from oscillating rapidly from side to side on the runway. Most airplanes carry wheel fairings that reduce drag."
   },
   {
    "type": "diagram",
    "diagram": "landing_gear_172",
-   "caption": "جهاز الهبوط الثلاثي في 172S: دعامتان رئيسيتان من الفولاذ النابضي، ودعامة أنف بالهواء والزيت مع نابض التوجيه ومخمد الاهتزاز."
+   "caption": "جهاز الهبوط الثلاثي في 172S: دعامتان رئيسيتان من الفولاذ النابضي، ودعامة أنف بالهواء والزيت مع نابض التوجيه ومخمد الاهتزاز.",
+   "caption_en": "The 172S tricycle landing gear: two spring-steel main gear legs, and an air/oil nose strut with the steering bungee and the shimmy damper."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الدعامات والعجلات والمكابح ونظام التوجيه",
-   "parts": ["main_gear_strut", "nose_gear_strut", "steering_bungee", "shimmy_damper", "nose_gear_fork", "main_wheel_tire", "nose_wheel_tire", "wheel_fairing", "disc_brake", "brake_master_cylinder", "rudder_pedals"],
+   "label_en": "Show on the airplane: the struts, the wheels, the brakes and the steering system",
+   "parts": [
+    "main_gear_strut",
+    "nose_gear_strut",
+    "steering_bungee",
+    "shimmy_damper",
+    "nose_gear_fork",
+    "main_wheel_tire",
+    "nose_wheel_tire",
+    "wheel_fairing",
+    "disc_brake",
+    "brake_master_cylinder",
+    "rudder_pedals"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "التوجيه على الأرض",
-   "text": "لا مقود منفصل للعجلة الأمامية في 172S: تُوجَّه بدواسات دفة الاتجاه عبر نابض التوجيه (Steering bungee)، وهو وصلة نابضية بين الدواسات والعجلة. يذكر IM أن الدواسات وحدها تدير العجلة نحو {{fact:steer.bungee_deg}} لكل جهة، وأن الفرملة التفاضلية (Differential braking) تزيد الانعطاف حتى نحو {{fact:steer.diff_brake_deg}}. والفرملة التفاضلية أن تضغط مكبح جهة واحدة فتدور الطائرة نحوها.\n\nوحين ترتفع الطائرة تتمدد دعامة الأنف فتعود العجلة إلى الوسط، فلا تديرها الدواسات في الطيران. وحين تنضغط الدعامة بعد الملامسة يعود التوجيه، فاجعل الدواسات في الوسط قبل أن تُنزل العجلة الأمامية، وإلا انحرفت الطائرة فجأة.\n\nوعند سحب الطائرة بقضيب السحب (Tow bar) لا تتجاوز حدود الانعطاف المعلّمة على دعامة الأنف، فتجاوزها يتلف أجزاء التوجيه."
+   "heading_en": "Steering on the ground",
+   "text": "لا مقود منفصل للعجلة الأمامية في 172S: تُوجَّه بدواسات دفة الاتجاه عبر نابض التوجيه (Steering bungee)، وهو وصلة نابضية بين الدواسات والعجلة. يذكر IM أن الدواسات وحدها تدير العجلة نحو {{fact:steer.bungee_deg}} لكل جهة، وأن الفرملة التفاضلية (Differential braking) تزيد الانعطاف حتى نحو {{fact:steer.diff_brake_deg}}. والفرملة التفاضلية أن تضغط مكبح جهة واحدة فتدور الطائرة نحوها.\n\nوحين ترتفع الطائرة تتمدد دعامة الأنف فتعود العجلة إلى الوسط، فلا تديرها الدواسات في الطيران. وحين تنضغط الدعامة بعد الملامسة يعود التوجيه، فاجعل الدواسات في الوسط قبل أن تُنزل العجلة الأمامية، وإلا انحرفت الطائرة فجأة.\n\nوعند سحب الطائرة بقضيب السحب (Tow bar) لا تتجاوز حدود الانعطاف المعلّمة على دعامة الأنف، فتجاوزها يتلف أجزاء التوجيه.",
+   "text_en": "There is no separate tiller for the nosewheel in the 172S: it is steered with the rudder pedals through the steering bungee, a spring-loaded link between the pedals and the wheel. The IM states that the pedals alone turn the wheel about {{fact:steer.bungee_deg}} to each side, and that differential braking increases the turn to about {{fact:steer.diff_brake_deg}}. Differential braking means pressing the brake on one side only, so the airplane turns toward that side.\n\nWhen the airplane lifts off, the nose strut extends and the wheel returns to center, so the pedals do not turn it in flight. When the strut compresses after touchdown, steering returns, so center the pedals before you lower the nosewheel; otherwise the airplane will swerve suddenly.\n\nWhen moving the airplane with the tow bar, do not exceed the turn limits marked on the nose strut, because exceeding them damages the steering parts."
   },
   {
    "type": "text",
    "heading": "المكابح وفرامل الوقوف",
-   "text": "في كل عجلة رئيسية مكبح قرصي (Disc brake) يعمل بالسائل الهيدروليكي (Hydraulic fluid). تضغط أعلى الدواسة بمقدمة قدمك، وهذه مكابح أطراف الدواسات (Toe brakes)، فتدفع أسطوانة رئيسية صغيرة السائل إلى المكبح، فتُضغط بطانات الاحتكاك على القرص. الدواسة اليمنى للمكبح الأيمن واليسرى للأيسر، وتعمل المكابح من مقعدي الطيار والمساعد. ونوع السائل في IM {{fact:fluid.hydraulic}}، وهو نفسه في دعامة الأنف.\n\nفرامل الوقوف (Parking brake): اضغط أعلى الدواستين، ثم اسحب المقبض وأدره، ثم ارفع قدميك. وتحرّرها بإعادة المقبض إلى الداخل. ولا تعتمد عليها حين تترك الطائرة طويلاً؛ استعمل حواجز العجلات (Wheel chock) والربط بالأرض حسب POH."
+   "heading_en": "The brakes and the parking brake",
+   "text": "في كل عجلة رئيسية مكبح قرصي (Disc brake) يعمل بالسائل الهيدروليكي (Hydraulic fluid). تضغط أعلى الدواسة بمقدمة قدمك، وهذه مكابح أطراف الدواسات (Toe brakes)، فتدفع أسطوانة رئيسية صغيرة السائل إلى المكبح، فتُضغط بطانات الاحتكاك على القرص. الدواسة اليمنى للمكبح الأيمن واليسرى للأيسر، وتعمل المكابح من مقعدي الطيار والمساعد. ونوع السائل في IM {{fact:fluid.hydraulic}}، وهو نفسه في دعامة الأنف.\n\nفرامل الوقوف (Parking brake): اضغط أعلى الدواستين، ثم اسحب المقبض وأدره، ثم ارفع قدميك. وتحرّرها بإعادة المقبض إلى الداخل. ولا تعتمد عليها حين تترك الطائرة طويلاً؛ استعمل حواجز العجلات (Wheel chock) والربط بالأرض حسب POH.",
+   "text_en": "Each main wheel has a disc brake operated by hydraulic fluid. You press the top of the pedal with the ball of your foot (these are the toe brakes), and a small master cylinder pushes fluid to the brake, which presses the friction linings against the disc. The right pedal is for the right brake and the left for the left, and the brakes work from both the pilot's and the copilot's seats. The fluid type in the IM is {{fact:fluid.hydraulic}}, which is also used in the nose strut.\n\nParking brake: press the tops of both pedals, then pull the handle and rotate it, then take your feet off. Release it by pushing the handle back in. Do not rely on it when you leave the airplane for a long time; use wheel chocks and tie-downs as the POH specifies."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض فرامل الوقوف",
+   "label_en": "Show in the cockpit: the parking brake handle",
    "panel": "nxi",
-   "hotspots": ["parking_brake"]
+   "hotspots": [
+    "parking_brake"
+   ]
   },
   {
    "type": "text",
    "heading": "الإطارات والدعامة: ماذا تعني الأرقام؟",
-   "text": "مقاس الإطار الأمامي في IM {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، والرئيسي {{fact:tire.main_size}} وضغطه {{fact:tire.main_pressure}}، وضغط دعامة الأنف دون حمل {{fact:strut.nose_pressure}}. الخدمة نفسها من عمل الصيانة، لكن عليك أن تلاحظ علامات الخلل: إطار ناقص الهواء ينبعج جانبه، ودعامة أنف هابطة تُقرّب المروحة من الأرض وتزيد خطر اصطدامها بالحصى."
+   "heading_en": "Tires and the strut: what do the numbers mean?",
+   "text": "مقاس الإطار الأمامي في IM {{fact:tire.nose_size}} وضغطه {{fact:tire.nose_pressure}}، والرئيسي {{fact:tire.main_size}} وضغطه {{fact:tire.main_pressure}}، وضغط دعامة الأنف دون حمل {{fact:strut.nose_pressure}}. الخدمة نفسها من عمل الصيانة، لكن عليك أن تلاحظ علامات الخلل: إطار ناقص الهواء ينبعج جانبه، ودعامة أنف هابطة تُقرّب المروحة من الأرض وتزيد خطر اصطدامها بالحصى.",
+   "text_en": "The nose tire size in the IM is {{fact:tire.nose_size}} with a pressure of {{fact:tire.nose_pressure}}, the main tire size is {{fact:tire.main_size}} with a pressure of {{fact:tire.main_pressure}}, and the unloaded nose strut pressure is {{fact:strut.nose_pressure}}. Servicing itself is maintenance's job, but you should notice the signs of a problem: an underinflated tire bulges at the sidewall, and a low nose strut brings the propeller closer to the ground and increases the risk of it striking gravel."
   },
   {
    "type": "steps",
    "title": "الفحص قبل الطيران (المرجع قائمة POH)",
+   "title_en": "Preflight check (the reference is the POH checklist)",
    "items": [
     "الإطارات: نفخ مناسب، بلا قطوع أو انتفاخات أو اهتراء تظهر منه الطبقات الداخلية.",
     "دعامة الأنف: امتداد طبيعي ولا تسرب زيت، ومخمد الاهتزاز مثبت.",
@@ -69,33 +104,51 @@
     "المكابح: لا تسرب سائل تحت العجلات، والأقراص والبطانات بحالة جيدة.",
     "أزل حواجز العجلات وحبال الربط، وتأكد أن الأغطية الانسيابية لا تحتك بالإطارات.",
     "عند بدء التدرج اختبر المكابح فوراً بضغطة خفيفة."
+   ],
+   "items_en": [
+    "Tires: proper inflation, with no cuts, bulges, or wear that shows the inner plies.",
+    "Nose strut: normal extension and no oil leak, and the shimmy damper secure.",
+    "Main gear legs: no bending and no cracks near the attach points.",
+    "Brakes: no fluid leaks under the wheels, and the discs and linings in good condition.",
+    "Remove the wheel chocks and tie-down ropes, and make sure the wheel fairings do not rub on the tires.",
+    "When you start to taxi, test the brakes immediately with a light press."
    ]
   },
   {
    "type": "text",
    "heading": "التدرج والمكابح",
-   "text": "ابدأ الحركة بقدرة قليلة واختبر المكابح بعد مسافة قصيرة. يقترح AFH التدرج بسرعة إنسان يمشي مسرعاً، وتحكّم بالسرعة بالخانق لا بالمكابح: استعمل المكابح بضغطات قصيرة حين تحتاجها، ولا تُبقِ قدميك عليها، فالضغط المستمر يسخّنها ويُضعفها ويُتلف بطاناتها. وفي الانعطاف الضيق استعمل الدواسة أولاً، ثم المكبح في جهة الانعطاف بلطف، ولا تقفل العجلة الداخلية حتى لا تدور الطائرة عليها.\n\nوبعد الهبوط تبقى المقدمة مرفوعة قليلاً ثم تُنزلها بلطف، وتفرمل بالقدر اللازم فقط والعجلات كلها على الأرض والطائرة مستقيمة."
+   "heading_en": "Taxiing and the brakes",
+   "text": "ابدأ الحركة بقدرة قليلة واختبر المكابح بعد مسافة قصيرة. يقترح AFH التدرج بسرعة إنسان يمشي مسرعاً، وتحكّم بالسرعة بالخانق لا بالمكابح: استعمل المكابح بضغطات قصيرة حين تحتاجها، ولا تُبقِ قدميك عليها، فالضغط المستمر يسخّنها ويُضعفها ويُتلف بطاناتها. وفي الانعطاف الضيق استعمل الدواسة أولاً، ثم المكبح في جهة الانعطاف بلطف، ولا تقفل العجلة الداخلية حتى لا تدور الطائرة عليها.\n\nوبعد الهبوط تبقى المقدمة مرفوعة قليلاً ثم تُنزلها بلطف، وتفرمل بالقدر اللازم فقط والعجلات كلها على الأرض والطائرة مستقيمة.",
+   "text_en": "Start moving with a little power and test the brakes after a short distance. The AFH suggests taxiing at the speed of a brisk walk, and controlling speed with the throttle, not the brakes: use the brakes in short applications when you need them, and do not keep your feet on them, because continuous pressure heats them up, weakens them and damages their linings. In a tight turn, use the pedal first, then gently apply the brake on the side of the turn, and do not lock the inside wheel, so the airplane does not pivot on it.\n\nAfter landing, keep the nose slightly raised, then lower it gently, and brake only as much as needed, with all wheels on the ground and the airplane straight."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المكابح قبل المروحة",
-   "text": "قبل تشغيل المحرك ثبّت المكابح أو فرامل الوقوف، فالطائرة قد تتحرك فور دوران المروحة. وإن كانت الدواسة لينة أو غاصت حتى نهايتها فلا تتدرج، فقد يكون في النظام تسرب. وإن فقدت مكبحاً أثناء التدرج فأرجع الخانق إلى أقل قدرة، ووجّه الطائرة بعيداً عن العوائق، وأوقف المحرك إن لزم حسب POH."
+   "title_en": "Brakes before the propeller",
+   "text": "قبل تشغيل المحرك ثبّت المكابح أو فرامل الوقوف، فالطائرة قد تتحرك فور دوران المروحة. وإن كانت الدواسة لينة أو غاصت حتى نهايتها فلا تتدرج، فقد يكون في النظام تسرب. وإن فقدت مكبحاً أثناء التدرج فأرجع الخانق إلى أقل قدرة، ووجّه الطائرة بعيداً عن العوائق، وأوقف المحرك إن لزم حسب POH.",
+   "text_en": "Before engine start, hold the brakes or set the parking brake, because the airplane may move as soon as the propeller turns. If a pedal feels soft or sinks all the way down, do not taxi; there may be a leak in the system. If you lose a brake while taxiing, pull the throttle to idle, steer the airplane away from obstacles, and shut down the engine if necessary, as the POH specifies."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "التدرج السريع ثم الفرملة المستمرة؛ والانعطاف بفرملة عنيفة على عجلة واقفة؛ والهبوط على العجلة الأمامية أولاً؛ وإنزال العجلة الأمامية والدواسات منحرفة؛ ونسيان تحرير فرامل الوقوف قبل التدرج؛ وتجاوز حدود الانعطاف عند السحب بقضيب السحب."
+   "heading_en": "Common mistakes",
+   "text": "التدرج السريع ثم الفرملة المستمرة؛ والانعطاف بفرملة عنيفة على عجلة واقفة؛ والهبوط على العجلة الأمامية أولاً؛ وإنزال العجلة الأمامية والدواسات منحرفة؛ ونسيان تحرير فرامل الوقوف قبل التدرج؛ وتجاوز حدود الانعطاف عند السحب بقضيب السحب.",
+   "text_en": "Taxiing fast and then braking continuously; turning with harsh braking on a locked wheel; landing on the nosewheel first; lowering the nosewheel with the pedals deflected; forgetting to release the parking brake before taxiing; and exceeding the turn limits when moving the airplane with the tow bar."
   },
   {
    "type": "check",
    "q_ar": "دفعت الدواسة اليسرى حتى نهايتها والانعطاف ما زال غير كافٍ لدخول الممر. ماذا تضيف؟",
-   "a_ar": "ضغطاً خفيفاً على المكبح الأيسر، أي فرملة تفاضلية، مع سرعة بطيئة ودون إقفال العجلة، حتى لا تدور الطائرة على إطار واقف."
+   "q_en": "You have pushed the left pedal all the way, and the turn is still not enough to enter the taxiway. What do you add?",
+   "a_ar": "ضغطاً خفيفاً على المكبح الأيسر، أي فرملة تفاضلية، مع سرعة بطيئة ودون إقفال العجلة، حتى لا تدور الطائرة على إطار واقف.",
+   "a_en": "Light pressure on the left brake, that is, differential braking, at a slow speed and without locking the wheel, so the airplane does not pivot on a stopped tire."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في 172S جهاز هبوط ثلاثي ثابت: دعامتان نابضيتان ودعامة أنف بالهواء والزيت مع مخمد اهتزاز. التوجيه بالدواسات عبر نابض، والفرملة التفاضلية للانعطاف الضيق. المكابح قرصية هيدروليكية تعمل بأطراف الدواسات، فاستعملها بضغطات قصيرة وتحكم بالسرعة بالخانق. وافحص الإطارات والدعامات والمكابح قبل كل رحلة، والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "في 172S جهاز هبوط ثلاثي ثابت: دعامتان نابضيتان ودعامة أنف بالهواء والزيت مع مخمد اهتزاز. التوجيه بالدواسات عبر نابض، والفرملة التفاضلية للانعطاف الضيق. المكابح قرصية هيدروليكية تعمل بأطراف الدواسات، فاستعملها بضغطات قصيرة وتحكم بالسرعة بالخانق. وافحص الإطارات والدعامات والمكابح قبل كل رحلة، والمرجع POH طائرتك ومدربك.",
+   "text_en": "The 172S has fixed tricycle landing gear: two spring-steel legs and an air/oil nose strut with a shimmy damper. Steering is with the pedals through a bungee, and differential braking is for tight turns. The brakes are hydraulic disc brakes operated by the tops of the pedals, so use them in short applications and control speed with the throttle. Inspect the tires, struts and brakes before every flight. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -141,66 +194,121 @@
  "quiz": [
   {
    "q_ar": "كيف تُوجَّه العجلة الأمامية في 172S على الأرض؟",
+   "q_en": "How is the nosewheel of the 172S steered on the ground?",
    "choices_ar": [
     "بمقود صغير على يسار الطيار",
     "بإدارة عجلة التحكم يميناً ويساراً",
     "بالمكابح وحدها لأن العجلة الأمامية حرة تماماً",
     "بدواسات دفة الاتجاه عبر نابض التوجيه، مع فرملة تفاضلية للانعطاف الضيق"
    ],
+   "choices_en": [
+    "With a small tiller to the pilot's left",
+    "By turning the control wheel left and right",
+    "With the brakes alone, because the nosewheel is fully free",
+    "With the rudder pedals through the steering bungee, with differential braking for tight turns"
+   ],
    "answer": 3,
-   "explain_ar": "الدواسات تدير العجلة الأمامية عبر نابض التوجيه في مدى محدود، والفرملة التفاضلية تزيد الانعطاف. عجلة التحكم تحرك الجنيحين ودفة الارتفاع ولا توجّه العجلة."
+   "explain_ar": "الدواسات تدير العجلة الأمامية عبر نابض التوجيه في مدى محدود، والفرملة التفاضلية تزيد الانعطاف. عجلة التحكم تحرك الجنيحين ودفة الارتفاع ولا توجّه العجلة.",
+   "explain_en": "The pedals turn the nosewheel through the steering bungee within a limited range, and differential braking increases the turn. The control wheel moves the ailerons and the elevator and does not steer the wheel."
   },
   {
    "q_ar": "لماذا لا تُبقي قدميك على المكابح أثناء التدرج؟",
+   "q_en": "Why should you not keep your feet on the brakes while taxiing?",
    "choices_ar": [
     "لأن ذلك يطفئ المحرك",
     "لأن الضغط المستمر يسخّنها فتضعف وتتلف بطاناتها",
     "لأن ذلك يمنع العجلة الأمامية من الدوران",
     "لأن ذلك يفرغ البطارية"
    ],
+   "choices_en": [
+    "Because it shuts down the engine",
+    "Because continuous pressure heats them up, so they weaken and their linings are damaged",
+    "Because it keeps the nosewheel from turning",
+    "Because it drains the battery"
+   ],
    "answer": 1,
-   "explain_ar": "المكابح تحوّل الحركة إلى حرارة. الضغط المستمر يرفع حرارتها فتقل فعاليتها وتتلف البطانات. تحكم بالسرعة بالخانق واستعمل المكابح بضغطات قصيرة."
+   "explain_ar": "المكابح تحوّل الحركة إلى حرارة. الضغط المستمر يرفع حرارتها فتقل فعاليتها وتتلف البطانات. تحكم بالسرعة بالخانق واستعمل المكابح بضغطات قصيرة.",
+   "explain_en": "Brakes turn motion into heat. Continuous pressure raises their temperature, so their effectiveness decreases and the linings are damaged. Control speed with the throttle and use the brakes in short applications."
   },
   {
    "q_ar": "ما وظيفة مخمد الاهتزاز في العجلة الأمامية؟",
+   "q_en": "What is the function of the shimmy damper on the nosewheel?",
    "choices_ar": [
     "منع العجلة من التذبذب السريع يميناً ويساراً على المدرج",
     "امتصاص صدمة الهبوط بدل الدعامة",
     "توجيه العجلة في الطيران",
     "تبريد المكابح بعد الهبوط"
    ],
+   "choices_en": [
+    "To keep the wheel from oscillating rapidly from side to side on the runway",
+    "To absorb the landing shock instead of the strut",
+    "To steer the wheel in flight",
+    "To cool the brakes after landing"
+   ],
    "answer": 0,
-   "explain_ar": "التذبذب السريع للعجلة الأمامية قد يتلف الجهاز ويصعّب التحكم، والمخمد يكبحه. امتصاص الصدمة عمل الدعامة، والعجلة الأمامية بلا مكابح."
+   "explain_ar": "التذبذب السريع للعجلة الأمامية قد يتلف الجهاز ويصعّب التحكم، والمخمد يكبحه. امتصاص الصدمة عمل الدعامة، والعجلة الأمامية بلا مكابح.",
+   "explain_en": "Rapid oscillation of the nosewheel can damage the gear and make control difficult, and the damper suppresses it. Absorbing the shock is the strut's job, and the nosewheel has no brakes."
   },
   {
    "q_ar": "في هبوط بريح مستعرضة كانت الدواسات منحرفة لتصحيح الريح. لماذا تجعلها في الوسط قبل إنزال العجلة الأمامية؟",
+   "q_en": "In a crosswind landing, the pedals were deflected to correct for the wind. Why do you center them before lowering the nosewheel?",
    "choices_ar": [
     "لأن المكابح لا تعمل والدواسات منحرفة",
     "لأن مخمد الاهتزاز يتعطل إن انحرفت الدواسات",
     "لأن التوجيه يعود حين تنضغط دعامة الأنف، فتنحرف الطائرة فجأة إن بقيت الدواسات منحرفة",
     "لأن ضغط الإطار الأمامي يرتفع"
    ],
+   "choices_en": [
+    "Because the brakes do not work with the pedals deflected",
+    "Because the shimmy damper fails if the pedals are deflected",
+    "Because steering returns when the nose strut compresses, so the airplane swerves suddenly if the pedals stay deflected",
+    "Because the nose tire pressure increases"
+   ],
    "answer": 2,
-   "explain_ar": "في الهواء تتمدد الدعامة فلا تدير الدواسات العجلة، لكن حين تنضغط بعد الملامسة يعود التوجيه. الدواسة المنحرفة لحظتها تدير العجلة فجأة."
+   "explain_ar": "في الهواء تتمدد الدعامة فلا تدير الدواسات العجلة، لكن حين تنضغط بعد الملامسة يعود التوجيه. الدواسة المنحرفة لحظتها تدير العجلة فجأة.",
+   "explain_en": "In the air, the strut extends so the pedals do not turn the wheel, but when it compresses after touchdown, steering returns. A deflected pedal at that moment turns the wheel suddenly."
   },
   {
    "q_ar": "تريد التوقف على الساحة دقائق قليلة والمحرك يعمل. كيف تثبّت فرامل الوقوف؟",
+   "q_en": "You want to stop on the ramp for a few minutes with the engine running. How do you set the parking brake?",
    "choices_ar": [
     "تسحب المقبض دون أن تضغط الدواسات",
     "تضغط أعلى الدواستين ثم تسحب المقبض وتديره",
     "تضغط أسفل الدواستين بالكعب ثم تترك المقبض",
     "تدير مفتاح الإشعال إلى OFF ثم تسحب المقبض"
    ],
+   "choices_en": [
+    "Pull the handle without pressing the pedals",
+    "Press the tops of both pedals, then pull the handle and rotate it",
+    "Press the bottoms of both pedals with your heels, then release the handle",
+    "Turn the ignition switch to OFF, then pull the handle"
+   ],
    "answer": 1,
-   "explain_ar": "المقبض يحبس الضغط الذي صنعته بأطراف الدواسات، فإن سحبته دون ضغط لم يُحبس شيء. وأسفل الدواسات يحرك دفة الاتجاه لا المكابح."
+   "explain_ar": "المقبض يحبس الضغط الذي صنعته بأطراف الدواسات، فإن سحبته دون ضغط لم يُحبس شيء. وأسفل الدواسات يحرك دفة الاتجاه لا المكابح.",
+   "explain_en": "The handle traps the pressure you created with the tops of the pedals, so if you pull it without pressing, nothing is trapped. The bottoms of the pedals move the rudder, not the brakes."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 7 (landing gear, brakes)"},
-  {"id": "AFH", "loc": "Chapter 2 (taxiing)"},
-  {"id": "IM", "loc": "Section 4"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 8"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (landing gear, brakes)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2 (taxiing)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

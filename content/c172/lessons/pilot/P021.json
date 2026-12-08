@@ -15,92 +15,143 @@
   "أن يطبّق فحص مستوى الزيت قبل الطيران وفحص ضغطه بعد التشغيل.",
   "أن يميّز دلالة انخفاض الضغط وحده عن اجتماعه مع ارتفاع الحرارة، ويتخذ القرار المناسب."
  ],
+ "objectives_en": [
+  "Explain the functions of engine oil and how it circulates in the wet-sump system of the 172S.",
+  "State the minimum oil quantity and the oil pressure and temperature limits, and read them on the engine indications of both panels.",
+  "Perform the oil level check before flight and the oil pressure check after engine start.",
+  "Distinguish what low oil pressure alone indicates from low pressure combined with high temperature, and make the appropriate decision."
+ ],
  "summary_ar": "نظام الزيت في محرك سيسنا 172S كما يحتاجه الطيار: وظائف الزيت، ومسار نظام الحوض الرطب، والكمية الدنيا وطريقة قياسها، وحدود الضغط والحرارة على مؤشرات المحرك، وما تعنيه القراءات غير الطبيعية في الطيران.",
+ "summary_en": "The oil system of the Cessna 172S engine as the pilot needs it: the functions of oil, the path of the wet-sump system, the minimum quantity and how to measure it, the pressure and temperature limits on the engine indications, and what abnormal readings mean in flight.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في صعود طويل بيوم صيفي حار يلاحظ طالب أن مؤشر حرارة الزيت يقترب من الأحمر، وبعد قليل يبدأ مؤشر الضغط بالنزول. هل المشكلة في المؤشر أم في المحرك؟ الجواب يحدد هل تكمل الرحلة أم تبحث عن مكان للهبوط الآن.\n\nقراءتا الزيت، الضغط والحرارة، أول ما يخبرك بصحة المحرك. نشرح هنا نظام الزيت (Oil system, ATA 79) في 172S، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا. والمحرك نفسه في الدرس P019."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في صعود طويل بيوم صيفي حار يلاحظ طالب أن مؤشر حرارة الزيت يقترب من الأحمر، وبعد قليل يبدأ مؤشر الضغط بالنزول. هل المشكلة في المؤشر أم في المحرك؟ الجواب يحدد هل تكمل الرحلة أم تبحث عن مكان للهبوط الآن.\n\nقراءتا الزيت، الضغط والحرارة، أول ما يخبرك بصحة المحرك. نشرح هنا نظام الزيت (Oil system, ATA 79) في 172S، معتمدين PHAK الفصل 7 ودليل المعلومات IM، بكلماتنا. والمحرك نفسه في الدرس P019.",
+   "text_en": "During a long climb on a hot summer day, a student notices that the oil temperature indication is approaching the red, and shortly afterward the oil pressure indication starts to drop. Is the problem in the gauge or in the engine? The answer decides whether you continue the flight or look for a place to land now.\n\nThe two oil readings, pressure and temperature, are the first things that tell you about the engine's health. Here we explain the oil system (ATA 79) of the 172S, relying on Chapter 7 of the PHAK and the Information Manual (IM), in our own words. The engine itself is covered in lesson P019."
   },
   {
    "type": "text",
    "heading": "ماذا يفعل الزيت؟",
-   "text": "يذكر PHAK أن لزيت المحرك المكبسي وظائف عدة: يزيّت الأجزاء المتحركة فيقلل الاحتكاك والتآكل، ويبرّد المحرك بحمل الحرارة من داخله، ويُحكم الفراغ بين المكبس (Piston) وجدار الأسطوانة (Cylinder)، ويحمل الشوائب والرواسب إلى المرشح. ويضيف كتيّب المحركات لفنيي الصيانة من FAA (AMT Powerplant Handbook) وظيفة أخرى: يغطي الزيت الأسطح المعدنية فيحميها من الصدأ.\n\nلذلك فنقص الزيت أو فقد ضغطه لا يعني احتكاكاً أكثر فقط، بل حرارة أعلى وتلفاً سريعاً قد ينتهي بتوقف المحرك."
+   "heading_en": "What does the oil do?",
+   "text": "يذكر PHAK أن لزيت المحرك المكبسي وظائف عدة: يزيّت الأجزاء المتحركة فيقلل الاحتكاك والتآكل، ويبرّد المحرك بحمل الحرارة من داخله، ويُحكم الفراغ بين المكبس (Piston) وجدار الأسطوانة (Cylinder)، ويحمل الشوائب والرواسب إلى المرشح. ويضيف كتيّب المحركات لفنيي الصيانة من FAA (AMT Powerplant Handbook) وظيفة أخرى: يغطي الزيت الأسطح المعدنية فيحميها من الصدأ.\n\nلذلك فنقص الزيت أو فقد ضغطه لا يعني احتكاكاً أكثر فقط، بل حرارة أعلى وتلفاً سريعاً قد ينتهي بتوقف المحرك.",
+   "text_en": "The PHAK states that oil in a reciprocating engine has several functions: it lubricates the moving parts, reducing friction and wear; it cools the engine by carrying heat away from inside it; it seals the gap between the piston and the cylinder wall; and it carries contaminants and deposits to the filter. The FAA's Aviation Maintenance Technician Handbook—Powerplant adds another function: oil coats the metal surfaces and protects them from corrosion.\n\nSo a shortage of oil or a loss of oil pressure does not just mean more friction; it means higher temperatures and rapid damage that can end with the engine stopping."
   },
   {
    "type": "text",
    "heading": "المسار في نظام الحوض الرطب",
-   "text": "محرك {{fact:engine.model}} يعمل بنظام الحوض الرطب (Wet-sump): الزيت محفوظ في حوض أسفل المحرك نفسه، لا في خزان منفصل. تسحبه مضخة يديرها المحرك من الحوض عبر مصفاة شفط، وتدفعه إلى ممرات المحرك، ويمر في طريقه بمرشح الزيت كامل التدفق وبمبرّد الزيت (Oil cooler). يصل الزيت إلى المحامل وعمود المرفق (Crankshaft) وعمود الكامات (Camshaft) والأجزاء الأخرى، ثم يعود بالجاذبية إلى الحوض.\n\nولمبرّد الزيت صمام تجاوز يعمل بالحرارة: حين يكون الزيت بارداً يوجّه أغلبه حول المبرّد فيسخن بسرعة، وحين يسخن يمرره في المبرّد. وفي النظام صمام ينظم الضغط فيمنع ارتفاعه الزائد. هذا وصف عام بكلماتنا؛ الترتيب التفصيلي في دليل محركك."
+   "heading_en": "The path in the wet-sump system",
+   "text": "محرك {{fact:engine.model}} يعمل بنظام الحوض الرطب (Wet-sump): الزيت محفوظ في حوض أسفل المحرك نفسه، لا في خزان منفصل. تسحبه مضخة يديرها المحرك من الحوض عبر مصفاة شفط، وتدفعه إلى ممرات المحرك، ويمر في طريقه بمرشح الزيت كامل التدفق وبمبرّد الزيت (Oil cooler). يصل الزيت إلى المحامل وعمود المرفق (Crankshaft) وعمود الكامات (Camshaft) والأجزاء الأخرى، ثم يعود بالجاذبية إلى الحوض.\n\nولمبرّد الزيت صمام تجاوز يعمل بالحرارة: حين يكون الزيت بارداً يوجّه أغلبه حول المبرّد فيسخن بسرعة، وحين يسخن يمرره في المبرّد. وفي النظام صمام ينظم الضغط فيمنع ارتفاعه الزائد. هذا وصف عام بكلماتنا؛ الترتيب التفصيلي في دليل محركك.",
+   "text_en": "The {{fact:engine.model}} engine uses a wet-sump system: the oil is kept in a sump at the bottom of the engine itself, not in a separate tank. An engine-driven pump draws it from the sump through a suction screen and pushes it into the engine passages, and on the way it passes through the full-flow oil filter and the oil cooler. The oil reaches the bearings, the crankshaft, the camshaft and the other parts, then returns to the sump by gravity.\n\nThe oil cooler has a thermostatic bypass valve: when the oil is cold, it routes most of it around the cooler so it warms up quickly, and once the oil is hot it passes it through the cooler. The system also has a pressure relief valve that prevents excessive pressure. This is a general description in our own words; the detailed arrangement is in your engine's manual."
   },
   {
    "type": "diagram",
    "diagram": "oil_system",
-   "caption": "نظام الحوض الرطب: الحوض ومصفاة الشفط، ثم المضخة، ثم المرشح والمبرّد مع صمام التجاوز، ثم ممرات المحرك، والعودة إلى الحوض."
+   "caption": "نظام الحوض الرطب: الحوض ومصفاة الشفط، ثم المضخة، ثم المرشح والمبرّد مع صمام التجاوز، ثم ممرات المحرك، والعودة إلى الحوض.",
+   "caption_en": "The wet-sump system: the sump and suction screen, then the pump, then the filter and the cooler with its bypass valve, then the engine passages, and back to the sump."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مكونات نظام الزيت في المحرك",
-   "parts": ["engine_io360", "oil_sump_screen", "oil_pump", "oil_filter", "oil_cooler", "oil_cooler_bypass_valve", "oil_filler_dipstick"],
+   "label_en": "Show on the airplane: the oil system components in the engine",
+   "parts": [
+    "engine_io360",
+    "oil_sump_screen",
+    "oil_pump",
+    "oil_filter",
+    "oil_cooler",
+    "oil_cooler_bypass_valve",
+    "oil_filler_dipstick"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "الكمية: لا أقل ولا أكثر",
-   "text": "يذكر IM أن سعة الحوض {{fact:oil.sump}}، والسعة الكلية مع المرشح {{fact:oil.total}}، ويمنع تشغيل المحرك إن قلّ الزيت عن {{fact:oil.min_operate}}.\n\nتقيس الكمية بمقياس مستوى الزيت (Dipstick) المثبت في غطاء التعبئة، وتصل إليه من باب صغير في غطاء المحرك (Cowling). أخرجه وامسحه، ثم أدخله كاملاً وأخرجه واقرأ. والزيت يحتاج وقتاً بعد إطفاء المحرك لينزل إلى الحوض، فالقراءة بعد الإطفاء مباشرة قد تكون أقل من الحقيقة.\n\nوالإفراط في التعبئة ليس أماناً إضافياً: الزيت الزائد يخرج عادة من أنبوب التنفس فيتلطخ بطن الطائرة. لذلك يقترح IM مستوى أقل من الحد الأعلى للرحلات القصيرة، ويحدده بالأرقام فارجع إليه. واستعمل نوع الزيت ودرجته كما يحددها POH ومصنع المحرك."
+   "heading_en": "Quantity: not too little, not too much",
+   "text": "يذكر IM أن سعة الحوض {{fact:oil.sump}}، والسعة الكلية مع المرشح {{fact:oil.total}}، ويمنع تشغيل المحرك إن قلّ الزيت عن {{fact:oil.min_operate}}.\n\nتقيس الكمية بمقياس مستوى الزيت (Dipstick) المثبت في غطاء التعبئة، وتصل إليه من باب صغير في غطاء المحرك (Cowling). أخرجه وامسحه، ثم أدخله كاملاً وأخرجه واقرأ. والزيت يحتاج وقتاً بعد إطفاء المحرك لينزل إلى الحوض، فالقراءة بعد الإطفاء مباشرة قد تكون أقل من الحقيقة.\n\nوالإفراط في التعبئة ليس أماناً إضافياً: الزيت الزائد يخرج عادة من أنبوب التنفس فيتلطخ بطن الطائرة. لذلك يقترح IM مستوى أقل من الحد الأعلى للرحلات القصيرة، ويحدده بالأرقام فارجع إليه. واستعمل نوع الزيت ودرجته كما يحددها POH ومصنع المحرك.",
+   "text_en": "The IM states that the sump capacity is {{fact:oil.sump}}, the total capacity including the filter is {{fact:oil.total}}, and that the engine must not be operated with less than {{fact:oil.min_operate}}.\n\nYou measure the quantity with the oil dipstick attached to the filler cap, which you reach through a small access door in the cowling. Pull it out and wipe it, then push it fully back in, pull it out and read it. Oil needs time after engine shutdown to drain back into the sump, so a reading taken right after shutdown may be lower than the real level.\n\nOverfilling is not extra safety: excess oil is usually blown out through the breather tube and streaks the belly of the airplane. That is why the IM suggests a level below the maximum for short flights; it gives the figures, so refer to it. Use the oil type and grade specified by the POH and the engine manufacturer."
   },
   {
    "type": "text",
    "heading": "الضغط والحرارة: الحدود وكيف تقرأها",
-   "text": "حدود الضغط في IM: لا يقل عن {{fact:oil.press_min}}، والمدى الطبيعي {{fact:oil.press_normal}}، ولا يزيد على {{fact:oil.press_max}}. وأقصى حرارة للزيت {{fact:oil.temp_max_f}}، أي نحو {{fact:oil.temp_max_c}}. القيم من دليل 172S القديم للتدريب فقط؛ طابقها مع POH طائرتك.\n\nالضغط القريب من الحد الأدنى قد يظهر في الدوران البطيء مع زيت ساخن، والضغط المرتفع قد يظهر مع زيت بارد بعد التشغيل مباشرة. أما في الطيران العادي فتتوقع الضغط والحرارة في الأخضر.\n\nفي لوحة G1000 NXi-style تجد OIL PSI وOIL °F في شريط مؤشرات المحرك على حافة الشاشة متعددة الوظائف، بألوانه: الأخضر طبيعي، والأصفر تنبيه، والأحمر حد. وفي اللوحة التناظرية عداد مزدوج للحرارة والضغط."
+   "heading_en": "Pressure and temperature: the limits and how to read them",
+   "text": "حدود الضغط في IM: لا يقل عن {{fact:oil.press_min}}، والمدى الطبيعي {{fact:oil.press_normal}}، ولا يزيد على {{fact:oil.press_max}}. وأقصى حرارة للزيت {{fact:oil.temp_max_f}}، أي نحو {{fact:oil.temp_max_c}}. القيم من دليل 172S القديم للتدريب فقط؛ طابقها مع POH طائرتك.\n\nالضغط القريب من الحد الأدنى قد يظهر في الدوران البطيء مع زيت ساخن، والضغط المرتفع قد يظهر مع زيت بارد بعد التشغيل مباشرة. أما في الطيران العادي فتتوقع الضغط والحرارة في الأخضر.\n\nفي لوحة G1000 NXi-style تجد OIL PSI وOIL °F في شريط مؤشرات المحرك على حافة الشاشة متعددة الوظائف، بألوانه: الأخضر طبيعي، والأصفر تنبيه، والأحمر حد. وفي اللوحة التناظرية عداد مزدوج للحرارة والضغط.",
+   "text_en": "The pressure limits in the IM: no less than {{fact:oil.press_min}}, a normal range of {{fact:oil.press_normal}}, and no more than {{fact:oil.press_max}}. The maximum oil temperature is {{fact:oil.temp_max_f}}, which is about {{fact:oil.temp_max_c}}. These values are from the older 172S manual and are for training only; compare them with your airplane's POH.\n\nPressure near the minimum can appear at idle with hot oil, and high pressure can appear with cold oil right after engine start. In normal flight, however, you expect pressure and temperature to be in the green.\n\nOn the G1000 NXi-style panel, you find OIL PSI and OIL °F on the engine indication strip at the edge of the multi-function display, color-coded: green is normal, yellow is caution, and red is a limit. On the analog panel there is a dual gauge for temperature and pressure."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ضغط الزيت وحرارته على شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: oil pressure and temperature on the engine indication strip",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: عداد حرارة الزيت وضغطه",
+   "label_en": "On the analog panel: the oil temperature and pressure gauge",
    "panel": "classic",
-   "hotspots": ["oil_temp_press"]
+   "hotspots": [
+    "oil_temp_press"
+   ]
   },
   {
    "type": "steps",
    "title": "قبل الطيران وبعد التشغيل (المرجع قائمة POH لطائرتك)",
+   "title_en": "Before flight and after engine start (the reference is your airplane's POH checklist)",
    "items": [
     "افحص مستوى الزيت بالمقياس، وتأكد أن غطاء التعبئة مُحكم.",
     "ابحث عن زيت متسرب تحت غطاء المحرك وعلى بطن الطائرة والزجاج الأمامي.",
     "بعد تشغيل المحرك راقب ضغط الزيت: إن لم يرتفع خلال المهلة التي يحددها POH فأطفئ المحرك وابحث عن السبب.",
     "قبل الإقلاع تأكد أن الضغط والحرارة في المدى الذي يطلبه POH.",
     "في الطيران أدخلهما في مسحك المنتظم لمؤشرات المحرك."
+   ],
+   "items_en": [
+    "Check the oil level with the dipstick, and make sure the filler cap is secure.",
+    "Look for oil leaks under the cowling, on the belly of the airplane and on the windshield.",
+    "After engine start, watch the oil pressure: if it does not rise within the time the POH specifies, shut down the engine and find the cause.",
+    "Before takeoff, confirm that pressure and temperature are within the range the POH requires.",
+    "In flight, include them in your regular scan of the engine indications."
    ]
   },
   {
    "type": "text",
    "heading": "قراءات غير طبيعية: ماذا تعني؟",
-   "text": "لارتفاع حرارة الزيت أسباب يذكرها PHAK، منها: نقص الزيت، وانسداد المبرّد أو تلف حواجز التبريد، والصعود الطويل بسرعة منخفضة، والخليط الفقير جداً، وعطل المؤشر نفسه. والعلاج المعتاد: سرعة أعلى لتبريد أفضل، وقدرة أقل، وخليط أغنى حسب POH.\n\nوالمنطق الذي يتكرر في أدلة الطائرات الصغيرة: انخفاض الضغط مع حرارة طبيعية قد يعني عطلاً في المؤشر أو في صمام تنظيم الضغط؛ لا تتجاهله، بل اقصد أقرب مطار مناسب وراقب. أما انخفاض الضغط مع ارتفاع الحرارة معاً فعلامة على فقد حقيقي للزيت، وقد يتوقف المحرك قريباً: خفّض القدرة، واختر مكاناً للهبوط وأنت ما زلت تملك القدرة، واتبع قائمة الطوارئ في POH."
+   "heading_en": "Abnormal readings: what do they mean?",
+   "text": "لارتفاع حرارة الزيت أسباب يذكرها PHAK، منها: نقص الزيت، وانسداد المبرّد أو تلف حواجز التبريد، والصعود الطويل بسرعة منخفضة، والخليط الفقير جداً، وعطل المؤشر نفسه. والعلاج المعتاد: سرعة أعلى لتبريد أفضل، وقدرة أقل، وخليط أغنى حسب POH.\n\nوالمنطق الذي يتكرر في أدلة الطائرات الصغيرة: انخفاض الضغط مع حرارة طبيعية قد يعني عطلاً في المؤشر أو في صمام تنظيم الضغط؛ لا تتجاهله، بل اقصد أقرب مطار مناسب وراقب. أما انخفاض الضغط مع ارتفاع الحرارة معاً فعلامة على فقد حقيقي للزيت، وقد يتوقف المحرك قريباً: خفّض القدرة، واختر مكاناً للهبوط وأنت ما زلت تملك القدرة، واتبع قائمة الطوارئ في POH.",
+   "text_en": "The PHAK lists causes of high oil temperature, including: low oil quantity, a blocked cooler or damaged cooling baffles, a long climb at low airspeed, an excessively lean mixture, and a faulty gauge. The usual remedy: a higher airspeed for better cooling, less power, and a richer mixture as the POH specifies.\n\nThe logic that recurs in small-airplane manuals: low pressure with normal temperature may mean a fault in the gauge or in the pressure relief valve; do not ignore it, but head to the nearest suitable airport and monitor. Low pressure together with high temperature, however, is a sign of a real loss of oil, and the engine may stop soon: reduce power, choose a place to land while you still have power, and follow the emergency checklist in the POH."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مؤشران معاً لا مؤشر واحد",
-   "text": "قارن الضغط بالحرارة، ثم بالدورات وحرارة الأسطوانات. لا تقلع والضغط خارج المدى المطلوب أو والزيت تحت الحد الأدنى. وزيت على الزجاج الأمامي أو رائحة زيت محترق في الطيران تعني تسرباً: خطط للهبوط حسب POH."
+   "title_en": "Two indications together, not one",
+   "text": "قارن الضغط بالحرارة، ثم بالدورات وحرارة الأسطوانات. لا تقلع والضغط خارج المدى المطلوب أو والزيت تحت الحد الأدنى. وزيت على الزجاج الأمامي أو رائحة زيت محترق في الطيران تعني تسرباً: خطط للهبوط حسب POH.",
+   "text_en": "Compare the pressure with the temperature, then with RPM and cylinder temperatures. Do not take off with the pressure outside the required range or the oil below the minimum. Oil on the windshield or the smell of burning oil in flight means a leak: plan to land as the POH specifies."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "قراءة المقياس دون إدخاله كاملاً، أو بعد الإطفاء مباشرة؛ وترك غطاء التعبئة غير مُحكم فيخرج الزيت في الطيران؛ والتعبئة حتى الحد الأعلى دائماً ثم الاستغراب من الزيت على البطن؛ والصعود الطويل بزاوية حادة وسرعة منخفضة في يوم حار؛ وتجاهل ضغط منخفض لأن المحرك يبدو طبيعياً."
+   "heading_en": "Common mistakes",
+   "text": "قراءة المقياس دون إدخاله كاملاً، أو بعد الإطفاء مباشرة؛ وترك غطاء التعبئة غير مُحكم فيخرج الزيت في الطيران؛ والتعبئة حتى الحد الأعلى دائماً ثم الاستغراب من الزيت على البطن؛ والصعود الطويل بزاوية حادة وسرعة منخفضة في يوم حار؛ وتجاهل ضغط منخفض لأن المحرك يبدو طبيعياً.",
+   "text_en": "Reading the dipstick without pushing it fully in, or right after shutdown; leaving the filler cap loose so oil escapes in flight; always filling to the maximum and then wondering about the oil on the belly; a long climb at a steep angle and low airspeed on a hot day; and ignoring low pressure because the engine seems normal."
   },
   {
    "type": "check",
    "q_ar": "بعد التشغيل في صباح بارد يُظهر ضغط الزيت قيمة فوق المدى الأخضر دون أن تبلغ الحد الأعلى. هل هذا عطل؟",
-   "a_ar": "غالباً لا، فالزيت البارد أثقل فيرتفع ضغطه. اترك المحرك يسخن حسب POH حتى يعود الضغط إلى الأخضر قبل القدرة العالية. أما إن لم يرتفع الضغط أصلاً فأطفئ المحرك."
+   "q_en": "After engine start on a cold morning, oil pressure shows a value above the green range without reaching the maximum. Is this a fault?",
+   "a_ar": "غالباً لا، فالزيت البارد أثقل فيرتفع ضغطه. اترك المحرك يسخن حسب POH حتى يعود الضغط إلى الأخضر قبل القدرة العالية. أما إن لم يرتفع الضغط أصلاً فأطفئ المحرك.",
+   "a_en": "Usually not: cold oil is thicker, so its pressure rises. Let the engine warm up as the POH specifies until the pressure returns to the green before using high power. If the pressure does not rise at all, however, shut down the engine."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الزيت يزيّت ويبرّد ويُحكم وينظّف ويحمي. في 172S يُحفظ في حوض المحرك، وتدفعه مضخة عبر المرشح والمبرّد إلى المحرك. افحص الكمية بالمقياس قبل كل رحلة ولا تشغّل تحت الحد الأدنى، وراقب الضغط بعد التشغيل مباشرة، واقرأ الضغط والحرارة معاً في الطيران. والمرجع POH طائرتك ومدربك."
+   "heading_en": "Summary",
+   "text": "الزيت يزيّت ويبرّد ويُحكم وينظّف ويحمي. في 172S يُحفظ في حوض المحرك، وتدفعه مضخة عبر المرشح والمبرّد إلى المحرك. افحص الكمية بالمقياس قبل كل رحلة ولا تشغّل تحت الحد الأدنى، وراقب الضغط بعد التشغيل مباشرة، واقرأ الضغط والحرارة معاً في الطيران. والمرجع POH طائرتك ومدربك.",
+   "text_en": "Oil lubricates, cools, seals, cleans and protects. In the 172S it is kept in the engine sump, and a pump pushes it through the filter and the cooler into the engine. Check the quantity with the dipstick before every flight and do not operate below the minimum, watch the pressure right after engine start, and read pressure and temperature together in flight. The reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -141,68 +192,129 @@
  "quiz": [
   {
    "q_ar": "أين يُحفظ زيت المحرك في سيسنا 172S؟",
+   "q_en": "Where is the engine oil kept in the Cessna 172S?",
    "choices_ar": [
     "في خزان منفصل خلف الجدار الناري",
     "في حوض أسفل المحرك نفسه",
     "في خزان صغير داخل الجناح الأيسر",
     "في مبرّد الزيت أمام المحرك"
    ],
+   "choices_en": [
+    "In a separate tank behind the firewall",
+    "In a sump at the bottom of the engine itself",
+    "In a small tank inside the left wing",
+    "In the oil cooler in front of the engine"
+   ],
    "answer": 1,
-   "explain_ar": "المحرك يعمل بنظام الحوض الرطب: الزيت في حوض أسفل المحرك، تسحبه المضخة منه ويعود إليه بالجاذبية. الخزان المنفصل صفة نظام الحوض الجاف."
+   "explain_ar": "المحرك يعمل بنظام الحوض الرطب: الزيت في حوض أسفل المحرك، تسحبه المضخة منه ويعود إليه بالجاذبية. الخزان المنفصل صفة نظام الحوض الجاف.",
+   "explain_en": "The engine uses a wet-sump system: the oil is in a sump at the bottom of the engine; the pump draws it from there and it returns by gravity. A separate tank is a feature of a dry-sump system."
   },
   {
    "q_ar": "في الفحص قبل الرحلة وجدت مستوى الزيت تحت الحد الأدنى الذي يذكره IM للتشغيل. ما التصرف الصحيح؟",
+   "q_en": "During the preflight check, you find the oil level below the minimum for operation stated in the IM. What is the correct action?",
    "choices_ar": [
     "أقلع ما دامت الرحلة قصيرة",
     "أشغّل المحرك وأراقب الضغط، فإن كان أخضر أقلعت",
     "أضيف الزيت المعتمد ثم أعيد القياس قبل التشغيل",
     "أعتمد على قراءة الكمية في شاشة المحرك بدل المقياس"
    ],
+   "choices_en": [
+    "Take off, since the flight is short",
+    "Start the engine and watch the pressure; if it is green, take off",
+    "Add approved oil, then recheck the level before engine start",
+    "Rely on the quantity reading on the engine display instead of the dipstick"
+   ],
    "answer": 2,
-   "explain_ar": "الحد الأدنى للتشغيل حد لا يُتجاوز مهما قصرت الرحلة. أضف الزيت من النوع الذي يحدده POH وأعد القياس. والضغط الأخضر على الأرض لا يثبت أن الكمية كافية للطيران."
+   "explain_ar": "الحد الأدنى للتشغيل حد لا يُتجاوز مهما قصرت الرحلة. أضف الزيت من النوع الذي يحدده POH وأعد القياس. والضغط الأخضر على الأرض لا يثبت أن الكمية كافية للطيران.",
+   "explain_en": "You never operate the engine below the minimum, however short the flight. Add oil of the type the POH specifies and recheck the level. Green pressure on the ground does not prove the quantity is enough for flight."
   },
   {
    "q_ar": "في الطيران ينخفض ضغط الزيت وترتفع حرارته في الوقت نفسه. ما الذي يجب أن تفترضه؟",
+   "q_en": "In flight, oil pressure drops and oil temperature rises at the same time. What should you assume?",
    "choices_ar": [
     "أن مؤشر الضغط وحده معطّل",
     "أن الخليط أغنى من اللازم",
     "أن الزيت ما زال بارداً",
     "أن الزيت يُفقد فعلاً وقد يتوقف المحرك قريباً"
    ],
+   "choices_en": [
+    "That only the pressure gauge has failed",
+    "That the mixture is richer than needed",
+    "That the oil is still cold",
+    "That oil is really being lost and the engine may stop soon"
+   ],
    "answer": 3,
-   "explain_ar": "تغيّر القراءتين معاً في اتجاه الخطر يرجّح فقد الزيت لا عطل مؤشر واحد. خفّض القدرة واختر مكاناً للهبوط وأنت ما زلت تملك القدرة، واتبع POH."
+   "explain_ar": "تغيّر القراءتين معاً في اتجاه الخطر يرجّح فقد الزيت لا عطل مؤشر واحد. خفّض القدرة واختر مكاناً للهبوط وأنت ما زلت تملك القدرة، واتبع POH.",
+   "explain_en": "Both readings changing together in the dangerous direction points to a loss of oil rather than a single failed gauge. Reduce power, choose a place to land while you still have power, and follow the POH."
   },
   {
    "q_ar": "لماذا يوجّه صمام التجاوز الزيت البارد حول المبرّد؟",
+   "q_en": "Why does the bypass valve route cold oil around the cooler?",
    "choices_ar": [
     "ليصل الزيت إلى حرارة التشغيل بسرعة",
     "ليمنع الزيت من المرور بالمرشح",
     "ليرفع الضغط فوق الحد الأعلى عند التشغيل",
     "لأن المبرّد لا يعمل إلا فوق ارتفاع معين"
    ],
+   "choices_en": [
+    "So the oil reaches operating temperature quickly",
+    "To keep the oil from passing through the filter",
+    "To raise the pressure above the maximum at engine start",
+    "Because the cooler works only above a certain altitude"
+   ],
    "answer": 0,
-   "explain_ar": "الزيت البارد لا يحتاج تبريداً، فتجاوز المبرّد يسرّع وصوله إلى حرارة التشغيل. وحين يسخن يمرره الصمام في المبرّد."
+   "explain_ar": "الزيت البارد لا يحتاج تبريداً، فتجاوز المبرّد يسرّع وصوله إلى حرارة التشغيل. وحين يسخن يمرره الصمام في المبرّد.",
+   "explain_en": "Cold oil does not need cooling, so bypassing the cooler speeds up its warm-up to operating temperature. Once the oil is hot, the valve passes it through the cooler."
   },
   {
    "q_ar": "في صعود طويل بيوم حار تقترب حرارة الزيت من الحد الأعلى والضغط طبيعي. ما الإجراء الأنسب أولاً؟",
+   "q_en": "During a long climb on a hot day, the oil temperature approaches the maximum while the pressure is normal. What is the most appropriate first action?",
    "choices_ar": [
     "زيادة زاوية الصعود للوصول إلى هواء أبرد أسرع",
     "إطفاء مفتاح الإلكترونيات لتخفيف الحمل",
     "خفض المقدمة لزيادة السرعة وتحسين التبريد، مع خليط أغنى حسب POH",
     "سحب الخليط إلى القطع ثم إعادته"
    ],
+   "choices_en": [
+    "Increase the climb angle to reach cooler air sooner",
+    "Turn off the avionics switch to reduce the load",
+    "Lower the nose to increase airspeed and improve cooling, with a richer mixture as the POH specifies",
+    "Pull the mixture to cutoff and then push it back in"
+   ],
    "answer": 2,
-   "explain_ar": "الصعود البطيء بزاوية حادة يقلل هواء التبريد. سرعة أعلى وخليط أغنى وقدرة أقل عند الحاجة تخفض الحرارة. زيادة الزاوية تزيد المشكلة، وقطع الخليط يوقف المحرك."
+   "explain_ar": "الصعود البطيء بزاوية حادة يقلل هواء التبريد. سرعة أعلى وخليط أغنى وقدرة أقل عند الحاجة تخفض الحرارة. زيادة الزاوية تزيد المشكلة، وقطع الخليط يوقف المحرك.",
+   "explain_en": "A slow climb at a steep angle reduces cooling airflow. A higher airspeed, a richer mixture and less power when needed bring the temperature down. Increasing the angle makes the problem worse, and cutting off the mixture stops the engine."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 7"},
-  {"id": "PP", "loc": "Chapter 6 (Lubrication and Cooling Systems)"},
-  {"id": "IM", "loc": "Section 1"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "CAPCL", "loc": "Starting engine"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 6 (Lubrication and Cooling Systems)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "CAPCL",
+   "loc": "Starting engine"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

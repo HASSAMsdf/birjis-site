@@ -7,8 +7,11 @@
  "name_ar": "حاجز التبريد بين الأسطوانات",
  "name_en": "Intercylinder cooling baffle",
  "function_ar": "صفيحة معدنية بين الأسطوانات وتحتها تجبر هواء التبريد على المرور بين الزعانف حول الأسطوانة بدل أن يتسرب من الفراغات.",
+ "function_en": "A metal plate between and below the cylinders that forces cooling air to pass between the fins around the cylinder instead of escaping through the gaps.",
  "description_ar": "حاجز التبريد بين الأسطوانات (Intercylinder baffle, ATA 72-30) قطعة صغيرة من الصفائح المعدنية، لكن حرارة الأسطوانة تعتمد عليها. يشرح كتاب محرك الطائرة في فصل التزييت والتبريد أن تبريد المحرك المبرّد بالهواء يقوم على فرق الضغط: يدخل الهواء من فتحات مقدمة غطاء المحرك، فتحبسه الحواجز فوق الأسطوانات فيرتفع ضغطه هناك، ثم يجد طريقه إلى المنطقة الأقل ضغطاً تحت المحرك، ويخرج من فتحة أسفل الغطاء. ولو تُرك الهواء حراً لاختار أسهل طريق، أي الفراغات بين الأسطوانات وحولها، ولمرّ دون أن يلامس الزعانف. هنا يأتي حاجز ما بين الأسطوانات: يسد الفراغ بين أسطوانتين متجاورتين ويلتف قريباً من زعانفهما، فيجبر الهواء على المرور بين الزعانف حول الجانب السفلي من الأسطوانة حيث يأخذ الحرارة. والحواجز بين الأسطوانات وحواجز الغطاء نظام واحد: نقص أي جزء أو ارتخاؤه يغيّر توزيع الهواء. مثال من الهنجر: حرارة رأس أسطوانة واحدة أعلى من أخواتها بعد تبديل أسطوانة، والسبب حاجز أُعيد تركيبه في غير موضعه.",
+ "description_en": "The intercylinder baffle (ATA 72-30) is a small piece of sheet metal, yet the cylinder's temperature depends on it. The Powerplant Handbook, in its chapter on lubrication and cooling, explains that cooling an air-cooled engine relies on a pressure difference: air enters through the openings at the front of the cowling, the baffles trap it above the cylinders so that its pressure rises there, and it then finds its way to the lower-pressure area under the engine and leaves through an opening at the bottom of the cowling. Left to itself, the air would take the easiest path, through the gaps between and around the cylinders, and pass by without touching the fins. This is where the intercylinder baffle comes in: it closes the gap between two neighboring cylinders and wraps closely around their fins, forcing the air to pass between the fins around the lower side of the cylinder, where it picks up the heat. The intercylinder baffles and the cowling baffles are one system: a missing or loose piece anywhere changes how the air is distributed. A hangar example: one cylinder's head temperature is higher than the others' after a cylinder change, and the cause is a baffle reinstalled in the wrong position.",
  "location_ar": "داخل حجرة المحرك بين كل أسطوانتين متجاورتين وتحتهما، ولا يُرى جيداً إلا بفتح غطاء المحرك.",
+ "location_en": "Inside the engine compartment between and below each pair of neighboring cylinders; it can only be seen well with the cowling open.",
  "mesh_nodes": [
   "intercylinder_baffle"
  ],
@@ -35,9 +38,19 @@
   "بعد خلع أسطوانة أو أي عمل يتطلب فك الحواجز أعدها كما يحدد الدليل، وتحقق من حرارة الأسطوانات في أول تشغيل بعده.",
   "عند ارتفاع حرارة أسطوانة واحدة افحص حواجزها وحواجز الغطاء وموانعها المرنة قبل البحث في أسباب أخرى."
  ],
+ "inspection_en": [
+  "Make sure every baffle is present, in position and firmly secured, and that its fasteners are intact.",
+  "Inspect the baffles for cracks, bending and signs of chafing against the fins, especially near the attach points.",
+  "After removing a cylinder, or any work that requires removing the baffles, reinstall them as the manual specifies, and check the cylinder temperatures on the first engine run afterward.",
+  "When one cylinder runs hot, inspect its baffles, the cowling baffles and their flexible seals before looking for other causes."
+ ],
  "pilot_notes_ar": [
   "أسطوانة تسخن دائماً أكثر من أخواتها على عرض حرارة الأسطوانات قد تدل على حاجز تبريد مفقود أو مرتخٍ؛ أبلغ الصيانة.",
   "في الصعود والدرج الطويل على الأرض يقل هواء التبريد؛ راقب حرارة الأسطوانات واتبع POH في سرعة الصعود."
+ ],
+ "pilot_notes_en": [
+  "A cylinder that always runs hotter than the others on the cylinder temperature display may point to a missing or loose cooling baffle; report it to maintenance.",
+  "In the climb and during long taxiing on the ground there is less cooling air; watch the cylinder temperatures and follow the POH for climb airspeed."
  ],
  "related": [
   "cylinder_assembly",

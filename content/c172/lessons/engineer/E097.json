@@ -18,21 +18,33 @@
   "أن يطبّق بنود الفحص الدوري الذي تطلبه 91.207 وشروط استبدال البطارية وتسجيلها.",
   "أن يختبر الجهاز بالطريقة الآمنة التي يحددها صانعه وAIM دون إطلاق نداء استغاثة حقيقي."
  ],
+ "objectives_en": [
+  "Describe the components of the ELT in the 172 and their locations: the unit, its battery, the crash sensor, the antenna and the remote switch.",
+  "Distinguish between units on the two older frequencies and units on the newer frequency, and why the difference matters to search and rescue teams.",
+  "Apply the items of the periodic inspection required by 91.207 and the conditions for replacing the battery and recording it.",
+  "Test the unit in the safe way its manufacturer and the AIM specify, without setting off a real distress call."
+ ],
  "summary_ar": "جهاز إرسال تحديد الموقع في الطوارئ (ELT) في سيسنا 172 لمهندس الصيانة: المكونات ومواضعها، والفرق بين الترددات القديمة والأحدث، والفحص الدوري وشروط البطارية في قواعد FAA، والاختبار الآمن، وأعطاله الصامتة.",
+ "summary_en": "The Emergency Locator Transmitter (ELT) in the Cessna 172 for the maintenance engineer: the components and their locations, the difference between the older and newer frequencies, the periodic inspection and the battery conditions under FAA rules, safe testing, and its silent faults.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "جهاز إرسال تحديد الموقع في الطوارئ (Emergency Locator Transmitter, ELT, ATA 25) لا يعمل إلا في أسوأ يوم في حياة الطائرة، ولا يراه أحد قبل ذلك. لذلك أخطر أعطاله صامتة: بطارية منتهية، أو كابل هوائي مفكوك، أو جهاز مركّب باتجاه خاطئ. يعمل على طاولة الورشة، ولا يُسمع بعد حادث في الصحراء. ومهمة المهندس أن يضمن أنه سيعمل يوم الحاجة دون أن يطلقه خطأً في الأيام العادية. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل الاتصال والملاحة، والفقرة 91.207، وAIM، ودليل المعلومات IM، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "جهاز إرسال تحديد الموقع في الطوارئ (Emergency Locator Transmitter, ELT, ATA 25) لا يعمل إلا في أسوأ يوم في حياة الطائرة، ولا يراه أحد قبل ذلك. لذلك أخطر أعطاله صامتة: بطارية منتهية، أو كابل هوائي مفكوك، أو جهاز مركّب باتجاه خاطئ. يعمل على طاولة الورشة، ولا يُسمع بعد حادث في الصحراء. ومهمة المهندس أن يضمن أنه سيعمل يوم الحاجة دون أن يطلقه خطأً في الأيام العادية. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل الاتصال والملاحة، والفقرة 91.207، وAIM، ودليل المعلومات IM، بكلماتنا.",
+   "text_en": "The Emergency Locator Transmitter (ELT, ATA 25) works only on the worst day in the airplane's life, and nobody sees it before then. That is why its most dangerous faults are silent: an expired battery, a disconnected antenna cable, or a unit installed facing the wrong way. Such a unit works on the shop bench, yet no one hears it after an accident in the desert. The engineer's job is to make sure it will work on the day it is needed, without setting it off by mistake on ordinary days. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), its chapter on communication and navigation, section 91.207, the AIM and the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "المكونات ومواضعها",
-   "text": "الجهاز صندوق مستقل ببطاريته الخاصة، يُركّب عادةً في مخروط الذيل خلف حجرة الأمتعة، ويُوصل إليه من لوح وصول (Inspection plate / access panel, ATA 06). فيه حساس الصدمة (Crash sensor, ATA 25) الذي يشغّله تلقائياً عند تباطؤ عنيف في اتجاه محدد، ومفتاح على الجهاز نفسه بأوضاع تشغيل وإطفاء وتهيئة (ARM)، والوضع العادي في الطيران ARM. ويتصل بكابل محوري بهوائي خارجي على ظهر مخروط الذيل، وبأسلاك بمفتاح بعيد في لوحة العدادات يسمح بالتشغيل اليدوي وإعادة الضبط من المقعد. وبطاريته غالباً من نوع بطارية الليثيوم (Lithium battery, ATA 25) غير القابلة للشحن، وعليها وعلى الجهاز تاريخ انتهاء."
+   "heading_en": "Components and their locations",
+   "text": "الجهاز صندوق مستقل ببطاريته الخاصة، يُركّب عادةً في مخروط الذيل خلف حجرة الأمتعة، ويُوصل إليه من لوح وصول (Inspection plate / access panel, ATA 06). فيه حساس الصدمة (Crash sensor, ATA 25) الذي يشغّله تلقائياً عند تباطؤ عنيف في اتجاه محدد، ومفتاح على الجهاز نفسه بأوضاع تشغيل وإطفاء وتهيئة (ARM)، والوضع العادي في الطيران ARM. ويتصل بكابل محوري بهوائي خارجي على ظهر مخروط الذيل، وبأسلاك بمفتاح بعيد في لوحة العدادات يسمح بالتشغيل اليدوي وإعادة الضبط من المقعد. وبطاريته غالباً من نوع بطارية الليثيوم (Lithium battery, ATA 25) غير القابلة للشحن، وعليها وعلى الجهاز تاريخ انتهاء.",
+   "text_en": "The unit is a self-contained box with its own battery, usually installed in the tailcone behind the baggage compartment and reached through an inspection plate or access panel (ATA 06). It contains the crash sensor (ATA 25), which turns it on automatically under severe deceleration in a specific direction, and a switch on the unit itself with ON, OFF and ARM positions; the normal position in flight is ARM. It is connected by a coaxial cable to an external antenna on top of the tailcone, and by wires to a remote switch on the instrument panel that allows manual activation and reset from the seat. Its battery is usually a non-rechargeable lithium battery, and its expiration date is marked on the battery and on the unit."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: جهاز ELT في مخروط الذيل والحاجز وحجرة الأمتعة أمامه",
+   "label_en": "Show on the airplane: the ELT in the tailcone, the bulkhead, and the baggage compartment ahead of it",
    "parts": [
     "elt",
     "tailcone_bulkhead",
@@ -44,16 +56,21 @@
   {
    "type": "text",
    "heading": "الترددات: القديم والأحدث",
-   "text": "حسب دليل المعلومات لعام 2004 يبث جهاز 172S على الترددين {{fact:elt.freqs_im}}، وهي نغمة صوتية متموجة تنخفض طبقتها وتتكرر بسرعة، تلتقطها الطائرات والمحطات الأرضية القريبة. وقد توقف نظام كوسباس-سارسات (Cospas-Sarsat, ATA 25) للأقمار الصناعية عن معالجة هذين الترددين في 2009، فلم يعد هذا الجهاز يُلتقط من الفضاء.\n\nأما الأجهزة الأحدث فتبث على {{fact:elt.freq_406}} رسالة رقمية تحمل رمز تعريف الجهاز (Beacon hex ID, ATA 25)، وتلتقطها الأقمار فتعرف فرق البحث والإنقاذ أي طائرة هذه، وقد تحمل موقعها إن وُصل الجهاز بمصدر ملاحة. وتبث معها عادةً على {{fact:com.emergency_vhf}} لتوجيه الفرق في المرحلة الأخيرة. نوع الجهاز يختلف من طائرة إلى أخرى، فالمرجع لوحة بياناته وملحق POH الخاص به، لا ما تتوقعه."
+   "heading_en": "Frequencies: older and newer",
+   "text": "حسب دليل المعلومات لعام 2004 يبث جهاز 172S على الترددين {{fact:elt.freqs_im}}، وهي نغمة صوتية متموجة تنخفض طبقتها وتتكرر بسرعة، تلتقطها الطائرات والمحطات الأرضية القريبة. وقد توقف نظام كوسباس-سارسات (Cospas-Sarsat, ATA 25) للأقمار الصناعية عن معالجة هذين الترددين في 2009، فلم يعد هذا الجهاز يُلتقط من الفضاء.\n\nأما الأجهزة الأحدث فتبث على {{fact:elt.freq_406}} رسالة رقمية تحمل رمز تعريف الجهاز (Beacon hex ID, ATA 25)، وتلتقطها الأقمار فتعرف فرق البحث والإنقاذ أي طائرة هذه، وقد تحمل موقعها إن وُصل الجهاز بمصدر ملاحة. وتبث معها عادةً على {{fact:com.emergency_vhf}} لتوجيه الفرق في المرحلة الأخيرة. نوع الجهاز يختلف من طائرة إلى أخرى، فالمرجع لوحة بياناته وملحق POH الخاص به، لا ما تتوقعه.",
+   "text_en": "According to the 2004 Information Manual, the 172S unit transmits on {{fact:elt.freqs_im}}, as a swept audio tone that falls in pitch and repeats rapidly, picked up by nearby aircraft and ground stations. The Cospas-Sarsat satellite system stopped processing these two frequencies in 2009, so this unit can no longer be detected from space.\n\nNewer units transmit a digital message on {{fact:elt.freq_406}} that carries the beacon's unique identifier, the hex ID; the satellites pick it up, so search and rescue teams know which airplane it is, and it may carry the airplane's position if the unit is connected to a navigation source. They usually also transmit on {{fact:com.emergency_vhf}} to guide the teams in the final phase. The type of unit varies from one airplane to another, so the reference is its data plate and its own POH supplement, not what you expect."
   },
   {
    "type": "text",
    "heading": "ماذا تطلب القواعد؟",
-   "text": "في نموذج FAA تطلب الفقرة 91.207 جهاز ELT في أغلب الطائرات، مع استثناءات محددة كبعض رحلات التدريب القريبة ورحلات النقل. وتطلب فحصه خلال {{fact:reg.elt_inspection_months}} للتأكد من: سلامة التركيب، وخلو البطارية من التآكل، وعمل المفاتيح وحساس الصدمة، ووجود إشارة كافية تخرج من الهوائي (Antenna).\n\nوتطلب استبدال البطارية، أو إعادة شحنها إن كانت قابلة للشحن، في حالتين: إذا تجاوز مجموع زمن تشغيل الجهاز {{fact:reg.elt_battery_use_hr}}، أو إذا انقضى {{fact:reg.elt_battery_life_pct}} من عمرها المفيد الذي يحدده صانعها. ويُكتب تاريخ الاستبدال التالي بوضوح على الجهاز من الخارج، ويُسجَّل في سجل الصيانة (Maintenance record). وأنظمة سلطة الطيران المدني العراقية قد تختلف، ومنها تسجيل الأجهزة الرقمية لدى الجهة المختصة."
+   "heading_en": "What do the rules require?",
+   "text": "في نموذج FAA تطلب الفقرة 91.207 جهاز ELT في أغلب الطائرات، مع استثناءات محددة كبعض رحلات التدريب القريبة ورحلات النقل. وتطلب فحصه خلال {{fact:reg.elt_inspection_months}} للتأكد من: سلامة التركيب، وخلو البطارية من التآكل، وعمل المفاتيح وحساس الصدمة، ووجود إشارة كافية تخرج من الهوائي (Antenna).\n\nوتطلب استبدال البطارية، أو إعادة شحنها إن كانت قابلة للشحن، في حالتين: إذا تجاوز مجموع زمن تشغيل الجهاز {{fact:reg.elt_battery_use_hr}}، أو إذا انقضى {{fact:reg.elt_battery_life_pct}} من عمرها المفيد الذي يحدده صانعها. ويُكتب تاريخ الاستبدال التالي بوضوح على الجهاز من الخارج، ويُسجَّل في سجل الصيانة (Maintenance record). وأنظمة سلطة الطيران المدني العراقية قد تختلف، ومنها تسجيل الأجهزة الرقمية لدى الجهة المختصة.",
+   "text_en": "Under the FAA model, section 91.207 requires an ELT in most airplanes, with specific exceptions such as some local training flights and ferry flights. It requires the ELT to be inspected within {{fact:reg.elt_inspection_months}} to confirm: proper installation, no battery corrosion, operation of the controls and the crash sensor, and the presence of a sufficient signal radiated from its antenna.\n\nIt requires the battery to be replaced, or recharged if it is rechargeable, in two cases: when the transmitter has been in use for more than {{fact:reg.elt_battery_use_hr}} in total, or when {{fact:reg.elt_battery_life_pct}} of its useful life, as set by its manufacturer, has expired. The date of the next replacement is legibly marked on the outside of the transmitter and entered in the maintenance record. Iraqi Civil Aviation Authority regulations may differ, including the registration of digital units with the competent authority."
   },
   {
    "type": "steps",
    "title": "الفحص الدوري في الهنجر",
+   "title_en": "The periodic inspection in the hangar",
    "items": [
     "اقرأ تعليمات صانع الجهاز وتاريخ آخر فحص في السجلات قبل أن تبدأ.",
     "افحص تثبيت الجهاز في حامله واتجاهه كما يحدد الصانع، فحساس الصدمة يعمل في اتجاه معين، وعادةً يشير سهم على الجهاز إلى مقدمة الطائرة.",
@@ -62,17 +79,29 @@
     "اختبر المفاتيح وحساس الصدمة والإشارة بالطريقة التي يحددها الصانع، واستمع على جهاز استقبال إلى إشارة الاختبار.",
     "للأجهزة الرقمية تأكد أن رمز التعريف المبرمج يطابق تسجيل الطائرة.",
     "أعد المفتاح إلى ARM، وسجّل الفحص وتاريخ البطارية التالي."
+   ],
+   "items_en": [
+    "Read the unit manufacturer's instructions and the date of the last inspection in the records before you start.",
+    "Inspect the unit's mounting in its tray and its orientation as the manufacturer specifies, because the crash sensor works in a particular direction; usually an arrow on the unit points to the nose of the airplane.",
+    "Inspect the battery: the expiration date on the unit and in the records, and any corrosion or leakage in its compartment.",
+    "Inspect the coaxial cable and its two connectors all the way to the antenna, the antenna mounting and the sealant around it, and the remote switch wiring.",
+    "Test the switches, the crash sensor and the signal in the way the manufacturer specifies, and listen for the test signal on a receiver.",
+    "For digital units, confirm that the programmed identifier matches the airplane's registration.",
+    "Return the switch to ARM, and record the inspection and the next battery date."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تطلق استغاثة حقيقية",
-   "text": "إشارة الجهاز تلتقطها أنظمة البحث الحقيقية. اختبره فقط بالطريقة والأوقات التي يحددها صانعه وAIM، وكثير من الأجهزة الرقمية لها وضع اختبار ذاتي يرسل رسالة اختبار لا استغاثة. إن انطلق الجهاز خطأً فأطفئه فوراً وأبلغ المراقبة الجوية. وبطاريات الليثيوم لا تُقصَّر أطرافها ولا تُرمى أو تُشحن، وتُخزن وتُنقل حسب تعليمات صانعها وقواعد المواد الخطرة."
+   "title_en": "Do not set off a real distress call",
+   "text": "إشارة الجهاز تلتقطها أنظمة البحث الحقيقية. اختبره فقط بالطريقة والأوقات التي يحددها صانعه وAIM، وكثير من الأجهزة الرقمية لها وضع اختبار ذاتي يرسل رسالة اختبار لا استغاثة. إن انطلق الجهاز خطأً فأطفئه فوراً وأبلغ المراقبة الجوية. وبطاريات الليثيوم لا تُقصَّر أطرافها ولا تُرمى أو تُشحن، وتُخزن وتُنقل حسب تعليمات صانعها وقواعد المواد الخطرة.",
+   "text_en": "The unit's signal is picked up by real search systems. Test it only in the way and at the times its manufacturer and the AIM specify; many digital units have a self-test mode that sends a test message, not a distress message. If the unit goes off by mistake, turn it off immediately and notify air traffic control. Do not short the terminals of lithium batteries, throw them away or charge them; store and ship them according to their manufacturer's instructions and the hazardous materials rules."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المفتاح البعيد لجهاز ELT، ومقبض الاتصال للاستماع إلى تردد الطوارئ",
+   "label_en": "Show in the cockpit: the ELT remote switch, and the COM knob for listening on the emergency frequency",
    "panel": "nxi",
    "hotspots": [
     "elt_remote",
@@ -82,17 +111,23 @@
   {
    "type": "check",
    "q_ar": "في الفحص الدوري وجدت الجهاز سليماً وبطاريته جديدة، لكن الكابل المحوري مفكوك خلف حاجز الأمتعة. لماذا هذا عطل خطير رغم نجاح الاختبار الذاتي؟",
-   "a_ar": "لأن الجهاز يولّد الإشارة لكنها لا تصل إلى الهوائي، فلا يخرج منها إلا القليل. والقاعدة تطلب إشارة كافية من الهوائي لا من الجهاز. أحكم الموصل وأعد اختبار الإشارة وسجّل."
+   "q_en": "During the periodic inspection you found the unit sound and its battery new, but the coaxial cable is disconnected behind the baggage bulkhead. Why is this a serious fault even though the self-test passed?",
+   "a_ar": "لأن الجهاز يولّد الإشارة لكنها لا تصل إلى الهوائي، فلا يخرج منها إلا القليل. والقاعدة تطلب إشارة كافية من الهوائي لا من الجهاز. أحكم الموصل وأعد اختبار الإشارة وسجّل.",
+   "a_en": "Because the unit generates the signal but it does not reach the antenna, so very little of it is radiated. The rule requires a sufficient signal from the antenna, not from the unit. Secure the connector, repeat the signal test, and record it."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "ترك المفتاح على OFF بعد العمل في الذيل. تركيب الجهاز باتجاه معاكس بعد فكه. الاكتفاء بتاريخ البطارية في السجل دون النظر إلى الجهاز. اختبار الجهاز في أي وقت دون التقيد بتعليمات الصانع وAIM. نسيان تحديث تسجيل الجهاز الرقمي حين تُباع الطائرة أو يُنقل الجهاز إلى طائرة أخرى. والطيار من جهته يستمع إلى {{fact:com.emergency_vhf}} بعد الهبوط وقبل الإيقاف، ليتأكد أن الجهاز لم ينطلق بهبوط قاسٍ."
+   "heading_en": "Common mistakes",
+   "text": "ترك المفتاح على OFF بعد العمل في الذيل. تركيب الجهاز باتجاه معاكس بعد فكه. الاكتفاء بتاريخ البطارية في السجل دون النظر إلى الجهاز. اختبار الجهاز في أي وقت دون التقيد بتعليمات الصانع وAIM. نسيان تحديث تسجيل الجهاز الرقمي حين تُباع الطائرة أو يُنقل الجهاز إلى طائرة أخرى. والطيار من جهته يستمع إلى {{fact:com.emergency_vhf}} بعد الهبوط وقبل الإيقاف، ليتأكد أن الجهاز لم ينطلق بهبوط قاسٍ.",
+   "text_en": "Leaving the switch at OFF after working in the tail. Installing the unit facing backward after removing it. Relying on the battery date in the record without looking at the unit. Testing the unit at any time without following the manufacturer's instructions and the AIM. Forgetting to update the registration of a digital unit when the airplane is sold or the unit is moved to another airplane. The pilot, for their part, listens on {{fact:com.emergency_vhf}} after landing and before shutdown to make sure the unit was not set off by a hard landing."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "جهاز ELT صندوق ببطاريته وحساس صدمته، في مخروط الذيل، بهوائي خارجي ومفتاح بعيد. الأجهزة القديمة تبث على ترددين لم تعد الأقمار تعالجهما، والأحدث ترسل رسالة رقمية بهوية الطائرة. افحصه في موعده: التركيب واتجاهه، والبطارية وتآكلها وتاريخها، والمفاتيح والحساس، والكابل والهوائي والإشارة. استبدل البطارية بشروط اللائحة، واكتب التاريخ على الجهاز وفي السجل، واختبر دون أن تطلق استغاثة."
+   "heading_en": "Summary",
+   "text": "جهاز ELT صندوق ببطاريته وحساس صدمته، في مخروط الذيل، بهوائي خارجي ومفتاح بعيد. الأجهزة القديمة تبث على ترددين لم تعد الأقمار تعالجهما، والأحدث ترسل رسالة رقمية بهوية الطائرة. افحصه في موعده: التركيب واتجاهه، والبطارية وتآكلها وتاريخها، والمفاتيح والحساس، والكابل والهوائي والإشارة. استبدل البطارية بشروط اللائحة، واكتب التاريخ على الجهاز وفي السجل، واختبر دون أن تطلق استغاثة.",
+   "text_en": "The ELT is a box with its own battery and crash sensor, in the tailcone, with an external antenna and a remote switch. Older units transmit on two frequencies that the satellites no longer process, and newer ones send a digital message with the airplane's identity. Inspect it on time: the mounting and its orientation, the battery, its corrosion and its date, the switches and the sensor, and the cable, the antenna and the signal. Replace the battery under the conditions of the regulation, write the date on the unit and in the record, and test without setting off a distress call."
   }
  ],
  "key_terms": [
@@ -129,58 +164,98 @@
  "quiz": [
   {
    "q_ar": "متى تطلب الفقرة 91.207 استبدال بطارية ELT غير القابلة للشحن؟",
+   "q_en": "When does section 91.207 require a non-rechargeable ELT battery to be replaced?",
    "choices_ar": [
     "في كل فحص سنوي مهما كانت حالتها",
     "إذا تجاوز مجموع زمن تشغيل الجهاز الحد المحدد، أو انقضت النسبة المحددة من عمرها المفيد",
     "فقط إذا فشل الجهاز في الاختبار",
     "عند إعادة طلاء الطائرة"
    ],
+   "choices_en": [
+    "At every annual inspection, whatever its condition",
+    "When the transmitter's total time in use exceeds the specified limit, or the specified portion of its useful life has expired",
+    "Only if the unit fails the test",
+    "When the airplane is repainted"
+   ],
    "answer": 1,
-   "explain_ar": "اللائحة تربط الاستبدال بزمن التشغيل المتراكم وبنسبة من العمر المفيد الذي يحدده الصانع، أيهما يقع أولاً. والاختبار الناجح لا يغني عن ذلك."
+   "explain_ar": "اللائحة تربط الاستبدال بزمن التشغيل المتراكم وبنسبة من العمر المفيد الذي يحدده الصانع، أيهما يقع أولاً. والاختبار الناجح لا يغني عن ذلك.",
+   "explain_en": "The regulation ties replacement to the accumulated time in use and to a portion of the useful life set by the manufacturer, whichever comes first. A passed test does not replace that."
   },
   {
    "q_ar": "طائرة تحمل جهازاً يبث على الترددين القديمين فقط. ما أهم قيد عليه اليوم؟",
+   "q_en": "An airplane carries a unit that transmits only on the two older frequencies. What is the most important limitation on it today?",
    "choices_ar": [
     "أنه لا يعمل إلا بكهرباء الطائرة",
     "أنه يحتاج تسجيلاً رقمياً",
     "أن أقمار البحث والإنقاذ لم تعد تعالج إشارته، فيعتمد على من يسمعها من الجو أو الأرض قريباً",
     "أنه يرسل موقع الطائرة بدقة عالية"
    ],
+   "choices_en": [
+    "It works only on the airplane's electrical power",
+    "It needs a digital registration",
+    "Search and rescue satellites no longer process its signal, so it depends on someone nearby hearing it from the air or the ground",
+    "It sends the airplane's position with high accuracy"
+   ],
    "answer": 2,
-   "explain_ar": "نظام كوسباس-سارسات توقف عن معالجة الترددين القديمين، فإشارة هذا الجهاز تُسمع محلياً فقط. الأجهزة الأحدث ترسل رسالة رقمية بهوية الطائرة تلتقطها الأقمار."
+   "explain_ar": "نظام كوسباس-سارسات توقف عن معالجة الترددين القديمين، فإشارة هذا الجهاز تُسمع محلياً فقط. الأجهزة الأحدث ترسل رسالة رقمية بهوية الطائرة تلتقطها الأقمار.",
+   "explain_en": "The Cospas-Sarsat system stopped processing the two older frequencies, so this unit's signal is heard only locally. Newer units send a digital message with the airplane's identity that the satellites pick up."
   },
   {
    "q_ar": "لماذا يهم اتجاه تركيب الجهاز في حامله؟",
+   "q_en": "Why does the orientation of the unit in its tray matter?",
    "choices_ar": [
     "لأن حساس الصدمة يستشعر التباطؤ في اتجاه محدد، فالتركيب المعاكس قد يمنع التشغيل التلقائي",
     "لأن البطارية تتسرب إن وُضعت مقلوبة",
     "لأن الهوائي داخل الجهاز يجب أن يشير إلى الأعلى",
     "لا يهم ما دام مثبتاً بإحكام"
    ],
+   "choices_en": [
+    "Because the crash sensor senses deceleration in a specific direction, so installing it backward may prevent automatic activation",
+    "Because the battery leaks if it is upside down",
+    "Because the antenna inside the unit must point upward",
+    "It does not matter as long as it is securely mounted"
+   ],
    "answer": 0,
-   "explain_ar": "حساس الصدمة مصمم ليستجيب لتباطؤ في اتجاه الطيران تقريباً، لذلك يحدد الصانع الاتجاه بعلامة على الجهاز."
+   "explain_ar": "حساس الصدمة مصمم ليستجيب لتباطؤ في اتجاه الطيران تقريباً، لذلك يحدد الصانع الاتجاه بعلامة على الجهاز.",
+   "explain_en": "The crash sensor is designed to respond to deceleration roughly along the direction of flight, which is why the manufacturer marks the orientation on the unit."
   },
   {
    "q_ar": "تريد اختبار جهاز ELT رقمي بعد استبدال بطاريته. ما الطريقة الصحيحة؟",
+   "q_en": "You want to test a digital ELT after replacing its battery. What is the correct way?",
    "choices_ar": [
     "تشغيله على ON دقائق في الساحة لتسمعه الطائرات",
     "فك الهوائي ثم تشغيله في أي وقت",
     "تشغيله في الجو للتأكد",
     "اتباع طريقة صانعه، مثل وضع الاختبار الذاتي، وفي الأوقات التي يحددها الصانع وAIM، ثم التأكد من عودته إلى ARM"
    ],
+   "choices_en": [
+    "Turn it ON for a few minutes on the ramp so aircraft can hear it",
+    "Disconnect the antenna, then turn it on at any time",
+    "Turn it on in flight to be sure",
+    "Follow its manufacturer's method, such as the self-test mode, at the times the manufacturer and the AIM specify, then make sure it is back on ARM"
+   ],
    "answer": 3,
-   "explain_ar": "الإرسال الحقيقي على تردد الأقمار يطلق إجراءات بحث فعلية. وضع الاختبار الذاتي يرسل رسالة اختبار، والتوقيت والمدة يحددهما الصانع وAIM."
+   "explain_ar": "الإرسال الحقيقي على تردد الأقمار يطلق إجراءات بحث فعلية. وضع الاختبار الذاتي يرسل رسالة اختبار، والتوقيت والمدة يحددهما الصانع وAIM.",
+   "explain_en": "A real transmission on the satellite frequency triggers an actual search. The self-test mode sends a test message, and the timing and duration are set by the manufacturer and the AIM."
   },
   {
    "q_ar": "استُبدلت بطارية الجهاز. ما الذي تطلبه 91.207 في التسجيل؟",
+   "q_en": "The unit's battery was replaced. What does 91.207 require in terms of recording?",
    "choices_ar": [
     "لا شيء ما دامت البطارية جديدة",
     "كتابة تاريخ الاستبدال التالي بوضوح على الجهاز من الخارج، وتسجيله في سجل الصيانة",
     "إبلاغ الطيار شفهياً فقط",
     "كتابة التاريخ على غطاء حجرة الأمتعة"
    ],
+   "choices_en": [
+    "Nothing, as long as the battery is new",
+    "Legibly marking the date of the next replacement on the outside of the transmitter, and entering it in the maintenance record",
+    "Telling the pilot verbally only",
+    "Writing the date on the baggage compartment cover"
+   ],
    "answer": 1,
-   "explain_ar": "التاريخ يُكتب على الجهاز من الخارج ليراه من يفحصه، ويُدخل في سجل الصيانة. تحقق من النص الحالي في eCFR ومن أنظمة السلطة المحلية."
+   "explain_ar": "التاريخ يُكتب على الجهاز من الخارج ليراه من يفحصه، ويُدخل في سجل الصيانة. تحقق من النص الحالي في eCFR ومن أنظمة السلطة المحلية.",
+   "explain_en": "The date is marked on the outside of the unit so whoever inspects it can see it, and it is entered in the maintenance record. Check the current text in the eCFR and the local authority's regulations."
   }
  ],
  "sources": [

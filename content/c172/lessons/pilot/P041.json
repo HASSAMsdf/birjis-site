@@ -15,26 +15,40 @@
   "أن يحلل الريح إلى مكوّن أمامي ومكوّن مستعرض ويشرح معنى أقصى رياح مستعرضة مُثبتة.",
   "أن يطبّق قرار الإقلاع بهامش أمان ونقطة إلغاء محددة مسبقاً."
  ],
+ "objectives_en": [
+  "List the factors that affect takeoff distance and the direction of each one's effect.",
+  "Read the takeoff performance chart with its conditions and notes, and interpolate between its values conservatively.",
+  "Resolve the wind into a headwind component and a crosswind component, and explain what the maximum demonstrated crosswind velocity means.",
+  "Apply the takeoff decision with a safety margin and an abort point set in advance."
+ ],
  "summary_ar": "كيف تعرف قبل الإقلاع إن كان المدرج يكفي سيسنا 172S: العوامل المؤثرة في مسافة الإقلاع، وقراءة جدول الأداء بشروطه وتصحيحاته دون تخمين، والريح ومكوّناتها، وأسلوب الإقلاع من مدرج قصير، وهامش الأمان ونقطة الإلغاء.",
+ "summary_en": "How to know before takeoff whether the runway is long enough for a Cessna 172S: the factors that affect takeoff distance, reading the performance chart with its conditions and corrections without guessing, the wind and its components, short-field takeoff technique, and the safety margin and the abort point.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "مدرج عشبي قصير، وأشجار في نهايته، وظهيرة حارة، وثلاثة أشخاص على متن الطائرة. يقول الطيار: «أقلعت من هنا مرات كثيرة». لكنه أقلع في الشتاء، وحده، ومع ريح أمامية. اليوم كل العوامل ضده.\n\nأداء الإقلاع يُحسب ولا يُحس. يشرح PHAK في فصل أداء الطائرة العوامل وطريقة قراءة الجداول، ويعطيك دليل 172S الأرقام لطائرتك. نتعلم هنا كيف تصل من الأولى إلى الثانية دون تخمين."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "مدرج عشبي قصير، وأشجار في نهايته، وظهيرة حارة، وثلاثة أشخاص على متن الطائرة. يقول الطيار: «أقلعت من هنا مرات كثيرة». لكنه أقلع في الشتاء، وحده، ومع ريح أمامية. اليوم كل العوامل ضده.\n\nأداء الإقلاع يُحسب ولا يُحس. يشرح PHAK في فصل أداء الطائرة العوامل وطريقة قراءة الجداول، ويعطيك دليل 172S الأرقام لطائرتك. نتعلم هنا كيف تصل من الأولى إلى الثانية دون تخمين.",
+   "text_en": "A short grass runway, trees at the far end, a hot afternoon, and three people on board. The pilot says: “I've taken off from here many times.” But that was in winter, alone, and with a headwind. Today every factor is against him.\n\nTakeoff performance is calculated, not felt. The PHAK explains the factors and how to read the charts in its chapter on aircraft performance, and the 172S manual gives you the numbers for your airplane. Here we learn how to get from the first to the second without guessing."
   },
   {
    "type": "text",
    "heading": "ما الذي يحدد مسافة الإقلاع؟",
-   "text": "الوزن: كلما زاد احتاجت الطائرة سرعة أعلى وتسارعت أبطأ. والارتفاع الكثافي (Density altitude): الهواء الرقيق ينقص القدرة والدفع ويرفع السرعة الحقيقية المطلوبة. والريح: الأمامية تقصّر المسافة، والخلفية تطيلها كثيراً. وسطح المدرج: العشب والتربة الطرية والماء تبطئ التسارع. وانحدار المدرج: الصعود يطيل المسافة.\n\nوهناك عوامل لا يظهرها الجدول: حالة المحرك والمروحة والإطارات، وأسلوب الطيار. الجدول يفترض أن كلها في أفضل حال."
+   "heading_en": "What determines takeoff distance?",
+   "text": "الوزن: كلما زاد احتاجت الطائرة سرعة أعلى وتسارعت أبطأ. والارتفاع الكثافي (Density altitude): الهواء الرقيق ينقص القدرة والدفع ويرفع السرعة الحقيقية المطلوبة. والريح: الأمامية تقصّر المسافة، والخلفية تطيلها كثيراً. وسطح المدرج: العشب والتربة الطرية والماء تبطئ التسارع. وانحدار المدرج: الصعود يطيل المسافة.\n\nوهناك عوامل لا يظهرها الجدول: حالة المحرك والمروحة والإطارات، وأسلوب الطيار. الجدول يفترض أن كلها في أفضل حال.",
+   "text_en": "Weight: the heavier the airplane, the higher the speed it needs and the slower it accelerates. Density altitude: thin air reduces power and thrust and raises the true airspeed required. Wind: a headwind shortens the distance, and a tailwind lengthens it a lot. Runway surface: grass, soft ground and water slow the acceleration. Runway slope: an upslope lengthens the distance.\n\nThere are also factors the chart does not show: the condition of the engine, the propeller and the tires, and the pilot's technique. The chart assumes all of them are at their best."
   },
   {
    "type": "text",
    "heading": "جدول الأداء: ماذا يقول وماذا يفترض",
-   "text": "في القسم 5 من الدليل جدول أداء (Performance chart) للإقلاع. صفوفه للارتفاع الضغطي (Pressure altitude) وأعمدته للحرارة، ولكل خانة رقمان: مسافة الدرج على الأرض (Ground roll)، ومسافة الإقلاع الكلية (Total takeoff distance) حتى تجاوز العائق المرجعي الذي يذكره الجدول.\n\nفي أعلى الجدول شروطه: الوزن، والقلابات (Flaps) على {{fact:flaps.setting_10}} للإقلاع القصير، وكامل القدرة قبل تحرير الفرامل، ومدرج معبّد مستوٍ جاف بلا ريح، وسرعة تجاوز العائق، وهي {{fact:speed.short_takeoff_50ft}} عند الوزن الأقصى، وتذكر جداول الأوزان الأخف سرعات أدنى. وفي أسفله ملاحظات تصحيح للريح الأمامية والخلفية وللسطح العشبي. طبّقها كما هي بالضبط، ولا تخترع نسباً من عندك."
+   "heading_en": "The performance chart: what it says and what it assumes",
+   "text": "في القسم 5 من الدليل جدول أداء (Performance chart) للإقلاع. صفوفه للارتفاع الضغطي (Pressure altitude) وأعمدته للحرارة، ولكل خانة رقمان: مسافة الدرج على الأرض (Ground roll)، ومسافة الإقلاع الكلية (Total takeoff distance) حتى تجاوز العائق المرجعي الذي يذكره الجدول.\n\nفي أعلى الجدول شروطه: الوزن، والقلابات (Flaps) على {{fact:flaps.setting_10}} للإقلاع القصير، وكامل القدرة قبل تحرير الفرامل، ومدرج معبّد مستوٍ جاف بلا ريح، وسرعة تجاوز العائق، وهي {{fact:speed.short_takeoff_50ft}} عند الوزن الأقصى، وتذكر جداول الأوزان الأخف سرعات أدنى. وفي أسفله ملاحظات تصحيح للريح الأمامية والخلفية وللسطح العشبي. طبّقها كما هي بالضبط، ولا تخترع نسباً من عندك.",
+   "text_en": "Section 5 of the manual contains a takeoff performance chart. Its rows are for pressure altitude and its columns for temperature, and each cell holds two numbers: the ground roll, and the total takeoff distance to clear the reference obstacle that the chart states.\n\nAt the top of the chart are its conditions: the weight, flaps at {{fact:flaps.setting_10}} for a short-field takeoff, full power before brake release, a paved, level, dry runway with no wind, and the obstacle clearance speed, which is {{fact:speed.short_takeoff_50ft}} at maximum weight, with the charts for lighter weights giving lower speeds. At the bottom are notes with corrections for headwind, tailwind and a grass surface. Apply them exactly as written, and do not invent percentages of your own."
   },
   {
    "type": "steps",
    "title": "قراءة الجدول",
+   "title_en": "Reading the chart",
    "items": [
     "اجمع المدخلات: الارتفاع الضغطي، والحرارة، والوزن، والريح على المدرج، ونوع السطح.",
     "اختر جزء الجدول المطابق لوزنك؛ وإن كان وزنك بين وزنين فخذ الأثقل.",
@@ -43,26 +57,41 @@
     "طبّق تصحيحات الملاحظات للريح والسطح.",
     "أضف هامش أمان تحدده أنت ومشغّلك، وقارن بطول المدرج المتاح وبالعوائق بعده.",
     "حدد نقطة على المدرج تلغي عندها الإقلاع إن لم تبلغ السرعة المتوقعة."
+   ],
+   "items_en": [
+    "Gather the inputs: pressure altitude, temperature, weight, the wind on the runway, and the type of surface.",
+    "Choose the part of the chart that matches your weight; if your weight falls between two weights, use the heavier one.",
+    "If your values fall between two rows or two columns, interpolate, or use the worse value to be conservative.",
+    "Read the ground roll and the total takeoff distance.",
+    "Apply the corrections in the notes for wind and surface.",
+    "Add a safety margin that you and your operator set, and compare with the available runway length and the obstacles beyond it.",
+    "Pick a point on the runway where you will abort the takeoff if you have not reached the expected speed."
    ]
   },
   {
    "type": "diagram",
    "diagram": "crosswind_components",
-   "caption": "تُحلَّل الريح إلى مكوّن أمامي يقصّر مسافة الإقلاع، ومكوّن مستعرض يتطلب تصحيحاً بأدوات التحكم."
+   "caption": "تُحلَّل الريح إلى مكوّن أمامي يقصّر مسافة الإقلاع، ومكوّن مستعرض يتطلب تصحيحاً بأدوات التحكم.",
+   "caption_en": "The wind is resolved into a headwind component, which shortens the takeoff distance, and a crosswind component, which requires correction with the flight controls."
   },
   {
    "type": "text",
    "heading": "الريح",
-   "text": "حلّل الريح بالنسبة إلى اتجاه المدرج. مكوّن الرياح الأمامية (Headwind component) يقصّر المسافة، والريح الخلفية تطيلها بسرعة، فتجنب الإقلاع معها إلا إذا لم يكن بد ودخلت تصحيحها. ومكوّن الرياح المستعرضة (Crosswind component) لا يقصّر المسافة، لكنه يحتاج تصحيحاً بالجنيحين ودفة الاتجاه.\n\nأقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind) في دليل 172S هي {{fact:wind.max_demo_xwind}}. هذه قيمة اختُبرت بها الطائرة في الاعتماد، لا حد تشغيلي. ما فوقها يعتمد على مهارتك، فضع لنفسك حداً شخصياً أدنى منها ما دمت تتعلم."
+   "heading_en": "The wind",
+   "text": "حلّل الريح بالنسبة إلى اتجاه المدرج. مكوّن الرياح الأمامية (Headwind component) يقصّر المسافة، والريح الخلفية تطيلها بسرعة، فتجنب الإقلاع معها إلا إذا لم يكن بد ودخلت تصحيحها. ومكوّن الرياح المستعرضة (Crosswind component) لا يقصّر المسافة، لكنه يحتاج تصحيحاً بالجنيحين ودفة الاتجاه.\n\nأقصى رياح مستعرضة مُثبتة (Maximum demonstrated crosswind) في دليل 172S هي {{fact:wind.max_demo_xwind}}. هذه قيمة اختُبرت بها الطائرة في الاعتماد، لا حد تشغيلي. ما فوقها يعتمد على مهارتك، فضع لنفسك حداً شخصياً أدنى منها ما دمت تتعلم.",
+   "text_en": "Resolve the wind relative to the runway direction. The headwind component shortens the distance, while a tailwind lengthens it quickly, so avoid taking off with one unless there is no alternative and you have applied the chart's correction for it. The crosswind component does not shorten the distance, but it requires correction with the ailerons and rudder.\n\nThe maximum demonstrated crosswind velocity in the 172S manual is {{fact:wind.max_demo_xwind}}. This is the value at which the airplane was tested during certification, not an operating limit. Anything above it depends on your skill, so set yourself a lower personal limit while you are still learning."
   },
   {
    "type": "text",
    "heading": "الإقلاع من مدرج قصير",
-   "text": "في الإقلاع من مدرج قصير (Short-field takeoff) يجب أن تحقق شروط الجدول لتحصل على أرقامه: القلابات على {{fact:flaps.setting_10}}، والفرامل مضغوطة، وكامل الخانق، والخليط حسب POH. قبل تحرير الفرامل راجع أن الدورات بكامل الخانق ضمن المدى الثابت {{fact:engine.static_rpm}}؛ فإن كانت أقل فالقدرة أقل مما يفترضه الجدول.\n\nارفع المقدمة بلطف عند سرعة الإقلاع التي يذكرها الدليل، واصعد بسرعة تجاوز العائق حتى تتجاوزه، ثم تسارع إلى سرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} وارفع القلابات تدريجياً حسب POH. وللمقارنة، سرعة أفضل زاوية صعود بلا قلابات عند سطح البحر {{fact:speed.vx_sl}}، والصعود العادي {{fact:speed.climb_normal}}."
+   "heading_en": "Short-field takeoff",
+   "text": "في الإقلاع من مدرج قصير (Short-field takeoff) يجب أن تحقق شروط الجدول لتحصل على أرقامه: القلابات على {{fact:flaps.setting_10}}، والفرامل مضغوطة، وكامل الخانق، والخليط حسب POH. قبل تحرير الفرامل راجع أن الدورات بكامل الخانق ضمن المدى الثابت {{fact:engine.static_rpm}}؛ فإن كانت أقل فالقدرة أقل مما يفترضه الجدول.\n\nارفع المقدمة بلطف عند سرعة الإقلاع التي يذكرها الدليل، واصعد بسرعة تجاوز العائق حتى تتجاوزه، ثم تسارع إلى سرعة أفضل معدل صعود (Best rate-of-climb speed, VY) {{fact:speed.vy_sl}} وارفع القلابات تدريجياً حسب POH. وللمقارنة، سرعة أفضل زاوية صعود بلا قلابات عند سطح البحر {{fact:speed.vx_sl}}، والصعود العادي {{fact:speed.climb_normal}}.",
+   "text_en": "In a short-field takeoff you must meet the chart's conditions to get its numbers: flaps at {{fact:flaps.setting_10}}, brakes held, full throttle, and the mixture set according to the POH. Before releasing the brakes, check that the full-throttle RPM is within the static range of {{fact:engine.static_rpm}}; if it is lower, the power is less than the chart assumes.\n\nRaise the nose gently at the takeoff speed that the manual states, and climb at the obstacle clearance speed until you clear the obstacle, then accelerate to the best rate-of-climb speed (VY), {{fact:speed.vy_sl}}, and retract the flaps gradually according to the POH. For comparison, the best angle-of-climb speed with flaps up at sea level is {{fact:speed.vx_sl}}, and the normal climb speed is {{fact:speed.climb_normal}}."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات والمروحة والعجلات",
+   "label_en": "Show on the airplane: the flaps, the propeller and the wheels",
    "parts": [
     "wing_flaps",
     "propeller",
@@ -74,6 +103,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: ذراع القلابات والخانق والخليط وشريط المحرك وشريط السرعة والموازنة",
+   "label_en": "Show in the cockpit: the flap lever, the throttle, the mixture, the engine indication strip, the airspeed tape and the trim",
    "panel": "nxi",
    "hotspots": [
     "flap_lever_indicator",
@@ -88,22 +118,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "قرار الإقلاع على الأرض",
-   "text": "الجدول يفترض طائرة ومحركاً في حالة جيدة وأسلوباً متقناً كما في الدليل، والواقع غالباً أسوأ. لذلك أضف هامشاً، واحترم نقطة الإلغاء: إن لم تبلغ السرعة المتوقعة عندها فأغلق الخانق وتوقف ما دام في المدرج متسع. ولا تتجاوز الوزن الأقصى للإقلاع {{fact:weight.max_takeoff_landing}} أبداً."
+   "title_en": "The takeoff decision is made on the ground",
+   "text": "الجدول يفترض طائرة ومحركاً في حالة جيدة وأسلوباً متقناً كما في الدليل، والواقع غالباً أسوأ. لذلك أضف هامشاً، واحترم نقطة الإلغاء: إن لم تبلغ السرعة المتوقعة عندها فأغلق الخانق وتوقف ما دام في المدرج متسع. ولا تتجاوز الوزن الأقصى للإقلاع {{fact:weight.max_takeoff_landing}} أبداً.",
+   "text_en": "The chart assumes an airplane and engine in good condition and a polished technique as described in the manual, and reality is often worse. So add a margin, and respect the abort point: if you have not reached the expected speed there, close the throttle and stop while there is still runway left. And never exceed the maximum takeoff weight of {{fact:weight.max_takeoff_landing}}."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "استعمال جدول الإقلاع العادي لمدرج قصير؛ وتجاهل ملاحظات التصحيح، خصوصاً العشب والريح الخلفية؛ وإدخال الجدول بالارتفاع الكثافي بدل الارتفاع الضغطي والحرارة؛ والاستيفاء نحو القيمة الأفضل؛ ورفع المقدمة مبكراً قبل السرعة الصحيحة؛ وبدء الدرج قبل أن يصل الخانق إلى كامله؛ ونسيان العوائق بعد نهاية المدرج."
+   "heading_en": "Common mistakes",
+   "text": "استعمال أرقام الجدول دون أسلوب الإقلاع القصير الذي يفترضه؛ وتجاهل ملاحظات التصحيح، خصوصاً العشب والريح الخلفية؛ وإدخال الجدول بالارتفاع الكثافي بدل الارتفاع الضغطي والحرارة؛ والاستيفاء نحو القيمة الأفضل؛ ورفع المقدمة مبكراً قبل السرعة الصحيحة؛ وبدء الدرج قبل أن يصل الخانق إلى كامله؛ ونسيان العوائق بعد نهاية المدرج.",
+   "text_en": "Using the chart's numbers without the short-field technique it assumes; ignoring the correction notes, especially for grass and tailwind; entering the chart with density altitude instead of pressure altitude and temperature; interpolating toward the better value; raising the nose too early, before the correct speed; starting the takeoff roll before the throttle reaches full; and forgetting the obstacles beyond the end of the runway."
   },
   {
    "type": "check",
    "q_ar": "الجدول يعطي مسافة إقلاع كلية أقل من طول المدرج بقليل، لكن المدرج عشبي والجدول لمدرج معبّد. هل تقلع؟",
-   "a_ar": "ليس قبل تطبيق تصحيح السطح العشبي من ملاحظات الجدول وإضافة هامشك. إن لم يبقَ هامش كافٍ فأنقص الوزن، أو انتظر ظروفاً أفضل."
+   "q_en": "The chart gives a total takeoff distance slightly shorter than the runway, but the runway is grass and the chart is for a paved runway. Do you take off?",
+   "a_ar": "ليس قبل تطبيق تصحيح السطح العشبي من ملاحظات الجدول وإضافة هامشك. إن لم يبقَ هامش كافٍ فأنقص الوزن، أو انتظر ظروفاً أفضل.",
+   "a_en": "Not before applying the grass-surface correction from the chart's notes and adding your margin. If not enough margin is left, reduce the weight or wait for better conditions."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الوزن والارتفاع الكثافي والريح والسطح والانحدار تحدد مسافة الإقلاع. اقرأ جدول الأداء بشروطه، واستوفِ بتحفظ، وطبّق التصحيحات كما هي، وأضف هامشاً. أقصى رياح مستعرضة مُثبتة ليست حداً لكنها إشارة. وقرر على الأرض، مع نقطة إلغاء تحترمها."
+   "heading_en": "Summary",
+   "text": "الوزن والارتفاع الكثافي والريح والسطح والانحدار تحدد مسافة الإقلاع. اقرأ جدول الأداء بشروطه، واستوفِ بتحفظ، وطبّق التصحيحات كما هي، وأضف هامشاً. أقصى رياح مستعرضة مُثبتة ليست حداً لكنها إشارة. وقرر على الأرض، مع نقطة إلغاء تحترمها.",
+   "text_en": "Weight, density altitude, wind, surface and slope determine the takeoff distance. Read the performance chart with its conditions, interpolate conservatively, apply the corrections exactly as written, and add a margin. The maximum demonstrated crosswind velocity is not a limit, but it is a warning sign. And decide on the ground, with an abort point that you respect."
   }
  ],
  "key_terms": [
@@ -147,58 +185,98 @@
  "quiz": [
   {
    "q_ar": "أي مجموعة ظروف تزيد مسافة الإقلاع؟",
+   "q_en": "Which set of conditions increases the takeoff distance?",
    "choices_ar": [
     "ريح أمامية قوية ومدرج معبّد جاف",
     "وزن أقل وحرارة منخفضة",
     "ريح خلفية ومدرج عشبي وحرارة مرتفعة",
     "مدرج منحدر إلى الأسفل في اتجاه الإقلاع"
    ],
+   "choices_en": [
+    "A strong headwind and a dry paved runway",
+    "A lower weight and a low temperature",
+    "A tailwind, a grass runway and a high temperature",
+    "A runway sloping downhill in the takeoff direction"
+   ],
    "answer": 2,
-   "explain_ar": "الريح الخلفية ترفع السرعة الأرضية المطلوبة، والعشب يبطئ التسارع، والحرارة ترفع الارتفاع الكثافي. بقية الخيارات تقصّر المسافة."
+   "explain_ar": "الريح الخلفية ترفع السرعة الأرضية المطلوبة، والعشب يبطئ التسارع، والحرارة ترفع الارتفاع الكثافي. بقية الخيارات تقصّر المسافة.",
+   "explain_en": "A tailwind raises the groundspeed required, grass slows the acceleration, and heat raises the density altitude. The other choices shorten the distance."
   },
   {
    "q_ar": "قيمك تقع بين عمودين للحرارة في جدول الأداء. ماذا تفعل؟",
+   "q_en": "Your values fall between two temperature columns in the performance chart. What do you do?",
    "choices_ar": [
     "تستوفي بين العمودين، أو تأخذ قيمة العمود الأسوأ تحفظاً",
     "تأخذ العمود الأقرب ولو أعطى مسافة أقصر",
     "تتجاهل الحرارة وتستعمل عمود الحرارة القياسية",
     "تأخذ القيمة الأصغر لأن الطائرة تؤدي عادةً أفضل من الجدول"
    ],
+   "choices_en": [
+    "Interpolate between the two columns, or use the value from the worse column to be conservative",
+    "Use the nearest column even if it gives a shorter distance",
+    "Ignore the temperature and use the standard temperature column",
+    "Use the smaller value, because the airplane usually performs better than the chart"
+   ],
    "answer": 0,
-   "explain_ar": "الاستيفاء يعطي القيمة الأدق، وأخذ القيمة الأسوأ يضيف تحفظاً. والطائرة في الواقع غالباً أسوأ من الجدول لا أفضل."
+   "explain_ar": "الاستيفاء يعطي القيمة الأدق، وأخذ القيمة الأسوأ يضيف تحفظاً. والطائرة في الواقع غالباً أسوأ من الجدول لا أفضل.",
+   "explain_en": "Interpolation gives the most accurate value, and using the worse value adds conservatism. In reality the airplane often performs worse than the chart, not better."
   },
   {
    "q_ar": "ما معنى أقصى رياح مستعرضة مُثبتة في دليل 172S؟",
+   "q_en": "What does the maximum demonstrated crosswind velocity in the 172S manual mean?",
    "choices_ar": [
     "حد تشغيلي يُمنع تجاوزه في كل الظروف",
     "أكبر مكوّن مستعرض اختُبرت به الطائرة في الاعتماد، وليس حداً تشغيلياً",
     "أقصى سرعة ريح كلية مسموحة للإقلاع",
     "أقصى ريح خلفية مسموحة"
    ],
+   "choices_en": [
+    "An operating limit that must never be exceeded under any conditions",
+    "The largest crosswind component at which the airplane was tested during certification; it is not an operating limit",
+    "The maximum total wind speed allowed for takeoff",
+    "The maximum tailwind allowed"
+   ],
    "answer": 1,
-   "explain_ar": "القيمة أُثبتت في اختبارات الاعتماد، والطائرة قد تتحمل أكثر بيد طيار ماهر. لكنها مؤشر مهم، والمتدرب يضع لنفسه حداً شخصياً أدنى منها."
+   "explain_ar": "القيمة أُثبتت في اختبارات الاعتماد، والطائرة قد تتحمل أكثر بيد طيار ماهر. لكنها مؤشر مهم، والمتدرب يضع لنفسه حداً شخصياً أدنى منها.",
+   "explain_en": "The value was demonstrated in certification tests, and the airplane may handle more in the hands of a skilled pilot. But it is an important indicator, and a student sets a lower personal limit for themselves."
   },
   {
    "q_ar": "لماذا تراجع دورات المحرك بكامل الخانق قبل تحرير الفرامل في إقلاع المدرج القصير؟",
+   "q_en": "Why do you check the engine RPM at full throttle before releasing the brakes on a short-field takeoff?",
    "choices_ar": [
     "لضبط مجمّع الوقود قبل الإقلاع",
     "لأن الدورات العالية تعني أن الفرامل مضغوطة أكثر من اللازم",
     "لأن الدورات تحدد زاوية القلابات المناسبة",
     "لأن دورات أقل من المتوقع تعني قدرة أقل مما يفترضه الجدول، فلن تصدق مسافاته"
    ],
+   "choices_en": [
+    "To set the fuel totalizer before takeoff",
+    "Because a high RPM means the brakes are pressed harder than necessary",
+    "Because the RPM determines the right flap angle",
+    "Because a lower RPM than expected means less power than the chart assumes, so its distances will not hold"
+   ],
    "answer": 3,
-   "explain_ar": "الجدول يفترض محركاً يعطي قدرته الكاملة. إذا لم تبلغ الدورات مداها المتوقع فالأداء أسوأ من الجدول، والأسلم أن تعرف ذلك قبل أن تبدأ الدرج."
+   "explain_ar": "الجدول يفترض محركاً يعطي قدرته الكاملة. إذا لم تبلغ الدورات مداها المتوقع فالأداء أسوأ من الجدول، والأسلم أن تعرف ذلك قبل أن تبدأ الدرج.",
+   "explain_en": "The chart assumes an engine producing its full power. If the RPM does not reach its expected range, performance is worse than the chart, and it is safest to know that before you start the takeoff roll."
   },
   {
    "q_ar": "في إقلاع من مدرج قصير بعائق في نهايته، بأي سرعة تصعد حتى تتجاوز العائق؟",
+   "q_en": "On a short-field takeoff with an obstacle at the end of the runway, at what speed do you climb until you clear the obstacle?",
    "choices_ar": [
     "سرعة الصعود العادية",
     "سرعة تجاوز العائق التي يحددها الدليل مع القلابات المحددة للإقلاع القصير",
     "سرعة أفضل انزلاق",
     "أعلى سرعة ممكنة قبل رفع المقدمة"
    ],
+   "choices_en": [
+    "The normal climb speed",
+    "The obstacle clearance speed that the manual specifies, with the flaps set for a short-field takeoff",
+    "The best glide speed",
+    "The highest possible speed before raising the nose"
+   ],
    "answer": 1,
-   "explain_ar": "أرقام الجدول محسوبة بهذه السرعة وهذه القلابات، فإن طرت بغيرهما فلن تصدق المسافة. بعد تجاوز العائق تتسارع وترفع القلابات حسب POH."
+   "explain_ar": "أرقام الجدول محسوبة بهذه السرعة وهذه القلابات، فإن طرت بغيرهما فلن تصدق المسافة. بعد تجاوز العائق تتسارع وترفع القلابات حسب POH.",
+   "explain_en": "The chart's numbers are calculated at this speed and with these flaps, so if you fly with anything else, the distance will not hold. After clearing the obstacle, you accelerate and retract the flaps according to the POH."
   }
  ],
  "sources": [

@@ -7,8 +7,11 @@
  "name_ar": "ضلع الجناح",
  "name_en": "Wing rib",
  "function_ar": "يعطي الجناح شكل المقطع الانسيابي، ويسند القشرة، وينقل أحمال الهواء منها إلى العارضتين.",
+ "function_en": "It gives the wing its airfoil shape, supports the skin, and transfers the air loads from the skin to the two spars.",
  "description_ar": "الضلع (Rib, ATA 57) عضو عرضي يمتد من الحافة الأمامية إلى الحافة الخلفية، وتتكرر الأضلاع على طول الجناح. وظيفته الأولى أن يحفظ شكل المقطع الانسيابي (Airfoil) الذي يولّد الرفع، والثانية أن يسند القشرة الرقيقة فلا تتجعد، والثالثة أن ينقل ضغط الهواء من القشرة إلى العارضتين. في الجناح المعدني ثلاثة أنواع تقريباً: أضلاع أمامية صغيرة أمام العارضة الأمامية تشكّل الحافة الأمامية، وأضلاع رئيسية بين العارضتين، وأضلاع خلفية خلف العارضة الخلفية. والضلع غالباً صفيحة ألومنيوم مشكّلة بحواف مثنية تُبرشم بها القشرة، وفيها فتحات تخفيف (Lightening hole) بحواف مثنية: الفتحة تزيل وزناً لا يلزم، والحافة المثنية تعيد الصلابة. وبعض الأضلاع قرب الجذر تكون جدراناً لحيّز خزان الوقود المدمج، فتُختم بمانع تسرب. مثال من الورشة: لا تكبّر فتحة تخفيف ولا تثقب ضلعاً لتمرير سلك هوائي جديد دون بيانات معتمدة، فقد تقطع مسار الحمل في عضو يبدو بسيطاً.",
+ "description_en": "The rib (ATA 57) is a chordwise member running from the leading edge to the trailing edge, and ribs repeat along the length of the wing. Its first job is to hold the airfoil shape that produces lift, its second is to support the thin skin so it does not buckle, and its third is to transfer air pressure from the skin to the two spars. A metal wing has roughly three types: small nose ribs ahead of the front spar that form the leading edge, main ribs between the two spars, and rear ribs aft of the rear spar. A rib is usually a formed aluminum sheet with flanged edges to which the skin is riveted, and it has lightening holes with flanged edges: the hole removes weight that is not needed, and the flanged edge restores the stiffness. Some ribs near the root form the walls of the integral fuel tank bay, so they are sealed with sealant. A shop example: do not enlarge a lightening hole or drill a rib to route a new antenna wire without approved data, because you may cut the load path in a member that looks simple.",
  "location_ar": "داخل الجناح، أضلاع متتابعة على طوله من الجذر إلى الطرف، كل منها يمتد من الحافة الأمامية إلى الخلفية. في المجسم تظهر تخطيطياً داخل الجناح.",
+ "location_en": "Inside the wing: ribs follow one another along its length from root to tip, each running from the leading edge to the trailing edge. In the model they are shown schematically inside the wing.",
  "mesh_nodes": [
   "wing_rib"
  ],
@@ -37,9 +40,20 @@
   "ابحث عن ثقوب أو تعديلات غير موثقة في الأضلاع، كتمرير أسلاك أو أنابيب دون بيانات.",
   "في الأضلاع التي تكوّن جدار الخزان ابحث عن آثار تسرب الوقود حول البرشام والمانع."
  ],
+ "inspection_en": [
+  "Through the access panels, inspect the flanged edges of the ribs for cracks and wrinkling, especially near the two spars and around the lightening holes.",
+  "Inspect the rivet rows that join the skin to the ribs: a working rivet over a rib indicates movement in the joint.",
+  "After hail or an impact on the leading edge, locate each dent relative to the nose ribs, because a dent over a rib may have bent the rib beneath it.",
+  "Look for undocumented holes or modifications in the ribs, such as wires or tubes routed through them without data.",
+  "On the ribs that form the tank walls, look for signs of fuel leaks around the rivets and the sealant."
+ ],
  "pilot_notes_ar": [
   "لا ترى الأضلاع، لكن صف انبعاجات منتظم على الحافة الأمامية أو تموج القشرة فوق خطوط الأضلاع يُبلَّغ للصيانة قبل الطيران.",
   "بعد عاصفة برد لا تقرر وحدك أن الانبعاجات تجميلية؛ الحافة الأمامية جزء من شكل المقطع الذي يولّد الرفع."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the ribs, but a regular row of dents along the leading edge, or skin waviness over the rib lines, must be reported to maintenance before flight.",
+  "After a hailstorm, do not decide on your own that the dents are cosmetic; the leading edge is part of the airfoil shape that produces lift."
  ],
  "related": [
   "wing",

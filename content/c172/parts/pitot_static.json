@@ -7,8 +7,11 @@
  "name_ar": "أنبوب بيتو المسخّن وفتحة الضغط الساكن",
  "name_en": "Heated pitot tube and static port (with alternate static source valve)",
  "function_ar": "يلتقطان ضغط الاصطدام والضغط الساكن ليحسب منهما النظام السرعة الجوية والارتفاع والسرعة العمودية.",
+ "function_en": "They pick up impact pressure and static pressure, from which the system computes airspeed, altitude and vertical speed.",
  "description_ar": "أنبوب بيتو (Pitot tube, ATA 34) يواجه تيار الهواء تحت الجناح الأيسر فيلتقط ضغط الاصطدام، وفتحة الضغط الساكن (Static port) على جانب مقدمة جسم الطائرة موازية للتيار فتلتقط ضغط الجو المحيط. مؤشر السرعة الجوية يحتاج الضغطين معاً، ومقياس الارتفاع ومؤشر السرعة العمودية يحتاجان الضغط الساكن وحده. وفي لوحة G1000 NXi-style تذهب الضغوط بأنابيب إلى حاسوب بيانات الهواء فيحسب منها ما تعرضه الشاشة، وتتصل الأجهزة الاحتياطية بالمصادر نفسها عادةً. وفي الأنبوب سخان كهربائي يمنع الجليد، ودائرته محمية بقاطع {{fact:cb.pitot_heat}}، وفيه فتحة تصريف صغيرة يخرج منها الماء. وفي اللوحة السفلى صمام مصدر الضغط الساكن البديل (Alternate static source)، يأخذ الضغط من داخل المقصورة إن انسدت الفتحة الخارجية، فتقرأ الأجهزة أعلى قليلاً من الحقيقة. يشرح PHAK في فصل أجهزة الطيران أعراض كل انسداد، ويشرح كتاب هيكل الطائرة في فصل أنظمة الأجهزة اختبار التسرب. والنظام حساس: فتحة مسدودة بالشمع أو أنبوب مفكوك لم يُختبر بعد التركيب يعطي أرقاماً خاطئة تبدو منطقية. مثال من الهنجر: بعد استبدال جهاز احتياطي يُجري الفني اختبار التسرب بجهاز اختبار معاير قبل الإعادة إلى الخدمة، ولا ينفخ في الأنابيب أبداً.",
+ "description_en": "The pitot tube (ATA 34) faces the airflow under the left wing and picks up impact pressure, and the static port on the side of the forward fuselage lies parallel to the airflow and picks up the ambient air pressure. The airspeed indicator needs both pressures, while the altimeter and the vertical speed indicator need static pressure alone. In the G1000 NXi-style panel the pressures travel through tubing to the air data computer, which computes from them what the display shows, and the standby instruments are usually connected to the same sources. The tube has an electric heater that prevents ice, with its circuit protected by a {{fact:cb.pitot_heat}} circuit breaker, and a small drain hole through which water escapes. On the lower panel is the alternate static source valve, which takes pressure from inside the cabin if the outside port is blocked, so the instruments read slightly higher than the true values. The PHAK, in its chapter on flight instruments, explains the symptoms of each blockage, and the Airframe Handbook, in its chapter on aircraft instrument systems, explains the leak test. The system is sensitive: a port blocked by wax, or a line that was disconnected and not tested after reinstallation, gives wrong numbers that look plausible. A hangar example: after replacing a standby instrument, the technician performs a leak test with a calibrated test set before returning the airplane to service, and never blows into the lines.",
  "location_ar": "أنبوب بيتو تحت الجناح الأيسر، وفتحة الضغط الساكن على الجانب الأيسر من مقدمة جسم الطائرة، وصمام المصدر البديل في اللوحة السفلى قرب الخانق.",
+ "location_en": "The pitot tube is under the left wing, the static port is on the left side of the forward fuselage, and the alternate static source valve is on the lower panel near the throttle.",
  "mesh_nodes": [
   "pitot_static"
  ],
@@ -36,10 +39,22 @@
   "افحص صمام المصدر البديل: يتحرك بحرية ويُغلق تماماً، فصمام مفتوح جزئياً يغيّر قراءات الأجهزة.",
   "الطائرات التي تطير بالأجهزة تحتاج اختباراً دورياً لنظام الضغط الساكن ومقياس الارتفاع حسب اللائحة؛ راجع الموعد في السجلات."
  ],
+ "inspection_en": [
+  "Inspect the tube, its opening, the drain hole and the static port: clean, undeformed, and free of wax, paint or insects; the skin surface around the static port must stay smooth.",
+  "Check the heater as the manual specifies, for example by reading the current when it is switched on, or by confirming warmth without gripping the tube, because it heats up quickly.",
+  "After any disconnection or replacement in the system, perform a leak test with a calibrated tester using the approved method; do not blow into the lines, and do not apply compressed air to them while the instruments are connected.",
+  "Check the alternate static source valve: it moves freely and closes fully, because a partly open valve changes the instrument readings.",
+  "Airplanes flown under instrument flight rules need a periodic test of the static system and the altimeter as the regulations require; check when it is due in the records."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انزع غطاء أنبوب بيتو، وتأكد أن الفتحة وفتحة التصريف والفتحة الساكنة مفتوحة، ولا تنفخ فيها.",
   "شغّل تسخين بيتو قبل دخول الرطوبة المرئية قرب التجمد، ولا يعني ذلك أن الطائرة معتمدة للطيران في التجمد.",
   "إن تناقضت السرعة أو الارتفاع مع الموقف والقدرة فصدّق الموقف والقدرة، وجرّب التسخين ثم المصدر البديل، واتبع POH."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, remove the pitot tube cover and make sure the opening, the drain hole and the static port are open; do not blow into them.",
+  "Turn on the pitot heat before entering visible moisture near freezing temperatures; this does not mean the airplane is approved for flight into icing conditions.",
+  "If airspeed or altitude disagrees with attitude and power, trust attitude and power, try the pitot heat and then the alternate static source, and follow the POH."
  ],
  "related": [
   "g1000_displays_gi275",

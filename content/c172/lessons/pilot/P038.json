@@ -15,31 +15,46 @@
   "أن يميّز الذراع المستعمل في الحساب من حدود مناطق الأمتعة.",
   "أن يقدّر اتجاه حركة مركز الثقل عند نقل حمل أو إضافته أو استهلاك الوقود."
  ],
+ "objectives_en": [
+  "Define the datum, arm, station and moment, and explain how they relate to each other.",
+  "Apply the weight and balance calculation with a loading table, and with the loading graph and the center of gravity envelope.",
+  "Distinguish the arm used in the calculation from the boundaries of the baggage areas.",
+  "Predict which way the center of gravity moves when a load is shifted or added, or when fuel is burned."
+ ],
  "summary_ar": "كيف تحسب وزن سيسنا 172S وموقع مركز ثقلها قبل الرحلة: نقطة الإسناد والذراع والعزم، ومن أين تأتي الأرقام، والحساب بالجدول وبمخطط التحميل وغلاف مركز الثقل، وحالة الهبوط بعد استهلاك الوقود، وأشهر الأخطاء.",
+ "summary_en": "How to calculate the weight of a Cessna 172S and the location of its center of gravity before the flight: the datum, arm and moment; where the numbers come from; the calculation with a table and with the loading graph and center of gravity envelope; the landing condition after fuel is burned; and the most common mistakes.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا لا يكفي الوزن وحده؟",
-   "text": "حمولتان بالوزن الكلي نفسه قد تجعلان الطائرة مختلفة تماماً في الطيران. راكبان ثقيلان في المقعدين الخلفيين وأمتعة في آخر الحجرة يدفعان مركز الثقل (Center of gravity) إلى الخلف، والراكبان نفسهما في الأمام يدفعانه إلى الأمام. لذلك يطلب منك دليل الطائرة أن تتحقق من شيئين: الوزن ضمن الحد، ومركز الثقل ضمن حدوده.\n\nفي هذا الدرس نطبّق طريقة PHAK في فصل الوزن والاتزان (Weight and balance) على 172S، ونترك آثار موقع مركز الثقل للدرس التالي."
+   "heading_en": "Why is weight alone not enough?",
+   "text": "حمولتان بالوزن الكلي نفسه قد تجعلان الطائرة مختلفة تماماً في الطيران. راكبان ثقيلان في المقعدين الخلفيين وأمتعة في آخر الحجرة يدفعان مركز الثقل (Center of gravity) إلى الخلف، والراكبان نفسهما في الأمام يدفعانه إلى الأمام. لذلك يطلب منك دليل الطائرة أن تتحقق من شيئين: الوزن ضمن الحد، ومركز الثقل ضمن حدوده.\n\nفي هذا الدرس نطبّق طريقة PHAK في فصل الوزن والاتزان (Weight and balance) على 172S، ونترك آثار موقع مركز الثقل للدرس التالي.",
+   "text_en": "Two loads with the same total weight can make the airplane fly completely differently. Two heavy passengers in the rear seats and baggage at the back of the compartment push the center of gravity aft, while the same two passengers up front push it forward. That is why the airplane's manual asks you to verify two things: the weight is within its limit, and the center of gravity is within its limits.\n\nIn this lesson we apply the method from the weight and balance chapter of the PHAK to the 172S, and we leave the effects of the center of gravity location to the next lesson."
   },
   {
    "type": "text",
    "heading": "المفاهيم الأساسية",
-   "text": "نقطة الإسناد (Datum) مستوى عمودي وهمي تُقاس منه المسافات الأفقية على طول الطائرة. يحددها المصنّع، وفي 172S تقع حسب IM عند الجدار الناري، فبعض ما أمامها له ذراع (Arm) سالب.\n\nالذراع المسافة الأفقية من نقطة الإسناد إلى مركز ثقل البند. والمحطة (Station) موقع على طول الجسم يُعبَّر عنه بالمسافة من نقطة الإسناد. والعزم (Moment) هو الوزن مضروباً في الذراع.\n\nوالقاعدة كلها في سطر: مركز الثقل يساوي مجموع العزوم مقسوماً على مجموع الأوزان. كأنها أرجوحة: ثقل صغير بعيد عن المحور قد يوازن ثقلاً كبيراً قريباً منه."
+   "heading_en": "The basic concepts",
+   "text": "نقطة الإسناد (Datum) مستوى عمودي وهمي تُقاس منه المسافات الأفقية على طول الطائرة. يحددها المصنّع، وفي 172S تقع حسب IM عند الجدار الناري، فبعض ما أمامها له ذراع (Arm) سالب.\n\nالذراع المسافة الأفقية من نقطة الإسناد إلى مركز ثقل البند. والمحطة (Station) موقع على طول الجسم يُعبَّر عنه بالمسافة من نقطة الإسناد. والعزم (Moment) هو الوزن مضروباً في الذراع.\n\nوالقاعدة كلها في سطر: مركز الثقل يساوي مجموع العزوم مقسوماً على مجموع الأوزان. كأنها أرجوحة: ثقل صغير بعيد عن المحور قد يوازن ثقلاً كبيراً قريباً منه.",
+   "text_en": "The datum is an imaginary vertical plane from which horizontal distances along the airplane are measured. The manufacturer defines it, and in the 172S, according to the IM, it is at the firewall, so some items ahead of it have a negative arm.\n\nThe arm is the horizontal distance from the datum to the center of gravity of an item. A station is a location along the fuselage expressed as its distance from the datum. The moment is the weight multiplied by the arm.\n\nThe whole rule fits in one line: the center of gravity equals the sum of the moments divided by the sum of the weights. Think of a seesaw: a small weight far from the pivot can balance a large weight close to it."
   },
   {
    "type": "diagram",
    "diagram": "weight_balance_cg",
-   "caption": "الوزن مضروباً في الذراع يعطي العزم، ومجموع العزوم مقسوماً على مجموع الأوزان يعطي موقع مركز الثقل من نقطة الإسناد."
+   "caption": "الوزن مضروباً في الذراع يعطي العزم، ومجموع العزوم مقسوماً على مجموع الأوزان يعطي موقع مركز الثقل من نقطة الإسناد.",
+   "caption_en": "Weight multiplied by arm gives the moment, and the sum of the moments divided by the sum of the weights gives the location of the center of gravity from the datum."
   },
   {
    "type": "text",
    "heading": "من أين تأتي الأرقام؟",
-   "text": "الوزن الفارغ الأساسي (Basic empty weight) وعزمه من سجل الوزن والاتزان لطائرتك، بأحدث نسخة بعد آخر تعديل. وفيه الوقود غير القابل للاستعمال (Unusable fuel) {{fact:fuel.unusable}}، فلا تضفه مرة ثانية.\n\nأذرع المقاعد والوقود والأمتعة من القسم 6 في دليل الطائرة. انتبه إلى الأمتعة: المنطقة 1 تمتد بين المحطتين {{fact:bag.area1_stations}}، والمنطقة 2 بين المحطتين {{fact:bag.area2_stations}}. هذان حدّا المنطقتين على الأرضية، لا ذراعان. في الحساب تستعمل الذراع الذي يعطيه الدليل لكل منطقة.\n\nوالوقود يُحوَّل من غالونات إلى وزن بالكثافة القياسية التي يذكرها الدليل، والحد الأقصى للوقود القابل للاستعمال {{fact:fuel.usable}}."
+   "heading_en": "Where do the numbers come from?",
+   "text": "الوزن الفارغ الأساسي (Basic empty weight) وعزمه من سجل الوزن والاتزان لطائرتك، بأحدث نسخة بعد آخر تعديل. وفيه الوقود غير القابل للاستعمال (Unusable fuel) {{fact:fuel.unusable}}، فلا تضفه مرة ثانية.\n\nأذرع المقاعد والوقود والأمتعة من القسم 6 في دليل الطائرة. انتبه إلى الأمتعة: المنطقة 1 تمتد بين المحطتين {{fact:bag.area1_stations}}، والمنطقة 2 بين المحطتين {{fact:bag.area2_stations}}. هذان حدّا المنطقتين على الأرضية، لا ذراعان. في الحساب تستعمل الذراع الذي يعطيه الدليل لكل منطقة.\n\nوالوقود يُحوَّل من غالونات إلى وزن بالكثافة القياسية التي يذكرها الدليل، والحد الأقصى للوقود القابل للاستعمال {{fact:fuel.usable}}.",
+   "text_en": "The basic empty weight and its moment come from your airplane's weight and balance record, in its latest version after the most recent modification. It already includes the unusable fuel ({{fact:fuel.unusable}}), so do not add it a second time.\n\nThe arms for the seats, fuel and baggage come from Section 6 of the airplane's manual. Pay attention to the baggage: Area 1 extends between stations {{fact:bag.area1_stations}}, and Area 2 between stations {{fact:bag.area2_stations}}. These are the boundaries of the two areas on the floor, not arms. In the calculation you use the arm that the manual gives for each area.\n\nFuel is converted from gallons to weight using the standard density stated in the manual, and the maximum usable fuel is {{fact:fuel.usable}}."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجدار الناري والمقاعد والخزانات وحجرة الأمتعة",
+   "label_en": "Show on the airplane: the firewall, the seats, the tanks and the baggage compartment",
    "parts": [
     "firewall",
     "seats_rails",
@@ -51,6 +66,7 @@
   {
    "type": "steps",
    "title": "الحساب خطوة بخطوة",
+   "title_en": "The calculation step by step",
    "items": [
     "ارسم جدولاً بأربعة أعمدة: البند، والوزن، والذراع، والعزم.",
     "ابدأ بالوزن الفارغ الأساسي وعزمه من سجل الطائرة.",
@@ -59,44 +75,67 @@
     "اجمع الأوزان، ثم اجمع العزوم.",
     "اقسم مجموع العزوم على مجموع الأوزان، أو ضع النقطة على غلاف مركز الثقل.",
     "تحقق أن الوزن لا يتجاوز {{fact:weight.max_takeoff_landing}} وأن النقطة داخل الغلاف، ثم كرر الحساب لحالة الهبوط."
+   ],
+   "items_en": [
+    "Draw a table with four columns: item, weight, arm and moment.",
+    "Start with the basic empty weight and its moment from the airplane's record.",
+    "Add the pilot and front passenger, then the rear passengers, then the usable fuel, then the baggage in each area.",
+    "Multiply each weight by its arm, or read its moment from the loading graph.",
+    "Add up the weights, then add up the moments.",
+    "Divide the total moment by the total weight, or plot the point on the center of gravity envelope.",
+    "Verify that the weight does not exceed {{fact:weight.max_takeoff_landing}} and that the point is inside the envelope, then repeat the calculation for the landing condition."
    ]
   },
   {
    "type": "text",
    "heading": "مخطط التحميل والغلاف",
-   "text": "لتبسيط الأرقام يستعمل دليل الطائرة العزم المختصر (Moment index): العزم مقسوماً على رقم ثابت يذكره الدليل. وفي مخطط التحميل خط لكل بند: تبدأ من وزن البند على المحور العمودي، وتتجه أفقياً حتى خطه، ثم تنزل لتقرأ عزمه المختصر.\n\nبعد الجمع تضع الوزن الكلي والعزم الكلي على غلاف عزم مركز الثقل (Center of gravity moment envelope). إذا وقعت النقطة داخله فأنت ضمن حدود مركز الثقل (CG limits)، وإن وقعت خارجه فلا. وفي الغلاف منطقة خاصة لفئة المنفعة، أضيق من الفئة العادية. اقرأ بعناية، وإذا كانت النقطة قريبة من الحافة فخذ القراءة الأكثر تحفظاً."
+   "heading_en": "The loading graph and the envelope",
+   "text": "لتبسيط الأرقام يستعمل دليل الطائرة العزم المختصر (Moment index): العزم مقسوماً على رقم ثابت يذكره الدليل. وفي مخطط التحميل خط لكل بند: تبدأ من وزن البند على المحور العمودي، وتتجه أفقياً حتى خطه، ثم تنزل لتقرأ عزمه المختصر.\n\nبعد الجمع تضع الوزن الكلي والعزم الكلي على غلاف عزم مركز الثقل (Center of gravity moment envelope). إذا وقعت النقطة داخله فأنت ضمن حدود مركز الثقل (CG limits)، وإن وقعت خارجه فلا. وفي الغلاف منطقة خاصة لفئة المنفعة، أضيق من الفئة العادية. اقرأ بعناية، وإذا كانت النقطة قريبة من الحافة فخذ القراءة الأكثر تحفظاً.",
+   "text_en": "To keep the numbers manageable, the airplane's manual uses a moment index: the moment divided by a constant that the manual states. The loading graph has a line for each item: you start from the item's weight on the vertical axis, move horizontally to its line, then go down to read its moment index.\n\nAfter adding everything up, you plot the total weight and the total moment on the center of gravity moment envelope. If the point falls inside it, you are within the center of gravity (CG) limits; if it falls outside, you are not. The envelope also has a separate zone for the utility category, narrower than the normal category zone. Read carefully, and if the point is close to the edge, take the more conservative reading."
   },
   {
    "type": "text",
    "heading": "كيف يتحرك مركز الثقل؟",
-   "text": "انقل راكباً من المقعد الخلفي إلى الأمامي: الوزن الكلي لا يتغير، لكن ذراعه يقصر فيقل العزم، فيتحرك مركز الثقل إلى الأمام. وأضف أمتعة في المنطقة 2: يزيد الوزن والعزم معاً، ولأن ذراعها خلف مركز الثقل يتحرك مركز الثقل إلى الخلف.\n\nويعطي PHAK علاقة بسيطة للنقل: الوزن المنقول مقسوماً على الوزن الكلي يساوي مقدار حركة مركز الثقل مقسوماً على المسافة التي نُقل فيها الحمل. وفي الرحلة يقل الوقود فيتغير الوزن والعزم، لذلك تحسب حالة الهبوط أيضاً، خصوصاً إذا كان مركز الثقل قريباً من حده."
+   "heading_en": "How does the center of gravity move?",
+   "text": "انقل راكباً من المقعد الخلفي إلى الأمامي: الوزن الكلي لا يتغير، لكن ذراعه يقصر فيقل العزم، فيتحرك مركز الثقل إلى الأمام. وأضف أمتعة في المنطقة 2: يزيد الوزن والعزم معاً، ولأن ذراعها خلف مركز الثقل يتحرك مركز الثقل إلى الخلف.\n\nويعطي PHAK علاقة بسيطة للنقل: الوزن المنقول مقسوماً على الوزن الكلي يساوي مقدار حركة مركز الثقل مقسوماً على المسافة التي نُقل فيها الحمل. وفي الرحلة يقل الوقود فيتغير الوزن والعزم، لذلك تحسب حالة الهبوط أيضاً، خصوصاً إذا كان مركز الثقل قريباً من حده.",
+   "text_en": "Move a passenger from the rear seat to the front: the total weight does not change, but the passenger's arm gets shorter, so the moment decreases and the center of gravity moves forward. Add baggage in Area 2: the weight and the moment both increase, and because its arm is aft of the center of gravity, the center of gravity moves aft.\n\nThe PHAK gives a simple relationship for shifting a load: the weight shifted divided by the total weight equals the distance the center of gravity moves divided by the distance the load was moved. In flight the fuel decreases, so the weight and moment change; that is why you also calculate the landing condition, especially when the center of gravity is close to a limit."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "خارج الغلاف يعني لا رحلة",
-   "text": "إذا وقعت النقطة خارج الغلاف ولو قليلاً، فلا تقلع. أعد توزيع الحمل: انقل الأمتعة إلى الأمام، أو بدّل مقاعد الركاب، أو أنقص الحمل، ثم احسب من جديد. التريم والقلابات لا تصلح مركز ثقل خارج حدوده."
+   "title_en": "Outside the envelope means no flight",
+   "text": "إذا وقعت النقطة خارج الغلاف ولو قليلاً، فلا تقلع. أعد توزيع الحمل: انقل الأمتعة إلى الأمام، أو بدّل مقاعد الركاب، أو أنقص الحمل، ثم احسب من جديد. التريم والقلابات لا تصلح مركز ثقل خارج حدوده.",
+   "text_en": "If the point falls outside the envelope, even slightly, do not take off. Redistribute the load: move baggage forward, swap the passengers' seats, or reduce the load, then calculate again. Trim and flaps do not fix a center of gravity that is outside its limits."
   },
   {
    "type": "callout",
    "tone": "tip",
    "title": "التطبيقات الإلكترونية",
-   "text": "تطبيقات الوزن والاتزان توفر الوقت، لكنها تحسب بما تدخله. تأكد أن الوزن الفارغ وعزمه من سجل طائرتك نفسها، وراجع الحساب يدوياً مرة واحدة على الأقل حتى تثق بالنتيجة."
+   "title_en": "Electronic apps",
+   "text": "تطبيقات الوزن والاتزان توفر الوقت، لكنها تحسب بما تدخله. تأكد أن الوزن الفارغ وعزمه من سجل طائرتك نفسها، وراجع الحساب يدوياً مرة واحدة على الأقل حتى تثق بالنتيجة.",
+   "text_en": "Weight and balance apps save time, but they calculate with whatever you enter. Make sure the empty weight and its moment come from your own airplane's record, and check the calculation by hand at least once so that you can trust the result."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "استعمال وزن فارغ من طائرة أخرى أو من سجل قديم؛ واستعمال حدود منطقة الأمتعة على أنها ذراع؛ وخلط العزم الكامل بالعزم المختصر في الجدول نفسه؛ وإدخال الوقود بالغالونات بدل الوزن؛ وإضافة الوقود غير القابل للاستعمال مرة ثانية؛ والاكتفاء بحالة الإقلاع."
+   "heading_en": "Common mistakes",
+   "text": "استعمال وزن فارغ من طائرة أخرى أو من سجل قديم؛ واستعمال حدود منطقة الأمتعة على أنها ذراع؛ وخلط العزم الكامل بالعزم المختصر في الجدول نفسه؛ وإدخال الوقود بالغالونات بدل الوزن؛ وإضافة الوقود غير القابل للاستعمال مرة ثانية؛ والاكتفاء بحالة الإقلاع.",
+   "text_en": "Using an empty weight from another airplane or from an outdated record; using the boundaries of a baggage area as if they were an arm; mixing full moments and moment indexes in the same table; entering fuel in gallons instead of weight; adding the unusable fuel a second time; and checking only the takeoff condition."
   },
   {
    "type": "check",
    "q_ar": "أضفت حقيبة إلى المنطقة 2 دون تغيير شيء آخر. ماذا يحدث للوزن الكلي ولموقع مركز الثقل؟",
-   "a_ar": "يزيد الوزن الكلي، ويزيد العزم بمقدار أكبر نسبياً لأن ذراع المنطقة 2 خلف مركز الثقل، فيتحرك مركز الثقل إلى الخلف. تحقق من الغلاف ومن حد المنطقة."
+   "q_en": "You added a bag to Area 2 without changing anything else. What happens to the total weight and to the location of the center of gravity?",
+   "a_ar": "يزيد الوزن الكلي، ويزيد العزم بمقدار أكبر نسبياً لأن ذراع المنطقة 2 خلف مركز الثقل، فيتحرك مركز الثقل إلى الخلف. تحقق من الغلاف ومن حد المنطقة.",
+   "a_en": "The total weight increases, and the moment increases by a relatively larger amount because the Area 2 arm is aft of the center of gravity, so the center of gravity moves aft. Check the envelope and the area's limit."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الوزن ضرب الذراع يعطي العزم، ومجموع العزوم على مجموع الأوزان يعطي مركز الثقل. خذ الوزن الفارغ من سجل طائرتك، والأذرع من الدليل، ولا تخلط حدود المناطق بالأذرع. ضع النقطة على الغلاف للإقلاع والهبوط، وإن خرجت فأعد التحميل."
+   "heading_en": "Summary",
+   "text": "الوزن ضرب الذراع يعطي العزم، ومجموع العزوم على مجموع الأوزان يعطي مركز الثقل. خذ الوزن الفارغ من سجل طائرتك، والأذرع من الدليل، ولا تخلط حدود المناطق بالأذرع. ضع النقطة على الغلاف للإقلاع والهبوط، وإن خرجت فأعد التحميل.",
+   "text_en": "Weight times arm gives the moment, and the total moment divided by the total weight gives the center of gravity. Take the empty weight from your airplane's record and the arms from the manual, and do not confuse area boundaries with arms. Plot the point on the envelope for takeoff and for landing, and if it falls outside, reload the airplane."
   }
  ],
  "key_terms": [
@@ -130,58 +169,98 @@
  "quiz": [
   {
    "q_ar": "كيف تحسب موقع مركز الثقل من جدول التحميل؟",
+   "q_en": "How do you calculate the location of the center of gravity from the loading table?",
    "choices_ar": [
     "مجموع الأذرع مقسوماً على عدد البنود",
     "مجموع العزوم مقسوماً على مجموع الأوزان",
     "مجموع الأوزان مقسوماً على مجموع العزوم",
     "الوزن الكلي مضروباً في أطول ذراع"
    ],
+   "choices_en": [
+    "The sum of the arms divided by the number of items",
+    "The sum of the moments divided by the sum of the weights",
+    "The sum of the weights divided by the sum of the moments",
+    "The total weight multiplied by the longest arm"
+   ],
    "answer": 1,
-   "explain_ar": "مركز الثقل هو النقطة التي يتوازن عندها العزم الكلي، فموقعه من نقطة الإسناد يساوي مجموع العزوم مقسوماً على مجموع الأوزان."
+   "explain_ar": "مركز الثقل هو النقطة التي يتوازن عندها العزم الكلي، فموقعه من نقطة الإسناد يساوي مجموع العزوم مقسوماً على مجموع الأوزان.",
+   "explain_en": "The center of gravity is the point about which the total moment balances, so its location from the datum equals the sum of the moments divided by the sum of the weights."
   },
   {
    "q_ar": "أي ذراع تستعمل لأمتعة المنطقة 1 في جدول التحميل؟",
+   "q_en": "Which arm do you use for the Area 1 baggage in the loading table?",
    "choices_ar": [
     "المحطة الأمامية من حدود المنطقة",
     "المحطة الخلفية من حدود المنطقة",
     "متوسطاً تقدّره بنفسك حسب مكان الحقيبة",
     "الذراع الذي يعطيه دليل الطائرة لهذه المنطقة"
    ],
+   "choices_en": [
+    "The forward station of the area's boundaries",
+    "The aft station of the area's boundaries",
+    "An average that you estimate yourself from where the bag sits",
+    "The arm that the airplane's manual gives for this area"
+   ],
    "answer": 3,
-   "explain_ar": "حدود المنطقة تبيّن أين تمتد على الأرضية، لا ذراع الحمل. الحساب يستعمل الذراع الذي يحدده الدليل للمنطقة في مخطط التحميل."
+   "explain_ar": "حدود المنطقة تبيّن أين تمتد على الأرضية، لا ذراع الحمل. الحساب يستعمل الذراع الذي يحدده الدليل للمنطقة في مخطط التحميل.",
+   "explain_en": "The area's boundaries show where it extends on the floor, not the arm of the load. The calculation uses the arm that the manual specifies for the area in the loading graph."
   },
   {
    "q_ar": "انتقل راكب من المقعد الخلفي إلى المقعد الأمامي. ماذا يحدث؟",
+   "q_en": "A passenger moved from the rear seat to the front seat. What happens?",
    "choices_ar": [
     "يبقى الوزن الكلي كما هو ويتحرك مركز الثقل إلى الأمام",
     "يقل الوزن الكلي ويبقى مركز الثقل في مكانه",
     "يبقى الوزن الكلي ويتحرك مركز الثقل إلى الخلف",
     "لا يتغير الوزن ولا العزم"
    ],
+   "choices_en": [
+    "The total weight stays the same and the center of gravity moves forward",
+    "The total weight decreases and the center of gravity stays where it is",
+    "The total weight stays the same and the center of gravity moves aft",
+    "Neither the weight nor the moment changes"
+   ],
    "answer": 0,
-   "explain_ar": "الوزن لم يُضف ولم يُحذف، لكن ذراع الراكب قصر فقل العزم الكلي، فيتحرك مركز الثقل إلى الأمام."
+   "explain_ar": "الوزن لم يُضف ولم يُحذف، لكن ذراع الراكب قصر فقل العزم الكلي، فيتحرك مركز الثقل إلى الأمام.",
+   "explain_en": "No weight was added or removed, but the passenger's arm got shorter, so the total moment decreased and the center of gravity moves forward."
   },
   {
    "q_ar": "لماذا تحسب مركز الثقل لحالة الهبوط أيضاً؟",
+   "q_en": "Why do you also calculate the center of gravity for the landing condition?",
    "choices_ar": [
     "لأن الوزن الأقصى للهبوط أكبر من الوزن الأقصى للإقلاع",
     "لأن الركاب يغيّرون مقاعدهم في كل رحلة",
     "لأن استهلاك الوقود يغيّر الوزن والعزم فقد يتحرك مركز الثقل",
     "لأن القلابات المبسوطة تغيّر موقع مركز الثقل"
    ],
+   "choices_en": [
+    "Because the maximum landing weight is greater than the maximum takeoff weight",
+    "Because passengers change seats on every flight",
+    "Because burning fuel changes the weight and the moment, so the center of gravity may move",
+    "Because extended flaps change the location of the center of gravity"
+   ],
    "answer": 2,
-   "explain_ar": "الوقود يُستهلك في الرحلة فيقل الوزن والعزم معاً، وقد يتحرك مركز الثقل. وفي 172S الوزن الأقصى للهبوط يساوي وزن الإقلاع لا أكبر منه."
+   "explain_ar": "الوقود يُستهلك في الرحلة فيقل الوزن والعزم معاً، وقد يتحرك مركز الثقل. وفي 172S الوزن الأقصى للهبوط يساوي وزن الإقلاع لا أكبر منه.",
+   "explain_en": "Fuel is burned during the flight, so the weight and the moment both decrease, and the center of gravity may move. In the 172S the maximum landing weight equals the takeoff weight; it is not greater."
   },
   {
    "q_ar": "النقطة التي رسمتها تقع خارج غلاف مركز الثقل بقليل، والوزن ضمن الحد. ما القرار؟",
+   "q_en": "The point you plotted falls slightly outside the center of gravity envelope, and the weight is within its limit. What is the decision?",
    "choices_ar": [
     "تطير لأن الفرق صغير",
     "تعيد توزيع الحمل أو تنقصه حتى تقع النقطة داخل الغلاف",
     "تطير بقلابات مبسوطة لتعوّض",
     "تقلع وتصحح بالتريم في الجو"
    ],
+   "choices_en": [
+    "You fly, because the difference is small",
+    "You redistribute or reduce the load until the point falls inside the envelope",
+    "You fly with the flaps extended to compensate",
+    "You take off and correct with trim in the air"
+   ],
    "answer": 1,
-   "explain_ar": "الطيران خارج حدود مركز الثقل غير مسموح ولو بقليل. التريم والقلابات لا تعيد مركز الثقل إلى حدوده؛ الحل إعادة التحميل ثم الحساب من جديد."
+   "explain_ar": "الطيران خارج حدود مركز الثقل غير مسموح ولو بقليل. التريم والقلابات لا تعيد مركز الثقل إلى حدوده؛ الحل إعادة التحميل ثم الحساب من جديد.",
+   "explain_en": "Flying outside the center of gravity limits is not allowed, not even slightly. Trim and flaps do not bring the center of gravity back within its limits; the solution is to reload the airplane and then calculate again."
   }
  ],
  "sources": [

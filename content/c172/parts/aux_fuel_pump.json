@@ -7,8 +7,11 @@
  "name_ar": "مضخة الوقود الإضافية",
  "name_en": "Auxiliary fuel pump",
  "function_ar": "مضخة كهربائية تدفع الوقود لتحضير المحرك البارد قبل التشغيل، واحتياط إن تعطلت مضخة الوقود الميكانيكية.",
+ "function_en": "An electric pump that pushes fuel to prime a cold engine before start, and serves as a backup if the engine-driven fuel pump fails.",
  "description_ar": "مضخة الوقود الإضافية (Auxiliary fuel pump, ATA 28) مضخة كهربائية في خط الوقود بعد الخزان الاحتياطي وقبل صمام القطع، حسب وصف دليل المعلومات لنظام 172S، ويشغلها مفتاح في لوحة المفاتيح. ولها في هذه الطائرة ثلاثة استعمالات. الأول تحضير المحرك البارد (Priming): لا يوجد في 172S محقن تحضير منفصل، فتدفع المضخة الوقود عبر نظام الحقن نفسه والخليط غني لحظات قصيرة، ثم يُعاد الخليط إلى القطع وتُطفأ المضخة، حسب قائمة POH. والثاني كبت بخار الوقود (Vapor suppression) في الجو الحار، ومنه تشغيلها مؤقتاً بعد التشغيل الساخن إن مال المحرك إلى الانطفاء، بالطريقة التي تحددها POH. والثالث احتياط لمضخة المحرك: إن تعطلت المضخة الميكانيكية في الطيران أمكن للمضخة الكهربائية أن تمد المحرك بالوقود. يشرح كتاب محرك الطائرة في فصل أنظمة الوقود أن مضخة المحرك في أنظمة الحقن تُصمم بممر تجاوز يسمح لوقود المضخة الإضافية بالمرور عبرها حين لا تعمل، ويشرح PHAK في فصل أنظمة الطائرة دور المضخات الإضافية. ومن أخطاء التشغيل ترك المضخة تعمل والمحرك متوقف والخليط غني، فتغرق أنابيب السحب بالوقود. مثال من الساحة: تدفق الوقود ينخفض فجأة في الصعود والمحرك يتعثر؛ يتبع الطيار قائمة POH، ومنها تشغيل المضخة الإضافية، فيعود التدفق، فيهبط في أقرب مطار مناسب ليفحص الفنيون مضخة المحرك.",
+ "description_en": "The auxiliary fuel pump (ATA 28) is an electric pump in the fuel line after the reservoir tank and before the shutoff valve, according to the Information Manual's description of the 172S system, and it is controlled by a switch on the switch panel. In this airplane it has three uses. The first is priming a cold engine: the 172S has no separate primer, so the pump pushes fuel through the injection system itself, briefly, with the mixture rich; then the mixture is returned to idle cutoff and the pump is turned off, according to the POH checklist. The second is vapor suppression in hot weather, including running it briefly after a hot start if the engine tends to quit, in the way the POH specifies. The third is as a backup for the engine-driven pump: if that mechanical pump fails in flight, the electric pump can supply the engine with fuel. The Powerplant Handbook, in its chapter on fuel systems, explains that the engine pump in fuel-injection systems is designed with a bypass passage that lets fuel from the auxiliary pump flow through it when the engine pump is not working, and the PHAK, in its chapter on aircraft systems, explains the role of auxiliary pumps. One operating mistake is leaving the pump on with the engine stopped and the mixture rich, which floods the intake pipes with fuel. A flight line example: fuel flow drops suddenly in the climb and the engine stumbles; the pilot follows the POH checklist, which includes turning on the auxiliary pump, the flow comes back, and the pilot lands at the nearest suitable airport so the technicians can inspect the engine pump.",
  "location_ar": "في خط الوقود في الجزء الأمامي السفلي من جسم الطائرة بين الخزان الاحتياطي وصمام القطع، ومفتاحها في لوحة المفاتيح أمام الطيار.",
+ "location_en": "In the fuel line in the lower forward fuselage, between the reservoir tank and the shutoff valve; its switch is on the switch panel in front of the pilot.",
  "mesh_nodes": [
   "aux_fuel_pump"
  ],
@@ -35,11 +38,23 @@
   "افحص قاطع الدائرة والمفتاح والأسلاك حتى المضخة، حسب فحص الأسلاك وحماية الدوائر.",
   "شكوى غرق المحرك أو صعوبة التشغيل الحار قد ترتبط بطريقة استعمال المضخة؛ راجع الإجراء مع الطيار قبل تغيير القطع."
  ],
+ "inspection_en": [
+  "Inspect the pump mounting, the fuel connections and their clamps for leaks and signs of vibration, and check its electrical connections and ground bond.",
+  "Test its operation by the method the maintenance manual specifies, and compare the pressure or flow with the approved values in it.",
+  "Inspect the circuit breaker, the switch and the wiring up to the pump, as part of the wiring and circuit protection inspection.",
+  "A complaint of a flooded engine or hard hot starting may be related to how the pump is used; review the procedure with the pilot before changing parts."
+ ],
  "pilot_notes_ar": [
   "في التشغيل البارد استعمل المضخة للتحضير بالخطوات والترتيب الذي تحدده قائمة POH، ثم أطفئها.",
   "لا تترك المضخة تعمل والمحرك متوقف والخليط غني؛ هذا يغرق المحرك.",
   "إن انخفض تدفق الوقود أو تعثر المحرك فاتبع قائمة POH، ومنها تشغيل المضخة الإضافية، وراقب تدفق الوقود على عرض المحرك.",
   "في الجو الحار، إن مال المحرك إلى الانطفاء بعد تشغيل ساخن، فدليل الطائرة يذكر تشغيل المضخة الإضافية مؤقتاً مع ضبط الخانق والخليط؛ اتبع خطوات POH كما هي."
+ ],
+ "pilot_notes_en": [
+  "For a cold start, use the pump to prime with the steps and in the order the POH checklist specifies, then turn it off.",
+  "Do not leave the pump on with the engine stopped and the mixture rich; this floods the engine.",
+  "If the fuel flow drops or the engine stumbles, follow the POH checklist, which includes turning on the auxiliary pump, and watch the fuel flow on the engine display.",
+  "In hot weather, if the engine tends to quit after a hot start, the airplane's manual describes running the auxiliary pump briefly while setting the throttle and mixture; follow the POH steps exactly as written."
  ],
  "related": [
   "fuel_reservoir_tank",

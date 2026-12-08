@@ -17,21 +17,33 @@
   "أن يميّز أدوات قياس المدى ومصدر القيم المعتمدة (صحيفة بيانات شهادة النوع ودليل الصيانة).",
   "أن يطبّق فحص ما بعد الضبط: الاتجاه والحرية والمدى والتأمين والفحص المستقل والتسجيل."
  ],
+ "objectives_en": [
+  "Explain what control surface rigging means and why it starts from the neutral position.",
+  "Put the general rigging steps in order: leveling, pinning, tension, rods, travel, stops, safetying and the operational check.",
+  "Distinguish the travel measuring tools and the source of the approved values (the type certificate data sheet and the maintenance manual).",
+  "Apply the post-rigging checks: direction, freedom, travel, safetying, the independent inspection and the record entry."
+ ],
  "summary_ar": "ما ضبط أسطح التحكم في سيسنا 172 وكيف يُقاس مداها: تسلسل الضبط العام من كتاب هيكل الطائرة، وأدوات القياس، ومن أين تأتي القيم المعتمدة، وفحوص ما بعد الضبط. الدرس يشرح المبدأ ولا ينشر قيم المدى أو الشد.",
+ "summary_en": "What control surface rigging is in the Cessna 172 and how surface travel is measured: the general rigging sequence from the Airframe Handbook, the measuring tools, where the approved values come from, and the post-rigging checks. The lesson explains the principle and does not publish travel or tension values.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد استبدال كابل الجنيح ضبط فني الشد «بالإحساس» وأغلق الألواح. الطائرة طارت، لكن الطيار احتاج إلى ضغط مستمر على العجلة، وكان أحد الجنيحين لا يصل إلى مداه الكامل. ضبط أسطح التحكم (Rigging, ATA 27) ليس شد كابل (Cable tension, ATA 27) فقط؛ هو سلسلة خطوات تضمن أن كل سطح في وضعه المحايد الصحيح، ويتحرك المدى المعتمد، ويصل إلى مصدّاته، والكابلات مشدودة بالقيمة الصحيحة."
+   "heading_en": "Why it matters",
+   "text": "بعد استبدال كابل الجنيح ضبط فني الشد «بالإحساس» وأغلق الألواح. الطائرة طارت، لكن الطيار احتاج إلى ضغط مستمر على العجلة، وكان أحد الجنيحين لا يصل إلى مداه الكامل. ضبط أسطح التحكم (Rigging, ATA 27) ليس شد كابل (Cable tension, ATA 27) فقط؛ هو سلسلة خطوات تضمن أن كل سطح في وضعه المحايد الصحيح، ويتحرك المدى المعتمد، ويصل إلى مصدّاته، والكابلات مشدودة بالقيمة الصحيحة.",
+   "text_en": "After replacing an aileron cable, a technician set the tension \"by feel\" and closed the panels. The airplane flew, but the pilot needed constant pressure on the wheel, and one of the ailerons did not reach its full travel. Rigging the control surfaces (ATA 27) is not just setting the cable tension; it is a sequence of steps that ensures every surface is at its correct neutral position, moves through the approved travel and reaches its stops, and that the cables are tensioned to the correct value."
   },
   {
    "type": "text",
    "heading": "من أين تأتي القيم؟",
-   "text": "مدى حركة سطح التحكم (Control surface travel, ATA 27) المعتمد لكل طراز مذكور في صحيفة بيانات شهادة النوع (TCDS)، وفي دليل الصيانة (Maintenance Manual, ATA 05) مع قيم شد الكابلات وطريقة الضبط والأدوات. لطائرات 172 الصحيفة {{fact:airframe.tcds}} حسب بحث سابق قيد التحقق. هذه القيم في وثائق تتغير مراجعاتها، وبعضها مدفوع، فلا ننشرها هنا. خذها دائماً من أحدث مراجعة للرقم التسلسلي لطائرتك."
+   "heading_en": "Where do the values come from?",
+   "text": "مدى حركة سطح التحكم (Control surface travel, ATA 27) المعتمد لكل طراز مذكور في صحيفة بيانات شهادة النوع (TCDS)، وفي دليل الصيانة (Maintenance Manual, ATA 05) مع قيم شد الكابلات وطريقة الضبط والأدوات. لطائرات 172 الصحيفة {{fact:airframe.tcds}} حسب بحث سابق قيد التحقق. هذه القيم في وثائق تتغير مراجعاتها، وبعضها مدفوع، فلا ننشرها هنا. خذها دائماً من أحدث مراجعة للرقم التسلسلي لطائرتك.",
+   "text_en": "The approved control surface travel for each model is given in the type certificate data sheet (TCDS), and in the maintenance manual (ATA 05) together with the cable tension values, the rigging method and the tools. For 172 airplanes, the data sheet is {{fact:airframe.tcds}}, according to earlier research that is still being verified. These values are in documents that are revised from time to time, and some of those documents must be purchased, so we do not publish the values here. Always take them from the latest revision for your airplane's serial number."
   },
   {
    "type": "steps",
    "title": "تسلسل الضبط العام (كتاب هيكل الطائرة، الفصل الثاني)",
+   "title_en": "General rigging sequence (Airframe Handbook, Chapter Two)",
    "items": [
     "سوِّ الطائرة بوسيلة التسوية (Leveling means, ATA 08) المذكورة في صحيفة البيانات إذا طلب الإجراء ذلك، لأن بعض القياسات تُؤخذ نسبة إلى الأفق.",
     "ثبّت أداة التحكم في القمرة والسطح في الوضع المحايد بدبابيس الضبط (Rigging pin) أو الأدوات التي يحددها الدليل.",
@@ -41,16 +53,29 @@
     "أمّن كل وصلات الشد والصواميل والمسامير الفاصلة.",
     "نفّذ فحصاً تشغيلياً: الاتجاه صحيح، والحركة حرة بلا احتكاك، والسطح يصل إلى مصدّاته.",
     "اطلب فحصاً مستقلاً من شخص مؤهل آخر حيث يطلبه الدليل أو نظام المشغّل، ثم سجّل العمل."
+   ],
+   "items_en": [
+    "Level the airplane using the leveling means (ATA 08) given in the data sheet if the procedure calls for it, because some measurements are taken relative to the horizontal.",
+    "Lock the cockpit control and the surface in the neutral position with rigging pins or the tools the manual specifies.",
+    "Adjust the cable lengths with the turnbuckles until the surface is neutral, then set the tension with the cable tensiometer and the temperature chart.",
+    "Adjust the lengths of the push-pull rods, and use the inspection hole to make sure the threaded end is screwed in far enough.",
+    "Remove the pins and measure the travel in each direction with the specified measuring tool, then adjust the stops until the travel matches the approved values.",
+    "Secure all turnbuckles, nuts and cotter pins.",
+    "Perform an operational check: the direction is correct, the movement is free, with no binding or rubbing, and the surface reaches its stops.",
+    "Ask another qualified person for an independent inspection where the manual or the operator's program requires it, then record the work."
    ]
   },
   {
    "type": "text",
    "heading": "أدوات قياس المدى",
-   "text": "يصف كتاب هيكل الطائرة عدة طرق. منقلة قياس مدى الحركة (Travel protractor, ATA 27) تُوضع على السطح أو تُثبت عليه، فتُصفَّر في الوضع المحايد ثم تقرأ الزاوية عند كل نهاية؛ والمقاييس الرقمية للميل تعمل بالمبدأ نفسه. وقد يستعمل الدليل قوالب مصنوعة لشكل السطح، أو مسطرة تقيس إزاحة الحافة الخلفية من نقطة مرجعية. المهم أن تستعمل الطريقة التي تُعطى بها القيمة: إذا كانت القيمة زاوية فقِس زاوية، وإذا كانت إزاحة فقِس إزاحة من النقطة المحددة.\n\nولا تنسَ الصفر. منقلة صُفّرت والسطح غير محايد تعطي مدى خاطئاً في الاتجاهين."
+   "heading_en": "Travel measuring tools",
+   "text": "يصف كتاب هيكل الطائرة عدة طرق. منقلة قياس مدى الحركة (Travel protractor, ATA 27) تُوضع على السطح أو تُثبت عليه، فتُصفَّر في الوضع المحايد ثم تقرأ الزاوية عند كل نهاية؛ والمقاييس الرقمية للميل تعمل بالمبدأ نفسه. وقد يستعمل الدليل قوالب مصنوعة لشكل السطح، أو مسطرة تقيس إزاحة الحافة الخلفية من نقطة مرجعية. المهم أن تستعمل الطريقة التي تُعطى بها القيمة: إذا كانت القيمة زاوية فقِس زاوية، وإذا كانت إزاحة فقِس إزاحة من النقطة المحددة.\n\nولا تنسَ الصفر. منقلة صُفّرت والسطح غير محايد تعطي مدى خاطئاً في الاتجاهين.",
+   "text_en": "The Airframe Handbook describes several methods. A travel protractor is placed on or clamped to the surface, zeroed in the neutral position, and then used to read the angle at each end of travel; digital inclinometers work on the same principle. The manual may also specify templates made to the shape of the surface, or a ruler that measures the displacement of the trailing edge from a reference point. What matters is that you measure the way the value is given: if the value is an angle, measure an angle; if it is a displacement, measure the displacement from the specified point.\n\nDo not forget the zero. A protractor zeroed while the surface is not neutral gives a wrong travel in both directions."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأسطح التي يُقاس مداها ووصلات الشد التي تضبطها",
+   "label_en": "Show on the airplane: the surfaces whose travel is measured and the turnbuckles that adjust them",
    "parts": [
     "aileron",
     "elevator",
@@ -63,28 +88,38 @@
   {
    "type": "text",
    "heading": "المصدّات",
-   "text": "مصدّات الحركة (Control stops, ATA 27) هي التي تحدد المدى، لا الكابلات. في كثير من الطائرات توجد مصدّات عند السطح وأخرى عند أداة التحكم في القمرة، ويُضبط النظام بحيث يلمس السطح مصدّاته أولاً، فلا تتحمل الكابلات حمل إيقاف الحركة. افحص المصدّات بحثاً عن آثار اصطدام قوي أو ارتخاء، فهي تدل على ضبط خاطئ أو على ريح حركت سطحاً غير مقفل."
+   "heading_en": "The stops",
+   "text": "مصدّات الحركة (Control stops, ATA 27) هي التي تحدد المدى، لا الكابلات. في كثير من الطائرات توجد مصدّات عند السطح وأخرى عند أداة التحكم في القمرة، ويُضبط النظام بحيث يلمس السطح مصدّاته أولاً، فلا تتحمل الكابلات حمل إيقاف الحركة. افحص المصدّات بحثاً عن آثار اصطدام قوي أو ارتخاء، فهي تدل على ضبط خاطئ أو على ريح حركت سطحاً غير مقفل.",
+   "text_en": "The control stops, not the cables, are what limit the travel. In many airplanes there are stops at the surface and others at the control in the cockpit, and the system is rigged so that the surface touches its stops first, so the cables do not carry the load of stopping the movement. Inspect the stops for signs of hard impact or looseness; these indicate incorrect rigging, or wind that moved an unlocked surface."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "السطح المعكوس",
-   "text": "أخطر خطأ في الضبط سطح يتحرك عكس الأمر، كأن تُبدَّل الكابلات أو يُركّب ذراع مقلوباً. الطائرة قد تبدو سليمة على الأرض، لكن الطيار يكتشف الخطأ عند الإقلاع حين لا يبقى وقت. افحص الاتجاه بنفسك بعد كل عمل، ثم دع شخصاً آخر يفحصه."
+   "title_en": "The reversed surface",
+   "text": "أخطر خطأ في الضبط سطح يتحرك عكس الأمر، كأن تُبدَّل الكابلات أو يُركّب ذراع مقلوباً. الطائرة قد تبدو سليمة على الأرض، لكن الطيار يكتشف الخطأ عند الإقلاع حين لا يبقى وقت. افحص الاتجاه بنفسك بعد كل عمل، ثم دع شخصاً آخر يفحصه.",
+   "text_en": "The most dangerous rigging error is a surface that moves opposite to the control input, for example when the cables are swapped or an arm is installed upside down. The airplane may look fine on the ground, but the pilot discovers the error on takeoff, when there is no time left. Check the direction yourself after every job, then let someone else check it."
   },
   {
    "type": "check",
    "q_ar": "قست مدى دفة الارتفاع فوجدته أقل من المعتمد في الاتجاهين بالمقدار نفسه تقريباً. ما أول ما تراجعه؟",
-   "a_ar": "المدى ناقص في الاتجاهين معاً، فراجع أولاً المصدّات في الجهتين، ثم ما قد يوقف الحركة قبلها: مصدّات أداة التحكم في القمرة، أو شد زائد أو احتكاك أو عائق، وتأكد أنك تقيس بالأداة والنقطة المحددتين. أما نقص في اتجاه مع زيادة بالمقدار نفسه في الآخر فيدل غالباً على صفر خاطئ أو وضع محايد غير صحيح."
+   "q_en": "You measured the elevator travel and found it less than the approved value in both directions, by about the same amount. What do you check first?",
+   "a_ar": "المدى ناقص في الاتجاهين معاً، فراجع أولاً المصدّات في الجهتين، ثم ما قد يوقف الحركة قبلها: مصدّات أداة التحكم في القمرة، أو شد زائد أو احتكاك أو عائق، وتأكد أنك تقيس بالأداة والنقطة المحددتين. أما نقص في اتجاه مع زيادة بالمقدار نفسه في الآخر فيدل غالباً على صفر خاطئ أو وضع محايد غير صحيح.",
+   "a_en": "The travel is short in both directions at once, so first check the stops in both directions, then whatever may stop the movement before them: the cockpit control stops, or excessive tension, friction or an obstruction; and make sure you are measuring with the specified tool and from the specified point. By contrast, a shortfall in one direction with an increase of the same amount in the other usually indicates a wrong zero or an incorrect neutral position."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: ضبط الشد قبل تثبيت الوضع المحايد.\n\nثانياً: تحديد المدى بالكابلات بدل المصدّات.\n\nثالثاً: استعمال قيم من طراز آخر أو من مراجعة قديمة.\n\nرابعاً: نسيان تأمين وصلة شد واحدة بعد ساعات من العمل."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: ضبط الشد قبل تثبيت الوضع المحايد.\n\nثانياً: تحديد المدى بالكابلات بدل المصدّات.\n\nثالثاً: استعمال قيم من طراز آخر أو من مراجعة قديمة.\n\nرابعاً: نسيان تأمين وصلة شد واحدة بعد ساعات من العمل.",
+   "text_en": "First: setting the tension before locking the neutral position.\n\nSecond: limiting travel with the cables instead of the stops.\n\nThird: using values from another model or from an old revision.\n\nFourth: forgetting to secure one turnbuckle after hours of work."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الضبط يبدأ من الوضع المحايد المثبت، ثم الشد، ثم القضبان، ثم المدى والمصدّات، ثم التأمين والفحص التشغيلي والفحص المستقل والتسجيل. القيم من صحيفة البيانات ودليل الصيانة، والقياس بالطريقة التي تُعطى بها القيمة."
+   "heading_en": "Summary",
+   "text": "الضبط يبدأ من الوضع المحايد المثبت، ثم الشد، ثم القضبان، ثم المدى والمصدّات، ثم التأمين والفحص التشغيلي والفحص المستقل والتسجيل. القيم من صحيفة البيانات ودليل الصيانة، والقياس بالطريقة التي تُعطى بها القيمة.",
+   "text_en": "Rigging starts from the locked neutral position, then the tension, then the rods, then the travel and the stops, then safetying, the operational check, the independent inspection and the record entry. The values come from the data sheet and the maintenance manual, and the measurement is made the way the value is given."
   }
  ],
  "key_terms": [
@@ -121,47 +156,79 @@
  "quiz": [
   {
    "q_ar": "ما الخطوة التي يجب أن تسبق ضبط شد الكابلات؟",
+   "q_en": "Which step must come before setting the cable tension?",
    "choices_ar": [
     "قياس المدى الأقصى",
     "تأمين وصلات الشد بسلك الأمان",
     "تثبيت أداة التحكم والسطح في الوضع المحايد",
     "الفحص التشغيلي النهائي"
    ],
+   "choices_en": [
+    "Measuring the maximum travel",
+    "Safetying the turnbuckles with safety wire",
+    "Locking the control and the surface in the neutral position",
+    "The final operational check"
+   ],
    "answer": 2,
-   "explain_ar": "الشد يُضبط والسطح والأداة في الوضع المحايد المثبت، وإلا ضُبط النظام على وضع محايد خاطئ."
+   "explain_ar": "الشد يُضبط والسطح والأداة في الوضع المحايد المثبت، وإلا ضُبط النظام على وضع محايد خاطئ.",
+   "explain_en": "The tension is set with the surface and the control locked in the neutral position; otherwise the system is rigged to a wrong neutral position."
   },
   {
    "q_ar": "ما الذي يحدد نهاية مدى حركة السطح في نظام مضبوط جيداً؟",
+   "q_en": "What sets the end of a surface's travel in a well-rigged system?",
    "choices_ar": [
     "المصدّات",
     "شد الكابلات",
     "قوة يد الطيار",
     "سلك الأمان على وصلة الشد"
    ],
+   "choices_en": [
+    "The stops",
+    "The cable tension",
+    "The strength of the pilot's hand",
+    "The safety wire on the turnbuckle"
+   ],
    "answer": 0,
-   "explain_ar": "المصدّات تحدد المدى، والنظام يُضبط حتى يلمس السطح مصدّاته دون أن تحمل الكابلات حمل الإيقاف."
+   "explain_ar": "المصدّات تحدد المدى، والنظام يُضبط حتى يلمس السطح مصدّاته دون أن تحمل الكابلات حمل الإيقاف.",
+   "explain_en": "The stops limit the travel, and the system is rigged so that the surface touches its stops without the cables carrying the stopping load."
   },
   {
    "q_ar": "دليل الصيانة يعطي مدى السطح إزاحةً للحافة الخلفية من نقطة مرجعية. كيف تقيسه؟",
+   "q_en": "The maintenance manual gives the surface travel as a displacement of the trailing edge from a reference point. How do you measure it?",
    "choices_ar": [
     "بمنقلة زوايا ثم أحوّل الرقم تقريبياً",
     "بالنظر من القمرة",
     "بمقياس شد الكابل",
     "بقياس الإزاحة من النقطة المرجعية المحددة"
    ],
+   "choices_en": [
+    "With an angle protractor, then I convert the number approximately",
+    "By looking from the cockpit",
+    "With the cable tensiometer",
+    "By measuring the displacement from the specified reference point"
+   ],
    "answer": 3,
-   "explain_ar": "القياس يكون بالطريقة التي تُعطى بها القيمة. التحويل التقريبي بين الزاوية والإزاحة يُدخل أخطاء."
+   "explain_ar": "القياس يكون بالطريقة التي تُعطى بها القيمة. التحويل التقريبي بين الزاوية والإزاحة يُدخل أخطاء.",
+   "explain_en": "The measurement is made the way the value is given. Converting approximately between angle and displacement introduces errors."
   },
   {
    "q_ar": "من أين تؤخذ قيم مدى الحركة لطائرة 172 بعينها؟",
+   "q_en": "Where are the travel values for a particular 172 taken from?",
    "choices_ar": [
     "من درس تعليمي على الإنترنت",
     "من أحدث مراجعة لصحيفة بيانات شهادة النوع ودليل الصيانة لرقمها التسلسلي",
     "من طائرة 172 أخرى في الهنجر",
     "من ذاكرة المهندس الأقدم"
    ],
+   "choices_en": [
+    "From an online tutorial",
+    "From the latest revision of the type certificate data sheet and the maintenance manual for its serial number",
+    "From another 172 in the hangar",
+    "From the senior engineer's memory"
+   ],
    "answer": 1,
-   "explain_ar": "القيم المعتمدة في الوثائق المعتمدة وبأحدث مراجعة، وقد تختلف بين الطرازات والأرقام التسلسلية."
+   "explain_ar": "القيم المعتمدة في الوثائق المعتمدة وبأحدث مراجعة، وقد تختلف بين الطرازات والأرقام التسلسلية.",
+   "explain_en": "The approved values are in the approved documents, at their latest revision, and they may differ between models and serial numbers."
   }
  ],
  "sources": [

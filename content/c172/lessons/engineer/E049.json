@@ -18,26 +18,40 @@
   "أن يميّز عناصر نظام الموازنة: العجلة والمؤشر والكابلات والمشغّل والقضيب واللسان، ودور الموازنة الكهربائية مع الطيار الآلي.",
   "أن يطبّق فحص اتجاه حركة اللسان وارتخائه ومطابقة المؤشر، وفحص أنبوب الالتواء ومحوّلاته، قبل الإعادة إلى الخدمة."
  ],
+ "objectives_en": [
+  "Explain how the elevator controls the airplane's pitch, and how control wheel movement reaches it in the Cessna 172.",
+  "Explain why the trim tab moves opposite to the direction in which it is meant to hold the elevator.",
+  "Distinguish the elements of the trim system: the wheel, the indicator, the cables, the actuator, the rod and the tab, and the role of electric trim with the autopilot.",
+  "Apply the checks of the tab's direction of movement, its free play and trim indicator agreement, and the inspection of the torque tube and its adapters, before return to service."
+ ],
  "summary_ar": "دفة الارتفاع ولسان موازنتها في سيسنا 172: كيف تتحكم الدفة بالميل، ولماذا يتحرك اللسان عكسها، ومسار التحكم من عجلة التحكم وعجلة الموازنة، ونقاط الفحص المهمة مثل اتجاه الحركة والارتخاء والتآكل.",
+ "summary_en": "The elevator and its trim tab in the Cessna 172: how the elevator controls pitch, why the tab moves opposite to it, the control run from the control wheel and the trim wheel, and the key inspection points such as direction of movement, free play and corrosion.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "بعد إصلاح في مخروط الذيل، أقلع طيار فوجد أن إدارة عجلة الموازنة نحو رفع الأنف تزيد ثقل العجلة بدل أن تخففه. كان لسان الموازنة (Trim tab, ATA 27) يتحرك عكس الاتجاه الصحيح. خطأ واحد في التركيب حوّل أداة مريحة إلى خطر. دفة الارتفاع (Elevator, ATA 27) ولسان موازنتها يتحكمان بميل الطائرة، وأي خطأ فيهما يظهر في أصعب لحظات الطيران: الإقلاع والهبوط."
+   "heading_en": "Why it matters",
+   "text": "بعد إصلاح في مخروط الذيل، أقلع طيار فوجد أن إدارة عجلة الموازنة نحو رفع الأنف تزيد ثقل العجلة بدل أن تخففه. كان لسان الموازنة (Trim tab, ATA 27) يتحرك عكس الاتجاه الصحيح. خطأ واحد في التركيب حوّل أداة مريحة إلى خطر. دفة الارتفاع (Elevator, ATA 27) ولسان موازنتها يتحكمان بميل الطائرة، وأي خطأ فيهما يظهر في أصعب لحظات الطيران: الإقلاع والهبوط.",
+   "text_en": "After a repair in the tailcone, a pilot took off and found that turning the trim wheel toward nose-up made the control wheel heavier instead of lighter. The trim tab (ATA 27) was moving in the wrong direction. A single assembly error turned a convenience into a hazard. The elevator and its trim tab control the airplane's pitch, and any error in them shows up at the most demanding moments of flight: takeoff and landing."
   },
   {
    "type": "text",
    "heading": "دفة الارتفاع",
-   "text": "دفة الارتفاع سطح متحرك معلّق بمفصلات على الحافة الخلفية للمثبت الأفقي (Horizontal stabilizer, ATA 55). في سيسنا 172 نصفان، أيمن وأيسر، يربطهما عند جذرهما أنبوب الالتواء (Torque tube, ATA 27)، فيتحركان معاً كقطعة واحدة.\n\nحين يسحب الطيار عجلة التحكم ترتفع الحافة الخلفية للدفة، فتنقص قوة الذيل نحو الأعلى، وينخفض الذيل ويرتفع الأنف. والدفع يفعل العكس. تنتقل حركة الدفع والسحب من عمود التحكم عبر كابلات تمر على بكرات تحت أرضية المقصورة وفي مخروط الذيل، حتى تصل إلى ذراع مثبت في الدفة يحركها حول خط مفصلتها (Hinge line, ATA 27).\n\nوقد تحمل أطراف الدفة أثقال موازنة (Balance weight) أمام خط المفصلة، كما رأيت في E042، لتقليل خطر الرفرفة (Flutter, ATA 55)."
+   "heading_en": "The elevator",
+   "text": "دفة الارتفاع سطح متحرك معلّق بمفصلات على الحافة الخلفية للمثبت الأفقي (Horizontal stabilizer, ATA 55). في سيسنا 172 نصفان، أيمن وأيسر، يربطهما عند جذرهما أنبوب الالتواء (Torque tube, ATA 27)، فيتحركان معاً كقطعة واحدة.\n\nحين يسحب الطيار عجلة التحكم ترتفع الحافة الخلفية للدفة، فتزداد القوة الهوائية على الذيل نحو الأسفل، وينخفض الذيل ويرتفع الأنف. والدفع يفعل العكس. تنتقل حركة الدفع والسحب من عمود التحكم عبر كابلات تمر على بكرات تحت أرضية المقصورة وفي مخروط الذيل، حتى تصل إلى ذراع مثبت في الدفة يحركها حول خط مفصلتها (Hinge line, ATA 27).\n\nوقد تحمل أطراف الدفة أثقال موازنة (Balance weight) أمام خط المفصلة، كما رأيت في E042، لتقليل خطر الرفرفة (Flutter, ATA 55).",
+   "text_en": "The elevator is a movable surface hinged to the trailing edge of the horizontal stabilizer (ATA 55). In the Cessna 172 it has two halves, right and left, joined at their roots by the torque tube, so they move together as one piece.\n\nWhen the pilot pulls the control wheel, the trailing edge of the elevator rises, which increases the downward aerodynamic force on the tail, so the tail goes down and the nose comes up. Pushing does the opposite. The push and pull movement is carried from the control column by cables that run over pulleys under the cabin floor and in the tailcone, until it reaches an arm attached to the elevator that moves it about its hinge line.\n\nThe elevator tips may carry balance weights ahead of the hinge line, as you saw in E042, to reduce the risk of flutter."
   },
   {
    "type": "text",
    "heading": "لسان الموازنة: يتحرك عكس ما تريد",
-   "text": "اللسان سطح صغير على الحافة الخلفية لأحد نصفي الدفة. لا يُحرَّك بعجلة التحكم، بل بعجلة الموازنة في المنصة بين المقعدين، وبجانبها مؤشر يبيّن وضعه.\n\nيشرح كتيب معارف الطيار في فصله السادس المبدأ: لتثبيت الدفة في وضع رفع الأنف، أي حافتها الخلفية إلى الأعلى، يتحرك اللسان إلى الأسفل. الهواء يضغط على اللسان المنخفض فيدفع الحافة الخلفية للدفة إلى الأعلى ويبقيها هناك دون أن يمسك الطيار العجلة. فالموازنة تزيل الضغط عن يد الطيار، ولا تزيد قدرة الدفة.\n\nتصل حركة عجلة الموازنة إلى اللسان بكابلات تنتهي بمشغّل لسان الموازنة (Trim tab actuator, ATA 27)، وهو آلية لولبية تحوّل الدوران إلى دفع وسحب لقضيب متصل باللسان. الآلية اللولبية تمسك اللسان في مكانه فلا يحركه ضغط الهواء.\n\nفي طائرات G1000 NXi-style المزودة بالطيار الآلي (Autopilot, ATA 22) يستطيع محرك موازنة كهربائي أن يحرك النظام نفسه، ويفصله الطيار بزر A/P TRIM DISC على عجلة التحكم."
+   "heading_en": "The trim tab: it moves opposite to what you want",
+   "text": "اللسان سطح صغير على الحافة الخلفية لأحد نصفي الدفة. لا يُحرَّك بعجلة التحكم، بل بعجلة الموازنة في المنصة بين المقعدين، وبجانبها مؤشر يبيّن وضعه.\n\nيشرح كتيب معارف الطيار في فصله السادس المبدأ: لتثبيت الدفة في وضع رفع الأنف، أي حافتها الخلفية إلى الأعلى، يتحرك اللسان إلى الأسفل. الهواء يضغط على اللسان المنخفض فيدفع الحافة الخلفية للدفة إلى الأعلى ويبقيها هناك دون أن يمسك الطيار العجلة. فالموازنة تزيل الضغط عن يد الطيار، ولا تزيد قدرة الدفة.\n\nتصل حركة عجلة الموازنة إلى اللسان بكابلات تنتهي بمشغّل لسان الموازنة (Trim tab actuator, ATA 27)، وهو آلية لولبية تحوّل الدوران إلى دفع وسحب لقضيب متصل باللسان. الآلية اللولبية تمسك اللسان في مكانه فلا يحركه ضغط الهواء.\n\nفي طائرات G1000 NXi-style المزودة بالطيار الآلي (Autopilot, ATA 22) يستطيع محرك موازنة كهربائي أن يحرك النظام نفسه، ويفصله الطيار بزر A/P TRIM DISC على عجلة التحكم.",
+   "text_en": "The tab is a small surface on the trailing edge of one of the two elevator halves. It is not moved by the control wheel but by the trim wheel on the pedestal between the seats, with an indicator next to it that shows the tab position.\n\nThe sixth chapter of the Pilot's Handbook of Aeronautical Knowledge explains the principle: to hold the elevator in the nose-up position, that is with its trailing edge up, the tab moves down. The air presses on the lowered tab, pushing the elevator trailing edge up and holding it there without the pilot holding the wheel. Trim relieves the pressure on the pilot's hand; it does not increase the elevator's authority.\n\nTrim wheel movement reaches the tab through cables that end at the trim tab actuator, a screw mechanism that converts rotation into the push and pull of a rod connected to the tab. The screw mechanism holds the tab in place, so air pressure cannot move it.\n\nIn G1000 NXi-style airplanes equipped with an autopilot (ATA 22), an electric trim motor can drive the same system, and the pilot disconnects it with the A/P TRIM DISC button on the control wheel."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دفة الارتفاع ولسان موازنتها على المثبت الأفقي",
+   "label_en": "Show on the airplane: the elevator and its trim tab on the horizontal stabilizer",
    "parts": [
     "elevator",
     "elevator_trim_tab",
@@ -48,6 +62,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة الموازنة ومؤشرها وزر فصل الموازنة على عجلة التحكم",
+   "label_en": "Show in the cockpit: the trim wheel, its indicator and the trim disconnect button on the control wheel",
    "panel": "nxi",
    "hotspots": [
     "trim_wheel_indicator",
@@ -58,6 +73,7 @@
   {
    "type": "steps",
    "title": "نقاط الفحص",
+   "title_en": "Inspection points",
    "items": [
     "حرّك عجلة التحكم بين نهايتيها: سحب يرفع الحافة الخلفية للدفة، ودفع يخفضها، والحركة ناعمة حتى المصدّين.",
     "أدر عجلة الموازنة نحو رفع الأنف وتأكد أن اللسان ينخفض، ثم نحو خفض الأنف وتأكد أنه يرتفع.",
@@ -66,33 +82,52 @@
     "افحص مفصلة اللسان وقضيبه ومساميره والمسامير الفاصلة، وتآكل المشغّل.",
     "افحص قشرة الدفة ومفصلاتها وفتحات التصريف، وابحث عن التآكل في الداخل حيث يمكن الوصول.",
     "افحص أنبوب الالتواء ومحوّلاته عند جذر نصفي الدفة بضوء قوي ومرآة فحص: مسحوق التآكل والتنقر والشقوق عند الوصلات. وإن لم تتضح الرؤية فقد يلزم فك الدفة حسب دليل الصيانة."
+   ],
+   "items_en": [
+    "Move the control wheel from one end of its travel to the other: pulling raises the elevator trailing edge, pushing lowers it, and the movement is smooth all the way to both stops.",
+    "Turn the trim wheel toward nose-up and make sure the tab goes down, then toward nose-down and make sure it goes up.",
+    "Set the trim to the takeoff mark on the indicator, and compare the actual tab position with what the maintenance manual specifies.",
+    "Hold the tab and gently try to move it: any free play is measured and compared with the manual's limits, because tab free play is one of the best-known causes of flutter.",
+    "Inspect the tab hinge, its rod, its bolts and cotter pins, and the actuator for wear.",
+    "Inspect the elevator skin, its hinges and the drain holes, and look for corrosion on the inside wherever you can reach.",
+    "Inspect the torque tube and its adapters at the roots of the two elevator halves with a strong light and an inspection mirror, looking for powdery corrosion deposits, pitting and cracks at the joints. If the view is not clear, the elevator may have to be removed according to the maintenance manual."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "اتجاه اللسان يُفحص دائماً",
-   "text": "لسان يتحرك عكس الاتجاه الصحيح، أو لسان مرتخٍ، خطر مباشر على السيطرة في الميل. بعد أي عمل على الدفة أو اللسان أو كابلاتهما افحص الاتجاه والمدى والارتخاء وتأمين كل الوصلات بإجراء دليل الصيانة، ولا تعتمد على أن «التركيب كما كان»."
+   "title_en": "Always check the tab direction",
+   "text": "لسان يتحرك عكس الاتجاه الصحيح، أو لسان مرتخٍ، خطر مباشر على السيطرة في الميل. بعد أي عمل على الدفة أو اللسان أو كابلاتهما افحص الاتجاه والمدى والارتخاء وتأمين كل الوصلات بإجراء دليل الصيانة، ولا تعتمد على أن «التركيب كما كان».",
+   "text_en": "A tab that moves in the wrong direction, or a loose tab, is a direct threat to pitch control. After any work on the elevator, the tab or their cables, check the direction, travel, free play and the securing of every connection using the maintenance manual procedure, and do not rely on \"it went back together the way it was\"."
   },
   {
    "type": "text",
    "heading": "التآكل في دفة الارتفاع",
-   "text": "حسب بحث سابق قيد التحقق، أصدرت سلطة الطيران المدني الأسترالية (CASA) نشرة صلاحية (AWB 53-006، عام 2007) لطرازات 172 حتى 172N ولطراز 188، عن تآكل في محوّل أنبوب الالتواء لدفة الارتفاع، يصعب رؤيته في الفحص المعتاد. وأوصت بفحصه بضوء ومرآة، وقد يلزم فك الدفة. وقد تكون النشرة أُلغيت بعد ذلك، وانطباقها على 172S قيد التحقق.\n\nوهناك مبدأ عام منفصل عن هذه النشرة، من الفصل 8 من كتاب فنيي الصيانة العام (GEN) والفصل 6 من AC 43.13: الدفة سطح رقيق مغلق، يتجمع فيه الماء إن انسدت فتحات التصريف، ويبدأ التآكل من الداخل قبل أن يظهر في الخارج. افحص الفتحات، وانظر من فتحات الوصول، وارجع إلى دليل الصيانة للتفاصيل."
+   "heading_en": "Corrosion in the elevator",
+   "text": "حسب بحث سابق قيد التحقق، أصدرت سلطة الطيران المدني الأسترالية (CASA) نشرة صلاحية (AWB 53-006، عام 2007) لطرازات 172 حتى 172N ولطراز 188، عن تآكل في محوّل أنبوب الالتواء لدفة الارتفاع، يصعب رؤيته في الفحص المعتاد. وأوصت بفحصه بضوء ومرآة، وقد يلزم فك الدفة. وقد تكون النشرة أُلغيت بعد ذلك، وانطباقها على 172S قيد التحقق.\n\nوهناك مبدأ عام منفصل عن هذه النشرة، من الفصل 8 من كتاب فنيي الصيانة العام (GEN) والفصل 6 من AC 43.13: الدفة سطح رقيق مغلق، يتجمع فيه الماء إن انسدت فتحات التصريف، ويبدأ التآكل من الداخل قبل أن يظهر في الخارج. افحص الفتحات، وانظر من فتحات الوصول، وارجع إلى دليل الصيانة للتفاصيل.",
+   "text_en": "According to earlier research that is still being verified, the Civil Aviation Safety Authority of Australia (CASA) issued an airworthiness bulletin (AWB 53-006, 2007) for models 172 through 172N and model 188, about corrosion in the elevator torque tube adapter that is hard to see during a routine inspection. It recommended inspecting it with a light and mirror, and the elevator may have to be removed. The bulletin may have been canceled since then, and its applicability to the 172S is still being verified.\n\nThere is also a general principle, separate from this bulletin, from Chapter 8 of the Aviation Maintenance Technician Handbook—General (GEN) and Chapter 6 of AC 43.13: the elevator is a thin, closed surface in which water collects if the drain holes are blocked, and corrosion starts on the inside before it shows on the outside. Inspect the drain holes, look in through the access holes, and refer to the maintenance manual for the details."
   },
   {
    "type": "check",
    "q_ar": "طيار يقول إن مؤشر الموازنة على علامة الإقلاع، لكن الطائرة تحتاج دفعاً قوياً للعجلة بعد الإقلاع. ما الذي تفحصه؟",
-   "a_ar": "أطابق وضع اللسان الفعلي مع المؤشر، وأفحص اتجاه حركته وكابلاته ومشغّله. قد يكون المؤشر غير مطابق للسان بعد صيانة سابقة."
+   "q_en": "A pilot says the trim indicator is on the takeoff mark, but the airplane needs a strong push on the wheel after takeoff. What do you check?",
+   "a_ar": "أطابق وضع اللسان الفعلي مع المؤشر، وأفحص اتجاه حركته وكابلاته ومشغّله. قد يكون المؤشر غير مطابق للسان بعد صيانة سابقة.",
+   "a_en": "I compare the actual tab position with the indicator, and check its direction of movement, its cables and its actuator. After earlier maintenance, the indicator may not match the tab."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: فحص حركة الدفة ونسيان فحص اتجاه اللسان.\n\nثانياً: اعتبار ارتخاء اللسان صغيراً لا يهم.\n\nثالثاً: الوثوق بالمؤشر دون النظر إلى اللسان نفسه.\n\nرابعاً: ثني اللسان باليد لتصحيح ميل الطائرة؛ لسان الموازنة المتحرك لا يُثنى.\n\nخامساً: نسيان أنبوب الالتواء ومحوّلاته لأنها مخفية عند جذر الدفة."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: فحص حركة الدفة ونسيان فحص اتجاه اللسان.\n\nثانياً: اعتبار ارتخاء اللسان صغيراً لا يهم.\n\nثالثاً: الوثوق بالمؤشر دون النظر إلى اللسان نفسه.\n\nرابعاً: ثني اللسان باليد لتصحيح ميل الطائرة؛ لسان الموازنة المتحرك لا يُثنى.\n\nخامساً: نسيان أنبوب الالتواء ومحوّلاته لأنها مخفية عند جذر الدفة.",
+   "text_en": "First: checking elevator movement and forgetting to check the tab direction.\n\nSecond: treating tab free play as too small to matter.\n\nThird: trusting the indicator without looking at the tab itself.\n\nFourth: bending the tab by hand to correct the airplane's pitch; a movable trim tab is never bent.\n\nFifth: forgetting the torque tube and its adapters because they are hidden at the elevator root."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "دفة الارتفاع تتحكم بالميل، وتصلها الحركة بكابلات من عمود التحكم. لسان الموازنة يتحرك عكس الاتجاه الذي يثبّت فيه الدفة، وتمسكه آلية لولبية. أهم الفحوص: اتجاه الحركة، والارتخاء، ومطابقة المؤشر، والتآكل الداخلي، وأنبوب الالتواء ومحوّلاته بضوء ومرآة."
+   "heading_en": "Summary",
+   "text": "دفة الارتفاع تتحكم بالميل، وتصلها الحركة بكابلات من عمود التحكم. لسان الموازنة يتحرك عكس الاتجاه الذي يثبّت فيه الدفة، وتمسكه آلية لولبية. أهم الفحوص: اتجاه الحركة، والارتخاء، ومطابقة المؤشر، والتآكل الداخلي، وأنبوب الالتواء ومحوّلاته بضوء ومرآة.",
+   "text_en": "The elevator controls pitch, and motion reaches it by cables from the control column. The trim tab moves opposite to the direction in which it holds the elevator, and a screw mechanism holds it in place. The key checks: direction of movement, free play, indicator agreement, internal corrosion, and the torque tube and its adapters with a light and mirror."
   }
  ],
  "key_terms": [
@@ -127,58 +162,98 @@
  "quiz": [
   {
    "q_ar": "أدار الطيار عجلة الموازنة نحو رفع الأنف. كيف يتحرك اللسان؟",
+   "q_en": "The pilot turned the trim wheel toward nose-up. How does the tab move?",
    "choices_ar": [
     "ترتفع حافته الخلفية",
     "تنخفض حافته الخلفية",
     "لا يتحرك اللسان، بل الدفة فقط",
     "يتحرك المثبت الأفقي كله"
    ],
+   "choices_en": [
+    "Its trailing edge rises",
+    "Its trailing edge goes down",
+    "The tab does not move; only the elevator does",
+    "The whole horizontal stabilizer moves"
+   ],
    "answer": 1,
-   "explain_ar": "لرفع الأنف يجب أن تبقى الحافة الخلفية للدفة مرتفعة، فيتحرك اللسان إلى الأسفل ليدفعها الهواء إلى الأعلى."
+   "explain_ar": "لرفع الأنف يجب أن تبقى الحافة الخلفية للدفة مرتفعة، فيتحرك اللسان إلى الأسفل ليدفعها الهواء إلى الأعلى.",
+   "explain_en": "To raise the nose, the elevator trailing edge must stay up, so the tab moves down and the air pushes the elevator up."
   },
   {
    "q_ar": "ما الذي يمنع ضغط الهواء من تحريك لسان الموازنة من تلقاء نفسه؟",
+   "q_en": "What keeps air pressure from moving the trim tab on its own?",
    "choices_ar": [
     "ثقل الموازنة في طرف الدفة",
     "مصدّ عجلة التحكم",
     "الآلية اللولبية في مشغّل اللسان",
     "شد كابلات الجنيحين"
    ],
+   "choices_en": [
+    "The balance weight at the elevator tip",
+    "The control wheel stop",
+    "The screw mechanism in the tab actuator",
+    "The tension of the aileron cables"
+   ],
    "answer": 2,
-   "explain_ar": "الآلية اللولبية تحوّل دوران العجلة إلى حركة خطية، ولا يستطيع الحمل على اللسان أن يديرها عكسياً بسهولة، فيبقى اللسان في مكانه."
+   "explain_ar": "الآلية اللولبية تحوّل دوران العجلة إلى حركة خطية، ولا يستطيع الحمل على اللسان أن يديرها عكسياً بسهولة، فيبقى اللسان في مكانه.",
+   "explain_en": "The screw mechanism converts wheel rotation into linear motion, and the load on the tab cannot easily drive it backward, so the tab stays in place."
   },
   {
    "q_ar": "لماذا يُعطى ارتخاء لسان الموازنة أهمية كبيرة في الفحص؟",
+   "q_en": "Why is trim tab free play given so much importance during inspection?",
    "choices_ar": [
     "لأنه من أشهر أسباب الرفرفة",
     "لأنه يزيد استهلاك الوقود فقط",
     "لأنه يغيّر قراءة مقياس الارتفاع",
     "لأنه يمنع تشغيل المحرك"
    ],
+   "choices_en": [
+    "Because it is one of the best-known causes of flutter",
+    "Because it only increases fuel consumption",
+    "Because it changes the altimeter reading",
+    "Because it prevents the engine from starting"
+   ],
    "answer": 0,
-   "explain_ar": "اللسان سطح صغير على حافة سطح متحرك؛ ارتخاؤه يسمح باهتزاز قد يتضخم إلى رفرفة تدمر السطح."
+   "explain_ar": "اللسان سطح صغير على حافة سطح متحرك؛ ارتخاؤه يسمح باهتزاز قد يتضخم إلى رفرفة تدمر السطح.",
+   "explain_en": "The tab is a small surface on the edge of a movable surface; its free play allows a vibration that can grow into flutter that destroys the surface."
   },
   {
    "q_ar": "ماذا تفعل الموازنة بالنسبة لقدرة دفة الارتفاع على التحكم؟",
+   "q_en": "What does trim do to the elevator's ability to control the airplane?",
    "choices_ar": [
     "تضاعف مدى حركة الدفة",
     "تلغي الحاجة إلى المصدّات",
     "تحوّل التحكم إلى هيدروليكي",
     "تزيل الضغط عن يد الطيار ولا تزيد قدرة الدفة"
    ],
+   "choices_en": [
+    "It doubles the elevator's travel",
+    "It removes the need for stops",
+    "It turns the controls into hydraulic controls",
+    "It relieves the pressure on the pilot's hand and does not increase the elevator's authority"
+   ],
    "answer": 3,
-   "explain_ar": "الموازنة تثبّت الدفة في الوضع المطلوب دون جهد من الطيار، لكن مدى الدفة وقدرتها يبقيان كما حددهما التصميم."
+   "explain_ar": "الموازنة تثبّت الدفة في الوضع المطلوب دون جهد من الطيار، لكن مدى الدفة وقدرتها يبقيان كما حددهما التصميم.",
+   "explain_en": "Trim holds the elevator in the desired position without effort from the pilot, but the elevator's travel and authority remain as the design set them."
   },
   {
    "q_ar": "لماذا يُفحص أنبوب الالتواء ومحوّلاته عند جذر دفة الارتفاع بضوء ومرآة لا بنظرة عابرة؟",
+   "q_en": "Why are the torque tube and its adapters at the elevator root inspected with a light and mirror rather than with a passing glance?",
    "choices_ar": [
     "لأن الضوء القوي يزيل طبقة التآكل",
     "لأن المرآة تقيس ارتخاء لسان الموازنة",
     "لأن موضعها مخفي، والتآكل فيها قد لا يظهر على القشرة الخارجية",
     "لأن دليل الصيانة يمنع لمسها باليد"
    ],
+   "choices_en": [
+    "Because strong light removes the corrosion layer",
+    "Because the mirror measures trim tab free play",
+    "Because they are hidden, and corrosion in them may not show on the outer skin",
+    "Because the maintenance manual forbids touching them by hand"
+   ],
    "answer": 2,
-   "explain_ar": "أنبوب الالتواء ومحوّلاته عند جذر الدفة لا تُرى مباشرة، وقد يتقدم التآكل فيها والقشرة تبدو سليمة. الضوء والمرآة يكشفان المخفي، وقد يلزم فك الدفة. الضوء لا يزيل التآكل، والمرآة لا تقيس الارتخاء."
+   "explain_ar": "أنبوب الالتواء ومحوّلاته عند جذر الدفة لا تُرى مباشرة، وقد يتقدم التآكل فيها والقشرة تبدو سليمة. الضوء والمرآة يكشفان المخفي، وقد يلزم فك الدفة. الضوء لا يزيل التآكل، والمرآة لا تقيس الارتخاء.",
+   "explain_en": "The torque tube and its adapters at the elevator root cannot be seen directly, and corrosion in them can advance while the skin looks sound. The light and mirror reveal what is hidden, and the elevator may have to be removed. Light does not remove corrosion, and a mirror does not measure free play."
   }
  ],
  "sources": [

@@ -15,36 +15,53 @@
   "أن يميّز لماذا يكون تجاوز الحد الخلفي أخطر من مجرد تغيّر في الإحساس.",
   "أن يطبّق أسلوب طيران مناسباً لموقع مركز الثقل في الإقلاع والتسوية."
  ],
+ "objectives_en": [
+  "Explain how the tail balances the airplane in pitch and the role of the tail-down force in stability.",
+  "Compare the effects of a forward and an aft center of gravity on stall speed, stability, control forces and performance.",
+  "Recognize why exceeding the aft limit is more dangerous than a mere change in feel.",
+  "Apply a flying technique suited to the center of gravity location during takeoff and the flare."
+ ],
  "summary_ar": "كيف يغيّر موقع مركز الثقل طيران سيسنا 172S: دور الذيل وقوته الهابطة، وآثار مركز الثقل الأمامي على سرعة الانهيار والتسوية، وآثار الخلفي على الاستقرار والتحكم والخروج من الانهيار، والاتزان الجانبي، وكيف تكيّف أسلوبك.",
+ "summary_en": "How the center of gravity location changes the way a Cessna 172S flies: the role of the tail and its down force; the effects of a forward center of gravity on stall speed and the flare; the effects of an aft one on stability, control and stall recovery; lateral balance; and how to adapt your technique.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "رحلتان بالطائرة نفسها وبوزن متقارب. في الأولى طياران ثقيلان في الأمام ولا أمتعة: في التسوية قبل الملامسة يسحب الطيار المقود إلى آخره، والمقدمة لا ترتفع بما يكفي، فتلمس العجلة الأمامية الأرض أولاً. في الثانية راكبان في الخلف وأمتعة في المنطقة 2 حتى حدها {{fact:bag.area2_max}}: عند الإقلاع ترتفع المقدمة أسرع من المتوقع، والمقود خفيف، فيكثر الطيار من التصحيح.\n\nكلتا الحالتين قد تكون ضمن الحدود، لكن الطائرة تتصرف بطريقتين مختلفتين. وخارج الحدود يصبح الأمر خطراً حقيقياً. نشرح هنا السبب كما يعرضه PHAK."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "رحلتان بالطائرة نفسها وبوزن متقارب. في الأولى طياران ثقيلان في الأمام ولا أمتعة: في التسوية قبل الملامسة يسحب الطيار المقود إلى آخره، والمقدمة لا ترتفع بما يكفي، فتلمس العجلة الأمامية الأرض أولاً. في الثانية راكبان في الخلف وأمتعة في المنطقة 2 حتى حدها {{fact:bag.area2_max}}: عند الإقلاع ترتفع المقدمة أسرع من المتوقع، والمقود خفيف، فيكثر الطيار من التصحيح.\n\nكلتا الحالتين قد تكون ضمن الحدود، لكن الطائرة تتصرف بطريقتين مختلفتين. وخارج الحدود يصبح الأمر خطراً حقيقياً. نشرح هنا السبب كما يعرضه PHAK.",
+   "text_en": "Two flights in the same airplane at a similar weight. On the first, two heavy pilots sit up front and there is no baggage: in the flare before touchdown the pilot pulls the control wheel all the way back, the nose does not come up enough, and the nosewheel touches the ground first. On the second, two passengers sit in the back and there is baggage in Area 2 up to its limit of {{fact:bag.area2_max}}: on takeoff the nose comes up faster than expected, the controls feel light, and the pilot keeps over-correcting.\n\nBoth cases may be within limits, yet the airplane behaves in two different ways. Outside the limits, it becomes a real danger. Here we explain why, as the PHAK presents it."
   },
   {
    "type": "text",
    "heading": "كيف يوازن الذيل الطائرة",
-   "text": "في 172S يقع مركز الثقل (Center of gravity) عادة أمام مركز الرفع في الجناح، فتميل المقدمة إلى الانخفاض. يوازن ذلك المثبت الأفقي (Horizontal stabilizer) بقوة هابطة صغيرة في الذيل، هي قوة الذيل الهابطة (Tail-down force).\n\nهذا الترتيب يعطي الاستقرار الطولي (Longitudinal stability): إذا ارتفعت المقدمة ونقصت السرعة، ضعفت القوة الهابطة فعادت المقدمة إلى الانخفاض. وكلما ابتعد مركز الثقل إلى الأمام زادت القوة الهابطة المطلوبة، وكلما اقترب إلى الخلف قلّت."
+   "heading_en": "How the tail balances the airplane",
+   "text": "في 172S يقع مركز الثقل (Center of gravity) عادة أمام مركز الرفع في الجناح، فتميل المقدمة إلى الانخفاض. يوازن ذلك المثبت الأفقي (Horizontal stabilizer) بقوة هابطة صغيرة في الذيل، هي قوة الذيل الهابطة (Tail-down force).\n\nهذا الترتيب يعطي الاستقرار الطولي (Longitudinal stability): إذا ارتفعت المقدمة ونقصت السرعة، ضعفت القوة الهابطة فعادت المقدمة إلى الانخفاض. وكلما ابتعد مركز الثقل إلى الأمام زادت القوة الهابطة المطلوبة، وكلما اقترب إلى الخلف قلّت.",
+   "text_en": "In the 172S the center of gravity is normally ahead of the wing's center of lift, so the nose tends to drop. The horizontal stabilizer balances this with a small downward force at the tail: the tail-down force.\n\nThis arrangement provides longitudinal stability: if the nose rises and the airspeed decreases, the down force weakens and the nose drops again. The farther forward the center of gravity, the greater the down force required; the farther aft, the smaller."
   },
   {
    "type": "diagram",
    "diagram": "four_forces",
-   "caption": "القوى الأربع في الطيران. ولتوازن المقدمة يضيف الذيل قوة هابطة صغيرة خلف مركز الثقل، يحملها الجناح فوق وزن الطائرة."
+   "caption": "القوى الأربع في الطيران. ولتوازن المقدمة يضيف الذيل قوة هابطة صغيرة خلف مركز الثقل، يحملها الجناح فوق وزن الطائرة.",
+   "caption_en": "The four forces of flight. To balance the nose, the tail adds a small downward force behind the center of gravity, which the wing carries on top of the airplane's weight."
   },
   {
    "type": "text",
    "heading": "مركز ثقل أمامي",
-   "text": "القوة الهابطة الأكبر في الذيل يجب أن يحملها الجناح فوق وزن الطائرة. فيطير الجناح بزاوية هجوم أكبر عند السرعة نفسها، فترتفع سرعة الانهيار الهوائي (Stall)، وتزيد المقاومة قليلاً فتنقص سرعة الطيران ويزيد الاستهلاك. لذلك تُنشر سرعات الانهيار في الدليل عادة عند الحد الأمامي، لأنه أسوأ حالة.\n\nوالطائرة هنا أكثر استقراراً، لكن قوى التحكم أثقل. وأهم أثر عملي: قد تنقص فاعلية دفة الارتفاع (Elevator authority) في السرعة المنخفضة، خصوصاً مع القلابات والقدرة المنخفضة، فلا تستطيع رفع المقدمة بما يكفي في التسوية."
+   "heading_en": "Forward center of gravity",
+   "text": "القوة الهابطة الأكبر في الذيل يجب أن يحملها الجناح فوق وزن الطائرة. فيطير الجناح بزاوية هجوم أكبر عند السرعة نفسها، فترتفع سرعة الانهيار الهوائي (Stall)، وتزيد المقاومة قليلاً فتنقص سرعة الطيران ويزيد الاستهلاك. لذلك تُنشر سرعات الانهيار في الدليل عادة عند الحد الأمامي، لأنه أسوأ حالة.\n\nوالطائرة هنا أكثر استقراراً، لكن قوى التحكم أثقل. وأهم أثر عملي: قد تنقص فاعلية دفة الارتفاع (Elevator authority) في السرعة المنخفضة، خصوصاً مع القلابات والقدرة المنخفضة، فلا تستطيع رفع المقدمة بما يكفي في التسوية.",
+   "text_en": "The greater down force at the tail must be carried by the wing on top of the airplane's weight. So the wing flies at a higher angle of attack at the same airspeed, the stall speed rises, and drag increases slightly, so cruise speed decreases and fuel consumption increases. That is why the stall speeds in the manual are usually published at the forward limit: it is the worst case.\n\nThe airplane is more stable here, but the control forces are heavier. The most important practical effect: elevator authority may decrease at low airspeed, especially with flaps extended and low power, so you cannot raise the nose enough in the flare."
   },
   {
    "type": "text",
    "heading": "مركز ثقل خلفي",
-   "text": "القوة الهابطة الأقل تعني حملاً أقل على الجناح، فتنخفض سرعة الانهيار قليلاً وتزيد سرعة الطيران قليلاً. لكن الثمن أكبر: الاستقرار الطولي يقل، وقوى التحكم تخف، فيسهل الإفراط في التصحيح. ويصير سلوك الانهيار أحدّ والخروج منه أصعب، وكذلك الخروج من الدوران اللولبي (Spin).\n\nوإذا تجاوز مركز الثقل حده الخلفي، فقد لا تكفي دفة الارتفاع لخفض المقدمة والخروج من الانهيار. هذا سلوك لم تُختبر عليه الطائرة في الاعتماد، ولا يمكن التنبؤ به."
+   "heading_en": "Aft center of gravity",
+   "text": "القوة الهابطة الأقل تعني حملاً أقل على الجناح، فتنخفض سرعة الانهيار قليلاً وتزيد سرعة الطيران قليلاً. لكن الثمن أكبر: الاستقرار الطولي يقل، وقوى التحكم تخف، فيسهل الإفراط في التصحيح. ويصير سلوك الانهيار أحدّ والخروج منه أصعب، وكذلك الخروج من الدوران اللولبي (Spin).\n\nوإذا تجاوز مركز الثقل حده الخلفي، فقد لا تكفي دفة الارتفاع لخفض المقدمة والخروج من الانهيار. هذا سلوك لم تُختبر عليه الطائرة في الاعتماد، ولا يمكن التنبؤ به.",
+   "text_en": "A smaller down force means less load on the wing, so the stall speed drops slightly and cruise speed increases slightly. But the price is higher: longitudinal stability decreases and the control forces become lighter, which makes over-correcting easy. Stall behavior becomes sharper and stall recovery harder, and so does spin recovery.\n\nIf the center of gravity exceeds its aft limit, the elevator may not be enough to lower the nose and recover from a stall. This is behavior the airplane was not tested for during certification, and it cannot be predicted."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المثبت الأفقي ودفة الارتفاع ولسان الموازنة وحجرة الأمتعة",
+   "label_en": "Show on the airplane: the horizontal stabilizer, the elevator, the trim tab and the baggage compartment",
    "parts": [
     "horizontal_stabilizer",
     "elevator",
@@ -56,11 +73,14 @@
   {
    "type": "text",
    "heading": "الموازنة والإحساس في القمرة",
-   "text": "عجلة الموازنة تحكي موقع مركز الثقل. مع مركز ثقل أمامي تحتاج موازنة أكثر لرفع المقدمة في الاقتراب، ومع مركز ثقل خلفي أقل. اضبط الموازنة على علامة الإقلاع، ولاحظ الضغط على المقود بعد الإقلاع. ومؤشر زاوية الهجوم (Angle of attack indicator)، القياسي في 172S منذ {{fact:cockpit.aoa_since}}، يبيّن قربك من الزاوية الحرجة أياً كان الوزن وموقع مركز الثقل، لكنه استشاري فقط."
+   "heading_en": "Trim and the feel in the cockpit",
+   "text": "عجلة الموازنة تحكي موقع مركز الثقل. مع مركز ثقل أمامي تحتاج موازنة أكثر لرفع المقدمة في الاقتراب، ومع مركز ثقل خلفي أقل. اضبط الموازنة على علامة الإقلاع، ولاحظ الضغط على المقود بعد الإقلاع. ومؤشر زاوية الهجوم (Angle of attack indicator)، القياسي في 172S منذ {{fact:cockpit.aoa_since}}، يبيّن قربك من الزاوية الحرجة أياً كان الوزن وموقع مركز الثقل، لكنه استشاري فقط.",
+   "text_en": "The trim wheel tells you where the center of gravity is. With a forward center of gravity you need more nose-up trim on the approach, and with an aft center of gravity less. Set the trim to the takeoff mark, and notice the pressure on the control wheel after takeoff. The angle of attack (AoA) indicator, standard in the 172S since {{fact:cockpit.aoa_since}}, shows how close you are to the critical angle whatever the weight and center of gravity location, but it is advisory only."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عجلة الموازنة ومؤشرها وعجلة التحكم ومؤشر زاوية الهجوم",
+   "label_en": "Show in the cockpit: the trim wheel and its indicator, the control wheel and the angle of attack indicator",
    "panel": "nxi",
    "hotspots": [
     "trim_wheel_indicator",
@@ -71,38 +91,55 @@
   {
    "type": "text",
    "heading": "الاتزان الجانبي",
-   "text": "مركز الثقل يتحرك جانبياً أيضاً، أهمها مع اختلاف الوقود بين الخزانين: يثقل جناح فتحتاج ضغطاً مستمراً على الجنيحين. في التشغيل العادي يبقى منتقي الوقود في 172S على BOTH، وإذا لاحظت اختلافاً فاتبع ما يقوله POH عن استعمال خزان واحد."
+   "heading_en": "Lateral balance",
+   "text": "مركز الثقل يتحرك جانبياً أيضاً، أهمها مع اختلاف الوقود بين الخزانين: يثقل جناح فتحتاج ضغطاً مستمراً على الجنيحين. في التشغيل العادي يبقى منتقي الوقود في 172S على BOTH، وإذا لاحظت اختلافاً فاتبع ما يقوله POH عن استعمال خزان واحد.",
+   "text_en": "The center of gravity also moves sideways, most importantly with a fuel imbalance between the two tanks: one wing gets heavier and you need constant aileron pressure. In normal operation the 172S fuel selector stays on BOTH; if you notice an imbalance, follow what the POH says about using a single tank."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "داخل الحدود فقط",
-   "text": "حدود مركز الثقل (Center of gravity limits) ليست توصية. خارجها قد لا تكفي أدوات التحكم للخروج من موقف خطر، خصوصاً من الانهيار. وعلى الأرض، تحميل المقاعد الخلفية والأمتعة قبل الأمامية قد يُنزل الذيل إلى الأرض، فحمّل من الأمام أولاً."
+   "title_en": "Within the limits only",
+   "text": "حدود مركز الثقل (Center of gravity limits) ليست توصية. خارجها قد لا تكفي أدوات التحكم للخروج من موقف خطر، خصوصاً من الانهيار. وعلى الأرض، تحميل المقاعد الخلفية والأمتعة قبل الأمامية قد يُنزل الذيل إلى الأرض، فحمّل من الأمام أولاً.",
+   "text_en": "The center of gravity limits are not a recommendation. Outside them, the flight controls may not be enough to recover from a dangerous situation, especially a stall. And on the ground, loading the rear seats and the baggage before the front seats can tip the airplane back onto its tail, so load from the front first."
   },
   {
    "type": "steps",
    "title": "اقرأ موقع مركز الثقل قبل الرحلة",
+   "title_en": "Read the center of gravity location before the flight",
    "items": [
     "احسب مركز الثقل وانظر أين يقع بين الحدين، لا هل هو داخلهما فقط.",
     "قرب الحد الأمامي: توقّع مقدمة ثقيلة في التسوية، فحافظ على سرعة الاقتراب الصحيحة وموازنة كافية.",
     "قرب الحد الخلفي: توقّع مقوداً خفيفاً ورفعاً سريعاً للمقدمة، فحرّك المقود بلطف.",
     "في الحالتين اضبط الموازنة على علامة الإقلاع، وراقب السرعة قرب الانهيار بعناية."
+   ],
+   "items_en": [
+    "Calculate the center of gravity and see where it lies between the two limits, not just whether it is inside them.",
+    "Near the forward limit: expect a heavy nose in the flare, so hold the correct approach speed and use enough trim.",
+    "Near the aft limit: expect light controls and a quick nose rise, so move the control wheel gently.",
+    "In both cases, set the trim to the takeoff mark and watch your airspeed carefully near the stall."
    ]
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الاكتفاء بأن النقطة داخل الغلاف دون معرفة قربها من الحد؛ والظن أن مركز الثقل الخلفي أفضل لأنه أسرع؛ ومقاومة المقدمة الثقيلة بالمقود بدل الموازنة؛ والإقلاع دون ضبط الموازنة؛ وتجاهل اختلاف الوقود بين الخزانين."
+   "heading_en": "Common mistakes",
+   "text": "الاكتفاء بأن النقطة داخل الغلاف دون معرفة قربها من الحد؛ والظن أن مركز الثقل الخلفي أفضل لأنه أسرع؛ ومقاومة المقدمة الثقيلة بالمقود بدل الموازنة؛ والإقلاع دون ضبط الموازنة؛ وتجاهل اختلاف الوقود بين الخزانين.",
+   "text_en": "Being satisfied that the point is inside the envelope without knowing how close it is to a limit; believing an aft center of gravity is better because it is faster; fighting a heavy nose with the control wheel instead of trim; taking off without setting the trim; and ignoring a fuel imbalance between the two tanks."
   },
   {
    "type": "check",
    "q_ar": "مع مركز ثقل أمامي، لماذا ترتفع سرعة الانهيار؟",
-   "a_ar": "لأن الذيل يحتاج قوة هابطة أكبر لموازنة المقدمة، فيحمل الجناح هذا الحمل فوق الوزن، فيطير بزاوية هجوم أكبر ويبلغ الزاوية الحرجة عند سرعة أعلى."
+   "q_en": "With a forward center of gravity, why does the stall speed rise?",
+   "a_ar": "لأن الذيل يحتاج قوة هابطة أكبر لموازنة المقدمة، فيحمل الجناح هذا الحمل فوق الوزن، فيطير بزاوية هجوم أكبر ويبلغ الزاوية الحرجة عند سرعة أعلى.",
+   "a_en": "Because the tail needs a greater down force to balance the nose, the wing carries this load on top of the weight, so it flies at a higher angle of attack and reaches the critical angle at a higher airspeed."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "مركز الثقل الأمامي: استقرار أكبر، وسرعة انهيار أعلى، وقوى أثقل، وصعوبة في التسوية. والخلفي: سرعة أعلى قليلاً، واستقرار أقل، وقوى أخف، وخروج أصعب من الانهيار. اعرف أين يقع مركز ثقلك، وكيّف أسلوبك، ولا تطِر خارج حدوده أبداً."
+   "heading_en": "Summary",
+   "text": "مركز الثقل الأمامي: استقرار أكبر، وسرعة انهيار أعلى، وقوى أثقل، وصعوبة في التسوية. والخلفي: سرعة أعلى قليلاً، واستقرار أقل، وقوى أخف، وخروج أصعب من الانهيار. اعرف أين يقع مركز ثقلك، وكيّف أسلوبك، ولا تطِر خارج حدوده أبداً.",
+   "text_en": "A forward center of gravity: more stability, a higher stall speed, heavier forces and difficulty in the flare. An aft one: slightly higher speed, less stability, lighter forces and a harder stall recovery. Know where your center of gravity is, adapt your technique, and never fly outside its limits."
   }
  ],
  "key_terms": [
@@ -139,58 +176,98 @@
  "quiz": [
   {
    "q_ar": "أي مما يلي من آثار مركز الثقل الأمامي؟",
+   "q_en": "Which of the following is an effect of a forward center of gravity?",
    "choices_ar": [
     "سرعة انهيار أعلى وقوى تحكم أثقل",
     "استقرار أقل وأدوات تحكم أخف",
     "سرعة انهيار أدنى وسرعة طيران أعلى",
     "خروج أصعب من الدوران اللولبي"
    ],
+   "choices_en": [
+    "A higher stall speed and heavier control forces",
+    "Less stability and lighter controls",
+    "A lower stall speed and a higher cruise speed",
+    "A harder spin recovery"
+   ],
    "answer": 0,
-   "explain_ar": "الحمل الإضافي على الجناح يرفع سرعة الانهيار، والذراع الأطول للذيل مع القوة الهابطة الأكبر يجعل الطائرة أكثر استقراراً وقواها أثقل. بقية الخيارات آثار مركز الثقل الخلفي."
+   "explain_ar": "الحمل الإضافي على الجناح يرفع سرعة الانهيار، والذراع الأطول للذيل مع القوة الهابطة الأكبر يجعل الطائرة أكثر استقراراً وقواها أثقل. بقية الخيارات آثار مركز الثقل الخلفي.",
+   "explain_en": "The extra load on the wing raises the stall speed, and the longer tail arm together with the greater down force makes the airplane more stable and its forces heavier. The other choices are effects of an aft center of gravity."
   },
   {
    "q_ar": "لماذا يكون تجاوز الحد الخلفي لمركز الثقل خطراً؟",
+   "q_en": "Why is exceeding the aft center of gravity limit dangerous?",
    "choices_ar": [
     "لأن سرعة الانهيار ترتفع كثيراً",
     "لأن قوى التحكم تصبح ثقيلة جداً",
     "لأن الاستقرار الطولي يقل وقد لا تكفي دفة الارتفاع لخفض المقدمة والخروج من الانهيار",
     "لأن المحرك يفقد جزءاً من قدرته"
    ],
+   "choices_en": [
+    "Because the stall speed rises sharply",
+    "Because the control forces become very heavy",
+    "Because longitudinal stability decreases and the elevator may not be enough to lower the nose and recover from a stall",
+    "Because the engine loses part of its power"
+   ],
    "answer": 2,
-   "explain_ar": "مع مركز الثقل الخلفي تقل القوة الهابطة المطلوبة ويقل الاستقرار، وبعد الحد قد لا يبقى لدفة الارتفاع ما يكفي لخفض المقدمة. سرعة الانهيار هنا تنخفض لا ترتفع."
+   "explain_ar": "مع مركز الثقل الخلفي تقل القوة الهابطة المطلوبة ويقل الاستقرار، وبعد الحد قد لا يبقى لدفة الارتفاع ما يكفي لخفض المقدمة. سرعة الانهيار هنا تنخفض لا ترتفع.",
+   "explain_en": "With an aft center of gravity, the required down force decreases and stability decreases, and beyond the limit the elevator may not have enough left to lower the nose. The stall speed here decreases; it does not rise."
   },
   {
    "q_ar": "في التسوية قبل الملامسة، ومركز الثقل عند حده الأمامي، ما الصعوبة المتوقعة؟",
+   "q_en": "In the flare before touchdown, with the center of gravity at its forward limit, what difficulty should you expect?",
    "choices_ar": [
     "أن ترتفع المقدمة بسرعة كبيرة",
     "أن يصعب رفع المقدمة بما يكفي فتلمس العجلة الأمامية الأرض أولاً",
     "أن تميل الطائرة إلى أحد الجانبين",
     "أن يتوقف منبه الانهيار عن العمل"
    ],
+   "choices_en": [
+    "The nose rising very quickly",
+    "Difficulty raising the nose enough, so the nosewheel touches the ground first",
+    "The airplane rolling to one side",
+    "The stall warning horn ceasing to work"
+   ],
    "answer": 1,
-   "explain_ar": "مع مركز الثقل الأمامي والسرعة المنخفضة قد لا تكفي فاعلية دفة الارتفاع لرفع المقدمة إلى وضع التسوية الصحيح، فتهبط الطائرة على العجلة الأمامية."
+   "explain_ar": "مع مركز الثقل الأمامي والسرعة المنخفضة قد لا تكفي فاعلية دفة الارتفاع لرفع المقدمة إلى وضع التسوية الصحيح، فتهبط الطائرة على العجلة الأمامية.",
+   "explain_en": "With a forward center of gravity and low airspeed, elevator authority may not be enough to raise the nose to the correct flare attitude, so the airplane lands on the nosewheel."
   },
   {
    "q_ar": "لماذا تُنشر سرعات الانهيار في دليل الطائرة عادةً عند الحد الأمامي لمركز الثقل؟",
+   "q_en": "Why are the stall speeds in the airplane's manual usually published at the forward center of gravity limit?",
    "choices_ar": [
     "لأنه موقع مركز الثقل الأكثر شيوعاً",
     "لأنه يعطي أدنى سرعة انهيار",
     "لأن الدليل لا يذكر موقعاً آخر",
     "لأنه يعطي أعلى سرعة انهيار، فتكون القيمة المنشورة متحفظة"
    ],
+   "choices_en": [
+    "Because it is the most common center of gravity location",
+    "Because it gives the lowest stall speed",
+    "Because the manual does not mention any other location",
+    "Because it gives the highest stall speed, so the published value is conservative"
+   ],
    "answer": 3,
-   "explain_ar": "مركز الثقل الأمامي هو أسوأ حالة لسرعة الانهيار، فإذا نُشرت القيمة عنده بقيت آمنة لكل المواقع الأخرى ضمن الحدود."
+   "explain_ar": "مركز الثقل الأمامي هو أسوأ حالة لسرعة الانهيار، فإذا نُشرت القيمة عنده بقيت آمنة لكل المواقع الأخرى ضمن الحدود.",
+   "explain_en": "A forward center of gravity is the worst case for stall speed, so a value published there remains safe for every other location within the limits."
   },
   {
    "q_ar": "مركز الثقل قريب من حده الخلفي لكنه ضمن الحدود. ما الأسلوب المناسب في الإقلاع؟",
+   "q_en": "The center of gravity is close to its aft limit but within limits. What is the right technique on takeoff?",
    "choices_ar": [
     "سحب المقود بقوة لرفع المقدمة مبكراً",
     "تحريك المقود بلطف وتوقّع ارتفاع المقدمة أسرع من المعتاد",
     "الإقلاع والقلابات مبسوطة إلى أقصاها",
     "ضبط الموازنة على أقصى رفع للمقدمة"
    ],
+   "choices_en": [
+    "Pull the control wheel hard to raise the nose early",
+    "Move the control wheel gently and expect the nose to rise faster than usual",
+    "Take off with the flaps fully extended",
+    "Set the trim to full nose-up"
+   ],
    "answer": 1,
-   "explain_ar": "قوى التحكم خفيفة والاستقرار أقل، فالحركة القوية تسبب رفعاً زائداً للمقدمة. الموازنة تبقى على علامة الإقلاع، والقلابات حسب الإجراء المعتاد."
+   "explain_ar": "قوى التحكم خفيفة والاستقرار أقل، فالحركة القوية تسبب رفعاً زائداً للمقدمة. الموازنة تبقى على علامة الإقلاع، والقلابات حسب الإجراء المعتاد.",
+   "explain_en": "The control forces are light and stability is lower, so a forceful input causes excessive nose rise. The trim stays on the takeoff mark, and the flaps are set according to the normal procedure."
   }
  ],
  "sources": [

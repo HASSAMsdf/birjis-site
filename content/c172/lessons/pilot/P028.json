@@ -16,31 +16,47 @@
   "أن يميّز أنواع الارتفاع، وأن يطبّق ضبط BARO ويتوقع أثر الضغط المنخفض والهواء البارد على المقياس.",
   "أن يقرأ مؤشر السرعة العمودية مع تأخره دون أن يطارد الإبرة."
  ],
+ "objectives_en": [
+  "Explain what the airspeed indicator, the altimeter and the vertical speed indicator each measure, and from which pressure.",
+  "Distinguish indicated, calibrated and true airspeed, and explain why takeoff and approach speeds are flown as indicated airspeed.",
+  "Read the airspeed indicator colors in the 172S and know what they do not show, such as the change in maneuvering speed with weight.",
+  "Distinguish the types of altitude, apply the BARO setting, and anticipate the effect of low pressure and cold air on the altimeter.",
+  "Read the vertical speed indicator, allowing for its lag, without chasing the needle."
+ ],
  "summary_ar": "كيف تقرأ أجهزة الضغط الثلاثة في سيسنا 172S: أنواع السرعة الجوية وألوان المؤشر، وأنواع الارتفاع وضبط BARO وأخطاء الضغط والحرارة، وتأخر مؤشر السرعة العمودية، وكيف تقارن الشاشة بالأجهزة الاحتياطية.",
+ "summary_en": "How to read the three pressure instruments in the Cessna 172S: the types of airspeed and the indicator colors, the types of altitude, the BARO setting and pressure and temperature errors, the lag of the vertical speed indicator, and how to compare the display with the standby instruments.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في اقتراب صيفي إلى مطار مرتفع تقرأ على الشريط سرعة الاقتراب المعتادة، لكن الأرض تمر تحتك أسرع من المعتاد. وفي رحلة أخرى يعرض المقياس الارتفاع (Altimeter) نفسه، لكنك أقرب إلى قمم التلال مما تظن. الأجهزة لم تتعطل؛ المشكلة في طريقة القراءة.\n\nثلاثة أجهزة تعتمد على الضغط: مؤشر السرعة الجوية (Airspeed indicator)، ومقياس الارتفاع، ومؤشر السرعة العمودية (Vertical Speed Indicator, VSI). شرحنا مصادر الضغط وانسدادها في الدرس P024، وهنا نتعلم قراءة الأجهزة نفسها وأخطاءها."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في اقتراب صيفي إلى مطار مرتفع تقرأ على الشريط سرعة الاقتراب المعتادة، لكن الأرض تمر تحتك أسرع من المعتاد. وفي رحلة أخرى يعرض المقياس الارتفاع (Altimeter) نفسه، لكنك أقرب إلى قمم التلال مما تظن. الأجهزة لم تتعطل؛ المشكلة في طريقة القراءة.\n\nثلاثة أجهزة تعتمد على الضغط: مؤشر السرعة الجوية (Airspeed indicator)، ومقياس الارتفاع، ومؤشر السرعة العمودية (Vertical Speed Indicator, VSI). شرحنا مصادر الضغط وانسدادها في الدرس P024، وهنا نتعلم قراءة الأجهزة نفسها وأخطاءها.",
+   "text_en": "On a summer approach to a high-elevation airport, you read your usual approach speed on the tape, but the ground passes beneath you faster than usual. On another flight, the altimeter shows the same altitude, but you are closer to the hilltops than you think. The instruments have not failed; the problem is in how they are read.\n\nThree instruments depend on pressure: the airspeed indicator, the altimeter and the vertical speed indicator (VSI). We explained the pressure sources and how they become blocked in lesson P024; here we learn to read the instruments themselves and their errors."
   },
   {
    "type": "diagram",
    "diagram": "pitot_static",
-   "caption": "أنبوب بيتو يعطي الضغط الكلي، وفتحة الضغط الساكن تعطي ضغط الجو؛ السرعة من الفرق بينهما، والارتفاع والسرعة العمودية من الضغط الساكن وحده."
+   "caption": "أنبوب بيتو يعطي الضغط الكلي، وفتحة الضغط الساكن تعطي ضغط الجو؛ السرعة من الفرق بينهما، والارتفاع والسرعة العمودية من الضغط الساكن وحده.",
+   "caption_en": "The pitot tube supplies total pressure, and the static port supplies the ambient air pressure; airspeed comes from the difference between them, while altitude and vertical speed come from static pressure alone."
   },
   {
    "type": "text",
    "heading": "مؤشر السرعة: أي سرعة تقرأ؟",
-   "text": "يقيس المؤشر الفرق بين الضغط الكلي من أنبوب بيتو والضغط الساكن (Static pressure)، أي الضغط الديناميكي (Dynamic pressure)، ويعرضه سرعةً. الرقم الذي تقرؤه هو السرعة الجوية المبينة (Indicated airspeed, IAS).\n\nالسرعة الجوية المعايرة (Calibrated airspeed, CAS) هي المبينة بعد تصحيح أخطاء الجهاز وموضع التركيب، وهذه الأخطاء أكبر في السرعات المنخفضة وزوايا الهجوم العالية، وجدول تصحيحها في POH. أما السرعة الجوية الحقيقية (True airspeed, TAS) فهي سرعة الطائرة الفعلية في الهواء، وتزيد على المبينة كلما ارتفعت أو سخن الهواء، لأن الهواء الأقل كثافة يعطي ضغطاً ديناميكياً أقل عند السرعة نفسها. وإذا صححت الحقيقية بالرياح حصلت على السرعة الأرضية.\n\nلماذا نطير على المبينة إذن؟ لأن الجناح يستجيب لضغط الهواء نفسه الذي يستجيب له المؤشر. سرعة الانهيار المبينة تبقى نفسها تقريباً في كل ارتفاع، بينما تزيد السرعة الحقيقية والأرضية في المطار المرتفع."
+   "heading_en": "The airspeed indicator: which airspeed are you reading?",
+   "text": "يقيس المؤشر الفرق بين الضغط الكلي من أنبوب بيتو والضغط الساكن (Static pressure)، أي الضغط الديناميكي (Dynamic pressure)، ويعرضه سرعةً. الرقم الذي تقرؤه هو السرعة الجوية المبينة (Indicated airspeed, IAS).\n\nالسرعة الجوية المعايرة (Calibrated airspeed, CAS) هي المبينة بعد تصحيح أخطاء الجهاز وموضع التركيب، وهذه الأخطاء أكبر في السرعات المنخفضة وزوايا الهجوم العالية، وجدول تصحيحها في POH. أما السرعة الجوية الحقيقية (True airspeed, TAS) فهي سرعة الطائرة الفعلية في الهواء، وتزيد على المبينة كلما ارتفعت أو سخن الهواء، لأن الهواء الأقل كثافة يعطي ضغطاً ديناميكياً أقل عند السرعة نفسها. وإذا صححت الحقيقية بالرياح حصلت على السرعة الأرضية.\n\nلماذا نطير على المبينة إذن؟ لأن الجناح يستجيب لضغط الهواء نفسه الذي يستجيب له المؤشر. سرعة الانهيار المبينة تبقى نفسها تقريباً في كل ارتفاع، بينما تزيد السرعة الحقيقية والأرضية في المطار المرتفع.",
+   "text_en": "The indicator measures the difference between the total pressure from the pitot tube and static pressure, that is, dynamic pressure, and displays it as a speed. The number you read is indicated airspeed (IAS).\n\nCalibrated airspeed (CAS) is indicated airspeed corrected for instrument and installation (position) errors. These errors are larger at low speeds and high angles of attack, and the correction table is in the POH. True airspeed (TAS) is the airplane's actual speed through the air. It exceeds indicated airspeed by a wider margin the higher you fly or the warmer the air, because less dense air produces less dynamic pressure at the same speed. If you correct true airspeed for wind, you get groundspeed.\n\nWhy, then, do we fly by indicated airspeed? Because the wing responds to the same air pressure the indicator responds to. The indicated stall speed stays about the same at every altitude, while true airspeed and groundspeed increase at a high-elevation airport."
   },
   {
    "type": "text",
    "heading": "ألوان المؤشر وما لا تُظهره",
-   "text": "على المؤشر الكلاسيكي أقواس، وعلى شريط السرعة في شاشة الطيران الرئيسية الألوان نفسها. القيم من دليل المعلومات وللتدريب فقط. القوس الأبيض {{fact:speed.arc_white}} مدى استعمال القلابات: بدايته سرعة الانهيار في وضع الهبوط بالوزن الأقصى، ونهايته أقصى سرعة مع القلابات المبسوطة بعد موضعها الأول. القوس الأخضر {{fact:speed.arc_green}} مدى التشغيل العادي، وبدايته سرعة الانهيار بلا قلابات. القوس الأصفر {{fact:speed.arc_yellow}} للهواء الهادئ فقط وبحذر. والخط الأحمر {{fact:speed.redline}} هو السرعة التي لا تُتجاوز (Never-exceed speed, VNE).\n\nانتبه لما لا يظهر بالألوان. سرعة المناورة (Maneuvering speed) تتغير مع الوزن: {{fact:speed.va_2550}} عند الوزن الأقصى {{fact:weight.max_takeoff_landing}}، وتقل كلما خفّت الطائرة حتى {{fact:speed.va_1900}} في أخف وزن بالجدول. وللموضع الأول من القلابات حد أعلى من نهاية القوس الأبيض هو {{fact:speed.vfe_10}}. وسرعتا أفضل زاوية وأفضل معدل للصعود ليستا ألواناً، بل علامات مرجعية تضبطها أو تحفظها."
+   "heading_en": "Indicator colors and what they do not show",
+   "text": "على المؤشر الكلاسيكي أقواس، وعلى شريط السرعة في شاشة الطيران الرئيسية الألوان نفسها. القيم من دليل المعلومات وللتدريب فقط. القوس الأبيض {{fact:speed.arc_white}} مدى استعمال القلابات: بدايته سرعة الانهيار في وضع الهبوط بالوزن الأقصى، ونهايته أقصى سرعة مع القلابات المبسوطة بعد موضعها الأول. القوس الأخضر {{fact:speed.arc_green}} مدى التشغيل العادي، وبدايته سرعة الانهيار بلا قلابات. القوس الأصفر {{fact:speed.arc_yellow}} للهواء الهادئ فقط وبحذر. والخط الأحمر {{fact:speed.redline}} هو السرعة التي لا تُتجاوز (Never-exceed speed, VNE).\n\nانتبه لما لا يظهر بالألوان. سرعة المناورة (Maneuvering speed) تتغير مع الوزن: {{fact:speed.va_2550}} عند الوزن الأقصى {{fact:weight.max_takeoff_landing}}، وتقل كلما خفّت الطائرة حتى {{fact:speed.va_1900}} في أخف وزن بالجدول. وللموضع الأول من القلابات حد أعلى من نهاية القوس الأبيض هو {{fact:speed.vfe_10}}. وسرعتا أفضل زاوية وأفضل معدل للصعود ليستا ألواناً، بل علامات مرجعية تضبطها أو تحفظها.",
+   "text_en": "The classic indicator has colored arcs, and the airspeed tape on the primary flight display uses the same colors. The values come from the Information Manual and are for training only. The white arc, {{fact:speed.arc_white}}, is the flap operating range: its lower end is the stall speed in the landing configuration at maximum weight, and its upper end is the maximum speed with the flaps extended beyond their first position. The green arc, {{fact:speed.arc_green}}, is the normal operating range, and its lower end is the stall speed with no flaps. The yellow arc, {{fact:speed.arc_yellow}}, is for smooth air only, and then only with caution. The red line, {{fact:speed.redline}}, is the never-exceed speed (VNE).\n\nWatch for what the colors do not show. Maneuvering speed changes with weight: {{fact:speed.va_2550}} at the maximum weight of {{fact:weight.max_takeoff_landing}}, and it decreases as the airplane gets lighter, down to {{fact:speed.va_1900}} at the lightest weight in the table. The first flap position has an upper limit above the top of the white arc: {{fact:speed.vfe_10}}. And the best angle-of-climb and best rate-of-climb speeds are not colors; they are reference marks that you set yourself or speeds you memorize."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريطا السرعة والارتفاع ومقبض BARO",
+   "label_en": "Show in the cockpit: the airspeed and altitude tapes and the BARO knob",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -51,6 +67,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التناظرية: مؤشر السرعة ومقياس الارتفاع ومؤشر السرعة العمودية",
+   "label_en": "On the analog panel: the airspeed indicator, the altimeter and the vertical speed indicator",
    "panel": "classic",
    "hotspots": [
     "asi",
@@ -61,31 +78,41 @@
   {
    "type": "text",
    "heading": "مقياس الارتفاع وأنواع الارتفاع",
-   "text": "داخل مقياس الارتفاع علب معدنية رقيقة محكمة الإغلاق تتمدد حين ينخفض الضغط الساكن وتنكمش حين يرتفع، وحركتها تُترجم إلى ارتفاع حسب الجو القياسي. لكن الجو الحقيقي نادراً ما يكون قياسياً، فتضبط ضغط ضبط مقياس الارتفاع (Altimeter setting) في نافذة Kollsman أو خانة BARO.\n\nميّز خمسة أنواع. الارتفاع المبين هو ما تقرؤه بالضبط الحالي. والارتفاع الضغطي (Pressure altitude) هو قراءة المقياس حين تضبطه على الضغط القياسي، ويُستعمل في جداول الأداء وفوق ارتفاع الانتقال. والارتفاع الكثافي (Density altitude) هو الضغطي مصححاً بالحرارة، ويحدد أداء المحرك والجناح. والارتفاع الحقيقي (True altitude) هو البعد الفعلي فوق متوسط مستوى سطح البحر (MSL)، وبه تُكتب ارتفاعات المطارات والعوائق على الخرائط. والارتفاع المطلق (Absolute altitude) هو البعد فوق الأرض تحتك (AGL)."
+   "heading_en": "The altimeter and the types of altitude",
+   "text": "داخل مقياس الارتفاع علب معدنية رقيقة محكمة الإغلاق تتمدد حين ينخفض الضغط الساكن وتنكمش حين يرتفع، وحركتها تُترجم إلى ارتفاع حسب الجو القياسي. لكن الجو الحقيقي نادراً ما يكون قياسياً، فتضبط ضغط ضبط مقياس الارتفاع (Altimeter setting) في نافذة Kollsman أو خانة BARO.\n\nميّز خمسة أنواع. الارتفاع المبين هو ما تقرؤه بالضبط الحالي. والارتفاع الضغطي (Pressure altitude) هو قراءة المقياس حين تضبطه على الضغط القياسي، ويُستعمل في جداول الأداء وفوق ارتفاع الانتقال. والارتفاع الكثافي (Density altitude) هو الضغطي مصححاً بالحرارة، ويحدد أداء المحرك والجناح. والارتفاع الحقيقي (True altitude) هو البعد الفعلي فوق متوسط مستوى سطح البحر (MSL)، وبه تُكتب ارتفاعات المطارات والعوائق على الخرائط. والارتفاع المطلق (Absolute altitude) هو البعد فوق الأرض تحتك (AGL).",
+   "text_en": "Inside the altimeter are thin, sealed metal capsules that expand when static pressure decreases and contract when it increases, and their movement is converted into altitude according to the standard atmosphere. But the real atmosphere is rarely standard, so you set the altimeter setting in the Kollsman window or the BARO box.\n\nDistinguish five types. Indicated altitude is what you read with the current setting. Pressure altitude is what the altimeter reads when you set it to standard pressure; it is used in the performance charts and above the transition altitude. Density altitude is pressure altitude corrected for temperature, and it determines the performance of the engine and the wing. True altitude is the actual height above mean sea level (MSL), and charts give airport and obstacle elevations as true altitude. Absolute altitude is the height above the ground beneath you (AGL)."
   },
   {
    "type": "text",
    "heading": "أخطاء الضغط والحرارة",
-   "text": "إذا طرت من منطقة ضغط مرتفع إلى منطقة ضغط منخفض دون أن تحدّث BARO، يقرأ المقياس أعلى من الحقيقة، فتكون أخفض مما تظن. والهواء الأبرد من القياسي يفعل الشيء نفسه: الارتفاع الحقيقي أقل من المبين. يلخص الطيارون ذلك بقاعدة «من العالي إلى المنخفض، انتبه للأسفل»، وهي تنطبق على الضغط والحرارة معاً.\n\nلذلك اضبط BARO على ضغط المطار قبل الإقلاع، وتأكد أن المقياس يقرأ قريباً من ارتفاع المطار المنشور، وحدّثه من المحطات القريبة أثناء الرحلة. لوائح FAA تنظم ذلك في الفقرة 91.121 من Part 91، وأنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية قد تختلف في التفاصيل."
+   "heading_en": "Pressure and temperature errors",
+   "text": "إذا طرت من منطقة ضغط مرتفع إلى منطقة ضغط منخفض دون أن تحدّث BARO، يقرأ المقياس أعلى من الحقيقة، فتكون أخفض مما تظن. والهواء الأبرد من القياسي يفعل الشيء نفسه: الارتفاع الحقيقي أقل من المبين. يلخص الطيارون ذلك بقاعدة «من العالي إلى المنخفض، انتبه للأسفل»، وهي تنطبق على الضغط والحرارة معاً.\n\nلذلك اضبط BARO على ضغط المطار قبل الإقلاع، وتأكد أن المقياس يقرأ قريباً من ارتفاع المطار المنشور، وحدّثه من المحطات القريبة أثناء الرحلة. لوائح FAA تنظم ذلك في الفقرة 91.121 من Part 91، وأنظمة السلطة المحلية مثل سلطة الطيران المدني العراقية قد تختلف في التفاصيل.",
+   "text_en": "If you fly from an area of high pressure into an area of low pressure without updating BARO, the altimeter reads higher than the truth, so you are lower than you think. Air colder than standard does the same thing: true altitude is lower than indicated altitude. Pilots sum this up with the rule \"from high to low, look out below,\" which applies to both pressure and temperature.\n\nSo set BARO to the airport pressure before takeoff, make sure the altimeter reads close to the published field elevation, and update it from nearby stations during the flight. FAA regulations govern this in section 91.121 of Part 91, and the regulations of the local authority, such as the Iraqi Civil Aviation Authority, may differ in the details."
   },
   {
    "type": "text",
    "heading": "مؤشر السرعة العمودية",
-   "text": "يقارن هذا المؤشر الضغط الساكن الحالي بضغط محبوس داخل علبته يتسرب ببطء عبر فتحة معايرة. حين تصعد ينخفض الضغط الخارجي أسرع مما يتسرب المحبوس، فيظهر الفرق صعوداً. لذلك يبيّن اتجاه التغيير فوراً تقريباً، لكن المعدل الثابت يتأخر نحو {{fact:phak.vsi_lag}} بعد تغيير الموقف، والاضطراب قد يجعل قراءته متذبذبة.\n\nالقاعدة العملية: غيّر الموقف أولاً، ثم انتظر حتى يستقر المعدل قبل أن تصحح، ولا تطارد الإبرة. في الشاشة يحسب حاسوب بيانات الهواء (ADC) السرعة العمودية ويعرضها بجانب شريط الارتفاع، ومع ذلك احكم على الموقف من الأفق لا من رقم المعدل."
+   "heading_en": "The vertical speed indicator",
+   "text": "يقارن هذا المؤشر الضغط الساكن الحالي بضغط محبوس داخل علبته يتسرب ببطء عبر فتحة معايرة. حين تصعد ينخفض الضغط الخارجي أسرع مما يتسرب المحبوس، فيظهر الفرق صعوداً. لذلك يبيّن اتجاه التغيير فوراً تقريباً، لكن المعدل الثابت يتأخر نحو {{fact:phak.vsi_lag}} بعد تغيير الموقف، والاضطراب قد يجعل قراءته متذبذبة.\n\nالقاعدة العملية: غيّر الموقف أولاً، ثم انتظر حتى يستقر المعدل قبل أن تصحح، ولا تطارد الإبرة. في الشاشة يحسب حاسوب بيانات الهواء (ADC) السرعة العمودية ويعرضها بجانب شريط الارتفاع، ومع ذلك احكم على الموقف من الأفق لا من رقم المعدل.",
+   "text_en": "This indicator compares the current static pressure with pressure trapped inside its case, which leaks out slowly through a calibrated orifice. When you climb, the outside pressure falls faster than the trapped pressure leaks out, and the difference shows as a climb. So it shows the direction of change almost immediately, but the steady rate lags by about {{fact:phak.vsi_lag}} after an attitude change, and turbulence can make its reading erratic.\n\nThe practical rule: change the attitude first, then wait for the rate to settle before you correct, and do not chase the needle. On the display, the air data computer (ADC) calculates vertical speed and shows it beside the altitude tape; even so, judge the attitude from the horizon, not from the rate number."
   },
   {
    "type": "diagram",
    "diagram": "vsi_lag",
-   "caption": "مؤشر السرعة العمودية يبيّن اتجاه التغيير فوراً، أما المعدل الثابت فيظهر بعد تأخر قصير."
+   "caption": "مؤشر السرعة العمودية يبيّن اتجاه التغيير فوراً، أما المعدل الثابت فيظهر بعد تأخر قصير.",
+   "caption_en": "The vertical speed indicator shows the direction of change immediately, while the steady rate appears after a short lag."
   },
   {
    "type": "text",
    "heading": "حين تختلف الأجهزة",
-   "text": "أعراض انسداد أنبوب بيتو أو فتحة الضغط الساكن شرحناها في P024. في 172S بنظام NXi قارن الشاشة دائماً بالأجهزة الاحتياطية: الميكانيكية في الطائرات المسلَّمة حتى {{fact:cockpit.gi275_after}}، والجهاز الإلكتروني GI 275 في الطائرات المسلَّمة بعدها. وتذكّر أن الأجهزة الاحتياطية تأخذ ضغطها من أنبوب بيتو وفتحة الضغط الساكن أيضاً، فإن ظهر الخطأ نفسه في الاثنين فالسبب غالباً في الضغط لا في الشاشة."
+   "heading_en": "When the instruments disagree",
+   "text": "أعراض انسداد أنبوب بيتو أو فتحة الضغط الساكن شرحناها في P024. في 172S بنظام NXi قارن الشاشة دائماً بالأجهزة الاحتياطية: الميكانيكية في الطائرات المسلَّمة حتى {{fact:cockpit.gi275_after}}، والجهاز الإلكتروني GI 275 في الطائرات المسلَّمة بعدها. وتذكّر أن الأجهزة الاحتياطية تأخذ ضغطها من أنبوب بيتو وفتحة الضغط الساكن أيضاً، فإن ظهر الخطأ نفسه في الاثنين فالسبب غالباً في الضغط لا في الشاشة.",
+   "text_en": "We explained the symptoms of a blocked pitot tube or static port in P024. In a 172S with the NXi system, always compare the display with the standby instruments: mechanical ones in airplanes delivered through {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument in airplanes delivered after that. And remember that the standby instruments also take their pressure from the pitot tube and the static port, so if the same error appears on both, the cause most likely lies in the pressure sources, not the display."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أنبوب بيتو وفتحة الضغط الساكن والشاشات",
+   "label_en": "Show on the airplane: the pitot tube, the static port and the displays",
    "parts": [
     "pitot_static",
     "g1000_displays_gi275"
@@ -95,6 +122,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الأجهزة الاحتياطية وصمام مصدر الضغط الساكن البديل",
+   "label_en": "Show in the cockpit: the standby instruments and the alternate static source valve",
    "panel": "nxi",
    "hotspots": [
     "standby_2017_2022",
@@ -105,32 +133,46 @@
   {
    "type": "steps",
    "title": "فحص سريع قبل الإقلاع",
+   "title_en": "Quick check before takeoff",
    "items": [
     "اضبط BARO على ضغط المطار، وقارن الارتفاع المبين بارتفاع المطار المنشور.",
     "اضبط مقياس الارتفاع الاحتياطي على الضغط نفسه وقارن القراءتين.",
     "في بداية جري الإقلاع تأكد أن السرعة ترتفع على الشريط وعلى الجهاز الاحتياطي معاً."
+   ],
+   "items_en": [
+    "Set BARO to the airport pressure, and compare the indicated altitude with the published field elevation.",
+    "Set the standby altimeter to the same pressure and compare the two readings.",
+    "At the start of the takeoff roll, confirm that the airspeed is rising on both the tape and the standby instrument."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تثق برقم واحد",
-   "text": "سرعة غير معقولة مع قدرة وموقف معروفين علامة عطل، لا أمر يجب طاعته. حافظ على موقف وقدرة معروفين، وقارن بالجهاز الاحتياطي، ثم اتبع قائمة POH. وفي المطار المرتفع أو اليوم الحار طِر بالسرعات المبينة المعتادة، ولا تُنقصها لأن الأرض تبدو أسرع."
+   "title_en": "Do not trust a single number",
+   "text": "سرعة غير معقولة مع قدرة وموقف معروفين علامة عطل، لا أمر يجب طاعته. حافظ على موقف وقدرة معروفين، وقارن بالجهاز الاحتياطي، ثم اتبع قائمة POH. وفي المطار المرتفع أو اليوم الحار طِر بالسرعات المبينة المعتادة، ولا تُنقصها لأن الأرض تبدو أسرع.",
+   "text_en": "An unreasonable airspeed with a known power setting and attitude is a sign of a failure, not an order to obey. Hold a known attitude and power, compare with the standby instrument, and then follow the POH checklist. At a high-elevation airport or on a hot day, fly your usual indicated airspeeds, and do not reduce them because the ground seems to be moving faster."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "خلط السرعة الحقيقية بالمبينة وإنقاص سرعة الاقتراب في المطار المرتفع. نسيان تحديث BARO أثناء الرحلة. ظن أن سرعة المناورة ثابتة مهما كان الوزن. مطاردة إبرة السرعة العمودية بدل تثبيت الموقف."
+   "heading_en": "Common mistakes",
+   "text": "خلط السرعة الحقيقية بالمبينة وإنقاص سرعة الاقتراب في المطار المرتفع. نسيان تحديث BARO أثناء الرحلة. ظن أن سرعة المناورة ثابتة مهما كان الوزن. مطاردة إبرة السرعة العمودية بدل تثبيت الموقف.",
+   "text_en": "Confusing true airspeed with indicated airspeed and reducing the approach speed at a high-elevation airport. Forgetting to update BARO during the flight. Thinking that maneuvering speed is fixed regardless of weight. Chasing the vertical speed needle instead of holding the attitude."
   },
   {
    "type": "check",
    "q_ar": "تطير من منطقة ضغطها مرتفع إلى منطقة ضغطها أقل دون تحديث BARO، والمقياس ثابت على الارتفاع نفسه. أين أنت فعلاً؟",
-   "a_ar": "أخفض مما يعرضه المقياس، لأنه يقرأ أعلى من الحقيقة عند الانتقال إلى ضغط أقل. حدّث BARO من أقرب محطة."
+   "q_en": "You fly from an area of high pressure into an area of lower pressure without updating BARO, and the altimeter holds steady at the same altitude. Where are you really?",
+   "a_ar": "أخفض مما يعرضه المقياس، لأنه يقرأ أعلى من الحقيقة عند الانتقال إلى ضغط أقل. حدّث BARO من أقرب محطة.",
+   "a_en": "Lower than the altimeter shows, because it reads higher than the truth when you move into lower pressure. Update BARO from the nearest station."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "السرعة من الفرق بين ضغط بيتو والضغط الساكن، والارتفاع والسرعة العمودية من الضغط الساكن. اقرأ الألوان واعرف ما لا تُظهره، وطِر بالسرعة المبينة. اضبط BARO وحدّثه، وتذكّر أن الضغط المنخفض والهواء البارد يجعلانك أخفض مما تقرأ. ثبّت الموقف قبل قراءة المعدل، وقارن دائماً بالأجهزة الاحتياطية."
+   "heading_en": "Summary",
+   "text": "السرعة من الفرق بين ضغط بيتو والضغط الساكن، والارتفاع والسرعة العمودية من الضغط الساكن. اقرأ الألوان واعرف ما لا تُظهره، وطِر بالسرعة المبينة. اضبط BARO وحدّثه، وتذكّر أن الضغط المنخفض والهواء البارد يجعلانك أخفض مما تقرأ. ثبّت الموقف قبل قراءة المعدل، وقارن دائماً بالأجهزة الاحتياطية.",
+   "text_en": "Airspeed comes from the difference between pitot pressure and static pressure; altitude and vertical speed come from static pressure. Read the colors and know what they do not show, and fly by indicated airspeed. Set BARO and keep it updated, and remember that low pressure and cold air put you lower than you read. Hold the attitude before reading the rate, and always compare with the standby instruments."
   }
  ],
  "key_terms": [
@@ -179,58 +221,98 @@
  "quiz": [
   {
    "q_ar": "تهبط في مطار مرتفع في يوم حار. ماذا تتوقع مقارنة بمطار عند مستوى البحر، مع الطيران بالسرعة المبينة المعتادة للاقتراب؟",
+   "q_en": "You are landing at a high-elevation airport on a hot day. Compared with an airport at sea level, what do you expect while flying your usual indicated approach speed?",
    "choices_ar": [
     "سرعة أرضية وحقيقية أعلى من المعتاد",
     "سرعة انهيار مبينة أعلى بكثير، فيجب زيادة السرعة المبينة",
     "سرعة أرضية أقل لأن الهواء أخف",
     "لا فرق في أي سرعة لأن المبينة لم تتغير"
    ],
+   "choices_en": [
+    "Higher groundspeed and true airspeed than usual",
+    "A much higher indicated stall speed, so you must increase your indicated airspeed",
+    "Lower groundspeed because the air is thinner",
+    "No difference in any speed, because the indicated airspeed has not changed"
+   ],
    "answer": 0,
-   "explain_ar": "الهواء الأقل كثافة يجعل السرعة الحقيقية أعلى من المبينة، فتزيد السرعة الأرضية أيضاً في غياب الرياح. سرعة الانهيار المبينة تبقى نفسها تقريباً، لذلك تطير بالسرعة المبينة المعتادة دون تغيير."
+   "explain_ar": "الهواء الأقل كثافة يجعل السرعة الحقيقية أعلى من المبينة، فتزيد السرعة الأرضية أيضاً في غياب الرياح. سرعة الانهيار المبينة تبقى نفسها تقريباً، لذلك تطير بالسرعة المبينة المعتادة دون تغيير.",
+   "explain_en": "Less dense air makes true airspeed higher than indicated airspeed, so groundspeed also increases in the absence of wind. The indicated stall speed stays about the same, so you fly the usual indicated airspeed without change."
   },
   {
    "q_ar": "طائرتك اليوم أخف كثيراً من الوزن الأقصى. ماذا يحدث لسرعة المناورة؟",
+   "q_en": "Your airplane today is much lighter than maximum weight. What happens to maneuvering speed?",
    "choices_ar": [
     "تبقى كما هي لأنها مرسومة على المؤشر",
     "تزيد لأن الطائرة الخفيفة أقوى",
     "تقل، فالقيمة عند الوزن الأقصى ليست آمنة للطائرة الخفيفة",
     "تصبح مساوية لبداية القوس الأصفر"
    ],
+   "choices_en": [
+    "It stays the same because it is marked on the indicator",
+    "It increases because a light airplane is stronger",
+    "It decreases; the value at maximum weight is not safe for a light airplane",
+    "It becomes equal to the start of the yellow arc"
+   ],
    "answer": 2,
-   "explain_ar": "الطائرة الأخف تبلغ معامل الحمل الحدي عند سرعة أقل قبل أن تنهار، لذلك تقل سرعة المناورة مع الوزن. وهي ليست لوناً على المؤشر، فيجب معرفتها من الجدول."
+   "explain_ar": "الطائرة الأخف تبلغ معامل الحمل الحدي عند سرعة أقل قبل أن تنهار، لذلك تقل سرعة المناورة مع الوزن. وهي ليست لوناً على المؤشر، فيجب معرفتها من الجدول.",
+   "explain_en": "A lighter airplane reaches the limit load factor at a lower speed before it stalls, so maneuvering speed decreases with weight. It is not a color on the indicator, so you must know it from the table."
   },
   {
    "q_ar": "تطير في هواء أبرد كثيراً من الجو القياسي، وBARO مضبوط على ضغط المحطة القريبة. ما العلاقة بين ارتفاعك الحقيقي والمبين؟",
+   "q_en": "You are flying in air much colder than the standard atmosphere, with BARO set to the pressure of the nearby station. What is the relationship between your true altitude and your indicated altitude?",
    "choices_ar": [
     "الحقيقي أعلى من المبين",
     "الحقيقي يساوي المبين دائماً ما دام BARO صحيحاً",
     "الحقيقي يساوي الارتفاع الضغطي",
     "الحقيقي أقل من المبين، فأنت أقرب إلى العوائق مما تقرأ"
    ],
+   "choices_en": [
+    "True altitude is higher than indicated altitude",
+    "True altitude always equals indicated altitude as long as BARO is correct",
+    "True altitude equals pressure altitude",
+    "True altitude is lower than indicated altitude, so you are closer to obstacles than you read"
+   ],
    "answer": 3,
-   "explain_ar": "الهواء البارد أكثف، فطبقات الضغط فيه متقاربة، والمقياس يقرأ أعلى من الحقيقة. ضبط BARO يصحح فرق الضغط لا فرق الحرارة، لذلك تبقى أخفض مما تقرأ."
+   "explain_ar": "الهواء البارد أكثف، فطبقات الضغط فيه متقاربة، والمقياس يقرأ أعلى من الحقيقة. ضبط BARO يصحح فرق الضغط لا فرق الحرارة، لذلك تبقى أخفض مما تقرأ.",
+   "explain_en": "Cold air is denser, so its pressure levels are closer together, and the altimeter reads higher than the truth. The BARO setting corrects for the pressure difference, not the temperature difference, so you remain lower than you read."
   },
   {
    "q_ar": "رفعت المقدمة لتبدأ صعوداً. كيف يتصرف مؤشر السرعة العمودية التقليدي؟",
+   "q_en": "You raised the nose to begin a climb. How does a conventional vertical speed indicator behave?",
    "choices_ar": [
     "يبيّن اتجاه الصعود فوراً تقريباً، ويستقر على المعدل الثابت بعد تأخر قصير",
     "لا يتحرك إطلاقاً حتى يستقر المعدل",
     "يعرض المعدل الثابت فوراً دون أي تأخر",
     "يتحرك نحو النزول أولاً ثم يعكس"
    ],
+   "choices_en": [
+    "It shows the climb direction almost immediately, and settles on the steady rate after a short lag",
+    "It does not move at all until the rate stabilizes",
+    "It shows the steady rate immediately, without any lag",
+    "It moves toward a descent first, then reverses"
+   ],
    "answer": 0,
-   "explain_ar": "الفرق بين الضغط الخارجي والضغط المحبوس يظهر فوراً فيبيّن الاتجاه، لكن المعدل الثابت يحتاج وقتاً قصيراً حتى يتوازن التسرب. لذلك ثبّت الموقف ولا تطارد الإبرة."
+   "explain_ar": "الفرق بين الضغط الخارجي والضغط المحبوس يظهر فوراً فيبيّن الاتجاه، لكن المعدل الثابت يحتاج وقتاً قصيراً حتى يتوازن التسرب. لذلك ثبّت الموقف ولا تطارد الإبرة.",
+   "explain_en": "The difference between the outside pressure and the trapped pressure appears immediately, so it shows the direction, but the steady rate needs a short time for the leak to balance out. So hold the attitude and do not chase the needle."
   },
   {
    "q_ar": "ما أهمية الارتفاع الضغطي للطيار الخاص؟",
+   "q_en": "Why does pressure altitude matter to a private pilot?",
    "choices_ar": [
     "هو البعد الفعلي عن الأرض تحت الطائرة",
     "يُستعمل مع الحرارة في جداول الأداء، ويُطار عليه فوق ارتفاع الانتقال",
     "هو الارتفاع المكتوب على الخرائط للعوائق",
     "هو الارتفاع الذي يعرضه المقياس دائماً مهما كان الضبط"
    ],
+   "choices_en": [
+    "It is the actual height above the ground beneath the airplane",
+    "It is used with temperature in the performance charts, and it is flown above the transition altitude",
+    "It is the altitude shown on charts for obstacles",
+    "It is the altitude the altimeter always shows, whatever the setting"
+   ],
    "answer": 1,
-   "explain_ar": "الارتفاع الضغطي هو قراءة المقياس عند الضبط القياسي، ومنه ومن الحرارة تُحسب الأرقام في جداول الأداء. البعد عن الأرض هو الارتفاع المطلق، وارتفاع العوائق على الخرائط ارتفاع حقيقي."
+   "explain_ar": "الارتفاع الضغطي هو قراءة المقياس عند الضبط القياسي، ومنه ومن الحرارة تُحسب الأرقام في جداول الأداء. البعد عن الأرض هو الارتفاع المطلق، وارتفاع العوائق على الخرائط ارتفاع حقيقي.",
+   "explain_en": "Pressure altitude is the altimeter reading at the standard setting, and the numbers in the performance charts are worked out from it and the temperature. Height above the ground is absolute altitude, and obstacle elevations on charts are true altitudes."
   }
  ],
  "sources": [

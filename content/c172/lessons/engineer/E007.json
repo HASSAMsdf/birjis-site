@@ -6,7 +6,9 @@
  "order": 7,
  "title_ar": "الإصلاحات والتعديلات الكبرى ونموذج 337",
  "title_en": "Major repairs and alterations, Form 337, STCs",
- "ata": ["00"],
+ "ata": [
+  "00"
+ ],
  "level": "intermediate",
  "duration_min": 14,
  "objectives_ar": [
@@ -15,58 +17,89 @@
   "أن يشرح أجزاء نموذج 337 ومن يوقّع كل جزء وأين يُرسل.",
   "أن يتحقق من شروط استعمال شهادة النوع الإضافية ومن أهلية القطع قبل التركيب."
  ],
+ "objectives_en": [
+  "Distinguish a major repair or alteration from a minor one using the criterion in the definition.",
+  "Identify the approved data that major work requires, and when a field approval is requested.",
+  "Explain the parts of Form 337, who signs each part, and where it is sent.",
+  "Check the conditions for using a Supplemental Type Certificate and the eligibility of parts before installation."
+ ],
  "summary_ar": "متى يكون الإصلاح أو التعديل على سيسنا 172S كبيراً، وما البيانات المعتمدة التي يحتاجها، وكيف يُوثَّق على نموذج 337، وما شروط شهادة النوع الإضافية وأهلية القطع، حسب نموذج FAA مرجعاً.",
+ "summary_en": "When a repair or alteration on a Cessna 172S is major, what approved data it needs, how it is documented on Form 337, and the conditions that apply to a Supplemental Type Certificate and to parts eligibility, using the FAA model as the reference.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "مالك طائرة 172S يريد تركيب جهاز إلكتروني جديد في لوحة العدادات، وآخر يريد إصلاح ضرر في دعامة الجناح بعد اصطدام في الهنجر. قبل أي مفتاح سؤال واحد: هل العمل بسيط أم كبير؟ الجواب يحدد البيانات التي تحتاجها، ومن يوقّع، والأوراق التي تُرسل إلى السلطة."
+   "heading_en": "Why does this matter?",
+   "text": "مالك طائرة 172S يريد تركيب جهاز إلكتروني جديد في لوحة العدادات، وآخر يريد إصلاح ضرر في دعامة الجناح بعد اصطدام في الهنجر. قبل أي مفتاح سؤال واحد: هل العمل بسيط أم كبير؟ الجواب يحدد البيانات التي تحتاجها، ومن يوقّع، والأوراق التي تُرسل إلى السلطة.",
+   "text_en": "One 172S owner wants a new electronic instrument installed in the instrument panel, and another wants damage to a wing strut repaired after a collision in the hangar. Before anyone picks up a wrench, one question comes first: is the work minor or major? The answer determines the data you need, who signs, and the paperwork that goes to the authority."
   },
   {
    "type": "text",
    "heading": "التعريف هو المعيار",
-   "text": "في نموذج FAA الإصلاح الكبير (Major repair) إصلاح لو نُفّذ خطأً قد يؤثر تأثيراً ملموساً في الوزن أو الاتزان أو المتانة الإنشائية أو الأداء أو عمل المحرك أو خصائص الطيران أو غيرها من صفات الصلاحية، أو إصلاح لا يُنجز بممارسات مقبولة ولا بعمليات بسيطة. والتعديل الكبير (Major alteration) مثله، ويزيد عليه أنه تغيير غير مذكور في مواصفات الطائرة أو المحرك أو المروحة. وكل ما عدا ذلك بسيط.\n\nيعطي Appendix A في Part 43 أمثلة للأعمال الكبيرة، لكنها أمثلة لا قائمة كاملة. منها في الهيكل تقوية العوارض أو دعامات الجناح أو وصلها أو تصنيع بديل لها، ومنها في المحرك تحويله من طراز معتمد إلى آخر إذا شمل تغيير نسبة الانضغاط أو نسبة تروس تخفيض المروحة أو تروس الضاغط، أو استبدال قطع رئيسية يحتاج إعادة عمل واختباراً واسعين. فتقوية دعامة جناح متضررة في 172S عمل كبير، أما استبدال لوحة وصول تالفة بقطعة مطابقة فبسيط."
+   "heading_en": "The definition is the criterion",
+   "text": "في نموذج FAA الإصلاح الكبير (Major repair) إصلاح لو نُفّذ خطأً قد يؤثر تأثيراً ملموساً في الوزن أو الاتزان أو المتانة الإنشائية أو الأداء أو عمل المحرك أو خصائص الطيران أو غيرها من صفات الصلاحية، أو إصلاح لا يُنجز بممارسات مقبولة ولا بعمليات بسيطة. والتعديل الكبير (Major alteration) مثله، ويزيد عليه أنه تغيير غير مذكور في مواصفات الطائرة أو المحرك أو المروحة. وكل ما عدا ذلك بسيط.\n\nيعطي Appendix A في Part 43 أمثلة للأعمال الكبيرة، لكنها أمثلة لا قائمة كاملة. منها في الهيكل تقوية العوارض أو دعامات الجناح أو وصلها أو تصنيع بديل لها، ومنها في المحرك تحويله من طراز معتمد إلى آخر إذا شمل تغيير نسبة الانضغاط أو نسبة تروس تخفيض المروحة أو تروس الضاغط، أو استبدال قطع رئيسية يحتاج إعادة عمل واختباراً واسعين. فتقوية دعامة جناح متضررة في 172S عمل كبير، أما استبدال لوحة وصول تالفة بقطعة مطابقة فبسيط.",
+   "text_en": "In the FAA model, a major repair is a repair that, if improperly done, might appreciably affect weight, balance, structural strength, performance, powerplant operation, flight characteristics or other qualities affecting airworthiness, or a repair that is not done according to accepted practices or cannot be done by elementary operations. A major alteration is the same, with the addition that it is a change not listed in the aircraft, engine or propeller specifications. Everything else is minor.\n\nAppendix A to Part 43 gives examples of major work, but they are examples, not a complete list. In the airframe, they include reinforcing or splicing spars or wing struts, or fabricating replacements for them; in the engine, they include converting it from one approved model to another when this involves changing the compression ratio, the propeller reduction gear ratio or the impeller gear ratio, or substituting major engine parts in a way that requires extensive rework and testing of the engine. So reinforcing a damaged wing strut on a 172S is major work, while replacing a damaged access panel with a matching part is minor."
   },
   {
    "type": "text",
    "heading": "البيانات المعتمدة شرط",
-   "text": "العمل الكبير يحتاج بيانات معتمدة (Approved data): صحيفة بيانات شهادة النوع، أو شهادة نوع إضافية (STC)، أو توجيه صلاحية، أو بيانات من المصنّع وافقت عليها السلطة، أو بيانات وافق عليها مهندس أو مكتب تخوّله السلطة. ويجوز استعمال AC 43.13-1B أساساً لإصلاح كبير بشروطه (الدرس E002). وإن لم توجد بيانات جاهزة، فقد تُطلب الموافقة الميدانية (Field approval) من مفتش السلطة على البيانات قبل البدء، لا بعد الانتهاء."
+   "heading_en": "Approved data is a requirement",
+   "text": "العمل الكبير يحتاج بيانات معتمدة (Approved data): صحيفة بيانات شهادة النوع، أو شهادة نوع إضافية (STC)، أو توجيه صلاحية، أو بيانات من المصنّع وافقت عليها السلطة، أو بيانات وافق عليها مهندس أو مكتب تخوّله السلطة. ويجوز استعمال AC 43.13-1B أساساً لإصلاح كبير بشروطه (الدرس E002). وإن لم توجد بيانات جاهزة، فقد تُطلب الموافقة الميدانية (Field approval) من مفتش السلطة على البيانات قبل البدء، لا بعد الانتهاء.",
+   "text_en": "Major work requires approved data: the type certificate data sheet, a Supplemental Type Certificate (STC), an airworthiness directive, manufacturer's data approved by the authority, or data approved by an engineer or an office that the authority has authorized. AC 43.13-1B may be used as the basis for a major repair under its conditions (lesson E002). And if no ready-made data exists, a field approval of the data may be requested from an authority inspector before starting, not after finishing."
   },
   {
    "type": "text",
    "heading": "نموذج 337",
-   "text": "نموذج 337 (FAA Form 337) سجل الإصلاح أو التعديل الكبير، وتشرح النشرة الاستشارية (Advisory Circular, AC) AC 43.9-1G طريقة إكماله. فيه هوية الطائرة والمالك، وخانة لموافقة السلطة حين تكون الموافقة ميدانية، ونوع الوحدة المعدّلة (هيكل أو محرك أو مروحة أو جهاز)، وبيان مطابقة يوقّعه من أدى العمل، وخانة الموافقة على الإعادة إلى الخدمة يوقّعها حامل تفويض الفحص (Inspection Authorization) أو محطة إصلاح مخوّلة، ووصف مفصّل للعمل يذكر البيانات المعتمدة ومراجعاتها وتغيّر الوزن والاتزان (Weight and balance).\n\nوحسب Appendix B في Part 43 يُسلَّم الأصل للمالك ليحفظه مع السجلات، وتُرسل نسخة إلى قسم تسجيل الطائرات في FAA (Aircraft Registration Branch) خلال مهلة قصيرة يحددها الملحق بعد الإعادة إلى الخدمة، لا إلى مكتب FAA المحلي. ويُدوَّن أيضاً قيد في سجل الطائرة يحيل إلى النموذج."
+   "heading_en": "Form 337",
+   "text": "نموذج 337 (FAA Form 337) سجل الإصلاح أو التعديل الكبير، وتشرح النشرة الاستشارية (Advisory Circular, AC) AC 43.9-1G طريقة إكماله. فيه هوية الطائرة والمالك، وخانة لموافقة السلطة حين تكون الموافقة ميدانية، ونوع الوحدة المعدّلة (هيكل أو محرك أو مروحة أو جهاز)، وبيان مطابقة يوقّعه من أدى العمل، وخانة الموافقة على الإعادة إلى الخدمة يوقّعها حامل تفويض الفحص (Inspection Authorization) أو محطة إصلاح مخوّلة، ووصف مفصّل للعمل يذكر البيانات المعتمدة ومراجعاتها وتغيّر الوزن والاتزان (Weight and balance).\n\nوحسب Appendix B في Part 43 يُسلَّم الأصل للمالك ليحفظه مع السجلات، وتُرسل نسخة إلى قسم تسجيل الطائرات في FAA (Aircraft Registration Branch) خلال مهلة قصيرة يحددها الملحق بعد الإعادة إلى الخدمة، لا إلى مكتب FAA المحلي. ويُدوَّن أيضاً قيد في سجل الطائرة يحيل إلى النموذج.",
+   "text_en": "FAA Form 337 is the record of a major repair or alteration, and advisory circular AC 43.9-1G explains how to complete it. It contains the identity of the aircraft and the owner; a block for the authority's approval when the approval is a field approval; the type of unit repaired or altered (airframe, engine, propeller or appliance); a conformity statement signed by the person who did the work; the approval for return to service block, signed by an Inspection Authorization holder or an authorized repair station; and a detailed description of the work that cites the approved data and its revisions and the change in weight and balance.\n\nUnder Appendix B to Part 43, the original is given to the owner to keep with the records, and a copy is sent to the FAA Aircraft Registration Branch within a short deadline, set by the appendix, after the return to service, not to the local FAA office. An entry referring to the form is also made in the aircraft's records."
   },
   {
    "type": "diagram",
    "diagram": "airworthiness_chain",
-   "caption": "التعديل الكبير المعتمد يُبقي الطائرة مطابقة لتصميم نوعها بعد تعديله، ونموذج 337 يوثّق هذه الحلقة في سلسلة الصلاحية."
+   "caption": "التعديل الكبير المعتمد يُبقي الطائرة مطابقة لتصميم نوعها بعد تعديله، ونموذج 337 يوثّق هذه الحلقة في سلسلة الصلاحية.",
+   "caption_en": "An approved major alteration keeps the aircraft conforming to its type design as altered, and Form 337 documents this link in the airworthiness chain."
   },
   {
    "type": "text",
    "heading": "شهادة النوع الإضافية",
-   "text": "شهادة النوع الإضافية موافقة من السلطة على تغيير كبير في تصميم النوع لطرازات محددة. حاملها يقدّم معها تعليمات استمرار الصلاحية (ICA)، وقد يضيف ملحقاً لدليل الطيران وبيانات وزن واتزان. وقبل التركيب تحقق من ثلاثة أمور: أن طراز الطائرة ورقمها التسلسلي ضمن نطاقها، وأن لديك إذناً من حاملها باستعمالها على هذه الطائرة، وأنها لا تتعارض مع شهادات إضافية أخرى مركّبة. ثم يُوثَّق التركيب عادة على نموذج 337 بالإحالة إليها.\n\nوفرّق بين هذا وتغيير يجريه حامل شهادة النوع نفسه: في الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حلّ جهاز GI 275 محل الأجهزة الاحتياطية الميكانيكية ضمن تصميم المصنّع. أما تغيير مماثل يطلبه مالك طائرة أقدم فتعديل يحتاج تصنيفه وبياناته المعتمدة."
+   "heading_en": "The Supplemental Type Certificate",
+   "text": "شهادة النوع الإضافية موافقة من السلطة على تغيير كبير في تصميم النوع لطرازات محددة. حاملها يقدّم معها تعليمات استمرار الصلاحية (ICA)، وقد يضيف ملحقاً لدليل الطيران وبيانات وزن واتزان. وقبل التركيب تحقق من ثلاثة أمور: أن طراز الطائرة ورقمها التسلسلي ضمن نطاقها، وأن لديك إذناً من حاملها باستعمالها على هذه الطائرة، وأنها لا تتعارض مع شهادات إضافية أخرى مركّبة. ثم يُوثَّق التركيب عادة على نموذج 337 بالإحالة إليها.\n\nوفرّق بين هذا وتغيير يجريه حامل شهادة النوع نفسه: في الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} حلّ جهاز GI 275 محل الأجهزة الاحتياطية الميكانيكية ضمن تصميم المصنّع. أما تغيير مماثل يطلبه مالك طائرة أقدم فتعديل يحتاج تصنيفه وبياناته المعتمدة.",
+   "text_en": "A Supplemental Type Certificate is an approval by the authority of a major change to the type design for specific models. Its holder provides Instructions for Continued Airworthiness (ICA) with it, and may add a flight manual supplement and weight and balance data. Before installation, check three things: that the aircraft's model and serial number are within its scope; that you have permission from its holder to use it on this aircraft; and that it does not conflict with other supplemental type certificates already installed. The installation is then usually documented on Form 337 with a reference to the certificate.\n\nDistinguish this from a change made by the type certificate holder itself: in aircraft delivered after {{fact:cockpit.gi275_after}}, the GI 275 unit replaced the mechanical standby instruments as part of the manufacturer's design. A similar change requested by the owner of an older aircraft, however, is an alteration that needs its own classification and approved data."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الأجهزة الاحتياطية الميكانيكية والجهاز الإلكتروني الذي حلّ محلها في الطائرات الأحدث",
+   "label_en": "Show in the cockpit: the mechanical standby instruments, and the electronic instrument that replaced them in newer aircraft",
    "panel": "nxi",
-   "hotspots": ["standby_2017_2022", "standby_gi275"]
+   "hotspots": [
+    "standby_2017_2022",
+    "standby_gi275"
+   ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قطع تمسها الإصلاحات والتعديلات الكبيرة غالباً",
-   "parts": ["wing_strut", "engine_io360", "propeller", "g1000_displays_gi275"],
+   "label_en": "Show on the aircraft: parts that major repairs and alterations often affect",
+   "parts": [
+    "wing_strut",
+    "engine_io360",
+    "propeller",
+    "g1000_displays_gi275"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "أهلية القطع",
-   "text": "التعديل الصحيح بقطعة غير مؤهلة يبقى خاطئاً. تشرح AC 20-62E كيف يتحقق المركِّب من أهلية القطعة: أن تكون منتَجة بموافقة السلطة، مثل موافقة تصنيع القطع (Parts Manufacturer Approval, PMA) أو أمر المعيار الفني TSO أو شهادة إنتاج، أو قطعة قياسية بمواصفة معروفة، وأن تكون مناسبة لهذا الطراز. والمسؤولية على من يركّبها. وإن كانت القطعة رخيصة على نحو غريب، أو بلا وثائق منشأ، أو عليها علامات معدّلة، فعاملها قطعة مشتبهاً بعدم اعتمادها (Suspected Unapproved Part): لا تركّبها، وأبلغ السلطة."
+   "heading_en": "Parts eligibility",
+   "text": "التعديل الصحيح بقطعة غير مؤهلة يبقى خاطئاً. تشرح AC 20-62E كيف يتحقق المركِّب من أهلية القطعة: أن تكون منتَجة بموافقة السلطة، مثل موافقة تصنيع القطع (Parts Manufacturer Approval, PMA) أو أمر المعيار الفني TSO أو شهادة إنتاج، أو قطعة قياسية بمواصفة معروفة، وأن تكون مناسبة لهذا الطراز. والمسؤولية على من يركّبها. وإن كانت القطعة رخيصة على نحو غريب، أو بلا وثائق منشأ، أو عليها علامات معدّلة، فعاملها قطعة مشتبهاً بعدم اعتمادها (Suspected Unapproved Part): لا تركّبها، وأبلغ السلطة.",
+   "text_en": "A correct alteration made with an ineligible part is still wrong. AC 20-62E explains how the installer verifies a part's eligibility: that it was produced under the authority's approval, such as a Parts Manufacturer Approval (PMA), a Technical Standard Order (TSO) or a production certificate, or is a standard part made to a known specification, and that it is suitable for this model. The responsibility lies with whoever installs it. If a part is unusually cheap, has no documents of origin, or carries altered markings, treat it as a Suspected Unapproved Part: do not install it, and report it to the authority."
   },
   {
    "type": "steps",
    "title": "مسار تعديل كبير على 172S",
+   "title_en": "The path of a major alteration on a 172S",
    "items": [
     "صنّف العمل بالتعريف وبأمثلة Appendix A، وإن شككت فاستشر السلطة قبل البدء.",
     "حدد البيانات المعتمدة: شهادة إضافية مع إذن حاملها، أو موافقة ميدانية، أو بيانات معتمدة أخرى.",
@@ -74,34 +107,52 @@
     "نفّذ العمل وفق البيانات، ثم حدّث الوزن والاتزان، وأضف ملحق دليل الطيران وتعليمات استمرار الصلاحية إن وُجدت.",
     "أكمل نموذج 337: يوقّع منفّذ العمل بيان المطابقة، ويفحص حامل تفويض الفحص العمل ويوقّع الإعادة إلى الخدمة.",
     "دوّن القيد في السجل، وسلّم الأصل للمالك، وأرسل النسخة إلى السلطة في موعدها."
+   ],
+   "items_en": [
+    "Classify the work by the definition and the examples in Appendix A; if in doubt, consult the authority before starting.",
+    "Identify the approved data: a supplemental type certificate with its holder's permission, a field approval, or other approved data.",
+    "Verify the eligibility of every part and its documents.",
+    "Do the work in accordance with the data, then update the weight and balance, and add the flight manual supplement and the Instructions for Continued Airworthiness, if there are any.",
+    "Complete Form 337: the person who did the work signs the conformity statement, and the Inspection Authorization holder inspects the work and signs the approval for return to service.",
+    "Make the entry in the records, give the original to the owner, and send the copy to the authority on time."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تعديل كبير بلا بيانات معتمدة",
-   "text": "التعديل الكبير بلا بيانات معتمدة يجعل الطائرة غير مطابقة لتصميم نوعها، فلا تكون صالحة للطيران. وإن كان العمل قد يغيّر خصائص الطيران تغييراً ملموساً، فلا تحمل الطائرة ركاباً قبل رحلة اختبار يدوّنها طيار مؤهل في السجلات."
+   "title_en": "No major alteration without approved data",
+   "text": "التعديل الكبير بلا بيانات معتمدة يجعل الطائرة غير مطابقة لتصميم نوعها، فلا تكون صالحة للطيران. وإن كان العمل قد يغيّر خصائص الطيران تغييراً ملموساً، فلا تحمل الطائرة ركاباً قبل رحلة اختبار يدوّنها طيار مؤهل في السجلات.",
+   "text_en": "A major alteration without approved data leaves the aircraft not conforming to its type design, so it is not airworthy. And if the work may have appreciably changed the flight characteristics, the aircraft may not carry passengers until after a test flight that a qualified pilot logs in the records."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: تسمية العمل الكبير «بسيطاً» لتجنب الأوراق.\n\nثانياً: طلب الموافقة الميدانية بعد انتهاء العمل.\n\nثالثاً: تركيب شهادة إضافية على طراز خارج نطاقها، أو دون إذن حاملها.\n\nرابعاً: نسيان تحديث الوزن والاتزان أو إضافة ملحق دليل الطيران.\n\nخامساً: الثقة بقطعة لأن البائع «معروف» دون وثائق."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: تسمية العمل الكبير «بسيطاً» لتجنب الأوراق.\n\nثانياً: طلب الموافقة الميدانية بعد انتهاء العمل.\n\nثالثاً: تركيب شهادة إضافية على طراز خارج نطاقها، أو دون إذن حاملها.\n\nرابعاً: نسيان تحديث الوزن والاتزان أو إضافة ملحق دليل الطيران.\n\nخامساً: الثقة بقطعة لأن البائع «معروف» دون وثائق.",
+   "text_en": "First: calling major work “minor” to avoid the paperwork.\n\nSecond: requesting a field approval after the work is finished.\n\nThird: installing a supplemental type certificate on a model outside its scope, or without its holder's permission.\n\nFourth: forgetting to update the weight and balance or to add the flight manual supplement.\n\nFifth: trusting a part, without documents, because the seller is “well known.”"
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "نموذج 337 وإجراءاته من نظام FAA. سلطة الطيران المدني العراقية قد تستعمل نموذجاً وإجراءً مختلفين لاعتماد الإصلاح والتعديل الكبير، وقد تطلب موافقتها المسبقة، فارجع إليها قبل أي عمل."
+   "title_en": "Outside the United States",
+   "text": "نموذج 337 وإجراءاته من نظام FAA. سلطة الطيران المدني العراقية قد تستعمل نموذجاً وإجراءً مختلفين لاعتماد الإصلاح والتعديل الكبير، وقد تطلب موافقتها المسبقة، فارجع إليها قبل أي عمل.",
+   "text_en": "Form 337 and its procedures come from the FAA system. The Iraqi Civil Aviation Authority may use a different form and procedure for approving major repairs and alterations, and may require its prior approval, so refer to it before doing any work."
   },
   {
    "type": "check",
    "q_ar": "مالك يقول إن فني صيانة ركّب له جهازاً بموجب شهادة نوع إضافية، ووقّع قيداً في السجل فقط. ما الناقص إن كان التركيب تعديلاً كبيراً؟",
-   "a_ar": "نموذج 337 يحيل إلى الشهادة الإضافية، وتوقيع حامل تفويض فحص أو محطة إصلاح مخوّلة على الإعادة إلى الخدمة، وتحديث الوزن والاتزان، وإضافة ملحق دليل الطيران إن وُجد، وإرسال النسخة إلى السلطة."
+   "q_en": "An owner says a mechanic installed an appliance for him under a Supplemental Type Certificate and signed only an entry in the records. What is missing if the installation is a major alteration?",
+   "a_ar": "نموذج 337 يحيل إلى الشهادة الإضافية، وتوقيع حامل تفويض فحص أو محطة إصلاح مخوّلة على الإعادة إلى الخدمة، وتحديث الوزن والاتزان، وإضافة ملحق دليل الطيران إن وُجد، وإرسال النسخة إلى السلطة.",
+   "a_en": "A Form 337 that refers to the supplemental type certificate; the signature of an Inspection Authorization holder or an authorized repair station on the return to service; the updated weight and balance; the flight manual supplement, if there is one; and sending the copy to the authority."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "التعريف يحدد إن كان العمل كبيراً، والعمل الكبير يحتاج بيانات معتمدة قبل البدء، ونموذج 337 يوثقه بتوقيع المنفّذ وتوقيع حامل تفويض الفحص، والشهادة الإضافية تُستعمل في نطاقها وبإذن حاملها، والقطعة لا تُركَّب قبل التأكد من أهليتها."
+   "heading_en": "Summary",
+   "text": "التعريف يحدد إن كان العمل كبيراً، والعمل الكبير يحتاج بيانات معتمدة قبل البدء، ونموذج 337 يوثقه بتوقيع المنفّذ وتوقيع حامل تفويض الفحص، والشهادة الإضافية تُستعمل في نطاقها وبإذن حاملها، والقطعة لا تُركَّب قبل التأكد من أهليتها.",
+   "text_en": "The definition determines whether work is major; major work needs approved data before it starts; Form 337 documents it with the signature of the person who did the work and that of the Inspection Authorization holder; a supplemental type certificate is used within its scope and with its holder's permission; and a part is not installed until its eligibility has been confirmed."
   }
  ],
  "key_terms": [
@@ -121,70 +172,130 @@
  "facts_used": [
   "cockpit.gi275_after"
  ],
- "parts": ["wing_strut", "engine_io360", "propeller", "g1000_displays_gi275"],
- "cockpit": ["standby_2017_2022", "standby_gi275"],
+ "parts": [
+  "wing_strut",
+  "engine_io360",
+  "propeller",
+  "g1000_displays_gi275"
+ ],
+ "cockpit": [
+  "standby_2017_2022",
+  "standby_gi275"
+ ],
  "quiz": [
   {
    "q_ar": "ما المعيار الأساسي لتصنيف إصلاح بأنه كبير؟",
+   "q_en": "What is the basic criterion for classifying a repair as major?",
    "choices_ar": [
     "تكلفة العمل العالية",
     "طول مدة بقاء الطائرة في الهنجر",
     "أنه لو نُفّذ خطأً قد يؤثر تأثيراً ملموساً في الوزن أو الاتزان أو المتانة أو الأداء أو خصائص الطيران",
     "عدد الفنيين الذين شاركوا فيه"
    ],
+   "choices_en": [
+    "The high cost of the work",
+    "How long the aircraft stays in the hangar",
+    "That, if improperly done, it might appreciably affect weight, balance, strength, performance or flight characteristics",
+    "The number of technicians who took part in it"
+   ],
    "answer": 2,
-   "explain_ar": "التصنيف يقوم على أثر العمل في صفات الصلاحية، أو على أنه لا يُنجز بعمليات بسيطة وممارسات مقبولة. التكلفة والمدة وعدد العاملين لا تدخل في التعريف."
+   "explain_ar": "التصنيف يقوم على أثر العمل في صفات الصلاحية، أو على أنه لا يُنجز بعمليات بسيطة وممارسات مقبولة. التكلفة والمدة وعدد العاملين لا تدخل في التعريف.",
+   "explain_en": "The classification rests on the work's effect on the qualities affecting airworthiness, or on the fact that it cannot be done by elementary operations and accepted practices. Cost, duration and the number of workers are not part of the definition."
   },
   {
    "q_ar": "فني صيانة مستقل بتأهيلي الهيكل والمحرك أنجز تعديلاً كبيراً وفق شهادة نوع إضافية. من يوقّع الموافقة على الإعادة إلى الخدمة في نموذج 337؟",
+   "q_en": "An independent mechanic with airframe and powerplant ratings completed a major alteration in accordance with a Supplemental Type Certificate. Who signs the approval for return to service on Form 337?",
    "choices_ar": [
     "حامل تفويض فحص",
     "الفني نفسه لأنه أدى العمل",
     "مالك الطائرة",
     "بائع القطعة"
    ],
+   "choices_en": [
+    "An Inspection Authorization holder",
+    "The mechanic, because they did the work",
+    "The aircraft owner",
+    "The seller of the part"
+   ],
    "answer": 0,
-   "explain_ar": "الفني يوقّع بيان المطابقة لأنه أدى العمل، لكن الإعادة إلى الخدمة بعد عمل كبير تحتاج حامل تفويض فحص، أو محطة إصلاح مخوّلة إن كانت هي المنفّذة."
+   "explain_ar": "الفني يوقّع بيان المطابقة لأنه أدى العمل، لكن الإعادة إلى الخدمة بعد عمل كبير تحتاج حامل تفويض فحص، أو محطة إصلاح مخوّلة إن كانت هي المنفّذة.",
+   "explain_en": "The mechanic signs the conformity statement because they did the work, but the return to service after major work requires an Inspection Authorization holder, or an authorized repair station if the station did the work."
   },
   {
    "q_ar": "مالك يريد تركيب قطعة بموجب شهادة نوع إضافية اشترى وثائقها. ما الذي تتحقق منه قبل العمل؟",
+   "q_en": "An owner wants to install a part under a Supplemental Type Certificate whose documents he bought. What do you check before the work?",
    "choices_ar": [
     "أن سعر القطعة مناسب",
     "أن طياراً جربها في طائرة أخرى",
     "أن لونها يناسب لوحة العدادات",
     "أن الطراز والرقم التسلسلي ضمن نطاق الشهادة، وأن لديه إذن حاملها، وأنها لا تتعارض مع تعديلات أخرى"
    ],
+   "choices_en": [
+    "That the part's price is reasonable",
+    "That a pilot has tried it on another aircraft",
+    "That its color suits the instrument panel",
+    "That the model and serial number are within the certificate's scope, that he has its holder's permission, and that it does not conflict with other alterations"
+   ],
    "answer": 3,
-   "explain_ar": "الشهادة الإضافية موافقة لطرازات محددة، واستعمالها يحتاج إذن حاملها، وقد تتعارض مع شهادة أخرى مركّبة. بقية الخيارات لا تمس الصلاحية."
+   "explain_ar": "الشهادة الإضافية موافقة لطرازات محددة، واستعمالها يحتاج إذن حاملها، وقد تتعارض مع شهادة أخرى مركّبة. بقية الخيارات لا تمس الصلاحية.",
+   "explain_en": "A supplemental type certificate is an approval for specific models, using it requires its holder's permission, and it may conflict with another installed certificate. The other options have nothing to do with airworthiness."
   },
   {
    "q_ar": "عُرضت عليك قطعة رخيصة جداً بلا وثائق منشأ، وعليها علامات تبدو معدّلة. ما التصرف الصحيح؟",
+   "q_en": "You are offered a very cheap part with no documents of origin, carrying markings that appear to have been altered. What is the correct action?",
    "choices_ar": [
     "تركيبها إن بدت مطابقة بالعين",
     "عدم تركيبها ومعاملتها قطعة مشتبهاً بعدم اعتمادها وإبلاغ السلطة",
     "تركيبها مؤقتاً حتى تصل الوثائق",
     "إعادة طلائها لإخفاء العلامات ثم تركيبها"
    ],
+   "choices_en": [
+    "Install it if it looks right to the eye",
+    "Do not install it; treat it as a suspected unapproved part and report it to the authority",
+    "Install it temporarily until the documents arrive",
+    "Repaint it to hide the markings, then install it"
+   ],
    "answer": 1,
-   "explain_ar": "مسؤولية الأهلية على من يركّب القطعة. غياب الوثائق والعلامات المعدّلة من دلائل القطعة المشتبه بعدم اعتمادها، والتركيب المؤقت لا يغيّر شيئاً."
+   "explain_ar": "مسؤولية الأهلية على من يركّب القطعة. غياب الوثائق والعلامات المعدّلة من دلائل القطعة المشتبه بعدم اعتمادها، والتركيب المؤقت لا يغيّر شيئاً.",
+   "explain_en": "Responsibility for eligibility lies with whoever installs the part. Missing documents and altered markings are signs of a suspected unapproved part, and a temporary installation changes nothing."
   },
   {
    "q_ar": "متى تُطلب الموافقة الميدانية من مفتش السلطة؟",
+   "q_en": "When is a field approval requested from an authority inspector?",
    "choices_ar": [
     "بعد انتهاء العمل وقبل الرحلة الأولى",
     "لكل عمل من أعمال الصيانة الوقائية",
     "قبل بدء العمل الكبير حين لا توجد بيانات معتمدة جاهزة له",
     "عند كل فحص سنوي"
    ],
+   "choices_en": [
+    "After the work is finished and before the first flight",
+    "For every preventive maintenance task",
+    "Before starting major work, when no ready-made approved data exists for it",
+    "At every annual inspection"
+   ],
    "answer": 2,
-   "explain_ar": "الموافقة الميدانية اعتماد للبيانات، والبيانات تُعتمد قبل التنفيذ. طلبها بعد العمل خطأ شائع قد ينتهي بإعادة العمل."
+   "explain_ar": "الموافقة الميدانية اعتماد للبيانات، والبيانات تُعتمد قبل التنفيذ. طلبها بعد العمل خطأ شائع قد ينتهي بإعادة العمل.",
+   "explain_en": "A field approval is an approval of the data, and data is approved before the work is done. Requesting it after the work is a common mistake that can end with the work being redone."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "AC43.9-1G", "loc": ""},
-  {"id": "AC20-62E", "loc": ""},
-  {"id": "CAP172S", "loc": ""}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AC43.9-1G",
+   "loc": ""
+  },
+  {
+   "id": "AC20-62E",
+   "loc": ""
+  },
+  {
+   "id": "CAP172S",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",

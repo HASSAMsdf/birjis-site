@@ -27,13 +27,18 @@
       "properties": { "nxi": { "type": "string", "pattern": "^[a-z0-9_]+$" }, "classic": { "type": "string", "pattern": "^[a-z0-9_]+$" } }
      },
      "phase_ar": { "type": "string", "minLength": 1 },
-     "step_ar": { "type": "string", "minLength": 1 }
+     "phase_en": { "type": "string", "minLength": 1 },
+     "step_ar": { "type": "string", "minLength": 1 },
+     "step_en": { "type": "string", "minLength": 1 }
     }
    }
   },
   "sim_intro_ar": { "type": "string", "minLength": 1 },
+  "sim_intro_en": { "type": "string", "minLength": 1 },
   "sim_realign_ar": { "type": "string", "minLength": 1 },
+  "sim_realign_en": { "type": "string", "minLength": 1 },
   "fail_intro_ar": { "type": "string", "minLength": 1 },
+  "fail_intro_en": { "type": "string", "minLength": 1 },
   "failures": {
    "type": "object",
    "additionalProperties": false,
@@ -46,6 +51,6 @@
   }
  },
  "definitions": {
-  "failure": { "type": "object", "additionalProperties": false, "required": ["effect_ar"], "properties": { "effect_ar": { "type": "string", "minLength": 1 } } }
+  "failure": { "type": "object", "additionalProperties": false, "required": ["effect_ar"], "properties": { "effect_ar": { "type": "string", "minLength": 1 }, "effect_en": { "type": "string", "minLength": 1 } } }
  }
 }

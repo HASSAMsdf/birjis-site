@@ -7,8 +7,11 @@
  "name_ar": "غطاء تعبئة الوقود المهوّى",
  "name_en": "Vented fuel filler cap",
  "function_ar": "غطاء يغلق فتحة تعبئة الخزان في أعلى الجناح، يمنع دخول الماء ويسمح بدخول الهواء مكان الوقود المستهلك.",
+ "function_en": "A cap that closes the tank filler opening on top of the wing, keeps water out, and lets air in to take the place of the fuel that is used.",
  "description_ar": "غطاء تعبئة الوقود المهوّى (Vented fuel filler cap, ATA 28) يُركّب على فتحة التعبئة في أعلى كل جناح، ويؤدي عملين متعاكسين في الظاهر: يحكم إغلاق الخزان كي لا يدخله ماء المطر أو الغسيل، ويترك للهواء طريقاً صغيراً يدخل منه مكان الوقود الذي يستهلكه المحرك. فلو انسدت التهوية كلها لانخفض الضغط داخل الخزان فقل تدفق الوقود. ويعمل الغطاء مع خط التهوية تحت الجناح، فهما طريقا الهواء إلى الخزانين في 172S. وتحت الغطاء في عنق التعبئة علامة للتعبئة المخفضة؛ إن عُبئ الخزان حتى أسفلها فالقابل للاستعمال {{fact:fuel.reduced_usable_per_tank}} في كل خزان، حسب دليل المعلومات. وللغطاء مانع تسرب مطاطي وآلية قفل، والمانع المتصلب أو المتشقق طريق معروف لدخول الماء إلى الخزان والطائرة واقفة تحت المطر. ويذكر كتاب هيكل الطائرة في فصل نظام الوقود احتياطات التزود: ربط الطائرة وفوهة التعبئة كهربائياً قبل فتح الغطاء، وإبعاد مصادر الشرر. مثال من الساحة: غطاء تُرك غير مقفل بعد التزود، فسحب الضغط المنخفض فوق الجناح الوقود منه أثناء الطيران وظهر أثره خطاً على القشرة العلوية.",
+ "description_en": "The vented fuel filler cap (ATA 28) fits the filler opening on top of each wing and does two jobs that seem opposite: it seals the tank tightly so rainwater or wash water cannot get in, and it leaves a small path for air to enter in place of the fuel the engine uses. If all the venting were blocked, the pressure inside the tank would drop and fuel flow would decrease. The cap works together with the vent line under the wing; the two are the air paths to the two tanks on the 172S. Under the cap, in the filler neck, there is a reduced fill indicator; if the tank is filled to the bottom of it, the usable fuel is {{fact:fuel.reduced_usable_per_tank}} in each tank, according to the Information Manual. The cap has a rubber seal and a locking mechanism, and a hardened or cracked seal is a well-known way for water to get into the tank while the airplane is parked in the rain. The Airframe Handbook, in its chapter on the fuel system, lists refueling precautions: electrically bonding the airplane and the fuel nozzle before opening the cap, and keeping sources of sparks away. A flight line example: a cap was left unlocked after refueling, and the low pressure over the wing drew fuel out through it in flight, leaving a streak on the upper skin.",
  "location_ar": "في أعلى كل جناح فوق الخزان، قرب جسم الطائرة، ويُوصل إليه بالوقوف على درجة أو سلم.",
+ "location_en": "On top of each wing above the tank, near the fuselage; it is reached by standing on a step or a ladder.",
  "mesh_nodes": [
   "fuel_filler_cap"
  ],
@@ -36,10 +39,22 @@
   "افحص عنق التعبئة وعلامة التعبئة المخفضة وحالة اللوحة الإرشادية لنوع الوقود والسعة قرب الفتحة.",
   "إن وُجد ماء في العينات بعد المطر بشكل متكرر فابدأ بفحص مانعات الأغطية."
  ],
+ "inspection_en": [
+  "Inspect the rubber seal: cracking, hardening or distortion means replacing it with the approved type, because it is the first barrier against water.",
+  "Inspect the locking mechanism and the cap's chain, if there is one, and make sure the cap closes tightly without looseness and does not open from vibration.",
+  "Make sure the vent passage in the cap is clean and not blocked by paint or dirt, by the method the maintenance manual specifies.",
+  "Inspect the filler neck, the reduced fill indicator, and the condition of the fuel grade and capacity placard near the opening.",
+  "If water keeps showing up in the samples after rain, start by inspecting the cap seals."
+ ],
  "pilot_notes_ar": [
   "بعد النظر في الخزان أو التزود أحكم الغطاء واقفله، وجرّبه بيدك؛ الغطاء غير المقفل قد يسحب الوقود من الخزان في الطيران.",
   "إن عبأت حتى علامة التعبئة المخفضة فاحسب {{fact:fuel.reduced_usable_per_tank}} قابلة للاستعمال في كل خزان، واضبط مجمّع الوقود على {{fact:fuel.totalizer_preset_reduced}} حسب CAP.",
   "عند التزود تأكد من ربط الطائرة بالأرض كهربائياً قبل فتح الغطاء، ومن نوع الوقود المكتوب على اللوحة الإرشادية."
+ ],
+ "pilot_notes_en": [
+  "After looking into the tank or refueling, close and lock the cap and test it by hand; an unlocked cap can draw fuel out of the tank in flight.",
+  "If you filled to the reduced fill indicator, count on {{fact:fuel.reduced_usable_per_tank}} of usable fuel in each tank, and set the fuel totalizer to {{fact:fuel.totalizer_preset_reduced}}, according to Civil Air Patrol (CAP) documents.",
+  "When refueling, make sure the airplane is electrically grounded before opening the cap, and check the fuel grade written on the placard."
  ],
  "related": [
   "fuel_tank",

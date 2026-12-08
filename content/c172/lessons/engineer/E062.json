@@ -6,7 +6,11 @@
  "order": 62,
  "title_ar": "تنبيهات شوكة العجلة الأمامية وأنبوب التوجيه",
  "title_en": "Nose gear fork and steering tube alerts",
- "ata": ["32", "32-20", "32-50"],
+ "ata": [
+  "32",
+  "32-20",
+  "32-50"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,37 +19,60 @@
   "أن يطبّق خطوات التحقق من انطباق تنبيه على طائرة معينة وتوثيق النتيجة.",
   "أن يخطط فحصاً مركّزاً للشوكة ومنطقة التوجيه، ويبلّغ عن أي عيب يجده."
  ],
+ "objectives_en": [
+  "Describe the location of the nose gear fork and the loads acting on it, and why it cracks.",
+  "Distinguish the types of alert documents and how binding each one is in the FAA model.",
+  "Apply the steps for verifying whether an alert applies to a particular airplane and documenting the result.",
+  "Plan a focused inspection of the fork and the steering area, and report any defect found."
+ ],
  "summary_ar": "شوكة العجلة الأمامية في سيسنا 172 وأحمالها ومواضع تشققها، وما ذكره بحث سابق عن تنبيهات أسترالية وكندية تخص الشوكات وأنبوب التوجيه، وكيف يتعامل المهندس مع التنبيهات: الانطباق، والفحص المركّز، والتوثيق، والإبلاغ.",
+ "summary_en": "The nose gear fork of the Cessna 172, its loads and where it cracks, what earlier research found about Australian and Canadian alerts concerning the forks and the steering tube, and how the engineer handles alerts: applicability, focused inspection, documentation and reporting.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الفحص قبل الرحلة لاحظ طالب طيار خطاً رفيعاً من الصدأ على شوكة العجلة الأمامية قرب موضع المحور. بدا أثر طلاء، لكنه كان شقاً. الشوكة تحمل نصيبها من وزن الطائرة، وتتلقى صدمات الهبوط على العجلة الأمامية، والقوى الجانبية في الانعطاف والسحب. وحين تنكسر يسقط الأنف، وقد تضرب المروحة الأرض. لذلك تنشر سلطات الطيران تنبيهات عن هذه المنطقة، والمهندس يحتاج أن يعرف كيف يقرأها ويطبّقها."
+   "heading_en": "Why it matters",
+   "text": "في الفحص قبل الرحلة لاحظ طالب طيار خطاً رفيعاً من الصدأ على شوكة العجلة الأمامية قرب موضع المحور. بدا أثر طلاء، لكنه كان شقاً. الشوكة تحمل نصيبها من وزن الطائرة، وتتلقى صدمات الهبوط على العجلة الأمامية، والقوى الجانبية في الانعطاف والسحب. وحين تنكسر يسقط الأنف، وقد تضرب المروحة الأرض. لذلك تنشر سلطات الطيران تنبيهات عن هذه المنطقة، والمهندس يحتاج أن يعرف كيف يقرأها ويطبّقها.",
+   "text_en": "During the preflight inspection, a student pilot noticed a thin line of rust on the nose gear fork near the axle. It looked like a paint mark, but it was a crack. The fork carries its share of the airplane's weight, takes the landing impacts on the nosewheel, and takes the side forces of turning and towing. When it breaks, the nose drops and the propeller may strike the ground. That is why aviation authorities publish alerts about this area, and the engineer needs to know how to read and apply them."
   },
   {
    "type": "text",
    "heading": "الشوكة وما حولها",
-   "text": "تُثبت العجلة الأمامية على محور بين ذراعي الشوكة، والشوكة في أسفل الجزء المنزلق من الدعامة الممتصة للصدمات (Shock strut, ATA 32). يصلها ذراع منع الدوران (Torque link, ATA 32) بالجزء العلوي فيُبقيها في اتجاه الدعامة وينقل إليها التوجيه، ومعها نابض التوجيه ومخمد الاهتزاز كما في الدرس E057.\n\nالأحمال على الشوكة ثلاثة: رأسي من الوزن والهبوط، وجانبي من الانعطاف والرياح المستعرضة والسحب، ومتكرر من الاهتزاز والحفر. الحمل المتكرر هو ما يصنع التعب المعدني (Metal fatigue, ATA 51): شق صغير يبدأ عند تركيز إجهاد، كزاوية حادة أو حفرة تآكل أو خدش، ثم ينمو مع كل تحميل حتى ينكسر ما بقي من المعدن. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن فحص جهاز الهبوط يركّز على هذه الشقوق والتآكل والتشوه."
+   "heading_en": "The fork and its surroundings",
+   "text": "تُثبت العجلة الأمامية على محور بين ذراعي الشوكة، والشوكة في أسفل الجزء المنزلق من الدعامة الممتصة للصدمات (Shock strut, ATA 32). يصلها ذراع منع الدوران (Torque link, ATA 32) بالجزء العلوي فيُبقيها في اتجاه الدعامة وينقل إليها التوجيه، ومعها نابض التوجيه ومخمد الاهتزاز كما في الدرس E057.\n\nالأحمال على الشوكة ثلاثة: رأسي من الوزن والهبوط، وجانبي من الانعطاف والرياح المستعرضة والسحب، ومتكرر من الاهتزاز والحفر. الحمل المتكرر هو ما يصنع التعب المعدني (Metal fatigue, ATA 51): شق صغير يبدأ عند تركيز إجهاد، كزاوية حادة أو حفرة تآكل أو خدش، ثم ينمو مع كل تحميل حتى ينكسر ما بقي من المعدن. ويشرح كتاب هيكل الطائرة في فصله الثالث عشر أن فحص جهاز الهبوط يركّز على هذه الشقوق والتآكل والتشوه.",
+   "text_en": "The nosewheel is mounted on an axle between the two arms of the fork, and the fork is at the bottom of the sliding part of the shock strut (ATA 32). The torque link connects it to the upper part, keeping it aligned with the strut and passing the steering to it, and the steering bungee and the shimmy damper work with it, as in lesson E057.\n\nThere are three kinds of load on the fork: vertical, from the weight and the landing; lateral, from turning, crosswinds and towing; and repeated, from vibration and potholes. The repeated load is what produces metal fatigue (ATA 51): a small crack starts at a stress concentration, such as a sharp corner, a corrosion pit or a scratch, then grows with every loading until the remaining metal breaks. The thirteenth chapter of the Airframe Handbook explains that landing gear inspection focuses on these cracks, on corrosion and on deformation."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: شوكة العجلة الأمامية والدعامة ووصلات التوجيه",
-   "parts": ["nose_gear_fork", "nose_gear_strut", "nose_wheel_tire", "steering_bungee", "shimmy_damper"],
+   "label_en": "Show on the airplane: the nose gear fork, the strut and the steering linkage",
+   "parts": [
+    "nose_gear_fork",
+    "nose_gear_strut",
+    "nose_wheel_tire",
+    "steering_bungee",
+    "shimmy_damper"
+   ],
    "mode": "explode"
   },
   {
    "type": "text",
    "heading": "ماذا تقول التنبيهات؟",
-   "text": "ذكر بحث سابق، قيد التحقق، وثيقتين تخصان هذه المنطقة. الأولى نشرة صلاحية (Airworthiness Bulletin, ATA 05) من سلطة سلامة الطيران المدني الأسترالية عن شوكات العجلة الأمامية في طائرات سيسنا ذات المحرك الواحد. والثانية تنبيه صعوبات خدمة من هيئة النقل الكندية عن أنبوب التوجيه في طرازات سيسنا 150 و172 و175.\n\nلم نتحقق بعد من نص أي منهما، ولا من الطرازات والأرقام التسلسلية التي تشملها، ولا من نوع العيب أو الفحص الموصى به؛ لذلك لا يذكر هذا الدرس تفاصيلهما. وأي رقم قطعة أو موضع أو حد فحص يُؤخذ من نص الوثيقة نفسها ومن كتالوج القطع ودليل الصيانة. المهم هنا الطريقة التي تتعامل بها مع وثيقة كهذه."
+   "heading_en": "What do the alerts say?",
+   "text": "ذكر بحث سابق، قيد التحقق، وثيقتين تخصان هذه المنطقة. الأولى نشرة صلاحية (Airworthiness Bulletin, ATA 05) من سلطة سلامة الطيران المدني الأسترالية عن شوكات العجلة الأمامية في طائرات سيسنا ذات المحرك الواحد. والثانية تنبيه صعوبات خدمة من هيئة النقل الكندية عن أنبوب التوجيه في طرازات سيسنا 150 و172 و175.\n\nلم نتحقق بعد من نص أي منهما، ولا من الطرازات والأرقام التسلسلية التي تشملها، ولا من نوع العيب أو الفحص الموصى به؛ لذلك لا يذكر هذا الدرس تفاصيلهما. وأي رقم قطعة أو موضع أو حد فحص يُؤخذ من نص الوثيقة نفسها ومن كتالوج القطع ودليل الصيانة. المهم هنا الطريقة التي تتعامل بها مع وثيقة كهذه.",
+   "text_en": "Earlier research, still being verified, cited two documents concerning this area. The first is an airworthiness bulletin (ATA 05) from Australia's Civil Aviation Safety Authority about the nose gear forks of single-engine Cessna airplanes. The second is a service difficulty alert from Transport Canada about the steering tube in Cessna 150, 172 and 175 models.\n\nWe have not yet verified the text of either document, nor the models and serial numbers they cover, nor the type of defect or the recommended inspection; that is why this lesson does not give their details. Any part number, location or inspection limit is taken from the text of the document itself and from the parts catalog and the maintenance manual. What matters here is the method you use to handle a document like this."
   },
   {
    "type": "text",
    "heading": "ما مدى إلزام كل وثيقة؟",
-   "text": "في نموذج FAA: توجيه صلاحية الطيران (Airworthiness Directive) ملزم للطائرات التي يشملها. ونشرة الخدمة (Service Bulletin) من المصنّع توصية للتشغيل الخاص، إلا إذا جعلها توجيه صلاحية أو برنامج صيانة معتمد إلزامية. ونشرة معلومات الصلاحية الخاصة (SAIB) إرشادية غير ملزمة. أما نشرة سلطة أجنبية أو تنبيه صعوبات خدمة فمعلومات وتوصيات لا تُلزم طائرة مسجلة في دولة أخرى، لكنها تخبرك بما وجده غيرك على الطراز نفسه.\n\nوما ليس إلزامياً لا يعني أنه يُهمل. إن وصف تنبيه شقوقاً في قطعة موجودة على طائرتك، فإدراج فحصها في برنامج الفحص قرار مهني سليم. والمرجع في الإلزام سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، وقد تختلف عن نموذج FAA."
+   "heading_en": "How binding is each document?",
+   "text": "في نموذج FAA: توجيه صلاحية الطيران (Airworthiness Directive) ملزم للطائرات التي يشملها. ونشرة الخدمة (Service Bulletin) من المصنّع توصية للتشغيل الخاص، إلا إذا جعلها توجيه صلاحية أو برنامج صيانة معتمد إلزامية. ونشرة معلومات الصلاحية الخاصة (SAIB) إرشادية غير ملزمة. أما نشرة سلطة أجنبية أو تنبيه صعوبات خدمة فمعلومات وتوصيات لا تُلزم طائرة مسجلة في دولة أخرى، لكنها تخبرك بما وجده غيرك على الطراز نفسه.\n\nوما ليس إلزامياً لا يعني أنه يُهمل. إن وصف تنبيه شقوقاً في قطعة موجودة على طائرتك، فإدراج فحصها في برنامج الفحص قرار مهني سليم. والمرجع في الإلزام سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، وقد تختلف عن نموذج FAA.",
+   "text_en": "In the FAA model, an airworthiness directive is binding on the airplanes it covers. For airplanes in private (non-commercial) operation, a manufacturer's service bulletin is a recommendation, unless an airworthiness directive or an approved maintenance program makes it mandatory. A Special Airworthiness Information Bulletin (SAIB) is advisory and not binding. A bulletin from a foreign authority, or a service difficulty alert, provides information and recommendations that do not bind an airplane registered in another country, but it tells you what others have found on the same model.\n\nNot being mandatory does not mean it can be ignored. If an alert describes cracks in a part that exists on your airplane, adding that part's inspection to the inspection program is a sound professional decision. The final reference on what is mandatory is the local aviation authority, such as the Iraqi Civil Aviation Authority, and its rules may differ from the FAA model."
   },
   {
    "type": "steps",
    "title": "التعامل مع وثيقة تنبيه",
+   "title_en": "Handling an alert document",
    "items": [
     "اقرأ الوثيقة كاملة من مصدرها الرسمي، ودوّن رقمها وتاريخها ومراجعتها.",
     "حدد قابلية التطبيق (Effectivity, ATA 20): الطراز، والأرقام التسلسلية، وأرقام القطع المعنية، وقارنها بطائرتك وسجلاتها.",
@@ -53,101 +80,191 @@
     "خطط الفحص بالطريقة التي تحددها الوثيقة أو الدليل: التنظيف، والنظر بالعدسة والإضاءة، ثم الفحص غير الإتلافي (NDI, ATA 51) المناسب لمادة القطعة.",
     "سجّل في سجل الصيانة (Maintenance record) ما فحصته ونتيجته، أو سبب عدم الانطباق.",
     "أبلغ عن أي عيب تجده بالطريقة المعتمدة لدى سلطتك والمصنّع؛ تقرير صعوبات الخدمة (Service difficulty report, ATA 05) هو ما تُبنى عليه التنبيهات القادمة."
+   ],
+   "items_en": [
+    "Read the whole document from its official source, and note its number, date and revision.",
+    "Determine the effectivity (ATA 20): the model, the serial numbers and the part numbers concerned, and compare them with your airplane and its records.",
+    "Find out whether an airworthiness directive or a manufacturer's service bulletin has been issued on the subject, because those carry the approved procedure and limits.",
+    "Plan the inspection by the method the document or the manual specifies: cleaning, a visual check with a magnifying glass and good lighting, then the nondestructive inspection (NDI, ATA 51) suited to the part's material.",
+    "Record in the maintenance record what you inspected and the result, or the reason the document does not apply.",
+    "Report any defect you find through the channel approved by your authority and the manufacturer; the service difficulty report is what future alerts are built on."
    ]
   },
   {
    "type": "text",
    "heading": "فحص مركّز للشوكة ومنطقة التوجيه",
-   "text": "حتى دون تنبيه، تستحق هذه المنطقة نظرة دقيقة في كل فحص سنوي وفحص 100 ساعة. نظّف الشوكة أولاً؛ الطين والشحم يخفيان الشقوق. ابحث عند ثقوب المحور، وعند عروات ذراع منع الدوران، وحيث ينتقل المقطع من سميك إلى رقيق، وعلى الحواف. خط رفيع من الصدأ أو تشقق في الطلاء يمتد في اتجاه واحد علامة تستحق الفحص غير الإتلافي.\n\nوافحص التآكل تحت الطلاء، والتشوه، واستطالة ثقوب المسامير، وآثار الاصطدام بالمصدّات التي تدل على سحب تجاوز حد الانعطاف. وفي منطقة التوجيه افحص الوصلات والمصدّات وكل أنبوب أو طوق ينقل التوجيه، وقارن ما تراه بكتالوج القطع."
+   "heading_en": "A focused inspection of the fork and the steering area",
+   "text": "حتى دون تنبيه، تستحق هذه المنطقة نظرة دقيقة في كل فحص سنوي وفحص 100 ساعة. نظّف الشوكة أولاً؛ الطين والشحم يخفيان الشقوق. ابحث عند ثقوب المحور، وعند عروات ذراع منع الدوران، وحيث ينتقل المقطع من سميك إلى رقيق، وعلى الحواف. خط رفيع من الصدأ أو تشقق في الطلاء يمتد في اتجاه واحد علامة تستحق الفحص غير الإتلافي.\n\nوافحص التآكل تحت الطلاء، والتشوه، واستطالة ثقوب المسامير، وآثار الاصطدام بالمصدّات التي تدل على سحب تجاوز حد الانعطاف. وفي منطقة التوجيه افحص الوصلات والمصدّات وكل أنبوب أو طوق ينقل التوجيه، وقارن ما تراه بكتالوج القطع.",
+   "text_en": "Even without an alert, this area deserves a close look at every annual and 100-hour inspection. Clean the fork first; mud and grease hide cracks. Look at the axle holes, at the torque link lugs, where the section changes from thick to thin, and along the edges. A thin line of rust, or a crack in the paint running in one direction, is a sign that calls for nondestructive inspection.\n\nAlso inspect for corrosion under the paint, deformation, elongated bolt holes, and marks from striking the stops, which indicate towing beyond the turn limit. In the steering area, inspect the linkage, the stops and every tube or collar that transmits the steering, and compare what you see with the parts catalog."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تصلح ما لا تعرف حدوده",
-   "text": "الشوكة قطعة رئيسية في جهاز الهبوط. لا تجلخ شقاً لتخفيه، ولا تلحمه، ولا تستعمل ثقب إيقاف الشق (Stop drilling, ATA 51) إلا بإجراء معتمد يسمح بذلك؛ الشوكة المتشققة تُستبدل عادة بقطعة معتمدة. ولا ترفع الطائرة أو تفك الشوكة إلا بطريقة الدليل، فوزن الأنف كله عليها. هذا الدرس تعليمي؛ اتبع دليل الصيانة والوثائق المعتمدة."
+   "title_en": "Do not repair what you do not know the limits of",
+   "text": "الشوكة قطعة رئيسية في جهاز الهبوط. لا تجلخ شقاً لتخفيه، ولا تلحمه، ولا تستعمل ثقب إيقاف الشق (Stop drilling, ATA 51) إلا بإجراء معتمد يسمح بذلك؛ الشوكة المتشققة تُستبدل عادة بقطعة معتمدة. ولا ترفع الطائرة أو تفك الشوكة إلا بطريقة الدليل، فوزن الأنف كله عليها. هذا الدرس تعليمي؛ اتبع دليل الصيانة والوثائق المعتمدة.",
+   "text_en": "The fork is a primary part of the landing gear. Do not grind a crack to hide it, do not weld it, and do not stop-drill it unless an approved procedure allows it; a cracked fork is usually replaced with an approved part. Do not jack the airplane or remove the fork except by the manual's method, because the whole weight of the nose rests on it. This lesson is for educational use only; follow the maintenance manual and the approved documents."
   },
   {
    "type": "check",
    "q_ar": "وصلتك نشرة صلاحية أسترالية عن شقوق في قطعة من جهاز الهبوط الأمامي، وطائرتك مسجلة في العراق. هل تتجاهلها لأنها غير ملزمة؟",
-   "a_ar": "لا. أتحقق من انطباقها على الطراز والرقم التسلسلي ورقم القطعة، وأبحث عن توجيه صلاحية أو نشرة خدمة في الموضوع، وأراجع موقف سلطة الطيران المدني العراقية. وإن انطبقت أفحص القطعة بالطريقة الموصى بها وأسجّل النتيجة."
+   "q_en": "You receive an Australian airworthiness bulletin about cracks in a nose gear part, and your airplane is registered in Iraq. Do you ignore it because it is not binding?",
+   "a_ar": "لا. أتحقق من انطباقها على الطراز والرقم التسلسلي ورقم القطعة، وأبحث عن توجيه صلاحية أو نشرة خدمة في الموضوع، وأراجع موقف سلطة الطيران المدني العراقية. وإن انطبقت أفحص القطعة بالطريقة الموصى بها وأسجّل النتيجة.",
+   "a_en": "No. I verify whether it applies to the model, the serial number and the part number, look for an airworthiness directive or service bulletin on the subject, and check the position of the Iraqi Civil Aviation Authority. If it applies, I inspect the part by the recommended method and record the result."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: إهمال كل وثيقة أجنبية لأنها غير ملزمة.\n\nثانياً: الاعتماد على ملخص في منتدى بدل نص الوثيقة الأصلي.\n\nثالثاً: فحص الشوكة وهي متسخة أو تحت طلاء سميك.\n\nرابعاً: عدم تسجيل الفحص أو سبب عدم الانطباق.\n\nخامساً: عدم الإبلاغ عن عيب وُجد، فيبقى غيرك لا يعرفه."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: إهمال كل وثيقة أجنبية لأنها غير ملزمة.\n\nثانياً: الاعتماد على ملخص في منتدى بدل نص الوثيقة الأصلي.\n\nثالثاً: فحص الشوكة وهي متسخة أو تحت طلاء سميك.\n\nرابعاً: عدم تسجيل الفحص أو سبب عدم الانطباق.\n\nخامساً: عدم الإبلاغ عن عيب وُجد، فيبقى غيرك لا يعرفه.",
+   "text_en": "First: ignoring every foreign document because it is not binding.\n\nSecond: relying on a forum summary instead of the original text of the document.\n\nThird: inspecting the fork while it is dirty or under thick paint.\n\nFourth: not recording the inspection, or the reason the document does not apply.\n\nFifth: not reporting a defect that was found, so others remain unaware of it."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الشوكة تحمل أحمالاً متكررة تصنع شقوق التعب عند تركيز الإجهاد. التنبيهات الأجنبية التي ذكرها بحث سابق تحتاج تحققاً من نصها وانطباقها قبل أي استعمال. اقرأ الوثيقة الأصلية، وحدد الانطباق، وابحث عن الوثيقة الملزمة، وافحص بعناية، وسجّل، وأبلغ."
+   "heading_en": "Summary",
+   "text": "الشوكة تحمل أحمالاً متكررة تصنع شقوق التعب عند تركيز الإجهاد. التنبيهات الأجنبية التي ذكرها بحث سابق تحتاج تحققاً من نصها وانطباقها قبل أي استعمال. اقرأ الوثيقة الأصلية، وحدد الانطباق، وابحث عن الوثيقة الملزمة، وافحص بعناية، وسجّل، وأبلغ.",
+   "text_en": "The fork carries repeated loads that produce fatigue cracks at stress concentrations. The foreign alerts cited by earlier research need their text and applicability verified before any use. Read the original document, determine the applicability, look for the binding document, inspect carefully, record, and report."
   }
  ],
- "key_terms": ["airworthiness_directive", "service_bulletin", "saib", "airworthiness_bulletin", "service_difficulty_report", "effectivity", "metal_fatigue", "ndi", "torque_link", "shock_strut", "stop_drilling", "maintenance_record"],
+ "key_terms": [
+  "airworthiness_directive",
+  "service_bulletin",
+  "saib",
+  "airworthiness_bulletin",
+  "service_difficulty_report",
+  "effectivity",
+  "metal_fatigue",
+  "ndi",
+  "torque_link",
+  "shock_strut",
+  "stop_drilling",
+  "maintenance_record"
+ ],
  "facts_used": [],
- "parts": ["nose_gear_fork", "nose_gear_strut", "nose_wheel_tire", "steering_bungee", "shimmy_damper", "propeller"],
+ "parts": [
+  "nose_gear_fork",
+  "nose_gear_strut",
+  "nose_wheel_tire",
+  "steering_bungee",
+  "shimmy_damper",
+  "propeller"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "أي نوع من الأحمال هو المسؤول الأول عن نمو شق التعب في الشوكة؟",
+   "q_en": "Which type of load is primarily responsible for the growth of a fatigue crack in the fork?",
    "choices_ar": [
     "الحمل المتكرر من الاهتزاز والهبوطات والحفر",
     "حمل ثابت واحد أقل من حد متانة القطعة",
     "حرارة الشمس على الطلاء",
     "وزن الطائرة وهي واقفة في الهنجر"
    ],
+   "choices_en": [
+    "The repeated load from vibration, landings and potholes",
+    "A single static load below the part's strength limit",
+    "The heat of the sun on the paint",
+    "The weight of the airplane while it stands in the hangar"
+   ],
    "answer": 0,
-   "explain_ar": "التعب المعدني ينشأ من تحميل متكرر: كل دورة تحميل تُنمي الشق قليلاً. الحمل الثابت الأقل من حد المتانة لا يصنع تعباً وحده."
+   "explain_ar": "التعب المعدني ينشأ من تحميل متكرر: كل دورة تحميل تُنمي الشق قليلاً. الحمل الثابت الأقل من حد المتانة لا يصنع تعباً وحده.",
+   "explain_en": "Metal fatigue arises from repeated loading: each load cycle grows the crack a little. A static load below the strength limit does not cause fatigue by itself."
   },
   {
    "q_ar": "ما وضع نشرة صلاحية تصدرها سلطة أجنبية بالنسبة لطائرة مسجلة في دولة أخرى؟",
+   "q_en": "What is the status of an airworthiness bulletin issued by a foreign authority for an airplane registered in another country?",
    "choices_ar": [
     "ملزمة في كل الدول مثل توجيه الصلاحية",
     "معلومات وتوصيات غير ملزمة بذاتها، لكنها تستحق التحقق من الانطباق والتقييم",
     "لا قيمة لها خارج تلك الدولة",
     "تلغي دليل الصيانة الصادر عن المصنّع"
    ],
+   "choices_en": [
+    "Binding in all countries, like an airworthiness directive",
+    "Information and recommendations that are not binding in themselves, but that deserve an applicability check and an evaluation",
+    "It has no value outside that country",
+    "It overrides the manufacturer's maintenance manual"
+   ],
    "answer": 1,
-   "explain_ar": "الإلزام تحدده سلطة دولة التسجيل. لكن النشرة الأجنبية تنقل خبرة حقيقية على الطراز نفسه، فيُتحقق من انطباقها ويُقيَّم أثرها."
+   "explain_ar": "الإلزام تحدده سلطة دولة التسجيل. لكن النشرة الأجنبية تنقل خبرة حقيقية على الطراز نفسه، فيُتحقق من انطباقها ويُقيَّم أثرها.",
+   "explain_en": "What is binding is decided by the authority of the country of registry. But the foreign bulletin conveys real experience on the same model, so its applicability is verified and its impact is evaluated."
   },
   {
    "q_ar": "بعد قراءة وثيقة تنبيه كاملة، ما الخطوة العملية التالية؟",
+   "q_en": "After reading an alert document in full, what is the next practical step?",
    "choices_ar": [
     "استبدال القطعة فوراً على كل الطائرات",
     "تسليم الوثيقة للطيار ليقرر",
     "انتظار الفحص السنوي القادم دون تسجيل",
     "تحديد قابلية التطبيق: الطراز والأرقام التسلسلية وأرقام القطع، ومقارنتها بطائرتك"
    ],
+   "choices_en": [
+    "Replace the part immediately on all airplanes",
+    "Hand the document to the pilot to decide",
+    "Wait for the next annual inspection without recording anything",
+    "Determine the effectivity: the model, the serial numbers and the part numbers, and compare them with your airplane"
+   ],
    "answer": 3,
-   "explain_ar": "قبل أي عمل يجب أن تعرف هل تنطبق الوثيقة على طائرتك وقطعها. الاستبدال الشامل بلا تحقق إهدار، والتأجيل بلا تسجيل إهمال."
+   "explain_ar": "قبل أي عمل يجب أن تعرف هل تنطبق الوثيقة على طائرتك وقطعها. الاستبدال الشامل بلا تحقق إهدار، والتأجيل بلا تسجيل إهمال.",
+   "explain_en": "Before any work, you must know whether the document applies to your airplane and its parts. Replacing parts across the board without verification is waste, and postponing without a record is negligence."
   },
   {
    "q_ar": "وجدت خطاً رفيعاً من الصدأ يمتد في اتجاه واحد على الشوكة قرب ثقب المحور. ما التصرف الصحيح؟",
+   "q_en": "You find a thin line of rust running in one direction on the fork near the axle hole. What is the correct action?",
    "choices_ar": [
     "أعيد طلاءه وأعيد الطائرة للخدمة",
     "أجلخه حتى يختفي ثم أطليه",
     "أنظف المنطقة وأطبق الفحص غير الإتلافي المحدد، وأعامله كشق محتمل حتى يثبت العكس",
     "أدوّنه ملاحظة للفحص القادم وأعيد الطائرة للخدمة"
    ],
+   "choices_en": [
+    "I repaint it and return the airplane to service",
+    "I grind it until it disappears, then paint it",
+    "I clean the area and apply the specified nondestructive inspection, treating it as a possible crack until proven otherwise",
+    "I note it for the next inspection and return the airplane to service"
+   ],
    "answer": 2,
-   "explain_ar": "الصدأ الممتد في خط واحد قرب منطقة إجهاد علامة شق محتمل. الطلاء أو التجليخ يخفي الدليل، والتأجيل يترك الشق ينمو."
+   "explain_ar": "الصدأ الممتد في خط واحد قرب منطقة إجهاد علامة شق محتمل. الطلاء أو التجليخ يخفي الدليل، والتأجيل يترك الشق ينمو.",
+   "explain_en": "Rust running in a single line near a stressed area is a sign of a possible crack. Painting or grinding hides the evidence, and postponing lets the crack grow."
   },
   {
    "q_ar": "لماذا يُعد الإبلاغ عن عيب وجدته في الشوكة مهماً حتى بعد استبدالها؟",
+   "q_en": "Why is reporting a defect you found in the fork important even after the fork has been replaced?",
    "choices_ar": [
     "لأن التقارير المتجمعة هي ما تُبنى عليه التنبيهات والتوجيهات التي تحمي طائرات أخرى",
     "لأن الإبلاغ يغني عن التسجيل في سجل الصيانة",
     "لأنه يعفي الشوكة الجديدة من الفحص",
     "لأن السلطة تدفع ثمن القطعة الجديدة"
    ],
+   "choices_en": [
+    "Because accumulated reports are the basis for the alerts and directives that protect other airplanes",
+    "Because reporting replaces the entry in the maintenance record",
+    "Because it exempts the new fork from inspection",
+    "Because the authority pays for the new part"
+   ],
    "answer": 0,
-   "explain_ar": "عيب واحد قد يبدو حالة فردية، لكن تقارير كثيرة عن العيب نفسه تكشف مشكلة في التصميم أو الصناعة فتصدر عنها التنبيهات. والإبلاغ لا يغني عن التسجيل."
+   "explain_ar": "عيب واحد قد يبدو حالة فردية، لكن تقارير كثيرة عن العيب نفسه تكشف مشكلة في التصميم أو الصناعة فتصدر عنها التنبيهات. والإبلاغ لا يغني عن التسجيل.",
+   "explain_en": "A single defect may look like an isolated case, but many reports of the same defect reveal a design or manufacturing problem, and alerts are issued about it. Reporting does not replace the record entry."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 13"},
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "CASA-NLG", "loc": "Cessna single-engine nose landing gear forks (bulletin page)"},
-  {"id": "TC-STEER", "loc": "Cessna 150/172/175 steering tube service difficulty advisory"}
+  {
+   "id": "AF",
+   "loc": "Chapter 13"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "CASA-NLG",
+   "loc": "Cessna single-engine nose landing gear forks (bulletin page)"
+  },
+  {
+   "id": "TC-STEER",
+   "loc": "Cessna 150/172/175 steering tube service difficulty advisory"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

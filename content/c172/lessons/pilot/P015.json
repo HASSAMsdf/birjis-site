@@ -16,139 +16,268 @@
   "أن يشرح معنى سرعة المناورة ولماذا تنخفض مع نقص الوزن، وما الذي لا تحمي منه.",
   "أن يطبّق اختيار السرعة المناسبة عند دخول هواء مضطرب."
  ],
+ "objectives_en": [
+  "Define the load factor and explain why it increases in a level turn and in gusts.",
+  "Link an increase in load factor to a higher stall speed and to the accelerated stall.",
+  "State the load factor limits of the 172S for each category, with and without flaps.",
+  "Explain what maneuvering speed means, why it decreases as weight decreases, and what it does not protect against.",
+  "Apply the choice of a suitable airspeed when entering turbulent air."
+ ],
  "summary_ar": "ما معامل الحمل ولماذا يرتفع في الانعطاف والهبّات، وكيف يرفع سرعة الانهيار، وما حدود سيسنا 172S في الفئتين، ولماذا تنخفض سرعة المناورة مع نقص الوزن، وما السرعة المناسبة في الهواء المضطرب.",
+ "summary_en": "What the load factor is and why it rises in turns and gusts, how it raises the stall speed, what the limits of the Cessna 172S are in its two categories, why maneuvering speed decreases as weight decreases, and which airspeed suits turbulent air.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في انعطاف حاد يشعر الطالب أنه يُضغط في مقعده وأن ذراعيه أثقل. وفي يوم مضطرب فوق التلال تهتز الطائرة وترتفع وتنخفض. في الحالتين يحمل الجناح أكثر من وزن الطائرة. وهيكل الطائرة صُمّم ليتحمل حداً معيناً من هذا الحمل، وتجاوزه قد يشوّهه أو يكسره.\n\nنعتمد في هذا الدرس PHAK الفصل 5، وحدود 172S من دليل المعلومات IM القسم 2، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في انعطاف حاد يشعر الطالب أنه يُضغط في مقعده وأن ذراعيه أثقل. وفي يوم مضطرب فوق التلال تهتز الطائرة وترتفع وتنخفض. في الحالتين يحمل الجناح أكثر من وزن الطائرة. وهيكل الطائرة صُمّم ليتحمل حداً معيناً من هذا الحمل، وتجاوزه قد يشوّهه أو يكسره.\n\nنعتمد في هذا الدرس PHAK الفصل 5، وحدود 172S من دليل المعلومات IM القسم 2، بكلماتنا.",
+   "text_en": "In a steep turn, the student feels pressed into the seat, and their arms feel heavier. On a turbulent day over hills, the airplane shakes, rises and drops. In both cases the wing is carrying more than the airplane's weight. The airframe is designed to withstand this load only up to a certain limit, and exceeding it can deform or break it.\n\nIn this lesson we follow Chapter 5 of the PHAK, and the 172S limits from Section 2 of the Information Manual (IM), in our own words."
   },
   {
    "type": "text",
    "heading": "ما معامل الحمل؟",
-   "text": "معامل الحمل (Load factor) هو الحمل الكلي الذي يحمله الجناح مقسوماً على وزن الطائرة، ويُعبَّر عنه بوحدة g. في الطيران المستقيم المستوي يساوي الرفع الوزن، فمعامل الحمل واحد. وحين يحمل الجناح ضعف الوزن يصبح معامل الحمل اثنين، فتشعر أن جسمك أثقل بالنسبة نفسها.\n\nيرتفع معامل الحمل حين تسحب المقود بقوة، وفي الانعطاف، وحين تضرب هبّة صاعدة الجناح فتزيد زاوية هجومه (Angle of attack) فجأة. وينخفض أو يصبح سالباً حين تدفع المقود بقوة أو تضرب الطائرة هبّة هابطة."
+   "heading_en": "What is the load factor?",
+   "text": "معامل الحمل (Load factor) هو الحمل الكلي الذي يحمله الجناح مقسوماً على وزن الطائرة، ويُعبَّر عنه بوحدة g. في الطيران المستقيم المستوي يساوي الرفع الوزن، فمعامل الحمل واحد. وحين يحمل الجناح ضعف الوزن يصبح معامل الحمل اثنين، فتشعر أن جسمك أثقل بالنسبة نفسها.\n\nيرتفع معامل الحمل حين تسحب المقود بقوة، وفي الانعطاف، وحين تضرب هبّة صاعدة الجناح فتزيد زاوية هجومه (Angle of attack) فجأة. وينخفض أو يصبح سالباً حين تدفع المقود بقوة أو تضرب الطائرة هبّة هابطة.",
+   "text_en": "The load factor is the total load the wing carries divided by the airplane's weight, and it is expressed in units of g. In straight-and-level flight lift equals weight, so the load factor is one. When the wing carries twice the weight, the load factor becomes two, and your body feels heavier in the same proportion.\n\nThe load factor rises when you pull the control wheel back hard, in a turn, and when an upward gust strikes the wing and suddenly increases its angle of attack. It decreases, or becomes negative, when you push the control wheel forward hard or the airplane is hit by a downward gust."
   },
   {
    "type": "text",
    "heading": "الانعطاف المستوي",
-   "text": "في الانعطاف يميل الرفع مع الجناحين. جزؤه العمودي يحمل الوزن، وجزؤه الأفقي يدير الطائرة. لتبقى على ارتفاعك يجب أن يزيد الرفع الكلي حتى يبقى جزؤه العمودي مساوياً للوزن، فيرتفع معامل الحمل.\n\nفي الانعطاف الأفقي المتناسق يعتمد معامل الحمل على زاوية الميلان وحدها، لا على السرعة ولا على نوع الطائرة. يزيد قليلاً في الميلان الخفيف، ثم يرتفع بسرعة كبيرة كلما زاد الميلان. عند ميلان {{fact:phak.bank_60}} يبلغ {{fact:phak.lf_bank_60}}، أي أن الجناح يحمل ضعف وزن الطائرة."
+   "heading_en": "The level turn",
+   "text": "في الانعطاف يميل الرفع مع الجناحين. جزؤه العمودي يحمل الوزن، وجزؤه الأفقي يدير الطائرة. لتبقى على ارتفاعك يجب أن يزيد الرفع الكلي حتى يبقى جزؤه العمودي مساوياً للوزن، فيرتفع معامل الحمل.\n\nفي الانعطاف الأفقي المتناسق يعتمد معامل الحمل على زاوية الميلان وحدها، لا على السرعة ولا على نوع الطائرة. يزيد قليلاً في الميلان الخفيف، ثم يرتفع بسرعة كبيرة كلما زاد الميلان. عند ميلان {{fact:phak.bank_60}} يبلغ {{fact:phak.lf_bank_60}}، أي أن الجناح يحمل ضعف وزن الطائرة.",
+   "text_en": "In a turn, lift tilts with the wings. Its vertical component supports the weight, and its horizontal component turns the airplane. To hold altitude, total lift must increase so that its vertical component stays equal to the weight, and so the load factor rises.\n\nIn a coordinated level turn, the load factor depends on the bank angle alone, not on the airspeed or the type of airplane. It increases only slightly at shallow bank angles, then rises very quickly as the bank steepens. At a bank of {{fact:phak.bank_60}} it reaches {{fact:phak.lf_bank_60}}, which means the wing carries twice the airplane's weight."
   },
   {
    "type": "diagram",
    "diagram": "load_factor",
-   "caption": "معامل الحمل في الانعطاف الأفقي المتناسق: يرتفع ببطء في الميلان الخفيف ثم بسرعة كبيرة في الميلان الحاد."
+   "caption": "معامل الحمل في الانعطاف الأفقي المتناسق: يرتفع ببطء في الميلان الخفيف ثم بسرعة كبيرة في الميلان الحاد.",
+   "caption_en": "Load factor in a coordinated level turn: it rises slowly at shallow bank angles, then very quickly at steep bank angles."
   },
   {
    "type": "text",
    "heading": "معامل الحمل والانهيار",
-   "text": "ليحمل الجناح حملاً أكبر عند السرعة نفسها يحتاج زاوية هجوم أكبر، فيبلغ الزاوية الحرجة أسرع. لذلك ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل. هذا هو الانهيار الهوائي المتسارع (Accelerated stall): انهيار بمعامل حمل أكبر من واحد، فيحدث بسرعة أعلى من سرعة الانهيار في الطيران المستوي بالوزن والتهيئة نفسيهما. ولا تعتمد هنا على بداية القوس الأخضر، فهي سرعة الانهيار بالوزن الأقصى والقلّابات (Flaps) مرفوعة فقط.\n\nمثاله الخطير انعطاف حاد قرب الأرض بسرعة منخفضة، مع سحب المقود لتشديده. الانهيار هنا يحدث بلا إنذار طويل، وقد يكون جناح واحد أسبق من الآخر."
+   "heading_en": "Load factor and the stall",
+   "text": "ليحمل الجناح حملاً أكبر عند السرعة نفسها يحتاج زاوية هجوم أكبر، فيبلغ الزاوية الحرجة أسرع. لذلك ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل. هذا هو الانهيار الهوائي المتسارع (Accelerated stall): انهيار بمعامل حمل أكبر من واحد، فيحدث بسرعة أعلى من سرعة الانهيار في الطيران المستوي بالوزن والتهيئة نفسيهما. ولا تعتمد هنا على بداية القوس الأخضر، فهي سرعة الانهيار بالوزن الأقصى والقلّابات (Flaps) مرفوعة فقط.\n\nمثاله الخطير انعطاف حاد قرب الأرض بسرعة منخفضة، مع سحب المقود لتشديده. الانهيار هنا يحدث بلا إنذار طويل، وقد يكون جناح واحد أسبق من الآخر.",
+   "text_en": "For the wing to carry a greater load at the same airspeed, it needs a higher angle of attack, so it reaches the critical angle sooner. That is why the stall speed rises with the square root of the load factor. This is the accelerated stall: a stall at a load factor greater than one, which happens at a higher airspeed than the stall speed in level flight at the same weight and configuration. Do not rely on the start of the green arc here; it is the stall speed only at maximum weight with the flaps up.\n\nA dangerous example is a steep turn close to the ground at low airspeed, with the control wheel pulled back to tighten it. A stall here comes without much warning, and one wing may stall before the other."
   },
   {
    "type": "text",
    "heading": "حدود 172S",
-   "text": "معامل الحمل الحدّي (Limit load factor) أعلى قيمة يُتوقع أن يتحملها الهيكل في الاستعمال دون تشوّه دائم. للهيكل هامش أمان فوقه، لكن هذا الهامش ليس للاستعمال؛ تجاوز الحد قد يترك ضرراً لا تراه.\n\nفي الفئة العادية يذكر IM أن الحد الموجب بلا قلّابات {{fact:load.normal_pos_flaps_up}} والسالب {{fact:load.normal_neg_flaps_up}}، ومع القلّابات النازلة {{fact:load.normal_pos_flaps_down}}. وفي فئة utility الحدود أعلى: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}} بلا قلّابات، و{{fact:load.utility_pos_flaps_down}} معها. لكن فئة utility مشروطة، منها ألا يتجاوز الوزن {{fact:weight.utility_takeoff}} وأن تكون حجرة الأمتعة والمقعد الخلفي فارغين، والشروط الكاملة في قسم الحدود في POH.\n\nلاحظ أن الحد ينخفض مع القلّابات النازلة؛ فلا تجمع القلّابات مع مناورة حادة."
+   "heading_en": "172S limits",
+   "text": "معامل الحمل الحدّي (Limit load factor) أعلى قيمة يُتوقع أن يتحملها الهيكل في الاستعمال دون تشوّه دائم. للهيكل هامش أمان فوقه، لكن هذا الهامش ليس للاستعمال؛ تجاوز الحد قد يترك ضرراً لا تراه.\n\nفي الفئة العادية يذكر IM أن الحد الموجب بلا قلّابات {{fact:load.normal_pos_flaps_up}} والسالب {{fact:load.normal_neg_flaps_up}}، ومع القلّابات النازلة {{fact:load.normal_pos_flaps_down}}. وفي فئة utility الحدود بلا قلّابات أعلى: {{fact:load.utility_pos_flaps_up}} و{{fact:load.utility_neg_flaps_up}}، أما مع القلّابات فالحد {{fact:load.utility_pos_flaps_down}} كما في الفئة العادية. لكن فئة utility مشروطة، منها ألا يتجاوز الوزن {{fact:weight.utility_takeoff}} وأن تكون حجرة الأمتعة والمقعد الخلفي فارغين، والشروط الكاملة في قسم الحدود في POH.\n\nلاحظ أن الحد ينخفض مع القلّابات النازلة؛ فلا تجمع القلّابات مع مناورة حادة.",
+   "text_en": "The limit load factor is the highest value the airframe is expected to withstand in service without permanent deformation. The airframe has a safety margin above it, but that margin is not for use; exceeding the limit can leave damage you cannot see.\n\nIn the normal category, the IM gives a positive limit of {{fact:load.normal_pos_flaps_up}} and a negative limit of {{fact:load.normal_neg_flaps_up}} with flaps up, and a positive limit of {{fact:load.normal_pos_flaps_down}} with flaps down. In the utility category the flaps-up limits are higher: {{fact:load.utility_pos_flaps_up}} and {{fact:load.utility_neg_flaps_up}}, while with flaps down the limit is {{fact:load.utility_pos_flaps_down}}, the same as in the normal category. But the utility category comes with conditions, among them that the weight must not exceed {{fact:weight.utility_takeoff}} and that the baggage compartment and the rear seat must be empty; the full conditions are in the limitations section of the POH.\n\nNote that the limit is lower with the flaps extended, so do not combine flaps with an abrupt maneuver."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح ودعامته والقلّابات",
-   "parts": ["wing", "wing_strut", "wing_flaps"],
+   "label_en": "Show on the airplane: the wing, its strut and the flaps",
+   "parts": [
+    "wing",
+    "wing_strut",
+    "wing_flaps"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "سرعة المناورة",
-   "text": "سرعة المناورة (Maneuvering speed) هي أعلى سرعة يمكن عندها تحريك سطح تحكم واحد إلى أقصاه فجأة دون أن يتجاوز الهيكل حده. الفكرة: تحت هذه السرعة ينهار الجناح قبل أن يبلغ معامل الحمل الحدّي، فيعمل الانهيار عمل «صمّام» يحمي الهيكل. وتقريبها سرعة الانهيار مضروبة في الجذر التربيعي لمعامل الحمل الحدّي.\n\nفي IM لطائرة 172S: {{fact:speed.va_2550}} عند {{fact:weight.max_takeoff_landing}}، و{{fact:speed.va_2200}} عند {{fact:weight.va_table_mid}}، و{{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}. تنخفض مع الوزن لأن الطائرة الأخف تنهار بسرعة أقل، ولأن الهبّة نفسها تصنع تسارعاً أكبر في كتلة أصغر. ولا تجد سرعة المناورة ملوّنة على شريط السرعة، فاحفظها لوزن رحلتك.\n\nوانتبه: سرعة المناورة لا تحمي من حركات كاملة في أكثر من محور معاً، ولا من عكس الحركة الكاملة بسرعة من جهة إلى أخرى."
+   "heading_en": "Maneuvering speed",
+   "text": "سرعة المناورة (Maneuvering speed) هي أعلى سرعة يمكن عندها تحريك سطح تحكم واحد إلى أقصاه فجأة دون أن يتجاوز الهيكل حده. الفكرة: تحت هذه السرعة ينهار الجناح قبل أن يبلغ معامل الحمل الحدّي، فيعمل الانهيار عمل «صمّام» يحمي الهيكل. وتقريبها سرعة الانهيار مضروبة في الجذر التربيعي لمعامل الحمل الحدّي.\n\nفي IM لطائرة 172S: {{fact:speed.va_2550}} عند {{fact:weight.max_takeoff_landing}}، و{{fact:speed.va_2200}} عند {{fact:weight.va_table_mid}}، و{{fact:speed.va_1900}} عند {{fact:weight.va_table_low}}. تنخفض مع الوزن لأن الطائرة الأخف تنهار بسرعة أقل، ولأن الهبّة نفسها تصنع تسارعاً أكبر في كتلة أصغر. ولا تجد سرعة المناورة ملوّنة على شريط السرعة، فاحفظها لوزن رحلتك.\n\nوانتبه: سرعة المناورة لا تحمي من حركات كاملة في أكثر من محور معاً، ولا من عكس الحركة الكاملة بسرعة من جهة إلى أخرى.",
+   "text_en": "Maneuvering speed is the highest airspeed at which a single control surface can be moved suddenly to its full deflection without the airframe exceeding its limit. The idea: below this airspeed, the wing stalls before the load factor reaches the limit load factor, so the stall acts as a “relief valve” that protects the airframe. As an approximation, it equals the stall speed multiplied by the square root of the limit load factor.\n\nThe IM for the 172S gives {{fact:speed.va_2550}} at {{fact:weight.max_takeoff_landing}}, {{fact:speed.va_2200}} at {{fact:weight.va_table_mid}}, and {{fact:speed.va_1900}} at {{fact:weight.va_table_low}}. It is lower at lower weights because a lighter airplane stalls at a lower airspeed, and because the same gust produces a greater acceleration in a smaller mass. You will not find maneuvering speed marked in color on the airspeed tape, so memorize it for the weight of your flight.\n\nNote: maneuvering speed does not protect against full control movements in more than one axis at the same time, or against rapidly reversing a full control movement from one side to the other."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة وأقواسه ومقياس الميلان في مؤشر الموقف",
+   "label_en": "Show in the cockpit: the airspeed tape and its arcs, and the bank scale on the attitude indicator",
    "panel": "nxi",
-   "hotspots": ["airspeed_tape", "attitude"]
+   "hotspots": [
+    "airspeed_tape",
+    "attitude"
+   ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "في الهواء المضطرب",
-   "text": "إن توقعت اضطراباً شديداً فأبطئ إلى سرعة المناورة المناسبة لوزنك أو أقل منها قليلاً، دون أن تقترب من الانهيار. ثبّت الوضع ودع الارتفاع يتغير قليلاً بدل أن تطارده بحركات كبيرة. القوس الأصفر {{fact:speed.arc_yellow}} فوق {{fact:speed.vno}} للهواء الهادئ فقط، ولا تتجاوز {{fact:speed.vne}} أبداً. وإن وجدت نفسك في نزول حلزوني سريع فخفف القدرة وسوِّ الجناحين أولاً، ثم اسحب بلطف."
+   "title_en": "In turbulent air",
+   "text": "إن توقعت اضطراباً شديداً فأبطئ إلى سرعة المناورة المناسبة لوزنك أو أقل منها قليلاً، دون أن تقترب من الانهيار. ثبّت الوضع ودع الارتفاع يتغير قليلاً بدل أن تطارده بحركات كبيرة. القوس الأصفر {{fact:speed.arc_yellow}} فوق {{fact:speed.vno}} للهواء الهادئ فقط، ولا تتجاوز {{fact:speed.vne}} أبداً. وإن وجدت نفسك في نزول حلزوني سريع فخفف القدرة وسوِّ الجناحين أولاً، ثم اسحب بلطف.",
+   "text_en": "If you expect severe turbulence, slow to the maneuvering speed for your weight or slightly below it, without getting close to a stall. Hold the attitude and let the altitude vary a little rather than chasing it with large control movements. Airspeeds in the yellow arc, {{fact:speed.arc_yellow}}, that is, above {{fact:speed.vno}}, are for smooth air only; never exceed {{fact:speed.vne}}. If you find yourself in a fast spiral dive, reduce power and level the wings first, then pull back gently."
   },
   {
    "type": "check",
    "q_ar": "تطير وحدك بوقود قليل، فوزن طائرتك قريب من الوزن الأخف في جدول سرعة المناورة. دخلت منطقة اضطراب. هل تكفي سرعة المناورة المكتوبة للوزن الأقصى؟",
-   "a_ar": "لا. سرعة المناورة تنخفض مع الوزن، فالسرعة المناسبة لوزنك أقل من سرعة الوزن الأقصى. الطيران بسرعة الوزن الأقصى قد يسمح لهبّة قوية بتجاوز الحد قبل أن ينهار الجناح."
+   "q_en": "You are flying solo with little fuel, so your airplane's weight is close to the lightest weight in the maneuvering speed table. You have entered an area of turbulence. Is the maneuvering speed written for maximum weight good enough?",
+   "a_ar": "لا. سرعة المناورة تنخفض مع الوزن، فالسرعة المناسبة لوزنك أقل من سرعة الوزن الأقصى. الطيران بسرعة الوزن الأقصى قد يسمح لهبّة قوية بتجاوز الحد قبل أن ينهار الجناح.",
+   "a_en": "No. Maneuvering speed decreases as weight decreases, so the right airspeed for your weight is lower than the one for maximum weight. Flying at the maximum-weight speed may let a strong gust exceed the limit before the wing stalls."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة وخلاصة",
-   "text": "من الأخطاء: اعتبار سرعة المناورة رقماً ثابتاً، والظن أن أي حركة تحتها آمنة، والإبطاء الزائد في الاضطراب حتى يقترب الانهيار، والسحب القوي للخروج من نزول سريع.\n\nالخلاصة: معامل الحمل نسبة ما يحمله الجناح إلى الوزن، ويرتفع بسرعة في الانعطاف الحاد والهبّات، ومعه ترتفع سرعة الانهيار. احترم حدود الفئة والقلّابات، واستعمل سرعة المناورة المناسبة لوزنك في الهواء المضطرب. المرجع هو POH طائرتك."
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء: اعتبار سرعة المناورة رقماً ثابتاً، والظن أن أي حركة تحتها آمنة، والإبطاء الزائد في الاضطراب حتى يقترب الانهيار، والسحب القوي للخروج من نزول سريع.\n\nالخلاصة: معامل الحمل نسبة ما يحمله الجناح إلى الوزن، ويرتفع بسرعة في الانعطاف الحاد والهبّات، ومعه ترتفع سرعة الانهيار. احترم حدود الفئة والقلّابات، واستعمل سرعة المناورة المناسبة لوزنك في الهواء المضطرب. المرجع هو POH طائرتك.",
+   "text_en": "Common mistakes: treating maneuvering speed as a fixed number, believing any control movement below it is safe, slowing down so much in turbulence that a stall gets close, and pulling hard to recover from a fast descent.\n\nIn summary: the load factor is the ratio of what the wing carries to the weight; it rises quickly in steep turns and in gusts, and the stall speed rises with it. Respect the limits of the category and of the flaps, and use the maneuvering speed for your weight in turbulent air. The reference is your airplane's POH."
   }
  ],
- "key_terms": ["load_factor", "limit_load_factor", "maneuvering_speed", "accelerated_stall", "stall", "angle_of_attack", "lift", "flaps", "coordinated_flight"],
- "facts_used": ["phak.bank_60", "phak.lf_bank_60", "load.normal_pos_flaps_up", "load.normal_neg_flaps_up", "load.normal_pos_flaps_down", "load.utility_pos_flaps_up", "load.utility_neg_flaps_up", "load.utility_pos_flaps_down", "weight.utility_takeoff", "speed.va_2550", "speed.va_2200", "speed.va_1900", "weight.max_takeoff_landing", "weight.va_table_mid", "weight.va_table_low", "speed.arc_yellow", "speed.vno", "speed.vne"],
- "parts": ["wing", "wing_strut", "wing_flaps", "front_spar", "rear_spar"],
- "cockpit": ["airspeed_tape", "attitude"],
+ "key_terms": [
+  "load_factor",
+  "limit_load_factor",
+  "maneuvering_speed",
+  "accelerated_stall",
+  "stall",
+  "angle_of_attack",
+  "lift",
+  "flaps",
+  "coordinated_flight"
+ ],
+ "facts_used": [
+  "phak.bank_60",
+  "phak.lf_bank_60",
+  "load.normal_pos_flaps_up",
+  "load.normal_neg_flaps_up",
+  "load.normal_pos_flaps_down",
+  "load.utility_pos_flaps_up",
+  "load.utility_neg_flaps_up",
+  "load.utility_pos_flaps_down",
+  "weight.utility_takeoff",
+  "speed.va_2550",
+  "speed.va_2200",
+  "speed.va_1900",
+  "weight.max_takeoff_landing",
+  "weight.va_table_mid",
+  "weight.va_table_low",
+  "speed.arc_yellow",
+  "speed.vno",
+  "speed.vne"
+ ],
+ "parts": [
+  "wing",
+  "wing_strut",
+  "wing_flaps",
+  "front_spar",
+  "rear_spar"
+ ],
+ "cockpit": [
+  "airspeed_tape",
+  "attitude"
+ ],
  "quiz": [
   {
    "q_ar": "في انعطاف أفقي متناسق، على ماذا يعتمد معامل الحمل؟",
+   "q_en": "In a coordinated level turn, what does the load factor depend on?",
    "choices_ar": [
     "على زاوية الميلان وحدها",
     "على السرعة الجوية وحدها",
     "على وزن الطائرة وحده",
     "على قدرة المحرك وحدها"
    ],
+   "choices_en": [
+    "The bank angle alone",
+    "The airspeed alone",
+    "The airplane's weight alone",
+    "The engine power alone"
+   ],
    "answer": 0,
-   "explain_ar": "في الانعطاف الأفقي المتناسق يجب أن يبقى الجزء العمودي من الرفع مساوياً للوزن، فيتحدد معامل الحمل بزاوية الميلان وحدها، مهما كانت السرعة أو الطائرة."
+   "explain_ar": "في الانعطاف الأفقي المتناسق يجب أن يبقى الجزء العمودي من الرفع مساوياً للوزن، فيتحدد معامل الحمل بزاوية الميلان وحدها، مهما كانت السرعة أو الطائرة.",
+   "explain_en": "In a coordinated level turn, the vertical component of lift must stay equal to the weight, so the load factor is set by the bank angle alone, whatever the airspeed or the airplane."
   },
   {
    "q_ar": "لماذا ترتفع سرعة الانهيار في الانعطاف الحاد؟",
+   "q_en": "Why does the stall speed rise in a steep turn?",
    "choices_ar": [
     "لأن القلّابات تنسحب تلقائياً في الانعطاف",
     "لأن الجناح يحمل أكثر من الوزن فيحتاج زاوية هجوم أكبر عند السرعة نفسها",
     "لأن المحرك يفقد قدرة في الانعطاف",
     "لأن الزاوية الحرجة تنخفض في الانعطاف"
    ],
+   "choices_en": [
+    "Because the flaps retract automatically in a turn",
+    "Because the wing carries more than the weight, so it needs a higher angle of attack at the same airspeed",
+    "Because the engine loses power in a turn",
+    "Because the critical angle decreases in a turn"
+   ],
    "answer": 1,
-   "explain_ar": "الزاوية الحرجة لا تتغير. لكن الجناح يحمل حملاً أكبر في الانعطاف، فيحتاج زاوية هجوم أكبر عند السرعة نفسها، فيبلغ الحرجة بسرعة أعلى. ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل."
+   "explain_ar": "الزاوية الحرجة لا تتغير. لكن الجناح يحمل حملاً أكبر في الانعطاف، فيحتاج زاوية هجوم أكبر عند السرعة نفسها، فيبلغ الحرجة بسرعة أعلى. ترتفع سرعة الانهيار مع الجذر التربيعي لمعامل الحمل.",
+   "explain_en": "The critical angle does not change. But the wing carries a greater load in a turn, so it needs a higher angle of attack at the same airspeed and reaches the critical angle at a higher airspeed. The stall speed rises with the square root of the load factor."
   },
   {
    "q_ar": "لماذا تنخفض سرعة المناورة حين ينخفض وزن الطائرة؟",
+   "q_en": "Why does maneuvering speed decrease when the airplane's weight decreases?",
    "choices_ar": [
     "لأن الهيكل يضعف حين تكون الطائرة أخف",
     "لأن المحرك يعطي قدرة أقل مع وزن أقل",
     "لأن الطائرة الأخف تنهار بسرعة أقل، فتبلغ الحد الهيكلي عند سرعة أقل قبل أن ينهار الجناح",
     "لأن القوس الأخضر يتغير مع الوزن"
    ],
+   "choices_en": [
+    "Because the airframe gets weaker when the airplane is lighter",
+    "Because the engine produces less power at a lower weight",
+    "Because a lighter airplane stalls at a lower airspeed, so it would reach the structural limit at a lower airspeed before the wing stalls",
+    "Because the green arc changes with weight"
+   ],
    "answer": 2,
-   "explain_ar": "سرعة المناورة مرتبطة بسرعة الانهيار، وسرعة الانهيار تنخفض مع الوزن. والهبّة نفسها تصنع تسارعاً أكبر في الطائرة الأخف. فالطائرة الأخف تحتاج سرعة أقل ليبقى الانهيار حامياً للهيكل."
+   "explain_ar": "سرعة المناورة مرتبطة بسرعة الانهيار، وسرعة الانهيار تنخفض مع الوزن. والهبّة نفسها تصنع تسارعاً أكبر في الطائرة الأخف. فالطائرة الأخف تحتاج سرعة أقل ليبقى الانهيار حامياً للهيكل.",
+   "explain_en": "Maneuvering speed is tied to the stall speed, and the stall speed decreases as weight decreases. The same gust also produces a greater acceleration in a lighter airplane. So a lighter airplane needs a lower airspeed for the stall to keep protecting the airframe."
   },
   {
    "q_ar": "تطير بأقل من سرعة المناورة المناسبة لوزنك. أي حركة قد تتجاوز حد الهيكل مع ذلك؟",
+   "q_en": "You are flying below the maneuvering speed for your weight. Which control movement can still exceed the airframe's limit?",
    "choices_ar": [
     "تحريك الجنيحين ببطء وبنصف مداهما",
     "عكس دفة الاتجاه كاملة بسرعة من جهة إلى أخرى مع حركة كاملة للمقود",
     "حركة خفيفة لدفة الارتفاع للحفاظ على الارتفاع",
     "تعديل الموازنة بعد تغيير القدرة"
    ],
+   "choices_en": [
+    "Moving the ailerons slowly through half their travel",
+    "Rapidly reversing full rudder from one side to the other, together with a full control wheel movement",
+    "A slight elevator movement to hold altitude",
+    "Adjusting the trim after a power change"
+   ],
    "answer": 1,
-   "explain_ar": "سرعة المناورة تفترض حركة كاملة لسطح واحد في محور واحد. الحركات الكاملة المتعاكسة أو في أكثر من محور معاً قد تتجاوز الحد حتى تحتها."
+   "explain_ar": "سرعة المناورة تفترض حركة كاملة لسطح واحد في محور واحد. الحركات الكاملة المتعاكسة أو في أكثر من محور معاً قد تتجاوز الحد حتى تحتها.",
+   "explain_en": "Maneuvering speed assumes a full movement of one surface in one axis. Full movements in opposite directions, or in more than one axis at the same time, can exceed the limit even below it."
   },
   {
    "q_ar": "دخلت هواءً مضطرباً بشدة وأنت في القوس الأصفر. ما التصرف الصحيح؟",
+   "q_en": "You have entered severe turbulence while in the yellow arc. What is the correct action?",
    "choices_ar": [
     "تبقى في القوس الأصفر لتخرج من الاضطراب أسرع",
     "تزيد السرعة إلى ما قبل الخط الأحمر لتحسين التحكم",
     "تنزل القلّابات الكاملة لتبطئ بسرعة",
     "تبطئ إلى سرعة المناورة المناسبة لوزنك وتثبّت الوضع"
    ],
+   "choices_en": [
+    "Stay in the yellow arc to get out of the turbulence sooner",
+    "Increase airspeed to just below the red line to improve control",
+    "Extend full flaps to slow down quickly",
+    "Slow to the maneuvering speed for your weight and hold the attitude"
+   ],
    "answer": 3,
-   "explain_ar": "القوس الأصفر للهواء الهادئ فقط. في الاضطراب الشديد تبطئ إلى سرعة المناورة المناسبة لوزنك دون الاقتراب من الانهيار، وتثبّت الوضع. إنزال القلّابات بسرعة عالية يتجاوز حد سرعتها ويخفض حد معامل الحمل."
+   "explain_ar": "القوس الأصفر للهواء الهادئ فقط. في الاضطراب الشديد تبطئ إلى سرعة المناورة المناسبة لوزنك دون الاقتراب من الانهيار، وتثبّت الوضع. إنزال القلّابات بسرعة عالية يتجاوز حد سرعتها ويخفض حد معامل الحمل.",
+   "explain_en": "The yellow arc is for smooth air only. In severe turbulence, slow to the maneuvering speed for your weight without getting close to a stall, and hold the attitude. Extending the flaps at a high airspeed exceeds their airspeed limit and lowers the load factor limit."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 5"},
-  {"id": "PHAK8", "loc": "Chapter 8"},
-  {"id": "AFH", "loc": "Chapter 5"},
-  {"id": "IM", "loc": "Section 2"},
-  {"id": "IM", "loc": "Section 4"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "PHAK8",
+   "loc": "Chapter 8"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 5"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 2"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 4"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

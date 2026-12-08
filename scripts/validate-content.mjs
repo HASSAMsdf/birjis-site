@@ -5,13 +5,18 @@
 // (numbers come from content/facts/c172s.json as {{fact:key}}), at least one U.S.-government source per lesson,
 // 500–1000 words of body, the disclaimer, no Cessna part numbers; the cockpit modes' paid texts (content/c172/cockpit-modes.json);
 // and the legacy app's generated Cessna files are fresh (c172_gen --check).
-// Last line: "engineer=N pilot=N parts=N errors=E".
-// flags: --partial (missing lessons/parts are not errors: for work in progress), --only=E001,P030 (only these files), --warn (print warnings)
+// Last line: "engineer=N pilot=N parts=N en_missing=M/T errors=E" (M of the T Arabic texts have no English yet).
+// English (*_en, CLAUDE.md «قواعد المحتوى والأرقام»): every Arabic text of a lesson, a part card, a cockpit hotspot and the cockpit modes has
+// its English sibling (summary_ar -> summary_en, text -> text_en); a missing one is a warning counted in en_missing=N, an inconsistent one is
+// an error (array length, {{fact:}} tokens, Arabic letters, a number the Arabic does not have, a placeholder).
+// flags: --partial (missing lessons/parts are not errors: for work in progress), --only=E001,P030 (only these files), --warn (print warnings),
+// --en-required or EN_REQUIRED=1 (a missing English text is an error)
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}`));
 const PARTIAL = !!arg("partial"), ONLY = (arg("only")?.split("=")[1] || "").split(",").filter(Boolean), WARN = !!arg("warn");
+const EN_REQUIRED = !!arg("en-required") || process.env.EN_REQUIRED === "1";
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const errors = [], warnings = []; const err = (w, m) => errors.push(`${w}: ${m}`), warn = (w, m) => warnings.push(`${w}: ${m}`);
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -60,6 +65,8 @@ if (fs.existsSync(nodesFile)) NODES = new Set(rd("content/c172/model-nodes.json"
 const TITLES = [...CAT.engineer, ...CAT.pilot].flatMap((l) => [l.title_ar, l.title_en]).sort((a, b) => b.length - a.length);
 const UNIT = String.raw`(?:KIAS|KCAS|KTAS|kts?|knots?|mph|psi|PSI|gal(?:lons?)?|qts?|quarts?|lbs?|pounds?|RPM|rpm|°\s?[FC]|°|V\b|volts?|A\b|amps?|amperes?|BHP|hp|HP|inHg|in\b|inch(?:es)?|ft|feet|MHz|kHz|GHz|g\b|%|NM|nm\b|km|cm|mm|m\b|cu ?in|sq ?ft|hr|hours?|min\b|minutes?|sec\b|seconds?|عقدة|عقد\b|رطلاً|رطل|أرطال|باوند|غالوناً|غالون|غالونات|جالون|كوارت|قدماً|قدم|أقدام|فولت|أمبير|درجة|درجات|ميلاً|ميل|أميال|متراً|متر|أمتار|سم\b|ملم|كيلومتر|ثانية|ثوانٍ|ثوان|دقيقة|دقائق|ساعة|ساعات|حصاناً|حصان|دورة|إنش|بوصة|بوصات|بالمئة|في المئة|٪|ميغاهرتز|كيلوهرتز|ضعف الجاذبية)`;
 const NUMUNIT = new RegExp(String.raw`(?<![\w.\-/])[-+±]?\d[\d,٬]*(?:[.,٫]\d+)?(?:\s?[–\-]\s?\d[\d,]*(?:[.,]\d+)?)?\s?(?:${UNIT})`, "u");
+// the English texts (*_en) take the same rule, without the bare "in" («step 2 in the checklist» is not inches; "inch", "inHg" still count)
+const NUMUNIT_EN = new RegExp(NUMUNIT.source.replace(String.raw`|in\b|`, "|"), "u");
 const ALLOW = [/فحص(?:ي)?\s(?:ال)?100\s?ساعة/g, /100[\-\s]hour/gi, /\bATA\s?\d{2}(?:[\-–]\d{2})?/g, /\b(?:Part|Form|FAR|CFR|AC|SI|SL|Chapter|Section|ch|الفصل|الفقرة|القسم)\s?[\d.\-A-Z]+/g, /\b[EP]\d{3}\b/g, /§\s?[\d.]+/g, /\b\d+(?:\.\d+)+\b/g,
   /(?:سيسنا|Cessna|طرازات|طراز|الطرازات|الطراز)\s+(?:سيسنا\s+)?1\d\d[A-Z]{0,2}(?:\s*(?:،|,|و|and)\s*1\d\d[A-Z]{0,2})*(?![\d.])/g];   // Cessna model names («طرازات 150 و172 و175»)
 const plain = (s) => { let t = s.replace(/\{\{fact:[^}]+\}\}/g, " FACT "); for (const T of TITLES) t = t.split(T).join(" TITLE "); for (const r of ALLOW) t = t.replace(r, " OK "); return t; };
@@ -75,7 +82,7 @@ function common(doc, where) {
   for (const [k, t] of texts(doc)) {
     for (const m of t.matchAll(/\{\{fact:([^}]+)\}\}/g)) { used.add(m[1]); if (!FK.has(m[1])) err(where, `unknown fact {{fact:${m[1]}}}`); }
     for (const m of t.matchAll(/\{\{(?!fact:)[^}]*\}\}/g)) err(where, `unknown token ${m[0]}`);
-    const p = plain(t), m = p.match(NUMUNIT); if (m) err(where, `free number with a unit in ${k}: «${m[0].trim()}» (use {{fact:key}})`);
+    const p = plain(t), m = p.match(k.endsWith("_en") ? NUMUNIT_EN : NUMUNIT); if (m) err(where, `free number with a unit in ${k}: «${m[0].trim()}» (use {{fact:key}})`);
     if (PN.test(t)) err(where, `looks like a part number in ${k}`);
     if (/<\s*\/?\s*[a-z][^>]*>/i.test(t)) err(where, `HTML markup in ${k} (content is plain text)`);
   }
@@ -102,6 +109,58 @@ function claimRules(doc, where, report, reportVal = report) {
 }
 if (fs.existsSync(ckFile) && !ONLY.length) for (const h of rd("content/c172/cockpit.json").hotspots) claimRules(h, `c172/cockpit.json ${h.id}`, err);
 
+// ---- English siblings: for every Arabic text X (a string, or a list of strings, with Arabic letters; needs_review, reviewed_by, note and
+// sources stay Arabic) the English is X with its trailing _ar replaced by _en, or X + "_en" (heading -> heading_en, items -> items_en);
+// title_ar / name_ar are not compared: their English (title_en, name_en) is the catalog's, required by the schemas and checked above.
+// Missing: a warning (an error with --en-required). Present: the same list length, the same {{fact:key}} tokens, no Arabic letter, every
+// number in it also in the Arabic (outside the tokens), no TODO / ??? placeholder, and no token of a fact whose value or unit is Arabic words
+// (esp.introduced «2019 أو 2020») unless the fact gives their English (value_en / unit_en, which render.mjs shows in English).
+const AR_RE = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/, EN_SKIP = new Set(["needs_review", "reviewed_by", "note", "sources", "_comment", "title_ar", "name_ar"]);
+const enKey = (k) => (k.endsWith("_ar") ? k.slice(0, -3) + "_en" : k + "_en");
+const enToks = (s) => (s.match(/\{\{[^}]+\}\}/g) || []).sort().join("|");
+const enNums = (s) => (s.replace(/\{\{[^}]+\}\}/g, "").replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660)).match(/\d+(?:[.,]\d+)?/g) || []);
+let enMissing = 0, enFields = 0;
+const arFact = (f) => !!f && ((AR_RE.test(String(f.value)) && f.value_en == null) || (AR_RE.test(String(f.unit || "")) && f.unit_en == null));
+for (const f of FACTS) for (const k of ["value_en", "unit_en"]) if (f[k] != null && AR_RE.test(String(f[k]))) err("facts", `${f.key}: ${k} has Arabic letters`);
+function enParity(doc, where, { err: E = err, warn: W = warn, required = EN_REQUIRED, count = true, facts = FK } = {}) {
+  const missing = []; let fields = 0; const err = E;
+  const one = (p, ar, en) => { fields++;
+    if (typeof en !== "string" || !en.trim()) return missing.push(p);
+    if (AR_RE.test(en)) err(where, `English with Arabic letters at ${p}: «${en.slice(0, 60)}»`);
+    for (const m of en.matchAll(/\{\{fact:([^}]+)\}\}/g)) if (arFact(facts.get(m[1]))) err(where, `English at ${p} cites {{fact:${m[1]}}}, whose value is Arabic words («${String(facts.get(m[1]).value).slice(0, 30)}»): give the fact value_en / unit_en`);
+    if (enToks(ar) !== enToks(en)) err(where, `English fact tokens differ at ${p}: ar[${enToks(ar)}] en[${enToks(en)}]`);
+    const arN = new Set(enNums(ar)); for (const n of enNums(en)) if (!arN.has(n)) err(where, `English number ${n} at ${p} is not in the Arabic`);
+    if (/TODO|\?\?\?/.test(en)) err(where, `English placeholder left at ${p}`); };
+  const walk = (o, p) => {
+    if (Array.isArray(o)) return o.forEach((x, i) => walk(x, `${p}[${i}]`));
+    if (!o || typeof o !== "object") return;
+    for (const [k, v] of Object.entries(o)) { if (EN_SKIP.has(k) || k.endsWith("_en")) continue; const ek = enKey(k), e = o[ek];
+      if (typeof v === "string" && AR_RE.test(v)) one(`${p}.${ek}`, v, e);
+      else if (Array.isArray(v) && v.length && v.every((x) => typeof x === "string") && v.some((x) => AR_RE.test(x))) {
+        if (e === undefined) { fields += v.length; missing.push(...v.map((_, i) => `${p}.${ek}[${i}]`)); }
+        else if (!Array.isArray(e) || e.length !== v.length) err(where, `English list ${p}.${ek} has ${Array.isArray(e) ? e.length : "no"} items, the Arabic ${v.length}`);
+        else v.forEach((s, i) => one(`${p}.${ek}[${i}]`, s, e[i])); }
+      else if (v && typeof v === "object") walk(v, `${p}.${k}`); } };
+  walk(doc, "$");
+  if (count) { enFields += fields; enMissing += missing.length; } if (!missing.length) return;
+  (required ? E : W)(where, `${missing.length} texts without English (${missing.slice(0, 3).join(", ")}${missing.length > 3 ? ", …" : ""})`);
+}
+// negative controls, on every run: planted English errors must each be reported, and a missing English is an error only when required
+{ const got = [], E = (w, m) => got.push(m), W = (w, m) => got.push("WARN " + m);
+  enParity({ summary_ar: "المحرك {{fact:a}} يعمل 4 مرات", summary_en: "The engine {{fact:b}} runs 5 times TODO", text: "نص", text_en: "نص عربي",
+    items: ["أولاً", "ثانياً"], items_en: ["First"] }, "self-test", { err: E, warn: W, required: false, count: false });
+  for (const [what, re] of [["fact tokens", /fact tokens differ/], ["a number not in the Arabic", /number 5 /], ["a placeholder", /placeholder/],
+    ["Arabic letters", /Arabic letters/], ["a list length", /has 1 items, the Arabic 2/]]) if (!got.some((m) => re.test(m))) err("validate-content self-test", `the English check missed ${what}`);
+  const miss = (required) => { const r = []; enParity({ step_ar: "خطوة" }, "self-test", { err: (w, m) => r.push("E"), warn: (w, m) => r.push("W"), required, count: false }); return r.join(""); };
+  if (miss(false) !== "W" || miss(true) !== "E") err("validate-content self-test", "a missing English must be a warning, and an error with --en-required");
+  const ok = []; enParity({ q_ar: "كم {{fact:a}} في 100 ساعة؟", q_en: "How much {{fact:a}} in 100 hours?" }, "self-test", { err: (w, m) => ok.push(m), warn: (w, m) => ok.push(m), count: false });
+  if (ok.length) err("validate-content self-test", "the English check flagged a correct translation: " + ok[0]);
+  // a fact whose value is Arabic words, cited in an English text: an error, unless the fact has its English
+  const wf = (f) => { const r = []; enParity({ text: "منذ {{fact:x.y}}", text_en: "Since {{fact:x.y}}" }, "self-test", { err: (w, m) => r.push(m), warn: (w, m) => r.push(m), count: false, facts: new Map([["x.y", f]]) }); return r; };
+  if (!wf({ value: "2019 أو 2020", unit: "" }).some((m) => /value is Arabic words/.test(m)) || wf({ value: "2019 أو 2020", unit: "", value_en: "2019 or 2020" }).length || !wf({ value: 5, unit: "قدم" }).length)
+    err("validate-content self-test", "the English check must refuse a cited fact whose value or unit is Arabic words, and accept it with value_en / unit_en"); }
+if (fs.existsSync(ckFile) && !ONLY.length) for (const h of rd("content/c172/cockpit.json").hotspots) enParity(h, `c172/cockpit.json ${h.id}`);
+
 // ---- lessons
 const vl = schema("lesson"); const counts = { engineer: 0, pilot: 0, parts: 0 };
 for (const track of ["engineer", "pilot"]) {
@@ -115,9 +174,10 @@ for (const track of ["engineer", "pilot"]) {
     counts[track]++; ids.add(L.id); check(vl, L, where);
     if (L.id !== c.id || L.track !== track || L.module !== c.module || L.order !== c.order || L.title_ar !== c.title_ar || L.title_en !== c.title_en) err(where, "id/track/module/order/titles must equal the catalog");
     if (track === "engineer" && !(L.ata || []).length) err(where, "engineer lessons need ata[]"); if (track === "pilot" && !("acs" in L)) err(where, "pilot lessons need acs[]");
-    common(L, where); claimRules(L, where, warn, err);
+    common(L, where); claimRules(L, where, warn, err); enParity(L, where);
     if (!(L.sources || []).some((s) => SID.get(s.id)?.license === "us-gov-public-domain")) err(where, "needs at least one U.S.-government public source");
-    const bodyWords = words(texts(L.body).map((x) => x[1]).join(" ")); if (bodyWords < 500 || bodyWords > 1000) err(where, `body has ${bodyWords} words (500–1000)`);
+    const arBody = texts(L.body).filter(([k]) => !k.endsWith("_en")).map((x) => x[1]).join(" ");   // the Arabic body (its English is not counted)
+    const bodyWords = words(arBody); if (bodyWords < 500 || bodyWords > 1000) err(where, `body has ${bodyWords} words (500–1000)`);
     for (const t of L.key_terms || []) if (!GID.has(t)) err(where, `key_terms: unknown glossary term ${t}`);
     for (const p of [...(L.parts || []), ...L.body.filter((b) => b.type === "show3d").flatMap((b) => b.parts)]) if (!PID.has(p)) err(where, `unknown part ${p}`);
     for (const h of [...(L.cockpit || []), ...L.body.filter((b) => b.type === "cockpit").flatMap((b) => b.hotspots)]) if (!CK.has(h)) err(where, `unknown cockpit hotspot ${h}`);
@@ -126,7 +186,7 @@ for (const track of ["engineer", "pilot"]) {
     for (const q of L.quiz) if (new Set(q.choices_ar).size !== 4) err(where, `quiz «${q.q_ar.slice(0, 30)}»: choices must differ`);
     const nrFacts = [...texts(L).join(" ").matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => FK.get(m[1])).filter((f) => f && f.status === "needs_review");
     if (nrFacts.length && !L.needs_review.length) warn(where, `uses needs_review facts (${nrFacts.map((f) => f.key).join(", ")}) without a needs_review entry`);
-    const bare = plain(texts(L.body).map((x) => x[1]).join(" ")).match(/(?<![\w.\-/])\d{2,}(?![\w.\-/])/g); if (bare) warn(where, `bare numbers without unit (check they are not technical values): ${[...new Set(bare)].slice(0, 8).join(" ")}`);
+    const bare = plain(arBody).match(/(?<![\w.\-/])\d{2,}(?![\w.\-/])/g); if (bare) warn(where, `bare numbers without unit (check they are not technical values): ${[...new Set(bare)].slice(0, 8).join(" ")}`);
   }
   for (const f of files) if (!CAT[track].some((c) => `${c.id}.json` === f)) err(`${track}/${f}`, "not in the catalog");
 }
@@ -146,7 +206,7 @@ for (const c of PCAT) {
   if (NODES) for (const n of P.mesh_nodes || []) if (!NODES.has(n)) err(where, `mesh node ${n} is not in the model`);
   if (c.verify && P.status !== "needs_review" && P.status !== "reviewed") err(where, "parts marked verify in appendix C start as needs_review");
   const w = words(P.description_ar); if (w < 80 || w > 200) err(where, `description_ar has ${w} words (80–200)`);
-  common(P, where); claimRules(P, where, warn, err);
+  common(P, where); claimRules(P, where, warn, err); enParity(P, where);
   for (const r of P.related) if (!PID.has(r)) err(where, `related: unknown part ${r}`);
   for (const l of P.lessons) if (!LIDS.has(l)) err(where, `lessons: unknown lesson ${l}`);
 }
@@ -155,7 +215,7 @@ for (const f of pfiles) if (!PCAT.some((c) => `${c.id}.json` === f)) err(`parts/
 // ---- the texts of the cockpit's subscriber modes (PAID: served by /api/cockpit/1, never published): schema, facts, sources, no free number,
 // and every checklist step's hotspot exists on the panel it is shown on (a hotspot of panel "both" is on both)
 const ckmFile = path.join(ROOT, "content/c172/cockpit-modes.json");
-if (fs.existsSync(ckmFile) && !ONLY.length) { const M = rd("content/c172/cockpit-modes.json"), where = "c172/cockpit-modes.json"; check(schema("cockpit-modes"), M, where);
+if (fs.existsSync(ckmFile) && !ONLY.length) { const M = rd("content/c172/cockpit-modes.json"), where = "c172/cockpit-modes.json"; check(schema("cockpit-modes"), M, where); enParity(M, where);
   if (Array.isArray(M.checklist)) { common(M, where);
     const PANEL = fs.existsSync(ckFile) ? new Map(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.panel])) : new Map();
     M.checklist.forEach((st, i) => { for (const [p, id] of Object.entries(st.hotspots || {})) {
@@ -168,5 +228,5 @@ else if (!fs.existsSync(ckmFile)) err("c172/cockpit-modes.json", "missing: the c
 if (WARN) warnings.forEach((w) => console.log("WARN", w));
 errors.forEach((e) => console.log("ERROR", e));
 console.log(`warnings=${warnings.length}${PARTIAL ? " (partial)" : ""}`);
-console.log(`engineer=${counts.engineer} pilot=${counts.pilot} parts=${counts.parts} errors=${errors.length}`);
+console.log(`engineer=${counts.engineer} pilot=${counts.pilot} parts=${counts.parts} en_missing=${enMissing}/${enFields}${EN_REQUIRED ? " (en-required)" : ""} errors=${errors.length}`);
 process.exit(errors.length ? 1 : 0);

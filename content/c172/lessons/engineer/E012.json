@@ -21,21 +21,33 @@
   "أن يميّز بين فحص حركة أدوات التحكم من القمرة وبين ضبط مداها الذي يحتاج دليل الصيانة.",
   "أن يشرح لماذا تدخل البطارية وأنظمة التدفئة ضمن هذه المجموعة رغم أن بعضها خارج المقصورة."
  ],
+ "objectives_en": [
+  "List the items of the cabin and cockpit group in Appendix D of Part 43 and what is looked for in each item.",
+  "Apply the inspection of the seats and their rails, the belts and the windshield on a 172S.",
+  "Distinguish between checking control movement from the cockpit and adjusting control travel, which requires the Maintenance Manual.",
+  "Explain why the battery and the heating systems belong to this group even though some of them are outside the cabin."
+ ],
  "summary_ar": "ما الذي تطلبه الفقرة (c) من الملحق D لفحص المقصورة وحجرة القيادة في الفحص السنوي وفحص 100 ساعة، وكيف يطبّقها المهندس على سيسنا 172S: الأغراض السائبة، والمقاعد والأحزمة، والزجاج، والأجهزة، وأدوات التحكم، والبطارية.",
+ "summary_en": "What paragraph (c) of Appendix D requires for inspecting the cabin and cockpit in an annual or 100-hour inspection, and how the engineer applies it to the Cessna 172S: loose items, seats and belts, windshield, instruments, controls, and the battery.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا تهم المقصورة؟",
-   "text": "تخيّل أنك تفحص طائرة تدريب فتجد قلماً معدنياً محشوراً خلف دواسة دفة الاتجاه (Rudder, ATA 27). لم يلحظه أحد في الرحلات السابقة لأن الدواسة لم تُدفع إلى نهاية مداها. لكن في يوم ريح مستعرضة قوية قد يمنع هذا القلم الطيار من الحركة التي يحتاجها تماماً.\n\nهذا جوهر مجموعة المقصورة وحجرة القيادة في الفحص السنوي (Annual inspection) وفحص 100 ساعة: المكان الذي يجلس فيه الطيار ويمسك منه أدوات التحكم يجب أن يكون نظيفاً، ومثبتاً، ويعمل كما صُمم."
+   "heading_en": "Why does the cabin matter?",
+   "text": "تخيّل أنك تفحص طائرة تدريب فتجد قلماً معدنياً محشوراً خلف دواسة دفة الاتجاه (Rudder, ATA 27). لم يلحظه أحد في الرحلات السابقة لأن الدواسة لم تُدفع إلى نهاية مداها. لكن في يوم ريح مستعرضة قوية قد يمنع هذا القلم الطيار من الحركة التي يحتاجها تماماً.\n\nهذا جوهر مجموعة المقصورة وحجرة القيادة في الفحص السنوي (Annual inspection) وفحص 100 ساعة: المكان الذي يجلس فيه الطيار ويمسك منه أدوات التحكم يجب أن يكون نظيفاً، ومثبتاً، ويعمل كما صُمم.",
+   "text_en": "Imagine you are inspecting a training aircraft and find a metal pen jammed behind a rudder pedal (ATA 27). Nobody noticed it on earlier flights because the pedal was never pushed to the end of its travel. But on a day with a strong crosswind, that pen could stop the pilot from making exactly the movement they need.\n\nThis is the heart of the cabin and cockpit group in the annual inspection and the 100-hour inspection: the place where the pilot sits and handles the controls must be clean, secure, and working as designed."
   },
   {
    "type": "text",
    "heading": "ماذا تطلب الفقرة (c)؟",
-   "text": "في نموذج FAA الذي نعتمده مرجعاً، يحدد الملحق D من Part 43 الحد الأدنى لما يُفحص في الفحص السنوي وفحص 100 ساعة، مقسّماً إلى مجموعات. الفقرة (c) تخص المقصورة وحجرة القيادة، وتطلب فحص ما ينطبق على الطائرة من البنود الآتية، بصياغة مكيّفة."
+   "heading_en": "What does paragraph (c) require?",
+   "text": "في نموذج FAA الذي نعتمده مرجعاً، يحدد الملحق D من Part 43 الحد الأدنى لما يُفحص في الفحص السنوي وفحص 100 ساعة، مقسّماً إلى مجموعات. الفقرة (c) تخص المقصورة وحجرة القيادة، وتطلب فحص ما ينطبق على الطائرة من البنود الآتية، بصياغة مكيّفة.",
+   "text_en": "In the FAA model we use as our reference, Appendix D of Part 43 sets the minimum of what is inspected in an annual or 100-hour inspection, divided into groups. Paragraph (c) covers the cabin and cockpit, and requires inspecting whichever of the following items apply to the aircraft, in adapted wording."
   },
   {
    "type": "steps",
    "title": "بنود الفقرة (c) بصياغة مكيّفة",
+   "title_en": "The items of paragraph (c), in adapted wording",
    "items": [
     "عموماً: النظافة، وأي معدات أو أغراض سائبة قد تعيق أدوات التحكم.",
     "المقاعد وأحزمة الأمان: سوء الحالة والعيوب الظاهرة.",
@@ -44,15 +56,26 @@
     "أدوات التحكم بالطيران وبالمحرك: صحة التركيب وصحة العمل.",
     "البطاريات: صحة التركيب وحالة الشحن.",
     "كل الأنظمة: التركيب، والحالة العامة، والعيوب الواضحة، وإحكام التثبيت."
+   ],
+   "items_en": [
+    "Generally: cleanliness, and any loose equipment or items that could interfere with the controls.",
+    "Seats and safety belts: poor condition and apparent defects.",
+    "Windows and windshield (ATA 56): deterioration and breakage.",
+    "Instruments: condition, mounting, markings, and operation where it can be tested.",
+    "Flight and engine controls: proper installation and proper operation.",
+    "Batteries: proper installation and state of charge.",
+    "All systems: installation, general condition, obvious defects, and security of attachment."
    ]
   },
   {
    "type": "text",
-   "text": "عبارة «حيث ينطبق» مهمة: كل بند يُطبَّق على ما هو موجود فعلاً في الطائرة. والقائمة حد أدنى؛ قائمة الفحص التي تستعملها، من المصنّع أو من تصميمك، يجب أن تغطي نطاقها على الأقل، وكثيراً ما تضيف بنوداً خاصة بالطراز. وتذكّر أن أنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، هي الملزمة وقد تختلف."
+   "text": "عبارة «حيث ينطبق» مهمة: كل بند يُطبَّق على ما هو موجود فعلاً في الطائرة. والقائمة حد أدنى؛ قائمة الفحص التي تستعملها، من المصنّع أو من تصميمك، يجب أن تغطي نطاقها على الأقل، وكثيراً ما تضيف بنوداً خاصة بالطراز. وتذكّر أن أنظمة سلطة الطيران المحلية، مثل سلطة الطيران المدني العراقية، هي الملزمة وقد تختلف.",
+   "text_en": "The phrase \"as applicable\" matters: each item is applied to what is actually on the aircraft. The list is a minimum; the checklist you use, whether from the manufacturer or of your own design, must cover at least its scope, and it often adds items specific to the model. And remember that the regulations of the local aviation authority, such as the Iraqi Civil Aviation Authority, are the binding ones and may differ."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المقاعد وسككها والأحزمة والزجاج الأمامي وقفل أدوات التحكم",
+   "label_en": "Show on the aircraft: the seats and their rails, the belts, the windshield and the control lock",
    "parts": [
     "seats_rails",
     "safety_belts",
@@ -64,16 +87,21 @@
   {
    "type": "text",
    "heading": "المقاعد والأحزمة",
-   "text": "ابدأ بإخراج كل ما لا يخص الطائرة: الحقائب والسماعات القديمة والأقلام. ثم انظر تحت المقاعد وحول قواعد الدواسات، فهناك تتجمع الأشياء الصغيرة.\n\nمقاعد 172 تنزلق على سكة المقعد (Seat rail, ATA 25)، ويثبتها مسمار قفل يدخل في ثقوب السكة. افحص الثقوب: الاهتراء يجعلها بيضاوية فيضعف القفل. وتأكد من وجود المصدّات في نهايات السكك، ومن أن المقعد ينقفل بثبات في كل موضع. انزلاق مقعد الطيار إلى الخلف عند الإقلاع خطر معروف في هذه الفئة من الطائرات، وقد نشرت سلطات طيران، منها سلطة أستراليا، تذكيراً بفحص قفل سكك المقاعد.\n\nفي حزام الأمان (Safety belt, ATA 25) وحزام الكتف (Shoulder harness, ATA 25) افحص النسيج: التآكل عند الحواف، والتمزق، والبهتان من الشمس، وآثار المواد الكيميائية. جرّب الإبزيم يفتح ويغلق بسهولة، وافحص نقاط تثبيت الأحزمة بالهيكل."
+   "heading_en": "Seats and belts",
+   "text": "ابدأ بإخراج كل ما لا يخص الطائرة: الحقائب والسماعات القديمة والأقلام. ثم انظر تحت المقاعد وحول قواعد الدواسات، فهناك تتجمع الأشياء الصغيرة.\n\nمقاعد 172 تنزلق على سكة المقعد (Seat rail, ATA 25)، ويثبتها مسمار قفل يدخل في ثقوب السكة. افحص الثقوب: الاهتراء يجعلها بيضاوية فيضعف القفل. وتأكد من وجود المصدّات في نهايات السكك، ومن أن المقعد ينقفل بثبات في كل موضع. انزلاق مقعد الطيار إلى الخلف عند الإقلاع خطر معروف في هذه الفئة من الطائرات، وقد نشرت سلطات طيران، منها سلطة أستراليا، تذكيراً بفحص قفل سكك المقاعد.\n\nفي حزام الأمان (Safety belt, ATA 25) وحزام الكتف (Shoulder harness, ATA 25) افحص النسيج: التآكل عند الحواف، والتمزق، والبهتان من الشمس، وآثار المواد الكيميائية. جرّب الإبزيم يفتح ويغلق بسهولة، وافحص نقاط تثبيت الأحزمة بالهيكل.",
+   "text_en": "Start by taking out everything that does not belong to the aircraft: bags, old headsets and pens. Then look under the seats and around the pedal mounts, because that is where small objects collect.\n\nThe 172 seats slide on seat rails (ATA 25) and are held by a locking pin that engages holes in the rail. Inspect the holes: wear makes them oval, which weakens the lock. Make sure the stops are present at the ends of the rails, and that the seat locks firmly in every position. A pilot's seat sliding aft on takeoff is a known hazard in this class of aircraft, and aviation authorities, among them Australia's, have published reminders to check seat rail locking.\n\nOn the safety belt and the shoulder harness, inspect the webbing: wear at the edges, tears, fading from the sun, and chemical stains. Check that the buckle opens and closes easily, and inspect the points where the belts attach to the structure."
   },
   {
    "type": "text",
    "heading": "الزجاج والأجهزة",
-   "text": "الزجاج الأمامي والنوافذ مصنوعة من بلاستيك شفاف لا من زجاج حقيقي. ابحث عن الشقوق، خصوصاً حول ثقوب البراغي وعند الحواف، وعن التشقق الشعري (Crazing, ATA 56) والخدوش العميقة التي تحجب الرؤية. نظّف فقط بالمواد التي يسمح بها دليل الطائرة، فبعض المذيبات تُتلف هذا البلاستيك.\n\nبند الأجهزة له أربعة جوانب: الحالة، والتثبيت، والعلامات، والتشغيل. في 172S بواجهة G1000 NXi-style تأكد من تثبيت شاشة الطيران الرئيسية (PFD, ATA 31/34) والشاشة متعددة الوظائف (MFD, ATA 31/34) ولوحة الصوت، ومن خلو الشاشات من العيوب، ومن أنها تعمل عند التشغيل بلا علامات X حمراء. والعلامات تشمل ألوان العدادات الاحتياطية الميكانيكية في الطائرات التي تحملها، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} يحل محلها جهاز GI 275. وتشمل أيضاً اللوحات الإرشادية (Placards, ATA 11) المطلوبة، والبوصلة المغناطيسية وبطاقة انحرافها."
+   "heading_en": "Windshield and instruments",
+   "text": "الزجاج الأمامي والنوافذ مصنوعة من بلاستيك شفاف لا من زجاج حقيقي. ابحث عن الشقوق، خصوصاً حول ثقوب البراغي وعند الحواف، وعن التشقق الشعري (Crazing, ATA 56) والخدوش العميقة التي تحجب الرؤية. نظّف فقط بالمواد التي يسمح بها دليل الطائرة، فبعض المذيبات تُتلف هذا البلاستيك.\n\nبند الأجهزة له أربعة جوانب: الحالة، والتثبيت، والعلامات، والتشغيل. في 172S بواجهة G1000 NXi-style تأكد من تثبيت شاشة الطيران الرئيسية (PFD, ATA 31/34) والشاشة متعددة الوظائف (MFD, ATA 31/34) ولوحة الصوت، ومن خلو الشاشات من العيوب، ومن أنها تعمل عند التشغيل بلا علامات X حمراء. والعلامات تشمل ألوان العدادات الاحتياطية الميكانيكية في الطائرات التي تحملها، وفي الطائرات المسلَّمة بعد {{fact:cockpit.gi275_after}} يحل محلها جهاز GI 275. وتشمل أيضاً اللوحات الإرشادية (Placards, ATA 11) المطلوبة، والبوصلة المغناطيسية وبطاقة انحرافها.",
+   "text_en": "The windshield and windows are made of clear plastic, not real glass. Look for cracks, especially around screw holes and at the edges, and for crazing and deep scratches that obstruct the view. Clean only with the products the aircraft's manual allows, because some solvents damage this plastic.\n\nThe instruments item has four aspects: condition, mounting, markings and operation. In a 172S with a G1000 NXi-style panel, make sure the Primary Flight Display (PFD, ATA 31/34), the Multi-Function Display (MFD, ATA 31/34) and the audio panel are secure, that the screens are free of defects, and that they come up at power-on without red X marks. Markings include the colors on the mechanical standby instruments in aircraft that have them; in aircraft delivered after {{fact:cockpit.gi275_after}}, a GI 275 replaces them. They also include the required placards (ATA 11), and the magnetic compass and its deviation card."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشات والجهاز الاحتياطي والبوصلة التي يشملها بند الأجهزة",
+   "label_en": "Show in the cockpit: the displays, the standby instrument and the compass covered by the instruments item",
    "panel": "nxi",
    "hotspots": [
     "pfd",
@@ -86,11 +114,14 @@
   {
    "type": "text",
    "heading": "أدوات التحكم بالطيران وبالمحرك",
-   "text": "أزل قفل أدوات التحكم (Control lock, ATA 27) أولاً، ثم حرّك عجلة التحكم إلى نهاياتها في كل اتجاه، والدواسات كذلك، وزميلك في الخارج يراقب الجنيحات ودفة الارتفاع ودفة الاتجاه. المطلوب حركة حرة بلا احتكاك أو أصوات، واتجاه صحيح لكل سطح، والوصول إلى المصدّات. أما قياس مدى الحركة بالدرجات وشد الكابلات فله قيم في دليل الصيانة وصحيفة البيانات، ولا نذكرها هنا.\n\nوفي أدوات المحرك: الخانق وقفل احتكاكه، وذراع الخليط وزر قفله. يجب أن يصل كل منهما إلى نهايتي مداه عند المحرك نفسه، لا في القمرة فقط. وجرّب كذلك ذراع القلابات ومؤشرها، وعجلة الموازنة ومؤشرها، ومنتقي الوقود وصمام القطع، فالطيار يشغّلها كلها من مقعده."
+   "heading_en": "Flight and engine controls",
+   "text": "أزل قفل أدوات التحكم (Control lock, ATA 27) أولاً، ثم حرّك عجلة التحكم إلى نهاياتها في كل اتجاه، والدواسات كذلك، وزميلك في الخارج يراقب الجنيحات ودفة الارتفاع ودفة الاتجاه. المطلوب حركة حرة بلا احتكاك أو أصوات، واتجاه صحيح لكل سطح، والوصول إلى المصدّات. أما قياس مدى الحركة بالدرجات وشد الكابلات فله قيم في دليل الصيانة وصحيفة البيانات، ولا نذكرها هنا.\n\nوفي أدوات المحرك: الخانق وقفل احتكاكه، وذراع الخليط وزر قفله. يجب أن يصل كل منهما إلى نهايتي مداه عند المحرك نفسه، لا في القمرة فقط. وجرّب كذلك ذراع القلابات ومؤشرها، وعجلة الموازنة ومؤشرها، ومنتقي الوقود وصمام القطع، فالطيار يشغّلها كلها من مقعده.",
+   "text_en": "Remove the control lock first, then move the control wheel to its stops in each direction, and the pedals as well, while a colleague outside watches the ailerons, the elevator and the rudder. What you want is free movement without binding or noises, the correct direction for each surface, and each surface reaching its stops. Travel in degrees and cable tension are measured against values in the Maintenance Manual and the type certificate data sheet, and we do not give them here.\n\nFor the engine controls: the throttle and its friction lock, and the mixture control and its lock button. Each must reach both ends of its travel at the engine itself, not only in the cockpit. Also operate the flap lever and its indicator, the trim wheel and its indicator, and the fuel selector and the fuel shutoff valve, because the pilot operates all of them from the seat."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: أدوات التحكم التي تُجرَّب إلى نهايات مداها",
+   "label_en": "Show in the cockpit: the controls that are moved to the ends of their travel",
    "panel": "nxi",
    "hotspots": [
     "control_wheel",
@@ -104,17 +135,22 @@
   {
    "type": "text",
    "heading": "البطارية وكل الأنظمة",
-   "text": "تضع الفقرة البطاريات في هذه المجموعة، مع أن البطارية الرئيسية في 172S، وجهدها {{fact:elec.battery}}، مركّبة حسب ما نعرفه أمام الجدار الناري (Firewall) لا داخل المقصورة. المكان لا يغيّر الواجب: افحص التثبيت، ونظافة الأطراف، وعلامات التآكل أو تسرب الحمض، وحالة الشحن.\n\nوبند «كل الأنظمة» يغطي ما خلف اللوحة وتحت الأرضية: حزم الأسلاك وأي احتكاك فيها، وخطوط الأجهزة، وأزرار التدفئة والتهوية وفتحات إزالة الضباب. وانتبه خاصة لنظام التدفئة: هواؤه يمر حول كاتم صوت العادم، وأي شق هناك قد يُدخل أول أكسيد الكربون إلى المقصورة."
+   "heading_en": "The battery and all systems",
+   "text": "تضع الفقرة البطاريات في هذه المجموعة، مع أن البطارية الرئيسية في 172S، وجهدها {{fact:elec.battery}}، مركّبة حسب ما نعرفه أمام الجدار الناري (Firewall) لا داخل المقصورة. المكان لا يغيّر الواجب: افحص التثبيت، ونظافة الأطراف، وعلامات التآكل أو تسرب الحمض، وحالة الشحن.\n\nوبند «كل الأنظمة» يغطي ما خلف اللوحة وتحت الأرضية: حزم الأسلاك وأي احتكاك فيها، وخطوط الأجهزة، وأزرار التدفئة والتهوية وفتحات إزالة الضباب. وانتبه خاصة لنظام التدفئة: هواؤه يمر حول كاتم صوت العادم، وأي شق هناك قد يُدخل أول أكسيد الكربون إلى المقصورة.",
+   "text_en": "The paragraph places batteries in this group, even though the main battery of the 172S, rated at {{fact:elec.battery}}, is mounted, as far as we know, ahead of the firewall and not inside the cabin. The location does not change the task: inspect the mounting, the cleanliness of the terminals, signs of corrosion or acid leakage, and the state of charge.\n\nThe \"all systems\" item covers what is behind the panel and under the floor: wire bundles and any chafing in them, instrument lines, the heating and ventilation knobs, and the defroster outlets. Pay special attention to the heating system: its air passes around the exhaust muffler, and any crack there can let carbon monoxide into the cabin."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "ما يمس الطيار مباشرة",
-   "text": "غرض سائب واحد قد يعيق دواسة أو عجلة التحكم في أسوأ لحظة، ومقعد غير مقفل قد ينزلق عند الإقلاع فيسحب الطيار معه عجلة التحكم. ولا تعِد الطائرة للخدمة إن شككت في تسرب غازات العادم إلى المقصورة. هذا الدرس تعليمي؛ اتبع قائمة الفحص المعتمدة ودليل الصيانة لطائرتك."
+   "title_en": "What directly affects the pilot",
+   "text": "غرض سائب واحد قد يعيق دواسة أو عجلة التحكم في أسوأ لحظة، ومقعد غير مقفل قد ينزلق عند الإقلاع فيسحب الطيار معه عجلة التحكم. ولا تعِد الطائرة للخدمة إن شككت في تسرب غازات العادم إلى المقصورة. هذا الدرس تعليمي؛ اتبع قائمة الفحص المعتمدة ودليل الصيانة لطائرتك.",
+   "text_en": "A single loose item can jam a pedal or the control wheel at the worst moment, and an unlocked seat can slide on takeoff, and the pilot, moving with it, pulls back on the control wheel. Do not return the aircraft to service if you suspect exhaust gases are leaking into the cabin. This lesson is for educational use; follow the approved checklist and the Maintenance Manual for your aircraft."
   },
   {
    "type": "steps",
    "title": "ترتيب عملي في الهنجر",
+   "title_en": "A practical order in the hangar",
    "items": [
     "افتح الأبواب والأغطية التي تحددها قائمة الفحص، ونظّف المقصورة.",
     "أخرج الأغراض السائبة وافحص تحت المقاعد وحول الدواسات.",
@@ -123,22 +159,37 @@
     "حرّك أدوات التحكم بالطيران والمحرك إلى نهاياتها مع مراقب في الخارج.",
     "شغّل الأجهزة وافحص تثبيتها وعلاماتها واللوحات الإرشادية.",
     "افحص البطارية والأسلاك وأنظمة التدفئة والتهوية، ودوّن كل ملاحظة في سجل الفحص."
+   ],
+   "items_en": [
+    "Open the doors and covers the checklist specifies, and clean the cabin.",
+    "Remove loose items and inspect under the seats and around the pedals.",
+    "Inspect the seats, their rails, the locking pins and the stops, then the belts and their attachment points.",
+    "Inspect the windshield, the windows, the doors and their latches.",
+    "Move the flight and engine controls to their stops with an observer outside.",
+    "Power up the instruments and inspect their mounting, their markings and the placards.",
+    "Inspect the battery, the wiring and the heating and ventilation systems, and record every finding in the inspection record."
    ]
   },
   {
    "type": "check",
    "q_ar": "وجدت أن مسمار قفل مقعد الطيار يدخل في ثقب السكة، لكن الثقب صار بيضاوياً. هل هذه ملاحظة شكلية؟",
-   "a_ar": "لا. الثقب المهترئ يضعف قفل المقعد وقد يسمح بانزلاقه عند الإقلاع. هو عيب يُصلح حسب دليل الصيانة قبل إعادة الطائرة للخدمة."
+   "q_en": "You find that the pilot's seat locking pin enters the rail hole, but the hole has become oval. Is this a cosmetic finding?",
+   "a_ar": "لا. الثقب المهترئ يضعف قفل المقعد وقد يسمح بانزلاقه عند الإقلاع. هو عيب يُصلح حسب دليل الصيانة قبل إعادة الطائرة للخدمة.",
+   "a_en": "No. A worn hole weakens the seat lock and may let the seat slide on takeoff. It is a defect to be repaired according to the Maintenance Manual before the aircraft is returned to service."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: تحريك أدوات التحكم من القمرة دون أن يراقب أحد الأسطح نفسها.\n\nثانياً: الاكتفاء بأن الشاشات «تعمل» دون فحص تثبيتها وعلاماتها واللوحات الإرشادية.\n\nثالثاً: نسيان البطارية لأنها ليست داخل المقصورة.\n\nرابعاً: تنظيف الزجاج الأمامي بمادة غير معتمدة، فيظهر التشقق الشعري بعد أسابيع."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: تحريك أدوات التحكم من القمرة دون أن يراقب أحد الأسطح نفسها.\n\nثانياً: الاكتفاء بأن الشاشات «تعمل» دون فحص تثبيتها وعلاماتها واللوحات الإرشادية.\n\nثالثاً: نسيان البطارية لأنها ليست داخل المقصورة.\n\nرابعاً: تنظيف الزجاج الأمامي بمادة غير معتمدة، فيظهر التشقق الشعري بعد أسابيع.",
+   "text_en": "First: moving the controls from the cockpit without anyone watching the surfaces themselves.\n\nSecond: being satisfied that the displays \"work\" without checking their mounting, their markings and the placards.\n\nThird: forgetting the battery because it is not inside the cabin.\n\nFourth: cleaning the windshield with an unapproved product, so crazing appears weeks later."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مجموعة المقصورة وحجرة القيادة تحمي العلاقة بين الطيار وطائرته: نظافة تمنع إعاقة أدوات التحكم، ومقاعد وأحزمة تثبت الطيار، وزجاج يرى منه، وأجهزة مثبتة وصحيحة العلامات، وأدوات تحكم تتحرك حرة إلى نهاياتها، وبطارية وأنظمة سليمة. اعمل بقائمة تغطي الفقرة (c) على الأقل، ودوّن كل ما تجده."
+   "heading_en": "Summary",
+   "text": "مجموعة المقصورة وحجرة القيادة تحمي العلاقة بين الطيار وطائرته: نظافة تمنع إعاقة أدوات التحكم، ومقاعد وأحزمة تثبت الطيار، وزجاج يرى منه، وأجهزة مثبتة وصحيحة العلامات، وأدوات تحكم تتحرك حرة إلى نهاياتها، وبطارية وأنظمة سليمة. اعمل بقائمة تغطي الفقرة (c) على الأقل، ودوّن كل ما تجده.",
+   "text_en": "The cabin and cockpit group protects the link between the pilot and the aircraft: cleanliness that keeps the controls free, seats and belts that hold the pilot in place, a windshield to see through, instruments that are secure and correctly marked, controls that move freely to their stops, and a sound battery and systems. Work from a checklist that covers at least paragraph (c), and record everything you find."
   }
  ],
  "key_terms": [
@@ -191,58 +242,98 @@
  "quiz": [
   {
    "q_ar": "حسب الفقرة (c) من الملحق D، ما الذي يُبحث عنه في بند «عموماً» داخل المقصورة؟",
+   "q_en": "Under paragraph (c) of Appendix D, what is looked for under the \"generally\" item inside the cabin?",
    "choices_ar": [
     "تاريخ آخر تحديث لقاعدة بيانات الملاحة",
     "النظافة والأغراض السائبة التي قد تعيق أدوات التحكم",
     "ضغط إطارات العجلات الرئيسية",
     "شد كابلات أدوات التحكم بالأرقام"
    ],
+   "choices_en": [
+    "The date of the last navigation database update",
+    "Cleanliness and loose items that could interfere with the controls",
+    "The main wheel tire pressure",
+    "The numerical tension of the control cables"
+   ],
    "answer": 1,
-   "explain_ar": "البند العام في مجموعة المقصورة يخص النظافة وأي معدات أو أغراض سائبة قد تعيق أدوات التحكم. الإطارات من مجموعة جهاز الهبوط، وشد الكابلات قيمة من دليل الصيانة لا من هذا البند."
+   "explain_ar": "البند العام في مجموعة المقصورة يخص النظافة وأي معدات أو أغراض سائبة قد تعيق أدوات التحكم. الإطارات من مجموعة جهاز الهبوط، وشد الكابلات قيمة من دليل الصيانة لا من هذا البند.",
+   "explain_en": "The general item in the cabin group concerns cleanliness and any loose equipment or items that could interfere with the controls. The tires belong to the landing gear group, and cable tension is a value from the Maintenance Manual, not from this item."
   },
   {
    "q_ar": "تحرّك عجلة التحكم من مقعد الطيار وتشعر أنها حرة تماماً. ما الذي ينقص هذا الفحص؟",
+   "q_en": "You move the control wheel from the pilot's seat and it feels completely free. What is missing from this check?",
    "choices_ar": [
     "لا ينقصه شيء ما دامت الحركة حرة",
     "تشغيل المحرك أثناء التحريك",
     "مراقبة الأسطح من الخارج للتأكد من اتجاه حركتها ووصولها إلى المصدّات",
     "استبدال الكابلات احتياطاً"
    ],
+   "choices_en": [
+    "Nothing is missing as long as the movement is free",
+    "Running the engine while moving the controls",
+    "Watching the surfaces from outside to confirm their direction of movement and that they reach the stops",
+    "Replacing the cables as a precaution"
+   ],
    "answer": 2,
-   "explain_ar": "الحركة الحرة في القمرة لا تثبت أن السطح يتحرك في الاتجاه الصحيح أو يبلغ نهاية مداه. يلزم مراقب يرى الجنيحات ودفة الارتفاع ودفة الاتجاه."
+   "explain_ar": "الحركة الحرة في القمرة لا تثبت أن السطح يتحرك في الاتجاه الصحيح أو يبلغ نهاية مداه. يلزم مراقب يرى الجنيحات ودفة الارتفاع ودفة الاتجاه.",
+   "explain_en": "Free movement in the cockpit does not prove that the surface moves in the correct direction or reaches the end of its travel. An observer who can see the ailerons, the elevator and the rudder is needed."
   },
   {
    "q_ar": "البطارية الرئيسية في 172S ليست داخل المقصورة. فهل تُفحص ضمن هذه المجموعة؟",
+   "q_en": "The main battery of the 172S is not inside the cabin. Is it inspected as part of this group?",
    "choices_ar": [
     "نعم، فالفقرة (c) تذكر البطاريات صراحة: التركيب وحالة الشحن",
     "لا، تُفحص فقط إن اشتكى الطيار",
     "لا، فهي تُستبدل في كل فحص سنوي",
     "تُفحص فقط في الطائرات ذات العدادات الكلاسيكية"
    ],
+   "choices_en": [
+    "Yes, paragraph (c) names batteries explicitly: installation and state of charge",
+    "No, it is inspected only if the pilot complains",
+    "No, it is replaced at every annual inspection",
+    "It is inspected only in aircraft with classic gauges"
+   ],
    "answer": 0,
-   "explain_ar": "الملحق D يضع البطاريات في مجموعة المقصورة وحجرة القيادة بصرف النظر عن مكانها في طراز معين. المهم أن يغطي الفحص التركيب وحالة الشحن، إضافة إلى الأطراف والتآكل."
+   "explain_ar": "الملحق D يضع البطاريات في مجموعة المقصورة وحجرة القيادة بصرف النظر عن مكانها في طراز معين. المهم أن يغطي الفحص التركيب وحالة الشحن، إضافة إلى الأطراف والتآكل.",
+   "explain_en": "Appendix D places batteries in the cabin and cockpit group regardless of where they sit in a particular model. What matters is that the inspection covers installation and state of charge, as well as the terminals and corrosion."
   },
   {
    "q_ar": "ما أهم سبب لفحص ثقوب سكة مقعد الطيار؟",
+   "q_en": "What is the most important reason to inspect the holes in the pilot's seat rail?",
    "choices_ar": [
     "لتسهيل تنظيف السجاد",
     "لأن الثقوب تحدد وزن المقعد",
     "لأن الثقوب تحمل أسلاك الشاشات",
     "لأن الثقوب المهترئة تضعف القفل فقد ينزلق المقعد عند الإقلاع"
    ],
+   "choices_en": [
+    "To make cleaning the carpet easier",
+    "Because the holes determine the seat's weight",
+    "Because the holes carry the display wiring",
+    "Because worn holes weaken the lock, so the seat may slide on takeoff"
+   ],
    "answer": 3,
-   "explain_ar": "مسمار القفل يثبت المقعد في ثقوب السكة. حين تتسع الثقوب أو تصير بيضاوية يضعف القفل، وانزلاق المقعد إلى الخلف أثناء الإقلاع قد يجعل الطيار يسحب عجلة التحكم دون قصد."
+   "explain_ar": "مسمار القفل يثبت المقعد في ثقوب السكة. حين تتسع الثقوب أو تصير بيضاوية يضعف القفل، وانزلاق المقعد إلى الخلف أثناء الإقلاع قد يجعل الطيار يسحب عجلة التحكم دون قصد.",
+   "explain_en": "The locking pin holds the seat in the rail holes. When the holes widen or become oval, the lock weakens, and a seat sliding aft during takeoff can make the pilot pull the control wheel unintentionally."
   },
   {
    "q_ar": "لماذا يهتم المهندس بنظام تدفئة المقصورة أثناء فحص هذه المجموعة؟",
+   "q_en": "Why does the engineer pay attention to the cabin heating system when inspecting this group?",
    "choices_ar": [
     "لأنه يؤثر في قراءة البوصلة",
     "لأن هواءه يمر حول كاتم صوت العادم، وأي تسرب قد يُدخل أول أكسيد الكربون",
     "لأنه يشحن البطارية",
     "لأنه يغذي أجهزة الضغط الساكن"
    ],
+   "choices_en": [
+    "Because it affects the compass reading",
+    "Because its air passes around the exhaust muffler, and any leak can let in carbon monoxide",
+    "Because it charges the battery",
+    "Because it supplies the static pressure instruments"
+   ],
    "answer": 1,
-   "explain_ar": "هواء التدفئة يُسخَّن بالمرور حول كاتم صوت العادم. شق في الكاتم أو الغلاف قد ينقل غازات العادم، ومنها أول أكسيد الكربون، إلى المقصورة."
+   "explain_ar": "هواء التدفئة يُسخَّن بالمرور حول كاتم صوت العادم داخل غلاف التسخين. شق في الكاتم قد ينقل غازات العادم، ومنها أول أكسيد الكربون، إلى المقصورة.",
+   "explain_en": "Heating air is warmed by passing around the exhaust muffler inside the heat shroud. A crack in the muffler can carry exhaust gases, including carbon monoxide, into the cabin."
   }
  ],
  "sources": [

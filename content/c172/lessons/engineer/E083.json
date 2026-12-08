@@ -6,7 +6,12 @@
  "order": 83,
  "title_ar": "المغانيط وحزمة أسلاك الإشعال",
  "title_en": "Magnetos and harness (74-20)",
- "ata": ["74", "74-10", "74-20", "74-30"],
+ "ata": [
+  "74",
+  "74-10",
+  "74-20",
+  "74-30"
+ ],
  "level": "advanced",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,52 +20,79 @@
   "أن يميّز بين التوقيت الداخلي للمغناطيس وتوقيته على المحرك، وأثر الخطأ في كل منهما.",
   "أن يطبّق فحص المغانيط وحزمة الأسلاك ويربط نتائج فحص التشغيل بأسبابها المحتملة."
  ],
+ "objectives_en": [
+  "Explain how a high-tension magneto produces the spark: the rotating magnet, the two coils, the breaker points, the capacitor and the distributor.",
+  "Describe how the impulse coupling works during starting, and the role of the P-lead and the ignition switch in shutting the magneto off.",
+  "Distinguish between the magneto's internal timing and its timing to the engine, and the effect of an error in each.",
+  "Carry out the inspection of the magnetos and the harness, and link the results of the run-up magneto check to their likely causes."
+ ],
  "summary_ar": "المغانيط وحزمة أسلاك الإشعال في محرك سيسنا 172S: كيف يولّد المغناطيس الشرارة، ووصلة الدفع، والسلك الأرضي، والتوقيت الداخلي والتوقيت على المحرك، وفحص الحزمة، وتشخيص نتائج فحص المغانيط.",
+ "summary_en": "The magnetos and ignition harness of the Cessna 172S engine: how a magneto produces the spark, the impulse coupling, the P-lead, internal timing and timing to the engine, harness inspection, and troubleshooting magneto check results.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في فحص التشغيل هبطت الدورات على المغناطيس (Magneto, ATA 74) الأيمن أكثر مما يسمح POH، وكان المحرك خشناً. هل العيب في المغناطيس أم في الأسلاك أم في الشمعات؟ المهندس الذي يفهم ما يجري داخل المغناطيس يعرف من أين يبدأ ولا يستبدل قطعاً بالتخمين. نعتمد كتاب فنيي صيانة المحركات في الفصل الرابع، ودليل المعلومات IM في القسم السابع، وكتالوج القطع لمحرك {{fact:engine.model}}، بكلماتنا. وكل قيم التوقيت والفجوات من تعليمات صانع المحرك والمغناطيس، لا من هذا الدرس."
+   "heading_en": "Why does it matter?",
+   "text": "في فحص التشغيل هبطت الدورات على المغناطيس (Magneto, ATA 74) الأيمن أكثر مما يسمح POH، وكان المحرك خشناً. هل العيب في المغناطيس أم في الأسلاك أم في الشمعات؟ المهندس الذي يفهم ما يجري داخل المغناطيس يعرف من أين يبدأ ولا يستبدل قطعاً بالتخمين. نعتمد كتاب فنيي صيانة المحركات في الفصل الرابع، ودليل المعلومات IM في القسم السابع، وكتالوج القطع لمحرك {{fact:engine.model}}، بكلماتنا. وكل قيم التوقيت والفجوات من تعليمات صانع المحرك والمغناطيس، لا من هذا الدرس.",
+   "text_en": "During the run-up, the RPM drop on the right magneto (ATA 74) was more than the POH allows, and the engine ran rough. Is the fault in the magneto, the wiring or the spark plugs? An engineer who understands what goes on inside the magneto knows where to start and does not replace parts by guesswork. We rely on the Aviation Maintenance Technician Handbook—Powerplant, Chapter Four, the Information Manual (IM), Section Seven, and the parts catalog for the {{fact:engine.model}} engine, in our own words. All timing values and gaps come from the engine and magneto manufacturers' instructions, not from this lesson."
   },
   {
    "type": "text",
    "heading": "إشعال مزدوج مستقل",
-   "text": "في المحرك {{fact:ignition.magnetos}} من المغانيط، وفي كل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، يغذي كل مغناطيس واحدة منهما. المغانيط مثبتة على علبة الملحقات في مؤخرة المحرك، ويديرها المحرك بتروس. ومفتاح الإشعال مواقعه {{fact:ignition.positions}}. الميزة الكبرى أن المغناطيس يولّد جهده بنفسه، فلا يحتاج البطارية ولا المولد المتناوب: لو انطفأ النظام الكهربائي كله بقي المحرك يعمل."
+   "heading_en": "Independent dual ignition",
+   "text": "في المحرك {{fact:ignition.magnetos}} من المغانيط، وفي كل أسطوانة {{fact:ignition.plugs_per_cylinder}} من الشمعات، يغذي كل مغناطيس واحدة منهما. المغانيط مثبتة على علبة الملحقات في مؤخرة المحرك، ويديرها المحرك بتروس. ومفتاح الإشعال مواقعه {{fact:ignition.positions}}. الميزة الكبرى أن المغناطيس يولّد جهده بنفسه، فلا يحتاج البطارية ولا المولد المتناوب: لو انطفأ النظام الكهربائي كله بقي المحرك يعمل.",
+   "text_en": "The engine has {{fact:ignition.magnetos}} magnetos, and each cylinder has {{fact:ignition.plugs_per_cylinder}} spark plugs, each magneto feeding one of them. The magnetos are mounted on the accessory housing at the rear of the engine and are gear-driven by the engine. The ignition switch positions are {{fact:ignition.positions}}. The big advantage is that the magneto generates its own voltage, so it needs neither the battery nor the alternator: if the whole electrical system failed, the engine would keep running."
   },
   {
    "type": "diagram",
    "diagram": "ignition_system",
-   "caption": "المغناطيسان والحزمة والشمعات ومفتاح الإشعال: كل مغناطيس يغذي شمعة واحدة في كل أسطوانة."
+   "caption": "المغناطيسان والحزمة والشمعات ومفتاح الإشعال: كل مغناطيس يغذي شمعة واحدة في كل أسطوانة.",
+   "caption_en": "The two magnetos, the harness, the spark plugs and the ignition switch: each magneto feeds one spark plug in every cylinder."
   },
   {
    "type": "text",
    "heading": "داخل المغناطيس",
-   "text": "يشرح كتاب فنيي صيانة المحركات المغناطيس عالي الجهد كما يلي. مغناطيس دائم يدور بين قطبين فيتغير المجال في قلب حديدي عليه ملفان: ملف أساسي من لفات قليلة بسلك سميك، وملف ثانوي من لفات كثيرة بسلك رفيع. يمر في الملف الأساسي تيار عبر نقاط القاطع (Breaker points, ATA 74) المغلقة. وحين يبلغ هذا التيار أقصاه، تفتح حدبة النقاط فجأة، فينهار المجال بسرعة، ويتولد في الملف الثانوي جهد عالٍ جداً. ومكثف المغناطيس (Capacitor, ATA 74) الموصول عبر النقاط يمنع الشرر بينهما ويسرّع انهيار المجال. ثم يوجّه الموزّع (Distributor, ATA 74) الجهد العالي إلى السلك الصحيح في الحزمة حسب ترتيب الإشعال.\n\nلحظة فتح النقاط بالنسبة إلى موضع المغناطيس الدوار تسمى فجوة E (E-gap, ATA 74)، وهي التوقيت الداخلي. إن اختلت ضعفت الشرارة حتى لو كان التوقيت على المحرك صحيحاً."
+   "heading_en": "Inside the magneto",
+   "text": "يشرح كتاب فنيي صيانة المحركات المغناطيس عالي الجهد كما يلي. مغناطيس دائم يدور بين قطبين فيتغير المجال في قلب حديدي عليه ملفان: ملف أساسي من لفات قليلة بسلك سميك، وملف ثانوي من لفات كثيرة بسلك رفيع. يمر في الملف الأساسي تيار عبر نقاط القاطع (Breaker points, ATA 74) المغلقة. وحين يبلغ هذا التيار أقصاه، تفتح حدبة النقاط فجأة، فينهار المجال بسرعة، ويتولد في الملف الثانوي جهد عالٍ جداً. ومكثف المغناطيس (Capacitor, ATA 74) الموصول عبر النقاط يمنع الشرر بينهما ويسرّع انهيار المجال. ثم يوجّه الموزّع (Distributor, ATA 74) الجهد العالي إلى السلك الصحيح في الحزمة حسب ترتيب الإشعال.\n\nلحظة فتح النقاط بالنسبة إلى موضع المغناطيس الدوار تسمى فجوة E (E-gap, ATA 74)، وهي التوقيت الداخلي. إن اختلت ضعفت الشرارة حتى لو كان التوقيت على المحرك صحيحاً.",
+   "text_en": "The Aviation Maintenance Technician Handbook—Powerplant explains the high-tension magneto as follows. A permanent magnet rotates between pole shoes, so the field changes in an iron core that carries two coils: a primary coil of a few turns of heavy wire, and a secondary coil of many turns of fine wire. Current flows in the primary coil through the closed breaker points. When this current reaches its peak, the cam suddenly opens the points, the field collapses rapidly, and a very high voltage is induced in the secondary coil. The magneto capacitor, or condenser, connected across the points, prevents arcing between them and speeds up the collapse of the field. The distributor then directs the high voltage to the correct lead in the harness according to the firing order.\n\nThe instant the points open relative to the position of the rotating magnet is called the E-gap, and it is the internal timing. If it is off, the spark weakens even when the timing to the engine is correct."
   },
   {
    "type": "text",
    "heading": "وصلة الدفع والسلك الأرضي",
-   "text": "عند التشغيل يدور المحرك ببطء، فلا يكفي دوران المغناطيس لشرارة قوية، والشرارة المبكرة قد تدفع المكبس إلى الخلف. لذلك تُركّب وصلة الدفع (Impulse coupling, ATA 74) بين المحرك والمغناطيس: تمسك أذرعها المغناطيس لحظة بينما يُشحن نابض، ثم تفلته قرب النقطة الميتة العليا فيدور بسرعة ويعطي شرارة قوية متأخرة. وبعد أن يدور المحرك تبعد القوة الطاردة الأذرع فتعمل الوصلة وصلة عادية. والنقرة التي تسمعها حين تُدار المروحة ببطء هي هذه الوصلة، وهي تذكير بأن المغناطيس جاهز للشرارة.\n\nالمفتاح يطفئ المغناطيس ولا يشغّله: في OFF يصل الملف الأساسي بالأرض عبر السلك الأرضي (P-lead). فإن انقطع السلك صار المغناطيس غير مؤرَّض (Hot magneto, ATA 74) يشعل مهما كان موقع المفتاح، كما في الدرس E071."
+   "heading_en": "Impulse coupling and P-lead",
+   "text": "عند التشغيل يدور المحرك ببطء، فلا يكفي دوران المغناطيس لشرارة قوية، والشرارة المبكرة قد تدفع المكبس إلى الخلف. لذلك تُركّب وصلة الدفع (Impulse coupling, ATA 74) بين المحرك والمغناطيس: تمسك أذرعها المغناطيس لحظة بينما يُشحن نابض، ثم تفلته قرب النقطة الميتة العليا فيدور بسرعة ويعطي شرارة قوية متأخرة. وبعد أن يدور المحرك تبعد القوة الطاردة الأذرع فتعمل الوصلة وصلة عادية. والنقرة التي تسمعها حين تُدار المروحة ببطء هي هذه الوصلة، وهي تذكير بأن المغناطيس جاهز للشرارة.\n\nالمفتاح يطفئ المغناطيس ولا يشغّله: في OFF يصل الملف الأساسي بالأرض عبر السلك الأرضي (P-lead). فإن انقطع السلك صار المغناطيس غير مؤرَّض (Hot magneto, ATA 74) يشعل مهما كان موقع المفتاح، كما في الدرس E071.",
+   "text_en": "During starting the engine turns slowly, so the magneto does not turn fast enough for a strong spark, and an early spark can drive the piston backward. That is why an impulse coupling is installed between the engine and the magneto: its pawls hold the magneto back for a moment while a spring winds up, then release it near top dead center, so the magneto snaps around quickly and delivers a strong, retarded spark. Once the engine is running, centrifugal force moves the pawls out of the way and the coupling works as an ordinary drive coupling. The click you hear when the propeller is turned slowly is this coupling, and it is a reminder that the magneto is ready to fire.\n\nThe switch turns the magneto off; it does not turn it on: in OFF it connects the primary coil to ground through the P-lead. If that lead is broken, the magneto becomes a hot (ungrounded) magneto that fires whatever the switch position, as in lesson E071."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المغناطيسان على علبة الملحقات وحزمة الأسلاك إلى الشمعات",
-   "parts": ["magnetos", "ignition_harness", "spark_plug", "accessory_housing"],
+   "label_en": "Show on the airplane: the two magnetos on the accessory housing and the harness leads to the spark plugs",
+   "parts": [
+    "magnetos",
+    "ignition_harness",
+    "spark_plug",
+    "accessory_housing"
+   ],
    "mode": "system"
   },
   {
    "type": "text",
    "heading": "التوقيت على المحرك",
-   "text": "توقيت المغناطيس على المحرك (Magneto timing, ATA 74) يعني أن يطلق المغناطيس شرارته حين يكون مكبس الأسطوانة الأولى في شوط الانضغاط قبل النقطة الميتة العليا بزاوية يحددها صانع المحرك. يُضبط بأداة تحدد النقطة الميتة العليا، ومؤشر زاوية على المروحة أو المرفق، وجهاز ضوء أو صوت يبين لحظة فتح النقاط. ومع الزمن تتآكل النقاط وتابع الحدبة فينزاح التوقيت، ولهذا يُفحص دورياً. التوقيت المتقدم أكثر من اللازم يرفع حرارة الأسطوانات وقد يسبب الاحتراق الانفجاري، والمتأخر ينقص القدرة ويرفع حرارة العادم."
+   "heading_en": "Timing to the engine",
+   "text": "توقيت المغناطيس على المحرك (Magneto timing, ATA 74) يعني أن يطلق المغناطيس شرارته حين يكون مكبس الأسطوانة الأولى في شوط الانضغاط قبل النقطة الميتة العليا بزاوية يحددها صانع المحرك. يُضبط بأداة تحدد النقطة الميتة العليا، ومؤشر زاوية على المروحة أو المرفق، وجهاز ضوء أو صوت يبين لحظة فتح النقاط. ومع الزمن تتآكل النقاط وتابع الحدبة فينزاح التوقيت، ولهذا يُفحص دورياً. التوقيت المتقدم أكثر من اللازم يرفع حرارة الأسطوانات وقد يسبب الاحتراق الانفجاري، والمتأخر ينقص القدرة ويرفع حرارة العادم.",
+   "text_en": "Magneto-to-engine timing means that the magneto fires when the piston of cylinder number one is on its compression stroke, ahead of top dead center by an angle set by the engine manufacturer. It is set with a tool that locates top dead center, a degree indicator on the propeller or the crankshaft, and a timing light or buzzer that shows the instant the points open. Over time the points and the cam follower wear and the timing drifts, which is why it is checked periodically. Timing that is too far advanced raises cylinder temperatures and can cause detonation; retarded timing reduces power and raises exhaust temperature."
   },
   {
    "type": "text",
    "heading": "حزمة الأسلاك",
-   "text": "حزمة أسلاك الإشعال (Ignition harness, ATA 74) أسلاك جهد عالٍ معزولة ومغلفة بشبكة معدنية، تحمي العزل وتمنع التشويش على الراديو. أعداؤها الحرارة قرب العادم، والاحتكاك بالحواجز والأنابيب، والزيت، والرطوبة. وعند طرف الشمعة كم عازل ونابض، يكفي أثر زيت أو بصمة إصبع عليه ليقفز الجهد إلى الأرض بدل الشمعة. وتوصيل الحزمة يتبع ترتيب الإشعال ومخطط صانع المحرك، فسلك واحد في غير مكانه يشعل أسطوانة في غير وقتها."
+   "heading_en": "The ignition harness",
+   "text": "حزمة أسلاك الإشعال (Ignition harness, ATA 74) أسلاك جهد عالٍ معزولة ومغلفة بشبكة معدنية، تحمي العزل وتمنع التشويش على الراديو. أعداؤها الحرارة قرب العادم، والاحتكاك بالحواجز والأنابيب، والزيت، والرطوبة. وعند طرف الشمعة كم عازل ونابض، يكفي أثر زيت أو بصمة إصبع عليه ليقفز الجهد إلى الأرض بدل الشمعة. وتوصيل الحزمة يتبع ترتيب الإشعال ومخطط صانع المحرك، فسلك واحد في غير مكانه يشعل أسطوانة في غير وقتها.",
+   "text_en": "The ignition harness is a set of insulated high-voltage leads covered with metal braid, which protects the insulation and prevents radio interference. Its enemies are heat near the exhaust, chafing against baffles and tubes, oil and moisture. At the spark plug end there is an insulating sleeve and a spring; a trace of oil or a fingerprint on it is enough for the voltage to jump to ground instead of to the plug. The harness is connected according to the firing order and the engine manufacturer's diagram, so a single lead in the wrong place fires a cylinder at the wrong time."
   },
   {
    "type": "steps",
    "title": "نقاط الفحص",
+   "title_en": "Inspection points",
    "items": [
     "افحص تثبيت المغناطيسين على علبة الملحقات وإحكام صواميلهما، والشقوق في جسميهما.",
     "افحص السلك الأرضي وطرفه وتوصيله، فهو ما يجعل OFF آمناً.",
@@ -69,98 +101,198 @@
     "اختبر عزل الحزمة بجهاز اختبار الجهد العالي إن طلب الدليل ذلك.",
     "افحص التوقيت على المحرك في المواعيد التي يحددها الصانع، والفحص الداخلي للنقاط والحدبة والمكثف والموزّع ووصلة الدفع حسب ساعاته.",
     "على كتلة الموزّع ابحث عن مسار الكربون (Carbon tracking, ATA 74): خط داكن رفيع يسرّب الشرارة إلى غير مكانها."
+   ],
+   "items_en": [
+    "Inspect the mounting of both magnetos on the accessory housing, the security of their nuts, and their housings for cracks.",
+    "Inspect the P-lead, its terminal and its connection: it is what makes OFF safe.",
+    "Inspect the harness along its whole length: chafing, heat damage, sharp bends, the condition of the braid, the clamps and the routing.",
+    "Inspect the harness terminals and their insulating sleeves for cracks, contamination and moisture, and clean them by the approved method.",
+    "Test the harness insulation with a high-voltage harness tester if the manual calls for it.",
+    "Check the timing to the engine at the intervals the manufacturer specifies, and carry out the internal inspection of the points, cam, capacitor, distributor and impulse coupling according to the magneto's hours in service.",
+    "On the distributor block, look for carbon tracking: a thin dark line that leaks the spark to the wrong place."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "كل مروحة حية",
-   "text": "قبل أي عمل على المغانيط أو الحزمة أو الشمعات، تأكد أن المفتاح على OFF ومنزوع، وعامل المروحة كأنها ستدور وتشتعل. وقبل فك المغناطيس أرّضه بالطريقة التي يحددها الدليل، ولا تقف في مسار المروحة وأنت تديرها بيدك."
+   "title_en": "Every propeller is live",
+   "text": "قبل أي عمل على المغانيط أو الحزمة أو الشمعات، تأكد أن المفتاح على OFF ومنزوع، وعامل المروحة كأنها ستدور وتشتعل. وقبل فك المغناطيس أرّضه بالطريقة التي يحددها الدليل، ولا تقف في مسار المروحة وأنت تديرها بيدك.",
+   "text_en": "Before any work on the magnetos, the harness or the spark plugs, make sure the switch is OFF and the key is removed, and treat the propeller as if it could turn and the engine could fire. Before removing a magneto, ground it by the method the manual specifies, and do not stand in the propeller's path while you turn it by hand."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال ومواقعه",
+   "label_en": "Show in the cockpit: the ignition switch and its positions",
    "panel": "nxi",
-   "hotspots": ["ignition_switch"]
+   "hotspots": [
+    "ignition_switch"
+   ]
   },
   {
    "type": "check",
    "q_ar": "المحرك يعمل على R وعلى L دون أي هبوط في الدورات. هل هذه نتيجة ممتازة؟",
-   "a_ar": "لا. غياب الهبوط يعني غالباً أن أحد المغناطيسين لا يُطفأ، كسلك أرضي مقطوع أو عطل في المفتاح، أو أن التوقيت متقدم. الطائرة لا تطير والمروحة خطرة حتى يُصلح."
+   "q_en": "The engine runs on R and on L with no RPM drop at all. Is this an excellent result?",
+   "a_ar": "لا. غياب الهبوط يعني غالباً أن أحد المغناطيسين لا يُطفأ، كسلك أرضي مقطوع أو عطل في المفتاح، أو أن التوقيت متقدم. الطائرة لا تطير والمروحة خطرة حتى يُصلح.",
+   "a_en": "No. No drop usually means that one of the magnetos is not being shut off, for example because of a broken P-lead or a faulty switch, or that the timing is advanced. The airplane must not fly, and the propeller is dangerous, until this is fixed."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "المغناطيس مولّد مستقل: مغناطيس دوار، وملفان، ونقاط تفتح في لحظة محسوبة، ومكثف، وموزّع يرسل الجهد العالي عبر الحزمة. وصلة الدفع تعطي شرارة قوية متأخرة عند التشغيل، والسلك الأرضي هو ما يطفئ المغناطيس. افحص التثبيت والسلك الأرضي والحزمة وأطرافها، والتوقيت في مواعيده، وخذ كل القيم من تعليمات الصانع."
+   "heading_en": "Summary",
+   "text": "المغناطيس مولّد مستقل: مغناطيس دوار، وملفان، ونقاط تفتح في لحظة محسوبة، ومكثف، وموزّع يرسل الجهد العالي عبر الحزمة. وصلة الدفع تعطي شرارة قوية متأخرة عند التشغيل، والسلك الأرضي هو ما يطفئ المغناطيس. افحص التثبيت والسلك الأرضي والحزمة وأطرافها، والتوقيت في مواعيده، وخذ كل القيم من تعليمات الصانع.",
+   "text_en": "The magneto is a self-contained generator: a rotating magnet, two coils, points that open at a calculated instant, a capacitor, and a distributor that sends the high voltage through the harness. The impulse coupling gives a strong, retarded spark at start, and the P-lead is what shuts the magneto off. Inspect the mounting, the P-lead, the harness and its terminals, check the timing at its intervals, and take every value from the manufacturer's instructions."
   }
  ],
- "key_terms": ["magneto", "dual_ignition", "breaker_points", "magneto_capacitor", "distributor", "e_gap", "impulse_coupling", "p_lead", "hot_magneto", "magneto_timing", "ignition_harness", "carbon_tracking"],
- "facts_used": ["engine.model", "ignition.magnetos", "ignition.plugs_per_cylinder", "ignition.positions"],
- "parts": ["magnetos", "ignition_harness", "spark_plug", "accessory_housing", "ignition_switch", "engine_io360"],
- "cockpit": ["ignition_switch"],
+ "key_terms": [
+  "magneto",
+  "dual_ignition",
+  "breaker_points",
+  "magneto_capacitor",
+  "distributor",
+  "e_gap",
+  "impulse_coupling",
+  "p_lead",
+  "hot_magneto",
+  "magneto_timing",
+  "ignition_harness",
+  "carbon_tracking"
+ ],
+ "facts_used": [
+  "engine.model",
+  "ignition.magnetos",
+  "ignition.plugs_per_cylinder",
+  "ignition.positions"
+ ],
+ "parts": [
+  "magnetos",
+  "ignition_harness",
+  "spark_plug",
+  "accessory_housing",
+  "ignition_switch",
+  "engine_io360"
+ ],
+ "cockpit": [
+  "ignition_switch"
+ ],
  "quiz": [
   {
    "q_ar": "لماذا يستمر المحرك بالعمل لو انطفأ النظام الكهربائي للطائرة كله؟",
+   "q_en": "Why does the engine keep running if the airplane's entire electrical system fails?",
    "choices_ar": [
     "لأن البطارية الاحتياطية تغذي المغانيط",
     "لأن المغناطيس يولّد جهد الإشعال بنفسه من دوران مغناطيسه الدائم",
     "لأن المولد المتناوب يغذي الشمعات مباشرة",
     "لأن الخليط يشتعل بحرارة الأسطوانة وحدها"
    ],
+   "choices_en": [
+    "Because the standby battery powers the magnetos",
+    "Because the magneto generates the ignition voltage itself from the rotation of its permanent magnet",
+    "Because the alternator feeds the spark plugs directly",
+    "Because the mixture ignites from cylinder heat alone"
+   ],
    "answer": 1,
-   "explain_ar": "المغناطيس مولّد مستقل يديره المحرك، فلا يعتمد على البطارية ولا على المولد المتناوب."
+   "explain_ar": "المغناطيس مولّد مستقل يديره المحرك، فلا يعتمد على البطارية ولا على المولد المتناوب.",
+   "explain_en": "The magneto is a self-contained generator driven by the engine, so it depends on neither the battery nor the alternator."
   },
   {
    "q_ar": "ما وظيفة وصلة الدفع عند تشغيل المحرك؟",
+   "q_en": "What does the impulse coupling do when the engine is started?",
    "choices_ar": [
     "تؤخر الشرارة وتدير المغناطيس بسرعة لحظية فتعطي شرارة قوية رغم الدوران البطيء",
     "تفصل المغناطيس عن المحرك أثناء الطيران",
     "تزيد تقديم الشرارة في الإقلاع",
     "تؤرض المغناطيس حين يكون المفتاح على OFF"
    ],
+   "choices_en": [
+    "It retards the spark and spins the magneto quickly for an instant, giving a strong spark despite the slow cranking",
+    "It disconnects the magneto from the engine in flight",
+    "It advances the spark further for takeoff",
+    "It grounds the magneto when the switch is OFF"
+   ],
    "answer": 0,
-   "explain_ar": "الوصلة تشحن نابضاً ثم تفلته قرب النقطة الميتة العليا، فتعطي شرارة قوية متأخرة تمنع دفع المكبس إلى الخلف."
+   "explain_ar": "الوصلة تشحن نابضاً ثم تفلته قرب النقطة الميتة العليا، فتعطي شرارة قوية متأخرة تمنع دفع المكبس إلى الخلف.",
+   "explain_en": "The coupling winds up a spring and then releases it near top dead center, giving a strong, retarded spark that keeps the piston from being driven backward."
   },
   {
    "q_ar": "ماذا يحدث في المغناطيس لحظة انفتاح نقاط القاطع؟",
+   "q_en": "What happens in the magneto at the instant the breaker points open?",
    "choices_ar": [
     "يتوقف المغناطيس الدائم عن الدوران",
     "يُشحن المكثف من البطارية",
     "ينهار المجال بسرعة فيتولد جهد عالٍ في الملف الثانوي يصل إلى الشمعة عبر الموزّع",
     "يتصل الملف الأساسي بالأرض فتتوقف الشرارة"
    ],
+   "choices_en": [
+    "The permanent magnet stops rotating",
+    "The capacitor is charged from the battery",
+    "The field collapses rapidly, inducing a high voltage in the secondary coil that reaches the spark plug through the distributor",
+    "The primary coil is grounded and the spark stops"
+   ],
    "answer": 2,
-   "explain_ar": "قطع تيار الملف الأساسي في أقصاه يُنتج انهياراً سريعاً للمجال، فيتولد الجهد العالي في الملف الثانوي."
+   "explain_ar": "قطع تيار الملف الأساسي في أقصاه يُنتج انهياراً سريعاً للمجال، فيتولد الجهد العالي في الملف الثانوي.",
+   "explain_en": "Interrupting the primary current at its peak makes the field collapse rapidly, so the high voltage is induced in the secondary coil."
   },
   {
    "q_ar": "خط داكن رفيع على سطح كتلة الموزّع بين نقطتين. ما هو وما خطره؟",
+   "q_en": "A thin dark line on the surface of the distributor block, running between two contacts. What is it, and why is it dangerous?",
    "choices_ar": [
     "أثر زيت طبيعي لا يحتاج إجراء",
     "علامة توقيت من المصنع",
     "خدش سطحي لا أثر له",
     "مسار كربون يسرّب الشرارة إلى غير مكانها، فتخطئ الأسطوانة أو تشتعل في غير وقتها"
    ],
+   "choices_en": [
+    "A normal oil trace that needs no action",
+    "A factory timing mark",
+    "A surface scratch with no effect",
+    "A carbon track that leaks the spark to the wrong place, so the cylinder misfires or fires at the wrong time"
+   ],
    "answer": 3,
-   "explain_ar": "مسار الكربون طريق موصل للجهد العالي على سطح العازل، فيُفحص ويُعالج حسب تعليمات صانع المغناطيس."
+   "explain_ar": "مسار الكربون طريق موصل للجهد العالي على سطح العازل، فيُفحص ويُعالج حسب تعليمات صانع المغناطيس.",
+   "explain_en": "A carbon track is a conductive path for the high voltage across the surface of the insulator, so it is inspected and dealt with according to the magneto manufacturer's instructions."
   },
   {
    "q_ar": "هبوط كبير في الدورات على مغناطيس واحد فقط في فحص التشغيل. بماذا تبدأ؟",
+   "q_en": "A large RPM drop on one magneto only during the run-up. Where do you start?",
    "choices_ar": [
     "باستبدال المغناطيس فوراً",
     "بضبط الخليط على الأغنى",
     "بالشمعات وأسلاك الحزمة التي يغذيها ذلك المغناطيس، ثم توقيته وحالته",
     "بتغيير مفتاح الإشعال"
    ],
+   "choices_en": [
+    "Replacing the magneto right away",
+    "Setting the mixture to full rich",
+    "The spark plugs and harness leads that magneto feeds, then its timing and condition",
+    "Replacing the ignition switch"
+   ],
    "answer": 2,
-   "explain_ar": "الأسباب الأكثر شيوعاً والأسهل فحصاً شمعة متسخة أو سلك معيب في جهة ذلك المغناطيس، ثم يُفحص المغناطيس نفسه."
+   "explain_ar": "الأسباب الأكثر شيوعاً والأسهل فحصاً شمعة متسخة أو سلك معيب في جهة ذلك المغناطيس، ثم يُفحص المغناطيس نفسه.",
+   "explain_en": "The most common causes, and the easiest to check, are a fouled spark plug or a faulty lead on that magneto's side; then the magneto itself is inspected."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 4 (reciprocating engine ignition systems)"},
-  {"id": "PHAK", "loc": "Chapter 7 (ignition system)"},
-  {"id": "IM", "loc": "Section 7"},
-  {"id": "IPC", "loc": "Ignition (ATA 74-20 grouping per the Birjis catalog)"},
-  {"id": "P43D", "loc": "(d)"}
+  {
+   "id": "PP",
+   "loc": "Chapter 4 (reciprocating engine ignition systems)"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7 (ignition system)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7"
+  },
+  {
+   "id": "IPC",
+   "loc": "Ignition (ATA 74-20 grouping per the Birjis catalog)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

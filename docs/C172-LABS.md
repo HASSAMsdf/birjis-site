@@ -237,6 +237,7 @@ Performance (the machine and phones are modest):
 |---|---|
 | `en(obj)` | add English pairs |
 | `cl(v,a,b)`, `nf(v,d)`, `ar(s)` | clamp, en-US number, "is Arabic" |
+| `ltr()` | true when the app is in English (reads `IL.lang`). A drawing is never mirrored, but a list whose lines start with a mark (a check circle, a pointer beside the current line) mirrors its x positions with it, so its lines start from the left in English (risk_layers checklist, P071) |
 | `fact`, `num`, `rng`, `ft`, `unit` | verified facts (section 3) |
 | `mix(a,b,t)`, `alpha(c,a)`, `surf(C,t)` | colours |
 | `m(W,H)` | layout metrics |

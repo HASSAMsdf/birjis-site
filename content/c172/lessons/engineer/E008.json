@@ -17,31 +17,47 @@
   "أن يحدد متى يلزم تفويض الفحص، وما يضيفه إلى الشهادة.",
   "أن يطبّق شروط الخبرة السابقة والخبرة الحديثة قبل قبول عمل أو توقيعه."
  ],
+ "objectives_en": [
+  "Explain what a mechanic certificate with an airframe rating and a powerplant rating allows on the aircraft and its appliances.",
+  "Recognize the work excluded from a mechanic's privileges: repairs and alterations of instruments, and major repairs and alterations of propellers.",
+  "Identify when an Inspection Authorization is required, and what it adds to the certificate.",
+  "Apply the requirements for previous experience and recent experience before accepting or signing for a job."
+ ],
  "summary_ar": "ما الذي يجوز لفني الصيانة الذي يحمل تأهيل الهيكل أو المحرك أن يؤديه ويوقّعه على سيسنا 172S، وما المستثنى من صلاحياته، وما الذي يضيفه تفويض الفحص، حسب نموذج FAA مرجعاً.",
+ "summary_en": "What a mechanic holding an airframe or powerplant rating may perform and sign for on a Cessna 172S, what is excluded from those privileges, and what the Inspection Authorization adds, using the FAA model as the reference.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم الموضوع؟",
-   "text": "حصلت على شهادة فني صيانة بتأهيلي الهيكل والمحرك. في أسبوعك الأول يطلب منك مالك طائرة 172S ثلاثة أشياء: إصلاح عطل داخل مقياس الارتفاع الاحتياطي، وتقويم انحناء في شفرة المروحة المعدنية، وإجراء الفحص السنوي. الجواب الصحيح عن الثلاثة: «ليس بهذه الشهادة وحدها». معرفة حدودك جزء من مهنتك، مثل معرفة صلاحياتك."
+   "heading_en": "Why does this matter?",
+   "text": "حصلت على شهادة فني صيانة بتأهيلي الهيكل والمحرك. في أسبوعك الأول يطلب منك مالك طائرة 172S ثلاثة أشياء: إصلاح عطل داخل مقياس الارتفاع الاحتياطي، وتقويم انحناء في شفرة المروحة المعدنية، وإجراء الفحص السنوي. الجواب الصحيح عن الثلاثة: «ليس بهذه الشهادة وحدها». معرفة حدودك جزء من مهنتك، مثل معرفة صلاحياتك.",
+   "text_en": "You have just earned a mechanic certificate with airframe and powerplant ratings. In your first week, the owner of a 172S asks you for three things: to repair a fault inside the standby altimeter, to straighten a bent blade on the metal propeller, and to perform the annual inspection. The correct answer to all three: “Not with this certificate alone.” Knowing your limits is part of your profession, just like knowing your privileges."
   },
   {
    "type": "text",
    "heading": "الشهادة والتأهيلان",
-   "text": "في نموذج FAA تصدر شهادة فني الصيانة (Mechanic) بموجب Part 65 بتأهيل الهيكل (Airframe rating) أو تأهيل المحرك (Powerplant rating) أو كليهما. ويُشترط لها حد أدنى للعمر، وإتقان اللغة الإنجليزية قراءة وكتابة وكلاماً وفهماً، وخبرة عملية محددة المدة أو التخرج من مدرسة معتمدة بموجب Part 147، ثم اختبارات تحريرية وشفهية وعملية.\n\nوالشهادة لا تنتهي بمرور الزمن، لكن ممارسة صلاحياتها مشروطة بخبرة حديثة، كما سيأتي. ويحتفظ الفني بشهادته في مكان عمله ويبرزها عند الطلب."
+   "heading_en": "The certificate and the two ratings",
+   "text": "في نموذج FAA تصدر شهادة فني الصيانة (Mechanic) بموجب Part 65 بتأهيل الهيكل (Airframe rating) أو تأهيل المحرك (Powerplant rating) أو كليهما. ويُشترط لها حد أدنى للعمر، وإتقان اللغة الإنجليزية قراءة وكتابة وكلاماً وفهماً، وخبرة عملية محددة المدة أو التخرج من مدرسة معتمدة بموجب Part 147، ثم اختبارات تحريرية وشفهية وعملية.\n\nوالشهادة لا تنتهي بمرور الزمن، لكن ممارسة صلاحياتها مشروطة بخبرة حديثة، كما سيأتي. ويحتفظ الفني بشهادته في مكان عمله ويبرزها عند الطلب.",
+   "text_en": "In the FAA model, the mechanic certificate is issued under Part 65 with an airframe rating, a powerplant rating, or both. It requires a minimum age; the ability to read, write, speak and understand English; practical experience of a specified duration or graduation from a school certificated under Part 147; and then written, oral and practical tests.\n\nThe certificate does not expire with time, but exercising its privileges depends on recent experience, as described below. The mechanic keeps the certificate at the place of work and presents it on request."
   },
   {
    "type": "text",
    "heading": "الصلاحيات العامة واستثناءاتها",
-   "text": "تجيز الفقرة 65.81 للفني أن يؤدي أو يشرف على الصيانة (Maintenance) والصيانة الوقائية (Preventive maintenance) والتعديل للطائرة أو الملحقات (Appliances) أو قطعها في حدود تأهيله، مع استثناءين صريحين: الإصلاح الكبير (Major repair) والتعديل الكبير (Major alteration) للمروحة (Propeller, ATA 61)، وأي إصلاح أو تعديل للعدادات وأجهزة القياس (Instruments). أما الملحقات، مثل المغناطيس (Magneto, ATA 74) ومضخة الوقود، فليست هي المستثناة، ويعمل عليها الفني ضمن تأهيله.\n\nوتضع الفقرة نفسها شرطين. الأول: لا يشرف الفني على عمل ولا يعيده إلى الخدمة ما لم يكن قد أداه بإتقان من قبل؛ وإلا أثبت قدرته بأدائه أمام السلطة، أو تحت الإشراف المباشر لفني مؤهل سبق له أداؤه. والثاني: أن يفهم تعليمات المصنّع الحالية وأدلة الصيانة الخاصة بذلك العمل."
+   "heading_en": "General privileges and their exceptions",
+   "text": "تجيز الفقرة 65.81 للفني أن يؤدي أو يشرف على الصيانة (Maintenance) والصيانة الوقائية (Preventive maintenance) والتعديل للطائرة أو الملحقات (Appliances) أو قطعها في حدود تأهيله، مع استثناءين صريحين: الإصلاح الكبير (Major repair) والتعديل الكبير (Major alteration) للمروحة (Propeller, ATA 61)، وأي إصلاح أو تعديل للعدادات وأجهزة القياس (Instruments). أما الملحقات، مثل المغناطيس (Magneto, ATA 74) ومضخة الوقود، فليست هي المستثناة، ويعمل عليها الفني ضمن تأهيله.\n\nوتضع الفقرة نفسها شرطين. الأول: لا يشرف الفني على عمل ولا يعيده إلى الخدمة ما لم يكن قد أداه بإتقان من قبل؛ وإلا أثبت قدرته بأدائه أمام السلطة، أو تحت الإشراف المباشر لفني مؤهل سبق له أداؤه. والثاني: أن يفهم تعليمات المصنّع الحالية وأدلة الصيانة الخاصة بذلك العمل.",
+   "text_en": "Section 65.81 allows a mechanic to perform or supervise the maintenance, preventive maintenance and alteration of an aircraft, an appliance, or parts of them, within the limits of their rating, with two explicit exceptions: major repairs and major alterations of propellers (ATA 61), and any repair or alteration of instruments. Appliances, such as the magneto (ATA 74) and the fuel pump, are not excluded; a mechanic works on them within their rating.\n\nThe same section sets two conditions. First: a mechanic may not supervise work, or approve it for return to service, unless they have satisfactorily performed it before; otherwise, they must show their ability by performing it to the satisfaction of the authority, or under the direct supervision of a qualified mechanic who has performed it before. Second: the mechanic must understand the manufacturer's current instructions and the maintenance manuals for that work."
   },
   {
    "type": "text",
    "heading": "ما يضيفه كل تأهيل",
-   "text": "تأهيل الهيكل يجيز للفني أن يوافق على إعادة الهيكل وقطعه وملحقاته إلى الخدمة (Approval for return to service) بعد صيانة أو تعديل أداه أو أشرف عليه أو فحصه، عدا الإصلاح والتعديل الكبير. وتأهيل المحرك يجيز الأمر نفسه للمحرك والمروحة وقطعهما وملحقاتهما.\n\nلذلك يُجري فحص 100 ساعة (100-hour inspection) لطائرة كاملة فنيٌّ يحمل التأهيلين. وفني بتأهيل المحرك وحده لا يوقّع إصلاح قشرة جناح، وفني بتأهيل الهيكل وحده لا يوقّع تبديل أسطوانة (Cylinder)."
+   "heading_en": "What each rating adds",
+   "text": "تأهيل الهيكل يجيز للفني أن يوافق على إعادة الهيكل وقطعه وملحقاته إلى الخدمة (Approval for return to service) بعد صيانة أو تعديل أداه أو أشرف عليه أو فحصه، عدا الإصلاح والتعديل الكبير. وتأهيل المحرك يجيز الأمر نفسه للمحرك والمروحة وقطعهما وملحقاتهما.\n\nلذلك يُجري فحص 100 ساعة (100-hour inspection) لطائرة كاملة فنيٌّ يحمل التأهيلين. وفني بتأهيل المحرك وحده لا يوقّع إصلاح قشرة جناح، وفني بتأهيل الهيكل وحده لا يوقّع تبديل أسطوانة (Cylinder).",
+   "text_en": "The airframe rating allows the mechanic to approve the airframe, its parts and its appliances for return to service after maintenance or an alteration that they performed, supervised or inspected, except major repairs and alterations. The powerplant rating allows the same for the engine and the propeller, their parts and their appliances.\n\nThat is why a 100-hour inspection of a complete aircraft is performed by a mechanic holding both ratings. A mechanic with only a powerplant rating does not sign for a wing skin repair, and a mechanic with only an airframe rating does not sign for a cylinder replacement."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح لتأهيل الهيكل، والمحرك والمروحة لتأهيل المحرك، والشاشات حيث يُستثنى إصلاح العدادات وأجهزة القياس",
+   "label_en": "Show on the aircraft: the wing for the airframe rating, the engine and propeller for the powerplant rating, and the displays, where instrument repair is excluded",
    "parts": [
     "wing",
     "engine_io360",
@@ -53,16 +69,21 @@
   {
    "type": "text",
    "heading": "حدود أخرى",
-   "text": "الخبرة الحديثة: لا يمارس الفني صلاحياته ما لم يكن، خلال فترة سابقة تحددها الفقرة 65.83، قد عمل بشهادته مدة دنيا، أو أشرف فنياً على فنيين آخرين، أو وجدته السلطة قادراً على العمل.\n\nالعمل الكبير: يجوز للفني أن يؤدي إصلاحاً أو تعديلاً كبيراً في الهيكل أو المحرك ضمن تأهيله، لكنه لا يوقّع الإعادة إلى الخدمة (Approval for return to service) بعده.\n\nالفحص السنوي (Annual inspection): لا يجريه الفني بشهادته وحدها."
+   "heading_en": "Other limits",
+   "text": "الخبرة الحديثة: لا يمارس الفني صلاحياته ما لم يكن، خلال فترة سابقة تحددها الفقرة 65.83، قد عمل بشهادته مدة دنيا، أو أشرف فنياً على فنيين آخرين، أو وجدته السلطة قادراً على العمل.\n\nالعمل الكبير: يجوز للفني أن يؤدي إصلاحاً أو تعديلاً كبيراً في الهيكل أو المحرك ضمن تأهيله، لكنه لا يوقّع الإعادة إلى الخدمة (Approval for return to service) بعده.\n\nالفحص السنوي (Annual inspection): لا يجريه الفني بشهادته وحدها.",
+   "text_en": "Recent experience: a mechanic may not exercise their privileges unless, within a preceding period set by section 65.83, they have worked under the certificate for a minimum time, or have technically supervised other mechanics, or the authority has found them able to do the work.\n\nMajor work: a mechanic may perform a major repair or alteration to the airframe or engine within their rating, but does not sign the approval for return to service after it.\n\nThe annual inspection: a mechanic does not perform it with the certificate alone."
   },
   {
    "type": "text",
    "heading": "تفويض الفحص",
-   "text": "تفويض الفحص (Inspection Authorization, IA) صلاحية إضافية تُمنح لفني يحمل التأهيلين منذ مدة دنيا، ويعمل بهما فعلياً، ولديه مكان عمل ثابت ومعدات وبيانات فنية مناسبة، واجتاز اختباراً. يجيز لحامله إجراء الفحص السنوي، والموافقة على الإعادة إلى الخدمة بعد إصلاح أو تعديل كبير أُنجز وفق بيانات معتمدة، وإجراء الفحص التدريجي أو الإشراف عليه. ويُجدَّد التفويض دورياً بشروط نشاط تحددها اللوائح."
+   "heading_en": "The Inspection Authorization",
+   "text": "تفويض الفحص (Inspection Authorization, IA) صلاحية إضافية تُمنح لفني يحمل التأهيلين منذ مدة دنيا، ويعمل بهما فعلياً، ولديه مكان عمل ثابت ومعدات وبيانات فنية مناسبة، واجتاز اختباراً. يجيز لحامله إجراء الفحص السنوي، والموافقة على الإعادة إلى الخدمة بعد إصلاح أو تعديل كبير أُنجز وفق بيانات معتمدة، وإجراء الفحص التدريجي أو الإشراف عليه. ويُجدَّد التفويض دورياً بشروط نشاط تحددها اللوائح.",
+   "text_en": "The Inspection Authorization (IA) is an additional privilege granted to a mechanic who has held both ratings for a minimum period, actively uses them, has a fixed base of operation with suitable equipment and technical data, and has passed a test. It allows its holder to perform the annual inspection, to approve the return to service after a major repair or alteration done in accordance with approved data, and to perform or supervise a progressive inspection. The authorization is renewed periodically, subject to activity requirements set by the regulations."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: عدادات وأجهزة قياس يجوز للفني فكها وتركيبها وفق التعليمات، أما إصلاحها الداخلي فلمحطة إصلاح مؤهلة",
+   "label_en": "Show in the cockpit: instruments that a mechanic may remove and install according to the instructions; their internal repair is for a qualified repair station",
    "panel": "nxi",
    "hotspots": [
     "standby_2017_2022",
@@ -72,6 +93,7 @@
   {
    "type": "steps",
    "title": "قبل أن تقبل العمل",
+   "title_en": "Before you accept the job",
    "items": [
     "هل العمل ضمن تأهيلي: الهيكل أم المحرك؟",
     "هل هو إصلاح أو تعديل لعداد أو جهاز قياس، أو إصلاح أو تعديل كبير للمروحة؟ إن كان كذلك فمكانه محطة إصلاح مؤهلة.",
@@ -79,34 +101,52 @@
     "هل أديت هذا العمل بإتقان من قبل؟ إن لم أؤده فأعمل تحت الإشراف المباشر لمن سبق له أداؤه.",
     "هل معي تعليمات المصنّع الحالية والأدوات المناسبة؟",
     "هل خبرتي الحديثة سارية؟"
+   ],
+   "items_en": [
+    "Is the work within my rating: airframe or powerplant?",
+    "Is it a repair or alteration of an instrument, or a major repair or alteration of the propeller? If so, it belongs at a qualified repair station.",
+    "Is it a major repair or alteration? I perform it if it is within my rating, and the signature belongs to the Inspection Authorization holder.",
+    "Have I performed this work satisfactorily before? If not, I work under the direct supervision of someone who has.",
+    "Do I have the manufacturer's current instructions and the proper tools?",
+    "Is my recent experience current?"
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "حدودك تحمي الطائرة",
-   "text": "حدود الشهادة ليست إجراءً ورقياً. العدادات وأجهزة القياس تحتاج معايرة ومعدات لا تملكها الورشة العادية، وشفرة المروحة المقوّمة بلا بيانات المصنّع قد تنكسر في الجو. حين يقع العمل خارج حدودك، أرسله لمن يملك الصلاحية والمعدات."
+   "title_en": "Your limits protect the aircraft",
+   "text": "حدود الشهادة ليست إجراءً ورقياً. العدادات وأجهزة القياس تحتاج معايرة ومعدات لا تملكها الورشة العادية، وشفرة المروحة المقوّمة بلا بيانات المصنّع قد تنكسر في الجو. حين يقع العمل خارج حدودك، أرسله لمن يملك الصلاحية والمعدات.",
+   "text_en": "The limits of the certificate are not a paperwork formality. Instruments need calibration and equipment that an ordinary shop does not have, and a propeller blade straightened without the manufacturer's data may break in flight. When the work falls outside your limits, send it to someone who has the privileges and the equipment."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الظن أن فني الصيانة يجري الفحص السنوي.\n\nثانياً: فتح عداد أو جهاز قياس «لإصلاح بسيط» في داخله.\n\nثالثاً: تقويم شفرة مروحة معدنية في الورشة.\n\nرابعاً: التوقيع خارج التأهيل، كفني محرك يوقّع إصلاح هيكل.\n\nخامساً: نسيان شرط الخبرة الحديثة بعد سنوات بعيداً عن العمل."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الظن أن فني الصيانة يجري الفحص السنوي.\n\nثانياً: فتح عداد أو جهاز قياس «لإصلاح بسيط» في داخله.\n\nثالثاً: تقويم شفرة مروحة معدنية في الورشة.\n\nرابعاً: التوقيع خارج التأهيل، كفني محرك يوقّع إصلاح هيكل.\n\nخامساً: نسيان شرط الخبرة الحديثة بعد سنوات بعيداً عن العمل.",
+   "text_en": "First: thinking that a mechanic performs the annual inspection.\n\nSecond: opening an instrument for a “simple repair” inside it.\n\nThird: straightening a metal propeller blade in the shop.\n\nFourth: signing outside one's rating, such as a powerplant mechanic signing for an airframe repair.\n\nFifth: forgetting the recent experience requirement after years away from the work."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "تتبع دول كثيرة نظام رخص لمهندسي الصيانة مستمداً من الملحق 1 لاتفاقية شيكاغو، بفئات وتأهيلات للطرازات تختلف عن تأهيلي FAA. أنظمة سلطة الطيران المدني العراقية هي المرجع لصلاحيات الرخصة المحلية."
+   "title_en": "Outside the United States",
+   "text": "تتبع دول كثيرة نظام رخص لمهندسي الصيانة مستمداً من الملحق 1 لاتفاقية شيكاغو، بفئات وتأهيلات للطرازات تختلف عن تأهيلي FAA. أنظمة سلطة الطيران المدني العراقية هي المرجع لصلاحيات الرخصة المحلية.",
+   "text_en": "Many countries follow a licensing system for maintenance engineers derived from Annex 1 to the Chicago Convention, with categories and type ratings that differ from the two FAA ratings. The regulations of the Iraqi Civil Aviation Authority are the reference for the privileges of the local license."
   },
   {
    "type": "check",
    "q_ar": "مالك يطلب منك تبديل مؤشر السرعة الاحتياطي التالف بعداد جديد مطابق. هل هذا من صلاحياتك؟",
-   "a_ar": "تبديل العداد كاملاً بعداد مطابق ومؤهل وفق دليل الصيانة صيانةٌ يجوز لفني يحمل تأهيل الهيكل. أما فتح العداد وإصلاحه من الداخل فمستثنى، ومكانه محطة إصلاح مؤهلة."
+   "q_en": "An owner asks you to replace the damaged standby airspeed indicator with a new, matching instrument. Is this within your privileges?",
+   "a_ar": "تبديل العداد كاملاً بعداد مطابق ومؤهل وفق دليل الصيانة صيانةٌ يجوز لفني يحمل تأهيل الهيكل. أما فتح العداد وإصلاحه من الداخل فمستثنى، ومكانه محطة إصلاح مؤهلة.",
+   "a_en": "Replacing the complete instrument with a matching, eligible instrument according to the maintenance manual is maintenance that a mechanic with an airframe rating may do. Opening the instrument and repairing it from the inside, however, is excluded, and belongs at a qualified repair station."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "شهادة فني الصيانة تجيز العمل والتوقيع في حدود تأهيلها، بشرط الخبرة السابقة والحديثة وفهم تعليمات المصنّع. يُستثنى منها إصلاح العدادات وأجهزة القياس وتعديلها، والإصلاح والتعديل الكبير للمروحة، ولا توقيع بها على عمل كبير ولا فحص سنوي؛ هذان لحامل تفويض الفحص."
+   "heading_en": "Summary",
+   "text": "شهادة فني الصيانة تجيز العمل والتوقيع في حدود تأهيلها، بشرط الخبرة السابقة والحديثة وفهم تعليمات المصنّع. يُستثنى منها إصلاح العدادات وأجهزة القياس وتعديلها، والإصلاح والتعديل الكبير للمروحة، ولا توقيع بها على عمل كبير ولا فحص سنوي؛ هذان لحامل تفويض الفحص.",
+   "text_en": "The mechanic certificate allows work and signing within the limits of its ratings, provided the mechanic has the previous and recent experience and understands the manufacturer's instructions. Excluded from it are repairs and alterations of instruments and major repairs and alterations of propellers, and it does not allow signing for major work or for an annual inspection; those two belong to the Inspection Authorization holder."
   }
  ],
  "key_terms": [
@@ -136,58 +176,98 @@
  "quiz": [
   {
    "q_ar": "فني صيانة يحمل تأهيل المحرك فقط. أي عمل مما يلي يجوز له أن يعيده إلى الخدمة؟",
+   "q_en": "A mechanic holds only a powerplant rating. Which of the following jobs may they approve for return to service?",
    "choices_ar": [
     "إصلاح بسيط في قشرة الجناح",
     "تبديل مرشح الزيت وفحص المحرك بعده",
     "إصلاح مقياس الارتفاع من الداخل",
     "تعديل كبير في المحرك وفق بيانات معتمدة"
    ],
+   "choices_en": [
+    "A minor repair to the wing skin",
+    "Changing the oil filter and inspecting the engine afterwards",
+    "Repairing the altimeter from the inside",
+    "A major alteration to the engine in accordance with approved data"
+   ],
    "answer": 1,
-   "explain_ar": "مرشح الزيت عمل بسيط ضمن تأهيل المحرك. قشرة الجناح خارج تأهيله، وإصلاح العدادات وأجهزة القياس مستثنى، والتعديل الكبير يحتاج توقيع حامل تفويض الفحص."
+   "explain_ar": "مرشح الزيت عمل بسيط ضمن تأهيل المحرك. قشرة الجناح خارج تأهيله، وإصلاح العدادات وأجهزة القياس مستثنى، والتعديل الكبير يحتاج توقيع حامل تفويض الفحص.",
+   "explain_en": "The oil filter is minor work within the powerplant rating. The wing skin is outside that rating, instrument repair is excluded, and a major alteration requires the signature of an Inspection Authorization holder."
   },
   {
    "q_ar": "مالك يطلب إصلاح عطل داخل مؤشر السرعة الاحتياطي. ما الرد الصحيح من فني بالتأهيلين؟",
+   "q_en": "An owner asks for a fault inside the standby airspeed indicator to be repaired. What is the correct response from a mechanic with both ratings?",
    "choices_ar": [
     "يفتحه ويصلحه ما دام يحمل تأهيل الهيكل",
     "يصلحه بشرط رحلة اختبار بعده",
     "يصلحه إن وافق المالك كتابةً",
     "إصلاح العدادات وأجهزة القياس مستثنى من صلاحياته، فيرسله إلى محطة إصلاح مؤهلة"
    ],
+   "choices_en": [
+    "Open it and repair it, since they hold an airframe rating",
+    "Repair it, on condition of a test flight afterwards",
+    "Repair it if the owner agrees in writing",
+    "Instrument repair is excluded from their privileges, so they send it to a qualified repair station"
+   ],
    "answer": 3,
-   "explain_ar": "الفقرة 65.81 تستثني أي إصلاح أو تعديل للعدادات وأجهزة القياس (Instruments)، لا للملحقات (Appliances). موافقة المالك أو رحلة الاختبار لا توسّعان صلاحيات الشهادة."
+   "explain_ar": "الفقرة 65.81 تستثني أي إصلاح أو تعديل للعدادات وأجهزة القياس (Instruments)، لا للملحقات (Appliances). موافقة المالك أو رحلة الاختبار لا توسّعان صلاحيات الشهادة.",
+   "explain_en": "Section 65.81 excludes any repair or alteration of instruments, not of appliances. The owner's consent or a test flight does not extend the certificate's privileges."
   },
   {
    "q_ar": "من يجري الفحص السنوي لطائرة 172S في نموذج FAA؟",
+   "q_en": "In the FAA model, who performs the annual inspection of a 172S?",
    "choices_ar": [
     "حامل تفويض فحص، أو محطة إصلاح أو مصنّع مخوّل",
     "أي فني صيانة يحمل تأهيل الهيكل",
     "الطيار المالك",
     "أي فني صيانة بالتأهيلين دون تفويض"
    ],
+   "choices_en": [
+    "An Inspection Authorization holder, or an authorized repair station or manufacturer",
+    "Any mechanic holding an airframe rating",
+    "The pilot-owner",
+    "Any mechanic with both ratings but no authorization"
+   ],
    "answer": 0,
-   "explain_ar": "الفحص السنوي من صلاحيات تفويض الفحص، لا من صلاحيات الشهادة وحدها. أما فحص 100 ساعة فيجريه فني بالتأهيلين."
+   "explain_ar": "الفحص السنوي من صلاحيات تفويض الفحص، لا من صلاحيات الشهادة وحدها. أما فحص 100 ساعة فيجريه فني بالتأهيلين.",
+   "explain_en": "The annual inspection is a privilege of the Inspection Authorization, not of the certificate alone. The 100-hour inspection, on the other hand, is performed by a mechanic with both ratings."
   },
   {
    "q_ar": "فني بالتأهيلين لم يسبق له تبديل حزمة أسلاك الإشعال، ويريد أن يعيد الطائرة إلى الخدمة بعد هذا العمل. ماذا تشترط الفقرة 65.81؟",
+   "q_en": "A mechanic with both ratings has never replaced an ignition harness before, and wants to approve the aircraft for return to service after this work. What does section 65.81 require?",
    "choices_ar": [
     "لا شيء ما دام يحمل التأهيل",
     "أن يرفض كل عمل جديد عليه",
     "أن يثبت قدرته بأدائه أمام السلطة أو تحت الإشراف المباشر لفني سبق له أداؤه",
     "أن يوقّع المالك بدلاً منه"
    ],
+   "choices_en": [
+    "Nothing, as long as they hold the rating",
+    "That they refuse every job that is new to them",
+    "That they show their ability by performing the work to the satisfaction of the authority, or under the direct supervision of a mechanic who has done it before",
+    "That the owner signs instead of them"
+   ],
    "answer": 2,
-   "explain_ar": "الشرط ليس منع العمل الجديد، بل إثبات القدرة عليه أولاً. والمالك لا يملك صلاحية التوقيع على عمل فني الصيانة."
+   "explain_ar": "الشرط ليس منع العمل الجديد، بل إثبات القدرة عليه أولاً. والمالك لا يملك صلاحية التوقيع على عمل فني الصيانة.",
+   "explain_en": "The requirement is not to forbid new work but to prove the ability to do it first. And the owner has no authority to sign for a mechanic's work."
   },
   {
    "q_ar": "ما الذي يضيفه تفويض الفحص إلى تأهيلي الهيكل والمحرك؟",
+   "q_en": "What does the Inspection Authorization add to the airframe and powerplant ratings?",
    "choices_ar": [
     "إصلاح العدادات وأجهزة القياس من الداخل",
     "إجراء الفحص السنوي والموافقة على الإعادة إلى الخدمة بعد الإصلاح والتعديل الكبير",
     "قيادة الطائرة في رحلة الاختبار",
     "إصدار شهادات نوع إضافية"
    ],
+   "choices_en": [
+    "Repairing instruments from the inside",
+    "Performing the annual inspection, and approving the return to service after major repairs and alterations",
+    "Flying the aircraft on the test flight",
+    "Issuing Supplemental Type Certificates"
+   ],
    "answer": 1,
-   "explain_ar": "هاتان هما الصلاحيتان الأساسيتان لتفويض الفحص، مع الفحص التدريجي. إصلاح العدادات وأجهزة القياس يبقى لمحطة إصلاح مؤهلة، والشهادات الإضافية تصدرها السلطة."
+   "explain_ar": "هاتان هما الصلاحيتان الأساسيتان لتفويض الفحص، مع الفحص التدريجي. إصلاح العدادات وأجهزة القياس يبقى لمحطة إصلاح مؤهلة، والشهادات الإضافية تصدرها السلطة.",
+   "explain_en": "These are the two basic privileges of the Inspection Authorization, along with the progressive inspection. Instrument repair remains with a qualified repair station, and supplemental type certificates are issued by the authority."
   }
  ],
  "sources": [

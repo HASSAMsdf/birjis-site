@@ -7,8 +7,11 @@
  "name_ar": "مقبس الطاقة الخارجية",
  "name_en": "External power receptacle",
  "function_ar": "مقبس يوصل إليه مصدر كهرباء أرضي لتشغيل المحرك أو تغذية الأنظمة على الأرض دون استنزاف البطارية.",
+ "function_en": "A socket for plugging in a ground power source to start the engine or power the systems on the ground without draining the battery.",
  "description_ar": "مقبس الطاقة الخارجية (External power receptacle, ATA 24) مقبس على جانب مقدمة الطائرة، خلف باب صغير، يوصل إليه مصدر طاقة أرضي (Ground power unit) يعطي تياراً مستمراً بجهد النظام {{fact:elec.system}}. يفيد في صباح بارد حين تكون البطارية ضعيفة، وفي أعمال الصيانة التي تحتاج تشغيل الأجهزة طويلاً على الأرض دون أن تفرغ البطارية. ولا يتصل المقبس بالنواقل مباشرة: يصل التيار عبر مرحّل الطاقة الخارجية في وحدة توزيع الطاقة، وفي تصميمات كثيرة حماية تمنع إغلاق المرحّل إن كانت القطبية معكوسة. يشرح كتاب هيكل الطائرة في فصل النظام الكهربائي دوائر الطاقة الخارجية، ويشرح دليل المعلومات طريقة استعمالها في 172S. والخطأ هنا مكلف: مصدر بجهد غير مناسب أو قطبية معكوسة قد يتلف الإلكترونيات، وتشغيل الأجهزة قبل تشغيل المحرك قد يعرّضها لتذبذب الجهد. وهناك خطر آخر على الأشخاص: المقبس خلف المروحة، ومن يفصل الكابل بعد تشغيل المحرك يقف قرب قوس دورانها. مثال من الساحة: بطارية فارغة في صباح شتوي؛ بدل الاكتفاء بتشغيل المحرك بالطاقة الخارجية والإقلاع، يطلب الطيار الصيانة، فيفحص الفني البطارية والمولد، لأن البطارية التي فرغت قد لا تكفي إن تعطل المولد في الطيران.",
+ "description_en": "The external power receptacle (ATA 24) is a socket on the side of the airplane's nose, behind a small door, for a ground power unit that supplies direct current at the system voltage of {{fact:elec.system}}. It is useful on a cold morning when the battery is weak, and for maintenance work that needs equipment running on the ground for a long time without running the battery down. The receptacle does not connect to the buses directly: the current passes through the external power contactor in the power distribution module, and many designs have protection that keeps the contactor from closing if the polarity is reversed. The Airframe Handbook, in its chapter on the electrical system, explains external power circuits, and the Information Manual explains how to use external power in the 172S. Mistakes here are costly: a source with the wrong voltage or reversed polarity can damage the avionics, and turning the equipment on before the engine is started can expose it to voltage fluctuations. There is another hazard, to people: the receptacle is behind the propeller, and whoever disconnects the cable after the engine starts stands close to the propeller arc. A flight line example: a dead battery on a winter morning; instead of simply starting the engine on external power and taking off, the pilot calls maintenance, and the technician checks the battery and the alternator, because a battery that went flat may not be enough if the alternator fails in flight.",
  "location_ar": "على جانب مقدمة جسم الطائرة أو غطاء المحرك قرب الجدار الناري، خلف باب وصول صغير، ويتصل بوحدة توزيع الطاقة.",
+ "location_en": "On the side of the forward fuselage or the cowling near the firewall, behind a small access door; it connects to the power distribution module.",
  "mesh_nodes": [
   "external_power_receptacle"
  ],
@@ -35,11 +38,23 @@
   "اختبر مرحّل الطاقة الخارجية وحماية القطبية إن وُجدت بالطريقة التي يحددها دليل الصيانة.",
   "استعمل مصدراً أرضياً بالجهد والقطبية الصحيحين فقط، وراجع تعليمات الطائرة قبل تشغيل الإلكترونيات عليه."
  ],
+ "inspection_en": [
+  "Inspect the receptacle and its pins for corrosion, burning, arcing and looseness, and make sure it is securely mounted and that its door and latch are intact.",
+  "Inspect the cables from the receptacle to the power distribution module: insulation, securing, terminals and the pass-through at the firewall.",
+  "Test the external power contactor and the polarity protection, if installed, by the method the maintenance manual specifies.",
+  "Use only a ground power source with the correct voltage and polarity, and review the airplane's instructions before turning on the avionics with it connected."
+ ],
  "pilot_notes_ar": [
   "التشغيل بالطاقة الخارجية له إجراء في POH: اتبعه بالترتيب، واتفق مع الطاقم الأرضي على الإشارات قبل البدء.",
   "فصل الكابل والمروحة تدور عمل خطر قرب قوس دورانها: لا يتم إلا بإجراء معتمد وطاقم أرضي مدرَّب وإشارات واضحة، وإلا فلا تستعمل الطاقة الخارجية للتشغيل.",
   "في الفحص الخارجي تأكد أن الكابل مفصول وأن باب المقبس مغلق قبل الدرج.",
   "البطارية التي احتاجت طاقة خارجية للتشغيل تُبلَّغ للصيانة؛ قد لا تكفي إن تعطل المولد في الطيران."
+ ],
+ "pilot_notes_en": [
+  "Starting on external power has a procedure in the POH: follow it in order, and agree on signals with the ground crew before you begin.",
+  "Disconnecting the cable with the propeller turning is dangerous work close to its arc: it is done only with an approved procedure, a trained ground crew and clear signals; otherwise, do not use external power for starting.",
+  "On the preflight inspection, make sure the cable is disconnected and the receptacle door is closed before taxiing.",
+  "Report a battery that needed external power for starting to maintenance; it may not be enough if the alternator fails in flight."
  ],
  "related": [
   "battery",

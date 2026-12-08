@@ -15,36 +15,54 @@
   "أن يميّز أنواع الاضطراب ومصادرها ودرجات شدتها.",
   "أن يطبّق قواعد تجنب العواصف وأسلوب الطيران في هواء مضطرب في سيسنا 172S."
  ],
+ "objectives_en": [
+  "List the three conditions for thunderstorm formation and the stages of a thunderstorm's life cycle.",
+  "Explain the hazards of a thunderstorm, including severe turbulence, hail, microbursts and wind shear near the ground.",
+  "Distinguish the types of turbulence, their sources and their intensity levels.",
+  "Apply the rules for avoiding storms and the technique for flying the Cessna 172S in turbulent air."
+ ],
  "summary_ar": "كيف تتكون العاصفة الرعدية وما مراحلها وأخطارها، ولماذا لا تقترب منها طائرة صغيرة، وما أنواع الاضطراب ودرجاته، وكيف تطير سيسنا 172S في هواء مضطرب بسرعة مناسبة ووضع ثابت.",
+ "summary_en": "How a thunderstorm forms and what its stages and hazards are, why a small airplane must not go near one, what the types and intensities of turbulence are, and how to fly the Cessna 172S in turbulent air at a suitable speed and a steady attitude.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "العاصفة الرعدية (Thunderstorm) أقوى ظاهرة جوية تواجهها طائرة صغيرة. فيها تيارات صاعدة وهابطة تفوق قدرة سيسنا 172 على الصعود أو التصحيح، وبَرَد يكسر الزجاج، وقص رياح (Wind shear) قرب الأرض يسقط طائرة على الاقتراب. ولا يوجد أسلوب طيران يجعل عبورها آمناً؛ الحل الوحيد هو تجنبها.\n\nيشرح PHAK في الفصل الثاني عشر العواصف الرعدية والاضطراب (Turbulence)، ويضيف AIM توصيات عملية للطيار."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "العاصفة الرعدية (Thunderstorm) أقوى ظاهرة جوية تواجهها طائرة صغيرة. فيها تيارات صاعدة وهابطة تفوق قدرة سيسنا 172 على الصعود أو التصحيح، وبَرَد يكسر الزجاج، وقص رياح (Wind shear) قرب الأرض يسقط طائرة على الاقتراب. ولا يوجد أسلوب طيران يجعل عبورها آمناً؛ الحل الوحيد هو تجنبها.\n\nيشرح PHAK في الفصل الثاني عشر العواصف الرعدية والاضطراب (Turbulence)، ويضيف AIM توصيات عملية للطيار.",
+   "text_en": "A thunderstorm is the most powerful weather phenomenon a small airplane can face. It holds updrafts and downdrafts that exceed the Cessna 172's ability to climb or correct, hail that breaks windshields, and wind shear near the ground that can bring an airplane down on the approach. No flying technique makes crossing one safe; the only solution is to avoid it.\n\nThe twelfth chapter of the PHAK explains thunderstorms and turbulence, and the AIM adds practical recommendations for the pilot."
   },
   {
    "type": "text",
    "heading": "كيف تتكون العاصفة",
-   "text": "تحتاج العاصفة الرعدية ثلاثة شروط معاً: رطوبة كافية، وهواء غير مستقر، وقوة رفع تبدأ الصعود. والرفع قد يأتي من تسخين الأرض بعد الظهر، أو من جبهة، أو من سفح جبل.\n\nتمر العاصفة بثلاث مراحل. في مرحلة الركام تسود تيارات صاعدة قوية، وتنمو الغيمة بسرعة. وفي المرحلة الناضجة يبدأ الهطول بالوصول إلى الأرض، وتتجاور تيارات صاعدة وهابطة عنيفة؛ وهذه أخطر مرحلة. وفي مرحلة التبدد تسود التيارات الهابطة وتضعف العاصفة، لكنها لا تصبح آمنة.\n\nقد تكون العاصفة معزولة تنشأ من تسخين النهار، أو جزءاً من خط عواصف (Squall line) يتقدم الجبهة الباردة، أو مختبئة داخل طبقات غيوم فلا تراها."
+   "heading_en": "How a thunderstorm forms",
+   "text": "تحتاج العاصفة الرعدية ثلاثة شروط معاً: رطوبة كافية، وهواء غير مستقر، وقوة رفع تبدأ الصعود. والرفع قد يأتي من تسخين الأرض بعد الظهر، أو من جبهة، أو من سفح جبل.\n\nتمر العاصفة بثلاث مراحل. في مرحلة الركام تسود تيارات صاعدة قوية، وتنمو الغيمة بسرعة. وفي المرحلة الناضجة يبدأ الهطول بالوصول إلى الأرض، وتتجاور تيارات صاعدة وهابطة عنيفة؛ وهذه أخطر مرحلة. وفي مرحلة التبدد تسود التيارات الهابطة وتضعف العاصفة، لكنها لا تصبح آمنة.\n\nقد تكون العاصفة معزولة تنشأ من تسخين النهار، أو جزءاً من خط عواصف (Squall line) يتقدم الجبهة الباردة، أو مختبئة داخل طبقات غيوم فلا تراها.",
+   "text_en": "A thunderstorm needs three conditions together: sufficient moisture, unstable air, and a lifting force that starts the air rising. The lift can come from the ground heating in the afternoon, from a front, or from a mountain slope.\n\nA thunderstorm goes through three stages. In the cumulus stage, strong updrafts dominate and the cloud grows rapidly. In the mature stage, precipitation begins to reach the ground, and violent updrafts and downdrafts exist side by side; this is the most dangerous stage. In the dissipating stage, downdrafts dominate and the storm weakens, but it does not become safe.\n\nA thunderstorm may be isolated, formed by daytime heating; part of a squall line running ahead of a cold front; or embedded within cloud layers, so that you cannot see it."
   },
   {
    "type": "text",
    "heading": "الأخطار",
-   "text": "الاضطراب داخل العاصفة وحولها قد يكون شديداً إلى حد فقد السيطرة أو تجاوز حدود الحمل على الهيكل. والبَرَد قد يسقط خارج الغيمة، تحت سندانها الممتد، وفي هواء يبدو صافياً. والبرق يعمي الطيار ليلاً ويضر الأجهزة. وفي الغيمة جليد سريع التراكم.\n\nوأخطر ما يكون قرب الأرض: التيار الهابط الانفجاري (Microburst)، وهو عمود هواء هابط ينتشر عند الأرض في كل اتجاه. على الاقتراب تزيد سرعتك أولاً بريح أمامية، ثم تنقلب الريح خلفية مع تيار هابط، فتفقد السرعة والارتفاع معاً. وجبهة الهبّات أمام العاصفة تسبب قص رياح وتغيراً مفاجئاً في الريح على المدرج قبل وصول المطر.\n\nوتتغير قراءة مقياس الارتفاع أيضاً مع تغيرات الضغط السريعة حول العاصفة."
+   "heading_en": "The hazards",
+   "text": "الاضطراب داخل العاصفة وحولها قد يكون شديداً إلى حد فقد السيطرة أو تجاوز حدود الحمل على الهيكل. والبَرَد قد يسقط خارج الغيمة، تحت سندانها الممتد، وفي هواء يبدو صافياً. والبرق يعمي الطيار ليلاً ويضر الأجهزة. وفي الغيمة جليد سريع التراكم.\n\nوأخطر ما يكون قرب الأرض: التيار الهابط الانفجاري (Microburst)، وهو عمود هواء هابط ينتشر عند الأرض في كل اتجاه. على الاقتراب تزيد سرعتك أولاً بريح أمامية، ثم تنقلب الريح خلفية مع تيار هابط، فتفقد السرعة والارتفاع معاً. وجبهة الهبّات أمام العاصفة تسبب قص رياح وتغيراً مفاجئاً في الريح على المدرج قبل وصول المطر.\n\nوتتغير قراءة مقياس الارتفاع أيضاً مع تغيرات الضغط السريعة حول العاصفة.",
+   "text_en": "Turbulence in and around a thunderstorm can be severe enough to cause loss of control or to exceed the structural load limits. Hail can fall outside the cloud, under its spreading anvil, in air that looks clear. Lightning can blind the pilot at night and damage the instruments. And inside the cloud, ice can accumulate rapidly.\n\nThe greatest danger is near the ground: the microburst, a column of descending air that spreads out in every direction at the ground. On the approach, your airspeed first increases with a headwind, then the wind turns into a tailwind along with a downdraft, and you lose airspeed and altitude together. The gust front ahead of the storm causes wind shear and a sudden change in the wind on the runway before the rain arrives.\n\nThe altimeter reading also changes with the rapid pressure changes around the storm."
   },
   {
    "type": "text",
    "heading": "أنواع الاضطراب",
-   "text": "الاضطراب له مصادر عدة. الحملي يأتي من تيارات صاعدة فوق الأرض الساخنة. والميكانيكي (Mechanical turbulence) يأتي من الريح حين تمر فوق مبانٍ وتلال. والموجة الجبلية (Mountain wave) تتكون حين تعبر ريح قوية سلسلة جبال، وقد ترافقها غيوم عدسية ودوامات شديدة تحت الموجة. وقص الرياح يسبب اضطراباً عند حدود الطبقات وحول الجبهات. والاضطراب في الهواء الصافي (Clear air turbulence) يحدث غالباً على ارتفاعات عالية قرب التيار النفاث، بلا غيوم تنذر به.\n\nتصنف التقارير الشدة إلى خفيف ومتوسط وشديد وبالغ الشدة. في الخفيف تشعر بهزات بسيطة. وفي المتوسط تتغير الوضعية والسرعة ويشد الحزام الركاب. وفي الشديد تتغير الوضعية والارتفاع والسرعة تغيراً كبيراً مفاجئاً، وقد تفقد السيطرة لحظياً. والبالغ الشدة قد يسبب ضرراً بالهيكل."
+   "heading_en": "Types of turbulence",
+   "text": "الاضطراب له مصادر عدة. الحملي يأتي من تيارات صاعدة فوق الأرض الساخنة. والميكانيكي (Mechanical turbulence) يأتي من الريح حين تمر فوق مبانٍ وتلال. والموجة الجبلية (Mountain wave) تتكون حين تعبر ريح قوية سلسلة جبال، وقد ترافقها غيوم عدسية ودوامات شديدة تحت الموجة. وقص الرياح يسبب اضطراباً عند حدود الطبقات وحول الجبهات. والاضطراب في الهواء الصافي (Clear air turbulence) يحدث غالباً على ارتفاعات عالية قرب التيار النفاث، بلا غيوم تنذر به.\n\nتصنف التقارير الشدة إلى خفيف ومتوسط وشديد وبالغ الشدة. في الخفيف تشعر بهزات بسيطة. وفي المتوسط تتغير الوضعية والسرعة ويشد الحزام الركاب. وفي الشديد تتغير الوضعية والارتفاع والسرعة تغيراً كبيراً مفاجئاً، وقد تفقد السيطرة لحظياً. والبالغ الشدة قد يسبب ضرراً بالهيكل.",
+   "text_en": "Turbulence has several sources. Convective turbulence comes from updrafts over hot ground. Mechanical turbulence comes from the wind passing over buildings and hills. A mountain wave forms when a strong wind crosses a mountain range; it may be accompanied by lenticular clouds and severe rotors beneath the wave. Wind shear causes turbulence at the boundaries between layers and around fronts. Clear air turbulence usually occurs at high altitudes near the jet stream, with no clouds to warn of it.\n\nReports classify intensity as light, moderate, severe and extreme. In light turbulence you feel slight bumps. In moderate turbulence the attitude and airspeed change and occupants feel strain against their seat belts. In severe turbulence the attitude, altitude and airspeed change abruptly and by large amounts, and you may momentarily lose control. Extreme turbulence can cause structural damage."
   },
   {
    "type": "text",
    "heading": "الطيران في هواء مضطرب",
-   "text": "اخفض السرعة إلى سرعة المناورة (Maneuvering speed) أو أقل، فهي تحمي الهيكل من الأحمال الكبيرة. في 172S تكون {{fact:speed.va_2550}} عند الوزن الأقصى، وتنخفض كلما خفّ الوزن حسب جدول الدليل. ولا تدخل القوس الأصفر {{fact:speed.arc_yellow}} إلا في هواء هادئ، أي ابقَ تحت {{fact:speed.vno}} حين يكون الهواء مضطرباً.\n\nحافظ على الوضعية لا على الارتفاع: ثبّت الجناحين ومقدمة الطائرة، واقبل تغيرات صغيرة في الارتفاع والسرعة بدل مطاردتها بحركات كبيرة. اربط الأحزمة بإحكام، وثبّت الأغراض السائبة، واطلب من المراقبة ارتفاعاً بديلاً إن لزم."
+   "heading_en": "Flying in turbulent air",
+   "text": "اخفض السرعة إلى سرعة المناورة (Maneuvering speed) أو أقل، فهي تحمي الهيكل من الأحمال الكبيرة. في 172S تكون {{fact:speed.va_2550}} عند الوزن الأقصى، وتنخفض كلما خفّ الوزن حسب جدول الدليل. ولا تدخل القوس الأصفر {{fact:speed.arc_yellow}} إلا في هواء هادئ، أي ابقَ تحت {{fact:speed.vno}} حين يكون الهواء مضطرباً.\n\nحافظ على الوضعية لا على الارتفاع: ثبّت الجناحين ومقدمة الطائرة، واقبل تغيرات صغيرة في الارتفاع والسرعة بدل مطاردتها بحركات كبيرة. اربط الأحزمة بإحكام، وثبّت الأغراض السائبة، واطلب من المراقبة ارتفاعاً بديلاً إن لزم.",
+   "text_en": "Reduce speed to maneuvering speed or below, because it protects the structure from large loads. In the 172S it is {{fact:speed.va_2550}} at maximum weight, and it decreases as the weight decreases, according to the table in the POH. Do not enter the yellow arc {{fact:speed.arc_yellow}} except in smooth air; that is, stay below {{fact:speed.vno}} when the air is turbulent.\n\nHold the attitude, not the altitude: keep the wings level and the nose steady, and accept small changes in altitude and airspeed instead of chasing them with large control inputs. Fasten the seat belts tightly, secure loose items, and ask ATC for a different altitude if needed."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط السرعة ومؤشر الموقف والشاشة متعددة الوظائف",
+   "label_en": "Show in the cockpit: the airspeed tape, the attitude indicator and the multi-function display",
    "panel": "nxi",
    "hotspots": [
     "airspeed_tape",
@@ -56,22 +74,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "قواعد التجنب",
-   "text": "ابتعد عن أي عاصفة توصف بأنها شديدة مسافة لا تقل عن {{fact:wx.ts_avoid_distance}}. لا تطر تحت سندان العاصفة، ولا بين خليتين متقاربتين، ولا تقلع أو تهبط وعاصفة تقترب من المطار. صورة رادار الطقس المنقولة عبر وصلة البيانات (Datalink weather) متأخرة عن الواقع، فاستعملها للتخطيط والابتعاد الكبير، لا لتجد طريقاً بين الخلايا."
+   "title_en": "Avoidance rules",
+   "text": "ابتعد عن أي عاصفة توصف بأنها شديدة مسافة لا تقل عن {{fact:wx.ts_avoid_distance}}. لا تطر تحت سندان العاصفة، ولا بين خليتين متقاربتين، ولا تقلع أو تهبط وعاصفة تقترب من المطار. صورة رادار الطقس المنقولة عبر وصلة البيانات (Datalink weather) متأخرة عن الواقع، فاستعملها للتخطيط والابتعاد الكبير، لا لتجد طريقاً بين الخلايا.",
+   "text_en": "Stay at least {{fact:wx.ts_avoid_distance}} away from any thunderstorm identified as severe. Do not fly under a thunderstorm's anvil or between two closely spaced cells, and do not take off or land with a storm approaching the airport. Weather radar imagery received by datalink lags behind reality, so use it for planning and for staying well clear, not for finding a path between the cells."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الاعتقاد أن الطائرة تستطيع الصعود فوق العاصفة. والطيران قريباً من حافة العاصفة لأن السماء هناك صافية. والوثوق بصورة رادار متأخرة للمرور بين الخلايا. ومحاولة إبقاء الارتفاع ثابتاً في الاضطراب بحركات كبيرة. والإقلاع قبل عاصفة قريبة «لنسبقها»."
+   "heading_en": "Common mistakes",
+   "text": "الاعتقاد أن الطائرة تستطيع الصعود فوق العاصفة. والطيران قريباً من حافة العاصفة لأن السماء هناك صافية. والوثوق بصورة رادار متأخرة للمرور بين الخلايا. ومحاولة إبقاء الارتفاع ثابتاً في الاضطراب بحركات كبيرة. والإقلاع قبل عاصفة قريبة «لنسبقها».",
+   "text_en": "Believing the airplane can climb over the storm. Flying close to the edge of the storm because the sky there is clear. Trusting a delayed radar image to pass between the cells. Trying to hold altitude exactly in turbulence with large control inputs. Taking off ahead of a nearby storm “to beat it.”"
   },
   {
    "type": "check",
    "q_ar": "على الاقتراب النهائي، وعاصفة قرب المطار، ترتفع سرعتك فجأة ثم تبدأ بالهبوط بسرعة. ما الذي يحدث، وما تصرفك؟",
-   "a_ar": "على الأرجح دخلت تياراً هابطاً انفجارياً: الريح الأمامية أولاً ثم الخلفية والتيار الهابط. أضيف القدرة كاملة وأعيد المحاولة مبتعداً عن العاصفة، ولا أعود قبل أن تمر."
+   "q_en": "On final approach, with a storm near the airport, your airspeed suddenly increases and then begins to drop rapidly. What is happening, and what do you do?",
+   "a_ar": "على الأرجح دخلت تياراً هابطاً انفجارياً: الريح الأمامية أولاً ثم الخلفية والتيار الهابط. أضيف القدرة كاملة وأعيد المحاولة مبتعداً عن العاصفة، ولا أعود قبل أن تمر.",
+   "a_en": "Most likely I have flown into a microburst: first the headwind, then the tailwind and the downdraft. I apply full power and go around, turning away from the storm, and I do not come back until it has passed."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "العاصفة تحتاج رطوبة وعدم استقرار ورفعاً، وأخطر مراحلها الناضجة. أخطارها تمتد خارج الغيمة: بَرَد تحت السندان، وتيار هابط انفجاري وقص رياح قرب الأرض. للاضطراب مصادر وشدات مختلفة. في الهواء المضطرب طر بسرعة المناورة أو أقل، وحافظ على الوضعية. وأمام العاصفة لا تفكر في الأسلوب؛ فكر في المسافة."
+   "heading_en": "Summary",
+   "text": "العاصفة تحتاج رطوبة وعدم استقرار ورفعاً، وأخطر مراحلها الناضجة. أخطارها تمتد خارج الغيمة: بَرَد تحت السندان، وتيار هابط انفجاري وقص رياح قرب الأرض. للاضطراب مصادر وشدات مختلفة. في الهواء المضطرب طر بسرعة المناورة أو أقل، وحافظ على الوضعية. وأمام العاصفة لا تفكر في الأسلوب؛ فكر في المسافة.",
+   "text_en": "A thunderstorm needs moisture, instability and lift, and its most dangerous stage is the mature stage. Its hazards extend beyond the cloud: hail under the anvil, and microbursts and wind shear near the ground. Turbulence has different sources and intensities. In turbulent air, fly at maneuvering speed or below and hold the attitude. And when facing a thunderstorm, do not think about technique; think about distance."
   }
  ],
  "key_terms": [
@@ -107,58 +133,98 @@
  "quiz": [
   {
    "q_ar": "أي مجموعة شروط تلزم معاً لتكوّن عاصفة رعدية؟",
+   "q_en": "Which set of conditions is needed together for a thunderstorm to form?",
    "choices_ar": [
     "هواء مستقر ورياح قوية وحرارة مرتفعة",
     "رطوبة كافية وهواء غير مستقر وقوة رفع",
     "ضغط مرتفع وسماء صافية وريح هادئة",
     "هواء جاف وجبهة ثابتة وليل بارد"
    ],
+   "choices_en": [
+    "Stable air, strong winds and high temperature",
+    "Sufficient moisture, unstable air and a lifting force",
+    "High pressure, a clear sky and calm wind",
+    "Dry air, a stationary front and a cold night"
+   ],
    "answer": 1,
-   "explain_ar": "بدون رطوبة لا غيوم، وبدون عدم استقرار لا يواصل الهواء الصعود، وبدون رفع لا تبدأ الحركة. يلزم الثلاثة معاً."
+   "explain_ar": "بدون رطوبة لا غيوم، وبدون عدم استقرار لا يواصل الهواء الصعود، وبدون رفع لا تبدأ الحركة. يلزم الثلاثة معاً.",
+   "explain_en": "Without moisture there are no clouds, without instability the air does not keep rising, and without lift the motion never starts. All three are needed together."
   },
   {
    "q_ar": "في أي مرحلة من حياة العاصفة الرعدية تتجاور التيارات الصاعدة والهابطة العنيفة ويبدأ الهطول بالوصول إلى الأرض؟",
+   "q_en": "At which stage of a thunderstorm's life do violent updrafts and downdrafts exist side by side, and precipitation begin to reach the ground?",
    "choices_ar": [
     "مرحلة الركام",
     "مرحلة التبدد",
     "المرحلة الناضجة",
     "قبل تكوّن الغيمة"
    ],
+   "choices_en": [
+    "The cumulus stage",
+    "The dissipating stage",
+    "The mature stage",
+    "Before the cloud forms"
+   ],
    "answer": 2,
-   "explain_ar": "المرحلة الناضجة هي الأشد: صاعد وهابط معاً وهطول يصل إلى الأرض. في مرحلة الركام يسود الصاعد، وفي التبدد يسود الهابط."
+   "explain_ar": "المرحلة الناضجة هي الأشد: صاعد وهابط معاً وهطول يصل إلى الأرض. في مرحلة الركام يسود الصاعد، وفي التبدد يسود الهابط.",
+   "explain_en": "The mature stage is the most intense: updrafts and downdrafts together, and precipitation reaching the ground. In the cumulus stage updrafts dominate, and in the dissipating stage downdrafts dominate."
   },
   {
    "q_ar": "تطير في اضطراب متوسط على ارتفاع ثابت. ما الأسلوب الصحيح في سيسنا 172S؟",
+   "q_en": "You are flying in moderate turbulence at a constant altitude. What is the correct technique in the Cessna 172S?",
    "choices_ar": [
     "تزيد السرعة إلى القوس الأصفر لتخرج من المنطقة أسرع",
     "تطارد كل تغير في الارتفاع بحركات كبيرة لتبقى على الارتفاع تماماً",
     "تبسط القلابات كاملة لتحسين الاستقرار",
     "تخفض السرعة إلى سرعة المناورة أو أقل وتحافظ على الوضعية لا على الارتفاع"
    ],
+   "choices_en": [
+    "Increase speed into the yellow arc to get out of the area faster",
+    "Chase every change in altitude with large control inputs to stay exactly on altitude",
+    "Extend full flaps to improve stability",
+    "Reduce speed to maneuvering speed or below, and hold the attitude rather than the altitude"
+   ],
    "answer": 3,
-   "explain_ar": "سرعة المناورة أو أقل تحمي الهيكل، والحفاظ على الوضعية يمنع إضافة أحمال من حركاتك. القوس الأصفر للهواء الهادئ فقط، والقلابات المبسوطة تنقص حدود الحمل."
+   "explain_ar": "سرعة المناورة أو أقل تحمي الهيكل، والحفاظ على الوضعية يمنع إضافة أحمال من حركاتك. القوس الأصفر للهواء الهادئ فقط، والقلابات المبسوطة تنقص حدود الحمل.",
+   "explain_en": "Maneuvering speed or below protects the structure, and holding the attitude keeps your own control inputs from adding loads. The yellow arc is for smooth air only, and extended flaps reduce the load limits."
   },
   {
    "q_ar": "لماذا لا تصلح صورة رادار الطقس المنقولة عبر وصلة البيانات لإيجاد ممر بين خلايا العاصفة؟",
+   "q_en": "Why is weather radar imagery received by datalink unsuitable for finding a path between storm cells?",
    "choices_ar": [
     "لأن الصورة متأخرة عن الواقع، والعاصفة تتغير بسرعة",
     "لأنها لا تعرض الهطول أصلاً",
     "لأنها تعمل فقط على الأرض",
     "لأنها تعرض الغيوم الطبقية فقط"
    ],
+   "choices_en": [
+    "Because the image lags behind reality, and the storm changes quickly",
+    "Because it does not show precipitation at all",
+    "Because it works only on the ground",
+    "Because it shows only stratus clouds"
+   ],
    "answer": 0,
-   "explain_ar": "الصورة مجمعة ومنقولة بتأخير، والخلية قد تنمو أو تتحرك في هذا الوقت. لذلك تُستعمل للتخطيط والابتعاد الكبير لا للمناورة القريبة."
+   "explain_ar": "الصورة مجمعة ومنقولة بتأخير، والخلية قد تنمو أو تتحرك في هذا الوقت. لذلك تُستعمل للتخطيط والابتعاد الكبير لا للمناورة القريبة.",
+   "explain_en": "The image is compiled and transmitted with a delay, and a cell can grow or move during that time. That is why it is used for planning and for staying well clear, not for close maneuvering."
   },
   {
    "q_ar": "أين قد تصادف البَرَد رغم أنك خارج غيمة العاصفة؟",
+   "q_en": "Where might you encounter hail even though you are outside the thunderstorm cloud?",
    "choices_ar": [
     "فوق منطقة ضغط مرتفع بعيدة",
     "تحت سندان العاصفة الممتد، حتى في هواء يبدو صافياً",
     "داخل الضباب الإشعاعي",
     "فقط داخل قلب الغيمة"
    ],
+   "choices_en": [
+    "Over a distant high-pressure area",
+    "Under the storm's spreading anvil, even in air that looks clear",
+    "Inside radiation fog",
+    "Only inside the core of the cloud"
+   ],
    "answer": 1,
-   "explain_ar": "البَرَد قد يُقذف من أعلى العاصفة ويسقط تحت السندان بعيداً عن قلبها، لذلك يُنصح بعدم الطيران تحت السندان."
+   "explain_ar": "البَرَد قد يُقذف من أعلى العاصفة ويسقط تحت السندان بعيداً عن قلبها، لذلك يُنصح بعدم الطيران تحت السندان.",
+   "explain_en": "Hail can be thrown out of the top of the storm and fall under the anvil, far from its core, which is why pilots are advised not to fly under the anvil."
   }
  ],
  "sources": [

@@ -7,8 +7,11 @@
  "name_ar": "أزرار تدفئة وتهوية المقصورة",
  "name_en": "Cabin heat and cabin air controls",
  "function_ar": "مقبضان بالدفع والسحب على اللوحة: الأول يُدخل هواءً دافئاً من حول كاتم العادم، والثاني هواءً خارجياً بارداً، وبمزجهما تُضبط الحرارة.",
+ "function_en": "Two push-pull knobs on the panel: one admits warm air from around the exhaust muffler and the other cold outside air, and mixing the two sets the temperature.",
  "description_ar": "مقصورة 172S لا تحمل سخاناً مستقلاً. يدخل هواء خارجي إلى غلاف معدني يحيط بكاتم صوت العادم، فيسخن بملامسة جدار الكاتم من الخارج دون أن يختلط بغازاته، ثم يسير في أنبوب مرن إلى صمام عند الجدار الناري. مقبض التدفئة (CABIN HT) يفتح هذا الصمام بقدر ما يُسحب، ومقبض الهواء (CABIN AIR) يُدخل هواءً خارجياً بارداً، فيُمزج الاثنان في مجمّع خلف الجدار الناري ويخرجان من فتحات قرب الأرضية ومن فتحات إزالة الضباب عند قاعدة الزجاج الأمامي. ويشرح كتاب هيكل الطائرة في فصل أنظمة بيئة المقصورة هذا النوع من التدفئة بالعادم وخطره: إن تشقق جدار الكاتم دخل العادم، ومعه أول أكسيد الكربون، إلى هواء التدفئة نفسه. وهذا الغاز بلا لون ولا رائحة، ويضعف التفكير قبل أن يشعر به الطيار. لذلك تطلب قائمة حريق المحرك في POH إغلاق المقبضين، ويُنصح بكاشف أول أكسيد الكربون في المقصورة. مثال من الورشة: مقبض تدفئة يدخل كاملاً لكن الهواء الدافئ يستمر؛ الكابل لا يغلق الصمام عند الجدار، فيدخل هواء منطقة العادم دون علم الطيار، وهذا عطل يُصلح قبل الطيران.",
+ "description_en": "The 172S cabin has no separate heater. Outside air enters a metal shroud around the exhaust muffler, where it is heated by contact with the outside of the muffler wall without mixing with the exhaust gases, and then travels through a flexible duct to a valve at the firewall. The cabin heat knob (CABIN HT) opens this valve as far as it is pulled, and the cabin air knob (CABIN AIR) admits cold outside air; the two are mixed in a manifold behind the firewall and come out through outlets near the floor and through the defroster outlets at the base of the windshield. The Airframe Handbook, in its chapter on cabin environmental systems, explains this type of exhaust heating and its hazard: if the muffler wall cracks, exhaust, and with it carbon monoxide, enters the heating air itself. This gas is colorless and odorless, and it impairs thinking before the pilot notices it. That is why the engine fire checklist in the POH calls for closing both knobs, and a carbon monoxide detector in the cabin is recommended. A shop example: a heat knob that pushes all the way in, yet warm air keeps coming; the cable does not close the valve at the firewall, so air from the exhaust area enters without the pilot knowing, and this is a defect to be fixed before flight.",
  "location_ar": "في الجزء السفلي من لوحة العدادات أمام المقعدين الأماميين، وتتصل كابلاتهما بصمامات عند الجدار الناري.",
+ "location_en": "On the lower part of the instrument panel in front of the two front seats; their cables connect to valves at the firewall.",
  "mesh_nodes": [
   "cabin_heat_air_controls"
  ],
@@ -36,11 +39,24 @@
   "افحص كاتم الصوت وغلاف التسخين بالطرق المعتمدة بحثاً عن الشقوق والتآكل والثقوب، فهذا مصدر أول أكسيد الكربون في المقصورة.",
   "تأكد أن الثقوب التي تعبر بها الكابلات والأنابيب الجدار الناري مختومة."
  ],
+ "inspection_en": [
+  "Move each knob through its full range and make sure the corresponding valve at the firewall opens and closes fully, and that the cable does not bind or kink.",
+  "Make sure the heat valve seals tightly when the knob is pushed in, because a leak lets in air from the exhaust area even with the knob pushed in.",
+  "Inspect the flexible ducts and their connections in the engine compartment for holes, tears and disconnection.",
+  "Inspect the muffler and the heat shroud by approved methods for cracks, corrosion and holes, because this is the source of carbon monoxide in the cabin.",
+  "Make sure the holes where the cables and ducts pass through the firewall are sealed."
+ ],
  "pilot_notes_ar": [
   "استعمل المقبضين معاً: ابدأ بالهواء ثم أضف التدفئة حتى الحرارة المناسبة، ولا تشغّل التدفئة كاملة دون أي هواء خارجي في رحلة طويلة.",
   "إن شعرت بصداع أو نعاس أو رائحة عادم بعد تشغيل التدفئة فأغلقها وافتح الهواء والفتحات، واهبط في أقرب مطار مناسب حسب POH.",
   "في حريق المحرك تطلب قائمة POH إغلاق مقبضي التدفئة والهواء؛ اتبع القائمة بترتيبها.",
   "احمل كاشف أول أكسيد الكربون يعمل، ولا تعتمد على أنفك."
+ ],
+ "pilot_notes_en": [
+  "Use both knobs together: start with cabin air, then add heat until the temperature is comfortable, and on a long flight do not run full heat without any outside air.",
+  "If you feel a headache or drowsiness, or smell exhaust after turning on the heat, turn it off, open the cabin air and the vents, and land at the nearest suitable airport per the POH.",
+  "In an engine fire, the POH checklist calls for closing the cabin heat and cabin air knobs; follow the checklist in its order.",
+  "Carry a working carbon monoxide detector, and do not rely on your nose."
  ],
  "related": [
   "muffler_heat_shroud",

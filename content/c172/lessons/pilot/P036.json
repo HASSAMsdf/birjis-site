@@ -15,21 +15,33 @@
   "أن يشرح الوضع الاحتياطي للشاشات ودور البطارية الاحتياطية والجهاز الاحتياطي في الأعطال.",
   "أن يطبّق منهجاً ثابتاً لأي تنبيه: الطيران أولاً، ثم التعرف والتأكيد، ثم قائمة POH والقرار."
  ],
+ "objectives_en": [
+  "Distinguish the alert levels (warning, caution and advisory) by their colors and sounds, and what each one requires.",
+  "Link a red X over a specific instrument to the data source that has been lost.",
+  "Explain the reversionary mode of the displays and the role of the standby battery and the standby instrument in failures.",
+  "Apply a consistent method to any alert: fly first, then identify and confirm, then the POH checklist and the decision."
+ ],
  "summary_ar": "كيف تتعامل مع الأعطال والتنبيهات في سيسنا 172S بنمط G1000 NXi: مستويات التنبيه وألوانها، ومعنى علامة X الحمراء ومصدرها، والوضع الاحتياطي للشاشات، والأعطال الكهربائية، ومنهج ثابت يبدأ بالطيران بالطائرة قبل كل شيء.",
+ "summary_en": "How to deal with failures and alerts in a Cessna 172S with the G1000 NXi: the alert levels and their colors, what a red X means and where it comes from, the reversionary mode of the displays, electrical failures, and a consistent method that starts with flying the airplane before anything else.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "بعد الإقلاع بقليل تسمع نغمة، وتظهر كلمة صفراء على الشاشة. الطالب يبدأ يضغط المفاتيح ليفهم، والطائرة تميل ببطء وتفقد سرعتها. العطل لم يكن خطيراً، لكن ردة الفعل كادت تصنع خطراً أكبر منه.\n\nالشاشات في قمرة 172S بنمط G1000 NXi، المستخدم منذ {{fact:nxi.since}}، تجمع معلومات كثيرة، فإذا فُقد مصدر واحد تأثرت أجهزة عدة معاً. نتعلم هنا كيف تفهم التنبيه بسرعة، ونبني منهجاً ثابتاً تطبقه على أي عطل."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "بعد الإقلاع بقليل تسمع نغمة، وتظهر كلمة صفراء على الشاشة. الطالب يبدأ يضغط المفاتيح ليفهم، والطائرة تميل ببطء وتفقد سرعتها. العطل لم يكن خطيراً، لكن ردة الفعل كادت تصنع خطراً أكبر منه.\n\nالشاشات في قمرة 172S بنمط G1000 NXi، المستخدم منذ {{fact:nxi.since}}، تجمع معلومات كثيرة، فإذا فُقد مصدر واحد تأثرت أجهزة عدة معاً. نتعلم هنا كيف تفهم التنبيه بسرعة، ونبني منهجاً ثابتاً تطبقه على أي عطل.",
+   "text_en": "Shortly after takeoff you hear a tone, and a yellow word appears on the display. The student starts pressing keys to understand it, while the airplane slowly banks and loses airspeed. The failure was not serious, but the reaction nearly created a greater danger than the failure itself.\n\nThe displays in the cockpit of a 172S with the G1000 NXi, used since {{fact:nxi.since}}, bring together a great deal of information, so if a single source is lost, several instruments are affected at once. Here we learn how to understand an alert quickly, and we build a consistent method that you apply to any failure."
   },
   {
    "type": "text",
    "heading": "سلّم التنبيهات",
-   "text": "التنبيهات ثلاثة مستويات. التحذير (Warning) أحمر مع صوت يتكرر حتى تعترف به، ويعني حالة تتطلب انتباهك وتصرفك فوراً. والتنبيه الاحترازي (Caution) أصفر مع نغمة واحدة، ويعني حالة غير طبيعية تحتاج انتباهك قريباً. والإشعار (Advisory) رسالة معلومات بلون محايد.\n\nيظهر التنبيه في مربع قرب شريط الارتفاع، ويومض مفتاح وظيفي أسفل الشاشة لتعترف به. وتعرض نافذة التنبيهات (Alerts window) نص كل تنبيه وتفاصيله.\n\nأمثلة في 172S: تحذير الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}، وتحذير ضغط الزيت حين ينخفض تحت {{fact:oil.press_min}}، وتنبيهات احترازية لانخفاض الوقود في أحد الخزانين وللبطارية الاحتياطية (Standby battery)، ولانخفاض الفاكيوم في الطائرات التي ما زال فيها. ورقم الدورات في شريط المحرك يومض بالأحمر فوق {{fact:engine.tach_flash_above}}."
+   "heading_en": "The alert hierarchy",
+   "text": "التنبيهات ثلاثة مستويات. التحذير (Warning) أحمر مع صوت يتكرر حتى تعترف به، ويعني حالة تتطلب انتباهك وتصرفك فوراً. والتنبيه الاحترازي (Caution) أصفر مع نغمة واحدة، ويعني حالة غير طبيعية تحتاج انتباهك قريباً. والإشعار (Advisory) رسالة معلومات بلون محايد.\n\nيظهر التنبيه في مربع قرب شريط الارتفاع، ويومض مفتاح وظيفي أسفل الشاشة لتعترف به. وتعرض نافذة التنبيهات (Alerts window) نص كل تنبيه وتفاصيله.\n\nأمثلة في 172S: تحذير الجهد المنخفض حين ينخفض الجهد تحت {{fact:elec.low_volts}}، وتحذير ضغط الزيت حين ينخفض تحت {{fact:oil.press_min}}، وتنبيهات احترازية لانخفاض الوقود في أحد الخزانين وللبطارية الاحتياطية (Standby battery)، ولانخفاض الفاكيوم في الطائرات التي ما زال فيها. ورقم الدورات في شريط المحرك يومض بالأحمر فوق {{fact:engine.tach_flash_above}}.",
+   "text_en": "Alerts come in three levels. A warning is red, with a sound that repeats until you acknowledge it, and it means a condition that requires your immediate attention and action. A caution is yellow, with a single tone, and it means an abnormal condition that needs your attention soon. An advisory is an information message in a neutral color.\n\nThe alert appears in a box near the altitude tape, and a softkey at the bottom of the display flashes so you can acknowledge it. The alerts window shows the text and details of each alert.\n\nExamples in the 172S: the low-voltage warning when the voltage falls below {{fact:elec.low_volts}}, the oil pressure warning when it falls below {{fact:oil.press_min}}, and cautions for low fuel in one of the two tanks, for the standby battery, and for low vacuum in airplanes that still have it. And the RPM number on the engine indication strip flashes red above {{fact:engine.tach_flash_above}}."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شاشة الطيران الرئيسية ومفاتيحها الوظيفية وشريط المحرك",
+   "label_en": "Show in the cockpit: the primary flight display, its softkeys and the engine indication strip",
    "panel": "nxi",
    "hotspots": [
     "pfd",
@@ -40,16 +52,21 @@
   {
    "type": "text",
    "heading": "علامة X الحمراء: فقدت المعلومة لا الطائرة",
-   "text": "علامة X الحمراء (Red X) فوق جهاز تعني أن الشاشة لم تعد تثق ببيانات مصدره. اربطها بالمصدر:\n\nحاسوب بيانات الهواء (Air Data Computer, ADC): تختفي السرعة والارتفاع والسرعة العمودية وحرارة الهواء معاً. نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS): يختفي الموقف والاتجاه، وقد يُفصل الطيار الآلي لأنه يعتمد عليهما. وحدة بيانات المحرك: تظهر العلامة على شريط المحرك. وفقد إشارة GPS يظهر برسائل ملاحة، والأجهزة الأخرى سليمة.\n\nفي كل حالة تطير بما بقي: الموقف السليم مع قدرة معروفة إن فقدت السرعة والارتفاع، والجهاز الاحتياطي والأفق الخارجي إن فقدت الموقف. هذا هو الطيران بأجهزة ناقصة (Partial-panel flight)."
+   "heading_en": "The red X: you have lost the information, not the airplane",
+   "text": "علامة X الحمراء (Red X) فوق جهاز تعني أن الشاشة لم تعد تثق ببيانات مصدره. اربطها بالمصدر:\n\nحاسوب بيانات الهواء (Air Data Computer, ADC): تختفي السرعة والارتفاع والسرعة العمودية وحرارة الهواء معاً. نظام مرجع الموقف والاتجاه (Attitude and Heading Reference System, AHRS): يختفي الموقف والاتجاه، وقد يُفصل الطيار الآلي لأنه يعتمد عليهما. وحدة بيانات المحرك: تظهر العلامة على شريط المحرك. وفقد إشارة GPS يظهر برسائل ملاحة، والأجهزة الأخرى سليمة.\n\nفي كل حالة تطير بما بقي: الموقف السليم مع قدرة معروفة إن فقدت السرعة والارتفاع، والجهاز الاحتياطي والأفق الخارجي إن فقدت الموقف. هذا هو الطيران بأجهزة ناقصة (Partial-panel flight).",
+   "text_en": "A red X over an instrument means the display no longer trusts the data from its source. Match it to its source:\n\nAir data computer (ADC): airspeed, altitude, vertical speed and air temperature disappear together. Attitude and Heading Reference System (AHRS): attitude and heading disappear, and the autopilot may disconnect because it depends on them. Engine data unit: the X appears on the engine indication strip. And loss of the GPS signal shows up as navigation messages, with the other instruments intact.\n\nIn every case, you fly with what remains: the working attitude indicator with a known power setting if you have lost airspeed and altitude, and the standby instrument and the outside horizon if you have lost attitude. This is partial-panel flight."
   },
   {
    "type": "text",
    "heading": "إذا تعطلت شاشة",
-   "text": "إذا تعطلت إحدى الشاشتين، تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرض ذلك بالزر الأحمر DISPLAY BACKUP في لوحة الصوت. قد تفقد بعض الصفحات، كالخريطة الكبيرة، فاعتمد على الخريطة الصغيرة وعلى خريطتك.\n\nوإذا تعطلت الشاشتان، فالأجهزة الاحتياطية مرجعك: الأجهزة الميكانيكية في الطائرات المسلَّمة حتى {{fact:cockpit.gi275_after}}، وجهاز GI 275 الإلكتروني بعدها، وله بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل."
+   "heading_en": "If a display fails",
+   "text": "إذا تعطلت إحدى الشاشتين، تنتقل الأخرى عادةً إلى الوضع الاحتياطي (Reversionary mode) فتعرض أجهزة الطيران وشريط المحرك معاً، ويمكنك فرض ذلك بالزر الأحمر DISPLAY BACKUP في لوحة الصوت. قد تفقد بعض الصفحات، كالخريطة الكبيرة، فاعتمد على الخريطة الصغيرة وعلى خريطتك.\n\nوإذا تعطلت الشاشتان، فالأجهزة الاحتياطية مرجعك: الأجهزة الميكانيكية في الطائرات المسلَّمة حتى {{fact:cockpit.gi275_after}}، وجهاز GI 275 الإلكتروني بعدها، وله بطارية داخلية تكفيه {{fact:elec.gi275_batt_min}} على الأقل.",
+   "text_en": "If one of the two displays fails, the other usually switches to reversionary mode and shows the flight instruments and the engine indication strip together; you can force this with the red DISPLAY BACKUP button on the audio panel. You may lose some pages, such as the large map, so rely on the small inset map and on your own chart.\n\nIf both displays fail, the standby instruments are your reference: the mechanical instruments in airplanes delivered through {{fact:cockpit.gi275_after}}, and the GI 275 electronic instrument after that, which has an internal battery that powers it for at least {{fact:elec.gi275_batt_min}}."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: زر DISPLAY BACKUP والأجهزة الاحتياطية",
+   "label_en": "Show in the cockpit: the DISPLAY BACKUP button and the standby instruments",
    "panel": "nxi",
    "hotspots": [
     "display_backup",
@@ -61,11 +78,14 @@
   {
    "type": "text",
    "heading": "الأعطال الكهربائية في الطائرة الزجاجية",
-   "text": "الشاشات تعيش على الكهرباء، فعطل الشحن أخطر عليك هنا منه في اللوحة الكلاسيكية. تحذير الجهد المنخفض مع تيار بطارية سالب يعني أن البطارية تُفرَّغ. اتبع قائمة POH، وخفّف الأحمال، وخطط للهبوط قريباً. وإذا انقطعت الطاقة الرئيسية تغذي البطارية الاحتياطية الناقل الأساسي (Essential bus)، ومنه شاشة الطيران الرئيسية، لمدة {{fact:elec.stby_batt_min}} على الأقل، بشرط أن يكون مفتاحها على ARM. لذلك تختبرها قبل كل رحلة. التفاصيل في درس النظام الكهربائي."
+   "heading_en": "Electrical failures in a glass-cockpit airplane",
+   "text": "الشاشات تعيش على الكهرباء، فعطل الشحن أخطر عليك هنا منه في اللوحة الكلاسيكية. تحذير الجهد المنخفض مع تيار بطارية سالب يعني أن البطارية تُفرَّغ. اتبع قائمة POH، وخفّف الأحمال، وخطط للهبوط قريباً. وإذا انقطعت الطاقة الرئيسية تغذي البطارية الاحتياطية الناقل الأساسي (Essential bus)، ومنه شاشة الطيران الرئيسية، لمدة {{fact:elec.stby_batt_min}} على الأقل، بشرط أن يكون مفتاحها على ARM. لذلك تختبرها قبل كل رحلة. التفاصيل في درس النظام الكهربائي.",
+   "text_en": "The displays depend on electrical power, so a charging failure is more dangerous for you here than in the classic panel. A low-voltage warning with a negative battery current means the battery is discharging. Follow the POH checklist, shed electrical load, and plan to land soon. If main power is lost, the standby battery powers the essential bus, and with it the primary flight display, for at least {{fact:elec.stby_batt_min}}, provided its switch is in ARM. That is why you test it before every flight. The details are in the electrical system lesson."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: البطارية والمولد ووحدة توزيع الطاقة والشاشات",
+   "label_en": "Show on the airplane: the battery, the alternator, the power distribution unit and the displays",
    "parts": [
     "battery",
     "alternator_belt",
@@ -77,6 +97,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح البطارية الاحتياطية والمفتاح الرئيسي وقواطع الناقل الأساسي",
+   "label_en": "Show in the cockpit: the standby battery switch, the master switch and the essential bus circuit breakers",
    "panel": "nxi",
    "hotspots": [
     "stby_batt_switch",
@@ -87,6 +108,7 @@
   {
    "type": "steps",
    "title": "منهج ثابت لأي تنبيه",
+   "title_en": "A consistent method for any alert",
    "items": [
     "طِر بالطائرة: موقف وقدرة معروفان، وعينك على الخارج أو على الجهاز الاحتياطي.",
     "اقرأ التنبيه واعترف به، وافتح نافذة التنبيهات إن احتجت التفاصيل.",
@@ -94,39 +116,59 @@
     "نفّذ قائمة POH وملحق النظام، ولا تعمل من الذاكرة إلا العناصر الفورية.",
     "قرر: تكمل أو تحوّل أو تهبط في أقرب مطار مناسب، وأبلغ المراقبة.",
     "بعد الهبوط دوّن العطل للصيانة."
+   ],
+   "items_en": [
+    "Fly the airplane: a known attitude and power setting, with your eyes outside or on the standby instrument.",
+    "Read the alert and acknowledge it, and open the alerts window if you need the details.",
+    "Confirm with a second indication: does the voltage agree with the current? Does oil pressure agree with oil temperature and the sound of the engine?",
+    "Carry out the POH checklist and the system supplement, and perform only the immediate-action items from memory.",
+    "Decide: continue, divert or land at the nearest suitable airport, and inform ATC.",
+    "After landing, record the failure for maintenance."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تطارد الشاشة",
-   "text": "أخطر ما في الأعطال الإلكترونية أن ينشغل الطيار بالتشخيص فيفقد التحكم، خصوصاً بلا أفق ظاهر. ثبّت الطائرة أولاً، واتجه إلى ظروف رؤية أفضل إن استطعت. لا تكرر دفع قاطع فصل، ولا تطفئ المفاتيح وتعيد تشغيلها إلا كما تقول قائمة POH."
+   "title_en": "Do not chase the display",
+   "text": "أخطر ما في الأعطال الإلكترونية أن ينشغل الطيار بالتشخيص فيفقد التحكم، خصوصاً بلا أفق ظاهر. ثبّت الطائرة أولاً، واتجه إلى ظروف رؤية أفضل إن استطعت. لا تكرر دفع قاطع فصل، ولا تطفئ المفاتيح وتعيد تشغيلها إلا كما تقول قائمة POH.",
+   "text_en": "The greatest danger in electronic failures is that the pilot becomes absorbed in diagnosis and loses control, especially with no visible horizon. Stabilize the airplane first, and head for better visibility if you can. Do not repeatedly reset a tripped circuit breaker, and do not turn switches off and on again except as the POH checklist says."
   },
   {
    "type": "text",
    "heading": "التدريب والتحديثات",
-   "text": "يتدرب الطيار على هذه الأعطال مع مدربه، ويستعمل المدربون والفاحصون دليلاً إرشادياً لنمط NXi في اختبار فهم الطيار لها. وتعلن الشركة الصانعة تحديثات للوحة والأنظمة من حين لآخر، فقد تختلف أسماء التنبيهات وسلوكها في طائرتك عما في هذا الدرس."
+   "heading_en": "Training and updates",
+   "text": "يتدرب الطيار على هذه الأعطال مع مدربه، ويستعمل المدربون والفاحصون دليلاً إرشادياً لنمط NXi في اختبار فهم الطيار لها. وتعلن الشركة الصانعة تحديثات للوحة والأنظمة من حين لآخر، فقد تختلف أسماء التنبيهات وسلوكها في طائرتك عما في هذا الدرس.",
+   "text_en": "Pilots practice these failures with their instructors, and instructors and examiners use a guidance document for the NXi to test a pilot's understanding of them. The manufacturer announces updates to the panel and systems from time to time, so the names and behavior of alerts in your airplane may differ from those in this lesson."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الاعتراف بالتنبيه دون قراءته؛ والتشخيص ورأسك منخفض والطائرة تطير وحدها؛ وعدّ علامة X عطلاً في الطائرة كلها، أو تجاهلها؛ وترك البطارية الاحتياطية دون اختبار؛ وتكرار دفع القواطع؛ وعدم التدرب على الأجهزة الاحتياطية قبل الحاجة إليها."
+   "heading_en": "Common mistakes",
+   "text": "الاعتراف بالتنبيه دون قراءته؛ والتشخيص ورأسك منخفض والطائرة تطير وحدها؛ وعدّ علامة X عطلاً في الطائرة كلها، أو تجاهلها؛ وترك البطارية الاحتياطية دون اختبار؛ وتكرار دفع القواطع؛ وعدم التدرب على الأجهزة الاحتياطية قبل الحاجة إليها.",
+   "text_en": "Acknowledging an alert without reading it; diagnosing head-down while the airplane is left to fly itself; treating a red X as a failure of the whole airplane, or ignoring it; leaving the standby battery untested; repeatedly resetting circuit breakers; and not practicing on the standby instruments before you need them."
   },
   {
    "type": "check",
    "q_ar": "أثناء الصعود ظهرت علامة X حمراء على السرعة والارتفاع والسرعة العمودية معاً، والموقف سليم. ما المصدر المرجح، وبماذا تطير؟",
-   "a_ar": "حاسوب بيانات الهواء، لأنه مصدر الثلاثة. ثبّت الموقف وقدرة معروفة، وخذ السرعة والارتفاع من الجهاز الاحتياطي، ثم اتبع قائمة POH."
+   "q_en": "During the climb, a red X has appeared over airspeed, altitude and vertical speed together, while attitude is intact. What is the likely source, and what do you fly with?",
+   "a_ar": "حاسوب بيانات الهواء، لأنه مصدر الثلاثة. ثبّت الموقف وقدرة معروفة، وخذ السرعة والارتفاع من الجهاز الاحتياطي، ثم اتبع قائمة POH.",
+   "a_en": "The air data computer, because it is the source of all three. Hold the attitude and a known power setting, take airspeed and altitude from the standby instrument, then follow the POH checklist."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "عن التسمية والتفاصيل",
-   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. نصوص التنبيهات وحدودها والإجراءات في POH طائرتك وملحقاته هي المرجع."
+   "title_en": "About names and details",
+   "text": "الوصف لنمط G1000 NXi بكلماتنا، وبيرجس غير تابع لـGarmin. نصوص التنبيهات وحدودها والإجراءات في POH طائرتك وملحقاته هي المرجع.",
+   "text_en": "The description of the G1000 NXi is in our own words, and Birjis is not affiliated with Garmin. For the alert texts, their limits and the procedures, your airplane's POH and its supplements are the reference."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "الأحمر تحذير يتطلب تصرفاً فورياً، والأصفر تنبيه احترازي، والمحايد إشعار. علامة X تعني فقد مصدر، فاعرف المصدر وطِر بما بقي. الوضع الاحتياطي والبطارية الاحتياطية والجهاز الاحتياطي خطوط دفاعك. والمنهج دائماً: طِر، ثم افهم وأكّد، ثم اتبع POH وقرر."
+   "heading_en": "Summary",
+   "text": "الأحمر تحذير يتطلب تصرفاً فورياً، والأصفر تنبيه احترازي، والمحايد إشعار. علامة X تعني فقد مصدر، فاعرف المصدر وطِر بما بقي. الوضع الاحتياطي والبطارية الاحتياطية والجهاز الاحتياطي خطوط دفاعك. والمنهج دائماً: طِر، ثم افهم وأكّد، ثم اتبع POH وقرر.",
+   "text_en": "Red is a warning that requires immediate action, yellow is a caution, and neutral is an advisory. A red X means a lost source, so identify the source and fly with what remains. Reversionary mode, the standby battery and the standby instrument are your lines of defense. And the method is always: fly, then understand and confirm, then follow the POH and decide."
   }
  ],
  "key_terms": [
@@ -173,58 +215,98 @@
  "quiz": [
   {
    "q_ar": "ما الفرق بين التحذير الأحمر والتنبيه الاحترازي الأصفر؟",
+   "q_en": "What is the difference between a red warning and a yellow caution?",
    "choices_ar": [
     "الأحمر يتطلب انتباهاً وتصرفاً فورياً، والأصفر حالة غير طبيعية تحتاج انتباهاً قريباً",
     "الأحمر للمحرك فقط والأصفر للإلكترونيات فقط",
     "لا فرق بينهما إلا في اللون",
     "الأصفر أخطر لأنه يصدر صوتاً متكرراً"
    ],
+   "choices_en": [
+    "Red requires immediate attention and action, and yellow is an abnormal condition that needs attention soon",
+    "Red is for the engine only, and yellow for the avionics only",
+    "There is no difference between them except the color",
+    "Yellow is more serious because it makes a repeating sound"
+   ],
    "answer": 0,
-   "explain_ar": "المستويات مرتبة حسب الإلحاح: التحذير الأحمر بصوت متكرر لحالة تتطلب تصرفاً فورياً، والتنبيه الاحترازي الأصفر بنغمة واحدة، والإشعار للمعلومات."
+   "explain_ar": "المستويات مرتبة حسب الإلحاح: التحذير الأحمر بصوت متكرر لحالة تتطلب تصرفاً فورياً، والتنبيه الاحترازي الأصفر بنغمة واحدة، والإشعار للمعلومات.",
+   "explain_en": "The levels are ranked by urgency: a red warning with a repeating sound for a condition that requires immediate action, a yellow caution with a single tone, and an advisory for information."
   },
   {
    "q_ar": "ظهرت علامة X حمراء على الموقف والاتجاه، والسرعة والارتفاع سليمان. أي مصدر فُقد؟",
+   "q_en": "A red X has appeared over attitude and heading, while airspeed and altitude are intact. Which source has been lost?",
    "choices_ar": [
     "حاسوب بيانات الهواء",
     "نظام GPS",
     "نظام مرجع الموقف والاتجاه",
     "وحدة بيانات المحرك"
    ],
+   "choices_en": [
+    "The air data computer",
+    "The GPS system",
+    "The Attitude and Heading Reference System",
+    "The engine data unit"
+   ],
    "answer": 2,
-   "explain_ar": "الموقف والاتجاه يأتيان من نظام AHRS، أما السرعة والارتفاع فمن حاسوب بيانات الهواء. فقد GPS يظهر برسائل ملاحة، وفقد وحدة المحرك يظهر على شريط المحرك."
+   "explain_ar": "الموقف والاتجاه يأتيان من نظام AHRS، أما السرعة والارتفاع فمن حاسوب بيانات الهواء. فقد GPS يظهر برسائل ملاحة، وفقد وحدة المحرك يظهر على شريط المحرك.",
+   "explain_en": "Attitude and heading come from the AHRS, while airspeed and altitude come from the air data computer. Loss of GPS shows up as navigation messages, and loss of the engine unit shows up on the engine indication strip."
   },
   {
    "q_ar": "انطفأت الشاشة متعددة الوظائف في الطيران. ماذا تتوقع؟",
+   "q_en": "The multi-function display has gone dark in flight. What do you expect?",
    "choices_ar": [
     "أن تفقد مؤشرات المحرك حتى الهبوط",
     "أن تعرض شاشة الطيران الرئيسية في الوضع الاحتياطي أجهزة الطيران وشريط المحرك، تلقائياً أو بزر DISPLAY BACKUP",
     "أن يتوقف المحرك لأن مؤشراته على تلك الشاشة",
     "أن عليك إطفاء المفتاح الرئيسي لإعادة تشغيلها"
    ],
+   "choices_en": [
+    "That you lose the engine indications until landing",
+    "That the primary flight display, in reversionary mode, shows the flight instruments and the engine indication strip, automatically or with the DISPLAY BACKUP button",
+    "That the engine stops, because its indications are on that display",
+    "That you must turn off the master switch to restart it"
+   ],
    "answer": 1,
-   "explain_ar": "الوضع الاحتياطي يجمع أجهزة الطيران وشريط المحرك على الشاشة السليمة. المحرك لا يعتمد على الشاشة، وإطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية، فتبقى الشاشة الباقية على البطارية الاحتياطية لمدة محدودة فقط، ولا يعيد تشغيل الشاشة المعطلة."
+   "explain_ar": "الوضع الاحتياطي يجمع أجهزة الطيران وشريط المحرك على الشاشة السليمة. المحرك لا يعتمد على الشاشة، وإطفاء المفتاح الرئيسي يفصل المولد والبطارية الرئيسية، فتبقى الشاشة الباقية على البطارية الاحتياطية لمدة محدودة فقط، ولا يعيد تشغيل الشاشة المعطلة.",
+   "explain_en": "Reversionary mode brings the flight instruments and the engine indication strip together on the working display. The engine does not depend on the display, and turning off the master switch disconnects the alternator and the main battery, leaving the remaining display on the standby battery for only a limited time, and it does not restart the failed display."
   },
   {
    "q_ar": "ظهر تحذير الجهد المنخفض وتيار البطارية الرئيسية سالب. ما التصرف الصحيح؟",
+   "q_en": "The low-voltage warning has appeared, and the main battery current is negative. What is the correct action?",
    "choices_ar": [
     "تتجاهله ما دامت الشاشات تعمل",
     "تطفئ البطارية الاحتياطية لتوفير طاقتها",
     "تدفع القواطع مرات عدة حتى يعود الشحن",
     "تطير بالطائرة، وتتبع قائمة POH لعطل الشحن، وتخفف الأحمال، وتخطط للهبوط قريباً"
    ],
+   "choices_en": [
+    "Ignore it as long as the displays are working",
+    "Turn off the standby battery to save its power",
+    "Reset the circuit breakers several times until charging returns",
+    "Fly the airplane, follow the POH checklist for a charging failure, shed electrical load, and plan to land soon"
+   ],
    "answer": 3,
-   "explain_ar": "التيار السالب يعني أن البطارية تُفرَّغ والشاشات ستنطفئ في النهاية. البطارية الاحتياطية يجب أن تبقى على ARM لتتولى الناقل الأساسي، وتكرار دفع القواطع قد يغذي عطلاً."
+   "explain_ar": "التيار السالب يعني أن البطارية تُفرَّغ والشاشات ستنطفئ في النهاية. البطارية الاحتياطية يجب أن تبقى على ARM لتتولى الناقل الأساسي، وتكرار دفع القواطع قد يغذي عطلاً.",
+   "explain_en": "A negative current means the battery is discharging and the displays will eventually go dark. The standby battery must stay in ARM so it can take over the essential bus, and repeatedly resetting circuit breakers can feed a fault."
   },
   {
    "q_ar": "لماذا تؤكد التنبيه بمؤشر ثانٍ قبل أن تتصرف؟",
+   "q_en": "Why do you confirm an alert with a second indication before you act?",
    "choices_ar": [
     "لأن التنبيهات خاطئة في الغالب",
     "لأن عطل المستشعر قد يشبه عطل النظام، والمؤشر الثاني يساعدك على اختيار الإجراء الصحيح",
     "لأن قائمة POH لا تُستعمل إلا بعد التأكيد بالمراقبة",
     "لأن المؤشر الثاني يطفئ التنبيه تلقائياً"
    ],
+   "choices_en": [
+    "Because alerts are usually false",
+    "Because a sensor failure can look like a system failure, and the second indication helps you choose the correct procedure",
+    "Because the POH checklist is used only after ATC confirms",
+    "Because the second indication silences the alert automatically"
+   ],
    "answer": 1,
-   "explain_ar": "ضغط زيت منخفض مع حرارة طبيعية ومحرك سلس قد يكون عطل مستشعر، ومع حرارة مرتفعة وخشونة فهو خطر حقيقي. التأكيد لا يعني التأخير؛ تبقى جاداً وتتبع POH."
+   "explain_ar": "ضغط زيت منخفض مع حرارة طبيعية ومحرك سلس قد يكون عطل مستشعر، ومع حرارة مرتفعة وخشونة فهو خطر حقيقي. التأكيد لا يعني التأخير؛ تبقى جاداً وتتبع POH.",
+   "explain_en": "Low oil pressure with normal temperature and a smooth engine may be a sensor failure, while with high temperature and roughness it is a real danger. Confirming does not mean delaying; you still treat it seriously and follow the POH."
   }
  ],
  "sources": [

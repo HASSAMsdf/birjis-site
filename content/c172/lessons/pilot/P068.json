@@ -15,46 +15,71 @@
   "أن يتعرف على علامة مسار التصادم ويتصرف بحزم حين يراها.",
   "أن يعوّض النقاط العمياء في 172S بمنعطفات الاستطلاع ورفع الجناح، ويستعمل وسائل أن يُرى."
  ],
+ "objectives_en": [
+  "Explain the limits of the human eye that make other aircraft hard to see.",
+  "Apply systematic visual scanning using either of its two methods, with short instrument checks.",
+  "Recognize the sign of a collision course and act decisively when you see it.",
+  "Compensate for the blind spots of the 172S with clearing turns and by raising the wing, and use the means of making yourself seen."
+ ],
  "summary_ar": "لماذا لا نرى الطائرة التي ستصطدم بنا، وكيف نمسح السماء بحركات عين قصيرة منتظمة، وعلامة مسار التصادم، ونقاط الجناح العالي العمياء ومنعطفات الاستطلاع، والأضواء وشاشة الحركة، ولماذا لا تغني أي شاشة عن العين.",
+ "summary_en": "Why we do not see the airplane that is about to collide with us, how to scan the sky with short, regular eye movements, the sign of a collision course, the blind spots of the high wing and clearing turns, lights and the traffic display, and why no display can replace the eye.",
  "body": [
   {
    "type": "text",
    "heading": "الطائرة التي لم يرها أحد",
-   "text": "في أغلب حوادث التصادم في الجو كان الطقس جيداً والرؤية ممتازة، وكانت الطائرتان قرب مطار. لم يكن السبب الضباب، بل أن أحداً لم ينظر في المكان الصحيح بالطريقة الصحيحة. في الظروف الجوية للرؤية على كل طيار أن يراقب ويتجنب غيره، وهذا مبدأ الرؤية والتجنب (See and avoid). وقواعد أولوية المرور (Right-of-way) شرحناها في الدرس P009؛ هنا نتعلم كيف نرى."
+   "heading_en": "The airplane no one saw",
+   "text": "في أغلب حوادث التصادم في الجو كان الطقس جيداً والرؤية ممتازة، وكانت الطائرتان قرب مطار. لم يكن السبب الضباب، بل أن أحداً لم ينظر في المكان الصحيح بالطريقة الصحيحة. في الظروف الجوية للرؤية على كل طيار أن يراقب ويتجنب غيره، وهذا مبدأ الرؤية والتجنب (See and avoid). وقواعد أولوية المرور (Right-of-way) شرحناها في الدرس P009؛ هنا نتعلم كيف نرى.",
+   "text_en": "In most midair collisions the weather was good and the visibility excellent, and the two airplanes were near an airport. The cause was not fog, but the fact that no one looked in the right place in the right way. In visual meteorological conditions every pilot must watch for and avoid other aircraft; this is the see-and-avoid principle. We covered the right-of-way rules in lesson P009; here we learn how to see."
   },
   {
    "type": "text",
    "heading": "حدود العين",
-   "text": "العين ترى التفاصيل بوضوح في مجال ضيق جداً حول مركز النظر فقط. أما الرؤية المحيطية (Peripheral vision) فضعيفة في التفاصيل، لكنها حساسة للحركة. والمشكلة أن الطائرة التي على مسار تصادم معك لا تتحرك في زجاجك؛ تبقى نقطة ثابتة صغيرة، ثم تكبر فجأة في اللحظات الأخيرة.\n\nوالعين وهي تتحرك لا تلتقط الأجسام الصغيرة؛ تحتاج أن تتوقف. وحين تنظر إلى سماء فارغة بلا معالم تميل العين إلى التركيز على مسافة قريبة، فلا ترى طائرة بعيدة حتى لو كانت أمامك. هذا قِصر النظر في الفراغ (Empty-field myopia). ويضاف إليه الزجاج المتسخ، ووهج الشمس، والضباب الخفيف، والتعب ونقص الأكسجين."
+   "heading_en": "The limits of the eye",
+   "text": "العين ترى التفاصيل بوضوح في مجال ضيق جداً حول مركز النظر فقط. أما الرؤية المحيطية (Peripheral vision) فضعيفة في التفاصيل، لكنها حساسة للحركة. والمشكلة أن الطائرة التي على مسار تصادم معك لا تتحرك في زجاجك؛ تبقى نقطة ثابتة صغيرة، ثم تكبر فجأة في اللحظات الأخيرة.\n\nوالعين وهي تتحرك لا تلتقط الأجسام الصغيرة؛ تحتاج أن تتوقف. وحين تنظر إلى سماء فارغة بلا معالم تميل العين إلى التركيز على مسافة قريبة، فلا ترى طائرة بعيدة حتى لو كانت أمامك. هذا قِصر النظر في الفراغ (Empty-field myopia). ويضاف إليه الزجاج المتسخ، ووهج الشمس، والضباب الخفيف، والتعب ونقص الأكسجين.",
+   "text_en": "The eye sees detail clearly only in a very narrow field around the center of vision. Peripheral vision is poor at detail, but it is sensitive to movement. The problem is that an airplane on a collision course with you does not move across your windshield; it stays a small, fixed dot, then suddenly grows in the last moments.\n\nWhile the eye is moving, it does not pick up small objects; it needs to stop. And when you look at an empty sky with no features, the eye tends to focus at a short distance, so you do not see a distant airplane even if it is right in front of you. This is empty-field myopia. Add to this a dirty windshield, sun glare, light haze, fatigue and hypoxia."
   },
   {
    "type": "text",
    "heading": "المسح البصري المنظم",
-   "text": "الحل هو المسح البصري (Scanning): حركات عين قصيرة منتظمة تنقل نظرك من قطاع صغير إلى الذي يليه. يوصي AIM ألا تتجاوز كل حركة {{fact:scan.eye_movement_max}}، وأن تتوقف عند كل قطاع {{fact:scan.dwell_min}} على الأقل حتى تلتقط العين ما فيه.\n\nولمنع قِصر النظر في الفراغ ركّز عينيك بين حين وآخر على شيء بعيد واضح، كمعلم على الأفق أو طرف الجناح، ثم تابع المسح."
+   "heading_en": "Systematic scanning",
+   "text": "الحل هو المسح البصري (Scanning): حركات عين قصيرة منتظمة تنقل نظرك من قطاع صغير إلى الذي يليه. يوصي AIM ألا تتجاوز كل حركة {{fact:scan.eye_movement_max}}، وأن تتوقف عند كل قطاع {{fact:scan.dwell_min}} على الأقل حتى تلتقط العين ما فيه.\n\nولمنع قِصر النظر في الفراغ ركّز عينيك بين حين وآخر على شيء بعيد واضح، كمعلم على الأفق أو طرف الجناح، ثم تابع المسح.",
+   "text_en": "The solution is visual scanning: short, regular eye movements that shift your gaze from one small sector to the next. The AIM recommends that each movement not exceed {{fact:scan.eye_movement_max}}, and that you pause on each sector for at least {{fact:scan.dwell_min}} so the eye can pick up what is in it.\n\nTo prevent empty-field myopia, focus your eyes from time to time on a distant, distinct object, such as a landmark on the horizon or the wingtip, then continue scanning."
   },
   {
    "type": "steps",
    "title": "طريقتان للمسح (مكيّفتان من PHAK وAIM)",
+   "title_en": "Two scanning methods (adapted from the PHAK and the AIM)",
    "items": [
     "من الجانب إلى الجانب: ابدأ من أقصى أحد الجانبين، وانتقل قطاعاً قطاعاً حتى أقصى الجانب الآخر، ثم انظر إلى الأجهزة لحظة وعد.",
     "من الأمام إلى الجانب: ابدأ من الأمام، وانتقل قطاعاً قطاعاً إلى أحد الجانبين، ثم ارجع إلى الأمام، وانتقل إلى الجانب الآخر بالطريقة نفسها.",
     "في الطريقتين غطِّ ما فوق الأفق وما تحته قليلاً، وأعطِ الأمام وجهة الانعطاف عناية أكبر.",
     "اجعل نظرات الأجهزة قصيرة، وارجع إلى الخارج فوراً. معظم وقتك يجب أن يكون خارج الطائرة."
+   ],
+   "items_en": [
+    "Side to side: start at the far edge of one side and move sector by sector to the far edge of the other side, then glance at the instruments for a moment and come back.",
+    "Front to side: start straight ahead and move sector by sector to one side, then return to the front and move to the other side the same way.",
+    "With either method, cover the area above the horizon and a little below it, and give more attention to the front and to the direction of the turn.",
+    "Keep instrument glances short, and look back outside immediately. Most of your time should be spent looking outside the airplane."
    ]
   },
   {
    "type": "check",
    "q_ar": "ترى طائرة صغيرة على يمينك لا تتحرك في الزجاج، لكنها تكبر شيئاً فشيئاً. ماذا يعني ذلك وماذا تفعل؟",
-   "a_ar": "أنها على مسار تصادم معي. أتصرف فوراً بمناورة واضحة تبعدني عنها، مع مراعاة قواعد أولوية المرور، ولا أنتظر أن تتحرك هي."
+   "q_en": "You see a small airplane on your right that does not move across the windshield, but grows larger little by little. What does this mean, and what do you do?",
+   "a_ar": "أنها على مسار تصادم معي. أتصرف فوراً بمناورة واضحة تبعدني عنها، مع مراعاة قواعد أولوية المرور، ولا أنتظر أن تتحرك هي.",
+   "a_en": "It is on a collision course with me. I act immediately with a clear maneuver that takes me away from it, observing the right-of-way rules, and I do not wait for it to move."
   },
   {
    "type": "text",
    "heading": "النقاط العمياء في 172S",
-   "text": "جناح 172S العالي يحجب ما فوقك، ويحجب جهة الانعطاف حين تميل. لذلك ارفع الجناح الذي في جهة الانعطاف لحظة وانظر تحته قبل أن تبدأ الانعطاف. وقبل أي مناورة تدريبية أجرِ منعطفات الاستطلاع (Clearing turn) لتتأكد أن المنطقة حولك وتحتك خالية.\n\nفي الصعود يرتفع الأنف فيحجب ما أمامك، فاخفض الأنف لحظات أو انعطف قليلاً يميناً ويساراً لترى. وتذكّر أن الطائرة ذات الجناح المنخفض فوقك لا ترى ما تحتها، وأنت لا ترى ما فوقك، فلا يرى أحدكما الآخر."
+   "heading_en": "Blind spots in the 172S",
+   "text": "جناح 172S العالي يحجب ما فوقك، ويحجب جهة الانعطاف حين تميل. لذلك ارفع الجناح الذي في جهة الانعطاف لحظة وانظر تحته قبل أن تبدأ الانعطاف. وقبل أي مناورة تدريبية أجرِ منعطفات الاستطلاع (Clearing turn) لتتأكد أن المنطقة حولك وتحتك خالية.\n\nفي الصعود يرتفع الأنف فيحجب ما أمامك، فاخفض الأنف لحظات أو انعطف قليلاً يميناً ويساراً لترى. وتذكّر أن الطائرة ذات الجناح المنخفض فوقك لا ترى ما تحتها، وأنت لا ترى ما فوقك، فلا يرى أحدكما الآخر.",
+   "text_en": "The high wing of the 172S blocks your view above you, and when you bank it blocks your view in the direction of the turn. So raise the wing on the side of the turn for a moment and look under it before you start the turn. Before any training maneuver, perform clearing turns to be sure the area around and below you is clear.\n\nIn the climb, the nose rises and blocks what is ahead of you, so lower the nose for a few moments or turn slightly left and right to see. And remember that a low-wing airplane above you cannot see below it, and you cannot see above you, so neither of you sees the other."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الزجاج الأمامي الذي يجب أن يكون نظيفاً، والجناح العالي الذي يحجب ما فوقك، وطرفه حيث أضواء الموقع والوميض",
+   "label_en": "Show on the airplane: the windshield, which must be clean, the high wing that blocks what is above you, and its tip, where the position and strobe lights are",
    "parts": [
     "windshield",
     "wing",
@@ -65,16 +90,21 @@
   {
    "type": "text",
    "heading": "أين تكون أكثر حذراً؟",
-   "text": "قرب المطارات وفي دائرة المطار، حيث تتجمع الطائرات على ارتفاعات قليلة. وقرب محطات الملاحة والمعالم الشهيرة التي يقصدها الطيارون. وفي مناطق التدريب. وتحت حدود المجالات المزدحمة، حيث تطير طائرات كثيرة على الارتفاع نفسه لتبقى تحتها."
+   "heading_en": "Where should you be most careful?",
+   "text": "قرب المطارات وفي دائرة المطار، حيث تتجمع الطائرات على ارتفاعات قليلة. وقرب محطات الملاحة والمعالم الشهيرة التي يقصدها الطيارون. وفي مناطق التدريب. وتحت حدود المجالات المزدحمة، حيث تطير طائرات كثيرة على الارتفاع نفسه لتبقى تحتها.",
+   "text_en": "Near airports and in the traffic pattern, where airplanes gather at low altitudes. Near navigation stations and well-known landmarks that pilots fly toward. In training areas. And below the boundaries of busy airspace, where many airplanes fly at the same altitude to stay beneath it."
   },
   {
    "type": "text",
    "heading": "أن تُرى، وأن تعرف",
-   "text": "أبقِ أضواء منع التصادم (Anticollision lights) تعمل، وشغّل أضواء الهبوط قرب المطارات. وأبقِ المرسل المجيب يبلّغ الارتفاع، وأعلن موقعك على التردد المشترك، واطلب متابعة الرحلة (VFR flight following) (P061).\n\nإن كانت طائرتك مجهزة بعرض الحركة على الشاشة متعددة الوظائف فهو عون كبير، لكنه لا يعرض الطائرة التي لا تبث موقعها أو لا تراها المحطة، وقد يتأخر. استعمله ليقول لك أين تنظر، لا ليغنيك عن النظر."
+   "heading_en": "Being seen, and being informed",
+   "text": "أبقِ أضواء منع التصادم (Anticollision lights) تعمل، وشغّل أضواء الهبوط قرب المطارات. وأبقِ المرسل المجيب يبلّغ الارتفاع، وأعلن موقعك على التردد المشترك، واطلب متابعة الرحلة (VFR flight following) (P061).\n\nإن كانت طائرتك مجهزة بعرض الحركة على الشاشة متعددة الوظائف فهو عون كبير، لكنه لا يعرض الطائرة التي لا تبث موقعها أو لا تراها المحطة، وقد يتأخر. استعمله ليقول لك أين تنظر، لا ليغنيك عن النظر.",
+   "text_en": "Keep the anticollision lights on, and turn on the landing lights near airports. Keep the transponder reporting altitude, announce your position on the common frequency, and ask for VFR flight following (lesson P061).\n\nIf your airplane is equipped to show traffic on the multi-function display, it is a great help, but it does not show an airplane that does not broadcast its position or that the ground station does not see, and it may lag. Use it to tell you where to look, not as a substitute for looking."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف حيث تظهر الحركة إن كانت مجهزة، ومفاتيح الأضواء",
+   "label_en": "Show in the cockpit: the multi-function display, where traffic appears if the airplane is equipped for it, and the light switches",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -85,17 +115,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "رأسك خارج الطائرة",
-   "text": "شاشات G1000 NXi جذابة، وبرمجتها تأخذ انتباهك. برمج ما تستطيع قبل الإقلاع، وفي الجو اجعل كل نظرة إلى الداخل قصيرة. اطلب من الراكب أن يخبرك بأي طائرة يراها بموقع الساعة، وفي التدريب اتفق مع مدربك على من يراقب الخارج حين ينشغل الآخر."
+   "title_en": "Keep your head outside the airplane",
+   "text": "شاشات G1000 NXi جذابة، وبرمجتها تأخذ انتباهك. برمج ما تستطيع قبل الإقلاع، وفي الجو اجعل كل نظرة إلى الداخل قصيرة. اطلب من الراكب أن يخبرك بأي طائرة يراها بموقع الساعة، وفي التدريب اتفق مع مدربك على من يراقب الخارج حين ينشغل الآخر.",
+   "text_en": "The G1000 NXi displays are captivating, and programming them absorbs your attention. Program what you can before takeoff, and in flight keep every glance inside short. Ask your passenger to tell you about any airplane they see, using clock positions, and in training agree with your instructor on who watches outside when the other is busy."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "التحديق في الأجهزة أو الخريطة مدة طويلة. والمسح السريع المتصل الذي لا يتوقف فيه النظر. والانعطاف قبل النظر إلى جهته. والصعود الطويل والأنف يحجب ما أمامك. والاعتماد على شاشة الحركة أو على المراقب. والطيران بزجاج متسخ. والظن أن الطقس الجيد يعني أماناً من التصادم."
+   "heading_en": "Common mistakes",
+   "text": "التحديق في الأجهزة أو الخريطة مدة طويلة. والمسح السريع المتصل الذي لا يتوقف فيه النظر. والانعطاف قبل النظر إلى جهته. والصعود الطويل والأنف يحجب ما أمامك. والاعتماد على شاشة الحركة أو على المراقب. والطيران بزجاج متسخ. والظن أن الطقس الجيد يعني أماناً من التصادم.",
+   "text_en": "Staring at the instruments or the chart for a long time. A fast, continuous sweep in which the gaze never stops. Turning before looking in that direction. A long climb with the nose blocking the view ahead. Relying on the traffic display or on the controller. Flying with a dirty windshield. Assuming that good weather means safety from collision."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "العين لا ترى ما لا تتوقف عنده، وطائرة التصادم تبدو ثابتة ثم تكبر فجأة. امسح السماء بحركات قصيرة منتظمة مع توقف في كل قطاع، وركّز بين حين وآخر على شيء بعيد. ارفع الجناح قبل الانعطاف، واستطلع قبل المناورات، واجعل طائرتك مرئية. والشاشة تدلك أين تنظر، لكن عينك هي التي ترى."
+   "heading_en": "Summary",
+   "text": "العين لا ترى ما لا تتوقف عنده، وطائرة التصادم تبدو ثابتة ثم تكبر فجأة. امسح السماء بحركات قصيرة منتظمة مع توقف في كل قطاع، وركّز بين حين وآخر على شيء بعيد. ارفع الجناح قبل الانعطاف، واستطلع قبل المناورات، واجعل طائرتك مرئية. والشاشة تدلك أين تنظر، لكن عينك هي التي ترى.",
+   "text_en": "The eye does not see what it does not stop on, and an airplane on a collision course looks stationary and then suddenly grows. Scan the sky with short, regular movements, pausing on each sector, and focus on something distant from time to time. Raise the wing before turning, clear the area before maneuvers, and make your airplane visible. The display tells you where to look, but it is your eyes that see."
   }
  ],
  "key_terms": [
@@ -127,58 +163,98 @@
  "quiz": [
   {
    "q_ar": "ما الطريقة الصحيحة للمسح البصري حسب AIM؟",
+   "q_en": "What is the correct scanning technique according to the AIM?",
    "choices_ar": [
     "تحريك العين باستمرار وبسرعة عبر الأفق كله دون توقف",
     "حركات عين قصيرة منتظمة لا تتجاوز كل منها {{fact:scan.eye_movement_max}}، مع التوقف عند كل قطاع {{fact:scan.dwell_min}} على الأقل",
     "التحديق في نقطة واحدة أمام الأنف",
     "النظر إلى الخارج فقط حين ينبهك المراقب"
    ],
+   "choices_en": [
+    "Moving the eyes continuously and quickly across the whole horizon without stopping",
+    "Short, regular eye movements, each no more than {{fact:scan.eye_movement_max}}, pausing on each sector for at least {{fact:scan.dwell_min}}",
+    "Staring at a single point ahead of the nose",
+    "Looking outside only when the controller alerts you"
+   ],
    "answer": 1,
-   "explain_ar": "العين لا تلتقط الأجسام الصغيرة وهي تتحرك، فتحتاج توقفاً قصيراً في كل قطاع. والحركات القصيرة المنتظمة تضمن ألا يُترك قطاع دون فحص."
+   "explain_ar": "العين لا تلتقط الأجسام الصغيرة وهي تتحرك، فتحتاج توقفاً قصيراً في كل قطاع. والحركات القصيرة المنتظمة تضمن ألا يُترك قطاع دون فحص.",
+   "explain_en": "The eye does not pick up small objects while it is moving, so it needs a short pause in each sector. Short, regular movements ensure that no sector is left unchecked."
   },
   {
    "q_ar": "ترى طائرة لا تتحرك في زجاجك الأمامي لكنها تكبر تدريجياً. ماذا يعني ذلك؟",
+   "q_en": "You see an airplane that does not move across your windshield but gradually grows larger. What does this mean?",
    "choices_ar": [
     "أنها على مسار تصادم معك، فتتصرف فوراً",
     "أنها تبتعد عنك",
     "أنها أعلى منك بكثير فلا خطر",
     "أنها تطير بمسارك نفسه وسرعتك فلا تحتاج شيئاً"
    ],
+   "choices_en": [
+    "It is on a collision course with you, so you act immediately",
+    "It is moving away from you",
+    "It is well above you, so there is no danger",
+    "It is flying your own path at your speed, so you need to do nothing"
+   ],
    "answer": 0,
-   "explain_ar": "غياب الحركة الظاهرة مع ازدياد الحجم علامة مسار التصادم. لا تنتظر أن تتصرف الطائرة الأخرى، وقد لا تكون قد رأتك."
+   "explain_ar": "غياب الحركة الظاهرة مع ازدياد الحجم علامة مسار التصادم. لا تنتظر أن تتصرف الطائرة الأخرى، وقد لا تكون قد رأتك.",
+   "explain_en": "No apparent movement combined with increasing size is the sign of a collision course. Do not wait for the other airplane to act; it may not have seen you."
   },
   {
    "q_ar": "تريد الانعطاف يساراً في 172S. ماذا تفعل قبل أن تبدأ؟",
+   "q_en": "You want to turn left in the 172S. What do you do before you start?",
    "choices_ar": [
     "تبدأ الانعطاف ثم تنظر إلى جهته",
     "تعتمد على شاشة الحركة",
     "ترفع الجناح الأيسر لحظة وتنظر تحته إلى جهة الانعطاف",
     "تخفض الأنف لترى ما أمامك فقط"
    ],
+   "choices_en": [
+    "Start the turn, then look in its direction",
+    "Rely on the traffic display",
+    "Raise the left wing for a moment and look under it toward the direction of the turn",
+    "Lower the nose to see only what is ahead of you"
+   ],
    "answer": 2,
-   "explain_ar": "الجناح العالي يحجب جهة الانعطاف حين تميل نحوها. رفعه لحظة قبل الانعطاف يكشف ما تحته وما في تلك الجهة."
+   "explain_ar": "الجناح العالي يحجب جهة الانعطاف حين تميل نحوها. رفعه لحظة قبل الانعطاف يكشف ما تحته وما في تلك الجهة.",
+   "explain_en": "The high wing blocks the direction of the turn when you bank toward it. Raising it for a moment before the turn reveals what is under it and in that direction."
   },
   {
    "q_ar": "تظهر على شاشة الحركة طائرة واحدة قريبة فقط. ما الاستنتاج الصحيح؟",
+   "q_en": "The traffic display shows only one airplane nearby. What is the correct conclusion?",
    "choices_ar": [
     "الجو خالٍ من غيرها",
     "لا حاجة للمسح إلا في جهتها",
     "الشاشة تعرض كل الطائرات دون تأخير",
     "قد توجد طائرات لا تعرضها الشاشة، فتستمر في المسح بعينيك"
    ],
+   "choices_en": [
+    "The sky is clear of any other airplane",
+    "There is no need to scan except in its direction",
+    "The display shows all airplanes without any delay",
+    "There may be airplanes the display does not show, so you keep scanning with your eyes"
+   ],
    "answer": 3,
-   "explain_ar": "عرض الحركة لا يُظهر الطائرات التي لا تبث موقعها أو لا تراها المحطة، وقد يتأخر. هو عون يدلك أين تنظر، لا بديل عن العين."
+   "explain_ar": "عرض الحركة لا يُظهر الطائرات التي لا تبث موقعها أو لا تراها المحطة، وقد يتأخر. هو عون يدلك أين تنظر، لا بديل عن العين.",
+   "explain_en": "The traffic display does not show airplanes that do not broadcast their position or that the ground station does not see, and it may lag. It is an aid that tells you where to look, not a substitute for the eye."
   },
   {
    "q_ar": "في صعود طويل في 172S، أين يقع أكبر جزء لا تراه؟",
+   "q_en": "In a long climb in the 172S, where is the largest area you cannot see?",
    "choices_ar": [
     "خلفك مباشرة فقط",
     "أمامك تحت الأنف المرتفع، فتخفضه لحظات أو تنعطف قليلاً لترى",
     "تحتك فقط لأن جناح 172S منخفض",
     "لا يوجد جزء لا تراه في الصعود"
    ],
+   "choices_en": [
+    "Directly behind you only",
+    "Ahead of you, below the raised nose, so you lower it for a few moments or turn slightly to see",
+    "Below you only, because the 172S has a low wing",
+    "There is no area you cannot see in the climb"
+   ],
    "answer": 1,
-   "explain_ar": "الأنف المرتفع في الصعود يحجب ما أمامك، وجناح 172S عالٍ لا منخفض. خفض الأنف لحظات أو الانعطاف الخفيف يكشف ما أمامك."
+   "explain_ar": "الأنف المرتفع في الصعود يحجب ما أمامك، وجناح 172S عالٍ لا منخفض. خفض الأنف لحظات أو الانعطاف الخفيف يكشف ما أمامك.",
+   "explain_en": "The raised nose in the climb blocks what is ahead of you, and the 172S wing is high, not low. Lowering the nose for a few moments or turning slightly reveals what is ahead."
   }
  ],
  "sources": [

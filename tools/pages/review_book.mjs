@@ -20,14 +20,14 @@
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
-import { loadFacts, loadGlossary, loadLessons, loadParts, loadCockpitModes } from "./paid.mjs";
+import { loadFacts, factOut, loadGlossary, loadLessons, loadParts, loadCockpitModes, cockpitModesPayload } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
 const NOTICE = "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة";
 const CAT = { engineer: rd("content/catalog/engineer.json"), pilot: rd("content/catalog/pilot.json") }, PCAT = rd("content/catalog/parts.json").parts;
 const FACTS = Object.fromEntries(loadFacts().map((f) => [f.key, f])), GLOSS = Object.fromEntries(loadGlossary().map((g) => [g.id, g]));
 const LESSONS = Object.fromEntries(loadLessons().map((l) => [l.id, l])), PARTS = Object.fromEntries(loadParts().map((p) => [p.id, p]));
-const SOURCES = Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]));
+const SOURCES = Object.fromEntries(rd("content/sources.json").map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]));
 const partName = Object.fromEntries(PCAT.map((p) => [p.id, p.name_ar]));
 const ctx = { facts: FACTS, glossary: GLOSS, sources: SOURCES, diagrams: new Set(), asset: "", partName: (p) => partName[p] };
 const TRACK = { engineer: "مسار المهندس", pilot: "مسار الطيار" }, LEVEL = { beginner: "مبتدئ", intermediate: "متوسط", advanced: "متقدم" };
@@ -262,7 +262,7 @@ const atlas = path.join(ROOT, "dist/aircraft-atlas.html");
 // raw-deflate + base64 payload (n = the JSON's byte count, opened once by the app's dlrUnz), the form tests/lib/leak.cjs opens, so the
 // tripwires would see it if it ever reached a public copy.
 const usedFacts = (docs) => { const k = new Set(); for (const m of JSON.stringify(docs).matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)) k.add(m[1]);
-  return Object.fromEntries([...k].filter((x) => FACTS[x]).sort().map((x) => [x, { value: FACTS[x].value, unit: FACTS[x].unit, status: FACTS[x].status, source_id: FACTS[x].source_id }])); };
+  return Object.fromEntries([...k].filter((x) => FACTS[x]).sort().map((x) => [x, factOut(FACTS[x])])); };
 const zpay = (o) => { const raw = Buffer.from(JSON.stringify(o), "utf8"); return { n: raw.length, z: zlib.deflateRawSync(raw, { level: 9 }).toString("base64") }; };
 const RV_LESSONS = {}; for (const t of ["engineer", "pilot"]) for (const c of CAT[t]) { const L = LESSONS[c.id]; if (!L) continue; const { reviewed_by, updated, disclaimer, ...rest } = L; RV_LESSONS[c.id] = rest; }
 const rvTerms = new Set(Object.values(RV_LESSONS).flatMap((L) => L.key_terms || [])), rvSrc = new Set(Object.values(RV_LESSONS).flatMap((L) => (L.sources || []).map((x) => x.id)));
@@ -272,7 +272,7 @@ const REVIEW = {
   lessons: zpay({ lessons: RV_LESSONS, facts: usedFacts(RV_LESSONS), glossary: Object.fromEntries([...rvTerms].filter((t) => GLOSS[t]).sort().map((t) => [t, { ar: GLOSS[t].ar, en: GLOSS[t].en, status: GLOSS[t].status }])),
     sources: Object.fromEntries([...rvSrc].filter((x) => SOURCES[x]).sort().map((x) => [x, SOURCES[x]])) }),
   parts: zpay({ parts: RV_PARTS, facts: usedFacts(RV_PARTS) }),
-  ckmodes: CKM ? zpay({ checklist: CKM.checklist, sim_intro_ar: CKM.sim_intro_ar, sim_realign_ar: CKM.sim_realign_ar, fail_intro_ar: CKM.fail_intro_ar, failures: CKM.failures, facts_used: CKM.facts_used || [] }) : null };
+  ckmodes: CKM ? zpay(cockpitModesPayload(CKM)) : null };   // the lessons, cards and modes with their English (*_en): this private copy has it all
 const rvJs = (p) => (p ? `{n:${p.n},z:"${p.z}"}` : "null");
 const RV_SCRIPT = `<script>/* the owner's private review copy only (tools/pages/review_book.mjs): the Cessna 172 lessons, detailed part cards and cockpit mode texts for the app */
 window.BIRJIS_C172_REVIEW={lessons:${rvJs(REVIEW.lessons)},parts:${rvJs(REVIEW.parts)},ckmodes:${rvJs(REVIEW.ckmodes)}};

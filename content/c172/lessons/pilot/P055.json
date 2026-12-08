@@ -15,31 +15,46 @@
   "أن يطبّق خطوات حل المثلث على وجه الريح في الحاسبة E6B بالاتجاهات الحقيقية.",
   "أن يعدّد مسائل وجه الحساب في E6B، ويقارن الريح المحسوبة في الجو بالتنبؤ."
  ],
+ "objectives_en": [
+  "Explain the three vectors of the wind triangle, the drift angle and the wind correction angle.",
+  "Predict without calculation the direction of the correction and the effect of the wind on groundspeed, and check whether any result is reasonable.",
+  "Apply the steps for solving the triangle on the wind side of the E6B flight computer using true directions.",
+  "List the problems solved on the computer side of the E6B, and compare the wind computed in flight with the forecast."
+ ],
  "summary_ar": "من أين تأتي زاوية تصحيح الريح والسرعة الأرضية: متجهات مثلث الرياح، وقواعد سريعة للتنبؤ بالنتيجة والتحقق منها، وحل المثلث على وجه الريح في الحاسبة E6B، ومسائل وجه الحساب، ومقارنة الريح الفعلية في الجو بالتنبؤ.",
+ "summary_en": "Where the wind correction angle and the groundspeed come from: the vectors of the wind triangle, quick rules to predict and check the result, solving the triangle on the wind side of the E6B flight computer, the problems on its computer side, and comparing the actual wind in flight with the forecast.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "في الدرس السابق احتجت رقمين: زاوية تصحيح الريح (Wind correction angle, WCA) والسرعة الأرضية (Groundspeed, GS). كلاهما يأتي من الريح، وهي أكبر مجهول في الرحلة. ريح جانبية لم تُحسب تدفعك عن المسار، وريح أمامية لم تُحسب تأكل وقودك. يشرح PHAK في الفصل السادس عشر مثلث الرياح، وطريقة حله بالرسم أو بحاسبة الطيران (Flight computer) المعروفة باسم E6B."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "في الدرس السابق احتجت رقمين: زاوية تصحيح الريح (Wind correction angle, WCA) والسرعة الأرضية (Groundspeed, GS). كلاهما يأتي من الريح، وهي أكبر مجهول في الرحلة. ريح جانبية لم تُحسب تدفعك عن المسار، وريح أمامية لم تُحسب تأكل وقودك. يشرح PHAK في الفصل السادس عشر مثلث الرياح، وطريقة حله بالرسم أو بحاسبة الطيران (Flight computer) المعروفة باسم E6B.",
+   "text_en": "In the previous lesson you needed two numbers: the wind correction angle (WCA) and the groundspeed (GS). Both come from the wind, which is the biggest unknown of the flight. An unaccounted-for crosswind pushes you off course, and an unaccounted-for headwind eats your fuel. The PHAK explains the wind triangle in its sixteenth chapter, along with how to solve it by plotting or with the flight computer known as the E6B."
   },
   {
    "type": "text",
    "heading": "ثلاثة متجهات",
-   "text": "مثلث الرياح (Wind triangle) يربط ثلاثة متجهات، لكل منها اتجاه وطول:\n\nمتجه الهواء: اتجاه مقدمة الطائرة وسرعتها الجوية الحقيقية (True airspeed). هذا ما تفعله الطائرة داخل كتلة الهواء.\n\nمتجه الريح: الاتجاه الذي تهب منه الريح وسرعتها. الهواء كله يتحرك بهذا المتجه، والطائرة تتحرك معه.\n\nمتجه الأرض: المسار الأرضي (Ground track) الذي ترسمه الطائرة فوق الأرض فعلاً، والسرعة الأرضية.\n\nإن لم تصحح للريح فالزاوية بين اتجاه المقدمة والمسار الأرضي هي زاوية الانجراف (Drift angle). وحين تختار اتجاه المقدمة بحيث يطابق المسار الأرضي المسار المطلوب، تصبح الزاوية بين المقدمة والمسار هي زاوية تصحيح الريح."
+   "heading_en": "Three vectors",
+   "text": "مثلث الرياح (Wind triangle) يربط ثلاثة متجهات، لكل منها اتجاه وطول:\n\nمتجه الهواء: اتجاه مقدمة الطائرة وسرعتها الجوية الحقيقية (True airspeed). هذا ما تفعله الطائرة داخل كتلة الهواء.\n\nمتجه الريح: الاتجاه الذي تهب منه الريح وسرعتها. الهواء كله يتحرك بهذا المتجه، والطائرة تتحرك معه.\n\nمتجه الأرض: المسار الأرضي (Ground track) الذي ترسمه الطائرة فوق الأرض فعلاً، والسرعة الأرضية.\n\nإن لم تصحح للريح فالزاوية بين اتجاه المقدمة والمسار الأرضي هي زاوية الانجراف (Drift angle). وحين تختار اتجاه المقدمة بحيث يطابق المسار الأرضي المسار المطلوب، تصبح الزاوية بين المقدمة والمسار هي زاوية تصحيح الريح.",
+   "text_en": "The wind triangle links three vectors, each with a direction and a length:\n\nThe air vector: the airplane's heading, where its nose points, and its true airspeed. This is what the airplane does within the air mass.\n\nThe wind vector: the direction the wind blows from and its speed. The whole air mass moves with this vector, and the airplane moves with it.\n\nThe ground vector: the ground track the airplane actually traces over the ground, and the groundspeed.\n\nIf you do not correct for the wind, the angle between the nose heading and the ground track is the drift angle. When you choose the nose heading so that the ground track matches the desired course, the angle between the nose and the course becomes the wind correction angle."
   },
   {
    "type": "diagram",
    "diagram": "wind_triangle",
-   "caption": "مثلث الرياح: متجه الهواء (اتجاه المقدمة والسرعة الحقيقية) مع متجه الريح يعطيان متجه الأرض (المسار الأرضي والسرعة الأرضية)."
+   "caption": "مثلث الرياح: متجه الهواء (اتجاه المقدمة والسرعة الحقيقية) مع متجه الريح يعطيان متجه الأرض (المسار الأرضي والسرعة الأرضية).",
+   "caption_en": "The wind triangle: the air vector (nose heading and true airspeed) combined with the wind vector gives the ground vector (ground track and groundspeed)."
   },
   {
    "type": "text",
    "heading": "قواعد تفهمها بلا حساب",
-   "text": "الريح من يسار المسار تتطلب أن توجّه المقدمة إلى يسار المسار، فيكون الاتجاه الحقيقي أصغر من المسار الحقيقي (True course, TC). والريح من اليمين بالعكس. القاعدة: وجّه المقدمة نحو الجهة التي تأتي منها الريح.\n\nالمكوّن الأمامي من الريح ينقص السرعة الأرضية، والخلفي يزيدها. وكلما اقتربت الريح من العمودية على المسار كبرت زاوية التصحيح. والطائرة البطيئة تحتاج زاوية أكبر من السريعة للريح نفسها، لأن الريح تمثل جزءاً أكبر من سرعتها.\n\nوللتحقق من أي نتيجة: السرعة الأرضية لا تقل عن السرعة الحقيقية ناقص سرعة الريح، ولا تزيد على السرعة الحقيقية زائد سرعة الريح. أي نتيجة خارج هذا المدى خطأ في الحل.\n\nوانتبه لمرجع الاتجاهات: تنبؤ الرياح في الأعلى (Winds aloft forecast) يعطي اتجاه الريح بالنسبة إلى الشمال الحقيقي، فحُلّ المثلث بالمسار الحقيقي، ثم طبّق الاختلاف المغناطيسي على الاتجاه الناتج. أما الريح التي يذيعها البرج أو النشرة الصوتية للمطار فمغناطيسية."
+   "heading_en": "Rules you understand without calculation",
+   "text": "الريح من يسار المسار تتطلب أن توجّه المقدمة إلى يسار المسار، فيكون الاتجاه الحقيقي أصغر من المسار الحقيقي (True course, TC). والريح من اليمين بالعكس. القاعدة: وجّه المقدمة نحو الجهة التي تأتي منها الريح.\n\nالمكوّن الأمامي من الريح ينقص السرعة الأرضية، والخلفي يزيدها. وكلما اقتربت الريح من العمودية على المسار كبرت زاوية التصحيح. والطائرة البطيئة تحتاج زاوية أكبر من السريعة للريح نفسها، لأن الريح تمثل جزءاً أكبر من سرعتها.\n\nوللتحقق من أي نتيجة: السرعة الأرضية لا تقل عن السرعة الحقيقية ناقص سرعة الريح، ولا تزيد على السرعة الحقيقية زائد سرعة الريح. أي نتيجة خارج هذا المدى خطأ في الحل.\n\nوانتبه لمرجع الاتجاهات: تنبؤ الرياح في الأعلى (Winds aloft forecast) يعطي اتجاه الريح بالنسبة إلى الشمال الحقيقي، فحُلّ المثلث بالمسار الحقيقي، ثم طبّق الاختلاف المغناطيسي على الاتجاه الناتج. أما الريح التي يذيعها البرج أو النشرة الصوتية للمطار فمغناطيسية.",
+   "text_en": "A wind from the left of the course requires you to point the nose to the left of the course, so the true heading is smaller than the true course (TC). A wind from the right is the reverse. The rule: point the nose toward the side the wind is coming from.\n\nThe headwind component reduces groundspeed, and the tailwind component increases it. The closer the wind is to perpendicular to the course, the larger the correction angle. A slow airplane needs a larger angle than a fast one for the same wind, because the wind is a larger share of its speed.\n\nTo check any result: groundspeed is never less than true airspeed minus wind speed, and never more than true airspeed plus wind speed. Any result outside this range is an error in the solution.\n\nAnd watch which reference the directions use: the winds aloft forecast gives wind direction relative to true north, so solve the triangle with the true course, then apply the magnetic variation to the resulting heading. The wind broadcast by the tower or in the airport's recorded voice broadcast, however, is magnetic."
   },
   {
    "type": "steps",
    "title": "حل المثلث على وجه الريح في E6B (طريقة نقطة الريح فوق المركز)",
+   "title_en": "Solving the triangle on the wind side of the E6B (wind-dot-above-center method)",
    "items": [
     "أدر القرص حتى يصبح اتجاه الريح تحت علامة الشمال الحقيقي (TRUE INDEX).",
     "ضع بالقلم نقطة فوق المركز على الخط الأوسط، بُعدها عنه بمقدار سرعة الريح على مقياس الشريحة.",
@@ -47,21 +62,34 @@
     "حرّك الشريحة حتى تقع نقطة الريح على قوس السرعة الحقيقية.",
     "اقرأ السرعة الأرضية تحت المركز، واقرأ زاوية التصحيح من بُعد النقطة يمين الخط الأوسط أو يساره.",
     "أضف الزاوية إلى المسار إن كانت النقطة يمين الخط، واطرحها إن كانت يساره: الناتج الاتجاه الحقيقي."
+   ],
+   "items_en": [
+    "Rotate the disk until the wind direction is under the TRUE INDEX.",
+    "With a pencil, place a dot above the center on the centerline, at a distance from it equal to the wind speed on the slide's scale.",
+    "Rotate the disk until the true course is under the TRUE INDEX.",
+    "Move the slide until the wind dot sits on the true airspeed arc.",
+    "Read the groundspeed under the center, and read the correction angle from how far the dot is to the right or left of the centerline.",
+    "Add the angle to the course if the dot is right of the line, and subtract it if it is left: the result is the true heading."
    ]
   },
   {
    "type": "text",
    "heading": "وجه الحساب",
-   "text": "الوجه الآخر من E6B مسطرة حاسبة دائرية. بها تحل مسائل الزمن والسرعة والمسافة، وتحسب الوقود من الزمن وتدفق الوقود، وتحوّل بين الأميال البحرية والقانونية والكيلومترات. وفيها نوافذ تحسب السرعة الحقيقية من السرعة المعايرة مع الارتفاع الضغطي (Pressure altitude) وحرارة الهواء، وتحسب الارتفاع الكثافي (Density altitude). والارتفاع الضغطي هو ما يقرؤه مقياس الارتفاع لو ضُبط على {{fact:isa.sl_press_inhg}}.\n\nالحاسبات الإلكترونية والتطبيقات تحل المسائل نفسها بسرعة. لكن افهم المثلث جيداً حتى تعرف متى يكون الرقم الخارج منها غير معقول."
+   "heading_en": "The computer side",
+   "text": "الوجه الآخر من E6B مسطرة حاسبة دائرية. بها تحل مسائل الزمن والسرعة والمسافة، وتحسب الوقود من الزمن وتدفق الوقود، وتحوّل بين الأميال البحرية والقانونية والكيلومترات. وفيها نوافذ تحسب السرعة الحقيقية من السرعة المعايرة مع الارتفاع الضغطي (Pressure altitude) وحرارة الهواء، وتحسب الارتفاع الكثافي (Density altitude). والارتفاع الضغطي هو ما يقرؤه مقياس الارتفاع لو ضُبط على {{fact:isa.sl_press_inhg}}.\n\nالحاسبات الإلكترونية والتطبيقات تحل المسائل نفسها بسرعة. لكن افهم المثلث جيداً حتى تعرف متى يكون الرقم الخارج منها غير معقول.",
+   "text_en": "The other side of the E6B is a circular slide rule. With it you solve time, speed and distance problems, compute fuel from time and fuel flow, and convert between nautical miles, statute miles and kilometers. It also has windows that compute true airspeed from calibrated airspeed with pressure altitude and air temperature, and that compute density altitude. Pressure altitude is what the altimeter would read if it were set to {{fact:isa.sl_press_inhg}}.\n\nElectronic flight computers and apps solve the same problems quickly. But understand the triangle well, so you know when the number coming out of them is unreasonable."
   },
   {
    "type": "text",
    "heading": "الريح الحقيقية في الجو",
-   "text": "في لوحة G1000 NXi-style يحسب النظام الريح الفعلية من الفرق بين حركة الطائرة في الهواء وحركتها فوق الأرض، ويمكن عرضها على شاشة الطيران الرئيسية من خيارات العرض. ويعرض كذلك المسار الأرضي والسرعة الأرضية. قارن الريح المحسوبة بالتنبؤ بعد أول جزء من الرحلة؛ إن اختلفت كثيراً فأعد حساب الأزمنة والوقود. والفرق بين اتجاه المقدمة على مؤشر الوضع الأفقي والمسار الأرضي هو زاوية الانجراف التي تطيرها الآن."
+   "heading_en": "The actual wind in flight",
+   "text": "في لوحة G1000 NXi-style يحسب النظام الريح الفعلية من الفرق بين حركة الطائرة في الهواء وحركتها فوق الأرض، ويمكن عرضها على شاشة الطيران الرئيسية من خيارات العرض. ويعرض كذلك المسار الأرضي والسرعة الأرضية. قارن الريح المحسوبة بالتنبؤ بعد أول جزء من الرحلة؛ إن اختلفت كثيراً فأعد حساب الأزمنة والوقود. والفرق بين اتجاه المقدمة على مؤشر الوضع الأفقي والمسار الأرضي هو زاوية الانجراف التي تطيرها الآن.",
+   "text_en": "On the G1000 NXi-style panel, the system computes the actual wind from the difference between the airplane's motion through the air and its motion over the ground, and it can be shown on the primary flight display from the display options. It also shows the ground track and the groundspeed. Compare the computed wind with the forecast after the first leg of the flight; if it differs a lot, recompute the times and the fuel. The difference between the nose heading on the HSI and the ground track is the drift angle you are flying right now."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي حيث تقارن اتجاه المقدمة بالمسار الأرضي، والمفاتيح الوظيفية التي تفتح عرض الريح المحسوبة، والشاشة متعددة الوظائف",
+   "label_en": "Show in the cockpit: the HSI, where you compare the nose heading with the ground track, the softkeys that open the computed wind display, and the multi-function display",
    "panel": "nxi",
    "hotspots": [
     "hsi",
@@ -73,22 +101,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "خطأ في الريح خطأ في الوقود",
-   "text": "الريح تُسمّى بالاتجاه الذي تأتي منه: ريح «من الشمال» تدفع الطائرة نحو الجنوب. قلب هذا الاتجاه يعطيك زاوية تصحيح في الجهة الخاطئة، فيضاعف الانجراف بدل أن يلغيه، ويعطيك سرعة أرضية خاطئة، متفائلة إن كانت الريح الحقيقية أمامية. وإن كانت الريح الأمامية أقوى من التنبؤ فراجع الوقود عند أول نقطة مراجعة، لا عند آخرها."
+   "title_en": "A wind error is a fuel error",
+   "text": "الريح تُسمّى بالاتجاه الذي تأتي منه: ريح «من الشمال» تدفع الطائرة نحو الجنوب. قلب هذا الاتجاه يعطيك زاوية تصحيح في الجهة الخاطئة، فيضاعف الانجراف بدل أن يلغيه، ويعطيك سرعة أرضية خاطئة، متفائلة إن كانت الريح الحقيقية أمامية. وإن كانت الريح الأمامية أقوى من التنبؤ فراجع الوقود عند أول نقطة مراجعة، لا عند آخرها.",
+   "text_en": "Wind is named by the direction it comes from: a wind \"from the north\" pushes the airplane toward the south. Reversing this direction gives you a correction angle to the wrong side, which doubles the drift instead of canceling it, and gives you a wrong groundspeed, an optimistic one if the actual wind is a headwind. If the headwind is stronger than forecast, review the fuel at the first checkpoint, not the last one."
   },
   {
    "type": "check",
    "q_ar": "تطير والريح تأتي من أمامك ومن يمينك. ما علاقة اتجاه المقدمة بالمسار، وما علاقة السرعة الأرضية بالحقيقية؟",
-   "a_ar": "أوجّه المقدمة إلى يمين المسار، فالاتجاه الحقيقي أكبر من المسار الحقيقي. والمكوّن الأمامي يجعل السرعة الأرضية أقل من الحقيقية."
+   "q_en": "You are flying with the wind coming from ahead and from your right. How does the nose heading relate to the course, and how does the groundspeed relate to the true airspeed?",
+   "a_ar": "أوجّه المقدمة إلى يمين المسار، فالاتجاه الحقيقي أكبر من المسار الحقيقي. والمكوّن الأمامي يجعل السرعة الأرضية أقل من الحقيقية.",
+   "a_en": "I point the nose to the right of the course, so the true heading is larger than the true course. The headwind component makes the groundspeed lower than the true airspeed."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "حل المثلث بريح مغناطيسية ومسار حقيقي، أو العكس. وقلب اتجاه الريح. وإشارة خاطئة لزاوية التصحيح. واستعمال السرعة المبينة بدل الحقيقية. والخلط بين الأميال البحرية والقانونية على المسطرة. وقبول نتيجة تطبيق إلكتروني دون التحقق من معقوليتها."
+   "heading_en": "Common mistakes",
+   "text": "حل المثلث بريح مغناطيسية ومسار حقيقي، أو العكس. وقلب اتجاه الريح. وإشارة خاطئة لزاوية التصحيح. واستعمال السرعة المبينة بدل الحقيقية. والخلط بين الأميال البحرية والقانونية على المسطرة. وقبول نتيجة تطبيق إلكتروني دون التحقق من معقوليتها.",
+   "text_en": "Solving the triangle with a magnetic wind and a true course, or the reverse. Reversing the wind direction. A wrong sign for the correction angle. Using indicated airspeed instead of true airspeed. Mixing up nautical and statute miles on the slide rule. Accepting the result of an electronic app without checking whether it is reasonable."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "مثلث الرياح يربط اتجاه الطائرة وسرعتها الحقيقية بالريح، فيعطيك المسار الأرضي والسرعة الأرضية. وجّه المقدمة نحو جهة الريح، وتوقع سرعة أرضية أقل مع المكوّن الأمامي. حُلّ المثلث بالاتجاهات الحقيقية، وتحقق من معقولية النتيجة، وقارن الريح المحسوبة في الجو بالتنبؤ."
+   "heading_en": "Summary",
+   "text": "مثلث الرياح يربط اتجاه الطائرة وسرعتها الحقيقية بالريح، فيعطيك المسار الأرضي والسرعة الأرضية. وجّه المقدمة نحو جهة الريح، وتوقع سرعة أرضية أقل مع المكوّن الأمامي. حُلّ المثلث بالاتجاهات الحقيقية، وتحقق من معقولية النتيجة، وقارن الريح المحسوبة في الجو بالتنبؤ.",
+   "text_en": "The wind triangle links the airplane's heading and true airspeed with the wind, giving you the ground track and the groundspeed. Point the nose toward the side the wind is coming from, and expect a lower groundspeed with a headwind component. Solve the triangle with true directions, check that the result is reasonable, and compare the wind computed in flight with the forecast."
   }
  ],
  "key_terms": [
@@ -117,58 +153,98 @@
  "quiz": [
   {
    "q_ar": "ما المتجهات الثلاثة في مثلث الرياح؟",
+   "q_en": "What are the three vectors in the wind triangle?",
    "choices_ar": [
     "الرفع والدفع والوزن",
     "اتجاه المقدمة مع السرعة الحقيقية، والريح، والمسار الأرضي مع السرعة الأرضية",
     "المسار الحقيقي والمسار المغناطيسي واتجاه البوصلة",
     "السرعة المبينة والمعايرة والحقيقية"
    ],
+   "choices_en": [
+    "Lift, thrust and weight",
+    "Nose heading with true airspeed, the wind, and ground track with groundspeed",
+    "True course, magnetic course and compass heading",
+    "Indicated, calibrated and true airspeed"
+   ],
    "answer": 1,
-   "explain_ar": "متجه الهواء (اتجاه المقدمة والسرعة الحقيقية) يُجمع مع متجه الريح فيعطي متجه الأرض (المسار الأرضي والسرعة الأرضية)."
+   "explain_ar": "متجه الهواء (اتجاه المقدمة والسرعة الحقيقية) يُجمع مع متجه الريح فيعطي متجه الأرض (المسار الأرضي والسرعة الأرضية).",
+   "explain_en": "The air vector (nose heading and true airspeed) is added to the wind vector to give the ground vector (ground track and groundspeed)."
   },
   {
    "q_ar": "تنبؤ الرياح في الأعلى يعطي اتجاه الريح بالنسبة إلى الشمال الحقيقي. بأي مسار تحل المثلث؟",
+   "q_en": "The winds aloft forecast gives wind direction relative to true north. Which course do you solve the triangle with?",
    "choices_ar": [
     "بالمسار المغناطيسي، ثم تطبق الاختلاف",
     "باتجاه البوصلة",
     "بالمسار الحقيقي، ثم تطبق الاختلاف المغناطيسي على الاتجاه الناتج",
     "لا يهم المرجع ما دام الاختلاف صغيراً"
    ],
+   "choices_en": [
+    "The magnetic course, then apply the variation",
+    "The compass heading",
+    "The true course, then apply the magnetic variation to the resulting heading",
+    "The reference does not matter as long as the variation is small"
+   ],
    "answer": 2,
-   "explain_ar": "المتجهات يجب أن تكون بمرجع واحد. الريح حقيقية، فالمسار حقيقي، والناتج اتجاه حقيقي، ثم يطبَّق الاختلاف والانحراف بعده."
+   "explain_ar": "المتجهات يجب أن تكون بمرجع واحد. الريح حقيقية، فالمسار حقيقي، والناتج اتجاه حقيقي، ثم يطبَّق الاختلاف والانحراف بعده.",
+   "explain_en": "The vectors must share one reference. The wind is true, so the course is true and the result is a true heading; the variation and deviation are applied after that."
   },
   {
    "q_ar": "السرعة الحقيقية وسرعة الريح معروفتان. أي نتيجة للسرعة الأرضية تدل حتماً على خطأ في الحل؟",
+   "q_en": "The true airspeed and the wind speed are known. Which groundspeed result definitely shows an error in the solution?",
    "choices_ar": [
     "سرعة أرضية أقل من السرعة الحقيقية",
     "سرعة أرضية أكبر من السرعة الحقيقية زائد سرعة الريح",
     "سرعة أرضية تساوي السرعة الحقيقية تقريباً",
     "سرعة أرضية أكبر من السرعة الحقيقية"
    ],
+   "choices_en": [
+    "A groundspeed lower than the true airspeed",
+    "A groundspeed greater than the true airspeed plus the wind speed",
+    "A groundspeed roughly equal to the true airspeed",
+    "A groundspeed greater than the true airspeed"
+   ],
    "answer": 1,
-   "explain_ar": "أقصى ما تضيفه الريح أن تكون خلفية تماماً، فتصبح السرعة الأرضية السرعة الحقيقية زائد سرعة الريح. أي رقم أكبر من ذلك مستحيل. أما الخيارات الأخرى فممكنة حسب جهة الريح."
+   "explain_ar": "أقصى ما تضيفه الريح أن تكون خلفية تماماً، فتصبح السرعة الأرضية السرعة الحقيقية زائد سرعة الريح. أي رقم أكبر من ذلك مستحيل. أما الخيارات الأخرى فممكنة حسب جهة الريح.",
+   "explain_en": "The most the wind can add is when it is a direct tailwind, making the groundspeed the true airspeed plus the wind speed. Any number larger than that is impossible. The other choices are possible depending on the wind's direction."
   },
   {
    "q_ar": "على وجه الريح في E6B، بطريقة نقطة الريح فوق المركز، وقعت النقطة يسار الخط الأوسط. ماذا تفعل بزاوية التصحيح؟",
+   "q_en": "On the wind side of the E6B, using the wind-dot-above-center method, the dot falls left of the centerline. What do you do with the correction angle?",
    "choices_ar": [
     "أضيفها إلى المسار الحقيقي",
     "أتجاهلها لأنها صغيرة",
     "أضيفها إلى السرعة الأرضية",
     "أطرحها من المسار الحقيقي، لأن الريح من اليسار"
    ],
+   "choices_en": [
+    "Add it to the true course",
+    "Ignore it because it is small",
+    "Add it to the groundspeed",
+    "Subtract it from the true course, because the wind is from the left"
+   ],
    "answer": 3,
-   "explain_ar": "النقطة يسار الخط تعني ريحاً من يسار المسار، فتوجّه المقدمة إلى اليسار، أي تطرح الزاوية من المسار الحقيقي لتحصل على الاتجاه الحقيقي."
+   "explain_ar": "النقطة يسار الخط تعني ريحاً من يسار المسار، فتوجّه المقدمة إلى اليسار، أي تطرح الزاوية من المسار الحقيقي لتحصل على الاتجاه الحقيقي.",
+   "explain_en": "A dot left of the line means a wind from the left of the course, so you point the nose to the left, that is, you subtract the angle from the true course to get the true heading."
   },
   {
    "q_ar": "على شاشة الطيران الرئيسية يختلف اتجاه المقدمة عن المسار الأرضي الذي يعرضه النظام. ماذا يمثل الفرق؟",
+   "q_en": "On the primary flight display, the nose heading differs from the ground track the system shows. What does the difference represent?",
    "choices_ar": [
     "خطأ في البوصلة المغناطيسية",
     "زاوية الانجراف بسبب مكوّن الريح الجانبي",
     "الاختلاف المغناطيسي",
     "خطأ في قاعدة البيانات"
    ],
+   "choices_en": [
+    "An error in the magnetic compass",
+    "The drift angle caused by the crosswind component",
+    "The magnetic variation",
+    "An error in the database"
+   ],
    "answer": 1,
-   "explain_ar": "المقدمة تشير إلى حيث تتجه الطائرة في الهواء، والمسار الأرضي إلى حيث تتحرك فوق الأرض. الفرق بينهما سببه الريح الجانبية، وهو زاوية الانجراف."
+   "explain_ar": "المقدمة تشير إلى حيث تتجه الطائرة في الهواء، والمسار الأرضي إلى حيث تتحرك فوق الأرض. الفرق بينهما سببه الريح الجانبية، وهو زاوية الانجراف.",
+   "explain_en": "The nose points where the airplane is heading through the air, and the ground track shows where it is moving over the ground. The difference between them is caused by the crosswind, and it is the drift angle."
   }
  ],
  "sources": [

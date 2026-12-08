@@ -7,8 +7,11 @@
  "name_ar": "مروحة ماكولي ثابتة الخطوة",
  "name_en": "McCauley 1A170E/JHA7660 fixed-pitch propeller",
  "function_ar": "مروحة معدنية بشفرتين وزاوية ثابتة، يديرها المحرك مباشرة فتحوّل قدرته إلى قوة دفع.",
+ "function_en": "A two-blade, fixed-pitch metal propeller driven directly by the engine, converting its power into thrust.",
  "description_ar": "المروحة ثابتة الخطوة (Fixed-pitch propeller, ATA 61) في 172S حسب دليل المعلومات طرازها {{fact:prop.model}}، وعدد شفراتها {{fact:prop.blades}}، وقطرها {{fact:prop.diameter}}. هي قطعة واحدة من سبيكة ألومنيوم مطروقة، تُثبَّت بمسامير على شفة عمود المرفق مباشرة، فتدور بدورات المحرك نفسها. كل شفرة مقطع انسيابي يلتوي من الجذر إلى الطرف، لأن سرعة الطرف أكبر من سرعة الجذر، فيعطي الالتواء زاوية هجوم مناسبة على طول الشفرة. ولأن الزاوية ثابتة فهي حل وسط بين الصعود والطيران المستوي، ويشرح PHAK في فصل أنظمة الطائرة أن الطيار يتحكم بقدرتها بالخانق ويقرأ الدورات على عداد الدورات. وتتحمل الشفرة قوى طاردة كبيرة واهتزازاً مستمراً، فالخدش الصغير في الحافة الأمامية يركّز الإجهاد وقد يبدأ منه شق يكبر حتى تنكسر الشفرة. لذلك يشرح كتاب محرك الطائرة في فصل المراوح، وAC 43.13-1B، تنعيم الخدوش ضمن حدود الصانع، وما زاد عليها يذهب إلى محطة إصلاح معتمدة. ومن مؤشرات حالها دورات التشغيل الثابت بكامل الخانق: المتوقع {{fact:engine.static_rpm}}. مثال من الساحة: خدش من حصى المدرج في الحافة الأمامية، فيقيسه الفني ويقارنه بحدود الصانع قبل أن يقرر التنعيم أو الإحالة.",
+ "description_en": "According to the Information Manual, the fixed-pitch propeller (ATA 61) of the 172S is model {{fact:prop.model}}, with {{fact:prop.blades}} blades and a diameter of {{fact:prop.diameter}}. It is a single piece of forged aluminum alloy, bolted directly to the crankshaft flange, so it turns at the engine's own RPM. Each blade is an airfoil section that twists from root to tip, because the tip moves faster than the root, and the twist gives a suitable angle of attack along the whole blade. Because the blade angle is fixed, it is a compromise between climb and level flight, and the PHAK, in its chapter on aircraft systems, explains that the pilot controls its power with the throttle and reads the RPM on the tachometer. The blade carries large centrifugal forces and constant vibration, so a small nick in the leading edge concentrates stress and can start a crack that grows until the blade breaks. That is why the Powerplant Handbook, in its chapter on propellers, and AC 43.13-1B explain dressing out nicks within the manufacturer's limits; anything beyond those limits goes to a certificated repair station. One indicator of its condition is the static RPM at full throttle: the expected value is {{fact:engine.static_rpm}}. A flight line example: a nick from runway gravel on the leading edge; the technician measures it and compares it with the manufacturer's limits before deciding whether to dress it out or send the propeller out.",
  "location_ar": "في مقدمة الطائرة على شفة عمود المرفق، أمام غطاء المحرك، ويغطي محورها مخروط المروحة.",
+ "location_en": "At the front of the airplane on the crankshaft flange, ahead of the cowling; its hub is covered by the spinner.",
  "mesh_nodes": [
   "propeller"
  ],
@@ -36,10 +39,22 @@
   "ابحث في توجيهات صلاحية الطيران ونشرات صانع المروحة المنطبقة على الطراز، وفي متطلبات الفحص أو العَمرة الدورية.",
   "اقرأ دورات التشغيل الثابت مع الطيار: دورات خارج المدى {{fact:engine.static_rpm}} تستحق البحث في المحرك والمروحة معاً."
  ],
+ "inspection_en": [
+  "Inspect both blades under good lighting for nicks, cracks, erosion, bending and corrosion, especially on the leading edge and near the tip and the root; paragraph (h) of Part 43 Appendix D requires inspecting the propeller assembly for cracks and nicks.",
+  "Nicks are dressed out within the propeller manufacturer's limits and by the method AC 43.13-1B explains; anything beyond the limits is not repaired in the field.",
+  "Inspect the mounting bolts and their safetying, with the tightening method and values from the manufacturer's data, and check blade track when vibration is suspected.",
+  "Search for airworthiness directives and propeller manufacturer service bulletins that apply to the model, and for any periodic inspection or overhaul requirements.",
+  "Read the static RPM together with the pilot: RPM outside the range {{fact:engine.static_rpm}} calls for investigating the engine and the propeller together."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي مرر نظرك ويدك بحذر على الحافة الأمامية للشفرتين بحثاً عن الخدوش والشقوق، وتأكد أن المروحة ثابتة لا تهتز على محورها.",
   "تعامل مع المروحة دائماً كأنها حية، ولا تحركها باليد إلا بإجراء معتمد، ولا تستعملها مقبضاً لدفع الطائرة.",
   "تجنب التشغيل العالي فوق الحصى والرمل، وراقب ألا تتجاوز الدورات {{fact:engine.tach_redline}}."
+ ],
+ "pilot_notes_en": [
+  "On the preflight inspection, run your eyes and your hand carefully along the leading edge of both blades looking for nicks and cracks, and make sure the propeller is secure with no play on its hub.",
+  "Always treat the propeller as if it were live: do not move it by hand except under an approved procedure, and do not use it as a handle to push the airplane.",
+  "Avoid high-power runs over gravel and sand, and make sure the RPM does not exceed {{fact:engine.tach_redline}}."
  ],
  "related": [
   "spinner",

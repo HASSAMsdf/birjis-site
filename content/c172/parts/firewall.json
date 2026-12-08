@@ -7,8 +7,11 @@
  "name_ar": "الجدار الناري",
  "name_en": "Firewall",
  "function_ar": "حاجز معدني مقاوم للنار يفصل حجرة المحرك عن المقصورة، وتُثبت عليه قاعدة المحرك.",
+ "function_en": "A fire-resistant metal bulkhead that separates the engine compartment from the cabin; the engine mount is attached to it.",
  "description_ar": "الجدار الناري (Firewall, ATA 53/26) هو الحاجز الأمامي للمقصورة، ويفصلها عن حجرة المحرك. وظيفته الأولى أن يؤخر وصول النار والحرارة والدخان إلى الركاب إن اشتعل حريق في حجرة المحرك، ولذلك يُصنع من معدن يقاوم النار، ويذكر كتاب هيكل الطائرة الفولاذ المقاوم للصدأ والتيتانيوم مثالين شائعين. ووظيفته الثانية إنشائية: تُثبت عليه قاعدة المحرك (Engine mount, ATA 71) ببراغٍ، فينتقل منه وزن المحرك وقوة الدفع والاهتزاز إلى جسم الطائرة. ويعبره كثير من الأشياء: كابلات الخانق والخليط، وخطوط الوقود والزيت والأجهزة، والأسلاك، وأنبوب هواء التدفئة الذي يصل إلى صمام عند الجدار. كل ثقب من هذه يجب أن يُختم بحلقات أو مانع مقاوم للنار، وإلا صار طريقاً للدخان وأول أكسيد الكربون. لذلك تطلب قائمة حريق المحرك في POH إغلاق التدفئة والهواء. مثال من الورشة: بعد تركيب سلك جديد عبر الجدار الناري، يُختم الثقب بالمادة المعتمدة؛ الشريط اللاصق أو السيليكون العادي لا يصمد أمام النار.",
+ "description_en": "The firewall (ATA 53/26) is the forward bulkhead of the cabin and separates it from the engine compartment. Its first job is to delay the spread of fire, heat and smoke to the occupants if a fire breaks out in the engine compartment, which is why it is made of a fire-resistant metal; the Airframe Handbook gives stainless steel and titanium as two common examples. Its second job is structural: the engine mount (ATA 71) is bolted to it, so the engine's weight, thrust and vibration pass through it into the fuselage. Many things pass through it: the throttle and mixture cables, the fuel, oil and instrument lines, the wiring, and the heating air duct that reaches a valve at the firewall. Every one of these holes must be sealed with grommets or a fire-resistant sealant; otherwise it becomes a path for smoke and carbon monoxide. That is why the engine fire checklist in the POH calls for closing the cabin heat and cabin air. A shop example: after a new wire is run through the firewall, the hole is sealed with the approved material; tape or ordinary silicone will not hold up against fire.",
  "location_ar": "بين حجرة المحرك والمقصورة، خلف المحرك مباشرة وأمام لوحة العدادات ودواسات الطيار.",
+ "location_en": "Between the engine compartment and the cabin, directly behind the engine and in front of the instrument panel and the pilot's pedals.",
  "mesh_nodes": [
   "firewall"
  ],
@@ -36,9 +39,20 @@
   "شغّل مقبض التدفئة وتأكد أن صمام الهواء الدافئ عند الجدار يفتح ويغلق كاملاً، وأن غلقه محكم.",
   "بعد هبوط قاسٍ على العجلة الأمامية أو اصطدام المروحة بالأرض افحص الجدار والقاعدة حسب الدليل."
  ],
+ "inspection_en": [
+  "Inspect the firewall around the engine mount attach points for cracks, wrinkling and loose bolts, because this is where the engine's load enters the fuselage.",
+  "Inspect every hole that a cable, line or wire passes through: the grommets and the fire-resistant sealant are intact and in place, with no gaps.",
+  "Look for corrosion, especially near the battery if it is mounted on the firewall, and for signs of acid, oil or fuel leaks.",
+  "Operate the cabin heat knob and make sure the warm air valve at the firewall opens and closes fully and seals tightly when closed.",
+  "After a hard landing on the nosewheel or a propeller strike on the ground, inspect the firewall and the mount per the manual."
+ ],
  "pilot_notes_ar": [
   "لا ترى الجدار الناري من المقصورة، لكن رائحة احتراق أو عادم في المقصورة قد تعني أن شيئاً يعبره؛ أبلغ عنها ولا تتجاهلها.",
   "في حريق المحرك تطلب قائمة POH إغلاق مقبضي التدفئة والهواء حتى لا يُسحب الدخان إلى المقصورة؛ اتبع القائمة بترتيبها."
+ ],
+ "pilot_notes_en": [
+  "You cannot see the firewall from the cabin, but a burning or exhaust smell in the cabin may mean that something is getting through it; report it and do not ignore it.",
+  "In an engine fire, the POH checklist calls for closing the cabin heat and cabin air knobs so that smoke is not drawn into the cabin; follow the checklist in its order."
  ],
  "related": [
   "engine_mount",

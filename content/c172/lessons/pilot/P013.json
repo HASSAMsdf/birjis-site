@@ -16,26 +16,40 @@
   "أن يشرح كيف يعمل لسان الموازنة ويطبّق قاعدة «الوضع أولاً ثم الموازنة».",
   "أن يطبّق فحص «حرة وصحيحة» للأوامر قبل الإقلاع بعد إزالة قفل أدوات التحكم."
  ],
+ "objectives_en": [
+  "Link each primary flight control surface to the axis it moves the airplane about and to the cockpit control that moves it.",
+  "Explain adverse yaw, and why you need the rudder together with the ailerons in a turn.",
+  "Describe how the flaps of the 172S work and their airspeed limits.",
+  "Explain how the trim tab works, and apply the rule “attitude first, then trim”.",
+  "Apply the “free and correct” check of the controls before takeoff, after removing the control lock."
+ ],
  "summary_ar": "الجنيحان ودفة الارتفاع ودفة الاتجاه في سيسنا 172S: أي محور يحركه كل منها وكيف تصلها الكابلات، ولماذا تنسّق الأوامر في الانعطاف، وكيف تعمل القلّابات ولسان الموازنة، وما فحص الأوامر قبل الإقلاع.",
+ "summary_en": "The ailerons, elevator and rudder of the Cessna 172S: which axis each one moves the airplane about and how cables connect it, why you coordinate the controls in a turn, how the flaps and the trim tab work, and what the before-takeoff control check is.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم هذا الدرس؟",
-   "text": "في نقطة الانتظار يحرك الطالب المقود إلى كل الجهات وينظر إلى الجناحين: هل يرتفع الجنيح (Aileron, ATA 27) الأيسر حين يدير المقود إلى اليسار؟ هذا الفحص البسيط يكشف قفلاً منسياً أو كابلاً موصولاً بالعكس بعد صيانة. وفهم كل سطح وما يفعله يجعل أوامرك ناعمة ومتناسقة بدل أن تكون ردود فعل.\n\nنعتمد هنا PHAK الفصل 6 ودليل المعلومات IM للطراز 172S، بكلماتنا."
+   "heading_en": "Why does this lesson matter?",
+   "text": "في نقطة الانتظار يحرك الطالب المقود إلى كل الجهات وينظر إلى الجناحين: هل يرتفع الجنيح (Aileron, ATA 27) الأيسر حين يدير المقود إلى اليسار؟ هذا الفحص البسيط يكشف قفلاً منسياً أو كابلاً موصولاً بالعكس بعد صيانة. وفهم كل سطح وما يفعله يجعل أوامرك ناعمة ومتناسقة بدل أن تكون ردود فعل.\n\nنعتمد هنا PHAK الفصل 6 ودليل المعلومات IM للطراز 172S، بكلماتنا.",
+   "text_en": "At the runway holding position, the student moves the control wheel in every direction and looks at the wings: does the left aileron (ATA 27) rise when the control wheel is turned to the left? This simple check catches a forgotten control lock, or a cable connected backward after maintenance. And understanding each surface and what it does makes your control inputs smooth and coordinated instead of mere reactions.\n\nHere we follow Chapter 6 of the PHAK and the Information Manual (IM) for the 172S, in our own words."
   },
   {
    "type": "text",
    "heading": "ثلاثة محاور وثلاثة أسطح رئيسية",
-   "text": "تدور الطائرة حول ثلاثة محاور تمر كلها بمركز الثقل. الجُنيحان على الحافة الخلفية لطرفي الجناحين يحركان الطائرة في الدوران حول المحور الطولي: تدير المقود إلى اليسار فيرتفع الجنيح الأيسر وينزل الأيمن، فيزيد رفع الجناح الأيمن وتميل الطائرة إلى اليسار.\n\nدفة الارتفاع (Elevator, ATA 27) خلف المثبت الأفقي (Horizontal stabilizer) تحرك الأنف حول المحور العرضي: تسحب المقود فترتفع الدفة، فتنخفض مؤخرة الطائرة ويرتفع الأنف. وتدفعه فيحدث العكس.\n\nدفة الاتجاه (Rudder, ATA 27) خلف المثبت العمودي (Vertical stabilizer) تحرك الأنف يميناً ويساراً حول المحور العمودي. تضغط الدواسة اليمنى فيتجه الأنف إلى اليمين. وعلى الأرض تتصل الدواستان أيضاً بتوجيه العجلة الأمامية، وتفصيل ذلك في الدرس P026.\n\nفي 172S تصل هذه الأسطح بالأوامر وصلاً ميكانيكياً بكابلات (Control cable) وبكرات وأذرع زاوية، بلا معزز هيدروليكي. لذلك تشعر في المقود بضغط الهواء على الأسطح، ويزيد هذا الضغط مع السرعة."
+   "heading_en": "Three axes and three primary surfaces",
+   "text": "تدور الطائرة حول ثلاثة محاور تمر كلها بمركز الثقل. الجُنيحان على الحافة الخلفية لطرفي الجناحين يحركان الطائرة في الدوران حول المحور الطولي: تدير المقود إلى اليسار فيرتفع الجنيح الأيسر وينزل الأيمن، فيزيد رفع الجناح الأيمن وتميل الطائرة إلى اليسار.\n\nدفة الارتفاع (Elevator, ATA 27) خلف المثبت الأفقي (Horizontal stabilizer) تحرك الأنف حول المحور العرضي: تسحب المقود فترتفع الدفة، فتنخفض مؤخرة الطائرة ويرتفع الأنف. وتدفعه فيحدث العكس.\n\nدفة الاتجاه (Rudder, ATA 27) خلف المثبت العمودي (Vertical stabilizer) تحرك الأنف يميناً ويساراً حول المحور العمودي. تضغط الدواسة اليمنى فيتجه الأنف إلى اليمين. وعلى الأرض تتصل الدواستان أيضاً بتوجيه العجلة الأمامية، وتفصيل ذلك في الدرس P026.\n\nفي 172S تصل هذه الأسطح بالأوامر وصلاً ميكانيكياً بكابلات (Control cable) وبكرات وأذرع زاوية، بلا معزز هيدروليكي. لذلك تشعر في المقود بضغط الهواء على الأسطح، ويزيد هذا الضغط مع السرعة.",
+   "text_en": "The airplane rotates about three axes, all of which pass through the center of gravity. The ailerons, on the trailing edges near the wingtips, roll the airplane about the longitudinal axis: turn the control wheel to the left and the left aileron rises while the right one goes down, so the right wing gains lift and the airplane banks to the left.\n\nThe elevator, behind the horizontal stabilizer, moves the nose about the lateral axis: pull the control wheel and the elevator rises, so the tail goes down and the nose comes up. Push it and the opposite happens.\n\nThe rudder, behind the vertical stabilizer, moves the nose right and left about the vertical axis. Press the right pedal and the nose turns to the right. On the ground the pedals are also linked to the nosewheel steering; the details are in lesson P026.\n\nIn the 172S these surfaces are connected to the controls mechanically, by control cables, pulleys and bellcranks, with no hydraulic boost. That is why you feel the air pressure on the surfaces through the control wheel, and this pressure increases with airspeed."
   },
   {
    "type": "diagram",
    "diagram": "control_surfaces",
-   "caption": "أسطح التحكم الرئيسية والمحاور الثلاثة: الجنيحان للدوران، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج."
+   "caption": "أسطح التحكم الرئيسية والمحاور الثلاثة: الجنيحان للدوران، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج.",
+   "caption_en": "The primary flight control surfaces and the three axes: the ailerons for roll, the elevator for pitch and the rudder for yaw."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أسطح التحكم وكابلاتها وبكراتها وأذرعها",
+   "label_en": "Show on the airplane: the control surfaces with their cables, pulleys and bellcranks",
    "parts": [
     "aileron",
     "elevator",
@@ -49,21 +63,28 @@
   {
    "type": "text",
    "heading": "الانعراج المعاكس والطيران المتناسق",
-   "text": "حين تدير المقود لتبدأ انعطافاً إلى اليسار، ينزل الجنيح الأيمن فيزيد رفع الجناح الأيمن، ومعه تزيد مقاومته المستحثة (Induced drag). هذه المقاومة الزائدة تشد الأنف نحو اليمين، أي عكس الانعطاف. هذا هو الانعراج المعاكس (Adverse yaw). يقلله المصممون بطرق يذكرها PHAK، لكنه لا يختفي، ويظهر أكثر عند السرعة المنخفضة وحركة المقود الكبيرة.\n\nالعلاج ضغط دواسة دفة الاتجاه في جهة الانعطاف نفسها ما دمت تحرك المقود، ثم تخففه حين تستقر على الميلان. الهدف الطيران المتناسق (Coordinated flight): الأنف يتبع المسار بلا انزلاق جانبي، ويبقى مؤشر الانزلاق (Slip/skid indicator) في الوسط. وإن انحرف المؤشر فاضغط الدواسة في جهته."
+   "heading_en": "Adverse yaw and coordinated flight",
+   "text": "حين تدير المقود لتبدأ انعطافاً إلى اليسار، ينزل الجنيح الأيمن فيزيد رفع الجناح الأيمن، ومعه تزيد مقاومته المستحثة (Induced drag). هذه المقاومة الزائدة تشد الأنف نحو اليمين، أي عكس الانعطاف. هذا هو الانعراج المعاكس (Adverse yaw). يقلله المصممون بطرق يذكرها PHAK، لكنه لا يختفي، ويظهر أكثر عند السرعة المنخفضة وحركة المقود الكبيرة.\n\nالعلاج ضغط دواسة دفة الاتجاه في جهة الانعطاف نفسها ما دمت تحرك المقود، ثم تخففه حين تستقر على الميلان. الهدف الطيران المتناسق (Coordinated flight): الأنف يتبع المسار بلا انزلاق جانبي، ويبقى مؤشر الانزلاق (Slip/skid indicator) في الوسط. وإن انحرف المؤشر فاضغط الدواسة في جهته.",
+   "text_en": "When you turn the control wheel to start a turn to the left, the right aileron goes down, so the right wing gains lift, and with it its induced drag increases. This extra drag pulls the nose to the right, that is, away from the turn. This is adverse yaw. Designers reduce it in ways the PHAK describes, but it does not disappear, and it shows more at low airspeed and with large control wheel movements.\n\nThe cure is to press the rudder pedal on the same side as the turn while you move the control wheel, then relax that pressure once you are established in the bank. The goal is coordinated flight: the nose follows the flight path without slipping sideways, and the slip/skid indicator stays centered. If the indicator moves off center, press the pedal on the side it has moved to."
   },
   {
    "type": "text",
    "heading": "القلّابات",
-   "text": "القلّابات (Flaps, ATA 27) في 172S أحادية الشق وتعمل بمحرك كهربائي يتحكم به ذراع في اللوحة له مواضع {{fact:flaps.settings}}، وأقصاها {{fact:flaps.max}}. إنزالها يزيد الرفع والمقاومة معاً، فتنخفض سرعة الانهيار ويمكنك أن تنزل بزاوية أشد دون أن تزيد السرعة. ومع كل تغيير يتغير ميل الطائرة، فاضبط الوضع ثم الموازنة.\n\nلكل موضع حد سرعة: الموضع الأول لا يُنزل فوق {{fact:speed.vfe_10}}، وما بعده لا يُنزل فوق {{fact:speed.vfe_10_30}}. تفصيل القلّابات وأخطاؤها في الدرس P025."
+   "heading_en": "Flaps",
+   "text": "القلّابات (Flaps, ATA 27) في 172S أحادية الشق وتعمل بمحرك كهربائي يتحكم به ذراع في اللوحة له مواضع {{fact:flaps.settings}}، وأقصاها {{fact:flaps.max}}. إنزالها يزيد الرفع والمقاومة معاً، فتنخفض سرعة الانهيار ويمكنك أن تنزل بزاوية أشد دون أن تزيد السرعة. ومع كل تغيير يتغير ميل الطائرة، فاضبط الوضع ثم الموازنة.\n\nلكل موضع حد سرعة: الموضع الأول لا يُنزل فوق {{fact:speed.vfe_10}}، وما بعده لا يُنزل فوق {{fact:speed.vfe_10_30}}. تفصيل القلّابات وأخطاؤها في الدرس P025.",
+   "text_en": "The flaps of the 172S are single-slotted and electrically driven, controlled by a lever on the panel with settings of {{fact:flaps.settings}}, the maximum being {{fact:flaps.max}}. Extending them increases both lift and drag, so the stall speed drops and you can descend at a steeper angle without gaining airspeed. Every change also changes the airplane's pitch, so set the attitude, then trim.\n\nEach setting has an airspeed limit: do not extend the first setting above {{fact:speed.vfe_10}}, or any setting beyond it above {{fact:speed.vfe_10_30}}. The details of the flaps, and the mistakes made with them, are in lesson P025."
   },
   {
    "type": "text",
    "heading": "لسان الموازنة",
-   "text": "لإبقاء الأنف في وضع معين تحتاج ضغطاً مستمراً على المقود، وهذا متعب ويشتت الانتباه. لسان الموازنة (Trim tab) سطح صغير في الحافة الخلفية لدفة الارتفاع يتحرك عكس اتجاهها: حين ينزل اللسان يدفعه الهواء إلى الأعلى فيرفع الدفة كلها، فيرتفع الأنف دون أن تسحب المقود.\n\nفي 172S تحرك اللسان عجلة موازنة في المنصة بين المقعدين، وبجانبها مؤشر موضعه وعلامة لموضع الإقلاع. تدير العجلة إلى الأمام لخفض الأنف وإلى الخلف لرفعه. وفي الطائرات التي تحمل طياراً آلياً متكاملاً يوجد أيضاً مفتاح موازنة كهربائية على مقود الطيار، وزر لفصل الطيار الآلي والموازنة.\n\nالقاعدة: ضع الطائرة في الوضع الذي تريده بالمقود أولاً، ثم أدر عجلة الموازنة حتى يزول الضغط عن يدك. الموازنة لا تقود الطائرة، بل تريحك من حملها."
+   "heading_en": "The trim tab",
+   "text": "لإبقاء الأنف في وضع معين تحتاج ضغطاً مستمراً على المقود، وهذا متعب ويشتت الانتباه. لسان الموازنة (Trim tab) سطح صغير في الحافة الخلفية لدفة الارتفاع يتحرك عكس اتجاهها: حين ينزل اللسان يدفعه الهواء إلى الأعلى فيرفع الدفة كلها، فيرتفع الأنف دون أن تسحب المقود.\n\nفي 172S تحرك اللسان عجلة موازنة في المنصة بين المقعدين، وبجانبها مؤشر موضعه وعلامة لموضع الإقلاع. تدير العجلة إلى الأمام لخفض الأنف وإلى الخلف لرفعه. وفي الطائرات التي تحمل طياراً آلياً متكاملاً يوجد أيضاً مفتاح موازنة كهربائية على مقود الطيار، وزر لفصل الطيار الآلي والموازنة.\n\nالقاعدة: ضع الطائرة في الوضع الذي تريده بالمقود أولاً، ثم أدر عجلة الموازنة حتى يزول الضغط عن يدك. الموازنة لا تقود الطائرة، بل تريحك من حملها.",
+   "text_en": "To hold the nose in a particular attitude you need constant pressure on the control wheel, which is tiring and distracting. The trim tab is a small surface on the trailing edge of the elevator that moves opposite to it: when the tab goes down, the air pushes it up and raises the whole elevator, so the nose rises without you pulling on the control wheel.\n\nIn the 172S the tab is moved by a trim wheel on the center pedestal between the seats, with an indicator of its position and a takeoff mark beside it. Roll the wheel forward to lower the nose and back to raise it. Airplanes that carry an integrated autopilot also have an electric trim switch on the pilot's control wheel, and a button that disconnects the autopilot and the trim.\n\nThe rule: put the airplane in the attitude you want with the control wheel first, then turn the trim wheel until the pressure on your hand is gone. Trim does not fly the airplane; it relieves you of holding it."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: المقود وعجلة الموازنة وذراع القلّابات وزر فصل الطيار الآلي والموازنة",
+   "label_en": "Show in the cockpit: the control wheel, the trim wheel, the flap lever and the autopilot/trim disconnect button",
    "panel": "nxi",
    "hotspots": [
     "control_wheel",
@@ -75,29 +96,43 @@
   {
    "type": "steps",
    "title": "فحص «حرة وصحيحة» قبل الإقلاع (ضمن قائمة POH لطائرتك)",
+   "title_en": "The “free and correct” check before takeoff (as part of your airplane's POH checklist)",
    "items": [
     "تأكد أن قفل أدوات التحكم أزيل وحُفظ في مكانه قبل تشغيل المحرك.",
     "حرّك المقود إلى أقصى مداه في كل اتجاه، وتأكد أن حركته حرة بلا احتكاك أو عائق.",
     "انظر إلى الجنيحين: المقود إلى اليسار يرفع الجنيح الأيسر، وإلى اليمين يرفع الأيمن.",
     "اسحب المقود وادفعه وراقب دفة الارتفاع إن أمكنك رؤيتها أو اطلب من غيرك مراقبتها.",
     "اضبط الموازنة على علامة الإقلاع، وتحقق من موضع القلّابات المطلوب للإقلاع."
+   ],
+   "items_en": [
+    "Make sure the control lock has been removed and stowed before engine start.",
+    "Move the control wheel to its full travel in every direction, and make sure it moves freely, without friction or binding.",
+    "Look at the ailerons: turning the control wheel to the left raises the left aileron, and turning it to the right raises the right aileron.",
+    "Pull and push the control wheel and watch the elevator if you can see it, or ask someone else to watch it.",
+    "Set the trim to the takeoff mark, and check that the flaps are at the setting required for takeoff."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "قفل منسي أو موازنة خاطئة",
-   "text": "الإقلاع وقفل أدوات التحكم في مكانه، أو والموازنة في أقصى طرف، قد يجعل التحكم في الأنف مستحيلاً أو يحتاج قوة كبيرة في أخطر لحظة. افحص الأوامر في كل رحلة، وإن شعرت بقوة غير طبيعية في الإقلاع فأوقف الإقلاع ما دام المدرج يسمح. وإن تحركت الموازنة الكهربائية وحدها فثبّت المقود واضغط زر الفصل، ثم اتبع إجراء POH."
+   "title_en": "A forgotten lock or wrong trim",
+   "text": "الإقلاع وقفل أدوات التحكم في مكانه، أو والموازنة في أقصى طرف، قد يجعل التحكم في الأنف مستحيلاً أو يحتاج قوة كبيرة في أخطر لحظة. افحص الأوامر في كل رحلة، وإن شعرت بقوة غير طبيعية في الإقلاع فأوقف الإقلاع ما دام المدرج يسمح. وإن تحركت الموازنة الكهربائية وحدها فثبّت المقود واضغط زر الفصل، ثم اتبع إجراء POH.",
+   "text_en": "Taking off with the control lock in place, or with the trim at one end of its travel, can make pitch control impossible, or demand a large force, at the most dangerous moment. Check the controls on every flight, and if you feel an abnormal force on takeoff, abort the takeoff while enough runway remains. If the electric trim moves by itself, hold the control wheel firmly and press the disconnect button, then follow the POH procedure."
   },
   {
    "type": "check",
    "q_ar": "بدأت انعطافاً إلى اليمين بالمقود وحده، فلاحظت أن الأنف يتحرك قليلاً إلى اليسار أولاً. ما السبب وما العلاج؟",
-   "a_ar": "الانعراج المعاكس: الجنيح النازل في الجناح الأيسر يزيد مقاومته فيشد الأنف إلى اليسار. العلاج ضغط الدواسة اليمنى مع حركة المقود حتى يبقى مؤشر الانزلاق في الوسط."
+   "q_en": "You started a turn to the right with the control wheel alone, and noticed that the nose first moved slightly to the left. What is the cause, and what is the cure?",
+   "a_ar": "الانعراج المعاكس: الجنيح النازل في الجناح الأيسر يزيد مقاومته فيشد الأنف إلى اليسار. العلاج ضغط الدواسة اليمنى مع حركة المقود حتى يبقى مؤشر الانزلاق في الوسط.",
+   "a_en": "Adverse yaw: the lowered aileron on the left wing increases that wing's drag and pulls the nose to the left. The cure is to press the right pedal together with the control wheel movement so the slip/skid indicator stays centered."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة وخلاصة",
-   "text": "من الأخطاء: الطيران بالموازنة بدل المقود، ونسيان الدواسات في الانعطاف، والحركات الكبيرة المتلاحقة، وإنزال القلّابات فوق حد سرعتها.\n\nالخلاصة: الجنيحان للدوران، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج، والقلّابات للرفع والمقاومة عند السرعة المنخفضة، ولسان الموازنة لإزالة الضغط. افحصها حرة وصحيحة قبل كل إقلاع، والمرجع هو POH طائرتك ومدربك."
+   "heading_en": "Common mistakes and summary",
+   "text": "من الأخطاء: الطيران بالموازنة بدل المقود، ونسيان الدواسات في الانعطاف، والحركات الكبيرة المتلاحقة، وإنزال القلّابات فوق حد سرعتها.\n\nالخلاصة: الجنيحان للدوران، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج، والقلّابات للرفع والمقاومة عند السرعة المنخفضة، ولسان الموازنة لإزالة الضغط. افحصها حرة وصحيحة قبل كل إقلاع، والمرجع هو POH طائرتك ومدربك.",
+   "text_en": "Common mistakes: flying with the trim instead of the control wheel, forgetting the pedals in a turn, large back-and-forth control movements, and extending the flaps above their airspeed limit.\n\nIn summary: the ailerons for roll, the elevator for pitch, the rudder for yaw, the flaps for lift and drag at low airspeed, and the trim tab to remove control pressure. Check them free and correct before every takeoff; the reference is your airplane's POH and your instructor."
   }
  ],
  "key_terms": [
@@ -143,58 +178,98 @@
  "quiz": [
   {
    "q_ar": "تدير المقود إلى اليسار في الطيران. ماذا يحدث للجنيحين؟",
+   "q_en": "You turn the control wheel to the left in flight. What happens to the ailerons?",
    "choices_ar": [
     "ينزل الجنيحان معاً",
     "يرتفع الجنيح الأيسر وينزل الأيمن",
     "ينزل الجنيح الأيسر ويرتفع الأيمن",
     "يرتفع الجنيحان معاً"
    ],
+   "choices_en": [
+    "Both ailerons go down",
+    "The left aileron rises and the right one goes down",
+    "The left aileron goes down and the right one rises",
+    "Both ailerons rise"
+   ],
    "answer": 1,
-   "explain_ar": "الجنيح المرتفع يقلل رفع جناحه، والنازل يزيد رفع جناحه. لتميل إلى اليسار يجب أن يقل رفع الجناح الأيسر ويزيد رفع الأيمن، فيرتفع الجنيح الأيسر وينزل الأيمن."
+   "explain_ar": "الجنيح المرتفع يقلل رفع جناحه، والنازل يزيد رفع جناحه. لتميل إلى اليسار يجب أن يقل رفع الجناح الأيسر ويزيد رفع الأيمن، فيرتفع الجنيح الأيسر وينزل الأيمن.",
+   "explain_en": "A raised aileron reduces the lift of its wing, and a lowered one increases it. To bank left, the left wing must lose lift and the right wing gain lift, so the left aileron rises and the right one goes down."
   },
   {
    "q_ar": "ما السبب الأساسي للانعراج المعاكس عند بدء الانعطاف؟",
+   "q_en": "What is the main cause of adverse yaw when you start a turn?",
    "choices_ar": [
     "عزم المروحة حول المحور الطولي",
     "الريح الجانبية على المثبت العمودي",
     "المقاومة الزائدة للجناح الذي ينزل جنيحه ويزيد رفعه",
     "تأخر استجابة دفة الارتفاع"
    ],
+   "choices_en": [
+    "Propeller torque about the longitudinal axis",
+    "A crosswind on the vertical stabilizer",
+    "The extra drag of the wing whose aileron goes down and whose lift increases",
+    "A delayed elevator response"
+   ],
    "answer": 2,
-   "explain_ar": "الجناح الذي يزيد رفعه ليرتفع تزيد مقاومته المستحثة أيضاً، فيشد الأنف عكس الانعطاف. لذلك تنسّق دفة الاتجاه مع الجنيحين."
+   "explain_ar": "الجناح الذي يزيد رفعه ليرتفع تزيد مقاومته المستحثة أيضاً، فيشد الأنف عكس الانعطاف. لذلك تنسّق دفة الاتجاه مع الجنيحين.",
+   "explain_en": "The wing that gains lift so it can rise also gains induced drag, which pulls the nose away from the turn. That is why you coordinate the rudder with the ailerons."
   },
   {
    "q_ar": "تريد أن يبقى الأنف أعلى دون أن تستمر في سحب المقود. كيف يتحرك لسان الموازنة في دفة الارتفاع؟",
+   "q_en": "You want the nose to stay higher without continuing to pull the control wheel. How does the trim tab on the elevator move?",
    "choices_ar": [
     "ينزل اللسان، فيدفع الهواء الدفة إلى الأعلى",
     "يرتفع اللسان مع الدفة في الاتجاه نفسه",
     "لا يتحرك اللسان؛ تتحرك دفة الاتجاه بدلاً منه",
     "ينزل اللسان والدفة معاً"
    ],
+   "choices_en": [
+    "The tab goes down, so the air pushes the elevator up",
+    "The tab rises with the elevator, in the same direction",
+    "The tab does not move; the rudder moves instead",
+    "The tab and the elevator both go down"
+   ],
    "answer": 0,
-   "explain_ar": "لسان الموازنة يتحرك عكس اتجاه الدفة. نزوله يجعل ضغط الهواء يرفع الدفة كلها، فيرتفع الأنف ويزول الضغط عن المقود."
+   "explain_ar": "لسان الموازنة يتحرك عكس اتجاه الدفة. نزوله يجعل ضغط الهواء يرفع الدفة كلها، فيرتفع الأنف ويزول الضغط عن المقود.",
+   "explain_en": "The trim tab moves opposite to the elevator. When it goes down, the air pressure raises the whole elevator, so the nose rises and the pressure on the control wheel is gone."
   },
   {
    "q_ar": "أي ترتيب يصف استعمال الموازنة الصحيح بعد تغيير القدرة أو القلّابات؟",
+   "q_en": "Which sequence describes the correct use of trim after a change of power or flaps?",
    "choices_ar": [
     "أدر عجلة الموازنة أولاً حتى يتغير الوضع وحده، ثم صحّح بالمقود",
     "لا حاجة للموازنة إن كانت الرحلة قصيرة",
     "استعمل الموازنة بدل المقود في كل التغييرات",
     "ثبّت الوضع المطلوب بالمقود أولاً، ثم أزل الضغط بالموازنة"
    ],
+   "choices_en": [
+    "Turn the trim wheel first until the attitude changes by itself, then correct with the control wheel",
+    "Trim is not needed if the flight is short",
+    "Use the trim instead of the control wheel for every change",
+    "Set the desired attitude with the control wheel first, then remove the pressure with the trim"
+   ],
    "answer": 3,
-   "explain_ar": "المقود يضع الطائرة في الوضع المطلوب، والموازنة تزيل الضغط اللازم للإبقاء عليه. الطيران بالموازنة بطيء وغير دقيق، وإهمالها يتعبك ويشتت انتباهك."
+   "explain_ar": "المقود يضع الطائرة في الوضع المطلوب، والموازنة تزيل الضغط اللازم للإبقاء عليه. الطيران بالموازنة بطيء وغير دقيق، وإهمالها يتعبك ويشتت انتباهك.",
+   "explain_en": "The control wheel puts the airplane in the desired attitude, and the trim removes the pressure needed to hold it there. Flying with the trim is slow and imprecise, and neglecting it tires you and divides your attention."
   },
   {
    "q_ar": "في فحص الأوامر أدرت المقود إلى اليمين فارتفع الجنيح الأيسر. ما القرار الصحيح؟",
+   "q_en": "During the control check you turned the control wheel to the right and the left aileron rose. What is the correct decision?",
    "choices_ar": [
     "تقلع لأن الجنيحين يتحركان بحرية",
     "تقلع وتصحح بالدواسات إن لزم",
     "لا تقلع؛ الأوامر معكوسة وتحتاج فحصاً من الصيانة",
     "تعيد الفحص بسرعة أعلى على المدرج"
    ],
+   "choices_en": [
+    "Take off, because the ailerons move freely",
+    "Take off and correct with the pedals if needed",
+    "Do not take off; the controls are reversed and must be inspected by maintenance",
+    "Repeat the check at a higher speed on the runway"
+   ],
    "answer": 2,
-   "explain_ar": "المقود إلى اليمين يجب أن يرفع الجنيح الأيمن. ارتفاع الأيسر يعني أوامر معكوسة، وهذا يجعل الطائرة غير صالحة للطيران حتى تصلحها الصيانة. الحركة الحرة وحدها لا تكفي؛ يجب أن تكون صحيحة أيضاً."
+   "explain_ar": "المقود إلى اليمين يجب أن يرفع الجنيح الأيمن. ارتفاع الأيسر يعني أوامر معكوسة، وهذا يجعل الطائرة غير صالحة للطيران حتى تصلحها الصيانة. الحركة الحرة وحدها لا تكفي؛ يجب أن تكون صحيحة أيضاً.",
+   "explain_en": "Turning the control wheel to the right must raise the right aileron. The left one rising means the controls are reversed, which makes the airplane unairworthy until maintenance fixes it. Free movement alone is not enough; the movement must also be correct."
   }
  ],
  "sources": [

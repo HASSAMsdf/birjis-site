@@ -6,7 +6,9 @@
  "order": 2,
  "title_ar": "تسلسل وثائق الصيانة",
  "title_en": "The maintenance publication hierarchy",
- "ata": ["00"],
+ "ata": [
+  "00"
+ ],
  "level": "beginner",
  "duration_min": 14,
  "objectives_ar": [
@@ -16,58 +18,87 @@
   "أن يشرح متى تكون نشرة الخدمة ملزمة، ومتى يُستعمل AC 43.13-1B.",
   "أن يطبّق ترتيباً عملياً لاختيار الوثيقة الحاكمة قبل بدء أي عمل."
  ],
+ "objectives_en": [
+  "Rank maintenance documents from the most binding to the least binding in the FAA model.",
+  "Distinguish approved data from acceptable data, and give an example of each.",
+  "Identify the manufacturer of each major component of a 172S and the documents it issues.",
+  "Explain when a service bulletin is mandatory, and when AC 43.13-1B is used.",
+  "Apply a practical order for choosing the governing document before starting any work."
+ ],
  "summary_ar": "ما الوثيقة التي تحكم عمل الصيانة على سيسنا 172S؟ ترتيب اللوائح وتوجيهات الصلاحية وصحيفة البيانات ووثائق المصنّعين والنشرات الاستشارية، والفرق بين البيانات المعتمدة والمقبولة، ومتى تُلزم نشرة الخدمة.",
+ "summary_en": "Which document governs maintenance work on a Cessna 172S? The order of the regulations, airworthiness directives, the data sheet, manufacturers' documents and advisory circulars; the difference between approved and acceptable data; and when a service bulletin becomes mandatory.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم ترتيب الوثائق؟",
-   "text": "في الهنجر طائرة سيسنا 172S تنتظر استبدال خرطوم وقود في حجرة المحرك. على الرف دليل صيانة (Maintenance Manual, ATA 05) الهيكل، وعلى الحاسوب نشرة من مصنّع المحرك، وفي الدرج كتاب AC 43.13-1B، وقد يكون في سجل الطائرة توجيه صلاحية طيران (Airworthiness Directive) يمس القطعة نفسها. إن اختلفت هذه الوثائق، فأيها تتبع؟\n\nالمهندس الجيد لا يبدأ بالمفتاح، بل يبدأ بسؤال: ما الوثيقة الحاكمة لهذا العمل؟ هذا الدرس يرتب وثائق الصيانة من الأعلى إلزاماً إلى الأدنى، حسب نموذج FAA الذي نعتمده مرجعاً."
+   "heading_en": "Why does the order of documents matter?",
+   "text": "في الهنجر طائرة سيسنا 172S تنتظر استبدال خرطوم وقود في حجرة المحرك. على الرف دليل صيانة (Maintenance Manual, ATA 05) الهيكل، وعلى الحاسوب نشرة من مصنّع المحرك، وفي الدرج كتاب AC 43.13-1B، وقد يكون في سجل الطائرة توجيه صلاحية طيران (Airworthiness Directive) يمس القطعة نفسها. إن اختلفت هذه الوثائق، فأيها تتبع؟\n\nالمهندس الجيد لا يبدأ بالمفتاح، بل يبدأ بسؤال: ما الوثيقة الحاكمة لهذا العمل؟ هذا الدرس يرتب وثائق الصيانة من الأعلى إلزاماً إلى الأدنى، حسب نموذج FAA الذي نعتمده مرجعاً.",
+   "text_en": "In the hangar, a Cessna 172S is waiting for a fuel hose to be replaced in the engine compartment. On the shelf is the airframe maintenance manual (ATA 05); on the computer, a bulletin from the engine manufacturer; in the drawer, a copy of AC 43.13-1B; and the aircraft's records may hold an Airworthiness Directive that affects the same part. If these documents disagree, which one do you follow?\n\nA good engineer starts not with the wrench but with a question: which document governs this work? This lesson ranks maintenance documents from the most binding to the least binding, following the FAA model that we use as our reference."
   },
   {
    "type": "text",
    "heading": "في القمة: اللوائح وما اعتمدته السلطة",
-   "text": "أعلى الهرم لوائح الطيران. في نموذج FAA يحدد Part 43 من يصون الطائرة وكيف يُنجز العمل ويُسجَّل، ويحمّل Part 91 المالك مسؤولية إبقاء طائرته صالحة للطيران، ويجعل Part 39 توجيهات صلاحية الطيران قواعد ملزمة. فالتوجيه ليس نصيحة: إن انطبق على طائرتك فلا تطير قبل الامتثال له بالطريقة التي يحددها، أو بطريقة بديلة توافق عليها السلطة.\n\nويلي اللوائح ما اعتمدته السلطة مع التصميم نفسه: صحيفة بيانات شهادة النوع (TCDS)، وحدود التشغيل في دليل الطيران، وقسم حدود صلاحية الطيران (Airworthiness Limitations, ATA 04) داخل تعليمات استمرار صلاحية الطيران (Instructions for Continued Airworthiness, ICA). هذه التعليمات يكتبها حامل شهادة النوع ليشرح كيف تُصان الطائرة طوال عمرها، وقسم الحدود فيها هو جزؤها الإلزامي: أعمار استبدال وفترات فحص لا يجوز تجاوزها، إن نصّ عليها المصنّع لطرازك."
+   "heading_en": "At the top: the regulations and what the authority has approved",
+   "text": "أعلى الهرم لوائح الطيران. في نموذج FAA يحدد Part 43 من يصون الطائرة وكيف يُنجز العمل ويُسجَّل، ويحمّل Part 91 المالك مسؤولية إبقاء طائرته صالحة للطيران، ويجعل Part 39 توجيهات صلاحية الطيران قواعد ملزمة. فالتوجيه ليس نصيحة: إن انطبق على طائرتك فلا تشغّلها بعد موعد الامتثال الذي يحدده إلا وقد امتثلت له بالطريقة التي يحددها، أو بطريقة بديلة توافق عليها السلطة.\n\nويلي اللوائح ما اعتمدته السلطة مع التصميم نفسه: صحيفة بيانات شهادة النوع (TCDS)، وحدود التشغيل في دليل الطيران، وقسم حدود صلاحية الطيران (Airworthiness Limitations, ATA 04) داخل تعليمات استمرار صلاحية الطيران (Instructions for Continued Airworthiness, ICA). هذه التعليمات يكتبها حامل شهادة النوع ليشرح كيف تُصان الطائرة طوال عمرها، وقسم الحدود فيها هو جزؤها الإلزامي: أعمار استبدال وفترات فحص لا يجوز تجاوزها، إن نصّ عليها المصنّع لطرازك.",
+   "text_en": "At the top of the pyramid are the aviation regulations. In the FAA model, Part 43 sets who may maintain the aircraft and how the work is done and recorded; Part 91 makes the owner responsible for keeping the aircraft airworthy; and Part 39 makes airworthiness directives binding rules. So a directive is not advice: if it applies to your aircraft, do not operate it past the compliance time it sets unless you have complied with it in the way it specifies, or by an alternative method of compliance that the authority approves.\n\nNext after the regulations comes what the authority approved together with the design itself: the Type Certificate Data Sheet (TCDS), the operating limitations in the flight manual, and the Airworthiness Limitations section (ATA 04) within the Instructions for Continued Airworthiness (ICA). The type certificate holder writes these instructions to explain how the aircraft is to be maintained throughout its life, and their limitations section is the mandatory part: replacement times and inspection intervals that may not be exceeded, if the manufacturer has specified them for your model."
   },
   {
    "type": "diagram",
    "diagram": "maintenance_docs",
-   "caption": "هرم وثائق الصيانة: اللوائح والتوجيهات في القمة، ثم البيانات المعتمدة، ثم وثائق المصنّعين الحالية، ثم الإرشاد العام مثل AC 43.13-1B."
+   "caption": "هرم وثائق الصيانة: اللوائح والتوجيهات في القمة، ثم البيانات المعتمدة، ثم وثائق المصنّعين الحالية، ثم الإرشاد العام مثل AC 43.13-1B.",
+   "caption_en": "The maintenance document pyramid: the regulations and directives at the top, then approved data, then the manufacturers' current documents, then general guidance such as AC 43.13-1B."
   },
   {
    "type": "text",
    "heading": "البيانات المعتمدة والبيانات المقبولة",
-   "text": "تميّز FAA بين نوعين من البيانات. البيانات المعتمدة (Approved data) وافقت عليها السلطة نفسها، مثل صحيفة البيانات، وشهادة النوع الإضافية (STC) ووثائقها، وتوجيهات الصلاحية، وبيانات وافق عليها مهندس أو مكتب تخوّله السلطة. وهذه شرط لكل إصلاح أو تعديل كبير، كما سترى في الدرس E007.\n\nأما البيانات المقبولة (Acceptable data) فتقبلها السلطة طريقةً صحيحة للعمل دون موافقة خاصة على كل نص فيها، ومنها دليل الصيانة الحالي من المصنّع. والقاعدة في Part 43 أن يستعمل من يصون الطائرة الطرق والتقنيات والممارسات الواردة في دليل صيانة المصنّع الحالي أو في تعليمات استمرار الصلاحية، أو طرقاً أخرى تقبلها السلطة، مع الأدوات التي يوصي بها المصنّع أو ما يعادلها."
+   "heading_en": "Approved data and acceptable data",
+   "text": "تميّز FAA بين نوعين من البيانات. البيانات المعتمدة (Approved data) وافقت عليها السلطة نفسها، مثل صحيفة البيانات، وشهادة النوع الإضافية (STC) ووثائقها، وتوجيهات الصلاحية، وبيانات وافق عليها مهندس أو مكتب تخوّله السلطة. وهذه شرط لكل إصلاح أو تعديل كبير، كما سترى في الدرس E007.\n\nأما البيانات المقبولة (Acceptable data) فتقبلها السلطة طريقةً صحيحة للعمل دون موافقة خاصة على كل نص فيها، ومنها دليل الصيانة الحالي من المصنّع. والقاعدة في Part 43 أن يستعمل من يصون الطائرة الطرق والتقنيات والممارسات الواردة في دليل صيانة المصنّع الحالي أو في تعليمات استمرار الصلاحية، أو طرقاً أخرى تقبلها السلطة، مع الأدوات التي يوصي بها المصنّع أو ما يعادلها.",
+   "text_en": "The FAA distinguishes between two kinds of data. Approved data has been approved by the authority itself: for example the data sheet, a Supplemental Type Certificate (STC) and its documents, airworthiness directives, and data approved by an engineer or an office that the authority has authorized. Approved data is required for every major repair or alteration, as you will see in lesson E007.\n\nAcceptable data, on the other hand, is accepted by the authority as a correct way to do the work without the authority specifically approving every word of it; the manufacturer's current maintenance manual is one example. The rule in Part 43 is that whoever maintains the aircraft must use the methods, techniques and practices in the manufacturer's current maintenance manual or in the Instructions for Continued Airworthiness, or other methods acceptable to the authority, with the tools the manufacturer recommends or their equivalent."
   },
   {
    "type": "text",
    "heading": "وثائق المصنّعين: لكل قطعة مرجعها",
-   "text": "طائرة 172S ليست منتجاً واحداً. للهيكل مصنّعه سيسنا، وهو يصدر دليل الصيانة، وكتالوج القطع المصوّر (Illustrated Parts Catalog, IPC)، ونشرات الخدمة (Service Bulletin) ورسائلها. وللمحرك {{fact:engine.model}} مصنّعه لايكومنغ، وله دليل تشغيل ودليل عَمرة وكتالوج قطع وتعليمات خدمة، وتجمع رسالة الخدمة SL114 قائمة هذه المنشورات. وللمروحة (Propeller, ATA 61) طرازها {{fact:prop.model}} ووثائق مصنّعها. ولإلكترونيات G1000 NXi-style دليل صيانة من مصنّعها يتناول التركيب واستمرار صلاحيته.\n\nالقاعدة العملية: اعمل على القطعة بوثيقة مصنّعها، وانتبه حين يحيلك دليل الهيكل إلى وثيقة أخرى لهذه القطعة. أما الكتالوج فيحدد القطعة الصحيحة وموقعها في التجميع، لكنه لا يعطيك إجراء الصيانة."
+   "heading_en": "Manufacturers' documents: each part has its reference",
+   "text": "طائرة 172S ليست منتجاً واحداً. للهيكل مصنّعه سيسنا، وهو يصدر دليل الصيانة، وكتالوج القطع المصوّر (Illustrated Parts Catalog, IPC)، ونشرات الخدمة (Service Bulletin) ورسائلها. وللمحرك {{fact:engine.model}} مصنّعه لايكومنغ، وله دليل تشغيل ودليل عَمرة وكتالوج قطع وتعليمات خدمة، وتجمع رسالة الخدمة SL114 قائمة هذه المنشورات. وللمروحة (Propeller, ATA 61) طرازها {{fact:prop.model}} ووثائق مصنّعها. ولإلكترونيات G1000 NXi-style دليل صيانة من مصنّعها يتناول التركيب واستمرار صلاحيته.\n\nالقاعدة العملية: اعمل على القطعة بوثيقة مصنّعها، وانتبه حين يحيلك دليل الهيكل إلى وثيقة أخرى لهذه القطعة. أما الكتالوج فيحدد القطعة الصحيحة وموقعها في التجميع، لكنه لا يعطيك إجراء الصيانة.",
+   "text_en": "A 172S is not a single product. The airframe's manufacturer is Cessna, which issues the maintenance manual, the Illustrated Parts Catalog (IPC), and service bulletins and service letters. The {{fact:engine.model}} engine's manufacturer is Lycoming, which provides an operator's manual, an overhaul manual, a parts catalog and service instructions; service letter SL114 lists these publications. The propeller (ATA 61) is model {{fact:prop.model}} and has its own manufacturer's documents. And the G1000 NXi-style avionics have a maintenance manual from their manufacturer that covers installation and continued airworthiness.\n\nThe practical rule: work on a part using its manufacturer's document, and pay attention when the airframe manual refers you to another document for that part. The parts catalog identifies the correct part and its position in the assembly, but it does not give you the maintenance procedure."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: ثلاث قطع لكلٍّ منها مصنّع ووثائق صيانة مستقلة",
-   "parts": ["engine_io360", "propeller", "g1000_displays_gi275"],
+   "label_en": "Show on the aircraft: three parts, each with its own manufacturer and maintenance documents",
+   "parts": [
+    "engine_io360",
+    "propeller",
+    "g1000_displays_gi275"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "نشرات الخدمة: هل هي ملزمة؟",
-   "text": "نشرة الخدمة تصف مشكلة اكتشفها المصنّع وطريقة علاجها، وقد يصفها المصنّع بأنها «إلزامية». لكن وصف المصنّع لا يجعلها لائحة. في نموذج FAA لا تُلزم النشرة مالكاً يشغّل طائرته تحت Part 91 إلا إذا تبنّاها توجيه صلاحية، أو دخلت في قسم حدود صلاحية الطيران، أو في برنامج فحص ملزم للمشغّل. ومع ذلك يقرؤها المهندس الحكيم ويوصي المالك بها كتابةً، لأنها خلاصة ما تعلمه المصنّع من الأسطول كله."
+   "heading_en": "Service bulletins: are they mandatory?",
+   "text": "نشرة الخدمة تصف مشكلة اكتشفها المصنّع وطريقة علاجها، وقد يصفها المصنّع بأنها «إلزامية». لكن وصف المصنّع لا يجعلها لائحة. في نموذج FAA لا تُلزم النشرة مالكاً يشغّل طائرته تحت Part 91 إلا إذا تبنّاها توجيه صلاحية، أو دخلت في قسم حدود صلاحية الطيران، أو في برنامج فحص ملزم للمشغّل. ومع ذلك يقرؤها المهندس الحكيم ويوصي المالك بها كتابةً، لأنها خلاصة ما تعلمه المصنّع من الأسطول كله.",
+   "text_en": "A service bulletin describes a problem the manufacturer has discovered and how to correct it, and the manufacturer may label it “mandatory.” But the manufacturer's label does not make it a regulation. In the FAA model, a bulletin does not bind an owner operating the aircraft under Part 91 unless an airworthiness directive adopts it, or it is part of the Airworthiness Limitations section, or of an inspection program the operator is required to follow. Even so, a wise engineer reads it and recommends it to the owner in writing, because it sums up what the manufacturer has learned from the whole fleet."
   },
   {
    "type": "text",
    "heading": "النشرات الاستشارية وموقع AC 43.13-1B",
-   "text": "النشرة الاستشارية (Advisory Circular) وثيقة إرشادية من FAA تشرح طريقة مقبولة للامتثال، وليست لائحة بذاتها. وأشهرها في الورشة AC 43.13-1B، وغرضها كما يذكر تمهيدها: طرق وتقنيات وممارسات مقبولة لفحص وإصلاح المناطق غير المضغوطة من الطائرات المدنية، حين لا توجد تعليمات إصلاح أو صيانة من المصنّع.\n\nفهي لا تتقدم على دليل المصنّع، بل تسد فراغه. ويجوز أن تكون أساساً لإصلاح كبير بشروط: أن تكون مناسبة للمنتج، ومنطبقة مباشرة على الإصلاح، وغير مخالفة لبيانات المصنّع."
+   "heading_en": "Advisory circulars and the place of AC 43.13-1B",
+   "text": "النشرة الاستشارية (Advisory Circular) وثيقة إرشادية من FAA تشرح طريقة مقبولة للامتثال، وليست لائحة بذاتها. وأشهرها في الورشة AC 43.13-1B، وغرضها كما يذكر تمهيدها: طرق وتقنيات وممارسات مقبولة لفحص وإصلاح المناطق غير المضغوطة من الطائرات المدنية، حين لا توجد تعليمات إصلاح أو صيانة من المصنّع.\n\nفهي لا تتقدم على دليل المصنّع، بل تسد فراغه. ويجوز أن تكون أساساً لإصلاح كبير بشروط: أن تكون مناسبة للمنتج، ومنطبقة مباشرة على الإصلاح، وغير مخالفة لبيانات المصنّع.",
+   "text_en": "An Advisory Circular is an FAA guidance document that explains an acceptable means of compliance; it is not a regulation in itself. The best known in the shop is AC 43.13-1B, whose purpose, as its preface states, is to give acceptable methods, techniques and practices for the inspection and repair of nonpressurized areas of civil aircraft when there are no manufacturer repair or maintenance instructions.\n\nSo it does not take precedence over the manufacturer's manual; it fills the gaps. It may serve as the basis for a major repair under certain conditions: it must be appropriate to the product, directly applicable to the repair, and not contrary to the manufacturer's data."
   },
   {
    "type": "callout",
    "tone": "warn",
    "title": "المراجعة الحالية فقط",
-   "text": "كل هذه الوثائق تُراجَع وتُحدَّث. العمل بنسخة قديمة من دليل الصيانة أو من قائمة التوجيهات خطأ يتكرر في التدقيق. قبل العمل تحقق من رقم المراجعة وتاريخها، ثم اذكر الوثيقة ومراجعتها في قيد الصيانة."
+   "title_en": "Current revision only",
+   "text": "كل هذه الوثائق تُراجَع وتُحدَّث. العمل بنسخة قديمة من دليل الصيانة أو من قائمة التوجيهات خطأ يتكرر في التدقيق. قبل العمل تحقق من رقم المراجعة وتاريخها، ثم اذكر الوثيقة ومراجعتها في قيد الصيانة.",
+   "text_en": "All of these documents are revised and updated. Working from an old copy of the maintenance manual or of the directives list is a mistake that keeps turning up in audits. Before you work, check the revision number and date, then cite the document and its revision in the maintenance entry."
   },
   {
    "type": "steps",
    "title": "ترتيب عملي حين تختلف الوثائق",
+   "title_en": "A practical order when the documents disagree",
    "items": [
     "ابدأ بتوجيهات الصلاحية المنطبقة على طراز الطائرة ورقمها التسلسلي، وعلى المحرك والمروحة والأجهزة المركّبة.",
     "راجع صحيفة بيانات شهادة النوع، وأي شهادة نوع إضافية مركّبة مع وثائقها.",
@@ -75,34 +106,52 @@
     "اتبع دليل الصيانة الحالي لمصنّع القطعة المعنية: سيسنا للهيكل، ولايكومنغ للمحرك، ومصنّع الإلكترونيات لأجهزتها.",
     "استعمل AC 43.13-1B فقط حيث لا يغطي المصنّع الحالة، وبما لا يخالف بياناته.",
     "إن كان العمل إصلاحاً كبيراً ولم تجد بيانات معتمدة له، فاحصل على موافقة هندسية قبل أن تبدأ."
+   ],
+   "items_en": [
+    "Start with the airworthiness directives that apply to the aircraft's model and serial number, and to the installed engine, propeller and appliances.",
+    "Review the type certificate data sheet, and any installed Supplemental Type Certificate with its documents.",
+    "Review the Airworthiness Limitations section, if there is one for your model.",
+    "Follow the current maintenance manual of the manufacturer of the part concerned: Cessna for the airframe, Lycoming for the engine, and the avionics manufacturer for its equipment.",
+    "Use AC 43.13-1B only where the manufacturer does not cover the case, and without contradicting the manufacturer's data.",
+    "If the work is a major repair and you find no approved data for it, obtain an engineering approval before you start."
    ]
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: اعتبار دليل المعلومات الذي يحمله الطيار مرجعاً للصيانة. هو يعطي الحدود وخدمة بسيطة، أما إجراءات الصيانة فمن دليل الصيانة.\n\nثانياً: تطبيق AC 43.13-1B على قطعة لها تعليمات من مصنّعها.\n\nثالثاً: الخلط بين نشرة الخدمة وتوجيه الصلاحية في الاتجاهين: إهمال توجيه لأنه «مجرد نشرة»، أو إيقاف طائرة بسبب نشرة غير ملزمة دون أن تشرح للمالك الفرق.\n\nرابعاً: نسيان وثائق شهادة النوع الإضافية؛ فالقطعة المركّبة بموجبها تُصان بتعليماتها هي."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: اعتبار دليل المعلومات الذي يحمله الطيار مرجعاً للصيانة. هو يعطي الحدود وخدمة بسيطة، أما إجراءات الصيانة فمن دليل الصيانة.\n\nثانياً: تطبيق AC 43.13-1B على قطعة لها تعليمات من مصنّعها.\n\nثالثاً: الخلط بين نشرة الخدمة وتوجيه الصلاحية في الاتجاهين: إهمال توجيه لأنه «مجرد نشرة»، أو إيقاف طائرة بسبب نشرة غير ملزمة دون أن تشرح للمالك الفرق.\n\nرابعاً: نسيان وثائق شهادة النوع الإضافية؛ فالقطعة المركّبة بموجبها تُصان بتعليماتها هي.",
+   "text_en": "First: treating the Information Manual the pilot carries as a maintenance reference. It gives limits and simple servicing; maintenance procedures come from the maintenance manual.\n\nSecond: applying AC 43.13-1B to a part that has instructions from its manufacturer.\n\nThird: confusing a service bulletin with an airworthiness directive, in either direction: ignoring a directive because it is “just a bulletin,” or grounding an aircraft over a non-mandatory bulletin without explaining the difference to the owner.\n\nFourth: forgetting the documents of a Supplemental Type Certificate; a part installed under one is maintained according to that certificate's own instructions."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "نستعمل وثائق FAA هنا نموذجاً مرجعياً. سلطة الطيران المدني العراقية قد تعتمد ترتيباً أو مسميات مختلفة، وقد تصدر توجيهاتها الخاصة أو تتبنى توجيهات دولة التصميم بطريقتها، فارجع إلى أنظمتها دائماً."
+   "title_en": "Outside the United States",
+   "text": "نستعمل وثائق FAA هنا نموذجاً مرجعياً. سلطة الطيران المدني العراقية قد تعتمد ترتيباً أو مسميات مختلفة، وقد تصدر توجيهاتها الخاصة أو تتبنى توجيهات دولة التصميم بطريقتها، فارجع إلى أنظمتها دائماً.",
+   "text_en": "We use FAA documents here as a reference model. The Iraqi Civil Aviation Authority may use a different order or different terms, and it may issue its own directives or adopt those of the state of design in its own way, so always refer to its regulations."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "عمل متقن بوثيقة خاطئة",
-   "text": "قد تنجز العمل بإتقان، لكن بمادة أو طريقة من وثيقة لا تخص هذه القطعة، أو من مراجعة ملغاة. النتيجة طائرة غير مطابقة، وقد تكون غير آمنة. لا تعتمد على هذا الدرس في العمل الفعلي؛ ارجع دائماً لأحدث وثائق المصنّع لطائرتك ورقمها التسلسلي."
+   "title_en": "Skilled work, wrong document",
+   "text": "قد تنجز العمل بإتقان، لكن بمادة أو طريقة من وثيقة لا تخص هذه القطعة، أو من مراجعة ملغاة. النتيجة طائرة غير مطابقة، وقد تكون غير آمنة. لا تعتمد على هذا الدرس في العمل الفعلي؛ ارجع دائماً لأحدث وثائق المصنّع لطائرتك ورقمها التسلسلي.",
+   "text_en": "You may do the work skillfully, but with a material or method taken from a document that does not belong to this part, or from a superseded revision. The result is a nonconforming aircraft, and possibly an unsafe one. Do not rely on this lesson for actual work; always refer to the manufacturer's latest documents for your aircraft and its serial number."
   },
   {
    "type": "check",
    "q_ar": "نشرة خدمة من المصنّع موصوفة بأنها «إلزامية» لطائرة 172S يشغّلها مالك خاص تحت Part 91. هل تمنع الطائرة من الطيران؟",
-   "a_ar": "ليس بذاتها في نموذج FAA. تصبح ملزمة إن تبنّاها توجيه صلاحية، أو كانت ضمن حدود صلاحية الطيران أو برنامج فحص ملزم. لكن اقرأها ووصِّ بها المالك كتابةً، وتحقق من أنظمة السلطة المحلية."
+   "q_en": "A manufacturer's service bulletin described as “mandatory” applies to a 172S operated by a private owner under Part 91. Does it ground the aircraft?",
+   "a_ar": "ليس بذاتها في نموذج FAA. تصبح ملزمة إن تبنّاها توجيه صلاحية، أو كانت ضمن حدود صلاحية الطيران أو برنامج فحص ملزم. لكن اقرأها ووصِّ بها المالك كتابةً، وتحقق من أنظمة السلطة المحلية.",
+   "a_en": "Not by itself, in the FAA model. It becomes mandatory if an airworthiness directive adopts it, or if it is part of the airworthiness limitations or of a required inspection program. But read it, recommend it to the owner in writing, and check the local authority's regulations."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "في القمة اللوائح وتوجيهات الصلاحية، ثم ما اعتمدته السلطة مع التصميم وتعديلاته، ثم وثائق المصنّعين الحالية لكل قطعة، ثم الإرشاد العام الذي يسد الفراغ. اسأل قبل كل عمل: ما الوثيقة الحاكمة؟ وما مراجعتها؟ ثم اكتب الجواب في قيد الصيانة."
+   "heading_en": "Summary",
+   "text": "في القمة اللوائح وتوجيهات الصلاحية، ثم ما اعتمدته السلطة مع التصميم وتعديلاته، ثم وثائق المصنّعين الحالية لكل قطعة، ثم الإرشاد العام الذي يسد الفراغ. اسأل قبل كل عمل: ما الوثيقة الحاكمة؟ وما مراجعتها؟ ثم اكتب الجواب في قيد الصيانة.",
+   "text_en": "At the top are the regulations and airworthiness directives; then what the authority approved with the design and its alterations; then the manufacturers' current documents for each part; then the general guidance that fills the gaps. Before any job, ask: which document governs, and which revision is it? Then write the answer in the maintenance entry."
   }
  ],
  "key_terms": [
@@ -123,71 +172,130 @@
   "engine.model",
   "prop.model"
  ],
- "parts": ["engine_io360", "propeller", "g1000_displays_gi275"],
+ "parts": [
+  "engine_io360",
+  "propeller",
+  "g1000_displays_gi275"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "أي وثيقة مما يلي ملزمة قانونياً لطائرة 172S يشغّلها مالك خاص في نموذج FAA؟",
+   "q_en": "In the FAA model, which of the following documents is legally binding on a 172S operated by a private owner?",
    "choices_ar": [
     "نشرة خدمة يصفها المصنّع بأنها «موصى بها»",
     "نشرة استشارية من FAA عن ممارسات الإصلاح",
     "توجيه صلاحية طيران ينطبق على رقمها التسلسلي",
     "رسالة خدمة من مصنّع المحرك عن نوع الزيت"
    ],
+   "choices_en": [
+    "A service bulletin the manufacturer describes as “recommended”",
+    "An FAA advisory circular on repair practices",
+    "An airworthiness directive that applies to its serial number",
+    "A service letter from the engine manufacturer about the type of oil"
+   ],
    "answer": 2,
-   "explain_ar": "توجيهات الصلاحية قواعد ملزمة بموجب Part 39. أما نشرات الخدمة ورسائلها والنشرات الاستشارية فإرشادية لمشغّل Part 91 ما لم يتبنّها توجيه أو تدخل في حدود صلاحية الطيران."
+   "explain_ar": "توجيهات الصلاحية قواعد ملزمة بموجب Part 39. أما نشرات الخدمة ورسائلها والنشرات الاستشارية فإرشادية لمشغّل Part 91 ما لم يتبنّها توجيه أو تدخل في حدود صلاحية الطيران.",
+   "explain_en": "Airworthiness directives are binding rules under Part 39. Service bulletins, service letters and advisory circulars are guidance for a Part 91 operator unless a directive adopts them or they are part of the airworthiness limitations."
   },
   {
    "q_ar": "متى يُستعمل AC 43.13-1B لإصلاح في هيكل طائرة 172S؟",
+   "q_en": "When is AC 43.13-1B used for a repair to the structure of a 172S?",
    "choices_ar": [
     "حين لا توجد تعليمات إصلاح من المصنّع تغطي الحالة، وبما لا يخالف بياناته",
     "دائماً وقبل دليل المصنّع لأنه صادر عن FAA",
     "فقط للطائرات المضغوطة الكبيرة",
     "لا يُستعمل أبداً في الطائرات الخفيفة"
    ],
+   "choices_en": [
+    "When there are no manufacturer repair instructions that cover the case, and without contradicting the manufacturer's data",
+    "Always, and ahead of the manufacturer's manual, because it is issued by the FAA",
+    "Only on large pressurized aircraft",
+    "It is never used on light aircraft"
+   ],
    "answer": 0,
-   "explain_ar": "غرض AC 43.13-1B تقديم طرق مقبولة لفحص وإصلاح المناطق غير المضغوطة من الطائرات المدنية حين لا توجد تعليمات من المصنّع. فهو يسد الفراغ ولا يتقدم على دليل المصنّع."
+   "explain_ar": "غرض AC 43.13-1B تقديم طرق مقبولة لفحص وإصلاح المناطق غير المضغوطة من الطائرات المدنية حين لا توجد تعليمات من المصنّع. فهو يسد الفراغ ولا يتقدم على دليل المصنّع.",
+   "explain_en": "The purpose of AC 43.13-1B is to provide acceptable methods for the inspection and repair of nonpressurized areas of civil aircraft when there are no manufacturer instructions. It fills the gaps and does not take precedence over the manufacturer's manual."
   },
   {
    "q_ar": "أي مما يلي يُعد بيانات معتمدة تصلح أساساً لتعديل كبير؟",
+   "q_en": "Which of the following counts as approved data that can serve as the basis for a major alteration?",
    "choices_ar": [
     "نصيحة مهندس خبير في منتدى على الإنترنت",
     "صور تعديل مماثل على طائرة أخرى",
     "رسالة من بائع القطعة تقول إنها مناسبة",
     "شهادة نوع إضافية تغطي هذا التعديل على هذا الطراز"
    ],
+   "choices_en": [
+    "Advice from an experienced engineer on an internet forum",
+    "Photos of a similar alteration on another aircraft",
+    "A letter from the part's seller saying it is suitable",
+    "A Supplemental Type Certificate that covers this alteration on this model"
+   ],
    "answer": 3,
-   "explain_ar": "البيانات المعتمدة وافقت عليها السلطة نفسها، وشهادة النوع الإضافية مثال عليها بشرط أن تشمل الطراز. الخيارات الأخرى قد تكون مفيدة، لكنها ليست موافقة من السلطة."
+   "explain_ar": "البيانات المعتمدة وافقت عليها السلطة نفسها، وشهادة النوع الإضافية مثال عليها بشرط أن تشمل الطراز. الخيارات الأخرى قد تكون مفيدة، لكنها ليست موافقة من السلطة.",
+   "explain_en": "Approved data has been approved by the authority itself, and a Supplemental Type Certificate is an example, provided it covers the model. The other options may be useful, but they are not an approval from the authority."
   },
   {
    "q_ar": "تريد استبدال مضخة الوقود الميكانيكية على محرك طائرة 172S. أين تبحث عن الإجراء؟",
+   "q_en": "You want to replace the engine-driven fuel pump on the engine of a 172S. Where do you look for the procedure?",
    "choices_ar": [
     "في دليل المعلومات الذي يحمله الطيار",
     "في دليل الصيانة الحالي ووثائق مصنّع المحرك",
     "في صحيفة بيانات شهادة النوع",
     "في كتالوج القطع المصوّر وحده"
    ],
+   "choices_en": [
+    "In the Information Manual the pilot carries",
+    "In the current maintenance manual and the engine manufacturer's documents",
+    "In the type certificate data sheet",
+    "In the illustrated parts catalog alone"
+   ],
    "answer": 1,
-   "explain_ar": "الإجراء يأتي من دليل الصيانة الحالي ووثائق مصنّع القطعة. صحيفة البيانات تعطي الحدود، والكتالوج يحدد القطعة وموقعها، ودليل المعلومات للطيار لا يغطي هذا العمل."
+   "explain_ar": "الإجراء يأتي من دليل الصيانة الحالي ووثائق مصنّع القطعة. صحيفة البيانات تعطي الحدود، والكتالوج يحدد القطعة وموقعها، ودليل المعلومات للطيار لا يغطي هذا العمل.",
+   "explain_en": "The procedure comes from the current maintenance manual and the part manufacturer's documents. The data sheet gives the limits, the catalog identifies the part and its position, and the pilot's Information Manual does not cover this work."
   },
   {
    "q_ar": "ما أول ما تتحقق منه في دليل صيانة وجدته على رف الهنجر قبل أن تعمل به؟",
+   "q_en": "You found a maintenance manual on the hangar shelf. What is the first thing you check before working from it?",
    "choices_ar": [
     "أن غلافه أصلي من المصنّع",
     "أنه مطبوع وليس نسخة إلكترونية",
     "أنه المراجعة الحالية مع كل تحديثاتها",
     "أنه مترجم إلى العربية"
    ],
+   "choices_en": [
+    "That its cover is the manufacturer's original",
+    "That it is printed and not an electronic copy",
+    "That it is the current revision, with all its updates",
+    "That it has been translated into Arabic"
+   ],
    "answer": 2,
-   "explain_ar": "القاعدة أن تعمل بدليل المصنّع الحالي. النسخة القديمة قد تحمل إجراءً أو قيمة ملغاة، وشكل الدليل أو لغته لا يغيران ذلك."
+   "explain_ar": "القاعدة أن تعمل بدليل المصنّع الحالي. النسخة القديمة قد تحمل إجراءً أو قيمة ملغاة، وشكل الدليل أو لغته لا يغيران ذلك.",
+   "explain_en": "The rule is to work from the manufacturer's current manual. An old copy may contain a superseded procedure or value, and the manual's format or language does not change that."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 2"},
-  {"id": "AC43.13", "loc": "Preface, paragraph 1 (Purpose)"},
-  {"id": "IM", "loc": "Section 8"},
-  {"id": "SL114", "loc": ""},
-  {"id": "GMM", "loc": ""}
+  {
+   "id": "GEN",
+   "loc": "Chapter 2"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Preface, paragraph 1 (Purpose)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 8"
+  },
+  {
+   "id": "SL114",
+   "loc": ""
+  },
+  {
+   "id": "GMM",
+   "loc": ""
+  }
  ],
  "disclaimer": true,
  "status": "draft",

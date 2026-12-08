@@ -7,8 +7,11 @@
  "name_ar": "لسان موازنة دفة الارتفاع",
  "name_en": "Elevator trim tab",
  "function_ar": "سطح صغير على الحافة الخلفية لدفة الارتفاع يمسكها في الوضع المطلوب فيزيل الضغط عن يد الطيار.",
+ "function_en": "A small surface on the trailing edge of the elevator that holds the elevator in the desired position and takes the pressure off the pilot's hand.",
  "description_ar": "لسان موازنة دفة الارتفاع (Elevator trim tab, ATA 27) سطح صغير معلّق بمفصلة على الحافة الخلفية لأحد نصفي دفة الارتفاع (Elevator, ATA 55/27). لا يحركه الطيار بعجلة التحكم، بل بعجلة الموازنة في المنصة بين المقعدين. يشرح كتيب معارف الطيار مبدأه: اللسان يتحرك عكس الاتجاه الذي يُراد تثبيت الدفة فيه. لرفع الأنف ينخفض اللسان، فيدفعه الهواء إلى الأعلى ومعه الحافة الخلفية للدفة، فتبقى الدفة في وضع رفع الأنف دون أن يمسك الطيار العجلة. فالموازنة تزيل الضغط عن اليد ولا تزيد قدرة الدفة. تصل حركة العجلة إلى اللسان بكابلات تنتهي بمشغّل لولبي (Trim tab actuator) يحوّل الدوران إلى دفع وسحب لقضيب متصل باللسان، والآلية اللولبية تمسكه فلا يحركه ضغط الهواء. وفي طائرات G1000 NXi-style المزودة بطيار آلي يستطيع محرك موازنة كهربائي أن يحرك النظام نفسه. واللسان صغير لكنه حساس للارتخاء: لسان مرتخٍ قد يبدأ رفرفة (Flutter) تتضخم بسرعة. مثال من الورشة: بعد استبدال كابل الموازنة تُدار العجلة نحو رفع الأنف ويُتأكد أن اللسان ينزل، لا أنه يتحرك فقط.",
+ "description_en": "The elevator trim tab (ATA 27) is a small surface hinged to the trailing edge of one half of the elevator (ATA 55/27). The pilot does not move it with the control wheel but with the trim wheel on the pedestal between the seats. The Pilot's Handbook of Aeronautical Knowledge explains its principle: the tab moves opposite to the direction in which the elevator is to be held. To raise the nose, the tab goes down, so the air pushes it up and with it the trailing edge of the elevator, and the elevator stays in the nose-up position without the pilot holding the wheel. Trim therefore relieves the pressure on the hand; it does not add to the elevator's authority. The motion of the wheel reaches the tab through cables that end at a screw-type trim tab actuator, which turns the rotation into a push and pull on a rod connected to the tab, and the screw mechanism holds the tab so that air pressure cannot move it. In G1000 NXi-style airplanes equipped with an autopilot, an electric trim motor can move the same system. The tab is small but sensitive to play: a loose tab can start flutter that grows quickly. A shop example: after a trim cable is replaced, the wheel is turned toward nose-up and the technician confirms that the tab goes down, not merely that it moves.",
  "location_ar": "على الحافة الخلفية لأحد نصفي دفة الارتفاع قرب مخروط الذيل؛ يُذكر عادة النصف الأيمن، وهذا قيد التحقق.",
+ "location_en": "On the trailing edge of one half of the elevator near the tailcone; it is usually given as the right half, and this is still to be verified.",
  "mesh_nodes": [
   "elevator_trim_tab"
  ],
@@ -36,10 +39,22 @@
   "افحص مفصلة اللسان ومسمارها، والقضيب ونهاياته، والمسامير الفاصلة، وتآكل المشغّل اللولبي وتشحيمه حسب الدليل.",
   "افحص قشرة اللسان وحافته الخلفية بحثاً عن الانبعاج والشقوق، ولا يُثنى اللسان المتحرك باليد لتصحيح ميل الطائرة."
  ],
+ "inspection_en": [
+  "Turn the trim wheel toward nose-up and make sure the tab goes down, then toward nose-down and make sure it goes up; a reversed direction is a direct danger to pitch control.",
+  "Set the wheel to the takeoff mark and compare the actual tab position with what the maintenance manual specifies, and make sure the indicator follows the tab through the whole range.",
+  "Hold the tab and try to move it gently, and measure the free play against the manual's limits; tab free play is one of the best-known causes of flutter.",
+  "Inspect the tab hinge and its pin, the rod and its ends, and the spacers, and check the screw actuator for wear and lubricate it per the manual.",
+  "Inspect the tab skin and its trailing edge for dents and cracks; do not bend the movable tab by hand to correct an out-of-trim condition."
+ ],
  "pilot_notes_ar": [
   "قبل الإقلاع اضبط الموازنة على علامة الإقلاع، وفي الفحص الخارجي انظر إلى اللسان: موضعه يتفق مع ما يبيّنه المؤشر.",
   "لا تدفع اللسان ولا تثنِه باليد؛ المسه برفق فقط، وأبلغ عن أي ارتخاء تشعر به.",
   "إن تحركت الموازنة الكهربائية وحدها فأمسك العجلة بقوة واضغط زر فصل الطيار الآلي والموازنة، ثم اتبع إجراء POH."
+ ],
+ "pilot_notes_en": [
+  "Before takeoff, set the trim to the takeoff mark, and on the preflight inspection look at the tab and check that its position agrees with the indicator.",
+  "Do not push or bend the tab by hand; only touch it gently, and report any play you feel.",
+  "If the electric trim moves by itself, hold the control wheel firmly and press the autopilot/trim disconnect button, then follow the POH procedure."
  ],
  "related": [
   "elevator",

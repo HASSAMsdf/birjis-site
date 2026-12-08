@@ -7,8 +7,11 @@
  "name_ar": "مرشح هواء السحب",
  "name_en": "Induction air filter",
  "function_ar": "مرشح عند مدخل هواء المحرك يحجز الغبار والرمل والحشرات قبل أن تصل إلى وحدة الوقود والهواء والأسطوانات.",
+ "function_en": "A filter at the engine's air inlet that traps dust, sand and insects before they reach the fuel/air unit and the cylinders.",
  "description_ar": "مرشح هواء السحب (Induction air filter, ATA 71) أول ما يلقاه هواء الاحتراق بعد دخوله من الفتحة في مقدمة غطاء المحرك. يحجز الغبار والرمل والحشرات قبل أن تصل إلى وحدة التحكم بالوقود والهواء والأسطوانات، لأن الغبار الذي يدخل المحرك يعمل كمادة صنفرة بين المكابس والحلقات وجدران الأسطوانات، فيزيد التآكل واستهلاك الزيت. يشرح كتاب محرك الطائرة في فصل أنظمة السحب والعادم أن مرشح السحب يحتاج فحصاً وخدمة دوريين، وأن المرشح المسدود يقيد الهواء فيقل ما يعطيه المحرك من قدرة. وفي 172S إن انسد المرشح، بالجليد أو بالغبار، تفتح خلخلة المحرك باب الهواء البديل تلقائياً، فيصل هواء غير مرشّح من داخل غطاء المحرك. وحسب دليل المعلومات يُستبدل المرشح حسب حالته دون أن تتجاوز خدمته {{fact:filter.induction_max}}. والمطارات الترابية والرياح المحملة بالغبار، كما في كثير من مطارات العراق صيفاً، تسده أسرع، فيحتاج فحصاً أكثر. مثال من الهنجر: مرشح مسود ومتصلب بعد صيف مغبر، وفي صندوق الهواء خلفه أثر غبار ناعم؛ يستبدل الفني المرشح، ثم يبحث عن الطريق الذي دخل منه الهواء غير المرشح: حشية تالفة، أو باب بديل لا يُغلق، أو شق في الصندوق.",
+ "description_en": "The induction air filter (ATA 71) is the first thing the combustion air meets after entering through the opening at the front of the cowling. It traps dust, sand and insects before they reach the fuel/air control unit and the cylinders, because dust that gets into the engine acts as an abrasive between the pistons, the rings and the cylinder walls, increasing wear and oil consumption. The Powerplant Handbook, in its chapter on induction and exhaust systems, explains that the induction filter needs periodic inspection and servicing, and that a clogged filter restricts the air so the engine produces less power. On the 172S, if the filter is blocked by ice or by dust, engine suction opens the alternate air door automatically, so unfiltered air arrives from inside the cowling. According to the Information Manual, the filter is replaced based on its condition, but it is never kept in service longer than {{fact:filter.induction_max}}. Dirt airfields and dust-laden winds, as at many airports in Iraq in summer, clog it faster, so it needs more frequent inspection. A hangar example: a filter that is blackened and stiff after a dusty summer, with traces of fine dust in the air box behind it; the technician replaces the filter, then looks for the path the unfiltered air came in by: a damaged gasket, an alternate door that does not close, or a crack in the box.",
  "location_ar": "خلف فتحة دخول الهواء في مقدمة غطاء المحرك، أمام صندوق الهواء، ويُرى جزء منه من الفتحة في الفحص الخارجي.",
+ "location_en": "Behind the air inlet opening at the front of the cowling, in front of the air box; part of it can be seen through the opening during the exterior preflight inspection.",
  "mesh_nodes": [
   "induction_air_filter"
  ],
@@ -36,10 +39,22 @@
   "في البيئات المغبرة قصّر فترات الفحص حسب برنامج المشغل وتوصيات الدليل.",
   "يدخل في فحص مجموعة المحرك في الفقرة (d) من الملحق D في Part 43، مع صندوق الهواء والباب البديل."
  ],
+ "inspection_en": [
+  "Inspect the filter element for clogging, tears, distortion and hardening of the material; replace it based on its condition without exceeding {{fact:filter.induction_max}}, and record it.",
+  "Inspect the frame, the gasket and the filter seat: any gap lets unfiltered air bypass the filter into the engine.",
+  "Do not wash the filter or blow it out with air unless the manual allows that for this type, and only by the specified method.",
+  "In dusty environments, shorten the inspection intervals according to the operator's program and the manual's recommendations.",
+  "It is part of the engine and nacelle group inspection in paragraph (d) of Appendix D to Part 43, together with the air box and the alternate air door."
+ ],
  "pilot_notes_ar": [
   "في الفحص الخارجي انظر في فتحة دخول الهواء: لا عش طيور ولا أجسام غريبة، والمرشح الظاهر سليم وغير مسدود.",
   "بعد الطيران في غبار أو رمل أبلغ الصيانة ليُفحص المرشح.",
   "فقد قدرة تدريجي في الطيران مع جليد أو غبار قد يعني انسداد المرشح وفتح الباب البديل؛ اتبع POH."
+ ],
+ "pilot_notes_en": [
+  "During the exterior preflight inspection, look into the air inlet: no bird nests and no foreign objects, and the visible part of the filter intact and not clogged.",
+  "After flying in dust or sand, tell maintenance so the filter can be inspected.",
+  "A gradual loss of power in flight in ice or dust may mean the filter is blocked and the alternate door has opened; follow the POH."
  ],
  "related": [
   "air_box",

@@ -15,37 +15,57 @@
   "أن يطبّق إجراءات التجنب عند الهبوط والإقلاع خلف طائرة أكبر.",
   "أن يميّز متى تقع مسؤولية الفصل عن الاضطراب على الطيار نفسه."
  ],
+ "objectives_en": [
+  "Explain how wingtip vortices are generated and when they are at their strongest.",
+  "Describe how vortices behave: how they sink, how they move near the ground, and the effect of a light wind on them.",
+  "Apply the avoidance procedures when landing and taking off behind a larger airplane.",
+  "Recognize when responsibility for wake turbulence separation falls on the pilot."
+ ],
  "summary_ar": "لماذا تترك كل طائرة خلفها دوامتين، ومتى تكونان أقوى، وكيف تنزلان وتتحركان مع الريح، وكيف تتجنبهما سيسنا 172S عند الهبوط والإقلاع خلف طائرة أكبر، ومتى يكون الفصل عنهما مسؤوليتك أنت.",
+ "summary_en": "Why every airplane leaves two vortices behind it, when they are strongest, how they sink and drift with the wind, how a Cessna 172S avoids them when landing and taking off behind a larger airplane, and when separation from them is your own responsibility.",
  "body": [
   {
    "type": "text",
    "heading": "هواء صافٍ يقلب طائرة",
-   "text": "تهبط بطائرتك 172S خلف طائرة ركاب هبطت قبلك بقليل. الهواء يبدو هادئاً تماماً، ثم فجأة يميل جناحك بقوة لا يكفي المقود لمقاومتها، وأنت على ارتفاع منخفض. هذا هو الاضطراب الناتج عن الأجنحة (Wake turbulence). لا تراه، لكنه قد يبقى في مكانه دقائق بعد مرور الطائرة. يشرحه PHAK في فصل عمليات المطار، وAIM في فصل سلامة الطيران."
+   "heading_en": "Clear air that can roll an airplane over",
+   "text": "تهبط بطائرتك 172S خلف طائرة ركاب هبطت قبلك بقليل. الهواء يبدو هادئاً تماماً، ثم فجأة يميل جناحك بقوة لا يكفي المقود لمقاومتها، وأنت على ارتفاع منخفض. هذا هو الاضطراب الناتج عن الأجنحة (Wake turbulence). لا تراه، لكنه قد يبقى في مكانه دقائق بعد مرور الطائرة. يشرحه PHAK في فصل عمليات المطار، وAIM في فصل سلامة الطيران.",
+   "text_en": "You are landing your 172S behind an airliner that landed shortly before you. The air seems completely calm, then suddenly your wing drops with a force the control wheel cannot counter, while you are at a low altitude. This is wake turbulence. You cannot see it, but it can stay in place for minutes after the airplane has passed. The PHAK explains it in its chapter on airport operations, and the AIM in its Safety of Flight chapter."
   },
   {
    "type": "text",
    "heading": "من أين تأتي الدوامات؟",
-   "text": "الجناح الذي يولد الرفع يكون الضغط تحته أعلى منه فوقه. عند طرفي الجناح يلتف الهواء من الأسفل إلى الأعلى، فتتكون خلف الطائرة دوامتان أسطوانيتان تدوران باتجاهين متعاكسين: دوامات أطراف الجناح (Wingtip vortices). الطائرة تولدها ما دامت تولد الرفع: من لحظة رفع الأنف للإقلاع حتى تلمس العجلة الأمامية الأرض بعد الهبوط.\n\nقوة الدوامات تعتمد على وزن الطائرة وسرعتها وشكل جناحها، وتكون في أقوى حالاتها حين تكون الطائرة ثقيلة، ونظيفة التهيئة بلا قلابات ولا عجلات ممدودة، وبطيئة. لذلك أخطرها ما تتركه طائرة كبيرة في الإقلاع والصعود والاقتراب."
+   "heading_en": "Where do the vortices come from?",
+   "text": "الجناح الذي يولد الرفع يكون الضغط تحته أعلى منه فوقه. عند طرفي الجناح يلتف الهواء من الأسفل إلى الأعلى، فتتكون خلف الطائرة دوامتان أسطوانيتان تدوران باتجاهين متعاكسين: دوامات أطراف الجناح (Wingtip vortices). الطائرة تولدها ما دامت تولد الرفع: من لحظة رفع الأنف للإقلاع حتى تلمس العجلة الأمامية الأرض بعد الهبوط.\n\nقوة الدوامات تعتمد على وزن الطائرة وسرعتها وشكل جناحها، وتكون في أقوى حالاتها حين تكون الطائرة ثقيلة، ونظيفة التهيئة بلا قلابات ولا عجلات ممدودة، وبطيئة. لذلك أخطرها ما تتركه طائرة كبيرة في الإقلاع والصعود والاقتراب.",
+   "text_en": "A wing that produces lift has higher pressure below it than above it. At the wingtips the air curls around from below the wing to above it, so two cylindrical vortices rotating in opposite directions form behind the airplane: the wingtip vortices. An airplane generates them as long as it produces lift: from rotation on takeoff until the nosewheel touches the ground after landing.\n\nThe strength of the vortices depends on the airplane's weight, speed and wing shape, and they are strongest when the airplane is heavy, in a clean configuration with flaps and gear retracted, and slow. That is why the most dangerous are those left by a large airplane during takeoff, climb and approach."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجناح وطرفاه، حيث يلتف الهواء من الأسفل إلى الأعلى فتتكون الدوامتان",
-   "parts": ["wing", "wingtip"],
+   "label_en": "Show on the airplane: the wing and its two tips, where the air curls from below the wing to above it and forms the two vortices",
+   "parts": [
+    "wing",
+    "wingtip"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "كيف تتصرف الدوامات؟",
-   "text": "تنزل الدوامات تدريجياً تحت مسار الطائرة التي ولّدتها، ثم يبطؤ نزولها وتضعف مع الوقت والمسافة. والهواء المضطرب يفككها أسرع، أما الهواء الساكن فيبقيها مدة أطول.\n\nقرب الأرض تتحرك الدوامتان إلى الجانبين بعيداً عن المدرج. لكن الريح تغيّر ذلك: ريح جانبية خفيفة قد توقف الدوامة التي في جهة الريح فوق منطقة الملامسة، وتدفع الأخرى نحو مدرج مجاور. والريح الخلفية قد تحمل الدوامات إلى الأمام نحو منطقة ملامستك. ويذكر AIM أن الريح الخلفية الخفيفة المائلة تتطلب أقصى الحذر."
+   "heading_en": "How do the vortices behave?",
+   "text": "تنزل الدوامات تدريجياً تحت مسار الطائرة التي ولّدتها، ثم يبطؤ نزولها وتضعف مع الوقت والمسافة. والهواء المضطرب يفككها أسرع، أما الهواء الساكن فيبقيها مدة أطول.\n\nقرب الأرض تتحرك الدوامتان إلى الجانبين بعيداً عن المدرج. لكن الريح تغيّر ذلك: ريح جانبية خفيفة قد توقف الدوامة التي في جهة الريح فوق منطقة الملامسة، وتدفع الأخرى نحو مدرج مجاور. والريح الخلفية قد تحمل الدوامات إلى الأمام نحو منطقة ملامستك. ويذكر AIM أن الريح الخلفية الخفيفة المائلة تتطلب أقصى الحذر.",
+   "text_en": "The vortices sink gradually below the flight path of the airplane that generated them, then their descent slows and they weaken with time and distance. Turbulent air breaks them up faster, while calm air keeps them around longer.\n\nNear the ground, the two vortices move outward to the sides, away from the runway. But the wind changes that: a light crosswind may hold the upwind vortex over the touchdown zone and push the other one toward an adjacent runway. A tailwind may carry the vortices forward toward your touchdown zone. The AIM notes that a light quartering tailwind requires maximum caution."
   },
   {
    "type": "text",
    "heading": "ماذا يحدث لطائرة تدخل دوامة؟",
-   "text": "الخطر الأكبر الدوران المستحث (Induced roll): الدوامة تفرض على طائرتك ميلاناً قد يفوق قدرة الجنيحين على مقاومته، خاصة في طائرة صغيرة جناحها أقصر من قطر الدوامة. وقرب الأرض في الاقتراب أو بعد الإقلاع لا يبقى ارتفاع كافٍ للخروج من هذا الوضع. لذلك القاعدة في الاضطراب الناتج عن الأجنحة هي التجنب، لا الاعتماد على مهارة الخروج منه."
+   "heading_en": "What happens to an airplane that enters a vortex?",
+   "text": "الخطر الأكبر الدوران المستحث (Induced roll): الدوامة تفرض على طائرتك ميلاناً قد يفوق قدرة الجنيحين على مقاومته، خاصة في طائرة صغيرة جناحها أقصر من قطر الدوامة. وقرب الأرض في الاقتراب أو بعد الإقلاع لا يبقى ارتفاع كافٍ للخروج من هذا الوضع. لذلك القاعدة في الاضطراب الناتج عن الأجنحة هي التجنب، لا الاعتماد على مهارة الخروج منه.",
+   "text_en": "The greatest danger is vortex-induced roll: the vortex imposes a bank on your airplane that may exceed the ability of the ailerons to counter it, especially in a small airplane whose wingspan is shorter than the diameter of the vortex. Close to the ground, on the approach or after takeoff, there is not enough altitude left to recover from this situation. That is why the rule for wake turbulence is avoidance, not reliance on the skill to recover from it."
   },
   {
    "type": "steps",
    "title": "إجراءات التجنب (مكيّفة من AIM)",
+   "title_en": "Avoidance procedures (adapted from the AIM)",
    "items": [
     "تهبط خلف طائرة أكبر هبطت على المدرج نفسه: ابقَ على مسار اقترابها أو فوقه، ولاحظ نقطة ملامستها، والمس الأرض بعدها.",
     "تهبط على مدرج يتقاطع مع مسارها: اعبر فوق مسار طيرانها.",
@@ -53,45 +73,69 @@
     "تقلع خلف طائرة أكبر أقلعت من المدرج نفسه: ارفع الأنف قبل نقطة رفع أنفها، واصعد فوق مسار صعودها حتى تنعطف بعيداً عنه، وتجنب اتجاهات تعبر تحته وخلفه.",
     "بعد اقتراب منخفض أو لمس وإقلاع لطائرة كبيرة: انتظر {{fact:wake.low_approach_interval}} على الأقل قبل أن تقلع أو تهبط.",
     "في الجو: تجنب الطيران تحت مسار طائرة كبيرة وخلفها، وإن رأيتها فوقك على مسارك نفسه فابتعد جانباً، ويفضل إلى جهة الريح."
+   ],
+   "items_en": [
+    "Landing behind a larger airplane that landed on the same runway: stay at or above its approach path, note its touchdown point, and touch down beyond it.",
+    "Landing on a runway that crosses its path: cross above its flight path.",
+    "Landing behind a larger airplane taking off from the same runway: note its rotation point, and touch down well before it.",
+    "Taking off behind a larger airplane that took off from the same runway: rotate before its rotation point, and climb above its climb path until you turn away from it, and avoid headings that would cross below and behind it.",
+    "After a low approach or a touch-and-go by a large airplane: wait at least {{fact:wake.low_approach_interval}} before you take off or land.",
+    "In flight: avoid flying below and behind a large airplane, and if you see one above you on your own track, move off to the side, preferably upwind."
    ]
   },
   {
    "type": "check",
    "q_ar": "طائرة ركاب كبيرة أقلعت للتو من المدرج الذي ستهبط عليه، ورأيت أين رفعت أنفها. أين تخطط للملامسة؟",
-   "a_ar": "قبل نقطة رفع أنفها بمسافة جيدة، لأن دواماتها تبدأ من تلك النقطة، والجزء الذي قبلها خالٍ منها."
+   "q_en": "A large airliner has just taken off from the runway you are going to land on, and you saw where it rotated. Where do you plan to touch down?",
+   "a_ar": "قبل نقطة رفع أنفها بمسافة جيدة، لأن دواماتها تبدأ من تلك النقطة، والجزء الذي قبلها خالٍ منها.",
+   "a_en": "Well before its rotation point, because its vortices begin at that point, and the part of the runway before it is free of them."
   },
   {
    "type": "text",
    "heading": "المراقبة الجوية ومسؤوليتك",
-   "text": "تطبق المراقبة فواصل للاضطراب في حالات معينة، وقد تنبهك بعبارة تحذير من الاضطراب. لكن يذكر AIM أن الطيار حين يقبل معلومات عن طائرة أمامه، أو تعليمات بأن يتبعها، أو تصريح اقتراب بصري، يتحمل هو مسؤولية الفصل عن اضطرابها. فإن رأيت أن المسافة لا تكفي فاطلب مزيداً منها، أو مداراً إضافياً، أو أعد المحاولة."
+   "heading_en": "ATC and your responsibility",
+   "text": "تطبق المراقبة فواصل للاضطراب في حالات معينة، وقد تنبهك بعبارة تحذير من الاضطراب. لكن يذكر AIM أن الطيار حين يقبل معلومات عن طائرة أمامه، أو تعليمات بأن يتبعها، أو تصريح اقتراب بصري، يتحمل هو مسؤولية الفصل عن اضطرابها. فإن رأيت أن المسافة لا تكفي فاطلب مزيداً منها، أو مداراً إضافياً، أو أعد المحاولة.",
+   "text_en": "ATC applies wake turbulence separation in certain cases, and may alert you with a wake turbulence caution. But the AIM notes that when a pilot accepts traffic information about an airplane ahead, instructions to follow it, or a visual approach clearance, the pilot takes on responsibility for wake turbulence separation. If you judge that the spacing is not enough, ask for more spacing or for an extra orbit, or go around."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "على الأرض أيضاً",
-   "text": "خلف محرك نفاث أو مروحة يعمل على الأرض تيار هواء قوي، هو نفث المحركات (Jet blast)، قد يقلب طائرة خفيفة أو يرمي الحصى عليها. ابتعد عن مؤخرة الطائرات الكبيرة في الساحة والممرات، وانتبه أيضاً للمروحيات: الهواء الذي تدفعه إلى الأسفل وهي تحوم أو تدرج في الجو خطر على الطائرات الصغيرة القريبة."
+   "title_en": "On the ground too",
+   "text": "خلف محرك نفاث أو مروحة يعمل على الأرض تيار هواء قوي، هو نفث المحركات (Jet blast)، قد يقلب طائرة خفيفة أو يرمي الحصى عليها. ابتعد عن مؤخرة الطائرات الكبيرة في الساحة والممرات، وانتبه أيضاً للمروحيات: الهواء الذي تدفعه إلى الأسفل وهي تحوم أو تدرج في الجو خطر على الطائرات الصغيرة القريبة.",
+   "text_en": "Behind a jet engine or a propeller running on the ground there is a strong stream of air, known as jet blast or propeller wash, that can overturn a light airplane or throw gravel at it. Stay clear of the area behind large airplanes on the ramp and taxiways, and watch out for helicopters too: the air they push downward while hovering or air-taxiing is a hazard to small airplanes nearby."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الموقف الذي يكشف الميلان المفاجئ، وعجلة التحكم",
+   "label_en": "Show in the cockpit: the attitude indicator, which reveals a sudden bank, and the control wheel",
    "panel": "nxi",
-   "hotspots": ["attitude", "control_wheel"]
+   "hotspots": [
+    "attitude",
+    "control_wheel"
+   ]
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الهبوط قبل نقطة ملامسة الطائرة الكبيرة لاستعمال طول المدرج. والنزول تحت مسار اقترابها. والإقلاع مباشرة بعد طائرة كبيرة دون فاصل. والظن أن الهواء الهادئ آمن، مع أنه يبقي الدوامات أطول. ونسيان أن طائرتك 172S تولد دوامات أيضاً، تهم الطائرات الأخف منها كالشراعية والخفيفة جداً."
+   "heading_en": "Common mistakes",
+   "text": "الهبوط قبل نقطة ملامسة الطائرة الكبيرة لاستعمال طول المدرج. والنزول تحت مسار اقترابها. والإقلاع مباشرة بعد طائرة كبيرة دون فاصل. والظن أن الهواء الهادئ آمن، مع أنه يبقي الدوامات أطول. ونسيان أن طائرتك 172S تولد دوامات أيضاً، تهم الطائرات الأخف منها كالشراعية والخفيفة جداً.",
+   "text_en": "Landing before the large airplane's touchdown point to use more of the runway. Descending below its approach path. Taking off right after a large airplane without any spacing. Assuming calm air is safe, when in fact it keeps the vortices around longer. Forgetting that your 172S also generates vortices, which matter to aircraft lighter than it, such as gliders and very light aircraft."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "تصنيف الطائرات حسب الاضطراب الذي تولده والفواصل الزمنية والمسافات تختلف بين FAA وICAO وبين الدول. في العراق ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية."
+   "title_en": "Outside the United States",
+   "text": "تصنيف الطائرات حسب الاضطراب الذي تولده والفواصل الزمنية والمسافات تختلف بين FAA وICAO وبين الدول. في العراق ارجع إلى AIP العراق وتعليمات سلطة الطيران المدني العراقية.",
+   "text_en": "The wake turbulence categories of aircraft, and the time and distance separations, differ between the FAA and ICAO and from one country to another. In Iraq, refer to the Iraq AIP and the instructions of the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "كل جناح يولد رفعاً يترك دوامتين، وأقواهما من الطائرة الثقيلة النظيفة البطيئة. تنزلان تحت مسارها، وتتحركان مع الريح، وتبقيان أطول في الهواء الساكن. خلف طائرة أكبر: ابقَ فوق مسارها، والمس الأرض بعد ملامستها أو قبل نقطة رفع أنفها، واصعد فوق مسار صعودها، واترك فاصلاً كافياً. وحين تقبل أن تتبعها فالمسؤولية عليك."
+   "heading_en": "Summary",
+   "text": "كل جناح يولد رفعاً يترك دوامتين، وأقواهما من الطائرة الثقيلة النظيفة البطيئة. تنزلان تحت مسارها، وتتحركان مع الريح، وتبقيان أطول في الهواء الساكن. خلف طائرة أكبر: ابقَ فوق مسارها، والمس الأرض بعد ملامستها أو قبل نقطة رفع أنفها، واصعد فوق مسار صعودها، واترك فاصلاً كافياً. وحين تقبل أن تتبعها فالمسؤولية عليك.",
+   "text_en": "Every wing that produces lift leaves two vortices, and the strongest come from a heavy, clean, slow airplane. They sink below its path, drift with the wind, and last longer in calm air. Behind a larger airplane: stay above its path, touch down beyond its touchdown point or before its rotation point, climb above its climb path, and leave enough spacing. And once you accept an instruction to follow it, the responsibility is yours."
   }
  ],
  "key_terms": [
@@ -108,69 +152,124 @@
  "facts_used": [
   "wake.low_approach_interval"
  ],
- "parts": ["wing", "wingtip"],
- "cockpit": ["attitude", "control_wheel"],
+ "parts": [
+  "wing",
+  "wingtip"
+ ],
+ "cockpit": [
+  "attitude",
+  "control_wheel"
+ ],
  "quiz": [
   {
    "q_ar": "متى تكون دوامات أطراف الجناح للطائرة المولدة في أقوى حالاتها؟",
+   "q_en": "When are the wingtip vortices of the generating airplane at their strongest?",
    "choices_ar": [
     "حين تكون خفيفة وسريعة",
     "حين تكون قلاباتها وعجلاتها ممدودة على سرعة عالية",
     "حين تكون ثقيلة ونظيفة التهيئة وبطيئة",
     "حين تطير في هواء مضطرب"
    ],
+   "choices_en": [
+    "When it is light and fast",
+    "When its flaps and gear are extended at high speed",
+    "When it is heavy, in a clean configuration, and slow",
+    "When it is flying in turbulent air"
+   ],
    "answer": 2,
-   "explain_ar": "الطائرة الثقيلة البطيئة تحتاج زاوية هجوم كبيرة لتوليد رفع كبير، فتقوى الدوامات. والتهيئة النظيفة تجعلها أقوى، والهواء المضطرب يفككها أسرع لا يقويها."
+   "explain_ar": "الطائرة الثقيلة البطيئة تحتاج زاوية هجوم كبيرة لتوليد رفع كبير، فتقوى الدوامات. والتهيئة النظيفة تجعلها أقوى، والهواء المضطرب يفككها أسرع لا يقويها.",
+   "explain_en": "A heavy, slow airplane needs a high angle of attack to produce a lot of lift, so the vortices become stronger. A clean configuration makes them stronger, and turbulent air breaks them up faster rather than strengthening them."
   },
   {
    "q_ar": "تهبط خلف طائرة كبيرة هبطت للتو على المدرج نفسه. أين تخطط للملامسة؟",
+   "q_en": "You are landing behind a large airplane that has just landed on the same runway. Where do you plan to touch down?",
    "choices_ar": [
     "بعد نقطة ملامستها، مع البقاء على مسار اقترابها أو فوقه",
     "قبل نقطة ملامستها لتبتعد عنها",
     "عند نقطة ملامستها تماماً",
     "في أي مكان ما دام البرج صرح لك بالهبوط"
    ],
+   "choices_en": [
+    "Beyond its touchdown point, while staying at or above its approach path",
+    "Before its touchdown point, to stay away from it",
+    "Exactly at its touchdown point",
+    "Anywhere, as long as the tower has cleared you to land"
+   ],
    "answer": 0,
-   "explain_ar": "الطائرة التي تهبط تتوقف عن توليد الدوامات حين تلمس عجلتها الأمامية الأرض. مسارك فوق مسارها وملامستك بعد نقطتها يبقيانك فوق دواماتها النازلة."
+   "explain_ar": "الطائرة التي تهبط تتوقف عن توليد الدوامات حين تلمس عجلتها الأمامية الأرض. مسارك فوق مسارها وملامستك بعد نقطتها يبقيانك فوق دواماتها النازلة.",
+   "explain_en": "A landing airplane stops generating vortices when its nosewheel touches the ground. Flying above its path and touching down beyond its touchdown point keep you above its sinking vortices."
   },
   {
    "q_ar": "تقلع خلف طائرة كبيرة أقلعت من المدرج نفسه. ما الصحيح؟",
+   "q_en": "You are taking off behind a large airplane that took off from the same runway. Which is correct?",
    "choices_ar": [
     "ترفع الأنف بعد نقطة رفع أنفها لتكسب سرعة أكبر",
     "تصعد تحت مسارها مباشرة لتبقى في هواء هادئ",
     "تتبع مسارها نفسه بسرعة أقل",
     "ترفع الأنف قبل نقطة رفع أنفها وتصعد فوق مسار صعودها"
    ],
+   "choices_en": [
+    "Rotate after its rotation point to gain more speed",
+    "Climb directly below its path to stay in calm air",
+    "Follow its exact path at a lower speed",
+    "Rotate before its rotation point and climb above its climb path"
+   ],
    "answer": 3,
-   "explain_ar": "دواماتها تبدأ من نقطة رفع أنفها وتنزل تحت مسارها. الرفع قبل تلك النقطة والصعود فوق مسارها يبقيانك فوقها."
+   "explain_ar": "دواماتها تبدأ من نقطة رفع أنفها وتنزل تحت مسارها. الرفع قبل تلك النقطة والصعود فوق مسارها يبقيانك فوقها.",
+   "explain_en": "Its vortices begin at its rotation point and sink below its path. Rotating before that point and climbing above its path keep you above them."
   },
   {
    "q_ar": "ريح خلفية خفيفة مائلة، وطائرة كبيرة هبطت للتو. لماذا يتطلب هذا أقصى الحذر؟",
+   "q_en": "There is a light quartering tailwind, and a large airplane has just landed. Why does this require maximum caution?",
    "choices_ar": [
     "لأن الريح الخلفية تقوّي الدوامات",
     "لأن الريح قد تبقي الدوامة أو تحملها إلى منطقة الملامسة",
     "لأن الدوامات تصعد في الريح الخلفية",
     "لأن مثل هذه الريح تمنع الهبوط في كل الأحوال"
    ],
+   "choices_en": [
+    "Because a tailwind strengthens the vortices",
+    "Because the wind may hold a vortex in place or carry it into the touchdown zone",
+    "Because vortices rise in a tailwind",
+    "Because such a wind prohibits landing in all cases"
+   ],
    "answer": 1,
-   "explain_ar": "الدوامات قرب الأرض تتحرك إلى الجانبين، والريح الخفيفة قد توقف إحداها فوق المدرج، والريح الخلفية تحملها إلى الأمام نحو منطقة ملامستك."
+   "explain_ar": "الدوامات قرب الأرض تتحرك إلى الجانبين، والريح الخفيفة قد توقف إحداها فوق المدرج، والريح الخلفية تحملها إلى الأمام نحو منطقة ملامستك.",
+   "explain_en": "Near the ground, vortices move outward to the sides; a light wind may stop one of them over the runway, and a tailwind carries them forward toward your touchdown zone."
   },
   {
    "q_ar": "قبلت من البرج تعليمات بأن تتبع طائرة كبيرة في الاقتراب. على من تقع مسؤولية الفصل عن اضطراب أجنحتها؟",
+   "q_en": "You accepted instructions from the tower to follow a large airplane on the approach. Who is responsible for separation from its wake turbulence?",
    "choices_ar": [
     "على المراقب وحده",
     "على طيار الطائرة الكبيرة",
     "عليك أنت",
     "لا أحد، لأن الاقتراب بصري"
    ],
+   "choices_en": [
+    "The controller alone",
+    "The pilot of the large airplane",
+    "You",
+    "No one, because the approach is visual"
+   ],
    "answer": 2,
-   "explain_ar": "حسب AIM، قبول تعليمات المتابعة أو معلومات الحركة أو الاقتراب البصري يعني أنك تتحمل مسؤولية فاصل الاضطراب، فاطلب مسافة أكبر إن احتجت."
+   "explain_ar": "حسب AIM، قبول تعليمات المتابعة أو معلومات الحركة أو الاقتراب البصري يعني أنك تتحمل مسؤولية فاصل الاضطراب، فاطلب مسافة أكبر إن احتجت.",
+   "explain_en": "According to the AIM, accepting instructions to follow, traffic information or a visual approach means you take on responsibility for wake turbulence separation, so ask for more spacing if you need it."
   }
  ],
  "sources": [
-  {"id": "PHAK", "loc": "Chapter 14 (Airport Operations: wake turbulence, vortex generation, strength, behavior and avoidance)"},
-  {"id": "AIM", "loc": "Chapter 7, Section 4 (Wake Turbulence: vortex generation, strength, behavior, avoidance procedures, helicopters, pilot responsibility) (verify section; older editions put it in Section 3)"},
-  {"id": "AFH", "loc": "Chapter 9 (approaches and landings: wake turbulence) (verify)"}
+  {
+   "id": "PHAK",
+   "loc": "Chapter 14 (Airport Operations: wake turbulence, vortex generation, strength, behavior and avoidance)"
+  },
+  {
+   "id": "AIM",
+   "loc": "Chapter 7, Section 4 (Wake Turbulence: vortex generation, strength, behavior, avoidance procedures, helicopters, pilot responsibility) (verify section; older editions put it in Section 3)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 9 (approaches and landings: wake turbulence) (verify)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

@@ -15,36 +15,53 @@
   "أن يميّز بين مناطق الضغط المرتفع والمنخفض وما يرافقها عادة من طقس.",
   "أن يطبّق ضبط مقياس الارتفاع ويشرح خطر الطيران من ضغط مرتفع إلى منخفض أو إلى هواء بارد دون تصحيح."
  ],
+ "objectives_en": [
+  "Describe the composition and layers of the atmosphere, and identify the layer in which most weather occurs.",
+  "Explain what atmospheric pressure and the standard atmosphere mean, and why station pressure is corrected to sea level.",
+  "Distinguish between high- and low-pressure systems and the weather that usually comes with each.",
+  "Apply the altimeter setting, and explain the danger of flying from high to low pressure, or into cold air, without correction."
+ ],
  "summary_ar": "مما يتكون الغلاف الجوي وأين يحدث الطقس، وما الضغط الجوي والجو القياسي، وكيف تُرسم مناطق الضغط المرتفع والمنخفض، ولماذا يجب أن يضبط الطيار مقياس الارتفاع على ضغط المنطقة التي يطير فيها.",
+ "summary_en": "What the atmosphere is made of and where weather occurs, what atmospheric pressure and the standard atmosphere are, how high- and low-pressure systems are drawn, and why the pilot must set the altimeter to the pressure of the area being flown.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "تقلع من مطار ضغطه مرتفع، وتطير ساعة نحو منطقة منخفض جوي، ولا تحدّث ضغط مقياس الارتفاع. يبقى الرقم على الشاشة كما هو، لكن الطائرة في الحقيقة تنزل تدريجياً نحو الأرض. ليلاً أو فوق تلال، قد لا تكتشف ذلك إلا متأخراً.\n\nالطقس كله، من الريح إلى الغيوم، يبدأ من الحرارة والضغط. يشرح PHAK في الفصل الثاني عشر هذه الأسس، وهي ما تحتاجه لتفهم الدروس التالية عن الرياح والغيوم والعواصف."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تقلع من مطار ضغطه مرتفع، وتطير ساعة نحو منطقة منخفض جوي، ولا تحدّث ضغط مقياس الارتفاع. يبقى الرقم على الشاشة كما هو، لكن الطائرة في الحقيقة تنزل تدريجياً نحو الأرض. ليلاً أو فوق تلال، قد لا تكتشف ذلك إلا متأخراً.\n\nالطقس كله، من الريح إلى الغيوم، يبدأ من الحرارة والضغط. يشرح PHAK في الفصل الثاني عشر هذه الأسس، وهي ما تحتاجه لتفهم الدروس التالية عن الرياح والغيوم والعواصف.",
+   "text_en": "You take off from an airport under high pressure, fly for an hour toward a low-pressure area, and never update the altimeter setting. The number on the display stays the same, but the airplane is actually descending gradually toward the ground. At night or over hills, you may not discover this until it is too late.\n\nAll weather, from wind to clouds, starts with temperature and pressure. The PHAK explains these fundamentals in its twelfth chapter, and they are what you need to understand the following lessons on winds, clouds and storms."
   },
   {
    "type": "text",
    "heading": "تركيب الغلاف الجوي وطبقاته",
-   "text": "الهواء خليط من الغازات: نحو أربعة أخماسه نيتروجين، ونحو خمسه أكسجين، والباقي غازات أخرى قليلة. ويحمل الهواء كمية متغيرة من بخار الماء، وهي على قلتها سبب الغيوم والضباب والمطر والجليد.\n\nأقرب الطبقات إلى الأرض هي التروبوسفير (Troposphere)، وفيها يحدث معظم الطقس، وتنخفض الحرارة فيها عادة مع الارتفاع. سمكها ليس ثابتاً: أكبر فوق خط الاستواء وأصغر فوق القطبين، ويتغير مع الفصول. وحدّها الأعلى التروبوبوز (Tropopause)، حيث يتوقف انخفاض الحرارة تقريباً، وتتركز قربه الرياح القوية في الأعلى. فوقه الستراتوسفير، وهو أكثر استقراراً."
+   "heading_en": "Composition and layers of the atmosphere",
+   "text": "الهواء خليط من الغازات: نحو أربعة أخماسه نيتروجين، ونحو خمسه أكسجين، والباقي غازات أخرى قليلة. ويحمل الهواء كمية متغيرة من بخار الماء، وهي على قلتها سبب الغيوم والضباب والمطر والجليد.\n\nأقرب الطبقات إلى الأرض هي التروبوسفير (Troposphere)، وفيها يحدث معظم الطقس، وتنخفض الحرارة فيها عادة مع الارتفاع. سمكها ليس ثابتاً: أكبر فوق خط الاستواء وأصغر فوق القطبين، ويتغير مع الفصول. وحدّها الأعلى التروبوبوز (Tropopause)، حيث يتوقف انخفاض الحرارة تقريباً، وتتركز قربه الرياح القوية في الأعلى. فوقه الستراتوسفير، وهو أكثر استقراراً.",
+   "text_en": "Air is a mixture of gases: about four-fifths nitrogen, about one-fifth oxygen, and the rest small amounts of other gases. Air also carries a variable amount of water vapor, which, small as it is, is the cause of clouds, fog, rain and ice.\n\nThe layer closest to the earth is the troposphere. Most weather occurs in it, and its temperature usually decreases with altitude. Its thickness is not fixed: it is greater over the equator and smaller over the poles, and it changes with the seasons. Its upper boundary is the tropopause, where the temperature decrease almost stops, and the strong winds aloft are concentrated near it. Above it lies the stratosphere, which is more stable."
   },
   {
    "type": "text",
    "heading": "الضغط الجوي والجو القياسي",
-   "text": "الضغط الجوي (Atmospheric pressure) هو وزن عمود الهواء فوق نقطة ما. يُقاس بالبارومتر، وتستعمل الولايات المتحدة وحدة الإنش زئبق، بينما تستعمل معظم دول العالم ومنها العراق وحدة الهكتوباسكال.\n\nلكي تُقارن الطائرات وأداؤها وأجهزتها اتُّفق على الجو القياسي (Standard atmosphere): عند مستوى البحر حرارته {{fact:isa.sl_temp_c}}، وضغطه {{fact:isa.sl_press_inhg}} أو {{fact:isa.sl_press_hpa}}. وفي الطبقات المنخفضة ينخفض الضغط بنحو {{fact:isa.press_lapse}}، وتنخفض الحرارة بنحو {{fact:isa.temp_lapse}}.\n\nالجو الحقيقي نادراً ما يطابق القياسي. لذلك تُبنى عليه الأجهزة وجداول الأداء، ثم يصحّح الطيار للفرق: ضغط مختلف يغيّر قراءة مقياس الارتفاع، وحرارة مختلفة تغيّر الارتفاع الكثافي (Density altitude)."
+   "heading_en": "Atmospheric pressure and the standard atmosphere",
+   "text": "الضغط الجوي (Atmospheric pressure) هو وزن عمود الهواء فوق نقطة ما. يُقاس بالبارومتر، وتستعمل الولايات المتحدة وحدة الإنش زئبق، بينما تستعمل معظم دول العالم ومنها العراق وحدة الهكتوباسكال.\n\nلكي تُقارن الطائرات وأداؤها وأجهزتها اتُّفق على الجو القياسي (Standard atmosphere): عند مستوى البحر حرارته {{fact:isa.sl_temp_c}}، وضغطه {{fact:isa.sl_press_inhg}} أو {{fact:isa.sl_press_hpa}}. وفي الطبقات المنخفضة ينخفض الضغط بنحو {{fact:isa.press_lapse}}، وتنخفض الحرارة بنحو {{fact:isa.temp_lapse}}.\n\nالجو الحقيقي نادراً ما يطابق القياسي. لذلك تُبنى عليه الأجهزة وجداول الأداء، ثم يصحّح الطيار للفرق: ضغط مختلف يغيّر قراءة مقياس الارتفاع، وحرارة مختلفة تغيّر الارتفاع الكثافي (Density altitude).",
+   "text_en": "Atmospheric pressure is the weight of the column of air above a given point. It is measured with a barometer. The United States uses inches of mercury, while most countries of the world, Iraq among them, use hectopascals.\n\nSo that airplanes, their performance and their instruments can be compared, a standard atmosphere was agreed on: at sea level its temperature is {{fact:isa.sl_temp_c}} and its pressure is {{fact:isa.sl_press_inhg}} or {{fact:isa.sl_press_hpa}}. In the lower layers, pressure decreases by about {{fact:isa.press_lapse}}, and temperature decreases by about {{fact:isa.temp_lapse}}.\n\nThe real atmosphere rarely matches the standard one. That is why instruments and performance tables are built on the standard, and the pilot then corrects for the difference: a different pressure changes the altimeter reading, and a different temperature changes the density altitude."
   },
   {
    "type": "diagram",
    "diagram": "density_altitude",
-   "caption": "حين يختلف الضغط والحرارة عن الجو القياسي يختلف الارتفاع الذي تشعر به الطائرة عن ارتفاعها الحقيقي."
+   "caption": "حين يختلف الضغط والحرارة عن الجو القياسي يختلف الارتفاع الذي تشعر به الطائرة عن ارتفاعها الحقيقي.",
+   "caption_en": "When pressure and temperature differ from the standard atmosphere, the altitude the airplane senses differs from its true altitude."
   },
   {
    "type": "text",
    "heading": "ضغط المحطة والخرائط",
-   "text": "المطار المرتفع يقيس ضغطاً أقل من مطار على شاطئ البحر، حتى لو كان الطقس واحداً. لذلك يُحوَّل ضغط المحطة (Station pressure) حسابياً إلى ما يكون عليه عند مستوى البحر، فتصبح المقارنة بين المحطات ممكنة. وللتحويل صورتان متقاربتان لكنهما ليستا رقماً واحداً: ضغط مستوى البحر الذي تُرسم منه خطوط الضغط المتساوي على خرائط الطقس، وضغط ضبط مقياس الارتفاع (Altimeter setting، وفي ICAO اسمه QNH) المحسوب على افتراض الجو القياسي ليقرأ الجهاز ارتفاع المطار وهو على الأرض.\n\nعلى خرائط الطقس تُوصل النقاط المتساوية في الضغط بخطوط تسمى خطوط الضغط المتساوي (Isobars). منطقة الضغط المرتفع (High-pressure system) يهبط فيها الهواء ويدفأ، فيكون الطقس فيها عادة صحواً مع رؤية قد يحدّها الضباب الدخاني أو الغبار. ومنطقة الضغط المنخفض (Low-pressure system) يصعد فيها الهواء ويبرد، فتكثر فيها الغيوم والأمطار والطقس السيئ. وتقارب خطوط الضغط يعني فرقاً كبيراً في مسافة قصيرة، أي رياحاً قوية."
+   "heading_en": "Station pressure and weather charts",
+   "text": "المطار المرتفع يقيس ضغطاً أقل من مطار على شاطئ البحر، حتى لو كان الطقس واحداً. لذلك يُحوَّل ضغط المحطة (Station pressure) حسابياً إلى ما يكون عليه عند مستوى البحر، فتصبح المقارنة بين المحطات ممكنة. وللتحويل صورتان متقاربتان لكنهما ليستا رقماً واحداً: ضغط مستوى البحر الذي تُرسم منه خطوط الضغط المتساوي على خرائط الطقس، وضغط ضبط مقياس الارتفاع (Altimeter setting، وفي ICAO اسمه QNH) المحسوب على افتراض الجو القياسي ليقرأ الجهاز ارتفاع المطار وهو على الأرض.\n\nعلى خرائط الطقس تُوصل النقاط المتساوية في الضغط بخطوط تسمى خطوط الضغط المتساوي (Isobars). منطقة الضغط المرتفع (High-pressure system) يهبط فيها الهواء ويدفأ، فيكون الطقس فيها عادة صحواً مع رؤية قد يحدّها الضباب الدخاني أو الغبار. ومنطقة الضغط المنخفض (Low-pressure system) يصعد فيها الهواء ويبرد، فتكثر فيها الغيوم والأمطار والطقس السيئ. وتقارب خطوط الضغط يعني فرقاً كبيراً في مسافة قصيرة، أي رياحاً قوية.",
+   "text_en": "A high-elevation airport measures lower pressure than an airport on the seashore, even when the weather is the same. Station pressure is therefore converted mathematically to what it would be at sea level, which makes comparison between stations possible. The conversion comes in two similar forms that are not the same number: sea level pressure, from which the isobars on weather charts are drawn, and the altimeter setting (called QNH by ICAO), computed on the assumption of the standard atmosphere so that the instrument reads the airport elevation while on the ground.\n\nOn weather charts, points of equal pressure are connected by lines called isobars. In a high-pressure system the air descends and warms, so the weather is usually fair, with visibility that haze or dust may limit. In a low-pressure system the air rises and cools, so clouds, rain and bad weather are common. Closely spaced isobars mean a large pressure difference over a short distance, that is, strong winds."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: فتحة الضغط الساكن التي يقيس منها مقياس الارتفاع ضغط الهواء",
+   "label_en": "Show on the airplane: the static port from which the altimeter senses air pressure",
    "parts": [
     "pitot_static"
    ],
@@ -53,11 +70,14 @@
   {
    "type": "text",
    "heading": "الضغط ومقياس الارتفاع",
-   "text": "مقياس الارتفاع (Altimeter) جهاز ضغط في حقيقته: يحوّل الضغط الساكن (Static pressure) إلى ارتفاع على افتراض الجو القياسي. حين تضبط عليه ضغط المنطقة يعطيك ارتفاعاً قريباً من الحقيقي فوق مستوى البحر.\n\nإذا طرت من منطقة ضغط مرتفع إلى منخفض دون أن تحدّث الضبط، فسيقرأ الجهاز ارتفاعاً أعلى من الحقيقي، وتكون أقرب إلى الأرض مما تظن. والأمر نفسه في الهواء الأبرد من القياسي: الارتفاع الحقيقي (True altitude) أقل من المقروء. القاعدة التي يحفظها الطيارون: من الضغط المرتفع أو الحرارة المرتفعة إلى المنخفضة، انتبه لما تحتك.\n\nوعند ضبط الجهاز على الضغط القياسي يعرض الارتفاع الضغطي (Pressure altitude)، وهو ما تدخل به جداول الأداء وما تستعمله مستويات الطيران في الأعلى."
+   "heading_en": "Pressure and the altimeter",
+   "text": "مقياس الارتفاع (Altimeter) جهاز ضغط في حقيقته: يحوّل الضغط الساكن (Static pressure) إلى ارتفاع على افتراض الجو القياسي. حين تضبط عليه ضغط المنطقة يعطيك ارتفاعاً قريباً من الحقيقي فوق مستوى البحر.\n\nإذا طرت من منطقة ضغط مرتفع إلى منخفض دون أن تحدّث الضبط، فسيقرأ الجهاز ارتفاعاً أعلى من الحقيقي، وتكون أقرب إلى الأرض مما تظن. والأمر نفسه في الهواء الأبرد من القياسي: الارتفاع الحقيقي (True altitude) أقل من المقروء. القاعدة التي يحفظها الطيارون: من الضغط المرتفع أو الحرارة المرتفعة إلى المنخفضة، انتبه لما تحتك.\n\nوعند ضبط الجهاز على الضغط القياسي يعرض الارتفاع الضغطي (Pressure altitude)، وهو ما تدخل به جداول الأداء وما تستعمله مستويات الطيران في الأعلى.",
+   "text_en": "The altimeter is really a pressure instrument: it converts static pressure into altitude on the assumption of the standard atmosphere. When you set the local pressure on it, it gives you an altitude close to your true altitude above sea level.\n\nIf you fly from a high-pressure area into a low without updating the setting, the instrument will read higher than your true altitude, and you will be closer to the ground than you think. The same is true in air colder than standard: true altitude is lower than indicated. The rule pilots memorize: from high pressure or high temperature to low, look out below.\n\nWhen the instrument is set to standard pressure it displays pressure altitude, which is what you enter the performance tables with and what flight levels use higher up."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض ضغط الارتفاع وشريط الارتفاع",
+   "label_en": "Show in the cockpit: the altimeter pressure-setting knob and the altitude tape",
    "panel": "nxi",
    "hotspots": [
     "crs_baro",
@@ -67,6 +87,7 @@
   {
    "type": "cockpit",
    "label": "في اللوحة التقليدية: مقياس الارتفاع ونافذة ضبط الضغط",
+   "label_en": "On the conventional panel: the altimeter and its pressure-setting window",
    "panel": "classic",
    "hotspots": [
     "altimeter"
@@ -76,22 +97,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "حدّث الضبط دائماً",
-   "text": "اضبط مقياس الارتفاع قبل الإقلاع على ضغط المطار، وتأكد أنه يقرأ قريباً من ارتفاع المطار المنشور. وفي الطريق حدّثه من أقرب محطة أو من المراقبة الجوية. وانتبه لوحدة الضغط: الخلط بين الإنش زئبق والهكتوباسكال قد يعطي خطأً كبيراً جداً في الارتفاع."
+   "title_en": "Always update the setting",
+   "text": "اضبط مقياس الارتفاع قبل الإقلاع على ضغط المطار، وتأكد أنه يقرأ قريباً من ارتفاع المطار المنشور. وفي الطريق حدّثه من أقرب محطة أو من المراقبة الجوية. وانتبه لوحدة الضغط: الخلط بين الإنش زئبق والهكتوباسكال قد يعطي خطأً كبيراً جداً في الارتفاع.",
+   "text_en": "Before takeoff, set the altimeter to the airport pressure and make sure it reads close to the published field elevation. En route, update it from the nearest station or from air traffic control. And watch the pressure unit: confusing inches of mercury with hectopascals can produce a very large altitude error."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "نسيان تحديث الضبط في رحلة طويلة. واعتبار ضغط المحطة هو ضغط الضبط. والخلط بين وحدتي الضغط عند الطيران في بلد آخر. والاعتقاد أن الجو القياسي هو طقس اليوم. ونسيان أن الهواء البارد جداً يجعل الطائرة أخفض مما يقرأ الجهاز."
+   "heading_en": "Common mistakes",
+   "text": "نسيان تحديث الضبط في رحلة طويلة. واعتبار ضغط المحطة هو ضغط الضبط. والخلط بين وحدتي الضغط عند الطيران في بلد آخر. والاعتقاد أن الجو القياسي هو طقس اليوم. ونسيان أن الهواء البارد جداً يجعل الطائرة أخفض مما يقرأ الجهاز.",
+   "text_en": "Forgetting to update the setting on a long flight. Taking station pressure to be the altimeter setting. Mixing up the two pressure units when flying in another country. Believing that the standard atmosphere is today's weather. Forgetting that very cold air puts the airplane lower than the instrument reads."
   },
   {
    "type": "check",
    "q_ar": "تطير نحو منطقة ضغط منخفض ولم تغيّر ضبط مقياس الارتفاع منذ الإقلاع. هل أنت أعلى أم أخفض مما يقرؤه الجهاز؟",
-   "a_ar": "أخفض. الضغط الخارجي ينخفض، والجهاز المضبوط على الضغط القديم يفسر ذلك ارتفاعاً، فيقرأ أعلى من الحقيقي."
+   "q_en": "You are flying toward a low-pressure area and have not changed the altimeter setting since takeoff. Are you higher or lower than the instrument reads?",
+   "a_ar": "أخفض. الضغط الخارجي ينخفض، والجهاز المضبوط على الضغط القديم يفسر ذلك ارتفاعاً، فيقرأ أعلى من الحقيقي.",
+   "a_en": "Lower. The outside pressure is falling, and the instrument, still set to the old pressure, interprets that as a gain in altitude, so it reads higher than your true altitude."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "معظم الطقس في التروبوسفير، والضغط وزن الهواء فوقك. الجو القياسي مرجع للأجهزة والجداول لا وصف لطقس اليوم. الضغط يُصحَّح إلى مستوى البحر ليُقارن، والمرتفع يرافقه غالباً طقس هادئ والمنخفض طقس سيئ. ومقياس الارتفاع يحتاج ضبطاً محدثاً، وإلا كنت أخفض مما تظن."
+   "heading_en": "Summary",
+   "text": "معظم الطقس في التروبوسفير، والضغط وزن الهواء فوقك. الجو القياسي مرجع للأجهزة والجداول لا وصف لطقس اليوم. الضغط يُصحَّح إلى مستوى البحر ليُقارن، والمرتفع يرافقه غالباً طقس هادئ والمنخفض طقس سيئ. ومقياس الارتفاع يحتاج ضبطاً محدثاً، وإلا كنت أخفض مما تظن.",
+   "text_en": "Most weather is in the troposphere, and pressure is the weight of the air above you. The standard atmosphere is a reference for instruments and tables, not a description of today's weather. Pressure is corrected to sea level so it can be compared; high pressure usually brings calm weather and low pressure bad weather. And the altimeter needs an up-to-date setting, or you will be lower than you think."
   }
  ],
  "key_terms": [
@@ -128,58 +157,98 @@
  "quiz": [
   {
    "q_ar": "في أي طبقة من الغلاف الجوي يحدث معظم الطقس الذي يهم طيار سيسنا 172؟",
+   "q_en": "In which layer of the atmosphere does most of the weather that matters to a Cessna 172 pilot occur?",
    "choices_ar": [
     "الستراتوسفير",
     "التروبوسفير",
     "فوق التروبوبوز مباشرة",
     "في طبقة رقيقة عند سطح الأرض فقط"
    ],
+   "choices_en": [
+    "The stratosphere",
+    "The troposphere",
+    "Just above the tropopause",
+    "Only in a thin layer at the earth's surface"
+   ],
    "answer": 1,
-   "explain_ar": "التروبوسفير هي الطبقة السفلى، وفيها معظم بخار الماء والحركة الرأسية للهواء، ولذلك فيها معظم الغيوم والأمطار والعواصف."
+   "explain_ar": "التروبوسفير هي الطبقة السفلى، وفيها معظم بخار الماء والحركة الرأسية للهواء، ولذلك فيها معظم الغيوم والأمطار والعواصف.",
+   "explain_en": "The troposphere is the lowest layer. It holds most of the water vapor and the vertical movement of air, and therefore most of the clouds, rain and storms."
   },
   {
    "q_ar": "لماذا يُحوَّل ضغط المحطة إلى ما يقابله عند مستوى البحر؟",
+   "q_en": "Why is station pressure converted to its sea-level equivalent?",
    "choices_ar": [
     "لأن الطائرات لا تطير فوق مستوى البحر",
     "لأن البارومتر لا يعمل في المطارات المرتفعة",
     "لكي تُقارن المحطات ذات الارتفاعات المختلفة، ويُعطى للطيار ضبط يقرأ به ارتفاعه فوق مستوى البحر",
     "لأن الجو القياسي يُمنع استعماله في المطارات"
    ],
+   "choices_en": [
+    "Because airplanes do not fly above sea level",
+    "Because the barometer does not work at high-elevation airports",
+    "So that stations at different elevations can be compared, and the pilot can be given a setting with which to read altitude above sea level",
+    "Because the standard atmosphere may not be used at airports"
+   ],
    "answer": 2,
-   "explain_ar": "المطار المرتفع يقيس دائماً ضغطاً أقل. التصحيح إلى مستوى البحر يلغي أثر ارتفاع المحطة، فتظهر مناطق الضغط الحقيقية. ومن التحويل نفسه بطريقة الجو القياسي يأتي ضغط ضبط مقياس الارتفاع."
+   "explain_ar": "المطار المرتفع يقيس دائماً ضغطاً أقل. التصحيح إلى مستوى البحر يلغي أثر ارتفاع المحطة، فتظهر مناطق الضغط الحقيقية. ومن التحويل نفسه بطريقة الجو القياسي يأتي ضغط ضبط مقياس الارتفاع.",
+   "explain_en": "A high-elevation airport always measures lower pressure. Correcting to sea level removes the effect of the station's elevation, so the real pressure systems show up. The same conversion, done using the standard atmosphere, gives the altimeter setting."
   },
   {
    "q_ar": "أي وصف يناسب منطقة الضغط المنخفض عادة؟",
+   "q_en": "Which description usually fits a low-pressure system?",
    "choices_ar": [
     "هواء صاعد يبرد، فتكثر الغيوم والأمطار",
     "هواء هابط يدفأ، فيكون الجو صحواً",
     "رياح منعدمة دائماً",
     "حرارة أعلى من القياسي دائماً"
    ],
+   "choices_en": [
+    "Rising air that cools, so clouds and rain are common",
+    "Descending air that warms, so the weather is fair",
+    "Winds that are always calm",
+    "Temperatures that are always above standard"
+   ],
    "answer": 0,
-   "explain_ar": "في المنخفض يتجمع الهواء ويصعد، والهواء الصاعد يبرد فيتكاثف بخاره. أما الهبوط والصحو فصفة المرتفع."
+   "explain_ar": "في المنخفض يتجمع الهواء ويصعد، والهواء الصاعد يبرد فيتكاثف بخاره. أما الهبوط والصحو فصفة المرتفع.",
+   "explain_en": "In a low, air converges and rises, and rising air cools so that its water vapor condenses. Descending air and fair weather are features of a high."
   },
   {
    "q_ar": "تطير في هواء أبرد كثيراً من الجو القياسي، ومقياس الارتفاع مضبوط على ضغط المنطقة الصحيح. ما الصحيح؟",
+   "q_en": "You are flying in air much colder than the standard atmosphere, with the altimeter set to the correct local pressure. Which statement is true?",
    "choices_ar": [
     "الارتفاع الحقيقي يساوي المقروء تماماً لأن الضبط صحيح",
     "الارتفاع الحقيقي أعلى من المقروء",
     "الجهاز يتوقف عن العمل في البرد",
     "الارتفاع الحقيقي أقل من المقروء، فالطائرة أقرب إلى الأرض"
    ],
+   "choices_en": [
+    "True altitude equals indicated altitude exactly, because the setting is correct",
+    "True altitude is higher than indicated",
+    "The instrument stops working in the cold",
+    "True altitude is lower than indicated, so the airplane is closer to the ground"
+   ],
    "answer": 3,
-   "explain_ar": "الضبط يصحّح للضغط فقط. الهواء البارد أكثف، فتنضغط مستويات الضغط نحو الأرض، ويقرأ الجهاز أعلى من الحقيقة."
+   "explain_ar": "الضبط يصحّح للضغط فقط. الهواء البارد أكثف، فتنضغط مستويات الضغط نحو الأرض، ويقرأ الجهاز أعلى من الحقيقة.",
+   "explain_en": "The setting corrects for pressure only. Cold air is denser, so the pressure levels are squeezed toward the ground, and the instrument reads higher than reality."
   },
   {
    "q_ar": "ما الارتفاع الذي يعرضه مقياس الارتفاع حين تضبطه على الضغط القياسي؟",
+   "q_en": "What altitude does the altimeter display when you set it to standard pressure?",
    "choices_ar": [
     "الارتفاع الحقيقي",
     "الارتفاع المطلق فوق الأرض",
     "الارتفاع الضغطي",
     "الارتفاع الكثافي"
    ],
+   "choices_en": [
+    "True altitude",
+    "Absolute altitude above the ground",
+    "Pressure altitude",
+    "Density altitude"
+   ],
    "answer": 2,
-   "explain_ar": "الارتفاع الضغطي هو ما يقرؤه الجهاز مضبوطاً على ضغط الجو القياسي عند مستوى البحر، وتدخل به جداول الأداء. أما الارتفاع الكثافي فيحتاج تصحيحاً للحرارة أيضاً."
+   "explain_ar": "الارتفاع الضغطي هو ما يقرؤه الجهاز مضبوطاً على ضغط الجو القياسي عند مستوى البحر، وتدخل به جداول الأداء. أما الارتفاع الكثافي فيحتاج تصحيحاً للحرارة أيضاً.",
+   "explain_en": "Pressure altitude is what the instrument reads when set to the standard-atmosphere sea-level pressure, and it is what you enter the performance tables with. Density altitude also needs a correction for temperature."
   }
  ],
  "sources": [

@@ -18,31 +18,46 @@
   "أن يذكر القدرة المقنّنة ودورات التشغيل الثابت من دليل المعلومات، ويشرح ما تدل عليه.",
   "أن يربط أقسام المحرك وأنظمته بفصول ATA ووثائق الصانع التي سيعمل بها."
  ],
+ "objectives_en": [
+  "Explain the model designation of the 172S engine and tell the full model apart from the family name.",
+  "Describe the general configuration of the engine: opposed cylinders, air cooling, direct propeller drive, fuel injection, a wet sump and dual ignition.",
+  "State the rated power and the static RPM from the Information Manual and explain what they indicate.",
+  "Relate the sections and systems of the engine to the ATA chapters and to the manufacturer's documents you will work with."
+ ],
  "summary_ar": "نظرة عامة على محرك سيسنا 172S: معنى اسم الطراز، والتشكيل العام بأسطواناته المتقابلة وحقن الوقود والإشعال المزدوج، والقدرة والدورات من دليل المعلومات، وأقسام المحرك وفصول ATA، ووثائق الصانع التي يبدأ منها المهندس.",
+ "summary_en": "An overview of the Cessna 172S engine: what its model designation means, its general configuration with opposed cylinders, fuel injection and dual ignition, its power and RPM from the Information Manual, the engine sections and their ATA chapters, and the manufacturer's documents the engineer starts from.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا نبدأ من الصورة الكاملة؟",
-   "text": "طُلب من فني جديد أن يفحص شمعات الأسطوانة الثالثة، ففك أسلاك أسطوانة أخرى لأنه رقّم الأسطوانات كما تعلّم على محرك من صانع آخر. قبل أن تفتح غطاء المحرك في الهنجر يجب أن تعرف ما الذي ستجده: أي طراز هذا، وكيف تُرتّب أجزاؤه، وأي وثيقة تحكم كل جزء. هذا الدرس يرسم الصورة الكاملة للمحرك المكبسي (Reciprocating engine, ATA 72) في 172S، والدروس التالية تفتح أقسامه واحداً واحداً."
+   "heading_en": "Why start with the whole picture?",
+   "text": "طُلب من فني جديد أن يفحص شمعات الأسطوانة الثالثة، ففك أسلاك أسطوانة أخرى لأنه رقّم الأسطوانات كما تعلّم على محرك من صانع آخر. قبل أن تفتح غطاء المحرك في الهنجر يجب أن تعرف ما الذي ستجده: أي طراز هذا، وكيف تُرتّب أجزاؤه، وأي وثيقة تحكم كل جزء. هذا الدرس يرسم الصورة الكاملة للمحرك المكبسي (Reciprocating engine, ATA 72) في 172S، والدروس التالية تفتح أقسامه واحداً واحداً.",
+   "text_en": "A new technician was asked to inspect the spark plugs of the third cylinder, and he disconnected the leads of a different cylinder because he numbered the cylinders the way he had learned on an engine from another manufacturer. Before you open the cowling in the hangar, you must know what you will find: which model this is, how its parts are arranged, and which document governs each part. This lesson draws the whole picture of the reciprocating engine (ATA 72) in the 172S, and the lessons that follow open its sections one by one."
   },
   {
    "type": "text",
    "heading": "ماذا يعني الاسم؟",
-   "text": "طراز محرك 172S حسب دليل المعلومات {{fact:engine.model}}. في تسمية لايكومنغ يدل حرف I على حقن الوقود (Fuel injection) بدل الكاربوريتر، ويدل حرف O على أن الأسطوانات متقابلة أفقياً، والرقم بعدهما يقارب سعة المحرك، وهي حسب دليل المعلومات {{fact:engine.displacement}}. أما الحروف والأرقام في آخر الاسم فتميّز تشكيلاً محدداً من الملحقات والخصائص، وتفاصيلها في وثائق الصانع.\n\nللمحرك شهادة نوع مستقلة عن شهادة الطائرة، وصحيفة بياناتها حسب بحث سابق قيد التحقق {{fact:engine.tcds}}. فلا تعامل كل محرك يحمل الاسم IO-360 كأنه المحرك نفسه: الطراز الكامل والرقم التسلسلي هما ما تعتمد عليه الحدود والقطع والنشرات."
+   "heading_en": "What does the name mean?",
+   "text": "طراز محرك 172S حسب دليل المعلومات {{fact:engine.model}}. في تسمية لايكومنغ يدل حرف I على حقن الوقود (Fuel injection) بدل الكاربوريتر، ويدل حرف O على أن الأسطوانات متقابلة أفقياً، والرقم بعدهما يقارب سعة المحرك، وهي حسب دليل المعلومات {{fact:engine.displacement}}. أما الحروف والأرقام في آخر الاسم فتميّز تشكيلاً محدداً من الملحقات والخصائص، وتفاصيلها في وثائق الصانع.\n\nللمحرك شهادة نوع مستقلة عن شهادة الطائرة، وصحيفة بياناتها حسب بحث سابق قيد التحقق {{fact:engine.tcds}}. فلا تعامل كل محرك يحمل الاسم IO-360 كأنه المحرك نفسه: الطراز الكامل والرقم التسلسلي هما ما تعتمد عليه الحدود والقطع والنشرات.",
+   "text_en": "According to the Information Manual, the 172S engine model is {{fact:engine.model}}. In Lycoming's designation system, the letter I stands for fuel injection instead of a carburetor, the letter O means that the cylinders are horizontally opposed, and the number after them approximates the engine's displacement, which according to the Information Manual is {{fact:engine.displacement}}. The letters and numbers at the end of the name identify a specific configuration of accessories and features; their details are in the manufacturer's documents.\n\nThe engine has its own type certificate, separate from the airplane's, and according to earlier research that is still being verified its data sheet is {{fact:engine.tcds}}. So do not treat every engine named IO-360 as if it were the same engine: the full model and the serial number are what the limits, the parts and the bulletins depend on."
   },
   {
    "type": "text",
    "heading": "التشكيل العام",
-   "text": "هو محرك متقابل الأسطوانات أفقياً (Horizontally opposed engine)، يعمل بالدورة رباعية الأشواط (Four-stroke cycle, ATA 72)، فيه {{fact:engine.cylinders}} أسطوانات، اثنتان على كل جانب، يبرّدها الهواء بزعانف على الأسطوانات وحواجز توجّه الهواء حولها. والمروحة مثبتة مباشرة على طرف عمود المرفق (Crankshaft, ATA 72) دون علبة تخفيض، فهو محرك مباشر الإدارة (Direct-drive engine, ATA 72): دورات المروحة هي دورات المحرك. قدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}.\n\nالتزييت بنظام الحوض الرطب (Wet sump)، وسعة الحوض {{fact:oil.sump}}. والإشعال مزدوج (Dual ignition, ATA 74): عدد المغانيط {{fact:ignition.magnetos}}، وعدد شمعات الإشعال في كل أسطوانة {{fact:ignition.plugs_per_cylinder}}، فإن تعطل نظام بقي الآخر. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فقد تجد في طائرة حديثة نظاماً مختلفاً عن المغناطيس."
+   "heading_en": "General configuration",
+   "text": "هو محرك متقابل الأسطوانات أفقياً (Horizontally opposed engine)، يعمل بالدورة رباعية الأشواط (Four-stroke cycle, ATA 72)، فيه {{fact:engine.cylinders}} أسطوانات، اثنتان على كل جانب، يبرّدها الهواء بزعانف على الأسطوانات وحواجز توجّه الهواء حولها. والمروحة مثبتة مباشرة على طرف عمود المرفق (Crankshaft, ATA 72) دون علبة تخفيض، فهو محرك مباشر الإدارة (Direct-drive engine, ATA 72): دورات المروحة هي دورات المحرك. قدرته المقنّنة في دليل المعلومات {{fact:engine.power}} عند {{fact:engine.power_rpm}}.\n\nالتزييت بنظام الحوض الرطب (Wet sump)، وسعة الحوض {{fact:oil.sump}}. والإشعال مزدوج (Dual ignition, ATA 74): عدد المغانيط {{fact:ignition.magnetos}}، وعدد شمعات الإشعال في كل أسطوانة {{fact:ignition.plugs_per_cylinder}}، فإن تعطل نظام بقي الآخر. وحسب بحث سابق قيد التحقق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فقد تجد في طائرة حديثة نظاماً مختلفاً عن المغناطيس.",
+   "text_en": "It is a horizontally opposed engine that works on the four-stroke cycle. It has {{fact:engine.cylinders}} cylinders, two on each side, cooled by air through fins on the cylinders and baffles that guide the air around them. The propeller is mounted directly on the end of the crankshaft with no reduction gearbox, so it is a direct-drive engine: propeller RPM is engine RPM. Its rated power in the Information Manual is {{fact:engine.power}} at {{fact:engine.power_rpm}}.\n\nLubrication is by a wet-sump system, and the sump capacity is {{fact:oil.sump}}. The ignition is dual (ATA 74): there are {{fact:ignition.magnetos}} magnetos and {{fact:ignition.plugs_per_cylinder}} spark plugs in each cylinder, so if one system fails the other remains. According to earlier research that is still being verified, dual electronic ignition has been standard on new Skyhawk airplanes since {{fact:eis.skyhawk_standard_year}}, so on a recent airplane you may find a system other than the magneto."
   },
   {
    "type": "diagram",
    "diagram": "engine_layout_io360",
-   "caption": "تشكيل المحرك: أسطوانات متقابلة حول علبة المرفق، والمروحة على طرف عمود المرفق، والملحقات في الخلف."
+   "caption": "تشكيل المحرك: أسطوانات متقابلة حول علبة المرفق، والمروحة على طرف عمود المرفق، والملحقات في الخلف.",
+   "caption_en": "Engine configuration: opposed cylinders around the crankcase, the propeller on the end of the crankshaft, and the accessories at the rear."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: المحرك وعلبة المرفق والأسطوانات والمروحة والمغانيط",
+   "label_en": "Show on the airplane: the engine, the crankcase, the cylinders, the propeller and the magnetos",
    "parts": [
     "engine_io360",
     "crankcase",
@@ -55,11 +70,14 @@
   {
    "type": "text",
    "heading": "الدورات: ماذا تقول لك؟",
-   "text": "يذكر دليل المعلومات أن دورات التشغيل الثابت (Static RPM, ATA 71) بكامل الخانق على الأرض تقع في المدى {{fact:engine.static_rpm}}. المروحة ثابتة الخطوة، فالدورات التي يبلغها المحرك بكامل الخانق والطائرة واقفة مقياس بسيط لقدرته. قراءة أقل من المدى تستحق البحث: مشكلة في المحرك نفسه كالانضغاط أو الإشعال أو الوقود، أو في المروحة، أو في أداة القياس. وفي الطيران لا تتجاوز الدورات الخط الأحمر {{fact:engine.tach_redline}}."
+   "heading_en": "RPM: what does it tell you?",
+   "text": "يذكر دليل المعلومات أن دورات التشغيل الثابت (Static RPM, ATA 71) بكامل الخانق على الأرض تقع في المدى {{fact:engine.static_rpm}}. المروحة ثابتة الخطوة، فالدورات التي يبلغها المحرك بكامل الخانق والطائرة واقفة مقياس بسيط لقدرته. قراءة أقل من المدى تستحق البحث: مشكلة في المحرك نفسه كالانضغاط أو الإشعال أو الوقود، أو في المروحة، أو في أداة القياس. وفي الطيران لا تتجاوز الدورات الخط الأحمر {{fact:engine.tach_redline}}.",
+   "text_en": "The Information Manual states that static RPM (ATA 71) at full throttle on the ground falls within {{fact:engine.static_rpm}}. The propeller is fixed-pitch, so the RPM the engine reaches at full throttle with the airplane standing still is a simple measure of its power. A reading below the range deserves investigation: a problem in the engine itself, such as compression, ignition or fuel, in the propeller, or in the measuring instrument. In flight, RPM must not exceed the red line of {{fact:engine.tach_redline}}."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط مؤشرات المحرك حيث تظهر الدورات وضغط الزيت وحرارته",
+   "label_en": "Show in the cockpit: the engine indication strip, where RPM, oil pressure and oil temperature appear",
    "panel": "nxi",
    "hotspots": [
     "eis_strip"
@@ -68,28 +86,38 @@
   {
    "type": "text",
    "heading": "الأقسام وفصول ATA",
-   "text": "يشرح كتاب محرك الطائرة في فصله الأول أجزاء المحرك المكبسي الرئيسية: علبة المرفق، وعمود المرفق، وأذرع التوصيل، والمكابس، والأسطوانات، والصمامات وآلية تشغيلها. ونربطها في هذه الوحدة بفصول ATA كما في كتالوج قطع بيرجس: علبة المرفق وعمود المرفق وعمود الكامات في ATA 72-20 (الدرس E065)، والأسطوانات والمكابس والحلقات والصمامات في ATA 72-30 (الدرس E066).\n\nوحول المحرك أنظمة لها فصولها: الوقود والحقن ATA 73، والإشعال ATA 74، والعادم ATA 78، والزيت ATA 79، والتشغيل ATA 80، والمروحة ATA 61، والغطاء والقاعدة ATA 71."
+   "heading_en": "Sections and ATA chapters",
+   "text": "يشرح كتاب محرك الطائرة في فصله الأول أجزاء المحرك المكبسي الرئيسية: علبة المرفق، وعمود المرفق، وأذرع التوصيل، والمكابس، والأسطوانات، والصمامات وآلية تشغيلها. ونربطها في هذه الوحدة بفصول ATA كما في كتالوج قطع بيرجس: علبة المرفق وعمود المرفق وعمود الكامات في ATA 72-20 (الدرس E065)، والأسطوانات والمكابس والحلقات والصمامات في ATA 72-30 (الدرس E066).\n\nوحول المحرك أنظمة لها فصولها: الوقود والحقن ATA 73، والإشعال ATA 74، والعادم ATA 78، والزيت ATA 79، والتشغيل ATA 80، والمروحة ATA 61، والغطاء والقاعدة ATA 71.",
+   "text_en": "The first chapter of the Powerplant Handbook explains the main parts of the reciprocating engine: the crankcase, the crankshaft, the connecting rods, the pistons, the cylinders, and the valves and their operating mechanism. In this module we relate them to ATA chapters as in the Birjis parts catalog: the crankcase, crankshaft and camshaft in ATA 72-20 (lesson E065), and the cylinders, pistons, rings and valves in ATA 72-30 (lesson E066).\n\nAround the engine are systems with their own chapters: fuel and injection ATA 73, ignition ATA 74, exhaust ATA 78, oil ATA 79, starting ATA 80, the propeller ATA 61, and the cowling and the engine mount ATA 71."
   },
   {
    "type": "text",
    "heading": "الترقيم والوثائق",
-   "text": "قبل أي عمل على أسطوانة بعينها تأكد من ترقيمها في وثائق لايكومنغ. وحسب ما نعرفه، وهو قيد التحقق، تبدأ لايكومنغ من الأسطوانة الأمامية اليمنى نظراً من مقعد الطيار، فتكون الأرقام الفردية على اليمين والزوجية على اليسار، وبعض الصانعين يرقّمون بطريقة أخرى.\n\nولكل محرك لوحة بيانات المحرك (Engine data plate, ATA 72) عليها الطراز والرقم التسلسلي، وسجل محرك خاص به. ووثائق الصانع تشمل دليل المشغل، ودليل العَمرة، وكتالوج القطع، وتعليمات الخدمة ونشراتها، وتجمع رسالة الخدمة SL114 قائمتها. والمدة الموصى بها بين العَمرات (TBO) منشورة في SI 1009، وحسب بحث سابق قيد التحقق هي {{fact:engine.tbo}} للمحرك الجديد أو المعاد بناؤه في المصنع وبشروط؛ التفاصيل في الدرس E017."
+   "heading_en": "Numbering and documents",
+   "text": "قبل أي عمل على أسطوانة بعينها تأكد من ترقيمها في وثائق لايكومنغ. وحسب ما نعرفه، وهو قيد التحقق، تبدأ لايكومنغ من الأسطوانة الأمامية اليمنى نظراً من مقعد الطيار، فتكون الأرقام الفردية على اليمين والزوجية على اليسار، وبعض الصانعين يرقّمون بطريقة أخرى.\n\nولكل محرك لوحة بيانات المحرك (Engine data plate, ATA 72) عليها الطراز والرقم التسلسلي، وسجل محرك خاص به. ووثائق الصانع تشمل دليل المشغل، ودليل العَمرة، وكتالوج القطع، وتعليمات الخدمة ونشراتها، وتجمع رسالة الخدمة SL114 قائمتها. والمدة الموصى بها بين العَمرات (TBO) منشورة في SI 1009، وحسب بحث سابق قيد التحقق هي {{fact:engine.tbo}} للمحرك الجديد أو المعاد بناؤه في المصنع وبشروط؛ التفاصيل في الدرس E017.",
+   "text_en": "Before any work on a particular cylinder, confirm its number in Lycoming's documents. As far as we know, and this is still being verified, Lycoming starts from the front right cylinder as seen from the pilot's seat, so the odd numbers are on the right and the even numbers on the left; some manufacturers number them another way.\n\nEach engine has an engine data plate showing its model and serial number, and its own engine logbook. The manufacturer's documents include the operator's manual, the overhaul manual, the parts catalog, and the service instructions and service bulletins, and Service Letter SL114 lists them. The recommended time between overhauls (TBO) is published in SI 1009, and according to earlier research that is still being verified it is {{fact:engine.tbo}} for a new or factory-rebuilt engine, subject to conditions; the details are in lesson E017."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المروحة جزء من المحرك",
-   "text": "المروحة مثبتة مباشرة على عمود المرفق، فأي حركة لها تحرك المكابس، وقد تُشعل الشمعات إن كان سلك تأريض المغناطيس مقطوعاً ولو كان المفتاح على OFF. اعتبر المروحة دائماً قادرة على الدوران، ولا تقف في قوسها. وأي ارتطام للمروحة بجسم صلب يمس المحرك من الداخل ويحتاج تقييماً حسب تعليمات الصانع. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة."
+   "title_en": "The propeller is part of the engine",
+   "text": "المروحة مثبتة مباشرة على عمود المرفق، فأي حركة لها تحرك المكابس، وقد تُشعل الشمعات إن كان سلك تأريض المغناطيس مقطوعاً ولو كان المفتاح على OFF. اعتبر المروحة دائماً قادرة على الدوران، ولا تقف في قوسها. وأي ارتطام للمروحة بجسم صلب يمس المحرك من الداخل ويحتاج تقييماً حسب تعليمات الصانع. هذا الدرس تعليمي؛ اتبع وثائق الصانع المعتمدة.",
+   "text_en": "The propeller is mounted directly on the crankshaft, so any movement of it moves the pistons, and it can fire the spark plugs if a magneto ground lead (P-lead) is broken, even with the switch OFF. Always treat the propeller as able to turn, and never stand in its arc. Any propeller strike on a solid object affects the engine internally and needs an evaluation according to the manufacturer's instructions. This lesson is for educational use; follow the manufacturer's approved documents."
   },
   {
    "type": "check",
    "q_ar": "زميل يقول إن كل محرك يحمل الاسم IO-360 يقبل القطع والنشرات نفسها. ما ردك؟",
-   "a_ar": "الاسم الأساسي يصف عائلة. الحروف في آخر الاسم تميّز تشكيلاً محدداً، والقطع والنشرات والحدود تعتمد على الطراز الكامل والرقم التسلسلي من لوحة بيانات المحرك وسجله، ثم على وثائق الصانع لهذا الطراز."
+   "q_en": "A colleague says that every engine named IO-360 accepts the same parts and bulletins. What is your answer?",
+   "a_ar": "الاسم الأساسي يصف عائلة. الحروف في آخر الاسم تميّز تشكيلاً محدداً، والقطع والنشرات والحدود تعتمد على الطراز الكامل والرقم التسلسلي من لوحة بيانات المحرك وسجله، ثم على وثائق الصانع لهذا الطراز.",
+   "a_en": "The basic name describes a family. The letters at the end of the name identify a specific configuration, and parts, bulletins and limits depend on the full model and the serial number from the engine data plate and the engine logbook, and then on the manufacturer's documents for that model."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "محرك 172S متقابل الأسطوانات، مبرّد بالهواء، مباشر الإدارة، بحقن وقود وحوض زيت رطب وإشعال مزدوج. قدرته ودوراته من دليل المعلومات، ودورات التشغيل الثابت مقياس بسيط لحالته. اعرف الطراز الكامل والرقم التسلسلي والترقيم، واعمل بوثائق لايكومنغ لكل قسم."
+   "heading_en": "Summary",
+   "text": "محرك 172S متقابل الأسطوانات، مبرّد بالهواء، مباشر الإدارة، بحقن وقود وحوض زيت رطب وإشعال مزدوج. قدرته ودوراته من دليل المعلومات، ودورات التشغيل الثابت مقياس بسيط لحالته. اعرف الطراز الكامل والرقم التسلسلي والترقيم، واعمل بوثائق لايكومنغ لكل قسم.",
+   "text_en": "The 172S engine is horizontally opposed, air-cooled and direct-drive, with fuel injection, a wet sump and dual ignition. Its power and RPM come from the Information Manual, and static RPM is a simple measure of its condition. Know the full model, the serial number and the cylinder numbering, and work from Lycoming's documents for each section."
   }
  ],
  "key_terms": [
@@ -138,39 +166,64 @@
  "quiz": [
   {
    "q_ar": "ماذا يعني الحرفان IO في اسم محرك 172S؟",
+   "q_en": "What do the letters IO in the name of the 172S engine mean?",
    "choices_ar": [
     "حقن الوقود وأسطوانات متقابلة أفقياً",
     "محرك داخلي مبرّد بالزيت",
     "شاحن توربيني وأسطوانات مائلة",
     "إشعال إلكتروني فقط بلا مغانيط"
    ],
+   "choices_en": [
+    "Fuel injection and horizontally opposed cylinders",
+    "An internal engine cooled by oil",
+    "A turbocharger and inclined cylinders",
+    "Electronic ignition only, with no magnetos"
+   ],
    "answer": 0,
-   "explain_ar": "في تسمية لايكومنغ يدل I على حقن الوقود وO على الأسطوانات المتقابلة أفقياً. المحرك مبرّد بالهواء وبلا شاحن."
+   "explain_ar": "في تسمية لايكومنغ يدل I على حقن الوقود وO على الأسطوانات المتقابلة أفقياً. المحرك مبرّد بالهواء وبلا شاحن.",
+   "explain_en": "In Lycoming's designation system, I stands for fuel injection and O for horizontally opposed cylinders. The engine is air-cooled and has no turbocharger."
   },
   {
    "q_ar": "لماذا تساوي دورات المروحة في 172S دورات المحرك؟",
+   "q_en": "Why is propeller RPM equal to engine RPM on the 172S?",
    "choices_ar": [
     "لأن المروحة ثابتة الخطوة",
     "لأن المروحة مثبتة مباشرة على عمود المرفق دون علبة تخفيض",
     "لأن عداد الدورات يقيس المروحة لا المحرك",
     "لأن المحرك رباعي الأشواط"
    ],
+   "choices_en": [
+    "Because the propeller is fixed-pitch",
+    "Because the propeller is mounted directly on the crankshaft with no reduction gearbox",
+    "Because the tachometer measures the propeller, not the engine",
+    "Because the engine is a four-stroke engine"
+   ],
    "answer": 1,
-   "explain_ar": "المحرك مباشر الإدارة: لا تروس تخفيض بين عمود المرفق والمروحة. كون المروحة ثابتة الخطوة أو المحرك رباعي الأشواط لا يحدد نسبة الدوران."
+   "explain_ar": "المحرك مباشر الإدارة: لا تروس تخفيض بين عمود المرفق والمروحة. كون المروحة ثابتة الخطوة أو المحرك رباعي الأشواط لا يحدد نسبة الدوران.",
+   "explain_en": "The engine is direct-drive: there are no reduction gears between the crankshaft and the propeller. A fixed-pitch propeller or a four-stroke engine does not determine the speed ratio."
   },
   {
    "q_ar": "دورات التشغيل الثابت بكامل الخانق على الأرض جاءت أقل من المدى في دليل المعلومات. ماذا تستنتج؟",
+   "q_en": "Static RPM at full throttle on the ground was below the range in the Information Manual. What do you conclude?",
    "choices_ar": [
     "أن المحرك في أفضل حالاته",
     "أن ذلك طبيعي لأن المروحة ثابتة الخطوة",
     "أن المحرك يحتاج عَمرة فوراً دون أي فحص آخر",
     "أن هناك مشكلة محتملة في المحرك أو المروحة أو القياس تستحق البحث"
    ],
+   "choices_en": [
+    "That the engine is in its best condition",
+    "That this is normal because the propeller is fixed-pitch",
+    "That the engine needs an overhaul immediately, without any other inspection",
+    "That there is a possible problem in the engine, the propeller or the measurement that deserves investigation"
+   ],
    "answer": 3,
-   "explain_ar": "المدى في الدليل مقياس للحالة. القراءة الأقل علامة تستحق البحث المنهجي، لا قراراً جاهزاً بالعَمرة ولا تجاهلاً."
+   "explain_ar": "المدى في الدليل مقياس للحالة. القراءة الأقل علامة تستحق البحث المنهجي، لا قراراً جاهزاً بالعَمرة ولا تجاهلاً.",
+   "explain_en": "The range in the manual is a measure of condition. A lower reading is a sign that deserves methodical investigation, not a ready-made decision to overhaul, and not something to ignore."
   },
   {
    "q_ar": "أي فصل ATA في هذه الوحدة يضم الأسطوانات والمكابس والحلقات والصمامات؟",
+   "q_en": "Which ATA chapter in this module covers the cylinders, pistons, rings and valves?",
    "choices_ar": [
     "ATA 72-20",
     "ATA 74",
@@ -178,18 +231,27 @@
     "ATA 61"
    ],
    "answer": 2,
-   "explain_ar": "حسب كتالوج قطع بيرجس: ATA 72-20 لعلبة المرفق وعمود المرفق وعمود الكامات، وATA 72-30 للأسطوانات وما فيها، وATA 74 للإشعال، وATA 61 للمروحة."
+   "explain_ar": "حسب كتالوج قطع بيرجس: ATA 72-20 لعلبة المرفق وعمود المرفق وعمود الكامات، وATA 72-30 للأسطوانات وما فيها، وATA 74 للإشعال، وATA 61 للمروحة.",
+   "explain_en": "According to the Birjis parts catalog: ATA 72-20 is for the crankcase, crankshaft and camshaft, ATA 72-30 for the cylinders and what they contain, ATA 74 for ignition, and ATA 61 for the propeller."
   },
   {
    "q_ar": "لماذا تقرأ لوحة بيانات المحرك قبل طلب قطعة أو تطبيق نشرة؟",
+   "q_en": "Why do you read the engine data plate before ordering a part or applying a bulletin?",
    "choices_ar": [
     "لأنها تحدد الطراز الكامل والرقم التسلسلي اللذين تعتمد عليهما قابلية التطبيق",
     "لأنها تبيّن الساعات المتبقية حتى العَمرة",
     "لأنها تحتوي عزوم الشد",
     "لأنها تغني عن سجل المحرك"
    ],
+   "choices_en": [
+    "Because it identifies the full model and the serial number on which applicability depends",
+    "Because it shows the hours remaining until overhaul",
+    "Because it contains the torque values",
+    "Because it replaces the engine logbook"
+   ],
    "answer": 0,
-   "explain_ar": "القطع والنشرات تنطبق حسب الطراز الكامل والرقم التسلسلي. الساعات والأعمال تأتي من سجل المحرك، والعزوم من دليل الصانع."
+   "explain_ar": "القطع والنشرات تنطبق حسب الطراز الكامل والرقم التسلسلي. الساعات والأعمال تأتي من سجل المحرك، والعزوم من دليل الصانع.",
+   "explain_en": "Parts and bulletins apply according to the full model and the serial number. Hours and work performed come from the engine logbook, and torque values from the manufacturer's manual."
   }
  ],
  "sources": [

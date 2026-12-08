@@ -21,21 +21,33 @@
   "أن يطبّق فحص قاعدة المحرك والعادم والخراطيم وغطاء المحرك في طائرة 172S.",
   "أن يميّز عناصر تشغيل المحرك بعد الفحص وقبل إعادة الطائرة للخدمة."
  ],
+ "objectives_en": [
+  "List the items of the engine and nacelle group in Appendix D of Part 43 and what is looked for in each item.",
+  "Explain how the engineer judges the internal condition of the engine without opening it: the differential compression test and the inspection of the screens and the oil filter.",
+  "Apply the inspection of the engine mount, the exhaust, the hoses and the cowling on a 172S.",
+  "Identify the items of the engine run after the inspection and before the aircraft is returned to service."
+ ],
  "summary_ar": "ما الذي تطلبه الفقرة (d) من الملحق D لفحص المحرك والكنّة في الفحص السنوي وفحص 100 ساعة، وكيف يطبّقه المهندس على محرك سيسنا 172S: التسربات، والقاعدة، والانضغاط، والمصافي، والعادم، والغطاء، والتشغيل بعد الفحص.",
+ "summary_en": "What paragraph (d) of Appendix D requires for inspecting the engine and nacelle in an annual or 100-hour inspection, and how the engineer applies it to the Cessna 172S engine: leaks, the mount, compression, screens, exhaust, cowling, and the engine run after the inspection.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا هذه المجموعة؟",
-   "text": "بقعة زيت صغيرة على الجهة السفلى من غطاء المحرك (Cowling, ATA 71) قد تأتي من حشوة غطاء أذرع متأرجحة تحتاج استبدالاً، وقد تأتي من شق في خط زيت. الحالة الأولى صيانة عادية، والثانية قد تُفرغ المحرك من زيته في الجو. التمييز بينهما هو عمل مجموعة المحرك والكنّة في الفحص السنوي (Annual inspection) وفحص 100 ساعة.\n\nفي 172S يقع كل ما يدفع الطائرة أمام الجدار الناري (Firewall, ATA 53): المحرك {{fact:engine.model}} بأسطواناته الأربع المتقابلة، وملحقاته، ونظام العادم، وما يحيط بها."
+   "heading_en": "Why this group?",
+   "text": "بقعة زيت صغيرة على الجهة السفلى من غطاء المحرك (Cowling, ATA 71) قد تأتي من حشوة غطاء أذرع متأرجحة تحتاج استبدالاً، وقد تأتي من شق في خط زيت. الحالة الأولى صيانة عادية، والثانية قد تُفرغ المحرك من زيته في الجو. التمييز بينهما هو عمل مجموعة المحرك والكنّة في الفحص السنوي (Annual inspection) وفحص 100 ساعة.\n\nفي 172S يقع كل ما يدفع الطائرة أمام الجدار الناري (Firewall, ATA 53): المحرك {{fact:engine.model}} بأسطواناته الأربع المتقابلة، وملحقاته، ونظام العادم، وما يحيط بها.",
+   "text_en": "A small oil spot on the lower side of the cowling (ATA 71) may come from a rocker cover gasket that needs replacing, or it may come from a crack in an oil line. The first case is routine maintenance; the second could drain the engine of its oil in flight. Telling them apart is the job of the engine and nacelle group in the annual inspection and the 100-hour inspection.\n\nOn the 172S, everything that drives the aircraft is ahead of the firewall (ATA 53): the {{fact:engine.model}} engine with its four horizontally opposed cylinders, its accessories, the exhaust system, and what surrounds them."
   },
   {
    "type": "text",
    "heading": "ما الكنّة في طائرة بمحرك واحد؟",
-   "text": "الكنّة (Nacelle, ATA 54) هي الغلاف الانسيابي الذي يحيط بالمحرك. في الطائرات متعددة المحركات تكون عادة على الجناح، أما في 172 فهي مقدمة جسم الطائرة نفسها: غطاء المحرك بنصفيه العلوي والسفلي، والحواجز التي توجّه هواء التبريد حول الأسطوانات (Cylinder)، وقاعدة المحرك (Engine mount, ATA 71) التي تحمله وتربطه بالجدار الناري."
+   "heading_en": "What is the nacelle on a single-engine aircraft?",
+   "text": "الكنّة (Nacelle, ATA 54) هي الغلاف الانسيابي الذي يحيط بالمحرك. في الطائرات متعددة المحركات تكون عادة على الجناح، أما في 172 فهي مقدمة جسم الطائرة نفسها: غطاء المحرك بنصفيه العلوي والسفلي، والحواجز التي توجّه هواء التبريد حول الأسطوانات (Cylinder)، وقاعدة المحرك (Engine mount, ATA 71) التي تحمله وتربطه بالجدار الناري.",
+   "text_en": "The nacelle (ATA 54) is the streamlined housing around the engine. On multiengine aircraft it is usually on the wing, but on the 172 it is the front of the fuselage itself: the cowling with its upper and lower halves, the baffles that direct cooling air around the cylinders, and the engine mount that carries the engine and attaches it to the firewall."
   },
   {
    "type": "steps",
    "title": "بنود الفقرة (d) بصياغة مكيّفة",
+   "title_en": "The items of paragraph (d), in adapted wording",
    "items": [
     "قسم المحرك: آثار تسرب الزيت أو الوقود أو السوائل الهيدروليكية ومصادرها.",
     "البراغي والصواميل: الشد غير الصحيح والعيوب الظاهرة.",
@@ -48,11 +60,25 @@
     "الملحقات: العيوب الظاهرة في إحكام تثبيتها.",
     "كل الأنظمة: التركيب والحالة العامة والعيوب وإحكام التثبيت.",
     "غطاء المحرك: الشقوق والعيوب."
+   ],
+   "items_en": [
+    "Engine section: evidence of oil, fuel or hydraulic fluid leaks, and their sources.",
+    "Studs and nuts: improper torquing and obvious defects.",
+    "Internal engine: cylinder compression, and metal particles or foreign matter on the screens and drain plugs; if compression is weak, the internal condition and tolerances.",
+    "Engine mount: cracks, looseness of the mount, and looseness of the engine on the mount.",
+    "Flexible vibration dampeners: poor condition and deterioration.",
+    "Engine controls: defects, improper travel, and improper safetying.",
+    "Lines, hoses and clamps: leaks, poor condition and looseness.",
+    "Exhaust stacks: cracks, defects and improper attachment.",
+    "Accessories: apparent defects in security of mounting.",
+    "All systems: installation, general condition, defects and security of attachment.",
+    "Cowling: cracks and defects."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الكنّة وقاعدة المحرك والجدار الناري ونظام العادم",
+   "label_en": "Show on the aircraft: the nacelle, the engine mount, the firewall and the exhaust system",
    "parts": [
     "cowling_baffling",
     "engine_mount",
@@ -66,16 +92,21 @@
   {
    "type": "text",
    "heading": "قبل التنظيف: التسربات والتثبيت",
-   "text": "الملحق D يطلب تنظيف المحرك قبل فحصه، لكن التنظيف يمحو الأدلة. لذلك ابحث عن آثار التسرب بعد فتح الغطاء وقبل الغسل، ودوّن مكان كل أثر أو صوّره. الأثر الرطب الحديث يختلف عن طبقة غبار قديمة مشبعة بالزيت.\n\nثم افحص قاعدة المحرك، وهي هيكل أنابيب فولاذية ملحومة: الشقوق تبدأ غالباً عند اللحامات وقرب نقاط التثبيت. وافحص الوسائد المطاطية بين المحرك والقاعدة: التشقق والتصلب والانتفاخ من الزيت. ولا تذكر لك هذه الدروس عزوم الشد؛ قيمها في دليل الصيانة المعتمد."
+   "heading_en": "Before cleaning: leaks and security",
+   "text": "الملحق D يطلب تنظيف المحرك قبل فحصه، لكن التنظيف يمحو الأدلة. لذلك ابحث عن آثار التسرب بعد فتح الغطاء وقبل الغسل، ودوّن مكان كل أثر أو صوّره. الأثر الرطب الحديث يختلف عن طبقة غبار قديمة مشبعة بالزيت.\n\nثم افحص قاعدة المحرك، وهي هيكل أنابيب فولاذية ملحومة: الشقوق تبدأ غالباً عند اللحامات وقرب نقاط التثبيت. وافحص الوسائد المطاطية بين المحرك والقاعدة: التشقق والتصلب والانتفاخ من الزيت. ولا تذكر لك هذه الدروس عزوم الشد؛ قيمها في دليل الصيانة المعتمد.",
+   "text_en": "Appendix D requires the engine to be cleaned before it is inspected, but cleaning erases the evidence. So look for leak traces after opening the cowling and before washing, and note or photograph the location of each trace. A fresh wet trace is different from an old layer of oil-soaked dust.\n\nThen inspect the engine mount, which is a structure of welded steel tubes: cracks usually start at the welds and near the attachment points. And inspect the rubber cushions between the engine and the mount for cracking, hardening and swelling from oil. These lessons do not give you torque values; they are in the approved Maintenance Manual."
   },
   {
    "type": "text",
    "heading": "داخل المحرك دون فتحه",
-   "text": "لا تفتح المحرك في الفحص الدوري، بل تستدل على حالته الداخلية بطريقتين.\n\nالأولى اختبار الانضغاط التفاضلي (Differential compression test, ATA 72): يُدخل هواء مضغوط منظّم إلى الأسطوانة والمكبس (Piston) عند النقطة الميتة العليا في شوط الانضغاط، ويقارن مقياسان الضغط الداخل بالضغط الذي تحتفظ به الأسطوانة. ومكان صوت التسرب يدل على مصدره: من العادم يشير إلى صمام العادم، ومن مدخل الهواء إلى صمام السحب، ومن فتحة تهوية علبة المرفق إلى الحلقات. القيم المقبولة وطريقة المقارنة من تعليمات صانع المحرك.\n\nوالثانية فحص المصافي ومرشح الزيت: يُقطع غلاف المرشح كامل التدفق بأداة مخصصة ويُفرد عنصره، وتُفحص مصفاة الشفط في حوض الزيت ومصفاة الوقود. البرادة اللامعة أو الأجسام الغريبة علامة إنذار تحتاج تحليلاً حسب تعليمات الصانع قبل أي حكم. وإن ضعف الانضغاط فالملحق يطلب البحث في الحالة الداخلية، مثلاً بالمنظار الداخلي للأسطوانة."
+   "heading_en": "Inside the engine without opening it",
+   "text": "لا تفتح المحرك في الفحص الدوري، بل تستدل على حالته الداخلية بطريقتين.\n\nالأولى اختبار الانضغاط التفاضلي (Differential compression test, ATA 72): يُدخل هواء مضغوط منظّم إلى الأسطوانة والمكبس (Piston) عند النقطة الميتة العليا في شوط الانضغاط، ويقارن مقياسان الضغط الداخل بالضغط الذي تحتفظ به الأسطوانة. ومكان صوت التسرب يدل على مصدره: من العادم يشير إلى صمام العادم، ومن مدخل الهواء إلى صمام السحب، ومن فتحة تهوية علبة المرفق إلى الحلقات. القيم المقبولة وطريقة المقارنة من تعليمات صانع المحرك.\n\nوالثانية فحص المصافي ومرشح الزيت: يُقطع غلاف المرشح كامل التدفق بأداة مخصصة ويُفرد عنصره، وتُفحص مصفاة الشفط في حوض الزيت ومصفاة الوقود. البرادة اللامعة أو الأجسام الغريبة علامة إنذار تحتاج تحليلاً حسب تعليمات الصانع قبل أي حكم. وإن ضعف الانضغاط فالملحق يطلب البحث في الحالة الداخلية، مثلاً بالمنظار الداخلي للأسطوانة.",
+   "text_en": "You do not open the engine in a periodic inspection; instead you judge its internal condition in two ways.\n\nThe first is the differential compression test (ATA 72): regulated compressed air is fed into the cylinder with the piston at top dead center on the compression stroke, and two gauges compare the air pressure going in with the pressure the cylinder holds. Where you hear the air escaping tells you its source: at the exhaust it points to the exhaust valve, at the air intake to the intake valve, and at the crankcase breather to the rings. The acceptable values and the method of comparison come from the engine manufacturer's instructions.\n\nThe second is inspecting the screens and the oil filter: the full-flow filter canister is cut open with a dedicated tool and its element is unfolded, and the suction screen in the oil sump and the fuel strainer are inspected. Shiny metal particles or foreign matter are a warning sign that needs analysis according to the manufacturer's instructions before any judgment. And if compression is weak, the appendix requires looking into the internal condition, for example with a borescope inspection of the cylinder."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: مرشح الزيت ومصفاة الحوض ومصفاة الوقود والأسطوانات",
+   "label_en": "Show on the aircraft: the oil filter, the sump screen, the fuel strainer and the cylinders",
    "parts": [
     "oil_filter",
     "oil_sump_screen",
@@ -87,16 +118,21 @@
   {
    "type": "text",
    "heading": "أدوات التحكم والعادم والملحقات والغطاء",
-   "text": "تأكد أن ذراعي الخانق والخليط يحركان وحدة التحكم بالوقود والهواء إلى نهايتي مداها، وأن وصلاتهما مؤمَّنة بسلك الأمان أو بالمثبت الصحيح. وافحص الخراطيم والمشابك: التشقق، والتصلب، والتسرب، والاحتكاك بالأجزاء الساخنة.\n\nفي العادم افحص الأنابيب الصاعدة وكاتم الصوت وغلاف التسخين والأنبوب الخلفي، بحثاً عن الشقوق وآثار الاحتراق الفاتحة عند الوصلات. شق في كاتم الصوت داخل غلاف التسخين قد يرسل أول أكسيد الكربون إلى المقصورة.\n\nومرشح هواء السحب يُستبدل حسب حالته دون أن يتجاوز {{fact:filter.induction_max}} حسب دليل المعلومات. والمغناطيس (Magneto, ATA 74) وحزمة الأسلاك وشمعة الإشعال (Spark plug, ATA 74) ملحقات تُفحص تثبيتاً وحالة، ولكل منها تعليمات صانعه. وحسب بحث سابق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فيُفحص حسب تعليمات نظامه.\n\nوأخيراً الغطاء: الشقوق حول المفصلات ونقاط التثبيت، والحواجز وسداداتها المطاطية؛ حاجز تالف يترك أسطوانة بلا تبريد كافٍ."
+   "heading_en": "Controls, exhaust, accessories and cowling",
+   "text": "تأكد أن ذراعي الخانق والخليط يحركان وحدة التحكم بالوقود والهواء إلى نهايتي مداها، وأن وصلاتهما مؤمَّنة بسلك الأمان أو بالمثبت الصحيح. وافحص الخراطيم والمشابك: التشقق، والتصلب، والتسرب، والاحتكاك بالأجزاء الساخنة.\n\nفي العادم افحص الأنابيب الصاعدة وكاتم الصوت وغلاف التسخين والأنبوب الخلفي، بحثاً عن الشقوق وآثار الاحتراق الفاتحة عند الوصلات. شق في كاتم الصوت داخل غلاف التسخين قد يرسل أول أكسيد الكربون إلى المقصورة.\n\nومرشح هواء السحب يُستبدل حسب حالته دون أن يتجاوز {{fact:filter.induction_max}} حسب دليل المعلومات. والمغناطيس (Magneto, ATA 74) وحزمة الأسلاك وشمعة الإشعال (Spark plug, ATA 74) ملحقات تُفحص تثبيتاً وحالة، ولكل منها تعليمات صانعه. وحسب بحث سابق، صار الإشعال الإلكتروني المزدوج قياسياً في طائرات Skyhawk الجديدة منذ {{fact:eis.skyhawk_standard_year}}، فيُفحص حسب تعليمات نظامه.\n\nوأخيراً الغطاء: الشقوق حول المفصلات ونقاط التثبيت، والحواجز وسداداتها المطاطية؛ حاجز تالف يترك أسطوانة بلا تبريد كافٍ.",
+   "text_en": "Make sure the throttle and mixture controls move the fuel/air control unit to both ends of its travel, and that their connections are safetied with safety wire or the correct fastener. Inspect the hoses and clamps for cracking, hardening, leaks, and chafing against hot parts.\n\nIn the exhaust, inspect the risers, the muffler, the heat shroud and the tailpipe for cracks and for light-colored exhaust stains at the joints. A crack in the muffler inside the heat shroud can send carbon monoxide into the cabin.\n\nThe induction air filter is replaced on condition, at intervals not exceeding {{fact:filter.induction_max}}, according to the Information Manual. The magnetos (ATA 74), the ignition harness and the spark plugs are accessories inspected for security and condition, and each has its own manufacturer's instructions. According to our earlier research, dual electronic ignition became standard on new Skyhawk aircraft from {{fact:eis.skyhawk_standard_year}}, and on those aircraft it is inspected according to that system's instructions.\n\nFinally, the cowling: cracks around the hinges and attachment points, and the baffles and their rubber seals; a damaged baffle leaves a cylinder without enough cooling."
   },
   {
    "type": "text",
    "heading": "التشغيل بعد الفحص",
-   "text": "في نموذج FAA لا يكفي أن تبدو الأجزاء سليمة. قبل إعادة طائرة بمحرك مكبسي للخدمة بعد الفحص، يُشغَّل المحرك للتأكد من أدائه حسب توصيات الصانع في: القدرة (دورات التشغيل الثابت ودورات الخمول)، والمغناطيسات، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت.\n\nفي 172S يذكر دليل المعلومات أن دورات التشغيل الثابت بكامل الخانق تقع في المدى {{fact:engine.static_rpm}}، وأن ضغط الزيت الطبيعي {{fact:oil.press_normal}}، وأن حرارة الزيت لا تتجاوز {{fact:oil.temp_max_f}}. وبعد التشغيل افتح الغطاء مرة أخرى وابحث عن أي تسرب جديد."
+   "heading_en": "The engine run after the inspection",
+   "text": "في نموذج FAA لا يكفي أن تبدو الأجزاء سليمة. قبل إعادة طائرة بمحرك مكبسي للخدمة بعد الفحص، يُشغَّل المحرك للتأكد من أدائه حسب توصيات الصانع في: القدرة (دورات التشغيل الثابت ودورات الخمول)، والمغناطيسات، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت.\n\nفي 172S يذكر دليل المعلومات أن دورات التشغيل الثابت بكامل الخانق تقع في المدى {{fact:engine.static_rpm}}، وأن ضغط الزيت الطبيعي {{fact:oil.press_normal}}، وأن حرارة الزيت لا تتجاوز {{fact:oil.temp_max_f}}. وبعد التشغيل افتح الغطاء مرة أخرى وابحث عن أي تسرب جديد.",
+   "text_en": "In the FAA model it is not enough for the parts to look sound. Before a piston-engine aircraft is returned to service after the inspection, the engine is run to confirm satisfactory performance, according to the manufacturer's recommendations, of: power (static RPM and idle RPM), the magnetos, fuel and oil pressure, and cylinder and oil temperatures.\n\nFor the 172S, the Information Manual states that full-throttle static RPM falls in the range {{fact:engine.static_rpm}}, that normal oil pressure is {{fact:oil.press_normal}}, and that the maximum oil temperature is {{fact:oil.temp_max_f}}. After the run, open the cowling again and look for any new leak."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشرات المحرك ومفتاح الإشعال وأدوات تحكم المحرك أثناء التشغيل",
+   "label_en": "Show in the cockpit: the engine indications, the ignition switch and the engine controls during the run",
    "panel": "nxi",
    "hotspots": [
     "mfd",
@@ -109,22 +145,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "المروحة قاتلة",
-   "text": "اعتبر المروحة دائماً قادرة على الدوران. المغناطيس الذي انقطع سلك تأريضه قد يُشعل الشمعات عند تحريك المروحة باليد ولو كان مفتاح الإشعال على OFF. أثناء التشغيل الأرضي ثبّت الطائرة، وأبعد الناس عن قوس المروحة. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع المحرك."
+   "title_en": "The propeller can kill",
+   "text": "اعتبر المروحة دائماً قادرة على الدوران. المغناطيس الذي انقطع سلك تأريضه قد يُشعل الشمعات عند تحريك المروحة باليد ولو كان مفتاح الإشعال على OFF. أثناء التشغيل الأرضي ثبّت الطائرة، وأبعد الناس عن قوس المروحة. هذا الدرس تعليمي؛ اتبع دليل الصيانة وتعليمات صانع المحرك.",
+   "text_en": "Always treat the propeller as if the engine could start. A magneto whose ground lead has broken may fire the spark plugs when the propeller is moved by hand, even with the ignition switch at OFF. During a ground run, secure the aircraft and keep people clear of the propeller arc. This lesson is for educational use; follow the Maintenance Manual and the engine manufacturer's instructions."
   },
   {
    "type": "check",
    "q_ar": "وجدت برادة لامعة قليلة بعد فرد عنصر مرشح الزيت. هل تعيد الطائرة للخدمة؟",
-   "a_ar": "لا أحكم قبل تحليل البرادة حسب تعليمات صانع المحرك: نوعها وكميتها ومصدرها المحتمل تحدد القرار. أدوّن الملاحظة، وأحفظ العينة، وأرجع للمرجع المعتمد."
+   "q_en": "You find a few shiny metal particles after unfolding the oil filter element. Do you return the aircraft to service?",
+   "a_ar": "لا أحكم قبل تحليل البرادة حسب تعليمات صانع المحرك: نوعها وكميتها ومصدرها المحتمل تحدد القرار. أدوّن الملاحظة، وأحفظ العينة، وأرجع للمرجع المعتمد.",
+   "a_en": "I make no judgment before the particles are analyzed according to the engine manufacturer's instructions: their type, quantity and likely source determine the decision. I record the finding, keep the sample, and go back to the approved reference."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: غسل المحرك قبل البحث عن التسربات.\n\nثانياً: الحكم على المحرك بالانضغاط وحده دون فحص المرشح والمصافي.\n\nثالثاً: فحص ذراعي الخانق والخليط من القمرة دون رؤية نهايات مداهما عند المحرك.\n\nرابعاً: إغفال الشقوق الدقيقة في كاتم الصوت لأنها مخفية داخل غلاف التسخين."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: غسل المحرك قبل البحث عن التسربات.\n\nثانياً: الحكم على المحرك بالانضغاط وحده دون فحص المرشح والمصافي.\n\nثالثاً: فحص ذراعي الخانق والخليط من القمرة دون رؤية نهايات مداهما عند المحرك.\n\nرابعاً: إغفال الشقوق الدقيقة في كاتم الصوت لأنها مخفية داخل غلاف التسخين.",
+   "text_en": "First: washing the engine before looking for leaks.\n\nSecond: judging the engine by compression alone without inspecting the filter and the screens.\n\nThird: checking the throttle and mixture controls from the cockpit without seeing the ends of their travel at the engine.\n\nFourth: missing fine cracks in the muffler because they are hidden inside the heat shroud."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "مجموعة المحرك والكنّة تجمع ثلاثة أسئلة: هل كل شيء مثبت وسليم من الخارج؟ وهل يدل الانضغاط والمرشح والمصافي على داخل سليم؟ وهل يعمل المحرك بأداء صحيح بعد الفحص؟ اعمل بقائمة تغطي الفقرة (d) على الأقل، وبتعليمات صانع المحرك."
+   "heading_en": "Summary",
+   "text": "مجموعة المحرك والكنّة تجمع ثلاثة أسئلة: هل كل شيء مثبت وسليم من الخارج؟ وهل يدل الانضغاط والمرشح والمصافي على داخل سليم؟ وهل يعمل المحرك بأداء صحيح بعد الفحص؟ اعمل بقائمة تغطي الفقرة (d) على الأقل، وبتعليمات صانع المحرك.",
+   "text_en": "The engine and nacelle group comes down to three questions: is everything secure and sound on the outside? Do the compression, the filter and the screens point to a sound interior? And does the engine perform correctly after the inspection? Work from a checklist that covers at least paragraph (d), and from the engine manufacturer's instructions."
   }
  ],
  "key_terms": [
@@ -175,58 +219,98 @@
  "quiz": [
   {
    "q_ar": "لماذا يُبحث عن آثار التسرب بعد فتح الغطاء وقبل تنظيف المحرك؟",
+   "q_en": "Why are leak traces looked for after opening the cowling and before cleaning the engine?",
    "choices_ar": [
     "لأن التنظيف يمحو الآثار التي تدل على مصدر التسرب",
     "لأن الملحق D يمنع تنظيف المحرك",
     "لأن الزيت لا يظهر إلا والمحرك ساخن",
     "لأن التنظيف يغيّر ضغط الإطارات"
    ],
+   "choices_en": [
+    "Because cleaning erases the traces that point to the source of the leak",
+    "Because Appendix D prohibits cleaning the engine",
+    "Because oil only shows when the engine is hot",
+    "Because cleaning changes the tire pressure"
+   ],
    "answer": 0,
-   "explain_ar": "الملحق D يطلب التنظيف، لكن الأثر الرطب ومكانه هما الدليل على مصدر التسرب. لذلك يُدوَّن أو يُصوَّر قبل الغسل."
+   "explain_ar": "الملحق D يطلب التنظيف، لكن الأثر الرطب ومكانه هما الدليل على مصدر التسرب. لذلك يُدوَّن أو يُصوَّر قبل الغسل.",
+   "explain_en": "Appendix D requires cleaning, but the wet trace and its location are the evidence of the leak's source. That is why it is noted or photographed before washing."
   },
   {
    "q_ar": "في اختبار الانضغاط التفاضلي سمعت الهواء يخرج من فتحة تهوية علبة المرفق. إلى أين يشير ذلك على الأرجح؟",
+   "q_en": "In a differential compression test you hear air escaping from the crankcase breather. What does that most likely point to?",
    "choices_ar": [
     "صمام العادم",
     "صمام السحب",
     "حلقات المكبس",
     "شمعة الإشعال"
    ],
+   "choices_en": [
+    "The exhaust valve",
+    "The intake valve",
+    "The piston rings",
+    "The spark plug"
+   ],
    "answer": 2,
-   "explain_ar": "الهواء الذي يتسرب متجاوزاً المكبس يصل إلى علبة المرفق ويخرج من فتحة تهويتها، فيشير إلى الحلقات. التسرب من العادم يشير إلى صمام العادم، ومن مدخل الهواء إلى صمام السحب."
+   "explain_ar": "الهواء الذي يتسرب متجاوزاً المكبس يصل إلى علبة المرفق ويخرج من فتحة تهويتها، فيشير إلى الحلقات. التسرب من العادم يشير إلى صمام العادم، ومن مدخل الهواء إلى صمام السحب.",
+   "explain_en": "Air that leaks past the piston reaches the crankcase and comes out of its breather, so it points to the rings. A leak from the exhaust points to the exhaust valve, and from the air intake to the intake valve."
   },
   {
    "q_ar": "أي مما يلي ليس من عناصر تشغيل المحرك المطلوبة بعد فحص طائرة بمحرك مكبسي وقبل إعادتها للخدمة في نموذج FAA؟",
+   "q_en": "Which of the following is not one of the engine run items required after inspecting a piston-engine aircraft and before returning it to service in the FAA model?",
    "choices_ar": [
     "دورات التشغيل الثابت ودورات الخمول",
     "فحص المغناطيسات",
     "ضغط الوقود والزيت",
     "قياس ضغط إطار العجلة الأمامية"
    ],
+   "choices_en": [
+    "Static RPM and idle RPM",
+    "Checking the magnetos",
+    "Fuel and oil pressure",
+    "Measuring the nosewheel tire pressure"
+   ],
    "answer": 3,
-   "explain_ar": "التشغيل بعد الفحص يقيس أداء المحرك: القدرة، والمغناطيسات، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت. ضغط الإطارات من مجموعة جهاز الهبوط."
+   "explain_ar": "التشغيل بعد الفحص يقيس أداء المحرك: القدرة، والمغناطيسات، وضغط الوقود والزيت، وحرارة الأسطوانات والزيت. ضغط الإطارات من مجموعة جهاز الهبوط.",
+   "explain_en": "The run after the inspection measures engine performance: power, the magnetos, fuel and oil pressure, and cylinder and oil temperatures. Tire pressure belongs to the landing gear group."
   },
   {
    "q_ar": "ما الخطر الخاص لشق صغير في كاتم صوت العادم في 172S؟",
+   "q_en": "What is the particular hazard of a small crack in the exhaust muffler of a 172S?",
    "choices_ar": [
     "ارتفاع ضغط الزيت",
     "دخول أول أكسيد الكربون إلى المقصورة عبر هواء التدفئة",
     "توقف المولد عن الشحن",
     "انخفاض دورات المحرك في الخمول فقط"
    ],
+   "choices_en": [
+    "High oil pressure",
+    "Carbon monoxide entering the cabin through the heating air",
+    "The alternator stops charging",
+    "Lower engine RPM at idle only"
+   ],
    "answer": 1,
-   "explain_ar": "هواء تدفئة المقصورة يُسخَّن بالمرور حول كاتم الصوت داخل غلاف التسخين. أي شق في الكاتم قد يخلط غازات العادم بهذا الهواء."
+   "explain_ar": "هواء تدفئة المقصورة يُسخَّن بالمرور حول كاتم الصوت داخل غلاف التسخين. أي شق في الكاتم قد يخلط غازات العادم بهذا الهواء.",
+   "explain_en": "Cabin heating air is warmed by passing around the muffler inside the heat shroud. Any crack in the muffler can mix exhaust gases into this air."
   },
   {
    "q_ar": "تريد تحريك المروحة باليد أثناء الفحص. ما الافتراض الصحيح؟",
+   "q_en": "You want to move the propeller by hand during the inspection. What is the correct assumption?",
    "choices_ar": [
     "المحرك لا يمكن أن يعمل ما دام مفتاح الإشعال على OFF",
     "الخطر موجود فقط إن كان خزان الوقود ممتلئاً",
     "المروحة قد تدير المحرك إن كان سلك تأريض المغناطيس مقطوعاً، فاعتبرها دائماً خطرة",
     "الخطر موجود فقط في الطائرات ذات الإشعال الإلكتروني"
    ],
+   "choices_en": [
+    "The engine cannot start as long as the ignition switch is at OFF",
+    "The danger exists only if the fuel tank is full",
+    "Turning the propeller may start the engine if a magneto ground lead is broken, so always treat it as dangerous",
+    "The danger exists only on aircraft with electronic ignition"
+   ],
    "answer": 2,
-   "explain_ar": "المغناطيس يولّد شرارته بنفسه حين تدور المروحة. إن انقطع سلك تأريضه فلن يوقفه مفتاح الإشعال، لذلك تُعامل المروحة دائماً كأنها قادرة على الدوران."
+   "explain_ar": "المغناطيس يولّد شرارته بنفسه حين تدور المروحة. إن انقطع سلك تأريضه فلن يوقفه مفتاح الإشعال، لذلك تُعامل المروحة دائماً كأنها قادرة على الدوران.",
+   "explain_en": "A magneto generates its own spark when the propeller turns. If its ground lead is broken, the ignition switch will not stop it, so the propeller is always treated as if the engine could start."
   }
  ],
  "sources": [

@@ -17,31 +17,46 @@
   "أن يطبّق تركيب المسمار الفاصل مع الصامولة التاجية، ومحاذاة الشق دون فك الصامولة.",
   "أن يفحص سلك الأمان والمسمار الفاصل المركّبين ويكشف أخطاءهما الشائعة."
  ],
+ "objectives_en": [
+  "Explain why some joints need a mechanical lock, and what it means for safety wire to pull in the tightening direction.",
+  "Distinguish the double-twist method, the single-wire method and shear wire, and when each is used.",
+  "Install a cotter pin with a castle nut, and align the slot without backing off the nut.",
+  "Inspect installed safety wire and cotter pins and detect their common mistakes."
+ ],
  "summary_ar": "كيف يقفل سلك الأمان والمسمار الفاصل الوصلات ضد الاهتزاز في طائرة مثل سيسنا 172: اتجاه السحب، وطريقة الجدل المزدوج والسلك المفرد وسلك القص، والذيل المجدول، وتركيب المسمار الفاصل مع الصامولة التاجية، والفحص.",
+ "summary_en": "How safety wire and cotter pins lock joints against vibration on an aircraft such as the Cessna 172: the direction of pull, the double-twist and single-wire methods and shear wire, the pigtail, installing a cotter pin with a castle nut, and inspection.",
  "body": [
   {
    "type": "text",
    "heading": "الاهتزاز لا ينام",
-   "text": "المحرك المكبسي يهز كل ما حوله باستمرار، وأسطح التحكم تتحرك آلاف المرات في كل رحلة. صامولة مشدودة جيداً قد تنفك ببطء تحت هذا الاهتزاز إن لم يمنعها شيء. وتخيّل مرشح زيت ينفك قليلاً في الجو، أو صامولة تسقط من وصلة ذراع تحكم.\n\nلذلك تحتاج وصلات كثيرة قفلاً ميكانيكياً إيجابياً. عرفت في E028 الصواميل ذاتية القفل، وهنا وسيلتان أخريان: سلك الأمان (Safety wire, ATA 20) والمسمار الفاصل (Cotter pin, ATA 20)."
+   "heading_en": "Vibration never sleeps",
+   "text": "المحرك المكبسي يهز كل ما حوله باستمرار، وأسطح التحكم تتحرك آلاف المرات في كل رحلة. صامولة مشدودة جيداً قد تنفك ببطء تحت هذا الاهتزاز إن لم يمنعها شيء. وتخيّل مرشح زيت ينفك قليلاً في الجو، أو صامولة تسقط من وصلة ذراع تحكم.\n\nلذلك تحتاج وصلات كثيرة قفلاً ميكانيكياً إيجابياً. عرفت في E028 الصواميل ذاتية القفل، وهنا وسيلتان أخريان: سلك الأمان (Safety wire, ATA 20) والمسمار الفاصل (Cotter pin, ATA 20).",
+   "text_en": "A piston engine constantly shakes everything around it, and the control surfaces move thousands of times on every flight. A well-tightened nut can slowly work loose under this vibration if nothing stops it. Imagine an oil filter backing off a little in flight, or a nut falling off a control lever joint.\n\nThat is why many joints need a positive mechanical lock. In E028 you learned about self-locking nuts; here are two other means: safety wire (ATA 20) and the cotter pin."
   },
   {
    "type": "text",
    "heading": "مبدأ سلك الأمان",
-   "text": "سلك الأمان يربط القطعة بقطعة ثابتة أو بقطعة أخرى، بحيث إن حاولت القطعة أن تدور في اتجاه الفك شدّ السلك وقاومها. لذلك القاعدة الأولى: يُمدّ السلك بحيث يسحب في اتجاه الشد، لا في اتجاه الفك. السلك الممدود في الاتجاه الخطأ يبدو مرتباً، لكنه يرتخي حين تدور الصامولة نحو الفك، فلا يمنع شيئاً.\n\nوالقاعدة الثانية: يُشد المسمار أو الصامولة إلى العزم المحدد أولاً، ثم يُركّب السلك. لا تفك القطعة ولا تزد عزمها لتحاذي الثقب؛ إن لم يتحاذ الثقب في حدود العزم فاتبع ما يقوله الدليل."
+   "heading_en": "The principle of safety wire",
+   "text": "سلك الأمان يربط القطعة بقطعة ثابتة أو بقطعة أخرى، بحيث إن حاولت القطعة أن تدور في اتجاه الفك شدّ السلك وقاومها. لذلك القاعدة الأولى: يُمدّ السلك بحيث يسحب في اتجاه الشد، لا في اتجاه الفك. السلك الممدود في الاتجاه الخطأ يبدو مرتباً، لكنه يرتخي حين تدور الصامولة نحو الفك، فلا يمنع شيئاً.\n\nوالقاعدة الثانية: يُشد المسمار أو الصامولة إلى العزم المحدد أولاً، ثم يُركّب السلك. لا تفك القطعة ولا تزد عزمها فوق الحد المسموح لتحاذي الثقب؛ إن لم يتحاذ الثقب في حدود العزم فاتبع ما يقوله الدليل.",
+   "text_en": "Safety wire ties a part to a fixed part or to another part, so that if the part tries to turn in the loosening direction, the wire pulls tight and resists it. Hence the first rule: the wire is routed so that it pulls in the tightening direction, not the loosening direction. Wire routed in the wrong direction looks neat, but it goes slack when the nut turns toward loosening, so it prevents nothing.\n\nThe second rule: the bolt or nut is first tightened to the specified torque, and then the wire is installed. Do not back the part off or overtorque it to align the hole; if the hole does not line up within the torque limits, follow what the manual says."
   },
   {
    "type": "diagram",
    "diagram": "safety_wire",
-   "caption": "سلك أمان بطريقة الجدل المزدوج بين برغيين: كل جزء من السلك يسحب رأس البرغي في اتجاه الشد، والذيل المجدول مثني إلى الداخل."
+   "caption": "سلك أمان بطريقة الجدل المزدوج بين برغيين: كل جزء من السلك يسحب رأس البرغي في اتجاه الشد، والذيل المجدول مثني إلى الداخل.",
+   "caption_en": "Safety wire installed by the double-twist method between two bolts: each part of the wire pulls the bolt head in the tightening direction, and the pigtail is bent inward."
   },
   {
    "type": "text",
    "heading": "الطرق الثلاث",
-   "text": "طريقة الجدل المزدوج (Double-twist method, ATA 20) هي الأكثر شيوعاً: يمر طرف السلك في ثقب القطعة الأولى، ثم يُجدل الطرفان معاً جدلاً منتظماً حتى القطعة التالية. عدد القطع في السلسلة الواحدة محدود في AC 43.13.\n\nطريقة السلك المفرد (Single-wire method, ATA 20): سلك واحد يمر في سلسلة من القطع المتقاربة في نمط مغلق، كمجموعة مسامير صغيرة على دائرة. وتُستعمل أيضاً مع سلك القص (Shear wire, ATA 20)، وهو سلك رفيع من معدن لين على أدوات الطوارئ مثل مقبض مطفأة الحريق (Fire extinguisher, ATA 26)، يمنع الحركة العارضة وينكسر باليد حين تحتاج الأداة.\n\nمادة السلك وقطره من الدليل أو المرجع، ولا تستعمل سلكاً غير محدد. وفي نهاية كل سلك يُجدل ذيل قصير، هو الذيل المجدول (Pigtail, ATA 20)، ثم يُقص ويُثنى نحو القطعة حتى لا يعلق بشيء أو يجرح يداً."
+   "heading_en": "The three methods",
+   "text": "طريقة الجدل المزدوج (Double-twist method, ATA 20) هي الأكثر شيوعاً: يمر طرف السلك في ثقب القطعة الأولى، ثم يُجدل الطرفان معاً جدلاً منتظماً حتى القطعة التالية. عدد القطع في السلسلة الواحدة محدود في AC 43.13.\n\nطريقة السلك المفرد (Single-wire method, ATA 20): سلك واحد يمر في سلسلة من القطع المتقاربة في نمط مغلق، كمجموعة مسامير صغيرة على دائرة. وتُستعمل أيضاً مع سلك القص (Shear wire, ATA 20)، وهو سلك رفيع من معدن لين على أدوات الطوارئ مثل مقبض مطفأة الحريق (Fire extinguisher, ATA 26)، يمنع الحركة العارضة وينكسر باليد حين تحتاج الأداة.\n\nمادة السلك وقطره من الدليل أو المرجع، ولا تستعمل سلكاً غير محدد. وفي نهاية كل سلك يُجدل ذيل قصير، هو الذيل المجدول (Pigtail, ATA 20)، ثم يُقص ويُثنى نحو القطعة حتى لا يعلق بشيء أو يجرح يداً.",
+   "text_en": "The double-twist method is the most common: one end of the wire passes through the hole in the first part, then the two ends are twisted together evenly up to the next part. The number of parts in a single series is limited in AC 43.13.\n\nThe single-wire method: a single wire passes through a series of closely spaced parts in a closed pattern, such as a group of small screws on a circle. It is also used with shear wire, a thin wire of soft metal on emergency devices such as the handle of a fire extinguisher (ATA 26), which prevents accidental movement and breaks by hand when the device is needed.\n\nThe wire's material and diameter come from the manual or the reference; do not use an unspecified wire. At the end of every wire a short tail is twisted, the pigtail, then cut and bent toward the part so that it does not snag on anything or cut a hand."
   },
   {
    "type": "steps",
    "title": "مبادئ تركيب سلك الأمان",
+   "title_en": "Principles of installing safety wire",
    "items": [
     "شد القطع إلى العزم المحدد أولاً.",
     "اختر السلك المحدد مادة وقطراً، وسلكاً جديداً دائماً؛ سلك الأمان لا يُعاد استعماله.",
@@ -50,16 +65,28 @@
     "لا تجرح السلك بالكماشة؛ الجرح نقطة انكسار.",
     "اجدل الذيل، ثم قصه واثنه نحو القطعة.",
     "افحص النتيجة: حاول تدوير القطعة نحو الفك بيدك؛ يجب أن يشتد السلك ويمنعها."
+   ],
+   "items_en": [
+    "Tighten the parts to the specified torque first.",
+    "Choose the wire specified in material and diameter, and always use new wire; safety wire is not reused.",
+    "Route the wire so that each part of it pulls in the tightening direction.",
+    "Twist evenly with suitable tension, without overtwisting, which weakens the wire, and without slack.",
+    "Do not nick the wire with the pliers; a nick is a breaking point.",
+    "Twist the pigtail, then cut it and bend it toward the part.",
+    "Check the result: try to turn the part toward loosening by hand; the wire must tighten and stop it."
    ]
   },
   {
    "type": "text",
    "heading": "المسمار الفاصل",
-   "text": "المسمار الفاصل يمر عبر ثقب في البرغي أو المسمار المحوري ومن شقوق الصامولة التاجية (Castle nut, ATA 20)، فيمنع الصامولة من الدوران. يُختار بقطر يملأ الثقب تقريباً، فالمسمار الرفيع جداً يتحرك ويُقص.\n\nيُشد رأسه في الشق جيداً، ثم يُثنى طرفاه. الطريقة المفضلة في المراجع: طرف يُثنى فوق نهاية البرغي، والآخر إلى أسفل على وجه الصامولة. وهناك طريقة بديلة يُثنى فيها الطرفان حول جانبي الصامولة حين يعيق شيء الطريقة الأولى. يُقص الطرف الزائد حتى لا يبرز أو يحتك بما حوله، ويُثنى بلطف دون أن ينكسر.\n\nوإن لم يتحاذ الشق مع الثقب بعد الشد إلى الحد الأدنى للعزم، تابع الشد ضمن مدى العزم حتى أقرب شق. لا تفك الصامولة لتحاذيها أبداً. وإن لم يتحاذ الشق ضمن المدى فالحل من الدليل، مثل حلقة مختلفة السماكة. والمسمار الفاصل لا يُعاد استعماله."
+   "heading_en": "The cotter pin",
+   "text": "المسمار الفاصل يمر عبر ثقب في البرغي أو المسمار المحوري ومن شقوق الصامولة التاجية (Castle nut, ATA 20)، فيمنع الصامولة من الدوران. يُختار بقطر يملأ الثقب تقريباً، فالمسمار الرفيع جداً يتحرك ويُقص.\n\nيُشد رأسه في الشق جيداً، ثم يُثنى طرفاه. الطريقة المفضلة في المراجع: طرف يُثنى فوق نهاية البرغي، والآخر إلى أسفل على وجه الصامولة. وهناك طريقة بديلة يُثنى فيها الطرفان حول جانبي الصامولة حين يعيق شيء الطريقة الأولى. يُقص الطرف الزائد حتى لا يبرز أو يحتك بما حوله، ويُثنى بلطف دون أن ينكسر.\n\nوإن لم يتحاذ الشق مع الثقب بعد الشد إلى الحد الأدنى للعزم، تابع الشد ضمن مدى العزم حتى أقرب شق. لا تفك الصامولة لتحاذيها أبداً. وإن لم يتحاذ الشق ضمن المدى فالحل من الدليل، مثل حلقة مختلفة السماكة. والمسمار الفاصل لا يُعاد استعماله.",
+   "text_en": "A cotter pin passes through a hole in the bolt or clevis pin and through the slots of the castle nut, preventing the nut from turning. It is chosen with a diameter that nearly fills the hole, because a pin that is too thin moves and gets sheared.\n\nIts head is seated firmly in the slot, then its two prongs are bent. The method preferred in the references: one prong bent over the end of the bolt, and the other down against the face of the nut. There is an alternative method in which both prongs are bent around the sides of the nut when something obstructs the first method. Any excess length is cut off so that it does not stick out or chafe against its surroundings, and the prongs are bent gently so that they do not break.\n\nIf the slot does not line up with the hole after tightening to the minimum torque, continue tightening within the torque range to the next slot. Never back off the nut to align it. If the slot does not line up within the range, the remedy comes from the manual, such as a washer of a different thickness. A cotter pin is not reused."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: وصلات الشد في كابلات التحكم والأذرع الزاوية والبكرات، ومرشح الزيت، وهي مواضع للقفل الميكانيكي",
+   "label_en": "Show on the aircraft: the control cable turnbuckles, the bellcranks and pulleys, and the oil filter, all places that use mechanical locking",
    "parts": [
     "turnbuckle",
     "control_cable",
@@ -73,22 +100,30 @@
    "type": "callout",
    "tone": "safety",
    "title": "قفل في الاتجاه الخطأ أسوأ من لا شيء",
-   "text": "سلك أمان ممدود في اتجاه الفك يعطي من ينظر إليه ثقة كاذبة. وفي أسطح التحكم وقاعدة المحرك ونظام الزيت قد يعني انفكاك قطعة واحدة فقد السيطرة أو فقد الزيت. افحص اتجاه كل سلك، وكل مسمار فاصل، بعد كل عمل وقبل الإعادة إلى الخدمة. هذا الدرس تعليمي؛ مواضع القفل وطريقته ومواده من دليل طائرتك ومحركها."
+   "title_en": "A lock in the wrong direction is worse than none",
+   "text": "سلك أمان ممدود في اتجاه الفك يعطي من ينظر إليه ثقة كاذبة. وفي أسطح التحكم وقاعدة المحرك ونظام الزيت قد يعني انفكاك قطعة واحدة فقد السيطرة أو فقد الزيت. افحص اتجاه كل سلك، وكل مسمار فاصل، بعد كل عمل وقبل الإعادة إلى الخدمة. هذا الدرس تعليمي؛ مواضع القفل وطريقته ومواده من دليل طائرتك ومحركها.",
+   "text_en": "Safety wire routed in the loosening direction gives anyone who looks at it false confidence. In the control surfaces, the engine mount and the oil system, a single part coming loose can mean loss of control or loss of oil. Check the direction of every wire, and check every cotter pin, after every job and before return to service. This lesson is educational; the locking locations, methods and materials come from the manuals for your aircraft and its engine."
   },
   {
    "type": "check",
    "q_ar": "بعد شد صامولة تاجية إلى الحد الأدنى للعزم، وجدت أن الشق تجاوز الثقب قليلاً. ماذا تفعل؟",
-   "a_ar": "لا أفك الصامولة. أتابع الشد ضمن مدى العزم المسموح حتى يتحاذى الشق التالي. وإن وصلت إلى الحد الأعلى دون محاذاة، أرجع إلى الدليل لحل مثل حلقة بسماكة مختلفة."
+   "q_en": "After tightening a castle nut to the minimum torque, you find that the slot has gone slightly past the hole. What do you do?",
+   "a_ar": "لا أفك الصامولة. أتابع الشد ضمن مدى العزم المسموح حتى يتحاذى الشق التالي. وإن وصلت إلى الحد الأعلى دون محاذاة، أرجع إلى الدليل لحل مثل حلقة بسماكة مختلفة.",
+   "a_en": "I do not back off the nut. I continue tightening within the allowed torque range until the next slot lines up. If I reach the upper limit without alignment, I go back to the manual for a remedy, such as a washer of a different thickness."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: سلك يسحب في اتجاه الفك.\n\nثانياً: إعادة استعمال سلك أمان أو مسمار فاصل قديم.\n\nثالثاً: ذيل مجدول غير مثني يعلق بالكابلات أو يجرح اليد.\n\nرابعاً: فك الصامولة أو زيادة العزم فوق الحد لمحاذاة الثقب.\n\nخامساً: مسمار فاصل رفيع جداً، أو طرف طويل يحتك بما حوله."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: سلك يسحب في اتجاه الفك.\n\nثانياً: إعادة استعمال سلك أمان أو مسمار فاصل قديم.\n\nثالثاً: ذيل مجدول غير مثني يعلق بالكابلات أو يجرح اليد.\n\nرابعاً: فك الصامولة أو زيادة العزم فوق الحد لمحاذاة الثقب.\n\nخامساً: مسمار فاصل رفيع جداً، أو طرف طويل يحتك بما حوله.",
+   "text_en": "First: wire that pulls in the loosening direction.\n\nSecond: reusing old safety wire or an old cotter pin.\n\nThird: a pigtail that is not bent over, which snags on cables or cuts a hand.\n\nFourth: backing off the nut, or adding torque beyond the limit, to align the hole.\n\nFifth: a cotter pin that is too thin, or a long prong that chafes against its surroundings."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "سلك الأمان والمسمار الفاصل قفلان ميكانيكيان ضد الاهتزاز. السلك يسحب دائماً في اتجاه الشد، ويُركّب بعد العزم، ويُجدل بانتظام، ويُنهى بذيل مثني، ولا يُعاد استعماله. والمسمار الفاصل يملأ الثقب، ويُثنى بالطريقة الصحيحة، والصامولة تُحاذى بالشد ضمن المدى لا بالفك. والمواضع والمواد من الدليل وAC 43.13."
+   "heading_en": "Summary",
+   "text": "سلك الأمان والمسمار الفاصل قفلان ميكانيكيان ضد الاهتزاز. السلك يسحب دائماً في اتجاه الشد، ويُركّب بعد العزم، ويُجدل بانتظام، ويُنهى بذيل مثني، ولا يُعاد استعماله. والمسمار الفاصل يملأ الثقب، ويُثنى بالطريقة الصحيحة، والصامولة تُحاذى بالشد ضمن المدى لا بالفك. والمواضع والمواد من الدليل وAC 43.13.",
+   "text_en": "Safety wire and cotter pins are mechanical locks against vibration. The wire always pulls in the tightening direction, is installed after torquing, is twisted evenly, ends in a bent pigtail, and is not reused. The cotter pin fills the hole and is bent the correct way, and the nut is aligned by tightening within the range, not by backing it off. The locations and materials come from the manual and AC 43.13."
   }
  ],
  "key_terms": [
@@ -115,58 +150,98 @@
  "quiz": [
   {
    "q_ar": "ما القاعدة الأساسية في اتجاه سلك الأمان؟",
+   "q_en": "What is the basic rule for the direction of safety wire?",
    "choices_ar": [
     "أن يكون السلك أقصر ما يمكن",
     "أن يسحب السلك القطعة في اتجاه الشد، فيشتد إن حاولت الدوران نحو الفك",
     "أن يمر السلك أفقياً دائماً",
     "أن يُجدل في اتجاه عقارب الساعة مهما كان اتجاه السن"
    ],
+   "choices_en": [
+    "That the wire be as short as possible",
+    "That the wire pull the part in the tightening direction, so that it tightens if the part tries to turn toward loosening",
+    "That the wire always run horizontally",
+    "That it be twisted clockwise, whatever the thread direction"
+   ],
    "answer": 1,
-   "explain_ar": "وظيفة السلك منع الفك. إن مُدّ بحيث يرتخي حين تدور القطعة نحو الفك فلا قيمة له مهما كان مرتباً."
+   "explain_ar": "وظيفة السلك منع الفك. إن مُدّ بحيث يرتخي حين تدور القطعة نحو الفك فلا قيمة له مهما كان مرتباً.",
+   "explain_en": "The wire's job is to prevent loosening. If it is routed so that it goes slack when the part turns toward loosening, it is worthless, however neat it looks."
   },
   {
    "q_ar": "أين يُستعمل سلك القص الرفيع الذي ينكسر باليد؟",
+   "q_en": "Where is thin shear wire that breaks by hand used?",
    "choices_ar": [
     "على أدوات الطوارئ مثل مقبض مطفأة الحريق",
     "على مرشح الزيت",
     "على براغي قاعدة المحرك",
     "على وصلات الشد في كابلات التحكم"
    ],
+   "choices_en": [
+    "On emergency devices such as the handle of a fire extinguisher",
+    "On the oil filter",
+    "On the engine mount bolts",
+    "On the control cable turnbuckles"
+   ],
    "answer": 0,
-   "explain_ar": "أداة الطوارئ يجب أن تعمل فوراً بيد الإنسان، فيُستعمل سلك يمنع الحركة العارضة وينكسر حين تُشد الأداة. أما القطع الأخرى فتحتاج سلكاً قوياً لا ينكسر."
+   "explain_ar": "أداة الطوارئ يجب أن تعمل فوراً بيد الإنسان، فيُستعمل سلك يمنع الحركة العارضة وينكسر حين تُشد الأداة. أما القطع الأخرى فتحتاج سلكاً قوياً لا ينكسر.",
+   "explain_en": "An emergency device must work immediately by hand, so a wire is used that prevents accidental movement and breaks when the device is pulled. Other parts need a strong wire that does not break."
   },
   {
    "q_ar": "بعد شد صامولة تاجية إلى الحد الأدنى للعزم لم يتحاذ الشق مع ثقب البرغي. ما التصرف الصحيح؟",
+   "q_en": "After tightening a castle nut to the minimum torque, the slot does not line up with the bolt hole. What is the correct action?",
    "choices_ar": [
     "فك الصامولة قليلاً حتى يتحاذى الشق السابق",
     "تركيب مسمار فاصل أرفع يمر بصعوبة",
     "متابعة الشد ضمن مدى العزم حتى الشق التالي، وإن لم يتحاذ فالحل من الدليل",
     "زيادة العزم فوق الحد الأعلى حتى يتحاذى"
    ],
+   "choices_en": [
+    "Back off the nut slightly until the previous slot lines up",
+    "Install a thinner cotter pin that can be forced through",
+    "Continue tightening within the torque range to the next slot, and if it does not line up, the remedy comes from the manual",
+    "Increase the torque beyond the upper limit until it lines up"
+   ],
    "answer": 2,
-   "explain_ar": "الفك يُنقص العزم عن الحد الأدنى، وتجاوز الحد الأعلى يُجهد البرغي. المحاذاة تكون بالشد ضمن المدى فقط، وإلا فالحل كحلقة مختلفة من الدليل."
+   "explain_ar": "الفك يُنقص العزم عن الحد الأدنى، وتجاوز الحد الأعلى يُجهد البرغي. المحاذاة تكون بالشد ضمن المدى فقط، وإلا فالحل كحلقة مختلفة من الدليل.",
+   "explain_en": "Backing off reduces the torque below the minimum, and exceeding the upper limit overstresses the bolt. Alignment is done only by tightening within the range; otherwise the remedy, such as a different washer, comes from the manual."
   },
   {
    "q_ar": "لماذا لا يُعاد استعمال سلك الأمان؟",
+   "q_en": "Why is safety wire not reused?",
    "choices_ar": [
     "لأن لونه يتغير بعد الاستعمال",
     "لأن القانون يمنع حفظه في الورشة",
     "لأنه يصبح أثقل بعد الجدل",
     "لأن الجدل والثني يُجهدانه، فيصبح أضعف وقد ينكسر"
    ],
+   "choices_en": [
+    "Because its color changes after use",
+    "Because the law forbids keeping it in the shop",
+    "Because it becomes heavier after twisting",
+    "Because twisting and bending stress it, so it becomes weaker and may break"
+   ],
    "answer": 3,
-   "explain_ar": "الجدل والثني والفك تُجهد المعدن وتترك فيه نقاط ضعف. السلك الجديد وحده يضمن القوة المطلوبة."
+   "explain_ar": "الجدل والثني والفك تُجهد المعدن وتترك فيه نقاط ضعف. السلك الجديد وحده يضمن القوة المطلوبة.",
+   "explain_en": "Twisting, bending and removal stress the metal and leave weak points in it. Only new wire guarantees the required strength."
   },
   {
    "q_ar": "ما الطريقة المفضلة في المراجع لثني طرفي المسمار الفاصل؟",
+   "q_en": "Which method of bending the prongs of a cotter pin do the references prefer?",
    "choices_ar": [
     "طرف فوق نهاية البرغي وطرف إلى أسفل على وجه الصامولة",
     "الطرفان مستقيمان دون ثني",
     "الطرفان ملفوفان حول البرغي عدة مرات",
     "الطرفان مقصوصان عند الصامولة دون ثني"
    ],
+   "choices_en": [
+    "One prong over the end of the bolt and one down against the face of the nut",
+    "Both prongs left straight, without bending",
+    "Both prongs wrapped around the bolt several times",
+    "Both prongs cut off at the nut without bending"
+   ],
    "answer": 0,
-   "explain_ar": "هذه الطريقة المفضلة، وتوجد طريقة بديلة يُثنى فيها الطرفان حول جانبي الصامولة. أما الطرف غير المثني فلا يمنع المسمار من الخروج."
+   "explain_ar": "هذه الطريقة المفضلة، وتوجد طريقة بديلة يُثنى فيها الطرفان حول جانبي الصامولة. أما الطرف غير المثني فلا يمنع المسمار من الخروج.",
+   "explain_en": "This is the preferred method, and there is an alternative method in which both prongs are bent around the sides of the nut. An unbent prong, however, does not stop the pin from working out."
   }
  ],
  "sources": [

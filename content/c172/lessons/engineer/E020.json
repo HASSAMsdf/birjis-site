@@ -6,7 +6,10 @@
  "order": 20,
  "title_ar": "الأبعاد والمحطات ونقطة الإسناد",
  "title_en": "Dimensions, stations and datum (ATA 06)",
- "ata": ["06", "08"],
+ "ata": [
+  "06",
+  "08"
+ ],
  "level": "beginner",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,75 +18,116 @@
   "أن يقرأ محطات مناطق الأمتعة في 172S، ويميّز حدود المنطقة من الذراع المعتمدة لها في الحساب.",
   "أن يطبّق وصف موقع عيب في تقرير فحص بإحداثيات يفهمها غيره."
  ],
+ "objectives_en": [
+  "Define the datum, the arm and the station, and explain how they relate to the center of gravity calculation.",
+  "Distinguish the three axes used to locate a point on the aircraft: the station, the butt line and the water line.",
+  "Read the stations of the 172S baggage areas, and distinguish the limits of an area from the arm specified for it in the calculation.",
+  "Apply this to describe the location of a defect in an inspection report with coordinates that others understand."
+ ],
  "summary_ar": "كيف يعطي فصل الأبعاد والمساحات كل نقطة في الطائرة عنواناً: نقطة الإسناد التي تُقاس منها المسافات، والذراع والمحطة، والخط الجانبي وخط المنسوب، مع أمثلة من سيسنا 172S ومناطق أمتعتها، وكيف تصف موقع عيب في تقرير فحص.",
+ "summary_en": "How the dimensions and areas chapter gives every point on the aircraft an address: the datum from which distances are measured, the arm and the station, the butt line and the water line, with examples from the Cessna 172S and its baggage areas, and how to describe the location of a defect in an inspection report.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا نحتاج عنواناً لكل نقطة؟",
-   "text": "تقرير فحص يقول: «شق صغير في جسم الطائرة خلف الباب». أي باب؟ وكم خلفه؟ في الأعلى أم في الأسفل؟ بلا نظام إحداثيات يضيع الوقت ويُفحص المكان الخطأ. فصل الأبعاد والمساحات ATA 06 يعطي كل نقطة في الطائرة عنواناً، ويعطي الطائرة أبعادها العامة التي تحتاجها لحساب الوزن، ولإدخالها الهنجر، ولتحديد موقع قطعة أو عيب."
+   "heading_en": "Why does every point need an address?",
+   "text": "تقرير فحص يقول: «شق صغير في جسم الطائرة خلف الباب». أي باب؟ وكم خلفه؟ في الأعلى أم في الأسفل؟ بلا نظام إحداثيات يضيع الوقت ويُفحص المكان الخطأ. فصل الأبعاد والمساحات ATA 06 يعطي كل نقطة في الطائرة عنواناً، ويعطي الطائرة أبعادها العامة التي تحتاجها لحساب الوزن، ولإدخالها الهنجر، ولتحديد موقع قطعة أو عيب.",
+   "text_en": "An inspection report says: \"Small crack in the fuselage behind the door.\" Which door? How far behind it? Upper or lower? Without a coordinate system, time is wasted and the wrong place gets inspected. The dimensions and areas chapter, ATA 06, gives every point on the aircraft an address, and gives the aircraft the overall dimensions you need for the weight calculation, for moving it into the hangar, and for locating a part or a defect."
   },
   {
    "type": "text",
    "heading": "الأبعاد العامة",
-   "text": "يعرض القسم 1 من دليل المعلومات رسماً بثلاثة مناظر للطائرة مع أبعادها الرئيسية: باع الجناح، والطول، والارتفاع، وبعض المسافات على الأرض. باع جناح 172 نحو {{fact:dim.c172_span}} حسب مصدر عام قيد التحقق، وبه يُضبط مقياس النموذج ثلاثي الأبعاد في هذا الموقع.\n\nخذ الأرقام الدقيقة من دليل طائرتك، وانتبه إلى أن الارتفاع المقيس يتغير مع ضغط الدعامة الأمامية والإطارات ومع حمل الطائرة. وحين تُدخل الطائرة هنجراً ضيقاً، فالباع والارتفاع عند الذيل هما ما يحدد المسافات الآمنة."
+   "heading_en": "Overall dimensions",
+   "text": "يعرض القسم 1 من دليل المعلومات رسماً بثلاثة مناظر للطائرة مع أبعادها الرئيسية: باع الجناح، والطول، والارتفاع، وبعض المسافات على الأرض. باع جناح 172 نحو {{fact:dim.c172_span}} حسب مصدر عام قيد التحقق، وبه يُضبط مقياس النموذج ثلاثي الأبعاد في هذا الموقع.\n\nخذ الأرقام الدقيقة من دليل طائرتك، وانتبه إلى أن الارتفاع المقيس يتغير مع ضغط الدعامة الأمامية والإطارات ومع حمل الطائرة. وحين تُدخل الطائرة هنجراً ضيقاً، فالباع والارتفاع عند الذيل هما ما يحدد المسافات الآمنة.",
+   "text_en": "Section 1 of the Information Manual shows a three-view drawing of the aircraft with its main dimensions: the wingspan, the length, the height, and some distances on the ground. The wingspan of the 172 is about {{fact:dim.c172_span}} according to a public source still being verified, and it is used to set the scale of the three-dimensional model on this site.\n\nTake the exact figures from your aircraft's manual, and note that the measured height changes with the nose strut and tire pressures and with how the aircraft is loaded. When you move the aircraft into a narrow hangar, the span and the height at the tail are what set the safe clearances."
   },
   {
    "type": "text",
    "heading": "نقطة الإسناد والذراع والعزم",
-   "text": "نقطة الإسناد (Datum, ATA 08) مستوى عمودي وهمي يختاره المصنّع، وتُقاس منه كل المسافات الأفقية على طول الطائرة. لا يلزم أن تكون على الطائرة نفسها؛ قد تكون عند الأنف، أو عند الجدار الناري، أو أمام الطائرة كلها. وفي عائلة 172 تقع حسب ما نعرفه عند الوجه الأمامي للجدار الناري، وهذا قيد التحقق في صحيفة بيانات شهادة النوع (TCDS) وفي القسم 6 من دليل المعلومات.\n\nالمسافة الأفقية من نقطة الإسناد إلى مركز ثقل جسم ما هي الذراع (Arm, ATA 08)، وتُكتب في الاصطلاح الشائع موجبة خلف نقطة الإسناد وسالبة أمامها. وحاصل ضرب الوزن في الذراع هو العزم (Moment, ATA 08)، وعليه يُبنى حساب مركز الثقل (Center of gravity) في الوزن والاتزان (Weight and balance)."
+   "heading_en": "Datum, arm and moment",
+   "text": "نقطة الإسناد (Datum, ATA 08) مستوى عمودي وهمي يختاره المصنّع، وتُقاس منه كل المسافات الأفقية على طول الطائرة. لا يلزم أن تكون على الطائرة نفسها؛ قد تكون عند الأنف، أو عند الجدار الناري، أو أمام الطائرة كلها. وفي عائلة 172 تقع حسب ما نعرفه عند الوجه الأمامي للجدار الناري، وهذا قيد التحقق في صحيفة بيانات شهادة النوع (TCDS) وفي القسم 6 من دليل المعلومات.\n\nالمسافة الأفقية من نقطة الإسناد إلى مركز ثقل جسم ما هي الذراع (Arm, ATA 08)، وتُكتب في الاصطلاح الشائع موجبة خلف نقطة الإسناد وسالبة أمامها. وحاصل ضرب الوزن في الذراع هو العزم (Moment, ATA 08)، وعليه يُبنى حساب مركز الثقل (Center of gravity) في الوزن والاتزان (Weight and balance).",
+   "text_en": "The datum (ATA 08) is an imaginary vertical plane chosen by the manufacturer, from which all horizontal distances along the aircraft are measured. It does not have to be on the aircraft itself; it may be at the nose, at the firewall, or ahead of the whole aircraft. In the 172 family, as far as we know, it is at the front face of the firewall; this is still to be verified against the Type Certificate Data Sheet (TCDS) and Section 6 of the Information Manual.\n\nThe horizontal distance from the datum to the center of gravity of an item is the arm; by the common convention it is written positive aft of the datum and negative forward of it. Weight multiplied by arm is the moment, and the center of gravity calculation in weight and balance is built on it."
   },
   {
    "type": "diagram",
    "diagram": "weight_balance_cg",
-   "caption": "نقطة الإسناد والذراع والعزم: كل وزن يُضرب في بعده عن نقطة الإسناد، ومجموع العزوم مقسوماً على الوزن الكلي يعطي موقع مركز الثقل."
+   "caption": "نقطة الإسناد والذراع والعزم: كل وزن يُضرب في بعده عن نقطة الإسناد، ومجموع العزوم مقسوماً على الوزن الكلي يعطي موقع مركز الثقل.",
+   "caption_en": "Datum, arm and moment: each weight is multiplied by its distance from the datum, and the sum of the moments divided by the total weight gives the location of the center of gravity."
   },
   {
    "type": "text",
    "heading": "المحطات والخطوط",
-   "text": "المحطة (Station, ATA 06) موقع على طول جسم الطائرة يُعبَّر عنه بالمسافة بالإنش من نقطة الإسناد، ولذلك تتطابق المحطة والذراع عادة في الاتجاه الطولي. هكذا يقول المهندس «الحاجز عند المحطة كذا» فيعرف الجميع مكانه.\n\nولتحديد نقطة في الفضاء يُضاف محوران: الخط الجانبي (Butt line, ATA 06) يقيس البعد يميناً أو يساراً عن خط منتصف الطائرة، وخط المنسوب (Water line, ATA 06) يقيس الارتفاع عن مستوى مرجعي أفقي. وفي الجناح تُقاس محطات الجناح عادة من خط المنتصف نحو الطرف.\n\nمثال من 172S: حسب القسم 6 من دليل المعلومات تمتد منطقة الأمتعة الأولى بين المحطتين {{fact:bag.area1_stations}}، والثانية بين المحطتين {{fact:bag.area2_stations}}. هذه حدود المنطقة خلف نقطة الإسناد، لا ذراعها. ويعطي القسم 6 من دليل المعلومات لكل منطقة ذراعاً واحدة تُستعمل في الحساب، فلا تضرب وزن الأمتعة في أحد الحدين، وإلا خرج العزم ومركز الثقل خاطئين."
+   "heading_en": "Stations and lines",
+   "text": "المحطة (Station, ATA 06) موقع على طول جسم الطائرة يُعبَّر عنه بالمسافة بالإنش من نقطة الإسناد، ولذلك تتطابق المحطة والذراع عادة في الاتجاه الطولي. هكذا يقول المهندس «الحاجز عند المحطة كذا» فيعرف الجميع مكانه.\n\nولتحديد نقطة في الفضاء يُضاف محوران: الخط الجانبي (Butt line, ATA 06) يقيس البعد يميناً أو يساراً عن خط منتصف الطائرة، وخط المنسوب (Water line, ATA 06) يقيس الارتفاع عن مستوى مرجعي أفقي. وفي الجناح تُقاس محطات الجناح عادة من خط المنتصف نحو الطرف.\n\nمثال من 172S: حسب القسم 6 من دليل المعلومات تمتد منطقة الأمتعة الأولى بين المحطتين {{fact:bag.area1_stations}}، والثانية بين المحطتين {{fact:bag.area2_stations}}. هذه حدود المنطقة خلف نقطة الإسناد، لا ذراعها. ويعطي القسم 6 من دليل المعلومات لكل منطقة ذراعاً واحدة تُستعمل في الحساب، فلا تضرب وزن الأمتعة في أحد الحدين، وإلا خرج العزم ومركز الثقل خاطئين.",
+   "text_en": "A station is a position along the fuselage expressed as the distance in inches from the datum, which is why the station and the arm usually coincide in the longitudinal direction. That way an engineer can say \"the bulkhead at station such-and-such\" and everyone knows where it is.\n\nTo locate a point in space, two more axes are added: the butt line measures the distance right or left of the aircraft centerline, and the water line measures the height above a horizontal reference plane. On the wing, wing stations are usually measured from the centerline outward toward the tip.\n\nAn example from the 172S: according to Section 6 of the Information Manual, the first baggage area extends between stations {{fact:bag.area1_stations}}, and the second between stations {{fact:bag.area2_stations}}. These are the area's limits, measured aft of the datum, not its arm. Section 6 of the Information Manual gives each area a single arm to be used in the calculation, so do not multiply the baggage weight by either limit; otherwise the moment and the center of gravity will come out wrong."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجدار الناري ومنطقتا الأمتعة والمقاعد على طول جسم الطائرة",
-   "parts": ["firewall", "baggage_compartment", "seats_rails", "fuselage", "tailcone_bulkhead"],
+   "label_en": "Show on the aircraft: the firewall, the two baggage areas and the seats along the fuselage",
+   "parts": [
+    "firewall",
+    "baggage_compartment",
+    "seats_rails",
+    "fuselage",
+    "tailcone_bulkhead"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "المناطق والمساحات",
-   "text": "في طائرات النقل يقسم هذا الفصل الطائرة أيضاً إلى مناطق مرقمة، ولكل لوحة فحص رقم يدل على منطقتها، فتقول بطاقة العمل «افتح اللوحة كذا» دون وصف طويل. أدلة الطائرات الخفيفة أبسط عادة، لكنك قد تجد فيها رسماً لمواقع لوحات الفحص.\n\nو«المساحات» تشمل مساحة الجناح والأسطح، ومنها تُحسب قيم مثل حمل الجناح، أي الوزن على كل وحدة مساحة. يذكر دليل المعلومات لطائرة 172S حمل جناح قدره {{fact:loading.wing}}."
+   "heading_en": "Zones and areas",
+   "text": "في طائرات النقل يقسم هذا الفصل الطائرة أيضاً إلى مناطق مرقمة، ولكل لوحة فحص رقم يدل على منطقتها، فتقول بطاقة العمل «افتح اللوحة كذا» دون وصف طويل. أدلة الطائرات الخفيفة أبسط عادة، لكنك قد تجد فيها رسماً لمواقع لوحات الفحص.\n\nو«المساحات» تشمل مساحة الجناح والأسطح، ومنها تُحسب قيم مثل حمل الجناح، أي الوزن على كل وحدة مساحة. يذكر دليل المعلومات لطائرة 172S حمل جناح قدره {{fact:loading.wing}}.",
+   "text_en": "On transport aircraft, this chapter also divides the aircraft into numbered zones, and every access panel has a number that indicates its zone, so the task card says \"open panel such-and-such\" without a long description. Light aircraft manuals are usually simpler, but you may find in them a drawing of the access panel locations.\n\nThe \"areas\" include the wing area and the areas of the surfaces, from which values such as wing loading are calculated, that is, the weight per unit of area. The Information Manual for the 172S gives a wing loading of {{fact:loading.wing}}."
   },
   {
    "type": "steps",
    "title": "تطبيق: وصف موقع عيب في تقرير",
+   "title_en": "In practice: describing the location of a defect in a report",
    "items": [
     "حدد المحطة الطولية بالقياس من علامة معروفة، كحاجز أو وصلة، موقعها مبين في الدليل.",
     "حدد الجهة: يمين أو يسار، والبعد عن خط المنتصف إن لزم.",
     "حدد الارتفاع أو السطح: أعلى، أو أسفل، أو خط منسوب.",
     "اكتب المرجع: رقم الشكل في الدليل ومراجعته.",
     "أرفق صورة عليها مقياس، ليجد من بعدك المكان نفسه."
+   ],
+   "items_en": [
+    "Find the longitudinal station by measuring from a known reference, such as a bulkhead or a splice, whose location is shown in the manual.",
+    "State the side: right or left, and the distance from the centerline if needed.",
+    "State the height or the surface: upper, lower, or a water line.",
+    "Write the reference: the figure number in the manual and its revision.",
+    "Attach a photo with a scale, so whoever comes after you finds the same spot."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "مرجع واحد لكل الأذرع",
-   "text": "حين تجمع بيانات من مصادر مختلفة، مثل تقرير وزن قديم أو ملحق شهادة نوع إضافية، تأكد أنها تقيس من نقطة الإسناد نفسها. ذراع من مرجع آخر تُفسد حساب مركز الثقل، وطائرة مركز ثقلها خارج الحدود قد يصعب التحكم بها أو يستحيل. وعند تحريك الطائرة في الهنجر راقب طرفي الجناح والذيل. هذا الدرس تعليمي."
+   "title_en": "One reference for all arms",
+   "text": "حين تجمع بيانات من مصادر مختلفة، مثل تقرير وزن قديم أو ملحق شهادة نوع إضافية، تأكد أنها تقيس من نقطة الإسناد نفسها. ذراع من مرجع آخر تُفسد حساب مركز الثقل، وطائرة مركز ثقلها خارج الحدود قد يصعب التحكم بها أو يستحيل. وعند تحريك الطائرة في الهنجر راقب طرفي الجناح والذيل. هذا الدرس تعليمي.",
+   "text_en": "When you combine data from different sources, such as an old weighing report or a supplement for a Supplemental Type Certificate, make sure they measure from the same datum. An arm from another reference corrupts the center of gravity calculation, and an aircraft with its center of gravity outside the limits may be difficult or impossible to control. When moving the aircraft in the hangar, watch the wingtips and the tail. This lesson is for educational use."
   },
   {
    "type": "check",
    "q_ar": "تقرير وزن قديم لطائرة 172 فيه أذرع تختلف عن أذرع دليلك بفارق ثابت لكل البنود. ماذا تشك؟",
-   "a_ar": "أن التقرير استعمل نقطة إسناد مختلفة. أتحقق من المرجع، وأحوّل الأذرع إلى نقطة الإسناد المعتمدة قبل أي حساب."
+   "q_en": "An old weighing report for a 172 lists arms that differ from the arms in your manual by the same fixed amount for every item. What do you suspect?",
+   "a_ar": "أن التقرير استعمل نقطة إسناد مختلفة. أتحقق من المرجع، وأحوّل الأذرع إلى نقطة الإسناد المعتمدة قبل أي حساب.",
+   "a_en": "That the report used a different datum. I check the reference and convert the arms to the approved datum before any calculation."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: افتراض أن نقطة الإسناد على أنف الطائرة دائماً.\n\nثانياً: نسيان إشارة الذراع لجسم أمام نقطة الإسناد.\n\nثالثاً: وصف موقع عيب بكلمات مثل «قرب» و«خلف» دون محطة أو جهة.\n\nرابعاً: أخذ الأبعاد من مصدر عام بدل دليل الطائرة نفسها."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: افتراض أن نقطة الإسناد على أنف الطائرة دائماً.\n\nثانياً: نسيان إشارة الذراع لجسم أمام نقطة الإسناد.\n\nثالثاً: وصف موقع عيب بكلمات مثل «قرب» و«خلف» دون محطة أو جهة.\n\nرابعاً: أخذ الأبعاد من مصدر عام بدل دليل الطائرة نفسها.",
+   "text_en": "First: assuming the datum is always at the nose of the aircraft.\n\nSecond: forgetting the sign of the arm for an item forward of the datum.\n\nThird: describing the location of a defect with words like \"near\" and \"behind\" without a station or a side.\n\nFourth: taking dimensions from a public source instead of the manual for the aircraft itself."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "نقطة الإسناد مستوى وهمي تُقاس منه المسافات الطولية، والذراع والمحطة مسافتان منه، والخط الجانبي وخط المنسوب يكملان الإحداثيات. بهذه العناوين تحسب مركز الثقل، وتصف مكان العيب، وتطلب القطعة الصحيحة. وكل رقم دقيق يأتي من دليل الطائرة وصحيفة بياناتها."
+   "heading_en": "Summary",
+   "text": "نقطة الإسناد مستوى وهمي تُقاس منه المسافات الطولية، والذراع والمحطة مسافتان منه، والخط الجانبي وخط المنسوب يكملان الإحداثيات. بهذه العناوين تحسب مركز الثقل، وتصف مكان العيب، وتطلب القطعة الصحيحة. وكل رقم دقيق يأتي من دليل الطائرة وصحيفة بياناتها.",
+   "text_en": "The datum is an imaginary plane from which longitudinal distances are measured; the arm and the station are distances from it, and the butt line and the water line complete the coordinates. With these addresses you calculate the center of gravity, describe where a defect is, and order the correct part. Every exact figure comes from the aircraft's manual and its data sheet."
   }
  ],
  "key_terms": [
@@ -116,66 +160,121 @@
  "quiz": [
   {
    "q_ar": "ما نقطة الإسناد؟",
+   "q_en": "What is the datum?",
    "choices_ar": [
     "مركز ثقل الطائرة الفارغة",
     "مستوى عمودي وهمي يختاره المصنّع وتُقاس منه المسافات الأفقية",
     "النقطة التي تُرفع منها الطائرة بالرافعة",
     "منتصف باع الجناح"
    ],
+   "choices_en": [
+    "The center of gravity of the empty aircraft",
+    "An imaginary vertical plane chosen by the manufacturer from which horizontal distances are measured",
+    "The point at which the aircraft is lifted with a jack",
+    "The middle of the wingspan"
+   ],
    "answer": 1,
-   "explain_ar": "نقطة الإسناد مرجع ثابت للقياس يختاره المصنّع، وقد تكون خارج الطائرة. أما مركز الثقل فيتغير مع الحمل، ويُحسب بالنسبة إليها."
+   "explain_ar": "نقطة الإسناد مرجع ثابت للقياس يختاره المصنّع، وقد تكون خارج الطائرة. أما مركز الثقل فيتغير مع الحمل، ويُحسب بالنسبة إليها.",
+   "explain_en": "The datum is a fixed measuring reference chosen by the manufacturer, and it may lie outside the aircraft. The center of gravity, by contrast, changes with loading and is calculated relative to the datum."
   },
   {
    "q_ar": "جسم يقع أمام نقطة الإسناد. ما إشارة ذراعه في الاصطلاح الشائع؟",
+   "q_en": "An item is located forward of the datum. By the common convention, what is the sign of its arm?",
    "choices_ar": [
     "موجبة دائماً",
     "صفر دائماً",
     "سالبة",
     "تعتمد على وزن الجسم"
    ],
+   "choices_en": [
+    "Always positive",
+    "Always zero",
+    "Negative",
+    "It depends on the item's weight"
+   ],
    "answer": 2,
-   "explain_ar": "في الاصطلاح الشائع الذراع موجبة خلف نقطة الإسناد وسالبة أمامها. والإشارة تحدد اتجاه العزم في حساب مركز الثقل."
+   "explain_ar": "في الاصطلاح الشائع الذراع موجبة خلف نقطة الإسناد وسالبة أمامها. والإشارة تحدد اتجاه العزم في حساب مركز الثقل.",
+   "explain_en": "By the common convention, the arm is positive aft of the datum and negative forward of it. The sign sets the direction of the moment in the center of gravity calculation."
   },
   {
    "q_ar": "ماذا يقيس الخط الجانبي (Butt line)؟",
+   "q_en": "What does the butt line measure?",
    "choices_ar": [
     "البعد يميناً أو يساراً عن خط منتصف الطائرة",
     "الارتفاع عن مستوى مرجعي",
     "المسافة الطولية من نقطة الإسناد",
     "زاوية ميلان الجناح"
    ],
+   "choices_en": [
+    "The distance right or left of the aircraft centerline",
+    "The height above a reference plane",
+    "The longitudinal distance from the datum",
+    "The tilt angle of the wing"
+   ],
    "answer": 0,
-   "explain_ar": "الخط الجانبي للبعد الجانبي عن خط المنتصف، وخط المنسوب للارتفاع، والمحطة للمسافة الطولية."
+   "explain_ar": "الخط الجانبي للبعد الجانبي عن خط المنتصف، وخط المنسوب للارتفاع، والمحطة للمسافة الطولية.",
+   "explain_en": "The butt line is for the lateral distance from the centerline, the water line for height, and the station for longitudinal distance."
   },
   {
    "q_ar": "منطقة الأمتعة الأولى في 172S تمتد بين محطتين. بأي رقم تضرب وزن الأمتعة فيها لحساب عزمها؟",
+   "q_en": "The first baggage area in the 172S extends between two stations. By what number do you multiply the weight of the baggage in it to calculate its moment?",
    "choices_ar": [
     "المحطة الأمامية للمنطقة",
     "المحطة الخلفية للمنطقة",
     "الفرق بين المحطتين",
     "الذراع الواحدة التي يعطيها القسم 6 من دليل المعلومات لتلك المنطقة"
    ],
+   "choices_en": [
+    "The forward station of the area",
+    "The aft station of the area",
+    "The difference between the two stations",
+    "The single arm that Section 6 of the Information Manual gives for that area"
+   ],
    "answer": 3,
-   "explain_ar": "المحطات تحدد موقع المنطقة وحدودها، والذراع المعتمدة لها في القسم 6 هي التي يُضرب فيها الوزن. الضرب في أحد الحدين أو في طول المنطقة يعطي عزماً خاطئاً ومركز ثقل خاطئاً."
+   "explain_ar": "المحطات تحدد موقع المنطقة وحدودها، والذراع المعتمدة لها في القسم 6 هي التي يُضرب فيها الوزن. الضرب في أحد الحدين أو في طول المنطقة يعطي عزماً خاطئاً ومركز ثقل خاطئاً.",
+   "explain_en": "The stations define the area's location and limits, and the arm specified for it in Section 6 is the one the weight is multiplied by. Multiplying by either limit or by the length of the area gives a wrong moment and a wrong center of gravity."
   },
   {
    "q_ar": "قست ارتفاع الطائرة عند الذيل فوجدته يختلف قليلاً عن رسم دليل المعلومات. ما التفسير الأرجح؟",
+   "q_en": "You measured the aircraft's height at the tail and found it slightly different from the Information Manual drawing. What is the most likely explanation?",
    "choices_ar": [
     "الدليل خاطئ دائماً",
     "الارتفاع المقيس يتأثر بضغط الدعامة الأمامية والإطارات وبحمل الطائرة",
     "الطائرة أطول مما صُنعت",
     "الارتفاع لا يتغير إلا بتغير الطراز"
    ],
+   "choices_en": [
+    "The manual is always wrong",
+    "The measured height is affected by the nose strut and tire pressures and by how the aircraft is loaded",
+    "The aircraft is taller than when it was built",
+    "The height changes only when the model changes"
+   ],
    "answer": 1,
-   "explain_ar": "وضع الطائرة على الأرض يتغير مع ضغط الدعامة والإطارات ومع الحمل، فيتغير الارتفاع المقيس. لذلك تُذكر في الرسم شروط القياس."
+   "explain_ar": "وضع الطائرة على الأرض يتغير مع ضغط الدعامة والإطارات ومع الحمل، فيتغير الارتفاع المقيس. لذلك تُذكر في الرسم شروط القياس.",
+   "explain_en": "The aircraft's attitude on the ground changes with strut and tire pressures and with loading, so the measured height changes. That is why the drawing states the measuring conditions."
   }
  ],
  "sources": [
-  {"id": "GEN", "loc": "Chapter 6"},
-  {"id": "AF", "loc": "Chapter 1"},
-  {"id": "IM", "loc": "Section 1, Section 6"},
-  {"id": "TCDS-3A12", "loc": "TCDS 3A12, current revision on FAA DRS"},
-  {"id": "W172", "loc": "Specifications"}
+  {
+   "id": "GEN",
+   "loc": "Chapter 6"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 1"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1, Section 6"
+  },
+  {
+   "id": "TCDS-3A12",
+   "loc": "TCDS 3A12, current revision on FAA DRS"
+  },
+  {
+   "id": "W172",
+   "loc": "Specifications"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

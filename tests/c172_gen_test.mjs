@@ -33,8 +33,7 @@ import LEAK from "./lib/leak.cjs";
 const require = createRequire(import.meta.url), acorn = require("acorn");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else console.log("ok  ", what); };
-const PAID_FIELDS = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
-  "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar"];   // the last six: content/c172/cockpit-modes.json
+const PAID_FIELDS = LEAK.PAID_FIELDS;   // the paid fields and their English siblings (tests/lib/leak.cjs; *_ar's last six and *_en's: content/c172/cockpit-modes.json)
 // generated files that render paid content (they read L.objectives_ar…, never hold a value): the data file carries C7R (render.mjs),
 // the cockpit file reads the mode texts it is given (s.step_ar, T.sim_intro_ar, x.effect_ar…). A paid field as an object key stays
 // forbidden in them too (4), C7D itself, the data, is checked for paid field names in 7, and the cockpit for the mode sentences in 9.
@@ -101,10 +100,10 @@ if (DATA) {
   const PC = rd("content/catalog/parts.json").parts, CAT = [...rd("content/catalog/engineer.json"), ...rd("content/catalog/pilot.json")], SRC = rd("content/sources.json");
   const FL = loadFacts(), FM = Object.fromEntries(FL.map((f) => [f.key, f])), free = freeLessonIds();
   // fields, and no paid field name in the data at all (as a key or anywhere in its text)
-  const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots", "tours"], json = JSON.stringify(D);
+  const KEYS = ["parts", "groups", "lessons", "modules", "sources", "facts", "specs", "diagrams", "views", "hotspots", "tours", "hotspots_en"], json = JSON.stringify(D);
   ok(same(Object.keys(D), KEYS), `C7D has exactly its public fields (${Object.keys(D).join(", ")})`);
-  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "status", "source_id", "title", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
-  const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
+  const paidIn = [...PAID_FIELDS, "summary_ar", "materials_ar", "fasteners_ar", "claim_ar", "q_ar", "a_ar", "summary_en", "materials_en", "fasteners_en", "q_en", "a_en"].filter((k) => json.includes(k)), FIELDS = new Set([...KEYS, "value", "unit", "value_en", "unit_en", "status", "source_id", "title", "title_en", "url", "license", "plan", "side", "w", "h", "gy", "r"]), odd = [];
+  const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots|hotspots_en)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
   keysOf(D, ""); ok(!paidIn.length && !odd.length && !LEAK.hitsIn(json).length, `C7D holds no paid field name and no field but its own (${[...paidIn, ...odd].slice(0, 6).join(", ")})`);
   // the texts exactly as content/ has them (the catalog is the fixed contract; these may hold the digits of a title such as «172»)
   ok(D.parts.length === 100 && D.parts.every((r, i) => same(r.slice(0, 5), [PC[i].id, PC[i].name_ar, PC[i].name_en, PC[i].ata, PC[i].group]) && r[6] === !!PC[i].schematic && typeof r[5] === "boolean"),
@@ -113,18 +112,25 @@ if (DATA) {
   ok(D.lessons.length === 200 && D.lessons.every((r, i) => same(r, [CAT[i].id, CAT[i].track, CAT[i].module, CAT[i].title_ar, CAT[i].title_en, free.has(CAT[i].id)])),
     "C7D.lessons: the 200 catalog rows (id, track, module, titles) in catalog order");
   ok(D.lessons.filter((r) => r[5]).length === free.size && free.size === 23, `C7D.lessons: free = the first lesson of each module, the server's own rule (${free.size})`);
-  { const H = rd("content/c172/cockpit.json").hotspots; ok(same(D.hotspots, Object.fromEntries(H.map((h) => [h.id, h.name_ar]))) && Object.keys(D.hotspots).length === H.length, `C7D.hotspots = the cockpit hotspots' Arabic names (${Object.keys(D.hotspots).length})`); }
-  ok(same(D.sources, Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }]))), "C7D.sources = content/sources.json (title, url, license), as site-data.js publishes them");
-  ok(same(D.facts, Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status, source_id: f.source_id }]))), `C7D.facts = content/facts + facts.d (${Object.keys(D.facts).length}: value, unit, status, source)`);
+  { const H = rd("content/c172/cockpit.json").hotspots; ok(same(D.hotspots, Object.fromEntries(H.map((h) => [h.id, h.name_ar]))) && Object.keys(D.hotspots).length === H.length, `C7D.hotspots = the cockpit hotspots' Arabic names (${Object.keys(D.hotspots).length})`);
+    ok(same(D.hotspots_en, Object.fromEntries(H.map((h) => [h.id, h.name_en]))), `C7D.hotspots_en = their English names (${Object.keys(D.hotspots_en).length})`); }
+  ok(same(D.sources, Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]))) && SRC.filter((s) => /[\u0600-\u06FF]/.test(s.title)).every((s) => s.title_en && !/[\u0600-\u06FF]/.test(s.title_en)),
+    "C7D.sources = content/sources.json (title, url, license), as site-data.js publishes them; every Arabic title has its English (title_en) for the app's English mode");
+  ok(same(D.facts, Object.fromEntries(FL.map((f) => [f.key, { value: f.value, unit: f.unit, ...(f.value_en != null ? { value_en: f.value_en } : {}), ...(f.unit_en != null ? { unit_en: f.unit_en } : {}), status: f.status, source_id: f.source_id }]))),
+    `C7D.facts = content/facts + facts.d (${Object.keys(D.facts).length}: value, unit, their English where a fact has it, status, source)`);
   // every number that is not geometry is a facts-map entry: a JSON number only in the geometry or the facts map; a digit in a text only
   // in the catalog/source texts above, or written out from a verified fact (spec values, {{fact:key}} in a function)
-  const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23]|hotspots|tours\.\d+\.([1-3]|5\.\d+\.1))(\.|$)/;   /* a tour's lesson id, titles («IO-360») and catalog part ids */
+  const stray = [], GEOM = /^(views|parts\.\d+\.(8|9)|facts)(\.|$)/, VERBATIM = /^(parts\.\d+\.[0-4]|groups|modules|lessons\.\d+\.[0-4]|sources|diagrams|specs\.\d+\.[23]|hotspots|hotspots_en|tours\.\d+\.([1-3]|5\.\d+\.1))(\.|$)/;   /* a tour's lesson id, titles («IO-360») and catalog part ids */
   const walk = (v, p) => { if (GEOM.test(p)) return; if (Array.isArray(v)) return v.forEach((x, i) => walk(x, p ? `${p}.${i}` : String(i))); if (v && typeof v === "object") return Object.entries(v).forEach(([k, x]) => walk(x, p ? `${p}.${k}` : k));
-    if (typeof v === "number") stray.push(`${p}=${v}`); else if (typeof v === "string" && /\d/.test(v) && !VERBATIM.test(p) && !/^parts\.\d+\.7$|^specs\.\d+\.1$/.test(p)) stray.push(`${p}=«${v.slice(0, 40)}»`); };
+    if (typeof v === "number") stray.push(`${p}=${v}`); else if (typeof v === "string" && /\d/.test(v) && !VERBATIM.test(p) && !/^parts\.\d+\.(7|10)$|^specs\.\d+\.1$/.test(p)) stray.push(`${p}=«${v.slice(0, 40)}»`); };
   walk(D, ""); ok(!stray.length, `C7D: no number outside the geometry, the facts map and the catalog texts ${stray.slice(0, 4).join(" | ")}`);
   const fnBad = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`), src = String(P.function_ar || ""), keys = [...src.matchAll(/\{\{fact:([a-z0-9_.]+)\}\}/g)].map((m) => m[1]);
     return /\d/.test(src.replace(/\{\{fact:[^}]+\}\}/g, "")) || keys.some((k) => !FM[k] || FM[k].status !== "verified") || r[7] !== src.replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => factText(FM[k])); }).map((r) => r[0]);
   ok(!fnBad.length, `C7D.parts: each function = the part card's function_ar, its numbers only {{fact:key}} of verified facts, written out as factText ${fnBad.slice(0, 5).join(", ")}`);
+  // its English (public, as function_ar is): the card's function_en written out the same way, "" while the card has none, never Arabic
+  const fnEn = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`), src = String(P.function_en || "");
+    return r.length !== 11 || /[\u0600-\u06FF]/.test(r[10]) || r[10] !== src.replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => factText(FM[k])); }).map((r) => r[0]);
+  ok(!fnEn.length, `C7D.parts: each row ends with the card's function_en written out as factText ("" without one; ${D.parts.filter((r) => r[10]).length} have it) ${fnEn.slice(0, 5).join(", ")}`);
   const camBad = D.parts.filter((r) => { const P = rd(`content/c172/parts/${r[0]}.json`); return !same(r[8], [P.camera.pos, P.camera.target]) || !same(r[9], P.explode); }).map((r) => r[0]);
   ok(!camBad.length, `C7D.parts: camera and explode = the part card's (numbers only) ${camBad.slice(0, 5).join(", ")}`);
   const specBad = D.specs.filter((r, i) => { const f = FM[r[3]], S = f && SRC.find((s) => s.id === f.source_id);
@@ -152,6 +158,20 @@ if (DATA) {
       "C7R.lessonParts(E002): seven pieces in LESSON_PARTS order, joined = lessonBody; only the quiz piece holds the v2 quiz form"); }
   const texts = D.parts.slice(0, 20).map((r) => r[7]).concat(["{{fact:speed.vne}} و{{fact:load.normal_neg_flaps_up}} و{{fact:speed.rotate_normal}} و{{fact:no.such}}"]);
   ok(texts.every((t) => C7R.inline(t, FM) === inline(t, FM)) && Object.values(FM).every((f) => C7R.factText(f) === factText(f)), "C7R.inline and C7R.factText = render.mjs (a verified, a negative, a needs_review and a missing fact)");
+  // a year (a unitless whole number 1900–2100: nxi.since, cockpit.aoa_since, …) keeps its four digits («2017», it read «2,017»); every
+  // other number keeps its grouping («2,700 RPM», a unitless count, a decimal)
+  { const yrs = Object.entries(FM).filter(([, f]) => !f.unit && Number.isInteger(f.value) && f.value >= 1900 && f.value <= 2100), out = yrs.map(([k, f]) => [k, factText(f), C7R.factText(f)]);
+    const other = [[{ value: 2700, unit: "RPM" }, "2,700 RPM"], [{ value: 18000, unit: "ft MSL" }, "18,000 ft MSL"], [{ value: 4, unit: "" }, "4"], [{ value: 12500, unit: "" }, "12,500"], [{ value: 1013.2, unit: "hPa" }, "1,013.2 hPa"], [{ value: -2, unit: "°" }, "−2°"], [{ value: "2019 أو 2020", unit: "" }, "2019 أو 2020"]];
+    ok(yrs.length >= 5 && ["nxi.since", "cockpit.aoa_since", "cockpit.gi275_after", "cockpit.light_switch_since", "audio.newer_style_approx"].every((k) => FM[k] && yrs.some(([y]) => y === k)) && out.every(([, a, b]) => /^(19|20|21)\d\d$/.test(a) && a === b) && other.every(([f, w]) => factText(f) === w && C7R.factText(f) === w),
+      `factText: the ${yrs.length} year facts keep their four digits (${out.map(([k, a]) => k + "=" + a).join(", ")}); other numbers keep their grouping`);
+    const e1 = C7R.lessonBody(rd("content/c172/lessons/engineer/E001.json"), ctxOf(new Set(), ""));
+    ok(/data-k="nxi\.since"[^>]*>2017<\/bdi>/.test(e1) && yrs.every(([k]) => !new RegExp(`data-k="${k.replace(/\./g, "\\.")}"[^>]*>\\d,\\d{3}<`).test(e1)), "E001 shows the year nxi.since as «2017», not «2,017»"); }
+  // a fact whose value is words (esp.introduced «2019 أو 2020», cited by P034's English) reads its value_en in an English text, its Arabic
+  // value in an Arabic one; the app's data carries value_en (an English sentence printed «since 2019 أو 2020» once the fact is verified)
+  { const f = { value: "2019 أو 2020", unit: "", value_en: "2019 or 2020", status: "verified", source_id: "CAP172S" }, F1 = { "esp.introduced": f }, t = "since {{fact:esp.introduced}}";
+    const en = [inline(t, F1, true), C7R.inline(t, F1, true)], ar = [inline(t, F1), C7R.inline(t, F1)];
+    ok(en.every((h) => />2019 or 2020<\/bdi>/.test(h) && !/[؀-ۿ]/.test(h)) && ar.every((h) => />2019 أو 2020<\/bdi>/.test(h)) && FM["esp.introduced"]?.value_en === "2019 or 2020" && C7R.factText({ value: 3, unit: "قدم", unit_en: "ft" }, true) === "3 ft",
+      `factText in English: a worded value reads its value_en (render.mjs and C7R), Arabic keeps the value, the app's facts carry it ${JSON.stringify([en[0], ar[0]])}`); }
 }
 
 // ---- 9: the cockpit file (BIRJIS_CK172), when that target exists

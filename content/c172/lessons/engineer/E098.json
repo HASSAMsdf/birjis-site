@@ -17,26 +17,39 @@
   "أن يطبّق الفحص الوظيفي الآمن للمنبه وفحص فتحته وأنبوبه وصفّارته.",
   "أن يعرف أن أي إصلاح في الحافة الأمامية قرب الفتحة قد يغيّر نقطة التحذير، فيحيل الضبط والتحقق إلى الدليل المعتمد."
  ],
+ "objectives_en": [
+  "Explain how the pneumatic stall warning in the 172 works, with an inlet in the leading edge of the left wing and a reed horn, and why it responds to angle of attack, not to airspeed.",
+  "Distinguish between the pneumatic warning and the electric warning with a lift detector, and between the stall warning and the advisory angle of attack indicator.",
+  "Apply the safe functional check of the stall warning and the inspection of its inlet, tube and horn.",
+  "Know that any repair to the leading edge near the inlet may change the warning point, and refer the adjustment and verification to the approved manual."
+ ],
  "summary_ar": "منبه الانهيار في سيسنا 172 لمهندس الصيانة: فكرة الفتحة في الحافة الأمامية وصفّارة القصبة، والفرق عن المنبه الكهربائي ومؤشر زاوية الهجوم، والفحص الوظيفي الآمن، وأثر إصلاح الحافة الأمامية على نقطة التحذير.",
+ "summary_en": "The Cessna 172 stall warning for the maintenance engineer: the idea of the leading-edge inlet and the reed horn, how it differs from the electric warning and the angle of attack indicator, the safe functional check, and the effect of leading-edge repairs on the warning point.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "منبه الانهيار (Stall warning) آخر صوت يسمعه الطيار قبل أن يفقد الجناح رفعه، في أخطر لحظات الطيران قرب الأرض: الإقلاع والانعطاف إلى الاقتراب النهائي. ومنبه صامت لا يظهر عطله إلا يوم الحاجة إليه. لذلك يفحصه الطيار قبل كل رحلة، ويفحصه المهندس في الفحص الدوري وبعد أي عمل في الحافة الأمامية للجناح الأيسر. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الأجهزة، وPHAK، ودليل المعلومات IM، بكلماتنا. وأساس الانهيار الهوائي (Stall) في الدرس P011."
+   "heading_en": "Why does it matter?",
+   "text": "منبه الانهيار (Stall warning) آخر صوت يسمعه الطيار قبل أن يفقد الجناح رفعه، في أخطر لحظات الطيران قرب الأرض: الإقلاع والانعطاف إلى الاقتراب النهائي. ومنبه صامت لا يظهر عطله إلا يوم الحاجة إليه. لذلك يفحصه الطيار قبل كل رحلة، ويفحصه المهندس في الفحص الدوري وبعد أي عمل في الحافة الأمامية للجناح الأيسر. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في فصل أنظمة الأجهزة، وPHAK، ودليل المعلومات IM، بكلماتنا. وأساس الانهيار الهوائي (Stall) في الدرس P011.",
+   "text_en": "The stall warning is the last sound the pilot hears before the wing loses its lift, at the most dangerous moments of flight close to the ground: takeoff and the turn onto final approach. A silent stall warning shows its fault only on the day it is needed. That is why the pilot checks it before every flight, and the engineer checks it during periodic inspections and after any work on the leading edge of the left wing. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), its chapter on instrument systems, the PHAK, and the Information Manual (IM), in our own words. The basics of the stall are in lesson P011."
   },
   {
    "type": "text",
    "heading": "كيف يعمل منبه 172؟",
-   "text": "المنبه في 172 هوائي لا كهربائي حسب الوصف المعروف: فتحة منبه الانهيار (Stall warning inlet, ATA 27) صغيرة في الحافة الأمامية للجناح الأيسر، يصلها أنبوب بصفّارة القصبة (Reed horn, ATA 27) قرب الطيار. في الطيران العادي تقع نقطة الركود (Stagnation point, ATA 27)، حيث يتوقف الهواء على الحافة الأمامية، قرب مقدمة الجناح، والضغط عند الفتحة لا يكفي لتحريك القصبة.\n\nحين تكبر زاوية الهجوم (Angle of attack) تنتقل نقطة الركود تحت الحافة الأمامية، ويلتف الهواء بسرعة حول الحافة فوق الفتحة، فتصير في منطقة ضغط منخفض، ويُسحب هواء المقصورة عبر الصفّارة إلى الخارج فتهتز القصبة وتصفر. يبدأ الصوت قبل الانهيار بهامش يذكره دليل الطائرة، ويستمر حتى تنخفض زاوية الهجوم.\n\nولأنه يستجيب لزاوية الهجوم، يصفر عند أي سرعة يبلغ فيها الجناح تلك الزاوية، كما في انعطاف حاد. ولأنه لا يحتاج كهرباء يبقى يعمل إن انقطعت الطاقة كلها."
+   "heading_en": "How does the 172 stall warning work?",
+   "text": "المنبه في 172 هوائي لا كهربائي حسب الوصف المعروف: فتحة منبه الانهيار (Stall warning inlet, ATA 27) صغيرة في الحافة الأمامية للجناح الأيسر، يصلها أنبوب بصفّارة القصبة (Reed horn, ATA 27) قرب الطيار. في الطيران العادي تقع نقطة الركود (Stagnation point, ATA 27)، حيث يتوقف الهواء على الحافة الأمامية، قرب مقدمة الجناح، والضغط عند الفتحة لا يكفي لتحريك القصبة.\n\nحين تكبر زاوية الهجوم (Angle of attack) تنتقل نقطة الركود تحت الحافة الأمامية، ويلتف الهواء بسرعة حول الحافة فوق الفتحة، فتصير في منطقة ضغط منخفض، ويُسحب هواء المقصورة عبر الصفّارة إلى الخارج فتهتز القصبة وتصفر. يبدأ الصوت قبل الانهيار بهامش يذكره دليل الطائرة، ويستمر حتى تنخفض زاوية الهجوم.\n\nولأنه يستجيب لزاوية الهجوم، يصفر عند أي سرعة يبلغ فيها الجناح تلك الزاوية، كما في انعطاف حاد. ولأنه لا يحتاج كهرباء يبقى يعمل إن انقطعت الطاقة كلها.",
+   "text_en": "As it is commonly described, the stall warning in the 172 is pneumatic, not electric: a small stall warning inlet (ATA 27) in the leading edge of the left wing is connected by a tube to a reed horn near the pilot. In normal flight, the stagnation point, where the air comes to rest on the leading edge, lies near the front of the wing, and the pressure at the inlet is not enough to move the reed.\n\nAs the angle of attack increases, the stagnation point moves below the leading edge, and the air flows quickly around the edge over the inlet, so the inlet ends up in a low-pressure area; cabin air is drawn out through the horn, the reed vibrates and the horn sounds. The sound starts before the stall by a margin that the airplane's manual gives, and it continues until the angle of attack decreases.\n\nBecause it responds to angle of attack, it sounds at any airspeed at which the wing reaches that angle, as in a steep turn. And because it needs no electricity, it keeps working if all power is lost."
   },
   {
    "type": "diagram",
    "diagram": "airfoil_aoa",
-   "caption": "مع زيادة زاوية الهجوم تنتقل نقطة الركود تحت الحافة الأمامية، فتصير الفتحة في منطقة ضغط منخفض ويُسحب الهواء عبر الصفّارة."
+   "caption": "مع زيادة زاوية الهجوم تنتقل نقطة الركود تحت الحافة الأمامية، فتصير الفتحة في منطقة ضغط منخفض ويُسحب الهواء عبر الصفّارة.",
+   "caption_en": "As angle of attack increases, the stagnation point moves below the leading edge, so the inlet ends up in a low-pressure area and air is drawn through the horn."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الحافة الأمامية للجناح الأيسر حيث فتحة المنبه",
+   "label_en": "Show on the airplane: the leading edge of the left wing, where the stall warning inlet is",
    "parts": [
     "wing",
     "wing_skin"
@@ -46,11 +59,14 @@
   {
    "type": "text",
    "heading": "أنظمة أخرى للمقارنة",
-   "text": "يصف كتاب AF أيضاً المنبه الكهربائي: كاشف الرفع (Lift detector, ATA 27) لسان صغير متحرك في الحافة الأمامية، يدفعه تيار الهواء إلى الأعلى حين تكبر زاوية الهجوم فيغلق مفتاحاً يشغّل صوتاً أو ضوءاً. هذا النوع يحتاج كهرباء، وقاطعاً، وأحياناً تسخيناً ضد الجليد.\n\nوفي 172S منذ {{fact:cockpit.aoa_since}} مؤشر زاوية الهجوم (AoA indicator, ATA 34) قياسي: أضواء متدرجة أعلى اللوحة تبيّن قرب الجناح من زاوية الهجوم الحرجة (Critical angle of attack). هو جهاز استشاري له مستشعره المستقل، ولا يحل محل منبه الانهيار. وفي لوحة NXi قد يكون مفعّلاً نظام الاستقرار والحماية الإلكتروني (ESP, ATA 22) الذي يعمل بحمايته من السرعة المنخفضة تحت {{fact:esp.low_speed_protection}} عبر خوادم الطيار الآلي. هذه أنظمة منفصلة، وعطل أحدها لا يعني عطل الآخر."
+   "heading_en": "Other systems for comparison",
+   "text": "يصف كتاب AF أيضاً المنبه الكهربائي: كاشف الرفع (Lift detector, ATA 27) لسان صغير متحرك في الحافة الأمامية، يدفعه تيار الهواء إلى الأعلى حين تكبر زاوية الهجوم فيغلق مفتاحاً يشغّل صوتاً أو ضوءاً. هذا النوع يحتاج كهرباء، وقاطعاً، وأحياناً تسخيناً ضد الجليد.\n\nوفي 172S منذ {{fact:cockpit.aoa_since}} مؤشر زاوية الهجوم (AoA indicator, ATA 34) قياسي: أضواء متدرجة أعلى اللوحة تبيّن قرب الجناح من زاوية الهجوم الحرجة (Critical angle of attack). هو جهاز استشاري له مستشعره المستقل، ولا يحل محل منبه الانهيار. وفي لوحة NXi قد يكون مفعّلاً نظام الاستقرار والحماية الإلكتروني (ESP, ATA 22) الذي يعمل بحمايته من السرعة المنخفضة تحت {{fact:esp.low_speed_protection}} عبر خوادم الطيار الآلي. هذه أنظمة منفصلة، وعطل أحدها لا يعني عطل الآخر.",
+   "text_en": "The AF handbook also describes the electric stall warning: the lift detector is a small movable tab in the leading edge that the airflow pushes upward as the angle of attack increases, closing a switch that triggers a sound or a light. This type needs electrical power, a circuit breaker, and sometimes heating against ice.\n\nIn the 172S since {{fact:cockpit.aoa_since}}, an angle of attack (AoA) indicator (ATA 34) is standard: graduated lights at the top of the panel that show how close the wing is to the critical angle of attack. It is an advisory instrument with its own independent sensor, and it does not replace the stall warning. In the NXi panel, Electronic Stability and Protection (ESP, ATA 22) may be enabled; it acts through the autopilot servos, with low-speed protection below {{fact:esp.low_speed_protection}}. These are separate systems, and a fault in one does not mean a fault in the others."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر زاوية الهجوم وشريط السرعة",
+   "label_en": "Show in the cockpit: the angle of attack indicator and the airspeed tape",
    "panel": "nxi",
    "hotspots": [
     "aoa_indicator",
@@ -60,6 +76,7 @@
   {
    "type": "steps",
    "title": "الفحص الوظيفي والفحص الدوري",
+   "title_en": "Functional check and periodic inspection",
    "items": [
     "افحص الفتحة والحافة حولها: لا انبعاج ولا تشوه ولا طلاء أو مانع تسرب يغيّر شكلها، ولا حشرات أو أوساخ داخلها.",
     "اختبر الصوت بسحب الهواء من الفتحة بلطف، بمنديل نظيف على الفتحة أو بأداة اختبار يقرّها الدليل، واطلب من زميل في المقصورة أن يؤكد الصفير.",
@@ -67,23 +84,37 @@
     "إن كان الصوت ضعيفاً أو معدوماً فافحص الأنبوب على طوله داخل الجناح والمقصورة: الشقوق والانثناء والوصلات المفكوكة، ثم الصفّارة نفسها.",
     "بعد أي إصلاح أو استبدال لقشرة الحافة الأمامية قرب الفتحة، أعد التحقق من نقطة التحذير بالطريقة التي يحددها دليل الصيانة.",
     "سجّل الفحص، وأي ضبط أُجري ومن تحقق منه."
+   ],
+   "items_en": [
+    "Inspect the inlet and the edge around it: no dents, no deformation, no paint or sealant that changes its shape, and no insects or dirt inside it.",
+    "Test the sound by gently drawing air out of the inlet, with a clean tissue over the inlet or with a test tool the manual approves, and ask a colleague in the cabin to confirm the horn sounds.",
+    "Do not blow into the inlet and do not use compressed air, because you may damage the reed or push dirt into the tube.",
+    "If the sound is weak or absent, inspect the tube along its length inside the wing and the cabin: cracks, kinks and loose connections, then the horn itself.",
+    "After any repair or replacement of the leading-edge skin near the inlet, re-verify the warning point in the way the maintenance manual specifies.",
+    "Record the inspection, any adjustment made, and who verified it."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "نقطة التحذير ليست للاجتهاد",
-   "text": "فتحة أدنى قليلاً من موضعها الصحيح تؤخر الصفير، وقد لا يسمعه الطيار إلا مع الانهيار نفسه؛ وفتحة أعلى منه تجعله يصفر مبكراً في الطيران العادي فيتعوّد الطيار تجاهله. لا تحرّك الفتحة ولا تعدّل شكل الحافة حولها إلا بالطريقة المعتمدة، وإن احتاج التحقق إلى طيران فليقم به طيار مؤهل على ارتفاع آمن حسب الدليل. والفتحة في الحافة الأمامية تحتاج سلماً ثابتاً، لا الوقوف على العجلة أو الدعامة."
+   "title_en": "The warning point is not a matter of guesswork",
+   "text": "فتحة أدنى قليلاً من موضعها الصحيح تؤخر الصفير، وقد لا يسمعه الطيار إلا مع الانهيار نفسه؛ وفتحة أعلى منه تجعله يصفر مبكراً في الطيران العادي فيتعوّد الطيار تجاهله. لا تحرّك الفتحة ولا تعدّل شكل الحافة حولها إلا بالطريقة المعتمدة، وإن احتاج التحقق إلى طيران فليقم به طيار مؤهل على ارتفاع آمن حسب الدليل. والفتحة في الحافة الأمامية تحتاج سلماً ثابتاً، لا الوقوف على العجلة أو الدعامة.",
+   "text_en": "An inlet slightly lower than its correct position delays the warning, and the pilot may not hear it until the stall itself; an inlet higher than its correct position makes it sound early in normal flight, so the pilot gets used to ignoring it. Do not move the inlet or change the shape of the edge around it except by the approved method, and if the verification requires a flight, a qualified pilot should do it at a safe altitude according to the manual. To reach the inlet in the leading edge, use a stable ladder; do not stand on the wheel or the strut."
   },
   {
    "type": "check",
    "q_ar": "بعد غسل الطائرة بالصابون، لم يُسمع المنبه في فحص الطيار قبل الرحلة. ما المرشح الأول وما العمل؟",
-   "a_ar": "ماء أو صابون محبوس في الفتحة أو الأنبوب أو الصفّارة يمنع مرور الهواء. لا تنفخ فيه؛ اتركه يجف أو نظّفه حسب الدليل، ثم أعد الاختبار بالسحب اللطيف، ولا تُطِر الطائرة حتى يعمل."
+   "q_en": "After the airplane was washed with soap, the stall warning could not be heard during the pilot's preflight check. What is the first suspect, and what do you do?",
+   "a_ar": "ماء أو صابون محبوس في الفتحة أو الأنبوب أو الصفّارة يمنع مرور الهواء. لا تنفخ فيه؛ اتركه يجف أو نظّفه حسب الدليل، ثم أعد الاختبار بالسحب اللطيف، ولا تُطِر الطائرة حتى يعمل.",
+   "a_en": "Water or soap trapped in the inlet, the tube or the horn blocks the airflow. Do not blow into it; let it dry or clean it according to the manual, then repeat the test with gentle suction, and do not fly the airplane until it works."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "منبه 172 فتحة في الحافة الأمامية للجناح الأيسر وأنبوب وصفّارة قصبة، يصفر حين تنقل زاوية الهجوم الكبيرة منطقة الضغط المنخفض إلى الفتحة، ويعمل دون كهرباء. مؤشر زاوية الهجوم وحماية ESP أنظمة استشارية أو مساعدة منفصلة. افحص الفتحة والحافة والأنبوب والصفّارة، واختبر بالسحب اللطيف لا بالنفخ، وتحقق من نقطة التحذير بعد أي إصلاح قرب الفتحة حسب الدليل المعتمد."
+   "heading_en": "Summary",
+   "text": "منبه 172 فتحة في الحافة الأمامية للجناح الأيسر وأنبوب وصفّارة قصبة، يصفر حين تنقل زاوية الهجوم الكبيرة منطقة الضغط المنخفض إلى الفتحة، ويعمل دون كهرباء. مؤشر زاوية الهجوم وحماية ESP أنظمة استشارية أو مساعدة منفصلة. افحص الفتحة والحافة والأنبوب والصفّارة، واختبر بالسحب اللطيف لا بالنفخ، وتحقق من نقطة التحذير بعد أي إصلاح قرب الفتحة حسب الدليل المعتمد.",
+   "text_en": "The 172 stall warning is an inlet in the leading edge of the left wing, a tube and a reed horn; it sounds when a high angle of attack moves the low-pressure area onto the inlet, and it works without electricity. The angle of attack indicator and the ESP protection are separate advisory or assistance systems. Inspect the inlet, the edge, the tube and the horn, test with gentle suction rather than blowing, and verify the warning point after any repair near the inlet according to the approved manual."
   }
  ],
  "key_terms": [
@@ -116,58 +147,98 @@
  "quiz": [
   {
    "q_ar": "ما الذي يجعل صفّارة منبه الانهيار في 172 تصفر؟",
+   "q_en": "What makes the stall warning horn in the 172 sound?",
    "choices_ar": [
     "مفتاح كهربائي يغلقه لسان في الحافة الأمامية",
     "حاسوب بيانات الهواء حين تنخفض السرعة",
     "ضغط منخفض عند الفتحة مع زيادة زاوية الهجوم يسحب الهواء عبر القصبة",
     "ضغط بيتو حين يقل عن حد معين"
    ],
+   "choices_en": [
+    "An electric switch closed by a tab in the leading edge",
+    "The Air Data Computer, when airspeed decreases",
+    "Low pressure at the inlet as angle of attack increases, which draws air through the reed",
+    "Pitot pressure, when it falls below a certain limit"
+   ],
    "answer": 2,
-   "explain_ar": "المنبه هوائي: مع زيادة زاوية الهجوم تنتقل نقطة الركود تحت الحافة الأمامية وتصير الفتحة في منطقة ضغط منخفض، فيُسحب الهواء عبر الصفّارة. المفتاح الكهربائي وصف لكاشف الرفع في منبهات انهيار طائرات أخرى."
+   "explain_ar": "المنبه هوائي: مع زيادة زاوية الهجوم تنتقل نقطة الركود تحت الحافة الأمامية وتصير الفتحة في منطقة ضغط منخفض، فيُسحب الهواء عبر الصفّارة. المفتاح الكهربائي وصف لكاشف الرفع في منبهات انهيار طائرات أخرى.",
+   "explain_en": "The warning is pneumatic: as angle of attack increases, the stagnation point moves below the leading edge and the inlet ends up in a low-pressure area, so air is drawn through the horn. The electric switch describes the lift detector used in the stall warnings of other airplanes."
   },
   {
    "q_ar": "انقطعت كهرباء الطائرة كلها في الجو. ما حال منبه الانهيار الهوائي؟",
+   "q_en": "All electrical power in the airplane is lost in flight. What is the state of the pneumatic stall warning?",
    "choices_ar": [
     "يبقى يعمل لأنه لا يحتاج كهرباء",
     "يتوقف مع الشاشات",
     "يعمل على البطارية الاحتياطية فقط",
     "يعمل فقط إن كان تسخين بيتو مشغلاً"
    ],
+   "choices_en": [
+    "It keeps working, because it needs no electricity",
+    "It stops along with the displays",
+    "It works on the standby battery only",
+    "It works only if the pitot heat is on"
+   ],
    "answer": 0,
-   "explain_ar": "المنبه الهوائي يعمل بفرق الضغط على الحافة الأمامية وحده، فلا يتأثر بانقطاع الكهرباء. أما مؤشر زاوية الهجوم وحماية ESP فيحتاجان كهرباء."
+   "explain_ar": "المنبه الهوائي يعمل بفرق الضغط على الحافة الأمامية وحده، فلا يتأثر بانقطاع الكهرباء. أما مؤشر زاوية الهجوم وحماية ESP فيحتاجان كهرباء.",
+   "explain_en": "The pneumatic warning works on the pressure difference at the leading edge alone, so it is not affected by a loss of electrical power. The angle of attack indicator and the ESP protection, however, need electricity."
   },
   {
    "q_ar": "ما الطريقة الصحيحة لاختبار المنبه على الأرض؟",
+   "q_en": "What is the correct way to test the stall warning on the ground?",
    "choices_ar": [
     "النفخ في الفتحة بقوة",
     "سحب الهواء من الفتحة بلطف بمنديل نظيف أو أداة يقرّها الدليل",
     "توجيه الهواء المضغوط إلى الفتحة",
     "تشغيل المحرك بكامل القدرة"
    ],
+   "choices_en": [
+    "Blow hard into the inlet",
+    "Gently draw air out of the inlet with a clean tissue or a tool the manual approves",
+    "Aim compressed air at the inlet",
+    "Run the engine at full power"
+   ],
    "answer": 1,
-   "explain_ar": "المنبه يعمل بالسحب لا بالدفع، والنفخ أو الهواء المضغوط قد يتلف القصبة أو يدفع الأوساخ داخل الأنبوب."
+   "explain_ar": "المنبه يعمل بالسحب لا بالدفع، والنفخ أو الهواء المضغوط قد يتلف القصبة أو يدفع الأوساخ داخل الأنبوب.",
+   "explain_en": "The warning works by suction, not pressure, and blowing or compressed air may damage the reed or push dirt into the tube."
   },
   {
    "q_ar": "بعد استبدال جزء من قشرة الحافة الأمامية للجناح الأيسر، أفاد طيار أن المنبه يصفر متأخراً جداً قرب الانهيار. ما المرجح؟",
+   "q_en": "After part of the leading-edge skin of the left wing was replaced, a pilot reported that the stall warning sounds very late, close to the stall. What is most likely?",
    "choices_ar": [
     "عطل في مؤشر زاوية الهجوم",
     "ضعف البطارية",
     "انسداد أنبوب بيتو",
     "تغيّر موضع الفتحة أو شكل الحافة حولها، فيلزم التحقق والضبط حسب دليل الصيانة"
    ],
+   "choices_en": [
+    "A fault in the angle of attack indicator",
+    "A weak battery",
+    "A blocked pitot tube",
+    "The position of the inlet or the shape of the edge around it has changed, so verification and adjustment according to the maintenance manual are required"
+   ],
    "answer": 3,
-   "explain_ar": "نقطة التحذير تعتمد على موضع الفتحة بالنسبة لشكل الحافة الأمامية. تغيير بسيط فيهما يؤخر الصفير، فيُعاد التحقق بالطريقة المعتمدة."
+   "explain_ar": "نقطة التحذير تعتمد على موضع الفتحة بالنسبة لشكل الحافة الأمامية. تغيير بسيط فيهما يؤخر الصفير، فيُعاد التحقق بالطريقة المعتمدة.",
+   "explain_en": "The warning point depends on the position of the inlet relative to the shape of the leading edge. A small change in either delays the warning, so it is re-verified by the approved method."
   },
   {
    "q_ar": "مؤشر زاوية الهجوم في 172S لا يعمل، والمنبه سليم. ما الوصف الصحيح؟",
+   "q_en": "The angle of attack indicator in a 172S does not work, and the stall warning is sound. What is the correct description?",
    "choices_ar": [
     "المنبه معطل أيضاً لأنهما نظام واحد",
     "مؤشر زاوية الهجوم استشاري بمستشعر مستقل، والمنبه هو التحذير الأساسي",
     "يجب إطفاء المنبه حتى يُصلح المؤشر",
     "المؤشر هو التحذير الأساسي ولا يُطار دونه أبداً"
    ],
+   "choices_en": [
+    "The stall warning is also inoperative, because they are one system",
+    "The angle of attack indicator is advisory, with an independent sensor, and the stall warning is the primary warning",
+    "The stall warning must be turned off until the indicator is repaired",
+    "The indicator is the primary warning, and the airplane must never be flown without it"
+   ],
    "answer": 1,
-   "explain_ar": "هما نظامان منفصلان. أثر عطل المؤشر على صلاحية الرحلة يحدده دليل الطائرة وقائمة معداتها، أما المنبه فيبقى التحذير الأساسي."
+   "explain_ar": "هما نظامان منفصلان. أثر عطل المؤشر على صلاحية الرحلة يحدده دليل الطائرة وقائمة معداتها، أما المنبه فيبقى التحذير الأساسي.",
+   "explain_en": "They are two separate systems. Whether the airplane may fly with the indicator inoperative is determined by the airplane's manual and its equipment list, while the stall warning remains the primary warning."
   }
  ],
  "sources": [

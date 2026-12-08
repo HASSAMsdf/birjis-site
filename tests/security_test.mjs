@@ -2,15 +2,17 @@
 // In-memory stores, the mock gateway, fake ZainCash/Qi tokens made here. No network.
 import crypto from "node:crypto"; import fs from "node:fs"; import zlib from "node:zlib"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import LEAK from "./lib/leak.cjs";   // the leak tripwires (PLAN 0.1), shared with review_book_test and c172_gen_test
+import enProbes from "./lib/en_probes.cjs";   // the paid English of the Cessna content, every *_en kind, as probes (shared with review_book_test)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const C = await import("../netlify/lib/commerce.mjs");
 const US = C.memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // the accounts store, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)
 const cm = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = cm;
+const EN_SECRET = "Paid-English-of-a-lesson-" + crypto.randomBytes(4).toString("hex"), CK_EN_SECRET = "Paid-English-checklist-step-" + crypto.randomBytes(4).toString("hex"), PART_EN_SECRET = "Paid-English-part-card-" + crypto.randomBytes(4).toString("hex");
 const SECRET_TEXT = "نص-سري-من-درس-مدفوع-" + crypto.randomBytes(4).toString("hex"), CK_SECRET = "خطوة-سرية-من-قائمة-الفحص-" + crypto.randomBytes(4).toString("hex"), SUB_SECRET = "تفاصيل-قطعة-فرعية-مدفوعة-" + crypto.randomBytes(4).toString("hex");
-globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT }], key_terms: [], sources: [{ id: "PHAK", loc: "Ch 1" }, { id: "NOT_A_SOURCE" }, { id: "__proto__" }, { id: "PHAK", loc: "Ch 2" }] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [], sources: [{ id: "AFH", loc: "" }] } },
+globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "published", free: false, body: [{ type: "text", text: SECRET_TEXT, text_en: EN_SECRET }], key_terms: [], sources: [{ id: "PHAK", loc: "Ch 1" }, { id: "NOT_A_SOURCE" }, { id: "__proto__" }, { id: "PHAK", loc: "Ch 2" }] }, E001: { id: "E001", status: "published", free: true, body: [], key_terms: [], sources: [{ id: "AFH", loc: "" }] } },
   sources: { PHAK: { title: "FAA-H-8083-25C", url: "https://www.faa.gov/", license: "us-gov-public-domain" }, AFH: { title: "FAA-H-8083-3C", url: "https://www.faa.gov/", license: "us-gov-public-domain" }, IM: { title: "IM", url: "", license: "facts-only" } },
-  parts: { wing: { id: "wing", description_ar: "x" } },
-  cockpit_modes: { checklist: [{ panels: ["nxi", "classic"], hotspots: {}, phase_ar: "قبل التشغيل", step_ar: CK_SECRET }], sim_intro_ar: "s", sim_realign_ar: "r", fail_intro_ar: "f", failures: {}, facts_used: [] }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } },
+  parts: { wing: { id: "wing", description_ar: "x", description_en: PART_EN_SECRET } },
+  cockpit_modes: { checklist: [{ panels: ["nxi", "classic"], hotspots: {}, phase_ar: "قبل التشغيل", step_ar: CK_SECRET, step_en: CK_EN_SECRET }], sim_intro_ar: "s", sim_realign_ar: "r", fail_intro_ar: "f", failures: {}, facts_used: [] }, legacy: { sections: [2, 3], hand: { "itf:3": { intro: ["نص مدفوع من المكتبة"], note: [], quiz: [], eq: [], ref: "" } }, en: { "itf:3": { AbCd1234: "Paid library English" } },
     parts: { pitot_probe: { sum: SUB_SECRET, comps: [["Probe head", "رأس المسبار"]], fast: [["boltnut", "مسامير"]], insp: ["فحص"], only: null }, jb_winglet: { sum: SUB_SECRET + "-747", comps: [], fast: [], insp: [], only: "b747" } },
     parts_en: { pitot_probe: { SbPt1234: "Paid sub-part English" } } }, facts: {}, glossary: {} };
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
@@ -43,16 +45,17 @@ const ua = await uid("a@example.com");
 
 // ---- paid content needs a session and a live entitlement for THAT section
 let r = await call(fns.content, "/api/lesson/1/E002"); ok(r.st === 401, "lesson without sign-in -> 401");
-r = await call(fns.content, "/api/part/1/wing"); ok(r.st === 401, "part card without sign-in -> 401");
+r = await call(fns.content, "/api/part/1/wing"); ok(r.st === 401 && !JSON.stringify(r.j).includes(PART_EN_SECRET), "part card without sign-in -> 401 (no English of it either)");
 r = await call(fns.content, "/api/lesson/1/E001"); ok(r.st === 200, "free lesson (first of its unit) opens without a subscription");
 ok(JSON.stringify(r.j.sources) === JSON.stringify({ AFH: globalThis.__BIRJIS_TEST_PAID.sources.AFH }), "a lesson's answer carries the sources it cites, and no other (free lesson: AFH only)");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402 && r.j.error === "subscribers_only", "signed in without the section -> 402");
-ok(!("sources" in r.j) && !("lesson" in r.j), "a 402 carries no lesson and no sources");
+ok(!("sources" in r.j) && !("lesson" in r.j) && !JSON.stringify(r.j).includes(EN_SECRET), "a 402 carries no lesson, no English of it and no sources");
 ok(r.cc === "private, no-store", "paid responses are private, no-store");
 await C.grant(ua, 1, 365, "admin", null);
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 200 && JSON.stringify(r.j).includes(SECRET_TEXT), "section 1 entitlement opens a section-1 lesson");
+ok(r.j.lesson.body[0].text_en === EN_SECRET, "...with its English (text_en): the app shows it in English mode");
 ok(r.j.sources && Object.keys(r.j.sources).join() === "PHAK" && r.j.sources.PHAK.title === "FAA-H-8083-25C" && Object.getPrototypeOf(r.j.sources) === Object.prototype, `/api/lesson/1: sources holds only the lesson's own ids that exist (PHAK; not AFH or IM, not an unknown id, not __proto__) ${JSON.stringify(Object.keys(r.j.sources || {}))}`);
-r = await call(fns.content, "/api/part/1/wing", undefined, { cookie: A }); ok(r.st === 200, "section 1 entitlement opens a detailed part card");
+r = await call(fns.content, "/api/part/1/wing", undefined, { cookie: A }); ok(r.st === 200 && r.j.part.description_en === PART_EN_SECRET, "section 1 entitlement opens a detailed part card, its English (description_en) with it");
 r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 402 && !JSON.stringify(r.j).includes("Paid library English"), "section 1 does NOT open the airliner library (sections 2/3), nor its English");
 r = await call(fns.content, "/api/legacy/lesson/itf/3"); ok(r.st === 401, "airliner library without sign-in -> 401");
 await C.setExpiry(ua, 1, Date.now() - 1000, "admin", "test expired");
@@ -60,14 +63,19 @@ r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(
 await C.grant(ua, 1, 30, "admin", null); await C.revoke(ua, 1, "test");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "revoked entitlement is refused");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: ADM }); ok(r.st === 200, "admin can read paid content");
+// a lesson or part id is looked up as the bundle's own key: an inherited name (hasOwnProperty, constructor, __proto__) is 404, never a
+// 500 or an empty 200 (it was P.lessons[id] / P.parts[id] on plain objects)
+{ let nf = 0; for (const k of ["lesson", "part"]) for (const x of ["hasOwnProperty", "constructor", "__proto__", "toString", "valueOf"]) {
+    const y = await call(fns.content, `/api/${k}/1/${x}`, undefined, { cookie: ADM }); if (y.st === 404 && y.j.error === "not_found" && y.cc === "private, no-store") nf++; else console.log("inherited id", k, x, y.st, JSON.stringify(y.j).slice(0, 80)); }
+  ok(nf === 10, "/api/lesson/1 and /api/part/1: an inherited name as the id (hasOwnProperty, constructor, __proto__, …) -> 404 (private, no-store)"); }
 // the texts of the cockpit's subscriber modes (GET /api/cockpit/1, content/c172/cockpit-modes.json): section 1 or an admin, private, no free variant
-{ const CK = "/api/cockpit/1", has = (x) => JSON.stringify(x.j || {}).includes(CK_SECRET), pv = (x) => x.cc === "private, no-store";
+{ const CK = "/api/cockpit/1", has = (x) => JSON.stringify(x.j || {}).includes(CK_SECRET) || JSON.stringify(x.j || {}).includes(CK_EN_SECRET), pv = (x) => x.cc === "private, no-store";
   let k = await call(fns.content, CK); ok(k.st === 401 && k.j.error === "signin" && !has(k) && pv(k), "cockpit mode texts without sign-in -> 401 (private, no-store)");
   k = await call(fns.content, CK, undefined, { cookie: B }); ok(k.st === 402 && k.j.error === "subscribers_only" && !has(k) && pv(k), "cockpit mode texts signed in without section 1 -> 402 (private, no-store)");
   const S2 = await signup("cockpit-s2@example.com"); await C.grant(await uid("cockpit-s2@example.com"), 2, 365, "admin", null);
   k = await call(fns.content, CK, undefined, { cookie: S2 }); ok(k.st === 402 && !has(k), "cockpit mode texts: section 2 alone does not open them -> 402");
   const S1 = await signup("cockpit-s1@example.com"), u1 = await uid("cockpit-s1@example.com"); await C.grant(u1, 1, 365, "admin", null);
-  k = await call(fns.content, CK, undefined, { cookie: S1 }); ok(k.st === 200 && has(k) && Array.isArray(k.j.modes.checklist) && pv(k), "cockpit mode texts: section 1 -> 200 with the steps (private, no-store)");
+  k = await call(fns.content, CK, undefined, { cookie: S1 }); ok(k.st === 200 && has(k) && Array.isArray(k.j.modes.checklist) && k.j.modes.checklist[0].step_en === CK_EN_SECRET && pv(k), "cockpit mode texts: section 1 -> 200 with the steps and their English (private, no-store)");
   await C.setExpiry(u1, 1, Date.now() - 1000, "admin", "test expired"); k = await call(fns.content, CK, undefined, { cookie: S1 }); ok(k.st === 402 && !has(k), "cockpit mode texts: an expired section 1 -> 402");
   k = await call(fns.content, CK, undefined, { cookie: ADM }); ok(k.st === 200 && has(k) && pv(k), "cockpit mode texts: an admin -> 200 (private, no-store)");
   k = await call(fns.content, "/api/cockpit/2", undefined, { cookie: ADM }); const k0 = await call(fns.content, "/api/cockpit/0");
@@ -134,6 +142,20 @@ r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, 
   globalThis.__BIRJIS_TEST_PAID = full; }
 { const { summarize } = await import("../netlify/lib/paid_summary.mjs"), bp = path.join(ROOT, "build/paid");   // the built summary matches the built bundle
   ok(JSON.stringify(summarize(JSON.parse(fs.readFileSync(bp + "/content.json", "utf8")))) === fs.readFileSync(bp + "/ready.json", "utf8"), "R080: build/paid/ready.json = summary of build/paid/content.json (counts only)"); }
+// the English siblings (*_en) travel with their Arabic into the function's bundle (tools/pages/paid.mjs): every lesson and part card the
+// bundle serves is the content file whole (its English included), and the cockpit modes keep each *_en of cockpit-modes.json
+{ const { cockpitModesPayload } = await import("../tools/pages/paid.mjs"), CJ = JSON.parse(fs.readFileSync(path.join(ROOT, "build/paid/content.json"), "utf8"));
+  const enOf = (o, out = []) => { if (Array.isArray(o)) o.forEach((x) => enOf(x, out)); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k.endsWith("_en") && k !== "title_en" && k !== "name_en") out.push(k + "=" + JSON.stringify(v)); else enOf(v, out); } return out; };
+  const files = [...["engineer", "pilot"].flatMap((t) => fs.readdirSync(path.join(ROOT, "content/c172/lessons", t)).map((f) => ["lessons", `content/c172/lessons/${t}/${f}`])), ...fs.readdirSync(path.join(ROOT, "content/c172/parts")).map((f) => ["parts", `content/c172/parts/${f}`])];
+  let served = 0, withEn = 0; const lost = [];
+  for (const [k, f] of files) { const D = JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")), B = CJ[k][D.id]; if (!B) continue; served++; const want = enOf(D); if (want.length) withEn++;
+    if (JSON.stringify(enOf(B)) !== JSON.stringify(want)) lost.push(D.id); }
+  const M = JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/cockpit-modes.json"), "utf8")), mEn = enOf(M), bEn = enOf(CJ.cockpit_modes || {});
+  ok(!lost.length && JSON.stringify(bEn) === JSON.stringify(mEn), `build/paid/content.json: the ${served} lessons and part cards it serves keep their English exactly (${withEn} have some), and the cockpit modes their ${mEn.length} English texts ${lost.slice(0, 5).join(" ")}`);
+  const syn = cockpitModesPayload({ checklist: [{ step_ar: "خ", step_en: "S" }], sim_intro_ar: "م", sim_intro_en: "Sim", sim_realign_ar: "ض", fail_intro_ar: "ع", fail_intro_en: "Fail", failures: { vac: { effect_ar: "ف", effect_en: "Vac" } }, facts_used: [] });
+  ok(syn.sim_intro_en === "Sim" && syn.fail_intro_en === "Fail" && !("sim_realign_en" in syn) && syn.checklist[0].step_en === "S" && syn.failures.vac.effect_en === "Vac"
+    && JSON.stringify(Object.keys(cockpitModesPayload({ checklist: [], sim_intro_ar: "a", sim_realign_ar: "b", fail_intro_ar: "c", failures: {} }))) === '["checklist","sim_intro_ar","sim_realign_ar","fail_intro_ar","failures","facts_used"]',
+    "paid.mjs cockpitModesPayload: each mode text with its English when it has one (positive control), and the same keys as before without English"); }
 // H1: on a preview the mock gateway is for the admin and the MOCK_TESTERS only (a free mock "payment" would open every paid lesson and Meyslon)
 const E = await signup("e@example.com");
 r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: E }); ok(r.st === 403 && r.j.error === "mock_testers_only", "preview: a visitor who is not a tester cannot pay with the mock gateway");
@@ -843,27 +865,50 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
 { const st = { opened: 0, failed: 0 }, z = (t) => zlib.deflateRawSync(Buffer.from(t, "utf8")).toString("base64"), inner = '{"description_ar":"x"}', mid = `const Y={n:${inner.length},z:"${z(inner)}"}`;
   ok(LEAK.tripHits(`var X={z:"${z(mid)}",zn:${Buffer.byteLength(mid)}};`, st).length === 1 && st.opened === 2 && LEAK.tripHits("x={pilot_notes_ar:[]}").length === 1 && LEAK.tripHits("window.BIRJIS_C172_REVIEW={}").length === 1
     && !LEAK.tripHits("L.description_ar.map(f);x?.objectives_ar;const n=1,z=2").length && LEAK.expand("\\u0633\\u064a").includes("سي"),
-    "leak tripwire self-test: a paid key inside a payload inside a payload is found, the review payload's name too; reading a field is not a hit; \\u escapes are decoded"); }
+    "leak tripwire self-test: a paid key inside a payload inside a payload is found, the review payload's name too; reading a field is not a hit; \\u escapes are decoded");
+  // positive controls for the English siblings: each paid *_en key is a hit (as JSON, as JS, and inside a payload), reading one is not
+  const enKeys = LEAK.PAID_FIELDS.filter((k) => k.endsWith("_en")), innerEn = '{"pilot_notes_en":["x"]}', st2 = { opened: 0, failed: 0 };
+  ok(enKeys.length === 13 && enKeys.every((k) => LEAK.tripHits(`{"${k}":"x"}`).length === 1 && LEAK.tripHits(`x={${k}:1}`).length === 1)
+    && LEAK.tripHits(`var Q={n:${Buffer.byteLength(innerEn)},z:"${z(innerEn)}"};`, st2).length === 1 && st2.opened === 1 && !LEAK.tripHits("L.description_en||L.description_ar;q.choices_en").length,
+    `leak tripwire self-test: the ${enKeys.length} paid English keys (${enKeys.join(", ")}) are hits as keys, inside a payload too; reading them is not`); }
 const site = path.join(ROOT, "dist/site");
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 const lessonFiles = ["engineer", "pilot"].flatMap((t) => { const dd = path.join(ROOT, "content/c172/lessons", t); return fs.existsSync(dd) ? fs.readdirSync(dd).map((x) => path.join(dd, x)) : []; });
 const free = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of JSON.parse(fs.readFileSync(path.join(ROOT, `content/catalog/${t}.json`)))) if (!seen.has(c.module)) { seen.add(c.module); free.add(c.id); } }
 const lessonProbes = [];   // one sentence of every paid lesson's first text block
+let lessonEnProbes = 0;   // and one sentence of its English (text_en), once the lesson has it
 for (const lf of lessonFiles) { const L = JSON.parse(fs.readFileSync(lf)); if (free.has(L.id)) continue;
-  const probe = (L.body.find((b) => b.type === "text")?.text || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (probe) lessonProbes.push([L.id, probe]); }
+  const probe = (L.body.find((b) => b.type === "text")?.text || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (probe) lessonProbes.push([L.id, probe]);
+  const pe = (L.body.find((b) => b.type === "text" && b.text_en)?.text_en || "").replace(/\{\{[^}]+\}\}/g, "").split(/[.\n;]/).map((s) => s.trim()).filter((s) => s.length > 40)[0]; if (pe) { lessonProbes.push([L.id + " (English)", pe]); lessonEnProbes++; } }
 // part cards: function_ar is public, description/inspection/pilot notes are paid; a sentence that also appears in a free (public) lesson is
 // public anyway, so it is no probe
 const partDir = path.join(ROOT, "content/c172/parts"), partProbes = [];
 const publicText = lessonFiles.filter((lf) => free.has(path.basename(lf, ".json"))).map((lf) => fs.readFileSync(lf, "utf8")).join("\n");
 for (const pf of fs.existsSync(partDir) ? fs.readdirSync(partDir) : []) { const P = JSON.parse(fs.readFileSync(path.join(partDir, pf)));
   const cand = [P.description_ar || "", ...(P.inspection_ar || []), ...(P.pilot_notes_ar || [])].flatMap((t) => t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/)).map((s) => s.trim()).filter((s) => s.length > 40 && !publicText.includes(s));
-  for (const probe of cand.slice(0, 3)) partProbes.push([P.id, probe]); }
+  for (const probe of cand.slice(0, 3)) partProbes.push([P.id, probe]);
+  const candEn = [P.description_en || "", ...(P.inspection_en || []), ...(P.pilot_notes_en || [])].flatMap((t) => t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n;:]/)).map((s) => s.trim()).filter((s) => s.length > 40 && !publicText.includes(s));
+  for (const probe of candEn.slice(0, 2)) partProbes.push([P.id + " (English)", probe]); }
 // the cockpit's subscriber-mode texts (content/c172/cockpit-modes.json: checklist steps, simulation and failure explanations) left the public
 // cockpit JS for GET /api/cockpit/1: every sentence of them is a probe, unless it is public anyway (a free lesson, the hotspot cards)
 const ckProbes = []; { const f = path.join(ROOT, "content/c172/cockpit-modes.json"), pub = publicText + fs.readFileSync(path.join(ROOT, "content/c172/cockpit.json"), "utf8");
   if (fs.existsSync(f)) { const M = JSON.parse(fs.readFileSync(f, "utf8")), all = [...M.checklist.map((x) => x.step_ar), M.sim_intro_ar, M.sim_realign_ar, M.fail_intro_ar, ...Object.values(M.failures).map((x) => x.effect_ar)];
-    for (const t of all) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/).map((x) => x.trim()).filter((x) => x.length > 15 && !pub.includes(x))) ckProbes.push(probe); } }
+    for (const t of all) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/).map((x) => x.trim()).filter((x) => x.length > 15 && !pub.includes(x))) ckProbes.push(probe);
+    // their English (step_en, sim_intro_en …), sentence by sentence, once it exists: paid like the Arabic
+    const allEn = [...M.checklist.map((x) => x.step_en), M.sim_intro_en, M.sim_realign_en, M.fail_intro_en, ...Object.values(M.failures).map((x) => x.effect_en)].filter((t) => typeof t === "string");
+    for (const t of allEn) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n;:]/).map((x) => x.trim()).filter((x) => x.length > 25 && !pub.includes(x))) ckProbes.push(probe); } }
+{ const enL = lessonFiles.filter((lf) => !free.has(path.basename(lf, ".json")) && /"text_en"/.test(fs.readFileSync(lf, "utf8"))).length;
+  ok(lessonEnProbes === enL || lessonEnProbes >= enL - 2, `English probes: ${lessonEnProbes} paid lessons with English give a probe sentence (${enL} paid lessons have text_en; the probes run with the Arabic ones below)`); }
 ok(ckProbes.length >= 25, `cockpit mode texts: ${ckProbes.length} probes from content/c172/cockpit-modes.json`);
+// the paid English of every kind, not one first sentence per lesson: each *_en text of the paid lessons (objectives, body texts, headings,
+// lists, labels, captions, checks, quiz questions, choices and explanations), of the part cards' paid sections and of the cockpit modes, cut
+// at its fact tokens and sentence ends (30+ characters, the public ones left out: tests/lib/en_probes.cjs), searched in every file at once
+const EN_P = enProbes(), EN_T = EN_P.probes.map((p) => p[2]);
+{ const want = ["objectives_en", "text_en", "heading_en", "items_en", "title_en", "caption_en", "label_en", "q_en", "a_en", "choices_en", "explain_en", "description_en", "location_en", "inspection_en", "pilot_notes_en", "step_en", "effect_en"];
+  const pr = EN_T.find((t) => t.length > 60 && !/["\\]/.test(t)) || "", inner = JSON.stringify({ x: pr }), pl = `var Q={n:${Buffer.byteLength(inner)},z:"${zlib.deflateRawSync(Buffer.from(inner, "utf8")).toString("base64")}"};`;
+  const hp = LEAK.probeHits(["a free page of the app", LEAK.expand(pl)], EN_T), miss = want.filter((k) => !EN_P.kinds.includes(k));
+  ok(!miss.length && !EN_P.kinds.includes("summary_en") && EN_T.length > 10000 && hp.length >= 1 && hp.every(([, ti]) => ti === 1) && hp.some(([pi]) => EN_T[pi] === pr),
+    `paid English probes: ${EN_T.length} sentences of ${EN_P.kinds.length} kinds (${EN_P.kinds.join(", ")}), every paid kind among them${miss.length ? " (MISSING " + miss.join(", ") + ")" : ""}; one planted inside a compressed payload is found, a free page is clean`); }
 // the tripwire and the lesson, part and cockpit probes over a set of files; returns their expanded texts
 const scan = (files, where, minPayloads) => { const st = { opened: 0, failed: 0 }, pages = files.map((f) => LEAK.expand(fs.readFileSync(f, "utf8"), st)), rel = (i) => path.relative(ROOT, files[i]);
   let trips = 0, leaks = 0, pleaks = 0;
@@ -872,6 +917,8 @@ const scan = (files, where, minPayloads) => { const st = { opened: 0, failed: 0 
   for (const [id, probe] of partProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { pleaks++; console.log("LEAK part", id, "in", rel(i)); } });
   let cleaks = 0; for (const probe of ckProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { cleaks++; console.log("LEAK cockpit mode text in", rel(i) + ":", probe.slice(0, 40)); } });
   ok(cleaks === 0, `no paid cockpit-mode text (checklist steps, simulation and failure explanations) in ${where} (${ckProbes.length} probes, ${files.length} files)`);
+  const eh = LEAK.probeHits(pages, EN_T); eh.slice(0, 5).forEach(([pi, ti]) => console.log("LEAK paid English", EN_P.probes[pi][0], EN_P.probes[pi][1], "in", rel(ti) + ":", EN_T[pi].slice(0, 50)));
+  ok(!eh.length, `no paid Cessna English in ${where} (${EN_T.length} sentences of every *_en kind, ${files.length} files)`);
   ok(!trips && !st.failed && st.opened >= minPayloads, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key in ${where} (${files.length} files, ${st.opened} compressed payloads opened${st.failed ? ", " + st.failed + " UNREADABLE" : ""})`);
   ok(pleaks === 0, `no paid part-card text in ${where} (${partProbes.length} probes)`);
   ok(leaks === 0, `no paid lesson text in ${where} (${lessonProbes.length} lessons probed, ${files.length} files)`);

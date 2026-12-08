@@ -6,7 +6,10 @@
  "order": 29,
  "title_ar": "البرشام والمسامير اللولبية",
  "title_en": "Rivets and screws",
- "ata": ["20", "51"],
+ "ata": [
+  "20",
+  "51"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,31 +18,46 @@
   "أن يطبّق فحص البرشام المدقوق وإزالة برشامة دون توسيع ثقبها.",
   "أن يميّز أنواع المسامير اللولبية وحدود المسمار ذاتي اللولبة، ويتجنب أخطاء ألواح الوصول."
  ],
+ "objectives_en": [
+  "Distinguish the solid rivet and the blind rivet and their heads, and identify a rivet's alloy from its head marking.",
+  "Explain the principles of rivet diameter, edge distance and rivet pitch without needing to memorize their values.",
+  "Inspect driven rivets, and remove a rivet without enlarging its hole.",
+  "Distinguish the types of screws and the limits of the self-tapping screw, and avoid mistakes with access panels."
+ ],
  "summary_ar": "البرشام والمسامير اللولبية في هيكل سيسنا 172 المعدني: البرشامة المصمتة وعلامات سبائكها، والرأس المشكَّل، والمسافة من الحافة وخطوة البرشمة، والفحص والإزالة، والبرشام الأعمى، والمسامير وصواميل اللوح الثابتة في ألواح الوصول.",
+ "summary_en": "Rivets and screws in the metal airframe of the Cessna 172: the solid rivet and its alloy markings, the shop head, edge distance and rivet pitch, inspection and removal, blind rivets, and the screws and nutplates of access panels.",
  "body": [
   {
    "type": "text",
    "heading": "آلاف النقاط الصغيرة",
-   "text": "انظر إلى جناح سيسنا 172 من قريب: صفوف طويلة من الرؤوس المعدنية الصغيرة تربط القشرة بالأضلاع والمقويات. هذه البرشامات (Rivet, ATA 20) تنقل الحمل من القشرة إلى الهيكل، والهيكل كله شبه أحادي القشرة يعتمد عليها. وعلى الأطراف وأغطية العجلات وألواح الوصول ترى رؤوس مسامير لولبية، لأن هذه الأجزاء تُفك وتُركّب كثيراً.\n\nفي الفحص قد تجد برشامة حولها حلقة سوداء، أو لوح وصول (Inspection plate / access panel, ATA 06) نقص مسماره فأكمله أحدهم بمسمار لا يشبهه. لتحكم على ما تراه يجب أن تعرف كيف صُنعت الوصلة أصلاً."
+   "heading_en": "Thousands of small points",
+   "text": "انظر إلى جناح سيسنا 172 من قريب: صفوف طويلة من الرؤوس المعدنية الصغيرة تربط القشرة بالأضلاع والمقويات. هذه البرشامات (Rivet, ATA 20) تنقل الحمل من القشرة إلى الهيكل، والهيكل كله شبه أحادي القشرة يعتمد عليها. وعلى الأطراف وأغطية العجلات وألواح الوصول ترى رؤوس مسامير لولبية، لأن هذه الأجزاء تُفك وتُركّب كثيراً.\n\nفي الفحص قد تجد برشامة حولها حلقة سوداء، أو لوح وصول (Inspection plate / access panel, ATA 06) نقص مسماره فأكمله أحدهم بمسمار لا يشبهه. لتحكم على ما تراه يجب أن تعرف كيف صُنعت الوصلة أصلاً.",
+   "text_en": "Look closely at a Cessna 172 wing: long rows of small metal heads join the skin to the ribs and stiffeners. These rivets (ATA 20) carry the load from the skin into the structure, and the whole semi-monocoque structure depends on them. On the wingtips, the wheel fairings and the access panels you see screw heads, because these parts are removed and installed often.\n\nDuring an inspection you may find a rivet with a black ring around it, or an access panel (ATA 06) missing a screw that someone replaced with a screw that does not match. To judge what you see, you must know how the joint was made in the first place."
   },
   {
    "type": "text",
    "heading": "البرشامة المصمتة",
-   "text": "البرشامة الأكثر استعمالاً في الهيكل هي البرشامة المصمتة (Solid rivet, ATA 20): ساق معدنية لها رأس صُنع في المصنع، وتُدق من الطرف الآخر فيتكوّن الرأس المشكَّل (Shop head, ATA 20). الرأس المصنوع إما بارز، وإما غاطس يستوي مع سطح القشرة حيث يهم انسياب الهواء.\n\nتُعرف سبيكة البرشامة من علامة رأسها. من الأمثلة الشائعة في المراجع: الرأس الذي فيه نقرة صغيرة لسبيكة الألمنيوم 2117 التي تُدق كما وصلت، والنقطة البارزة لسبيكة 2017، والشرطتان البارزتان لسبيكة 2024. أما ذات النقطة البارزة (2017) وذات الشرطتين (2024) فتُعالجان حرارياً وتُحفظان مبردتين حتى تُدقّا قبل أن تتصلبا، وإلا تشققتا عند الدق، ولذلك تُسميان في الورش «برشام الثلاجة». وفي المقابل تُدق برشامة السبيكة الأقوى 7050 (حرفها E) كما وصلت، دون معالجة حرارية ولا تبريد. البرشامة البديلة تكون من السبيكة والقطر نفسهما، أو كما تسمح البيانات المعتمدة."
+   "heading_en": "The solid rivet",
+   "text": "البرشامة الأكثر استعمالاً في الهيكل هي البرشامة المصمتة (Solid rivet, ATA 20): ساق معدنية لها رأس صُنع في المصنع، وتُدق من الطرف الآخر فيتكوّن الرأس المشكَّل (Shop head, ATA 20). الرأس المصنوع إما بارز، وإما غاطس يستوي مع سطح القشرة حيث يهم انسياب الهواء.\n\nتُعرف سبيكة البرشامة من علامة رأسها. من الأمثلة الشائعة في المراجع: الرأس الذي فيه نقرة صغيرة لسبيكة الألمنيوم 2117 التي تُدق كما وصلت، والنقطة البارزة لسبيكة 2017، والشرطتان البارزتان لسبيكة 2024. أما ذات النقطة البارزة (2017) وذات الشرطتين (2024) فتُعالجان حرارياً وتُحفظان مبردتين حتى تُدقّا قبل أن تتصلبا، وإلا تشققتا عند الدق، ولذلك تُسميان في الورش «برشام الثلاجة». وفي المقابل تُدق برشامة السبيكة الأقوى 7050 (حرفها E) كما وصلت، دون معالجة حرارية ولا تبريد. البرشامة البديلة تكون من السبيكة والقطر نفسهما، أو كما تسمح البيانات المعتمدة.",
+   "text_en": "The rivet used most in the structure is the solid rivet: a metal shank with a head formed at the factory, driven from the other end to form the shop head. The manufactured head is either protruding, or countersunk so that it sits flush with the skin surface where smooth airflow matters.\n\nA rivet's alloy is identified by its head marking. Among the common examples in the references: a head with a small dimple for 2117 aluminum alloy, which is driven as received; a raised dot for 2017 alloy; and two raised dashes for 2024 alloy. The raised-dot (2017) and two-dash (2024) rivets are heat-treated and kept refrigerated so that they can be driven before they harden, otherwise they crack when driven, which is why shops call them “icebox rivets”. By contrast, a rivet of the stronger 7050 alloy (letter E) is driven as received, without heat treatment or refrigeration. A replacement rivet is of the same alloy and diameter, or as the approved data allows."
   },
   {
    "type": "diagram",
    "diagram": "rivet_types",
-   "caption": "البرشامة المصمتة برأسها المصنوع بارزاً أو غاطساً، والرأس المشكَّل بعد الدق، والبرشامة العمياء التي تُركّب من جهة واحدة."
+   "caption": "البرشامة المصمتة برأسها المصنوع بارزاً أو غاطساً، والرأس المشكَّل بعد الدق، والبرشامة العمياء التي تُركّب من جهة واحدة.",
+   "caption_en": "The solid rivet with its manufactured head, protruding or countersunk, the shop head after driving, and the blind rivet, which is installed from one side."
   },
   {
    "type": "text",
    "heading": "القطر والمسافات",
-   "text": "ثلاثة مفاهيم تحكم تصميم صف البرشام، وكلها تُقاس بمضاعفات قطر البرشامة حسب AC 43.13. الأول قطر البرشامة نفسه، ويُختار حسب سماكة أسمك صفيحة في الوصلة. والثاني المسافة من الحافة (Edge distance, ATA 20): من مركز البرشامة إلى حافة الصفيحة، فإن قلّت تمزقت الحافة تحت الحمل. والثالث خطوة البرشمة (Rivet pitch, ATA 20): المسافة بين مركزي برشامتين متجاورتين في الصف، فإن قلّت ضعفت الصفيحة بين الثقوب، وإن زادت انفتحت الوصلة بين البرشامات.\n\nلا نذكر هنا القيم؛ خذها من دليل الصيانة الإنشائي أو من AC 43.13. وتذكّر أن إصلاح الهيكل قد يكون إصلاحاً كبيراً يحتاج بيانات معتمدة، كما في E007 وE044."
+   "heading_en": "Diameter and spacing",
+   "text": "ثلاثة مفاهيم تحكم تصميم صف البرشام حسب AC 43.13. الأول قطر البرشامة نفسه، ويُختار حسب سماكة أسمك صفيحة في الوصلة، والمفهومان الآخران يُقاسان بمضاعفات هذا القطر. والثاني المسافة من الحافة (Edge distance, ATA 20): من مركز البرشامة إلى حافة الصفيحة، فإن قلّت تمزقت الحافة تحت الحمل. والثالث خطوة البرشمة (Rivet pitch, ATA 20): المسافة بين مركزي برشامتين متجاورتين في الصف، فإن قلّت ضعفت الصفيحة بين الثقوب، وإن زادت انفتحت الوصلة بين البرشامات.\n\nلا نذكر هنا القيم؛ خذها من دليل الصيانة الإنشائي أو من AC 43.13. وتذكّر أن إصلاح الهيكل قد يكون إصلاحاً كبيراً يحتاج بيانات معتمدة، كما في E007 وE044.",
+   "text_en": "Three concepts govern the layout of a rivet row according to AC 43.13. The first is the rivet diameter itself, chosen according to the thickness of the thickest sheet in the joint; the other two are measured in multiples of that diameter. The second is edge distance: from the center of the rivet to the edge of the sheet; if it is too small, the edge tears under load. The third is rivet pitch: the distance between the centers of two adjacent rivets in a row; if it is too small, the sheet between the holes is weakened, and if it is too large, the joint opens up between the rivets.\n\nWe do not give the values here; take them from the structural repair manual or from AC 43.13. Remember that a structural repair may be a major repair that needs approved data, as in E007 and E044."
   },
   {
    "type": "steps",
    "title": "فحص البرشام وإزالته",
+   "title_en": "Inspecting and removing rivets",
    "items": [
     "افحص الرأسين: الرأس المشكَّل بالشكل والأبعاد التي يحددها المرجع، دون شقوق أو ميلان، والرأس المصنوع مستوٍ على السطح.",
     "ابحث عن علامات الحركة: حلقة سوداء حول الرأس، أو طلاء متشقق حوله، أو رأس يتحرك. هذه البرشامة المتحركة (Working rivet, ATA 51) التي عرفتها في E011.",
@@ -47,39 +65,65 @@
     "عند الإزالة اعمل من جهة الرأس المصنوع: علّم المركز، واثقب الرأس فقط بمثقب أصغر قليلاً من الساق، ثم افصل الرأس بمسمار دق، وادفع الساق مع إسناد الصفيحة من الخلف.",
     "لا توسّع الثقب ولا تشوّه القشرة. إن توسع الثقب فالحل يحدده المرجع، مثل برشامة بقطر أكبر مع الحفاظ على المسافة من الحافة.",
     "اجمع الرايش والرؤوس المقطوعة، فهي أجسام غريبة ضارة."
+   ],
+   "items_en": [
+    "Inspect both heads: the shop head with the shape and dimensions the reference specifies, without cracks or tilt, and the manufactured head seated firmly against the surface.",
+    "Look for signs of movement: a black ring around the head, cracked paint around it, or a head that moves. This is the working rivet (ATA 51) you met in E011.",
+    "Look for tool marks on the skin around the heads, because they scratch the surface and cracks start from them.",
+    "When removing, work from the manufactured head side: mark the center, drill through the head only with a drill slightly smaller than the shank, then break off the head with a pin punch, and drive out the shank while backing up the sheet from behind.",
+    "Do not enlarge the hole or distort the skin. If the hole has been enlarged, the remedy is set by the reference, such as a rivet of a larger diameter while maintaining the edge distance.",
+    "Collect the chips and the cut-off heads, because they are harmful foreign objects."
    ]
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: قشرة الجناح وأضلاعه والمقويات الطولية المربوطة بالبرشام، وغطاء العجلة وطرف الجناح المثبتين بمسامير",
-   "parts": ["wing_skin", "wing_rib", "stringer", "fuselage", "wheel_fairing", "wingtip"],
+   "label_en": "Show on the aircraft: the wing skin, ribs and stringers joined with rivets, and the wheel fairing and wingtip fastened with screws",
+   "parts": [
+    "wing_skin",
+    "wing_rib",
+    "stringer",
+    "fuselage",
+    "wheel_fairing",
+    "wingtip"
+   ],
    "mode": "xray"
   },
   {
    "type": "text",
    "heading": "البرشامة العمياء",
-   "text": "حين لا تصل إلى الجهة الخلفية، كما في بعض الأجزاء المغلقة، تُستعمل البرشامة العمياء (Blind rivet, ATA 20) التي تُركّب وتُشكَّل من جهة واحدة بسحب ساق داخلها. منها أنواع إنشائية قفلها ميكانيكي، وأنواع مجوفة بسيطة لا تصلح إلا للأجزاء غير الإنشائية. لا تضع برشامة عمياء مكان برشامة مصمتة إلا حيث يسمح الدليل أو البيانات المعتمدة."
+   "heading_en": "The blind rivet",
+   "text": "حين لا تصل إلى الجهة الخلفية، كما في بعض الأجزاء المغلقة، تُستعمل البرشامة العمياء (Blind rivet, ATA 20) التي تُركّب وتُشكَّل من جهة واحدة بسحب ساق داخلها. منها أنواع إنشائية قفلها ميكانيكي، وأنواع مجوفة بسيطة لا تصلح إلا للأجزاء غير الإنشائية. لا تضع برشامة عمياء مكان برشامة مصمتة إلا حيث يسمح الدليل أو البيانات المعتمدة.",
+   "text_en": "When you cannot reach the back side, as in some closed sections, a blind rivet is used, which is installed and formed from one side by pulling a stem inside it. Some types are structural, with a mechanical lock, and others are simple hollow types suitable only for nonstructural parts. Do not put a blind rivet in place of a solid rivet except where the manual or the approved data allows it."
   },
   {
    "type": "text",
    "heading": "المسامير اللولبية",
-   "text": "المسامير اللولبية في الطائرة أنواع. مسامير الآلات تُركّب مع صامولة أو في صامولة اللوح الثابتة (Nutplate, ATA 20)، وهي صامولة مثبتة بالبرشام خلف الثقب حتى يُفك اللوح من جهة واحدة، كما في ألواح الوصول (Access panel) وأغطية العجلات. والمسامير الإنشائية تُعامل مثل البراغي، بطول قبضة ومادة محددين. أما المسمار ذاتي اللولبة (Self-tapping screw, ATA 20) فيصنع سنّه بنفسه، ولا يُستعمل إلا في الأجزاء غير الإنشائية، ولا يحل أبداً محل برشامة أو برغي.\n\nاستعمل مفك البراغي الذي يناسب شكل التجويف في الرأس، فبعض الرؤوس المتصالبة تتشابه وتختلف، والمفك الخطأ يتلف الرأس. واستعمل المسمار بالطول المحدد: المسمار الأطول قد يلمس سلكاً أو أنبوباً خلف اللوح."
+   "heading_en": "Screws",
+   "text": "المسامير اللولبية في الطائرة أنواع. مسامير الآلات تُركّب مع صامولة أو في صامولة اللوح الثابتة (Nutplate, ATA 20)، وهي صامولة مثبتة بالبرشام خلف الثقب حتى يُفك اللوح من جهة واحدة، كما في ألواح الوصول (Access panel) وأغطية العجلات. والمسامير الإنشائية تُعامل مثل البراغي، بطول قبضة ومادة محددين. أما المسمار ذاتي اللولبة (Self-tapping screw, ATA 20) فيصنع سنّه بنفسه، ولا يُستعمل إلا في الأجزاء غير الإنشائية، ولا يحل أبداً محل برشامة أو برغي.\n\nاستعمل مفك البراغي الذي يناسب شكل التجويف في الرأس، فبعض الرؤوس المتصالبة تتشابه وتختلف، والمفك الخطأ يتلف الرأس. واستعمل المسمار بالطول المحدد: المسمار الأطول قد يلمس سلكاً أو أنبوباً خلف اللوح.",
+   "text_en": "Screws on an aircraft come in several types. Machine screws are installed with a nut or into a nutplate, a nut riveted behind the hole so that the panel can be removed from one side, as on access panels and wheel fairings. Structural screws are treated like bolts, with a specified grip length and material. The self-tapping screw, on the other hand, cuts its own thread, is used only in nonstructural parts, and never replaces a rivet or a bolt.\n\nUse the screwdriver that fits the shape of the recess in the head, because some cross-recess heads look alike but differ, and the wrong screwdriver damages the head. Use a screw of the specified length: a longer screw may touch a wire or a line behind the panel."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الثقب والرايش",
-   "text": "ارتدِ واقي العينين عند الثقب والدق، واعرف ما خلف الصفيحة قبل أن تثقب: أسلاك، أو خطوط وقود، أو كابلات تحكم. والرايش المعدني المتروك داخل الجناح قد يحتك بالأسلاك أو يسد فتحة تصريف. هذا الدرس تعليمي؛ القيم والطرق من دليل الصيانة وAC 43.13."
+   "title_en": "Drilling and chips",
+   "text": "ارتدِ واقي العينين عند الثقب والدق، واعرف ما خلف الصفيحة قبل أن تثقب: أسلاك، أو خطوط وقود، أو كابلات تحكم. والرايش المعدني المتروك داخل الجناح قد يحتك بالأسلاك أو يسد فتحة تصريف. هذا الدرس تعليمي؛ القيم والطرق من دليل الصيانة وAC 43.13.",
+   "text_en": "Wear eye protection when drilling and driving, and know what is behind the sheet before you drill: wires, fuel lines or control cables. Metal chips left inside the wing can chafe wires or block a drain hole. This lesson is educational; the values and methods come from the maintenance manual and AC 43.13."
   },
   {
    "type": "check",
    "q_ar": "لوح وصول تحت الجناح نقص أحد مسامير صواميله الثابتة، فأكمله زميلك بمسمار ذاتي اللولبة أطول. ما المشكلة؟",
-   "a_ar": "المسمار ذاتي اللولبة يتلف سن الصامولة الثابتة أو يصنع سناً جديداً في المعدن، وليس هو المسمار المحدد. وطوله الزائد قد يصل إلى سلك أو أنبوب خلف اللوح. يُركّب المسمار المحدد في الدليل بالطول الصحيح."
+   "q_en": "An access panel under the wing is missing one of its nutplate screws, and your colleague replaced it with a longer self-tapping screw. What is the problem?",
+   "a_ar": "المسمار ذاتي اللولبة يتلف سن الصامولة الثابتة أو يصنع سناً جديداً في المعدن، وليس هو المسمار المحدد. وطوله الزائد قد يصل إلى سلك أو أنبوب خلف اللوح. يُركّب المسمار المحدد في الدليل بالطول الصحيح.",
+   "a_en": "A self-tapping screw damages the threads of the nutplate or cuts new threads in the metal, and it is not the specified screw. Its extra length may also reach a wire or a line behind the panel. Install the screw specified in the manual, at the correct length."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "البرشامة المصمتة تربط هيكل 172، وتُعرف سبيكتها من علامة رأسها، وقطرها ومسافاتها تحسب بمضاعفات القطر حسب المرجع. يُفحص البرشام برأسيه وعلامات حركته، ويُزال من جهة الرأس المصنوع دون توسيع الثقب. والبرشامة العمياء والمسمار ذاتي اللولبة لهما حدود، ولا يحلان محل غيرهما إلا ببيانات معتمدة."
+   "heading_en": "Summary",
+   "text": "البرشامة المصمتة تربط هيكل 172، وتُعرف سبيكتها من علامة رأسها، وقطرها يُختار حسب سماكة الصفائح، ومسافاتها تحسب بمضاعفات القطر حسب المرجع. يُفحص البرشام برأسيه وعلامات حركته، ويُزال من جهة الرأس المصنوع دون توسيع الثقب. والبرشامة العمياء والمسمار ذاتي اللولبة لهما حدود، ولا يحلان محل غيرهما إلا ببيانات معتمدة.",
+   "text_en": "Solid rivets hold the 172's structure together; their alloy is identified by the head marking, their diameter is chosen from the sheet thickness, and their spacing is worked out in multiples of the diameter according to the reference. A rivet is inspected at both heads and for signs of movement, and is removed from the manufactured head side without enlarging the hole. Blind rivets and self-tapping screws have limits, and do not replace other fasteners except with approved data."
   }
  ],
  "key_terms": [
@@ -110,64 +154,113 @@
  "quiz": [
   {
    "q_ar": "ما الرأس المشكَّل في البرشامة المصمتة؟",
+   "q_en": "What is the shop head of a solid rivet?",
    "choices_ar": [
     "الرأس الذي صُنع في المصنع",
     "الرأس الذي يتكوّن عند دق الطرف الآخر من الساق",
     "الرأس الغاطس في القشرة",
     "رأس المسمار اللولبي المقابل"
    ],
+   "choices_en": [
+    "The head made at the factory",
+    "The head formed when the other end of the shank is driven",
+    "The head countersunk into the skin",
+    "The head of the matching screw"
+   ],
    "answer": 1,
-   "explain_ar": "للبرشامة رأس مصنوع في المصنع، بارز أو غاطس، والرأس المشكَّل هو الذي يتكوّن بالدق من الجهة الأخرى."
+   "explain_ar": "للبرشامة رأس مصنوع في المصنع، بارز أو غاطس، والرأس المشكَّل هو الذي يتكوّن بالدق من الجهة الأخرى.",
+   "explain_en": "A rivet has a head made at the factory, protruding or countersunk, and the shop head is the one formed by driving from the other side."
   },
   {
    "q_ar": "ماذا يحدث إن كانت المسافة من الحافة أقل مما يحدده المرجع؟",
+   "q_en": "What happens if the edge distance is less than the reference specifies?",
    "choices_ar": [
     "تزيد قوة الوصلة لأن البرشامة أقرب إلى الطرف",
     "لا أثر لأن الحمل يقع على الساق فقط",
     "يسهل دق البرشامة دون أثر على القوة",
     "قد تتمزق حافة الصفيحة تحت الحمل"
    ],
+   "choices_en": [
+    "The joint becomes stronger because the rivet is closer to the edge",
+    "No effect, because the load falls on the shank only",
+    "The rivet is easier to drive, with no effect on strength",
+    "The edge of the sheet may tear under load"
+   ],
    "answer": 3,
-   "explain_ar": "المعدن بين الثقب والحافة هو ما يقاوم سحب البرشامة نحو الحافة. إن قلّ هذا المعدن تمزقت الحافة قبل أن تصل الوصلة إلى قوتها المصممة."
+   "explain_ar": "المعدن بين الثقب والحافة هو ما يقاوم سحب البرشامة نحو الحافة. إن قلّ هذا المعدن تمزقت الحافة قبل أن تصل الوصلة إلى قوتها المصممة.",
+   "explain_en": "The metal between the hole and the edge is what resists the rivet being pulled toward the edge. If there is too little of this metal, the edge tears before the joint reaches its design strength."
   },
   {
    "q_ar": "عند إزالة برشامة مصمتة، أي طريقة صحيحة؟",
+   "q_en": "When removing a solid rivet, which method is correct?",
    "choices_ar": [
     "ثقب الرأس المصنوع بمثقب أصغر قليلاً من الساق، ثم فصل الرأس ودفع الساق مع إسناد الصفيحة",
     "ثقب البرشامة كلها بمثقب أكبر من الساق لإخراجها بسرعة",
     "قص الرأس المشكَّل بالإزميل ثم سحب الساق بالكماشة",
     "دق الساق من جهة الرأس المصنوع دون ثقب"
    ],
+   "choices_en": [
+    "Drill the manufactured head with a drill slightly smaller than the shank, then break off the head and drive out the shank while backing up the sheet",
+    "Drill out the whole rivet with a drill larger than the shank to remove it quickly",
+    "Cut off the shop head with a chisel, then pull out the shank with pliers",
+    "Drive the shank out from the manufactured head side without drilling"
+   ],
    "answer": 0,
-   "explain_ar": "الهدف إخراج البرشامة دون توسيع الثقب أو تشويه القشرة. المثقب الأكبر يوسع الثقب، والإزميل والدق دون ثقب يشوهان الصفيحة."
+   "explain_ar": "الهدف إخراج البرشامة دون توسيع الثقب أو تشويه القشرة. المثقب الأكبر يوسع الثقب، والإزميل والدق دون ثقب يشوهان الصفيحة.",
+   "explain_en": "The goal is to remove the rivet without enlarging the hole or distorting the skin. A larger drill enlarges the hole, and a chisel or driving without drilling distorts the sheet."
   },
   {
    "q_ar": "أين يُسمح عادة باستعمال المسمار ذاتي اللولبة في هيكل طائرة؟",
+   "q_en": "Where is a self-tapping screw usually allowed in an aircraft structure?",
    "choices_ar": [
     "مكان برشامة مفقودة في القشرة",
     "مكان برغي في وصلة دعامة الجناح",
     "في الأجزاء غير الإنشائية فقط، حيث يسمح الدليل",
     "في أي موضع يصعب الوصول إليه"
    ],
+   "choices_en": [
+    "In place of a missing rivet in the skin",
+    "In place of a bolt in a wing strut attachment",
+    "In nonstructural parts only, where the manual allows it",
+    "In any location that is hard to reach"
+   ],
    "answer": 2,
-   "explain_ar": "المسمار ذاتي اللولبة لا يحمل حملاً إنشائياً بثقة، ولا يحل محل برشامة أو برغي. استعماله محصور في الأجزاء غير الإنشائية التي يسمح بها الدليل."
+   "explain_ar": "المسمار ذاتي اللولبة لا يحمل حملاً إنشائياً بثقة، ولا يحل محل برشامة أو برغي. استعماله محصور في الأجزاء غير الإنشائية التي يسمح بها الدليل.",
+   "explain_en": "A self-tapping screw cannot be relied on to carry a structural load, and it does not replace a rivet or a bolt. Its use is limited to the nonstructural parts the manual allows."
   },
   {
    "q_ar": "وجدت برشامة في قشرة الجناح حولها حلقة سوداء والطلاء حولها متشقق. ماذا يدل ذلك؟",
+   "q_en": "You find a rivet in the wing skin with a black ring around it and cracked paint around it. What does this indicate?",
    "choices_ar": [
     "أن البرشامة جديدة لم يُطلَ رأسها بعد",
     "أن البرشامة تتحرك في ثقبها، فيحتك المعدن ويخرج أكسيده",
     "أن الطلاء من نوع رديء فقط",
     "أن البرشامة من سبيكة لا تحتاج فحصاً"
    ],
+   "choices_en": [
+    "That the rivet is new and its head has not been painted yet",
+    "That the rivet is moving in its hole, so the metal rubs and gives off its oxide",
+    "Only that the paint is of poor quality",
+    "That the rivet is of an alloy that needs no inspection"
+   ],
    "answer": 1,
-   "explain_ar": "هذه علامات البرشامة المتحركة: الاحتكاك يُخرج أكسيد الألمنيوم الأسود ويشقق الطلاء. تُسجّل كعيب، ويُفحص ما حولها، وتُعالج حسب الدليل."
+   "explain_ar": "هذه علامات البرشامة المتحركة: الاحتكاك يُخرج أكسيد الألمنيوم الأسود ويشقق الطلاء. تُسجّل كعيب، ويُفحص ما حولها، وتُعالج حسب الدليل.",
+   "explain_en": "These are the signs of a working rivet: the rubbing gives off black aluminum oxide and cracks the paint. It is recorded as a defect, the area around it is inspected, and it is corrected according to the manual."
   }
  ],
  "sources": [
-  {"id": "AC43.13", "loc": "Chapter 4, Chapter 7"},
-  {"id": "AF", "loc": "Chapter 4"},
-  {"id": "GEN", "loc": "Chapter 7"}
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4, Chapter 7"
+  },
+  {
+   "id": "AF",
+   "loc": "Chapter 4"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

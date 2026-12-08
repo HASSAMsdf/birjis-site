@@ -6,7 +6,10 @@
  "order": 67,
  "title_ar": "اختبار الانضغاط التفاضلي",
  "title_en": "Differential compression test",
- "ata": ["72", "72-30"],
+ "ata": [
+  "72",
+  "72-30"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,31 +18,46 @@
   "أن يطبّق خطوات الاختبار بأمان: محرك دافئ، ومكبس عند النقطة الميتة العليا في شوط الانضغاط، ومروحة ممسوكة.",
   "أن يميّز مصدر التسرب من مكان سماع الهواء، ويقرر الخطوة التالية بعد قراءة منخفضة."
  ],
+ "objectives_en": [
+  "Explain the principle of the differential compression test as a measurement of leakage, not of the pressure the engine produces.",
+  "Show that the acceptance criteria for the reading are set by the engine manufacturer, and that acceptance methods differ between manufacturers, so they must not be mixed up.",
+  "Apply the test steps safely: a warm engine, the piston at top dead center on the compression stroke, and the propeller held.",
+  "Identify the source of a leak from where the air is heard, and decide on the next step after a low reading."
+ ],
  "summary_ar": "كيف يكشف اختبار الانضغاط التفاضلي حالة الصمامات والحلقات في محرك سيسنا 172S دون فتحه: مبدأ الجهاز بمقياسين وفتحة، ولماذا تُقرأ النتيجة بمعايير صانع المحرك، وخطوات التنفيذ الآمن، وقراءة مكان التسرب، وما بعد القراءة المنخفضة.",
+ "summary_en": "How the differential compression test reveals the condition of the valves and rings in the Cessna 172S engine without opening it: the principle of the tester with two gauges and an orifice, why the result is read against the engine manufacturer's criteria, the steps for performing it safely, reading where the leak is, and what follows a low reading.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في فحص 100 ساعة لطائرة 172S، أعطت ثلاث أسطوانات قراءات متقاربة، والرابعة أقل منها بوضوح. هل تُخلع الأسطوانة؟ أم يُعاد الاختبار؟ قرار كهذا يكلّف المالك كثيراً إن كان خاطئاً في أي اتجاه. اختبار الانضغاط التفاضلي (Differential compression test, ATA 72) هو أداة المهندس الأولى ليرى داخل الأسطوانة دون أن يفتحها. وتطلب الفقرة (d) من الملحق D في Part 43 فحص انضغاط الأسطوانات ضمن فحص داخل المحرك في الفحص السنوي وفحص 100 ساعة، دون أن تحدد طريقة الفحص؛ والاختبار التفاضلي هو الطريقة الشائعة لذلك."
+   "heading_en": "Why it matters",
+   "text": "في فحص 100 ساعة لطائرة 172S، أعطت ثلاث أسطوانات قراءات متقاربة، والرابعة أقل منها بوضوح. هل تُخلع الأسطوانة؟ أم يُعاد الاختبار؟ قرار كهذا يكلّف المالك كثيراً إن كان خاطئاً في أي اتجاه. اختبار الانضغاط التفاضلي (Differential compression test, ATA 72) هو أداة المهندس الأولى ليرى داخل الأسطوانة دون أن يفتحها. وتطلب الفقرة (d) من الملحق D في Part 43 فحص انضغاط الأسطوانات ضمن فحص داخل المحرك في الفحص السنوي وفحص 100 ساعة، دون أن تحدد طريقة الفحص؛ والاختبار التفاضلي هو الطريقة الشائعة لذلك.",
+   "text_en": "During a 100-hour inspection of a 172S, three cylinders gave similar readings, and the fourth was clearly lower. Should the cylinder be removed? Or should the test be repeated? A decision like this costs the owner a lot if it is wrong in either direction. The differential compression test (ATA 72) is the engineer's first tool for seeing inside the cylinder without opening it. Paragraph (d) of Appendix D to Part 43 requires the internal engine to be checked for cylinder compression in the annual and 100-hour inspections, without specifying the method; the differential test is the common way to do it."
   },
   {
    "type": "text",
    "heading": "المبدأ: قياس التسرب",
-   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل العاشر، والنشرة الاستشارية AC 43.13-1B في فصل المحركات، أن الجهاز لا يقيس الضغط الذي يصنعه المحرك وهو يدور، بل يقيس مقدار تسرب الهواء من أسطوانة واقفة.\n\nفي الجهاز منظّم ضغط ومقياسان بينهما فتحة صغيرة محددة القطر. يضبط الفني الهواء الداخل على الضغط المنظَّم المعتاد {{fact:compression.test_pressure}}، فيقرأه المقياس الأول. يمر الهواء عبر الفتحة إلى الأسطوانة، ويقرأ المقياس الثاني الضغط الذي تحتفظ به. إن كانت الأسطوانة محكمة لم يتدفق هواء عبر الفتحة فتقاربت القراءتان. وكلما زاد التسرب زاد التدفق عبر الفتحة، فهبط ضغط المقياس الثاني. الفرق بين القراءتين إذن مقياس للتسرب، ومن هنا اسم الاختبار."
+   "heading_en": "The principle: measuring leakage",
+   "text": "يشرح كتاب فنيي صيانة المحركات في الفصل العاشر، والنشرة الاستشارية AC 43.13-1B في فصل المحركات، أن الجهاز لا يقيس الضغط الذي يصنعه المحرك وهو يدور، بل يقيس مقدار تسرب الهواء من أسطوانة واقفة.\n\nفي الجهاز منظّم ضغط ومقياسان بينهما فتحة صغيرة محددة القطر. يضبط الفني الهواء الداخل على الضغط المنظَّم المعتاد {{fact:compression.test_pressure}}، فيقرأه المقياس الأول. يمر الهواء عبر الفتحة إلى الأسطوانة، ويقرأ المقياس الثاني الضغط الذي تحتفظ به. إن كانت الأسطوانة محكمة لم يتدفق هواء عبر الفتحة فتقاربت القراءتان. وكلما زاد التسرب زاد التدفق عبر الفتحة، فهبط ضغط المقياس الثاني. الفرق بين القراءتين إذن مقياس للتسرب، ومن هنا اسم الاختبار.",
+   "text_en": "The tenth chapter of the Powerplant Handbook, and Advisory Circular AC 43.13-1B in its chapter on engines, explain that the tester does not measure the pressure the engine produces while it turns; it measures how much air leaks from a stationary cylinder.\n\nThe tester has a pressure regulator and two gauges with a small orifice of a specified diameter between them. The technician sets the incoming air to the usual regulated pressure, {{fact:compression.test_pressure}}, which the first gauge reads. The air passes through the orifice into the cylinder, and the second gauge reads the pressure the cylinder holds. If the cylinder is tight, no air flows through the orifice, so the two readings are close. The more leakage there is, the more air flows through the orifice, and the pressure on the second gauge drops. The difference between the two readings is therefore a measure of leakage, hence the name of the test."
   },
   {
    "type": "text",
    "heading": "من يحدد القراءة المقبولة؟",
-   "text": "الأجهزة تختلف في قطر فتحتها ودقة مقاييسها، فقد يعطي جهازان قراءتين مختلفتين على الأسطوانة نفسها. لذلك لا تُقرأ النتيجة بحد عام واحد، بل بطريقة القبول التي ينشرها صانع المحرك، وهذه الطرق تختلف بين الصانعين.\n\nصانع محركات مكبسية آخر يعتمد في تعليماته الفتحة المعيارية (Master orifice, ATA 72): قطعة معايَرة تُركَّب مكان الأسطوانة، وقراءة الجهاز معها في يوم الاختبار تصير الحد الأدنى لذلك الجهاز. أما صانع محرك {{fact:engine.model}} فينشر، حسب بحث سابق قيد التحقق، تعليمات خاصة بهذا الاختبار (SI 1191A) تحدد مواصفات الجهاز ومعايير القبول، وتقوم على مقارنة الأسطوانات ببعضها وبالاختبارات السابقة. فلا تنقل طريقة صانع إلى محرك صانع آخر: الفني يتبع تعليمات صانع هذا المحرك الحالية بنصها، ولا ينشر هذا الدرس أي حد أو نسبة.\n\nودوّن في السجل الجهاز المستعمل وقراءات كل الأسطوانات، فالمقارنة بالاختبارات السابقة تكشف اتجاهاً لا تكشفه قراءة واحدة."
+   "heading_en": "Who sets the acceptable reading?",
+   "text": "الأجهزة تختلف في قطر فتحتها ودقة مقاييسها، فقد يعطي جهازان قراءتين مختلفتين على الأسطوانة نفسها. لذلك لا تُقرأ النتيجة بحد عام واحد، بل بطريقة القبول التي ينشرها صانع المحرك، وهذه الطرق تختلف بين الصانعين.\n\nصانع محركات مكبسية آخر يعتمد في تعليماته الفتحة المعيارية (Master orifice, ATA 72): قطعة معايَرة تُركَّب مكان الأسطوانة، وقراءة الجهاز معها في يوم الاختبار تصير الحد الأدنى لذلك الجهاز. أما صانع محرك {{fact:engine.model}} فينشر، حسب بحث سابق قيد التحقق، تعليمات خاصة بهذا الاختبار (SI 1191A) تحدد مواصفات الجهاز ومعايير القبول، وتقوم على مقارنة الأسطوانات ببعضها وبالاختبارات السابقة. فلا تنقل طريقة صانع إلى محرك صانع آخر: الفني يتبع تعليمات صانع هذا المحرك الحالية بنصها، ولا ينشر هذا الدرس أي حد أو نسبة.\n\nودوّن في السجل الجهاز المستعمل وقراءات كل الأسطوانات، فالمقارنة بالاختبارات السابقة تكشف اتجاهاً لا تكشفه قراءة واحدة.",
+   "text_en": "Testers differ in the diameter of their orifice and the accuracy of their gauges, so two testers may give two different readings on the same cylinder. That is why the result is not read against a single general limit, but by the acceptance method the engine manufacturer publishes, and these methods differ between manufacturers.\n\nAnother manufacturer of reciprocating engines bases its instructions on the master orifice: a calibrated part fitted in place of the cylinder, and the tester's reading with it on the day of the test becomes the minimum for that tester. The manufacturer of the {{fact:engine.model}} engine, according to earlier research that is still being verified, publishes its own instructions for this test (SI 1191A), which specify the tester and the acceptance criteria and are based on comparing the cylinders with each other and with previous tests. So do not carry one manufacturer's method over to another manufacturer's engine: the technician follows the current instructions of this engine's manufacturer exactly as written, and this lesson does not publish any limit or ratio.\n\nRecord in the logbook the tester used and the readings of all the cylinders, because comparison with previous tests reveals a trend that a single reading does not."
   },
   {
    "type": "diagram",
    "diagram": "four_stroke_cycle",
-   "caption": "يُجرى الاختبار والمكبس عند النقطة الميتة العليا في نهاية شوط الانضغاط، حين يكون صماما السحب والعادم مغلقين."
+   "caption": "يُجرى الاختبار والمكبس عند النقطة الميتة العليا في نهاية شوط الانضغاط، حين يكون صماما السحب والعادم مغلقين.",
+   "caption_en": "The test is performed with the piston at top dead center at the end of the compression stroke, when both the intake and exhaust valves are closed."
   },
   {
    "type": "steps",
    "title": "خطوات الاختبار باختصار",
+   "title_en": "The test steps in brief",
    "items": [
     "شغّل المحرك حتى يدفأ إن أمكن، فالحلقات والصمامات تُحكم أفضل في حرارة قريبة من حرارة التشغيل.",
     "أطفئ الإشعال والمفتاح الرئيسي، وانزع المفتاح، واعتبر المغانيط عاملة رغم ذلك.",
@@ -49,119 +67,231 @@
     "افتح الهواء ببطء حتى الضغط المنظَّم، فإن حاولت المروحة الدوران فالمكبس ليس عند النقطة الصحيحة.",
     "اقرأ المقياس الثاني، واستمع لمكان خروج الهواء، ثم سجّل النتيجة وانتقل إلى الأسطوانة التالية.",
     "أعد الشمعات بحلقات جديدة وبالعزم الذي يحدده الصانع."
+   ],
+   "items_en": [
+    "Run the engine to warm it up if possible, because the rings and valves seal better at a temperature close to operating temperature.",
+    "Turn off the ignition and the master switch and remove the key, and treat the magnetos as live anyway.",
+    "Remove one spark plug from each cylinder, and keep the plugs in order so you can read their condition later.",
+    "Turn the propeller by hand until the piston of the cylinder under test reaches top dead center on the compression stroke.",
+    "Install the tester's adapter in the spark plug hole, and have a colleague hold the propeller firmly from a safe position outside its arc.",
+    "Apply air slowly up to the regulated pressure; if the propeller tries to turn, the piston is not at the correct point.",
+    "Read the second gauge and listen for where the air comes out, then record the result and move on to the next cylinder.",
+    "Reinstall the spark plugs with new gaskets and at the torque the manufacturer specifies."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "المروحة قد تدور فجأة",
-   "text": "الهواء المضغوط يدفع المكبس، فإن لم يكن عند النقطة الميتة العليا تماماً دارت المروحة بقوة قد تصيب من يقف أمامها. لا يقف أحد في مسار المروحة، ولا تُمسك من طرف الشفرة بطريقة تسحب اليد نحو الدوران. واعتبر المحرك قادراً على الاشتعال ما دام سلك تأريض أي مغناطيس (Magneto) قد يكون مفصولاً."
+   "title_en": "The propeller can turn suddenly",
+   "text": "الهواء المضغوط يدفع المكبس، فإن لم يكن عند النقطة الميتة العليا تماماً دارت المروحة بقوة قد تصيب من يقف أمامها. لا يقف أحد في مسار المروحة، ولا تُمسك من طرف الشفرة بطريقة تسحب اليد نحو الدوران. واعتبر المحرك قادراً على الاشتعال ما دام سلك تأريض أي مغناطيس (Magneto) قد يكون مفصولاً.",
+   "text_en": "The compressed air pushes the piston, so if it is not exactly at top dead center, the propeller turns with a force that can injure anyone standing in front of it. No one may stand in the propeller's arc, and do not hold the propeller by the blade tip in a way that would pull your hand into the rotation. Treat the engine as able to fire as long as the ground lead (P-lead) of any magneto might be disconnected."
   },
   {
    "type": "text",
    "heading": "أين يُسمع الهواء؟",
-   "text": "مكان التسرب يدل على مصدره. هواء يُسمع من أنبوب العادم يشير إلى صمام العادم أو مقعده. وهواء من مدخل الهواء أو صندوق الهواء يشير إلى صمام السحب. وهواء من فتحة تهوية علبة المرفق (Crankcase breather, ATA 72) أو من فتحة تعبئة الزيت يشير إلى الحلقات أو جدار الأسطوانة. وفقاعات عند التقاء الرأس بالبرميل إذا وُضع عليه محلول صابون تدل على تسرب في الوصلة أو شق.\n\nوإن خرج الهواء من فتحة شمعة أسطوانة أخرى فقد وصلها عبر مجرى السحب أو العادم المشترك وصمام مفتوح في تلك الأسطوانة. فهو يدل على صمام سحب أو عادم متسرب في الأسطوانة المختبرة، لا على شق، لأن أسطوانات هذا المحرك منفصلة ولكل منها رأسها."
+   "heading_en": "Where is the air heard?",
+   "text": "مكان التسرب يدل على مصدره. هواء يُسمع من أنبوب العادم يشير إلى صمام العادم أو مقعده. وهواء من مدخل الهواء أو صندوق الهواء يشير إلى صمام السحب. وهواء من فتحة تهوية علبة المرفق (Crankcase breather, ATA 72) أو من فتحة تعبئة الزيت يشير إلى الحلقات أو جدار الأسطوانة. وفقاعات عند التقاء الرأس بالبرميل إذا وُضع عليه محلول صابون تدل على تسرب في الوصلة أو شق.\n\nوإن خرج الهواء من فتحة شمعة أسطوانة أخرى فقد وصلها عبر مجرى السحب أو العادم المشترك وصمام مفتوح في تلك الأسطوانة. فهو يدل على صمام سحب أو عادم متسرب في الأسطوانة المختبرة، لا على شق، لأن أسطوانات هذا المحرك منفصلة ولكل منها رأسها.",
+   "text_en": "Where the leak is heard points to its source. Air heard at the exhaust pipe points to the exhaust valve or its seat. Air at the air inlet or the air box points to the intake valve. Air at the crankcase breather or the oil filler opening points to the rings or the cylinder wall. Bubbles where the head meets the barrel, when soapy water is applied there, indicate a leak at the joint or a crack.\n\nIf the air comes out of the spark plug hole of another cylinder, it has reached it through the shared intake or exhaust passage and an open valve in that cylinder. So it indicates a leaking intake or exhaust valve in the cylinder under test, not a crack, because the cylinders of this engine are separate and each has its own head."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الأسطوانة وصماماتها والمكبس وحلقاته، حيث تحدث التسربات",
-   "parts": ["cylinder_assembly", "valves", "piston_rings", "spark_plug"],
+   "label_en": "Show on the airplane: the cylinder with its valves, and the piston with its rings, where leaks occur",
+   "parts": [
+    "cylinder_assembly",
+    "valves",
+    "piston_rings",
+    "spark_plug"
+   ],
    "mode": "cutaway"
   },
   {
    "type": "text",
    "heading": "قراءة منخفضة: ماذا بعد؟",
-   "text": "لا تحكم من قراءة واحدة. تأكد أولاً من الجهاز وتوصيلاته ومن أن المكبس في موضعه. وقد تتحسن القراءة إذا أُدير المحرك أو شُغِّل ثم أُعيد الاختبار، كأن تكون قشرة كربون قد علقت تحت صمام. فإن بقيت منخفضة فالفقرة (d) تطلب البحث في الحالة الداخلية، والخطوة المعتادة فحص الأسطوانة بالمنظار الداخلي (Borescope, ATA 20) كما في الدرس E068، مع مراجعة مرشح الزيت واستهلاك الزيت وحرارة رأس تلك الأسطوانة. قرار الخلع يأتي من تعليمات الصانع ومجموع الأدلة، لا من رقم وحده."
+   "heading_en": "A low reading: what next?",
+   "text": "لا تحكم من قراءة واحدة. تأكد أولاً من الجهاز وتوصيلاته ومن أن المكبس في موضعه. وقد تتحسن القراءة إذا أُدير المحرك أو شُغِّل ثم أُعيد الاختبار، كأن تكون قشرة كربون قد علقت تحت صمام. فإن بقيت منخفضة فالفقرة (d) تطلب البحث في الحالة الداخلية، والخطوة المعتادة فحص الأسطوانة بالمنظار الداخلي (Borescope, ATA 20) كما في الدرس E068، مع مراجعة مرشح الزيت واستهلاك الزيت وحرارة رأس تلك الأسطوانة. قرار الخلع يأتي من تعليمات الصانع ومجموع الأدلة، لا من رقم وحده.",
+   "text_en": "Do not judge from a single reading. First check the tester and its connections, and confirm that the piston is in position. The reading may improve if the engine is turned or run and the test is then repeated, for example when a flake of carbon has lodged under a valve. If it stays low, paragraph (d) requires looking into the internal condition, and the usual step is to inspect the cylinder with a borescope (ATA 20) as in lesson E068, while reviewing the oil filter, the oil consumption and the head temperature of that cylinder. The decision to remove the cylinder comes from the manufacturer's instructions and the whole body of evidence, not from a number alone."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: حرارة العادم والأسطوانات لكل أسطوانة في شريط مؤشرات المحرك",
+   "label_en": "Show in the cockpit: exhaust and cylinder temperatures for each cylinder on the engine indication strip",
    "panel": "nxi",
-   "hotspots": ["eis_strip"]
+   "hotspots": [
+    "eis_strip"
+   ]
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الاختبار ومحرك بارد ثم مقارنته باختبار سابق أُجري ومحرك دافئ.\n\nثانياً: استعمال جهاز غير الذي تحدده تعليمات صانع المحرك، أو الحكم بمعايير صانع محرك آخر، كنقل طريقة الفتحة المعيارية إلى محرك لا يعتمدها صانعه.\n\nثالثاً: الحكم على الأسطوانة دون الاستماع لمكان التسرب.\n\nرابعاً: إعادة الشمعات بحلقاتها القديمة أو بلا عزم صحيح."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الاختبار ومحرك بارد ثم مقارنته باختبار سابق أُجري ومحرك دافئ.\n\nثانياً: استعمال جهاز غير الذي تحدده تعليمات صانع المحرك، أو الحكم بمعايير صانع محرك آخر، كنقل طريقة الفتحة المعيارية إلى محرك لا يعتمدها صانعه.\n\nثالثاً: الحكم على الأسطوانة دون الاستماع لمكان التسرب.\n\nرابعاً: إعادة الشمعات بحلقاتها القديمة أو بلا عزم صحيح.",
+   "text_en": "First: testing with a cold engine and then comparing the result with a previous test done with a warm engine.\n\nSecond: using a tester other than the one the engine manufacturer's instructions specify, or judging by another engine manufacturer's criteria, such as carrying the master orifice method over to an engine whose manufacturer does not use it.\n\nThird: judging the cylinder without listening for where the leak is.\n\nFourth: reinstalling the spark plugs with their old gaskets or without the correct torque."
   },
   {
    "type": "check",
    "q_ar": "أعطت أسطوانة قراءة معينة. لماذا لا يكفي هذا الرقم وحده للحكم عليها؟",
-   "a_ar": "لأن القراءة تتأثر بالجهاز والظروف، فلا تُفهم وحدها. تُقرأ بمعايير القبول في تعليمات صانع هذا المحرك الحالية، ومع قراءات الأسطوانات الأخرى والاختبارات السابقة."
+   "q_en": "A cylinder gave a certain reading. Why is that number alone not enough to judge it?",
+   "a_ar": "لأن القراءة تتأثر بالجهاز والظروف، فلا تُفهم وحدها. تُقرأ بمعايير القبول في تعليمات صانع هذا المحرك الحالية، ومع قراءات الأسطوانات الأخرى والاختبارات السابقة.",
+   "a_en": "Because the reading is affected by the tester and the conditions, so it cannot be understood on its own. It is read against the acceptance criteria in the current instructions of this engine's manufacturer, together with the readings of the other cylinders and previous tests."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "اختبار الانضغاط التفاضلي يقيس التسرب من أسطوانة واقفة بمقياسين وفتحة. تُقرأ نتيجته بمعايير صانع المحرك لا بطريقة صانع آخر، ويُجرى والمحرك دافئ والمكبس عند النقطة الميتة العليا في شوط الانضغاط، والمروحة ممسوكة بأمان. مكان صوت الهواء يدل على الصمام أو الحلقات أو الشق، والقراءة المنخفضة بداية بحث بالمنظار والسجلات، والحدود كلها من الصانع."
+   "heading_en": "Summary",
+   "text": "اختبار الانضغاط التفاضلي يقيس التسرب من أسطوانة واقفة بمقياسين وفتحة. تُقرأ نتيجته بمعايير صانع المحرك لا بطريقة صانع آخر، ويُجرى والمحرك دافئ والمكبس عند النقطة الميتة العليا في شوط الانضغاط، والمروحة ممسوكة بأمان. مكان صوت الهواء يدل على الصمام أو الحلقات أو الشق، والقراءة المنخفضة بداية بحث بالمنظار والسجلات، والحدود كلها من الصانع.",
+   "text_en": "The differential compression test measures leakage from a stationary cylinder with two gauges and an orifice. Its result is read against the engine manufacturer's criteria, not by another manufacturer's method, and it is performed with the engine warm, the piston at top dead center on the compression stroke, and the propeller held safely. Where the air is heard points to the valves, the rings or a crack; a low reading is the start of an investigation with the borescope and the records, and all the limits come from the manufacturer."
   }
  ],
- "key_terms": ["differential_compression_test", "master_orifice", "top_dead_center", "crankcase_breather", "cylinder", "piston", "compression_ring", "valve_seat", "borescope", "spark_plug", "magneto", "p_lead"],
- "facts_used": ["compression.test_pressure", "engine.model"],
- "parts": ["cylinder_assembly", "valves", "piston_rings", "spark_plug", "engine_io360", "magnetos", "propeller"],
- "cockpit": ["eis_strip"],
+ "key_terms": [
+  "differential_compression_test",
+  "master_orifice",
+  "top_dead_center",
+  "crankcase_breather",
+  "cylinder",
+  "piston",
+  "compression_ring",
+  "valve_seat",
+  "borescope",
+  "spark_plug",
+  "magneto",
+  "p_lead"
+ ],
+ "facts_used": [
+  "compression.test_pressure",
+  "engine.model"
+ ],
+ "parts": [
+  "cylinder_assembly",
+  "valves",
+  "piston_rings",
+  "spark_plug",
+  "engine_io360",
+  "magnetos",
+  "propeller"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
  "quiz": [
   {
    "q_ar": "ماذا يقيس اختبار الانضغاط التفاضلي في الحقيقة؟",
+   "q_en": "What does the differential compression test actually measure?",
    "choices_ar": [
     "أقصى ضغط يصنعه المكبس والمحرك يدور",
     "تسرب الهواء من أسطوانة واقفة يُدخل إليها هواء بضغط منظَّم",
     "ضغط الزيت داخل علبة المرفق",
     "ضغط الوقود عند فوهة الحقن"
    ],
+   "choices_en": [
+    "The maximum pressure the piston produces while the engine turns",
+    "Air leakage from a stationary cylinder into which air is fed at a regulated pressure",
+    "Oil pressure inside the crankcase",
+    "Fuel pressure at the injector nozzle"
+   ],
    "answer": 1,
-   "explain_ar": "الجهاز يدخل هواء بضغط منظَّم عبر فتحة إلى أسطوانة واقفة، والفرق بين المقياسين يعبّر عن التسرب. هو ليس اختبار ضغط الانضغاط أثناء الدوران."
+   "explain_ar": "الجهاز يدخل هواء بضغط منظَّم عبر فتحة إلى أسطوانة واقفة، والفرق بين المقياسين يعبّر عن التسرب. هو ليس اختبار ضغط الانضغاط أثناء الدوران.",
+   "explain_en": "The tester feeds air at a regulated pressure through an orifice into a stationary cylinder, and the difference between the two gauges expresses the leakage. It is not a test of compression pressure while the engine turns."
   },
   {
    "q_ar": "في فحص 100 ساعة لطائرة 172S، على أي أساس يحكم الفني بأن قراءة أسطوانة في محركها مقبولة؟",
+   "q_en": "During a 100-hour inspection of a 172S, on what basis does the technician judge that a cylinder reading on its engine is acceptable?",
    "choices_ar": [
     "بحد عام واحد تنشره كتب الصيانة لكل المحركات المكبسية",
     "بقراءة المقياس الأول وحدها",
     "بمعايير القبول في تعليمات صانع هذا المحرك الحالية، مع مقارنتها بالأسطوانات الأخرى والاختبارات السابقة",
     "بأن تتساوى قراءتا المقياسين تماماً"
    ],
+   "choices_en": [
+    "By a single general limit that maintenance books publish for all reciprocating engines",
+    "By the reading of the first gauge alone",
+    "By the acceptance criteria in the current instructions of this engine's manufacturer, compared with the other cylinders and previous tests",
+    "By the two gauge readings being exactly equal"
+   ],
    "answer": 2,
-   "explain_ar": "طرق القبول تختلف بين صانعي المحركات، فطريقة الفتحة المعيارية مثلاً من تعليمات صانع محركات آخر، ولا يوجد حد عام لكل المحركات. المقياس الأول يقرأ الضغط المنظَّم الداخل فقط، وتساوي المقياسين تماماً يعني انعدام التسرب وليس شرطاً للقبول. لذلك يتبع الفني تعليمات صانع هذا المحرك ويقارن بالأسطوانات الأخرى وبالسجل."
+   "explain_ar": "طرق القبول تختلف بين صانعي المحركات، فطريقة الفتحة المعيارية مثلاً من تعليمات صانع محركات آخر، ولا يوجد حد عام لكل المحركات. المقياس الأول يقرأ الضغط المنظَّم الداخل فقط، وتساوي المقياسين تماماً يعني انعدام التسرب وليس شرطاً للقبول. لذلك يتبع الفني تعليمات صانع هذا المحرك ويقارن بالأسطوانات الأخرى وبالسجل.",
+   "explain_en": "Acceptance methods differ between engine manufacturers; the master orifice method, for example, comes from another engine manufacturer's instructions, and there is no general limit for all engines. The first gauge reads only the regulated incoming pressure, and exactly equal gauges mean no leakage at all, which is not a condition for acceptance. So the technician follows this engine manufacturer's instructions and compares with the other cylinders and the logbook."
   },
   {
    "q_ar": "عند فتح الهواء بدأت المروحة تدور بقوة. ما السبب الأرجح؟",
+   "q_en": "When air was applied, the propeller started to turn forcefully. What is the most likely cause?",
    "choices_ar": [
     "المكبس ليس عند النقطة الميتة العليا تماماً في شوط الانضغاط",
     "صمام العادم محترق",
     "المحرك دافئ أكثر من اللازم",
     "الشمعة الثانية في الأسطوانة نفسها ما زالت مركّبة"
    ],
+   "choices_en": [
+    "The piston is not exactly at top dead center on the compression stroke",
+    "The exhaust valve is burned",
+    "The engine is warmer than necessary",
+    "The second spark plug in the same cylinder is still installed"
+   ],
    "answer": 0,
-   "explain_ar": "عند النقطة الميتة العليا يدفع الهواء المكبس باتجاه لا يدير عمود المرفق. خارجها يدفعه فيدور العمود والمروحة، ولذلك تُمسك المروحة من موضع آمن."
+   "explain_ar": "عند النقطة الميتة العليا يدفع الهواء المكبس باتجاه لا يدير عمود المرفق. خارجها يدفعه فيدور العمود والمروحة، ولذلك تُمسك المروحة من موضع آمن.",
+   "explain_en": "At top dead center the air pushes the piston in a direction that does not turn the crankshaft. Away from it, the air pushes the piston so the shaft and the propeller turn, which is why the propeller is held from a safe position."
   },
   {
    "q_ar": "سُمع الهواء يخرج من مدخل الهواء وصندوق الهواء. ما المشتبه فيه؟",
+   "q_en": "Air was heard coming out of the air inlet and the air box. What is suspected?",
    "choices_ar": [
     "حلقات المكبس",
     "صمام العادم",
     "شق في رأس الأسطوانة",
     "صمام السحب أو مقعده"
    ],
+   "choices_en": [
+    "The piston rings",
+    "The exhaust valve",
+    "A crack in the cylinder head",
+    "The intake valve or its seat"
+   ],
    "answer": 3,
-   "explain_ar": "صمام السحب يفتح نحو مجرى السحب، فإن تسرب خرج الهواء من جهة صندوق الهواء. العادم يشير إلى صمام العادم، وفتحة تهوية علبة المرفق إلى الحلقات."
+   "explain_ar": "صمام السحب يفتح نحو مجرى السحب، فإن تسرب خرج الهواء من جهة صندوق الهواء. العادم يشير إلى صمام العادم، وفتحة تهوية علبة المرفق إلى الحلقات.",
+   "explain_en": "The intake valve opens toward the intake passage, so if it leaks, the air comes out on the air box side. The exhaust points to the exhaust valve, and the crankcase breather to the rings."
   },
   {
    "q_ar": "أسطوانة أعطت قراءة لا تحقق معايير القبول. أي تصرف هو الأنسب أولاً؟",
+   "q_en": "A cylinder gave a reading that does not meet the acceptance criteria. Which action is most appropriate first?",
    "choices_ar": [
     "خلع الأسطوانة فوراً",
     "التأكد من الجهاز وموضع المكبس، ثم إعادة الاختبار بعد إدارة المحرك أو تشغيله، ثم الفحص بالمنظار إن بقيت منخفضة",
     "تجاهلها لأن الأسطوانات الأخرى جيدة",
     "رفع الضغط المنظَّم حتى تتحسن القراءة"
    ],
+   "choices_en": [
+    "Remove the cylinder immediately",
+    "Check the tester and the piston position, then repeat the test after turning or running the engine, then inspect with a borescope if it stays low",
+    "Ignore it because the other cylinders are good",
+    "Raise the regulated pressure until the reading improves"
+   ],
    "answer": 1,
-   "explain_ar": "القراءة الواحدة قد تخدع بسبب الجهاز أو قشرة كربون. البحث يتدرج: تأكيد الاختبار، ثم المنظار والسجلات وتعليمات الصانع، ثم القرار. وتغيير الضغط المنظَّم يفسد المقارنة."
+   "explain_ar": "القراءة الواحدة قد تخدع بسبب الجهاز أو قشرة كربون. البحث يتدرج: تأكيد الاختبار، ثم المنظار والسجلات وتعليمات الصانع، ثم القرار. وتغيير الضغط المنظَّم يفسد المقارنة.",
+   "explain_en": "A single reading can mislead because of the tester or a flake of carbon. The investigation goes step by step: confirm the test, then the borescope, the records and the manufacturer's instructions, then the decision. Changing the regulated pressure spoils the comparison."
   }
  ],
  "sources": [
-  {"id": "PP", "loc": "Chapter 10"},
-  {"id": "AC43.13", "loc": "Chapter 8 (cylinder compression testing)"},
-  {"id": "P43D", "loc": "(d)"},
-  {"id": "SL114", "loc": "Lycoming publications list (SI 1191A; verify)"},
-  {"id": "IM", "loc": "Section 1"}
+  {
+   "id": "PP",
+   "loc": "Chapter 10"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 8 (cylinder compression testing)"
+  },
+  {
+   "id": "P43D",
+   "loc": "(d)"
+  },
+  {
+   "id": "SL114",
+   "loc": "Lycoming publications list (SI 1191A; verify)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 1"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

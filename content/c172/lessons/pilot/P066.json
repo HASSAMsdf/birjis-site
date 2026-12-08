@@ -15,42 +15,66 @@
   "أن يطبّق قواعد الانتظار قبل المدرج وعبوره ودخوله والخروج منه بعد الهبوط.",
   "أن يتصرف صحيحاً حين لا يكون متأكداً من مكانه على أرض المطار."
  ],
+ "objectives_en": [
+  "Define a runway incursion and explain why many incursions result from pilot errors.",
+  "Plan the taxi before moving, using the airport diagram, hot spots and NOTAMs.",
+  "Apply the rules for holding short of a runway, crossing it, entering it and exiting it after landing.",
+  "Act correctly when you are not sure of your position on the airport surface."
+ ],
  "summary_ar": "كيف لا تجد نفسك على مدرج لم يُسمح لك به: ما التوغل على المدرج، والتخطيط بمخطط المطار والنقاط الساخنة، وكتابة تعليمات الدرج وإعادة قراءتها، والانتظار والعبور ودخول المدرج والخروج منه، والأضواء، وماذا تفعل إن تهت على الأرض.",
+ "summary_en": "How to avoid finding yourself on a runway you were not cleared onto: what a runway incursion is, planning with the airport diagram and hot spots, writing down and reading back taxi instructions, holding short, crossing, entering and exiting a runway, lights, and what to do if you get lost on the ground.",
  "body": [
   {
    "type": "text",
    "heading": "ثوانٍ تكفي لحادث",
-   "text": "ليلة هادئة، وطالب يدرج إلى مدرج الإقلاع في مطار كبير. الممرات متشابهة، والأضواء الزرقاء في كل مكان. ينعطف عند تقاطع ظنه الممر الصحيح، فيجد أمامه أضواء بيضاء، وطائرة أخرى في الاقتراب النهائي. لم يقصد أحد شيئاً، لكن الخطر وقع.\n\nالتوغل على المدرج (Runway incursion) هو وجود غير صحيح لطائرة أو مركبة أو شخص في المنطقة المحمية لسطح مخصص للإقلاع والهبوط. يصنَّف حسب سببه: خطأ طيار، أو خطأ مراقبة، أو خطأ مركبة أو شخص. ويذكر PHAK أن أخطاء الطيارين نصيب كبير منه، ومعظمها يمكن منعه بالتخطيط والانتباه."
+   "heading_en": "A few seconds are enough for an accident",
+   "text": "ليلة هادئة، وطالب يدرج إلى مدرج الإقلاع في مطار كبير. الممرات متشابهة، والأضواء الزرقاء في كل مكان. ينعطف عند تقاطع ظنه الممر الصحيح، فيجد أمامه أضواء بيضاء، وطائرة أخرى في الاقتراب النهائي. لم يقصد أحد شيئاً، لكن الخطر وقع.\n\nالتوغل على المدرج (Runway incursion) هو وجود غير صحيح لطائرة أو مركبة أو شخص في المنطقة المحمية لسطح مخصص للإقلاع والهبوط. يصنَّف حسب سببه: خطأ طيار، أو خطأ مراقبة، أو خطأ مركبة أو شخص. ويذكر PHAK أن أخطاء الطيارين نصيب كبير منه، ومعظمها يمكن منعه بالتخطيط والانتباه.",
+   "text_en": "A calm night, and a student is taxiing to the departure runway at a large airport. The taxiways look alike, and there are blue lights everywhere. He turns at an intersection he thinks is the right taxiway, and finds white lights ahead of him, and another airplane on final approach. No one meant any harm, but the danger was real.\n\nA runway incursion is the incorrect presence of an aircraft, vehicle or person on the protected area of a surface designated for takeoff and landing. It is classified by its cause: a pilot deviation, an ATC error, or a vehicle or pedestrian deviation. The PHAK notes that pilot errors account for a large share of incursions, and that most of them can be prevented by planning and attention."
   },
   {
    "type": "steps",
    "title": "قبل أن تتحرك",
+   "title_en": "Before you move",
    "items": [
     "ادرس مخطط المطار (Airport diagram) واعرف المدرجات والممرات وأسماءها.",
     "ابحث عن النقاط الساخنة (Hot spot) المعلَّمة على المخطط: مواضع وقعت فيها أخطاء أو يسهل فيها الالتباس.",
     "اقرأ النوتام (NOTAM) عن إغلاق الممرات والمدرجات وأعمال البناء.",
     "استمع إلى نشرة معلومات المطار لتعرف المدرج المستعمل، وتوقع طريقك إليه.",
     "أنهِ القوائم وبرمجة الأجهزة وأنت متوقف، حتى تبقى عيناك خارج الطائرة أثناء الدرج."
+   ],
+   "items_en": [
+    "Study the airport diagram and learn the runways and taxiways and their names.",
+    "Look for the hot spots marked on the diagram: places where errors have occurred or where it is easy to get confused.",
+    "Read the NOTAMs on taxiway and runway closures and construction work.",
+    "Listen to the ATIS to learn the runway in use, and anticipate your route to it.",
+    "Finish your checklists and avionics programming while stopped, so your eyes stay outside the airplane while you taxi."
    ]
   },
   {
    "type": "text",
    "heading": "تعليمات الدرج",
-   "text": "اكتب تعليمات الدرج كما تسمعها، ثم أعد قراءتها كاملة، ومعها كل تعليمات الانتظار قبل المدرج (Hold short instruction). تتبّع الطريق على المخطط بإصبعك قبل أن تتحرك.\n\nفي نموذج FAA الحالي لا يسمح لك تصريح الدرج إلى مدرج معين بعبور أي مدرج آخر في الطريق، ولا بدخول مدرج الإقلاع نفسه. كل عبور يحتاج تعليمات صريحة لذلك المدرج. وفي المطار ذي البرج لا تتحرك على ممر أو مدرج دون تصريح مناسب.\n\nوإن كنت لا تعرف المطار فاطلب التوجيه التدريجي (Progressive taxi): يعطيك المراقب التعليمات خطوة خطوة. هذا طلب عادي لا يدعو للحرج."
+   "heading_en": "Taxi instructions",
+   "text": "اكتب تعليمات الدرج كما تسمعها، ثم أعد قراءتها كاملة، ومعها كل تعليمات الانتظار قبل المدرج (Hold short instruction). تتبّع الطريق على المخطط بإصبعك قبل أن تتحرك.\n\nفي نموذج FAA الحالي لا يسمح لك تصريح الدرج إلى مدرج معين بعبور أي مدرج آخر في الطريق، ولا بدخول مدرج الإقلاع نفسه. كل عبور يحتاج تعليمات صريحة لذلك المدرج. وفي المطار ذي البرج لا تتحرك على ممر أو مدرج دون تصريح مناسب.\n\nوإن كنت لا تعرف المطار فاطلب التوجيه التدريجي (Progressive taxi): يعطيك المراقب التعليمات خطوة خطوة. هذا طلب عادي لا يدعو للحرج.",
+   "text_en": "Write down the taxi instructions as you hear them, then read them back in full, including every hold short instruction. Trace the route on the diagram with your finger before you move.\n\nIn the current FAA model, a clearance to taxi to a particular runway does not authorize you to cross any other runway along the way, nor to enter the departure runway itself. Each crossing requires explicit instructions for that runway. And at a towered airport, do not move on a taxiway or runway without an appropriate clearance.\n\nIf you do not know the airport, ask for progressive taxi: the controller gives you the instructions step by step. This is a routine request, nothing to be embarrassed about."
   },
   {
    "type": "text",
    "heading": "عند خط الانتظار",
-   "text": "توقف قبل الخطين المتصلين من علامة موقع الانتظار، ولا يتجاوز أي جزء من الطائرة الخط. اللوحة الحمراء بأرقام المدرج بجانبك تؤكد أنك أمام مدرج. وفي بعض المطارات أضواء صفراء وامضة عند خط الانتظار، أو صف أضواء حمراء في الأرض يُسمى خط التوقف: لا تعبره مضاءً حتى لو جاءك تصريح، واسأل البرج.\n\nقبل العبور أو الدخول تأكد أن التصريح لطائرتك ولهذا المدرج بعينه، فالنداءات المتشابهة تخدع. ثم انظر في الاتجاهين، وإلى الاقتراب النهائي خاصة، ولا تتوقف على المدرج وأنت تعبره."
+   "heading_en": "At the hold line",
+   "text": "توقف قبل الخطين المتصلين من علامة موقع الانتظار، ولا يتجاوز أي جزء من الطائرة الخط. اللوحة الحمراء بأرقام المدرج بجانبك تؤكد أنك أمام مدرج. وفي بعض المطارات أضواء صفراء وامضة عند خط الانتظار، أو صف أضواء حمراء في الأرض يُسمى خط التوقف: لا تعبره مضاءً حتى لو جاءك تصريح، واسأل البرج.\n\nقبل العبور أو الدخول تأكد أن التصريح لطائرتك ولهذا المدرج بعينه، فالنداءات المتشابهة تخدع. ثم انظر في الاتجاهين، وإلى الاقتراب النهائي خاصة، ولا تتوقف على المدرج وأنت تعبره.",
+   "text_en": "Stop before the two solid lines of the holding position marking, and do not let any part of the airplane cross the line. The red sign with the runway numbers beside you confirms that you are facing a runway. At some airports there are flashing yellow lights at the hold line, or a row of red lights in the pavement called a stop bar: do not cross it while it is lit, even if you receive a clearance, and ask the tower.\n\nBefore crossing or entering, make sure the clearance is for your airplane and for this particular runway, because similar call signs can deceive you. Then look both ways, especially toward final approach, and do not stop on the runway while crossing it."
   },
   {
    "type": "text",
    "heading": "دخول المدرج والإقلاع",
-   "text": "في المطار بلا برج أعلن نيتك، ثم وجّه الطائرة بحيث ترى الاقتراب النهائي، وتأكد أن المدرج وما قبله خاليان قبل الدخول. وفي المطار ذي البرج قد تسمع عبارة: ادخل المدرج وانتظر (Line up and wait). معناها أن تصطف على المدرج دون أن تقلع. انتبه لما يجري حولك، وإن طال انتظارك دون تصريح فاسأل البرج.\n\nوقبل أن تضيف القدرة طابق اتجاه الطائرة على مؤشر الوضع الأفقي مع رقم المدرج الذي صُرّح لك به. هذه الثواني القليلة تكشف أنك على المدرج الخطأ أو على ممر."
+   "heading_en": "Entering the runway and taking off",
+   "text": "في المطار بلا برج أعلن نيتك، ثم وجّه الطائرة بحيث ترى الاقتراب النهائي، وتأكد أن المدرج وما قبله خاليان قبل الدخول. وفي المطار ذي البرج قد تسمع عبارة: ادخل المدرج وانتظر (Line up and wait). معناها أن تصطف على المدرج دون أن تقلع. انتبه لما يجري حولك، وإن طال انتظارك دون تصريح فاسأل البرج.\n\nوقبل أن تضيف القدرة طابق اتجاه الطائرة على مؤشر الوضع الأفقي مع رقم المدرج الذي صُرّح لك به. هذه الثواني القليلة تكشف أنك على المدرج الخطأ أو على ممر.",
+   "text_en": "At an airport without a tower, announce your intentions, then position the airplane so you can see final approach, and make sure the runway and its approach are clear before you enter. At a towered airport you may hear the phrase \"line up and wait\". It means you taxi onto the runway and line up, but do not take off. Stay alert to what is happening around you, and if you have been waiting a long time without a clearance, ask the tower.\n\nBefore you add power, compare the airplane's heading on the horizontal situation indicator with the number of the runway you were cleared for. These few seconds can reveal that you are on the wrong runway or on a taxiway."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مؤشر الوضع الأفقي لمطابقة اتجاه المدرج، والشاشة متعددة الوظائف لخريطة المطار، ومفاتيح الأضواء، ومقبض الاتصال",
+   "label_en": "Show in the cockpit: the horizontal situation indicator for matching the runway heading, the multi-function display for the airport map, the light switches, and the com knob",
    "panel": "nxi",
    "hotspots": [
     "hsi",
@@ -62,11 +86,14 @@
   {
    "type": "text",
    "heading": "الأضواء تجعلك مرئياً",
-   "text": "يوصي AIM بأضواء الموقع ومنارة الطائرة أثناء الدرج، وبتشغيل كل الأضواء الخارجية عند عبور مدرج. وعند دخول مدرج الإقلاع أو الاصطفاف عليه شغّل الأضواء التي تجعلك مرئياً لمن خلفك في الاقتراب، وأضواء الهبوط عند تصريح الإقلاع أو بدء الإقلاع في مطار بلا برج. ارجع إلى توصية AIM الحالية ومفاتيح طائرتك."
+   "heading_en": "Lights make you visible",
+   "text": "يوصي AIM بأضواء الموقع ومنارة الطائرة أثناء الدرج، وبتشغيل كل الأضواء الخارجية عند عبور مدرج. وعند دخول مدرج الإقلاع أو الاصطفاف عليه شغّل الأضواء التي تجعلك مرئياً لمن خلفك في الاقتراب، وأضواء الهبوط عند تصريح الإقلاع أو بدء الإقلاع في مطار بلا برج. ارجع إلى توصية AIM الحالية ومفاتيح طائرتك.",
+   "text_en": "The AIM recommends the position lights and the airplane's beacon while taxiing, and turning on all exterior lights when crossing a runway. When entering the departure runway or lining up on it, turn on the lights that make you visible to aircraft behind you on the approach, and turn on the landing lights when you receive the takeoff clearance, or when you begin the takeoff at an airport without a tower. Refer to the current AIM recommendation and to your airplane's switches."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: دواسات دفة الاتجاه ونابض التوجيه اللذان تدرج بهما، وطرف الجناح حيث أضواء الموقع والوميض",
+   "label_en": "Show on the airplane: the rudder pedals and the steering bungee you taxi with, and the wingtip, where the position and strobe lights are",
    "parts": [
     "rudder_pedals",
     "steering_bungee",
@@ -77,34 +104,46 @@
   {
    "type": "text",
    "heading": "بعد الهبوط",
-   "text": "اخرج من المدرج عند أول ممر مناسب أو حيث يطلب البرج، ولا تتوقف حتى تتجاوز الطائرة كلها علامة موقع الانتظار من جهتها المتقطعة. ولا تنعطف إلى مدرج آخر، ولا تستدر لتدرج عكس الاتجاه على المدرج، ولا تنتقل إلى تردد المراقبة الأرضية (Ground control) وأنت عليه، إلا بتعليمات من البرج."
+   "heading_en": "After landing",
+   "text": "اخرج من المدرج عند أول ممر مناسب أو حيث يطلب البرج، ولا تتوقف حتى تتجاوز الطائرة كلها علامة موقع الانتظار من جهتها المتقطعة. ولا تنعطف إلى مدرج آخر، ولا تستدر لتدرج عكس الاتجاه على المدرج، ولا تنتقل إلى تردد المراقبة الأرضية (Ground control) وأنت عليه، إلا بتعليمات من البرج.",
+   "text_en": "Exit the runway at the first suitable taxiway or wherever the tower asks, and do not stop until the entire airplane has crossed the holding position marking from its dashed side. Do not turn onto another runway, do not turn around to back-taxi on the runway, and do not switch to the ground control frequency while you are still on the runway, unless the tower instructs you to."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "إن تهت فتوقف",
-   "text": "إن لم تعد متأكداً من مكانك على أرض المطار فتوقف حيث أنت، وأبلغ المراقبة بصراحة أنك غير متأكد من موقعك، واطلب التوجيه. التوقف على الممر أفضل كثيراً من عبور خط انتظار على تخمين. وفي المطار بلا برج توقف وانظر إلى لوحات الموقع والمخطط قبل أي حركة."
+   "title_en": "If you are lost, stop",
+   "text": "إن لم تعد متأكداً من مكانك على أرض المطار فتوقف حيث أنت، وأبلغ المراقبة بصراحة أنك غير متأكد من موقعك، واطلب التوجيه. التوقف على الممر أفضل كثيراً من عبور خط انتظار على تخمين. وفي المطار بلا برج توقف وانظر إلى لوحات الموقع والمخطط قبل أي حركة.",
+   "text_en": "If you are no longer sure where you are on the airport surface, stop where you are, tell ATC plainly that you are unsure of your position, and ask for directions. Stopping on the taxiway is far better than crossing a hold line on a guess. At an airport without a tower, stop and look at the location signs and the diagram before any movement."
   },
   {
    "type": "check",
    "q_ar": "سمعت: Cessna Two Three Four, cross runway one eight. وطائرتك نداؤها Cessna Two Three Five. ماذا تفعل؟",
-   "a_ar": "لا أعبر. التصريح لطائرة أخرى بنداء مشابه. أبقى قبل خط الانتظار وأسأل البرج إن كان التصريح لي."
+   "q_en": "You hear: Cessna Two Three Four, cross runway one eight. Your airplane's call sign is Cessna Two Three Five. What do you do?",
+   "a_ar": "لا أعبر. التصريح لطائرة أخرى بنداء مشابه. أبقى قبل خط الانتظار وأسأل البرج إن كان التصريح لي.",
+   "a_en": "I do not cross. The clearance is for another airplane with a similar call sign. I stay short of the hold line and ask the tower whether the clearance was for me."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "الدرج دون مخطط مفتوح أمامك. والاعتماد على الذاكرة بدل كتابة التعليمات. وقراءة القوائم أو برمجة الشاشات والطائرة تتحرك. وقبول تعليمات غير مفهومة. والتوقف بعد خط الانتظار بدل قبله. والظن أن تصريح الدرج يشمل عبور المدرجات. ودخول المدرج في مطار بلا برج دون النظر إلى الاقتراب النهائي."
+   "heading_en": "Common mistakes",
+   "text": "الدرج دون مخطط مفتوح أمامك. والاعتماد على الذاكرة بدل كتابة التعليمات. وقراءة القوائم أو برمجة الشاشات والطائرة تتحرك. وقبول تعليمات غير مفهومة. والتوقف بعد خط الانتظار بدل قبله. والظن أن تصريح الدرج يشمل عبور المدرجات. ودخول المدرج في مطار بلا برج دون النظر إلى الاقتراب النهائي.",
+   "text_en": "Taxiing without the diagram open in front of you. Relying on memory instead of writing down the instructions. Reading checklists or programming the displays while the airplane is moving. Accepting instructions you do not understand. Stopping past the hold line instead of before it. Assuming that a taxi clearance includes crossing runways. At an airport without a tower, entering the runway without looking at final approach."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "مبادئ منع التوغل واحدة في دول ICAO، لكن بعض العبارات والقواعد، مثل حدود تصريح الدرج، قد تختلف. في العراق ارجع إلى AIP العراق ومخطط المطار الرسمي وتعليمات سلطة الطيران المدني العراقية."
+   "title_en": "Outside the United States",
+   "text": "مبادئ منع التوغل واحدة في دول ICAO، لكن بعض العبارات والقواعد، مثل حدود تصريح الدرج، قد تختلف. في العراق ارجع إلى AIP العراق ومخطط المطار الرسمي وتعليمات سلطة الطيران المدني العراقية.",
+   "text_en": "The principles of preventing incursions are the same in ICAO countries, but some phrases and rules, such as the limits of a taxi clearance, may differ. In Iraq, refer to the Iraq AIP, the official airport diagram and the instructions of the Iraqi Civil Aviation Authority."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "خطط قبل أن تتحرك، واكتب التعليمات وأعد قراءتها، وأبقِ عينيك خارج الطائرة. لا تعبر خط انتظار ولا تدخل مدرجاً إلا بتصريح صريح لطائرتك ولهذا المدرج، وانظر إلى الاقتراب النهائي قبل الدخول، وطابق اتجاهك مع رقم المدرج. وإن تهت فتوقف واسأل."
+   "heading_en": "Summary",
+   "text": "خطط قبل أن تتحرك، واكتب التعليمات وأعد قراءتها، وأبقِ عينيك خارج الطائرة. لا تعبر خط انتظار ولا تدخل مدرجاً إلا بتصريح صريح لطائرتك ولهذا المدرج، وانظر إلى الاقتراب النهائي قبل الدخول، وطابق اتجاهك مع رقم المدرج. وإن تهت فتوقف واسأل.",
+   "text_en": "Plan before you move, write down the instructions and read them back, and keep your eyes outside the airplane. Do not cross a hold line or enter a runway without an explicit clearance for your airplane and for that runway, look at final approach before entering, and match your heading with the runway number. And if you get lost, stop and ask."
   }
  ],
  "key_terms": [
@@ -136,58 +175,98 @@
  "quiz": [
   {
    "q_ar": "أي مما يلي يُعد توغلاً على المدرج؟",
+   "q_en": "Which of the following is a runway incursion?",
    "choices_ar": [
     "الهبوط بعد نقطة التصويب بقليل",
     "الدرج بسرعة زائدة في ساحة الوقوف",
     "تأخير الإقلاع بسبب الطقس",
     "عبور طائرة خط الانتظار إلى المدرج دون تصريح"
    ],
+   "choices_en": [
+    "Landing a little beyond the aiming point",
+    "Taxiing too fast on the parking ramp",
+    "Delaying the takeoff because of weather",
+    "An airplane crossing the hold line onto the runway without a clearance"
+   ],
    "answer": 3,
-   "explain_ar": "التوغل وجود غير صحيح لطائرة أو مركبة أو شخص في المنطقة المحمية للمدرج. عبور خط الانتظار دون تصريح مثال مباشر، حتى لو لم تكن طائرة أخرى قريبة."
+   "explain_ar": "التوغل وجود غير صحيح لطائرة أو مركبة أو شخص في المنطقة المحمية للمدرج. عبور خط الانتظار دون تصريح مثال مباشر، حتى لو لم تكن طائرة أخرى قريبة.",
+   "explain_en": "An incursion is the incorrect presence of an aircraft, vehicle or person on the protected area of the runway. Crossing the hold line without a clearance is a direct example, even if no other airplane is nearby."
   },
   {
    "q_ar": "تلقيت في نموذج FAA تصريحاً بالدرج إلى المدرج الذي ستقلع منه، والطريق يعبر مدرجاً آخر. ماذا تفعل عند ذلك المدرج؟",
+   "q_en": "In the FAA model, you received a clearance to taxi to the runway you will take off from, and the route crosses another runway. What do you do at that runway?",
    "choices_ar": [
     "تتوقف قبله وتعبر فقط بتعليمات صريحة لعبوره",
     "تعبره لأن التصريح إلى مدرج الإقلاع يشمل الطريق كله",
     "تعبره إن لم ترَ طائرة قريبة",
     "تعبره بعد أن تعلن ذلك على التردد"
    ],
+   "choices_en": [
+    "Stop before it and cross only with explicit instructions to cross it",
+    "Cross it, because the clearance to the departure runway covers the whole route",
+    "Cross it if you see no airplane nearby",
+    "Cross it after announcing it on the frequency"
+   ],
    "answer": 0,
-   "explain_ar": "في نموذج FAA الحالي كل عبور لمدرج يحتاج تعليمات صريحة لذلك المدرج، وتصريح الدرج إلى مدرج الإقلاع لا يشمله."
+   "explain_ar": "في نموذج FAA الحالي كل عبور لمدرج يحتاج تعليمات صريحة لذلك المدرج، وتصريح الدرج إلى مدرج الإقلاع لا يشمله.",
+   "explain_en": "In the current FAA model, every runway crossing requires explicit instructions for that runway, and a taxi clearance to the departure runway does not include it."
   },
   {
    "q_ar": "بعد الهبوط، متى تكون طائرتك خارج المدرج؟",
+   "q_en": "After landing, when is your airplane clear of the runway?",
    "choices_ar": [
     "حين تخرج العجلة الأمامية من حافة المدرج",
     "حين تتجاوز الطائرة كلها علامة موقع الانتظار",
     "حين تبدأ الانعطاف نحو الممر",
     "حين تنتقل إلى تردد المراقبة الأرضية"
    ],
+   "choices_en": [
+    "When the nosewheel leaves the runway edge",
+    "When the entire airplane has passed the holding position marking",
+    "When you begin the turn toward the taxiway",
+    "When you switch to the ground control frequency"
+   ],
    "answer": 1,
-   "explain_ar": "ذيل الطائرة وجناحاها قد يبقيان في المنطقة المحمية بعد خروج العجلة الأمامية. تتابع حتى تتجاوز الطائرة كلها علامة الانتظار."
+   "explain_ar": "ذيل الطائرة وجناحاها قد يبقيان في المنطقة المحمية بعد خروج العجلة الأمامية. تتابع حتى تتجاوز الطائرة كلها علامة الانتظار.",
+   "explain_en": "The airplane's tail and wings may still be in the protected area after the nosewheel has left the runway. Keep going until the entire airplane has passed the holding position marking."
   },
   {
    "q_ar": "تدرج في مطار كبير ولم تعد متأكداً من مكانك. ما التصرف الصحيح؟",
+   "q_en": "You are taxiing at a large airport and are no longer sure where you are. What is the correct action?",
    "choices_ar": [
     "تتابع ببطء حتى ترى لوحة تعرفها",
     "تتبع أي طائرة أمامك",
     "تتوقف وتبلغ المراقبة أنك غير متأكد وتطلب توجيهاً تدريجياً",
     "تنعطف إلى أقرب مدرج لتقرأ رقمه"
    ],
+   "choices_en": [
+    "Continue slowly until you see a sign you recognize",
+    "Follow any airplane ahead of you",
+    "Stop, tell ATC that you are unsure, and ask for progressive taxi",
+    "Turn onto the nearest runway to read its number"
+   ],
    "answer": 2,
-   "explain_ar": "التوقف والسؤال يمنع عبور خط انتظار بالخطأ. التوجيه التدريجي طلب عادي، ومتابعة الحركة على تخمين هي ما يسبب التوغل."
+   "explain_ar": "التوقف والسؤال يمنع عبور خط انتظار بالخطأ. التوجيه التدريجي طلب عادي، ومتابعة الحركة على تخمين هي ما يسبب التوغل.",
+   "explain_en": "Stopping and asking prevents crossing a hold line by mistake. Progressive taxi is a routine request, and continuing to move on a guess is what causes incursions."
   },
   {
    "q_ar": "أعلنت نيتك دخول المدرج في مطار بلا برج. ما أهم خطوة بعد الإعلان؟",
+   "q_en": "You have announced your intention to enter the runway at an airport without a tower. What is the most important step after the announcement?",
    "choices_ar": [
     "تدخل فوراً لأن الإعلان يكفي",
     "تنتظر سماحاً من محطة يونيكوم",
     "تضبط المرسل المجيب على رمز الطوارئ",
     "تنظر إلى الاقتراب النهائي والمدرج وتتأكد أنهما خاليان"
    ],
+   "choices_en": [
+    "Enter immediately, because the announcement is enough",
+    "Wait for permission from the UNICOM station",
+    "Set the transponder to the emergency code",
+    "Look at final approach and the runway and make sure both are clear"
+   ],
    "answer": 3,
-   "explain_ar": "الإعلان لا يضمن أن الآخرين سمعوك، وقد تكون طائرة بلا راديو في الاقتراب. النظر الفعلي إلى الاقتراب النهائي والمدرج هو ما يحميك. ويونيكوم لا تعطي تصاريح."
+   "explain_ar": "الإعلان لا يضمن أن الآخرين سمعوك، وقد تكون طائرة بلا راديو في الاقتراب. النظر الفعلي إلى الاقتراب النهائي والمدرج هو ما يحميك. ويونيكوم لا تعطي تصاريح.",
+   "explain_en": "An announcement does not guarantee that others heard you, and there may be an airplane without a radio on the approach. Actually looking at final approach and the runway is what protects you. And UNICOM does not issue clearances."
   }
  ],
  "sources": [

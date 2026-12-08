@@ -18,21 +18,33 @@
   "أن يطبّق فحص الدعامة الرئيسية ونقاط تثبيتها بحثاً عن التآكل والتشققات والانحناء.",
   "أن يقرر متى يلزم فحص الهبوط العنيف والفحص غير الإتلافي، ويرجع فيه إلى دليل الصيانة."
  ],
+ "objectives_en": [
+  "Explain how the spring-steel strut absorbs landing energy by flexing, and why it gives that energy back as a bounce.",
+  "Relate main tire wear patterns to wheel alignment and the condition of the strut.",
+  "Perform an inspection of the main gear strut and its attachment points for corrosion, cracks and bending.",
+  "Decide when a hard landing inspection and a nondestructive inspection are required, and refer to the maintenance manual for them."
+ ],
  "summary_ar": "الدعامتان الرئيسيتان الفولاذيتان النابضيتان في سيسنا 172S: كيف تمتصان الهبوط بالانثناء، وعلاقتهما بمحاذاة العجلات وتآكل الإطارات، ونقاط فحص التآكل والتشققات عند التثبيت والمحور، وفحص ما بعد الهبوط العنيف.",
+ "summary_en": "The two spring-steel main gear struts of the Cessna 172S: how they absorb the landing by flexing, how they relate to wheel alignment and tire wear, the inspection points for corrosion and cracks at the attachment and the axle, and the inspection after a hard landing.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "طالب طيار هبط بعنف وارتدت الطائرة مرتين. لم يظهر شيء من الخارج، لكن الإطار الأيسر بدأ يتآكل من حافته الداخلية بعد أسابيع. الدعامة انحنت قليلاً فتغيرت زاوية العجلة. جهاز الهبوط النابضي الفولاذي (Spring-steel landing gear, ATA 32) بسيط وقوي، لكنه لا يُخبرك بما تعرض له إلا إذا عرفت أين تنظر."
+   "heading_en": "Why it matters",
+   "text": "طالب طيار هبط بعنف وارتدت الطائرة مرتين. لم يظهر شيء من الخارج، لكن الإطار الأيسر بدأ يتآكل من حافته الداخلية بعد أسابيع. الدعامة انحنت قليلاً فتغيرت زاوية العجلة. جهاز الهبوط النابضي الفولاذي (Spring-steel landing gear, ATA 32) بسيط وقوي، لكنه لا يُخبرك بما تعرض له إلا إذا عرفت أين تنظر.",
+   "text_en": "A student pilot landed hard and the airplane bounced twice. Nothing showed on the outside, but weeks later the left tire began to wear on its inner edge: the strut had bent slightly and changed the angle of the wheel. Spring-steel landing gear (ATA 32) is simple and strong, but it tells you what it has been through only if you know where to look."
   },
   {
    "type": "text",
    "heading": "كيف يعمل",
-   "text": "في سيسنا 172S كل عجلة رئيسية مثبتة في نهاية دعامة أنبوبية من فولاذ نابضي، تخرج من أسفل جسم الطائرة تحت المقصورة. لا زيت فيها ولا هواء ولا أجزاء منزلقة. عند الملامسة تنثني الدعامة إلى الخارج والأعلى وتخزن طاقة الهبوط كما يفعل النابض، ثم تعيدها.\n\nيشرح كتاب هيكل الطائرة في فصله الثالث عشر هذا النوع: ميزته البساطة وقلة الصيانة، وعيبه أنه يعيد معظم الطاقة ولا يبددها كما تفعل الدعامة الممتصة للصدمات (Shock strut, ATA 32) بالزيت. لذلك قد ترتد الطائرة بعد هبوط عنيف. الطرازات الأقدم من 172 استعملت دعامات مسطحة من فولاذ نابضي، وهذا يحتاج تأكيداً لكل طراز."
+   "heading_en": "How it works",
+   "text": "في سيسنا 172S كل عجلة رئيسية مثبتة في نهاية دعامة أنبوبية من فولاذ نابضي، تخرج من أسفل جسم الطائرة تحت المقصورة. لا زيت فيها ولا هواء ولا أجزاء منزلقة. عند الملامسة تنثني الدعامة إلى الخارج والأعلى وتخزن طاقة الهبوط كما يفعل النابض، ثم تعيدها.\n\nيشرح كتاب هيكل الطائرة في فصله الثالث عشر هذا النوع: ميزته البساطة وقلة الصيانة، وعيبه أنه يعيد معظم الطاقة ولا يبددها كما تفعل الدعامة الممتصة للصدمات (Shock strut, ATA 32) بالزيت. لذلك قد ترتد الطائرة بعد هبوط عنيف. الطرازات الأقدم من 172 استعملت دعامات مسطحة من فولاذ نابضي، وهذا يحتاج تأكيداً لكل طراز.",
+   "text_en": "On the Cessna 172S, each main wheel is mounted at the end of a tubular spring-steel strut that extends from the bottom of the fuselage beneath the cabin. It has no oil, no air and no sliding parts. At touchdown the strut flexes outward and upward, stores the landing energy as a spring does, and then gives it back.\n\nThe thirteenth chapter of the Airframe Handbook explains this type of gear: its advantage is simplicity and low maintenance; its drawback is that it returns most of the energy instead of dissipating it in oil as a shock strut does. That is why the airplane may bounce after a hard landing. Older 172 models used flat spring-steel struts; this needs to be confirmed for each model."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: الدعامة الرئيسية والعجلة والمكبح",
+   "label_en": "Show on the airplane: the main gear strut, the wheel and the brake",
    "parts": [
     "main_gear_strut",
     "main_wheel_tire",
@@ -44,16 +56,20 @@
   {
    "type": "text",
    "heading": "العجلة والمحاذاة",
-   "text": "الإطار الرئيسي حسب دليل المعلومات مقاسه {{fact:tire.main_size}}، وضغطه {{fact:tire.main_pressure}}. وعلى كل عجلة مكبح قرصي (Disc brake, ATA 32) يصله خط هيدروليكي مثبت على طول الدعامة.\n\nمحاذاة العجلات (Wheel alignment, ATA 32) تعني اتجاه العجلة نظراً من الأعلى، أي هل تتجه إلى الداخل أو الخارج، وميلها نظراً من الأمام. في الدعامة النابضية تتغير المحاذاة مع الحمل لأن الدعامة تنثني، ولهذا تُضبط بالطريقة والحمل اللذين يحددهما دليل الصيانة، وغالباً برقائق تُوضع بين المحور والدعامة. أي انحناء في الدعامة يغيّر المحاذاة، فيظهر أولاً في تآكل غير متساوٍ للإطار: حافة واحدة متآكلة، أو تآكل مائل."
+   "heading_en": "The wheel and alignment",
+   "text": "الإطار الرئيسي حسب دليل المعلومات مقاسه {{fact:tire.main_size}}، وضغطه {{fact:tire.main_pressure}}. وعلى كل عجلة مكبح قرصي (Disc brake, ATA 32) يصله خط هيدروليكي مثبت على طول الدعامة.\n\nمحاذاة العجلات (Wheel alignment, ATA 32) تعني اتجاه العجلة نظراً من الأعلى، أي هل تتجه إلى الداخل أو الخارج، وميلها نظراً من الأمام. في الدعامة النابضية تتغير المحاذاة مع الحمل لأن الدعامة تنثني، ولهذا تُضبط بالطريقة والحمل اللذين يحددهما دليل الصيانة، وغالباً برقائق تُوضع بين المحور والدعامة. أي انحناء في الدعامة يغيّر المحاذاة، فيظهر أولاً في تآكل غير متساوٍ للإطار: حافة واحدة متآكلة، أو تآكل مائل.",
+   "text_en": "According to the Information Manual, the main tire size is {{fact:tire.main_size}} and its pressure is {{fact:tire.main_pressure}}. Each wheel carries a disc brake, fed by a hydraulic line clamped along the strut.\n\nWheel alignment means the direction the wheel points when viewed from above, that is, whether it toes in or toes out, and its tilt (camber) when viewed from the front. On a spring-steel strut the alignment changes with load because the strut flexes, so it is set using the method and the load that the maintenance manual specifies, usually with shims placed between the axle and the strut. Any bend in the strut changes the alignment, and the first sign is uneven tire wear: one edge worn, or wear at a slant."
   },
   {
    "type": "diagram",
    "diagram": "landing_gear_172",
-   "caption": "جهاز الهبوط الثلاثي في 172: دعامتان رئيسيتان نابضيتان ودعامة أمامية ممتصة للصدمات."
+   "caption": "جهاز الهبوط الثلاثي في 172: دعامتان رئيسيتان نابضيتان ودعامة أمامية ممتصة للصدمات.",
+   "caption_en": "The 172's tricycle landing gear: two spring-steel main struts and a shock-absorbing nose strut."
   },
   {
    "type": "steps",
    "title": "نقاط الفحص",
+   "title_en": "Inspection points",
    "items": [
     "افحص طلاء الدعامة على طولها: أي خدش أو قشر يعرّض الفولاذ للتآكل، والتآكل النقري (Pitting corrosion, ATA 51) يصبح بداية تشقق.",
     "ركّز على منطقة خروج الدعامة من جسم الطائرة وعلى منطقة تثبيت المحور، فهما موضعا الإجهاد الأعلى.",
@@ -61,28 +77,44 @@
     "افحص من داخل الجسم، حيث يسمح الدليل بالوصول، نقاط التثبيت والهيكل حولها: تجاعيد في القشرة، أو مسامير مرتخية، أو تشققات.",
     "افحص الإطار: الضغط، والتآكل ونمطه، والقطوع، وافحص خط المكبح ومثبتاته على الدعامة.",
     "إذا ظهر تآكل أو شك في تشقق فطبّق الفحص غير الإتلافي الذي يحدده الدليل، كالجسيمات المغناطيسية أو السائل النافذ."
+   ],
+   "items_en": [
+    "Inspect the strut's paint along its full length: any scratch or chip exposes the steel to corrosion, and pitting corrosion (ATA 51) becomes the start of a crack.",
+    "Focus on the area where the strut leaves the fuselage and on the axle attachment area; these are the points of highest stress.",
+    "Look at both struts from behind and from the front and compare them: any difference in shape or angle is a sign of bending.",
+    "From inside the fuselage, where the manual allows access, inspect the attachment points and the structure around them for wrinkles in the skin, loose fasteners or cracks.",
+    "Inspect the tire: pressure, wear and its pattern, and cuts. Inspect the brake line and its clamps on the strut.",
+    "If corrosion appears or you suspect a crack, apply the nondestructive inspection the manual specifies, such as magnetic particle or liquid penetrant."
    ]
   },
   {
    "type": "text",
    "heading": "التآكل والنشرات",
-   "text": "ذكر بحث سابق، قيد التحقق، نشرة من سلطة الطيران الأسترالية (AWB 51-006، 2008) عن تآكل وتشقق مجموعات التقوية (Stiffener assemblies) في جهاز الهبوط الرئيسي لطائرات سيسنا ذات الدعامات الفولاذية المسطحة القديمة، وهي لا تخص الدعامات الأنبوبية في 172S. أما المبدأ العام فيصح لكل دعامة فولاذية: الفولاذ عالي المتانة حساس لنقرة تآكل صغيرة، لأنها تركّز الإجهاد ويبدأ منها التعب المعدني (Metal fatigue, ATA 51). لا تُزل التآكل بالتجليخ العشوائي، ولا تتجاوز حدود الإزالة في الدليل، وأعد طبقة الحماية بعد المعالجة. وتحقق من النشرات وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي."
+   "heading_en": "Corrosion and bulletins",
+   "text": "ذكر بحث سابق، قيد التحقق، نشرة من سلطة الطيران الأسترالية (AWB 51-006، 2008) عن تآكل وتشقق مجموعات التقوية (Stiffener assemblies) في جهاز الهبوط الرئيسي لطائرات سيسنا ذات الدعامات الفولاذية المسطحة القديمة، وهي لا تخص الدعامات الأنبوبية في 172S. أما المبدأ العام فيصح لكل دعامة فولاذية: الفولاذ عالي المتانة حساس لنقرة تآكل صغيرة، لأنها تركّز الإجهاد ويبدأ منها التعب المعدني (Metal fatigue, ATA 51). لا تُزل التآكل بالتجليخ العشوائي، ولا تتجاوز حدود الإزالة في الدليل، وأعد طبقة الحماية بعد المعالجة. وتحقق من النشرات وتوجيهات الصلاحية التي تنطبق على رقم طائرتك التسلسلي.",
+   "text_en": "Earlier research, still being verified, cited a bulletin from the Australian aviation authority (AWB 51-006, 2008) on corrosion and cracking of the stiffener assemblies in the main landing gear of Cessna airplanes with the older flat steel struts; it does not concern the tubular struts of the 172S. The general principle, however, holds for every steel strut: high-strength steel is sensitive to a small corrosion pit, because the pit concentrates stress and metal fatigue starts from it. Do not remove corrosion by random grinding, do not exceed the removal limits in the manual, and restore the protective coating after treatment. Check the bulletins and airworthiness directives that apply to your airplane's serial number."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الرفع والإطارات",
-   "text": "لا ترفع الطائرة إلا من نقاط الرفع وبالأدوات التي يحددها دليل الصيانة، ولا تعمل تحت طائرة مسنودة بغير ذلك. وقبل فك نصفي العجلة أفرغ الإطار من الهواء تماماً؛ إطار مضغوط يفصل نصفي العجلة بقوة قد تقتل."
+   "title_en": "Jacking and tires",
+   "text": "لا ترفع الطائرة إلا من نقاط الرفع وبالأدوات التي يحددها دليل الصيانة، ولا تعمل تحت طائرة مسنودة بغير ذلك. وقبل فك نصفي العجلة أفرغ الإطار من الهواء تماماً؛ إطار مضغوط يفصل نصفي العجلة بقوة قد تقتل.",
+   "text_en": "Jack the airplane only at the jack points and with the equipment the maintenance manual specifies, and never work under an airplane supported any other way. Before separating the two wheel halves, deflate the tire completely; an inflated tire can force the wheel halves apart with lethal force."
   },
   {
    "type": "check",
    "q_ar": "أبلغ طيار عن هبوط عنيف وارتداد، ولا ترى شيئاً واضحاً من الخارج. ماذا تفعل؟",
-   "a_ar": "أنفّذ فحص الهبوط العنيف (Hard landing inspection, ATA 05) كما في دليل الصيانة: الدعامتان والتثبيت والهيكل حولهما، والعجلات والإطارات، والدعامة الأمامية، ثم المحاذاة إن لزم. غياب الضرر الظاهر لا يكفي."
+   "q_en": "A pilot reports a hard landing and a bounce, and you see nothing obvious from the outside. What do you do?",
+   "a_ar": "أنفّذ فحص الهبوط العنيف (Hard landing inspection, ATA 05) كما في دليل الصيانة: الدعامتان والتثبيت والهيكل حولهما، والعجلات والإطارات، والدعامة الأمامية، ثم المحاذاة إن لزم. غياب الضرر الظاهر لا يكفي.",
+   "a_en": "I perform the hard landing inspection (ATA 05) as set out in the maintenance manual: both struts, their attachments and the structure around them, the wheels and tires, and the nose strut, and then the alignment if needed. The absence of visible damage is not enough."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الدعامة الرئيسية في 172S نابض فولاذي يمتص الهبوط بالانثناء ويعيده. بساطتها لا تعني إهمالها: الطلاء يحمي من التآكل، والتآكل يبدأ التشقق، والانحناء يظهر في تآكل الإطار. افحص الدعامة ونقاط تثبيتها بعناية، وطبّق فحص الهبوط العنيف عند كل بلاغ."
+   "heading_en": "Summary",
+   "text": "الدعامة الرئيسية في 172S نابض فولاذي يمتص الهبوط بالانثناء ويعيده. بساطتها لا تعني إهمالها: الطلاء يحمي من التآكل، والتآكل يبدأ التشقق، والانحناء يظهر في تآكل الإطار. افحص الدعامة ونقاط تثبيتها بعناية، وطبّق فحص الهبوط العنيف عند كل بلاغ.",
+   "text_en": "The main gear strut of the 172S is a steel spring that absorbs the landing by flexing and gives the energy back. Its simplicity does not mean it can be neglected: the paint protects against corrosion, corrosion starts cracks, and bending shows up in tire wear. Inspect the strut and its attachment points carefully, and perform the hard landing inspection whenever a hard landing is reported."
   }
  ],
  "key_terms": [
@@ -114,47 +146,79 @@
  "quiz": [
   {
    "q_ar": "كيف تمتص الدعامة الرئيسية في 172S طاقة الهبوط؟",
+   "q_en": "How does the main gear strut of the 172S absorb landing energy?",
    "choices_ar": [
     "بالزيت والهواء داخلها",
     "بانثناء الفولاذ النابضي",
     "بنابض مطاطي داخل الجسم",
     "بالإطار وحده"
    ],
+   "choices_en": [
+    "With oil and air inside it",
+    "By the flexing of the spring steel",
+    "With a rubber spring inside the fuselage",
+    "With the tire alone"
+   ],
    "answer": 1,
-   "explain_ar": "الدعامة نفسها نابض فولاذي ينثني ويخزن الطاقة. الزيت والهواء في الدعامة الأمامية فقط."
+   "explain_ar": "الدعامة نفسها نابض فولاذي ينثني ويخزن الطاقة. الزيت والهواء في الدعامة الأمامية فقط.",
+   "explain_en": "The strut itself is a steel spring that flexes and stores the energy. Oil and air are found only in the nose strut."
   },
   {
    "q_ar": "إطار رئيسي يتآكل من حافته الداخلية فقط. ما الذي تفحصه أولاً؟",
+   "q_en": "A main tire is wearing on its inner edge only. What do you check first?",
    "choices_ar": [
     "ضغط دعامة العجلة الأمامية",
     "شد كابلات الجنيحين",
     "محاذاة العجلة وشكل الدعامة بحثاً عن انحناء",
     "مستوى زيت المحرك"
    ],
+   "choices_en": [
+    "Nose gear strut pressure",
+    "Aileron cable tension",
+    "Wheel alignment, and the shape of the strut for any bend",
+    "Engine oil level"
+   ],
    "answer": 2,
-   "explain_ar": "التآكل في جانب واحد يدل على خلل في المحاذاة، والدعامة المنحنية من أسبابه الشائعة."
+   "explain_ar": "التآكل في جانب واحد يدل على خلل في المحاذاة، والدعامة المنحنية من أسبابه الشائعة.",
+   "explain_en": "Wear on one side points to an alignment problem, and a bent strut is one of its common causes."
   },
   {
    "q_ar": "لماذا تُعامَل نقرة تآكل صغيرة على الدعامة الفولاذية بجدية؟",
+   "q_en": "Why is a small corrosion pit on the steel strut taken seriously?",
    "choices_ar": [
     "لأنها تركّز الإجهاد وقد يبدأ منها تشقق تعب",
     "لأنها تغيّر لون الطائرة",
     "لأنها تزيد وزن الدعامة",
     "لأنها تمنع المكبح من العمل"
    ],
+   "choices_en": [
+    "Because it concentrates stress and a fatigue crack may start from it",
+    "Because it changes the airplane's color",
+    "Because it increases the weight of the strut",
+    "Because it stops the brake from working"
+   ],
    "answer": 0,
-   "explain_ar": "الفولاذ عالي المتانة حساس للعيوب السطحية؛ النقرة تصبح نقطة بداية لتشقق يكبر مع كل هبوط."
+   "explain_ar": "الفولاذ عالي المتانة حساس للعيوب السطحية؛ النقرة تصبح نقطة بداية لتشقق يكبر مع كل هبوط.",
+   "explain_en": "High-strength steel is sensitive to surface defects; the pit becomes the starting point of a crack that grows with every landing."
   },
   {
    "q_ar": "ما الذي يجب فعله قبل فك نصفي العجلة الرئيسية؟",
+   "q_en": "What must be done before separating the two halves of the main wheel?",
    "choices_ar": [
     "رفع ضغط الإطار قليلاً",
     "فك خط المكبح فقط",
     "تبريد الإطار بالماء",
     "إفراغ الإطار من الهواء تماماً"
    ],
+   "choices_en": [
+    "Raise the tire pressure slightly",
+    "Disconnect only the brake line",
+    "Cool the tire with water",
+    "Deflate the tire completely"
+   ],
    "answer": 3,
-   "explain_ar": "الإطار المضغوط قد يفصل نصفي العجلة بقوة خطيرة عند فك مساميرها."
+   "explain_ar": "الإطار المضغوط قد يفصل نصفي العجلة بقوة خطيرة عند فك مساميرها.",
+   "explain_en": "An inflated tire can force the wheel halves apart with dangerous force when their bolts are removed."
   }
  ],
  "sources": [

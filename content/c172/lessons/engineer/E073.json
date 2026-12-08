@@ -19,31 +19,47 @@
   "أن يبيّن لماذا لا تُنقل أرقام 172S وإجراءاتها إلى 172N/P، ومن أين تؤخذ أرقام الطراز الصحيحة.",
   "أن يطبّق خطوات التحقق من المحرك المركّب فعلاً، بما فيه التعديلات بشهادة نوع إضافية."
  ],
+ "objectives_en": [
+  "Tell the carbureted O-320 engine of the 172N and 172P models apart from the fuel-injected IO-360-L2A engine of the 172S.",
+  "Explain the effect of the float-type carburetor on maintenance and operation: carburetor icing, carburetor heat and the manual primer.",
+  "Show why the numbers and procedures of the 172S are not carried over to the 172N/P, and where the correct numbers for the model come from.",
+  "Apply the steps for verifying the engine actually installed, including alterations under a supplemental type certificate."
+ ],
  "summary_ar": "ما الذي يختلف في محرك O-320 بالمكربن في سيسنا 172N و172P عن محرك 172S بالحقن: القدرة، وتغذية الوقود بالجاذبية، والمكربن وتسخينه، والتحضير اليدوي، والعدادات، ولماذا تؤخذ أرقام كل طراز من وثائقه فقط.",
+ "summary_en": "What differs in the carbureted O-320 engine of the Cessna 172N and 172P from the fuel-injected engine of the 172S: power, gravity fuel feed, the carburetor and its heat, manual priming, and the gauges, and why the numbers for each model are taken only from its own documents.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "مهندس تعلّم على 172S يستلم طائرة 172P لفحصها السنوي. يفتح الغطاء فلا يجد وحدة التحكم بالوقود والهواء ولا فوهات الحقن، بل مكربناً تحت المحرك. ويبحث في القمرة عن مفتاح المضخة الإضافية فلا يجده، ويجد مقبض تسخين المكربن ومضخة تحضير يدوية (Fuel primer, ATA 73). عائلة 172 واحدة على صحيفة بيانات واحدة، لكن كل طراز فيها له محركه وأرقامه. الخلط بينها من أخطر أخطاء الصيانة."
+   "heading_en": "Why it matters",
+   "text": "مهندس تعلّم على 172S يستلم طائرة 172P لفحصها السنوي. يفتح الغطاء فلا يجد وحدة التحكم بالوقود والهواء ولا فوهات الحقن، بل مكربناً تحت المحرك. ويبحث في القمرة عن مفتاح المضخة الإضافية فلا يجده، ويجد مقبض تسخين المكربن ومضخة تحضير يدوية (Fuel primer, ATA 73). عائلة 172 واحدة على صحيفة بيانات واحدة، لكن كل طراز فيها له محركه وأرقامه. الخلط بينها من أخطر أخطاء الصيانة.",
+   "text_en": "An engineer trained on the 172S receives a 172P for its annual inspection. He opens the cowling and finds no fuel/air control unit and no injector nozzles, but a carburetor under the engine. He looks in the cockpit for the auxiliary fuel pump switch and does not find it, but finds a carburetor heat knob and a manual primer (ATA 73). The 172 family shares one type certificate data sheet, but each model on it has its own engine and its own numbers. Mixing them up is one of the most dangerous maintenance errors."
   },
   {
    "type": "text",
    "heading": "المحرك والقدرة",
-   "text": "حسب بحث سابق قيد التحقق، تحمل 172N محرك O-320-H2AD وتحمل 172P محرك O-320-D2J، وكلاهما من لايكومنغ بأربع أسطوانات متقابلة أفقياً وتبريد بالهواء، وقدرتهما المقننة {{fact:o320.power}}. أما 172S فتحمل {{fact:engine.model}} بسعة {{fact:engine.displacement}} وقدرة {{fact:engine.power}}. وفي تسمية لايكومنغ يدل الرقم تقريباً على السعة بالبوصات المكعبة، ويدل حرف I في أول الاسم على حقن الوقود (Fuel injection)؛ فغيابه في O-320 يعني مكربناً.\n\nويذكر البحث نفسه أن محرك O-320-H2AD اشتهر بمشكلات في الرافعات وعمود الكامات صدرت بشأنها توجيهات صلاحية. فمن يصون 172N يراجع توجيهات الصلاحية الخاصة بمحركها، لا توجيهات محرك 172S."
+   "heading_en": "The engine and its power",
+   "text": "حسب بحث سابق قيد التحقق، تحمل 172N محرك O-320-H2AD وتحمل 172P محرك O-320-D2J، وكلاهما من لايكومنغ بأربع أسطوانات متقابلة أفقياً وتبريد بالهواء، وقدرتهما المقننة {{fact:o320.power}}. أما 172S فتحمل {{fact:engine.model}} بسعة {{fact:engine.displacement}} وقدرة {{fact:engine.power}}. وفي تسمية لايكومنغ يدل الرقم تقريباً على السعة بالبوصات المكعبة، ويدل حرف I في أول الاسم على حقن الوقود (Fuel injection)؛ فغيابه في O-320 يعني مكربناً.\n\nويذكر البحث نفسه أن محرك O-320-H2AD اشتهر بمشكلات في الرافعات وعمود الكامات صدرت بشأنها توجيهات صلاحية. فمن يصون 172N يراجع توجيهات الصلاحية الخاصة بمحركها، لا توجيهات محرك 172S.",
+   "text_en": "According to earlier research that is still being verified, the 172N carries an O-320-H2AD engine and the 172P an O-320-D2J engine, both made by Lycoming, with four horizontally opposed cylinders and air cooling, and a rated power of {{fact:o320.power}}. The 172S carries the {{fact:engine.model}} with a displacement of {{fact:engine.displacement}} and a power of {{fact:engine.power}}. In Lycoming's designation system, the number roughly indicates the displacement in cubic inches, and the letter I at the start of the name indicates fuel injection; its absence in O-320 means a carburetor.\n\nThe same research notes that the O-320-H2AD engine became known for problems with its lifters and camshaft, for which airworthiness directives were issued. So whoever maintains a 172N reviews the airworthiness directives for its own engine, not those for the 172S engine."
   },
   {
    "type": "text",
    "heading": "الوقود: الجاذبية والمكربن",
-   "text": "يشرح كتاب فنيي صيانة المحركات في فصله الثاني المكربن ذا العوامة (Float-type carburetor): حجرة فيها عوامة تحفظ مستوى الوقود، ومجرى هواء فيه اختناق يخفض الضغط فيسحب الوقود من فوهة، وخانق يتحكم بكمية الخليط، ومضخة تسارع تضيف وقوداً حين يُفتح الخانق فجأة.\n\nوفي 172N/P يصل الوقود إلى المكربن بالجاذبية من خزاني الجناحين عبر المنتقي والمصفاة، وهذا نظام الوقود بالجاذبية (Gravity-feed system, ATA 28) الذي يصفه PHAK في فصل أنظمة الطائرة. لذلك لا توجد فيه مضخة يديرها المحرك ولا مضخة كهربائية إضافية كما في 172S. وكان المنتقي في بعض الطرازات القديمة يضم موقع OFF بدل صمام قطع منفصل. ولتشغيل المحرك البارد توجد مضخة تحضير يدوية في القمرة، يسحبها الطيار ويدفعها فيرش الوقود في مجرى السحب أو الأسطوانات، ثم يقفلها؛ مضخة تحضير غير مقفلة قد تجعل المحرك يعمل بخليط غني وخشن."
+   "heading_en": "Fuel: gravity and the carburetor",
+   "text": "يشرح كتاب فنيي صيانة المحركات في فصله الثاني المكربن ذا العوامة (Float-type carburetor): حجرة فيها عوامة تحفظ مستوى الوقود، ومجرى هواء فيه اختناق يخفض الضغط فيسحب الوقود من فوهة، وخانق يتحكم بكمية الخليط، ومضخة تسارع تضيف وقوداً حين يُفتح الخانق فجأة.\n\nوفي 172N/P يصل الوقود إلى المكربن بالجاذبية من خزاني الجناحين عبر المنتقي والمصفاة، وهذا نظام الوقود بالجاذبية (Gravity-feed system, ATA 28) الذي يصفه PHAK في فصل أنظمة الطائرة. لذلك لا توجد فيه مضخة يديرها المحرك ولا مضخة كهربائية إضافية كما في 172S. وكان المنتقي في بعض الطرازات القديمة يضم موقع OFF بدل صمام قطع منفصل. ولتشغيل المحرك البارد توجد مضخة تحضير يدوية في القمرة، يسحبها الطيار ويدفعها فيرش الوقود في مجرى السحب أو الأسطوانات، ثم يقفلها؛ مضخة تحضير غير مقفلة قد تجعل المحرك يعمل بخليط غني وخشن.",
+   "text_en": "The second chapter of the Powerplant Handbook explains the float-type carburetor: a chamber with a float that keeps the fuel level, an air passage with a venturi that lowers the pressure and so draws fuel from a nozzle, a throttle valve that controls the amount of mixture, and an accelerating pump that adds fuel when the throttle is opened suddenly.\n\nIn the 172N/P, fuel reaches the carburetor by gravity from the two wing tanks through the selector valve and the strainer; this is the gravity-feed fuel system (ATA 28) that the PHAK describes in its chapter on aircraft systems. So, unlike the 172S, it has no engine-driven pump and no electric auxiliary pump. On some older models the selector included an OFF position instead of a separate shutoff valve. To start a cold engine there is a manual primer in the cockpit: the pilot pulls it out and pushes it in so it sprays fuel into the induction passage or the cylinders, then locks it; a primer that is not locked can make the engine run rich and rough."
   },
   {
    "type": "text",
    "heading": "جليد المكربن وتسخينه",
-   "text": "انخفاض الضغط عند الاختناق وتبخر الوقود يبردان الهواء كثيراً، فقد يتكون جليد المكربن (Carburetor icing) في هواء رطب حتى مع حرارة خارجية معتدلة، كما يشرح PHAK في الفصل السابع. علاجه تسخين المكربن (Carburetor heat): مقبض قرب الخانق يحول هواء السحب إلى هواء مسخّن حول العادم. أما في 172S فلا مكربن، ويوجد بدلاً منه باب هواء بديل يفتح إن انسد المرشح.\n\nللمهندس يعني هذا بنوداً إضافية: صندوق هواء التسخين وبوابته، ومدى الكابل حتى تُغلق البوابة وتُفتح كاملاً، وغلاف التسخين حول العادم، وحالة المرشح، لأن الهواء المسخّن لا يمر عادة بالمرشح. والمكربن نفسه يحتاج فحصاً للتسرب ولتثبيته ولحالة وصلاته، ويُصان حسب تعليمات صانعه."
+   "heading_en": "Carburetor icing and carburetor heat",
+   "text": "انخفاض الضغط عند الاختناق وتبخر الوقود يبردان الهواء كثيراً، فقد يتكون جليد المكربن (Carburetor icing) في هواء رطب حتى مع حرارة خارجية معتدلة، كما يشرح PHAK في الفصل السابع. علاجه تسخين المكربن (Carburetor heat): مقبض قرب الخانق يحول هواء السحب إلى هواء مسخّن حول العادم. أما في 172S فلا مكربن، ويوجد بدلاً منه باب هواء بديل يفتح إن انسد المرشح.\n\nللمهندس يعني هذا بنوداً إضافية: صندوق هواء التسخين وبوابته، ومدى الكابل حتى تُغلق البوابة وتُفتح كاملاً، وغلاف التسخين حول العادم، وحالة المرشح، لأن الهواء المسخّن لا يمر عادة بالمرشح. والمكربن نفسه يحتاج فحصاً للتسرب ولتثبيته ولحالة وصلاته، ويُصان حسب تعليمات صانعه.",
+   "text_en": "The pressure drop at the venturi and the evaporation of the fuel cool the air a great deal, so carburetor icing can form in humid air even with a moderate outside temperature, as the seventh chapter of the PHAK explains. The remedy is carburetor heat: a knob near the throttle that switches the induction air to air heated around the exhaust. The 172S has no carburetor; instead it has an alternate air door that opens if the filter becomes blocked.\n\nFor the engineer this means additional items: the carburetor heat air box and its door, the cable travel so the door closes and opens fully, the heat shroud around the exhaust, and the condition of the filter, because heated air does not normally pass through the filter. The carburetor itself needs to be inspected for leaks, for its security and for the condition of its connections, and it is maintained according to its manufacturer's instructions."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أجزاء الحقن والمضخات وباب الهواء البديل في 172S، وهي ما لا تجده في 172N/P",
+   "label_en": "Show on the airplane: the injection parts, the pumps and the alternate air door of the 172S, which you will not find on the 172N/P",
    "parts": [
     "fuel_air_control_unit",
     "fuel_distribution_valve",
@@ -57,6 +73,7 @@
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق والخليط ومنتقي الوقود وعدادات المحرك في اللوحة الكلاسيكية",
+   "label_en": "Show in the cockpit: the throttle, the mixture, the fuel selector and the engine gauges on the classic panel",
    "panel": "classic",
    "hotspots": [
     "throttle",
@@ -70,34 +87,50 @@
   {
    "type": "text",
    "heading": "ما الذي يتشابه؟",
-   "text": "المبادئ الأساسية واحدة: مغناطيسان وشمعتان في كل أسطوانة، أي {{fact:ignition.plugs_per_cylinder}}، وتبريد بفرق الضغط بحواجز وغطاء كما في الدرس E070، وقاعدة بعوازل كما في الدرس E069، واختبار الانضغاط والمنظار كما في الدرسين E067 وE068. لكن الحدود والفراغات والعزوم وحدود الانضغاط كلها من وثائق ذلك المحرك. وعدادات المحرك في هذه الطرازات تناظرية في الغالب، فمواضعها وأقواسها تُطابق مع دليل الطراز."
+   "heading_en": "What is similar?",
+   "text": "المبادئ الأساسية واحدة: مغناطيسان وشمعتان في كل أسطوانة، أي {{fact:ignition.plugs_per_cylinder}}، وتبريد بفرق الضغط بحواجز وغطاء كما في الدرس E070، وقاعدة بعوازل كما في الدرس E069، واختبار الانضغاط والمنظار كما في الدرسين E067 وE068. لكن الحدود والفراغات والعزوم وحدود الانضغاط كلها من وثائق ذلك المحرك. وعدادات المحرك في هذه الطرازات تناظرية في الغالب، فمواضعها وأقواسها تُطابق مع دليل الطراز.",
+   "text_en": "The basic principles are the same: two magnetos, with {{fact:ignition.plugs_per_cylinder}} spark plugs in each cylinder; pressure cooling with baffles and a cowling as in lesson E070; a mount with isolators as in lesson E069; and the compression test and the borescope as in lessons E067 and E068. But the limits, clearances, torque values and compression limits all come from that engine's documents. The engine gauges on these models are mostly analog, so their locations and arcs are checked against the manual for the model."
   },
   {
    "type": "steps",
    "title": "قبل أن تعمل على 172N/P",
+   "title_en": "Before you work on a 172N/P",
    "items": [
     "اقرأ لوحة بيانات الطائرة ولوحة بيانات المحرك (Engine data plate, ATA 72)، ولا تفترض الطراز من الشكل.",
     "طابق المحرك المركّب مع قسم الطراز في صحيفة بيانات الطائرة.",
     "ابحث في السجلات عن شهادات نوع إضافية (Supplemental Type Certificate, STC): كثير من هذه الطائرات عُدّلت بمحرك أقوى أو لاستعمال وقود آخر.",
     "استعمل دليل الطائرة لطرازها وسنتها، ومنشورات صانع المحرك لطرازه؛ قائمة منشورات لايكومنغ تدلك عليها.",
     "راجع توجيهات الصلاحية الخاصة بطراز المحرك والمكربن، لا الخاصة بطائرة 172S."
+   ],
+   "items_en": [
+    "Read the airplane's data plate and the engine data plate (ATA 72); do not assume the model from its appearance.",
+    "Match the installed engine against the model's section of the airplane's type certificate data sheet.",
+    "Search the records for supplemental type certificates (STC): many of these airplanes have been altered with a more powerful engine or to use a different fuel.",
+    "Use the airplane's manual for its model and year, and the engine manufacturer's publications for its engine model; Lycoming's list of publications points you to them.",
+    "Review the airworthiness directives for the engine model and the carburetor, not those for the 172S."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "لا تنقل الأرقام",
-   "text": "سعة الخزانات والوقود القابل للاستعمال وحدود المحرك وسرعات الطيران في 172N/P تختلف عن 172S، وتختلف أيضاً بين سنوات الطراز نفسه وبحسب خيارات الخزانات. كل رقم في هذا الموقع مأخوذ من وثائق 172S ما لم يُذكر غير ذلك. لطائرة 172N/P خذ الرقم من دليلها وسجلاتها فقط."
+   "title_en": "Do not carry the numbers over",
+   "text": "سعة الخزانات والوقود القابل للاستعمال وحدود المحرك وسرعات الطيران في 172N/P تختلف عن 172S، وتختلف أيضاً بين سنوات الطراز نفسه وبحسب خيارات الخزانات. كل رقم في هذا الموقع مأخوذ من وثائق 172S ما لم يُذكر غير ذلك. لطائرة 172N/P خذ الرقم من دليلها وسجلاتها فقط.",
+   "text_en": "Tank capacity, usable fuel, engine limits and flight speeds on the 172N/P differ from the 172S, and they also differ between years of the same model and with the tank options. Every number on this site is taken from the 172S documents unless stated otherwise. For a 172N/P, take the number only from its own manual and records."
   },
   {
    "type": "check",
    "q_ar": "في 172P لم تجد مفتاح المضخة الإضافية. هل هذا عيب؟",
-   "a_ar": "ليس بالضرورة: نظام الوقود في 172N/P يعمل بالجاذبية إلى المكربن، ولا يحتاج مضخة إضافية كما في 172S. تأكد من ذلك في دليل الطراز وسجلات الطائرة."
+   "q_en": "On a 172P you did not find the auxiliary fuel pump switch. Is that a defect?",
+   "a_ar": "ليس بالضرورة: نظام الوقود في 172N/P يعمل بالجاذبية إلى المكربن، ولا يحتاج مضخة إضافية كما في 172S. تأكد من ذلك في دليل الطراز وسجلات الطائرة.",
+   "a_en": "Not necessarily: the fuel system of the 172N/P feeds the carburetor by gravity and, unlike the 172S, does not need an auxiliary pump. Confirm this in the model's manual and the airplane's records."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "طرازا 172N و172P يحملان محرك O-320 بمكربن ذي عوامة ووقود يصل بالجاذبية، مع تسخين للمكربن ومضخة تحضير يدوية، وقدرة أقل من 172S. المبادئ المشتركة كثيرة، لكن الأرقام والحدود والتوجيهات تخص كل طراز. ابدأ دائماً بلوحتي البيانات والصحيفة والسجلات، وخذ كل رقم من وثائق الطائرة نفسها."
+   "heading_en": "Summary",
+   "text": "طرازا 172N و172P يحملان محرك O-320 بمكربن ذي عوامة ووقود يصل بالجاذبية، مع تسخين للمكربن ومضخة تحضير يدوية، وقدرة أقل من 172S. المبادئ المشتركة كثيرة، لكن الأرقام والحدود والتوجيهات تخص كل طراز. ابدأ دائماً بلوحتي البيانات والصحيفة والسجلات، وخذ كل رقم من وثائق الطائرة نفسها.",
+   "text_en": "The 172N and 172P models carry an O-320 engine with a float-type carburetor and gravity-fed fuel, with carburetor heat and a manual primer, and less power than the 172S. There are many shared principles, but the numbers, limits and directives belong to each model. Always start with the two data plates, the data sheet and the records, and take every number from the documents of the airplane itself."
   }
  ],
  "key_terms": [
@@ -145,58 +178,98 @@
  "quiz": [
   {
    "q_ar": "ما الذي يدل عليه غياب الحرف I من بداية اسم المحرك O-320؟",
+   "q_en": "What does the absence of the letter I at the start of the engine name O-320 indicate?",
    "choices_ar": [
     "أن المحرك مبرد بالسائل",
     "أن المحرك بلا حقن وقود، أي بمكربن",
     "أن المحرك بثلاث أسطوانات",
     "أن المحرك بلا مغناطيس"
    ],
+   "choices_en": [
+    "That the engine is liquid-cooled",
+    "That the engine has no fuel injection, that is, it has a carburetor",
+    "That the engine has three cylinders",
+    "That the engine has no magneto"
+   ],
    "answer": 1,
-   "explain_ar": "في تسمية لايكومنغ يدل I على حقن الوقود، فغيابه في O-320 يعني تغذية بمكربن، وO تعني الأسطوانات المتقابلة."
+   "explain_ar": "في تسمية لايكومنغ يدل I على حقن الوقود، فغيابه في O-320 يعني تغذية بمكربن، وO تعني الأسطوانات المتقابلة.",
+   "explain_en": "In Lycoming's designation system, I stands for fuel injection, so its absence in O-320 means carburetor feed, and O stands for opposed cylinders."
   },
   {
    "q_ar": "لماذا لا توجد في 172N/P مضخة وقود يديرها المحرك ولا مضخة كهربائية إضافية؟",
+   "q_en": "Why does the 172N/P have no engine-driven fuel pump and no electric auxiliary pump?",
    "choices_ar": [
     "لأنها أُزيلت لتخفيف الوزن",
     "لأن المحرك يسحب الوقود بفراغ السحب من الخزانين مباشرة",
     "لأن الوقود يصل إلى المكربن بالجاذبية من خزاني الجناح العالي",
     "لأن مضخة التحضير تعمل طوال الطيران"
    ],
+   "choices_en": [
+    "Because they were removed to save weight",
+    "Because the engine draws fuel directly from the tanks by induction suction",
+    "Because fuel reaches the carburetor by gravity from the tanks in the high wing",
+    "Because the primer works throughout the flight"
+   ],
    "answer": 2,
-   "explain_ar": "الخزانان في الجناح العالي فوق المكربن، فيصل الوقود بالجاذبية. مضخة التحضير تُستعمل للتشغيل البارد فقط ثم تُقفل."
+   "explain_ar": "الخزانان في الجناح العالي فوق المكربن، فيصل الوقود بالجاذبية. مضخة التحضير تُستعمل للتشغيل البارد فقط ثم تُقفل.",
+   "explain_en": "The two tanks are in the high wing above the carburetor, so fuel arrives by gravity. The primer is used only for a cold start and is then locked."
   },
   {
    "q_ar": "أي بند فحص يخص 172N/P ولا يوجد بالشكل نفسه في 172S؟",
+   "q_en": "Which inspection item belongs to the 172N/P and does not exist in the same form on the 172S?",
    "choices_ar": [
     "صندوق هواء التسخين وبوابته وكابل تسخين المكربن",
     "اختبار الانضغاط التفاضلي",
     "عوازل اهتزاز قاعدة المحرك",
     "حواجز التبريد وموانعها"
    ],
+   "choices_en": [
+    "The carburetor heat air box, its door and the carburetor heat cable",
+    "The differential compression test",
+    "The engine mount vibration isolators",
+    "The cooling baffles and their seals"
+   ],
    "answer": 0,
-   "explain_ar": "تسخين المكربن يخص المحرك ذا المكربن. أما الانضغاط والعوازل والحواجز فمبادئها مشتركة بين الطرازين."
+   "explain_ar": "تسخين المكربن يخص المحرك ذا المكربن. أما الانضغاط والعوازل والحواجز فمبادئها مشتركة بين الطرازين.",
+   "explain_en": "Carburetor heat belongs to the carbureted engine. The principles of compression, isolators and baffles are shared by both models."
   },
   {
    "q_ar": "طيار يشكو أن محرك 172N يعمل بخشونة وخليط غني بعد التشغيل البارد. ما الذي تفحصه أولاً؟",
+   "q_en": "A pilot complains that a 172N engine runs rough with a rich mixture after a cold start. What do you check first?",
    "choices_ar": [
     "المضخة الإضافية الكهربائية",
     "فوهات الحقن",
     "باب الهواء البديل",
     "أن مضخة التحضير اليدوية مدفوعة ومقفلة"
    ],
+   "choices_en": [
+    "The electric auxiliary pump",
+    "The injector nozzles",
+    "The alternate air door",
+    "That the manual primer is pushed in and locked"
+   ],
    "answer": 3,
-   "explain_ar": "مضخة التحضير غير المقفلة قد تسمح بسحب وقود زائد إلى المحرك فيصير الخليط غنياً. المضخة الكهربائية والفوهات وباب الهواء البديل من أجزاء 172S."
+   "explain_ar": "مضخة التحضير غير المقفلة قد تسمح بسحب وقود زائد إلى المحرك فيصير الخليط غنياً. المضخة الكهربائية والفوهات وباب الهواء البديل من أجزاء 172S.",
+   "explain_en": "A primer that is not locked can let extra fuel be drawn into the engine, so the mixture becomes rich. The electric pump, the nozzles and the alternate air door are parts of the 172S."
   },
   {
    "q_ar": "من أين تؤخذ سعة الوقود القابل للاستعمال لطائرة 172P في عملك؟",
+   "q_en": "Where do you take the usable fuel capacity of a 172P from in your work?",
    "choices_ar": [
     "من أرقام 172S في هذا الموقع لأنها أحدث",
     "من دليل تلك الطائرة لطرازها وسنتها وخيار خزاناتها، ومن سجلاتها",
     "من متوسط أرقام عائلة 172",
     "من ذاكرة الطيار"
    ],
+   "choices_en": [
+    "From the 172S numbers on this site, because they are newer",
+    "From that airplane's manual for its model, year and tank option, and from its records",
+    "From the average of the 172 family's numbers",
+    "From the pilot's memory"
+   ],
    "answer": 1,
-   "explain_ar": "الأرقام تختلف بين الطرازات والسنوات وخيارات الخزانات والتعديلات، فالمرجع وثائق الطائرة نفسها."
+   "explain_ar": "الأرقام تختلف بين الطرازات والسنوات وخيارات الخزانات والتعديلات، فالمرجع وثائق الطائرة نفسها.",
+   "explain_en": "The numbers differ between models, years, tank options and alterations, so the reference is the documents of the airplane itself."
   }
  ],
  "sources": [

@@ -132,10 +132,21 @@ fs.mkdirSync(OUT, { recursive: true });
       const c = await pg.evaluate('({t:document.getElementById("cTitle").textContent, en:document.getElementById("cEn").textContent, det:document.getElementById("c7Det").innerText})');
       ok(c.t === PROP.name_en && c.en === PROP.name_en && /full card is on the Birjis website/.test(c.det) && !/[ء-ي]/.test(c.det), 'English card: ' + JSON.stringify(c).slice(0, 160));
       await pg.screenshot({ path: `${OUT}/c172-en.png` });
-      // the Cessna cockpit stays Arabic and says so once in English; its lock box is in English
+      // the Cessna cockpit in English (embed.js lang "en"): its own words in English, left to right, the lock and the footer in English, no
+      // «Arabic only» line while nothing Arabic is on screen; the fuel selector's card shows its English name and description (without its
+      // desc_en: its Arabic, marked, and the line once). The hotspots are content/c172/cockpit.json, in the app as 186i.
       await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(700); await pg.evaluate('CK7.m.setMode("quiz")'); await pg.waitForTimeout(300);
-      const e = await pg.evaluate('({note:(document.getElementById("ck7Ar")||{}).textContent||"", n:document.querySelectorAll("#ck7Ar").length, lock:(document.querySelector("#ck7Lock .acLock")||{}).textContent||"", foot:(document.querySelector("#tp .ck7foot")||{}).textContent||""})');
-      ok(e.n === 1 && /Arabic only for now/.test(e.note) && /for subscribers/.test(e.lock) && /Birjis website/.test(e.lock) && /trademarks of Garmin/.test(e.foot), 'English cockpit: one «Arabic only for now» note, the lock and the footer in English ' + JSON.stringify(e).slice(0, 200));
+      const e = await pg.evaluate(() => { const r = CK7.m.root, cl = r.cloneNode(true); cl.querySelectorAll('#ckCard').forEach((x) => x.remove());
+        return { n: document.querySelectorAll('#ck7Ar').length, lock: (document.querySelector('#ck7Lock .acLock') || {}).textContent || '', foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '',
+          lang: r.getAttribute('lang'), dir: r.getAttribute('dir'), ar: (cl.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5), tabs: [...r.querySelectorAll('[data-m]')].map((b) => b.textContent).join('|'),
+          aria: (r.querySelector('.hs[data-id="fuel_selector"]') || {}).getAttribute?.('aria-label') || '' }; });
+      ok(!e.n && e.lang === 'en' && e.dir === 'ltr' && !e.ar.length && e.tabs === 'Explore|Where is it?|Checklist|Simulation|Failures' && !/[\u0600-\u06FF]/.test(e.aria) && /for subscribers/.test(e.lock) && /Birjis website/.test(e.lock) && /trademarks of Garmin/.test(e.foot),
+        'English cockpit: its words in English, left to right, no «Arabic only» line, the lock and the footer in English ' + JSON.stringify(e).slice(0, 300));
+      await pg.evaluate('CK7.m.setMode("explore"); CK7.m.highlight("fuel_selector")'); await pg.waitForTimeout(300);
+      const FS_EN = !!((JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.find((h) => h.id === 'fuel_selector') || {}).desc_en || '').trim();
+      const cc = await pg.evaluate(() => { const c = CK7.m.root.querySelector('#ckCard'), d = c.querySelector('h3 + p'); return { n: document.querySelectorAll('#ck7Ar').length, note: (document.getElementById('ck7Ar') || {}).textContent || '', h: (c.querySelector('h3') || {}).textContent, ar: !!d && d.getAttribute('lang') === 'ar' && d.getAttribute('dir') === 'rtl',
+        endesc: !!d && !d.hasAttribute('lang') && d.textContent.trim().length > 10 && !/[\u0600-\u06FF]/.test(d.textContent), en: CK7.m.root.ownerDocument && !!(typeof C7D !== 'undefined' && C7D.hotspots_en) && C7D.hotspots_en.fuel_selector }; });
+      ok(cc.h === cc.en && (FS_EN ? !cc.n && cc.endesc : cc.n === 1 && /Arabic only for now/.test(cc.note) && cc.ar), `English cockpit card: the English name, ${FS_EN ? 'its English description, no «Arabic only» line' : 'without its English the Arabic description marked, the line once'} ` + JSON.stringify(cc));
       // the Lessons tab in English: a Cessna book counts «100 lessons» (plural), as the library books count theirs
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(700);
       const bc = await pg.evaluate(() => ['c7e', 'c7p', 'asy'].map((b) => (document.querySelector(`.lbk[data-book="${b}"] em`) || {}).textContent || ''));

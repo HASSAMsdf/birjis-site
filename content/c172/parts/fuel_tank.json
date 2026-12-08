@@ -7,8 +7,11 @@
  "name_ar": "خزان الوقود المدمج في الجناح",
  "name_en": "Integral (wet-wing) fuel tank",
  "function_ar": "حيز مختوم داخل بنية كل جناح يخزن وقود المحرك، ومنه ينزل الوقود بالجاذبية إلى صمام انتقاء الخزان.",
- "description_ar": "خزان الوقود المدمج (Integral fuel tank, ATA 28) ليس وعاءً مستقلاً داخل الجناح، بل جزء من بنية الجناح نفسها: حيز بين العارضتين الأمامية والخلفية وأضلاع الجناح وقشرته، تُختم وصلاته ومساميره بمادة مانعة للتسرب فيصير خزاناً، ولذلك يسمى «الجناح الرطب». يشرح كتاب هيكل الطائرة في فصل نظام الوقود هذا النوع: يستغل حجم الجناح بوزن أقل، لكن إصلاح تسربه يعني العمل على المانع داخل البنية. وفي 172S خزان في كل جناح، سعته حسب دليل المعلومات {{fact:fuel.per_tank}}، منها {{fact:fuel.usable_per_tank}} قابلة للاستعمال، فالمجموع {{fact:fuel.total}}، ويبقى في النظام {{fact:fuel.unusable}} غير قابلة للاستعمال. ومن الخزان ينزل الوقود بالجاذبية إلى صمام الانتقاء، وفي أسفله نقاط تصريف لأخذ العينات، وفيه حساس الكمية، ويُهوّى عبر غطاء التعبئة وخط التهوية. ولأن الماء أثقل من الوقود فإنه يتجمع في أخفض نقاط الخزان، وقد يحتجزه ضلع أو تجعّد في القشرة بعيداً عن نقطة التصريف. مثال من الهنجر: بقعة داكنة ورائحة وقود حول برشامة تحت الجناح، يسميها الفنيون رشحاً؛ يُقيَّم حجمها حسب دليل الصيانة ويُتابع، ويُصلح المانع إن ازداد.",
+ "function_en": "A sealed space inside the structure of each wing that stores the engine's fuel; from it, fuel flows by gravity to the fuel selector valve.",
+ "description_ar": "خزان الوقود المدمج (Integral fuel tank, ATA 28) ليس وعاءً مستقلاً داخل الجناح، بل جزء من بنية الجناح نفسها: حيز بين العارضتين الأمامية والخلفية وأضلاع الجناح وقشرته، تُختم وصلاته ومساميره بمادة مانعة للتسرب فيصير خزاناً، ولذلك يسمى «الجناح الرطب». يشرح كتاب هيكل الطائرة في فصل نظام الوقود هذا النوع: يستغل حجم الجناح بوزن أقل، لكن إصلاح تسربه يعني العمل على المانع داخل البنية. وفي 172S خزان في كل جناح، سعته حسب دليل المعلومات {{fact:fuel.per_tank}}، منها {{fact:fuel.usable_per_tank}} قابلة للاستعمال، فسعة الخزانين معاً {{fact:fuel.total}}، ويبقى في النظام {{fact:fuel.unusable}} غير قابلة للاستعمال. ومن الخزان ينزل الوقود بالجاذبية إلى صمام الانتقاء، وفي أسفله نقاط تصريف لأخذ العينات، وفيه حساس الكمية، ويُهوّى عبر غطاء التعبئة وخط التهوية. ولأن الماء أثقل من الوقود فإنه يتجمع في أخفض نقاط الخزان، وقد يحتجزه ضلع أو تجعّد في القشرة بعيداً عن نقطة التصريف. مثال من الهنجر: بقعة داكنة ورائحة وقود حول برشامة تحت الجناح، يسميها الفنيون رشحاً؛ يُقيَّم حجمها حسب دليل الصيانة ويُتابع، ويُصلح المانع إن ازداد.",
+ "description_en": "The integral fuel tank (ATA 28) is not a separate container inside the wing but part of the wing structure itself: a space bounded by the front and rear spars, the wing ribs and the skin, whose joints and rivets are sealed with sealant so that it becomes a tank, which is why it is called a \"wet wing.\" The Airframe Handbook, in its chapter on the fuel system, explains this type: it uses the volume of the wing at a lower weight, but repairing a leak means working on the sealant inside the structure. The 172S has one tank in each wing; according to the Information Manual each holds {{fact:fuel.per_tank}}, of which {{fact:fuel.usable_per_tank}} is usable, so the two tanks hold {{fact:fuel.total}} in all, and {{fact:fuel.unusable}} remains in the system as unusable fuel. Fuel flows by gravity from the tank to the selector valve; the tank has drain points at its bottom for taking samples, contains the fuel quantity sensor, and is vented through the filler cap and the vent line. Because water is heavier than fuel, it collects at the lowest points of the tank, and a rib or a wrinkle in the skin can trap it away from the drain point. A hangar example: a dark stain and a fuel smell around a rivet under the wing, which technicians call a seep; its size is assessed per the maintenance manual and monitored, and the sealant is repaired if it grows.",
  "location_ar": "داخل الجزء الداخلي من كل جناح قرب جسم الطائرة، بين العارضتين، وفتحة تعبئته في أعلى الجناح.",
+ "location_en": "Inside the inboard part of each wing near the fuselage, between the two spars; its filler opening is on top of the wing.",
  "mesh_nodes": [
   "fuel_tank"
  ],
@@ -36,11 +39,24 @@
   "حين يكون الخزان مفتوحاً افحص حساس الكمية ووصلاته، وفتحات الخروج والتهوية، وابحث عن التآكل والرواسب والنمو الميكروبي.",
   "في الفحص الدوري يدخل الخزان ضمن فحص الجناح والقسم الأوسط في الفقرة (f) من الملحق D في Part 43."
  ],
+ "inspection_en": [
+  "Inspect the lower skin, the rivets and the joints around the tank for seeps, stains and leaks, and classify any leak and decide how to treat it per the maintenance manual.",
+  "Before opening the tank or working inside it: defuel, ventilate, ground the airplane, keep sources of sparks away, and take every safety precaution the manual specifies.",
+  "Repair the sealant only with the approved material and method, then leak-test the tank before approval for return to service.",
+  "When the tank is open, inspect the quantity sensor and its connections and the outlet and vent openings, and look for corrosion, sediment and microbial growth.",
+  "During the scheduled inspection, the tank is part of the wing and center section inspection in paragraph (f) of Appendix D to Part 43."
+ ],
  "pilot_notes_ar": [
   "انظر في كل خزان بعينك قبل الرحلة ولا تعتمد على مؤشر الكمية وحده، وأحكم الغطاء بعد النظر.",
   "بقع وقود أو قطرات أو رائحة قوية تحت الجناح تُبلَّغ للصيانة قبل الطيران.",
   "خطط بالوقود القابل للاستعمال فقط؛ الكمية غير القابلة للاستعمال {{fact:fuel.unusable}} لا تدخل الحساب.",
   "خذ عينات من نقاط تصريف كل خزان قبل كل رحلة وبعد كل تزود."
+ ],
+ "pilot_notes_en": [
+  "Look into each tank with your own eyes before the flight instead of relying on the fuel quantity indicator alone, and secure the cap after looking.",
+  "Fuel stains, drips or a strong fuel smell under the wing are reported to maintenance before flight.",
+  "Plan with usable fuel only; the unusable quantity, {{fact:fuel.unusable}}, does not count.",
+  "Take samples from each tank's drain points before every flight and after every refueling."
  ],
  "related": [
   "wing",

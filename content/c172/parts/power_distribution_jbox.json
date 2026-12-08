@@ -7,8 +7,11 @@
  "name_ar": "وحدة توزيع الطاقة",
  "name_en": "Power distribution module (J-Box)",
  "function_ar": "صندوق على الجدار الناري يجمع مرحّلات البطارية وبادئ التشغيل والطاقة الخارجية، ومنه تخرج التغذية الرئيسية إلى النواقل.",
+ "function_en": "A box on the firewall that houses the battery, starter and external power contactors, and from which the main power feed goes out to the buses.",
  "description_ar": "وحدة توزيع الطاقة (Power distribution module, J-Box, ATA 24) صندوق معدني في حجرة المحرك، تلتقي فيه مصادر الكهرباء الثقيلة قبل أن تتوزع على الطائرة. في داخله مرحّلات (Contactors)، وهي مفاتيح كهرومغناطيسية كبيرة يشغّلها تيار صغير من مفتاح في القمرة: مرحّل البطارية الذي يغلقه نصف BAT من المفتاح الرئيسي، ومرحّل بادئ التشغيل الذي يغلقه موقع START، ومرحّل الطاقة الخارجية. وفيه نقاط توصيل المولد والبطارية، وعناصر حماية وقياس للتيار، ومنه تخرج التغذية إلى نواقل القمرة وقواطعها. يشرح كتاب هيكل الطائرة في فصل النظام الكهربائي، ويشرح PHAK في فصل أنظمة الطائرة، أن المرحّل يسمح بإبقاء الكابلات الثقيلة قصيرة في حجرة المحرك بينما تصل إلى القمرة أسلاك تحكم رفيعة فقط. لكن هذا يجعل الصندوق نقطة حرجة: طرف مرتخٍ أو متآكل فيه يسخن ويقطع التيار عن جزء كبير من النظام. مثال من الهنجر: شكوى من انطفاء الشاشات لحظياً عند التشغيل، فيجد الفني داخل الصندوق طرف كابل عليه أثر سخونة وتغير لون، فينظفه ويستبدل ما تلف ويشده حسب الدليل.",
+ "description_en": "The power distribution module (J-Box, ATA 24) is a metal box in the engine compartment where the heavy electrical sources meet before their power is distributed through the airplane. Inside it are contactors, large electromagnetic switches operated by a small current from a switch in the cockpit: the battery contactor, closed by the BAT half of the master switch; the starter contactor, closed by the START position; and the external power contactor. It also holds the connection points for the alternator and the battery, along with current-protection and current-measuring elements, and from it the feed goes out to the cockpit buses and their circuit breakers. The Airframe Handbook, in its chapter on the electrical system, and the PHAK, in its chapter on aircraft systems, explain that a contactor lets the heavy cables stay short inside the engine compartment while only thin control wires reach the cockpit. But this makes the box a critical point: a loose or corroded terminal in it heats up and cuts power to a large part of the system. A hangar example: a complaint of the displays blanking momentarily during engine start; inside the box the technician finds a cable terminal with signs of heat and discoloration, cleans it, replaces whatever is damaged, and tightens it per the manual.",
  "location_ar": "في حجرة المحرك على الجدار الناري، تحت غطاء المحرك، قرب البطارية، وتعبر أسلاكه الجدار الناري إلى القمرة.",
+ "location_en": "In the engine compartment on the firewall, under the cowling and near the battery; its wires pass through the firewall to the cockpit.",
  "mesh_nodes": [
   "power_distribution_jbox"
  ],
@@ -36,9 +39,20 @@
   "عند الشكوى من انقطاع لحظي أو فشل تشغيل، اختبر عمل كل مرحّل والجهد عبر أطرافه بالطريقة التي يحددها الدليل.",
   "يشرح AC 43.13-1B في فصل النظم الكهربائية فحص الأسلاك والأطراف وحمايتها؛ واتبعه مع بيانات صانع الطائرة."
  ],
+ "inspection_en": [
+  "Disconnect the battery and external power before opening the box, because some of its terminals are connected directly to the battery.",
+  "Inspect the terminals and cables inside: signs of heat or discoloration, corrosion, loose terminals or cracked insulation; the tightening method and values come from the maintenance manual.",
+  "Inspect where the wires pass through the firewall and their seals, the routing and securing of the cables away from the exhaust and sharp edges, and the ground connection between the box and the airframe.",
+  "For a complaint of momentary power loss or a failed start, test the operation of each contactor and the voltage across its terminals as the manual specifies.",
+  "AC 43.13-1B, in its chapter on electrical systems, explains the inspection and protection of wires and terminals; follow it together with the airplane manufacturer's data."
+ ],
  "pilot_notes_ar": [
   "الصندوق لا يُرى في الفحص الخارجي، لكن أعراضه تُرى في القمرة: شاشات تنطفئ لحظياً أو بادئ لا يستجيب أو جهد متذبذب؛ أبلغ عنها بدقة.",
   "رائحة عازل محترق أو دخان علامة حريق كهربائي محتمل: اتبع قائمة POH فوراً، وهي تبدأ عادة بفصل مصادر الكهرباء."
+ ],
+ "pilot_notes_en": [
+  "The box cannot be seen on the preflight inspection, but its symptoms show up in the cockpit: displays that blank momentarily, a starter that does not respond, or a fluctuating voltage; report them precisely.",
+  "A smell of burning insulation, or smoke, is a sign of a possible electrical fire: follow the POH checklist immediately, which usually begins by turning off the electrical power sources."
  ],
  "related": [
   "battery",

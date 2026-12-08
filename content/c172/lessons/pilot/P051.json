@@ -17,64 +17,99 @@
   "أن يفك رموز تقرير طيار PIREP مصطنع، ويعرف متى يقدّم تقريراً بنفسه.",
   "أن يطبّق ترتيباً منطقياً لجمع معلومات الطقس قبل الرحلة كما تتوقعه مهمة ACS المتعلقة بمعلومات الطقس."
  ],
+ "objectives_en": [
+  "Explain what the GFA charts show and why the pilot needs them between airports.",
+  "Distinguish among the three types of AIRMET, the SIGMET and the convective SIGMET in terms of the phenomena they cover and their intensity.",
+  "Decode a made-up pilot report (PIREP), and know when to file a report yourself.",
+  "Apply a logical order for gathering weather information before a flight, as the ACS task on weather information expects."
+ ],
  "summary_ar": "منتجات الطقس التي تغطي ما بين المطارات: خرائط GFA، وتنبيهات AIRMET بأنواعها، وتحذيرات SIGMET وSIGMET الحملي، وتقارير الطيارين PIREP، وكيف تجمعها مع METAR وTAF في إحاطة جوية مرتبة قبل الرحلة.",
+ "summary_en": "The weather products that cover the areas between airports: the GFA charts, the types of AIRMET, SIGMETs and convective SIGMETs, and pilot reports (PIREPs), and how to combine them with METARs and TAFs into an orderly preflight weather briefing.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهمك هذا الدرس؟",
-   "text": "تقرير مطار الإقلاع ممتاز، وتنبؤ مطار الوصول جيد. لكن بينهما سلسلة تلال، وفوقها طبقة غيوم منخفضة، وفي الوسط منطقة اضطراب متوسط لا يذكرها أي من التقريرين. تقارير المطارات ترى نقطة؛ ورحلتك خط.\n\nيشرح PHAK في الفصل الثالث عشر منتجات الطقس التي تغطي المسافات بين المطارات، وتتوقع مهمة معلومات الطقس في ACS (المنطقة الأولى، المهمة C) أن يعرف الطيار مصادرها ويستعملها في قرار الرحلة."
+   "heading_en": "Why does this lesson matter to you?",
+   "text": "تقرير مطار الإقلاع ممتاز، وتنبؤ مطار الوصول جيد. لكن بينهما سلسلة تلال، وفوقها طبقة غيوم منخفضة، وفي الوسط منطقة اضطراب متوسط لا يذكرها أي من التقريرين. تقارير المطارات ترى نقطة؛ ورحلتك خط.\n\nيشرح PHAK في الفصل الثالث عشر منتجات الطقس التي تغطي المسافات بين المطارات، وتتوقع مهمة معلومات الطقس في ACS (المنطقة الأولى، المهمة C) أن يعرف الطيار مصادرها ويستعملها في قرار الرحلة.",
+   "text_en": "The report for the departure airport is excellent, and the forecast for the destination is good. But between them lies a chain of hills with a low cloud layer over it, and in the middle an area of moderate turbulence that neither report mentions. Airport reports see a point; your flight is a line.\n\nThe thirteenth chapter of the PHAK explains the weather products that cover the distances between airports, and the weather information task in the ACS (Area I, Task C) expects the pilot to know their sources and use them in the flight decision."
   },
   {
    "type": "text",
    "heading": "خرائط GFA",
-   "text": "خرائط التنبؤات الرسومية للطيران (Graphical Forecasts for Aviation, GFA) أداة على الإنترنت في الولايات المتحدة تجمع على خريطة واحدة الأرصاد والتنبؤات: السقف والرؤية، والغيوم، والطقس الحاضر، والجليد، والاضطراب (Turbulence)، والرياح في الأعلى، مع إمكانية اختيار الوقت والارتفاع. وقد حلت محل نشرة التنبؤ المنطقي المكتوبة لمعظم البلاد.\n\nقيمتها أنها تريك الصورة الكبيرة على طول مسارك، فتعرف أين يسوء الطقس قبل أن تقرأ تقارير المطارات واحداً واحداً."
+   "heading_en": "GFA charts",
+   "text": "خرائط التنبؤات الرسومية للطيران (Graphical Forecasts for Aviation, GFA) أداة على الإنترنت في الولايات المتحدة تجمع على خريطة واحدة الأرصاد والتنبؤات: السقف والرؤية، والغيوم، والطقس الحاضر، والجليد، والاضطراب (Turbulence)، والرياح في الأعلى، مع إمكانية اختيار الوقت والارتفاع. وقد حلت محل نشرة التنبؤ المنطقي المكتوبة لمعظم البلاد.\n\nقيمتها أنها تريك الصورة الكبيرة على طول مسارك، فتعرف أين يسوء الطقس قبل أن تقرأ تقارير المطارات واحداً واحداً.",
+   "text_en": "The Graphical Forecasts for Aviation (GFA) are an online tool in the United States that brings observations and forecasts together on a single map: ceiling and visibility, clouds, present weather, icing, turbulence and winds aloft, with the option to select the time and altitude. They have replaced the written area forecast for most of the country.\n\nTheir value is that they show you the big picture along your route, so you know where the weather deteriorates before you read the airport reports one by one."
   },
   {
    "type": "text",
    "heading": "AIRMET: تنبيه للطائرات الخفيفة",
-   "text": "تنبيه AIRMET (AIRMET) يحذر من طقس قد يكون خطراً على الطائرات الخفيفة خاصة، ولو لم يكن خطراً على الطائرات الكبيرة. وله ثلاثة أنواع بأسماء أحرف:\n\nسييرا (Sierra): ظروف الطيران بالأجهزة، أي سقف منخفض أو رؤية متدنية على مساحة واسعة، وحجب الغيوم لقمم الجبال.\n\nتانغو (Tango): اضطراب متوسط، ورياح سطحية قوية مستمرة، وقص رياح قرب الأرض.\n\nزولو (Zulu): جليد متوسط، ومعه ارتفاع مستوى التجمد (Freezing level).\n\nتصدر بانتظام، ولها نسخة رسومية تسمى G-AIRMET. لطيار 172S، تنبيه سييرا على مسار بالرؤية أو تنبيه زولو في غيوم على ارتفاعك إشارة قوية لإعادة التفكير في الرحلة."
+   "heading_en": "AIRMET: an advisory for light aircraft",
+   "text": "تنبيه AIRMET (AIRMET) يحذر من طقس قد يكون خطراً على الطائرات الخفيفة خاصة، ولو لم يكن خطراً على الطائرات الكبيرة. وله ثلاثة أنواع بأسماء أحرف:\n\nسييرا (Sierra): ظروف الطيران بالأجهزة، أي سقف منخفض أو رؤية متدنية على مساحة واسعة، وحجب الغيوم لقمم الجبال.\n\nتانغو (Tango): اضطراب متوسط، ورياح سطحية قوية مستمرة، وقص رياح قرب الأرض.\n\nزولو (Zulu): جليد متوسط، ومعه ارتفاع مستوى التجمد (Freezing level).\n\nتصدر بانتظام، ولها نسخة رسومية تسمى G-AIRMET. لطيار 172S، تنبيه سييرا على مسار بالرؤية أو تنبيه زولو في غيوم على ارتفاعك إشارة قوية لإعادة التفكير في الرحلة.",
+   "text_en": "An AIRMET warns of weather that may be hazardous to light aircraft in particular, even if it is not hazardous to large aircraft. It comes in three types named after letters:\n\nSierra: IFR conditions, that is, a low ceiling or reduced visibility over a wide area, and mountain obscuration by clouds.\n\nTango: moderate turbulence, sustained strong surface winds, and low-level wind shear.\n\nZulu: moderate icing, along with the height of the freezing level.\n\nAIRMETs are issued at regular intervals and have a graphical version called the G-AIRMET. For a 172S pilot, a Sierra on a VFR route or a Zulu in clouds at your altitude is a strong signal to rethink the flight."
   },
   {
    "type": "text",
    "heading": "SIGMET: خطر على كل الطائرات",
-   "text": "تحذير SIGMET (SIGMET) يخص ظواهر شديدة تهدد كل الطائرات: جليد شديد، واضطراب شديد أو بالغ الشدة ومنه الاضطراب في الهواء الصافي، وعواصف ترابية أو رملية تنزل الرؤية على مساحة واسعة، ورماد بركاني. ويصدر عند الحاجة لا بجدول ثابت.\n\nوفي الولايات المتحدة يصدر SIGMET الحملي (Convective SIGMET) للعواصف الرعدية: خطوطها، ومناطقها الواسعة، والعواصف المختبئة في الغيوم، والعواصف الشديدة. ووجوده يعني ضمناً اضطراباً شديداً وجليداً وقص رياح قرب الأرض، حتى لو لم تُذكر.\n\nهذه المنتجات تتبع تعاريف ICAO في معظم الدول، ومنها العراق، مع اختلاف في التفاصيل والأسماء. أما GFA وSIGMET الحملي فمنتجان أمريكيان."
+   "heading_en": "SIGMET: a hazard to all aircraft",
+   "text": "تحذير SIGMET (SIGMET) يخص ظواهر شديدة تهدد كل الطائرات: جليد شديد، واضطراب شديد أو بالغ الشدة ومنه الاضطراب في الهواء الصافي، وعواصف ترابية أو رملية تنزل الرؤية على مساحة واسعة، ورماد بركاني. ويصدر عند الحاجة لا بجدول ثابت.\n\nوفي الولايات المتحدة يصدر SIGMET الحملي (Convective SIGMET) للعواصف الرعدية: خطوطها، ومناطقها الواسعة، والعواصف المختبئة في الغيوم، والعواصف الشديدة. ووجوده يعني ضمناً اضطراباً شديداً أو أشد، وجليداً شديداً، وقص رياح قرب الأرض، حتى لو لم تُذكر.\n\nهذه المنتجات تتبع تعاريف ICAO في معظم الدول، ومنها العراق، مع اختلاف في التفاصيل والأسماء. أما GFA وSIGMET الحملي فمنتجان أمريكيان.",
+   "text_en": "A SIGMET covers severe phenomena that threaten all aircraft: severe icing; severe or extreme turbulence, including clear air turbulence; dust storms or sandstorms that bring visibility down over a wide area; and volcanic ash. It is issued as needed, not on a fixed schedule.\n\nIn the United States, a convective SIGMET is issued for thunderstorms: lines of thunderstorms, widespread areas of thunderstorms, thunderstorms embedded in clouds, and severe thunderstorms. Its presence implies severe or greater turbulence, severe icing and low-level wind shear, even if they are not mentioned.\n\nThese products follow ICAO definitions in most countries, Iraq among them, with differences in details and names. The GFA and the convective SIGMET, however, are US products."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "مثال مصطنع لتقرير طيار للتعلم فقط، وليس تقريراً حقيقياً",
+   "title_en": "A made-up pilot report for learning only, not a real report",
    "text": "UA /OV ZZZ270015/TM 1430/FL065/TP C172/SK BKN045-TOP060/TA M02/TB LGT/IC LGT RIME/RM NEAR RIDGE"
   },
   {
    "type": "steps",
    "title": "فك رموز تقرير الطيار",
+   "title_en": "Decoding the pilot report",
    "items": [
     "UA تقرير عادي، وUUA تقرير عاجل عن ظاهرة خطرة.",
     "OV الموقع، غالباً بالنسبة إلى جهاز ملاحي: رمزه ثم الاتجاه منه ثم المسافة.",
     "TM الوقت بالتوقيت العالمي، وFL الارتفاع بمئات الأقدام، وTP نوع الطائرة.",
     "SK الغيوم مع قاعدتها وقمتها، وTA الحرارة، والحرف M يعني تحت الصفر.",
     "TB الاضطراب وشدته، وIC الجليد وشدته ونوعه، وRM ملاحظات حرة."
+   ],
+   "items_en": [
+    "UA is a routine report, and UUA is an urgent report of a hazardous phenomenon.",
+    "OV is the location, usually relative to a navigation aid: its identifier, then the direction from it, then the distance.",
+    "TM is the time in UTC, FL is the altitude in hundreds of feet, and TP is the aircraft type.",
+    "SK is the sky cover: the clouds with their bases and tops; TA is the temperature, and the letter M means below zero.",
+    "TB is the turbulence and its intensity, IC is the icing with its intensity and type, and RM is free-text remarks."
    ]
   },
   {
    "type": "text",
    "heading": "لماذا تقرير الطيار ثمين؟",
-   "text": "تقرير الطيار (PIREP) هو المصدر الوحيد الذي يرصد مباشرة قمم الغيوم والجليد والاضطراب في الجو. التنبؤ يقول إن الجليد محتمل؛ التقرير يقول إن طائرة مثل طائرتك وجدته فعلاً، هنا، قبل قليل. لذلك اقرأ التقارير على مسارك، وانتبه لنوع الطائرة: اضطراب خفيف لطائرة كبيرة قد يكون متوسطاً لطائرتك.\n\nوقدّم أنت تقريراً كلما صادفت شيئاً لم يتوقعه التنبؤ، أو طقساً جيداً حيث توقعوا سيئاً. أرسله إلى المراقبة الجوية أو محطة خدمات الطيران."
+   "heading_en": "Why is a pilot report valuable?",
+   "text": "تقرير الطيار (PIREP) هو المصدر الوحيد الذي يرصد مباشرة قمم الغيوم والجليد والاضطراب في الجو. التنبؤ يقول إن الجليد محتمل؛ التقرير يقول إن طائرة مثل طائرتك وجدته فعلاً، هنا، قبل قليل. لذلك اقرأ التقارير على مسارك، وانتبه لنوع الطائرة: اضطراب خفيف لطائرة كبيرة قد يكون متوسطاً لطائرتك.\n\nوقدّم أنت تقريراً كلما صادفت شيئاً لم يتوقعه التنبؤ، أو طقساً جيداً حيث توقعوا سيئاً. أرسله إلى المراقبة الجوية أو محطة خدمات الطيران.",
+   "text_en": "The pilot report (PIREP) is the only source that directly observes cloud tops, icing and turbulence in flight. The forecast says icing is possible; the report says an airplane like yours actually found it, here, a short while ago. So read the reports along your route, and pay attention to the aircraft type: light turbulence for a large airplane may be moderate for yours.\n\nAnd file a report yourself whenever you encounter something the forecast did not predict, or good weather where bad weather was forecast. Send it to air traffic control or a flight service station."
   },
   {
    "type": "steps",
    "title": "ترتيب مقترح لجمع الطقس قبل الرحلة",
+   "title_en": "A suggested order for gathering weather before a flight",
    "items": [
     "الصورة الكبيرة: خرائط الضغط والجبهات وصور الرادار والأقمار الصناعية.",
     "خرائط GFA أو منتجات المنطقة المحلية على طول المسار وعلى ارتفاعك.",
     "تنبيهات AIRMET وتحذيرات SIGMET السارية على المسار وفي وقت الرحلة.",
     "تقارير METAR ونشرات TAF لمطار الإقلاع والوصول والبديل.",
     "تقارير الطيارين والرياح في الأعلى، ثم النوتام (NOTAM)."
+   ],
+   "items_en": [
+    "The big picture: charts of pressure systems and fronts, radar images and satellite images.",
+    "GFA charts, or the local area products, along the route and at your altitude.",
+    "AIRMETs and SIGMETs in effect along the route and for the time of the flight.",
+    "METARs and TAFs for the departure, destination and alternate airports.",
+    "Pilot reports and winds aloft, then the NOTAMs."
    ]
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: الشاشة متعددة الوظائف، وقد تعرض طبقات الطقس المنقولة عبر وصلة البيانات",
+   "label_en": "Show in the cockpit: the multi-function display, which may show weather layers received by datalink",
    "panel": "nxi",
    "hotspots": [
     "mfd"
@@ -84,17 +119,23 @@
    "type": "callout",
    "tone": "safety",
    "title": "التحذير ليس اقتراحاً",
-   "text": "تحذير SIGMET أو SIGMET الحملي على مسارك يعني لطائرة صغيرة: لا تطر هناك. وتنبيه AIRMET ليس إذناً بالطيران لأنه «أخف»؛ هو مكتوب لطائرات مثل طائرتك. وطبقات الطقس على الشاشة في الجو متأخرة عن الواقع، فلا تعتمد عليها للمناورة قرب الطقس الخطر."
+   "title_en": "A warning is not a suggestion",
+   "text": "تحذير SIGMET أو SIGMET الحملي على مسارك يعني لطائرة صغيرة: لا تطر هناك. وتنبيه AIRMET ليس إذناً بالطيران لأنه «أخف»؛ هو مكتوب لطائرات مثل طائرتك. وطبقات الطقس على الشاشة في الجو متأخرة عن الواقع، فلا تعتمد عليها للمناورة قرب الطقس الخطر.",
+   "text_en": "A SIGMET or a convective SIGMET on your route means, for a small airplane: do not fly there. And do not treat an AIRMET as permission to fly just because it is the “lighter” advisory; it is written for airplanes like yours. Weather layers on the display in flight lag behind reality, so do not rely on them for maneuvering near hazardous weather."
   },
   {
    "type": "check",
    "q_ar": "الطقس في مطاري الإقلاع والوصول جيد، لكن على المسار تنبيه AIRMET من نوع سييرا لحجب قمم الجبال. ماذا يعني ذلك لرحلتك بالرؤية فوق تلك الجبال؟",
-   "a_ar": "يعني أن الغيوم قد تغطي القمم، فقد أطير بين الغيوم والتضاريس. أبحث عن مسار حول المنطقة، أو أؤجل الرحلة؛ لا أعتمد على تقريري المطارين."
+   "q_en": "The weather at the departure and destination airports is good, but there is an AIRMET Sierra for mountain obscuration along the route. What does this mean for your VFR flight over those mountains?",
+   "a_ar": "يعني أن الغيوم قد تغطي القمم، فقد أطير بين الغيوم والتضاريس. أبحث عن مسار حول المنطقة، أو أؤجل الرحلة؛ لا أعتمد على تقريري المطارين.",
+   "a_en": "It means clouds may cover the peaks, so I could end up flying between the clouds and the terrain. I look for a route around the area, or I postpone the flight; I do not rely on the two airport reports."
   },
   {
    "type": "text",
    "heading": "خلاصة",
-   "text": "تقارير المطارات ترى نقاطاً، والرحلة خط. خرائط GFA تعطيك الصورة على المسار. AIRMET تنبيه للطائرات الخفيفة: سييرا للسقف والرؤية وحجب الجبال، وتانغو للاضطراب والرياح، وزولو للجليد. SIGMET خطر على الجميع، والحملي للعواصف. وتقارير الطيارين رصد مباشر لا يعوضه شيء، فاقرأها وقدّمها."
+   "heading_en": "Summary",
+   "text": "تقارير المطارات ترى نقاطاً، والرحلة خط. خرائط GFA تعطيك الصورة على المسار. AIRMET تنبيه للطائرات الخفيفة: سييرا للسقف والرؤية وحجب الجبال، وتانغو للاضطراب والرياح، وزولو للجليد. SIGMET خطر على الجميع، والحملي للعواصف. وتقارير الطيارين رصد مباشر لا يعوضه شيء، فاقرأها وقدّمها.",
+   "text_en": "Airport reports see points, and a flight is a line. GFA charts give you the picture along the route. An AIRMET is an advisory for light aircraft: Sierra for ceiling, visibility and mountain obscuration, Tango for turbulence and winds, and Zulu for icing. A SIGMET means a hazard to all aircraft, and the convective SIGMET is for thunderstorms. And pilot reports are direct observations that nothing can replace, so read them and file them."
   }
  ],
  "key_terms": [
@@ -119,58 +160,98 @@
  "quiz": [
   {
    "q_ar": "أي نوع من تنبيهات AIRMET يحذر من الجليد المتوسط ويذكر مستوى التجمد؟",
+   "q_en": "Which type of AIRMET warns of moderate icing and gives the freezing level?",
    "choices_ar": [
     "سييرا",
     "تانغو",
     "SIGMET الحملي",
     "زولو"
    ],
+   "choices_en": [
+    "Sierra",
+    "Tango",
+    "Convective SIGMET",
+    "Zulu"
+   ],
    "answer": 3,
-   "explain_ar": "زولو للجليد ومستوى التجمد، وسييرا للسقف والرؤية وحجب الجبال، وتانغو للاضطراب والرياح السطحية القوية وقص الرياح قرب الأرض."
+   "explain_ar": "زولو للجليد ومستوى التجمد، وسييرا للسقف والرؤية وحجب الجبال، وتانغو للاضطراب والرياح السطحية القوية وقص الرياح قرب الأرض.",
+   "explain_en": "Zulu is for icing and the freezing level, Sierra for ceiling, visibility and mountain obscuration, and Tango for turbulence, strong surface winds and low-level wind shear."
   },
   {
    "q_ar": "ما الفرق الأساسي بين AIRMET وSIGMET؟",
+   "q_en": "What is the basic difference between an AIRMET and a SIGMET?",
    "choices_ar": [
     "AIRMET للطائرات الكبيرة وSIGMET للخفيفة",
     "AIRMET يحذر من طقس خطر خاصة على الطائرات الخفيفة، وSIGMET من ظواهر شديدة تهدد كل الطائرات",
     "AIRMET تقرير رصد وSIGMET تنبؤ للمطار",
     "لا فرق إلا في طريقة العرض"
    ],
+   "choices_en": [
+    "An AIRMET is for large aircraft and a SIGMET for light aircraft",
+    "An AIRMET warns of weather hazardous especially to light aircraft, and a SIGMET of severe phenomena that threaten all aircraft",
+    "An AIRMET is an observation report and a SIGMET is an airport forecast",
+    "There is no difference except in how they are displayed"
+   ],
    "answer": 1,
-   "explain_ar": "AIRMET يغطي شدة متوسطة مهمة للطائرات الخفيفة، وSIGMET يغطي شدة كبيرة كالجليد الشديد والاضطراب الشديد والعواصف الترابية الواسعة والرماد البركاني."
+   "explain_ar": "AIRMET يغطي شدة متوسطة مهمة للطائرات الخفيفة، وSIGMET يغطي شدة كبيرة كالجليد الشديد والاضطراب الشديد والعواصف الترابية الواسعة والرماد البركاني.",
+   "explain_en": "An AIRMET covers moderate intensities that matter to light aircraft, and a SIGMET covers high intensities such as severe icing, severe turbulence, widespread dust storms and volcanic ash."
   },
   {
    "q_ar": "لماذا يُعد تقرير الطيار PIREP ثميناً حتى مع وجود تنبؤات مفصلة؟",
+   "q_en": "Why is a pilot report (PIREP) valuable even when detailed forecasts exist?",
    "choices_ar": [
     "لأنه يغني عن قراءة METAR وTAF",
     "لأنه إلزامي قبل كل رحلة",
     "لأنه الرصد المباشر الوحيد لقمم الغيوم والجليد والاضطراب في الجو",
     "لأنه يصدر من مكتب الأرصاد بجدول ثابت"
    ],
+   "choices_en": [
+    "Because it replaces reading METARs and TAFs",
+    "Because it is mandatory before every flight",
+    "Because it is the only direct observation of cloud tops, icing and turbulence in flight",
+    "Because the weather office issues it on a fixed schedule"
+   ],
    "answer": 2,
-   "explain_ar": "التنبؤ يقدّر الاحتمال، أما تقرير الطيار فيقول ما وُجد فعلاً في الجو، في مكان ووقت محددين، ولنوع طائرة معروف."
+   "explain_ar": "التنبؤ يقدّر الاحتمال، أما تقرير الطيار فيقول ما وُجد فعلاً في الجو، في مكان ووقت محددين، ولنوع طائرة معروف.",
+   "explain_en": "A forecast estimates the probability, whereas a pilot report says what was actually found in flight, at a specific place and time, by a known aircraft type."
   },
   {
    "q_ar": "في مثال تقرير الطيار المصطنع، ماذا تعني المجموعة TB LGT؟",
+   "q_en": "In the made-up pilot report example, what does the group TB LGT mean?",
    "choices_ar": [
     "اضطراب خفيف صادفته الطائرة المبلّغة",
     "جليد خفيف على الأجنحة",
     "رؤية منخفضة بسبب الغبار",
     "قمة الغيوم"
    ],
+   "choices_en": [
+    "Light turbulence encountered by the reporting aircraft",
+    "Light ice on the wings",
+    "Low visibility due to dust",
+    "The cloud tops"
+   ],
    "answer": 0,
-   "explain_ar": "TB للاضطراب وLGT للخفيف. وتذكّر أن الشدة نسبية لنوع الطائرة المبلّغة."
+   "explain_ar": "TB للاضطراب وLGT للخفيف. وتذكّر أن الشدة نسبية لنوع الطائرة المبلّغة.",
+   "explain_en": "TB is for turbulence and LGT for light. And remember that intensity is relative to the type of the reporting aircraft."
   },
   {
    "q_ar": "تحذير SIGMET حملي ساري على جزء من مسارك. ما القرار المناسب لطيار 172S؟",
+   "q_en": "A convective SIGMET is in effect for part of your route. What is the appropriate decision for a 172S pilot?",
    "choices_ar": [
     "أطير عبر المنطقة بسرعة المناورة",
     "أعتمد على صورة الرادار على الشاشة لأجد ممراً بين الخلايا",
     "أطير تحت قاعدة الغيوم في المنطقة",
     "أغيّر المسار بعيداً عن المنطقة أو أؤجل الرحلة"
    ],
+   "choices_en": [
+    "Fly through the area at maneuvering speed",
+    "Rely on the radar image on the display to find a path between the cells",
+    "Fly under the cloud base in the area",
+    "Reroute well away from the area or postpone the flight"
+   ],
    "answer": 3,
-   "explain_ar": "SIGMET الحملي يعني عواصف رعدية بكل أخطارها. الطائرة الصغيرة لا تعبرها ولا تطير تحتها، وصورة الرادار في الجو متأخرة ولا تصلح للمناورة القريبة."
+   "explain_ar": "SIGMET الحملي يعني عواصف رعدية بكل أخطارها. الطائرة الصغيرة لا تعبرها ولا تطير تحتها، وصورة الرادار في الجو متأخرة ولا تصلح للمناورة القريبة.",
+   "explain_en": "A convective SIGMET means thunderstorms with all their hazards. A small airplane does not cross them or fly under them, and the radar image in flight lags behind reality and is unsuitable for close maneuvering."
   }
  ],
  "sources": [

@@ -6,7 +6,9 @@
  "order": 44,
  "title_ar": "أساسيات إصلاح الصفائح المعدنية",
  "title_en": "Sheet-metal repair basics",
- "ata": ["51"],
+ "ata": [
+  "51"
+ ],
  "level": "intermediate",
  "duration_min": 12,
  "objectives_ar": [
@@ -15,74 +17,116 @@
   "أن يرتب خطوات إصلاح برقعة من تحديد الضرر إلى التسجيل.",
   "أن يميّز التخويش من التنقير، ويشرح سماح الثني وأصغر نصف قطر للثني."
  ],
+ "objectives_en": [
+  "Explain the four principles of metal repair: strength, shape, weight and corrosion protection.",
+  "Classify the damage and determine the appropriate data and type of repair before any cutting or drilling.",
+  "Put the steps of a patch repair in order, from defining the damage to recording it.",
+  "Distinguish countersinking from dimpling, and explain bend allowance and minimum bend radius."
+ ],
  "summary_ar": "مبادئ إصلاح قشرة الطائرة المعدنية كما في دليل فنيي الهيكل وAC 43.13: تصنيف الضرر واختيار البيانات، وتسلسل إصلاح برقعة، والتخويش والتنقير، وسماح الثني ونصف قطره، ولماذا لا يكون الإصلاح الأقوى دائماً هو الأفضل.",
+ "summary_en": "The principles of repairing metal aircraft skin as presented in the Aviation Maintenance Technician Handbook—Airframe and AC 43.13: classifying the damage and choosing the data, the sequence of a patch repair, countersinking and dimpling, bend allowance and bend radius, and why the strongest repair is not always the best.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "في الهنجر اصطدمت عربة سحب بأسفل جسم طائرة 172S، فتركت ثقباً صغيراً وشقاً في القشرة. أسهل ما يخطر للبعض: قطعة ألومنيوم من الرف، وبضع برشامات، وطلاء. لكن القشرة جزء حامل كما رأيت في E038، والرقعة الخاطئة قد تبدو جميلة وتنقل الحمل بطريقة خاطئة. إصلاح الصفائح المعدنية مهارة لها مبادئ وبيانات، لا ارتجال."
+   "heading_en": "Why does it matter?",
+   "text": "في الهنجر اصطدمت عربة سحب بأسفل جسم طائرة 172S، فتركت ثقباً صغيراً وشقاً في القشرة. أسهل ما يخطر للبعض: قطعة ألومنيوم من الرف، وبضع برشامات، وطلاء. لكن القشرة جزء حامل كما رأيت في E038، والرقعة الخاطئة قد تبدو جميلة وتنقل الحمل بطريقة خاطئة. إصلاح الصفائح المعدنية مهارة لها مبادئ وبيانات، لا ارتجال.",
+   "text_en": "In the hangar, a tow cart struck the lower fuselage of a 172S, leaving a small hole and a crack in the skin. The easiest idea for some people: a piece of aluminum off the shelf, a few rivets and some paint. But the skin is a load-carrying part, as you saw in E038, and a wrong patch may look nice while transferring the load the wrong way. Sheet-metal repair is a skill with principles and data, not improvisation."
   },
   {
    "type": "text",
    "heading": "مبادئ الإصلاح",
-   "text": "يلخص كتاب هيكل الطائرة لفنيي الصيانة في فصله الرابع أهداف أي إصلاح معدني:\n\nالمتانة: يعيد الإصلاح متانة الجزء الأصلية. والإصلاح الأقوى والأصلب بكثير ليس أفضل، لأنه ينقل تركيز الإجهاد إلى حوافه.\n\nالشكل: يحافظ على الشكل الانسيابي الأصلي، فتُستعمل الرقع المستوية والبرشام الغاطس حيث يهم انسياب الهواء.\n\nالوزن: أقل وزن ممكن، خصوصاً في الأسطح المتحركة التي يغيّر الوزن موازنتها.\n\nالحماية من التآكل: مواد متوافقة، وطلاء الأسطح المتلامسة قبل التجميع."
+   "heading_en": "Repair principles",
+   "text": "يلخص كتاب هيكل الطائرة لفنيي الصيانة في فصله الرابع أهداف أي إصلاح معدني:\n\nالمتانة: يعيد الإصلاح متانة الجزء الأصلية. والإصلاح الأقوى والأصلب بكثير ليس أفضل، لأنه ينقل تركيز الإجهاد إلى حوافه.\n\nالشكل: يحافظ على الشكل الانسيابي الأصلي، فتُستعمل الرقع المستوية والبرشام الغاطس حيث يهم انسياب الهواء.\n\nالوزن: أقل وزن ممكن، خصوصاً في الأسطح المتحركة التي يغيّر الوزن موازنتها.\n\nالحماية من التآكل: مواد متوافقة، وطلاء الأسطح المتلامسة قبل التجميع.",
+   "text_en": "The Aviation Maintenance Technician Handbook—Airframe summarizes the goals of any metal repair in its fourth chapter:\n\nStrength: the repair restores the original strength of the part. A much stronger and stiffer repair is not better, because it moves the stress concentration to its edges.\n\nShape: it keeps the original aerodynamic shape, so flush patches and flush rivets are used where airflow matters.\n\nWeight: as little weight as possible, especially on movable surfaces, where added weight changes the balance.\n\nCorrosion protection: compatible materials, and coating the faying surfaces before assembly."
   },
   {
    "type": "text",
    "heading": "قبل أن تقص أو تثقب",
-   "text": "صنّف الضرر أولاً. بعضه مهمل يُترك أو يُنعّم ضمن حدود الدليل، وبعضه يُصلح برقعة فوق المنطقة، وبعضه يُقص ويُستبدل بقطعة مُدخلة، وبعضه يستوجب استبدال الجزء كله.\n\nثم حدد هل الإصلاح كبير (Major repair) أو صغير، وما البيانات التي ستعمل بها. المرجع الأول دليل الصيانة الإنشائي للصانع. وAC 43.13 بيانات مقبولة (Acceptable data) للإصلاحات الصغيرة. أما الإصلاح الكبير فيحتاج بيانات معتمدة (Approved data)، ويُوثق في نموذج FAA على Form 337 كما في E007. ويجوز في هذا النموذج أن يكون AC 43.13 نفسه بيانات معتمدة لإصلاح كبير بثلاثة شروط: أن يناسب المنتج، وأن ينطبق مباشرة على الإصلاح، وألا يخالف بيانات الصانع. وحينها يُذكر الفصل والصفحة والفقرة في الخانة 8 من Form 337. واختر المادة بالسبيكة وحالة المعالجة والسماكة التي تحددها البيانات، كما في E036."
+   "heading_en": "Before you cut or drill",
+   "text": "صنّف الضرر أولاً. بعضه مهمل يُترك أو يُنعّم ضمن حدود الدليل، وبعضه يُصلح برقعة فوق المنطقة، وبعضه يُقص ويُستبدل بقطعة مُدخلة، وبعضه يستوجب استبدال الجزء كله.\n\nثم حدد هل الإصلاح كبير (Major repair) أو صغير، وما البيانات التي ستعمل بها. المرجع الأول دليل الصيانة الإنشائي للصانع. وAC 43.13 بيانات مقبولة (Acceptable data) للإصلاحات الصغيرة. أما الإصلاح الكبير فيحتاج بيانات معتمدة (Approved data)، ويُوثق في نموذج FAA على Form 337 كما في E007. ويجوز في هذا النموذج أن يكون AC 43.13 نفسه بيانات معتمدة لإصلاح كبير بثلاثة شروط: أن يناسب المنتج، وأن ينطبق مباشرة على الإصلاح، وألا يخالف بيانات الصانع. وحينها يُذكر الفصل والصفحة والفقرة في الخانة 8 من Form 337. واختر المادة بالسبيكة وحالة المعالجة والسماكة التي تحددها البيانات، كما في E036.",
+   "text_en": "Classify the damage first. Some of it is negligible and is left alone or smoothed out within the manual's limits, some is repaired with a patch over the area, some is cut out and replaced with an insert, and some requires replacing the whole part.\n\nThen determine whether the repair is a major repair or a minor one, and what data you will work with. The first reference is the manufacturer's structural repair manual. AC 43.13 is acceptable data for minor repairs. A major repair, however, needs approved data and is documented, in the FAA model, on Form 337, as in E007. In this model, AC 43.13 itself may serve as approved data for a major repair under three conditions: it is appropriate to the product, it is directly applicable to the repair, and it is not contrary to the manufacturer's data. In that case the chapter, page and paragraph are entered in block 8 of Form 337. Choose the material by the alloy, temper and thickness that the data specify, as in E036."
   },
   {
    "type": "diagram",
    "diagram": "rivet_types",
-   "caption": "أنواع البرشام في الإصلاح: الرأس البارز والغاطس، والرأس المشكَّل بعد الدق، والبرشامة العمياء حيث لا يُوصل إلى الجهة الخلفية."
+   "caption": "أنواع البرشام في الإصلاح: الرأس البارز والغاطس، والرأس المشكَّل بعد الدق، والبرشامة العمياء حيث لا يُوصل إلى الجهة الخلفية.",
+   "caption_en": "Rivet types used in repairs: protruding and flush heads, the shop head formed when the rivet is driven, and the blind rivet where the back side cannot be reached."
   },
   {
    "type": "steps",
    "title": "تسلسل إصلاح برقعة",
+   "title_en": "Patch repair sequence",
    "items": [
     "نظّف المنطقة، وحدد امتداد الضرر كله، بما فيه ما تحت القشرة من أضلاع ومقويات.",
     "قص الجزء التالف إلى شكل منتظم بزوايا مدوّرة، وأوقف أي شق بثقب إيقاف الشق (Stop drilling, ATA 51) أو أزله بالقص.",
     "صمّم الرقعة أو لوح التقوية (Doubler, ATA 51) من البيانات: المادة والسماكة وعدد البرشام وقطره والمسافة من الحافة (Edge distance, ATA 20) وخطوة البرشمة (Rivet pitch, ATA 20). لا نذكر هنا القيم.",
-    "خطّط صفوف البرشام، وثبّت القطع بالمثبتات المؤقتة (Cleco, ATA 51)، واثقب ثقوباً دليلية ثم بالقطر النهائي.",
+    "خطّط صفوف البرشام، واثقب ثقوباً دليلية، وثبّت القطع بالمثبتات المؤقتة (Cleco, ATA 51) كلما ثقبت، ثم وسّع الثقوب إلى القطر النهائي.",
     "أزل النتوءات (Deburring) من حواف الثقوب، وأزل الرايش من بين الصفائح.",
     "للبرشام الغاطس: التخويش (Countersinking, ATA 51) في الصفيحة السميكة، أو التنقير (Dimpling, ATA 51) في الرقيقة، حسب المرجع.",
     "احمِ الأسطح المتلامسة بطلاء التحويل والطلاء الأساسي الذي يحدده الدليل.",
     "برشم بمطرقة البرشام وسندان البرشمة (Bucking bar, ATA 51)، ثم افحص كل رأس مشكَّل (Shop head, ATA 20).",
     "سجّل الإصلاح في سجل الصيانة، وبالنموذج المطلوب إن كان كبيراً."
+   ],
+   "items_en": [
+    "Clean the area and determine the full extent of the damage, including the ribs and stringers under the skin.",
+    "Cut out the damaged area to a regular shape with rounded corners, and stop any crack by stop drilling (ATA 51) or remove it by cutting.",
+    "Design the patch or doubler from the data: the material, the thickness, the number and diameter of the rivets, the edge distance (ATA 20) and the rivet pitch. We do not give the values here.",
+    "Lay out the rivet rows, drill pilot holes, hold the pieces with Cleco temporary fasteners as you drill, then enlarge the holes to the final diameter.",
+    "Deburr the edges of the holes, and remove the chips from between the sheets.",
+    "For flush rivets, use countersinking in the thick sheet or dimpling in the thin sheet, according to the reference.",
+    "Protect the faying surfaces with the conversion coating and primer the manual specifies.",
+    "Rivet with a rivet gun and a bucking bar, then inspect every shop head.",
+    "Record the repair in the maintenance record, and on the required form if it is a major repair."
    ]
   },
   {
    "type": "text",
    "heading": "تشكيل القطع",
-   "text": "إن احتاج الإصلاح زاوية أو قناة مثنية، فاحسب الشكل المسطح قبل القص. سماح الثني (Bend allowance, ATA 51) هو طول المعدن الذي يستهلكه الانحناء نفسه، ويعتمد على زاوية الثني ونصف قطره وسماكة المعدن. وأصغر نصف قطر للثني (Minimum bend radius, ATA 51) يحدده نوع السبيكة وحالتها وسماكتها؛ إن ثنيت أضيق منه تشقق المعدن على الحافة الخارجية، أحياناً دون أن يظهر الشق إلا لاحقاً. القيم في جداول المرجع."
+   "heading_en": "Forming the parts",
+   "text": "إن احتاج الإصلاح زاوية أو قناة مثنية، فاحسب الشكل المسطح قبل القص. سماح الثني (Bend allowance, ATA 51) هو طول المعدن الذي يستهلكه الانحناء نفسه، ويعتمد على زاوية الثني ونصف قطره وسماكة المعدن. وأصغر نصف قطر للثني (Minimum bend radius, ATA 51) يحدده نوع السبيكة وحالتها وسماكتها؛ إن ثنيت أضيق منه تشقق المعدن على الحافة الخارجية، أحياناً دون أن يظهر الشق إلا لاحقاً. القيم في جداول المرجع.",
+   "text_en": "If the repair needs a bent angle or channel, calculate the flat pattern before cutting. Bend allowance is the length of metal consumed by the bend itself, and it depends on the bend angle, the bend radius and the metal thickness. The minimum bend radius is set by the type of alloy, its temper and its thickness; if you bend tighter than that, the metal cracks on the outside edge, sometimes without the crack showing until later. The values are in the reference tables."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: القشرة والأضلاع والمقويات الطولية التي يمر بها مسار الحمل حول أي رقعة",
-   "parts": ["wing_skin", "wing_rib", "stringer", "fuselage"],
+   "label_en": "Show on the aircraft: the skin, ribs and stringers through which the load path runs around any patch",
+   "parts": [
+    "wing_skin",
+    "wing_rib",
+    "stringer",
+    "fuselage"
+   ],
    "mode": "xray"
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "قبل الثقب",
-   "text": "ارتدِ واقي العينين والأذنين، واعرف ما خلف الصفيحة من أسلاك وخطوط وقود وكابلات قبل أن تثقب. لا تعمل في منطقة خزان الوقود قبل تفريغه وتهويته. وأي إصلاح في هيكل أساسي لا يُعاد إلى الخدمة إلا ببيانات صحيحة وفحص من شخص مؤهل. هذا الدرس للاستخدام التعليمي فقط."
+   "title_en": "Before drilling",
+   "text": "ارتدِ واقي العينين والأذنين، واعرف ما خلف الصفيحة من أسلاك وخطوط وقود وكابلات قبل أن تثقب. لا تعمل في منطقة خزان الوقود قبل تفريغه وتهويته. وأي إصلاح في هيكل أساسي لا يُعاد إلى الخدمة إلا ببيانات صحيحة وفحص من شخص مؤهل. هذا الدرس للاستخدام التعليمي فقط.",
+   "text_en": "Wear eye and ear protection, and know what is behind the sheet, such as wires, fuel lines and cables, before you drill. Do not work in the fuel tank area before it has been defueled and ventilated. No repair to primary structure is returned to service without correct data and an inspection by a qualified person. This lesson is for educational use only."
   },
   {
    "type": "check",
    "q_ar": "صنعت رقعة أسمك بكثير من القشرة الأصلية «للاحتياط» وبرشمتها بصفوف كثيرة متقاربة. لماذا قد يكون ذلك خطأً؟",
-   "a_ar": "الإصلاح الأصلب بكثير يركّز الإجهاد عند حوافه، والبرشام الزائد المتقارب يضعف الصفيحة بين الثقوب ويزيد الوزن. الإصلاح الصحيح يعيد المتانة الأصلية حسب البيانات، لا أكثر بكثير."
+   "q_en": "You made a patch much thicker than the original skin “to be safe” and riveted it with many closely spaced rows. Why might this be a mistake?",
+   "a_ar": "الإصلاح الأصلب بكثير يركّز الإجهاد عند حوافه، والبرشام الزائد المتقارب يضعف الصفيحة بين الثقوب ويزيد الوزن. الإصلاح الصحيح يعيد المتانة الأصلية حسب البيانات، لا أكثر بكثير.",
+   "a_en": "A much stiffer repair concentrates stress at its edges, and excessive, closely spaced rivets weaken the sheet between the holes and add weight. A correct repair restores the original strength according to the data, not much more."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: البدء بالقص قبل تحديد امتداد الضرر والبيانات.\n\nثانياً: ترك زوايا حادة في القص، أو ترك طرف شق دون إيقاف.\n\nثالثاً: نسيان إزالة النتوءات وحماية الأسطح المتلامسة.\n\nرابعاً: ثني المعدن أضيق من نصف القطر المسموح."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: البدء بالقص قبل تحديد امتداد الضرر والبيانات.\n\nثانياً: ترك زوايا حادة في القص، أو ترك طرف شق دون إيقاف.\n\nثالثاً: نسيان إزالة النتوءات وحماية الأسطح المتلامسة.\n\nرابعاً: ثني المعدن أضيق من نصف القطر المسموح.",
+   "text_en": "First: starting to cut before determining the extent of the damage and the data.\n\nSecond: leaving sharp corners in the cutout, or leaving the end of a crack unstopped.\n\nThird: forgetting to deburr and to protect the faying surfaces.\n\nFourth: bending the metal tighter than the allowed radius."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "الإصلاح المعدني يعيد المتانة والشكل بأقل وزن ويحمي من التآكل. صنّف الضرر، واختر البيانات ونوع الإصلاح قبل أن تقص، ثم اتبع التسلسل: قص منتظم، ورقعة مصممة، وثقب وإزالة نتوءات، وحماية، وبرشمة، وفحص، وتسجيل. والقيم كلها من دليل الصانع أو AC 43.13."
+   "heading_en": "Summary",
+   "text": "الإصلاح المعدني يعيد المتانة والشكل بأقل وزن ويحمي من التآكل. صنّف الضرر، واختر البيانات ونوع الإصلاح قبل أن تقص، ثم اتبع التسلسل: قص منتظم، ورقعة مصممة، وثقب وإزالة نتوءات، وحماية، وبرشمة، وفحص، وتسجيل. والقيم كلها من دليل الصانع أو AC 43.13.",
+   "text_en": "A metal repair restores strength and shape with the least weight and protects against corrosion. Classify the damage, and choose the data and the type of repair before you cut, then follow the sequence: a regular cutout, a designed patch, drilling and deburring, protection, riveting, inspection and recording. All the values come from the manufacturer's manual or AC 43.13."
   }
  ],
  "key_terms": [
@@ -106,68 +150,119 @@
   "form_337"
  ],
  "facts_used": [],
- "parts": ["wing_skin", "wing_rib", "stringer", "fuselage"],
+ "parts": [
+  "wing_skin",
+  "wing_rib",
+  "stringer",
+  "fuselage"
+ ],
  "cockpit": [],
  "quiz": [
   {
    "q_ar": "أي مما يلي ليس من أهداف الإصلاح المعدني؟",
+   "q_en": "Which of the following is not a goal of a metal repair?",
    "choices_ar": [
     "إعادة المتانة الأصلية للجزء",
     "المحافظة على الشكل الانسيابي",
     "جعل الإصلاح أصلب بكثير من الأصل للاحتياط",
     "الحماية من التآكل"
    ],
+   "choices_en": [
+    "Restoring the original strength of the part",
+    "Keeping the aerodynamic shape",
+    "Making the repair much stiffer than the original, to be safe",
+    "Protection against corrosion"
+   ],
    "answer": 2,
-   "explain_ar": "الإصلاح الأصلب بكثير ينقل تركيز الإجهاد إلى حوافه ويزيد الوزن. الهدف إعادة المتانة الأصلية مع الشكل والوزن والحماية."
+   "explain_ar": "الإصلاح الأصلب بكثير ينقل تركيز الإجهاد إلى حوافه ويزيد الوزن. الهدف إعادة المتانة الأصلية مع الشكل والوزن والحماية.",
+   "explain_en": "A much stiffer repair moves the stress concentration to its edges and adds weight. The goal is to restore the original strength, together with shape, weight and protection."
   },
   {
    "q_ar": "لماذا تُدوَّر زوايا القطع عند إزالة الجزء التالف من القشرة؟",
+   "q_en": "Why are the corners of the cutout rounded when removing the damaged part of the skin?",
    "choices_ar": [
     "لأن الزوايا الحادة تركّز الإجهاد ويبدأ منها الشق",
     "لتسهيل الطلاء بعد الإصلاح",
     "لتقليل عدد البرشام المطلوب",
     "لأن المقص لا يقطع زوايا حادة"
    ],
+   "choices_en": [
+    "Because sharp corners concentrate stress and cracks start from them",
+    "To make painting easier after the repair",
+    "To reduce the number of rivets required",
+    "Because snips cannot cut sharp corners"
+   ],
    "answer": 0,
-   "explain_ar": "الزاوية الحادة نقطة تركيز إجهاد، ومنها يبدأ شق التعب المعدني. لذلك تُدوَّر الزوايا في القص كما تُدوَّر في فتحات التصميم."
+   "explain_ar": "الزاوية الحادة نقطة تركيز إجهاد، ومنها يبدأ شق التعب المعدني. لذلك تُدوَّر الزوايا في القص كما تُدوَّر في فتحات التصميم.",
+   "explain_en": "A sharp corner is a point of stress concentration, and a fatigue crack starts from it. That is why corners are rounded in a cutout, just as they are rounded in openings in the design."
   },
   {
    "q_ar": "صفيحة رقيقة جداً تحتاج برشاماً غاطساً. ما الطريقة المناسبة عادة حسب المراجع؟",
+   "q_en": "A very thin sheet needs flush rivets. What is the usual appropriate method according to the references?",
    "choices_ar": [
     "تخويش عميق في الصفيحة الرقيقة نفسها",
     "التنقير، أي تشكيل الصفيحة حول رأس البرشامة",
     "استعمال برشام بارز بدل الغاطس في كل الحالات",
     "لصق رأس البرشامة بلاصق"
    ],
+   "choices_en": [
+    "Deep countersinking in the thin sheet itself",
+    "Dimpling, that is, forming the sheet around the rivet head",
+    "Using protruding-head rivets instead of flush rivets in every case",
+    "Gluing the rivet head with adhesive"
+   ],
    "answer": 1,
-   "explain_ar": "التخويش في صفيحة رقيقة يزيل معظم سماكتها ويترك حافة كالسكين حول الثقب، فتضعف. التنقير يشكّل الصفيحة نفسها لتستقبل الرأس."
+   "explain_ar": "التخويش في صفيحة رقيقة يزيل معظم سماكتها ويترك حافة كالسكين حول الثقب، فتضعف. التنقير يشكّل الصفيحة نفسها لتستقبل الرأس.",
+   "explain_en": "Countersinking a thin sheet removes most of its thickness and leaves a knife edge around the hole, so it weakens. Dimpling forms the sheet itself to receive the head."
   },
   {
    "q_ar": "ثنيت زاوية في سبيكة معالجة حرارياً بنصف قطر أصغر من المسموح. ما المتوقع؟",
+   "q_en": "You bent an angle in a heat-treated alloy with a radius smaller than allowed. What is to be expected?",
    "choices_ar": [
     "يصبح المعدن أقوى عند الثني",
     "لا يتغير شيء ما دام الشكل صحيحاً",
     "يتغير لون الطلاء فقط",
     "قد يتشقق المعدن على الحافة الخارجية للثني، أحياناً دون أن يظهر فوراً"
    ],
+   "choices_en": [
+    "The metal becomes stronger at the bend",
+    "Nothing changes as long as the shape is correct",
+    "Only the color of the paint changes",
+    "The metal may crack on the outside edge of the bend, sometimes without it showing immediately"
+   ],
    "answer": 3,
-   "explain_ar": "الحافة الخارجية للثني تُشد أكثر كلما ضاق نصف القطر. تحت الحد المسموح تتشقق، وقد يكون الشق دقيقاً لا يظهر إلا لاحقاً تحت الأحمال."
+   "explain_ar": "الحافة الخارجية للثني تُشد أكثر كلما ضاق نصف القطر. تحت الحد المسموح تتشقق، وقد يكون الشق دقيقاً لا يظهر إلا لاحقاً تحت الأحمال.",
+   "explain_en": "The outside edge of the bend is stretched more as the radius gets tighter. Below the allowed limit it cracks, and the crack may be fine and show only later under load."
   },
   {
    "q_ar": "إصلاح في قشرة جسم الطائرة صُنّف إصلاحاً كبيراً. ما الصحيح في نموذج FAA؟",
+   "q_en": "A repair to the fuselage skin has been classified as a major repair. What is correct in the FAA model?",
    "choices_ar": [
     "يكفي AC 43.13 دائماً دون أي شروط",
     "يحتاج بيانات معتمدة ويُوثق على Form 337",
     "لا يحتاج أي تسجيل",
     "يُسجَّل في دفتر الطيار فقط"
    ],
+   "choices_en": [
+    "AC 43.13 is always enough, without any conditions",
+    "It needs approved data and is documented on Form 337",
+    "It does not need any record",
+    "It is recorded in the pilot logbook only"
+   ],
    "answer": 1,
-   "explain_ar": "الإصلاح الكبير يحتاج بيانات معتمدة ويُوثق على Form 337 مع السجل. ويصلح AC 43.13 بيانات معتمدة له فقط إذا ناسب المنتج وانطبق مباشرة على الإصلاح ولم يخالف بيانات الصانع، ويُذكر حينها في الخانة 8، لا في كل حالة دون شروط."
+   "explain_ar": "الإصلاح الكبير يحتاج بيانات معتمدة ويُوثق على Form 337 مع السجل. ويصلح AC 43.13 بيانات معتمدة له فقط إذا ناسب المنتج وانطبق مباشرة على الإصلاح ولم يخالف بيانات الصانع، ويُذكر حينها في الخانة 8، لا في كل حالة دون شروط.",
+   "explain_en": "A major repair needs approved data and is documented on Form 337 along with the record entry. AC 43.13 serves as approved data for it only if it is appropriate to the product, directly applicable to the repair and not contrary to the manufacturer's data, and it is then cited in block 8; it does not apply in every case without conditions."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 4"},
-  {"id": "AC43.13", "loc": "Chapter 4"}
+  {
+   "id": "AF",
+   "loc": "Chapter 4"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 4"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

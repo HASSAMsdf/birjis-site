@@ -6,7 +6,12 @@
  "order": 93,
  "title_ar": "الإنارة",
  "title_en": "Lighting (ATA 33)",
- "ata": ["33", "33-10", "33-20", "33-40"],
+ "ata": [
+  "33",
+  "33-10",
+  "33-20",
+  "33-40"
+ ],
  "level": "intermediate",
  "duration_min": 13,
  "objectives_ar": [
@@ -15,48 +20,76 @@
   "أن يميّز تقنيات المصابيح، المتوهجة والوامضة عالية الجهد والثنائيات الباعثة للضوء، وما يغيّره كل منها في الصيانة.",
   "أن يطبّق فحصاً وتشخيصاً منظماً لضوء لا يعمل، مع احتياطات السلامة."
  ],
+ "objectives_en": [
+  "Identify the exterior lights of the 172S, their locations, their colors and the purpose of each, as well as the interior lighting and its dimmer controls.",
+  "Link the lights to the equipment required by the operating rules, and know the effect of an inoperative light on the kind of flight.",
+  "Distinguish the lamp technologies, incandescent, high-voltage strobe and light-emitting diode, and what each changes in maintenance.",
+  "Apply a systematic inspection and troubleshooting of a light that does not work, with the safety precautions."
+ ],
  "summary_ar": "الإنارة في سيسنا 172S لمهندس الصيانة: أضواء الموقع ومنع التصادم والهبوط والتدرج، والإضاءة الداخلية والتعتيم، وعلاقتها بالمعدات المطلوبة ليلاً، وتقنيات المصابيح، وفحص الأضواء وتشخيص أعطالها بأمان.",
+ "summary_en": "Lighting on the Cessna 172S for the maintenance engineer: the position, anticollision, landing and taxi lights, the interior lighting and dimming, how they relate to the equipment required at night, lamp technologies, and inspecting the lights and troubleshooting their faults safely.",
  "body": [
   {
    "type": "text",
    "heading": "لماذا يهم؟",
-   "text": "قبل الغروب بقليل يجهّز طالب طائرته لرحلة ليلية، فيلاحظ في الفحص الخارجي أن ضوء الطرف الأيمن لا يضيء. يبدو العطل صغيراً، لكنه في نموذج FAA يمنع الرحلة الليلية حتى يُصلح. الأضواء تجعل الطائرة مرئية وتخبر الآخرين باتجاهها، وتضيء المدرج للطيار، وتضيء أجهزته في الظلام. وأضواء الأطراف والذيل في أكثر أماكن الطائرة تعرضاً للاهتزاز والرطوبة والصدمات، فأعطالها شائعة. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في الفصل التاسع، ودليل المعلومات IM، وقواعد Part 91، بكلماتنا."
+   "heading_en": "Why does it matter?",
+   "text": "قبل الغروب بقليل يجهّز طالب طائرته لرحلة ليلية، فيلاحظ في الفحص الخارجي أن ضوء الطرف الأيمن لا يضيء. يبدو العطل صغيراً، لكنه في نموذج FAA يمنع الرحلة الليلية حتى يُصلح. الأضواء تجعل الطائرة مرئية وتخبر الآخرين باتجاهها، وتضيء المدرج للطيار، وتضيء أجهزته في الظلام. وأضواء الأطراف والذيل في أكثر أماكن الطائرة تعرضاً للاهتزاز والرطوبة والصدمات، فأعطالها شائعة. نعتمد كتاب فنيي صيانة هيكل الطائرة (AF) في الفصل التاسع، ودليل المعلومات IM، وقواعد Part 91، بكلماتنا.",
+   "text_en": "Shortly before sunset, a student prepares the airplane for a night flight and notices during the exterior inspection that the right wingtip light does not come on. The fault looks small, but under the FAA model it prevents the night flight until it is fixed. The lights make the airplane visible and tell others its direction, light up the runway for the pilot, and light the instruments in the dark. The wingtip and tail lights are in the places on the airplane most exposed to vibration, moisture and impact, so their faults are common. We rely on the Aviation Maintenance Technician Handbook—Airframe (AF), Chapter Nine, the Information Manual (IM), and the Part 91 rules, in our own words."
   },
   {
    "type": "text",
    "heading": "الأضواء الخارجية",
-   "text": "أضواء الموقع (Position lights, ATA 33): أحمر على طرف الجناح الأيسر، وأخضر على طرف الجناح الأيمن، وأبيض في مؤخرة الطائرة. غايتها أن يعرف من يراها ليلاً اتجاه حركتك بالنسبة إليه: إن رأى الأخضر على يساره والأحمر على يمينه فأنت قادم نحوه.\n\nأضواء منع التصادم (Anticollision lights, ATA 33): المنارة الوامضة (Beacon light) الحمراء في أعلى المثبت العمودي، وضوءا الوميض (Strobe light) الأبيضان في طرفي الجناحين. غايتها لفت النظر من بعيد، ليلاً ونهاراً.\n\nضوء الهبوط (Landing light, ATA 33) وضوء التدرج (Taxi light, ATA 33) يضيئان المدرج وطريق التدرج أمام الطائرة، وهما في الحافة الأمامية للجناح الأيسر في 172S. وفي طائرات {{fact:cockpit.light_switch_since}} وما بعدها مفتاح ثلاثي LAND/RECOG-TAXI/OFF، ويُفهم أن وضعه الأوسط يشغّل ضوء التدرج وضوء التعرف (Recognition light, ATA 33) الذي يجعل الطائرة أوضح للآخرين قرب المطار."
+   "heading_en": "Exterior lights",
+   "text": "أضواء الموقع (Position lights, ATA 33): أحمر على طرف الجناح الأيسر، وأخضر على طرف الجناح الأيمن، وأبيض في مؤخرة الطائرة. غايتها أن يعرف من يراها ليلاً اتجاه حركتك بالنسبة إليه: إن رأى الأخضر على يساره والأحمر على يمينه فأنت قادم نحوه.\n\nأضواء منع التصادم (Anticollision lights, ATA 33): المنارة الوامضة (Beacon light) الحمراء في أعلى المثبت العمودي، وضوءا الوميض (Strobe light) الأبيضان في طرفي الجناحين. غايتها لفت النظر من بعيد، ليلاً ونهاراً.\n\nضوء الهبوط (Landing light, ATA 33) وضوء التدرج (Taxi light, ATA 33) يضيئان المدرج وطريق التدرج أمام الطائرة، وهما في الحافة الأمامية للجناح الأيسر في 172S. وفي طائرات {{fact:cockpit.light_switch_since}} وما بعدها مفتاح ثلاثي LAND/RECOG-TAXI/OFF، ويُفهم أن وضعه الأوسط يشغّل ضوء التدرج وضوء التعرف (Recognition light, ATA 33) الذي يجعل الطائرة أوضح للآخرين قرب المطار.",
+   "text_en": "Position lights: red on the left wingtip, green on the right wingtip, and white at the tail of the airplane. Their purpose is to let anyone who sees them at night know your direction of travel relative to them: if they see the green on their left and the red on their right, you are coming toward them.\n\nAnticollision lights: the red beacon light on top of the vertical stabilizer, and the two white strobe lights on the wingtips. Their purpose is to catch the eye from far away, by night and by day.\n\nThe landing light and the taxi light light up the runway and the taxiway ahead of the airplane, and on the 172S they are in the leading edge of the left wing. Airplanes from {{fact:cockpit.light_switch_since}} on have a three-position LAND/RECOG-TAXI/OFF switch, and its middle position is understood to turn on the taxi light and the recognition light, which makes the airplane easier for others to see near the airport."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: طرفا الجناحين بأضواء الموقع والوميض، والمثبت العمودي بالمنارة، والجناح بأضواء الهبوط والتدرج",
-   "parts": ["wingtip", "vertical_stabilizer", "wing"],
+   "label_en": "Show on the airplane: the wingtips with the position and strobe lights, the vertical stabilizer with the beacon, and the wing with the landing and taxi lights",
+   "parts": [
+    "wingtip",
+    "vertical_stabilizer",
+    "wing"
+   ],
    "mode": "focus"
   },
   {
    "type": "text",
    "heading": "الإضاءة الداخلية",
-   "text": "في القمرة إضاءة للوحة والأجهزة، وللمنصة وواقي الوهج، وضوء علوي عام للمقصورة، ومصباح صغير للخرائط. وفي لوحة G1000 NXi لوحة تعتيم بمقابض تضبط سطوع الشاشات واللوحة والإضاءة العامة، وفي اللوحة التناظرية مقابض تعتيم مماثلة. الغاية أن يرى الطيار أجهزته ليلاً بأقل سطوع يكفي، حفاظاً على رؤيته الليلية وتقليلاً للانعكاس على الزجاج. ومقبض تعتيم لا يغيّر شيئاً، أو إضاءة تومض مع الاهتزاز، عيب يُسجَّل ويُصلح كأي عيب آخر."
+   "heading_en": "Interior lighting",
+   "text": "في القمرة إضاءة للوحة والأجهزة، وللمنصة وواقي الوهج، وضوء علوي عام للمقصورة، ومصباح صغير للخرائط. وفي لوحة G1000 NXi لوحة تعتيم بمقابض تضبط سطوع الشاشات واللوحة والإضاءة العامة، وفي اللوحة التناظرية مقابض تعتيم مماثلة. الغاية أن يرى الطيار أجهزته ليلاً بأقل سطوع يكفي، حفاظاً على رؤيته الليلية وتقليلاً للانعكاس على الزجاج. ومقبض تعتيم لا يغيّر شيئاً، أو إضاءة تومض مع الاهتزاز، عيب يُسجَّل ويُصلح كأي عيب آخر.",
+   "text_en": "The cockpit has lighting for the panel and the instruments, for the pedestal and the glareshield, a general overhead cabin light, and a small map light. The G1000 NXi panel has a dimming panel with knobs that set the brightness of the displays, the panel and the general lighting, and the analog panel has similar dimmer knobs. The aim is for the pilot to see the instruments at night with the least brightness that is enough, to protect night vision and reduce reflections on the windshield. A dimmer knob that changes nothing, or lighting that flickers with vibration, is a discrepancy that is recorded and fixed like any other."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفاتيح الأضواء ولوحة التعتيم ومقبض مصباح الخرائط",
+   "label_en": "Show in the cockpit: the light switches, the dimming panel and the map light knob",
    "panel": "nxi",
-   "hotspots": ["electrical_switches", "dimming_panel", "chart_light_dimmer"]
+   "hotspots": [
+    "electrical_switches",
+    "dimming_panel",
+    "chart_light_dimmer"
+   ]
   },
   {
    "type": "text",
    "heading": "ما الذي تطلبه القواعد؟",
-   "text": "في نموذج FAA تطلب قواعد Part 91 للطيار بالرؤية ليلاً، فوق معدات النهار: أضواء موقع معتمدة، ونظام أضواء منع تصادم معتمداً، ومصدراً كافياً للطاقة الكهربائية، ومصهرات احتياطية إن كانت الطائرة تستعمل مصهرات، وضوء هبوط إن كانت الرحلة بأجر. وتطلب أضواء منع التصادم نهاراً أيضاً للطائرات الصغيرة التي صدرت شهادتها بعد تاريخ تحدده اللائحة، ومنها 172S. وتطلب قاعدة أخرى تشغيل أضواء الموقع بين الغروب والشروق، وتشغيل أضواء منع التصادم ما دامت مركّبة، إلا إن قرر قائد الطائرة إطفاءها للسلامة، كما في السحب حيث ينعكس الوميض.\n\nلذلك يسأل المهندس عن الضوء المعطل: هل هو مطلوب لنوع التشغيل؟ والجواب من القواعد وقائمة المعدات في الدليل كما في الدرس P004. وأنظمة سلطة الطيران المدني العراقية قد تختلف."
+   "heading_en": "What do the rules require?",
+   "text": "في نموذج FAA تطلب قواعد Part 91 للطيار بالرؤية ليلاً، فوق معدات النهار: أضواء موقع معتمدة، ونظام أضواء منع تصادم معتمداً، ومصدراً كافياً للطاقة الكهربائية، ومصهرات احتياطية إن كانت الطائرة تستعمل مصهرات، وضوء هبوط إن كانت الرحلة بأجر. وتطلب أضواء منع التصادم نهاراً أيضاً للطائرات الصغيرة التي صدرت شهادتها بعد تاريخ تحدده اللائحة، ومنها 172S. وتطلب قاعدة أخرى تشغيل أضواء الموقع بين الغروب والشروق، وتشغيل أضواء منع التصادم ما دامت مركّبة، إلا إن قرر قائد الطائرة إطفاءها للسلامة، كما في السحب حيث ينعكس الوميض.\n\nلذلك يسأل المهندس عن الضوء المعطل: هل هو مطلوب لنوع التشغيل؟ والجواب من القواعد وقائمة المعدات في الدليل كما في الدرس P004. وأنظمة سلطة الطيران المدني العراقية قد تختلف.",
+   "text_en": "Under the FAA model, the Part 91 rules require, for VFR flight at night and in addition to the day equipment: approved position lights, an approved anticollision light system, an adequate source of electrical power, spare fuses if the airplane uses fuses, and a landing light if the flight is for hire. They also require anticollision lights by day for small airplanes certificated after a date set by the regulation, the 172S among them. Another rule requires the position lights to be on between sunset and sunrise, and the anticollision lights to be on whenever they are installed, unless the pilot in command decides to turn them off for safety, as in clouds where the flashes reflect back.\n\nSo the engineer asks about an inoperative light: is it required for the kind of operation? The answer comes from the rules and from the equipment list in the manual, as in lesson P004. Iraqi Civil Aviation Authority regulations may differ."
   },
   {
    "type": "text",
    "heading": "تقنيات المصابيح",
-   "text": "المصباح المتوهج أو الهالوجيني يحترق خيطه مع الاهتزاز والزمن، ويُستبدل وحده بالنوع الذي يحدده كتالوج القطع. ومصباح الهبوط الهالوجيني يسخن كثيراً، فلا يُترك مضاءً طويلاً على الأرض بلا هواء يبرده.\n\nأضواء الوميض الأقدم تعمل بمزود طاقة الوميض (Strobe power supply, ATA 33) الذي يشحن مكثفاً إلى جهد عالٍ جداً ثم يفرغه في المصباح، فيبقى الجهد الخطر في المكثف بعد إطفاء المفتاح مدة.\n\nأما الثنائي الباعث للضوء (LED, ATA 33) فيعيش طويلاً ويسحب تياراً أقل، لكنه غالباً وحدة كاملة تُستبدل معاً. واستبدال مصباح أصلي بآخر من نوع مختلف ليس تبديل مصباح عادياً: شدة الضوء ولونه وزوايا تغطيته من متطلبات شهادة النوع، وبعض دوائر تشغيل الثنائيات تولّد تداخلاً يُسمع في الراديو. لذلك يحتاج بيانات معتمدة أو مقبولة للطائرة."
+   "heading_en": "Lamp technologies",
+   "text": "المصباح المتوهج أو الهالوجيني يحترق خيطه مع الاهتزاز والزمن، ويُستبدل وحده بالنوع الذي يحدده كتالوج القطع. ومصباح الهبوط الهالوجيني يسخن كثيراً، فلا يُترك مضاءً طويلاً على الأرض بلا هواء يبرده.\n\nأضواء الوميض الأقدم تعمل بمزود طاقة الوميض (Strobe power supply, ATA 33) الذي يشحن مكثفاً إلى جهد عالٍ جداً ثم يفرغه في المصباح، فيبقى الجهد الخطر في المكثف بعد إطفاء المفتاح مدة.\n\nأما الثنائي الباعث للضوء (LED, ATA 33) فيعيش طويلاً ويسحب تياراً أقل، لكنه غالباً وحدة كاملة تُستبدل معاً. واستبدال مصباح أصلي بآخر من نوع مختلف ليس تبديل مصباح عادياً: شدة الضوء ولونه وزوايا تغطيته من متطلبات شهادة النوع، وبعض دوائر تشغيل الثنائيات تولّد تداخلاً يُسمع في الراديو. لذلك يحتاج بيانات معتمدة أو مقبولة للطائرة.",
+   "text_en": "The filament of an incandescent or halogen lamp burns out with vibration and age, and the lamp alone is replaced with the type specified in the parts catalog. The halogen landing lamp gets very hot, so it is not left on for long on the ground without airflow to cool it.\n\nOlder strobe lights work with a strobe power supply that charges a capacitor to a very high voltage and then discharges it into the lamp, so the dangerous voltage stays in the capacitor for some time after the switch is turned off.\n\nA light-emitting diode (LED) light, on the other hand, lasts a long time and draws less current, but it is usually a complete unit that is replaced as a whole. Replacing an original lamp with a different type is not an ordinary lamp change: light intensity, color and coverage angles are type certification requirements, and some LED driver circuits produce interference that can be heard on the radio. So it needs approved or acceptable data for the airplane."
   },
   {
    "type": "steps",
    "title": "فحص الأضواء وتشخيصها",
+   "title_en": "Inspecting and troubleshooting the lights",
    "items": [
     "شغّل كل ضوء خارجي وداخلي، وكل مقبض تعتيم، وتأكد من عمله ولونه، ولا تترك ضوء الهبوط مضاءً طويلاً على الأرض.",
     "افحص العدسات: الشقوق والتشقق الشعري والرطوبة داخلها واللون الصحيح، ونظافتها.",
@@ -64,93 +97,195 @@
     "ضوء واحد لا يعمل: المصباح أو الوحدة، ثم الموصل والأرضي المحلي، فالأرضي الضعيف يعطي ضوءاً خافتاً أو متقطعاً.",
     "كل أضواء الدائرة لا تعمل: القاطع والمفتاح وسلك التغذية، ثم المزود إن وُجد.",
     "تتبع الأسلاك في الجناح والذيل بحثاً عن الاحتكاك عند الأضلاع، كما في E092، وسجّل ما أصلحت."
+   ],
+   "items_en": [
+    "Operate every exterior and interior light and every dimmer knob, and confirm that each works and shows the correct color; do not leave the landing light on for long on the ground.",
+    "Inspect the lenses: cracks, crazing, moisture inside, the correct color, and cleanliness.",
+    "Inspect the mounting of the units on the wingtips and the vertical stabilizer, their gaskets, and cracks around the screws in nonmetallic tips.",
+    "One light does not work: the lamp or the unit, then the connector and the local ground, because a weak ground gives a dim or intermittent light.",
+    "None of the lights on the circuit work: the circuit breaker, the switch and the feed wire, then the power supply if there is one.",
+    "Trace the wiring in the wing and the tail for chafing at the ribs, as in E092, and record what you repaired."
    ]
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "جهد عالٍ وحرارة وارتفاع",
-   "text": "قبل لمس وحدة وميض أو مزودها أطفئ الطاقة وانتظر المدة التي يحددها صانعها لتفريغ المكثف، فالصدمة قد تكون خطيرة. ومصباح الهبوط الذي أُطفئ للتو يحرق الأصابع. ولا تنظر مباشرة إلى الوميض من قرب. والمنارة في أعلى المثبت العمودي تحتاج سلماً ثابتاً، لا الوقوف على الذيل أو الجناح."
+   "title_en": "High voltage, heat and height",
+   "text": "قبل لمس وحدة وميض أو مزودها أطفئ الطاقة وانتظر المدة التي يحددها صانعها لتفريغ المكثف، فالصدمة قد تكون خطيرة. ومصباح الهبوط الذي أُطفئ للتو يحرق الأصابع. ولا تنظر مباشرة إلى الوميض من قرب. والمنارة في أعلى المثبت العمودي تحتاج سلماً ثابتاً، لا الوقوف على الذيل أو الجناح.",
+   "text_en": "Before touching a strobe unit or its power supply, turn off the power and wait the time its manufacturer specifies for the capacitor to discharge, because the shock can be dangerous. A landing lamp that was just turned off burns fingers. Do not look directly into the strobe from close up. To reach the beacon on top of the vertical stabilizer, use a stable ladder; do not stand on the tail or the wing."
   },
   {
    "type": "check",
    "q_ar": "ضوء الموقع الأيسر خافت ويومض مع اهتزاز الجناح، والمصباح جديد. ما المرشح الأول؟",
-   "a_ar": "توصيلة الأرضي أو الموصل في طرف الجناح: وصلة متآكلة أو مرتخية تضيف مقاومة فتخفت الإضاءة وتنقطع مع الاهتزاز. نظّفها وأحكمها حسب الدليل، وافحص السلك عند مروره في الطرف."
+   "q_en": "The left position light is dim and flickers when the wing vibrates, and the lamp is new. What is the first suspect?",
+   "a_ar": "توصيلة الأرضي أو الموصل في طرف الجناح: وصلة متآكلة أو مرتخية تضيف مقاومة فتخفت الإضاءة وتنقطع مع الاهتزاز. نظّفها وأحكمها حسب الدليل، وافحص السلك عند مروره في الطرف.",
+   "a_en": "The ground connection or the connector at the wingtip: a corroded or loose connection adds resistance, so the light dims and cuts out with vibration. Clean it and tighten it according to the manual, and inspect the wire where it runs through the tip."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "أضواء الموقع تُظهر اتجاه الطائرة، وأضواء منع التصادم تلفت النظر، وضوءا الهبوط والتدرج للطيار، والإضاءة الداخلية بتعتيمها لحفظ الرؤية الليلية. بعض الأضواء مطلوب لنوع التشغيل، فالضوء المعطل قد يمنع رحلة. افحص العدسات والتثبيت والأسلاك والأرضي، واحذر جهد الوميض وحرارة مصباح الهبوط، ولا تغيّر نوع مصباح دون بيانات للطائرة."
+   "heading_en": "Summary",
+   "text": "أضواء الموقع تُظهر اتجاه الطائرة، وأضواء منع التصادم تلفت النظر، وضوءا الهبوط والتدرج للطيار، والإضاءة الداخلية بتعتيمها لحفظ الرؤية الليلية. بعض الأضواء مطلوب لنوع التشغيل، فالضوء المعطل قد يمنع رحلة. افحص العدسات والتثبيت والأسلاك والأرضي، واحذر جهد الوميض وحرارة مصباح الهبوط، ولا تغيّر نوع مصباح دون بيانات للطائرة.",
+   "text_en": "Position lights show the airplane's direction, anticollision lights catch the eye, the landing and taxi lights are for the pilot, and the interior lighting with its dimming protects night vision. Some lights are required for the kind of operation, so an inoperative light may prevent a flight. Inspect the lenses, the mounting, the wiring and the grounds, beware of strobe voltage and landing lamp heat, and do not change a lamp type without data for the airplane."
   }
  ],
- "key_terms": ["position_lights", "anticollision_lights", "beacon_light", "strobe_light", "landing_light", "taxi_light", "recognition_light", "strobe_power_supply", "led_light", "inoperative_equipment", "koel", "grounding"],
- "facts_used": ["cockpit.light_switch_since"],
- "parts": ["wingtip", "vertical_stabilizer", "wing", "battery", "power_distribution_jbox", "master_avionics_switches"],
- "cockpit": ["electrical_switches", "dimming_panel", "chart_light_dimmer", "light_switches_breakers", "dimmers", "cb_bus1", "cb_bus2"],
+ "key_terms": [
+  "position_lights",
+  "anticollision_lights",
+  "beacon_light",
+  "strobe_light",
+  "landing_light",
+  "taxi_light",
+  "recognition_light",
+  "strobe_power_supply",
+  "led_light",
+  "inoperative_equipment",
+  "koel",
+  "grounding"
+ ],
+ "facts_used": [
+  "cockpit.light_switch_since"
+ ],
+ "parts": [
+  "wingtip",
+  "vertical_stabilizer",
+  "wing",
+  "battery",
+  "power_distribution_jbox",
+  "master_avionics_switches"
+ ],
+ "cockpit": [
+  "electrical_switches",
+  "dimming_panel",
+  "chart_light_dimmer",
+  "light_switches_breakers",
+  "dimmers",
+  "cb_bus1",
+  "cb_bus2"
+ ],
  "quiz": [
   {
    "q_ar": "ما ألوان أضواء الموقع ومواضعها في 172S؟",
+   "q_en": "What are the colors and locations of the position lights on the 172S?",
    "choices_ar": [
     "أخضر على الطرف الأيسر وأحمر على الأيمن وأبيض في الذيل",
     "أحمر على طرف الجناح الأيسر وأخضر على الأيمن وأبيض في مؤخرة الطائرة",
     "أبيض على الطرفين وأحمر في الذيل",
     "أحمر في أعلى المثبت العمودي فقط"
    ],
+   "choices_en": [
+    "Green on the left tip, red on the right, and white on the tail",
+    "Red on the left wingtip, green on the right, and white at the tail of the airplane",
+    "White on both tips and red on the tail",
+    "Red on top of the vertical stabilizer only"
+   ],
    "answer": 1,
-   "explain_ar": "الأحمر يساراً والأخضر يميناً والأبيض في المؤخرة. الأحمر في أعلى المثبت العمودي هو المنارة، وهي من أضواء منع التصادم."
+   "explain_ar": "الأحمر يساراً والأخضر يميناً والأبيض في المؤخرة. الأحمر في أعلى المثبت العمودي هو المنارة، وهي من أضواء منع التصادم.",
+   "explain_en": "Red on the left, green on the right, and white at the tail. The red light on top of the vertical stabilizer is the beacon, which is one of the anticollision lights."
   },
   {
    "q_ar": "ما الغاية من أضواء الموقع ليلاً؟",
+   "q_en": "What is the purpose of the position lights at night?",
    "choices_ar": [
     "إضاءة المدرج أمام الطائرة",
     "لفت النظر من بعيد بالوميض",
     "أن يعرف من يراها اتجاه حركة الطائرة بالنسبة إليه",
     "إضاءة الأجنحة لفحص الجليد"
    ],
+   "choices_en": [
+    "To light up the runway ahead of the airplane",
+    "To catch the eye from far away with flashes",
+    "To let anyone who sees them know the airplane's direction of travel relative to them",
+    "To light up the wings to check for ice"
+   ],
    "answer": 2,
-   "explain_ar": "ترتيب الألوان يخبر المراقب هل الطائرة قادمة نحوه أم مبتعدة أم تعبر أمامه."
+   "explain_ar": "ترتيب الألوان يخبر المراقب هل الطائرة قادمة نحوه أم مبتعدة أم تعبر أمامه.",
+   "explain_en": "The arrangement of colors tells an observer whether the airplane is coming toward them, moving away, or crossing in front of them."
   },
   {
    "q_ar": "مالك يريد استبدال مصباح الهبوط الأصلي بمصباح LED اشتراه من متجر عام لأنه أقوى. ما الموقف الصحيح؟",
+   "q_en": "An owner wants to replace the original landing lamp with an LED lamp bought from a general store because it is brighter. What is the right position?",
    "choices_ar": [
     "يُركّب ما دام بالمقاس نفسه",
     "الإضاءة مسؤولية الطيار فقط فلا شأن للصيانة",
     "يكفي أن يضيء في الفحص الأرضي",
     "يحتاج بيانات معتمدة أو مقبولة للطائرة، فشدة الضوء ولونه وتغطيته وتداخله مع الراديو تهم"
    ],
+   "choices_en": [
+    "It can be installed as long as it is the same size",
+    "Lighting is the pilot's responsibility alone, so it is no concern of maintenance",
+    "It is enough that it lights up in a ground check",
+    "It needs approved or acceptable data for the airplane, because light intensity, color, coverage and radio interference matter"
+   ],
    "answer": 3,
-   "explain_ar": "المصباح جزء من تصميم معتمد. تغيير نوعه قد يغيّر أداءه ويسبب تداخلاً في الراديو، فيحتاج بيانات تغطي هذه الطائرة."
+   "explain_ar": "المصباح جزء من تصميم معتمد. تغيير نوعه قد يغيّر أداءه ويسبب تداخلاً في الراديو، فيحتاج بيانات تغطي هذه الطائرة.",
+   "explain_en": "The lamp is part of an approved design. Changing its type may change its performance and cause radio interference, so it needs data that covers this airplane."
   },
   {
    "q_ar": "ضوء الوميض في طرف الجناح الأيمن لا يعمل والأيسر يعمل. ما الخطوة الأولى قبل فك الوحدة؟",
+   "q_en": "The strobe light on the right wingtip does not work and the left one does. What is the first step before removing the unit?",
    "choices_ar": [
     "أطفئ الطاقة وانتظر المدة التي يحددها الصانع لتفريغ المكثف، ثم افحص المصباح والموصل والأرضي وسلك الطرف",
     "استبدل مزود الطاقة فوراً",
     "افحص قاطع المنارة وحده",
     "اترك الوميض مشغلاً لترى العطل وأنت تفك"
    ],
+   "choices_en": [
+    "Turn off the power and wait the time the manufacturer specifies for the capacitor to discharge, then inspect the lamp, the connector, the ground and the wingtip wire",
+    "Replace the power supply right away",
+    "Check the beacon circuit breaker alone",
+    "Leave the strobe on so you can see the fault while you remove it"
+   ],
    "answer": 0,
-   "explain_ar": "المكثف قد يحتفظ بجهد خطر بعد الإطفاء. وما دام الوميض الأيسر يعمل فالعطل غالباً في الجهة اليمنى، لا في المصدر المشترك."
+   "explain_ar": "المكثف قد يحتفظ بجهد خطر بعد الإطفاء. وما دام الوميض الأيسر يعمل فالعطل غالباً في الجهة اليمنى، لا في المصدر المشترك.",
+   "explain_en": "The capacitor may hold a dangerous voltage after power-off. And since the left strobe works, the fault is most likely on the right side, not in the common source."
   },
   {
    "q_ar": "رحلة ليلية بالرؤية في نموذج FAA، والمنارة والوميض يعملان، لكن ضوء الموقع الأيمن معطل. هل يجوز الإقلاع؟",
+   "q_en": "A VFR night flight under the FAA model: the beacon and the strobes work, but the right position light is inoperative. May the airplane take off?",
    "choices_ar": [
     "نعم، لأن أضواء منع التصادم تعمل",
     "لا، أضواء الموقع مطلوبة ليلاً، فيُصلح الضوء قبل الرحلة",
     "نعم، إن وُضعت عليه لوحة «معطل»",
     "نعم، إن كانت الرحلة داخل دائرة المطار"
    ],
+   "choices_en": [
+    "Yes, because the anticollision lights work",
+    "No, position lights are required at night, so the light is fixed before the flight",
+    "Yes, if an “INOP” placard is put on it",
+    "Yes, if the flight stays in the airport traffic pattern"
+   ],
    "answer": 1,
-   "explain_ar": "اللوحة الإرشادية تجوز للمعدات غير المطلوبة فقط. أضواء الموقع مطلوبة ليلاً في قواعد Part 91."
+   "explain_ar": "اللوحة الإرشادية تجوز للمعدات غير المطلوبة فقط. أضواء الموقع مطلوبة ليلاً في قواعد Part 91.",
+   "explain_en": "A placard is allowed only for equipment that is not required. Position lights are required at night under the Part 91 rules."
   }
  ],
  "sources": [
-  {"id": "AF", "loc": "Chapter 9 (Aircraft Electrical System: aircraft lighting systems)"},
-  {"id": "CFR91", "loc": "91.205(b), 91.205(c) (verify in eCFR)"},
-  {"id": "CFR91", "loc": "91.209 (verify in eCFR)"},
-  {"id": "IM", "loc": "Section 7 (lighting systems)"},
-  {"id": "CAP172S", "loc": "Light switch (LAND/RECOG-TAXI/OFF)"},
-  {"id": "AFH", "loc": "Chapter 11 (Night Operations: airplane equipment and lighting) (verify)"}
+  {
+   "id": "AF",
+   "loc": "Chapter 9 (Aircraft Electrical System: aircraft lighting systems)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.205(b), 91.205(c) (verify in eCFR)"
+  },
+  {
+   "id": "CFR91",
+   "loc": "91.209 (verify in eCFR)"
+  },
+  {
+   "id": "IM",
+   "loc": "Section 7 (lighting systems)"
+  },
+  {
+   "id": "CAP172S",
+   "loc": "Light switch (LAND/RECOG-TAXI/OFF)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 11 (Night Operations: airplane equipment and lighting) (verify)"
+  }
  ],
  "disclaimer": true,
  "status": "draft",

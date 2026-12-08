@@ -15,31 +15,46 @@
   "أن يستعمل أضواء الموقع ليلاً لتقدير اتجاه طائرة أخرى.",
   "أن يطبّق الارتفاعات الدنيا الآمنة فوق المناطق المأهولة وغيرها في نموذج FAA."
  ],
+ "objectives_en": [
+  "Explain the see-and-avoid principle, and apply visual scanning and clearing turns in a high-wing airplane.",
+  "Determine who has the right-of-way when converging, head-on, overtaking and landing.",
+  "Use position lights at night to estimate another aircraft's direction.",
+  "Apply the minimum safe altitudes over congested and other areas under the FAA model."
+ ],
  "summary_ar": "من يفسح للآخر في الجو، وعلى أي ارتفاع يجوز أن تطير: الرؤية والتجنب، وقواعد أولوية المرور، وقراءة أضواء الطائرات ليلاً، والارتفاعات الدنيا الآمنة فوق المدن وغيرها، مع تطبيق على سيسنا 172S.",
+ "summary_en": "Who gives way to whom in the air, and how low you may fly: see and avoid, the right-of-way rules, reading aircraft lights at night, and the minimum safe altitudes over cities and elsewhere, applied to the Cessna 172S.",
  "body": [
   {
    "type": "text",
    "heading": "موقفان في رحلة واحدة",
-   "text": "في دائرة مطار (Traffic pattern) بلا برج، تقترب من نقطة الدخول وترى طائرة أخرى عن يمينك على الارتفاع نفسه تقريباً، متجهة نحو مسارك. من يفسح للآخر؟ وبعد قليل تمر فوق قرية أهلك وتفكر في أن تنخفض لتحيّيهم. هل يجوز؟ هذان السؤالان موضوع الدرس: أولوية المرور (Right-of-way) والارتفاعات الدنيا الآمنة، في نموذج FAA المرجعي."
+   "heading_en": "Two situations on one flight",
+   "text": "في دائرة مطار (Traffic pattern) بلا برج، تقترب من نقطة الدخول وترى طائرة أخرى عن يمينك على الارتفاع نفسه تقريباً، متجهة نحو مسارك. من يفسح للآخر؟ وبعد قليل تمر فوق قرية أهلك وتفكر في أن تنخفض لتحيّيهم. هل يجوز؟ هذان السؤالان موضوع الدرس: أولوية المرور (Right-of-way) والارتفاعات الدنيا الآمنة، في نموذج FAA المرجعي.",
+   "text_en": "In the traffic pattern of an airport without a tower, you are approaching the entry point and see another airplane on your right at about the same altitude, heading toward your path. Who gives way? A little later you pass over your family's village and think about descending to wave to them. Is that allowed? These two questions are the subject of this lesson: right-of-way and minimum safe altitudes, under the FAA reference model."
   },
   {
    "type": "text",
    "heading": "الرؤية والتجنب أولاً",
-   "text": "حين تسمح الظروف الجوية بالرؤية، فعلى كل طيار أن يراقب ويتجنب الطائرات الأخرى، سواء طار بالقواعد الآلية أو بالرؤية. هذا مبدأ الرؤية والتجنب (See and avoid). وقواعد الأولوية لا تعفي صاحبها من واجب تجنب التصادم؛ هي تحدد من يتحرك أولاً.\n\nوأفضل طريقة للبحث المسح البصري (Scanning): حركات عين قصيرة منتظمة تنقل نظرك من قطاع إلى آخر، وتتوقف في كل قطاع لحظة، لأن العين لا تلتقط الأجسام الصغيرة وهي تتحرك. والطائرة التي على مسار تصادم معك تبدو ثابتة في الزجاج ثم تكبر فجأة، فانتبه لأي نقطة لا تتحرك."
+   "heading_en": "See and avoid first",
+   "text": "حين تسمح الظروف الجوية بالرؤية، فعلى كل طيار أن يراقب ويتجنب الطائرات الأخرى، سواء طار بالقواعد الآلية أو بالرؤية. هذا مبدأ الرؤية والتجنب (See and avoid). وقواعد الأولوية لا تعفي صاحبها من واجب تجنب التصادم؛ هي تحدد من يتحرك أولاً.\n\nوأفضل طريقة للبحث المسح البصري (Scanning): حركات عين قصيرة منتظمة تنقل نظرك من قطاع إلى آخر، وتتوقف في كل قطاع لحظة، لأن العين لا تلتقط الأجسام الصغيرة وهي تتحرك. والطائرة التي على مسار تصادم معك تبدو ثابتة في الزجاج ثم تكبر فجأة، فانتبه لأي نقطة لا تتحرك.",
+   "text_en": "When weather conditions permit visual flight, every pilot must watch for and avoid other aircraft, whether flying under instrument or visual rules. This is the see-and-avoid principle. The right-of-way rules do not relieve the aircraft that has the right-of-way of the duty to avoid a collision; they determine which aircraft must give way first.\n\nThe best way to search is visual scanning: short, regular eye movements that shift your gaze from one sector to the next, pausing in each sector for a moment, because the eye does not pick up small objects while it is moving. An airplane on a collision course with you appears motionless in the windshield and then suddenly grows larger, so watch for any spot that does not move."
   },
   {
    "type": "text",
    "heading": "قواعد أولوية المرور",
-   "text": "الطائرة في حالة استغاثة لها الأولوية على الجميع.\n\nعند التقارب على ارتفاع متقارب، في غير المواجهة، فالأولوية للطائرة التي على اليمين. لكن الأقل قدرة على المناورة تتقدم: المنطاد الحر قبل الجميع، ثم الطائرة الشراعية، ثم المنطاد الموجّه، ثم الطائرات والمروحيات. والطائرة التي تقطر غيرها أو تزوده بالوقود جواً لها الأولوية على بقية الطائرات ذات المحركات.\n\nفي المواجهة: ينحرف كل طيار إلى يمينه.\n\nعند التجاوز: الأولوية للطائرة المتجاوَزة، والمتجاوِزة تنحرف إلى يمينها وتمر بعيداً عنها.\n\nعند الهبوط: الأولوية للطائرة في الاقتراب النهائي (Final approach) أو في أثناء الهبوط. وإن اقتربت طائرتان للهبوط فالأولوية للأدنى، بشرط ألا تستغل ذلك لتقطع أمام طائرة في الاقتراب النهائي أو تتجاوزها."
+   "heading_en": "Right-of-way rules",
+   "text": "الطائرة في حالة استغاثة لها الأولوية على الجميع.\n\nعند التقارب على ارتفاع متقارب، في غير المواجهة، فالأولوية للطائرة التي على اليمين. لكن الأقل قدرة على المناورة تتقدم: المنطاد الحر قبل الجميع، ثم الطائرة الشراعية، ثم المنطاد الموجّه، ثم الطائرات والمروحيات. والطائرة التي تقطر غيرها أو تزوده بالوقود جواً لها الأولوية على بقية الطائرات ذات المحركات.\n\nفي المواجهة: ينحرف كل طيار إلى يمينه.\n\nعند التجاوز: الأولوية للطائرة المتجاوَزة، والمتجاوِزة تنحرف إلى يمينها وتمر بعيداً عنها.\n\nعند الهبوط: الأولوية للطائرة في الاقتراب النهائي (Final approach) أو في أثناء الهبوط. وإن اقتربت طائرتان للهبوط فالأولوية للأدنى، بشرط ألا تستغل ذلك لتقطع أمام طائرة في الاقتراب النهائي أو تتجاوزها.",
+   "text_en": "An aircraft in distress has the right-of-way over all others.\n\nWhen converging at about the same altitude, other than head-on, the aircraft on the right has the right-of-way. But the less maneuverable aircraft comes first: a free balloon before all others, then a glider, then an airship, then airplanes and helicopters. An aircraft towing another aircraft or refueling another in flight has the right-of-way over all other engine-driven aircraft.\n\nHead-on: each pilot alters course to the right.\n\nOvertaking: the aircraft being overtaken has the right-of-way, and the overtaking aircraft alters course to the right and passes well clear of it.\n\nLanding: the aircraft on final approach or landing has the right-of-way. When two aircraft are approaching to land, the lower one has the right-of-way, provided it does not take advantage of this to cut in front of an aircraft on final approach or to overtake it."
   },
   {
    "type": "diagram",
    "diagram": "traffic_pattern",
-   "caption": "في دائرة المطار تكثر حالات التقارب، والأولوية للطائرة في الاقتراب النهائي، فلا تقطع أمامها من الضلع الأساسي."
+   "caption": "في دائرة المطار تكثر حالات التقارب، والأولوية للطائرة في الاقتراب النهائي، فلا تقطع أمامها من الضلع الأساسي.",
+   "caption_en": "Converging situations are common in the traffic pattern, and the aircraft on final approach has the right-of-way, so do not cut in front of it from the base leg."
   },
   {
    "type": "show3d",
    "label": "اعرض على الطائرة: أضواء الموقع على طرفي الجناح، والجناح العالي الذي يحجب جزءاً من الرؤية في المنعطف",
+   "label_en": "Show on the airplane: the position lights on the wingtips, and the high wing that blocks part of your view in a turn",
    "parts": [
     "wingtip",
     "wing"
@@ -49,22 +64,29 @@
   {
    "type": "text",
    "heading": "الجناح العالي والأضواء",
-   "text": "في 172S يقع الجناح فوق المقصورة، فيحجب ما فوقك وجهة المنعطف حين تميل. لذلك ارفع الجناح قليلاً وانظر في جهة المنعطف قبل أن تبدأه، وأجرِ منعطفات استطلاع قبل المناورات. وانتبه في الاقتراب: طائرة بجناح منخفض فوق طائرة بجناح عالٍ مثل 172S قد لا يرى أي منهما الآخر، فجناحك يحجب ما فوقك وجناحها يحجب ما تحتها.\n\nوليلاً تساعدك أضواء الموقع (Position lights): الأحمر على طرف الجناح الأيسر، والأخضر على الأيمن، والأبيض في الذيل. إن رأيت الأحمر وحده على طائرة تقترب من مسارك، فهي عن يمينك تعبر نحو اليسار، والأولوية لها. وإن رأيت الأخضر وحده فهي عن يسارك، والأولوية لك مع بقاء واجب التجنب. وأضواء منع التصادم (Anticollision lights) تجعلك مرئياً، فأبقها تعمل."
+   "heading_en": "The high wing and the lights",
+   "text": "في 172S يقع الجناح فوق المقصورة، فيحجب ما فوقك وجهة المنعطف حين تميل. لذلك ارفع الجناح قليلاً وانظر في جهة المنعطف قبل أن تبدأه، وأجرِ منعطفات استطلاع قبل المناورات. وانتبه في الاقتراب: طائرة بجناح منخفض فوق طائرة بجناح عالٍ مثل 172S قد لا يرى أي منهما الآخر، فجناحك يحجب ما فوقك وجناحها يحجب ما تحتها.\n\nوليلاً تساعدك أضواء الموقع (Position lights): الأحمر على طرف الجناح الأيسر، والأخضر على الأيمن، والأبيض في الذيل. إن رأيت الأحمر وحده على طائرة تقترب من مسارك، فهي عن يمينك تعبر نحو اليسار، والأولوية لها. وإن رأيت الأخضر وحده فهي عن يسارك، والأولوية لك مع بقاء واجب التجنب. وأضواء منع التصادم (Anticollision lights) تجعلك مرئياً، فأبقها تعمل.",
+   "text_en": "In the 172S the wing sits above the cabin, so it blocks the view above you and toward the turn when you bank. That is why you raise the wing slightly and look in the direction of the turn before you start it, and perform clearing turns before maneuvers. Be careful on approach: with a low-wing airplane above a high-wing airplane like the 172S, neither pilot may see the other, because your wing blocks what is above you and theirs blocks what is below them.\n\nAt night, position lights help you: red on the left wingtip, green on the right, and white on the tail. If you see only the red light on an airplane approaching your path, it is on your right, crossing toward the left, and it has the right-of-way. If you see only the green light, it is on your left, and you have the right-of-way, while the duty to avoid remains. Anticollision lights make you visible, so keep them on."
   },
   {
    "type": "text",
    "heading": "الارتفاعات الدنيا الآمنة",
-   "text": "في نموذج FAA ثلاث قواعد للارتفاع الأدنى الآمن (Minimum safe altitude)، إلا حين يلزم الانخفاض للإقلاع أو الهبوط:\n\nفي كل مكان: ارتفاع يسمح لك، إن توقف المحرك، بهبوط اضطراري دون خطر لا مبرر له على الناس والممتلكات على الأرض. وفي طائرة بمحرك واحد مثل 172S، معناه أن تعرف دائماً أين ستهبط منزلقاً بسرعة أفضل انزلاق {{fact:speed.best_glide}}.\n\nفوق المنطقة المأهولة المكتظة (Congested area)، كالمدن والقرى والتجمعات في الهواء الطلق: {{fact:msa.congested_height}} فوق أعلى عائق ضمن دائرة أفقية نصف قطرها {{fact:msa.congested_radius}} حول الطائرة.\n\nفوق غيرها: {{fact:msa.other_height}} فوق السطح. وفوق المياه المفتوحة أو المناطق قليلة السكان لا تقترب أكثر من {{fact:msa.sparse_distance}} من أي شخص أو سفينة أو مركبة أو منشأة.\n\nأما قرية أهلك فمنطقة مأهولة؛ الانخفاض للتحية مخالفة، وخطر حقيقي من الأسلاك والعوائق وتوقف المحرك."
+   "heading_en": "Minimum safe altitudes",
+   "text": "في نموذج FAA ثلاث قواعد للارتفاع الأدنى الآمن (Minimum safe altitude)، إلا حين يلزم الانخفاض للإقلاع أو الهبوط:\n\nفي كل مكان: ارتفاع يسمح لك، إن توقف المحرك، بهبوط اضطراري دون خطر لا مبرر له على الناس والممتلكات على الأرض. وفي طائرة بمحرك واحد مثل 172S، معناه أن تعرف دائماً أين ستهبط منزلقاً بسرعة أفضل انزلاق {{fact:speed.best_glide}}.\n\nفوق المنطقة المأهولة المكتظة (Congested area)، كالمدن والقرى والتجمعات في الهواء الطلق: {{fact:msa.congested_height}} فوق أعلى عائق ضمن دائرة أفقية نصف قطرها {{fact:msa.congested_radius}} حول الطائرة.\n\nفوق غيرها: {{fact:msa.other_height}} فوق السطح. وفوق المياه المفتوحة أو المناطق قليلة السكان لا تقترب أكثر من {{fact:msa.sparse_distance}} من أي شخص أو سفينة أو مركبة أو منشأة.\n\nأما قرية أهلك فمنطقة مأهولة؛ الانخفاض للتحية مخالفة، وخطر حقيقي من الأسلاك والعوائق وتوقف المحرك.",
+   "text_en": "Under the FAA model there are three rules for the minimum safe altitude, except when necessary for takeoff or landing:\n\nAnywhere: an altitude that allows you, if the engine fails, to make an emergency landing without undue hazard to people or property on the ground. In a single-engine airplane such as the 172S, this means always knowing where you would land, gliding at the best glide speed of {{fact:speed.best_glide}}.\n\nOver a congested area, such as cities, villages and open-air assemblies of people: {{fact:msa.congested_height}} above the highest obstacle within a horizontal radius of {{fact:msa.congested_radius}} of the aircraft.\n\nOver other areas: {{fact:msa.other_height}} above the surface. Over open water or sparsely populated areas, do not come closer than {{fact:msa.sparse_distance}} to any person, vessel, vehicle or structure.\n\nAs for your family's village, it is a congested area; descending to wave is a violation, and a real danger from wires, obstacles and a possible engine failure."
   },
   {
    "type": "callout",
    "tone": "safety",
    "title": "الطيران المنخفض للاستعراض",
-   "text": "الانخفاض للاستعراض فوق بيت أو شاطئ نمط معروف من الحوادث: الأسلاك لا تُرى، والمنعطف المنخفض بميل حاد يرفع سرعة الانهيار، ولا يبقى وقت ولا ارتفاع لأي خطأ أو عطل. الارتفاع وقت، فاحتفظ به."
+   "title_en": "Low flying to show off",
+   "text": "الانخفاض للاستعراض فوق بيت أو شاطئ نمط معروف من الحوادث: الأسلاك لا تُرى، والمنعطف المنخفض بميل حاد يرفع سرعة الانهيار، ولا يبقى وقت ولا ارتفاع لأي خطأ أو عطل. الارتفاع وقت، فاحتفظ به.",
+   "text_en": "Descending to show off over a house or a beach is a well-known accident pattern: wires cannot be seen, a low turn with a steep bank raises the stall speed, and no time or altitude is left for any mistake or failure. Altitude is time, so keep it."
   },
   {
    "type": "cockpit",
    "label": "اعرض في القمرة: شريط الارتفاع يعطي الارتفاع فوق سطح البحر، فاطرح منه ارتفاع الأرض من الخريطة؛ ومفاتيح الأضواء لتكون مرئياً",
+   "label_en": "Show in the cockpit: the altitude tape gives altitude above sea level, so subtract the terrain elevation shown on the chart; and the light switches, so that you are visible",
    "panel": "nxi",
    "hotspots": [
     "altitude_tape",
@@ -74,34 +96,50 @@
   {
    "type": "steps",
    "title": "عادات الرؤية والتجنب",
+   "title_en": "See-and-avoid habits",
    "items": [
     "قبل كل مناورة أجرِ منعطفات استطلاع وانظر في كل الاتجاهات.",
     "ارفع الجناح قليلاً قبل المنعطف لترى جهته.",
     "أبقِ أضواء منع التصادم تعمل، وشغّل أضواء الهبوط قرب المطارات.",
     "أعلن موقعك ونواياك على تردد المطار حين لا يوجد برج.",
     "إن شككت في مسار طائرة، فانحرف مبكراً وبوضوح، ويفضَّل إلى اليمين."
+   ],
+   "items_en": [
+    "Before every maneuver, make clearing turns and look in all directions.",
+    "Raise the wing slightly before a turn so you can see into the turn.",
+    "Keep the anticollision lights on, and turn on the landing lights near airports.",
+    "Announce your position and intentions on the airport frequency when there is no tower.",
+    "If you are unsure of an airplane's path, alter course early and clearly, preferably to the right."
    ]
   },
   {
    "type": "check",
    "q_ar": "طائرتك وطائرة أخرى من الفئة نفسها تتقاربان على الارتفاع نفسه، والأخرى عن يسارك. من صاحب الأولوية؟ وماذا تفعل؟",
-   "a_ar": "الأولوية لي لأني عن يمينها. لكن عليّ أن أراقبها، وإن لم تنحرف أو ظهر خطر التصادم فأتصرف أنا لتجنبه؛ الأولوية لا تعفي من التجنب."
+   "q_en": "Your airplane and another of the same category are converging at the same altitude, and the other one is on your left. Who has the right-of-way? And what do you do?",
+   "a_ar": "الأولوية لي لأني عن يمينها. لكن عليّ أن أراقبها، وإن لم تنحرف أو ظهر خطر التصادم فأتصرف أنا لتجنبه؛ الأولوية لا تعفي من التجنب.",
+   "a_en": "I have the right-of-way because I am on its right. But I must keep watching it, and if it does not alter course or a risk of collision appears, I act myself to avoid it; right-of-way does not relieve anyone of the duty to avoid."
   },
   {
    "type": "text",
    "heading": "أخطاء شائعة",
-   "text": "أولاً: الاعتماد على الأولوية بدل البحث بالعين.\n\nثانياً: القطع أمام طائرة في الاقتراب النهائي من الضلع الأساسي.\n\nثالثاً: قراءة شريط الارتفاع كأنه ارتفاع فوق الأرض.\n\nرابعاً: الظن أن المنطقة قليلة السكان تسمح بالمرور قريباً من سيارة أو قارب."
+   "heading_en": "Common mistakes",
+   "text": "أولاً: الاعتماد على الأولوية بدل البحث بالعين.\n\nثانياً: القطع أمام طائرة في الاقتراب النهائي من الضلع الأساسي.\n\nثالثاً: قراءة شريط الارتفاع كأنه ارتفاع فوق الأرض.\n\nرابعاً: الظن أن المنطقة قليلة السكان تسمح بالمرور قريباً من سيارة أو قارب.",
+   "text_en": "First: relying on right-of-way instead of searching with your eyes.\n\nSecond: cutting in front of an airplane on final approach from the base leg.\n\nThird: reading the altitude tape as if it showed height above the ground.\n\nFourth: thinking that a sparsely populated area allows you to pass close to a car or a boat."
   },
   {
    "type": "callout",
    "tone": "info",
    "title": "خارج الولايات المتحدة",
-   "text": "قواعد أولوية المرور في الملحق الثاني لـICAO قريبة من هذه، لكن الارتفاعات الدنيا فوق المدن وغيرها تُحدد بوحدات مترية وقد تختلف. في العراق ارجع إلى أنظمة سلطة الطيران المدني العراقية وAIP العراق."
+   "title_en": "Outside the United States",
+   "text": "قواعد أولوية المرور في الملحق الثاني لـICAO قريبة من هذه، لكن الارتفاعات الدنيا فوق المدن وغيرها تُحدد بوحدات مترية وقد تختلف. في العراق ارجع إلى أنظمة سلطة الطيران المدني العراقية وAIP العراق.",
+   "text_en": "The right-of-way rules in ICAO Annex Two are close to these, but the minimum heights over cities and other areas are set in metric units and may differ. In Iraq, refer to the regulations of the Iraqi Civil Aviation Authority and the Iraq AIP."
   },
   {
    "type": "text",
    "heading": "الخلاصة",
-   "text": "كل طيار مسؤول عن الرؤية والتجنب. الأولوية للطائرة في استغاثة، ثم للأقل قدرة على المناورة، ثم لمن على اليمين؛ وفي المواجهة ينحرف كل طيار إلى يمينه، والمتجاوَز صاحب الأولوية، والهابط قبل غيره. وطِر دائماً على ارتفاع يسمح بهبوط اضطراري آمن، وفوق الحدود الدنيا للمناطق المأهولة وغيرها."
+   "heading_en": "Summary",
+   "text": "كل طيار مسؤول عن الرؤية والتجنب. الأولوية للطائرة في استغاثة، ثم للأقل قدرة على المناورة، ثم لمن على اليمين؛ وفي المواجهة ينحرف كل طيار إلى يمينه، والمتجاوَز صاحب الأولوية، والهابط قبل غيره. وطِر دائماً على ارتفاع يسمح بهبوط اضطراري آمن، وفوق الحدود الدنيا للمناطق المأهولة وغيرها.",
+   "text_en": "Every pilot is responsible for see and avoid. Right-of-way goes to an aircraft in distress, then to the less maneuverable aircraft, then to the one on the right; head-on, each pilot alters course to the right, the aircraft being overtaken has the right-of-way, and the landing aircraft goes before others. Always fly at an altitude that allows a safe emergency landing, and above the minimums for congested and other areas."
   }
  ],
  "key_terms": [
@@ -134,58 +172,98 @@
  "quiz": [
   {
    "q_ar": "تطير بطائرة 172S، وطائرة شراعية تقترب من يسارك على الارتفاع نفسه. من صاحب الأولوية؟",
+   "q_en": "You are flying a 172S, and a glider is approaching from your left at the same altitude. Who has the right-of-way?",
    "choices_ar": [
     "أنت، لأنك عن يمينها",
     "الطائرة الشراعية، لأنها أقل قدرة على المناورة",
     "الأسرع منكما",
     "لا أولوية لأحد في هذه الحالة"
    ],
+   "choices_en": [
+    "You, because you are on its right",
+    "The glider, because it is less maneuverable",
+    "Whichever of you is faster",
+    "Neither has the right-of-way in this case"
+   ],
    "answer": 1,
-   "explain_ar": "قاعدة اليمين تنطبق بين طائرات من الفئة نفسها. أما الأقل قدرة على المناورة، كالشراعية، فلها الأولوية على الطائرة ذات المحرك مهما كان جانبها."
+   "explain_ar": "قاعدة اليمين تنطبق بين طائرات من الفئة نفسها. أما الأقل قدرة على المناورة، كالشراعية، فلها الأولوية على الطائرة ذات المحرك مهما كان جانبها.",
+   "explain_en": "The aircraft-on-the-right rule applies between aircraft of the same category. The less maneuverable aircraft, such as a glider, has the right-of-way over a powered airplane regardless of which side it is on."
   },
   {
    "q_ar": "طائرتان في مواجهة على الارتفاع نفسه. ماذا يفعل كل طيار؟",
+   "q_en": "Two airplanes are approaching head-on at the same altitude. What does each pilot do?",
    "choices_ar": [
     "يصعد أحدهما ويبقى الآخر",
     "ينحرف كل منهما إلى يساره",
     "ينحرف كل منهما إلى يمينه",
     "يستمران لأن المراقبة ستتدخل"
    ],
+   "choices_en": [
+    "One climbs and the other holds altitude",
+    "Each alters course to the left",
+    "Each alters course to the right",
+    "Both continue, because ATC will intervene"
+   ],
    "answer": 2,
-   "explain_ar": "في المواجهة ينحرف كل طيار إلى يمينه، فيتباعد المساران. ولا تعتمد على المراقبة في الطيران بالرؤية."
+   "explain_ar": "في المواجهة ينحرف كل طيار إلى يمينه، فيتباعد المساران. ولا تعتمد على المراقبة في الطيران بالرؤية.",
+   "explain_en": "Head-on, each pilot alters course to the right, so the paths diverge. Do not rely on ATC when flying VFR."
   },
   {
    "q_ar": "تتجاوز طائرة أبطأ أمامك. ما الصحيح؟",
+   "q_en": "You are overtaking a slower airplane ahead of you. What is correct?",
    "choices_ar": [
     "الأولوية لك لأنك أسرع",
     "تتجاوزها من فوقها مباشرة",
     "تطلب منها أن تنحرف لك",
     "الأولوية لها، وتنحرف أنت إلى يمينك وتمر بعيداً عنها"
    ],
+   "choices_en": [
+    "You have the right-of-way because you are faster",
+    "You overtake it directly above it",
+    "You ask it to move aside for you",
+    "It has the right-of-way; you alter course to the right and pass well clear of it"
+   ],
    "answer": 3,
-   "explain_ar": "الطائرة المتجاوَزة صاحبة الأولوية، لأنها قد لا تراك. المتجاوِزة تنحرف إلى يمينها وتبتعد، ولا تمر فوقها حيث يحجبها الجناح أو السقف."
+   "explain_ar": "الطائرة المتجاوَزة صاحبة الأولوية، لأنها قد لا تراك. المتجاوِزة تنحرف إلى يمينها وتبتعد، ولا تمر فوقها حيث يحجبها الجناح أو السقف.",
+   "explain_en": "The aircraft being overtaken has the right-of-way, because it may not see you. The overtaking aircraft alters course to the right and moves away, and does not pass above it, where the wing or the cabin roof blocks the view."
   },
   {
    "q_ar": "ما الارتفاع الأدنى فوق منطقة مأهولة مكتظة في نموذج FAA؟",
+   "q_en": "What is the minimum altitude over a congested area under the FAA model?",
    "choices_ar": [
     "{{fact:msa.congested_height}} فوق أعلى عائق ضمن دائرة أفقية نصف قطرها {{fact:msa.congested_radius}} حول الطائرة",
     "{{fact:msa.other_height}} فوق السطح",
     "أي ارتفاع ما دام المحرك يعمل",
     "أن تبقى {{fact:msa.sparse_distance}} عن أي شخص فقط"
    ],
+   "choices_en": [
+    "{{fact:msa.congested_height}} above the highest obstacle within a horizontal radius of {{fact:msa.congested_radius}} of the aircraft",
+    "{{fact:msa.other_height}} above the surface",
+    "Any altitude as long as the engine is running",
+    "Staying {{fact:msa.sparse_distance}} from any person, nothing more"
+   ],
    "answer": 0,
-   "explain_ar": "فوق المناطق المكتظة يُقاس الارتفاع من أعلى عائق في دائرة حول الطائرة. الارتفاع فوق السطح والبعد عن الأشخاص قاعدتان لغير المناطق المكتظة."
+   "explain_ar": "فوق المناطق المكتظة يُقاس الارتفاع من أعلى عائق في دائرة حول الطائرة. الارتفاع فوق السطح والبعد عن الأشخاص قاعدتان لغير المناطق المكتظة.",
+   "explain_en": "Over congested areas, the altitude is measured from the highest obstacle within a circle around the aircraft. Height above the surface and distance from people are the rules for areas that are not congested."
   },
   {
    "q_ar": "ليلاً ترى على طائرة تقترب من مسارك ضوءاً أحمر وحده، وموضعها في زجاجك لا يتغير. ما الاستنتاج الأرجح؟",
+   "q_en": "At night, you see only a red light on an airplane approaching your path, and its position in your windshield does not change. What is the most likely conclusion?",
    "choices_ar": [
     "هي عن يسارك والأولوية لك",
     "هي عن يمينك على مسار تصادم، والأولوية لها، فعليك أن تفسح",
     "هي تبتعد عنك فلا خطر",
     "هي طائرة واقفة على الأرض"
    ],
+   "choices_en": [
+    "It is on your left, and you have the right-of-way",
+    "It is on your right on a collision course, and it has the right-of-way, so you must give way",
+    "It is moving away from you, so there is no danger",
+    "It is an airplane parked on the ground"
+   ],
    "answer": 1,
-   "explain_ar": "الضوء الأحمر على الجناح الأيسر؛ رؤيته وحده على طائرة تقترب تعني أنها عن يمينك تعبر نحو اليسار، وثبات موضعها في الزجاج علامة مسار تصادم، والأولوية لها."
+   "explain_ar": "الضوء الأحمر على الجناح الأيسر؛ رؤيته وحده على طائرة تقترب تعني أنها عن يمينك تعبر نحو اليسار، وثبات موضعها في الزجاج علامة مسار تصادم، والأولوية لها.",
+   "explain_en": "The red light is on the left wing; seeing it alone on an approaching airplane means it is on your right, crossing toward the left. A steady position in the windshield is the sign of a collision course, and the other airplane has the right-of-way."
   }
  ],
  "sources": [

@@ -7,8 +7,11 @@
  "name_ar": "فوهة حقن الوقود",
  "name_en": "Fuel injection nozzle",
  "function_ar": "فوهة صغيرة في رأس كل أسطوانة ترش الوقود باستمرار في فتحة السحب قرب الصمام، فيختلط بالهواء قبل دخوله الأسطوانة.",
+ "function_en": "A small nozzle in each cylinder head that continuously sprays fuel into the intake port near the valve, where it mixes with air before entering the cylinder.",
  "description_ar": "فوهة حقن الوقود (Fuel injection nozzle, ATA 73) قطعة صغيرة ملولبة في رأس كل أسطوانة قرب صمام السحب، فيها فتحة معايرة (Orifice) يمر منها الوقود القادم من صمام التوزيع. وعدد الفوهات بعدد الأسطوانات، أي {{fact:engine.cylinders}}. في نظام الحقن المستمر يتدفق الوقود من الفوهة طوال الوقت لا في نبضات، فيُرش في فتحة السحب ويختلط بالهواء، ثم يدخل الأسطوانة حين يفتح صمام السحب. يشرح كتاب محرك الطائرة في فصل أنظمة الوقود الفوهات ذات تنفيس الهواء (Air-bleed nozzle): فيها فتحات صغيرة يدخل منها هواء يختلط بالوقود فيتحسن تذريره، ويقل تأثير خلخلة مجمّع السحب في تدفق الوقود عند الخمول. وأي انسداد جزئي في الفتحة الدقيقة، بالرواسب أو بقايا الوقود المتصلبة، يقلل وقود أسطوانة واحدة فتصير أفقر من غيرها، فتتغير حرارة عادمها أو يخشن المحرك. ولذلك تُنظف الفوهات بالمذيب والطريقة المعتمدة فقط، ولا يُدخل فيها سلك أو أداة تغير قطر الفتحة، وتُركّب كل فوهة في موضعها حسب الدليل. مثال من الهنجر: حرارة عادم إحدى الأسطوانات تختلف بوضوح عن غيرها في الطيران المستوي؛ ينظف الفني فوهتها ويفحص نمط الرش حسب الدليل، ثم يقارن القراءات في الرحلة التالية.",
+ "description_en": "The fuel injection nozzle (ATA 73) is a small part threaded into the head of each cylinder near the intake valve, with a calibrated orifice through which the fuel coming from the distribution valve passes. There are as many nozzles as there are cylinders: {{fact:engine.cylinders}}. In a continuous-flow injection system, fuel flows from the nozzle all the time rather than in pulses; it is sprayed into the intake port and mixes with the air, then enters the cylinder when the intake valve opens. The Powerplant Handbook, in its chapter on fuel systems, explains air-bleed nozzles: they have small holes through which air enters and mixes with the fuel, which improves atomization and reduces the effect of intake manifold vacuum on fuel flow at idle. Any partial clogging of the fine orifice, by deposits or hardened fuel residue, reduces the fuel to one cylinder so it runs leaner than the others, which changes its exhaust temperature or makes the engine run rough. That is why the nozzles are cleaned only with the approved solvent and method, no wire or tool that could change the orifice diameter is ever pushed into them, and each nozzle is installed in its own position per the manual. A hangar example: the exhaust temperature of one cylinder clearly differs from the others in level flight; the technician cleans its nozzle and checks the spray pattern per the manual, then compares the readings on the next flight.",
  "location_ar": "في رأس كل أسطوانة قرب فتحة السحب، ويصل إليها خط وقود رفيع من صمام التوزيع فوق المحرك.",
+ "location_en": "In the head of each cylinder near the intake port; a thin fuel line reaches it from the distribution valve on top of the engine.",
  "mesh_nodes": [
   "fuel_injection_nozzle"
  ],
@@ -36,9 +39,20 @@
   "قارن حرارة العادم لكل أسطوانة على الأرض وفي سجلات الطيران؛ أسطوانة تختلف وحدها توجّه الفحص إلى فوهتها وخطها وتسرب السحب عندها.",
   "عند التركيب ضع كل فوهة في موضعها حسب العلامات والدليل، واستعمل مانع التسرب أو الحلقة المعتمدة فقط."
  ],
+ "inspection_en": [
+  "Inspect the nozzles and their line fittings for leaks and dry colored stains, and make sure the clamps on the lines are intact.",
+  "Clean the nozzles using the solvent, method and interval the maintenance manual specifies; do not push a wire or drill bit into the orifice, and do not blow through it with dirty air.",
+  "Inspect the air-bleed holes and their shrouds, if present; blocking them changes how the nozzle works.",
+  "Compare the exhaust gas temperature of each cylinder on the ground and in the flight records; a cylinder that differs on its own points the inspection to its nozzle, its line, and any induction leak at that cylinder.",
+  "At installation, put each nozzle in its own position according to the markings and the manual, and use only the approved sealant or washer."
+ ],
  "pilot_notes_ar": [
   "خشونة جديدة في الطيران المستوي، أو حرارة عادم أسطوانة واحدة تختلف عن غيرها، تُسجَّل وتُبلَّغ للصيانة.",
   "استعمل الخليط حسب POH، وراقب حرارة العادم لكل الأسطوانات على عرض المحرك."
+ ],
+ "pilot_notes_en": [
+  "New roughness in level flight, or one cylinder's exhaust temperature differing from the others, is written down and reported to maintenance.",
+  "Use the mixture as the POH directs, and watch the exhaust gas temperature of all cylinders on the engine display."
  ],
  "related": [
   "fuel_distribution_valve",
