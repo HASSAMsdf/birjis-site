@@ -5,6 +5,7 @@
    The same #view element is used for the stage and for the "plane" destination, so the scene is borrowed (environment "stage") and handed back. ---------- */
 /* four aircraft since the Cessna 172 joined the selector (A380, 747, 737, 172); the old three-aircraft line keeps its pair in ILDATA */
 ilExtra([["نموذج ثلاثي الأبعاد لأربع طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.","A 3D model of four real aircraft. Take them apart, look inside, learn each part with simple lessons, then fly them yourself."]]);
+try{ document.documentElement.classList.add("js"); }catch(e){}   /* the tour hides its cards until the scroll reaches them only where this script runs (html.js in the v3 layer) */
 const UIS={on:false,ch:"",cur:"hero",env0:null,xr0:false,io:null,sc:null,dim:false,raf:0,p:0,open:true,seen:false,ty:0,hand:null,ra:0};
 const UIS_CH={
   hero:{xray:false,spin:true,view:"three"},
@@ -25,11 +26,16 @@ function uiSoftGL(){
     try{ const l=g&&g.getExtension("WEBGL_lose_context"); if(l) l.loseContext(); }catch(er){} }catch(e){}
   UIS.soft=r; return r;
 }
+/* v3: the tour welcomes a first visit. Once the learner has started (a lesson opened, a part opened, a study day) the Home is the work board at once;
+   ?stage=1 still shows the tour to anyone. */
+function uiStageFirst(){
+  try{ return !(localStorage.getItem("atlas-lrn")||localStorage.getItem("atlas-lastpart")||(typeof STUDY!=="undefined"&&STUDY&&STUDY.days&&Object.keys(STUDY.days).length)); }catch(e){ return true; }
+}
 function uiStageOK(){
   try{
     if(/[?&]stage=0\b/.test(location.search)||localStorage.getItem("birjis-stage")==="0") return false;
     if(!(typeof GLOK!=="undefined"&&GLOK&&typeof HAS3D!=="undefined"&&HAS3D&&!reduced())) return false;
-    return /[?&]stage=1\b/.test(location.search)||!uiSoftGL();
+    return /[?&]stage=1\b/.test(location.search)||(!uiSoftGL()&&uiStageFirst());
   }catch(e){ return false; }
 }
 
@@ -42,12 +48,11 @@ function uiStageHTML(){
   const go=(a,t,pri)=>`<button type="button" class="idBtn${pri?" pri":""}" data-uih="${a}">${t}</button>`;
   const intro=`<div class="idIntro" id="idIntro" aria-hidden="true"><div class="idIFrame" id="idIFrame"></div>
     <h2 class="idIT"><span id="idIT1">افتح الطائرة</span><span id="idIT2">قطعة قطعة</span></h2>
-    <p class="idIDate" id="idIDate">BIRJIS · الطائرات التفاعلية</p><p class="idIHint" id="idIHint">اسحب للأسفل لتكبير الطائرة</p></div>
+    <p class="idIHint" id="idIHint">اسحب للأسفل لتكبير الطائرة</p></div>
   <button type="button" class="idSkip" id="idSkip">تخطّي المقدمة</button>`;
   return `${intro}<div class="idStage" id="idStage">
   <section class="idHero" data-ch="hero" aria-label="البداية"><div class="idIn">
-    <span class="idEy">BIRJIS · الطائرات التفاعلية</span>
-    <h2 class="idH">افتح الطائرة <em>قطعة قطعة</em></h2>
+    <h2 class="idH">افتح الطائرة <span>قطعة قطعة</span></h2>
     <p class="idSub">نموذج ثلاثي الأبعاد لأربع طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.</p>
     <div class="idCta">${go("go:parts","ابدأ الاستكشاف",true)}${go("go:fly","حلّق الآن")}</div>
     ${cont}
@@ -180,79 +185,4 @@ function uiIntroUnbindEvents(){
 }
 document.addEventListener("click",e=>{ if(e.target&&e.target.closest&&e.target.closest("#idSkip")) uiIntroSkip(); });
 
-(function(){
-  const css=`
-/* ===== the stage: the real #view, full screen, behind everything ===== */
-body .view.uiStage{display:block;position:fixed;inset:0;width:100%;height:100vh;height:100dvh;min-height:0;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;z-index:0;pointer-events:none;overflow:hidden;
-  background:radial-gradient(68% 52% at 64% 44%,rgb(255 178 62 / .17),transparent 70%),radial-gradient(60% 70% at 10% 92%,rgb(111 227 245 / .13),transparent 70%),radial-gradient(1.2px 1.2px at 14% 22%,#fff,transparent),radial-gradient(1px 1px at 38% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 72% 18%,#fff,transparent),radial-gradient(1px 1px at 88% 34%,#fff,transparent),linear-gradient(180deg,#09090B 0%,#111114 58%,#09090B 100%);transition:opacity .55s var(--ease),visibility 0s}
-body.uiStageDim .view.uiStage{opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .45s}
-body .view.uiStage .dock,body .view.uiStage .hint,body .view.uiStage .hud,body .view.uiStage .tag,body .view.uiStage .uiMore,body .view.uiStage .card,body .view.uiStage .uiHideView,body .view.uiStage .uiPeekBack,body .view.uiStage .flat{display:none!important}
-body.uiStageOn .app>*:not(#view){position:relative;z-index:2}
-body.uiStageOn .uiSky{display:none}
-body.uiStageOn .top{border-bottom-color:rgb(255 255 255 / .1)}
-body.uiStageOn .uiNav{background:rgb(9 9 11 / .72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:rgb(255 255 255 / .1)}
-body.uiStageOn .bobw,body.uiStageOn .bobtab,body.uiStageOn .bobcap{display:none}
-/* ===== hero and chapters ===== */
-.idStage{display:block;margin-top:-6px}
-.idHero{min-height:calc(100vh - 150px);min-height:calc(100dvh - 150px);display:grid;align-content:end;padding:0 0 calc(var(--nav-h) + 22px)}
-.idIn{display:grid;gap:16px;justify-items:start;opacity:calc(var(--idq,1) * (1 - var(--idp,0)*1.7));transform:translateY(calc(var(--idp,0)*-34px));will-change:opacity,transform}
-.idEy{font-family:var(--font-mono);font-size:12px;letter-spacing:.2em;color:var(--signal);text-transform:uppercase}
-.idH{margin:0;font-size:clamp(40px,11.5vw,92px);line-height:1.05;font-weight:800;color:#fff;max-width:11ch;text-shadow:0 8px 50px rgb(0 0 0 / .55)}
-.idH em{font-style:normal;background:linear-gradient(100deg,#FFD27A,#FF9A2E 55%,#FF6A4D);-webkit-background-clip:text;background-clip:text;color:transparent}
-.idSub{margin:0;max-width:36ch;font-size:clamp(15px,4vw,19px);line-height:1.8;color:#C3CFE0}
-.idCta{display:flex;flex-wrap:wrap;gap:10px}
-.idBtn{min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:10px;border:1px solid rgb(255 255 255 / .22);background:rgb(255 255 255 / .08);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform var(--dur1) var(--ease),background var(--dur1)}
-.idBtn:hover{background:rgb(255 255 255 / .16);transform:translateY(-1px)}
-.idBtn.pri{background:linear-gradient(180deg,#FFC25E,#FF9A2E);border-color:transparent;color:#1A1000;box-shadow:0 14px 44px -12px rgb(255 160 46 / .65)}
-.idBtn.pri:hover{background:linear-gradient(180deg,#FFCC77,#FFA444)}
-.idCont{display:flex;align-items:center;gap:14px;max-width:min(100%,430px);width:100%;text-align:start;padding:11px 16px;border-radius:14px;background:rgb(255 255 255 / .07);border:1px solid rgb(255 255 255 / .15);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.idCont>span{display:grid;gap:1px;min-width:0;flex:1}.idCont small{font-size:12px;color:var(--gold)}.idCont b{font-size:15px;font-weight:600;line-height:1.4}
-.idCont svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.idSt{display:flex;gap:26px;flex-wrap:wrap;padding-top:6px}
-.idSt>div{display:grid;gap:0}.idSt b{font:600 28px var(--font-mono);direction:ltr;color:#fff;text-align:start}.idSt span{font-size:12.5px;color:#9FADC1}
-.idScroll{display:flex;align-items:center;gap:10px;font-size:12px;color:#9FADC1;margin-top:4px}
-.idScroll i{width:2px;height:34px;border-radius:2px;background:linear-gradient(var(--gold),transparent);animation:idCue 1.9s ease-in-out infinite}
-@keyframes idCue{0%{transform:scaleY(.2);transform-origin:top;opacity:.3}50%{transform:scaleY(1);transform-origin:top;opacity:1}100%{transform:scaleY(1);transform-origin:bottom;opacity:0}}
-.idCh{min-height:100vh;min-height:100dvh;display:grid;align-content:end;padding:0 0 calc(var(--nav-h) + 22px)}
-.idCard{max-width:470px;display:grid;gap:12px;padding:22px 22px 20px;border-radius:22px;background:rgb(9 9 11 / .66);border:1px solid rgb(255 255 255 / .14);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 34px 80px -30px #000;opacity:0;transform:translateY(26px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
-.idCh.on .idCard{opacity:1;transform:none}
-.idNo{font-family:var(--font-mono);font-size:13px;color:var(--gold);letter-spacing:.16em}
-.idCard h3{margin:0;font-size:clamp(28px,7vw,42px);line-height:1.18;font-weight:800;color:#fff}
-.idCard p{margin:0;font-size:15.5px;line-height:1.9;color:#C3CFE0}
-.idTags{display:flex;flex-wrap:wrap;gap:6px}.idTags span{font-size:12.5px;padding:3px 11px;border-radius:999px;border:1px solid rgb(255 255 255 / .18);color:#DCE6F4}
-.idRail{position:fixed;inset-inline-end:10px;top:50%;transform:translateY(-50%);display:none;gap:2px;z-index:6}
-.idRail button{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;padding:0}
-.idRail i{width:9px;height:9px;border-radius:50%;border:1.5px solid rgb(255 255 255 / .55);transition:all var(--dur2) var(--ease)}
-.idRail button.on i{background:var(--gold);border-color:var(--gold);height:22px;border-radius:6px}
-body.uiStageDim .idRail{opacity:0;pointer-events:none}
-.idDashTop{position:relative;padding:60px 0 6px;font-family:var(--font-mono);font-size:12px;letter-spacing:.22em;color:var(--signal);text-transform:uppercase;display:flex;align-items:center;gap:14px}
-.idDashTop::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
-/* ===== v27 intro ===== */
-html.uiIntro,html.uiIntro body{overflow:hidden;overscroll-behavior:none}
-html.uiIntro{touch-action:none}
-body.uiStageOn{background:radial-gradient(58% 48% at 50% 46%,rgb(255 178 62 / .11),transparent 72%),radial-gradient(40% 40% at 12% 90%,rgb(111 227 245 / .06),transparent 70%),#09090B}
-.idIntro{position:fixed;inset:0;z-index:4;pointer-events:none;display:grid;place-items:center}
-html:not(.uiIntro) .idIntro,html:not(.uiIntro) .idSkip{display:none}
-.idIFrame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgb(255 255 255 / .22);box-shadow:0 0 90px rgb(255 178 62 / .2),inset 0 0 50px rgb(0 0 0 / .35)}
-.idIT{position:relative;display:grid;gap:2px;justify-items:center;margin:0;text-align:center;font-size:clamp(34px,8.5vw,76px);line-height:1.1;font-weight:800;color:#fff;text-shadow:0 6px 40px rgb(0 0 0 / .7)}
-.idIT span:first-child{transform:translateX(calc(var(--idtx,0vw)*-1))}
-.idIT span:last-child{transform:translateX(var(--idtx,0vw));background:linear-gradient(100deg,#FFD27A,#FF9A2E 55%,#FF6A4D);-webkit-background-clip:text;background-clip:text;color:transparent}
-.idIDate,.idIHint{position:absolute;left:0;right:0;top:calc(50% + var(--idh,200px) + 14px);margin:0;text-align:center;font-size:13px}
-.idIDate{font-family:var(--font-mono);letter-spacing:.2em;color:var(--signal);transform:translateX(calc(var(--idtx,0vw)*-1));text-transform:uppercase}
-.idIHint{top:calc(50% + var(--idh,200px) + 40px);color:#C3CFE0;transform:translateX(var(--idtx,0vw))}
-.idSkip{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgb(255 255 255 / .22);background:rgb(9 9 11 / .6);color:#E8EFF8;font-size:13.5px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.idSkip:hover{background:rgb(255 255 255 / .14)}
-html.uiIntro .idIn{pointer-events:none}
-html.uiIntro .idRail{display:none}
-body.uiStageOn .uiHome{position:relative;background:linear-gradient(180deg,transparent,#09090B 120px);padding-top:10px}
-@media (min-width:900px){
-  .idHero{align-content:center;padding-bottom:40px}
-  .idCh{align-content:center;padding-bottom:0}
-  .idRail{display:grid}
-  .idIn{max-width:560px}
-}
-@media (max-width:700px){ .idCard{padding:18px 18px 16px} .idH{font-size:clamp(34px,10vw,52px)} .idSub,.idScroll{display:none} .idIn{gap:12px} }
-@media (prefers-reduced-motion:reduce){ .idIFrame{box-shadow:none} .idScroll i{animation:none} .idCard{transition:none;opacity:1;transform:none} }
-`;
-  const st=document.createElement("style"); st.id="idStageCss"; st.textContent=css; document.head.appendChild(st);
-})();
+/* the stage's styles are in src/app.html (the v3 layer at the end of its <style>) */
