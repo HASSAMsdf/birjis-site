@@ -40,19 +40,19 @@ const FAL={
 };
 const faLn=(key,en)=>({key,en:en||FAL[key].en,ex:FAL[key].ex,expect:FAL[key].expect||null});
 /* ---------- the strip (cockpit and every view): radio line, explanation, buttons ---------- */
-const FA_ATC_CSS=`.fly.apOpen #faAtc,.fly.apOpen #faAtcChip{display:none!important}.faatc{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 92px);width:min(580px,calc(100% - 20px));padding:7px 10px 8px;border-radius:12px;background:rgba(6,14,24,.86);backdrop-filter:blur(6px);color:#eaf2f8;border:1px solid rgba(120,190,255,.3);font:600 12px/1.4 system-ui,sans-serif;pointer-events:auto;box-sizing:border-box}
+const FA_ATC_CSS=`.fly.apOpen #faAtc,.fly.apOpen #faAtcChip{display:none!important}.faatc{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 92px);width:min(580px,calc(100% - 20px));padding:7px 10px 8px;border-radius:var(--r-lg);background:rgba(6,14,24,.86);backdrop-filter:blur(6px);color:#eaf2f8;border:1px solid rgba(120,190,255,.3);font:600 12px/1.4 system-ui,sans-serif;pointer-events:auto;box-sizing:border-box}
 .faatc[hidden]{display:none}.faatcH{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10.5px;letter-spacing:.06em;opacity:.8}
 .faatcR{direction:ltr;text-align:left;font:700 13px/1.35 ui-monospace,Menlo,Consolas,monospace;color:#9be7ff;margin-top:2px}
 .faatcX{margin-top:3px;font-size:12.5px;color:#f2e6c4}.faatcX em{font-style:normal;opacity:.7;margin-inline-end:6px}
 .faatcB{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.faatcB button{border:1px solid rgba(255,255,255,.24);border-radius:8px;background:rgba(255,255,255,.1);color:inherit;font:700 11px/1 system-ui,sans-serif;padding:6px 8px;min-height:28px;cursor:pointer}
+.faatcB button{border:1px solid rgba(255,255,255,.24);border-radius:var(--r);background:rgba(255,255,255,.1);color:inherit;font:700 11px/1 system-ui,sans-serif;padding:6px 8px;min-height:28px;cursor:pointer}
 .faatcB button[aria-pressed="true"]{background:rgba(52,225,122,.24);border-color:#34e17a}
 .faatc.off{display:none!important}
-.faatcH span{display:inline-flex;gap:4px}.faatcH span button{border:0;border-radius:6px;background:rgba(255,255,255,.14);color:inherit;font:700 14px/1 system-ui,sans-serif;min-width:30px;min-height:24px;padding:0 6px;cursor:pointer}
+.faatcH span{display:inline-flex;gap:4px}.faatcH span button{border:0;border-radius:var(--r);background:rgba(255,255,255,.14);color:inherit;font:700 14px/1 system-ui,sans-serif;min-width:30px;min-height:24px;padding:0 6px;cursor:pointer}
 .faatc.min{padding:3px 8px 4px;width:min(470px,calc(100% - 20px))}
 .faatc.min .faatcX,.faatc.min .faatcB{display:none}
 .faatc.min .faatcH{font-size:9.5px}.faatc.min .faatcR{margin-top:0;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.faatcChip{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 92px);border:1px solid rgba(120,190,255,.4);border-radius:999px;background:rgba(6,14,24,.82);color:#9be7ff;font:700 11px/1 system-ui,sans-serif;padding:6px 12px;min-height:28px;cursor:pointer}.faatcChip[hidden]{display:none}`;
+.faatcChip{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 92px);border:1px solid rgba(120,190,255,.4);border-radius:var(--r-pill);background:rgba(6,14,24,.82);color:#9be7ff;font:700 11px/1 system-ui,sans-serif;padding:6px 12px;min-height:28px;cursor:pointer}.faatcChip[hidden]{display:none}`;
 function faAtcEnsure(){
   if(FAC.strip&&FAC.strip.isConnected) return FAC.strip; const o=document.getElementById("fly"); if(!o) return null;
   if(!document.getElementById("faAtcStyle")){ const st=document.createElement("style"); st.id="faAtcStyle"; st.textContent=FA_ATC_CSS; document.head.appendChild(st); }

@@ -269,7 +269,7 @@ html[lang="en"] .uiPeekBack svg,html[lang="en"] .uiGoI svg,html[lang="en"] .uiGo
 html[lang="en"] .uiCl{animation-name:uiDriftR}
 html[lang="en"] .tsub button#t-ckpt::after{content:"New"}
 @media (max-width:999px){html[lang="en"] .bobw,html[lang="en"] .bobcap{left:auto;right:max(10px,env(safe-area-inset-right))}html[lang="en"] .bobw{align-items:flex-end}
-html[lang="en"] .bobtab{left:auto;right:max(8px,env(safe-area-inset-right))}html[lang="en"] .bobcap{border-radius:16px 16px 4px 16px}}`;
+html[lang="en"] .bobtab{left:auto;right:max(8px,env(safe-area-inset-right))}html[lang="en"] .bobcap{border-radius:var(--r-lg) var(--r-lg) var(--r-sm) var(--r-lg)}}`;
 /* (the last rule: without the side rail, Maysaloon's corner button sits on the end side of a line, bottom right in English, as it sits
    bottom left in Arabic: bottom left it covered the first words of the English line under it, «Make» of a checklist step) */
 function ilCss(){
