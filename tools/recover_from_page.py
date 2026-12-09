@@ -16,7 +16,7 @@ import sys, os, re, json, hashlib
 live, known_json, out = sys.argv[1:4]
 s = open(live, encoding="utf-8").read()
 VIEWPORT = '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-APP_TITLE = '<title>بيرجس — الطائرات التفاعلية ثلاثية الأبعاد</title>\n'      # mksite.py drops the app's own <title>
+APP_TITLE = '<title>بيرجس: الطائرات التفاعلية ثلاثية الأبعاد</title>\n'      # mksite.py drops the app's own <title>
 THREE = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>\n<script>\n'
 a = s.index(VIEWPORT); k = s.rindex("</script>") + len("</script>")
 page = APP_TITLE + s[a:k] + "\n"                                       # = dist/aircraft-atlas.html of the last build

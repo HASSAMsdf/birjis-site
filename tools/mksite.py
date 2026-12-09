@@ -14,7 +14,7 @@ URL = (sys.argv[1] if len(sys.argv) > 1 else CFG["site_url"]).rstrip("/") + "/"
 TITLE = 'بيرجس Birjis — الطائرات التفاعلية: A380 و747 و737 وسيسنا 172'
 DESC = 'بيرجس (Birjis): طائرات تفاعلية ثلاثية الأبعاد لمهندسي الطائرات وعشّاقها. فكّك A380 و747 و737 وسيسنا 172 قطعة قطعة بنموذج ثلاثي الأبعاد، وتعلّم من 274 درساً، وجرّب الطيران بنفسك. مجاني، بالعربي والإنجليزي، صُنع بيدٍ عراقية.'
 DESC_EN = 'Birjis: interactive 3D aircraft for aircraft engineers. Explore the A380, 747, 737 and Cessna 172 part by part, 274 lessons, and a flight simulator. Free, Arabic and English, made in Iraq.'
-APP_TITLE_LINE = '<title>بيرجس — الطائرات التفاعلية ثلاثية الأبعاد</title>\n'   # the app's own <title>: replaced by TITLE
+APP_TITLE_LINE = '<title>بيرجس: الطائرات التفاعلية ثلاثية الأبعاد</title>\n'   # the app's own <title>: replaced by TITLE
 LD = '{"@context": "https://schema.org", "@type": "WebApplication", "name": "بيرجس", "alternateName": ["Birjis", "Birjis interactive aircraft", "الطائرات التفاعلية"], "url": "{URL}", "image": "{URL}logo.png", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["ar", "en"], "description": "{DESC}", "author": {"@type": "Person", "name": "حسن وليد", "alternateName": "Hassan Waleed"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}'
 AI = CFG.get("ai_endpoint", "")   # Meyslon's server tier (x_ai~tiers.js reads this meta tag; the Claude artifact copy has none)
 assert not AI or (AI.startswith("/") and '"' not in AI), "ai_endpoint must be a path on the site, e.g. /api/ask"
