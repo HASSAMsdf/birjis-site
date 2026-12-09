@@ -35,7 +35,7 @@ function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.
 (function(){
   const orig=uiHomeMount;
   uiHomeMount=function(root){ orig(root); try{ if(document.querySelector('meta[name="birjis-acct"]')&&!root.querySelector(".secv2f")) root.insertAdjacentHTML("beforeend",secV2Foot());
-    if(!root.querySelector(".secv2")){ root.insertAdjacentHTML("afterbegin",secV2HTML()); secV2Bind(root.querySelector(".secv2")); } }catch(e){ console.error(e); } };
+    if(!root.querySelector(".secv2")){ const at=root.querySelector(".uiHome>.uiStats"); if(at) at.insertAdjacentHTML("afterend",secV2HTML()); else root.insertAdjacentHTML("afterbegin",secV2HTML()); secV2Bind(root.querySelector(".secv2")); } }catch(e){ console.error(e); } };
   /* Home is drawn before /api/auth/me answers, so the cards are redrawn whenever the account changes (acRefresh sends "acct": the
      answer itself, sign-in, sign-out, the owner check): «مفعّل حتى» / ∞ / «اشترك» follow the account without re-rendering Home */
   document.addEventListener("acct",()=>{ try{ const o=document.querySelector(".secv2"); if(!o) return; o.insertAdjacentHTML("afterend",secV2HTML()); const n=o.nextElementSibling; o.remove(); secV2Bind(n); }catch(e){ console.error(e); } });
