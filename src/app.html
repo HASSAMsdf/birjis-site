@@ -1198,7 +1198,11 @@ html body .uiNav .tg[aria-pressed="true"] .uiNi{background:var(--panel3);transfo
   html body .uiNav .tg[aria-pressed="true"]{background:var(--panel3)}
   html body .uiNav .tg[aria-pressed="true"] .uiNi{background:transparent}
   html body .uiNav .tg[aria-pressed="true"]::before{inset-inline:calc(var(--s2) * -1) auto;inset-block:25%;inline-size:2px;block-size:auto}
-  html[lang="en"] body .bobw,html[lang="en"] body .bobcap,html[lang="en"] body .bobtab{left:calc(var(--rail-w) + var(--s3))}
+  /* English: the rail is on the left, so Maysaloon's corner button stands at its foot, sized to the rail; its caption opens above it */
+  html[lang="en"] body .bobw,html[lang="en"] body .bobcap{left:calc((var(--rail-w) - var(--bob-h,96px) * .625) / 2)}
+  html[lang="en"] body .bobw .bobbtn{transform:scale(.625);transform-origin:0 100%;margin-block-start:calc(var(--bob-h,96px) * -.375);margin-inline-end:calc(var(--bob-h,96px) * -.375)}
+  html[lang="en"] body .bobcap{bottom:calc(var(--bob-bottom,12px) + var(--bob-h,96px) * .625 + var(--s4) + env(safe-area-inset-bottom))}
+  html[lang="en"] body .bobtab{left:calc((var(--rail-w) - 36px) / 2)}
 }
 @media (min-width:1180px){html body[data-dest="plane"] .app{--appw:1600px}}
 
