@@ -5,6 +5,8 @@
    The same #view element is used for the stage and for the "plane" destination, so the scene is borrowed (environment "stage") and handed back. ---------- */
 /* four aircraft since the Cessna 172 joined the selector (A380, 747, 737, 172); the old three-aircraft line keeps its pair in ILDATA */
 ilExtra([["نموذج ثلاثي الأبعاد لأربع طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.","A 3D model of four real aircraft. Take them apart, look inside, learn each part with simple lessons, then fly them yourself."]]);
+/* the app's own tab title (the copies that keep it) and the header line, whose commas split it into these pieces */
+ilExtra([["بيرجس: الطائرات التفاعلية ثلاثية الأبعاد","Birjis: Interactive 3D Aircraft"],["طائرات تفاعلية","Interactive aircraft"],["نموذج ثلاثي الأبعاد","3D model"]]);
 try{ document.documentElement.classList.add("js"); }catch(e){}   /* the tour hides its cards until the scroll reaches them only where this script runs (html.js in the v3 layer) */
 const UIS={on:false,ch:"",cur:"hero",env0:null,xr0:false,io:null,sc:null,dim:false,raf:0,p:0,open:true,seen:false,ty:0,hand:null,ra:0};
 const UIS_CH={

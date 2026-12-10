@@ -45,7 +45,7 @@ function uiHomeHTML(){
   const thumb=id=>{ const tid=thumbOf(id), s=partThumb(S.ac,tid,bestView(S.ac,tid)); return s?`<img src="${s}" alt="" loading="lazy" decoding="async">`:uiIcon.part; };
   const cont=[];
   if(last&&L) cont.push(`<button type="button" class="uiRowC" data-uih="lesson:${last.b}:${last.i}"><span class="uiRi">${uiIcon.book}</span><span class="uiRt2"><small>${last.cont?"تابع الدرس":"ابدأ درسك"}</small><b>${esc(L.ar)}</b><em><span>${esc(LBOOK[last.b].ar)}</span><span><span>الدرس</span> ${last.i+1}</span></em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
-  if(lp) cont.push(`<button type="button" class="uiRowC" data-uih="part:${lp}"><span class="uiRi uiRiImg">${thumb(lp)}</span><span class="uiRt2"><small>آخر قطعة فتحتها</small><b>${esc(PARTS[lp].ar)}</b><em>${esc(PARTS[lp].en||"")}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
+  if(lp) cont.push(`<button type="button" class="uiRowC" data-uih="part:${lp}"><span class="uiRi uiRiImg">${thumb(lp)}</span><span class="uiRt2"><small>آخر قطعة فتحتها</small><b>${esc(PARTS[lp].ar)}</b><em class="uiEn">${esc(PARTS[lp].en||"")}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   cont.push(`<button type="button" class="uiRowC" data-uih="go:fly"><span class="uiRi">${uiIcon.fly}</span><span class="uiRt2"><small>تدرّب</small><b>جرّب الطيران بمنظور الطيار</b><em>إقلاع وهبوط واقتراب بسيناريوهات جاهزة</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   return `${typeof uiStageHTML==="function"?uiStageHTML():""}<div class="uiHome">
   <section class="uiHero" aria-label="الترحيب">
@@ -77,7 +77,7 @@ function uiHomeHTML(){
   ${typeof lvCardHTML==="function"?lvCardHTML():""}
   ${typeof myHomeHTML==="function"?myHomeHTML():""}
   <section class="uiSec"><h3 class="uiH3">اختيار اليوم</h3><div class="uiDaily">
-    ${pod?`<article class="uiDay"><span class="uiDk">قطعة اليوم</span><div class="uiDi">${thumb(pod)}</div><b>${esc(PARTS[pod].ar)}</b><small dir="ltr">${esc(PARTS[pod].en||"")}</small><p>${esc(typeof ilTrunc==="function"?ilTrunc(uiPodSum(pod),120):uiPodSum(pod).slice(0,120)+(uiPodSum(pod).length>120?"…":""))}</p><button type="button" class="btn" data-uih="part:${pod}">اعرضها على الطائرة</button></article>`:""}
+    ${pod?`<article class="uiDay"><span class="uiDk">قطعة اليوم</span><div class="uiDi">${thumb(pod)}</div><b>${esc(PARTS[pod].ar)}</b><small dir="ltr" class="uiEn">${esc(PARTS[pod].en||"")}</small><p>${esc(typeof ilTrunc==="function"?ilTrunc(uiPodSum(pod),120):uiPodSum(pod).slice(0,120)+(uiPodSum(pod).length>120?"…":""))}</p><button type="button" class="btn" data-uih="part:${pod}">اعرضها على الطائرة</button></article>`:""}
     ${lod&&LL?`<article class="uiDay"><span class="uiDk">درس اليوم</span><div class="uiDi uiDl">${uiIcon.book}</div><b>${esc(LL.ar)}</b><small class="uiDm"><span>${esc(LBOOK[lod.b].ar)}</span>${LL.min?`<span>${LL.min} دقيقة</span>`:""}${LL.lv?`<span>${UI_LVN[LL.lv]||""}</span>`:""}</small><p>${LDONE.has(lod.b+":"+lod.i)?"أكملت هذا الدرس من قبل، ويمكنك مراجعته بسرعة.":"درس قصير مناسب لبداية اليوم."}</p><button type="button" class="btn" data-uih="lesson:${lod.b}:${lod.i}">ابدأ الدرس</button></article>`:""}
   </div></section>
   <section class="uiStats" aria-label="أرقام"><div><b data-uicnt="${uiPartsCount()}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div><div><b data-uicnt="${ds.books}">0</b><span>كتاباً</span></div></section>

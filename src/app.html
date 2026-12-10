@@ -1297,7 +1297,7 @@ html body .fgo .status:empty{display:none}
   html body .flysetup>.status,html body .flysetup>.fgo,html body .flysetup>.fhelpd,html body .flysetup>.fsec:has(.fkapts),html body .flysetup>.fsec:has(.fscn),html body .flysetup>div:not(.fsec){grid-column:1/-1}
 }
 @media (max-width:640px){
-  html body .fgo{padding-left:80px}   /* keeps clear of the Bobby tab in the corner (it is placed with `left`) */
+  html body .fgo{padding-inline-end:80px}   /* keeps clear of Maysaloon's corner button: the left in Arabic, the right in English */
   html body .flysetup .fsec .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--s4) * -1);padding-inline:var(--s4);padding-block:var(--s1);margin-block-start:calc(var(--s1) * -1)}
   html body .flysetup .fsec .chips::-webkit-scrollbar{display:none}
   html body .flysetup .fsec .chips .chip{flex:none;white-space:nowrap}
@@ -1411,7 +1411,7 @@ html body .myCp[aria-pressed="true"]{background:var(--panel3);border-color:var(-
 .uiDl{display:none}
 .uiDay b{font-size:var(--fs-lg);font-weight:600;line-height:1.4;overflow-wrap:break-word}
 .uiDay small{font-size:var(--fs-sm);color:var(--muted);text-align:start}
-.uiDay small[dir=ltr]{text-align:end}
+:root:not([lang="en"]) .uiDay small[dir=ltr]{text-align:end}
 .uiDm{display:flex;flex-wrap:wrap;gap:0 var(--s2)}
 .uiDay p{margin:0;font-size:var(--fs-sm);line-height:1.7;color:var(--ink2)}
 .uiDay .btn{justify-self:start;margin-block-start:var(--s2)}
@@ -1570,6 +1570,11 @@ body.uiStageOn .uiHome{position:relative;background:var(--bg);padding-block-star
 html body .tsub button:focus-visible,html body .uiNav .tg:focus-visible{outline-offset:-2px}
 /* chips keep their outer ring (inside, it would hide a pressed chip's accent edge): their scroller gives it room */
 html body .uiFr{padding:var(--s1)}
+/* the top search: the magnifier follows the field's own direction, so the clear button never lands on it */
+html body #q:dir(ltr):not(:placeholder-shown){background-position:left 13px center}
+html[lang="en"] body #q:placeholder-shown{background-position:left 13px center}
+/* English sub-lines inside Arabic cards end at the card's start edge */
+:root:not([lang="en"]) #cEn,:root:not([lang="en"]) .lbk small{text-align:end}
 /* a browser without :has() gets no scroll padding from the rule above: the lesson keeps clear of the strip on its own */
 @supports not selector(:has(*)){html body #lArt{scroll-margin-block-start:calc(64px + env(safe-area-inset-top,0px))}}
 /* a lesson's English title is a title, not data */

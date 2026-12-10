@@ -135,7 +135,7 @@ function ilN(n,one,two,few,many){ return IL.lang==="en"?(n+" "+(ilT(n===1?one:ma
 function ilSkipEl(e){ return IL_SKIPTAG.has(e.tagName)||e.hasAttribute("data-il-skip"); }
 function ilTextNode(n){
   const s=n.data; if(!s) return;
-  if(!IL_AR.test(s)){ const p=n.parentNode; if(p&&p.nodeType===1&&p.hasAttribute("data-il-dup")&&p.matches(".en,.len")) ilDupSub(p); return; }   /* a sub-line given new English: hidden again only if it still repeats its title */
+  if(!IL_AR.test(s)){ const p=n.parentNode; if(p&&p.nodeType===1&&p.hasAttribute("data-il-dup")&&p.matches(".en,.len,.uiEn")) ilDupSub(p); return; }   /* a sub-line given new English: hidden again only if it still repeats its title */
   const r=IL.tn.get(n); if(r&&r.en===s) return;
   const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s), t=ilTrans(ilC(m[2]),false);
   if(t==null){ if(IL.miss) IL.miss.add(ilC(m[2])); return; }
@@ -149,8 +149,8 @@ function ilDup(n){
   if(!p.matches(".en,.len,.lbk small,.sub,.uiEn")){
     /* a title translated over its English sub-line (a part card's #cTitle over #cEn, a lesson's header h3 over .len): the sub-line is
        already English, so nothing in it is translated and the check below never runs for it */
-    const sb=p.nextElementSibling&&p.nextElementSibling.matches(".en,.len")?p.nextElementSibling:p.parentElement&&p.parentElement.matches(".lhrow")&&p.matches("h2,h3")?p.parentElement.nextElementSibling:null;
-    if(sb&&sb.matches(".en,.len")) ilDupSub(sb);
+    const sb=p.nextElementSibling&&p.nextElementSibling.matches(".en,.len,.uiEn")?p.nextElementSibling:p.parentElement&&p.parentElement.matches(".lhrow")&&p.matches("h2,h3")?p.parentElement.nextElementSibling:null;
+    if(sb&&sb.matches(".en,.len,.uiEn")) ilDupSub(sb);
     return;
   }
   const pv=p.previousElementSibling; if(!pv) return;
