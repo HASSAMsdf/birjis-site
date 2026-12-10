@@ -8,7 +8,7 @@ ilExtra([["نموذج ثلاثي الأبعاد لأربع طائرات حقيق
 /* the app's own tab title (the copies that keep it) and the header line, whose commas split it into these pieces */
 ilExtra([["بيرجس: الطائرات التفاعلية ثلاثية الأبعاد","Birjis: Interactive 3D Aircraft"],["طائرات تفاعلية","Interactive aircraft"],["نموذج ثلاثي الأبعاد","3D model"]]);
 try{ document.documentElement.classList.add("js"); }catch(e){}   /* the tour hides its cards until the scroll reaches them only where this script runs (html.js in the v3 layer) */
-const UIS={on:false,ch:"",cur:"hero",env0:null,xr0:false,io:null,sc:null,dim:false,raf:0,p:0,open:true,seen:false,ty:0,hand:null,ra:0};
+const UIS={on:false,ch:"",cur:"hero",env0:null,xr0:false,io:null,sc:null,dim:false,raf:0,p:0,open:true,seen:false,ty:0,hand:null,ra:0,again:false};
 const UIS_CH={
   hero:{xray:false,spin:true,view:"three"},
   out:{xray:false,view:"side"},
@@ -37,10 +37,17 @@ function uiStageOK(){
   try{
     if(/[?&]stage=0\b/.test(location.search)||localStorage.getItem("birjis-stage")==="0") return false;
     if(!(typeof GLOK!=="undefined"&&GLOK&&typeof HAS3D!=="undefined"&&HAS3D&&!reduced())) return false;
-    return /[?&]stage=1\b/.test(location.search)||(!uiSoftGL()&&uiStageFirst());
+    return /[?&]stage=1\b/.test(location.search)||(!uiSoftGL()&&(UIS.again||uiStageFirst()));
   }catch(e){ return false; }
 }
 
+/* the way back: once the learner has started, Home is the work board, and this button beside the welcome replay shows the tour once more (leaving Home ends it) */
+function uiTourAgainOK(){ try{ return !uiStageOK()&&!(/[?&]stage=0\b/.test(location.search)||localStorage.getItem("birjis-stage")==="0")&&typeof GLOK!=="undefined"&&GLOK&&typeof HAS3D!=="undefined"&&HAS3D&&!reduced()&&!uiSoftGL(); }catch(e){ return false; } }
+(function(){
+  const orig=uiHomeMount;
+  uiHomeMount=function(root){ orig(root); try{ const rp=root.querySelector(".bwRp"); if(rp&&uiTourAgainOK()&&!rp.querySelector("[data-uitour]")) rp.insertAdjacentHTML("beforeend",`<button type="button" class="bwRpB" data-uitour>${uiIcon.part}<span class="a" lang="ar">شاهد المقدمة</span><span class="e" lang="en">Watch the intro</span></button>`); }catch(e){ console.error(e); } };
+  document.addEventListener("click",e=>{ const b=e.target&&e.target.closest&&e.target.closest("[data-uitour]"); if(!b) return; e.preventDefault(); UIS.again=true; UIS.seen=false; setTab("home"); });
+})();
 function uiStageHTML(){
   if(!uiStageOK()) return "";
   const parts=uiPartsCount(), ds=(typeof dlStats==="function")?dlStats():{lessons:totalLessons()};
@@ -84,7 +91,7 @@ function uiStageEnter(){
   uiIntroBindEvents();
 }
 function uiStageLeave(){
-  UIS.on=false; uiStageUnbind(); uiIntroUnbindEvents(); const v=document.getElementById("view"); v.style.clipPath=""; document.documentElement.classList.remove("uiIntro");
+  UIS.on=false; UIS.again=false; uiStageUnbind(); uiIntroUnbindEvents(); const v=document.getElementById("view"); v.style.clipPath=""; document.documentElement.classList.remove("uiIntro");
   v.classList.remove("uiStage"); document.body.classList.remove("uiStageOn","uiStageDim");
   try{
     GL.setEnv(UIS.env0||document.getElementById("bEnv").value);

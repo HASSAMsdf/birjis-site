@@ -1577,6 +1577,8 @@ html[lang="en"] body #q:placeholder-shown{background-position:left 13px center}
 :root:not([lang="en"]) #cEn,:root:not([lang="en"]) .lbk small{text-align:end}
 /* while the tour's opening screen is up, nothing below it takes the keyboard */
 html.uiIntro .idCh,html.uiIntro .uiHome,html.uiIntro .idDashTop{visibility:hidden}
+/* the way back to the 3D tour, beside the welcome replay */
+html body .bwRp{gap:var(--s2);flex-wrap:wrap}
 /* a browser without :has() gets no scroll padding from the rule above: the lesson keeps clear of the strip on its own */
 @supports not selector(:has(*)){html body #lArt{scroll-margin-block-start:calc(64px + env(safe-area-inset-top,0px))}}
 /* a lesson's English title is a title, not data */
@@ -1585,6 +1587,7 @@ html body .len{font-family:var(--font-ar);font-size:var(--fs-sm)}
 html body .bobmenu,html body .bobcap,html body .bobtab{box-shadow:var(--sh-float)}
 html body .myvsp,html body .myShP{box-shadow:var(--sh-over)}
 html body .lvLv{box-shadow:none}
+html body .bwRpB[data-uitour] svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;border-radius:0}
 
 /* touch: the controls a learner taps first stand 44px, and focus never lands under the bottom bar */
 html body .secv2f nav a{display:inline-flex;align-items:center;min-block-size:32px}
