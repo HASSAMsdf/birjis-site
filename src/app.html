@@ -1525,19 +1525,19 @@ body.uiStageOn{background:var(--bg)}
 .idCont svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 html[lang="en"] .idCont svg{transform:scaleX(-1)}
 .idSt{display:flex;flex-wrap:wrap;gap:var(--s6);padding-block-start:var(--s2)}
-.idSt>div{display:grid;gap:0}
-.idSt b{font-size:var(--fs-2xl);font-weight:600;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr;text-align:start}
+.idSt>div{display:grid;gap:0;justify-items:start}
+.idSt b{font-size:var(--fs-2xl);font-weight:600;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
 .idSt span{font-size:var(--fs-sm);color:var(--muted)}
 .idScroll{display:flex;align-items:center;gap:var(--s3);font-size:var(--fs-xs);color:var(--muted)}
 .idScroll i{width:1px;height:32px;background:var(--line2)}
 .idCh{min-height:100vh;min-height:100dvh;display:grid;align-content:end;padding:0 0 calc(var(--nav-h) + var(--s5))}
 .idCard{max-width:470px;display:grid;gap:var(--s3);padding:var(--s5);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);transition:opacity var(--dur3) var(--ease),transform var(--dur3) var(--ease)}
 html.js .idCh:not(.on) .idCard{opacity:0;transform:translateY(24px)}   /* html.js is set by the tour script (154) */
-.idNo{font-size:var(--fs-sm);color:var(--muted);font-variant-numeric:tabular-nums}
 .idCard h3{margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:600;color:var(--ink)}
 .idCard p{margin:0;font-size:var(--fs-md);line-height:1.9;color:var(--ink2)}
 .idTags{display:flex;flex-wrap:wrap;gap:var(--s2)}
-.idTags span{font-size:var(--fs-sm);padding:var(--s1) var(--s3);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink2)}
+.idTags span{font-size:var(--fs-sm);color:var(--muted)}
+.idTags span+span{border-inline-start:1px solid var(--line2);padding-inline-start:var(--s2)}
 .idRail{position:fixed;inset-inline-end:var(--s3);inset-block-start:50%;transform:translateY(-50%);display:none;gap:var(--s1);z-index:6}
 .idRail button{width:32px;height:32px;display:grid;place-items:center;background:none;border:0;padding:0}
 .idRail i{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted);transition:background-color var(--dur2) var(--ease),border-color var(--dur2) var(--ease)}
@@ -1575,6 +1575,8 @@ html body #q:dir(ltr):not(:placeholder-shown){background-position:left 13px cent
 html[lang="en"] body #q:placeholder-shown{background-position:left 13px center}
 /* English sub-lines inside Arabic cards end at the card's start edge */
 :root:not([lang="en"]) #cEn,:root:not([lang="en"]) .lbk small{text-align:end}
+/* while the tour's opening screen is up, nothing below it takes the keyboard */
+html.uiIntro .idCh,html.uiIntro .uiHome,html.uiIntro .idDashTop{visibility:hidden}
 /* a browser without :has() gets no scroll padding from the rule above: the lesson keeps clear of the strip on its own */
 @supports not selector(:has(*)){html body #lArt{scroll-margin-block-start:calc(64px + env(safe-area-inset-top,0px))}}
 /* a lesson's English title is a title, not data */

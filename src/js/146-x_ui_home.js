@@ -101,7 +101,7 @@ function uiHomeMount(root){
   });
   /* count-up of the stat tiles */
   const els=[...root.querySelectorAll("[data-uicnt]")], t0=performance.now(), rm=reduced();
-  const step=t=>{ const k=rm?1:Math.min(1,(t-t0)/700), e=1-Math.pow(1-k,3); els.forEach(el=>{ el.textContent=Math.round(+el.dataset.uicnt*e).toLocaleString("en-US"); }); if(k<1&&root.isConnected) UIH.cnt=requestAnimationFrame(step); };
+  const step=t=>{ const k=rm?1:Math.min(1,(t-t0)/420), e=1-Math.pow(1-k,3); els.forEach(el=>{ el.textContent=Math.round(+el.dataset.uicnt*e).toLocaleString("en-US"); }); if(k<1&&root.isConnected) UIH.cnt=requestAnimationFrame(step); };
   UIH.cnt=requestAnimationFrame(step);
   if(typeof uiStageBind==="function") uiStageBind(root);
 }

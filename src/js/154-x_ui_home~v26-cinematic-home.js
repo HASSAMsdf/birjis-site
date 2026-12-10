@@ -46,7 +46,7 @@ function uiStageHTML(){
   const parts=uiPartsCount(), ds=(typeof dlStats==="function")?dlStats():{lessons:totalLessons()};
   const last=uiLastLesson(), L=last&&LESSONS[last.b]&&LESSONS[last.b][last.i];
   const cont=L?`<button type="button" class="idCont" data-uih="lesson:${last.b}:${last.i}"><span><small>${last.cont?"تابع الدرس":"ابدأ درسك الأول"}</small><b>${esc(L.ar)}</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>`:"";
-  const card=(k,no,t,p,tags,btns)=>`<section class="idCh" data-ch="${k}" aria-label="${t}"><div class="idCard"><span class="idNo">${no}</span><h3>${t}</h3><p>${p}</p><div class="idTags">${tags.map(x=>`<span>${x}</span>`).join("")}</div><div class="idCta">${btns}</div></div></section>`;
+  const card=(k,no,t,p,tags,btns)=>`<section class="idCh" data-ch="${k}" aria-label="${t}"><div class="idCard"><h3>${t}</h3><p>${p}</p><div class="idTags">${tags.map(x=>`<span>${x}</span>`).join("")}</div><div class="idCta">${btns}</div></div></section>`;
   const go=(a,t,pri)=>`<button type="button" class="idBtn${pri?" pri":""}" data-uih="${a}">${t}</button>`;
   const intro=`<div class="idIntro" id="idIntro" aria-hidden="true"><div class="idIFrame" id="idIFrame"></div>
     <h2 class="idIT"><span id="idIT1">افتح الطائرة</span><span id="idIT2">قطعة قطعة</span></h2>
@@ -68,7 +68,7 @@ function uiStageHTML(){
   ${card("fly","05","حلّق بها","اقلع من البوابة، تكلّم مع المراقب الجوي، واهبط بالطيار الآلي أو بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.",["المطارات","المراقب الجوي","الطقس","الليل"],go("go:fly","ابدأ الطيران",true))}
   </div>
   <nav class="idRail" aria-label="فصول الصفحة">${UIS_LIST.map(([k,t])=>`<button type="button" data-idgo="${k}" aria-label="${t}"><i></i></button>`).join("")}</nav>
-  <div class="idDashTop" id="idDashTop"><span>لوحتك</span></div>`;
+  <div class="idDashTop" id="idDashTop"><span class="sr">لوحتك</span></div>`;
 }
 
 /* ---- stage lifecycle ---- */
@@ -142,7 +142,7 @@ const uiClamp=(x,a,b)=>Math.max(a,Math.min(b,x)), uiLerp=(a,b,t)=>a+(b-a)*t;
 function uiIntroApply(){
   if(!UIS.on) return;
   const p=UIS.p, e=p*p*(3-2*p), v=document.getElementById("view"), tp=document.getElementById("tp"), vw=innerWidth, vh=innerHeight, ph=uiSPhone();
-  const w0=ph?Math.min(280,vw*0.74):300, h0=ph?Math.min(380,vh*0.46):400, w=uiLerp(w0,vw,e), h=uiLerp(h0,vh,e), r=uiLerp(22,0,e), ix=(vw-w)/2, iy=(vh-h)/2;
+  const w0=ph?Math.min(280,vw*0.74):300, h0=ph?Math.min(380,vh*0.46):400, w=uiLerp(w0,vw,e), h=uiLerp(h0,vh,e), r=uiLerp(12,0,e), ix=(vw-w)/2, iy=(vh-h)/2;
   if(v) v.style.clipPath=p>=1?"":`inset(${iy.toFixed(1)}px ${ix.toFixed(1)}px ${iy.toFixed(1)}px ${ix.toFixed(1)}px round ${r.toFixed(1)}px)`;
   const fr=document.getElementById("idIFrame"); if(fr){ fr.style.width=w.toFixed(1)+"px"; fr.style.height=h.toFixed(1)+"px"; fr.style.borderRadius=r.toFixed(1)+"px"; fr.style.opacity=String(uiClamp(1-(p-0.9)*10,0,1)); }
   const it=document.getElementById("idIntro"); if(it){ const tx=p*(ph?180:150); it.style.setProperty("--idtx",tx.toFixed(1)+"vw"); it.style.setProperty("--idh",(h/2).toFixed(1)+"px"); it.style.opacity=String(uiClamp(1-(p-0.78)*4.5,0,1)); }
@@ -158,7 +158,7 @@ function uiIntroSetOpen(on){
 function uiIntroAdd(d){ if(!UIS.on||!d) return; UIS.p=uiClamp(UIS.p+d,0,1); if(UIS.p>=1&&!UIS.open) uiIntroSetOpen(true); uiIntroSched(); }
 function uiIntroSetP(p){ UIS.p=uiClamp(p,0,1); if(UIS.p>=1) uiIntroSetOpen(true); else if(UIS.open) uiIntroSetOpen(false); uiIntroApply(); }   /* tests and the skip button */
 function uiIntroSkip(){
-  if(UIS.open||!UIS.on) return; const t0=performance.now(), p0=UIS.p, d=reduced()?1:560;
+  if(UIS.open||!UIS.on) return; const t0=performance.now(), p0=UIS.p, d=reduced()?1:420;
   const st=t=>{ if(!UIS.on||UIS.open) return; const k=Math.min(1,(t-t0)/d); UIS.p=p0+(1-p0)*k; if(k>=1) uiIntroSetOpen(true); uiIntroApply(); if(k<1) requestAnimationFrame(st); };
   requestAnimationFrame(st);
 }
