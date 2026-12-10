@@ -748,7 +748,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       // no sideways scroll: the page and every box of the article stay inside the screen
       for (const id of [[0, 'E001'], [22, 'E023']]) { await pg.evaluate(`lrnOpen("c7e",${id[0]},false)`); await pg.waitForTimeout(300);
         const sc = await pg.evaluate(() => { const out = []; document.querySelectorAll('#lArt, #lArt *, #c7Pick, #c7Pick *, #lIdx').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) out.push((e.className || e.tagName) + ':' + Math.round(r.left) + '..' + Math.round(r.right)); });
-          return { doc: document.documentElement.scrollWidth, body: document.body.scrollWidth, w: innerWidth, out: out.slice(0, 5) }; });
+          return { doc: (b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body), body: document.body.scrollWidth, w: innerWidth, out: out.slice(0, 5) }; });
         ok(sc.doc <= sc.w && sc.body <= sc.w && !sc.out.length, `${W}px ${id[1]}: no sideways scroll; the article, the picker and the index strip stay inside the screen ` + JSON.stringify(sc)); }
       await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
       for (const t of ['dark', 'light']) { const th = await theme(pg, t);
@@ -914,7 +914,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         await pg.evaluate(() => { const l = lrnCur(); window.__cvTx.forEach(window.__keep); (l.ro(LRN.st) || []).forEach((p) => p.forEach(window.__keep));
           (l.ctl || []).concat(l.tog || [], l.pre || [], l.act ? [l.act] : []).forEach((c) => window.__keep(c.ar)); window.__nodes(); });
         if (W === 390) { const sc = await pg.evaluate(() => { const out = []; document.querySelectorAll('#lArt, #lArt *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1)) out.push((e.className || e.tagName) + ':' + Math.round(r.left) + '..' + Math.round(r.right)); });
-            return { doc: document.documentElement.scrollWidth, w: innerWidth, cv: Math.round(document.getElementById('lCv').getBoundingClientRect().width), out: out.slice(0, 4) }; });
+            return { doc: (b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body), w: innerWidth, cv: Math.round(document.getElementById('lCv').getBoundingClientRect().width), out: out.slice(0, 4) }; });
           ok(sc.doc <= sc.w && !sc.out.length && sc.cv > 300, `390px ${id}: no sideways scroll with the lab; the canvas fills the column ${JSON.stringify(sc)}`); }
       }
       // a lesson whose text this copy lacks (E002: a frame) and another tab both stop the lab: no more frames drawn

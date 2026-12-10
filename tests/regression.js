@@ -380,7 +380,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
           await pg.evaluate('setAc("c172"); setTab("ckpt")'); await pg.waitForTimeout(1200);
           const c = await pg.evaluate(() => { const h = document.querySelector('#tp .ck7host'), sr = h && h.shadowRoot, w = sr && sr.querySelector('.ck-svgwrap');
             return { host: !!sr, hs: sr ? sr.querySelectorAll('.hs').length : 0, airliner: !!document.querySelector('#tp .ck'), ltr: !!w && w.getAttribute('dir') === 'ltr', app: !!sr && sr.querySelector('.cockpit-app').getAttribute('dir') === 'rtl',
-              foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '', m: !!CK7.m, sideways: document.documentElement.scrollWidth - document.documentElement.clientWidth }; });
+              foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '', m: !!CK7.m, sideways: (b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body) - document.documentElement.clientWidth }; });
           ok(c.host && c.hs >= 60 && !c.airliner && c.ltr && c.app && c.m && c.sideways <= 0, `${T}: the Cockpit tab holds the Cessna cockpit in a shadow root (${c.hs} hotspots, panel ltr, no airliner panel, no sideways scroll ${c.sideways})`);
           // on a phone the zoom buttons are a bar under the panel: at the start zoom and zoomed out to fit, no hotspot drawn on screen is under
           // them (over the panel they took the taps of DISPLAY BACKUP, CLR, ENT and the FMS knob, and of the hour meter once zoomed out)

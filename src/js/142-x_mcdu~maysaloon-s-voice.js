@@ -58,18 +58,18 @@ const MY_VS={el:null,prev:null,css:false};
 function myVsCss(){
   if(MY_VS.css) return; MY_VS.css=true; const st=document.createElement("style"); st.id="myvscss";
   st.textContent=`.myvs{position:fixed;inset:0;z-index:2400;display:grid;place-items:center;background:rgba(8,14,28,.5);padding:16px}.myvs[hidden]{display:none}
-.myvsp{background:var(--panel,#fff);color:var(--ink,#0e1a24);border:1px solid var(--line,#d3dce4);border-radius:20px;box-shadow:0 18px 50px rgba(10,20,50,.35);width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:16px 18px 18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.myvsp{background:var(--panel,#fff);color:var(--ink,#0e1a24);border:1px solid var(--line,#d3dce4);border-radius:var(--r-lg);box-shadow:0 18px 50px rgba(10,20,50,.35);width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:16px 18px 18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .myvsh{display:flex;align-items:center;justify-content:space-between;gap:10px}.myvsh b{font-size:17px}
 .myvsx{border:0;background:none;color:inherit;font:inherit;font-size:22px;line-height:1;width:40px;height:40px;border-radius:50%;cursor:pointer}.myvsx:hover,.myvsx:focus-visible{background:color-mix(in srgb,var(--accent,#1f5fbf) 14%,transparent)}
 .myvsr{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}.myvsr label{font-size:13.5px;font-weight:600}
-.myvsr select{width:100%;min-height:42px;font:inherit;font-size:14px;color:inherit;background:var(--bg,#f5f8fb);border:1px solid var(--line,#d3dce4);border-radius:12px;padding:6px 10px}
+.myvsr select{width:100%;min-height:42px;font:inherit;font-size:14px;color:inherit;background:var(--bg,#f5f8fb);border:1px solid var(--line,#d3dce4);border-radius:var(--r-lg);padding:6px 10px}
 .myvsr select:focus-visible,.myvsb:focus-visible,.myvsx:focus-visible{outline:3px solid var(--accent,#1f5fbf);outline-offset:2px}
-.myvsb{justify-self:start;min-height:40px;border:1px solid var(--accent,#1f5fbf);background:var(--accent,#1f5fbf);color:var(--accent-ink,#fff);border-radius:999px;font:inherit;font-size:14px;padding:6px 18px;cursor:pointer}
+.myvsb{justify-self:start;min-height:40px;border:1px solid var(--accent,#1f5fbf);background:var(--accent,#1f5fbf);color:var(--accent-ink,#fff);border-radius:var(--r-pill);font:inherit;font-size:14px;padding:6px 18px;cursor:pointer}
 .myvsb.alt{background:none;color:var(--accent,#1f5fbf)}
-.myvsn{margin:0;font-size:13px;line-height:1.7;color:var(--muted,#566574);background:color-mix(in srgb,var(--signal,#b8730a) 11%,var(--panel,#fff));border:1px solid color-mix(in srgb,var(--signal,#b8730a) 40%,var(--line,#d3dce4));border-radius:12px;padding:8px 12px}
+.myvsn{margin:0;font-size:13px;line-height:1.7;color:var(--muted,#566574);background:color-mix(in srgb,var(--signal,#b8730a) 11%,var(--panel,#fff));border:1px solid color-mix(in srgb,var(--signal,#b8730a) 40%,var(--line,#d3dce4));border-radius:var(--r-lg);padding:8px 12px}
 .myvsn ul{margin:4px 0;padding-inline-start:20px}.myvsn li{margin:2px 0}.myvsn.ok{background:color-mix(in srgb,var(--accent,#1f5fbf) 8%,var(--panel,#fff));border-color:var(--line,#d3dce4)}
 .myvsf{margin:0;font-size:12px;line-height:1.6;color:var(--muted,#566574)}
-@media (max-width:640px){.myvs{place-items:end center;padding:0}.myvsp{border-radius:20px 20px 0 0;width:100%;max-height:88dvh}}`;
+@media (max-width:640px){.myvs{place-items:end center;padding:0}.myvsp{border-radius:var(--r-lg) var(--r-lg) 0 0;width:100%;max-height:88dvh}}`;
   document.head.appendChild(st);
 }
 function myVsTag(a){ const t=[]; t.push(a.g==="m"?myT({ar:"رجالي",en:"male"}):a.g==="f"?myT({ar:"نسائي",en:"female"}):myT({ar:"غير محدد",en:"unspecified"})); if(a.nat) t.push(myT({ar:"طبيعي",en:"natural"})); if(a.v.localService) t.push(myT({ar:"محلي",en:"local"})); return t.join("، "); }

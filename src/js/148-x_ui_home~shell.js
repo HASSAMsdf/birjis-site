@@ -10,7 +10,7 @@ const uiThemeNow=()=>{ const t=document.documentElement.getAttribute("data-theme
 function uiThemeSync(){
   const b=document.getElementById("uiTheme"); if(!b) return; const d=uiThemeNow()==="dark";
   b.innerHTML=d?UI_ICO.sun:UI_ICO.moon; b.setAttribute("aria-label",d?"التبديل إلى الوضع الفاتح":"التبديل إلى الوضع الداكن"); b.title=d?"الوضع الفاتح":"الوضع الداكن";
-  try{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content",d?"#09090B":"#09090B"); }catch(e){}
+  try{ const m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content",d?"#09141E":"#09141E"); }catch(e){}
 }
 function uiThemeToggle(){
   const n=uiThemeNow()==="dark"?"light":"dark"; document.documentElement.setAttribute("data-theme",n);

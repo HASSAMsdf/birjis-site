@@ -323,7 +323,7 @@ const writes = new Set(); let LABS = {}, MAP = {};
     for (const L of ['ar', 'en']) { if (L === 'en') { await pg.evaluate('ilSetLang("en",{save:false})'); await pg.waitForTimeout(400); }
       wide.push(...await pg.evaluate(async ([ids, L]) => { const out = []; for (const id of ids) { c7OpenLesson(id); await new Promise((ok) => setTimeout(ok, L === 'en' ? 40 : 0));
         document.querySelectorAll('#lArt .leq .eq').forEach((e) => { if (e.scrollWidth > e.clientWidth + 1) out.push(`${id} ${L}: ${e.textContent.slice(0, 40)}`); });
-        if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`${id} ${L}: the page scrolls sideways`); } return out; }, [ids, L])); }
+        if ((b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body) > window.innerWidth + 1) out.push(`${id} ${L}: the page scrolls sideways`); } return out; }, [ids, L])); }
     await pg.evaluate('ilSetLang("ar",{save:false})'); await pg.setViewportSize({ width: 1000, height: 800 });
     ok(!wide.length, `at 390 px every lab formula line fits its box, Arabic and English (${wide.length}) ${wide.slice(0, 6).join(' | ')}`);
     for (const L of ['ar', 'en']) {
