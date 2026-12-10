@@ -45,6 +45,7 @@ function uiHomeHTML(){
   const thumb=id=>{ const tid=thumbOf(id), s=partThumb(S.ac,tid,bestView(S.ac,tid)); return s?`<img src="${s}" alt="" loading="lazy" decoding="async">`:uiIcon.part; };
   const cont=[];
   if(last&&L) cont.push(`<button type="button" class="uiRowC" data-uih="lesson:${last.b}:${last.i}"><span class="uiRi">${uiIcon.book}</span><span class="uiRt2"><small>${last.cont?"تابع الدرس":"ابدأ درسك"}</small><b>${esc(L.ar)}</b><em><span>${esc(LBOOK[last.b].ar)}</span><span><span>الدرس</span> ${last.i+1}</span></em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
+  if(due) cont.push(`<button type="button" class="uiRowC" data-uih="go:review"><span class="uiRi uiRiN"><b>${due}</b></span><span class="uiRt2"><small>مراجعة مستحقة</small><b>ابدأ المراجعة</b></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   if(lp) cont.push(`<button type="button" class="uiRowC" data-uih="part:${lp}"><span class="uiRi uiRiImg">${thumb(lp)}</span><span class="uiRt2"><small>آخر قطعة فتحتها</small><b>${esc(PARTS[lp].ar)}</b><em class="uiEn">${esc(PARTS[lp].en||"")}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   cont.push(`<button type="button" class="uiRowC" data-uih="go:fly"><span class="uiRi">${uiIcon.fly}</span><span class="uiRt2"><small>تدرّب</small><b>جرّب الطيران بمنظور الطيار</b><em>إقلاع وهبوط واقتراب بسيناريوهات جاهزة</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   return `${typeof uiStageHTML==="function"?uiStageHTML():""}<div class="uiHome">
@@ -61,7 +62,6 @@ function uiHomeHTML(){
       ${uiFig(td.l/goal,`${td.l}/${goal}`,"هدف اليوم")}
       ${uiFig(Math.min(1,st/7),`${st}`,st?"يوم متتالٍ":"السلسلة")}
       ${uiFig(tot?dn/tot:0,`${tot?Math.round(dn/tot*100):0}%`,"الدروس")}
-      ${due?`<button type="button" class="uiRg uiDue" data-uih="go:review"><b>${due}</b><small>مراجعة مستحقة</small></button>`:""}
     </div>
   </div></section>
   <div class="uiHeroBtns"><button type="button" class="btn uiGhost" data-uih="search">${uiIcon.search}<span>ابحث عن قطعة أو درس…</span></button></div>
