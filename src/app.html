@@ -1583,6 +1583,11 @@ html body #q:dir(ltr):not(:placeholder-shown){background-position:left 13px cent
 html[lang="en"] body #q:placeholder-shown{background-position:left 13px center}
 /* English sub-lines inside Arabic cards end at the card's start edge */
 :root:not([lang="en"]) #cEn,:root:not([lang="en"]) .lbk small{text-align:end}
+/* the story reads as a letter: the panel is as wide as its measure */
+.abW{max-inline-size:calc(52ch + var(--s6) * 2 + 2px)}
+/* no one-word last lines where the browser can help */
+html body .acGateSub,.idSub,.uiHero p{text-wrap:pretty}
+html body .lbk b,html body .uiCard b,.uiQ b{text-wrap:balance}
 /* while the tour's opening screen is up, nothing below it takes the keyboard */
 html.uiIntro .idCh,html.uiIntro .uiHome,html.uiIntro .idDashTop{visibility:hidden}
 /* the way back to the 3D tour, beside the welcome replay */
@@ -1591,6 +1596,8 @@ html body .bwRp{gap:var(--s2);flex-wrap:wrap}
 #cIns:empty{display:none}
 /* a browser without :has() gets no scroll padding from the rule above: the lesson keeps clear of the strip on its own */
 @supports not selector(:has(*)){html body #lArt{scroll-margin-block-start:calc(64px + env(safe-area-inset-top,0px))}}
+/* the assistant's status line: no dot left alone before its text arrives */
+html body .aimode:empty{display:none}
 /* a lesson's English title is a title, not data */
 html body .len{font-family:var(--font-ar);font-size:var(--fs-sm)}
 /* overlays the scripts inject: the two shadow tokens */
