@@ -1573,6 +1573,8 @@ html[lang="en"] body #q:placeholder-shown{background-position:left 13px center}
 html.uiIntro .idCh,html.uiIntro .uiHome,html.uiIntro .idDashTop{visibility:hidden}
 /* the way back to the 3D tour, beside the welcome replay */
 html body .bwRp{gap:var(--s2);flex-wrap:wrap}
+/* a locked card empties the inspection list: no gap under its open summary */
+#cIns:empty{display:none}
 /* a browser without :has() gets no scroll padding from the rule above: the lesson keeps clear of the strip on its own */
 @supports not selector(:has(*)){html body #lArt{scroll-margin-block-start:calc(64px + env(safe-area-inset-top,0px))}}
 /* a lesson's English title is a title, not data */
@@ -1698,9 +1700,9 @@ html:has(body:not(.uiStickView) #tabs:not([hidden])){scroll-padding-block-start:
         <label class="arow"><span class="status">الوضع</span><input type="range" id="aV" min="0" max="100" step="1" value="0"></label>
       </section>
       <button class="btn wide" type="button" id="cAsk">اسأل المهندس عن هذه القطعة</button>
+      <details open><summary>نقاط الفحص</summary><ul id="cIns"></ul></details>
       <details><summary>المكوّنات</summary><dl id="cComp"></dl></details>
       <details><summary>المثبتات المستخدمة</summary><div id="cFx"></div></details>
-      <details><summary>نقاط الفحص</summary><ul id="cIns"></ul></details>
       <details id="uiCardRel" hidden><summary>قطع ذات صلة</summary><div></div></details>
       <details id="uiCardRef" hidden><summary>مراجع للتوسّع</summary><div></div></details>
       <details class="lnotebox" id="cNoteBox"><summary>ملاحظتي</summary><textarea dir="auto" id="cNote" data-note="" aria-label="ملاحظتي" rows="3" placeholder="اكتب ملاحظتك هنا، تُحفظ تلقائياً في متصفحك." maxlength="2000"></textarea></details>
