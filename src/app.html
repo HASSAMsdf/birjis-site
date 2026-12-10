@@ -185,7 +185,7 @@ html.acGateOn,html.acGateOn body{overflow:hidden}
 .acPlans::backdrop{background:color-mix(in srgb,var(--shade) 60%,transparent)}
 .acPlans>*{margin-inline:20px}
 .acPlHd{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s2);margin:0;padding:20px 20px var(--s2)}
-.acPlKick{margin:0 0 var(--s1);color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.02em}
+.acPlKick{margin:0 0 var(--s1);color:var(--accent);font-weight:700;font-size:13px}
 .acPlHd h2{margin:0;font-size:24px}
 .acPlHd .x{flex:none;min-width:44px;min-height:44px;border:0;background:none;color:var(--muted);font-size:26px;cursor:pointer}
 .acPlState{display:grid;gap:var(--s2);margin-block:var(--s3);padding:var(--s3) var(--s4);border-radius:var(--r-lg);border:1px solid var(--line)}
@@ -220,7 +220,7 @@ html.acGateOn,html.acGateOn body{overflow:hidden}
 .acPlans>.acPv{margin:var(--s2) 20px 0}
 .acPv{margin:0;padding:var(--s2) var(--s3);border-radius:var(--r-lg);border:1px dashed color-mix(in srgb,var(--signal) 50%,var(--line));background:color-mix(in srgb,var(--signal) 7%,var(--panel));font-size:13px;line-height:1.6}
 /* renewal reminder */
-.acBan{display:flex;align-items:center;gap:var(--s3);margin:var(--s2) auto;max-width:900px;padding:var(--s2) var(--s3);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:var(--r-lg);background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-size:14px}
+.acBan{display:flex;align-items:center;gap:var(--s3);margin:var(--s2) auto;max-width:900px;padding:var(--s2) var(--s3);border:1px solid color-mix(in srgb,var(--caution) 45%,var(--line));border-radius:var(--r-lg);background:color-mix(in srgb,var(--caution) 9%,var(--panel));font-size:14px}
 .acBan span{flex:1;line-height:1.5}.acBan .btn{min-height:40px}
 .acBan .x{min-width:40px;min-height:40px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
 /* phones: with the four aircraft (A380, 747, 737, 172) and the account button the header has seven items; keep the logo mark whole and drop the
@@ -1565,6 +1565,14 @@ body.uiStageOn .uiHome{position:relative;background:var(--bg);padding-block-star
   .idIn{max-width:560px}
 }
 @media (max-width:700px){.idSub,.idScroll{display:none} .idIn{gap:var(--s3)}}
+/* review fixes (2026-12-10) */
+/* a lesson's English title is a title, not data */
+html body .len{font-family:var(--font-ar);font-size:var(--fs-sm)}
+/* overlays the scripts inject: the two shadow tokens */
+html body .bobmenu,html body .bobcap,html body .bobtab{box-shadow:var(--sh-float)}
+html body .myvsp,html body .myShP{box-shadow:var(--sh-over)}
+html body .lvLv{box-shadow:none}
+
 /* touch: the controls a learner taps first stand 44px, and focus never lands under the bottom bar */
 html body .secv2f nav a{display:inline-flex;align-items:center;min-block-size:32px}
 @media (max-width:999px),(pointer:coarse){
