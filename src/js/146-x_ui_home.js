@@ -85,7 +85,8 @@ function uiHomeHTML(){
   ${typeof abHTML==="function"?abHTML():""}
   </div>`;
 }
-function uiOpenLesson(b,i){ try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i:+i})); }catch(e){} setTab("learn"); }
+function uiOpenLesson(b,i){ try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i:+i})); }catch(e){} setTab("learn");
+  const a=document.getElementById("lArt"); if(a&&a.scrollIntoView){ try{ a.scrollIntoView({block:"start"}); }catch(e){} } }   /* the lesson, not the book list above it; instant, since the shell has just reset the scroll */
 function uiHomeMount(root){
   const box=root.querySelector("#uiHeroBob");
   if(box){ let ok=false; if(typeof bobMount==="function"){ try{ UIH.bob=bobMount(box,{size:matchMedia("(min-width:900px)").matches?100:76,view:"full"}); ok=!!UIH.bob; }catch(e){ UIH.bob=null; } }
