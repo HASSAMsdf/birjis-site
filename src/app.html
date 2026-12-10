@@ -1434,6 +1434,19 @@ html body .secv2f{margin:0;font-size:var(--fs-sm)}
 /* the replay button and the maker's story (098) */
 html body .bwRpB{border-radius:var(--r);background:var(--panel);border-color:var(--line)}
 html body .bwRpB:hover{border-color:var(--line2)}
+/* her welcome layer (106): the page's ground, the ink-filled action, the radius scale, and the layer's own fade as its only motion */
+html body .bwW{background:var(--bg)}
+html body .bwSt,html body .bwLg::before{display:none}
+html body .bwLg svg{filter:none}
+html body .bwGo,html body .bwNx{background:var(--ink);color:var(--bg);border-radius:var(--r);box-shadow:none;font-weight:600}
+html body .bwGo:hover,html body .bwNx:hover{background:var(--ink2)}
+html body .bwRl button,html body .bwLs{border-radius:var(--r)}
+html body .bwLs button{border-radius:var(--r-sm)}
+html body .bwLs button[aria-pressed="true"]{background:var(--panel3);color:var(--ink);box-shadow:var(--ring)}
+html body .bwNmI{border-color:var(--line2);border-radius:var(--r)}
+html body .bwW.bwIn :is(.bwLg,.bwWk,.bwBub,.bwLs,.bwGo,.bwSk,.bwFm){animation:none}
+html body .bwWk span[lang="ar"]{letter-spacing:0}
+html body .bwNmI[aria-invalid="true"]{border-color:var(--warn)}
 .abW{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;padding:var(--s5) var(--s4);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--panel);color:var(--ink)}
 .abE,:root[lang="en"] .abA{display:none}
 :root[lang="en"] .abE{display:block}
