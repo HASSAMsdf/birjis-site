@@ -1207,7 +1207,7 @@ html body .uiNav .tg[aria-pressed="true"] .uiNi{background:var(--panel3);transfo
 @media (min-width:1180px){html body[data-dest="plane"] .app{--appw:1600px}}
 
 /* --- sub-tabs: underlined --- */
-html body .tabs{margin-block-start:calc(var(--s3) * -1);background:var(--bg)}
+html body .tabs{top:env(safe-area-inset-top,0px);margin-block-start:calc(var(--s3) * -1);background:var(--bg)}
 html body .tsub{border:0;border-block-end:1px solid var(--line);border-radius:0;background:var(--bg);box-shadow:none;gap:0;padding:0}
 html body .tsub button{flex:0 0 auto;border-radius:0;padding:var(--s2) var(--s4);min-height:44px;font-weight:500;font-size:var(--fs-sm);color:var(--muted);background:transparent;box-shadow:none}
 html body .tsub button:hover{color:var(--ink)}
@@ -1298,7 +1298,7 @@ html body .fgo .status:empty{display:none}
 }
 @media (max-width:640px){
   html body .fgo{padding-left:80px}   /* keeps clear of the Bobby tab in the corner (it is placed with `left`) */
-  html body .flysetup .fsec .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--s4) * -1);padding-inline:var(--s4);padding-block-end:var(--s1)}
+  html body .flysetup .fsec .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--s4) * -1);padding-inline:var(--s4);padding-block:var(--s1);margin-block-start:calc(var(--s1) * -1)}
   html body .flysetup .fsec .chips::-webkit-scrollbar{display:none}
   html body .flysetup .fsec .chips .chip{flex:none;white-space:nowrap}
   html body .flysetup .fkapts{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(188px,62%);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--s4) * -1);padding-inline:var(--s4);padding-block-end:var(--s2);scrollbar-width:none}
@@ -1566,6 +1566,12 @@ body.uiStageOn .uiHome{position:relative;background:var(--bg);padding-block-star
 }
 @media (max-width:700px){.idSub,.idScroll{display:none} .idIn{gap:var(--s3)}}
 /* review fixes (2026-12-10) */
+/* a focus ring drawn inside the tabs and the bar, which a scroller or the screen edge would cut */
+html body .tsub button:focus-visible,html body .uiNav .tg:focus-visible{outline-offset:-2px}
+/* chips keep their outer ring (inside, it would hide a pressed chip's accent edge): their scroller gives it room */
+html body .uiFr{padding:var(--s1)}
+/* a browser without :has() gets no scroll padding from the rule above: the lesson keeps clear of the strip on its own */
+@supports not selector(:has(*)){html body #lArt{scroll-margin-block-start:calc(64px + env(safe-area-inset-top,0px))}}
 /* a lesson's English title is a title, not data */
 html body .len{font-family:var(--font-ar);font-size:var(--fs-sm)}
 /* overlays the scripts inject: the two shadow tokens */
@@ -1598,6 +1604,10 @@ html body .secv2f nav a{display:inline-flex;align-items:center;min-block-size:32
   html{scroll-padding-block-end:calc(var(--nav-h) + var(--s5) + env(safe-area-inset-bottom))}
   html.nlBadge{scroll-padding-block-end:calc(var(--nav-h) + var(--s5) + max(env(safe-area-inset-bottom),var(--nl-badge-h)))}
 }
+/* a control or heading scrolled to lands clear of the sticky sub-tab strip and of the flight start bar (with or without the host badge) */
+html:has(body:not(.uiStickView) #tabs:not([hidden])){scroll-padding-block-start:calc(44px + var(--s4) + env(safe-area-inset-top))}
+@media (max-width:999px){html:has(.fgo){scroll-padding-block-end:calc(var(--nav-h) + 66px + var(--s2) + var(--s4) + max(env(safe-area-inset-bottom),var(--nl-badge-h,0px)))}}
+@media (min-width:1000px){html:has(.fgo){scroll-padding-block-end:calc(66px + var(--s3) + var(--s4) + var(--nl-badge-h,0px))}}
 @media (prefers-reduced-motion:reduce){
   html.js .idCh .idCard,html.js .idCh:not(.on) .idCard{transition:none;opacity:1;transform:none}
   html body .btn,html body .chip,html body .uiNav .tg,.uiRowC,.uiQ,.idBtn,.idCont,.idSkip,.idRail i,.abBt a{transition:none}
