@@ -300,16 +300,17 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (md === "xray" || md === "system") setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
       if (want.length) { want.forEach((p) => tint(P[p], true)); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50); land(); } return want; }
     // the stage lands 8 px below the sticky header (.top on the site, .rv-top in the review copy, whose note can wrap to two lines), not under it.
-    // The Arabic font may still be loading here (font-display:swap): when it swaps in, the header and the text above the stage get shorter while
-    // the smooth scroll (html{scroll-behavior:smooth}) still runs to its old target. So once the fonts are in, measure again and, if the stage
-    // is not at header+8, land once more without animation (not if the reader has scrolled or tapped meanwhile).
+    // The Arabic font may still be loading here (font-display:swap): when it swaps in, the header and the text above the stage change height.
+    // So once the fonts are in, measure again and, if the stage is not at header+8, land once more (not if the reader has scrolled or tapped
+    // meanwhile). Both landings are then without animation; the smooth scroll (html{scroll-behavior:smooth}) is kept for when no font is pending.
     function land() { const at = () => { const hdr = document.querySelector(".top, .rv-top"), hs = hdr && getComputedStyle(hdr);
         const m = hs && /sticky|fixed/.test(hs.position) ? Math.ceil((parseFloat(hs.top) || 0) + hdr.getBoundingClientRect().height) + 8 : 0; host.style.scrollMarginTop = m + "px"; return m; };
-      at(); host.scrollIntoView({ block: "start" });
-      const F = document.fonts; if (!F || !F.ready || F.status !== "loading") return;   // no font pending (or an old browser without document.fonts): nothing will move
-      let user = false; const stop = () => (user = true), EV = ["wheel", "touchstart", "keydown"]; EV.forEach((e) => addEventListener(e, stop, { passive: true }));
-      F.ready.then(() => requestAnimationFrame(() => { EV.forEach((e) => removeEventListener(e, stop, { passive: true })); if (user || Math.abs(host.getBoundingClientRect().top - at()) <= 1) return;
-        try { host.scrollIntoView({ block: "start", behavior: "instant" }); } catch { const s = document.documentElement.style; s.scrollBehavior = "auto"; host.scrollIntoView({ block: "start" }); s.scrollBehavior = ""; } })); }
+      const jump = () => { try { host.scrollIntoView({ block: "start", behavior: "instant" }); } catch { const s = document.documentElement.style; s.scrollBehavior = "auto"; host.scrollIntoView({ block: "start" }); s.scrollBehavior = ""; } };
+      at(); const F = document.fonts; if (!F || !F.ready || F.status !== "loading") { host.scrollIntoView({ block: "start" }); return; }   // no font pending (or an old browser without document.fonts): nothing will move
+      // a font is still on its way: land at once. A smooth scroll that has not started when the fonts arrive (the first picture keeps the page busy)
+      // would run on to its old target after the correction below, and leave the stage under the header
+      jump(); let user = false; const stop = () => (user = true), EV = ["wheel", "touchstart", "keydown"]; EV.forEach((e) => addEventListener(e, stop, { passive: true }));
+      F.ready.then(() => requestAnimationFrame(() => { EV.forEach((e) => removeEventListener(e, stop, { passive: true })); if (user || Math.abs(host.getBoundingClientRect().top - at()) <= 1) return; jump(); })); }
     const want = deep();
     addEventListener("hashchange", () => { if (!param("parts")) return; select(null); Object.values(P).forEach((g) => tint(g, false)); deep(); });
     if (!RM && !want.length) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; canvas.addEventListener("pointerdown", () => (controls.autoRotate = false), { once: true }); setTimeout(() => (controls.autoRotate = false), 9000); }
