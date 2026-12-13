@@ -151,5 +151,5 @@ export function skinDetail(root, parts, mats, { size = 1024, relief = true, anis
     hx.putImageData(out, 0, 0); normalMap = new THREE.CanvasTexture(CH); normalMap.anisotropy = anisotropy; }
   const map = new THREE.CanvasTexture(CC); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = anisotropy;
   for (const m of mats) { m.map = map; if (normalMap) { m.normalMap = normalMap; m.normalScale.set(0.7, 0.7); if (m.isMeshPhysicalMaterial) { m.clearcoatNormalMap = normalMap; m.clearcoatNormalScale.set(0.45, 0.45); } } m.needsUpdate = true; }
-  return { map, normalMap, ms: Math.round(performance.now() - t0), sheet: { L, s, islands: I }, dispose() { map.dispose(); normalMap?.dispose(); CC.width = CC.height = 0; if (CH) CH.width = CH.height = 0; } };
+  return { map, normalMap, meshes: meshes.map((m) => m.o), ms: Math.round(performance.now() - t0), sheet: { L, s, islands: I }, dispose() { map.dispose(); normalMap?.dispose(); CC.width = CC.height = 0; if (CH) CH.width = CH.height = 0; } };
 }

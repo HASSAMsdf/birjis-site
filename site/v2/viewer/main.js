@@ -8,6 +8,7 @@ import { OrbitControls } from "three-v2/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three-v2/examples/jsm/renderers/CSS2DRenderer.js";
 import { makeEnv, ENVS } from "./envs.js";
 import { skinDetail } from "./detail.js";
+import { makeShade } from "./shade.js";
 import { buildC172, SYS, CYL, TRAVEL, CABIN } from "./model.js";
 import { TOURS } from "./tours.js";
 
@@ -95,7 +96,7 @@ function boot() {
     const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
     // ---- render on demand
-    let need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false }; const req = () => (need = true);
+    let hook = null, drawn = false, need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false }; const req = () => (need = true);
     controls.addEventListener("change", req);
     let composer = null, outline = null;
     if (level === "high") { try { const [{ EffectComposer }, { RenderPass }, { OutlinePass }, { OutputPass }] = await Promise.all([import("three-v2/examples/jsm/postprocessing/EffectComposer.js"), import("three-v2/examples/jsm/postprocessing/RenderPass.js"), import("three-v2/examples/jsm/postprocessing/OutlinePass.js"), import("three-v2/examples/jsm/postprocessing/OutputPass.js")]);
@@ -118,23 +119,21 @@ function boot() {
     const clouds = new THREE.Group(); { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; for (let i = 0; i < 26; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.8 })); const a = (i / 26) * Math.PI * 2; s.position.set(Math.cos(a) * (18 + (i % 5) * 3), -3 + (i % 4) * 2.5, Math.sin(a) * (18 + (i % 3) * 4)); s.scale.setScalar(6 + (i % 4) * 2); clouds.add(s); } }
     clouds.visible = false; scene.add(clouds);
-    const shadowM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0.6 }); const shadow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), shadowM); shadow.position.set(-1.4, 0.003, 0); scene.add(shadow);
-    function contactShadow() {   // top-down silhouette rendered once, blurred on the CPU (no shadow maps: cheap on phones)
-      const S = 256, rt = new THREE.WebGLRenderTarget(S, S), cam = new THREE.OrthographicCamera(-7, 7, 7, -7, 0.01, 6); cam.up.set(1, 0, 0); cam.position.set(-1.4, 4, 0); cam.lookAt(-1.4, 0, 0);
-      const keep = [floor.visible, hangar.visible, shadow.visible, clouds.visible, scene.background, scene.overrideMaterial]; floor.visible = hangar.visible = shadow.visible = clouds.visible = false; scene.background = null;
-      scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 }); renderer.setRenderTarget(rt); renderer.setClearColor(0xffffff, 1); renderer.clear(); renderer.render(scene, cam); renderer.setRenderTarget(null);
-      [floor.visible, hangar.visible, shadow.visible, clouds.visible, scene.background, scene.overrideMaterial] = keep;
-      const px = new Uint8Array(S * S * 4); renderer.readRenderTargetPixels(rt, 0, 0, S, S, px); rt.dispose();
-      let a = new Float32Array(S * S); for (let i = 0; i < S * S; i++) a[i] = 1 - px[i * 4] / 255;
-      const blur = (src, r) => { const t = new Float32Array(S * S), o = new Float32Array(S * S); for (let y = 0; y < S; y++) { let s = 0; for (let x = -r; x <= r; x++) s += src[y * S + Math.min(S - 1, Math.max(0, x))]; for (let x = 0; x < S; x++) { t[y * S + x] = s / (2 * r + 1); s += src[y * S + Math.min(S - 1, x + r + 1)] - src[y * S + Math.max(0, x - r)]; } }
-        for (let x = 0; x < S; x++) { let s = 0; for (let y = -r; y <= r; y++) s += t[Math.min(S - 1, Math.max(0, y)) * S + x]; for (let y = 0; y < S; y++) { o[y * S + x] = s / (2 * r + 1); s += t[Math.min(S - 1, y + r + 1) * S + x] - t[Math.max(0, y - r) * S + x]; } } return o; };
-      a = blur(blur(blur(a, 5), 5), 3);
-      const c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d"), im = x.createImageData(S, S); for (let i = 0; i < S * S; i++) { im.data[i * 4 + 3] = Math.min(255, a[i] * 230); }
-      x.putImageData(im, 0, 0); shadowM.map?.dispose(); shadowM.map = new THREE.CanvasTexture(c); shadowM.map.colorSpace = THREE.SRGBColorSpace; shadowM.map.flipY = false; shadowM.needsUpdate = true; req();
-    }
+    const shadowM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }); const shadow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), shadowM); shadow.position.set(-1.4, 0.003, 0); scene.add(shadow);
+    // the shadow on the ground and the occlusion baked into the skin (shade.js): made on the graphics card and kept in textures; the shadow is drawn again only when the parts move apart or come back
+    const notAircraft = [floor, hangar, clouds, shadow], skin = [mats.paint, mats.stripe, mats.stripe2], shade = makeShade(renderer, scene, M.root, { hide: notAircraft, ground: { x: -1.4, size: 14 } });
+    function contactShadow() { shadowM.map = shade.shadow(); req(); }
+    // the occlusion is baked with the aircraft whole and at rest, whatever the page shows at that moment (a lesson's link can open it taken apart)
+    const atRest = (f) => { const keep = Object.values(P).map((g) => [g, g.position.clone(), g.visible]); for (const [g] of keep) { g.position.copy(g.userData.base); g.visible = !g.userData.internal || rest(g); } M.root.updateMatrixWorld(true);
+      try { f(); } finally { for (const [g, p, v] of keep) { g.position.copy(p); g.visible = v; } M.root.updateMatrixWorld(true); } };
+    // parts taken apart or shown alone do not carry their neighbours' shade (a selected part wears a copy of its material, so the meshes are walked too)
+    const shaded = () => { const k = mode.explode || mode.iso ? 0 : 1; skin.forEach((m) => (m.aoMapIntensity = k)); M.root.traverse((o) => { if (o.isMesh && o.material.aoMap) o.material.aoMapIntensity = k; }); };
     function setEnv(e) { const E = ENVS[e]; scene.background = BG[e]; floor.visible = e === "studio"; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; shadow.visible = e !== "sky";
       scene.environment = envMap(e); scene.environmentIntensity = E.ibl; mats.glass.envMap = scene.environment; mats.glass.envMapIntensity = E.ibl * 2.4; mats.glass.needsUpdate = true; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
     setEnv("studio"); contactShadow();
+    // the occlusion: medium and high. The shade is soft, so a 512 sheet is enough on both; high looks from twice as many directions. It starts once the page has
+    // settled (the scroll to the stage, the first pictures) and takes two directions a frame; the picture is drawn again only when the sheet is ready
+    let aoFrom = Infinity; if (level !== "low" && shade.occlusion(detail.meshes, skin, { dirs: level === "high" ? 64 : 32, pose: atRest })) { aoFrom = performance.now() + 1200; setTimeout(req, 1250); }
 
     // ---- cut faces (cutaway) are tinted: the shell materials get a back-face colour
     const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.6);
@@ -195,11 +194,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function system(s) { mode.system = s; ghost(!!s || mode.xray); showInternals(s ? (g) => g.userData.system === s : mode.xray ? () => true : null);
       for (const g of Object.values(P)) { if (g.userData.system === s && s) tint(g, true, new THREE.Color(SYS[s]).getHex(), 0.35); else if (g !== selected) tint(g, false); }
       if (s) fit(Object.values(P).filter((g) => g.userData.system === s), 1.4); anim.fuel = s === "fuel"; req(); }
-    function explode(on) { mode.explode = on; const from = Object.values(P).map((g) => [g, g.position.clone()]);
+    function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g.position.clone()]);
       tween(700, (k) => { for (const [g, p0] of from) { const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01;
       tween(500, (k) => g.position.lerpVectors(p0, out ? b.clone().add(e.multiplyScalar(1.4)) : b, k)); }
-    function isolate(id) { mode.iso = id; for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
+    function isolate(id) { mode.iso = id; shaded(); for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
       if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) { internals.forEach((g) => (g.visible = mode.xray || !!mode.system || mode.cut || rest(g))); } showCard(selected?.userData.part_id || id); req(); }
     cutR.addEventListener("input", () => { cutPlane.constant = -0.7 + (cutR.value / 100) * 1.6; req(); });
 
@@ -207,7 +206,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const surf = (name) => { const out = []; M.root.traverse((o) => { if (o.name === name) out.push(o); }); return out; };
     const AIL = [...surf("aileron_r"), ...surf("aileron_l")], FLP = [...surf("wing_flaps_r"), ...surf("wing_flaps_l")], ELV = P.elevator, RUD = P.rudder;
     const flowPts = new THREE.BufferGeometry(), FN = 260, fp = new Float32Array(FN * 3); for (let i = 0; i < FN; i++) { fp[i * 3] = 4 - Math.random() * 11; fp[i * 3 + 1] = 0.4 + Math.random() * 2.4; fp[i * 3 + 2] = (Math.random() - 0.5) * 12; }
-    flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow);
+    flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow); notAircraft.push(flow);
     const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null; if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
     // the turning propeller: at speed the two blades are a faint disc (drawn once on a canvas: denser toward the hub, the painted tips a ring)
@@ -243,7 +242,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
         pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
       controls.update();
-      if (need || moving || controls.enableDamping) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; }
+      if (shade.ao?.pending && !mode.lab && performance.now() > aoFrom) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end
+      if (need || moving || controls.enableDamping) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; }
+      if (hook && drawn) { window.__v3d = hook; hook = null; }
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
@@ -297,8 +298,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     addEventListener("hashchange", () => { if (!param("parts")) return; select(null); Object.values(P).forEach((g) => tint(g, false)); deep(); });
     if (!RM && !want.length) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; canvas.addEventListener("pointerdown", () => (controls.autoRotate = false), { once: true }); setTimeout(() => (controls.autoRotate = false), 9000); }
 
-    // test / check:3d hook
-    window.__v3d = { level, three: THREE.REVISION, detail, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
+    // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
+    hook = { level, three: THREE.REVISION, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
         return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun } };
