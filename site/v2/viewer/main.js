@@ -72,12 +72,21 @@ function boot() {
     const envMap = (e) => { if (!envRT[e]) { envRT[e] = makeEnv(pm, e); if (Object.keys(envRT).length === Object.keys(ENVS).length) { pm.dispose(); pm = null; } } return envRT[e].texture; };
     const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 0.2), sun = new THREE.DirectionalLight(0xffffff, 1.5); scene.add(hemi, sun);
     const M = buildC172(); scene.add(M.root); const P = M.parts, mats = M.materials;
+    // ---- materials by quality level (the model's own are plain standard materials, the same on the app's older three.js)
+    const swap = (old, neu) => { M.root.traverse((o) => { if (o.isMesh && o.material === old) o.material = neu; }); old.dispose(); return neu; };
+    // the body paint and its two stripes: a clear coat over the colour on medium and high; on low the plain material, a little glossier
+    for (const k of ["paint", "stripe", "stripe2"]) { const o = mats[k];
+      if (level === "low") o.roughness = 0.28; else mats[k] = swap(o, new THREE.MeshPhysicalMaterial({ name: o.name, color: o.color, roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07 })); }
+    // the wing tips are moulded plastic in the body colour: no clear coat
+    mats.plastic = new THREE.MeshStandardMaterial({ name: "plastic", color: mats.paint.color, roughness: 0.55, metalness: 0 }); P.wingtip.traverse((o) => { if (o.isMesh && o.material === mats.paint) o.material = mats.plastic; });
+    // the glass: an ordinary see-through material that mirrors the environment (its reflection is kept strong although the pane is faint)
+    Object.assign(mats.glass, { roughness: 0.03, metalness: 0, opacity: 0.42 }); mats.glass.color.set(0x1a2733);
     const controls = new OrbitControls(camera, canvas); controls.enableDamping = !RM; controls.dampingFactor = 0.08; controls.minDistance = 2.2; controls.maxDistance = 24; controls.maxPolarAngle = Math.PI * 0.58; controls.target.set(-1.3, 1.0, 0);
     camera.position.set(8.8, 4.8, -12.2);
     // keep the base pose of every part (for explode and tours)
     for (const g of Object.values(P)) g.userData.base = g.position.clone();
     const internals = Object.values(P).filter((g) => g.userData.internal); internals.forEach((g) => (g.visible = false));
-    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
+    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
     // ---- render on demand
     let need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false }; const req = () => (need = true);
@@ -118,7 +127,7 @@ function boot() {
       x.putImageData(im, 0, 0); shadowM.map?.dispose(); shadowM.map = new THREE.CanvasTexture(c); shadowM.map.colorSpace = THREE.SRGBColorSpace; shadowM.map.flipY = false; shadowM.needsUpdate = true; req();
     }
     function setEnv(e) { const E = ENVS[e]; scene.background = BG[e]; floor.visible = e === "studio"; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; shadow.visible = e !== "sky";
-      scene.environment = envMap(e); scene.environmentIntensity = E.ibl; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
+      scene.environment = envMap(e); scene.environmentIntensity = E.ibl; mats.glass.envMap = scene.environment; mats.glass.envMapIntensity = E.ibl * 2.4; mats.glass.needsUpdate = true; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
     setEnv("studio"); contactShadow();
 
     // ---- cut faces (cutaway) are tinted: the shell materials get a back-face colour
@@ -246,7 +255,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       else if (a === "more") { more.hidden = !more.hidden; b.setAttribute("aria-expanded", String(!more.hidden)); }
       else if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("vfull")); else wrap.classList.toggle("vfull"); setTimeout(size, 200); } });
     more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value;
-      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") setEnv(v); else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); req(); }
+      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") setEnv(v); else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); mats.plastic.color.copy(mats.paint.color); req(); }
       else if (s === "tour") tour(v); else if (s === "pick") { if (v) select(v); } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
     canvas.addEventListener("keydown", (e) => { const k = e.key, r = 0.08; const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
       if (k === "ArrowLeft") sph.theta -= r; else if (k === "ArrowRight") sph.theta += r; else if (k === "ArrowUp") sph.phi = Math.max(0.15, sph.phi - r); else if (k === "ArrowDown") sph.phi = Math.min(controls.maxPolarAngle, sph.phi + r);

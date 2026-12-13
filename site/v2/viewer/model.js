@@ -15,14 +15,15 @@ export function materials() {
     stripe: new THREE.MeshStandardMaterial({ color: 0xffb23e, roughness: 0.35, metalness: 0.05, name: "stripe" }),
     stripe2: new THREE.MeshStandardMaterial({ color: 0x1b2433, roughness: 0.4, metalness: 0.05, name: "stripe2" }),
     glass: new THREE.MeshStandardMaterial({ color: 0x223040, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.38, depthWrite: false, name: "glass" }),
-    metal: new THREE.MeshStandardMaterial({ color: 0xb9c0c8, roughness: 0.3, metalness: 0.85, name: "metal" }),
+    metal: new THREE.MeshStandardMaterial({ color: 0xc3c8ce, roughness: 0.3, metalness: 1, name: "metal" }),                 // bare aluminium and steel
     dark: new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.55, metalness: 0.3, name: "dark" }),
-    rubber: new THREE.MeshStandardMaterial({ color: 0x151517, roughness: 0.9, metalness: 0, name: "rubber" }),
+    rubber: new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.93, metalness: 0, name: "rubber" }),              // tyres
     interior: new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.8, metalness: 0.05, name: "interior" }),
     seat: new THREE.MeshStandardMaterial({ color: 0x3b3430, roughness: 0.85, name: "seat" }),
     panel: new THREE.MeshStandardMaterial({ color: 0x1d2024, roughness: 0.6, metalness: 0.2, name: "panel" }),
     screen: new THREE.MeshStandardMaterial({ color: 0x0b1a2a, emissive: 0x0d3b66, emissiveIntensity: 0.6, roughness: 0.2, name: "screen" }),
-    prop: new THREE.MeshStandardMaterial({ color: 0x2b2f36, roughness: 0.45, metalness: 0.4, name: "prop" }),
+    prop: new THREE.MeshStandardMaterial({ color: 0xa7adb5, roughness: 0.36, metalness: 0.9, name: "prop" }),                // the propeller: brushed aluminium
+    exhaust: new THREE.MeshStandardMaterial({ color: 0x7a6a5c, roughness: 0.48, metalness: 0.9, name: "exhaust" }),          // heat-stained steel
     tip: new THREE.MeshStandardMaterial({ color: 0xf0705f, roughness: 0.4, name: "tip" }),
   };
   for (const [k, c] of Object.entries(SYS)) m["sys_" + k] = new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.35, name: "sys_" + k });
@@ -242,7 +243,7 @@ export function buildC172() {
   part("alternate_air_door", [[at(box(0.02, 0.06, 0.08), 2.25, 0.78, 0.12), M.tip]], { system: "induction", internal: true });
   part("exhaust_riser", [[merge(CYL.map(([x, s]) => tube([[2.02 + x, 1.0, 0.3 * s], [2.02 + x, 0.8, 0.22 * s], [2.02 + x * 0.5, 0.7, 0.12 * s]], 0.018, 10))), sys("ignition")]], { system: "induction", internal: true });
   part("muffler_heat_shroud", [[at(cyl(0.07, 0.07, 0.36, 14), 2.0, 0.67, 0, 0, 0, Math.PI / 2), M.metal]], { system: "induction", internal: true });
-  part("tailpipe", [[at(cyl(0.025, 0.03, 0.22, 10), 1.75, 0.6, 0.2, 0.3, 0, 0.6), M.dark]], { system: "induction", explode: [0.2, -0.2, 0.1] });
+  part("tailpipe", [[at(cyl(0.025, 0.03, 0.22, 10), 1.75, 0.6, 0.2, 0.3, 0, 0.6), M.exhaust]], { system: "induction", explode: [0.2, -0.2, 0.1] });
 
   // ===== J. ignition and start
   part("magnetos", [[merge([-0.08, 0.08].map((z) => at(cyl(0.035, 0.035, 0.09, 12), -0.42, 0.1, z, 0, 0, Math.PI / 2))), sys("ignition")]], { system: "ignition", internal: true, parent: eng });
