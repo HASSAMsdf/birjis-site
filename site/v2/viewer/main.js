@@ -90,7 +90,8 @@ function boot() {
     // the drawn detail of the painted skin (detail.js): panel joints and rivet rows painted once on a canvas. Low: the lines alone on a small sheet;
     // medium: with their relief (a normal map); high: the same on a sheet twice as fine
     const detail = skinDetail(M.root, P, [mats.paint, mats.stripe, mats.stripe2], { size: level === "high" ? 2048 : 1024, relief: level !== "low", anisotropy: level === "low" ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy()) });
-    const internals = Object.values(P).filter((g) => g.userData.internal); internals.forEach((g) => (g.visible = false));
+    // inside parts are hidden until X-ray, a system, the cutaway or the lab; the seats and the two control wheels stay, they show through the windows
+    const rest = (g) => !!g.userData.seen, internals = Object.values(P).filter((g) => g.userData.internal); internals.forEach((g) => (g.visible = rest(g)));
     const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
     // ---- render on demand
@@ -184,7 +185,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // ---- modes
     const mode = { xray: false, cut: false, explode: false, system: "", iso: null, tour: null, lab: false };
     function ghost(on, k = 0.12) { for (const m of SHELL) { const o = m.userData.o; m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } }
-    function showInternals(filter) { internals.forEach((g) => (g.visible = !!filter && filter(g))); req(); }
+    function showInternals(filter) { internals.forEach((g) => (g.visible = filter ? !!filter(g) : rest(g))); req(); }
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); showInternals(on || mode.system ? (g) => !mode.system || g.userData.system === mode.system : null); }
       if (m === "cut") { mode.cut = on; cutR.hidden = !on; for (const mm of SHELL) { mm.clippingPlanes = on ? [cutPlane] : null; mm.side = on ? THREE.DoubleSide : THREE.FrontSide; mm.needsUpdate = true; } if (on) showInternals(() => true); else if (!mode.xray && !mode.system) showInternals(null); }
@@ -199,7 +200,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01;
       tween(500, (k) => g.position.lerpVectors(p0, out ? b.clone().add(e.multiplyScalar(1.4)) : b, k)); }
     function isolate(id) { mode.iso = id; for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
-      if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) { internals.forEach((g) => (g.visible = mode.xray || !!mode.system || mode.cut)); } showCard(selected?.userData.part_id || id); req(); }
+      if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) { internals.forEach((g) => (g.visible = mode.xray || !!mode.system || mode.cut || rest(g))); } showCard(selected?.userData.part_id || id); req(); }
     cutR.addEventListener("input", () => { cutPlane.constant = -0.7 + (cutR.value / 100) * 1.6; req(); });
 
     // ---- animations: propeller, control surfaces, airflow, fuel flow

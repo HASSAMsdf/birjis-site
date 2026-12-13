@@ -25,7 +25,7 @@ export function materials() {
     rubber: new THREE.MeshStandardMaterial({ color: 0x121214, roughness: 0.93, metalness: 0, name: "rubber" }),              // tyres
     interior: new THREE.MeshStandardMaterial({ color: 0x4a4f57, roughness: 0.8, metalness: 0.05, name: "interior" }),
     liner: new THREE.MeshStandardMaterial({ color: 0x8f9296, roughness: 0.9, metalness: 0, name: "liner" }),                 // the cabin's inside walls, seen through the windows
-    seat: new THREE.MeshStandardMaterial({ color: 0x3b3430, roughness: 0.85, name: "seat" }),
+    seat: new THREE.MeshStandardMaterial({ color: 0x857a6e, roughness: 0.85, name: "seat" }),                                  // grey-tan upholstery: it has to read through the tinted glass
     panel: new THREE.MeshStandardMaterial({ color: 0x1d2024, roughness: 0.6, metalness: 0.2, name: "panel" }),
     screen: new THREE.MeshStandardMaterial({ color: 0x0b1a2a, emissive: 0x0d3b66, emissiveIntensity: 0.6, roughness: 0.2, name: "screen" }),
     prop: new THREE.MeshStandardMaterial({ color: 0xa7adb5, roughness: 0.36, metalness: 0.9, name: "prop" }),                // the propeller: brushed aluminium
@@ -121,6 +121,10 @@ function ribbon(T, pts, nrm, w = 0.012, lift = 0.003) { const L = pts.length, e 
     const s = new THREE.Vector3().crossVectors(t, n).normalize().multiplyScalar(w / 2), o = V(pts[k][0], pts[k][1], pts[k][2]).addScaledVector(n, lift); e.push([[o.x - s.x, o.y - s.y, o.z - s.z], [o.x + s.x, o.y + s.y, o.z + s.z]]); }
   for (let k = 0; k < L - 1; k++) quad(T, e[k][0], e[k][1], e[k + 1][1], e[k + 1][0]); return T; }
 const box = (w, h, dp) => new THREE.BoxGeometry(w, h, dp);
+// a cushion: a box whose edges are rounded off (radius r) and shaded smooth all over
+function pad(l, h, w, r) { const g = new THREE.BoxGeometry(l, h, w, 2, 2, 2), P = g.attributes.position, N = g.attributes.normal, p = V(0, 0, 0), q = V(0, 0, 0);
+  for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i); q.set(clamp(p.x, r - l / 2, l / 2 - r), clamp(p.y, r - h / 2, h / 2 - r), clamp(p.z, r - w / 2, w / 2 - r)); p.sub(q).normalize(); N.setXYZ(i, p.x, p.y, p.z); P.setXYZ(i, q.x + p.x * r, q.y + p.y * r, q.z + p.z * r); }
+  return g; }
 const cyl = (r1, r2, h, s = 16) => new THREE.CylinderGeometry(r1, r2, h, s);
 const ball = (rx, ry, rz, x, y, z, s = 12) => at(new THREE.SphereGeometry(1, s, Math.max(6, s - 4)), x, y, z, 0, 0, 0, rx, ry, rz);
 const tube = (pts, r = 0.012, s = 48) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), s, r, 8, false);
@@ -213,7 +217,7 @@ export function buildC172() {
   const M = materials(), root = new THREE.Group(); root.name = "c172";
   const parts = new Map();
   const part = (id, meshes, o = {}) => {
-    const g = new THREE.Group(); g.name = id; g.userData = { part_id: id, system: o.system, explode: o.explode || [0, 0, 0], schematic: !!o.schematic, internal: !!o.internal };
+    const g = new THREE.Group(); g.name = id; g.userData = { part_id: id, system: o.system, explode: o.explode || [0, 0, 0], schematic: !!o.schematic, internal: !!o.internal, seen: !!o.seen };   // seen: an inside part that shows through the windows
     for (const [geo, mat, name] of meshes) { if (!geo) continue; const me = new THREE.Mesh(geo, mat); me.name = name || id + "_mesh"; me.castShadow = !o.internal; g.add(me); }
     if (o.pos) g.position.set(...o.pos); (o.parent || root).add(g); parts.set(id, g); return g; };
   const sys = (id) => M["sys_" + id], named = (geo, mat, name) => Object.assign(new THREE.Mesh(geo, mat), { name });
@@ -283,12 +287,21 @@ export function buildC172() {
   part("windshield", [[gWs, M.glass, "windshield_mesh"]], { system: "cabin", explode: [0.25, 0.25, 0] });
   part("cabin_door", [[gDoor, M.paint, "door_skin"], [gDoorS, M.stripe, "door_stripe"], [gDwin, M.glass, "door_windows"], [solid(doorSeam, 60), M.dark, "door_seams"], [gDoorIn, M.liner, "door_liner"]], { system: "cabin", explode: [0, 0, 0.35] });
   part("baggage_compartment", [[at(box(0.8, 0.5, 0.7), -1.2, 0.93, 0), sys("cabin")]], { system: "cabin", internal: true, explode: [-0.2, 0.3, 0] });
-  const seat = (x, z) => merge([at(box(0.45, 0.1, 0.45), x, 0.86, z), at(box(0.1, 0.62, 0.45), x - 0.24, 1.17, z, 0, 0, -0.18)]);
-  part("seats_rails", [[merge([seat(0.15, -0.26), seat(0.15, 0.26), seat(-0.7, 0), at(box(0.7, 0.025, 0.03), 0.2, FLOOR + 0.03, -0.26), at(box(0.7, 0.025, 0.03), 0.2, FLOOR + 0.03, 0.26)]), M.seat]], { system: "cabin", internal: true, explode: [0, 0.4, 0] });
+  // the seats (they show through the windows): a cushion, a back that leans aft and, in front, a head rest; rounded pads on a plain base
+  const CT = d("seat.cushion_top_h"), LEAN = 0.2, backH = (d("seat.back_top_h") - CT + 0.03) / Math.cos(LEAN), headH = d("seat.headrest_top_h") - d("seat.back_top_h") + 0.02;
+  const seat = (x, z, w, head) => { const up = (k) => [x - 0.21 - Math.sin(LEAN) * k, CT - 0.03 + Math.cos(LEAN) * k], b = up(backH / 2), h = up(backH + headH / 2 - 0.03), baseH = CT - 0.11 - FLOOR - 0.03;
+    return merge([at(pad(0.46, 0.12, w, 0.045), x, CT - 0.06, z, 0, 0, 0.05), at(pad(0.1, backH, w - 0.03, 0.045), b[0], b[1], z, 0, 0, LEAN), head && at(pad(0.085, headH, 0.24, 0.035), h[0], h[1], z, 0, 0, LEAN),
+      at(box(0.34, baseH, w - 0.1), x, FLOOR + 0.03 + baseH / 2, z)]); };
+  const SFX = mx(d("seat.front_x")), SFY = d("seat.front_y"), SW = d("seat.width");
+  part("seats_rails", [[merge([seat(SFX, -SFY, SW, true), seat(SFX, SFY, SW, true), seat(mx(d("seat.rear_x")), 0, d("seat.rear_width"), false), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, -SFY), at(box(0.7, 0.025, 0.03), SFX + 0.05, FLOOR + 0.03, SFY)]), M.seat]], { system: "cabin", internal: true, seen: true, explode: [0, 0.4, 0] });
   part("safety_belts", [[merge([-0.26, 0.26].map((z) => merge([tube([[-0.06, 1.46, z - 0.15], [0.05, 1.16, z], [0.1, 0.96, z + 0.16]], 0.012, 10), tube([[0.08, 0.94, z - 0.2], [0.08, 0.94, z + 0.2]], 0.01, 6)]))), sys("cabin")]], { system: "cabin", internal: true, explode: [0, 0.45, 0] });
   // instrument panel area (cockpit parts live on it)
   const panelX = mx(d("panel.x")), [PB, PT] = d("panel.box_h"), PW = d("panel.width"), PY = (PB + PT) / 2;
   root.add(named(at(box(0.06, PT - PB, PW), panelX, PY, 0), M.panel, "panel_body"));
+  // the glare shield: the dark deck from the foot of the windshield back over the instrument panel, ending in a lip that shades the instruments
+  { const GS = [[WS0[0] + 0.03, WS0[1] - 0.045], [(WS0[0] + d("panel.x")) / 2 + 0.02, PT + 0.045], [d("panel.x"), PT + 0.03], [d("panel.x") + d("glareshield.lip"), PT + 0.02]];
+    const rings = GS.map(([X, H], i) => { const hw = Math.min(halfAt(sectionAt(X, 0.035), H), i < 2 ? 9 : PW / 2 + 0.07), x = mx(X); return [[x, H, -hw], [x, H, hw], [x, H - 0.03, hw], [x, H - 0.03, -hw]]; });
+    parts.get("fuselage").add(named(solid(outward(ringSoup(rings)), 40), M.panel, "glareshield")); }
   part("g1000_displays_gi275", [[merge([at(box(0.012, 0.21, 0.28), panelX - 0.035, PY + 0.04, -0.24), at(box(0.012, 0.21, 0.28), panelX - 0.035, PY + 0.04, 0.17), at(box(0.012, 0.08, 0.08), panelX - 0.035, PY + 0.04, -0.035)]), M.screen]], { system: "instruments", explode: [-0.3, 0.2, 0] });
   part("control_lock", [[at(box(0.18, 0.025, 0.025), panelX - 0.1, PY - 0.06, -0.3), M.tip]], { system: "controls", internal: true, explode: [-0.3, 0, 0] });
   part("cabin_heat_air_controls", [[merge([0.06, 0.12].map((z) => at(cyl(0.012, 0.012, 0.04, 8), panelX - 0.05, PB + 0.04, z, 0, 0, HP))), M.metal]], { system: "cabin", internal: true });
@@ -331,7 +344,7 @@ export function buildC172() {
       piv.add(named(to(foil(steps(z0, z1, id === "aileron" ? 4 : 2).map((z) => wingSt(z, side, { c0: c0f(z) })), { nose: true })), M.paint, id + S + "_mesh")); }
   }
   const yoke = (z) => merge([at(new THREE.TorusGeometry(0.11, 0.014, 8, 20, Math.PI), panelX - 0.2, PY - 0.04, z, 0, HP, Math.PI), at(cyl(0.016, 0.016, 0.22, 8), panelX - 0.1, PY - 0.04, z, 0, 0, HP)]);
-  part("control_wheel", [[merge([yoke(-0.27), yoke(0.27)]), M.dark]], { system: "controls", internal: true, explode: [-0.3, 0.2, 0] });
+  part("control_wheel", [[merge([yoke(-0.27), yoke(0.27)]), M.dark]], { system: "controls", internal: true, seen: true, explode: [-0.3, 0.2, 0] });
   const pedX = fwS.x - 0.17;
   part("rudder_pedals", [[merge([-0.36, -0.18, 0.18, 0.36].map((z) => at(box(0.05, 0.16, 0.09), pedX, 0.8, z, 0, 0, 0.5))), M.metal]], { system: "controls", internal: true, explode: [0.2, -0.2, 0] });
   part("flap_switch_indicator", [[at(box(0.02, 0.06, 0.03), panelX - 0.04, PB + 0.06, 0.08), M.metal]], { system: "controls", internal: true });

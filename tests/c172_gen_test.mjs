@@ -84,7 +84,7 @@ const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" 
       geo[id] = { center: r2(b.getCenter(new THREE.Vector3())), size: r2(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }
     return JSON.stringify({ rev: THREE.REVISION, parts: Object.keys(M.parts).length, meshes, tris, geo, sys: Object.keys(C7M.SYS).length, cyl: C7M.CYL.length }); })()`, ctx);
   const R = JSON.parse(r);
-  ok(R.rev === "128" && R.parts === 100 && R.meshes === 136 && R.tris === 38203 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 136 / 38,203), SYS ${R.sys}, CYL ${R.cyl}`);
+  ok(R.rev === "128" && R.parts === 100 && R.meshes === 137 && R.tris === 38583 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 137 / 38,583), SYS ${R.sys}, CYL ${R.cyl}`);
   const J = JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/model-nodes.json"), "utf8")).geometry, diff = [];
   for (const id of new Set([...Object.keys(J), ...Object.keys(R.geo)])) { const a = R.geo[id], b = J[id];
     if (!a || !b) { diff.push(id + (a ? " not in model-nodes.json" : " not built")); continue; }

@@ -118,6 +118,15 @@
     { "id": "skin.rivet_pitch", "value": 0.03, "unit": "m", "condition": "المسافة بين برغي وآخر في صفوف البراغي المرسومة على الطلاء (رسم للمظهر، البراغي مكبَّرة حتى تبان)", "source": "تقدير", "sourceUrl": "", "verified": false },
     { "id": "skin.bead_pitch", "value": 0.07, "unit": "m", "condition": "المسافة بين ضلع وآخر في الجلد المضلَّع المرسوم على الجنيحات والقلابات والرافع والدفّة (رسم للمظهر)", "source": "تقدير", "sourceUrl": "", "verified": false },
     { "id": "cowl.fastener_pitch", "value": 0.12, "unit": "m", "condition": "المسافة بين مثبّتات غطاء المحرك المرسومة على خط التقاء نصفيه وعلى حافته الخلفية (رسم للمظهر)", "source": "تقدير", "sourceUrl": "", "verified": false },
-    { "id": "wing.inspection_plate_diameter", "value": 0.13, "unit": "m", "condition": "قطر فتحات الفحص المرسومة تحت الجناح (رسم للمظهر)", "source": "تقدير", "sourceUrl": "", "verified": false }
+    { "id": "wing.inspection_plate_diameter", "value": 0.13, "unit": "m", "condition": "قطر فتحات الفحص المرسومة تحت الجناح (رسم للمظهر)", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.front_x", "value": 2.47, "unit": "m", "condition": "وسط وسادة المقعدين الأماميين X", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.rear_x", "value": 3.32, "unit": "m", "condition": "وسط وسادة المقعد الخلفي X", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.front_y", "value": 0.26, "unit": "m", "condition": "بُعد وسط كل مقعد أمامي عن خط الوسط Y", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.width", "value": 0.45, "unit": "m", "condition": "عرض المقعد الأمامي", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.rear_width", "value": 0.96, "unit": "m", "condition": "عرض المقعد الخلفي (مقعد واحد عريض)", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.cushion_top_h", "value": 0.91, "unit": "m", "condition": "ارتفاع سطح وسادة المقعد H", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.back_top_h", "value": 1.46, "unit": "m", "condition": "ارتفاع أعلى مسند الظهر H", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "seat.headrest_top_h", "value": 1.63, "unit": "m", "condition": "ارتفاع أعلى مسند الرأس بالمقعدين الأماميين H", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "glareshield.lip", "value": 0.12, "unit": "m", "condition": "بروز ظل لوحة العدادات (الحاجب) خلف وجه اللوحة باتجاه الطيار", "source": "تقدير", "sourceUrl": "", "verified": false }
   ]
 }
