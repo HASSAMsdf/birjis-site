@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three-v2/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three-v2/examples/jsm/renderers/CSS2DRenderer.js";
 import { makeEnv, ENVS } from "./envs.js";
+import { skinDetail } from "./detail.js";
 import { buildC172, SYS, CYL, TRAVEL, CABIN } from "./model.js";
 import { TOURS } from "./tours.js";
 
@@ -86,6 +87,9 @@ function boot() {
     // keep the base pose of every part (for explode and tours), and its explode direction in its parent's own frame (the rudder hangs in a group turned to its swept hinge)
     M.root.updateMatrixWorld(true);
     for (const g of Object.values(P)) { g.userData.base = g.position.clone(); g.userData.ex = new THREE.Vector3(...g.userData.explode).applyQuaternion(g.parent.getWorldQuaternion(new THREE.Quaternion()).invert()); }
+    // the drawn detail of the painted skin (detail.js): panel joints and rivet rows painted once on a canvas. Low: the lines alone on a small sheet;
+    // medium: with their relief (a normal map); high: the same on a sheet twice as fine
+    const detail = skinDetail(M.root, P, [mats.paint, mats.stripe, mats.stripe2], { size: level === "high" ? 2048 : 1024, relief: level !== "low", anisotropy: level === "low" ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy()) });
     const internals = Object.values(P).filter((g) => g.userData.internal); internals.forEach((g) => (g.visible = false));
     const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
@@ -293,7 +297,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     if (!RM && !want.length) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; canvas.addEventListener("pointerdown", () => (controls.autoRotate = false), { once: true }); setTimeout(() => (controls.autoRotate = false), 9000); }
 
     // test / check:3d hook
-    window.__v3d = { level, three: THREE.REVISION, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
+    window.__v3d = { level, three: THREE.REVISION, detail, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
         return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun } };

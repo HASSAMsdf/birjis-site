@@ -114,6 +114,10 @@
     { "id": "windshield.base_half_y", "value": 0.34, "unit": "m", "condition": "نصف عرض قاعدة الزجاج الأمامي عند حافته الأمامية (من المنظر الأمامي)", "source": "قياس بالبكسل من الشكل 1-1 في دليل معلومات 172S (تقريبي)", "sourceUrl": "https://longislandaviators.com/wp-content/uploads/2017/10/Cessna-Information-Manual-C172S-Skyhawk-Searchable.pdf", "verified": false },
     { "id": "cg.datum_x", "value": 1.23, "unit": "m", "condition": "مرجع مركز الثقل خلف رأس المخروط: الجزء السفلي من الوجه الأمامي للجدار الناري، وهو خط فاصل غطاء المحرك السفلي عند رأس دعامة عجلة الأنف. الخط العلوي للغطاء أبعد للخلف (firewall.x). يستعمله مولّد ثوابت الطيران لوضع مركز الثقل على المجسّم", "source": "قياس بالبكسل من الشكل 1-1 في دليل معلومات 172S (تقريبي)", "sourceUrl": "https://longislandaviators.com/wp-content/uploads/2017/10/Cessna-Information-Manual-C172S-Skyhawk-Searchable.pdf", "verified": false },
     { "id": "engine.center_x", "value": 0.83, "unit": "m", "condition": "مركز المحرك (منتصف عمود المرفق) خلف رأس المخروط. يضع عمود المرفق بين لوحة المخروط الخلفية وعلبة الملحقات", "source": "تقدير", "sourceUrl": "", "verified": false },
-    { "id": "engine.crank_length", "value": 0.86, "unit": "m", "condition": "طول عمود المرفق المرسوم (رسم تخطيطي)", "source": "تقدير", "sourceUrl": "", "verified": false }
+    { "id": "engine.crank_length", "value": 0.86, "unit": "m", "condition": "طول عمود المرفق المرسوم (رسم تخطيطي)", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "skin.rivet_pitch", "value": 0.03, "unit": "m", "condition": "المسافة بين برغي وآخر في صفوف البراغي المرسومة على الطلاء (رسم للمظهر، البراغي مكبَّرة حتى تبان)", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "skin.bead_pitch", "value": 0.07, "unit": "m", "condition": "المسافة بين ضلع وآخر في الجلد المضلَّع المرسوم على الجنيحات والقلابات والرافع والدفّة (رسم للمظهر)", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "cowl.fastener_pitch", "value": 0.12, "unit": "m", "condition": "المسافة بين مثبّتات غطاء المحرك المرسومة على خط التقاء نصفيه وعلى حافته الخلفية (رسم للمظهر)", "source": "تقدير", "sourceUrl": "", "verified": false },
+    { "id": "wing.inspection_plate_diameter", "value": 0.13, "unit": "m", "condition": "قطر فتحات الفحص المرسومة تحت الجناح (رسم للمظهر)", "source": "تقدير", "sourceUrl": "", "verified": false }
   ]
 }
