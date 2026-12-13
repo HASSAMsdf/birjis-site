@@ -84,7 +84,7 @@ const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" 
       geo[id] = { center: r2(b.getCenter(new THREE.Vector3())), size: r2(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }
     return JSON.stringify({ rev: THREE.REVISION, parts: Object.keys(M.parts).length, meshes, tris, geo, sys: Object.keys(C7M.SYS).length, cyl: C7M.CYL.length }); })()`, ctx);
   const R = JSON.parse(r);
-  ok(R.rev === "128" && R.parts === 100 && R.meshes === 117 && R.tris === 28214 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 117 / 28,214), SYS ${R.sys}, CYL ${R.cyl}`);
+  ok(R.rev === "128" && R.parts === 100 && R.meshes === 136 && R.tris === 38203 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 136 / 38,203), SYS ${R.sys}, CYL ${R.cyl}`);
   const J = JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/model-nodes.json"), "utf8")).geometry, diff = [];
   for (const id of new Set([...Object.keys(J), ...Object.keys(R.geo)])) { const a = R.geo[id], b = J[id];
     if (!a || !b) { diff.push(id + (a ? " not in model-nodes.json" : " not built")); continue; }
@@ -213,7 +213,7 @@ if (FLF) {
   // B1: a missing or wrong input makes the generator FAIL (no silent fallback). A copy of exactly the files --target flight reads, in a
   // temporary directory, changed one way at a time; each change must throw with its reason, and the unchanged copy builds the same file
   const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "c7gen-")), READS = ["tools/legacy/c172_gen.mjs", "tools/pages/paid.mjs", "netlify/lib/paid_summary.mjs", "site/v2/render.mjs",
-    "content/facts", "content/facts.d", "content/sources.json", "content/c172/model-nodes.json", "docs/factcheck/flight-facts.md", "src/manifest.txt", "src/js/161-p8p.js", "src/js/123-x_fly_deck~fe.js"];
+    "content/facts", "content/facts.d", "content/sources.json", "content/c172/model-nodes.json", "data/c172s-training-values.json", "docs/factcheck/flight-facts.md", "src/manifest.txt", "src/js/161-p8p.js", "src/js/123-x_fly_deck~fe.js"];
   try {
     for (const f of READS) fs.cpSync(path.join(ROOT, f), path.join(TMP, f), { recursive: true });
     fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(TMP, "node_modules"));

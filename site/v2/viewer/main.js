@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three-v2/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three-v2/examples/jsm/renderers/CSS2DRenderer.js";
 import { makeEnv, ENVS } from "./envs.js";
-import { buildC172, SYS, CYL } from "./model.js";
+import { buildC172, SYS, CYL, TRAVEL, CABIN } from "./model.js";
 import { TOURS } from "./tours.js";
 
 const host = document.getElementById("v3d");
@@ -83,10 +83,11 @@ function boot() {
     Object.assign(mats.glass, { roughness: 0.03, metalness: 0, opacity: 0.42 }); mats.glass.color.set(0x1a2733);
     const controls = new OrbitControls(camera, canvas); controls.enableDamping = !RM; controls.dampingFactor = 0.08; controls.minDistance = 2.2; controls.maxDistance = 24; controls.maxPolarAngle = Math.PI * 0.58; controls.target.set(-1.3, 1.0, 0);
     camera.position.set(8.8, 4.8, -12.2);
-    // keep the base pose of every part (for explode and tours)
-    for (const g of Object.values(P)) g.userData.base = g.position.clone();
+    // keep the base pose of every part (for explode and tours), and its explode direction in its parent's own frame (the rudder hangs in a group turned to its swept hinge)
+    M.root.updateMatrixWorld(true);
+    for (const g of Object.values(P)) { g.userData.base = g.position.clone(); g.userData.ex = new THREE.Vector3(...g.userData.explode).applyQuaternion(g.parent.getWorldQuaternion(new THREE.Quaternion()).invert()); }
     const internals = Object.values(P).filter((g) => g.userData.internal); internals.forEach((g) => (g.visible = false));
-    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
+    const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
     // ---- render on demand
     let need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false }; const req = () => (need = true);
@@ -144,7 +145,7 @@ function boot() {
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
       const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
       for (const h of hits) { const g = partOf(h.object); if (g) return { g, point: h.point }; } return null; }
-    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = new THREE.Box3().setFromObject(g); labObj.position.copy(point || b.getCenter(new THREE.Vector3())); labObj.visible = true; req(); }
+    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = new THREE.Box3().setFromObject(g, true); labObj.position.copy(point || b.getCenter(new THREE.Vector3())); labObj.visible = true; req(); }
     function select(id, { focus = true } = {}) {
       if (selected) tint(selected, false); selected = id ? P[id] : null; if (outline) outline.selectedObjects = selected ? [selected] : [];
       if (!selected) { card.hidden = true; labObj.visible = false; req(); return; }
@@ -171,7 +172,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function flyTo(pos, target, ms = 900) { const p0 = camera.position.clone(), t0 = controls.target.clone(); tween(ms, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, target, k); controls.update(); }); }
     function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
       const dir = camera.position.clone().sub(controls.target).normalize(); const d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
-    const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.4, 14, 0.01], [-1.4, 1, 0]], inside: [[0.15, 1.42, -0.27], [1.2, 1.38, -0.2]] };
+    const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.5, 17, 0.01], [-1.5, 1, 0]], inside: [CABIN.eye, CABIN.look] };
     function view(v) { const [p, t] = VIEWS[v]; const inside = v === "inside"; controls.minDistance = inside ? 0.05 : 2.2; controls.maxDistance = inside ? 1.2 : 24; controls.maxPolarAngle = inside ? Math.PI : Math.PI * 0.58;
       if (inside) { internals.forEach((g) => { if (["seats_rails", "control_wheel", "g1000_displays_gi275", "rudder_pedals", "safety_belts", "flap_switch_indicator", "trim_wheel_indicator", "master_avionics_switches", "ignition_switch", "cabin_heat_air_controls"].includes(g.name)) g.visible = true; }); }
       flyTo(new THREE.Vector3(...p), new THREE.Vector3(...t)); }
@@ -190,8 +191,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       for (const g of Object.values(P)) { if (g.userData.system === s && s) tint(g, true, new THREE.Color(SYS[s]).getHex(), 0.35); else if (g !== selected) tint(g, false); }
       if (s) fit(Object.values(P).filter((g) => g.userData.system === s), 1.4); anim.fuel = s === "fuel"; req(); }
     function explode(on) { mode.explode = on; const from = Object.values(P).map((g) => [g, g.position.clone()]);
-      tween(700, (k) => { for (const [g, p0] of from) { const e = g.userData.explode, t = g.userData.base.clone().add(new THREE.Vector3(...e).multiplyScalar(on ? 1 : 0)); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
-    function lift(id) { const g = P[id], e = new THREE.Vector3(...g.userData.explode); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01;
+      tween(700, (k) => { for (const [g, p0] of from) { const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
+    function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01;
       tween(500, (k) => g.position.lerpVectors(p0, out ? b.clone().add(e.multiplyScalar(1.4)) : b, k)); }
     function isolate(id) { mode.iso = id; for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
       if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) { internals.forEach((g) => (g.visible = mode.xray || !!mode.system || mode.cut)); } showCard(selected?.userData.part_id || id); req(); }
@@ -204,6 +205,15 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow);
     const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null; if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
+    // the turning propeller: at speed the two blades are a faint disc (drawn once on a canvas: denser toward the hub, the painted tips a ring)
+    const blades = ["propeller_blades", "propeller_tips"].map((n) => M.groups.prop.getObjectByName(n)); let disc = null;
+    if (!RM) { const N = 256, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d"), im = x.createImageData(N, N), tipC = mats.tip.color.clone().convertLinearToSRGB();
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = (i + 0.5) / N * 2 - 1, v = (j + 0.5) / N * 2 - 1, r = Math.hypot(u, v), o = (j * N + i) * 4, tip = r > 0.95;
+        const a = r > 1 || r < 0.1 ? 0 : (tip ? 0.2 : 0.26 - 0.19 * r) * (0.8 + 0.2 * Math.cos(2 * Math.atan2(v, u))) * Math.min(1, (1 - r) / 0.02);
+        im.data[o] = tip ? tipC.r * 255 : 150; im.data[o + 1] = tip ? tipC.g * 255 : 156; im.data[o + 2] = tip ? tipC.b * 255 : 164; im.data[o + 3] = a * 255; }
+      x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; blades[1].geometry.computeBoundingSphere();
+      disc = new THREE.Mesh(new THREE.CircleGeometry(blades[1].geometry.boundingSphere.radius, 48).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide })); disc.name = "propeller_disc"; disc.userData.fx = true; disc.visible = false; M.groups.prop.add(disc); }
+    const spin = (on) => { anim.prop = on; if (disc) { disc.visible = on; blades.forEach((m) => (m.visible = !on)); } };
     const clock = new THREE.Clock(); let T = 0;
 
     // ---- engine lab: the engine alone, scaled, internals moving in step
@@ -222,7 +232,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       const dt = Math.min(0.05, clock.getDelta()); T += dt; let moving = false;
       for (const tw of [...tweens]) { const k = Math.min(1, (performance.now() - tw.t0) / tw.ms); tw.f(ease(k)); if (k >= 1) { tweens.delete(tw); tw.done?.(); } moving = true; }
       if (anim.prop) { M.groups.prop.rotation.x += dt * (RM ? 3 : 32); moving = true; }
-      if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = 0.28 * s * a.userData.side)); ELV.rotation.z = 0.3 * Math.sin(T * 1.2); RUD.rotation.y = 0.35 * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = 0.52 * f)); moving = true; }
+      if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = TRAVEL.aileron * s * a.userData.side)); ELV.rotation.z = TRAVEL.elevator * Math.sin(T * 1.2); RUD.rotation.y = TRAVEL.rudder * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = TRAVEL.flaps * f)); moving = true; }
       if (anim.flow) { for (let i = 0; i < FN; i++) { fp[i * 3] -= dt * 6; if (fp[i * 3] < -7) fp[i * 3] = 4; } flowPts.attributes.position.needsUpdate = true; moving = true; }
       if (anim.fuel && fuelMat) { fuelMat.map.offset.x -= dt * 0.8; moving = true; }
       if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
@@ -247,9 +257,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // ---- toolbar and menus
     const more = host.querySelector(".vmore");
     host.querySelector(".vbar").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a, on = b.getAttribute("aria-pressed") !== "true";
-      if (a === "reset") { select(null); if (mode.explode) setMode("explode", false); if (mode.cut) setMode("cut", false); system(""); setMode("xray", false); isolate(null); if (mode.lab) lab(false); anim.prop = anim.surfaces = anim.flow = false; flow.visible = false; ["play", "flow"].forEach((k) => host.querySelector(`[data-a="${k}"]`).setAttribute("aria-pressed", "false")); view("general"); }
+      if (a === "reset") { select(null); if (mode.explode) setMode("explode", false); if (mode.cut) setMode("cut", false); system(""); setMode("xray", false); isolate(null); if (mode.lab) lab(false); spin(false); anim.surfaces = anim.flow = false; flow.visible = false; ["play", "flow"].forEach((k) => host.querySelector(`[data-a="${k}"]`).setAttribute("aria-pressed", "false")); view("general"); }
       else if (a === "explode" || a === "xray" || a === "cut") setMode(a, on);
-      else if (a === "play") { anim.prop = anim.surfaces = on; b.setAttribute("aria-pressed", String(on)); if (!on) { AIL.concat(FLP).forEach((x) => (x.rotation.z = 0)); ELV.rotation.z = 0; RUD.rotation.y = 0; } req(); }
+      else if (a === "play") { spin(on); anim.surfaces = on; b.setAttribute("aria-pressed", String(on)); if (!on) { AIL.concat(FLP).forEach((x) => (x.rotation.z = 0)); ELV.rotation.z = 0; RUD.rotation.y = 0; } req(); }
       else if (a === "flow") { anim.flow = on; flow.visible = on; b.setAttribute("aria-pressed", String(on)); req(); }
       else if (a === "lab") lab(on);
       else if (a === "more") { more.hidden = !more.hidden; b.setAttribute("aria-expanded", String(!more.hidden)); }
@@ -285,7 +295,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // test / check:3d hook
     window.__v3d = { level, three: THREE.REVISION, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
-        const b = new THREE.Box3().setFromObject(g, true); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
+        const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
         return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun } };
   }
 }

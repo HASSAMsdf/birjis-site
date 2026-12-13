@@ -115,7 +115,7 @@ function c7xLab(on){
    plane cuts away the half on the camera's side when it is turned on (from the default view the right half, as on /c172/), and the
    slider moves it as the viewer's does: −0.7 + v/100 × 1.6 from the centre line towards the camera, 50 by default. Only these
    materials carry the plane and only the app's viewer honours it (GL.setClip): the flight's renderer and the airliners never do */
-const C7X_CUT={k0:-0.7,dk:1.6,shell:/^(skin|wing|stripe|acc|glass)$/};
+const C7X_CUT={k0:-0.7,dk:1.6,shell:/^(skin|wing|stripe|acc|glass|c7liner)$/};   /* c7liner: the cabin's inner lining, cut with the skin it lines */
 const c7xCutK=()=>C7X_CUT.k0+C7X.cutV/100*C7X_CUT.dk;
 function c7xCutTint(sh){ sh.fragmentShader=sh.fragmentShader.replace("#include <dithering_fragment>","#include <dithering_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb=vec3(1.0,0.62,0.2)*0.55;"); }
 function c7xCut(on){

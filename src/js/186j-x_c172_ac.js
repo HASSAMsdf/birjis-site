@@ -99,7 +99,7 @@ const C7_EXP={wing:[0,0.2,1.5],wing_strut:[0,-0.1,0.75],engine_io360:[1.2,0,0],p
 const C7_EXW=new Set(["fuel_tank","fuel_filler_cap","bellcrank"]);   /* drawn on both sides, out in the wing: each half goes with its wing */
 const C7_EXS=new Set(["wing_strut","cabin_door"]);                   /* drawn on both sides: each half goes out to its own side */
 /* (E5) the model's thin pieces laid on another surface (mesh names): drawn with a polygon offset */
-const C7_DECAL=/^(belly_stripe|side_stripe_[rl]|windshield_mesh|door_windows|door_seams|rudder_stripe|air_inlets)$/;
+const C7_DECAL=/^(belly_stripe|side_stripe_[rl]|windshield_mesh|door_windows|door_seams|fuselage_seams|rudder_stripe|air_inlets)$/;
 const C7_EXR=new Set(["pitot_static","control_cable","turnbuckle","fuel_sampler_drain","fuel_vent_line","fuel_lines"]);   /* from the fuselage out into the wing (a part id or a mesh name) */
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
    resets them each frame); hinges from the model's pivot groups; the trim tab rides on the elevator; prepAnim gives the pivots */

@@ -77,8 +77,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.col.every(Boolean) && lk.std, 'E5: on the default livery the Cessna wears the /c172/ model\'s own paint, stripes, glass, metal and rubber (plain standard materials) ' + JSON.stringify(lk.col));
       ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
-      ok(lk.decal === 'c7_cabin_door|c7dark c7_cabin_door|glass c7_cowling_baffling|c7dark c7_fuselage|acc c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
-      ok(lk.glow === 'c7_g1000_displays_gi275', 'E5: the displays glow, as on /c172/: ' + lk.glow); }
+      ok(lk.decal === 'c7_cabin_door|c7dark c7_cabin_door|glass c7_cowling_baffling|c7dark c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
+      ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_fuselage c7_g1000_displays_gi275 c7_vertical_stabilizer c7_wing_skin c7_wingtip', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights and strobes): ' + lk.glow); }
     // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
     // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
     { const q0 = await pg.evaluate('GL.quality()');
@@ -322,9 +322,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate(SIDE); await pg.waitForTimeout(300);
     await pg.click('#uiMoreBtn'); await pg.waitForTimeout(300); await pg.click('#bCut'); await pg.waitForTimeout(900);
     const c1 = await pg.evaluate(() => { const B = GL.dbg(), M = B.mats.filter(m => m.clippingPlanes && m.clippingPlanes.length);
-      return { cut: C7X.cut, clip: GL.clipOn(), gl: GLOK, n: M.length, shell: M.every(m => m.userData.layer === 'ext' && /^(skin|wing|stripe|acc|glass)$/.test(m.userData.mk)), mk: [...new Set(M.map(m => m.userData.mk))].sort(),
+      return { cut: C7X.cut, clip: GL.clipOn(), gl: GLOK, n: M.length, shell: M.every(m => m.userData.layer === 'ext' && /^(skin|wing|stripe|acc|glass|c7liner)$/.test(m.userData.mk)), mk: [...new Set(M.map(m => m.userData.mk))].sort(),
         int: B.root.children.filter(m => m.userData && m.userData.layer === 'int' && m.visible).length, box: !document.getElementById('c7xBox').hidden && !!document.getElementById('c7xCutR'), more: document.getElementById('uiMore').hidden, pressed: document.getElementById('bCut').getAttribute('aria-pressed'), k: C7X.plane.constant }; });
-    ok(c1.cut && c1.clip && c1.gl && c1.n > 0 && c1.shell && c1.mk.join() === 'acc,glass,skin,stripe,wing', 'E2: the cutaway clips the shell materials only, with local clipping on ' + JSON.stringify(c1));
+    ok(c1.cut && c1.clip && c1.gl && c1.n > 0 && c1.shell && c1.mk.join() === 'acc,c7liner,glass,skin,stripe,wing', 'E2: the cutaway clips the shell materials only (the skin, the stripes, the glass and the cabin lining), with local clipping on ' + JSON.stringify(c1));
     ok(c1.int > 0 && c1.box && c1.more && c1.pressed === 'true', `E2: the internal parts show (${c1.int} meshes), the box with its slider is open, «المزيد» closed`);
     const pk1 = await pickAt(FR);
     ok(pk1.some(h => h && h[1]), 'E2: a click where the near skin is cut away picks an internal part behind it ' + JSON.stringify(pk1));
@@ -441,7 +441,14 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       document.querySelectorAll('#flat .layer-ext .hs:not(.hit)[data-id^="c7_"]').forEach((e) => { const r = e.getBoundingClientRect(), id = e.dataset.id; if (!r.width && !r.height) return; if (Math.min(r.width, r.height) >= 10) return;
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2, wx = r.width >= r.height ? r.width : 0, wy = r.width >= r.height ? 0 : r.height; small.push(id);
         if (![0, -0.2, 0.2, -0.4, 0.4].some((f) => own(cx + f * wx, cy + f * wy, id))) { under.push(id); return; }
-        const at = [[r.right + 5, cy], [r.left - 5, cy], [cx, r.bottom + 5], [cx, r.top - 5]].find(([x, y]) => own(x, y, id));
+        let at = [[r.right + 5, cy], [r.left - 5, cy], [cx, r.bottom + 5], [cx, r.top - 5]].find(([x, y]) => own(x, y, id));
+        // a slanted outline (the wing strut) or one in a crowded place (the wheel fairings: the wheels sit under the wing, by the strut's
+        // foot and the tank drains, as on the aircraft) has nothing of its own 5 px beside the middles of its box: there the tap is tried
+        // 5 px beside the outline itself, out from each edge's middle and from each corner
+        if (!at) { const m = e.getScreenCTM(), P = [...e.points].map((q) => [q.x * m.a + q.y * m.c + m.e, q.x * m.b + q.y * m.d + m.f]), gx = P.reduce((s, q) => s + q[0], 0) / P.length, gy = P.reduce((s, q) => s + q[1], 0) / P.length, C = [];
+          P.forEach((q, i) => { const n = P[(i + 1) % P.length], mx = (q[0] + n[0]) / 2, my = (q[1] + n[1]) / 2; let nx = n[1] - q[1], ny = q[0] - n[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+            if ((mx - gx) * nx + (my - gy) * ny < 0) { nx = -nx; ny = -ny; } C.push([mx + nx * 5, my + ny * 5]); const dx = q[0] - gx, dy = q[1] - gy, dl = Math.hypot(dx, dy) || 1; C.push([q[0] + dx / dl * 5, q[1] + dy / dl * 5]); });
+          at = C.find(([x, y]) => own(x, y, id)); }
         if (!at) miss.push(id); else if (id === 'c7_elevator_trim_tab') window.__tabAt = [at[0] - r.left, at[1] - r.top]; });
       const stops = {}; document.querySelectorAll('#flat .hs[tabindex]').forEach((e) => { stops[e.dataset.id] = (stops[e.dataset.id] || 0) + 1; });
       return { small: small.length, miss, under, tab: window.__tabAt || null, multi: Object.keys(stops).filter((k) => stops[k] > 1), hitFocus: document.querySelectorAll('#flat .hs.hit[tabindex]').length }; });

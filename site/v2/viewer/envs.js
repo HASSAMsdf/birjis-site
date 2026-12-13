@@ -15,7 +15,7 @@ function dome(s, stops, r = 60) {
 const SCENES = {
   // a dark photo studio: a wide softbox overhead, a key on the camera's side, a cool strip behind, a weak fill
   studio(s) {
-    dome(s, [[0, [0.012, 0.012, 0.014]], [0.46, [0.022, 0.023, 0.027]], [0.54, [0.04, 0.042, 0.05]], [1, [0.075, 0.078, 0.09]]]);
+    dome(s, [[0, [0.26, 0.26, 0.275]], [0.3, [0.15, 0.15, 0.16]], [0.47, [0.035, 0.036, 0.04]], [0.54, [0.04, 0.042, 0.05]], [1, [0.075, 0.078, 0.09]]]);   // below the horizon: the floor under the softbox throws light back up, so the undersides are not black
     panel(s, lamp(1, 0.985, 0.96, 7), 20, 10, [0, 15, 0], Math.PI / 2);
     panel(s, lamp(1, 0.96, 0.9, 6), 12, 7, [8, 8, -18]);
     panel(s, lamp(0.82, 0.9, 1, 5), 3, 12, [-20, 7, 7], 0, Math.PI / 2);
