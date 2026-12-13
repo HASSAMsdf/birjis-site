@@ -151,7 +151,7 @@ function boot() {
     const partOf = (o) => { while (o && !o.userData.part_id) o = o.parent; return o; };
     const visibleChain = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
     const glow = new Map();
-    function tint(g, on, color = 0xffb23e, k = 0.55) { g.traverse((o) => { if (!o.isMesh || !(glow.has(o) || "emissive" in o.material)) return; /* basic materials (the flowing fuel line) have no emissive */ if (on) { if (!glow.has(o)) glow.set(o, o.material); o.material = o.material.clone(); o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = k; } else if (glow.has(o)) { o.material.dispose(); o.material = glow.get(o); glow.delete(o); } }); }
+    function tint(g, on, color = 0xffb23e, k = 0.55) { g.traverse((o) => { if (!o.isMesh || !(glow.has(o) || "emissive" in o.material)) return; /* basic materials (the flowing fuel line) have no emissive */ if (on) { if (glow.has(o)) o.material.dispose(); else glow.set(o, o.material); /* a highlight over a highlight (hover, then select) starts again from the material under it */ o.material = glow.get(o).clone(); o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = k; } else if (glow.has(o)) { o.material.dispose(); o.material = glow.get(o); glow.delete(o); } }); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
       const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
       for (const h of hits) { const g = partOf(h.object); if (g) return { g, point: h.point }; } return null; }
@@ -233,7 +233,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       for (const c of M.root.children) if (c !== eng) c.visible = !on; floor.visible = !on && scene.background === BG.studio; shadow.visible = !on;
       eng.traverse((o) => (o.visible = true));
       for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
-        if (on) { o.userData.solid = o.material; o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.22; o.material.depthWrite = false; } else if (o.userData.solid) { o.material.dispose(); o.material = o.userData.solid; } });
+        const lit = glow.has(o), cur = lit ? glow.get(o) : o.material, relit = (m) => { const t = o.material; o.material = m.clone(); o.material.emissive = t.emissive.clone(); o.material.emissiveIntensity = t.emissiveIntensity; t.dispose(); };   // a highlighted mesh: the swap goes under the highlight
+        if (on) { o.userData.solid = cur; const gh = cur.clone(); gh.transparent = true; gh.opacity = 0.22; gh.depthWrite = false; if (lit) { glow.set(o, gh); relit(gh); } else o.material = gh; }
+        else if (o.userData.solid) { const back = o.userData.solid; o.userData.solid = null; if (lit) { glow.get(o).dispose(); glow.set(o, back); relit(back); } else { o.material.dispose(); o.material = back; } } });
       if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
       else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); inner(); eng.visible = mode.xray || mode.cut || mode.system === "engine"; controls.minDistance = 2.2; view("general"); }
       req(); }
