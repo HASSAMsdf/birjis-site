@@ -26,6 +26,7 @@
     "check:secrets": "node scripts/check-secrets.mjs",
     "build:pages": "node tools/pages/paid.mjs && node tools/pages/c7_site.mjs && node tools/pages/build.mjs",
     "check:3d": "node scripts/check-3d.mjs",
+    "check:cessna3d": "node scripts/check-cessna-3d.mjs",
     "test:fly": "node tests/fly_phys_test.js",
     "legacy:extract": "./build.sh && python3 tools/mksite.py && node tools/pages/legacy_extract.mjs",
     "check:links": "python3 tools/check_links.py",

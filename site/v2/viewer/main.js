@@ -154,7 +154,15 @@ function boot() {
     function tint(g, on, color = 0xffb23e, k = 0.55) { g.traverse((o) => { if (!o.isMesh || !(glow.has(o) || "emissive" in o.material)) return; /* basic materials (the flowing fuel line) have no emissive */ if (on) { if (glow.has(o)) o.material.dispose(); else glow.set(o, o.material); /* a highlight over a highlight (hover, then select) starts again from the material under it */ o.material = glow.get(o).clone(); o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = k; } else if (glow.has(o)) { o.material.dispose(); o.material = glow.get(o); glow.delete(o); } }); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
       const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
-      for (const h of hits) { const g = partOf(h.object); if (g) return { g, point: h.point }; } return null; }
+      // a click goes through what the eye goes through: a window pane in front of a cabin part that shows through it (the seats, the control wheels,
+      // the displays), and in the engine lab the see-through casing in front of the parts moving inside it. With nothing of that behind, the pane or the casing is chosen
+      let first = null, through = "";
+      for (const h of hits) { const g = partOf(h.object); if (!g) continue; const hit = { g, point: h.point }; first = first || hit;
+        if (mode.lab && h.object.userData.solid) { through = "casing"; continue; }
+        if (!through && (glow.get(h.object) || h.object.material) === mats.glass) { through = "pane"; continue; }
+        if (through === "pane" && !(g.userData.seen || g === P.g1000_displays_gi275)) return first;
+        return hit; }
+      return first; }
     function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = new THREE.Box3().setFromObject(g, true); labObj.position.copy(point || b.getCenter(new THREE.Vector3())); labObj.visible = true; req(); }
     function select(id, { focus = true } = {}) {
       if (selected) tint(selected, false); selected = id ? P[id] : null; if (outline) outline.selectedObjects = selected ? [selected] : [];
@@ -328,7 +336,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     hook = { level, three: THREE.REVISION, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
-        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
+        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
   }
 }
 const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };

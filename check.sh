@@ -35,4 +35,5 @@ node tests/security_test.mjs
 node tests/zaincash_v2_test.mjs     # R086: the ZainCash v2 adapter against a fake gateway on 127.0.0.1 (no network, dummy credentials)
 node tests/v2_ui_test.js
 node scripts/check-3d.mjs
+node scripts/check-cessna-3d.mjs    # the Cessna viewer part by part: the 100 cards (list and a click in the picture), paints, environments, explode, dispose, console
 echo "ALL CHECKS PASSED"

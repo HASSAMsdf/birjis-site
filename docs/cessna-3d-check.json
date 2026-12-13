@@ -1,0 +1,183 @@
+{
+ "generated_by": "npm run check:cessna3d",
+ "note": "software GL in an automated browser: these are counts, not speed on a real phone",
+ "three": "187",
+ "sizes": {
+  "phone": {
+   "viewport": "390x844",
+   "level": "low",
+   "before": {
+    "calls": 67,
+    "triangles": 19647,
+    "geometries": 69,
+    "textures": 9
+   },
+   "pixelRatio": 1,
+   "ceiling": 1.5,
+   "parts": {
+    "total": 100,
+    "cardFromList": 100,
+    "cardFromClick": 99,
+    "clickedInNormalView": 33,
+    "clickedInInsideView": 64,
+    "clickedInEngineLab": [
+     "camshaft",
+     "piston_rings"
+    ],
+    "groupWithoutShape": [
+     "engine_io360"
+    ],
+    "noFreePoint": []
+   },
+   "paints": [
+    "f4f5f7/ffb23e/1b2433",
+    "ffb23e/ffb23e/1b2433",
+    "1b2433/ffb23e/1b2433",
+    "9aa3ad/ffb23e/1b2433",
+    "b8322c/ffb23e/1b2433",
+    "2f7d57/ffb23e/1b2433",
+    "5fa4ea/ffb23e/1b2433"
+   ],
+   "environments": {
+    "studio": {
+     "drawCalls": 67
+    },
+    "hangar": {
+     "drawCalls": 73
+    },
+    "sky": {
+     "drawCalls": 73
+    }
+   },
+   "exploded": {
+    "moved": 77,
+    "stats": {
+     "calls": 66,
+     "triangles": 19167,
+     "geometries": 149,
+     "textures": 14
+    }
+   },
+   "xray": {
+    "insidePartsShown": 69,
+    "stats": {
+     "calls": 140,
+     "triangles": 38635,
+     "geometries": 149,
+     "textures": 14
+    }
+   },
+   "lab": {
+    "stats": {
+     "calls": 34,
+     "triangles": 4654,
+     "geometries": 150,
+     "textures": 14
+    }
+   },
+   "after": {
+    "calls": 67,
+    "triangles": 19647,
+    "geometries": 150,
+    "textures": 14
+   },
+   "disposed": {
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "left": ""
+   },
+   "console": []
+  },
+  "desktop": {
+   "viewport": "1280x800",
+   "level": "high",
+   "before": {
+    "calls": 67,
+    "triangles": 19647,
+    "geometries": 70,
+    "textures": 13
+   },
+   "pixelRatio": 2,
+   "ceiling": 2,
+   "parts": {
+    "total": 100,
+    "cardFromList": 100,
+    "cardFromClick": 99,
+    "clickedInNormalView": 33,
+    "clickedInInsideView": 64,
+    "clickedInEngineLab": [
+     "camshaft",
+     "piston_rings"
+    ],
+    "groupWithoutShape": [
+     "engine_io360"
+    ],
+    "noFreePoint": []
+   },
+   "paints": [
+    "f4f5f7/ffb23e/1b2433",
+    "ffb23e/ffb23e/1b2433",
+    "1b2433/ffb23e/1b2433",
+    "9aa3ad/ffb23e/1b2433",
+    "b8322c/ffb23e/1b2433",
+    "2f7d57/ffb23e/1b2433",
+    "5fa4ea/ffb23e/1b2433"
+   ],
+   "environments": {
+    "studio": {
+     "drawCalls": 67
+    },
+    "hangar": {
+     "drawCalls": 73
+    },
+    "sky": {
+     "drawCalls": 77
+    }
+   },
+   "exploded": {
+    "moved": 77,
+    "stats": {
+     "calls": 67,
+     "triangles": 19647,
+     "geometries": 150,
+     "textures": 25
+    }
+   },
+   "xray": {
+    "insidePartsShown": 69,
+    "stats": {
+     "calls": 140,
+     "triangles": 38635,
+     "geometries": 150,
+     "textures": 25
+    }
+   },
+   "lab": {
+    "stats": {
+     "calls": 34,
+     "triangles": 4654,
+     "geometries": 151,
+     "textures": 25
+    }
+   },
+   "after": {
+    "calls": 67,
+    "triangles": 19647,
+    "geometries": 151,
+    "textures": 25
+   },
+   "disposed": {
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0,
+    "left": ""
+   },
+   "console": []
+  }
+ },
+ "deepLink": {
+  "url": "/c172/?parts=wing",
+  "card": "/c172/parts/wing/"
+ }
+}
