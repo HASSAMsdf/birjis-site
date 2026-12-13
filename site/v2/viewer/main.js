@@ -40,7 +40,10 @@ function boot() {
     const canvas = document.createElement("canvas");
     let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: level !== "low", alpha: false, powerPreference: "high-performance" }); } catch (e) { return fail("webgl", e); }
     if (!renderer.getContext()) return fail("webgl");
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, level === "low" ? 1 : level === "medium" || PHONE ? 1.5 : 2));
+    // sharpness: never above 1.5 on a phone and 2 on a desktop. A chosen level keeps its own value (low 1, medium 1.5, high the ceiling); «تلقائي» starts
+    // from its level's value and follows the device while it draws (pace(), below): down when frames are slow, up to the ceiling when they are quick
+    const DPR = devicePixelRatio || 1, PRCAP = PHONE ? 1.5 : 2; let pr = Math.min(DPR, PRCAP, level === "low" ? 1 : level === "medium" ? 1.5 : 2);
+    renderer.setPixelRatio(pr);
     renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.localClippingEnabled = true;
     const TONES = { neutral: THREE.NeutralToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping };
     const tone = (name, exposure) => { renderer.toneMapping = TONES[name]; renderer.toneMappingExposure = exposure; scene.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; }); req(); };
@@ -96,13 +99,16 @@ function boot() {
     const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
     // ---- render on demand
-    let hook = null, drawn = false, need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false }; const req = () => (need = true);
+    // a picture is drawn only when something changed (need) or moves; after half a second with nothing to do the frame loop stops, and req() starts it again
+    let hook = null, drawn = false, need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false };
+    let raf = 0, inFrame = false, lastT = 0, idle = 0, gone = false;
+    const wake = () => { if (!raf && !inFrame && !gone) raf = requestAnimationFrame(frame); }, req = () => { need = true; idle = 0; wake(); };
     controls.addEventListener("change", req);
     let composer = null, outline = null;
     if (level === "high") { try { const [{ EffectComposer }, { RenderPass }, { OutlinePass }, { OutputPass }] = await Promise.all([import("three-v2/examples/jsm/postprocessing/EffectComposer.js"), import("three-v2/examples/jsm/postprocessing/RenderPass.js"), import("three-v2/examples/jsm/postprocessing/OutlinePass.js"), import("three-v2/examples/jsm/postprocessing/OutputPass.js")]);
       composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera)); outline = new OutlinePass(new THREE.Vector2(2, 2), scene, camera); outline.edgeStrength = 4; outline.edgeThickness = 1.2; outline.visibleEdgeColor.set(0xffb23e); outline.hiddenEdgeColor.set(0x7a4f12); composer.addPass(outline); composer.addPass(new OutputPass()); } catch (e) { composer = null; } }
     function size() { const w = stage.clientWidth, h = stage.clientHeight || Math.round(w * 0.62); renderer.setSize(w, h, false); labels.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); composer?.setSize(w, h); outline?.resolution.set(w, h); req(); }
-    new ResizeObserver(size).observe(stage); size();
+    const ro = new ResizeObserver(size); ro.observe(stage); size();
 
     // ---- environments and the contact shadow
     // backgrounds: a top-to-bottom gradient kept as linear half-float data, so it is tone mapped like the rest of the picture on every
@@ -172,7 +178,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
 
     // ---- camera
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); const tweens = new Set();
-    function tween(ms, f, done) { if (RM || ms <= 0) { f(1); done?.(); req(); return; } const t0 = performance.now(), tw = { f, done, t0, ms }; tweens.add(tw); }
+    function tween(ms, f, done) { if (RM || ms <= 0) { f(1); done?.(); req(); return; } const t0 = performance.now(), tw = { f, done, t0, ms }; tweens.add(tw); wake(); }
     function flyTo(pos, target, ms = 900) { const p0 = camera.position.clone(), t0 = controls.target.clone(); tween(ms, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, target, k); controls.update(); }); }
     function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
       const dir = camera.position.clone().sub(controls.target).normalize(); const d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
@@ -185,6 +191,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const mode = { xray: false, cut: false, explode: false, system: "", iso: null, tour: null, lab: false };
     function ghost(on, k = 0.12) { for (const m of SHELL) { const o = m.userData.o; m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } }
     function showInternals(filter) { internals.forEach((g) => (g.visible = filter ? !!filter(g) : rest(g))); req(); }
+    const inner = () => showInternals(mode.cut ? () => true : mode.system ? (g) => g.userData.system === mode.system : mode.xray ? () => true : null);   // the inside parts as the modes now on want them
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); showInternals(on || mode.system ? (g) => !mode.system || g.userData.system === mode.system : null); }
       if (m === "cut") { mode.cut = on; cutR.hidden = !on; for (const mm of SHELL) { mm.clippingPlanes = on ? [cutPlane] : null; mm.side = on ? THREE.DoubleSide : THREE.FrontSide; mm.needsUpdate = true; } if (on) showInternals(() => true); else if (!mode.xray && !mode.system) showInternals(null); }
@@ -199,7 +206,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01;
       tween(500, (k) => g.position.lerpVectors(p0, out ? b.clone().add(e.multiplyScalar(1.4)) : b, k)); }
     function isolate(id) { mode.iso = id; shaded(); for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
-      if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) { internals.forEach((g) => (g.visible = mode.xray || !!mode.system || mode.cut || rest(g))); } showCard(selected?.userData.part_id || id); req(); }
+      if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) inner(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); req(); }
     cutR.addEventListener("input", () => { cutPlane.constant = -0.7 + (cutR.value / 100) * 1.6; req(); });
 
     // ---- animations: propeller, control surfaces, airflow, fuel flow
@@ -217,8 +224,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
         im.data[o] = tip ? tipC.r * 255 : 150; im.data[o + 1] = tip ? tipC.g * 255 : 156; im.data[o + 2] = tip ? tipC.b * 255 : 164; im.data[o + 3] = a * 255; }
       x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; blades[1].geometry.computeBoundingSphere();
       disc = new THREE.Mesh(new THREE.CircleGeometry(blades[1].geometry.boundingSphere.radius, 48).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide })); disc.name = "propeller_disc"; disc.userData.fx = true; disc.visible = false; M.groups.prop.add(disc); }
-    const spin = (on) => { anim.prop = on; if (disc) { disc.visible = on; blades.forEach((m) => (m.visible = !on)); } };
-    const clock = new THREE.Clock(); let T = 0;
+    const spin = (on) => { anim.prop = on; if (disc) { disc.visible = on; blades.forEach((m) => (m.visible = !on)); } req(); };
+    let T = 0;
 
     // ---- engine lab: the engine alone, scaled, internals moving in step
     const eng = M.groups.engine, engHome = { p: eng.position.clone(), s: eng.scale.clone(), parent: eng.parent };
@@ -228,12 +235,21 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
         if (on) { o.userData.solid = o.material; o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.22; o.material.depthWrite = false; } else if (o.userData.solid) { o.material.dispose(); o.material = o.userData.solid; } });
       if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
-      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); eng.visible = mode.xray || mode.system === "engine"; controls.minDistance = 2.2; view("general"); }
+      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); inner(); eng.visible = mode.xray || mode.cut || mode.system === "engine"; controls.minDistance = 2.2; view("general"); }
       req(); }
     const pistons = P.piston_rings, rods = P.connecting_rod, crank = P.crankshaft, cam = P.camshaft;
 
-    function frame() {
-      const dt = Math.min(0.05, clock.getDelta()); T += dt; let moving = false;
+    // «تلقائي» only: the pixel ratio follows the device. It is judged on pictures drawn on consecutive ticks (while turning or animating), in stretches of 40 pictures
+    // or 2 seconds: two slow stretches in a row (under 33 pictures a second) step it down, a bigger step under 16, and that step becomes the ceiling;
+    // a quick stretch (over 52) steps it up, never above the ceiling
+    const PRMIN = Math.min(1, pr); let prTop = Math.min(DPR, PRCAP), pT = 0, pSum = 0, pN = 0, slow = 0; const born = performance.now();
+    function pace(now) { if (QUAL !== "auto" || prTop <= PRMIN || now - born < 2500 || shade.ao?.pending) { pT = 0; return; }
+      if (pT && now - pT < 1000) { pSum += now - pT; pN++; } else pSum = pN = 0; pT = now; if (pN < 40 && (pSum < 2000 || pN < 6)) return; const ms = pSum / pN; pSum = pN = 0; let next = pr;
+      if (ms > 30) { if (++slow >= 2 && pr > PRMIN) { next = Math.max(PRMIN, pr - (ms > 62 ? 0.5 : 0.25)); prTop = next; slow = 0; } } else { slow = 0; if (ms < 19 && pr < prTop) next = Math.min(prTop, pr + 0.25); }
+      if (next !== pr) { pr = next; renderer.setPixelRatio(pr); composer?.setPixelRatio(pr); size(); } }
+
+    function frame(now) {
+      raf = 0; inFrame = true; const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0; lastT = now; T += dt; let moving = false;
       for (const tw of [...tweens]) { const k = Math.min(1, (performance.now() - tw.t0) / tw.ms); tw.f(ease(k)); if (k >= 1) { tweens.delete(tw); tw.done?.(); } moving = true; }
       if (anim.prop) { M.groups.prop.rotation.x += dt * (RM ? 3 : 32); moving = true; }
       if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = TRAVEL.aileron * s * a.userData.side)); ELV.rotation.z = TRAVEL.elevator * Math.sin(T * 1.2); RUD.rotation.y = TRAVEL.rudder * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = TRAVEL.flaps * f)); moving = true; }
@@ -241,13 +257,13 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (anim.fuel && fuelMat) { fuelMat.map.offset.x -= dt * 0.8; moving = true; }
       if (anim.lab) { const a = T * (RM ? 0.6 : 3), PH = [0, Math.PI, Math.PI, 0]; crank.rotation.x = a; cam.rotation.x = a / 2;   // camshaft at half crank speed
         pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
-      controls.update();
-      if (shade.ao?.pending && !mode.lab && performance.now() > aoFrom) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end
-      if (need || moving || controls.enableDamping) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; }
+      controls.update();   // damping and the opening turn go on here; a change fires «change», which asks for a picture
+      const baking = !!shade.ao?.pending && !mode.lab && now > aoFrom; if (baking) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end
+      if (need || moving) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; idle = 0; pace(now); } else { idle++; pT = 0; }
       if (hook && drawn) { window.__v3d = hook; hook = null; }
-      requestAnimationFrame(frame);
+      inFrame = false; if (gone) return; if (idle < 30 || baking) raf = requestAnimationFrame(frame); else lastT = 0;   // asleep until req()
     }
-    requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
 
     // ---- tours
     function tour(id) { const t = TOURS.find((x) => x.id === id); mode.tour = t ? { t, i: 0 } : null; tourBox.hidden = !t; if (!t) { if (mode.lab) lab(false); system(""); setMode("xray", false); select(null); return; } step(0); }
@@ -298,11 +314,18 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     addEventListener("hashchange", () => { if (!param("parts")) return; select(null); Object.values(P).forEach((g) => tint(g, false)); deep(); });
     if (!RM && !want.length) { controls.autoRotate = true; controls.autoRotateSpeed = 0.6; canvas.addEventListener("pointerdown", () => (controls.autoRotate = false), { once: true }); setTimeout(() => (controls.autoRotate = false), 9000); }
 
+    // leaving the page (not when the browser keeps it for «back»): every shape, material, texture and render target is given back, then the context
+    function dispose() { if (gone) return; gone = true; cancelAnimationFrame(raf); raf = 0; ro.disconnect(); controls.dispose(); glow.forEach((m, o) => { o.material.dispose(); o.material = m; }); glow.clear();
+      const seen = new Set(); scene.traverse((o) => { o.geometry?.dispose(); for (const m of [].concat(o.material || [], o.userData.solid || [])) { if (seen.has(m)) continue; seen.add(m); for (const v of Object.values(m)) if (v && v.isTexture) v.dispose(); m.dispose(); } });
+      Object.values(mats).forEach((m) => m.dispose()); Object.values(envRT).forEach((t) => t.dispose()); pm?.dispose(); Object.values(BG).forEach((t) => t.dispose()); detail.dispose(); shade.dispose();
+      if (composer) { composer.passes.forEach((x) => x.dispose?.()); composer.dispose(); } renderer.dispose(); }
+    addEventListener("pagehide", (e) => { if (!e.persisted) { dispose(); renderer.forceContextLoss(); } });
+
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
     hook = { level, three: THREE.REVISION, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
-        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun } };
+        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };
   }
 }
 const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };
