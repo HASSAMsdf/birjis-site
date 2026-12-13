@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { OrbitControls } from "three-v2/examples/jsm/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three-v2/examples/jsm/renderers/CSS2DRenderer.js";
-import { RoomEnvironment } from "three-v2/examples/jsm/environments/RoomEnvironment.js";
+import { makeEnv, ENVS } from "./envs.js";
 import { buildC172, SYS, CYL } from "./model.js";
 import { TOURS } from "./tours.js";
 
@@ -39,7 +39,10 @@ function boot() {
     let renderer; try { renderer = new THREE.WebGLRenderer({ canvas, antialias: level !== "low", alpha: false, powerPreference: "high-performance" }); } catch (e) { return fail("webgl", e); }
     if (!renderer.getContext()) return fail("webgl");
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, level === "low" ? 1 : level === "medium" || PHONE ? 1.5 : 2));
-    renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.05; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.localClippingEnabled = true;
+    renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.localClippingEnabled = true;
+    const TONES = { neutral: THREE.NeutralToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping };
+    const tone = (name, exposure) => { renderer.toneMapping = TONES[name]; renderer.toneMappingExposure = exposure; scene.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; }); req(); };
+    renderer.toneMapping = TONES.aces; renderer.toneMappingExposure = 1;   // chosen by picture against AgX (docs/cessna-3d-decisions.md)
 
     host.innerHTML = `<div class="vwrap" id="vwrap"><div class="vstage"></div>
 <div class="vbar" role="toolbar" aria-label="أدوات المجسّم">
@@ -64,8 +67,10 @@ function boot() {
     const labels = new CSS2DRenderer(); labels.domElement.className = "vlabels"; stage.append(labels.domElement);
 
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.03, 200);
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.9;
-    scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x20242b, 0.9)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(4, 8, 3); scene.add(sun);
+    // image-based light: one environment map per environment, made from a code-built scene the first time it is chosen (envs.js)
+    let pm = new THREE.PMREMGenerator(renderer); const envRT = {};
+    const envMap = (e) => { if (!envRT[e]) { envRT[e] = makeEnv(pm, e); if (Object.keys(envRT).length === Object.keys(ENVS).length) { pm.dispose(); pm = null; } } return envRT[e].texture; };
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 0.2), sun = new THREE.DirectionalLight(0xffffff, 1.5); scene.add(hemi, sun);
     const M = buildC172(); scene.add(M.root); const P = M.parts, mats = M.materials;
     const controls = new OrbitControls(camera, canvas); controls.enableDamping = !RM; controls.dampingFactor = 0.08; controls.minDistance = 2.2; controls.maxDistance = 24; controls.maxPolarAngle = Math.PI * 0.58; controls.target.set(-1.3, 1.0, 0);
     camera.position.set(8.8, 4.8, -12.2);
@@ -84,15 +89,19 @@ function boot() {
     new ResizeObserver(size).observe(stage); size();
 
     // ---- environments and the contact shadow
-    const grad = (a, b) => { const c = document.createElement("canvas"); c.width = 2; c.height = 256; const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, 2, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-    const BG = { studio: grad("#1a1b20", "#09090b"), hangar: grad("#2b2e33", "#141517"), sky: grad("#5d8fc9", "#cfe3f5") };
+    // backgrounds: a top-to-bottom gradient kept as linear half-float data, so it is tone mapped like the rest of the picture on every
+    // quality level (an sRGB background skips tone mapping when drawn directly but not through the «high» composer) and never bands
+    const grad = (a, b) => { const N = 64, d = new Uint16Array(N * 4), top = new THREE.Color(a), bot = new THREE.Color(b), h = THREE.DataUtils.toHalfFloat;
+      for (let i = 0; i < N; i++) { const c = bot.clone().lerp(top, i / (N - 1)); d.set([h(c.r), h(c.g), h(c.b), h(1)], i * 4); }
+      const t = new THREE.DataTexture(d, 1, N, THREE.RGBAFormat, THREE.HalfFloatType); t.magFilter = t.minFilter = THREE.LinearFilter; t.colorSpace = THREE.LinearSRGBColorSpace; t.needsUpdate = true; return t; };
+    const BG = { studio: grad("#2b2d35", "#101013"), hangar: grad("#3a3e46", "#1d1e21"), sky: grad("#4f8fdc", "#dcecfb") };
     const floor = new THREE.Mesh(new THREE.CircleGeometry(14, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x18191c, roughness: 0.95 })); floor.position.y = -0.002; scene.add(floor);
     const hangar = new THREE.Group(); { const g = new THREE.GridHelper(28, 28, 0x3a3d44, 0x26282d); g.position.y = 0.001; hangar.add(g); const wallM = new THREE.MeshStandardMaterial({ color: 0x2a2d33, roughness: 0.9, side: THREE.BackSide });
       const w = new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 9, 32, 1, true, Math.PI * 0.15, Math.PI * 1.1), wallM); w.position.y = 4.4; hangar.add(w);
       for (let i = -2; i <= 2; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 6), new THREE.MeshBasicMaterial({ color: 0xfff2d6 })); l.position.set(i * 3, 8.6, 0); hangar.add(l); } }
     hangar.visible = false; scene.add(hangar);
     const clouds = new THREE.Group(); { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 2, 32, 32, 30); g.addColorStop(0, "rgba(255,255,255,.95)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64);
-      const t = new THREE.CanvasTexture(c); for (let i = 0; i < 26; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.8 })); const a = (i / 26) * Math.PI * 2; s.position.set(Math.cos(a) * (18 + (i % 5) * 3), -3 + (i % 4) * 2.5, Math.sin(a) * (18 + (i % 3) * 4)); s.scale.setScalar(6 + (i % 4) * 2); clouds.add(s); } }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; for (let i = 0; i < 26; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.8 })); const a = (i / 26) * Math.PI * 2; s.position.set(Math.cos(a) * (18 + (i % 5) * 3), -3 + (i % 4) * 2.5, Math.sin(a) * (18 + (i % 3) * 4)); s.scale.setScalar(6 + (i % 4) * 2); clouds.add(s); } }
     clouds.visible = false; scene.add(clouds);
     const shadowM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0.6 }); const shadow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), shadowM); shadow.position.set(-1.4, 0.003, 0); scene.add(shadow);
     function contactShadow() {   // top-down silhouette rendered once, blurred on the CPU (no shadow maps: cheap on phones)
@@ -106,9 +115,10 @@ function boot() {
         for (let x = 0; x < S; x++) { let s = 0; for (let y = -r; y <= r; y++) s += t[Math.min(S - 1, Math.max(0, y)) * S + x]; for (let y = 0; y < S; y++) { o[y * S + x] = s / (2 * r + 1); s += t[Math.min(S - 1, y + r + 1) * S + x] - t[Math.max(0, y - r) * S + x]; } } return o; };
       a = blur(blur(blur(a, 5), 5), 3);
       const c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d"), im = x.createImageData(S, S); for (let i = 0; i < S * S; i++) { im.data[i * 4 + 3] = Math.min(255, a[i] * 230); }
-      x.putImageData(im, 0, 0); shadowM.map?.dispose(); shadowM.map = new THREE.CanvasTexture(c); shadowM.map.flipY = false; shadowM.needsUpdate = true; req();
+      x.putImageData(im, 0, 0); shadowM.map?.dispose(); shadowM.map = new THREE.CanvasTexture(c); shadowM.map.colorSpace = THREE.SRGBColorSpace; shadowM.map.flipY = false; shadowM.needsUpdate = true; req();
     }
-    function setEnv(e) { scene.background = BG[e]; floor.visible = e === "studio"; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; shadow.visible = e !== "sky"; scene.environmentIntensity = e === "sky" ? 1.2 : 0.9; req(); }
+    function setEnv(e) { const E = ENVS[e]; scene.background = BG[e]; floor.visible = e === "studio"; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; shadow.visible = e !== "sky";
+      scene.environment = envMap(e); scene.environmentIntensity = E.ibl; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
     setEnv("studio"); contactShadow();
 
     // ---- cut faces (cutaway) are tinted: the shell materials get a back-face colour
@@ -184,7 +194,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const flowPts = new THREE.BufferGeometry(), FN = 260, fp = new Float32Array(FN * 3); for (let i = 0; i < FN; i++) { fp[i * 3] = 4 - Math.random() * 11; fp[i * 3 + 1] = 0.4 + Math.random() * 2.4; fp[i * 3 + 2] = (Math.random() - 0.5) * 12; }
     flowPts.setAttribute("position", new THREE.BufferAttribute(fp, 3)); const flow = new THREE.Points(flowPts, new THREE.PointsMaterial({ color: 0x6fe3f5, size: 0.05, transparent: true, opacity: 0.85, depthWrite: false })); flow.visible = false; scene.add(flow);
     const fuelLine = M.root.getObjectByName("fuel_lines"); let fuelMat = null; if (fuelLine) { const c = document.createElement("canvas"); c.width = 64; c.height = 4; const x = c.getContext("2d"); x.fillStyle = "#5a3d06"; x.fillRect(0, 0, 64, 4); x.fillStyle = "#ffd27a"; x.fillRect(0, 0, 22, 4);
-      const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
     const clock = new THREE.Clock(); let T = 0;
 
     // ---- engine lab: the engine alone, scaled, internals moving in step
@@ -267,7 +277,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     window.__v3d = { level, three: THREE.REVISION, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3().setFromObject(g, true); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
-        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P };
+        return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: setEnv, scene, renderer, camera, controls, lights: { hemi, sun } };
   }
 }
 const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };
