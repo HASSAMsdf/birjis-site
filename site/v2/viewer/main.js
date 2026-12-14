@@ -134,7 +134,9 @@ function boot() {
       try { f(); } finally { for (const [g, p, v] of keep) { g.position.copy(p); g.visible = v; } M.root.updateMatrixWorld(true); } };
     // parts taken apart or shown alone do not carry their neighbours' shade (a selected part wears a copy of its material, so the meshes are walked too)
     const shaded = () => { const k = mode.explode || mode.iso ? 0 : 1; skin.forEach((m) => (m.aoMapIntensity = k)); M.root.traverse((o) => { if (o.isMesh && o.material.aoMap) o.material.aoMapIntensity = k; }); };
-    function setEnv(e) { const E = ENVS[e]; scene.background = BG[e]; floor.visible = e === "studio"; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; shadow.visible = e !== "sky";
+    // the floor and the shadow on the ground follow both the environment and the engine lab (the lab shows the engine alone, in the air)
+    let envNow = "studio"; const ground = () => { floor.visible = envNow === "studio" && !anim.lab; shadow.visible = envNow !== "sky" && !anim.lab; };
+    function setEnv(e) { const E = ENVS[e]; envNow = e; scene.background = BG[e]; hangar.visible = e === "hangar"; clouds.visible = e === "sky"; ground();
       scene.environment = envMap(e); scene.environmentIntensity = E.ibl; mats.glass.envMap = scene.environment; mats.glass.envMapIntensity = E.ibl * 2.4; mats.glass.needsUpdate = true; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
     setEnv("studio"); contactShadow();
     // the occlusion: medium and high. The shade is soft, so a 512 sheet is enough on both; high looks from twice as many directions. It starts once the page has
@@ -238,7 +240,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // ---- engine lab: the engine alone, scaled, internals moving in step
     const eng = M.groups.engine, engHome = { p: eng.position.clone(), s: eng.scale.clone(), parent: eng.parent };
     function lab(on) { mode.lab = on; anim.lab = on; host.querySelector('[data-a="lab"]').setAttribute("aria-pressed", String(on));
-      for (const c of M.root.children) if (c !== eng) c.visible = !on; floor.visible = !on && scene.background === BG.studio; shadow.visible = !on;
+      for (const c of M.root.children) if (c !== eng) c.visible = !on; ground();
       eng.traverse((o) => (o.visible = true));
       for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
         const lit = glow.has(o), cur = lit ? glow.get(o) : o.material, relit = (m) => { const t = o.material; o.material = m.clone(); o.material.emissive = t.emissive.clone(); o.material.emissiveIntensity = t.emissiveIntensity; t.dispose(); };   // a highlighted mesh: the swap goes under the highlight
