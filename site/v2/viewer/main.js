@@ -101,6 +101,7 @@ function boot() {
     // ---- render on demand
     // a picture is drawn only when something changed (need) or moves; after half a second with nothing to do the frame loop stops, and req() starts it again
     let hook = null, drawn = false, need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false };
+    const mode = { xray: false, cut: false, explode: false, system: "", iso: null, tour: null, lab: false, inside: false };   // what is on (see «modes» below); here, so the ground and the baked shade can ask it from the start
     let raf = 0, inFrame = false, lastT = 0, idle = 0, gone = false, ready = false;   // ready: everything the loop reads exists (set where the loop starts, at the end)
     const wake = () => { if (ready && !raf && !inFrame && !gone) raf = requestAnimationFrame(frame); }, req = () => { need = true; idle = 0; wake(); };
     controls.addEventListener("change", req);
@@ -140,8 +141,9 @@ function boot() {
       scene.environment = envMap(e); scene.environmentIntensity = E.ibl; mats.glass.envMap = scene.environment; mats.glass.envMapIntensity = E.ibl * 2.4; mats.glass.needsUpdate = true; hemi.color.set(E.hemi[0]); hemi.groundColor.set(E.hemi[1]); hemi.intensity = E.hemi[2]; sun.color.set(E.sun[0]); sun.intensity = E.sun[1]; sun.position.set(...E.sun[2]); req(); }
     setEnv("studio"); contactShadow();
     // the occlusion: medium and high. The shade is soft, so a 512 sheet is enough on both; high looks from twice as many directions. It starts once the page has
-    // settled (the scroll to the stage, the first pictures) and takes two directions a frame; the picture is drawn again only when the sheet is ready
-    let aoFrom = Infinity; const bake = (wait) => { if (level !== "low" && shade.occlusion(detail.meshes, skin, { dirs: level === "high" ? 64 : 32, pose: atRest })) { aoFrom = performance.now() + wait; setTimeout(req, wait + 50); } }; bake(1200);
+    // settled (the scroll to the stage, the first pictures) and takes two directions a frame; the picture is drawn again only when the sheet is ready.
+    // A new sheet comes with its shade switched on (shade.js), so shaded() says again whether it shows (not while the parts are apart or one is shown alone)
+    let aoFrom = Infinity; const bake = (wait) => { if (level !== "low" && shade.occlusion(detail.meshes, skin, { dirs: level === "high" ? 64 : 32, pose: atRest })) { aoFrom = performance.now() + wait; setTimeout(req, wait + 50); shaded(); } }; bake(1200);
 
     // ---- cut faces (cutaway) are tinted: the shell materials get a back-face colour
     // the plane keeps the far half, so the side opened is the one the general and side views look at, and it starts where the slider stands
@@ -217,7 +219,6 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       flyTo(new THREE.Vector3(...p), new THREE.Vector3(...t)); }
 
     // ---- modes
-    const mode = { xray: false, cut: false, explode: false, system: "", iso: null, tour: null, lab: false, inside: false };
     function ghost(on, k = 0.12) { for (const m of SHELL) { const o = m.userData.o; m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } relight(true); }
     // what shows is decided here, in one place, from everything that is on (the inside view, the cutaway, a system, a part shown alone, the engine lab,
     // the view from the cabin, the part chosen), so that no mode undoes another one's work
