@@ -211,8 +211,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (s) fit(Object.values(P).filter((g) => g.userData.system === s), 1.4); anim.fuel = s === "fuel"; req(); }
     function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g.position.clone()]);
       tween(700, (k) => { for (const [g, p0] of from) { const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
-    function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01;
-      tween(500, (k) => g.position.lerpVectors(p0, out ? b.clone().add(e.multiplyScalar(1.4)) : b, k)); }
+    function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
+      tween(500, (k) => g.position.lerpVectors(p0, to, k)); }
     function isolate(id) { mode.iso = id; shaded(); for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
       if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) inner(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); req(); }
     cutR.addEventListener("input", () => { cutPlane.constant = -0.7 + (cutR.value / 100) * 1.6; req(); });
