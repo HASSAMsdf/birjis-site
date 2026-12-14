@@ -283,8 +283,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
         if (on) { const cur = base(o), gh = cur.clone(); o.userData.solid = cur; gh.transparent = true; gh.opacity = 0.22; gh.depthWrite = false; setBase(o, gh); }   // under a highlight, the swap goes under it
         else if (o.userData.solid) { const gh = base(o); setBase(o, o.userData.solid); o.userData.solid = null; gh.dispose(); } });
       relight(true);
-      if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
-      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } controls.minDistance = 2.2; view("general"); if (shadowStale) contactShadow(); }
+      // the engine moves: its matrices are made again at once, so a label, a camera fit or a click in the same moment finds it where it is drawn
+      if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); eng.updateMatrixWorld(true); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
+      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } eng.updateMatrixWorld(true); controls.minDistance = 2.2; view("general"); if (shadowStale) contactShadow(); }
       req(); }
     const pistons = P.piston_rings, rods = P.connecting_rod, crank = P.crankshaft, cam = P.camshaft;
     // where the engine's moving parts stand as built: they go back there when the lab closes, so the aircraft after the lab does not depend on the moment it was left
