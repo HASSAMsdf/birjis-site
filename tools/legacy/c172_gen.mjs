@@ -195,7 +195,8 @@ async function modelPoints() {
       const W = []; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); W.push(v.x, v.y, v.z); }
       const by = new Map(); for (let t = 0; t + 2 < nt; t += 3) { const r = find(at(t)); let a = by.get(r); if (!a) by.set(r, (a = [])); for (let j = 0; j < 3; j++) { const i = at(t + j) * 3; a.push(W[i], W[i + 1], W[i + 2]); } }
       for (const a of by.values()) pieces.push(a); });
-      out[id] = { pieces, internal: !!g.userData.internal }; }
+      const kids = []; g.traverse((o) => { if (o !== g && o.userData && o.userData.part_id) kids.push(o.userData.part_id); });
+      out[id] = { pieces, internal: !!g.userData.internal, kids }; }
     return JSON.stringify(out); })()`, ctx);
 }
 const f1 = (n) => Math.round(n * 10) / 10;
@@ -239,9 +240,14 @@ function views(geo, PCAT) {
   const L = X1 - X0, span = Z1 - Z0, sp = Math.min(372 / span, 340 / L), py0 = (400 - L * sp) / 2, ss = Math.min(372 / L, 138 / Y1), sx0 = (400 - L * ss) / 2, gy = 152;
   const toPlan = (p, i) => [200 + p[i + 2] * sp, py0 + (X1 - p[i]) * sp], toSide = (p, i) => [sx0 + (X1 - p[i]) * ss, gy - p[i + 1] * ss];
   const tris = (p, f) => { const T = []; for (let i = 0; i < p.length; i += 9) T.push([f(p, i), f(p, i + 3), f(p, i + 6)]); return T; };
-  const plan = [], side = [];
+  const plan = [], side = [], O = {};
   for (const c of PCAT) { const g = geo[c.id]; if (!g || !g.pieces.length) throw new Error(`data: part ${c.id} not built by the model`);
-    const layer = g.internal ? "int" : "ext", po = shapes(g.pieces.map((p) => tris(p, toPlan))), so = shapes(g.pieces.map((p) => tris(p, toSide)));
+    O[c.id] = [shapes(g.pieces.map((p) => tris(p, toPlan))), shapes(g.pieces.map((p) => tris(p, toSide)))]; }
+  // a part's outline that is exactly an outline of a part inside it (the spinner on the propeller) is drawn by that part only, as long as
+  // the outer part keeps an outline of its own
+  const key = (o) => o.pts.split(" ").sort().join(" ");   // the same corners, whichever comes first
+  const own = (id, v) => { const inner = new Set((geo[id].kids || []).flatMap((k) => (O[k] ? O[k][v].map(key) : []))), keep = O[id][v].filter((o) => !inner.has(key(o))); return keep.length ? keep : O[id][v]; };
+  for (const c of PCAT) { const layer = geo[c.id].internal ? "int" : "ext", po = own(c.id, 0), so = own(c.id, 1);
     plan.push([[c.id, layer, ...po.map((o) => o.pts)], po.reduce((s, o) => s + o.area, 0)]); side.push([[c.id, layer, ...so.map((o) => o.pts)], so.reduce((s, o) => s + o.area, 0)]); }
   const order = (a) => a.sort((x, y) => y[1] - x[1] || (x[0][0] < y[0][0] ? -1 : 1)).map((x) => x[0]);
   return { plan: { w: 400, h: 400, r: order(plan) }, side: { w: 400, h: 176, gy, r: order(side) } };
@@ -560,8 +566,12 @@ async function flightCode() {
   const GEO = rd("content/c172/model-nodes.json").geometry, box = (id) => { const g = GEO[id]; if (!g) throw new Error(`flight: model part ${id} missing from content/c172/model-nodes.json`); return g; };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity; for (const g of Object.values(GEO)) { x0 = Math.min(x0, g.center[0] - g.size[0] / 2); x1 = Math.max(x1, g.center[0] + g.size[0] / 2); y0 = Math.min(y0, g.center[1] - g.size[1] / 2); }
   const cw = box("cowling_baffling"), fu = box("fuselage"), mw = box("main_wheel_tire"), nw = box("nose_wheel_tire"), se = box("seats_rails");
-  const fw = cw.center[0] - cw.size[0] / 2, cgIn = (num("cg.range_fwd_mtow", "review") + num("cg.range_aft", "review")) / 2;
-  const xcg = put("@xcg", "solve", ["model:cowling_baffling", F("cg.range_fwd_mtow"), F("cg.range_aft"), F("cg.datum"), "unit:IN"], "CG along the model (+x forward): the firewall (aft face of the cowling box) minus the middle of the CG range at the maximum weight (in aft of the datum, the firewall)", fw - cgIn * UNIT.IN, { to: "the drawn model" });
+  // the datum is the LOWER front face of the firewall: on the drawing the cowling's joint line is stepped, its lower part (where the nose
+  // strut meets the fuselage) ahead of the upper one, so the cowling box's aft face is not the datum. The model's data file gives it
+  const dx = rd("data/c172s-training-values.json").values.find((v) => v.id === "cg.datum_x");
+  if (!dx || typeof dx.value !== "number" || !(x1 - dx.value < cw.center[0] + cw.size[0] / 2 && x1 - dx.value > nw.center[0] - 0.6)) throw new Error("flight: cg.datum_x (data/c172s-training-values.json) is missing or not between the cowling's front and the nose wheel");
+  const fw = x1 - dx.value, cgIn = (num("cg.range_fwd_mtow", "review") + num("cg.range_aft", "review")) / 2;
+  const xcg = put("@xcg", "solve", ["model:(all parts: the model's front)", "model:(data/c172s-training-values.json cg.datum_x, measured on the drawing, not verified)", F("cg.range_fwd_mtow"), F("cg.range_aft"), F("cg.datum"), "unit:IN"], "CG along the model (+x forward): the datum (the lower front face of the firewall, cg.datum_x behind the model's front) minus the middle of the CG range at the maximum weight (in aft of the datum)", fw - cgIn * UNIT.IN, { to: "the drawn model" });
   const MD = ["model:fuselage", "model:main_wheel_tire", "model:nose_wheel_tire", "model:seats_rails", "model:(all parts: the box 186j centres)"];
   put(AC + "hm", "solve", [MD[0], MD[4]], "CG height above the ground (wheels down): the fuselage box's centre above the model's lowest point", fu.center[1] - y0, { to: "the drawn model" });
   put(AC + "hb", "solve", [MD[0], MD[4]], "belly height: the fuselage box's bottom above the lowest point", fu.center[1] - fu.size[1] / 2 - y0, { to: "the drawn model" });
