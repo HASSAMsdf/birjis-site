@@ -243,8 +243,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     }
     function system(s) { mode.system = s; menu("system", s); linked.clear(); /* as before: choosing a system (or reset) ends the lights of a lesson link */ ghost(!!s || mode.xray); show();
       if (s) fit(Object.values(P).filter((g) => g.userData.system === s), 1.4); anim.fuel = s === "fuel"; req(); }
-    function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g.position.clone()]);
-      tween(700, (k) => { for (const [g, p0] of from) { const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
+    // in the engine lab the engine keeps the lab's place; its place in the aircraft (apart or not) is where the lab puts it back when it closes
+    function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g === eng && mode.lab ? g.userData.base.clone().addScaledVector(g.userData.ex, on ? 0 : 1) : g.position.clone()]);
+      tween(700, (k) => { for (const [g, p0] of from) { if (g === eng && mode.lab) continue; const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
       tween(500, (k) => g.position.lerpVectors(p0, to, k)); }
     function isolate(id) { mode.iso = id; shaded(); show(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
@@ -276,7 +277,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     let T = 0;
 
     // ---- engine lab: the engine alone, scaled, internals moving in step
-    const engHome = { p: eng.position.clone(), s: eng.scale.clone(), parent: eng.parent };
+    const engHome = { s: eng.scale.clone() };
     function lab(on) { mode.lab = on; anim.lab = on; host.querySelector('[data-a="lab"]').setAttribute("aria-pressed", String(on));
       if (on) eng.traverse((o) => (o.visible = true)); show(); ground();
       for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
@@ -285,7 +286,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       relight(true);
       // the engine moves: its matrices are made again at once, so a label, a camera fit or a click in the same moment finds it where it is drawn
       if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); eng.updateMatrixWorld(true); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
-      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } eng.updateMatrixWorld(true); controls.minDistance = 2.2; view("general"); if (shadowStale) contactShadow(); }
+      else { eng.position.copy(eng.userData.base).addScaledVector(eng.userData.ex, mode.explode ? 1 : 0); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } eng.updateMatrixWorld(true); controls.minDistance = 2.2; view("general"); if (shadowStale) contactShadow(); }
       req(); }
     const pistons = P.piston_rings, rods = P.connecting_rod, crank = P.crankshaft, cam = P.camshaft;
     // where the engine's moving parts stand as built: they go back there when the lab closes, so the aircraft after the lab does not depend on the moment it was left
