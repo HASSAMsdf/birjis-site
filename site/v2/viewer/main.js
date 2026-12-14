@@ -184,6 +184,7 @@ function boot() {
     function select(id, { focus = true } = {}) {
       selected = id ? P[id] : null; menu("pick", id || ""); if (outline) outline.selectedObjects = selected ? [selected] : [];
       if (!selected) { card.hidden = true; labObj.visible = false; show(); relight(); return; }
+      room([selected]);
       // an inside part chosen from the list (focus) opens the inside view, as it always did; one clicked in the picture is already seen, and stays as it is
       if (selected.userData.internal && !mode.xray && !mode.cut && !mode.lab && (focus || !visibleChain(selected))) setMode("xray", true); else show();
       relight(); label(selected); showCard(id); if (focus) fit([selected]); window.dispatchEvent(new CustomEvent("birjis:part", { detail: id }));
@@ -241,6 +242,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
       tween(500, (k) => g.position.lerpVectors(p0, to, k)); }
     function isolate(id) { mode.iso = id; shaded(); show(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
+    // parts asked for from outside the picture (the list, a tour step, a lesson link) that the part shown alone does not hold end the showing alone, so
+    // they are drawn (a click in the picture can only reach what shows). A part inside it, or the one that holds it, keeps it
+    function room(gs) { const lone = mode.iso && P[mode.iso]; if (lone && gs.some((g) => !under(g, lone) && !under(lone, g))) { mode.iso = null; shaded(); } }
     cutR.addEventListener("input", () => { cutPlane.constant = -cutAt(); req(); });
 
     // ---- animations: propeller, control surfaces, airflow, fuel flow
@@ -320,7 +324,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (s.mode === "lab" && !mode.lab) lab(true); if (s.mode !== "lab" && mode.lab) lab(false);
       if (s.mode.startsWith("system:")) system(s.mode.slice(7)); else if (s.mode === "normal") { system(""); setMode("xray", false); }
       if (selected) select(null);   // only the parts of the step are lit: a part chosen before the tour gives up its light and its card
-      const sp = s.parts.map((p) => P[p]).filter(Boolean); if (s.mode === "normal" && sp.some((g) => g.userData.internal && !visibleChain(g))) setMode("xray", true);
+      const sp = s.parts.map((p) => P[p]).filter(Boolean); room(sp); if (s.mode === "normal" && sp.some((g) => g.userData.internal && !visibleChain(g))) setMode("xray", true);
       linked.clear(); sp.forEach((g) => linked.add(g)); show(); relight(); fit(sp, 1.3);
       label(P[s.parts[0]]); anim.fuel = !!t.flow;
       tourBox.innerHTML = `<p class="muted">${t.title} · ${i + 1}/${t.steps.length}</p><p>${s.text}</p><div class="toolbar"><button class="btn ghost" data-t="prev" ${i ? "" : "disabled"}><span class="dir-icon" aria-hidden="true">←</span> السابق</button><button class="btn" data-t="next">${i < t.steps.length - 1 ? 'التالي <span class="dir-icon" aria-hidden="true">→</span>' : "إنهاء"}</button><a class="btn ghost" href="${escH(LINK.lesson(t.lesson))}">الدرس <bdi>${t.lesson}</bdi></a><button class="btn ghost" data-t="x">خروج</button></div>`;
@@ -348,7 +352,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     document.addEventListener("fullscreenchange", () => setTimeout(size, 100));
 
     // deep links from lessons: /c172/?parts=a,b&mode=xray|explode|cutaway|system (or #parts=…; a new hash on the same page shows its parts too)
-    function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode");
+    function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode"); room(want.map((p) => P[p]));
       // a link to several parts opens the inside view when ANY of them is an inside part (not only the first: the seats and the control
       // wheels show at rest, so a link that starts with them used to leave the engine parts after them lit but unseen)
       if (md === "xray" || md === "system" || (md !== "cutaway" && want.some((p) => P[p].userData.internal))) setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
