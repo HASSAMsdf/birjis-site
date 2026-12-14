@@ -101,8 +101,8 @@ function boot() {
     // ---- render on demand
     // a picture is drawn only when something changed (need) or moves; after half a second with nothing to do the frame loop stops, and req() starts it again
     let hook = null, drawn = false, need = true, busy = 0, anim = { prop: false, surfaces: false, flow: false, lab: false, fuel: false };
-    let raf = 0, inFrame = false, lastT = 0, idle = 0, gone = false;
-    const wake = () => { if (!raf && !inFrame && !gone) raf = requestAnimationFrame(frame); }, req = () => { need = true; idle = 0; wake(); };
+    let raf = 0, inFrame = false, lastT = 0, idle = 0, gone = false, ready = false;   // ready: everything the loop reads exists (set where the loop starts, at the end)
+    const wake = () => { if (ready && !raf && !inFrame && !gone) raf = requestAnimationFrame(frame); }, req = () => { need = true; idle = 0; wake(); };
     controls.addEventListener("change", req);
     let composer = null, outline = null;
     if (level === "high") { try { const [{ EffectComposer }, { RenderPass }, { OutlinePass }, { OutputPass }] = await Promise.all([import("three-v2/examples/jsm/postprocessing/EffectComposer.js"), import("three-v2/examples/jsm/postprocessing/RenderPass.js"), import("three-v2/examples/jsm/postprocessing/OutlinePass.js"), import("three-v2/examples/jsm/postprocessing/OutputPass.js")]);
@@ -259,7 +259,12 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (next !== pr) { pr = next; renderer.setPixelRatio(pr); composer?.setPixelRatio(pr); size(); } }
 
     function frame(now) {
-      raf = 0; inFrame = true; const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0; lastT = now; T += dt; let moving = false;
+      raf = 0; inFrame = true; let baking = false;
+      try { baking = draw(now); } finally { inFrame = false; }   // a fault in one picture never leaves the loop shut
+      if (gone) return; if (idle < 30 || baking) raf = requestAnimationFrame(frame); else lastT = 0;   // asleep until req()
+    }
+    function draw(now) {
+      const dt = lastT ? Math.min(0.05, (now - lastT) / 1000) : 0; lastT = now; T += dt; let moving = false;
       for (const tw of [...tweens]) { const k = Math.min(1, (performance.now() - tw.t0) / tw.ms); tw.f(ease(k)); if (k >= 1) { tweens.delete(tw); tw.done?.(); } moving = true; }
       if (anim.prop) { M.groups.prop.rotation.x += dt * (RM ? 3 : 32); moving = true; }
       if (anim.surfaces) { const s = Math.sin(T * 1.6), f = (Math.sin(T * 0.7) + 1) / 2; AIL.forEach((a) => (a.rotation.z = TRAVEL.aileron * s * a.userData.side)); ELV.rotation.z = TRAVEL.elevator * Math.sin(T * 1.2); RUD.rotation.y = TRAVEL.rudder * Math.sin(T * 0.9); FLP.forEach((x) => (x.rotation.z = TRAVEL.flaps * f)); moving = true; }
@@ -271,9 +276,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       const baking = !!shade.ao?.pending && !mode.lab && now > aoFrom; if (baking) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end
       if (need || moving) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; idle = 0; pace(now); } else { idle++; pT = 0; }
       if (hook && drawn) { window.__v3d = hook; hook = null; }
-      inFrame = false; if (gone) return; if (idle < 30 || baking) raf = requestAnimationFrame(frame); else lastT = 0;   // asleep until req()
+      return baking;
     }
-    raf = requestAnimationFrame(frame);
+    ready = true; wake();   // the one place the loop starts: a size change or a touch of the controls before this only asks for a picture
 
     // ---- tours
     function tour(id) { const t = TOURS.find((x) => x.id === id); mode.tour = t ? { t, i: 0 } : null; tourBox.hidden = !t; if (!t) { if (mode.lab) lab(false); system(""); setMode("xray", false); select(null); return; } step(0); }
