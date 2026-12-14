@@ -248,8 +248,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // has been open during the movement, the engine is left out of it to the end (closing the lab has already put it where the movement ends)
     function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g.position.clone()]); let held = mode.lab;
       tween(700, (k) => { held ||= mode.lab; for (const [g, p0] of from) { if (g === eng && held) continue; const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => { contactShadow(); if (selected) label(selected); const f = framed; framed = null; f?.(); }); }   // the chosen part's label goes with it
-    function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
-      tween(500, (k) => g.position.lerpVectors(p0, to, k), () => { if (selected && under(selected, g)) label(selected); }); }
+    // the engine in the lab is lifted from the lab's place, not from its place in the aircraft; if the lab opens or closes while it moves, the lab has put it in place
+    function lift(id) { const g = P[id], e = g.userData.ex.clone(), lab0 = mode.lab; if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g === eng && lab0 ? LAB_AT : g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
+      tween(500, (k) => { if (g === eng && mode.lab !== lab0) return; g.position.lerpVectors(p0, to, k); }, () => { if (selected && under(selected, g)) label(selected); }); }
     function isolate(id) { mode.iso = id; shaded(); show(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
     // parts asked for (from the list, a tour step, a lesson link, a click) must be drawn. Inside the part shown alone, it stays as it is. The part that
     // holds it (the wing round an aileron, the engine round an oil filter: their shape is in their parts) becomes the part shown alone, whole. Anything
@@ -279,7 +280,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     let T = 0;
 
     // ---- engine lab: the engine alone, scaled, internals moving in step
-    const engHome = { s: eng.scale.clone() };
+    const engHome = { s: eng.scale.clone() }, LAB_AT = new THREE.Vector3(0, 1.2, 0);   // where the engine stands in the lab
     function lab(on) { mode.lab = on; anim.lab = on; host.querySelector('[data-a="lab"]').setAttribute("aria-pressed", String(on));
       if (on) eng.traverse((o) => (o.visible = true)); show(); ground();
       for (const id of ["crankcase", "cylinder_assembly", "rocker_box_cover", "intercylinder_baffle", "oil_sump_screen", "accessory_housing"]) P[id].traverse((o) => { if (!o.isMesh) return;   // see-through casing in the lab
@@ -287,7 +288,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
         else if (o.userData.solid) { const gh = base(o); setBase(o, o.userData.solid); o.userData.solid = null; gh.dispose(); } });
       relight(true);
       // the engine moves: its matrices are made again at once, so a label, a camera fit or a click in the same moment finds it where it is drawn
-      if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); eng.updateMatrixWorld(true); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
+      if (on) { eng.position.copy(LAB_AT); eng.scale.setScalar(3.2); eng.updateMatrixWorld(true); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), LAB_AT.clone()); controls.minDistance = 1.2; }
       else { eng.position.copy(eng.userData.base).addScaledVector(eng.userData.ex, mode.explode ? 1 : 0); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } eng.updateMatrixWorld(true); controls.minDistance = 2.2; view("general"); if (shadowStale) contactShadow(); }
       // the part chosen follows: an engine part's label moves with the engine; a part outside the engine is hidden by the lab, so its card and label go
       if (selected) { if (on && !under(selected, eng)) select(null); else label(selected); }
