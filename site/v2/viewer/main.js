@@ -153,7 +153,7 @@ function boot() {
     const glow = new Map();
     function tint(g, on, color = 0xffb23e, k = 0.55) { g.traverse((o) => { if (!o.isMesh || !(glow.has(o) || "emissive" in o.material)) return; /* basic materials (the flowing fuel line) have no emissive */ if (on) { if (glow.has(o)) o.material.dispose(); else glow.set(o, o.material); /* a highlight over a highlight (hover, then select) starts again from the material under it */ o.material = glow.get(o).clone(); o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = k; } else if (glow.has(o)) { o.material.dispose(); o.material = glow.get(o); glow.delete(o); } }); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
-      const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
+      const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
       // a click goes through what the eye goes through: a window pane in front of a cabin part that shows through it (the seats, the control wheels,
       // the displays), and in the engine lab the see-through casing in front of the parts moving inside it. With nothing of that behind, the pane or the casing is chosen
       let first = null, through = "";
