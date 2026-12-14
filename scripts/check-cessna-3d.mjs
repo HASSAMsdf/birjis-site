@@ -55,8 +55,11 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   // the camera on 24 directions round what it looks at (8 round, at three heights), at the distance it has
   const orbit = (k) => ev((k) => { const v = __v3d, c = v.controls, cam = v.camera, d = cam.position.distanceTo(c.target), az = ((k % 8) * Math.PI) / 4 + 0.3, el = [0.35, -0.25, 1.05][Math.floor(k / 8)];
     cam.position.set(c.target.x + d * Math.cos(el) * Math.cos(az), c.target.y + d * Math.sin(el), c.target.z + d * Math.cos(el) * Math.sin(az)); c.update(); v.stats(); }, k);
-  const look = async (id, views) => { let pt = await ev(pointFor, id); for (const w of views) { if (pt) break; await ev((w) => __v3d.view(w), w); await settle(120); pt = await ev(pointFor, id); }
-    if (!pt) { if (views.length) { await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); await settle(120); } for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); } } return pt; };
+  // a picture drawn with the camera where the last change put it: the point is then looked for with the same camera the click will meet (with a
+  // fixed wait instead, a busy machine sometimes looked with the camera of the picture before, and the result differed from run to run)
+  const drawn = () => ev(() => { __v3d.controls.update(); __v3d.stats(); });
+  const look = async (id, views) => { await drawn(); let pt = await ev(pointFor, id); for (const w of views) { if (pt) break; await ev((w) => __v3d.view(w), w); await drawn(); pt = await ev(pointFor, id); }
+    if (!pt) { if (views.length) { await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); await drawn(); } for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); } } return pt; };
   const noShape = [], noClick = [], how = { normal: [], xray: [], lab: [] }; let listed = 0, clicked = 0;
   for (const p of CAT) {
     await xray(false); await set("pick", p.id); await settle(120); let c = await cardOf();
