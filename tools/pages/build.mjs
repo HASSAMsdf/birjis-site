@@ -250,7 +250,7 @@ write("/404.html", page({ title: "الصفحة غير موجودة", desc: "هذ
 fs.mkdirSync(path.join(OUT, "icons"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "tools/pwa-icons"))) fs.copyFileSync(path.join(ROOT, "tools/pwa-icons", f), path.join(OUT, "icons", f));
 fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({ name: "بيرجس — تعليم الطيران وصيانة الطائرات", short_name: "بيرجس", lang: "ar", dir: "rtl", start_url: "/", scope: "/", display: "standalone",
-  background_color: "#09090B", theme_color: "#09090B", description: "مجسّمات ثلاثية الأبعاد ودروس عربية لمهندسي الصيانة والطيارين.",
+  background_color: "#09141E", theme_color: "#09141E", description: "مجسّمات ثلاثية الأبعاد ودروس عربية لمهندسي الصيانة والطيارين.",
   icons: [192, 512].flatMap((s) => [{ src: `/icons/icon-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "any" }, { src: `/icons/maskable-${s}.png`, sizes: `${s}x${s}`, type: "image/png", purpose: "maskable" }]) }, null, 1));
 
 // ---------- sitemap (the app + every public v2 page)

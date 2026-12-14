@@ -45,7 +45,7 @@ fs.mkdirSync(OUT, { recursive: true });
     try {
       const seg = await pg.evaluate('[...document.querySelectorAll(".top .seg button")].map(b=>b.dataset.ac)');
       ok(JSON.stringify(seg) === '["a380","b747","b737","c172"]' && await pg.evaluate('!document.getElementById("c7Btn")'), `${tag}: the selector has four aircraft, the 172 last, and no separate Cessna button ${JSON.stringify(seg)}`);
-      ok(!(await pg.evaluate('document.documentElement.scrollWidth>innerWidth+1')), tag + ': the header fits without sideways scroll');
+      ok(!(await pg.evaluate('(b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body)>innerWidth+1')), tag + ': the header fits without sideways scroll');
       const r = await pg.evaluate('(r=>[r.left,r.right,r.width,r.height])(document.querySelector(\'.top .seg [data-ac="c172"]\').getBoundingClientRect())');
       ok(r[0] >= 0 && r[1] <= w && r[2] > 20 && r[3] >= 30, `${tag}: the 172 button is on the screen and big enough to tap ${r.map(Math.round)}`);
       await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(400);
@@ -65,10 +65,10 @@ fs.mkdirSync(OUT, { recursive: true });
       // locked with «على موقع بيرجس»; the owner (simulated here) opens them, but the checklist's texts are not in this copy
       await pg.evaluate('setTab("ckpt")'); await pg.waitForTimeout(800);
       const k = await pg.evaluate(() => { const sr = (document.querySelector('#tp .ck7host') || {}).shadowRoot; if (!sr) return null; sr.querySelector('.hs[data-id]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
-        return { hs: sr.querySelectorAll('.hs').length, card: !sr.querySelector('#ckCard').hidden, airliner: !!document.querySelector('#tp .ck'), wide: document.documentElement.scrollWidth > innerWidth + 1 }; });
+        return { hs: sr.querySelectorAll('.hs').length, card: !sr.querySelector('#ckCard').hidden, airliner: !!document.querySelector('#tp .ck'), wide: (b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body) > innerWidth + 1 }; });
       ok(!!k && k.hs >= 60 && k.card && !k.airliner && !k.wide, `${tag}: the Cockpit tab shows the Cessna cockpit, explore opens a card, no sideways scroll ${JSON.stringify(k)}`);
       const mode = (m) => pg.evaluate((m) => new Promise((o) => { CK7.m.setMode(m); setTimeout(() => { const sr = document.querySelector('#tp .ck7host').shadowRoot, s = sr.querySelector('#ckMode slot[name="lock"]'), l = document.getElementById('ck7Lock');
-        o({ lock: s && s.assignedElements().includes(l) ? l.textContent.replace(/\s+/g, ' ') : '', btn: !!l.querySelector('button,a,[data-acplans],[data-acopen]'), box: sr.querySelector('#ckMode').innerText.replace(/\s+/g, ' '), wide: document.documentElement.scrollWidth > innerWidth + 1 }); }, 300); }), m);
+        o({ lock: s && s.assignedElements().includes(l) ? l.textContent.replace(/\s+/g, ' ') : '', btn: !!l.querySelector('button,a,[data-acplans],[data-acopen]'), box: sr.querySelector('#ckMode').innerText.replace(/\s+/g, ' '), wide: (b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body) > innerWidth + 1 }); }, 300); }), m);
       // the box says where the section is, with no button to this copy's own plans dialog (its monthly price lists the cockpit as free)
       for (const m of ['quiz', 'check']) { const x = await mode(m); ok(/على موقع بيرجس/.test(x.lock) && /سيسنا 172/.test(x.lock) && !x.btn && !/\$|شهر/.test(x.lock) && !x.wide, `${tag}: ${m} is locked for a visitor, «على موقع بيرجس», no plans button and no price ${JSON.stringify(x.lock.slice(0, 90))}`); }
       await pg.evaluate('ACCT.user={...ACCT.user,active:true,admin:true,owner:true}; acRefresh()'); await pg.waitForTimeout(300);

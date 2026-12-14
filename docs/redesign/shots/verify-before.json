@@ -1,0 +1,292 @@
+{
+ "tag": "before",
+ "screens": {
+  "390": {
+   "home": {
+    "dest": "home",
+    "hscroll": false,
+    "first": "مساء الخير، هل أنت مستعد للتحليق؟"
+   },
+   "part": {
+    "canvas": true,
+    "card": "المروحة الأمامية (Fan)"
+   },
+   "lesson": {
+    "books": 16,
+    "idx": 19,
+    "art": "الدرس 1 من 19 · مدخل إلى الطيرانالغلاف الجوي القياسي★The standard atmosphere\n   "
+   },
+   "review": true,
+   "search": 0,
+   "c172": 200
+  },
+  "1280": {
+   "home": {
+    "dest": "home",
+    "hscroll": false,
+    "first": "مساء الخير، هل أنت مستعد للتحليق؟"
+   },
+   "part": {
+    "canvas": true,
+    "card": "المروحة الأمامية (Fan)"
+   },
+   "lesson": {
+    "books": 16,
+    "idx": 19,
+    "art": "الدرس 1 من 19 · مدخل إلى الطيرانالغلاف الجوي القياسي★The standard atmosphere\n   "
+   },
+   "review": true,
+   "search": 0,
+   "c172": 200
+  }
+ },
+ "links": {
+  "/?ac=c172": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "plane",
+    "ac": "c172",
+    "title": "بيرجس Birjis — الطائرات التفاعلية: A380 و747 و737 "
+   }
+  },
+  "/?ac=b737": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "plane",
+    "ac": "b737",
+    "title": "بيرجس Birjis — الطائرات التفاعلية: A380 و747 و737 "
+   }
+  },
+  "/?ac=a380": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "plane",
+    "ac": "a380",
+    "title": "بيرجس Birjis — الطائرات التفاعلية: A380 و747 و737 "
+   }
+  },
+  "/?ac=b747": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "plane",
+    "ac": "b747",
+    "title": "بيرجس Birjis — الطائرات التفاعلية: A380 و747 و737 "
+   }
+  },
+  "/?tab=learn": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "learn",
+    "ac": "a380",
+    "title": "بيرجس Birjis — الطائرات التفاعلية: A380 و747 و737 "
+   }
+  },
+  "/c172/": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "",
+    "ac": "",
+    "title": "سيسنا 172: 200 درس و100 قطعة تفاعلية | بيرجس"
+   }
+  },
+  "/b737/": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "",
+    "ac": "",
+    "title": "بوينغ 737: القسم 2 | بيرجس"
+   }
+  },
+  "/a380-b747/": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "",
+    "ac": "",
+    "title": "إيرباص A380 وبوينغ 747: القسم 3 | بيرجس"
+   }
+  },
+  "/account/": {
+   "status": 200,
+   "errs": 0,
+   "state": {
+    "dest": "",
+    "ac": "",
+    "title": "حسابي | بيرجس"
+   }
+  }
+ },
+ "a11y": {
+  "390": {
+   "tabStops": 27,
+   "noRing": [],
+   "covered": [
+    "button.uiRowC under g-learn",
+    "button.btn under g-plane"
+   ],
+   "contrast": {
+    "texts": 122,
+    "min": 1.14,
+    "under": [
+     [
+      "b 1.14",
+      "4"
+     ]
+    ]
+   },
+   "targets": {
+    "count": 41,
+    "under24": [
+     "a. 40x22",
+     "a. 55x22",
+     "a. 97x22",
+     "a. 53x22",
+     "a. 36x22",
+     "a. 82x22",
+     "a. 24x22"
+    ],
+    "under44": 17,
+    "under44list": [
+     "button.mark 42x42",
+     "button. 44x36",
+     "button. 35x36",
+     "button. 35x36",
+     "button. 35x36",
+     "#ilLangBtn 40x40",
+     "#acBtn 40x40",
+     "button.btn 112x40",
+     "a.btn 113x40",
+     "button.btn 112x40",
+     "a.btn 113x40",
+     "button.btn 112x40",
+     "a.btn 113x40",
+     "button.myBt 51x40",
+     "button.myBt 90x40",
+     "button.btn 134x42"
+    ]
+   },
+   "physical": {
+    "htmlLang": "ar",
+    "htmlDir": "",
+    "appDir": "rtl",
+    "hscroll": false
+   },
+   "reducedMotionRunning": [],
+   "motionRunning": 0
+  },
+  "1280": {
+   "tabStops": 27,
+   "noRing": [],
+   "covered": [],
+   "contrast": {
+    "texts": 127,
+    "min": 1.14,
+    "under": [
+     [
+      "b 1.14",
+      "4"
+     ]
+    ]
+   },
+   "targets": {
+    "count": 42,
+    "under24": [
+     "a. 40x22",
+     "a. 55x22",
+     "a. 97x22",
+     "a. 53x22",
+     "a. 36x22",
+     "a. 82x22",
+     "a. 24x22"
+    ],
+    "under44": 18,
+    "under44list": [
+     "button.mark 40x40",
+     "button. 103x36",
+     "button. 97x36",
+     "button. 97x36",
+     "button. 99x36",
+     "#q 300x42",
+     "#ilLangBtn 42x42",
+     "#acBtn 42x42",
+     "button.btn 112x40",
+     "a.btn 113x40",
+     "button.btn 112x40",
+     "a.btn 113x40",
+     "button.btn 112x40",
+     "a.btn 113x40",
+     "button.myBt 51x40",
+     "button.myBt 90x40"
+    ]
+   },
+   "physical": {
+    "htmlLang": "ar",
+    "htmlDir": "",
+    "appDir": "rtl",
+    "hscroll": false
+   },
+   "reducedMotionRunning": [],
+   "motionRunning": 0
+  }
+ },
+ "tasks": {
+  "continue": {
+   "found": true,
+   "top": 1233,
+   "firstScreen": false,
+   "label": "تابع الدرسنظرية خط الرفع لبراندتلأساسيات الديناميكا الهوائية · الدرس 4",
+   "after": {
+    "dest": "learn",
+    "cur": ""
+   },
+   "taps": 1
+  },
+  "find": {
+   "found": true,
+   "input": true,
+   "results": 11,
+   "hit": "القناة الخارجية (Bypass)Bypass duct & fa",
+   "card": "عرض كل التفاصيل القناة الخارجية (Bypass)Bypass duct & fan cowl ★× المحركات · ATA 71 المستو",
+   "taps": "search (1) + type + result (2)"
+  },
+  "review": {
+   "dueOnHome": false,
+   "homeActions": [
+    "search",
+    "lesson:itf:0",
+    "go:fly",
+    "go:parts",
+    "go:learn",
+    "go:fly",
+    "go:ckpt",
+    "go:cam",
+    "go:ask",
+    "part:hyd_epump",
+    "lesson:nav:3"
+   ]
+  },
+  "ask": {
+   "card": true,
+   "askInCard": "اسأل المهندس عن هذه القطعة"
+  }
+ },
+ "errors": {
+  "app-390": [],
+  "c172-390": [],
+  "app-1280": [],
+  "c172-1280": []
+ },
+ "back": {
+  "from": "learn",
+  "after": {
+   "url": "about:blank"
+  }
+ }
+}

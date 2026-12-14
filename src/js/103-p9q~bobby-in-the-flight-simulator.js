@@ -123,7 +123,7 @@ function bobFlightCss(){
 .bobfbs{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
 .bobfb{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(8,14,22,.62);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;font:700 11px/1 var(--font-mono,monospace);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .bobfb[aria-pressed="true"]{background:var(--accent,#63a9ff);color:var(--accent-ink,#06121f);border-color:var(--accent,#63a9ff)}
-.bobfcap{background:rgba(8,14,22,.82);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:14px 14px 14px 4px;padding:7px 12px;font-size:14px;line-height:1.7;direction:rtl;max-width:100%}
+.bobfcap{background:rgba(8,14,22,.82);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:var(--r-lg) var(--r-lg) var(--r-lg) var(--r-sm);padding:7px 12px;font-size:14px;line-height:1.7;direction:rtl;max-width:100%}
 .bobfcap.bobn{background:rgba(70,45,5,.88);border-color:rgba(242,176,74,.6)}.bobfcap[hidden]{display:none}
 @media (max-height:430px){.bobfly .bobav{width:66px!important;height:66px!important}.bobfb{width:30px;height:30px}.bobfcap{font-size:12.5px;padding:5px 10px}}`;
   document.head.appendChild(st);

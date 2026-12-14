@@ -1,9 +1,9 @@
 /* ---------- the in-flight bar: destination, distance, ETA, clock, route button, speed button ---------- */
-const FA_CSS=`.fabar{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 50px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 20px);padding:5px 8px;border-radius:12px;background:rgba(8,16,28,.8);backdrop-filter:blur(6px);color:#eaf2f8;border:1px solid rgba(120,190,255,.3);font:600 11.5px/1.2 system-ui,sans-serif;direction:ltr;pointer-events:auto}
+const FA_CSS=`.fabar{position:absolute;z-index:6;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 50px);display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 20px);padding:5px 8px;border-radius:var(--r-lg);background:rgba(8,16,28,.8);backdrop-filter:blur(6px);color:#eaf2f8;border:1px solid rgba(120,190,255,.3);font:600 11.5px/1.2 system-ui,sans-serif;direction:ltr;pointer-events:auto}
 .fabar[hidden]{display:none}.fabar small{opacity:.85;font-weight:600}.fabar b{font-weight:700}
-.fabar button{border:1px solid rgba(255,255,255,.24);border-radius:8px;background:rgba(255,255,255,.1);color:inherit;font:700 11px/1 system-ui,sans-serif;padding:6px 8px;min-height:28px;cursor:pointer}
+.fabar button{border:1px solid rgba(255,255,255,.24);border-radius:var(--r);background:rgba(255,255,255,.1);color:inherit;font:700 11px/1 system-ui,sans-serif;padding:6px 8px;min-height:28px;cursor:pointer}
 .fabar button[aria-pressed="true"]{background:rgba(52,225,122,.24);border-color:#34e17a}
-.faRt{margin:8px 0 2px;font-size:.92em;line-height:1.5}.faRt b{font-weight:700}.faRtl{margin-top:2px}.faRtl.ok{color:#2e8f55}.faRtl.warn{color:#b8651a}
+.faRt{margin:8px 0 2px;font-size:.92em;line-height:1.5}.faRt b{font-weight:700}.faRtl{margin-top:2px}.faRtl.ok{color:var(--ok,#2e8f55)}.faRtl.warn{color:var(--caution,#b8651a)}
 .faRt .sec{margin-inline-start:6px;padding:4px 8px}`;
 function faBar(){
   if(FA.bar&&FA.bar.isConnected) return FA.bar; const o=document.getElementById("fly"); if(!o) return null;

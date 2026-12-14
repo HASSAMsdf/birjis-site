@@ -85,7 +85,7 @@ function feFuelStep(F,dt){
 }
 function feFuelPanel(F){
   const s=F.s, tg=s.fuelTarget, pct=Math.max(0,Math.min(100,100*(s.fuel-F.fuel0)/Math.max(1,tg-F.fuel0))), B=k=>`<button type="button" class="sec" data-fk="${k}">${fefTx(FEF_B[k])}</button>`;
-  return `<div class="fkgs">${fefTx(FEF_T.start)} <bdi dir="ltr">${fefKg(s.fuel)} / ${fefKg(tg)} kg</bdi></div><div style="height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin:5px 4px;overflow:hidden"><div style="height:100%;width:${pct.toFixed(0)}%;background:#7df0a6"></div></div><div class="fkgb">${F.fk>1?"":B("fuel4")}${B("fuelx")}${B("fuels")}</div>`;
+  return `<div class="fkgs">${fefTx(FEF_T.start)} <bdi dir="ltr">${fefKg(s.fuel)} / ${fefKg(tg)} kg</bdi></div><div style="height:6px;border-radius:var(--r-sm);background:rgba(255,255,255,.18);margin:5px 4px;overflow:hidden"><div style="height:100%;width:${pct.toFixed(0)}%;background:#7df0a6"></div></div><div class="fkgb">${F.fk>1?"":B("fuel4")}${B("fuelx")}${B("fuels")}</div>`;
 }
 function feFuelAct(F,a){
   const s=F.s;

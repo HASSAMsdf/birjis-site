@@ -135,7 +135,7 @@ function ilN(n,one,two,few,many){ return IL.lang==="en"?(n+" "+(ilT(n===1?one:ma
 function ilSkipEl(e){ return IL_SKIPTAG.has(e.tagName)||e.hasAttribute("data-il-skip"); }
 function ilTextNode(n){
   const s=n.data; if(!s) return;
-  if(!IL_AR.test(s)){ const p=n.parentNode; if(p&&p.nodeType===1&&p.hasAttribute("data-il-dup")&&p.matches(".en,.len")) ilDupSub(p); return; }   /* a sub-line given new English: hidden again only if it still repeats its title */
+  if(!IL_AR.test(s)){ const p=n.parentNode; if(p&&p.nodeType===1&&p.hasAttribute("data-il-dup")&&p.matches(".en,.len,.uiEn")) ilDupSub(p); return; }   /* a sub-line given new English: hidden again only if it still repeats its title */
   const r=IL.tn.get(n); if(r&&r.en===s) return;
   const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s), t=ilTrans(ilC(m[2]),false);
   if(t==null){ if(IL.miss) IL.miss.add(ilC(m[2])); return; }
@@ -149,8 +149,8 @@ function ilDup(n){
   if(!p.matches(".en,.len,.lbk small,.sub,.uiEn")){
     /* a title translated over its English sub-line (a part card's #cTitle over #cEn, a lesson's header h3 over .len): the sub-line is
        already English, so nothing in it is translated and the check below never runs for it */
-    const sb=p.nextElementSibling&&p.nextElementSibling.matches(".en,.len")?p.nextElementSibling:p.parentElement&&p.parentElement.matches(".lhrow")&&p.matches("h2,h3")?p.parentElement.nextElementSibling:null;
-    if(sb&&sb.matches(".en,.len")) ilDupSub(sb);
+    const sb=p.nextElementSibling&&p.nextElementSibling.matches(".en,.len,.uiEn")?p.nextElementSibling:p.parentElement&&p.parentElement.matches(".lhrow")&&p.matches("h2,h3")?p.parentElement.nextElementSibling:null;
+    if(sb&&sb.matches(".en,.len,.uiEn")) ilDupSub(sb);
     return;
   }
   const pv=p.previousElementSibling; if(!pv) return;
@@ -269,7 +269,7 @@ html[lang="en"] .uiPeekBack svg,html[lang="en"] .uiGoI svg,html[lang="en"] .uiGo
 html[lang="en"] .uiCl{animation-name:uiDriftR}
 html[lang="en"] .tsub button#t-ckpt::after{content:"New"}
 @media (max-width:999px){html[lang="en"] .bobw,html[lang="en"] .bobcap{left:auto;right:max(10px,env(safe-area-inset-right))}html[lang="en"] .bobw{align-items:flex-end}
-html[lang="en"] .bobtab{left:auto;right:max(8px,env(safe-area-inset-right))}html[lang="en"] .bobcap{border-radius:16px 16px 4px 16px}}`;
+html[lang="en"] .bobtab{left:auto;right:max(8px,env(safe-area-inset-right))}html[lang="en"] .bobcap{border-radius:var(--r-lg) var(--r-lg) var(--r-sm) var(--r-lg)}}`;
 /* (the last rule: without the side rail, Maysaloon's corner button sits on the end side of a line, bottom right in English, as it sits
    bottom left in Arabic: bottom left it covered the first words of the English line under it, «Make» of a checklist step) */
 function ilCss(){

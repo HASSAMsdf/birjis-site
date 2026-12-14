@@ -34,7 +34,7 @@ const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 
       for (const t of tabs) {
         try { await pg.evaluate(`setTab(${JSON.stringify(t)})`); } catch (e) { fails.push(`${tag}: section "${t}" threw: ${String(e).slice(0, 160)}`); continue; }   // go on with the other sections
         await pg.waitForTimeout(quick ? 350 : 700);
-        const r = await pg.evaluate('({tab:S.tab,text:(document.getElementById("tp")||document.body).innerText.trim().length,over:document.documentElement.scrollWidth>innerWidth+1})');
+        const r = await pg.evaluate('({tab:S.tab,text:(document.getElementById("tp")||document.body).innerText.trim().length,over:(b=>{const p=b.style.overflowX;b.style.overflowX="visible";const w=document.documentElement.scrollWidth;b.style.overflowX=p;return w})(document.body)>innerWidth+1})');
         if (r.tab !== t) fails.push(`${tag}: section "${t}" did not open (still "${r.tab}")`); else if (r.text < 20) fails.push(`${tag}: section "${t}" is empty`); else opened++;
         if (r.over) warns.push(`${tag}: section "${t}" scrolls sideways`); flush(t);
         if (lang === 'en' && t === 'learn') {   // the book list: a sub-line that only repeats the translated name is hidden

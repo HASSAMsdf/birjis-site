@@ -22,36 +22,8 @@ const AB_EN=[
   "Today, not yet past eighteen, that small dream has become something you can hold in your hand: Birjis, an interactive program for aircraft engineers and everyone who loves aircraft, where you take an aircraft apart piece by piece, learn, and fly.",
   "Al-Birjis is the old Arabic name for Jupiter, the largest planet in the sky. I chose it because dreams that are born small deserve to grow until they touch the sky."
 ];
-let AB_CSS=false;
-function abCss(){ if(AB_CSS) return; AB_CSS=true; const st=document.createElement("style");
-  st.textContent=`
-.abW{position:relative;overflow:hidden;margin-top:6px;padding:26px 20px 22px;border-radius:24px;color:#EAF1FB;background:radial-gradient(90% 70% at 100% 0%,rgb(244 177 62 / .22),transparent 60%),radial-gradient(80% 60% at 0% 100%,rgb(43 108 184 / .35),transparent 70%),linear-gradient(160deg,#13386C,#081630 70%);box-shadow:var(--sh2)}
-.abW::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.3px 1.3px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 22% 40%,#fff,transparent),radial-gradient(1.4px 1.4px at 70% 10%,#fff,transparent),radial-gradient(1px 1px at 88% 34%,#fff,transparent),radial-gradient(1.2px 1.2px at 52% 22%,#fff,transparent),radial-gradient(1px 1px at 94% 70%,#fff,transparent)}
-.abW>*{position:relative}
-.abE,:root[lang="en"] .abA{display:none}:root[lang="en"] .abE{display:block}
-.abHd{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.abLg{width:56px;height:56px;flex:none;filter:drop-shadow(0 10px 18px rgb(0 0 0 / .45))}.abLg svg{width:100%;height:100%;display:block}
-.abK{display:block;font-size:13px;font-weight:600;color:#F6C46A;letter-spacing:.02em}
-.abHd h3{margin:2px 0 0;font-size:24px;line-height:1.3;color:#fff}
-.abTl{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.abTl li{display:grid;justify-items:center;gap:6px;text-align:center;font-size:12.5px;line-height:1.35;color:#C9D8F0}
-.abTl b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--font-mono,monospace);color:#0B1A2D;background:linear-gradient(135deg,#FFE2A6,#F0A53A);box-shadow:0 6px 14px -6px rgb(240 165 58 / .8)}
-.abTl li:last-child b{background:linear-gradient(135deg,#9CC8FF,#3D7FD6);color:#fff}
-.abTx p{margin:0 0 14px;font-size:16px;line-height:2;color:#E3ECF8;overflow-wrap:anywhere}
-.abTx p:first-child::first-letter{font-size:1.25em;color:#F6C46A}
-.abE .abTx p{line-height:1.8}
-.abSg{margin:6px 0 0;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.abSg b{font-size:22px;font-weight:700;color:#F6C46A}.abSg span{font-size:13px;color:#C9D8F0}.abSg b::before{content:"— "}
-.abPr{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:rgb(255 255 255 / .07);border:1px solid rgb(255 255 255 / .14);font-size:17px;font-weight:700;color:#fff;text-align:center;line-height:1.7}
-.abPr span{display:block;font-size:13px;font-weight:500;color:#C9D8F0}
-.abCt{margin-top:16px;display:grid;gap:10px}
-.abCt h4{margin:0;font-size:15px;color:#F6C46A}
-.abBt{display:flex;flex-wrap:wrap;gap:10px}
-.abBt a{flex:1 1 200px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#0B1A2D;background:#fff;box-shadow:0 8px 18px -10px rgb(0 0 0 / .6)}
-.abBt a:hover{transform:translateY(-1px)}.abBt a:focus-visible{outline:3px solid #F6C46A;outline-offset:3px}
-.abBt a svg{width:20px;height:20px;flex:none}.abBt a bdi{font-family:var(--font-mono,monospace);font-size:14.5px}
-@media (max-width:420px){.abW{padding:22px 16px 18px}.abHd h3{font-size:21px}.abTx p{font-size:15.5px}.abTl b{width:40px;height:40px;font-size:15px}}
-@media (prefers-reduced-motion:reduce){.abBt a:hover{transform:none}}`;
-  document.head.appendChild(st); }
+/* the story's styles are in src/app.html (the v3 layer) */
+function abCss(){}
 const AB_ICO={
   tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>'
@@ -59,7 +31,7 @@ const AB_ICO={
 function abBlock(en){
   const T=o=>en?o.en:o.ar, P=en?AB_EN:AB_AR;
   return `<div class="${en?"abE":"abA"}" lang="${en?"en":"ar"}" dir="${en?"ltr":"rtl"}">
-  <div class="abHd"><span class="abLg">${typeof bwLogo==="function"?bwLogo():""}</span><div><span class="abK">${en?"Who is Birjis?":"منو بيرجس؟"}</span><h3>${en?"The story behind Birjis":"حكاية بيرجس"}</h3></div></div>
+  <div class="abHd"><span class="abLg">${typeof bwLogo==="function"?bwLogo():""}</span><div><h3>${en?"The story behind Birjis":"حكاية بيرجس"}</h3><span class="abK">${en?"Who is Birjis?":"منو بيرجس؟"}</span></div></div>
   <ol class="abTl" aria-label="${en?"Ages":"محطات العمر"}">${AB_STEPS.map(s=>`<li><b>${s.n}</b>${T(s)}</li>`).join("")}</ol>
   <div class="abTx">${P.map(p=>`<p>${p}</p>`).join("")}</div>
   <p class="abSg"><b>${T(AB_NAME)}</b><span>${en?"Maker of Birjis":"صانع بيرجس"}</span></p>
