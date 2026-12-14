@@ -5,6 +5,10 @@
 //    would: the picture as it is, then the inside view, then (engine parts) the engine lab, each from the standard views and 24 directions.
 //    One part is a group without a shape of its own (the engine: its parts answer the clicks) and can only be chosen in the list;
 //  - the 7 paints, the 3 environments, explode, inside view, airflow, play, engine lab, reset, the alternative text list, the link ?parts=wing;
+//  - what the review of the branch found and the fixes must keep: a part shown alone and everything back, a system whose parts are mounted in the
+//    engine, a lit part that follows the inside view, reset after «play», and, with motion on (no reduced-motion setting): one picture a display
+//    frame, a lesson link whose inside part is not the first, the engine's moving parts back at rest after the lab, the picture back after the
+//    browser drops the graphics context;
 //  - renderer.info (draw calls, triangles, geometries, textures) before and after, the pixel-ratio ceiling (1.5 phone, 2 desktop),
 //    the loop asleep when nothing changes, and the console (any error or warning fails; the two known ones of the automated browser are listed).
 // Writes docs/cessna-3d-check.json. SITE_DIR=<dir> checks another build. The failure state and the 2D drawing are checked by tests/no3d_test.js.
@@ -50,7 +54,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   ok((await ev(() => __v3d.nodes().length)) === CAT.length, `${name}: ${CAT.length} named part nodes`);
 
   // the 100 parts
-  const info = await ev(() => Object.fromEntries(Object.entries(__v3d.parts).map(([id, g]) => [id, { own: (() => { let n = 0; g.traverse((o) => { if (!o.isMesh || o.userData.fx) return; let q = o; while (q && !(q.userData && q.userData.part_id)) q = q.parent; if (q === g) n++; }); return n; })(), engine: !!__v3d.parts.engine_io360.getObjectById(g.id) }])));
+  const info = await ev(() => Object.fromEntries(Object.entries(__v3d.parts).map(([id, g]) => [id, { own: (() => { let n = 0; g.traverse((o) => { if (!o.isMesh || o.userData.fx) return; let q = o; while (q && !(q.userData && q.userData.part_id)) q = q.parent; if (q === g) n++; }); return n; })(), engine: !!__v3d.parts.engine_io360.getObjectById(g.id), seen: !!g.userData.seen }])));
   const xrayOn = () => ev(() => !!document.querySelector('#v3d [data-a="xray"][aria-pressed="true"]')), xray = (on) => ev((on) => { if (!!document.querySelector('#v3d [data-a="xray"][aria-pressed="true"]') !== on) __v3d.setMode("xray", on); }, on);
   // the camera on 24 directions round what it looks at (8 round, at three heights), at the distance it has
   const orbit = (k) => ev((k) => { const v = __v3d, c = v.controls, cam = v.camera, d = cam.position.distanceTo(c.target), az = ((k % 8) * Math.PI) / 4 + 0.3, el = [0.35, -0.25, 1.05][Math.floor(k / 8)];
@@ -67,10 +71,13 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
     await pg.click("#v3d .vcard .x"); ok((await cardOf()) === null, `${name}: «${p.id}» card closes`);
     if (!info[p.id].own) { noShape.push(p.id); continue; }
     // a real click on the part in the picture: as the list left it (the inside view is on if the part is hidden inside), then the inside view, then the engine lab
+    if (info[p.id].seen) await xray(false);   // the seats and the control wheels show through the windows: they are clicked in the picture as the page opens it, not in the inside view the list opened
     let mode = (await xrayOn()) ? "xray" : "normal", pt = await look(p.id, ["general", "side", "front", "top"]);
     if (!pt && mode === "normal") { await xray(true); mode = "xray"; await ev((id) => { __v3d.select(id); __v3d.select(null); }, p.id); await settle(120); pt = await look(p.id, ["general", "side", "front", "top"]); }
     if (!pt && info[p.id].engine) { await xray(false); await ev(() => __v3d.lab(true)); await settle(300); mode = "lab"; pt = await look(p.id, []); }
     if (pt) { await pg.mouse.click(pt.x, pt.y); await settle(80); c = await cardOf();
+      // in the lab the parts keep moving: between finding the point and the click another one can come in front of it. A reader clicks again, and so does this (with a point looked for afresh)
+      for (let again = 0; mode === "lab" && again < 4 && !(c && c.link.includes(`/parts/${p.id}/`)); again++) { await ev(() => __v3d.select(null)); pt = await look(p.id, []); if (!pt) break; await pg.mouse.click(pt.x, pt.y); await settle(80); c = await cardOf(); }
       if (ok(c && c.title === p.name_ar && c.link.includes(`/parts/${p.id}/`), `${name}: a click on «${p.id}» in the picture (${mode}) opens its card (${JSON.stringify(c)})`)) { clicked++; how[mode].push(p.id); } }
     else noClick.push(p.id);
     await ev(() => __v3d.select(null)); if (mode === "lab") { await ev(() => __v3d.lab(false)); await settle(300); }
@@ -105,6 +112,19 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   for (const a of ["flow", "play"]) { await press(a); await settle(500); ok((await ev((a) => document.querySelector(`#v3d [data-a="${a}"]`).getAttribute("aria-pressed"), a)) === "true" && (await ev(() => __v3d.state().awake)), `${name}: «${a}» is on and the picture is moving`); await press(a); }
   await press("lab"); await settle(700); R.lab = { stats: await ev(() => __v3d.stats()) }; ok((await ev(() => document.querySelector('#v3d .vbar [data-a="lab"]').getAttribute("aria-pressed"))) === "true", `${name}: the engine lab opens`);
   await press("reset"); await settle(900);
+  // what the review found (fixed since): each of these failed on the code before the fixes
+  const shownIds = () => ev(() => Object.entries(__v3d.parts).filter(([, g]) => { for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).map(([id]) => id).sort().join());
+  const rest0 = await shownIds(); await set("pick", "rudder"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); const alone = await shownIds();
+  await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await pg.click("#v3d .vcard .x"); await settle(150);
+  ok(alone === "rudder" && (await shownIds()) === rest0, `${name}: «اعزلها» shows the rudder alone (${alone.slice(0, 80)}) and «أظهر الكل» brings back every part that showed before`);
+  await set("system", "oil"); await settle(300); const oil = await ev(() => { const all = Object.values(__v3d.parts).filter((g) => g.userData.system === "oil"); return [all.filter((g) => { for (let q = g; q; q = q.parent) if (!q.visible) return false; return true; }).length, all.length]; }); await set("system", ""); await settle(200);
+  ok(oil[1] > 0 && oil[0] === oil[1], `${name}: the oil system shows its ${oil[1]} parts, all mounted in the engine (${oil[0]} show)`);
+  const litBody = () => ev(() => { let m = null; __v3d.parts.fuselage.traverse((o) => { if (!m && o.isMesh && o.material.name === "paint") m = o.material; }); return m && { opacity: m.opacity, amber: m.emissive.getHexString() === "ffb23e" }; });
+  await set("pick", "fuselage"); await settle(150); const l0 = await litBody(); await press("xray"); const l1 = await litBody(); await press("xray"); const l2 = await litBody(); await pg.click("#v3d .vcard .x"); await settle(150);
+  ok(l0 && l0.amber && l0.opacity === 1 && l1.amber && l1.opacity < 0.5 && l2.amber && l2.opacity === 1, `${name}: the chosen fuselage keeps its light and turns see-through with the inside view, and back (${JSON.stringify([l0, l1, l2])})`);
+  const surfaces = () => ev(() => { const o = []; __v3d.scene.traverse((x) => { if (/^(aileron_[rl]|wing_flaps_[rl])$/.test(x.name)) o.push(x.rotation.z); }); o.push(__v3d.parts.elevator.rotation.z, __v3d.parts.rudder.rotation.y); return o; });
+  await press("play"); await settle(600); const sf1 = await surfaces(); await set("system", "fuel"); await press("reset"); await settle(700); const sf2 = await surfaces(), menus = await ev(() => ["system", "view", "tour", "pick"].map((k) => document.querySelector(`#v3d select[data-s="${k}"]`).value).join("|"));
+  ok(sf1.some((x) => Math.abs(x) > 0.005) && sf2.every((x) => x === 0) && menus === "|general||", `${name}: reset after «play» and a system: the control surfaces are at neutral and the menus show what is on (${menus})`);
   // back where it started: the same picture cost, nothing left behind
   R.after = await ev(() => __v3d.stats()); ok(R.after.calls === R.before.calls && R.after.triangles === R.before.triangles, `${name}: after everything the general view costs what it did (before ${JSON.stringify(R.before)}, after ${JSON.stringify(R.after)})`);
   await settle(4500); ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep again at the end`);
@@ -120,5 +140,30 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   await pg.goto(base + "/c172/?parts=wing#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await pg.waitForTimeout(700);
   const c = await pg.evaluate(() => { const c = document.querySelector("#v3d .vcard"); return c.hidden ? null : c.querySelector("a.btn").getAttribute("href"); });
   report.deepLink = { url: "/c172/?parts=wing", card: c }; ok(c && c.includes("/parts/wing/") && !errs.length, `the link ?parts=wing opens the wing's card (${c}; ${errs.join(" | ")})`); await ctx.close(); }
+// motion on (every context above asks for reduced motion, which hid these from the checks until the review)
+{ const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), noise = []; pg.on("pageerror", (e) => noise.push("pageerror: " + e.message)); pg.on("console", (m) => { if (/error|warning/.test(m.type()) && !KNOWN.some((k) => k.test(m.text()))) noise.push(m.type() + ": " + m.text().slice(0, 200)); });
+  await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
+  // counts, for each display frame, how many times each callback asked for by requestAnimationFrame ran
+  await pg.addInitScript(() => { const R = window.requestAnimationFrame.bind(window), a = (window.__raf = { ticks: [], t: -1 }); window.requestAnimationFrame = (f) => R((t) => { if (a.t !== t) { a.t = t; a.ticks.push({}); if (a.ticks.length > 600) a.ticks.shift(); } const o = a.ticks[a.ticks.length - 1], k = f.name || "anon"; o[k] = (o[k] || 0) + 1; return f(t); }); });
+  const ev = (f, a) => pg.evaluate(f, a), settle = (ms) => pg.waitForTimeout(ms), press = (a) => ev((a) => document.querySelector(`#v3d .vbar [data-a="${a}"]`).click(), a);
+  await pg.goto(base + "/c172/#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await settle(2000);   // the opening turn is on: the loop is awake
+  const loop = await ev(() => { const T = __raf.ticks.slice(-30); let most = 0; for (const x of T) for (const n of Object.values(x)) most = Math.max(most, n); return { frames: T.length, most, awake: __v3d.state().awake }; });
+  ok(loop.awake && loop.frames >= 5 && loop.most === 1, `motion on: while the picture turns, each display frame runs the draw loop once (${JSON.stringify(loop)})`);
+  await ev(() => { location.hash = "#parts=seats_rails,magnetos"; }); await settle(1300);
+  const link = await ev(() => { const g = __v3d.parts.magnetos; for (let q = g; q; q = q.parent) if (!q.visible) return false; return !document.querySelector("#v3d .vcard").hidden; });
+  ok(link, "motion on: a lesson link whose second part is inside the engine opens the inside view (the magnetos show, the card is open)");
+  const pose = () => ev(() => { const P = __v3d.parts, o = [P.crankshaft.rotation.x, P.camshaft.rotation.x]; for (const id of ["piston_rings", "connecting_rod"]) P[id].children.forEach((m) => o.push(m.position.z, m.rotation.y)); return o.map((x) => x.toFixed(5)).join(); });
+  const p0 = await pose(); await press("lab"); await settle(1500); const p1 = await pose(); await press("lab"); await settle(1200); const p2 = await pose();
+  ok(p1 !== p0 && p2 === p0, "motion on: the engine's moving parts turn in the lab and are back as built when it closes");
+  await press("reset"); await pg.waitForFunction("!__v3d.shade.ao || !__v3d.shade.ao.pending", null, { timeout: 120000 }); await settle(9000);   // the opening turn has ended: the picture stands still
+  // the picture, small (32 x 20): drawn and copied in the same task. Compared with a little room: the camera's easing may still move it by less than a pixel
+  const thumb = () => ev(() => { const v = __v3d; v.stats(); const c = document.createElement("canvas"); c.width = 32; c.height = 20; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(v.renderer.domElement, 0, 0, 32, 20); return [...x.getImageData(0, 0, 32, 20).data]; });
+  const before = await thumb(), env0 = await ev(() => __v3d.scene.environment.uuid);
+  await ev(() => { window.__lc = __v3d.renderer.getContext().getExtension("WEBGL_lose_context"); window.__lc.loseContext(); }); await settle(500); await ev(() => window.__lc.restoreContext()); await settle(800);
+  await pg.waitForFunction("!__v3d.shade.ao || !__v3d.shade.ao.pending", null, { timeout: 120000 }); await settle(1500);
+  const back = await ev((env0) => ({ lost: __v3d.renderer.getContext().isContextLost(), newEnv: __v3d.scene.environment.uuid !== env0, frames: __v3d.renderer.info.render.frame }), env0);   // frames: pictures drawn since the context came back, with nobody touching the page
+  const after = await thumb(), worst = Math.max(...before.map((x, i) => Math.abs(x - after[i])));
+  ok(!back.lost && back.newEnv && back.frames > 0 && worst <= 10, `motion on: after the graphics context is taken away and given back, the viewer draws by itself and the picture is the same as before (${JSON.stringify(back)}, largest difference ${worst} of 255)`);
+  ok(noise.length === 0, `motion on: no console error or warning (${noise.slice(0, 4).join(" | ")})`); await ctx.close(); }
 fs.writeFileSync(path.join(ROOT, "docs/cessna-3d-check.json"), JSON.stringify({ generated_by: "npm run check:cessna3d", note: "software GL in an automated browser: these are counts, not speed on a real phone", ...report }, null, 1) + "\n");
 await b.close(); srv.close(); console.log(bad ? `check:cessna3d FAILED (${bad} of ${checks})` : `check:cessna3d OK: ${checks} checks`); process.exit(bad ? 1 : 0);

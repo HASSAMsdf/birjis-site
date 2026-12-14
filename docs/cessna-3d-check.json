@@ -105,9 +105,10 @@
     "cardFromList": 100,
     "cardFromClick": 99,
     "clickedInNormalView": 33,
-    "clickedInInsideView": 65,
+    "clickedInInsideView": 64,
     "clickedInEngineLab": [
-     "camshaft"
+     "camshaft",
+     "piston_rings"
     ],
     "groupWithoutShape": [
      "engine_io360"
