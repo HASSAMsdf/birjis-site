@@ -10,6 +10,8 @@
 //    frame, a lesson link whose inside part is not the first, the engine's moving parts back at rest after the lab, the picture back after the
 //    browser drops the graphics context; and what the second review found: a part asked for outside the part shown alone or the engine lab shows,
 //    a system's colour stays on its own parts, the shadow on the ground stays the aircraft's, the context lost while taken apart or in the lab;
+//    and what the third review found: the part that holds the part shown alone shows whole, the engine's place through the lab and the
+//    exploded view, a label made as the lab closes;
 //  - renderer.info (draw calls, triangles, geometries, textures) before and after, the pixel-ratio ceiling (1.5 phone, 2 desktop),
 //    the loop asleep when nothing changes, and the console (any error or warning fails; the two known ones of the automated browser are listed).
 // Writes docs/cessna-3d-check.json. SITE_DIR=<dir> checks another build. The failure state and the 2D drawing are checked by tests/no3d_test.js.
@@ -140,6 +142,18 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const sh0 = await shadowSum(); await press("lab"); await settle(300); await press("explode"); await settle(300); await press("explode"); await settle(300); await press("lab"); await settle(300); const sh1 = await shadowSum();
   await set("pick", "fuselage"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await press("explode"); await settle(300); await press("explode"); await settle(300); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); const sh2 = await shadowSum(); await press("reset"); await settle(700);
   ok(sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * 0.003 && Math.abs(sh2 - sh0) <= sh0 * 0.003, `${name}: the shadow on the ground stays the whole aircraft's after the parts are taken apart and back in the engine lab, or while one part is shown alone (${sh0} / ${sh1} / ${sh2})`);
+  // and what the third review found
+  await set("pick", "aileron"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await set("pick", "wing"); await settle(200);
+  const hw = [await seen("wing_skin"), await seen("wingtip"), await seen("wing_flaps"), await seen("fuselage"), await isoText()]; await press("reset"); await settle(700);
+  ok(hw.join() === "true,true,true,false,أظهر الكل", `${name}: an aileron shown alone, then «الجناح» from the list: the whole wing shows alone (skin, tip, flaps, body, button: ${hw})`);
+  const engAt = () => ev(() => { const g = __v3d.parts.engine_io360, b = g.userData.base.clone().addScaledVector(g.userData.ex, document.querySelector('#v3d [data-a="explode"]').getAttribute("aria-pressed") === "true" ? 1 : 0); return [+g.position.distanceTo(b).toFixed(3), g.scale.x]; });
+  await press("explode"); await press("lab"); await press("explode"); const ej1 = await ev(() => __v3d.parts.engine_io360.position.toArray().map((x) => +x.toFixed(2)).join()); await press("explode"); await set("pick", "fuel_tank"); await settle(300); const ej2 = await engAt(); await press("reset"); await settle(700);
+  ok(ej1 === "0,1.2,0" && ej2.join() === "0,1", `${name}: taken apart, the engine lab keeps the engine in its place when the aircraft is put together and apart again, and closing it puts the engine where the taken-apart aircraft has it (${ej1}; ${ej2})`);
+  await press("lab"); await ev(() => { location.hash = "#parts=magnetos,aileron"; }); await settle(900);
+  const lk = await ev(() => { const v = __v3d, V = v.camera.position.constructor; v.stats(); const c = new V(...v.box(v.parts.magnetos).center).project(v.camera), r = v.renderer.domElement.getBoundingClientRect(), m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(document.querySelector("#v3d .vlabel").style.transform);
+    return m ? Math.round(Math.hypot(+m[1] - ((c.x + 1) / 2) * r.width, +m[2] - ((1 - c.y) / 2) * r.height)) : -1; });
+  await ev(() => history.replaceState(null, "", location.pathname + "#viewer")); await press("reset"); await settle(700);
+  ok(lk >= 0 && lk < 40, `${name}: in the engine lab, a same-page link «magnetos, aileron» closes the lab and the label sits on the magnetos (${lk} px from them)`);
   // back where it started: the same picture cost, nothing left behind
   R.after = await ev(() => __v3d.stats()); ok(R.after.calls === R.before.calls && R.after.triangles === R.before.triangles, `${name}: after everything the general view costs what it did (before ${JSON.stringify(R.before)}, after ${JSON.stringify(R.after)})`);
   await settle(4500); ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep again at the end`);
