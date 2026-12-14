@@ -159,10 +159,11 @@ function boot() {
     // nearest part first: a pointer that leaves a part gives back the light that was there before it, and a parent's light never wipes its child's
     const glow = new Map(), LIT = { sel: [0xffb23e, 0.55], hov: [0x6fe3f5, 0.25] }, linked = new Set();
     const base = (o) => glow.get(o) || o.material, setBase = (o, m) => { if (glow.has(o)) glow.set(o, m); else o.material = m; };
-    function lightOf(o) { let sys = null;
-      for (let g = partOf(o); g; g = partOf(g.parent)) { if (g === selected || (g !== hovered && linked.has(g))) return LIT.sel; if (g === hovered) return LIT.hov;
-        if (!sys && mode.system && g.userData.system === mode.system) sys = [new THREE.Color(SYS[mode.system]).getHex(), 0.35]; }
-      return sys; }
+    // the chosen, hovered and linked lights cover the parts mounted in that part; the system's colour is the mesh's own part's only (an oil filter on the
+    // engine is an oil part, an aileron on the wing a control surface)
+    function lightOf(o) { const own = partOf(o);
+      for (let g = own; g; g = partOf(g.parent)) { if (g === selected || (g !== hovered && linked.has(g))) return LIT.sel; if (g === hovered) return LIT.hov; }
+      return own && mode.system && own.userData.system === mode.system ? [new THREE.Color(SYS[mode.system]).getHex(), 0.35] : null; }
     // force: the materials under the lights have changed (see-through shell, cutaway, paint, environment, the lab's casing), so every copy is made again from them
     function relight(force) { M.root.traverse((o) => { if (!o.isMesh || o.userData.fx) return; const b = base(o), L = "emissive" in b ? lightOf(o) : null /* basic materials (the flowing fuel line) have no emissive */, key = L ? L[0] + ":" + L[1] : "";
         if ((!force && key === (o.userData.lit || "")) || (!L && !glow.has(o))) return;
