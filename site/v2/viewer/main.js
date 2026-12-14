@@ -229,12 +229,18 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // the view from the cabin, the part chosen), so that no mode undoes another one's work
     const CABIN_IN = new Set(["seats_rails", "control_wheel", "rudder_pedals", "safety_belts", "flap_switch_indicator", "trim_wheel_indicator", "master_avionics_switches", "ignition_switch", "cabin_heat_air_controls"]);
     const under = (a, b) => { for (let x = a; x; x = x.parent) if (x === b) return true; return false; };   // a is b, or sits inside it
+    const HELD = new Set();
     function show() { const all = Object.values(P), iso = mode.iso ? P[mode.iso] : null, isoLab = iso && under(iso, eng);
       const inWanted = (g) => (mode.inside && CABIN_IN.has(g.userData.part_id)) || (mode.cut ? true : mode.system ? g.userData.system === mode.system : mode.xray ? true : rest(g));
       const on = new Set(all.filter((g) => !g.userData.internal || inWanted(g))); if (selected) on.add(selected); for (const g of linked) on.add(g);   // the part chosen always shows, and so do the parts of a tour step or of a lesson link
       for (const g of [...on]) for (let x = partOf(g.parent); x; x = partOf(x.parent)) on.add(x);   // a group stays on for a part mounted in it (the engine holds oil, fuel and ignition parts and has no shape of its own)
       for (const g of all) g.visible = mode.lab ? under(g, eng) && (!isoLab || under(g, iso) || under(iso, g)) : iso ? under(iso, g) || (under(g, iso) && on.has(g)) : on.has(g);
       for (const c of M.root.children) if (!c.userData.part_id) c.visible = !mode.lab && !(iso && c.isMesh);   // the gear and tail groups; the panel body (a shape of no part) is not left beside a part shown alone
+      // the parts that hold the part shown alone stay on (it sits in them), but their own shapes (the wing's stall-warning inlet beside an aileron, the elevator
+      // round its trim tab, the propeller blades round the spinner) are not drawn or clicked: taken off the drawn layer, so a mode that turns them on or off
+      // (the turning propeller) is not undone, and put back the next time
+      for (const o of HELD) o.layers.enable(0); HELD.clear();
+      if (iso) for (let h = partOf(iso.parent); h; h = partOf(h.parent)) for (const c of h.children) if (!c.userData.part_id && !under(iso, c)) c.traverse((o) => { if (o.layers.isEnabled(0)) { o.layers.disable(0); HELD.add(o); } });
       req(); }
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); show(); }
