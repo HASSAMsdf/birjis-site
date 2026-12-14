@@ -74,7 +74,7 @@ function boot() {
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, 1, 0.03, 200);
     // image-based light: one environment map per environment, made from a code-built scene the first time it is chosen (envs.js)
     let pm = new THREE.PMREMGenerator(renderer); const envRT = {};
-    const envMap = (e) => { if (!envRT[e]) { envRT[e] = makeEnv(pm, e); if (Object.keys(envRT).length === Object.keys(ENVS).length) { pm.dispose(); pm = null; } } return envRT[e].texture; };
+    const envMap = (e) => { if (!envRT[e]) { pm = pm || new THREE.PMREMGenerator(renderer); envRT[e] = makeEnv(pm, e); if (Object.keys(envRT).length === Object.keys(ENVS).length) { pm.dispose(); pm = null; } } return envRT[e].texture; };
     const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 0.2), sun = new THREE.DirectionalLight(0xffffff, 1.5); scene.add(hemi, sun);
     const M = buildC172(); scene.add(M.root); const P = M.parts, mats = M.materials;
     // ---- materials by quality level (the model's own are plain standard materials, the same on the app's older three.js)
@@ -141,7 +141,7 @@ function boot() {
     setEnv("studio"); contactShadow();
     // the occlusion: medium and high. The shade is soft, so a 512 sheet is enough on both; high looks from twice as many directions. It starts once the page has
     // settled (the scroll to the stage, the first pictures) and takes two directions a frame; the picture is drawn again only when the sheet is ready
-    let aoFrom = Infinity; if (level !== "low" && shade.occlusion(detail.meshes, skin, { dirs: level === "high" ? 64 : 32, pose: atRest })) { aoFrom = performance.now() + 1200; setTimeout(req, 1250); }
+    let aoFrom = Infinity; const bake = (wait) => { if (level !== "low" && shade.occlusion(detail.meshes, skin, { dirs: level === "high" ? 64 : 32, pose: atRest })) { aoFrom = performance.now() + wait; setTimeout(req, wait + 50); } }; bake(1200);
 
     // ---- cut faces (cutaway) are tinted: the shell materials get a back-face colour
     // the plane keeps the far half, so the side opened is the one the general and side views look at, and it starts where the slider stands
@@ -373,6 +373,13 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       Object.values(mats).forEach((m) => m.dispose()); Object.values(envRT).forEach((t) => t.dispose()); pm?.dispose(); Object.values(BG).forEach((t) => t.dispose()); detail.dispose(); shade.dispose();
       if (composer) { composer.passes.forEach((x) => x.dispose?.()); composer.dispose(); } renderer.dispose(); }
     addEventListener("pagehide", (e) => { if (!e.persisted) { dispose(); renderer.forceContextLoss(); } });
+    // the browser took the graphics context away and gave it back (a phone tab left in the background, a driver restart). The loop is asleep, so nothing would
+    // draw the picture again; and what was made on the graphics card and lives only there is empty: the three environments, the shadow on the ground, the baked
+    // shade of the skin. They are made again (the old ones are let go, not disposed: they belong to the context that is gone). three has already set itself up
+    // again when this runs (its own listener was added first)
+    canvas.addEventListener("webglcontextrestored", () => { if (gone) return; for (const k of Object.keys(envRT)) delete envRT[k]; pm = null;
+      setEnv(envNow); contactShadow(); bake(400); relight(true); req(); });
+    addEventListener("pageshow", (e) => { if (e.persisted && !gone) req(); });   // back from the browser's page cache: one picture, in case the canvas was emptied meanwhile
 
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
     hook = { level, three: THREE.REVISION, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
