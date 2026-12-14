@@ -287,6 +287,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       // the engine moves: its matrices are made again at once, so a label, a camera fit or a click in the same moment finds it where it is drawn
       if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); eng.updateMatrixWorld(true); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
       else { eng.position.copy(eng.userData.base).addScaledVector(eng.userData.ex, mode.explode ? 1 : 0); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } eng.updateMatrixWorld(true); controls.minDistance = 2.2; view("general"); if (shadowStale) contactShadow(); }
+      // the part chosen follows: an engine part's label moves with the engine; a part outside the engine is hidden by the lab, so its card and label go
+      if (selected) { if (on && !under(selected, eng)) select(null); else label(selected); }
       req(); }
     const pistons = P.piston_rings, rods = P.connecting_rod, crank = P.crankshaft, cam = P.camshaft;
     // where the engine's moving parts stand as built: they go back there when the lab closes, so the aircraft after the lab does not depend on the moment it was left
