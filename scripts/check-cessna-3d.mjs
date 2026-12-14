@@ -8,7 +8,8 @@
 //  - what the review of the branch found and the fixes must keep: a part shown alone and everything back, a system whose parts are mounted in the
 //    engine, a lit part that follows the inside view, reset after «play», and, with motion on (no reduced-motion setting): one picture a display
 //    frame, a lesson link whose inside part is not the first, the engine's moving parts back at rest after the lab, the picture back after the
-//    browser drops the graphics context;
+//    browser drops the graphics context; and what the second review found: a part asked for outside the part shown alone or the engine lab shows,
+//    a system's colour stays on its own parts, the shadow on the ground stays the aircraft's, the context lost while taken apart or in the lab;
 //  - renderer.info (draw calls, triangles, geometries, textures) before and after, the pixel-ratio ceiling (1.5 phone, 2 desktop),
 //    the loop asleep when nothing changes, and the console (any error or warning fails; the two known ones of the automated browser are listed).
 // Writes docs/cessna-3d-check.json. SITE_DIR=<dir> checks another build. The failure state and the 2D drawing are checked by tests/no3d_test.js.
@@ -125,6 +126,20 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const surfaces = () => ev(() => { const o = []; __v3d.scene.traverse((x) => { if (/^(aileron_[rl]|wing_flaps_[rl])$/.test(x.name)) o.push(x.rotation.z); }); o.push(__v3d.parts.elevator.rotation.z, __v3d.parts.rudder.rotation.y); return o; });
   await press("play"); await settle(600); const sf1 = await surfaces(); await set("system", "fuel"); await press("reset"); await settle(700); const sf2 = await surfaces(), menus = await ev(() => ["system", "view", "tour", "pick"].map((k) => document.querySelector(`#v3d select[data-s="${k}"]`).value).join("|"));
   ok(sf1.some((x) => Math.abs(x) > 0.005) && sf2.every((x) => x === 0) && menus === "|general||", `${name}: reset after «play» and a system: the control surfaces are at neutral and the menus show what is on (${menus})`);
+  // what the second review found (fixed since): each of these failed on the code before those fixes
+  const seen = (id) => ev((id) => { for (let q = __v3d.parts[id]; q; q = q.parent) if (!q.visible) return false; return true; }, id), isoText = () => ev(() => document.querySelector('#v3d .vcard [data-c="iso"]')?.textContent);
+  await set("pick", "rudder"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await set("pick", "battery"); await settle(200);
+  const pb = [await seen("battery"), await seen("wing"), await isoText()]; await press("lab"); await settle(300); await set("pick", "battery"); await settle(300);
+  const lb = [await seen("battery"), await ev(() => document.querySelector('#v3d [data-a="lab"]').getAttribute("aria-pressed"))]; await press("reset"); await settle(700);
+  ok(pb.join() === "true,true,اعزلها" && lb.join() === "true,false", `${name}: a part chosen in the list outside the part shown alone, or outside the engine in the lab, shows (alone: ${pb}; lab: ${lb})`);
+  const sysLit = (id) => ev((id) => { const g = __v3d.parts[id]; let n = 0; g.traverse((o) => { let q = o; while (q && !(q.userData && q.userData.part_id)) q = q.parent; if (o.isMesh && q === g && o.material.emissiveIntensity === 0.35) n++; }); return n; }, id);
+  await set("system", "structure"); await settle(200); const sl = [await sysLit("wing"), await sysLit("aileron"), await sysLit("wing_flaps")]; await press("lab"); await settle(300); await set("system", "engine"); await settle(200);
+  const el = [await sysLit("cylinder_assembly"), await sysLit("oil_filter"), await sysLit("magnetos")]; await press("reset"); await settle(700);
+  ok(sl[0] > 0 && !sl[1] && !sl[2] && el[0] > 0 && !el[1] && !el[2], `${name}: a system's colour lights its own parts only, not other systems' parts mounted in them (structure: wing, aileron, flaps ${sl}; engine in the lab: cylinders, oil filter, magnetos ${el})`);
+  const shadowSum = () => ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(2); });
+  const sh0 = await shadowSum(); await press("lab"); await settle(300); await press("explode"); await settle(300); await press("explode"); await settle(300); await press("lab"); await settle(300); const sh1 = await shadowSum();
+  await set("pick", "fuselage"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await press("explode"); await settle(300); await press("explode"); await settle(300); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); const sh2 = await shadowSum(); await press("reset"); await settle(700);
+  ok(sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * 0.003 && Math.abs(sh2 - sh0) <= sh0 * 0.003, `${name}: the shadow on the ground stays the whole aircraft's after the parts are taken apart and back in the engine lab, or while one part is shown alone (${sh0} / ${sh1} / ${sh2})`);
   // back where it started: the same picture cost, nothing left behind
   R.after = await ev(() => __v3d.stats()); ok(R.after.calls === R.before.calls && R.after.triangles === R.before.triangles, `${name}: after everything the general view costs what it did (before ${JSON.stringify(R.before)}, after ${JSON.stringify(R.after)})`);
   await settle(4500); ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep again at the end`);
@@ -164,6 +179,13 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const back = await ev((env0) => ({ lost: __v3d.renderer.getContext().isContextLost(), newEnv: __v3d.scene.environment.uuid !== env0, frames: __v3d.renderer.info.render.frame }), env0);   // frames: pictures drawn since the context came back, with nobody touching the page
   const after = await thumb(), worst = Math.max(...before.map((x, i) => Math.abs(x - after[i])));
   ok(!back.lost && back.newEnv && back.frames > 0 && worst <= 10, `motion on: after the graphics context is taken away and given back, the viewer draws by itself and the picture is the same as before (${JSON.stringify(back)}, largest difference ${worst} of 255)`);
+  // the same, taken apart (the baked shade stays off on separated parts) and in the engine lab (the shadow on the ground is the aircraft's once it closes)
+  const lose = async (bake) => { await ev(() => __lc.loseContext()); await settle(500); await ev(() => __lc.restoreContext()); await settle(800); if (bake) await pg.waitForFunction("!__v3d.shade.ao || !__v3d.shade.ao.pending", null, { timeout: 120000 }); };   // the bake waits while the lab is open
+  const aoK = () => ev(() => { const k = new Set(); __v3d.scene.traverse((m) => { if (m.isMesh && m.material.aoMap) k.add(m.material.aoMapIntensity); }); return [...k].join(); });
+  const shadowSum = () => ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(2); });
+  await press("explode"); await settle(1000); await lose(true); const ao1 = await aoK(); await press("explode"); await settle(1000); const ao2 = await aoK();
+  const sh0 = await shadowSum(); await press("lab"); await settle(1200); await lose(false); await press("lab"); await settle(1200); const sh1 = await shadowSum();
+  ok(ao1 === "0" && ao2 === "1" && sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * 0.003, `motion on: the context lost while taken apart keeps the baked shade off the separated parts (${ao1}, back together ${ao2}), and lost in the engine lab leaves the aircraft's shadow on the ground (${sh0} / ${sh1})`);
   ok(noise.length === 0, `motion on: no console error or warning (${noise.slice(0, 4).join(" | ")})`); await ctx.close(); }
 fs.writeFileSync(path.join(ROOT, "docs/cessna-3d-check.json"), JSON.stringify({ generated_by: "npm run check:cessna3d", note: "software GL in an automated browser: these are counts, not speed on a real phone", ...report }, null, 1) + "\n");
 await b.close(); srv.close(); console.log(bad ? `check:cessna3d FAILED (${bad} of ${checks})` : `check:cessna3d OK: ${checks} checks`); process.exit(bad ? 1 : 0);
