@@ -213,6 +213,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
 
     // ---- camera
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2); const tweens = new Set();
+    let framed = null;   // the camera move a lesson link with mode=explode waits for: made once the parts have moved apart, where they end up
     function tween(ms, f, done) { if (RM || ms <= 0) { f(1); done?.(); req(); return; } const t0 = performance.now(), tw = { f, done, t0, ms }; tweens.add(tw); wake(); }
     function flyTo(pos, target, ms = 900) { const p0 = camera.position.clone(), t0 = controls.target.clone(); tween(ms, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, target, k); controls.update(); }); }
     function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
@@ -246,9 +247,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // in the engine lab the engine keeps the lab's place; its place in the aircraft (apart or not) is where the lab puts it back when it closes. Once the lab
     // has been open during the movement, the engine is left out of it to the end (closing the lab has already put it where the movement ends)
     function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g.position.clone()]); let held = mode.lab;
-      tween(700, (k) => { held ||= mode.lab; for (const [g, p0] of from) { if (g === eng && held) continue; const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
+      tween(700, (k) => { held ||= mode.lab; for (const [g, p0] of from) { if (g === eng && held) continue; const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => { contactShadow(); if (selected) label(selected); const f = framed; framed = null; f?.(); }); }   // the chosen part's label goes with it
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
-      tween(500, (k) => g.position.lerpVectors(p0, to, k)); }
+      tween(500, (k) => g.position.lerpVectors(p0, to, k), () => { if (selected && under(selected, g)) label(selected); }); }
     function isolate(id) { mode.iso = id; shaded(); show(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
     // parts asked for (from the list, a tour step, a lesson link, a click) must be drawn. Inside the part shown alone, it stays as it is. The part that
     // holds it (the wing round an aileron, the engine round an oil filter: their shape is in their parts) becomes the part shown alone, whole. Anything
@@ -366,11 +367,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     document.addEventListener("fullscreenchange", () => setTimeout(size, 100));
 
     // deep links from lessons: /c172/?parts=a,b&mode=xray|explode|cutaway|system (or #parts=…; a new hash on the same page shows its parts too)
-    function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode"); room(want.map((p) => P[p]));
+    function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode"); framed = null; room(want.map((p) => P[p]));
       // a link to several parts opens the inside view when ANY of them is an inside part (not only the first: the seats and the control
       // wheels show at rest, so a link that starts with them used to leave the engine parts after them lit but unseen)
       if (md === "xray" || md === "system" || (md !== "cutaway" && want.some((p) => P[p].userData.internal))) setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
-      if (want.length) { want.forEach((p) => linked.add(P[p])); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50); land(); } return want; }
+      if (want.length) { want.forEach((p) => linked.add(P[p])); select(want[0], { focus: false }); const go = () => fit(want.map((p) => P[p])); if (md === "explode" && tweens.size) framed = go; else setTimeout(go, 50); land(); } return want; }
     // the stage lands 8 px below the sticky header (.top on the site, .rv-top in the review copy, whose note can wrap to two lines), not under it.
     // The Arabic font may still be loading here (font-display:swap): when it swaps in, the header and the text above the stage change height.
     // So once the fonts are in, measure again and, if the stage is not at header+8, land once more (not if the reader has scrolled or tapped
