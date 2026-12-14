@@ -129,7 +129,11 @@ function boot() {
     const shadowM = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }); const shadow = new THREE.Mesh(new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2), shadowM); shadow.position.set(-1.4, 0.003, 0); scene.add(shadow);
     // the shadow on the ground and the occlusion baked into the skin (shade.js): made on the graphics card and kept in textures; the shadow is drawn again only when the parts move apart or come back
     const notAircraft = [floor, hangar, clouds, shadow], skin = [mats.paint, mats.stripe, mats.stripe2], shade = makeShade(renderer, scene, M.root, { hide: notAircraft, ground: { x: -1.4, size: 14 } });
-    function contactShadow() { shadowM.map = shade.shadow(); req(); }
+    // it is the aircraft's shadow: never made from the engine lab's picture (the engine alone, enlarged, in the air; it is made when the lab closes), and
+    // made with the whole aircraft while a part is shown alone, so «أظهر الكل» finds it right
+    let shadowStale = false;
+    function contactShadow() { if (mode.lab) { shadowStale = true; return; } shadowStale = false; const iso = mode.iso; if (iso) { mode.iso = null; show(); }
+      try { shadowM.map = shade.shadow(); } finally { if (iso) { mode.iso = iso; show(); } } req(); }
     // the occlusion is baked with the aircraft whole and at rest, whatever the page shows at that moment (a lesson's link can open it taken apart)
     const atRest = (f) => { const keep = Object.values(P).map((g) => [g, g.position.clone(), g.visible]); for (const [g] of keep) { g.position.copy(g.userData.base); g.visible = !g.userData.internal || rest(g); } M.root.updateMatrixWorld(true);
       try { f(); } finally { for (const [g, p, v] of keep) { g.position.copy(p); g.visible = v; } M.root.updateMatrixWorld(true); } };
@@ -279,7 +283,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
         else if (o.userData.solid) { const gh = base(o); setBase(o, o.userData.solid); o.userData.solid = null; gh.dispose(); } });
       relight(true);
       if (on) { eng.position.set(0, 1.2, 0); eng.scale.setScalar(3.2); flyTo(new THREE.Vector3(3.2, 2.6, -3.6), new THREE.Vector3(0, 1.2, 0)); controls.minDistance = 1.2; }
-      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } controls.minDistance = 2.2; view("general"); }
+      else { eng.position.copy(engHome.p); eng.scale.copy(engHome.s); for (const [m, p, r] of labRest) { if (p) m.position.copy(p); m.rotation.copy(r); } controls.minDistance = 2.2; view("general"); if (shadowStale) contactShadow(); }
       req(); }
     const pistons = P.piston_rings, rods = P.connecting_rod, crank = P.crankshaft, cam = P.camshaft;
     // where the engine's moving parts stand as built: they go back there when the lab closes, so the aircraft after the lab does not depend on the moment it was left
