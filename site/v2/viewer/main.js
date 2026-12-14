@@ -243,9 +243,10 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     }
     function system(s) { mode.system = s; menu("system", s); linked.clear(); /* as before: choosing a system (or reset) ends the lights of a lesson link */ ghost(!!s || mode.xray); show();
       if (s) fit(Object.values(P).filter((g) => g.userData.system === s), 1.4); anim.fuel = s === "fuel"; req(); }
-    // in the engine lab the engine keeps the lab's place; its place in the aircraft (apart or not) is where the lab puts it back when it closes
-    function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g === eng && mode.lab ? g.userData.base.clone().addScaledVector(g.userData.ex, on ? 0 : 1) : g.position.clone()]);
-      tween(700, (k) => { for (const [g, p0] of from) { if (g === eng && mode.lab) continue; const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
+    // in the engine lab the engine keeps the lab's place; its place in the aircraft (apart or not) is where the lab puts it back when it closes. Once the lab
+    // has been open during the movement, the engine is left out of it to the end (closing the lab has already put it where the movement ends)
+    function explode(on) { mode.explode = on; shaded(); const from = Object.values(P).map((g) => [g, g.position.clone()]); let held = mode.lab;
+      tween(700, (k) => { held ||= mode.lab; for (const [g, p0] of from) { if (g === eng && held) continue; const t = g.userData.base.clone().addScaledVector(g.userData.ex, on ? 1 : 0); g.position.lerpVectors(p0, t, k); } }, () => contactShadow()); }
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
       tween(500, (k) => g.position.lerpVectors(p0, to, k)); }
     function isolate(id) { mode.iso = id; shaded(); show(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
