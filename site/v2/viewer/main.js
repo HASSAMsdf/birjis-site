@@ -329,7 +329,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
 
     // deep links from lessons: /c172/?parts=a,b&mode=xray|explode|cutaway|system (or #parts=…; a new hash on the same page shows its parts too)
     function deep() { const want = (param("parts") || "").split(",").filter((p) => P[p]), md = param("mode");
-      if (md === "xray" || md === "system") setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
+      // a link to several parts opens the inside view when ANY of them is an inside part (not only the first: the seats and the control
+      // wheels show at rest, so a link that starts with them used to leave the engine parts after them lit but unseen)
+      if (md === "xray" || md === "system" || (md !== "cutaway" && want.some((p) => P[p].userData.internal))) setMode("xray", true); if (md === "explode") setMode("explode", true); if (md === "cutaway") setMode("cut", true);
       if (want.length) { want.forEach((p) => tint(P[p], true)); select(want[0], { focus: false }); setTimeout(() => fit(want.map((p) => P[p])), 50); land(); } return want; }
     // the stage lands 8 px below the sticky header (.top on the site, .rv-top in the review copy, whose note can wrap to two lines), not under it.
     // The Arabic font may still be loading here (font-display:swap): when it swaps in, the header and the text above the stage change height.
