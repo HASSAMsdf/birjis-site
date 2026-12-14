@@ -11,7 +11,8 @@
 //    browser drops the graphics context; and what the second review found: a part asked for outside the part shown alone or the engine lab shows,
 //    a system's colour stays on its own parts, the shadow on the ground stays the aircraft's, the context lost while taken apart or in the lab;
 //    and what the third review found: the part that holds the part shown alone shows whole, the engine's place through the lab and the
-//    exploded view, a label made as the lab closes;
+//    exploded view, a label made as the lab closes; and the fourth look: the part chosen follows the lab, the engine lifted in the lab, no shape
+//    of the holding part beside a part shown alone, a lesson link taken apart framed where the parts end up (motion on);
 //  - renderer.info (draw calls, triangles, geometries, textures) before and after, the pixel-ratio ceiling (1.5 phone, 2 desktop),
 //    the loop asleep when nothing changes, and the console (any error or warning fails; the two known ones of the automated browser are listed).
 // Writes docs/cessna-3d-check.json. SITE_DIR=<dir> checks another build. The failure state and the 2D drawing are checked by tests/no3d_test.js.
@@ -154,6 +155,23 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
     return m ? Math.round(Math.hypot(+m[1] - ((c.x + 1) / 2) * r.width, +m[2] - ((1 - c.y) / 2) * r.height)) : -1; });
   await ev(() => history.replaceState(null, "", location.pathname + "#viewer")); await press("reset"); await settle(700);
   ok(lk >= 0 && lk < 40, `${name}: in the engine lab, a same-page link «magnetos, aileron» closes the lab and the label sits on the magnetos (${lk} px from them)`);
+  // and what the fourth look found: the part chosen follows the lab opening and closing, the engine lifted in the lab, no shape of the holding part beside a part shown alone
+  const offOf = (id) => ev((id) => { const v = __v3d, V = v.camera.position.constructor; v.stats(); const c = new V(...v.box(v.parts[id]).center).project(v.camera), r = v.renderer.domElement.getBoundingClientRect(), m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(document.querySelector("#v3d .vlabel").style.transform);
+    return m ? Math.round(Math.hypot(+m[1] - ((c.x + 1) / 2) * r.width, +m[2] - ((1 - c.y) / 2) * r.height)) : -1; }, id);
+  await set("pick", "crankcase"); await settle(400); const fo = [await offOf("crankcase")]; await press("lab"); await settle(300); fo.push(await offOf("crankcase")); await press("lab"); await settle(300); fo.push(await offOf("crankcase"));
+  await set("pick", "wing"); await settle(200); await press("lab"); await settle(200); const wl = await ev(() => { const l = document.querySelector("#v3d .vlabel"); return [!document.querySelector("#v3d .vcard").hidden, getComputedStyle(l).display !== "none" && l.textContent.includes("الجناح")]; }); await press("reset"); await settle(700);
+  ok(fo.every((d) => d >= 0 && d < 40) && wl.join() === "false,false", `${name}: the crankcase chosen, the engine lab opened and closed: its label stays on it (${fo} px); the wing chosen, then the lab: its card and label go with it (${wl})`);
+  const engPos = () => ev(() => __v3d.parts.engine_io360.position.toArray().map((x) => +x.toFixed(2)));
+  await press("lab"); await set("pick", "engine_io360"); await settle(300); await pg.click('#v3d .vcard [data-c="lift"]'); await settle(300); const lf1 = await engPos(); await pg.click('#v3d .vcard [data-c="lift"]'); await settle(300); const lf2 = await engPos(); await press("reset"); await settle(700);
+  const lfd = Math.hypot(lf1[0], lf1[1] - 1.2, lf1[2]);
+  ok(lfd > 0.05 && lfd < 1.5 && lf2.join() === "0,1.2,0", `${name}: «فكّ القطعة» on the engine in the lab lifts it from the lab's place and puts it back there (${lf1} then ${lf2})`);
+  const strays = await ev(async () => { const v = __v3d, P = v.parts, w = (ms) => new Promise((o) => setTimeout(o, ms)), out = [], iso = () => document.querySelector('#v3d .vcard [data-c="iso"]');
+    const partOf = (o) => { for (let x = o; x; x = x.parent) if (x.userData.part_id) return x; return null; }, under = (a, g) => { for (let x = a; x; x = x.parent) if (x === g) return true; return false; };
+    const drawn = (o) => { if (!o.layers.isEnabled(0)) return false; for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
+    for (const id of Object.keys(P)) { v.select(id); await w(20); iso().click(); await w(20); const s = new Set(); v.scene.traverse((o) => { if (!o.isMesh || !drawn(o)) return; const own = partOf(o); if (own && !under(own, P[id])) s.add(id + ":" + own.userData.part_id); }); out.push(...s); iso()?.click(); v.select(null); await w(10); }
+    let off = 0; v.scene.traverse((o) => { if (o.isMesh && !o.layers.isEnabled(0)) off++; }); if (off) out.push(off + " shapes left off the drawn layer"); return out; });
+  await press("reset"); await settle(700);
+  ok(strays.length === 0, `${name}: none of the ${CAT.length} parts shown alone has a shape of another part drawn beside it, and all are drawn again after (${strays.slice(0, 6).join(", ")})`);
   // back where it started: the same picture cost, nothing left behind
   R.after = await ev(() => __v3d.stats()); ok(R.after.calls === R.before.calls && R.after.triangles === R.before.triangles, `${name}: after everything the general view costs what it did (before ${JSON.stringify(R.before)}, after ${JSON.stringify(R.after)})`);
   await settle(4500); ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep again at the end`);
@@ -184,6 +202,17 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const pose = () => ev(() => { const P = __v3d.parts, o = [P.crankshaft.rotation.x, P.camshaft.rotation.x]; for (const id of ["piston_rings", "connecting_rod"]) P[id].children.forEach((m) => o.push(m.position.z, m.rotation.y)); return o.map((x) => x.toFixed(5)).join(); });
   const p0 = await pose(); await press("lab"); await settle(1500); const p1 = await pose(); await press("lab"); await settle(1200); const p2 = await pose();
   ok(p1 !== p0 && p2 === p0, "motion on: the engine's moving parts turn in the lab and are back as built when it closes");
+  // what the fourth look found, with motion on: a lesson link that opens taken apart frames the parts where they end up, the label on the first; and the
+  // engine lifted in the lab while the lab closes ends in its place in the aircraft
+  await ev(() => { location.hash = "#parts=engine_io360,propeller&mode=explode"; }); await settle(1600);
+  const xl = await ev(() => { const v = __v3d, V = v.camera.position.constructor; v.stats(); const at = (id) => new V(...v.box(v.parts[id]).center).project(v.camera), r = v.renderer.domElement.getBoundingClientRect(), c = at("engine_io360"), m = /translate\(([-\d.]+)px,\s*([-\d.]+)px\)/.exec(document.querySelector("#v3d .vlabel").style.transform), inView = (p) => Math.abs(p.x) < 1 && Math.abs(p.y) < 1 && p.z < 1;
+    return { off: m ? Math.round(Math.hypot(+m[1] - ((c.x + 1) / 2) * r.width, +m[2] - ((1 - c.y) / 2) * r.height)) : -1, engine: inView(c), prop: inView(at("propeller")) }; });
+  await ev(() => history.replaceState(null, "", location.pathname + "#viewer")); await press("reset"); await settle(1500);
+  ok(xl.off >= 0 && xl.off < 40 && xl.engine && xl.prop, `motion on: a lesson link «engine, propeller» taken apart: once apart, the label sits on the engine and both are in the picture (${JSON.stringify(xl)})`);
+  await press("lab"); await settle(1500); await ev(() => { const e = document.querySelector('#v3d select[data-s="pick"]'); e.value = "engine_io360"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await settle(1500);
+  await ev(() => document.querySelector('#v3d .vcard [data-c="lift"]').click()); await settle(120); await press("lab"); await settle(1500);
+  const lh = await ev(() => { const g = __v3d.parts.engine_io360; return +g.position.distanceTo(g.userData.base).toFixed(3); }); await press("reset"); await settle(1500);
+  ok(lh === 0, `motion on: the engine lifted in the lab, and the lab closed during the lift: the engine ends in its place in the aircraft (${lh} m from it)`);
   await press("reset"); await pg.waitForFunction("!__v3d.shade.ao || !__v3d.shade.ao.pending", null, { timeout: 120000 }); await settle(9000);   // the opening turn has ended: the picture stands still
   // the picture, small (32 x 20): drawn and copied in the same task. Compared with a little room: the camera's easing may still move it by less than a pixel
   const thumb = () => ev(() => { const v = __v3d; v.stats(); const c = document.createElement("canvas"); c.width = 32; c.height = 20; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(v.renderer.domElement, 0, 0, 32, 20); return [...x.getImageData(0, 0, 32, 20).data]; });
