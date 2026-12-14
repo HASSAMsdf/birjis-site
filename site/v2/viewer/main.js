@@ -250,12 +250,17 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     const pistons = P.piston_rings, rods = P.connecting_rod, crank = P.crankshaft, cam = P.camshaft;
 
     // «تلقائي» only: the pixel ratio follows the device. It is judged on pictures drawn on consecutive ticks (while turning or animating), in stretches of 40 pictures
-    // or 2 seconds: two slow stretches in a row (under 33 pictures a second) step it down, a bigger step under 16, and that step becomes the ceiling;
-    // a quick stretch (over 52) steps it up, never above the ceiling
-    const PRMIN = Math.min(1, pr); let prTop = Math.min(DPR, PRCAP), pT = 0, pSum = 0, pN = 0, slow = 0; const born = performance.now();
-    function pace(now) { if (QUAL !== "auto" || prTop <= PRMIN || now - born < 2500 || shade.ao?.pending) { pT = 0; return; }
+    // or 2 seconds: two slow stretches in a row (under 26 pictures a second, so a browser that shows 30 a second by rule is not called slow) step it down, a bigger
+    // step under 16, and that step becomes the ceiling; a quick stretch (over 52) steps it up, never above the ceiling. When one run of slow stretches has taken it
+    // to the lowest ratio and the pictures are still as slow as when the run began, the pixels were not what is slow (the processor is): the ratio the run began
+    // with comes back and the judging stops
+    const PRMIN = Math.min(1, pr); let prTop = Math.min(DPR, PRCAP), pT = 0, pSum = 0, pN = 0, slow = 0, pr0 = 0, ms0 = 0, paced = QUAL !== "auto" || prTop <= PRMIN; const born = performance.now();
+    function pace(now) { if (paced || now - born < 2500 || shade.ao?.pending) { pT = 0; return; }
       if (pT && now - pT < 1000) { pSum += now - pT; pN++; } else pSum = pN = 0; pT = now; if (pN < 40 && (pSum < 2000 || pN < 6)) return; const ms = pSum / pN; pSum = pN = 0; let next = pr;
-      if (ms > 30) { if (++slow >= 2 && pr > PRMIN) { next = Math.max(PRMIN, pr - (ms > 62 ? 0.5 : 0.25)); prTop = next; slow = 0; } } else { slow = 0; if (ms < 19 && pr < prTop) next = Math.min(prTop, pr + 0.25); }
+      if (ms > 38) { if (++slow >= 2) { slow = 0;
+          if (pr > PRMIN) { if (!pr0) { pr0 = pr; ms0 = ms; } next = Math.max(PRMIN, pr - (ms > 62 ? 0.5 : 0.25)); prTop = next; }
+          else if (pr0) { if (ms > ms0 * 0.85) next = prTop = pr0; paced = true; } } }
+      else { slow = 0; pr0 = 0; if (ms < 19 && pr < prTop) next = Math.min(prTop, pr + 0.25); else if (prTop <= PRMIN) paced = true; }
       if (next !== pr) { pr = next; renderer.setPixelRatio(pr); composer?.setPixelRatio(pr); size(); } }
 
     function frame(now) {
