@@ -248,10 +248,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function lift(id) { const g = P[id], e = g.userData.ex.clone(); if (e.lengthSq() < 1e-4) e.set(0, 0.4, 0); const b = g.userData.base, p0 = g.position.clone(), out = g.position.distanceTo(b) < 0.01, to = out ? b.clone().addScaledVector(e, 1.4) : b;   // worked out once: the tween calls back on every frame
       tween(500, (k) => g.position.lerpVectors(p0, to, k)); }
     function isolate(id) { mode.iso = id; shaded(); show(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); }
-    // parts asked for from outside the picture (the list, a tour step, a lesson link) that the part shown alone does not hold end the showing alone, so
-    // they are drawn (a click in the picture can only reach what shows). A part inside it, or the one that holds it, keeps it. The engine lab is the
-    // engine shown alone: a part outside the engine closes it
-    function room(gs) { const lone = mode.iso && P[mode.iso]; if (lone && gs.some((g) => !under(g, lone) && !under(lone, g))) { mode.iso = null; shaded(); }
+    // parts asked for (from the list, a tour step, a lesson link, a click) must be drawn. Inside the part shown alone, it stays as it is. The part that
+    // holds it (the wing round an aileron, the engine round an oil filter: their shape is in their parts) becomes the part shown alone, whole. Anything
+    // else ends the showing alone. The engine lab is the engine shown alone: a part outside the engine closes it
+    function room(gs) { const lone = mode.iso && P[mode.iso], up = lone ? gs.filter((g) => !under(g, lone)) : [];
+      if (up.length) { const top = up.find((g) => up.every((h) => under(h, g))); mode.iso = top && under(lone, top) ? top.userData.part_id : null; shaded(); }
       if (mode.lab && gs.some((g) => !under(g, eng))) lab(false); }
     cutR.addEventListener("input", () => { cutPlane.constant = -cutAt(); req(); });
 
