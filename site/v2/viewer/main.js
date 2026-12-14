@@ -274,7 +274,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
         pistons.children.forEach((m, i) => (m.position.z = CYL[i][1] * 0.035 * Math.cos(a + PH[i]))); rods.children.forEach((m, i) => { m.position.z = CYL[i][1] * 0.0175 * Math.cos(a + PH[i]); m.rotation.y = 0.18 * Math.sin(a + PH[i]); }); moving = true; }
       controls.update();   // damping and the opening turn go on here; a change fires «change», which asks for a picture
       const baking = !!shade.ao?.pending && !mode.lab && now > aoFrom; if (baking) { shade.ao.step(); if (!shade.ao.pending) need = true; }   // two directions of the occlusion bake a frame; the sheet changes only at the end
-      if (need || moving) { if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; idle = 0; pace(now); } else { idle++; pT = 0; }
+      if (need || moving) { pace(now);   // before the picture: a change of pixel ratio empties the canvas, and the picture drawn after it in the same frame is what the screen shows
+        if (composer) composer.render(); else renderer.render(scene, camera); labels.render(scene, camera); unclutter(); need = false; drawn = true; idle = 0; } else { idle++; pT = 0; }
       if (hook && drawn) { window.__v3d = hook; hook = null; }
       return baking;
     }
