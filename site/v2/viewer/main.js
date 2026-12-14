@@ -144,7 +144,8 @@ function boot() {
     let aoFrom = Infinity; if (level !== "low" && shade.occlusion(detail.meshes, skin, { dirs: level === "high" ? 64 : 32, pose: atRest })) { aoFrom = performance.now() + 1200; setTimeout(req, 1250); }
 
     // ---- cut faces (cutaway) are tinted: the shell materials get a back-face colour
-    const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.6);
+    // the plane keeps the far half, so the side opened is the one the general and side views look at, and it starts where the slider stands
+    const cutAt = () => -0.7 + (cutR.value / 100) * 1.6, cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -cutAt());
     for (const m of SHELL) m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb = vec3(1.0,0.62,0.2)*0.55;"); };
 
     // ---- selection, hover, labels
@@ -217,7 +218,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       tween(500, (k) => g.position.lerpVectors(p0, to, k)); }
     function isolate(id) { mode.iso = id; shaded(); for (const g of Object.values(P)) { const keep = !id || g === P[id] || g.getObjectById(P[id].id) || P[id].getObjectById(g.id); if (!keep && !g.userData.internal) g.visible = !id; if (id && g === P[id]) g.visible = true; }
       if (id) { let x = P[id].parent; while (x && x !== M.root) { x.visible = true; x = x.parent; } } if (!id) inner(); const cid = selected?.userData.part_id || id; if (cid) showCard(cid); req(); }
-    cutR.addEventListener("input", () => { cutPlane.constant = -0.7 + (cutR.value / 100) * 1.6; req(); });
+    cutR.addEventListener("input", () => { cutPlane.constant = -cutAt(); req(); });
 
     // ---- animations: propeller, control surfaces, airflow, fuel flow
     const surf = (name) => { const out = []; M.root.traverse((o) => { if (o.name === name) out.push(o); }); return out; };
