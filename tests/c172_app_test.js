@@ -77,7 +77,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.col.every(Boolean) && lk.std, 'E5: on the default livery the Cessna wears the /c172/ model\'s own paint, stripes, glass, metal and rubber (plain standard materials) ' + JSON.stringify(lk.col));
       ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
-      ok(lk.decal === 'c7_cabin_door|c7dark c7_cabin_door|glass c7_cowling_baffling|c7dark c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
+      // the Cessna wears the trial outside (site/v2/viewer/c172-shell.bin): its red and navy livery runs over the door and the cowling
+      // (acc and stripe there too), its cabin windows are glass on the fuselage, and it has no drawn fuselage seam or rudder band
+      ok(lk.decal === 'c7_cabin_door|acc c7_cabin_door|c7dark c7_cabin_door|glass c7_cabin_door|stripe c7_cowling_baffling|acc c7_cowling_baffling|c7dark c7_cowling_baffling|stripe c7_fuselage|acc c7_fuselage|glass c7_fuselage|stripe c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
       ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_fuselage c7_g1000_displays_gi275 c7_vertical_stabilizer c7_wing_skin c7_wingtip', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights and strobes): ' + lk.glow); }
     // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
     // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
