@@ -7,9 +7,9 @@
    "viewport": "390x844",
    "level": "low",
    "before": {
-    "calls": 67,
-    "triangles": 19647,
-    "geometries": 69,
+    "calls": 70,
+    "triangles": 71041,
+    "geometries": 72,
     "textures": 9
    },
    "pixelRatio": 1,
@@ -18,8 +18,8 @@
     "total": 100,
     "cardFromList": 100,
     "cardFromClick": 99,
-    "clickedInNormalView": 33,
-    "clickedInInsideView": 64,
+    "clickedInNormalView": 32,
+    "clickedInInsideView": 65,
     "clickedInEngineLab": [
      "camshaft",
      "piston_rings"
@@ -30,40 +30,40 @@
     "noFreePoint": []
    },
    "paints": [
-    "f4f5f7/ffb23e/1b2433",
-    "ffb23e/ffb23e/1b2433",
-    "1b2433/ffb23e/1b2433",
-    "9aa3ad/ffb23e/1b2433",
-    "b8322c/ffb23e/1b2433",
-    "2f7d57/ffb23e/1b2433",
-    "5fa4ea/ffb23e/1b2433"
+    "f4f5f7/d44545/385995",
+    "ffb23e/d44545/385995",
+    "1b2433/d44545/385995",
+    "9aa3ad/d44545/385995",
+    "b8322c/d44545/385995",
+    "2f7d57/d44545/385995",
+    "5fa4ea/d44545/385995"
    ],
    "environments": {
     "studio": {
-     "drawCalls": 67
+     "drawCalls": 70
     },
     "hangar": {
-     "drawCalls": 73
+     "drawCalls": 76
     },
     "sky": {
-     "drawCalls": 73
+     "drawCalls": 76
     }
    },
    "exploded": {
     "moved": 77,
     "stats": {
-     "calls": 66,
-     "triangles": 19167,
-     "geometries": 149,
+     "calls": 69,
+     "triangles": 69129,
+     "geometries": 152,
      "textures": 14
     }
    },
    "xray": {
     "insidePartsShown": 69,
     "stats": {
-     "calls": 140,
-     "triangles": 38635,
-     "geometries": 149,
+     "calls": 143,
+     "triangles": 90029,
+     "geometries": 152,
      "textures": 14
     }
    },
@@ -71,14 +71,14 @@
     "stats": {
      "calls": 34,
      "triangles": 4654,
-     "geometries": 150,
+     "geometries": 153,
      "textures": 14
     }
    },
    "after": {
-    "calls": 67,
-    "triangles": 19647,
-    "geometries": 150,
+    "calls": 70,
+    "triangles": 71041,
+    "geometries": 153,
     "textures": 14
    },
    "disposed": {
@@ -93,9 +93,9 @@
    "viewport": "1280x800",
    "level": "high",
    "before": {
-    "calls": 67,
-    "triangles": 19647,
-    "geometries": 70,
+    "calls": 70,
+    "triangles": 71041,
+    "geometries": 73,
     "textures": 13
    },
    "pixelRatio": 2,
@@ -104,8 +104,8 @@
     "total": 100,
     "cardFromList": 100,
     "cardFromClick": 99,
-    "clickedInNormalView": 33,
-    "clickedInInsideView": 64,
+    "clickedInNormalView": 32,
+    "clickedInInsideView": 65,
     "clickedInEngineLab": [
      "camshaft",
      "piston_rings"
@@ -116,40 +116,40 @@
     "noFreePoint": []
    },
    "paints": [
-    "f4f5f7/ffb23e/1b2433",
-    "ffb23e/ffb23e/1b2433",
-    "1b2433/ffb23e/1b2433",
-    "9aa3ad/ffb23e/1b2433",
-    "b8322c/ffb23e/1b2433",
-    "2f7d57/ffb23e/1b2433",
-    "5fa4ea/ffb23e/1b2433"
+    "f4f5f7/d44545/385995",
+    "ffb23e/d44545/385995",
+    "1b2433/d44545/385995",
+    "9aa3ad/d44545/385995",
+    "b8322c/d44545/385995",
+    "2f7d57/d44545/385995",
+    "5fa4ea/d44545/385995"
    ],
    "environments": {
     "studio": {
-     "drawCalls": 67
+     "drawCalls": 70
     },
     "hangar": {
-     "drawCalls": 73
+     "drawCalls": 76
     },
     "sky": {
-     "drawCalls": 77
+     "drawCalls": 80
     }
    },
    "exploded": {
     "moved": 77,
     "stats": {
-     "calls": 67,
-     "triangles": 19647,
-     "geometries": 150,
+     "calls": 70,
+     "triangles": 71041,
+     "geometries": 153,
      "textures": 25
     }
    },
    "xray": {
     "insidePartsShown": 69,
     "stats": {
-     "calls": 140,
-     "triangles": 38635,
-     "geometries": 150,
+     "calls": 143,
+     "triangles": 90029,
+     "geometries": 153,
      "textures": 25
     }
    },
@@ -157,14 +157,14 @@
     "stats": {
      "calls": 34,
      "triangles": 4654,
-     "geometries": 151,
+     "geometries": 154,
      "textures": 25
     }
    },
    "after": {
-    "calls": 67,
-    "triangles": 19647,
-    "geometries": 151,
+    "calls": 70,
+    "triangles": 71041,
+    "geometries": 154,
     "textures": 25
    },
    "disposed": {
