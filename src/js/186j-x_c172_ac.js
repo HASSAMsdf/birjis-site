@@ -99,12 +99,19 @@ const C7_EXP={wing:[0,0.2,1.5],wing_strut:[0,-0.1,0.75],engine_io360:[1.2,0,0],p
 const C7_EXW=new Set(["fuel_tank","fuel_filler_cap","bellcrank"]);   /* drawn on both sides, out in the wing: each half goes with its wing */
 const C7_EXS=new Set(["wing_strut","cabin_door"]);                   /* drawn on both sides: each half goes out to its own side */
 /* (E5) the model's thin pieces laid on another surface (mesh names): drawn with a polygon offset */
-const C7_DECAL=/^(belly_stripe|side_stripe_[rl]|windshield_mesh|door_windows|door_seams|fuselage_seams|rudder_stripe|air_inlets)$/;
+const C7_DECAL=/^(belly_stripe|side_stripe_[rl]|windshield_mesh|door_windows|door_seams|fuselage_seams|rudder_stripe|air_inlets|livery_navy|livery_red|door_stripe2?|cowl_belly|cowl_stripe|cabin_windows)$/;
 const C7_EXR=new Set(["pitot_static","control_cable","turnbuckle","fuel_sampler_drain","fuel_vent_line","fuel_lines"]);   /* from the fuselage out into the wing (a part id or a mesh name) */
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
    resets them each frame); hinges from the model's pivot groups; the trim tab rides on the elevator; prepAnim gives the pivots */
+/* the trial model's outside (186g0, C7SHELL: tools/c172/trial_shell.mjs), decoded once; null when it is missing or broken: the drawn one stays */
+var C7_SHELL;
+function c7Shell(){
+  if(C7_SHELL===undefined){ C7_SHELL=null; try{ if(typeof C7SHELL==="object"&&C7SHELL&&C7SHELL.b64) C7_SHELL=C7M.decodeShell(C7M.shellBytes(C7SHELL.b64)); }catch(e){ console.warn("c172: the trial outside did not load; the drawn one stays",e); } }
+  return C7_SHELL;
+}
+function c7Model(){ const sh=c7Shell(); if(sh){ try{ return C7M.buildC172({shell:sh}); }catch(e){ console.warn("c172: the trial outside did not fit; the drawn one stays",e); C7_SHELL=null; } } return C7M.buildC172(); }
 function c7BuildAircraft(opt){
-  const T=THREE, M=C7M.buildC172(); M.root.updateMatrixWorld(true);
+  const T=THREE, M=c7Model(); M.root.updateMatrixWorld(true);
   const bb=new T.Box3().setFromObject(M.root), cx=(bb.min.x+bb.max.x)/2;
   const ROT=new T.Matrix4().makeRotationY(Math.PI/2), A=new T.Matrix4().makeTranslation(0,-bb.min.y,cx).multiply(ROT);
   const c=GEO.c172={L:bb.max.x-bb.min.x,span:bb.max.z-bb.min.z,H:bb.max.y-bb.min.y};   /* internal only: never displayed */

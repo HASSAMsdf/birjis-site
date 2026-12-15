@@ -204,7 +204,7 @@ fs.writeFileSync(path.join(OUT, "index.html"), html);
 // ---------- c172.html: the site's Cessna viewer (site/v2/viewer + three r187) as one inline script, with no server and no request
 // The viewer needs nothing from common.js (no account, no /api call): it reads #v3d's data-parts and keeps its quality and the parts
 // seen in localStorage (guarded). Its links point at this copy's views (window.BIRJIS_VIEWER_LINKS); the cockpit and Meyslon need the site.
-const built = await esbuild.build({ entryPoints: [path.join(ROOT, "site/v2/viewer/main.js")], bundle: true, write: false, format: "iife", minify: true, target: ["es2020", "chrome80", "safari14"],
+const built = await esbuild.build({ entryPoints: [path.join(ROOT, "site/v2/viewer/main.js")], bundle: true, write: false, format: "iife", minify: true, target: ["es2020", "chrome80", "safari14"], loader: { ".bin": "binary" },
   alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, legalComments: "eof", logLevel: "warning" });
 const js = built.outputFiles[0].text.replace(/<\/script/gi, "<\\/script");   // never ends the inline <script> early (inside JS text "<\/" is "</")
 if (/<!--/.test(js) || /\bimport\s*\(/.test(js)) throw new Error("review book: the viewer bundle has <!-- or a dynamic import left; it must be one self-contained script");

@@ -6,8 +6,11 @@
 //   node tools/legacy/c172_gen.mjs --target model   writes one target
 //   node tools/legacy/c172_gen.mjs --check          rebuilds in memory and fails if a committed file differs (check.sh)
 // Targets:
+//   shell  src/js/186g0-x_c172_shell.gen.js  from site/v2/viewer/c172-shell.bin (tools/c172/trial_shell.mjs: the trial model's outside):
+//          C7SHELL = {v, bytes, b64}, the file as base64 text; 186j decodes it once (C7M.shellBytes + C7M.decodeShell) and hands it to
+//          C7M.buildC172({ shell }), as the /c172/ viewer does
 //   model  src/js/186g-x_c172_model.gen.js  from site/v2/viewer/model.js (the /c172/ viewer's own model, unchanged): C7M =
-//          {buildC172, SYS, CYL} as an IIFE on the app's global three r128. "three" resolves to that global ({} when three.js
+//          {buildC172, SYS, CYL, decodeShell, shellBytes} as an IIFE on the app's global three r128. "three" resolves to that global ({} when three.js
 //          did not load: the file then only defines C7M, so the no-3D path still boots), and three's BufferGeometryUtils to a merge of
 //          the non-indexed position + normal geometries that model.js merge() hands over (r128's global build has none).
 //   data   src/js/186h-x_c172_data.gen.js   C7D, the PUBLIC Cessna data (no lesson body, no part card text), and C7R, the namespace
@@ -105,7 +108,11 @@ async function iife(globalName, contents, plugins = []) {
 const header = (target, from, what) => `/* ---------- Cessna 172: ${what} (GENERATED, do not edit) ----------\n   Made by tools/legacy/c172_gen.mjs --target ${target} from ${from}. After editing that, run: node tools/legacy/c172_gen.mjs\n   (check.sh runs it with --check; tests/c172_gen_test.mjs checks the result). */\n`;
 
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
-  + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128]);
+  + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js"; export { decodeShell, shellBytes } from "./site/v2/viewer/shell.js";', [r128]);
+// ---------- shell: the trial model's outside as base64 text (the app is one classic script: no fetch, no binary)
+const SHELL_BIN = "site/v2/viewer/c172-shell.bin";
+const shellCode = async () => { const b = fs.readFileSync(path.join(ROOT, SHELL_BIN));
+  return header("shell", SHELL_BIN + " (tools/c172/trial_shell.mjs)", "the trial model's outside (C7SHELL)") + `var C7SHELL={v:1,bytes:${b.length},b64:"${b.toString("base64")}"};\n`; };
 
 // ---------- data: C7D (public) + C7R (render.mjs)
 // the spec tab: [fact key, label_ar, label_en]; every key must be a VERIFIED fact (else the generator fails), labels hold no number
@@ -183,10 +190,10 @@ async function toursData(PC, CAT) {
 async function modelPoints() {
   const ctx = { console }; ctx.window = ctx; ctx.self = ctx; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, "node_modules/three/build/three.min.js"), "utf8"), ctx);
-  vm.runInContext(await modelCode(), ctx);
+  vm.runInContext(await modelCode(), ctx); vm.runInContext(await shellCode(), ctx);
   // per part: its pieces, each the triangles (x,y,z ×3, world space) of one connected run of a mesh (triangles that share a vertex
   // position): merged geometries keep their separate solids apart (the two fuel tanks, the four cable runs, the three fairings)
-  return vm.runInContext(`(() => { const M = C7M.buildC172(); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
+  return vm.runInContext(`(() => { const M = C7M.buildC172({ shell: C7M.shellBytes(C7SHELL.b64) }); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
     for (const [id, g] of Object.entries(M.parts)) { const pieces = []; g.traverse((m) => { if (!m.isMesh) return;
       const p = m.geometry.attributes.position, ix = m.geometry.index, nt = ix ? ix.count : p.count, at = (t) => (ix ? ix.getX(t) : t);
       const up = Array.from({ length: p.count }, (_, i) => i), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) up[a] = b; };
@@ -718,6 +725,7 @@ async function flightCode() {
 }
 
 export const TARGETS = {
+  shell: { file: "src/js/186g0-x_c172_shell.gen.js", build: shellCode },
   model: { file: "src/js/186g-x_c172_model.gen.js", build: modelCode },
   data: { file: "src/js/186h-x_c172_data.gen.js", build: dataCode },
   cockpit: { file: "src/js/186i-x_c172_ck.gen.js", build: cockpitCode, check: cockpitCheck },
