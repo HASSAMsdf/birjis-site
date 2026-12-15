@@ -70,7 +70,8 @@ sys.out           // read-only results, recomputed by step():
   ap:    { on, fd, lmode: "ROL"|"HDG", vmode: "PIT"|"ALT"|"VS", hdg_bug_deg, alt_sel_ft, vs_fpm }
   nav:   { baro_inhg, sb_baro_inhg, gi275_baro_inhg, crs_deg }
   disp:  { reversion }       // PFD shows the engine strip when the MFD has no power or reversion is on (IM 7-9)
-  lamps: { [controlId]: true }   // lit keys (COM1/COM2, AP, FD, HDG, ALT, VS, the simplified keys flash 0.3 s after a press)
+  lamps: { [controlId]: true }   // lit keys (COM1/COM2, AP, FD, HDG, ALT, VS); every pressed momentary key also lights 0.3 s
+                                 // (press feedback, while its unit has power)
   events: [ { t, kind, ... } ]   // one-shot happenings since the last read (start, stop, flap limit, breaker, ...): consumers drain it
 sys.serialize() / sys.restore(obj)   // everything needed to resume, as plain JSON
 sys.fail(name, on)   // failures: "vacuum", "alternator", "alt_field_trip", "mag_left_rough", "mag_right_rough", "engine",
@@ -98,6 +99,11 @@ view = { t, variant, power: { pfd, mfd, gi275, gi275Battery }, reversion,
   nav, ap, radio, eng, fuel, elec, vac_inhg, annun, flaps_deg, trim,
   map: { x_m, z_m, hdg_deg, airport }, units: { altStep: 20 } }
 ```
+`air.ias_kt` and `sb.ias_kt` are indicated airspeeds: `modes.js` `indicatedAirspeed(P, kcas, { flapsDeg, altStatic, pitotBlocked })`
+(the calibration of the static source in use, `sys.out.alt_static`; 0 with `sys.out.fail.pitot_blocked`), one function for the explore
+view and the simulation mode. On the ramp `env.alt_ft` is the pressure altitude of the home airport of `data/world.json` (its `elev_ft`,
+with its `qnh_inhg` when the world gives one, else the standard setting `av.std_baro_inhg`) and `rho`/`oat_c` are ISA there, so the
+altimeters set to that setting read the field elevation.
 `createDisplays({ P, variant })` → `{ pfd, mfd, gi275, standby, tick(nowMs, view) → { pfd, mfd, gi275, standby } }` (each a canvas;
 `tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 30 times a second, the MFD at most
 10, never both in one call; static parts (bezel-free backgrounds, scales, labels) are drawn once to an offscreen canvas and copied.
@@ -122,7 +128,7 @@ An unpowered display is black. Airspeed tape colours from `arc.white/green/yello
 
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), state(), camera(name),
-mode(name), hits() }`. Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
+mode(name), hits(), view(), env }` (`view()` = the snapshot handed to the displays this frame, `env` = a copy of the parked environment). Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
 
 ## Phase 3b: every control does its real job (owner addendum, decision 23)
 The owner's addendum overrides everything above that mentions `simplified`: no control stays decorative, and every control works in
@@ -182,6 +188,27 @@ the Phase 5 audio: morse idents, marker tones, AP disconnect, minimums, timer, E
 ### Knob pushes and the joystick
 A control with `positions.push` takes `sys.press(stateKey)` as its push (encoders and continuous knobs alike). The RANGE joystick is a
 knob encoder (turn = range) with a push (pan on/off) and a pan move `sys.move(stateKey, [dx, dy])` (from a 2-D pad in the sheet).
+
+What a push leaves in `sim/systems.js` (the shape the avionics layer reads):
+```js
+import { PUSH } from "sim/systems.js";   // ".push"
+sys.sw[stateKey + PUSH]   // integer, how many times the knob was pushed: 0 from the start for every control with positions.push,
+                          // +1 on each sys.press(stateKey or control id); in serialize()/restore(); the knob's own sw[stateKey]
+                          // (turn count or value) does not change
+sys.held(stateKey)        // true from sys.press until sys.release(stateKey): a long push can be timed
+sys.release(stateKey)     // ends the push (held cleared); nothing else
+```
+The systems act only on the pushes they own (HDG push = sync the bug to the current heading); every other push is counted for the
+avionics, which take it as `av.input("press", stateKey)` (and `"release"`). A push counts with or without power, like a key's
+counter: the unit that reads it decides. A knob has no lamp, so a push lights nothing. A press on a knob without `positions.push`
+throws (it is not a key); on an encoder without a push it does nothing.
+
+### Key feedback
+Every momentary key (a counter key or a select key such as COM1/COM2 MIC) lights its own lamp in `sys.out.lamps` for 0.3 s after a
+press, while its unit has power (`ap.` keys AVN 2, `audio.` audio panel, `pfd.`/`fms.` PFD, `mfd.` MFD, `radio.`/`xpdr.` radios),
+whatever the key does.
+When `press()` gets a state key that several counter keys share (not a control id), all of them light. Nothing depends on the
+`simplified` field.
 
 ### Breakers
 Real names and buses from the IM schematic (IM 7-45..7-47): ESS 6, AVN1 4 (the FIS breaker is not fitted), AVN2 6, ELECTRICAL BUS 1 6,

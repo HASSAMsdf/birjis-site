@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
-import { createSystems, FAILURES } from "../../sim/systems.js";
+import { createSystems, FAILURES, PUSH } from "../../sim/systems.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const P = makeParams(JSON.parse(fs.readFileSync(ROOT + "data/c172s-training-values.json", "utf8")));
@@ -583,11 +583,19 @@ test("annunciations keep the annun.list order", () => {
   sys.set("elec.bat", "ON");
   sys.set("elec.stby", "ARM");
   run(sys, P.v("annun.low_fuel_delay_s") + 1);
+  sys.set("elec.bat", "OFF");   // main bus dead, the standby battery feeds ESS
+  run(sys, 0.1);
   const order = P.v("annun.list");
-  const idx = sys.out.annun.map((n) => order.indexOf(n));
-  assert.ok(idx.every((x) => x >= 0));
-  assert.deepEqual(idx, [...idx].sort((a, b) => a - b));
-  assert.ok(sys.out.annun.length >= 4, sys.out.annun.join());
+  const shown = sys.out.annun;
+  // engine stopped, 2 gal a side, MASTER off with STBY BATT ARM, 2017-2022: these six are on, the others off
+  const on = new Set(["OIL PRESSURE", "LOW VACUUM", "LOW FUEL L", "LOW FUEL R", "LOW VOLTS", "STBY BAT"]);
+  const expected = order.filter((n) => on.has(n));
+  assert.equal(expected.length, on.size, "every expected name is in annun.list");
+  assert.equal(shown.length, expected.length, shown.join());
+  // index by index: the i-th shown name is the i-th active name of annun.list
+  for (let i = 0; i < expected.length; i++) assert.equal(shown[i], expected[i], `position ${i}: ${shown.join()}`);
+  // and each shown name sits after the previous one in annun.list
+  for (let i = 1; i < shown.length; i++) assert.ok(order.indexOf(shown[i]) > order.indexOf(shown[i - 1]), `${shown[i - 1]} before ${shown[i]}`);
 });
 
 test("determinism: same seed and inputs give the same state; serialize/restore continues the same", () => {
@@ -616,4 +624,140 @@ test("determinism: same seed and inputs give the same state; serialize/restore c
   assert.deepEqual(c.serialize(), a.serialize());
   const json = JSON.stringify(snap);
   assert.ok(json.length < 20000, "small enough to keep");
+});
+
+// ---- reviewer fixes (Phase 3 review): knob pushes, key feedback, limits from data, restore
+
+// a copy of the controls with a push on an FMS encoder and on a continuous knob (COM VOL), and no "simplified" anywhere
+function controlsWithPushes() {
+  const C = JSON.parse(JSON.stringify(CONTROLS));
+  for (const c of C.controls) {
+    delete c.simplified;
+    if (c.state_key === "fms.inner") c.positions = { ...c.positions, push: "cursor" };
+    if (c.state_key === "radio.com_vol") c.positions = { ...c.positions, push: "squelch" };
+  }
+  return C;
+}
+
+test("knob pushes: counted in sw[key + PUSH], held until release, HDG sync kept", () => {
+  const sys = make({ start: "air", controls: controlsWithPushes() });
+  const env = { tas_ms: 51, rho: 1.13, oat_c: 9, onGround: false, alt_ft: 3047, hdg_deg: 211.4 };
+  sys.step(1 / HZ, env);
+  for (const k of ["ap.hdg_bug", "fms.inner", "radio.com_vol"]) assert.equal(sys.sw[k + PUSH], 0, `${k}: starts at 0`);
+  // encoder with a push (FMS inner): its turn count is not touched by the push
+  const turns = sys.sw["fms.inner"];
+  sys.press("fms.inner");
+  assert.equal(sys.sw["fms.inner" + PUSH], 1);
+  assert.equal(sys.held("fms.inner"), true, "held while pushed");
+  assert.equal(sys.sw["fms.inner"], turns);
+  sys.release("fms.inner");
+  assert.equal(sys.held("fms.inner"), false, "release ends the push");
+  assert.equal(sys.sw["fms.inner" + PUSH], 1, "the count stays");
+  sys.press("fms_inner");   // by control id
+  sys.release("fms_inner");
+  assert.equal(sys.sw["fms.inner" + PUSH], 2);
+  // continuous knob with a push: counted, its value unchanged (it was a "not a key" error before)
+  const vol = sys.sw["radio.com_vol"];
+  sys.press("radio.com_vol");
+  assert.equal(sys.sw["radio.com_vol" + PUSH], 1);
+  assert.equal(sys.sw["radio.com_vol"], vol);
+  assert.equal(sys.held("com_vol"), true);
+  sys.release("com_vol");
+  assert.equal(sys.held("com_vol"), false);
+  // HDG push: counted and still syncs the bug to the heading
+  sys.press("hdg");
+  assert.equal(sys.out.ap.hdg_bug_deg, 211);
+  assert.equal(sys.sw["ap.hdg_bug" + PUSH], 1);
+  sys.release("hdg");
+  // knob pushes light no lamp (knobs have none), and a knob without a push is still not a key
+  assert.equal(sys.out.lamps.fms_inner, undefined);
+  assert.throws(() => sys.press("radio.nav_vol"), /not a key/);
+  // the counts survive serialize/restore
+  const c = make({ controls: controlsWithPushes() });
+  c.restore(sys.serialize());
+  assert.deepEqual([c.sw["fms.inner" + PUSH], c.sw["radio.com_vol" + PUSH], c.sw["ap.hdg_bug" + PUSH]], [2, 1, 1]);
+});
+
+test("key feedback: every momentary key lights for a moment when its unit has power, with no 'simplified' field", () => {
+  const C = controlsWithPushes();
+  const keys = C.controls.filter((c) => c.type === "momentary" && (c.counter || c.value !== undefined));
+  assert.ok(keys.length >= 30, `${keys.length} keys`);
+  const sys = make({ start: "running", controls: C });
+  run(sys, 1);
+  assert.equal(sys.out.pwr.pfd && sys.out.pwr.radios && sys.out.pwr.audio && sys.out.pwr.ap, true, "every unit powered");
+  for (const c of keys) {
+    sys.press(c.id);
+    assert.equal(sys.out.lamps[c.id], true, `${c.id} lit after the press`);
+    sys.release(c.id);
+    run(sys, 0.5);
+    if (c.counter && !["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt", "afcs_vs"].includes(c.id)) {
+      assert.equal(sys.out.lamps[c.id], undefined, `${c.id} dark again after the flash`);
+    }
+  }
+  // without power a key lights nothing (but its counter still moves)
+  const cold = make({ controls: C });
+  const n = cold.sw["pfd.softkey_1"];
+  cold.press("softkey_1");
+  cold.release("softkey_1");
+  assert.equal(cold.sw["pfd.softkey_1"], n + 1);
+  assert.deepEqual(cold.out.lamps, {});
+});
+
+test("ALT mode: the held altitude stays inside sys.ap_alt_sel_range_ft (UP/DN and capture)", () => {
+  const [lo, hi] = P.v("sys.ap_alt_sel_range_ft");
+  const step = P.v("sys.ap_alt_step_ft");
+  const sys = make({ start: "air" });
+  const env = { tas_ms: 51, rho: 1.13, oat_c: 9, onGround: false, alt_ft: hi - step / 4, pitch_deg: 0 };
+  sys.step(1 / HZ, env);
+  sys.press("afcs_alt");
+  assert.equal(sys.out.ap.vmode, "ALT");
+  assert.equal(sys.out.ap.alt_hold_ft, hi);
+  for (let i = 0; i < 3; i++) sys.press("afcs_up");
+  assert.equal(sys.out.ap.alt_hold_ft, hi, "UP stops at the top of the range");
+  sys.press("afcs_dn");
+  assert.equal(sys.out.ap.alt_hold_ft, hi - step);
+  sys.press("afcs_alt");                       // ALT off (PIT)
+  sys.step(1 / HZ, { ...env, alt_ft: lo - 3 * step });
+  sys.press("afcs_alt");                       // capture below the range
+  assert.equal(sys.out.ap.alt_hold_ft, lo);
+  for (let i = 0; i < 3; i++) sys.press("afcs_dn");
+  assert.equal(sys.out.ap.alt_hold_ft, lo, "DN stops at the bottom of the range");
+});
+
+test("alternator runaway: the regulator rise stops at sys.ov_extra_max_v above elec.normal_volts", () => {
+  const sys = make({ start: "running" });
+  sys.fail("alternator");
+  run(sys, P.v("sys.ov_extra_max_v") / P.v("sys.overvolt_ramp_vps") + 2);
+  assert.equal(sys.serialize().vRegExtra, P.v("sys.ov_extra_max_v"));
+  // ALT OFF/ON resets the trip latch: the runaway regulator comes back at its cap
+  sys.set("elec.alt", "OFF");
+  sys.set("elec.alt", "ON");
+  run(sys, 0.2);
+  assert.equal(sys.out.elec.altOnline, true);
+  assert.ok(Math.abs(sys.out.elec.mainV - (P.v("elec.normal_volts") + P.v("sys.ov_extra_max_v"))) < 1e-6, `${sys.out.elec.mainV}`);
+});
+
+test("restore refreshes the derived values at once, for the variant of the new systems", () => {
+  // the same variant: out equals the source's out with no step
+  const a = make({ fuel_gal: [2, 2] });
+  a.set("elec.bat", "ON");
+  run(a, 2);
+  const b = make({ seed: 9 });
+  b.restore(a.serialize());
+  a.step(0);   // the source refreshed from the same state (no time passes)
+  assert.deepEqual(JSON.parse(JSON.stringify({ ...b.out, events: [] })), JSON.parse(JSON.stringify({ ...a.out, events: [] })));
+  // 2017-2022 → 2023+: no vacuum and no LOW VACUUM right after restore (no step), the GI 275 on ESS
+  assert.ok(has(a, "LOW VACUUM") && typeof a.out.vac_inhg === "number");
+  const n = make({ variant: "2023+" });
+  n.restore(a.serialize());
+  assert.equal(n.out.vac_inhg, null);
+  assert.ok(!has(n, "LOW VACUUM"), n.out.annun.join());
+  assert.equal(n.out.pwr.gi275, n.out.pwr.pfd);
+  assert.equal(n.serialize().variant, "2023+");
+  // 2023+ → 2017-2022: the vacuum (engine stopped: 0) and LOW VACUUM at once
+  const m = make();
+  m.restore(n.serialize());
+  assert.equal(m.out.vac_inhg, 0);
+  assert.ok(has(m, "LOW VACUUM"));
+  assert.equal(m.out.pwr.gi275, false);
 });

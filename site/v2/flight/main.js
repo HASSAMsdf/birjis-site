@@ -22,24 +22,44 @@ import { createCockpit } from "./cockpit3d.js";
 import { createCameraRig } from "./camera.js";
 import { createHits } from "./hits.js";
 import { createUI, sheetKind, springs, esc } from "./ui.js";
-import { createModes } from "./modes.js";
+import { createModes, indicatedAirspeed, isaTempC, isaSigma } from "./modes.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c]));
 const PRESETS = Object.entries(CONTROLS.cameras || {});   // [name, Arabic label] in the data's order
+const GROUP_AR = CONTROLS.groups || {};                   // designated group -> its Arabic name
+// UI words for the views the rig adds itself: a derived preset with no label in the data, and the halves of a split preset
+const VIEW_AR = { yoke: "المقودان" };
+const PART_AR = { x: ["اليسار", "اليمين"], y: ["الأعلى", "الأسفل"] };
 const VAR_KEY = "birjis-ck-var", VARIANTS = ["2023+", "2017-2022"];   // the flat cockpit's key and default (embed.js)
 const STEP = 1 / 120, MAX_STEPS = 8, MAX_FRAME = 0.25;
 const LONG_MS = 500;      // UI: a press this long on a spring position's element holds it (START, TEST, RESET)
 const KNOB_PX = 12;       // UI: vertical drag per knob click
 const LOOK_PX = 10;       // UI: a press that moves this far on empty space is a head look
 const SKY = "#9cc3e6";    // UI: the sky seen through the windshield
-const HELD_KEYS = new Set(["ptt", "hand_mic"]);   // keys that act while held down (transmit)
+const HELD_KEYS = new Set(["ptt", "hand_mic", "ap_disc"]);   // keys that act while held down (transmit; A/P TRIM DISC held = trim interrupt)
+const NEAR_SHEET_MAX = 24;   // UI: an ad hoc group target (hits.js "near") with more elements than this opens a chooser, not every control
 const APT = (WORLD.airports || [])[0] || null;
 const PARK = (APT && APT.parking && APT.parking[0]) || { pos: [0, 0], hdg: 360 };
-// The parked environment of sys.step: standing on the ramp, still air, sea-level ISA (physical constants, not aircraft numbers).
-// The view reads the aircraft's motion and place from here too (x_m, z_m, roll_deg are ignored by sys.step), so the flight model of
-// Phase 5 only has to hand over its own env.
-const ENV = { tas_ms: 0, rho: 1.225, oat_c: 15, onGround: true, alt_ft: 0, hdg_deg: PARK.hdg, vs_fpm: 0, pitch_deg: 0, roll_deg: 0, x_m: PARK.pos[0], z_m: PARK.pos[1] };
+const ISA_INHG = 29.92126, RHO0 = 1.225;   // standard sea-level pressure and density (physical constants)
+// pressure altitude (ft) of a place at elevFt where the altimeter setting is qnhInHg: the inverse of indicatedAlt below (ISA)
+function pressureAlt(elevFt, qnhInHg) {
+  const q = Number(qnhInHg), e = Number(elevFt) || 0;
+  if (!(q > 0)) return e;
+  const pStatic = q * Math.pow(1 - e / 145366.45, 1 / 0.190284);
+  return 145366.45 * (1 - Math.pow(pStatic / ISA_INHG, 0.190284));
+}
+// The home airport of data/world.json: its elevation, and its altimeter setting when the world gives one (qnh_inhg). None today,
+// so a standard day: QNH = the standard altimeter setting (av.std_baro_inhg, what STD BARO sets), and the altimeters set to it read
+// the field elevation on the ramp.
+const FIELD_FT = Number(APT && APT.elev_ft) || 0;
+const FIELD_QNH = Number(APT && APT.qnh_inhg) > 0 ? Number(APT.qnh_inhg) : P.has("av.std_baro_inhg") ? Number(P.v("av.std_baro_inhg")) : ISA_INHG;
+const FIELD_PA = pressureAlt(FIELD_FT, FIELD_QNH);
+// The parked environment of sys.step: standing on the ramp of the home airport, still air, ISA at its pressure altitude (physical
+// constants, not aircraft numbers). alt_ft is the pressure altitude. The view reads the aircraft's motion and place from here too
+// (x_m, z_m, roll_deg are ignored by sys.step), so the flight model of Phase 5 only has to hand over its own env.
+const ENV = { tas_ms: 0, rho: RHO0 * isaSigma(FIELD_PA), oat_c: isaTempC(FIELD_PA), onGround: true, alt_ft: FIELD_PA, hdg_deg: PARK.hdg, vs_fpm: 0, pitch_deg: 0, roll_deg: 0,
+  x_m: PARK.pos[0], z_m: PARK.pos[1] };
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const RM = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -57,7 +77,7 @@ async function loadModes() {
 function indicatedAlt(pressureAltFt, baroInHg) {
   const b = Number(baroInHg);
   if (!(b > 0)) return pressureAltFt;
-  const pStatic = 29.92126 * Math.pow(1 - pressureAltFt / 145366.45, 1 / 0.190284);
+  const pStatic = ISA_INHG * Math.pow(1 - pressureAltFt / 145366.45, 1 / 0.190284);
   return 145366.45 * (1 - Math.pow(pStatic / b, 0.190284));
 }
 
@@ -94,7 +114,7 @@ function renderStart() {
   root.innerHTML = `<div class="fl-start" dir="rtl" lang="ar">
 ${msg}
 <div class="grid fl-cards">
-<a class="card fl-go" href="#cockpit" data-enter><h3>القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد: كل مفتاح ومقبض يعمل بوظيفته، والشاشات تتبع الأنظمة. نسختا اللوحة <bdi>2017-2022</bdi> و<bdi>2023+</bdi>.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مجاني، وبقية الأوضاع للمشتركين"}</span></a>
+<a class="card fl-go" href="#cockpit" data-enter><h3>القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشات وصفحاتها قيد البناء.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مجاني، وبقية الأوضاع للمشتركين"}</span></a>
 ${SOON.map(([t, d]) => `<div class="card fl-soon" aria-disabled="true"><h3>${esc(t)}</h3><p class="muted">${esc(d)}</p><span class="chip">قريباً</span></div>`).join("\n")}
 </div>
 <div class="toolbar"><a class="btn ghost" href="/c172/">سيسنا 172</a><a class="btn ghost" href="/c172/cockpit/">القمرة المسطّحة</a></div>
@@ -142,7 +162,7 @@ function openCockpit({ push = true } = {}) {
   app.innerHTML = `<div class="fl-bar"><button type="button" class="btn ghost fl-back" data-leave><span class="dir-icon" aria-hidden="true">←</span> رجوع</button>
 <h2 class="fl-title">القمرة</h2>
 <label class="fl-var"><span>اللوحة</span> <select data-var aria-label="نسخة اللوحة">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${v}</option>`).join("")}</select></label></div>
-<div class="fl-presets" role="group" aria-label="زاوية النظر">${PRESETS.map(([k, ar]) => `<button type="button" class="fl-pre" data-preset="${esc(k)}" aria-pressed="false">${esc(ar)}</button>`).join("")}</div>
+<div class="fl-presets" role="group" aria-label="زاوية النظر"></div>
 <div class="fl-stage" dir="ltr"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div></div>
 <div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div>`;
   document.body.append(app);
@@ -215,7 +235,11 @@ function openCockpit({ push = true } = {}) {
     } else next = ps[(i + 1) % ps.length];
     input("set", c.id, next);
   }
+  // the wheels' sheet also holds the keys mounted on them (A/P TRIM DISC, PTT, ...): data-driven, from where the keys sit (layout.js)
+  const mounted = () => ROWS.filter((c) => { try { return cockpit.layout.inVariant(c) && !!cockpit.layout.mountOf(c); } catch { return false; } }).map((c) => c.id);
+  const withMounted = (ids) => (ids.some((id) => byId.get(id) && byId.get(id).art === "yoke") ? [...new Set([...ids, ...mounted()])] : ids);
   function openSheet(ids, opener) {
+    ids = withMounted(ids);
     try { cockpit.setHighlight(ids, "select"); } catch {}
     S.sheetSel = true;
     S.ui.sheet(ids, {
@@ -250,6 +274,39 @@ function openCockpit({ push = true } = {}) {
     try { used = S.modes.onGroup(groupId, ids); } catch {}
     if (used) return;
     S.ui.feedback();
+    if (groupId === "near" && ids.length > NEAR_SHEET_MAX) {   // too many for one sheet of controls: choose first (a designated group
+      const opener = ev && ev.currentTarget;                      // it holds is one choice), then the chosen one's controls
+      const d = new Map();
+      if (ev && ev.detail > 0) try {   // a tap or a click (not a key): what is nearest the finger comes first
+        const L = hitLayer.getBoundingClientRect(), px = ev.clientX - L.left, py = ev.clientY - L.top;
+        for (const r of S.rects()) if (r.visible && ids.includes(r.id)) d.set(r.id, Math.min(d.get(r.id) ?? Infinity, Math.hypot(r.x + r.w / 2 - px, r.y + r.h / 2 - py)));
+      } catch {}
+      const members = new Map(), choices = [];
+      for (const id of ids) {
+        const g = byId.get(id) && byId.get(id).group;
+        if (g && GROUP_AR[g] && ids.filter((x) => byId.get(x) && byId.get(x).group === g).length > 1) {
+          if (!members.has(g)) { members.set(g, []); choices.push({ key: "group:" + g, name_ar: GROUP_AR[g], ids: members.get(g) }); }
+          members.get(g).push(id);
+        } else if (byId.get(id)) choices.push({ key: id, name_ar: byId.get(id).name_ar, name_en: byId.get(id).name_en, ids: [id] });
+      }
+      const dist = (ch) => Math.min(...ch.ids.map((id) => d.get(id) ?? Infinity));
+      choices.sort((a, b) => dist(a) - dist(b));
+      try { cockpit.setHighlight(ids, "select"); } catch {}
+      S.sheetSel = true;
+      S.ui.sheet(ids, { sys, title: "اختر العنصر", returnFocus: opener || null, choices,
+        onClose: () => { S.sheetSel = false; try { cockpit.setHighlight(S.selected ? [S.selected] : [], "select"); } catch {} S.dirty = true; },
+        pick: (key) => {
+          if (C !== S) return;
+          const ch = choices.find((x) => x.key === key);
+          if (!ch) return;
+          if (ch.ids.length > 1) { openSheet(ch.ids, opener); S.dirty = true; return; }
+          const id = ch.ids[0];
+          S.selected = id; try { S.modes.onTap(id); } catch {}
+          const c = byId.get(id); if (c && sheetKind(c) !== "display") openSheet([id], opener);
+          S.dirty = true;
+        } });
+      return;
+    }
     openSheet(ids, ev && ev.currentTarget);
   }
   function endHold() {
@@ -307,13 +364,34 @@ function openCockpit({ push = true } = {}) {
   const dragEnd = (e) => { if (S.drag && S.drag.id === e.pointerId) S.drag = null; };
   for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) on(stage, t, dragEnd);
 
-  // ---- bar: back, variant, presets
+  // ---- bar: back, variant, views (the rig's presets in the data's order, a derived one after its source, the halves of a split one)
   on(app.querySelector("[data-leave]"), "click", () => { if (pushed && location.hash === "#cockpit") history.back(); else leave(); });
   on(app.querySelector("[data-var]"), "change", (e) => setVariant(e.target.value));
-  const preBtns = [...app.querySelectorAll("[data-preset]")];
-  on(app.querySelector(".fl-presets"), "click", (e) => { const b = e.target.closest("[data-preset]"); if (b) { rig.setPreset(b.dataset.preset); S.ui.feedback(); } });
-  const syncPresets = () => { for (const b of preBtns) { const v = String(b.dataset.preset === rig.preset); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); } };
-  S.off.push(rig.onChange((ev) => { S.relayout = true; S.dirty = true; if (ev.phase === "start") syncPresets(); }));
+  const preBox = app.querySelector(".fl-presets");
+  let preBtns = [], preSig = "";
+  const labelOfView = (v) => {
+    const base = (CONTROLS.cameras && CONTROLS.cameras[v.name]) || VIEW_AR[v.name] || v.name;
+    return v.parts > 1 ? `${base}: ${(PART_AR[v.axis] || [])[v.part] || v.part + 1}` : base;
+  };
+  function orderedViews() {
+    const all = rig.views(), out = [], take = (f) => { for (const v of all) if (!out.includes(v) && f(v)) out.push(v); };
+    for (const [k] of PRESETS) { take((v) => v.name === k); take((v) => v.of === k); }
+    take(() => true);
+    return out;
+  }
+  function renderPresets() {
+    const vs = orderedViews(), sig = vs.map((v) => `${v.name}.${v.part}/${v.parts}`).join(" ");
+    if (sig === preSig) return;
+    preSig = sig;
+    const had = preBox.contains(document.activeElement) ? document.activeElement.dataset : null;
+    preBox.innerHTML = vs.map((v) => `<button type="button" class="fl-pre" data-preset="${esc(v.name)}" data-part="${v.part}" aria-pressed="false">${esc(labelOfView(v))}</button>`).join("");
+    preBtns = [...preBox.querySelectorAll("[data-preset]")];
+    if (had) (preBtns.find((b) => b.dataset.preset === had.preset && b.dataset.part === had.part) || preBtns.find((b) => b.dataset.preset === had.preset))?.focus({ preventScroll: true });
+  }
+  on(preBox, "click", (e) => { const b = e.target.closest("[data-preset]"); if (b) { rig.setPreset(b.dataset.preset, { part: Number(b.dataset.part) || 0 }); S.ui.feedback(); } });
+  const syncPresets = () => { for (const b of preBtns) { const v = String(b.dataset.preset === rig.preset && Number(b.dataset.part) === rig.part); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); } };
+  S.off.push(rig.onChange((ev) => { S.relayout = true; S.dirty = true; if (ev.phase === "resize") renderPresets(); if (ev.phase === "start" || ev.phase === "resize") syncPresets(); }));
+  renderPresets();
   syncPresets();
 
   // ---- size, visibility, context loss, font
@@ -349,30 +427,55 @@ function openCockpit({ push = true } = {}) {
     displays.invalidate();
     S.modes.setSys(sys); S.modes.setVariant(v);
     S.ui.update(sys);
-    if (rig.preset && rig.preset !== "focus") rig.setPreset(rig.preset, { instant: true });
+    if (rig.preset && rig.preset !== "focus") rig.setPreset(rig.preset, { instant: true, part: rig.part });
+    renderPresets(); syncPresets();
     S.relayout = true; S.dirty = true;
   }
   S.setVariant = setVariant;
 
   // ---- the frame: fixed-step systems, then the view, the displays, the cockpit, the camera, the hit buttons, the render
+  // A toast is a list of parts for ui.toast: Arabic text, and { ltr } for a Latin name (it goes into a <bdi>, as text)
   const toastOf = (ev) => {   // sim/systems.js events: { t, kind, ...fields }
     const d = ev;
     switch (ev.kind) {
-      case "ap": return d.on ? "الطيار الآلي يعمل" : "فُصل الطيار الآلي";
-      case "ap_disc": return "فُصل الطيار الآلي";
-      case "alt_trip": return "فُصل المولّد: الجهد مرتفع";
-      case "breaker": return "انسحب قاطع ALT FIELD";
-      case "stby": return d.feeding ? "البطارية الاحتياطية تغذّي الناقل الأساسي" : "عاد الناقل الأساسي إلى التغذية العادية";
-      case "annun": return d.on && d.name ? `تنبيه: ${d.name}` : "";   // the annunciation's own (Latin) name
-      default: return "";
+      case "ap": return [d.on ? "الطيار الآلي يعمل" : "فُصل الطيار الآلي"];
+      case "ap_disc": return ["فُصل الطيار الآلي"];
+      case "alt_trip": return ["فُصل المولّد: الجهد مرتفع"];
+      case "breaker": return ["انسحب قاطع ", { ltr: "ALT FIELD" }];
+      case "stby": return [d.feeding ? "البطارية الاحتياطية تغذّي الناقل الأساسي" : "توقّفت البطارية الاحتياطية عن تغذية الناقل الأساسي"];
+      default: return null;
     }
   };
+  // An annunciation that comes on is told in a toast only when a display can show it (the PFD, or the MFD in reversion), and
+  // LOW VACUUM is not told while the engine is stopped on the ground (no engine, no vacuum: on the ramp it is expected, not news).
+  // The PFD annunciation itself stays; in the air LOW VACUUM is always told.
+  const annunToast = (name) => {
+    const o = sys.out, pw = o.pwr || {};
+    if (!pw.pfd && !pw.mfd) return false;
+    if (name === "LOW VACUUM" && ENV.onGround && !(o.eng && o.eng.running)) return false;
+    return true;
+  };
+  function toasts(events) {
+    const msgs = [], names = [];
+    for (const ev of events) {
+      if (ev.kind === "annun") { if (ev.on && ev.name && !names.includes(ev.name) && annunToast(ev.name)) names.push(String(ev.name)); continue; }
+      const t = toastOf(ev);
+      if (t) msgs.push(t);
+    }
+    if (names.length) msgs.push(["تنبيه: ", ...names.flatMap((n, i) => (i ? ["، ", { ltr: n }] : [{ ltr: n }]))]);   // the annunciations' own (Latin) names
+    if (msgs.length) S.ui.toast(msgs.flatMap((m, i) => (i ? [" · ", ...m] : m)));   // all of this frame's news in one toast
+  }
   function view() {
     const o = sys.out, pw = o.pwr || {}, nav = o.nav || {};
     const sv = PAID && (S.modes.name === "sim" || S.modes.name === "fail") ? S.modes.state().simView : null;
-    const tasKt = (Number(ENV.tas_ms) || 0) / 0.514444, iasKt = tasKt * Math.sqrt((Number(ENV.rho) || 1.225) / 1.225), pa = Number(ENV.alt_ft) || 0, hdg = Number(ENV.hdg_deg) || 0;
+    // calibrated airspeed = equivalent airspeed at these speeds (the compressibility correction is under half a knot below 200 kt);
+    // the instruments show it through the static source in use and the state of the pitot (modes.js indicatedAirspeed, shared with
+    // the simulation mode)
+    const tasKt = (Number(ENV.tas_ms) || 0) / 0.514444, kcas = tasKt * Math.sqrt((Number(ENV.rho) || RHO0) / RHO0), pa = Number(ENV.alt_ft) || 0, hdg = Number(ENV.hdg_deg) || 0;
+    const iasKt = indicatedAirspeed(P, kcas, { flapsDeg: Number(o.flaps_deg) || 0, altStatic: !!o.alt_static, pitotBlocked: !!(o.fail && o.fail.pitot_blocked) });
     const sbBaro = variant === "2023+" ? nav.gi275_baro_inhg : nav.sb_baro_inhg;
-    const aiFlag = variant === "2017-2022" && !(Number(o.vac_inhg) >= P.v("vac.low"));
+    // the vacuum standby attitude indicator (2017-2022) shows its GYRO flag below the vacuum it needs (IM 7-60)
+    const aiFlag = variant === "2017-2022" && !(Number(o.vac_inhg) >= P.v("sys.gyro_flag_vac_inhg"));
     const air = sv ? { ...sv.air, aoa: 0, oat_c: ENV.oat_c }
       : { ias_kt: iasKt, tas_kt: tasKt, gs_kt: tasKt, alt_ft: indicatedAlt(pa, nav.baro_inhg), vs_fpm: Number(ENV.vs_fpm) || 0, pitch_deg: Number(ENV.pitch_deg) || 0, roll_deg: Number(ENV.roll_deg) || 0,
         hdg_deg: hdg, trk_deg: hdg, slip: 0, turn_dps: 0, aoa: 0, oat_c: ENV.oat_c };
@@ -399,7 +502,7 @@ function openCockpit({ push = true } = {}) {
     let n = 0;
     while (S.acc >= STEP && n < MAX_STEPS) { sys.step(STEP, ENV); S.acc -= STEP; S.t += STEP; n++; }
     if (n === MAX_STEPS) S.acc = Math.min(S.acc, STEP);   // a long stall is dropped, not replayed
-    for (const ev of sys.drainEvents()) { const t = toastOf(ev); if (t) S.ui.toast(t); }
+    toasts(sys.drainEvents());
     S.modes.tick(dt);
     const moving = rig.update(dt);
     const flags = displays.tick(now, view());
@@ -411,8 +514,10 @@ function openCockpit({ push = true } = {}) {
     if (n) S.ui.update(sys);
     if (S.dirty || changed || moving || Object.values(flags).some(Boolean)) render();
   }
+  S.view = view;
   S.render = () => { cockpit.update(sys.sw, sys.out, { dt: 0, held: sys.held }); render(); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }; };
   S.relayoutHits = relayoutHits;
+  S.rects = () => cockpit.screenRects(camera, w, h);
 
   if (push) { history.pushState({ flight: "cockpit" }, "", "#cockpit"); pushed = true; }
   relayoutHits();
@@ -470,11 +575,18 @@ window.__flight = {
   press(id) { const S = need(); S.sys.press(id); S.sys.release(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },
   set(id, v) { const S = need(); const r = S.sys.set(id, v); S.dirty = true; S.ui.update(S.sys); return r; },
   turn(id, n) { const S = need(); const r = S.sys.turn(id, n); S.dirty = true; S.ui.update(S.sys); return r; },
-  camera(name) { const S = need(); const ok = S.rig.setPreset(name); S.relayoutHits(); return ok; },
+  camera(name, part) { const S = need(); const ok = S.rig.setPreset(name, Number.isInteger(part) ? { part } : {}); S.relayoutHits(); return ok; },
+  views() { return need().rig.views(); },
+  // the projected rects of the elements at the current camera (cockpit.screenRects): [{ id, x, y, w, h, visible, copy }] in CSS px of
+  // the hit layer, the rects the hit buttons are planned from
+  rects() { return need().rects(); },
   focus(ids) { const S = need(); const ok = S.rig.focus(Array.isArray(ids) ? ids : [ids]); S.relayoutHits(); return ok; },
   mode(name) { const S = need(); S.modes.set(name); return S.modes.name; },
   variant(v) { const S = need(); S.setVariant(v); return variant; },
   render() { return need().render(); },
+  // the view snapshot handed to the displays this frame (docs/flight-contract.md «The view snapshot»), and the parked environment
+  view() { return need().view(); },
+  get env() { return { ...ENV }; },
   hits() {
     if (!C) return [];
     C.relayoutHits();
@@ -483,7 +595,7 @@ window.__flight = {
   state() {
     const S = C;
     if (!S) return { screen: "start", variant, paid: PAID, lastLeave };
-    return { screen: "cockpit", variant, paid: PAID, preset: S.rig.preset, mode: S.modes.state(), memory: S.mem(), memStart: S.memStart,
+    return { screen: "cockpit", variant, paid: PAID, preset: S.rig.preset, part: S.rig.part, mode: S.modes.state(), memory: S.mem(), memStart: S.memStart,
       calls: S.renderer.info.render.calls, frames: S.frames, card: S.ui.cardId, sheet: S.ui.sheetIds, highlights: S.cockpit.highlights() };
   },
 };

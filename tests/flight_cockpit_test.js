@@ -7,7 +7,13 @@
 //   - spring positions (START, TEST, RESET) by a long press on the hit button; a knob turned by a vertical drag; a head look by a
 //     drag on empty space
 //   - every hit button and every control of every sheet opened is at least 44x44 CSS px
-//   - renderer.info.render.calls <= 100 at every camera preset (a screenshot of each preset at each size)
+//   - every view the bar offers (the presets of the data, the derived "yoke" view, the halves of a preset split on a narrow screen):
+//     renderer.info.render.calls <= 100, a screenshot, and a tap at the projected centre of every visible element (elementFromPoint)
+//     lands on a hit button that holds that element (its own, or a group/chooser that lists it), never a neighbour's
+//   - no operable element needs the test-only __flight.focus: each has a hit button at a view of its own camera (or a view derived
+//     from it), and the tests below reach it there; a chooser (a big ad hoc group) is gone through like a user would
+//   - the keys on the wheel: PTT, A/P TRIM DISC and the hand microphone are held from their hit button, and PTT and A/P TRIM DISC
+//     from the yokes' sheet as well
 //   - 2017-2022: the standby instruments and their knob, the variant saved under "birjis-ck-var", the systems kept across the switch
 //   - leaving the cockpit gives renderer.info.memory (geometries, textures, programs) back to its starting numbers
 //   - no console error and no page error anywhere
@@ -20,7 +26,7 @@ let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/li
 const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
 const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-flight-shots');
 const CONTROLS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cockpit-controls.json'), 'utf8'));
-const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), PRESETS = Object.keys(CONTROLS.cameras);
+const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c]));
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 // a subscriber of section 1 (no address anywhere: the header chip only shows the part of "email" before an @)
 const PAID_ME = { user: { email: 'pilot', ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } }, config: {} };
@@ -80,11 +86,18 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   async function closeAll(pg) {
     for (let i = 0; i < 4; i++) { const s = await st(pg); if (!s.sheet && !s.card) return; await pg.keyboard.press('Escape'); await pg.waitForTimeout(60); }
   }
-  async function preset(pg, name) {
-    await pg.click(`.fl-presets [data-preset="${name}"]`);
-    await pg.waitForFunction((n) => window.__flight.rig.preset === n && !window.__flight.rig.moving, name, { timeout: 5000 });
+  // the views of the bar: [{ preset, part, parts, of, label }] (a preset split on a narrow screen has one button per part)
+  const views = (pg) => pg.evaluate(() => { const meta = window.__flight.views(); return [...document.querySelectorAll('.fl-presets [data-preset]')].map((e) => {
+    const m = meta.find((v) => v.name === e.dataset.preset && v.part === +e.dataset.part) || {}; return { preset: e.dataset.preset, part: +e.dataset.part, parts: m.parts || 1, of: m.of || null, label: e.textContent.trim() }; }); });
+  const viewName = (v) => v.preset + (v.parts > 1 ? `-${v.part}` : '');
+  async function view(pg, v) {
+    await pg.click(`.fl-presets [data-preset="${v.preset}"][data-part="${v.part}"]`);
+    await pg.waitForFunction((v) => window.__flight.rig.preset === v.preset && window.__flight.rig.part === v.part && !window.__flight.rig.moving, v, { timeout: 5000 });
     await pg.waitForTimeout(80);   // one frame: the hit buttons follow the camera
   }
+  const preset = (pg, name) => view(pg, { preset: name, part: 0 });
+  // the views where element c is looked for: its camera's own (every part), then the views derived from it ("yoke" of "eye")
+  const viewsOf = async (pg, c) => { const vs = await views(pg); return [...vs.filter((v) => v.preset === c.camera), ...vs.filter((v) => v.of && v.of === c.camera)]; };
   // a point of the hit button of `id` that no other button covers: [{ x, y, kind, ids }] (one per button, the clickable ones)
   const targets = (pg, id) => pg.evaluate((id) => {
     window.__flight.hits();   // lays the buttons out for the current camera
@@ -99,11 +112,29 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     }
     return out;
   }, id);
-  async function findTarget(pg, c) {
-    if (c.camera) await preset(pg, c.camera);
-    let t = await targets(pg, c.id);
-    if (!t.length) { await pg.evaluate((id) => window.__flight.focus([id]), c.id); await pg.waitForTimeout(80); t = await targets(pg, c.id); }
-    return t[0] || null;
+  // a hit button of c at one of its views, as a user finds it (no __flight.focus): { x, y, kind, ids, view } or null.
+  // one: only a one-element button; prefer: a one-element button if any view has it, else any
+  async function findTarget(pg, c, opt = {}) {
+    let any = null;
+    for (const v of await viewsOf(pg, c)) {
+      await view(pg, v);
+      const t = await targets(pg, c.id);
+      const one = t.find((x) => x.kind === 'one');
+      if (one) return { ...one, view: v };
+      if (t.length && !any && !opt.one) { any = { ...t[0], view: v }; if (!opt.prefer) return any; }
+    }
+    if (any) await view(pg, any.view);
+    return any;
+  }
+  // after a tap on a group target: a big ad hoc group opens a chooser first (one choice per element, a designated group as one
+  // choice); pick the one that holds c, like a user. Returns true when there was a chooser.
+  async function throughChooser(pg, c) {
+    if (!(await pg.locator('.fl-sheet .fl-pick').count())) return false;
+    let loc = pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"] .fl-pick`);
+    if (!(await loc.count()) && c.group) loc = pg.locator(`.fl-sheet .fl-sec[data-id="group:${c.group}"] .fl-pick`);
+    if (!(await loc.count())) return true;
+    await loc.first().scrollIntoViewIfNeeded(); await loc.first().click(); await pg.waitForTimeout(80);
+    return true;
   }
   const tap = async (pg, o, p) => { if (o.touch) await pg.touchscreen.tap(p.x, p.y); else await pg.mouse.click(p.x, p.y); await pg.waitForTimeout(60); };
   // the controls of the open sheet smaller than 44x44
@@ -122,11 +153,12 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     await closeAll(pg);
     const key = c.state_key, kind = kindOf(c);
     const t = await findTarget(pg, c);
-    if (!t) return 'no hit button reachable';
+    if (!t) return 'no hit button at the views of its camera';
     const before = await sw(pg, key);
     await tap(pg, o, t);
+    if (t.kind !== 'one') await throughChooser(pg, c);
     const s = await st(pg);
-    let sheetOpen = !!(s.sheet && s.sheet.includes(c.id));
+    let sheetOpen = !!(s.sheet && s.sheet.includes(c.id)) && (await pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"]`).count()) > 0;
     if (t.kind === 'one') {
       if (kind === 'positions' || kind === 'press') {
         const after = await sw(pg, key);
@@ -201,18 +233,42 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       canvas: getComputedStyle(document.querySelector('.fl-canvas')).direction, scrollX: document.documentElement.scrollWidth > innerWidth, inert: document.querySelector('main').inert && document.querySelector('header.top').inert }));
     ok(dirs.app === 'rtl' && dirs.stage === 'ltr' && dirs.hits === 'ltr' && dirs.canvas === 'ltr' && !dirs.scrollX && dirs.inert, `${tag} cockpit: the UI is RTL, the scene and the hit layer LTR, no sideways scroll, the page behind inert ${JSON.stringify(dirs)}`);
 
-    // ---- every preset: hit sizes, draw calls, a screenshot
-    for (const p of PRESETS) {
-      await preset(pg, p);
+    // ---- every view of the bar: hit sizes, draw calls, a screenshot, and a tap at the centre of every visible element
+    const VIEWS = await views(pg), reachAt = {};
+    for (const v of VIEWS) {
+      const p = viewName(v);
+      await closeAll(pg);
+      await view(pg, v);
       const calls = (await pg.evaluate('window.__flight.render()')).calls;
       const small = await pg.evaluate(() => window.__flight.hits().filter((h) => h.width < 43.5 || h.height < 43.5).map((h) => `${h.ids.join(',')} ${Math.round(h.width)}x${Math.round(h.height)}`));
       const n = await pg.evaluate(() => window.__flight.hits().length);
-      ok(calls > 0 && calls <= 100, `${tag} preset ${p}: ${calls} draw calls (<= 100)`);
-      ok(n > 0 && !small.length, `${tag} preset ${p}: ${n} hit buttons, all at least 44x44 ${small.slice(0, 5).join(' ')}`);
+      ok(calls > 0 && calls <= 100, `${tag} view ${p}: ${calls} draw calls (<= 100)`);
+      ok(n > 0 && !small.length, `${tag} view ${p}: ${n} hit buttons, all at least 44x44 ${small.slice(0, 5).join(' ')}`);
+      const efp = await pg.evaluate(() => {
+        window.__flight.hits();
+        const L = document.querySelector('.fl-hitlayer').getBoundingClientRect(), bad = [];
+        let n = 0;
+        for (const r of window.__flight.rects()) {
+          if (!r.visible) continue;
+          const x = L.left + r.x + r.w / 2, y = L.top + r.y + r.h / 2;
+          if (x < L.left + 1 || y < L.top + 1 || x > L.right - 1 || y > L.bottom - 1) continue;   // its centre is off screen
+          n++;
+          const el = document.elementFromPoint(x, y), hb = el && el.closest('.fl-hit');
+          if (!hb || !hb.dataset.ids.split(' ').includes(r.id)) bad.push(`${r.id} -> ${hb ? hb.dataset.ids.split(' ').slice(0, 3).join(',') : el ? (el.className || el.tagName) : 'nothing'}`);
+        }
+        return { n, bad };
+      });
+      ok(efp.n > 0 && !efp.bad.length, `${tag} view ${p}: a tap at the centre of each of its ${efp.n} visible elements lands on a button that holds it ${efp.bad.slice(0, 6).join('; ')}`);
+      reachAt[p] = await pg.evaluate(() => window.__flight.hits().flatMap((h) => h.ids));
       await pg.waitForTimeout(150);
       await pg.screenshot({ path: path.join(SHOTS, `${tag}-${p}.png`) });
-      const pressed = await pg.evaluate(() => [...document.querySelectorAll('.fl-presets [aria-pressed="true"]')].map((b) => b.dataset.preset));
-      ok(same(pressed, [p]), `${tag} preset ${p}: its button is the pressed one`);
+      const pressed = await pg.evaluate(() => [...document.querySelectorAll('.fl-presets [aria-pressed="true"]')].map((b) => `${b.dataset.preset}/${b.dataset.part}`));
+      ok(same(pressed, [`${v.preset}/${v.part}`]), `${tag} view ${p}: its button is the pressed one ${JSON.stringify(pressed)}`);
+    }
+    {   // no operable element needs __flight.focus: each has a hit button at a view of its own camera, or at one derived from it
+      const need = ROWS.filter((c) => operable(c) && (!c.variant || c.variant === '2023+'))
+        .filter((c) => !VIEWS.filter((v) => v.preset === c.camera || v.of === c.camera).some((v) => (reachAt[viewName(v)] || []).includes(c.id))).map((c) => `${c.id}@${c.camera}`);
+      ok(!need.length, `${tag} 2023+: no operable element needs __flight.focus (${need.length}: ${need.join(' ')}); views ${VIEWS.map((v) => `${viewName(v)} «${v.label}»`).join(', ')}`);
     }
 
     // ---- every operable element of 2023+, through the cockpit
@@ -229,12 +285,38 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     ok(!bad.length, `${tag} 2023+: ${done} of ${vr('2023+').length} operable elements acted on through their hit button or sheet ${bad.slice(0, 8).join('; ')}`);
     ok(!smalls.length, `${tag} 2023+: every control of every sheet opened is at least 44x44 ${smalls.slice(0, 6).join('; ')}`);
 
+    // A gesture on a hit button (a long press, a drag, a hold) needs the element's own button. Where the element shares a group
+    // button at every view of its camera at this size (its neighbours are too close to it there), the user makes the same
+    // gesture on its row of the sheet that the group button opens (the picker that lists it): checked that way, and counted.
+    const viaSheet = [];
+    async function openSheetOf(pg, c) {
+      await closeAll(pg);
+      const t = await findTarget(pg, c);
+      if (!t) return false;
+      await tap(pg, o, t);
+      if (t.kind !== 'one') await throughChooser(pg, c);
+      return (await pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"]`).count()) > 0;
+    }
+    async function pressOn(pg, loc, ms) {
+      await loc.scrollIntoViewIfNeeded(); const r = await loc.boundingBox();
+      await pg.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await pg.mouse.down(); await pg.waitForTimeout(ms);
+    }
     // ---- spring positions by a long press on the hit button (the switch springs back when let go)
     for (const id of ['stby_batt', 'elt', 'ignition']) {
       const c = byId.get(id), spring = Object.keys(c.momentary_to)[0], back = c.momentary_to[spring];
       await closeAll(pg);
-      const t = await findTarget(pg, c);
-      if (!t || t.kind !== 'one') { ok(false, `${tag} long press ${id}: no single hit button`); continue; }
+      const t = await findTarget(pg, c, { one: true });
+      if (!t) {
+        const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-pos .fl-big`, { hasText: spring });
+        if (!open || !(await loc.count())) { ok(false, `${tag} long press ${id}: no single hit button, and no ${spring} button in a sheet`); continue; }
+        await pressOn(pg, loc.first(), 400);
+        const held = await sw(pg, c.state_key);
+        await pg.mouse.up(); await pg.waitForTimeout(120);
+        const rel = await sw(pg, c.state_key);
+        viaSheet.push(`long press ${id}`);
+        ok(held === spring && rel === back, `${tag} long press ${id} (it shares a group button at this size: on its sheet's ${spring} button): ${held} while held, ${rel} when let go (want ${spring} then ${back})`);
+        continue;
+      }
       await pg.mouse.move(t.x, t.y); await pg.mouse.down(); await pg.waitForTimeout(800);
       const held = await sw(pg, c.state_key);
       await pg.mouse.up(); await pg.waitForTimeout(120);
@@ -244,10 +326,18 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     // ---- a knob turned by a vertical drag (up = more)
     {
       await closeAll(pg);
-      const c = byId.get('trim'), t = await findTarget(pg, c), before = await sw(pg, 'ctl.trim');
-      if (t) { await pg.mouse.move(t.x, t.y); await pg.mouse.down(); for (let i = 1; i <= 6; i++) { await pg.mouse.move(t.x, t.y - i * 10); await pg.waitForTimeout(16); } await pg.mouse.up(); await pg.waitForTimeout(100); }
-      const after = await sw(pg, 'ctl.trim'), s = await st(pg);
-      ok(t && after > before && !s.sheet, `${tag} trim wheel: a drag up turns it (${before} -> ${after}) and opens no sheet`);
+      const c = byId.get('trim'), t = await findTarget(pg, c, { one: true }), before = await sw(pg, 'ctl.trim');
+      if (t) {
+        await pg.mouse.move(t.x, t.y); await pg.mouse.down(); for (let i = 1; i <= 6; i++) { await pg.mouse.move(t.x, t.y - i * 10); await pg.waitForTimeout(16); } await pg.mouse.up(); await pg.waitForTimeout(100);
+        const after = await sw(pg, 'ctl.trim'), s = await st(pg);
+        ok(after > before && !s.sheet, `${tag} trim wheel: a drag up turns it (${before} -> ${after}) and opens no sheet`);
+      } else {
+        const open = await openSheetOf(pg, c), b0 = await sw(pg, 'ctl.trim');
+        if (open) await sheetClick(pg, 'trim', '.fl-step', 1);
+        const after = await sw(pg, 'ctl.trim');
+        viaSheet.push('trim drag');
+        ok(open && after > b0, `${tag} trim wheel (it shares a group button at this size: its sheet's + step) ${b0} -> ${after}`);
+      }
     }
     // ---- head look: a drag on empty space
     {
@@ -260,6 +350,48 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       ok(pt && !same(l0, l1) && !s.card && !s.sheet, `${tag} head look: a drag on empty space turns the head ${JSON.stringify(l0)} -> ${JSON.stringify(l1)} and activates nothing`);
     }
 
+    // ---- the keys on the wheel and the hand microphone: held from their own hit button (the yoke view, a near view of the wheels)
+    for (const id of ['ptt', 'ap_disc', 'hand_mic']) {
+      await closeAll(pg);
+      const c = byId.get(id), t = await findTarget(pg, c, { one: true });
+      if (!t) {
+        const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-press`);
+        if (!open || !(await loc.count())) { ok(false, `${tag} hold ${id}: no single hit button, and no hold button in a sheet`); continue; }
+        await pressOn(pg, loc.first(), 300);
+        const held = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
+        await pg.mouse.up(); await pg.waitForTimeout(120);
+        const rel = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
+        viaSheet.push(`hold ${id}`);
+        ok(held && !rel, `${tag} hold ${id} (it shares a group button at this size: its sheet's hold button): held while pressed (${held}), let go after (${!rel})`);
+        continue;
+      }
+      await pg.mouse.move(t.x, t.y); await pg.mouse.down(); await pg.waitForTimeout(300);
+      const held = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
+      await pg.mouse.up(); await pg.waitForTimeout(120);
+      const rel = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
+      ok(held && !rel, `${tag} hold ${id} from its hit button at view ${viewName(t.view)}: held while pressed (${held}), let go after (${!rel})`);
+    }
+    console.log(`note ${tag}: gestures made on a sheet because the element shares a group button at every view of its camera here: ${viaSheet.length ? viaSheet.join(', ') : 'none'}`);
+    // ---- and from the yokes' sheet: PTT and A/P TRIM DISC have their own hold buttons there
+    {
+      await closeAll(pg);
+      const y = byId.get('yoke'), t = await findTarget(pg, y);
+      if (t) { await tap(pg, o, t); if (t.kind !== 'one') await throughChooser(pg, y); }
+      const s = await st(pg), res = [];
+      for (const id of ['ap_disc', 'ptt']) {
+        const loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-press`);
+        if (!(await loc.count())) { res.push(`${id}: not in the sheet`); continue; }
+        await loc.scrollIntoViewIfNeeded(); const r = await loc.boundingBox();
+        await pg.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await pg.mouse.down(); await pg.waitForTimeout(200);
+        const held = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get(id).state_key);
+        await pg.mouse.up(); await pg.waitForTimeout(100);
+        const rel = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get(id).state_key);
+        if (!held || rel) res.push(`${id}: held ${held}, after ${rel}`);
+      }
+      ok(t && s.sheet && s.sheet.includes('yoke') && !res.length, `${tag} the yokes' sheet holds A/P TRIM DISC and PTT, each held while pressed ${JSON.stringify(s.sheet)} ${res.join('; ')}`);
+      await closeAll(pg);
+    }
+
     // ---- 2017-2022: the standby instruments, their knob, the variant saved, the systems kept
     {
       await closeAll(pg);
@@ -269,15 +401,19 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const s = await st(pg), saved = await pg.evaluate(() => localStorage.getItem('birjis-ck-var'));
       const kept = await pg.evaluate(() => ({ bat: window.__flight.sys.sw['elec.bat'], sel: window.__flight.sys.sw['fuel.selector'], trim: window.__flight.sys.sw['ctl.trim'] }));
       ok(s.variant === '2017-2022' && saved === '2017-2022' && s.mode.variant === '2017-2022' && same(keep, kept), `${tag} 2017-2022: switched, saved under birjis-ck-var, switches kept ${JSON.stringify(kept)}`);
-      const ids = new Set();   // every element with a hit button at some preset (a phone held upright zooms in: the head look pans)
-      for (const p of PRESETS) { await preset(pg, p); for (const i of await pg.evaluate(() => window.__flight.hits().flatMap((h) => h.ids))) ids.add(i); }
+      const ids = new Set();   // every element with a hit button at some view
+      for (const v of await views(pg)) { await view(pg, v); for (const i of await pg.evaluate(() => window.__flight.hits().flatMap((h) => h.ids))) ids.add(i); }
       const sbReach = [];
       for (const id of ['sb_asi', 'sb_ai', 'sb_alt', 'sb_alt_baro']) if (ids.has(id) || (await findTarget(pg, byId.get(id)))) sbReach.push(id);
       const gi = await pg.evaluate(() => window.__flight.focus(['gi275', 'gi275_knob']));
       ok(sbReach.length === 4 && !ids.has('gi275') && !ids.has('gi275_knob') && gi === false, `${tag} 2017-2022: the three standby dials and their knob have hit buttons (${sbReach.join(' ')}), the GI 275 none`);
       const bad2 = [], smalls2 = [];
       for (const c of vr('2017-2022').filter((c) => c.variant === '2017-2022')) { const why = await activate(pg, o, c, smalls2); if (why) bad2.push(`${c.id} (${why})`); }
-      for (const id of ['sb_asi', 'sb_ai', 'sb_alt']) { await closeAll(pg); const t = await findTarget(pg, byId.get(id)); if (t) await tap(pg, o, t); const cs = await st(pg); if (cs.card !== id) bad2.push(`${id} (no card)`); }
+      for (const id of ['sb_asi', 'sb_ai', 'sb_alt']) {   // a dial's own button shows its card; a group button that holds it lists it
+        await closeAll(pg); const t = await findTarget(pg, byId.get(id), { prefer: true }); if (t) await tap(pg, o, t);
+        const cs = await st(pg);
+        if (!t || (t.kind === 'one' ? cs.card !== id : !(cs.sheet && cs.sheet.includes(id)))) bad2.push(`${id} (${t ? t.kind : 'no button'}: card ${cs.card}, sheet ${JSON.stringify(cs.sheet)})`);
+      }
       await closeAll(pg);
       ok(!bad2.length && !smalls2.length, `${tag} 2017-2022: sb_alt_baro turns nav.sb_baro from its sheet, the dials show their cards ${bad2.join('; ')} ${smalls2.join('; ')}`);
       const drawn = await pg.evaluate(() => { const st = window.__flight.cockpit.stats(); return st.meshes; });
@@ -324,6 +460,10 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     await pp.click('.fl-mtabs [data-m="quiz"]'); await pp.waitForTimeout(100);
     const q = await pp.evaluate(() => ({ s: window.__flight.state().mode.quiz, h: (document.querySelector('.fl-modebox h3') || {}).textContent || '' }));
     ok(q.s && q.s.ids.length === 10 && /أين/.test(q.h), `subscriber quiz: 10 questions («${q.h}»)`);
+    {   // the mode box writes classes, never style attributes (flight.css styles them)
+      const qs = await pp.evaluate(() => { const e = document.querySelector('.fl-modebox .fl-qz-en'); return { styled: document.querySelectorAll('.fl-modebox [style]').length, en: !!e, align: e ? getComputedStyle(e).textAlign : '' }; });
+      ok(!qs.styled && qs.en && qs.align === 'end', `subscriber quiz: no style attribute in the mode box, the English name aligned by .fl-qz-en ${JSON.stringify(qs)}`);
+    }
     // answer the first question with a real tap on the right element
     {
       const need = q.s.ids[0], el = ROWS.find((c) => c.hotspot === need && (!c.variant || c.variant === '2023+'));
@@ -339,16 +479,33 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const ck = await pp.evaluate(() => ({ s: window.__flight.state().mode.check, step: (document.querySelector('.fl-ckstep') || {}).textContent || '', lit: window.__flight.cockpit.highlights().step }));
     ok(ck.s && ck.s.n === 3 && ck.s.ids.length > 0 && /خطوة تجريبية 1/.test(ck.step) && same(ck.lit, ck.s.ids), `subscriber checklist: the stub's steps, the step's elements lit ${JSON.stringify(ck.s)}`);
     {
-      const c = byId.get(ck.s.ids[0]), t = await findTarget(pp, c);
-      if (t) await tap(pp, o, t);
+      const cs = await pp.evaluate(() => { const e = document.querySelector('.fl-modebox .callout.fl-flush'); return { styled: document.querySelectorAll('.fl-modebox [style]').length, flush: e ? getComputedStyle(e).marginBlockStart : null }; });
+      ok(!cs.styled && cs.flush === '0px', `subscriber checklist: no style attribute in the mode box, the notice's top margin 0 from .fl-flush ${JSON.stringify(cs)}`);
+    }
+    {
+      // like a user: its hit button, or the sheet of the group button that holds it
+      const c = byId.get(ck.s.ids[0]), why = await activate(pp, o, c, []);
       await pp.waitForTimeout(150);
       const s2 = await pp.evaluate(() => window.__flight.state().mode.check);
-      ok(t && s2.done.includes(0), `subscriber checklist: operating ${c.id} from its hit button ticks the step ${JSON.stringify(s2.done)}`);
+      ok(!why && s2.done.includes(0), `subscriber checklist: operating ${c.id} from its hit button (or its group's sheet) ticks the step ${JSON.stringify(s2.done)} ${why}`);
     }
     await closeAll(pp);
     await pp.click('.fl-mtabs [data-m="sim"]'); await pp.waitForTimeout(200);
     const sim = await pp.evaluate(() => ({ sv: window.__flight.state().mode.simView, sliders: document.querySelectorAll('.fl-modebox .sims input[type=range]').length }));
     ok(sim.sv && sim.sv.source === 'sim' && sim.sliders === 6, `subscriber simulation: the sliders and the simulated view ${JSON.stringify(sim.sv && sim.sv.air)}`);
+    {   // the simulated airspeed goes through the same indicated-airspeed function as the explore view: the alternate static
+        // source's table while ALT STATIC AIR is ON, 0 with the pitot blocked; the displays get it
+      const r = await pp.evaluate(() => {
+        const F = window.__flight, P = F.P, sv = () => F.state().mode.simView, flaps = Number(F.sys.out.flaps_deg) || 0;
+        const ias0 = sv().air.ias_kt, slider = Number(document.querySelector('.fl-modebox input[data-k="ias"]').value);
+        F.set('alt_static', 'ON'); const alt = sv(), want = P.kiasFromKcas(P.kcasFromKias(slider, flaps, false), flaps, true);
+        F.sys.fail('pitot_blocked', true); const blk = sv(), shown = F.view();
+        F.sys.fail('pitot_blocked', false); F.set('alt_static', 'OFF');
+        return { slider, ias0, alt: alt.air.ias_kt, sbAlt: alt.sb.ias_kt, applied: alt.altStaticApplied, want, blk: blk.air.ias_kt, sbBlk: blk.sb.ias_kt, shown: shown.air.ias_kt };
+      });
+      ok(Math.abs(r.ias0 - r.slider) < 1e-6 && Math.abs(r.alt - r.want) < 1e-6 && r.alt !== r.slider && r.sbAlt === r.alt && r.applied && r.blk === 0 && r.sbBlk === 0 && r.shown === 0,
+        `subscriber simulation: IAS ${r.slider} kt; ALT STATIC ON -> ${r.alt && r.alt.toFixed(2)} kt (table ${r.want && r.want.toFixed(2)}); pitot blocked -> ${r.blk} on the PFD and the standby, the displays get ${r.shown}`);
+    }
     await pp.click('.fl-mtabs [data-m="fail"]'); await pp.waitForTimeout(200);
     await pp.click('.fl-modebox [data-f="backup"]'); await pp.waitForTimeout(150);
     const fl = await pp.evaluate(() => ({ f: window.__flight.state().mode.fail, sw: window.__flight.sys.sw['disp.backup'], pressed: document.querySelector('.fl-modebox [data-f="backup"]').getAttribute('aria-pressed') }));
@@ -371,6 +528,55 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     }
     ok(!pp._errs.length, `subscriber modes: no console or page error ${pp._errs.slice(0, 3).join(' | ')}`);
     await pp.context().close();
+  }
+
+  // ---- page details (1280x800, a visitor): the honest start card, the altimeters at the field elevation, the airspeed at a stop,
+  // the toasts (Latin names in <bdi>, LOW VACUUM not told on the ramp with the engine stopped), the GYRO flag of the vacuum standby AI
+  {
+    const o = SIZES[2];
+    const pd = await open({ ...o, paid: false });
+    const card = await pd.evaluate(() => (document.querySelector('[data-enter] p') || {}).textContent || '');
+    ok(/قيد البناء/.test(card) && !/كل مفتاح/.test(card), `start card: says what works and that the display keys are being built («${card}»)`);
+    await pd.click('[data-enter]'); await pd.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    const elev = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world.json'), 'utf8')).airports[0].elev_ft;
+    const alt = await pd.evaluate(() => { const v = window.__flight.view(), e = window.__flight.env; return { env: e.alt_ft, oat: e.oat_c, rho: e.rho, pfd: v.air.alt_ft, sb: v.sb.alt_ft, baro: v.nav.baro_inhg, sbBaro: window.__flight.state().variant === '2023+' ? v.nav.gi275_baro_inhg : v.nav.sb_baro_inhg, ias: v.air.ias_kt, sbIas: v.sb.ias_kt }; });
+    // a standard day: QNH 29.92 (the standard setting) puts the pressure altitude 1.2 ft above the field (29.92 vs 29.92126 inHg)
+    ok(Math.abs(alt.env - elev) < 2 && Math.abs(alt.pfd - elev) < 0.5 && Math.abs(alt.sb - elev) < 0.5 && alt.oat < 15 && alt.rho < 1.225,
+      `ramp: the altimeters (PFD ${alt.pfd.toFixed(1)}, standby ${alt.sb.toFixed(1)} ft at ${alt.baro}/${alt.sbBaro} inHg) read the field elevation ${elev} ft of data/world.json; pressure altitude ${alt.env.toFixed(1)} ft, ISA there (${alt.oat.toFixed(2)} °C, ${alt.rho.toFixed(4)} kg/m3)`);
+    ok(alt.ias === 0 && alt.sbIas === 0, `ramp: the airspeed reads 0 at a stop, not the calibration table's low-speed offset (PFD ${alt.ias}, standby ${alt.sbIas})`);
+    // a MutationObserver keeps every toast shown: its text and its <bdi> parts
+    await pd.evaluate(() => { window.__toasts = []; const t = document.querySelector('.fl-toast'); new MutationObserver(() => { if (t.textContent) window.__toasts.push({ text: t.textContent, bdi: [...t.querySelectorAll('bdi')].map((b) => ({ t: b.textContent, dir: b.dir })), html: t.innerHTML }); }).observe(t, { childList: true, subtree: true, characterData: true }); });
+    await pd.evaluate(() => { window.__flight.set('master_bat', 'ON'); }); await pd.waitForTimeout(300);
+    await pd.evaluate(() => { window.__flight.set('stby_batt', 'ARM'); }); await pd.waitForTimeout(300);
+    await pd.evaluate(() => { window.__flight.set('master_bat', 'OFF'); }); await pd.waitForTimeout(400);
+    const t1 = await pd.evaluate(() => window.__toasts.slice());
+    const last = t1[t1.length - 1] || { text: '', bdi: [] }, names = last.bdi.map((b) => b.t);
+    ok(/تنبيه/.test(last.text) && names.includes('LOW VOLTS') && names.includes('STBY BAT') && last.bdi.every((b) => b.dir === 'ltr') && /تغذّي/.test(last.text),
+      `toast: the standby battery's news and the annunciations in one toast, each Latin name in its own <bdi dir="ltr"> («${last.text}», ${JSON.stringify(last.bdi)})`);
+    await pd.evaluate(() => { window.__flight.set('stby_batt', 'OFF'); }); await pd.waitForTimeout(300);
+    // 2017-2022 on the ramp, the engine stopped: the GYRO flag shows (vacuum 0)
+    await pd.selectOption('.fl-bar [data-var]', '2017-2022'); await pd.waitForTimeout(200);
+    const fl = await pd.evaluate(() => { const v = window.__flight.view(); return { flag: v.sb.aiFlag, vac: v.vac_inhg, at: window.__flight.P.v('sys.gyro_flag_vac_inhg') }; });
+    ok(fl.flag === true && fl.vac < fl.at, `2017-2022 engine stopped: the vacuum standby AI shows its GYRO flag (vacuum ${fl.vac} < ${fl.at} in.hg)`);
+    // a running engine (the same sim code in Node, its state restored here), then the mixture to cut-off on the ramp
+    const { pathToFileURL } = require('url');
+    const { makeParams } = await import(pathToFileURL(path.join(ROOT, 'sim/params.js')).href);
+    const { createSystems } = await import(pathToFileURL(path.join(ROOT, 'sim/systems.js')).href);
+    const VALUES = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/c172s-training-values.json'), 'utf8'));
+    const env = await pd.evaluate(() => window.__flight.env);
+    const ns = createSystems(makeParams(VALUES), { controls: CONTROLS, variant: '2017-2022', seed: 1, start: 'running' });
+    for (let i = 0; i < 240; i++) ns.step(1 / 120, env);
+    ns.set('throttle', 0); for (let i = 0; i < 120 * 4; i++) ns.step(1 / 120, env);
+    const run = await pd.evaluate((snap) => { window.__flight.sys.restore(snap); window.__toasts.length = 0; const o = window.__flight.sys.out; return { running: o.eng.running, vac: o.vac_inhg, pfd: o.pwr.pfd, flag: window.__flight.view().sb.aiFlag }; }, ns.serialize());
+    ok(run.running && run.pfd && run.vac >= 3.5 && run.flag === false, `2017-2022 engine running at idle: vacuum ${run.vac && run.vac.toFixed(2)} in.hg, no GYRO flag ${JSON.stringify(run)}`);
+    await pd.evaluate(() => { window.__flight.set('mixture', 0); });
+    await pd.waitForFunction(() => window.__flight.sys.out.annun.includes('OIL PRESSURE'), null, { timeout: 20000 });
+    await pd.waitForTimeout(200);
+    const t2 = await pd.evaluate(() => ({ toasts: window.__toasts.map((x) => x.text), annun: window.__flight.view().annun, running: window.__flight.sys.out.eng.running, flag: window.__flight.view().sb.aiFlag }));
+    ok(!t2.running && t2.annun.includes('LOW VACUUM') && t2.flag && t2.toasts.some((x) => /OIL PRESSURE/.test(x)) && !t2.toasts.some((x) => /LOW VACUUM/.test(x)),
+      `ramp shutdown: LOW VACUUM stays on the PFD and the GYRO flag shows, but no toast tells it (toasts ${JSON.stringify(t2.toasts)}, annunciations ${JSON.stringify(t2.annun)})`);
+    ok(!pd._errs.length, `page details: no console or page error ${pd._errs.slice(0, 3).join(' | ')}`);
+    await pd.context().close();
   }
 
   // ---- no WebGL: a message with the flat cockpit's link, no error

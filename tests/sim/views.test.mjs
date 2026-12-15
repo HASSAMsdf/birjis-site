@@ -1,0 +1,110 @@
+// node --test tests/sim/ : the camera views of the live cockpit without a browser (site/v2/flight/layout.js presets() and
+// camera.js createCameraRig): the derived near view of the wheels, and a preset split into parts (up to four, any aspect) only where
+// fitting it whole puts its controls closer than a 44 px tap target. three.js is used for its maths only (no renderer).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { makeParams } from "../../sim/params.js";
+import { createLayout } from "../../site/v2/flight/layout.js";
+import { createCameraRig } from "../../site/v2/flight/camera.js";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
+const P = makeParams(J("data/c172s-training-values.json"));
+const CONTROLS = J("data/cockpit-controls.json");
+const rigAt = (L, w, h, o = {}) => createCameraRig(new THREE.PerspectiveCamera(55, w / h, 0.01, 100), L, { viewport: { w, h }, reducedMotion: true, ...o });
+// the stage of the test sizes (the window minus the bar and the modes panel), a small phone (360x800) and a big screen
+const PORTRAIT = [390, 497], LANDSCAPE = [844, 250], DESKTOP = [1280, 560], SMALL = [360, 413], BIG = [1580, 1080];
+const MAX_PARTS = 4;
+// where a part lies: the mean of its path's cuts on each axis (0 = left/top, 1 = right/bottom), for the order checks
+const posOf = (path, ax) => { let lo = 0, hi = 1; for (const [a, k] of path) if (a === ax) { const m = (lo + hi) / 2; if (k) lo = m; else hi = m; } return (lo + hi) / 2; };
+
+test("the yoke view: derived from the eye's own elements (the wheels, the keys on them, the hand mic), it shows the yokes", () => {
+  for (const variant of ["2023+", "2017-2022"]) {
+    const pr = createLayout(P, CONTROLS, { variant }).presets();
+    assert.ok(pr.yoke, variant);
+    assert.equal(pr.yoke.of, "eye");
+    for (const id of ["yoke", "ap_disc", "ptt", "hand_mic"]) assert.ok(pr.yoke.ids.includes(id), `${variant}: ${id}`);
+    assert.ok(!pr.yoke.ids.includes("pedals"), "the pedals stay out (they are on the floor)");
+    assert.equal(pr.yoke.hideYokes, false);
+    for (const k of Object.keys(CONTROLS.cameras).filter((k) => k !== "eye")) {
+      assert.equal(pr[k].type, "fit", k);
+      assert.equal(pr[k].hideYokes, true, k);
+      assert.ok(pr[k].spacing >= 0 && pr[k].els.length === pr[k].ids.length, k);
+    }
+  }
+});
+
+test("a preset is split only where it must be, into at most four parts that share nothing, in order", () => {
+  for (const variant of ["2023+", "2017-2022"]) {
+    const L = createLayout(P, CONTROLS, { variant }), pr = L.presets();
+    assert.ok(rigAt(L, ...BIG).views().every((v) => v.parts === 1), `${variant}: a big screen splits nothing`);
+    for (const [w, h] of [PORTRAIT, LANDSCAPE, DESKTOP, SMALL]) {
+      const rig = rigAt(L, w, h), vs = rig.views();
+      assert.ok(vs.filter((v) => v.name === "eye" || v.name === "fuel").every((v) => v.parts === 1), `${w}x${h}: the eye and the fuel view stay whole`);
+      for (const name of [...new Set(vs.filter((v) => v.parts > 1).map((v) => v.name))]) {
+        const parts = vs.filter((v) => v.name === name), tag = `${variant} ${w}x${h} ${name}`;
+        assert.ok(parts.length >= 2 && parts.length <= MAX_PARTS, `${tag}: ${parts.length} parts`);
+        // together the preset's elements, none in two parts, and each part's path a distinct leaf of the cuts
+        const all = parts.flatMap((v) => v.ids);
+        assert.equal(all.length, new Set(all).size, `${tag}: an element in two parts`);
+        assert.deepEqual(all.slice().sort(), pr[name].ids.slice().sort(), `${tag}: the parts hold the preset`);
+        const keys = parts.map((v) => v.path.map((c) => c.join("")).join(""));
+        assert.equal(new Set(keys).size, parts.length, tag);
+        assert.ok(parts.every((v) => v.axis === v.path[0][0]), tag);
+        const sorted = parts.slice().sort((a, b) => posOf(a.path, "x") - posOf(b.path, "x"));
+        const xs = sorted.map((v) => { rig.setPreset(name, { part: v.part, instant: true }); return rig.pose().pos; });
+        if (parts.every((v) => v.path.every((c) => c[0] === "x"))) for (let i = 1; i < xs.length; i++) assert.ok(xs[i - 1][0] < xs[i][0] + 1e-9, `${tag}: the parts go left to right`);
+      }
+    }
+  }
+  // the review of the near groups: the switch panel on a 360x800 phone is split (in more than two: two halves cannot bring
+  // MASTER ALT and BAT, 19 mm apart, to 44 px)
+  const L = createLayout(P, CONTROLS, { variant: "2023+" });
+  const sw = rigAt(L, ...SMALL).views().filter((v) => v.name === "switches");
+  assert.ok(sw.length > 2, `the switch panel at 360x413: ${sw.length} parts`);
+  const at = (id) => sw.findIndex((v) => v.ids.includes(id));
+  assert.ok(at("master_bat") >= 0 && at("pitot_heat") > at("master_bat"), "MASTER BAT is left of PITOT HEAT");
+});
+
+test("which part: an explicit one, else the one holding the ids asked for (or lit), else the one shown", () => {
+  const L = createLayout(P, CONTROLS, { variant: "2023+" });
+  const lit = { step: [], ok: [], select: [] };
+  const rig = rigAt(L, ...PORTRAIT, { cockpit: { highlights: () => lit } });
+  const sw = rig.views().filter((v) => v.name === "switches"), partOf = (id) => sw.find((v) => v.ids.includes(id)).part;
+  assert.ok(sw.length > 1 && partOf("pitot_heat") !== partOf("master_bat"), "the setup: PITOT HEAT and MASTER BAT are on different parts");
+  rig.setPreset("switches", { show: ["pitot_heat"], instant: true });
+  assert.equal(rig.part, partOf("pitot_heat"));
+  rig.setPreset("switches", { show: ["master_bat"], instant: true });
+  assert.equal(rig.part, partOf("master_bat"));
+  lit.step = ["elt"];
+  rig.setPreset("switches", { instant: true });
+  assert.equal(rig.part, partOf("elt"), "the checklist's lit element chooses");
+  lit.step = [];
+  const other = partOf("elt") === 0 ? 1 : 0;
+  rig.setPreset("eye", { instant: true });
+  rig.setPreset("switches", { instant: true, part: other });
+  rig.setPreset("switches", { instant: true });
+  assert.equal(rig.part, other, "the part already shown stays");
+  rig.setViewport(...BIG);
+  assert.equal(rig.part, 0, "a big screen has one part");
+});
+
+test("fit presets frame all their elements at the viewport's aspect (no zoom past them on a phone)", () => {
+  const L = createLayout(P, CONTROLS, { variant: "2023+" }), pr = L.presets();
+  for (const [w, h] of [PORTRAIT, LANDSCAPE, DESKTOP, SMALL, BIG]) {
+    const cam = new THREE.PerspectiveCamera(55, w / h, 0.01, 100), rig = createCameraRig(cam, L, { viewport: { w, h }, reducedMotion: true });
+    for (const v of rig.views()) {
+      if (v.name === "eye") continue;
+      rig.setPreset(v.name, { part: v.part, instant: true });
+      rig.update(0);
+      cam.updateMatrixWorld(true);
+      assert.ok(cam.position.distanceTo(new THREE.Vector3(...rig.pose().pos)) < 1e-9 && cam.position.length() > 0.1, `${w}x${h} ${v.name}: the camera is at the pose`);
+      const want = v.parts > 1 ? L.presets()[v.name].els.filter((e) => v.ids.includes(e.id)).flatMap((e) => e.pts) : pr[v.name].points;
+      const out = want.map((p) => new THREE.Vector3(...p).project(cam)).filter((q) => Math.abs(q.x) > 1.0001 || Math.abs(q.y) > 1.0001 || q.z > 1);
+      assert.equal(out.length, 0, `${w}x${h} ${v.name}: ${out.length} corners out of the view`);
+    }
+  }
+});

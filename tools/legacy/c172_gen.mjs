@@ -10,6 +10,7 @@
 //          {buildC172, SYS, CYL} as an IIFE on the app's global three r128. "three" resolves to that global ({} when three.js
 //          did not load: the file then only defines C7M, so the no-3D path still boots), and three's BufferGeometryUtils to a merge of
 //          the non-indexed position + normal geometries that model.js merge() hands over (r128's global build has none).
+//          data/c172s-training-values.json comes in as model.js's own rows only (viewerValues below), so a flight row leaves it as is.
 //   data   src/js/186h-x_c172_data.gen.js   C7D, the PUBLIC Cessna data (no lesson body, no part card text), and C7R, the namespace
 //          of site/v2/render.mjs (esc, factText, inline, block, DISCLAIMER, lessonParts, LESSON_PARTS, lessonBody, safeNext) as an IIFE: the same renderer the
 //          /c172/ pages use, for the lesson bodies and part cards the app gets per copy (website: /api/lesson/1 and /api/part/1; the
@@ -96,6 +97,39 @@ const r128 = { name: "c7-r128", setup(b) {
   b.onLoad({ filter: /^three$/, namespace: "c7shim" }, () => ({ contents: THREE_GLOBAL, loader: "js" }));
   b.onLoad({ filter: /^bgu$/, namespace: "c7shim" }, () => ({ contents: BGU_R128, loader: "js", resolveDir: ROOT })); } };
 
+// ---------- the viewer's training values (here for 186g, and in tools/pages/build.mjs for the /c172/ viewer bundle)
+// site/v2/viewer/model.js and detail.js import the whole data/c172s-training-values.json, but each one reads only the rows it names,
+// always as d("id") with a literal id. The flight game keeps adding rows to that file (sys., eng., ck., av., afcs., ...): bundled whole,
+// each new row changed 186g (and failed --check) with no change to the model. This plugin gives each viewer module { values: [its rows] },
+// the rows it names in d("id") calls, unchanged (all fields, file order): no number and no behaviour of the viewer changes, and a row
+// no viewer module names changes neither 186g nor the viewer bundle. Rule for a viewer module that imports the file: it defines
+// const d = (id) => ... and calls it only with a literal id (else this plugin stops the build: a computed id would not be served);
+// every named id must exist. Other importers (site/v2/flight, the sim tests) get the whole file as before.
+export const TV_FILE = "data/c172s-training-values.json";
+const VIEWER_DIR = "site/v2/viewer/";
+// the rows of the training values that the viewer module `rel` (a path under site/v2/viewer/) names
+export function viewerRows(rel, root = ROOT) {
+  const src = fs.readFileSync(path.join(root, rel), "utf8"), all = JSON.parse(fs.readFileSync(path.join(root, TV_FILE), "utf8")).values;
+  if (!/\bconst d = \(id\) =>/.test(src)) throw new Error(`${rel}: a viewer module reads ${TV_FILE} through const d = (id) => ... and d("id") calls (viewerValues in tools/legacy/c172_gen.mjs)`);
+  const calls = [...src.matchAll(/(?<![\w$.])d\(/g)].length, named = [...src.matchAll(/(?<![\w$.])d\(\s*"([^"\\]+)"\s*\)/g)].map((m) => m[1]);
+  if (calls !== named.length) throw new Error(`${rel}: ${calls - named.length} d() call(s) without a literal id; the viewer's subset of ${TV_FILE} serves only the ids named as d("id")`);
+  const want = new Set(named), have = new Set(all.map((r) => r.id)), missing = [...want].filter((id) => !have.has(id));
+  if (missing.length) throw new Error(`${rel}: no row ${missing.join(", ")} in ${TV_FILE}`);
+  return all.filter((r) => want.has(r.id));
+}
+export function viewerValues(root = ROOT) {
+  const file = path.join(root, TV_FILE);
+  return { name: "c7-viewer-values", setup(b) {
+    b.onResolve({ filter: /c172s-training-values\.json$/ }, (a) => {
+      const rel = a.importer ? path.relative(root, a.importer).split(path.sep).join("/") : "";
+      if (!rel.startsWith(VIEWER_DIR) || path.resolve(a.resolveDir, a.path) !== file) return undefined;
+      return { path: rel, namespace: "c7-viewer-values" };   // one module per viewer module: its own rows
+    });
+    b.onLoad({ filter: /.*/, namespace: "c7-viewer-values" }, (a) => ({ loader: "json", contents: JSON.stringify({ values: viewerRows(a.path, root) }),
+      watchFiles: [file, path.join(root, a.path)] }));
+  } };
+}
+
 // one IIFE named <globalName> from an ESM entry (contents), with the shared settings; returns the minified code
 async function iife(globalName, contents, plugins = []) {
   const r = await esbuild.build({ stdin: { contents, resolveDir: ROOT, sourcefile: globalName + "-entry.js", loader: "js" }, absWorkingDir: ROOT,
@@ -105,7 +139,7 @@ async function iife(globalName, contents, plugins = []) {
 const header = (target, from, what) => `/* ---------- Cessna 172: ${what} (GENERATED, do not edit) ----------\n   Made by tools/legacy/c172_gen.mjs --target ${target} from ${from}. After editing that, run: node tools/legacy/c172_gen.mjs\n   (check.sh runs it with --check; tests/c172_gen_test.mjs checks the result). */\n`;
 
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
-  + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128]);
+  + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128, viewerValues()]);
 
 // ---------- data: C7D (public) + C7R (render.mjs)
 // the spec tab: [fact key, label_ar, label_en]; every key must be a VERIFIED fact (else the generator fails), labels hold no number

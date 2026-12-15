@@ -311,7 +311,10 @@ const EXTRA = {
   },
   "radio.com_sq": (a) => { assert.equal(a.input("press", "radio.com_sq"), true); assert.equal(a.out.radio.com1.sq, true); },
   "radio.nav_id": (a) => { assert.equal(a.input("press", "radio.nav_id"), true); assert.equal(a.out.radio.nav1.id, true); },
-  "xpdr.alt": (a) => { assert.equal(a.input("press", "xpdr.alt"), true); assert.equal(a.out.xpdr.mode, "ALT"); },
+  "xpdr.alt": (a, env) => {
+    assert.equal(a.out.xpdr.mode, env.onGround ? "GND" : "ALT", "automatic GND/ALT (an airborne start counts as a lift-off)");
+    a.input("press", "xpdr.stby"); assert.equal(a.input("press", "xpdr.alt"), true); assert.equal(a.out.xpdr.mode, "ALT");
+  },
   "xpdr.digit": (a) => { assert.equal(a.input("press", "xpdr.digit", "7"), true); assert.equal(a.out.xpdr.entry, "7"); },
   "ap.key_hdg": (a) => { assert.equal(a.input("press", "ap.key_hdg"), true); assert.equal(a.out.ap.lat.active, "HDG"); },
   "ap.key_nose_up": (a) => { a.input("press", "ap.key_fd"); const p0 = a.out.ap.pitch_ref; a.input("press", "ap.key_nose_up"); a.input("release", "ap.key_nose_up"); assert.ok(a.out.ap.pitch_ref > p0); },
@@ -549,6 +552,92 @@ test("the radios' frequencies feed the PFD receivers, CDI and bearing pointers",
   assert.notEqual(a.out.pfd.brg2.ident, "XDR");
 });
 
+test("MFD auto-tune goes to the radio in the tuning box; PFD NRST to the COM MIC radio (CRG p17)", () => {
+  const a = mk(FLIGHT);
+  a.input("press", "radio.com_inner"); a.input("press", "radio.nav_inner");
+  assert.equal(a.out.radio.tune.com, "COM2"); assert.equal(a.out.radio.tune.nav, "NAV2"); assert.equal(a.out.audio.mic, "COM1");
+  const c1 = a.out.radio.com1.stby;
+  const n1 = a.out.radio.nav1.stby;
+  const page = (id) => {
+    for (let i = 0; i < 6 && !String(a.out.mfd.page.id).startsWith("nrst"); i++) a.input("turn", "mfd.fms_outer", 1);
+    for (let i = 0; i < 10 && a.out.mfd.page.id !== id; i++) a.input("turn", "mfd.fms_inner", 1);
+    assert.equal(a.out.mfd.page.id, id);
+  };
+  page("nrst_freq");
+  a.input("press", "mfd.fms_inner"); assert.equal(a.input("press", "mfd.ent"), true);
+  const f = a.out.mfd.page.nrst.rows[0].mhz;
+  st(a, FLIGHT);
+  assert.ok(near(a.out.radio.com2.stby, f), "the boxed COM2 gets it"); assert.equal(a.out.radio.com1.stby, c1);
+  a.input("press", "mfd.fms_inner");
+  page("nrst_vor");
+  a.input("press", "mfd.fms_inner"); assert.equal(a.input("press", "mfd.ent"), true);
+  const v = a.out.mfd.page.nrst.rows[0].mhz;
+  st(a, FLIGHT);
+  assert.ok(near(a.out.radio.nav2.stby, v), "the boxed NAV2 gets it"); assert.equal(a.out.radio.nav1.stby, n1);
+  // the PFD nearest window: the standby of the active (COM MIC) radio, here COM1 while the box is on COM2
+  pressLabel(a, "pfd", "NRST");
+  const g = a.out.pfd.window.rows[0].mhz;
+  a.input("press", "fms.ent"); st(a, FLIGHT);
+  assert.ok(near(a.out.radio.com1.stby, g));
+});
+
+test("TIS: a traffic advisory gives the Traffic voice and the PFD TRAFFIC annunciation; no voice from a unit without power", () => {
+  const a = mk(FLIGHT);
+  assert.equal(a.out.xpdr.mode, "ALT");
+  const ta = { ...FLIGHT, traffic: [{ x_m: FLIGHT.x_m - 0.5 * 1852, z_m: 0, alt_ft: FLIGHT.alt_ft + 200, trk_deg: 90, gs_kt: 100 }] };
+  const far = { ...FLIGHT, traffic: [{ x_m: FLIGHT.x_m - 3 * 1852, z_m: 0, alt_ft: FLIGHT.alt_ft, trk_deg: 90, gs_kt: 100 }] };
+  st(a, far);
+  assert.equal(a.out.mfd.traffic.length, 1); assert.equal(a.out.mfd.traffic[0].ta, false); assert.equal(a.out.pfd.trafficAnn.on, false);
+  assert.equal(snd(a, "traffic").length, 0);
+  st(a, ta);
+  assert.equal(a.out.mfd.traffic[0].ta, true); assert.equal(a.out.pfd.trafficAnn.on, true); assert.equal(snd(a, "traffic").length, 1, "CRG p122: Traffic");
+  st(a, ta);
+  assert.equal(snd(a, "traffic").length, 0, "once per new advisory");
+  assert.equal(a.input("press", "xpdr.stby"), true); st(a, ta);
+  assert.deepEqual(a.out.mfd.traffic, []); assert.equal(a.out.pfd.trafficAnn.on, false);
+  assert.equal(snd(a, "traffic_not_available").length, 1, "CRG p122: Traffic Not Available");
+  const b = mk(FLIGHT);
+  st(b, FLIGHT, 0.1, OFF);
+  assert.equal(snd(b, "traffic_not_available").length, 0, "a display without power says nothing");
+});
+
+test("altitude alerting: 1000 ft before the selected altitude and leaving it; a new selection re-arms it", () => {
+  const [nearFt, devFt] = P.v("av.alt_alert_ft");
+  const a = mk(FLIGHT);
+  a.input("turn", "ap.alt_sel", 50);
+  const sel = a.out.ap.alt_sel;
+  assert.equal(sel, 50 * P.v("sys.ap_alt_sel_step_ft"));
+  const at = (alt) => st(a, { ...FLIGHT, alt_ft: alt, palt_ft: alt });
+  at(sel - nearFt - 300);
+  assert.equal(snd(a, "altitude_alert").length, 0); assert.equal(a.out.pfd.altSel.alert.flash, false);
+  at(sel - nearFt + 10);
+  assert.deepEqual(snd(a, "altitude_alert").map((x) => [x.why, x.src]), [["approach", "avionics"]]); assert.equal(a.out.pfd.altSel.alert.flash, true);
+  at(sel - devFt / 2);
+  assert.equal(snd(a, "altitude_alert").length, 0);
+  at(sel + devFt + 50);
+  assert.deepEqual(snd(a, "altitude_alert").map((x) => x.why), ["deviation"]);
+  for (let i = 0; i < (P.v("av.alt_alert_flash_s") + 1) * 10; i++) at(sel + devFt + 50);
+  assert.equal(a.out.pfd.altSel.alert.flash, false, "the flash ends");
+  a.input("turn", "ap.alt_sel", 10); at(sel + devFt + 50);
+  assert.equal(snd(a, "altitude_alert").length, 0, "a new selected altitude: no tone");
+  // on the ground or without air data: nothing
+  const g = mk(PARKED);
+  g.input("turn", "ap.alt_sel", 7);
+  st(g, { ...PARKED, alt_ft: 0 }); st(g, PARKED);
+  assert.equal(snd(g, "altitude_alert").length, 0);
+});
+
+test("out after an input holds only sounds not yet stepped, whichever module took the input", () => {
+  const a = mk(FLIGHT);
+  a.input("press", "pfd.softkey_9");                                 // IDENT: a display-unit sound
+  st(a, FLIGHT);
+  assert.equal(snd(a, "xpdr_ident").length, 1, "in the step's out once");
+  a.input("press", "ap.key_fd");                                     // an AFCS key: the display units' list is old
+  assert.equal(snd(a, "xpdr_ident").length, 0);
+  a.input("turn", "radio.com_outer", 1);
+  assert.equal(snd(a, "xpdr_ident").length, 0);
+});
+
 // ---------------------------------------------------------------------------------------------------- the scripted approach
 const THR_X = 762;
 const ELEV = 600;
@@ -585,7 +674,7 @@ function flyApproach(opts = {}) {
   a.gdu.nav.fpl.loadApproach("XSDR", "ILS 27", "VECTORS", { activate: true, pos: [25000, 0] });
   let k = 0;
   let h = 2166136261;
-  const seen = { lat: new Set(), vert: new Set(), sounds: [], gpsActive: new Set() };
+  const seen = { lat: new Set(), vert: new Set(), sounds: [], gpsActive: new Set(), xpdrAir: new Set() };
   let av = a;
   for (let i = 1; i <= 2400; i++) {
     const t = i * dt;
@@ -598,6 +687,7 @@ function flyApproach(opts = {}) {
     if (o.ap.vert.active) seen.vert.add(o.ap.vert.active);
     for (const x of o.sounds) if (x.kind !== "ident") seen.sounds.push([Math.round(t * 4) / 4, x.kind, x.which || x.text || x.on]);
     if (o.nav.gps && o.nav.gps.active) seen.gpsActive.add(o.nav.gps.active);
+    if (!approachEnv(t).onGround) seen.xpdrAir.add(o.xpdr.mode);
   }
   return { av, hash: h, seen, final: JSON.stringify(av.out), state: JSON.stringify(av.serialize()) };
 }
@@ -618,6 +708,7 @@ test("a scripted 10-minute ILS approach: captures, markers, recorder, missed app
   assert.equal(av.out.audio.recorder.length, 1);
   assert.ok(seen.gpsActive.has("XSAMA"), "GA: missed approach to XSAMA (CRG p50)");
   assert.equal(av.out.reversion, false);
+  assert.deepEqual([...seen.xpdrAir], ["ALT"], "transponder in ALT in the air (started in the air)");
   assert.equal(av.out.xpdr.mode, "GND", "transponder back to GND after landing");
 });
 
@@ -642,6 +733,6 @@ test("composition code: numbers from P, no forbidden calls", () => {
   const code = comp.replace(/\/\/.*$/gm, "");
   for (const bad of ["Math.random", "Date.now", "document.", "window.", "THREE", "require(", "fetch("]) assert.ok(!code.includes(bad), bad);
   assert.doesNotMatch(SRC, /^\s*import\b[^;]*\.json/m);
-  for (const id of ["av.check_crs_deg", "av.baro_step_hpa"]) { assert.ok(P.has(id), id); assert.ok(SRC.includes(`"${id}"`), id); }
+  for (const id of ["av.check_crs_deg", "av.baro_step_hpa", "av.alt_alert_ft", "av.alt_alert_flash_s", "av.tis_ta_nm", "av.tis_ta_ft"]) { assert.ok(P.has(id), id); assert.ok(SRC.includes(`"${id}"`), id); }
   assert.equal(P.v("av.check_crs_deg"), 10, "CRG p138");
 });

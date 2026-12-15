@@ -5,7 +5,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, turnRate, simAdvance, variantRows } from "../../site/v2/flight/modes.js";
+import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, isaTempC, indicatedAirspeed, turnRate, simAdvance, variantRows } from "../../site/v2/flight/modes.js";
+import { makeParams } from "../../sim/params.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -96,6 +97,41 @@ test("turn rate: g·tan(bank)/TAS, symmetric, zero wings-level, slower up high",
   assert.equal(turnRate(90, 0, 0), 0);
   assert.ok(turnRate(90, 15, 8000) < r);
   assert.equal(turnRate(0, 15, 0), turnRate(30, 15, 0), "30 kt floor");
+});
+
+test("ISA temperature and density ratio: 15 °C and 1 at sea level, the standard lapse, sigma from the same temperature", () => {
+  assert.equal(isaTempC(0), 15);
+  assert.ok(Math.abs(isaTempC(1000) - (15 - 1.9812)) < 1e-9);
+  assert.ok(Math.abs(isaSigma(5000) - Math.pow((isaTempC(5000) + 273.15) / 288.15, 4.25588)) < 1e-12);
+  assert.ok(isaSigma(600) < 1 && isaSigma(600) > 0.98);
+});
+
+test("indicatedAirspeed: the published calibration of the static source in use, 0 at a stop and with the pitot blocked", () => {
+  const P = makeParams(read("data/c172s-training-values.json"));
+  const tab = (id) => P.v(id);
+  // a table row read back exactly: KCAS of the row -> its KIAS, for both static sources and the three flap tables
+  for (const [id, f, alt] of [["asi.cal_flaps0", 0, false], ["asi.cal_flaps10", 10, false], ["asi.cal_flaps30", 30, false],
+    ["asi.alt_static_flaps0", 0, true], ["asi.alt_static_flaps10", 10, true], ["asi.alt_static_flaps30", 30, true]]) {
+    for (const [kias, kcas] of tab(id)) {
+      const got = indicatedAirspeed(P, kcas, { flapsDeg: f, altStatic: alt });
+      assert.ok(Math.abs(got - kias) < 1e-6, `${id} ${kcas} KCAS -> ${got}, want ${kias}`);
+      assert.equal(got, P.kiasFromKcas(kcas, f, alt), "the same numbers as P.kiasFromKcas");
+    }
+  }
+  // the alternate static source reads differently at the same calibrated airspeed (its own table)
+  assert.notEqual(indicatedAirspeed(P, 105, { altStatic: true }), indicatedAirspeed(P, 105, { altStatic: false }));
+  // standing still: 0, never the negative of the tables' low-speed offset
+  assert.equal(indicatedAirspeed(P, 0), 0);
+  assert.equal(indicatedAirspeed(P, 0, { altStatic: true, flapsDeg: 30 }), 0);
+  assert.equal(indicatedAirspeed(P, -5), 0);
+  // a blocked pitot: 0 at any speed and with either static source
+  assert.equal(indicatedAirspeed(P, 100, { pitotBlocked: true }), 0);
+  assert.equal(indicatedAirspeed(P, 100, { pitotBlocked: true, altStatic: true }), 0);
+  // without P: the calibrated airspeed as it is
+  assert.equal(indicatedAirspeed(null, 88), 88);
+  // increasing with the airspeed
+  let last = -1;
+  for (let k = 0; k <= 170; k += 5) { const i = indicatedAirspeed(P, k, { flapsDeg: 10 }); assert.ok(i >= last, `${k}`); last = i; }
 });
 
 test("simAdvance: heading wraps, altitude follows the VS, the VSI reading lags with tau", () => {

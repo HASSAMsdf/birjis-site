@@ -13,8 +13,9 @@
 //   ui        site/v2/flight/ui.js: ui.card(id, sys) on a tap, ui.sheet(ids, { pick }) for the quiz's group targets, ui.feedback()
 //   paid      bool (decision 1): explore is free, the other four show the lock box of embed.js DEFAULT_LOCK while !paid
 //   loadModes () -> Promise<the paid texts | null>, asked once while paid · facts the "birjis:facts" map · store {get(k), set(k, v)}
-//   P         optional sim/params.js: with it the simulated airspeed follows the published alternate-static table while
-//             air.alt_static is ON (P.kiasFromKcas(P.kcasFromKias(ias, flaps), flaps, true))
+//   P         optional sim/params.js: with it the simulated airspeed goes through indicatedAirspeed() below, like the explore view
+//             of main.js: the published calibration of the static source in use (alternate while air.alt_static is ON), 0 while
+//             the pitot is blocked (sys.fail("pitot_blocked"))
 // onTap(id): call it first for every tap on an element; true = the mode used the tap (a quiz answer: do not act on the element),
 //   false = act on it as usual. Outside an answered quiz it opens ui.card(id, sys): after acting, main.js calls ui.update(sys).
 // onGroup(groupId, ids): call it for a group target; true = the mode opened its own chooser (the quiz), else open the sheet.
@@ -75,10 +76,25 @@ export function lagTau(facts) {
   const r = String(f.value).split(/[–—-]/).map((x) => Number(x.trim())).filter((x) => Number.isFinite(x) && x > 0);
   return r.length ? r.reduce((a, b) => a + b, 0) / r.length / 3 : 0;
 }
-// ISA density ratio (physical constants only), for the true airspeed of a turn
-export function isaSigma(altFt) {
+// ISA temperature (°C) and density ratio at a pressure altitude in ft (physical constants only, troposphere)
+export function isaTempC(altFt) {
   const h = Math.min(11000, Math.max(-500, (Number(altFt) || 0) * 0.3048));
-  return Math.pow((288.15 - 0.0065 * h) / 288.15, 4.25588);
+  return 15 - 0.0065 * h;
+}
+export function isaSigma(altFt) { return Math.pow((isaTempC(altFt) + 273.15) / 288.15, 4.25588); }
+// The airspeed the instruments show (the PFD from the air data computer and the standby ASI share the pitot head and the static
+// ports, IM 7-11), from the calibrated airspeed: through the published calibration P.kiasFromKcas of the static source in use
+// (asi.alt_static_* while the ALT STATIC AIR valve is ON), never below 0 (the tables' constant offset does not hold at a stop).
+// A blocked pitot (sys.fail("pitot_blocked"): the ram inlet blocked, the drain hole open) reads 0, as the FAA Pilot's Handbook of
+// Aeronautical Knowledge (ch. 8) describes. Without P the calibrated airspeed is shown as it is.
+// One function for the explore view (main.js) and the simulation mode (simView below).
+export function indicatedAirspeed(P, kcas, { flapsDeg = 0, altStatic = false, pitotBlocked = false } = {}) {
+  if (pitotBlocked) return 0;
+  const k = Math.max(0, Number(kcas) || 0);
+  if (!P || typeof P.kiasFromKcas !== "function") return k;
+  let i = k;
+  try { i = P.kiasFromKcas(k, Number(flapsDeg) || 0, !!altStatic); } catch {}
+  return Number.isFinite(i) ? Math.max(0, i) : k;
 }
 // turn rate in °/s from bank and airspeed (coordinated turn: g·tan(bank)/TAS), with a 30 kt floor as in embed.js
 export function turnRate(iasKt, bankDeg, altFt = 0) {
@@ -146,7 +162,7 @@ export function createModes(o = {}) {
   function texts() { if (TEXTS && typeof TEXTS === "object") return TEXTS; if (TEXTS === undefined && PAID && loadFn) loadTexts(); return null; }
   function loadTexts() { TEXTS = "loading"; Promise.resolve().then(() => loadFn()).then((d) => d, () => null).then((d) => { if (!dead && TEXTS === "loading") setTexts(d); }); }
   function setTexts(d) { if (dead) return; TEXTS = d && typeof d === "object" && Array.isArray(d.checklist) ? d : null; if (["check", "sim", "fail"].includes(modeName)) set(modeName); }
-  const noTexts = () => `<div class="callout warn" style="margin-block-start:0"><strong class="ct">نصوص هذا الوضع للمشتركين</strong>تصل من الخادم بعد التحقق من اشتراك قسم سيسنا 172، ولم تصل الآن.${loadFn ? ' <button type="button" class="btn ghost" data-ckretry>أعد المحاولة</button>' : ""}</div>`;
+  const noTexts = () => `<div class="callout warn fl-flush"><strong class="ct">نصوص هذا الوضع للمشتركين</strong>تصل من الخادم بعد التحقق من اشتراك قسم سيسنا 172، ولم تصل الآن.${loadFn ? ' <button type="button" class="btn ghost" data-ckretry>أعد المحاولة</button>' : ""}</div>`;
   const waitBox = () => (TEXTS === "loading" ? '<p class="muted">جارٍ تحميل نصوص هذا الوضع…</p>' : noTexts());
 
   // ---- modes
@@ -159,7 +175,7 @@ export function createModes(o = {}) {
     clearLights();
     if (m !== "quiz") QZ = null;
     if (m !== "explore" && !PAID) { box.innerHTML = DEFAULT_LOCK(); return; }
-    if (m === "explore") box.innerHTML = '<p class="muted">اضغط أي جهاز أو مفتاح: يعمل كما في الطائرة، وتظهر بطاقته بما هو وماذا يفعل الطيار به.</p>';
+    if (m === "explore") box.innerHTML = '<p class="muted">اضغط أي جهاز أو مفتاح: تظهر بطاقته بما هو وماذا يفعل الطيار به. المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل الآن، ومفاتيح الشاشات تضيء فقط حتى تكتمل صفحاتها.</p>';
     else if (m === "quiz") quizStart();
     else if (m === "check") checkStart();
     else simUI(m);
@@ -176,7 +192,7 @@ export function createModes(o = {}) {
       return;
     }
     const h = HS[QZ.ids[QZ.i]];
-    box.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${esc(h.name_ar)}؟</h3><p class="muted" dir="ltr" lang="en" style="text-align:end">${esc(h.name_en)}</p><p data-qz-fb aria-live="assertive"></p>`;
+    box.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${esc(h.name_ar)}؟</h3><p class="muted fl-qz-en" dir="ltr" lang="en">${esc(h.name_en)}</p><p data-qz-fb aria-live="assertive"></p>`;
   }
   // the same badge rule and key as embed.js (birjis-v2-progress, "cockpit_master" at 9 or more)
   function badge() {
@@ -219,7 +235,7 @@ export function createModes(o = {}) {
     light("ok", done ? ids : []);
     light("step", done ? [] : ids);
     if (ids[0]) go(ids[0]);
-    box.innerHTML = `<p class="callout warn" style="margin-block-start:0"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p>
+    box.innerHTML = `<p class="callout warn fl-flush"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p>
 <p class="muted">${esc(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count>${CK.done.size}</bdi></p>
 <p class="fl-ckstep">${factTxt(s.step, FA)}</p><p class="fl-tick" data-tick>${tickLine(done, ids.length)}</p>
 <div class="toolbar"><button type="button" class="btn ghost" data-ck-prev${i ? "" : " disabled"}>السابق</button>${ids.length ? '<button type="button" class="btn ghost" data-ck-goto>خذني إليه</button>' : ""}<button type="button" class="btn" data-ck-next>${i < steps.length - 1 ? "التالي" : "من البداية"}</button></div>`;
@@ -298,10 +314,10 @@ export function createModes(o = {}) {
   function simView() {
     if (!PAID || (modeName !== "sim" && modeName !== "fail")) return null;
     const out = (sys && sys.out) || {}, flaps = Number(out.flaps_deg) || 0;
-    let ias = S.ias, applied = false;
-    if (out.alt_static && P && typeof P.kcasFromKias === "function" && typeof P.kiasFromKcas === "function") {
-      try { ias = P.kiasFromKcas(P.kcasFromKias(S.ias, flaps, false), flaps, true); applied = true; } catch {}
-    }
+    // the slider is the airspeed with the normal static source; the instruments show it through the static source in use
+    let kcas = S.ias, applied = false;
+    if (P && typeof P.kcasFromKias === "function") try { kcas = P.kcasFromKias(S.ias, flaps, false); applied = !!out.alt_static; } catch {}
+    const ias = indicatedAirspeed(P, kcas, { flapsDeg: flaps, altStatic: !!out.alt_static, pitotBlocked: !!(out.fail && out.fail.pitot_blocked) });
     const tas = S.ias / Math.sqrt(isaSigma(S.alt));
     return {
       air: { ias_kt: ias, tas_kt: tas, gs_kt: tas, alt_ft: S.alt, vs_fpm: S.vsShown, pitch_deg: S.pitch, roll_deg: S.roll, hdg_deg: S.hdg, trk_deg: S.hdg, slip: 0, turn_dps: S.rate },

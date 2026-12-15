@@ -34,6 +34,10 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-panel .locked{margin:8px 0;padding-block:16px}
 .fl-small{margin:8px 0 0;color:var(--muted);font-size:13px}
 .fl-stage .fl-card{max-block-size:min(48%,60vh)}   /* the card leaves most of the panel in view (it scrolls) */
+/* the mode box (modes.js): classes, not style attributes, in the HTML it writes */
+.fl-modebox .fl-flush{margin-block-start:0}
+.fl-modebox .fl-qz-en{text-align:end}
+.fl-toast bdi{white-space:nowrap}   /* a Latin name (an annunciation) is never split across two lines */
 @media (orientation:landscape){
   .fl-app{grid-template-columns:minmax(240px,min(34vw,340px)) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar stage" "pre stage" "panel stage"}
   .fl-presets{flex-wrap:wrap;overflow:visible;border-inline-end:1px solid var(--line)}

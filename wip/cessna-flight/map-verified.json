@@ -1,0 +1,1227 @@
+{
+ "controls": [
+  {
+   "id": "magnetic_compass",
+   "fn_en": "Non-stabilized (free-swinging) magnetic compass. It needs no power and is the heading reference when the HSI shows a red X (attitude/heading failure); it is read together with its calibration (deviation) card.",
+   "fn_ar": "بوصلة مغناطيسية حرة غير مثبّتة. لا تحتاج كهرباء، وهي مرجع الاتجاه إذا ظهرت علامة X حمراء على مؤشر المسار (تعطل نظام الموقف والاتجاه)، وتُقرأ مع بطاقة المعايرة (الانحراف) بجانبها.",
+   "src": "IM 172S NAV III r3 p.3-20 (PDF 80); p.2-22 (PDF 58); p.7-56 (PDF 250)",
+   "confirmed": true,
+   "behaviour": "Display, no input. Shows sim magnetic heading (true heading minus the world's magnetic variation) plus the small error of a deviation card drawn beside it (card values = training data, marked as such). Works with every electrical source off. Card lighting = STDBY IND dimmer (our dim_flood, renamed) x ESS bus live (its STDBY IND LTS breaker is not on our rows). In flight the card lags and swings in turns and when speeding up or slowing down (turning/acceleration errors are general knowledge, needs_confirm). Card on tap: 'use for heading after an AHRS/HSI failure'."
+  },
+  {
+   "id": "aoa",
+   "fn_en": "Angle-of-attack indicator: three chevron lights that show how close the wing is to its stall angle, whatever the speed or weight. Advisory only; the stall horn stays the primary warning.",
+   "fn_ar": "مؤشر زاوية الهجوم: ثلاث إشارات ضوئية تبيّن قرب الجناح من زاوية الانهيار مهما كانت السرعة أو الوزن. هو للاستئناس فقط، ويبقى منبّه الانهيار هو التحذير الأساسي.",
+   "src": "not in IM 172S NAV III r3 nor CRG 190-00384-13B (hotspot aoa_indicator text only)",
+   "confirmed": false,
+   "behaviour": "Display, no input. ratio = flight-model AoA / stall AoA for the current flap setting. Low ratio: green chevron; middle band: amber; top band: red, flashing close to the stall (band edges are trainer parameters, to be confirmed). Dark with no main-bus power [NC]. Parked: green/idle. In flight: updated every frame and kept consistent with the pneumatic stall horn, which sounds 5 to 10 kt above the stall (IM 7-62, PDF 256).",
+   "confirm_why": "Neither reachable document covers the AoA indicator (an NXi-era item). Assumed: lights driven by flight-model AoA as a fraction of stall AoA (green normal, amber approaching, red near stall), powered from the main bus."
+  },
+  {
+   "id": "pfd",
+   "fn_en": "Primary flight display: attitude, airspeed and altitude tapes, vertical speed, HSI, NAV and COM frequencies, transponder box, autopilot modes, alerts and the lower-right windows. The knobs, keys and softkeys around it control it.",
+   "fn_ar": "الشاشة الرئيسية للطيران: الموقف والسرعة والارتفاع ومعدل الصعود ومؤشر المسار الأفقي، مع ترددات الملاحة والاتصال ومربع جهاز الإرسال الراداري وأنماط الطيار الآلي والتنبيهات والنوافذ. تتحكم بها المقابض والمفاتيح التي حولها.",
+   "src": "IM 172S NAV III r3 p.7-15 to 7-19 (PDF 209-213); p.7-29 (PDF 223); p.7-46 (PDF 240); p.7-62 (PDF 256); CRG 190-00384-13B p.1-3 (PDF 19-21); p.109-110 (PDF 127-128)",
+   "confirmed": true,
+   "behaviour": "Powered when the ESS bus is live through PFD (ESS) or AVN BUS 1 is live through PFD (AVN1) (IM 7-46 schematic; our json 'bus':'ess' must become ess+avn1). Draws: AFCS mode bar (top); NAV box left, COM box right, cyan tuning box; attitude with FD bars; airspeed tape with V-speed bugs; altitude tape with selected-altitude box above and baro setting below; VSI; HSI (360 or ARC) with CDI source label, course pointer, heading bug, BRG1/BRG2 pointers and their windows; wind window left of HSI; inset map lower left; ONE lower-right window (TMR/REF, NRST, FPL, ALERTS, PROC, DME, Direct-to); transponder box, OAT and clock on the lower edge (IM 7-62); annunciation window upper right; marker lights O/M/I [NC]; softkey labels along the bottom edge. Red X per lost source: airspeed/altitude/VS when both ADC AHRS feeds are out, attitude/heading likewise (AHRS), NAV1 data when both NAV 1 ENG feeds are out. EIS strip on its left while the MFD is off (engine start), failed, or in reversion (IM 7-29, 7-60). Brightness: AVIONICS dimmer (fully CCW = automatic). Unusual-attitude declutter (CRG p.110). Same in flight."
+  },
+  {
+   "id": "nav_vol",
+   "fn_en": "Proposed: turning sets the listening volume of the NAV radio in the tuning box; pushing switches the station's Morse identifier on or off, so the pilot can confirm the station.",
+   "fn_ar": "مقترح: التدوير يضبط مستوى صوت جهاز الملاحة المختار للضبط، والضغط يشغّل أو يوقف سماع رمز مورس للمحطة ليتأكد الطيار أنها المحطة الصحيحة.",
+   "src": "IM 172S NAV III r3 p.7-15 (PDF 209) (bezel knobs control the NAV radios, no detail); CRG 190-00384-13B p.16 (PDF 34) (NAV audio keys)",
+   "confirmed": false,
+   "behaviour": "Turn (existing): volume of the boxed NAV radio (keep radio.nav_vol as NAV1, add NAV2 value; 0..1, step 0.05), 'VOL nn%' shown about 1.5 s in the NAV box. Push (new input): ident on/off for the boxed radio, 'ID' tag beside its active frequency. The tuned fictional VOR/LOC (or paired DME) Morse ident is heard in the headset only when: that NAV radio is powered (NAV1: either NAV 1 ENG feed; NAV2: AVN BUS 2), the station is in range, the matching NAV1/NAV2 key on the audio panel is lit, the audio panel is powered, and ID is on. Parked: stations in range of the airport. In flight: same, range grows with height. Remove the 'simplified' flag.",
+   "confirm_why": "No document describes this knob. Assumed from its VOL/ID marking: turn = volume per NAV radio, push = Morse ident on/off.",
+   "new_name_en": "NAV VOL/ID knob",
+   "new_name_ar": "مقبض صوت الملاحة وتعريف المحطة"
+  },
+  {
+   "id": "nav_ff",
+   "fn_en": "Swaps the NAV radio in the tuning box: the standby frequency moves into the active field and the old active becomes standby.",
+   "fn_ar": "يبدّل ترددي جهاز الملاحة المختار: ينتقل التردد الاحتياطي إلى الخانة النشطة ويصير النشط احتياطياً.",
+   "src": "CRG 190-00384-13B p.16-17 (PDF 34-35)",
+   "confirmed": true,
+   "behaviour": "Press: for the boxed NAV (1 or 2) swap active and standby (state per radio; the radio.nav_swap counter stays). At once: CDI/needle, bearing pointer and ident follow the new station; a localizer frequency turns the CDI label into LOC1/LOC2; if the AP is in NAV/APR on that radio and the new station gives no valid signal, the lateral mode reverts to ROL (CRG p.19). Needs that NAV radio powered. Same parked and in flight.",
+   "confirm_why": "Partly: the document states standby to active; that the old active goes to standby (a true swap) is assumed."
+  },
+  {
+   "id": "nav_outer",
+   "fn_en": "Turns the MHz part of the standby frequency of the NAV radio in the tuning box.",
+   "fn_ar": "يغيّر جزء الميغاهيرتز من التردد الاحتياطي لجهاز الملاحة المختار للضبط.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34)",
+   "confirmed": true,
+   "behaviour": "Each detent: +/-1 MHz on the boxed NAV standby; wraps between the band ends (108 and 117 MHz proposed [NC]); active frequency untouched. Dashes and no effect when the radio has no power. Same in flight.",
+   "confirm_why": "Partly: band limits and wrap-around are not in the documents (assumed 108-117 MHz, wrapping)."
+  },
+  {
+   "id": "nav_inner",
+   "fn_en": "Turning changes the kHz part of the standby NAV frequency; pushing moves the cyan tuning box between NAV1 and NAV2.",
+   "fn_ar": "التدوير يغيّر جزء الكيلوهيرتز من التردد الاحتياطي للملاحة، والضغط ينقل مربع الضبط بين جهازي الملاحة الأول والثاني.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34); p.1 (PDF 19)",
+   "confirmed": true,
+   "behaviour": "Turn: one channel per detent on the boxed NAV standby (50 kHz proposed [NC]), wrapping inside the same MHz with no carry [NC]. Push (new input): tuning box NAV1 <-> NAV2 (the CDI softkey also moves it to the NAV it selects). Same in flight.",
+   "confirm_why": "Partly: channel spacing and wrap are not in the documents (assumed 50 kHz, wrap inside the MHz)."
+  },
+  {
+   "id": "com_vol",
+   "fn_en": "Proposed: turning sets the listening volume of the COM radio in the tuning box; pushing switches automatic squelch off or on, so background hiss can be heard when checking a weak station.",
+   "fn_ar": "مقترح: التدوير يضبط مستوى صوت جهاز الاتصال المختار، والضغط يوقف كاتم الضجيج التلقائي أو يعيده، فيُسمع الهسيس عند فحص محطة ضعيفة.",
+   "src": "IM 172S NAV III r3 p.7-15 (PDF 209) (bezel knobs control the COM radios, no detail)",
+   "confirmed": false,
+   "behaviour": "Turn (existing): volume of the boxed COM (radio.com_vol as COM1, add COM2; 0..1), 'VOL nn%' briefly. Push (new input): squelch off for the boxed COM, 'SQ' tag, steady hiss at that volume; push again = squelch on. Volume scales ATC/ATIS voices, the ELT tone on 121.5 and station noise. Needs COM power (COM1: COMM 1 on ESS; COM2: AVN BUS 2) and the audio panel. Same in flight.",
+   "confirm_why": "Not described in either document. Assumed from the VOL/SQ marking: turn = volume, push = squelch off/on.",
+   "new_name_en": "COM VOL/SQ knob",
+   "new_name_ar": "مقبض صوت الاتصال وكاتم الضجيج"
+  },
+  {
+   "id": "com_ff",
+   "fn_en": "Swaps the COM radio in the tuning box: standby becomes active and the old active becomes standby. Proposed: holding it about 2 s puts the emergency frequency 121.500 straight into the active field.",
+   "fn_ar": "يبدّل ترددي جهاز الاتصال المختار: الاحتياطي يصير نشطاً والنشط احتياطياً. مقترح: الضغط المطوّل يضع تردد الطوارئ 121.500 في الخانة النشطة مباشرة.",
+   "src": "CRG 190-00384-13B p.16-17 (PDF 34-35); p.109 (PDF 127) for 121.500",
+   "confirmed": true,
+   "behaviour": "Press: swap the boxed COM active/standby; the new active is heard and, if it is the COM MIC radio, used to transmit. It also finishes auto-tuning (ENT already put a NRST or info-page frequency into standby). Hold >= 2 s [NC]: active = 121.500, old active to standby. Automatic (CRG p.109): a COM tuning failure puts 121.500 into that COM's active field; both displays failed = 121.500 active on the pilot headset. Needs COM power. Same in flight; ATC/ATIS audio follows the active frequency.",
+   "confirm_why": "Partly: the swap of the old active and the press-and-hold to 121.500 (about 2 s) are not documented; the document gives 121.500 only for automatic loading after a failure."
+  },
+  {
+   "id": "com_outer",
+   "fn_en": "Turns the MHz part of the standby frequency of the COM radio in the tuning box.",
+   "fn_ar": "يغيّر جزء الميغاهيرتز من التردد الاحتياطي لجهاز الاتصال المختار للضبط.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34)",
+   "confirmed": true,
+   "behaviour": "Each detent: +/-1 MHz on the boxed COM standby, wrapping between the band ends (118 and 136 MHz proposed [NC]); active untouched. No effect without COM power. Same in flight.",
+   "confirm_why": "Partly: COM band limits are not in the documents (assumed 118-136 MHz, wrapping)."
+  },
+  {
+   "id": "com_inner",
+   "fn_en": "Turning changes the kHz part of the standby COM frequency; pushing moves the tuning box between COM1 and COM2 (it does not choose the transmitter).",
+   "fn_ar": "التدوير يغيّر جزء الكيلوهيرتز من التردد الاحتياطي للاتصال، والضغط ينقل مربع الضبط بين جهازي الاتصال الأول والثاني، ولا يختار جهاز الإرسال.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34)",
+   "confirmed": true,
+   "behaviour": "Turn: one channel per detent on the boxed COM standby (25 kHz proposed, 8.33 kHz as an option [NC]), wrapping inside the MHz [NC]. Push (new input): tuning box COM1 <-> COM2. Transmit radio is chosen only by COM1/COM2 MIC on the audio panel. Same in flight.",
+   "confirm_why": "Partly: channel spacing (25 / 8.33 kHz) is not in the documents."
+  },
+  {
+   "id": "baro",
+   "fn_en": "Sets the altimeter setting of the PFD altimeter; the value is shown under the altitude tape.",
+   "fn_ar": "يضبط ضغط مقياس الارتفاع في الشاشة الرئيسية، ويظهر الرقم تحت شريط الارتفاع.",
+   "src": "CRG 190-00384-13B p.1 (PDF 19); IM 172S NAV III r3 p.7-17 (PDF 211)",
+   "confirmed": true,
+   "behaviour": "Turn: nav.baro_inhg +/-0.01 inHg per detent, or +/-1 hPa when the HPA unit is chosen [NC]. Indicated altitude on the PFD tape follows through the pressure-altitude law of the flight model; the selected-altitude capture, minimums alert and altitude alerting use this indicated altitude. STD BARO softkey = 29.92 inHg / 1013 hPa; IN/HPA softkeys choose units. Independent of the standby altimeter knob. No effect while the ADC is red X. Same in flight.",
+   "confirm_why": "Partly: which ring of the CRS/BARO pair is BARO is not stated (our data: outer), and the step per detent is assumed."
+  },
+  {
+   "id": "crs",
+   "fn_en": "Turns the HSI course pointer for the selected navigation source. Pushing it in GPS OBS mode points the course straight at the active waypoint. Proposed: with a VOR source, pushing centres the needle with a TO indication.",
+   "fn_ar": "يدير مؤشر المسار في مؤشر المسار الأفقي لمصدر الملاحة المختار. الضغط في وضع OBS يجعل المسار مباشرة نحو النقطة النشطة. مقترح: مع مصدر VOR يجعل الضغط الإبرة في الوسط باتجاه المحطة.",
+   "src": "CRG 190-00384-13B p.1 (PDF 19); IM 172S NAV III r3 p.7-18 (PDF 212)",
+   "confirmed": true,
+   "behaviour": "Turn: +/-1 degree per detent (faster when spun [NC]) on nav.crs_deg for VOR1/VOR2/LOC course, and for GPS only in OBS mode (otherwise the GPS course follows the active leg and turning does nothing [NC]). A selected-course readout appears upper right of the HSI and hides about 3 s after the last turn (IM 7-18). Push (new input): OBS = course to the active waypoint (CRG p.1); VOR = course to the station, needle centred, TO flag [NC]. In flight: VOR CDI deviation and AP NAV tracking use this course; LOC deviation does not depend on it.",
+   "confirm_why": "Partly: push with a VOR/LOC source and the no-effect rule with GPS outside OBS are not documented."
+  },
+  {
+   "id": "joystick",
+   "fn_en": "Turning changes the map range (clockwise shows a larger area). Pushing starts panning: a pointer appears and moving the stick moves it over the map; ENT then shows information for the item under it.",
+   "fn_ar": "التدوير يغيّر مدى الخريطة (مع عقارب الساعة تظهر مساحة أكبر). الضغط يبدأ تحريك الخريطة: يظهر مؤشر يتحرك بتحريك العصا، ثم يعرض مفتاح الإدخال معلومات ما تحته.",
+   "src": "CRG 190-00384-13B p.76 (PDF 94); p.34-35 (PDF 52-53); p.44 (PDF 62); p.56-57 (PDF 74-75)",
+   "confirmed": true,
+   "behaviour": "Becomes knob + push + 2-axis stick (today a momentary only). Turn (wheel, rotate gesture, +/- keys): one range step up/down on the map of the focused display: the PFD inset map when it is shown, else the MFD map page (focus adaptation, see spec). Push: pan mode on, pointer starts at the airplane; drag/arrow keys move it; the map stops following the airplane; an info line names the item under the pointer; ENT = its information, or the Create User Waypoint / Review Airspaces menu; on the MFD FPL page LD WPT inserts the point. Second push or CLR = pan off, map re-centred [NC]. In flight the map moves with the airplane except while panning. Needs that display powered.",
+   "confirm_why": "Partly: documented for the MFD map pages only. Assumed: it also sets the PFD inset-map range; a second push ends panning; the range ladder is not in the documents.",
+   "new_name_en": "Map joystick (RANGE / PAN)",
+   "new_name_ar": "عصا الخريطة (المدى والتحريك)"
+  },
+  {
+   "id": "direct_to",
+   "fn_en": "Opens the Direct-to window: enter or pick an identifier, press ENT, then ENT again on ACTIVATE? to fly straight to it from present position. MENU in that window cancels a direct-to.",
+   "fn_ar": "يفتح نافذة الطيران المباشر: تُدخل رمز النقطة أو تختارها ثم مفتاح الإدخال، ثم الإدخال مرة ثانية على «تفعيل» فتطير مباشرة إليها من موقعك الحالي. ومفتاح القائمة في النافذة يلغي الطيران المباشر.",
+   "src": "CRG 190-00384-13B p.23-24 (PDF 41-42); p.40-41 (PDF 58-59)",
+   "confirmed": true,
+   "behaviour": "Press: Direct-to window on the focused display (PFD: lower-right window, cursor on the identifier). Small FMS = letters, or ccw pick list FPL/NRST/RECENT/USER; large FMS = next field (ALT, MSL/AGL, OFFSET, CRS); ENT accepts; ENT on ACTIVATE? starts a GPS leg from present position to the point; the CDI (GPS) and AP NAV follow it. HOLD? instead of ACTIVATE? defines a hold. MENU = 'Cancel Direct-To NAV' + ENT: the active plan resumes on its nearest leg. CLR or a second D-> press closes [NC]. Without a GPS position: 'NO GPS POSITION'. Works on the ground (planning) and in flight.",
+   "confirm_why": "Partly: which identifier is pre-filled is not stated (assumed: the active waypoint, or the item under the map pointer); closing by CLR/second press assumed."
+  },
+  {
+   "id": "menu",
+   "fn_en": "Opens the options menu of the page or window in view: for example Map Setup on the map, Activate Leg on the flight plan, all V-speed bugs on or off in the timer window, or cancelling a direct-to.",
+   "fn_ar": "يفتح قائمة خيارات الصفحة أو النافذة المعروضة، مثل إعداد الخريطة، أو تفعيل مقطع في خطة الرحلة، أو تشغيل كل علامات السرعات المرجعية أو إطفائها، أو إلغاء الطيران المباشر.",
+   "src": "CRG 190-00384-13B p.25 (PDF 43); p.2 (PDF 20); p.24 (PDF 42); p.29 (PDF 47); p.36 (PDF 54); p.39-42 (PDF 57-60); p.51 (PDF 69); p.53 (PDF 71); p.80-81 (PDF 98-99); p.90 (PDF 108)",
+   "confirmed": true,
+   "behaviour": "Press: menu list for the focused page/window; FMS highlights, ENT selects, CLR or MENU closes. Menus: Navigation Map (Map Setup; orientation [NC]); Active FPL (Activate Leg, Delete Flight Plan, Hold At Waypoint, Hold At Present Position, Invert, Store, Load Airway, Temperature Compensation); FPL Catalog (Create New Flight Plan); Direct-to (Cancel Direct-To NAV); TMR/REF (all V-speed bugs on / off); Trip Planning (Set WPT to Present Position); Traffic Map (altitude mode BELOW/NORMAL/ABOVE/UNREST and Show Flight IDs; documented for the optional ADS-B traffic system, CRG p.80-81); PFD with no window open: PFD Setup menu [contents NC: proposed display brightness auto/manual]. Same in flight.",
+   "confirm_why": "Partly: the contents of the PFD Setup menu (MENU with no PFD window open) are not in the source."
+  },
+  {
+   "id": "fpl",
+   "fn_en": "Shows the active flight plan: a window on the PFD with the cursor already active, or the Active Flight Plan page on the MFD; from that page the small FMS knob reaches the stored flight plans.",
+   "fn_ar": "يعرض خطة الرحلة النشطة: نافذة في الشاشة الرئيسية والمؤشر فيها جاهز، أو صفحة في الشاشة متعددة الوظائف، ومنها يصل المقبض الصغير إلى الخطط المحفوظة.",
+   "src": "CRG 190-00384-13B p.24 (PDF 42); p.26 (PDF 44); p.36-39 (PDF 54-57); p.41-43 (PDF 59-61)",
+   "confirmed": true,
+   "behaviour": "Press, PFD focus: FPL window lower right; large FMS = row; small FMS = insert a waypoint before the highlighted one through the Waypoint Information window, ENT, ENT; CLR on a waypoint = 'REMOVE ...?' + ENT; ENT on a white altitude designates it for VNAV (blue), CLR un-designates. Second FPL press closes [NC]. MFD focus: Active Flight Plan page (softkeys ACT LEG, LD WPT, LD AIRWY, SHW CHRT); small FMS = Flight Plan Catalog (NEW, ACTIVE, EDIT, INVERT, COPY, DELETE). In flight: edits change the GPS route at once; the active leg is magenta.",
+   "confirm_why": "Partly: closing the PFD window by a second FPL press is assumed."
+  },
+  {
+   "id": "proc",
+   "fn_en": "Opens the procedures menu: select a departure, an arrival or an approach, or activate the approach, vectors-to-final or the missed approach.",
+   "fn_ar": "يفتح قائمة الإجراءات: اختيار إجراء مغادرة أو وصول أو اقتراب، أو تفعيل الاقتراب أو التوجيه إلى المسار النهائي أو الاقتراب الفاشل.",
+   "src": "CRG 190-00384-13B p.47-50 (PDF 65-68); p.17 (PDF 35)",
+   "confirmed": true,
+   "behaviour": "Press: PROC window (PFD lower right, or MFD). Large FMS picks a line, ENT opens it. SELECT APPROACH -> approach of the destination (fictional) -> transition (incl. Vectors) -> MINIMUMS OFF/BARO/TEMP COMP and altitude -> LOAD? or ACTIVATE?. Loading or activating an approach also tunes the approach NAV frequency into NAV active or standby, depending on the CDI. ACTIVATE APPROACH; ACTIVATE VECTOR-TO-FINAL (final course = active leg); ACTIVATE MISSED APPROACH (the GA switch in the air does the same). SELECT DEPARTURE / ARRIVAL -> LOAD?. CLR closes. Parked and in flight; approach legs drive CDI scaling and AP APR.",
+   "confirm_why": "Partly: the on-screen order of the menu lines is assumed."
+  },
+  {
+   "id": "clr",
+   "fn_en": "Erases the entry or closes the window in view: removes the timer/references window, closes information boxes, un-checks a checklist item and asks to remove a highlighted flight-plan waypoint. Proposed: holding it on the MFD returns to the Navigation Map.",
+   "fn_ar": "يمسح الإدخال أو يغلق النافذة المعروضة: يغلق نافذة المؤقت والمراجع ونوافذ المعلومات، ويلغي علامة بند في قائمة الفحص، ويسأل عن حذف نقطة مختارة من خطة الرحلة. مقترح: الضغط المطوّل في الشاشة متعددة الوظائف يرجع إلى صفحة الخريطة.",
+   "src": "CRG 190-00384-13B p.2-3 (PDF 20-21); p.26 (PDF 44); p.41-43 (PDF 59-61); p.55-57 (PDF 73-75); p.104-105 (PDF 122-123)",
+   "confirmed": true,
+   "behaviour": "Press: in an edit field, erase the typed entry (old value back); else close the focused window or menu; on an FPL row: REMOVE confirmation; on a VNAV altitude: un-designate; checklist: uncheck; in pan mode: end pan [NC]. Hold >= 1 s with MFD focus: Navigation Map page [NC]. Same in flight.",
+   "confirm_why": "Partly: closing the Direct-to, FPL, PROC and NRST windows with CLR, and press-and-hold to the Navigation Map, are assumed."
+  },
+  {
+   "id": "ent",
+   "fn_en": "Accepts the highlighted entry and moves on: confirms ACTIVATE?/LOAD? prompts, loads a highlighted frequency into standby, activates a typed transponder code at once, starts/stops/resets the timer, ticks a checklist item and acknowledges the MFD start-up page.",
+   "fn_ar": "يقبل الإدخال المختار وينتقل للتالي: يؤكد التفعيل أو التحميل، ويضع التردد المختار في الخانة الاحتياطية، ويفعّل رمز جهاز الإرسال الراداري فوراً، ويشغّل المؤقت أو يوقفه أو يصفّره، ويعلّم بند قائمة الفحص، ويقر صفحة بدء التشغيل.",
+   "src": "CRG 190-00384-13B p.2 (PDF 20); p.16-17 (PDF 34-35); p.23 (PDF 41); p.34 (PDF 52); p.104 (PDF 122); p.153 (PDF 171)",
+   "confirmed": true,
+   "behaviour": "Press on the focused window/page: accept field -> next field; answer prompts; NRST/info-page frequency -> standby of the active COM (PFD) or of the tuning-box radio (MFD); FMS-typed XPDR code -> active now (otherwise after 10 s); timer START?/STOP?/RESET?; checklist CHECK; map pointer -> information or Create User Waypoint; Power-up page acknowledge. Same in flight."
+  },
+  {
+   "id": "fms_outer",
+   "fn_en": "Large FMS ring: moves the cursor from field to field in a window; with no cursor on the MFD it steps between page groups.",
+   "fn_ar": "الحلقة الكبيرة لمقبض إدارة الرحلة: تنقل المؤشر بين الحقول في النافذة، وفي الشاشة متعددة الوظائف بلا مؤشر تنتقل بين مجموعات الصفحات.",
+   "src": "CRG 190-00384-13B p.29-30 (PDF 47-48); p.2 (PDF 20); p.16 (PDF 34); p.104 (PDF 122)",
+   "confirmed": true,
+   "behaviour": "Turn: cursor active -> field/line +/-1. No cursor, MFD focus -> page group MAP -> WPT -> AUX -> NRST [NC] -> MAP (Checklist page also reachable, CRG p.104); the page shown is the last one used in that group [NC]; a group/page indicator in the MFD lower right [NC]. PFD focus with no window: no effect [NC]. XPDR code by FMS: moves to the last two digits. Same in flight.",
+   "confirm_why": "Partly: an MFD NRST page group and the page shown on entering a group are not in the documents."
+  },
+  {
+   "id": "fms_inner",
+   "fn_en": "Small FMS knob: turning changes the value or letter in the highlighted field, or with no cursor on the MFD steps between the pages of the group; pushing switches the cursor on and off.",
+   "fn_ar": "المقبض الصغير: تدويره يغيّر القيمة أو الحرف في الحقل المختار، وفي الشاشة متعددة الوظائف بلا مؤشر ينتقل بين صفحات المجموعة، والضغط عليه يُظهر المؤشر أو يخفيه.",
+   "src": "CRG 190-00384-13B p.29 (PDF 47); p.2-3 (PDF 20-21); p.16 (PDF 34); p.24 (PDF 42); p.32-33 (PDF 50-51); p.36 (PDF 54); p.39 (PDF 57); p.53 (PDF 71); p.57 (PDF 75); p.90 (PDF 108)",
+   "confirmed": true,
+   "behaviour": "Turn: cursor -> value/character (V-speed 1 kt steps, minimums, transponder digit pairs, identifier letters, ON/OFF); in a waypoint field cw = blank entry, ccw = pick list FPL/NRST/RECENT/USER; no cursor, MFD focus -> page +/-1 in the group (FPL page -> Catalog). Push (new input): cursor on/off on MFD pages (PFD windows open with the cursor on); also closes Map Setup, Chart Setup and info boxes. Same in flight."
+  },
+  {
+   "id": "softkey_1",
+   "fn_en": "First softkey under the PFD. Its job is the label shown above it: blank at the top level, OFF on the inset-map level, SYN VIS on the PFD level, digit 0 while entering a transponder code.",
+   "fn_ar": "أول مفتاح وظيفي تحت الشاشة الرئيسية. وظيفته حسب التسمية الظاهرة فوقه: فارغ في المستوى الأعلى، وإطفاء الخريطة الصغيرة في مستواها، وخيارات الرؤية الاصطناعية في مستوى الإعدادات، والرقم 0 عند إدخال رمز جهاز الإرسال الراداري.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); p.87 (PDF 105); IM 172S NAV III r3 p.7-15 (PDF 209)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: blank (proposed ENGINE while the EIS strip is on the PFD, opening ENGINE/LEAN/SYSTEM at keys 1-3 [NC]) | INSET: OFF = remove the inset map (return to TOP [NC]) | PFD: SYN VIS = synthetic-vision level (optional; blank unless SVT is installed) | SYN VIS: PATHWAY on/off (needs SYN TERR [NC]) | WIND, HSI FMT, ALT UNIT, XPDR: blank | CODE: digit 0. Common softkey rules: spec section 4.",
+   "confirm_why": "Partly: the ENGINE key on the reversionary PFD is not documented."
+  },
+  {
+   "id": "softkey_2",
+   "fn_en": "Second softkey. INSET at the top level shows the small moving map; on the inset level it is DCLTR (map detail), on the PFD level DFLTS (defaults), digit 1 in code entry.",
+   "fn_ar": "المفتاح الوظيفي الثاني. في المستوى الأعلى يُظهر الخريطة الصغيرة المتحركة، وفي مستواها يقلل تفاصيلها، وفي مستوى الإعدادات يعيد الإعدادات الافتراضية، والرقم 1 عند إدخال الرمز.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: INSET = inset map lower left + INSET level | INSET: DCLTR cycle DCLTR (all) -> DCLTR-1 (land data off) -> DCLTR-2 (+ special-use airspace off) -> DCLTR-3 (only the active plan) -> DCLTR | PFD: DFLTS = PFD settings to defaults incl. feet and inHg (list of defaults [NC]) | SYN VIS: SYN TERR on/off | WIND, HSI FMT, ALT UNIT, XPDR: blank | CODE: digit 1. Common softkey rules: spec section 4.",
+   "confirm_why": "Partly: the full list of settings DFLTS resets is not given."
+  },
+  {
+   "id": "softkey_3",
+   "fn_en": "Third softkey. Blank at the top level; WIND on the PFD level; STBY (transponder standby) on the transponder level; digit 2 in code entry.",
+   "fn_ar": "المفتاح الوظيفي الثالث. فارغ في المستوى الأعلى، ويفتح خيارات الرياح في مستوى الإعدادات، ويضع جهاز الإرسال الراداري على الانتظار في مستواه، والرقم 2 عند إدخال الرمز.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: blank | INSET: WX LGND (optional data-link weather; blank, not installed) | PFD: WIND -> WIND level, wind window left of the HSI | SYN VIS: HRZN HDG on/off | WIND: OPTN 1 = head/tail-wind and crosswind component arrows with values | HSI FMT, ALT UNIT: blank | XPDR: STBY = no replies | CODE: digit 2. Common softkey rules: spec section 4."
+  },
+  {
+   "id": "softkey_4",
+   "fn_en": "Fourth softkey. PFD at the top level opens the display settings; TRAFFIC on the inset level; ON (Mode A) on the transponder level; digit 3 in code entry.",
+   "fn_ar": "المفتاح الوظيفي الرابع. في المستوى الأعلى يفتح إعدادات الشاشة، ويعرض الحركة الجوية على الخريطة الصغيرة، ويشغّل جهاز الإرسال الراداري بلا ارتفاع في مستواه، والرقم 3 عند إدخال الرمز.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: PFD -> PFD level | INSET: TRAFFIC cycle off -> TRFC-1 (traffic symbols on the inset) -> TRFC-2 (inset shows the traffic map) -> off | PFD: DME = DME information window on/off | SYN VIS: APTSIGNS on/off | WIND: OPTN 2 = wind arrow + speed | HSI FMT, ALT UNIT: blank | XPDR: ON = Mode A, code without altitude | CODE: digit 3. Common softkey rules: spec section 4."
+  },
+  {
+   "id": "softkey_5",
+   "fn_en": "Fifth softkey. OBS at the top level holds the GPS on the active waypoint (the IM calls it the OBS/SUSP softkey; proposed: it reads SUSP while automatic waypoint sequencing is suspended); TOPO on the inset level; BRG1 on the PFD level; ALT (Mode C) on the transponder level.",
+   "fn_ar": "المفتاح الوظيفي الخامس. في المستوى الأعلى يثبّت الملاحة بالأقمار على النقطة النشطة (يسميه الدليل مفتاح OBS/SUSP؛ مقترح: تظهر عليه SUSP عندما يتوقف الانتقال التلقائي بين النقاط)، ويعرض التضاريس الطبيعية على الخريطة الصغيرة، ويدير مؤشر الاتجاه الأول، ويضع جهاز الإرسال الراداري على إرسال الارتفاع.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); p.1 (PDF 19); IM 172S NAV III r3 p.7-15 (PDF 209); p.4-20 (PDF 116)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: OBS = GPS OBS mode on/off (only with GPS as CDI source [greyed with VOR: NC]); CRS sets the course to/from the waypoint; label SUSP while the GPS has suspended sequencing (missed-approach point, approach hold): press = resume | INSET: TOPO on/off | PFD: BRG1 cycle NAV1 -> GPS -> ADF -> OFF (ADF step skipped, no ADF installed [NC]) | WIND: OPTN 3 = arrow + direction and speed numbers | XPDR: ALT = Mode C altitude reporting | CODE: digit 4. Common softkey rules: spec section 4.",
+   "confirm_why": "Partly: OBS is documented (CRG p.1, figure p.141). SUSP appears only as 'OBS/SUSP softkey' in IM p.4-20 (PDF 116) with no description; the SUSP meaning (suspended sequencing, press = resume), OBS with a VOR source and skipping ADF are assumed."
+  },
+  {
+   "id": "softkey_6",
+   "fn_en": "Sixth softkey. CDI at the top level changes the navigation source of the HSI (GPS, NAV1, NAV2); TERRAIN on the inset level; HSI FMT on the PFD level; GND on the transponder level.",
+   "fn_ar": "المفتاح الوظيفي السادس. في المستوى الأعلى يغيّر مصدر الملاحة في مؤشر المسار (الأقمار أو الملاحة 1 أو 2)، ويعرض التضاريس على الخريطة الصغيرة، ويفتح شكل مؤشر المسار، ويضع جهاز الإرسال الراداري على الوضع الأرضي.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209); CRG 190-00384-13B p.1-3 (PDF 19-21); p.15-17 (PDF 33-35)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: CDI cycle GPS -> VOR1/LOC1 -> VOR2/LOC2 -> GPS; choosing a NAV also moves the tuning box to that NAV's standby; with the AP in NAV/APR the lateral mode reverts to ROL (IM 7-19, CRG p.19) | INSET: TERRAIN on/off | PFD: HSI FMT -> 360/ARC level | WIND: OFF = remove the wind window | HSI FMT: 360 HSI | ALT UNIT: METERS on/off (metre readout added) | XPDR: GND = ground mode (no Mode A/C replies) | CODE: digit 5. Common softkey rules: spec section 4."
+  },
+  {
+   "id": "softkey_7",
+   "fn_en": "Seventh softkey. DME at the top level opens the DME tuning window; BRG2 on the PFD level; ARC HSI in the HSI format level; VFR (code 1200) on the transponder level.",
+   "fn_ar": "المفتاح الوظيفي السابع. في المستوى الأعلى يفتح نافذة اختيار مصدر جهاز قياس المسافة، ويدير مؤشر الاتجاه الثاني، ويعرض مؤشر المسار على شكل قوس، ويضع رمز الطيران البصري 1200.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209); CRG 190-00384-13B p.1-3 (PDF 19-21); p.15-17 (PDF 33-35)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: DME (optional, installed here) = ADF/DME tuning window: large FMS to the DME source field, small FMS NAV1/NAV2, ENT | INSET: STRMSCP (optional; blank) | PFD: BRG2 cycle NAV2 -> GPS -> ADF -> OFF (ADF skipped [NC]) | HSI FMT: ARC HSI | XPDR: VFR = code 1200, pressed again = previous code | CODE: digit 6. Common softkey rules: spec section 4.",
+   "confirm_why": "Partly: a HOLD choice in the DME window and skipping ADF are assumed."
+  },
+  {
+   "id": "softkey_8",
+   "fn_en": "Eighth softkey. XPDR at the top level opens the transponder keys; CODE on the transponder level opens the digit keys; IN (inches) on the units level; digit 7 in code entry.",
+   "fn_ar": "المفتاح الوظيفي الثامن. في المستوى الأعلى يفتح مفاتيح جهاز الإرسال الراداري، وفي مستواه يفتح مفاتيح الأرقام، ويعرض الضغط بالبوصة في مستوى الوحدات، والرقم 7 عند إدخال الرمز.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209); CRG 190-00384-13B p.1-3 (PDF 19-21); p.15-17 (PDF 33-35)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: XPDR -> XPDR level | INSET: NEXRAD/PRECIP (optional; blank) | PFD: blank | ALT UNIT: IN = baro in inHg | XPDR: CODE -> CODE level (digits 0-7) | CODE: digit 7. Common softkey rules: spec section 4."
+  },
+  {
+   "id": "softkey_9",
+   "fn_en": "Ninth softkey. IDENT at the top level (and on the transponder levels) sends the identification pulse for 18 seconds; ALT UNIT on the PFD level; HPA on the units level.",
+   "fn_ar": "المفتاح الوظيفي التاسع. في المستوى الأعلى ومستويات جهاز الإرسال الراداري يرسل نبضة التعريف لمدة 18 ثانية، ويفتح وحدات الارتفاع في مستوى الإعدادات، ويعرض الضغط بالهيكتوباسكال.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: IDENT = 18 s identification pulse ('IDNT' shown in the transponder box [NC]); only in ON/ALT [NC] | INSET: XM LTNG/DL LTNG (optional; blank) | PFD: ALT UNIT -> units level | ALT UNIT: HPA = baro in hPa | XPDR: IDENT | CODE: IDENT. Common softkey rules: spec section 4."
+  },
+  {
+   "id": "softkey_10",
+   "fn_en": "Tenth softkey. TMR/REF at the top level opens the timer, V-speed bugs and minimums window; STD BARO on the PFD level sets standard pressure; BKSP in code entry deletes the last digit.",
+   "fn_ar": "المفتاح الوظيفي العاشر. في المستوى الأعلى يفتح نافذة المؤقت وعلامات السرعات المرجعية والحد الأدنى للهبوط، ويضبط الضغط القياسي في مستوى الإعدادات، ويمسح آخر رقم عند إدخال الرمز.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209); CRG 190-00384-13B p.1-3 (PDF 19-21); p.15-17 (PDF 33-35)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: TMR/REF = Timer/References window on/off (also closed by CLR) | INSET: METAR (optional on the inset; blank) | PFD: STD BARO = 29.92 inHg / 1013 hPa | SYN VIS, WIND, HSI FMT, ALT UNIT, XPDR: blank | CODE: BKSP = remove the last digit. Common softkey rules: spec section 4."
+  },
+  {
+   "id": "softkey_11",
+   "fn_en": "Eleventh softkey. NRST at the top level opens the nearest-airports window; on every sub-level it is BACK.",
+   "fn_ar": "المفتاح الوظيفي الحادي عشر. في المستوى الأعلى يفتح نافذة أقرب المطارات، وفي كل المستويات الأخرى يرجع إلى المستوى السابق.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209); CRG 190-00384-13B p.1-3 (PDF 19-21); p.15-17 (PDF 33-35)",
+   "confirmed": true,
+   "behaviour": "Labels by level - TOP: NRST = Nearest Airports window on/off [closing by a second press NC]; FMS highlights a frequency, ENT puts it in the active COM's standby | INSET, PFD, XPDR: BACK -> TOP | SYN VIS, WIND, HSI FMT, ALT UNIT: BACK -> PFD level | CODE: BACK -> XPDR level (a half-typed code is dropped and the old code kept [NC]). Common softkey rules: spec section 4.",
+   "confirm_why": "Partly: closing NRST by a second press and what BACK does to a half-typed code are assumed."
+  },
+  {
+   "id": "softkey_12",
+   "fn_en": "Twelfth softkey: ALERTS on every level, opening the message list. While a warning is active its label reads WARNING and pressing it acknowledges the warning.",
+   "fn_ar": "المفتاح الوظيفي الثاني عشر: التنبيهات في كل المستويات ويفتح قائمة الرسائل. عند وجود تحذير تتغير تسميته إلى WARNING والضغط عليه يقرّ بالتحذير.",
+   "src": "CRG 190-00384-13B p.141-146 (PDF 159-164); IM 172S NAV III r3 p.7-15 (PDF 209); IM 172S NAV III r3 p.3-36 (PDF 96)",
+   "confirmed": true,
+   "behaviour": "Labels by level - Every level: ALERTS = Alerts (message) window on/off. When a warning annunciation is active the label reads WARNING; pressing it acknowledges: the continuous tone stops and the annunciation stays steady until the condition clears. Proposed the same for CAUTION (single tone) [NC]. Common softkey rules: spec section 4.",
+   "confirm_why": "Partly: IM p.3-36 (PDF 96) documents the acknowledgement for CO LVL HIGH only (tone continues until the PFD softkey under WARNING is pushed, then the annunciation stays steady). That WARNING replaces ALERTS on key 12, that all WARNING alerts behave the same, and any CAUTION relabelling are assumed."
+  },
+  {
+   "id": "aud_com1",
+   "fn_en": "COM1 MIC: makes COM1 the transmitter for every push-to-talk and also lets the crew hear COM1 (transmit and receive). Its lamp shows the choice.",
+   "fn_ar": "ميكروفون الاتصال 1: يجعل جهاز الاتصال الأول هو جهاز الإرسال لكل مفاتيح الإرسال، ويُسمع صوته أيضاً. يضيء مصباحه ليدل على الاختيار.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34); p.18 (PDF 36); IM 172S NAV III r3 p.7-68 (PDF 262)",
+   "confirmed": true,
+   "behaviour": "Press: audio.mic = COM1, lamp on, COM2 MIC lamp off, PA off. COM1 active frequency shown in the 'selected' colour on the PFD (green proposed [NC]), the other COM white. PTT and hand mic transmit on the COM1 active frequency; COM1 audio heard. Proposed label 'COM1 MIC'. Audio power rule: spec section 13. Same in flight.",
+   "confirm_why": "Partly: that one MIC key deselects the other is implied, not stated. The real panel's separate receive-only COM1/COM2 keys are not on our panel.",
+   "new_name_en": "Audio panel COM1 MIC key",
+   "new_name_ar": "مفتاح ميكروفون الاتصال 1 في لوحة الصوت"
+  },
+  {
+   "id": "aud_com2",
+   "fn_en": "COM2 MIC: makes COM2 the transmitter for every push-to-talk and also lets the crew hear COM2. Its lamp shows the choice.",
+   "fn_ar": "ميكروفون الاتصال 2: يجعل جهاز الاتصال الثاني هو جهاز الإرسال لكل مفاتيح الإرسال، ويُسمع صوته أيضاً. يضيء مصباحه ليدل على الاختيار.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34); p.18 (PDF 36)",
+   "confirmed": true,
+   "behaviour": "Press: audio.mic = COM2, lamp on, COM1 MIC off, PA off; transmit and receive on COM2 active. COM2 is lost with AVN BUS 2 off (IM 3-16): the IM tells the pilot to select COM1 MIC and NAV1 before that. Proposed label 'COM2 MIC'. Audio power rule: spec section 13. Same in flight.",
+   "confirm_why": "Partly: that one MIC key deselects the other is implied, not stated.",
+   "new_name_en": "Audio panel COM2 MIC key",
+   "new_name_ar": "مفتاح ميكروفون الاتصال 2 في لوحة الصوت"
+  },
+  {
+   "id": "aud_nav1",
+   "fn_en": "Turns NAV1 audio (the station's Morse identifier) on or off in the headset. It does not change which radio the CDI uses.",
+   "fn_ar": "يشغّل أو يوقف سماع صوت جهاز الملاحة الأول (رمز مورس للمحطة) في السماعة، ولا يغيّر مصدر مؤشر المسار.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34)",
+   "confirmed": true,
+   "behaviour": "Toggle with lamp. ON: NAV1 audio (Morse ident of the tuned fictional VOR/LOC) mixed into the headset at the NAV1 volume and ID setting; any number of radio keys may be on together. Needs NAV1 powered and the station in range. Remove 'simplified'. Audio power rule: spec section 13. Same in flight."
+  },
+  {
+   "id": "aud_nav2",
+   "fn_en": "Turns NAV2 audio (the station's Morse identifier) on or off in the headset.",
+   "fn_ar": "يشغّل أو يوقف سماع صوت جهاز الملاحة الثاني (رمز مورس للمحطة) في السماعة.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34); IM 172S NAV III r3 p.3-16 (PDF 76)",
+   "confirmed": true,
+   "behaviour": "Toggle with lamp. ON: NAV2 ident audio mixed in, as NAV1. NAV2 is lost with AVN BUS 2 off. Remove 'simplified'. Audio power rule: spec section 13. Same in flight."
+  },
+  {
+   "id": "aud_mkr",
+   "fn_en": "Marker-beacon key. Documented: pressing it during a recorded-message playback stops the playback. Proposed: it switches marker-beacon tones on or off, and pressing it while a tone sounds mutes that tone.",
+   "fn_ar": "مفتاح منارات الإشارة. الموثّق: الضغط عليه أثناء إعادة تشغيل رسالة مسجلة يوقفها. مقترح: يشغّل أو يوقف نغمات منارات الإشارة، والضغط أثناء النغمة يكتمها.",
+   "src": "CRG 190-00384-13B p.17 (PDF 35); IM 172S NAV III r3 p.7-63 (PDF 257); p.7-67 (PDF 261)",
+   "confirmed": false,
+   "behaviour": "Toggle audio.mkr with lamp. Passing over a fictional ILS outer/middle/inner marker lights O/M/I on the PFD whenever the audio panel (which holds the marker receiver) is powered [colours and place NC]; the matching tone pattern is heard only with MKR on [tone values to be taken from a published source]. Press while a tone sounds = mute it until the next beacon [NC]. Parked: nothing unless over a beacon; in flight on ILS approaches. Proposed label 'MKR/MUTE'. Remove 'simplified'. Audio power rule: spec section 13. Same in flight.",
+   "confirm_why": "The marker function of this key is not described (only stopping playback, and our panel has no PLAY key). Assumed: lamp on = marker audio on; press during a tone = mute; lights always shown.",
+   "new_name_en": "Audio panel MKR/MUTE key",
+   "new_name_ar": "مفتاح منارات الإشارة وكتمها في لوحة الصوت"
+  },
+  {
+   "id": "aud_dme",
+   "fn_en": "Turns DME audio (the DME station identifier) on or off in the headset.",
+   "fn_ar": "يشغّل أو يوقف سماع صوت جهاز قياس المسافة (رمز تعريف المحطة) في السماعة.",
+   "src": "CRG 190-00384-13B p.16 (PDF 34)",
+   "confirmed": true,
+   "behaviour": "Toggle with lamp. ON: Morse ident of the DME the DME source follows (NAV1 or NAV2 pair, chosen in the DME tuning window) mixed in. Needs the DME powered (ADF DME breaker, AVN BUS 1) and a station in range. Remove 'simplified'. Audio power rule: spec section 13. Same in flight."
+  },
+  {
+   "id": "aud_pa",
+   "fn_en": "Passenger address: the COM MIC lamp goes out and the active COM frequency turns white (no COM selected); a push-to-talk then speaks over the cabin speaker, and the PA lamp flashes about once a second while it is held.",
+   "fn_ar": "النداء للركاب: ينطفئ مصباح ميكروفون الاتصال ويصير تردد الاتصال النشط أبيض (لا جهاز اتصال مختار)، ثم يتكلم مفتاح الإرسال عبر سمّاعة المقصورة، ويومض مصباح النداء مرة كل ثانية تقريباً ما دام مضغوطاً.",
+   "src": "CRG 190-00384-13B p.18 (PDF 36)",
+   "confirmed": false,
+   "behaviour": "Toggle audio.pa. ON: MIC lamps off, active COM frequencies white, PTT/hand mic do NOT transmit on any COM; while PTT is held the pilot's voice goes to the cabin speaker and the PA lamp flashes about 1/s. OFF (press again, or a COM MIC key [NC]): previous MIC radio back. Same in flight (an ATC call is impossible while PA is on). Remove 'simplified'. Audio power rule: spec section 13. Same in flight.",
+   "confirm_why": "Documented only under a heading for other models (182T, 206H); whether the 172S has PA is not stated. Restoring the previous MIC on exit is assumed."
+  },
+  {
+   "id": "aud_spkr",
+   "fn_en": "Switches the cabin speaker on or off. All selected radios can be heard on it, it is muted while a push-to-talk is held, and autopilot, traffic and altitude alerts are always heard on it.",
+   "fn_ar": "يشغّل سمّاعة المقصورة أو يطفئها. تُسمع منها كل الأجهزة المختارة، وتسكت أثناء الضغط على مفتاح الإرسال، وتنبيهات الطيار الآلي والحركة الجوية والارتفاع تُسمع منها دائماً.",
+   "src": "CRG 190-00384-13B p.18 (PDF 36); IM 172S NAV III r3 p.7-67 (PDF 261)",
+   "confirmed": true,
+   "behaviour": "Toggle audio.spkr. ON: the selected radio mix also plays on the cabin speaker (trainer: an 'open cabin' audio path heard without headset, e.g. louder engine-free mix [design]); muted while any PTT is held. AP disconnect, traffic and altitude aural alerts always play on the speaker, even OFF. Remove 'simplified'. Audio power rule: spec section 13. Same in flight."
+  },
+  {
+   "id": "aud_pilot",
+   "fn_en": "Pilot intercom isolation: when lit, the pilot hears only the selected radios and himself, while the copilot and passengers talk to each other and hear the music.",
+   "fn_ar": "عزل الطيار في الإنتركوم: عند إضاءته يسمع الطيار الأجهزة المختارة وصوته فقط، بينما يتكلم المساعد والركاب فيما بينهم ويسمعون الموسيقى.",
+   "src": "CRG 190-00384-13B p.18 (PDF 36); IM 172S NAV III r3 p.7-68 (PDF 262)",
+   "confirmed": true,
+   "behaviour": "Toggle audio.pilot. OFF (ALL): everyone hears radios, pilot, copilot, passengers, music. ON (PILOT): pilot hears selected radios + pilot only (instructor/passenger voices and AUX music cut for the pilot); copilot and passengers hear each other and music. COPILOT and CREW modes need the COPLT key, not on our panel. Remove 'simplified'. Audio power rule: spec section 13. Same in flight."
+  },
+  {
+   "id": "display_backup",
+   "fn_en": "Red button that switches reversionary mode on and off by hand: flight instruments and the engine strip are shown together on the displays, for use when a display problem was not detected automatically.",
+   "fn_ar": "زر أحمر يشغّل الوضع الاحتياطي يدوياً أو يوقفه: تُعرض أجهزة الطيران ومؤشرات المحرك معاً على الشاشات، ويُستعمل إذا لم يكتشف النظام مشكلة الشاشة تلقائياً.",
+   "src": "CRG 190-00384-13B p.109 (PDF 127); IM 172S NAV III r3 p.7-10 (PDF 204); p.7-63 (PDF 257); p.2-14 (PDF 50)",
+   "confirmed": true,
+   "behaviour": "Toggle disp.backup -> disp.reversion. ON: each working display shows the PFD layout with the EIS strip on its left (IM 7-63: flight and basic engine data on both); MFD map pages and MFD softkey labels are gone; the PFD inset map is the only map; EIS pages via the proposed ENGINE softkey. OFF: normal layout. Automatic reversion happens without the button when a display fails (power, breaker, failure mode). Replace the current embed.js effect (MFD goes dark): a dark MFD is an MFD failure, not this button. Works whenever a display is powered. Same parked and in flight."
+  },
+  {
+   "id": "mfd",
+   "fn_en": "Right-hand display. Normally it shows the moving map and the other MFD pages (map, waypoint and auxiliary page groups, the flight-plan pages and the checklist page), with the engine strip on its left. In reversionary mode it shows flight instruments and engine data instead.",
+   "fn_ar": "الشاشة اليمنى. تعرض عادةً الخريطة المتحركة وبقية صفحاتها (مجموعات صفحات الخريطة والنقاط والصفحات المساعدة، وصفحات خطة الطيران، وصفحة قوائم الفحص)، ومؤشرات المحرك على يسارها. في الوضع الاحتياطي تعرض أجهزة الطيران وبيانات المحرك بدلاً منها.",
+   "src": "IM 172S NAV III r3 p.7-10 (PDF 204); p.7-29 (PDF 223); p.7-46 (PDF 240); p.7-63 (PDF 257); CRG 190-00384-13B p.5-12 (PDF 23-30); p.29-30 (PDF 47-48); p.36 (PDF 54); p.104 (PDF 122); p.109 (PDF 127)",
+   "confirmed": true,
+   "behaviour": "Power: AVN BUS 2 + MFD breaker (IM schematic; fix json bus 'avn1' -> 'avn2'). Off/failed: dark screen and the PFD reverts automatically (flight + EIS on the PFD). Pages: groups MAP, WPT, AUX, FPL, NRST [NC list]; page selection by the FMS knob group while the MFD has focus [adaptation, NC]: tap the MFD screen -> cyan frame, then large FMS = page group, small FMS = page in group, FPL = flight plan page, D-> = direct-to on the MFD, MENU = page menu, CLR held = back to the navigation map [NC]. MFD softkeys (ENGINE, MAP, DCLTR, CHKLIST...) drawn and tappable inside the bottom strip of the MFD screen (our panel has no MFD softkey row). Joystick: map range and pan on the focused display. Default page at power-up: navigation map [NC]. RPM over the red line forces the ENGINE page (IM 7-30). Same parked and in flight; brightness from the AVIONICS dimmer.",
+   "confirm_why": "Partly: the display and its pages are documented. Our adaptation: our MFD has no softkeys, FMS knob or joystick of its own, so pages are reached through focus-on-tap, the PFD-bezel FMS group and softkey labels drawn in the screen; a NRST page group and the default page at power-up are assumed."
+  },
+  {
+   "id": "eis",
+   "fn_en": "Engine strip on the left of the MFD: engine speed, fuel flow, oil pressure and temperature, exhaust and cylinder temperatures, vacuum, fuel quantity, volts and amps. Softkeys switch it between ENGINE, LEAN and SYSTEM pages; it moves to the PFD in reversionary mode.",
+   "fn_ar": "شريط مؤشرات المحرك على يسار الشاشة اليمنى: سرعة دوران المحرك، تدفق الوقود، ضغط الزيت وحرارته، حرارة العادم والأسطوانات، الفاكيوم، كمية الوقود، الفولت والأمبير. المفاتيح الوظيفية تبدّل بين صفحات المحرك والتنحيف والأنظمة، وينتقل إلى الشاشة الرئيسية في الوضع الاحتياطي.",
+   "src": "CRG 190-00384-13B p.5-12 (PDF 23-30); IM 172S NAV III r3 p.7-29 - 7-30 (PDF 223-224); p.7-49 - 7-50 (PDF 243-244)",
+   "confirmed": true,
+   "behaviour": "Pages: ENGINE (default), LEAN (EGT/CHT bars for 4 cylinders; CYL SLCT picks the cylinder; ASSIST marks the first cylinder to peak and shows the difference from peak), SYSTEM (volts M/E, amps M/S, fuel used, fuel remaining with RST FUEL and GAL REM keys). Alert colours: green/white normal, yellow caution, red warning; RPM at or above the red line turns red, flashes and forces the ENGINE page (IM 7-30). M volts measured at the WARN breaker, E volts at the NAV1 ENG breaker; 24.5 V or below = red + LOW VOLTS (IM 7-50). Red X on a value whose sensor or the engine/airframe unit has no power (ESS + AVN1 NAV 1 ENG breakers). Parked engine off: zero RPM, OIL PRESSURE warning; in flight live values from the engine model."
+  },
+  {
+   "id": "hdg",
+   "fn_en": "Heading knob: turning it moves the cyan heading bug on the HSI and shows the selected heading in a box that disappears about 3 seconds after you stop turning. The autopilot follows the bug in HDG mode. Pressing it puts the bug on the current heading.",
+   "fn_ar": "مقبض الاتجاه: تدويره يحرّك علامة الاتجاه السماوية على مؤشر المسار ويُظهر الاتجاه المختار في مربع يختفي بعد نحو 3 ثوانٍ من توقف التدوير. الطيار الآلي يتبع العلامة في وضع الاتجاه. الضغط عليه يضع العلامة على الاتجاه الحالي.",
+   "src": "IM 172S NAV III r3 p.7-18 (PDF 212); CRG 190-00384-13B p.22 (PDF 40)",
+   "confirmed": true,
+   "behaviour": "Turn: ap.hdg_bug_deg +/- 1 deg per detent, wraps 001-360 [step NC]. Show 'HDG nnn' box near the HSI, hide 3 s after the last turn (IM 7-18). Push: bug = current magnetic heading (sync) [NC]. In flight with AP/FD in HDG: bank toward the bug (bank limit from the AP model [NC]). Needs the PFD (heading from the attitude/heading unit); with heading invalid the bug is hidden (red X on the HSI). Same parked and in flight.",
+   "confirm_why": "Partly: the knob push (sync) and the step per detent are not in the documents; assumed from common practice.",
+   "new_name_en": "HDG knob (push SYNC)",
+   "new_name_ar": "مقبض الاتجاه (اضغط للمزامنة)"
+  },
+  {
+   "id": "alt_sel",
+   "fn_en": "Selected-altitude knob: turning it moves the cyan altitude bug on the altimeter tape and sets the number in the box at the top of the tape. The autopilot captures this altitude in climbs and descents (ALTS).",
+   "fn_ar": "مقبض الارتفاع المختار: تدويره يحرّك علامة الارتفاع السماوية على شريط الارتفاع ويضبط الرقم في المربع أعلى الشريط. الطيار الآلي يلتقط هذا الارتفاع في الصعود والنزول.",
+   "src": "IM 172S NAV III r3 p.7-17 (PDF 211); CRG 190-00384-13B p.21 (PDF 39)",
+   "confirmed": true,
+   "behaviour": "Turn: ap.alt_sel_ft changes in steps [step size NC: placeholder 100 ft per detent, faster spin 1000 ft; TODO-VERIFY]; range 0 up to a ceiling [NC]. Bug and box shown on the PFD altimeter; ALTS armed automatically in PIT, VS, FLC and GA, then the AP/FD captures and changes to ALT (CRG p.21). Altitude alerting (box flash/tone near and when leaving the selected altitude) [NC: thresholds not in the G1000 sources; the KAP 140 supplement uses 1000 ft before and 200 ft deviation, IM PDF 339, as the closest documented values]. Same parked and in flight; needs PFD power.",
+   "confirm_why": "Partly: step sizes, alerting thresholds and the single-knob layout are assumed; our panel has one knob where the real bezel has a dual knob.",
+   "new_name_en": "ALT SEL knob",
+   "new_name_ar": "مقبض اختيار الارتفاع"
+  },
+  {
+   "id": "afcs_ap",
+   "fn_en": "Engages the autopilot; if the flight director is off it also turns it on in roll hold and pitch hold. Pressing it again disengages the autopilot with the disconnect alert.",
+   "fn_ar": "يشغّل الطيار الآلي، وإذا كان موجّه الطيران مطفأً يشغّله أيضاً في وضعي ثبات الميلان وثبات الانحدار. الضغط مرة ثانية يفصل الطيار الآلي مع تنبيه الفصل.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40); p.113 (PDF 131); IM 172S NAV III r3 Supplement 3 p.S3-11 (PDF 323); p.S3-15 (PDF 327)",
+   "confirmed": true,
+   "behaviour": "Press, AP off: ap.on = true; if FD off -> FD on in ROL + PIT (CRG p.19); 'AP' annunciated green in the AFCS status box; servos fly the FD commands. Press, AP on: AP off, FD stays on, 'AP' flashes yellow and the disconnect tone sounds [form NC; closest documented: 2 s continuous tone with flashing AP, IM S3-11 PDF 323, other autopilot; the tone comes through the audio panel, IM S3-15 PDF 327]. AP also drops on attitude loss, AP DISC, GA in the air, or breaker out. AFCS power/PFT rule: spec section 14.",
+   "confirm_why": "Partly: second-press behaviour and the disconnect alert form are not described in the CRG."
+  },
+  {
+   "id": "afcs_fd",
+   "fn_en": "Turns the flight director command bars on, in roll hold and pitch hold. Pressing it again with the autopilot off removes them.",
+   "fn_ar": "يشغّل أشرطة توجيه الطيران في وضعي ثبات الميلان وثبات الانحدار. الضغط مرة ثانية والطيار الآلي مطفأ يزيلها.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
+   "confirmed": true,
+   "behaviour": "Press, FD off: ap.fd = true, modes ROL/PIT (current bank and pitch held), command bars drawn on the attitude indicator. Press, FD on and AP off: FD off, all modes cleared [NC]. Press with AP on: ignored [NC]. AFCS power/PFT rule: spec section 14.",
+   "confirm_why": "Partly: turning the FD off and the rule with the AP engaged are assumed."
+  },
+  {
+   "id": "afcs_nav",
+   "fn_en": "Navigation mode: the flight director (and autopilot) captures and tracks the HSI source: GPS, VOR, or localizer (glideslope will not arm in this mode).",
+   "fn_ar": "وضع الملاحة: موجّه الطيران (والطيار الآلي) يلتقط ويتبع مصدر مؤشر المسار: الأقمار أو محطة VOR أو الموجّه الأرضي (ولا يُجهَّز منحدر الانزلاق في هذا الوضع).",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
+   "confirmed": true,
+   "behaviour": "Press: requires a valid VOR/LOC signal or an active GPS course for the CDI source (CRG p.20). Mode GPS, VOR or LOC per source; armed (white) until capture, then active (green) [colours NC]; until capture the lateral mode stays ROL or HDG. Pressing again cancels it -> ROL [NC]. Changing the CDI source while NAV is active -> ROL. AFCS power/PFT rule: spec section 14."
+  },
+  {
+   "id": "afcs_alt",
+   "fn_en": "Altitude hold: the flight director holds the altitude at the moment of the press; the held altitude is shown in the AFCS status box.",
+   "fn_ar": "ثبات الارتفاع: موجّه الطيران يثبّت الارتفاع الموجود لحظة الضغط، ويظهر الارتفاع المثبّت في مربع حالة الطيار الآلي.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
+   "confirmed": true,
+   "behaviour": "Press: vertical mode ALT, reference = current altitude (rounded [NC]), shown 'ALT nnnnn ft'. Press again: back to PIT [NC]. ALT is also entered automatically when ALTS captures the selected altitude. UP/DN with ALT active: change the reference [NC]. AFCS power/PFT rule: spec section 14."
+  },
+  {
+   "id": "afcs_vs",
+   "fn_en": "Vertical speed mode: holds the vertical speed at the moment of the press; it can be used to climb or descend to the selected altitude. Proposed: the UP/DN keys change the target.",
+   "fn_ar": "وضع السرعة العمودية: يثبّت سرعة الصعود أو النزول لحظة الضغط، ويمكن استعماله للوصول إلى الارتفاع المختار. مقترح: مفتاحا UP وDN يغيّران الهدف.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
+   "confirmed": true,
+   "behaviour": "Press: vertical mode VS, reference = current vertical speed shown 'VS nnnn fpm'; ALTS armed automatically (captures the selected altitude). Press again: PIT [NC]. UP/DN adjust the reference [step NC]. AFCS power/PFT rule: spec section 14."
+  },
+  {
+   "id": "afcs_flc",
+   "fn_en": "Flight level change: holds the airspeed at the moment of the press while the aircraft climbs or descends to the selected altitude with the power the pilot sets.",
+   "fn_ar": "تغيير مستوى الطيران: يثبّت السرعة الجوية لحظة الضغط بينما تصعد الطائرة أو تنزل إلى الارتفاع المختار بالقدرة التي يضعها الطيار.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
+   "confirmed": true,
+   "behaviour": "Press: vertical mode FLC, reference = current indicated airspeed 'FLC nnn kt'; pitch controls speed (more power = climb, less = descend); ALTS armed. UP/DN change the speed reference [step NC]. Press again: PIT [NC]. AFCS power/PFT rule: spec section 14."
+  },
+  {
+   "id": "afcs_hdg_mode",
+   "fn_en": "Heading select mode: the flight director and autopilot turn to and hold the heading set by the heading bug.",
+   "fn_ar": "وضع اختيار الاتجاه: موجّه الطيران والطيار الآلي يستديران إلى الاتجاه المضبوط بعلامة الاتجاه ويثبّتانه.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40); IM 172S NAV III r3 p.7-18 (PDF 212)",
+   "confirmed": true,
+   "behaviour": "Press: lateral mode HDG, follow ap.hdg_bug_deg (turn the shorter way); press again -> ROL [NC]. Pressing NAV/APR arms those modes while HDG flies the intercept. AFCS power/PFT rule: spec section 14."
+  },
+  {
+   "id": "afcs_apr",
+   "fn_en": "Approach mode: captures and tracks the selected approach source. For an ILS the glideslope is armed automatically; for GPS the glidepath is armed when vertical guidance is available; for VOR it flies a VOR approach.",
+   "fn_ar": "وضع الاقتراب: يلتقط ويتبع مصدر الاقتراب المختار. في اقتراب ILS يُجهَّز منحدر الانزلاق تلقائياً، وفي اقتراب الأقمار يُجهَّز مسار الانزلاق إن توفرت الإرشادات العمودية، وفي اقتراب VOR يطير اقتراب VOR.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
+   "confirmed": true,
+   "behaviour": "Press: requires a valid signal/active GPS approach (CRG p.20). Lateral: LOC, VAPP or GPS; vertical armed: GS (ILS) or GP (GPS, needs SBAS-like vertical guidance) -> captured at the beam. Press again: cancels [NC]. Missed approach: GA switch. AFCS power/PFT rule: spec section 14."
+  },
+  {
+   "id": "afcs_vnv",
+   "fn_en": "Vertical navigation: tracks the descent path of the active flight plan's vertical profile. A valid vertical profile must exist first.",
+   "fn_ar": "الملاحة العمودية: يتبع مسار النزول في الملف العمودي لخطة الطيران النشطة. يجب أن يوجد ملف عمودي صالح أولاً.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
+   "confirmed": true,
+   "behaviour": "Press: needs an active flight plan with altitude constraints (VNV profile) (CRG p.20 footnote). Mode VPTH armed, then active at the top of descent; ALTV armed when the VNV target altitude is to be captured, ALTS when the selected altitude is captured first (CRG p.21). Press again: cancels [NC]. Without a profile: nothing. AFCS power/PFT rule: spec section 14.",
+   "confirm_why": "Partly: needs the world to have flight-plan waypoints with altitude constraints."
+  },
+  {
+   "id": "afcs_up",
+   "fn_en": "Proposed: raises the reference of the active vertical mode: more nose up in pitch hold, more climb rate in VS, lower target speed in FLC.",
+   "fn_ar": "مقترح: يرفع هدف الوضع العمودي النشط: مقدمة أعلى في ثبات الانحدار، معدل صعود أكبر في وضع السرعة العمودية، وسرعة هدف أقل في وضع تغيير المستوى.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40) (mode table only); IM 172S NAV III r3 Supplement 3 p.S3-11 (PDF 323) (analogue, other autopilot)",
+   "confirmed": false,
+   "behaviour": "Press: PIT -> pitch reference up a small step; VS -> +step fpm; FLC -> -step kt (nose up = slower); ALT -> held-altitude reference up [NC]. Step values are placeholders to be confirmed (TODO-VERIFY). Holding repeats [NC]. AFCS power/PFT rule: spec section 14. Closest documented analogue (a different autopilot, the optional 2-axis unit in IM Supplement 3 p.S3-11, PDF 323): in VS each press changes the VS command by 100 fpm and holding changes it by 300 fpm per second; in ALT each press moves the held altitude by 20 ft. Use only as TODO-VERIFY placeholders.",
+   "confirm_why": "The CRG names the modes and references but not these keys or their step values. Assumed the usual nose-up wheel/key behaviour.",
+   "new_name_en": "AFCS NOSE UP key",
+   "new_name_ar": "مفتاح رفع المقدمة للطيار الآلي"
+  },
+  {
+   "id": "afcs_dn",
+   "fn_en": "Proposed: lowers the reference of the active vertical mode: more nose down in pitch hold, more descent rate in VS, higher target speed in FLC.",
+   "fn_ar": "مقترح: يخفض هدف الوضع العمودي النشط: مقدمة أخفض في ثبات الانحدار، معدل نزول أكبر في وضع السرعة العمودية، وسرعة هدف أعلى في وضع تغيير المستوى.",
+   "src": "CRG 190-00384-13B p.19-22 (PDF 37-40) (mode table only); IM 172S NAV III r3 Supplement 3 p.S3-11 (PDF 323) (analogue, other autopilot)",
+   "confirmed": false,
+   "behaviour": "Mirror of UP: PIT down a step; ALT held-altitude reference down [NC]; VS -step fpm; FLC +step kt; placeholder steps (TODO-VERIFY). AFCS power/PFT rule: spec section 14. Closest documented analogue (a different autopilot, the optional 2-axis unit in IM Supplement 3 p.S3-11, PDF 323): in VS each press changes the VS command by 100 fpm and holding changes it by 300 fpm per second; in ALT each press moves the held altitude by 20 ft. Use only as TODO-VERIFY placeholders.",
+   "confirm_why": "Not in the CRG; same assumption as UP.",
+   "new_name_en": "AFCS NOSE DN key",
+   "new_name_ar": "مفتاح خفض المقدمة للطيار الآلي"
+  },
+  {
+   "id": "sb_asi",
+   "fn_en": "Mechanical standby airspeed indicator, driven by pitot and static pressure, with no electrical power. Use it when the PFD airspeed has a red X.",
+   "fn_ar": "مؤشر السرعة الجوية الاحتياطي الميكانيكي، يعمل بضغط البيتوت والضغط الساكن بلا كهرباء. يُستعمل عندما يظهر علامة X حمراء على سرعة الشاشة الرئيسية.",
+   "src": "IM 172S NAV III r3 p.3-19 (PDF 79); p.7-14 (PDF 208); p.7-56 (PDF 250)",
+   "confirmed": true,
+   "behaviour": "Display: needle from the flight model's indicated airspeed (pitot + static); pitot blocked/iced -> wrong reading like the PFD; alternate static changes it per the correction table. Lighting only from the STDBY IND dimmer. Works with all power off. Variant 2017-2022 only."
+  },
+  {
+   "id": "sb_ai",
+   "fn_en": "Vacuum-driven standby attitude indicator. It needs engine vacuum; a vacuum below the limit gives the LOW VACUUM caution.",
+   "fn_ar": "مؤشر الوضع الاحتياطي يعمل بالفاكيوم. يحتاج فاكيوم المحرك، وانخفاض الفاكيوم عن الحد يُظهر تنبيه LOW VACUUM.",
+   "src": "IM 172S NAV III r3 p.7-60 (PDF 254); p.3-20 (PDF 80)",
+   "confirmed": true,
+   "behaviour": "Display: horizon from aircraft attitude while gyro speed is up; engine off -> gyro spins down over time and the horizon drifts/tumbles [time NC]; vacuum from the engine model shown on the EIS; LOW VACUUM below the IM limit. Lighting from the STDBY IND dimmer. Variant 2017-2022. A GYRO flag appears on the instrument when vacuum is below the level for reliable operation; LOW VACUUM (amber) below the pump limit given in IM 7-60."
+  },
+  {
+   "id": "sb_alt",
+   "fn_en": "Aneroid standby altimeter with its own pressure setting, independent of the PFD altimeter.",
+   "fn_ar": "مقياس الارتفاع الاحتياطي (أنرويد) بضبط ضغط خاص به، مستقل عن مقياس الارتفاع في الشاشة الرئيسية.",
+   "src": "IM 172S NAV III r3 p.7-17 (PDF 211); p.4-16 (PDF 112)",
+   "confirmed": true,
+   "behaviour": "Display: altitude from static pressure and nav.sb_baro_inhg (not the PFD BARO); alternate static changes it. No power needed; STDBY IND dimmer for light. Variant 2017-2022."
+  },
+  {
+   "id": "sb_alt_baro",
+   "fn_en": "Pressure-setting knob of the standby altimeter; the checklist sets it together with the PFD barometric setting.",
+   "fn_ar": "مقبض ضبط الضغط لمقياس الارتفاع الاحتياطي، وقائمة الفحص تضبطه مع ضبط الضغط في الشاشة الرئيسية.",
+   "src": "IM 172S NAV III r3 p.4-16 (PDF 112); p.4-20 (PDF 116)",
+   "confirmed": true,
+   "behaviour": "Turn: nav.sb_baro_inhg +/- 0.01 inHg per detent [step NC], window shows the setting; needle moves about 10 ft per 0.01 inHg (physics). No power. Same parked and in flight.",
+   "confirm_why": "Partly: step per detent assumed."
+  },
+  {
+   "id": "gi275",
+   "fn_en": "Electronic standby instrument (2023+ variant): attitude, airspeed and altitude on one small screen, with its own backup battery.",
+   "fn_ar": "جهاز احتياطي إلكتروني (نسخة 2023 وما بعدها): الوضع والسرعة والارتفاع في شاشة صغيرة واحدة، مع بطارية احتياطية خاصة به.",
+   "src": "Not in sources (the IM and CRG predate it)",
+   "confirmed": false,
+   "behaviour": "Display: attitude, airspeed tape, altitude tape, baro box; powered by the ESS bus with an internal battery that takes over when the bus drops [endurance NC]; shows 'on battery' state [NC]. Alternate static affects it. Variant 2023+.",
+   "confirm_why": "This unit is not described in either document. Assumed a self-powered electronic standby with an internal battery."
+  },
+  {
+   "id": "gi275_knob",
+   "fn_en": "Knob of the electronic standby: turning it sets its barometric pressure; pressing opens its menu.",
+   "fn_ar": "مقبض الجهاز الاحتياطي الإلكتروني: تدويره يضبط ضغط الارتفاع، والضغط عليه يفتح قائمته.",
+   "src": "Not in sources",
+   "confirmed": false,
+   "behaviour": "Turn: nav.gi275_baro +/- one step; push: small menu (brightness, battery status) [NC]. Variant 2023+.",
+   "confirm_why": "Not documented. Assumed baro set on turn, menu on push."
+  },
+  {
+   "id": "master_alt",
+   "fn_en": "Alternator side of the MASTER switch: turns the alternator on so it charges the battery and feeds the buses. It cannot be on unless the BAT side is also on.",
+   "fn_ar": "جانب المولّد في المفتاح الرئيسي: يشغّل المولّد ليشحن البطارية ويغذي النواقل. لا يمكن تشغيله إلا إذا كان جانب البطارية مشغّلاً.",
+   "src": "IM 172S NAV III r3 p.7-48 (PDF 242); p.3-15 (PDF 75); p.3-17 (PDF 77)",
+   "confirmed": true,
+   "behaviour": "ON: also moves BAT to ON (interlock). Alternator online when ALT ON, BAT ON, ALT FIELD breaker in and engine turning above the charge speed [NC]: main bus near 28 V, battery amps positive, LOW VOLTS clears. OFF: alternator off, battery discharges (amps negative); voltage falls; at or below 24.5 V red + LOW VOLTS (IM 7-50). In flight: ALT OFF is step 1 of the HIGH VOLTS and LOW VOLTS drills (IM 3-15, 3-17)."
+  },
+  {
+   "id": "master_bat",
+   "fn_en": "Battery side of the MASTER switch: connects the main battery to the electrical system. Turning it off also turns the ALT side off.",
+   "fn_ar": "جانب البطارية في المفتاح الرئيسي: يوصل البطارية الرئيسية بالنظام الكهربائي. إطفاؤه يطفئ جانب المولّد أيضاً.",
+   "src": "IM 172S NAV III r3 p.7-48 (PDF 242)",
+   "confirmed": true,
+   "behaviour": "ON: battery contactor closed, main buses and (through it) the ESS bus powered; PFD and engine strip start; starter available. OFF: ALT forced OFF; buses dead unless the standby battery (ARM) holds the ESS bus (PFD stays on, IM 3-15). Same in flight; in flight OFF with ALT failed preserves battery (IM 7-48)."
+  },
+  {
+   "id": "stby_batt",
+   "fn_en": "Standby battery switch. ARM: the standby battery charges and takes over the essential bus by itself if both alternator and main battery fail. OFF: disconnected. TEST (momentary): checks its charge with the TEST lamp to the right of the switch.",
+   "fn_ar": "مفتاح البطارية الاحتياطية. ARM: تُشحن البطارية الاحتياطية وتغذي الناقل الأساسي تلقائياً إذا فشل المولّد والبطارية الرئيسية. OFF: مفصولة. TEST (وضع لحظي): يفحص شحنها بمصباح الفحص على يمين المفتاح.",
+   "src": "IM 172S NAV III r3 p.7-49 (PDF 243); p.3-15 (PDF 75); p.4-12 (PDF 108); CRG 190-00384-13B p.116 (PDF 134)",
+   "confirmed": true,
+   "behaviour": "TEST (momentary, returns to OFF): held for 20 s the green TEST lamp must stay on if the charge is good (IM 4-12); check before engine start, not after (IM 7-49). ARM: battery charging; if the main bus voltage drops below 20 V it powers the ESS bus for at least 30 min (IM 3-15); the PFD shows the STBY BATT caution while it discharges (CRG p.116; shown before master ON at start, IM 4-12). OFF: never takes over. Same parked and in flight."
+  },
+  {
+   "id": "avn_bus1",
+   "fn_en": "Avionics bus 1 half of the AVIONICS switch: powers avionics bus 1 (second feeds of the PFD, air data/heading unit and NAV1/engine unit, plus the DME). Keep it off during engine start.",
+   "fn_ar": "نصف ناقل الإلكترونيات 1 من مفتاح الإلكترونيات: يغذي ناقل الإلكترونيات 1 (التغذية الثانية للشاشة الرئيسية ووحدة بيانات الهواء والاتجاه ووحدة الملاحة 1 والمحرك، وجهاز قياس المسافة). يبقى مطفأً أثناء تشغيل المحرك.",
+   "src": "IM 172S NAV III r3 p.7-49 (PDF 243); p.7-46 (PDF 240); p.4-13 (PDF 109)",
+   "confirmed": true,
+   "behaviour": "ON (needs BUS1 + AVN 1 breaker): AVN BUS 1 live; loads: PFD/ADC-AHRS/NAV1-ENG second feed, ADF DME. OFF: those keep running on the ESS feed; DME lost. Starting with it ON: no damage model needed, but the checklist flags it. Same in flight.",
+   "new_name_en": "AVIONICS switch, BUS 1 side",
+   "new_name_ar": "مفتاح الإلكترونيات، جانب الناقل 1"
+  },
+  {
+   "id": "avn_bus2",
+   "fn_en": "Avionics bus 2 half of the AVIONICS switch: powers the MFD, transponder, NAV2, COM2, audio panel and autopilot.",
+   "fn_ar": "نصف ناقل الإلكترونيات 2 من مفتاح الإلكترونيات: يغذي الشاشة اليمنى وجهاز الإرسال الراداري والملاحة 2 والاتصال 2 ولوحة الصوت والطيار الآلي.",
+   "src": "IM 172S NAV III r3 p.7-49 (PDF 243); p.7-46 (PDF 240); p.3-16 (PDF 76)",
+   "confirmed": true,
+   "behaviour": "ON (needs BUS2 + AVN 2 breaker): MFD, XPDR, NAV2, COM2, AUDIO, AUTO PILOT powered. OFF: MFD dark (PFD reverts), transponder off, audio panel in its fail-safe (pilot headset on COM1 only [NC]), AP drops. In flight this is the load-shedding step after COM1 MIC and NAV1 are selected (IM 3-16).",
+   "new_name_en": "AVIONICS switch, BUS 2 side",
+   "new_name_ar": "مفتاح الإلكترونيات، جانب الناقل 2"
+  },
+  {
+   "id": "fuel_pump",
+   "fn_en": "Electric auxiliary fuel pump. Used to prime the engine before a cold start, and in flight if the engine-driven pump fails; not needed for normal takeoff and landing.",
+   "fn_ar": "مضخة الوقود الكهربائية المساعدة. تُستعمل لتحضير المحرك قبل التشغيل البارد، وفي الطيران إذا تعطلت المضخة التي يديرها المحرك، ولا حاجة لها في الإقلاع والهبوط العاديين.",
+   "src": "IM 172S NAV III r3 p.7-41 (PDF 235); p.4-13 (PDF 109)",
+   "confirmed": true,
+   "behaviour": "ON (needs BUS1 + FUEL PUMP breaker): pump load on the ammeter; with mixture rich and engine stopped -> priming (fuel flow shown, prime level rises; too long = flooded start [model NC]). Engine running: fuel flow unchanged unless the engine pump failed, then it keeps full power (IM 7-41). Same in flight."
+  },
+  {
+   "id": "beacon",
+   "fn_en": "Turns on the flashing beacon on top of the vertical fin.",
+   "fn_ar": "يشغّل الضوء الوامض (المنارة) أعلى الذيل العمودي.",
+   "src": "IM 172S NAV III r3 p.7-54 (PDF 248)",
+   "confirmed": true,
+   "behaviour": "ON (BUS1 + BCN LT breaker): fin beacon flashes in the 3D model and is seen by other traffic; amps load. Same parked and in flight."
+  },
+  {
+   "id": "land",
+   "fn_en": "Turns on the landing light on the left wing leading edge.",
+   "fn_ar": "يشغّل ضوء الهبوط في الحافة الأمامية للجناح الأيسر.",
+   "src": "IM 172S NAV III r3 p.7-54 (PDF 248)",
+   "confirmed": true,
+   "behaviour": "ON (BUS1 + LAND LT breaker): forward light cone in the 3D world and on the runway at night; amps load. Same parked and in flight."
+  },
+  {
+   "id": "taxi",
+   "fn_en": "Turns on the taxi light on the left wing leading edge.",
+   "fn_ar": "يشغّل ضوء التحرك على الأرض في الحافة الأمامية للجناح الأيسر.",
+   "src": "IM 172S NAV III r3 p.7-54 (PDF 248)",
+   "confirmed": true,
+   "behaviour": "ON (BUS2 + TAXI LT breaker): wider, shorter light cone; amps load. Same parked and in flight."
+  },
+  {
+   "id": "nav_lights",
+   "fn_en": "Turns on the position lights on the wing tips and tail. It also enables the pilot's control-wheel map light.",
+   "fn_ar": "يشغّل أضواء الموقع في أطراف الجناحين والذيل، ويُمكّن أيضاً ضوء الخريطة في مقود الطيار.",
+   "src": "IM 172S NAV III r3 p.7-54 (PDF 248); p.7-56 (PDF 250)",
+   "confirmed": true,
+   "behaviour": "ON (BUS2 + NAV LTS breaker): red left, green right, white tail [standard colours, not stated in the IM]; chart light rheostat works only with this ON (IM 7-56). Same parked and in flight."
+  },
+  {
+   "id": "strobe",
+   "fn_en": "Turns on the strobe anti-collision light on each wing tip.",
+   "fn_ar": "يشغّل ضوء منع الاصطدام الوامض في طرف كل جناح.",
+   "src": "IM 172S NAV III r3 p.7-54 (PDF 248)",
+   "confirmed": true,
+   "behaviour": "ON (BUS2 + STROBE LTS breaker): wing-tip strobes flash; amps load. Same parked and in flight."
+  },
+  {
+   "id": "pitot_heat",
+   "fn_en": "Turns on the electric heater in the pitot head to keep it free of ice.",
+   "fn_ar": "يشغّل السخان الكهربائي في أنبوب البيتوت ليمنع تكوّن الجليد فيه.",
+   "src": "IM 172S NAV III r3 p.7-59 (PDF 253)",
+   "confirmed": true,
+   "behaviour": "ON (BUS2 + PITOT HEAT 10 A breaker): ammeter load rises; pitot ice in the weather model cannot build and melts. OFF in icing: pitot blocks -> PFD and standby airspeed read wrong [model NC]. Same parked and in flight."
+  },
+  {
+   "id": "dim_displays",
+   "fn_en": "AVIONICS dimmer: sets the brightness of both displays, their bezels and the audio panel. Fully counter-clockwise (OFF) is not dark: the displays then set their own brightness with built-in light sensors.",
+   "fn_ar": "معتّم الإلكترونيات: يضبط إضاءة الشاشتين وإطاريهما ولوحة الصوت. التدوير الكامل عكس عقارب الساعة (OFF) لا يُطفئها، بل تضبط الشاشات إضاءتها بنفسها بحساسات الضوء.",
+   "src": "IM 172S NAV III r3 p.7-56 (PDF 250)",
+   "confirmed": true,
+   "behaviour": "Value 0 = automatic (brightness from the scene light: day bright, night dim); above 0 = manual level for screens, bezel key lights and audio panel lights. Migration: the stored default 1 stays valid; a stored 0 must now mean 'auto', not dark. Same parked and in flight; needs power to have any effect.",
+   "new_name_en": "AVIONICS dimmer",
+   "new_name_ar": "معتّم الإلكترونيات"
+  },
+  {
+   "id": "dim_panel",
+   "fn_en": "SW/CB PANELS dimmer: lights the switch panel and circuit-breaker panel labels, from bright to off.",
+   "fn_ar": "معتّم لوحتي المفاتيح والقواطع: يضيء كتابات لوحة المفاتيح ولوحة القواطع من الأعلى حتى الإطفاء.",
+   "src": "IM 172S NAV III r3 p.7-55 (PDF 249)",
+   "confirmed": true,
+   "behaviour": "0..1 backlight of the switch and breaker panel labels (visible at night). Same parked and in flight; needs bus power (PANEL LTS).",
+   "new_name_en": "SW/CB PANELS dimmer",
+   "new_name_ar": "معتّم لوحتي المفاتيح والقواطع"
+  },
+  {
+   "id": "dim_pedestal",
+   "fn_en": "PEDESTAL dimmer: controls the two hooded lights on the centre pedestal, from bright to off.",
+   "fn_ar": "معتّم القاعدة الوسطى: يتحكم بالضوءين المغطيين في القاعدة الوسطى، من الأعلى حتى الإطفاء.",
+   "src": "IM 172S NAV III r3 p.7-55 (PDF 249)",
+   "confirmed": true,
+   "behaviour": "0..1 light on the pedestal controls in the 3D/2D cockpit at night. Same parked and in flight; needs bus power.",
+   "new_name_en": "PEDESTAL dimmer",
+   "new_name_ar": "معتّم القاعدة الوسطى"
+  },
+  {
+   "id": "dim_flood",
+   "fn_en": "STDBY IND dimmer: lights the standby airspeed indicator, attitude indicator, altimeter and the magnetic compass, from bright to off.",
+   "fn_ar": "معتّم الأجهزة الاحتياطية: يضيء مؤشر السرعة الاحتياطي ومؤشر الوضع ومقياس الارتفاع والبوصلة المغناطيسية، من الأعلى حتى الإطفاء.",
+   "src": "IM 172S NAV III r3 p.7-56 (PDF 250)",
+   "confirmed": true,
+   "behaviour": "0..1 lighting of sb_asi, sb_ai, sb_alt and the compass. Rename from 'flood'; the cabin flood light has its own dimmer in the overhead console, not on our panel (see problems). Same parked and in flight.",
+   "new_name_en": "STDBY IND dimmer",
+   "new_name_ar": "معتّم الأجهزة الاحتياطية"
+  },
+  {
+   "id": "hour_meter",
+   "fn_en": "Hour (Hobbs) meter: counts engine running time for maintenance, only while oil pressure is above 20 PSI.",
+   "fn_ar": "عدّاد الساعات: يحسب وقت تشغيل المحرك لأغراض الصيانة، فقط عندما يكون ضغط الزيت فوق 20 رطلاً على البوصة المربعة.",
+   "src": "IM 172S NAV III r3 p.7-12 (PDF 206); p.7-46 (PDF 240)",
+   "confirmed": true,
+   "behaviour": "Display: eng.hobbs advances with sim time while oil pressure > 20 PSI (engine running), tenths of an hour shown; kept per aircraft between sessions (new key under an existing prefix). Same parked (engine running) and in flight. Power: WARN breaker on the X-FEED bus (IM 7-46 schematic); WARN out = meter stops [NC]."
+  },
+  {
+   "id": "outlet_12v",
+   "fn_en": "12-volt power outlet on the pedestal for portable devices; a converter turns the aircraft's 28 volts into 12 volts, up to 10 amps.",
+   "fn_ar": "مقبس كهرباء 12 فولت في القاعدة الوسطى للأجهزة المحمولة؛ محوّل يحوّل كهرباء الطائرة 28 فولت إلى 12 فولت بحد 10 أمبير.",
+   "src": "IM 172S NAV III r3 p.7-70 (PDF 264)",
+   "confirmed": true,
+   "behaviour": "PLUGGED: a tablet charges (icon) and its load shows on the ammeter while the bus is powered (CABIN LTS/PWR circuit). Later airplanes have a CABIN PWR 12V switch, missing on our panel (see problems). Same parked and in flight."
+  },
+  {
+   "id": "aux_jack",
+   "fn_en": "Auxiliary audio input for music players. The music is muted automatically during radio traffic and when the pilot selects intercom isolation; the only way to stop it is to unplug the device.",
+   "fn_ar": "مدخل صوت مساعد لمشغلات الموسيقى. تُكتم الموسيقى تلقائياً أثناء الاتصالات اللاسلكية وعندما يختار الطيار عزل الإنتركوم، والطريقة الوحيدة لإيقافها فصل الجهاز.",
+   "src": "IM 172S NAV III r3 p.7-68 - 7-69 (PDF 262-263)",
+   "confirmed": true,
+   "behaviour": "PLUGGED: quiet background music in the headset (needs audio panel power); muted while a COM receives or PTT is held, and for the pilot while PILOT isolation is on. EMPTY: no music. Remove 'simplified'. Same parked and in flight."
+  },
+  {
+   "id": "chart_light",
+   "fn_en": "Rheostat of the pilot's chart (map) light under the control wheel; it works only when the NAV light switch is on.",
+   "fn_ar": "مقاومة متغيرة لضوء الخرائط تحت مقود الطيار، ولا يعمل إلا عندما يكون مفتاح أضواء الموقع NAV مشغّلاً.",
+   "src": "IM 172S NAV III r3 p.7-56 (PDF 250)",
+   "confirmed": true,
+   "behaviour": "0..1 brightness of a downward light on the pilot's lap area; zero effect unless NAV lights ON and bus powered. Same parked and in flight.",
+   "new_name_en": "Chart light rheostat",
+   "new_name_ar": "مقاومة ضوء الخرائط"
+  },
+  {
+   "id": "alt_static",
+   "fn_en": "Alternate static air valve: pull it ON if the outside static source is blocked; the instruments then use cabin pressure, so airspeed and altitude read differently (correction table in the manual).",
+   "fn_ar": "صمام مصدر الضغط الساكن البديل: يُسحب إلى ON إذا انسد مصدر الضغط الساكن الخارجي، فتأخذ الأجهزة ضغط المقصورة وتتغير قراءة السرعة والارتفاع (جدول التصحيح في الدليل).",
+   "src": "IM 172S NAV III r3 p.7-59 (PDF 253); p.3-13 (PDF 73)",
+   "confirmed": true,
+   "behaviour": "ON: static for PFD and standby instruments = cabin pressure; errors from the IM Section 5 correction table (values from facts only), which depend on vents/heat open. Clears a blocked-static failure. Same parked (no visible change at rest) and in flight."
+  },
+  {
+   "id": "cabin_heat",
+   "fn_en": "CABIN HT push-pull knob: pulling it out lets heated air into the cabin; a little pull gives a little heat, full pull gives maximum heat. It locks in any middle position.",
+   "fn_ar": "مقبض تدفئة المقصورة (سحب ودفع): سحبه يُدخل هواءً ساخناً إلى المقصورة؛ سحب قليل يعطي حرارة قليلة والسحب الكامل يعطي أقصى حرارة، ويثبت في أي وضع بينهما.",
+   "src": "IM 172S NAV III r3 p.7-57 (PDF 251)",
+   "confirmed": true,
+   "behaviour": "0..1 heat valve; cabin temperature model (needs engine running for heat); affects alternate-static error and window fog [NC]. Same parked and in flight."
+  },
+  {
+   "id": "cabin_air",
+   "fn_en": "CABIN AIR push-pull knob: pulling it out brings fresh outside air into the cabin; used with the heat knob to set temperature and flow.",
+   "fn_ar": "مقبض هواء المقصورة (سحب ودفع): سحبه يُدخل هواءً خارجياً نقياً إلى المقصورة، ويُستعمل مع مقبض التدفئة لضبط الحرارة وكمية الهواء.",
+   "src": "IM 172S NAV III r3 p.7-57 (PDF 251)",
+   "confirmed": true,
+   "behaviour": "0..1 fresh air valve; cabin temperature and airflow sound; ram air needs airspeed. Same parked and in flight."
+  },
+  {
+   "id": "elt",
+   "fn_en": "Remote switch of the emergency locator transmitter. ARM (AUTO) lets an impact start it automatically; ON makes it transmit at once on 121.5 and 243.0 MHz; RESET stops it and re-arms it. The light in the switch shows when it is transmitting.",
+   "fn_ar": "مفتاح التحكم عن بعد بجهاز إرسال تحديد الموقع في الطوارئ. ARM (تلقائي) يجعل الاصطدام يشغّله تلقائياً، ON يرسل فوراً على 121.5 و243.0 ميغاهرتز، وRESET يوقفه ويعيد تجهيزه. المصباح في المفتاح يدل على الإرسال.",
+   "src": "IM 172S NAV III r3 p.7-12 (PDF 206); p.7-71 (PDF 265); Supplement 1 p.S1-6, S1-8 (PDF 302, 304)",
+   "confirmed": true,
+   "behaviour": "ARM (= AUTO): transmits automatically after a crash/hard impact above the G-switch level [threshold NC]. ON: transmitting, red lamp in the switch lit; a COM tuned to 121.5 hears the sweep tone [sound NC]. RESET (returns to ARM [spring return NC]): stops and re-arms. Independent battery (works with power off). Proposed relabel ARM -> AUTO (stored 'ARM' read as AUTO). Same parked and in flight.",
+   "new_name_en": "ELT remote switch (AUTO/ON/RESET)",
+   "new_name_ar": "مفتاح جهاز الطوارئ (تلقائي/تشغيل/إعادة)"
+  },
+  {
+   "id": "cb_alt_field",
+   "fn_en": "Protects the essential-bus feed of the PFD. The PFD also has a second feed from avionics bus 1, so it goes dark only when both breakers are out.",
+   "fn_ar": "يحمي تغذية الشاشة الرئيسية من الناقل الأساسي. للشاشة تغذية ثانية من ناقل الإلكترونيات 1، فلا تنطفئ إلا إذا سُحب القاطعان معاً.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: PFD feed 1 (feed 2 = cb_avn1_1). Both OUT: PFD dark, MFD reverts automatically. MIGRATION: this slot (first in the ESS row) is the PFD breaker; the ALT FIELD function moves to cb_xfeed_1 (X-FEED bus per the schematic). Keep the id string or rename to cb_ess_1, but move state key cb.alt_field and its 'drives elec.alt_online' to the X-FEED slot, and map a saved cb.alt_field value there. Breaker model: spec section 1.",
+   "new_name_en": "PFD breaker (ESS BUS)",
+   "new_name_ar": "قاطع الشاشة الرئيسية (الناقل الأساسي)"
+  },
+  {
+   "id": "cb_ess_2",
+   "fn_en": "Protects the essential-bus feed of the air data computer and the attitude/heading unit. With this and the avionics-bus-1 twin both out, airspeed, altitude, vertical speed, attitude and heading get a red X.",
+   "fn_ar": "يحمي تغذية حاسوب بيانات الهواء ووحدة الوضع والاتجاه من الناقل الأساسي. إذا سُحب هو وقرينه في ناقل الإلكترونيات 1، تظهر علامة X حمراء على السرعة والارتفاع والسرعة العمودية والوضع والاتجاه.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); p.3-19 - 3-20 (PDF 79-80)",
+   "confirmed": true,
+   "behaviour": "Load: ADC + AHRS feed 1 (feed 2 = cb_avn1_2). Both OUT: red X on the air data and attitude/heading displays, AP disengages (attitude lost), use standby instruments (IM 3-19/3-20). Breaker model: spec section 1.",
+   "new_name_en": "ADC AHRS breaker (ESS BUS)",
+   "new_name_ar": "قاطع وحدة بيانات الهواء والاتجاه (الناقل الأساسي)"
+  },
+  {
+   "id": "cb_ess_3",
+   "fn_en": "Protects the essential-bus feed of the NAV1 receiver unit and the engine data unit; the essential-bus voltage reading (E volts) is taken here.",
+   "fn_ar": "يحمي تغذية وحدة الملاحة 1 ووحدة بيانات المحرك من الناقل الأساسي، وقراءة جهد الناقل الأساسي (E) تؤخذ من هنا.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); p.7-50 (PDF 244)",
+   "confirmed": true,
+   "behaviour": "Load: NAV1 unit + engine/airframe data unit feed 1 (feed 2 = cb_avn1_3). Both OUT: NAV1 frequencies invalid, CDI NAV1 flagged, engine strip values red X. E volts shown from this point (IM 7-50). Breaker model: spec section 1.",
+   "new_name_en": "NAV 1 ENG breaker (ESS BUS)",
+   "new_name_ar": "قاطع الملاحة 1 والمحرك (الناقل الأساسي)"
+  },
+  {
+   "id": "cb_ess_4",
+   "fn_en": "Protects COM1, the radio kept on the essential bus so it works on the standby battery.",
+   "fn_ar": "يحمي جهاز الاتصال الأول، وهو الجهاز الباقي على الناقل الأساسي ليعمل على البطارية الاحتياطية.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: COM1. OUT: COM1 cannot transmit or receive; its frequency box shows invalid [NC form]. Breaker model: spec section 1.",
+   "new_name_en": "COMM 1 breaker (ESS BUS)",
+   "new_name_ar": "قاطع جهاز الاتصال 1 (الناقل الأساسي)"
+  },
+  {
+   "id": "cb_avn1_1",
+   "fn_en": "Second feed of the PFD, from avionics bus 1.",
+   "fn_ar": "التغذية الثانية للشاشة الرئيسية من ناقل الإلكترونيات 1.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: PFD feed 2. Out alone: no visible change (ESS feed holds). Breaker model: spec section 1.",
+   "new_name_en": "PFD breaker (AVN BUS 1)",
+   "new_name_ar": "قاطع الشاشة الرئيسية (ناقل الإلكترونيات 1)"
+  },
+  {
+   "id": "cb_avn1_2",
+   "fn_en": "Second feed of the air data computer and the attitude/heading unit.",
+   "fn_ar": "التغذية الثانية لحاسوب بيانات الهواء ووحدة الوضع والاتجاه.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: ADC + AHRS feed 2. Out alone: no visible change. Breaker model: spec section 1.",
+   "new_name_en": "ADC AHRS breaker (AVN BUS 1)",
+   "new_name_ar": "قاطع وحدة بيانات الهواء والاتجاه (ناقل الإلكترونيات 1)"
+  },
+  {
+   "id": "cb_avn1_3",
+   "fn_en": "Second feed of the NAV1 receiver unit and the engine data unit.",
+   "fn_ar": "التغذية الثانية لوحدة الملاحة 1 ووحدة بيانات المحرك.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: NAV1 + engine data feed 2. Out alone: no visible change. Breaker model: spec section 1.",
+   "new_name_en": "NAV 1 ENG breaker (AVN BUS 1)",
+   "new_name_ar": "قاطع الملاحة 1 والمحرك (ناقل الإلكترونيات 1)"
+  },
+  {
+   "id": "cb_avn1_4",
+   "fn_en": "Protects the optional ADF and DME receivers; here only the DME is installed.",
+   "fn_ar": "يحمي جهازي ADF وDME الاختياريين؛ هنا جهاز قياس المسافة فقط مركّب.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: DME. OUT: DME window and BRG/DME readouts show invalid, DME audio silent. Breaker model: spec section 1.",
+   "new_name_en": "ADF DME breaker (AVN BUS 1)",
+   "new_name_ar": "قاطع جهاز قياس المسافة (ناقل الإلكترونيات 1)"
+  },
+  {
+   "id": "cb_avn2_1",
+   "fn_en": "Protects the MFD.",
+   "fn_ar": "يحمي الشاشة اليمنى.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: MFD. OUT: MFD dark, PFD reverts automatically (flight + engine strip on the PFD). Breaker model: spec section 1.",
+   "new_name_en": "MFD breaker (AVN BUS 2)",
+   "new_name_ar": "قاطع الشاشة اليمنى (ناقل الإلكترونيات 2)"
+  },
+  {
+   "id": "cb_avn2_2",
+   "fn_en": "Protects the transponder.",
+   "fn_ar": "يحمي جهاز الإرسال الراداري.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: transponder. OUT: transponder box shows failed [NC], no replies to radar (ATC role-play reports radar contact lost), traffic picture (TIS-like) lost. Breaker model: spec section 1.",
+   "new_name_en": "XPNDR breaker (AVN BUS 2)",
+   "new_name_ar": "قاطع جهاز الإرسال الراداري (ناقل الإلكترونيات 2)"
+  },
+  {
+   "id": "cb_avn2_3",
+   "fn_en": "Protects the audio panel.",
+   "fn_ar": "يحمي لوحة الصوت.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: audio panel + marker receiver. OUT: audio panel keys dark, fail-safe: pilot headset/mic connected straight to COM1 [NC], no intercom, no markers. Breaker model: spec section 1.",
+   "new_name_en": "AUDIO breaker (AVN BUS 2)",
+   "new_name_ar": "قاطع لوحة الصوت (ناقل الإلكترونيات 2)"
+  },
+  {
+   "id": "cb_avn2_4",
+   "fn_en": "Protects the autopilot (servos and computer). Pulling it is the last step of the autopilot/trim malfunction recovery, done while the A/P DISC switch is held.",
+   "fn_ar": "يحمي الطيار الآلي (المحركات المؤازرة والحاسوب). سحبه آخر خطوة في إجراء معالجة عطل الطيار الآلي أو الموازنة، ويتم ومفتاح فصل الطيار الآلي مضغوط.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); Supplement 3 p.S3-11 (PDF 323); p.S3-15 - S3-16 (PDF 327-328); CRG 190-00384-13B p.113 (PDF 131)",
+   "confirmed": true,
+   "behaviour": "Load: AFCS servos + trim servo. OUT: AP disengages with the alert, AFCS keys inactive; FD may remain [NC]. Breaker model: spec section 1. Recovery sequence (IM Supplement 3 p.S3-15 - S3-16, PDF 327-328, optional autopilot): hold A/P DISC/TRIM INT throughout, trim by hand, then pull AUTO PILOT; if the breaker is hard to find: AVIONICS BUS 2 OFF, pull it, BUS 2 ON again (other AVN BUS 2 units return). The trainer keeps the AP unavailable while it is out and warns not to re-engage until the cause is fixed.",
+   "new_name_en": "AUTO PILOT breaker, 5 A (AVN BUS 2)",
+   "new_name_ar": "قاطع الطيار الآلي، 5 أمبير (ناقل الإلكترونيات 2)"
+  },
+  {
+   "id": "cb_bus1_1",
+   "fn_en": "Protects the auxiliary fuel pump.",
+   "fn_ar": "يحمي مضخة الوقود المساعدة.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: aux fuel pump. OUT: FUEL PUMP switch has no effect. Breaker model: spec section 1.",
+   "new_name_en": "FUEL PUMP breaker (BUS 1)",
+   "new_name_ar": "قاطع مضخة الوقود (الناقل 1)"
+  },
+  {
+   "id": "cb_bus1_2",
+   "fn_en": "Protects the beacon light.",
+   "fn_ar": "يحمي ضوء المنارة الوامض.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: beacon. OUT: beacon dark even with BCN ON. Breaker model: spec section 1.",
+   "new_name_en": "BCN LT breaker (BUS 1)",
+   "new_name_ar": "قاطع ضوء المنارة الوامض (الناقل 1)"
+  },
+  {
+   "id": "cb_bus1_3",
+   "fn_en": "Protects the landing light.",
+   "fn_ar": "يحمي ضوء الهبوط.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: landing light. OUT: dark even with LAND ON. Breaker model: spec section 1.",
+   "new_name_en": "LAND LT breaker (BUS 1)",
+   "new_name_ar": "قاطع ضوء الهبوط (الناقل 1)"
+  },
+  {
+   "id": "cb_bus1_4",
+   "fn_en": "Protects the electric flap motor; with it out the flaps stay where they are.",
+   "fn_ar": "يحمي محرك القلابات الكهربائي؛ إذا سُحب تبقى القلابات في مكانها.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-13 (PDF 207); p.7-10 (PDF 204); p.7-21 (PDF 215)",
+   "confirmed": true,
+   "behaviour": "Load: flap motor. OUT: lever moves but flaps and pointer do not. Breaker model: spec section 1.",
+   "new_name_en": "FLAPS breaker, 10 A (BUS 1)",
+   "new_name_ar": "قاطع القلابات FLAPS، 10 أمبير (الناقل 1)"
+  },
+  {
+   "id": "cb_bus1_5",
+   "fn_en": "Feeds avionics bus 1 through the AVIONICS switch.",
+   "fn_ar": "يغذي ناقل الإلكترونيات 1 عبر مفتاح الإلكترونيات.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: AVN BUS 1. OUT: same as AVIONICS BUS 1 OFF. Breaker model: spec section 1.",
+   "new_name_en": "AVN BUS 1 breaker (BUS 1)",
+   "new_name_ar": "قاطع ناقل الإلكترونيات 1 (الناقل 1)"
+  },
+  {
+   "id": "cb_bus2_1",
+   "fn_en": "Protects the pitot heater.",
+   "fn_ar": "يحمي سخان البيتوت.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); p.7-59 (PDF 253)",
+   "confirmed": true,
+   "behaviour": "Load: pitot heater. OUT: no heat even with PITOT ON. Breaker model: spec section 1.",
+   "new_name_en": "PITOT HEAT breaker, 10 A (BUS 2)",
+   "new_name_ar": "قاطع تسخين البيتوت، 10 أمبير (الناقل 2)"
+  },
+  {
+   "id": "cb_bus2_2",
+   "fn_en": "Protects the position lights (and with them the chart light supply).",
+   "fn_ar": "يحمي أضواء الموقع (ومعها تغذية ضوء الخرائط).",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: nav lights. OUT: position lights dark; chart light inoperative (schematic IM 7-46: NAV LTS feeds the control wheel map light). Breaker model: spec section 1.",
+   "new_name_en": "NAV LTS breaker (BUS 2)",
+   "new_name_ar": "قاطع أضواء الموقع (الناقل 2)"
+  },
+  {
+   "id": "cb_bus2_3",
+   "fn_en": "Protects the taxi light.",
+   "fn_ar": "يحمي ضوء التحرك على الأرض.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: taxi light. OUT: dark even with TAXI ON. Breaker model: spec section 1.",
+   "new_name_en": "TAXI LT breaker (BUS 2)",
+   "new_name_ar": "قاطع ضوء التحرك (الناقل 2)"
+  },
+  {
+   "id": "cb_bus2_4",
+   "fn_en": "Protects the strobe lights.",
+   "fn_ar": "يحمي أضواء منع الاصطدام الوامضة.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: strobes. OUT: dark even with STRB ON. Breaker model: spec section 1.",
+   "new_name_en": "STROBE LTS breaker (BUS 2)",
+   "new_name_ar": "قاطع أضواء منع الاصطدام (الناقل 2)"
+  },
+  {
+   "id": "cb_bus2_5",
+   "fn_en": "Feeds avionics bus 2 through the AVIONICS switch.",
+   "fn_ar": "يغذي ناقل الإلكترونيات 2 عبر مفتاح الإلكترونيات.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
+   "confirmed": true,
+   "behaviour": "Load: AVN BUS 2. OUT: same as AVIONICS BUS 2 OFF. Breaker model: spec section 1.",
+   "new_name_en": "AVN BUS 2 breaker (BUS 2)",
+   "new_name_ar": "قاطع ناقل الإلكترونيات 2 (الناقل 2)"
+  },
+  {
+   "id": "cb_xfeed_1",
+   "fn_en": "Protects the alternator field circuit. Out: the alternator stops charging, the battery discharges and LOW VOLTS appears.",
+   "fn_ar": "يحمي دائرة مجال المولّد. إذا سُحب يتوقف المولّد عن الشحن وتفرغ البطارية ويظهر تنبيه LOW VOLTS.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); p.7-50 (PDF 244); p.3-17 (PDF 77)",
+   "confirmed": true,
+   "behaviour": "Takes state key cb.alt_field and 'drives elec.alt_online' from the old ESS-row slot (migration above). OUT: alternator offline, amps negative, voltage falls, LOW VOLTS at or below 24.5 V (IM 7-50). In flight: the alternator-failure drill. Breaker model: spec section 1.",
+   "new_name_en": "ALT FIELD breaker (X-FEED)",
+   "new_name_ar": "قاطع مجال المولّد (الناقل المتقاطع)"
+  },
+  {
+   "id": "cb_xfeed_2",
+   "fn_en": "Protects the crossfeed-bus warning circuits (WARN): autopilot and ELT warnings, the hour meter, the starter relay, the standby battery and main-bus sensing; the main-bus voltage reading (M volts) is taken here.",
+   "fn_ar": "يحمي دوائر التحذير في الناقل المتقاطع (WARN): تحذيرات الطيار الآلي وجهاز الطوارئ، وعدّاد الساعات، ومرحّل بادئ الحركة، والبطارية الاحتياطية، واستشعار الناقل الرئيسي، وقراءة جهد الناقل الرئيسي (M) تؤخذ من هنا.",
+   "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); p.7-50 (PDF 244); p.7-62 (PDF 256); Supplement 3 p.S3-11 (PDF 323)",
+   "confirmed": true,
+   "behaviour": "Loads (IM 7-46 schematic): stall warning, autopilot warning, ELT warning, main-bus voltmeter, hour meter, starter relay, standby battery, main-bus sense; Supplement 3 p.S3-11 (PDF 323): autopilot disconnect horn. OUT: M volts red X and voltage alerts unavailable; hour meter stops; starter relay and standby-battery control/sense affected; autopilot disconnect alert lost [each effect NC]. This aircraft's stall horn is pneumatic (IM 7-62): no effect on the horn. Breaker model: spec section 1.",
+   "new_name_en": "WARN breaker (X-FEED)",
+   "new_name_ar": "قاطع دوائر التحذير (الناقل المتقاطع)"
+  },
+  {
+   "id": "ignition",
+   "fn_en": "MAGNETOS key switch: OFF, R, L, BOTH and spring-loaded START. Normal running is on BOTH; R and L are for the magneto check; START cranks the starter (master on) and springs back to BOTH.",
+   "fn_ar": "مفتاح المغناطيسات: OFF وR وL وBOTH وSTART الراجع بنابض. التشغيل العادي على BOTH، وR وL لفحص المغناطيسات، وSTART يدير بادئ الحركة (مع تشغيل المفتاح الرئيسي) ويرجع إلى BOTH.",
+   "src": "IM 172S NAV III r3 p.7-35 (PDF 229); p.4-13 (PDF 109); p.4-17 (PDF 113)",
+   "confirmed": true,
+   "behaviour": "OFF: no spark, engine stops. R/L: one magneto; RPM drop at the run-up must stay within 150 RPM and 50 RPM between magnetos (IM 4-17); a fault scenario shows rough running. BOTH: normal. START (held; needs BAT ON and the WARN breaker, which feeds the starter relay per IM 7-46 [NC]): starter cranks, battery amps strongly negative; release -> BOTH. In flight OFF = engine stops (windmilling prop)."
+  },
+  {
+   "id": "throttle",
+   "fn_en": "Throttle: push in for more power, pull out to idle. It has a friction lock at its base (not drawn on our panel).",
+   "fn_ar": "دواسة القدرة: الدفع للأمام لزيادة القدرة والسحب للخلف للخمول. لها قفل احتكاك عند قاعدتها (غير مرسوم في لوحتنا).",
+   "src": "IM 172S NAV III r3 p.7-28 (PDF 222)",
+   "confirmed": true,
+   "behaviour": "0..1 slider: 0 closed (idle), 1 full open; engine model -> RPM (fixed-pitch prop), fuel flow, EGT. Parked engine running: run-up; in flight power. Friction lock missing (see problems)."
+  },
+  {
+   "id": "mixture",
+   "fn_en": "Mixture: full forward is rich, full aft is idle cut-off (stops the engine). Small changes by turning the knob; large moves by pressing the lock button in its end.",
+   "fn_ar": "الخليط: للأمام بالكامل غني، وللخلف بالكامل قطع الوقود (يوقف المحرك). التعديل الصغير بتدوير المقبض، والتحريك الكبير بالضغط على زر القفل في طرفه.",
+   "src": "IM 172S NAV III r3 p.7-28 (PDF 222); p.4-13 (PDF 109)",
+   "confirmed": true,
+   "behaviour": "0..1 slider: 0 idle cut-off, 1 full rich; engine model: leaning raises EGT to peak then RPM falls; 0 stops the engine; with FUEL PUMP ON and engine stopped, rich = priming. Proposed input: drag = lock button pressed (large move); turning gesture/+- buttons = vernier small steps [NC: step]. Same parked and in flight."
+  },
+  {
+   "id": "ga",
+   "fn_en": "Go-around/takeoff button: on the ground it gives the flight director takeoff mode; in the air it disconnects the autopilot, commands a fixed nose-up attitude with wings level, and starts the missed approach.",
+   "fn_ar": "زر الإقلاع والدوران: على الأرض يعطي موجّه الطيران وضع الإقلاع، وفي الجو يفصل الطيار الآلي ويوجّه وضع رفع مقدمة ثابت مع جناحين مستويين، ويبدأ إجراء الاقتراب الفاشل.",
+   "src": "CRG 190-00384-13B p.19 (PDF 37); p.21-22 (PDF 39-40); p.50 (PDF 68)",
+   "confirmed": true,
+   "behaviour": "On ground: FD on in TO/TO (pitch-up target, wings level) [pitch value NC]. In air: AP off (disconnect alert), FD GA/GA, ALTS armed; the flight plan sequences into the missed approach (CRG p.50). Needs AFCS power (AVN BUS 2 + AUTO PILOT). Real switch location not in our documents [NC: usually on the throttle]; ours on the pedestal next to it. Remove 'simplified'.",
+   "confirm_why": "Partly: the TO/GA pitch angle is not given.",
+   "new_name_en": "GA (go-around) switch",
+   "new_name_ar": "مفتاح الدوران"
+  },
+  {
+   "id": "flaps",
+   "fn_en": "Electric wing flap lever with stops at 10 and 20 degrees (move it right to pass a stop) and full down at 30; a scale and pointer beside it shows the actual flap angle.",
+   "fn_ar": "ذراع القلابات الكهربائية بمواقف عند 10 و20 درجة (يُحرَّك لليمين لتجاوز الموقف) وأقصى نزول 30؛ ومقياس ومؤشر بجانبه يبيّن زاوية القلابات الفعلية.",
+   "src": "IM 172S NAV III r3 p.7-21 (PDF 215)",
+   "confirmed": true,
+   "behaviour": "Lever sets ctl.flaps_cmd 0/10/20/30; flaps run toward the command at the motor rate [time NC] only with BUS1 + FLAPS 10 A breaker; pointer shows actual. Flight model: lift, drag and pitch change; overspeed per facts. Parked: visible flap motion in 3D."
+  },
+  {
+   "id": "parking_brake",
+   "fn_en": "Parking brake handle under the left panel: press the toe brakes, pull the handle out and turn it down to hold the brakes; turn it back and push it in to release.",
+   "fn_ar": "مقبض فرامل الوقوف تحت اللوحة اليسرى: اضغط فرامل القدم ثم اسحب المقبض وأدره للأسفل ليثبّت الفرامل؛ أرجعه وادفعه للداخل للتحرير.",
+   "src": "IM 172S NAV III r3 p.7-43 (PDF 237)",
+   "confirmed": true,
+   "behaviour": "SET: keeps the toe-brake pressure applied at the moment of setting (if none applied, brakes do not hold [model]); prop thrust above the holding force slides the tyres [NC]. OFF: brakes free. In flight: landing with it SET locks the wheels [NC].",
+   "confirm_why": "Partly: the release steps are the reverse of the documented setting steps (assumed)."
+  },
+  {
+   "id": "fuel_shutoff",
+   "fn_en": "Fuel shutoff valve knob: pushed full in is ON; pulled full out (OFF) stops fuel to the engine. The emergency checklists use OFF for an engine failure after takeoff and for engine fires.",
+   "fn_ar": "مقبض صمام قطع الوقود: مدفوع بالكامل = ON، ومسحوب بالكامل (OFF) يوقف الوقود إلى المحرك. قوائم الطوارئ تستعمل OFF عند توقف المحرك بعد الإقلاع وعند حريق المحرك.",
+   "src": "IM 172S NAV III r3 p.7-14 (PDF 208); p.7-37 (PDF 231); p.3-6 - 3-10 (PDF 66-70); p.4-12 (PDF 108)",
+   "confirmed": true,
+   "behaviour": "OFF: fuel to the engine stops after the line downstream empties [time NC]; engine quits; fuel flow 0. ON: normal. Same parked and in flight."
+  },
+  {
+   "id": "trim",
+   "fn_en": "Elevator trim wheel with its position indicator: rolling it sets the trim tab so the pilot does not have to hold pitch force.",
+   "fn_ar": "عجلة موازنة الرافع مع مؤشر موضعها: تدويرها يضبط سطح الموازنة حتى لا يحتاج الطيار لإمساك قوة الانحدار.",
+   "src": "IM 172S NAV III r3 p.7-12 (PDF 206); p.7-6 (PDF 200)",
+   "confirmed": true,
+   "behaviour": "-1..+1 (full nose down..full nose up); indicator incl. a takeoff mark [range per facts]; flight model: changes the hands-off pitch balance. With the AP engaged the AP trim servo moves it (wheel turns) [GFC behaviour NC]. Same parked (wheel and tab move) and in flight."
+  },
+  {
+   "id": "fuel_selector",
+   "fn_en": "Fuel selector: LEFT, BOTH or RIGHT tank. BOTH for takeoff, climb, landing and long slips; a single tank only in cruise.",
+   "fn_ar": "محدد الوقود: الخزان الأيسر أو الاثنان أو الأيمن. BOTH للإقلاع والصعود والهبوط والانزلاقات الطويلة، وخزان واحد فقط في الطيران المستقيم.",
+   "src": "IM 172S NAV III r3 p.7-42 (PDF 236)",
+   "confirmed": true,
+   "behaviour": "Selects tank(s) feeding the engine; per-tank quantity drains accordingly; a single empty tank selected = engine stops after the line empties; EIS fuel gauges show each tank. Same parked (engine running) and in flight."
+  },
+  {
+   "id": "yoke",
+   "fn_en": "Control wheel: pulling and pushing moves the elevator (pitch), turning moves the ailerons (roll). It carries the push-to-talk switch, the autopilot/electric-trim disengage switch and the chart light.",
+   "fn_ar": "مقود التحكم: السحب والدفع يحرّكان الرافع (الانحدار)، والتدوير يحرّك الجنيحات (الميلان). وعليه مفتاح الإرسال ومفتاح فصل الطيار الآلي والموازنة الكهربائية وضوء الخرائط.",
+   "src": "IM 172S NAV III r3 p.7-6 (PDF 200); p.7-14 (PDF 208); p.7-68 (PDF 262); p.7-56 (PDF 250)",
+   "confirmed": true,
+   "behaviour": "Two axes -1..1 to the flight model; on the ground the control surfaces move in 3D. Overpowering the AP in pitch makes the auto-trim run to an out-of-trim condition (CRG p.113) [model]. Same parked and in flight."
+  },
+  {
+   "id": "ap_disc",
+   "fn_en": "Red A/P DISC / TRIM INTERRUPT switch on the control wheel: pressing disconnects the autopilot; holding it also cuts power to the trim motor and the servos.",
+   "fn_ar": "مفتاح فصل الطيار الآلي وقطع الموازنة الأحمر على المقود: الضغط يفصل الطيار الآلي، والاستمرار بالضغط يقطع الكهرباء عن محرك الموازنة والمحركات المؤازرة أيضاً.",
+   "src": "CRG 190-00384-13B p.113 (PDF 131); IM 172S NAV III r3 p.7-14 (PDF 208); Supplement 3 p.S3-11 (PDF 323); p.S3-15 (PDF 327)",
+   "confirmed": true,
+   "behaviour": "Press: ap.on = false, disconnect alert (visual + tone). Hold: trim and servo power removed (no AP, no auto/electric trim) while held. Press again: silences the disconnect tone [NC]. Same parked and in flight.",
+   "confirm_why": "Partly: silencing the tone with a second press is assumed.",
+   "new_name_en": "A/P DISC / TRIM INT switch",
+   "new_name_ar": "مفتاح فصل الطيار الآلي وقطع الموازنة"
+  },
+  {
+   "id": "ptt",
+   "fn_en": "Push-to-talk switch on the control wheel: while held, the pilot transmits on the COM radio chosen on the audio panel.",
+   "fn_ar": "مفتاح الإرسال على المقود: ما دام مضغوطاً يرسل الطيار على جهاز الاتصال المختار في لوحة الصوت.",
+   "src": "IM 172S NAV III r3 p.7-68 (PDF 262); CRG 190-00384-13B p.18 (PDF 36)",
+   "confirmed": true,
+   "behaviour": "Hold: radio.tx = mic COM (COM1/COM2) on its active frequency; TX indication near that frequency [NC]; receive and cabin speaker muted; with PA selected talks to the cabin instead. Needs audio panel and the COM powered (audio fail-safe: COM1). ATC role-play hears the call. Same parked and in flight."
+  },
+  {
+   "id": "hand_mic",
+   "fn_en": "Hand-held microphone with its own push-to-talk; plugged in at the centre pedestal, it transmits on the selected COM like the wheel switch.",
+   "fn_ar": "ميكروفون يدوي بمفتاح إرسال خاص، موصول في القاعدة الوسطى، يرسل على جهاز الاتصال المختار مثل مفتاح المقود.",
+   "src": "IM 172S NAV III r3 p.7-67 (PDF 261)",
+   "confirmed": true,
+   "behaviour": "Hold: same as PTT (radio.tx). Same parked and in flight."
+  },
+  {
+   "id": "pedals",
+   "fn_en": "Rudder pedals with toe brakes: the pedals move the rudder and steer the nose wheel (about 10 degrees each side, up to 30 with one brake); pressing the top of a pedal brakes that main wheel.",
+   "fn_ar": "دواسات الدفة مع فرامل القدم: الدواسات تحرّك الدفة وتوجّه العجلة الأمامية (نحو 10 درجات لكل جهة، وحتى 30 مع فرملة جهة واحدة)، والضغط على أعلى الدواسة يفرمل العجلة الرئيسية في تلك الجهة.",
+   "src": "IM 172S NAV III r3 p.7-20 (PDF 214); p.7-43 (PDF 237)",
+   "confirmed": true,
+   "behaviour": "Axes: rudder -1..1, brake_left/right 0..1. Ground: nosewheel steering through the bungee (about 10 deg) plus differential braking (up to 30 deg); in flight: yaw and slip ball. Parking brake holds the brake values set at SET. Same parked and in flight."
+  }
+ ],
+ "softkey_trees": "{\"source\": \"CRG 190-00384-13B p.141-149 (PDF 159-167) figures; p.1-3, 5-12, 15 text\", \"PFD\": {\"TOP\": {\"labels\": [\"\", \"INSET\", \"\", \"PFD\", \"OBS\", \"CDI\", \"DME\", \"XPDR\", \"IDENT\", \"TMR/REF\", \"NRST\", \"ALERTS\"], \"actions\": {\"INSET\": \"show inset map lower left; go to INSET level\", \"PFD\": \"go to PFD level\", \"OBS\": \"GPS OBS on/off (GPS CDI only; CRG p.1); the IM calls it the OBS/SUSP softkey (IM 4-20, PDF 116); proposed: label SUSP while sequencing is suspended, press = resume [NC]\", \"CDI\": \"cycle GPS -> VOR1/LOC1 -> VOR2/LOC2 -> GPS; NAV choice moves the tuning box to that NAV standby (CRG p.1)\", \"DME\": \"open ADF/DME tuning window: large FMS to DME source, small FMS NAV1/NAV2, ENT (CRG p.15)\", \"XPDR\": \"go to XPDR level\", \"IDENT\": \"transponder ident pulse 18 s (ON/ALT only)\", \"TMR/REF\": \"Timer/References window on/off (CRG p.2-3)\", \"NRST\": \"Nearest Airports window on/off; FMS + ENT loads a frequency into the active COM standby\", \"ALERTS\": \"Alerts window on/off; reads WARNING while a warning is unacknowledged: press = acknowledge\"}}, \"INSET\": {\"labels\": [\"OFF\", \"DCLTR\", \"WX LGND\", \"TRAFFIC\", \"TOPO\", \"TERRAIN\", \"STRMSCP\", \"NEXRAD\", \"XM LTNG\", \"METAR\", \"BACK\", \"ALERTS\"], \"actions\": {\"OFF\": \"remove inset map, back to TOP [NC]\", \"DCLTR\": \"cycle DCLTR -> DCLTR-1 -> DCLTR-2 -> DCLTR-3 -> DCLTR\", \"WX LGND\": \"optional data-link weather legend: not installed -> blank\", \"TRAFFIC\": \"cycle off -> TRFC-1 (symbols on inset) -> TRFC-2 (traffic map in inset) -> off\", \"TOPO\": \"topographic shading on/off\", \"TERRAIN\": \"relative terrain colouring on/off\", \"STRMSCP\": \"optional lightning sensor: not installed -> blank\", \"NEXRAD\": \"optional (NEXRAD or PRECIP): not installed -> blank\", \"XM LTNG\": \"optional (XM LTNG or DL LTNG): not installed -> blank\", \"METAR\": \"optional METAR flags on inset: shown with fictional METARs [NC]\", \"BACK\": \"TOP\", \"ALERTS\": \"as TOP\"}}, \"PFD\": {\"labels\": [\"SYN VIS\", \"DFLTS\", \"WIND\", \"DME\", \"BRG1\", \"HSI FMT\", \"BRG2\", \"\", \"ALT UNIT\", \"STD BARO\", \"BACK\", \"ALERTS\"], \"actions\": {\"SYN VIS\": \"optional synthetic vision level: blank when SVT not installed (default here)\", \"DFLTS\": \"PFD settings back to defaults (feet, inHg, 360 HSI, bearings off, wind off) [list NC]\", \"WIND\": \"go to WIND level and show the wind window left of the HSI\", \"DME\": \"DME information window on/off\", \"BRG1\": \"cycle NAV1 -> GPS -> (ADF) -> OFF; ADF skipped when not installed [NC]\", \"HSI FMT\": \"go to HSI FMT level\", \"BRG2\": \"cycle NAV2 -> GPS -> (ADF) -> OFF\", \"ALT UNIT\": \"go to ALT UNIT level\", \"STD BARO\": \"baro = 29.92 inHg / 1013 hPa (CRG p.1)\", \"BACK\": \"TOP\", \"ALERTS\": \"as TOP\"}}, \"SYN VIS\": {\"labels\": [\"PATHWAY\", \"SYN TERR\", \"HRZN HDG\", \"APTSIGNS\", \"\", \"\", \"\", \"\", \"\", \"\", \"BACK\", \"ALERTS\"], \"actions\": {\"PATHWAY\": \"pathway boxes on/off\", \"SYN TERR\": \"synthetic terrain on/off\", \"HRZN HDG\": \"heading marks on the horizon on/off\", \"APTSIGNS\": \"airport signs on/off\", \"BACK\": \"PFD level\", \"ALERTS\": \"as TOP\", \"_note\": \"whole level only when the optional synthetic vision is installed (optional per CRG p.87, PDF 105)\"}}, \"WIND\": {\"labels\": [\"\", \"\", \"OPTN1\", \"OPTN2\", \"OPTN3\", \"OFF\", \"\", \"\", \"\", \"\", \"BACK\", \"ALERTS\"], \"actions\": {\"OPTN1\": \"head/tail and crosswind component arrows with values\", \"OPTN2\": \"wind direction arrow with speed\", \"OPTN3\": \"wind direction arrow with direction and speed values\", \"OFF\": \"remove wind window\", \"BACK\": \"PFD level\", \"ALERTS\": \"as TOP\"}}, \"HSI FMT\": {\"labels\": [\"\", \"\", \"\", \"\", \"\", \"360 HSI\", \"ARC HSI\", \"\", \"\", \"\", \"BACK\", \"ALERTS\"], \"actions\": {\"360 HSI\": \"full compass rose\", \"ARC HSI\": \"arc (partial) compass\", \"BACK\": \"PFD level\", \"ALERTS\": \"as TOP\"}}, \"ALT UNIT\": {\"labels\": [\"\", \"\", \"\", \"\", \"\", \"METERS\", \"\", \"IN\", \"HPA\", \"\", \"BACK\", \"ALERTS\"], \"actions\": {\"METERS\": \"add metric altitude readouts on/off\", \"IN\": \"baro in inHg\", \"HPA\": \"baro in hPa\", \"BACK\": \"PFD level\", \"ALERTS\": \"as TOP\"}}, \"XPDR\": {\"labels\": [\"\", \"\", \"STBY\", \"ON\", \"ALT\", \"GND\", \"VFR\", \"CODE\", \"IDENT\", \"\", \"BACK\", \"ALERTS\"], \"actions\": {\"STBY\": \"standby, no replies\", \"ON\": \"Mode A replies (no altitude)\", \"ALT\": \"Mode C (code + pressure altitude)\", \"GND\": \"ground mode: no Mode A/C replies, acquisition squitter and replies to discretely addressed Mode S interrogations still allowed (CRG p.146)\", \"VFR\": \"code 1200; press again = previous code (CRG p.15)\", \"CODE\": \"go to CODE level\", \"IDENT\": \"ident 18 s\", \"BACK\": \"TOP\", \"ALERTS\": \"as TOP\"}}, \"CODE\": {\"labels\": [\"0\", \"1\", \"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"IDENT\", \"BKSP\", \"BACK\", \"ALERTS\"], \"actions\": {\"0-7\": \"next digit of the 4-digit code; the 4th digit activates the code (CRG p.15)\", \"IDENT\": \"ident 18 s\", \"BKSP\": \"back up one digit\", \"BACK\": \"XPDR level (half-typed code dropped [NC])\", \"ALERTS\": \"as TOP\"}}}, \"PFD_reversion\": {\"TOP\": {\"labels\": [\"ENGINE\", \"INSET\", \"\", \"PFD\", \"OBS\", \"CDI\", \"DME\", \"XPDR\", \"IDENT\", \"TMR/REF\", \"NRST\", \"ALERTS\"], \"actions\": {\"ENGINE\": \"[NC proposal] go to EIS level: keys 1-3 ENGINE/LEAN/SYSTEM, 11 BACK; same sub-levels as the MFD ENGINE tree\", \"_note\": \"rest as normal TOP\"}}}, \"MFD\": {\"TOP\": {\"labels\": [\"ENGINE\", \"\", \"MAP\", \"\", \"\", \"\", \"\", \"\", \"\", \"DCLTR\", \"SHW CHRT\", \"CHKLIST\"], \"actions\": {\"ENGINE\": \"go to ENGINE level (EIS)\", \"MAP\": \"go to MAP level\", \"DCLTR\": \"map declutter cycle\", \"SHW CHRT\": \"optional charts: not installed -> blank\", \"CHKLIST\": \"optional checklists: shown, with our own checklists [NC]\", \"_note\": \"drawn and tappable in the bottom strip of the MFD screen (adaptation); page-specific keys appear on other pages (e.g. NRST, WPT, FPL pages) [NC]\"}}, \"ENGINE\": {\"labels\": [\"ENGINE\", \"LEAN\", \"SYSTEM\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"BACK\", \"\"], \"actions\": {\"ENGINE\": \"EIS ENGINE page\", \"LEAN\": \"LEAN page + LEAN level\", \"SYSTEM\": \"SYSTEM page + SYSTEM level\", \"BACK\": \"TOP\"}}, \"LEAN\": {\"labels\": [\"ENGINE\", \"LEAN\", \"SYSTEM\", \"\", \"CYL SLCT\", \"ASSIST\", \"\", \"\", \"\", \"\", \"BACK\", \"\"], \"actions\": {\"CYL SLCT\": \"next cylinder for EGT/CHT readout\", \"ASSIST\": \"lean assist: marks first cylinder to peak EGT, shows difference from peak\", \"BACK\": \"figure (CRG p.147): back to the ENGINE level (ENGINE/LEAN/SYSTEM); table text says top level [NC]\"}}, \"SYSTEM\": {\"labels\": [\"ENGINE\", \"LEAN\", \"SYSTEM\", \"\", \"\", \"\", \"RST FUEL\", \"GAL REM\", \"\", \"\", \"BACK\", \"\"], \"actions\": {\"RST FUEL\": \"reset fuel used to zero and fuel remaining to the full value [CRG text conflict, NC]\", \"GAL REM\": \"go to GAL REM level\", \"BACK\": \"TOP\"}}, \"GAL REM\": {\"labels\": [\"ENGINE\", \"LEAN\", \"SYSTEM\", \"-10 GAL\", \"-1 GAL\", \"+1 GAL\", \"+10 GAL\", \"53 GAL\", \"35 GAL\", \"\", \"BACK\", \"\"], \"actions\": {\"-10 GAL\": \"fuel remaining -10\", \"-1 GAL\": \"-1\", \"+1 GAL\": \"+1\", \"+10 GAL\": \"+10\", \"53 GAL\": \"set remaining to 53 gal: the maximum adjustable value (CRG p.10) and the total usable fuel (IM 7-37, PDF 231)\", \"35 GAL\": \"set remaining to the tab quantity 35 gal (CRG p.10; IM 7-41: 17.5 gal usable per tank) [key order NC: figure shows two 'XX GAL' keys]\", \"BACK\": \"SYSTEM level\"}}, \"MAP\": {\"labels\": [\"TRAFFIC\", \"PROFILE\", \"TOPO\", \"TERRAIN\", \"AIRWAYS\", \"STRMSCP\", \"NEXRAD\", \"XM LTNG\", \"METAR\", \"LEGEND\", \"BACK\", \"\"], \"actions\": {\"TRAFFIC\": \"traffic symbols on the map on/off\", \"PROFILE\": \"vertical profile strip on/off [NC]\", \"TOPO\": \"topographic shading\", \"TERRAIN\": \"terrain colouring\", \"AIRWAYS\": \"cycles AIRWAYS -> AIRWY ON -> AIRWY LO -> AIRWAY HI -> AIRWAYS (CRG p.149 figure); the label shown depends on the Map Setup choice; meaning of each step [NC]\", \"STRMSCP\": \"optional: blank\", \"NEXRAD\": \"optional: blank\", \"XM LTNG\": \"optional: blank\", \"METAR\": \"METAR flags (fictional)\", \"LEGEND\": \"weather legend window\", \"BACK\": \"TOP\"}}, \"CHKLIST\": {\"labels\": [\"ENGINE\", \"\", \"\", \"\", \"\", \"CHECK\", \"RETURN\", \"\", \"\", \"EXIT\", \"EMERGCY\", \"\"], \"actions\": {\"CHECK\": \"check the highlighted item; the label reads UNCHECK when the item is already checked (CRG p.104, 149)\", \"EXIT\": \"leave checklist page\", \"EMERGCY\": \"emergency checklist group\", \"ENGINE\": \"EIS ENGINE\", \"_note\": \"CRG p.149 figure: 11 boxes, RETURN right after CHECK; key 12 blank [NC]\", \"RETURN\": \"return to the previous checklist (CRG p.105)\"}}}}",
+ "avionics_spec": "AVIONICS STATE MACHINE (own words; page refs: CRG = 190-00384-13B, IM = 172S NAV III r3).\n\n1. POWER (IM 7-46 schematic PDF 240; 7-48..7-50 PDF 242-244; 3-15/3-16 PDF 75-76)\n- Sources: main battery (BAT side of MASTER), alternator (ALT side; needs BAT, ALT FIELD breaker in, engine turning), standby battery (STBY BATT switch: ARM charges and auto-feeds the ESS bus when the main bus falls below 20 V, at least 30 min; TEST lamp before start).\n- Buses: BUS 1, BUS 2 (main), X-FEED (ALT FIELD, WARN), ESS (PFD, ADC AHRS, NAV 1 ENG, COMM 1 + standby indicator lights and standby battery), AVN BUS 1 (via AVN 1 breaker + AVIONICS BUS 1 switch: PFD, ADC AHRS, NAV 1 ENG second feeds, ADF DME, FIS), AVN BUS 2 (via AVN 2 breaker + AVIONICS BUS 2 switch: MFD, XPNDR, NAV 2, COMM 2, AUDIO, AUTO PILOT).\n- Dual-fed units (PFD, ADC/AHRS, NAV1/engine unit) stay on with either feed.\n- WARN breaker (X-FEED) loads per schematic: stall warning, autopilot warning, ELT warning, main-bus voltmeter, hour meter, starter relay, standby battery, main-bus sense (IM 7-46); effects of losing each [NC].\n- Volts: M measured at WARN, E at NAV 1 ENG; <= 24.5 V red + LOW VOLTS (tone inhibited on ground, CRG p.115). Amps: M = main battery current, S = standby battery current; positive = charging, negative = discharging (IM 7-50).\n- Load shedding (IM 3-16): select COM1 MIC and NAV1, then AVIONICS BUS 2 OFF.\n- Breaker model (all 24): IN = load fed from its bus; OUT (pulled by hand, or popped by a scripted failure) = that feed lost; push IN resets it (IM drills: if it opens again, do not reset, IM 3-19 PDF 79). Same parked and in flight.\n- Breakers dropped from our panel keep their loads powered (no breaker to pull): STDBY IND LTS, STDBY BATT, FIS, NAV 2, COMM 2, CABIN LTS/PWR, PANEL LTS.\n\n2. DISPLAYS (CRG p.109-110 PDF 127-128; IM 7-10 PDF 204, 7-63 PDF 257)\n- PFD power = ESS or AVN1 PFD feed; MFD = AVN2 MFD.\n- States per display: off, starting (short init; duration NC), normal, failed.\n- Reversion: automatic when a display fails or loses power: the remaining display shows PFD + EIS strip + inset map; manual by DISPLAY BACKUP (toggle). In reversion the PFD softkey 1 proposal = ENGINE [NC].\n- Unusual attitude (extreme pitch/bank; thresholds NC): PFD declutters. Removed: traffic, AFCS annunciations, FD bars, inset map, temps, DME window, wind, heading and course boxes, XPDR box, time, PFD setup path, lower-right windows, glideslope/glidepath/VDI, baro setting, selected altitude, VNV target, minimums. Their softkeys are disabled; extreme-pitch chevrons are shown.\n- Red X over any field whose source is invalid (ADC/AHRS loss, engine unit loss, NAV invalid).\n- Brightness: AVIONICS dimmer (0 = photocell auto).\n- Dual display failure: 121.500 becomes the active frequency in the pilot headset (CRG p.109; which COM is not stated [NC]).\n\n3. PFD LAYOUT\n- Top: NAV1/NAV2 (left) and COM1/COM2 (right) boxes, active and standby, with a cyan tuning box; navigation status line (next leg, distance, track) in between.\n- Centre: attitude with slip indicator and FD bars; airspeed tape (left) with TAS and V-speed bugs; altimeter tape (right) with the selected altitude box on top and the baro box below; VSI; AFCS status box above the attitude (lateral armed/active, AP, vertical active + reference + armed).\n- HSI: heading box, heading bug with selected heading box (3 s, IM 7-18), course pointer + selected course box, CDI source label, GPS phase (ENR/TERM/APR, NC), DR flag, OBS/SUSP flags, BRG1/BRG2 pointers + info windows, DME window, wind window left of the HSI.\n- Lower edge: OAT and clock (IM 7-62), transponder box (code, mode, R reply flash NC), minimums box.\n- Lower left: inset map. Lower right: one window at a time [NC] (Timer/References, Nearest Airports, Flight Plan, Alerts, Procedures, ADF/DME tuning, Direct-To).\n- Marker lights O/M/I near the altimeter [NC].\n- Bottom strip: 12 softkey labels.\n\n4. SOFTKEY ENGINE: each of the 12 keys is momentary; its label is drawn in the bottom strip of the PFD screen right above it; a blank label does nothing; keys are dead while the PFD is dark, and in an unusual attitude the keys of removed items are disabled (CRG p.110). Same parked and in flight. State sk.level in {TOP, INSET, PFD, SYN VIS, WIND, HSI FMT, ALT UNIT, XPDR, CODE} (trees in softkey_trees). Labels update on every change; active toggles drawn inverted/highlighted [NC]; unavailable keys greyed; BACK returns to the parent level; key 12 is ALERTS/WARNING on every PFD level. The MFD tree is separate (state mk.level) and drawn in the MFD screen strip.\n\n5. FOCUS (adaptation, NC): focus in {PFD, MFD}.\n- The PFD-bezel FMS group (FMS knobs, FMS push, MENU, FPL, PROC, D->, CLR, ENT) and the joystick act on the focused display; a cyan frame marks MFD focus.\n- Tap MFD screen = MFD focus. PFD tap, a PFD softkey or opening a PFD window = PFD focus.\n- With the MFD dark or in reversion, focus = PFD.\n\n6. WINDOWS AND CURSOR (CRG p.1-3, 15-17, 23-35, 49-50)\n- FMS push toggles the cursor in the open window or page.\n- Large FMS moves between fields; small FMS changes the value or opens a list/character entry.\n- ENT accepts or moves on; CLR cancels, erases or closes; MENU opens the page/window options.\n- D-> opens Direct-To (identifier, or picked from nearest/flight plan; ENT twice activates).\n- FPL opens the active flight plan; PROC opens procedures (select approach, LOAD?/ACTIVATE?, activate approach, vectors-to-final, missed approach; CRG p.49-50).\n- NRST (PFD) opens the nearest airports list; with the cursor on a frequency, ENT loads it.\n- Timer/References: generic timer hh:mm:ss UP/DOWN, START?/STOP?/RESET? by ENT (counting down continues up after zero).\n  - V-speed bugs: small FMS 1 kt steps, asterisk when changed, ON/OFF each; MENU = all on/off.\n  - Minimums: OFF/BARO/TEMP COMP, 0-16,000 ft, destination temperature -59..59 C (CRG p.2-3). Names and default values of the V-speeds come from facts (NC names).\n\n7. MFD PAGES (adaptation): groups MAP (navigation map, traffic map, terrain), WPT (airport info), AUX (trip planning, utility, system status [NC]), FPL (active flight plan), NRST (airports, VOR, frequencies [NC]); EIS strip always on the left; checklist page when CHKLIST is pressed. Default: navigation map [NC]. Over-red-line RPM forces the EIS ENGINE page (IM 7-30).\n\n8. RADIOS (CRG p.15-17 PDF 33-35)\n- COM/NAV: the large/small knob tunes the standby frequency in the tuning box; transfer swaps active and standby; NAV push of the small knob toggles the box NAV1/NAV2; COM push toggles COM1/COM2.\n- Auto-tune: frequencies picked in NRST/WPT/approach pages go to the standby.\n- Volume: com_vol/nav_vol; push of the NAV volume knob = Morse ident on/off [NC]; push of the COM volume knob = squelch off [NC]; long press of the COM transfer = 121.5 active [NC].\n- A COM tuning failure auto-loads 121.500 (CRG p.109).\n- COM spacing 25/8.33 kHz [NC].\n- NAV receives only fictional stations in range; ident audio heard only when the audio panel key is on.\n\n9. CDI / OBS / SUSP / BRG\n- CDI source cycle GPS -> NAV1 -> NAV2; LOC is auto-recognised by frequency.\n- CRS sets the course for the VOR/LOC/OBS; CRS push = course to the station or waypoint [NC detail].\n- With AP NAV/APR, a CDI source change sets ROL.\n- GPS CDI scaling by phase [NC numbers].\n- OBS mode holds the TO/FROM waypoint (CRG p.1). Proposed: SUSP shows when automatic sequencing is suspended [NC: SUSP is only named in IM 4-20, PDF 116].\n- BRG1/BRG2 pointers + info windows (source, ident, distance).\n- DR mode on GPS loss in enroute: yellow DR, no CDI deviation, GPS NAV LOST, AP will not couple to GPS. In other phases: NO GPS POSITION (CRG p.111-112).\n\n10. TRANSPONDER (CRG p.15-16)\n- Modes STBY/ON/ALT/GND; IDENT 18 s; VFR = 1200 toggle.\n- CODE by softkey digits (the 4th digit activates) or by FMS (active after 10 s, or at once with ENT).\n- Reply flash and auto ALT/GND switching by air/ground [NC].\n- Needs AVN2 + XPNDR.\n\n11. MAPS\n- Inset map and MFD navigation map share the settings model: range by joystick turn (range ladder NC); joystick push = pan mode on the focused map, then the joystick moves the pointer, CLR/push exits [NC].\n- DCLTR levels; TOPO; TERRAIN (relative colours); TRAFFIC; AIRWAYS; METAR flags.\n- Hazards are removed when GPS position is lost.\n\n12. ALERTS (CRG p.115-118 PDF 133-136; IM 3-36 PDF 96)\n- WARNING (red, continuous tone until acknowledged by the WARNING softkey; documented for CO LVL HIGH in IM 3-36, assumed for all): CO LVL HIGH, HIGH VOLTS, LOW VOLTS (no tone on ground), OIL PRESSURE.\n- CAUTION (yellow, single tone): LOW FUEL L, LOW FUEL R, LOW VACUUM, STBY BATT.\n- Message advisories in the Alerts window (e.g. GPS NAV LOST, CO detector service).\n- AFCS: pitch failure, roll failure, pitch trim/MET failure, system failure, elevator/aileron mistrim, preflight test (running/failed) shown in the AFCS status box.\n- Each alert has an annunciation window entry until its condition clears.\n\n13. AUDIO (CRG p.16-18 PDF 34-36; IM 7-67..7-69)\n- audio = {mic: COM1|COM2, pa, spkr, pilot, rx: {nav1, nav2, dme, mkr}, aux}.\n- PTT/hand mic transmit on mic COM; receive of the mic COM is always heard.\n- PA: no COM transmit, PTT goes to the cabin, lamp flashes about 1/s.\n- SPKR: radios on the cabin speaker, muted while PTT is held; AP/traffic/altitude alerts always on the speaker.\n- PILOT isolation: pilot hears radios only.\n- AUX music is muted by radio traffic and by isolation.\n- Every audio key needs the audio panel powered (AVN BUS 2 + AUDIO breaker); unpowered = keys dark, fail-safe: pilot headset and mic straight to COM1 only [NC].\n- Clearance recorder/PLAY is not on our panel.\n\n14. AFCS (CRG p.19-22 PDF 37-40; p.50; p.113; p.117-118)\n- State ap = {on, fd, lat: ROL|HDG|GPS|VOR|LOC|VAPP|BC|GA|TO, lat_armed, vert: PIT|ALT|VS|FLC|VPTH|GS|GP|GA|TO, vert_armed: [ALTS|ALTV|GS|GP], refs}.\n- First AP/FD press = ROL/PIT. ALT/VS/VNV/NAV/APR/HDG keys activate the FD in their mode (table p.19-20).\n- ALTS auto-armed in PIT/VS/FLC/GA. GA switch: TO on ground; GA in air (AP off, missed approach active).\n- Sensor loss: that axis goes to its default mode; attitude loss: AP off.\n- Preflight test at power-up (CRG p.118: test running, aural alert on completion, or failed); AP unavailable until it passes [NC].\n- Disconnect alert on any AP off.\n- Overpowering the pitch servo runs the trim (mistrim alert).\n- UP/DN keys change the vertical reference (placeholder steps, TODO-VERIFY).\n- Power/PFT rule for every AFCS key: needs AVN BUS 2 + AUTO PILOT breaker, valid attitude and a passed preflight test (CRG p.118); otherwise the key does nothing and the AFCS status box shows the failure. Parked: FD works; AP engages only after the test passed.\n\n15. GENERAL: remove the 'simplified' flag from every control mapped here; [NC] = needs confirmation (closest logical behaviour); numbers marked TODO-VERIFY must not be shown as facts.\n\n16. KEY STATE (persist only settings, migrate old keys): disp.{pfd,mfd,backup,reversion,focus}, sk.level, mk.level, radio.{com1,com2,nav1,nav2:{act,stby}, tune_box, mic, tx}, nav.{cdi,obs,susp,brg1,brg2,crs,baro,baro_unit,alt_unit,hsi_fmt,wind_opt,dme_src,inset,inset_dcltr,map_range}, xpdr.{mode,code,prev_code,ident_until}, ref.{timer,vspeeds,minimums}, alerts[], ap.*, audio.*, elec.*, cb.*.",
+ "world_needs": "All fictional (no real airports, idents or frequencies copied from charts):\n- Home field and 3-6 nearby airports with fictional 3-4 letter idents, runway numbers, elevations, COM (tower/ground/ATIS/CTAF) frequencies, used by NRST, WPT pages, Direct-To and auto-tune. Each needs latitude/longitude in the world frame.\n- 2-3 VOR stations (one co-located VOR/DME) with fictional 3-letter idents, frequencies 108-117.95 MHz, Morse ident audio, service range, magnetic variation.\n- At least one ILS: LOC frequency (odd tenths 108.10-111.95), paired glideslope, runway course, glidepath angle and threshold point; outer and middle marker positions (inner optional) for the O/M/I lights and tones; the DME pairing for the DME window.\n- No NDB/ADF needed (ADF not installed); keep the BRG ADF option hidden.\n- GPS waypoints/fixes (5-letter fictional names) and one GPS approach with IAF/IF/FAF/MAP and a missed-approach hold, so OBS, SUSP, PROC, VNV and GA can be exercised. Add altitude constraints for a VNV descent profile.\n- Airways (2-3 fictional segments) for the AIRWAYS map option.\n- Terrain/obstacle heights and a topographic map layer around the area (for TOPO, TERRAIN and the profile view).\n- Weather: wind, temperature, QNH (for baro and STD BARO), cloud/visibility, icing flag (pitot heat), and fictional METAR strings for the airports.\n- Traffic: a few moving aircraft with altitude for the traffic display and inset (TIS-like).\n- ATC role-play frequencies matched to the airports, an emergency 121.5 receiver, and a squawk assignment flow (code + IDENT).\n- Facts to add (needs_review): V-speed names and values, fuel capacity (53/35 gal from CRG p.10), RPM red line, alt-static correction table, standby battery endurance, flap speeds.",
+ "problems": [
+  "CHANGED: magnetic_compass: fn_en/fn_ar: removed the location 'on the windshield frame' (not stated in the IM); kept the IM wording 'non-stabilized'.",
+  "CHANGED: softkey_5: src/fn/confirm_why: SUSP is not on IM p.7-15; the only mention is IM p.4-20 (PDF 116), which names an 'OBS/SUSP softkey' for holding patterns without saying what SUSP means. The SUSP meaning is now marked as proposed.",
+  "CHANGED: softkey_1: behaviour: 'PATHWAY needs SYN TERR' is not in the CRG, now marked [NC]; src: added CRG p.87 (PDF 105), which states that synthetic vision is optional.",
+  "CHANGED: softkey_9: behaviour: 'IDENT only in ON/ALT' is not in the CRG, now marked [NC].",
+  "CHANGED: softkey_12: confirm_why: IM 3-36 documents the WARNING acknowledgement only for CO LVL HIGH ('the PFD softkey below WARNING'); that the WARNING label is carried by key 12 and that it applies to every warning is assumed.",
+  "CHANGED: fms_inner: src: added CRG p.33 (PDF 51), p.53 (PDF 71), p.57 (PDF 75), p.90 (PDF 108), the pages that show the push closing the cursor, Map Setup, info windows and Chart Setup.",
+  "CHANGED: menu: src: added the pages of the menu items listed in behaviour (CRG p.36, 39-42, 51, 80-81); behaviour: the Traffic menu is documented only for the optional ADS-B traffic system (altitude mode, flight IDs).",
+  "CHANGED: afcs_vs: fn_en/fn_ar: 'UP/DN change the target' is not in the CRG (GFC table); marked as proposed.",
+  "CHANGED: afcs_up: behaviour/src: added the closest documented UP/DN behaviour (IM Supplement 3 p.S3-11, PDF 323, for the optional 2-axis autopilot); ALT now changes the held-altitude reference (was 'no effect') to follow that analogue. Still confirmed=false.",
+  "CHANGED: afcs_dn: behaviour/src: same documented analogue as afcs_up (IM Supplement 3 p.S3-11, PDF 323); ALT now moves the held-altitude reference down. Still confirmed=false.",
+  "CHANGED: afcs_ap: behaviour/confirm_why: added the closest documented disconnect alert (2 s continuous tone with flashing AP, IM Supplement 3 p.S3-11, PDF 323, other autopilot; the tone needs the audio panel, S3-15 PDF 327).",
+  "CHANGED: ap_disc: src: added IM p.7-14 (PDF 208) (panel item 'Autopilot/Electric Elevator Trim Disengage Switches') and Supplement 3 p.S3-11, S3-15 (PDF 323, 327), the source of the label 'A/P DISC/TRIM INT' and of push-and-hold during recovery.",
+  "CHANGED: cb_avn2_4: src: the 5 A rating and the breaker name come from IM Supplement 3 p.S3-11 (PDF 323); 'last step' is the autopilot recovery procedure S3-15/S3-16 (PDF 327-328), while CRG p.113 only says 'appropriate circuit breaker(s)'. fn wording made precise.",
+  "CHANGED: cb_bus1_4: new_name: the schematic (IM 7-46, PDF 240) and the panel photo (IM 7-13, PDF 207) label it FLAPS; only the text on IM 7-21 says 'FLAP'. src: added both figures.",
+  "CHANGED: cb_bus2_2: behaviour: removed [NC] on the chart light: the schematic (IM 7-46) shows NAV LTS feeding 'NAV and control wheel map lights'.",
+  "CHANGED: cb_xfeed_2: behaviour: the schematic (IM 7-46, PDF 240) lists more WARN loads than the voltmeter: stall warning, autopilot warning, ELT warning, main-bus voltmeter, hour meter, starter relay, standby battery and main-bus sense; Supplement 3 p.S3-11 adds the autopilot disconnect horn. Effects of losing each are marked [NC].",
+  "CHANGED: hour_meter: behaviour/src: per the schematic (IM 7-46) the hour meter is fed through the WARN breaker on the crossfeed bus; added that dependency.",
+  "CHANGED: mfd: confirmed false -> true: the display's function (moving map, MAP/WPT/AUX page groups, flight-plan pages, EIS strip, reversion) is stated in IM 7-10, 7-29, 7-63 and CRG p.29-30, 36, 104, 109. fn_en/fn_ar: a NRST page group on the MFD is not documented, so it was removed from the function and left as an assumption in behaviour; the input routing stays our adaptation (confirm_why).",
+  "CHANGED: fuel_shutoff: fn_en/fn_ar: 'red' and 'when the airplane is left' are not in the IM; replaced by the documented checklist uses (engine failure after takeoff, fire during start, engine fire in flight). src: added IM 3-10 (PDF 70) and 4-12 (PDF 108).",
+  "CHANGED: beacon: fn_en/fn_ar: removed 'red' (IM 7-54 says only 'a flashing beacon mounted on top of the vertical fin').",
+  "CHANGED: strobe: fn_en/fn_ar: removed 'white' (IM 7-54 says 'a strobe anticollision light on each wing tip', no colour).",
+  "CHANGED: nav_lights: behaviour: the light colours are not in the IM; marked as standard colours [NC].",
+  "CHANGED: dim_pedestal: fn_en/fn_ar: '(trim, fuel selector, flap area)' is not in IM 7-55 ('two hooded lights found at various locations on the pedestal'); removed.",
+  "CHANGED: yoke: fn_en/fn_ar: removed 'both wheels are linked' (not stated in the IM). src: added IM 7-14 (PDF 208), which lists the disengage and microphone switches.",
+  "CHANGED: stby_batt: fn_en/fn_ar: 'spring-loaded' replaced by the IM word 'momentary' and the lamp is to the right of the switch (IM 7-49). behaviour: TEST is held for 20 s and the green lamp must not go off (IM 4-12); the annunciation text is STBY BATT (CRG p.116, IM 4-12), so [text NC] removed. src: added CRG p.116 (PDF 134).",
+  "CHANGED: sb_ai: behaviour: added the documented GYRO flag when vacuum is too low (IM 7-60) and the LOW VACUUM threshold reference.",
+  "CHANGED: elt: behaviour/src: the spring return of RESET is not documented (marked [NC]); printed pages of Supplement 1 added (S1-6, S1-8).",
+  "CHANGED: master_alt: behaviour/src: 'alternator-failure drill (IM 3)' made precise: LOW VOLTS drill IM 3-17 (PDF 77) and HIGH VOLTS drill IM 3-15 (PDF 75).",
+  "CHANGED: cb_xfeed_1: src: added IM 3-17 (PDF 77): the LOW VOLTS drill checks 'Alternator Circuit Breaker (ALT FIELD)'.",
+  "CHANGED: ga: behaviour: the throttle location of the real switch is not in our documents; marked [NC].",
+  "CHANGED: pfd: src: added IM 7-46 (PDF 240) for the two power feeds and IM 7-29 (PDF 223) for the EIS strip on the PFD during engine start.",
+  "CHANGED: ignition: behaviour: per the schematic (IM 7-46) the starter relay is on the WARN breaker; added the dependency [effect NC].",
+  "CHANGED: flaps: behaviour: breaker name FLAP -> FLAPS to match the schematic and panel photo (see cb_bus1_4).",
+  "CHANGED: cb_avn2_4: behaviour: added the documented recovery sequence (IM Supplement 3 p.S3-15/S3-16, PDF 327-328): hold A/P DISC/TRIM INT throughout, trim by hand, pull AUTO PILOT; alternative if the breaker is hard to find: AVIONICS BUS 2 OFF, pull it, BUS 2 ON; no re-engagement until the cause is fixed.",
+  "CHANGED: softkey_trees MFD.CHKLIST: added RETURN at position 7 (CRG p.149 figure, PDF 167, shows it right after CHECK; text p.105); the note 'RETURN position unclear' was wrong. CHECK action now notes the UNCHECK label (CRG p.104, 149).",
+  "CHANGED: softkey_trees MFD.MAP.AIRWAYS: the cycle is shown in the CRG p.149 figure (AIRWY ON, AIRWY LO, AIRWAY HI); replaced the guessed 'all/low/high/off [NC]'.",
+  "CHANGED: softkey_trees PFD.XPDR.GND: documented on CRG p.146 (PDF 164); removed [NC].",
+  "CHANGED: softkey_trees PFD.TOP.OBS: SUSP reference moved from IM 7-15 (not there) to IM 4-20 (PDF 116) and marked [NC].",
+  "CHANGED: softkey_trees MFD.GAL REM: 53 gal is 'adjustable up to' in CRG p.10 and 'usable' in IM 7-37; 35 gal tab value cross-checked with IM 7-41; sources corrected.",
+  "CHANGED: softkey_trees MFD.LEAN.BACK: the figure arrow returns to the ENGINE level, the table says top level; note rewritten.",
+  "CHANGED: softkey_trees PFD.SYN VIS: added a note that the whole level exists only with the optional synthetic vision (CRG p.87, PDF 105).",
+  "CHANGED: avionics_spec 1: 'Amps M (alternator)' was wrong; IM 7-50 says M is the main battery current.",
+  "CHANGED: avionics_spec 1: added the WARN breaker load list from the IM 7-46 schematic.",
+  "CHANGED: avionics_spec 2: CRG p.109 does not name COM1 for the dual display failure; marked [NC].",
+  "CHANGED: avionics_spec 14: 'AP unavailable until the preflight test passes' is not stated in CRG p.118; marked [NC].",
+  "CHANGED: avionics_spec 12: WARNING acknowledgement documented only for CO LVL HIGH (IM 3-36); noted.",
+  "CHANGED: avionics_spec 9: SUSP behaviour marked [NC] (only named in IM 4-20).",
+  "The full G1000 Pilot's Guide (190-00498) could not be reached; everything marked [NC] / confirmed=false comes from the closest logical behaviour, not a document.",
+  "Version mismatch: the IM is the 2006 KAP 140 edition, the CRG is the 2013 GFC 700 edition, our panel is NXi-style; AFCS keys follow the CRG GFC table, everything electrical follows the IM.",
+  "Not documented in either source: NAV/COM volume knob push (ident/squelch), COM transfer long press (121.5), CLR long press, HDG push sync and step, ALT SEL step sizes and alerting thresholds, joystick behaviour on the PFD, window closing rules, MFD page groups and default page, map range ladder, unusual-attitude thresholds, UP/DN steps, AP/FD second press, disconnect tone form, GA/TO pitch value, marker light colours and tones, transponder reply indicator and auto ALT/GND.",
+  "CRS/BARO dual knob: which ring is CRS and which is BARO is not stated; assumed inner = CRS (push sync), outer = BARO.",
+  "CRG fuel: RST FUEL text says remaining and used reset to zero, which conflicts with the table and with normal use; we reset used to 0 and remaining to full. The order of the two XX GAL keys is not clear (we use 53 then 35).",
+  "CRG softkey figures vs tables: the LEAN-level BACK goes to the ENGINE level in the figure but to the top level in the table; the CHKLIST row in the figure has 11 boxes (RETURN at 7, key 12 blank); CRG has small typos (HSI FRMT vs HSI FMT).",
+  "cockpit-controls.json gives the MFD bus 'avn1'; the IM schematic puts the MFD on AVIONICS BUS 2. The PFD is fed from ESS and AVN1, not ESS only.",
+  "embed.js DISPLAY BACKUP darkens the MFD; the CRG/IM say both displays show flight + engine data. Needs a fix in embed.js.",
+  "ELT: our ARM/ON/RESET matches the Supplement's AUTO/ON/RESET rocker; label ARM should read AUTO (stored 'ARM' must keep loading).",
+  "Breakers: the real panel has 31, ours 24. ALT FIELD is on the X-FEED bus, but our json puts cb_alt_field first in the ESS row; the slot becomes PFD (ESS) and ALT FIELD moves to cb_xfeed_1 (state key cb.alt_field must migrate). Not on our panel: STDBY IND LTS, STDBY BATT, FIS, NAV 2, COMM 2, CABIN LTS/PWR, PANEL LTS.",
+  "Breaker ratings: only FLAPS 10 A (IM 7-21), PITOT HEAT 10 A (IM 7-59) and AUTO PILOT 5 A (IM Supplement 3 p.S3-11, PDF 323, written for the optional 2-axis autopilot) are documented; do not print other values.",
+  "The four dimmers are really AVIONICS, SW/CB PANELS, PEDESTAL and STDBY IND; the AVIONICS dimmer at 0 means automatic (photocell), not dark. The front cabin flood dimmer and rear dome button are in the overhead console, not on our panel.",
+  "WARN breaker: the schematic lists the stall warning on it, but the IM says the stall horn is pneumatic; we give WARN no horn effect.",
+  "Missing controls on our panel: separate COM1/COM2 receive keys, COM3, COM1/2 split, TEL, ADF, AUX, MAN SQ, HI SENS, COPLT and PLAY keys, the audio panel volume/squelch knobs, the BC and CWS keys of the AFCS, the split MET trim switch on the yoke, copilot PTT, CABIN PWR 12V switch, throttle friction lock, mixture lock/vernier (we use a slider), overhead flood dimmer and dome/courtesy light buttons, MFD bezel controls (softkeys, FMS, joystick, range).",
+  "PA function is documented only under the 182T/206 heading; assumed the same for the 172S.",
+  "The AoA indicator and the 2023+ electronic standby are not in either source; their behaviour is assumed.",
+  "Optional equipment choices needed: DME installed (we have a DME audio key); ADF, synthetic vision, data-link weather, lightning sensor and charts not installed; METAR/LEGEND use fictional METARs; traffic is TIS-like; CHKLIST uses our own checklists.",
+  "AVIONICS BUS 2 off kills the audio panel, MFD, transponder, COM2, NAV2 and autopilot (IM 3-15/3-16); the audio fail-safe path (COM1 only) is assumed.",
+  "AFCS step values (UP/DN), altitude alert thresholds and V-speed bug names/values must go to TODO-VERIFY before any number is shown.",
+  "Copyright: every text here is in our own words; no Garmin artwork, logo, bezel image or code may be used; brand and model names (Garmin, GMA, GFC, KAP, Cessna) must not appear in site content.",
+  "Flap breaker label: IM 7-21 text says FLAP, but the schematic (IM 7-46) and the panel photo (IM 7-13) say FLAPS; we use FLAPS.",
+  "WARN breaker: the schematic lists stall warning, autopilot warning, ELT warning, main-bus voltmeter, hour meter, starter relay, standby battery and main-bus sense; what each loses when WARN is out is not described (all [NC]).",
+  "AFCS UP/DN, disconnect tone and AUTO PILOT 5 A: the only documented values are for the optional 2-axis autopilot in IM Supplement 3 (PDF 323, 327-328), not for the AFCS keys on our panel; used only as TODO-VERIFY placeholders.",
+  "SUSP: only named in IM p.4-20 (PDF 116) as 'OBS/SUSP softkey'; its behaviour is not described in either document.",
+  "Not documented and removed from function text: beacon colour, strobe colour, fuel shutoff knob colour and 'when the airplane is left', pedestal light targets, compass location, interconnection of the two control wheels."
+ ]
+}

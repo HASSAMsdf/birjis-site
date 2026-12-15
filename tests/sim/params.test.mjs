@@ -25,9 +25,10 @@ test("every row has the fields, ids are unique, one row per line", () => {
   }
 });
 
-test("game rows (sys.*, eng.*) are marked as game values", () => {
-  const game = JSON_DATA.values.filter((r) => r.id.startsWith("sys.") || r.id.startsWith("eng."));
+test("game rows (sys.*, eng.*, ck.*) are marked as game values", () => {
+  const game = JSON_DATA.values.filter((r) => ["sys.", "eng.", "ck."].some((p) => r.id.startsWith(p)));
   assert.ok(game.length > 50, "the systems/engine rows are there");
+  assert.ok(game.some((r) => r.id.startsWith("ck.")), "the cockpit (ck.) rows are checked too");
   for (const r of game) {
     assert.equal(r.source, "قيمة لعبة", r.id);
     assert.equal(r.sourceUrl, "", r.id);

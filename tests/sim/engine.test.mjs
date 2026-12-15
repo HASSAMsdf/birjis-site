@@ -80,7 +80,8 @@ test("static RPM: leaned for max RPM inside engine.static_rpm, never at engine.r
   }
   assert.ok(best >= lo && best <= hi, `static ${best.toFixed(0)} in [${lo}, ${hi}]`);
   const rich = E.steadyRpm({ throttle: 1, mixture: 1, rho: 1.225, tas_ms: 0 });
-  assert.ok(rich <= hi && rich > lo - 100, `full rich static ${rich.toFixed(0)}`);
+  assert.ok(rich >= lo && rich <= hi, `full rich static ${rich.toFixed(0)} in [${lo}, ${hi}]`);
+  assert.ok(rich <= best, "leaning for max RPM never lowers the static RPM");
 });
 
 test("idle RPM near engine.idle_rpm (throttle closed, full rich)", () => {
@@ -152,30 +153,44 @@ test("fuel flow in fuel.flow_green at idle, run-up and every cruise row at recom
     const { rho } = isa(alt);
     inG(recommendedLean(rpm, ktas * KT, rho).rec.ff_gph, `${alt} ft ${rpm}`);
   }
-  // Full throttle: leaning lowers the flow, full rich is the most (above the arc: see open issues).
+  // Full throttle: leaning lowers the flow, full rich is the most (about 14.6 GPH, above the arc: the IM gives no full-power
+  // flow, so it is an open question in TODO-VERIFY.md, section «لعبة الطيران وقمرة سيسنا الحيّة»).
   const rpmR = E.steadyRpm({ throttle: 1, mixture: 1, rho: 1.225 });
   const rich = E.perf({ rpm: rpmR, throttle: 1, mixture: 1 }).ff_gph;
   const rpmL = E.steadyRpm({ throttle: 1, mixture: 0.8, rho: 1.225 });
   assert.ok(E.perf({ rpm: rpmL, throttle: 1, mixture: 0.8 }).ff_gph < rich);
 });
 
-test("settled cruise: oil, CHT, EGT and oil pressure in their green ranges; dynamics stay put", () => {
+// At the recommended lean (the mixture the cruise table assumes) EGT is on its gauge (egt.gauge: no printed limit); at a richer
+// lever (0.8) the engine is cooler: its EGT is below the recommended-lean one (and may sit under the gauge's low end).
+test("settled cruise: oil, CHT, oil pressure and fuel flow in their green ranges, EGT on its gauge; dynamics stay put", () => {
   for (const [alt, rpmT, , ktas] of P.v("perf.cruise_table").filter((r, i) => i % 4 === 0)) {
     const { rho, oat_c } = isa(alt);
     const tas = ktas * KT;
-    const th = throttleFor(rpmT, { mixture: 0.8, rho, tas_ms: tas });
-    const st = E.createState({ hobbs_h: 0 });
-    E.settle(st, { throttle: th, mixture: 0.8, rho, tas_ms: tas, oat_c });
-    const inG = (x, id) => assert.ok(x >= P.v(id)[0] && x <= P.v(id)[1], `${id}: ${x.toFixed(1)} at ${alt} ft ${rpmT}`);
-    inG(st.oilT_f, "oil.temp_green");
-    inG(st.cht_f, "cht.green");
-    inG(st.oilP, "oil.press_green");
-    inG(st.ff_gph, "fuel.flow_green");
-    const rpm0 = st.rpm;
-    const inp = { throttle: th, mixture: 0.8, mags: "BOTH", starter: 0, supply: true, tas_ms: tas, rho, oat_c };
-    for (let i = 0; i < 60 * 120; i++) E.step(st, inp, 1 / 120);
-    assert.ok(st.running && Math.abs(st.rpm - rpm0) < 0.01 * rpm0, `rpm ${st.rpm} vs ${rpm0}`);
-    assert.ok(Math.abs(st.hobbs_h - 60 / 3600) < 1e-6, "hobbs counts running time");
+    const settled = (mixture) => {
+      const th = throttleFor(rpmT, { mixture, rho, tas_ms: tas });
+      const st = E.createState({ hobbs_h: 0 });
+      E.settle(st, { throttle: th, mixture, rho, tas_ms: tas, oat_c });
+      return { st, th };
+    };
+    const inG = (x, id, m) => assert.ok(x >= P.v(id)[0] && x <= P.v(id)[1], `${id}: ${x.toFixed(1)} at ${alt} ft ${rpmT}, mixture ${m}`);
+    const lean = E.recommendedLean(rpmT, rho, tas).mixture;
+    const egt = {};
+    for (const mixture of [lean, 0.8]) {
+      const { st, th } = settled(mixture);
+      inG(st.oilT_f, "oil.temp_green", mixture);
+      inG(st.cht_f, "cht.green", mixture);
+      inG(st.oilP, "oil.press_green", mixture);
+      inG(st.ff_gph, "fuel.flow_green", mixture);
+      egt[mixture === lean ? "lean" : "rich"] = st.egt_f;
+      if (mixture === lean) inG(st.egt_f, "egt.gauge", mixture);
+      const rpm0 = st.rpm;
+      const inp = { throttle: th, mixture, mags: "BOTH", starter: 0, supply: true, tas_ms: tas, rho, oat_c };
+      for (let i = 0; i < 60 * 120; i++) E.step(st, inp, 1 / 120);
+      assert.ok(st.running && Math.abs(st.rpm - rpm0) < 0.01 * rpm0, `rpm ${st.rpm} vs ${rpm0}`);
+      assert.ok(Math.abs(st.hobbs_h - 60 / 3600) < 1e-6, "hobbs counts running time");
+    }
+    assert.ok(egt.rich < egt.lean, `richer is cooler at ${alt} ft ${rpmT}: ${egt.rich.toFixed(0)} vs ${egt.lean.toFixed(0)}`);
   }
 });
 

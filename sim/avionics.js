@@ -82,6 +82,8 @@ export function createGdu(P, opts = {}) {
   const MIN_LIM = pv(MINS.p_id, [MINS.alt_ft.min, MINS.alt_ft.max, MINS.temp_c.min, MINS.temp_c.max]);
   const IDENT_S = pv(AV.xpdr.ident_s.p_id, AV.xpdr.ident_s.value);
   const XPDR_COMMIT_S = pv(AV.xpdr.code.fms_entry.p_id, AV.xpdr.code.fms_entry.auto_commit_s);
+  const TA_NM = P.v("av.tis_ta_nm");        // TIS traffic advisory zone (game values, confirmed:false)
+  const TA_FT = P.v("av.tis_ta_ft");
   const VFR = String(pv("av.vfr_code", AV.xpdr.vfr_code.value));
   const STD_BARO = P.v("av.std_baro_inhg");
   const BARO_STEP = P.v("sys.baro_step_inhg");
@@ -1053,14 +1055,17 @@ export function createGdu(P, opts = {}) {
     for (const a of nav.nearest("apt", S.last.pos)) for (const f of a.freqs) rows.push({ ident: a.ident, type: f.type, mhz: f.mhz, brg_deg: a.brg_deg, dist_nm: a.dist_nm });
     return rows;
   }
-  function comLoad(mhz, from) {
-    // CRG p17: ENT puts the highlighted frequency in the standby field of the active COM (the transfer key swaps it in)
+  function comLoad(mhz, from, d) {
+    // CRG p17: on the PFD, ENT puts the highlighted frequency in the standby field of the active COM (the COM MIC
+    // radio); on the MFD it goes to the standby field of the radio in the tuning box ("com" = the boxed COM, which
+    // sim/radios.js resolves)
+    if (d === "mfd") return request("com_load", { radio: "com", field: "standby", mhz, from });
     const mic = S.last.radio && S.last.radio.mic ? String(S.last.radio.mic).toLowerCase() : "com1";
     return request("com_load", { radio: mic === "com2" ? "com2" : "com1", field: "standby", mhz, from });
   }
   function navLoad(mhz, from) {
-    const radio = S.pfd.cdi === "NAV2" ? "nav2" : "nav1";
-    return request("radio_freq", { radio, field: "standby", mhz, from });
+    // MFD pages only (CRG p17): the standby of the NAV in the tuning box ("nav", resolved by sim/radios.js)
+    return request("radio_freq", { radio: "nav", field: "standby", mhz, from });
   }
   function nrstKey(d, w, ctl, c) {
     const rows = nrstFreqs();
@@ -1233,7 +1238,7 @@ export function createGdu(P, opts = {}) {
       if (ctl === "ent") {
         const r = rows[M.cur.sel];
         if (!r || !isNum(r.mhz)) return false;
-        if (pg === "nrst_vor") navLoad(r.mhz, r.ident); else comLoad(r.mhz, r.ident + " " + (r.type || ""));
+        if (pg === "nrst_vor") navLoad(r.mhz, r.ident); else comLoad(r.mhz, r.ident + " " + (r.type || ""), "mfd");
         return true;
       }
       if (ctl === "clr") { M.cur = null; return true; }
@@ -1284,7 +1289,7 @@ export function createGdu(P, opts = {}) {
     const fr = infoFreqs(pg);
     if (ctl === "inner") { C.sel = clamp(C.sel + c, 0, Math.max(0, fr.length - 1)); return true; }
     if (ctl === "outer") { if (c < 0 && C.sel === 0) C.f = "ident"; else C.sel = clamp(C.sel + c, 0, Math.max(0, fr.length - 1)); return true; }
-    if (ctl === "ent") { const q = fr[C.sel]; if (!q) return false; if (q.nav) navLoad(q.mhz, M.info[pg]); else comLoad(q.mhz, M.info[pg] + " " + q.type); return true; }
+    if (ctl === "ent") { const q = fr[C.sel]; if (!q) return false; if (q.nav) navLoad(q.mhz, M.info[pg]); else comLoad(q.mhz, M.info[pg] + " " + q.type, "mfd"); return true; }
     if (ctl === "clr") { M.cur = null; return true; }
     return false;
   }
@@ -1906,9 +1911,10 @@ export function createGdu(P, opts = {}) {
     const X = S.xpdr;
     if (X.ident_s > 0) X.ident_s = Math.max(0, X.ident_s - h);
     if (X.fms) { X.fms.idle += h; if (X.fms.idle >= XPDR_COMMIT_S) { X.code = X.fms.digits.join(""); X.fms = null; } }
-    if (S.prev.onGround != null && L.onGround !== S.prev.onGround && pw("xpdr")) {
+    // automatic GND <-> ALT (confirmed:false); the first step of a unit started in the air counts as a lift-off
+    if (pw("xpdr") && typeof L.onGround === "boolean" && L.onGround !== S.prev.onGround) {
       if (!L.onGround && X.mode === "GND") X.mode = "ALT";
-      else if (L.onGround && X.mode === "ALT") X.mode = "GND";
+      else if (L.onGround && S.prev.onGround === false && X.mode === "ALT") X.mode = "GND";
     }
     // ---- flight statistics (utility page) ----
     const F = S.flight;
@@ -1916,10 +1922,17 @@ export function createGdu(P, opts = {}) {
     if (L.onGround === false) { F.flight_s += h; const nm = ((L.gs || 0) * h) / 3600; F.odo_nm += nm; F.trip_nm += nm; }
     // ---- traffic availability voice (TNA) ----
     const tisAvail = S.mfd.tis === "operate" && pw("xpdr") && (X.mode === "ON" || X.mode === "ALT") && !L.onGround;
-    if (S.prev.tis === true && !tisAvail && S.mfd.tis === "operate" && !S.mfd.tnaMute) sound("traffic_not_available");
+    // the voice comes from a running display (a unit without power says nothing)
+    if (S.prev.tis === true && !tisAvail && S.mfd.tis === "operate" && !S.mfd.tnaMute && (running("pfd") || running("mfd"))) sound("traffic_not_available");
     S.prev.tis = tisAvail;
     D.tisAvail = tisAvail;
     S.prev.onGround = L.onGround;
+    // ---- TIS traffic advisory (CRG p122 voice "Traffic", TIS): a new intruder inside the TA zone (game values
+    // av.tis_ta_nm / av.tis_ta_ft; the zone is not in our sources, confirmed:false) ----
+    D.env = e;
+    const nTa = tisAvail ? trafficView().filter((x) => x.ta).length : 0;
+    if (nTa > (S.prev.ta || 0)) sound("traffic", { count: nTa });
+    S.prev.ta = nTa;
     // ---- engine display, alerts, knob boxes, CLR hold ----
     eisStep(h, e);
     alertsStep(e);
@@ -2030,7 +2043,9 @@ export function createGdu(P, opts = {}) {
     const L = S.last;
     return (D.env && D.env.traffic ? D.env.traffic : []).filter((t) => isNum(t.x_m) && isNum(t.z_m)).map((t) => {
       const r = nav.brgDist(L.pos, [t.x_m, t.z_m]);
-      return { brg_deg: r.brg_deg, dist_nm: r.dist_nm, rel_alt_ft: isNum(t.alt_ft) && isNum(L.alt) ? t.alt_ft - L.alt : null, trk_deg: t.trk_deg ?? null, gs_kt: t.gs_kt ?? null };
+      const rel = isNum(t.alt_ft) && isNum(L.alt) ? t.alt_ft - L.alt : null;
+      const ta = r.dist_nm <= TA_NM && (rel == null || Math.abs(rel) <= TA_FT);
+      return { brg_deg: r.brg_deg, dist_nm: r.dist_nm, rel_alt_ft: rel, trk_deg: t.trk_deg ?? null, gs_kt: t.gs_kt ?? null, ta };
     });
   }
   function ptrView(m) {
@@ -2075,7 +2090,7 @@ export function createGdu(P, opts = {}) {
       softkeys: softkeysOf("pfd"), level: lvEff("pfd"),
       window: S.ua ? null : winView("pfd"), menu: P0.menu ? deep(P0.menu) : null, confirm: P0.confirm ? { prompt: P0.confirm.prompt, sel: P0.confirm.sel ? "CANCEL" : "OK" } : null,
       notice: P0.notice, cursor: P0.win && !P0.win.curOff ? (winView("pfd") || {}).field || null : null,
-      inset: { on: P0.inset.on, shown: insetShown, dcltr: P0.inset.dcltr, traffic: P0.inset.traffic, topo: P0.inset.topo, terrain: P0.inset.terrain, range_nm: RANGES[P0.inset.range], pan: P0.inset.pan, pointer: ptrView(P0.inset) },
+      inset: { on: P0.inset.on, shown: insetShown, dcltr: P0.inset.dcltr, traffic: P0.inset.traffic, topo: P0.inset.topo, terrain: P0.inset.terrain, range_nm: RANGES[P0.inset.range], pan: P0.inset.pan, pointer: ptrView(P0.inset), gpsPos: gpsOk(), hazardsShown: gpsOk() },
       hsi: P0.hsi, brg1: brgView("brg1"), brg2: brgView("brg2"),
       wind: { on: P0.wind.on, opt: P0.wind.opt, shown: P0.wind.on && !S.ua && !S.last.onGround, ...windView() },
       dmeWin: { on: P0.dmeInfo, shown: P0.dmeInfo && !S.ua, ...(D.dme || { src: P0.dmeSrc }) },
@@ -2090,14 +2105,16 @@ export function createGdu(P, opts = {}) {
       baro: baroView(), navCrs: { NAV1: P0.crs.NAV1, NAV2: P0.crs.NAV2 },
       // CRG p110: also removed in unusual attitudes (and their softkeys disabled)
       xpdrBox: { shown: !S.ua }, oat: { c: isNum(S.last.oat) ? S.last.oat : null, shown: !S.ua }, time: { shown: !S.ua },
-      vdi: { shown: !S.ua }, trafficAnn: { shown: !S.ua },
+      vdi: { shown: !S.ua }, trafficAnn: { shown: !S.ua, on: !S.ua && (S.prev.ta || 0) > 0 },
     };
     const mfdWin = winView("mfd");
     out.mfd = {
       ...unitView("mfd"),
       softkeys: softkeysOf("mfd"), level: S.units.mfd.phase === "powerup" ? PM.power_up.softkeys : S.rev ? lvEff("pfd") : M.level, page: pageView(), cursor: M.cur ? true : false,
       window: mfdWin, menu: M.menu ? deep(M.menu) : null, confirm: M.confirm ? { prompt: M.confirm.prompt, sel: M.confirm.sel ? "CANCEL" : "OK" } : null, notice: M.notice,
-      map: { range_nm: RANGES[M.map.range], pan: M.map.pan, pointer: ptrView(M.map), dcltr: M.map.dcltr, topo: M.map.topo, terrain: M.map.terrain, traffic: M.map.traffic, profile: M.map.profile, airways: M.map.airways, orient: M.map.orient, up_deg: mapUpDeg(M.map.orient) },
+      map: { range_nm: RANGES[M.map.range], pan: M.map.pan, pointer: ptrView(M.map), dcltr: M.map.dcltr, topo: M.map.topo, terrain: M.map.terrain, traffic: M.map.traffic, profile: M.map.profile, airways: M.map.airways, orient: M.map.orient, up_deg: mapUpDeg(M.map.orient),
+        // CRG p109: with the GPS position lost the selected hazards (terrain, traffic) leave the navigation map
+        gpsPos: gpsOk(), hazardsShown: gpsOk() },
       engine: engineView("mfd"),
       fpl: fplView(M.page === "fpl_active" ? M.cur : null),
       proc: mfdWin && mfdWin.kind === "proc" ? mfdWin : null,
@@ -2196,6 +2213,8 @@ export function createGdu(P, opts = {}) {
 //   COM PTT and CHECK CRS are sensed from a step's outputs and posted at the next step (kept in the serialized state).
 //   AFCS annunciations and alerts, flight director bars, selected altitude: on the PFD, removed in unusual attitudes
 //   (CRG p110). The radios own the DME distances, marker beacons and their sounds (one source each).
+//   Altitude alerting from the selected altitude (AFCS) and the altitude (CRG p18 names an "altitude" aural alert that
+//   is always on the speaker; the 1000/200 ft thresholds are av.alt_alert_ft, game values from the KAP 140 analogue).
 const PWR_KEYS = ["pfd", "mfd", "com1", "com2", "nav1", "nav2", "xpdr", "audio", "ap", "adc", "ahrs", "dme", "gps"];
 const PREFIX_UNIT = { "fms.": "gdu", "pfd.": "gdu", "mfd.": "gdu", "xpdr.": "gdu", "radio.": "radios", "audio.": "radios", "ap.": "afcs" };
 const RADIO_FAILS = new Set(["com1_tune", "com2_tune"]);
@@ -2207,6 +2226,8 @@ export function createAvionics(P, opts = {}) {
   if (!AV || !AV.routes) throw new Error("avionics: createAvionics needs opts.data (data/avionics.json) with routes");
   const RT = AV.routes;
   const CHECK_CRS = P.v("av.check_crs_deg");
+  const [ALT_ALERT_NEAR, ALT_ALERT_DEV] = P.v("av.alt_alert_ft");
+  const ALT_ALERT_FLASH_S = P.v("av.alt_alert_flash_s");
   const gdu = createGdu(P, opts);
   // the radios read stations, markers and DME through the display units' navigator (rebuilt with user waypoints)
   const navView = {
@@ -2219,7 +2240,12 @@ export function createAvionics(P, opts = {}) {
   const out = {};
   // last: what the next step needs from this one (serialized): ground/air, an active GPS approach, and the advisories
   // sensed from this step's outputs (COM PTT, CHECK CRS), posted in the PFD alerts at the next step
-  let last = { onGround: null, aprActive: false, msgs: [] };
+  const ALT0 = () => ({ sel: null, zone: null, flash_s: 0, why: null });
+  let last = { onGround: null, aprActive: false, msgs: [], altAlert: ALT0() };
+  let compSounds = [];   // the composition's own sounds of the last step (altitude alerting)
+  // the sound/event lists each module gave at the last step: after an input, a module that did not take it still
+  // holds them, and out then leaves them out (they were in the step's out already)
+  let stale = {};
   // sounds each module holds since its last step (an input shows them at once; the next step's out holds them again)
   const pend = { radios: 0, afcs: 0 };
   const strip = (o) => { const { sounds, events, ...rest } = o; return JSON.stringify(rest); };
@@ -2287,9 +2313,30 @@ export function createAvionics(P, opts = {}) {
     return m;
   }
 
+  // ---- altitude alerting (G1000 PFD; CRG p18: the "altitude" aural alert is always heard on the speaker) ----
+  // far (> av.alt_alert_ft[0]) -> nearer: tone + selected-altitude box flash ("approach"); after reaching the selected
+  // altitude (within av.alt_alert_ft[1]) leaving it by more: tone + flash ("deviation"). A new selected altitude
+  // re-arms it without a tone. Needs a display, the air data and the aircraft in the air (confirmed:false).
+  function altAlertStep(dt, e, p) {
+    const A = last.altAlert;
+    if (A.flash_s > 0) A.flash_s = Math.max(0, A.flash_s - dt);
+    const sel = afcs.out.ap.alt_sel;
+    if (!(e.onGround === false && dispRun() && p.adc && isNum(e.alt_ft) && isNum(sel))) { A.zone = null; A.sel = null; A.flash_s = 0; return; }
+    const d = Math.abs(e.alt_ft - sel);
+    const zone = d <= ALT_ALERT_DEV ? "at" : d <= ALT_ALERT_NEAR ? "near" : "far";
+    let why = null;
+    if (A.zone !== null && A.sel === sel) {
+      if (A.zone === "far" && zone !== "far") why = "approach";
+      else if (A.zone === "at" && zone !== "at") why = "deviation";
+    }
+    A.zone = zone; A.sel = sel;
+    if (why) { A.flash_s = ALT_ALERT_FLASH_S; A.why = why; compSounds.push({ t: gdu.out.t, kind: "altitude_alert", why }); }
+  }
+
   // ---- out ----
-  function compose() {
+  function compose(fromStep = false) {
     const g = gdu.out;
+    const cur = (m, list) => (fromStep || list !== stale[m] ? list : []);
     const r = radios.out;
     const a = afcs.out;
     const ua = !!g.ua;
@@ -2306,7 +2353,7 @@ export function createAvionics(P, opts = {}) {
       markers: r.markers || null,
       afcs: { ...a.ap.box, alerts: a.ap.alerts.map((x) => ({ ...x })), pft: a.ap.pft, shown: pfdOn && !ua },
       fd: { on: !!a.ap.fd, pitch_deg: a.ap.cmd_pitch_deg, roll_deg: a.ap.cmd_roll_deg, shown: pfdOn && !!a.ap.fd && !ua },
-      altSel: { ft: a.ap.alt_sel, shown: pfdOn && !ua },
+      altSel: { ft: a.ap.alt_sel, shown: pfdOn && !ua, alert: { flash: last.altAlert.flash_s > 0, why: last.altAlert.flash_s > 0 ? last.altAlert.why : null } },
       hdgBug: { deg: a.ap.hdg_bug },
       vnvTarget: { ft: g.nav.gps && g.nav.gps.vnav && g.nav.gps.vnav.target ? g.nav.gps.vnav.target.alt_ft ?? null : null, shown: pfdOn && !ua },
     };
@@ -2318,8 +2365,9 @@ export function createAvionics(P, opts = {}) {
     out.ap = a.ap;
     out.lamps = { ...r.lamps, ...a.lamps };
     const tag = (src) => (x) => ({ ...x, src });
-    out.sounds = g.sounds.filter((x) => x.kind !== "marker").map(tag("gdu")).concat(r.sounds.map(tag("radios")), a.sounds.map(tag("afcs")));
-    out.events = r.events.map(tag("radios")).concat(a.events.map(tag("afcs")));
+    out.sounds = cur("gdu", g.sounds).filter((x) => x.kind !== "marker").map(tag("gdu"))
+      .concat(cur("radios", r.sounds).map(tag("radios")), cur("afcs", a.sounds).map(tag("afcs")), compSounds.map(tag("avionics")));
+    out.events = cur("radiosEv", r.events).map(tag("radios")).concat(cur("afcsEv", a.events).map(tag("afcs")));
     out.requests = g.requests;
     out.radioTuneRequest = g.radioTuneRequest;
     out.comLoadRequest = g.comLoadRequest;
@@ -2330,6 +2378,7 @@ export function createAvionics(P, opts = {}) {
   // ---- input ----
   function input(kind, key, arg) {
     const k = String(key || "");
+    compSounds = [];          // out after an input holds only what is not yet stepped
     if (kind === "fail") {
       let r = false;
       if (RADIO_FAILS.has(k)) { r = radios.input("fail", k, arg); pend.radios = radios.out.sounds.length; }
@@ -2370,11 +2419,14 @@ export function createAvionics(P, opts = {}) {
     const off = (u) => !u || u.phase === "off";
     radios.step(dt, e, p, { requests: g.requests, nav: g.nav, dmeSource: g.pfd.dmeWin.src, dualDisplayFail: off(g.pfd) && off(g.mfd) });
     afcs.step(dt, e, p, g.nav);
+    compSounds = [];
+    altAlertStep(Math.max(0, Number(dt) || 0), e, p);
     if (typeof e.onGround === "boolean") last.onGround = e.onGround;
     if (p.gps) last.aprActive = !!(g.nav.gps && g.nav.gps.approach && g.nav.gps.approach.active && !g.nav.gps.approach.missed);
     last.msgs = sensed();
     pend.radios = 0; pend.afcs = 0;
-    compose();
+    stale = { gdu: gdu.out.sounds, radios: radios.out.sounds, afcs: afcs.out.sounds, radiosEv: radios.out.events, afcsEv: afcs.out.events };
+    compose(true);
     return out;
   }
 
@@ -2386,6 +2438,9 @@ export function createAvionics(P, opts = {}) {
     radios.restore(o.radios);
     afcs.restore(o.afcs);
     last = { onGround: null, aprActive: false, msgs: [], ...deep(o.last || {}) };
+    last.altAlert = { ...ALT0(), ...(last.altAlert || {}) };
+    compSounds = [];
+    stale = {};
     pend.radios = 0; pend.afcs = 0;
     compose();
   }

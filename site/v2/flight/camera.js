@@ -1,26 +1,40 @@
-// Camera presets for the live cockpit (docs/flight-contract.md, "Interaction"): eye, panel, pfd, switches, pedestal, fuel.
-// A 0.5 s ease between presets (a cut under prefers-reduced-motion), and a head look by drag around the camera point.
+// Camera presets for the live cockpit (docs/flight-contract.md, "Interaction"): eye, the presets of the controls data (panel, pfd,
+// switches, pedestal, fuel) and the derived near view "yoke" (layout.js). A 0.5 s ease between presets (a cut under
+// prefers-reduced-motion), and a head look by drag around the camera point.
 //
 //   const rig = createCameraRig(camera, layout, { viewport: { w, h }, preset: "eye", reducedMotion, cockpit })
-//   cockpit (optional) = createCockpit(): the presets that look at the panel hide the yokes (cockpit.setYokesHidden), "eye" shows them
-//   rig.setPreset(name, { instant })   → true if the name is known
+//   cockpit (optional) = createCockpit(): the presets that look at the panel hide the yokes (cockpit.setYokesHidden), "eye" and
+//            "yoke" show them; its highlights() also choose the part of a split preset (below) when the caller names none
+//   rig.setPreset(name, { instant, part, show })  → true if the name is known. part = which part of a split preset; show = ids
+//                                      the view must hold (the part holding most of them); else the lit elements, else the part
+//                                      already shown, else the first
+//   rig.views()                        → [{ name, part, parts, axis, path, of, ids }] the views the bar offers at this viewport: one
+//                                      per preset, or one per part of a split preset (path = the cuts that made the part, e.g.
+//                                      [["x", 0], ["y", 1]] = the left half's lower part; "x": 0 left, 1 right; "y": 0 top,
+//                                      1 bottom; axis = the first cut's; ids = the part's elements, null when the preset is whole)
 //   rig.look(dxPx, dyPx)               turns the head (the scene follows the finger), within the preset's limits
 //   rig.resetLook({ instant })
 //   rig.update(dt)                     → true while the camera moves (tween or a fresh look/resize)
-//   rig.onChange(cb)                   cb({ preset, phase: "start" | "end" | "look" | "resize" }); returns an unsubscribe function
-//   rig.setViewport(w, h)              CSS px of the canvas; sets camera.aspect and refits the presets
-//   rig.focus(ids, { instant })        frames those elements (a temporary preset named "focus")
-//   rig.preset, rig.presets, rig.pose(), rig.dispose()
+//   rig.onChange(cb)                   cb({ preset, part, phase: "start" | "end" | "look" | "resize" }); returns an unsubscribe
+//   rig.setViewport(w, h)              CSS px of the canvas; sets camera.aspect and refits the presets (and may split or join them)
+//   rig.focus(ids, { instant })        frames those elements (a temporary preset named "focus"; the test hook)
+//   rig.preset, rig.part, rig.presets, rig.pose(), rig.dispose()
 //
 // The camera lives in the cockpit frame (layout.js): add it to cockpit.group, or keep the group at the scene origin.
-// Presets come from layout.presets(): "eye" = the left seat looking at the PFD, the rest fit their elements' corners seen from
-// the eye's side; where that would make the panel smaller than minPx CSS px per panel unit (a phone held upright) the view
-// zooms in on the preset's focus elements and the head look pans across the rest. Tween time and margins are UI constants.
+// Presets come from layout.presets(): "eye" = the left seat looking at the PFD; a fit preset frames ALL its elements' corners seen
+// from the eye's side, at the viewport's aspect (a phone held upright backs off until the whole width fits). A fit preset that,
+// fitted whole, would put its controls closer than a 44 px tap target (the preset's `spacing`, layout.js) is split into parts
+// (any aspect, up to MAX_PARTS): the part with the fewest px per metre is cut in two along the axis that limits its fit, at the
+// cut that gives the halves the most px per metre, until every part brings the spacing to 44 px, or MAX_PARTS, or a cut no
+// longer helps (it gains under 5 %). Tween time, margins and MAX_PARTS are UI constants.
 
 import * as THREE from "three";
 
 const D2R = Math.PI / 180;
 const TWEEN_S = 0.5;
+const MIN_PX = 44;   // a tap target (hits.js MIN_TARGET): the spacing a fit must give a preset's controls
+const MAX_PARTS = 4;   // UI: at most this many parts of one preset in the bar
+const GAIN = 1.05;     // UI: a cut must bring its part at least 5 % more px per metre
 const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -28,7 +42,6 @@ export function createCameraRig(camera, layout, opts = {}) {
   if (!camera || !layout) throw new Error("camera: camera and layout are required");
   camera.rotation.order = "YXZ";
   let presets = layout.presets();
-  const s = layout.s;
   const listeners = new Set();
   let vw = (opts.viewport && opts.viewport.w) || 1280, vh = (opts.viewport && opts.viewport.h) || 800;
   const mq = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
@@ -37,41 +50,82 @@ export function createCameraRig(camera, layout, opts = {}) {
   let name = null, base = null, lookY = 0, lookP = 0, tw = null, fresh = false;
   const cur = { pos: new THREE.Vector3(), yaw: 0, pitch: 0, fov: camera.fov };
 
-  const emit = (phase) => { for (const cb of [...listeners]) { try { cb({ preset: name, phase }); } catch (e) { setTimeout(() => { throw e; }); } } };
+  const emit = (phase) => { for (const cb of [...listeners]) { try { cb({ preset: name, part: base ? base.part : 0, phase }); } catch (e) { setTimeout(() => { throw e; }); } } };
   const anglesOf = (f) => ({ yaw: Math.atan2(-f.x, -f.z), pitch: Math.asin(Math.max(-1, Math.min(1, f.y))) });
 
-  // the pose of a preset at the current aspect: { pos, yaw, pitch, fov, pr }
-  function poseOf(pr) {
-    const aspect = vw / vh, fov = aspect < 1 ? pr.fov[1] : pr.fov[0];
-    if (pr.type === "eye") {
-      const pos = new THREE.Vector3(...pr.pos), f = new THREE.Vector3(...pr.target).sub(pos).normalize();
-      return { pos, ...anglesOf(f), fov, pr };
-    }
-    const tanV = Math.tan((fov * D2R) / 2), tanH = tanV * aspect, mg = 1 - (pr.margin || 0.06);
+  // the basis of a fit preset: f = the view direction, r = screen right, u = screen up
+  function basisOf(pr) {
     const f = new THREE.Vector3(...pr.dir).negate().normalize();
     const up0 = Math.abs(f.y) > 0.95 ? new THREE.Vector3(0, 0, -1) : new THREE.Vector3(0, 1, 0);
     const r = new THREE.Vector3().crossVectors(f, up0).normalize(), u = new THREE.Vector3().crossVectors(r, f);
-    const pts = pr.points.map((p) => new THREE.Vector3(...p));
+    return { f, r, u };
+  }
+  const lens = (pr) => { const aspect = vw / vh, fov = aspect < 1 ? pr.fov[1] : pr.fov[0], tanV = Math.tan((fov * D2R) / 2); return { fov, tanV, tanH: tanV * aspect, mg: 1 - (pr.margin || 0.06) }; };
+  // the target and distance at which every point fits (|x| ≤ (D + depth)·tan, with the margin)
+  function fitTo(points, pr, B, L) {
+    const pts = points.map((p) => (p.isVector3 ? p : new THREE.Vector3(...p)));
     const target = new THREE.Vector3(...pr.target);
-    const ranges = (list, t) => { let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity; for (const p of list) { const q = p.clone().sub(t); const x = q.dot(r), y = q.dot(u); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); } return [a, b, c, d]; };
-    for (let i = 0; i < 2; i++) { const [a, b, c, d] = ranges(pts, target); target.addScaledVector(r, (a + b) / 2).addScaledVector(u, (c + d) / 2); }
-    // the distance at which every point fits (|x| ≤ (D + depth)·tan, with the margin)
-    const fitD = (list, t) => { let D = 0.12; for (const p of list) { const q = p.clone().sub(t), x = q.dot(r), y = q.dot(u), z = q.dot(f); D = Math.max(D, Math.abs(x) / (tanH * mg) - z, Math.abs(y) / (tanV * mg) - z); } return D; };
-    let D = fitD(pts, target);
-    // readability: when a panel unit would be smaller than minPx CSS px, come closer, centred on the focus elements (all of
-    // them still in view, and the view kept inside the preset's box); the head look pans across the rest
-    const px = (vh / 2 / (D * tanV)) * s;
-    if (pr.minPx && px < pr.minPx && pr.focus && pr.focus.length) {
-      const fp = pr.focus.map((p) => new THREE.Vector3(...p)), [fa, fb, fc, fd] = ranges(fp, target);
-      const ft = target.clone().addScaledVector(r, (fa + fb) / 2).addScaledVector(u, (fc + fd) / 2);
-      const D2 = Math.min(D, Math.max(0.12, (vh / 2) * s / (pr.minPx * tanV), fitD(fp, ft)));
-      const [a, b, c, d] = ranges(pts, target);
-      const hx = D2 * tanH * mg, hy = D2 * tanV * mg, cl = (x, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, x)));
-      const fx = cl((fa + fb) / 2, a + hx, b - hx), fy = cl((fc + fd) / 2, c + hy, d - hy);
-      target.addScaledVector(r, fx).addScaledVector(u, fy); D = D2;
+    const ranges = (t) => { let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity; for (const p of pts) { const q = p.clone().sub(t); const x = q.dot(B.r), y = q.dot(B.u); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); } return [a, b, c, d]; };
+    for (let i = 0; i < 2; i++) { const [a, b, c, d] = ranges(target); target.addScaledVector(B.r, (a + b) / 2).addScaledVector(B.u, (c + d) / 2); }
+    let D = 0.12;
+    for (const p of pts) { const q = p.clone().sub(target), x = q.dot(B.r), y = q.dot(B.u), z = q.dot(B.f); D = Math.max(D, Math.abs(x) / (L.tanH * L.mg) - z, Math.abs(y) / (L.tanV * L.mg) - z); }
+    const [a, b, c, d] = ranges(target);
+    return { target, D, pxm: vh / 2 / (D * L.tanV), wide: (b - a) / L.tanH >= (d - c) / L.tanV };
+  }
+  // the parts of a fit preset at this viewport: [{ ids, pts, axis, path, pxm }] (one = not split); cached per preset, variant and
+  // viewport. pxm = px per metre of the part's fit.
+  const partCache = new Map();
+  function partsOf(pr) {
+    if (!pr || pr.type !== "fit") return [{ ids: null, pts: null, axis: null, path: null }];
+    const key = `${pr.name}|${layout.variant}|${vw}x${vh}`;
+    if (partCache.has(key)) return partCache.get(key);
+    let out = [{ ids: pr.ids || null, pts: pr.points, axis: null, path: null }];
+    const els = Array.isArray(pr.els) ? pr.els : [];
+    const sp = pr.spacing;
+    if (els.length > 1 && sp > 0) {
+      const B = basisOf(pr), L = lens(pr), whole = fitTo(pr.points, pr, B, L);
+      if (whole.pxm * sp < MIN_PX) {
+        // each element's centre on the screen axes: x left to right, y top to bottom
+        const P = els.map((e) => ({ e, v: e.pts.map((p) => new THREE.Vector3(...p)) }));
+        for (const q of P) { const c = q.v.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / q.v.length); q.x = c.dot(B.r); q.y = -c.dot(B.u); }
+        const fitOf = (list) => fitTo(list.flatMap((q) => q.v), pr, B, L);
+        const parts = [{ list: P, fit: whole, path: [] }];
+        while (parts.length < MAX_PARTS) {
+          const need = parts.filter((p) => p.fit.pxm * sp < MIN_PX && p.list.length > 1);
+          if (!need.length) break;
+          const worst = need.reduce((a, b) => (b.fit.pxm < a.fit.pxm ? b : a));
+          const axis = worst.fit.wide ? "x" : "y";
+          const s = worst.list.slice().sort((a, b) => a[axis] - b[axis]);
+          let best = null;
+          for (let i = 1; i < s.length; i++) {
+            if (s[i][axis] - s[i - 1][axis] < 1e-6) continue;   // never between two elements at the same place
+            const A = fitOf(s.slice(0, i)), Z = fitOf(s.slice(i)), m = Math.min(A.pxm, Z.pxm);
+            if (!best || m > best.m) best = { i, m, A, Z };
+          }
+          if (!best || best.m < worst.fit.pxm * GAIN) break;
+          parts.splice(parts.indexOf(worst), 1,
+            { list: s.slice(0, best.i), fit: best.A, path: [...worst.path, [axis, 0]] },
+            { list: s.slice(best.i), fit: best.Z, path: [...worst.path, [axis, 1]] });
+        }
+        if (parts.length > 1) out = parts.map((p) => ({ ids: p.list.map((q) => q.e.id), pts: p.list.flatMap((q) => q.e.pts), axis: p.path[0][0], path: p.path.map((c) => c.slice()), pxm: p.fit.pxm }));
+      }
     }
-    const pos = target.clone().addScaledVector(f, -D);
-    return { pos, ...anglesOf(f), fov, pr };
+    if (partCache.size > 64) partCache.clear();
+    partCache.set(key, out);
+    return out;
+  }
+
+  // the pose of a preset (and part) at the current aspect: { pos, yaw, pitch, fov, pr, part }
+  function poseOf(pr, part = 0) {
+    const L = lens(pr);
+    if (pr.type === "eye") {
+      const pos = new THREE.Vector3(...pr.pos), f = new THREE.Vector3(...pr.target).sub(pos).normalize();
+      return { pos, ...anglesOf(f), fov: L.fov, pr, part: 0 };
+    }
+    const parts = partsOf(pr), k = Math.max(0, Math.min(parts.length - 1, part | 0));
+    const B = basisOf(pr), { target, D } = fitTo(parts[k].pts || pr.points, pr, B, L);
+    const pos = target.clone().addScaledVector(B.f, -D);
+    return { pos, ...anglesOf(B.f), fov: L.fov, pr, part: k };
   }
   const clampLook = () => {
     const pr = base && base.pr; if (!pr) return;
@@ -91,10 +145,26 @@ export function createCameraRig(camera, layout, opts = {}) {
     tw = { t: 0, from: { pos: cur.pos.clone(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov }, to: g };
   }
 
+  // which part of a split preset to show: o.part, else the one holding most of o.show (or of the lit elements), else the one shown
+  function pickPart(n, pr, o) {
+    const parts = partsOf(pr);
+    if (parts.length < 2) return 0;
+    if (Number.isInteger(o.part) && o.part >= 0 && o.part < parts.length) return o.part;
+    let want = Array.isArray(o.show) ? o.show : null;
+    if (!want && opts.cockpit && typeof opts.cockpit.highlights === "function") {
+      try { const h = opts.cockpit.highlights(); want = [...(h.step || []), ...(h.ok || []), ...(h.select || [])]; } catch { want = null; }
+    }
+    if (want && want.length) {
+      const score = parts.map((p) => want.filter((id) => p.ids && p.ids.includes(id)).length), top = Math.max(...score);
+      if (top > 0) return score.indexOf(top);
+    }
+    return n === name && base ? Math.min(base.part, parts.length - 1) : 0;
+  }
   function setPreset(n, o = {}) {
     if (n !== "focus") presets = { ...layout.presets(), focus: presets.focus };   // the layout's variant may have changed
     const pr = presets[n]; if (!pr) return false;
-    const had = name !== null; name = n; base = poseOf(pr); lookY = 0; lookP = 0;
+    const part = pickPart(n, pr, o);
+    const had = name !== null; name = n; base = poseOf(pr, part); lookY = 0; lookP = 0;
     if (opts.cockpit && typeof opts.cockpit.setYokesHidden === "function") opts.cockpit.setYokesHidden(!!pr.hideYokes);
     startTo(o.instant || !had); emit("start"); if (!tw) emit("end");
     return true;
@@ -123,7 +193,7 @@ export function createCameraRig(camera, layout, opts = {}) {
     if (!(w > 0 && h > 0)) return;
     vw = w; vh = h; camera.aspect = w / h; camera.updateProjectionMatrix();
     if (!base) return;
-    base = poseOf(base.pr); clampLook();
+    base = poseOf(base.pr, base.part); clampLook();
     if (tw) tw.to = goal(); else { const g = goal(); cur.pos.copy(g.pos); cur.yaw = g.yaw; cur.pitch = g.pitch; cur.fov = g.fov; apply(); fresh = true; }
     emit("resize");
   }
@@ -136,16 +206,28 @@ export function createCameraRig(camera, layout, opts = {}) {
     const eye = layout.eye, nrm = rows.map((c) => layout.frame(c).n).reduce((a, n) => [a[0] + n[0], a[1] + n[1], a[2] + n[2]], [0, 0, 0]);
     const toEye = new THREE.Vector3(eye[0] - cen[0], eye[1] - cen[1], eye[2] - cen[2]).normalize(), nv = new THREE.Vector3(...nrm).normalize();
     const dir = toEye.multiplyScalar(0.65).add(nv.multiplyScalar(0.35)).normalize();
-    presets.focus = { name: "focus", type: "fit", hideYokes: !rows.some((c) => c.camera === "eye"), target: cen, dir: dir.toArray(), points: pts, focus: pts, ids: rows.map((c) => c.id), fov: [40, 40], minPx: 1.2, yaw: [-45, 45], pitch: [-40, 40], margin: 0.25 };
+    presets.focus = { name: "focus", type: "fit", hideYokes: !rows.some((c) => c.camera === "eye"), target: cen, dir: dir.toArray(), points: pts, ids: rows.map((c) => c.id), fov: [40, 40], yaw: [-45, 45], pitch: [-40, 40], margin: 0.25 };
     return setPreset("focus", o);
   }
 
   if (opts.viewport) { camera.aspect = vw / vh; camera.updateProjectionMatrix(); }
   setPreset(opts.preset && presets[opts.preset] ? opts.preset : "eye", { instant: true });
 
+  function views() {
+    const out = [];
+    for (const [k, pr] of Object.entries(presets)) {
+      if (k === "focus") continue;
+      const parts = partsOf(pr);
+      parts.forEach((p, i) => out.push({ name: k, part: i, parts: parts.length, axis: p.axis, path: p.path ? p.path.map((c) => c.slice()) : null, of: pr.of || null, ids: parts.length > 1 ? p.ids.slice() : null }));
+    }
+    return out;
+  }
+
   return {
     get preset() { return name; },
+    get part() { return base ? base.part : 0; },
     get presets() { return Object.keys(presets).filter((k) => k !== "focus"); },
+    views,
     get moving() { return !!tw; },
     setPreset, look, resetLook, update, setViewport, focus,
     pose: () => ({ pos: cur.pos.toArray(), yaw: cur.yaw, pitch: cur.pitch, fov: cur.fov, look: [lookY, lookP] }),

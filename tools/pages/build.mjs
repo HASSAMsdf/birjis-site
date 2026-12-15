@@ -9,6 +9,7 @@ import fs from "node:fs"; import path from "node:path"; import crypto from "node
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { publishDrafts, loadFacts, factOut, loadGlossary, loadLessons, loadParts, freeLessonIds, visible } from "./paid.mjs";
+import { viewerValues } from "../legacy/c172_gen.mjs";   // the /c172/ viewer gets only its own rows of data/c172s-training-values.json
 // PAGES_OUT (tests only: security_test builds the pages with drafts into a temporary folder) replaces dist/site; it must hold an index.html and
 // a _headers file, and the assets are bundled in a folder next to it instead of build/v2
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = process.env.PAGES_OUT ? path.resolve(process.env.PAGES_OUT) : path.join(ROOT, "dist/site");
@@ -35,7 +36,7 @@ const entries = ["common.js", "viewer/main.js", "cockpit/main.js", "flight/main.
 const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
   b.onLoad({ filter: /.*/, namespace: "birjis" }, () => ({ loader: "json", contents: JSON.stringify(Object.fromEntries(loadFacts().map((f) => [f.key, (({ source_id, ...x }) => x)(factOut(f))]))) })); } };
 await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, target: ["es2020", "chrome80", "safari14"],
-  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
+  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule, viewerValues(ROOT)], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
 for (const extra of ["viewer/poster.svg", "flight/flight.css"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
@@ -134,7 +135,7 @@ ${viewerBlock}
 <a class="card rv" style="--i:1;text-decoration:none;color:inherit" href="/c172/lessons/#engineer"><h3>مسار المهندس</h3><p class="muted">100 درس في الوثائق والفحوصات والهياكل والتحكم والمحرك والوقود والكهرباء، مرتبة على فصول ATA.</p><span class="chip">11 وحدة</span></a>
 <a class="card rv" style="--i:2;text-decoration:none;color:inherit" href="/c172/lessons/#pilot"><h3>مسار الطيار</h3><p class="muted">100 درس من الديناميكا الهوائية إلى الطوارئ، مرتبة على مهام ACS للطيار الخاص.</p><span class="chip">12 وحدة</span></a>
 <a class="card rv" style="--i:3;text-decoration:none;color:inherit" href="/c172/cockpit/"><h3>القمرة التفاعلية</h3><p class="muted">لوحة G1000 NXi-style بنسختيها، ولوحة كلاسيكية، واستكشاف واختبار وقائمة فحص ومحاكاة وأعطال.</p></a>
-${entries.includes("flight/main.js") ? '<a class="card rv" style="--i:4;text-decoration:none;color:inherit" href="/c172/flight/"><h3>القمرة الحيّة (تجريبي)</h3><p class="muted">قمرة ثلاثية الأبعاد يعمل فيها كل مفتاح بوظيفته، وبداية لعبة الطيران.</p><span class="chip">تجريبي</span></a>\n' : ""}</div>
+${entries.includes("flight/main.js") ? '<a class="card rv" style="--i:4;text-decoration:none;color:inherit" href="/c172/flight/"><h3>القمرة الحيّة (تجريبي)</h3><p class="muted">قمرة ثلاثية الأبعاد تعمل فيها المفاتيح والمقابض والراديو والطيار الآلي الأساسي، ومفاتيح الشاشات قيد البناء. بداية لعبة الطيران.</p><span class="chip">تجريبي</span></a>\n' : ""}</div>
 <h2>اشتراك القسم</h2><div class="grid">${secCard(c172, 0)}</div>` }), "0.9");
 
 // ---------- lessons catalog + pages
@@ -196,7 +197,7 @@ ${fn ? `<p class="lead">${fn}</p>` : ""}
 add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية (G1000 NXi-style وكلاسيكية)", desc: "تعلّم كل جهاز ومفتاح في قمرة سيسنا 172: استكشاف، واختبار «أين الجهاز؟»، وقائمة الفحص، ومحاكاة بسيطة، وعروض الأعطال.", p: "/c172/cockpit/",
   scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
   body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p>${entries.includes("flight/main.js") ? '<p><a class="btn ghost" href="/c172/flight/">القمرة الحيّة (تجريبي)</a></p>' : ""}<div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
-if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "قمرة سيسنا 172 الحيّة ولعبة الطيران", desc: "قمرة سيسنا 172 ثلاثية الأبعاد يعمل فيها كل مفتاح ومقبض بوظيفته، والشاشات تتبع الأنظمة. الاستكشاف مجاني، والمهمات والطيران قريباً.", p: "/c172/flight/",
+if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "قمرة سيسنا 172 الحيّة ولعبة الطيران", desc: "قمرة سيسنا 172 ثلاثية الأبعاد: المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل، والشاشات تتبع الأنظمة، ومفاتيح الشاشات قيد البناء. الاستكشاف مجاني، والمهمات والطيران قريباً.", p: "/c172/flight/",
   scripts: ["flight/main.js"], styles: ["flight/flight.css"], crumbs: [["/c172/", "سيسنا 172"], ["/c172/flight/", "الطيران"]],
   body: `<h1>القمرة الحيّة ولعبة الطيران</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app"><noscript><p class="err">القمرة الحيّة تحتاج JavaScript. جرّب <a href="/c172/cockpit/">القمرة المسطّحة</a>.</p></noscript></div>` }), "0.7");
 

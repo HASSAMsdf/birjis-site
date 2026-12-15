@@ -735,10 +735,10 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
     poly(ctx, [0, -98, -8, -84, 8, -84], C.orange, null);
     restore(ctx);
     ctx.drawImage(aiCaseLayer(), 256, 0);
-    if (s.aiFlag) {   // red/white OFF flag
+    if (s.aiFlag) {   // red/white low-vacuum flag; it reads "GYRO" (IM 7-60)
       ctx.save(); ctx.translate(c - 58, 128 - 54); ctx.rotate(-0.35);
-      ctx.fillStyle = C.red; ctx.fillRect(-26, -11, 52, 22); ctx.fillStyle = C.white; for (let x = -22; x < 26; x += 14) ctx.fillRect(x, -11, 6, 22);
-      box(ctx, -15, -8, 30, 16, C.red, null); text(ctx, "OFF", 0, 0.5, 12, C.white, "center");
+      ctx.fillStyle = C.red; ctx.fillRect(-30, -11, 60, 22); ctx.fillStyle = C.white; for (let x = -26; x < 30; x += 14) ctx.fillRect(x, -11, 6, 22);
+      box(ctx, -21, -8, 42, 16, C.red, null); text(ctx, "GYRO", 0, 0.5, 12, C.white, "center");
       restore(ctx);
     }
     needle(ctx, 128, 128, ASI_A(s.ias), 106, 9, 18, C.white);

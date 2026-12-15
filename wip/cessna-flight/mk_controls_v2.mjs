@@ -1,0 +1,325 @@
+// v2 of data/cockpit-controls.json (Phase 3b): every control does its real job, in the cockpit and in flight.
+// Usage: node mk_controls_v2.mjs <repo> <out.json>
+// - Drops "simplified": no control is shape-only any more (owner addendum).
+// - Merges the checked function texts of scratchpad/g1000/map-verified.json (fn_en, fn_ar, src, confirmed, confirm_why).
+// - Adds the MFD bezel (its right-side knobs and keys, its 12 softkeys), the PFD HDG and ALT knobs, the outer ALT SEL
+//   knobs, the BC key, the audio PLAY key, the two halves of the manual electric trim switch and the left wheel PTT.
+// - Breakers: the 30 of IM 7-46 (Figure 7-7 sheet 2), each with its bus and its loads, ALT FIELD keeps id cb_alt_field.
+// - Numbers inside function texts are {{v:id}} / {{v:id[i]}} tokens of data/c172s-training-values.json (value only).
+import fs from "node:fs";
+import path from "node:path";
+const REPO = process.argv[2], OUT = process.argv[3];
+const SP = path.dirname(new URL(import.meta.url).pathname);
+const MAP = JSON.parse(fs.readFileSync(path.join(SP, "../g1000/map-verified.json"), "utf8"));
+const VALS = JSON.parse(fs.readFileSync(path.join(REPO, "data/c172s-training-values.json"), "utf8")).values;
+const AV = JSON.parse(fs.readFileSync(path.join(REPO, "data/avionics.json"), "utf8"));
+const OLD = JSON.parse(fs.readFileSync(path.join(REPO, "data/cockpit-controls.json"), "utf8"));
+const vById = new Map(VALS.map((r) => [r.id, r]));
+const mapById = new Map(MAP.controls.map((c) => [c.id, c]));
+
+const T = (on = "ON", off = "OFF") => [off, on];
+const C = [];
+// r(id, ar, en, type, positions, state_key, def, art, at, camera, hotspot, extra)
+const r = (id, name_ar, name_en, type, positions, state_key, def, art, at, camera, hotspot, x = {}) => C.push({ id, name_ar, name_en, type, positions, state_key, default: def, art, at, camera, hotspot, ...x });
+// fn(id): function text (Arabic, English), its source and whether the source states it (false = closest logical behaviour)
+const FN = new Map();
+const fn = (id, ar, en, src, confirmed = true, why = "") => FN.set(id, { fn_ar: ar, fn_en: en, src, confirmed, ...(why ? { confirm_why: why } : {}) });
+const CRG = "CRG 190-00384-13B", IM = "IM 172S NAV III r3";
+const MFD_DX = 727; // the MFD bezel = the PFD bezel moved right (GDU 1040, identical bezels: IM 7-15)
+
+// ---- top strip
+r("magnetic_compass", "البوصلة المغناطيسية", "Magnetic compass", "display", null, "ind.compass", null, "compass", [800, 31, 64, 50], "panel", "magnetic_compass");
+r("aoa", "مؤشر زاوية الهجوم", "Angle of attack indicator", "display", null, "ind.aoa", null, "aoa", [735, 33, 30, 46], "panel", "aoa_indicator");
+
+// ---- PFD and its bezel
+r("pfd", "شاشة الطيران الرئيسية (PFD)", "Primary flight display (PFD)", "display", null, "disp.pfd", null, "screen", [335, 288, 480, 360], "pfd", "pfd", { screen: [95, 108, 480, 360], bus: "ess", unit: "pfd" });
+r("nav_vol", "مقبض صوت الملاحة وتعريف المحطة", "NAV VOL/ID knob", "knob", { min: 0, max: 1, step: 0.05, push: "ident" }, "radio.nav_vol", 0.5, "knob", [62, 130, 32, 32], "pfd", "nav_vol_id", { group: "pfd_left", unit: "pfd" });
+r("nav_ff", "مفتاح تبديل تردد الملاحة", "NAV frequency transfer key", "momentary", ["", "PRESS"], "radio.nav_swap", "", "key", [62, 180, 40, 20], "pfd", "nav_ff_transfer", { group: "pfd_left", unit: "pfd" });
+r("nav_outer", "مقبض الملاحة الخارجي (ميغاهيرتز)", "NAV outer knob (MHz)", "knob", { encoder: true }, "radio.nav_outer", 0, "knob_outer", [62, 240, 44, 44], "pfd", "nav_knob", { group: "pfd_left", unit: "pfd" });
+r("nav_inner", "مقبض الملاحة الداخلي (كيلوهيرتز)", "NAV inner knob (kHz)", "knob", { encoder: true, push: "tune_box" }, "radio.nav_inner", 0, "knob_inner", [62, 240, 24, 24], "pfd", "nav_knob", { group: "pfd_left", unit: "pfd" });
+r("pfd_hdg", "مقبض الاتجاه في الـPFD (HDG)", "PFD HDG knob (push SYNC)", "knob", { encoder: true, push: "sync" }, "ap.hdg_bug", 0, "knob", [62, 300, 30, 30], "pfd", "hdg_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "hdg" });
+r("pfd_alt_sel_outer", "مقبض الارتفاع المختار في الـPFD، الحلقة الكبيرة", "PFD ALT SEL knob, large ring", "knob", { encoder: true }, "ap.alt_sel_outer", 0, "knob_outer", [62, 470, 40, 40], "pfd", "alt_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "alt_sel_outer" });
+r("pfd_alt_sel", "مقبض الارتفاع المختار في الـPFD، المقبض الصغير", "PFD ALT SEL knob, small knob", "knob", { encoder: true }, "ap.alt_sel", 0, "knob_inner", [62, 470, 22, 22], "pfd", "alt_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "alt_sel" });
+// right side of a bezel: the same keys and knobs on the PFD and (moved right) on the MFD
+const RIGHT = [
+  // [id, ar, en, type, positions, key, def, art, x, y, w, h, hotspot, extra]
+  ["com_vol", "مقبض صوت الاتصال وكاتم الضجيج", "COM VOL/SQ knob", "knob", { min: 0, max: 1, step: 0.05, push: "squelch" }, "radio.com_vol", 0.6, "knob", 608, 130, 30, 30, "com_vol_sq"],
+  ["com_ff", "مفتاح تبديل تردد الاتصال", "COM frequency transfer key", "momentary", ["", "PRESS"], "radio.com_swap", "", "key", 608, 180, 34, 20, "com_ff_transfer"],
+  ["com_outer", "مقبض الاتصال الخارجي (ميغاهيرتز)", "COM outer knob (MHz)", "knob", { encoder: true }, "radio.com_outer", 0, "knob_outer", 608, 240, 40, 40, "com_knob"],
+  ["com_inner", "مقبض الاتصال الداخلي (كيلوهيرتز)", "COM inner knob (kHz)", "knob", { encoder: true, push: "tune_box" }, "radio.com_inner", 0, "knob_inner", 608, 240, 22, 22, "com_knob"],
+  ["baro", "مقبض ضبط الضغط (BARO)", "BARO knob (outer)", "knob", { encoder: true }, "nav.baro", 0, "knob_outer", 608, 305, 40, 40, "crs_baro"],
+  ["crs", "مقبض المسار (CRS)", "CRS knob (inner, push CTR)", "knob", { encoder: true, push: "sync" }, "nav.crs", 0, "knob_inner", 608, 305, 22, 22, "crs_baro"],
+  ["joystick", "عصا الخريطة (المدى والتحريك)", "Map joystick (RANGE / PAN)", "knob", { encoder: true, push: "pan", stick: true }, "fms.joystick", 0, "knob", 608, 360, 30, 30, "joystick"],
+  ["direct_to", "مفتاح الطيران المباشر", "Direct-to key", "momentary", ["", "PRESS"], "fms.direct_to", "", "key", 590, 408, 34, 20, "direct_to"],
+  ["menu", "مفتاح القائمة", "MENU key", "momentary", ["", "PRESS"], "fms.menu", "", "key", 626, 408, 34, 20, "menu"],
+  ["fpl", "مفتاح خطة الرحلة", "FPL key", "momentary", ["", "PRESS"], "fms.fpl", "", "key", 590, 432, 34, 20, "fpl"],
+  ["proc", "مفتاح الإجراءات", "PROC key", "momentary", ["", "PRESS"], "fms.proc", "", "key", 626, 432, 34, 20, "proc"],
+  ["clr", "مفتاح المسح", "CLR key", "momentary", ["", "PRESS"], "fms.clr", "", "key", 590, 456, 34, 20, "clr"],
+  ["ent", "مفتاح الإدخال", "ENT key", "momentary", ["", "PRESS"], "fms.ent", "", "key", 626, 456, 34, 20, "ent"],
+  ["fms_outer", "مقبض إدارة الرحلة الخارجي", "FMS outer knob", "knob", { encoder: true }, "fms.outer", 0, "knob_outer", 608, 500, 40, 40, "fms_knob"],
+  ["fms_inner", "مقبض إدارة الرحلة الداخلي", "FMS inner knob (push CRSR)", "knob", { encoder: true, push: "cursor" }, "fms.inner", 0, "knob_inner", 608, 500, 22, 22, "fms_knob"],
+];
+// the MFD twins: FMS knobs, keys and joystick act on the MFD (mfd.* keys); the radio, BARO and CRS knobs drive the
+// same radios and the same PFD settings as their PFD twins (data/avionics.json routes.shared_knobs), so they share keys
+const MFD_KEY = { "fms.joystick": "mfd.joystick", "fms.direct_to": "mfd.direct_to", "fms.menu": "mfd.menu", "fms.fpl": "mfd.fpl", "fms.proc": "mfd.proc", "fms.clr": "mfd.clr", "fms.ent": "mfd.ent", "fms.outer": "mfd.fms_outer", "fms.inner": "mfd.fms_inner" };
+for (const [id, ar, en, type, pos, key, def, art, x, y, w, h, hs] of RIGHT)
+  r(id, ar, en, type, pos, key, def, art, [x, y, w, h], "pfd", hs, { group: "pfd_right", unit: "pfd" });
+for (let i = 0; i < 12; i++) r(`softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـPFD`, `PFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `pfd.softkey_${i + 1}`, "", "key", [117 + i * 39.5, 499, 34, 18], "pfd", "pfd_softkeys", { group: "softkeys", unit: "pfd" });
+
+// ---- audio panel and DISPLAY BACKUP (the radios own every audio.* key: sim/radios.js)
+const AUD = [["com1", "COM1", "ميكروفون الاتصال 1", "Audio panel COM1 MIC key"], ["com2", "COM2", "ميكروفون الاتصال 2", "Audio panel COM2 MIC key"], ["nav1", "NAV1", "سماع الملاحة 1"], ["nav2", "NAV2", "سماع الملاحة 2"], ["mkr", "MKR", "منارات الإشارة وكتمها", "Audio panel MKR/MUTE key"], ["dme", "DME", "سماع جهاز قياس المسافة"], ["pa", "PA", "النداء للركاب"], ["spkr", "SPKR", "سمّاعة المقصورة"], ["pilot", "PILOT", "عزل الطيار"]];
+AUD.forEach(([k, lab, ar, en], i) => {
+  const mic = k === "com1" || k === "com2";
+  const nm = mapById.get(`aud_${k}`);
+  // the GMA 1347 has COM1 MIC | COM1 and COM2 MIC | COM2 side by side, and PILOT | COPLT (CRG p16, p18): those rows are
+  // split in two halves, the other rows keep their full width
+  const half = mic || k === "pilot";
+  r(`aud_${k}`, (nm && nm.new_name_ar) || `مفتاح ${lab} في لوحة الصوت (${ar})`, (nm && nm.new_name_en) || en || `Audio panel ${lab} key`, mic ? "momentary" : "toggle", mic ? ["COM1", "COM2"] : T(), mic ? "audio.mic" : `audio.${k}`, mic ? "COM1" : "OFF", "key_lit", half ? [681, 113 + i * 38, 37, 26] : [700, 113 + i * 38, 76, 26], "panel", "audio_panel", { group: "audio", unit: "audio", ...(mic ? { value: lab } : {}) });
+  if (mic) r(`aud_${k}_rx`, `مفتاح ${lab} للاستماع فقط في لوحة الصوت`, `Audio panel ${lab} receive key`, "toggle", T(), `audio.${k}`, "OFF", "key_lit", [720, 113 + i * 38, 37, 26], "panel", "audio_panel", { group: "audio", unit: "audio", added: true });
+  if (k === "pilot") r("aud_coplt", "مفتاح عزل المساعد (COPLT) في لوحة الصوت", "Audio panel COPLT key", "toggle", T(), "audio.coplt", "OFF", "key_lit", [720, 113 + i * 38, 37, 26], "panel", "audio_panel", { group: "audio", unit: "audio", added: true });
+});
+r("aud_play", "مفتاح إعادة تشغيل الرسائل المسجلة (PLAY) في لوحة الصوت", "Audio panel PLAY key", "momentary", ["", "PRESS"], "audio.play", "", "key_lit", [700, 450, 76, 26], "panel", "audio_panel", { group: "audio", unit: "audio", added: true });
+r("display_backup", "زر العرض الاحتياطي (DISPLAY BACKUP)", "DISPLAY BACKUP button", "toggle", T(), "disp.backup", "OFF", "key_red", [700, 490, 76, 40], "panel", "display_backup", { unit: "audio" });
+
+// ---- MFD, engine strip, HDG and ALT knobs, AFCS keys
+r("mfd", "الشاشة متعددة الوظائف (MFD)", "Multi-function display (MFD)", "display", null, "disp.mfd", null, "screen", [1060, 288, 480, 360], "panel", "mfd", { screen: [820, 108, 480, 360], bus: "avn2", unit: "mfd" });
+r("eis", "شريط مؤشرات المحرك (EIS)", "Engine indication strip (EIS)", "display", null, "disp.eis", null, "screen_part", [877, 288, 110, 356], "panel", "eis_strip", { unit: "mfd" });
+r("hdg", "مقبض الاتجاه (اضغط للمزامنة)", "HDG knob (push SYNC)", "knob", { encoder: true, push: "sync" }, "ap.hdg_bug", 0, "knob", [792, 130, 30, 30], "panel", "hdg_knob", { group: "mfd_left", unit: "mfd" });
+r("alt_sel_outer", "مقبض الارتفاع المختار، الحلقة الكبيرة", "ALT SEL knob, large ring", "knob", { encoder: true }, "ap.alt_sel_outer", 0, "knob_outer", [792, 470, 40, 40], "panel", "alt_knob", { group: "mfd_left", unit: "mfd", added: true });
+r("alt_sel", "مقبض الارتفاع المختار، المقبض الصغير", "ALT SEL knob, small knob", "knob", { encoder: true }, "ap.alt_sel", 0, "knob_inner", [792, 470, 22, 22], "panel", "alt_knob", { group: "mfd_left", unit: "mfd" });
+// GFC 700 keys (CRG p19-22): the BC key is in the CRG mode table and was missing from the drawing; added after APR.
+const AFCS = [["ap", "AP", "تشغيل الطيار الآلي وفصله"], ["fd", "FD", "موجّه الطيران"], ["nav", "NAV", "تتبّع مسار الملاحة"], ["alt", "ALT", "تثبيت الارتفاع"], ["vs", "VS", "تثبيت معدل الصعود"], ["flc", "FLC", "تغيير المستوى بالسرعة"], ["hdg_mode", "HDG", "تتبّع مؤشر الاتجاه"], ["apr", "APR", "الاقتراب"], ["bc", "BC", "الاقتراب بالمسار الخلفي"], ["vnv", "VNV", "الملاحة العمودية"], ["up", "UP", "رفع المقدمة"], ["dn", "DN", "خفض المقدمة"]];
+AFCS.forEach(([k, lab, ar], i) => {
+  const nm = mapById.get(`afcs_${k}`);
+  r(`afcs_${k}`, (nm && nm.new_name_ar) || `مفتاح ${lab} (${ar})`, (nm && nm.new_name_en) || `AFCS ${lab} key`, "momentary", ["", "PRESS"], `ap.key_${k}`, "", "key", [792, 172 + i * 23, 36, 19], "panel", "afcs_keys", { group: "afcs", unit: "mfd", ...(k === "bc" ? { added: true } : {}) });
+});
+// MFD right bezel (+727) and softkeys
+for (const [id, ar, en, type, pos, key, def, art, x, y, w, h, hs] of RIGHT)
+  r(`mfd_${id}`, ar.replace(/\)$/, "") + (ar.endsWith(")") ? ") في الـMFD" : " في الـMFD"), `MFD ${en}`, type, pos, MFD_KEY[key] || key, def, art, [x + MFD_DX, y, w, h], "panel", hs, { group: "mfd_right", unit: "mfd", added: true, twin: id });
+for (let i = 0; i < 12; i++) r(`mfd_softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـMFD`, `MFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `mfd.softkey_${i + 1}`, "", "key", [842 + i * 39.5, 499, 34, 18], "panel", "mfd_softkeys", { group: "mfd_softkeys", unit: "mfd", added: true });
+
+// ---- standby instruments
+r("sb_asi", "مؤشر السرعة الاحتياطي", "Standby airspeed indicator", "display", null, "ind.sb_asi", null, "gauge", [1460, 145, 104, 104], "panel", "standby_2017_2022", { variant: "2017-2022" });
+r("sb_ai", "الأفق الاحتياطي", "Standby attitude indicator", "display", null, "ind.sb_ai", null, "gauge", [1460, 290, 104, 104], "panel", "standby_2017_2022", { variant: "2017-2022" });
+r("sb_alt", "مقياس الارتفاع الاحتياطي", "Standby altimeter", "display", null, "ind.sb_alt", null, "gauge", [1460, 440, 104, 104], "panel", "standby_2017_2022", { variant: "2017-2022" });
+r("sb_alt_baro", "مقبض ضغط مقياس الارتفاع الاحتياطي", "Standby altimeter setting knob", "knob", { encoder: true }, "nav.sb_baro", 0, "knob", [1500, 482, 22, 22], "panel", "standby_2017_2022", { variant: "2017-2022" });
+r("gi275", "الجهاز الاحتياطي الإلكتروني (أفق وسرعة وارتفاع)", "Electronic standby (attitude, airspeed, altitude)", "display", null, "ind.gi275", null, "screen_small", [1460, 258, 136, 136], "panel", "standby_gi275", { variant: "2023+", screen: [1404, 202, 112, 112] });
+r("gi275_knob", "مقبض الجهاز الاحتياطي", "Electronic standby knob", "knob", { encoder: true, push: "menu" }, "nav.gi275_baro", 0, "knob", [1515, 318, 20, 20], "panel", "standby_gi275", { variant: "2023+" });
+
+// ---- lower panel: master, standby battery, avionics, fuel pump, lights, pitot heat
+r("master_alt", "المفتاح الرئيسي: المولّد (ALT)", "MASTER switch, ALT side", "toggle", T(), "elec.alt", "OFF", "rocker_red", [70, 600, 34, 60], "switches", "master_switch");
+r("master_bat", "المفتاح الرئيسي: البطارية (BAT)", "MASTER switch, BAT side", "toggle", T(), "elec.bat", "OFF", "rocker_red", [108, 600, 34, 60], "switches", "master_switch");
+r("stby_batt", "مفتاح البطارية الاحتياطية (STBY BATT)", "STBY BATT switch", "toggle", ["ARM", "OFF", "TEST"], "elec.stby", "OFF", "rocker3", [170, 600, 34, 60], "switches", "stby_batt_switch", { momentary_to: { TEST: "OFF" } });
+r("avn_bus1", "مفتاح الإلكترونيات، جانب الناقل 1", "AVIONICS switch, BUS 1 side", "toggle", T(), "elec.avn1", "OFF", "rocker", [230, 600, 30, 60], "switches", "avionics_switch");
+r("avn_bus2", "مفتاح الإلكترونيات، جانب الناقل 2", "AVIONICS switch, BUS 2 side", "toggle", T(), "elec.avn2", "OFF", "rocker", [264, 600, 30, 60], "switches", "avionics_switch");
+r("fuel_pump", "مضخة الوقود الإضافية (FUEL PUMP)", "FUEL PUMP switch", "toggle", T(), "fuel.pump", "OFF", "rocker", [330, 600, 32, 60], "switches", null, { group: "lights", added: true });
+for (const [i, [k, lab, ar]] of [["beacon", "BCN", "ضوء المنارة (BEACON)"], ["land", "LAND", "ضوء الهبوط (LAND)"], ["taxi", "TAXI", "ضوء التاكسي (TAXI)"], ["nav", "NAV", "أضواء الملاحة (NAV)"], ["strobe", "STRB", "أضواء الوميض (STROBE)"], ["pitot_heat", "PITOT", "تسخين أنبوب البيتوت (PITOT HEAT)"]].entries())
+  r(k === "nav" ? "nav_lights" : k, `مفتاح ${ar}`, `${lab} switch`, "toggle", T(), k === "pitot_heat" ? "elec.pitot_heat" : `lights.${k}`, "OFF", "rocker", [370 + i * 40, 600, 32, 60], "switches", "electrical_switches", { group: "lights", label: lab });
+// dimmers (IM 7-56): names from the dimming panel; ids and state keys kept so saved states still load
+for (const [i, [k, ar, en, def]] of [["displays", "معتّم الإلكترونيات (AVIONICS)", "AVIONICS dimmer", 0], ["panel", "معتّم لوحتي المفاتيح والقواطع (SW/CB PANELS)", "SW/CB PANELS dimmer", 0], ["pedestal", "معتّم القاعدة الوسطى (PEDESTAL)", "PEDESTAL dimmer", 0], ["flood", "معتّم الأجهزة الاحتياطية (STDBY IND)", "STDBY IND dimmer", 0]].entries())
+  r(`dim_${k}`, ar, en, "knob", { min: 0, max: 1, step: 0.05 }, `dim.${k}`, def, "knob_small", [620 + i * 38, 625, 26, 26], "switches", "dimming_panel", { group: "dimmers", ...(k === "displays" ? { auto_at: 0 } : {}) });
+
+// ---- lower panel, second row
+r("hour_meter", "عداد ساعات التشغيل", "Hour meter", "display", null, "eng.hobbs", null, "counter", [250, 713, 60, 26], "switches", "hour_meter");
+r("outlet_12v", "مأخذ الطاقة في المقصورة", "Cabin power outlet", "toggle", ["EMPTY", "PLUGGED"], "elec.outlet", "EMPTY", "outlet", [330, 712, 28, 28], "switches", "power_outlet_12v_10a");
+r("aux_jack", "مقبس الصوت الإضافي", "Auxiliary audio jack", "toggle", ["EMPTY", "PLUGGED"], "audio.aux", "EMPTY", "jack", [380, 712, 18, 18], "switches", "aux_audio_jack", { unit: "audio" });
+r("chart_light", "مقاومة ضوء الخرائط", "Chart light rheostat", "knob", { min: 0, max: 1, step: 0.05 }, "dim.chart", 0, "knob_small", [430, 712, 26, 26], "switches", "chart_light_dimmer");
+r("alt_static", "صمام مصدر الضغط الساكن البديل (ALT STATIC AIR)", "Alternate static air valve", "toggle", ["OFF", "ON"], "air.alt_static", "OFF", "pullknob", [495, 712, 50, 24], "switches", "alt_static_valve");
+r("cabin_heat", "مقبض تدفئة المقصورة (CABIN HT)", "CABIN HT knob", "knob", { min: 0, max: 1, step: 0.1 }, "air.cabin_heat", 0, "pullknob_red", [585, 712, 50, 24], "switches", "cabin_heat");
+r("cabin_air", "مقبض هواء المقصورة (CABIN AIR)", "CABIN AIR knob", "knob", { min: 0, max: 1, step: 0.1 }, "air.cabin_air", 0, "pullknob_blue", [645, 712, 50, 24], "switches", "cabin_air");
+r("elt", "مفتاح جهاز الطوارئ (تلقائي/تشغيل/إعادة)", "ELT remote switch (AUTO/ON/RESET)", "toggle", ["ON", "AUTO", "RESET"], "elt.mode", "AUTO", "rocker3", [715, 712, 50, 24], "switches", "elt_remote", { momentary_to: { RESET: "AUTO" }, legacy: { ARM: "AUTO" } });
+
+// ---- circuit breakers: the 30 of IM 7-46 (Figure 7-7 sheet 2), one row at y 800, grouped by bus
+const BUS = { ess: ["ESS BUS", "الناقل الأساسي"], avn1: ["AVN BUS 1", "ناقل الإلكترونيات 1"], avn2: ["AVN BUS 2", "ناقل الإلكترونيات 2"], bus1: ["ELEC BUS 1", "الناقل 1"], bus2: ["ELEC BUS 2", "الناقل 2"], xfeed: ["X-FEED BUS", "الناقل المتقاطع"] };
+const HS = { ess: "cb_ess_bus", avn1: "cb_avn_bus1", avn2: "cb_avn_bus2", bus1: "cb_bus1", bus2: "cb_bus2", xfeed: "cb_xfeed" };
+// [bus, id, label, ar, loads, fed-to (IM 7-46 text), old map id for its checked text]
+const CB = [
+  ["ess", "cb_ess_pfd", "PFD", "الشاشة الرئيسية", ["pfd"], "the primary flight display", "cb_alt_field"],
+  ["ess", "cb_ess_adc_ahrs", "ADC AHRS", "وحدة بيانات الهواء والاتجاه", ["adc", "ahrs"], "the air data computer and the attitude heading reference system", "cb_ess_2"],
+  ["ess", "cb_ess_nav1_eng", "NAV 1 ENG", "الملاحة 1 والمحرك", ["nav1", "gps", "eng", "ess_volts"], "navigation 1, the engine/airframe unit and the essential bus voltmeter", "cb_ess_3"],
+  ["ess", "cb_ess_comm1", "COMM 1", "جهاز الاتصال 1", ["com1"], "VHF communication 1", "cb_ess_4"],
+  ["ess", "cb_ess_stby_ind_lts", "STDBY IND LTS", "إضاءة الأجهزة الاحتياطية", ["stby_ind_lts"], "the standby indicator lights", null],
+  ["ess", "cb_ess_stby_batt", "STDBY BATT", "البطارية الاحتياطية", ["stby_batt"], "to and from the standby battery system", null],
+  ["avn1", "cb_avn1_pfd", "PFD", "الشاشة الرئيسية", ["pfd", "pfd_fans"], "the primary flight display, the deckskin and PFD cooling fans", "cb_avn1_1"],
+  ["avn1", "cb_avn1_adc_ahrs", "ADC AHRS", "وحدة بيانات الهواء والاتجاه", ["adc", "ahrs"], "the air data computer and the attitude heading reference system", "cb_avn1_2"],
+  ["avn1", "cb_avn1_nav1_eng", "NAV 1 ENG", "الملاحة 1 والمحرك", ["nav1", "gps", "eng"], "navigation 1 and the engine/airframe unit", "cb_avn1_3"],
+  ["avn1", "cb_avn1_adf_dme", "ADF DME", "جهاز قياس المسافة", ["dme"], "the distance measuring equipment (no ADF fitted)", "cb_avn1_4"],
+  ["avn2", "cb_avn2_mfd", "MFD", "الشاشة متعددة الوظائف", ["mfd"], "the multi-function display and its fan", "cb_avn2_1"],
+  ["avn2", "cb_avn2_xpndr", "XPNDR", "جهاز الإرسال الراداري", ["xpdr"], "the transponder", "cb_avn2_2"],
+  ["avn2", "cb_avn2_nav2", "NAV 2", "الملاحة 2", ["nav2", "gps"], "navigation 2 and the aft avionics cooling fan", null],
+  ["avn2", "cb_avn2_comm2", "COMM 2", "جهاز الاتصال 2", ["com2"], "VHF communication 2", null],
+  ["avn2", "cb_avn2_audio", "AUDIO", "لوحة الصوت", ["audio"], "the audio panel", "cb_avn2_3"],
+  ["avn2", "cb_avn2_autopilot", "AUTO PILOT", "الطيار الآلي", ["ap", "trim"], "the autopilot system (servos and the electric trim)", "cb_avn2_4"],
+  ["bus1", "cb_bus1_fuel_pump", "FUEL PUMP", "مضخة الوقود", ["fuel_pump"], "the auxiliary fuel pump", "cb_bus1_1"],
+  ["bus1", "cb_bus1_bcn_lt", "BCN LT", "ضوء المنارة", ["beacon"], "the flashing beacon", "cb_bus1_2"],
+  ["bus1", "cb_bus1_land_lt", "LAND LT", "ضوء الهبوط", ["land"], "the landing light", "cb_bus1_3"],
+  ["bus1", "cb_bus1_cabin_lts_pwr", "CABIN LTS/PWR", "إضاءة المقصورة ومأخذ الطاقة", ["cabin_lts", "outlet"], "the overhead lights and the {{v:elec.outlet_v}} V cabin power", null],
+  ["bus1", "cb_bus1_flaps", "FLAPS", "القلابات", ["flaps"], "the flap motor", "cb_bus1_4"],
+  ["bus1", "cb_bus1_avn1", "AVN 1", "ناقل الإلكترونيات 1", ["avn1"], "avionics bus 1 through the AVIONICS switch BUS 1 side", "cb_bus1_5"],
+  ["bus2", "cb_bus2_pitot_heat", "PITOT HEAT", "تسخين البيتوت", ["pitot_heat"], "the pitot heat", "cb_bus2_1"],
+  ["bus2", "cb_bus2_nav_lts", "NAV LTS", "أضواء الملاحة", ["nav_lts", "map_lts"], "the navigation lights and the control wheel map lights", "cb_bus2_2"],
+  ["bus2", "cb_bus2_taxi_lt", "TAXI LT", "ضوء التاكسي", ["taxi"], "the taxi light", "cb_bus2_3"],
+  ["bus2", "cb_bus2_strobe_lts", "STROBE LTS", "أضواء الوميض", ["strobe"], "the wing strobe lights", "cb_bus2_4"],
+  ["bus2", "cb_bus2_panel_lts", "PANEL LTS", "إضاءة اللوحة", ["panel_lts"], "the panel lights", null],
+  ["bus2", "cb_bus2_avn2", "AVN 2", "ناقل الإلكترونيات 2", ["avn2"], "avionics bus 2 through the AVIONICS switch BUS 2 side", "cb_bus2_5"],
+  ["xfeed", "cb_alt_field", "ALT FIELD", "مجال المولّد", ["alt_field"], "the alternator field through the ALT master switch", "cb_xfeed_1"],
+  ["xfeed", "cb_xfeed_warn", "WARN", "دوائر التحذير", ["stall_warn", "ap_warn", "elt_warn", "main_volts", "hobbs", "starter", "stby_batt_ctl", "main_sense"], "stall warning, autopilot warning, ELT warning, the main bus voltmeter, the hour meter, the starter relay, the standby battery and main bus sensing", "cb_xfeed_2"],
+];
+const cbRows = [];
+{
+  let x = 75, prev = null;
+  for (const [bus, id, lab, ar, loads, to, old] of CB) {
+    if (prev && prev !== bus) x += 14;
+    if (prev !== bus) cbRows.push({ bus, label: BUS[bus][0], label_ar: BUS[bus][1], from_x: x - 9, to_x: x + 9 });
+    cbRows[cbRows.length - 1].to_x = x + 9;
+    r(id, `قاطع ${ar} (${BUS[bus][1]})`, `${lab} breaker (${BUS[bus][0]})`, "toggle", ["IN", "OUT"], id === "cb_alt_field" ? "cb.alt_field" : "cb." + id.slice(3), "IN", "breaker", [x, 800, 18, 18], "switches", HS[bus], { group: "breakers", bus, label: lab, loads });
+    const m = old && mapById.get(old);
+    const why = "";
+    fn(id,
+      m ? m.fn_ar.replace(/،? ?\d+ أمبير/g, "") : `قاطع دائرة ${ar} على ${BUS[bus][1]}: يحمي ${ar} ويغذيه. يخرج وحده إذا زاد التيار، وسحبه يقطع الكهرباء عنه، ودفعه يعيدها.`,
+      m ? m.fn_en.replace(/,? ?\d+[- ]amp\b/gi, "") : `Protects and feeds ${to} on the ${BUS[bus][0]}. It pops out on overcurrent; pulling it cuts the power, pushing it back restores it.`,
+      m ? m.src : `${IM} p.7-46 (PDF 240), Figure 7-7 sheet 2`, true, why);
+    x += 22; prev = bus;
+  }
+}
+
+// ---- pedestal, yokes, pedals
+r("ignition", "مفتاح الإشعال (MAGNETOS)", "MAGNETOS switch", "rotary", ["OFF", "R", "L", "BOTH", "START"], "eng.mags", "OFF", "key_switch", [110, 715, 52, 52], "switches", "ignition_switch", { momentary_to: { START: "BOTH" } });
+r("throttle", "الخانق (THROTTLE)", "Throttle", "knob", { min: 0, max: 1, step: 0.01, push_pull: true }, "eng.throttle", 0, "pullknob_black", [802, 615, 40, 40], "pedestal", "throttle", { sheet: "slider" });
+r("mixture", "الخليط (MIXTURE)", "Mixture", "knob", { min: 0, max: 1, step: 0.01, push_pull: true }, "eng.mixture", 0, "pullknob_red", [869, 615, 34, 34], "pedestal", "mixture", { sheet: "slider" });
+r("ga", "مفتاح الدوران (GA)", "GA (go-around) switch", "momentary", ["", "PRESS"], "ap.key_ga", "", "key", [760, 620, 30, 20], "pedestal", "ga_button");
+r("flaps", "ذراع القلابات ومؤشرها", "Flap lever and indicator", "lever", [0, 10, 20, 30], "ctl.flaps_cmd", 0, "flap_lever", [960, 650, 40, 100], "pedestal", "flap_lever_indicator", { sheet: "detents" });
+r("parking_brake", "فرامل الوقوف (PARK BRK)", "Parking brake", "toggle", ["OFF", "SET"], "ctl.park", "SET", "pullhandle", [730, 772, 60, 24], "pedestal", "parking_brake");
+r("fuel_shutoff", "صمام قطع الوقود (FUEL SHUTOFF)", "Fuel shutoff valve", "toggle", ["ON", "OFF"], "fuel.shutoff", "ON", "pullknob_red", [835, 790, 30, 40], "fuel", "fuel_shutoff_valve");
+r("trim", "عجلة موازنة الارتفاع ومؤشرها", "Elevator trim wheel and indicator", "knob", { min: -1, max: 1, step: 0.02 }, "ctl.trim", 0, "trim_wheel", [913, 795, 26, 110], "pedestal", "trim_wheel_indicator", { sheet: "plusminus" });
+r("fuel_selector", "منتقي خزان الوقود", "Fuel selector valve", "rotary", ["LEFT", "BOTH", "RIGHT"], "fuel.selector", "BOTH", "fuel_selector", [835, 862, 60, 60], "fuel", "fuel_selector");
+r("yoke", "عجلة القيادة", "Control wheel", "lever", { axes: ["pitch", "roll"], min: -1, max: 1 }, "ctl.yoke", [0, 0], "yoke", [340, 861, 240, 78], "eye", "control_wheel", { sheet: "pad", also_at: [1260, 861, 240, 78] });
+// left wheel: the two halves of the manual electric trim switch (CRG p117: each half moves separately) and its PTT
+r("met_trim_a", "مفتاح الموازنة الكهربائية، النصف الأيسر", "Manual electric trim switch, left half", "rotary", ["NOSE DN", "OFF", "NOSE UP"], "ap.met_l", "OFF", "met_half", [258, 846, 16, 22], "eye", "control_wheel", { group: "wheel_left", added: true, momentary_to: { "NOSE DN": "OFF", "NOSE UP": "OFF" }, unit: "ap" });
+r("met_trim_b", "مفتاح الموازنة الكهربائية، النصف الأيمن", "Manual electric trim switch, right half", "rotary", ["NOSE DN", "OFF", "NOSE UP"], "ap.met_r", "OFF", "met_half", [276, 846, 16, 22], "eye", "control_wheel", { group: "wheel_left", added: true, momentary_to: { "NOSE DN": "OFF", "NOSE UP": "OFF" }, unit: "ap" });
+r("ptt_left", "مفتاح الإرسال في مقود الطيار (PTT)", "Pilot wheel push-to-talk switch", "momentary", ["", "PRESS"], "radio.ptt_left", "", "key", [236, 874, 24, 18], "eye", "mic_switch", { group: "wheel_left", added: true, unit: "audio" });
+r("cws", "زر توجيه المقود (CWS)", "CWS (control wheel steering) button", "momentary", ["", "PRESS"], "ap.cws", "", "key", [270, 878, 20, 16], "eye", "control_wheel", { group: "wheel_left", added: true, unit: "ap" });
+r("ap_disc", "مفتاح فصل الطيار الآلي وقطع الموازنة", "A/P DISC / TRIM INT switch", "momentary", ["", "PRESS"], "ap.disc", "", "key_red", [1230, 860, 40, 20], "eye", "ap_trim_disconnect", { group: "wheel_right" });
+r("ptt", "مفتاح الإرسال (PTT)", "Push-to-talk switch", "momentary", ["", "PRESS"], "radio.ptt", "", "key", [1275, 860, 30, 20], "eye", "mic_switch", { group: "wheel_right", unit: "audio" });
+r("hand_mic", "الميكروفون اليدوي", "Hand microphone", "momentary", ["", "PRESS"], "radio.ptt_hand", "", "mic", [1520, 675, 40, 70], "eye", "hand_mic", { unit: "audio" });
+r("pedals", "الدواسات (الدفّة والفرامل)", "Rudder pedals and toe brakes", "lever", { axes: ["rudder", "brake_left", "brake_right"], min: -1, max: 1 }, "ctl.pedals", [0, 0, 0], "pedals", null, "eye", null, { sheet: "pad", added: true, floor: true });
+
+// ================================================================= function texts
+// 1. the checked texts of the map, with their numbers as data tokens
+const TOK = {
+  com_ff: [["121.500", "{{v:av.com_emergency_mhz}}"], ["about 2 s", "about {{v:av.com_hold_121_s}} s"]],
+  hdg: [["نحو 3 ثوانٍ", "نحو {{v:av.knob_box_s}} ثوانٍ"], ["about 3 s", "about {{v:av.knob_box_s}} s"], ["3 seconds", "{{v:av.knob_box_s}} seconds"]],
+  hour_meter: [["فوق 20 ", "فوق {{v:hobbs.oil_psi_min}} "], ["above 20 ", "above {{v:hobbs.oil_psi_min}} "]],
+  outlet_12v: [["12 فولت في", "{{v:elec.outlet_v}} فولت في"], ["28 فولت", "{{v:elec.normal_volts}} فولت"], ["إلى 12 فولت", "إلى {{v:elec.outlet_v}} فولت"], ["بحد 10 ", "بحد {{v:elec.outlet_max_a}} "]],
+  elt: [["121.5 و243.0", "{{v:elt.freqs_mhz[0]}} و{{v:elt.freqs_mhz[1]}}"], ["121.5 and 243.0", "{{v:elt.freqs_mhz[0]}} and {{v:elt.freqs_mhz[1]}}"]],
+  flaps: [["10 و20 درجة", "{{v:flaps.positions[1]}} و{{v:flaps.positions[2]}} درجة"], ["نزول 30", "نزول {{v:flaps.positions[3]}}"]],
+  pedals: [["نحو 10 درجات", "نحو {{v:gear.steer_pedal_deg}} درجات"], ["وحتى 30", "وحتى {{v:gear.steer_brake_max_deg}}"]],
+};
+for (const m of MAP.controls) {
+  if (/^cb_/.test(m.id) || /^softkey_/.test(m.id)) continue;
+  let ar = m.fn_ar, en = m.fn_en;
+  for (const [a, b] of TOK[m.id] || []) { if (ar.includes(a)) ar = ar.split(a).join(b); if (en.includes(a)) en = en.split(a).join(b); }
+  FN.set(m.id, { fn_ar: ar, fn_en: en, src: m.src, confirmed: !!m.confirmed, ...(m.confirm_why ? { confirm_why: m.confirm_why } : {}) });
+}
+// English texts with numbers the Arabic replacements above do not reach
+const enFix = (id, re, to) => { const f = FN.get(id); if (f) f.fn_en = f.fn_en.replace(re, to); };
+enFix("hdg", /\b3 (s|seconds)\b/, "{{v:av.knob_box_s}} $1");
+enFix("hour_meter", /\b20 psi\b/, "{{v:hobbs.oil_psi_min}} psi");
+enFix("outlet_12v", /^(.*?)\b12\b/, "$1{{v:elec.outlet_v}}"); enFix("outlet_12v", /\b28\b/, "{{v:elec.normal_volts}}"); enFix("outlet_12v", /\b12\b/, "{{v:elec.outlet_v}}"); enFix("outlet_12v", /\b10\b/, "{{v:elec.outlet_max_a}}");
+enFix("flaps", /\b10\b/, "{{v:flaps.positions[1]}}"); enFix("flaps", /\b20\b/, "{{v:flaps.positions[2]}}"); enFix("flaps", /\b30\b/, "{{v:flaps.positions[3]}}");
+enFix("pedals", /\b10\b/, "{{v:gear.steer_pedal_deg}}"); enFix("pedals", /\b30\b/, "{{v:gear.steer_brake_max_deg}}");
+// numbers in the "needs confirmation" notes are data tokens too
+const WHY = {
+  nav_outer: "Partly: band limits and wrap-around are not in the documents (assumed {{v:sys.nav_range_mhz[0]}} to {{v:sys.nav_range_mhz[1]}} MHz, wrapping).",
+  nav_inner: "Partly: channel spacing and wrap are not in the documents (assumed {{v:sys.nav_step_khz}} kHz, wrap inside the MHz).",
+  com_outer: "Partly: COM band limits are not in the documents (assumed {{v:sys.com_range_mhz[0]}} to {{v:sys.com_range_mhz[1]}} MHz, wrapping).",
+  com_inner: "Partly: channel spacing is not in the documents (assumed {{v:sys.com_step_khz}} kHz).",
+  com_ff: "Partly: the swap of the old active and the press-and-hold to {{v:av.com_emergency_mhz}} (about {{v:av.com_hold_121_s}} s) are not documented; the document gives {{v:av.com_emergency_mhz}} only for automatic loading after a failure.",
+};
+for (const [id, w] of Object.entries(WHY)) { const f = FN.get(id); if (!f) throw new Error("WHY " + id); f.confirm_why = w; }
+// ELT positions renamed ARM -> AUTO (IM 7-71)
+{ const f = FN.get("elt"); f.fn_ar = f.fn_ar.replace("ARM (تلقائي)", "AUTO (تلقائي)"); f.fn_en = f.fn_en.replace(/\bARM\b/g, "AUTO").replace("AUTO (AUTO)", "AUTO"); }
+// the radio ff key: name the long press as the stated idea it is
+// 2. new controls
+fn("pfd_hdg", "مقبض الاتجاه على حافة الـPFD اليسرى: يعمل مثل مقبض الاتجاه في الـMFD تماماً (الحافتان متطابقتان): تدويره يحرّك علامة الاتجاه، والضغط عليه يضعها على الاتجاه الحالي.", "HDG knob on the left PFD bezel: the same as the MFD HDG knob (the two bezels are identical): turning moves the heading bug, pushing syncs it to the current heading.", `${IM} p.7-15 (PDF 209); ${CRG} p.1 (PDF 19)`, true);
+fn("alt_sel_outer", "الحلقة الكبيرة لمقبض الارتفاع المختار: كل نقرة تغيّر الارتفاع المختار بخطوة كبيرة ({{v:afcs.alt_sel_outer_ft}} قدم)، والمقبض الصغير بخطوة صغيرة.", "Large ring of the ALT SEL knob: each click changes the selected altitude by a large step ({{v:afcs.alt_sel_outer_ft}} ft); the small knob changes it by a small step.", `${CRG} p.21 (PDF 39) (selected altitude); ${IM} p.7-17 (PDF 211)`, false, "The documents name the ALT SEL knob but not a dual knob or its steps. Assumed the usual dual concentric knob: large ring = thousands, small knob = hundreds.");
+fn("pfd_alt_sel_outer", "مثل الحلقة الكبيرة لمقبض الارتفاع في الـMFD: تغيّر الارتفاع المختار بخطوة كبيرة ({{v:afcs.alt_sel_outer_ft}} قدم).", "Same as the large ring of the MFD ALT SEL knob: changes the selected altitude by a large step ({{v:afcs.alt_sel_outer_ft}} ft).", `${CRG} p.21 (PDF 39); ${IM} p.7-15 (PDF 209)`, false, "Dual knob and steps not stated (see alt_sel_outer).");
+fn("pfd_alt_sel", "مقبض الارتفاع المختار على حافة الـPFD: يعمل مثل نظيره في الـMFD، يحرّك علامة الارتفاع السماوية ويضبط الرقم أعلى شريط الارتفاع.", "ALT SEL knob on the PFD bezel: the same as its MFD twin, it moves the cyan altitude bug and sets the number above the altitude tape.", `${IM} p.7-15 (PDF 209); p.7-17 (PDF 211)`, true);
+fn("afcs_bc", "مفتاح المسار الخلفي: يجعل الطيار الآلي وموجّه الطيران يلتقطان إشارة المحدد (LOC) ويتبعانها في الاقتراب بالمسار الخلفي، فتنعكس الاستجابة لانحراف الإبرة، ولا يُلتقط مسار الانزلاق. يعمل فقط إذا كان جهاز الملاحة المختار على تردد محدد بإشارة صالحة.", "Back course key: the autopilot and flight director capture and track a localizer signal for a back course approach, with the response to the needle reversed and no glideslope. It works only when the selected NAV receiver has a valid LOC signal.", `${CRG} p.19 (PDF 37); p.21 (PDF 39); ${IM} Supplement 3 p.S3-11 (PDF 323) (REV mode, other autopilot)`, true);
+fn("aud_play", "مفتاح إعادة التشغيل: يعيد آخر رسالة سجّلها مسجّل الاتصال، والضغط مرة ثانية أثناء الإعادة ينتقل للرسالة التي قبلها، ومفتاح MKR/MUTE يوقف الإعادة.", "PLAY key: plays back the latest block recorded from the COM radio; a press during playback goes to the block before; MKR/MUTE stops the playback.", `${CRG} p.17 (PDF 35)`, true);
+fn("met_trim_a", "النصف الأيسر من مفتاح الموازنة الكهربائية على مقود الطيار. الموازنة تتحرك فقط إذا دُفع النصفان معاً للاتجاه نفسه (للأمام = خفض المقدمة، للخلف = رفعها). استعماله يفصل الطيار الآلي، ونصف واحد مضغوط طويلاً يعطي تنبيه PTRM.", "Left half of the manual electric trim switch on the pilot's wheel. The trim moves only when both halves are pushed the same way (forward = nose down, back = nose up). Using it disconnects the autopilot; one half held alone gives the PTRM alert.", `${CRG} p.117 (PDF 135) (MET switch, each half separately); ${IM} Supplement 3 p.S3-5 (PDF 317), p.S3-6 (PDF 318)`, true);
+fn("met_trim_b", "النصف الأيمن من مفتاح الموازنة الكهربائية؛ يعمل مع النصف الأيسر فقط، كما في وصفه.", "Right half of the manual electric trim switch; it works only together with the left half, as described there.", `${CRG} p.117 (PDF 135); ${IM} Supplement 3 p.S3-5 (PDF 317)`, true);
+fn("aud_com1_rx", "مفتاح الاستماع لجهاز الاتصال 1: يشغّل أو يوقف سماع جهاز الاتصال الأول بدون أن يجعله جهاز الإرسال، فيمكن سماع جهازين معاً. يبقى جهاز الإرسال مسموعاً دائماً.", "COM1 receive key: switches listening to COM1 on or off without making it the transmitter, so two radios can be heard together. The transmitting radio is always heard.", `${CRG} p.16 (PDF 34)`, true);
+fn("aud_com2_rx", "مفتاح الاستماع لجهاز الاتصال 2: يشغّل أو يوقف سماع جهاز الاتصال الثاني بدون أن يجعله جهاز الإرسال.", "COM2 receive key: switches listening to COM2 on or off without making it the transmitter.", `${CRG} p.16 (PDF 34)`, true);
+fn("aud_coplt", "مفتاح عزل المساعد: مع مفتاح PILOT يحدد من يسمع أجهزة الراديو والموسيقى ومن يسمع الآخر في السماعات، حسب جدول العزل.", "COPLT key: with the PILOT key it sets who hears the radios and the music and who hears whom on the intercom, following the isolation table.", `${CRG} p.18 (PDF 36)`, true);
+fn("cws", "زر توجيه المقود: إذا كان موجّه الطيران مطفأ فأول ضغطة تشغّله في وضعي ثبات الميلان والانحدار (ROL و PIT). ما دام مضغوطاً والطيار الآلي يعمل تُفصل المحركات المؤازرة فيطير الطيار باليد، وعند تركه يرجع الطيار الآلي ويثبت الوضع الجديد.", "CWS button: with the flight director off, the first press turns it on in roll hold and pitch hold (ROL, PIT). While it is held with the autopilot on, the servos let go and the pilot flies by hand; on release the autopilot takes over again and holds the new attitude.", `${CRG} p.17 (PDF 35) (flight director activation table)`, false, "The CRG lists the CWS button only in the flight director activation table. Holding it to fly by hand with the autopilot on, and the new references on release, are the usual GFC 700 behaviour, not stated. Its place on the pilot's wheel is assumed.");
+fn("ptt_left", "مفتاح الإرسال في مقود الطيار: ما دام مضغوطاً يرسل الطيار على جهاز الاتصال المختار في لوحة الصوت (لكل مقود مفتاح إرسال).", "Push-to-talk switch on the pilot's wheel: while held, the pilot transmits on the COM radio chosen on the audio panel (each wheel has one).", `${IM} p.7-68 (PDF 262)`, true);
+for (const [id] of RIGHT) {
+  const src = FN.get(id);
+  if (!src) continue;
+  const shared = !MFD_KEY[C.find((c) => c.id === id).state_key];
+  fn(`mfd_${id}`,
+    (shared ? "على حافة الـMFD اليمنى، ويعمل مثل نظيره في الـPFD تماماً: " : "على حافة الـMFD اليمنى، ويعمل في صفحات الـMFD كما يعمل نظيره في الـPFD: ") + src.fn_ar,
+    (shared ? "On the right MFD bezel, the same as its PFD twin: " : "On the right MFD bezel, acting on the MFD pages as its PFD twin does on the PFD: ") + src.fn_en.charAt(0).toLowerCase() + src.fn_en.slice(1),
+    `${IM} p.7-15 (PDF 209) (identical bezels); ` + src.src, src.confirmed, src.confirm_why || "");
+}
+const MAIN = { pfd: ["top", "INSET", "PFD", "WIND", "HSI_FRMT", "ALT_UNIT", "XPDR", "CODE"], mfd: ["top", "ENGINE", "LEAN", "SYSTEM", "GAL_REM", "MAP", "CHKLIST"] };
+// 3. softkeys: the label above the key says what it does (data/avionics.json softkeys); the card shows the current one
+const lvlLabels = (side, i) => { const out = {}; for (const [lvl, row] of Object.entries(AV.softkeys[side])) { const k = row[i]; if (k && k.label) out[lvl] = k.label; } return out; };
+for (const [side, pre, n_ar, n_en] of [["pfd", "softkey_", "الـPFD", "PFD"], ["mfd", "mfd_softkey_", "الـMFD", "MFD"]]) for (let i = 0; i < 12; i++) {
+  const id = pre + (i + 1), labels = lvlLabels(side, i), m = side === "pfd" ? mapById.get(id) : null;
+  const c = C.find((x) => x.id === id); c.labels = labels;
+  const list = [...new Set(Object.values(labels))].join(", ");
+  fn(id,
+    `المفتاح الوظيفي ${i + 1} أسفل ${n_ar}: وظيفته هي الكلمة المكتوبة فوقه على الشاشة، وتتغير حسب المستوى المفتوح؛ وبطاقته تعرض الكلمة الحالية ووظيفتها. ${list ? "كلماته: " + list + "." : "فارغ في كل المستويات (لا جهاز مركّب له في هذه الطائرة)."}`,
+    `${n_en} softkey ${i + 1}: it does what the label above it on the screen says, which changes with the open level; its card shows the current label and its job. ${list ? "Labels: " + list + "." : "Blank on every level (its equipment is not installed in this aircraft)."}`,
+    side === "pfd" ? (m ? m.src : `${CRG} p.141-146 (PDF 159-164)`) : `${CRG} p.147-150 (PDF 165-168); ${IM} p.7-15 (PDF 209)`,
+    Object.entries(labels).filter(([lvl]) => MAIN[side].includes(lvl)).every(([lvl]) => AV.softkeys[side][lvl][i].confirmed !== false),
+    (() => { const u = Object.entries(labels).filter(([lvl]) => AV.softkeys[side][lvl][i].confirmed === false).map(([lvl, l]) => `${l} (${lvl})`); return u.length ? "Not drawn in the CRG, so data/avionics.json marks them confirmed:false: " + u.join(", ") + ". The other labels of this key are stated." : ""; })());
+}
+// 4. every row gets its text; drop the old notes that said "simplified"
+for (const c of C) {
+  const f = FN.get(c.id);
+  if (!f) throw new Error("no function text for " + c.id);
+  Object.assign(c, f);
+  const old = OLD.controls.find((o) => o.id === c.id);
+  if (old && old.note_ar && !/مبسّط|لا يولّد/.test(old.note_ar)) c.note_ar = old.note_ar;
+}
+{ const e = C.find((c) => c.id === "elt"); if (e.note_ar) e.note_ar = e.note_ar.replace(/ARM/g, "AUTO"); }
+
+// drives: the system value an encoder or a key changes (its own state_key holds its position, its click count or its press count)
+const DRIVES = { nav_outer: "radio.nav_stby", nav_inner: "radio.nav_stby", nav_ff: "radio.nav_active", com_outer: "radio.com_stby", com_inner: "radio.com_stby", com_ff: "radio.com_active",
+  baro: "nav.baro_inhg", crs: "nav.crs_deg", hdg: "ap.hdg_bug_deg", alt_sel: "ap.alt_sel_ft", alt_sel_outer: "ap.alt_sel_ft", sb_alt_baro: "nav.sb_baro_inhg", gi275_knob: "nav.gi275_baro_inhg",
+  afcs_ap: "ap.on", afcs_fd: "ap.fd", afcs_alt: "ap.vmode", afcs_vs: "ap.vmode", afcs_hdg_mode: "ap.lmode", afcs_up: "ap.vs_fpm", afcs_dn: "ap.vs_fpm", ap_disc: "ap.on",
+  ptt: "radio.tx", ptt_left: "radio.tx", hand_mic: "radio.tx", aud_com1: "audio.mic", aud_com2: "audio.mic", display_backup: "disp.reversion", cb_alt_field: "elec.alt_online",
+  met_trim_a: "ctl.trim", met_trim_b: "ctl.trim" };
+for (const c of C) { const d = DRIVES[c.id] || (c.twin && DRIVES[c.twin]) || (c.id.startsWith("pfd_") && DRIVES[c.id.slice(4)]); if (d) c.drives = d; }
+for (const c of C) if (c.type === "momentary" && !["aud_com1", "aud_com2"].includes(c.id)) { c.positions = ["", "PRESS"]; c.default = 0; c.counter = true; }
+
+// ================================================================= checks
+const ids = C.map((c) => c.id); if (new Set(ids).size !== ids.length) throw new Error("duplicate id " + ids.filter((x, i) => ids.indexOf(x) !== i));
+for (const o of OLD.controls) if (!ids.includes(o.id) && !/^cb_(ess|avn1|avn2|bus1|bus2|xfeed)_\d$/.test(o.id)) throw new Error("dropped " + o.id);
+const tokRe = /\{\{v:([a-z0-9_.]+)(?:\[(\d+)\])?\}\}/g;
+for (const c of C) for (const t of [c.fn_ar, c.fn_en, c.confirm_why || ""]) {
+  for (const [, id, i] of t.matchAll(tokRe)) { const v = vById.get(id); if (!v) throw new Error(`${c.id}: no data row ${id}`); if (i != null && !(Array.isArray(v.value) && v.value[+i] != null)) throw new Error(`${c.id}: ${id}[${i}]`); }
+  const bare = t.replace(tokRe, "").replace(/\b(COM|NAV|GPS|BUS|COMM|BATT|DME|ADF|AVN|MFD|PFD|BUS) ?[12]\b/g, "").replace(/\b(GDU|GFC|GMA|GIA|GTX|GI) ?\d+\w*/g, "").replace(/p\.\S+|PDF \d+/g, "").match(/\d+(\.\d+)?/g);
+  if (bare && /simplified|مبسّط/.test(t)) throw new Error(c.id + " still says simplified");
+}
+const numsLeft = C.filter((c) => /(?<![\w.])\d{2,}(?![\w])/.test((c.fn_ar + " " + c.fn_en).replace(tokRe, "").replace(/\b(19|20)\d\d\b/g, "")) && !/^(softkey|mfd_softkey)_/.test(c.id)).map((c) => c.id + ": " + (c.fn_ar + " | " + c.fn_en).replace(tokRe, "").match(/(?<![\w.])\d{2,}(?![\w])/g).join(","));
+
+const doc = {
+  notice: OLD.notice,
+  about: "سطر لكل عنصر في قمرة سيسنا 172S (لوحة G1000 بشاشتين): اسمه، نوعه، مواقفه، مفتاح حالته في sim/systems.js (المفاتيح fms./pfd./mfd./xpdr./radio./audio./ap. وnav.baro وnav.crs وdisp.backup تمر إلى sim/avionics.js)، شكل رسمه ثلاثي الأبعاد، وضع الكاميرا الذي يُرى منه، والنقطة المقابلة في content/c172/cockpit.json (hotspot). الإحداثيات at = [x المنتصف، y المنتصف، العرض، الارتفاع] بوحدات لوحة القمرة المسطّحة (1600×900، site/v2/cockpit/embed.js) فيبقى الترتيب والشكل كما هما. fn_ar/fn_en = وظيفته الحقيقية بكلماتنا، src = مصدرها، confirmed:false = المصدر لا يذكرها فطُبّقت أقرب وظيفة منطقية (confirm_why). الأرقام داخل النص رموز {{v:id}} من data/c172s-training-values.json. unit = الجهاز الذي يجب أن تصله الكهرباء ليعمل العنصر، twin = نظيره في الحافة الأخرى، loads = ما يغذيه القاطع. added = لم يكن مرسوماً وأُضيف في مكانه المنطقي",
+  types: OLD.types,
+  cameras: OLD.cameras,
+  groups: { ...OLD.groups, pfd_left: "مقابض يسار الـPFD", mfd_right: "مقابض ومفاتيح يمين الـMFD", mfd_softkeys: "المفاتيح الوظيفية أسفل الـMFD", wheel_left: "مفاتيح مقود الطيار", wheel_right: "مفاتيح المقود الأيمن" },
+  cb_rows: cbRows,
+  controls: C,
+};
+const line = (o) => "    " + JSON.stringify(o);
+const txt = "{\n" + ["notice", "about", "types", "cameras", "groups", "cb_rows"].map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(doc[k])},`).join("\n") + '\n  "controls": [\n' + C.map(line).join(",\n") + "\n  ]\n}\n";
+JSON.parse(txt);
+fs.writeFileSync(OUT, txt);
+console.log(C.length, "controls;", C.filter((c) => c.type !== "display").length, "operable;", C.filter((c) => c.confirmed === false).length, "need confirmation:", C.filter((c) => c.confirmed === false).map((c) => c.id).join(" "));
+console.log("added:", C.filter((c) => c.added).length, "| breakers:", C.filter((c) => c.group === "breakers").length, "| last cb x:", C.filter((c) => c.group === "breakers").at(-1).at[0]);
+if (numsLeft.length) console.log("numbers left in texts (check):\n  " + numsLeft.join("\n  "));

@@ -33,13 +33,22 @@
 //   A switch always MOVES (sys.sw changes) even when nothing gets power.
 // - Radio frequencies are kept in kHz integers. Inner knob wraps inside the MHz (no carry), outer
 //   wraps inside the band (sys.com_range_mhz, sys.nav_range_mhz).
+// - Knob pushes (docs/flight-contract.md, Phase 3b "Knob pushes"): press() on a control with
+//   positions.push counts the push in sw[stateKey + PUSH] and holds held[stateKey] until release();
+//   the systems act on the pushes they own (HDG sync), the avionics read the count.
+// - Key feedback: every momentary key that is pressed lights its lamp for FLASH_S (while its unit
+//   has power), whatever the key does.
 
 import { createRng } from "./rng.js";
 import { createEngine } from "./engine.js";
 
 const SUBSTEP = 1 / 120;     // the fixed step; larger dt is split into steps of at most this
-const FLASH_S = 0.3;         // UI: a simplified key lights this long after a press
+const FLASH_S = 0.3;         // UI: a pressed key's lamp lights this long (press feedback)
 const MAX_EVENTS = 256;      // events kept when nobody drains them
+export const PUSH = ".push"; // sw[stateKey + PUSH]: how many times a knob with positions.push was pushed
+
+// positions.push of a knob (encoders and continuous knobs alike), or null; an array of detents has none
+const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
 
 export const FAILURES = [
   "vacuum", "alternator", "alt_field_trip", "mag_left_rough", "mag_right_rough", "engine",
@@ -121,6 +130,10 @@ export function createSystems(P, opts = {}) {
   const [altRpm0, altRpm1] = v("sys.alt_rpm");
   const ovRamp = v("sys.overvolt_ramp_vps");
   const ovTrip = v("sys.overvolt_trip_s");
+  const ovExtraMax = v("sys.ov_extra_max_v");
+  const starterMinFrac = v("sys.starter_min_frac");
+  const starterVMax = v("sys.starter_volt_ratio_max");
+  const starterMinV = v("sys.starter_min_v");
   const L = {
     ess: v("sys.load_ess_a"), avn1: v("sys.load_avn1_a"), avn2: v("sys.load_avn2_a"),
     ap: v("sys.load_ap_a"), tx: v("sys.load_tx_a"), beacon: v("sys.load_beacon_a"),
@@ -161,6 +174,7 @@ export function createSystems(P, opts = {}) {
   const sw = {};
   for (const c of ctlRows) {
     if (c.state_key && !(c.state_key in sw)) sw[c.state_key] = deep(c.default === undefined ? null : c.default);
+    if (c.state_key && pushOf(c)) sw[c.state_key + PUSH] = 0;
   }
   const kHz = (mhz) => Math.round(mhz * 1000);
   const [comA, comS] = v("sys.com_default_mhz");
@@ -177,8 +191,8 @@ export function createSystems(P, opts = {}) {
     fuelL: perTank, fuelR: perTank, lineGal: lineFull, lowL: 0, lowR: 0,
     flaps: 0, flapsMoving: false,
     radio: { com: [kHz(comA), kHz(comS)], nav: [kHz(navA), kHz(navS)] },
-    nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: 360 },
-    ap: { on: false, fd: false, lmode: "ROL", vmode: "PIT", hdg: 360, altSel: 0, vs: 0, altHold: 0, pitchRef: 0 },
+    nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: v("sys.crs_default_deg") },
+    ap: { on: false, fd: false, lmode: "ROL", vmode: "PIT", hdg: v("sys.hdg_bug_default_deg"), altSel: 0, vs: 0, altHold: 0, pitchRef: 0 },
     fail: Object.fromEntries(FAILURES.map((f) => [f, false])),
     flash: {},
     ptTimer: 0,
@@ -278,7 +292,7 @@ export function createSystems(P, opts = {}) {
     }
 
     // Alternator failure: regulator runaway.
-    if (F.alternator) S.vRegExtra = Math.min(S.vRegExtra + ovRamp * dt, 8);
+    if (F.alternator) S.vRegExtra = Math.min(S.vRegExtra + ovRamp * dt, ovExtraMax);
     else S.vRegExtra = 0;
 
     // --- electrical ---
@@ -305,7 +319,7 @@ export function createSystems(P, opts = {}) {
     if (isOn("fuel.pump")) base += L.pump;
     if (S.flapsMoving) base += L.flaps;
     if (S.sw["elec.outlet"] === "PLUGGED") base += L.outlet;
-    if (starterOn) base += L.starter * clamp(1 - rpm / starterFree, 0.1, 1);
+    if (starterOn) base += L.starter * clamp(1 - rpm / starterFree, starterMinFrac, 1);
     if (!batConn && !altOn) base = 0;
 
     const stbySw = S.sw["elec.stby"];
@@ -384,7 +398,7 @@ export function createSystems(P, opts = {}) {
       audio: avn1Pow,
       ap: avn2Pow,
       flapsMotor: mainPow,
-      starter: starterOn && mainV > 1,
+      starter: starterOn && mainV > starterMinV,
       fuelPump: isOn("fuel.pump") && mainPow,
       lights: {
         beacon: isOn("lights.beacon") && mainPow, land: isOn("lights.land") && mainPow,
@@ -402,7 +416,7 @@ export function createSystems(P, opts = {}) {
     const supply = S.sw["fuel.shutoff"] === "ON" && tankOk;
     const evs = E.step(S.eng, {
       throttle: S.sw["eng.throttle"], mixture: S.sw["eng.mixture"], mags: S.sw["eng.mags"],
-      starter: pw.starter ? clamp(mainV / battNomV, 0, 1.2) : 0,
+      starter: pw.starter ? clamp(mainV / battNomV, 0, starterVMax) : 0,
       supply, auxPump: pw.fuelPump, lineFuel: S.lineGal > 0, edpFail: F.eng_pump,
       failEngine: F.engine, roughL: F.mag_left_rough, roughR: F.mag_right_rough,
       tas_ms: env.tas_ms, rho: env.rho, oat_c: env.oat_c, rnd: dt > 0 ? rng.next : null,
@@ -500,7 +514,8 @@ export function createSystems(P, opts = {}) {
     if (k.startsWith("ap.")) return pw.ap;
     if (k.startsWith("audio.")) return pw.audio;
     if (k.startsWith("pfd.") || k.startsWith("fms.")) return pw.pfd;
-    if (k.startsWith("radio.")) return pw.radios;
+    if (k.startsWith("mfd.")) return pw.mfd;
+    if (k.startsWith("radio.") || k.startsWith("xpdr.")) return pw.radios;
     return true;
   }
   function writeOut() {
@@ -581,7 +596,7 @@ export function createSystems(P, opts = {}) {
       case "nav.crs": if (pw.pfd) S.nav.crs = 1 + mod(S.nav.crs - 1 + clicks, 360); break;
       case "ap.hdg_bug": if (pw.pfd) S.ap.hdg = 1 + mod(S.ap.hdg - 1 + clicks, 360); break;
       case "ap.alt_sel": if (pw.pfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelStep, altSelLo, altSelHi); break;
-      default: break; // simplified encoders (FMS): the count moves, nothing else
+      default: break; // the other encoders (FMS): their count moves; the avionics act on it
     }
   }
 
@@ -626,7 +641,7 @@ export function createSystems(P, opts = {}) {
         else {
           fdOn();
           S.ap.vmode = "ALT";
-          S.ap.altHold = Math.round((Number(env.alt_ft) || 0) / altStep) * altStep;
+          S.ap.altHold = clamp(Math.round((Number(env.alt_ft) || 0) / altStep) * altStep, altSelLo, altSelHi);
         }
         break;
       case "ap.key_vs":
@@ -643,7 +658,7 @@ export function createSystems(P, opts = {}) {
         if (!pw.ap || !S.ap.fd) break;
         const sgn = k === "ap.key_up" ? 1 : -1;
         if (S.ap.vmode === "VS") S.ap.vs = clamp(S.ap.vs + sgn * vsStep, -vsMax, vsMax);
-        else if (S.ap.vmode === "ALT") S.ap.altHold += sgn * altStep;
+        else if (S.ap.vmode === "ALT") S.ap.altHold = clamp(S.ap.altHold + sgn * altStep, altSelLo, altSelHi);
         else S.ap.pitchRef = clamp(Math.round((S.ap.pitchRef + sgn * pitchStep) * 1000) / 1000, pitchLo, pitchHi);
         break;
       }
@@ -681,24 +696,41 @@ export function createSystems(P, opts = {}) {
     return S.sw[k];
   }
 
+  // Key feedback: the pressed key's lamp lights for FLASH_S (lampsNow shows it while its unit has power).
+  // Given a state key shared by several keys, all of them light (which one was pressed is not known).
+  function flashKeys(rows) {
+    for (const row of rows) S.flash[row.id] = FLASH_S;
+  }
+
+  // press(key): a momentary key (its counter +1, held until release), a select key (its value), or the
+  // push of a knob with positions.push (sw[k + PUSH] +1, held until release). Returns sw[k].
   function press(key) {
     const k = resolve(key);
-    const c = ctlById.get(key) && ctlById.get(key).state_key === k ? ctlById.get(key) : ctl(k);
-    if (c.value !== undefined && !c.counter) return set(k, c.value);
-    const pos = c.positions;
-    if (pos && pos.encoder) {
-      if (pos.push) { onPress(k); refresh(); }
+    const own = ctlById.get(key) && ctlById.get(key).state_key === k ? ctlById.get(key) : null;
+    const c = own || ctl(k);
+    if (c.value !== undefined && !c.counter) {
+      flashKeys([c]);
+      return set(k, c.value);
+    }
+    if (pushOf(c)) {
+      S.sw[k + PUSH] = (Number(S.sw[k + PUSH]) || 0) + 1;
+      S.held[k] = true;
+      onPress(k);
+      refresh();
       return S.sw[k];
     }
+    const pos = c.positions;
+    if (pos && pos.encoder) return S.sw[k];   // an encoder without a push: nothing to press
     if (!c.counter) throw new Error(`systems: ${k} is not a key`);
     S.sw[k] = (Number(S.sw[k]) || 0) + 1;
     S.held[k] = true;
     onPress(k);
-    for (const row of ctlByKey.get(k)) if (row.simplified) S.flash[row.id] = FLASH_S;
+    flashKeys(own ? [own] : ctlByKey.get(k).filter((row) => row.counter));
     refresh();
     return S.sw[k];
   }
 
+  // release(key): ends a press or a knob push (held cleared); a spring position returns to momentary_to.
   function release(key) {
     const k = resolve(key);
     const c = ctl(k);
@@ -742,11 +774,15 @@ export function createSystems(P, opts = {}) {
     S.rng = rng.state();
     return deep(S);
   }
+  // restore(obj): the state of serialize(), possibly from the other panel variant (the page keeps the
+  // switches when the variant changes); the derived values (buses, vacuum, annunciations, ...) are
+  // recomputed at once for this variant, so the first frame after it is already right.
   function restore(obj) {
     S = deep(obj);
     rng.setState(S.rng);
-    if (!S.d) substep(0);
-    writeOut();
+    S.variant = variant;
+    for (const c of ctlRows) if (c.state_key && pushOf(c) && !(c.state_key + PUSH in S.sw)) S.sw[c.state_key + PUSH] = 0;
+    refresh();
   }
   function drainEvents() {
     return events.splice(0, events.length);

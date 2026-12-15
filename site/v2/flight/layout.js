@@ -170,25 +170,60 @@ export function createLayout(P, controls, opts = {}) {
 
   // ---- camera presets ----
   // eye: fixed at ck.eye, looking at the PFD. The others frame the elements whose `camera` is that preset, seen from the eye's side.
-  // fov = vertical field of view in degrees [landscape, portrait]; minPx = CSS px per panel unit below which the rig zooms in on
-  // `focus` instead of fitting everything (labels stay readable on a phone); yaw/pitch = head-look limits in degrees, relative to
-  // the preset's own direction (the rig also keeps the pitch within ±85°);
-  // hideYokes = the yokes stand between this view and the panel (the rig asks the cockpit to hide them).
-  const FOCUS = { pfd: ["pfd"], panel: ["mfd", "afcs_ap", "aud_com1"], switches: ["master_alt", "master_bat", "stby_batt", "avn_bus1", "avn_bus2", "ignition"], pedestal: ["throttle", "mixture", "flaps", "trim"], fuel: ["fuel_selector", "fuel_shutoff"] };
+  // fov = vertical field of view in degrees [landscape, portrait] (a portrait fit keeps a wider one, so the camera stays in the
+  // cabin when it backs off to fit the width); yaw/pitch = head-look limits in degrees, relative to the preset's own direction
+  // (the rig also keeps the pitch within ±85°); hideYokes = the yokes stand between this view and the panel (the rig asks the
+  // cockpit to hide them): every fit preset but one that holds a yoke or a key mounted on one.
+  // els = [{ id, pts }] its elements (every copy's corners), so the rig can fit them or split them on a narrow screen; spacing = the
+  // first decile (SPACING_Q) of the distances (metres) from each operable element to the nearest other operable element of the
+  // preset that a tap must tell apart from it: not one of its own designated group (a group opens one sheet for all), not a
+  // display, and not one that holds it or sits on it (a knob on a display, a key on a wheel). camera.js splits a preset where
+  // fitting it whole makes that spacing smaller than a 44 px target. Data-driven: positions, "camera", "group" and "type".
+  // "yoke": a near view of the wheels, derived from the eye's own elements (camera "eye", not on the floor: the wheels, the keys
+  // mounted on them, the hand microphone) unless the data declares a "yoke" camera itself; `of` = the preset it comes from.
+  const centre = (c, i) => frame(c, i).p;
+  const holds = (a, b, ia, ib) => {   // element copy a contains the centre of element copy b (in the flat drawing, or on a yoke)
+    if (a.art === "yoke") { const m = mountOf(b); return !!m && m.yoke === ia; }
+    const ra = rect(a, ia), rb = rect(b, ib); return !!(ra && rb && a.art !== "pedals" && b.art !== "pedals" && Math.abs(rb[0] - ra[0]) <= ra[2] / 2 && Math.abs(rb[1] - ra[1]) <= ra[3] / 2);
+  };
+  const SPACING_Q = 0.1;   // UI: the share of a preset's controls allowed closer than a tap target before it is split
+  function spacingOf(els) {
+    const inst = els.filter((c) => c.type !== "display").flatMap((c) => Array.from({ length: copies(c) }, (_, i) => ({ c, i, p: centre(c, i) })));
+    const d = [];
+    for (const a of inst) {
+      let best = Infinity;
+      for (const b of inst) {
+        if (b.c === a.c || (a.c.group && b.c.group === a.c.group) || holds(a.c, b.c, a.i, b.i) || holds(b.c, a.c, b.i, a.i)) continue;
+        best = Math.min(best, len(sub(a.p, b.p)));
+      }
+      if (Number.isFinite(best)) d.push(best);
+    }
+    if (!d.length) return 0;
+    d.sort((x, y) => x - y);
+    return d[Math.min(d.length - 1, Math.floor(SPACING_Q * d.length))];
+  }
+  function fitPreset(name, els, extra = {}) {
+    const list = els.map((c) => ({ id: c.id, pts: Array.from({ length: copies(c) }, (_, i) => corners(c, i)).flat() })).filter((e) => e.pts.length);
+    const pts = list.flatMap((e) => e.pts);
+    if (!pts.length) return null;
+    const cen = mul(pts.reduce(add, [0, 0, 0]), 1 / pts.length);
+    const nAvg = norm(els.map((c) => frame(c).n).reduce(add, [0, 0, 0]));
+    const dir = norm(add(mul(norm(sub(eye, cen)), 0.65), mul(nAvg, 0.35)));
+    const yokes = els.some((c) => c.art === "yoke" || mountOf(c));
+    return { name, type: "fit", target: cen, dir, points: pts, els: list, spacing: spacingOf(els), ids: list.map((e) => e.id), fov: [40, 55], yaw: [-45, 45], pitch: [-40, 40], margin: 0.06, hideYokes: !yokes, ...extra };
+  }
   function presets() {
     const out = {}, pfd = byId.get("pfd"), pfdC = pfd ? frame(pfd).p : [eye[0], top - 0.15, 0];
     out.eye = { name: "eye", type: "eye", pos: eye.slice(), target: pfdC, fov: [55, 72], yaw: [-100, 100], pitch: [-50, 60], hideYokes: false };
     const names = [...new Set(rows.map((c) => c.camera).filter((n) => n && n !== "eye"))];
     for (const name of names) {
-      const els = rows.filter((c) => c.camera === name && inVariant(c));
-      const pts = els.flatMap((c) => Array.from({ length: copies(c) }, (_, i) => corners(c, i))).flat();
-      if (!pts.length) continue;
-      const fids = (FOCUS[name] || []).filter((id) => byId.has(id) && inVariant(byId.get(id)));
-      const focus = (fids.length ? fids.map((id) => byId.get(id)) : els).flatMap((c) => corners(c, 0));
-      const cen = mul(pts.reduce(add, [0, 0, 0]), 1 / pts.length);
-      const nAvg = norm(els.map((c) => frame(c).n).reduce(add, [0, 0, 0]));
-      const dir = norm(add(mul(norm(sub(eye, cen)), 0.65), mul(nAvg, 0.35)));
-      out[name] = { name, type: "fit", target: cen, dir, points: pts, focus, ids: els.map((c) => c.id), fov: [40, 40], minPx: 0.8, yaw: [-45, 45], pitch: [-40, 40], margin: 0.06, hideYokes: true };
+      const p = fitPreset(name, rows.filter((c) => c.camera === name && inVariant(c)));
+      if (p) out[name] = p;
+    }
+    if (!out.yoke) {
+      const near = rows.filter((c) => c.camera === "eye" && c.at && !c.floor && c.art !== "pedals" && inVariant(c));
+      const p = near.some((c) => c.art === "yoke") ? fitPreset("yoke", near, { of: "eye" }) : null;
+      if (p) out.yoke = p;
     }
     return out;
   }

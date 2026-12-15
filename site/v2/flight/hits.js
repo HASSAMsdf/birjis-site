@@ -1,6 +1,7 @@
 // Transparent HTML tap targets over the live 3D cockpit (docs/flight-contract.md, "Interaction").
 //
 // createHits(layer, { controls, onActivate(id, ev), onGroup(groupId, ids, ev), ... }) -> { layout(rects), destroy(), buttons() }
+//   onGroup gets the designated group's id, or "near" for an ad hoc group (see planTargets)
 //   layer     an element laid exactly over the canvas. It gets pointer-events:none and dir="ltr" (the cockpit is never mirrored);
 //             every target is a <button> inside it with pointer-events:auto.
 //   controls  data/cockpit-controls.json (the whole object: its "groups" names label the group targets) or its controls array.
@@ -14,14 +15,26 @@
 //   not start from a knob. Without it every pointer event bubbles to the layer's ancestors (the camera rig can listen there).
 //   A press that moves more than DRAG_PX before it is released is a drag, not a tap: it activates nothing.
 //
-// planTargets(rects, controls, min = 44, view) -> [{ kind: "one"|"group", ids, x, y, w, h, z, group?, whole? }]  (pure, no DOM)
-//   - every element's target is its projected rect grown around its centre to at least min x min;
-//   - elements of one "group" whose targets overlap, or whose centres are less than min apart, are merged (repeatedly, so a chain
-//     merges whole) into ONE group target that covers them; `whole` is true when it holds every visible member of the group;
-//   - elements without a group keep their own target even where it overlaps another: the list is sorted largest first, and `z`
-//     (0 = bottom) stacks a smaller target above a bigger one, so the smaller element wins its own area;
-//   - hidden elements (visible false, or wholly outside `view` = { w, h }) get none; with `view` a target is moved inside it.
-// No three.js here: the cockpit owns the projection.
+// planTargets(rects, controls, min = 44, view) -> [{ kind: "one"|"group", ids, x, y, w, h, boxes, z, group?, whole?, groups?, home? }]
+//   (pure)
+//   - every element's box is its projected rect grown around its centre to at least min x min (moved inside `view`);
+//   - elements of one "group" whose boxes overlap, or whose centres are less than min apart, are merged (repeatedly, so a chain
+//     merges whole) into ONE box: the members' rects grown by the fingertip (min/4) and then to min x min; `whole` is true when it
+//     holds every visible member. Every other element keeps its own box. That box is the element's "home";
+//   - the fingertip: a box "reaches" a point that it covers or that lies within min/4 (11 px) of it (`reaches`). A tap up to 11 px
+//     off an element's centre must still reach that element (two halves of a split rocker, centres 29 px apart, would steal each
+//     other's slightly-off taps; two 44 px buttons side by side, centres 44 px apart, do not);
+//   - stacking (`z`, 0 = bottom): a box sits above every box that reaches one of its own members' centres; where two boxes reach
+//     each other's (a cycle), the bigger one goes below (a knob on a display, a key on the wheel stay above them);
+//   - listing, local only: a box also lists every element below it whose centre it reaches (an element whose home it shadows).
+//     Nothing is merged or chained beyond that, so a crowded row lists each key's neighbours, never the whole row. A box that lists
+//     elements of another group (or of none) is an ad hoc group target: group "near", `home` = its own elements, `groups` = the
+//     designated groups it lists whole (they name it), the rest named one by one. So a tap at (or within 11 px of) the visual
+//     centre of any element lands on that element's own button or on a button that lists it, never on a neighbour's alone;
+//   - x, y, w, h = the target's box; `boxes` = [that box with its z] (one button each); `z` = the box's stacking; `home` = the
+//     elements whose home this box is (ids = home, then what it lists);
+//   - hidden elements (visible false, or wholly outside `view` = { w, h }) get none.
+// Generic: it reads only the rects and each row's "group". No three.js here: the cockpit owns the projection.
 
 export const MIN_TARGET = 44;
 export const DRAG_PX = 10;
@@ -66,52 +79,111 @@ function onScreen(r, view) {
   const w = Math.min(r.x + r.w, view.w) - Math.max(r.x, 0), h = Math.min(r.y + r.h, view.h) - Math.max(r.y, 0);
   return w >= 0 && h >= 0 && w >= Math.min(4, r.w) && h >= Math.min(4, r.h);
 }
-// two targets that cannot both be tapped: they overlap, or their centres are closer than min
+// two targets that cannot both be tapped: they overlap, or their centres are closer than min (the merge rule inside a group)
 export function conflict(a, b, min = MIN_TARGET) {
   return overlaps(a, b) || Math.hypot(cx(a) - cx(b), cy(a) - cy(b)) < min;
 }
+const contains = (b, p) => p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h;
+// distance from point p to box b (0 inside)
+export const distToBox = (b, p) => Math.hypot(Math.max(b.x - p.x, 0, p.x - b.x - b.w), Math.max(b.y - p.y, 0, p.y - b.y - b.h));
+// Does box b take a tap meant for point p? It does when it covers p, or when p lies within the fingertip (min/4) of it: a tap up to
+// min/4 off an element's centre still has to reach that element, so a box that comes that close to a centre is stacked under it
+// or lists it (planTargets).
+export const fingerOf = (min = MIN_TARGET) => min / 4;
+export const reaches = (b, p, min = MIN_TARGET) => contains(b, p) || distToBox(b, p) < fingerOf(min);
 
 export function planTargets(rects, controls, min = MIN_TARGET, view = null) {
   const byId = new Map(controlRows(controls).map((c) => [c.id, c]));
   const v = view && view.w > 0 && view.h > 0 ? view : null;
+  const f = fingerOf(min);
   const items = [];
   (Array.isArray(rects) ? rects : []).forEach((r, order) => {
     if (!r || r.id == null || r.visible === false || !finite(r) || !onScreen(r, v)) return;
     const c = byId.get(r.id);
-    items.push({ id: r.id, group: (c && c.group) || null, box: fit(grow(r, min), v, min), order });
+    items.push({ id: r.id, group: (c && c.group) || null, r, box: fit(grow(r, min), v, min), c: { x: r.x + r.w / 2, y: r.y + r.h / 2 }, order });
   });
-  const out = [];
+  const visibleOf = new Map();   // designated group -> its visible element ids
+  for (const it of items) if (it.group) { if (!visibleOf.has(it.group)) visibleOf.set(it.group, new Set()); visibleOf.get(it.group).add(it.id); }
+  // 1. homes: inside each designated group, merge on conflict (a chain merges whole) into one box; every other element alone
+  const cls = [];   // clusters: { members, box, order }
   const byGroup = new Map();
   for (const it of items) {
-    if (!it.group) { out.push({ kind: "one", ids: [it.id], ...it.box, order: it.order }); continue; }
+    if (!it.group) { cls.push({ members: [it], box: it.box, order: it.order }); continue; }
     if (!byGroup.has(it.group)) byGroup.set(it.group, []);
     byGroup.get(it.group).push(it);
   }
-  for (const [group, list] of byGroup) {
-    const cl = list.map((it) => ({ members: [it], box: it.box }));
+  for (const list of byGroup.values()) {
+    const cl = list.map((it) => ({ members: [it], box: it.box, order: it.order }));
     for (let merged = true; merged; ) {
       merged = false;
       outer: for (let i = 0; i < cl.length; i++) {
         for (let j = i + 1; j < cl.length; j++) {
           if (!conflict(cl[i].box, cl[j].box, min)) continue;
           cl[i].members.push(...cl[j].members);
-          cl[i].box = union(cl[i].box, cl[j].box);
+          cl[i].box = fit(union(cl[i].box, cl[j].box), v, min);
+          cl[i].order = Math.min(cl[i].order, cl[j].order);
           cl.splice(j, 1);
           merged = true;
           break outer;
         }
       }
     }
-    const visible = new Set(list.map((it) => it.id)).size;
-    for (const k of cl) {
-      const ids = [...new Set(k.members.sort((a, b) => a.order - b.order).map((m) => m.id))];
-      const order = k.members[0].order;
-      if (k.members.length === 1) out.push({ kind: "one", ids, ...k.box, order });
-      else out.push({ kind: "group", ids, group, whole: ids.length === visible, ...fit(k.box, v, min), order });
+    for (const k of cl) if (k.members.length > 1) {   // the merged box: the members' rects and a fingertip round them
+      const u = k.members.map((m) => m.r).reduce((a, b) => union(a, b));
+      k.box = fit(grow({ x: u.x - f, y: u.y - f, w: u.w + 2 * f, h: u.h + 2 * f }, min), v, min);
     }
+    cls.push(...cl);
   }
-  out.sort((a, b) => area(b) - area(a) || a.order - b.order);
-  return out.map((t, z) => { const { order, ...rest } = t; return { ...rest, z }; });
+  // 2. stacking: a box must sit above every box that reaches (covers, or comes within the fingertip of) one of its members' centres
+  const n = cls.length;
+  const near = (b, p) => reaches(b, p, min);
+  const must = cls.map(() => new Set());   // must[i] = the boxes i has to be above (bottom-up: place a box once those are placed,
+                                           // the biggest first; on a cycle the biggest that is left)
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j && cls[i].members.some((m) => near(cls[j].box, m.c))) must[i].add(j);
+  const z = new Array(n).fill(-1), left = new Set(cls.map((_, i) => i));
+  const bigger = (a, b) => area(cls[a].box) > area(cls[b].box) || (area(cls[a].box) === area(cls[b].box) && cls[a].order < cls[b].order);
+  for (let k = 0; k < n; k++) {
+    let pick = -1;
+    for (const i of left) if ([...must[i]].every((j) => !left.has(j)) && (pick < 0 || bigger(i, pick))) pick = i;
+    if (pick < 0) for (const i of left) if (pick < 0 || bigger(i, pick)) pick = i;
+    z[pick] = k; left.delete(pick);
+  }
+  // 3. listing: a box lists every element below it whose centre it reaches
+  const out = cls.map((k, i) => {
+    const own = k.members.slice().sort((a, b) => a.order - b.order);
+    const ownIds = new Set(own.map((m) => m.id));
+    const extra = [];
+    for (let j = 0; j < n; j++) {
+      if (j === i || z[j] > z[i]) continue;
+      for (const m of cls[j].members) if (!ownIds.has(m.id) && !extra.some((e) => e.id === m.id) && near(k.box, m.c)) extra.push(m);
+    }
+    extra.sort((a, b) => a.order - b.order);
+    const members = [...own, ...extra];
+    const ids = [...new Set(members.map((m) => m.id))];
+    const b = { ...k.box, z: z[i] };
+    const base = { x: b.x, y: b.y, w: b.w, h: b.h, boxes: [b], z: z[i], home: [...ownIds] };
+    if (ids.length === 1) return { kind: "one", ids, ...base };
+    const gs = [...new Set(members.map((m) => m.group))];
+    if (gs.length === 1 && gs[0]) return { kind: "group", ids, group: gs[0], whole: ids.length === visibleOf.get(gs[0]).size, ...base };
+    const has = new Set(ids);
+    const groups = gs.filter((g) => g && visibleOf.get(g).size > 1 && [...visibleOf.get(g)].every((id) => has.has(id)));
+    return { kind: "group", ids, group: "near", whole: false, groups, ...base };
+  });
+  return out.sort((a, b) => a.z - b.z);
+}
+
+// The accessible name of a target (pure): an element's Arabic name; a designated group's name (with its members when it is not
+// whole); an ad hoc "near" group: the designated groups it holds whole by their names, the other elements by theirs.
+export function targetLabel(t, byId, GROUPS = {}) {
+  const nameOf = (id) => (byId.get(id) && byId.get(id).name_ar) || String(id);
+  if (t.kind === "one") return nameOf(t.ids[0]);
+  if (t.group === "near") {
+    const whole = (t.groups || []).filter((g) => GROUPS[g]);
+    const inWhole = new Set(t.ids.filter((id) => byId.get(id) && whole.includes(byId.get(id).group)));
+    return [...whole.map((g) => GROUPS[g]), ...t.ids.filter((id) => !inWhole.has(id)).map(nameOf)].join("، ");
+  }
+  const g = GROUPS[t.group] || String(t.group);
+  return t.whole ? g : `${g}: ${t.ids.map(nameOf).join("، ")}`;
 }
 
 // ---------------------------------------------------------------- DOM part (browser only)
@@ -140,12 +212,7 @@ export function createHits(layer, opts = {}) {
   const recs = new Map();   // key -> { el, t, label }
   let dead = false;
 
-  const nameOf = (id) => (byId.get(id) && byId.get(id).name_ar) || String(id);
-  function labelOf(t) {
-    if (t.kind === "one") return nameOf(t.ids[0]);
-    const g = GROUPS[t.group] || String(t.group);
-    return t.whole ? g : `${g}: ${t.ids.map(nameOf).join("، ")}`;
-  }
+  const labelOf = (t) => targetLabel(t, byId, GROUPS);
   const isKnob = (t) => t.kind === "one" && byId.get(t.ids[0]) && byId.get(t.ids[0]).type === "knob";
 
   function make(rec) {
@@ -200,16 +267,18 @@ export function createHits(layer, opts = {}) {
   }
 
   function place(rec) {
-    const { el, t } = rec;
+    const { el, t } = rec, b = rec.box || t;
     el.dataset.kind = t.kind;
     el.dataset.ids = t.ids.join(" ");
+    el.dataset.home = (t.home || t.ids).join(" ");
     if (t.group) el.dataset.group = t.group; else delete el.dataset.group;
     if (el.getAttribute("aria-label") !== rec.label) el.setAttribute("aria-label", rec.label);
+    if (rec.part) { el.tabIndex = -1; el.setAttribute("aria-hidden", "true"); } else { el.removeAttribute("tabindex"); el.removeAttribute("aria-hidden"); }
     const s = el.style;
-    s.transform = `translate(${t.x.toFixed(1)}px,${t.y.toFixed(1)}px)`;
-    s.width = `${t.w.toFixed(1)}px`;
-    s.height = `${t.h.toFixed(1)}px`;
-    s.zIndex = String(t.z + 1);
+    s.transform = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px)`;
+    s.width = `${b.w.toFixed(1)}px`;
+    s.height = `${b.h.toFixed(1)}px`;
+    s.zIndex = String((Number.isFinite(b.z) ? b.z : t.z) + 1);
   }
 
   function layout(rects) {
@@ -220,18 +289,21 @@ export function createHits(layer, opts = {}) {
     for (const t of plan) {
       const base = `${t.kind}:${t.ids.join(",")}`, n = (seen.get(base) || 0) + 1;   // an element drawn twice (also_at) keeps two buttons
       seen.set(base, n);
-      const key = `${base}#${n}`;
-      keep.add(key);
-      let rec = recs.get(key);
-      if (!rec) { rec = { t, label: "" }; rec.el = make(rec); recs.set(key, rec); layer.append(rec.el); }
-      rec.t = t;
-      rec.label = labelOf(t);
-      place(rec);
+      const boxes = Array.isArray(t.boxes) && t.boxes.length ? t.boxes : [t];
+      boxes.forEach((box, part) => {   // one button per box of the target; the first one is the one the keyboard reaches
+        const key = `${base}#${n}/${part}`;
+        keep.add(key);
+        let rec = recs.get(key);
+        if (!rec) { rec = { t, label: "" }; rec.el = make(rec); recs.set(key, rec); layer.append(rec.el); }
+        rec.t = t; rec.box = box; rec.part = part;
+        rec.label = labelOf(t);
+        place(rec);
+      });
     }
     for (const [key, rec] of recs) if (!keep.has(key)) { rec.el.remove(); recs.delete(key); }
     // keyboard order = reading order of the panel (rows top to bottom, left to right), unless a button here holds the focus
     if (typeof document !== "undefined" && !layer.contains(document.activeElement)) {
-      const want = [...recs.values()].sort((a, b) => Math.round(cy(a.t) / 40) - Math.round(cy(b.t) / 40) || cx(a.t) - cx(b.t)).map((r) => r.el);
+      const want = [...recs.values()].sort((a, b) => Math.round(cy(a.box || a.t) / 40) - Math.round(cy(b.box || b.t) / 40) || cx(a.box || a.t) - cx(b.box || b.t)).map((r) => r.el);
       const now = [...layer.children].filter((c) => c.classList.contains("fl-hit"));
       if (want.some((el, i) => now[i] !== el)) for (const el of want) layer.append(el);
     }
@@ -240,7 +312,8 @@ export function createHits(layer, opts = {}) {
 
   return {
     layout,
-    buttons: () => [...recs.values()].map((r) => ({ kind: r.t.kind, ids: r.t.ids.slice(), group: r.t.group || null, whole: r.t.whole, label: r.label, x: r.t.x, y: r.t.y, w: r.t.w, h: r.t.h, z: r.t.z, el: r.el })),
+    // one entry per button (one per target: planTargets gives each target one box; part > 0 would be a pointer-only extra box)
+    buttons: () => [...recs.values()].map((r) => { const b = r.box || r.t; return { kind: r.t.kind, ids: r.t.ids.slice(), home: (r.t.home || r.t.ids).slice(), group: r.t.group || null, whole: r.t.whole, groups: (r.t.groups || []).slice(), label: r.label, x: b.x, y: b.y, w: b.w, h: b.h, part: r.part || 0, z: r.t.z, el: r.el }; }),
     destroy() {
       if (dead) return;
       dead = true;

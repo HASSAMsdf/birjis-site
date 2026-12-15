@@ -17,8 +17,12 @@
 //   press(id), release(id), turn(id, n), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to handlers.set/press/
 //   release/turn when given, else straight to handlers.sys (sys.set/press/release/turn): a plain input, never a decoration.
 //   With pick(id) the sheet is a chooser (the quiz's group target): one big button per element, that calls pick(id) and closes.
+//   With pick and choices = [{ key, name_ar, name_en? }] its buttons are those choices instead (a whole group as one choice), and
+//   pick gets the chosen key.
 //   The sheet closes on Escape, its close button or a tap outside it, and gives the focus back (Escape and the close button) to
 //   handlers.returnFocus or to what had it before.
+// toast(text | parts, ms?): a short message at the foot of the screen. parts = an array of Arabic strings and { ltr } objects; each
+//   { ltr } (a Latin name such as an annunciation) goes into its own <bdi dir="ltr">. Everything is set as text, never as HTML.
 // feedback(): a short generated click (Web Audio; the AudioContext is made on the first user gesture, no audio file) and
 //   navigator.vibrate?.(10).
 // The pure helpers (esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, ...) need no DOM, so
@@ -379,18 +383,18 @@ export function createUI(opts = {}) {
   function section(c, act, pick, sysOf) {
     const sec = mk("section", "fl-sec");
     sec.dataset.id = c.id;
+    if (pick) {
+      const b = mk("button", "fl-big fl-pick", { type: "button" }), id = c.id;
+      b.innerHTML = `<span>${esc(c.name_ar)}</span>${c.name_en ? `<small dir="ltr" lang="en">${esc(c.name_en)}</small>` : ""}`;
+      b.addEventListener("click", () => { feedback(); const p = pick; closeSheet(); p(id); });
+      sec.append(b);
+      return { el: sec, refresh() {}, cleanup() {} };
+    }
     sec.innerHTML = `<h3 class="fl-sec-t">${esc(c.name_ar)}</h3><p class="fl-state" data-state>${stateHTML(stateOf(c, sysOf()))}</p>`;
     const stateEl = sec.querySelector("[data-state]");
     let sig = "";
     const ends = [], refreshers = [];
     const kind = sheetKind(c), id = c.id, cur = () => { const s = sysOf(); return s && s.sw && c.state_key ? s.sw[c.state_key] : c.default; };
-    if (pick) {
-      const b = mk("button", "fl-big fl-pick", { type: "button" });
-      b.innerHTML = `<span>${esc(c.name_ar)}</span><small dir="ltr" lang="en">${esc(c.name_en)}</small>`;
-      b.addEventListener("click", () => { feedback(); const p = pick; closeSheet(); p(id); });
-      sec.innerHTML = ""; sec.append(b);
-      return { el: sec, refresh() {}, cleanup() {} };
-    }
     if (kind === "positions" || kind === "detents") {
       const row = mk("div", "fl-pos", { role: "group", "aria-label": c.name_ar }), spr = springs(c), btns = [];
       for (const p of c.positions) {
@@ -527,7 +531,8 @@ export function createUI(opts = {}) {
     const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");
     sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2><button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>`;
     const pick = typeof handlers.pick === "function" ? handlers.pick : null;
-    const sections = list.map((c) => section(c, act, pick, sysOf));
+    const choices = pick && Array.isArray(handlers.choices) ? handlers.choices.filter((ch) => ch && ch.key != null && ch.name_ar) : [];
+    const sections = (choices.length ? choices.map((ch) => ({ id: String(ch.key), name_ar: ch.name_ar, name_en: ch.name_en || "" })) : list).map((c) => section(c, act, pick, sysOf));
     for (const s of sections) sheetEl.append(s.el);
     sheetEl.hidden = false;
     sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
@@ -570,7 +575,10 @@ export function createUI(opts = {}) {
   }
   function toast(text, ms = 2600) {
     if (dead) return;
-    toastEl.textContent = String(text ?? "");
+    toastEl.replaceChildren(...(Array.isArray(text) ? text : [text]).flatMap((p) => {
+      if (p && typeof p === "object") { const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = String(p.ltr ?? ""); return [b]; }
+      return p == null || p === "" ? [] : [document.createTextNode(String(p))];
+    }));
     toastEl.dataset.on = "";
     clearTimeout(toastT);
     toastT = setTimeout(() => { delete toastEl.dataset.on; toastEl.textContent = ""; }, ms);
