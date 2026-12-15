@@ -178,7 +178,8 @@ function c7BuildAircraft(opt){
   const side=x=>x>=0?1:-1, sideOf=g=>{ g.computeBoundingBox(); const x=(g.boundingBox.min.x+g.boundingBox.max.x)/2; return Math.abs(x)<1e-3?0:side(x); };
   const pieces=(o,pid,g)=>{
     const wing=inChain(o,"wing"), reg=C7_EXR.has(pid)||C7_EXR.has(o.name), sd=!reg&&(wing||C7_EXW.has(pid)||C7_EXS.has(pid));
-    const list=reg?cut(g,x=>Math.abs(x)>fhw?side(x):0):sd?cut(g,side):[[g,null]];
+    /* a mesh of one side (the trial's wing skin halves) keeps its triangles that lie on the centre plane (the root's cap) with it */
+    const s0=sd?sideOf(g):0, list=reg?cut(g,x=>Math.abs(x)>fhw?side(x):0):sd?cut(g,x=>s0&&Math.abs(x)<1e-4?s0:side(x)):[[g,null]];
     return list.map(([pg,s])=>{ if(s===null) s=sideOf(pg);
       return [pg,exC(o,pid,s,reg||(sd&&!wing&&C7_EXW.has(pid)),sd)]; }); };
   /* pull («فكّ القطعة»): the part itself and every part group above it, each with its way out (its explode offset, as a unit vector of
