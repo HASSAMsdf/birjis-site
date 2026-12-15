@@ -42,6 +42,7 @@ function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.
   /* deep links from the section pages (/c172/ «افتح في التطبيق» is /?ac=c172): the aircraft, then Parts or the ?tab given with it */
   addEventListener("load",()=>setTimeout(()=>{ try{ const q=new URLSearchParams(location.search), ac=q.get("ac"), tab=q.get("tab"), t=tab&&document.querySelector(`[data-tab="${CSS.escape(tab)}"]`)?tab:null;
     if(ac==="c172"&&t==="ckpt"&&typeof c7Cockpit==="function") c7Cockpit(q.get("hl"),q.get("panel"));
+    else if(ac==="c172"&&typeof c7ShellPending==="function"&&c7ShellPending()) setAcSoft(ac,()=>setTab(t||"parts"));   /* the trial outside's file still on its way (186j) */
     else if(ac&&["a380","b737","b747","c172"].includes(ac)&&typeof setAc==="function"){ setAc(ac); setTab(t||"parts"); }
     else if(t) setTab(t); }catch(e){ console.error(e); } },400));
 })();

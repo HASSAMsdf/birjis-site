@@ -103,12 +103,39 @@ const C7_DECAL=/^(belly_stripe|side_stripe_[rl]|windshield_mesh|door_windows|doo
 const C7_EXR=new Set(["pitot_static","control_cable","turnbuckle","fuel_sampler_drain","fuel_vent_line","fuel_lines"]);   /* from the fuselage out into the wing (a part id or a mesh name) */
 /* the app's B for the Cessna, from the v2 model: every part's own meshes, moved into the app's axes, as root-level meshes (moveParts
    resets them each frame); hinges from the model's pivot groups; the trim tab rides on the elevator; prepAnim gives the pivots */
-/* the trial model's outside (186g0, C7SHELL: tools/c172/trial_shell.mjs), decoded once; null when it is missing or broken: the drawn one stays */
-var C7_SHELL;
+/* the trial model's outside (186g0, C7SHELL: tools/c172/trial_shell.mjs), decoded once; null when it is missing or broken: the drawn one stays.
+   The Claude copies carry it in the page (C7SHELL.b64); the site serves it as its own file (tools/mksite.py: C7SHELL.url, /vendor/c172-shell-
+   <hash>.bin, cached for a year), so the 1.2 MB of base64 no longer weighs on every visit: c7ShellLoad() fetches it once, when the Cessna is
+   about to be built (setAcSoft, the ?ac=c172 link, a Cessna flight; 187, 186e, below), and while it is on its way c7Shell() answers null
+   without giving up on it. A Cessna built in that time (another way in) is the drawn one, marked c7drawn: once the file is in, that build is
+   dropped and, when the Cessna is on show, built again with the trial outside */
+var C7_SHELL, C7_SHELLP=null;
+const c7ShellPending=()=>C7_SHELL===undefined&&typeof C7SHELL==="object"&&!!C7SHELL&&!!C7SHELL.url;
 function c7Shell(){
-  if(C7_SHELL===undefined){ C7_SHELL=null; try{ if(typeof C7SHELL==="object"&&C7SHELL&&C7SHELL.b64) C7_SHELL=C7M.decodeShell(C7M.shellBytes(C7SHELL.b64)); }catch(e){ console.warn("c172: the trial outside did not load; the drawn one stays",e); } }
-  return C7_SHELL;
+  if(C7_SHELL===undefined&&!c7ShellPending()){ C7_SHELL=null; try{ if(typeof C7SHELL==="object"&&C7SHELL&&C7SHELL.b64) C7_SHELL=C7M.decodeShell(C7M.shellBytes(C7SHELL.b64)); }catch(e){ console.warn("c172: the trial outside did not load; the drawn one stays",e); } }
+  return C7_SHELL||null;
 }
+function c7ShellLoad(){
+  if(C7_SHELLP) return C7_SHELLP;
+  if(!c7ShellPending()) return (C7_SHELLP=Promise.resolve(!!c7Shell()));
+  C7_SHELLP=fetch(C7SHELL.url).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.arrayBuffer(); }).then(ab=>{
+      const u=new Uint8Array(ab); if(C7SHELL.bytes&&u.length!==C7SHELL.bytes) throw new Error("the file has "+u.length+" bytes, not "+C7SHELL.bytes);
+      C7_SHELL=C7M.decodeShell(u); return true; })
+    .catch(e=>{ console.warn("c172: the trial outside did not load; the drawn one stays",e); C7_SHELL=null; return false; })
+    .then(ok=>{ try{ if(ok&&typeof GL!=="undefined"&&GL&&GL.drop&&GL.dbgBuild){ const b=GL.dbgBuild("c172");
+        if(b&&b.c7drawn&&GL.drop("c172")){ if(typeof S!=="undefined"&&S.ac==="c172") setAc("c172"); b.root.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); (b.mats||[]).forEach(m=>m.dispose()); } } }catch(e){ console.error(e); } return ok; });
+  return C7_SHELLP;
+}
+/* the deep link /?ac=c172 (the Cessna's section pages): the file starts on its way while the page is still loading; under automation too
+   (navigator.webdriver, as flyStartSoft: the older tests switch to the Cessna with a plain setAc and expect its trial outside; a test of the
+   lazy path sets window.C7_LAZY first). A pointer on the Cessna's button (or the focus) starts it before the click */
+try{ if(c7ShellPending()&&(new URLSearchParams(location.search).get("ac")==="c172"||(navigator.webdriver&&!window.C7_LAZY))) c7ShellLoad();
+  document.querySelectorAll('.top .seg button[data-ac="c172"]').forEach(b=>["pointerenter","pointerdown","focus"].forEach(ev=>b.addEventListener(ev,()=>{ if(c7ShellPending()) c7ShellLoad(); },{passive:true}))); }catch(e){}
+/* a Cessna flight waits for the file (the flight builds the aircraft it flies) */
+(function(){
+  const oS=flyStart;
+  flyStart=function(){ if(c7ShellPending()&&FLY.opts&&FLY.opts.ac==="c172"){ const a=arguments; c7ShellLoad().then(()=>{ if(!FLY.on) flyStart.apply(null,a); }); return; } return oS.apply(this,arguments); };
+})();
 function c7Model(){ const sh=c7Shell(); if(sh){ try{ return C7M.buildC172({shell:sh}); }catch(e){ console.warn("c172: the trial outside did not fit; the drawn one stays",e); C7_SHELL=null; } } return C7M.buildC172(); }
 function c7BuildAircraft(opt){
   const T=THREE, M=c7Model(); M.root.updateMatrixWorld(true);
@@ -217,6 +244,8 @@ function c7BuildAircraft(opt){
     rv.set(g[1],g[2],g[3]).multiplyScalar(nv*k).applyQuaternion(hq.copy(m.parent.quaternion).conjugate()); m.position.copy(rv); });
   /* a group part without meshes of its own (the engine) answers for its parts' meshes */
   Object.keys(kids).forEach(id=>{ const k="c7_"+id; if(!B.byId[k]) B.byId[k]=[].concat.apply([],kids[id].map(q=>B.byId[q]||[])); });
+  B.c7drawn=!M.cabin&&c7ShellPending();   /* the drawn outside only because the trial's file is still on its way: c7ShellLoad replaces it */
+  if(B.c7drawn) c7ShellLoad();
   return B;
 }
 

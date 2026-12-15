@@ -19,6 +19,13 @@ function glLostUI(lost){
   else { if(b) b.hidden=true; glPoster(true,"جارٍ تجهيز المجسّم…"); try{ GL.kick(); }catch(e){} }
 }
 function setAcSoft(ac,then){   /* then: what to do once the aircraft is set (open one of its parts) */
+  setAcSoft.want=ac;
+  /* (c7) the Cessna's trial outside is its own file on the site (186j c7ShellLoad): the poster shows while it comes, then the build runs as below
+     (unless another aircraft was asked for meanwhile) */
+  if(ac==="c172"&&GLOK&&typeof c7ShellPending==="function"&&c7ShellPending()){
+    $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac)); glPoster(true,"جارٍ تجهيز المجسّم…");
+    c7ShellLoad().then(()=>{ if(setAcSoft.want===ac) setAcSoft(ac,then); }); return;
+  }
   if(ac===S.ac||!GLOK||(typeof GL.hasBuild==="function"&&GL.hasBuild(ac))){ setAc(ac); if(then) then(); return; }
   $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac));
   glPoster(true,"جارٍ تجهيز المجسّم…");

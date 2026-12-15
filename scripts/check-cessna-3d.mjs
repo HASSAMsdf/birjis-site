@@ -27,6 +27,7 @@ const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, "content/catalog/parts.js
 const KNOWN = [/GPU stall due to ReadPixels/, /Failed to load resource: the server responded with a status of 404/];
 const b = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 let bad = 0, checks = 0; const report = { three: null, sizes: {} };
+const SH_TOL = 0.005; // the shadow sums: see the first use below
 const ok = (cond, what) => { checks++; if (!cond) { bad++; console.log("FAIL " + what); } return !!cond; };
 
 // in the page: a point of the picture where the viewer's own picking answers this part (triangle centres of the part's own meshes, nearest the middle first)
@@ -86,7 +87,11 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
     else noClick.push(p.id);
     await ev(() => __v3d.select(null)); if (mode === "lab") { await ev(() => __v3d.lab(false)); await settle(300); }
   }
-  R.parts = { total: CAT.length, cardFromList: listed, cardFromClick: clicked, clickedInNormalView: how.normal.length, clickedInInsideView: how.xray.length, clickedInEngineLab: how.lab, groupWithoutShape: noShape, noFreePoint: noClick };
+  // the nose-gear fork: the trial model's nose-wheel fairing covers it in the normal picture, so a tap there opens the fairing. Kept so (a
+  // decision, not a loss): its card opens from the list and from a tap in the inside view, and the report names it
+  const COVERED = { nose_gear_fork: "under the nose-wheel fairing of the trial model: tapped in the inside view, or chosen in the list" };
+  R.parts = { total: CAT.length, cardFromList: listed, cardFromClick: clicked, clickedInNormalView: how.normal.length, clickedInInsideView: how.xray.length, clickedInEngineLab: how.lab, groupWithoutShape: noShape, noFreePoint: noClick, coveredInNormalView: COVERED };
+  ok(Object.keys(COVERED).every((id) => how.xray.includes(id) || how.normal.includes(id)), `${name}: the parts a fairing covers still open from a tap (${Object.keys(COVERED).map((id) => id + ": " + (how.xray.includes(id) ? "inside view" : how.normal.includes(id) ? "normal view" : "no")).join(", ")})`);
   ok(listed === CAT.length, `${name}: all ${CAT.length} cards open from the list (${listed})`);
   ok(noClick.length === 0 && clicked === CAT.length - noShape.length, `${name}: every part with a shape has a point to click in the picture (${clicked} of ${CAT.length - noShape.length}; without one: ${noClick.join(", ") || "none"})`);
   ok(noShape.join() === "engine_io360", `${name}: the only part without a shape of its own is the engine group (${noShape.join(", ")})`);
@@ -150,7 +155,9 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const shadowSum = () => ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(2); });
   const sh0 = await shadowSum(); await press("lab"); await settle(300); await press("explode"); await settle(300); await press("explode"); await settle(300); await press("lab"); await settle(300); const sh1 = await shadowSum();
   await set("pick", "fuselage"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await press("explode"); await settle(300); await press("explode"); await settle(300); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); const sh2 = await shadowSum(); await press("reset"); await settle(700);
-  ok(sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * 0.003 && Math.abs(sh2 - sh0) <= sh0 * 0.003, `${name}: the shadow on the ground stays the whole aircraft's after the parts are taken apart and back in the engine lab, or while one part is shown alone (${sh0} / ${sh1} / ${sh2})`);
+  // the tolerance: with nothing out of place the sums were seen up to 0.35 % apart on the software renderer (a review run of check.sh); 0.5 %
+  // keeps that noise out, and a part left apart (a wing, the engine) moves the whole shadow far more
+  ok(sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * SH_TOL && Math.abs(sh2 - sh0) <= sh0 * SH_TOL, `${name}: the shadow on the ground stays the whole aircraft's after the parts are taken apart and back in the engine lab, or while one part is shown alone (${sh0} / ${sh1} / ${sh2})`);
   // and what the third review found
   await set("pick", "aileron"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await set("pick", "wing"); await settle(200);
   const hw = [await seen("wing_skin"), await seen("wingtip"), await seen("wing_flaps"), await seen("fuselage"), await isoText()]; await press("reset"); await settle(700);
@@ -193,8 +200,18 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
 { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), pg = await ctx.newPage(), errs = []; pg.on("pageerror", (e) => errs.push(e.message));
   await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
   await pg.goto(base + "/c172/?parts=wing#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await pg.waitForTimeout(700);
-  const c = await pg.evaluate(() => { const c = document.querySelector("#v3d .vcard"); return c.hidden ? null : c.querySelector("a.btn").getAttribute("href"); });
+  const c = await pg.evaluate(() => { const c = document.querySelector("#v3d .vcard"); return c.hidden ? null : c.querySelector("a.btn").getAttribute("href"); }), trial = await pg.evaluate(() => __v3d.trial);
+  ok(trial === true, `the viewer wears the trial model's outside (${trial})`);
   report.deepLink = { url: "/c172/?parts=wing", card: c }; ok(c && c.includes("/parts/wing/") && !errs.length, `the link ?parts=wing opens the wing's card (${c}; ${errs.join(" | ")})`); await ctx.close(); }
+// the trial model's outside is its own file (chunks/shell-data-*.js): when it does not come, the drawn Cessna stays, whole, with no error
+{ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), pg = await ctx.newPage(), noise = [], asked = [];
+  pg.on("pageerror", (e) => noise.push("pageerror: " + e.message)); pg.on("console", (m) => { const t = m.text(); if (/error|warning/.test(m.type()) && !KNOWN.some((k) => k.test(t)) && !/the Cessna's outside did not load|Failed to load resource: net::ERR_FAILED/.test(t)) noise.push(m.type() + ": " + t.slice(0, 200)); });
+  await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
+  await pg.route("**/chunks/shell-data-*.js", (r) => { asked.push(r.request().url()); return r.abort(); });
+  await pg.goto(base + "/c172/#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await pg.waitForTimeout(700);
+  const f = await pg.evaluate(() => { const v = __v3d, s = v.stats(); return { trial: v.trial, parts: Object.keys(v.parts).length, triangles: s.triangles, card: (v.select("wing"), !document.querySelector("#v3d .vcard").hidden) }; });
+  report.shellMissing = { ...f, asked: asked.length };
+  ok(asked.length >= 1 && f.trial === false && f.parts === CAT.length && f.triangles > 1000 && f.card && !noise.length, `the trial outside's file aborted: the drawn Cessna stays, ${f.parts} parts, a card opens, no error (${JSON.stringify(f)}; asked ${asked.length}; ${noise.join(" | ")})`); await ctx.close(); }
 // motion on (every context above asks for reduced motion, which hid these from the checks until the review)
 { const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), noise = []; pg.on("pageerror", (e) => noise.push("pageerror: " + e.message)); pg.on("console", (m) => { if (/error|warning/.test(m.type()) && !KNOWN.some((k) => k.test(m.text()))) noise.push(m.type() + ": " + m.text().slice(0, 200)); });
   await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
@@ -236,7 +253,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const shadowSum = () => ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(2); });
   await press("explode"); await settle(1000); await lose(true); const ao1 = await aoK(); await press("explode"); await settle(1000); const ao2 = await aoK();
   const sh0 = await shadowSum(); await press("lab"); await settle(1200); await lose(false); await press("lab"); await settle(1200); const sh1 = await shadowSum();
-  ok(ao1 === "0" && ao2 === "1" && sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * 0.003, `motion on: the context lost while taken apart keeps the baked shade off the separated parts (${ao1}, back together ${ao2}), and lost in the engine lab leaves the aircraft's shadow on the ground (${sh0} / ${sh1})`);
+  ok(ao1 === "0" && ao2 === "1" && sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * SH_TOL, `motion on: the context lost while taken apart keeps the baked shade off the separated parts (${ao1}, back together ${ao2}), and lost in the engine lab leaves the aircraft's shadow on the ground (${sh0} / ${sh1})`);
   ok(noise.length === 0, `motion on: no console error or warning (${noise.slice(0, 4).join(" | ")})`); await ctx.close(); }
 fs.writeFileSync(path.join(ROOT, "docs/cessna-3d-check.json"), JSON.stringify({ generated_by: "npm run check:cessna3d", note: "software GL in an automated browser: these are counts, not speed on a real phone", ...report }, null, 1) + "\n");
 await b.close(); srv.close(); console.log(bad ? `check:cessna3d FAILED (${bad} of ${checks})` : `check:cessna3d OK: ${checks} checks`); process.exit(bad ? 1 : 0);

@@ -7,7 +7,7 @@
 
 The production address comes from ONE place: "site_url" in site.config.json (or the first argument, for a one-off build).
 usage: python3 tools/mksite.py [site_url]"""
-import sys, os, json, datetime, shutil, re
+import sys, os, json, datetime, shutil, re, base64, hashlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))
 URL = (sys.argv[1] if len(sys.argv) > 1 else CFG["site_url"]).rstrip("/") + "/"
@@ -81,6 +81,13 @@ for pkg, subsets, weights in (("ibm-plex-sans-arabic", ("arabic", "latin-ext", "
             faces.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-display:swap;font-weight:{w};src:url(/vendor/fonts/{fn}) format('woff2');unicode-range:{ur}}}")
 body = body.replace(GF, '<link rel="preload" href="/vendor/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                     '<style>/* IBM Plex, SIL Open Font License 1.1 (vendor/fonts/*-LICENSE.txt), served from this site */\n' + "\n".join(faces) + "\n</style>\n")
+# ---- the Cessna's trial outside (186g0, C7SHELL): its 1.2 MB of base64 leaves the page for a file of its own, fetched only when the Cessna is
+# built (186j c7ShellLoad) and cached for a year under a content-hashed name (_headers: /vendor/*). The Claude copy keeps it inline.
+m = re.search(r'var C7SHELL=\{v:1,bytes:(\d+),b64:"([A-Za-z0-9+/=]*)"\};', body)
+assert m and body.count("var C7SHELL=") == 1, "src/js/186g0-x_c172_shell.gen.js: the C7SHELL line changed; update tools/mksite.py"
+raw = base64.b64decode(m.group(2)); assert len(raw) == int(m.group(1)) and raw[:4] == b"B7SH", "C7SHELL: the bytes do not match"
+SHELL = f"c172-shell-{hashlib.sha256(raw).hexdigest()[:12]}.bin"; open(VEND + "/" + SHELL, "wb").write(raw)
+body = body[:m.start()] + f'var C7SHELL={{v:1,bytes:{len(raw)},url:"/vendor/{SHELL}"}};' + body[m.end():]
 page = head + body + tail
 open(out + "/index.html", "w", encoding="utf-8").write(page)
 today = datetime.date.today().isoformat()

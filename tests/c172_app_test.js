@@ -422,6 +422,34 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     await pg.evaluate('setTab("parts")'); await pg.waitForTimeout(300);
     errs.forEach(e => ok(false, 'with 3D: ' + e)); await ctx.close(); }
 
+  // 1b. the trial outside is a file of its own on the site (tools/mksite.py; 186j c7ShellLoad): not in the page, fetched once and only for the
+  // Cessna. window.C7_LAZY: no early fetch under automation (186j), as a visitor's browser
+  const LAZY = (pg) => pg.addInitScript(() => { window.C7_LAZY = true; }), SHELL_RE = /\/vendor\/c172-shell-[0-9a-f]{12}\.bin$/;
+  // a plain setAc while the file is not in (the cockpit's own way in): the drawn Cessna first, marked c7drawn, then the trial's by itself
+  { const got = []; const { pg, ctx, errs } = await page(async (pg) => { await LAZY(pg); pg.on('request', (q) => { if (SHELL_RE.test(q.url())) got.push(q.url()); }); });
+    const s0 = await pg.evaluate(() => ({ url: typeof C7SHELL.url === 'string', b64: 'b64' in C7SHELL, pending: c7ShellPending(), html: !/b64:"QjdTS/.test(document.documentElement.innerHTML) }));
+    ok(s0.url && !s0.b64 && s0.pending && s0.html && !got.length, 'the site page carries no shell bytes (C7SHELL.url, no base64), and none is fetched before the Cessna ' + JSON.stringify([s0, got.length]));
+    await pg.evaluate('setAc("c172")'); const d0 = await pg.evaluate(() => ({ key: GL.dbg().key, drawn: !!GL.dbg().c7drawn }));
+    await pg.waitForFunction('GL.dbg()&&GL.dbg().key==="c172"&&!GL.dbg().c7drawn&&!c7ShellPending()', null, { timeout: 30000 }); await pg.waitForTimeout(300);
+    const d1 = await pg.evaluate(() => ({ trial: !!c7Model().cabin, ac: S.ac, vis: Object.keys(GL.dbg().byId).filter((k) => k.startsWith('c7_')).length }));
+    ok(d0.key === 'c172' && d0.drawn && d1.trial && d1.ac === 'c172' && d1.vis >= 100 && got.length === 1, 'a plain setAc("c172") before the file: the drawn Cessna (c7drawn), then the trial outside in its place by itself, the file fetched once ' + JSON.stringify([d0, d1, got.length]));
+    errs.forEach((e) => ok(false, 'lazy shell, setAc: ' + e)); await ctx.close(); }
+  // the Cessna's button: the poster while the file comes, then the trial's Cessna (no drawn one in between)
+  { const { pg, ctx, errs } = await page(async (pg) => { await LAZY(pg); await pg.route(SHELL_RE, async (r) => { await new Promise((ok) => setTimeout(ok, 900)); await r.continue(); }); });
+    await pg.evaluate(() => document.querySelector('.top .seg button[data-ac="c172"]').click()); await pg.waitForTimeout(150);
+    const p0 = await pg.evaluate(() => ({ poster: !document.getElementById('glPoster').hidden, pressed: document.querySelector('.top .seg button[data-ac="c172"]').getAttribute('aria-pressed'), ac: S.ac, built: GL.hasBuild('c172') }));
+    await pg.waitForFunction('GL.dbg()&&GL.dbg().key==="c172"', null, { timeout: 30000 }); await pg.waitForTimeout(300);
+    const p1 = await pg.evaluate(() => ({ drawn: !!GL.dbg().c7drawn, trial: !!c7Model().cabin, poster: !document.getElementById('glPoster').hidden }));
+    ok(p0.poster && p0.pressed === 'true' && p0.ac !== 'c172' && !p0.built && !p1.drawn && p1.trial && !p1.poster, 'the Cessna button while its file comes: the poster, the button pressed, nothing built; then the trial outside, the poster gone ' + JSON.stringify([p0, p1]));
+    errs.forEach((e) => ok(false, 'lazy shell, button: ' + e)); await ctx.close(); }
+  // the file blocked: the drawn Cessna, and no error
+  { const { pg, ctx, errs } = await page(async (pg) => { await LAZY(pg); await pg.route(SHELL_RE, (r) => r.abort('failed')); });
+    await pg.evaluate(() => document.querySelector('.top .seg button[data-ac="c172"]').click());
+    await pg.waitForFunction('GL.dbg()&&GL.dbg().key==="c172"', null, { timeout: 30000 }); await pg.waitForTimeout(300);
+    const f = await pg.evaluate(() => ({ drawn: !c7Model().cabin, shell: c7Shell(), pending: c7ShellPending(), flag: !!GL.dbg().c7drawn, vis: Object.keys(GL.dbg().byId).filter((k) => k.startsWith('c7_')).length }));
+    ok(f.drawn && f.shell === null && !f.pending && !f.flag && f.vis >= 100 && !errs.length, 'the shell file blocked: the drawn Cessna with its parts, no page error ' + JSON.stringify(f));
+    errs.forEach((e) => ok(false, 'lazy shell, blocked: ' + e)); await ctx.close(); }
+
   // 2. no 3D (three.js blocked): the Cessna's 2D drawing is clickable, its parts open
   { const { pg, ctx, errs } = await page(pg => pg.route('**/vendor/three-r128.min.js', r => r.abort('failed')), { width: 400, height: 820 });
     ok(await pg.evaluate('!GLOK'), 'no 3D when three.js is blocked');

@@ -36,6 +36,9 @@ const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^b
   b.onLoad({ filter: /.*/, namespace: "birjis" }, () => ({ loader: "json", contents: JSON.stringify(Object.fromEntries(loadFacts().map((f) => [f.key, (({ source_id, ...x }) => x)(factOut(f))]))) })); } };
 await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, loader: { ".bin": "binary" }, target: ["es2020", "chrome80", "safari14"],
   alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
+// the viewer's Cessna outside (viewer/shell-data.js, imported when the viewer starts): its chunk, preloaded by the /c172/ page where the viewer starts by itself
+const SHELL_CHUNK = fs.existsSync(path.join(tmp, "chunks")) ? fs.readdirSync(path.join(tmp, "chunks")).find((f) => /^shell-data-[A-Z0-9]+\.js$/.test(f)) : null;
+if (entries.includes("viewer/main.js") && !SHELL_CHUNK) throw new Error("pages: no chunks/shell-data-*.js (the viewer's Cessna outside) in the esbuild output");
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
 for (const extra of ["viewer/poster.svg"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
@@ -53,7 +56,10 @@ const FONT_PRELOAD = ["ibm-plex-sans-arabic-arabic-400-normal.woff2", "ibm-plex-
 const fontFaces = () => { const f = []; for (const [w, ws] of [[400, "400"], [500, "500"], [600, "600"], [700, "700"]]) for (const [sub, ur] of [["arabic", "U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC"], ["latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"]])
   f.push(`@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:${w};src:url(/vendor/fonts/ibm-plex-sans-arabic-${sub}-${ws}-normal.woff2) format('woff2');unicode-range:${ur}}`);
   f.push("@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(/vendor/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}"); return f.join(""); };
-function page({ title, desc, p, body, jsonld, noindex, scripts = [], ogType = "website", crumbs }) {
+// preload: a chunk (under ASSET) fetched beside the page's own modules when the viewer will start at once (as viewer/main.js decides: not on a
+// phone, whose poster waits for a tap, unless the address asks for the viewer), so the Cessna's outside does not wait for the viewer's code
+const preloadJs = (f) => `<script>try{if(!(matchMedia("(pointer: coarse)").matches&&Math.min(screen.width,screen.height)<820)||location.hash==="#viewer"||/[?#&]parts=/.test(location.search+location.hash)){var l=document.createElement("link");l.rel="modulepreload";l.href="${ASSET}${f}";document.head.appendChild(l)}}catch(e){}</script>`;
+function page({ title, desc, p, body, jsonld, noindex, scripts = [], ogType = "website", crumbs, preload }) {
   const canon = URL0 + p.replace(/^\//, ""), t = title.includes("بيرجس") ? title : `${title} | بيرجس`;
   const nav = NAV.map(([h, l]) => `<a href="${h}"${(h !== "/" && p.startsWith(h)) ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
@@ -76,7 +82,7 @@ ${FONT_PRELOAD.map((f) => `<link rel="preload" href="/vendor/fonts/${f}" as="fon
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <script src="${ASSET}site-data.js" defer></script>
 <script type="module" src="${ASSET}common.js"></script>
-${scripts.map((s) => `<script type="module" src="${ASSET}${s}"></script>`).join("\n")}
+${scripts.map((s) => `<script type="module" src="${ASSET}${s}"></script>`).join("\n")}${preload ? "\n" + preloadJs(preload) : ""}
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -122,7 +128,7 @@ const viewerBlock = `<section id="viewer" class="viewer" aria-label="مجسّم 
 <details class="mod"><summary>قائمة القطع (بديل نصي للمجسّم)</summary><ul class="items">${PCAT.map((p) => `<li><a href="/c172/parts/${p.id}/"><span class="id">${String(p.no).padStart(3, "0")}</span><span class="t">${esc(p.name_ar)} <small class="muted"><bdi>${esc(p.name_en)}</bdi></small></span>${p.schematic ? '<span class="chip">تخطيطي</span>' : ""}</a></li>`).join("")}</ul></details>
 <p class="muted" style="font-size:13px">المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم.</p></section>`;
 add("/c172/", page({ title: "سيسنا 172: 200 درس و100 قطعة تفاعلية", desc: "قسم سيسنا 172 في بيرجس: 100 درس لمهندسي الصيانة و100 درس للطيارين، و100 قطعة على مجسّم ثلاثي الأبعاد، وقمرة G1000 NXi-style وكلاسيكية تفاعلية.", p: "/c172/",
-  scripts: entries.includes("viewer/main.js") ? ["viewer/main.js"] : [],
+  scripts: entries.includes("viewer/main.js") ? ["viewer/main.js"] : [], preload: SHELL_CHUNK && "chunks/" + SHELL_CHUNK,
   jsonld: { "@context": "https://schema.org", "@type": "Course", name: "سيسنا 172 — بيرجس", description: c172.summary_ar, inLanguage: "ar", provider: { "@type": "Organization", name: "بيرجس", url: URL0 },
     offers: { "@type": "Offer", price: priceOf(1).price_usd, priceCurrency: "USD", category: "Subscription" }, hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: "P1Y" } },
   body: `<section class="hero"><span class="eyebrow rv">القسم 1</span><h1 class="rv" style="--i:1">سيسنا 172 من الداخل والخارج</h1>

@@ -35,6 +35,9 @@ function boot() {
   }
 
   async function init() {
+    // the trial model's outside (shell-data.js, its own chunk; the /c172/ page preloads it where the viewer starts by itself): asked for first, so
+    // it comes while the rest is set up; without it, the drawn outside
+    const shellIn = import("./shell-data.js").then((m) => m.default, (e) => { console.warn("viewer: the Cessna's outside did not load; the drawn one stays", e); return null; });
     const PARTS = Object.fromEntries(JSON.parse(host.dataset.parts).map(([id, ar, en, ata, group, schematic, fn]) => [id, { id, ar, en, ata, group, schematic, fn }]));
     let QUAL = "auto"; try { QUAL = localStorage.getItem("birjis-v3d-q") || "auto"; } catch {}   /* storage can be blocked (a sandboxed frame, a private window) */ const level = QUAL === "auto" ? (PHONE ? "low" : "high") : QUAL;
     const canvas = document.createElement("canvas");
@@ -76,8 +79,7 @@ function boot() {
     let pm = new THREE.PMREMGenerator(renderer); const envRT = {};
     const envMap = (e) => { if (!envRT[e]) { pm = pm || new THREE.PMREMGenerator(renderer); envRT[e] = makeEnv(pm, e); if (Object.keys(envRT).length === Object.keys(ENVS).length) { pm.dispose(); pm = null; } } return envRT[e].texture; };
     const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 0.2), sun = new THREE.DirectionalLight(0xffffff, 1.5); scene.add(hemi, sun);
-    // the trial model's outside (shell-data.js, its own file); without it, the drawn one
-    let shell = null; try { shell = (await import("./shell-data.js")).default; } catch (e) { console.warn("viewer: the Cessna's outside did not load; the drawn one stays", e); }
+    const shell = await shellIn;
     let M; try { M = buildC172(shell ? { shell } : {}); } catch (e) { console.warn("viewer: the Cessna's outside did not fit; the drawn one stays", e); M = buildC172(); }
     scene.add(M.root); const P = M.parts, mats = M.materials, CAB = M.cabin || CABIN;
     // ---- materials by quality level (the model's own are plain standard materials, the same on the app's older three.js)
@@ -422,7 +424,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     addEventListener("pageshow", (e) => { if (e.persisted && !gone) req(); });   // back from the browser's page cache: one picture, in case the canvas was emptied meanwhile
 
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
-    hook = { level, three: THREE.REVISION, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
+    hook = { level, three: THREE.REVISION, trial /* the trial model's outside, or the drawn one when its file did not load */, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
         return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: (e) => { setEnv(e); relight(true); }, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };

@@ -550,7 +550,9 @@ const GL = !HAS3D ? null : (()=>{
         const g2=c.getContext("2d"); g2.fillStyle="#101013"; g2.fillRect(0,0,c.width,c.height); g2.drawImage(cvs,0,0,c.width,c.height); return c; }catch(e){ return null; } },
     setEnv:m=>{ envMode=(m==='airport'?'hangar':m); if(envMode==='hangar') ensureHangar(); applyEnvMode(); }, getEnv:()=>envMode,
     lazyHangar:v=>{ lazyHangar=!!v; }, prepHangar:()=>{ if(!airport) ensureHangar(); return !!airport; },
-    lost:()=>ctxLost, hasBuild:k=>!!builds[k], prepEd:()=>{ if(B&&typeof edEnsure==="function"&&B.ed!==2){ edEnsure(B,true); sync(); } return B?B.ed:0; },
+    lost:()=>ctxLost, hasBuild:k=>!!builds[k], dbgBuild:k=>builds[k]||null,
+    drop:k=>{ const b=builds[k]; if(!b||(lent&&b===B)) return false; delete builds[k]; return true; },   /* (c7) forget a build (not one the flight holds): the next setAircraft(k) builds it again (186j: the Cessna's trial outside came in) */
+    prepEd:()=>{ if(B&&typeof edEnsure==="function"&&B.ed!==2){ edEnsure(B,true); sync(); } return B?B.ed:0; },
     setAnim:(id,v,play)=>{ animV[id]=Math.max(0,Math.min(1,v)); animPlay[id]=!!play; dirty=true; shDirty=true; },
     setPlay:(id,on)=>{ animPlay[id]=!!on; dirty=true; shDirty=true; },
     setShift:(x,y)=>{ shX=x||0; shY=y||0; dirty=true; },
