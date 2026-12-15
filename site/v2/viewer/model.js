@@ -492,9 +492,10 @@ export function buildC172(opt = {}) {
 // by a map from the drawn body to it (stations along x, each section's height and width, the wing's chord), the engine moves as one piece under
 // the trial's propeller hub, the instrument panel as one piece under its windshield, the wheels' brakes and the nose fork with their wheels, and
 // the small things on the skin (lights, antennas, drains, vents, the static port) onto the trial's surfaces. Returns where the inside view stands.
+// (the drawn masts on the wing's root, antennas_top, go too: the trial's own antennas on the cabin roof, antennas_body, stand for them)
 const GONE = { fuselage: ["fuselage_mesh", "belly_stripe", "side_stripe_r", "side_stripe_l", "firewall_face", "cabin_windows", "cabin_liner", "fuselage_seams", "antennas_body", "tail_light"],
   cabin_door: ["door_skin", "door_stripe", "door_windows", "door_seams", "door_liner"], windshield: ["windshield_mesh"], cowling_baffling: ["cowling_baffling_mesh", "cowl_belly", "cowl_stripe", "air_inlets"],
-  tailpipe: ["tailpipe_mesh"], wing_skin: ["wing_skin_r", "wing_skin_l"], wingtip: ["wingtip_mesh", "nav_light_r", "nav_light_l"], fuel_filler_cap: ["fuel_filler_cap_mesh"], wing_strut: ["wing_strut_mesh"],
+  tailpipe: ["tailpipe_mesh"], wing_skin: ["wing_skin_r", "wing_skin_l", "antennas_top"], wingtip: ["wingtip_mesh", "nav_light_r", "nav_light_l"], fuel_filler_cap: ["fuel_filler_cap_mesh"], wing_strut: ["wing_strut_mesh"],
   pitot_static: ["pitot_static_mesh"], aileron: ["aileron_r_mesh", "aileron_l_mesh"], wing_flaps: ["wing_flaps_r_mesh", "wing_flaps_l_mesh"], horizontal_stabilizer: ["horizontal_stabilizer_mesh"], elevator: ["elevator_mesh"], elevator_trim_tab: ["elevator_trim_tab_mesh"], vertical_stabilizer: ["vertical_stabilizer_mesh", "beacon"],
   rudder: ["rudder_mesh", "rudder_stripe"], main_gear_strut: ["main_gear_strut_mesh"], wheel_fairing: ["wheel_fairing_mesh"], main_wheel_tire: ["main_wheel_tire_mesh"], nose_gear_strut: ["nose_gear_strut_mesh"],
   nose_wheel_tire: ["nose_wheel_tire_mesh"], propeller: ["propeller_blades", "propeller_tips"], spinner: ["spinner_mesh"] };
@@ -560,7 +561,7 @@ function withShell(out, SH) {
   const wingS = (z) => shellOf(z < 0 ? "wing_skin_l" : "wing_skin_r", "fuselage_mesh"), body = shellOf("fuselage_mesh", "cowling_baffling_mesh");
   const fwS = sectionAt(FW), DN = [0, -1, 0], UP = [0, 1, 0];
   const SNAP = { stall_warning_inlet: [[wingPt(-1.6, 0.004, -1, 0.002), [-1, 0, 0], wingS(-1)]], landing_lights: d("light.landing_y").map((z) => [wingPt(-z, 0, 0), [-1, 0, 0], wingS(-1)]),
-    antennas_top: [0.24, -0.24].map((z) => [wingPt(z, 0.42, 1), DN, wingS(z)]), gps_antenna: [[wingPt(0.001, 0.24, 1), DN, wingS(1)]],
+    gps_antenna: [[wingPt(0.001, 0.24, 1), DN, wingS(1)]],
     strobes: [1, -1].map((s) => { const p = wingPt(ZE * s, 0.4, 0); return [[p[0], p[1], ((d("wing.tip_end_y") - 0.03 + d("wing.span") / 2) / 2) * s], [0, 0, -s], shellOf("wingtip_mesh")]; }),
     fuel_vent_line: [[wingPt(-1.6, 0.36, -1), UP, wingS(-1)]], fuel_sampler_drain: [...[1, -1].map((s) => [wingPt(0.9 * s, 0.45, -1), UP, wingS(s)]), [[fwS.x + 0.07, sectionAt(FW - 0.07).bot, -0.12], UP, body]],
     external_power_receptacle: [[skinP(FW - 0.2, 0.98, -1), [0, 0, 1], body]] };

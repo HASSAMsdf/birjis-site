@@ -9,7 +9,7 @@
 //     index.html#E, #part-), the private review payload's name and a paid field as an object key (tests/lib/leak.cjs, the decoder
 //     included); a file that does not render paid content (all but READS_PAID) holds no paid field name at all
 //  5. a vm WITHOUT three.js (it did not load: the no-3D path, 190-p4s~start.js): every generated file runs, in manifest order, no throw
-//  6. a vm with node_modules/three (r128, the app's): C7M.buildC172({ shell }) (the trial model's outside, 186g0) gives 100 parts, 140 meshes and 91,625 triangles, and every part's
+//  6. a vm with node_modules/three (r128, the app's): C7M.buildC172({ shell }) (the trial model's outside, 186g0) gives 100 parts, 139 meshes and 91,505 triangles, and every part's
 //     box and explode equal content/c172/model-nodes.json (measured by check:3d in the /c172/ viewer on three r187)
 //  7. C7D (the public data, --target data) holds only what it may: its fields, no paid field name anywhere; the catalog, source and
 //     group texts exactly as in content/; every number that is not geometry (camera, explode, the 2D views) is a facts-map entry
@@ -84,7 +84,7 @@ const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" 
       geo[id] = { center: r2(b.getCenter(new THREE.Vector3())), size: r2(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }
     return JSON.stringify({ rev: THREE.REVISION, parts: Object.keys(M.parts).length, meshes, tris, geo, sys: Object.keys(C7M.SYS).length, cyl: C7M.CYL.length }); })()`, ctx);
   const R = JSON.parse(r);
-  ok(R.rev === "128" && R.parts === 100 && R.meshes === 140 && R.tris === 91625 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 140 / 91,625 with the trial outside), SYS ${R.sys}, CYL ${R.cyl}`);
+  ok(R.rev === "128" && R.parts === 100 && R.meshes === 139 && R.tris === 91505 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 139 / 91,505 with the trial outside), SYS ${R.sys}, CYL ${R.cyl}`);
   const J = JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/model-nodes.json"), "utf8")).geometry, diff = [];
   for (const id of new Set([...Object.keys(J), ...Object.keys(R.geo)])) { const a = R.geo[id], b = J[id];
     if (!a || !b) { diff.push(id + (a ? " not in model-nodes.json" : " not built")); continue; }
