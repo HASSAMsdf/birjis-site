@@ -483,7 +483,7 @@ export function buildC172(opt = {}) {
   // tag systems, record every part
   const cat = {}; for (const [id, g] of parts) { cat[id] = g; g.traverse((o) => { if (o.isMesh) o.userData.part = id; }); }
   const out = { root, parts: cat, materials: M, groups: { wing, tail, gear: gearG, engine: eng, prop }, sys: GROUP_SYS };
-  if (opt.shell) out.cabin = withShell(out, opt.shell.pieces ? opt.shell : decodeShell(opt.shell));
+  if (opt.shell) out.cabin = withShell(out, opt.shell.pieces ? opt.shell : decodeShell(opt.shell), opt.propRest || 0);
   return out;
 }
 
@@ -499,11 +499,13 @@ const GONE = { fuselage: ["fuselage_mesh", "belly_stripe", "side_stripe_r", "sid
   pitot_static: ["pitot_static_mesh"], aileron: ["aileron_r_mesh", "aileron_l_mesh"], wing_flaps: ["wing_flaps_r_mesh", "wing_flaps_l_mesh"], horizontal_stabilizer: ["horizontal_stabilizer_mesh"], elevator: ["elevator_mesh"], elevator_trim_tab: ["elevator_trim_tab_mesh"], vertical_stabilizer: ["vertical_stabilizer_mesh", "beacon"],
   rudder: ["rudder_mesh", "rudder_stripe"], main_gear_strut: ["main_gear_strut_mesh"], wheel_fairing: ["wheel_fairing_mesh"], main_wheel_tire: ["main_wheel_tire_mesh"], nose_gear_strut: ["nose_gear_strut_mesh"],
   nose_wheel_tire: ["nose_wheel_tire_mesh"], propeller: ["propeller_blades", "propeller_tips"], spinner: ["spinner_mesh"] };
-// the propeller at rest: its blades turned 70 degrees about the hub's axis from upright, 20 degrees off level (drawn and trial alike)
-const PROP_REST = rad(70);
+// the drawn propeller at rest: its blades turned 70 degrees about the hub's axis from upright, 20 degrees off level. The trial's stand upright
+// (its own pose: what the viewer and the app show); buildC172({ shell, propRest: PROP_REST }) turns them to the drawn rest, for the app's 2D
+// drawing (tools/legacy/c172_gen.mjs: the plan view keeps the propeller as a long sliver across the nose, with its tap pads)
+export const PROP_REST = rad(70);
 const PANEL = new Set(["g1000_displays_gi275", "control_lock", "cabin_heat_air_controls", "defroster_outlets", "flap_switch_indicator", "ignition_switch", "master_avionics_switches", "control_wheel"]);
 const WHEELED = new Set(["disc_brake", "nose_gear_fork", "shimmy_damper"]);
-function withShell(out, SH) {
+function withShell(out, SH, propRest) {
   const { root, parts, materials: M, groups } = out, K = SH.marks, H = SH.hinges, I4 = () => new THREE.Matrix4();
   // ---- 0. the trial's livery: its navy and red stripes, the black propeller with yellow tips (the white paint, the glass and the rest keep model.js's).
   // The tips' yellow goes on the propeller's own tip material (propTip): `tip` also colours the control lock, the turnbuckles, the brakes and others
@@ -525,9 +527,8 @@ function withShell(out, SH) {
   for (const pc of SH.pieces) { const g = parts[pc.part]; if (!g) throw new Error("c172 shell: no part " + pc.part);
     const at = pc.frame === "prop" ? (pc.part === "spinner" ? parts.spinner : groups.prop) : pc.frame ? (pc.frame === "elevator" ? (pc.part === "elevator" ? parts.elevator : parts.elevator_trim_tab) : pc.frame === "rudder" ? parts.rudder : g.getObjectByName(pc.frame)) : g;
     const me = add(at, pc, pc.part);
-    // the trial's blades stand upright: turned about the hub's axis to the drawn propeller's rest (20 degrees off level), so the plan view
-    // still shows the propeller as a long sliver across the nose (the app's 2D drawing and its tap pads); the spinner turns with them
-    if (pc.frame === "prop") me.geometry.rotateX(PROP_REST); }
+    // the trial's blades stand upright, as the trial has them; for the app's 2D drawing they turn about the hub's axis to the drawn rest
+    if (pc.frame === "prop" && propRest) me.geometry.rotateX(propRest); }
   // ---- 3. the maps from the drawn body to the trial's
   const ST = [[mx(CF), K.spinner_back_x], [mx(FW), K.firewall_x], [mx(WS0[0]), K.windshield_base[0]], [mx(DOOR[0]), K.door[1]], [mx(DOOR[1]), K.door[0]], [mx(RWX[1]), K.rear_window_x],
     [mx(d("htail.root_le_x")), K.htail[0]], [mx(d("htail.te_x")) + d("elevator.chord"), H.elevator.p[0]], [mx(TAILX), K.tail_x]].filter((a, i, A) => !i || (a[0] < A[i - 1][0] && a[1] < A[i - 1][1]));

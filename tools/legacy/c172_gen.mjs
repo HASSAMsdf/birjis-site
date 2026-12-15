@@ -108,7 +108,7 @@ async function iife(globalName, contents, plugins = []) {
 const header = (target, from, what) => `/* ---------- Cessna 172: ${what} (GENERATED, do not edit) ----------\n   Made by tools/legacy/c172_gen.mjs --target ${target} from ${from}. After editing that, run: node tools/legacy/c172_gen.mjs\n   (check.sh runs it with --check; tests/c172_gen_test.mjs checks the result). */\n`;
 
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
-  + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js"; export { decodeShell, shellBytes } from "./site/v2/viewer/shell.js";', [r128]);
+  + await iife("C7M", 'export { buildC172, SYS, CYL, PROP_REST } from "./site/v2/viewer/model.js"; export { decodeShell, shellBytes } from "./site/v2/viewer/shell.js";', [r128]);
 // ---------- shell: the trial model's outside as base64 text (the app is one classic script: no fetch, no binary)
 const SHELL_BIN = "site/v2/viewer/c172-shell.bin";
 const shellCode = async () => { const b = fs.readFileSync(path.join(ROOT, SHELL_BIN));
@@ -193,7 +193,7 @@ async function modelPoints() {
   vm.runInContext(await modelCode(), ctx); vm.runInContext(await shellCode(), ctx);
   // per part: its pieces, each the triangles (x,y,z ×3, world space) of one connected run of a mesh (triangles that share a vertex
   // position): merged geometries keep their separate solids apart (the two fuel tanks, the four cable runs, the three fairings)
-  return vm.runInContext(`(() => { const M = C7M.buildC172({ shell: C7M.shellBytes(C7SHELL.b64) }); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
+  return vm.runInContext(`(() => { const M = C7M.buildC172({ shell: C7M.shellBytes(C7SHELL.b64), propRest: C7M.PROP_REST }); M.root.updateMatrixWorld(true); const v = new THREE.Vector3(), out = {};
     for (const [id, g] of Object.entries(M.parts)) { const pieces = []; g.traverse((m) => { if (!m.isMesh) return;
       const p = m.geometry.attributes.position, ix = m.geometry.index, nt = ix ? ix.count : p.count, at = (t) => (ix ? ix.getX(t) : t);
       const up = Array.from({ length: p.count }, (_, i) => i), find = (i) => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, join = (a, b) => { a = find(a); b = find(b); if (a !== b) up[a] = b; };
