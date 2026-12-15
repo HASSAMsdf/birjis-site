@@ -97,6 +97,14 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const paints = []; const nPaint = await ev(() => document.querySelector('#v3d select[data-s="paint"]').options.length);
   for (let i = 0; i < nPaint; i++) { await set("paint", String(i)); await settle(150); paints.push(await paintNow()); }
   R.paints = paints; ok(nPaint === 7 && new Set(paints.map((x) => x.split("/")[0])).size === 7, `${name}: 7 paints, 7 different body colours (${paints.join(" ")})`); await set("paint", "0"); await settle(150);
+  // no paint hides a stripe: a stripe of the body's own hue (within 20 degrees, both coloured) with less than 2.4:1 luminance contrast is not
+  // left on it (the viewer paints that one white: the navy and the red bodies on the trial's outside, the navy and the amber on the drawn one)
+  const col = (h) => { const c = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255), mx = Math.max(...c), mn = Math.min(...c), dd = mx - mn, [r, g, b] = c, l = (mx + mn) / 2;
+    const H = !dd ? 0 : mx === r ? ((g - b) / dd + 6) % 6 : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4, lin = c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return { h: H * 60, s: dd ? dd / (1 - Math.abs(2 * l - 1)) : 0, L: 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] }; };
+  const hides = (p, q) => { const dh = Math.abs(p.h - q.h); return p.s > 0.2 && q.s > 0.2 && Math.min(dh, 360 - dh) < 20 && (Math.max(p.L, q.L) + 0.05) / (Math.min(p.L, q.L) + 0.05) < 2.4; };
+  const hid = paints.filter((x) => { const [p, ...st] = x.split("/").map(col); return st.some((q) => hides(p, q)); });
+  ok(!hid.length, `${name}: no paint hides a stripe (a stripe of the body's own hue turns white on it) ${hid.join(" ")}`);
   // the 3 environments: each has its own background and its own reflection map
   const envs = {}; for (const e of ["studio", "hangar", "sky"]) { await set("env", e); await settle(300); envs[e] = await ev(() => ({ bg: __v3d.scene.background && __v3d.scene.background.uuid, env: __v3d.scene.environment && __v3d.scene.environment.uuid, calls: __v3d.stats().calls })); }
   R.environments = Object.fromEntries(Object.entries(envs).map(([k, v]) => [k, { drawCalls: v.calls }]));

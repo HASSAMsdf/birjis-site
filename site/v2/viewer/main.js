@@ -104,6 +104,10 @@ function boot() {
     const detail = skinDetail(M.root, P, [mats.paint, mats.stripe, mats.stripe2], { size: level === "high" ? 2048 : 1024, relief: level !== "low", anisotropy: level === "low" ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy()), marks: !trial });
     // inside parts are hidden until X-ray, a system, the cutaway or the lab; the seats and the two control wheels stay, they show through the windows
     const rest = (g) => !!g.userData.seen, eng = M.groups.engine; Object.values(P).forEach((g) => { if (g.userData.internal) g.visible = rest(g); });
+    // the stripes keep their own colours, except one the chosen body colour would hide (PAINTS: within 20 degrees of its hue): that one is white
+    const STRIPE0 = { stripe: mats.stripe.color.clone(), stripe2: mats.stripe2.color.clone() }, HSL = {}, WHITE = new THREE.Color(PAINTS[0][1]);
+    const stripes = (hue) => { for (const k of ["stripe", "stripe2"]) { const c = STRIPE0[k].getHSL(HSL, THREE.SRGBColorSpace), dh = Math.abs(c.h * 360 - hue);
+      mats[k].color.copy(hue !== undefined && c.s > 0.2 && Math.min(dh, 360 - dh) < 20 ? WHITE : STRIPE0[k]); } };
     const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
 
     // ---- render on demand
@@ -373,7 +377,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       else if (a === "more") { more.hidden = !more.hidden; b.setAttribute("aria-expanded", String(!more.hidden)); }
       else if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("vfull")); else wrap.classList.toggle("vfull"); setTimeout(size, 200); } });
     more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value;
-      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") { setEnv(v); relight(true); } else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); mats.plastic.color.copy(mats.paint.color); relight(true); }
+      if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") { setEnv(v); relight(true); } else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); mats.plastic.color.copy(mats.paint.color); stripes(PAINTS[v][2]); relight(true); }
       else if (s === "tour") tour(v); else if (s === "pick") { if (v) select(v); } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
     canvas.addEventListener("keydown", (e) => { const k = e.key, r = 0.08; const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
       if (k === "ArrowLeft") sph.theta -= r; else if (k === "ArrowRight") sph.theta += r; else if (k === "ArrowUp") sph.phi = Math.max(0.15, sph.phi - r); else if (k === "ArrowDown") sph.phi = Math.min(controls.maxPolarAngle, sph.phi + r);
@@ -425,6 +429,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
   }
 }
 const SYSNAME = { structure: "الهيكل", cabin: "المقصورة", tail: "الذيل", controls: "أدوات التحكم", gear: "جهاز الهبوط", engine: "المحرك", oil: "الزيت", fuel: "الوقود", induction: "السحب والعادم والتبريد", ignition: "الإشعال والتشغيل", prop: "المروحة", electrical: "الكهرباء", instruments: "الأجهزة والسلامة" };
-const PAINTS = [["أبيض", "#f4f5f7"], ["كهرماني بيرجس", "#ffb23e"], ["كحلي", "#1b2433"], ["رمادي", "#9aa3ad"], ["أحمر", "#b8322c"], ["أخضر", "#2f7d57"], ["سماوي", "#5fa4ea"]];
+// [name, body colour, the hue (degrees) of a stripe it would hide: a stripe within 20 degrees of it is painted white on this body, so the
+// navy and the red bodies keep their cheat-lines on either outside (the trial's red and navy, the drawn one's amber and navy)]
+const PAINTS = [["أبيض", "#f4f5f7"], ["كهرماني بيرجس", "#ffb23e", 36], ["كحلي", "#1b2433", 218], ["رمادي", "#9aa3ad"], ["أحمر", "#b8322c", 2], ["أخضر", "#2f7d57"], ["سماوي", "#5fa4ea"]];
 const escH = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 if (host) boot();
