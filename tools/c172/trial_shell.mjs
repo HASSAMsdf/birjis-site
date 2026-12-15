@@ -19,6 +19,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { MeshoptSimplifier as MS } from "meshoptimizer";
+import { decodeShell } from "../../site/v2/viewer/shell.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SRC = "assets/c172/trial-c172.glb", OUT = "site/v2/viewer/c172-shell.bin";
@@ -95,9 +96,36 @@ function rims(m, inner, pick) { const o = piece([], [], []); for (const L of loo
     const u = [0, 1, 2].map((c) => q[1][c] - q[0][c]), v = [0, 1, 2].map((c) => q[3][c] - q[0][c]), nr = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...nr) || 1;
     const b0 = o.P.length / 3; for (const p of q) { o.P.push(...p); o.N.push(nr[0] / l, nr[1] / l, nr[2] / l); o.tag.push(0); } o.I.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3); } return o; }
 
-// fewer triangles where the surface is flat enough: `err` metres at most, open edges and creases (split vertices) stay where they are
-function simplify(m, err) { if (ntri(m) < 300) return m;
-  const [idx] = MS.simplify(new Uint32Array(m.I), new Float32Array(m.P), 3, 3, err, ["LockBorder", "ErrorAbsolute"]); return compact(m.P, m.N, m.tag, Array.from(idx)); }
+// fewer triangles where the surface is flat enough: `err` metres at most, open edges and creases (split vertices) stay where they are.
+// `nw` > 0 also weighs the normals (meshopt's simplifyWithAttributes): the moving surfaces (flaps, ailerons, elevator, tab, rudder) keep
+// more triangles round their noses, so they stay round when a lesson frames one up close
+MS.useExperimentalFeatures = true;
+const SURF_NW = 0.2;
+function simplify(m, err, nw) { if (ntri(m) < 300) return m;
+  const I = new Uint32Array(m.I), P = new Float32Array(m.P), F = ["LockBorder", "ErrorAbsolute"];
+  const [idx] = nw ? MS.simplifyWithAttributes(I, P, 3, new Float32Array(m.N), 3, [nw, nw, nw], null, 3, err, F) : MS.simplify(I, P, 3, 3, err, F);
+  return compact(m.P, m.N, m.tag, Array.from(idx)); }
+// a simplified piece can leave a big triangle on a vertex whose normal belongs to another face of the surface (a collapse onto the
+// nose's or the trailing edge's own copy of a point): the underside of a flap then shades as its leading edge (a band of sky and a saw
+// edge). Each corner whose normal is more than 45 degrees off its triangle gets the normal of the faces round that point that lie
+// within 40 degrees of the triangle (area-weighted); every other corner keeps the trial's normal
+const cosD = (deg) => Math.cos((deg * Math.PI) / 180);
+function faceN(m, t) { const a = m.I[t * 3] * 3, b = m.I[t * 3 + 1] * 3, c = m.I[t * 3 + 2] * 3, P = m.P, e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
+  return [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]]; }   // length = twice the area
+function fixCorners(m) { const nt = ntri(m), FN = [], at = new Map(), o = piece(m.P.slice(), m.N.slice(), m.I.slice(), m.tag.slice()), made = new Map();
+  for (let t = 0; t < nt; t++) { const f = faceN(m, t); FN.push(f); for (let k = 0; k < 3; k++) { const key = wkey(m.P, m.I[t * 3 + k]); if (!at.has(key)) at.set(key, []); at.get(key).push(t); } }
+  for (let t = 0; t < nt; t++) { const f = FN[t], l = Math.hypot(...f); if (l < 1e-14) continue;
+    for (let k = 0; k < 3; k++) { const v = m.I[t * 3 + k], d = (f[0] * m.N[v * 3] + f[1] * m.N[v * 3 + 1] + f[2] * m.N[v * 3 + 2]) / l; if (d >= cosD(45)) continue;
+      const s = [0, 0, 0]; for (const u of at.get(wkey(m.P, v))) { const g = FN[u], lg = Math.hypot(...g); if (lg > 1e-14 && (g[0] * f[0] + g[1] * f[1] + g[2] * f[2]) / (lg * l) >= cosD(40)) for (let c = 0; c < 3; c++) s[c] += g[c]; }
+      const ls = Math.hypot(...s), n = s.map((c) => c / ls), mk = v + ":" + n.map((c) => Math.round(c * 1e4)).join(",");
+      if (!made.has(mk)) { made.set(mk, o.P.length / 3); o.P.push(m.P[v * 3], m.P[v * 3 + 1], m.P[v * 3 + 2]); o.N.push(...n); o.tag.push(m.tag[v]); }
+      o.I[t * 3 + k] = made.get(mk); } }
+  return made.size ? o : m; }
+// the share of a piece's area whose triangles have a corner normal more than 45 degrees off the face (the --check guard: at most 2 %)
+function badNormals(P, N, I) { let area = 0, bad = 0; for (let t = 0; t < I.length; t += 3) { const v = [I[t], I[t + 1], I[t + 2]], a = v[0] * 3, b = v[1] * 3, c = v[2] * 3;
+    const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]], f = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], l = Math.hypot(...f);
+    if (l < 1e-12) continue; area += l; if (v.some((q) => (f[0] * N[q * 3] + f[1] * N[q * 3 + 1] + f[2] * N[q * 3 + 2]) / l < cosD(45))) bad += l; }
+  return area ? bad / area : 0; }
 
 // ---------- 2D helpers for the openings: the body's surface charted as (x, round-the-body distance from the top)
 const YC = 1.4, RC = 0.55, chart = (x, y, z) => [x, RC * Math.atan2(z, y - YC)];
@@ -117,7 +145,7 @@ function build() {
   const spin0 = prim("Propeller", "stripe_navy"), TX = NOSE - box(spin0)[3], T = (m) => move(m, (x, y, z) => [x + TX, y, z]);
   const get = (node, mat) => T(prim(node, mat)), pivot = (node) => [nodes[node].t[0] + TX, nodes[node].t[1], nodes[node].t[2]];
   const centre = (m) => { const b = box(m); return [(b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2]; };
-  const out = [], put = (part, name, mat, m, err, frame) => { if (!m || !m.I.length) throw new Error("trial_shell: empty piece " + name); out.push({ part, name, mat, frame: frame || null, m: err ? simplify(m, err) : m }); };
+  const out = [], put = (part, name, mat, m, err, frame) => { if (!m || !m.I.length) throw new Error("trial_shell: empty piece " + name); out.push({ part, name, mat, frame: frame || null, m: fixCorners(err ? simplify(m, err) : m) }); };
 
   // the wheels: on the data file's stations (the nose wheel at gear.nose_x, the main wheels one verified wheelbase behind it); sizes and the
   // track stay the trial's
@@ -204,7 +232,7 @@ function build() {
   const AX = { flap: [0.00995, 0.03764, 0.99924], aileron: [0.0474, 0.03291, 0.99833] };
   for (const [id, node, ax] of [["wing_flaps", "Flap", AX.flap], ["aileron", "Aileron", AX.aileron]]) for (const [S, s] of [["_r", 1], ["_l", -1]]) {
     const nd = node + (s > 0 ? "_R" : "_L"); hinges[id + S] = { p: R6(pivot(nd)), a: R6(s > 0 ? ax : [-ax[0], -ax[1], ax[2]]) };   // the left one mirrored, then turned round to point right
-    put(id, id + S + "_mesh", "paint", get(nd, "paint_white"), 0.0002, id + S); }
+    put(id, id + S + "_mesh", "paint", simplify(get(nd, "paint_white"), 0.0002, SURF_NW), 0, id + S); }
   put("wing_strut", "wing_strut_mesh", "paint", merge([get("Strut_R", "paint_white"), get("Strut_L", "paint_white")]));
   put("pitot_static", "pitot_static_mesh", "metal", get("PitotTube", "metal"));
 
@@ -215,12 +243,12 @@ function build() {
     let te = 1e9; for (let i = 0; i < E.P.length; i += 3) if (E.P[i + 2] > TT[0] && E.P[i + 2] < TT[1]) te = Math.min(te, E.P[i]);
     let [rest1, tab] = clip(E, (x, y, z) => z - TT[0], tabTag); let r2; [tab, r2] = clip(tab, (x, y, z) => z - TT[1], tabTag); let r3; [tab, r3] = clip(tab, (x) => x - (te + TC), tabTag);
     const body = merge([rest1, r2, r3]), capT = (m) => caps(m, (L, q) => L.every((i) => q.tag[i] === tabTag));
-    const bs = simplify(body, 0.0002), ts = simplify(tab, 0.0002);
+    const bs = simplify(body, 0.0002, SURF_NW), ts = simplify(tab, 0.0002, SURF_NW);
     put("elevator", "elevator_mesh", "paint", merge([bs, capT(bs)]), 0, "elevator"); put("elevator_trim_tab", "elevator_trim_tab_mesh", "paint", merge([ts, capT(ts)]), 0, "elevator"); }
   put("vertical_stabilizer", "vertical_stabilizer_mesh", "paint", get("VStab", "paint_white"), 0.0003);
   put("vertical_stabilizer", "beacon", "light_red", get("Beacon", "nav_red"));
   hinges.rudder = { p: R6(pivot("Rudder")), a: [-0.05625, 0.99842, 0] };
-  put("rudder", "rudder_mesh", "paint", get("Rudder", "paint_white"), 0.0002, "rudder");
+  put("rudder", "rudder_mesh", "paint", simplify(get("Rudder", "paint_white"), 0.0002, SURF_NW), 0, "rudder");
   put("fuselage", "tail_light", "light_white", get("TailLight", "nav_white"));
   put("fuselage", "antennas_body", "dark", get("Antennas", "dark"), 0.0003);
 
@@ -267,8 +295,14 @@ function encode({ sha, TX, hinges, marks, colours, out }) {
   const top = Buffer.alloc(8); top.write("B7SH", 0, "latin1"); top.writeUInt32LE(hj.length, 4); return Buffer.concat([top, hj, ...blocks]);
 }
 
+// what the viewer and the app will read (shell.js): no piece has more than 2 % of its area on triangles with a corner normal 45 degrees
+// off the face (the shading artefacts simplification can leave)
+function guard(bin) { const SH = decodeShell(new Uint8Array(bin)), bad = [];
+  for (const pc of SH.pieces) { const f = badNormals(pc.position, pc.normal, pc.index); if (f > 0.02) bad.push(`${pc.name}: ${(f * 100).toFixed(1)} % of its area shades off its faces`); }
+  if (bad.length) throw new Error("trial_shell: " + bad.slice(0, 8).join("; ")); }
+
 await MS.ready;
-const r = build(), bin = encode(r), file = path.join(ROOT, OUT);
+const r = build(), bin = encode(r), file = path.join(ROOT, OUT); guard(bin);
 if (process.argv.includes("--check")) {
   const now = fs.existsSync(file) ? fs.readFileSync(file) : null;
   if (!now || !now.equals(bin)) { console.error(`trial_shell --check: ${OUT} is not what tools/c172/trial_shell.mjs writes from ${SRC}; run node tools/c172/trial_shell.mjs`); process.exit(1); }
