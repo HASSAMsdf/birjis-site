@@ -1,0 +1,46 @@
+/* /c172/flight/: the start screen and the live cockpit screen (site/v2/flight/main.js). Tokens of site/v2/base.css; logical
+   properties only; letter-spacing 0 for Arabic. The cockpit screen covers the page (position fixed) and keeps the safe areas.
+   The canvas, the hit layer and the instruments are dir="ltr" (the panel is never mirrored); the bars and the modes are RTL. */
+.flight-app{min-block-size:40vh;letter-spacing:0}
+.fl-start .fl-cards{margin-block:16px}
+.fl-go{display:block;inline-size:100%;font:inherit;color:inherit;text-align:start;text-decoration:none;cursor:pointer}
+.fl-go:hover,.fl-go:focus-visible{border-color:var(--accent)}
+.fl-soon{opacity:.6}
+.fl-soon .chip{color:var(--muted)}
+.fl-nogl{margin-block:16px}
+.fl-nogl p{margin:0 0 8px}
+.fl-nogl a{color:inherit;text-decoration:underline}
+
+html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
+.fl-app{position:fixed;inset:0;z-index:30;display:grid;background:var(--bg);color:var(--ink);font-family:var(--font);letter-spacing:0;line-height:1.5;
+  padding-block-start:env(safe-area-inset-top);padding-block-end:env(safe-area-inset-bottom);
+  padding-inline:max(env(safe-area-inset-left),env(safe-area-inset-right));
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"bar" "pre" "stage" "panel"}
+.fl-bar{grid-area:bar;display:flex;align-items:center;gap:8px;padding-block:6px;padding-inline:12px;background:var(--panel);border-block-end:1px solid var(--line)}
+.fl-back{padding-inline:12px}
+.fl-title{flex:1;min-inline-size:0;margin:0;font-size:18px;line-height:1.3}
+.fl-var{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px}
+.fl-var select{min-block-size:44px;padding-inline:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink)}
+.fl-presets{grid-area:pre;display:flex;gap:6px;overflow-x:auto;padding-block:6px;padding-inline:12px;scrollbar-width:thin;background:var(--bg)}
+.fl-pre{flex:none;min-block-size:44px;min-inline-size:44px;padding-block:6px;padding-inline:14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;touch-action:manipulation}
+.fl-pre[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.fl-pre:focus-visible,.fl-var select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-stage{grid-area:stage;position:relative;overflow:hidden;min-block-size:0;background:var(--bg2);touch-action:none;user-select:none;-webkit-user-select:none}
+.fl-canvas{position:absolute;inset:0;display:block;inline-size:100%;block-size:100%}
+.fl-hitlayer{position:absolute;inset:0;z-index:1}
+.fl-panel{grid-area:panel;max-block-size:34vh;overflow:auto;padding-block:8px;padding-inline:12px;background:var(--panel);border-block-start:1px solid var(--line)}
+.fl-panel .tabs{margin:0 0 8px}
+.fl-panel .tabs button{min-block-size:44px}
+.fl-panel .locked{margin:8px 0;padding-block:16px}
+.fl-small{margin:8px 0 0;color:var(--muted);font-size:13px}
+.fl-stage .fl-card{max-block-size:min(48%,60vh)}   /* the card leaves most of the panel in view (it scrolls) */
+@media (orientation:landscape){
+  .fl-app{grid-template-columns:minmax(240px,min(34vw,340px)) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar stage" "pre stage" "panel stage"}
+  .fl-presets{flex-wrap:wrap;overflow:visible;border-inline-end:1px solid var(--line)}
+  .fl-bar{border-inline-end:1px solid var(--line)}
+  .fl-panel{max-block-size:none;border-block-start:0;border-inline-end:1px solid var(--line)}
+}
+@media (orientation:landscape) and (max-height:480px){
+  .fl-title{display:none}
+  .fl-pre{font-size:14px;padding-inline:10px}
+}

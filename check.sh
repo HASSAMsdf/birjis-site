@@ -36,4 +36,6 @@ node tests/zaincash_v2_test.mjs     # R086: the ZainCash v2 adapter against a fa
 node tests/v2_ui_test.js
 node scripts/check-3d.mjs
 node scripts/check-cessna-3d.mjs    # the Cessna viewer part by part: the 100 cards (list and a click in the picture), paints, environments, explode, dispose, console
+node --test tests/sim/                # the live cockpit's pure modules in Node: params, systems, engine, nav, avionics data, hits, ui, modes
+node tests/flight_cockpit_test.js     # the live cockpit /c172/flight/: every control from its hit button or sheet, 44 px targets, draw calls per preset, 2017-2022, modes, memory after leaving
 echo "ALL CHECKS PASSED"

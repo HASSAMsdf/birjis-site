@@ -1,0 +1,597 @@
+// The element card, the bottom sheet, toasts and the click feedback of the live cockpit (docs/flight-contract.md, "Interaction").
+// Arabic RTL HTML over the scene: nothing here draws into a canvas or the 3D scene. Every text is escaped; Latin words, numbers and
+// units sit inside <bdi dir="ltr">.
+//
+// createUI({ root, controls, hotspots, facts, sys?, onControl?(id), onCardClose?() }) ->
+//   { card(id, sys), closeCard(), sheet(ids, handlers), closeSheet(), update(sys), toast(text, ms?), feedback(), setMuted(bool),
+//     cardId, sheetIds, el, destroy() }
+//   controls  data/cockpit-controls.json (whole object: its "groups" name a sheet of several elements) or its controls array
+//   hotspots  content/c172/cockpit.json (or its hotspots array): the «اقرأ عنه» text of each element's "hotspot"
+//   facts     the "birjis:facts" map {key:{value,unit,status}} (main.js passes it): {{fact:key}} shows only a verified value, a
+//             needs_review fact «قيد التحقق», an unknown key «؟» (the rule of site/v2/cockpit/embed.js factTxt)
+//   onControl when given, the card of an operable element has a «تحكّم به بأزرار كبيرة» button that calls onControl(id)
+// card(id, sys): name_ar, name_en (dir ltr), the live state in words, what it does (the control's fn_ar when present, else the
+//   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
+//   open card and every live value of the open sheet (cheap: call it when sys changed or once a frame).
+// sheet(ids, handlers): a bottom sheet with the right big control per element (see sheetKind). handlers = { sys, set(id, v),
+//   press(id), release(id), turn(id, n), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to handlers.set/press/
+//   release/turn when given, else straight to handlers.sys (sys.set/press/release/turn): a plain input, never a decoration.
+//   With pick(id) the sheet is a chooser (the quiz's group target): one big button per element, that calls pick(id) and closes.
+//   The sheet closes on Escape, its close button or a tap outside it, and gives the focus back (Escape and the close button) to
+//   handlers.returnFocus or to what had it before.
+// feedback(): a short generated click (Web Audio; the AudioContext is made on the first user gesture, no audio file) and
+//   navigator.vibrate?.(10).
+// The pure helpers (esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, ...) need no DOM, so
+// tests/sim/ui.test.mjs runs them in Node.
+
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+// {{fact:key}} -> «value unit» (verified facts only); a fact still under review «قيد التحقق»; an unknown key «؟»
+export function factTxt(s, facts = {}) {
+  const FA = facts || {};
+  return esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => {
+    const f = FA[k];
+    if (f && f.status === "verified") return `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`;
+    return f ? `<span class="nr" data-k="${esc(k)}" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>` : "؟";
+  });
+}
+
+export const controlsList = (c) => (Array.isArray(c) ? c : c && Array.isArray(c.controls) ? c.controls : []);
+export const groupsOf = (c) => (c && !Array.isArray(c) && c.groups) || {};
+export const hotspotList = (h) => (Array.isArray(h) ? h : h && Array.isArray(h.hotspots) ? h.hotspots : []);
+
+// ---- positions in words
+export const POS_AR = {
+  ON: "مشغّل", OFF: "مطفأ", ARM: "جاهز", TEST: "اختبار", SET: "مشدودة", IN: "مدفوع", OUT: "مسحوب", EMPTY: "لا شيء موصول",
+  PLUGGED: "جهاز موصول", LEFT: "الخزان الأيسر", RIGHT: "الخزان الأيمن", BOTH: "الاثنان", R: "الأيمن فقط", L: "الأيسر فقط",
+  START: "تشغيل المحرك", RESET: "إعادة الضبط",
+};
+const KEY_POS_AR = {
+  "fuel.shutoff": { ON: "مفتوح", OFF: "مغلق" },
+  "fuel.selector": { LEFT: "الخزان الأيسر", BOTH: "الخزانان", RIGHT: "الخزان الأيمن" },
+  "eng.mags": { OFF: "مطفأ", R: "المغنيط الأيمن فقط", L: "المغنيط الأيسر فقط", BOTH: "المغنيطان", START: "تدوير المحرك" },
+  "elec.stby": { ARM: "جاهزة للتغذية", OFF: "مطفأة", TEST: "اختبار" },
+  "air.alt_static": { ON: "مسحوب: المصدر البديل", OFF: "مدفوع: المصدر العادي" },
+  "ctl.park": { OFF: "محرَّرة", SET: "مشدودة" },
+  "elt.mode": { ARM: "جاهز", ON: "يرسل إشارة الطوارئ", RESET: "إعادة الضبط" },
+  "disp.backup": { ON: "مضغوط", OFF: "غير مضغوط" },
+};
+const CB_AR = { IN: "مدفوع: الدائرة موصولة", OUT: "مسحوب: الدائرة مفصولة" };
+const AUDIO_AR = { ON: "مفعّل", OFF: "غير مفعّل" };
+export function posWord(c, p) {
+  const k = (c && c.state_key) || "";
+  const m = KEY_POS_AR[k] || (k.startsWith("cb.") ? CB_AR : k.startsWith("audio.") ? AUDIO_AR : null);
+  return (m && m[p]) || POS_AR[p] || "";
+}
+const AXIS_AR = { pitch: "الميل الطولي", roll: "الميلان", rudder: "الدفّة", brake_left: "الفرامل اليسرى", brake_right: "الفرامل اليمنى" };
+
+// ---- which big control the sheet gives an element
+//   display: no control (state only) · positions: one button per position (toggle, rotary) · press: a big press button (momentary)
+//   slider: range + − / + (a knob with min/max) · encoder: − / + (+ «مزامنة» when positions.push) · detents: one button per detent
+//   (a lever with positions) · pad: a 2-D pad that springs back (a lever with axes: yoke, pedals)
+export function sheetKind(c) {
+  if (!c) return "display";
+  const p = c.positions;
+  if (c.type === "momentary") return "press";
+  if ((c.type === "toggle" || c.type === "rotary") && Array.isArray(p)) return "positions";
+  if (c.type === "knob" && p && !Array.isArray(p)) return p.encoder ? "encoder" : typeof p.min === "number" ? "slider" : "display";
+  if (c.type === "lever" && Array.isArray(p)) return "detents";
+  if (c.type === "lever" && p && Array.isArray(p.axes)) return "pad";
+  return "display";
+}
+// the positions that spring back when let go (momentary_to: START -> BOTH, TEST -> OFF, RESET -> ARM)
+export const springs = (c) => Object.keys((c && c.momentary_to) || {});
+export const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
+export function softkeyNumber(c) { const m = /^softkey_(\d+)$/.exec((c && c.id) || ""); return m ? Number(m[1]) : 0; }
+// the label the avionics module writes above PFD softkey n, when there is one
+export function softkeyLabel(n, sys) {
+  const l = sys && sys.out && sys.out.avionics && sys.out.avionics.softkeys && sys.out.avionics.softkeys.pfd ? sys.out.avionics.softkeys.pfd[n - 1] : null;
+  return typeof l === "string" && l.trim() ? l.trim() : null;
+}
+
+// ---- the live state in words: [{ ar, latin }] (latin = position, value, unit: shown inside <bdi dir="ltr">)
+const num = (x) => (Number.isFinite(Number(x)) && x !== null && x !== "" ? Number(x) : NaN);
+const fx = (x, d) => (Number.isFinite(num(x)) ? num(x).toFixed(d) : "---");
+const deg3 = (x) => (Number.isFinite(num(x)) ? String(Math.round(num(x))).padStart(3, "0") + "°" : "---");
+const pct = (fr) => `${Math.round(fr * 100)}%`;
+const spct = (x) => { const n = Math.round(x * 100); return `${n > 0 ? "+" : ""}${n}%`; };
+
+function driven(key, out) {
+  const r = out.radio || {}, ap = out.ap || {}, nav = out.nav || {};
+  switch (key) {
+    case "radio.nav_stby": case "radio.nav_active": return r.nav_active == null ? [] : [["الفعّال", `NAV ${fx(r.nav_active, 2)}`], ["الاحتياطي", fx(r.nav_stby, 2)]];
+    case "radio.com_stby": case "radio.com_active": return r.com_active == null ? [] : [["الفعّال", `COM ${fx(r.com_active, 3)}`], ["الاحتياطي", fx(r.com_stby, 3)]];
+    case "nav.baro_inhg": return nav.baro_inhg == null ? [] : [["ضبط الضغط", `${fx(nav.baro_inhg, 2)} inHg`]];
+    case "nav.sb_baro_inhg": return nav.sb_baro_inhg == null ? [] : [["ضبط الضغط", `${fx(nav.sb_baro_inhg, 2)} inHg`]];
+    case "nav.gi275_baro_inhg": return nav.gi275_baro_inhg == null ? [] : [["ضبط الضغط", `${fx(nav.gi275_baro_inhg, 2)} inHg`]];
+    case "nav.crs_deg": return nav.crs_deg == null ? [] : [["المسار المختار", `CRS ${deg3(nav.crs_deg)}`]];
+    case "ap.hdg_bug_deg": return ap.hdg_bug_deg == null ? [] : [["مؤشر الاتجاه", `HDG ${deg3(ap.hdg_bug_deg)}`]];
+    case "ap.alt_sel_ft": return ap.alt_sel_ft == null ? [] : [["الارتفاع المختار", `${Math.round(num(ap.alt_sel_ft))} ft`]];
+    case "ap.on": return ap.on == null ? [] : [[ap.on ? "الطيار الآلي يعمل" : "الطيار الآلي لا يعمل", ap.on ? "AP" : ""]];
+    case "ap.fd": return ap.fd == null ? [] : [[ap.fd ? "موجّه الطيران ظاهر" : "موجّه الطيران مخفي", ap.fd ? "FD" : ""]];
+    case "ap.lmode": return ap.fd ? [["النمط الأفقي", ap.lmode]] : [];
+    case "ap.vmode": return ap.fd ? [["النمط العمودي", ap.vmode]] : [];
+    case "ap.vs_fpm":
+      if (!ap.fd) return [];
+      if (ap.vmode === "VS") return [["المعدل المختار", `${Math.round(num(ap.vs_fpm))} fpm`]];
+      if (ap.vmode === "ALT") return [["الارتفاع المثبّت", `${Math.round(num(ap.alt_hold_ft))} ft`]];
+      return [["زاوية الميل المثبّتة", `${fx(ap.pitch_ref_deg, 1)}°`]];
+    case "radio.tx": return r.tx == null ? [] : [[r.tx ? "يرسل الآن" : "لا يرسل", r.mic || ""]];
+    case "disp.reversion": return out.disp ? [[out.disp.reversion ? "الشاشتان في الوضع الاحتياطي" : "العرض العادي", out.disp.reversion ? "REVERSION" : ""]] : [];
+    case "elec.alt_online": return out.elec ? [[out.elec.altOnline ? "المولّد يشحن" : "المولّد لا يشحن", ""]] : [];
+    default: return [];
+  }
+}
+// the power a key or knob needs to act (the rules of sim/systems.js), or null when it needs none
+function needsPower(c, pw) {
+  const k = c.state_key || "";
+  if (/^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|ptt|ptt_hand)$/.test(k)) return pw.radios;
+  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k.startsWith("pfd.") || k.startsWith("fms.")) return pw.pfd;
+  if (k === "nav.gi275_baro") return pw.gi275;
+  if (k.startsWith("ap.key_")) return pw.ap;
+  if (k.startsWith("audio.")) return pw.audio;
+  return null;
+}
+function switchedLoad(c, pw) {   // a switched load that is ON: does it get power?
+  const k = c.state_key || "";
+  if (k.startsWith("lights.") && pw.lights) return pw.lights[k.slice(7)];
+  if (k === "elec.pitot_heat") return pw.pitotHeat;
+  if (k === "fuel.pump") return pw.fuelPump;
+  return null;
+}
+function displayParts(c, out, add) {
+  const pw = out.pwr || {};
+  if (c.id === "pfd" || c.id === "mfd") { if (typeof pw[c.id] === "boolean") add(pw[c.id] ? "تعمل" : "مطفأة: لا كهرباء"); if (c.id === "pfd" && pw.pfd && out.disp && out.disp.reversion) add("تعرض مؤشرات المحرك أيضاً", "REVERSION"); return; }
+  if (c.id === "gi275") { if (typeof pw.gi275 === "boolean") add(pw.gi275 ? "يعمل" : "مطفأ: لا كهرباء"); if (pw.gi275 && pw.gi275Battery) add("على بطاريته الداخلية"); return; }
+  if (c.id === "eis") { if (out.disp) add("معروض على", out.disp.reversion ? "PFD" : "MFD"); return; }
+  if (c.id === "hour_meter") { if (out.eng && Number.isFinite(out.eng.hobbs_h)) add("القراءة", `${fx(out.eng.hobbs_h, 1)} h`); return; }
+  if (c.id === "sb_ai") { if (Number.isFinite(out.vac_inhg)) add("الفاكيوم", `${fx(out.vac_inhg, 1)} inHg`); }
+}
+
+export function stateOf(c, sys) {
+  if (!c) return [];
+  const sw = (sys && sys.sw) || {}, out = (sys && sys.out) || {}, pw = out.pwr || null;
+  const v = c.state_key && sw[c.state_key] !== undefined ? sw[c.state_key] : c.default;
+  const parts = [];
+  const add = (ar, latin = "") => parts.push({ ar, latin: latin == null ? "" : String(latin) });
+  const kind = sheetKind(c);
+  switch (kind) {
+    case "display": displayParts(c, out, add); break;
+    case "positions": add(posWord(c, v) || "الموضع", v); break;
+    case "press": {
+      if (c.value !== undefined) {
+        const on = v === c.value;
+        add(c.state_key === "audio.mic" ? (on ? "مختار للإرسال" : "اضغطه لاختياره للإرسال") : on ? "مختار" : "اضغطه لاختياره", c.value);
+        break;
+      }
+      add("اضغط");
+      const n = softkeyNumber(c);
+      if (n) { const l = softkeyLabel(n, sys); if (l) add("اسمه على الشاشة الآن", l); else add("مفتاح شاشة", String(n)); }
+      if (out.lamps && out.lamps[c.id]) add("مضاء");
+      break;
+    }
+    case "slider": {
+      const { min, max } = c.positions, x = Number.isFinite(num(v)) ? num(v) : min, fr = max > min ? (x - min) / (max - min) : 0;
+      if (c.state_key === "eng.throttle") add(fr <= 0.001 ? "مسحوب كله: خمول" : fr >= 0.999 ? "مدفوع كله: قدرة كاملة" : "مفتوح", pct(fr));
+      else if (c.state_key === "eng.mixture") { if (fr <= 0.001) add("مسحوب كله: قطع الوقود", "IDLE CUTOFF"); else if (fr >= 0.999) add("مدفوع كله: غني كاملاً", "FULL RICH"); else add("بين الطرفين", pct(fr)); }
+      else if (c.state_key === "ctl.trim") add(x > 0.005 ? "المقدمة لفوق" : x < -0.005 ? "المقدمة لتحت" : "في الوسط", spct(x));
+      else add(fr <= 0.001 ? "على الصفر" : fr >= 0.999 ? "على الأقصى" : "مضبوط على", pct(fr));
+      break;
+    }
+    case "encoder": {
+      const d = c.drives ? driven(c.drives, out) : [];
+      if (d.length) d.forEach(([a, l]) => add(a, l)); else add("عدد النقرات", String(Number.isFinite(num(v)) ? num(v) : 0));
+      break;
+    }
+    case "detents": {
+      add("الذراع على", `${v}°`);
+      if (Number.isFinite(out.flaps_deg)) add("القلابات الآن", `${Math.round(out.flaps_deg)}°`);
+      if (pw && pw.flapsMotor === false && Number.isFinite(out.flaps_deg) && Math.abs(out.flaps_deg - num(v)) > 0.5) add("لا كهرباء: القلابات لا تتحرك");
+      break;
+    }
+    case "pad": {
+      const axes = c.positions.axes, arr = Array.isArray(v) ? v : [];
+      axes.forEach((a, i) => { const x = Number(arr[i]) || 0; add(AXIS_AR[a] || a, /^brake/.test(a) ? pct(Math.max(0, x)) : spct(x)); });
+      break;
+    }
+    default: break;
+  }
+  if (kind !== "encoder" && c.drives && !(c.value !== undefined)) driven(c.drives, out).forEach(([a, l]) => add(a, l));
+  if (pw) {
+    const need = kind === "press" || kind === "encoder" || (kind === "positions" && (c.state_key || "").startsWith("audio.")) ? needsPower(c, pw) : null;
+    if (need === false) add("لا كهرباء: لا يستجيب الآن");
+    if (kind === "positions" && v === "ON" && switchedLoad(c, pw) === false) add("لا كهرباء على الناقل");
+  }
+  return parts;
+}
+export const stateHTML = (parts) => parts.map((p) => `${esc(p.ar)}${p.latin ? ` <bdi dir="ltr">${esc(p.latin)}</bdi>` : ""}`).join(" · ");
+export const stateText = (parts) => parts.map((p) => (p.latin ? `${p.ar} ${p.latin}` : p.ar)).join("، ");
+
+// the card's inner HTML (pure)
+export function cardHTML(c, { hotspot = null, sys = null, facts = {}, control = false, titleId = "" } = {}) {
+  if (!c) return "";
+  const h = hotspot;
+  const fn = typeof c.fn_ar === "string" && c.fn_ar.trim() ? c.fn_ar : "";
+  const steps = h && Array.isArray(h.checklist_steps) && h.checklist_steps.length ? `<p class="fl-muted">في قائمة الفحص: ${h.checklist_steps.map(esc).join("، ")}</p>` : "";
+  const review = h && Array.isArray(h.needs_review) && h.needs_review.length ? `<p class="chip draft">قيد التحقق: ${h.needs_review.map((n) => esc(n && n.claim_ar)).join(" · ")}</p>` : "";
+  const about = h ? `<details class="fl-read"${fn ? "" : " open"}><summary>اقرأ عنه${h.name_ar && h.name_ar !== c.name_ar ? `: ${esc(h.name_ar)}` : ""}</summary><p>${factTxt(h.desc_ar, facts)}</p>${steps}${review}</details>` : "";
+  return `<div class="fl-card-head"><h3 class="fl-card-t"${titleId ? ` id="${esc(titleId)}"` : ""}>${esc(c.name_ar)}</h3><button type="button" class="fl-x" data-close aria-label="أغلق البطاقة">×</button></div>
+<p class="fl-en" dir="ltr" lang="en">${esc(c.name_en)}</p>
+<p class="fl-state" data-state aria-live="off">${stateHTML(stateOf(c, sys))}</p>
+${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
+}
+
+// ---------------------------------------------------------------- DOM part (browser only)
+const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:var(--ink,#FAFAFA);letter-spacing:0;line-height:1.6;font-size:16px}
+:where(.fl-ui) bdi[dir="ltr"]{unicode-bidi:isolate;font-family:var(--mono,ui-monospace,monospace);font-size:.95em}
+:where(.fl-ui) :focus-visible{outline:3px solid var(--accent,#FFB23E);outline-offset:2px}
+:where(.fl-card){position:absolute;inset-inline-start:12px;inset-block-end:12px;z-index:20;inline-size:min(380px,calc(100% - 24px));max-block-size:min(60vh,calc(100% - 24px));overflow:auto;background:var(--panel,#111114);border:1px solid var(--line,#27272A);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow,0 10px 30px rgba(0,0,0,.35))}
+:where(.fl-card-head),:where(.fl-sheet-head){display:flex;align-items:center;justify-content:space-between;gap:8px}
+:where(.fl-card-t),:where(.fl-sheet-t){margin:0;font-size:18px;line-height:1.4}
+:where(.fl-en){margin:0 0 8px;color:var(--muted,#A1A1AA);font-size:14px;text-align:end}
+:where(.fl-state){margin:0 0 8px}
+:where(.fl-fn),:where(.fl-note),:where(.fl-muted){margin:0 0 8px}
+:where(.fl-k),:where(.fl-note),:where(.fl-muted){color:var(--muted,#A1A1AA)}
+:where(.fl-read) summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center;color:var(--accent,#FFB23E)}
+:where(.fl-read) p{margin:0 0 8px}
+:where(.fl-x){min-inline-size:44px;min-block-size:44px;border:1px solid var(--line,#27272A);border-radius:12px;background:transparent;color:var(--ink,#FAFAFA);font:inherit;font-size:20px;line-height:1;cursor:pointer}
+:where(.fl-ctl){margin-block-start:4px}
+:where(.fl-sheet){position:fixed;inset-inline:0;inset-block-end:0;z-index:40;max-block-size:min(72vh,72dvh);overflow:auto;overscroll-behavior:contain;background:var(--panel2,#18181B);border-block-start:1px solid var(--line,#27272A);border-start-start-radius:20px;border-start-end-radius:20px;padding-block:12px max(16px,env(safe-area-inset-bottom));padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+:where(.fl-sheet:not([hidden])){animation:fl-up .24s ease-out}
+@keyframes fl-up{from{transform:translateY(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){:where(.fl-sheet:not([hidden])){animation:none}}
+:where(.fl-sec){padding-block:10px;border-block-start:1px solid var(--line,#27272A)}
+:where(.fl-sec-t){margin:0;font-size:16px}
+:where(.fl-sec) .fl-state{color:var(--muted,#A1A1AA)}
+:where(.fl-pos){display:flex;flex-wrap:wrap;gap:8px}
+:where(.fl-big){min-inline-size:72px;min-block-size:52px;padding:6px 14px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--line,#27272A);border-radius:12px;background:var(--panel,#111114);color:var(--ink,#FAFAFA);font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:where(.fl-big) small{font-size:13px}
+:where(.fl-big[aria-pressed="true"]){background:var(--accent,#FFB23E);color:var(--accent-ink,#1A1000);border-color:var(--accent,#FFB23E)}
+:where(.fl-big[data-lit]){box-shadow:inset 0 0 0 2px var(--ok,#52C28A)}
+:where(.fl-big[data-down]),:where(.fl-step[data-down]){background:var(--accent2,#FF9A2E);color:var(--accent-ink,#1A1000)}
+:where(.fl-press){min-inline-size:min(100%,240px);min-block-size:60px}
+:where(.fl-row){display:flex;align-items:center;gap:10px}
+:where(.fl-step){flex:none;min-inline-size:56px;min-block-size:56px;border:1px solid var(--line,#27272A);border-radius:12px;background:var(--panel,#111114);color:var(--ink,#FAFAFA);font:inherit;font-size:24px;line-height:1;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+:where(.fl-range){flex:1;min-inline-size:0;block-size:44px;margin:0;accent-color:var(--accent,#FFB23E)}
+:where(.fl-out){flex:1;text-align:center}
+:where(.fl-sync){margin-block-start:8px}
+:where(.fl-pad){position:relative;inline-size:min(260px,70vw);aspect-ratio:1;margin-inline:auto;border:1px solid var(--line,#27272A);border-radius:16px;background:var(--bg2,#0E0E11);touch-action:none;cursor:crosshair}
+:where(.fl-pad)::before,:where(.fl-pad)::after{content:"";position:absolute;background:var(--line,#27272A)}
+:where(.fl-pad)::before{inset-inline:0;inset-block-start:50%;block-size:1px}
+:where(.fl-pad)::after{inset-block:0;inset-inline-start:50%;inline-size:1px}
+:where(.fl-dot){position:absolute;inset-inline-start:50%;inset-block-start:50%;inline-size:36px;block-size:36px;margin:-18px;border-radius:50%;background:var(--accent,#FFB23E);pointer-events:none;z-index:1}
+:where(.fl-hint){margin:6px 0 0;color:var(--muted,#A1A1AA);font-size:14px}
+:where(.fl-toast){position:fixed;z-index:50;inset-inline:16px;inset-block-end:calc(16px + env(safe-area-inset-bottom));margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--panel2,#18181B);border:1px solid var(--line,#27272A);color:var(--ink,#FAFAFA)}
+:where(.fl-toast:not([data-on])){display:none}`;
+function ensureCss() {
+  if (document.getElementById("fl-ui-css")) return;
+  const s = document.createElement("style");
+  s.id = "fl-ui-css";
+  s.textContent = CSS;
+  document.head.append(s);
+}
+let uid = 0;
+const now = () => (typeof performance !== "undefined" ? performance.now() : 0);
+
+// a button held down (a key, a spring position): down() once on press, up() once on release, from the pointer or the keyboard;
+// a click with no press before it (a screen reader's activation) is a short press. Returns end(): releases a held press.
+function holdButton(b, down, up) {
+  let held = false, at = -1e9;   // at: the last press or release, so the click that follows a real press does not press again
+  const start = () => { if (held) return; held = true; at = now(); b.dataset.down = ""; down(); };
+  const end = () => { if (!held) return; held = false; at = now(); delete b.dataset.down; up(); };
+  b.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button > 0) return; e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} start(); });
+  b.addEventListener("pointerup", end);
+  b.addEventListener("pointercancel", end);
+  b.addEventListener("lostpointercapture", end);
+  b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) start(); } });
+  b.addEventListener("keyup", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); end(); } });
+  b.addEventListener("blur", end);
+  b.addEventListener("click", (e) => { e.preventDefault(); if (!held && now() - at > 600) { start(); end(); } });
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+  return end;
+}
+// a − / + button: one step at once, then repeats while held (400 ms, then every 80 ms); a keyboard or screen-reader click is one step
+function repeatButton(b, fn) {
+  let t1 = 0, t2 = 0, at = -1e9, on = false;   // at: the last pointer press or release (the click after it is not one more step)
+  const stop = () => { clearTimeout(t1); clearInterval(t2); t1 = t2 = 0; delete b.dataset.down; if (on) { on = false; at = now(); } };
+  b.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" && e.button > 0) return;
+    e.preventDefault();
+    try { b.setPointerCapture(e.pointerId); } catch {}
+    stop(); on = true; at = now(); b.dataset.down = ""; fn();
+    t1 = setTimeout(() => { t2 = setInterval(fn, 80); }, 400);
+  });
+  b.addEventListener("pointerup", stop);
+  b.addEventListener("pointercancel", stop);
+  b.addEventListener("lostpointercapture", stop);
+  b.addEventListener("click", (e) => { e.preventDefault(); if (now() - at > 600) fn(); });
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+  return stop;
+}
+const mk = (tag, cls, attrs = {}) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+
+export function createUI(opts = {}) {
+  if (typeof document === "undefined") throw new Error("ui: createUI needs a document");
+  const ROWS = controlsList(opts.controls), byId = new Map(ROWS.map((c) => [c.id, c])), GROUPS = groupsOf(opts.controls);
+  const HS = Object.fromEntries(hotspotList(opts.hotspots).map((h) => [h.id, h]));
+  const FACTS = opts.facts || {};
+  const root = opts.root || document.body;
+  ensureCss();
+  const host = mk("div", "fl-ui", { dir: "rtl", lang: "ar" });
+  const cardTitle = `fl-card-t-${++uid}`, sheetTitle = `fl-sheet-t-${uid}`;
+  host.innerHTML = `<section class="fl-card" hidden aria-live="polite" aria-labelledby="${cardTitle}"></section><div class="fl-sheet" role="dialog" aria-modal="false" aria-labelledby="${sheetTitle}" hidden></div><div class="fl-toast" role="status" aria-live="polite"></div>`;
+  root.append(host);
+  const cardEl = host.querySelector(".fl-card"), sheetEl = host.querySelector(".fl-sheet"), toastEl = host.querySelector(".fl-toast");
+  let lastSys = opts.sys || null, cardId = null, cardSig = "", S = null, toastT = 0, dead = false;
+
+  // ---- click sound and vibration
+  let ac = null, buf = null, muted = !!opts.muted;
+  function unlock() {
+    if (muted || ac) return;
+    try { const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (AC) ac = new AC(); } catch { ac = null; }
+  }
+  const onGesture = () => { unlock(); if (ac && ac.state === "suspended") ac.resume().catch(() => {}); };
+  document.addEventListener("pointerdown", onGesture, true);
+  document.addEventListener("keydown", onGesture, true);
+  function feedback() {
+    try { const ua = navigator.userActivation; if (!ua || ua.hasBeenActive) navigator.vibrate?.(10); } catch {}
+    if (muted || !ac) return;
+    try {
+      if (ac.state === "suspended") ac.resume().catch(() => {});
+      if (!buf) {   // 20 ms of decaying noise through a band-pass: a dry switch click
+        const n = Math.max(1, Math.floor(ac.sampleRate * 0.02));
+        buf = ac.createBuffer(1, n, ac.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n / 6));
+      }
+      const src = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+      src.buffer = buf; f.type = "bandpass"; f.frequency.value = 2400; f.Q.value = 1.2; g.gain.value = 0.3;
+      src.connect(f); f.connect(g); g.connect(ac.destination);
+      src.start();
+    } catch {}
+  }
+
+  // ---- card
+  function card(id, sys) {
+    if (dead) return null;
+    const c = byId.get(id);
+    if (!c) { closeCard(); return null; }
+    if (sys) lastSys = sys;
+    cardId = id;
+    cardEl.innerHTML = cardHTML(c, { hotspot: HS[c.hotspot] || null, sys: lastSys, facts: FACTS, control: typeof opts.onControl === "function" && c.type !== "display", titleId: cardTitle });
+    cardEl.dataset.id = id;
+    cardEl.hidden = false;
+    cardSig = stateText(stateOf(c, lastSys));
+    return cardEl;
+  }
+  function closeCard() {
+    if (cardId == null && cardEl.hidden) return;
+    cardId = null; cardSig = "";
+    cardEl.hidden = true; cardEl.innerHTML = ""; delete cardEl.dataset.id;
+    try { opts.onCardClose?.(); } catch {}
+  }
+  cardEl.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) closeCard();
+    else if (e.target.closest("[data-control]") && cardId != null) opts.onControl?.(cardId);
+  });
+
+  // ---- sheet
+  function section(c, act, pick, sysOf) {
+    const sec = mk("section", "fl-sec");
+    sec.dataset.id = c.id;
+    sec.innerHTML = `<h3 class="fl-sec-t">${esc(c.name_ar)}</h3><p class="fl-state" data-state>${stateHTML(stateOf(c, sysOf()))}</p>`;
+    const stateEl = sec.querySelector("[data-state]");
+    let sig = "";
+    const ends = [], refreshers = [];
+    const kind = sheetKind(c), id = c.id, cur = () => { const s = sysOf(); return s && s.sw && c.state_key ? s.sw[c.state_key] : c.default; };
+    if (pick) {
+      const b = mk("button", "fl-big fl-pick", { type: "button" });
+      b.innerHTML = `<span>${esc(c.name_ar)}</span><small dir="ltr" lang="en">${esc(c.name_en)}</small>`;
+      b.addEventListener("click", () => { feedback(); const p = pick; closeSheet(); p(id); });
+      sec.innerHTML = ""; sec.append(b);
+      return { el: sec, refresh() {}, cleanup() {} };
+    }
+    if (kind === "positions" || kind === "detents") {
+      const row = mk("div", "fl-pos", { role: "group", "aria-label": c.name_ar }), spr = springs(c), btns = [];
+      for (const p of c.positions) {
+        const b = mk("button", "fl-big", { type: "button", "aria-pressed": "false" });
+        const word = kind === "detents" ? "" : posWord(c, p);
+        b.innerHTML = `<bdi dir="ltr">${esc(kind === "detents" ? `${p}°` : p)}</bdi>${word ? `<span>${esc(word)}</span>` : ""}${spr.includes(p) ? "<small>اضغط مطوّلاً</small>" : ""}`;
+        if (spr.includes(p)) ends.push(holdButton(b, () => act.set(id, p), () => act.release(id)));
+        else b.addEventListener("click", () => act.set(id, p, true));
+        btns.push([b, p]);
+        row.append(b);
+      }
+      refreshers.push(() => { const v = cur(); for (const [b, p] of btns) { const on = String(v === p || (typeof p === "number" && Number(v) === p)); if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on); } });
+      sec.append(row);
+    } else if (kind === "press") {
+      const b = mk("button", "fl-big fl-press", { type: "button" });
+      const n = softkeyNumber(c);
+      const label = () => {
+        if (c.value !== undefined) return `<span>اختر</span><bdi dir="ltr">${esc(c.value)}</bdi>`;
+        if (n) { const l = softkeyLabel(n, sysOf()); return l ? `<span>اضغط</span><bdi dir="ltr">${esc(l)}</bdi>` : `<span>مفتاح شاشة <bdi dir="ltr">${n}</bdi></span>`; }
+        return "<span>اضغط</span>";
+      };
+      let lab = label();
+      b.innerHTML = lab;
+      if (c.value !== undefined) b.setAttribute("aria-pressed", "false");
+      ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
+      refreshers.push(() => {
+        const s = sysOf(), l = label();
+        if (l !== lab) { lab = l; b.innerHTML = l; }
+        if (c.value !== undefined) { const on = String(cur() === c.value); if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on); }
+        const lit = !!(s && s.out && s.out.lamps && s.out.lamps[id]);
+        if (lit !== b.hasAttribute("data-lit")) { if (lit) b.dataset.lit = ""; else delete b.dataset.lit; }
+      });
+      sec.append(b);
+    } else if (kind === "slider") {
+      const { min, max, step } = c.positions;
+      const row = mk("div", "fl-row");
+      const minus = mk("button", "fl-step", { type: "button", "aria-label": `أنقص: ${c.name_ar}` }), plus = mk("button", "fl-step", { type: "button", "aria-label": `زِد: ${c.name_ar}` });
+      minus.textContent = "−"; plus.textContent = "+";
+      const r = mk("input", "fl-range", { type: "range", min: String(min), max: String(max), step: String(step || 0.01), "aria-label": c.name_ar });
+      r.value = String(Number(cur()) || 0);
+      let dragging = false;
+      r.addEventListener("pointerdown", () => { dragging = true; });
+      for (const ev of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) r.addEventListener(ev, () => { dragging = false; });
+      r.addEventListener("input", () => act.set(id, Number(r.value)));
+      r.addEventListener("change", () => feedback());
+      ends.push(repeatButton(minus, () => act.turn(id, -1, true)), repeatButton(plus, () => act.turn(id, 1, true)));
+      refreshers.push(() => { const v = String(Number(cur()) || 0); if (!dragging && r.value !== v) r.value = v; const t = stateText(stateOf(c, sysOf())); if (r.getAttribute("aria-valuetext") !== t) r.setAttribute("aria-valuetext", t); });
+      row.append(minus, r, plus);
+      sec.append(row);
+    } else if (kind === "encoder") {
+      const row = mk("div", "fl-row");
+      const minus = mk("button", "fl-step", { type: "button", "aria-label": `أدِره للخلف: ${c.name_ar}` }), plus = mk("button", "fl-step", { type: "button", "aria-label": `أدِره للأمام: ${c.name_ar}` });
+      minus.textContent = "−"; plus.textContent = "+";
+      const o = mk("output", "fl-out", { "aria-live": "off" });
+      const val = () => { const d = stateOf(c, sysOf()).filter((p) => p.latin); return d.length ? d[d.length - 1].latin : ""; };
+      o.innerHTML = `<bdi dir="ltr">${esc(val())}</bdi>`;
+      ends.push(repeatButton(minus, () => act.turn(id, -1, true)), repeatButton(plus, () => act.turn(id, 1, true)));
+      refreshers.push(() => { const t = esc(val()); if (o.firstChild && o.firstChild.innerHTML !== t) o.firstChild.innerHTML = t; });
+      row.append(minus, o, plus);
+      sec.append(row);
+      const push = pushOf(c);
+      if (push) {
+        const b = mk("button", "fl-big fl-sync", { type: "button" });
+        b.innerHTML = `<span>${push === "sync" ? "مزامنة" : "اضغطه"}</span>`;
+        ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
+        sec.append(b);
+      }
+    } else if (kind === "pad") {
+      const axes = c.positions.axes, yoke = axes[0] === "pitch";
+      const pad = mk("div", "fl-pad", { tabindex: "0", role: "group", dir: "ltr", "aria-label": c.name_ar });
+      const dot = mk("div", "fl-dot", { "aria-hidden": "true" });
+      pad.append(dot);
+      const hint = mk("p", "fl-hint");
+      hint.textContent = yoke
+        ? "اسحب: للأعلى دفع المقود (المقدمة لتحت)، للأسفل سحبه نحوك (المقدمة لفوق)، يميناً ويساراً للميلان. يرجع للوسط حين تتركه، وتعمل الأسهم في لوحة المفاتيح."
+        : "اسحب يميناً ويساراً للدفّة، وللأسفل لضغط الفرامل بالقدمين. يرجع للوسط حين تتركه، وتعمل الأسهم في لوحة المفاتيح.";
+      let nx = 0, ny = 0, bl = 0, br = 0, ptr = null;
+      const send = () => {
+        if (yoke) act.set(id, [ny, nx]);   // pitch +1 = wheel pulled (nose up, like the trim's +1), roll +1 = right
+        else { const b = Math.max(0, ny); act.set(id, [nx, Math.max(b, bl), Math.max(b, br)]); }
+      };
+      const at = (e) => { const r = pad.getBoundingClientRect(); nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); send(); };
+      const centre = () => { nx = 0; ny = 0; send(); };
+      pad.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button > 0) return; e.preventDefault(); ptr = e.pointerId; try { pad.setPointerCapture(ptr); } catch {} at(e); });
+      pad.addEventListener("pointermove", (e) => { if (ptr === e.pointerId) at(e); });
+      const up = (e) => { if (ptr !== e.pointerId) return; ptr = null; centre(); };
+      pad.addEventListener("pointerup", up);
+      pad.addEventListener("pointercancel", up);
+      const KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      pad.addEventListener("keydown", (e) => { const k = KEYS[e.key]; if (!k) return; e.preventDefault(); nx = Math.max(-1, Math.min(1, nx + k[0] * 0.1)); ny = Math.max(-1, Math.min(1, ny + k[1] * 0.1)); send(); });
+      pad.addEventListener("keyup", (e) => { if (KEYS[e.key]) centre(); });
+      pad.addEventListener("blur", () => { if (nx || ny) centre(); });
+      sec.append(pad, hint);
+      ends.push(() => { if (ptr != null || nx || ny || bl || br) { ptr = null; nx = ny = bl = br = 0; send(); } });
+      if (!yoke) {
+        const row = mk("div", "fl-pos");
+        for (const [side, word] of [["l", "الفرامل اليسرى"], ["r", "الفرامل اليمنى"]]) {
+          const b = mk("button", "fl-big", { type: "button" });
+          b.innerHTML = `<span>${word}</span><small>اضغط مطوّلاً</small>`;
+          ends.push(holdButton(b, () => { if (side === "l") bl = 1; else br = 1; send(); }, () => { if (side === "l") bl = 0; else br = 0; send(); }));
+          row.append(b);
+        }
+        sec.append(row);
+      }
+      refreshers.push(() => {
+        const v = cur(), a = Array.isArray(v) ? v : [];
+        const x = yoke ? Number(a[1]) || 0 : Number(a[0]) || 0, y = yoke ? Number(a[0]) || 0 : Math.max(Number(a[1]) || 0, Number(a[2]) || 0);
+        const r = pad.clientWidth / 2 - 18;
+        dot.style.transform = `translate(${(x * r).toFixed(1)}px,${(y * r).toFixed(1)}px)`;
+      });
+    }
+    refreshers.push(() => { const parts = stateOf(c, sysOf()), t = stateText(parts); if (t !== sig) { sig = t; stateEl.innerHTML = stateHTML(parts); } });
+    const refresh = () => { for (const f of refreshers) try { f(); } catch {} };
+    refresh();
+    return { el: sec, refresh, cleanup() { for (const f of ends) try { f(); } catch {} } };
+  }
+
+  function sheet(ids, handlers = {}) {
+    if (dead) return null;
+    const list = (Array.isArray(ids) ? ids : [ids]).map((x) => byId.get(x)).filter(Boolean);
+    if (!list.length) return null;
+    const opener = handlers.returnFocus || (S ? S.opener : document.activeElement);
+    closeSheet(true);
+    if (handlers.sys) lastSys = handlers.sys;
+    const sysOf = () => handlers.sys || lastSys;
+    const after = (click) => { if (click) feedback(); if (S) for (const s of S.sections) s.refresh(); };
+    const act = {
+      set(id, v, click) { if (handlers.set) handlers.set(id, v); else sysOf()?.set(id, v); after(click); },
+      press(id) { if (handlers.press) handlers.press(id); else sysOf()?.press(id); after(true); },
+      release(id) { if (handlers.release) handlers.release(id); else sysOf()?.release(id); after(false); },
+      turn(id, n, click) { if (handlers.turn) handlers.turn(id, n); else sysOf()?.turn(id, n); after(click); },
+    };
+    const g = list[0].group, same = list.every((c) => c.group && c.group === g);
+    const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");
+    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2><button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>`;
+    const pick = typeof handlers.pick === "function" ? handlers.pick : null;
+    const sections = list.map((c) => section(c, act, pick, sysOf));
+    for (const s of sections) sheetEl.append(s.el);
+    sheetEl.hidden = false;
+    sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
+    S = { ids: list.map((c) => c.id), handlers, sections, opener, armT: 0 };
+    // a tap outside closes the sheet (armed after this event, so the tap that opened it does not)
+    S.armT = setTimeout(() => { if (S) document.addEventListener("pointerdown", onDocDown, true); }, 0);
+    const first = sheetEl.querySelector(".fl-sec button, .fl-sec input, .fl-sec [tabindex]") || sheetEl.querySelector("[data-close]");
+    try { first?.focus({ preventScroll: true }); } catch {}
+    return sheetEl;
+  }
+  function onDocDown(e) { if (S && !sheetEl.contains(e.target)) closeSheet(true); }
+  // keepFocus: a tap outside (the focus goes where the user tapped) or a new sheet; else the focus goes back to the opener
+  function closeSheet(keepFocus = false) {
+    if (!S) return;
+    const s = S;
+    S = null;
+    clearTimeout(s.armT);
+    document.removeEventListener("pointerdown", onDocDown, true);
+    for (const sec of s.sections) try { sec.cleanup(); } catch {}   // a key or spring still held is released
+    sheetEl.hidden = true; sheetEl.innerHTML = ""; delete sheetEl.dataset.ids;
+    if (!keepFocus && s.opener && s.opener.isConnected && typeof s.opener.focus === "function") try { s.opener.focus({ preventScroll: true }); } catch {}
+    try { s.handlers.onClose?.(); } catch {}
+  }
+  sheetEl.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+  const onKey = (e) => {
+    if (e.key !== "Escape") return;
+    if (S) { e.preventDefault(); closeSheet(); }
+    else if (cardId != null) closeCard();
+  };
+  document.addEventListener("keydown", onKey);
+
+  function update(sys) {
+    if (dead) return;
+    if (sys) lastSys = sys;
+    if (cardId != null) {
+      const c = byId.get(cardId), parts = stateOf(c, lastSys), t = stateText(parts);
+      if (t !== cardSig) { cardSig = t; const el = cardEl.querySelector("[data-state]"); if (el) el.innerHTML = stateHTML(parts); }
+    }
+    if (S) for (const s of S.sections) s.refresh();
+  }
+  function toast(text, ms = 2600) {
+    if (dead) return;
+    toastEl.textContent = String(text ?? "");
+    toastEl.dataset.on = "";
+    clearTimeout(toastT);
+    toastT = setTimeout(() => { delete toastEl.dataset.on; toastEl.textContent = ""; }, ms);
+  }
+
+  return {
+    card, closeCard, sheet, closeSheet: () => closeSheet(false), update, toast, feedback,
+    setMuted(m) { muted = !!m; },
+    get cardId() { return cardId; },
+    get sheetIds() { return S ? S.ids.slice() : null; },
+    el: host,
+    destroy() {
+      if (dead) return;
+      closeSheet(true); closeCard();
+      dead = true;
+      clearTimeout(toastT);
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onGesture, true);
+      document.removeEventListener("keydown", onGesture, true);
+      try { ac?.close(); } catch {}
+      host.remove();
+    },
+  };
+}

@@ -29,7 +29,7 @@ const DIAGRAMS = fs.existsSync(path.join(ROOT, "site/v2/diagrams")) ? fs.readdir
 
 // ---------- assets: /v2/<hash>/ (bundled with esbuild: three.js 0.187 + the viewer + the cockpit, minified)
 const SRC = path.join(ROOT, "site/v2"); const tmp = process.env.PAGES_OUT ? OUT + "-v2" : path.join(ROOT, "build/v2"); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
-const entries = ["common.js", "viewer/main.js", "cockpit/main.js"].filter((f) => fs.existsSync(path.join(SRC, f)));
+const entries = ["common.js", "viewer/main.js", "cockpit/main.js", "flight/main.js"].filter((f) => fs.existsSync(path.join(SRC, f)));
 // "birjis:facts": the facts the cockpit shows, content/facts + facts.d merged by the same rule as paid.mjs (loadFacts), as {key:{value,unit,status}}
 // (with value_en / unit_en where a fact has them: paid.mjs factOut)
 const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
@@ -38,7 +38,7 @@ await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir
   alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
-for (const extra of ["viewer/poster.svg"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
+for (const extra of ["viewer/poster.svg", "flight/flight.css"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
 const SITE_DATA = { sources: Object.fromEntries(SOURCES.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])), parts: partName, diagrams: DIAGRAMS,
   modules: Object.fromEntries(["engineer", "pilot"].flatMap((t) => [...new Set(CAT[t].map((c) => c.module))].map((m) => [m, CAT[t].filter((c) => c.module === m).map((c) => c.id)]))) };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
@@ -53,7 +53,7 @@ const FONT_PRELOAD = ["ibm-plex-sans-arabic-arabic-400-normal.woff2", "ibm-plex-
 const fontFaces = () => { const f = []; for (const [w, ws] of [[400, "400"], [500, "500"], [600, "600"], [700, "700"]]) for (const [sub, ur] of [["arabic", "U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC"], ["latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"]])
   f.push(`@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:${w};src:url(/vendor/fonts/ibm-plex-sans-arabic-${sub}-${ws}-normal.woff2) format('woff2');unicode-range:${ur}}`);
   f.push("@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(/vendor/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}"); return f.join(""); };
-function page({ title, desc, p, body, jsonld, noindex, scripts = [], ogType = "website", crumbs }) {
+function page({ title, desc, p, body, jsonld, noindex, scripts = [], styles = [], ogType = "website", crumbs }) {
   const canon = URL0 + p.replace(/^\//, ""), t = title.includes("بيرجس") ? title : `${title} | بيرجس`;
   const nav = NAV.map(([h, l]) => `<a href="${h}"${(h !== "/" && p.startsWith(h)) ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!doctype html>
@@ -73,7 +73,7 @@ ${noindex ? '<meta name="robots" content="noindex,nofollow">' : `<link rel="cano
 ${FONT_PRELOAD.map((f) => `<link rel="preload" href="/vendor/fonts/${f}" as="font" type="font/woff2" crossorigin>`).join("\n")}
 <style>${fontFaces()}</style>
 <link rel="stylesheet" href="${ASSET}base.css">
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+${styles.map((c) => `<link rel="stylesheet" href="${ASSET}${c}">\n`).join("")}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
 <script src="${ASSET}site-data.js" defer></script>
 <script type="module" src="${ASSET}common.js"></script>
 ${scripts.map((s) => `<script type="module" src="${ASSET}${s}"></script>`).join("\n")}
@@ -134,7 +134,7 @@ ${viewerBlock}
 <a class="card rv" style="--i:1;text-decoration:none;color:inherit" href="/c172/lessons/#engineer"><h3>مسار المهندس</h3><p class="muted">100 درس في الوثائق والفحوصات والهياكل والتحكم والمحرك والوقود والكهرباء، مرتبة على فصول ATA.</p><span class="chip">11 وحدة</span></a>
 <a class="card rv" style="--i:2;text-decoration:none;color:inherit" href="/c172/lessons/#pilot"><h3>مسار الطيار</h3><p class="muted">100 درس من الديناميكا الهوائية إلى الطوارئ، مرتبة على مهام ACS للطيار الخاص.</p><span class="chip">12 وحدة</span></a>
 <a class="card rv" style="--i:3;text-decoration:none;color:inherit" href="/c172/cockpit/"><h3>القمرة التفاعلية</h3><p class="muted">لوحة G1000 NXi-style بنسختيها، ولوحة كلاسيكية، واستكشاف واختبار وقائمة فحص ومحاكاة وأعطال.</p></a>
-</div>
+${entries.includes("flight/main.js") ? '<a class="card rv" style="--i:4;text-decoration:none;color:inherit" href="/c172/flight/"><h3>القمرة الحيّة (تجريبي)</h3><p class="muted">قمرة ثلاثية الأبعاد يعمل فيها كل مفتاح بوظيفته، وبداية لعبة الطيران.</p><span class="chip">تجريبي</span></a>\n' : ""}</div>
 <h2>اشتراك القسم</h2><div class="grid">${secCard(c172, 0)}</div>` }), "0.9");
 
 // ---------- lessons catalog + pages
@@ -195,7 +195,10 @@ ${fn ? `<p class="lead">${fn}</p>` : ""}
 // ---------- cockpit page
 add("/c172/cockpit/", page({ title: "قمرة سيسنا 172 التفاعلية (G1000 NXi-style وكلاسيكية)", desc: "تعلّم كل جهاز ومفتاح في قمرة سيسنا 172: استكشاف، واختبار «أين الجهاز؟»، وقائمة الفحص، ومحاكاة بسيطة، وعروض الأعطال.", p: "/c172/cockpit/",
   scripts: entries.includes("cockpit/main.js") ? ["cockpit/main.js"] : [], crumbs: [["/c172/", "سيسنا 172"], ["/c172/cockpit/", "القمرة"]],
-  body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p><div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
+  body: `<h1>القمرة التفاعلية</h1><p class="muted">لوحة أصلية مرسومة لبيرجس بأسلوب <bdi>G1000 NXi-style</bdi> (وليست صورة لجهاز <bdi>Garmin</bdi>). <bdi>Garmin</bdi> و<bdi>G1000</bdi> علامتان تجاريتان لـ<bdi>Garmin Ltd.</bdi> أو شركاتها التابعة.</p>${entries.includes("flight/main.js") ? '<p><a class="btn ghost" href="/c172/flight/">القمرة الحيّة (تجريبي)</a></p>' : ""}<div id="cockpit" class="cockpit-app"><div class="skel"></div></div>` }), "0.8");
+if (entries.includes("flight/main.js")) add("/c172/flight/", page({ title: "قمرة سيسنا 172 الحيّة ولعبة الطيران", desc: "قمرة سيسنا 172 ثلاثية الأبعاد يعمل فيها كل مفتاح ومقبض بوظيفته، والشاشات تتبع الأنظمة. الاستكشاف مجاني، والمهمات والطيران قريباً.", p: "/c172/flight/",
+  scripts: ["flight/main.js"], styles: ["flight/flight.css"], crumbs: [["/c172/", "سيسنا 172"], ["/c172/flight/", "الطيران"]],
+  body: `<h1>القمرة الحيّة ولعبة الطيران</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p><div id="flight" class="flight-app"><noscript><p class="err">القمرة الحيّة تحتاج JavaScript. جرّب <a href="/c172/cockpit/">القمرة المسطّحة</a>.</p></noscript></div>` }), "0.7");
 
 // the airliner library (shared by sections 2 and 3): book and lesson titles are public, the text is served after the entitlement check
 function libraryList() { const L = fs.existsSync(path.join(ROOT, "content/legacy/lessons.json")) ? rd("content/legacy/lessons.json") : null; if (!L) return "";

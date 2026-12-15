@@ -1,0 +1,403 @@
+// The five modes of the flat cockpit (site/v2/cockpit/embed.js: explore, «أين الجهاز؟», checklist, simple simulation, failures)
+// on the live 3D cockpit. Arabic RTL HTML only; this file carries no paid text: the checklist steps and the simulation and failure
+// explanations (content/c172/cockpit-modes.json) arrive only at run time from loadModes() (GET /api/cockpit/1).
+//
+// createModes({ root, controls, hotspots, cockpit, rig, sys, ui, paid, loadModes, facts, store, variant, P? }) ->
+//   { set(name), name, onTap(id) -> bool, onGroup(groupId, ids) -> bool, tick(dt), state(), setPaid(p), setSys(sys),
+//     setVariant(v), destroy() }
+//   root      the element the mode tabs and the mode box are drawn in (main.js places it)
+//   controls  data/cockpit-controls.json (or its array) · hotspots content/c172/cockpit.json (or its array)
+//   cockpit   { setHighlight(ids, kind "select"|"step"|"ok"|"no") }: an empty ids array clears that kind
+//   rig       { setPreset(name) }: a checklist step (and a wrong quiz answer) moves the camera to its element's "camera" preset
+//   sys       sim/systems.js: the fail mode acts on it (sys.set / sys.fail), the checklist watches sys.sw for a step's elements
+//   ui        site/v2/flight/ui.js: ui.card(id, sys) on a tap, ui.sheet(ids, { pick }) for the quiz's group targets, ui.feedback()
+//   paid      bool (decision 1): explore is free, the other four show the lock box of embed.js DEFAULT_LOCK while !paid
+//   loadModes () -> Promise<the paid texts | null>, asked once while paid · facts the "birjis:facts" map · store {get(k), set(k, v)}
+//   P         optional sim/params.js: with it the simulated airspeed follows the published alternate-static table while
+//             air.alt_static is ON (P.kiasFromKcas(P.kcasFromKias(ias, flaps), flaps, true))
+// onTap(id): call it first for every tap on an element; true = the mode used the tap (a quiz answer: do not act on the element),
+//   false = act on it as usual. Outside an answered quiz it opens ui.card(id, sys): after acting, main.js calls ui.update(sys).
+// onGroup(groupId, ids): call it for a group target; true = the mode opened its own chooser (the quiz), else open the sheet.
+// tick(dt): once a frame (sim view, VSI lag, checklist auto-tick, failure buttons). state().simView: in the sim and fail modes
+//   (paid) the values the displays should show instead of the flight state, while the systems keep running:
+//   { air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps }, sb: { ias_kt, alt_ft,
+//   pitch_deg, roll_deg }, rpm, vs_true_fpm, altStaticApplied, source: "sim"|"fail" }; null otherwise.
+import { esc, factTxt, controlsList, hotspotList } from "./ui.js";
+
+export const MODES = ["explore", "quiz", "check", "sim", "fail"];
+export const MODE_AR = { explore: "استكشاف", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
+export const QUIZ_N = 10;
+export const BADGE_SCORE = 9;
+// a display drawn as one frame in the flat cockpit (embed.js FRAMES): a tap on a device inside the frame answers a question about the
+// display. [x0, y0, x1, y1] in panel units (1600 x 900): the PFD and MFD bezels and the audio panel as embed.js draws them.
+export const FRAME_RECTS = { pfd: [30, 80, 640, 535], mfd: [760, 80, 1370, 535], audio_panel: [650, 80, 750, 535] };
+const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>هذا الوضع للمشتركين في قسم سيسنا 172</h3><p class="muted">الاستكشاف مجاني للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال ضمن الاشتراك السنوي.</p><a class="btn" href="/account/?buy=1">اشترك أو فعّل كوداً</a></div>`;
+const safeStorage = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+
+// ---- pure helpers (tests/sim/modes.test.mjs)
+export const variantRows = (rows, variant) => rows.filter((c) => !c.variant || c.variant === variant);
+// the quiz's hotspots: those of this variant that an element of this variant points to (so there is always something to tap)
+export function quizPool(rows, hotspots, variant) {
+  const used = new Set(variantRows(rows, variant).map((c) => c.hotspot).filter(Boolean));
+  return hotspotList(hotspots).filter((h) => used.has(h.id) && (!Array.isArray(h.variants) || h.variants.includes(variant))).map((h) => h.id);
+}
+// display hotspot -> the elements inside its frame (other hotspots), from their "at" centres
+export function frameSets(rows) {
+  const F = {};
+  for (const [hs, [x0, y0, x1, y1]] of Object.entries(FRAME_RECTS)) {
+    const s = new Set(rows.filter((c) => c.hotspot !== hs && Array.isArray(c.at) && c.at[0] >= x0 && c.at[0] <= x1 && c.at[1] >= y0 && c.at[1] <= y1).map((c) => c.id));
+    if (s.size) F[hs] = s;
+  }
+  return F;
+}
+export function quizOk(need, id, byId, frames) {
+  const c = byId.get(id);
+  return !!c && (c.hotspot === need || !!(frames[need] && frames[need].has(id)));
+}
+export function pickQuiz(pool, n = QUIZ_N, rand = Math.random) {
+  const a = pool.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, n);
+}
+// the checklist steps of one panel: { hs, phase, step } (the texts stay the objects' own; nothing is copied into code)
+export function stepsFor(T, panel = "nxi") {
+  return (T && Array.isArray(T.checklist) ? T.checklist : []).filter((s) => s && Array.isArray(s.panels) && s.panels.includes(panel))
+    .map((s) => ({ hs: (s.hotspots && s.hotspots[panel]) || "", phase: s.phase_ar, step: s.step_ar }));
+}
+const verified = (facts, k) => { const f = facts && facts[k]; return f && f.status === "verified" ? f : null; };
+// the standard-rate turn (verified fact phak.standard_rate), or null: no chip without it
+export function stdRate(facts) { const f = verified(facts, "phak.standard_rate"); const v = f ? Number(f.value) : NaN; return v > 0 ? v : null; }
+// the VSI lag as a first-order time constant: the verified fact phak.vsi_lag ("6–9" s to show the new rate) is taken as three time
+// constants (95 %) at its middle; 0 (no lag) without the fact
+export function lagTau(facts) {
+  const f = verified(facts, "phak.vsi_lag");
+  if (!f || (f.unit && f.unit !== "s")) return 0;
+  const r = String(f.value).split(/[–—-]/).map((x) => Number(x.trim())).filter((x) => Number.isFinite(x) && x > 0);
+  return r.length ? r.reduce((a, b) => a + b, 0) / r.length / 3 : 0;
+}
+// ISA density ratio (physical constants only), for the true airspeed of a turn
+export function isaSigma(altFt) {
+  const h = Math.min(11000, Math.max(-500, (Number(altFt) || 0) * 0.3048));
+  return Math.pow((288.15 - 0.0065 * h) / 288.15, 4.25588);
+}
+// turn rate in °/s from bank and airspeed (coordinated turn: g·tan(bank)/TAS), with a 30 kt floor as in embed.js
+export function turnRate(iasKt, bankDeg, altFt = 0) {
+  const tas = (Math.max(30, Number(iasKt) || 0) * 0.514444) / Math.sqrt(isaSigma(altFt));
+  return ((9.80665 * Math.tan(((Number(bankDeg) || 0) * Math.PI) / 180)) / tas) * (180 / Math.PI);
+}
+// one step of the simple simulation: heading from the turn rate, altitude from the set VS, the VSI reading lagging the VS
+export function simAdvance(S, dt, tau = 0) {
+  const h = Math.max(0, Number(dt) || 0);
+  S.rate = turnRate(S.ias, S.roll, S.alt);
+  S.hdg = (((S.hdg + S.rate * h) % 360) + 360) % 360;
+  S.alt = Math.max(0, S.alt + (S.vs / 60) * h);
+  S.vsShown += (S.vs - S.vsShown) * (tau > 0 ? 1 - Math.exp(-h / tau) : 1);
+  return S;
+}
+
+// ---------------------------------------------------------------- DOM part (browser only)
+const CSS = `:where(.fl-modes){letter-spacing:0;line-height:1.6}
+:where(.fl-mtabs){margin:0 0 10px}
+:where(.fl-mtabs) button{min-height:44px}
+:where(.fl-modebox) h3{margin:4px 0 8px;line-height:1.4}
+:where(.fl-modebox) .toolbar .btn{min-height:44px}
+:where(.fl-ckstep){font-size:18px;margin:0 0 6px}
+:where(.fl-tick){margin:0 0 6px;color:var(--ok,#52C28A)}`;
+function ensureCss() {
+  if (typeof document === "undefined" || document.getElementById("fl-modes-css")) return;
+  const s = document.createElement("style");
+  s.id = "fl-modes-css";
+  s.textContent = CSS;
+  document.head.append(s);
+}
+let uid = 0;
+
+export function createModes(o = {}) {
+  const root = o.root;
+  if (!root) throw new Error("modes: a root element is required");
+  const cockpit = o.cockpit || null, rig = o.rig || null, ui = o.ui || null, P = o.P || null;
+  const FA = o.facts || {}, store = o.store || safeStorage, loadFn = typeof o.loadModes === "function" ? o.loadModes : null;
+  const ROWS = controlsList(o.controls), byId = new Map(ROWS.map((c) => [c.id, c]));
+  const HSL = hotspotList(o.hotspots), HS = Object.fromEntries(HSL.map((h) => [h.id, h]));
+  let sys = o.sys || null, variant = o.variant === "2023+" ? "2023+" : "2017-2022", PAID = !!o.paid, dead = false, modeName = "explore";
+  let TEXTS;   // undefined = not asked yet · "loading" · null = not available here · the object once it arrived
+  let VR = [], FR = {}, POOL = [];
+  const index = () => { VR = variantRows(ROWS, variant); FR = frameSets(VR); POOL = quizPool(ROWS, HSL, variant); };
+  index();
+  const STD = stdRate(FA), TAU = lagTau(FA);
+  const timers = new Set();
+  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); if (!dead) fn(); }, ms); timers.add(t); };
+  const clearTimers = () => { for (const t of timers) clearTimeout(t); timers.clear(); };
+
+  ensureCss();
+  const n = ++uid;
+  root.innerHTML = `<div class="fl-modes" dir="rtl" lang="ar"><div class="tabs fl-mtabs" role="tablist" aria-label="وضع القمرة">${MODES.map((m) => `<button type="button" role="tab" data-m="${m}" id="fl-mt-${n}-${m}" aria-selected="false" aria-controls="fl-mb-${n}">${esc(MODE_AR[m])}</button>`).join("")}</div><div class="fl-modebox" id="fl-mb-${n}" role="tabpanel" aria-live="polite"></div></div>`;
+  const box = root.querySelector(".fl-modebox"), tabs = [...root.querySelectorAll("[data-m]")];
+
+  // ---- lights and camera
+  const lit = { select: [], step: [], ok: [], no: [] };
+  function light(kind, ids) { lit[kind] = ids.slice(); try { cockpit?.setHighlight?.(ids.slice(), kind); } catch {} }
+  function clearLights() { for (const k of ["step", "ok", "no"]) if (lit[k].length) light(k, []); }
+  function go(id) { const c = byId.get(id); if (c && c.camera) try { rig?.setPreset?.(c.camera); } catch {} }
+  const elsOf = (hs) => VR.filter((c) => c.hotspot === hs).map((c) => c.id);
+  const fb = () => { try { ui?.feedback?.(); } catch {} };
+
+  // ---- the paid texts (as embed.js: asked once while paid; a retry after a failure)
+  function texts() { if (TEXTS && typeof TEXTS === "object") return TEXTS; if (TEXTS === undefined && PAID && loadFn) loadTexts(); return null; }
+  function loadTexts() { TEXTS = "loading"; Promise.resolve().then(() => loadFn()).then((d) => d, () => null).then((d) => { if (!dead && TEXTS === "loading") setTexts(d); }); }
+  function setTexts(d) { if (dead) return; TEXTS = d && typeof d === "object" && Array.isArray(d.checklist) ? d : null; if (["check", "sim", "fail"].includes(modeName)) set(modeName); }
+  const noTexts = () => `<div class="callout warn" style="margin-block-start:0"><strong class="ct">نصوص هذا الوضع للمشتركين</strong>تصل من الخادم بعد التحقق من اشتراك قسم سيسنا 172، ولم تصل الآن.${loadFn ? ' <button type="button" class="btn ghost" data-ckretry>أعد المحاولة</button>' : ""}</div>`;
+  const waitBox = () => (TEXTS === "loading" ? '<p class="muted">جارٍ تحميل نصوص هذا الوضع…</p>' : noTexts());
+
+  // ---- modes
+  function set(m) {
+    if (dead || !MODES.includes(m)) return;
+    modeName = m;
+    clearTimers();
+    for (const b of tabs) b.setAttribute("aria-selected", String(b.dataset.m === m));
+    box.setAttribute("aria-labelledby", `fl-mt-${n}-${m}`);
+    clearLights();
+    if (m !== "quiz") QZ = null;
+    if (m !== "explore" && !PAID) { box.innerHTML = DEFAULT_LOCK(); return; }
+    if (m === "explore") box.innerHTML = '<p class="muted">اضغط أي جهاز أو مفتاح: يعمل كما في الطائرة، وتظهر بطاقته بما هو وماذا يفعل الطيار به.</p>';
+    else if (m === "quiz") quizStart();
+    else if (m === "check") checkStart();
+    else simUI(m);
+  }
+
+  // «أين الجهاز؟»
+  let QZ = null;
+  function quizStart() { QZ = { ids: pickQuiz(POOL), i: 0, score: 0, wait: false }; quizAsk(); }
+  function quizAsk() {
+    if (dead || modeName !== "quiz" || !QZ) return;
+    if (QZ.i >= QZ.ids.length) {
+      box.innerHTML = `<h3>النتيجة: <bdi>${QZ.score}</bdi> من <bdi>${QZ.ids.length}</bdi></h3><button type="button" class="btn" data-qz-again>مرة ثانية</button>`;
+      if (QZ.score >= BADGE_SCORE) badge();
+      return;
+    }
+    const h = HS[QZ.ids[QZ.i]];
+    box.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${esc(h.name_ar)}؟</h3><p class="muted" dir="ltr" lang="en" style="text-align:end">${esc(h.name_en)}</p><p data-qz-fb aria-live="assertive"></p>`;
+  }
+  // the same badge rule and key as embed.js (birjis-v2-progress, "cockpit_master" at 9 or more)
+  function badge() {
+    try {
+      const p = JSON.parse(store.get("birjis-v2-progress") || "null") || { lessons: {}, parts: [], badges: [], days: [] };
+      if (!Array.isArray(p.badges)) p.badges = [];
+      if (!p.badges.includes("cockpit_master")) { p.badges.push("cockpit_master"); store.set("birjis-v2-progress", JSON.stringify(p)); }
+    } catch {}
+  }
+  function quizAnswer(id) {
+    if (!QZ || QZ.wait || QZ.i >= QZ.ids.length) return;
+    const need = QZ.ids[QZ.i], ok = quizOk(need, id, byId, FR), right = elsOf(need), out = box.querySelector("[data-qz-fb]");
+    light("ok", right);
+    if (!ok) { light("no", [id]); if (right[0]) go(right[0]); }   // the right one is lit in green, and brought into view
+    if (ok) QZ.score++;
+    if (out) out.textContent = ok ? "صحيح!" : `ليس هذا. المطلوب مضاء بالأخضر: ${HS[need].name_ar}`;
+    QZ.i++;
+    QZ.wait = true;
+    fb();
+    later(() => { if (!QZ) return; QZ.wait = false; light("ok", []); light("no", []); quizAsk(); }, ok ? 700 : 1800);
+  }
+
+  // checklist: the paid steps of the NXi panel; the step's elements light ("step"), the camera goes to them, and the step is ticked
+  // when the user operates one of them (a tap, or any change of their state in sys.sw); «السابق» and «التالي» stay
+  let CK = null;   // { steps, i, done: Set, ids, snap }
+  const snap = (ids) => { const sw = sys && sys.sw; return sw ? JSON.stringify(ids.map((id) => { const c = byId.get(id); return c && c.state_key ? sw[c.state_key] ?? null : null; })) : ""; };
+  const tickLine = (done, nIds) => (done ? "✓ تمّ هذا البند. اضغط «التالي»." : nIds ? "شغّل العنصر المضيء، فيُعلَّم البند وحده." : "");
+  function checkStart() {
+    const T = texts();
+    if (!T) { box.innerHTML = waitBox(); return; }
+    const steps = stepsFor(T, "nxi");
+    if (!steps.length) { box.innerHTML = noTexts(); return; }
+    if (!CK || CK.steps.length !== steps.length) CK = { steps, i: 0, done: new Set(), ids: [], snap: "" };
+    else CK.steps = steps;
+    showStep();
+  }
+  function showStep() {
+    const { steps } = CK, i = Math.min(CK.i, steps.length - 1), s = steps[i], ids = s.hs ? elsOf(s.hs) : [], done = CK.done.has(i);
+    CK.i = i; CK.ids = ids; CK.snap = snap(ids);
+    light("ok", done ? ids : []);
+    light("step", done ? [] : ids);
+    if (ids[0]) go(ids[0]);
+    box.innerHTML = `<p class="callout warn" style="margin-block-start:0"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p>
+<p class="muted">${esc(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count>${CK.done.size}</bdi></p>
+<p class="fl-ckstep">${factTxt(s.step, FA)}</p><p class="fl-tick" data-tick>${tickLine(done, ids.length)}</p>
+<div class="toolbar"><button type="button" class="btn ghost" data-ck-prev${i ? "" : " disabled"}>السابق</button>${ids.length ? '<button type="button" class="btn ghost" data-ck-goto>خذني إليه</button>' : ""}<button type="button" class="btn" data-ck-next>${i < steps.length - 1 ? "التالي" : "من البداية"}</button></div>`;
+  }
+  function tickStep() {
+    if (!CK || CK.done.has(CK.i)) return;
+    CK.done.add(CK.i);
+    light("step", []);
+    light("ok", CK.ids);
+    const t = box.querySelector("[data-tick]"), c = box.querySelector("[data-ck-count]");
+    if (t) t.textContent = tickLine(true, CK.ids.length);
+    if (c) c.textContent = String(CK.done.size);
+  }
+
+  // simple simulation and failures: the six sliders of embed.js set what the displays show (state().simView) while the systems run
+  const S = { ias: 90, alt: 3000, pitch: 2, roll: 0, hdg: 90, vs: 0, rpm: 2300, vsShown: 0, rate: 0 };
+  let failLast = "", outAcc = 0, outHtml = "", hintHtml = "";
+  const sw = (k) => (sys && sys.sw ? sys.sw[k] : undefined);
+  function failOn(f) {
+    if (f === "alt_static") return sw("air.alt_static") === "ON";
+    if (f === "vac") return !!(sys && sys.out && sys.out.fail && sys.out.fail.vacuum);
+    if (f === "backup") return sw("disp.backup") === "ON";
+    return false;
+  }
+  const FAILS = () => [["alt_static", "مصدر الضغط الساكن البديل"], ...(variant === "2017-2022" ? [["vac", "فشل الفاكيوم"]] : []), ["backup", "زر <bdi>DISPLAY BACKUP</bdi>"]];
+  function effect(f) { const T = texts(), x = T && T.failures ? T.failures[f] : null; return x ? factTxt(x.effect_ar, FA) : ""; }
+  function simUI(m) {
+    const T = texts();
+    const sl = (k, label, min, max, step = 1) => `<label class="field">${label} <output data-o="${k}"><bdi dir="ltr">${S[k]}</bdi></output><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}"></label>`;
+    if (m === "sim") {
+      box.innerHTML = `${T ? `<p class="muted">${factTxt(T.sim_intro_ar, FA)}</p>` : waitBox()}
+<div class="sims">${sl("ias", "السرعة <bdi>IAS (kt)</bdi>", 0, 170)}${sl("alt", "الارتفاع <bdi>(ft)</bdi>", 0, 12000, 50)}${sl("pitch", "الميل الطولي <bdi>°</bdi>", -20, 20)}${sl("roll", "الميلان <bdi>°</bdi>", -45, 45)}${sl("vs", "معدل الصعود <bdi>(ft/min)</bdi>", -1500, 1500, 50)}${sl("rpm", "<bdi>RPM</bdi>", 0, 2800, 10)}</div>
+<p class="muted" data-sim-out></p>`;
+    } else {
+      box.innerHTML = `${T ? `<p class="muted">${factTxt(T.fail_intro_ar, FA)}</p>` : waitBox()}<div class="toolbar">${FAILS().map(([f, label]) => `<button type="button" class="btn ghost" data-f="${f}" aria-pressed="${failOn(f)}">${label}</button>`).join("")}</div><p data-fail-out></p><p class="muted" data-fail-hint></p><p class="muted" data-sim-out></p>`;
+      const on = FAILS().map(([f]) => f).filter(failOn), f = on.includes(failLast) ? failLast : on[0], out = box.querySelector("[data-fail-out]");
+      if (f && out) out.innerHTML = effect(f);   // drawn again with a failure still on: its explanation is back
+    }
+    outHtml = hintHtml = "";
+    renderOut();
+  }
+  function toggleFail(f) {
+    if (!sys) return;
+    const on = failOn(f);
+    try {
+      if (f === "alt_static") sys.set("alt_static", on ? "OFF" : "ON");
+      else if (f === "vac") sys.fail("vacuum", !on);
+      else if (f === "backup") sys.set("display_backup", on ? "OFF" : "ON");
+    } catch {}
+    fb();
+    const now = failOn(f), out = box.querySelector("[data-fail-out]");
+    if (now) failLast = f;
+    if (out) out.innerHTML = now ? effect(f) : "";
+    syncFails();
+    try { ui?.update?.(sys); } catch {}
+  }
+  function syncFails() {
+    for (const b of box.querySelectorAll("[data-f]")) { const v = String(failOn(b.dataset.f)); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); }
+    const h = box.querySelector("[data-fail-hint]");
+    if (!h) return;
+    const out = (sys && sys.out) || {}, lines = [];
+    if (failOn("vac") && out.eng && !out.eng.running) lines.push("المحرك متوقف، فالفاكيوم صفر أصلاً: شغّل المحرك لترى أثر العطل على الأفق الاحتياطي.");
+    if (failOn("backup") && out.pwr && !out.pwr.pfd) lines.push("الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى أثر الزر.");
+    const html = lines.join(" ");
+    if (html !== hintHtml) { hintHtml = html; h.innerHTML = html; }
+  }
+  function renderOut() {
+    const o = box.querySelector("[data-sim-out]");
+    if (!o) return;
+    const r = S.rate, chip = STD && Math.abs(Math.abs(r) - STD) < 0.3 ? ' <span class="chip ok">انعطاف بالمعدل القياسي</span>' : "";
+    const html = `معدل الانعطاف <bdi dir="ltr">${r.toFixed(1)}°/s</bdi>${chip} · <bdi>VSI</bdi> يُظهر <bdi dir="ltr">${Math.round(S.vsShown)}</bdi> من <bdi dir="ltr">${S.vs}</bdi> <bdi dir="ltr">ft/min</bdi>${TAU > 0 ? " (يتأخر قليلاً)" : ""}`;
+    if (html !== outHtml) { outHtml = html; o.innerHTML = html; }
+    const a = box.querySelector('input[data-k="alt"]'), ao = box.querySelector('[data-o="alt"] bdi');   // the altitude follows the set VS
+    if (a && document.activeElement !== a) { const v = String(Math.round(S.alt / 50) * 50); if (a.value !== v) a.value = v; if (ao && ao.textContent !== v) ao.textContent = v; }
+  }
+  function simView() {
+    if (!PAID || (modeName !== "sim" && modeName !== "fail")) return null;
+    const out = (sys && sys.out) || {}, flaps = Number(out.flaps_deg) || 0;
+    let ias = S.ias, applied = false;
+    if (out.alt_static && P && typeof P.kcasFromKias === "function" && typeof P.kiasFromKcas === "function") {
+      try { ias = P.kiasFromKcas(P.kcasFromKias(S.ias, flaps, false), flaps, true); applied = true; } catch {}
+    }
+    const tas = S.ias / Math.sqrt(isaSigma(S.alt));
+    return {
+      air: { ias_kt: ias, tas_kt: tas, gs_kt: tas, alt_ft: S.alt, vs_fpm: S.vsShown, pitch_deg: S.pitch, roll_deg: S.roll, hdg_deg: S.hdg, trk_deg: S.hdg, slip: 0, turn_dps: S.rate },
+      sb: { ias_kt: ias, alt_ft: S.alt, pitch_deg: S.pitch, roll_deg: S.roll },
+      rpm: S.rpm, vs_true_fpm: S.vs, altStaticApplied: applied, source: modeName,
+    };
+  }
+
+  // ---- events
+  root.querySelector(".fl-mtabs").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (b) set(b.dataset.m); });
+  root.querySelector(".fl-mtabs").addEventListener("keydown", (e) => {   // arrows move between the tabs (RTL: left = next)
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    e.preventDefault();
+    const d = (e.key === "ArrowLeft") === (getComputedStyle(root.querySelector(".fl-mtabs")).direction === "rtl") ? 1 : -1;
+    tabs[(i + d + tabs.length) % tabs.length].focus();
+  });
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b || dead) return;
+    if (b.hasAttribute("data-ckretry")) { if (TEXTS === null) TEXTS = undefined; set(modeName); }
+    else if (b.hasAttribute("data-qz-again")) quizStart();
+    else if (CK && b.hasAttribute("data-ck-prev")) { CK.i = Math.max(0, CK.i - 1); showStep(); }
+    else if (CK && b.hasAttribute("data-ck-next")) { CK.i = (CK.i + 1) % CK.steps.length; showStep(); }
+    else if (CK && b.hasAttribute("data-ck-goto")) { if (CK.ids[0]) go(CK.ids[0]); }
+    else if (b.dataset.f) toggleFail(b.dataset.f);
+  });
+  box.addEventListener("input", (e) => {
+    const r = e.target.closest("input[data-k]");
+    if (!r || !(r.dataset.k in S)) return;
+    S[r.dataset.k] = Number(r.value);
+    const o = box.querySelector(`[data-o="${r.dataset.k}"] bdi`);
+    if (o) o.textContent = r.value;
+  });
+
+  function onTap(id) {
+    if (dead || !byId.has(id)) return false;
+    if (modeName === "quiz" && PAID && QZ && QZ.i < QZ.ids.length) { quizAnswer(id); return true; }
+    if (modeName === "check" && PAID && CK && CK.ids.includes(id)) tickStep();
+    light("select", [id]);
+    try { ui?.card?.(id, sys); } catch {}
+    return false;
+  }
+  function onGroup(groupId, ids) {
+    if (dead || !(modeName === "quiz" && PAID && QZ && QZ.i < QZ.ids.length)) return false;
+    if (QZ.wait) return true;
+    try { ui?.sheet?.(ids, { sys, title: "أيّها تقصد؟", pick: (id) => quizAnswer(id) }); } catch {}
+    return true;
+  }
+  function tick(dt) {
+    if (dead || !PAID) return;
+    if (modeName === "check" && CK && CK.ids.length) { const s = snap(CK.ids); if (s !== CK.snap) { CK.snap = s; tickStep(); } }
+    if (modeName === "sim" || modeName === "fail") {
+      const h = Math.min(0.25, Math.max(0, Number(dt) || 0));
+      simAdvance(S, h, TAU);
+      outAcc += h;
+      if (outAcc >= 0.25) { outAcc = 0; renderOut(); }
+      if (modeName === "fail") syncFails();
+    }
+  }
+
+  set("explore");
+  if (PAID && loadFn) loadTexts();
+
+  return {
+    set,
+    get name() { return modeName; },
+    onTap, onGroup, tick,
+    state() {
+      return {
+        mode: modeName, paid: PAID, variant,
+        texts: TEXTS === undefined ? "none" : TEXTS === "loading" ? "loading" : TEXTS ? "ready" : "unavailable",
+        simView: simView(),
+        quiz: modeName === "quiz" && QZ ? { ids: QZ.ids.slice(), i: QZ.i, score: QZ.score } : null,
+        check: modeName === "check" && CK ? { i: CK.i, n: CK.steps.length, done: [...CK.done].sort((a, b) => a - b), ids: CK.ids.slice() } : null,
+        fail: { alt_static: failOn("alt_static"), vacuum: failOn("vac"), backup: failOn("backup") },
+      };
+    },
+    // a sign-in or a payment after the start: the open mode is drawn again (lock box or the mode itself)
+    setPaid(p) {
+      if (dead) return;
+      const was = PAID;
+      PAID = !!p;
+      if (PAID && !was && TEXTS === null) TEXTS = undefined;
+      if (PAID && TEXTS === undefined && loadFn) loadTexts();
+      if (was !== PAID) set(modeName);
+    },
+    setSys(s) { if (dead) return; sys = s || null; if (CK) CK.snap = snap(CK.ids); if (modeName === "fail") syncFails(); },
+    setVariant(v) { if (dead) return; variant = v === "2023+" ? "2023+" : "2017-2022"; index(); QZ = null; set(modeName); },
+    destroy() {
+      if (dead) return;
+      clearTimers();
+      clearLights();
+      if (lit.select.length) light("select", []);
+      dead = true;
+      root.innerHTML = "";
+    },
+  };
+}
