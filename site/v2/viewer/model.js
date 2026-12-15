@@ -455,7 +455,7 @@ export function buildC172(opt = {}) {
     return { p: [sn * c * 0.4, r, cs * c * 0.4], c, u: [-sn, 0, -cs], v: [cs, 0, -sn], t: tab([[0.1, 0.34], [0.3, 0.16], [0.6, 0.085], [1, 0.06]], k), m: 0.03 }; };
   // at rest the blades lie 20 degrees off level: the propeller then shows in the plan view as a long sliver across the nose (the app's 2D
   // drawing gives that sliver its tap pads) and still shows in the side view
-  const REST = rad(70), two = (g) => merge([g.clone().rotateX(REST), g.clone().rotateX(REST + Math.PI)]), TIP = 0.07;
+  const REST = PROP_REST, two = (g) => merge([g.clone().rotateX(REST), g.clone().rotateX(REST + Math.PI)]), TIP = 0.07;
   prop.add(named(two(foil([0.1, 0.16, 0.25, 0.36, 0.5, 0.64, 0.78, PR - TIP].map(bladeSt), { n: 6, capB: false })), M.prop, "propeller_blades"), named(two(foil([PR - TIP, PR - 0.03, PR - 0.006].map(bladeSt), { n: 6, capA: false })), M.tip, "propeller_tips"),
     named(at(cyl(0.05, 0.05, 0.07, 12), 0.01, 0, 0, 0, 0, HP), M.metal, "propeller_hub")); prop.userData.spin = "x";   // the hub stays inside the spinner; the crankshaft reaches the spinner's back plate (its mesh stays centred on the engine: the app's lab reads the throws from it)
   const SL = d("spinner.length"), SR = d("spinner.base_diameter") / 2, sBase = d("prop.plane_x") - SL;   // the back plate's place ahead of the blades' plane (negative: behind it)
@@ -497,6 +497,8 @@ const GONE = { fuselage: ["fuselage_mesh", "belly_stripe", "side_stripe_r", "sid
   pitot_static: ["pitot_static_mesh"], aileron: ["aileron_r_mesh", "aileron_l_mesh"], wing_flaps: ["wing_flaps_r_mesh", "wing_flaps_l_mesh"], horizontal_stabilizer: ["horizontal_stabilizer_mesh"], elevator: ["elevator_mesh"], elevator_trim_tab: ["elevator_trim_tab_mesh"], vertical_stabilizer: ["vertical_stabilizer_mesh", "beacon"],
   rudder: ["rudder_mesh", "rudder_stripe"], main_gear_strut: ["main_gear_strut_mesh"], wheel_fairing: ["wheel_fairing_mesh"], main_wheel_tire: ["main_wheel_tire_mesh"], nose_gear_strut: ["nose_gear_strut_mesh"],
   nose_wheel_tire: ["nose_wheel_tire_mesh"], propeller: ["propeller_blades", "propeller_tips"], spinner: ["spinner_mesh"] };
+// the propeller at rest: its blades turned 70 degrees about the hub's axis from upright, 20 degrees off level (drawn and trial alike)
+const PROP_REST = rad(70);
 const PANEL = new Set(["g1000_displays_gi275", "control_lock", "cabin_heat_air_controls", "defroster_outlets", "flap_switch_indicator", "ignition_switch", "master_avionics_switches", "control_wheel"]);
 const WHEELED = new Set(["disc_brake", "nose_gear_fork", "shimmy_damper"]);
 function withShell(out, SH) {
@@ -518,7 +520,10 @@ function withShell(out, SH) {
   for (const [id, names] of Object.entries(GONE)) for (const nm of names) { const o = parts[id].getObjectByName(nm); if (o && o.isMesh) { o.parent.remove(o); o.geometry.dispose(); } }
   for (const pc of SH.pieces) { const g = parts[pc.part]; if (!g) throw new Error("c172 shell: no part " + pc.part);
     const at = pc.frame === "prop" ? (pc.part === "spinner" ? parts.spinner : groups.prop) : pc.frame ? (pc.frame === "elevator" ? (pc.part === "elevator" ? parts.elevator : parts.elevator_trim_tab) : pc.frame === "rudder" ? parts.rudder : g.getObjectByName(pc.frame)) : g;
-    add(at, pc, pc.part); }
+    const me = add(at, pc, pc.part);
+    // the trial's blades stand upright: turned about the hub's axis to the drawn propeller's rest (20 degrees off level), so the plan view
+    // still shows the propeller as a long sliver across the nose (the app's 2D drawing and its tap pads); the spinner turns with them
+    if (pc.frame === "prop") me.geometry.rotateX(PROP_REST); }
   // ---- 3. the maps from the drawn body to the trial's
   const ST = [[mx(CF), K.spinner_back_x], [mx(FW), K.firewall_x], [mx(WS0[0]), K.windshield_base[0]], [mx(DOOR[0]), K.door[1]], [mx(DOOR[1]), K.door[0]], [mx(RWX[1]), K.rear_window_x],
     [mx(d("htail.root_le_x")), K.htail[0]], [mx(d("htail.te_x")) + d("elevator.chord"), H.elevator.p[0]], [mx(TAILX), K.tail_x]].filter((a, i, A) => !i || (a[0] < A[i - 1][0] && a[1] < A[i - 1][1]));
