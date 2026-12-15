@@ -9,6 +9,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import TV from "../../../data/c172s-training-values.json";
+import { decodeShell } from "./shell.js";
 
 export const SYS = { structure: "#8A9BA7", cabin: "#C9B48A", tail: "#8A9BA7", controls: "#5FA4EA", gear: "#A98AE0", engine: "#9AA3AD", oil: "#D9822B", fuel: "#E0A642", induction: "#3CC4C6", ignition: "#F0705F", prop: "#B8BEC6", electrical: "#6FA8FF", instruments: "#52C28A" };
 const GROUP_SYS = { A: "structure", B: "cabin", C: "tail", D: "controls", E: "gear", F: "engine", G: "oil", H: "fuel", I: "induction", J: "ignition", K: "prop", L: "electrical", M: "instruments" };
@@ -213,7 +214,8 @@ export const CYL = [[-0.2, 1], [-0.07, -1], [0.07, 1], [0.2, -1]];   // engine c
 /** where the inside view stands and looks (model axes), from the data file's panel and seats */
 export const CABIN = { eye: [0.12, 1.5, -0.27], look: [mx(d("panel.x")), 1.36, -0.2] };
 
-export function buildC172() {
+/** the Cessna; with `{ shell }` (the bytes of c172-shell.bin, or decodeShell's result) its outside is the trial model's and the inside parts are fitted into it */
+export function buildC172(opt = {}) {
   const M = materials(), root = new THREE.Group(); root.name = "c172";
   const parts = new Map();
   const part = (id, meshes, o = {}) => {
@@ -479,5 +481,101 @@ export function buildC172() {
 
   // tag systems, record every part
   const cat = {}; for (const [id, g] of parts) { cat[id] = g; g.traverse((o) => { if (o.isMesh) o.userData.part = id; }); }
-  return { root, parts: cat, materials: M, groups: { wing, tail, gear: gearG, engine: eng, prop }, sys: GROUP_SYS };
+  const out = { root, parts: cat, materials: M, groups: { wing, tail, gear: gearG, engine: eng, prop }, sys: GROUP_SYS };
+  if (opt.shell) out.cabin = withShell(out, opt.shell.pieces ? opt.shell : decodeShell(opt.shell));
+  return out;
+}
+
+// ===== the trial model's outside (tools/c172/trial_shell.mjs): its pieces take the place of the drawn outside, mesh for mesh, in the same part
+// groups and with the same names; the hinged surfaces turn about the trial's own hinge lines; every inside part is carried into the trial's body
+// by a map from the drawn body to it (stations along x, each section's height and width, the wing's chord), the engine moves as one piece under
+// the trial's propeller hub, the instrument panel as one piece under its windshield, the wheels' brakes and the nose fork with their wheels, and
+// the small things on the skin (lights, antennas, drains, vents, the static port) onto the trial's surfaces. Returns where the inside view stands.
+const GONE = { fuselage: ["fuselage_mesh", "belly_stripe", "side_stripe_r", "side_stripe_l", "firewall_face", "cabin_windows", "cabin_liner", "fuselage_seams", "antennas_body", "tail_light"],
+  cabin_door: ["door_skin", "door_stripe", "door_windows", "door_seams", "door_liner"], windshield: ["windshield_mesh"], cowling_baffling: ["cowling_baffling_mesh", "cowl_belly", "cowl_stripe", "air_inlets"],
+  tailpipe: ["tailpipe_mesh"], wing_skin: ["wing_skin_r", "wing_skin_l"], wingtip: ["wingtip_mesh", "nav_light_r", "nav_light_l"], fuel_filler_cap: ["fuel_filler_cap_mesh"], wing_strut: ["wing_strut_mesh"],
+  pitot_static: ["pitot_static_mesh"], horizontal_stabilizer: ["horizontal_stabilizer_mesh"], elevator: ["elevator_mesh"], elevator_trim_tab: ["elevator_trim_tab_mesh"], vertical_stabilizer: ["vertical_stabilizer_mesh", "beacon"],
+  rudder: ["rudder_mesh", "rudder_stripe"], main_gear_strut: ["main_gear_strut_mesh"], wheel_fairing: ["wheel_fairing_mesh"], main_wheel_tire: ["main_wheel_tire_mesh"], nose_gear_strut: ["nose_gear_strut_mesh"],
+  nose_wheel_tire: ["nose_wheel_tire_mesh"], propeller: ["propeller_blades", "propeller_tips"], spinner: ["spinner_mesh"] };
+const PANEL = new Set(["g1000_displays_gi275", "control_lock", "cabin_heat_air_controls", "defroster_outlets", "flap_switch_indicator", "ignition_switch", "master_avionics_switches", "control_wheel"]);
+const WHEELED = new Set(["disc_brake", "nose_gear_fork", "shimmy_damper"]);
+function withShell(out, SH) {
+  const { root, parts, materials: M, groups } = out, K = SH.marks, H = SH.hinges, I4 = () => new THREE.Matrix4();
+  const geoOf = (pc) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pc.position.slice(), 3)); g.setAttribute("normal", new THREE.BufferAttribute(pc.normal.slice(), 3)); g.setIndex(new THREE.BufferAttribute(pc.index, 1)); return g; };
+  const byName = {}; for (const pc of SH.pieces) byName[pc.name] = pc;
+  // world -> the frame of `obj` (everything is still at rest here)
+  const into = (g, obj) => { root.updateMatrixWorld(true); return g.applyMatrix4(I4().copy(obj.matrixWorld).invert()); };
+  const add = (obj, pc, part) => { const me = new THREE.Mesh(into(geoOf(pc), obj), M[pc.mat]); me.name = pc.name; me.castShadow = true; me.userData.part = part; me.userData.shell = true; obj.add(me); return me; };
+  // ---- 1. the hinge lines: the same pivots (their names and their rotation conventions), set on the trial's lines
+  const turnTo = (w, h, from) => { w.position.set(h.p[0], h.p[1], h.p[2]); w.quaternion.setFromUnitVectors(from, V(h.a[0], h.a[1], h.a[2]).normalize()); w.updateMatrix(); };
+  for (const id of ["aileron", "wing_flaps"]) for (const S of ["_r", "_l"]) { const piv = parts[id].getObjectByName(id + S); turnTo(piv.parent, H[id + S], V(0, 0, 1)); }
+  turnTo(parts.rudder.parent, H.rudder, V(0, 1, 0));
+  parts.elevator.position.set(H.elevator.p[0], H.elevator.p[1], H.elevator.p[2]);
+  const hubOld = groups.prop.position.clone(); groups.prop.position.set(H.prop.p[0], H.prop.p[1], H.prop.p[2]);
+  // ---- 2. the drawn outside goes; the trial's comes in
+  for (const [id, names] of Object.entries(GONE)) for (const nm of names) { const o = parts[id].getObjectByName(nm); if (o && o.isMesh) { o.parent.remove(o); o.geometry.dispose(); } }
+  for (const pc of SH.pieces) { const g = parts[pc.part]; if (!g) throw new Error("c172 shell: no part " + pc.part);
+    const at = pc.frame === "prop" ? (pc.part === "spinner" ? parts.spinner : groups.prop) : pc.frame ? (pc.frame === "elevator" ? (pc.part === "elevator" ? parts.elevator : parts.elevator_trim_tab) : pc.frame === "rudder" ? parts.rudder : g.getObjectByName(pc.frame)) : g;
+    add(at, pc, pc.part); }
+  // ---- 3. the maps from the drawn body to the trial's
+  const ST = [[mx(CF), K.spinner_back_x], [mx(FW), K.firewall_x], [mx(WS0[0]), K.windshield_base[0]], [mx(DOOR[0]), K.door[1]], [mx(DOOR[1]), K.door[0]], [mx(RWX[1]), K.rear_window_x],
+    [mx(d("htail.root_le_x")), K.htail[0]], [mx(d("htail.te_x")) + d("elevator.chord"), H.elevator.p[0]], [mx(TAILX), K.tail_x]].filter((a, i, A) => !i || (a[0] < A[i - 1][0] && a[1] < A[i - 1][1]));
+  const SX = (x) => { if (x >= ST[0][0]) return x - ST[0][0] + ST[0][1]; for (let i = 1; i < ST.length; i++) if (x >= ST[i][0]) { const a = ST[i - 1], b = ST[i]; return lerp(b[1], a[1], (x - b[0]) / (a[0] - b[0])); } const z = ST[ST.length - 1]; return x - z[0] + z[1]; };
+  const SEC = K.sections.slice().sort((a, b) => a[0] - b[0]), secT = (x) => { const c = (k) => tab(SEC, x, k); return { bot: c(1), top: c(2), hw: c(3) }; };
+  const WT = K.wing, wingT = (z) => [1, 2, 3, 4].map((k) => tab(WT, z, k));
+  const bodyMap = (x, y, z) => { const sm = sectionAt(clamp(NOSE - x, CF + LIP, TAILX)), xt = SX(x), st = secT(xt);
+    return [xt, st.bot + ((y - sm.bot) * (st.top - st.bot)) / (sm.top - sm.bot), (z * st.hw) / sm.hw]; };
+  const wingMap = (x, y, z) => { const s = z < 0 ? -1 : 1, az = clamp(Math.abs(z), 0.3, ZE), le = wingPt(az * s, 0), te = wingPt(az * s, 1), u = (le[0] - x) / (le[0] - te[0]), [lt, tt, yl, yt] = wingT(az);
+    return [lt - u * (lt - tt), y - lerp(le[1], te[1], u) + lerp(yl, yt, u), z]; };
+  const W = (x, y, z) => { const b = bodyMap(x, y, z), hw = sectionAt(clamp(NOSE - x, CF + LIP, TAILX)).hw, w = clamp((Math.abs(z) - hw - 0.02) / 0.28, 0, 1), k = w * w * (3 - 2 * w);
+    if (!k) return b; const g = wingMap(x, y, z); return [lerp(b[0], g[0], k), lerp(b[1], g[1], k), lerp(b[2], g[2], k)]; };
+  const NX = mx(d("gear.nose_x")), MX = NX - d("gear.wheelbase"), MZ = d("gear.track") / 2, wm = K.wheels;
+  const dMain = [wm.main[0] - MX, wm.main[1] - d("tire.main_diameter") / 2, Math.abs(wm.main[2]) - MZ], dNose = [wm.nose[0] - NX, wm.nose[1] - d("tire.nose_diameter") / 2, 0];
+  const wheelMap = (x, y, z) => (Math.abs(z) > 0.6 ? [x + dMain[0], y + dMain[1], z + Math.sign(z) * dMain[2]] : [x + dNose[0], y + dNose[1], z]);
+  const dPanel = [K.windshield_base[0] - mx(WS0[0]), K.windshield_base[1] - WS0[1], 0], panelMap = (x, y, z) => [x + dPanel[0], y + dPanel[1], z];
+  // ---- 4. the engine: one piece, its crankshaft's front at the trial spinner's back plate, on the trial hub's height
+  const eng = groups.engine; eng.position.x += K.spinner_back_x - (eng.position.x + d("engine.crank_length") / 2); eng.position.y += H.prop.p[1] - hubOld.y;
+  // ---- 5. the small things on the skin: moved so the point where they stood on the drawn skin lands on the trial's (a ray from outside)
+  const shellOf = (...nm) => nm.map((n) => byName[n]).filter(Boolean);
+  const hit = (pcs, o, dir) => { let best = Infinity; const e1 = [0, 0, 0], e2 = [0, 0, 0];
+    for (const pc of pcs) { const P = pc.position, X = pc.index; for (let t = 0; t < X.length; t += 3) { const a = X[t] * 3, b = X[t + 1] * 3, c = X[t + 2] * 3;
+      for (let k = 0; k < 3; k++) { e1[k] = P[b + k] - P[a + k]; e2[k] = P[c + k] - P[a + k]; }
+      const px = dir[1] * e2[2] - dir[2] * e2[1], py = dir[2] * e2[0] - dir[0] * e2[2], pz = dir[0] * e2[1] - dir[1] * e2[0], det = e1[0] * px + e1[1] * py + e1[2] * pz; if (Math.abs(det) < 1e-12) continue;
+      const tx = o[0] - P[a], ty = o[1] - P[a + 1], tz = o[2] - P[a + 2], u = (tx * px + ty * py + tz * pz) / det; if (u < 0 || u > 1) continue;
+      const qx = ty * e1[2] - tz * e1[1], qy = tz * e1[0] - tx * e1[2], qz = tx * e1[1] - ty * e1[0], v = (dir[0] * qx + dir[1] * qy + dir[2] * qz) / det; if (v < 0 || u + v > 1) continue;
+      const r = (e2[0] * qx + e2[1] * qy + e2[2] * qz) / det; if (r > 1e-6 && r < best) best = r; } }
+    return best < Infinity ? [o[0] + dir[0] * best, o[1] + dir[1] * best, o[2] + dir[2] * best] : null; };
+  // [anchor on the drawn skin, the ray's direction, pieces]: the anchor is mapped first, the ray starts 0.6 m back along it
+  const onSkin = (p, dir, pcs) => { const q = W(...p), o = [q[0] - dir[0] * 0.6, q[1] - dir[1] * 0.6, q[2] - dir[2] * 0.6], h = hit(pcs, o, dir); return h ? [h[0] - p[0], h[1] - p[1], h[2] - p[2]] : [q[0] - p[0], q[1] - p[1], q[2] - p[2]]; };
+  const wingS = (z) => shellOf(z < 0 ? "wing_skin_l" : "wing_skin_r", "fuselage_mesh"), body = shellOf("fuselage_mesh", "cowling_baffling_mesh");
+  const fwS = sectionAt(FW), DN = [0, -1, 0], UP = [0, 1, 0];
+  const SNAP = { stall_warning_inlet: [[wingPt(-1.6, 0.004, -1, 0.002), [-1, 0, 0], wingS(-1)]], landing_lights: d("light.landing_y").map((z) => [wingPt(-z, 0, 0), [-1, 0, 0], wingS(-1)]),
+    antennas_top: [0.24, -0.24].map((z) => [wingPt(z, 0.42, 1), DN, wingS(z)]), gps_antenna: [[wingPt(0.001, 0.24, 1), DN, wingS(1)]],
+    strobes: [1, -1].map((s) => { const p = wingPt(ZE * s, 0.4, 0); return [[p[0], p[1], ((d("wing.tip_end_y") - 0.03 + d("wing.span") / 2) / 2) * s], [0, 0, -s], shellOf("wingtip_mesh")]; }),
+    fuel_vent_line: [[wingPt(-1.6, 0.36, -1), UP, wingS(-1)]], fuel_sampler_drain: [...[1, -1].map((s) => [wingPt(0.9 * s, 0.45, -1), UP, wingS(s)]), [[fwS.x + 0.07, sectionAt(FW - 0.07).bot, -0.12], UP, body]],
+    external_power_receptacle: [[skinP(FW - 0.2, 0.98, -1), [0, 0, 1], body]] };
+  const moved = new Set();
+  for (const [id, list] of Object.entries(SNAP)) { const o = id === "stall_warning_inlet" ? groups.wing.getObjectByName(id) : parts[id]; if (!o) continue;
+    const dl = list.map(([p, dir, pcs]) => [p, onSkin(p, dir, pcs)]);
+    o.traverse((me) => { if (!me.isMesh || me.userData.shell) return; root.updateMatrixWorld(true); const P = me.geometry.attributes.position, mw = me.matrixWorld, inv = I4().copy(mw).invert(), v = V(0, 0, 0);
+      for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(mw); let best = dl[0], bd = Infinity; for (const a of dl) { const q = (v.x - a[0][0]) ** 2 + (v.y - a[0][1]) ** 2 + (v.z - a[0][2]) ** 2; if (q < bd) { bd = q; best = a; } }
+        v.set(v.x + best[1][0], v.y + best[1][1], v.z + best[1][2]).applyMatrix4(inv); P.setXYZ(i, v.x, v.y, v.z); }
+      P.needsUpdate = true; me.geometry.computeBoundingSphere(); me.geometry.computeBoundingBox(); moved.add(me); }); }
+  // the static port (it was drawn with the pitot) and the VOR antenna's whiskers (drawn with the fin)
+  { const p = skinP(FW + 0.14, 1.02, -1), dl = onSkin(p, [0, 0, 1], shellOf("fuselage_mesh")), q = [p[0] + dl[0], p[1] + dl[1], p[2] + dl[2]];
+    const g = cyl(0.02, 0.02, 0.006, 12).applyMatrix4(new THREE.Matrix4().makeRotationX(HP)).translate(q[0], q[1], q[2] - 0.002);
+    const me = new THREE.Mesh(into(g, parts.pitot_static), M.metal); me.name = "static_port"; me.userData.part = "pitot_static"; me.userData.shell = true; parts.pitot_static.add(me); }
+  { const F = K.fin, h = lerp(F[0][0], F[F.length - 1][0], 0.45), le = tab(F, h), vor = (s) => sweep([[le - 0.3, h, 0.02 * s], [le - 0.52, h, 0.3 * s]], [0.006, 0.006], [0, 1, 0], 6);
+    const me = new THREE.Mesh(into(merge([vor(1), vor(-1)]), parts.vertical_stabilizer), M.paint); me.name = "vor_antenna"; me.userData.part = "vertical_stabilizer"; me.userData.shell = true; parts.vertical_stabilizer.add(me); }
+  // ---- 6. every other inside mesh through its map (the engine's pieces ride on the engine group)
+  const isUnder = (o, g) => { for (let p = o; p; p = p.parent) if (p === g) return true; return false; }, done = new Set();
+  root.updateMatrixWorld(true);
+  root.traverse((me) => { if (!me.isMesh || me.userData.shell || moved.has(me) || isUnder(me, eng) || isUnder(me, groups.prop) || done.has(me.geometry)) return; done.add(me.geometry);
+    const pid = me.userData.part, f = me.name === "panel_body" || me.name === "glareshield" || PANEL.has(pid) ? panelMap : WHEELED.has(pid) ? wheelMap : W;
+    const P = me.geometry.attributes.position, mw = me.matrixWorld, inv = I4().copy(mw).invert(), v = V(0, 0, 0);
+    for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(mw); const q = f(v.x, v.y, v.z); v.set(q[0], q[1], q[2]).applyMatrix4(inv); P.setXYZ(i, v.x, v.y, v.z); }
+    P.needsUpdate = true; me.geometry.computeBoundingSphere(); me.geometry.computeBoundingBox();
+    if (me.userData.flowPath) me.userData.flowPath = me.userData.flowPath.map((p) => W(p[0], p[1], p[2])); });
+  root.updateMatrixWorld(true);
+  return { eye: panelMap(...CABIN.eye), look: panelMap(...CABIN.look) };
 }
