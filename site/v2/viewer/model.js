@@ -494,7 +494,7 @@ export function buildC172(opt = {}) {
 const GONE = { fuselage: ["fuselage_mesh", "belly_stripe", "side_stripe_r", "side_stripe_l", "firewall_face", "cabin_windows", "cabin_liner", "fuselage_seams", "antennas_body", "tail_light"],
   cabin_door: ["door_skin", "door_stripe", "door_windows", "door_seams", "door_liner"], windshield: ["windshield_mesh"], cowling_baffling: ["cowling_baffling_mesh", "cowl_belly", "cowl_stripe", "air_inlets"],
   tailpipe: ["tailpipe_mesh"], wing_skin: ["wing_skin_r", "wing_skin_l"], wingtip: ["wingtip_mesh", "nav_light_r", "nav_light_l"], fuel_filler_cap: ["fuel_filler_cap_mesh"], wing_strut: ["wing_strut_mesh"],
-  pitot_static: ["pitot_static_mesh"], horizontal_stabilizer: ["horizontal_stabilizer_mesh"], elevator: ["elevator_mesh"], elevator_trim_tab: ["elevator_trim_tab_mesh"], vertical_stabilizer: ["vertical_stabilizer_mesh", "beacon"],
+  pitot_static: ["pitot_static_mesh"], aileron: ["aileron_r_mesh", "aileron_l_mesh"], wing_flaps: ["wing_flaps_r_mesh", "wing_flaps_l_mesh"], horizontal_stabilizer: ["horizontal_stabilizer_mesh"], elevator: ["elevator_mesh"], elevator_trim_tab: ["elevator_trim_tab_mesh"], vertical_stabilizer: ["vertical_stabilizer_mesh", "beacon"],
   rudder: ["rudder_mesh", "rudder_stripe"], main_gear_strut: ["main_gear_strut_mesh"], wheel_fairing: ["wheel_fairing_mesh"], main_wheel_tire: ["main_wheel_tire_mesh"], nose_gear_strut: ["nose_gear_strut_mesh"],
   nose_wheel_tire: ["nose_wheel_tire_mesh"], propeller: ["propeller_blades", "propeller_tips"], spinner: ["spinner_mesh"] };
 const PANEL = new Set(["g1000_displays_gi275", "control_lock", "cabin_heat_air_controls", "defroster_outlets", "flap_switch_indicator", "ignition_switch", "master_avionics_switches", "control_wheel"]);
