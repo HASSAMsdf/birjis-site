@@ -507,9 +507,10 @@ const PANEL = new Set(["g1000_displays_gi275", "control_lock", "cabin_heat_air_c
 const WHEELED = new Set(["disc_brake", "nose_gear_fork", "shimmy_damper"]);
 function withShell(out, SH, propRest) {
   const { root, parts, materials: M, groups } = out, K = SH.marks, H = SH.hinges, I4 = () => new THREE.Matrix4();
-  // ---- 0. the trial's livery: its navy and red stripes, the black propeller with yellow tips (the white paint, the glass and the rest keep model.js's).
-  // The tips' yellow goes on the propeller's own tip material (propTip): `tip` also colours the control lock, the turnbuckles, the brakes and others
-  const LIV = { stripe: "stripe", stripe2: "stripe2", prop: "prop", tip: "propTip" };
+  // ---- 0. the trial's livery: its navy and red stripes, the black propeller with yellow tips, its dark glossy glass (the white paint and the rest
+  // keep model.js's). The tips' yellow goes on the propeller's own tip material (propTip): `tip` also colours the control lock, the turnbuckles,
+  // the brakes and others
+  const LIV = { stripe: "stripe", stripe2: "stripe2", prop: "prop", tip: "propTip", glass: "glass" };
   for (const [k, mk] of Object.entries(LIV)) { const c = SH.colours && SH.colours[k]; if (c) { M[mk].color.set(c[0]); M[mk].roughness = c[1]; M[mk].metalness = c[2]; } }
   const geoOf = (pc) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pc.position.slice(), 3)); g.setAttribute("normal", new THREE.BufferAttribute(pc.normal.slice(), 3)); g.setIndex(new THREE.BufferAttribute(pc.index, 1)); return g; };
   const byName = {}; for (const pc of SH.pieces) byName[pc.name] = pc;

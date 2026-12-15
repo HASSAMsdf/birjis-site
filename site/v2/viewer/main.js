@@ -87,8 +87,12 @@ function boot() {
       if (level === "low") o.roughness = 0.28; else mats[k] = swap(o, new THREE.MeshPhysicalMaterial({ name: o.name, color: o.color, roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.07 })); }
     // the wing tips are moulded plastic in the body colour: no clear coat
     mats.plastic = new THREE.MeshStandardMaterial({ name: "plastic", color: mats.paint.color, roughness: 0.55, metalness: 0 }); P.wingtip.traverse((o) => { if (o.isMesh && o.material === mats.paint) o.material = mats.plastic; });
-    // the glass: an ordinary see-through material that mirrors the environment (its reflection is kept strong although the pane is faint)
-    Object.assign(mats.glass, { roughness: 0.03, metalness: 0, opacity: 0.42 }); mats.glass.color.set(0x1a2733);
+    // the glass: an ordinary see-through material that mirrors the environment (its reflection is kept strong although the pane is faint).
+    // On the trial's outside (M.cabin: it was built) the trial's own glass: its dark tint (model.js withShell), glossy and nearly opaque from
+    // outside, as on the trial (the seats still show faintly); from the seat (the inside view) the light pane, so the view out stays clear
+    const trial = !!M.cabin, GLASS = trial ? { out: 0.82, in: 0.42 } : { out: 0.42, in: 0.42 };
+    if (trial) Object.assign(mats.glass, { roughness: 0.04, metalness: 0.2, opacity: GLASS.out });
+    else { Object.assign(mats.glass, { roughness: 0.03, metalness: 0, opacity: 0.42 }); mats.glass.color.set(0x1a2733); }
     const controls = new OrbitControls(camera, canvas); controls.enableDamping = !RM; controls.dampingFactor = 0.08; controls.minDistance = 2.2; controls.maxDistance = 24; controls.maxPolarAngle = Math.PI * 0.58; controls.target.set(-1.3, 1.0, 0);
     camera.position.set(8.8, 4.8, -12.2);
     // keep the base pose of every part (for explode and tours), and its explode direction in its parent's own frame (the rudder hangs in a group turned to its swept hinge)
@@ -223,7 +227,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       const dir = camera.position.clone().sub(controls.target).normalize(); const d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
     const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.5, 17, 0.01], [-1.5, 1, 0]], inside: [CAB.eye, CAB.look] };
     function view(v) { const [p, t] = VIEWS[v]; const inside = v === "inside"; controls.minDistance = inside ? 0.05 : 2.2; controls.maxDistance = inside ? 1.2 : 24; controls.maxPolarAngle = inside ? Math.PI : Math.PI * 0.58;
-      mode.inside = inside; show(); menu("view", v);
+      mode.inside = inside; { const o = mats.glass.userData.o; o.opacity = inside ? GLASS.in : GLASS.out; if (!(mode.xray || mode.system || mode.cut)) mats.glass.opacity = o.opacity; } show(); menu("view", v);
       flyTo(new THREE.Vector3(...p), new THREE.Vector3(...t)); }
 
     // ---- modes
