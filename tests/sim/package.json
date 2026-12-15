@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "description": "node --test tests/sim/ runs index.mjs, which loads every *.test.mjs here"
+}

@@ -1,0 +1,767 @@
+// Aircraft systems of the Cessna 172S trainer (Node + browser): electrical, fuel, magnetos and
+// start, the engine (sim/engine.js), oil, vacuum, flaps motor, radios, annunciations and the
+// simple autopilot mode logic. A state machine, simple but honest; every number about the
+// aircraft comes from P (data/c172s-training-values.json). The contract is the sim/systems.js
+// section of docs/flight-contract.md.
+// No three.js, no DOM, no JSON imports, no Math.random, no Date.now.
+//
+// Game simplifications (decision 9 in docs/flight-decisions.md, and these):
+// - Buses: battery and alternator feed the main bus; ESS is fed by the main bus, or by the standby
+//   battery when STBY BATT is ARM and the main bus is below elec.stby_handover (back above it +
+//   sys.stby_hyst_v). PFD on ESS; MFD, radios and audio on AVN1; autopilot on AVN2; lights,
+//   pitot heat, fuel pump, flaps motor and starter on the main bus. Loads are constant currents
+//   (sys.load_*), drawn while their switch is on and a source is connected.
+// - Battery: open-circuit voltage from its state of charge (sys.batt_ocv_table) minus I * R.
+//   It accepts charge at sys.batt_charge_k * (1 - soc) * capacity (tapers as it fills).
+// - Alternator: regulates the bus at elec.normal_volts while its available current covers the
+//   loads and the battery; the available current grows with RPM between sys.alt_rpm[0] and
+//   [1] up to elec.alternator[1]. So LOW VOLTS can come on at low RPM with normal loads, and goes
+//   off above elec.low_volts_rpm.
+// - Failure "alternator" = the regulator runs away: the bus climbs at sys.overvolt_ramp_vps, HIGH
+//   VOLTS shows above elec.overvolt and after sys.overvolt_trip_s the alternator is disconnected
+//   (latched until ALT is switched OFF; if the failure is still there it trips again).
+//   Failure "alt_field_trip" pops the ALT FIELD breaker (it can be pushed back IN).
+//   Extra failure "eng_pump" (not in the contract list): the engine-driven fuel pump stops, and
+//   the aux FUEL PUMP keeps the engine running.
+// - Fuel quantities are the fuel in each tank (fuel.per_tank when full); the shown quantity for
+//   LOW FUEL is that number. Unusable fuel (per tank: fuel.per_tank - fuel.usable_per_tank) never
+//   reaches the engine. BOTH draws half from each tank while both have usable fuel.
+// - PITCH TRIM (game rule): lit while the autopilot is on and the elevator force it holds
+//   (env.ap_elev, -1..1, given by the flight model; absent = 0) stays above
+//   sys.pitch_trim_annun[0] for sys.pitch_trim_annun[1] seconds.
+// - Displays and devices are powered when their bus is at or above sys.device_min_v.
+//   A switch always MOVES (sys.sw changes) even when nothing gets power.
+// - Radio frequencies are kept in kHz integers. Inner knob wraps inside the MHz (no carry), outer
+//   wraps inside the band (sys.com_range_mhz, sys.nav_range_mhz).
+
+import { createRng } from "./rng.js";
+import { createEngine } from "./engine.js";
+
+const SUBSTEP = 1 / 120;     // the fixed step; larger dt is split into steps of at most this
+const FLASH_S = 0.3;         // UI: a simplified key lights this long after a press
+const MAX_EVENTS = 256;      // events kept when nobody drains them
+
+export const FAILURES = [
+  "vacuum", "alternator", "alt_field_trip", "mag_left_rough", "mag_right_rough", "engine",
+  "pfd", "mfd", "stby_batt_flat", "pitot_blocked", "eng_pump",
+];
+
+const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
+const mod = (a, n) => ((a % n) + n) % n;
+const deep = (o) => JSON.parse(JSON.stringify(o));
+
+function table(rows, x) {
+  if (x <= rows[0][0]) return rows[0][1];
+  for (let i = 1; i < rows.length; i++) {
+    if (x <= rows[i][0]) {
+      const [x0, y0] = rows[i - 1];
+      const [x1, y1] = rows[i];
+      return y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+    }
+  }
+  return rows[rows.length - 1][1];
+}
+
+// International Standard Atmosphere (physical constants), used only for the "air" start.
+function isa(altFt) {
+  const h = altFt * 0.3048;
+  const T = 288.15 - 0.0065 * h;
+  const p = 101325 * Math.pow(T / 288.15, 5.25588);
+  return { rho: p / (287.053 * T), oat_c: T - 273.15 };
+}
+
+const ENV_DEFAULT = { tas_ms: 0, rho: 1.225, oat_c: 15, onGround: true, alt_ft: 0 };
+
+export function createSystems(P, opts = {}) {
+  const ctlRows = Array.isArray(opts.controls) ? opts.controls : opts.controls && opts.controls.controls;
+  if (!Array.isArray(ctlRows)) throw new Error("systems: opts.controls must be data/cockpit-controls.json (or its controls array)");
+  const variant = opts.variant === "2023+" ? "2023+" : "2017-2022";
+  const startMode = opts.start || "cold";
+  if (!["cold", "running", "air"].includes(startMode)) throw new Error(`systems: unknown start "${startMode}"`);
+
+  const v = (id) => P.v(id);
+  const E = createEngine(P);
+  const rng = createRng(opts.seed == null ? 1 : opts.seed);
+
+  // ---- controls index ----
+  const ctlById = new Map();
+  const ctlByKey = new Map();
+  for (const c of ctlRows) {
+    ctlById.set(c.id, c);
+    if (!c.state_key) continue;
+    if (!ctlByKey.has(c.state_key)) ctlByKey.set(c.state_key, []);
+    ctlByKey.get(c.state_key).push(c);
+  }
+  function resolve(key) {
+    if (ctlByKey.has(key)) return key;
+    const c = ctlById.get(key);
+    if (c && c.state_key) return c.state_key;
+    throw new Error(`systems: unknown control "${key}"`);
+  }
+  const ctl = (k) => ctlByKey.get(k)[0];
+
+  // ---- numbers ----
+  const [battNomV, battAh] = v("elec.battery");
+  const [, altMaxA] = v("elec.alternator");
+  const busNormV = v("elec.normal_volts");
+  const lowVolts = v("elec.low_volts");
+  const overvolt = v("elec.overvolt");
+  const handover = v("elec.stby_handover");
+  const battR = v("sys.batt_r_ohm");
+  const battOcv = v("sys.batt_ocv_table");
+  const battK = v("sys.batt_charge_k");
+  const stbyAh = v("sys.stby_batt_ah");
+  const stbyR = v("sys.stby_r_ohm");
+  const stbyOcv = v("sys.stby_ocv_table");
+  const stbyK = v("sys.stby_charge_k");
+  const stbyHyst = v("sys.stby_hyst_v");
+  const stbyTestLoad = v("sys.stby_test_load_a");
+  const stbyLampV = v("sys.stby_test_lamp_v");
+  const devMin = v("sys.device_min_v");
+  const [altRpm0, altRpm1] = v("sys.alt_rpm");
+  const ovRamp = v("sys.overvolt_ramp_vps");
+  const ovTrip = v("sys.overvolt_trip_s");
+  const L = {
+    ess: v("sys.load_ess_a"), avn1: v("sys.load_avn1_a"), avn2: v("sys.load_avn2_a"),
+    ap: v("sys.load_ap_a"), tx: v("sys.load_tx_a"), beacon: v("sys.load_beacon_a"),
+    land: v("sys.load_land_a"), taxi: v("sys.load_taxi_a"), nav: v("sys.load_nav_a"),
+    strobe: v("sys.load_strobe_a"), pitot: v("sys.load_pitot_a"), pump: v("sys.load_fuel_pump_a"),
+    flaps: v("sys.load_flaps_a"), outlet: v("sys.load_outlet_a"), starter: v("sys.starter_a"),
+  };
+  const starterFree = v("eng.starter_free_rpm");
+  const gi275Min = v("sys.gi275_batt_min");
+  const perTank = v("fuel.per_tank");
+  const unusable = perTank - v("fuel.usable_per_tank");
+  const lineFull = v("sys.fuel_line_gal");
+  const lowFuelGal = v("annun.low_fuel_gal");
+  const lowFuelDelay = v("annun.low_fuel_delay_s");
+  const oilAnnun = v("annun.oil_press_psi");
+  const vacLow = v("vac.low");
+  const vacReg = v("eng.vac_reg_inhg");
+  const vacFull = v("eng.vac_full_rpm");
+  const flapsRate = v("sys.flaps_rate_dps");
+  const annunList = v("annun.list");
+  const [ptForce, ptDelay] = v("sys.pitch_trim_annun");
+  const vsStep = v("sys.ap_vs_step_fpm");
+  const vsMax = v("sys.ap_vs_max_fpm");
+  const pitchStep = v("sys.ap_pitch_step_deg");
+  const [pitchLo, pitchHi] = v("sys.ap_pitch_range_deg");
+  const altStep = v("sys.ap_alt_step_ft");
+  const altSelStep = v("sys.ap_alt_sel_step_ft");
+  const [altSelLo, altSelHi] = v("sys.ap_alt_sel_range_ft");
+  const comRange = v("sys.com_range_mhz").map((x) => Math.round(x * 1000));
+  const navRange = v("sys.nav_range_mhz").map((x) => Math.round(x * 1000));
+  const comStep = v("sys.com_step_khz");
+  const navStep = v("sys.nav_step_khz");
+  const baroStep = Math.round(v("sys.baro_step_inhg") * 100);
+  const baroRange = v("sys.baro_range_inhg").map((x) => Math.round(x * 100));
+  const baroDef = Math.round(v("sys.baro_default_inhg") * 100);
+
+  // ---- state (everything serialize() needs) ----
+  const sw = {};
+  for (const c of ctlRows) {
+    if (c.state_key && !(c.state_key in sw)) sw[c.state_key] = deep(c.default === undefined ? null : c.default);
+  }
+  const kHz = (mhz) => Math.round(mhz * 1000);
+  const [comA, comS] = v("sys.com_default_mhz");
+  const [navA, navS] = v("sys.nav_default_mhz");
+  let S = {
+    t: 0,
+    variant,
+    sw,
+    held: {},
+    eng: E.createState({ hobbs_h: v("sys.hobbs_start_h") }),
+    tempsInit: false,
+    battSoc: 1, stbySoc: 1, gi275Soc: 1, gi275On: false, gi275Batt: false,
+    altTripped: false, vRegExtra: 0, ovTimer: 0, stbyFeeding: false,
+    fuelL: perTank, fuelR: perTank, lineGal: lineFull, lowL: 0, lowR: 0,
+    flaps: 0, flapsMoving: false,
+    radio: { com: [kHz(comA), kHz(comS)], nav: [kHz(navA), kHz(navS)] },
+    nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: 360 },
+    ap: { on: false, fd: false, lmode: "ROL", vmode: "PIT", hdg: 360, altSel: 0, vs: 0, altHold: 0, pitchRef: 0 },
+    fail: Object.fromEntries(FAILURES.map((f) => [f, false])),
+    flash: {},
+    ptTimer: 0,
+    env: { ...ENV_DEFAULT },
+    d: null,          // derived values of the last step (read by writeOut)
+    rng: 0,
+  };
+  if (Array.isArray(opts.fuel_gal)) {
+    S.fuelL = clamp(Number(opts.fuel_gal[0]), 0, perTank);
+    S.fuelR = clamp(Number(opts.fuel_gal[1]), 0, perTank);
+  }
+
+  const events = [];
+  function emit(kind, extra) {
+    events.push({ t: Math.round(S.t * 1000) / 1000, kind, ...extra });
+    if (events.length > MAX_EVENTS) events.splice(0, events.length - MAX_EVENTS);
+  }
+
+  // ---- start modes ----
+  if (startMode !== "cold") {
+    const on = {
+      "elec.bat": "ON", "elec.alt": "ON", "elec.avn1": "ON", "elec.avn2": "ON", "elec.stby": "ARM",
+      "eng.mags": "BOTH", "eng.mixture": 1, "lights.beacon": "ON", "lights.nav": "ON", "fuel.pump": "OFF",
+    };
+    Object.assign(S.sw, on);
+    let env;
+    let targetRpm;
+    if (startMode === "running") {
+      env = { ...ENV_DEFAULT, ...(opts.env || {}) };
+      const gr = v("engine.ground_rpm");
+      targetRpm = 0.5 * (gr[0] + gr[1]);
+    } else {
+      const [altFt, ktas, rpm] = v("sys.air_start");
+      const a = isa(altFt);
+      env = { ...ENV_DEFAULT, tas_ms: ktas * 0.514444, rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft: altFt, ...(opts.env || {}) };
+      targetRpm = rpm;
+      Object.assign(S.sw, { "lights.strobe": "ON", "ctl.park": "OFF" });
+    }
+    // In the air the mixture is at the recommended lean for that RPM (as the cruise table assumes);
+    // on the ground it is full rich. Then the throttle that gives targetRpm (bisection, steady model).
+    const lean = startMode === "air" ? E.recommendedLean(targetRpm, env.rho, env.tas_ms) : null;
+    const mixture = lean ? Math.round(lean.mixture * 1000) / 1000 : 1;
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 40; i++) {
+      const mid = 0.5 * (lo + hi);
+      const r = E.steadyRpm({ throttle: mid, mixture, rho: env.rho, tas_ms: env.tas_ms });
+      if (r < targetRpm) lo = mid; else hi = mid;
+    }
+    S.sw["eng.throttle"] = Math.round(hi * 1000) / 1000;
+    S.sw["eng.mixture"] = mixture;
+    S.env = pickEnv(env);
+    E.settle(S.eng, { throttle: S.sw["eng.throttle"], mixture, rho: env.rho, tas_ms: env.tas_ms, oat_c: env.oat_c });
+    S.tempsInit = true;
+    S.battSoc = 1;
+  } else if (opts.env) {
+    S.env = pickEnv({ ...ENV_DEFAULT, ...opts.env });
+  }
+
+  function pickEnv(env) {
+    const o = {};
+    for (const [k, x] of Object.entries(env || {})) {
+      if (typeof x === "number" && Number.isFinite(x)) o[k] = x;
+      else if (typeof x === "boolean") o[k] = x;
+    }
+    return { ...ENV_DEFAULT, ...o };
+  }
+
+  // ---- electrical helpers ----
+  const ocvMain = (soc) => (soc <= 1e-9 ? 0 : table(battOcv, soc));
+  const ocvStby = (soc) => (soc <= 1e-9 ? 0 : table(stbyOcv, soc));
+  function solveMain(IL, c) {
+    if (!c.batConn && !c.altOn) return { V: 0, battA: 0, altA: 0 };
+    if (c.altOn) {
+      const chg = c.batConn ? Math.max(0, Math.min((c.vReg - c.ocv) / battR, c.accept)) : 0;
+      if (IL + chg <= c.Imax) return { V: c.vReg, battA: chg, altA: IL + chg };
+      if (!c.batConn) return { V: 0, battA: 0, altA: 0 };
+      const net = c.Imax - IL;
+      return { V: Math.max(0, c.ocv + net * battR), battA: net, altA: c.Imax };
+    }
+    if (c.ocv <= 0) return { V: 0, battA: 0, altA: 0 };
+    return { V: Math.max(0, c.ocv - IL * battR), battA: -IL, altA: 0 };
+  }
+  const isOn = (k) => S.sw[k] === "ON";
+
+  // ---- one fixed step ----
+  function substep(dt) {
+    const env = S.env;
+    const prev = S.d;
+    const F = S.fail;
+    S.t += dt;
+
+    if (!S.tempsInit && dt > 0) {
+      const f = (Number.isFinite(env.oat_c) ? env.oat_c : 15) * 9 / 5 + 32;
+      S.eng.oilT_f = f; S.eng.cht_f = f; S.eng.egt_f = f;
+      S.tempsInit = true;
+    }
+
+    // Alternator failure: regulator runaway.
+    if (F.alternator) S.vRegExtra = Math.min(S.vRegExtra + ovRamp * dt, 8);
+    else S.vRegExtra = 0;
+
+    // --- electrical ---
+    const batOn = isOn("elec.bat");
+    const rpm = S.eng.rpm;
+    const Imax = altMaxA * clamp((rpm - altRpm0) / (altRpm1 - altRpm0), 0, 1);
+    const altOn = isOn("elec.alt") && batOn && S.sw["cb.alt_field"] === "IN" && !S.altTripped && Imax > 0;
+    const batConn = batOn && S.battSoc > 1e-9;
+    const ctx = {
+      batConn, altOn, Imax, vReg: busNormV + S.vRegExtra,
+      ocv: ocvMain(S.battSoc), accept: battK * (1 - S.battSoc) * battAh,
+    };
+    const starterOn = S.sw["eng.mags"] === "START" && batConn;
+    const txHeld = !!(S.held["radio.ptt"] || S.held["radio.ptt_hand"]);
+    let base = 0;
+    if (isOn("elec.avn1")) base += L.avn1 + (txHeld ? L.tx : 0);
+    if (isOn("elec.avn2")) base += L.avn2 + (S.ap.on ? L.ap : 0);
+    if (isOn("lights.beacon")) base += L.beacon;
+    if (isOn("lights.land")) base += L.land;
+    if (isOn("lights.taxi")) base += L.taxi;
+    if (isOn("lights.nav")) base += L.nav;
+    if (isOn("lights.strobe")) base += L.strobe;
+    if (isOn("elec.pitot_heat")) base += L.pitot;
+    if (isOn("fuel.pump")) base += L.pump;
+    if (S.flapsMoving) base += L.flaps;
+    if (S.sw["elec.outlet"] === "PLUGGED") base += L.outlet;
+    if (starterOn) base += L.starter * clamp(1 - rpm / starterFree, 0.1, 1);
+    if (!batConn && !altOn) base = 0;
+
+    const stbySw = S.sw["elec.stby"];
+    const stbySocEff = F.stby_batt_flat ? 0 : S.stbySoc;
+    const armed = stbySw === "ARM";
+    const withEss = solveMain(base + L.ess, ctx);
+    let feed = false;
+    if (armed && stbySocEff > 1e-9) {
+      if (S.stbyFeeding) feed = solveMain(base, ctx).V < handover + stbyHyst;
+      else feed = withEss.V < handover;
+    }
+    let r;
+    let essV;
+    let stbyA = 0;
+    if (feed) {
+      r = solveMain(base, ctx);
+      essV = Math.max(0, ocvStby(stbySocEff) - L.ess * stbyR);
+      stbyA = -L.ess;
+    } else {
+      let chg = 0;
+      if (armed && withEss.V >= handover && !F.stby_batt_flat && S.stbySoc < 1) chg = stbyK * (1 - S.stbySoc) * stbyAh;
+      r = chg > 0 ? solveMain(base + L.ess + chg, ctx) : withEss;
+      essV = r.V;
+      stbyA = chg;
+    }
+    let testLamp = false;
+    if (stbySw === "TEST") {
+      const vt = ocvStby(stbySocEff) - stbyTestLoad * stbyR;
+      testLamp = stbySocEff > 1e-9 && vt >= stbyLampV;
+      stbyA = stbySocEff > 1e-9 ? -stbyTestLoad : 0;
+    }
+    if (feed !== S.stbyFeeding) emit("stby", { feeding: feed });
+    S.stbyFeeding = feed;
+    const mainV = r.V;
+    if (!F.stby_batt_flat) S.stbySoc = clamp(S.stbySoc + (stbyA * dt) / (3600 * stbyAh), 0, 1);
+    S.battSoc = clamp(S.battSoc + (r.battA * dt) / (3600 * battAh), 0, 1);
+
+    // Overvoltage protection.
+    if (altOn && mainV > overvolt) {
+      S.ovTimer += dt;
+      if (S.ovTimer >= ovTrip) {
+        S.altTripped = true;
+        S.ovTimer = 0;
+        emit("alt_trip", { volts: Math.round(mainV * 10) / 10 });
+      }
+    } else S.ovTimer = 0;
+
+    const mainPow = mainV >= devMin;
+    const essPow = essV >= devMin;
+    const avn1V = isOn("elec.avn1") ? mainV : 0;
+    const avn2V = isOn("elec.avn2") ? mainV : 0;
+    const avn1Pow = avn1V >= devMin;
+    const avn2Pow = avn2V >= devMin;
+
+    // GI 275 (2023+): its own battery keeps it alive in the air when ESS is lost.
+    let gi275 = false;
+    S.gi275Batt = false;
+    if (variant === "2023+") {
+      if (essPow) {
+        S.gi275On = true;
+        S.gi275Soc = Math.min(1, S.gi275Soc + dt / (gi275Min * 60));
+        gi275 = true;
+      } else if (S.gi275On && !env.onGround && S.gi275Soc > 0) {
+        S.gi275Soc = Math.max(0, S.gi275Soc - dt / (gi275Min * 60));
+        S.gi275Batt = true;
+        gi275 = S.gi275Soc > 0;
+      } else S.gi275On = false;
+    }
+
+    const pw = {
+      pfd: essPow && !F.pfd,
+      mfd: avn1Pow && !F.mfd,
+      gi275,
+      gi275Battery: S.gi275Batt,
+      radios: avn1Pow,
+      audio: avn1Pow,
+      ap: avn2Pow,
+      flapsMotor: mainPow,
+      starter: starterOn && mainV > 1,
+      fuelPump: isOn("fuel.pump") && mainPow,
+      lights: {
+        beacon: isOn("lights.beacon") && mainPow, land: isOn("lights.land") && mainPow,
+        taxi: isOn("lights.taxi") && mainPow, nav: isOn("lights.nav") && mainPow,
+        strobe: isOn("lights.strobe") && mainPow,
+      },
+      pitotHeat: isOn("elec.pitot_heat") && mainPow,
+    };
+
+    // --- fuel supply and engine ---
+    const sel = S.sw["fuel.selector"];
+    const lUse = S.fuelL > unusable + 1e-9;
+    const rUse = S.fuelR > unusable + 1e-9;
+    const tankOk = sel === "LEFT" ? lUse : sel === "RIGHT" ? rUse : lUse || rUse;
+    const supply = S.sw["fuel.shutoff"] === "ON" && tankOk;
+    const evs = E.step(S.eng, {
+      throttle: S.sw["eng.throttle"], mixture: S.sw["eng.mixture"], mags: S.sw["eng.mags"],
+      starter: pw.starter ? clamp(mainV / battNomV, 0, 1.2) : 0,
+      supply, auxPump: pw.fuelPump, lineFuel: S.lineGal > 0, edpFail: F.eng_pump,
+      failEngine: F.engine, roughL: F.mag_left_rough, roughR: F.mag_right_rough,
+      tas_ms: env.tas_ms, rho: env.rho, oat_c: env.oat_c, rnd: dt > 0 ? rng.next : null,
+    }, dt);
+    for (const e of evs) emit(e.kind, e.reason ? { reason: e.reason } : e.warm !== undefined ? { warm: e.warm } : undefined);
+
+    const gal = (S.eng.ff_gph * dt) / 3600;
+    if (S.eng.fuelPressure) {
+      S.lineGal = lineFull;
+      if (gal > 0) {
+        if (sel === "LEFT" || (sel === "BOTH" && lUse && !rUse)) S.fuelL = Math.max(unusable, S.fuelL - gal);
+        else if (sel === "RIGHT" || (sel === "BOTH" && rUse && !lUse)) S.fuelR = Math.max(unusable, S.fuelR - gal);
+        else { S.fuelL = Math.max(unusable, S.fuelL - gal / 2); S.fuelR = Math.max(unusable, S.fuelR - gal / 2); }
+      }
+    } else if (gal > 0 && S.lineGal > 0) S.lineGal = Math.max(0, S.lineGal - gal);
+    S.lowL = S.fuelL < lowFuelGal ? S.lowL + dt : 0;
+    S.lowR = S.fuelR < lowFuelGal ? S.lowR + dt : 0;
+
+    // --- vacuum (2017-2022 only) ---
+    const vac = variant === "2017-2022" ? (F.vacuum ? 0 : vacReg * Math.min(1, S.eng.rpm / vacFull)) : null;
+
+    // --- flaps motor ---
+    const cmd = Number(S.sw["ctl.flaps_cmd"]) || 0;
+    const wasMoving = S.flapsMoving;
+    if (mainPow && Math.abs(S.flaps - cmd) > 1e-9) {
+      const d = cmd - S.flaps;
+      const stepDeg = flapsRate * dt;
+      S.flaps = Math.abs(d) <= stepDeg ? cmd : S.flaps + Math.sign(d) * stepDeg;
+      S.flapsMoving = S.flaps !== cmd;
+      if (S.flaps === cmd && dt > 0) emit("flaps", { deg: cmd });
+    } else S.flapsMoving = false;
+    if (wasMoving && !S.flapsMoving && !mainPow) emit("flaps", { deg: Math.round(S.flaps * 10) / 10, stopped: "power" });
+
+    // --- autopilot power ---
+    if (S.ap.on && !pw.ap) { S.ap.on = false; emit("ap_disc", { reason: "power" }); }
+    if (S.ap.fd && (!pw.ap || !pw.pfd)) { S.ap.fd = false; S.ap.on = false; S.ap.lmode = "ROL"; S.ap.vmode = "PIT"; }
+    const elev = Number(env.ap_elev) || 0;
+    S.ptTimer = S.ap.on && Math.abs(elev) > ptForce ? S.ptTimer + dt : 0;
+
+    // --- flash timers ---
+    for (const id of Object.keys(S.flash)) {
+      S.flash[id] -= dt;
+      if (S.flash[id] <= 0) delete S.flash[id];
+    }
+
+    // --- annunciations (in the order of annun.list) ---
+    const act = {
+      "OIL PRESSURE": S.eng.oilP <= oilAnnun,
+      "LOW VACUUM": vac != null && vac < vacLow,
+      "LOW FUEL L": S.lowL >= lowFuelDelay,
+      "LOW FUEL R": S.lowR >= lowFuelDelay,
+      "LOW VOLTS": mainV < lowVolts,
+      "PITCH TRIM": S.ptTimer >= ptDelay,
+      "HIGH VOLTS": mainV > overvolt,
+      "STBY BAT": feed,
+    };
+    const annun = annunList.filter((n) => act[n]);
+    if (prev) {
+      for (const n of annun) if (!prev.annun.includes(n)) emit("annun", { name: n, on: true });
+      for (const n of prev.annun) if (!annun.includes(n)) emit("annun", { name: n, on: false });
+    }
+
+    S.d = {
+      mainV, essV, avn1V, avn2V, battA: r.battA, stbyA, altA: r.altA, loadA: base + (feed ? 0 : L.ess),
+      altOnline: altOn, stbyFeeding: feed, testLamp, pw, vac, annun, supply, txHeld,
+    };
+  }
+
+  // ---- out (built from S only, so restore() reproduces it) ----
+  const out = { events };
+  function lampsNow(d) {
+    const pw = d.pw;
+    const lamps = {};
+    if (pw.audio) {
+      if (S.sw["audio.mic"] === "COM1") lamps.aud_com1 = true;
+      if (S.sw["audio.mic"] === "COM2") lamps.aud_com2 = true;
+    }
+    if (pw.ap) {
+      if (S.ap.on) lamps.afcs_ap = true;
+      if (S.ap.fd) {
+        lamps.afcs_fd = true;
+        if (S.ap.lmode === "HDG") lamps.afcs_hdg_mode = true;
+        if (S.ap.vmode === "ALT") lamps.afcs_alt = true;
+        if (S.ap.vmode === "VS") lamps.afcs_vs = true;
+      }
+    }
+    if (pw.pfd && S.sw["disp.backup"] === "ON") lamps.display_backup = true;
+    for (const id of Object.keys(S.flash)) {
+      const c = ctlById.get(id);
+      if (c && keyPowered(c.state_key, pw)) lamps[id] = true;
+    }
+    return lamps;
+  }
+  function keyPowered(k, pw) {
+    if (k.startsWith("ap.")) return pw.ap;
+    if (k.startsWith("audio.")) return pw.audio;
+    if (k.startsWith("pfd.") || k.startsWith("fms.")) return pw.pfd;
+    if (k.startsWith("radio.")) return pw.radios;
+    return true;
+  }
+  function writeOut() {
+    const d = S.d;
+    const e = S.eng;
+    out.elec = {
+      mainV: d.mainV, essV: d.essV, avn1V: d.avn1V, avn2V: d.avn2V, battA: d.battA, stbyA: d.stbyA,
+      altA: d.altA, loadA: d.loadA, battSoc: S.battSoc, stbySoc: S.fail.stby_batt_flat ? 0 : S.stbySoc,
+      altOnline: d.altOnline, stbyFeeding: d.stbyFeeding, testLamp: d.testLamp,
+    };
+    out.pwr = deep(d.pw);
+    out.eng = {
+      running: e.running, cranking: e.cranking, rpm: e.rpm, ff_gph: e.ff_gph, oilP: e.oilP,
+      oilT_f: e.oilT_f, cht_f: e.cht_f, egt_f: e.egt_f, mapFrac: e.mapFrac, power_hp: e.power_hp,
+      hobbs_h: e.hobbs_h, primed: e.primed, flooded: e.flooded, starved: e.starved,
+      thrust_n: e.thrust_n, prime_s: e.W,
+    };
+    out.fuel = {
+      l_gal: S.fuelL, r_gal: S.fuelR, pressureOk: e.fuelPressure,
+      l_usable_gal: Math.max(0, S.fuelL - unusable), r_usable_gal: Math.max(0, S.fuelR - unusable),
+    };
+    out.vac_inhg = d.vac;
+    out.flaps_deg = S.flaps;
+    out.flapsMoving = S.flapsMoving;
+    out.trim = Number(S.sw["ctl.trim"]) || 0;
+    out.alt_static = S.sw["air.alt_static"] === "ON";
+    out.annun = d.annun.slice();
+    out.radio = {
+      com_active: S.radio.com[0] / 1000, com_stby: S.radio.com[1] / 1000,
+      nav_active: S.radio.nav[0] / 1000, nav_stby: S.radio.nav[1] / 1000,
+      mic: S.sw["audio.mic"], tx: d.txHeld && d.pw.radios,
+      com_vol: Number(S.sw["radio.com_vol"]) || 0, nav_vol: Number(S.sw["radio.nav_vol"]) || 0,
+    };
+    out.ap = {
+      on: S.ap.on, fd: S.ap.fd, lmode: S.ap.lmode, vmode: S.ap.vmode, hdg_bug_deg: S.ap.hdg,
+      alt_sel_ft: S.ap.altSel, vs_fpm: S.ap.vs, alt_hold_ft: S.ap.altHold, pitch_ref_deg: S.ap.pitchRef,
+    };
+    out.nav = { baro_inhg: S.nav.baro / 100, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100, crs_deg: S.nav.crs };
+    out.disp = { reversion: S.sw["disp.backup"] === "ON" || !d.pw.mfd || S.fail.pfd };
+    out.lamps = lampsNow(d);
+    out.fail = { ...S.fail };
+    out.t = S.t;
+  }
+
+  function step(dt, env) {
+    if (env) S.env = pickEnv(env);
+    const d = Math.max(0, Number(dt) || 0);
+    const n = Math.max(1, Math.ceil(d / SUBSTEP - 1e-9));
+    const h = d / n;
+    for (let i = 0; i < n; i++) substep(h);
+    writeOut();
+    return out;
+  }
+  const refresh = () => { substep(0); writeOut(); };
+
+  // ---- inputs ----
+  function freqTurn(pair, idx, clicks, range, stepK, outer) {
+    const f = pair[idx];
+    let mhz = Math.floor(f / 1000);
+    let khz = f - mhz * 1000;
+    const lo = Math.floor(range[0] / 1000);
+    const hi = Math.floor(range[1] / 1000);
+    if (outer) mhz = lo + mod(mhz - lo + clicks, hi - lo + 1);
+    else khz = mod(Math.round(khz / stepK) + clicks, Math.round(1000 / stepK)) * stepK;
+    pair[idx] = clamp(mhz * 1000 + khz, range[0], range[1]);
+  }
+
+  function driveTurn(k, clicks) {
+    const pw = S.d.pw;
+    switch (k) {
+      case "radio.com_outer": if (pw.radios) freqTurn(S.radio.com, 1, clicks, comRange, comStep, true); break;
+      case "radio.com_inner": if (pw.radios) freqTurn(S.radio.com, 1, clicks, comRange, comStep, false); break;
+      case "radio.nav_outer": if (pw.radios) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, true); break;
+      case "radio.nav_inner": if (pw.radios) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, false); break;
+      case "nav.baro": if (pw.pfd) S.nav.baro = clamp(S.nav.baro + clicks * baroStep, baroRange[0], baroRange[1]); break;
+      case "nav.sb_baro": S.nav.sb = clamp(S.nav.sb + clicks * baroStep, baroRange[0], baroRange[1]); break;
+      case "nav.gi275_baro": if (pw.gi275) S.nav.gi = clamp(S.nav.gi + clicks * baroStep, baroRange[0], baroRange[1]); break;
+      case "nav.crs": if (pw.pfd) S.nav.crs = 1 + mod(S.nav.crs - 1 + clicks, 360); break;
+      case "ap.hdg_bug": if (pw.pfd) S.ap.hdg = 1 + mod(S.ap.hdg - 1 + clicks, 360); break;
+      case "ap.alt_sel": if (pw.pfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelStep, altSelLo, altSelHi); break;
+      default: break; // simplified encoders (FMS): the count moves, nothing else
+    }
+  }
+
+  function apDefaults() {
+    S.ap.lmode = "ROL";
+    S.ap.vmode = "PIT";
+    S.ap.pitchRef = clamp(Math.round((Number(S.env.pitch_deg) || 0) / pitchStep) * pitchStep, pitchLo, pitchHi);
+  }
+  function fdOn() {
+    if (!S.ap.fd) { S.ap.fd = true; apDefaults(); }
+  }
+
+  function onPress(k) {
+    const pw = S.d.pw;
+    const env = S.env;
+    switch (k) {
+      case "radio.com_swap": if (pw.radios) S.radio.com.reverse(); break;
+      case "radio.nav_swap": if (pw.radios) S.radio.nav.reverse(); break;
+      case "ap.hdg_bug":
+        if (pw.pfd && Number.isFinite(env.hdg_deg)) S.ap.hdg = 1 + mod(Math.round(env.hdg_deg) - 1, 360);
+        break;
+      case "ap.key_ap":
+        if (!pw.ap) break;
+        if (S.ap.on) { S.ap.on = false; emit("ap", { on: false }); }
+        else { fdOn(); S.ap.on = true; emit("ap", { on: true }); }
+        break;
+      case "ap.disc":
+        if (S.ap.on) { S.ap.on = false; emit("ap_disc", { reason: "key" }); }
+        break;
+      case "ap.key_fd":
+        if (!pw.ap || S.ap.on) break;
+        if (S.ap.fd) { S.ap.fd = false; S.ap.lmode = "ROL"; S.ap.vmode = "PIT"; } else fdOn();
+        break;
+      case "ap.key_hdg_mode":
+        if (!pw.ap) break;
+        if (S.ap.fd && S.ap.lmode === "HDG") S.ap.lmode = "ROL";
+        else { fdOn(); S.ap.lmode = "HDG"; }
+        break;
+      case "ap.key_alt":
+        if (!pw.ap) break;
+        if (S.ap.fd && S.ap.vmode === "ALT") S.ap.vmode = "PIT";
+        else {
+          fdOn();
+          S.ap.vmode = "ALT";
+          S.ap.altHold = Math.round((Number(env.alt_ft) || 0) / altStep) * altStep;
+        }
+        break;
+      case "ap.key_vs":
+        if (!pw.ap) break;
+        if (S.ap.fd && S.ap.vmode === "VS") S.ap.vmode = "PIT";
+        else {
+          fdOn();
+          S.ap.vmode = "VS";
+          S.ap.vs = clamp(Math.round((Number(env.vs_fpm) || 0) / vsStep) * vsStep, -vsMax, vsMax);
+        }
+        break;
+      case "ap.key_up":
+      case "ap.key_dn": {
+        if (!pw.ap || !S.ap.fd) break;
+        const sgn = k === "ap.key_up" ? 1 : -1;
+        if (S.ap.vmode === "VS") S.ap.vs = clamp(S.ap.vs + sgn * vsStep, -vsMax, vsMax);
+        else if (S.ap.vmode === "ALT") S.ap.altHold += sgn * altStep;
+        else S.ap.pitchRef = clamp(Math.round((S.ap.pitchRef + sgn * pitchStep) * 1000) / 1000, pitchLo, pitchHi);
+        break;
+      }
+      default: break;
+    }
+  }
+
+  function set(key, value) {
+    const k = resolve(key);
+    const c = ctl(k);
+    const pos = c.positions;
+    let val = value;
+    if (c.type === "display") throw new Error(`systems: ${k} is a display`);
+    if (c.counter) throw new Error(`systems: ${k} is a key: use press()/release()`);
+    if (pos && pos.encoder) {
+      turn(k, (Number(value) || 0) - (Number(S.sw[k]) || 0));
+      return S.sw[k];
+    }
+    if (Array.isArray(pos)) {
+      const hit = pos.find((p) => p === val || (typeof p === "number" && Number(val) === p));
+      if (hit === undefined) throw new Error(`systems: ${k} has no position ${JSON.stringify(value)}`);
+      val = hit;
+    } else if (pos && Array.isArray(pos.axes)) {
+      const arr = Array.isArray(val) ? val : [];
+      val = pos.axes.map((_, i) => clamp(Number(arr[i]) || 0, pos.min, pos.max));
+    } else if (pos && typeof pos.min === "number") {
+      val = clamp(Number(val) || 0, pos.min, pos.max);
+    }
+    S.sw[k] = val;
+    // Interlocks: ALT ON -> BAT ON; BAT OFF -> ALT OFF. ALT OFF resets the overvoltage latch.
+    if (k === "elec.alt" && val === "ON") S.sw["elec.bat"] = "ON";
+    if (k === "elec.bat" && val === "OFF") S.sw["elec.alt"] = "OFF";
+    if (S.sw["elec.alt"] === "OFF") { S.altTripped = false; S.ovTimer = 0; }
+    refresh();
+    return S.sw[k];
+  }
+
+  function press(key) {
+    const k = resolve(key);
+    const c = ctlById.get(key) && ctlById.get(key).state_key === k ? ctlById.get(key) : ctl(k);
+    if (c.value !== undefined && !c.counter) return set(k, c.value);
+    const pos = c.positions;
+    if (pos && pos.encoder) {
+      if (pos.push) { onPress(k); refresh(); }
+      return S.sw[k];
+    }
+    if (!c.counter) throw new Error(`systems: ${k} is not a key`);
+    S.sw[k] = (Number(S.sw[k]) || 0) + 1;
+    S.held[k] = true;
+    onPress(k);
+    for (const row of ctlByKey.get(k)) if (row.simplified) S.flash[row.id] = FLASH_S;
+    refresh();
+    return S.sw[k];
+  }
+
+  function release(key) {
+    const k = resolve(key);
+    const c = ctl(k);
+    delete S.held[k];
+    if (c.momentary_to && Object.prototype.hasOwnProperty.call(c.momentary_to, S.sw[k])) {
+      S.sw[k] = c.momentary_to[S.sw[k]];
+    }
+    refresh();
+    return S.sw[k];
+  }
+
+  function turn(key, clicks) {
+    const k = resolve(key);
+    const c = ctl(k);
+    const n = Math.trunc(Number(clicks) || 0);
+    const pos = c.positions;
+    if (pos && pos.encoder) {
+      S.sw[k] = (Number(S.sw[k]) || 0) + n;
+      if (n !== 0) driveTurn(k, n);
+    } else if (pos && typeof pos.min === "number") {
+      S.sw[k] = clamp((Number(S.sw[k]) || 0) + n * (pos.step || 0.01), pos.min, pos.max);
+    } else throw new Error(`systems: ${k} cannot be turned`);
+    refresh();
+    return S.sw[k];
+  }
+
+  function fail(name, on = true) {
+    if (!FAILURES.includes(name)) throw new Error(`systems: unknown failure "${name}"`);
+    const was = S.fail[name];
+    S.fail[name] = !!on;
+    if (name === "alt_field_trip" && on && !was && S.sw["cb.alt_field"] === "IN") {
+      S.sw["cb.alt_field"] = "OUT";
+      emit("breaker", { key: "cb.alt_field", pos: "OUT" });
+    }
+    if (name === "alternator" && !on) { S.vRegExtra = 0; }
+    refresh();
+    return S.fail[name];
+  }
+
+  function serialize() {
+    S.rng = rng.state();
+    return deep(S);
+  }
+  function restore(obj) {
+    S = deep(obj);
+    rng.setState(S.rng);
+    if (!S.d) substep(0);
+    writeOut();
+  }
+  function drainEvents() {
+    return events.splice(0, events.length);
+  }
+
+  refresh();
+  events.length = 0;
+
+  return {
+    get sw() { return S.sw; },
+    out,
+    variant,
+    engine: E,
+    controls: ctlRows,
+    set, press, release, turn, step, fail, serialize, restore, drainEvents,
+    held: (key) => !!S.held[resolve(key)],
+  };
+}

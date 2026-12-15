@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "sim/: plain ES modules that run unchanged in Node (node --test) and in the browser (bundled by tools/pages/build.mjs)."
+}
