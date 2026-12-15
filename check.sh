@@ -13,6 +13,7 @@ node tools/pages/legacy_split.mjs     # v2: the airliner library's paid text lea
 node tools/pages/paid.mjs             # v2: paid content bundled into the content function, never into dist/site
 node tools/pages/c7_site.mjs          # the Cessna lesson and part ids this deploy publishes, as two metas of the site page (the app never asks for another)
 node tools/pages/build.mjs            # v2: /c172, lessons, parts, cockpit, account, admin, legal pages, sitemap, manifest
+node tests/c172_shell_test.mjs        # site/v2/viewer/shell.js reads that file: whole pieces named after model.js's meshes, the hinges, the landmarks, the app's base64 path
 node tests/c172_gen_test.mjs          # those files: classic ES2018 (and the page's script), no forbidden strings, run without three.js, the model on r128
 node tests/fly_phys_test.js           # the flight physics headless (vm + three r128): A380/737/747 bit-identical to tests/fly_phys_snapshots.json and fly_phys_cover.json; the c172 data, its scenarios (tests/fly_phys_c172.json) and its calibration
 node scripts/validate-content.mjs --en-required ${VALIDATE_FLAGS:-}   # all 302 Cessna files have their English: a missing *_en is an error; VALIDATE_FLAGS adds flags (--partial, --only=…, --warn)
