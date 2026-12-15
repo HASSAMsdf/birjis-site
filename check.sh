@@ -5,6 +5,7 @@
 set -e
 cd "$(dirname "$0")"
 { [ -d node_modules/html-validate ] && [ -d node_modules/@anthropic-ai/sdk ]; } || npm ci
+node tools/c172/trial_shell.mjs --check   # the Cessna's outside (site/v2/viewer/c172-shell.bin) is what the packer writes from assets/c172/trial-c172.glb: else run node tools/c172/trial_shell.mjs
 node tools/legacy/c172_gen.mjs --check   # the Cessna files of the legacy app (src/js/*.gen.js) are fresh: else run node tools/legacy/c172_gen.mjs
 ./build.sh
 python3 tools/mksite.py
