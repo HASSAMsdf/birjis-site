@@ -279,7 +279,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.repeat.set(14, 1); fuelMat = new THREE.MeshBasicMaterial({ map: t }); fuelLine.material = fuelMat; }
     // the turning propeller: at speed the two blades are a faint disc (drawn once on a canvas: denser toward the hub, the painted tips a ring)
     const blades = ["propeller_blades", "propeller_tips"].map((n) => M.groups.prop.getObjectByName(n)); let disc = null;
-    if (!RM) { const N = 256, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d"), im = x.createImageData(N, N), tipC = mats.tip.color.clone().convertLinearToSRGB();
+    if (!RM) { const N = 256, c = document.createElement("canvas"); c.width = c.height = N; const x = c.getContext("2d"), im = x.createImageData(N, N), tipC = mats.propTip.color.clone().convertLinearToSRGB();
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = (i + 0.5) / N * 2 - 1, v = (j + 0.5) / N * 2 - 1, r = Math.hypot(u, v), o = (j * N + i) * 4, tip = r > 0.95;
         const a = r > 1 || r < 0.1 ? 0 : (tip ? 0.2 : 0.26 - 0.19 * r) * (0.8 + 0.2 * Math.cos(2 * Math.atan2(v, u))) * Math.min(1, (1 - r) / 0.02);
         im.data[o] = tip ? tipC.r * 255 : 150; im.data[o + 1] = tip ? tipC.g * 255 : 156; im.data[o + 2] = tip ? tipC.b * 255 : 164; im.data[o + 3] = a * 255; }

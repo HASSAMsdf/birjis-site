@@ -32,6 +32,7 @@ export function materials() {
     prop: new THREE.MeshStandardMaterial({ color: 0xa7adb5, roughness: 0.36, metalness: 0.9, name: "prop" }),                // the propeller: brushed aluminium
     exhaust: new THREE.MeshStandardMaterial({ color: 0x7a6a5c, roughness: 0.48, metalness: 0.9, name: "exhaust" }),          // heat-stained steel
     tip: new THREE.MeshStandardMaterial({ color: 0xf0705f, roughness: 0.4, name: "tip" }),
+    propTip: new THREE.MeshStandardMaterial({ color: 0xf0705f, roughness: 0.4, name: "propTip" }),                          // the propeller's painted tips: their own, so the trial's yellow stays on them
     light_red: lamp("light_red", 0x5a1512, 0xff2a1c, 1.6), light_green: lamp("light_green", 0x0f4a26, 0x1cff6a, 1.4), light_white: lamp("light_white", 0xd8d8d0, 0xfff4dc, 1.8),   // position lights, beacon, landing lights
   };
   for (const [k, c] of Object.entries(SYS)) m["sys_" + k] = new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.35, name: "sys_" + k });
@@ -456,7 +457,7 @@ export function buildC172(opt = {}) {
   // at rest the blades lie 20 degrees off level: the propeller then shows in the plan view as a long sliver across the nose (the app's 2D
   // drawing gives that sliver its tap pads) and still shows in the side view
   const REST = PROP_REST, two = (g) => merge([g.clone().rotateX(REST), g.clone().rotateX(REST + Math.PI)]), TIP = 0.07;
-  prop.add(named(two(foil([0.1, 0.16, 0.25, 0.36, 0.5, 0.64, 0.78, PR - TIP].map(bladeSt), { n: 6, capB: false })), M.prop, "propeller_blades"), named(two(foil([PR - TIP, PR - 0.03, PR - 0.006].map(bladeSt), { n: 6, capA: false })), M.tip, "propeller_tips"),
+  prop.add(named(two(foil([0.1, 0.16, 0.25, 0.36, 0.5, 0.64, 0.78, PR - TIP].map(bladeSt), { n: 6, capB: false })), M.prop, "propeller_blades"), named(two(foil([PR - TIP, PR - 0.03, PR - 0.006].map(bladeSt), { n: 6, capA: false })), M.propTip, "propeller_tips"),
     named(at(cyl(0.05, 0.05, 0.07, 12), 0.01, 0, 0, 0, 0, HP), M.metal, "propeller_hub")); prop.userData.spin = "x";   // the hub stays inside the spinner; the crankshaft reaches the spinner's back plate (its mesh stays centred on the engine: the app's lab reads the throws from it)
   const SL = d("spinner.length"), SR = d("spinner.base_diameter") / 2, sBase = d("prop.plane_x") - SL;   // the back plate's place ahead of the blades' plane (negative: behind it)
   part("spinner", [[lathe([[0, sBase], [SR, sBase], [SR, sBase + 0.02], ...steps(0, 1, 9).slice(1).map((u) => [SR * (1 - u ** 1.5) ** 0.75, sBase + 0.02 + (SL - 0.02) * u])], 24, "x"), M.paint]], { system: "prop", explode: [0.7, 0, 0], parent: prop });
@@ -503,13 +504,15 @@ const PANEL = new Set(["g1000_displays_gi275", "control_lock", "cabin_heat_air_c
 const WHEELED = new Set(["disc_brake", "nose_gear_fork", "shimmy_damper"]);
 function withShell(out, SH) {
   const { root, parts, materials: M, groups } = out, K = SH.marks, H = SH.hinges, I4 = () => new THREE.Matrix4();
-  // ---- 0. the trial's livery: its navy and red stripes, the black propeller with yellow tips (the white paint, the glass and the rest keep model.js's)
-  for (const k of ["stripe", "stripe2", "prop", "tip"]) { const c = SH.colours && SH.colours[k]; if (c) { M[k].color.set(c[0]); M[k].roughness = c[1]; M[k].metalness = c[2]; } }
+  // ---- 0. the trial's livery: its navy and red stripes, the black propeller with yellow tips (the white paint, the glass and the rest keep model.js's).
+  // The tips' yellow goes on the propeller's own tip material (propTip): `tip` also colours the control lock, the turnbuckles, the brakes and others
+  const LIV = { stripe: "stripe", stripe2: "stripe2", prop: "prop", tip: "propTip" };
+  for (const [k, mk] of Object.entries(LIV)) { const c = SH.colours && SH.colours[k]; if (c) { M[mk].color.set(c[0]); M[mk].roughness = c[1]; M[mk].metalness = c[2]; } }
   const geoOf = (pc) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pc.position.slice(), 3)); g.setAttribute("normal", new THREE.BufferAttribute(pc.normal.slice(), 3)); g.setIndex(new THREE.BufferAttribute(pc.index, 1)); return g; };
   const byName = {}; for (const pc of SH.pieces) byName[pc.name] = pc;
   // world -> the frame of `obj` (everything is still at rest here)
   const into = (g, obj) => { root.updateMatrixWorld(true); return g.applyMatrix4(I4().copy(obj.matrixWorld).invert()); };
-  const add = (obj, pc, part) => { const me = new THREE.Mesh(into(geoOf(pc), obj), M[pc.mat]); me.name = pc.name; me.castShadow = true; me.userData.part = part; me.userData.shell = true; obj.add(me); return me; };
+  const add = (obj, pc, part) => { const me = new THREE.Mesh(into(geoOf(pc), obj), M[pc.mat === "tip" ? "propTip" : pc.mat]); me.name = pc.name; me.castShadow = true; me.userData.part = part; me.userData.shell = true; obj.add(me); return me; };
   // ---- 1. the hinge lines: the same pivots (their names and their rotation conventions), set on the trial's lines
   const turnTo = (w, h, from) => { w.position.set(h.p[0], h.p[1], h.p[2]); w.quaternion.setFromUnitVectors(from, V(h.a[0], h.a[1], h.a[2]).normalize()); w.updateMatrix(); };
   for (const id of ["aileron", "wing_flaps"]) for (const S of ["_r", "_l"]) { const piv = parts[id].getObjectByName(id + S); turnTo(piv.parent, H[id + S], V(0, 0, 1)); }
