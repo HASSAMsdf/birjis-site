@@ -1,0 +1,189 @@
+# Flight game and live cockpit: module contract (developer reference)
+
+> Training values for the game and for learning; not operating data and not a substitute for the approved flight manual.
+> Arabic design brief: `docs/flight-design.md`. Decisions with reasons: `docs/flight-decisions.md`. This file is the code contract
+> between the modules, so that each one can be written and tested alone.
+
+## Ground rules (from the owner, they win over any skill)
+- Plain HTML/CSS/JS, ES modules, three.js 0.187 (`import * as THREE from "three"`, aliased by `tools/pages/build.mjs` to
+  `node_modules/three-v2`), `WebGLRenderer` only. Addons from `three-v2/examples/jsm/...`. No React, Vite, TypeScript, WebGPU, TSL,
+  physics engine, CDN, map tiles, keyed service. Everything new lives in the repository.
+- Do not copy code, tables, sounds or models from FlightGear, JSBSim or microsoft/msfs-avionics-mirror. Displays are original drawings
+  "in the style of G1000": no Garmin logo, no picture of a real unit.
+- Every number about the aircraft lives in `data/c172s-training-values.json` (id, value, unit, condition, source, sourceUrl, verified).
+  A number without a source is written there with `source: "قيمة لعبة"`, `sourceUrl: ""`, `verified: false`. UI-only constants
+  (pixel sizes, colours, tween times) may stay in code.
+- Arabic text only in HTML over the scene, never drawn into the 3D scene or a canvas texture. Instrument digits and letters are Latin,
+  inside `dir="ltr"`. `letter-spacing: 0` for Arabic. Logical CSS properties only (`inset-inline-start`, `margin-inline-end`, ...).
+- The five old cockpit modes (explore, where-is-it quiz, checklist, simple simulation, failures) keep working: ported, never deleted.
+  The flat SVG cockpit (`site/v2/cockpit/embed.js`) is not changed.
+- Paid texts (`content/c172/cockpit-modes.json`) never enter a bundle or a doc: the page fetches them from `GET /api/cockpit/1`.
+
+## Files and owners
+| File | What | Runs in |
+|---|---|---|
+| `sim/rng.js` | `createRng(seed)` → `{next() [0,1), int(n), pick(arr), seed}`: mulberry32-style, written here | Node + browser |
+| `sim/params.js` | `makeParams(trainingValuesJson)` → `P` (see below) | Node + browser |
+| `sim/systems.js` | electrical, fuel, magnetos and start, engine (via `sim/engine.js`), oil, vacuum, flaps motor, radios, annunciations, the simple autopilot mode logic | Node + browser |
+| `sim/engine.js` | the piston engine and fixed-pitch propeller RPM model (start, run, mixture, magnetos, oil, CHT, EGT, fuel flow); Phase 4 adds thrust | Node + browser |
+| `site/v2/flight/displays.js` | PFD, MFD (map + engine strip), GI 275, the three mechanical standby dials, compass, AoA: canvas 2D | browser |
+| `site/v2/flight/layout.js` | panel units → cockpit metres, the static panel paint (canvas texture), camera presets | browser |
+| `site/v2/flight/cockpit3d.js` | the three.js cockpit: panel faces, instanced controls, yokes, pedals, screens, highlight | browser |
+| `site/v2/flight/camera.js` | camera presets, 0.5 s tween (instant under reduced motion), head look by drag around the eye | browser |
+| `site/v2/flight/hits.js` | transparent HTML buttons over the scene, at least 44×44 CSS px, group targets for dense clusters | browser |
+| `site/v2/flight/ui.js` | the element card, the bottom sheet (slider, ± buttons, positions, pad), toasts, click sound and vibration | browser |
+| `site/v2/flight/modes.js` | the five old modes on the live cockpit | browser |
+| `site/v2/flight/main.js` | the page: start screen, gating, screens, loop, test hook `window.__flight` | browser |
+| `site/v2/flight/flight.css` | the page styles (tokens from `site/v2/base.css`) | browser |
+| `tests/sim/*.test.mjs` | `node --test`, no libraries | Node |
+| `tests/flight_*.js` | browser checks with the installed Playwright | Node + Chromium |
+
+`sim/` never imports JSON, three.js or the DOM, and never calls `Math.random` or `Date.now`: callers pass the data and the time step.
+
+## `sim/params.js`
+`makeParams(json)` returns `P` with:
+- `P.v(id)` → the value (throws on an unknown id: a typo fails loudly), `P.has(id)`, `P.entry(id)` → the whole row.
+- `P.notice` → the notice sentence (shown on the start screen).
+- Helpers used by several modules: `P.kcasFromKias(kias, flapsDeg, altStatic=false)` and `P.kiasFromKcas(kcas, flapsDeg, altStatic=false)`
+  (piecewise linear through `asi.cal_flaps0/10/30` or `asi.alt_static_flaps*`, flaps interpolated between tables, clamped extrapolation
+  at the ends), `P.tachGreen(altFt)` → `[lo, hi]` from `engine.tach_green`.
+
+## `sim/systems.js`
+```js
+const sys = createSystems(P, { controls, variant: "2017-2022" | "2023+", seed, start: "cold" | "running" | "air" });
+sys.sw            // { [state_key]: position } for every row of data/cockpit-controls.json, from its `default`
+sys.set(key, v)   // a toggle, rotary, knob or lever position. Applies interlocks and returns the accepted value:
+                  //   elec.alt ON → elec.bat ON too; elec.bat OFF → elec.alt OFF too.
+sys.press(key)    // a momentary key: its counter +1 (the systems act on the edge). For a spring position (eng.mags START,
+                  // elec.stby TEST, elt.mode RESET) use sys.set(key, "START") then sys.release(key) → back to momentary_to.
+sys.release(key)
+sys.turn(key, clicks)   // an encoder (positions.encoder): its click count += clicks; the driven value changes (see `drives`).
+sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, oat_c, onGround, alt_ft, gearLoad, ... } (Phase 4 adds more)
+sys.out           // read-only results, recomputed by step():
+  elec: { mainV, essV, avn1V, avn2V, battA, stbyA, altA, loadA, battSoc, stbySoc, altOnline, stbyFeeding, testLamp }
+  pwr:  { pfd, mfd, gi275, radios, audio, ap, flapsMotor, starter, fuelPump, lights:{beacon,land,taxi,nav,strobe}, pitotHeat }
+  eng:  { running, cranking, rpm, ff_gph, oilP, oilT_f, cht_f, egt_f, mapFrac, power_hp, hobbs_h, primed, flooded, starved }
+  fuel: { l_gal, r_gal, pressureOk }
+  vac_inhg, flaps_deg, trim, alt_static
+  annun: [ "OIL PRESSURE", "LOW VOLTS", ... ]   // the names of P.v("annun.list"), in that order, only the active ones
+  radio: { com_active, com_stby, nav_active, nav_stby, mic: "COM1"|"COM2", tx, com_vol, nav_vol }
+  ap:    { on, fd, lmode: "ROL"|"HDG", vmode: "PIT"|"ALT"|"VS", hdg_bug_deg, alt_sel_ft, vs_fpm }
+  nav:   { baro_inhg, sb_baro_inhg, gi275_baro_inhg, crs_deg }
+  disp:  { reversion }       // PFD shows the engine strip when the MFD has no power or reversion is on (IM 7-9)
+  lamps: { [controlId]: true }   // lit keys (COM1/COM2, AP, FD, HDG, ALT, VS, the simplified keys flash 0.3 s after a press)
+  events: [ { t, kind, ... } ]   // one-shot happenings since the last read (start, stop, flap limit, breaker, ...): consumers drain it
+sys.serialize() / sys.restore(obj)   // everything needed to resume, as plain JSON
+sys.fail(name, on)   // failures: "vacuum", "alternator", "alt_field_trip", "mag_left_rough", "mag_right_rough", "engine",
+                     // "pfd", "mfd", "stby_batt_flat", "pitot_blocked"
+```
+Buses (decision 9, a game simplification): the battery and alternator feed the main buses; the essential bus (ESS) is fed by the
+main bus, and by the standby battery when `elec.stby` is ARM and the main bus is below `elec.stby_handover`. PFD on ESS,
+MFD + radios + audio on AVN1, autopilot on AVN2, lights, pitot heat, fuel pump, flaps motor and starter on the main bus. The 2023+
+standby display has its own battery. Every load in amperes and every model constant is a `sys.*` or `eng.*` row with
+`source: "قيمة لعبة"`.
+
+## Control positions (`data/cockpit-controls.json`)
+Each row: `id`, `name_ar`, `name_en`, `type` (toggle, momentary, rotary, knob, lever, display), `positions`, `state_key`,
+`default`, `art` (the 3D shape kind), `at` = `[cx, cy, w, h]` in the flat cockpit's panel units (1600×900), `camera` (preset),
+`hotspot` (the `content/c172/cockpit.json` id whose name and description the card shows), optional `group`, `variant`,
+`simplified`, `added`, `momentary_to`, `drives`, `counter`, `screen`, `bus`, `sheet`, `also_at`, `floor`, `note_ar`.
+A `simplified` element moves, lights and shows «مبسّط في هذا المدرّب»; it changes no system value.
+
+## The view snapshot (main → displays)
+`main.js` builds one plain object per frame from `sys.out` and the flight state; `displays.js` reads only this:
+```js
+view = { t, variant, power: { pfd, mfd, gi275, gi275Battery }, reversion,
+  air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps, aoa, oat_c },
+  sb:  { ias_kt, alt_ft, pitch_deg, roll_deg, aiFlag },   // standby (mechanical: vacuum AI tumbles when aiFlag)
+  nav, ap, radio, eng, fuel, elec, vac_inhg, annun, flaps_deg, trim,
+  map: { x_m, z_m, hdg_deg, airport }, units: { altStep: 20 } }
+```
+`createDisplays({ P, variant })` → `{ pfd, mfd, gi275, standby, tick(nowMs, view) → { pfd, mfd, gi275, standby } }` (each a canvas;
+`tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 30 times a second, the MFD at most
+10, never both in one call; static parts (bezel-free backgrounds, scales, labels) are drawn once to an offscreen canvas and copied.
+An unpowered display is black. Airspeed tape colours from `arc.white/green/yellow/red_low` and the red line `spd.vne`.
+
+## Coordinates
+- Cockpit frame (metres, three.js): +x to the pilot's right, +y up, +z towards the pilot (out of the panel). Panel point (u, v) in
+  panel units: `x = (u - 800) * s`, `y = top - v * s`, `z = 0` on the upper face; `s = P.v("ck.scale")`. The lower band and the
+  pedestal (fuel selector, trim, shutoff, parking brake) bend towards the floor; `layout.js` owns that mapping (`toCockpit(u, v)`).
+- World frame (Phase 5): x east, y up, z south; heading clockwise from north. The aircraft stays near the origin and the world moves.
+
+## Interaction
+- Every operable element has a transparent HTML button over it, at least 44×44 CSS px, `aria-label` = its Arabic name. Where
+  neighbours would overlap at the current camera, their group gets one target that opens the bottom sheet with a big button per
+  element. Positions are recomputed only when the camera or the viewport changes.
+- A tap on a toggle, rotary step or momentary key acts at once and shows the card (name and live state). Knobs, levers, the throttle
+  and the mixture open the bottom sheet (big slider or − / + buttons); a vertical drag on a knob turns it. `touch-action: none` and
+  `setPointerCapture` on the scene; a short click sound (Web Audio, generated) and `navigator.vibrate(10)` where available.
+- The element under the finger is lit by its own `emissive` (a highlight copy of its mesh), never by a screen overlay.
+- Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, switches, pedestal, fuel; a
+  0.5 s tween, a cut under `prefers-reduced-motion`.
+
+## Test hook
+`window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), state(), camera(name),
+mode(name), hits() }`. Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
+
+## Phase 3b: every control does its real job (owner addendum, decision 23)
+The owner's addendum overrides everything above that mentions `simplified`: no control stays decorative, and every control works in
+the parked cockpit **and in flight**. Function sources, cited in data as:
+- `CRG pN`: Garmin *G1000 Integrated Flight Deck Cockpit Reference Guide for Cessna Nav III*, 190-00384-13 Rev. B (Oct 2013, system
+  software 0563.31+), printed page N (PDF index = N + 18). The full Pilot's Guide (190-00498) is not reachable from this session.
+- `IM s-p`: Cessna 172S NAV III Information Manual (Original Issue 2005, Rev 3 2006), section-page.
+A function the sources do not state is implemented as the closest logical behaviour and marked `confirmed: false` with `confirm_why`;
+those rows make the report's "controls that need confirmation" list.
+
+### Equipment of our trainer (`data/avionics.json` → `equipment`)
+Installed: PFD + MFD (identical bezels, IM 7-15/7-62), GMA 1347 audio panel, NAV1/COM1, NAV2/COM2, Mode S transponder with TIS
+traffic, DME (our audio panel has a DME key), GFC 700 AFCS with its keys, GPS (WAAS), the MFD checklist (fed by `data/checklists.json`
+in Phase 6), the standby instruments of each variant. Not installed: ADF, datalink weather (FIS/XM/Connext), Stormscope, SVT, TAWS-B,
+charts, telephone, COM3. A softkey whose option is not installed is **blank**, exactly as on a unit without that option; pressing a
+blank softkey does nothing (that is the real behaviour, not a simplification).
+
+### New data files
+- `data/avionics.json` (game data, sourced): `equipment`; `softkeys.pfd` and `softkeys.mfd` = menu levels, each with 12 entries
+  `{label, action, needs?, src}` (blank = `""`) following the CRG softkey maps (CRG p141-152); `pages.mfd` = page groups and pages
+  (CRG p29-30, p53-57, p104); `map.ranges_nm` (the range ladder: `confirmed:false` if not in the CRG); `menus` per context
+  (PFD window, MFD page) with their items; `routes` = which `state_key` prefixes `sim/systems.js` forwards to the avionics.
+- `data/world.json` (fictional, game data; decision 11): `magvar_deg` (0), airports `{ident, name_ar, name_en, elev_ft, pos:[x,z] m,
+  runways:[{id, hdg, len_ft, wid_ft, thr:[x,z], ...}], freqs:[{type, mhz}]}`, navaids (VOR/DME, ILS/LOC with glideslope and marker
+  beacons), intersections, procedures per airport (approaches with legs, final approach fix, missed approach; departures/arrivals
+  only where they exist), terrain features used by the map's TOPO/TERRAIN and by the Phase 5 world. No real identifier, frequency,
+  coordinate or procedure. Positions in metres in the world frame (x east, z south).
+
+### `sim/nav.js` (pure)
+Great-circle-free flat geometry over `world.json`: bearing/distance, VOR radial, TO/FROM and CDI deviation (dots), LOC and glideslope
+deviation, marker beacon passage, DME distance/GS/time, GPS leg guidance (DTK, TRK, DIS, ETE, XTK, CDI scale ENR/TERM/APR, sequencing,
+OBS mode, suspend), direct-to legs, the flight plan model (insert/remove/activate leg/invert), procedure loading (approach, vectors to
+final, missed approach), nearest lists (airports, VOR, intersections, frequencies), VNAV path from designated altitudes.
+
+### `sim/avionics.js` (pure)
+```js
+const av = createAvionics(P, { data: avionicsJson, world: worldJson, controls, variant, seed });
+av.input(kind, stateKey, arg)  // kind "press" | "release" | "turn" (arg = clicks) | "set" (arg = value) | "move" (arg = [dx, dy], joystick pan)
+av.step(dt, env, pwr)          // env: flight state below; pwr: { pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps }
+av.out                         // what the displays, the audio and the flight model read (below)
+av.serialize() / av.restore(o) // plain JSON; deterministic like systems
+```
+`env` = `{ t, x_m, z_m, alt_ft, palt_ft, ias_kt, tas_kt, gs_kt, vs_fpm, hdg_deg, trk_deg, pitch_deg, roll_deg, onGround, oat_c,
+wind_dir, wind_kt, g_load, traffic:[{x_m, z_m, alt_ft, trk_deg, gs_kt}] }` (parked: the aircraft at its ramp spot, zero speeds).
+`av.out` = `{ pfd: { softkeys:[12 {label, on, enabled}], level, window:{kind, ...}, cursor, inset:{...}, hsi, brg1, brg2, wind, dmeWin,
+altUnit, baroUnit, stdBaro, cdi, obs, minimums, timer, refs:{vr,vx,vy,glide: {kt, on}}, alerts:{list, ack, softkeyLabel}, markers },
+mfd: { softkeys, page:{group, name}, map:{range_nm, pan, dcltr, topo, terrain, traffic, profile, orient}, engine:{page, cylSel, assist,
+galRem, galUsed}, fpl, proc, nrst, dto, chklist, menu }, radio: { com1, com2, nav1, nav2, tune:{com, nav}, rx, tx }, audio: { mic,
+monitor:{com1, com2, nav1, nav2, dme, mkr}, spkr, pa, iso, play, ident:{nav1, nav2, dme} }, xpdr: { mode, code, entry, ident_s, reply },
+nav: { gps:{...}, nav1:{...}, nav2:{...}, dme:{...}, cdi:{source, dev_dots, toFrom, crs, gs_dots?} }, ap: { on, fd, lat:{active, armed},
+vert:{active, armed}, hdg_bug, alt_sel, vs_ref, flc_ref, pitch_ref, cmd_pitch_deg, cmd_roll_deg, alert }, sounds: [one-shot events for
+the Phase 5 audio: morse idents, marker tones, AP disconnect, minimums, timer, ELT on 121.5] }`.
+`sim/systems.js` creates one `av`, forwards the inputs of `routes`, computes `pwr` per unit from its buses **and breakers**, and keeps
+`sys.out.radio/ap/nav` as views of `av.out` (so `displays.js` keeps working). The AFCS servo law that moves the aircraft is Phase 4
+(`sim/autopilot.js`): it reads `av.out.ap`.
+
+### Knob pushes and the joystick
+A control with `positions.push` takes `sys.press(stateKey)` as its push (encoders and continuous knobs alike). The RANGE joystick is a
+knob encoder (turn = range) with a push (pan on/off) and a pan move `sys.move(stateKey, [dx, dy])` (from a 2-D pad in the sheet).
+
+### Breakers
+Real names and buses from the IM schematic (IM 7-45..7-47): ESS 6, AVN1 4 (the FIS breaker is not fitted), AVN2 6, ELECTRICAL BUS 1 6,
+ELECTRICAL BUS 2 6, X-FEED 2 (ALT FIELD, WARN). Each row of `cb.*` names the load it feeds; PFD, ADC/AHRS and NAV1/ENG have two
+feeds (ESS and AVN1) and work while either is live (IM 7-46, inferred from the drawing; `confirmed:false` where inferred).
