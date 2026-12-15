@@ -41,7 +41,14 @@ const SEAT = (q) => { const s = FLY.s, info = fphInfo(s), ren = FLY.ren, gl = re
   flyHud(info, performance.now()); const b = rd(); let diff = 0, all = 0, left = 0;
   for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) { const i = (y * W + x) * 4; all++; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) { diff++; if (x < W / 2) left++; } }
   const hc = document.getElementById('flyHud'), hg = hc.getContext('2d'), al = (fx, fy) => hg.getImageData(Math.floor(hc.width * fx), Math.floor(hc.height * fy), 1, 1).data[3];
-  return { pass1: c1, total: ren.info.render.calls, seat: C7S.n, diff: diff / all, left: left / all, cam: FLY.cam.layers.mask, seatCam: C7S.cam ? C7S.cam.layers.mask : 0, post: al(0.5, 0.19), c7frame: !!(FLY.cockpitFx && FLY.cockpitFx.c7) }; };
+  // the nose ahead (the middle sixth of the screen): the pixels the seat pass drew that show through the window frame (the HUD canvas
+  // clear there); the cowling's paint, never its inside, the spinner's navy back plate or a stripe seen edge-on
+  const hd = hg.getImageData(0, 0, hc.width, hc.height).data, nose = { n: 0, navy: 0, dark: 0 };
+  for (let y = 0; y < H; y += 2) for (let x = Math.floor(W * 0.42); x < W * 0.58; x += 2) { const i = (y * W + x) * 4; if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) <= 24) continue;
+    const hx = Math.min(hc.width - 1, Math.floor((x / W) * hc.width)), hy = Math.min(hc.height - 1, Math.floor(((H - 1 - y) / H) * hc.height)); if (hd[(hy * hc.width + hx) * 4 + 3] >= 40) continue;
+    nose.n++; const r = b[i], g = b[i + 1], bl = b[i + 2]; if (bl > r + 45 && bl > g + 25) nose.navy++; else if (Math.max(r, g, bl) < 70) nose.dark++; }
+  return { pass1: c1, total: ren.info.render.calls, seat: C7S.n, diff: diff / all, left: left / all, cam: FLY.cam.layers.mask, seatCam: C7S.cam ? C7S.cam.layers.mask : 0, post: al(0.5, 0.19), c7frame: !!(FLY.cockpitFx && FLY.cockpitFx.c7), nose }; };
+const NOSE_OK = (s) => s.nose.n > 100 && s.nose.navy + s.nose.dark <= s.nose.n * 0.005;
 // D7: the takeoff / landing hub and the autopilot panel, opened and closed again: the visible tiles and buttons, inside the overlay, their text
 const HUB = () => { const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(); return !e.closest('[hidden]') && r.width > 0 && r.height > 0; };
   const o = document.getElementById('fly').getBoundingClientRect(), inV = e => { const r = e.getBoundingClientRect(); return r.left >= o.left - 1 && r.right <= o.right + 1 && r.top >= o.top - 1 && r.bottom <= o.bottom + 1; };
@@ -139,6 +146,7 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
       const bad = Object.keys(want).filter(k => ly[k] !== want[k]);
       ok(!bad.length && fw.cam === 1, `${L} seat layers: the main camera draws layer 0 only (mask ${fw.cam}); wing / strut / cowling on 2, gear on 3, propeller on 4, fuselage / windshield / doors stay on 1 ${bad.map(k => `${k}:${ly[k]}`).join(', ')}`);
       ok(fw.seat && fw.seat.calls > 0 && fw.total === fw.pass1 + fw.seat.calls && fw.diff > 0.01, `${L} the seat pass draws the cowling over the world (${fw.seat && fw.seat.calls} draw calls, ${(fw.diff * 100).toFixed(1)} % of the pixels)`);
+      ok(NOSE_OK(fw), `${L} the nose ahead shows the cowling's paint: no navy or dark pixel of its inside or the spinner's back (${JSON.stringify(fw.nose)})`);
       ok(BUDGET > 0 && fw.total <= BUDGET, `${L} FLY.ren.info counts both passes, within the phone budget of docs/requirements.json (${fw.pass1} + ${fw.seat && fw.seat.calls} = ${fw.total} ≤ ${BUDGET})`);
       ok(fw.c7frame && fw.post < 40, `${L} the Cessna's window frame: one-piece windshield, no centre post (alpha ${fw.post} at the airliners' post)`);
       const lf = await pg.evaluate(SEAT, { yaw: 1.25, pitch: 0.12 }); await shot(pg, `d10_${lang}_${w}x${h}_left`);
@@ -166,6 +174,7 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
         await stop(pg); await fly(pg, 'c172', 'takeoff'); await pg.evaluate('flyCockpitHide()'); const pf = await pg.evaluate(SEAT, { yaw: 0, pitch: 0 }); await shot(pg, `d10_${lang}_${w}x${h}_forward`);
         const pl = await pg.evaluate(SEAT, { yaw: 1.25, pitch: 0.12 }); await shot(pg, `d10_${lang}_${w}x${h}_left`); await pg.evaluate('FLY.look.yaw=0; FLY.look.pitch=0;');
         ok(pf.seat && pf.seat.calls > 0 && pf.diff > 0.01 && pf.total <= BUDGET && pl.total <= BUDGET && pf.c7frame && pf.post < 40, `${L} the seat pass and the Cessna's frame in portrait (${pf.total} draw calls ahead, ${pl.total} looking left (the narrow screen limits the head turn), ≤ ${BUDGET}; ${(pf.diff * 100).toFixed(1)} % of the pixels)`);
+        ok(NOSE_OK(pf), `${L} in portrait the nose ahead shows the cowling's paint: no navy or dark pixel (${JSON.stringify(pf.nose)})`);
       }
       await stop(pg);
     }

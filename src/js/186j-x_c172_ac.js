@@ -194,7 +194,7 @@ function c7BuildAircraft(opt){
     const id="c7_"+pid, P=pid&&PARTS[id]; if(!P) return;
     const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay,C7_DECAL.test(o.name)), pg=pgOf(o,pid), pv=pivOf(o), own=pv&&pOf(pv);
     pieces(o,pid,o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld))).forEach(([g,d])=>{
-      const m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg};
+      const m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg,nm:o.name};   /* nm: the model's mesh name (186o finds the firewall's face by it) */
       m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);
       if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id]); return; }   /* the trim tab turns with the elevator */
       if(pv){ const w=new T.Vector3().setFromMatrixPosition(pv.matrixWorld).applyMatrix4(A), ax=(pv.userData.hinge==="y"?new T.Vector3(0,1,0):new T.Vector3(0,0,1)).transformDirection(pv.matrixWorld).transformDirection(ROT);

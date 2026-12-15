@@ -25,6 +25,21 @@ function c7SeatLayers(){
   const B=FLY.B; if(!B||!B.c7||FLY.view!=="cockpit") return;
   FLY.hidden.forEach(o=>{ const u=o.userData; if(u.c7s===undefined){ let id=""; for(let q=o;q&&!id;q=q.parent) id=(q.userData&&q.userData.id)||""; u.c7s=(id.slice(0,3)==="c7_"&&C7S_PARTS[id.slice(3)])||0; }
     if(u.c7s) o.layers.set(u.c7s); });
+  const cap=c7SeatCap(B); if(cap&&cap.m.parent!==cap.fw) cap.fw.add(cap.m);
+}
+/* the cowling is a shell open at the back (it meets the firewall; the fuselage, never drawn from the seat, closes it): from the eye,
+   between the windshield's base and the glare shield, the pilot would look into it (its inside, the spinner's back plate). A cap over
+   that opening for the seat pass only: the firewall face's own triangles (the fuselage's front cap, the same outline as the cowling's
+   back), in the cowling's paint, lit as the top of the nose (normals up). It hangs on the firewall face while the cockpit view is on
+   (layer 2 only: the main camera, the shadow map and the chase view never draw it; fhid: 164 leaves it alone) and leaves with
+   flyCockpitShow. Built once per aircraft build; none when the model has no firewall face. */
+function c7SeatCap(B){
+  if(B.c7cap!==undefined) return B.c7cap; B.c7cap=null;
+  const fw=(B.byId.c7_fuselage||[]).find(m=>m.userData.nm==="firewall_face"), sk=(B.byId.c7_cowling_baffling||[]).find(m=>m.material&&m.material.userData.mk==="skin");
+  if(!fw||!sk) return null;
+  const g=fw.geometry.clone(), nr=g.attributes.normal; for(let i=0;i<nr.count;i++) nr.setXYZ(i,0,1,0); nr.needsUpdate=true;
+  const m=new THREE.Mesh(g,sk.material); m.name="c7_seat_cap"; m.userData={fhid:1,c7cap:1}; m.layers.set(2);
+  return (B.c7cap={fw,m});
 }
 /* the second pass (cockpit view of a Cessna flight only) */
 function c7SeatPass(){
@@ -98,7 +113,8 @@ function c7SeatSide(W,H,port,hid){
   return cv;
 }
 (function(){
-  const oH=flyHud, oCH=flyCockpitHide, oF=fgCockpitFrame, oS=fgCockpitSide, oD=fgCockpitDraw, oSt=flyStart;
+  const oH=flyHud, oCH=flyCockpitHide, oCS=flyCockpitShow, oF=fgCockpitFrame, oS=fgCockpitSide, oD=fgCockpitDraw, oSt=flyStart;
+  flyCockpitShow=function(){ const B=FLY.B, cap=B&&B.c7cap; if(cap&&cap.m.parent) cap.m.parent.remove(cap.m); return oCS.apply(this,arguments); };
   /* 168: ren.render(world) → flyHud: the seat pass goes between them */
   flyHud=function(info,ts){ if(c7Fly()) try{ c7SeatPass(); }catch(e){ console.error(e); C7S.off=true; C7S.n=null; } return oH.apply(this,arguments); };
   flyCockpitHide=function(){ const r=oCH.apply(this,arguments); if(c7Fly()) try{ c7SeatLayers(); }catch(e){ console.error(e); } return r; };
