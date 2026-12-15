@@ -572,6 +572,9 @@ function withShell(out, SH) {
       for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(mw); let best = dl[0], bd = Infinity; for (const a of dl) { const q = (v.x - a[0][0]) ** 2 + (v.y - a[0][1]) ** 2 + (v.z - a[0][2]) ** 2; if (q < bd) { bd = q; best = a; } }
         v.set(v.x + best[1][0], v.y + best[1][1], v.z + best[1][2]).applyMatrix4(inv); P.setXYZ(i, v.x, v.y, v.z); }
       P.needsUpdate = true; me.geometry.computeBoundingSphere(); me.geometry.computeBoundingBox(); moved.add(me); }); }
+  // the drawn pieces that stand on the trial's outside take its finishes: the shimmy damper (beside the nose fork) and the fuel vent (under the
+  // left wing) bare metal, the external power receptacle's door the body's paint (their system colours stand out on the trial's white)
+  for (const [id, mk] of [["shimmy_damper", "metal"], ["fuel_vent_line", "metal"], ["external_power_receptacle", "paint"]]) parts[id].traverse((o) => { if (o.isMesh && !o.userData.shell) o.material = M[mk]; });
   // the static port (it was drawn with the pitot) and the VOR antenna's whiskers (drawn with the fin)
   { const p = skinP(FW + 0.14, 1.02, -1), dl = onSkin(p, [0, 0, 1], shellOf("fuselage_mesh")), q = [p[0] + dl[0], p[1] + dl[1], p[2] + dl[2]];
     const g = cyl(0.02, 0.02, 0.006, 12).applyMatrix4(new THREE.Matrix4().makeRotationX(HP)).translate(q[0], q[1], q[2] - 0.002);
