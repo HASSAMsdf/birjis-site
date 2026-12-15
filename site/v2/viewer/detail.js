@@ -14,8 +14,9 @@ const KIND = { fuselage: "tube", cabin_door: "tube", cowling_baffling: "tube", w
 const PLAIN = /^antennas_/, GAP = 0.06, INK = "22,28,38";
 
 /** lays out texture coordinates on every mesh of `root` that wears one of `mats`, paints the two maps and puts them on the materials.
- *  size: the side of the sheet in pixels; relief: also the normal map (the grooves and rivet heads catch the light) */
-export function skinDetail(root, parts, mats, { size = 1024, relief = true, anisotropy = 1 } = {}) {
+ *  size: the side of the sheet in pixels; relief: also the normal map (the grooves and rivet heads catch the light); marks: false lays out
+ *  the texture coordinates only (the baked shade, shade.js, needs them) and paints nothing: the trial's outside is plain, as the trial has it */
+export function skinDetail(root, parts, mats, { size = 1024, relief = true, anisotropy = 1, marks = true } = {}) {
   const t0 = performance.now();
   root.updateMatrixWorld(true);
   const inv = root.matrixWorld.clone().invert(), toRoot = (o) => new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), v = new THREE.Vector3();
@@ -57,6 +58,7 @@ export function skinDetail(root, parts, mats, { size = 1024, relief = true, anis
       else if (m.kind === "bead" || m.kind === "beadY") f = (x, y, z) => [I.bead.x + PITCH + (m.kind === "beadY" ? y : Math.abs(z)) - Math.floor(m.s0 / PITCH) * PITCH, I.bead.y + Math.min(beadH - GAP, m.x1 - x)];
       [a, b, c].forEach((p, k) => { const q = f ? f(p.x, p.y, p.z) : PLAINUV, j = (i / 3 + k) * 2; uv[j] = q[0] / L; uv[j + 1] = 1 - q[1] / L; }); }
     if (m.o.geometry.index) m.o.geometry = m.o.geometry.toNonIndexed(); m.o.geometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); }
+  if (!marks) return { map: null, normalMap: null, meshes: meshes.map((m) => m.o), ms: Math.round(performance.now() - t0), sheet: { L, s, islands: I }, dispose() {} };
 
   // ---- the structure under the skin, read from the model's own X-ray parts: each connected piece of a part, as points of the model
   function pieces(obj) { const out = []; obj?.traverse((o) => { if (!o.isMesh) return; const P = points(o), ids = new Map(), par = [], pt = [], ix = new Int32Array(P.length / 3);

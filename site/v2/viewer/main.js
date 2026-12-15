@@ -99,8 +99,9 @@ function boot() {
     M.root.updateMatrixWorld(true);
     for (const g of Object.values(P)) { g.userData.base = g.position.clone(); g.userData.ex = new THREE.Vector3(...g.userData.explode).applyQuaternion(g.parent.getWorldQuaternion(new THREE.Quaternion()).invert()); }
     // the drawn detail of the painted skin (detail.js): panel joints and rivet rows painted once on a canvas. Low: the lines alone on a small sheet;
-    // medium: with their relief (a normal map); high: the same on a sheet twice as fine
-    const detail = skinDetail(M.root, P, [mats.paint, mats.stripe, mats.stripe2], { size: level === "high" ? 2048 : 1024, relief: level !== "low", anisotropy: level === "low" ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy()) });
+    // medium: with their relief (a normal map); high: the same on a sheet twice as fine. On the trial's outside nothing is painted (it is plain on
+    // the trial, and the drawn structure's lines do not follow its shape): the texture coordinates alone, for the baked shade
+    const detail = skinDetail(M.root, P, [mats.paint, mats.stripe, mats.stripe2], { size: level === "high" ? 2048 : 1024, relief: level !== "low", anisotropy: level === "low" ? 1 : Math.min(4, renderer.capabilities.getMaxAnisotropy()), marks: !trial });
     // inside parts are hidden until X-ray, a system, the cutaway or the lab; the seats and the two control wheels stay, they show through the windows
     const rest = (g) => !!g.userData.seen, eng = M.groups.engine; Object.values(P).forEach((g) => { if (g.userData.internal) g.visible = rest(g); });
     const SHELL = [mats.paint, mats.stripe, mats.stripe2, mats.glass, mats.plastic, mats.liner]; SHELL.forEach((m) => (m.userData.o = { opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite }));
