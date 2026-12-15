@@ -452,8 +452,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         if (!at) miss.push(id); else if (id === 'c7_elevator_trim_tab') window.__tabAt = [at[0] - r.left, at[1] - r.top]; });
       const stops = {}; document.querySelectorAll('#flat .hs[tabindex]').forEach((e) => { stops[e.dataset.id] = (stops[e.dataset.id] || 0) + 1; });
       return { small: small.length, miss, under, tab: window.__tabAt || null, multi: Object.keys(stops).filter((k) => stops[k] > 1), hitFocus: document.querySelectorAll('#flat .hs.hit[tabindex]').length }; });
-    // every small region of this phone-size plan is tappable, the parts the review named and the two crowded nose parts included (the
-    // propeller seen edge-on, under the spinner, and the nose-gear fork between the strut and the fairing take a tap through their pads)
+    // every small region of this phone-size plan is tappable, the parts the review named and the three crowded nose parts included (the
+    // propeller seen edge-on, under the spinner, the nose-gear fork between the strut and the fairing, and the trial's longer nose-gear
+    // strut between the tyre, the shimmy damper and the fuel strainer's drain take a tap through their pads)
     const NAMED = ['c7_spinner', 'c7_rudder', 'c7_elevator', 'c7_elevator_trim_tab', 'c7_wing_strut', 'c7_main_wheel_tire', 'c7_main_gear_strut', 'c7_cabin_door', 'c7_wingtip', 'c7_vertical_stabilizer', 'c7_propeller', 'c7_nose_gear_fork'], left = tap.miss.concat(tap.under);
     ok(tap.small > 20 && !NAMED.some((id) => left.includes(id)) && !left.length && !tap.multi.length && !tap.hitFocus, `2D drawing: the small regions take a tap 5 px beside them (${tap.small} small; still hard here: ${left.join(', ') || 'none'}), one keyboard stop per part ` + JSON.stringify({ miss: tap.miss, under: tap.under, multi: tap.multi }));
     // a real click beside the spinner opens the propeller, beside the nose wheel at the fork's height the fork; the spinner and the
@@ -464,7 +465,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       const at = await pg.evaluate(([i, d]) => { const r = document.querySelector(`#flat .layer-ext .hs:not(.hit)[data-id="${i}"]`).getBoundingClientRect(); return [d < 0 ? r.left - 4 : d > 0 ? r.right + 4 : r.left + r.width / 2, d ? r.top + r.height / 2 : r.top + r.height * 0.3]; }, [id, side]);
       await pg.mouse.click(at[0], at[1]); await pg.waitForTimeout(300); const got = await pg.evaluate('S.sel'); if (got !== want) nose.push(`${id} ${side}: ${got}`); }
     const pad = await pg.evaluate(() => { select('c7_propeller'); applyFlat(); return [...document.querySelectorAll('#flat .hs.pad')].map((e) => { const c = getComputedStyle(e); return { id: e.dataset.id, fill: c.fill, stroke: c.stroke, tab: e.hasAttribute('tabindex') }; }); });
-    ok(!nose.length && pad.length === 3 && pad.every((p) => /rgba\(0, 0, 0, 0\)|transparent/.test(p.fill) && p.stroke === 'none' && !p.tab), '2D nose: real clicks open the propeller, the fork, the spinner and the nose wheel; the 3 pads are never painted ' + JSON.stringify({ nose, pad }));
+    ok(!nose.length && pad.length === 4 && pad.every((p) => /rgba\(0, 0, 0, 0\)|transparent/.test(p.fill) && p.stroke === 'none' && !p.tab), '2D nose: real clicks open the propeller, the fork, the spinner and the nose wheel; the 4 pads are never painted ' + JSON.stringify({ nose, pad }));
     // the pads take no tap from another small part's own outline: every point inside the nose wheel's tyre, the wheel fairings and the
     // spinner opens what is drawn there, not a pad (the fork's pad used to cover a fifth of the tyre and part of its fairing), on this
     // phone-size plan and at 1280 px
