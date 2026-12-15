@@ -34,7 +34,7 @@ const entries = ["common.js", "viewer/main.js", "cockpit/main.js"].filter((f) =>
 // (with value_en / unit_en where a fact has them: paid.mjs factOut)
 const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
   b.onLoad({ filter: /.*/, namespace: "birjis" }, () => ({ loader: "json", contents: JSON.stringify(Object.fromEntries(loadFacts().map((f) => [f.key, (({ source_id, ...x }) => x)(factOut(f))]))) })); } };
-await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, target: ["es2020", "chrome80", "safari14"],
+await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, loader: { ".bin": "binary" }, target: ["es2020", "chrome80", "safari14"],
   alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }

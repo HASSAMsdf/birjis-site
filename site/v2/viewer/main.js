@@ -76,7 +76,10 @@ function boot() {
     let pm = new THREE.PMREMGenerator(renderer); const envRT = {};
     const envMap = (e) => { if (!envRT[e]) { pm = pm || new THREE.PMREMGenerator(renderer); envRT[e] = makeEnv(pm, e); if (Object.keys(envRT).length === Object.keys(ENVS).length) { pm.dispose(); pm = null; } } return envRT[e].texture; };
     const hemi = new THREE.HemisphereLight(0xffffff, 0x222222, 0.2), sun = new THREE.DirectionalLight(0xffffff, 1.5); scene.add(hemi, sun);
-    const M = buildC172(); scene.add(M.root); const P = M.parts, mats = M.materials;
+    // the trial model's outside (shell-data.js, its own file); without it, the drawn one
+    let shell = null; try { shell = (await import("./shell-data.js")).default; } catch (e) { console.warn("viewer: the Cessna's outside did not load; the drawn one stays", e); }
+    let M; try { M = buildC172(shell ? { shell } : {}); } catch (e) { console.warn("viewer: the Cessna's outside did not fit; the drawn one stays", e); M = buildC172(); }
+    scene.add(M.root); const P = M.parts, mats = M.materials, CAB = M.cabin || CABIN;
     // ---- materials by quality level (the model's own are plain standard materials, the same on the app's older three.js)
     const swap = (old, neu) => { M.root.traverse((o) => { if (o.isMesh && o.material === old) o.material = neu; }); old.dispose(); return neu; };
     // the body paint and its two stripes: a clear coat over the colour on medium and high; on low the plain material, a little glossier
@@ -218,7 +221,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function flyTo(pos, target, ms = 900) { const p0 = camera.position.clone(), t0 = controls.target.clone(); tween(ms, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, target, k); controls.update(); }); }
     function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
       const dir = camera.position.clone().sub(controls.target).normalize(); const d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
-    const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.5, 17, 0.01], [-1.5, 1, 0]], inside: [CABIN.eye, CABIN.look] };
+    const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.5, 17, 0.01], [-1.5, 1, 0]], inside: [CAB.eye, CAB.look] };
     function view(v) { const [p, t] = VIEWS[v]; const inside = v === "inside"; controls.minDistance = inside ? 0.05 : 2.2; controls.maxDistance = inside ? 1.2 : 24; controls.maxPolarAngle = inside ? Math.PI : Math.PI * 0.58;
       mode.inside = inside; show(); menu("view", v);
       flyTo(new THREE.Vector3(...p), new THREE.Vector3(...t)); }
