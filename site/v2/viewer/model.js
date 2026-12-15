@@ -501,6 +501,8 @@ const PANEL = new Set(["g1000_displays_gi275", "control_lock", "cabin_heat_air_c
 const WHEELED = new Set(["disc_brake", "nose_gear_fork", "shimmy_damper"]);
 function withShell(out, SH) {
   const { root, parts, materials: M, groups } = out, K = SH.marks, H = SH.hinges, I4 = () => new THREE.Matrix4();
+  // ---- 0. the trial's livery: its navy and red stripes, the black propeller with yellow tips (the white paint, the glass and the rest keep model.js's)
+  for (const k of ["stripe", "stripe2", "prop", "tip"]) { const c = SH.colours && SH.colours[k]; if (c) { M[k].color.set(c[0]); M[k].roughness = c[1]; M[k].metalness = c[2]; } }
   const geoOf = (pc) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pc.position.slice(), 3)); g.setAttribute("normal", new THREE.BufferAttribute(pc.normal.slice(), 3)); g.setIndex(new THREE.BufferAttribute(pc.index, 1)); return g; };
   const byName = {}; for (const pc of SH.pieces) byName[pc.name] = pc;
   // world -> the frame of `obj` (everything is still at rest here)

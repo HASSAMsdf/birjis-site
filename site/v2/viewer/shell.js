@@ -1,6 +1,6 @@
 // Reads the trial Cessna's outside (site/v2/viewer/c172-shell.bin, written by tools/c172/trial_shell.mjs) into plain arrays.
 // No three.js here: model.js turns the pieces into meshes, on r187 in the viewer and on r128 in the app.
-//   decodeShell(bytes: Uint8Array) -> { v, hinges, marks, pieces: [{ part, name, mat, frame, position: Float32Array, normal: Float32Array, index }] }
+//   decodeShell(bytes: Uint8Array) -> { v, hinges, marks, colours: { paint: [hex, roughness, metalness], ... }, pieces: [{ part, name, mat, frame, position: Float32Array, normal: Float32Array, index }] }
 //   shellBytes(base64) -> Uint8Array (the app carries the file as base64 text; no atob, so it also runs in node's vm)
 export function decodeShell(bytes) {
   if (!bytes || bytes.length < 8) throw new Error("c172 shell: no data");

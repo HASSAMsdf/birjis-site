@@ -38,9 +38,9 @@ function loadGlb(file) {
   for (const nd of j.nodes) { if (nd.rotation || nd.scale || nd.matrix) throw new Error("trial_shell: node " + nd.name + " is rotated or scaled; only moves are handled");
     if (nd.mesh == null) continue; const t = nd.translation || [0, 0, 0];
     nodes[nd.name] = { t, prims: j.meshes[nd.mesh].primitives.map((p) => ({ mat: j.materials[p.material].name, P: acc(p.attributes.POSITION), N: acc(p.attributes.NORMAL), I: acc(p.indices) })) }; }
-  // the trial's own colours (linear in the GLB; written as sRGB hex for three.js), for the livery
+  // the trial's own finishes (colours linear in the GLB, written as sRGB hex for three.js), for the livery
   const srgb = (c) => (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055), hex = (f) => "#" + f.slice(0, 3).map((c) => Math.round(Math.max(0, Math.min(1, srgb(c))) * 255).toString(16).padStart(2, "0")).join("");
-  const colours = {}; for (const m of j.materials) colours[m.name] = hex(m.pbrMetallicRoughness.baseColorFactor);
+  const colours = {}; for (const m of j.materials) { const q = m.pbrMetallicRoughness; colours[m.name] = [hex(q.baseColorFactor), q.roughnessFactor ?? 1, q.metallicFactor ?? 1]; }   // [colour, roughness, metalness]
   return { j, nodes, colours, sha: crypto.createHash("sha256").update(buf).digest("hex") };
 }
 

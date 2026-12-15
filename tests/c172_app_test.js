@@ -64,7 +64,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(hudNums.every(t => !geoNums.includes(t)) && !/SPAN|LENGTH/.test(s.hud), 'HUD prints no model-box number: ' + JSON.stringify(hudNums));
     ok(await pg.evaluate('(()=>{ const t=document.getElementById("hud").textContent; return [c7Fact("engine.power"),c7Fact("weight.max_takeoff_landing")].every(f=>f&&t.includes(f)); })()'), 'HUD numbers are verified facts');
     // E5: the /c172/ viewer's look: the model's own materials (colour, roughness, metalness, glow), both faces, the glass opaque in its tint, the thin laid-on pieces with a polygon offset
-    { const lk = await pg.evaluate(() => { const B = GL.dbg(), M = C7M.buildC172().materials, toLin = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    { const lk = await pg.evaluate(() => { const B = GL.dbg(), M = c7Model().materials, toLin = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
         const near = (m, h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b].every((v, i) => Math.abs(toLin(v) - m.color.toArray()[i]) < 2e-3); };
         const one = (id, mk) => B.mats.find(m => m.userData.id === id && m.userData.mk === mk), same = (m, q) => !!m && near(m, q.color.getHex()) && Math.abs(m.roughness - q.roughness) < 1e-6 && Math.abs(m.metalness - q.metalness) < 1e-6;
         const pairs = [['c7_fuselage', 'skin', 'paint'], ['c7_wing_skin', 'wing', 'paint'], ['c7_fuselage', 'stripe', 'stripe2'], ['c7_fuselage', 'acc', 'stripe'], ['c7_windshield', 'glass', 'glass'], ['c7_crankcase', 'c7metal', 'metal'], ['c7_main_wheel_tire', 'c7rubber', 'rubber']];
