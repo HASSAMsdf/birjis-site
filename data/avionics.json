@@ -1,0 +1,1529 @@
+{
+  "notice": "بيانات واجهة للتدريب مكتوبة بكلماتنا من دليل الرجوع السريع؛ ليست بديلاً عن الدليل",
+  "about": {
+    "purpose": "Game data for sim/avionics.js: the softkey rows, pages, windows, menus and display rules of the trainer's two displays. No code here.",
+    "entry": "softkey entry = {label, action, needs?, src, confirmed, cycle?, label_alt?, then?, value?, visible_when?, if_installed?, why?, note?}; label \"\" and action null = blank",
+    "src": "CRG pN = cockpit reference guide printed page N; IM s-p = information manual section-page; decision N = docs/flight-decisions.md",
+    "confirmed": "true = stated by the source; false = our closest logical behaviour, with why",
+    "p_id": "numbers that are display behaviour constants carry p_id: the id they get if moved into c172s-training-values.json; code should prefer P.v(p_id) when P.has(p_id)",
+    "aircraft_numbers": "aircraft numbers (speeds, fuel) are never written here: they are referenced by their id in c172s-training-values.json"
+  },
+  "sources": {
+    "CRG": {
+      "title": "G1000 Integrated Flight Deck Cockpit Reference Guide for Cessna Nav III",
+      "doc": "190-00384-13",
+      "rev": "B (October 2013), system software 0563.31 or later",
+      "url": "https://kerrville.cap.gov/media/cms/G1000_IFD_Cockpit_Reference_Gudie_C_C5ABE43C6FF65.pdf",
+      "cite": "CRG pN = printed page N (PDF page N+18)"
+    },
+    "IM": {
+      "title": "Cessna 172S NAV III Information Manual",
+      "rev": "original issue 2005, revision 3 (2006)",
+      "url": "https://kerrville.cap.gov/media/cms/C172SP_IM_2005_navIII_B45C89F810DC8.pdf",
+      "cite": "IM s-p = section-page; S3-34 = supplement 3 page 34"
+    },
+    "rule": "facts restated in our own words; no sentence of either document is copied; no maker logo"
+  },
+  "equipment": {
+    "installed": [
+      {"id":"pfd","name_en":"Primary flight display","name_ar":"شاشة الطيران الأساسية","src":"IM 7-15; decision 24","confirmed":true,"enables":["softkeys.pfd (every row)","windows.pfd"]},
+      {
+        "id": "mfd",
+        "name_en": "Multi-function display (same bezel as the PFD)",
+        "name_ar": "الشاشة متعددة الوظائف",
+        "src": "IM 7-15; IM 7-62; decision 26",
+        "confirmed": true,
+        "enables": ["softkeys.mfd (every row)","pages.mfd","windows.mfd"]
+      },
+      {"id":"audio_panel","name_en":"Audio panel","name_ar":"لوحة الصوت","controls":["audio.*"],"src":"IM 7-62; decision 24","confirmed":true,"enables":["audio.* keys"]},
+      {
+        "id": "nav_com_1",
+        "name_en": "NAV/COM 1",
+        "name_ar": "راديو الملاحة والاتصال 1",
+        "controls": ["radio.*"],
+        "src": "IM 7-62; decision 24",
+        "confirmed": true,
+        "enables": ["CDI step NAV1","BRG1 step NAV1","radio.* NAV/COM 1"]
+      },
+      {
+        "id": "nav_com_2",
+        "name_en": "NAV/COM 2",
+        "name_ar": "راديو الملاحة والاتصال 2",
+        "controls": ["radio.*"],
+        "src": "IM 7-62; decision 24",
+        "confirmed": true,
+        "enables": ["CDI step NAV2","BRG2 step NAV2","radio.* NAV/COM 2"]
+      },
+      {
+        "id": "xpdr_mode_s",
+        "name_en": "Mode S transponder",
+        "name_ar": "المرسل المجيب Mode S",
+        "src": "CRG p145; decision 24",
+        "confirmed": true,
+        "enables": ["pfd.top.8 XPDR","pfd.top.9 IDENT","pfd.top_rev.8 XPDR","pfd.top_rev.9 IDENT"]
+      },
+      {
+        "id": "tis",
+        "name_en": "Traffic information service (through the Mode S transponder)",
+        "name_ar": "خدمة معلومات الحركة الجوية",
+        "src": "CRG p76; decision 24",
+        "confirmed": true,
+        "enables": ["pfd.INSET.4 TRAFFIC","mfd.MAP.1 TRAFFIC","mfd.TRAFFIC_PAGE.5 OPERATE","mfd.TRAFFIC_PAGE.6 STANDBY","mfd.TRAFFIC_PAGE.7 TNA MUTE"]
+      },
+      {"id":"dme","name_en":"DME","name_ar":"جهاز قياس المسافة DME","src":"CRG p15; CRG p144; decision 24","confirmed":true,"enables":["pfd.top.7 DME","pfd.PFD.4 DME","pfd.top_rev.7 DME"]},
+      {"id":"afcs","name_en":"Autopilot and flight director with its keys","name_ar":"الطيار الآلي وموجّه الطيران","controls":["ap.*"],"src":"decision 24","confirmed":true,"enables":["ap.* keys"]},
+      {
+        "id": "gps",
+        "name_en": "GPS navigator (WAAS)",
+        "name_ar": "ملاحة GPS",
+        "src": "CRG p23; decision 24",
+        "confirmed": true,
+        "enables": ["pfd.top.5 OBS","pfd.top.11 NRST","pfd.top_rev.5 OBS","pfd.top_rev.11 NRST","CDI step GPS","BRG1/BRG2 step GPS","Direct-to, FPL and PROC keys"]
+      },
+      {
+        "id": "mfd_checklist",
+        "name_en": "MFD checklists (fed by data/checklists.json)",
+        "name_ar": "قوائم الفحص على الشاشة",
+        "src": "CRG p104; decision 24",
+        "confirmed": true,
+        "enables": [
+          "mfd.top.12 CHKLIST",
+          "mfd.PAGE_BASIC.12 CHKLIST",
+          "mfd.TRAFFIC_PAGE.12 CHKLIST",
+          "mfd.TERRAIN_PAGE.12 CHKLIST",
+          "mfd.AIRPORT_INFO.12 CHKLIST",
+          "mfd.USER_WPT.12 CHKLIST",
+          "mfd.TRIP_PLAN.12 CHKLIST",
+          "mfd.SYSTEM_STATUS.12 CHKLIST",
+          "mfd.FPL_ACTIVE.12 CHKLIST",
+          "mfd.FPL_CATALOG.12 CHKLIST"
+        ]
+      },
+      {
+        "id": "standby_instruments",
+        "name_en": "Standby instruments of each variant",
+        "name_ar": "الأجهزة الاحتياطية",
+        "src": "decision 24",
+        "confirmed": true,
+        "enables": ["the standby instruments of the chosen variant"]
+      },
+      {"id":"topo","name_en":"Topographic map data (standard)","name_ar":"بيانات التضاريس للخريطة","standard":true,"src":"CRG p142; CRG p150","confirmed":true,"enables":["TOPO keys (inset and map)"]},
+      {
+        "id": "terrain",
+        "name_en": "Terrain proximity display (standard, not TAWS-B)",
+        "name_ar": "عرض قرب التضاريس",
+        "standard": true,
+        "src": "CRG p82; IM 2-18",
+        "confirmed": true,
+        "enables": ["TERRAIN keys (inset and map)","terrain proximity page"]
+      },
+      {"id":"airways","name_en":"Airways on the map (standard)","name_ar":"الممرات الجوية على الخريطة","standard":true,"src":"CRG p150","confirmed":true,"enables":["AIRWAYS key"]},
+      {"id":"profile","name_en":"Profile view of the map (standard)","name_ar":"منظر المقطع الجانبي","standard":true,"src":"CRG p150; CRG p57","confirmed":true,"enables":["PROFILE key"]}
+    ],
+    "not_installed": [
+      {"id":"adf","name_en":"ADF","name_ar":"جهاز ADF","src":"decision 24","confirmed":true,"blanks":["pfd.PFD.5 BRG1","pfd.PFD.7 BRG2"]},
+      {
+        "id": "datalink_weather",
+        "name_en": "Datalink weather (FIS-B, XM, worldwide)",
+        "name_ar": "طقس البيانات",
+        "src": "decision 24",
+        "confirmed": true,
+        "blanks": [
+          "pfd.INSET.3 (WX LGND)",
+          "pfd.INSET.8 (NEXRAD or PRECIP)",
+          "pfd.INSET.9 (XM LTNG or DL LTNG)",
+          "pfd.INSET.10 (METAR)",
+          "mfd.MAP.7 (NEXRAD or PRECIP)",
+          "mfd.MAP.8 (XM LTNG or DL LTNG)",
+          "mfd.MAP.9 (METAR)",
+          "mfd.MAP.10 (LEGEND)",
+          "mfd.AIRPORT_INFO.8 (WX)"
+        ]
+      },
+      {"id":"stormscope","name_en":"Lightning detector","name_ar":"كاشف البرق","src":"decision 24","confirmed":true,"blanks":["pfd.INSET.7 (STRMSCP)","mfd.MAP.6 (STRMSCP)"]},
+      {"id":"svt","name_en":"Synthetic vision","name_ar":"الرؤية الاصطناعية","src":"decision 24","confirmed":true,"blanks":["pfd.PFD.1 (SYN VIS)"]},
+      {
+        "id": "taws_b",
+        "name_en": "TAWS-B terrain warning",
+        "name_ar": "نظام إنذار التضاريس TAWS-B",
+        "src": "decision 24",
+        "confirmed": true,
+        "blanks": [],
+        "note": "no softkey of its own: the TERRAIN keys show the standard terrain proximity colours; no TAWS page, voice or inhibit key"
+      },
+      {
+        "id": "charts",
+        "name_en": "Electronic charts",
+        "name_ar": "الخرائط الإلكترونية",
+        "src": "decision 24",
+        "confirmed": true,
+        "blanks": ["mfd.top.11 (SHW CHRT)","mfd.AIRPORT_INFO.11 (SHW CHRT)","mfd.FPL_ACTIVE.11 (SHW CHRT)"]
+      },
+      {"id":"telephone","name_en":"Telephone audio","name_ar":"الهاتف","src":"decision 24","confirmed":true,"blanks":[],"note":"no softkey; the audio panel of cockpit-controls has no key for it"},
+      {"id":"com3","name_en":"Third COM","name_ar":"جهاز اتصال ثالث","src":"decision 24","confirmed":true,"blanks":[],"note":"no softkey; the audio panel of cockpit-controls has no key for it"},
+      {
+        "id": "airport_directory",
+        "name_en": "Airport directory database",
+        "name_ar": "دليل المطارات",
+        "src": "CRG p91",
+        "confirmed": false,
+        "why": "not named in decision 24; left out because our fictional world has no directory text",
+        "blanks": ["mfd.AIRPORT_INFO.9 (INFO-1)"]
+      },
+      {
+        "id": "xm_radio",
+        "name_en": "Satellite audio entertainment",
+        "name_ar": "الراديو الفضائي",
+        "src": "CRG p91",
+        "confirmed": false,
+        "why": "not named in decision 24; it rides on the same receiver as the datalink weather, which is not installed",
+        "blanks": [],
+        "note": "no page and no softkey"
+      },
+      {
+        "id": "tas",
+        "name_en": "Active traffic system (TAS) instead of TIS",
+        "name_ar": "نظام الحركة النشط",
+        "src": "CRG p76; CRG p77",
+        "confirmed": false,
+        "why": "the CRG says TIS is not available when a TAS is fitted; we have TIS, so the TAS keys (TEST, ALT MODE, FLT ID) are absent",
+        "blanks": [],
+        "note": "the TAS-only keys TEST, ALT MODE and FLT ID are absent; the traffic page has the TIS keys"
+      }
+    ]
+  },
+  "actions": {
+    "alerts": "open/close the alerts window; with an unacknowledged warning or caution the key carries that label and the press acknowledges it and stops the tone",
+    "back": "show the parent row (see softkey_levels.rules.back)",
+    "baro:std": "set the altimeter to standard pressure",
+    "baro:unit:hpa": "altimeter setting shown in hPa",
+    "baro:unit:in": "altimeter setting shown in inHg",
+    "chk:check": "check the selected item; the next item is selected",
+    "chk:emergency": "open the emergency checklists group",
+    "chk:exit": "leave the checklist page for the page shown before it",
+    "chk:open": "show the checklist page (remember the page left)",
+    "chk:reset_all": "remove the checks of every checklist",
+    "chk:return": "from an emergency checklist, go back to the checklist used before",
+    "chk:uncheck": "remove the check of the selected item",
+    "chk:uncheck_all": "remove every check in the open checklist",
+    "cycle:brg1": "step bearing pointer 1: off -> NAV1 -> GPS -> off (ADF step skipped: not installed)",
+    "cycle:brg2": "step bearing pointer 2: off -> NAV2 -> GPS -> off (ADF step skipped: not installed)",
+    "cycle:cdi": "step the HSI course source GPS -> NAV1 -> NAV2 -> GPS (the tuning box follows to that NAV standby)",
+    "cycle:inset_dcltr": "step the inset map declutter level 0 -> 1 -> 2 -> 3 -> 0",
+    "cycle:inset_traffic": "step traffic on the inset: off -> traffic symbols on the inset map -> traffic map shown in the inset -> off",
+    "cycle:map_airways": "step airways shown: none -> all -> low only -> high only -> none",
+    "cycle:map_dcltr": "step the navigation map declutter level 0 -> 1 -> 2 -> 3 -> 0",
+    "dto:cancel": "cancel direct-to; an active flight plan resumes on its closest leg",
+    "eis:assist": "lean assist: mark the peak exhaust temperature and show the difference from it",
+    "eis:cyl_slct": "pick the next cylinder to watch; after a while without a press the display goes back to automatic choice",
+    "eis:engine": "show the ENGINE page of the engine display",
+    "eis:lean": "show the LEAN page",
+    "eis:system": "show the SYSTEM page",
+    "eng:gal:+1": "fuel remaining +1 gal",
+    "eng:gal:+10": "fuel remaining +10 gal",
+    "eng:gal:-1": "fuel remaining -1 gal",
+    "eng:gal:-10": "fuel remaining -10 gal",
+    "eng:gal:full": "fuel remaining = full usable fuel (P fuel.usable)",
+    "eng:gal:tabs": "fuel remaining = usable fuel with both tanks to the tabs (2 x P fuel.reduced_usable_per_tank)",
+    "eng:rst_fuel": "reset fuel used to zero and fuel remaining to the full usable quantity",
+    "fpl:activate_leg": "make the leg to the waypoint under the cursor the active leg (asks to confirm)",
+    "fpl:cat_activate": "make the selected stored flight plan the active one (asks OK/CANCEL)",
+    "fpl:cat_copy": "copy the selected stored flight plan to a free slot (asks OK/CANCEL)",
+    "fpl:cat_delete": "delete the selected stored flight plan (asks OK/CANCEL)",
+    "fpl:cat_edit": "open the selected stored flight plan for editing",
+    "fpl:cat_invert": "reverse the selected stored flight plan and activate it (asks to confirm)",
+    "fpl:delete": "delete the active flight plan (asks to confirm)",
+    "fpl:export": "write flight plans to a data card (none fitted: shows a message)",
+    "fpl:hold_ppos": "create a holding pattern at the present position",
+    "fpl:hold_wpt": "create a holding pattern at the waypoint under the cursor",
+    "fpl:import": "read flight plans from a data card (none fitted: shows a message)",
+    "fpl:invert": "reverse the active flight plan (asks to confirm)",
+    "fpl:ld_airway": "load an airway after the waypoint under the cursor",
+    "fpl:ld_wpt": "insert the map pointer position as a user waypoint above the cursor",
+    "fpl:new": "create an empty stored flight plan in the first free slot",
+    "fpl:store": "save the active flight plan in the catalog",
+    "fpl:temp_comp": "open the temperature compensation box for the flight plan altitudes",
+    "goto:ALT_UNIT": "show the ALT_UNIT softkey row (and run its on_enter)",
+    "goto:CHKLIST": "show the CHKLIST softkey row (and run its on_enter)",
+    "goto:CODE": "show the CODE softkey row (and run its on_enter)",
+    "goto:ENGINE": "show the ENGINE softkey row (and run its on_enter)",
+    "goto:GAL_REM": "show the GAL_REM softkey row (and run its on_enter)",
+    "goto:HSI_FRMT": "show the HSI_FRMT softkey row (and run its on_enter)",
+    "goto:INSET": "show the INSET softkey row (and run its on_enter)",
+    "goto:LEAN": "show the LEAN softkey row (and run its on_enter)",
+    "goto:MAP": "show the MAP softkey row (and run its on_enter)",
+    "goto:PFD": "show the PFD softkey row (and run its on_enter)",
+    "goto:SYSTEM": "show the SYSTEM softkey row (and run its on_enter)",
+    "goto:TERRAIN_VIEW": "show the TERRAIN_VIEW softkey row (and run its on_enter)",
+    "goto:WIND": "show the WIND softkey row (and run its on_enter)",
+    "goto:XPDR": "show the XPDR softkey row (and run its on_enter)",
+    "hsi:360": "full 360 degree HSI",
+    "hsi:arc": "arc-style HSI",
+    "inset:off": "remove the inset map",
+    "inset:on": "show the inset map in the lower left of the PFD",
+    "map:orient:dtk_up": "map orientation desired track up",
+    "map:orient:hdg_up": "map orientation heading up",
+    "map:orient:north_up": "map orientation north up",
+    "map:orient:trk_up": "map orientation track up",
+    "map:setup:defaults": "map setup back to its defaults",
+    "map:setup:terrain": "terrain on the map on/off (same state as the TERRAIN key)",
+    "map:setup:topo": "topographic data on the map on/off (same state as the TOPO key)",
+    "map:setup:traffic": "traffic on the map on/off (same state as the TRAFFIC key)",
+    "menu:map_setup": "open the map setup page of the navigation map",
+    "page:go_back": "back to the map page the user waypoint was made from",
+    "pfd:dflts": "return the PFD settings to their defaults, units included (CRG p143); our default set: wind off, bearings off, 360 HSI, feet, inches",
+    "powerup:ack": "accept the power-up page and continue",
+    "refs:all_off": "turn every reference speed bug off",
+    "refs:all_on": "turn every reference speed bug on",
+    "status:lru": "step through the units listed on the system status page",
+    "terrain:view:360": "terrain page with the full circle around the aircraft",
+    "terrain:view:arc": "terrain page as a forward arc (radar-like view)",
+    "tis:operate": "traffic information service on: traffic shown",
+    "tis:standby": "traffic information service standby: no traffic shown",
+    "toggle:alt_meters": "show the altitude in metres as well, on/off",
+    "toggle:dme_info": "show/remove the DME information box (source, frequency, distance)",
+    "toggle:inset_terrain": "terrain proximity colours on the inset map on/off",
+    "toggle:inset_topo": "topographic shading and elevation scale on the inset map on/off",
+    "toggle:map_profile": "profile (vertical view) strip under the navigation map on/off",
+    "toggle:map_terrain": "terrain proximity colours on the navigation map on/off",
+    "toggle:map_topo": "topographic shading and elevation scale on the navigation map on/off",
+    "toggle:map_traffic": "traffic symbols on the navigation map on/off",
+    "toggle:obs": "GPS OBS mode on/off: hold the active waypoint and pick the course with the CRS knob; reads SUSP while sequencing is suspended, and then resumes it",
+    "toggle:status_db": "show the database list of the MFD or of the PFD",
+    "toggle:tis_tna_mute": "mute/unmute the 'traffic not available' voice",
+    "trip:auto": "trip planning from the aircraft's present data",
+    "trip:fpl": "trip planning along a flight plan leg",
+    "trip:manual": "trip planning from values typed by the pilot",
+    "trip:set_wpt_ppos": "make the starting waypoint the present position",
+    "trip:wpts": "trip planning between two waypoints",
+    "user_wpt:delete": "delete the user waypoint under the cursor (asks to confirm)",
+    "user_wpt:new": "start a new user waypoint",
+    "wind:off": "remove the wind data box",
+    "wind:on": "show the wind data box beside the HSI with the last option",
+    "wind:opt:1": "wind shown as headwind and crosswind component arrows",
+    "wind:opt:2": "wind shown as a direction arrow with its speed",
+    "wind:opt:3": "wind shown as a direction arrow with direction and speed figures",
+    "window:dme_tune": "open/close the DME tuning window (which NAV radio tunes the DME)",
+    "window:nrst": "open/close the nearest airports window",
+    "window:tmr": "open/close the timer and references window",
+    "xpdr:bksp": "remove the last digit entered",
+    "xpdr:code_start": "begin a new code entry (digits fill from the left)",
+    "xpdr:digit:0": "enter digit 0 of the new code",
+    "xpdr:digit:1": "enter digit 1",
+    "xpdr:digit:2": "enter digit 2",
+    "xpdr:digit:3": "enter digit 3",
+    "xpdr:digit:4": "enter digit 4",
+    "xpdr:digit:5": "enter digit 5",
+    "xpdr:digit:6": "enter digit 6",
+    "xpdr:digit:7": "enter digit 7; the fourth digit makes the code active",
+    "xpdr:ident": "send the identification pulse for the ident time",
+    "xpdr:mode:ALT": "transponder on with altitude reporting",
+    "xpdr:mode:GND": "transponder ground mode: no code or altitude replies; Mode S squitter and addressed replies only",
+    "xpdr:mode:ON": "transponder on: replies with the code (no altitude)",
+    "xpdr:mode:STBY": "transponder standby: it does not reply",
+    "xpdr:vfr": "set the VFR code; a second press puts back the code used before"
+  },
+  "softkey_levels": {
+    "pfd": {
+      "top": {"parent":null,"src":"CRG p141"},
+      "INSET": {"parent":"top","on_enter":"inset:on","src":"CRG p141"},
+      "PFD": {"parent":"top","src":"CRG p143"},
+      "WIND": {"parent":"PFD","on_enter":"wind:on","src":"CRG p3; CRG p143"},
+      "HSI_FRMT": {"parent":"PFD","src":"CRG p143"},
+      "ALT_UNIT": {"parent":"PFD","src":"CRG p143"},
+      "XPDR": {"parent":"top","src":"CRG p145"},
+      "CODE": {"parent":"XPDR","on_enter":"xpdr:code_start","src":"CRG p145; CRG p15","confirmed":false,"why":"see CODE position 11"},
+      "top_rev": {"parent":null,"when":"reversion","src":"IM 7-15","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+      "ENGINE": {"parent":"top_rev","on_enter":"eis:engine","when":"reversion","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+      "LEAN": {"parent":"ENGINE","on_enter":"eis:lean","when":"reversion","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+      "SYSTEM": {"parent":"ENGINE","on_enter":"eis:system","when":"reversion","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+      "GAL_REM": {"parent":"SYSTEM","when":"reversion","src":"CRG p148","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"}
+    },
+    "mfd": {
+      "top": {"parent":null,"page":"nav_map","src":"CRG p149"},
+      "ENGINE": {"parent":"@page","on_enter":"eis:engine","src":"CRG p147"},
+      "LEAN": {"parent":"ENGINE","on_enter":"eis:lean","src":"CRG p147"},
+      "SYSTEM": {"parent":"ENGINE","on_enter":"eis:system","src":"CRG p147","confirmed":false,"why":"BACK target of the SYSTEM row is not stated; see SYSTEM position 11"},
+      "GAL_REM": {"parent":"SYSTEM","src":"CRG p148"},
+      "MAP": {"parent":"@page","src":"CRG p149"},
+      "CHKLIST": {"parent":"@page","on_enter":"chk:open","src":"CRG p104; CRG p149"},
+      "PAGE_BASIC": {"parent":null,"src":"CRG p104","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "TRAFFIC_PAGE": {"parent":null,"page":"traffic_map","src":"CRG p76","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "TERRAIN_PAGE": {"parent":null,"page":"terrain","src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "TERRAIN_VIEW": {"parent":"TERRAIN_PAGE","src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "AIRPORT_INFO": {"parent":null,"page":"airport_info","src":"CRG p90","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "USER_WPT": {"parent":null,"page":"user_wpt","src":"CRG p31","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "TRIP_PLAN": {"parent":null,"page":"trip_planning","src":"CRG p29","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "SYSTEM_STATUS": {"parent":null,"page":"system_status","src":"CRG p153","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "FPL_ACTIVE": {"parent":null,"page":"fpl_active","src":"CRG p25","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "FPL_CATALOG": {"parent":null,"page":"fpl_catalog","src":"CRG p36","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+      "POWER_UP": {"parent":null,"page":"power_up","src":"CRG p153","confirmed":false,"why":"see POWER_UP position 12"}
+    },
+    "rules": {
+      "back": {"does":"go to the parent row and run its on_enter; parent @page = the top row of the MFD page now shown","src":"CRG p141; CRG p149","confirmed":true},
+      "on_enter": {
+        "does": "an action run every time the row is entered (by goto, then or back)",
+        "src": "CRG p3; CRG p141; CRG p147",
+        "confirmed": false,
+        "why": "the CRG gives the result (wind data appears, the inset appears, the EIS page changes); attaching it to entering the row is our model"
+      },
+      "then": {"does":"after the action, show this row","src":"CRG p141","confirmed":true},
+      "blank": {"does":"label empty and action null: nothing happens on press, exactly like a unit without that option","src":"decision 24; contract Phase 3b","confirmed":true},
+      "value_label": {"does":"%v in a label is replaced by P.v(value.id) times value.times (default 1)","src":"data rule: aircraft numbers come from c172s-training-values.json","confirmed":true},
+      "label_alt": {"does":"while the condition in when is true the key shows this label (and runs action if given)","src":"CRG p149; IM 3-36","confirmed":true},
+      "visible_when": {
+        "does": "the key is drawn only while this condition holds; otherwise the position is blank",
+        "src": "CRG p35; CRG p44",
+        "confirmed": false,
+        "why": "the CRG shows these keys only in the situation it describes"
+      },
+      "unusual_attitude": {"does":"while the PFD is decluttered for an unusual attitude, softkeys of removed items are disabled","src":"CRG p110","confirmed":true},
+      "page_rows": {
+        "does": "the softkey row of an MFD page other than the navigation map",
+        "src": "CRG p104",
+        "confirmed": false,
+        "why": "the CRG names these keys in its procedures but draws no softkey row for these pages, so the positions are ours; ENGINE at 1 and CHKLIST at 12 on every MFD page is our reading of CRG p104 (checklist keys on any MFD page) and of the map row"
+      },
+      "reversion": {
+        "does": "the PFD rows used while the PFD also carries the engine display (DISPLAY BACKUP or MFD failure)",
+        "src": "IM 7-15",
+        "confirmed": false,
+        "why": "the CRG shows no reversionary softkey row; we put ENGINE at position 1 as on the MFD and keep the rest of the PFD row (IM 7-15 says the PFD then shows the engine data too); the engine rows copy the MFD ones and keep ALERTS at 12 because the PFD always needs it"
+      }
+    }
+  },
+  "softkeys": {
+    "pfd": {
+      "top": [
+        {"label":"","action":null,"src":"CRG p141","confirmed":true},
+        {"label":"INSET","action":"goto:INSET","src":"CRG p141","confirmed":true},
+        {"label":"","action":null,"src":"CRG p141","confirmed":true},
+        {"label":"PFD","action":"goto:PFD","src":"CRG p141","confirmed":true},
+        {"label":"OBS","action":"toggle:obs","src":"CRG p141; IM 4-42","confirmed":true,"needs":"gps","label_alt":[{"when":"gps.suspended","label":"SUSP","src":"IM 4-42; IM 4-45","confirmed":true}]},
+        {"label":"CDI","action":"cycle:cdi","src":"CRG p141; CRG p1","confirmed":true,"cycle":{"states":["GPS","NAV1","NAV2"],"hsi_labels":["GPS","VOR1/LOC1","VOR2/LOC2"]}},
+        {"label":"DME","action":"window:dme_tune","src":"CRG p141; CRG p15","confirmed":true,"needs":"dme","note":"on a unit with an ADF this key reads ADF/DME; ours has no ADF (decision 24)"},
+        {"label":"XPDR","action":"goto:XPDR","src":"CRG p141; CRG p145","confirmed":true,"needs":"xpdr_mode_s"},
+        {"label":"IDENT","action":"xpdr:ident","src":"CRG p141; CRG p146","confirmed":true,"needs":"xpdr_mode_s"},
+        {"label":"TMR/REF","action":"window:tmr","src":"CRG p141; CRG p2","confirmed":true},
+        {"label":"NRST","action":"window:nrst","src":"CRG p141; CRG p17","confirmed":true,"needs":"gps"},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "INSET": [
+        {"label":"OFF","action":"inset:off","src":"CRG p141","confirmed":true,"then":"top"},
+        {"label":"DCLTR","action":"cycle:inset_dcltr","src":"CRG p141; CRG p142","confirmed":true,"cycle":{"states":[0,1,2,3],"labels":["DCLTR","DCLTR-1","DCLTR-2","DCLTR-3"]}},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"WX LGND","src":"CRG p141","confirmed":true},
+        {"label":"TRAFFIC","action":"cycle:inset_traffic","src":"CRG p141; CRG p142","confirmed":true,"needs":"tis","cycle":{"states":["off","overlay","traffic_map"],"labels":["TRAFFIC","TRFC-1","TRFC-2"]}},
+        {"label":"TOPO","action":"toggle:inset_topo","src":"CRG p141; CRG p142","confirmed":true},
+        {"label":"TERRAIN","action":"toggle:inset_terrain","src":"CRG p141; CRG p142","confirmed":true},
+        {"label":"","action":null,"needs":"stormscope","if_installed":"STRMSCP","src":"CRG p141","confirmed":true},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"NEXRAD or PRECIP","src":"CRG p141","confirmed":true},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"XM LTNG or DL LTNG","src":"CRG p141","confirmed":true},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"METAR","src":"CRG p141","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p141","confirmed":true},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "PFD": [
+        {"label":"","action":null,"needs":"svt","if_installed":"SYN VIS","src":"CRG p143","confirmed":true},
+        {"label":"DFLTS","action":"pfd:dflts","src":"CRG p143","confirmed":true},
+        {"label":"WIND","action":"goto:WIND","src":"CRG p143; CRG p3","confirmed":true},
+        {"label":"DME","action":"toggle:dme_info","src":"CRG p143; CRG p144","confirmed":true,"needs":"dme"},
+        {"label":"BRG1","action":"cycle:brg1","src":"CRG p143; CRG p144","confirmed":true,"cycle":{"states":["off","nav1","gps"],"skipped":[{"state":"adf","needs":"adf"}]}},
+        {"label":"HSI FRMT","action":"goto:HSI_FRMT","src":"CRG p143; CRG p3","confirmed":true,"note":"the p143 drawing prints HSI FMT; the p143 table and the p3 steps say HSI FRMT, which we use"},
+        {"label":"BRG2","action":"cycle:brg2","src":"CRG p143; CRG p144","confirmed":true,"cycle":{"states":["off","nav2","gps"],"skipped":[{"state":"adf","needs":"adf"}]},"note":"the p143 drawing prints NAV1 under BRG2; the p144 table gives NAV2, which we follow"},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"ALT UNIT","action":"goto:ALT_UNIT","src":"CRG p143; CRG p144","confirmed":true},
+        {"label":"STD BARO","action":"baro:std","src":"CRG p143; CRG p144","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p143","confirmed":true},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "WIND": [
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"OPTN 1","action":"wind:opt:1","src":"CRG p143; CRG p3","confirmed":true},
+        {"label":"OPTN 2","action":"wind:opt:2","src":"CRG p143; CRG p3","confirmed":true},
+        {"label":"OPTN 3","action":"wind:opt:3","src":"CRG p143; CRG p3","confirmed":true},
+        {"label":"OFF","action":"wind:off","src":"CRG p143; CRG p3","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p143","confirmed":true},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "HSI_FRMT": [
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"360 HSI","action":"hsi:360","src":"CRG p143; CRG p3","confirmed":true},
+        {"label":"ARC HSI","action":"hsi:arc","src":"CRG p143; CRG p3","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p143","confirmed":true},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "ALT_UNIT": [
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"METERS","action":"toggle:alt_meters","src":"CRG p143; CRG p144","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"IN","action":"baro:unit:in","src":"CRG p143; CRG p144","confirmed":true},
+        {"label":"HPA","action":"baro:unit:hpa","src":"CRG p143; CRG p144","confirmed":true},
+        {"label":"","action":null,"src":"CRG p143","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p143; CRG p1","confirmed":true},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "XPDR": [
+        {"label":"","action":null,"src":"CRG p145","confirmed":true},
+        {"label":"","action":null,"src":"CRG p145","confirmed":true},
+        {"label":"STBY","action":"xpdr:mode:STBY","src":"CRG p145; CRG p146","confirmed":true},
+        {"label":"ON","action":"xpdr:mode:ON","src":"CRG p145; CRG p146","confirmed":true},
+        {"label":"ALT","action":"xpdr:mode:ALT","src":"CRG p145; CRG p146","confirmed":true},
+        {"label":"GND","action":"xpdr:mode:GND","src":"CRG p145; CRG p146","confirmed":true},
+        {"label":"VFR","action":"xpdr:vfr","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"CODE","action":"goto:CODE","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"IDENT","action":"xpdr:ident","src":"CRG p145; CRG p146","confirmed":true},
+        {"label":"","action":null,"src":"CRG p145","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p145","confirmed":true},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "CODE": [
+        {"label":"0","action":"xpdr:digit:0","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"1","action":"xpdr:digit:1","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"2","action":"xpdr:digit:2","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"3","action":"xpdr:digit:3","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"4","action":"xpdr:digit:4","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"5","action":"xpdr:digit:5","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"6","action":"xpdr:digit:6","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"7","action":"xpdr:digit:7","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"IDENT","action":"xpdr:ident","src":"CRG p145; CRG p146","confirmed":true},
+        {"label":"BKSP","action":"xpdr:bksp","src":"CRG p145; CRG p15","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p145","confirmed":false,"why":"the drawing says where BACK goes from the XPDR row only; from the CODE row we return to the XPDR row"},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":true,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}]}
+      ],
+      "top_rev": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; IM 7-15","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"INSET","action":"goto:INSET","src":"CRG p141","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p141","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"PFD","action":"goto:PFD","src":"CRG p141","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"OBS","action":"toggle:obs","src":"CRG p141; IM 4-42","confirmed":false,"needs":"gps","label_alt":[{"when":"gps.suspended","label":"SUSP","src":"IM 4-42; IM 4-45","confirmed":true}],"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"CDI","action":"cycle:cdi","src":"CRG p141; CRG p1","confirmed":false,"cycle":{"states":["GPS","NAV1","NAV2"],"hsi_labels":["GPS","VOR1/LOC1","VOR2/LOC2"]},"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"DME","action":"window:dme_tune","src":"CRG p141; CRG p15","confirmed":false,"needs":"dme","note":"on a unit with an ADF this key reads ADF/DME; ours has no ADF (decision 24)","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"XPDR","action":"goto:XPDR","src":"CRG p141; CRG p145","confirmed":false,"needs":"xpdr_mode_s","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"IDENT","action":"xpdr:ident","src":"CRG p141; CRG p146","confirmed":false,"needs":"xpdr_mode_s","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"TMR/REF","action":"window:tmr","src":"CRG p141; CRG p2","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"NRST","action":"window:nrst","src":"CRG p141; CRG p17","confirmed":false,"needs":"gps","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":false,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}],"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"}
+      ],
+      "ENGINE": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"BACK","action":"back","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":false,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}],"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"}
+      ],
+      "LEAN": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"CYL SLCT","action":"eis:cyl_slct","src":"CRG p147; IM 4-34","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"ASSIST","action":"eis:assist","src":"CRG p147; CRG p10","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"BACK","action":"back","src":"CRG p147","confirmed":false,"note":"the p147 drawing sends ENGINE and BACK of this row back to the ENGINE row and page; the p149 table says top level: we follow the drawing","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":false,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}],"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"}
+      ],
+      "SYSTEM": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"RST FUEL","action":"eng:rst_fuel","src":"CRG p148; CRG p10","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"GAL REM","action":"goto:GAL_REM","src":"CRG p148; CRG p10","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"BACK","action":"back","src":"CRG p147","confirmed":false,"why":"the CRG does not say where BACK goes from this row; like LEAN we return to the ENGINE row; reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":false,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}],"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"}
+      ],
+      "GAL_REM": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"-10 GAL","action":"eng:gal:-10","src":"CRG p148; CRG p10","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"-1 GAL","action":"eng:gal:-1","src":"CRG p148; CRG p10","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"+1 GAL","action":"eng:gal:+1","src":"CRG p148; CRG p10","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"+10 GAL","action":"eng:gal:+10","src":"CRG p148; CRG p10","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"%v GAL","action":"eng:gal:full","src":"CRG p148; IM 2-16","confirmed":false,"value":{"id":"fuel.usable"},"why":"the CRG draws two preset keys (XX GAL) without saying which is which; we put full usable fuel first; reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"%v GAL","action":"eng:gal:tabs","src":"CRG p148; IM 7-41","confirmed":false,"value":{"id":"fuel.reduced_usable_per_tank","times":2},"why":"second preset key = usable fuel when both tanks are filled to the tabs; order not stated in the CRG; reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"BACK","action":"back","src":"CRG p148; CRG p1","confirmed":false,"note":"returns to the previous row (SYSTEM)","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"ALERTS","action":"alerts","src":"CRG p141; CRG p146","confirmed":false,"label_alt":[{"when":"alerts.warning_unack","label":"WARNING","src":"IM 3-36; IM 7-72","confirmed":true},{"when":"alerts.caution_unack","label":"CAUTION","src":"IM 3-36","confirmed":false,"why":"the IM shows the WARNING label only; the same label change for a caution-level alert is our closest logical behaviour"}],"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"}
+      ]
+    },
+    "mfd": {
+      "top": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"MAP","action":"goto:MAP","src":"CRG p149; CRG p150","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"DCLTR","action":"cycle:map_dcltr","src":"CRG p149; CRG p151; CRG p89","confirmed":true,"cycle":{"states":[0,1,2,3],"labels":["DCLTR","DCLTR-1","DCLTR-2","DCLTR-3"]}},
+        {"label":"","action":null,"needs":"charts","if_installed":"SHW CHRT","src":"CRG p149; CRG p151","confirmed":true},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":true,"needs":"mfd_checklist"}
+      ],
+      "ENGINE": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":true},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":true},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true}
+      ],
+      "LEAN": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":true},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":true},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"CYL SLCT","action":"eis:cyl_slct","src":"CRG p147; IM 4-34","confirmed":true},
+        {"label":"ASSIST","action":"eis:assist","src":"CRG p147; CRG p10","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p147","confirmed":true,"note":"the p147 drawing sends ENGINE and BACK of this row back to the ENGINE row and page; the p149 table says top level: we follow the drawing"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true}
+      ],
+      "SYSTEM": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":true},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":true},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"RST FUEL","action":"eng:rst_fuel","src":"CRG p148; CRG p10","confirmed":true},
+        {"label":"GAL REM","action":"goto:GAL_REM","src":"CRG p148; CRG p10","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p147","confirmed":false,"why":"the CRG does not say where BACK goes from this row; like LEAN we return to the ENGINE row"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true}
+      ],
+      "GAL_REM": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":true},
+        {"label":"LEAN","action":"goto:LEAN","src":"CRG p147","confirmed":true},
+        {"label":"SYSTEM","action":"goto:SYSTEM","src":"CRG p147","confirmed":true},
+        {"label":"-10 GAL","action":"eng:gal:-10","src":"CRG p148; CRG p10","confirmed":true},
+        {"label":"-1 GAL","action":"eng:gal:-1","src":"CRG p148; CRG p10","confirmed":true},
+        {"label":"+1 GAL","action":"eng:gal:+1","src":"CRG p148; CRG p10","confirmed":true},
+        {"label":"+10 GAL","action":"eng:gal:+10","src":"CRG p148; CRG p10","confirmed":true},
+        {"label":"%v GAL","action":"eng:gal:full","src":"CRG p148; IM 2-16","confirmed":false,"value":{"id":"fuel.usable"},"why":"the CRG draws two preset keys (XX GAL) without saying which is which; we put full usable fuel first"},
+        {"label":"%v GAL","action":"eng:gal:tabs","src":"CRG p148; IM 7-41","confirmed":false,"value":{"id":"fuel.reduced_usable_per_tank","times":2},"why":"second preset key = usable fuel when both tanks are filled to the tabs; order not stated in the CRG"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true},
+        {"label":"BACK","action":"back","src":"CRG p148; CRG p1","confirmed":true,"note":"returns to the previous row (SYSTEM)"},
+        {"label":"","action":null,"src":"CRG p147","confirmed":true}
+      ],
+      "MAP": [
+        {"label":"TRAFFIC","action":"toggle:map_traffic","src":"CRG p149; CRG p150; CRG p76","confirmed":true,"needs":"tis"},
+        {"label":"PROFILE","action":"toggle:map_profile","src":"CRG p149; CRG p150; CRG p57","confirmed":true},
+        {"label":"TOPO","action":"toggle:map_topo","src":"CRG p149; CRG p150","confirmed":true},
+        {"label":"TERRAIN","action":"toggle:map_terrain","src":"CRG p149; CRG p150; CRG p83","confirmed":true},
+        {"label":"AIRWAYS","action":"cycle:map_airways","src":"CRG p149; CRG p150","confirmed":true,"cycle":{"states":["off","all","low","high"],"labels":["AIRWAYS","AIRWY ON","AIRWY LO","AIRWY HI"]},"note":"the p149 drawing prints AIRWAY HI; the p150 table spells AIRWY HI, which we use; the first state follows the map setup (p149)"},
+        {"label":"","action":null,"needs":"stormscope","if_installed":"STRMSCP","src":"CRG p149; CRG p150","confirmed":true},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"NEXRAD or PRECIP","src":"CRG p149; CRG p150","confirmed":true},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"XM LTNG or DL LTNG","src":"CRG p149; CRG p151","confirmed":true},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"METAR","src":"CRG p149; CRG p151","confirmed":true},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"LEGEND","src":"CRG p149; CRG p151","confirmed":true,"note":"LEGEND only serves the weather products, so it stays blank without datalink weather"},
+        {"label":"BACK","action":"back","src":"CRG p149; CRG p151","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true}
+      ],
+      "CHKLIST": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"CHECK","action":"chk:check","src":"CRG p149; CRG p104","confirmed":false,"label_alt":[{"when":"chk.item_checked","label":"UNCHECK","action":"chk:uncheck","src":"CRG p149; CRG p104","confirmed":true}],"why":"the p149 drawing has 11 boxes in this row; positions 6, 7, 10 and 11 are our reading of where the labels sit"},
+        {"label":"RETURN","action":"chk:return","src":"CRG p149; CRG p105","confirmed":false,"why":"position read from an 11-box drawing (see CHECK)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true},
+        {"label":"EXIT","action":"chk:exit","src":"CRG p149; CRG p105","confirmed":false,"why":"position read from an 11-box drawing (see CHECK)"},
+        {"label":"EMERGCY","action":"chk:emergency","src":"CRG p149; CRG p105","confirmed":false,"why":"position read from an 11-box drawing (see CHECK)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":true}
+      ],
+      "PAGE_BASIC": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "TRAFFIC_PAGE": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"OPERATE","action":"tis:operate","src":"CRG p76","confirmed":false,"needs":"tis","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"STANDBY","action":"tis:standby","src":"CRG p76","confirmed":false,"needs":"tis","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"TNA MUTE","action":"toggle:tis_tna_mute","src":"CRG p76","confirmed":false,"needs":"tis","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "TERRAIN_PAGE": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"VIEW","action":"goto:TERRAIN_VIEW","src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "TERRAIN_VIEW": [
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"360","action":"terrain:view:360","src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"ARC","action":"terrain:view:arc","src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"BACK","action":"back","src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p82","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "AIRPORT_INFO": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"needs":"datalink_weather","if_installed":"WX","src":"CRG p56","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"needs":"airport_directory","if_installed":"INFO-1","src":"CRG p91","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"needs":"charts","if_installed":"SHW CHRT","src":"CRG p90","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "USER_WPT": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"NEW","action":"user_wpt:new","src":"CRG p31","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"DELETE","action":"user_wpt:delete","src":"CRG p35","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"GO BACK","action":"page:go_back","src":"CRG p35","confirmed":false,"visible_when":"page.reached_from_map_pointer","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "TRIP_PLAN": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"AUTO","action":"trip:auto","src":"CRG p29","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"MANUAL","action":"trip:manual","src":"CRG p29","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"WPTS","action":"trip:wpts","src":"CRG p29","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"FPL","action":"trip:fpl","src":"CRG p29","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "SYSTEM_STATUS": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"LRU","action":"status:lru","src":"CRG p63","confirmed":false,"why":"the CRG names this key only inside a datalink procedure; we use it to step through the unit list of this page"},
+        {"label":"MFD1 DB","action":"toggle:status_db","src":"CRG p153","confirmed":false,"label_alt":[{"when":"status.db_pfd","label":"PFD1 DB","src":"CRG p153","confirmed":true}],"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "FPL_ACTIVE": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"LD WPT","action":"fpl:ld_wpt","src":"CRG p44","confirmed":false,"visible_when":"map.pointer_active","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"LD AIRWY","action":"fpl:ld_airway","src":"CRG p39","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"ACT LEG","action":"fpl:activate_leg","src":"CRG p25; CRG p47","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"needs":"charts","if_installed":"SHW CHRT","src":"CRG p90","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "FPL_CATALOG": [
+        {"label":"ENGINE","action":"goto:ENGINE","src":"CRG p147; CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"NEW","action":"fpl:new","src":"CRG p36","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"ACTIVE","action":"fpl:cat_activate","src":"CRG p24","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"EDIT","action":"fpl:cat_edit","src":"CRG p42","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"INVERT","action":"fpl:cat_invert","src":"CRG p43","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"COPY","action":"fpl:cat_copy","src":"CRG p44","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"DELETE","action":"fpl:cat_delete","src":"CRG p44","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"IMPORT","action":"fpl:import","src":"CRG p37","confirmed":false,"why":"our trainer has no data card in the bezel slot; the key shows a no-card message (closest logical behaviour)"},
+        {"label":"EXPORT","action":"fpl:export","src":"CRG p45","confirmed":false,"why":"our trainer has no data card in the bezel slot; the key shows a no-card message (closest logical behaviour)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"","action":null,"src":"CRG p149","confirmed":false,"why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"},
+        {"label":"CHKLIST","action":"goto:CHKLIST","src":"CRG p149; CRG p104","confirmed":false,"needs":"mfd_checklist","why":"page row not drawn in the CRG (softkey_levels.rules.page_rows)"}
+      ],
+      "POWER_UP": [
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"","action":null,"src":"CRG p153","confirmed":false,"why":"the power-up page shows only its acknowledge key"},
+        {"label":"OK","action":"powerup:ack","src":"CRG p153","confirmed":false,"why":"the CRG says the rightmost softkey acknowledges the power-up page but not its caption; OK is ours"}
+      ]
+    }
+  },
+  "pages": {
+    "mfd": {
+      "fms": {
+        "large": "next/previous page group",
+        "small": "next/previous page within the group",
+        "push": "show/remove the cursor on the page",
+        "src": "CRG p29; CRG p30; CRG p36; CRG p76; CRG p82",
+        "confirmed": true
+      },
+      "default_page": "nav_map",
+      "order": {
+        "does": "groups MAP, WPT, AUX, NRST, then the checklist page; pages in the order listed",
+        "src": "CRG p29; CRG p30; CRG p76; CRG p104",
+        "confirmed": false,
+        "why": "the CRG names the groups and pages but never lists their full order"
+      },
+      "groups": [
+        {
+          "id": "MAP",
+          "label": "MAP",
+          "src": "CRG p76; IM 2-18",
+          "confirmed": true,
+          "pages": [
+            {"id":"nav_map","label":"NAVIGATION MAP","softkeys":"top","src":"CRG p53; IM 2-18","confirmed":true},
+            {"id":"traffic_map","label":"TRAFFIC MAP","softkeys":"TRAFFIC_PAGE","src":"CRG p76; IM 2-18","confirmed":true,"needs":"tis"},
+            {"id":"terrain","label":"TERRAIN PROXIMITY","softkeys":"TERRAIN_PAGE","src":"CRG p82; IM 2-18","confirmed":true}
+          ]
+        },
+        {
+          "id": "WPT",
+          "label": "WPT",
+          "src": "CRG p30; CRG p35",
+          "confirmed": true,
+          "pages": [
+            {"id":"airport_info","label":"AIRPORT INFORMATION","softkeys":"AIRPORT_INFO","src":"CRG p56; CRG p90","confirmed":true},
+            {
+              "id": "int_info",
+              "label": "INTERSECTION INFORMATION",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p30",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            },
+            {
+              "id": "vor_info",
+              "label": "VOR INFORMATION",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p30",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            },
+            {"id":"user_wpt","label":"USER WPT INFORMATION","softkeys":"USER_WPT","src":"CRG p30; CRG p35","confirmed":true}
+          ]
+        },
+        {
+          "id": "AUX",
+          "label": "AUX",
+          "src": "CRG p29; CRG p30",
+          "confirmed": true,
+          "pages": [
+            {"id":"trip_planning","label":"TRIP PLANNING","softkeys":"TRIP_PLAN","src":"CRG p29","confirmed":true},
+            {"id":"utility","label":"UTILITY","softkeys":"PAGE_BASIC","src":"CRG p30","confirmed":true,"contents_confirmed":false,"why":"the CRG names the page; what it shows is our proposal"},
+            {"id":"gps_status","label":"GPS STATUS","softkeys":"PAGE_BASIC","src":"IM S3-34","confirmed":true},
+            {"id":"system_status","label":"SYSTEM STATUS","softkeys":"SYSTEM_STATUS","src":"IM 2-18; CRG p153","confirmed":true}
+          ]
+        },
+        {
+          "id": "NRST",
+          "label": "NRST",
+          "src": "CRG p17",
+          "confirmed": false,
+          "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal",
+          "pages": [
+            {
+              "id": "nrst_airports",
+              "label": "NEAREST AIRPORTS",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p17",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            },
+            {
+              "id": "nrst_int",
+              "label": "NEAREST INTERSECTIONS",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p17",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            },
+            {
+              "id": "nrst_vor",
+              "label": "NEAREST VOR",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p17",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            },
+            {
+              "id": "nrst_user",
+              "label": "NEAREST USER WAYPOINTS",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p17",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            },
+            {
+              "id": "nrst_freq",
+              "label": "NEAREST FREQUENCIES",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p17",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            },
+            {
+              "id": "nrst_airspace",
+              "label": "NEAREST AIRSPACES",
+              "softkeys": "PAGE_BASIC",
+              "src": "CRG p17",
+              "confirmed": false,
+              "why": "page not described in the CRG or IM text we have; the page and its contents are our proposal"
+            }
+          ]
+        }
+      ],
+      "checklist_page": {
+        "id": "checklist",
+        "label": "CHECKLIST",
+        "softkeys": "CHKLIST",
+        "src": "CRG p104; CRG p105",
+        "confirmed": true,
+        "needs": "mfd_checklist",
+        "in_large_fms_cycle": true,
+        "after_group": "NRST",
+        "fms": {"large":"move between the GROUP field, the CHECKLIST field and the items","small":"change the selection in the field","src":"CRG p104","confirmed":true},
+        "ent": "on GROUP or CHECKLIST: accept the choice; on an item: check it and select the next; at the end: GO TO NEXT CHECKLIST?, then ENT opens it",
+        "clr": "remove the check of the selected item",
+        "exit": "EXIT returns to the page shown before the checklist",
+        "src_keys": "CRG p104; CRG p105",
+        "after_group_confirmed": false,
+        "after_group_why": "the CRG says the large FMS knob reaches the checklist page but not where it sits in the cycle"
+      },
+      "fpl_key": {
+        "pages": [
+          {"id":"fpl_active","label":"ACTIVE FLIGHT PLAN","softkeys":"FPL_ACTIVE","src":"CRG p25; CRG p36","confirmed":true},
+          {"id":"fpl_catalog","label":"FLIGHT PLAN CATALOG","softkeys":"FPL_CATALOG","src":"CRG p24; CRG p36","confirmed":true}
+        ],
+        "switch": "small FMS knob moves between the two pages",
+        "cursor": "push FMS to show the cursor on the MFD",
+        "src": "CRG p24; CRG p36",
+        "confirmed": true,
+        "second_press": "FPL again returns to the page shown before",
+        "second_press_confirmed": false,
+        "second_press_why": "not stated in the CRG"
+      },
+      "proc_key": {"does":"opens the procedures box on the MFD (same items as on the PFD)","src":"CRG p47","confirmed":true},
+      "auto_tune": {"does":"on an information page, the FMS knobs highlight a frequency and ENT loads it into the standby field","src":"CRG p17","confirmed":true},
+      "power_up": {"id":"power_up","label":"POWER-UP","softkeys":"POWER_UP","src":"CRG p153","confirmed":true,"ack":"ENT or the rightmost softkey"},
+      "eis": {
+        "pages": ["ENGINE","LEAN","SYSTEM"],
+        "default": "ENGINE",
+        "src": "CRG p7; CRG p10; IM 7-29",
+        "confirmed": true,
+        "gal_rem": {"step_keys":[-10,-1,1,10],"min":0,"max":{"id":"fuel.usable"},"src":"CRG p10; CRG p148","confirmed":true},
+        "rst_fuel": {
+          "used": 0,
+          "remaining": {"id":"fuel.usable"},
+          "src": "CRG p10; CRG p148",
+          "confirmed": false,
+          "why": "the p10 text says both values go to zero, the p148 table says the remaining value goes to full; we use full remaining and zero used"
+        },
+        "cyl_slct": {"returns_to_auto":true,"src":"IM 4-34","confirmed":true},
+        "key_name_note": "IM 7-39 calls the reset key RST USED (older software); the CRG name RST FUEL is used"
+      },
+      "excluded": [
+        {"what":"weather datalink pages and their keys","why":"datalink weather not installed (decision 24)"},
+        {"what":"lightning detector page","why":"not installed (decision 24)"},
+        {"what":"satellite audio page","why":"not installed"},
+        {"what":"charts and airport directory views","why":"not installed"}
+      ]
+    }
+  },
+  "windows": {
+    "rules": {
+      "one_lower_right": {
+        "does": "only one of the PFD windows (Direct-to, FPL, PROC, NRST, TMR/REF, Alerts) is shown at a time; opening one closes the other",
+        "src": "CRG p17; CRG p23",
+        "confirmed": false,
+        "why": "the CRG never shows two of them together; one at a time is our rule"
+      },
+      "unusual_attitude": {
+        "does": "the PFD removes the inset, windows and other items while the attitude is unusual and disables their keys",
+        "pitch_up_deg": 30,
+        "pitch_down_deg": -20,
+        "bank_deg": 65,
+        "p_id": "av.ua_limits_deg",
+        "src": "CRG p110 (declutter); limits: game value",
+        "confirmed": false,
+        "why": "the CRG states the declutter but the limits are our proposal"
+      },
+      "knob_boxes": {"does":"the selected heading and course boxes beside the HSI disappear a few seconds after the knob stops","seconds":3,"p_id":"av.knob_box_s","src":"IM 7-18","confirmed":true}
+    },
+    "pfd": {
+      "dto": {
+        "confirmed": true,
+        "title": "DIRECT-TO",
+        "open": ["fms.direct_to"],
+        "src": "CRG p23; CRG p24",
+        "fields": [
+          {"id":"ident","does":"waypoint identifier (or pick from FPL/NRST/RECENT/USER lists)"},
+          {"id":"activate","does":"ACTIVATE? prompt"},
+          {"id":"alt","does":"optional altitude to reach at the waypoint"},
+          {"id":"msl_agl","does":"MSL or AGL for that altitude; only when the waypoint is an airport"},
+          {"id":"offset","does":"distance before the waypoint at which to reach the altitude"},
+          {"id":"crs","does":"optional course to fly to the waypoint"}
+        ],
+        "fms": {"large":"move the cursor to the next/previous field","small":"change the selected field (letters or digits)","push":"not needed: the cursor starts in the window"},
+        "ent": "accept the field and move on; on ACTIVATE? start the direct-to and close the window",
+        "clr": "close the window without changes",
+        "menu": "pfd_dto",
+        "close": ["ENT on ACTIVATE?","CLR","Direct-to key again"],
+        "close_confirmed": false,
+        "close_why": "the CRG states only activation; closing with CLR or a second press is our closest logical behaviour"
+      },
+      "fpl": {
+        "confirmed": true,
+        "title": "ACTIVE FLIGHT PLAN",
+        "open": ["fms.fpl"],
+        "src": "CRG p25; CRG p26; CRG p36; CRG p41",
+        "fields": [{"id":"rows","does":"one row per leg: waypoint, desired track, distance, altitude"},{"id":"alt","does":"altitude of a waypoint (VNAV)"}],
+        "fms": {
+          "large": "move the cursor between rows",
+          "small": "clockwise: empty waypoint info box to insert above the cursor; counter-clockwise: the same box with a pick list (FPL, NRST, RECENT, USER, AIRWAY)",
+          "push": "on the PFD the cursor is already shown (the push is needed only on the MFD)"
+        },
+        "ent": "in the info box: insert the waypoint above the cursor; on an altitude: make it a designated (VNAV) altitude",
+        "clr": "on a waypoint: ask to remove it; on a designated altitude: remove the designation",
+        "menu": "pfd_fpl",
+        "close": ["FPL key again"],
+        "fields_confirmed": false,
+        "fields_why": "the CRG does not list the columns of the window; ours",
+        "close_confirmed": false,
+        "close_why": "closing with a second FPL press is our closest logical behaviour"
+      },
+      "proc": {
+        "confirmed": true,
+        "title": "PROCEDURES",
+        "open": ["fms.proc"],
+        "src": "CRG p47; CRG p48; CRG p49; CRG p50",
+        "items": ["SELECT APPROACH","SELECT ARRIVAL","SELECT DEPARTURE","ACTIVATE APPROACH","ACTIVATE VECTOR-TO-FINAL","ACTIVATE MISSED APPROACH"],
+        "approach_steps": ["airport","approach","transition (VECTORS for vectors to final)","MINIMUMS: OFF / BARO / TEMP COMP","minimum altitude","temperature (TEMP COMP only)","LOAD? or ACTIVATE?"],
+        "fms": {"large":"move between items or fields","small":"open the list of the field / change the value","push":"cursor on/off"},
+        "ent": "accept the item or the field; on LOAD? load the procedure into the flight plan, on ACTIVATE? load it and fly it",
+        "clr": "close the box without changes",
+        "close": ["PROC key again","CLR","after LOAD?/ACTIVATE?"],
+        "missed_approach_also": "the GA switch activates the missed approach",
+        "nav_auto_tune": "loading or activating an approach puts its NAV frequency in the active or standby NAV field, depending on the CDI source (CRG p17)",
+        "close_confirmed": false,
+        "close_why": "closing with CLR or a second PROC press is our closest logical behaviour"
+      },
+      "nrst": {
+        "confirmed": true,
+        "title": "NEAREST AIRPORTS",
+        "open": ["pfd softkey NRST"],
+        "src": "CRG p17",
+        "fields": [{"id":"rows","does":"nearest airports: identifier, bearing, distance and their frequencies"}],
+        "fields_confirmed": false,
+        "fields_why": "the CRG does not list the columns; ours",
+        "fms": {"large":"move the highlight between frequencies","small":"move the highlight between frequencies","push":"not needed: the highlight starts in the window"},
+        "ent": "on a frequency: put it in the active COM's standby (the transfer key then swaps it in)",
+        "clr": "close the window",
+        "close": ["NRST softkey again","CLR"],
+        "close_confirmed": false,
+        "close_why": "the CRG gives the ENT behaviour; the closing keys are our closest logical behaviour"
+      },
+      "tmr": {
+        "confirmed": true,
+        "title": "TIMER/REFERENCES",
+        "open": ["pfd softkey TMR/REF"],
+        "src": "CRG p2; CRG p3",
+        "fields": [
+          {"id":"timer","does":"hh:mm:ss start value"},
+          {"id":"dir","does":"UP or DN"},
+          {"id":"run","does":"START? / STOP? / RESET?"},
+          {"id":"refs","does":"Glide, Vr, Vx, Vy values and ON/OFF each"},
+          {"id":"minimums","does":"OFF / BARO / TEMP COMP"},
+          {"id":"min_alt","does":"minimum altitude"},
+          {"id":"min_temp","does":"temperature for TEMP COMP"}
+        ],
+        "fms": {"large":"move between fields","small":"change the value","push":"not needed: the cursor starts in the window"},
+        "ent": "accept the value; on START?/STOP?/RESET? run that command",
+        "clr": "close the window",
+        "menu": "pfd_tmr",
+        "close": ["CLR","TMR/REF softkey again"]
+      },
+      "alerts": {
+        "confirmed": true,
+        "title": "ALERTS",
+        "open": ["pfd softkey ALERTS"],
+        "src": "CRG p146; IM 3-36",
+        "fields": [{"id":"list","does":"the current alert messages, newest first"}],
+        "fms": {"large":"scroll the list","small":"scroll the list","push":"cursor on/off"},
+        "ent": "nothing",
+        "clr": "nothing",
+        "close": ["ALERTS softkey again"],
+        "fms_confirmed": false,
+        "fms_why": "the list order, scrolling it with the FMS knob and the closing key are our closest logical behaviour"
+      },
+      "dme_info": {
+        "confirmed": true,
+        "title": "DME",
+        "open": ["pfd softkey PFD > DME"],
+        "src": "CRG p143; CRG p144",
+        "fields": [{"id":"info","does":"DME source, frequency and distance"}],
+        "fms": null,
+        "ent": null,
+        "clr": null,
+        "close": ["DME softkey of the PFD row again"]
+      },
+      "dme_tune": {
+        "confirmed": true,
+        "title": "DME TUNING",
+        "open": ["pfd softkey DME"],
+        "src": "CRG p15",
+        "fields": [{"id":"dme_source","does":"which NAV radio tunes the DME: NAV1 or NAV2"}],
+        "fms": {"large":"place the cursor on the DME source field","small":"choose the NAV radio","push":"not needed"},
+        "ent": "accept the choice",
+        "clr": "close the window",
+        "close": ["DME softkey again","CLR"],
+        "close_confirmed": false,
+        "close_why": "closing keys are our closest logical behaviour; ADF fields are absent (no ADF)"
+      }
+    },
+    "mfd": {
+      "dto": {
+        "confirmed": true,
+        "title": "DIRECT-TO",
+        "open": ["mfd.direct_to"],
+        "src": "CRG p23",
+        "fields": [
+          {"id":"ident","does":"waypoint identifier"},
+          {"id":"activate","does":"ACTIVATE? prompt"},
+          {"id":"vnav_alt","does":"optional VNAV altitude"},
+          {"id":"msl_agl","does":"MSL or AGL"},
+          {"id":"vnv_offset","does":"distance before the waypoint to reach the altitude"},
+          {"id":"course","does":"optional course"}
+        ],
+        "fms": {"large":"move between fields","small":"change the field","push":"cursor on/off"},
+        "ent": "accept the field; on ACTIVATE? start the direct-to",
+        "clr": "close without changes",
+        "menu": "mfd_dto",
+        "close": ["ENT on ACTIVATE?","CLR"],
+        "close_confirmed": false,
+        "close_why": "closing with CLR is our closest logical behaviour"
+      },
+      "proc": {"confirmed":true,"title":"PROCEDURES","open":["mfd.proc"],"src":"CRG p47","same_as":"pfd.proc"}
+    }
+  },
+  "menus": {
+    "rules": {
+      "no_menu": {
+        "does": "where a page or window has no menu, MENU shows a box saying there are no options",
+        "src": "CRG p24",
+        "confirmed": false,
+        "why": "the CRG gives the menus of these contexts only; the empty-menu box is our closest logical behaviour"
+      },
+      "fms": {"does":"large FMS moves the highlight, ENT runs the item, CLR or MENU again closes the menu","src":"CRG p24; CRG p25","confirmed":true}
+    },
+    "pfd_fpl": {
+      "context": "PFD with the flight plan window open",
+      "items": [
+        {"label":"Activate Leg","action":"fpl:activate_leg","src":"CRG p25","confirmed":true},
+        {"label":"Hold At Waypoint","action":"fpl:hold_wpt","src":"CRG p39","confirmed":true},
+        {"label":"Hold At Present Position","action":"fpl:hold_ppos","src":"CRG p40","confirmed":true},
+        {"label":"Load Airway","action":"fpl:ld_airway","src":"CRG p39","confirmed":true},
+        {"label":"Invert Flight Plan","action":"fpl:invert","src":"CRG p41","confirmed":true},
+        {"label":"Store Flight Plan","action":"fpl:store","src":"CRG p42","confirmed":true},
+        {"label":"Delete Flight Plan","action":"fpl:delete","src":"CRG p25","confirmed":true}
+      ],
+      "order_confirmed": false,
+      "order_why": "the CRG names the items but not their order"
+    },
+    "pfd_dto": {"context":"PFD with the Direct-to window open","items":[{"label":"Cancel Direct-To NAV","action":"dto:cancel","src":"CRG p24; CRG p41","confirmed":true}]},
+    "pfd_tmr": {
+      "context": "PFD with the timer/references window open",
+      "items": [{"label":"All References On","action":"refs:all_on","src":"CRG p2","confirmed":true},{"label":"All References Off","action":"refs:all_off","src":"CRG p2","confirmed":true}],
+      "wording_note": "item names are ours"
+    },
+    "mfd_dto": {"context":"MFD with the Direct-to window open","items":[{"label":"Cancel Direct-To NAV","action":"dto:cancel","src":"CRG p24","confirmed":true}]},
+    "mfd_nav_map": {"context":"MFD navigation map page","items":[{"label":"Map Setup","action":"menu:map_setup","src":"CRG p53; CRG p55; CRG p57","confirmed":true}]},
+    "mfd_map_setup": {
+      "context": "map setup (subset chosen for our trainer)",
+      "items": [
+        {"label":"Orientation: North up","action":"map:orient:north_up","src":"CRG p81","confirmed":false,"why":"the CRG names only the heading-up orientation; the other choices are our proposal"},
+        {"label":"Orientation: Track up","action":"map:orient:trk_up","src":"CRG p81","confirmed":false,"why":"see North up"},
+        {"label":"Orientation: DTK up","action":"map:orient:dtk_up","src":"CRG p81","confirmed":false,"why":"see North up"},
+        {"label":"Orientation: Heading up","action":"map:orient:hdg_up","src":"CRG p81","confirmed":true},
+        {"label":"Topo data","action":"map:setup:topo","src":"CRG p150","confirmed":false,"why":"a setup line for the same state as the TOPO key is our proposal"},
+        {"label":"Terrain data","action":"map:setup:terrain","src":"CRG p150","confirmed":false,"why":"a setup line for the same state as the TERRAIN key is our proposal"},
+        {"label":"Traffic","action":"map:setup:traffic","src":"CRG p53","confirmed":true,"needs":"tis"},
+        {"label":"Restore defaults","action":"map:setup:defaults","src":"CRG p53","confirmed":false,"why":"our proposal"}
+      ],
+      "groups_note": "the real setup page has groups (map, weather, traffic, profile...); weather is left out (not installed)"
+    },
+    "mfd_fpl_active": {
+      "context": "MFD active flight plan page",
+      "items": [
+        {"label":"Activate Leg","action":"fpl:activate_leg","src":"CRG p25","confirmed":true},
+        {"label":"Hold At Waypoint","action":"fpl:hold_wpt","src":"CRG p39","confirmed":true},
+        {"label":"Hold At Present Position","action":"fpl:hold_ppos","src":"CRG p40","confirmed":true},
+        {"label":"Load Airway","action":"fpl:ld_airway","src":"CRG p39","confirmed":true},
+        {"label":"Invert Flight Plan","action":"fpl:invert","src":"CRG p41","confirmed":true},
+        {"label":"Store Flight Plan","action":"fpl:store","src":"CRG p42","confirmed":true},
+        {"label":"Temperature Compensation","action":"fpl:temp_comp","src":"CRG p51","confirmed":true},
+        {"label":"Delete Flight Plan","action":"fpl:delete","src":"CRG p25","confirmed":true}
+      ],
+      "order_confirmed": false,
+      "order_why": "the CRG names the items but not their order"
+    },
+    "mfd_fpl_catalog": {"context":"MFD flight plan catalog page","items":[{"label":"Create New Flight Plan","action":"fpl:new","src":"CRG p36","confirmed":true}]},
+    "mfd_trip": {"context":"MFD trip planning page","items":[{"label":"Set WPT to Present Position","action":"trip:set_wpt_ppos","src":"CRG p29","confirmed":true}]},
+    "mfd_checklist": {
+      "context": "MFD checklist page",
+      "items": [
+        {"label":"Uncheck All Items","action":"chk:uncheck_all","src":"CRG p104","confirmed":false,"why":"the sources give no checklist menu; our proposal"},
+        {"label":"Reset All Checklists","action":"chk:reset_all","src":"CRG p104","confirmed":false,"why":"the sources give no checklist menu; our proposal"}
+      ]
+    }
+  },
+  "map": {
+    "ranges_nm": {
+      "value": [0.25,0.5,0.75,1,1.5,2.5,4,5,7.5,10,15,25,40,50,75,100,150,250],
+      "p_id": "av.map_ranges_nm",
+      "src": "game value (range knob: CRG p76)",
+      "confirmed": false,
+      "why": "the CRG shows no range list; this ladder is our proposal"
+    },
+    "default_range_nm": {"mfd":10,"inset":5,"p_id":"av.map_default_range_nm","src":"game value (range knob: CRG p76)","confirmed":false,"why":"our proposal"},
+    "traffic_rings_nm": {
+      "value": [2,6],
+      "src": "CRG p77",
+      "confirmed": true,
+      "note": "the CRG names a traffic page range with a 2 nm inner and 6 nm outer ring (in the TAS self-test steps); the rings at other ranges are our rule"
+    },
+    "joystick": {
+      "turn": "clockwise = larger area (longer range), counter-clockwise = smaller",
+      "push": "map pointer on (pan); push again: pointer off",
+      "move": "moves the map pointer",
+      "src": "CRG p44; CRG p76; CRG p82",
+      "confirmed": true,
+      "pfd": "the PFD joystick does the same for the inset map",
+      "pfd_confirmed": false,
+      "pfd_why": "the CRG text covers the MFD maps; the same handling on the PFD inset is our closest logical behaviour",
+      "edge_pan": "the map pans when the pointer reaches the edge; pointer off puts the map back on the aircraft",
+      "edge_pan_confirmed": false,
+      "edge_pan_why": "not stated in the CRG; our rule"
+    },
+    "declutter": {
+      "src": "CRG p141; CRG p151; CRG p89",
+      "confirmed": true,
+      "levels": [
+        {"level":0,"label":"DCLTR","removes":"nothing"},
+        {"level":1,"label":"DCLTR-1","removes":"land data (roads, cities, rivers, borders)"},
+        {"level":2,"label":"DCLTR-2","removes":"land data and special use airspace"},
+        {"level":3,"label":"DCLTR-3","removes":"all but the active flight plan (runway layout of an airport in view stays)"}
+      ]
+    },
+    "orientation": {"options":["north_up","trk_up","dtk_up","hdg_up"],"default":"hdg_up","src":"CRG p81","confirmed":false,"why":"the CRG names heading-up; the list and the default are our proposal"},
+    "terrain_colours": {
+      "src": "CRG p82",
+      "confirmed": true,
+      "bands": [
+        {"colour":"red","when":"terrain above, or within 100 ft below, the aircraft","ft":100},
+        {"colour":"yellow","when":"terrain between 100 ft and 1000 ft below the aircraft","ft":1000},
+        {"colour":"black","when":"terrain more than 1000 ft below"}
+      ],
+      "p_id": "av.terrain_bands_ft",
+      "arc_view_deg": 120
+    }
+  },
+  "timer_refs": {
+    "src": "CRG p2; CRG p3",
+    "confirmed": true,
+    "timer": {
+      "format": "hh:mm:ss",
+      "directions": ["UP","DN"],
+      "commands": ["START?","STOP?","RESET?"],
+      "down_past_zero": "a down count that reaches zero goes on counting up",
+      "expired_message": "TIMER EXPIRD",
+      "src": "CRG p2; CRG p135",
+      "confirmed": true
+    },
+    "refs": [
+      {"id":"glide","label":"Glide","speed":"spd.best_glide","default_on":false},
+      {"id":"vr","label":"Vr","speed":"spd.rotate","default_on":false},
+      {"id":"vx","label":"Vx","speed":"spd.vx_sl","default_on":false},
+      {"id":"vy","label":"Vy","speed":"spd.vy_sl","default_on":false}
+    ],
+    "refs_rules": {
+      "step_kt": 1,
+      "changed_mark": "*",
+      "each_on_off": true,
+      "src": "CRG p2",
+      "confirmed": true,
+      "default_on_confirmed": false,
+      "default_on_why": "the CRG does not say whether the bugs start on or off; off is our choice"
+    },
+    "minimums": {
+      "modes": ["OFF","BARO","TEMP COMP"],
+      "default": "OFF",
+      "alt_ft": {"min":0,"max":16000},
+      "temp_c": {"min":-59,"max":59},
+      "aural": "minimums voice when the altitude reaches the minimum",
+      "src": "CRG p2; CRG p3; CRG p122",
+      "confirmed": true,
+      "p_id": "av.minimums_limits"
+    }
+  },
+  "xpdr": {
+    "modes": [
+      {"id":"STBY","replies":"none","src":"CRG p146","confirmed":true},
+      {"id":"ON","replies":"code only (Mode A)","src":"CRG p146","confirmed":true},
+      {"id":"ALT","replies":"code and pressure altitude (Mode A and C)","src":"CRG p146","confirmed":true},
+      {"id":"GND","replies":"no Mode A/C replies; Mode S squitter and addressed replies only","src":"CRG p146","confirmed":true}
+    ],
+    "vfr_code": {"value":"1200","src":"CRG p15","confirmed":true,"second_press":"restores the previous code"},
+    "ident_s": {"value":18,"p_id":"av.xpdr_ident_s","src":"CRG p146","confirmed":true},
+    "code": {
+      "digits": "0-7",
+      "length": 4,
+      "active_after": "the fourth digit",
+      "src": "CRG p15",
+      "confirmed": true,
+      "fms_entry": {
+        "small": "changes the first two digits",
+        "large": "moves to the last two digits",
+        "ent": "makes the code active at once",
+        "auto_commit_s": 10,
+        "p_id": "av.xpdr_fms_commit_s",
+        "src": "CRG p16",
+        "confirmed": true
+      },
+      "back_keeps_old_code": true,
+      "back_confirmed": false,
+      "back_why": "the CRG does not say what an unfinished entry does when BACK is pressed; we keep the old code"
+    },
+    "reply": {"indicator":"R","when":"the transponder is replying","src":"CRG p146","confirmed":false,"why":"the reply sign is our closest logical behaviour"},
+    "auto_mode": {
+      "does": "in GND the transponder goes to ALT after lift-off and back to GND after landing",
+      "src": "CRG p146",
+      "confirmed": false,
+      "why": "automatic air/ground switching is not stated in our sources; our proposal"
+    },
+    "initial": {"mode":"GND","code":"1200","src":"game value (VFR code: CRG p15)","confirmed":false,"why":"start state of our game"}
+  },
+  "av_nav": {
+    "cdi_fs_enr_nm": {"value":2,"unit":"nm","p_id":"av.cdi_fs_enr_nm","src":"game value (CRG p1 for the indication itself)","confirmed":false,"why":"not stated in our sources; a common value used as our game value"},
+    "cdi_fs_term_nm": {"value":1,"unit":"nm","p_id":"av.cdi_fs_term_nm","src":"game value (CRG p1 for the indication itself)","confirmed":false,"why":"not stated in our sources; a common value used as our game value"},
+    "cdi_fs_apr_nm": {"value":0.3,"unit":"nm","p_id":"av.cdi_fs_apr_nm","src":"game value (CRG p1 for the indication itself)","confirmed":false,"why":"not stated in our sources; a common value used as our game value"},
+    "vor_dev_deg_per_dot": {
+      "value": 5,
+      "unit": "deg/dot",
+      "p_id": "av.vor_dev_deg_per_dot",
+      "src": "game value (CRG p1 for the indication itself)",
+      "confirmed": false,
+      "why": "not stated in our sources; a common value used as our game value"
+    },
+    "loc_dev_deg_full": {
+      "value": 2.5,
+      "unit": "deg",
+      "p_id": "av.loc_dev_deg_full",
+      "src": "game value (CRG p1 for the indication itself)",
+      "confirmed": false,
+      "why": "not stated in our sources; a common value used as our game value"
+    },
+    "gs_dev_deg_full": {
+      "value": 0.7,
+      "unit": "deg",
+      "p_id": "av.gs_dev_deg_full",
+      "src": "game value (CRG p1 for the indication itself)",
+      "confirmed": false,
+      "why": "not stated in our sources; a common value used as our game value"
+    },
+    "marker_cone_deg": {
+      "value": 40,
+      "unit": "deg",
+      "p_id": "av.marker_cone_deg",
+      "src": "game value (CRG p1 for the indication itself)",
+      "confirmed": false,
+      "why": "not stated in our sources; a common value used as our game value"
+    },
+    "vor_range_nm": {"value":40,"unit":"nm","p_id":"av.vor_range_nm","src":"game value (CRG p1 for the indication itself)","confirmed":false,"why":"game value for our fictional world"},
+    "ils_range_nm": {"value":18,"unit":"nm","p_id":"av.ils_range_nm","src":"game value (CRG p1 for the indication itself)","confirmed":false,"why":"game value for our fictional world"},
+    "turn_anticipation_nm": {
+      "value": 0.5,
+      "unit": "nm",
+      "p_id": "av.turn_anticipation_nm",
+      "src": "IM S3-36",
+      "confirmed": true,
+      "note": "GPS roll steering starts the turn about this far before the waypoint (more with groundspeed and a larger heading change) and sequences to the next leg near the middle of the turn"
+    },
+    "cdi_dots": {
+      "value": 2,
+      "unit": "dots each side",
+      "p_id": "av.cdi_dots",
+      "src": "game value (CRG p1 for the indication itself)",
+      "confirmed": false,
+      "why": "not stated in our sources; a common value used as our game value"
+    },
+    "auto_cdi_capture": {
+      "does": "an ILS approach active in the flight plan, with ILS CDI capture on AUTO: at final course capture the system tunes the LOC, sets the course and moves the CDI from GPS to NAV1",
+      "src": "IM 4-44; IM S3-38; IM S3-39",
+      "confirmed": true,
+      "trigger": "inbound on the final course with the LOC deviation inside full scale",
+      "trigger_confirmed": false,
+      "trigger_why": "the IM says the change happens at final course capture but gives no distance or deviation; our rule"
+    }
+  },
+  "routes": {
+    "src": "contract Phase 3b; decision 26",
+    "confirmed": true,
+    "forward_prefixes": ["fms.","pfd.","mfd.","radio.","audio.","ap.","xpdr."],
+    "forward_keys": ["nav.baro","nav.crs","disp.backup"],
+    "not_forwarded": ["elt.","cb.","nav.sb_baro","nav.gi275_baro"],
+    "pfd_bezel": {
+      "keys": [
+        "fms.outer",
+        "fms.inner",
+        "fms.joystick",
+        "fms.direct_to",
+        "fms.menu",
+        "fms.fpl",
+        "fms.proc",
+        "fms.clr",
+        "fms.ent",
+        "pfd.softkey_1",
+        "pfd.softkey_2",
+        "pfd.softkey_3",
+        "pfd.softkey_4",
+        "pfd.softkey_5",
+        "pfd.softkey_6",
+        "pfd.softkey_7",
+        "pfd.softkey_8",
+        "pfd.softkey_9",
+        "pfd.softkey_10",
+        "pfd.softkey_11",
+        "pfd.softkey_12"
+      ],
+      "knobs": {"hdg":"ap.hdg_bug","alt":"ap.alt_sel","baro":"nav.baro","crs":"nav.crs"},
+      "note": "the FMS, joystick and keys of the PFD bezel act on the PFD windows and the inset map"
+    },
+    "mfd_bezel_planned": {
+      "keys": [
+        "mfd.fms_outer",
+        "mfd.fms_inner",
+        "mfd.joystick",
+        "mfd.direct_to",
+        "mfd.menu",
+        "mfd.fpl",
+        "mfd.proc",
+        "mfd.clr",
+        "mfd.ent",
+        "mfd.softkey_1",
+        "mfd.softkey_2",
+        "mfd.softkey_3",
+        "mfd.softkey_4",
+        "mfd.softkey_5",
+        "mfd.softkey_6",
+        "mfd.softkey_7",
+        "mfd.softkey_8",
+        "mfd.softkey_9",
+        "mfd.softkey_10",
+        "mfd.softkey_11",
+        "mfd.softkey_12"
+      ],
+      "shared_knobs": {
+        "nav_vol": "radio.nav_vol",
+        "nav_swap": "radio.nav_swap",
+        "nav_outer": "radio.nav_outer",
+        "nav_inner": "radio.nav_inner",
+        "com_vol": "radio.com_vol",
+        "com_swap": "radio.com_swap",
+        "com_outer": "radio.com_outer",
+        "com_inner": "radio.com_inner",
+        "baro": "nav.baro",
+        "crs": "nav.crs",
+        "hdg": "ap.hdg_bug",
+        "alt": "ap.alt_sel"
+      },
+      "note": "the MFD bezel is the same as the PFD bezel (IM 7-15, decision 26): its radio, BARO/CRS, HDG and ALT knobs drive the same state keys as the PFD ones; its FMS, joystick, keys and softkeys act on the MFD pages",
+      "src": "IM 7-15; decision 26; contract Phase 3b",
+      "confirmed": true
+    },
+    "push_rule": {"does":"a knob with a push (positions.push) receives sys.press(stateKey); the joystick also receives sys.move(stateKey,[dx,dy]) for the pointer","src":"contract Phase 3b","confirmed":true}
+  }
+}

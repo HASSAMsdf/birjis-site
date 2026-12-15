@@ -1,0 +1,334 @@
+{
+  "notice": "بيانات لعبة خيالية، ليست بيانات ملاحة",
+  "about": "عالم الملاحة الخيالي لقمرة سيسنا 172 الحيّة ولعبة الطيران (القرار ق11 وق29 في docs/flight-decisions.md). كل رمز وتردد وإحداثي وإجراء هنا مخترع للعبة: لا مطار حقيقي ولا محطة حقيقية ولا إجراء حقيقي. تقرأه sim/nav.js وعالم المرحلة 5.",
+  "magvar_deg": 0,
+  "origin_note": "World frame in metres: x east, z south, y up; headings clockwise from north (true = magnetic, magvar 0). Origin x = z = 0 is the reference point of the home airport XSDR. The avionics show latitude/longitude from a fictional origin N00°00.00' E000°00.00' at x = z = 0, with 1 nm = 1852 m = 1 minute of arc on both axes (flat world): lat = -z / 1852 minutes, lon = x / 1852 minutes. Altitudes and elevations in feet MSL.",
+  "units": {"pos": "m [x, z]", "elev_ft": "ft MSL", "hdg": "deg true", "len_ft": "ft", "width_m": "m", "mhz": "MHz", "range_nm": "nm"},
+  "airports": [
+    {
+      "ident": "XSDR",
+      "name_ar": "مطار السدرة التدريبي",
+      "name_en": "SIDRA TRAINING",
+      "city_en": "SIDRA",
+      "pos": [0, 0],
+      "elev_ft": 600,
+      "towered": true,
+      "tpa_ft": 1600,
+      "fuel": "100LL",
+      "runways": [
+        {
+          "id": "09/27",
+          "ids": ["09", "27"],
+          "hdg": 90,
+          "len_ft": 5000,
+          "wid_ft": 75,
+          "width_m": 22.9,
+          "thr": [-762, 0],
+          "a": [-762, 0],
+          "b": [762, 0],
+          "surface": "ASPH",
+          "ends": [
+            {"id": "09", "hdg": 90, "thr": [-762, 0], "elev_ft": 600, "traffic": "L"},
+            {"id": "27", "hdg": 270, "thr": [762, 0], "elev_ft": 600, "traffic": "L"}
+          ]
+        }
+      ],
+      "freqs": [
+        {"type": "ATIS", "mhz": 120.15, "name_en": "SIDRA ATIS", "name_ar": "معلومات مطار السدرة"},
+        {"type": "GND", "mhz": 121.85, "name_en": "SIDRA GROUND", "name_ar": "أرضية السدرة"},
+        {"type": "TWR", "mhz": 118.5, "name_en": "SIDRA TOWER", "name_ar": "برج السدرة"},
+        {"type": "APP", "mhz": 125.35, "name_en": "SIDRA APPROACH", "name_ar": "اقتراب السدرة"}
+      ],
+      "taxiways": [
+        {"id": "A", "points": [[-762, 120], [762, 120]], "width_m": 10.7},
+        {"id": "A1", "points": [[-762, 120], [-762, 0]], "width_m": 10.7},
+        {"id": "A2", "points": [[0, 160], [0, 120], [0, 0]], "width_m": 10.7},
+        {"id": "A3", "points": [[762, 120], [762, 0]], "width_m": 10.7}
+      ],
+      "ramps": [
+        {"id": "MAIN", "points": [[-150, 160], [150, 160], [150, 260], [-150, 260]]}
+      ],
+      "hold_short": [
+        {"rwy": "09", "twy": "A1", "pos": [-762, 61]},
+        {"rwy": "27", "twy": "A3", "pos": [762, 61]},
+        {"rwy": "09/27", "twy": "A2", "pos": [0, 61]}
+      ],
+      "parking": [
+        {"id": "P1", "pos": [-60, 215], "hdg": 360},
+        {"id": "P2", "pos": [-20, 215], "hdg": 360},
+        {"id": "P3", "pos": [20, 215], "hdg": 360}
+      ],
+      "ramp_spot": {"pos": [-60, 215], "hdg": 360},
+      "flat_r_m": 1400,
+      "procedures": {
+        "approaches": [
+          {
+            "name": "ILS 27",
+            "type": "ILS",
+            "rwy": "27",
+            "nav": "IXSD",
+            "final_crs": 270,
+            "faf": "XRIMA",
+            "map": "RW27",
+            "minimums": "DA",
+            "minimums_ft": 800,
+            "transitions": [
+              {"name": "XDR", "legs": [{"fix": "XDR", "type": "IF", "alt_ft": 3000, "alt_rule": "ABOVE"}]},
+              {"name": "XNAJM", "legs": [{"fix": "XNAJM", "type": "IF", "alt_ft": 3000, "alt_rule": "ABOVE"}]},
+              {"name": "VECTORS", "vtf": true, "legs": []}
+            ],
+            "legs": [
+              {"fix": "XKAMR", "type": "IF", "alt_ft": 2300, "alt_rule": "ABOVE"},
+              {"fix": "XRIMA", "type": "CF", "crs": 270, "alt_ft": 2300, "alt_rule": "AT"},
+              {"fix": "RW27", "type": "CF", "crs": 270, "alt_ft": 650, "alt_rule": "AT"}
+            ],
+            "missed": [
+              {"fix": "XSAMA", "type": "CF", "crs": 270, "alt_ft": 3000, "alt_rule": "ABOVE"}
+            ],
+            "hold": {"fix": "XSAMA", "inbound_crs": 270, "turn": "R", "leg_min": 1, "alt_ft": 3000}
+          },
+          {
+            "name": "RNAV GPS 09",
+            "type": "RNAV",
+            "rwy": "09",
+            "final_crs": 90,
+            "faf": "XSAMA",
+            "map": "RW09",
+            "minimums": "DA",
+            "minimums_ft": 850,
+            "gp": {"angle_deg": 3, "tch_ft": 50},
+            "transitions": [
+              {"name": "XDR", "legs": [{"fix": "XDR", "type": "IF", "alt_ft": 3000, "alt_rule": "ABOVE"}]},
+              {"name": "XTUBA", "legs": []},
+              {"name": "VECTORS", "vtf": true, "legs": []}
+            ],
+            "legs": [
+              {"fix": "XTUBA", "type": "IF", "alt_ft": 3000, "alt_rule": "ABOVE"},
+              {"fix": "XSAMA", "type": "CF", "crs": 90, "alt_ft": 2200, "alt_rule": "AT"},
+              {"fix": "RW09", "type": "CF", "crs": 90, "alt_ft": 650, "alt_rule": "AT"}
+            ],
+            "missed": [
+              {"fix": "XDR", "type": "TF", "alt_ft": 3000, "alt_rule": "ABOVE"}
+            ],
+            "hold": {"fix": "XDR", "inbound_crs": 24, "turn": "R", "leg_min": 1, "alt_ft": 3000}
+          }
+        ],
+        "departures": [],
+        "arrivals": []
+      }
+    },
+    {
+      "ident": "XNKL",
+      "name_ar": "مطار النخيل",
+      "name_en": "AL NAKHEEL",
+      "city_en": "NAKHEEL",
+      "pos": [35467.9, -29761.1],
+      "elev_ft": 540,
+      "towered": false,
+      "tpa_ft": 1540,
+      "fuel": "100LL",
+      "runways": [
+        {
+          "id": "05/23",
+          "ids": ["05", "23"],
+          "hdg": 50,
+          "len_ft": 4200,
+          "wid_ft": 60,
+          "width_m": 18.3,
+          "thr": [34977.6, -29349.7],
+          "a": [34977.6, -29349.7],
+          "b": [35958.2, -30172.5],
+          "surface": "ASPH",
+          "ends": [
+            {"id": "05", "hdg": 50, "thr": [34977.6, -29349.7], "elev_ft": 540, "traffic": "L"},
+            {"id": "23", "hdg": 230, "thr": [35958.2, -30172.5], "elev_ft": 540, "traffic": "L"}
+          ]
+        }
+      ],
+      "freqs": [
+        {"type": "AWOS", "mhz": 119.025, "name_en": "NAKHEEL AWOS", "name_ar": "رصد النخيل الآلي"},
+        {"type": "CTAF", "mhz": 122.725, "name_en": "NAKHEEL TRAFFIC", "name_ar": "حركة النخيل"}
+      ],
+      "taxiways": [
+        {"id": "A", "points": [[35532.2, -29684.5], [35467.9, -29761.1]], "width_m": 10.7}
+      ],
+      "ramps": [
+        {"id": "MAIN", "points": [[35486.2, -29645.9], [35578.1, -29723.1], [35629.6, -29661.8], [35537.6, -29584.6]]}
+      ],
+      "hold_short": [
+        {"rwy": "05/23", "twy": "A", "pos": [35503.3, -29719]}
+      ],
+      "parking": [
+        {"id": "P1", "pos": [35542.6, -29641], "hdg": 320},
+        {"id": "P2", "pos": [35573.2, -29666.7], "hdg": 320}
+      ],
+      "ramp_spot": {"pos": [35542.6, -29641], "hdg": 320},
+      "flat_r_m": 1200,
+      "procedures": {
+        "approaches": [
+          {
+            "name": "RNAV GPS 05",
+            "type": "RNAV",
+            "rwy": "05",
+            "final_crs": 50,
+            "faf": "XFAJR",
+            "map": "RW05",
+            "minimums": "DA",
+            "minimums_ft": 790,
+            "gp": {"angle_deg": 3, "tch_ft": 50},
+            "transitions": [
+              {"name": "XNAJM", "legs": []},
+              {"name": "VECTORS", "vtf": true, "legs": []}
+            ],
+            "legs": [
+              {"fix": "XNAJM", "type": "IF", "alt_ft": 3000, "alt_rule": "ABOVE"},
+              {"fix": "XFAJR", "type": "CF", "crs": 50, "alt_ft": 2200, "alt_rule": "AT"},
+              {"fix": "RW05", "type": "CF", "crs": 50, "alt_ft": 590, "alt_rule": "AT"}
+            ],
+            "missed": [
+              {"fix": "XWARD", "type": "CF", "crs": 50, "alt_ft": 3000, "alt_rule": "ABOVE"}
+            ],
+            "hold": {"fix": "XWARD", "inbound_crs": 50, "turn": "R", "leg_min": 1, "alt_ft": 3000}
+          }
+        ],
+        "departures": [],
+        "arrivals": []
+      }
+    },
+    {
+      "ident": "XJBL",
+      "name_ar": "مطار الجبل",
+      "name_en": "AL JABAL",
+      "city_en": "JABAL",
+      "pos": [-25336.9, 69612.4],
+      "elev_ft": 1850,
+      "towered": false,
+      "tpa_ft": 2850,
+      "fuel": null,
+      "runways": [
+        {
+          "id": "15/33",
+          "ids": ["15", "33"],
+          "hdg": 150,
+          "len_ft": 3600,
+          "wid_ft": 60,
+          "width_m": 18.3,
+          "thr": [-25611.2, 69137.3],
+          "a": [-25611.2, 69137.3],
+          "b": [-25062.6, 70087.5],
+          "surface": "ASPH",
+          "ends": [
+            {"id": "15", "hdg": 150, "thr": [-25611.2, 69137.3], "elev_ft": 1850, "traffic": "L"},
+            {"id": "33", "hdg": 330, "thr": [-25062.6, 70087.5], "elev_ft": 1850, "traffic": "L"}
+          ]
+        }
+      ],
+      "freqs": [
+        {"type": "AWOS", "mhz": 118.325, "name_en": "JABAL AWOS", "name_ar": "رصد الجبل الآلي"},
+        {"type": "CTAF", "mhz": 123.075, "name_en": "JABAL TRAFFIC", "name_ar": "حركة الجبل"}
+      ],
+      "taxiways": [
+        {"id": "A", "points": [[-25423.5, 69662.4], [-25336.9, 69612.4]], "width_m": 10.7}
+      ],
+      "ramps": [
+        {"id": "MAIN", "points": [[-25453.5, 69610.4], [-25393.5, 69714.4], [-25462.8, 69754.4], [-25522.8, 69650.4]]}
+      ],
+      "hold_short": [
+        {"rwy": "15/33", "twy": "A", "pos": [-25384.5, 69639.9]}
+      ],
+      "parking": [
+        {"id": "P1", "pos": [-25468.1, 69665.1], "hdg": 60},
+        {"id": "P2", "pos": [-25448.1, 69699.7], "hdg": 60}
+      ],
+      "ramp_spot": {"pos": [-25468.1, 69665.1], "hdg": 60},
+      "flat_r_m": 1100,
+      "procedures": {"approaches": [], "departures": [], "arrivals": []}
+    }
+  ],
+  "navaids": [
+    {
+      "ident": "XDR",
+      "type": "VOR/DME",
+      "name_en": "SIDRA",
+      "name_ar": "السدرة",
+      "mhz": 113.9,
+      "pos": [2600, -7400],
+      "elev_ft": 640,
+      "range_nm": 40,
+      "ant_ft": 30,
+      "dme": true
+    },
+    {
+      "ident": "IXSD",
+      "type": "ILS",
+      "name_en": "SIDRA RWY 27",
+      "name_ar": "هبوط آلي مدرج 27 السدرة",
+      "mhz": 110.5,
+      "apt": "XSDR",
+      "rwy": "27",
+      "crs": 270,
+      "pos": [-1062, 0],
+      "elev_ft": 600,
+      "range_nm": 18,
+      "sector_deg": 35,
+      "ant_ft": 10,
+      "gs": {
+        "angle_deg": 3,
+        "tch_ft": 50,
+        "gpi": [471.2, 0],
+        "antenna": [471.2, -120],
+        "elev_ft": 600,
+        "range_nm": 10,
+        "sector_deg": 8,
+        "cover_frac": [0.45, 1.75]
+      },
+      "dme": true,
+      "dme_pos": [471.2, -120],
+      "markers": [
+        {"type": "O", "pos": [10358.3, 0], "name_en": "RIMA OM"},
+        {"type": "M", "pos": [1828.8, 0]}
+      ]
+    },
+    {
+      "ident": "XJB",
+      "type": "VOR",
+      "name_en": "JABAL",
+      "name_ar": "الجبل",
+      "mhz": 116.4,
+      "pos": [-24956.9, 69352.4],
+      "elev_ft": 1850,
+      "range_nm": 25,
+      "ant_ft": 30,
+      "dme": false
+    }
+  ],
+  "intersections": [
+    {"ident": "XKAMR", "pos": [19282, 0]},
+    {"ident": "XRIMA", "pos": [10358.3, 0]},
+    {"ident": "XSAMA", "pos": [-9776.7, 0]},
+    {"ident": "XTUBA", "pos": [-19282, 0]},
+    {"ident": "XNAJM", "pos": [20790.5, -17445.3]},
+    {"ident": "XFAJR", "pos": [27804.6, -23330.9]},
+    {"ident": "XWARD", "pos": [43051.8, -36124.7]},
+    {"ident": "XBADR", "pos": [-12668.4, 34806.2]}
+  ],
+  "user_waypoints": [],
+  "airways": [
+    {"ident": "XV1", "type": "LO", "fixes": ["XDR", "XNAJM", "XWARD"]},
+    {"ident": "XV2", "type": "LO", "fixes": ["XDR", "XBADR", "XJB"]}
+  ],
+  "terrain": {
+    "note": "Elevation ft MSL = base_ft + the sum of the hills (a cosine bump: h_ft at the centre, 0 at r_m), and exactly elev_ft inside each airport's flat_r_m, blended to the natural ground over blend_m. sim/nav.js terrainAt(x, z) is the one implementation.",
+    "base_ft": 600,
+    "blend_m": 800,
+    "hills": [
+      {"name_en": "SAQR HILL", "name_ar": "تل الصقر", "x": 15000, "z": -20000, "r_m": 3000, "h_ft": 1100},
+      {"name_en": "NAKHEEL RIDGE", "name_ar": "مرتفع النخيل", "x": 52000, "z": -18000, "r_m": 4000, "h_ft": 900},
+      {"name_en": "BADR HILLS", "name_ar": "تلال بدر", "x": -14000, "z": 30000, "r_m": 4000, "h_ft": 1300},
+      {"name_en": "JABAL PLATEAU", "name_ar": "هضبة الجبل", "x": -25336.9, "z": 69612.4, "r_m": 9000, "h_ft": 1250},
+      {"name_en": "WEST HILL", "name_ar": "التل الغربي", "x": -20000, "z": -8000, "r_m": 3000, "h_ft": 800},
+      {"name_en": "EAST HILL", "name_ar": "التل الشرقي", "x": 22000, "z": 9000, "r_m": 2500, "h_ft": 700}
+    ]
+  },
+  "bounds": {"x": [-60000, 80000], "z": [-70000, 100000]}
+}
