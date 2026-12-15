@@ -282,27 +282,39 @@ function build() {
 // ---------- encode
 function oct(n) { let [x, y, z] = n; const l = Math.abs(x) + Math.abs(y) + Math.abs(z) || 1; x /= l; y /= l; z /= l;
   if (z < 0) { const ox = x; x = (1 - Math.abs(y)) * (x >= 0 ? 1 : -1); y = (1 - Math.abs(ox)) * (y >= 0 ? 1 : -1); } return [Math.round(x * 32767), Math.round(y * 32767)]; }
+// positions on one grid shared by every piece: a piece's step is G / 2^k (G = 2^-12 m; k as fine as its size lets 65535 steps span it,
+// at most 8) and its box starts on a multiple of G, so every step is a power of two and every decoded position (shell.js: box start +
+// q / 65535 × box size, then a Float32Array) is that exact float. A point two pieces share (the cowl's back edge and the fuselage's front
+// one, a cut and the part on its other side) is put on the coarser of their two grids first, so both decode it to the very same point:
+// no crack opens along a joint (each piece used to be quantised over its own box, up to 0.018 mm apart)
+const G = 2 ** -12, KMAX = 8, pkey = (P, i) => P[i * 3] + "," + P[i * 3 + 1] + "," + P[i * 3 + 2];
+function grid(out) { const lv = out.map(({ m }) => { const b = box(m), ext = Math.max(b[3] - b[0], b[4] - b[1], b[5] - b[2]) + G; let k = 0; while (k < KMAX && ext <= (65535 * G) / 2 ** (k + 1)) k++;
+    if (ext > 65535 * G) throw new Error("trial_shell: a piece is too big for the grid"); return k; });
+  const shared = new Map(); out.forEach(({ m }, j) => { const seen = new Set(); for (let i = 0; i < m.P.length / 3; i++) { const key = pkey(m.P, i); if (seen.has(key)) continue; seen.add(key); const s = shared.get(key); shared.set(key, s ? { k: Math.min(s.k, lv[j]), n: s.n + 1 } : { k: lv[j], n: 1 }); } });
+  return { lv, at: (P, i, k) => { const s = shared.get(pkey(P, i)); return s && s.n > 1 ? Math.min(k, s.k) : k; } }; }
 function encode({ sha, TX, hinges, marks, colours, out }) {
-  const blocks = [], head = { v: 1, src: SRC, glb_sha256: sha, tx: Math.round(TX * 1e6) / 1e6, hinges, marks, colours, pieces: [] }; let off = 0;
-  for (const { part, name, mat, frame, m } of out) { const n = m.P.length / 3, big = n > 65535, b = box(m).map((v) => Math.round(v * 1e6) / 1e6);
+  const blocks = [], head = { v: 1, src: SRC, glb_sha256: sha, tx: Math.round(TX * 1e6) / 1e6, hinges, marks, colours, pieces: [] }, gr = grid(out); let off = 0;
+  out.forEach(({ part, name, mat, frame, m }, j) => { const n = m.P.length / 3, big = n > 65535, k = gr.lv[j], st = G / 2 ** k, b0 = box(m).slice(0, 3).map((v) => Math.floor(v / G) * G), b = [...b0, ...b0.map((v) => v + 65535 * st)];
     const pos = new Int16Array(n * 3), nor = new Int16Array(n * 2), idx = big ? new Uint32Array(m.I) : new Uint16Array(m.I);
-    for (let i = 0; i < n; i++) { for (let a = 0; a < 3; a++) { const s = b[a + 3] - b[a] || 1; pos[i * 3 + a] = Math.max(-32768, Math.min(32767, Math.round(((m.P[i * 3 + a] - b[a]) / s) * 65535) - 32768)); }
+    for (let i = 0; i < n; i++) { const g = G / 2 ** gr.at(m.P, i, k);
+      for (let a = 0; a < 3; a++) { const q = Math.round((Math.round(m.P[i * 3 + a] / g) * g - b[a]) / st) - 32768; if (q < -32768 || q > 32767) throw new Error("trial_shell: " + name + " leaves its grid"); pos[i * 3 + a] = q; }
       const o = oct([m.N[i * 3], m.N[i * 3 + 1], m.N[i * 3 + 2]]); nor[i * 2] = o[0]; nor[i * 2 + 1] = o[1]; }
     const pad = (u8) => { const p = (4 - (u8.length % 4)) % 4; return p ? Buffer.concat([Buffer.from(u8), Buffer.alloc(p)]) : Buffer.from(u8); };
     const bp = pad(new Uint8Array(pos.buffer)), bn = pad(new Uint8Array(nor.buffer)), bi = pad(new Uint8Array(idx.buffer));
-    head.pieces.push({ part, name, mat, frame, nv: n, ni: m.I.length, i32: big, box: b, off }); blocks.push(bp, bn, bi); off += bp.length + bn.length + bi.length; }
+    head.pieces.push({ part, name, mat, frame, nv: n, ni: m.I.length, i32: big, box: b, off }); blocks.push(bp, bn, bi); off += bp.length + bn.length + bi.length; });
   let hj = Buffer.from(JSON.stringify(head), "utf8"); const p = (4 - (hj.length % 4)) % 4; if (p) hj = Buffer.concat([hj, Buffer.alloc(p, 0x20)]);
   const top = Buffer.alloc(8); top.write("B7SH", 0, "latin1"); top.writeUInt32LE(hj.length, 4); return Buffer.concat([top, hj, ...blocks]);
 }
-
-// what the viewer and the app will read (shell.js): no piece has more than 2 % of its area on triangles with a corner normal 45 degrees
-// off the face (the shading artefacts simplification can leave)
-function guard(bin) { const SH = decodeShell(new Uint8Array(bin)), bad = [];
+// what the viewer and the app will read (shell.js): every point two pieces share decodes to one point (no crack), and no piece has more
+// than 2 % of its area on triangles with a corner normal 45 degrees off the face (the shading artefacts simplification can leave)
+function guard(r, bin) { const SH = decodeShell(new Uint8Array(bin)), bad = [], where = new Map();
+  r.out.forEach(({ m, name }, j) => { const D = SH.pieces[j].position; for (let i = 0; i < m.P.length / 3; i++) { const key = pkey(m.P, i), d = D[i * 3] + "," + D[i * 3 + 1] + "," + D[i * 3 + 2];
+      if (!where.has(key)) where.set(key, [d, name]); else if (where.get(key)[0] !== d) bad.push(`${where.get(key)[1]} and ${name} decode a shared point apart`); } });
   for (const pc of SH.pieces) { const f = badNormals(pc.position, pc.normal, pc.index); if (f > 0.02) bad.push(`${pc.name}: ${(f * 100).toFixed(1)} % of its area shades off its faces`); }
-  if (bad.length) throw new Error("trial_shell: " + bad.slice(0, 8).join("; ")); }
+  if (bad.length) throw new Error("trial_shell: " + [...new Set(bad)].slice(0, 8).join("; ")); }
 
 await MS.ready;
-const r = build(), bin = encode(r), file = path.join(ROOT, OUT); guard(bin);
+const r = build(), bin = encode(r), file = path.join(ROOT, OUT); guard(r, bin);
 if (process.argv.includes("--check")) {
   const now = fs.existsSync(file) ? fs.readFileSync(file) : null;
   if (!now || !now.equals(bin)) { console.error(`trial_shell --check: ${OUT} is not what tools/c172/trial_shell.mjs writes from ${SRC}; run node tools/c172/trial_shell.mjs`); process.exit(1); }
