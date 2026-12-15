@@ -13,7 +13,7 @@ const GL = !HAS3D ? null : (()=>{
   const env={}, builds={}, sph={theta:Math.PI-0.75,phi:1.12,r:100}, tgt=new V3(), goal={t:new V3(),r:100,on:false};
   const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(), ptrs=new Map();
   const pulled={}; let pulledTgt={};
-  const animV={}, animPlay={}, spinA={}, dmO=new THREE.Object3D(), hAx=new THREE.Vector3(), hQ=new THREE.Quaternion(); let lastNow=0, lastDoor=-1, shX=0, shY=0;
+  const animV={}, animPlay={}, spinA={}, spinF={}, dmO=new THREE.Object3D(), hAx=new THREE.Vector3(), hQ=new THREE.Quaternion(); let lastNow=0, lastDoor=-1, shX=0, shY=0, frameN=0;
   let flowObj=null, flowOn=false, flowKey=null, vgoal=null, camEase=0.12;
   const PULLK=0.24;
   /* (v31) syncI() asks for the system colours once per material (hundreds of getComputedStyle calls on every hover change): cached for a moment, and a copy is returned because callers change it */
@@ -284,7 +284,7 @@ const GL = !HAS3D ? null : (()=>{
     if(B) scene.remove(B.root);
     if(mk) mk.visible=false;
     if(flowObj){ scene.remove(flowObj); flowObj=null; flowKey=null; }
-    for(const q in animV) delete animV[q]; for(const q in animPlay) delete animPlay[q]; for(const q in spinA) delete spinA[q]; lastDoor=-1;
+    for(const q in animV) delete animV[q]; for(const q in animPlay) delete animPlay[q]; for(const q in spinA) delete spinA[q]; for(const q in spinF) delete spinF[q]; lastDoor=-1;
     B=builds[k]||(builds[k]=buildAircraft(k));
     qSync();
     scene.add(B.root);
@@ -385,7 +385,7 @@ const GL = !HAS3D ? null : (()=>{
   function moveParts(now){
     if(!B) return false;
     const s=getState(), L=B.c.L, rc=B.c.rc||L*0.1, ex=s.explode||0, sec=now/1000;
-    const dt=lastNow?Math.min(0.1,(now-lastNow)/1000):0; lastNow=now;
+    const dt=lastNow?Math.min(0.1,(now-lastNow)/1000):0; lastNow=now; frameN++;
     let moving=false;
     for(const id in animPlay){ if(animPlay[id]){ animV[id]=0.5+0.5*Math.sin(sec*1.6); moving=true; } }
     ambientOn=false;
@@ -427,7 +427,12 @@ const GL = !HAS3D ? null : (()=>{
         } else if(an.t==="move"){ const k=u.mvk!==undefined?u.mvk:(an.unit==="ln"?B.engLn:rc); mx=an.vec[0]*k*v; my=an.vec[1]*k*v; mz=an.vec[2]*k*v; }
         else if(an.t==="spin"){
           const mkOK=!an.mk||(m.material&&m.material.userData.mk===an.mk);
-          spinA[id]=(spinA[id]||0)+dt*an.spd*v;
+          /* one angle per part a frame, read by all its meshes: each mesh used to add its own step before reading, so the meshes of one
+             part drifted apart (the Cessna's yellow blade tips ran ahead of their blades). The step stays what it was, one per mesh of
+             the part (counted on the last frame), so every aircraft's parts keep their speed */
+          const sf=spinF[id]||(spinF[id]={f:-1,n:0,last:1});
+          if(sf.f!==frameN){ if(sf.f>=0) sf.last=sf.n||1; sf.f=frameN; sf.n=0; spinA[id]=(spinA[id]||0)+dt*an.spd*v*sf.last; }
+          sf.n++;
           if(mkOK){ if(an.ax==="z") rz=spinA[id]; else if(an.ax==="y") ry=spinA[id]; else rx=spinA[id]; }
         }
         else if(an.t==="breathe"){ sc=1+an.amp*v*(0.6+0.4*Math.sin(sec*2)); }

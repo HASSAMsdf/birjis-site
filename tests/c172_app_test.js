@@ -92,6 +92,12 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         const f0 = GL.info().frame; await w(1500); const f1 = GL.info().frame; GL.kick(); await w(500); const f2 = GL.info().frame; GL.setAnim('c7_propeller', p.v, p.play); return { amb: +amb.toFixed(1), f: [f0, f1, f2], p }; });
       ok(idle.p.v > 0 && idle.amb > 0 && idle.amb <= 11.5, 'R031: the idle propeller is drawn at the low ambient rate (about 10 frames a second at most): ' + idle.amb);
       ok(idle.f[0] === idle.f[1] && idle.f[2] > idle.f[1], 'R031: with nothing moving no frame is drawn, and a change draws again ' + JSON.stringify(idle.f));
+      // the turning propeller is one rigid piece: its meshes (the hub, the black blades, the yellow tips) read one angle each frame and
+      // stand on one pivot, at two moments a while apart (each mesh used to add its own step, so the tips ran ahead of the blades)
+      const rig = await pg.evaluate(async () => { const w = (ms) => new Promise((ok) => setTimeout(ok, ms)), B = GL.dbg(), ms = (B.byId.c7_propeller || []).filter((m) => m.parent === B.root);
+        const snap = () => ms.map((m) => [m.rotation.x, m.rotation.y, m.rotation.z, m.position.x, m.position.y, m.position.z]); GL.kick(); await w(700); const a = snap(); await w(900); const b = snap();
+        const same = (s) => s.every((r) => r.every((v, i) => Math.abs(v - s[0][i]) < 1e-9)); return { n: ms.length, same: same(a) && same(b), turned: Math.abs(b[0][2] - a[0][2]) > 1e-3, a: a.map((r) => +r[2].toFixed(4)), b: b.map((r) => +r[2].toFixed(4)) }; });
+      ok(rig.n >= 2 && rig.same && rig.turned, 'the turning propeller\'s meshes (hub, blades, tips) share one angle and one pivot at two moments ' + JSON.stringify(rig));
       const man = await pg.evaluate(async () => { const r = {}, sel = document.getElementById('bQual'), w = (ms) => new Promise((ok) => setTimeout(ok, ms)), cv = document.querySelector('#gl canvas');
         for (const v of ['low', 'medium', 'high', 'auto']) { sel.value = v; sel.dispatchEvent(new Event('change')); await w(600); let st = null; try { st = localStorage.getItem('atlas-q3d'); } catch (e) {}
           r[v] = { q: GL.quality(), st, pr: +(cv.width / cv.clientWidth).toFixed(2), sel: sel.value, f: GL.info().frame, gl: GLOK }; syncDock(); r[v].kept = sel.value; }
