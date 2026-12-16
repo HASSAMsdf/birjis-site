@@ -122,19 +122,27 @@ function c7ShellLoad(){
       const u=new Uint8Array(ab); if(C7SHELL.bytes&&u.length!==C7SHELL.bytes) throw new Error("the file has "+u.length+" bytes, not "+C7SHELL.bytes);
       C7_SHELL=C7M.decodeShell(u); return true; })
     .catch(e=>{ console.warn("c172: the trial outside did not load; the drawn one stays",e); C7_SHELL=null; return false; })
-    .then(ok=>{ try{ if(ok&&typeof GL!=="undefined"&&GL&&GL.drop&&GL.dbgBuild){ const b=GL.dbgBuild("c172");
-        if(b&&b.c7drawn&&GL.drop("c172")){ if(typeof S!=="undefined"&&S.ac==="c172") setAc("c172"); b.root.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); (b.mats||[]).forEach(m=>m.dispose()); } } }catch(e){ console.error(e); } return ok; });
+    .then(ok=>{ try{ if(typeof GL!=="undefined"&&GL&&GL.drop&&GL.dbgBuild){ const b=GL.dbgBuild("c172");
+        if(b&&b.c7drawn&&!ok) b.c7drawn=false;   /* no trial outside to come: the drawn Cessna is the one */
+        else if(b&&b.c7drawn&&GL.drop("c172")){ if(typeof S!=="undefined"&&S.ac==="c172") setAc("c172"); b.root.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); (b.mats||[]).forEach(m=>m.dispose()); } } }catch(e){ console.error(e); } return ok; });
   return C7_SHELLP;
 }
 /* the deep link /?ac=c172 (the Cessna's section pages): the file starts on its way while the page is still loading; under automation too
    (navigator.webdriver, as flyStartSoft: the older tests switch to the Cessna with a plain setAc and expect its trial outside; a test of the
-   lazy path sets window.C7_LAZY first). A pointer on the Cessna's button (or the focus) starts it before the click */
+   lazy path sets window.C7_LAZY first). A pointer on (or the focus of) a control that leads to the Cessna starts it before the click: the
+   aircraft buttons, the section card's «open in the app», the Cessna in the flight setup */
 try{ if(c7ShellPending()&&(new URLSearchParams(location.search).get("ac")==="c172"||(navigator.webdriver&&!window.C7_LAZY))) c7ShellLoad();
-  document.querySelectorAll('.top .seg button[data-ac="c172"]').forEach(b=>["pointerenter","pointerdown","focus"].forEach(ev=>b.addEventListener(ev,()=>{ if(c7ShellPending()) c7ShellLoad(); },{passive:true}))); }catch(e){}
-/* a Cessna flight waits for the file (the flight builds the aircraft it flies) */
+  const C7_TO='[data-ac="c172"],[data-secac="c172"],[data-fo="ac"][data-fv="c172"]';
+  ["pointerover","pointerdown","focusin"].forEach(ev=>document.addEventListener(ev,e=>{ if(c7ShellPending()&&e.target&&e.target.closest&&e.target.closest(C7_TO)) c7ShellLoad(); },{passive:true,capture:true})); }catch(e){}
+/* a Cessna flight waits for the file (the flight builds the aircraft it flies): the loading screen stays up meanwhile (flyStartSoft), and a
+   direct flyStart (the tests, the keyboard) starts once it is in. Closed meanwhile (flyStop): no start */
 (function(){
-  const oS=flyStart;
-  flyStart=function(){ if(c7ShellPending()&&FLY.opts&&FLY.opts.ac==="c172"){ const a=arguments; c7ShellLoad().then(()=>{ if(!FLY.on) flyStart.apply(null,a); }); return; } return oS.apply(this,arguments); };
+  const oS=flyStart, oSS=flyStartSoft, wait=()=>c7ShellPending()&&FLY.opts&&FLY.opts.ac==="c172";
+  flyStart=function(){ if(wait()){ const a=arguments; c7ShellLoad().then(()=>{ if(!FLY.on) flyStart.apply(null,a); }); return; } return oS.apply(this,arguments); };
+  flyStartSoft=function(){ if(!wait()||!GLOK||!HAS3D||FLY.on||FLY.starting||(navigator.webdriver&&!FLY.soft)) return oSS.apply(this,arguments);
+    const a=arguments, ov=flyEnsure(), ld=ov.querySelector("#flyLoad"); FLY.starting=true; ov.hidden=false; if(ld) ld.hidden=false; document.body.style.overflow="hidden";
+    try{ ov.setAttribute("tabindex","-1"); ov.focus({preventScroll:true}); }catch(e){}
+    c7ShellLoad().then(()=>{ if(!FLY.starting) return; FLY.starting=false; flyStartSoft.apply(null,a); }); };   /* flyStop clears FLY.starting */
 })();
 function c7Model(){ const sh=c7Shell(); if(sh){ try{ return C7M.buildC172({shell:sh}); }catch(e){ console.warn("c172: the trial outside did not fit; the drawn one stays",e); C7_SHELL=null; } } return C7M.buildC172(); }
 function c7BuildAircraft(opt){
@@ -244,6 +252,7 @@ function c7BuildAircraft(opt){
     rv.set(g[1],g[2],g[3]).multiplyScalar(nv*k).applyQuaternion(hq.copy(m.parent.quaternion).conjugate()); m.position.copy(rv); });
   /* a group part without meshes of its own (the engine) answers for its parts' meshes */
   Object.keys(kids).forEach(id=>{ const k="c7_"+id; if(!B.byId[k]) B.byId[k]=[].concat.apply([],kids[id].map(q=>B.byId[q]||[])); });
+  B.c7trial=!!M.cabin;   /* it wears the trial model's outside (else the drawn one) */
   B.c7drawn=!M.cabin&&c7ShellPending();   /* the drawn outside only because the trial's file is still on its way: c7ShellLoad replaces it */
   if(B.c7drawn) c7ShellLoad();
   return B;

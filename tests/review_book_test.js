@@ -72,6 +72,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     try {
       await ready(pg); await pg.waitForTimeout(2500);
       ok((await pg.evaluate('__v3d.nodes().length')) === 100, `${T}: the viewer reports 100 named part nodes`);
+      ok((await pg.evaluate('__v3d.trial')) === true, `${T}: the viewer wears the trial model's outside, from the page's own script`);
       ok(await pg.evaluate('document.documentElement.dir==="rtl"&&document.documentElement.lang==="ar"&&!!document.querySelector(".vstage canvas")'), `${T}: rtl, Arabic, a canvas`);
       ok(await pg.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), `${T}: no sideways scroll`);
       ok(await pg.evaluate('document.fonts.ready.then(()=>[...document.fonts].some((f)=>f.family.includes("IBM Plex Sans Arabic")&&f.status==="loaded"))'), `${T}: the inline Arabic font loaded`);
@@ -193,6 +194,16 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
     } catch (e) { fails.push(`${T}: ${String(e).slice(0, 300)}`); }
     S.errs.forEach((e) => fails.push(`${T}: ${e}`)); ok(S.net.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: only the hosts an artifact allows (cdnjs, Google Fonts)`); await S.ctx.close(); }
 
+  // ---- each Claude copy is its pages and nothing else (review_book.mjs prints the list): the Cessna's outside (the trial model, site/v2/viewer/
+  // c172-shell.bin) rides inside the app page as C7SHELL.b64 and inside c172.html's script, never as a file beside them: the site alone
+  // serves it as /vendor/c172-shell-<hash>.bin (tools/mksite.py), so nothing in a copy points at vendor/ or a .bin
+  { const want = { review: ['atlas.html', 'c172.html', 'index.html'], app: ['c172.html', 'index.html', 'lessons.html'] }, bad = [];
+    for (const d of Object.keys(want)) { const got = fs.existsSync(ROOT + '/dist/' + d) ? fs.readdirSync(ROOT + '/dist/' + d).sort() : [];
+      if (JSON.stringify(got) !== JSON.stringify(want[d])) bad.push(`dist/${d} holds ${got.join(', ')}`);
+      for (const f of got) { const t = fs.readFileSync(ROOT + '/dist/' + d + '/' + f, 'utf8'); if (/(?:src|href)=["']?\/?vendor\/|url\(["']?\/?vendor\/|url:"[^"]*\.bin"/.test(t)) bad.push(`dist/${d}/${f} points at a vendor/ or shell file`);
+        if (/var C7SHELL=/.test(t) && !/var C7SHELL=\{v:1,bytes:\d+,b64:"QjdTS/.test(t)) bad.push(`dist/${d}/${f}: C7SHELL is not inline`); } }
+    const inl = ['dist/app/index.html', 'dist/review/atlas.html', 'dist/aircraft-atlas.html'].filter((f) => !/var C7SHELL=\{v:1,bytes:\d+,b64:"QjdTS/.test(fs.readFileSync(ROOT + '/' + f, 'utf8')));
+    ok(!bad.length && !inl.length, `the Claude copies are their pages only (dist/review: ${want.review.join(', ')}; dist/app: ${want.app.join(', ')}), the Cessna's outside inline in the app pages ${[...bad, ...inl.map((f) => f + ' has no inline C7SHELL')].join(' | ')}`); }
   // ---- dist/app: the PUBLIC Claude copy (the owner's shared link): the app, the viewer, the titles. Nothing paid in it: no paragraph or list
   // item of any lesson or part card (every one of them in dist/review/index.html, except a part's function, which the site's viewer shows to
   // everyone), no draft status, no review-copy wording. Served here as the artifact serves it: index.html is a fragment the artifact wraps.
@@ -252,7 +263,9 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
           ok(await pg.evaluate('!acC7Full()&&typeof BIRJIS_C172_REVIEW==="undefined"&&!C7_INLINE.lessons&&!C7_INLINE.parts&&!C7_INLINE.ckmodes&&c7State("lesson","E001")==="absent"&&c7State("part","propeller")==="absent"'), `${T}: no review payload: every Cessna lesson and card is "absent" (titles and names only)`);
           const lod = await pg.evaluate(LOD_PROBE);
           ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `${T}: lesson of the day (730 days), the daily plan and the journey offer no Cessna lesson (titles only here) and keep the library's picks ${JSON.stringify(lod).slice(0, 200)}`);
-          const acs = []; for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac')); }
+          const acs = []; let trial = null; for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac'));
+            if (ac === 'c172') trial = await pg.evaluate('({trial:!!(GL.dbg()&&GL.dbg().c7trial), drawn:!!(GL.dbg()&&GL.dbg().c7drawn), pending:c7ShellPending()})'); }
+          ok(trial && trial.trial && !trial.drawn && !trial.pending && !S.net.some((u) => /c172-shell|\/vendor\//.test(u)), `${T}: the Cessna wears the trial model's outside from the page itself (no file asked for) ${JSON.stringify(trial)}`);
           ok(JSON.stringify(acs) === '["b737","b747","c172","a380"]' && !(await pg.evaluate('!!document.getElementById("c7Btn")')), `${T}: the 737, the 747, the Cessna 172 and the A380 each open in the viewer, no separate Cessna button ${JSON.stringify(acs)}`);
           await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
           const card = await pg.evaluate('[...(document.querySelector(".secv2c")||document.body).querySelectorAll("a.btn")].map((a)=>a.getAttribute("href"))');

@@ -11,7 +11,8 @@ function setAc(ac){
 }
 /* (v36) a click on another aircraft: if its model is not built yet (about a second on a phone, all on the main thread) the loading poster is painted first, then the build runs */
 let glShown=false, glLostT=0;
-function glFirstFrame(){ if(glShown) return; glShown=true; const p=document.getElementById("glPoster"); if(p) p.hidden=true; $view.removeAttribute("aria-busy"); }
+function glFirstFrame(){ if(glShown||glFirstFrame.hold) return; glShown=true;   /* hold: the poster stays over the frames still drawn (the Cessna's outside on its way, setAcSoft) */
+  const p=document.getElementById("glPoster"); if(p) p.hidden=true; $view.removeAttribute("aria-busy"); }
 function glPoster(on,txt){ const p=document.getElementById("glPoster"); if(!p) return; if(txt){ const t=document.getElementById("glPosterT"); if(t) t.textContent=txt; } p.hidden=!on; if(on){ glShown=false; $view.setAttribute("aria-busy","true"); } }
 function glLostUI(lost){
   clearTimeout(glLostT); const b=document.getElementById("glPosterBtn");
@@ -19,12 +20,12 @@ function glLostUI(lost){
   else { if(b) b.hidden=true; glPoster(true,"جارٍ تجهيز المجسّم…"); try{ GL.kick(); }catch(e){} }
 }
 function setAcSoft(ac,then){   /* then: what to do once the aircraft is set (open one of its parts) */
-  setAcSoft.want=ac;
-  /* (c7) the Cessna's trial outside is its own file on the site (186j c7ShellLoad): the poster shows while it comes, then the build runs as below
-     (unless another aircraft was asked for meanwhile) */
+  setAcSoft.want=ac; glFirstFrame.hold=false;
+  /* (c7) the Cessna's trial outside is its own file on the site (186j c7ShellLoad): the poster shows while it comes (held over the frames
+     of the aircraft still drawn behind it), then the build runs as below, unless another aircraft was asked for meanwhile */
   if(ac==="c172"&&GLOK&&typeof c7ShellPending==="function"&&c7ShellPending()){
-    $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac)); glPoster(true,"جارٍ تجهيز المجسّم…");
-    c7ShellLoad().then(()=>{ if(setAcSoft.want===ac) setAcSoft(ac,then); }); return;
+    $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac)); glPoster(true,"جارٍ تجهيز المجسّم…"); glFirstFrame.hold=true;
+    c7ShellLoad().then(()=>{ if(setAcSoft.want===ac){ glFirstFrame.hold=false; setAcSoft(ac,then); } }); return;
   }
   if(ac===S.ac||!GLOK||(typeof GL.hasBuild==="function"&&GL.hasBuild(ac))){ setAc(ac); if(then) then(); return; }
   $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac));
