@@ -211,9 +211,16 @@ if (H.manifest().includes(C7F)) {
     ok(/if\(C7S\.off\|\|!c7Fly\(\)\|\|FLY\.view!=="cockpit"/.test(so) && /\bflyHud=function\(info,ts\)\{ if\(c7Fly\(\)\)/.test(so) && /\bflyCockpitHide=function\(\)\{[^}]*if\(c7Fly\(\)\)/.test(so)
       && /\bfgCockpitFrame=function\(W,H,port,a380,hid\)\{ return c7Fly\(\)\?/.test(so) && /\bfgCockpitSide=function\(W,H,port,a380,hid\)\{ return c7Fly\(\)\?/.test(so) && /cc\.c7!==c7/.test(so),
       "the c172's seat view (186o): the second pass, the seat layers and the window frame and side wall are gated on c7Fly(); the frame cache follows the aircraft"); }
-  // flyable since D7: the A6 refusal is gone from 186j (no flyStart / flyStartSoft wrapper there refuses the c172; its texts stay, unused)
-  { const j = fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8");
-    ok(!/\bflyStart(Soft)?=function/.test(j) && !/refuse\(\)/.test(j) && /flyN:\[/.test(j) && /flyX:\[/.test(j), "the c172 is no longer refused by flyStart (186j: no refusal wrapper; the A6 texts flyN / flyX kept with their English)"); }
+  // flyable since D7: the A6 refusal is gone from 186j (no flyStart / flyStartSoft wrapper there refuses the c172; its texts stay, unused).
+  // Since the trial outside became its own file, 186j wraps both once more, but only to wait for that file: each wrapper hands every
+  // other call to the original, and its one other path starts the same flight once c7ShellLoad() settles (c172_app_test flies it)
+  { const j = fs.readFileSync(path.join(H.ROOT, "src/js/186j-x_c172_ac.js"), "utf8"), all = fs.readdirSync(path.join(H.ROOT, "src/js")).map((f) => fs.readFileSync(path.join(H.ROOT, "src/js", f), "utf8")).join("\n");
+    const wraps = j.match(/\bflyStart(Soft)?=function\(\)\{[^\n]*/g) || [];
+    const waitOnly = wraps.length === 2 && /\bflyStart=function\(\)\{ if\(wait\(\)\)\{[^}]*c7ShellLoad\(\)\.then\(\(\)=>\{ if\(!FLY\.on\) flyStart\.apply\(null,a\); \}\); return; \} return oS\.apply\(this,arguments\); \};/.test(j)
+      && /\bflyStartSoft=function\(\)\{ if\(!wait\(\)[^\n]*return oSS\.apply\(this,arguments\);/.test(j) && /c7ShellLoad\(\)\.then\(\(\)=>\{ if\(!FLY\.starting\) return; FLY\.starting=false; flyStartSoft\.apply\(null,a\); \}\);/.test(j)
+      && /wait=\(\)=>c7ShellPending\(\)&&FLY\.opts&&FLY\.opts\.ac==="c172"/.test(j);
+    ok((!wraps.length || waitOnly) && !/refuse\(\)/.test(j) && !/C7A_TXT\.fly[NX]\b/.test(all) && /flyN:\[/.test(j) && /flyX:\[/.test(j),
+      `the c172 is no longer refused by flyStart (186j: ${wraps.length ? "its two wrappers only wait for the trial outside's file, then start the flight" : "no wrapper"}; the A6 texts flyN / flyX kept with their English, shown nowhere)`); }
 
   // ---- 4. the propeller branch and the flags (D4): set only by FPH_AC.c172, so the airliners above stay bit-identical
   const FLAGS = ["prop", "noReverse", "fixedGear", "athr", "autoland", "alphaFloor"], Q = H.load(), C = Q.FPH_AC.c172, fv = (k) => facts.get(k).value;
