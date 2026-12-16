@@ -521,8 +521,9 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       return { small: small.length, miss, under, tab: window.__tabAt || null, multi: Object.keys(stops).filter((k) => stops[k] > 1), hitFocus: document.querySelectorAll('#flat .hs.hit[tabindex]').length }; });
     // every small region of this phone-size plan is tappable, the parts the review named and the three crowded nose parts included (the
     // propeller seen edge-on, under the spinner, the nose-gear fork between the strut and the fairing, and the trial's longer nose-gear
-    // strut between the tyre, the shimmy damper and the fuel strainer's drain take a tap through their pads)
-    const NAMED = ['c7_spinner', 'c7_rudder', 'c7_elevator', 'c7_elevator_trim_tab', 'c7_wing_strut', 'c7_main_wheel_tire', 'c7_main_gear_strut', 'c7_cabin_door', 'c7_wingtip', 'c7_vertical_stabilizer', 'c7_propeller', 'c7_nose_gear_fork'], left = tap.miss.concat(tap.under);
+    // strut between the tyre, the shimmy damper and the fuel strainer's drain take a tap through their pads; so does the nose-wheel fairing, at its
+    // front end, between the spinner and the nose wheel)
+    const NAMED = ['c7_spinner', 'c7_rudder', 'c7_elevator', 'c7_elevator_trim_tab', 'c7_wing_strut', 'c7_main_wheel_tire', 'c7_main_gear_strut', 'c7_cabin_door', 'c7_wingtip', 'c7_vertical_stabilizer', 'c7_propeller', 'c7_nose_gear_fork', 'c7_wheel_fairing'], left = tap.miss.concat(tap.under);
     ok(tap.small > 20 && !NAMED.some((id) => left.includes(id)) && !left.length && !tap.multi.length && !tap.hitFocus, `2D drawing: the small regions take a tap 5 px beside them (${tap.small} small; still hard here: ${left.join(', ') || 'none'}), one keyboard stop per part ` + JSON.stringify({ miss: tap.miss, under: tap.under, multi: tap.multi }));
     // a real click beside the spinner opens the propeller, beside the nose wheel at the fork's height the fork; the spinner and the
     // nose wheel still open themselves; the pads are invisible: a selected propeller paints its outline, never a pad

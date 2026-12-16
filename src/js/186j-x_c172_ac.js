@@ -280,6 +280,12 @@ const c7Thin=q=>{ const b=c7Box(q); return Math.min(b[2]-b[0],b[3]-b[1])<14; };
    strokes; a box that only reaches into one of its 3-unit margins (beside the part, not across it) narrows that margin instead.
    Pads are not drawn (inline style, so .sel never paints them) and are no keyboard stop. */
 const C7V_PAD={plan:{propeller:"both",nose_gear_fork:"start",nose_gear_strut:"end"}}, C7_PAD="fill:transparent;stroke:none;pointer-events:all";
+/* the wide tap strokes of the small outlines lie in the rows' order; C7V_HITUP lifts one outline's stroke ("part@n", the n-th outline of
+   the part) to just above another part's. The nose-wheel fairing (its third outline in the plan, after the two main ones) is wholly
+   covered by the strokes of the propeller and the spinner in front of it and of the nose wheel, the fork and the strut inside it: lifted
+   above the spinner's (the propeller's lies under that), its front end takes the taps between the spinner and the nose wheel, whose own
+   strokes stay above it */
+const C7V_HITUP={plan:{"wheel_fairing@2":"spinner"}};
 function c7Pads(q,how,others){
   const [x0,y0,x1,y1]=c7Box(q), hz=x1-x0>=y1-y0, a0=hz?x0:y0, a1=hz?x1:y1, o0=hz?y0:x0, o1=hz?y1:x1, len=a1-a0, out=[], r=v=>Math.round(v*10)/10;
   const pad=(s,e)=>{ let c0=o0-3, c1=o1+3;
@@ -292,15 +298,18 @@ function c7Pads(q,how,others){
 }
 function c7View(k){
   if(C7V[k]) return C7V[k];
-  const V=C7D.views[k], reg=[], rows=[], L={ext:["","","",""],int:["","","",""]}, PAD=C7V_PAD[k]||{}; let tx="";
+  const V=C7D.views[k], reg=[], rows=[], L={ext:["","","",""],int:["","","",""]}, H={ext:[],int:[]}, PAD=C7V_PAD[k]||{}, UP=C7V_HITUP[k]||{}; let tx="";
   const small=lay=>V.r.filter(r=>PARTS["c7_"+r[0]]&&(r[1]==="int")===(lay==="int")).flatMap(r=>r.slice(2).filter(c7Thin).map(q=>[r[0],c7Box(q)]));   /* the small outlines of a layer, for the pads */
   V.r.forEach(r=>{ const id="c7_"+r[0], p=PARTS[id]; if(!p) return; rows.push(r);
     const pts=r.slice(2), b=L[r[1]==="int"?"int":"ext"];
     pts.forEach((q,i)=>{ const t=c7Thin(q);
       b[t?2:0]+=`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" ${i?'aria-hidden="true"':`role="button" tabindex="0" aria-label="${esc(p.ar)}"`} points="${q}"/>`;
-      if(t) b[1]+=`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`;
+      if(t) H[r[1]==="int"?"int":"ext"].push([r[0]+"@"+i,`<polygon class="hs hit" data-id="${id}" aria-hidden="true" style="${C7_HIT}" points="${q}"/>`]);
       if(PAD[r[0]]&&!i) c7Pads(q,PAD[r[0]],small(r[1]).filter(o=>o[0]!==r[0]).map(o=>o[1])).forEach(s=>{ b[3]+=`<polygon class="hs hit pad" data-id="${id}" aria-hidden="true" style="${C7_PAD}" points="${s}"/>`; }); });
     reg.push([k,r[1],id]); if(r[1]!=="int") tx+=pts.map(q=>`<polygon class="hs" data-id="${id}" data-sys="${p.sys}" points="${q}"/>`).join(""); });
+  for(const lay of ["ext","int"]){ const h=H[lay];
+    Object.keys(UP).forEach(key=>{ const i=h.findIndex(x=>x[0]===key); if(i<0) return; const e=h.splice(i,1)[0]; let j=-1; h.forEach((x,n)=>{ if(x[0].split("@")[0]===UP[key]) j=n; }); h.splice(j+1,0,e); });
+    L[lay][1]=h.map(x=>x[1]).join(""); }
   const ext=L.ext.join(""), int=L.int.join("");
   const gl=k==="side"&&V.gy?`<line class="ln" x1="6" y1="${V.gy}" x2="${V.w-6}" y2="${V.gy}"/>`:"";
   /* the drawing's viewBox is the aircraft plus a margin (the frame's empty band is not drawn), so the parts come out larger */
