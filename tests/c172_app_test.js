@@ -481,6 +481,16 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(f.key === 'c172' && !f.trial && !f.flag && f.vis >= 100 && !errs.length, 'the shell file missing (404): the drawn Cessna stays, its parts there, no page error ' + JSON.stringify(f));
     errs.forEach((e) => ok(false, 'lazy shell, 404: ' + e)); await ctx.close(); }
 
+  // 1c. the phone's hangar view all the way round: no hangar mesh (the crane's hook and rope used to, from ahead and to the left) between
+  // the camera and the Cessna, at the default height and a higher one, on the default distance
+  { const { pg, ctx, errs } = await page(null, { width: 390, height: 844 });
+    await pg.evaluate('setAc("c172"); setTab("parts"); GL.setEnv("hangar")'); await pg.waitForFunction('GL.dbg()&&GL.dbg().key==="c172"&&!!GL.ap()', null, { timeout: 30000 }); await pg.waitForTimeout(600);
+    const orb = await pg.evaluate(() => { const cs0 = GL.camState(), out = []; for (const ph of [cs0.phi, 0.9]) for (let i = 0; i < 32; i++) { const th = i * Math.PI / 16; GL.setCam(th, ph, cs0.r, cs0.t); out.push([+th.toFixed(2), ph]); }
+      GL.setCam(cs0.theta, cs0.phi, cs0.r, cs0.t); return { cs0, out }; });
+    const blocked = []; for (const [th, ph] of orb.out) { await pg.evaluate(([th, ph, cs]) => GL.setCam(th, ph, cs.r, cs.t), [th, ph, orb.cs0]); const n = await hangarBlocks(pg); if (n !== 0) blocked.push(`${th}/${ph}: ${n}`); }
+    ok(!blocked.length, `phone hangar view, ${orb.out.length} orbit angles: no hangar mesh between the camera and the Cessna ${blocked.join(', ')}`);
+    errs.forEach((e) => ok(false, 'phone hangar orbit: ' + e)); await ctx.close(); }
+
   // 2. no 3D (three.js blocked): the Cessna's 2D drawing is clickable, its parts open
   { const { pg, ctx, errs } = await page(pg => pg.route('**/vendor/three-r128.min.js', r => r.abort('failed')), { width: 400, height: 820 });
     ok(await pg.evaluate('!GLOK'), 'no 3D when three.js is blocked');

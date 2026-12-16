@@ -65,7 +65,11 @@ function buildHangar(c){
       const len=Math.hypot(x1-x0,y1-y0), g=new THREE.BoxGeometry(len+0.05,0.5,0.55); g.rotateZ(Math.atan2(y1-y0,x1-x0)); P(steel,g.translate((x0+x1)/2,(y0+y1)/2-0.22,z)); }
     [-Hw+0.35,Hw-0.35].forEach(x=>box(steel,0.5,wH,0.5,x,wH/2,z)); }                                                                        /* columns */
   [-1,1].forEach(sx=>box(steel,0.5,0.6,Ld-1,sx*(Hw-1.2),wH-0.6,zc));                                                                           /* crane rails */
-  const bz=zc-Ld*0.12; box(yellow,2*(Hw-1.2),0.8,1.0,0,wH-1.2,bz); box(darkM,1.8,0.7,1.5,-sSp*0.12,wH-2.1,bz); cyl(darkM,0.07,Math.max(4,wH-6),"y",-sSp*0.12,wH-2.4-Math.max(4,wH-6)/2,bz,8); box(redM,0.5,0.7,0.5,-sSp*0.12,6.0,bz);   /* bridge, trolley, hoist rope and hook */
+  /* (c7) the hook hangs 6 m up, out of an airliner's way; a small aircraft in this airliner-size shell (the Cessna) is watched from about
+     8 m up and 16 m out, so from ahead and to the left the hook and its rope stood right between the camera and the aircraft (the phone's
+     «red box on a black pole»): for it the hook is hoisted up under the trolley. The airliners' crane is unchanged. */
+  const hoist=c.H<sH, ropeL=hoist?1.2:Math.max(4,wH-6), hookY=hoist?wH-2.4-ropeL-0.35:6.0;
+  const bz=zc-Ld*0.12; box(yellow,2*(Hw-1.2),0.8,1.0,0,wH-1.2,bz); box(darkM,1.8,0.7,1.5,-sSp*0.12,wH-2.1,bz); cyl(darkM,0.07,ropeL,"y",-sSp*0.12,wH-2.4-ropeL/2,bz,8); box(redM,0.5,0.7,0.5,-sSp*0.12,hookY,bz);   /* bridge, trolley, hoist rope and hook */
   [-1,1].forEach(sx=>box(darkM,1.2,0.9,1.6,sx*(Hw-1.2),wH-1.2,bz));
   const lampM=MB("#fff6e0"); night.push([lampM,"#ffffff","#ffd9a0"]);
   for(let r=0;r<NR*2;r++){ const z=zF+3+(Ld-6)*r/(NR*2-1); [-0.62,0,0.62].forEach(k=>{ const x=Hw*k; P(lampM,new THREE.BoxGeometry(2.0,0.14,0.45).translate(x,arcY(x)-0.9,z)); P(darkM,new THREE.BoxGeometry(2.1,0.1,0.55).translate(x,arcY(x)-0.78,z)); }); }
