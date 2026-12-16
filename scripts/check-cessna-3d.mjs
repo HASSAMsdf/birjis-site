@@ -27,7 +27,12 @@ const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, "content/catalog/parts.js
 const KNOWN = [/GPU stall due to ReadPixels/, /Failed to load resource: the server responded with a status of 404/];
 const b = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 let bad = 0, checks = 0; const report = { three: null, sizes: {} };
-const SH_TOL = 0.005; // the shadow sums: see the first use below
+// the ground shadow's sums (the viewer's own contact-shadow target, read once the picture is still): the same pose gives the same sum to
+// the last digit on the software renderer, 8 runs of the steps below, 4 with every core busy (the 0.35 % of a review run was the
+// propeller: «play» left it wherever it stopped and the reset did not bring it back; it does since). A real fault moves it far more:
+// measured on this model, an aileron left 0.3 m out -0.75 %, the nose wheel 0.3 m out +0.15 %, the propeller turned 0.5 rad +0.09 %.
+// A part moved only up or down leaves a top-down shadow as it was, so the check is about parts left apart sideways.
+const SH_TOL = 0.0005;
 const ok = (cond, what) => { checks++; if (!cond) { bad++; console.log("FAIL " + what); } return !!cond; };
 
 // in the page: a point of the picture where the viewer's own picking answers this part (triangle centres of the part's own meshes, nearest the middle first)
@@ -142,6 +147,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const surfaces = () => ev(() => { const o = []; __v3d.scene.traverse((x) => { if (/^(aileron_[rl]|wing_flaps_[rl])$/.test(x.name)) o.push(x.rotation.z); }); o.push(__v3d.parts.elevator.rotation.z, __v3d.parts.rudder.rotation.y); return o; });
   await press("play"); await settle(600); const sf1 = await surfaces(); await set("system", "fuel"); await press("reset"); await settle(700); const sf2 = await surfaces(), menus = await ev(() => ["system", "view", "tour", "pick"].map((k) => document.querySelector(`#v3d select[data-s="${k}"]`).value).join("|"));
   ok(sf1.some((x) => Math.abs(x) > 0.005) && sf2.every((x) => x === 0) && menus === "|general||", `${name}: reset after «play» and a system: the control surfaces are at neutral and the menus show what is on (${menus})`);
+  ok(Math.abs(await ev(() => __v3d.propTurn())) < 1e-9, `${name}: reset after «play»: the propeller is back at rest (${await ev(() => __v3d.propTurn())} rad off)`);
   // what the second review found (fixed since): each of these failed on the code before those fixes
   const seen = (id) => ev((id) => { for (let q = __v3d.parts[id]; q; q = q.parent) if (!q.visible) return false; return true; }, id), isoText = () => ev(() => document.querySelector('#v3d .vcard [data-c="iso"]')?.textContent);
   await set("pick", "rudder"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await set("pick", "battery"); await settle(200);
@@ -152,11 +158,11 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   await set("system", "structure"); await settle(200); const sl = [await sysLit("wing"), await sysLit("aileron"), await sysLit("wing_flaps")]; await press("lab"); await settle(300); await set("system", "engine"); await settle(200);
   const el = [await sysLit("cylinder_assembly"), await sysLit("oil_filter"), await sysLit("magnetos")]; await press("reset"); await settle(700);
   ok(sl[0] > 0 && !sl[1] && !sl[2] && el[0] > 0 && !el[1] && !el[2], `${name}: a system's colour lights its own parts only, not other systems' parts mounted in them (structure: wing, aileron, flaps ${sl}; engine in the lab: cylinders, oil filter, magnetos ${el})`);
-  const shadowSum = () => ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(2); });
+  const shadowSum = async () => { await pg.waitForFunction("!__v3d.state().awake", null, { timeout: 20000 }).catch(() => {});   // nothing moving: every tween done, and with it the shadow it redraws
+    return ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(3); }); };
   const sh0 = await shadowSum(); await press("lab"); await settle(300); await press("explode"); await settle(300); await press("explode"); await settle(300); await press("lab"); await settle(300); const sh1 = await shadowSum();
   await set("pick", "fuselage"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await press("explode"); await settle(300); await press("explode"); await settle(300); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); const sh2 = await shadowSum(); await press("reset"); await settle(700);
-  // the tolerance: with nothing out of place the sums were seen up to 0.35 % apart on the software renderer (a review run of check.sh); 0.5 %
-  // keeps that noise out, and a part left apart (a wing, the engine) moves the whole shadow far more
+  // the tolerance: SH_TOL above (0.05 %)
   ok(sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * SH_TOL && Math.abs(sh2 - sh0) <= sh0 * SH_TOL, `${name}: the shadow on the ground stays the whole aircraft's after the parts are taken apart and back in the engine lab, or while one part is shown alone (${sh0} / ${sh1} / ${sh2})`);
   // and what the third review found
   await set("pick", "aileron"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await set("pick", "wing"); await settle(200);
@@ -250,7 +256,8 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   // the same, taken apart (the baked shade stays off on separated parts) and in the engine lab (the shadow on the ground is the aircraft's once it closes)
   const lose = async (bake) => { await ev(() => __lc.loseContext()); await settle(500); await ev(() => __lc.restoreContext()); await settle(800); if (bake) await pg.waitForFunction("!__v3d.shade.ao || !__v3d.shade.ao.pending", null, { timeout: 120000 }); };   // the bake waits while the lab is open
   const aoK = () => ev(() => { const k = new Set(); __v3d.scene.traverse((m) => { if (m.isMesh && m.material.aoMap) k.add(m.material.aoMapIntensity); }); return [...k].join(); });
-  const shadowSum = () => ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(2); });
+  const shadowSum = async () => { await pg.waitForFunction("!__v3d.state().awake", null, { timeout: 20000 }).catch(() => {});   // nothing moving: every tween done, and with it the shadow it redraws
+    return ev(() => { const v = __v3d, t = v.shade.shadowTarget, buf = new Uint8Array(t.width * t.height * 4); v.renderer.readRenderTargetPixels(t, 0, 0, t.width, t.height, buf); let s = 0; for (const x of buf) s += x; return +(s / (t.width * t.height)).toFixed(3); }); };
   await press("explode"); await settle(1000); await lose(true); const ao1 = await aoK(); await press("explode"); await settle(1000); const ao2 = await aoK();
   const sh0 = await shadowSum(); await press("lab"); await settle(1200); await lose(false); await press("lab"); await settle(1200); const sh1 = await shadowSum();
   ok(ao1 === "0" && ao2 === "1" && sh0 > 1 && Math.abs(sh1 - sh0) <= sh0 * SH_TOL, `motion on: the context lost while taken apart keeps the baked shade off the separated parts (${ao1}, back together ${ao2}), and lost in the engine lab leaves the aircraft's shadow on the ground (${sh0} / ${sh1})`);

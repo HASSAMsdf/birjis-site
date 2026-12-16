@@ -82,6 +82,7 @@ function boot() {
     const shell = await shellIn;
     let M; try { M = buildC172(shell ? { shell } : {}); } catch (e) { console.warn("viewer: the Cessna's outside did not fit; the drawn one stays", e); M = buildC172(); }
     scene.add(M.root); const P = M.parts, mats = M.materials, CAB = M.cabin || CABIN;
+    const PROP_REST = M.groups.prop.rotation.x;   // the propeller's resting angle (upright on the trial's outside): «play» turns it, the reset brings it back
     // ---- materials by quality level (the model's own are plain standard materials, the same on the app's older three.js)
     const swap = (old, neu) => { M.root.traverse((o) => { if (o.isMesh && o.material === old) o.material = neu; }); old.dispose(); return neu; };
     // the body paint and its two stripes: a clear coat over the colour on medium and high; on low the plain material, a little glossier
@@ -371,7 +372,9 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     host.querySelector(".vbar").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a, on = b.getAttribute("aria-pressed") !== "true";
       if (a === "reset") { if (mode.tour) tour(""); if (mode.lab) lab(false); select(null);
         if (mode.explode || Object.values(P).some((g) => g.position.distanceToSquared(g.userData.base) > 1e-6)) setMode("explode", false);   // a part taken out with «فكّ القطعة» goes home too
-        if (mode.cut) setMode("cut", false); system(""); setMode("xray", false); isolate(null); spin(false); anim.surfaces = anim.flow = false; level0(); flow.visible = false; ["play", "flow"].forEach((k) => host.querySelector(`[data-a="${k}"]`).setAttribute("aria-pressed", "false")); view("general"); }
+        if (mode.cut) setMode("cut", false); system(""); setMode("xray", false); isolate(null); spin(false); anim.surfaces = anim.flow = false; level0();
+        // the propeller back at rest, and the ground's shadow drawn again with it (it stopped wherever «play» left it, and the shadow kept that)
+        if (M.groups.prop.rotation.x !== PROP_REST) { M.groups.prop.rotation.x = PROP_REST; M.groups.prop.updateMatrixWorld(true); contactShadow(); } flow.visible = false; ["play", "flow"].forEach((k) => host.querySelector(`[data-a="${k}"]`).setAttribute("aria-pressed", "false")); view("general"); }
       else if (a === "explode" || a === "xray" || a === "cut") setMode(a, on);
       else if (a === "play") { spin(on); anim.surfaces = on; b.setAttribute("aria-pressed", String(on)); if (!on) level0(); req(); }
       else if (a === "flow") { anim.flow = on; flow.visible = on; b.setAttribute("aria-pressed", String(on)); req(); }
@@ -424,7 +427,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     addEventListener("pageshow", (e) => { if (e.persisted && !gone) req(); });   // back from the browser's page cache: one picture, in case the canvas was emptied meanwhile
 
     // test / check:3d hook: it appears once the first picture is drawn (frame()), so «the viewer is there» also means «the viewer has drawn»
-    hook = { level, three: THREE.REVISION, trial /* the trial model's outside, or the drawn one when its file did not load */, detail, shade, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
+    hook = { level, three: THREE.REVISION, trial /* the trial model's outside, or the drawn one when its file did not load */, detail, shade, propTurn: () => M.groups.prop.rotation.x - PROP_REST /* 0 at rest */, stats: () => { renderer.render(scene, camera); return { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }; },
       nodes: () => Object.keys(P), select, box: (g) => { const was = []; g.traverse((o) => { was.push([o, o.visible]); o.visible = true; }); let x = g.parent; const up = []; while (x) { up.push([x, x.visible]); x.visible = true; x = x.parent; }
         const b = new THREE.Box3(); g.updateWorldMatrix(true, true); g.traverse((o) => { if (o.isMesh && !o.userData.fx) b.expandByObject(o, true); }); [...was, ...up].forEach(([o, v]) => (o.visible = v)); const r = (v) => [v.x, v.y, v.z].map((n) => Math.round(n * 100) / 100);
         return { center: r(b.getCenter(new THREE.Vector3())), size: r(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }, setMode, system, view, lab, tour, explode: (on) => setMode("explode", on), parts: P, tone, env: (e) => { setEnv(e); relight(true); }, scene, renderer, camera, controls, lights: { hemi, sun }, req, dispose, pickAt: (x, y) => { const h = pick(x, y); return h ? h.g.userData.part_id : null; } /* the part a click at this point of the page would choose */, state: () => ({ awake: !!raf, pixelRatio: pr, ceiling: prTop, memory: { ...renderer.info.memory } }) };

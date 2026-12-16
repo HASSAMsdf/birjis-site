@@ -7,10 +7,10 @@
    "viewport": "390x844",
    "level": "low",
    "before": {
-    "calls": 70,
-    "triangles": 71041,
-    "geometries": 72,
-    "textures": 9
+    "calls": 69,
+    "triangles": 72569,
+    "geometries": 71,
+    "textures": 8
    },
    "pixelRatio": 1,
    "ceiling": 1.5,
@@ -27,59 +27,62 @@
     "groupWithoutShape": [
      "engine_io360"
     ],
-    "noFreePoint": []
+    "noFreePoint": [],
+    "coveredInNormalView": {
+     "nose_gear_fork": "under the nose-wheel fairing of the trial model: tapped in the inside view, or chosen in the list"
+    }
    },
    "paints": [
     "f4f5f7/d44545/385995",
     "ffb23e/d44545/385995",
-    "1b2433/d44545/385995",
+    "1b2433/d44545/f4f5f7",
     "9aa3ad/d44545/385995",
-    "b8322c/d44545/385995",
+    "b8322c/f4f5f7/385995",
     "2f7d57/d44545/385995",
     "5fa4ea/d44545/385995"
    ],
    "environments": {
     "studio": {
-     "drawCalls": 70
+     "drawCalls": 69
     },
     "hangar": {
-     "drawCalls": 76
+     "drawCalls": 75
     },
     "sky": {
-     "drawCalls": 76
+     "drawCalls": 75
     }
    },
    "exploded": {
     "moved": 77,
     "stats": {
-     "calls": 69,
-     "triangles": 69129,
-     "geometries": 152,
-     "textures": 14
+     "calls": 68,
+     "triangles": 70657,
+     "geometries": 151,
+     "textures": 13
     }
    },
    "xray": {
     "insidePartsShown": 69,
     "stats": {
-     "calls": 143,
-     "triangles": 90029,
-     "geometries": 152,
-     "textures": 14
+     "calls": 142,
+     "triangles": 91557,
+     "geometries": 151,
+     "textures": 13
     }
    },
    "lab": {
     "stats": {
      "calls": 34,
      "triangles": 4654,
-     "geometries": 153,
-     "textures": 14
+     "geometries": 152,
+     "textures": 13
     }
    },
    "after": {
-    "calls": 70,
-    "triangles": 71041,
-    "geometries": 153,
-    "textures": 14
+    "calls": 69,
+    "triangles": 72569,
+    "geometries": 152,
+    "textures": 13
    },
    "disposed": {
     "geometries": 0,
@@ -93,10 +96,10 @@
    "viewport": "1280x800",
    "level": "high",
    "before": {
-    "calls": 70,
-    "triangles": 71041,
-    "geometries": 73,
-    "textures": 13
+    "calls": 69,
+    "triangles": 72569,
+    "geometries": 72,
+    "textures": 11
    },
    "pixelRatio": 2,
    "ceiling": 2,
@@ -113,59 +116,62 @@
     "groupWithoutShape": [
      "engine_io360"
     ],
-    "noFreePoint": []
+    "noFreePoint": [],
+    "coveredInNormalView": {
+     "nose_gear_fork": "under the nose-wheel fairing of the trial model: tapped in the inside view, or chosen in the list"
+    }
    },
    "paints": [
     "f4f5f7/d44545/385995",
     "ffb23e/d44545/385995",
-    "1b2433/d44545/385995",
+    "1b2433/d44545/f4f5f7",
     "9aa3ad/d44545/385995",
-    "b8322c/d44545/385995",
+    "b8322c/f4f5f7/385995",
     "2f7d57/d44545/385995",
     "5fa4ea/d44545/385995"
    ],
    "environments": {
     "studio": {
-     "drawCalls": 70
+     "drawCalls": 69
     },
     "hangar": {
-     "drawCalls": 76
+     "drawCalls": 75
     },
     "sky": {
-     "drawCalls": 80
+     "drawCalls": 79
     }
    },
    "exploded": {
     "moved": 77,
     "stats": {
-     "calls": 70,
-     "triangles": 71041,
-     "geometries": 153,
-     "textures": 25
+     "calls": 69,
+     "triangles": 72569,
+     "geometries": 152,
+     "textures": 23
     }
    },
    "xray": {
     "insidePartsShown": 69,
     "stats": {
-     "calls": 143,
-     "triangles": 90029,
-     "geometries": 153,
-     "textures": 25
+     "calls": 142,
+     "triangles": 91557,
+     "geometries": 152,
+     "textures": 23
     }
    },
    "lab": {
     "stats": {
      "calls": 34,
      "triangles": 4654,
-     "geometries": 154,
-     "textures": 25
+     "geometries": 153,
+     "textures": 23
     }
    },
    "after": {
-    "calls": 70,
-    "triangles": 71041,
-    "geometries": 154,
-    "textures": 25
+    "calls": 69,
+    "triangles": 72569,
+    "geometries": 153,
+    "textures": 23
    },
    "disposed": {
     "geometries": 0,
@@ -179,5 +185,12 @@
  "deepLink": {
   "url": "/c172/?parts=wing",
   "card": "/c172/parts/wing/"
+ },
+ "shellMissing": {
+  "trial": false,
+  "parts": 100,
+  "triangles": 19647,
+  "card": true,
+  "asked": 2
  }
 }
