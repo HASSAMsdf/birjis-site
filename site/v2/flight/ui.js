@@ -2,13 +2,15 @@
 // Arabic RTL HTML over the scene: nothing here draws into a canvas or the 3D scene. Every text is escaped; Latin words, numbers and
 // units sit inside <bdi dir="ltr">.
 //
-// createUI({ root, controls, hotspots, facts, sys?, onControl?(id), onCardClose?() }) ->
+// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?() }) ->
 //   { card(id, sys), closeCard(), sheet(ids, handlers), closeSheet(), update(sys), toast(text, ms?), feedback(), setMuted(bool),
 //     cardId, sheetIds, el, destroy() }
 //   controls  data/cockpit-controls.json (whole object: its "groups" name a sheet of several elements) or its controls array
 //   hotspots  content/c172/cockpit.json (or its hotspots array): the «اقرأ عنه» text of each element's "hotspot"
 //   facts     the "birjis:facts" map {key:{value,unit,status}} (main.js passes it): {{fact:key}} shows only a verified value, a
 //             needs_review fact «قيد التحقق», an unknown key «؟» (the rule of site/v2/cockpit/embed.js factTxt)
+//   values    P of sim/params.js (or the parsed data/c172s-training-values.json): {{v:id}} / {{v:id[i]}} in a control's fn_ar
+//             and note_ar shows «value unit» (see factTxt)
 //   onControl when given, the card of an operable element has a «تحكّم به بأزرار كبيرة» button that calls onControl(id)
 // card(id, sys): name_ar, name_en (dir ltr), the live state in words, what it does (the control's fn_ar when present, else the
 //   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
@@ -31,12 +33,43 @@
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // {{fact:key}} -> «value unit» (verified facts only); a fact still under review «قيد التحقق»; an unknown key «؟»
-export function factTxt(s, facts = {}) {
+// {{v:id}} / {{v:id[i]}} (a row of data/c172s-training-values.json, given as `values`) -> «value unit» inside <bdi dir="ltr">, the
+//   value in Western digits. The unit is left out when the text already names it right after the token (an Arabic unit word such as
+//   «قدم» or «فولت», or the unit itself) or when another token follows after «و» / "and" / "to" (a list: the unit comes once, after
+//   the last). An unknown id, or no `values`, gives «؟».
+const NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
+const UNIT_WORDS = {
+  ft: ["قدم", "أقدام", "feet", "foot"], s: ["ثانية", "ثوان", "seconds", "second"], psi: ["رطل", "psi"], V: ["فولت", "volts", "volt"],
+  A: ["أمبير", "amps", "amp"], MHz: ["ميغاهرتز", "ميغاهيرتز"], kHz: ["كيلوهرتز", "كيلوهيرتز"], "°": ["درجة", "درجات", "degrees"],
+  kt: ["عقدة", "عقد", "knots"], fpm: ["قدم في الدقيقة"], gal: ["غالون", "gallons"], rpm: ["دورة في الدقيقة"],
+};
+const LIST_NEXT = /^\s*(?:و|and\s|to\s|-|–|,)\s*\{\{v:/;
+function valueRow(vals, id) {
+  if (!vals) return null;
+  if (typeof vals.entry === "function") { try { return typeof vals.has === "function" && !vals.has(id) ? null : vals.entry(id); } catch { return null; } }
+  if (Array.isArray(vals.values)) return vals.values.find((r) => r && r.id === id) || null;
+  if (vals instanceof Map) return vals.get(id) || null;
+  return vals[id] || null;
+}
+function unitNamedAfter(unit, rest) {
+  const w = rest.replace(/^\s+/, "");
+  return [...(UNIT_WORDS[unit] || []), unit].some((word) => word && w.startsWith(word) && !/^[A-Za-z]/.test(w.slice(word.length)));
+}
+export function factTxt(s, facts = {}, values = null) {
   const FA = facts || {};
   return esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => {
     const f = FA[k];
     if (f && f.status === "verified") return `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`;
     return f ? `<span class="nr" data-k="${esc(k)}" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>` : "؟";
+  }).replace(/\{\{v:([A-Za-z0-9_.]+)(?:\[(\d+)\])?\}\}/g, (m, id, i, off, all) => {
+    const r = valueRow(values, id);
+    let x = r ? r.value : undefined;
+    if (i !== undefined) x = Array.isArray(x) ? x[Number(i)] : undefined;
+    if (typeof x !== "number" && typeof x !== "string") return "؟";
+    const rest = all.slice(off + m.length), unit = r.unit ? String(r.unit) : "";
+    const bare = !unit || LIST_NEXT.test(rest) || unitNamedAfter(unit, rest);
+    const n = typeof x === "number" ? NF.format(x) : x;
+    return `<bdi class="fact" dir="ltr">${esc(n)}${bare ? "" : (/^°|^%/.test(unit) ? "" : " ") + esc(unit)}</bdi>`;
   });
 }
 
@@ -57,7 +90,9 @@ const KEY_POS_AR = {
   "elec.stby": { ARM: "جاهزة للتغذية", OFF: "مطفأة", TEST: "اختبار" },
   "air.alt_static": { ON: "مسحوب: المصدر البديل", OFF: "مدفوع: المصدر العادي" },
   "ctl.park": { OFF: "محرَّرة", SET: "مشدودة" },
-  "elt.mode": { ARM: "جاهز", ON: "يرسل إشارة الطوارئ", RESET: "إعادة الضبط" },
+  "elt.mode": { AUTO: "تلقائي: يرسل إذا اصطدمت الطائرة", ARM: "جاهز", ON: "يرسل إشارة الطوارئ", RESET: "إعادة الضبط" },
+  "ap.met_l": { "NOSE UP": "مسحوب للخلف: المقدمة لفوق", OFF: "متروك في الوسط", "NOSE DN": "مدفوع للأمام: المقدمة لتحت" },
+  "ap.met_r": { "NOSE UP": "مسحوب للخلف: المقدمة لفوق", OFF: "متروك في الوسط", "NOSE DN": "مدفوع للأمام: المقدمة لتحت" },
   "disp.backup": { ON: "مضغوط", OFF: "غير مضغوط" },
 };
 const CB_AR = { IN: "مدفوع: الدائرة موصولة", OUT: "مسحوب: الدائرة مفصولة" };
@@ -86,10 +121,13 @@ export function sheetKind(c) {
 // the positions that spring back when let go (momentary_to: START -> BOTH, TEST -> OFF, RESET -> ARM)
 export const springs = (c) => Object.keys((c && c.momentary_to) || {});
 export const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
-export function softkeyNumber(c) { const m = /^softkey_(\d+)$/.exec((c && c.id) || ""); return m ? Number(m[1]) : 0; }
-// the label the avionics module writes above PFD softkey n, when there is one
-export function softkeyLabel(n, sys) {
-  const l = sys && sys.out && sys.out.avionics && sys.out.avionics.softkeys && sys.out.avionics.softkeys.pfd ? sys.out.avionics.softkeys.pfd[n - 1] : null;
+export function softkeyNumber(c) { const m = /^(?:mfd_)?softkey_(\d+)$/.exec((c && c.id) || ""); return m ? Number(m[1]) : 0; }
+// the display a softkey sits under: "mfd" for mfd_softkey_N, else "pfd"
+export const softkeyScreen = (c) => (/^mfd_softkey_/.test((c && c.id) || "") ? "mfd" : "pfd");
+// the label the avionics module writes above softkey n of that display (pfd or mfd), when there is one
+export function softkeyLabel(n, sys, screen = "pfd") {
+  const sk = sys && sys.out && sys.out.avionics && sys.out.avionics.softkeys, row = sk ? sk[screen] : null;
+  const l = Array.isArray(row) ? row[n - 1] : null;
   return typeof l === "string" && l.trim() ? l.trim() : null;
 }
 
@@ -129,10 +167,11 @@ function driven(key, out) {
 // the power a key or knob needs to act (the rules of sim/systems.js), or null when it needs none
 function needsPower(c, pw) {
   const k = c.state_key || "";
-  if (/^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|ptt|ptt_hand)$/.test(k)) return pw.radios;
-  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k.startsWith("pfd.") || k.startsWith("fms.")) return pw.pfd;
+  if (/^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|ptt|ptt_hand|ptt_left)$/.test(k)) return pw.radios;
+  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k === "ap.alt_sel_outer" || k.startsWith("pfd.") || k.startsWith("fms.")) return pw.pfd;
+  if (k.startsWith("mfd.")) return pw.mfd;
   if (k === "nav.gi275_baro") return pw.gi275;
-  if (k.startsWith("ap.key_")) return pw.ap;
+  if (k.startsWith("ap.key_") || k === "ap.cws") return pw.ap;
   if (k.startsWith("audio.")) return pw.audio;
   return null;
 }
@@ -170,7 +209,7 @@ export function stateOf(c, sys) {
       }
       add("اضغط");
       const n = softkeyNumber(c);
-      if (n) { const l = softkeyLabel(n, sys); if (l) add("اسمه على الشاشة الآن", l); else add("مفتاح شاشة", String(n)); }
+      if (n) { const scr = softkeyScreen(c), l = softkeyLabel(n, sys, scr); if (l) add("اسمه على الشاشة الآن", l); else add("مفتاح شاشة", scr === "mfd" ? `MFD ${n}` : String(n)); }
       if (out.lamps && out.lamps[c.id]) add("مضاء");
       break;
     }
@@ -179,6 +218,7 @@ export function stateOf(c, sys) {
       if (c.state_key === "eng.throttle") add(fr <= 0.001 ? "مسحوب كله: خمول" : fr >= 0.999 ? "مدفوع كله: قدرة كاملة" : "مفتوح", pct(fr));
       else if (c.state_key === "eng.mixture") { if (fr <= 0.001) add("مسحوب كله: قطع الوقود", "IDLE CUTOFF"); else if (fr >= 0.999) add("مدفوع كله: غني كاملاً", "FULL RICH"); else add("بين الطرفين", pct(fr)); }
       else if (c.state_key === "ctl.trim") add(x > 0.005 ? "المقدمة لفوق" : x < -0.005 ? "المقدمة لتحت" : "في الوسط", spct(x));
+      else if (Number.isFinite(c.auto_at) && x <= c.auto_at + 1e-9) add("على أوله: الشاشات تضبط إضاءتها بنفسها", "OFF");
       else add(fr <= 0.001 ? "على الصفر" : fr >= 0.999 ? "على الأقصى" : "مضبوط على", pct(fr));
       break;
     }
@@ -212,7 +252,7 @@ export const stateHTML = (parts) => parts.map((p) => `${esc(p.ar)}${p.latin ? ` 
 export const stateText = (parts) => parts.map((p) => (p.latin ? `${p.ar} ${p.latin}` : p.ar)).join("، ");
 
 // the card's inner HTML (pure)
-export function cardHTML(c, { hotspot = null, sys = null, facts = {}, control = false, titleId = "" } = {}) {
+export function cardHTML(c, { hotspot = null, sys = null, facts = {}, values = null, control = false, titleId = "" } = {}) {
   if (!c) return "";
   const h = hotspot;
   const fn = typeof c.fn_ar === "string" && c.fn_ar.trim() ? c.fn_ar : "";
@@ -222,7 +262,7 @@ export function cardHTML(c, { hotspot = null, sys = null, facts = {}, control = 
   return `<div class="fl-card-head"><h3 class="fl-card-t"${titleId ? ` id="${esc(titleId)}"` : ""}>${esc(c.name_ar)}</h3><button type="button" class="fl-x" data-close aria-label="أغلق البطاقة">×</button></div>
 <p class="fl-en" dir="ltr" lang="en">${esc(c.name_en)}</p>
 <p class="fl-state" data-state aria-live="off">${stateHTML(stateOf(c, sys))}</p>
-${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
+${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts, values)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts, values)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
 }
 
 // ---------------------------------------------------------------- DOM part (browser only)
@@ -318,7 +358,7 @@ export function createUI(opts = {}) {
   if (typeof document === "undefined") throw new Error("ui: createUI needs a document");
   const ROWS = controlsList(opts.controls), byId = new Map(ROWS.map((c) => [c.id, c])), GROUPS = groupsOf(opts.controls);
   const HS = Object.fromEntries(hotspotList(opts.hotspots).map((h) => [h.id, h]));
-  const FACTS = opts.facts || {};
+  const FACTS = opts.facts || {}, VALS = opts.values || null;
   const root = opts.root || document.body;
   ensureCss();
   const host = mk("div", "fl-ui", { dir: "rtl", lang: "ar" });
@@ -362,7 +402,7 @@ export function createUI(opts = {}) {
     if (!c) { closeCard(); return null; }
     if (sys) lastSys = sys;
     cardId = id;
-    cardEl.innerHTML = cardHTML(c, { hotspot: HS[c.hotspot] || null, sys: lastSys, facts: FACTS, control: typeof opts.onControl === "function" && c.type !== "display", titleId: cardTitle });
+    cardEl.innerHTML = cardHTML(c, { hotspot: HS[c.hotspot] || null, sys: lastSys, facts: FACTS, values: VALS, control: typeof opts.onControl === "function" && c.type !== "display", titleId: cardTitle });
     cardEl.dataset.id = id;
     cardEl.hidden = false;
     cardSig = stateText(stateOf(c, lastSys));
@@ -413,7 +453,7 @@ export function createUI(opts = {}) {
       const n = softkeyNumber(c);
       const label = () => {
         if (c.value !== undefined) return `<span>اختر</span><bdi dir="ltr">${esc(c.value)}</bdi>`;
-        if (n) { const l = softkeyLabel(n, sysOf()); return l ? `<span>اضغط</span><bdi dir="ltr">${esc(l)}</bdi>` : `<span>مفتاح شاشة <bdi dir="ltr">${n}</bdi></span>`; }
+        if (n) { const scr = softkeyScreen(c), l = softkeyLabel(n, sysOf(), scr); return l ? `<span>اضغط</span><bdi dir="ltr">${esc(l)}</bdi>` : `<span>مفتاح شاشة <bdi dir="ltr">${scr === "mfd" ? `MFD ${n}` : n}</bdi></span>`; }
         return "<span>اضغط</span>";
       };
       let lab = label();

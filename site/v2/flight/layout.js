@@ -42,15 +42,23 @@ export const COL = {
 // Latin labels as on the flat panel ([text, size in panel units]); c.label wins where the controls file has one
 export const LABELS = {
   nav_ff: ["↔", 13], com_ff: ["↔", 13], direct_to: ["D→", 8], menu: ["MENU", 8], fpl: ["FPL", 8], proc: ["PROC", 8], clr: ["CLR", 8], ent: ["ENT", 8],
-  aud_com1: ["COM1", 9], aud_com2: ["COM2", 9], aud_nav1: ["NAV1", 9], aud_nav2: ["NAV2", 9], aud_mkr: ["MKR", 9], aud_dme: ["DME", 9], aud_pa: ["PA", 9], aud_spkr: ["SPKR", 9], aud_pilot: ["PILOT", 9],
+  aud_com1: ["COM1 MIC", 7], aud_com1_rx: ["COM1", 9], aud_com2: ["COM2 MIC", 7], aud_com2_rx: ["COM2", 9], aud_coplt: ["COPLT", 9], aud_play: ["PLAY", 9],
+  aud_nav1: ["NAV1", 9], aud_nav2: ["NAV2", 9], aud_mkr: ["MKR", 9], aud_dme: ["DME", 9], aud_pa: ["PA", 9], aud_spkr: ["SPKR", 9], aud_pilot: ["PILOT", 9],
   display_backup: ["DISPLAY BACKUP", 8], afcs_ap: ["AP", 8], afcs_fd: ["FD", 8], afcs_nav: ["NAV", 8], afcs_alt: ["ALT", 8], afcs_vs: ["VS", 8], afcs_flc: ["FLC", 8],
-  afcs_hdg_mode: ["HDG", 8], afcs_apr: ["APR", 8], afcs_vnv: ["VNV", 8], afcs_up: ["UP", 8], afcs_dn: ["DN", 8], ga: ["GA", 9], ap_disc: ["AP/TRIM", 7], ptt: ["PTT", 8],
+  afcs_hdg_mode: ["HDG", 8], afcs_apr: ["APR", 8], afcs_vnv: ["VNV", 8], afcs_up: ["UP", 8], afcs_dn: ["DN", 8], afcs_bc: ["BC", 8], ga: ["GA", 9], ap_disc: ["AP/TRIM", 7], ptt: ["PTT", 8],
+  ptt_left: ["PTT", 8], cws: ["CWS", 7],
   alt_static: ["ALT STAT", 8], cabin_heat: ["HEAT", 9], cabin_air: ["AIR", 9], parking_brake: ["PARK BRK", 8], fuel_shutoff: ["FUEL", 7], elt: ["ELT", 9],
   master_alt: ["ALT", 9], master_bat: ["BAT", 9], stby_batt: ["STBY BATT", 9], avn_bus1: ["BUS1", 9], avn_bus2: ["BUS2", 9], fuel_pump: ["FUEL PUMP", 8],
   dim_displays: ["DISP", 6], dim_panel: ["PANEL", 6], dim_pedestal: ["PED", 6], dim_flood: ["FLOOD", 6], chart_light: ["CHART", 6],
 };
-// breaker rows: hotspot → row label (embed.js cbRow labels)
+// breaker rows: hotspot → row label (embed.js cbRow labels); the controls file's cb_rows (bus, label, from_x, to_x) win when present
 const CB_ROWS = { cb_ess_bus: "ESS", cb_avn_bus1: "AVN1", cb_avn_bus2: "AVN2", cb_bus1: "BUS1", cb_bus2: "BUS2", cb_xfeed: "XFEED" };
+// a breaker's own label in at most two lines (split at the space nearest the middle)
+export function cbLines(t) {
+  const s = String(t || "").trim(); if (s.length <= 6 || !s.includes(" ")) return s ? [s] : [];
+  let best = -1; for (let i = 0; i < s.length; i++) if (s[i] === " " && (best < 0 || Math.abs(i - s.length / 2) < Math.abs(best - s.length / 2))) best = i;
+  return [s.slice(0, best), s.slice(best + 1)];
+}
 // the flap lever's slot (flat drawing): the first detent's centre below the plate top, and the step between detents (panel units)
 const FLAP_TOP = 13, FLAP_STEP = 26;
 export const FONT = '"IBM Plex Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace';
@@ -66,6 +74,7 @@ const norm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / 
 export function createLayout(P, controls, opts = {}) {
   if (!P || typeof P.v !== "function") throw new Error("layout: P (sim/params.js) is required");
   const rows = Array.isArray(controls) ? controls : controls && controls.controls;
+  const cbRowsData = !Array.isArray(controls) && controls && Array.isArray(controls.cb_rows) ? controls.cb_rows : null;
   if (!Array.isArray(rows)) throw new Error("layout: controls must be data/cockpit-controls.json (or its controls array)");
   const v = (id) => P.v(id);
   let variant = opts.variant === "2023+" ? "2023+" : "2017-2022";
@@ -284,7 +293,8 @@ export function createLayout(P, controls, opts = {}) {
   function box(ctx, x, y, w, h, r, fill, stroke, sw = 1) { rr(x, y, w, h, r, ctx); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); } }
   function circ(ctx, x, y, r, fill, stroke, sw = 1) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); } }
   function txt(ctx, t, x, y, size, fill = COL.keyText, maxW) { ctx.font = `500 ${size}px ${FONT}`; ctx.fillStyle = fill; ctx.textAlign = "center"; ctx.textBaseline = "middle"; if (maxW) ctx.fillText(t, x, y, maxW); else ctx.fillText(t, x, y); }
-  const labelOf = (c) => (LABELS[c.id] ? LABELS[c.id] : c.label ? [c.label, 9] : null);
+  // an MFD bezel key or knob (twin = its PFD counterpart) carries the PFD one's label
+  const labelOf = (c) => (LABELS[c.id] ? LABELS[c.id] : c.twin && LABELS[c.twin] ? LABELS[c.twin] : c.label ? [c.label, 9] : null);
   const ROUND = (c) => c.at && Math.abs(c.at[2] - c.at[3]) < 1e-6;
   // the paint of one element around (0, 0), in its own units (w, h = its flat size)
   function decor(ctx, c, w, h) {
@@ -311,7 +321,11 @@ export function createLayout(P, controls, opts = {}) {
     }
     if (art === "knob" || art === "knob_inner" || art === "knob_small") { circ(ctx, 0, 0, w / 2, COL.knob, COL.knobRing, 2); circ(ctx, 0, 0, (w / 2) * 0.55, COL.knobIn, COL.knobRing, 1); if (lab) txt(ctx, lab[0], 0, w / 2 + 7, lab[1], COL.label); return; }
     if (art === "knob_outer") { circ(ctx, 0, 0, w / 2 + 1.5, "#1d1f23", COL.knobRing, 2); return; }
-    if (art === "breaker") { circ(ctx, 0, 0, w / 2, COL.dark, COL.ring, 1); if (c.id === "cb_alt_field") txt(ctx, "ALT FIELD", 0, h / 2 + 5, 5.5, COL.label); return; }
+    if (art === "breaker") { circ(ctx, 0, 0, w / 2, COL.dark, COL.ring, 1); cbLines(c.label || (c.id === "cb_alt_field" ? "ALT FIELD" : "")).forEach((t, i) => txt(ctx, t, 0, h / 2 + 5 + i * 5.5, 5, COL.label, w + 3)); return; }
+    if (art === "met_half") {   // one half of the manual electric trim switch on the wheel (the two move together)
+      box(ctx, -w / 2 - 1.5, -h / 2 - 1.5, w + 3, h + 3, 4, "#15161a"); box(ctx, -w / 2, -h / 2, w, h, 4, COL.rocker, COL.rockerStroke, 1);
+      ctx.fillStyle = COL.rockerFlip; ctx.fillRect(-w / 2 + 3, -1, w - 6, 2); return;
+    }
     if (art === "key_switch") {
       circ(ctx, 0, 0, w / 2, COL.knobIn, COL.knobRing, 2); circ(ctx, 0, 0, w / 4, "#2a2c31", "#6a6f78", 1.5);
       const pos = Array.isArray(c.positions) ? c.positions : [], ang = P.has("ck.ignition_deg") ? v("ck.ignition_deg") : [];
@@ -367,11 +381,18 @@ export function createLayout(P, controls, opts = {}) {
     b.fillStyle = "#44474d"; b.fillRect(R.ped.x, R.ped.y, R.ped.w, R.ped.h);
     b.fillStyle = "#3c3f44"; b.fillRect(R.ped.x, R.ped.y + L1 * R.ped.pxm, R.ped.w, L2 * R.ped.pxm);   // the tunnel top, a shade darker
     // breaker row labels (band) and the controls
-    const rowsCB = {};
-    for (const c of rows) if (c.art === "breaker" && CB_ROWS[c.hotspot]) (rowsCB[c.hotspot] ||= []).push(rect(c));
-    for (const [hs, rs] of Object.entries(rowsCB)) { const x = rs.reduce((q, r) => q + r[0], 0) / rs.length, y = rs[0][1] + 22;
-      const reg = regionOf(x, y); if (reg === "upper") { a.setTransform(Q, 0, 0, Q, 0, 0); txt(a, CB_ROWS[hs], x, y, 8, COL.label); }
-      else { const g = x < pu0 ? R.bandL : R.bandR, ox = x < pu0 ? x : x - pu1; b.setTransform(Q, 0, 0, Q, g.x + ox * Q, g.y + (y - vb) * Q); txt(b, CB_ROWS[hs], 0, 0, 8, COL.label); } }
+    const labelAt = (t, x, y, maxW) => {
+      const reg = regionOf(x, y); if (reg === "upper") { a.setTransform(Q, 0, 0, Q, 0, 0); txt(a, t, x, y, 8, COL.label, maxW); }
+      else { const g = x < pu0 ? R.bandL : R.bandR, ox = x < pu0 ? x : x - pu1; b.setTransform(Q, 0, 0, Q, g.x + ox * Q, g.y + (y - vb) * Q); txt(b, t, 0, 0, 8, COL.label, maxW); }
+    };
+    const cbs = rows.filter((c) => c.art === "breaker" && c.at);
+    if (cbRowsData && cbs.length) {   // one label per bus under its breakers (below their own two-line labels)
+      for (const r of cbRowsData) { const of = cbs.filter((c) => c.bus === r.bus), y = (of.length ? rect(of[0]) : rect(cbs[0]))[1] + 28; labelAt(String(r.label || r.bus), (r.from_x + r.to_x) / 2, y, r.to_x - r.from_x + 14); }
+    } else {
+      const rowsCB = {};
+      for (const c of cbs) if (CB_ROWS[c.hotspot]) (rowsCB[c.hotspot] ||= []).push(rect(c));
+      for (const [hs, rs] of Object.entries(rowsCB)) labelAt(CB_ROWS[hs], rs.reduce((q, r) => q + r[0], 0) / rs.length, rs[0][1] + 22);
+    }
     for (const c of rows) {
       if (!c.at || !inVariant(c) || c.art === "yoke") continue;
       const pl = R.place(c); if (!pl) continue;

@@ -99,6 +99,24 @@ B1 (decision 31). No row is `simplified` any more (decision 23): the field is go
 - `auto_at` = the position of a continuous knob that means "automatic" (`dim.displays` fully counter-clockwise = photocell, IM 7-55).
 - Numbers inside the texts are `{{v:id}}` / `{{v:id[i]}}` tokens of `data/c172s-training-values.json`; the card shows the value and
   unit (digits in `<bdi>`).
+- The generator refuses a `hotspot` that is not in `content/c172/cockpit.json` (the MFD softkeys have none of their own: they point
+  at `mfd`) and a breaker that reaches the pedestal (`ck.pedestal_u`): the row runs x 75 to 768, 22 apart, 33 between buses.
+
+### What the page does with the rows of step B1
+- `ui.js` `factTxt(text, facts, values)`: `{{v:id}}` / `{{v:id[i]}}` → `<bdi class="fact" dir="ltr">value unit</bdi>` (Western digits,
+  `Intl.NumberFormat("en-US")`), the unit left out when the text names it right after the token (an Arabic unit word such as «قدم»,
+  or the unit itself) or when another token follows after «و» / "and" / "to" (a list: the unit once, after the last). No `values`,
+  an unknown id or an array without its index → «؟», never the raw token. `createUI({ values: P })` (main.js passes P).
+- Card words: ELT AUTO, the MET halves (NOSE UP / OFF / NOSE DN), the dimmer at its `auto_at` end («على أوله: الشاشات تضبط
+  إضاءتها بنفسها» OFF); MFD softkeys read `out.avionics.softkeys.mfd` (else «مفتاح شاشة MFD n»); `mfd.*`, `ap.cws`,
+  `ap.alt_sel_outer` and `radio.ptt_left` say «لا كهرباء» without their power.
+- `cockpit3d.js`: art `met_half` = a small rocker (role `rocker`, tilted by its spring positions); the display dimmer at or below
+  `auto_at` keeps the screens at full brightness (automatic). `layout.js`: each breaker's `label` under it in up to two lines, the
+  bus name of `cb_rows` under the row; the MFD bezel keys carry their PFD twin's label; COM1 MIC / COM1 / COM2 MIC / COM2 / COPLT /
+  PLAY, BC, CWS and the left PTT have their Latin labels.
+- `main.js`: `ptt_left` and `cws` act while held (like PTT and A/P TRIM DISC); the breaker toast names the tripped breaker's label.
+  A MET half alone does nothing (both must be held the same way): the wheels' sheet holds both; a two-finger or combined control is
+  step B5.
 
 ## The view snapshot (main → displays)
 `main.js` builds one plain object per frame from `sys.out` and the flight state; `displays.js` reads only this:

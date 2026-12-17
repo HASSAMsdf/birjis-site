@@ -24,6 +24,17 @@ test("173 rows, unique ids, every operable row has a state key", () => {
   for (const c of ROWS) if (c.type !== "display") assert.ok(c.state_key, `${c.id}: no state key`);
 });
 
+test("the breaker row stays on the lower panel, left of the pedestal (else it would be drawn on the pedestal face)", () => {
+  const pu0 = P.v("ck.pedestal_u")[0];
+  for (const c of ROWS) if (c.art === "breaker") assert.ok(c.at[0] + c.at[2] / 2 < pu0, `${c.id} at x ${c.at[0]}`);
+});
+
+test("every row's hotspot is a hotspot of content/c172/cockpit.json (its card's «اقرأ عنه»)", () => {
+  const HS = new Set(JSON.parse(fs.readFileSync(ROOT + "content/c172/cockpit.json", "utf8")).hotspots.map((h) => h.id));
+  for (const c of ROWS) if (c.hotspot != null) assert.ok(HS.has(c.hotspot), `${c.id}: ${c.hotspot}`);
+  assert.equal(ROWS.find((c) => c.id === "mfd_softkey_1").hotspot, "mfd", "the MFD softkeys point at the MFD (no hotspot of their own)");
+});
+
 test("every row has fn_ar, fn_en and src; confirmed is a boolean and confirmed:false says why", () => {
   for (const c of ROWS) {
     for (const k of ["fn_ar", "fn_en", "src"]) assert.ok(typeof c[k] === "string" && c[k].trim().length > 8, `${c.id}: ${k}`);

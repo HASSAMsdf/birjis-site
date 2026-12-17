@@ -174,6 +174,7 @@ function rolesOf(c) {
   if (a === "knob" || a === "knob_small" || a === "knob_inner") return c.type === "momentary" ? [["knob", "knob"]] : [["knob", "knob"], ["mark", "pointer"]];
   if (a === "knob_outer") return [["knob", "outer"], ["mark", "outerMark"]];
   if (a === "breaker") return [["breaker", "breaker"]];
+  if (a === "met_half") return [["cap", "rocker"]];   // one half of the manual electric trim switch on the wheel: a small rocker
   if (a === "key_switch") return [["knob", "barrel"], ["mark", "keyBlade"]];
   if (a === "outlet" || a === "jack") return [["knob", "plug"]];
   if (a === "flap_lever") return [["mark", "flapStem"], ["mark", "flapHandle"], ["mark", "flapInd"]];
@@ -500,7 +501,7 @@ export function createCockpit(opts = {}) {
   const baseOf = (e, copy) => (e.c.art === "yoke" || e.c.art === "pedals" ? M() : e.mount ? mul(yokeM(e.mount.yoke), T(e.frames[0].p[0] - L.yoke(e.mount.yoke).hub[0], e.frames[0].p[1] - L.yoke(e.mount.yoke).hub[1], e.frames[0].p[2] - L.yoke(e.mount.yoke).hub[2])) : e.baseM[copy]);
 
   // pick boxes: { m (box → cockpit, no scale), inv, h: [hx, hy, hz], part? }
-  const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, rocker: 0.01, rocker_red: 0.01, rocker3: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
+  const DEPTH = { key: keyDepth, key_lit: keyDepth, key_red: keyDepth, rocker: 0.01, rocker_red: 0.01, rocker3: 0.01, met_half: 0.01, knob: knobH, knob_small: knobH, knob_inner: knobH + outerH, knob_outer: outerH,
     pullhandle: capDepth * 2.5, breaker: 0.006, key_switch: 0.025, counter: 0.004, outlet: 0.005, jack: 0.005, flap_lever: 0.035, trim_wheel: 0.02, fuel_selector: 0.02, mic: 0.02,
     screen: 0.002, screen_part: 0.003, screen_small: 0.002, gauge: bezelDepth + 0.002, compass: housing.magnetic_compass + 0.002, aoa: housing.aoa + 0.002 };
   const mkBox = (m, h) => ({ m, inv: m.clone().invert(), h });
@@ -548,9 +549,12 @@ export function createCockpit(opts = {}) {
     const sun = new THREE.DirectionalLight("#fff6ea", 1.4); sun.position.set(-0.6, 2.6, 1.2); sun.target.position.set(0, 0.5, 0); sun.name = "cockpit-sun"; group.add(sun, sun.target);
   }
   let lightSig = "";
+  // the display dimmer at or below its auto_at position (data/cockpit-controls.json) is the automatic mode: full brightness here
+  const dispDim = byId.get("dim_displays"), dispAuto = dispDim && Number.isFinite(dispDim.auto_at) ? dispDim.auto_at : -Infinity;
   function lighting(sw, out) {
     const mainV = num(out && out.elec && out.elec.mainV), on = mainV > 0 && mainV >= minV, d = (k, def = 0) => clamp(num(sw[k], def), 0, 1);
-    const L2 = { panel: on ? d("dim.panel") : 0, ped: on ? d("dim.pedestal") : 0, flood: on ? d("dim.flood") : 0, chart: on ? d("dim.chart") : 0, disp: d("dim.displays", 1) };
+    const dd = d("dim.displays", 1);
+    const L2 = { panel: on ? d("dim.panel") : 0, ped: on ? d("dim.pedestal") : 0, flood: on ? d("dim.flood") : 0, chart: on ? d("dim.chart") : 0, disp: dd <= dispAuto + 1e-9 ? 1 : dd };
     const sig = JSON.stringify(L2); if (sig === lightSig) return false; lightSig = sig;
     matUp.emissive.setScalar(0.3 * L2.panel); matLo.emissive.setScalar(0.3 * L2.ped);
     if (kinds.capUp) kinds.capUp.mesh.material.emissive.setScalar(0.3 * L2.panel);

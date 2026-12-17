@@ -37,7 +37,8 @@ const LONG_MS = 500;      // UI: a press this long on a spring position's elemen
 const KNOB_PX = 12;       // UI: vertical drag per knob click
 const LOOK_PX = 10;       // UI: a press that moves this far on empty space is a head look
 const SKY = "#9cc3e6";    // UI: the sky seen through the windshield
-const HELD_KEYS = new Set(["ptt", "hand_mic", "ap_disc"]);   // keys that act while held down (transmit; A/P TRIM DISC held = trim interrupt)
+// keys that act while held down (transmit on either wheel's PTT or the hand mic; A/P TRIM DISC held = trim interrupt; CWS held = steer by hand)
+const HELD_KEYS = new Set(["ptt", "ptt_left", "hand_mic", "ap_disc", "cws"]);
 const NEAR_SHEET_MAX = 24;   // UI: an ad hoc group target (hits.js "near") with more elements than this opens a chooser, not every control
 const APT = (WORLD.airports || [])[0] || null;
 const PARK = (APT && APT.parking && APT.parking[0]) || { pos: [0, 0], hdg: 360 };
@@ -337,7 +338,7 @@ function openCockpit({ push = true } = {}) {
     S.knobAcc.set(id, a);
   }
 
-  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), controls: CONTROLS, hotspots: CK, facts: FACTS, sys,
+  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, sys,
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) try { cockpit.setHighlight(S.hover ? [S.hover] : [], "select"); } catch {} S.dirty = true; } });
   S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes, facts: FACTS, store, variant, P });
@@ -441,7 +442,7 @@ function openCockpit({ push = true } = {}) {
       case "ap": return [d.on ? "الطيار الآلي يعمل" : "فُصل الطيار الآلي"];
       case "ap_disc": return ["فُصل الطيار الآلي"];
       case "alt_trip": return ["فُصل المولّد: الجهد مرتفع"];
-      case "breaker": return ["انسحب قاطع ", { ltr: "ALT FIELD" }];
+      case "breaker": { const c = ROWS.find((x) => x.state_key === d.key); return ["انسحب قاطع ", { ltr: (c && c.label) || "ALT FIELD" }]; }
       case "stby": return [d.feeding ? "البطارية الاحتياطية تغذّي الناقل الأساسي" : "توقّفت البطارية الاحتياطية عن تغذية الناقل الأساسي"];
       default: return null;
     }

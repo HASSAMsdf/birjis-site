@@ -26,7 +26,7 @@ test("the yoke view: derived from the eye's own elements (the wheels, the keys o
     const pr = createLayout(P, CONTROLS, { variant }).presets();
     assert.ok(pr.yoke, variant);
     assert.equal(pr.yoke.of, "eye");
-    for (const id of ["yoke", "ap_disc", "ptt", "hand_mic"]) assert.ok(pr.yoke.ids.includes(id), `${variant}: ${id}`);
+    for (const id of ["yoke", "ap_disc", "ptt", "hand_mic", "met_trim_a", "met_trim_b", "ptt_left", "cws"]) assert.ok(pr.yoke.ids.includes(id), `${variant}: ${id}`);
     assert.ok(!pr.yoke.ids.includes("pedals"), "the pedals stay out (they are on the floor)");
     assert.equal(pr.yoke.hideYokes, false);
     for (const k of Object.keys(CONTROLS.cameras).filter((k) => k !== "eye")) {
@@ -34,6 +34,19 @@ test("the yoke view: derived from the eye's own elements (the wheels, the keys o
       assert.equal(pr[k].hideYokes, true, k);
       assert.ok(pr[k].spacing >= 0 && pr[k].els.length === pr[k].ids.length, k);
     }
+  }
+});
+
+test("every row of this variant is in the preset of its camera (the 173 rows of step B1: MFD bezel, breakers, wheel keys)", () => {
+  for (const variant of ["2023+", "2017-2022"]) {
+    const L = createLayout(P, CONTROLS, { variant }), pr = L.presets();
+    for (const c of CONTROLS.controls) {
+      if (!L.inVariant(c) || !c.camera || c.camera === "eye") continue;
+      assert.ok(pr[c.camera] && pr[c.camera].ids.includes(c.id), `${variant}: ${c.id} in ${c.camera}`);
+    }
+    for (const id of ["mfd_menu", "mfd_softkey_12", "mfd_fms_inner", "alt_sel_outer", "afcs_bc", "aud_play", "aud_com1_rx", "aud_coplt"]) assert.ok(pr.panel.ids.includes(id), `${variant}: ${id} on the panel`);
+    for (const id of ["pfd_hdg", "pfd_alt_sel", "pfd_alt_sel_outer"]) assert.ok(pr.pfd.ids.includes(id), `${variant}: ${id} at the PFD`);
+    assert.equal(CONTROLS.controls.filter((c) => c.art === "breaker" && pr.switches.ids.includes(c.id)).length, 30, `${variant}: the 30 breakers`);
   }
 });
 

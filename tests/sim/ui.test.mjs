@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, posWord, springs } from "../../site/v2/flight/ui.js";
+import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -188,4 +188,71 @@ test("card: names (English dir=ltr), live state, fn_ar first when present, «ا�
   const evil = cardHTML({ id: "x", type: "toggle", positions: ["OFF", "ON"], state_key: "elec.bat", default: "OFF", name_ar: `<img src=x onerror=1>`, name_en: `"><script>`, note_ar: "<i>" }, { sys });
   assert.doesNotMatch(evil, /<img|<script|<i>/);
   assert.equal(cardHTML(C.pedals, { hotspot: null, sys }).includes("fl-read"), false, "no hotspot: no «اقرأ عنه»");
+});
+
+// ---- step B1: the {{v:id}} tokens of the controls file and the rows added with it
+const V_TOK = /\{\{v:([^}\[]+)(?:\[(\d+)\])?\}\}/g;
+test("{{v:id}}: value and unit inside <bdi dir=ltr> in Western digits; the unit once when the text names it or a list follows", () => {
+  assert.equal(factTxt("A {{v:av.com_emergency_mhz}} B", {}, P), `A <bdi class="fact" dir="ltr">${P.v("av.com_emergency_mhz")} MHz</bdi> B`);
+  assert.equal(factTxt("({{v:afcs.alt_sel_outer_ft}} قدم)", {}, P), '(<bdi class="fact" dir="ltr">1,000</bdi> قدم)', "the text names the unit: value only");
+  assert.equal(factTxt("{{v:flaps.positions[1]}} و{{v:flaps.positions[2]}} درجة، {{v:flaps.positions[3]}}", {}, P),
+    `<bdi class="fact" dir="ltr">${P.v("flaps.positions")[1]}</bdi> و<bdi class="fact" dir="ltr">${P.v("flaps.positions")[2]}</bdi> درجة، <bdi class="fact" dir="ltr">${P.v("flaps.positions")[3]}°</bdi>`);
+  assert.equal(factTxt("{{v:av.knob_box_s}} s", {}, P), `<bdi class="fact" dir="ltr">${P.v("av.knob_box_s")}</bdi> s`);
+  assert.equal(factTxt("{{v:av.knob_box_s}} since", {}, P), `<bdi class="fact" dir="ltr">${P.v("av.knob_box_s")} s</bdi> since`, "a Latin word that only starts like the unit is not the unit");
+  // the raw values file works as well as P; no values, an unknown id or an array without index: «؟», never the raw token
+  assert.equal(factTxt("{{v:av.com_emergency_mhz}}", {}, read("data/c172s-training-values.json")), factTxt("{{v:av.com_emergency_mhz}}", {}, P));
+  assert.equal(factTxt("{{v:av.com_emergency_mhz}}", {}), "؟");
+  assert.equal(factTxt("{{v:no.such}} {{v:flaps.positions}} {{v:flaps.positions[99]}}", {}, P), "؟ ؟ ؟");
+  assert.equal(factTxt("<b>{{v:elec.outlet_v}}</b>", {}, P), '&lt;b&gt;<bdi class="fact" dir="ltr">12 V</bdi>&lt;/b&gt;');
+});
+
+test("every card with the values shows each {{v:id}} as its number in a <bdi>, never a raw token or «؟»", () => {
+  const sys = make();
+  let n = 0;
+  for (const c of ROWS) {
+    const html = cardHTML(c, { hotspot: HS[c.hotspot] || null, sys, facts: FACTS, values: P });
+    assert.doesNotMatch(html, /\{\{v:/, c.id);
+    for (const k of ["fn_ar", "note_ar"]) for (const m of String(c[k] || "").matchAll(V_TOK)) {
+      const x = m[2] === undefined ? P.v(m[1]) : P.v(m[1])[Number(m[2])];
+      const shown = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(x);
+      assert.match(html, new RegExp(`<bdi class="fact" dir="ltr">${shown.replace(/[.]/g, "\\.")}( [^<]+|°)?</bdi>`), `${c.id}.${k}: ${m[0]}`);
+      n++;
+    }
+    if (/\{\{v:/.test(c.fn_ar || "")) assert.doesNotMatch(html.split('class="fl-fn"')[1].split("</p>")[0], /؟/, `${c.id}: a token did not resolve`);
+  }
+  assert.ok(n >= 10, `tokens checked: ${n}`);
+  const noVals = cardHTML(C.com_ff, { sys });
+  assert.doesNotMatch(noVals, /\{\{v:/, "no values: never the raw token");
+});
+
+test("the rows added in step B1: words for their positions, MFD softkeys, power they need, the dimmer's automatic end", () => {
+  const sys = make();
+  assert.equal(posWord(C.elt, "AUTO"), "تلقائي: يرسل إذا اصطدمت الطائرة");
+  assert.ok(has(parts("elt", sys), "تلقائي: يرسل إذا اصطدمت الطائرة", "AUTO"), "the ELT starts on AUTO");
+  for (const id of ["met_trim_a", "met_trim_b"]) {
+    assert.equal(sheetKind(C[id]), "positions", id);
+    assert.deepEqual(springs(C[id]).sort(), ["NOSE DN", "NOSE UP"], id);
+    assert.ok(has(parts(id, sys), "متروك في الوسط", "OFF"), id);
+    assert.ok(posWord(C[id], "NOSE UP") && posWord(C[id], "NOSE DN"), id);
+  }
+  for (const id of ["cws", "ptt_left", "aud_play", "afcs_bc", "mfd_menu", "mfd_softkey_4"]) assert.equal(sheetKind(C[id]), "press", id);
+  assert.equal(softkeyNumber(C.mfd_softkey_4), 4);
+  assert.equal(softkeyScreen(C.mfd_softkey_4), "mfd");
+  assert.equal(softkeyScreen(C.softkey_4), "pfd");
+  assert.ok(has(parts("mfd_softkey_4", sys), "مفتاح شاشة", "MFD 4"));
+  const fake = { sw: {}, out: { avionics: { softkeys: { pfd: ["", "", "", "PFD"], mfd: ["", "", "", "TERRAIN"] } } } };
+  assert.equal(softkeyLabel(4, fake, "mfd"), "TERRAIN");
+  assert.ok(has(stateOf(C.mfd_softkey_4, fake), "اسمه على الشاشة الآن", "TERRAIN"));
+  assert.ok(has(stateOf(C.softkey_4, fake), "اسمه على الشاشة الآن", "PFD"));
+  // cold and dark: the MFD keys, the left PTT, CWS and the PLAY key have no power to act
+  for (const id of ["mfd_menu", "mfd_softkey_4", "ptt_left", "cws", "aud_play", "afcs_bc", "alt_sel_outer"]) assert.ok(has(parts(id, sys), "لا كهرباء: لا يستجيب الآن"), id);
+  sys.set("master_bat", "ON"); sys.set("avn_bus1", "ON"); sys.set("avn_bus2", "ON"); sys.step(0.1);
+  for (const id of ["mfd_menu", "ptt_left", "aud_play", "cws"]) assert.ok(!has(parts(id, sys), "لا كهرباء: لا يستجيب الآن"), id);
+  // the display dimmer at its automatic end, then turned up
+  assert.ok(has(parts("dim_displays", sys), "على أوله: الشاشات تضبط إضاءتها بنفسها", "OFF"));
+  sys.set("dim_displays", 0.5);
+  assert.ok(has(parts("dim_displays", sys), "مضبوط على", "50%"));
+  // the new breakers speak like the old ones
+  sys.set("cb_avn2_mfd", "OUT");
+  assert.ok(has(parts("cb_avn2_mfd", sys), "مسحوب: الدائرة مفصولة", "OUT"));
 });

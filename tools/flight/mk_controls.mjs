@@ -9,6 +9,7 @@
 //   the CRG and the IM, no copied sentence (checked by an n-gram comparison with both documents before adoption).
 // - data/c172s-training-values.json: numbers inside function texts are {{v:id}} / {{v:id[i]}} tokens of its rows.
 // - data/avionics.json: the labels of each softkey on each level.
+// - content/c172/cockpit.json: only its hotspot ids (every row's hotspot must be one of them).
 // What it adds to the 104 controls of Phase 3 (no "simplified" any more): the MFD bezel (its right-side knobs and keys,
 // its 12 softkeys), the PFD HDG and ALT knobs, the outer ALT SEL knobs, the BC key, the audio PLAY and COM receive keys,
 // COPLT, the two halves of the manual electric trim switch, CWS and the left wheel PTT; the breakers are the 30 of
@@ -24,6 +25,7 @@ const CHECK = process.argv.includes("--check");
 const MAP = JSON.parse(fs.readFileSync(path.join(HERE, "map-verified.json"), "utf8"));
 const VALS = JSON.parse(fs.readFileSync(path.join(REPO, "data/c172s-training-values.json"), "utf8")).values;
 const AV = JSON.parse(fs.readFileSync(path.join(REPO, "data/avionics.json"), "utf8"));
+const HOTSPOTS = new Set(JSON.parse(fs.readFileSync(path.join(REPO, "content/c172/cockpit.json"), "utf8")).hotspots.map((h) => h.id));
 const vById = new Map(VALS.map((r) => [r.id, r]));
 const mapById = new Map(MAP.controls.map((c) => [c.id, c]));
 
@@ -145,7 +147,7 @@ AFCS.forEach(([k, lab, ar], i) => {
 // MFD right bezel (+727) and softkeys
 for (const [id, ar, en, type, pos, key, def, art, x, y, w, h, hs] of RIGHT)
   r(`mfd_${id}`, ar.replace(/\)$/, "") + (ar.endsWith(")") ? ") في الـMFD" : " في الـMFD"), `MFD ${en}`, type, pos, MFD_KEY[key] || key, def, art, [x + MFD_DX, y, w, h], "panel", hs, { group: "mfd_right", unit: "mfd", added: true, twin: id });
-for (let i = 0; i < 12; i++) r(`mfd_softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـMFD`, `MFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `mfd.softkey_${i + 1}`, "", "key", [842 + i * 39.5, 499, 34, 18], "panel", "mfd_softkeys", { group: "mfd_softkeys", unit: "mfd", added: true });
+for (let i = 0; i < 12; i++) r(`mfd_softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـMFD`, `MFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `mfd.softkey_${i + 1}`, "", "key", [842 + i * 39.5, 499, 34, 18], "panel", "mfd", { group: "mfd_softkeys", unit: "mfd", added: true });   // content/c172/cockpit.json has no hotspot of their own: the MFD's
 
 // ---- standby instruments
 r("sb_asi", "مؤشر السرعة الاحتياطي", "Standby airspeed indicator", "display", null, "ind.sb_asi", null, "gauge", [1460, 145, 104, 104], "panel", "standby_2017_2022", { variant: "2017-2022" });
@@ -216,9 +218,9 @@ const CB = [
 ];
 const cbRows = [];
 {
-  let x = 75, prev = null;
+  let x = 75, prev = null;   // 22 between breakers, 33 between buses: the row ends left of the pedestal (checked below)
   for (const [bus, id, lab, ar, loads, to, old] of CB) {
-    if (prev && prev !== bus) x += 14;
+    if (prev && prev !== bus) x += 11;
     if (prev !== bus) cbRows.push({ bus, label: BUS[bus][0], label_ar: BUS[bus][1], from_x: x - 9, to_x: x + 9 });
     cbRows[cbRows.length - 1].to_x = x + 9;
     r(id, `قاطع ${ar} (${BUS[bus][1]})`, `${lab} breaker (${BUS[bus][0]})`, "toggle", ["IN", "OUT"], id === "cb_alt_field" ? "cb.alt_field" : "cb." + id.slice(3), "IN", "breaker", [x, 800, 18, 18], "switches", HS[bus], { group: "breakers", bus, label: lab, loads });
@@ -356,6 +358,7 @@ for (const id of PHASE3_IDS) if (!ids.includes(id)) throw new Error("dropped " +
 const tokRe = /\{\{v:([a-z0-9_.]+)(?:\[(\d+)\])?\}\}/g;
 for (const c of C) {
   if ("simplified" in c) throw new Error(c.id + " is still simplified");
+  if (c.hotspot != null && !HOTSPOTS.has(c.hotspot)) throw new Error(`${c.id}: hotspot ${c.hotspot} is not in content/c172/cockpit.json`);
   for (const k of ["fn_ar", "fn_en", "src"]) if (typeof c[k] !== "string" || !c[k].trim()) throw new Error(`${c.id}: no ${k}`);
   if (typeof c.confirmed !== "boolean") throw new Error(c.id + ": confirmed must be true or false");
   if (!c.confirmed && !c.confirm_why) throw new Error(c.id + ": confirmed:false needs confirm_why");
@@ -368,7 +371,7 @@ const numsLeft = C.filter((c) => /(?<![\w.])\d{2,}(?![\w])/.test((c.fn_ar + " " 
 
 const doc = {
   notice: NOTICE,
-  about: "سطر لكل عنصر في قمرة سيسنا 172S (لوحة G1000 بشاشتين): اسمه، نوعه، مواقفه، مفتاح حالته في sim/systems.js (المفاتيح fms./pfd./mfd./xpdr./radio./audio./ap. وnav.baro وnav.crs وdisp.backup تمر إلى sim/avionics.js)، شكل رسمه ثلاثي الأبعاد، وضع الكاميرا الذي يُرى منه، والنقطة المقابلة في content/c172/cockpit.json (hotspot). الإحداثيات at = [x المنتصف، y المنتصف، العرض، الارتفاع] بوحدات لوحة القمرة المسطّحة (1600×900، site/v2/cockpit/embed.js) فيبقى الترتيب والشكل كما هما. fn_ar/fn_en = وظيفته الحقيقية بكلماتنا، src = مصدرها، confirmed:false = المصدر لا يذكرها فطُبّقت أقرب وظيفة منطقية (confirm_why). الأرقام داخل النص رموز {{v:id}} من data/c172s-training-values.json. unit = الجهاز الذي يجب أن تصله الكهرباء ليعمل العنصر، twin = نظيره في الحافة الأخرى، loads = ما يغذيه القاطع. added = لم يكن مرسوماً وأُضيف في مكانه المنطقي، note_ar = ملاحظة قصيرة تحت الوظيفة، drives = ما يحرّكه في المحاكاة، momentary_to = الموقف الذي يرجع إليه بنابض، legacy = قيمة محفوظة قديمة وما تصير إليه عند التحميل، auto_at = موقف المقبض الذي يعني «تلقائي». cb_rows = صفوف القواطع حسب الناقل (للرسم). الملف يكتبه tools/flight/mk_controls.mjs: لا يُعدَّل باليد",
+  about: "سطر لكل عنصر في قمرة سيسنا 172S (لوحة G1000 بشاشتين): اسمه، نوعه، مواقفه، مفتاح حالته في sim/systems.js (المفاتيح fms./pfd./mfd./xpdr./radio./audio./ap. وnav.baro وnav.crs وdisp.backup تمر إلى sim/avionics.js)، شكل رسمه ثلاثي الأبعاد، وضع الكاميرا الذي يُرى منه، والنقطة المقابلة في content/c172/cockpit.json (hotspot). الإحداثيات at = [x المنتصف، y المنتصف، العرض، الارتفاع] بوحدات لوحة القمرة المسطّحة (1600×900، site/v2/cockpit/embed.js) فيبقى الترتيب والشكل كما هما. fn_ar/fn_en = وظيفته الحقيقية بكلماتنا، src = مصدرها، confirmed:false = المصدر لا يذكرها فطُبّقت أقرب وظيفة منطقية (confirm_why). الأرقام داخل النص رموز {{v:id}} من data/c172s-training-values.json، تُعرض «القيمة الوحدة» (والقيمة وحدها إذا ذكر النص الوحدة بعدها أو تبعها رمز آخر بـ«و»). unit = الجهاز الذي يجب أن تصله الكهرباء ليعمل العنصر، twin = نظيره في الحافة الأخرى، loads = ما يغذيه القاطع. added = لم يكن مرسوماً وأُضيف في مكانه المنطقي، note_ar = ملاحظة قصيرة تحت الوظيفة، drives = ما يحرّكه في المحاكاة، momentary_to = الموقف الذي يرجع إليه بنابض، legacy = قيمة محفوظة قديمة وما تصير إليه عند التحميل، auto_at = موقف المقبض الذي يعني «تلقائي». cb_rows = صفوف القواطع حسب الناقل (للرسم). الملف يكتبه tools/flight/mk_controls.mjs: لا يُعدَّل باليد",
   types: TYPES,
   cameras: CAMERAS,
   groups: GROUPS,
@@ -376,6 +379,10 @@ const doc = {
   controls: C,
 };
 for (const c of C) if (c.group && !GROUPS[c.group]) throw new Error(`${c.id}: group ${c.group} has no name`);
+{ // the breaker row stays on the lower panel: none reaches the pedestal (ck.pedestal_u), where it would be drawn on the pedestal face
+  const pu0 = vById.get("ck.pedestal_u").value[0];
+  for (const c of C) if (c.art === "breaker" && c.at[0] + c.at[2] / 2 >= pu0) throw new Error(`${c.id} at x ${c.at[0]} reaches the pedestal (${pu0})`);
+}
 const line = (o) => "    " + JSON.stringify(o);
 const txt = "{\n" + ["notice", "about", "types", "cameras", "groups", "cb_rows"].map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(doc[k])},`).join("\n") + '\n  "controls": [\n' + C.map(line).join(",\n") + "\n  ]\n}\n";
 JSON.parse(txt);

@@ -38,6 +38,10 @@ test("FRAMES: an element drawn inside a display's frame answers for that display
   const F = frameSets(ROWS);
   for (const id of ["softkey_1", "softkey_12", "baro", "com_outer", "fms_inner", "joystick"]) assert.ok(F.pfd.has(id), `${id} in the PFD frame`);
   for (const id of ["eis", "hdg", "afcs_ap", "afcs_dn"]) assert.ok(F.mfd.has(id), `${id} in the MFD frame`);
+  for (const id of ["mfd_menu", "mfd_com_outer", "mfd_fms_inner", "alt_sel_outer", "afcs_bc"]) assert.ok(F.mfd.has(id), `${id} in the MFD frame`);
+  for (const id of ["pfd_hdg", "pfd_alt_sel", "pfd_alt_sel_outer"]) assert.ok(F.pfd.has(id), `${id} in the PFD frame`);
+  assert.ok(quizOk("mfd", "mfd_softkey_5", BY, F) && quizOk("mfd", "mfd_softkey_12", BY, F), "a softkey under the MFD answers «MFD» (its hotspot)");
+  assert.ok(!quizOk("pfd_softkeys", "mfd_softkey_5", BY, F), "an MFD softkey does not answer «PFD softkeys»");
   assert.ok(F.audio_panel.has("display_backup"));
   assert.ok(!F.pfd.has("pfd") && !F.mfd.has("mfd"), "a display is not in its own set");
   for (const id of ["master_bat", "throttle", "yoke", "sb_asi"]) assert.ok(!F.pfd.has(id) && !F.mfd.has(id), `${id} outside the frames`);
