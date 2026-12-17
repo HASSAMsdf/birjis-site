@@ -185,6 +185,7 @@ test("routes: forwarded keys exist in cockpit-controls; the ELT is not forwarded
   for (const k of R.pfd_bezel.keys) assert.ok(keys.has(k), "pfd bezel key not in cockpit-controls: " + k);
   for (const k of Object.values(R.pfd_bezel.knobs)) assert.ok(keys.has(k), k);
   for (const k of Object.values(R.mfd_bezel_planned.shared_knobs)) assert.ok(keys.has(k), "shared MFD knob maps to unknown key " + k);
+  for (const k of R.mfd_bezel_planned.keys) assert.ok(keys.has(k), "MFD bezel key not in cockpit-controls: " + k);
   for (let i = 1; i <= 12; i++) {
     assert.ok(keys.has("pfd.softkey_" + i), "pfd.softkey_" + i);
     assert.ok(R.mfd_bezel_planned.keys.includes("mfd.softkey_" + i), "mfd.softkey_" + i);

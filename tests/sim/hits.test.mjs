@@ -21,24 +21,6 @@ const inBox = (t, p) => p.x >= t.x && p.x <= t.x + t.w && p.y >= t.y && p.y <= t
 // elementFromPoint would
 const topAt = (plan, p) => { let best = null; for (const t of plan) for (const b of t.boxes) if (inBox(b, p) && (!best || b.z > best.z)) best = { z: b.z, t }; return best && best.t; };
 
-// The rows the bezels and the wheels will get (about 40 more): the MFD's right bezel = the PFD's right bezel at x + 727, twelve MFD
-// softkeys under the MFD, HDG and ALT knobs on the PFD's left bezel, the electric trim's two halves and a second PTT on the left wheel,
-// and thirty breakers in one row at y 800, 22 units apart. Built here from the real file, so the planner is checked on them before
-// the data has them (the same rows are written to a scratch file for the browser check).
-function densify(C) {
-  const D = JSON.parse(JSON.stringify(C)), rows = D.controls, add = [];
-  for (const c of rows.filter((c) => c.group === "pfd_right")) add.push({ ...c, id: "mfd_" + c.id, group: "mfd_right", camera: "panel", at: [c.at[0] + 727, ...c.at.slice(1)] });
-  for (const c of rows.filter((c) => c.group === "softkeys")) add.push({ ...c, id: "mfd_" + c.id, group: "mfd_softkeys", camera: "panel", at: [c.at[0] + 725, ...c.at.slice(1)] });
-  const nv = rows.find((c) => c.id === "nav_vol"), ptt = rows.find((c) => c.id === "ptt");
-  add.push({ ...nv, id: "pfd_hdg", at: [62, 305, 30, 30] }, { ...nv, id: "pfd_alt", at: [62, 460, 36, 36] });
-  add.push({ ...ptt, id: "met_up", group: "met", at: [302, 851, 16, 14] }, { ...ptt, id: "met_dn", group: "met", at: [302, 869, 16, 14] }, { ...ptt, id: "ptt_left", at: [380, 860, 30, 20] });
-  const cbs = rows.filter((c) => c.group === "breakers");
-  for (let i = 0; i < 30; i++) { const at = [75 + 22 * i, 800, 18, 18]; if (i < cbs.length) cbs[i].at = at; else add.push({ ...cbs[0], id: `cb_new_${i}`, at }); }
-  D.controls = [...rows, ...add];
-  D.groups = { ...D.groups, mfd_right: "mfd right", mfd_softkeys: "mfd softkeys", met: "met" };
-  return D;
-}
-const DENSE = densify(CONTROLS), DENSE_BY = new Map(DENSE.controls.map((c) => [c.id, c]));
 const flat = (C, s, variant) => C.controls.filter((c) => Array.isArray(c.at) && (!c.variant || c.variant === variant)).map((c) => rectOf(c, s));
 
 // The rules every plan keeps (docs/flight-decisions.md ق6, the review of step 3 and the review of the near groups): every element has
@@ -312,36 +294,43 @@ test("real panel at several scales: every target >= 44 px and inside the view, e
   }
 });
 
-test("about 40 more rows (MFD bezel and softkeys, PFD HDG/ALT, MET halves and a second PTT on the left wheel, 30 breakers) plan with no code change", () => {
-  assert.ok(DENSE.controls.length - ROWS.length >= 38);
-  for (const variant of ["2017-2022", "2023+"]) {
-    for (const s of [0.25, 0.4, 0.6, 0.8, 1, 1.6, 2.5]) {
-      const rects = flat(DENSE, s, variant), view = { w: 1600 * s, h: 900 * s };
-      checkPlan(`dense ${variant} ${s}`, rects, DENSE, planTargets(rects, DENSE, 44, view), view);
-    }
+// The rows phase 3b added to the file (step B1, docs/flight-decisions.md ق31): the MFD's right bezel = the PFD's right bezel at
+// x + MFD_DX, twelve MFD softkeys under the MFD, HDG and ALT SEL knobs on the PFD's left bezel, the electric trim's two halves,
+// a second PTT and the CWS button on the left wheel, and thirty breakers in one row at y 800, 22 units apart.
+test("the rows phase 3b added (MFD bezel and softkeys, PFD HDG/ALT SEL, MET halves, PTT and CWS on the left wheel, 30 breakers) plan with no code change", () => {
+  for (const id of ["pfd_hdg", "pfd_alt_sel", "pfd_alt_sel_outer", "met_trim_a", "met_trim_b", "ptt_left", "cws", "afcs_bc", "aud_play"]) assert.ok(byId.has(id), id);
+  assert.equal(ROWS.filter((c) => c.group === "mfd_right").length, ROWS.filter((c) => c.group === "pfd_right").length, "the MFD's right bezel is the PFD's");
+  for (const c of ROWS.filter((c) => c.group === "mfd_right")) {
+    const twin = byId.get(c.twin);
+    assert.ok(twin && twin.group === "pfd_right", `${c.id}: twin ${c.twin}`);
+    assert.equal(c.at[0] - twin.at[0], ROWS.find((r) => r.id === "mfd_com_vol").at[0] - byId.get("com_vol").at[0], `${c.id}: one shift for the whole bezel`);
+    assert.deepEqual(c.at.slice(1), twin.at.slice(1), `${c.id}: same height and size`);
   }
   // where there is room each new key is its own target; where there is not, its designated group takes it
-  const keys = DENSE.controls.filter((c) => c.group === "mfd_softkeys");
-  const big = planTargets(keys.map((c) => rectOf(c, 2.5)), DENSE), small = planTargets(keys.map((c) => rectOf(c, 0.5)), DENSE);
+  const keys = ROWS.filter((c) => c.group === "mfd_softkeys");
+  assert.equal(keys.length, 12);
+  const big = planTargets(keys.map((c) => rectOf(c, 2.5)), CONTROLS), small = planTargets(keys.map((c) => rectOf(c, 0.5)), CONTROLS);
   assert.equal(big.length, 12);
   assert.deepEqual(small.map((x) => [x.kind, x.group, x.ids.length]), [["group", "mfd_softkeys", 12]]);
-  const cbs = DENSE.controls.filter((c) => c.group === "breakers");
+  const cbs = ROWS.filter((c) => c.group === "breakers");
   assert.equal(cbs.length, 30);
-  assert.equal(planTargets(cbs.map((c) => rectOf(c, 2.5)), DENSE).length, 30, "22 units apart at 2.5 px/unit: 55 px, one target each");
-  const row = planTargets(cbs.map((c) => rectOf(c, 1)), DENSE);
+  assert.equal(new Set(cbs.map((c) => c.at[1])).size, 1, "one row");
+  assert.equal(planTargets(cbs.map((c) => rectOf(c, 2.5)), CONTROLS).length, 30, "22 units apart at 2.5 px/unit: 55 px, one target each");
+  const row = planTargets(cbs.map((c) => rectOf(c, 1)), CONTROLS);
   assert.deepEqual(row.map((x) => [x.group, x.whole]), [["breakers", true]], "22 px apart: one breakers target");
-  // the keys on the left wheel: at 1 px per unit the MET halves (18 apart) are one group target and the PTT beside them its own;
-  // at 2.5 each is its own
-  const wheel = (s) => planTargets(["met_up", "met_dn", "ptt_left"].map((id) => rectOf(DENSE_BY.get(id), s)), DENSE).map((x) => x.ids.join(",")).sort();
-  assert.deepEqual(wheel(1), ["met_up,met_dn", "ptt_left"]);
-  assert.deepEqual(wheel(2.5), ["met_dn", "met_up", "ptt_left"]);
+  // the keys on the left wheel: at 1 px per unit one wheel target, at 1.6 the MET halves (18 apart) are one group target and the PTT
+  // and CWS beside them their own; at 2.5 each is its own
+  const wheel = (s) => planTargets(["met_trim_a", "met_trim_b", "ptt_left", "cws"].map((id) => rectOf(byId.get(id), s)), CONTROLS).map((x) => x.ids.join(",")).sort();
+  assert.deepEqual(wheel(1), ["met_trim_a,met_trim_b,ptt_left,cws"]);
+  assert.deepEqual(wheel(1.6), ["cws", "met_trim_a,met_trim_b", "ptt_left"]);
+  assert.deepEqual(wheel(2.5), ["cws", "met_trim_a", "met_trim_b", "ptt_left"]);
 });
 
-test("the planner stays fast on the denser file (well under a frame budget)", () => {
-  const rects = flat(DENSE, 0.6, "2023+"), view = { w: 960, h: 540 };
-  planTargets(rects, DENSE, 44, view);
+test("the planner stays fast on the whole file (well under a frame budget)", () => {
+  const rects = flat(CONTROLS, 0.6, "2023+"), view = { w: 960, h: 540 };
+  planTargets(rects, CONTROLS, 44, view);
   const t0 = performance.now();
-  for (let i = 0; i < 10; i++) planTargets(rects, DENSE, 44, view);
+  for (let i = 0; i < 10; i++) planTargets(rects, CONTROLS, 44, view);
   const ms = (performance.now() - t0) / 10;
   assert.ok(ms < 50, `${ms.toFixed(1)} ms per plan`);
 });

@@ -167,7 +167,9 @@ test("stateHTML puts Latin inside <bdi dir=ltr> and escapes", () => {
 
 test("card: names (English dir=ltr), live state, fn_ar first when present, «اقرأ عنه» with facts, every text escaped", () => {
   const sys = make();
-  const html = cardHTML(C.master_bat, { hotspot: HS.master_switch, sys, facts: FACTS });
+  const { fn_ar, ...noFn } = C.master_bat;
+  assert.ok(fn_ar, "every row of the file has fn_ar");
+  const html = cardHTML(noFn, { hotspot: HS.master_switch, sys, facts: FACTS });
   assert.match(html, /<h3 class="fl-card-t">المفتاح الرئيسي: البطارية \(BAT\)<\/h3>/);
   assert.match(html, /<p class="fl-en" dir="ltr" lang="en">MASTER switch, BAT side<\/p>/);
   assert.match(html, /مطفأ <bdi dir="ltr">OFF<\/bdi>/);

@@ -1,0 +1,107 @@
+// node --test tests/sim/ : data/cockpit-controls.json as tools/flight/mk_controls.mjs writes it (docs/flight-contract.md,
+// Phase 3b; docs/flight-decisions.md ق31): every row explains its real job (fn_ar, fn_en, src), none is "simplified", every
+// {{v:id}} token names a row of data/c172s-training-values.json, and the file is the generator's output (--check).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { makeParams } from "../../sim/params.js";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const FILE = ROOT + "data/cockpit-controls.json";
+const C = JSON.parse(fs.readFileSync(FILE, "utf8"));
+const ROWS = C.controls;
+const P = makeParams(JSON.parse(fs.readFileSync(ROOT + "data/c172s-training-values.json", "utf8")));
+const GEN = ROOT + "tools/flight/mk_controls.mjs";
+const TEXTS = ["fn_ar", "fn_en", "confirm_why", "note_ar"];
+
+test("173 rows, unique ids, every operable row has a state key", () => {
+  assert.equal(ROWS.length, 173);
+  assert.equal(new Set(ROWS.map((c) => c.id)).size, ROWS.length, "unique ids");
+  for (const c of ROWS) if (c.type !== "display") assert.ok(c.state_key, `${c.id}: no state key`);
+});
+
+test("every row has fn_ar, fn_en and src; confirmed is a boolean and confirmed:false says why", () => {
+  for (const c of ROWS) {
+    for (const k of ["fn_ar", "fn_en", "src"]) assert.ok(typeof c[k] === "string" && c[k].trim().length > 8, `${c.id}: ${k}`);
+    assert.match(c.fn_ar, /[\u0600-\u06FF]/, `${c.id}: fn_ar is Arabic`);
+    assert.doesNotMatch(c.fn_en, /[\u0600-\u06FF]/, `${c.id}: fn_en has no Arabic letter`);
+    assert.equal(typeof c.confirmed, "boolean", `${c.id}: confirmed`);
+    if (c.confirmed === false) assert.ok(typeof c.confirm_why === "string" && c.confirm_why.length > 8, `${c.id}: confirm_why`);
+  }
+});
+
+test("no row is \"simplified\": no simplified key and no text says so", () => {
+  for (const c of ROWS) {
+    assert.equal("simplified" in c, false, `${c.id}: simplified key`);
+    for (const k of [...TEXTS, "name_ar", "name_en"]) if (c[k]) assert.doesNotMatch(c[k], /simplified|مبسّط|مبسط/i, `${c.id}.${k}`);
+  }
+  assert.doesNotMatch(JSON.stringify(C), /"simplified"/);
+});
+
+test("every {{v:id}} / {{v:id[i]}} token resolves to a value of the training values file", () => {
+  let n = 0;
+  for (const c of ROWS) {
+    for (const k of TEXTS) {
+      for (const m of String(c[k] || "").matchAll(/\{\{v:([^}\[]+)(?:\[(\d+)\])?\}\}/g)) {
+        n++;
+        assert.ok(P.has(m[1]), `${c.id}.${k}: unknown value ${m[1]}`);
+        const val = P.v(m[1]);
+        if (m[2] !== undefined) assert.ok(Array.isArray(val) && val[+m[2]] !== undefined, `${c.id}.${k}: ${m[1]}[${m[2]}]`);
+        else assert.ok(typeof val === "number" || typeof val === "string", `${c.id}.${k}: ${m[1]} is not a single value`);
+      }
+      assert.doesNotMatch(String(c[k] || ""), /\{\{(?!v:)/, `${c.id}.${k}: only {{v:...}} tokens`);
+    }
+  }
+  assert.ok(n >= 10, `${n} tokens`);
+});
+
+test("the 30 named breakers: bus, label, loads and their own state key; the rows of the strip cover them", () => {
+  const cbs = ROWS.filter((c) => c.group === "breakers");
+  assert.equal(cbs.length, 30);
+  assert.equal(new Set(cbs.map((c) => c.state_key)).size, 30);
+  for (const c of cbs) {
+    assert.match(c.state_key, /^cb\./, c.id);
+    assert.deepEqual(c.positions, ["IN", "OUT"], c.id);
+    assert.equal(c.default, "IN", c.id);
+    assert.ok(c.label && Array.isArray(c.loads) && c.loads.length, c.id);
+    const row = C.cb_rows.find((r) => r.bus === c.bus);
+    assert.ok(row && c.at[0] >= row.from_x && c.at[0] <= row.to_x, `${c.id} inside its bus row`);
+  }
+  assert.ok(ROWS.find((c) => c.id === "cb_alt_field").state_key === "cb.alt_field", "ALT FIELD keeps its key (saved states)");
+});
+
+test("springs, legacy values and the dimmer's automatic end name real positions", () => {
+  for (const c of ROWS) {
+    if (c.momentary_to) for (const [from, to] of Object.entries(c.momentary_to)) assert.ok(c.positions.includes(from) && c.positions.includes(to), `${c.id}: ${from} -> ${to}`);
+    if (c.legacy) for (const to of Object.values(c.legacy)) assert.ok(c.positions.includes(to), `${c.id}: legacy -> ${to}`);
+  }
+  const elt = ROWS.find((c) => c.id === "elt");
+  assert.deepEqual(elt.positions, ["ON", "AUTO", "RESET"]);
+  assert.equal(elt.default, "AUTO");
+  assert.equal(elt.legacy.ARM, "AUTO", "a saved ARM loads as AUTO");
+  const dim = ROWS.find((c) => c.id === "dim_displays");
+  assert.equal(dim.auto_at, dim.positions.min, "fully counter-clockwise = automatic");
+});
+
+test("the generator: --check passes on the committed file and fails on a changed one", () => {
+  const ok = spawnSync(process.execPath, [GEN, "--check"], { encoding: "utf8" });
+  assert.equal(ok.status, 0, ok.stderr + ok.stdout);
+  assert.match(ok.stdout, /up to date \(173 controls\)/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mkctl-"));
+  try {
+    const copy = path.join(dir, "c.json");
+    fs.writeFileSync(copy, fs.readFileSync(FILE, "utf8").replace('"id":"master_bat"', '"id":"master_bat_x"'));
+    const bad = spawnSync(process.execPath, [GEN, "--check", "--out=" + copy], { encoding: "utf8" });
+    assert.equal(bad.status, 1, "a changed file fails");
+    assert.match(bad.stderr, /is not what tools\/flight\/mk_controls\.mjs writes/);
+    const fresh = spawnSync(process.execPath, [GEN, "--out=" + copy], { encoding: "utf8" });
+    assert.equal(fresh.status, 0, fresh.stderr);
+    assert.equal(fs.readFileSync(copy, "utf8"), fs.readFileSync(FILE, "utf8"), "the generator writes exactly the committed file");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

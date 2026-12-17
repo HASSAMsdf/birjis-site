@@ -1,21 +1,70 @@
-// v2 of data/cockpit-controls.json (Phase 3b): every control does its real job, in the cockpit and in flight.
-// Usage: node mk_controls_v2.mjs <repo> <out.json>
-// - Drops "simplified": no control is shape-only any more (owner addendum).
-// - Merges the checked function texts of scratchpad/g1000/map-verified.json (fn_en, fn_ar, src, confirmed, confirm_why).
-// - Adds the MFD bezel (its right-side knobs and keys, its 12 softkeys), the PFD HDG and ALT knobs, the outer ALT SEL
-//   knobs, the BC key, the audio PLAY key, the two halves of the manual electric trim switch and the left wheel PTT.
-// - Breakers: the 30 of IM 7-46 (Figure 7-7 sheet 2), each with its bus and its loads, ALT FIELD keeps id cb_alt_field.
-// - Numbers inside function texts are {{v:id}} / {{v:id[i]}} tokens of data/c172s-training-values.json (value only).
+// Writes data/cockpit-controls.json (docs/flight-contract.md, Phase 3b): one row per control of the live Cessna 172S
+// cockpit, each one doing its real job, in the parked cockpit and in flight (owner addendum, decision 23).
+// Usage: node tools/flight/mk_controls.mjs           writes data/cockpit-controls.json
+//        node tools/flight/mk_controls.mjs --check   exit 1 when data/cockpit-controls.json differs from what it would write
+//        --out=<file>                                 another file instead (tests: --check against a scratch copy)
+// Inputs (never its own output):
+// - tools/flight/map-verified.json: the checked function texts, in our own words (fn_en, fn_ar, src, confirmed,
+//   confirm_why), with the softkey trees, the avionics notes and the review problems they came from. Facts only from
+//   the CRG and the IM, no copied sentence (checked by an n-gram comparison with both documents before adoption).
+// - data/c172s-training-values.json: numbers inside function texts are {{v:id}} / {{v:id[i]}} tokens of its rows.
+// - data/avionics.json: the labels of each softkey on each level.
+// What it adds to the 104 controls of Phase 3 (no "simplified" any more): the MFD bezel (its right-side knobs and keys,
+// its 12 softkeys), the PFD HDG and ALT knobs, the outer ALT SEL knobs, the BC key, the audio PLAY and COM receive keys,
+// COPLT, the two halves of the manual electric trim switch, CWS and the left wheel PTT; the breakers are the 30 of
+// IM 7-46 (Figure 7-7 sheet 2), each with its bus and its loads (ALT FIELD keeps id cb_alt_field).
 import fs from "node:fs";
 import path from "node:path";
-const REPO = process.argv[2], OUT = process.argv[3];
-const SP = path.dirname(new URL(import.meta.url).pathname);
-const MAP = JSON.parse(fs.readFileSync(path.join(SP, "../g1000/map-verified.json"), "utf8"));
+import { fileURLToPath } from "node:url";
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(HERE, "../..");
+const OUT_ARG = process.argv.find((a) => a.startsWith("--out="));
+const OUT = OUT_ARG ? path.resolve(OUT_ARG.slice(6)) : path.join(REPO, "data/cockpit-controls.json");
+const CHECK = process.argv.includes("--check");
+const MAP = JSON.parse(fs.readFileSync(path.join(HERE, "map-verified.json"), "utf8"));
 const VALS = JSON.parse(fs.readFileSync(path.join(REPO, "data/c172s-training-values.json"), "utf8")).values;
 const AV = JSON.parse(fs.readFileSync(path.join(REPO, "data/avionics.json"), "utf8"));
-const OLD = JSON.parse(fs.readFileSync(path.join(REPO, "data/cockpit-controls.json"), "utf8"));
 const vById = new Map(VALS.map((r) => [r.id, r]));
 const mapById = new Map(MAP.controls.map((c) => [c.id, c]));
+
+// the file's head (kept from Phase 3) and the ids of Phase 3 that must stay (saved states and tests name them; only
+// the 23 numbered breakers cb_<bus>_<n> were replaced by the named ones)
+const NOTICE = "قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد";
+const TYPES = { toggle: "قلّاب", momentary: "لحظي", rotary: "دوّار بمواقف", knob: "مقبض مستمر", lever: "ذراع", display: "عرض (جهاز يُقرأ ولا يُحرَّك)" };
+const CAMERAS = { eye: "عين الطيار", panel: "اللوحة الرئيسية", pfd: "PFD", switches: "لوحة المفاتيح", pedestal: "القاعدة الوسطى", fuel: "محدِّد الوقود" };
+const GROUPS = { pfd_left: "مقابض يسار الـPFD", pfd_right: "مقابض ومفاتيح يمين الـPFD", softkeys: "المفاتيح الوظيفية أسفل الـPFD", audio: "لوحة الصوت", mfd_left: "مقبضا الاتجاه والارتفاع", afcs: "مفاتيح الطيار الآلي", lights: "مفاتيح المضخة والأضواء والبيتوت", dimmers: "لوحة التعتيم", breakers: "القواطع", mfd_right: "مقابض ومفاتيح يمين الـMFD", mfd_softkeys: "المفاتيح الوظيفية أسفل الـMFD", wheel_left: "مفاتيح مقود الطيار", wheel_right: "مفاتيح المقود الأيمن" };
+const PHASE3_IDS = ("magnetic_compass aoa pfd nav_vol nav_ff nav_outer nav_inner com_vol com_ff com_outer com_inner baro crs joystick direct_to menu fpl proc clr ent fms_outer fms_inner " +
+  "softkey_1 softkey_2 softkey_3 softkey_4 softkey_5 softkey_6 softkey_7 softkey_8 softkey_9 softkey_10 softkey_11 softkey_12 aud_com1 aud_com2 aud_nav1 aud_nav2 aud_mkr aud_dme aud_pa aud_spkr aud_pilot " +
+  "display_backup mfd eis hdg alt_sel afcs_ap afcs_fd afcs_nav afcs_alt afcs_vs afcs_flc afcs_hdg_mode afcs_apr afcs_vnv afcs_up afcs_dn sb_asi sb_ai sb_alt sb_alt_baro gi275 gi275_knob master_alt master_bat " +
+  "stby_batt avn_bus1 avn_bus2 fuel_pump beacon land taxi nav_lights strobe pitot_heat dim_displays dim_panel dim_pedestal dim_flood hour_meter outlet_12v aux_jack chart_light alt_static cabin_heat cabin_air elt " +
+  "cb_alt_field ignition throttle mixture ga flaps parking_brake fuel_shutoff trim fuel_selector yoke ap_disc ptt hand_mic pedals").split(" ");
+// short notes under the function text (note_ar): how the trainer shows it, or a naming remark
+const DIM_NOTE = "الاسم والوظيفة من دليل المعلومات (7-55 و7-56)؛ وصف القمرة العام في «اقرأ عنه» يسمّيه باسم أقدم";
+const NOTES = {
+  aud_com1: "يختار جهاز الاتصال الذي يرسل عليه زر الإرسال (COM1 أو COM2)، وضوؤه يدل على المختار",
+  aud_com2: "يختار جهاز الاتصال الذي يرسل عليه زر الإرسال (COM1 أو COM2)، وضوؤه يدل على المختار",
+  sb_ai: "يعمل بالفاكيوم في هذه النسخة",
+  gi275: "يرسم الأفق وحوله شريطي السرعة والارتفاع، وله بطارية داخلية",
+  gi275_knob: "يضبط ضغط الارتفاع في الجهاز الاحتياطي",
+  master_alt: "لا يبقى على ON بلا BAT: تشغيله يشغّل BAT معه، وإطفاء BAT يطفئه",
+  stby_batt: "TEST يرجع بنابض إلى OFF حين تتركه، ولمبة TEST الخضراء بجانبه",
+  fuel_pump: "تُشغَّل لتحضير المحرك قبل التشغيل (مع الخليط غني لثوانٍ ثم تُطفأ)، واحتياطاً إذا تعطلت مضخة المحرك. أُضيفت إلى صف المفاتيح قبل BEACON",
+  dim_displays: DIM_NOTE, dim_panel: DIM_NOTE, dim_pedestal: DIM_NOTE, dim_flood: DIM_NOTE,
+  outlet_12v: "الضغطة توصل جهازاً لوحياً أو تفصله، فيظهر حمله على الناقل",
+  alt_static: "يُسحب للتشغيل: السرعة والارتفاع المعروضان يتغيران حسب جدول المعايرة البديل",
+  elt: "ON يرسل إشارة الطوارئ يدوياً، وRESET يرجع بنابض إلى AUTO",
+  cb_alt_field: "مسحوب = المولّد لا يشحن، فيظهر LOW VOLTS. في صف X-FEED بجانب WARN، مكتوب تحته",
+  ignition: "START يرجع بنابض إلى BOTH حين تتركه",
+  mixture: "مسحوب كله = IDLE CUTOFF (لا وقود)، مدفوع كله = FULL RICH",
+  flaps: "القلابات كهربائية: لا تتحرك بلا كهرباء على الناقل",
+  fuel_shutoff: "مدفوع كله = ON، مسحوب = OFF",
+  trim: "−1 مقدمة لتحت كاملة، +1 مقدمة لفوق كاملة، والإقلاع قرب الصفر",
+  yoke: "المقودان مربوطان: يتحركان معاً",
+  hand_mic: "زر الإرسال في الميكروفون يعمل مثل PTT",
+  pedals: "على الأرضية تحت المقودين: الدفع بالقدم يدير الدفّة وعجلة الأنف على الأرض، والضغط بأعلى القدم يفرمل",
+  met_trim_a: "النصفان يرجعان بنابض إلى الوسط حين تتركهما",
+  met_trim_b: "النصفان يرجعان بنابض إلى الوسط حين تتركهما",
+};
 
 const T = (on = "ON", off = "OFF") => [off, on];
 const C = [];
@@ -254,14 +303,20 @@ fn("aud_com2_rx", "مفتاح الاستماع لجهاز الاتصال 2: يش
 fn("aud_coplt", "مفتاح عزل المساعد: مع مفتاح PILOT يحدد من يسمع أجهزة الراديو والموسيقى ومن يسمع الآخر في السماعات، حسب جدول العزل.", "COPLT key: with the PILOT key it sets who hears the radios and the music and who hears whom on the intercom, following the isolation table.", `${CRG} p.18 (PDF 36)`, true);
 fn("cws", "زر توجيه المقود: إذا كان موجّه الطيران مطفأ فأول ضغطة تشغّله في وضعي ثبات الميلان والانحدار (ROL و PIT). ما دام مضغوطاً والطيار الآلي يعمل تُفصل المحركات المؤازرة فيطير الطيار باليد، وعند تركه يرجع الطيار الآلي ويثبت الوضع الجديد.", "CWS button: with the flight director off, the first press turns it on in roll hold and pitch hold (ROL, PIT). While it is held with the autopilot on, the servos let go and the pilot flies by hand; on release the autopilot takes over again and holds the new attitude.", `${CRG} p.17 (PDF 35) (flight director activation table)`, false, "The CRG lists the CWS button only in the flight director activation table. Holding it to fly by hand with the autopilot on, and the new references on release, are the usual GFC 700 behaviour, not stated. Its place on the pilot's wheel is assumed.");
 fn("ptt_left", "مفتاح الإرسال في مقود الطيار: ما دام مضغوطاً يرسل الطيار على جهاز الاتصال المختار في لوحة الصوت (لكل مقود مفتاح إرسال).", "Push-to-talk switch on the pilot's wheel: while held, the pilot transmits on the COM radio chosen on the audio panel (each wheel has one).", `${IM} p.7-68 (PDF 262)`, true);
+const BEZEL_SRC = `${IM} p.7-15 (PDF 209)`;
 for (const [id] of RIGHT) {
   const src = FN.get(id);
   if (!src) continue;
   const shared = !MFD_KEY[C.find((c) => c.id === id).state_key];
+  // a twin text that is a proposal keeps that word first ("مقترح: ..." / "Proposed: ...")
+  const pa = /^مقترح: /.exec(src.fn_ar), pe = /^Proposed: /i.exec(src.fn_en);
+  const ar = pa ? src.fn_ar.slice(pa[0].length) : src.fn_ar, en = pe ? src.fn_en.slice(pe[0].length) : src.fn_en;
   fn(`mfd_${id}`,
-    (shared ? "على حافة الـMFD اليمنى، ويعمل مثل نظيره في الـPFD تماماً: " : "على حافة الـMFD اليمنى، ويعمل في صفحات الـMFD كما يعمل نظيره في الـPFD: ") + src.fn_ar,
-    (shared ? "On the right MFD bezel, the same as its PFD twin: " : "On the right MFD bezel, acting on the MFD pages as its PFD twin does on the PFD: ") + src.fn_en.charAt(0).toLowerCase() + src.fn_en.slice(1),
-    `${IM} p.7-15 (PDF 209) (identical bezels); ` + src.src, src.confirmed, src.confirm_why || "");
+    (pa ? "مقترح: " : "") + (shared ? "على حافة الـMFD اليمنى، ويعمل مثل نظيره في الـPFD تماماً: " : "على حافة الـMFD اليمنى، ويعمل في صفحات الـMFD كما يعمل نظيره في الـPFD: ") + ar,
+    (pe ? "Proposed: on" : "On") + (shared ? " the right MFD bezel, the same as its PFD twin: " : " the right MFD bezel, acting on the MFD pages as its PFD twin does on the PFD: ") + en.charAt(0).toLowerCase() + en.slice(1),
+    !src.src.startsWith(BEZEL_SRC) ? `${BEZEL_SRC} (identical bezels); ` + src.src
+      : src.src.startsWith(BEZEL_SRC + " (") ? `${BEZEL_SRC} (identical bezels; ` + src.src.slice(BEZEL_SRC.length + 2) : `${BEZEL_SRC} (identical bezels)` + src.src.slice(BEZEL_SRC.length),
+    src.confirmed, src.confirm_why || "");
 }
 const MAIN = { pfd: ["top", "INSET", "PFD", "WIND", "HSI_FRMT", "ALT_UNIT", "XPDR", "CODE"], mfd: ["top", "ENGINE", "LEAN", "SYSTEM", "GAL_REM", "MAP", "CHKLIST"] };
 // 3. softkeys: the label above the key says what it does (data/avionics.json softkeys); the card shows the current one
@@ -277,15 +332,14 @@ for (const [side, pre, n_ar, n_en] of [["pfd", "softkey_", "الـPFD", "PFD"], 
     Object.entries(labels).filter(([lvl]) => MAIN[side].includes(lvl)).every(([lvl]) => AV.softkeys[side][lvl][i].confirmed !== false),
     (() => { const u = Object.entries(labels).filter(([lvl]) => AV.softkeys[side][lvl][i].confirmed === false).map(([lvl, l]) => `${l} (${lvl})`); return u.length ? "Not drawn in the CRG, so data/avionics.json marks them confirmed:false: " + u.join(", ") + ". The other labels of this key are stated." : ""; })());
 }
-// 4. every row gets its text; drop the old notes that said "simplified"
+// 4. every row gets its text and its note
 for (const c of C) {
   const f = FN.get(c.id);
   if (!f) throw new Error("no function text for " + c.id);
   Object.assign(c, f);
-  const old = OLD.controls.find((o) => o.id === c.id);
-  if (old && old.note_ar && !/مبسّط|لا يولّد/.test(old.note_ar)) c.note_ar = old.note_ar;
+  if (NOTES[c.id]) c.note_ar = NOTES[c.id];
 }
-{ const e = C.find((c) => c.id === "elt"); if (e.note_ar) e.note_ar = e.note_ar.replace(/ARM/g, "AUTO"); }
+for (const id of Object.keys(NOTES)) if (!C.some((c) => c.id === id)) throw new Error("note for an unknown control " + id);
 
 // drives: the system value an encoder or a key changes (its own state_key holds its position, its click count or its press count)
 const DRIVES = { nav_outer: "radio.nav_stby", nav_inner: "radio.nav_stby", nav_ff: "radio.nav_active", com_outer: "radio.com_stby", com_inner: "radio.com_stby", com_ff: "radio.com_active",
@@ -298,28 +352,41 @@ for (const c of C) if (c.type === "momentary" && !["aud_com1", "aud_com2"].inclu
 
 // ================================================================= checks
 const ids = C.map((c) => c.id); if (new Set(ids).size !== ids.length) throw new Error("duplicate id " + ids.filter((x, i) => ids.indexOf(x) !== i));
-for (const o of OLD.controls) if (!ids.includes(o.id) && !/^cb_(ess|avn1|avn2|bus1|bus2|xfeed)_\d$/.test(o.id)) throw new Error("dropped " + o.id);
+for (const id of PHASE3_IDS) if (!ids.includes(id)) throw new Error("dropped " + id);
 const tokRe = /\{\{v:([a-z0-9_.]+)(?:\[(\d+)\])?\}\}/g;
-for (const c of C) for (const t of [c.fn_ar, c.fn_en, c.confirm_why || ""]) {
-  for (const [, id, i] of t.matchAll(tokRe)) { const v = vById.get(id); if (!v) throw new Error(`${c.id}: no data row ${id}`); if (i != null && !(Array.isArray(v.value) && v.value[+i] != null)) throw new Error(`${c.id}: ${id}[${i}]`); }
-  const bare = t.replace(tokRe, "").replace(/\b(COM|NAV|GPS|BUS|COMM|BATT|DME|ADF|AVN|MFD|PFD|BUS) ?[12]\b/g, "").replace(/\b(GDU|GFC|GMA|GIA|GTX|GI) ?\d+\w*/g, "").replace(/p\.\S+|PDF \d+/g, "").match(/\d+(\.\d+)?/g);
-  if (bare && /simplified|مبسّط/.test(t)) throw new Error(c.id + " still says simplified");
+for (const c of C) {
+  if ("simplified" in c) throw new Error(c.id + " is still simplified");
+  for (const k of ["fn_ar", "fn_en", "src"]) if (typeof c[k] !== "string" || !c[k].trim()) throw new Error(`${c.id}: no ${k}`);
+  if (typeof c.confirmed !== "boolean") throw new Error(c.id + ": confirmed must be true or false");
+  if (!c.confirmed && !c.confirm_why) throw new Error(c.id + ": confirmed:false needs confirm_why");
+  for (const t of [c.fn_ar, c.fn_en, c.confirm_why || "", c.note_ar || ""]) {
+    for (const [, id, i] of t.matchAll(tokRe)) { const v = vById.get(id); if (!v) throw new Error(`${c.id}: no data row ${id}`); if (i != null && !(Array.isArray(v.value) && v.value[+i] != null)) throw new Error(`${c.id}: ${id}[${i}]`); }
+    if (/simplified|مبسّط|مبسط/i.test(t)) throw new Error(c.id + " still says simplified");
+  }
 }
 const numsLeft = C.filter((c) => /(?<![\w.])\d{2,}(?![\w])/.test((c.fn_ar + " " + c.fn_en).replace(tokRe, "").replace(/\b(19|20)\d\d\b/g, "")) && !/^(softkey|mfd_softkey)_/.test(c.id)).map((c) => c.id + ": " + (c.fn_ar + " | " + c.fn_en).replace(tokRe, "").match(/(?<![\w.])\d{2,}(?![\w])/g).join(","));
 
 const doc = {
-  notice: OLD.notice,
-  about: "سطر لكل عنصر في قمرة سيسنا 172S (لوحة G1000 بشاشتين): اسمه، نوعه، مواقفه، مفتاح حالته في sim/systems.js (المفاتيح fms./pfd./mfd./xpdr./radio./audio./ap. وnav.baro وnav.crs وdisp.backup تمر إلى sim/avionics.js)، شكل رسمه ثلاثي الأبعاد، وضع الكاميرا الذي يُرى منه، والنقطة المقابلة في content/c172/cockpit.json (hotspot). الإحداثيات at = [x المنتصف، y المنتصف، العرض، الارتفاع] بوحدات لوحة القمرة المسطّحة (1600×900، site/v2/cockpit/embed.js) فيبقى الترتيب والشكل كما هما. fn_ar/fn_en = وظيفته الحقيقية بكلماتنا، src = مصدرها، confirmed:false = المصدر لا يذكرها فطُبّقت أقرب وظيفة منطقية (confirm_why). الأرقام داخل النص رموز {{v:id}} من data/c172s-training-values.json. unit = الجهاز الذي يجب أن تصله الكهرباء ليعمل العنصر، twin = نظيره في الحافة الأخرى، loads = ما يغذيه القاطع. added = لم يكن مرسوماً وأُضيف في مكانه المنطقي",
-  types: OLD.types,
-  cameras: OLD.cameras,
-  groups: { ...OLD.groups, pfd_left: "مقابض يسار الـPFD", mfd_right: "مقابض ومفاتيح يمين الـMFD", mfd_softkeys: "المفاتيح الوظيفية أسفل الـMFD", wheel_left: "مفاتيح مقود الطيار", wheel_right: "مفاتيح المقود الأيمن" },
+  notice: NOTICE,
+  about: "سطر لكل عنصر في قمرة سيسنا 172S (لوحة G1000 بشاشتين): اسمه، نوعه، مواقفه، مفتاح حالته في sim/systems.js (المفاتيح fms./pfd./mfd./xpdr./radio./audio./ap. وnav.baro وnav.crs وdisp.backup تمر إلى sim/avionics.js)، شكل رسمه ثلاثي الأبعاد، وضع الكاميرا الذي يُرى منه، والنقطة المقابلة في content/c172/cockpit.json (hotspot). الإحداثيات at = [x المنتصف، y المنتصف، العرض، الارتفاع] بوحدات لوحة القمرة المسطّحة (1600×900، site/v2/cockpit/embed.js) فيبقى الترتيب والشكل كما هما. fn_ar/fn_en = وظيفته الحقيقية بكلماتنا، src = مصدرها، confirmed:false = المصدر لا يذكرها فطُبّقت أقرب وظيفة منطقية (confirm_why). الأرقام داخل النص رموز {{v:id}} من data/c172s-training-values.json. unit = الجهاز الذي يجب أن تصله الكهرباء ليعمل العنصر، twin = نظيره في الحافة الأخرى، loads = ما يغذيه القاطع. added = لم يكن مرسوماً وأُضيف في مكانه المنطقي، note_ar = ملاحظة قصيرة تحت الوظيفة، drives = ما يحرّكه في المحاكاة، momentary_to = الموقف الذي يرجع إليه بنابض، legacy = قيمة محفوظة قديمة وما تصير إليه عند التحميل، auto_at = موقف المقبض الذي يعني «تلقائي». cb_rows = صفوف القواطع حسب الناقل (للرسم). الملف يكتبه tools/flight/mk_controls.mjs: لا يُعدَّل باليد",
+  types: TYPES,
+  cameras: CAMERAS,
+  groups: GROUPS,
   cb_rows: cbRows,
   controls: C,
 };
+for (const c of C) if (c.group && !GROUPS[c.group]) throw new Error(`${c.id}: group ${c.group} has no name`);
 const line = (o) => "    " + JSON.stringify(o);
 const txt = "{\n" + ["notice", "about", "types", "cameras", "groups", "cb_rows"].map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(doc[k])},`).join("\n") + '\n  "controls": [\n' + C.map(line).join(",\n") + "\n  ]\n}\n";
 JSON.parse(txt);
-fs.writeFileSync(OUT, txt);
-console.log(C.length, "controls;", C.filter((c) => c.type !== "display").length, "operable;", C.filter((c) => c.confirmed === false).length, "need confirmation:", C.filter((c) => c.confirmed === false).map((c) => c.id).join(" "));
-console.log("added:", C.filter((c) => c.added).length, "| breakers:", C.filter((c) => c.group === "breakers").length, "| last cb x:", C.filter((c) => c.group === "breakers").at(-1).at[0]);
-if (numsLeft.length) console.log("numbers left in texts (check):\n  " + numsLeft.join("\n  "));
+const rel = path.relative(REPO, OUT);
+if (CHECK) {
+  const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
+  if (cur !== txt) { console.error(`${rel} is not what tools/flight/mk_controls.mjs writes: run node tools/flight/mk_controls.mjs`); process.exit(1); }
+  console.log(`${rel}: up to date (${C.length} controls)`);
+} else {
+  fs.writeFileSync(OUT, txt);
+  console.log(`${rel}:`, C.length, "controls;", C.filter((c) => c.type !== "display").length, "operable;", C.filter((c) => c.confirmed === false).length, "need confirmation:", C.filter((c) => c.confirmed === false).map((c) => c.id).join(" "));
+  console.log("added:", C.filter((c) => c.added).length, "| breakers:", C.filter((c) => c.group === "breakers").length, "| last cb x:", C.filter((c) => c.group === "breakers").at(-1).at[0]);
+  if (numsLeft.length) console.log("numbers left in texts (check):\n  " + numsLeft.join("\n  "));
+}

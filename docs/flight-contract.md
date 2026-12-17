@@ -87,8 +87,16 @@ standby display has its own battery. Every load in amperes and every model const
 Each row: `id`, `name_ar`, `name_en`, `type` (toggle, momentary, rotary, knob, lever, display), `positions`, `state_key`,
 `default`, `art` (the 3D shape kind), `at` = `[cx, cy, w, h]` in the flat cockpit's panel units (1600×900), `camera` (preset),
 `hotspot` (the `content/c172/cockpit.json` id whose name and description the card shows), optional `group`, `variant`,
-`simplified`, `added`, `momentary_to`, `drives`, `counter`, `screen`, `bus`, `sheet`, `also_at`, `floor`, `note_ar`.
-A `simplified` element moves, lights and shows «مبسّط في هذا المدرّب»; it changes no system value.
+`added`, `momentary_to`, `drives`, `counter`, `value`, `screen`, `bus`, `sheet`, `also_at`, `floor`, `unit`, `twin`, `loads`, `label`,
+`labels`, `legacy`, `auto_at`, and the Phase 3b texts `fn_ar`, `fn_en`, `src`, `confirmed`, `confirm_why`, `note_ar`. Top level:
+`notice`, `about`, `types`, `cameras`, `groups`, `cb_rows` (the breaker rows per bus, for the drawing), `controls`.
+The file is written by `node tools/flight/mk_controls.mjs` (never by hand; `--check` exits 1 when it differs, a node test runs it)
+from `tools/flight/map-verified.json` (the checked function texts, in our own words) and the training values. 173 rows since step
+B1 (decision 31). No row is `simplified` any more (decision 23): the field is gone and a test refuses it.
+- `legacy` = `{ oldValue: newValue }`: a saved state with an old position loads with the new one (`elt.mode` ARM → AUTO).
+- `auto_at` = the position of a continuous knob that means "automatic" (`dim.displays` fully counter-clockwise = photocell, IM 7-55).
+- Numbers inside the texts are `{{v:id}}` / `{{v:id[i]}}` tokens of `data/c172s-training-values.json`; the card shows the value and
+  unit (digits in `<bdi>`).
 
 ## The view snapshot (main → displays)
 `main.js` builds one plain object per frame from `sys.out` and the flight state; `displays.js` reads only this:
