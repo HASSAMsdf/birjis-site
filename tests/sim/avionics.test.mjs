@@ -147,7 +147,7 @@ const CASES = {
     st(a, env);
     assert.ok(near(a.out.radio.com1.stby, f), "CRG p17: NRST + ENT puts the frequency in the COM standby");
   },
-  // ---- MFD bezel (the same bezel, IM 7-15; keys not on the panel yet: routes.mfd_bezel_planned) ----
+  // ---- MFD bezel (the same bezel, IM 7-15; on the panel since step B1, routes.mfd_bezel_planned) ----
   "mfd.fms_outer": (a) => { const g0 = a.out.mfd.page.group; assert.equal(a.input("turn", "mfd.fms_outer", 1), true); assert.notEqual(a.out.mfd.page.group, g0); },
   "mfd.fms_inner": (a) => {
     const p0 = a.out.mfd.page.id;
@@ -236,6 +236,7 @@ const CASES = {
   },
   "radio.ptt": (a, env) => pttCase(a, env, "radio.ptt"),
   "radio.ptt_hand": (a, env) => pttCase(a, env, "radio.ptt_hand"),
+  "radio.ptt_left": (a, env) => pttCase(a, env, "radio.ptt_left"),
   // ---- audio panel (CRG p16-18) ----
   "audio.mic": (a) => { assert.equal(a.input("set", "audio.mic", "COM2"), true); assert.equal(a.out.audio.mic, "COM2"); assert.equal(a.out.lamps.aud_com2, true); assert.equal(a.out.radio.com2.mic, true); },
   "audio.nav1": (a) => audioKey(a, "nav1", () => a.out.audio.monitor.nav1),
@@ -291,11 +292,38 @@ const CASES = {
     assert.equal(a.input("turn", "ap.hdg_bug", 5), true); assert.equal(a.out.ap.hdg_bug, ((h0 + 4) % 360) + 1); assert.equal(a.out.pfd.hdgBox, true); assert.equal(a.out.pfd.hdgBug.deg, a.out.ap.hdg_bug);
     assert.equal(a.input("press", "ap.hdg_bug"), true, "push: sync"); assert.equal(a.out.ap.hdg_bug, env.hdg_deg);
   },
+  "ap.key_bc": (a, env) => {
+    cdiTo(a, env, "NAV1");
+    assert.equal(a.input("press", "ap.key_bc"), true);
+    assert.ok([a.out.ap.lat.active, a.out.ap.lat.armed].includes("BC"), "CRG p19: BC on a valid LOC");
+    assert.ok(!a.out.ap.vert.armed.includes("GS"), "no glideslope on a back course");
+    assert.equal(a.out.lamps.afcs_bc, true);
+    assert.equal(a.input("press", "ap.key_bc"), true); assert.ok(![a.out.ap.lat.active, a.out.ap.lat.armed].includes("BC"), "second press cancels");
+    const b = mk(env); cdiTo(b, env, "NAV2");
+    b.input("press", "ap.key_bc"); assert.equal(b.out.ap.fd, false, "a VOR: BC does nothing (CRG p19 footnote)"); assert.equal(!!b.out.lamps.afcs_bc, false);
+  },
+  "ap.cws": (a, env) => {
+    assert.equal(a.out.ap.fd, false);
+    assert.equal(a.input("press", "ap.cws"), true); assert.equal(a.out.ap.fd, true, "CRG p19: CWS turns the FD on");
+    assert.equal(a.out.ap.lat.active, "ROL"); assert.equal(a.out.ap.vert.active, "PIT");
+    a.input("release", "ap.cws");
+    a.input("press", "ap.key_ap"); assert.equal(a.out.ap.on, true);
+    assert.equal(a.input("press", "ap.cws"), true); assert.equal(a.out.ap.on, true, "CWS keeps the AP engaged"); assert.equal(a.out.ap.cws, true, "servos released");
+    const e2 = { ...env, pitch_deg: env.pitch_deg + 3 };
+    st(a, e2); assert.ok(near(a.out.ap.cmd_pitch_deg, e2.pitch_deg), "the command bars follow the hand-flown attitude");
+    a.input("release", "ap.cws"); assert.equal(a.out.ap.cws, false); assert.ok(near(a.out.ap.pitch_ref, e2.pitch_deg), "release: the new pitch is held");
+  },
+  "ap.met_r": (a, env) => {
+    assert.equal(a.input("set", "ap.met_r", "NOSE UP"), true); st(a, env); assert.equal(a.out.ap.trim_cmd, 0, "CRG p117: one half alone does nothing");
+    a.input("set", "ap.met_l", "NOSE UP"); st(a, env); assert.equal(a.out.ap.trim_cmd, 1, "both halves the same way");
+    a.input("set", "ap.met_l", "NOSE DN"); st(a, env); assert.equal(a.out.ap.trim_cmd, 0, "opposite halves");
+    a.input("set", "ap.met_r", "OFF"); a.input("set", "ap.met_l", "OFF"); st(a, env); assert.equal(a.out.ap.trim_cmd, 0);
+  },
   "ap.alt_sel": (a) => { assert.equal(a.input("turn", "ap.alt_sel", 5), true); assert.equal(a.out.ap.alt_sel, 5 * P.v("sys.ap_alt_sel_step_ft")); assert.equal(a.out.pfd.altSel.ft, a.out.ap.alt_sel); },
 };
 for (let n = 1; n <= 12; n++) { CASES[`pfd.softkey_${n}`] = PFD_SK[n]; CASES[`mfd.softkey_${n}`] = MFD_SK[n]; }
 
-// Names the modules accept that no panel row uses yet (a later panel, the sheet or the instructor): same rule.
+// Names the modules accept (some of them panel rows since step B1, others for the sheet or the instructor): same rule.
 const EXTRA = {
   "audio.coplt": (a) => audioKey(a, "coplt", () => a.out.audio.iso === "COPILOT"),
   "audio.com1": (a) => { a.input("set", "audio.mic", "COM2"); audioKey(a, "com1", () => a.out.audio.monitor.com1); },
@@ -321,7 +349,10 @@ const EXTRA = {
   "ap.ga": (a, env) => { assert.equal(a.input("press", "ap.ga"), true); assert.equal(a.out.ap.lat.active, env.onGround ? "TO" : "GA"); },
   "ap.alt_sel_outer": (a) => { assert.equal(a.input("turn", "ap.alt_sel_outer", 2), true); assert.equal(a.out.ap.alt_sel, 2 * P.v("afcs.alt_sel_outer_ft")); },
   "ap.met": (a, env) => { assert.equal(a.input("set", "ap.met", "UP"), true); st(a, env); assert.equal(a.out.ap.trim_cmd, 1); a.input("set", "ap.met", "OFF"); st(a, env); assert.equal(a.out.ap.trim_cmd, 0); },
-  "ap.met_l": (a, env) => { a.input("set", "ap.met_l", "DN"); assert.equal(a.input("set", "ap.met_r", "DN"), true); st(a, env); assert.equal(a.out.ap.trim_cmd, -1); },
+  "ap.met_l": (a, env) => {
+    a.input("set", "ap.met_l", "DN"); assert.equal(a.input("set", "ap.met_r", "DN"), true); st(a, env); assert.equal(a.out.ap.trim_cmd, -1);
+    a.input("set", "ap.met_l", "NOSE DN"); a.input("set", "ap.met_r", "NOSE DN"); st(a, env); assert.equal(a.out.ap.trim_cmd, -1, "the cockpit row's words");
+  },
 };
 
 function pttCase(a, env, k) {
@@ -368,7 +399,7 @@ for (const k of ALL_KEYS) {
   for (const [name, env] of ENVS) {
     test(`key ${k} (${name}): visible effect`, () => {
       const a = mk(env);
-      const fn = CASES[k];
+      const fn = CASES[k] || EXTRA[k];
       if (fn) { fn(a, env); return; }
       // a key added to the panel later without its own case: it must still change what the crew sees
       const before = JSON.stringify(a.out);
@@ -380,7 +411,7 @@ for (const k of ALL_KEYS) {
 for (const [k, fn] of Object.entries(EXTRA)) for (const [name, env] of ENVS) test(`extra key ${k} (${name}): visible effect`, () => fn(mk(env), env));
 
 test("every panel key has its own case (not only the generic check)", () => {
-  const missing = ALL_KEYS.filter((k) => !CASES[k]);
+  const missing = ALL_KEYS.filter((k) => !CASES[k] && !EXTRA[k]);
   assert.deepEqual(missing, []);
 });
 

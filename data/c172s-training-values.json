@@ -516,6 +516,7 @@
     { "id": "sys.starter_min_v", "value": 1, "unit": "V", "condition": "محرّك التشغيل يدور فقط إذا زاد جهد الناقل الأساسي على هذا", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.hdg_bug_default_deg", "value": 360, "unit": "°", "condition": "الاتجاه المختار (HDG) في بداية اللعبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.crs_default_deg", "value": 360, "unit": "°", "condition": "المسار المختار (CRS) في بداية اللعبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
-    { "id": "sys.gyro_flag_vac_inhg", "value": 3.5, "unit": "in.hg", "condition": "يظهر تحته علم GYRO على الأفق الاحتياطي (نسخة 2017-2022). الدليل (IM صفحة 7-60) يذكر العلم بلا رقم، فأُخذت قيمة vac.low", "source": "قيمة لعبة", "sourceUrl": "", "verified": false }
+    { "id": "sys.gyro_flag_vac_inhg", "value": 3.5, "unit": "in.hg", "condition": "يظهر تحته علم GYRO على الأفق الاحتياطي (نسخة 2017-2022). الدليل (IM صفحة 7-60) يذكر العلم بلا رقم، فأُخذت قيمة vac.low", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "sys.met_trim_rate", "value": 0.1, "unit": "1/s", "condition": "سرعة حركة الموازنة بمفتاح الموازنة الكهربائية (MET) حين يُدفع نصفاه معاً، كجزء من مداها الكامل (−1 إلى +1) في الثانية: من الطرف إلى الطرف 20 ثانية. الدليلان لا يذكران سرعة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false }
   ]
 }

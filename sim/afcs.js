@@ -22,11 +22,12 @@
 //          vnav sim/nav.js vnav() result (else gps.vnav)
 // afcs.out = { ap, lamps, sounds, events, t } (see writeOut)
 //
-// State keys: ap.key_ap, ap.key_fd, ap.key_hdg_mode (ap.key_hdg), ap.key_nav, ap.key_apr, ap.key_alt, ap.key_vs,
+// State keys: ap.key_ap, ap.key_fd, ap.key_hdg_mode (ap.key_hdg), ap.key_nav, ap.key_apr, ap.key_bc, ap.key_alt, ap.key_vs,
 // ap.key_flc, ap.key_vnv, ap.key_up / ap.key_dn (ap.key_nose_up / ap.key_nose_dn), ap.key_ga (ap.ga),
-// ap.disc (AP DISC / TRIM INT), ap.hdg_bug (turn, push = sync, set), ap.alt_sel (turn = inner, set),
+// ap.disc (AP DISC / TRIM INT), ap.cws (press/release), ap.hdg_bug (turn, push = sync, set), ap.alt_sel (turn = inner, set),
 // ap.alt_sel_outer / ap.alt_sel_inner (turn), ap.met (set "UP"|"DN"|"OFF", press arg "UP"|"DN", release),
-// ap.met_up / ap.met_dn (both halves), ap.met_l / ap.met_r (one half: set "UP"|"DN"|"OFF").
+// ap.met_up / ap.met_dn (both halves), ap.met_l / ap.met_r (one half: set "UP"|"DN"|"OFF", or the cockpit row's
+// "NOSE UP"|"NOSE DN"|"OFF").
 // Failures: input("fail", "pitch"|"roll"|"trim"|"system"|"pft", on).
 //
 // From the sources (CRG = G1000 Cockpit Reference Guide for the Cessna Nav III, 190-00384-13 Rev. B):
@@ -35,7 +36,8 @@
 // - Vertical modes PIT, ALTS, ALT, VS, FLC, VPTH, ALTV, GS, GP, GA; ALTS armed automatically in PIT, VS, FLC and GA,
 //   and under VPTH when the selected altitude comes first, else ALTV (CRG p21).
 // - Lateral modes ROL (hold bank or roll wings level), HDG, GPS/VOR/LOC (NAV key, LOC: no glideslope), GPS + GP,
-//   VAPP, LOC + GS (APR key), GA (CRG p22). GA switch: disengages the AP, constant pitch, wings level (CRG p21-22);
+//   VAPP, LOC + GS (APR key), BC (BC key: a valid LOC needed, reverse sensing, no glideslope), GA (CRG p19, p22).
+// - CWS button: with the FD off its press turns the FD on in ROL/PIT (CRG p19). GA switch: disengages the AP, constant pitch, wings level (CRG p21-22);
 //   on the ground TO/TO (CRG p19); GA starts the missed approach (CRG p50).
 // - Sensor loss (other than attitude) reverts that axis to its default mode; attitude loss disengages the AP (CRG p19).
 // - AP DISC held: AP off, trim and servo power removed while held, visual and aural alerting (CRG p113);
@@ -47,7 +49,9 @@
 // UP/DN steps and hold repeat, FLC UP = slower, HDG push = sync, MET with the AP engaged disconnects it (as the
 // KAP 140 of IM S3-11), one MET half held -> PTRM (as IM S3-23), flashing times, ALT SEL changed during ALTS -> PIT,
 // AP engaged in TO -> ROL/PIT, no altitude capture on the ground, the AFCS keys need a powered display and the FD
-// needs attitude.
+// needs attitude; CWS held with the AP engaged releases the servos (out.ap.cws) and its release re-syncs the references
+// of the active modes to the aircraft (pitch, bank in ROL, VS, speed in FLC, altitude in ALT) as the GFC 700 usually does;
+// the BC steering law (the front course reversed).
 
 const MAX_LOG = 128;
 const D2R = Math.PI / 180;
@@ -58,7 +62,7 @@ const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
 const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
 const deep = (o) => JSON.parse(JSON.stringify(o));
 const num = (...xs) => { for (const x of xs) if (isNum(x)) return x; return null; };
-const LAT_NAV = ["GPS", "VOR", "LOC", "VAPP"];
+const LAT_NAV = ["GPS", "VOR", "LOC", "VAPP", "BC"];
 const AIR_VERT = ["ALT", "ALTS", "ALTV", "VS", "FLC", "VPTH"];
 
 export function createAfcs(P, opts = {}) {
@@ -111,7 +115,7 @@ export function createAfcs(P, opts = {}) {
     disc: null,                 // { abnormal, why, tone: s left | null (until acknowledged), flash: s left | null }
     pft: "off", pftT: 0, apPw: false, powered: false,
     fail: { pitch: false, roll: false, trim: false, system: false, pft: false },
-    held: { disc: false, up: null, dn: null },
+    held: { disc: false, up: null, dn: null, cws: false },
     met: { l: null, r: null, t: 0, stuck: false, cmd: 0 },
     mis: { ele: 0, ail: 0, eleDir: 0, ailDir: 0 },
     ias: null, iasRate: 0,
@@ -237,7 +241,10 @@ export function createAfcs(P, opts = {}) {
     }
     let mode = null;
     let ilsViaGps = false;
-    if (n.src === "GPS") {
+    if (key === "BC") {                                                // CRG p19: a valid LOC signal on the selected receiver
+      if (n.src === "GPS" || n.kind !== "LOC" || !n.valid) return;
+      mode = "BC";
+    } else if (n.src === "GPS") {
       if (key === "APR" && n.gps.apr && n.gps.apr.ils) ilsViaGps = true;
       else if (!n.gps.valid) return;
       mode = "GPS";
@@ -304,6 +311,27 @@ export function createAfcs(P, opts = {}) {
     S.missedSeq += 1;
     evt("missed_approach", { seq: S.missedSeq });                    // CRG p50
   }
+  // CWS (CRG p19 for the FD activation; the rest is the usual GFC 700 behaviour, confirmed:false in the controls file)
+  function cwsPress() {
+    S.held.cws = true;
+    if (!S.fd && fdAvail()) fdOn();
+    if (S.on) evt("cws", { on: true });
+  }
+  function cwsRelease() {
+    if (!S.held.cws) return;
+    S.held.cws = false;
+    if (S.on) evt("cws", { on: false });
+    if (!S.fd) return;
+    if (S.lat === "ROL") setLat("ROL", "cws");
+    switch (S.vert) {
+      case "PIT": S.ref.pitch = clamp(curPitch(), pLo, pHi); break;
+      case "VS": S.ref.vs = clamp(Math.round(curVs() / vsStep) * vsStep, -vsMax, vsMax); break;
+      case "FLC": S.ref.flc = clamp(Math.round(curIas() / flcStep) * flcStep, flcLo, flcHi); break;
+      case "ALT": S.ref.alt = Math.round(curAlt() / altStep) * altStep; break;
+      default: break;
+    }
+    evt("ref", { vert: S.vert, cws: true });
+  }
   function discPress() {
     S.held.disc = true;
     if (S.on) { disconnect(false, "disc"); return; }
@@ -315,7 +343,8 @@ export function createAfcs(P, opts = {}) {
     S.ref.altSel = clamp(Math.round(x), selLo, selHi);
     if (S.ref.altSel !== old && S.fd && S.vert === "ALTS") setVert("PIT", "alt_sel");
   }
-  const metDir = (a) => (a === "UP" || a === "up" || a === 1 ? "UP" : a === "DN" || a === "dn" || a === "DOWN" || a === -1 ? "DN" : null);
+  const metDir = (a) => (a === "UP" || a === "up" || a === "NOSE UP" || a === 1 ? "UP"
+    : a === "DN" || a === "dn" || a === "DOWN" || a === "NOSE DN" || a === "NOSE DOWN" || a === -1 ? "DN" : null);
 
   // input() refreshes out at once (without draining sounds/events: step() does), so a key shows its effect before the
   // next step; the composed avionics (sim/avionics.js createAvionics) reads out right after each input.
@@ -341,6 +370,11 @@ export function createAfcs(P, opts = {}) {
       case "ap.key_hdg_mode": case "ap.key_hdg": if (press) hdgKey(); return true;
       case "ap.key_nav": if (press) navKey("NAV"); return true;
       case "ap.key_apr": if (press) navKey("APR"); return true;
+      case "ap.key_bc": if (press) navKey("BC"); return true;
+      case "ap.cws":
+        if (press || (kind === "set" && arg && arg !== "OFF")) cwsPress();
+        else if (release || kind === "set") cwsRelease();
+        return true;
       case "ap.key_alt": if (press) vertKey("ALT"); return true;
       case "ap.key_vs": if (press) vertKey("VS"); return true;
       case "ap.key_flc": if (press) vertKey("FLC"); return true;
@@ -535,7 +569,7 @@ export function createAfcs(P, opts = {}) {
       }
     }
     if (LAT_NAV.includes(S.lat)) {
-      const ok = S.lat === "GPS" ? n.gps.valid : n.valid && n.src === S.latSrc;
+      const ok = S.lat === "GPS" ? n.gps.valid : n.valid && n.src === S.latSrc && (S.lat !== "BC" || n.kind === "LOC");
       if (!ok) {
         S.latArmed = null; S.gsArmed = false; S.gpArmed = false;
         setLat("ROL", "signal", true);
@@ -545,7 +579,7 @@ export function createAfcs(P, opts = {}) {
     // lateral capture
     if (S.latArmed) {
       const m = S.latArmed;
-      const ok = m === "GPS" ? n.gps.valid : n.valid && n.src === S.latSrc && (m === "LOC" ? n.kind === "LOC" : n.kind === "VOR");
+      const ok = m === "GPS" ? n.gps.valid : n.valid && n.src === S.latSrc && (m === "LOC" || m === "BC" ? n.kind === "LOC" : n.kind === "VOR");
       const dots = m === "GPS" ? n.gps.dots : n.dots;
       if (ok && Math.abs(dots) <= navCap) { S.latArmed = null; setLat(m, "capture", true); }
     }
@@ -620,6 +654,9 @@ export function createAfcs(P, opts = {}) {
         if (isNum(crs)) roll = wrap180(crs + clamp(dots * navKdot, -navMax, navMax) - trk) * hdgGain;
         break;
       }
+      case "BC":                                                           // the back course: front course + 180, needle reversed
+        if (isNum(n.crs)) roll = wrap180(n.crs + 180 - clamp(n.dots * navKdot, -navMax, navMax) - trk) * hdgGain;
+        break;
       default: roll = 0;                                                  // TO, GA: wings level
     }
     roll = clamp(roll, -bankMax, bankMax);
@@ -667,6 +704,7 @@ export function createAfcs(P, opts = {}) {
     tp = clamp(tp, pLo, pHi);
     const c = S.cmd;
     const toward = (cur, tgt, rate) => (cur == null ? tgt : cur + clamp(tgt - cur, -rate * h, rate * h));
+    if (S.held.cws && S.on) { S.cmd = { pitch: clamp(pitch, pLo, pHi), roll: clamp(curRoll(), -bankMax, bankMax) }; return; }   // the pilot flies
     S.cmd = { pitch: toward(c.pitch, tp, ratePitch), roll: toward(c.roll, roll, rateRoll) };
   }
 
@@ -701,6 +739,7 @@ export function createAfcs(P, opts = {}) {
       },
       pft: S.pft, available: !apBlock(), unavailable_why: apBlock(), fd_available: fdAvail(),
       trim_cmd: S.met.cmd, trim_interrupt: trimInterrupt() && S.pw.ap,   // nothing to interrupt without AP power
+      cws: S.on && S.held.cws,                                           // servos released while the pilot flies
       met: { l: S.met.l, r: S.met.r, stuck: S.met.stuck, available: metAvail() },
       nav_key: S.latKey, nav_src: S.latSrc, missed_seq: S.missedSeq,
       // views of the Phase 3 fields (sim/systems.js)
@@ -710,7 +749,7 @@ export function createAfcs(P, opts = {}) {
     out.lamps = {};
     const lit = {
       afcs_ap: S.on, afcs_fd: fd, afcs_hdg_mode: fd && S.lat === "HDG",
-      afcs_nav: fd && S.latKey === "NAV", afcs_apr: fd && S.latKey === "APR",
+      afcs_nav: fd && S.latKey === "NAV", afcs_apr: fd && S.latKey === "APR", afcs_bc: fd && S.latKey === "BC",
       afcs_alt: fd && S.vert === "ALT", afcs_vs: fd && S.vert === "VS", afcs_flc: fd && S.vert === "FLC",
       afcs_vnv: fd && (S.vnvArmed || S.vert === "VPTH"),
     };

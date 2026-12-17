@@ -289,6 +289,62 @@ test("mode keys from FD off, in flight (CRG p19-20 activation table)", () => {
   }
 });
 
+test("BC key: a valid LOC only, no glideslope, the needle reversed (CRG p19)", () => {
+  // flying the back course of a 270 localizer = heading 090
+  const nav = { ...LOC_OK, nav1: { ...LOC_OK.nav1, dev_dots: 0.5 } };
+  const bc = ready(AIR, nav);
+  press(bc, "ap.key_bc");
+  let o = bc.step(0.1, AIR, ON, nav);
+  assert.equal(o.ap.fd, true);
+  assert.deepEqual([o.ap.lat.active, o.ap.vert.active], ["BC", "PIT"]);
+  assert.ok(!o.ap.vert.armed.includes("GS"), "no glideslope on a back course");
+  assert.equal(o.lamps.afcs_bc, true);
+  for (let i = 0; i < 40; i++) o = bc.step(0.1, AIR, ON, nav);
+  const rollBc = o.ap.cmd_roll_deg;
+  const fwd = ready({ ...AIR, hdg_deg: 270, trk_deg: 270 }, nav);
+  press(fwd, "ap.key_nav");
+  let f = fwd.step(0.1, { ...AIR, hdg_deg: 270, trk_deg: 270 }, ON, nav);
+  for (let i = 0; i < 40; i++) f = fwd.step(0.1, { ...AIR, hdg_deg: 270, trk_deg: 270 }, ON, nav);
+  assert.equal(f.ap.lat.active, "LOC");
+  assert.ok(Math.abs(rollBc) > 0.5 && Math.abs(f.ap.cmd_roll_deg) > 0.5, `${rollBc} ${f.ap.cmd_roll_deg}`);
+  // dev +0.5 on the front course (heading 270, a right turn) = the aircraft south of the centreline; on the back course
+  // (heading 090) the centreline is then on the left: the opposite bank for the same needle (reverse sensing)
+  assert.equal(Math.sign(f.ap.cmd_roll_deg), 1);
+  assert.equal(Math.sign(rollBc), -1, "BC: reverse sensing");
+  // a VOR or GPS on the CDI: BC does nothing
+  for (const n of [VOR_OK, { cdi: { source: "GPS" }, gps: { active: { ident: "XRIMA" }, dtk: 270, dev_dots: 0.1 } }]) {
+    const c = ready(AIR, n);
+    press(c, "ap.key_bc");
+    assert.equal(c.step(0.1, AIR, ON, n).ap.fd, false);
+  }
+  // the localizer lost: back to ROL
+  o = bc.step(0.1, AIR, ON, { cdi: { source: "NAV1" }, nav1: { kind: null, inRange: false } });
+  assert.equal(o.ap.lat.active, "ROL");
+});
+
+test("CWS: FD on from off (CRG p19); held with the AP on, the servos let go and the release holds the new attitude", () => {
+  const a = ready(AIR);
+  press(a, "ap.cws");
+  let o = a.step(0.1, AIR, ON, null);
+  assert.deepEqual([o.ap.fd, o.ap.lat.active, o.ap.vert.active, o.ap.on], [true, "ROL", "PIT", false]);
+  press(a, "ap.key_vs");
+  press(a, "ap.key_ap");
+  o = a.step(0.1, AIR, ON, null);
+  assert.equal(o.ap.on, true);
+  assert.equal(a.input("press", "ap.cws"), true);
+  const hand = { ...AIR, pitch_deg: 6, roll_deg: 12, vs_fpm: 640 };
+  o = a.step(0.1, hand, ON, null);
+  assert.equal(o.ap.on, true, "CWS does not disconnect");
+  assert.equal(o.ap.cws, true);
+  assert.equal(o.ap.cmd_pitch_deg, 6); assert.equal(o.ap.cmd_roll_deg, 12);
+  assert.equal(a.input("release", "ap.cws"), true);
+  o = a.step(0.1, hand, ON, null);
+  assert.equal(o.ap.cws, false);
+  assert.equal(o.ap.vert.active, "VS");
+  assert.equal(o.ap.vs_ref, Math.round(640 / P.v("sys.ap_vs_step_fpm")) * P.v("sys.ap_vs_step_fpm"), "the VS reference syncs to the aircraft");
+  assert.equal(o.ap.roll_ref, 12, "ROL holds the new bank");
+});
+
 test("mode keys toggle back to the default mode; references and UP/DN", () => {
   const a = ready({ ...AIR, vs_fpm: 730, ias_kt: 87.4 });
   const env = { ...AIR, vs_fpm: 730, ias_kt: 87.4 };

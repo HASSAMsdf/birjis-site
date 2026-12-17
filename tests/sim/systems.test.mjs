@@ -80,7 +80,7 @@ test("interlock: ALT ON turns BAT ON, BAT OFF turns ALT OFF", () => {
   assert.equal(sys.sw["elec.alt"], "OFF");
 });
 
-test("START springs back to BOTH, TEST to OFF, ELT RESET to ARM", () => {
+test("START springs back to BOTH, TEST to OFF, ELT RESET to AUTO", () => {
   const sys = make();
   sys.set("eng.mags", "START");
   assert.equal(sys.sw["eng.mags"], "START");
@@ -89,9 +89,10 @@ test("START springs back to BOTH, TEST to OFF, ELT RESET to ARM", () => {
   sys.set("elec.stby", "TEST");
   sys.release("elec.stby");
   assert.equal(sys.sw["elec.stby"], "OFF");
+  assert.equal(sys.sw["elt.mode"], "AUTO", "ON / AUTO / RESET (decision 28), AUTO by default");
   sys.set("elt.mode", "RESET");
   sys.release("elt.mode");
-  assert.equal(sys.sw["elt.mode"], "ARM");
+  assert.equal(sys.sw["elt.mode"], "AUTO");
   sys.set("eng.mags", "L");
   sys.release("eng.mags");
   assert.equal(sys.sw["eng.mags"], "L", "only START springs");
@@ -628,15 +629,11 @@ test("determinism: same seed and inputs give the same state; serialize/restore c
 
 // ---- reviewer fixes (Phase 3 review): knob pushes, key feedback, limits from data, restore
 
-// a copy of the controls with a push on an FMS encoder and on a continuous knob (COM VOL), and no "simplified" anywhere
+// the real file has a push on an FMS encoder and on a continuous knob (COM VOL); no row is "simplified" (decision 31)
 function controlsWithPushes() {
-  const C = JSON.parse(JSON.stringify(CONTROLS));
-  for (const c of C.controls) {
-    delete c.simplified;
-    if (c.state_key === "fms.inner") c.positions = { ...c.positions, push: "cursor" };
-    if (c.state_key === "radio.com_vol") c.positions = { ...c.positions, push: "squelch" };
-  }
-  return C;
+  for (const k of ["fms.inner", "radio.com_vol"]) assert.ok(CONTROLS.controls.some((c) => c.state_key === k && c.positions && c.positions.push), `${k} has a push`);
+  assert.ok(!CONTROLS.controls.some((c) => "simplified" in c));
+  return CONTROLS;
 }
 
 test("knob pushes: counted in sw[key + PUSH], held until release, HDG sync kept", () => {
@@ -671,14 +668,14 @@ test("knob pushes: counted in sw[key + PUSH], held until release, HDG sync kept"
   sys.release("hdg");
   // knob pushes light no lamp (knobs have none), and a knob without a push is still not a key
   assert.equal(sys.out.lamps.fms_inner, undefined);
-  assert.throws(() => sys.press("radio.nav_vol"), /not a key/);
+  assert.throws(() => sys.press("dim.displays"), /not a key/);
   // the counts survive serialize/restore
   const c = make({ controls: controlsWithPushes() });
   c.restore(sys.serialize());
   assert.deepEqual([c.sw["fms.inner" + PUSH], c.sw["radio.com_vol" + PUSH], c.sw["ap.hdg_bug" + PUSH]], [2, 1, 1]);
 });
 
-test("key feedback: every momentary key lights for a moment when its unit has power, with no 'simplified' field", () => {
+test("key feedback: every momentary key lights for a moment when its unit has power", () => {
   const C = controlsWithPushes();
   const keys = C.controls.filter((c) => c.type === "momentary" && (c.counter || c.value !== undefined));
   assert.ok(keys.length >= 30, `${keys.length} keys`);
@@ -760,4 +757,267 @@ test("restore refreshes the derived values at once, for the variant of the new s
   assert.equal(m.out.vac_inhg, 0);
   assert.ok(has(m, "LOW VACUUM"));
   assert.equal(m.out.pwr.gi275, false);
+});
+
+// ---- step B1 (decision 31): the 173 rows ----
+
+const CBS = CONTROLS.controls.filter((c) => c.group === "breakers");
+const L = (k) => P.v("sys.load_" + k);
+// running, every switch with a load on (so each breaker has something to cut)
+function allOn(o = {}) {
+  const sys = make({ start: "running", ...o });
+  for (const [k, x] of [["fuel.pump", "ON"], ["lights.land", "ON"], ["lights.taxi", "ON"], ["lights.strobe", "ON"], ["elec.pitot_heat", "ON"], ["elec.outlet", "PLUGGED"]]) sys.set(k, x);
+  run(sys, 0.5);
+  return sys;
+}
+
+test("every named breaker: OUT removes the feed of its loads (a dual feed keeps it), IN gives it back", () => {
+  assert.equal(CBS.length, 30);
+  const sys = allOn();
+  const live = { ...sys.out.feed };
+  for (const c of CBS) for (const l of c.loads) assert.equal(live[l], true, `${l} fed with every breaker IN`);
+  for (const c of CBS) {
+    sys.set(c.state_key, "OUT");
+    run(sys, 0.1);
+    for (const l of c.loads) {
+      const other = CBS.some((o) => o !== c && o.loads.includes(l));
+      assert.equal(sys.out.feed[l], other, `${c.id} OUT: ${l} ${other ? "still fed by its other breaker" : "unfed"}`);
+    }
+    sys.set(c.state_key, "IN");
+    run(sys, 0.1);
+    for (const l of c.loads) assert.equal(sys.out.feed[l], true, `${c.id} IN again: ${l}`);
+  }
+});
+
+test("each bus load follows its named breaker: lights, fuel pump, pitot heat, flaps, outlet, AVN 1 / AVN 2, MFD, audio, autopilot", () => {
+  const cases = [
+    ["cb.bus1_fuel_pump", (o) => o.pwr.fuelPump, L("fuel_pump_a")],
+    ["cb.bus1_bcn_lt", (o) => o.pwr.lights.beacon, L("beacon_a")],
+    ["cb.bus1_land_lt", (o) => o.pwr.lights.land, L("land_a")],
+    ["cb.bus2_taxi_lt", (o) => o.pwr.lights.taxi, L("taxi_a")],
+    ["cb.bus2_nav_lts", (o) => o.pwr.lights.nav, L("nav_a")],
+    ["cb.bus2_strobe_lts", (o) => o.pwr.lights.strobe, L("strobe_a")],
+    ["cb.bus2_pitot_heat", (o) => o.pwr.pitotHeat, L("pitot_a")],
+    ["cb.bus1_flaps", (o) => o.pwr.flapsMotor, 0],
+    ["cb.bus1_cabin_lts_pwr", (o) => o.feed.outlet, L("outlet_a")],
+    ["cb.bus1_avn1", (o) => o.elec.avn1V > 0 && o.pwr.mfd && o.pwr.radios, L("avn1_a")],
+    ["cb.bus2_avn2", (o) => o.elec.avn2V > 0 && o.pwr.ap, L("avn2_a")],
+    ["cb.avn2_mfd", (o) => o.pwr.mfd, 0],
+    ["cb.avn2_audio", (o) => o.pwr.audio, 0],
+    ["cb.avn2_autopilot", (o) => o.pwr.ap, 0],
+  ];
+  for (const [k, on, amps] of cases) {
+    const sys = allOn();
+    assert.equal(!!on(sys.out), true, `${k}: on before`);
+    const a0 = sys.out.elec.loadA;
+    sys.set(k, "OUT");
+    run(sys, 0.2);
+    assert.equal(!!on(sys.out), false, `${k} OUT: its load is off`);
+    if (amps) assert.ok(Math.abs(a0 - sys.out.elec.loadA - amps) < 1e-6, `${k}: ${a0} - ${sys.out.elec.loadA} = ${amps} A`);
+    sys.set(k, "IN");
+    run(sys, 0.2);
+    assert.equal(!!on(sys.out), true, `${k} IN: back on`);
+  }
+  // FLAPS OUT: the motor stops where it is
+  const f = allOn();
+  f.set("cb.bus1_flaps", "OUT");
+  f.set("ctl.flaps_cmd", 10);
+  run(f, 3);
+  assert.equal(f.out.flaps_deg, 0, "no flap motion with the FLAPS breaker out");
+  f.set("cb.bus1_flaps", "IN");
+  run(f, 5);
+  assert.equal(f.out.flaps_deg, 10);
+  // AUTO PILOT OUT with the AP on: it disconnects
+  const a = allOn();
+  a.press("afcs_ap"); a.release("afcs_ap");
+  assert.equal(a.out.ap.on, true);
+  a.drainEvents();
+  a.set("cb.avn2_autopilot", "OUT");
+  run(a, 0.1);
+  assert.equal(a.out.ap.on, false);
+  assert.ok(a.drainEvents().some((e) => e.kind === "ap_disc" && e.reason === "power"));
+});
+
+test("PFD on two feeds (ESS and AVN 1): either breaker IN keeps it on, both OUT turn it off", () => {
+  const sys = allOn();
+  for (const [ess, avn, on] of [["OUT", "IN", true], ["IN", "OUT", true], ["OUT", "OUT", false], ["IN", "IN", true]]) {
+    sys.set("cb.ess_pfd", ess);
+    sys.set("cb.avn1_pfd", avn);
+    run(sys, 0.1);
+    assert.equal(sys.out.pwr.pfd, on, `ESS ${ess}, AVN1 ${avn}`);
+  }
+});
+
+test("ALT FIELD, WARN (starter, hour meter) and STDBY BATT follow their breakers", () => {
+  const sys = allOn();
+  assert.equal(sys.out.elec.altOnline, true);
+  sys.set("cb.alt_field", "OUT");
+  run(sys, 0.2);
+  assert.equal(sys.out.elec.altOnline, false, "ALT FIELD out: the alternator is off line");
+  sys.set("cb.alt_field", "IN");
+  // WARN out: the hour meter stops, the starter does not crank
+  run(sys, 0.2);
+  const h0 = sys.out.eng.hobbs_h;
+  sys.set("cb.xfeed_warn", "OUT");
+  run(sys, 36);
+  assert.equal(sys.out.eng.hobbs_h, h0, "the hour meter is fed through WARN");
+  sys.set("cb.xfeed_warn", "IN");
+  run(sys, 36);
+  assert.ok(sys.out.eng.hobbs_h > h0 + 0.009, "counting again");
+  const cold = make();
+  cold.set("elec.bat", "ON");
+  cold.set("cb.xfeed_warn", "OUT");
+  cold.set("eng.mags", "START");
+  run(cold, 1);
+  assert.equal(cold.out.pwr.starter, false);
+  assert.equal(cold.out.eng.cranking, false, "no cranking with WARN out");
+  cold.release("eng.mags");
+  cold.set("cb.xfeed_warn", "IN");
+  cold.set("eng.mags", "START");
+  run(cold, 0.5);
+  assert.equal(cold.out.pwr.starter, true);
+  // STDBY BATT out: the standby battery cannot hold the ESS bus
+  const s = make();
+  s.set("elec.stby", "ARM");
+  s.set("cb.ess_stby_batt", "OUT");
+  run(s, 1);
+  assert.equal(s.out.elec.stbyFeeding, false);
+  assert.equal(s.out.pwr.pfd, false);
+  s.set("cb.ess_stby_batt", "IN");
+  run(s, 1);
+  assert.equal(s.out.elec.stbyFeeding, true);
+  assert.equal(s.out.pwr.pfd, true);
+});
+
+test("electric trim halves (CRG p117): the trim runs only while both halves are pushed the same way", () => {
+  const rate = P.v("sys.met_trim_rate");
+  const sys = allOn();
+  const t0 = sys.out.trim;
+  sys.set("ap.met_l", "NOSE UP");
+  run(sys, 1);
+  assert.equal(sys.out.trim, t0, "one half alone does nothing");
+  assert.equal(sys.out.ap.trim_cmd, 0);
+  sys.set("ap.met_r", "NOSE UP");
+  run(sys, 1);
+  assert.equal(sys.out.ap.trim_cmd, 1);
+  assert.ok(Math.abs(sys.out.trim - (t0 + rate)) < 1e-6, `${sys.out.trim}`);
+  // the halves spring back to OFF when let go
+  sys.release("ap.met_l");
+  assert.equal(sys.sw["ap.met_l"], "OFF");
+  let t1 = sys.out.trim;
+  run(sys, 1);
+  assert.equal(sys.out.trim, t1, "one half let go: stop");
+  // opposite halves: nothing; both NOSE DN: down
+  sys.set("ap.met_l", "NOSE DN");
+  run(sys, 1);
+  assert.equal(sys.out.trim, t1);
+  sys.set("ap.met_r", "NOSE DN");
+  run(sys, 1);
+  assert.ok(Math.abs(sys.out.trim - (t1 - rate)) < 1e-6);
+  // AP DISC / TRIM INT held: nothing; AUTO PILOT breaker out: nothing
+  t1 = sys.out.trim;
+  sys.press("ap_disc");
+  run(sys, 1);
+  assert.equal(sys.out.trim, t1, "TRIM INT held");
+  sys.release("ap_disc");
+  sys.set("cb.avn2_autopilot", "OUT");
+  run(sys, 1);
+  assert.equal(sys.out.trim, t1, "no trim power");
+  sys.set("cb.avn2_autopilot", "IN");
+  // the stop at the end of travel; and using it disconnects the autopilot
+  run(sys, 30);
+  assert.equal(sys.out.trim, -1);
+  sys.set("ap.met_l", "OFF"); sys.set("ap.met_r", "OFF");
+  sys.press("afcs_ap"); sys.release("afcs_ap");
+  assert.equal(sys.out.ap.on, true);
+  sys.drainEvents();
+  sys.set("ap.met_l", "NOSE UP"); sys.set("ap.met_r", "NOSE UP");
+  run(sys, 0.1);
+  assert.equal(sys.out.ap.on, false);
+  assert.ok(sys.drainEvents().some((e) => e.kind === "ap_disc" && e.reason === "met"));
+  // no power at all: nothing
+  const cold = make();
+  cold.set("ap.met_l", "NOSE UP"); cold.set("ap.met_r", "NOSE UP");
+  run(cold, 1);
+  assert.equal(cold.out.trim, 0);
+});
+
+test("CWS, the left PTT, PLAY, BC and the MFD bezel: counted like their twins, each with its effect", () => {
+  const sys = allOn();
+  // CWS (CRG p19): FD on from off; held with the AP on = hand flying; on release the new pitch is held
+  sys.press("cws");
+  assert.equal(sys.out.ap.fd, true);
+  sys.release("cws");
+  sys.press("afcs_ap"); sys.release("afcs_ap");
+  sys.press("cws");
+  assert.equal(sys.out.ap.cws, true);
+  assert.equal(sys.out.ap.on, true, "CWS does not disconnect");
+  sys.step(1 / HZ, { ...ENV, tas_ms: 0, pitch_deg: 4 });
+  sys.release("cws");
+  assert.equal(sys.out.ap.cws, false);
+  assert.equal(sys.out.ap.pitch_ref_deg, 4);
+  // the left wheel PTT transmits like the right one, and draws the transmitter current
+  const a0 = sys.out.elec.loadA;
+  sys.press("ptt_left");
+  run(sys, 0.1);
+  assert.equal(sys.out.radio.tx, true);
+  assert.ok(Math.abs(sys.out.elec.loadA - a0 - P.v("sys.load_tx_a")) < 1e-6);
+  sys.release("ptt_left");
+  run(sys, 0.1);
+  assert.equal(sys.out.radio.tx, false);
+  // PLAY and BC: counted, lit while their unit has power (the avionics act on the count)
+  for (const [id, k] of [["aud_play", "audio.play"], ["afcs_bc", "ap.key_bc"]]) {
+    const n = sys.sw[k];
+    sys.press(id);
+    assert.equal(sys.sw[k], n + 1, k);
+    assert.equal(sys.out.lamps[id], true, id);
+    sys.release(id);
+  }
+  // the MFD bezel: its own keys count on mfd.*; its radio/BARO/CRS/HDG/ALT knobs drive the PFD twins' state
+  for (const c of CONTROLS.controls.filter((r) => r.group === "mfd_right" || r.group === "mfd_softkeys")) {
+    // the softkeys have no twin (their labels are the MFD's own): softkey n stands for the PFD's softkey n
+    const twin = CONTROLS.controls.find((r) => r.id === (c.twin || c.id.replace(/^mfd_/, "")));
+    assert.ok(twin, `${c.id}: twin`);
+    if (twin.state_key.startsWith("fms.") || twin.state_key.startsWith("pfd.")) assert.match(c.state_key, /^mfd\./, c.id);
+    else assert.equal(c.state_key, twin.state_key, `${c.id} drives ${twin.state_key}`);
+    assert.equal(c.type, twin.type, c.id);
+  }
+  const f0 = sys.sw["mfd.fpl"];
+  sys.press("mfd_fpl"); sys.release("mfd_fpl");
+  assert.equal(sys.sw["mfd.fpl"], f0 + 1);
+  assert.equal(sys.out.lamps.mfd_fpl, true, "lit: the MFD has power");
+  sys.turn("mfd_fms_outer", 3);
+  assert.equal(sys.sw["mfd.fms_outer"], 3);
+  const s0 = sys.out.radio.com_stby;
+  sys.turn("mfd_com_outer", 1);
+  assert.notEqual(sys.out.radio.com_stby, s0, "the MFD COM knob tunes the same radio");
+  // the ALT SEL large rings (MFD and PFD) step by afcs.alt_sel_outer_ft
+  const alt0 = sys.out.ap.alt_sel_ft;
+  sys.turn("alt_sel_outer", 2);
+  sys.turn("pfd_alt_sel_outer", 1);
+  assert.equal(sys.out.ap.alt_sel_ft, alt0 + 3 * P.v("afcs.alt_sel_outer_ft"));
+  // the COM receive keys light while ON, and while their radio is the MIC one
+  sys.set("audio.mic", "COM2");
+  assert.equal(sys.out.lamps.aud_com2_rx, true, "the MIC radio is heard");
+  assert.equal(sys.out.lamps.aud_com1_rx, undefined);
+  sys.set("audio.com1", "ON");
+  assert.equal(sys.out.lamps.aud_com1_rx, true);
+});
+
+test("restore: a state saved before B1 loads (ELT ARM becomes AUTO, new keys at their defaults, breakers IN)", () => {
+  const a = make({ start: "running" });
+  run(a, 0.2);
+  const old = a.serialize();
+  old.sw["elt.mode"] = "ARM";
+  for (const k of Object.keys(old.sw)) if (k.startsWith("cb.") && k !== "cb.alt_field") delete old.sw[k];
+  for (const k of ["ap.met_l", "ap.met_r", "ap.cws", "mfd.fpl", "audio.play", "radio.ptt_left"]) delete old.sw[k];
+  delete old.metCmd;
+  const b = make();
+  b.restore(old);
+  assert.equal(b.sw["elt.mode"], "AUTO");
+  for (const c of CBS) assert.equal(b.sw[c.state_key], "IN", c.state_key);
+  assert.deepEqual([b.sw["ap.met_l"], b.sw["ap.met_r"], b.sw["mfd.fpl"], b.sw["radio.ptt_left"]], ["OFF", "OFF", 0, 0]);
+  run(b, 0.2);
+  assert.equal(b.out.pwr.mfd, true);
+  assert.equal(b.out.ap.trim_cmd, 0);
 });

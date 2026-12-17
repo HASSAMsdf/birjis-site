@@ -10,7 +10,17 @@
 //   battery when STBY BATT is ARM and the main bus is below elec.stby_handover (back above it +
 //   sys.stby_hyst_v). PFD on ESS; MFD, radios and audio on AVN1; autopilot on AVN2; lights,
 //   pitot heat, fuel pump, flaps motor and starter on the main bus. Loads are constant currents
-//   (sys.load_*), drawn while their switch is on and a source is connected.
+//   (sys.load_*), drawn while their switch is on, their breaker is IN and a source is connected.
+// - Breakers (the 30 named rows of data/cockpit-controls.json, IM 7-46): out.feed[load] = the load's bus is
+//   live and its breaker IN (PFD, ADC/AHRS, NAV1/GPS/ENG have two feeds, ESS and AVN 1: either one is enough).
+//   What follows them now: the AVN 1 / AVN 2 buses (AVN 1 / AVN 2 breakers), the PFD (two feeds), fuel pump,
+//   lights, pitot heat, flaps motor, outlet, the starter and the hour meter (WARN), ALT FIELD, the standby
+//   battery's link to ESS (STDBY BATT), and on top of their decision-9 bus the MFD (MFD breaker), the audio
+//   panel (AUDIO) and the autopilot with the electric trim (AUTO PILOT). The per-unit power of the avionics
+//   (COM1/COM2/NAV2/XPDR/DME/ADC/AHRS on their own breakers and buses) is read from out.feed by step B2.
+// - Manual electric trim (CRG p117): ctl.trim moves at sys.met_trim_rate only while both halves (ap.met_l,
+//   ap.met_r) are pushed the same way, with autopilot power and AP DISC / TRIM INT not held; using it
+//   disconnects the simple autopilot. One half alone does nothing.
 // - Battery: open-circuit voltage from its state of charge (sys.batt_ocv_table) minus I * R.
 //   It accepts charge at sys.batt_charge_k * (1 - soc) * capacity (tapers as it fills).
 // - Alternator: regulates the bus at elec.normal_volts while its available current covers the
@@ -108,6 +118,13 @@ export function createSystems(P, opts = {}) {
     throw new Error(`systems: unknown control "${key}"`);
   }
   const ctl = (k) => ctlByKey.get(k)[0];
+  // breakers: each named row's bus, state key and loads; CB_OF[load] = its feeds
+  const CB_ROWS = ctlRows.filter((c) => c.group === "breakers" && c.state_key && c.bus && Array.isArray(c.loads));
+  const CB_OF = {};
+  for (const c of CB_ROWS) for (const l of c.loads) (CB_OF[l] ||= []).push({ bus: c.bus, key: c.state_key });
+  // spring-back legacy values of saved states (elt.mode ARM -> AUTO)
+  const LEGACY = ctlRows.filter((c) => c.state_key && c.legacy);
+  const AUDIO_TOGGLES = ctlRows.filter((c) => c.group === "audio" && c.type === "toggle" && Array.isArray(c.positions) && c.positions.includes("ON"));
 
   // ---- numbers ----
   const [battNomV, battAh] = v("elec.battery");
@@ -161,6 +178,8 @@ export function createSystems(P, opts = {}) {
   const [pitchLo, pitchHi] = v("sys.ap_pitch_range_deg");
   const altStep = v("sys.ap_alt_step_ft");
   const altSelStep = v("sys.ap_alt_sel_step_ft");
+  const altSelOuter = v("afcs.alt_sel_outer_ft");
+  const metRate = v("sys.met_trim_rate");
   const [altSelLo, altSelHi] = v("sys.ap_alt_sel_range_ft");
   const comRange = v("sys.com_range_mhz").map((x) => Math.round(x * 1000));
   const navRange = v("sys.nav_range_mhz").map((x) => Math.round(x * 1000));
@@ -189,7 +208,7 @@ export function createSystems(P, opts = {}) {
     battSoc: 1, stbySoc: 1, gi275Soc: 1, gi275On: false, gi275Batt: false,
     altTripped: false, vRegExtra: 0, ovTimer: 0, stbyFeeding: false,
     fuelL: perTank, fuelR: perTank, lineGal: lineFull, lowL: 0, lowR: 0,
-    flaps: 0, flapsMoving: false,
+    flaps: 0, flapsMoving: false, metCmd: 0,
     radio: { com: [kHz(comA), kHz(comS)], nav: [kHz(navA), kHz(navS)] },
     nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: v("sys.crs_default_deg") },
     ap: { on: false, fd: false, lmode: "ROL", vmode: "PIT", hdg: v("sys.hdg_bug_default_deg"), altSel: 0, vs: 0, altHold: 0, pitchRef: 0 },
@@ -277,6 +296,10 @@ export function createSystems(P, opts = {}) {
     return { V: Math.max(0, c.ocv - IL * battR), battA: -IL, altA: 0 };
   }
   const isOn = (k) => S.sw[k] === "ON";
+  // a breaker is IN unless pulled (a saved state from before the row existed has no key: IN)
+  const cbIn = (k) => S.sw[k] !== "OUT";
+  // the load's breaker(s): any one IN (a load without a breaker row counts as IN)
+  const loadCbIn = (load) => !CB_OF[load] || CB_OF[load].some((f) => cbIn(f.key));
 
   // ---- one fixed step ----
   function substep(dt) {
@@ -305,26 +328,28 @@ export function createSystems(P, opts = {}) {
       batConn, altOn, Imax, vReg: busNormV + S.vRegExtra,
       ocv: ocvMain(S.battSoc), accept: battK * (1 - S.battSoc) * battAh,
     };
-    const starterOn = S.sw["eng.mags"] === "START" && batConn;
-    const txHeld = !!(S.held["radio.ptt"] || S.held["radio.ptt_hand"]);
+    const starterOn = S.sw["eng.mags"] === "START" && batConn && loadCbIn("starter");
+    const txHeld = Object.keys(S.held).some((k) => k.startsWith("radio.ptt") && S.held[k]);
+    const avn1Sw = isOn("elec.avn1") && loadCbIn("avn1");
+    const avn2Sw = isOn("elec.avn2") && loadCbIn("avn2");
     let base = 0;
-    if (isOn("elec.avn1")) base += L.avn1 + (txHeld ? L.tx : 0);
-    if (isOn("elec.avn2")) base += L.avn2 + (S.ap.on ? L.ap : 0);
-    if (isOn("lights.beacon")) base += L.beacon;
-    if (isOn("lights.land")) base += L.land;
-    if (isOn("lights.taxi")) base += L.taxi;
-    if (isOn("lights.nav")) base += L.nav;
-    if (isOn("lights.strobe")) base += L.strobe;
-    if (isOn("elec.pitot_heat")) base += L.pitot;
-    if (isOn("fuel.pump")) base += L.pump;
+    if (avn1Sw) base += L.avn1 + (txHeld ? L.tx : 0);
+    if (avn2Sw) base += L.avn2 + (S.ap.on ? L.ap : 0);
+    if (isOn("lights.beacon") && loadCbIn("beacon")) base += L.beacon;
+    if (isOn("lights.land") && loadCbIn("land")) base += L.land;
+    if (isOn("lights.taxi") && loadCbIn("taxi")) base += L.taxi;
+    if (isOn("lights.nav") && loadCbIn("nav_lts")) base += L.nav;
+    if (isOn("lights.strobe") && loadCbIn("strobe")) base += L.strobe;
+    if (isOn("elec.pitot_heat") && loadCbIn("pitot_heat")) base += L.pitot;
+    if (isOn("fuel.pump") && loadCbIn("fuel_pump")) base += L.pump;
     if (S.flapsMoving) base += L.flaps;
-    if (S.sw["elec.outlet"] === "PLUGGED") base += L.outlet;
+    if (S.sw["elec.outlet"] === "PLUGGED" && loadCbIn("outlet")) base += L.outlet;
     if (starterOn) base += L.starter * clamp(1 - rpm / starterFree, starterMinFrac, 1);
     if (!batConn && !altOn) base = 0;
 
     const stbySw = S.sw["elec.stby"];
     const stbySocEff = F.stby_batt_flat ? 0 : S.stbySoc;
-    const armed = stbySw === "ARM";
+    const armed = stbySw === "ARM" && loadCbIn("stby_batt");    // STDBY BATT breaker: the standby battery's link to ESS
     const withEss = solveMain(base + L.ess, ctx);
     let feed = false;
     if (armed && stbySocEff > 1e-9) {
@@ -369,10 +394,16 @@ export function createSystems(P, opts = {}) {
 
     const mainPow = mainV >= devMin;
     const essPow = essV >= devMin;
-    const avn1V = isOn("elec.avn1") ? mainV : 0;
-    const avn2V = isOn("elec.avn2") ? mainV : 0;
+    const avn1V = avn1Sw ? mainV : 0;
+    const avn2V = avn2Sw ? mainV : 0;
     const avn1Pow = avn1V >= devMin;
     const avn2Pow = avn2V >= devMin;
+
+    // what each breaker feeds: its bus live and the breaker IN (ELEC BUS 1 and 2 and X-FEED are the main bus here)
+    const busLive = { ess: essPow, avn1: avn1Pow, avn2: avn2Pow, bus1: mainPow, bus2: mainPow, xfeed: mainPow };
+    const feedMap = {};
+    for (const c of CB_ROWS) { const on = !!busLive[c.bus] && cbIn(c.state_key); for (const l of c.loads) feedMap[l] = feedMap[l] || on; }
+    const fed = (load, dflt) => (load in feedMap ? feedMap[load] : dflt);
 
     // GI 275 (2023+): its own battery keeps it alive in the air when ESS is lost.
     let gi275 = false;
@@ -390,22 +421,22 @@ export function createSystems(P, opts = {}) {
     }
 
     const pw = {
-      pfd: essPow && !F.pfd,
-      mfd: avn1Pow && !F.mfd,
+      pfd: fed("pfd", essPow) && !F.pfd,
+      mfd: avn1Pow && loadCbIn("mfd") && !F.mfd,
       gi275,
       gi275Battery: S.gi275Batt,
       radios: avn1Pow,
-      audio: avn1Pow,
-      ap: avn2Pow,
-      flapsMotor: mainPow,
+      audio: avn1Pow && loadCbIn("audio"),
+      ap: avn2Pow && loadCbIn("ap"),
+      flapsMotor: fed("flaps", mainPow),
       starter: starterOn && mainV > starterMinV,
-      fuelPump: isOn("fuel.pump") && mainPow,
+      fuelPump: isOn("fuel.pump") && fed("fuel_pump", mainPow),
       lights: {
-        beacon: isOn("lights.beacon") && mainPow, land: isOn("lights.land") && mainPow,
-        taxi: isOn("lights.taxi") && mainPow, nav: isOn("lights.nav") && mainPow,
-        strobe: isOn("lights.strobe") && mainPow,
+        beacon: isOn("lights.beacon") && fed("beacon", mainPow), land: isOn("lights.land") && fed("land", mainPow),
+        taxi: isOn("lights.taxi") && fed("taxi", mainPow), nav: isOn("lights.nav") && fed("nav_lts", mainPow),
+        strobe: isOn("lights.strobe") && fed("strobe", mainPow),
       },
-      pitotHeat: isOn("elec.pitot_heat") && mainPow,
+      pitotHeat: isOn("elec.pitot_heat") && fed("pitot_heat", mainPow),
     };
 
     // --- fuel supply and engine ---
@@ -414,6 +445,7 @@ export function createSystems(P, opts = {}) {
     const rUse = S.fuelR > unusable + 1e-9;
     const tankOk = sel === "LEFT" ? lUse : sel === "RIGHT" ? rUse : lUse || rUse;
     const supply = S.sw["fuel.shutoff"] === "ON" && tankOk;
+    const hobbs0 = S.eng.hobbs_h;
     const evs = E.step(S.eng, {
       throttle: S.sw["eng.throttle"], mixture: S.sw["eng.mixture"], mags: S.sw["eng.mags"],
       starter: pw.starter ? clamp(mainV / battNomV, 0, starterVMax) : 0,
@@ -422,6 +454,7 @@ export function createSystems(P, opts = {}) {
       tas_ms: env.tas_ms, rho: env.rho, oat_c: env.oat_c, rnd: dt > 0 ? rng.next : null,
     }, dt);
     for (const e of evs) emit(e.kind, e.reason ? { reason: e.reason } : e.warm !== undefined ? { warm: e.warm } : undefined);
+    if (!loadCbIn("hobbs")) S.eng.hobbs_h = hobbs0;                     // the hour meter is fed through WARN
 
     const gal = (S.eng.ff_gph * dt) / 3600;
     if (S.eng.fuelPressure) {
@@ -441,20 +474,32 @@ export function createSystems(P, opts = {}) {
     // --- flaps motor ---
     const cmd = Number(S.sw["ctl.flaps_cmd"]) || 0;
     const wasMoving = S.flapsMoving;
-    if (mainPow && Math.abs(S.flaps - cmd) > 1e-9) {
+    if (pw.flapsMotor && Math.abs(S.flaps - cmd) > 1e-9) {
       const d = cmd - S.flaps;
       const stepDeg = flapsRate * dt;
       S.flaps = Math.abs(d) <= stepDeg ? cmd : S.flaps + Math.sign(d) * stepDeg;
       S.flapsMoving = S.flaps !== cmd;
       if (S.flaps === cmd && dt > 0) emit("flaps", { deg: cmd });
     } else S.flapsMoving = false;
-    if (wasMoving && !S.flapsMoving && !mainPow) emit("flaps", { deg: Math.round(S.flaps * 10) / 10, stopped: "power" });
+    if (wasMoving && !S.flapsMoving && !pw.flapsMotor) emit("flaps", { deg: Math.round(S.flaps * 10) / 10, stopped: "power" });
 
     // --- autopilot power ---
     if (S.ap.on && !pw.ap) { S.ap.on = false; emit("ap_disc", { reason: "power" }); }
     if (S.ap.fd && (!pw.ap || !pw.pfd)) { S.ap.fd = false; S.ap.on = false; S.ap.lmode = "ROL"; S.ap.vmode = "PIT"; }
     const elev = Number(env.ap_elev) || 0;
     S.ptTimer = S.ap.on && Math.abs(elev) > ptForce ? S.ptTimer + dt : 0;
+
+    // --- manual electric trim: both halves the same way (CRG p117), AP power, TRIM INT not held ---
+    const ml = S.sw["ap.met_l"];
+    const metWay = ml === S.sw["ap.met_r"] ? (ml === "NOSE UP" ? 1 : ml === "NOSE DN" ? -1 : 0) : 0;
+    const metCmd = metWay && pw.ap && !S.held["ap.disc"] ? metWay : 0;
+    if (metCmd !== S.metCmd) emit("trim", { cmd: metCmd });
+    S.metCmd = metCmd;
+    if (metCmd) {
+      const tp = ctl("ctl.trim").positions;
+      S.sw["ctl.trim"] = clamp((Number(S.sw["ctl.trim"]) || 0) + metCmd * metRate * dt, tp.min, tp.max);
+      if (S.ap.on) { S.ap.on = false; emit("ap_disc", { reason: "met" }); }
+    }
 
     // --- flash timers ---
     for (const id of Object.keys(S.flash)) {
@@ -481,7 +526,7 @@ export function createSystems(P, opts = {}) {
 
     S.d = {
       mainV, essV, avn1V, avn2V, battA: r.battA, stbyA, altA: r.altA, loadA: base + (feed ? 0 : L.ess),
-      altOnline: altOn, stbyFeeding: feed, testLamp, pw, vac, annun, supply, txHeld,
+      altOnline: altOn, stbyFeeding: feed, testLamp, pw, vac, annun, supply, txHeld, feed: feedMap,
     };
   }
 
@@ -493,6 +538,8 @@ export function createSystems(P, opts = {}) {
     if (pw.audio) {
       if (S.sw["audio.mic"] === "COM1") lamps.aud_com1 = true;
       if (S.sw["audio.mic"] === "COM2") lamps.aud_com2 = true;
+      // the audio panel's ON/OFF keys light while ON; a COM receive key also while its radio is the MIC one (it is heard)
+      for (const c of AUDIO_TOGGLES) if (S.sw[c.state_key] === "ON" || (c.state_key === "audio.com1" && lamps.aud_com1) || (c.state_key === "audio.com2" && lamps.aud_com2)) lamps[c.id] = true;
     }
     if (pw.ap) {
       if (S.ap.on) lamps.afcs_ap = true;
@@ -552,7 +599,9 @@ export function createSystems(P, opts = {}) {
     out.ap = {
       on: S.ap.on, fd: S.ap.fd, lmode: S.ap.lmode, vmode: S.ap.vmode, hdg_bug_deg: S.ap.hdg,
       alt_sel_ft: S.ap.altSel, vs_fpm: S.ap.vs, alt_hold_ft: S.ap.altHold, pitch_ref_deg: S.ap.pitchRef,
+      trim_cmd: S.metCmd || 0, cws: S.ap.on && !!S.held["ap.cws"],
     };
+    out.feed = { ...(d.feed || {}) };
     out.nav = { baro_inhg: S.nav.baro / 100, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100, crs_deg: S.nav.crs };
     out.disp = { reversion: S.sw["disp.backup"] === "ON" || !d.pw.mfd || S.fail.pfd };
     out.lamps = lampsNow(d);
@@ -596,6 +645,7 @@ export function createSystems(P, opts = {}) {
       case "nav.crs": if (pw.pfd) S.nav.crs = 1 + mod(S.nav.crs - 1 + clicks, 360); break;
       case "ap.hdg_bug": if (pw.pfd) S.ap.hdg = 1 + mod(S.ap.hdg - 1 + clicks, 360); break;
       case "ap.alt_sel": if (pw.pfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelStep, altSelLo, altSelHi); break;
+      case "ap.alt_sel_outer": if (pw.pfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelOuter, altSelLo, altSelHi); break;
       default: break; // the other encoders (FMS): their count moves; the avionics act on it
     }
   }
@@ -625,6 +675,9 @@ export function createSystems(P, opts = {}) {
         break;
       case "ap.disc":
         if (S.ap.on) { S.ap.on = false; emit("ap_disc", { reason: "key" }); }
+        break;
+      case "ap.cws":                      // CRG p19: with the FD off, CWS turns it on (ROL, PIT); held = hand flying
+        if (pw.ap && !S.ap.fd) fdOn();
         break;
       case "ap.key_fd":
         if (!pw.ap || S.ap.on) break;
@@ -664,6 +717,16 @@ export function createSystems(P, opts = {}) {
       }
       default: break;
     }
+  }
+
+  // the end of a press the systems act on: CWS released = the references follow the aircraft (closest logical behaviour,
+  // confirmed:false in the controls file)
+  function onRelease(k) {
+    const env = S.env;
+    if (k !== "ap.cws" || !S.ap.fd) return;
+    if (S.ap.vmode === "VS") S.ap.vs = clamp(Math.round((Number(env.vs_fpm) || 0) / vsStep) * vsStep, -vsMax, vsMax);
+    else if (S.ap.vmode === "ALT") S.ap.altHold = clamp(Math.round((Number(env.alt_ft) || 0) / altStep) * altStep, altSelLo, altSelHi);
+    else S.ap.pitchRef = clamp(Math.round((Number(env.pitch_deg) || 0) / pitchStep) * pitchStep, pitchLo, pitchHi);
   }
 
   function set(key, value) {
@@ -734,7 +797,9 @@ export function createSystems(P, opts = {}) {
   function release(key) {
     const k = resolve(key);
     const c = ctl(k);
+    const was = !!S.held[k];
     delete S.held[k];
+    if (was) onRelease(k);
     if (c.momentary_to && Object.prototype.hasOwnProperty.call(c.momentary_to, S.sw[k])) {
       S.sw[k] = c.momentary_to[S.sw[k]];
     }
@@ -781,7 +846,14 @@ export function createSystems(P, opts = {}) {
     S = deep(obj);
     rng.setState(S.rng);
     S.variant = variant;
-    for (const c of ctlRows) if (c.state_key && pushOf(c) && !(c.state_key + PUSH in S.sw)) S.sw[c.state_key + PUSH] = 0;
+    if (!Number.isFinite(S.metCmd)) S.metCmd = 0;
+    // a state saved before a row existed: its key starts at the row's default; an old position becomes its new name
+    for (const c of ctlRows) {
+      if (!c.state_key) continue;
+      if (!(c.state_key in S.sw)) S.sw[c.state_key] = deep(c.default === undefined ? null : c.default);
+      if (pushOf(c) && !(c.state_key + PUSH in S.sw)) S.sw[c.state_key + PUSH] = 0;
+    }
+    for (const c of LEGACY) if (Object.prototype.hasOwnProperty.call(c.legacy, S.sw[c.state_key])) S.sw[c.state_key] = c.legacy[S.sw[c.state_key]];
     refresh();
   }
   function drainEvents() {

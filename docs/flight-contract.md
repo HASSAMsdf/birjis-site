@@ -62,12 +62,14 @@ sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, o
 sys.out           // read-only results, recomputed by step():
   elec: { mainV, essV, avn1V, avn2V, battA, stbyA, altA, loadA, battSoc, stbySoc, altOnline, stbyFeeding, testLamp }
   pwr:  { pfd, mfd, gi275, radios, audio, ap, flapsMotor, starter, fuelPump, lights:{beacon,land,taxi,nav,strobe}, pitotHeat }
+  feed: { [load]: bool }   // each load of the named breakers (their `loads`): its bus live and its breaker IN (step B1)
   eng:  { running, cranking, rpm, ff_gph, oilP, oilT_f, cht_f, egt_f, mapFrac, power_hp, hobbs_h, primed, flooded, starved }
   fuel: { l_gal, r_gal, pressureOk }
   vac_inhg, flaps_deg, trim, alt_static
   annun: [ "OIL PRESSURE", "LOW VOLTS", ... ]   // the names of P.v("annun.list"), in that order, only the active ones
   radio: { com_active, com_stby, nav_active, nav_stby, mic: "COM1"|"COM2", tx, com_vol, nav_vol }
-  ap:    { on, fd, lmode: "ROL"|"HDG", vmode: "PIT"|"ALT"|"VS", hdg_bug_deg, alt_sel_ft, vs_fpm }
+  ap:    { on, fd, lmode: "ROL"|"HDG", vmode: "PIT"|"ALT"|"VS", hdg_bug_deg, alt_sel_ft, vs_fpm, alt_hold_ft, pitch_ref_deg,
+           trim_cmd: -1|0|1 (manual electric trim running), cws (CWS held with the AP on) }
   nav:   { baro_inhg, sb_baro_inhg, gi275_baro_inhg, crs_deg }
   disp:  { reversion }       // PFD shows the engine strip when the MFD has no power or reversion is on (IM 7-9)
   lamps: { [controlId]: true }   // lit keys (COM1/COM2, AP, FD, HDG, ALT, VS); every pressed momentary key also lights 0.3 s
@@ -222,3 +224,27 @@ When `press()` gets a state key that several counter keys share (not a control i
 Real names and buses from the IM schematic (IM 7-45..7-47): ESS 6, AVN1 4 (the FIS breaker is not fitted), AVN2 6, ELECTRICAL BUS 1 6,
 ELECTRICAL BUS 2 6, X-FEED 2 (ALT FIELD, WARN). Each row of `cb.*` names the load it feeds; PFD, ADC/AHRS and NAV1/ENG have two
 feeds (ESS and AVN1) and work while either is live (IM 7-46, inferred from the drawing; `confirmed:false` where inferred).
+State keys `cb.<bus>_<name>` (`cb.alt_field` kept), positions IN / OUT, default IN; a saved state without a key counts as IN.
+
+What `sim/systems.js` does with them since step B1 (decision 31):
+- `out.feed[load]` = its bus live (ESS, AVN 1, AVN 2; ELEC BUS 1, ELEC BUS 2 and X-FEED = the main bus) and its breaker IN; a
+  dual-fed load is fed while either feed is.
+- Follow their breaker: the AVN 1 / AVN 2 buses (and so everything on them), the PFD (`pwr.pfd` = `feed.pfd`), fuel pump,
+  beacon, landing, taxi, nav and strobe lights, pitot heat, flaps motor, the outlet's current, ALT FIELD (alternator field),
+  WARN (the starter cannot crank, the hour meter stops), STDBY BATT (the standby battery can neither feed nor charge ESS).
+  A pulled breaker also removes its load's current from `elec.loadA`.
+- Until step B2 wires the avionics units, `pwr.mfd`, `pwr.audio` and `pwr.ap` keep their decision-9 bus (AVN 1, AVN 1, AVN 2)
+  **and** need their own breaker (MFD, AUDIO, AUTO PILOT); `pwr.radios` is the AVN 1 bus. The other loads (COM1/COM2, NAV2,
+  XPDR, DME, ADC/AHRS, GPS, ENG, stall warning, panel lights, ...) are in `out.feed` for B2 and the displays.
+
+### Manual electric trim (MET) and the wheel keys
+- The two halves `ap.met_l` / `ap.met_r` (rotary NOSE DN / OFF / NOSE UP, spring back to OFF on release): `ctl.trim` moves at
+  `sys.met_trim_rate` per second (+ = nose up) only while both halves are pushed the same way (CRG p117), with `pwr.ap` (AUTO
+  PILOT breaker) and AP DISC / TRIM INT not held; one half alone or opposite halves do nothing. Using it disconnects the
+  autopilot (`ap_disc` reason `met`). `out.ap.trim_cmd` shows it. The PTRM alert of a stuck half is the AFCS's (`sim/afcs.js`).
+- CWS (`ap.cws`): with the FD off a press turns it on (ROL/PIT, CRG p19); held with the AP on, `out.ap.cws` (the servos let go;
+  Phase 4 reads it); on release the reference of the active vertical mode follows the aircraft. `confirmed:false`.
+- `radio.ptt_left` transmits like `radio.ptt` (every held `radio.ptt*` key keys the transmitter).
+- `ap.key_bc`, `audio.play` and every `mfd.*` key or knob are counted for the avionics (B2) and light like their twins;
+  the MFD's radio, BARO/CRS, HDG and ALT SEL knobs share the PFD's state keys. `ap.alt_sel_outer` steps by `afcs.alt_sel_outer_ft`.
+- `restore()` fills a key a saved state does not have with its row's default and maps `legacy` positions (ELT ARM → AUTO).
