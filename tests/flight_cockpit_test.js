@@ -4,6 +4,8 @@
 //   - EVERY operable element of data/cockpit-controls.json valid for the variant is activated through its hit button (a tap, or a
 //     group target that opens the bottom sheet) and then through the sheet where it is a knob or a lever; sys.sw[state_key] must
 //     change: keys count up, toggles flip, rotaries step, knobs and levers move, the yoke and the pedals move and spring back
+//   - an element whose every other position springs back (the two halves of the manual trim switch: NOSE DN / NOSE UP -> OFF) is
+//     held there (its own hit button, else its sheet's button) and must spring back when let go
 //   - spring positions (START, TEST, RESET) by a long press on the hit button; a knob turned by a vertical drag; a head look by a
 //     drag on empty space
 //   - every hit button and every control of every sheet opened is at least 44x44 CSS px
@@ -148,12 +150,31 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     await pg.waitForTimeout(60);
   }
 
+  // an element whose only steady position is its rest position (every other one springs back): acting on it = holding a spring
+  // position, on its own hit button (at) or on its sheet's button; it must read that position while held and spring back
+  const springOnly = (c) => kindOf(c) === 'positions' && !!c.momentary_to && c.positions.filter((p) => !(p in c.momentary_to)).length === 1;
+  async function holdSpring(pg, c, at) {
+    const key = c.state_key, spring = Object.keys(c.momentary_to)[0], back = c.momentary_to[spring];
+    if (at) await pg.mouse.move(at.x, at.y);
+    else {
+      const loc = pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"] .fl-pos .fl-big`, { hasText: spring }).first();
+      if (!(await loc.count())) return `sheet: no ${spring} button`;
+      await loc.scrollIntoViewIfNeeded(); const r = await loc.boundingBox();
+      await pg.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    }
+    await pg.mouse.down(); await pg.waitForTimeout(at ? 800 : 400);
+    const held = await sw(pg, key);
+    await pg.mouse.up(); await pg.waitForTimeout(120);
+    const rel = await sw(pg, key);
+    return held === spring && rel === back ? '' : `held ${spring}: ${key} ${held} while held, ${rel} when let go (want ${spring} then ${back})`;
+  }
   // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or ""
   async function activate(pg, o, c, smalls) {
     await closeAll(pg);
     const key = c.state_key, kind = kindOf(c);
     const t = await findTarget(pg, c);
     if (!t) return 'no hit button at the views of its camera';
+    if (springOnly(c) && t.kind === 'one') return holdSpring(pg, c, t);
     const before = await sw(pg, key);
     await tap(pg, o, t);
     if (t.kind !== 'one') await throughChooser(pg, c);
@@ -172,7 +193,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     smalls.push(...(await smallInSheet(pg)).map((x) => `${c.id}: ${x.c} ${x.w}x${x.h}`));
     if (kind === 'positions') {
       const idx = await pg.evaluate((id) => [...document.querySelectorAll(`.fl-sheet .fl-sec[data-id="${id}"] .fl-pos .fl-big`)].findIndex((b) => b.getAttribute('aria-pressed') === 'false' && !b.querySelector('small')), c.id);
-      if (idx < 0) return 'sheet: no other position button';
+      if (idx < 0) return springOnly(c) ? holdSpring(pg, c) : 'sheet: no other position button';
       await sheetClick(pg, c.id, '.fl-pos .fl-big', idx);
     } else if (kind === 'press') {
       await sheetClick(pg, c.id, '.fl-press');
