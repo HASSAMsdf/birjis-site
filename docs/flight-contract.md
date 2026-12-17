@@ -153,6 +153,9 @@ An unpowered display is black. Airspeed tape colours from `arc.white/green/yello
 - The element under the finger is lit by its own `emissive` (a highlight copy of its mesh), never by a screen overlay.
 - Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, switches, pedestal, fuel; a
   0.5 s tween, a cut under `prefers-reduced-motion`.
+- The view bar (`.fl-presets`) is one row that scrolls sideways in portrait; in landscape its buttons wrap in the side column and
+  the box scrolls up and down past 45% of the screen height (a phone on its side with presets split in parts: since step B1 the
+  844×390 bar holds 15 buttons, and the last ones were below the screen).
 
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), state(), camera(name),

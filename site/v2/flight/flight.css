@@ -40,7 +40,8 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-toast bdi{white-space:nowrap}   /* a Latin name (an annunciation) is never split across two lines */
 @media (orientation:landscape){
   .fl-app{grid-template-columns:minmax(240px,min(34vw,340px)) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar stage" "pre stage" "panel stage"}
-  .fl-presets{flex-wrap:wrap;overflow:visible;border-inline-end:1px solid var(--line)}
+  /* the view buttons wrap in the side column; when they do not fit (a phone on its side, a preset split in parts) they scroll */
+  .fl-presets{flex-wrap:wrap;align-content:flex-start;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-block-size:45vh;max-block-size:45dvh;border-inline-end:1px solid var(--line)}
   .fl-bar{border-inline-end:1px solid var(--line)}
   .fl-panel{max-block-size:none;border-block-start:0;border-inline-end:1px solid var(--line)}
 }
