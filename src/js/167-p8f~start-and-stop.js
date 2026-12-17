@@ -11,7 +11,7 @@ function flyStartSoft(){
 }
 function flyStart(){
   const o=FLY.opts; if(!GLOK||!HAS3D) return;
-  try{ if(S.ac!==o.ac) setAc(o.ac); }catch(e){ console.error(e); }
+  try{ if(typeof acSoftCancel==="function") acSoftCancel(o.ac); if(S.ac!==o.ac) setAc(o.ac); }catch(e){ console.error(e); }   /* (c7) the flight's aircraft wins over a Cessna still waiting for its file (187) */
   try{ S.ex=0; S.exT=0; S.xray=false; S.pull=new Set(); }catch(e){}   /* the atlas viewer may have been left exploded or in x-ray on the same aircraft: the flight model starts whole */
   FLY.prevFocus=document.activeElement; const ov=flyEnsure(); ov.hidden=false; try{ ov.setAttribute("tabindex","-1"); ov.focus({preventScroll:true}); }catch(e){}   /* a11y: the dialog takes the focus */
   ov.hidden=false; document.body.style.overflow="hidden"; FLY.on=true; FLY.paused=false;

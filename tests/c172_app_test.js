@@ -451,6 +451,31 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     const q = await pg.evaluate(() => ({ ac: S.ac, key: GL.dbg().key, poster: !document.getElementById('glPoster').hidden, built: GL.hasBuild('c172'), pressed: document.querySelector('.top .seg button[data-ac="a380"]').getAttribute('aria-pressed') }));
     ok(q.ac === 'a380' && q.key === 'a380' && !q.poster && !q.built && q.pressed === 'true', 'the A380 asked for while the Cessna\'s file comes: the A380 stays, no poster, no Cessna built ' + JSON.stringify(q));
     errs.forEach((e) => ok(false, 'lazy shell, back to the A380: ' + e)); await ctx.close(); }
+  // another aircraft by a direct setAc while the Cessna's file comes (the 737 section card's «افتح في التطبيق»): the 737 at once, the
+  // poster gone, and it stays the 737 once the file is in (the Cessna's late answer does not take the app back)
+  { const { pg, ctx, errs } = await page(async (pg) => { await LAZY(pg); await pg.route(SHELL_RE, SLOW(3000)); });
+    await pg.evaluate('setTab("home")'); await pg.waitForTimeout(300);
+    await pg.evaluate(() => document.querySelector('.top .seg button[data-ac="c172"]').click()); await pg.waitForTimeout(300);
+    const card = await pg.evaluate(() => { const c = document.querySelector('[data-secac="b737"]'); if (c) c.click(); return !!c; }); await pg.waitForTimeout(1200);
+    const c0 = await pg.evaluate(() => ({ ac: S.ac, key: GL.dbg().key, tab: S.tab, poster: !document.getElementById('glPoster').hidden }));
+    await pg.waitForFunction('!c7ShellPending()', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
+    const c1 = await pg.evaluate(() => ({ ac: S.ac, key: GL.dbg().key, poster: !document.getElementById('glPoster').hidden, built: GL.hasBuild('c172'), pressed: document.querySelector('.top .seg button[data-ac="b737"]').getAttribute('aria-pressed') }));
+    ok(card && c0.ac === 'b737' && c0.key === 'b737' && c0.tab === 'parts' && !c0.poster && c1.ac === 'b737' && c1.key === 'b737' && !c1.poster && !c1.built && c1.pressed === 'true',
+      'the 737 card while the Cessna\'s file comes: the 737 at once with no poster, and still the 737 once the file is in ' + JSON.stringify([card, c0, c1]));
+    errs.forEach((e) => ok(false, 'lazy shell, section card: ' + e)); await ctx.close(); }
+  // an A380 flight started while the Cessna's file comes: the flight flies the A380 on GL's own build all along, and the app is on the
+  // A380 after it (the flight's aircraft, as when no file is awaited), the poster gone
+  { const { pg, ctx, errs } = await page(async (pg) => { await LAZY(pg); await pg.route(SHELL_RE, SLOW(3000)); });
+    await pg.evaluate(() => document.querySelector('.top .seg button[data-ac="c172"]').click()); await pg.waitForTimeout(300);
+    await pg.evaluate(() => { setTab('fly'); FLY.opts.ac = 'a380'; FLY.opts.scn = 'takeoff'; FLY.opts.wind = 'calm'; FLY.opts.hints = false; document.getElementById('flyGo').click(); });
+    await pg.waitForFunction('FLY.on===true&&!!FLY.s', null, { timeout: 60000, polling: 250 });
+    await pg.waitForFunction('!c7ShellPending()', null, { timeout: 30000 }); await pg.waitForTimeout(1000);
+    const f0 = await pg.evaluate(() => ({ ac: S.ac, key: GL.dbg().key, fly: FLY.B && FLY.B.key, same: GL.dbg() === FLY.B }));
+    await pg.evaluate('flyStop()'); await pg.waitForTimeout(1200);
+    const f1 = await pg.evaluate(() => ({ ac: S.ac, key: GL.dbg().key, poster: !document.getElementById('glPoster').hidden, pressed: document.querySelector('.top .seg button[data-ac="a380"]').getAttribute('aria-pressed') }));
+    ok(f0.ac === 'a380' && f0.key === 'a380' && f0.fly === 'a380' && f0.same && f1.ac === 'a380' && f1.key === 'a380' && !f1.poster && f1.pressed === 'true',
+      'an A380 flight while the Cessna\'s file comes: GL keeps the flight\'s A380, and the app is on the A380 after it, no poster ' + JSON.stringify([f0, f1]));
+    errs.forEach((e) => ok(false, 'lazy shell, A380 flight: ' + e)); await ctx.close(); }
   // a Cessna flight asked for before the file: the loading screen stays up until it is in, then the flight flies the trial's Cessna
   { const { pg, ctx, errs } = await page(async (pg) => { await LAZY(pg); await pg.route(SHELL_RE, SLOW(2000)); });
     await pg.evaluate('setTab("fly")'); await pg.waitForTimeout(300);

@@ -1,5 +1,6 @@
 /* ---------- aircraft and search ---------- */
 function setAc(ac){
+  acSoftCancel(ac);   /* (c7) a direct choice of another aircraft drops a Cessna still waiting for its outside's file (setAcSoft, below) */
   if(typeof acOvrApply==="function") acOvrApply(ac);   /* (v30) aircraft-specific card wording */
   S.ac=ac; S.pull=new Set(); S.exT=0; S.ex=0; S.playAll=false; $("#bView").value="three";
   if(GLOK && S.sel) GL.setPlay(meshOf(S.sel),false);
@@ -22,15 +23,26 @@ function glLostUI(lost){
 function setAcSoft(ac,then){   /* then: what to do once the aircraft is set (open one of its parts) */
   setAcSoft.want=ac; glFirstFrame.hold=false;
   /* (c7) the Cessna's trial outside is its own file on the site (186j c7ShellLoad): the poster shows while it comes (held over the frames
-     of the aircraft still drawn behind it), then the build runs as below, unless another aircraft was asked for meanwhile */
+     of the aircraft still drawn behind it), then the build runs as below, unless another aircraft was asked for meanwhile (here, by a
+     direct setAc or by a flight: acSoftCancel) or a flight took the viewer */
   if(ac==="c172"&&GLOK&&typeof c7ShellPending==="function"&&c7ShellPending()){
     $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac)); glPoster(true,"جارٍ تجهيز المجسّم…"); glFirstFrame.hold=true;
-    c7ShellLoad().then(()=>{ if(setAcSoft.want===ac){ glFirstFrame.hold=false; setAcSoft(ac,then); } }); return;
+    c7ShellLoad().then(()=>{ if(setAcSoft.want!==ac) return;
+      if(typeof FLY!=="undefined"&&FLY&&(FLY.on||FLY.starting)){ acSoftCancel(S.ac,true); return; }
+      glFirstFrame.hold=false; setAcSoft(ac,then); }); return;
   }
   if(ac===S.ac||!GLOK||(typeof GL.hasBuild==="function"&&GL.hasBuild(ac))){ setAc(ac); if(then) then(); return; }
   $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac));
   glPoster(true,"جارٍ تجهيز المجسّم…");
   requestAnimationFrame(()=>setTimeout(()=>{ try{ setAc(ac); if(then) then(); }catch(e){ console.error(e); glFirstFrame(); } },20));
+}
+/* (c7) the Cessna asked for by setAcSoft and still waiting for its outside's file, and another aircraft chosen meanwhile by a direct setAc
+   (the section cards, an AI link, the MCDU) or by a flight (flyStart, 167): that one wins. The Cessna's late answer no longer takes the app
+   back, the poster held over the old aircraft is let go (the next frame hides it) and the header buttons show the aircraft on screen */
+function acSoftCancel(ac,force){
+  if(setAcSoft.want===undefined||(setAcSoft.want===ac&&!force)) return;
+  setAcSoft.want=ac; if(!glFirstFrame.hold) return; glFirstFrame.hold=false;
+  $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac)); try{ if(GLOK) GL.kick(); }catch(e){}
 }
 $$(".seg button").forEach(b=>b.addEventListener("click",()=>setAcSoft(b.dataset.ac)));
 /* the header search box and the library's own search box share one query (x_ui_parts.js) */
