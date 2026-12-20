@@ -226,6 +226,7 @@ function openCockpit({ push = true } = {}) {
   }
   const quizOn = () => PAID && S.modes && S.modes.name === "quiz";
   const nonSpring = (c) => c.positions.filter((p) => !springs(c).includes(p));
+  const groupIds = (c) => (c.group ? ROWS.filter((x) => x.group === c.group && cockpit.layout.inVariant(x)).map((x) => x.id) : []);
   const dirs = new Map();   // rotary: the direction of the next step (it turns back at either end)
   function stepPosition(c) {
     const ps = nonSpring(c), cur = sys.sw[c.state_key];
@@ -271,7 +272,10 @@ function openCockpit({ push = true } = {}) {
     S.dirty = true;
     if (used) return;
     const kind = sheetKind(c);
-    if (kind === "positions") stepPosition(c);
+    // an element whose only resting position is one (a MET half: NOSE DN / NOSE UP spring back to OFF) has no tap step: its group's
+    // sheet opens, where the halves are held together (decision ق52)
+    if (kind === "positions" && nonSpring(c).length < 2) { const g = groupIds(c); openSheet(g.length ? g : [id], ev && ev.currentTarget); }
+    else if (kind === "positions") stepPosition(c);
     else if (kind === "press") { input("press", id); input("release", id); }
     else if (kind !== "display") openSheet([id], ev && ev.currentTarget);
   }
@@ -325,9 +329,13 @@ function openCockpit({ push = true } = {}) {
     const c = byId.get(id);
     if (!c || quizOn()) return;
     if (HELD_KEYS.has(id)) { S.holding = id; S.swallow = id; input("press", id); S.ui.feedback(); return; }
+    // a long press holds: a spring position (START, TEST, RESET) of an element that also rests elsewhere, or any momentary key (the
+    // COM transfer key held for 121.5, CLR held, UP/DN repeating): the key goes down at LONG_MS and up when the finger lifts
     const spr = Array.isArray(c.positions) ? springs(c) : [];
-    if (spr.length) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("set", id, spr[0]); S.ui.feedback(); }, LONG_MS);
+    if (spr.length && nonSpring(c).length >= 2) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("set", id, spr[0]); S.ui.feedback(); }, LONG_MS);
+    else if (sheetKind(c) === "press" && c.value === undefined) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("press", id); S.ui.feedback(); }, LONG_MS);
   }
+  function onSlide() { clearTimeout(S.longT); S.longT = 0; }   // the press became a drag (a head look): no long press
   function onUp() { clearTimeout(S.longT); S.longT = 0; if (S.holding) { const id = S.holding; S.holding = null; input("release", id); } }
   function onHover(id) {
     S.hover = id;
@@ -347,7 +355,7 @@ function openCockpit({ push = true } = {}) {
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) try { cockpit.setHighlight(S.hover ? [S.hover] : [], "select"); } catch {} S.dirty = true; } });
   S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes, facts: FACTS, store, variant, P });
-  S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onDrag });
+  S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onDrag, onSlide });
 
   // ---- head look: a drag on empty space (or one that leaves a hit button)
   const on = (el, type, fn, o) => { el.addEventListener(type, fn, o); S.off.push(() => el.removeEventListener(type, fn, o)); };

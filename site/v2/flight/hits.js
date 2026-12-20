@@ -13,7 +13,8 @@
 //   its emissive: the contract lights the element itself, never an overlay); onDrag(id, { dx, dy, phase: "start"|"move"|"end" }, ev)
 //   for a knob ("a vertical drag on a knob turns it"): with onDrag a press on a knob target does not bubble, so the head look does
 //   not start from a knob. Without it every pointer event bubbles to the layer's ancestors (the camera rig can listen there).
-//   A press that moves more than DRAG_PX before it is released is a drag, not a tap: it activates nothing.
+//   A press that moves more than DRAG_PX before it is released is a drag, not a tap: it activates nothing; onSlide(id | null, ev) is
+//   told the moment it becomes one (not on a knob being turned), so a pending long press can be dropped.
 //
 // planTargets(rects, controls, min = 44, view) -> [{ kind: "one"|"group", ids, x, y, w, h, boxes, z, group?, whole?, groups?, home? }]
 //   (pure)
@@ -201,7 +202,7 @@ function ensureCss() {
 
 export function createHits(layer, opts = {}) {
   if (!layer) throw new Error("hits: a layer element is required");
-  const { controls, onActivate, onGroup, onDown, onUp, onHover, onDrag } = opts;
+  const { controls, onActivate, onGroup, onDown, onUp, onHover, onDrag, onSlide } = opts;
   const min = Number.isFinite(opts.min) ? opts.min : MIN_TARGET;
   const byId = new Map(controlRows(controls).map((c) => [c.id, c]));
   const GROUPS = groupNames(controls);
@@ -233,7 +234,7 @@ export function createHits(layer, opts = {}) {
     });
     b.addEventListener("pointermove", (e) => {
       if (!ptr || e.pointerId !== ptr.id) return;
-      if (!ptr.moved && Math.hypot(e.clientX - ptr.x0, e.clientY - ptr.y0) > DRAG_PX) ptr.moved = true;
+      if (!ptr.moved && Math.hypot(e.clientX - ptr.x0, e.clientY - ptr.y0) > DRAG_PX) { ptr.moved = true; if (onSlide && !knobDrag()) onSlide(single(), e); }
       if (ptr.moved && knobDrag()) {
         e.stopPropagation();
         onDrag(single(), { dx: e.clientX - ptr.lx, dy: e.clientY - ptr.ly, phase: ptr.dragging ? "move" : "start" }, e);

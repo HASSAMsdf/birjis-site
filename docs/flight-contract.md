@@ -182,6 +182,18 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   the box scrolls up and down past 45% of the screen height (a phone on its side with presets split in parts: since step B1 the
   844×390 bar holds 15 buttons, and the last ones were below the screen).
 
+### Touch and mouse, step B5 (this track: the cockpit UI; decisions ق50 to ق60)
+- A long press (`LONG_MS`) on a momentary key's own hit button holds it until the finger lifts (the COM transfer key held for
+  121.5, CLR held, UP/DN repeating); a short tap still presses and releases. PTT, the hand mic, AP/TRIM DISC and CWS go down at
+  once. A press that becomes a drag (hits.js `onSlide`) drops a pending long press.
+- Every knob with `positions.push` has a push button in its sheet (`.fl-push`, `data-push` = the push kind) that says what the push
+  does (`pushInfo` in ui.js: SYNC, CRSR, PAN, the squelch / ident of the boxed radio, the tune box, the GI 275 menu) and its live
+  state (`aria-pressed` where it toggles); it holds while pressed. A map joystick's sheet (`isStick`) has range − / + with the range
+  in NM, its PAN push and a 2-D pad (`.fl-pad.fl-joy`) that sends `sys.move(id, [dx, dy])` while PAN is on (screen x right, y down,
+  −2..2 by deflection every 120 ms; arrow keys one step); the hook `__flight.move(id, [dx, dy])` does the same.
+- A card says «لا كهرباء» exactly when its own unit is off (`needsPower` in ui.js, ق50), naming the unit (`PFD`, `COM2`, `XPDR`...).
+- The status toast sits above an open sheet and lets taps through.
+
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), move(id, [dx, dy]), state(), camera(name),
 mode(name), hits(), view(), env }` (`view()` = the snapshot handed to the displays this frame, `env` = a copy of the parked environment). Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
@@ -369,6 +381,11 @@ battery charge, and the baro box in the chosen unit. Not in our documents: `conf
 - CWS (`ap.cws`): with the FD off a press turns it on (ROL/PIT, CRG p19); held with the AP on, `out.ap.cws` (the servos let go;
   Phase 4 reads it); on release the reference of the active vertical mode follows the aircraft. `confirmed:false`.
 - `radio.ptt_left` transmits like `radio.ptt` (every held `radio.ptt*` key keys the transmitter).
+- The page (step B5, decision ق52): a sheet that holds both halves starts with one combined control, `.fl-met` (`data-id="met"`),
+  whose «nose down» / «nose up» buttons (`[data-met="NOSE DN"]`, `[data-met="NOSE UP"]`) set BOTH halves on press and release both
+  on release; the halves keep their own sections. A tap on a half's own hit button opens its group's sheet (`wheel_left`): an
+  element whose only resting position is one has no tap step. The wheel keys are drawn `YOKE_KEY_SCALE` (layout.js) times their
+  real size; their place on the wheel is unchanged.
 - `ap.key_bc`, `audio.play` and every `mfd.*` key or knob are counted for the avionics (B2) and light like their twins;
   the MFD's radio, BARO/CRS, HDG and ALT SEL knobs share the PFD's state keys. `ap.alt_sel_outer` steps by `afcs.alt_sel_outer_ft`.
 - `restore()` fills a key a saved state does not have with its row's default and maps `legacy` positions (ELT ARM → AUTO).

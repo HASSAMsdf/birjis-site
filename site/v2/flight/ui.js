@@ -606,6 +606,40 @@ export function createUI(opts = {}) {
     });
     sec.append(pad, hint);
   }
+  // the manual electric trim as one switch (decision ق52): its two halves are two elements (ap.met_l / ap.met_r) and the trim moves
+  // only while both are pushed the same way (CRG p117), so a sheet holding both gets one control first: «nose down» / «nose up» hold
+  // BOTH halves while pressed and let both go on release. The halves keep their own sections (one alone does nothing: that is real).
+  function metSection(a, b, act, sysOf) {
+    const sec = mk("section", "fl-sec fl-met");
+    sec.dataset.id = "met";
+    sec.innerHTML = `<h3 class="fl-sec-t">مفتاح التريم الكهربائي: النصفان معاً</h3><p class="fl-state" data-state></p>`;
+    const stateEl = sec.querySelector("[data-state]"), ends = [];
+    const row = mk("div", "fl-pos", { role: "group", "aria-label": "مفتاح التريم الكهربائي" });
+    for (const [pos, ar] of [["NOSE DN", "المقدمة لتحت"], ["NOSE UP", "المقدمة لفوق"]]) {
+      const btn = mk("button", "fl-big fl-met-b", { type: "button" });
+      btn.dataset.met = pos;
+      btn.innerHTML = `<span>${esc(ar)}</span><bdi dir="ltr">${esc(pos)}</bdi><small>اضغط مطوّلاً: النصفان معاً</small>`;
+      ends.push(holdButton(btn, () => { act.set(a.id, pos); act.set(b.id, pos, true); }, () => { act.release(a.id); act.release(b.id); }));
+      row.append(btn);
+    }
+    const hint = mk("p", "fl-hint");
+    hint.textContent = "التريم يتحرك فقط والنصفان مدفوعان سوية بنفس الاتجاه، ونصف واحد وحده لا يحرك شيئاً. استعماله يفصل الطيار الآلي، وزر AP/TRIM DISC المضغوط يقطعه.";
+    sec.append(row, hint);
+    let sig = "";
+    const refresh = () => {
+      const sys = sysOf(), out = (sys && sys.out) || {}, pw = out.pwr || {}, parts = [];
+      const add = (ar, latin = "") => parts.push({ ar, latin });
+      const t = Number(out.trim);
+      if (Number.isFinite(t)) add("عجلة التريم", spct(t));
+      const cmd = Number(out.ap && out.ap.trim_cmd) || 0;
+      if (cmd) add(cmd > 0 ? "يتحرك الآن: المقدمة لفوق" : "يتحرك الآن: المقدمة لتحت");
+      if (pw.ap === false) add("لا كهرباء: لا يستجيب الآن", "AUTO PILOT");
+      const txt = stateText(parts);
+      if (txt !== sig) { sig = txt; stateEl.innerHTML = stateHTML(parts); }
+    };
+    refresh();
+    return { el: sec, refresh, cleanup() { for (const f of ends) try { f(); } catch {} } };
+  }
   function section(c, act, pick, sysOf) {
     const sec = mk("section", "fl-sec");
     sec.dataset.id = c.id;
@@ -760,6 +794,8 @@ export function createUI(opts = {}) {
     const pick = typeof handlers.pick === "function" ? handlers.pick : null;
     const choices = pick && Array.isArray(handlers.choices) ? handlers.choices.filter((ch) => ch && ch.key != null && ch.name_ar) : [];
     const sections = (choices.length ? choices.map((ch) => ({ id: String(ch.key), name_ar: ch.name_ar, name_en: ch.name_en || "" })) : list).map((c) => section(c, act, pick, sysOf));
+    const metA = !choices.length && list.find((c) => c.state_key === "ap.met_l"), metB = !choices.length && list.find((c) => c.state_key === "ap.met_r");
+    if (metA && metB) sections.splice(Math.min(list.indexOf(metA), list.indexOf(metB)), 0, metSection(metA, metB, act, sysOf));
     for (const s of sections) sheetEl.append(s.el);
     sheetEl.hidden = false;
     sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
