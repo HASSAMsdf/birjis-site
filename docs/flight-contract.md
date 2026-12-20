@@ -1310,7 +1310,7 @@ fdm.af, fdm.wind, fdm.gear, fdm.ground; getters fdm.t, fdm.crashed ({ cause, t, 
   given; the struts settle from there in about a second).
 - **State** = `{ v: 1, t, pos_w, q, v_b, w_b, cg_s, chocks, crashed: null | { cause, t, id }, load, fuel, wx, ctl, eng,
   impact_g, flags: { horn, stalled, overspeed, flapOver, overG, inAir, bounds }, gear, wind }`; plain JSON; `restore`
-  throws on another `v` and clears the pending events.
+  throws on another `v` and clears the pending events, unless `restore(o, { keepEvents: true })` (what a failed trim uses).
 - **Chocks** (ق92): `setChocks(true)` holds every loaded wheel without a limit, and a lifted wheel while its tyre is below
   `gear.chock_h_m` (see «sim/gear.js»).
 - **Cost** (Node 22 in this container, `tests/sim/fdm.test.mjs` prints it): about 44 µs per step parked on the ramp and 18 µs
@@ -1354,9 +1354,11 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
   `ground.height(x_m, z_m)`. The IM's sea-level points are below every place in the world (lowest terrain 540 ft): give the
   fdm a ground far down, e.g. `{ at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 }`.
 - **What it leaves**: on success `fdm.setState({ ...state, ctl, eng })`, and the target's load and fuel stay in the fdm. The
-  caller steps on with the same `ctl` and `eng` (the fdm holds both as state anyway). On failure `fdm.restore()` of the state
-  before the call, load included. Misuse throws: no `alt_ft`, `free: "power"` with a power, another `free` without one, no
-  speed when one is needed.
+  caller steps on with the same `ctl` and `eng` (the fdm holds both as state anyway). On failure `fdm.restore(saved, { keepEvents: true })`
+  of the state before the call, load included, and the events still waiting to be drained stay. Misuse throws: no
+  `alt_ft`, `free: "power"` with a power, another `free` without one, no speed when one is needed; a throw after the
+  target's load or fuel went in restores the fdm the same way first (review R8: the load stayed behind and the pending
+  events were lost).
 - **Failures it reports** (`why`): not converged, a singular Jacobian (a control at its stop or a stall), no descent, a
   control past its travel, a negative RPM. A stalled or horn state can converge (the stall search uses it): read `stalled`
   and `horn`.

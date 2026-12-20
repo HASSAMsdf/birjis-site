@@ -74,9 +74,18 @@ function solve(A, b) {
 
 export function trim(P, fdm, target = {}, opts = {}) {
   if (!P || typeof P.v !== "function" || !fdm || typeof fdm.deriv !== "function") throw new Error("trim: trim(P, fdm, target) needs the params and an fdm");
-  const t = target || {};
-  if (!Number.isFinite(Number(t.alt_ft))) throw new Error("trim: target.alt_ft (the pressure altitude) is required");
   const saved = fdm.serialize();
+  try {
+    return trimFrom(P, fdm, target || {}, opts || {}, saved);
+  } catch (err) {
+    // a misuse found after the target's load went in leaves the fdm as it was too, its pending events included (review R8)
+    fdm.restore(saved, { keepEvents: true });
+    throw err;
+  }
+}
+
+function trimFrom(P, fdm, t, opts, saved) {
+  if (!Number.isFinite(Number(t.alt_ft))) throw new Error("trim: target.alt_ft (the pressure altitude) is required");
   const wx = saved.wx || {};
   const handsOff = t.handsOff !== false;
   const power = t.power && typeof t.power === "object" ? t.power : null;
@@ -251,7 +260,7 @@ export function trim(P, fdm, target = {}, opts = {}) {
   if (ok) {
     fdm.setState({ ...out.state, ctl: out.ctl, eng: out.eng });
   } else {
-    fdm.restore(saved);
+    fdm.restore(saved, { keepEvents: true });   // the events that were waiting to be drained stay (review R8)
   }
   return out;
 }

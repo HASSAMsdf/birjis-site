@@ -21,7 +21,8 @@
 // fdm.deriv(inp, { meanWind }) → { dv_b, dw_b, f_b, nz, wind_b, aero, mass }  the accelerations at the current state (no
 //   change; the trim solver); meanWind: true evaluates them in the mean wind alone (no gusts, no turbulence: the trim's air)
 // fdm.events()       drain the events: gear's raw ones (enriched) and the fdm's own
-// fdm.setState(partial) / setChocks(on) / serialize() / restore(o); fdm.af, fdm.wind, fdm.gear, fdm.ground
+// fdm.setState(partial) / setChocks(on) / serialize() / restore(o, { keepEvents }); fdm.af, fdm.wind, fdm.gear, fdm.ground
+//   (restore clears the pending events unless keepEvents: a trim that gives up must not drop them)
 //
 // The rigid body (frames of the contract): pos_w the CG in W, q body → NED, v_b the CG's velocity over the ground in body
 // axes, w_b the body rates.  pos_w' = W(R_bn v_b),  q' = ½ q ⊗ [0, w_b],  v_b' = F/m + R_bnᵀ[0, 0, g0] − w_b × v_b,
@@ -444,7 +445,7 @@ export function createFdm(P, opts = {}) {
       gear: gear.serialize(), wind: wind.serialize(),
     }));
   }
-  function restore(o) {
+  function restore(o, opt) {
     if (!o || o.v !== VERSION) throw new Error(`fdm: cannot restore version ${o && o.v}`);
     const f = fresh();
     S = {
@@ -460,7 +461,7 @@ export function createFdm(P, opts = {}) {
     if (o.flags && typeof o.flags === "object") for (const k of Object.keys(f.flags)) S.flags[k] = !!o.flags[k];
     gear.restore(o.gear);
     wind.restore(o.wind);
-    EV = [];
+    if (!(opt && opt.keepEvents)) EV = [];
     snapshot();
   }
 

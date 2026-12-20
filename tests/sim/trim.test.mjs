@@ -169,6 +169,24 @@ test("failures leave the fdm as it was: below the terrain, slower than the stall
   assert.throws(() => trim(P, f, { alt_ft: 3000, power: { rpm: 2300 }, free: "power" }), /free power/);
 });
 
+test("a misuse or a failure leaves the fdm exactly as it was, the target's load and the pending events too (review R8)", () => {
+  const f = mk({ state: { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, v_b: [60, 0, 2] } });
+  f.step(H, {});
+  f.step(H, { ctl: { flaps_deg: 30 } });   // flaps out above their speed: an event waiting to be drained
+  const s0 = f.serialize();
+  const load = { front_lb: [250, 250], rear_lb: 300, bag_lb: [100, 0] };
+  assert.throws(() => trim(P, f, { alt_ft: 3000, load, ...AWAY }), /kcas, kias or ktas/);
+  assert.deepEqual(f.serialize(), s0, "the target's load did not stay behind");
+  const slow = trim(P, f, { kias: 30, alt_ft: 3000, load, ...AWAY });
+  assert.equal(slow.ok, false);
+  assert.deepEqual(f.serialize(), s0);
+  assert.deepEqual(f.events().map((e) => e.kind), ["flap_overspeed"], "the pending event survives the failed trim");
+  // a plain restore still clears them (loading a saved flight)
+  f.step(H, { ctl: { flaps_deg: 0 } }); f.step(H, { ctl: { flaps_deg: 30 } });
+  f.restore(s0);
+  assert.deepEqual(f.events(), []);
+});
+
 test("60 s hands off from a trim stays there; after a pitch pulse it comes back (short period in 2 s, a damped phugoid)", () => {
   for (const tg of [{ kias: 90, alt_ft: 4000 }, { kias: 65, alt_ft: 3000, flaps_deg: 30 }, { kias: 95, alt_ft: 4000, bank_deg: 20 }, { kias: 74, alt_ft: 3000, power: { throttle: 1, mixture: 1 } }]) {
     const f = mk();
