@@ -96,7 +96,7 @@ test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it
   const imports = [...code.matchAll(/^import .* from "(.*)";$/gm)].map((m) => m[1]).sort();
   assert.deepEqual(imports, ["./atmosphere.js"]);
   const ids = [...code.matchAll(/"((?:apsv|afcs)\.[a-z_]+)"/g)].map((m) => m[1]).sort();
-  assert.deepEqual(ids, ["afcs.cmd_rate_dps", "apsv.authority", "apsv.autotrim_tau_s", "apsv.autotrim_thresh", "apsv.pitch_gains", "apsv.rate", "apsv.roll_gains"]);
+  assert.deepEqual(ids, ["afcs.cmd_rate_dps", "apsv.authority", "apsv.autotrim_tau_s", "apsv.autotrim_thresh", "apsv.cmd_lead", "apsv.pitch_gains", "apsv.rate", "apsv.roll_gains"]);
   for (const id of ids.filter((i) => i.startsWith("apsv."))) {
     const r = ROWS.values.find((x) => x.id === id);
     assert.equal(r.source, "قيمة لعبة", id); assert.equal(r.verified, false, id);
@@ -104,6 +104,7 @@ test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it
   assert.throws(() => createAutopilot(null), /needs the params/);
   assert.throws(() => createAutopilot(params({ "apsv.pitch_gains": [0.1, 0.04] })), /apsv.pitch_gains must be 3 numbers/);
   assert.throws(() => createAutopilot(params({ "apsv.autotrim_tau_s": -1 })), /autotrim_tau_s/);
+  assert.throws(() => createAutopilot(params({ "apsv.cmd_lead": [1.5, 1] })), /cmd_lead/);
 });
 
 test("not engaged (AP off, CWS held, no command): every output is exactly 0 at once and the servo state is cleared", () => {
@@ -130,10 +131,11 @@ test("the effort is rate- and torque-limited, the integrator does not wind up, t
   const ap = createAutopilot(P);
   const [rp, rr] = P.v("apsv.rate"), [aP, aR] = P.v("apsv.authority");
   const [kp, ki] = P.v("apsv.pitch_gains");
+  const E = 0.5 / kp;                 // a pitch error whose proportional part is half the servo's torque
   let prev = { ap_elev: 0, ap_ail: 0 };
-  // a 5° pitch error: the proportional part is kp·5, the integrator only fills the rest up to the stop
+  // the proportional part is kp·E = 0.5, the integrator only fills the rest up to the stop
   for (let i = 0; i < 120 * 60; i++) {
-    const o = ap.step(H, { ...ON, cmd_pitch_deg: 5, cmd_roll_deg: -40 }, SENS0, { trim: 0 });
+    const o = ap.step(H, { ...ON, cmd_pitch_deg: E, cmd_roll_deg: -40 }, SENS0, { trim: 0 });
     assert.ok(Math.abs(o.ap_elev - prev.ap_elev) <= rp * H + 1e-12 && Math.abs(o.ap_ail - prev.ap_ail) <= rr * H + 1e-12, `step ${i}`);
     assert.ok(Math.abs(o.ap_elev) <= 1 && Math.abs(o.ap_ail) <= 1);
     assert.equal(o.elevator, o.ap_elev * aP); assert.equal(o.aileron, o.ap_ail * aR);
@@ -141,17 +143,42 @@ test("the effort is rate- and torque-limited, the integrator does not wind up, t
   }
   assert.equal(prev.ap_elev, 1, "at the clutch's torque"); assert.equal(prev.ap_ail, -1);
   const s = ap.state();
-  assert.ok(s.pitch.integ <= 1 - kp * 5 + ki * 5 * H + 1e-12, `the integrator stopped at the stop: ${s.pitch.integ}`);
+  assert.ok(s.pitch.integ <= 1 - kp * E + ki * E * H + 1e-12 && s.pitch.integ > 0.4, `the integrator stopped at the stop: ${s.pitch.integ}`);
   // the error reverses: the effort leaves the stop at once and runs down at the rate limit (no wound-up integrator to
   // unload first: the integrator only holds what the proportional part did not give)
-  let t = 0, o = ap.step(H, { ...ON, cmd_pitch_deg: -5, cmd_roll_deg: 40 }, SENS0, { trim: 0 });
+  let t = 0, o = ap.step(H, { ...ON, cmd_pitch_deg: -E, cmd_roll_deg: 40 }, SENS0, { trim: 0 });
   assert.ok(o.ap_elev < 1 && o.ap_ail > -1, "off the stops at once");
-  while (o.ap_elev > 0 && t < 30) { o = ap.step(H, { ...ON, cmd_pitch_deg: -5, cmd_roll_deg: 40 }, SENS0, { trim: 0 }); t += H; }
+  while (o.ap_elev > 0 && t < 30) { o = ap.step(H, { ...ON, cmd_pitch_deg: -E, cmd_roll_deg: 40 }, SENS0, { trim: 0 }); t += H; }
   assert.ok(t <= 1 / rp + 0.2, `from +1 to 0 in ${t.toFixed(2)} s`);
   // the roll error is the short way round: from 179° to −179° is +2°, a right-wing-down effort
   const ap2 = createAutopilot(P);
   for (let i = 0; i < 60; i++) o = ap2.step(H, { ...ON, cmd_pitch_deg: 0, cmd_roll_deg: -179 }, { ...SENS0, roll_deg: 179 }, { trim: 0 });
   assert.ok(o.ap_ail > 0, `${o.ap_ail}`);
+});
+
+test("the rate term: pitch damps θ̇ even when the command follows θ (ALT/VS/FLC), roll lets a moving command lead (R3)", () => {
+  // derivative only, so the effort is Kd·ė once the rate limit has caught up
+  const kd = 0.2;
+  const p = params({ "apsv.pitch_gains": [0, 0, kd], "apsv.roll_gains": [0, 0, kd] });
+  const [leadP, leadR] = p.v("apsv.cmd_lead");
+  assert.ok(leadP < 1 && leadR === 1);
+  const rateDeg = 1, q = rateDeg * Math.PI / 180;           // 1°/s nose up (body pitch rate, wings level)
+  const fly = (cmdOf, sensOf) => { const ap = createAutopilot(p); let o; for (let i = 0; i < 240; i++) o = ap.step(H, cmdOf(i), sensOf(i), { trim: 0 }); return o; };
+  // the vertical modes' command: θ + a flight-path error (here a constant 2°), so the command moves with θ
+  const pitchUp = (i) => ({ pitch_deg: 1 + rateDeg * i * H, roll_deg: 0, w_b: [0, q, 0] });
+  let o = fly((i) => ({ ...ON, cmd_pitch_deg: pitchUp(i).pitch_deg + 2, cmd_roll_deg: 0 }), pitchUp);
+  near(o.ap_elev, -kd * (1 - leadP) * rateDeg, 1e-9, "a nose-down effort against the nose-up rate");
+  assert.ok(o.ap_elev < -0.01, `the rate term damps the pitch (it was 0 with the whole command rate as a lead): ${o.ap_elev}`);
+  // a fixed command (PIT): the whole rate is damped
+  o = fly(() => ({ ...ON, cmd_pitch_deg: 5, cmd_roll_deg: 0 }), pitchUp);
+  assert.ok(o.ap_elev < 0.5 * 4 + 1, "finite");
+  // roll: a command that rolls with the aircraft at 2°/s (a HDG turn's entry) leads it, so the rate term is 0; a fixed
+  // command damps the roll rate fully
+  const rollRight = (i) => ({ pitch_deg: 0, roll_deg: 2 * i * H, w_b: [2 * Math.PI / 180, 0, 0] });
+  o = fly((i) => ({ ...ON, cmd_pitch_deg: 0, cmd_roll_deg: rollRight(i).roll_deg + 3 }), rollRight);
+  near(o.ap_ail, 0, 1e-9, "a moving roll command leads");
+  o = fly(() => ({ ...ON, cmd_pitch_deg: 0, cmd_roll_deg: 0 }), (i) => ({ ...rollRight(i), roll_deg: 0 }));
+  near(o.ap_ail, -kd * 2, 1e-9, "a fixed roll command damps the roll rate");
 });
 
 test("autotrim: runs on the sustained load, not on a gust; stops when the load is relieved; off with TRIM INT, no trim servo, at the stop", () => {
@@ -549,23 +576,73 @@ test("trim motor failed: the pitch servo keeps the load, ELE and PTRM alerts and
   assert.ok(w.over < f.over, `less time above ${ptFrac}: ${w.over.toFixed(1)} s vs ${f.over.toFixed(1)} s`);
 });
 
+// ALT hold, then a one-second pull on the yoke: the deviation, the |VS| 15–25 s after the pull (a porpoise is a limit cycle
+// that does not die out) and the servo's effort travel in the last 5 s (a chatter at the rate limit, step by step)
+function altPull({ kias, flaps = 0, load, p = P }) {
+  const { loop, sys } = rig({ kias, flaps, load, p });
+  loop.run(0.5);
+  press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+  loop.run(5);
+  const y = sys.sw["ctl.yoke"].slice();
+  sys.set("ctl.yoke", [y[0] + 0.15, y[1]]);
+  loop.run(1);
+  sys.set("ctl.yoke", y);
+  const ref = sys.out.ap.alt_ref, t0 = loop.env.t;
+  let dev = 0, vsLate = 0, chat = 0, pe = null;
+  loop.run(25, H, (L) => {
+    const t = L.env.t - t0;
+    dev = Math.max(dev, Math.abs(L.env.alt_ft - ref));
+    if (t > 15) vsLate = Math.max(vsLate, Math.abs(L.env.vs_fpm));
+    if (t > 20) { if (pe !== null) chat += Math.abs(L.servo.ap_elev - pe); pe = L.servo.ap_elev; }
+  });
+  return { dev, vsLate, chat: chat / 5 };
+}
+const SLOW = { kias: 65, flaps: 30, load: AFT }, FAST = { kias: 118 };
+
 test("ALT after a disturbance: no porpoising (the pitch gains are also the ALT loop's) at the slow and the fast end", (t) => {
-  for (const [kias, flaps, load] of [[65, 30, AFT], [118, 0, undefined]]) {
-    const { loop, sys } = rig({ kias, flaps, load });
-    loop.run(0.5);
-    press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
-    loop.run(5);
-    const y = sys.sw["ctl.yoke"].slice();
-    sys.set("ctl.yoke", [y[0] + 0.15, y[1]]);      // a one-second pull on the yoke
-    loop.run(1);
-    sys.set("ctl.yoke", y);
-    const ref = sys.out.ap.alt_ref, t0 = loop.env.t;
-    let dev = 0, vsLate = 0;
-    loop.run(25, H, (L) => { dev = Math.max(dev, Math.abs(L.env.alt_ft - ref)); if (L.env.t - t0 > 15) vsLate = Math.max(vsLate, Math.abs(L.env.vs_fpm)); });
-    t.diagnostic(`ALT pull at ${kias} KIAS: ${dev.toFixed(1)} ft at most, |VS| ${vsLate.toFixed(0)} fpm 15–25 s after`);
-    assert.ok(dev <= 30, `${kias} KIAS: back from the pull within ${dev.toFixed(1)} ft`);
-    assert.ok(vsLate <= 100, `${kias} KIAS: settled, |VS| ${vsLate.toFixed(0)} fpm 15–25 s after`);
+  for (const c of [SLOW, FAST]) {
+    const { dev, vsLate } = altPull(c);
+    t.diagnostic(`ALT pull at ${c.kias} KIAS: ${dev.toFixed(1)} ft at most, |VS| ${vsLate.toFixed(0)} fpm 15–25 s after`);
+    assert.ok(dev <= 30, `${c.kias} KIAS: back from the pull within ${dev.toFixed(1)} ft`);
+    assert.ok(vsLate <= 100, `${c.kias} KIAS: settled, |VS| ${vsLate.toFixed(0)} fpm 15–25 s after`);
   }
+});
+
+// R3: with the whole command rate as the lead, the rate term damped no pitch in ALT/VS/FLC and the pitch rows porpoised
+// at 1.4 × (|VS| 150 fpm at 65 KIAS) and 2 × (250 fpm). Now the rows scaled together by half or by two stay calm.
+test("the pitch gains have margin: the rows ×0.5 and ×2 still hold ALT after a pull without porpoising or chattering (R3)", (t) => {
+  const g = P.v("apsv.pitch_gains");
+  for (const k of [0.5, 2]) {
+    const p = params({ "apsv.pitch_gains": g.map((x) => x * k) });
+    for (const c of [SLOW, FAST]) {
+      const { dev, vsLate, chat } = altPull({ ...c, p });
+      t.diagnostic(`pitch rows ×${k}, ALT pull at ${c.kias} KIAS: ${dev.toFixed(1)} ft, |VS| ${vsLate.toFixed(0)} fpm 15–25 s after, effort travel ${chat.toFixed(3)}/s`);
+      assert.ok(vsLate <= 25, `×${k} at ${c.kias} KIAS: |VS| ${vsLate.toFixed(0)} fpm`);
+      assert.ok(chat < 0.05, `×${k} at ${c.kias} KIAS: no chatter (${chat.toFixed(3)}/s)`);
+    }
+  }
+});
+
+// R3: the other way, the attitude rate alone (no lead at all), made the servo chase every pitch-rate gust at its rate
+// limit: ALT within 11–17 ft and |VS| up to 410 fpm in light turbulence at 100 KIAS (the first-built law: 3.1 ft, 60 fpm).
+test("light turbulence: ALT holds ±8 ft and the pitch servo stays below its rate limit at 100 KIAS (R3)", (t) => {
+  const { loop, sys, fdm } = rig({ kias: 100 });
+  fdm.wind.set({ turb: 1 });
+  loop.run(0.5);
+  press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+  loop.run(5);
+  const ref = sys.out.ap.alt_ref;
+  let dev = 0, vs = 0, travel = 0, pe = null;
+  loop.run(60, H, (L) => {
+    dev = Math.max(dev, Math.abs(L.env.alt_ft - ref)); vs = Math.max(vs, Math.abs(L.env.vs_fpm));
+    if (pe !== null) travel += Math.abs(L.servo.ap_elev - pe);
+    pe = L.servo.ap_elev;
+  });
+  const rate = P.v("apsv.rate")[0];
+  t.diagnostic(`turbulence 1, ALT at 100 KIAS: within ${dev.toFixed(1)} ft, |VS| ≤ ${vs.toFixed(0)} fpm, effort travel ${(travel / 60).toFixed(3)}/s (rate limit ${rate}/s)`);
+  assert.ok(dev <= 8, `ALT ±8 ft: ${dev.toFixed(1)}`);
+  assert.ok(vs <= 150, `|VS| ${vs.toFixed(0)} fpm`);
+  assert.ok(travel / 60 <= 0.8 * rate, `the servo below its rate limit: ${(travel / 60).toFixed(3)}/s`);
 });
 
 test("the closed loop is deterministic, and a restored servo flies on with the same bits", () => {
