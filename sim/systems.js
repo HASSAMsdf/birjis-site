@@ -61,6 +61,9 @@
 //   0..1 each) and the parking brake (ctl.park SET holds both main wheel brakes, IM 7-43). Nose-wheel steering on the
 //   ground (IM 7-42): the pedals turn it through the spring bungee up to gear.steer_pedal_deg, one brake more up to
 //   gear.steer_brake_max_deg; off the ground it is 0 (the aircraft's response is the flight model's, Phase 4).
+// - ELT (IM 7-71, decision ق68): ON transmits at once; AUTO transmits after an impact, when env.impact_g (the longitudinal
+//   deceleration in g, from the flight model) reaches elt.auto_g (a game value), and keeps transmitting; RESET stops it and
+//   re-arms AUTO. out.elt = { transmitting, triggered }; the switch lamp and the avionics' 121.5 follow transmitting.
 
 import { createRng } from "./rng.js";
 import { createEngine } from "./engine.js";
@@ -231,6 +234,7 @@ export function createSystems(P, opts = {}) {
   const baroStepHpa = v("av.baro_step_hpa");
   const cabinRise = v("sys.cabin_heat_rise_c"), cabinMix = v("sys.cabin_air_mix"), cabinTau = v("sys.cabin_temp_tau_s");
   const steerPedal = v("gear.steer_pedal_deg"), steerMax = v("gear.steer_brake_max_deg");
+  const eltAutoG = v("elt.auto_g");
 
   // ---- state (everything serialize() needs) ----
   const sw = {};
@@ -253,6 +257,7 @@ export function createSystems(P, opts = {}) {
     altTripped: false, vRegExtra: 0, ovTimer: 0, stbyFeeding: false,
     fuelL: perTank, fuelR: perTank, lineGal: lineFull, lowL: 0, lowR: 0,
     flaps: 0, flapsMoving: false, metCmd: 0,
+    eltAuto: false,    // the ELT's impact switch has started it (AUTO); RESET clears it
     radio: { com: [kHz(comA), kHz(comS)], nav: [kHz(navA), kHz(navS)] },
     nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: v("sys.crs_default_deg") },
     gi275Menu: { open: false, item: 0 }, gi275Unit: "IN",
@@ -554,6 +559,11 @@ export function createSystems(P, opts = {}) {
     for (const e of evs) emit(e.kind, e.reason ? { reason: e.reason } : e.warm !== undefined ? { warm: e.warm } : undefined);
     if (!loadCbIn("hobbs")) S.eng.hobbs_h = hobbs0;                     // the hour meter is fed through WARN
 
+    // --- ELT impact switch (header: decision ق68) ---
+    const eltMode = S.sw["elt.mode"];
+    if (eltMode === "RESET") S.eltAuto = false;
+    else if (dt > 0 && eltMode === "AUTO" && !S.eltAuto && Number(env.impact_g) >= eltAutoG) { S.eltAuto = true; emit("elt", { on: true, why: "impact" }); }
+
     // --- cabin heat and fresh air (IM 7-57): CABIN HT lets in air heated by the exhaust shroud (so only with the engine running),
     // CABIN AIR fresh outside air; most heat with HT out and AIR in. The cabin follows the air let in (game values sys.cabin_*)
     if (dt > 0) {
@@ -654,7 +664,7 @@ export function createSystems(P, opts = {}) {
     const lamps = {};
     // the ELT annunciator in the middle of its rocker lights while the ELT transmits (IM 7-68); its lamp is the "ELT warning"
     // load of the WARN breaker (IM 7-46; that this load is the lamp is inferred)
-    if (S.sw["elt.mode"] === "ON" && fedIn(d, "elt_warn", d.mainV >= devMin)) lamps.elt = true;
+    if (eltTx() && fedIn(d, "elt_warn", d.mainV >= devMin)) lamps.elt = true;
     if (av) {
       // the audio panel's and the AFCS's lamps are the avionics' (radios, AFCS); the systems keep BACKUP and the press flash
       if (pw.pfd && S.sw["disp.backup"] === "ON") lamps.display_backup = true;
@@ -706,6 +716,8 @@ export function createSystems(P, opts = {}) {
     const M = S.gi275Menu, inhg = S.nav.gi / 100;
     return { unit: S.gi275Unit, hpa: Math.round(inhg * HPA_PER_INHG), menu: M.open ? { items: GI275_MENU.slice(), item: M.item } : null, batt_pct: Math.round(S.gi275Soc * 100) };
   }
+  // the ELT transmits: switched ON, or started by its impact switch on AUTO (not while RESET is held)
+  const eltTx = () => S.sw["elt.mode"] === "ON" || (!!S.eltAuto && S.sw["elt.mode"] !== "RESET");
   // the flight controls' commands (header: decision ق67)
   function ctlOut() {
     const ax = (k, n) => { const a = S.sw[k]; return Array.from({ length: n }, (_, i) => clamp(Number(Array.isArray(a) ? a[i] : 0) || 0, -1, 1)); };
@@ -746,6 +758,7 @@ export function createSystems(P, opts = {}) {
     out.trim = Number(S.sw["ctl.trim"]) || 0;
     out.alt_static = S.sw["air.alt_static"] === "ON";
     out.ctl = ctlOut();
+    out.elt = { transmitting: eltTx(), triggered: !!S.eltAuto };
     out.annun = d.annun.slice();
     out.feed = { ...(d.feed || {}) };
     if (av) {
@@ -815,7 +828,7 @@ export function createSystems(P, opts = {}) {
       // without the engine unit no engine number reaches the displays (only whether the starter turns, for the PFD's strip)
       eng: engOk ? { valid: true, rpm: eng.rpm, ff_gph: eng.ff_gph, egt_f: eng.egt_f, cht_f: eng.cht_f, oilT_f: eng.oilT_f, cranking: !!eng.cranking, running: !!eng.running }
         : { valid: false, cranking: !!eng.cranking, running: !!eng.running },
-      eltTransmitting: S.sw["elt.mode"] === "ON",
+      eltTransmitting: eltTx(),
     };
     for (const k of ["ap_elev", "ap_ail"]) if (has(k)) o[k] = g[k];
     for (const k of ["ahrsValid", "adcValid", "interrogated"]) if (typeof g[k] === "boolean") o[k] = g[k];
@@ -1050,6 +1063,7 @@ export function createSystems(P, opts = {}) {
     if (k === "elec.alt" && val === "ON") S.sw["elec.bat"] = "ON";
     if (k === "elec.bat" && val === "OFF") S.sw["elec.alt"] = "OFF";
     if (S.sw["elec.alt"] === "OFF") { S.altTripped = false; S.ovTimer = 0; }
+    if (k === "elt.mode" && val === "RESET") S.eltAuto = false;
     commit(bezelDead(key) ? null : fwdOf("set", k, val));
     return S.sw[k];
   }
@@ -1175,6 +1189,7 @@ export function createSystems(P, opts = {}) {
     rng.setState(S.rng);
     S.variant = variant;
     if (!Number.isFinite(S.metCmd)) S.metCmd = 0;
+    S.eltAuto = !!S.eltAuto;
     if (!S.gi275Menu || typeof S.gi275Menu !== "object") S.gi275Menu = { open: false, item: 0 };   // a state from before the menu
     if (S.gi275Unit !== "HPA") S.gi275Unit = "IN";
     if (!S.envGiven || typeof S.envGiven !== "object") S.envGiven = pick(S.env);
