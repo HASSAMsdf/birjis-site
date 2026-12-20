@@ -184,12 +184,12 @@ test("routes: forwarded keys exist in cockpit-controls; the ELT is not forwarded
   for (const k of ["nav.baro", "nav.crs", "disp.backup"]) assert.ok(R.forward_keys.includes(k), k);
   for (const k of R.pfd_bezel.keys) assert.ok(keys.has(k), "pfd bezel key not in cockpit-controls: " + k);
   for (const k of Object.values(R.pfd_bezel.knobs)) assert.ok(keys.has(k), k);
-  for (const k of Object.values(R.mfd_bezel_planned.shared_knobs)) assert.ok(keys.has(k), "shared MFD knob maps to unknown key " + k);
-  for (const k of R.mfd_bezel_planned.keys) assert.ok(keys.has(k), "MFD bezel key not in cockpit-controls: " + k);
+  for (const k of Object.values(R.mfd_bezel.shared_knobs)) assert.ok(keys.has(k), "shared MFD knob maps to unknown key " + k);
+  for (const k of R.mfd_bezel.keys) assert.ok(keys.has(k), "MFD bezel key not in cockpit-controls: " + k);
   for (let i = 1; i <= 12; i++) {
     assert.ok(keys.has("pfd.softkey_" + i), "pfd.softkey_" + i);
-    assert.ok(R.mfd_bezel_planned.keys.includes("mfd.softkey_" + i), "mfd.softkey_" + i);
+    assert.ok(R.mfd_bezel.keys.includes("mfd.softkey_" + i), "mfd.softkey_" + i);
   }
   const fwd = (k) => R.forward_prefixes.some((p) => k.startsWith(p)) || R.forward_keys.includes(k);
-  for (const k of [...R.pfd_bezel.keys, ...R.mfd_bezel_planned.keys, ...Object.values(R.mfd_bezel_planned.shared_knobs)]) assert.ok(fwd(k), "not forwarded: " + k);
+  for (const k of [...R.pfd_bezel.keys, ...R.mfd_bezel.keys, ...Object.values(R.mfd_bezel.shared_knobs)]) assert.ok(fwd(k), "not forwarded: " + k);
 });

@@ -147,7 +147,7 @@ const CASES = {
     st(a, env);
     assert.ok(near(a.out.radio.com1.stby, f), "CRG p17: NRST + ENT puts the frequency in the COM standby");
   },
-  // ---- MFD bezel (the same bezel, IM 7-15; on the panel since step B1, routes.mfd_bezel_planned) ----
+  // ---- MFD bezel (the same bezel, IM 7-15; on the panel since step B1, routes.mfd_bezel) ----
   "mfd.fms_outer": (a) => { const g0 = a.out.mfd.page.group; assert.equal(a.input("turn", "mfd.fms_outer", 1), true); assert.notEqual(a.out.mfd.page.group, g0); },
   "mfd.fms_inner": (a) => {
     const p0 = a.out.mfd.page.id;
@@ -387,11 +387,11 @@ test("routes: every forwarded key goes to its unit; not_forwarded keys are refus
   }
   // the DME source is chosen in the PFD DME window (CRG p15), not by the radios' own key
   assert.equal(a.input("set", "radio.dme_src", "NAV2"), false); st(a, PARKED); assert.equal(a.out.nav.dme.src, "NAV1");
-  // every forwarded state key of the panel, the PFD bezel and the planned MFD bezel is listed by keys()
+  // every forwarded state key of the panel, the PFD bezel and the MFD bezel is listed by keys()
   const fwd = (k) => RT.forward_prefixes.some((p) => k.startsWith(p)) || RT.forward_keys.includes(k);
   const RT = AV.routes;
   for (const r of C.controls) if (r.state_key && fwd(r.state_key) && !RT.not_forwarded.some((p) => r.state_key.startsWith(p))) assert.ok(a.keys().includes(r.state_key), r.state_key);
-  for (const k of [...RT.pfd_bezel.keys, ...RT.mfd_bezel_planned.keys, ...Object.values(RT.pfd_bezel.knobs)]) assert.ok(a.keys().includes(k), k);
+  for (const k of [...RT.pfd_bezel.keys, ...RT.mfd_bezel.keys, ...Object.values(RT.pfd_bezel.knobs)]) assert.ok(a.keys().includes(k), k);
 });
 
 const ALL_KEYS = (() => { const a = mk(PARKED); return a.keys(); })();

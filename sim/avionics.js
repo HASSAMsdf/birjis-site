@@ -2266,7 +2266,7 @@ export function createAvionics(P, opts = {}) {
     const pb = RT.pfd_bezel || {};
     for (const k of pb.keys || []) add(k);
     for (const k of Object.values(pb.knobs || {})) add(k);
-    const mb = RT.mfd_bezel_planned || {};
+    const mb = RT.mfd_bezel || {};
     for (const k of mb.keys || []) add(k);
     for (const k of Object.values(mb.shared_knobs || {})) add(k);
     for (const k of RT.forward_keys || []) add(k);

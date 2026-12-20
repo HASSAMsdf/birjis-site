@@ -1482,7 +1482,7 @@
       "knobs": {"hdg":"ap.hdg_bug","alt":"ap.alt_sel","baro":"nav.baro","crs":"nav.crs"},
       "note": "the FMS, joystick and keys of the PFD bezel act on the PFD windows and the inset map"
     },
-    "mfd_bezel_planned": {
+    "mfd_bezel": {
       "keys": [
         "mfd.fms_outer",
         "mfd.fms_inner",
