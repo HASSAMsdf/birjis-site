@@ -8,12 +8,15 @@
 //   site = { apt, end, type: "L-880" | "L-881", side: "L", path_deg, d_ft, rrp: "ils" | "gp" | "tch",
 //            tch_ft (the glide path's TCH where it is harmonised, else standards tch_ft), lowest_tch_ft (the TCH of the
 //            lowest on-course signal: d_ft·tan of its aim), land_hdg_deg, out: [x, z] unit vector outward into the
-//            approach, elev_m (beam centres, MSL), units: [{ id, pos_w: [x, y, z], aim_deg }] }
-//   units[0] (id 1) is the one nearest the runway (Figure A-82); pos_w is the beam centre in the world frame (x east,
-//   y up MSL, z south, m).
+//            approach, elev_m (beam centres, MSL), units: [{ id, pos_w: [x, y, z], base_w: [x, y, z], aim_deg }] }
+//   units[0] (id 1) is the one nearest the runway (Figure A-82); pos_w is the beam centre (the lens centre: where the light
+//   comes from and what papiLights measures from), base_w the ground straight under it (the airport's flat elevation);
+//   both in the world frame (x east, y up MSL, z south, m). With beam_h_ft = 0 the two are one point: this flat world has
+//   no transverse grade to put the pad below the runway centreline (review L4; the renderer's rule is in the contract).
 // papiSites(world, std) → every site of every runway end that has end.papi
 // papiLights(eye_w, site, std, opts) → [{ id, colour: "white" | "red" | "pink" | "dark", white, cd, intensity }]
-//   eye_w = [x, y, z] (m, y MSL). white = the white share of the light (0 red … 1 white; "pink" between, in the
+//   eye_w = [x, y, z] (m, y MSL), in the world frame: a renderer with a floating origin passes the camera's world
+//   position (its scene position plus the origin), never the rebased scene position. white = the white share of the light (0 red … 1 white; "pink" between, in the
 //   transition band); cd = candela toward the eye (0 = dark: behind the unit or outside the outer contour);
 //   intensity = cd / the brightest white of Figure 3-1. opts.mode: "day" (default) | "night_high" | "night_low"
 //   (the two Style A night settings, §3.3.8: the larger and the smaller fraction of standards night_frac).
@@ -88,10 +91,12 @@ export function papiSite(world, aptIdent, endId, std) {
   }
   const elev_ft = isNum(end.elev_ft) ? end.elev_ft : apt.elev_ft;
   const elev_m = (elev_ft + (isNum(P.beam_h_ft) ? P.beam_h_ft : 0)) * FT;
+  // the ground under the units: the airport's flat elevation (sim/ground.js inside flat_r_m)
+  const ground_m = (isNum(apt.elev_ft) ? apt.elev_ft : elev_ft) * FT;
   const units = aims.map((a, i) => {
     const lat = hw + (P.edge_dist_ft + i * P.spacing_ft) * FT;
     const x = end.thr[0] + f[0] * d_m + left[0] * lat, z = end.thr[1] + f[1] * d_m + left[1] * lat;
-    return { id: i + 1, pos_w: [x, elev_m, z], aim_deg: path + a / 60 };
+    return { id: i + 1, pos_w: [x, elev_m, z], base_w: [x, ground_m, z], aim_deg: path + a / 60 };
   });
   const lowAim = path + aims[P.lowest_on_course[type]] / 60;
   return {

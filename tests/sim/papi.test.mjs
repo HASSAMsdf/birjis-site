@@ -131,6 +131,24 @@ test("siting every end: on the pilot's left, at least 50 ft from the runway edge
   assert.deepEqual(by["XNKL 05"].units.map((u) => Math.round(u.aim_deg * 60 * 1e6) / 1e6), [195, 165], "3°15', 2°45' (Table 7-3)");
 });
 
+// (review L4) the renderer needs the ground under each unit as well as the beam centre: in this flat world the beam plane
+// (runway elevation, §7.5.4.7.4) is the grass itself, so a housing centred on pos_w would be half buried
+test("site geometry for the renderer: base_w is the ground under each unit (sim/ground.js), pos_w the beam centre straight above it or on it", () => {
+  for (const s of papiSites(WORLD, STD)) {
+    for (const u of s.units) {
+      assert.ok(Array.isArray(u.base_w) && u.base_w.length === 3 && u.base_w.every(Number.isFinite), `${s.apt} ${s.end} unit ${u.id}: base_w`);
+      assert.equal(u.base_w[0], u.pos_w[0]); assert.equal(u.base_w[2], u.pos_w[2]);
+      assert.equal(u.base_w[1], G.height(u.base_w[0], u.base_w[2]), `${s.apt} ${s.end} unit ${u.id}: on the ground`);
+      near(u.pos_w[1] - u.base_w[1], P.beam_h_ft * FT, 1e-9, `${s.apt} ${s.end} unit ${u.id}: the beam plane beam_h_ft above the ground`);
+    }
+  }
+  // the eye is a world-frame position (x east, y MSL, z south): the same eye moved by a floating-origin offset reads
+  // differently, so a renderer passes the camera's world position, not its rebased scene position
+  const eye = eyeFrom(S27, 2, 1852, 3);
+  assert.equal(papiReading(papiLights(eye, S27, STD)), "2W2R");
+  assert.notEqual(papiReading(papiLights([eye[0] - 762, eye[1] - 600 * FT, eye[2]], S27, STD)), "2W2R", "a rebased eye is wrong");
+});
+
 test("harmonised with ILS 27: on the glide slope 2 white 2 red at 1, 2 and 3 NM; slightly high 3W1R, high 4W, slightly low 1W3R, low 4R", () => {
   // eyes on the extended centerline at heights from the glide slope's touchdown point; nav.loc reads the same eye
   const gpi = ILS.gs.gpi;

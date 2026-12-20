@@ -1602,26 +1602,38 @@ Pure; imports `FT` from `./atmosphere.js` only. `std` = `world.standards`, its `
 ### `sim/papi.js` (W2, ق110, ق111)
 Pure; imports `FT` from `./atmosphere.js` only.
 - `papiSite(world, aptIdent, endId, std) → site`: `{ apt, end, type, side: "L", path_deg, d_ft, rrp: "ils" | "gp" | "tch",
-  tch_ft, lowest_tch_ft, land_hdg_deg, out: [x, z], elev_m, units: [{ id, pos_w: [x, y, z], aim_deg }] }`. `units[0]` (id 1)
-  is nearest the runway; `pos_w` is the beam centre (y = runway elevation MSL, m); `out` points from the units out
-  along the approach. `papiSites(world, std)` gives all six.
+  tch_ft, lowest_tch_ft, land_hdg_deg, out: [x, z], elev_m, units: [{ id, pos_w: [x, y, z], base_w: [x, y, z], aim_deg }] }`.
+  `units[0]` (id 1) is nearest the runway; `pos_w` is the beam centre, i.e. the lens centre (y = runway elevation MSL +
+  `beam_h_ft`, m); `base_w` the ground straight under it (the airport's flat elevation; review L4); `out` points from
+  the units out along the approach. `papiSites(world, std)` gives all six.
 - `papiLights(eye_w, site, std, { mode }) → [{ id, colour: "white" | "red" | "pink" | "dark", white, cd, intensity }]`, one per
   unit in `site.units` order; `eye_w = [x, y, z]` m (y MSL); `white` = 0…1 (pink between, inside the transition band);
-  `cd` candela toward the eye (0 = dark); `intensity = cd / 30,000`. `mode`: "day" | "night_high" (20 %) | "night_low" (5 %).
+  `cd` candela toward the eye (0 = dark); `intensity = cd / 30,000`. `eye_w`, `pos_w` and `base_w` are all in the world
+  frame (x east, y up MSL, z south, m), the frame of the FDM state and `sim/nav.js`. `mode`: "day" | "night_high" (20 %) | "night_low" (5 %).
 - `papiReading(lights) → "2W2R"` and the like (a pink unit counts as the colour it is nearer).
 - As built: XSDR 27 (ILS) and 09 (RNAV gp) at 954.07 / 954.06 ft, aims 3°30', 3°10', 2°50', 2°30'; XNKL 05 at 954.06 ft
   (L-881, 3°15', 2°45'); XNKL 23, XJBL 15/33 at D1 = 832.75 ft. Units 50 ft from the edge, 30 ft apart, on the left.
-- Test: `tests/sim/papi.test.mjs` (8 tests; the ILS 27 readings are checked against `nav.loc`).
+- Test: `tests/sim/papi.test.mjs` (9 tests; the ILS 27 readings are checked against `nav.loc`; `base_w` and the eye's frame, review L4).
 
 ### For the world renderer (W3–W5)
 - Paint: call `runwayMarkings` per runway and `taxiwayMarkings` per airport once at load; merge all rectangles of one
   colour into one flat `BufferGeometry` (two triangles each, `rectCorners(r)` gives the corners in order), a few
   centimetres above the pavement with `polygonOffset`, one draw call per colour per airport. Every rectangle lies on paved
   ground (tested), so the ground height is the airport's flat elevation (`ground.height(x, z)`).
-- PAPI: place one housing per `site.units[i].pos_w` (the beam centre; housing ≤ 40 in high, `papi.unit_h_max_in`,
-  international orange, `papi.housing_color`; the shape is not in the circular), and each frame colour a sprite or point
-  light from `papiLights(cameraPos, site, std)`: `white` mixes the white and red, `intensity` scales it (0: not drawn).
-  The units face `out`; nothing is drawn behind them. `papi.range_sm` gives the visual range by day / night for fading.
+- PAPI (review L4): one housing per unit standing on `site.units[i].base_w` (on the ground, not centred on `pos_w`;
+  ≤ 40 in high, `papi.unit_h_max_in`, international orange, `papi.housing_color`; the shape is not in the circular, a
+  game drawing), its front facing `out`; the light (a sprite or point light) on the housing's lens. Each frame colour
+  it from `papiLights(eyeWorld, site, std)`: `white` mixes the white and red, `intensity` scales it (0: not drawn);
+  nothing is drawn behind the units. `papi.range_sm` gives the visual range by day / night for fading.
+  - `pos_w` is the beam centre the colours are measured from. With `beam_h_ft = 0` it is on the grass (`base_w`): the
+    circular puts the beam plane within 1 ft of the runway centreline elevation (§7.5.4.7.4 item 2), and a real pad is
+    graded below it by the runway's transverse slope, which this flat world does not have. So the drawn lens stands
+    the housing's lens height (under 1 m) above `pos_w`. That moves the dot, never its colour: do not move `pos_w` and
+    do not measure from the drawn lens.
+  - `eyeWorld` is the camera's world position (x east, y MSL, z south, m). Under the floating origin of W3 that is the
+    scene position plus the origin offset, never the rebased scene position (a rebased eye reads wrong: tested).
+- Markings: the rectangles' `c` are world-frame too; the renderer subtracts the floating origin when it builds the
+  geometry.
 - Structures: boxes from `airport.structures` (front faces `hdg`), the tower with its cab; their places and sizes are
   game values and stay clear of every paved area (tested on the whole footprint: exact distance from every runway
   rectangle, taxiway capsule, ramp polygon and other box, at least 10.9 m today; review L3).
