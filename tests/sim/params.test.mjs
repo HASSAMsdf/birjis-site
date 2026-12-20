@@ -100,6 +100,8 @@ test("Phase 4 rows: the CG envelope and loading stations of the IM, and the grou
   assert.equal(im("station.rear_in"), 74);
   assert.deepEqual(im("station.front_range_in"), [32, 50]);
   assert.equal(im("fuel.lb_per_gal"), 6);
+  // IM 2-11, under the flight load factors: "The design load factors are 150% of the above" (F7, ق91)
+  assert.equal(im("limit.ultimate_factor"), 1.5);
   // the derived arms are not marked verified, and sit inside what the IM prints
   for (const id of ["cg.empty_in", "station.front_in"]) assert.equal(P.entry(id).verified, false, id);
   const [f0, f1] = P.v("station.front_range_in");
@@ -110,7 +112,7 @@ test("Phase 4 rows: the CG envelope and loading stations of the IM, and the grou
   assert.equal(ge.verified, true);
   assert.deepEqual(ge.value, [[1, 1.4], [0.25, 23.5], [0.1, 47.6]]);
   // the unverified estimates say where to check them
-  for (const id of ["surf.elevator_deg", "surf.aileron_deg", "surf.rudder_deg", "surf.trim_tab_deg", "limit.sink_fps", "limit.ultimate_factor", "turb.w20_kt", "wind.ref_h_m", "gear.mu_roll", "inertia.rgyr_ref"]) {
+  for (const id of ["surf.elevator_deg", "surf.aileron_deg", "surf.rudder_deg", "surf.trim_tab_deg", "limit.sink_fps", "turb.w20_kt", "wind.ref_h_m", "gear.mu_roll", "inertia.rgyr_ref"]) {
     const r = P.entry(id);
     assert.equal(r.verified, false, id);
     assert.match(r.condition, /للتحقق/, `${id}: the condition names the document to check`);
