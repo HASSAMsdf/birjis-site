@@ -206,7 +206,7 @@ dynamic ones; steady points use `sim/trim.js` (fast). Budget: the whole calibrat
 | 12 | max level speed SL `spd.max_sl` 126 kt | full throttle | ±5 kt |
 | 13 | short-field takeoff, 5 temperatures (`perf.short_to_sl`): roll, 50 ft distance | flaps 10, brakes, full power, liftoff 51 KIAS, 56 at 50 ft | ±10 % / ±15 % |
 | 14 | short-field landing (`perf.short_ldg_sl`) | 61 KIAS at 50 ft, flaps 30, idle, max brakes | ±10 % / ±15 % |
-| 15 | dynamic modes | pitch pulse: q back < 10 % in 2 s; phugoid period vs π√2·V/g ±30 %, damped or neutral; dutch roll ratio/cycle < 0.7; roll mode τ < 1 s | as stated |
+| 15 | dynamic modes | pitch pulse: q back < 10 % in 2 s; phugoid period vs π√2·V/g ±30 %, damped or neutral (the envelope, every half-cycle); dutch roll ratio/cycle < 0.7; roll mode τ < 1 s; spiral: time to double (or half) from a small bank, hands off, measured (review R5; no published number: F10 writes its bound and the reason in a decision) | as stated |
 | 16 | static margin and trim range | numeric Cmα at fwd/aft CG: neutral point aft of `cg.aft_in` by ≥ 3 % MAC; hands-off trim from 1.2·Vs30 (fwd CG) to Vne (aft CG) inside trim travel | as stated |
 | 17 | derivative signs | finite differences: Cmα<0, Cmq<0, Cnβ>0, Clβ<0, Clp<0, Cnr<0, Cnδa adverse | signs |
 | 18 | standard-rate turn (`turn.standard_rate_dps`) at 90 KIAS | pilot, coordinated, 360° | bank = atan(ωV/g) ±1°, n = 1/cosφ ±0.02, ball < 0.1, alt ±50 ft |

@@ -218,7 +218,20 @@ test("a misuse or a failure leaves the fdm exactly as it was, the target's load 
   assert.deepEqual(f.events(), []);
 });
 
-test("60 s hands off from a trim stays there; after a pitch pulse it comes back (short period in 2 s, a damped phugoid)", () => {
+// the extremes of x(t) between its sign changes, after t0: { done, running } (running: the half-cycle still going at the
+// end, its extreme so far; a growing motion shows there first)
+function halfCycles(samples, t0) {
+  const done = [];
+  let cur = null;
+  for (const [t, x] of samples) {
+    if (t < t0 || x === 0) continue;
+    const sg = Math.sign(x);
+    if (!cur || sg !== cur.sg) { if (cur) done.push(cur); cur = { sg, t, x }; } else if (Math.abs(x) > Math.abs(cur.x)) { cur.t = t; cur.x = x; }
+  }
+  return { done, running: cur };
+}
+
+test("60 s hands off from a trim stays there; after a pitch pulse it comes back (short period in 2 s, a damped phugoid)", (tt) => {
   for (const tg of [{ kias: 90, alt_ft: 4000 }, { kias: 65, alt_ft: 3000, flaps_deg: 30 }, { kias: 95, alt_ft: 4000, bank_deg: 20 }, { kias: 74, alt_ft: 3000, power: { throttle: 1, mixture: 1 } }]) {
     const f = mk();
     const r = trim(P, f, { ...tg, ...AWAY });
@@ -242,6 +255,7 @@ test("60 s hands off from a trim stays there; after a pitch pulse it comes back 
   const r = trim(P, f, { kias: 90, alt_ft: 4000, ...AWAY });
   const e0 = f.env();
   let qMax = 0, q2 = 0, dAlt = 0, dV = 0;
+  const sv = [];
   for (let i = 0; i < 90 * 120; i++) {
     const t = f.t;
     f.step(H, { ctl: { ...r.ctl, elevator: t < 1 ? 0.1 : 0 }, eng: r.eng });
@@ -250,11 +264,43 @@ test("60 s hands off from a trim stays there; after a pitch pulse it comes back 
     if (f.t > 2.95 && f.t < 3.05) q2 = Math.max(q2, Math.abs(q));
     dAlt = Math.max(dAlt, Math.abs(e.msl_ft - e0.msl_ft));
     dV = Math.max(dV, Math.abs(e.kcas - e0.kcas));
+    sv.push([f.t, e.kcas - e0.kcas]);
   }
   assert.ok(q2 < 0.1 * qMax, `the pitch rate 2 s after the pulse: ${q2} of ${qMax}`);
   assert.ok(dAlt < 100 && dV < 8, `the phugoid: ${dAlt} ft, ${dV} kt`);
-  const e = f.env();
-  assert.ok(Math.abs(e.kcas - e0.kcas) < 0.6 * dV && Math.abs(e.msl_ft - e0.msl_ft) < 0.6 * dAlt, "damped after 90 s");
+  // the phugoid's envelope (review R5: one sample at 90 s can pass at a lucky phase): every speed half-cycle within the 90 s
+  // is smaller than the one before, and the last full cycle is less than 0.6 of the first. Past about 95 s the spiral mode
+  // (next test) takes over the hands-off aircraft, so the window ends at 90 s.
+  const { done: hc, running } = halfCycles(sv, 2);
+  assert.ok(hc.length >= 6, `${hc.length} half-cycles in 90 s`);
+  const all = [...hc, running];
+  for (let k = 1; k < all.length; k++) assert.ok(Math.abs(all[k].x) < Math.abs(all[k - 1].x), `half-cycle ${k}: ${all[k].x} after ${all[k - 1].x}`);
+  const last = hc.length - 1 - ((hc.length - 1) % 2);
+  assert.ok(Math.abs(hc[last].x) < 0.6 * Math.abs(hc[0].x), `${hc[last].x} of ${hc[0].x}`);
+  const period = (2 * (hc[last].t - hc[0].t)) / last, ratio = Math.pow(Math.abs(hc[last].x / hc[0].x), 2 / last);
+  const V = trim(P, mk(), { kias: 90, alt_ft: 4000, ...AWAY }).ktas * KT;
+  tt.diagnostic(`phugoid: period ${period.toFixed(1)} s (π√2·V/g = ${((Math.PI * Math.SQRT2 * V) / G0).toFixed(1)} s), amplitude ratio per cycle ${ratio.toFixed(2)}, speed half-cycles ${JSON.stringify(hc.map((h) => [+h.t.toFixed(1), +h.x.toFixed(2)]))}`);
+});
+
+test("the spiral mode, hands off after a small aileron pulse: measured and printed (review R5; F10 sets its bound)", (tt) => {
+  const f = mk();
+  const r = trim(P, f, { kias: 90, alt_ft: 4000, ...AWAY });
+  const roll = [];
+  for (let i = 0; i < 80 * 120; i++) {
+    const t = f.t;
+    f.step(H, { ctl: { ...r.ctl, aileron: r.ctl.aileron + (t < 1 ? 0.02 : 0) }, eng: r.eng });
+    if (i % 120 === 119) roll.push([f.t, f.env().roll_deg]);
+  }
+  // after the roll mode and the dutch roll have died out (20 s) the bank follows one exponential: a least-squares line
+  // through ln|φ| from 20 to 80 s; its slope gives the time to double (divergent) or to half (convergent)
+  const pts = roll.filter(([t]) => t >= 20).map(([t, p]) => [t, Math.log(Math.abs(p))]);
+  const n = pts.length, mt = pts.reduce((a, p) => a + p[0], 0) / n, ml = pts.reduce((a, p) => a + p[1], 0) / n;
+  const k = pts.reduce((a, p) => a + (p[0] - mt) * (p[1] - ml), 0) / pts.reduce((a, p) => a + (p[0] - mt) ** 2, 0);
+  const resid = Math.max(...pts.map(([t, l]) => Math.abs(l - (ml + k * (t - mt)))));
+  assert.ok(resid < 0.15, `one mode: ln|φ| within ${resid} of a line`);
+  assert.ok(roll.every(([, p]) => p > 0), "the bank keeps its side");
+  const t2 = Math.LN2 / Math.abs(k);
+  tt.diagnostic(`spiral: ${k > 0 ? "divergent, time to double" : "convergent, time to half"} ${t2.toFixed(1)} s; bank ${[20, 40, 60, 80].map((s) => roll.find(([t]) => t >= s - 1e-6)[1].toFixed(2)).join(" → ")}° at 20/40/60/80 s`);
 });
 
 test("the pilot holds a new heading and speed, and lands on runway 27 with the flare law", (t) => {

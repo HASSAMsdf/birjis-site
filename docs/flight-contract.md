@@ -1377,8 +1377,16 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
     √(1 + (Vψ̇/g)²) g). Elevator mode. Same bits twice.
   - Failures restore the fdm.
   - 60 s hands off stays within 10 ft and 0.5 kt (level, flaps 30, a 20° turn, a full-throttle climb).
-  - A 1 s pitch pulse: the pitch rate is down to a tenth in 2 s; the phugoid stays within 100 ft and 8 kt and is smaller
-    after 90 s.
+  - 60 s hands off start from an exact equilibrium: they check that the trim is steady, not that the aircraft is stable.
+  - A 1 s pitch pulse: the pitch rate is down to a tenth in 2 s; the phugoid stays within 100 ft and 8 kt, and its envelope
+    shrinks: every speed half-cycle up to 90 s (the one still running at the end included) is smaller than the one before,
+    and the last full cycle is under 0.6 of the first (review R5: one sample at 90 s passed at a lucky phase). Printed:
+    period 24.9 s (π√2·V/g = 21.5 s), amplitude ratio 0.70 per cycle.
+  - The spiral mode (review R5): a 0.02 aileron pulse for 1 s at the 90 KIAS trim, then hands off; a least-squares line
+    through ln|φ| from 20 to 80 s (one mode: within 0.15 of the line) gives the time to double. This model: **divergent,
+    22.8 s** (bank 2.6 → 4.7 → 8.7 → 15.8° at 20/40/60/80 s). Printed only; F10 sets a bound (plan test 15). It is why the
+    pulse window ends at 90 s: after about 95 s the speed change of the phugoid has excited the spiral, and the hands-off
+    aircraft ends in a spiral dive (bank −47° and −995 ft after 280 s).
 
 
 ### The test pilot `tests/sim/lib/pilot.mjs` (ق94; a test helper, not a sim module)
