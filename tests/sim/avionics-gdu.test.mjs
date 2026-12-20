@@ -1066,6 +1066,29 @@ test("transponder: GND goes to ALT after lift-off and back after landing; IDENT 
   assert.equal(g.out.pfd.softkeys[skIndex(g, "pfd", "ON")].enabled, false);
 });
 
+test("transponder powered in the air (avionics on or its breaker reset in flight): GND goes to ALT and replies", () => {
+  const g = mk(PARKED);
+  assert.equal(g.out.xpdr.mode, "GND");
+  S(g, 0.1, FLIGHT, { ...PWR, xpdr: false });   // lifts off with the transponder unpowered: it cannot see the lift-off
+  S(g, 2, FLIGHT, { ...PWR, xpdr: false });
+  assert.equal(g.out.xpdr.mode, "OFF");
+  S(g, 0.1, FLIGHT);
+  assert.equal(g.out.xpdr.mode, "ALT", "its first powered step in the air counts as a lift-off");
+  assert.equal(g.out.xpdr.reply, true);
+  reach(g, "pfd", "XPDR"); pressLabel(g, "pfd", "GND");
+  S(g, 2, FLIGHT);
+  assert.equal(g.out.xpdr.mode, "GND", "GND chosen by the pilot in the air stays (no lift-off while powered)");
+  S(g, 0.5, FLIGHT, { ...PWR, xpdr: false }); S(g, 0.1, FLIGHT);
+  assert.equal(g.out.xpdr.mode, "ALT", "a breaker reset in the air: ALT again");
+  S(g, 0.5, PARKED, { ...PWR, xpdr: false }); S(g, 0.1, PARKED);
+  assert.equal(g.out.xpdr.mode, "ALT", "powered again on the ground after a landing it did not see: no automatic change");
+  S(g, 0.1, FLIGHT); S(g, 0.1, PARKED);
+  assert.equal(g.out.xpdr.mode, "GND", "a landing seen while powered: GND");
+  // an air start of the whole aircraft (start "air"): ALT from the first step
+  const a = mk(FLIGHT, { start: "air" });
+  assert.equal(a.out.xpdr.mode, "ALT");
+});
+
 test("ILS capture moves the CDI from GPS to LOC1 with the final course (IM 4-44)", () => {
   const g = mk(FLIGHT);
   withPlan(g, FLIGHT, ["XNKL", "XSDR"]);

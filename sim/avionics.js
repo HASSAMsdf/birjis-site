@@ -220,7 +220,7 @@ export function createGdu(P, opts = {}) {
     usr: [], usrN: 0, catalog: [], recent: [],
     flight: { air: null, dep_t: null, flight_s: 0, odo_nm: 0, trip_nm: 0 },
     last: { pos: null, alt: null, gs: 0, trk: 0, hdg: 0, onGround: true, vs: 0, t: 0, oat: null, radio: null },
-    prev: { alt: null, marker: null, tis: null, onGround: null, rpmRed: false, oilHot: false },
+    prev: { alt: null, marker: null, tis: null, onGround: null, rpmRed: false, oilHot: false, xpdrPw: false },
     boxes: { hdg: 0, crs: 0 },
     reqN: 0,
     pend: { sounds: [], req: [] },
@@ -1917,11 +1917,16 @@ export function createGdu(P, opts = {}) {
     const X = S.xpdr;
     if (X.ident_s > 0) X.ident_s = Math.max(0, X.ident_s - h);
     if (X.fms) { X.fms.idle += h; if (X.fms.idle >= XPDR_COMMIT_S) { X.code = X.fms.digits.join(""); X.fms = null; } }
-    // automatic GND <-> ALT (confirmed:false); the first step of a unit started in the air counts as a lift-off
-    if (pw("xpdr") && typeof L.onGround === "boolean" && L.onGround !== S.prev.onGround) {
-      if (!L.onGround && X.mode === "GND") X.mode = "ALT";
-      else if (L.onGround && S.prev.onGround === false && X.mode === "ALT") X.mode = "GND";
+    // automatic GND <-> ALT (confirmed:false). The first powered step of a transponder in the air counts as a
+    // lift-off (an air start, or the avionics switched on or the breaker reset in flight): S.prev.onGround moves on
+    // while the unit has no power, so the unit compares against its own last powered step (S.prev.xpdrPw).
+    const xpOn = pw("xpdr");
+    if (xpOn && typeof L.onGround === "boolean") {
+      const woke = !S.prev.xpdrPw;
+      if (!L.onGround && X.mode === "GND" && (woke || S.prev.onGround !== false)) X.mode = "ALT";
+      else if (!woke && L.onGround && S.prev.onGround === false && X.mode === "ALT") X.mode = "GND";
     }
+    S.prev.xpdrPw = xpOn;
     // ---- flight statistics (utility page) ----
     const F = S.flight;
     if (S.prev.onGround === true && L.onGround === false) { F.air = true; if (F.dep_t == null) F.dep_t = L.t; }
