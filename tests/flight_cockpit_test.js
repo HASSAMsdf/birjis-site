@@ -626,6 +626,38 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const back = await f(() => window.__flight.view().nav.gi275.unit);
       ok(back === 'IN', `GI 275 back to inches (${back})`);
     }
+    // ---- review of B3+B4, seen in the page (2023+): the traffic map's joystick steps its ring pairs and the PFD flight plan's
+    // first small-knob click opens an entry, both visible on the display canvases (a hash of the pixels of the area)
+    {
+      const f = (fn, a) => pd.evaluate(fn, a);
+      const hash = (n, x0, y0, x1, y1) => f(([n, x0, y0, x1, y1]) => { const d = window.__flight.displays[n].getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data; let h = 0; for (let i = 0; i < d.length; i++) h = (Math.imul(h, 31) + d[i]) >>> 0; return h; }, [n, x0, y0, x1, y1]);
+      const shot = (n, file) => f((n) => window.__flight.displays[n].toDataURL('image/png'), n).then((u) => fs.writeFileSync(path.join(SHOTS, file), Buffer.from(u.split(',')[1], 'base64')));
+      const av = () => f(() => window.__flight.sys.out.av);
+      await f(() => { for (const id of ['master_bat', 'avn_bus1', 'avn_bus2']) window.__flight.set(id, 'ON'); });
+      await pd.waitForFunction(() => { const a = window.__flight.sys.out.av; return a && a.mfd.phase !== 'boot' && a.pfd.phase !== 'boot' && a.mfd.phase !== 'off'; }, null, { timeout: 15000 });
+      if ((await av()).mfd.phase === 'powerup') { await f(() => window.__flight.press('mfd_ent')); }
+      await pd.waitForFunction(() => window.__flight.sys.out.av.mfd.page.id === 'nav_map', null, { timeout: 5000 });
+      await f(() => window.__flight.turn('mfd_fms_inner', 1)); await pd.waitForTimeout(500);
+      const a0 = await av(), t0 = await hash('mfd', 235, 84, 1024, 736);
+      await f(() => window.__flight.turn('mfd_joystick', 1)); await pd.waitForTimeout(500);
+      const a1 = await av(), t1 = await hash('mfd', 235, 84, 1024, 736);
+      await shot('mfd', 'review-b4-traffic-rings.png');
+      ok(a0.mfd.page.id === 'traffic_map' && JSON.stringify(a0.mfd.page.traffic.rings_nm) === '[2,6]' && JSON.stringify(a1.mfd.page.traffic.rings_nm) === '[6,12]' && t1 !== t0 && a1.mfd.map.range_nm === a0.mfd.map.range_nm,
+        `traffic map: the joystick steps the rings ${JSON.stringify(a0.mfd.page.traffic.rings_nm)} → ${JSON.stringify(a1.mfd.page.traffic.rings_nm)} and the page is redrawn (${t0} → ${t1}); the navigation map's range stays ${a1.mfd.map.range_nm}`);
+      await f(() => { window.__flight.turn('mfd_joystick', -1); window.__flight.turn('mfd_fms_inner', -1); });
+      // the PFD flight plan window, empty plan: the first small-knob click (CRG p36)
+      await f(() => window.__flight.press('fpl')); await pd.waitForTimeout(500);
+      const w0 = (await av()).pfd.window, h0 = await hash('pfd', 770, 512, 1020, 696);
+      await f(() => window.__flight.turn('fms_inner', 1)); await pd.waitForTimeout(500);
+      const w1 = (await av()).pfd.window, h1 = await hash('pfd', 770, 512, 1020, 696);
+      await shot('pfd', 'review-b3-fpl-entry.png');
+      ok(w0 && w0.kind === 'fpl' && !w0.legs.length && !w0.ins && w1.ins && w1.ins.stage === 'ident' && h1 !== h0,
+        `PFD flight plan, empty plan: the first small-knob click opens a blank entry and the window is redrawn (${h0} → ${h1})`);
+      await f(() => { window.__flight.press('clr'); window.__flight.press('fpl'); }); await pd.waitForTimeout(200);
+      const w2 = (await av()).pfd.window;
+      ok(!w2, `the flight plan window closes (${JSON.stringify(w2 && w2.kind)})`);
+      await f(() => { for (const id of ['avn_bus1', 'avn_bus2', 'master_bat']) window.__flight.set(id, 'OFF'); }); await pd.waitForTimeout(300);
+    }
     // 2017-2022 on the ramp, the engine stopped: the GYRO flag shows (vacuum 0)
     await pd.selectOption('.fl-bar [data-var]', '2017-2022'); await pd.waitForTimeout(200);
     const fl = await pd.evaluate(() => { const v = window.__flight.view(); return { flag: v.sb.aiFlag, vac: v.vac_inhg, at: window.__flight.P.v('sys.gyro_flag_vac_inhg') }; });
