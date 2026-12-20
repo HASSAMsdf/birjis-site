@@ -637,6 +637,7 @@ window.__flight = {
   rects() { return need().rects(); },
   focus(ids) { const S = need(); const ok = S.rig.focus(Array.isArray(ids) ? ids : [ids]); S.relayoutHits(); return ok; },
   mode(name) { const S = need(); S.modes.set(name); return S.modes.name; },
+  card(id) { const S = need(); S.ui.card(id, S.sys); return S.ui.cardId; },   // an element's card, as a tap opens it (step B6-A: the MFD's checklist panel)
   variant(v) { const S = need(); S.setVariant(v); return variant; },
   render() { return need().render(); },
   // the view snapshot handed to the displays this frame (docs/flight-contract.md «The view snapshot»), and the parked environment

@@ -47,6 +47,10 @@ const MODES_STUB = {
   checklist: ['master_bat', 'fuel_selector', 'parking_brake'].map((id, i) => ({ panels: ['nxi', 'classic'], hotspots: { nxi: HS(id), classic: HS(id) }, phase_ar: 'مرحلة تجريبية', step_ar: `خطوة تجريبية ${i + 1}`, step_en: `Placeholder step ${i + 1}` })),
   sim_intro_ar: 'نص تجريبي للمحاكاة', sim_realign_ar: 'نص تجريبي', fail_intro_ar: 'نص تجريبي للأعطال',
   failures: { alt_static: { effect_ar: 'أثر تجريبي' }, vac: { effect_ar: 'أثر تجريبي' }, backup: { effect_ar: 'أثر تجريبي' } }, facts_used: [],
+  // the MFD checklists (step B6-A): placeholder lines for the public ids of data/checklists.json
+  mfd_checklists: (() => { const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/checklists.json'), 'utf8')), m = { chk_poh_en: 'Placeholder notice', chk_poh_ar: 'تنبيه تجريبي', groups: {}, lists: {}, lines: {} };
+    for (const g of st.groups) { m.groups[g.id] = { chk_grp_en: g.id, chk_grp_ar: 'مجموعة تجريبية' }; for (const l of g.lists) { m.lists[l.id] = { chk_list_en: l.id.replace(/_/g, ' '), chk_list_ar: `قائمة تجريبية ${l.id}` }; for (const it of l.items) m.lines[it.id] = { chk_line_en: it.id.replace(/_/g, ' '), chk_line_ar: 'بند تجريبي', chk_act_en: 'check', chk_act_ar: 'افحص' }; } }
+    return m; })(),
 };
 const SIZES = [{ w: 360, h: 800, touch: true }, { w: 390, h: 844, touch: true }, { w: 844, h: 390, touch: true }, { w: 1280, h: 800, touch: false }];
 const DESK = SIZES.find((o) => !o.touch);
@@ -62,6 +66,21 @@ const kindOf = (c) => {   // the rule of ui.js sheetKind
   return 'display';
 };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// step B6-A: the displays powered up on the navigation map, and the Latin words drawn on the MFD canvas (a spy on fillText; the
+// displays redrawn at once): { f, words(), K(), key }, key = the MFD softkey labelled CHKLIST
+async function mfdChk(pg) {
+  const f = (fn, a) => pg.evaluate(fn, a);
+  await f(() => { const p = CanvasRenderingContext2D.prototype, ft = p.fillText; window.__mfdTxt = new Set();
+    p.fillText = function (s, ...a) { if (this.canvas === window.__flight.displays.mfd) window.__mfdTxt.add(String(s)); return ft.call(this, s, ...a); };
+    window.__flight.set('display_backup', 'OFF');   // no reversion (the failures mode may have left DISPLAY BACKUP in)
+    for (const id of ['master_bat', 'master_alt', 'avn_bus1', 'avn_bus2']) window.__flight.set(id, 'ON'); });
+  await pg.waitForFunction(() => { const a = window.__flight.sys.out.av; return a && a.mfd.phase !== 'boot' && a.mfd.phase !== 'off'; }, null, { timeout: 15000 });
+  if ((await f(() => window.__flight.sys.out.av.mfd.phase)) === 'powerup') await f(() => window.__flight.press('mfd_ent'));
+  await pg.waitForFunction(() => window.__flight.sys.out.av.mfd.page.id === 'nav_map', null, { timeout: 5000 });
+  const words = async () => { await f(() => { window.__mfdTxt.clear(); window.__flight.displays.invalidate(); }); await pg.waitForFunction(() => window.__mfdTxt.size > 5, null, { timeout: 8000 }); await pg.waitForTimeout(100); return f(() => [...window.__mfdTxt]); };
+  const key = await f(() => `mfd_softkey_${window.__flight.sys.out.av.mfd.softkeys.findIndex((k) => k.label === 'CHKLIST') + 1}`);
+  return { f, words, key, K: () => f(() => window.__flight.sys.out.av.mfd.chklist), page: () => f(() => window.__flight.sys.out.av.mfd.page.id) };
+}
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -844,6 +863,20 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const res = {};
     for (const m of ['explore', 'quiz', 'check', 'sim', 'fail']) { await pv.click(`.fl-mtabs [data-m="${m}"]`); await pv.waitForTimeout(100); res[m] = await pv.evaluate(() => ({ locked: !!document.querySelector('.fl-modebox .locked'), buy: (document.querySelector('.fl-modebox .locked a') || {}).getAttribute?.('href') || '' })); }
     ok(!res.explore.locked && ['quiz', 'check', 'sim', 'fail'].every((m) => res[m].locked && res[m].buy === '/account/?buy=1'), `visitor: explore free, the four others locked with the subscribe link ${JSON.stringify(res)}`);
+    // the MFD checklists without a file (a visitor): CHKLIST dim and dead, the page (large FMS knob) says NO CHECKLIST FILE, the card says why
+    {
+      const m = await mfdChk(pv);
+      const k0 = await m.f((id) => window.__flight.sys.out.av.mfd.softkeys[+id.split('_')[2] - 1], m.key);
+      await m.f((id) => window.__flight.press(id), m.key);
+      const p0 = await m.page();
+      await m.f(() => window.__flight.turn('mfd_fms_outer', 4));
+      const w = await m.words(), K = await m.K();
+      await m.f((id) => window.__flight.card(id), m.key);
+      const x = await pv.evaluate(() => (document.querySelector('.fl-card [data-extra]') || {}).textContent || '');
+      ok(k0.label === 'CHKLIST' && !k0.enabled && p0 === 'nav_map' && (await m.page()) === 'checklist' && !K.available && w.includes('NO CHECKLIST FILE') && /للمشتركين/.test(x) && x.includes('NO CHECKLIST FILE'),
+        `visitor MFD checklists: CHKLIST dim (${k0.enabled}) and dead (${p0}), the page says NO CHECKLIST FILE (${w.filter((t) => /CHECKLIST/.test(t)).join(' | ')}), the card: «${x.slice(0, 60)}…»`);
+      await m.f(() => { window.__flight.press('mfd_softkey_10'); for (const id of ['avn_bus1', 'avn_bus2', 'master_alt', 'master_bat']) window.__flight.set(id, 'OFF'); });
+    }
     ok(pv._ck === 0, 'visitor: the subscriber texts are never asked for');
     ok(!pv._errs.length, `visitor modes: no console or page error ${pv._errs.slice(0, 3).join(' | ')}`);
     await pv.context().close();
@@ -921,6 +954,31 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const held = await sw(pp, 'elec.stby'); await pp.mouse.up(); await pp.waitForTimeout(100);
       const rel = await sw(pp, 'elec.stby');
       ok(held === 'TEST' && rel === 'OFF', `sheet hold: STBY BATT TEST while held, OFF when let go (${held} -> ${rel})`);
+    }
+    // the MFD checklists as a subscriber (stub lines): CHKLIST opens the page, ENT checks an item, a list is finished; the card's Arabic panel
+    {
+      await closeAll(pp);
+      const m = await mfdChk(pp);
+      await pp.waitForFunction(() => window.__flight.sys.out.av.mfd.chklist.available, null, { timeout: 10000 });
+      await m.f((id) => window.__flight.press(id), m.key);
+      const p1 = await m.page();
+      for (let i = 0; i < 2; i++) await m.f(() => window.__flight.press('mfd_ent'));   // GROUP -> CHECKLIST -> the items
+      await m.f(() => window.__flight.press('mfd_ent'));
+      const K1 = await m.K(), w1 = await m.words();
+      await m.f((id) => window.__flight.card(id), 'mfd_ent'); await pp.waitForTimeout(100);
+      const x1 = await pp.evaluate(() => { const e = document.querySelector('.fl-card [data-extra]'); return e ? { t: e.textContent, done: e.querySelectorAll('li[data-done]').length, cur: !!e.querySelector('li[aria-current]') } : null; });
+      ok(p1 === 'checklist' && K1.ids.list === 'preflight_cabin' && K1.items[0].checked && K1.item === 1 && w1.includes('PREFLIGHT CABIN') && w1.includes('*CHECKLIST NOT FINISHED*')
+        && x1 && x1.done === 1 && x1.cur && x1.t.includes('قائمة تجريبية preflight_cabin') && x1.t.includes('تنبيه تجريبي'),
+        `subscriber MFD checklists: CHKLIST opens the page, ENT checks the first item (${JSON.stringify(K1.items.slice(0, 2).map((i) => i.checked))}), drawn ${w1.filter((t) => /CHECKLIST|CABIN/.test(t)).join(' | ')}; the card's panel ${JSON.stringify(x1 && { done: x1.done, cur: x1.cur })}`);
+      for (let i = 0; i < 30 && !(await m.K()).finished; i++) await m.f(() => window.__flight.press('mfd_ent'));
+      const K2 = await m.K(), w2 = await m.words();
+      await m.f(() => window.__flight.press('mfd_ent'));
+      const K3 = await m.K(); await m.f(() => window.__flight.press('mfd_ent'));
+      const K4 = await m.K();
+      ok(K2.finished && w2.includes('*Checklist Finished*') && w2.includes('GO TO NEXT CHECKLIST?') && K3.goNext && K4.ids.list === 'before_start' && !K4.finished,
+        `subscriber MFD checklists: the list finished (*Checklist Finished*: ${w2.includes('*Checklist Finished*')}), ENT to GO TO NEXT CHECKLIST? (${K3.goNext}) and on to ${K4.ids.list}`);
+      await closeAll(pp);
+      await m.f(() => { window.__flight.press('mfd_softkey_10'); for (const id of ['avn_bus1', 'avn_bus2', 'master_alt', 'master_bat']) window.__flight.set(id, 'OFF'); });
     }
     ok(!pp._errs.length, `subscriber modes: no console or page error ${pp._errs.slice(0, 3).join(' | ')}`);
     await pp.context().close();
