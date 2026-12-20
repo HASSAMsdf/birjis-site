@@ -10,6 +10,8 @@ import { createSystems } from "../../sim/systems.js";
 import { createEngine } from "../../sim/engine.js";
 import { createFdm } from "../../sim/fdm.js";
 import { trim } from "../../sim/trim.js";
+import { createNav } from "../../sim/nav.js";
+import { createGround } from "../../sim/ground.js";
 import { KT, RHO0, FT, air } from "../../sim/atmosphere.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -25,6 +27,21 @@ const make = (o = {}) => createSystems(P, { controls: C, variant: "2017-2022", s
 const run = (s, sec, env) => { for (let i = 0; i < Math.round(sec / H); i++) s.step(H, env); return s.out; };
 // the sea-level points of the IM are below every place in the world (lowest terrain 540 ft): a ground far down
 const DEEP = { at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 };
+const GROUND = createGround(W, createNav(W));
+const XSDR = W.airports.find((a) => a.ident === "XSDR");
+const ELEV = XSDR.elev_ft * FT;
+const RAMP = { x_m: XSDR.parking[0].pos[0], z_m: XSDR.parking[0].pos[1], hdg_deg: XSDR.parking[0].hdg, onGround: true };
+// the loop of the page (F13) in small: the fdm steps with the systems' engine, the systems with the fdm's env
+const loop = (s, f, sec, ctl = {}, until = null) => {
+  const ev = [];
+  for (let i = 0; i < Math.round(sec / H); i++) {
+    f.step(H, { ctl, eng: s.out.eng });
+    ev.push(...f.events());
+    s.step(H, f.env());
+    if (until && until(f, s)) break;
+  }
+  return ev;
+};
 const FIELD = { tas_ms: 0, rho: air(W.airports[0].elev_ft * FT).rho, oat_c: air(W.airports[0].elev_ft * FT).oat_c, onGround: true, alt_ft: W.airports[0].elev_ft };
 
 test("ق98: the knot and the sea-level density are written once (sim/atmosphere.js), not again in the systems, engine, page or judge", () => {
@@ -254,4 +271,91 @@ test("ق97: the ELT's impact switch fires once per crash: a wreck's standing imp
   assert.equal(s.out.elt.transmitting, true);
   s.set("elt", "AUTO");
   assert.equal(s.out.elt.transmitting, false);
+});
+
+test("ق97: a crash stops the engine for good until the reset: a prop strike from the fdm (env.crash_cause), no start, no windmilling; the ELT once", () => {
+  // a drop nose down onto the field: the propeller disk hits first (fdm crash prop_strike)
+  const s = make({ start: "running", env: FIELD });
+  const f = createFdm(P, { ground: GROUND, world: W, state: { x_m: 300, z_m: 0, msl_m: ELEV + 2.5, hdg_deg: 270, pitch_deg: -40, v_b: [3, 0, 0] } });
+  s.step(H, f.env());
+  s.drainEvents();
+  const rpm0 = s.out.eng.rpm;
+  assert.ok(s.out.eng.running && rpm0 > 500, `running at ${rpm0}`);
+  assert.equal(s.out.crash, null);
+  const fev = loop(s, f, 2, {}, (ff) => !!ff.crashed);
+  assert.deepEqual(f.crashed && [f.crashed.cause, f.crashed.id], ["prop_strike", "prop"], JSON.stringify(fev));
+  const e = f.env();
+  assert.equal(e.crash_cause, "prop_strike", "env.crash_cause is the fdm's crashed.cause");
+  assert.ok(e.impact_g >= P.v("elt.auto_g"), `impact_g ${e.impact_g}`);
+  // the step that saw the crash stopped the engine
+  const o = s.out.eng;
+  assert.deepEqual([o.running, o.rpm, o.thrust_n, o.torque_nm, o.power_hp], [false, 0, 0, 0, 0]);
+  assert.deepEqual(s.out.crash, { cause: "prop_strike" });
+  const ev = s.drainEvents();
+  assert.deepEqual(ev.filter((x) => x.kind === "stop").map((x) => [x.reason, x.cause]), [["crash", "prop_strike"]], "one stop, the crash's");
+  assert.equal(ev.filter((x) => x.kind === "elt" && x.on).length, 1, "the ELT's impact switch");
+  assert.equal(s.out.elt.transmitting, true);
+  // the starter cannot turn it, the wind cannot windmill it, the ELT is not started again by the same wreck
+  s.set("eng.mixture", 1);
+  s.set("eng.mags", "START");
+  loop(s, f, 3);
+  assert.deepEqual([s.out.eng.rpm, s.out.eng.running, s.out.eng.cranking], [0, false, false], "no cranking");
+  s.release("eng.mags");
+  run(s, 2, { ...f.env(), tas_ms: 40 });
+  assert.deepEqual([s.out.eng.rpm, s.out.eng.thrust_n], [0, ENGINE.propThrust(0, 40, f.env().rho)], "no windmilling: a stopped propeller's drag only");
+  s.set("elt", "RESET"); s.release("elt");
+  loop(s, f, 1);
+  assert.equal(s.out.elt.transmitting, false, "the same wreck: no second start");
+  assert.deepEqual(s.drainEvents().filter((x) => x.kind === "stop" || x.kind === "start" || x.kind === "elt"), [], "no more starts or stops");
+  // the state round-trips with the crash
+  const t = make();
+  t.restore(s.serialize());
+  assert.deepEqual([t.out.crash, t.out.eng.rpm], [{ cause: "prop_strike" }, 0]);
+  t.step(H, f.env());
+  assert.deepEqual([t.out.crash, t.out.eng.rpm, t.out.eng.running], [{ cause: "prop_strike" }, 0, false]);
+  // the reset: a new pose clears the fdm's crash; the engine starts again (warm, mixture RICH)
+  f.setState(RAMP);
+  assert.equal(f.env().crash_cause, null);
+  loop(s, f, 0.5);
+  assert.equal(s.out.crash, null, "the crash ends with the env's");
+  s.set("eng.mags", "START");
+  loop(s, f, 4, {}, (ff, ss) => ss.out.eng.running);
+  s.release("eng.mags");
+  loop(s, f, 2);
+  assert.equal(s.out.eng.running, true, "after the reset it starts");
+  assert.ok(s.out.eng.thrust_n > 0);
+});
+
+test("ق97: a terrain or a structural crash stops the engine too (every crash ends the flight); a crash without a cause still does", () => {
+  const cases = [
+    ["terrain", { x_m: 300, z_m: 0, msl_m: ELEV + 4, hdg_deg: 270, pitch_deg: -15, v_b: [40, 0, 0] }, {}],
+    ["structural", { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, v_b: [75, 0, 2] }, { elevator: 1 }],
+  ];
+  for (const [cause, state, ctl] of cases) {
+    const s = make({ start: "air" });
+    const f = createFdm(P, { ground: GROUND, world: W, state });
+    s.step(H, f.env());
+    s.drainEvents();
+    assert.ok(s.out.eng.running, cause);
+    loop(s, f, 4, ctl, (ff) => !!ff.crashed);
+    assert.equal(f.crashed && f.crashed.cause, cause);
+    assert.deepEqual([s.out.eng.running, s.out.eng.rpm, s.out.crash], [false, 0, { cause }], cause);
+    assert.deepEqual(s.drainEvents().filter((x) => x.kind === "stop").map((x) => x.cause), [cause]);
+    loop(s, f, 1);
+    assert.equal(s.out.eng.rpm, 0, `${cause}: it stays stopped`);
+  }
+  // an env with only the boolean (an fdm before env.crash_cause) still stops it; the cause is then "crash"
+  const s = make({ start: "air" });
+  const env = { tas_ms: 0, rho: RHO0, onGround: true, crashed: true, impact_g: 30 };
+  run(s, 0.5, env);
+  assert.deepEqual([s.out.eng.rpm, s.out.crash], [0, { cause: "crash" }]);
+  // a crash that came while the engine was stopped: no stop event, and it cannot be started
+  const c = make({ env: FIELD });
+  c.set("elec.bat", "ON");
+  run(c, 0.2, { ...FIELD, crashed: true, crash_cause: "terrain" });
+  c.drainEvents();
+  c.set("eng.mixture", 1); c.set("eng.mags", "START");
+  run(c, 3, { ...FIELD, crashed: true, crash_cause: "terrain" });
+  assert.deepEqual([c.out.eng.rpm, c.out.eng.running], [0, false]);
+  assert.deepEqual(c.drainEvents().filter((x) => x.kind === "stop" || x.kind === "start"), []);
 });

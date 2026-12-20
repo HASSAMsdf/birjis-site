@@ -397,7 +397,8 @@ test("env feeds the systems, sens feeds the air data; env's heights and pressure
   run(f, 2, { ctl: { park: true } });
   const e = f.env();
   for (const k of ["t", "x_m", "z_m", "msl_ft", "agl_ft", "alt_ft", "palt_ft", "tas_ms", "tas_kt", "gs_kt", "vs_fpm", "kcas", "hdg_deg", "trk_deg",
-    "pitch_deg", "roll_deg", "rho", "oat_c", "onGround", "wind_dir", "wind_kt", "g_load", "impact_g", "crashed"]) assert.ok(k in e, k);
+    "pitch_deg", "roll_deg", "rho", "oat_c", "onGround", "wind_dir", "wind_kt", "g_load", "impact_g", "crashed", "crash_cause"]) assert.ok(k in e, k);
+  assert.equal(e.crash_cause, null, "no crash: no cause (ق97)");
   assert.equal("ias_kt" in e, false, "the indicated airspeed comes from the air data (ق90)");
   // 10 hPa below standard: the pressure altitude is about 270 ft above the true height
   near(e.alt_ft - e.msl_ft, 10 * 27.3, 15, "alt_ft − msl_ft at QNH 1003");

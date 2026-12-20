@@ -366,7 +366,7 @@ export function createFdm(P, opts = {}) {
       tas_ms: s.tas, tas_kt: s.tas / KT, gs_kt: s.gs / KT, vs_fpm: -s.v_ned[2] / FPM, kcas: s.kcas,
       hdg_deg: s.psi * RAD, trk_deg: s.trk, pitch_deg: s.theta * RAD, roll_deg: s.phi * RAD,
       rho: a.rho, oat_c: a.oat_c, onGround: s.wow, wind_dir: wm.dir_deg, wind_kt: wm.kt,
-      g_load: s.nz, impact_g: S.impact_g, crashed: !!S.crashed,
+      g_load: s.nz, impact_g: S.impact_g, crashed: !!S.crashed, crash_cause: S.crashed ? S.crashed.cause : null,
     };
   }
   function detail() {

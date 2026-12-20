@@ -69,6 +69,10 @@
 // - The flight model's side (step F9, decision ق96): out.eng.thrust_n / torque_nm = the propeller (sim/engine.js) at this step's
 //   RPM and the env's TAS and density, for the fdm. Autotrim: env.ap_trim (-1..1, + nose up, the autopilot's trim servo) moves
 //   ctl.trim at sys.met_trim_rate per unit while the AP is engaged and its trim motor works (autotrimHeld); out.autotrim.
+// - A crash (decision ق97): the flight model's crash (env.crashed, env.crash_cause = the fdm's crashed.cause) stops the engine
+//   at once, whatever the cause (a prop strike, terrain, structural, ...), with the event stop { reason: "crash", cause }; while
+//   the crash lasts the engine cannot turn (no start, no windmilling). It lasts until the env has no crash (the fdm's reset:
+//   a setState with a pose). out.crash = null | { cause }.
 
 import { createRng } from "./rng.js";
 import { air, FT, KT, RHO0 } from "./atmosphere.js";   // unit conversions and ISA constants once (ق98)
@@ -262,6 +266,7 @@ export function createSystems(P, opts = {}) {
     flaps: 0, flapsMoving: false, metCmd: 0,
     eltAuto: false,    // the ELT's impact switch has started it (AUTO); RESET clears it
     eltG: false,       // the impact switch is closed (impact_g >= elt.auto_g at the last step): it fires on the edge (ق97)
+    crash: null,       // the cause of the flight model's crash while it lasts (ق97): the engine is stopped and cannot turn
     radio: { com: [kHz(comA), kHz(comS)], nav: [kHz(navA), kHz(navS)] },
     nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: v("sys.crs_default_deg") },
     gi275Menu: { open: false, item: 0 }, gi275Unit: "IN",
@@ -336,6 +341,7 @@ export function createSystems(P, opts = {}) {
     for (const [k, x] of Object.entries(env || {})) {
       if (typeof x === "number" && Number.isFinite(x)) o[k] = x;
       else if (typeof x === "boolean") o[k] = x;
+      else if (k === "crash_cause" && typeof x === "string" && x) o[k] = x;   // the one text of the env (ق97)
     }
     return o;
   }
@@ -553,13 +559,26 @@ export function createSystems(P, opts = {}) {
     const tankOk = sel === "LEFT" ? lUse : sel === "RIGHT" ? rUse : lUse || rUse;
     const supply = S.sw["fuel.shutoff"] === "ON" && tankOk;
     const hobbs0 = S.eng.hobbs_h;
+    // a crash of the flight model (header: decision ق97) stops the engine for as long as it lasts; it starts and ends with
+    // the env, at real steps only (as the ELT's switch)
+    if (dt > 0) {
+      const cause = typeof env.crash_cause === "string" && env.crash_cause ? env.crash_cause : env.crashed === true ? "crash" : null;
+      if (cause && !S.crash && (S.eng.running || S.eng.rpm > 0)) emit("stop", { reason: "crash", cause });
+      S.crash = cause;
+    }
+    if (S.crash) S.eng.running = false;
     const evs = E.step(S.eng, {
       throttle: S.sw["eng.throttle"], mixture: S.sw["eng.mixture"], mags: S.sw["eng.mags"],
-      starter: pw.starter ? clamp(mainV / battNomV, 0, starterVMax) : 0,
+      starter: pw.starter && !S.crash ? clamp(mainV / battNomV, 0, starterVMax) : 0,
       supply, auxPump: pw.fuelPump, lineFuel: S.lineGal > 0, edpFail: F.eng_pump,
-      failEngine: F.engine, roughL: F.mag_left_rough, roughR: F.mag_right_rough,
+      failEngine: F.engine || !!S.crash, roughL: F.mag_left_rough, roughR: F.mag_right_rough,
       tas_ms: env.tas_ms, rho: env.rho, oat_c: env.oat_c, rnd: dt > 0 ? rng.next : null,
     }, dt);
+    if (S.crash) {
+      // the wreck's engine does not turn: a struck propeller, a broken mount (no windmilling in the wind, no cranking)
+      Object.assign(S.eng, { rpm: 0, running: false, cranking: false, power_hp: 0, mapFrac: 1 });
+      S.eng.thrust_n = E.propThrust(0, env.tas_ms, env.rho > 0 ? env.rho : RHO0);
+    }
     for (const e of evs) emit(e.kind, e.reason ? { reason: e.reason } : e.warm !== undefined ? { warm: e.warm } : undefined);
     if (!loadCbIn("hobbs")) S.eng.hobbs_h = hobbs0;                     // the hour meter is fed through WARN
 
@@ -808,6 +827,7 @@ export function createSystems(P, opts = {}) {
     out.alt_static = S.sw["air.alt_static"] === "ON";
     out.ctl = ctlOut();
     out.elt = { transmitting: eltTx(), triggered: !!S.eltAuto };
+    out.crash = S.crash ? { cause: S.crash } : null;   // ق97: the flight model's crash the engine is stopped by
     out.annun = d.annun.slice();
     out.feed = { ...(d.feed || {}) };
     if (av) {
@@ -1242,6 +1262,7 @@ export function createSystems(P, opts = {}) {
     if (!Number.isFinite(S.metCmd)) S.metCmd = 0;
     S.eltAuto = !!S.eltAuto;
     if (typeof S.eltG !== "boolean") S.eltG = Number(S.env && S.env.impact_g) >= eltAutoG;   // a state from before ق97
+    if (typeof S.crash !== "string" || !S.crash) S.crash = null;
     if (!S.gi275Menu || typeof S.gi275Menu !== "object") S.gi275Menu = { open: false, item: 0 };   // a state from before the menu
     if (S.gi275Unit !== "HPA") S.gi275Unit = "IN";
     if (!S.envGiven || typeof S.envGiven !== "object") S.envGiven = pick(S.env);
