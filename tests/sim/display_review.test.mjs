@@ -9,6 +9,10 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
+import { createDisplays } from "../../site/v2/flight/displays.js";
+import { createMfdPainter } from "../../site/v2/flight/mfd_av.js";
+import { avView } from "../../site/v2/flight/pfd_av.js";
+import { num } from "../../site/v2/flight/draw2d.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
@@ -30,6 +34,66 @@ function softKey(s, unit, label, env = PARKED) {
   press(s, unit === "pfd" ? `softkey_${i + 1}` : `mfd_softkey_${i + 1}`, env);
 }
 const pfdKey = (s, label, env) => softKey(s, "pfd", label, env);
+function powered(env = PARKED, o = {}) {
+  const s = make({ env, ...o });
+  for (const id of AVIONICS_ON) s.set(id, "ON");
+  run(s, P.v("av.gdu_boot_s") + 1, env);
+  press(s, "mfd_ent", env); run(s, 0.3, env);
+  return s;
+}
+const turn = (s, id, n, env = PARKED) => { s.turn(id, n); run(s, 0.1, env); };
+
+// ---------------------------------------------------------------------------------------------------- recording canvas
+// every call (method, arguments rounded to 0.1 px, fill and stroke styles at that moment), and every fillText also as
+// { s, x, y, color, align, font } for the place checks
+function recCanvas(w, h) {
+  const ops = [], log = [];
+  const t = {
+    fillStyle: "#000", strokeStyle: "#000", font: "", lineWidth: 1, textAlign: "left", ops, log,
+    measureText(s) { const m = /(\d+)px/.exec(this.font || ""); return { width: String(s).length * (m ? Number(m[1]) : 10) * 0.6 }; },
+    createLinearGradient: () => ({ addColorStop() {} }),
+  };
+  const r1 = (v) => (typeof v === "number" ? Math.round(v * 10) / 10 : typeof v === "object" && v ? "obj" : v);
+  const ctx = new Proxy(t, {
+    get: (o, k) => (k in o ? o[k] : (...a) => {
+      ops.push(`${String(k)}(${a.map(r1).join(",")}) ${o.fillStyle} ${o.strokeStyle} ${o.lineWidth}`);
+      if (k === "fillText") log.push({ s: String(a[0]), x: a[1], y: a[2], color: o.fillStyle, align: o.textAlign, font: o.font });
+    }),
+    set: (o, k, v) => { o[k] = v; return true; },
+  });
+  return { width: w, height: h, getContext: () => ctx, ops, log };
+}
+function viewOf(s, env = PARKED) {
+  const o = s.out, pw = o.pwr || {}, tas = (env.tas_ms || 0) / 0.514444;
+  return {
+    t: o.t, variant: "2017-2022", reversion: !!(o.disp && o.disp.reversion),
+    power: { pfd: !!pw.pfd, mfd: !!pw.mfd, gi275: false, gi275Battery: false, adc: pw.adc !== false, ahrs: pw.ahrs !== false },
+    air: { ias_kt: tas, tas_kt: tas, gs_kt: tas, alt_ft: env.alt_ft, vs_fpm: env.vs_fpm, pitch_deg: env.pitch_deg, roll_deg: env.roll_deg, hdg_deg: env.hdg_deg, trk_deg: env.hdg_deg, slip: 0, turn_dps: 0, aoa: 0, oat_c: env.oat_c },
+    sb: { ias_kt: tas, alt_ft: env.alt_ft, pitch_deg: env.pitch_deg, roll_deg: env.roll_deg },
+    nav: o.nav, ap: o.ap, radio: o.radio, eng: o.eng, fuel: o.fuel, elec: o.elec, eis: o.eis, vac_inhg: o.vac_inhg, annun: o.annun,
+    av: o.av, map: { x_m: env.x_m, z_m: env.z_m, hdg_deg: env.hdg_deg }, units: { altStep: 20 },
+  };
+}
+const D = createDisplays({ P, variant: "2017-2022", world: W, canvas: recCanvas });
+// one whole display drawn now: its calls and its texts
+function draw(s, name, env = PARKED, now = 0, view = null) {
+  const c = D[name];
+  c.ops.length = 0; c.log.length = 0;
+  D.draw(name, view || viewOf(s, env), now);
+  return { ops: c.ops.join("\n"), log: c.log.slice() };
+}
+// the MFD page area alone (no engine strip, no top bar): what mfd_av.js draws of view.av
+const PAINTER = createMfdPainter({ world: W, terrainBands: P.has("av.terrain_bands_ft") ? P.v("av.terrain_bands_ft") : null });
+const PAGE_CANVAS = recCanvas(1024, 768);
+function mfdPage(s, env = PARKED, now = 0) {
+  const v = viewOf(s, env), A = avView(v), hdg = num(v.air.hdg_deg);
+  PAGE_CANVAS.ops.length = 0; PAGE_CANVAS.log.length = 0;
+  const g = PAGE_CANVAS.getContext("2d");
+  Object.assign(g, { fillStyle: "#000", strokeStyle: "#000", lineWidth: 1, font: "", textAlign: "left", __font: "" });   // a fresh state, as on a new frame
+  PAINTER.draw(g, { A, map: v.map, hdg, trk: num(v.air.trk_deg, hdg), gs: num(v.air.gs_kt), alt: num(v.air.alt_ft), vs: num(v.air.vs_fpm) }, now);
+  return { ops: PAGE_CANVAS.ops.join("\n"), log: PAGE_CANVAS.log.slice() };
+}
+const has = (log, str, where = () => true) => log.some((e) => e.s === str && where(e));
 
 // ---------------------------------------------------------------------------------------------------- transponder
 test("transponder: the avionics switched on in the air (cold aircraft, FLIGHT) start in ALT and reply; again after the bus is cycled", () => {
@@ -46,4 +110,61 @@ test("transponder: the avionics switched on in the air (cold aircraft, FLIGHT) s
   s.set("avn_bus1", "ON"); s.set("avn_bus2", "ON"); run(s, 1, FLIGHT);
   assert.equal(s.out.av.xpdr.mode, "ALT");
   assert.equal(s.out.av.xpdr.reply, true);
+});
+
+// ---------------------------------------------------------------------------------------------------- MFD pages
+// to a page from anywhere: CLR held = the navigation map, then the large knob to its group and the small knob to it
+function gotoPage(s, id, env = PARKED) {
+  if (s.out.av.mfd.page.id === id) return;
+  s.press("mfd_clr"); run(s, P.v("av.clr_hold_s") + 0.1, env); s.release("mfd_clr"); run(s, 0.1, env);
+  if (id === "fpl_active" || id === "fpl_catalog") { press(s, "mfd_fpl", env); if (id === "fpl_catalog") turn(s, "mfd_fms_inner", 1, env); }
+  else if (id === "checklist") turn(s, "mfd_fms_outer", AV.pages.mfd.groups.length, env);
+  else {
+    const gi = AV.pages.mfd.groups.findIndex((g) => g.pages.some((p) => p.id === id));
+    const pi = AV.pages.mfd.groups[gi].pages.findIndex((p) => p.id === id);
+    if (gi) turn(s, "mfd_fms_outer", gi, env);
+    const at = AV.pages.mfd.groups[gi].pages.findIndex((p) => p.id === s.out.av.mfd.page.id);   // the group opens on its last page
+    if (pi !== at) turn(s, "mfd_fms_inner", pi - at, env);
+  }
+  assert.equal(s.out.av.mfd.page.id, id, `reached ${id}`);
+}
+
+// ---------------------------------------------------------------------------------------------------- MFD joystick
+test("MFD joystick: on a page without a map it does nothing (no hidden pan, no hidden range change); a page change ends panning", () => {
+  const s = powered();
+  const r0 = s.out.av.mfd.map.range_nm, before = mfdPage(s);
+  // the waypoint pages draw their map around the waypoint, without the pointer: a push is not pan
+  gotoPage(s, "airport_info");
+  press(s, "mfd_joystick");
+  assert.equal(s.out.av.mfd.map.pan, false, "airport information: no pan");
+  // pages without a map: turning leaves the navigation map's range alone
+  for (const id of ["utility", "gps_status", "system_status", "fpl_catalog", "checklist"]) {
+    gotoPage(s, id);
+    const pg = mfdPage(s);
+    turn(s, "mfd_joystick", -3); press(s, "mfd_joystick");
+    assert.equal(s.out.av.mfd.map.range_nm, r0, `${id}: the range stays`);
+    assert.equal(s.out.av.mfd.map.pan, false, `${id}: no pan`);
+    assert.equal(mfdPage(s).ops, pg.ops, `${id}: nothing changed on the screen, nothing changed underneath`);
+  }
+  gotoPage(s, "nav_map");
+  assert.equal(mfdPage(s).ops, before.ops, "back on the navigation map: the same picture (no pointer, same range)");
+  // a map page: the range and the pointer work; leaving the page with the pointer on ends panning
+  turn(s, "mfd_joystick", 1);
+  assert.ok(s.out.av.mfd.map.range_nm > r0);
+  press(s, "mfd_joystick");
+  assert.equal(s.out.av.mfd.map.pan, true);
+  assert.ok(has(mfdPage(s).log, "AIRPORT", (e) => e.x < 300), "the pointer's box names what it points at");
+  turn(s, "mfd_fms_outer", 1);
+  assert.equal(s.out.av.mfd.map.pan, false, "a page change ends panning");
+  turn(s, "mfd_fms_outer", -1);
+  assert.equal(s.out.av.mfd.page.id, "nav_map");
+  assert.equal(s.out.av.mfd.map.pointer, null, "no pointer waiting on the navigation map");
+  // the active flight plan page keeps its pointer (graphical flight plan, CRG p35); the terrain page takes the range
+  gotoPage(s, "fpl_active"); press(s, "mfd_joystick");
+  assert.equal(s.out.av.mfd.map.pan, true, "flight plan page: pan");
+  gotoPage(s, "terrain");
+  const r1 = s.out.av.mfd.map.range_nm, t0 = mfdPage(s);
+  turn(s, "mfd_joystick", -1);
+  assert.ok(s.out.av.mfd.map.range_nm < r1, "terrain page: the range");
+  assert.notEqual(mfdPage(s).ops, t0.ops, "terrain page: the picture follows the range");
 });

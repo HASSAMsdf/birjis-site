@@ -1286,7 +1286,16 @@
       "pfd_why": "the CRG text covers the MFD maps; the same handling on the PFD inset is our closest logical behaviour",
       "edge_pan": "the map pans when the pointer reaches the edge; pointer off puts the map back on the aircraft",
       "edge_pan_confirmed": false,
-      "edge_pan_why": "not stated in the CRG; our rule"
+      "edge_pan_why": "not stated in the CRG; our rule",
+      "range_pages": ["nav_map","traffic_map","terrain","airport_info","int_info","vor_info","user_wpt","trip_planning","nrst_airports","nrst_int","nrst_vor","nrst_user","nrst_freq","nrst_airspace","fpl_active"],
+      "range_pages_note": "the MFD pages that draw the map with map.range_nm; on the other pages (utility, GPS and system status, flight plan catalog, checklist, power-up) turning does nothing",
+      "pan_pages": ["nav_map","trip_planning","nrst_airports","nrst_int","nrst_vor","nrst_user","nrst_freq","nrst_airspace","fpl_active"],
+      "pan_pages_note": "the MFD pages whose map follows the aircraft and draws the pointer (the active flight plan page: CRG p35, graphical flight plan creation); on the other pages pushing does nothing",
+      "pages_confirmed": false,
+      "pages_why": "the CRG describes the joystick on the navigation, traffic and flight plan maps only; which other pages take it is our rule",
+      "leave_page": "a page change ends panning (pointer off, the map back on the aircraft)",
+      "leave_page_confirmed": false,
+      "leave_page_why": "not stated in the CRG; our rule, so that a pointer left on one page does not show up on another"
     },
     "declutter": {
       "src": "CRG p141; CRG p151; CRG p89",

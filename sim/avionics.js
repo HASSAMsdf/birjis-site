@@ -101,6 +101,7 @@ export function createGdu(P, opts = {}) {
   const [ALT_STEP, DIST_STEP, CRS_STEP, MIN_STEP] = P.v("av.fms_steps");
   const HOLD_MIN = P.v("av.hold_leg_min");
   const PTR_STEP = P.v("av.map_pointer_step");
+  const JOY_RANGE = new Set(AV.map.joystick.range_pages), JOY_PAN = new Set(AV.map.joystick.pan_pages);
   const EIS = AV.pages.mfd.eis;
   const FUEL_MAX = P.v(EIS.gal_rem.max.id);
   const RST_USED = EIS.rst_fuel.used;
@@ -1152,6 +1153,7 @@ export function createGdu(P, opts = {}) {
     const M = S.mfd;
     if (id === CHK_PAGE && M.page !== CHK_PAGE) M.prevPage = M.page;
     if (FPL_PAGES.includes(id) && !FPL_PAGES.includes(M.page)) M.fplPrev = M.page;
+    if (id !== M.page) { M.map.pan = false; M.map.ptr = null; }   // leaving the page ends panning (map.joystick.leave_page)
     M.page = id;
     if (M.last[p.group] !== undefined) M.last[p.group] = id;
     if (!keepCur) M.cur = null;
@@ -1710,13 +1712,16 @@ export function createGdu(P, opts = {}) {
     }
     return false;
   }
+  // the MFD joystick acts on the pages that draw a map (map.joystick.range_pages / pan_pages); elsewhere it does nothing
   function joyTurn(d, c) {
     if (d === "pfd") { const I = S.pfd.inset; I.range = clamp(I.range + c, 0, RANGES.length - 1); return true; }
+    if (!JOY_RANGE.has(S.mfd.page)) return false;
     const m = S.mfd.map; m.range = clamp(m.range + c, 0, RANGES.length - 1); return true;
   }
   function joyPush(d) {
     const m = d === "pfd" ? S.pfd.inset : S.mfd.map;
     if (d === "pfd" && !m.on) return false;
+    if (d === "mfd" && !m.pan && !JOY_PAN.has(S.mfd.page)) return false;
     m.pan = !m.pan;
     m.ptr = m.pan && S.last.pos ? S.last.pos.slice() : null;
     if (m.pan && !m.ptr) m.ptr = [0, 0];
