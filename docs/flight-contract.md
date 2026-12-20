@@ -1015,7 +1015,7 @@ GearLoads = { F_b, M_b,                    // N, N·m about the CG, body axes: a
 - Strut and tyre parameters are lane B's rows, picked by `strut` (0 nose, 1 main): `gear.strut_k`, `gear.strut_c`,
   `gear.strut_stroke_m`, `gear.strut_ext_m`, `gear.bottom_k`, `gear.c_alpha`, `gear.collapse_n`; and `gear.mu_roll`
   [paved, grass], `gear.mu_brake`, `gear.mu_peak` [paved, grass], `gear.v_ramp_ms`, `gear.anchor_k`, `gear.anchor_c`,
-  `gear.steer_rate_dps`, `gear.bungee_n`, `gear.hard_k`, `gear.hard_c`, `gear.hard_mu`, `gear.hard_crash_n`,
+  `gear.nose_slew_dps`, `gear.bungee_n`, `gear.hard_k`, `gear.hard_c`, `gear.hard_mu`, `gear.hard_crash_n`,
   `gear.wow_debounce_s`, with the
   existing `gear.steer_pedal_deg`, `gear.steer_brake_max_deg`, `limit.sink_fps`, `limit.sink_crash_fps`,
   `limit.excursion_kt`.

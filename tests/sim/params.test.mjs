@@ -25,10 +25,14 @@ test("every row has the fields, ids are unique, one row per line", () => {
   }
 });
 
-test("game rows (sys.*, eng.*, ck.*) are marked as game values", () => {
-  const game = JSON_DATA.values.filter((r) => ["sys.", "eng.", "ck."].some((p) => r.id.startsWith(p)));
+// the prefixes whose every row is a game value: the systems, engine and cockpit rows, and the flight model's pure game
+// prefixes of Phase 4 (docs/flight-contract.md «The rows», decision ق76)
+const GAME_PREFIXES = ["sys.", "eng.", "ck.", "fdm.", "mass.", "gust.", "airdata.", "apsv."];
+
+test("game rows (sys.*, eng.*, ck.*, and Phase 4's fdm.*, mass.*, gust.*, airdata.*, apsv.*) are marked as game values", () => {
+  const game = JSON_DATA.values.filter((r) => GAME_PREFIXES.some((p) => r.id.startsWith(p)));
   assert.ok(game.length > 50, "the systems/engine rows are there");
-  assert.ok(game.some((r) => r.id.startsWith("ck.")), "the cockpit (ck.) rows are checked too");
+  for (const p of GAME_PREFIXES) assert.ok(game.some((r) => r.id.startsWith(p)), `the ${p} rows are checked too`);
   for (const r of game) {
     assert.equal(r.source, "قيمة لعبة", r.id);
     assert.equal(r.sourceUrl, "", r.id);
@@ -81,4 +85,34 @@ test("tachGreen follows engine.tach_green", () => {
   assert.deepEqual(P.tachGreen(-500), [rows[0][1], rows[0][2]]);
   const last = rows[rows.length - 1];
   assert.deepEqual(P.tachGreen(last[0] + 5000), [last[1], last[2]]);
+});
+
+test("Phase 4 rows: the CG envelope and loading stations of the IM, and the ground-effect table, read as written", () => {
+  const im = (id) => { const r = P.entry(id); assert.equal(r.verified, true, id); assert.match(r.source, /NAV III.*الصفحة \d-\d+/, id); return r.value; };
+  // IM 2-8: forward 35.0 at 1950 lb or less, straight line to 41.0 at 2550 lb; aft 47.3 at all weights
+  assert.equal(im("cg.fwd_1950_in"), 35);
+  assert.equal(im("cg.fwd_2550_in"), 41);
+  assert.equal(im("cg.aft_in"), 47.3);
+  assert.deepEqual(im("station.bag_a_in"), [82, 108]);
+  assert.deepEqual(im("station.bag_b_in"), [108, 142]);
+  assert.deepEqual(im("station.bag_max_lb"), [120, 50, 120]);
+  assert.equal(im("station.fuel_in"), 48);
+  assert.equal(im("station.rear_in"), 74);
+  assert.deepEqual(im("station.front_range_in"), [32, 50]);
+  assert.equal(im("fuel.lb_per_gal"), 6);
+  // the derived arms are not marked verified, and sit inside what the IM prints
+  for (const id of ["cg.empty_in", "station.front_in"]) assert.equal(P.entry(id).verified, false, id);
+  const [f0, f1] = P.v("station.front_range_in");
+  assert.ok(P.v("station.front_in") > f0 && P.v("station.front_in") < f1);
+  assert.ok(P.v("cg.empty_in") > P.v("cg.fwd_1950_in") && P.v("cg.empty_in") < P.v("cg.aft_in"));
+  // PHAK ch.5: 1 span 1.4 %, a quarter 23.5 %, a tenth 47.6 %
+  const ge = P.entry("ge.reduction_table");
+  assert.equal(ge.verified, true);
+  assert.deepEqual(ge.value, [[1, 1.4], [0.25, 23.5], [0.1, 47.6]]);
+  // the unverified estimates say where to check them
+  for (const id of ["surf.elevator_deg", "surf.aileron_deg", "surf.rudder_deg", "surf.trim_tab_deg", "limit.sink_fps", "limit.ultimate_factor", "turb.w20_kt", "wind.ref_h_m", "gear.mu_roll", "inertia.rgyr_ref"]) {
+    const r = P.entry(id);
+    assert.equal(r.verified, false, id);
+    assert.match(r.condition, /للتحقق/, `${id}: the condition names the document to check`);
+  }
 });
