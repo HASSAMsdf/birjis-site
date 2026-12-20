@@ -138,7 +138,7 @@ B1 (decision 31). No row is `simplified` any more (decision 23): the field is go
 ## The view snapshot (main → displays)
 `main.js` builds one plain object per frame from `sys.out` and the flight state; `displays.js` reads only this:
 ```js
-view = { t, variant, power: { pfd, mfd, gi275, gi275Battery }, reversion,
+view = { t, variant, power: { pfd, mfd, gi275, gi275Battery, adc, ahrs }, reversion,
   air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps, aoa, oat_c },
   sb:  { ias_kt, alt_ft, pitch_deg, roll_deg, aiFlag },   // standby (mechanical: vacuum AI tumbles when aiFlag)
   nav, ap, radio, eng, fuel, elec, vac_inhg, annun, flaps_deg, trim,
@@ -156,6 +156,11 @@ altimeters set to that setting read the field elevation.
 `tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 30 times a second, the MFD at most
 10, never both in one call; static parts (bezel-free backgrounds, scales, labels) are drawn once to an offscreen canvas and copied.
 An unpowered display is black. Airspeed tape colours from `arc.white/green/yellow/red_low` and the red line `spd.vne`.
+`power.adc` / `power.ahrs` are `sys.out.pwr.adc/ahrs` (false only when both ADC AHRS breakers are out, ق25). Without the air data
+computer the PFD (and the MFD in reversion) draws a red X over the airspeed, altitude and vertical speed indications and dashes
+for TAS and OAT (IM 3-19); without the attitude/heading unit a red X over the attitude indicator and the HSI, whose heading box
+shows dashes while the selected heading and course stay (IM 3-20). The vertical speed and OAT going with the ADC is ours (they
+come from the same computer); the IM names only airspeed and altitude. Checked in `tests/flight_cockpit_test.js` (red pixels).
 
 ## Coordinates
 - Cockpit frame (metres, three.js): +x to the pilot's right, +y up, +z towards the pilot (out of the panel). Panel point (u, v) in

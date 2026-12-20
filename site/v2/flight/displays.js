@@ -167,6 +167,8 @@ function normView(view, defVariant) {
     nav: view.nav || {}, ap: view.ap || {}, radio: view.radio || {}, eng: view.eng || {}, fuel: view.fuel || {}, elec: view.elec || {},
     // what the engine indication reads (sim/systems.js out.eis): no data without the engine unit; the bus volts as sensed
     eisOk: !(view.eis && view.eis.valid === false),
+    // the air data computer and the attitude/heading unit (both ADC/AHRS breakers out: IM 3-19/3-20 red X on the PFD)
+    adcOk: p.adc !== false, ahrsOk: p.ahrs !== false,
     eisV: { mainV: num(view.eis && view.eis.mainV, num(view.elec && view.elec.mainV)), essV: num(view.eis && view.eis.essV, num(view.elec && view.elec.essV)) },
     vac: num(view.vac_inhg), annun: Array.isArray(view.annun) ? view.annun : [], map: view.map || {},
     altStep: Math.max(1, num(view.units && view.units.altStep, 20)),
@@ -486,6 +488,15 @@ function drawVsi(ctx, L, V) {
 }
 function drawHsi(ctx, H, V, rose) {
   const { cx, cy, r } = H, hdg = V.hdg;
+  if (!V.ahrsOk) {   // IM 3-20: red X over the HSI; the selected heading and course stay (pilot settings)
+    ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, TAU); ctx.fillStyle = C.black; ctx.fill();
+    redX(ctx, cx - r, cy - r, 2 * r, 2 * r);
+    text(ctx, "---°", cx + 2, cy - r - 32, 24, C.white, "center");
+    const b = num(V.ap.hdg_bug_deg, NaN), c = num(V.nav.crs_deg, NaN);
+    text(ctx, Number.isFinite(b) ? hdg3(b) + "°" : "---°", cx - r - 26, cy - r + 44, 20, C.cyan, "right");
+    text(ctx, Number.isFinite(c) ? hdg3(c) + "°" : "---°", cx + r + 126, cy - r + 44, 20, C.green, "right");
+    return;
+  }
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(-hdg * D2R); ctx.drawImage(rose, -rose.width / 2, -rose.height / 2); restore(ctx);
   const crs = num(V.nav.crs_deg, NaN);
   if (Number.isFinite(crs)) {   // course pointer (NAV1, green) with the deviation bar and dots
@@ -585,30 +596,40 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
   // ------------------------------------------------ PFD (also the reversionary MFD)
   function drawPfd(ctx, V, rev, now) {
     const L = rev ? LAY.rev : LAY.norm;
-    drawAttitude(ctx, (g) => { g.beginPath(); g.rect(L.x0, TOP_H, 1024 - L.x0, SOFT_Y - TOP_H); }, L.cx, L.cy, V.pitch, V.roll, L.ppd, L.ladder, 60, 18, 700);
+    if (V.ahrsOk) drawAttitude(ctx, (g) => { g.beginPath(); g.rect(L.x0, TOP_H, 1024 - L.x0, SOFT_Y - TOP_H); }, L.cx, L.cy, V.pitch, V.roll, L.ppd, L.ladder, 60, 18, 700);
+    else { ctx.fillStyle = C.black; ctx.fillRect(L.x0, TOP_H, 1024 - L.x0, SOFT_Y - TOP_H); }
     ctx.drawImage(pfdLayer(rev), 0, 0);
     if (rev) {
       ctx.drawImage(eisLayer(V.variant), 0, TOP_H);
       ctx.save(); ctx.translate(0, TOP_H); drawEisDyn(ctx, V, eisLay[V.variant], K, now); restore(ctx);
     }
-    drawRollPointer(ctx, L.cx, L.cy, L.roll, V.roll, V.slip, 1);
-    if (V.ap.fd || V.ap.on) drawFdBars(ctx, L.cx, L.cy, V, L.ppd);
-    drawAcSymbol(ctx, L.cx, L.cy, 1);
-    drawSpeedTape(ctx, L.asi, V.ias, K, { ppk: 6, s: 1 });
-    drawAltTape(ctx, L.alt, V.alt, num(V.ap.alt_sel_ft, NaN), { ppf: 0.6, s: 1, step: V.altStep });
-    drawVsi(ctx, L, V);
+    if (V.ahrsOk) {
+      drawRollPointer(ctx, L.cx, L.cy, L.roll, V.roll, V.slip, 1);
+      if (V.ap.fd || V.ap.on) drawFdBars(ctx, L.cx, L.cy, V, L.ppd);
+      drawAcSymbol(ctx, L.cx, L.cy, 1);
+    } else {   // IM 3-20: red X over the attitude indicator (between the tapes, down to the HSI)
+      const x0 = L.asi.x + L.asi.w + 12, x1 = L.alt.x - 12, y0 = TOP_H + 40, y1 = L.hsi.cy - L.hsi.r - 60;
+      redX(ctx, x0, y0, x1 - x0, y1 - y0);
+    }
+    if (V.adcOk) {
+      drawSpeedTape(ctx, L.asi, V.ias, K, { ppk: 6, s: 1 });
+      drawAltTape(ctx, L.alt, V.alt, num(V.ap.alt_sel_ft, NaN), { ppf: 0.6, s: 1, step: V.altStep });
+      drawVsi(ctx, L, V);
+    } else {   // IM 3-19: red X over the airspeed and altitude indicators (and the vertical speed, from the same computer)
+      for (const T of [L.asi, L.alt, L.vsi]) { box(ctx, T.x, T.y, T.w, T.h, C.black, C.dim, 1); redX(ctx, T.x, T.y, T.w, T.h); }
+    }
     drawHsi(ctx, L.hsi, V, roseLayer());
     drawTopDyn(ctx, V);
     drawAfcs(ctx, L, V);
     drawAnnun(ctx, L, V, K);
     const { asi, alt } = L, sel = num(V.ap.alt_sel_ft, NaN), baro = num(V.nav.baro_inhg, NaN);
-    text(ctx, Math.round(Math.max(0, V.tas)) + "KT", asi.x + asi.w - 5, asi.y + asi.h + 15, 18, C.white, "right");
+    text(ctx, V.adcOk ? Math.round(Math.max(0, V.tas)) + "KT" : "---KT", asi.x + asi.w - 5, asi.y + asi.h + 15, 18, C.white, "right");
     if (Number.isFinite(sel)) {
       poly(ctx, [alt.x + 6, alt.y - 26, alt.x + 15, alt.y - 26, alt.x + 15, alt.y - 19, alt.x + 11, alt.y - 16, alt.x + 15, alt.y - 13, alt.x + 15, alt.y - 6, alt.x + 6, alt.y - 6], C.cyan, null);
       text(ctx, String(Math.round(sel)), alt.x + alt.w - 6, alt.y - 15, 20, C.cyan, "right");
     }
     text(ctx, Number.isFinite(baro) ? baro.toFixed(2) + "IN" : "--.--IN", alt.x + alt.w / 2, alt.y + alt.h + 15, 18, C.cyan, "center");
-    text(ctx, V.oat === null ? "--°C" : Math.round(V.oat) + "°C", L.x0 + 132, 711, 18, C.white, "right");
+    text(ctx, V.oat === null || !V.adcOk ? "--°C" : Math.round(V.oat) + "°C", L.x0 + 132, 711, 18, C.white, "right");
   }
 
   // ------------------------------------------------ MFD: engine strip + north-up airport map
@@ -837,8 +858,8 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
     return `${V.variant},${q(V.eisV.mainV, 0.1)},${q(V.eisV.essV, 0.1)},${q(rpm, 10)},${q(e.ff_gph, 0.1)},${q(e.oilP, 1)},${q(e.oilT_f, 1)},${q(e.cht_f, 1)},${q(e.egt_f, 2)},${q(f.l_gal, 0.1)},${q(f.r_gal, 0.1)},${q(el.mainV, 0.1)},${q(el.essV, 0.1)},${q(el.battA, 0.1)},${q(el.stbyA, 0.1)},${q(V.vac, 0.1)},${q(e.hobbs_h, 0.1)},${q(V.alt, 100)},${rpm >= K.rpmRed ? Math.floor(now / 400) % 2 : "-"}`; };
   const pfdRev = (V) => V.rev || !V.mfdOn, mfdRev = (V) => V.rev || !V.pfdOn;
   const SIG = {
-    pfd: (V, now) => (!V.pfdOn ? "off" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) : ""}`),
-    mfd: (V, now) => (!V.mfdOn ? "off" : mfdRev(V) ? `R|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${sigEis(V, now)}`
+    pfd: (V, now) => (!V.pfdOn ? "off" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) : ""}|${V.adcOk}${V.ahrsOk}`),
+    mfd: (V, now) => (!V.mfdOn ? "off" : mfdRev(V) ? `R|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${sigEis(V, now)}|${V.adcOk}${V.ahrsOk}`
       : `M|${sigEis(V, now)}|${sigTop(V)}|${q(V.map.x_m, 1)},${q(V.map.z_m, 1)},${q(num(V.map.hdg_deg, V.hdg), 1)},${ringNm(V)},${aptId(V.map.airport)}`),
     gi275: (V) => (!V.giOn ? "off" : `${q(V.sb.ias, 0.1)},${q(V.sb.alt, 1)},${q(V.sb.pitch, 0.05)},${q(V.sb.roll, 0.05)},${q(V.hdg, 0.5)},${q(V.slip, 0.02)},${V.nav.gi275_baro_inhg},${V.giBatt},${q(V.altStep, 1)},${JSON.stringify(V.nav.gi275 || null)}`),
     standby: (V, now) => `${q(V.sb.ias, 0.2)},${q(V.sb.alt, 2)},${q(V.sb.pitch, 0.1)},${q(V.sb.roll, 0.1)},${V.nav.sb_baro_inhg},${V.sb.aiFlag ? q(Number.isFinite(V.t) ? V.t * 1000 : now, 33) : "-"}`,

@@ -575,8 +575,8 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     ok(/تنبيه/.test(last.text) && names.includes('LOW VOLTS') && names.includes('STBY BAT') && last.bdi.every((b) => b.dir === 'ltr') && /تغذّي/.test(last.text),
       `toast: the standby battery's news and the annunciations in one toast, each Latin name in its own <bdi dir="ltr"> («${last.text}», ${JSON.stringify(last.bdi)})`);
     await pd.evaluate(() => { window.__flight.set('stby_batt', 'OFF'); }); await pd.waitForTimeout(300);
-    // ---- review of B1+B2, seen in the page (2023+): the breakers reach the lights, the ELT lamp and the engine strip; the GI 275
-    // knob push opens its menu. Red pixels are counted on the display canvases themselves.
+    // ---- review of B1+B2, seen in the page (2023+): the breakers reach the lights, the ELT lamp, the engine strip and the PFD's
+    // air data and attitude; the GI 275 knob push opens its menu. Red pixels are counted on the display canvases themselves.
     {
       const f = (fn, a) => pd.evaluate(fn, a);
       const red = (n, x0, y0, x1, y1) => f(([n, x0, y0, x1, y1]) => { const d = window.__flight.displays[n].getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 230 && d[i + 1] < 90 && d[i + 2] < 90) k++; return k; }, [n, x0, y0, x1, y1]);
@@ -603,6 +603,15 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       await shot('mfd', 'review-mfd-eis-redx.png');
       ok(ev.valid === false && x1 > x0 + 1500, `both NAV 1 ENG out: out.eis.valid ${ev.valid}, the engine strip gets red X's (red px ${x0} → ${x1})`);
       await set([['cb_ess_nav1_eng', 'IN'], ['cb_avn1_nav1_eng', 'IN']], 300);
+      // both ADC/AHRS out: red X over the PFD's airspeed, altitude, attitude and HSI (IM 3-19, 3-20)
+      const p0 = await red('pfd', 0, 58, 1024, 736);
+      await set([['cb_ess_adc_ahrs', 'OUT'], ['cb_avn1_adc_ahrs', 'OUT']], 900);
+      const p1 = await red('pfd', 0, 58, 1024, 736), asiX = await red('pfd', 156, 120, 246, 480), hsiX = await red('pfd', 392, 494, 632, 734);
+      await shot('pfd', 'review-pfd-adc-ahrs-redx.png');
+      ok(p1 > p0 + 3000 && asiX > 300 && hsiX > 300, `both ADC/AHRS out: the PFD shows red X's (red px ${p0} → ${p1}; airspeed ${asiX}, HSI ${hsiX})`);
+      await set([['cb_ess_adc_ahrs', 'IN'], ['cb_avn1_adc_ahrs', 'IN']], 600);
+      const p2 = await red('pfd', 0, 58, 1024, 736);
+      ok(p2 < p0 + 200, `ADC/AHRS back: the red X's go (red px ${p2})`);
       // the GI 275 knob push: its menu, then BARO UNITS switches to hPa and closes it (ق36)
       const g0 = await f(() => ({ v: window.__flight.view().nav.gi275, u: window.__flight.displays.gi275.toDataURL() }));
       await f(() => window.__flight.press('gi275_knob')); await pd.waitForTimeout(500);
