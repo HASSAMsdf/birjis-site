@@ -33,7 +33,9 @@ const mapById = new Map(MAP.controls.map((c) => [c.id, c]));
 // the 23 numbered breakers cb_<bus>_<n> were replaced by the named ones)
 const NOTICE = "قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد";
 const TYPES = { toggle: "قلّاب", momentary: "لحظي", rotary: "دوّار بمواقف", knob: "مقبض مستمر", lever: "ذراع", display: "عرض (جهاز يُقرأ ولا يُحرَّك)" };
-const CAMERAS = { eye: "عين الطيار", panel: "اللوحة الرئيسية", pfd: "PFD", switches: "لوحة المفاتيح", pedestal: "القاعدة الوسطى", fuel: "محدِّد الوقود" };
+// mfd (step B5, decision ق54): the MFD with its bezel, its softkeys and the HDG / ALT SEL / AFCS column left of it, a view of its own
+// like the PFD's, so its keys are reachable at every phone size; "panel" keeps the audio panel, the standby instruments and the rest
+const CAMERAS = { eye: "عين الطيار", panel: "اللوحة الرئيسية", pfd: "PFD", mfd: "MFD", switches: "لوحة المفاتيح", pedestal: "القاعدة الوسطى", fuel: "محدِّد الوقود" };
 const GROUPS = { pfd_left: "مقابض يسار الـPFD", pfd_right: "مقابض ومفاتيح يمين الـPFD", softkeys: "المفاتيح الوظيفية أسفل الـPFD", audio: "لوحة الصوت", mfd_left: "مقبضا الاتجاه والارتفاع", afcs: "مفاتيح الطيار الآلي", lights: "مفاتيح المضخة والأضواء والبيتوت", dimmers: "لوحة التعتيم", breakers: "القواطع", mfd_right: "مقابض ومفاتيح يمين الـMFD", mfd_softkeys: "المفاتيح الوظيفية أسفل الـMFD", wheel_left: "مفاتيح مقود الطيار", wheel_right: "مفاتيح المقود الأيمن" };
 const PHASE3_IDS = ("magnetic_compass aoa pfd nav_vol nav_ff nav_outer nav_inner com_vol com_ff com_outer com_inner baro crs joystick direct_to menu fpl proc clr ent fms_outer fms_inner " +
   "softkey_1 softkey_2 softkey_3 softkey_4 softkey_5 softkey_6 softkey_7 softkey_8 softkey_9 softkey_10 softkey_11 softkey_12 aud_com1 aud_com2 aud_nav1 aud_nav2 aud_mkr aud_dme aud_pa aud_spkr aud_pilot " +
@@ -133,21 +135,21 @@ r("aud_play", "مفتاح إعادة تشغيل الرسائل المسجلة (P
 r("display_backup", "زر العرض الاحتياطي (DISPLAY BACKUP)", "DISPLAY BACKUP button", "toggle", T(), "disp.backup", "OFF", "key_red", [700, 490, 76, 40], "panel", "display_backup", { unit: "audio" });
 
 // ---- MFD, engine strip, HDG and ALT knobs, AFCS keys
-r("mfd", "الشاشة متعددة الوظائف (MFD)", "Multi-function display (MFD)", "display", null, "disp.mfd", null, "screen", [1060, 288, 480, 360], "panel", "mfd", { screen: [820, 108, 480, 360], bus: "avn2", unit: "mfd" });
-r("eis", "شريط مؤشرات المحرك (EIS)", "Engine indication strip (EIS)", "display", null, "disp.eis", null, "screen_part", [877, 288, 110, 356], "panel", "eis_strip", { unit: "mfd" });
-r("hdg", "مقبض الاتجاه (اضغط للمزامنة)", "HDG knob (push SYNC)", "knob", { encoder: true, push: "sync" }, "ap.hdg_bug", 0, "knob", [792, 130, 30, 30], "panel", "hdg_knob", { group: "mfd_left", unit: "mfd" });
-r("alt_sel_outer", "مقبض الارتفاع المختار، الحلقة الكبيرة", "ALT SEL knob, large ring", "knob", { encoder: true }, "ap.alt_sel_outer", 0, "knob_outer", [792, 470, 40, 40], "panel", "alt_knob", { group: "mfd_left", unit: "mfd", added: true });
-r("alt_sel", "مقبض الارتفاع المختار، المقبض الصغير", "ALT SEL knob, small knob", "knob", { encoder: true }, "ap.alt_sel", 0, "knob_inner", [792, 470, 22, 22], "panel", "alt_knob", { group: "mfd_left", unit: "mfd" });
+r("mfd", "الشاشة متعددة الوظائف (MFD)", "Multi-function display (MFD)", "display", null, "disp.mfd", null, "screen", [1060, 288, 480, 360], "mfd", "mfd", { screen: [820, 108, 480, 360], bus: "avn2", unit: "mfd" });
+r("eis", "شريط مؤشرات المحرك (EIS)", "Engine indication strip (EIS)", "display", null, "disp.eis", null, "screen_part", [877, 288, 110, 356], "mfd", "eis_strip", { unit: "mfd" });
+r("hdg", "مقبض الاتجاه (اضغط للمزامنة)", "HDG knob (push SYNC)", "knob", { encoder: true, push: "sync" }, "ap.hdg_bug", 0, "knob", [792, 130, 30, 30], "mfd", "hdg_knob", { group: "mfd_left", unit: "mfd" });
+r("alt_sel_outer", "مقبض الارتفاع المختار، الحلقة الكبيرة", "ALT SEL knob, large ring", "knob", { encoder: true }, "ap.alt_sel_outer", 0, "knob_outer", [792, 470, 40, 40], "mfd", "alt_knob", { group: "mfd_left", unit: "mfd", added: true });
+r("alt_sel", "مقبض الارتفاع المختار، المقبض الصغير", "ALT SEL knob, small knob", "knob", { encoder: true }, "ap.alt_sel", 0, "knob_inner", [792, 470, 22, 22], "mfd", "alt_knob", { group: "mfd_left", unit: "mfd" });
 // GFC 700 keys (CRG p19-22): the BC key is in the CRG mode table and was missing from the drawing; added after APR.
 const AFCS = [["ap", "AP", "تشغيل الطيار الآلي وفصله"], ["fd", "FD", "موجّه الطيران"], ["nav", "NAV", "تتبّع مسار الملاحة"], ["alt", "ALT", "تثبيت الارتفاع"], ["vs", "VS", "تثبيت معدل الصعود"], ["flc", "FLC", "تغيير المستوى بالسرعة"], ["hdg_mode", "HDG", "تتبّع مؤشر الاتجاه"], ["apr", "APR", "الاقتراب"], ["bc", "BC", "الاقتراب بالمسار الخلفي"], ["vnv", "VNV", "الملاحة العمودية"], ["up", "UP", "رفع المقدمة"], ["dn", "DN", "خفض المقدمة"]];
 AFCS.forEach(([k, lab, ar], i) => {
   const nm = mapById.get(`afcs_${k}`);
-  r(`afcs_${k}`, (nm && nm.new_name_ar) || `مفتاح ${lab} (${ar})`, (nm && nm.new_name_en) || `AFCS ${lab} key`, "momentary", ["", "PRESS"], `ap.key_${k}`, "", "key", [792, 172 + i * 23, 36, 19], "panel", "afcs_keys", { group: "afcs", unit: "mfd", ...(k === "bc" ? { added: true } : {}) });
+  r(`afcs_${k}`, (nm && nm.new_name_ar) || `مفتاح ${lab} (${ar})`, (nm && nm.new_name_en) || `AFCS ${lab} key`, "momentary", ["", "PRESS"], `ap.key_${k}`, "", "key", [792, 172 + i * 23, 36, 19], "mfd", "afcs_keys", { group: "afcs", unit: "mfd", ...(k === "bc" ? { added: true } : {}) });
 });
 // MFD right bezel (+727) and softkeys
 for (const [id, ar, en, type, pos, key, def, art, x, y, w, h, hs] of RIGHT)
-  r(`mfd_${id}`, ar.replace(/\)$/, "") + (ar.endsWith(")") ? ") في الـMFD" : " في الـMFD"), `MFD ${en}`, type, pos, MFD_KEY[key] || key, def, art, [x + MFD_DX, y, w, h], "panel", hs, { group: "mfd_right", unit: "mfd", added: true, twin: id });
-for (let i = 0; i < 12; i++) r(`mfd_softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـMFD`, `MFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `mfd.softkey_${i + 1}`, "", "key", [842 + i * 39.5, 499, 34, 18], "panel", "mfd", { group: "mfd_softkeys", unit: "mfd", added: true });   // content/c172/cockpit.json has no hotspot of their own: the MFD's
+  r(`mfd_${id}`, ar.replace(/\)$/, "") + (ar.endsWith(")") ? ") في الـMFD" : " في الـMFD"), `MFD ${en}`, type, pos, MFD_KEY[key] || key, def, art, [x + MFD_DX, y, w, h], "mfd", hs, { group: "mfd_right", unit: "mfd", added: true, twin: id });
+for (let i = 0; i < 12; i++) r(`mfd_softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـMFD`, `MFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `mfd.softkey_${i + 1}`, "", "key", [842 + i * 39.5, 499, 34, 18], "mfd", "mfd", { group: "mfd_softkeys", unit: "mfd", added: true });   // content/c172/cockpit.json has no hotspot of their own: the MFD's
 
 // ---- standby instruments
 r("sb_asi", "مؤشر السرعة الاحتياطي", "Standby airspeed indicator", "display", null, "ind.sb_asi", null, "gauge", [1460, 145, 104, 104], "panel", "standby_2017_2022", { variant: "2017-2022" });

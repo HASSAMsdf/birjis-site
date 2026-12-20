@@ -38,6 +38,24 @@ const GAIN = 1.05;     // UI: a cut must bring its part at least 5 % more px per
 const ease = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
+const PART_AR = { x: ["اليسار", "اليمين"], y: ["الأعلى", "الأسفل"] };
+const MID_AR = { x: "الوسط", y: "الوسط" };
+// the words of a part of a split view from its cuts (camera.js views().path: [["x", 0], ["y", 1]] = the left half's lower part):
+// each axis's cuts narrow an interval of the whole; its middle says left / middle / right (top / middle / bottom)
+export function partWords(path, axis, part) {
+  const cuts = Array.isArray(path) && path.length ? path : axis ? [[axis, part]] : [];
+  const iv = { x: [0, 1], y: [0, 1] }, used = [];
+  for (const [ax, side] of cuts) {
+    if (!iv[ax]) continue;
+    const [a, b] = iv[ax], m = (a + b) / 2;
+    iv[ax] = side ? [m, b] : [a, m];
+    if (!used.includes(ax)) used.push(ax);
+  }
+  const word = (ax) => { const m = (iv[ax][0] + iv[ax][1]) / 2; return m < 1 / 3 ? PART_AR[ax][0] : m > 2 / 3 ? PART_AR[ax][1] : MID_AR[ax]; };
+  const w = ["x", "y"].filter((ax) => used.includes(ax)).map(word);
+  return w.length ? w.join(" ") : String((part | 0) + 1);
+}
+
 export function createCameraRig(camera, layout, opts = {}) {
   if (!camera || !layout) throw new Error("camera: camera and layout are required");
   camera.rotation.order = "YXZ";

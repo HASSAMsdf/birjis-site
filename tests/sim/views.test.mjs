@@ -37,14 +37,16 @@ test("the yoke view: derived from the eye's own elements (the wheels, the keys o
   }
 });
 
-test("every row of this variant is in the preset of its camera (the 173 rows of step B1: MFD bezel, breakers, wheel keys)", () => {
+test("every row of this variant is in the preset of its camera (the 173 rows of step B1: MFD bezel, breakers, wheel keys; the MFD view of B5)", () => {
   for (const variant of ["2023+", "2017-2022"]) {
     const L = createLayout(P, CONTROLS, { variant }), pr = L.presets();
     for (const c of CONTROLS.controls) {
       if (!L.inVariant(c) || !c.camera || c.camera === "eye") continue;
       assert.ok(pr[c.camera] && pr[c.camera].ids.includes(c.id), `${variant}: ${c.id} in ${c.camera}`);
     }
-    for (const id of ["mfd_menu", "mfd_softkey_12", "mfd_fms_inner", "alt_sel_outer", "afcs_bc", "aud_play", "aud_com1_rx", "aud_coplt"]) assert.ok(pr.panel.ids.includes(id), `${variant}: ${id} on the panel`);
+    // the MFD, its bezel, its softkeys and the HDG / ALT SEL / AFCS column have their own view since step B5 (decision ق54)
+    for (const id of ["mfd", "mfd_menu", "mfd_softkey_12", "mfd_fms_inner", "mfd_joystick", "alt_sel_outer", "afcs_bc", "hdg"]) assert.ok(pr.mfd.ids.includes(id), `${variant}: ${id} at the MFD`);
+    for (const id of ["aud_play", "aud_com1_rx", "aud_coplt", "display_backup"]) assert.ok(pr.panel.ids.includes(id), `${variant}: ${id} on the panel`);
     for (const id of ["pfd_hdg", "pfd_alt_sel", "pfd_alt_sel_outer"]) assert.ok(pr.pfd.ids.includes(id), `${variant}: ${id} at the PFD`);
     assert.equal(CONTROLS.controls.filter((c) => c.art === "breaker" && pr.switches.ids.includes(c.id)).length, 30, `${variant}: the 30 breakers`);
   }
@@ -118,6 +120,24 @@ test("fit presets frame all their elements at the viewport's aspect (no zoom pas
       const want = v.parts > 1 ? L.presets()[v.name].els.filter((e) => v.ids.includes(e.id)).flatMap((e) => e.pts) : pr[v.name].points;
       const out = want.map((p) => new THREE.Vector3(...p).project(cam)).filter((q) => Math.abs(q.x) > 1.0001 || Math.abs(q.y) > 1.0001 || q.z > 1);
       assert.equal(out.length, 0, `${w}x${h} ${v.name}: ${out.length} corners out of the view`);
+    }
+  }
+});
+
+test("a split view's parts are named by their place in the whole: left / middle / right, top / middle / bottom", async () => {
+  const { partWords } = await import("../../site/v2/flight/camera.js");
+  assert.equal(partWords([["x", 0]]), "اليسار");
+  assert.equal(partWords([["x", 1]]), "اليمين");
+  assert.equal(partWords([["y", 0]]), "الأعلى");
+  assert.equal(partWords([["x", 0], ["y", 1]]), "اليسار الأسفل");
+  assert.equal(partWords([["x", 1], ["x", 0]]), "الوسط", "the right half's left part of three columns");
+  assert.equal(partWords([["x", 1], ["x", 1]]), "اليمين");
+  // every split view at every size: its parts' words, numbered where two read the same, never just a number
+  for (const variant of ["2023+", "2017-2022"]) {
+    const L = createLayout(P, CONTROLS, { variant });
+    for (const [w, h] of [PORTRAIT, LANDSCAPE, DESKTOP, SMALL]) {
+      const vs = rigAt(L, w, h).views().filter((v) => v.parts > 1);
+      for (const v of vs) assert.ok(/[\u0600-\u06FF]/.test(partWords(v.path, v.axis, v.part)), `${variant} ${w}x${h} ${v.name}/${v.part}: ${partWords(v.path, v.axis, v.part)}`);
     }
   }
 });

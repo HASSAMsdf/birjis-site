@@ -20,7 +20,7 @@ import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
 import { createDisplays } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
-import { createCameraRig } from "./camera.js";
+import { createCameraRig, partWords } from "./camera.js";
 import { createHits, nearestFirst, NEAR_CAP } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
 import { createUI, sheetKind, springs, esc } from "./ui.js";
 import { createModes, indicatedAirspeed, isaTempC, isaSigma } from "./modes.js";
@@ -30,7 +30,6 @@ const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c]));
 const PRESETS = Object.entries(CONTROLS.cameras || {});   // [name, Arabic label] in the data's order
 // UI words for the views the rig adds itself: a derived preset with no label in the data, and the halves of a split preset
 const VIEW_AR = { yoke: "المقودان" };
-const PART_AR = { x: ["اليسار", "اليمين"], y: ["الأعلى", "الأسفل"] };
 const VAR_KEY = "birjis-ck-var", VARIANTS = ["2023+", "2017-2022"];   // the flat cockpit's key and default (embed.js)
 const STEP = 1 / 120, MAX_STEPS = 8, MAX_FRAME = 0.25;
 const LONG_MS = 500;      // UI: a press this long on a spring position's element holds it (START, TEST, RESET)
@@ -364,9 +363,22 @@ function openCockpit({ push = true } = {}) {
   on(app.querySelector("[data-var]"), "change", (e) => setVariant(e.target.value));
   const preBox = app.querySelector(".fl-presets");
   let preBtns = [], preSig = "";
-  const labelOfView = (v) => {
-    const base = (CONTROLS.cameras && CONTROLS.cameras[v.name]) || VIEW_AR[v.name] || v.name;
-    return v.parts > 1 ? `${base}: ${(PART_AR[v.axis] || [])[v.part] || v.part + 1}` : base;
+  const baseOfView = (v) => (CONTROLS.cameras && CONTROLS.cameras[v.name]) || VIEW_AR[v.name] || v.name;
+  // a part of a split view is named by where it lies in the whole (partWords: its cuts' path), and numbered left to right / top to
+  // bottom where two parts would read the same (decision ق54)
+  const labelsOfViews = (vs) => {
+    const out = new Map();
+    const byName = new Map();
+    for (const v of vs) { if (!byName.has(v.name)) byName.set(v.name, []); byName.get(v.name).push(v); }
+    for (const [, list] of byName) {
+      if (list.length < 2 || list.every((v) => !(v.parts > 1))) { for (const v of list) out.set(v, baseOfView(v)); continue; }
+      const words = list.map((v) => partWords(v.path, v.axis, v.part));
+      const seen = new Map();
+      for (const w of words) seen.set(w, (seen.get(w) || 0) + 1);
+      const n = new Map();
+      list.forEach((v, i) => { const w = words[i]; const k = (n.get(w) || 0) + 1; n.set(w, k); out.set(v, `${baseOfView(v)}: ${seen.get(w) > 1 ? `${w} ${k}` : w}`); });
+    }
+    return out;
   };
   function orderedViews() {
     const all = rig.views(), out = [], take = (f) => { for (const v of all) if (!out.includes(v) && f(v)) out.push(v); };
@@ -379,7 +391,8 @@ function openCockpit({ push = true } = {}) {
     if (sig === preSig) return;
     preSig = sig;
     const had = preBox.contains(document.activeElement) ? document.activeElement.dataset : null;
-    preBox.innerHTML = vs.map((v) => `<button type="button" class="fl-pre" data-preset="${esc(v.name)}" data-part="${v.part}" aria-pressed="false">${esc(labelOfView(v))}</button>`).join("");
+    const labs = labelsOfViews(vs);
+    preBox.innerHTML = vs.map((v) => `<button type="button" class="fl-pre" data-preset="${esc(v.name)}" data-part="${v.part}" aria-pressed="false">${esc(labs.get(v))}</button>`).join("");
     preBtns = [...preBox.querySelectorAll("[data-preset]")];
     if (had) (preBtns.find((b) => b.dataset.preset === had.preset && b.dataset.part === had.part) || preBtns.find((b) => b.dataset.preset === had.preset))?.focus({ preventScroll: true });
   }

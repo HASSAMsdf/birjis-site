@@ -176,7 +176,7 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   and the mixture open the bottom sheet (big slider or − / + buttons); a vertical drag on a knob turns it. `touch-action: none` and
   `setPointerCapture` on the scene; a short click sound (Web Audio, generated) and `navigator.vibrate(10)` where available.
 - The element under the finger is lit by its own `emissive` (a highlight copy of its mesh), never by a screen overlay.
-- Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, switches, pedestal, fuel; a
+- Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, mfd (since B5), switches, pedestal, fuel, and the derived yoke view; a
   0.5 s tween, a cut under `prefers-reduced-motion`.
 - The view bar (`.fl-presets`) is one row that scrolls sideways in portrait; in landscape its buttons wrap in the side column and
   the box scrolls up and down past 45% of the screen height (a phone on its side with presets split in parts: since step B1 the
@@ -204,6 +204,9 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   «العناصر تحت إصبعك»; a tap at an element's centre puts it first (two taps to any element). A bigger cluster's sheet says so in
   `.fl-sheet-note` and has a zoom button `[data-zoom]` that frames those 8 (`rig.focus`) and closes the sheet. No chooser any more
   for these (`choices` / `.fl-pick` stay for the quiz mode).
+- Views (ق54): the parts of a split view are named by their place in the whole (`partWords` in camera.js: left / middle / right, top /
+  middle / bottom, numbered where two read the same). The MFD has its own preset `mfd` (the display, its bezel, its softkeys and the
+  HDG / ALT SEL / AFCS column), like the PFD's.
 
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), move(id, [dx, dy]), state(), camera(name),
