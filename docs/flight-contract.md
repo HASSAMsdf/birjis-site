@@ -610,11 +610,28 @@ B6-A): the judge accepts it today without an effect and says so; it is judged fo
   nothing in that state (blank softkey, CRS on GPS without OBS, PLAY with nothing recorded, BC on a VOR, FLC reference at
   its limit, an A/P DISC tap with the AP off), with the reason in `how`.
 - `ctx = loadCtx()` of `controls_check.mjs`: `{ P, C, AV, W, rows, ENVS, lightLevels, indicatedAirspeed }`.
+- Tightened by the review of B6-B: the mixture must move the fuel flow its way (R1); the MFD page keys are judged on their
+  own field of `out.av.mfd.page` (R2); a short MFD CLR closes what is open, only a press held `av.clr_hold_s` is the
+  default-page hold (R3); UP/DN may leave a reference unchanged only at its limit (`afcs.pitch_limits_deg`,
+  `sys.ap_vs_max_fpm`, `afcs.flc_range_kt`) (R4); DFLTS must bring back every setting of the default set (R5); the ELT in
+  AUTO against `B.env.impact_g` and `elt.auto_g` (R6); MKR/MUTE over a marker mutes that tone and keeps MKR selected (R7);
+  the fuel shutoff against the tank the selector takes (R8); STD BARO on `av.std_baro_inhg` read from `out.av.nav`, VFR on
+  `av.vfr_code` and back to `out.av.xpdr.prev` (R13). More no-effect cases with their reason: UP/DN at the limit, DFLTS on
+  the defaults, VFR on the VFR code with no code before it, AUTO after a jolt below the switch, shutoff ON with the selected
+  tank empty.
+- Rules still loose (review B6-B R11; TODO-VERIFY): "something in the unit's signature changed" is all that is checked for
+  the FMS ENT key (outside the direct-to "not found" case), the FMS knobs turned inside a window, cursor or menu (not that
+  the selection moved by the clicks), the MFD FMS push (cursor on or off), the PFD CLR outside a window, menu or cursor, a
+  softkey `toggle:*` without a field of its own, a key pressed with the page menu open, and any FMS key without a rule;
+  `goto:CHKLIST` / `chk:*` pass without an effect until the B6-A checklist page is merged.
 
 ### `tools/flight/controls_check.mjs` (ق69)
 - `ENVS.cockpit` (parked at the home airport) and `ENVS.air` (3000 ft, 110 kt, level). Each row runs its scenarios
   (every position, both directions, every softkey row where the key has a label, the setups a function needs) in both
   states and in each variant the row exists in; `SETTLE[id]` is the sim time a consequence needs (engine, flaps, tanks).
+  A scenario may carry `env` (merged into the state's env for its setup, every step and every snap, e.g. over the outer
+  marker), `states` (only in those states); a step may carry `env` (its run and its B snap, e.g. an impact for the ELT),
+  so the judge reads in `B.env` what the systems were given (review B6-B R6, R7).
 - Writes `docs/controls-check.json`: per id `{ variants, operable, why?, cockpit: { ok, how }, air: { ok, how } }`,
   sorted, no time. `--check` fails on a row not ok or a stale file. `checkRow`, `checkAll`, `render` are exported.
 - A row is ok in a state when every judged step is ok and at least one changed what the crew sees or hears. The 10

@@ -343,3 +343,17 @@ test("review B6-B R13: the judge reads its aircraft numbers from the values file
   const elt = checkAll(ctx, ["elt"]).elt;
   assert.doesNotMatch(elt.cockpit.how + elt.air.how, /MHz/);
 });
+
+test("review B6-B R11: the rules the judge still checks loosely are written down where the next step reads them", () => {
+  const contract = fs.readFileSync(ROOT + "docs/flight-contract.md", "utf8");
+  const todo = fs.readFileSync(ROOT + "TODO-VERIFY.md", "utf8");
+  const loose = (/- Rules still loose \(review B6-B R11[^]*?(?=\n- |\n\n)/.exec(contract) || [""])[0];
+  for (const w of ["ENT", "FMS knobs", "FMS push", "PFD CLR", "toggle", "CHKLIST"]) assert.ok(loose.includes(w), `the contract's loose rules name ${w}`);
+  assert.match(todo, /قواعد بالحَكَم بعدها عامة \(مراجعة B6-B، R11\)/);
+  assert.match(todo, /مصدر الصدمة لجهاز ELT \(مراجعة B6-B، R6\)/);
+  // and a key the judge has no rule for fails, it is not passed as "something changed"
+  const { s, env } = sysIn("cockpit");
+  const A = snap(s, env);
+  const fakeRow = { ...rowOf("aud_com1"), state_key: "audio.unknown_key" };
+  assert.equal(judge(fakeRow, A, fakeOf(A, (X) => { X.sw["audio.unknown_key"] = "ON"; }), ctx).ok, false);
+});
