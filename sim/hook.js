@@ -18,17 +18,19 @@
 // hook.setState(partial) → state()      x_m, z_m; msl_ft | agl_ft | alt_ft (pressure, the fdm's weather); hdg, pitch, roll;
 //   (agl_ft as state() gives it: the airframe's ground datum, 0 standing on the wheels)
 //   kias | kcas | ktas (along the body's x axis, no sideslip, no climb); onGround (on the ground there); t; controls (as
-//   input()); flaps (the systems' motor run there, the aircraft held). { trimmed: true, ... } is trim() with the rest.
-//   The air data and the servos start fresh (loop.setState).
+//   input()); flaps (the systems' motor run there, the aircraft held). { trimmed: true, ... } is trim() with the rest
+//   (it throws when the trim fails, nothing changed). The air data and the servos start fresh (loop.setState).
 // hook.teleport(name | { airport, runway, at }) → state()   "ramp", "hold_09", "rwy_27", "final_3nm_27", "downwind_27",
 //   "cruise_3000" (= airStart()); the object form names another airport of the world and at = ramp | hold | rwy |
-//   final_3nm | downwind. On the ground: standing still there (the chocks as they were). In the air: trim() there.
+//   final_3nm | downwind. On the ground: standing still there (the chocks as they were). In the air: trim() there (a trim
+//   that fails throws, nothing changed).
 // hook.airStart() → trim result         the systems' "air" start (sys.air_start: altitude, true airspeed, RPM) over the home
 //   airport, heading its first runway's heading, and the flight model trimmed level there hands-off (sim/trim.js)
 // hook.trim({ kias | kcas | ktas, alt_ft, flaps, vs_fpm, bank, hdg, x_m, z_m }) → trim result (ok, why, ...)
 //   level by default; the engine running (an air start of the systems when it is not); the RPM the trim needs set by the
 //   throttle (engine.throttleAt at the mixture in use), the trim wheel, the yoke's roll and the rudder as the trim gives
-//   them (hands-off in pitch); the chocks off
+//   them (hands-off in pitch); the chocks off. A trim that fails (ok: false) changes nothing: not the systems, the chocks,
+//   the controls nor the aircraft (review F1)
 // hook.input({ yoke, pedals, throttle, mixture, flaps, trim, park, ... }) → sys.sw   through sys.set (the 3D levers move)
 // hook.wind({ dir, kt, gust_kt, turb }) → wind.get()      the fdm's air mass (sim/wind.js)
 // hook.seed(n?) → the seed in use      with n: the turbulence restarts from that seed (the wind's settings kept)
@@ -86,13 +88,6 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
     const env = envNow(), n = Math.round(seconds / H);
     for (let i = 0; i < n; i++) { if (until && until()) break; loop.sys.step(H, env); }
   }
-  function newSys(start, env) {
-    if (typeof makeSys !== "function") throw new Error("hook: this page cannot restart the systems (no makeSys)");
-    const s = makeSys(start, env);
-    loop.setSys(s);
-    if (typeof onSys === "function") onSys(s);
-    return s;
-  }
   function setFlaps(deg) {
     const sys = loop.sys;
     sys.set("ctl.flaps_cmd", deg);
@@ -116,7 +111,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
   }
   function setState(p = {}) {
     if (!p || typeof p !== "object") throw new Error("hook: setState(partial) needs an object");
-    if (p.trimmed) return trim(p), state();
+    if (p.trimmed) return mustTrim(trim(p), "setState({ trimmed })"), state();
     if (p.controls) input(p.controls);
     if (num(p.flaps) !== null) setFlaps(p.flaps);
     const f = {};
@@ -141,8 +136,11 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
     return state();
   }
 
-  // the trimmed flight of a target: the systems' engine running, the RPM, the trim wheel and the controls as the trim says
-  function trim(t = {}) {
+  // the trimmed flight of a target: the systems' engine running, the RPM, the trim wheel and the controls as the trim says.
+  // Nothing changes unless the trim succeeds (review F1): the air-start systems are a candidate until then, the chocks stay,
+  // and a trim the throttle cannot give puts the fdm back where it was (sim/trim.js restores it on its own failures).
+  // opt.air: the systems' air start even with the engine running (airStart)
+  function trim(t = {}, opt = {}) {
     const flaps = num(t.flaps) ?? 0;
     const e0 = fdm.env();
     const x_m = num(t.x_m) ?? e0.x_m, z_m = num(t.z_m) ?? e0.z_m, hdg = num(t.hdg) ?? norm360(e0.hdg_deg);
@@ -153,20 +151,28 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
     if (num(t.vs_fpm) !== null) tgt.vs_fpm = t.vs_fpm;
     if (num(t.gamma_deg) !== null) tgt.gamma_deg = t.gamma_deg;
     // the engine must turn: an air start of the systems where the aircraft goes (strobes on, parking brake off, the mixture
-    // at the recommended lean of the cruise table), when it does not
-    if (!(loop.sys.out.eng && loop.sys.out.eng.running)) {
+    // at the recommended lean of the cruise table), when it does not; made here, put in the loop only once the trim holds
+    let fresh = null;
+    if (opt.air || !(loop.sys.out.eng && loop.sys.out.eng.running)) {
+      if (typeof makeSys !== "function") throw new Error("hook: this page cannot restart the systems (no makeSys)");
       const msl = mslOfPalt(alt_ft), a = air(msl, wxOf());
-      newSys("air", { tas_ms: tasOf(tgt, flaps, msl), rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft });
+      fresh = makeSys("air", { tas_ms: tasOf(tgt, flaps, msl), rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft });
     }
-    const sys = loop.sys;
+    const sys = fresh || loop.sys;
     tgt.fuel = { l_gal: sys.out.fuel.l_gal, r_gal: sys.out.fuel.r_gal };
-    fdm.setChocks(false);
+    const saved = fdm.serialize();
     let r = trimSolve(P, fdm, tgt);
     if (r.ok && Math.abs(r.ctl.trim) > 1) r = trimSolve(P, fdm, { ...tgt, handsOff: false, trim: Math.sign(r.ctl.trim) });
-    if (!r.ok) return r;
+    if (!r.ok) { fdm.restore(saved, { keepEvents: true }); return r; }
     const mix = sys.sw["eng.mixture"], s0 = fdm.sens();
     const th = E.throttleAt(r.eng.rpm, mix, s0.rho, s0.tas_ms);
-    if (th === null) return { ...r, ok: false, why: `no throttle gives ${round(r.eng.rpm, 10)} RPM at this mixture` };
+    if (th === null) {
+      fdm.restore(saved, { keepEvents: true });
+      return { ...r, ok: false, why: `no throttle gives ${round(r.eng.rpm, 10)} RPM at this mixture` };
+    }
+    // the trim holds: the new systems (the page re-wires its cockpit to them), the chocks out, the controls
+    if (fresh) { loop.setSys(fresh); if (typeof onSys === "function") onSys(fresh); }
+    fdm.setChocks(false);
     sys.set("eng.throttle", th);
     sys.set("ctl.trim", r.ctl.trim);
     sys.set("ctl.yoke", [r.ctl.elevator, r.ctl.aileron]);
@@ -183,9 +189,12 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
     const apt = W.airports[0] || null;
     const pos = apt && Array.isArray(apt.pos) ? apt.pos : [0, 0];
     const hdg = apt && apt.runways && apt.runways[0] ? apt.runways[0].ends[0].hdg : 0;
-    const msl = mslOfPalt(altFt), a = air(msl, wxOf());
-    newSys("air", { tas_ms: ktas * KT, rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft: altFt });
-    return trim({ ktas, alt_ft: altFt, x_m: pos[0], z_m: pos[1], hdg });
+    return trim({ ktas, alt_ft: altFt, x_m: pos[0], z_m: pos[1], hdg }, { air: true });
+  }
+  // the methods that answer with state(), not with the trim's result: a trim that fails throws (nothing has changed)
+  function mustTrim(r, what) {
+    if (!r.ok) throw new Error(`hook: ${what}: the trim failed (${r.why}); nothing changed`);
+    return r;
   }
 
   // ---------------------------------------------------------------- teleports
@@ -206,7 +215,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
   function teleport(where) {
     let apt, at, rw;
     if (typeof where === "string") {
-      if (where === "cruise_3000") { airStart(); return state(); }
+      if (where === "cruise_3000") { mustTrim(airStart(), "teleport cruise_3000"); return state(); }
       const m = /^(ramp|hold|rwy|final_3nm|downwind)(?:_(\w+))?$/.exec(where);
       if (!m) throw new Error(`hook: unknown teleport "${where}"`);
       apt = airportOf(null); at = m[1]; rw = m[2];
@@ -240,7 +249,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
       const [lo, hi] = P.v("spd.approach_flaps_full");
       const kias = 0.5 * (lo + hi);
       const alt_ft = air(msl, wxOf()).palt_ft;
-      trim({ kias, alt_ft, flaps: flapsMax, gamma_deg: -ang, hdg: e.hdg, x_m: e.thr[0] - d[0] * dist, z_m: e.thr[1] - d[1] * dist });
+      mustTrim(trim({ kias, alt_ft, flaps: flapsMax, gamma_deg: -ang, hdg: e.hdg, x_m: e.thr[0] - d[0] * dist, z_m: e.thr[1] - d[1] * dist }), `teleport final_3nm_${rw}`);
       return state();
     }
     if (at === "downwind") {
@@ -249,7 +258,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
       const left = (e.traffic || "L") === "L";
       const side = left ? [d[1], -d[0]] : [-d[1], d[0]];   // left of (dx, dz) in x east, z south: (dz, −dx)
       const alt_ft = air(apt.tpa_ft * FT, wxOf()).palt_ft;   // the pattern altitude is MSL
-      trim({ kias, alt_ft, flaps: 0, hdg: norm360(e.hdg + 180), x_m: e.thr[0] + side[0] * off, z_m: e.thr[1] + side[1] * off });
+      mustTrim(trim({ kias, alt_ft, flaps: 0, hdg: norm360(e.hdg + 180), x_m: e.thr[0] + side[0] * off, z_m: e.thr[1] + side[1] * off }), `teleport downwind_${rw}`);
       return state();
     }
     throw new Error(`hook: unknown teleport place "${at}"`);

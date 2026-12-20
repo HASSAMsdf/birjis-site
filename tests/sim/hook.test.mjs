@@ -161,6 +161,39 @@ test("setState places the aircraft; trimmed: true trims there; input moves the c
   assert.throws(() => hook.setState(null), /needs an object/);
 });
 
+test("a trim that fails changes nothing: not the systems, the chocks, the controls nor the aircraft (review F1)", () => {
+  // on the cold ramp with the chocks: 20 KIAS cannot be trimmed (the solver gives up near the ground)
+  const A = rig();
+  A.hook.pause(); A.hook.step(120);
+  const sys0 = A.loop.sys, before = JSON.stringify(A.loop.serialize());
+  const r = A.hook.trim({ kias: 20 });
+  assert.equal(r.ok, false);
+  assert.equal(A.told.length, 0, "no air start of the systems was put in");
+  assert.equal(A.loop.sys, sys0, "the same systems");
+  assert.equal(JSON.stringify(A.loop.serialize()), before, "the loop's whole state is as it was");
+  assert.equal(A.hook.state().chocks, true);
+  assert.equal(A.loop.sys.sw["ctl.park"], "SET");
+  const s = A.hook.step(1200);
+  assert.ok(Math.hypot(s.x_m - PK.pos[0], s.z_m - PK.pos[1]) < 0.01, "it does not drive itself away");
+  // setState({ trimmed }) and the air teleports answer with state(): a failed trim throws there, and nothing changed either
+  const before2 = JSON.stringify(A.loop.serialize());
+  assert.throws(() => A.hook.setState({ trimmed: true, kias: 20 }), /setState\(\{ trimmed \}\): the trim failed .*nothing changed/);
+  assert.equal(JSON.stringify(A.loop.serialize()), before2);
+  assert.equal(A.told.length, 0); assert.equal(A.loop.sys, sys0); assert.equal(A.hook.state().chocks, true);
+  // the solver holds but no throttle gives its RPM at the mixture in use (the mixture leaned to half): the fdm goes back too
+  const B = rig();
+  assert.ok(B.hook.airStart().ok);
+  B.hook.input({ mixture: 0.5 });
+  B.hook.pause(); B.hook.step(240);
+  const sysB = B.loop.sys, snapB = JSON.stringify(B.loop.serialize()), sw = JSON.stringify(sysB.sw);
+  const rb = B.hook.trim({ kias: 110, alt_ft: 3000 });
+  assert.equal(rb.ok, false); assert.match(rb.why, /no throttle gives .* RPM at this mixture/);
+  assert.equal(B.told.length, 1, "only the air start's systems");
+  assert.equal(B.loop.sys, sysB);
+  assert.equal(JSON.stringify(sysB.sw), sw, "no control moved");
+  assert.equal(JSON.stringify(B.loop.serialize()), snapB, "the aircraft is where it was");
+});
+
 test("wind, seed, chocks, events, serialize/restore", () => {
   const { hook, loop } = rig();
   assert.equal(hook.seed(), 1, "the page's seed");

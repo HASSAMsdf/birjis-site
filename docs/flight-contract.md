@@ -1726,12 +1726,18 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
 - `setState(partial)`: `x_m`, `z_m`; one of `msl_ft`, `agl_ft` (msl = ground + agl − the CG's height above the datum),
   `alt_ft` (a pressure altitude, found by bisection in the fdm's weather); `hdg`, `pitch`, `roll`; one of `kias`, `kcas`,
   `ktas` (along the body's x axis); `onGround`; `t`; `controls` (as `input`); `flaps` (the systems' flap motor runs there
-  with the aircraft held, at most 20 s); `{ trimmed: true, ... }` is `trim()`. Ends with `loop.setState`.
+  with the aircraft held, at most 20 s); `{ trimmed: true, ... }` is `trim()` (a failed trim throws there: `setState`
+  answers with `state()`, which cannot say it failed). Ends with `loop.setState`.
 - `trim(target)`: target as `sim/trim.js` (`kias` | `kcas` | `ktas`, `alt_ft`, `vs_fpm`, `bank`, `hdg`, `x_m`, `z_m`,
   `flaps`); the engine must run (an "air" start of the systems through `makeSys` when it does not); the chocks off; the
   throttle that gives the trim's RPM at the mixture in use (`engine.throttleAt`), the trim wheel, the yoke's roll and the
   rudder as the trim gives them, the pitch hands-off (a fallback to a held elevator when |trim| > 1); the parking brake
-  off; the flaps; 5 s of the systems alone with the aircraft held (the RPM settles); then `loop.setState`.
+  off; the flaps; 5 s of the systems alone with the aircraft held (the RPM settles); then `loop.setState`. **A trim that
+  fails changes nothing** (review F1): the air-start systems are made first but put in the loop (`loop.setSys`, `onSys`)
+  only once the solver and the throttle both hold; the chocks come out only then; when the solver holds but no throttle
+  gives its RPM at the mixture in use (`ok: false`, «no throttle gives N RPM at this mixture») the fdm is restored from
+  the snapshot taken before (its pending events kept). `airStart()` is `trim(..., { air: true })`: the systems' air start
+  even with the engine running, under the same rule.
 - `airStart()`: `sys.air_start` [3000 ft, 100 KTAS, 2300 RPM] over the first airport, heading its first runway end's
   heading, level, hands-off. The trim needs 2223 RPM there (TODO-VERIFY: the row says 2300).
 - Teleports: `ramp` (the first parking spot), `hold_XX` (the hold-short line of that runway end, facing the runway),
@@ -1740,7 +1746,7 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
   `spd.approach_flaps_full`, descending on the path), `downwind_XX` (the traffic side of that end, `sys.teleport_downwind`
   [900 m, 80 KIAS] — a game value — at the pattern altitude, abeam the threshold, heading the reciprocal),
   `cruise_3000` (= `airStart()`); the object form for another airport. On the ground: standing still, the chocks as they
-  were; in the air: trimmed.
+  were; in the air: trimmed (a failed trim throws «the trim failed (why); nothing changed»).
 - `seed(n)`: a new turbulence sequence from that seed with the wind's settings kept; `seed()` reads it.
 - Test: `tests/sim/hook.test.mjs` (7 tests, about 3 s).
 
