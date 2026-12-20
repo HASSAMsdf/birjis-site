@@ -24,6 +24,9 @@
 //   Written as polynomials in n and V they stay finite when the propeller stops (n = 0).
 //   Efficiency eta = T V / P = J Ct / Cp, so propThrust is consistent with the absorbed power:
 //   T = eta * P / V in flight and T = rho n^2 D^4 ct0 standing still. Negative P = windmilling.
+//   eng.prop_ct may carry a fourth coefficient b3 (Ct = b0 + b1 J + b2 J^2 + b3 J^3; its term is rho b3 V^3 D / n, used only
+//   below the zero thrust, where n > 0): a fixed-pitch propeller's thrust curve is flat at low J where its blades stall
+//   (F10, ق100).
 //   Past the working curve's zero thrust (J > Jz: a windmilling, idling or stopped propeller) Ct follows its own quadratic
 //   Ct = cs J^2 + bh J + ah with the same value (0) and slope at Jz, whose J^2 coefficient cs = eng.prop_ct_stop is the
 //   stopped propeller's drag (T = rho cs V^2 D^2 at n = 0): the working quadratic's J^2 term no longer sets the drag of a
@@ -47,6 +50,9 @@ const cToF = (c) => c * 9 / 5 + 32;
 
 export const MAGS_FIRING = new Set(["L", "R", "BOTH", "START"]);
 
+// method constants of the zero-thrust search (F10, ق100)
+const J_SCAN = 0.01, J_MAX = 5;
+
 export function createEngine(P) {
   const g = (id) => P.v(id);
   const D = g("prop.diameter");
@@ -60,12 +66,19 @@ export function createEngine(P) {
   const aMin = g("eng.throttle_idle_area");
   const restr = g("eng.intake_restriction");
   const [cp0, cp1, cp2] = g("eng.prop_cp");
-  const [ct0, ct1, ct2] = g("eng.prop_ct");
+  const [ct0, ct1, ct2, ct3 = 0] = g("eng.prop_ct");
   const cs = g("eng.prop_ct_stop");
-  // the working curve's zero thrust (the positive root of ct0 + ct1 J + ct2 J^2) and its slope there; the branch past it
-  if (!(ct2 < 0 && ct0 > 0 && cs <= 0)) throw new Error("engine: eng.prop_ct needs ct0 > 0 and ct2 < 0, eng.prop_ct_stop <= 0");
-  const Jz = (-ct1 - Math.sqrt(ct1 * ct1 - 4 * ct2 * ct0)) / (2 * ct2);
-  const bh = ct1 + 2 * ct2 * Jz - 2 * cs * Jz;
+  // the working curve's zero thrust (its first positive root: a scan in J_SCAN steps, then bisection) and its slope
+  // there; the branch past it
+  const ctW = (J) => ct0 + J * (ct1 + J * (ct2 + J * ct3));
+  let Jz = NaN;
+  for (let j = 0; ct0 > 0 && j < J_MAX; j += J_SCAN) if (ctW(j + J_SCAN) <= 0) {
+    let lo = j, hi = j + J_SCAN;
+    for (let i = 0; i < 60; i++) { const m = 0.5 * (lo + hi); if (ctW(m) > 0) lo = m; else hi = m; }
+    Jz = 0.5 * (lo + hi); break;
+  }
+  if (!(ct0 > 0 && cs <= 0 && Jz > 0)) throw new Error("engine: eng.prop_ct needs ct0 > 0 and a zero below J 5, eng.prop_ct_stop <= 0");
+  const bh = ct1 + 2 * ct2 * Jz + 3 * ct3 * Jz * Jz - 2 * cs * Jz;
   const ah = -cs * Jz * Jz - bh * Jz;
   const inertia = g("eng.inertia_kgm2");
 
@@ -186,15 +199,15 @@ export function createEngine(P) {
   function propThrust(rpm, tas_ms, rho) {
     const n = Math.max(0, rpm) / 60;
     const V = Math.max(0, tas_ms || 0);
-    if (V > Jz * n * D) return rho * (ah * n * n * D ** 4 + bh * n * V * D ** 3 + cs * V * V * D * D);
-    return rho * (ct0 * n * n * D ** 4 + ct1 * n * V * D ** 3 + ct2 * V * V * D * D);
+    if (n === 0 || V > Jz * n * D) return rho * (ah * n * n * D ** 4 + bh * n * V * D ** 3 + cs * V * V * D * D);
+    return rho * (ct0 * n * n * D ** 4 + ct1 * n * V * D ** 3 + ct2 * V * V * D * D + (ct3 * V * V * V * D) / n);
   }
   function advanceRatio(rpm, tas_ms) {
     const n = Math.max(0, rpm) / 60;
     return n > 0 ? Math.max(0, tas_ms || 0) / (n * D) : Infinity;
   }
   function cp(J) { return cp0 + cp1 * J + cp2 * J * J; }
-  function ct(J) { return J > Jz ? ah + bh * J + cs * J * J : ct0 + ct1 * J + ct2 * J * J; }
+  function ct(J) { return J > Jz ? ah + bh * J + cs * J * J : ctW(J); }
   /** eta = J Ct / Cp (0 standing still; meaningless once Cp <= 0). */
   function propEfficiency(J) {
     const c = cp(J);
