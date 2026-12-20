@@ -16,8 +16,8 @@
 //   A press that moves more than DRAG_PX before it is released is a drag, not a tap: it activates nothing; onSlide(id | null, ev) is
 //   told the moment it becomes one (not on a knob being turned), so a pending long press can be dropped.
 //
-// planTargets(rects, controls, min = 44, view) -> [{ kind: "one"|"group", ids, x, y, w, h, boxes, z, group?, whole?, groups?, home? }]
-//   (pure)
+// planTargets(rects, controls, min = 44, view, clear = CLEAR_MIN) -> [{ kind: "one"|"group", ids, x, y, w, h, boxes, z, group?, whole?,
+//   groups?, home? }] (pure)
 //   - every element's box is its projected rect grown around its centre to at least min x min (moved inside `view`);
 //   - elements of one "group" whose boxes overlap, or whose centres are less than min apart, are merged (repeatedly, so a chain
 //     merges whole) into ONE box: the members' rects grown by the fingertip (min/4) and then to min x min; `whole` is true when it
@@ -27,6 +27,9 @@
 //     other's slightly-off taps; two 44 px buttons side by side, centres 44 px apart, do not);
 //   - stacking (`z`, 0 = bottom): a box sits above every box that reaches one of its own members' centres; where two boxes reach
 //     each other's (a cycle), the bigger one goes below (a knob on a display, a key on the wheel stay above them);
+//   - folding (review of B5, decision ق58): a box whose part that no box above it covers holds no clear x clear square (24 px, the
+//     WCAG 2.2 minimum target; `clear` 0 turns it off) joins the box above that covers most of it: that box grows over its place and
+//     its elements become that box's own (its home). Repeated until every box keeps such a square, so no button is a sliver;
 //   - listing, local only: a box also lists every element below it whose centre it reaches (an element whose home it shadows).
 //     Nothing is merged or chained beyond that, so a crowded row lists each key's neighbours, never the whole row. A box that lists
 //     elements of another group (or of none) is an ad hoc group target: group "near", `home` = its own elements, `groups` = the
@@ -93,7 +96,21 @@ export const distToBox = (b, p) => Math.hypot(Math.max(b.x - p.x, 0, p.x - b.x -
 export const fingerOf = (min = MIN_TARGET) => min / 4;
 export const reaches = (b, p, min = MIN_TARGET) => contains(b, p) || distToBox(b, p) < fingerOf(min);
 
-export function planTargets(rects, controls, min = MIN_TARGET, view = null) {
+// the clear part a target keeps at least (CSS px): the smallest target size of WCAG 2.2 (2.5.8, AA). The box itself stays at least
+// min x min; where neighbours above it cover more than that allows, it is folded into them (planTargets, decision ق58)
+export const CLEAR_MIN = 24;
+const interArea = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+// does box a hold an s x s square that none of the boxes `over` overlaps? A free square can slide left and up until its edges meet
+// a's edges or the right / bottom edges of the boxes over it, so those edges are the only places to try
+export function holdsSquare(a, over, s) {
+  if (a.w < s - 1e-9 || a.h < s - 1e-9) return false;
+  const xs = [a.x, ...over.map((b) => b.x + b.w)].filter((x) => x >= a.x - 1e-9 && x + s <= a.x + a.w + 1e-9);
+  const ys = [a.y, ...over.map((b) => b.y + b.h)].filter((y) => y >= a.y - 1e-9 && y + s <= a.y + a.h + 1e-9);
+  for (const x of xs) for (const y of ys) { const q = { x, y, w: s, h: s }; if (!over.some((b) => overlaps(b, q))) return true; }
+  return false;
+}
+
+export function planTargets(rects, controls, min = MIN_TARGET, view = null, clear = CLEAR_MIN) {
   const byId = new Map(controlRows(controls).map((c) => [c.id, c]));
   const v = view && view.w > 0 && view.h > 0 ? view : null;
   const f = fingerOf(min);
@@ -149,20 +166,42 @@ export function planTargets(rects, controls, min = MIN_TARGET, view = null) {
     if (pick < 0) for (const i of left) if (pick < 0 || bigger(i, pick)) pick = i;
     z[pick] = k; left.delete(pick);
   }
+  // 2b. folding (review of B5, decision ق58): a box whose part that no box above it covers holds no clear x clear square (a
+  // sliver, or nothing) is no button to aim at. It joins the box above that covers most of it, which grows over its place, so its
+  // elements keep every tap they had (that box sits above everything it sat above). Bottom-up, again until nothing changes (a box
+  // that grew may now cover another one).
+  const clr = Math.min(clear, min), alive = cls.map(() => true);
+  for (let changed = true; changed; ) {
+    changed = false;
+    const order = cls.map((_, i) => i).filter((i) => alive[i]).sort((a, b) => z[a] - z[b]);
+    for (const i of order) {
+      if (!alive[i]) continue;
+      const A = cls[i].box, above = order.filter((j) => alive[j] && z[j] > z[i] && overlaps(cls[j].box, A));
+      if (!above.length || holdsSquare(A, above.map((j) => cls[j].box), clr)) continue;
+      let to = above[0];
+      for (const j of above) if (interArea(cls[j].box, A) > interArea(cls[to].box, A)) to = j;
+      cls[to].members.push(...cls[i].members);
+      cls[to].box = fit(union(cls[to].box, A), v, min);
+      cls[to].order = Math.min(cls[to].order, cls[i].order);
+      alive[i] = false; changed = true;
+    }
+  }
+  const kept = cls.map((_, i) => i).filter((i) => alive[i]).sort((a, b) => z[a] - z[b]);
+  const K = kept.map((i) => cls[i]), Z = kept.map((_, r) => r);   // z renumbered 0..n-1, the same order
   // 3. listing: a box lists every element below it whose centre it reaches
-  const out = cls.map((k, i) => {
+  const out = K.map((k, i) => {
     const own = k.members.slice().sort((a, b) => a.order - b.order);
     const ownIds = new Set(own.map((m) => m.id));
     const extra = [];
-    for (let j = 0; j < n; j++) {
-      if (j === i || z[j] > z[i]) continue;
-      for (const m of cls[j].members) if (!ownIds.has(m.id) && !extra.some((e) => e.id === m.id) && near(k.box, m.c)) extra.push(m);
+    for (let j = 0; j < K.length; j++) {
+      if (j === i || Z[j] > Z[i]) continue;
+      for (const m of K[j].members) if (!ownIds.has(m.id) && !extra.some((e) => e.id === m.id) && near(k.box, m.c)) extra.push(m);
     }
     extra.sort((a, b) => a.order - b.order);
     const members = [...own, ...extra];
     const ids = [...new Set(members.map((m) => m.id))];
-    const b = { ...k.box, z: z[i] };
-    const base = { x: b.x, y: b.y, w: b.w, h: b.h, boxes: [b], z: z[i], home: [...ownIds] };
+    const b = { ...k.box, z: Z[i] };
+    const base = { x: b.x, y: b.y, w: b.w, h: b.h, boxes: [b], z: Z[i], home: [...ownIds] };
     if (ids.length === 1) return { kind: "one", ids, ...base };
     const gs = [...new Set(members.map((m) => m.group))];
     if (gs.length === 1 && gs[0]) return { kind: "group", ids, group: gs[0], whole: ids.length === visibleOf.get(gs[0]).size, ...base };

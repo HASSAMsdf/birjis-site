@@ -15,7 +15,8 @@
 //     its sheet's push button (sys.sw[key + ".push"] counts it); the map joystick's range, PAN and its pad (the map pointer moves)
 //   - spring positions (START, TEST, RESET) by a long press on the hit button; a knob turned by a vertical drag; a head look by a
 //     drag on empty space
-//   - every hit button and every control of every sheet opened is at least 44x44 CSS px
+//   - every hit button and every control of every sheet opened is at least 44x44 CSS px, and every hit button keeps a clear square
+//     of 24 px that no neighbour's button covers (decision ق58)
 //   - every view the bar offers (the presets of the data, the derived "yoke" view, the halves of a preset split on a narrow screen):
 //     renderer.info.render.calls <= 100, a screenshot, and a tap at the projected centre of every visible element (elementFromPoint)
 //     lands on a hit button that holds that element (its own, or a group/chooser that lists it), never a neighbour's
@@ -333,6 +334,24 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const n = await pg.evaluate(() => window.__flight.hits().length);
       ok(calls > 0 && calls <= 100, `${tag} view ${p}: ${calls} draw calls (<= 100)`);
       ok(n > 0 && !small.length, `${tag} view ${p}: ${n} hit buttons, all at least 44x44 ${small.slice(0, 5).join(' ')}`);
+      // and none is a sliver under its neighbours (ق58): the part of each button that is itself at elementFromPoint holds a square of
+      // CLEAR_MIN (24 px, sampled on a 2 px grid: 22 px or more). The review of B5 found SOFTKEY 12 wholly covered at 360x800
+      const sliver = await pg.evaluate(() => {
+        window.__flight.hits();
+        const bad = [];
+        for (const el of document.querySelectorAll('.fl-hit')) {
+          const b = el.getBoundingClientRect(), S = 2, nx = Math.floor(b.width / S), ny = Math.floor(b.height / S), dp = new Array(nx * ny).fill(0);
+          let best = 0;
+          for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+            const x = b.left + (i + 0.5) * S, y = b.top + (j + 0.5) * S;
+            if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight || document.elementFromPoint(x, y) !== el) continue;
+            const k = j * nx + i; dp[k] = 1 + Math.min(i ? dp[k - 1] : 0, j ? dp[k - nx] : 0, i && j ? dp[k - nx - 1] : 0); best = Math.max(best, dp[k]);
+          }
+          if (best * S < 22) bad.push(`${el.dataset.ids.split(' ').slice(0, 3).join(',')} ${best * S}px`);
+        }
+        return bad;
+      });
+      ok(!sliver.length, `${tag} view ${p}: every hit button keeps a clear square of 24 px of its own, none is a sliver under a neighbour ${sliver.slice(0, 5).join('; ')}`);
       const efp = await pg.evaluate(() => {
         window.__flight.hits();
         const L = document.querySelector('.fl-hitlayer').getBoundingClientRect(), bad = [];
