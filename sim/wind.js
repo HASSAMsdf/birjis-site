@@ -2,7 +2,8 @@
 // Pure (Node + browser): no DOM, no three.js, no JSON import, no time, no global random numbers; the only randomness is one
 // createRng(seed) of sim/rng.js, whose state is saved with the rest (docs/flight-contract.md, «sim/wind.js», ق74, ق85).
 //
-// createWind(P, { seed }) → wind
+// createWind(P, { seed }) → wind      seed: an integer 1..2³²−1 gives its own sequence; others fold as sim/rng.js does
+//                                     (0 → 1, 1.7 → 1, 2³² + 5 → 5); wind.seed is the seed in use (ق89)
 //   wind.set({ dir_deg, kt, gust_kt = 0, turb = 0 })   the mean wind FROM dir_deg (true = magnetic here) at wind.ref_h_m above
 //        the ground; gust_kt > 0: seeded 1−cos gusts of that size (kt above the mean, at the same height); turb 0 none, 1 light,
 //        2 moderate, 3 severe. dir_deg and kt keep their value when missing; gust_kt and turb default to 0.

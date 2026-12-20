@@ -1046,7 +1046,9 @@ wind.serialize() / wind.restore(o)   // settings, filter states, gust timeline, 
 ```
 Rows: `wind.ref_h_m`, `wind.profile_exp`, `wind.bl_top_ft`, `turb.*` (MIL-F-8785C form, Dryden), `gust.*`. No wind
 (`kt 0`, `turb 0`, `gust_kt 0`) gives exactly `[0, 0, 0]`. One `createRng(seed)` inside: the same seed and calls give the
-same numbers; another seed gives others.
+same numbers; another seed **in the domain 1..2³²−1** gives others. Outside it the seed folds as `sim/rng.js` does
+(`Math.floor(n) >>> 0`, then 0 → 1: seed 0 runs as 1, 1.7 as 1, −0.5 as 2³²−1, 2³² + 5 as 5, a non-number as 1), and
+`wind.seed` is the seed in use after that fold (review B4, ق89).
 
 ### `sim/airdata.js` (lane B, F11)
 ```js
@@ -1113,6 +1115,8 @@ Derivatives: `pos_w' = nedToWorld(R_bn·v_b)`, `q' = qDeriv(q, w_b)`, `v_b' = (F
   ADC, ap_elev, ap_ail, ap_trim, the page's arrays }`, (6) `sys.step(h, env)`; `loop.serialize()` = `{ v, sys, fdm, airdata,
   autopilot }`.
 - `sim/hook.js` (F14): `window.__sim` as plan §3.1; `window.__flight.env` = a copy of the env handed to `sys.step`.
+  `__sim.seed(n)` returns the seed in use (`wind.seed`, after the fold of «sim/wind.js»), and tests that need two different
+  sequences pick two integers in 1..2³²−1 (ق89).
 
 ### The rows (F1, ق76) and who changes them
 Every Phase 4 row was added in F1 with a first value. A lane changes values in place (one row per line) and adds a new

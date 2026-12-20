@@ -168,6 +168,25 @@ test("same seed = identical sequence; another seed differs", () => {
   assert.notDeepEqual(a.out, c.out);
 });
 
+test("the seed domain: the integers 1..2³²−1 give different wind; 0, fractions and larger values fold as sim/rng.js does (review B4, ق89)", () => {
+  const run = (seed) => {
+    const w = createWind(P, { seed });
+    w.set({ dir_deg: 210, kt: 12, gust_kt: 8, turb: 3 });
+    for (let i = 0; i < 600; i++) w.step(H, { agl_m: 150, tas_ms: 45 });
+    return { seed: w.seed, x: w.serialize().x, w: w.at({ agl_m: 150 }).w_ned };
+  };
+  // inside the domain every seed is its own sequence, and wind.seed reports it
+  const inside = [1, 2, 3, 255, 65537, 2 ** 31, 2 ** 32 - 1].map(run);
+  inside.forEach((r, i) => assert.equal(r.seed, [1, 2, 3, 255, 65537, 2 ** 31, 2 ** 32 - 1][i]));
+  for (let i = 0; i < inside.length; i++) for (let j = i + 1; j < inside.length; j++) assert.notDeepEqual(inside[i].x, inside[j].x, `seeds ${inside[i].seed} and ${inside[j].seed}`);
+  // outside it the seed folds onto the domain, and wind.seed shows the seed in use (what __sim.seed(n) reports back)
+  for (const [given, used] of [[0, 1], [-0.5, 2 ** 32 - 1], [1.7, 1], [7.9, 7], [2 ** 32 + 5, 5], [2 ** 32, 1], [-1, 2 ** 32 - 1], [NaN, 1], [undefined, 1]]) {
+    const r = run(given);
+    assert.equal(r.seed, used, `seed ${given}`);
+    assert.deepEqual(r, run(used), `seed ${given} runs as ${used}`);
+  }
+});
+
 test("serialize mid-way + restore = the same continuation, bit for bit (gusts running, JSON round trip)", () => {
   const drive = (w, n, i0) => { const o = []; for (let i = 0; i < n; i++) { w.step(H, { agl_m: 80, tas_ms: 55 }); o.push(w.at({ agl_m: 80 }).w_ned); } return o; };
   const a = createWind(P, { seed: 99 });
