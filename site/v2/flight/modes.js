@@ -175,7 +175,7 @@ export function createModes(o = {}) {
     clearLights();
     if (m !== "quiz") QZ = null;
     if (m !== "explore" && !PAID) { box.innerHTML = DEFAULT_LOCK(); return; }
-    if (m === "explore") box.innerHTML = '<p class="muted">اضغط أي جهاز أو مفتاح: تظهر بطاقته بما هو وماذا يفعل الطيار به. المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل الآن، ومفاتيح الشاشات تضيء فقط حتى تكتمل صفحاتها.</p>';
+    if (m === "explore") box.innerHTML = '<p class="muted">اضغط أي جهاز أو مفتاح: تظهر بطاقته بما هو وماذا يفعل الطيار به. المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل الآن، ومفاتيح الشاشة الرئيسية ونوافذها تعمل، وصفحات الشاشة متعددة الوظائف قيد البناء.</p>';
     else if (m === "quiz") quizStart();
     else if (m === "check") checkStart();
     else simUI(m);
