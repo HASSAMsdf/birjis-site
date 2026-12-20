@@ -1037,6 +1037,21 @@ test("engine speed at the red value returns LEAN/SYSTEM to the ENGINE page (IM 7
   assert.equal(g.out.mfd.level, "ENGINE");
 });
 
+test("oil hotter than its limit returns LEAN/SYSTEM to the ENGINE page (IM 7-32), once: the pilot may go back", () => {
+  const g = mk(FLIGHT);
+  reach(g, "mfd", "SYSTEM");
+  const lim = P.v("oil.temp_max");
+  S(g, 0.1, { ...FLIGHT, eng: { ...FLIGHT.eng, oilT_f: lim } });
+  assert.equal(g.out.mfd.engine.page, "SYSTEM", "at the limit: not hotter yet");
+  const hot = { ...FLIGHT, eng: { ...FLIGHT.eng, oilT_f: lim + 2 } };
+  S(g, 0.1, hot);
+  assert.equal(g.out.mfd.engine.page, "ENGINE");
+  assert.equal(g.out.mfd.level, "ENGINE");
+  reach(g, "mfd", "LEAN");
+  S(g, 0.1, hot);
+  assert.equal(g.out.mfd.engine.page, "LEAN", "still hot: the page the pilot chose stays");
+});
+
 test("transponder: GND goes to ALT after lift-off and back after landing; IDENT not in STBY", () => {
   const g = mk(PARKED);
   assert.equal(g.out.xpdr.mode, "GND");

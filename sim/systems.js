@@ -783,7 +783,7 @@ export function createSystems(P, opts = {}) {
       traffic: Array.isArray(envArrays.traffic) ? envArrays.traffic : [],
       annun: S.d ? S.d.annun.slice() : [],
       // without the engine unit no engine number reaches the displays (only whether the starter turns, for the PFD's strip)
-      eng: engOk ? { valid: true, rpm: eng.rpm, ff_gph: eng.ff_gph, egt_f: eng.egt_f, cht_f: eng.cht_f, cranking: !!eng.cranking, running: !!eng.running }
+      eng: engOk ? { valid: true, rpm: eng.rpm, ff_gph: eng.ff_gph, egt_f: eng.egt_f, cht_f: eng.cht_f, oilT_f: eng.oilT_f, cranking: !!eng.cranking, running: !!eng.running }
         : { valid: false, cranking: !!eng.cranking, running: !!eng.running },
       eltTransmitting: S.sw["elt.mode"] === "ON",
     };

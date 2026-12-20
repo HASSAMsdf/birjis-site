@@ -106,6 +106,7 @@ export function createGdu(P, opts = {}) {
   const RST_USED = EIS.rst_fuel.used;
   const RST_REM = P.v(EIS.rst_fuel.remaining.id);
   const RPM_RED = P.v("engine.rpm_red_display");     // IM 7-30: at or above this the LEAN/SYSTEM page returns to ENGINE
+  const OIL_T_MAX = P.v("oil.temp_max");              // IM 7-32: oil hotter than this on LEAN/SYSTEM returns to ENGINE
   const CHT_RED = P.v("cht.green")[1];               // CYL SLCT is disabled while a cylinder is in the red (CRG p7-8)
   const REFS = AV.timer_refs.refs.map((r) => ({ id: r.id, label: r.label, kt: P.v(r.speed), on: !!r.default_on }));
   const XPDR_MODES = AV.xpdr.modes.map((m) => m.id);
@@ -219,7 +220,7 @@ export function createGdu(P, opts = {}) {
     usr: [], usrN: 0, catalog: [], recent: [],
     flight: { air: null, dep_t: null, flight_s: 0, odo_nm: 0, trip_nm: 0 },
     last: { pos: null, alt: null, gs: 0, trk: 0, hdg: 0, onGround: true, vs: 0, t: 0, oat: null, radio: null },
-    prev: { alt: null, marker: null, tis: null, onGround: null, rpmRed: false },
+    prev: { alt: null, marker: null, tis: null, onGround: null, rpmRed: false, oilHot: false },
     boxes: { hdg: 0, crs: 0 },
     reqN: 0,
     pend: { sounds: [], req: [] },
@@ -1785,6 +1786,7 @@ export function createGdu(P, opts = {}) {
     const egt = num(eng.egt_f, env.egt_f);
     const cht = num(eng.cht_f, env.cht_f);
     const rpm = num(eng.rpm, env.rpm);
+    const oilT = num(eng.oilT_f, env.oilT_f);
     D.engValid = eng.valid !== false;      // the engine unit's data (sim/systems.js: false without its power; no numbers then)
     D.ff = ff || 0;
     D.rpm = rpm;
@@ -1809,15 +1811,18 @@ export function createGdu(P, opts = {}) {
         if (best >= 0) { A.peakCyl = best; A.peak = A.max[best]; }
       }
     }
-    // IM 7-30: engine speed at the red value on the LEAN or SYSTEM page returns the display to ENGINE
+    // IM 7-30: engine speed at the red value on the LEAN or SYSTEM page returns the display to ENGINE; IM 7-32: so does
+    // oil becoming hotter than its limit (both when it happens, so the pilot can go back to LEAN or SYSTEM after)
     const red = isNum(rpm) && rpm >= RPM_RED;
-    if (red && !S.prev.rpmRed) {
+    const hot = isNum(oilT) && oilT > OIL_T_MAX;
+    if ((red && !S.prev.rpmRed) || (hot && !S.prev.oilHot)) {
       for (const d of ["pfd", "mfd"]) {
         if (S.eis.page[d] !== "ENGINE") S.eis.page[d] = "ENGINE";
         if (EIS_ROWS.has(S[d].level) && S[d].level !== "ENGINE") S[d].level = "ENGINE";
       }
     }
     S.prev.rpmRed = red;
+    S.prev.oilHot = hot;
   }
   function step(dt, env, pwr) {
     const h = Math.max(0, Number(dt) || 0);
