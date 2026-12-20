@@ -1485,7 +1485,10 @@ loop.servo / loop.env / loop.ad    loop.standIn = { torque, trim }   // steps th
 - Two stand-ins for F9, counted: `eng.torque_nm` from `engine.propTorque(rpm, tas, rho)` while `sys.out.eng.torque_nm`
   is not a number; and the autotrim: when `ap_trim ≠ 0` and `sys.step` left `out.trim` unchanged, the loop sets
   `ctl.trim` at `sys.met_trim_rate`. `tests/sim/autopilot.test.mjs` probes whether the systems move the trim themselves
-  and then requires the trim stand-in count to be 0 (after F9) or to run (before).
+  and then requires the trim stand-in count to be 0 (after F9) or to run (before). The probe and the stand-in test engage
+  the AP first through `ap.key_ap` (F9 moves the trim only while the AP is engaged, `autotrimHeld` "ap_off"), and the
+  probe's answer must agree with the presence of F9's `out.autotrim` (review R1: without the AP the probe read "no" after
+  the merge and the trim-failed test failed on its own stand-in check).
 
 ### Tests, as built (`tests/sim/autopilot.test.mjs`, 17 tests, about 9 s; the numbers are printed with `t.diagnostic`)
 Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc`, the encoders, the PFD CDI softkey,

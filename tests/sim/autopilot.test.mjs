@@ -231,14 +231,23 @@ test("the mini loop follows the contract's loop order and sums the servo onto th
 function near(a, b, tol, msg) { assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`); }
 
 // Do this checkout's systems move the trim from env.ap_trim themselves (step F9)? Before the merge they do not, and the
-// mini loop's stand-in does it; after it the stand-in must never run.
-function systemsAutotrim() {
+// mini loop's stand-in does it; after it the stand-in must never run. F9 moves the trim only while the AP is engaged (the
+// automatic trim is the autopilot's: autotrimHeld "ap_off"), so the probe engages it through the real key first (review R1).
+// The fake servo gives no elevator, so the AP holds nothing and the trim command is the only thing that acts.
+const FAKE_TRIM_DOWN = { step: () => ({ elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: -1 }) };
+function trimRig(trimStandIn) {
   const R = rig({ kias: 100 });
-  const fake = { step: () => ({ elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: -1 }) };
-  const loop = createMiniLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: fake, trimStandIn: false });
-  const t0 = R.sys.out.trim;
+  const loop = createMiniLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: FAKE_TRIM_DOWN, trimStandIn });
+  press(R.sys, "ap.key_ap");
+  loop.run(H);
+  assert.equal(R.sys.out.ap.on, true, "the AP engaged");
+  return { ...R, loop };
+}
+function systemsAutotrim() {
+  const { sys, loop } = trimRig(false);
+  const t0 = sys.out.trim;
   loop.run(0.5);
-  return R.sys.out.trim !== t0;
+  return sys.out.trim !== t0;
 }
 const SYSTEMS_AUTOTRIM = systemsAutotrim();
 
@@ -246,11 +255,14 @@ test("the mini loop's F9 stand-ins: the torque from the engine model, the autotr
   const rate = P.v("sys.met_trim_rate");
   t.diagnostic(`the systems move the trim from env.ap_trim: ${SYSTEMS_AUTOTRIM ? "yes (F9 merged)" : "no (the mini loop's stand-in does)"}`);
   for (const standIn of [false, true]) {
-    const R = rig({ kias: 100 });
-    const fake = { step: () => ({ elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: -1 }) };
-    const loop = createMiniLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: fake, trimStandIn: standIn });
+    const R = trimRig(standIn);
+    const loop = R.loop;
+    // the probe agrees with the systems' own report of the autotrim (F9's out.autotrim, lane 1's contract)
+    assert.equal(SYSTEMS_AUTOTRIM, R.sys.out.autotrim !== undefined, "the probe and out.autotrim agree");
+    loop.standIn.torque = 0; loop.standIn.trim = 0;
     const t0 = R.sys.out.trim;
     loop.run(1);
+    assert.equal(R.sys.out.ap.on, true, "still engaged");
     assert.equal(loop.standIn.torque, typeof R.sys.out.eng.torque_nm === "number" ? 0 : 120);
     const moved = t0 - R.sys.out.trim;
     if (SYSTEMS_AUTOTRIM || standIn) near(moved, rate * 1, 1e-9, "one second at the trim rate, nose down");
