@@ -15,7 +15,7 @@ import { FT, KT, DEG, G0 } from "../../sim/atmosphere.js";
 import { createPilot } from "./lib/pilot.mjs";
 import {
   ROOT, H, DEEP, lab, readJson, isaC, stallKcas, hornMargin, climb, vyVx, glide, cruiseErrors, vmax, takeoff, landing,
-  diffBrakeDeg, trimExtremes,
+  diffBrakeDeg, trimExtremes, landingErrors, solveN, stage4, FREE,
 } from "../../tools/flight/fdm_calibrate.mjs";
 
 const L = lab(readJson());
@@ -173,6 +173,21 @@ test("takeoff() and landing() return every event of their run, and tail_touched 
   // law with no wait: full back 0.5 s after the touchdown at about 53 KIAS)
   const c = landing(L, 15, { load: L.AFT, elevWait_s: 0 });
   assert.ok(c.events.includes("tail_strike") && c.tail_touched, `aft CG, early full back: ${c.events}`);
+});
+
+// review R2: a crash freezes the aircraft, so its ground speed falls to 0; that is not a stop, and the calibration must
+// never read it as a roll nor write a value its solver did not converge to
+test("a crashed landing is not a stop; the landing errors, Newton and stage 4 fail loudly or stay bounded (review R2)", (t) => {
+  const low = lab(readJson(), { "gear.mu_brake": 0.2 });
+  const l = landing(low, 20);
+  assert.ok(l.crashed && !l.ok && l.roll_ft === null && l.total_ft === null, JSON.stringify({ ok: l.ok, roll: l.roll_ft, crashed: l.crashed }));
+  assert.throws(() => landingErrors(low), /crash/);
+  assert.throws(() => solveN(([x]) => [x * x + 1], [1], [1e-3], () => {}, "no root", [1e-3]), /did not converge/);
+  // stage 4 from a start far below: one bisection inside its bounds, the file's value again
+  const json = readJson(), cur = Object.fromEntries(FREE.map((id) => [id, json.values.find((r) => r.id === id).value]));
+  const got = stage4(json, { ...cur, "gear.mu_brake": 0.2 }, () => {})["gear.mu_brake"];
+  assert.equal(got, cur["gear.mu_brake"]);
+  t.diagnostic(`mu 0.2: the landing crashes (${l.crashed.cause}) and gives no roll; stage 4 started from 0.2 → ${got}`);
 });
 
 // ---------------------------------------------------------------- row 15: dynamic modes

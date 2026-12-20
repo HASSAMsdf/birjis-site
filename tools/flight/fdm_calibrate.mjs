@@ -52,8 +52,9 @@ const TRIM_USE = 0.8;          // the hands-off trim extremes use this fraction 
 // per rad/s of yaw rate
 const XW_KY = 0.5, XW_KV = 3, XW_BANK_MAX = 15, XW_KPHI = 0.05, XW_KP = 0.3, XW_KH = 0.08, XW_KR = 1.0;
 const clamp1 = (x) => Math.max(-1, Math.min(1, x));
-const MU_STEP = 0.002;         // --check: the brake bound is met at the file's value and not 0.002 below it
-const TOL_STALL_KT = 0.02, TOL_23 = [0.15, 0.005, 2, 0.05, 0.003], TOL_LDG = 0.003, TOL_HORN_KT = 0.03, TOL_TRIM_USE = 0.005;
+const MU_LO = 0.05, MU_HI = 1;  // stage 4 searches gear.mu_brake inside these (review R2: never an unbounded step)
+const MU_BISECT = 14;          // bisections of [MU_LO, MU_HI]: about 6e-5, below the written 4th digit
+const TOL_STALL_KT = 0.02, TOL_23 = [0.15, 0.005, 2, 0.05, 0.003], TOL_HORN_KT = 0.03, TOL_TRIM_USE = 0.005;
 
 export const DEEP = { at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 };
 export const FLAT = { at: () => ({ h_m: 0, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => 0 };
@@ -295,10 +296,11 @@ export function landing(L, tempC, o = {}) {
     if (o.trace && i % 120 === 0) o.trace(f, ctl, !!td);
     f.step(H, { ctl, eng: engQS(L, 0, 1, e) });
     for (const x of f.events()) { ev.push(x.kind); if (x.kind === "touchdown" && !td) { td = { ...x, x: f.env().x_m - x0 }; tdt = f.t; } }
-    if (td && f.env().gs_kt < 0.5) { stop = f.env().x_m - x0; break; }
+    // a crash freezes the aircraft: it is not a stop (review R2)
+    if (td && !f.crashed && f.env().gs_kt < 0.5) { stop = f.env().x_m - x0; break; }
   }
   return {
-    ok: !!stop, td_kias: td ? td.kias : null, td_sink_fps: td ? td.sink_fps : null, td_pitch_deg: td ? td.pitch_deg : null, wheel: td ? td.wheel : null,
+    ok: stop !== null && !f.crashed, td_kias: td ? td.kias : null, td_sink_fps: td ? td.sink_fps : null, td_pitch_deg: td ? td.pitch_deg : null, wheel: td ? td.wheel : null,
     air_ft: td ? td.x / FT : null, roll_ft: stop !== null ? (stop - td.x) / FT : null, total_ft: stop !== null ? stop / FT : null,
     crashed: f.crashed, events: ev, tail_touched: ev.includes("tail_strike"), off_max_m: offMax, ctl_max: ctlMax,
   };
@@ -329,19 +331,24 @@ export function stage1(json, cur, log) {
     const vs = STALL_FLAPS.map(([fl]) => stallKcas(L, fl));
     const err = vs.map((v, i) => v - T.stall[i]);
     log(`  stage 1 it ${it}: clmax ${c.map((x) => x.toFixed(4))} stall ${vs.map((v) => v.toFixed(3))}`);
-    if (Math.max(...err.map(Math.abs)) < TOL_STALL_KT) break;
+    if (Math.max(...err.map(Math.abs)) < TOL_STALL_KT) return { "fdm.clmax_flaps": c };
     STALL_FLAPS.forEach(([, k], i) => { c[k] *= (vs[i] / T.stall[i]) ** 2; });
     c[2] = 0.5 * (c[1] + c[3]);
   }
-  return { "fdm.clmax_flaps": c };
+  throw new Error(`stage 1 did not converge: fdm.clmax_flaps ${c}`);
 }
 
-function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
-  // Newton on F(x) = 0 with a forward-difference Jacobian; x0 and steps are arrays
+/**
+ * Newton on F(x) = 0 with a forward-difference Jacobian and step halving; x0 and steps are arrays. A step is taken only
+ * when it lowers the error (scaled by tol), and the result must meet tol, or it throws (review R2): a value that did not
+ * converge is never written.
+ */
+export function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
   let x = x0.slice(), Fx = F(x);
+  const ok = (v) => v.every((u, i) => Math.abs(u) < tol[i]);
   for (let it = 0; it < maxIt; it++) {
     log(`  ${tag} it ${it}: x ${x.map((v) => v.toPrecision(6))} F ${Fx.map((v) => v.toPrecision(4))}`);
-    if (Fx.every((v, i) => Math.abs(v) < tol[i])) break;
+    if (ok(Fx)) break;
     const n = x.length, J = [];
     for (let k = 0; k < n; k++) { const y = x.slice(); y[k] += steps[k]; const Fy = F(y); J.push(Fy.map((v, i) => (v - Fx[i]) / steps[k])); }
     // J[k][i] = dF_i/dx_k → solve Σ_k J[k][i] dx_k = −F_i
@@ -352,11 +359,15 @@ function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
       for (let r = 0; r < n; r++) if (r !== p) { const k = A[r][p] / A[p][p]; for (let c2 = p; c2 <= n; c2++) A[r][c2] -= k * A[p][c2]; }
     }
     const dx = A.map((row, i) => row[n] / row[i]);
-    let lam = 1, xn, Fn;
+    let lam = 1, better = false;
     const norm = (v) => Math.hypot(...v.map((u, i) => u / tol[i]));
-    for (let h = 0; h < 6; h++) { xn = x.map((v, i) => v + lam * dx[i]); Fn = F(xn); if (norm(Fn) < norm(Fx)) break; lam /= 2; }
-    x = xn; Fx = Fn;
+    for (let h = 0; h < 6 && !better; h++) {
+      const xn = x.map((v, i) => v + lam * dx[i]), Fn = F(xn);
+      if (Fn.every(Number.isFinite) && norm(Fn) < norm(Fx)) { x = xn; Fx = Fn; better = true; } else lam /= 2;
+    }
+    if (!better) break;
   }
+  if (!ok(Fx)) throw new Error(`${tag} did not converge: x ${x.map((v) => v.toPrecision(6))} F ${Fx.map((v) => v.toPrecision(4))} (tolerance ${tol})`);
   return { x, F: Fx };
 }
 
@@ -381,7 +392,11 @@ export function stage3Errors(L) {
 /** The takeoff acceleration: rolled to the IM's liftoff KIAS, relative to the IM's ground roll, per temperature. */
 export function takeoffAccErrors(L) {
   const T = targets(L.P);
-  return TEMPS.map((t, i) => takeoff(L, t, { until_kias: L.P.v("spd.short_liftoff") + 0.5 }).acc_ft / T.to[i][1] - 1);
+  return TEMPS.map((t, i) => {
+    const r = takeoff(L, t, { until_kias: L.P.v("spd.short_liftoff") + 0.5 });
+    if (r.crashed || r.acc_ft === null) throw new Error(`takeoff at ${t} °C: ${r.crashed ? r.crashed.cause : "never reached the liftoff IAS"}`);
+    return r.acc_ft / T.to[i][1] - 1;
+  });
 }
 /**
  * Stages 2 and 3 together, one Newton on five unknowns: the body drag and e (the glide), Ct as a cubic through its
@@ -401,9 +416,14 @@ export function stage23(json, cur, log) {
   return { "fdm.cd0_body": r.x[0], "fdm.e_oswald": r.x[1], "eng.prop_ct": ctFrom(Jz, r.x[2], r.x[3], r.x[4]) };
 }
 
+/** The landing roll against the IM's, per temperature; a landing that crashes or never stops throws (review R2). */
 export function landingErrors(L) {
   const T = targets(L.P);
-  return TEMPS.map((t, i) => { const r = landing(L, t); return r.ok ? r.roll_ft / T.ldg[i][1] - 1 : NaN; });
+  return TEMPS.map((t, i) => {
+    const r = landing(L, t);
+    if (!r.ok) throw new Error(`landing at ${t} °C: ${r.crashed ? `crash (${r.crashed.cause})` : r.why || "no stop"}`);
+    return r.roll_ft / T.ldg[i][1] - 1;
+  });
 }
 /** The nose wheel's largest angle (deg) taxiing with full right rudder and the right brake (1000 N of thrust, 20 s). */
 export function diffBrakeDeg(L) {
@@ -415,21 +435,37 @@ export function diffBrakeDeg(L) {
   for (let i = 0; i < 20 * 120; i++) { f.step(H, { ctl: { rudder: 1, brake_l: 0, brake_r: 1 }, eng }); ext = Math.max(ext, f.detail().gear.nose_deg); }
   return ext;
 }
+/** A value rounded up to SIG significant digits, and one unit of its last digit (a lower bound stays met when written). */
+const ceilSig = (x) => { const u = unitSig(x); return +(Math.ceil(x / u - 1e-9) * u).toPrecision(SIG); };
+const unitSig = (x) => (x === 0 ? 0 : 10 ** (Math.floor(Math.log10(Math.abs(x))) - SIG + 1));
 /**
- * gear.mu_brake from the landing ground roll, but never below what the IM's differential-brake turn needs
- * (gear.steer_brake_max_deg, plan row 20): the ground handling bounds it from below (ق101).
+ * gear.mu_brake: the smallest value at which the short-field landings (2550 lb, forward CG, 0..40 °C) all stop without a
+ * crash, their mean roll is not longer than the IM's and the differential-brake turn reaches gear.steer_brake_max_deg
+ * (plan row 20, ق101). Each of these only gets truer as the friction grows, so it is one bisection inside [MU_LO, MU_HI]
+ * (review R2: the roll is one-dimensional, and a crashed landing is never read as a roll), rounded up so the written
+ * value still meets it. --check keeps the file's value when it meets the test and one unit of its last digit below does not.
  */
 export function stage4(json, cur, log) {
-  const F = ([mu]) => { const e = landingErrors(lab(json, { ...cur, "gear.mu_brake": mu })); return [e.reduce((s, x) => s + x, 0) / e.length]; };
-  const r = solveN(F, [cur["gear.mu_brake"]], [0.01], log, "stage 4", [TOL_LDG]);
-  const need = lab(json, cur).P.v("gear.steer_brake_max_deg") - 0.5;
-  const turns = (mu) => diffBrakeDeg(lab(json, { ...cur, "gear.mu_brake": mu })) >= need;
-  if (turns(r.x[0])) return { "gear.mu_brake": r.x[0] };
-  if (turns(cur["gear.mu_brake"]) && cur["gear.mu_brake"] > r.x[0] && !turns(cur["gear.mu_brake"] - MU_STEP)) return { "gear.mu_brake": cur["gear.mu_brake"] };
-  let lo = r.x[0], hi = 1;
-  for (let i = 0; i < 20; i++) { const m = 0.5 * (lo + hi); if (turns(m)) hi = m; else lo = m; }
-  log(`  stage 4: the landing roll asks ${r.x[0].toFixed(4)}; the differential-brake turn needs ${hi.toFixed(4)}`);
-  return { "gear.mu_brake": hi };
+  const need = lab(json, cur).P.v("gear.steer_brake_max_deg") - 0.5, T = targets(lab(json, cur).P);
+  const why = (mu) => {
+    const L = lab(json, { ...cur, "gear.mu_brake": mu });
+    const runs = TEMPS.map((t) => landing(L, t));
+    const bad = runs.findIndex((r) => !r.ok);
+    if (bad >= 0) return `${TEMPS[bad]} °C landing: ${runs[bad].crashed ? `crash (${runs[bad].crashed.cause})` : "no stop"}`;
+    const err = runs.reduce((s, r, i) => s + r.roll_ft / T.ldg[i][1] - 1, 0) / runs.length;
+    if (err > 0) return `the roll ${(100 * err).toFixed(2)} % longer than the IM's`;
+    const deg = diffBrakeDeg(L);
+    if (deg < need) return `the differential-brake turn ${deg.toFixed(2)}°`;
+    return null;
+  };
+  const good = (mu) => why(mu) === null;
+  const file = cur["gear.mu_brake"];
+  if (good(file) && !good(file - unitSig(file))) return { "gear.mu_brake": file };
+  if (!good(MU_HI)) throw new Error(`stage 4: no gear.mu_brake up to ${MU_HI} works: ${why(MU_HI)}`);
+  let lo = MU_LO, hi = MU_HI;
+  for (let i = 0; i < MU_BISECT; i++) { const m = 0.5 * (lo + hi); if (good(m)) hi = m; else lo = m; }
+  log(`  stage 4: gear.mu_brake ${hi.toFixed(5)}; just below it: ${why(lo)}`);
+  return { "gear.mu_brake": ceilSig(hi) };
 }
 
 export function stage5(json, cur, log) {
@@ -540,7 +576,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const now = Object.fromEntries(FREE.map((id) => [id, json.values.find((r) => r.id === id).value]));
   const diff = FREE.filter((id) => JSON.stringify(roundV(now[id])) !== JSON.stringify(vals[id]));
   // beyond the rounding: more than one unit of the last written digit
-  const unit = (x) => (x === 0 ? 0 : 10 ** (Math.floor(Math.log10(Math.abs(x))) - SIG + 1));
+  const unit = unitSig;
   const beyond = diff.filter((id) => {
     const a = [].concat(now[id]), b = [].concat(vals[id]);
     return a.length !== b.length || a.some((x, i) => Math.abs(x - b[i]) > 1.01 * Math.max(unit(x), unit(b[i])));
