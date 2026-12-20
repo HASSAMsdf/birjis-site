@@ -599,9 +599,14 @@ export function createSystems(P, opts = {}) {
 
   // ---- out (built from S only, so restore() reproduces it) ----
   const out = { events };
+  // a load's feed at the last derived step (out.feed); a load without a breaker row: dflt
+  const fedIn = (d, load, dflt) => (d.feed && load in d.feed ? !!d.feed[load] : dflt);
   function lampsNow(d) {
     const pw = d.pw;
     const lamps = {};
+    // the ELT annunciator in the middle of its rocker lights while the ELT transmits (IM 7-68); its lamp is the "ELT warning"
+    // load of the WARN breaker (IM 7-46; that this load is the lamp is inferred)
+    if (S.sw["elt.mode"] === "ON" && fedIn(d, "elt_warn", d.mainV >= devMin)) lamps.elt = true;
     if (av) {
       // the audio panel's and the AFCS's lamps are the avionics' (radios, AFCS); the systems keep BACKUP and the press flash
       if (pw.pfd && S.sw["disp.backup"] === "ON") lamps.display_backup = true;

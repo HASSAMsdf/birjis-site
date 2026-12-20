@@ -204,7 +204,11 @@ export function stateOf(c, sys) {
   const kind = sheetKind(c);
   switch (kind) {
     case "display": displayParts(c, out, add); break;
-    case "positions": add(posWord(c, v) || "الموضع", v); break;
+    case "positions":
+      add(posWord(c, v) || "الموضع", v);
+      // the ELT's own lamp in the middle of its rocker (it lights while transmitting, from the WARN breaker)
+      if (c.id === "elt" && v === "ON" && out.lamps) add(out.lamps.elt ? "المصباح مضاء" : "المصباح مطفأ: لا كهرباء على دائرته");
+      break;
     case "press": {
       if (c.value !== undefined) {
         const on = v === c.value;

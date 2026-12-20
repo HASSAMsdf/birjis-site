@@ -79,6 +79,7 @@ sys.out           // read-only results, recomputed by step():
   av:    the whole av.out of sim/avionics.js (with opts.avionics only); radio/ap/nav/disp/lamps are then views of it (below)
   disp:  { reversion }       // PFD shows the engine strip when the MFD has no power or reversion is on (IM 7-9)
   lamps: { [controlId]: true }   // lit keys (COM1/COM2, AP, FD, HDG, ALT, VS); every pressed momentary key also lights 0.3 s
+                                 // elt: the annunciator in the ELT rocker, while ON and the WARN breaker feeds elt_warn (IM 7-68)
                                  // (press feedback, while its unit has power)
   events: [ { t, kind, ... } ]   // one-shot happenings since the last read (start, stop, flap limit, breaker, ...): consumers drain it
 sys.serialize() / sys.restore(obj)   // everything needed to resume, as plain JSON

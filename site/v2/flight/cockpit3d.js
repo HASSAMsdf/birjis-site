@@ -30,7 +30,7 @@ export const HIGHLIGHT_COLOURS = { select: "#4fd1ff", step: "#ffc21a", ok: "#3ce
 const CAB = { floor: "#2a2b2e", firewall: "#1d1e21", under: "#232427", wall: "#4a4c51", wallLow: "#3d3f44", roof: "#8e9094", glare: "#151619",
   post: "#2b2c30", seat: "#3a3c41", seatBack: "#34363b", tunnel: "#3c3f44", pedSide: "#393c41", bezelSide: "#1c1e22", housing: "#121314", rim: "#1b1d21",
   hourBox: "#101113", glass: "#b9d3e6" };
-const LAMP_ON = "#63f58a", LAMP_BAR_OFF = "#26292d", LAMP_TEST_OFF = "#1d3324";
+const LAMP_ON = "#63f58a", LAMP_BAR_OFF = "#26292d", LAMP_TEST_OFF = "#1d3324", LAMP_ELT_ON = "#ff4b3a", LAMP_ELT_OFF = "#3a1c1a";
 
 const lin = (hex) => { const c = new THREE.Color(hex); return [c.r, c.g, c.b]; };
 const num = (x, d = 0) => (typeof x === "number" && Number.isFinite(x) ? x : d);
@@ -169,7 +169,7 @@ function rolesOf(c) {
   if (a === "key" || a === "key_red") return [["cap", "key"], ["lamp", "glow"]];
   if (a === "key_lit") return [["cap", "key"], ["lamp", "bar"]];
   if (a === "rocker" || a === "rocker_red" || a === "rocker3") {
-    const r = [["cap", "rocker"]]; if (c.at && c.at[3] >= 40) r.push(["mark", "flip"]); if (c.id === "stby_batt") r.push(["lamp", "test"]); return r;
+    const r = [["cap", "rocker"]]; if (c.at && c.at[3] >= 40) r.push(["mark", "flip"]); if (c.id === "stby_batt") r.push(["lamp", "test"]); if (c.id === "elt") r.push(["lamp", "elt"]); return r;
   }
   if (a === "pullhandle") return [["cap", "pull"], ["shaft", "pullShaft"], ["mark", "socket"]];
   if (a.startsWith("pullknob")) return c.at && Math.abs(c.at[2] - c.at[3]) < 1e-6 ? [["knob", "pullRound"], ["shaft", "pullShaft"]] : [["cap", "pull"], ["shaft", "pullShaft"], ["mark", "socket"]];
@@ -450,6 +450,7 @@ export function createCockpit(opts = {}) {
       case "glow": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.5, h * 0.13, 1));
       case "bar": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.42, h * 0.15, 1));
       case "test": return mul(T(0, h / 2 + 12 * k, 0.0004), S(10 * k, 10 * k, 1));
+      case "elt": return mul(RX(rockerAngle(c, st)), T(0, 0, keyDepth * 2 + 0.0004), S(8 * k, 8 * k, 1));   // the annunciator in the rocker's middle
       case "rocker": return mul(RX(rockerAngle(c, st)), S(w, h, keyDepth * 2));
       case "flip": {   // the lighter half on the protruding end (the flat cockpit's .flip), none in a 3-position switch's middle
         const a = rockerAngle(c, st); if (a === 0) return ZERO.clone();
@@ -526,7 +527,7 @@ export function createCockpit(opts = {}) {
     for (let k = 0; k < e.copies; k++) e.boxes[k] = e.ok && !(yokesHidden && onYoke(e)) ? boxesOf(e, k) : [];
   }
 
-  // lamps: key bars always shown (dark when off), the other keys' lamps only when lit, the STBY BATT test lamp
+  // lamps: key bars always shown (dark when off), the other keys' lamps only when lit, the STBY BATT test lamp, the ELT annunciator
   const lampState = new Map();
   function lamps(out) {
     let changed = false;
@@ -535,7 +536,7 @@ export function createCockpit(opts = {}) {
       if (sl.kind !== "lamp") continue;
       const on = e.ok && (sl.role === "test" ? test : !!lit[e.id]), key = e.id + sl.role;
       if (lampState.get(key) === on) continue; lampState.set(key, on); changed = true;
-      const col = on ? LAMP_ON : sl.role === "bar" ? LAMP_BAR_OFF : LAMP_TEST_OFF;
+      const col = sl.role === "elt" ? (on ? LAMP_ELT_ON : LAMP_ELT_OFF) : on ? LAMP_ON : sl.role === "bar" ? LAMP_BAR_OFF : LAMP_TEST_OFF;
       kinds.lamp.mesh.setColorAt(sl.i, new THREE.Color(col));
       if (sl.role === "glow") { kinds.lamp.mesh.setMatrixAt(sl.i, on ? sl.matrix : ZERO); dirtyKinds.add("lamp"); }
     }

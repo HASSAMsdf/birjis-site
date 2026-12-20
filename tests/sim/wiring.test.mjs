@@ -450,9 +450,54 @@ test("the avionics' events and sounds reach sys.out.events (once each) and the a
   assert.equal(c.sw["audio.mic"], "COM2");
   assert.equal(c.out.lamps.aud_com2, true);
   assert.equal(c.out.radio.mic, "COM2");
-  // the ELT switched ON is heard on a COM tuned to the emergency frequency
+});
+
+// COM1's active frequency to mhz: standby by the knobs (large = MHz, small = 25 kHz steps), then the swap key
+function tuneCom1(s, mhz) {
+  const r = () => s.out.av.radio.com1;
+  s.turn("com_outer", Math.floor(mhz) - Math.floor(r().stby));
+  for (let i = 0; i < 80 && Math.abs(r().stby - mhz) > 1e-6; i++) s.turn("com_inner", 1);
+  assert.ok(Math.abs(r().stby - mhz) < 1e-6, `COM1 standby ${r().stby} reached ${mhz}`);
+  press(s, "com_ff"); run(s, 0.2);
+  assert.ok(Math.abs(r().active - mhz) < 1e-6, `COM1 active ${r().active}`);
+}
+
+test("the ELT switched ON: heard (one sound) only on a COM tuned to the emergency frequency, its lamp lit from the WARN breaker", () => {
+  const s = live();
+  const emerg = P.v("av.com_emergency_mhz");
+  s.drainEvents();
+  assert.equal(s.out.av.audio.elt.heard, false);
+  assert.ok(!s.out.lamps.elt, "AUTO: lamp dark");
+  // ON, COM1 on another frequency: transmitting (lamp) but not heard
+  s.set("elt", "ON"); run(s, 0.3);
+  assert.notEqual(s.out.av.radio.com1.active, emerg);
+  assert.equal(s.out.av.audio.elt.heard, false, "not heard off the emergency frequency");
+  assert.equal(s.out.lamps.elt, true, "ON: the annunciator in the rocker lights");
+  assert.equal(s.drainEvents().filter((e) => e.kind === "sound" && e.sound === "elt").length, 0);
+  // COM1 to 121.5: heard on COM1, one sound event that starts it
+  tuneCom1(s, emerg); run(s, 0.3);
+  assert.equal(s.out.av.audio.elt.heard, true);
+  assert.equal(s.out.av.audio.elt.com, "COM1");
+  let snd = s.drainEvents().filter((e) => e.kind === "sound" && e.sound === "elt");
+  assert.equal(snd.length, 1, "one sound event");
+  assert.equal(snd[0].on, true);
+  // the WARN breaker out: still transmitting (its own battery) and heard, the lamp dark
+  s.set("cb_xfeed_warn", "OUT"); run(s, 0.2);
+  assert.ok(!s.out.lamps.elt, "WARN OUT: no lamp");
+  assert.equal(s.out.av.audio.elt.heard, true, "the ELT has its own battery");
+  s.set("cb_xfeed_warn", "IN"); run(s, 0.2);
+  assert.equal(s.out.lamps.elt, true);
+  // RESET (springs to AUTO): stops; one sound event that stops it
+  s.set("elt", "RESET"); s.release("elt"); run(s, 0.3);
+  assert.equal(s.sw["elt.mode"], "AUTO");
+  assert.equal(s.out.av.audio.elt.heard, false);
+  assert.ok(!s.out.lamps.elt);
+  snd = s.drainEvents().filter((e) => e.kind === "sound" && e.sound === "elt");
+  assert.equal(snd.length, 1); assert.equal(snd[0].on, false);
+  // and without any aircraft power: the lamp is dark, the switch still works
+  const c = make();
   c.set("elt", "ON"); run(c, 0.2);
-  assert.ok(c.out.av.audio.elt.com === null || typeof c.out.av.audio.elt.com === "string");
+  assert.ok(!c.out.lamps.elt, "no bus power: no lamp");
 });
 
 test("serialize/restore round trip with the avionics; a state without o.av (before B2) still restores", () => {
