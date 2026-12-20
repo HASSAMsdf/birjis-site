@@ -1,0 +1,468 @@
+// node --test tests/sim/ : sim/autopilot.js, the GFC 700 servos (pitch, roll, pitch trim). The servo law alone (limits,
+// clutch release, autotrim, serialize/restore), then the closed loop in Node: the real systems (the AFCS inside them),
+// fdm, air data and trim, stepped at 1/120 s through tests/sim/lib/miniloop.mjs in the contract's loop order, every mode
+// engaged through the real keys (docs/flight-contract.md «Phase 4, F12», ق105–ق107).
+// The aircraft is not calibrated yet: the targets below are met by the tuned apsv.* game gains, and must be met again after
+// the calibration (and after the merge with the systems' own autotrim, step F9).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { makeParams } from "../../sim/params.js";
+import { createFdm } from "../../sim/fdm.js";
+import { createAirframe, massProps } from "../../sim/airframe.js";
+import { trim } from "../../sim/trim.js";
+import { createNav } from "../../sim/nav.js";
+import { createGround } from "../../sim/ground.js";
+import { createEngine } from "../../sim/engine.js";
+import { createAirdata } from "../../sim/airdata.js";
+import { createSystems } from "../../sim/systems.js";
+import { createAutopilot } from "../../sim/autopilot.js";
+import { air, FT, KT } from "../../sim/atmosphere.js";
+import { createMiniLoop } from "./lib/miniloop.mjs";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
+const ROWS = J("data/c172s-training-values.json");
+const WORLD = J("data/world.json"), AV = J("data/avionics.json"), CONTROLS = J("data/cockpit-controls.json");
+const GROUND = createGround(WORLD, createNav(WORLD));
+const H = 1 / 120;
+const params = (over = {}) => {
+  const rows = JSON.parse(JSON.stringify(ROWS));
+  for (const [id, value] of Object.entries(over)) { const r = rows.values.find((x) => x.id === id); assert.ok(r, id); r.value = value; }
+  return makeParams(rows);
+};
+const P = params();
+const AF = createAirframe(P);
+const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
+const press = (sys, k) => { sys.press(k); sys.release(k); };
+const ZERO = { elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: 0 };
+
+// a loading of this weight and CG from two stations (as in trim.test.mjs)
+function loadingFor(weight_lb, cg_in, a, b) {
+  const L = (k) => ({ front_lb: [(k.f || 0) / 2, (k.f || 0) / 2], rear_lb: k.r || 0, bag_lb: [k.b || 0, 0] });
+  const mom = (k) => { const m = massProps(AF, P, L(k)); return [m.weight_lb, m.weight_lb * m.cg_in]; };
+  const [w0, m0] = mom({}), [wa, ma] = mom({ [a]: 1 }), [wb, mb] = mom({ [b]: 1 });
+  const A = [[wa - w0, wb - w0], [ma - m0, mb - m0]], r = [weight_lb - w0, weight_lb * cg_in - m0];
+  const det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
+  return L({ [a]: (r[0] * A[1][1] - A[0][1] * r[1]) / det, [b]: (A[0][0] * r[1] - r[0] * A[1][0]) / det });
+}
+const AFT = loadingFor(2400, P.v("cg.aft_in") - 0.3, "r", "b");
+
+// The closed-loop rig: the systems started in the air ("air" start, no preflight test), the fdm trimmed level there
+// (3 km north of XSDR, heading north) at a speed (the throttle set for that trim's RPM) or at the systems' own throttle
+// (free speed), the pilot's controls on the trim's, the engine let settle for the systems alone, then the mini loop.
+function rig({ alt_ft = 4000, kias, load, flaps = 0, p = P, trimStandIn = true } = {}) {
+  const fdm = createFdm(p, { af: createAirframe(p), ground: GROUND, world: WORLD });
+  const a = air(alt_ft * FT);
+  const env0 = { tas_ms: 100 * KT, rho: a.rho, oat_c: a.oat_c, alt_ft, onGround: false };
+  const sys = createSystems(p, { controls: CONTROLS, variant: "2017-2022", seed: 1, start: "air", env: env0, avionics: AV, world: WORLD });
+  const fuel = { l_gal: sys.out.fuel.l_gal, r_gal: sys.out.fuel.r_gal };
+  const tgt = { alt_ft, hdg_deg: 0, x_m: 0, z_m: -3000, fuel, load, flaps_deg: flaps };
+  if (kias) tgt.kias = kias;
+  else Object.assign(tgt, { power: { throttle: sys.sw["eng.throttle"], mixture: sys.sw["eng.mixture"] }, free: "speed" });
+  const r = trim(p, fdm, tgt);
+  assert.ok(r.ok, `trim: ${r.why}`);
+  const engine = createEngine(p);
+  if (kias) {
+    const s0 = fdm.sens();
+    const th = engine.throttleAt(r.eng.rpm, sys.sw["eng.mixture"], s0.rho, s0.tas_ms);
+    assert.ok(th !== null, `a throttle for ${r.eng.rpm} RPM`);
+    sys.set("eng.throttle", th);
+  }
+  if (flaps) sys.set("ctl.flaps_cmd", flaps);
+  sys.set("ctl.trim", r.ctl.trim);
+  sys.set("ctl.yoke", [r.ctl.elevator, r.ctl.aileron]);
+  sys.set("ctl.pedals", [r.ctl.rudder, 0, 0]);
+  const airdata = createAirdata(p);
+  const autopilot = createAutopilot(p);
+  const loop = createMiniLoop({ P: p, sys, fdm, airdata, autopilot, engine, trimStandIn });
+  { // the engine (and the flaps) settle at the trim's air: the systems alone, the aircraft held
+    const ad = airdata.step(H, fdm.sens(), sys.out);
+    const env = { ...fdm.env(), ias_kt: ad.adc.ias_kt, vs_fpm: ad.adc.vs_fpm, palt_ft: ad.adc.palt_ft, alt_ft: ad.adc.palt_ft };
+    for (let i = 0; i < (flaps ? 1200 : 600); i++) sys.step(H, env);
+    airdata.reset();
+  }
+  return { fdm, sys, airdata, autopilot, loop, r };
+}
+
+// ---------------------------------------------------------------- the servo law alone
+const SENS0 = { pitch_deg: 0, roll_deg: 0, w_b: [0, 0, 0] };
+const ON = { on: true, cws: false, trim_interrupt: false, cmd_pitch_deg: 5, cmd_roll_deg: -10, met: { available: true } };
+
+test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it reads its numbers from apsv.* rows", () => {
+  const code = fs.readFileSync(ROOT + "sim/autopilot.js", "utf8");
+  for (const bad of ["Math.random", "Date.now", "performance.", "document.", "window.", "THREE", "require(", "fetch(", ".json\""]) assert.ok(!code.includes(bad), bad);
+  const imports = [...code.matchAll(/^import .* from "(.*)";$/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(imports, ["./atmosphere.js"]);
+  const ids = [...code.matchAll(/"((?:apsv|afcs)\.[a-z_]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(ids, ["afcs.cmd_rate_dps", "apsv.authority", "apsv.autotrim_tau_s", "apsv.autotrim_thresh", "apsv.pitch_gains", "apsv.rate", "apsv.roll_gains"]);
+  for (const id of ids.filter((i) => i.startsWith("apsv."))) {
+    const r = ROWS.values.find((x) => x.id === id);
+    assert.equal(r.source, "قيمة لعبة", id); assert.equal(r.verified, false, id);
+  }
+  assert.throws(() => createAutopilot(null), /needs the params/);
+  assert.throws(() => createAutopilot(params({ "apsv.pitch_gains": [0.1, 0.04] })), /apsv.pitch_gains must be 3 numbers/);
+  assert.throws(() => createAutopilot(params({ "apsv.autotrim_tau_s": -1 })), /autotrim_tau_s/);
+});
+
+test("not engaged (AP off, CWS held, no command): every output is exactly 0 at once and the servo state is cleared", () => {
+  const ap = createAutopilot(P);
+  const build = () => { for (let i = 0; i < 360; i++) ap.step(H, ON, SENS0, { trim: 0 }); };
+  build();
+  const o = ap.step(H, ON, SENS0, { trim: 0 });
+  assert.ok(o.ap_elev > 0.3 && o.ap_ail < -0.3, `effort built: ${o.ap_elev} ${o.ap_ail}`);
+  assert.equal(o.elevator, o.ap_elev * P.v("apsv.authority")[0]);
+  assert.equal(o.aileron, o.ap_ail * P.v("apsv.authority")[1]);
+  for (const [tag, a] of [["AP off", { ...ON, on: false }], ["CWS held", { ...ON, cws: true }], ["no pitch command", { ...ON, cmd_pitch_deg: null }],
+    ["no roll command", { ...ON, cmd_roll_deg: null }], ["no out.ap", null]]) {
+    build();
+    assert.deepStrictEqual(ap.step(H, a, SENS0, { trim: 0 }), ZERO, tag);
+    const s = ap.state();
+    assert.deepStrictEqual([s.engaged, s.pitch.effort, s.pitch.integ, s.roll.effort, s.roll.integ, s.load, s.trim], [false, 0, 0, 0, 0, 0, 0], tag);
+    // engaging again starts from no effort: one step moves it by at most the rate limit
+    const o2 = ap.step(H, ON, SENS0, { trim: 0 });
+    assert.ok(Math.abs(o2.ap_elev) <= P.v("apsv.rate")[0] * H + 1e-15 && Math.abs(o2.ap_ail) <= P.v("apsv.rate")[1] * H + 1e-15, tag);
+  }
+});
+
+test("the effort is rate- and torque-limited, the integrator does not wind up, the roll error wraps", () => {
+  const ap = createAutopilot(P);
+  const [rp, rr] = P.v("apsv.rate"), [aP, aR] = P.v("apsv.authority");
+  const [kp, ki] = P.v("apsv.pitch_gains");
+  let prev = { ap_elev: 0, ap_ail: 0 };
+  // a 5° pitch error: the proportional part is kp·5, the integrator only fills the rest up to the stop
+  for (let i = 0; i < 120 * 60; i++) {
+    const o = ap.step(H, { ...ON, cmd_pitch_deg: 5, cmd_roll_deg: -40 }, SENS0, { trim: 0 });
+    assert.ok(Math.abs(o.ap_elev - prev.ap_elev) <= rp * H + 1e-12 && Math.abs(o.ap_ail - prev.ap_ail) <= rr * H + 1e-12, `step ${i}`);
+    assert.ok(Math.abs(o.ap_elev) <= 1 && Math.abs(o.ap_ail) <= 1);
+    assert.equal(o.elevator, o.ap_elev * aP); assert.equal(o.aileron, o.ap_ail * aR);
+    prev = o;
+  }
+  assert.equal(prev.ap_elev, 1, "at the clutch's torque"); assert.equal(prev.ap_ail, -1);
+  const s = ap.state();
+  assert.ok(s.pitch.integ <= 1 - kp * 5 + ki * 5 * H + 1e-12, `the integrator stopped at the stop: ${s.pitch.integ}`);
+  // the error reverses: the effort leaves the stop at once and runs down at the rate limit (no wound-up integrator to
+  // unload first: the integrator only holds what the proportional part did not give)
+  let t = 0, o = ap.step(H, { ...ON, cmd_pitch_deg: -5, cmd_roll_deg: 40 }, SENS0, { trim: 0 });
+  assert.ok(o.ap_elev < 1 && o.ap_ail > -1, "off the stops at once");
+  while (o.ap_elev > 0 && t < 30) { o = ap.step(H, { ...ON, cmd_pitch_deg: -5, cmd_roll_deg: 40 }, SENS0, { trim: 0 }); t += H; }
+  assert.ok(t <= 1 / rp + 0.2, `from +1 to 0 in ${t.toFixed(2)} s`);
+  // the roll error is the short way round: from 179° to −179° is +2°, a right-wing-down effort
+  const ap2 = createAutopilot(P);
+  for (let i = 0; i < 60; i++) o = ap2.step(H, { ...ON, cmd_pitch_deg: 0, cmd_roll_deg: -179 }, { ...SENS0, roll_deg: 179 }, { trim: 0 });
+  assert.ok(o.ap_ail > 0, `${o.ap_ail}`);
+});
+
+test("autotrim: runs on the sustained load, not on a gust; stops when the load is relieved; off with TRIM INT, no trim servo, at the stop", () => {
+  // a proportional-only pitch servo (gain 0.01/°): the effort is the error / 100 once the rate limit has caught up
+  const p = params({ "apsv.pitch_gains": [0.01, 0, 0], "apsv.roll_gains": [0, 0, 0] });
+  const ap = createAutopilot(p);
+  const [on, off] = p.v("apsv.autotrim_thresh");
+  const run = (err, s, a = ON, ctl = { trim: 0 }, each) => { let o; for (let i = 0; i < Math.round(s * 120); i++) { o = ap.step(H, { ...a, cmd_pitch_deg: err, cmd_roll_deg: 0 }, SENS0, ctl); if (each) each(o, ap.state()); } return o; };
+  // below the start threshold: never runs
+  run(on * 80, 20, ON, { trim: 0 }, (o) => assert.equal(o.ap_trim, 0));
+  // a 0.4 s gust that loads the servo to 0.2 does not run it either
+  run(0, 10);
+  run(40, 0.4, ON, { trim: 0 }, (o) => assert.equal(o.ap_trim, 0));
+  run(0, 10, ON, { trim: 0 }, (o) => assert.equal(o.ap_trim, 0));
+  // a sustained 0.15: starts the step the lagged load passes the start threshold, nose up (the effort's way)
+  let started = null, t = 0;
+  run(15, 10, ON, { trim: 0 }, (o, s) => { t += H; if (started === null) { if (o.ap_trim) { started = t; assert.ok(s.load > on); } else assert.ok(s.load <= on); } else assert.equal(o.ap_trim, 1); });
+  assert.ok(started > 0.3 && started < 10, `started after ${started} s`);
+  // between the thresholds it keeps running; below the stop threshold it stops at once, the load restarting from the effort
+  run(on * 80, 5, ON, { trim: 0 }, (o) => assert.equal(o.ap_trim, 1));
+  let stopped = false;
+  run(off * 60, 2, ON, { trim: 0 }, (o, s) => { if (!stopped && o.ap_trim === 0) { stopped = true; assert.ok(s.pitch.effort < off); assert.equal(s.load, s.pitch.effort); } if (stopped) assert.equal(o.ap_trim, 0); });
+  assert.ok(stopped);
+  // the other way: nose down
+  let o = run(-15, 12);
+  assert.equal(o.ap_trim, -1);
+  // TRIM INT held, the trim servo not available: off at once; at the stop in the running direction: off, the other stop no
+  assert.equal(run(-15, H, { ...ON, trim_interrupt: true }).ap_trim, 0);
+  assert.equal(run(-15, H).ap_trim, -1, "runs again once TRIM INT is let go (the load is still there)");
+  assert.equal(run(-15, H, { ...ON, met: { available: false } }).ap_trim, 0);
+  assert.equal(run(-15, H).ap_trim, -1);
+  assert.equal(run(-15, H, ON, { trim: -1 }).ap_trim, 0, "at the nose-down stop");
+  assert.equal(run(-15, H, ON, { trim: 1 }).ap_trim, -1, "the nose-up stop does not stop a nose-down run");
+  assert.equal(run(-15, H, { ...ON, on: false }).ap_trim, 0);
+});
+
+test("serialize/restore carries the whole servo state: the restored copy gives the same bits; reset is a fresh servo", () => {
+  const A = createAutopilot(P);
+  const input = (i) => [{ ...ON, cmd_pitch_deg: 3 * Math.sin(i / 50), cmd_roll_deg: 20 * Math.cos(i / 70), trim_interrupt: i % 400 > 380 },
+    { pitch_deg: 2 * Math.sin(i / 37), roll_deg: 15 * Math.sin(i / 61), w_b: [0.1 * Math.cos(i / 20), 0.05 * Math.sin(i / 30), 0.02] }, { trim: 0.2 }];
+  for (let i = 0; i < 700; i++) A.step(H, ...input(i));
+  const snap = JSON.parse(JSON.stringify(A.serialize()));
+  assert.deepStrictEqual(snap, A.serialize(), "plain JSON, no −0");
+  assert.ok(snap.pitch.i !== 0 && snap.roll.x !== 0 && snap.load !== 0, "a non-trivial state");
+  const B = createAutopilot(P);
+  B.restore(snap);
+  for (let i = 700; i < 1400; i++) assert.deepStrictEqual(B.step(H, ...input(i)), A.step(H, ...input(i)), `step ${i}`);
+  assert.deepStrictEqual(B.serialize(), A.serialize());
+  assert.throws(() => B.restore({ ...snap, v: 2 }), /version 2/);
+  assert.throws(() => B.restore(null), /version/);
+  B.reset();
+  assert.deepStrictEqual(B.serialize(), createAutopilot(P).serialize());
+});
+
+// ---------------------------------------------------------------- the mini loop
+test("the mini loop follows the contract's loop order and sums the servo onto the pilot's controls", () => {
+  const calls = [];
+  const sysOut = { ctl: { elevator: 0.1, aileron: -0.05, rudder: 0, throttle: 0.5 }, flaps_deg: 10, trim: 0.2, ap: { on: true },
+    eng: { thrust_n: 1000, torque_nm: 200, rpm: 2300 }, fuel: { l_gal: 20, r_gal: 21 } };
+  const sys = { out: sysOut, step(h, env) { calls.push(["sys", env]); }, set() { throw new Error("no trim stand-in expected"); } };
+  const sens = { tas_ms: 50, rho: 1.1, pitch_deg: 1, roll_deg: 0, w_b: [0, 0, 0] };
+  const fdm = { sens: () => sens, env: () => ({ t: 1, alt_m: 1000 }), step(h, inp) { calls.push(["fdm", inp]); } };
+  const airdata = { step(h, s, out) { calls.push(["airdata", out]); return { adc: { ias_kt: 90, vs_fpm: 100, palt_ft: 3500 } }; } };
+  const autopilot = { step(h, apOut, s, ctl) { calls.push(["ap", apOut, s, ctl]); return { elevator: 0.2, aileron: 0.1, ap_elev: 0.4, ap_ail: 0.25, ap_trim: 0 }; } };
+  const loop = createMiniLoop({ P, sys, fdm, airdata, autopilot, arrays: { lights: [1] } });
+  loop.step(H);
+  assert.deepEqual(calls.map((c) => c[0]), ["ap", "fdm", "airdata", "sys"]);
+  const [, apOut, s, ctl] = calls[0];
+  assert.equal(apOut, sysOut.ap); assert.equal(s, sens);
+  assert.deepEqual(ctl, { ...sysOut.ctl, flaps_deg: 10, trim: 0.2 });
+  const inp = calls[1][1];
+  near(inp.ctl.elevator, 0.3, 1e-15, "pilot + servo"); near(inp.ctl.aileron, 0.05, 1e-15, "pilot + servo");
+  assert.deepEqual(inp.eng, sysOut.eng); assert.deepEqual(inp.fuel, sysOut.fuel);
+  assert.deepEqual(calls[3][1], { t: 1, alt_m: 1000, ias_kt: 90, vs_fpm: 100, palt_ft: 3500, alt_ft: 3500, ap_elev: 0.4, ap_ail: 0.25, ap_trim: 0, lights: [1] });
+  assert.deepEqual(loop.standIn, { torque: 0, trim: 0 }, "the systems gave the torque");
+});
+function near(a, b, tol, msg) { assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`); }
+
+test("the mini loop's F9 stand-ins: the torque from the engine model, the autotrim at sys.met_trim_rate (off with trimStandIn false)", () => {
+  const rate = P.v("sys.met_trim_rate");
+  for (const standIn of [true, false]) {
+    const R = rig({ kias: 100, trimStandIn: standIn });
+    const fake = { step: () => ({ elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: -1 }) };
+    const loop = createMiniLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: fake, trimStandIn: standIn });
+    const t0 = R.sys.out.trim;
+    loop.run(1);
+    if (typeof R.sys.out.eng.torque_nm !== "number") assert.equal(loop.standIn.torque, 120);
+    // this checkout's systems do not move the trim from env.ap_trim yet (F9): the stand-in does, or nothing does
+    const moved = t0 - R.sys.out.trim;
+    if (standIn) { near(moved, rate * 1, 1e-9, "one second at the trim rate"); assert.equal(loop.standIn.trim, 120); }
+    else { assert.equal(loop.standIn.trim, 0); assert.ok(moved === 0 || Math.abs(moved - rate) < 1e-9, `the systems' own autotrim, or none: ${moved}`); }
+  }
+});
+
+// ---------------------------------------------------------------- the closed loop
+test("ROL: CWS frees the controls while held; let go in a 15° bank, ROL holds that bank within ±1°", (t) => {
+  const { loop, sys, r } = rig({ kias: 100 });
+  loop.run(0.5);
+  press(sys, "ap.key_ap");
+  loop.run(1);
+  assert.equal(sys.out.ap.on, true); assert.equal(sys.out.ap.lat.active, "ROL"); assert.equal(sys.out.ap.vert.active, "PIT");
+  sys.press("ap.cws");
+  let n = 0;
+  sys.set("ctl.yoke", [r.ctl.elevator, r.ctl.aileron + 0.15]);
+  while (loop.env.roll_deg < 15 && n++ < 1200) {
+    loop.step(H);
+    if (n > 1) { assert.deepStrictEqual(loop.servo, ZERO, "CWS held: the clutches open"); assert.equal(sys.out.ap.on, true); }
+  }
+  assert.ok(loop.env.roll_deg >= 15, "rolled into the bank");
+  sys.set("ctl.yoke", [r.ctl.elevator, r.ctl.aileron]);
+  sys.release("ap.cws");
+  loop.step(H);
+  const ref = sys.out.ap.roll_ref;
+  assert.ok(ref > 14 && ref < 22, `the bank at release is the reference: ${ref}`);
+  loop.run(3);
+  let dev = 0;
+  loop.run(20, H, (L) => { dev = Math.max(dev, Math.abs(L.env.roll_deg - ref)); });
+  t.diagnostic(`ROL: bank ${ref.toFixed(2)}°, held within ${dev.toFixed(2)}°`);
+  assert.ok(dev <= 1, `ROL bank within ±1°: ${dev.toFixed(2)}`);
+});
+
+for (const [kias, flaps, load, tag] of [[100, 0, undefined, "100 KIAS"], [65, 30, AFT, "65 KIAS, flaps 30, aft CG"]]) {
+  test(`HDG: a 90° heading change at ${tag} overshoots ≤ 5° and settles on the bug; ALT holds ±20 ft through the turn`, (t) => {
+    const { loop, sys } = rig({ kias, flaps, load });
+    loop.run(0.5);
+    press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+    loop.run(1);
+    const ref = sys.out.ap.alt_ref;
+    sys.turn("ap.hdg_bug", wrap180(90 - sys.out.ap.hdg_bug));
+    press(sys, "ap.key_hdg_mode");
+    assert.equal(sys.out.ap.lat.active, "HDG");
+    let over = -1e9, altDev = 0;
+    loop.run(60, H, (L) => { over = Math.max(over, wrap180(L.env.hdg_deg - 90)); altDev = Math.max(altDev, Math.abs(L.env.alt_ft - ref)); });
+    t.diagnostic(`HDG ${tag}: overshoot ${over.toFixed(2)}°, ALT within ${altDev.toFixed(1)} ft`);
+    assert.ok(over <= 5, `overshoot ${over.toFixed(2)}°`);
+    assert.ok(Math.abs(wrap180(loop.env.hdg_deg - 90)) <= 1, `on the bug: ${loop.env.hdg_deg.toFixed(2)}`);
+    assert.ok(altDev <= 20, `ALT ±20 ft: ${altDev.toFixed(1)}`);
+    assert.equal(sys.out.ap.vert.active, "ALT");
+  });
+}
+
+test("VS: a 700 fpm climb at full power holds ±100 fpm, ALTS captures 1000 ft up and ALT holds ±20 ft after", (t) => {
+  const { loop, sys } = rig();
+  loop.run(0.5);
+  press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+  loop.run(2);
+  const alt0 = sys.out.ap.alt_ref, target = alt0 + 1000;
+  sys.turn("ap.alt_sel_outer", Math.round((target - sys.out.ap.alt_sel) / 1000));
+  sys.turn("ap.alt_sel", Math.round((target - sys.out.ap.alt_sel) / 100));
+  assert.equal(sys.out.ap.alt_sel, target);
+  sys.set("eng.throttle", 1);
+  press(sys, "ap.key_vs");
+  for (let k = 0; k < 7; k++) press(sys, "ap.key_up");
+  assert.equal(sys.out.ap.vert.active, "VS"); assert.equal(sys.out.ap.vs_ref, 700);
+  assert.ok(sys.out.ap.vert.armed.includes("ALTS"));
+  const t0 = loop.env.t;
+  let vsDev = 0, capT = null, over = 0, altDev = 0, n = 0;
+  loop.run(150, H, (L) => {
+    const ap = sys.out.ap, t = L.env.t - t0;
+    if (ap.vert.active === "VS" && t > 12) { vsDev = Math.max(vsDev, Math.abs(L.env.vs_fpm - ap.vs_ref)); n++; }
+    if (ap.vert.active === "ALT" && capT === null) capT = t;
+    over = Math.max(over, L.env.alt_ft - target);
+    if (capT !== null && t > capT + 3) altDev = Math.max(altDev, Math.abs(L.env.alt_ft - target));
+  });
+  t.diagnostic(`VS: within ${vsDev.toFixed(0)} fpm from 12 s on, ALT at ${capT.toFixed(0)} s, overshoot ${over.toFixed(1)} ft, then within ${altDev.toFixed(1)} ft`);
+  assert.ok(n > 120 * 30, `a long VS climb was measured (${(n / 120).toFixed(0)} s)`);
+  assert.ok(vsDev <= 100, `VS ±100 fpm after the entry: ${vsDev.toFixed(0)}`);
+  assert.ok(capT !== null && capT < 140, `ALTS → ALT at ${capT}`);
+  assert.equal(sys.out.ap.alt_ref, target);
+  assert.ok(over <= 20, `capture overshoot ${over.toFixed(1)} ft`);
+  assert.ok(altDev <= 20, `ALT ±20 ft after the capture: ${altDev.toFixed(1)}`);
+});
+
+test("FLC: from cruise to a full-power climb at a selected 75 kt: settled within 30 s, then ±3 kt", (t) => {
+  const { loop, sys } = rig();
+  loop.run(0.5);
+  press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+  loop.run(1);
+  const target = sys.out.ap.alt_ref + 2000;
+  sys.turn("ap.alt_sel_outer", Math.round((target - sys.out.ap.alt_sel) / 1000));
+  assert.equal(sys.out.ap.alt_sel, target);
+  sys.set("eng.throttle", 1);
+  press(sys, "ap.key_flc");
+  assert.equal(sys.out.ap.vert.active, "FLC");
+  const steps = sys.out.ap.flc_ref - 75;
+  for (let k = 0; k < steps; k++) press(sys, "ap.key_up");
+  assert.equal(sys.out.ap.flc_ref, 75);
+  const t0 = loop.env.t;
+  let dev = 0, climb = Infinity;
+  // a 30-kt slow-down: the nose goes to the 15° pitch limit first, the speed bleeds off in about half a minute
+  loop.run(60, H, (L) => { if (L.env.t - t0 > 30) { dev = Math.max(dev, Math.abs(L.env.ias_kt - 75)); climb = Math.min(climb, L.env.vs_fpm); } });
+  t.diagnostic(`FLC: within ${dev.toFixed(2)} kt from 30 s on, climbing at least ${climb.toFixed(0)} fpm`);
+  assert.equal(sys.out.ap.vert.active, "FLC");
+  assert.ok(climb > 200, `climbing: ${climb.toFixed(0)} fpm`);
+  assert.ok(dev <= 3, `FLC ±3 kt: ${dev.toFixed(2)}`);
+});
+
+test("NAV: the CDI on NAV2 (a VOR), the course set direct, NAV captures and tracks within half a dot", (t) => {
+  const { loop, sys } = rig({ kias: 100 });
+  loop.run(0.5);
+  const cdiKey = "pfd.softkey_" + (sys.out.av.pfd.softkeys.findIndex((s) => s.label === "CDI") + 1);
+  for (let i = 0; i < 3 && sys.out.av.pfd.cdi.source !== "NAV2"; i++) { press(sys, cdiKey); loop.run(0.1); }
+  assert.equal(sys.out.av.pfd.cdi.source, "NAV2");
+  const v = sys.out.av.nav.nav2;
+  assert.equal(v.kind, "VOR"); assert.ok(v.inRange);
+  sys.turn("nav.crs", Math.round(wrap180(v.bearing_to - sys.out.av.pfd.navCrs.NAV2)));
+  loop.run(0.1);
+  press(sys, "ap.key_ap"); press(sys, "ap.key_alt"); press(sys, "ap.key_nav");
+  loop.run(0.2);
+  assert.equal(sys.out.ap.lat.active, "VOR");
+  let dots = 0;
+  loop.run(45, H, (L) => { if (L.env.t > 1) dots = Math.max(dots, Math.abs(sys.out.av.nav.nav2.dots)); });
+  assert.equal(sys.out.ap.lat.active, "VOR");
+  t.diagnostic(`NAV: within ${dots.toFixed(2)} dots`);
+  assert.ok(dots <= 0.5, `within ${dots.toFixed(2)} dots`);
+  assert.ok(Math.abs(loop.env.roll_deg) < 3, "tracking with the wings nearly level");
+});
+
+test("AP DISC frees the controls at once: no servo effort, no trim run, and the AP stays off", () => {
+  const { loop, sys } = rig({ kias: 100 });
+  loop.run(0.5);
+  press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+  sys.turn("ap.hdg_bug", 60); press(sys, "ap.key_hdg_mode");
+  sys.set("ctl.trim", sys.out.trim + 0.4);      // the pilot rolls the trim wheel nose up: the servo and the autotrim work
+  loop.run(3);
+  assert.ok(loop.servo.ap_trim !== 0 && Math.abs(loop.servo.ap_elev) > 0.1 && Math.abs(loop.servo.ap_ail) > 0.05, "working before: rolling into the turn, trimming");
+  sys.press("ap.disc");
+  assert.equal(sys.out.ap.on, false, "disconnected on the press");
+  assert.equal(sys.out.ap.trim_interrupt, true, "the trim motor's power off while held (CRG p113)");
+  const tr = sys.out.trim;
+  loop.run(1, H, (L) => assert.deepStrictEqual(L.servo, ZERO));
+  sys.release("ap.disc");
+  loop.run(2, H, (L) => assert.deepStrictEqual(L.servo, ZERO));
+  assert.equal(sys.out.ap.on, false);
+  assert.equal(sys.out.trim, tr, "the trim wheel did not move");
+});
+
+test("trim motor failed: the pitch servo keeps the load, ELE and PTRM alerts and PITCH TRIM come; working, the autotrim unloads it", (t) => {
+  const [ptFrac, ptDelay] = P.v("sys.pitch_trim_annun");
+  const res = {};
+  for (const failed of [true, false]) {
+    const { loop, sys } = rig({ kias: 100 });
+    loop.run(0.5);
+    press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+    loop.run(2);
+    if (failed) sys.fail("afcs_trim", true);
+    loop.run(0.5);
+    sys.set("ctl.trim", sys.out.trim + 0.5);       // half the trim range nose up: the servo must hold the nose down
+    const t0 = loop.env.t;
+    let trimNonZero = 0, wrongWay = 0, ele = null, pitchTrim = null, over = 0;
+    loop.run(30, H, (L) => {
+      const t = L.env.t - t0;
+      if (L.servo.ap_trim) { trimNonZero++; if (L.servo.ap_trim !== Math.sign(L.servo.ap_elev)) wrongWay++; }
+      const ids = (sys.out.ap.alerts || []).map((a) => a.id);
+      if (ele === null && ids.includes("ELE DN")) ele = t;
+      if (pitchTrim === null && sys.out.annun.includes("PITCH TRIM")) pitchTrim = t;
+      if (Math.abs(L.servo.ap_elev) > ptFrac) over += H;
+    });
+    res[failed] = { trimNonZero, wrongWay, ele, pitchTrim, eff: loop.servo.ap_elev, over, ids: (sys.out.ap.alerts || []).map((a) => a.id), standIn: loop.standIn.trim, on: sys.out.ap.on };
+  }
+  const f = res[true], w = res[false];
+  t.diagnostic(`trim failed: ELE DN at ${f.ele?.toFixed(1)} s, PITCH TRIM at ${f.pitchTrim?.toFixed(1)} s, effort ${f.eff.toFixed(3)}; working: effort ${w.eff.toFixed(3)}, the stand-in moved the trim ${w.standIn} steps`);
+  assert.equal(f.trimNonZero, 0, "no trim servo: ap_trim stays 0");
+  assert.ok(f.ids.includes("PTRM") && f.ids.includes("ELE DN"), f.ids.join(","));
+  assert.ok(f.ele !== null && f.ele >= P.v("afcs.mistrim_s") - 0.1, `ELE DN after ${f.ele}`);
+  assert.ok(f.pitchTrim !== null && f.pitchTrim >= ptDelay - 0.1, `PITCH TRIM after ${f.pitchTrim}`);
+  assert.ok(f.eff < -ptFrac, `the servo still holds the load: ${f.eff}`);
+  assert.equal(f.on, true, "a trim failure does not disconnect the AP");
+  assert.ok(w.trimNonZero > 0 && w.wrongWay === 0, `the autotrim ran the effort's way (${w.trimNonZero} steps)`);
+  assert.ok(w.standIn > 0, "moved by the mini loop's F9 stand-in in this checkout");
+  assert.ok(Math.abs(w.eff) < P.v("apsv.autotrim_thresh")[0], `unloaded: ${w.eff}`);
+  assert.equal(w.ele, null); assert.equal(w.pitchTrim, null);
+  assert.ok(w.over < f.over, `less time above ${ptFrac}: ${w.over.toFixed(1)} s vs ${f.over.toFixed(1)} s`);
+});
+
+test("ALT after a disturbance: no porpoising (the pitch gains are also the ALT loop's) at the slow and the fast end", (t) => {
+  for (const [kias, flaps, load] of [[65, 30, AFT], [118, 0, undefined]]) {
+    const { loop, sys } = rig({ kias, flaps, load });
+    loop.run(0.5);
+    press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+    loop.run(5);
+    const y = sys.sw["ctl.yoke"].slice();
+    sys.set("ctl.yoke", [y[0] + 0.15, y[1]]);      // a one-second pull on the yoke
+    loop.run(1);
+    sys.set("ctl.yoke", y);
+    const ref = sys.out.ap.alt_ref, t0 = loop.env.t;
+    let dev = 0, vsLate = 0;
+    loop.run(25, H, (L) => { dev = Math.max(dev, Math.abs(L.env.alt_ft - ref)); if (L.env.t - t0 > 15) vsLate = Math.max(vsLate, Math.abs(L.env.vs_fpm)); });
+    t.diagnostic(`ALT pull at ${kias} KIAS: ${dev.toFixed(1)} ft at most, |VS| ${vsLate.toFixed(0)} fpm 15–25 s after`);
+    assert.ok(dev <= 30, `${kias} KIAS: back from the pull within ${dev.toFixed(1)} ft`);
+    assert.ok(vsLate <= 100, `${kias} KIAS: settled, |VS| ${vsLate.toFixed(0)} fpm 15–25 s after`);
+  }
+});
+
+test("the closed loop is deterministic, and a restored servo flies on with the same bits", () => {
+  const fly = () => {
+    const R = rig({ kias: 90 });
+    R.fdm.wind.set({ turb: 1 });
+    R.loop.run(0.5);
+    press(R.sys, "ap.key_ap"); press(R.sys, "ap.key_alt");
+    R.sys.turn("ap.hdg_bug", -30); press(R.sys, "ap.key_hdg_mode");
+    R.loop.run(8);
+    return R;
+  };
+  const A = fly(), B = fly();
+  assert.deepStrictEqual(A.autopilot.serialize(), B.autopilot.serialize());
+  assert.deepStrictEqual(A.fdm.sens(), B.fdm.sens());
+  // B's servo is replaced by a copy restored from its own snapshot: the flight goes on bit for bit as A's
+  const copy = createAutopilot(P);
+  copy.restore(JSON.parse(JSON.stringify(B.autopilot.serialize())));
+  const loopB = createMiniLoop({ P, sys: B.sys, fdm: B.fdm, airdata: B.airdata, autopilot: copy });
+  for (let i = 0; i < 600; i++) { A.loop.step(H); loopB.step(H); assert.deepStrictEqual(loopB.servo, A.loop.servo, `step ${i}`); }
+  assert.deepStrictEqual(B.fdm.sens(), A.fdm.sens());
+});
