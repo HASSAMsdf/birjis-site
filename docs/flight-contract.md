@@ -77,7 +77,8 @@ sys.out           // read-only results, recomputed by step():
   radio: { com_active, com_stby, nav_active, nav_stby, mic: "COM1"|"COM2", tx, com_vol, nav_vol }   // the knobs' (boxed) radio
   ap:    { on, fd, lmode: "ROL"|"HDG", vmode: "PIT"|"ALT"|"VS", hdg_bug_deg, alt_sel_ft, vs_fpm, alt_hold_ft, pitch_ref_deg,
            trim_cmd: -1|0|1 (manual electric trim running), cws (CWS held with the AP on) }
-  nav:   { baro_inhg, sb_baro_inhg, gi275_baro_inhg, crs_deg }
+  nav:   { baro_inhg, sb_baro_inhg, gi275_baro_inhg, crs_deg,
+           gi275: { unit: "IN"|"HPA", hpa, menu: null | { items, item }, batt_pct } }   // the GI 275 knob menu (ق36)
   av:    the whole av.out of sim/avionics.js (with opts.avionics only); radio/ap/nav/disp/lamps are then views of it (below)
   disp:  { reversion }       // PFD shows the engine strip when the MFD has no power or reversion is on (IM 7-9)
   lamps: { [controlId]: true }   // lit keys (COM1/COM2, AP, FD, HDG, ALT, VS); every pressed momentary key also lights 0.3 s
@@ -319,6 +320,13 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   - `stby_batt_ctl` and `main_sense` (WARN): the standby battery controller. Without its power it does not charge the standby
     battery; without its main-bus sense it takes the main bus as lost and, ARM, connects the standby battery to ESS (STBY BAT,
     S amps negative). Inferred: `cb_xfeed_warn` is `confirmed:false`.
+
+### The GI 275 knob (2023+, decision ق36)
+`nav.gi275_baro` (`gi275_knob`, `positions.push: "menu"`), owned by `sim/systems.js`, with the GI 275 powered (`pwr.gi275`):
+turn = its baro setting (0.01 inHg, or `av.baro_step_hpa` hPa when its unit is HPA); push = opens its menu `GI275_MENU`
+(BARO UNITS, BACK); with the menu open the knob scrolls it (wrapping) and a push picks (BARO UNITS switches IN/HPA) and closes it
+(event `gi275_menu`). No power closes the menu and a push does nothing. `displays.js` draws the menu (Latin) with the internal
+battery charge, and the baro box in the chosen unit. Not in our documents: `confirmed:false`.
 
 ### Manual electric trim (MET) and the wheel keys
 - The two halves `ap.met_l` / `ap.met_r` (rotary NOSE DN / OFF / NOSE UP, spring back to OFF on release): `ctl.trim` moves at

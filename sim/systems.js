@@ -90,6 +90,10 @@ const AUDIO_SEL = [
 
 const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
 const mod = (a, n) => ((a % n) + n) % n;
+// the GI 275 standby's knob menu (2023+; not in our documents: assumed, confirm_why in the controls file): the knob scrolls it,
+// a push picks. BARO UNITS switches its baro setting between inches and hectopascals; BACK closes it. 1 inHg in hPa (unit conversion)
+export const GI275_MENU = ["BARO UNITS", "BACK"];
+const HPA_PER_INHG = 33.8639;
 const deep = (o) => JSON.parse(JSON.stringify(o));
 
 function table(rows, x) {
@@ -214,6 +218,7 @@ export function createSystems(P, opts = {}) {
   const baroStep = Math.round(v("sys.baro_step_inhg") * 100);
   const baroRange = v("sys.baro_range_inhg").map((x) => Math.round(x * 100));
   const baroDef = Math.round(v("sys.baro_default_inhg") * 100);
+  const baroStepHpa = v("av.baro_step_hpa");
 
   // ---- state (everything serialize() needs) ----
   const sw = {};
@@ -237,6 +242,7 @@ export function createSystems(P, opts = {}) {
     flaps: 0, flapsMoving: false, metCmd: 0,
     radio: { com: [kHz(comA), kHz(comS)], nav: [kHz(navA), kHz(navS)] },
     nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: v("sys.crs_default_deg") },
+    gi275Menu: { open: false, item: 0 }, gi275Unit: "IN",
     ap: { on: false, fd: false, lmode: "ROL", vmode: "PIT", hdg: v("sys.hdg_bug_default_deg"), altSel: 0, vs: 0, altHold: 0, pitchRef: 0 },
     fail: Object.fromEntries(FAILURES.map((f) => [f, false])),
     flash: {},
@@ -479,6 +485,7 @@ export function createSystems(P, opts = {}) {
         gi275 = S.gi275Soc > 0;
       } else S.gi275On = false;
     }
+    if (!gi275) S.gi275Menu.open = false;   // no power: its menu is gone
 
     // every avionics unit: the feed of its own breaker(s) (a load without a breaker row would keep its bus: none today)
     const pw = {
@@ -655,6 +662,11 @@ export function createSystems(P, opts = {}) {
     if (k.startsWith("radio.")) return pw.radios;
     return true;
   }
+  // the GI 275's baro unit and setting in that unit, its menu (items, the highlighted one) and its battery charge for the menu
+  function gi275View() {
+    const M = S.gi275Menu, inhg = S.nav.gi / 100;
+    return { unit: S.gi275Unit, hpa: Math.round(inhg * HPA_PER_INHG), menu: M.open ? { items: GI275_MENU.slice(), item: M.item } : null, batt_pct: Math.round(S.gi275Soc * 100) };
+  }
   function writeOut() {
     const d = S.d;
     const e = S.eng;
@@ -700,7 +712,7 @@ export function createSystems(P, opts = {}) {
         alt_ref_ft: ap.vert && ap.vert.active === "ALT" && Number.isFinite(ap.alt_ref) ? ap.alt_ref : null,
       };
       out.nav = {
-        baro_inhg: N.baro_inhg, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100,
+        baro_inhg: N.baro_inhg, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100, gi275: gi275View(),
         crs_deg: Number.isFinite(N.crs_deg) ? N.crs_deg : null,
         cdi_src: N.cdi ? N.cdi.source : null, cdi_dots: N.cdi && Number.isFinite(N.cdi.dev_dots) ? N.cdi.dev_dots : null,
       };
@@ -717,7 +729,7 @@ export function createSystems(P, opts = {}) {
         alt_sel_ft: S.ap.altSel, vs_fpm: S.ap.vs, alt_hold_ft: S.ap.altHold, pitch_ref_deg: S.ap.pitchRef,
         trim_cmd: S.metCmd || 0, cws: S.ap.on && !!S.held["ap.cws"],
       };
-      out.nav = { baro_inhg: S.nav.baro / 100, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100, crs_deg: S.nav.crs };
+      out.nav = { baro_inhg: S.nav.baro / 100, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100, gi275: gi275View(), crs_deg: S.nav.crs };
       out.disp = { reversion: S.sw["disp.backup"] === "ON" || !d.pw.mfd || S.fail.pfd };
     }
     out.lamps = lampsNow(d);
@@ -849,7 +861,12 @@ export function createSystems(P, opts = {}) {
       case "radio.nav_inner": if (pw.nav1) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, false); break;
       case "nav.baro": if (pw.pfd) S.nav.baro = clamp(S.nav.baro + clicks * baroStep, baroRange[0], baroRange[1]); break;
       case "nav.sb_baro": S.nav.sb = clamp(S.nav.sb + clicks * baroStep, baroRange[0], baroRange[1]); break;
-      case "nav.gi275_baro": if (pw.gi275) S.nav.gi = clamp(S.nav.gi + clicks * baroStep, baroRange[0], baroRange[1]); break;
+      case "nav.gi275_baro":
+        if (!pw.gi275) break;
+        if (S.gi275Menu.open) S.gi275Menu.item = mod(S.gi275Menu.item + clicks, GI275_MENU.length);   // the menu: the knob scrolls it
+        else if (S.gi275Unit === "HPA") S.nav.gi = clamp(((Math.round((S.nav.gi / 100) * HPA_PER_INHG) + clicks * baroStepHpa) / HPA_PER_INHG) * 100, baroRange[0], baroRange[1]);
+        else S.nav.gi = clamp(S.nav.gi + clicks * baroStep, baroRange[0], baroRange[1]);
+        break;
       case "nav.crs": if (pw.pfd) S.nav.crs = 1 + mod(S.nav.crs - 1 + clicks, 360); break;
       case "ap.hdg_bug": if (pw.pfd) S.ap.hdg = 1 + mod(S.ap.hdg - 1 + clicks, 360); break;
       case "ap.alt_sel": if (pw.pfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelStep, altSelLo, altSelHi); break;
@@ -873,6 +890,16 @@ export function createSystems(P, opts = {}) {
     switch (k) {
       case "radio.com_swap": if (pw.com1) S.radio.com.reverse(); break;
       case "radio.nav_swap": if (pw.nav1) S.radio.nav.reverse(); break;
+      case "nav.gi275_baro": {   // the GI 275 knob's push: opens its menu; in the menu, picks the highlighted item
+        if (!pw.gi275) break;
+        const M = S.gi275Menu;
+        if (!M.open) { M.open = true; M.item = 0; emit("gi275_menu", { open: true }); break; }
+        const it = GI275_MENU[M.item];
+        if (it === "BARO UNITS") S.gi275Unit = S.gi275Unit === "HPA" ? "IN" : "HPA";
+        M.open = false;
+        emit("gi275_menu", { open: false, picked: it, unit: S.gi275Unit });
+        break;
+      }
       case "ap.hdg_bug":
         if (pw.pfd && Number.isFinite(env.hdg_deg)) S.ap.hdg = 1 + mod(Math.round(env.hdg_deg) - 1, 360);
         break;
@@ -1084,6 +1111,8 @@ export function createSystems(P, opts = {}) {
     rng.setState(S.rng);
     S.variant = variant;
     if (!Number.isFinite(S.metCmd)) S.metCmd = 0;
+    if (!S.gi275Menu || typeof S.gi275Menu !== "object") S.gi275Menu = { open: false, item: 0 };   // a state from before the menu
+    if (S.gi275Unit !== "HPA") S.gi275Unit = "IN";
     if (!S.envGiven || typeof S.envGiven !== "object") S.envGiven = pick(S.env);
     for (const f of FAILURES) if (typeof S.fail[f] !== "boolean") S.fail[f] = false;
     if (AVD) {

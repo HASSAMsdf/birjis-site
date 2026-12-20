@@ -684,11 +684,22 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
     drawSpeedTape(ctx, GI.spd, s.ias, K, { ppk: 3.6, s: 0.82 });
     drawAltTape(ctx, GI.alt, s.alt, NaN, { ppf: 0.36, s: 0.82, step: V.altStep });
     text(ctx, hdg3(V.hdg) + "°", c + 2, 42, 26, C.white, "center");
-    const b = num(V.nav.gi275_baro_inhg, NaN);
-    text(ctx, Number.isFinite(b) ? b.toFixed(2) + "IN" : "--.--IN", c, 462, 21, C.cyan, "center");
+    const b = num(V.nav.gi275_baro_inhg, NaN), g = V.nav.gi275 || {};
+    text(ctx, !Number.isFinite(b) ? "--.--IN" : g.unit === "HPA" && Number.isFinite(g.hpa) ? g.hpa + "HPA" : b.toFixed(2) + "IN", c, 462, 21, C.cyan, "center");
     if (V.giBatt) {   // running on its own battery
       box(ctx, 96, 410, 40, 20, null, C.amber, 2, 2); ctx.fillStyle = C.amber; ctx.fillRect(136, 416, 4, 8); ctx.fillRect(100, 414, 22, 12);
       text(ctx, "BATT", 116, 444, 16, C.amber, "center");
+    }
+    if (g.menu && Array.isArray(g.menu.items)) {   // the knob's menu (sim/systems.js GI275_MENU): the highlighted item boxed in cyan
+      const items = g.menu.items, w = 260, rh = 40, h = 64 + items.length * rh, x = c - w / 2, y = c - h / 2;
+      box(ctx, x, y, w, h, "rgba(0,0,0,0.88)", C.white, 2, 4);
+      text(ctx, "MENU", c, y + 22, 18, C.white, "center");
+      items.forEach((it, i) => {
+        const yy = y + 48 + i * rh, on = i === g.menu.item;
+        if (on) box(ctx, x + 14, yy - 2, w - 28, rh - 6, null, C.cyan, 2, 3);
+        text(ctx, it === "BARO UNITS" ? `BARO UNITS  ${g.unit === "HPA" ? "HPA" : "IN"}` : it, c, yy + rh / 2 - 5, 18, on ? C.cyan : C.white, "center");
+      });
+      if (Number.isFinite(g.batt_pct)) text(ctx, `BATT ${g.batt_pct}%`, c, y + h - 10, 15, C.grey, "center");
     }
   }
 
@@ -829,7 +840,7 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
     pfd: (V, now) => (!V.pfdOn ? "off" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) : ""}`),
     mfd: (V, now) => (!V.mfdOn ? "off" : mfdRev(V) ? `R|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${sigEis(V, now)}`
       : `M|${sigEis(V, now)}|${sigTop(V)}|${q(V.map.x_m, 1)},${q(V.map.z_m, 1)},${q(num(V.map.hdg_deg, V.hdg), 1)},${ringNm(V)},${aptId(V.map.airport)}`),
-    gi275: (V) => (!V.giOn ? "off" : `${q(V.sb.ias, 0.1)},${q(V.sb.alt, 1)},${q(V.sb.pitch, 0.05)},${q(V.sb.roll, 0.05)},${q(V.hdg, 0.5)},${q(V.slip, 0.02)},${V.nav.gi275_baro_inhg},${V.giBatt},${q(V.altStep, 1)}`),
+    gi275: (V) => (!V.giOn ? "off" : `${q(V.sb.ias, 0.1)},${q(V.sb.alt, 1)},${q(V.sb.pitch, 0.05)},${q(V.sb.roll, 0.05)},${q(V.hdg, 0.5)},${q(V.slip, 0.02)},${V.nav.gi275_baro_inhg},${V.giBatt},${q(V.altStep, 1)},${JSON.stringify(V.nav.gi275 || null)}`),
     standby: (V, now) => `${q(V.sb.ias, 0.2)},${q(V.sb.alt, 2)},${q(V.sb.pitch, 0.1)},${q(V.sb.roll, 0.1)},${V.nav.sb_baro_inhg},${V.sb.aiFlag ? q(Number.isFinite(V.t) ? V.t * 1000 : now, 33) : "-"}`,
     compass: (V) => `${q(V.hdg, 0.2)}`,
     aoa: (V) => `${V.aoaOn},${q(V.aoa, 0.02)}`,

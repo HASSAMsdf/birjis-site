@@ -572,12 +572,12 @@
   },
   {
    "id": "gi275_knob",
-   "fn_en": "Knob of the electronic standby: turning it sets its barometric pressure; pressing opens its menu.",
-   "fn_ar": "مقبض الجهاز الاحتياطي الإلكتروني: تدويره يضبط ضغط الارتفاع، والضغط عليه يفتح قائمته.",
+   "fn_en": "Knob of the electronic standby: turning it sets its barometric pressure (in inches or hectopascals); pressing opens its menu, which the knob scrolls and a second press picks from: BARO UNITS (inches or hectopascals) or BACK. The menu also shows the charge of its internal battery.",
+   "fn_ar": "مقبض الجهاز الاحتياطي الإلكتروني: تدويره يضبط ضغط الارتفاع (بالإنش أو بالهيكتوباسكال)، والضغط عليه يفتح قائمته، فالتدوير يتنقل فيها والضغطة الثانية تختار: BARO UNITS (وحدة الضغط) أو BACK للرجوع. وتعرض القائمة شحن بطاريته الداخلية.",
    "src": "Not in sources",
    "confirmed": false,
-   "behaviour": "Turn: nav.gi275_baro +/- one step; push: small menu (brightness, battery status) [NC]. Variant 2023+.",
-   "confirm_why": "Not documented. Assumed baro set on turn, menu on push."
+   "behaviour": "Turn: nav.gi275_baro +/- one step in the chosen unit (menu closed) or the highlighted menu item (menu open); push: opens the menu (BARO UNITS, BACK; battery charge shown) or picks the highlighted item [NC]. Variant 2023+.",
+   "confirm_why": "Not documented in our sources. Assumed: turning sets the baro in the chosen unit; pushing opens a small menu (baro units, back, battery charge) that the knob scrolls and a push picks from."
   },
   {
    "id": "master_alt",

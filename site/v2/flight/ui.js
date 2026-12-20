@@ -149,7 +149,12 @@ function driven(key, out) {
     case "radio.com_stby": case "radio.com_active": return r.com_active == null ? [] : [["الفعّال", `COM ${fx(r.com_active, 3)}`], ["الاحتياطي", fx(r.com_stby, 3)]];
     case "nav.baro_inhg": return nav.baro_inhg == null ? [] : [["ضبط الضغط", `${fx(nav.baro_inhg, 2)} inHg`]];
     case "nav.sb_baro_inhg": return nav.sb_baro_inhg == null ? [] : [["ضبط الضغط", `${fx(nav.sb_baro_inhg, 2)} inHg`]];
-    case "nav.gi275_baro_inhg": return nav.gi275_baro_inhg == null ? [] : [["ضبط الضغط", `${fx(nav.gi275_baro_inhg, 2)} inHg`]];
+    case "nav.gi275_baro_inhg": {
+      const g = nav.gi275 || {};
+      if (g.menu && Array.isArray(g.menu.items)) return [["القائمة مفتوحة، المختار", g.menu.items[g.menu.item] || ""]];
+      if (nav.gi275_baro_inhg == null) return [];
+      return [["ضبط الضغط", g.unit === "HPA" && Number.isFinite(g.hpa) ? `${g.hpa} hPa` : `${fx(nav.gi275_baro_inhg, 2)} inHg`]];
+    }
     case "nav.crs_deg": return nav.crs_deg == null ? [] : [["المسار المختار", `CRS ${deg3(nav.crs_deg)}`]];
     case "ap.hdg_bug_deg": return ap.hdg_bug_deg == null ? [] : [["مؤشر الاتجاه", `HDG ${deg3(ap.hdg_bug_deg)}`]];
     case "ap.alt_sel_ft": return ap.alt_sel_ft == null ? [] : [["الارتفاع المختار", `${Math.round(num(ap.alt_sel_ft))} ft`]];
