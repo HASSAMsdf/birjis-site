@@ -2,5 +2,5 @@
   "private": true,
   "type": "module",
   "main": "index.mjs",
-  "description": "node --test tests/sim/ runs index.mjs, which loads every *.test.mjs here"
+  "description": "node tests/sim/index.mjs runs every *.test.mjs here in parallel processes; node --test tests/sim/ runs index.mjs, which then loads them one after the other"
 }
