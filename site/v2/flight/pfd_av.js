@@ -79,7 +79,7 @@ export function unitSig(A, unit, now, full) {
   const u = A[unit] || {};
   const base = full ? pfdSig(A) : JSON.stringify([A.radio, A.nav && A.nav.cdi && A.nav.cdi.source, gpsLite(A)]);
   const s = `${u.phase}|${base}|${JSON.stringify(u.softkeys || null)}`;
-  return blinks(A) ? s + "|" + (blink(now) ? 1 : 0) : s;
+  return blinks(A, unit, full) ? s + "|" + (blink(now) ? 1 : 0) : s;
 }
 // a display unit starting (sim/avionics.js phase "boot", av.gdu_boot_s): our own plain start screen, no maker's picture
 export function drawBoot(ctx, name) {
@@ -88,11 +88,14 @@ export function drawBoot(ctx, name) {
   text(ctx, name, 512, 344, 34, C.white, "center");
   text(ctx, "INITIALIZING", 512, 398, 20, C.grey, "center");
 }
-// something on the PFD or MFD blinks now (the drawing then follows the blink phase)
-export function blinks(A) {
+// something on this display blinks now (its drawing then follows the blink phase): the unit's own softkeys, and on
+// the PFD picture (full: the PFD, or the MFD in reversion) the AFCS modes and the selected-altitude alert. The normal
+// MFD page blinks nothing else, so a PFD alert does not repaint it.
+export function blinks(A, unit = "pfd", full = true) {
   const p = A.pfd || {}, ap = A.ap || {};
-  return softkeysBlink(p.softkeys) || softkeysBlink(A.mfd && A.mfd.softkeys) || !!(ap.lat && ap.lat.flash) || !!(ap.vert && ap.vert.flash)
-    || !!(ap.alert && ap.alert.flash) || !!(p.altSel && p.altSel.alert && p.altSel.alert.flash);
+  if (softkeysBlink(A[unit] && A[unit].softkeys)) return true;
+  return !!full && (!!(ap.lat && ap.lat.flash) || !!(ap.vert && ap.vert.flash) || !!(ap.alert && ap.alert.flash)
+    || !!(p.altSel && p.altSel.alert && p.altSel.alert.flash));
 }
 
 // ---------------------------------------------------------------------------------------------------- layout

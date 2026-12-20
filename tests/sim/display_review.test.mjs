@@ -295,3 +295,28 @@ test("reversion: the inset map in the window place is not drawn under an open wi
   const n = draw(s, "pfd", FLIGHT);
   assert.ok(s.out.av.pfd.window && insetDrawn(n) && n.ops.includes("roundRect(6,512,244,178,2)"), "normal mode: the inset stays lower left");
 });
+
+// ---------------------------------------------------------------------------------------------------- blink repaints
+test("a blinking PFD alert key repaints the PFD on each blink, not the MFD (whose page and softkeys do not blink)", () => {
+  const s = powered();
+  assert.equal(s.out.av.pfd.alerts.softkeyLabel, "WARNING", "engine off: the PFD's alert key blinks");
+  assert.ok(!s.out.av.mfd.softkeys.some((k) => ["WARNING", "CAUTION", "ADVISORY"].includes(k.label)), "nothing blinks on the MFD");
+  const Dx = createDisplays({ P, variant: "2017-2022", world: W, canvas: recCanvas }), v = viewOf(s);
+  const n = { pfd: 0, mfd: 0 };
+  for (let t = 0; t <= 3000; t += 50) { const o = Dx.tick(t, v); for (const k of ["pfd", "mfd"]) if (o[k]) n[k]++; }
+  assert.equal(n.mfd, 1, "the MFD is painted once and left alone");
+  assert.ok(n.pfd >= 5, `the PFD follows the blink (${n.pfd} paints in 3 s)`);
+  // reversion: the MFD draws the PFD picture with its own key row, which holds no alert key here: painted once too
+  const r = make({ env: PARKED });
+  for (const id of AVIONICS_ON) r.set(id, "ON");
+  r.set("display_backup", "ON");
+  run(r, P.v("av.gdu_boot_s") + 1);
+  const Dr = createDisplays({ P, variant: "2017-2022", world: W, canvas: recCanvas }), vr = viewOf(r);
+  assert.equal(vr.reversion, true);
+  assert.equal(r.out.av.pfd.alerts.softkeyLabel, "WARNING");
+  assert.ok(!r.out.av.mfd.softkeys.some((k) => ["WARNING", "CAUTION", "ADVISORY"].includes(k.label)));
+  const m = { pfd: 0, mfd: 0 };
+  for (let t = 0; t <= 3000; t += 50) { const o = Dr.tick(t, vr); for (const k of ["pfd", "mfd"]) if (o[k]) m[k]++; }
+  assert.equal(m.mfd, 1, "reversion MFD: no blinking key of its own");
+  assert.ok(m.pfd >= 5, "reversion PFD: its WARNING key blinks");
+});
