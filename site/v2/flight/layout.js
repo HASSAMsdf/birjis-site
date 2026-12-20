@@ -49,7 +49,7 @@ export const LABELS = {
   ptt_left: ["PTT", 8], cws: ["CWS", 7],
   alt_static: ["ALT STAT", 8], cabin_heat: ["HEAT", 9], cabin_air: ["AIR", 9], parking_brake: ["PARK BRK", 8], fuel_shutoff: ["FUEL", 7], elt: ["ELT", 9],
   master_alt: ["ALT", 9], master_bat: ["BAT", 9], stby_batt: ["STBY BATT", 9], avn_bus1: ["BUS1", 9], avn_bus2: ["BUS2", 9], fuel_pump: ["FUEL PUMP", 8],
-  dim_displays: ["DISP", 6], dim_panel: ["PANEL", 6], dim_pedestal: ["PED", 6], dim_flood: ["FLOOD", 6], chart_light: ["CHART", 6],
+  dim_displays: ["DISP", 6], dim_panel: ["PANEL", 6], dim_pedestal: ["PED", 6], dim_flood: ["STBY IND", 5], chart_light: ["CHART", 6],
 };
 // breaker rows: hotspot → row label (embed.js cbRow labels); the controls file's cb_rows (bus, label, from_x, to_x) win when present
 const CB_ROWS = { cb_ess_bus: "ESS", cb_avn_bus1: "AVN1", cb_avn_bus2: "AVN2", cb_bus1: "BUS1", cb_bus2: "BUS2", cb_xfeed: "XFEED" };

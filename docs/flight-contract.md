@@ -29,6 +29,7 @@
 | `site/v2/flight/displays.js` | PFD, MFD (map + engine strip), GI 275, the three mechanical standby dials, compass, AoA: canvas 2D | browser |
 | `site/v2/flight/layout.js` | panel units → cockpit metres, the static panel paint (canvas texture), camera presets | browser |
 | `site/v2/flight/cockpit3d.js` | the three.js cockpit: panel faces, instanced controls, yokes, pedals, screens, highlight | browser |
+| `site/v2/flight/lights.js` | `lightLevels(sw, out, {minV, dispAuto})`: how bright the cockpit's own lights are (panel, pedestal, standby instruments, chart light, displays) from their dimmers, switches and breaker feeds; pure | Node + browser |
 | `site/v2/flight/camera.js` | camera presets, 0.5 s tween (instant under reduced motion), head look by drag around the eye | browser |
 | `site/v2/flight/hits.js` | transparent HTML buttons over the scene, at least 44×44 CSS px, group targets for dense clusters | browser |
 | `site/v2/flight/ui.js` | the element card, the bottom sheet (slider, ± buttons, positions, pad), toasts, click sound and vibration | browser |
@@ -294,6 +295,12 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   is on). Dual feeds: PFD, ADC/AHRS and NAV1/GPS/ENG (ESS and AVN 1 rows); the GPS also from AVN 2 NAV 2 (its `loads`). MASTER
   BAT alone (AVN switches OFF): PFD, ADC/AHRS, NAV1, GPS and COM1 work on ESS. A unit without a breaker row would keep its
   bus: none of the 13 today. The other loads (stall warning, panel lights, ...) stay in `out.feed` for the displays.
+- The cockpit's own lights read their feeds (decision ق34, `site/v2/flight/lights.js`, used by `cockpit3d.js`): the SW/CB PANELS and
+  PEDESTAL dimmers light only with PANEL LTS fed (`panel_lts`; the pedestal on it is inferred), the STDBY IND dimmer (`dim.flood`)
+  lights the standby gauges and the compass (IM 7-56) with STDBY IND LTS fed (`stby_ind_lts`, ESS: still lit on the standby battery),
+  the chart light needs its rheostat, the NAV light switch ON and NAV LTS fed (`map_lts`). The overhead flood lights (`cabin_lts` of
+  CABIN LTS/PWR) have their dimmers in the overhead console, which this cockpit does not have: they are not drawn, and that breaker's
+  visible job is the cabin power outlet.
 
 ### Manual electric trim (MET) and the wheel keys
 - The two halves `ap.met_l` / `ap.met_r` (rotary NOSE DN / OFF / NOSE UP, spring back to OFF on release): `ctl.trim` moves at

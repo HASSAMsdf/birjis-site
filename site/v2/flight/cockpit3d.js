@@ -12,6 +12,7 @@
 //   cp.screenRects(camera, cssW, cssH)      [{ id, x, y, w, h, visible, copy }] CSS px, one per drawn copy (yoke and pedals: 2)
 //   cp.pick(ndcX, ndcY, camera)             the id under that point, or null
 //   cp.repaint()                            after the canvas font has loaded
+//   cp.lightLevels()                        the levels of lights.js now (panel, ped, stby, chart, disp) and the point lights' intensities
 //   cp.dispose()                            frees every geometry, material and texture it made (the displays' canvases are theirs)
 //
 // Numbers about the aircraft come from P (ck.*, eng.throttle_travel_in, sys.device_min_v; layout.js reads the rest). Colours,
@@ -20,6 +21,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three-v2/examples/jsm/utils/BufferGeometryUtils.js";
 import { createLayout, BEZELS, COL } from "./layout.js";
+import { lightLevels } from "./lights.js";
 
 const D2R = Math.PI / 180;
 export const HIGHLIGHT_KINDS = ["step", "select", "ok", "no"];   // later wins
@@ -541,8 +543,21 @@ export function createCockpit(opts = {}) {
     return changed;
   }
 
-  // panel, pedestal, flood and chart lights (dimmers on the main bus), display brightness
-  const flood = new THREE.PointLight("#ffe7c4", 0, 1.6, 2); flood.position.set(-0.05, C.wsTop[1] - 0.05, 0.55); flood.name = "flood-light"; group.add(flood);
+  // panel, pedestal, standby-instrument and chart lights (lights.js: their dimmers, switches and breaker feeds), display brightness.
+  // The STDBY IND dimmer lights the standby gauges and the compass (IM 7-56): a small warm light in front of each. The overhead
+  // flood lights have their own dimmers in the overhead console, which this cockpit does not have (no control: not drawn).
+  const stbyLight = new THREE.PointLight("#ffe2b8", 0, 0.4, 2); stbyLight.name = "stby-ind-light"; group.add(stbyLight);
+  const compassLight = new THREE.PointLight("#ffe2b8", 0, 0.25, 2); compassLight.name = "compass-light"; group.add(compassLight);
+  {
+    const r = rectOf("magnetic_compass");
+    if (r) compassLight.position.set(...PU(r[0], r[1]).slice(0, 2), housing.magnetic_compass + 0.08);
+  }
+  function placeStbyLight() {   // the centre of this variant's standby instruments (the three gauges, or the GI 275)
+    const ids = L.variant === "2017-2022" ? ["sb_asi", "sb_ai", "sb_alt"] : ["gi275"], rs = ids.map(rectOf).filter(Boolean);
+    if (!rs.length) return;
+    const u = rs.reduce((a, r) => a + r[0], 0) / rs.length, vv = rs.reduce((a, r) => a + r[1], 0) / rs.length;
+    stbyLight.position.set(...PU(u, vv).slice(0, 2), 0.12);
+  }
   const chart = new THREE.PointLight("#fff1dc", 0, 0.7, 2); { const y = L.yoke(0); chart.position.set(y.hub[0], y.hub[1] - 0.09, y.hub[2] + 0.05); } chart.name = "chart-light"; group.add(chart);
   if (opts.lights !== false) {
     const hemi = new THREE.HemisphereLight("#f4f7fb", "#4a4540", 2.4); hemi.name = "cockpit-ambient"; group.add(hemi);
@@ -551,15 +566,14 @@ export function createCockpit(opts = {}) {
   let lightSig = "";
   // the display dimmer at or below its auto_at position (data/cockpit-controls.json) is the automatic mode: full brightness here
   const dispDim = byId.get("dim_displays"), dispAuto = dispDim && Number.isFinite(dispDim.auto_at) ? dispDim.auto_at : -Infinity;
+  let levels = lightLevels({}, null, { minV, dispAuto });
   function lighting(sw, out) {
-    const mainV = num(out && out.elec && out.elec.mainV), on = mainV > 0 && mainV >= minV, d = (k, def = 0) => clamp(num(sw[k], def), 0, 1);
-    const dd = d("dim.displays", 1);
-    const L2 = { panel: on ? d("dim.panel") : 0, ped: on ? d("dim.pedestal") : 0, flood: on ? d("dim.flood") : 0, chart: on ? d("dim.chart") : 0, disp: dd <= dispAuto + 1e-9 ? 1 : dd };
-    const sig = JSON.stringify(L2); if (sig === lightSig) return false; lightSig = sig;
+    const L2 = lightLevels(sw, out, { minV, dispAuto });
+    const sig = JSON.stringify(L2); if (sig === lightSig) return false; lightSig = sig; levels = L2;
     matUp.emissive.setScalar(0.3 * L2.panel); matLo.emissive.setScalar(0.3 * L2.ped);
     if (kinds.capUp) kinds.capUp.mesh.material.emissive.setScalar(0.3 * L2.panel);
     if (kinds.capLo) kinds.capLo.mesh.material.emissive.setScalar(0.3 * L2.ped);
-    flood.intensity = 0.5 * L2.flood; chart.intensity = 0.25 * L2.chart;
+    stbyLight.intensity = 0.015 * L2.stby; compassLight.intensity = 0.006 * L2.stby; chart.intensity = 0.25 * L2.chart;
     for (const sc of Object.values(screens)) if (sc.electronic && sc.tex) sc.mesh.material.color.setScalar(0.3 + 0.7 * L2.disp);
     dispBright = 0.3 + 0.7 * L2.disp;
     return true;
@@ -642,6 +656,7 @@ export function createCockpit(opts = {}) {
     for (const [k, m] of Object.entries(hwVar)) m.visible = k === vr;
     if (screens.gi275) screens.gi275.mesh.visible = vr === "2023+";
     if (screens.standby) screens.standby.mesh.visible = vr === "2017-2022";
+    placeStbyLight();
     for (const e of elements) { e.ok = L.inVariant(e.c); e.sig = null; }
     lampState.clear();
   }
@@ -745,6 +760,7 @@ export function createCockpit(opts = {}) {
     get variant() { return L.variant; },
     get yokesHidden() { return yokesHidden; },
     update, setScreens, markDirty, setVariant, setHighlight, setYokesHidden, screenRects, pick, repaint, stats, dispose,
+    lightLevels: () => ({ ...levels, lights: { stby: stbyLight.intensity, compass: compassLight.intensity, chart: chart.intensity } }),
     highlights: () => Object.fromEntries(HIGHLIGHT_KINDS.map((k) => [k, [...hl[k]]])),
     // for tests: the instance matrices (column-major arrays) and the lamp colours of an element's parts
     parts: (id) => { const e = els.get(id); return e ? e.slots.map((sl) => ({ kind: sl.kind, role: sl.role, copy: sl.copy, hidden: sl.hidden, m: sl.matrix.toArray().map((x) => +x.toFixed(6)),
