@@ -634,6 +634,59 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         `${tag} the wheel's sheet (tapped ${res && res.how}) zooms ${res ? res.zs.map((z) => `«${z.label}»`).join(', ') : 'none'}: real views, each wheel key its own button at its centre, PTT held there ${res ? `${res.bad.join('; ')} missing ${JSON.stringify(res.missing)}` : ''}`);
       await closeAll(pg);
     }
+    {   // the card never covers the scene (decision ق57): it opens over the mode panel, the stage keeps its size, no visible element's
+      // centre inside the stage is under it, and with a card open the next element is one tap away, also the one nearest the stage's
+      // bottom start corner (where the card used to sit: the review of B5 found cws's centre under it after the wheel's zoom at 1280)
+      const snap = await pg.evaluate(() => window.__flight.sys.serialize()), res = [];
+      const stepIds = ROWS.filter((c) => kindOf(c) === 'press' || (kindOf(c) === 'positions' && !springOnly(c))).map((c) => c.id);
+      const stageSize = () => pg.evaluate(() => { const r = document.querySelector('.fl-stage').getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; });
+      for (const v of (await views(pg)).filter((v) => ['eye', 'pfd', 'switches', 'yoke'].includes(v.preset) && v.part === 0)) {
+        await closeAll(pg); await view(pg, v);
+        const size0 = await stageSize();
+        const ones = await pg.evaluate((ok) => {   // own buttons of elements a tap steps or presses (no sheet), nearest that corner first
+          window.__flight.hits();
+          const L = document.querySelector('.fl-hitlayer').getBoundingClientRect(), out = [];
+          for (const el of document.querySelectorAll('.fl-hit[data-kind="one"]')) {
+            const id = el.dataset.ids; if (!ok.includes(id)) continue;
+            const r = el.getBoundingClientRect(), x = Math.round(r.left + r.width / 2), y = Math.round(r.top + r.height / 2);
+            if (x < L.left + 1 || y < L.top + 1 || x > L.right - 1 || y > L.bottom - 1 || document.elementFromPoint(x, y) !== el) continue;
+            out.push({ id, x, y, d: Math.hypot(L.right - x, L.bottom - y) });   // the card's host is RTL: inline start = the right
+          }
+          return out.sort((a, b) => a.d - b.d);
+        }, stepIds);
+        if (ones.length < 2) continue;   // (the wheels' view on a phone: its keys are reached through the zoom above)
+        const A = ones[ones.length - 1], B = ones[0];
+        await tap(pg, o, A); await pg.waitForTimeout(120);
+        const c1 = (await st(pg)).card, size1 = await stageSize();
+        const cover = await pg.evaluate(() => {
+          window.__flight.hits();
+          const card = document.querySelector('.fl-card:not([hidden])'), L = document.querySelector('.fl-hitlayer').getBoundingClientRect();
+          if (!card) return { open: false, n: 0, under: [] };
+          const C = card.getBoundingClientRect(), under = []; let n = 0;
+          for (const r of window.__flight.rects()) {
+            if (!r.visible) continue;
+            const x = L.left + r.x + r.w / 2, y = L.top + r.y + r.h / 2;
+            if (x <= L.left + 1 || y <= L.top + 1 || x >= L.right - 1 || y >= L.bottom - 1) continue;   // strictly inside the stage
+            n++;
+            const el = document.elementFromPoint(x, y);
+            if ((x > C.left && x < C.right && y > C.top && y < C.bottom) || (el && el.closest('.fl-card'))) under.push(r.id);
+          }
+          return { open: true, n, under };
+        });
+        await tap(pg, o, B); await pg.waitForTimeout(120);
+        const c2 = (await st(pg)).card;
+        await pg.screenshot({ path: path.join(SHOTS, `${tag}-card-${viewName(v)}.png`) });
+        const bad = [];
+        if (c1 !== A.id || !cover.open) bad.push(`a tap on ${A.id} opened ${c1 || 'no card'}`);
+        if (cover.under.length) bad.push(`${cover.under.length} of ${cover.n} centres under the card: ${cover.under.slice(0, 5).join(',')}`);
+        if (size1 !== size0) bad.push(`the stage went ${size0} -> ${size1}`);
+        if (c2 !== B.id) bad.push(`with ${A.id}'s card open, one tap on ${B.id} (nearest the old card's corner) gave ${c2 || 'no card'}`);
+        res.push({ v: viewName(v), bad: bad.join('; '), n: cover.n });
+      }
+      await closeAll(pg);
+      await pg.evaluate((s) => window.__flight.sys.restore(s), snap);
+      ok(res.length >= 3 && res.every((r) => !r.bad), `${tag} the card over the mode panel, never over the scene (ق57): ${res.map((r) => `${r.v}: ${r.bad || `0 of ${r.n} centres under it, next element one tap`}`).join(' | ')}`);
+    }
     {   // the MFD's map joystick: range + in its sheet, its PAN push, then the pad moves the map pointer and stops when let go
       await closeAll(pg);
       const c = byId.get('mfd_joystick'), open = await openSheetOf(pg, c), sec = `.fl-sheet .fl-sec[data-id="${c.id}"]`;
@@ -778,8 +831,10 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       // like a user: its hit button, or the sheet of the group button that holds it
       const c = byId.get(ck.s.ids[0]), why = await activate(pp, o, c, []);
       await pp.waitForTimeout(150);
-      const s2 = await pp.evaluate(() => window.__flight.state().mode.check);
+      const s2 = await pp.evaluate(() => window.__flight.state().mode.check), card = (await st(pp)).card;
       ok(!why && s2.done.includes(0), `subscriber checklist: operating ${c.id} from its hit button (or its group's sheet) ticks the step ${JSON.stringify(s2.done)} ${why}`);
+      // the card docks over the mode panel (ق57), so the step's own element opens none: the tick line stays in view
+      ok(card === null, `subscriber checklist: a tap on the step's element opens no card over the checklist (card ${card})`);
     }
     await closeAll(pp);
     await pp.click('.fl-mtabs [data-m="sim"]'); await pp.waitForTimeout(200);

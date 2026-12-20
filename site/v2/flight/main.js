@@ -163,7 +163,7 @@ function openCockpit({ push = true } = {}) {
 <label class="fl-var"><span>اللوحة</span> <select data-var aria-label="نسخة اللوحة">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${v}</option>`).join("")}</select></label></div>
 <div class="fl-presets" role="group" aria-label="زاوية النظر"></div>
 <div class="fl-stage" dir="ltr"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div></div>
-<div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div>`;
+<div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div><div class="fl-dock"></div>`;
   document.body.append(app);
   document.documentElement.classList.add("fl-lock");
   startMsg = "";
@@ -345,7 +345,8 @@ function openCockpit({ push = true } = {}) {
     S.knobAcc.set(id, a);
   }
 
-  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, avionics: AVIONICS, sys,
+  // the card over the mode panel, never over the scene (decision ق57): the next element is one tap away whatever card is open
+  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), cardRoot: app.querySelector(".fl-dock"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, avionics: AVIONICS, sys,
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) try { cockpit.setHighlight(S.hover ? [S.hover] : [], "select"); } catch {} S.dirty = true; } });
   S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes, facts: FACTS, store, variant, P });

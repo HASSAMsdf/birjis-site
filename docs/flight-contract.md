@@ -195,6 +195,10 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   The AFCS keys and CWS follow `sim/afcs.js` (`afcsPower`, ق55): `PFD MFD` with both displays off, `AHRS`, `ADC` for the vertical
   modes, `AUTO PILOT` for the AP key only.
 - The status toast sits above an open sheet and lets taps through.
+- The card is never over the scene (ق57): `createUI({ cardRoot })` puts it in `.fl-dock`, a box over the mode panel's grid area
+  (`grid-area: panel`, click-through while no card is open); the card fills that area and scrolls. The stage keeps its size when a
+  card opens, and the next element is one tap away. While a card is open it covers the mode tabs (× or Escape closes it). In the
+  checklist mode a tap on the current step's element opens no card (and closes an open one), so the step's tick line stays in view.
 - Dense clusters (ق53): a sheet of `TILE_MIN` (4) elements or more, 3 of them keys or two-way switches without a spring position
   (`tileable` in ui.js), shows those as tiles in one section `.fl-tiles-sec` (`data-id="tiles"`): a grid `.fl-tiles` of buttons
   `.fl-tile[data-id=<element id>]` (legend `.fl-tile-l` in `<bdi>`, Arabic name `.fl-tile-n`, state `.fl-tile-s`; `aria-pressed` for

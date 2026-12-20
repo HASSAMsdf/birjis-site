@@ -2,7 +2,7 @@
 // Arabic RTL HTML over the scene: nothing here draws into a canvas or the 3D scene. Every text is escaped; Latin words, numbers and
 // units sit inside <bdi dir="ltr">.
 //
-// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?() }) ->
+// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?(), cardRoot? }) ->
 //   { card(id, sys), closeCard(), sheet(ids, handlers), closeSheet(), update(sys), toast(text, ms?), feedback(), setMuted(bool),
 //     cardId, sheetIds, el, destroy() }
 //   controls  data/cockpit-controls.json (whole object: its "groups" name a sheet of several elements) or its controls array
@@ -12,6 +12,8 @@
 //   values    P of sim/params.js (or the parsed data/c172s-training-values.json): {{v:id}} / {{v:id[i]}} in a control's fn_ar
 //             and note_ar shows «value unit» (see factTxt)
 //   onControl when given, the card of an operable element has a «تحكّم به بأزرار كبيرة» button that calls onControl(id)
+//   cardRoot  when given, the card is put there (in a host of its own) instead of over the scene in root (the page docks it over
+//             its mode panel, decision ق57)
 // card(id, sys): name_ar, name_en (dir ltr), the live state in words, what it does (the control's fn_ar when present, else the
 //   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
 //   open card and every live value of the open sheet (cheap: call it when sys changed or once a frame).
@@ -551,6 +553,9 @@ export function createUI(opts = {}) {
   host.innerHTML = `<section class="fl-card" hidden aria-live="polite" aria-labelledby="${cardTitle}"></section><div class="fl-sheet" role="dialog" aria-modal="false" aria-labelledby="${sheetTitle}" hidden></div><div class="fl-toast" role="status" aria-live="polite"></div>`;
   root.append(host);
   const cardEl = host.querySelector(".fl-card"), sheetEl = host.querySelector(".fl-sheet"), toastEl = host.querySelector(".fl-toast");
+  // opts.cardRoot: the card lives there (its own .fl-ui host), out of the scene, so that it never covers a hit button (decision ق57)
+  const dock = opts.cardRoot ? mk("div", "fl-ui fl-ui-dock", { dir: "rtl", lang: "ar" }) : null;
+  if (dock) { dock.append(cardEl); opts.cardRoot.append(dock); }
   let lastSys = opts.sys || null, cardId = null, cardSig = "", S = null, toastT = 0, dead = false;
 
   // ---- click sound and vibration
@@ -996,7 +1001,7 @@ export function createUI(opts = {}) {
       document.removeEventListener("pointerdown", onGesture, true);
       document.removeEventListener("keydown", onGesture, true);
       try { ac?.close(); } catch {}
-      host.remove();
+      host.remove(); dock?.remove();
     },
   };
 }
