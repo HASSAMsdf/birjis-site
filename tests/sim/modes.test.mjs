@@ -283,8 +283,20 @@ test("simulation: the view the displays get follows the sliders; the hint names 
     assert.equal(s.out.av.pfd.shows, "pfd_eis");
     assert.deepEqual(simHints(s, v), [], "the PFD shows it all");
     const cold = sysOf(v, "cold");
-    assert.equal(simHints(cold, v).length, 1, "both screens dark");
-    assert.equal(/الاحتياطية/.test(simHints(cold, v)[0]), v === "2017-2022", "the mechanical standby dials named only where they exist");
+    assert.equal(simHints(cold, v, CTX.P).length, 1, "both screens dark");
+    assert.equal(/الاحتياطي/.test(simHints(cold, v, CTX.P)[0]), v === "2017-2022", "the mechanical standby dials named only where they exist");
+    // review B6-B R9: the standby airspeed and altimeter need no power; the attitude indicator needs the engine's vacuum
+    if (v === "2017-2022") {
+      const h = simHints(cold, v, CTX.P)[0];
+      assert.ok(!(cold.out.vac_inhg >= CTX.P.v("sys.gyro_flag_vac_inhg")), "engine stopped: no vacuum");
+      assert.ok(/السرعة والارتفاع الاحتياطيان/.test(h) && /GYRO/.test(h) && !/الثلاثة/.test(h), `engine stopped: the attitude indicator flagged («${h}»)`);
+      // the engine running, both screens dark (BAT off takes ALT off, standby battery off): the attitude indicator works on the vacuum
+      const warm = sysOf(v);
+      warm.set("master_bat", "OFF"); warm.set("stby_batt", "OFF"); run(warm, 0.5);
+      assert.ok(warm.out.eng.running && !warm.out.pwr.pfd && !warm.out.pwr.mfd && warm.out.vac_inhg >= CTX.P.v("sys.gyro_flag_vac_inhg"), "engine running, screens dark, vacuum up");
+      const hw = simHints(warm, v, CTX.P)[0];
+      assert.ok(/بفاكيوم المحرك/.test(hw) && !/GYRO/.test(hw), `engine running: the attitude indicator works («${hw}»)`);
+    }
   }
 });
 

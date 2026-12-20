@@ -639,8 +639,10 @@ Pure, exported, tested in Node on the real systems (`tests/sim/modes.test.mjs`):
 - `failList(variant)`: `alt_static`, `vac` (2017-2022 only), `backup`. `failIsOn(sys, f)`, `failToggle(sys, f)`: the
   ALT STATIC AIR row itself (`air.alt_static`), `sys.fail("vacuum")`, the DISPLAY BACKUP row (`disp.backup`, real
   reversion: `out.disp.reversion`, both units show `pfd_eis`). `FAIL_AR` the button names.
-- `failHints(sys, variant)`, `simHints(sys, variant)`: the hint lines when an effect cannot show (vacuum with the engine
-  stopped; DISPLAY BACKUP or the sliders with both screens dark; the 2017-2022 standby dials named as showing anyway).
+- `failHints(sys, variant)`, `simHints(sys, variant, P)`: the hint lines when an effect cannot show (vacuum with the engine
+  stopped; DISPLAY BACKUP or the sliders with both screens dark). In 2017-2022 the hint names the standby airspeed and
+  altimeter as working without power, and the standby attitude indicator as turning on the engine's vacuum: below
+  `sys.gyro_flag_vac_inhg` it says the GYRO flag shows until the engine runs (review B6-B R9).
 - `simViewOf(S, out, P, source)`: what the displays draw in the simulation and failures modes (`state().mode.simView`).
 DOM: entering «أين الجهاز؟» closes an open sheet and card (answers come from a hit button or a group's chooser only);
 `setVariant` to the other panel starts the checklist again. A failure key that is on carries `aria-pressed="true"` and

@@ -145,10 +145,19 @@ export function failHints(sys, variant) {
 // the hint of the simulation mode: the sliders drive what the displays draw. One screen without power is no loss (the other one
 // goes to the reversionary PFD with the engine strip, out.disp.reversion), so the hint is for both dark; the 2017-2022 standby
 // dials need no power and show the sliders anyway
-export function simHints(sys, variant) {
-  const pw = (sys && sys.out && sys.out.pwr) || null, lines = [];
+// both screens dark: say so; in 2017-2022 the standby airspeed and altimeter need no power, but the standby attitude indicator
+// turns on the engine's vacuum and shows its GYRO flag below sys.gyro_flag_vac_inhg (review B6-B R9; main.js aiFlag)
+export function simHints(sys, variant, P) {
+  const o = (sys && sys.out) || {}, pw = o.pwr || null, lines = [];
   if (!pw || pw.pfd || pw.mfd) return lines;
-  lines.push(`الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى السرعة والارتفاع والميلان والدورات عليهما${variant === "2017-2022" ? "، والعدادات الاحتياطية الثلاثة تعرضها الآن لأنها لا تحتاج كهرباء" : ""}.`);
+  let sb = "";
+  if (variant === "2017-2022") {
+    const gyroMin = P && typeof P.v === "function" ? P.v("sys.gyro_flag_vac_inhg") : Infinity;
+    const vacOk = Number(o.vac_inhg) >= gyroMin;
+    sb = "؛ وعدّادا السرعة والارتفاع الاحتياطيان يعملان الآن لأنهما لا يحتاجان كهرباء"
+      + (vacOk ? "، والأفق الاحتياطي يعمل بفاكيوم المحرك" : "، أما الأفق الاحتياطي فيدور بفاكيوم المحرك وعليه علم <bdi>GYRO</bdi> حتى يشتغل المحرك");
+  }
+  lines.push(`الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى السرعة والارتفاع والميلان والدورات عليهما${sb}.`);
   return lines;
 }
 // what the displays show in the simulation and failures modes, from the six sliders S (ias, alt, pitch, roll, vsShown, rpm, hdg,
@@ -419,7 +428,7 @@ export function createModes(o = {}) {
       outAcc += h;
       if (outAcc >= 0.25) { outAcc = 0; renderOut(); }
       if (modeName === "fail") syncFails();
-      else hint("[data-sim-hint]", simHints(sys, variant));
+      else hint("[data-sim-hint]", simHints(sys, variant, P));
     }
   }
 
