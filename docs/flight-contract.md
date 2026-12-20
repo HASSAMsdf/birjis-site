@@ -1145,7 +1145,14 @@ Extensions of the sections above, as built in F3–F4 (decisions ق79–ق84). N
   area-mean ground-effect factor, 1 = none), `Di_n` (the wing's induced drag, N). `CL`, `CD` are the free-stream aerodynamic
   force (no propeller, and not the slipstream's increment on the tail: power changes `F_b`, `M_b`, never `CL`, `CD`) in
   stability axes over ½ρ·max(V, `fdm.low_speed_ms`)²·`wing.area`: the usual coefficients at V ≥ `fdm.low_speed_ms`, finite
-  below it (the force fades, the divisor stays), 0 at rest (review A4). `panels` is in `af.panels` order.
+  below it (the force fades, the divisor stays), 0 at rest (review A4). `panels` is in `af.panels` order; each also has
+  `slip`, the strip's share in the slipstream (0 on the wing).
+- Slipstream on the tail (review A2): the far wake of momentum theory contracts to R·√((V + Δv/2)/(V + Δv)) about the shaft
+  (R with no increment). A tail strip's share = the part of its span line (seen along the shaft) inside that circle ×
+  `fdm.slip_frac` [tailplane, fin] (how much of the increment reaches the tail; the geometry decides where). The part in the
+  wake takes Δv and the swirl at its own middle, the swirl's direction averaged over it (a fin strip across the shaft line
+  feels opposite swirl above and below, which cancels); a strip outside the circle (the outer tailplane strips, up to climb
+  speeds) takes neither. `fdm.tail_eta` applies to the rest of each strip.
 - `alpha_horn_rad` = local angle at the inlet + its incidence + τ·δ_flap − Δcl_max(δ_flap)/a: the flap's shift measured
   against its stall, so one threshold `fdm.horn_alpha_deg` works at every flap angle (ق84).
 - The air must come from ahead at `fdm.stall_flag_min_ms` or more (game row, 10 m/s, below any stall speed) for a strip to

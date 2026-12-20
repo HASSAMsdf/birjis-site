@@ -226,6 +226,45 @@ test("propeller: thrust on the shaft, torque reaction, gyroscopic, P-factor, sli
   near(run(kin(0, 0), CTL0, still, noSwirl.af, noSwirl.mp).M_b[2], 0, 1e-9, "no yaw at rest without the swirl");
 });
 
+test("slipstream: a tail strip's share is the part of its span inside the contracted wake; outside it, no Δv and no swirl", () => {
+  const idx = (id) => af.panels.findIndex((p) => p.id === id);
+  const R = af.prop.radius, pc = af.prop.centre_s, [kH, kF] = v("fdm.slip_frac"), tails = ["htail_l_1", "htail_l_2", "htail_r_1", "htail_r_2", "fin_1", "fin_2"];
+  // the share worked out here by sampling the strip's span line (corners 0 → 1) seen along the shaft against the far wake's
+  // circle of momentum theory, R·√((V + Δv/2)/(V + Δv)) about the disk centre
+  const share = (id, V, dv) => {
+    const p = af.panels[idx(id)], Rw = R * Math.sqrt(dv > 0 ? (V + dv / 2) / (V + dv) : 1), N = 20000;
+    let n = 0;
+    for (let k = 0; k < N; k++) {
+      const t = (k + 0.5) / N, y = p.corners_s[0][1] + t * (p.corners_s[1][1] - p.corners_s[0][1]) - pc[1], z = p.corners_s[0][2] + t * (p.corners_s[1][2] - p.corners_s[0][2]) - pc[2];
+      if (y * y + z * z <= Rw * Rw) n++;
+    }
+    return (n / N) * (p.kind === "htail" ? kH : kF);
+  };
+  const full = { thrust_n: 2000, torque_nm: 0, rpm: 2400 }, iso = withRows({ "fdm.slip_frac": [0, 0], "fdm.swirl_k": 0 });
+  for (const [V, T] of [[0, 2000], [15, 2000], [30, 1700], [55, 1000], [40, 0]]) {
+    const e = { ...full, thrust_n: T }, o = run(kin(V, 0), CTL0, e), off = run(kin(V, 0), CTL0, null, iso.af, iso.mp);
+    for (const id of tails) near(o.panels[idx(id)].slip, share(id, V, o.slip_dv_ms), 2e-4, `${id} share at ${V} m/s, ${T} N`);
+    for (const p of o.panels) if (p.id.startsWith("wing")) assert.equal(p.slip, 0);
+    // the outer tailplane strips (|y| ≥ 0.86 m, 0.94 m from the shaft at their inner end) lie outside the wake of a working
+    // propeller up to climb speeds: power changes nothing there; at cruise the wake, less contracted, touches a sliver
+    if (T > 0 && V > 50) for (const id of ["htail_l_2", "htail_r_2"]) assert.ok(o.panels[idx(id)].slip < 0.01, `${id} at cruise`);
+    if (T > 0 && V <= 30) for (const id of ["htail_l_2", "htail_r_2"]) {
+      assert.equal(o.panels[idx(id)].slip, 0, `${id} outside the wake at ${V} m/s`);
+      assert.deepEqual(o.panels[idx(id)], { ...off.panels[idx(id)], slip: 0 }, `${id}: no Δv, no swirl at ${V} m/s (as with no slipstream at all)`);
+    }
+    assert.ok(o.panels[idx("htail_l_1")].slip > 0.2 && o.panels[idx("fin_2")].slip > 0.1, "the inner strips are in it");
+  }
+  // the swirl gives back only part of the torque (the plan's left-turning tendency): standing at full power with a torque
+  // of 400 N·m the airframe still rolls left by most of it; a fin strip across the shaft line feels opposite swirl above
+  // and below it, which cancels, while the strip above the shaft feels it all
+  const Q = 400, s = run(kin(0, 0), CTL0, { ...full, torque_nm: Q }), noSw = withRows({ "fdm.swirl_k": 0 });
+  assert.ok(s.M_b[0] < -0.75 * Q, `roll at full power standing ${s.M_b[0].toFixed(0)} N·m (torque reaction ${-Q})`);
+  const n = run(kin(0, 0), CTL0, full, noSw.af, noSw.mp), w = run(kin(0, 0), CTL0, full);
+  // (a strip's cl is (1 − share)·cl outside + share·cl inside the slipstream: the swirl's change of cl inside, per share)
+  const dIn = (id) => Math.abs(w.panels[idx(id)].cl - n.panels[idx(id)].cl) / w.panels[idx(id)].slip;
+  assert.ok(dIn("fin_2") > 0.05 && dIn("fin_1") < 0.1 * dIn("fin_2"), `swirl's cl on fin_1 (across the shaft) ${dIn("fin_1")} against fin_2 ${dIn("fin_2")}`);
+});
+
 test("low speed and wind: nothing at rest without power, the air's own motion and rotation", () => {
   const o = run(kin(0, 0), { ...CTL0, elevator: 1, aileron: 1, rudder: 1, flaps_deg: 30 });
   assert.deepEqual([...o.F_b, ...o.M_b].map((x) => Math.abs(x)), [0, 0, 0, 0, 0, 0], "zero loads at rest, engine off");

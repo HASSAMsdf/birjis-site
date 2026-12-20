@@ -20,9 +20,11 @@
 // Ground effect: φ(h/b) = 1 − (1 − 1.32 x)/(1.05 + 7.4 x) (Wieselsberger's formula, ق82) from each wing strip's height,
 // on the induced drag, the lift slope (A/φ) and the downwash at the tail.
 // Tail: downwash ε = φ̄ (fdm.eps0_deg + 2 (CL_wing − CL_wing,0)/(π A)) (CL_wing,0: flaps up, body α 0), sidewash on the fin
-// u_y·fdm.sidewash_k, dynamic-pressure ratio fdm.tail_eta outside the slipstream. The share fdm.slip_frac of each tail strip
-// lies in the slipstream: momentum theory v_s = √(V² + 2T/(ρ A_disk)), the far-wake increment v_s − V, and a swirl
-// fdm.swirl_k (v_s² − V²)/v_s² · v_s turning with the propeller.
+// u_y·fdm.sidewash_k, dynamic-pressure ratio fdm.tail_eta outside the slipstream. Momentum theory gives the slipstream:
+// v_s = √(V² + 2T/(ρ A_disk)), the far-wake increment v_s − V in a wake contracted to R·√((V + Δv/2)/(V + Δv)) about the
+// shaft, and a swirl fdm.swirl_k (v_s² − V²)/v_s² · v_s turning with the propeller. A tail strip's share in it is the part
+// of its span inside that circle times fdm.slip_frac; that part takes the increment and the swirl (its mean direction over
+// the part) at its own middle, and a strip outside the circle takes neither.
 // Propeller (the engine gives thrust and torque): thrust on the shaft line at the disk, the torque's reaction −Q about the
 // shaft, the gyroscopic moment −ω × (I Ω), and P-factor moments from the disk's inflow angles (fdm.pfactor_k). It turns
 // clockwise seen from the pilot's seat (PROP_SPIN).
@@ -101,7 +103,7 @@ function prep(af) {
   const [tailClH, tailClF] = v("fdm.tail_clmax");
   const slip = v("fdm.slip_frac");
   const Sref = af.wing.S;
-  const pc = af.prop.centre_s;
+  const pc = af.prop.centre_s, R = af.prop.radius;
   let flapArea = 0;
   for (const p of af.panels) if (p.ctl === "flap") flapArea += p.area * p.ctl_frac;
   const panels = af.panels.map((p) => {
@@ -109,8 +111,14 @@ function prep(af) {
     const ft = flapTheory(p.ctl_E);
     const e = ctl === CTL.flap ? eff[0] : ctl === CTL.aileron ? eff[1] : ctl === CTL.elevator ? eff[2] : ctl === CTL.rudder ? eff[3] : 0;
     const A = kind === 0 ? Aw : kind === 1 ? Ah : Af;
-    // the swirl's direction at the strip: x̂ × r⊥ / |r⊥| about the shaft through the disk centre
-    const ry = p.pos_s[1] - pc[1], rz = p.pos_s[2] - pc[2], rr = Math.hypot(ry, rz) || 1;
+    // the strip's span line seen along the shaft (corners 0 → 1, from the disk centre): unit direction (sgY, sgZ), the foot
+    // of the perpendicular from the shaft (hY, hZ; length hh) and the span stations σ = sg0 … sg0 + sgL along the line
+    const ay = p.corners_s[0][1] - pc[1], az = p.corners_s[0][2] - pc[2];
+    const dy = p.corners_s[1][1] - p.corners_s[0][1], dz = p.corners_s[1][2] - p.corners_s[0][2], sgL = Math.hypot(dy, dz) || 1;
+    const sgY = dy / sgL, sgZ = dz / sgL, sg0 = ay * sgY + az * sgZ, hY = ay - sg0 * sgY, hZ = az - sg0 * sgZ, hh = Math.hypot(hY, hZ);
+    const slipK = kind === 1 ? slip[0] : kind === 2 ? slip[1] : 0;
+    // the share at zero thrust (an uncontracted wake, radius R): what CL and CD count for the strip (see the tail loop)
+    const w0 = R > hh ? Math.sqrt(R * R - hh * hh) : 0, o0 = Math.min(sg0 + sgL, w0) - Math.max(sg0, -w0);
     return {
       id: p.id, kind, ctl, side: p.side,
       px: p.pos_s[0], py: p.pos_s[1], pz: p.pos_s[2],
@@ -121,8 +129,8 @@ function prep(af) {
       tau: ft.tau * e * p.ctl_frac, dcm: ft.dcm * e * p.ctl_frac,
       clmaxFixed: kind === 1 ? tailClH : kind === 2 ? tailClF : 0,   // 0: the wing's, by flap angle
       clneg: kind === 0 ? v("fdm.clmax_neg") : kind === 1 ? tailClH : tailClF,
-      slip: kind === 1 ? slip[0] : kind === 2 ? slip[1] : 0,
-      tY: -rz / rr, tZ: ry / rr,
+      slip: slipK, slip0: o0 > 0 ? (slipK * o0) / sgL : 0,
+      sgY, sgZ, sg0, sgL, hY, hZ, hh, hh2: hh * hh,
       flapCd: ctl === CTL.flap && flapArea > 0 ? Sref / flapArea : 0,   // fdm.flap_dcd is on the wing area: spread over the flap strips
     };
   });
@@ -251,7 +259,7 @@ function newOut(c) {
   return {
     F_b: [0, 0, 0], M_b: [0, 0, 0], alpha_rad: 0, beta_rad: 0, tas_ms: 0, qbar_pa: 0, CL: 0, CD: 0, alpha_horn_rad: 0,
     stalled: { l: false, r: false },
-    panels: c.panels.map((p) => ({ id: p.id, alpha_rad: 0, cl: 0, cd: 0 })),
+    panels: c.panels.map((p) => ({ id: p.id, alpha_rad: 0, cl: 0, cd: 0, slip: 0 })),
     eps_rad: 0, slip_dv_ms: 0, ge_phi: 1, Di_n: 0,
   };
 }
@@ -332,6 +340,9 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
   const vs = vs2 > 0 ? Math.sqrt(vs2) : 0;
   const dv = vs - Vax;
   const vsw = vs > 1e-6 ? c.swirl * ((vs * vs - Vax * Vax) / (vs * vs)) * vs * PROP_SPIN : 0;
+  // the wake's radius at the tail: the far wake of momentum theory contracts to R·√((V + Δv/2)/(V + Δv)) (continuity: the
+  // disk passes V + Δv/2, the far wake V + Δv); no contraction when the propeller adds nothing (Δv ≤ 0)
+  const Rw2 = dv > 0 ? (c.prop.radius * c.prop.radius * (Vax + dv / 2)) / (Vax + dv) : c.prop.radius * c.prop.radius;
 
   // ---------------------------------------------------------------- tail strips (out of and in the slipstream)
   const pc = c.prop.centre_s;
@@ -342,26 +353,46 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
     const wd = vx * eps;   // the downwash: air moving down (+z) at the tail
     uz -= wd;
     if (P.kind === 2) uy += c.sidewash * vy;
-    const d = P.kind === 1 ? dElev : dRud, dA = P.tau * d, dcm = P.dcm * d, f = P.slip;
+    const d = P.kind === 1 ? dElev : dRud, dA = P.tau * d, dcm = P.dcm * d;
+    // the slipstream's share of the strip: the part of its span inside the wake's circle about the shaft (σ within ±w of the
+    // perpendicular's foot), times fdm.slip_frac (how much of the momentum-theory wake reaches the tail); a strip outside
+    // the circle gets no Δv and no swirl
+    let f = 0, s1 = 0, s2 = 0;
+    if (P.slip > 0 && Rw2 > P.hh2) {
+      const w = Math.sqrt(Rw2 - P.hh2);
+      s1 = P.sg0 > -w ? P.sg0 : -w; s2 = P.sg0 + P.sgL < w ? P.sg0 + P.sgL : w;
+      if (s2 > s1) f = (P.slip * (s2 - s1)) / P.sgL;
+    }
     let al = 0, cl = 0, cd = 0;
     W[X_DA] = dA; W[X_DCM] = dcm; W[X_DCD] = 0; W[X_CLM] = P.clmaxFixed; W[X_PHI] = 1; W[X_RX] = rx; W[X_RY] = ry; W[X_RZ] = rz;
     // the strip in the free stream at unit dynamic-pressure factor: the loads take the share outside the slipstream (η),
-    // CL and CD take the whole strip as if there were no slipstream (η outside it, 1 in it: what the model gives at T = 0)
+    // CL and CD take the whole strip as the model has it at zero thrust (η outside the uncontracted wake, 1 in it)
     W[X_UX] = ux; W[X_UY] = uy; W[X_UZ] = uz; W[X_QK] = 1; W[X_A] = P.a;
     strip(P, c);
-    W[X_KF] = c.eta * (1 - f); W[X_KA] = c.eta * (1 - f) + f;
+    W[X_KF] = c.eta * (1 - f); W[X_KA] = c.eta * (1 - P.slip0) + P.slip0;
     addLoad();
     al = W[X_AL]; cl = (1 - f) * W[X_CL]; cd = (1 - f) * W[X_CD];
     if (f > 0) {
-      // the share in the slipstream: the loads only (the propeller's effect is not in CL and CD)
-      W[X_UX] = ux + dv; W[X_UY] = uy - vsw * P.tY; W[X_UZ] = uz - vsw * P.tZ; W[X_QK] = f; W[X_A] = P.a;
+      // the share in the slipstream (the loads only: the propeller's effect is not in CL and CD), at the middle of the
+      // strip's part inside the wake, with the swirl's mean direction over that part: x̂ × mean(r⊥/|r⊥|), where
+      // ∫ r⊥/|r⊥| dσ = h·asinh(σ/|h|) + ŝ·√(|h|² + σ²) along the line (a part across the shaft cancels itself)
+      const sm = (s1 + s2) / 2, ly = s2 - s1;
+      const ka = P.hh > 1e-9 ? (Math.asinh(s2 / P.hh) - Math.asinh(s1 / P.hh)) / ly : 0;
+      const kb = (Math.sqrt(P.hh2 + s2 * s2) - Math.sqrt(P.hh2 + s1 * s1)) / ly;
+      const mY = P.hY * ka + P.sgY * kb, mZ = P.hZ * ka + P.sgZ * kb;
+      const qy = pc[1] + P.hY + sm * P.sgY - cg[1], qz = pc[2] + P.hZ + sm * P.sgZ - cg[2];
+      let sx = vx + q * qz - r * qy, sy = vy + r * rx - p * qz, sz = vz + p * qy - q * rx;
+      sz -= wd;
+      if (P.kind === 2) sy += c.sidewash * vy;
+      W[X_UX] = sx + dv; W[X_UY] = sy + vsw * mZ; W[X_UZ] = sz - vsw * mY; W[X_QK] = f; W[X_A] = P.a;
+      W[X_RY] = qy; W[X_RZ] = qz;
       strip(P, c);
       W[X_KF] = 1; W[X_KA] = 0;
       addLoad();
       if (f >= 1) al = W[X_AL];
       cl += f * W[X_CL]; cd += f * W[X_CD];
     }
-    const po = o.panels[i]; po.alpha_rad = al; po.cl = cl; po.cd = cd;
+    const po = o.panels[i]; po.alpha_rad = al; po.cl = cl; po.cd = cd; po.slip = f;
   }
 
   // ---------------------------------------------------------------- body
