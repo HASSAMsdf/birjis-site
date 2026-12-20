@@ -217,12 +217,16 @@ for (const f of pfiles) if (!PCAT.some((c) => `${c.id}.json` === f)) err(`parts/
 
 // ---- the texts of the cockpit's subscriber modes (PAID: served by /api/cockpit/1, never published): schema, facts, sources, no free number,
 // and every checklist step's hotspot exists on the panel it is shown on (a hotspot of panel "both" is on both)
-const ckmFile = path.join(ROOT, "content/c172/cockpit-modes.json");
-if (fs.existsSync(ckmFile) && !ONLY.length) { const M = rd("content/c172/cockpit-modes.json"), where = "c172/cockpit-modes.json"; check(schema("cockpit-modes"), M, where); enParity(M, where);
-  // the MFD checklists (mfd_checklists, step B6-A): their {{v:id}} tokens name rows of the simulator's numbers, their sources exist
+// BIRJIS_CKM=<file>: check that file in place of content/c172/cockpit-modes.json (tests/sim/checklists.test.mjs, a broken copy in a temp dir)
+const ckmFile = process.env.BIRJIS_CKM ? path.resolve(process.env.BIRJIS_CKM) : path.join(ROOT, "content/c172/cockpit-modes.json");
+if (fs.existsSync(ckmFile) && !ONLY.length) { const M = JSON.parse(fs.readFileSync(ckmFile, "utf8")), where = "c172/cockpit-modes.json"; check(schema("cockpit-modes"), M, where); enParity(M, where);
+  // the MFD checklists (mfd_checklists, step B6-A): their {{v:id}} tokens name rows of the simulator's numbers, their sources exist.
+  // Only there: the flat cockpit and the app resolve {{fact:}} alone, so a {{v:}} in an old step or a sim/fail text is an error (review of
+  // B6-A). The rest of the file is walked without the values, mfd_checklists with them (its facts still listed in the file's facts_used).
   const VALS = new Map(rd("data/c172s-training-values.json").values.map((r) => [r.id, r]));
   if (M.mfd_checklists) for (const s of M.mfd_checklists.sources || []) if (!SID.has(s.id)) err(where, `mfd_checklists: unknown source ${s.id}`);
-  if (Array.isArray(M.checklist)) { common(M, where, { values: VALS });
+  if (Array.isArray(M.checklist)) { const { mfd_checklists: MC, ...rest } = M; common(rest, where);
+    if (MC) common({ ...MC, sources: [], facts_used: M.facts_used || [] }, `${where} mfd_checklists`, { values: VALS });
     const PANEL = fs.existsSync(ckFile) ? new Map(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.panel])) : new Map();
     M.checklist.forEach((st, i) => { for (const [p, id] of Object.entries(st.hotspots || {})) {
       if (!(st.panels || []).includes(p)) err(where, `checklist step ${i + 1}: a ${p} hotspot on a step not shown on the ${p} panel`);

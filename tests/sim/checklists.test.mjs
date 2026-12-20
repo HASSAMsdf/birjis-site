@@ -10,6 +10,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
@@ -99,6 +102,25 @@ test("the validator catches broken copies", () => {
   assert.ok(issues(ST, tx).some((m) => /not_in_structure: not in the structure/.test(m)));
   tx = clone(TEXTS); delete tx.chk_poh_ar;
   assert.ok(issues(ST, tx).some((m) => /chk_poh_ar/.test(m)));
+});
+
+// review of B6-A (F5): validate:content allows {{v:id}} tokens only inside mfd_checklists. The flat cockpit (site/v2/cockpit) and the app
+// resolve {{fact:}} alone, so a {{v:}} token in an old checklist step would show as raw braces there: the validator must refuse it. A copy
+// of the file with one such token goes to a temp dir (BIRJIS_CKM); only the token's error line is read, never a text of the file.
+test("validate:content: a {{v:}} token is an error outside mfd_checklists and allowed inside it", () => {
+  const M = J("content/c172/cockpit-modes.json"), tok = "{{v:start.stby_test_s}}";
+  assert.ok(JSON.stringify(M.mfd_checklists).includes("{{v:"), "mfd_checklists has {{v:}} tokens");
+  M.checklist[0].step_ar += ` ${tok}`; M.checklist[0].step_en += ` ${tok}`;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ckm-")), f = path.join(dir, "cockpit-modes.json");
+  try {
+    fs.writeFileSync(f, JSON.stringify(M));
+    const r = spawnSync(process.execPath, [ROOT + "scripts/validate-content.mjs"], { encoding: "utf8", env: { ...process.env, BIRJIS_CKM: f } });
+    const lines = r.stdout.split("\n").filter((l) => /^ERROR /.test(l));
+    const tokErr = lines.filter((l) => l.includes("unknown token"));
+    assert.equal(r.status, 1, "the broken copy fails");
+    // step_ar and step_en of the old step: two errors for the one token, and none for the tokens of mfd_checklists
+    assert.deepEqual(tokErr.map((l) => l.replace(/^ERROR /, "")), [1, 2].map(() => `c172/cockpit-modes.json: unknown token ${tok}`), "exactly the token of the old step (Arabic and English), none of mfd_checklists");
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("buildChecklists: Latin upper case, tokens as values, per variant; no texts, no file", () => {

@@ -595,7 +595,8 @@ Decisions ق61–ق66. CRG = Cockpit Reference Guide (p104-105 the checklist pag
   groups: { id: { chk_grp_en, chk_grp_ar } }, lists: { id: { chk_list_en, chk_list_ar } }, lines: { id: { chk_line_en, chk_line_ar,
   chk_act_en?, chk_act_ar? } } }`. `*_en` = the short Latin display line (G1000 style, plain ASCII), `*_ar` its Arabic sibling for the
   HTML panel. Numbers only as `{{v:id}}` / `{{v:id[i]}}` tokens of `data/c172s-training-values.json` (validate:content accepts them
-  there and refuses a number with a unit). `chk_poh_*` = the notice that the aircraft's own POH checklist always rules.
+  there, and only there: a `{{v:}}` in an old step or a sim/fail text is an error, since the flat cockpit resolves `{{fact:}}` alone;
+  it refuses a number with a unit). `chk_poh_*` = the notice that the aircraft's own POH checklist always rules.
 - `sim/checklists.js`: `buildChecklists(structure, texts, { variant, P })` → the unit's file `{ groups: [{ id, name, emergency,
   lists: [{ id, name, items: [{ id, text, action }] }] }] }` (upper-case Latin, tokens as values) or `null` without texts;
   `evalExpect(cond, sys, { P, controls })` → true / false / null; `checklistIssues({ structure, texts, controls, values, outs })` →
