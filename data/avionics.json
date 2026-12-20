@@ -386,9 +386,9 @@
       },
       "lit": {
         "does": "a key is drawn on (grey with black letters) while what it switches is on: a toggle while true, a cycle key while its state is not the off state of its cycle (cycle.off, default the first state); cycle.off null = a selector that is never drawn on",
-        "src": "CRG p106; CRG p1; CRG p16; IM 7-16",
+        "src": "CRG p107; CRG p1; CRG p16; IM 7-16",
         "confirmed": false,
-        "why": "the CRG describes the grey label only for a key that switches something on (HIDE MAP, p106); the CDI key picks the navigation source (GPS, NAV1, NAV2: CRG p1, p16; IM 7-16), which the HSI shows, and no source names a lit CDI key, so we never draw it on; the other cycle keys (DCLTR, TRAFFIC, BRG1/2, AIRWAYS) are on away from their off state"
+        "why": "the CRG describes the grey label only for a key that switches something on (HIDE MAP, p107); the CDI key picks the navigation source (GPS, NAV1, NAV2: CRG p1, p16; IM 7-16), which the HSI shows, and no source names a lit CDI key, so we never draw it on; the other cycle keys (DCLTR, TRAFFIC, BRG1/2, AIRWAYS) are on away from their off state"
       },
       "reversion": {
         "does": "the PFD rows used while the PFD also carries the engine display (DISPLAY BACKUP or MFD failure)",

@@ -581,7 +581,7 @@ Nine findings of the display review, each with a test in `tests/sim/display_revi
   the pad shows it while PAN is off. Test: `tests/sim/ui.test.mjs` («the MFD joystick's sheet says what the joystick does…»).
 
 ## Step B6, checklists (track cessna-flight)
-Decisions ق61–ق66. CRG = Cockpit Reference Guide (p104-105 the checklist page, p149 its softkeys, p106 softkey colours).
+Decisions ق61–ق66. CRG = Cockpit Reference Guide (p104-105 the checklist page, p149 its softkeys, p107 softkey colours).
 
 ### Files
 - `data/checklists.json` (public, no text): `{ about, texts, sources, groups: [{ id, emergency?, variant?, lists: [{ id, variant?,
@@ -641,7 +641,7 @@ a free explorer gets a note that the lists are for subscribers and why the page 
 scene; the display shows Latin only.
 
 ### CDI softkey (ق61)
-`softkey_levels.rules.lit`: a cycle key is drawn on (grey, black letters, CRG p106) only away from its `cycle.off` state; `off: null`
+`softkey_levels.rules.lit`: a cycle key is drawn on (grey, black letters, CRG p107) only away from its `cycle.off` state; `off: null`
 (CDI) = a selector, never drawn on (`confirmed:false`).
 
 ### The softkeys in `data/cockpit-controls.json`

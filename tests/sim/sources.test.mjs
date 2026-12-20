@@ -52,3 +52,15 @@ test("a control's CRG citation is on a page that names it (its upper-case label)
   assert.ok(checked > 40, `checked ${checked}`);
   assert.deepEqual(bad, []);
 });
+
+// review of B6-A: the softkey lit rule (decision ق61) cited the grey-with-black-letters label on printed p106 (the AUX VIDEO page);
+// the HIDE MAP sentence is on printed p107. The rule's first CRG page must hold that sentence (printed page + 18 = PDF page).
+test("the softkey lit rule's CRG page (the grey label with black characters) is the page that says so", { skip: PAGES ? false : "BIRJIS_CRG_PAGES not given" }, () => {
+  const lit = AV.softkey_levels.rules.lit;
+  const m = /CRG p(\d+)/.exec(lit.src);
+  assert.ok(m, `no CRG page in ${lit.src}`);
+  const pdf = Number(m[1]) + 18, f = `${PAGES}/p${String(pdf).padStart(3, "0")}.txt`;
+  const txt = fs.existsSync(f) ? fs.readFileSync(f, "utf8").replace(/\s+/g, " ") : "";
+  assert.ok(/grey with black characters/i.test(txt), `CRG printed p${m[1]} (PDF ${pdf}) does not describe the grey label`);
+  assert.ok(new RegExp(`\\bp${m[1]}\\b`).test(lit.why), `the why names the same page (${lit.why.slice(0, 90)})`);
+});
