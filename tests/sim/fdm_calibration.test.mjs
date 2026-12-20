@@ -162,6 +162,19 @@ test("rows 13, 14: the short-field takeoff and landing at 0..40 °C (roll ±10 %
   t.diagnostic(lines.join("; "));
 });
 
+// review R3: fdm.events() empties the queue, so the runs must keep every event they drain; a list read after the loop is
+// always empty and tail_touched (rows 13, 19) would test nothing
+test("takeoff() and landing() return every event of their run, and tail_touched reads that list (review R3)", () => {
+  const a = takeoff(L, 15), b = landing(L, 15);
+  assert.ok(a.events.includes("liftoff"), `takeoff events: ${a.events}`);
+  assert.ok(b.events.includes("touchdown"), `landing events: ${b.events}`);
+  for (const r of [a, b]) assert.equal(r.tail_touched, r.events.includes("tail_strike"));
+  // a run that does touch its tail says so: the aft-CG landing with the yoke snapped full back early (the method's
+  // law with no wait: full back 0.5 s after the touchdown at about 53 KIAS)
+  const c = landing(L, 15, { load: L.AFT, elevWait_s: 0 });
+  assert.ok(c.events.includes("tail_strike") && c.tail_touched, `aft CG, early full back: ${c.events}`);
+});
+
 // ---------------------------------------------------------------- row 15: dynamic modes
 function halfCycles(samples, t0) {
   const done = [];

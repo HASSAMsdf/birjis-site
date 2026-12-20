@@ -42,6 +42,8 @@ const ROT_KTH = 0.15, ROT_KQ = 6;   // ... held by elevator per degree of pitch 
 const ELEV_ROLL = 0.25;        // «elevator slightly tail low» on the takeoff roll: back pressure up to this fraction of
 const TH_LIGHT_DEG = 2;        // travel, eased so the nose (the wheel light or just off) stays below this pitch
 const APPROACH_DEG = 3;       // the landing's stabilised approach to the 50 ft point: the standard glide path (ق101)
+const LDG_NOSE_S = 1;          // after the touchdown the elevator stays neutral this long (the nose let down) ...
+const LDG_PULL_S = 0.5;        // ... then the wheel comes full back over this time (the IM's maximum-brake technique)
 const TRIM_USE = 0.8;          // the hands-off trim extremes use this fraction of the trim travel (ق102)
 // the solvers stop inside these (far inside the test's tolerances, and wide enough that the written rounding keeps them,
 // so --check right after --write finds nothing to change)
@@ -203,6 +205,7 @@ export function takeoff(L, tempC, o = {}) {
   const hist = [];
   let acc = null, lo = null, at50 = null, rot = false, air = false, thCmd = 0, rudSum = 0, rudN = 0, rudMax = 0, offMax = 0;
   const ctlMax = { elevator: 0, aileron: 0, rudder: 0 };
+  const ev = [];   // every event of the run (f.events() empties the fdm's queue, so the loop keeps them)
   const tmax = o.tmax_s ?? 60;
   for (let i = 0; i < tmax * 120 && !f.crashed; i++) {
     const s = f.sens(), e = f.env();
@@ -226,7 +229,9 @@ export function takeoff(L, tempC, o = {}) {
     hist.push([f.t, e2.x_m - x0, P.kiasFromKcas(f.sens().kcas, flaps), f.sens().pitch_deg]);
     if (o.trace && i % 24 === 0) o.trace(f, ctl);
     // the liftoff: the fdm's event (after gear.wow_debounce_s in the air) dated when the last wheel left the ground
-    for (const x of f.events()) if (x.kind === "liftoff" && !air) {
+    for (const x of f.events()) {
+      ev.push(x.kind);
+      if (x.kind !== "liftoff" || air) continue;
       air = true;
       const hl = hist.find((h) => h[0] >= x.t - 1e-9) || hist[hist.length - 1];
       lo = { x: hl[1], kias: hl[2], pitch: hl[3], t: x.t };
@@ -235,7 +240,6 @@ export function takeoff(L, tempC, o = {}) {
     if (e2.agl_ft >= 50) { at50 = { x: e2.x_m - x0, kias: P.kiasFromKcas(f.sens().kcas, flaps), t: f.t }; break; }
     if (o.until_kias && kias >= o.until_kias) break;
   }
-  const ev = f.events().map((x) => x.kind);
   return {
     acc_ft: acc === null ? null : acc / FT, roll_ft: lo ? lo.x / FT : null, lo_kias: lo ? lo.kias : null, lo_pitch_deg: lo ? lo.pitch : null,
     total_ft: at50 ? at50.x / FT : null, kias_50: at50 ? at50.kias : null, crashed: f.crashed, events: ev,
@@ -253,7 +257,7 @@ export function landing(L, tempC, o = {}) {
   const flaps = 30, v50 = P.v("spd.short_approach");
   const f = fdmAt(L, tempC - 15, FLAT);
   if (o.wind) f.wind.set(o.wind);
-  const gam = o.approach_deg ?? APPROACH_DEG, h0 = o.start_ft ?? 50;
+  const gam = o.approach_deg ?? APPROACH_DEG, h0 = o.start_ft ?? 50, wait = o.elevWait_s ?? LDG_NOSE_S, pull = o.elevPull_s ?? LDG_PULL_S;
   const a = trim(P, f, { kias: v50, alt_ft: h0, flaps_deg: flaps, gamma_deg: -gam, hdg_deg: 90, x_m: -((h0 - 50) * FT) / Math.tan(gam * DEG), z_m: 0, load: o.load || L.FWD }, { engine: L.E });
   if (!a.ok) return { ok: false, why: a.why };
   const pilot = createPilot({ kcas: a.kcas, rwy: { thr: [0, 0], hdg_deg: 90 }, ff: a.ctl, flare_ft: o.flare_ft ?? 15, tau_s: o.tau_s ?? 2.5 });
@@ -262,6 +266,7 @@ export function landing(L, tempC, o = {}) {
   const x0 = f.env().x_m;
   let td = null, tdt = 0, stop = null, zPrev = f.env().z_m, offMax = 0;
   const ctlMax = { elevator: 0, aileron: 0, rudder: 0 };
+  const ev = [];   // every event of the run, as in takeoff()
   for (let i = 0; i < (o.tmax_s ?? 90) * 120 && !f.crashed; i++) {
     const e = f.env(), s = f.sens();
     const out = pilot.step(H, f);
@@ -284,18 +289,18 @@ export function landing(L, tempC, o = {}) {
       const dt = f.t - tdt;
       ctl.brake_l = ctl.brake_r = o.brake ?? 1;
       ctl.flaps_deg = Math.max(0, ctl.flaps_deg - rate * H);
-      ctl.elevator = dt < 1 ? 0 : Math.min(1, (dt - 1) * 2);
+      ctl.elevator = dt < wait ? 0 : Math.min(1, (dt - wait) / pull);
     }
     for (const k in ctlMax) ctlMax[k] = Math.max(ctlMax[k], Math.abs(ctl[k]));
     if (o.trace && i % 120 === 0) o.trace(f, ctl, !!td);
     f.step(H, { ctl, eng: engQS(L, 0, 1, e) });
-    for (const x of f.events()) if (x.kind === "touchdown" && !td) { td = { ...x, x: f.env().x_m - x0 }; tdt = f.t; }
+    for (const x of f.events()) { ev.push(x.kind); if (x.kind === "touchdown" && !td) { td = { ...x, x: f.env().x_m - x0 }; tdt = f.t; } }
     if (td && f.env().gs_kt < 0.5) { stop = f.env().x_m - x0; break; }
   }
   return {
     ok: !!stop, td_kias: td ? td.kias : null, td_sink_fps: td ? td.sink_fps : null, td_pitch_deg: td ? td.pitch_deg : null, wheel: td ? td.wheel : null,
     air_ft: td ? td.x / FT : null, roll_ft: stop !== null ? (stop - td.x) / FT : null, total_ft: stop !== null ? stop / FT : null,
-    crashed: f.crashed, events: f.events().map((x) => x.kind), off_max_m: offMax, ctl_max: ctlMax,
+    crashed: f.crashed, events: ev, tail_touched: ev.includes("tail_strike"), off_max_m: offMax, ctl_max: ctlMax,
   };
 }
 
