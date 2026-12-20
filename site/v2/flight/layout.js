@@ -24,6 +24,9 @@
 // Arabic never goes into the canvases: every painted letter is Latin (instrument labels as on the flat panel).
 
 export const PANEL_W = 1600, PANEL_H = 900;
+// UI (decision ق52): the keys on the control wheels (MET halves, PTT, CWS, AP/TRIM DISC) are drawn this many times their real size so a
+// finger finds them and their legends read in the 3D view; where they sit on the wheel is unchanged
+export const YOKE_KEY_SCALE = 1.8;
 export const AT_TOPLEFT = new Set(["master_alt", "master_bat", "stby_batt", "avn_bus1", "avn_bus2", "fuel_pump", "beacon", "land", "taxi", "nav_lights", "strobe", "pitot_heat"]);
 
 // The flat cockpit's drawn frames (site/v2/cockpit/embed.js nxi()): [x, y, w, h] top-left, corner radius, colours. Not controls.
@@ -148,8 +151,9 @@ export function createLayout(P, controls, opts = {}) {
     if (c.art === "pedals") { const q = pedals(copy); return q && { p: q.centre, n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: 2 * pedHalf + pedW, h: pedH, region: "floor", base: 0 }; }
     const r = rect(c, copy); if (!r) return null;
     const m = mountOf(c);
-    if (m) {   // on a yoke: placed in the wheel's plane at its offset on the flat drawing (wheel scale), sized like the panel keys
-      const y = yoke(m.yoke); return { p: add(y.hub, [m.du * y.k, -m.dv * y.k, yokeKeyZ]), n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k: s, w: r[2] * s, h: r[3] * s, region: "yoke", yoke: m.yoke, base: 0 };
+    if (m) {   // on a yoke: placed in the wheel's plane at its offset on the flat drawing (wheel scale), YOKE_KEY_SCALE x the panel keys
+      const y = yoke(m.yoke), k = s * YOKE_KEY_SCALE;
+      return { p: add(y.hub, [m.du * y.k, -m.dv * y.k, yokeKeyZ]), n: [0, 0, 1], up: [0, 1, 0], right: [1, 0, 0], k, w: r[2] * k, h: r[3] * k, region: "yoke", yoke: m.yoke, base: 0 };
     }
     const t = toCockpit(r[0], r[1]), bz = t.region === "upper" && bezelOf(r[0], r[1]) ? bezelDepth : 0;
     return { ...t, p: add(t.p, mul(t.n, bz)), w: r[2] * t.k, h: r[3] * t.k, base: bz };
@@ -253,7 +257,8 @@ export function createLayout(P, controls, opts = {}) {
     const pxm = Q / (s * ks), pedW = Math.ceil((pu1 - pu0) * s * pxm), pedH = Math.ceil((L1 + L2) * pxm);
     // the yoke keys' cell: their flat rects, side by side
     const yokeKeys = rows.filter((c) => mountOf(c));
-    const spareW = Math.ceil(yokeKeys.reduce((a, c) => a + rect(c)[2] + 8, 8) * Q), spareH = Math.ceil(40 * Q);
+    const QK = Q * YOKE_KEY_SCALE;   // painted at their drawn size, so their legends stay as sharp as the panel's
+    const spareW = Math.ceil(yokeKeys.reduce((a, c) => a + rect(c)[2] + 8, 8) * QK), spareH = Math.ceil(40 * QK);
     const lowW = Math.max(bl, br + PAD + spareW) + PAD + pedW, lowH = Math.max(bandH * 2 + PAD, bandH + PAD + spareH, pedH);
     const R = {
       Q, upper: { w: Wu, h: Hu }, lower: { w: lowW, h: lowH },
@@ -261,11 +266,11 @@ export function createLayout(P, controls, opts = {}) {
       spare: { x: br + PAD, y: bandH + PAD, w: spareW, h: spareH }, ped: { x: Math.max(bl, br + PAD + spareW) + PAD, y: 0, w: pedW, h: pedH, pxm },
     };
     // where an element's painted rect lands: [canvas, x0, y0, x1, y1] in px
-    let sx = R.spare.x + 4 * Q; const spareAt = {};
-    for (const c of yokeKeys) { const r = rect(c); spareAt[c.id] = [sx + (r[2] * Q) / 2, R.spare.y + 20 * Q]; sx += (r[2] + 8) * Q; }
+    let sx = R.spare.x + 4 * QK; const spareAt = {};
+    for (const c of yokeKeys) { const r = rect(c); spareAt[c.id] = [sx + (r[2] * QK) / 2, R.spare.y + 20 * QK]; sx += (r[2] + 8) * QK; }
     function place(c) {
       const r = rect(c); if (!r) return null; const [u, vv, w, h] = r;
-      if (spareAt[c.id]) { const [x, y] = spareAt[c.id]; return { canvas: "lower", cx: x, cy: y, sc: Q, w, h }; }
+      if (spareAt[c.id]) { const [x, y] = spareAt[c.id]; return { canvas: "lower", cx: x, cy: y, sc: QK, w, h }; }
       const reg = regionOf(u, vv);
       if (reg === "upper") return { canvas: "upper", cx: u * Q, cy: vv * Q, sc: Q, w, h };
       if (reg === "band") return u < pu0 ? { canvas: "lower", cx: R.bandL.x + u * Q, cy: R.bandL.y + (vv - vb) * Q, sc: Q, w, h } : { canvas: "lower", cx: R.bandR.x + (u - pu1) * Q, cy: R.bandR.y + (vv - vb) * Q, sc: Q, w, h };
@@ -324,7 +329,11 @@ export function createLayout(P, controls, opts = {}) {
     if (art === "breaker") { circ(ctx, 0, 0, w / 2, COL.dark, COL.ring, 1); cbLines(c.label || (c.id === "cb_alt_field" ? "ALT FIELD" : "")).forEach((t, i) => txt(ctx, t, 0, h / 2 + 5 + i * 5.5, 5, COL.label, w + 3)); return; }
     if (art === "met_half") {   // one half of the manual electric trim switch on the wheel (the two move together)
       box(ctx, -w / 2 - 1.5, -h / 2 - 1.5, w + 3, h + 3, 4, "#15161a"); box(ctx, -w / 2, -h / 2, w, h, 4, COL.rocker, COL.rockerStroke, 1);
-      ctx.fillStyle = COL.rockerFlip; ctx.fillRect(-w / 2 + 3, -1, w - 6, 2); return;
+      ctx.fillStyle = COL.rockerFlip; ctx.fillRect(-w / 2 + 3, -1, w - 6, 2);
+      // its two ways: a chevron up (nose down: the top of the rocker goes forward) and down, drawn not written
+      ctx.fillStyle = COL.keyText;
+      for (const sg of [-1, 1]) { const y0 = sg * (h / 2 - 3.5), d = sg * -2.5; ctx.beginPath(); ctx.moveTo(-3.2, y0 - d / 2); ctx.lineTo(3.2, y0 - d / 2); ctx.lineTo(0, y0 + d); ctx.closePath(); ctx.fill(); }
+      return;
     }
     if (art === "key_switch") {
       circ(ctx, 0, 0, w / 2, COL.knobIn, COL.knobRing, 2); circ(ctx, 0, 0, w / 4, "#2a2c31", "#6a6f78", 1.5);
