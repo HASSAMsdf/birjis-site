@@ -342,7 +342,8 @@ export function createGdu(P, opts = {}) {
   function onFor(d, a) {
     if (TOGGLES[a]) { const [o, k] = TOGGLES[a](); return !!o[k]; }
     const cs = cycleState(a);
-    if (cs) { const c = cycleOf(a); return !!c && cs[0][cs[1]] !== c.states[0]; }
+    // lit (data softkey_levels.rules.lit): on away from the off state of the cycle; off null = a selector, never on (CDI)
+    if (cs) { const c = cycleOf(a); if (!c) return false; const off = "off" in c ? c.off : c.states[0]; return off !== null && cs[0][cs[1]] !== off; }
     const [h, x, y] = a.split(":");
     switch (h) {
       case "toggle": return a === "toggle:obs" ? nav.fpl.obs.on : a === "toggle:status_db" ? S.mfd.status.db === "PFD" : false;

@@ -384,6 +384,12 @@
         "confirmed": false,
         "why": "the CRG names these keys in its procedures but draws no softkey row for these pages, so the positions are ours; ENGINE at 1 and CHKLIST at 12 on every MFD page is our reading of CRG p104 (checklist keys on any MFD page) and of the map row"
       },
+      "lit": {
+        "does": "a key is drawn on (grey with black letters) while what it switches is on: a toggle while true, a cycle key while its state is not the off state of its cycle (cycle.off, default the first state); cycle.off null = a selector that is never drawn on",
+        "src": "CRG p106; CRG p1; CRG p16; IM 7-16",
+        "confirmed": false,
+        "why": "the CRG describes the grey label only for a key that switches something on (HIDE MAP, p106); the CDI key picks the navigation source (GPS, NAV1, NAV2: CRG p1, p16; IM 7-16), which the HSI shows, and no source names a lit CDI key, so we never draw it on; the other cycle keys (DCLTR, TRAFFIC, BRG1/2, AIRWAYS) are on away from their off state"
+      },
       "reversion": {
         "does": "the PFD rows used while the PFD also carries the engine display (DISPLAY BACKUP or MFD failure)",
         "src": "IM 7-15",
@@ -400,7 +406,7 @@
         {"label":"","action":null,"src":"CRG p141","confirmed":true},
         {"label":"PFD","action":"goto:PFD","src":"CRG p141","confirmed":true},
         {"label":"OBS","action":"toggle:obs","src":"CRG p141; IM 4-42","confirmed":true,"needs":"gps","label_alt":[{"when":"gps.suspended","label":"SUSP","src":"IM 4-42; IM 4-45","confirmed":true}]},
-        {"label":"CDI","action":"cycle:cdi","src":"CRG p141; CRG p1","confirmed":true,"cycle":{"states":["GPS","NAV1","NAV2"],"hsi_labels":["GPS","VOR1/LOC1","VOR2/LOC2"]}},
+        {"label":"CDI","action":"cycle:cdi","src":"CRG p141; CRG p1","confirmed":true,"cycle":{"states":["GPS","NAV1","NAV2"],"hsi_labels":["GPS","VOR1/LOC1","VOR2/LOC2"],"off":null}},
         {"label":"DME","action":"window:dme_tune","src":"CRG p141; CRG p15","confirmed":true,"needs":"dme","note":"on a unit with an ADF this key reads ADF/DME; ours has no ADF (decision 24)"},
         {"label":"XPDR","action":"goto:XPDR","src":"CRG p141; CRG p145","confirmed":true,"needs":"xpdr_mode_s"},
         {"label":"IDENT","action":"xpdr:ident","src":"CRG p141; CRG p146","confirmed":true,"needs":"xpdr_mode_s"},
@@ -512,7 +518,7 @@
         {"label":"","action":null,"src":"CRG p141","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
         {"label":"PFD","action":"goto:PFD","src":"CRG p141","confirmed":false,"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
         {"label":"OBS","action":"toggle:obs","src":"CRG p141; IM 4-42","confirmed":false,"needs":"gps","label_alt":[{"when":"gps.suspended","label":"SUSP","src":"IM 4-42; IM 4-45","confirmed":true}],"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
-        {"label":"CDI","action":"cycle:cdi","src":"CRG p141; CRG p1","confirmed":false,"cycle":{"states":["GPS","NAV1","NAV2"],"hsi_labels":["GPS","VOR1/LOC1","VOR2/LOC2"]},"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
+        {"label":"CDI","action":"cycle:cdi","src":"CRG p141; CRG p1","confirmed":false,"cycle":{"states":["GPS","NAV1","NAV2"],"hsi_labels":["GPS","VOR1/LOC1","VOR2/LOC2"],"off":null},"why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
         {"label":"DME","action":"window:dme_tune","src":"CRG p141; CRG p15","confirmed":false,"needs":"dme","note":"on a unit with an ADF this key reads ADF/DME; ours has no ADF (decision 24)","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
         {"label":"XPDR","action":"goto:XPDR","src":"CRG p141; CRG p145","confirmed":false,"needs":"xpdr_mode_s","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},
         {"label":"IDENT","action":"xpdr:ident","src":"CRG p141; CRG p146","confirmed":false,"needs":"xpdr_mode_s","why":"reversion row not drawn in the CRG (softkey_levels.rules.reversion)"},

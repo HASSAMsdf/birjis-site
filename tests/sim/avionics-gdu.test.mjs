@@ -623,6 +623,28 @@ test("softkey rows follow the data: 12 keys, labels, BACK, blank keys do nothing
     assert.equal(SRC.includes('"OPTN 1"'), false, "labels come from the data, not the code");
   }
 });
+test("softkey lit rule (data softkey_levels.rules.lit): CDI never on at GPS, NAV1 or NAV2; BRG1, DCLTR and TRAFFIC on away from off", () => {
+  assert.equal(AV.softkey_levels.rules.lit.confirmed, false, "the CRG is silent on the CDI key's look");
+  for (const env of [PARKED, FLIGHT]) {
+    const g = mk(env);
+    const k = skIndex(g, "pfd", "CDI");
+    const seen = [];
+    for (let i = 0; i < 3; i++) { seen.push(g.out.pfd.cdi.source + ":" + g.out.pfd.softkeys[k].on); key(g, `pfd.softkey_${k + 1}`); }
+    assert.deepEqual(seen, ["GPS:false", "NAV1:false", "NAV2:false"]);
+    assert.equal(g.out.pfd.cdi.source, "GPS");
+    const b = act(g, "pfd", "PFD", "cycle:brg1");
+    assert.equal(g.out.pfd.softkeys[b].on, true, "BRG1 at NAV1 is on");
+    act(g, "pfd", "PFD", "cycle:brg1"); act(g, "pfd", "PFD", "cycle:brg1");
+    assert.equal(g.out.pfd.softkeys[b].on, false, "BRG1 back at off");
+    const d = act(g, "pfd", "INSET", "cycle:inset_dcltr");
+    assert.equal(g.out.pfd.softkeys[d].on, true, "DCLTR-1 is on");
+    if (env === PARKED) {
+      key(g, "disp.backup");
+      const r = skIndex(g, "pfd", "CDI");
+      if (r >= 0) { key(g, `pfd.softkey_${r + 1}`); assert.equal(g.out.pfd.softkeys[r].on, false, "reversion row CDI too"); }
+    }
+  }
+});
 test("CHKLIST is disabled without a checklist file (CRG p105); the page then shows an empty state", () => {
   const g = mk(PARKED, { checklists: null });
   const k = skIndex(g, "mfd", "CHKLIST");
