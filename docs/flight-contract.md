@@ -109,6 +109,9 @@ Each row: `id`, `name_ar`, `name_en`, `type` (toggle, momentary, rotary, knob, l
 The file is written by `node tools/flight/mk_controls.mjs` (never by hand; `--check` exits 1 when it differs, a node test runs it)
 from `tools/flight/map-verified.json` (the checked function texts, in our own words) and the training values. 173 rows since step
 B1 (decision 31). No row is `simplified` any more (decision 23): the field is gone and a test refuses it.
+- The texts against the sources (which stay outside the repository): `tests/sim/sources.test.mjs` refuses any 7-word run shared
+  with the documents and a CRG citation whose page does not name the control's upper-case label. It runs only when given the
+  documents' plain text (`BIRJIS_SRC_TEXTS=crg.txt,nav3.txt`, `BIRJIS_CRG_PAGES=<dir of pNNN.txt by PDF page>`); skipped otherwise.
 - `legacy` = `{ oldValue: newValue }`: a saved state with an old position loads with the new one (`elt.mode` ARM → AUTO).
 - `auto_at` = the position of a continuous knob that means "automatic" (`dim.displays` fully counter-clockwise = photocell, IM 7-55).
 - Numbers inside the texts are `{{v:id}}` / `{{v:id[i]}}` tokens of `data/c172s-training-values.json`; the card shows the value and

@@ -711,8 +711,8 @@
   },
   {
    "id": "dim_flood",
-   "fn_en": "STDBY IND dimmer: lights the standby airspeed indicator, attitude indicator, altimeter and the magnetic compass, from bright to off.",
-   "fn_ar": "معتّم الأجهزة الاحتياطية: يضيء مؤشر السرعة الاحتياطي ومؤشر الوضع ومقياس الارتفاع والبوصلة المغناطيسية، من الأعلى حتى الإطفاء.",
+   "fn_en": "STDBY IND dimmer: sets how brightly the three standby flight gauges (speed, attitude and altitude) and the magnetic compass are lit, from full brightness down to off.",
+   "fn_ar": "معتّم الأجهزة الاحتياطية: يضبط شدة إضاءة أجهزة الطيران الاحتياطية الثلاثة (السرعة والوضع والارتفاع) والبوصلة المغناطيسية، من أقصى سطوع حتى الإطفاء.",
    "src": "IM 172S NAV III r3 p.7-56 (PDF 250)",
    "confirmed": true,
    "behaviour": "0..1 lighting of sb_asi, sb_ai, sb_alt and the compass. Rename from 'flood'; the cabin flood light has its own dimmer in the overhead console, not on our panel (see problems). Same parked and in flight.",
