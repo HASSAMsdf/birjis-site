@@ -209,6 +209,13 @@ export function checklistIssues({ structure, texts, controls, values, outs = {} 
   const T = isObj(texts) ? texts : null;
   if (!T) { bad("texts: missing"); return out; }
   for (const k of ["chk_poh_en", "chk_poh_ar"]) if (typeof T[k] !== "string" || !T[k].trim()) bad(`texts: ${k} (the notice that the aircraft's own checklist rules) is missing`);
+  // the documents the lists follow: the texts' sources and the structure's name the same ones (the structure adds the CRG, the page
+  // it is drawn after). Review of B6-A: the NAV III information manual was missing from both, while lists follow its procedures.
+  const sid = (l) => new Set((Array.isArray(l) ? l : []).map((s) => s && s.id).filter(Boolean));
+  const ss = sid(structure.sources), ts = sid(T.sources);
+  if (!ts.size) bad("texts: no sources");
+  for (const id of ts) if (!ss.has(id)) bad(`structure.sources: no ${id} (a source of the texts)`);
+  for (const id of ss) if (id !== "CRG" && !ts.has(id)) bad(`texts.sources: no ${id} (a source of the structure)`);
   for (const kind of ["groups", "lists", "lines"]) {
     const map = isObj(T[kind]) ? T[kind] : {};
     for (const id of seen[kind]) if (!isObj(map[id])) bad(`texts.${kind}: no texts for ${id}`);

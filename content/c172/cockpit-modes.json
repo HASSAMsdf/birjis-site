@@ -318,10 +318,14 @@
    {
     "id": "PHAK",
     "loc": "Chapters 2, 7, 17"
+   },
+   {
+    "id": "NAV3-IM",
+    "loc": "Sections 3-4 (emergency and normal procedures)"
    }
   ],
-  "chk_poh_ar": "هذه القوائم بكلماتنا للتدريب على الشاشة، مبنية على كتابي إدارة الطيران الفيدرالية العامين وقيم ملف أرقام الطائرة. ليست قائمة الطائرة: قائمة دليل الطيار (POH) لطائرتك هي المرجع دائماً.",
-  "chk_poh_en": "These lists are ours, for training on the display, built from the two public FAA handbooks and the values of the aircraft data file. They are not the aircraft checklist: the POH checklist of your aircraft always rules.",
+  "chk_poh_ar": "هذه القوائم بكلماتنا للتدريب على الشاشة، مبنية على كتابي إدارة الطيران الفيدرالية العامين وإجراءات دليل معلومات 172S NAV III وقيم ملف أرقام الطائرة. ليست قائمة الطائرة: قائمة دليل الطيار (POH) لطائرتك هي المرجع دائماً.",
+  "chk_poh_en": "These lists are ours, for training on the display, built from the two public FAA handbooks, the procedures of the 172S NAV III information manual and the values of the aircraft data file. They are not the aircraft checklist: the POH checklist of your aircraft always rules.",
   "groups": {
    "normal": {
     "chk_grp_en": "NORMAL PROCEDURES",

@@ -102,6 +102,24 @@ test("the validator catches broken copies", () => {
   assert.ok(issues(ST, tx).some((m) => /not_in_structure: not in the structure/.test(m)));
   tx = clone(TEXTS); delete tx.chk_poh_ar;
   assert.ok(issues(ST, tx).some((m) => /chk_poh_ar/.test(m)));
+  tx = clone(TEXTS); tx.sources = tx.sources.filter((s) => s.id !== "NAV3-IM");
+  assert.ok(issues(ST, tx).some((m) => /texts\.sources: no NAV3-IM/.test(m)));
+  st = clone(ST); st.sources = st.sources.filter((s) => s.id !== "NAV3-IM");
+  assert.ok(issues(st, TEXTS).some((m) => /structure\.sources: no NAV3-IM/.test(m)));
+});
+
+// review of B6-A (F4): several lists follow procedures of the 172S NAV III information manual step by step (the low-voltage
+// procedure of section 3, the standby battery test before starting of section 4), so it is a source of both files beside the two FAA
+// handbooks, and the notice the subscriber reads says so (checked by a word, the notice itself is paid and not written here)
+test("sources: the lists name the FAA handbooks and the NAV III information manual, in both files and in the notice", () => {
+  const SRC = new Set(J("content/sources.json").map((s) => s.id));
+  for (const [where, l] of [["data/checklists.json", ST.sources], ["mfd_checklists", TEXTS.sources]]) {
+    const got = l.map((s) => s.id);
+    for (const id of ["AFH", "PHAK", "NAV3-IM"]) assert.ok(got.includes(id), `${where}: ${id} in [${got.join(", ")}]`);
+    for (const id of got) assert.ok(SRC.has(id), `${where}: ${id} is in content/sources.json`);
+  }
+  assert.ok(/NAV III information manual/.test(TEXTS.chk_poh_en), "the English notice names the information manual");
+  assert.ok(/دليل معلومات 172S NAV III/.test(TEXTS.chk_poh_ar), "the Arabic notice names it");
 });
 
 // review of B6-A (F5): validate:content allows {{v:id}} tokens only inside mfd_checklists. The flat cockpit (site/v2/cockpit) and the app
