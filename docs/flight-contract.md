@@ -659,7 +659,8 @@ p149, so its reason is the position read from an 11-box drawing, not "not drawn"
 ### Tests
 `tests/sim/checklists.test.mjs` (data validator and broken copies, build per variant, the page logic of every key and knob, both
 variants, no file, expect on a live sys, own words: no 6-word run shared with the G1000 guides when `BIRJIS_SRC_TEXTS` is set, the
-Arabic panel); `tests/sim/mfd_draw.test.mjs` (the page with a file); `tests/sim/wiring.test.mjs` (no file / the built file);
+Arabic panel); `tests/sim/mfd_draw.test.mjs` (the page with a file; its fake canvas also records the outlined rectangles, so the white
+cursor box is checked around the selected item and no other, following the cursor, and absent while the cursor is on CHECKLIST); `tests/sim/wiring.test.mjs` (no file / the built file);
 `tests/sim/avionics-gdu.test.mjs` (chk:check, the lit rule); `tests/flight_cockpit_test.js` (a visitor: CHKLIST dim, NO CHECKLIST FILE,
 the card's note; a stub subscriber: CHKLIST opens the page, ENT checks, a list is finished and the next opens); `test:security` (the
 new field names in the tripwire, sentence probes of the lists in every published file).

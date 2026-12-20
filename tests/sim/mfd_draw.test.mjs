@@ -25,16 +25,22 @@ const PARKED = { tas_ms: 0, rho: 1.204, oat_c: 14, onGround: true, alt_ft: HOME_
 const FLIGHT = { tas_ms: 110 * 0.514444, rho: 1.12, oat_c: 10, onGround: false, alt_ft: 3000, hdg_deg: 270, trk_deg: 270, gs_kt: 110, vs_fpm: 0, pitch_deg: 2, roll_deg: 0, x_m: 15000, z_m: 0 };
 const TOP_H = 58, EIS_W = 235;
 
+// boxes: the rectangles drawn as outlines (draw2d box() with a stroke: rect / roundRect, then stroke), with their colour; a path of
+// lines (seg, poly) starts with beginPath and has no rectangle, so it is not one
 function fakeCanvas(w, h) {
-  const log = [];
+  const log = [], boxes = [];
   const t = {
-    fillStyle: "#000", strokeStyle: "#000", font: "", log,
+    fillStyle: "#000", strokeStyle: "#000", font: "", lineWidth: 1, log, __r: null,
     measureText(s) { const m = /(\d+)px/.exec(this.font || ""); return { width: String(s).length * (m ? Number(m[1]) : 10) * 0.6 }; },
     createLinearGradient: () => ({ addColorStop() {} }),
     fillText(s, x, y) { log.push({ s: String(s), x, y, color: this.fillStyle, align: this.textAlign }); },
+    beginPath() { this.__r = null; },
+    rect(x, y, w, h) { this.__r = { x, y, w, h }; },
+    roundRect(x, y, w, h) { this.__r = { x, y, w, h }; },
+    stroke() { if (this.__r) boxes.push({ ...this.__r, color: this.strokeStyle, lw: this.lineWidth }); },
   };
   const ctx = new Proxy(t, { get: (o, k) => (k in o ? o[k] : () => {}), set: (o, k, v) => { o[k] = v; return true; } });
-  return { width: w, height: h, getContext: () => ctx, log };
+  return { width: w, height: h, getContext: () => ctx, log, boxes };
 }
 const make = (o = {}) => createSystems(P, { controls: CT, variant: "2017-2022", seed: 1, start: "cold", avionics: AV, world: W, ...o });
 function run(sys, s, env = PARKED, dt = 1 / 60) { for (let i = 0; i < Math.round(s / dt); i++) sys.step(dt, env); return sys.out; }
@@ -68,7 +74,7 @@ function viewOf(s, env = PARKED) {
 }
 const D = createDisplays({ P, variant: "2017-2022", world: W, canvas: fakeCanvas });
 function texts(s, env = PARKED, now = 0) {
-  D.mfd.log.length = 0;
+  D.mfd.log.length = 0; D.mfd.boxes.length = 0;
   D.draw("mfd", viewOf(s, env), now);
   return D.mfd.log.slice();
 }
@@ -164,8 +170,29 @@ test("the checklist page with a file: GROUP / CHECKLIST, items, green checks, wh
   press(s, "mfd_ent", env); press(s, "mfd_ent", env);
   log = texts(s, env);
   assert.ok(has(log, first, (e) => e.color === C.green), "a checked item in green");
-  // the white box around the selected item: a stroke rectangle drawn by box() is not in the text log, so read the view
+  // the white box around the selected item (p104 step 5): one row-wide white outline, around the selected item's line and no other
+  // (the small boxes of the items are 12 px wide)
   assert.equal(s.out.av.mfd.chklist.item, 2);
+  const cursorBox = (log) => {
+    const K2 = s.out.av.mfd.chklist, rows = K2.items.map((it) => log.find((e) => e.s === it.text && e.align === "left"));
+    const wide = D.mfd.boxes.filter((b) => b.color === C.white && b.w > 200);
+    return { wide, rows, inside: (b, e) => !!e && e.y > b.y && e.y < b.y + b.h && e.x > b.x && e.x < b.x + b.w };
+  };
+  let cb = cursorBox(log);
+  assert.equal(cb.wide.length, 1, `one white cursor box (${cb.wide.length})`);
+  assert.ok(cb.inside(cb.wide[0], cb.rows[2]), "around the selected (third) item");
+  assert.ok(cb.rows.every((e, i) => i === 2 || !cb.inside(cb.wide[0], e)), "and around no other item");
+  assert.ok(has(log, s.out.av.mfd.chklist.items[2].text, (e) => e.color === C.white), "the selected item in white text");
+  // the cursor moves: the box follows; on the CHECKLIST field there is no box on the items
+  turn(s, "mfd_fms_inner", 1, env);
+  log = texts(s, env); cb = cursorBox(log);
+  assert.ok(cb.wide.length === 1 && cb.inside(cb.wide[0], cb.rows[3]) && !cb.inside(cb.wide[0], cb.rows[2]), "the box on the fourth item");
+  turn(s, "mfd_fms_outer", -4, env);
+  assert.equal(s.out.av.mfd.chklist.field, "list");
+  log = texts(s, env); cb = cursorBox(log);
+  assert.equal(cb.wide.length, 0, "no item box while the cursor is on CHECKLIST");
+  turn(s, "mfd_fms_outer", 1, env);
+  assert.deepEqual([s.out.av.mfd.chklist.field, s.out.av.mfd.chklist.item], ["items", 0]);
   // every item checked: *Checklist Finished* in green; ENT puts the cursor on GO TO NEXT CHECKLIST? (black text in the cyan box)
   while (!s.out.av.mfd.chklist.finished) press(s, "mfd_ent", env);
   log = texts(s, env);
