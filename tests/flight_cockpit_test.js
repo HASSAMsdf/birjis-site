@@ -575,6 +575,48 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     ok(/تنبيه/.test(last.text) && names.includes('LOW VOLTS') && names.includes('STBY BAT') && last.bdi.every((b) => b.dir === 'ltr') && /تغذّي/.test(last.text),
       `toast: the standby battery's news and the annunciations in one toast, each Latin name in its own <bdi dir="ltr"> («${last.text}», ${JSON.stringify(last.bdi)})`);
     await pd.evaluate(() => { window.__flight.set('stby_batt', 'OFF'); }); await pd.waitForTimeout(300);
+    // ---- review of B1+B2, seen in the page (2023+): the breakers reach the lights, the ELT lamp and the engine strip; the GI 275
+    // knob push opens its menu. Red pixels are counted on the display canvases themselves.
+    {
+      const f = (fn, a) => pd.evaluate(fn, a);
+      const red = (n, x0, y0, x1, y1) => f(([n, x0, y0, x1, y1]) => { const d = window.__flight.displays[n].getContext('2d').getImageData(x0, y0, x1 - x0, y1 - y0).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 230 && d[i + 1] < 90 && d[i + 2] < 90) k++; return k; }, [n, x0, y0, x1, y1]);
+      const set = async (pairs, ms = 500) => { await f((p) => { for (const [id, v] of p) window.__flight.set(id, v); }, pairs); await pd.waitForTimeout(ms); };
+      const shot = (n, file) => f((n) => window.__flight.displays[n].toDataURL('image/png'), n).then((u) => fs.writeFileSync(path.join(SHOTS, file), Buffer.from(u.split(',')[1], 'base64')));
+      await set([['master_bat', 'ON'], ['avn_bus1', 'ON'], ['avn_bus2', 'ON'], ['dim_flood', 0.8], ['dim_panel', 0.7], ['dim_pedestal', 0.6]], 900);
+      // lights: STDBY IND on ESS (stby_ind_lts), the panel and pedestal dimmers on PANEL LTS (lights.js, ق34)
+      const l0 = await f(() => window.__flight.cockpit.lightLevels());
+      await set([['cb_ess_stby_ind_lts', 'OUT'], ['cb_bus2_panel_lts', 'OUT']]);
+      const l1 = await f(() => window.__flight.cockpit.lightLevels());
+      ok(l0.stby > 0.7 && l0.panel > 0.6 && l0.ped > 0.5 && l0.lights.stby > 0 && l1.stby === 0 && l1.panel === 0 && l1.ped === 0 && l1.lights.stby === 0,
+        `lights follow their breakers: STDBY IND ${l0.stby}→${l1.stby} (its light ${l0.lights.stby.toFixed(2)}→${l1.lights.stby}), panel ${l0.panel}→${l1.panel}, pedestal ${l0.ped}→${l1.ped}`);
+      await set([['cb_ess_stby_ind_lts', 'IN'], ['cb_bus2_panel_lts', 'IN']], 300);
+      // the ELT annunciator: lit while ON, dark at AUTO and dark without its WARN breaker (ق35)
+      const eltLamp = () => f(() => { const p = (window.__flight.cockpit.parts('elt') || []).find((x) => x.kind === 'lamp' && x.role === 'elt'); return { sim: !!window.__flight.sys.out.lamps.elt, c: p && p.colour }; });
+      const e0 = await eltLamp(); await set([['elt', 'ON']]); const e1 = await eltLamp();
+      await set([['cb_xfeed_warn', 'OUT']]); const e2 = await eltLamp(); await set([['cb_xfeed_warn', 'IN'], ['elt', 'AUTO']]); const e3 = await eltLamp();
+      ok(!e0.sim && e1.sim && !e2.sim && !e3.sim && [e0, e1, e2, e3].every((e) => Array.isArray(e.c)) && e1.c[0] > 0.5 && e0.c[0] < 0.2 && e2.c[0] < 0.2 && e3.c[0] < 0.2,
+        `ELT lamp: AUTO dark, ON lit, ON without WARN dark, AUTO again dark (${JSON.stringify([e0, e1, e2, e3])})`);
+      // NAV 1 ENG twins out: no engine data, a red X over every gauge of the MFD's engine strip (x < 235)
+      const x0 = await red('mfd', 0, 58, 235, 736);
+      await set([['cb_ess_nav1_eng', 'OUT'], ['cb_avn1_nav1_eng', 'OUT']], 900);
+      const x1 = await red('mfd', 0, 58, 235, 736), ev = await f(() => window.__flight.sys.out.eis);
+      await shot('mfd', 'review-mfd-eis-redx.png');
+      ok(ev.valid === false && x1 > x0 + 1500, `both NAV 1 ENG out: out.eis.valid ${ev.valid}, the engine strip gets red X's (red px ${x0} → ${x1})`);
+      await set([['cb_ess_nav1_eng', 'IN'], ['cb_avn1_nav1_eng', 'IN']], 300);
+      // the GI 275 knob push: its menu, then BARO UNITS switches to hPa and closes it (ق36)
+      const g0 = await f(() => ({ v: window.__flight.view().nav.gi275, u: window.__flight.displays.gi275.toDataURL() }));
+      await f(() => window.__flight.press('gi275_knob')); await pd.waitForTimeout(500);
+      const g1 = await f(() => ({ v: window.__flight.view().nav.gi275, u: window.__flight.displays.gi275.toDataURL() }));
+      await shot('gi275', 'review-gi275-menu.png');
+      await f(() => window.__flight.press('gi275_knob')); await pd.waitForTimeout(400);
+      const g2 = await f(() => window.__flight.view().nav.gi275);
+      ok(g0.v && !g0.v.menu && g1.v.menu && g1.v.menu.items[0] === 'BARO UNITS' && g1.u !== g0.u && !g2.menu && g2.unit === 'HPA',
+        `GI 275 knob push: the menu opens (drawn: ${g1.u !== g0.u}), a second push picks BARO UNITS → ${g2.unit} and closes it`);
+      await f(() => { window.__flight.press('gi275_knob'); window.__flight.press('gi275_knob'); }); await pd.waitForTimeout(200);
+      await set([['dim_flood', 0], ['dim_panel', 0], ['dim_pedestal', 0], ['avn_bus1', 'OFF'], ['avn_bus2', 'OFF'], ['master_bat', 'OFF']], 300);
+      const back = await f(() => window.__flight.view().nav.gi275.unit);
+      ok(back === 'IN', `GI 275 back to inches (${back})`);
+    }
     // 2017-2022 on the ramp, the engine stopped: the GYRO flag shows (vacuum 0)
     await pd.selectOption('.fl-bar [data-var]', '2017-2022'); await pd.waitForTimeout(200);
     const fl = await pd.evaluate(() => { const v = window.__flight.view(); return { flag: v.sb.aiFlag, vac: v.vac_inhg, at: window.__flight.P.v('sys.gyro_flag_vac_inhg') }; });
