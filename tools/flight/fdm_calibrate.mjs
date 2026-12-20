@@ -399,19 +399,8 @@ export function solveN(F, x0, steps, log, tag, tol, maxIt = 8, settle = false) {
   return { x, F: Fx };
 }
 
-export function stage2(json, cur, log) {
-  const T = targets(lab(json, cur).P);
-  const F = ([cd0, e]) => { const g = glide(lab(json, { ...cur, "fdm.cd0_body": cd0, "fdm.e_oswald": e })); return [g.kias - T.vbg, g.ratio - T.ratio]; };
-  const r = solveN(F, [cur["fdm.cd0_body"], cur["fdm.e_oswald"]], [2e-4, 5e-3], log, "stage 2", [0.02, 0.002]);
-  return { "fdm.cd0_body": r.x[0], "fdm.e_oswald": r.x[1] };
-}
-
-/** The zero-thrust advance ratio of a Ct polynomial: the engine's own (its first positive root). */
-export const ctZero = (json, cur) => lab(json, cur).E.Jz;
 /** Ct = (Jz − J)(a + b J + c J²): the cubic through the fixed zero-thrust point Jz. */
 export const ctFrom = (Jz, a, b, c) => [Jz * a, Jz * b - a, Jz * c - b, -c];
-/** The cubic's (a, b, c) from coefficients that have Jz as a root (synthetic division). */
-const ctFactor = (Jz, k) => { const [k0, k1, k2, k3 = 0] = k; const c = -k3, b = Jz * c - k2, a = k0 / Jz; void k1; return [a, b, c]; };
 /**
  * The monotone cubic (review R4): Ct = (Jz − J)(b (Jz + J) + c J²), i.e. a = Jz·b, so dCt/dJ = 0 at J = 0 and the static
  * thrust is the curve's largest; ctMonotone() checks that it does not rise anywhere on [0, Jz].
