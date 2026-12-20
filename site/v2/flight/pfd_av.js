@@ -14,8 +14,17 @@
 
 import {
   C, D2R, TAU, SOFT, clamp, num, isNum, wrap, sdiff, hdg3, blink, text, box, seg, poly, polar, radial, arcStroke,
-  dblArrow, planeShape, redX, panel, field, restore, setFont, softkeysBlink,
+  dblArrow, planeShape, redX, panel as panel0, field, restore, setFont, softkeysBlink,
 } from "./draw2d.js";
+
+// The windows' panels are a little translucent over the PFD's attitude; drawWindowSet(..., solid) backs them in solid
+// black for the MFD, where map labels would read through (UI only)
+let SOLID = false;
+const SOLID_FILL = "#080a0d";
+function panel(ctx, x, y, w, h, title, titleColor) {
+  if (SOLID) box(ctx, x, y, w, h, SOLID_FILL, null, 0, 3);
+  panel0(ctx, x, y, w, h, title, titleColor);
+}
 
 const TOP_H = 58, ROW1 = 15, ROW2 = 44;
 const M_PER_FT = 0.3048, M_PER_NM = 1852;
@@ -689,7 +698,7 @@ function winMenu(ctx, b, m, mark) {
 }
 function winConfirm(ctx, b, c) {
   const h = 92, y = b.y + Math.max(0, (b.h - h) / 2);
-  box(ctx, b.x + 6, y, b.w - 12, h, C.win, C.white, 2, 3);
+  box(ctx, b.x + 6, y, b.w - 12, h, SOLID ? SOLID_FILL : C.win, C.white, 2, 3);
   text(ctx, String(c.prompt || ""), b.x + b.w / 2, y + 26, 15, C.white, "center", 700, b.w - 24);
   field(ctx, "OK", b.x + b.w / 2 - 44, y + 64, 18, C.white, "center", c.sel === "OK");
   field(ctx, "CANCEL", b.x + b.w / 2 + 40, y + 64, 18, C.white, "center", c.sel === "CANCEL");
@@ -701,14 +710,17 @@ export function drawWindows(ctx, L, A) {
 }
 // the window, menu, confirmation and notice of one display unit (U = av.out.pfd or av.out.mfd) in the box b; the MFD
 // draws its pop-up windows (direct-to, procedures, hold, airway, temperature compensation) with the same pieces (step B4)
-export function drawWindowSet(ctx, b, U, A, mark) {
-  const w = U.window;
-  if (w && WIN[w.kind]) WIN[w.kind](ctx, b, w, w.cursorOn !== false, A);
-  else if (w) panel(ctx, b.x, b.y, b.w, 60, String(w.kind || "").toUpperCase());
-  if (U.menu) winMenu(ctx, b, U.menu, mark);
-  if (U.confirm) winConfirm(ctx, b, U.confirm);
-  const n = noticeText(U.notice);
-  if (n) { const y = b.y + b.h - 26; box(ctx, b.x + 6, y, b.w - 12, 22, C.black, C.amber, 1.5, 2); text(ctx, n, b.x + b.w / 2, y + 11, 14, C.amber, "center", 700, b.w - 20); }
+export function drawWindowSet(ctx, b, U, A, mark, solid = false) {
+  SOLID = !!solid;
+  try {
+    const w = U.window;
+    if (w && WIN[w.kind]) WIN[w.kind](ctx, b, w, w.cursorOn !== false, A);
+    else if (w) panel(ctx, b.x, b.y, b.w, 60, String(w.kind || "").toUpperCase());
+    if (U.menu) winMenu(ctx, b, U.menu, mark);
+    if (U.confirm) winConfirm(ctx, b, U.confirm);
+    const n = noticeText(U.notice);
+    if (n) { const y = b.y + b.h - 26; box(ctx, b.x + 6, y, b.w - 12, 22, C.black, C.amber, 1.5, 2); text(ctx, n, b.x + b.w / 2, y + 11, 14, C.amber, "center", 700, b.w - 20); }
+  } finally { SOLID = false; }
 }
 
 // ---------------------------------------------------------------------------------------------------- inset map

@@ -285,8 +285,9 @@ function drawEisDyn(ctx, V, G, K, now, E = null) {   // origin at the top of the
     const v = eisValue(V, b.key), x = barX(b.lo, b.hi, v);
     // the EGT pointer carries the number of the hottest cylinder (IM 7-33)
     if (b.key === "egt" && E && isNum(E.hotEgt)) {
-      poly(ctx, [x - 10, b.y + 15, x + 10, b.y + 15, x, b.y + 31], C.white, "#000", 1);
-      text(ctx, String(E.hotEgt + 1), x, b.y + 20, 11, C.black, "center");
+      // under the label (its letters end near b.y + 15), the tip on the bar
+      poly(ctx, [x - 9, b.y + 17, x + 9, b.y + 17, x, b.y + 34], C.white, "#000", 1);
+      text(ctx, String(E.hotEgt + 1), x, b.y + 23, 10, C.black, "center");
     } else poly(ctx, [x, b.y + 30, x - 7, b.y + 18, x + 7, b.y + 18], C.white, "#000", 1);
     text(ctx, v.toFixed(b.digits), BX + BW, b.y + 10, 18, b.alarm && b.alarm(v) ? C.red : C.white, "right");
   }

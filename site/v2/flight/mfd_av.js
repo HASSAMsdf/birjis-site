@@ -190,6 +190,8 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       return null;
     }
     const F = frame(R, o.centre || own, up, range);
+    // a label's distance from its symbol: past the cyan ring when the feature is the one marked (WPT and NRST pages)
+    const clear = (pos, dx) => (o.mark && pos && Math.abs(pos[0] - o.mark[0]) < 1 && Math.abs(pos[1] - o.mark[1]) < 1 ? Math.max(dx, 19) : dx);
     const ptr = !o.centre && map.pan && map.pointer ? [num(map.pointer.x_m), num(map.pointer.z_m)] : null;
     if (ptr) {   // the map follows the pointer once it reaches the edge
       const [px, py] = F.scr(ptr[0], ptr[1]), mg = 36;
@@ -209,7 +211,8 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       ctx.beginPath(); pts.forEach((p, i) => { const [x, y] = F.scr(p[0], p[1]); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
       ctx.strokeStyle = "rgba(150,160,176,0.75)"; ctx.lineWidth = 1.6; ctx.stroke();
       const [x1, y1] = F.scr(pts[0][0], pts[0][1]), [x2, y2] = F.scr(pts[1][0], pts[1][1]);
-      if (dc < 1) text(ctx, String(aw.ident), (x1 + x2) / 2, (y1 + y2) / 2 - 9, 11, C.grey, "center");
+      const ax = (x1 + x2) / 2, ay = (y1 + y2) / 2 - 9;
+      if (dc < 1 && F.inside(ax, ay, -24)) text(ctx, String(aw.ident), ax, ay, 11, C.grey, "center");
     }
     // airports: the layout when it is big enough on the screen, else the symbol; DCLTR-3 keeps only the airports of
     // the route (CRG p88-89)
@@ -227,8 +230,10 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
         const rw = (a.runways || [])[0];
         if (rw && isNum(rw.hdg)) { const [ax, ay] = polar(x, y, 6, rw.hdg - up), [bx, by] = polar(x, y, 6, rw.hdg + 180 - up); seg(ctx, ax, ay, bx, by, C.white, 2.5); }
       }
-      if (!route.has(a.ident)) text(ctx, String(a.ident), x + 12, y - 12, 13, C.white);   // a waypoint of the route: its label is the plan's
-      if (dc < 1 && range <= 25 && a.name_en) text(ctx, String(a.name_en), x + 12, y + 4, 11, C.grey, "left", 700, 150);
+      const nm1 = dc < 1 && range <= 25 && a.name_en, dx = clear(a.pos, 12);
+      const ws = Math.max(route.has(a.ident) ? 0 : textW(ctx, String(a.ident), 13), nm1 ? Math.min(150, textW(ctx, String(a.name_en), 11)) : 0);
+      if (!route.has(a.ident)) sideText(ctx, R, String(a.ident), x, y - 12, dx, 13, C.white, 0, ws);   // a waypoint of the route: its label is the plan's
+      if (nm1) sideText(ctx, R, String(a.name_en), x, y + 4, dx, 11, C.grey, 150, ws);
     }
     if (dc < 3) for (const n of W.navaids || []) {
       if (n.type === "ILS") continue;
@@ -239,20 +244,20 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       poly(ctx, hx, null, C.cyan, 1.6);
       if (/DME/.test(String(n.type))) box(ctx, x - 11, y - 9, 22, 18, null, C.cyan, 1.2);
       ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fillStyle = C.cyan; ctx.fill();
-      if (!route.has(n.ident)) text(ctx, String(n.ident), x + 14, y - 12, 13, C.cyan);
+      if (!route.has(n.ident)) sideText(ctx, R, String(n.ident), x, y - 12, clear(n.pos, 14), 13, C.cyan);
     }
     if (dc < 2) {
       for (const n of W.intersections || []) {
         const [x, y] = F.scr(n.pos[0], n.pos[1]);
         if (!F.inside(x, y, 20)) continue;
         poly(ctx, [x, y - 6, x - 6, y + 5, x + 6, y + 5], null, C.white, 1.3);
-        if (range <= 25 && !route.has(n.ident)) text(ctx, String(n.ident), x + 8, y - 8, 11, C.grey);
+        if (range <= 25 && !route.has(n.ident)) sideText(ctx, R, String(n.ident), x, y - 8, clear(n.pos, 8), 11, C.grey);
       }
       for (const u of M.users || []) {
         const [x, y] = F.scr(u.pos[0], u.pos[1]);
         if (!F.inside(x, y, 20)) continue;
         box(ctx, x - 5, y - 5, 10, 10, null, C.white, 1.5);
-        if (!route.has(u.ident)) text(ctx, String(u.ident), x + 9, y - 9, 11, C.white);
+        if (!route.has(u.ident)) sideText(ctx, R, String(u.ident), x, y - 9, clear(u.pos, 9), 11, C.white);
       }
     }
     // the flight plan: legs white, the active leg magenta; a direct-to from where it started (CRG p23-24)
@@ -267,10 +272,11 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     legs.forEach((L, i) => {
       if (!lp[i] || (dc >= 3 && !L.active)) return;
       const [x, y] = F.scr(lp[i][0], lp[i][1]), col = L.active ? C.magenta : C.white;
-      if (L.hold) box(ctx, x + 6, y - 16, 26, 10, null, col, 1.5, 5);
-      text(ctx, String(L.ident), x + 8, y + 13, 12, col);
+      if (L.hold) box(ctx, x + 6, y + 6, 26, 10, null, col, 1.5, 5);
+      // where the feature's own ident would be (it is left out for the route's waypoints), clear of an airport's name
+      sideText(ctx, R, String(L.ident), x, y - 12, clear(lp[i], 12), 12, col);
     });
-    if (dto && !legs.some((L) => L.ident === g.active)) { const [x, y] = F.scr(g.active_pos[0], g.active_pos[1]); text(ctx, String(g.active), x + 8, y + 13, 12, C.magenta); }
+    if (dto && !legs.some((L) => L.ident === g.active)) { const [x, y] = F.scr(g.active_pos[0], g.active_pos[1]); sideText(ctx, R, String(g.active), x, y - 12, clear(g.active_pos, 12), 12, C.magenta); }
     if (o.mark) { const [x, y] = F.scr(o.mark[0], o.mark[1]); ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.strokeStyle = C.cyan; ctx.lineWidth = 2.5; ctx.stroke(); }
     if (map.traffic && map.traffic !== "off" && haz) drawTraffic(ctx, F, own, M.traffic, up);
     // the range ring around the aircraft and the aircraft
@@ -367,6 +373,14 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     if (first + max < L.length) { const y = P.y + P.h - 6; poly(ctx, [P.x + P.w - 14, y, P.x + P.w - 20, y - 8, P.x + P.w - 8, y - 8], C.white, null); }
   }
   // the identifier being typed with the small knob: the letter under the cursor in a cyan box
+  // a map label right of its symbol, or left of it when it would run past the map's right edge
+  // (wSide: the width that decides the side, so that two lines of one feature stay on the same side)
+  function sideText(ctx, R, s, x, y, dx, px, col, maxW = 0, wSide = 0) {
+    if (x < R.x || x > R.x + R.w || y < R.y - px || y > R.y + R.h + px) return;   // the symbol is off the map: no label
+    const w = wSide || (maxW > 0 ? Math.min(maxW, textW(ctx, s, px)) : textW(ctx, s, px));
+    if (x + dx + w > R.x + R.w - 4 && x - dx - w >= R.x + 4) text(ctx, s, x - dx, y, px, col, "right", 700, maxW);
+    else text(ctx, s, x + dx, y, px, col, "left", 700, maxW);
+  }
   function editField(ctx, s, x, y, px, charPos) {
     const t = String(s || "_"), pre = textW(ctx, t.slice(0, charPos), px), cw = Math.max(px * 0.6, textW(ctx, t.charAt(charPos) || "_", px));
     text(ctx, t, x, y, px, C.cyan);
@@ -705,12 +719,12 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
   }
   // the page group indicator (lower right; CRG p149 "page group"): the large knob's groups with the one shown in cyan,
   // and one box per page of the group (the small knob's stops) with the page shown filled
-  function drawGroupIndicator(ctx, pg) {
+  function drawGroupIndicator(ctx, pg, bottom = SOFT_Y) {
     const pages = Array.isArray(pg.groupPages) ? pg.groupPages : null;
     const groups = pg.group === "FPL" ? ["FPL"] : Array.isArray(pg.groups) && pg.groups.includes(pg.group) ? pg.groups : null;
     if (!pages || !groups) return;
     const px = 13, gap = 12, ws = groups.map((g) => textW(ctx, g, px)), wl = ws.reduce((a, b) => a + b, 0) + gap * (groups.length - 1);
-    const bw = 13, bg = 5, wb = pages.length * bw + (pages.length - 1) * bg, w = Math.max(wl, wb) + 20, h = 42, x = X1 - 8 - w, y = SOFT_Y - 6 - h;
+    const bw = 13, bg = 5, wb = pages.length * bw + (pages.length - 1) * bg, w = Math.max(wl, wb) + 20, h = 42, x = X1 - 8 - w, y = bottom - 6 - h;
     box(ctx, x, y, w, h, "rgba(0,0,0,0.88)", C.winEdge, 1, 3);
     let gx = x + 10, ac = x + w / 2;
     groups.forEach((g, i) => { const on = g === pg.group; text(ctx, g, gx, y + h - 11, px, on ? C.cyan : C.grey); if (on) ac = gx + ws[i] / 2; gx += ws[i] + gap; });
@@ -729,8 +743,8 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
   }
   function drawMfdWindows(ctx, A, M, map) {
     const w = M.window;
-    if (w) drawWindowSet(ctx, { ...WINB, h: WIN_H[w.kind] || 240 }, { window: w }, A);
-    if (M.menu || M.confirm) drawWindowSet(ctx, WINB, { menu: M.menu, confirm: M.confirm }, A, mark(map));
+    if (w) drawWindowSet(ctx, { ...WINB, h: WIN_H[w.kind] || 240 }, { window: w }, A, null, true);
+    if (M.menu || M.confirm) drawWindowSet(ctx, WINB, { menu: M.menu, confirm: M.confirm }, A, mark(map), true);
     const n = noticeText(M.notice);
     if (n) { const b = NOTICE; box(ctx, b.x, b.y, b.w, b.h, C.black, C.amber, 1.5, 2); text(ctx, n, b.x + b.w / 2, b.y + b.h / 2, 15, C.amber, "center", 700, b.w - 16); }
   }
@@ -743,7 +757,9 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     ctx.fillStyle = C.map; ctx.fillRect(B.x, B.y, B.w, B.h);
     (PAGES[pg.id] || pageNavMap)(ctx, V, A, M, pg, map, now);
     drawTitle(ctx, pg);
-    drawGroupIndicator(ctx, pg);
+    // with the profile view on the navigation map the indicator sits above the profile, not over its far end
+    const prof = (PAGES[pg.id] || pageNavMap) === pageNavMap && !!map.profile && A.live;
+    drawGroupIndicator(ctx, pg, prof ? SOFT_Y - PROFILE_H : SOFT_Y);
     if (A.live) drawMfdWindows(ctx, A, M, map);
     restore(ctx);
   }
