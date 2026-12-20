@@ -1556,3 +1556,68 @@ Seen on the way, not F12's: full throttle in level flight runs the engine to 275
 `engine.rpm_max` (2700; review R6's item). In ALT hold at 62–70 KIAS with the power fixed, light turbulence lets the
 speed decay to 34–45 KIAS at the 15° pitch limit with 20–71 ft deviations: the AFCS has no underspeed protection and the
 pilot owns the power.
+
+## Phase 5, W0–W2: world standards, `sim/markings.js`, `sim/papi.js` as built (ق108–ق111)
+
+### `data/world.json` additions (W0, ق108)
+- `standards`: `{ note, docs, markings, papi }`. `docs` names the three FAA circulars read for it (AC 150/5340-1M with
+  its change 1, AC 150/5340-30J, AC 150/5345-28H) with their faa.gov addresses. Every entry of `markings` and `papi` is
+  `{ v, doc, ref, verified }`: the value, the circular's key in `docs` (or "قيمة لعبة" for a game value), the paragraph,
+  table or figure, and whether it was read in that circular. Game entries are `verified: false`: `markings.glyphs`
+  (the numeral strokes), `papi.iso_shape`, `papi.outside_cd`; one read entry is `verified: false` because the figure is
+  ambiguous (`markings.hold_cl_gap_hold_ft`). Units are in the key's suffix (`_ft`, `_in`, `_min`, `_deg`, `_cd`, `_sm`).
+- Each runway end: `marking` = "precision" | "nonprecision" | "visual" (the Table 2-1 category: precision where an ILS
+  serves the end, non-precision where another instrument approach does, else visual) and `papi` = "L-880" | "L-881".
+- Each airport: `structures: [{ id, kind: "tower" | "terminal" | "hangar", name_ar, pos: [x, z], hdg (the front faces this
+  way), size_m: [width along the front, depth, height], source: "قيمة لعبة" }]`; the tower adds `cab_m: [w, d, h]` (the
+  glass cab on top) and `eye_h_m` (the controllers' eye, for a tower view). A tower only where `towered` is true.
+- Users that were there before (sim/nav.js, sim/ground.js, avionics, the MFD and PFD maps, tools/flight/controls_check,
+  tools/legacy/c172_gen) ignore the new keys; the flight page bundles world.json, so it grows by about 15 KB unminified.
+- Test: `tests/sim/world_std.test.mjs` (6 tests).
+
+### `sim/markings.js` (W1, ق109)
+Pure; imports `FT` from `./atmosphere.js` only. `std` = `world.standards`, its `markings` block, or the bare values.
+- `runwayMarkings(rwy, std) → rect[]`: one runway of `airport.runways`, both ends.
+- `taxiwayMarkings(apt, std) → rect[]`: the taxiway centerlines (cut at the runway edge, interrupted at the holding
+  position marking), the lead-on/lead-off lines of a taxiway meeting a runway away from its ends, and the Pattern A
+  holding position markings at `apt.hold_short` (12-in lines where `apt.towered`, 6-in elsewhere).
+- `rect = { kind, ref, c: [x, z], len_m, wid_m, hdg_deg, color }`: a flat rectangle on the ground (world frame, m), centred
+  at `c`, `len_m` along `hdg_deg` (clockwise from north), `wid_m` across; `color` "white" | "yellow". Kinds: runway
+  `threshold`, `designator`, `centerline`, `aiming`, `tdz`, `edge`; taxiway `taxi_cl`, `taxi_lead`, `hold`. `ref` = the
+  runway end id ("27"), the runway id ("09/27") for whole-runway marks, or the taxiway id.
+- `runwayLayout(rwy, std)`: the same in feet along each end (stations, stripe offsets, the centerline pattern
+  `{ k, m, f, stripes }`, the designator text and box), for tests and charts.
+- Helpers: `thresholdStripes(wid_ft, M)`, `centerlinePattern(from_ft, to_ft, M)`, `designatorText(id)` (throws for letters
+  and a lone "1"), `stdValues(block)`, `rectCorners(rect, inset_m)`.
+- XSDR as built: 12 threshold stripes, 11 designator strokes ("9", "27"), 23 centerline stripes 3 ft wide (10 full from
+  each end, 3 shortened ×0.794 in the middle), 4 aiming bars, 10 touchdown zone bars at 27 (3 pairs at 520 ft, 2 at
+  1,520 ft), 2 edge stripes; 8 taxiway centerline pieces, 18 lead-line pieces (at A2), 48 hold-marking pieces. 136
+  rectangles. XNKL 75, XJBL 69.
+- Test: `tests/sim/markings.test.mjs` (13 tests; every corner of every rectangle on paved ground by `sim/ground.js`).
+
+### `sim/papi.js` (W2, ق110, ق111)
+Pure; imports `FT` from `./atmosphere.js` only.
+- `papiSite(world, aptIdent, endId, std) → site`: `{ apt, end, type, side: "L", path_deg, d_ft, rrp: "ils" | "gp" | "tch",
+  tch_ft, lowest_tch_ft, land_hdg_deg, out: [x, z], elev_m, units: [{ id, pos_w: [x, y, z], aim_deg }] }`. `units[0]` (id 1)
+  is nearest the runway; `pos_w` is the beam centre (y = runway elevation MSL, m); `out` points from the units out
+  along the approach. `papiSites(world, std)` gives all six.
+- `papiLights(eye_w, site, std, { mode }) → [{ id, colour: "white" | "red" | "pink" | "dark", white, cd, intensity }]`, one per
+  unit in `site.units` order; `eye_w = [x, y, z]` m (y MSL); `white` = 0…1 (pink between, inside the transition band);
+  `cd` candela toward the eye (0 = dark); `intensity = cd / 30,000`. `mode`: "day" | "night_high" (20 %) | "night_low" (5 %).
+- `papiReading(lights) → "2W2R"` and the like (a pink unit counts as the colour it is nearer).
+- As built: XSDR 27 (ILS) and 09 (RNAV gp) at 954.07 / 954.06 ft, aims 3°30', 3°10', 2°50', 2°30'; XNKL 05 at 954.06 ft
+  (L-881, 3°15', 2°45'); XNKL 23, XJBL 15/33 at D1 = 832.75 ft. Units 50 ft from the edge, 30 ft apart, on the left.
+- Test: `tests/sim/papi.test.mjs` (8 tests; the ILS 27 readings are checked against `nav.loc`).
+
+### For the world renderer (W3–W5)
+- Paint: call `runwayMarkings` per runway and `taxiwayMarkings` per airport once at load; merge all rectangles of one
+  colour into one flat `BufferGeometry` (two triangles each, `rectCorners(r)` gives the corners in order), a few
+  centimetres above the pavement with `polygonOffset`, one draw call per colour per airport. Every rectangle lies on paved
+  ground (tested), so the ground height is the airport's flat elevation (`ground.height(x, z)`).
+- PAPI: place one housing per `site.units[i].pos_w` (the beam centre; housing ≤ 40 in high, `papi.unit_h_max_in`,
+  international orange, `papi.housing_color`; the shape is not in the circular), and each frame colour a sprite or point
+  light from `papiLights(cameraPos, site, std)`: `white` mixes the white and red, `intensity` scales it (0: not drawn).
+  The units face `out`; nothing is drawn behind them. `papi.range_sm` gives the visual range by day / night for fading.
+- Structures: boxes from `airport.structures` (front faces `hdg`), the tower with its cab; their places and sizes are
+  game values and stay clear of every paved area (tested).
+- Runway end ids with letters or a lone "1" throw in `designatorText`: a new runway needs its glyphs first.
