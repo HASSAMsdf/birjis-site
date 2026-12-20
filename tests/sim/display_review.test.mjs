@@ -193,3 +193,29 @@ test("map setup: a push of the small FMS knob closes it and the navigation map s
   assert.equal(s.out.av.pfd.window.kind, "fpl");
   assert.notEqual(s.out.av.pfd.window.cursorOn, false, "the window keeps its cursor");
 });
+
+// ---------------------------------------------------------------------------------------------------- traffic map
+test("traffic map: the joystick steps the ring pairs (2/6 NM first, CRG p76-77) and the picture follows; the navigation map's range stays", () => {
+  const s = powered(FLIGHT);
+  const pairs = P.v("av.traffic_ring_pairs_nm"), r0 = s.out.av.mfd.map.range_nm;
+  gotoPage(s, "traffic_map", FLIGHT);
+  const T = () => s.out.av.mfd.page.traffic;
+  assert.deepEqual(T().rings_nm, [2, 6], "the page opens on the CRG's pair");
+  const a = mfdPage(s, FLIGHT);
+  for (const l of ["2NM", "6NM"]) assert.ok(has(a.log, l), `ring label ${l}`);
+  turn(s, "mfd_joystick", 1, FLIGHT);
+  const i = pairs.findIndex((p) => p[0] === 2 && p[1] === 6);
+  assert.deepEqual(T().rings_nm, pairs[i + 1], "clockwise: a larger area");
+  const b = mfdPage(s, FLIGHT);
+  assert.notEqual(b.ops, a.ops, "the rings and the scale changed on the screen");
+  for (const n of pairs[i + 1]) assert.ok(has(b.log, `${n}NM`), `ring label ${n}NM`);
+  assert.ok(b.log.some((e) => e.s === `${pairs[i + 1][1]}NM` && e.x < 300 && e.y > 680), "the range box low left");
+  turn(s, "mfd_joystick", -2, FLIGHT);
+  assert.deepEqual(T().rings_nm, pairs[i - 1], "counter-clockwise: a smaller area");
+  turn(s, "mfd_joystick", -99, FLIGHT); assert.deepEqual(T().rings_nm, pairs[0]);
+  turn(s, "mfd_joystick", 99, FLIGHT); assert.deepEqual(T().rings_nm, pairs[pairs.length - 1]);
+  assert.equal(s.out.av.mfd.map.range_nm, r0, "the navigation map keeps its own range");
+  // the choice stays with the page
+  gotoPage(s, "nav_map", FLIGHT); gotoPage(s, "traffic_map", FLIGHT);
+  assert.deepEqual(T().rings_nm, pairs[pairs.length - 1]);
+});

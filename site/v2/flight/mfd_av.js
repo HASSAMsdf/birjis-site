@@ -393,7 +393,8 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     drawMap(ctx, prof ? { x: B.x, y: B.y, w: B.w, h: B.h - PROFILE_H } : B, V, A, map);
     if (prof) drawProfile(ctx, { x: B.x, y: SOFT_Y - PROFILE_H, w: B.w, h: PROFILE_H }, V, A, map);
   }
-  // traffic map (CRG p76-77): heading up, the two range rings, the TIS mode
+  // traffic map (CRG p76-77): heading up, the two range rings of the pair the joystick chose (page.traffic.rings_nm;
+  // the scale and the targets follow the outer one), the TIS mode, the range box
   function pageTraffic(ctx, V, A, M, pg, map) {
     const T = pg.traffic || {}, rings = Array.isArray(T.rings_nm) && T.rings_nm.length ? T.rings_nm : [2, 6];
     const R = B, own = [num(V.map.x_m), num(V.map.z_m)], outer = Math.max(...rings);
@@ -421,6 +422,7 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     else text(ctx, "TIS", R.x + 16, R.y + 44, 13, C.grey);
     if (T.tnaMute) text(ctx, "TNA MUTE ON", R.x + 16, R.y + 66, 13, C.white);
     text(ctx, "HDG UP", R.x + R.w - 10, R.y + 14, 14, C.white, "right");
+    rangeBox(ctx, R, outer, 0);   // the page's own range (the joystick steps through av.out page.traffic ring pairs)
   }
   // terrain proximity (CRG p82-83): 360° or a 120° arc ahead, red / yellow by the bands, black lower down
   function pageTerrain(ctx, V, A, M, pg, map) {

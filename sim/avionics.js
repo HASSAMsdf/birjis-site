@@ -102,6 +102,10 @@ export function createGdu(P, opts = {}) {
   const HOLD_MIN = P.v("av.hold_leg_min");
   const PTR_STEP = P.v("av.map_pointer_step");
   const JOY_RANGE = new Set(AV.map.joystick.range_pages), JOY_PAN = new Set(AV.map.joystick.pan_pages);
+  // the traffic map page's own range: inner/outer ring pairs (CRG p76-77; the pairs other than 2/6 nm are ours)
+  const TFC = pv(AV.map.traffic_ranges_nm.p_id, AV.map.traffic_ranges_nm.value);
+  const TFC_DEF = Math.max(0, TFC.findIndex((r) => r[0] === AV.map.traffic_ranges_nm.default[0] && r[1] === AV.map.traffic_ranges_nm.default[1]));
+  const tfcIdx = () => clamp(isNum(S.mfd.tfcRange) ? S.mfd.tfcRange : TFC_DEF, 0, TFC.length - 1);   // older saved states have none
   const EIS = AV.pages.mfd.eis;
   const FUEL_MAX = P.v(EIS.gal_rem.max.id);
   const RST_USED = EIS.rst_fuel.used;
@@ -200,7 +204,7 @@ export function createGdu(P, opts = {}) {
       level: "top", page: PM.default_page, last, prevPage: null, fplPrev: null, goBack: null, fromPointer: false,
       win: null, menu: null, confirm: null, notice: null, cur: null,
       map: { ...mapDefaults(), pan: false, ptr: null },
-      tis: "operate", tnaMute: false, terrainView: "360",
+      tis: "operate", tnaMute: false, terrainView: "360", tfcRange: TFC_DEF,
       info: { airport_info: null, int_info: null, vor_info: null, user_wpt: null },
       trip: { mode: "AUTO", sub: "wpts", from: "P.POS", to: null, leg: 0, man: null },
       status: { lru: 0, db: "MFD" },
@@ -1718,6 +1722,7 @@ export function createGdu(P, opts = {}) {
   // the MFD joystick acts on the pages that draw a map (map.joystick.range_pages / pan_pages); elsewhere it does nothing
   function joyTurn(d, c) {
     if (d === "pfd") { const I = S.pfd.inset; I.range = clamp(I.range + c, 0, RANGES.length - 1); return true; }
+    if (S.mfd.page === "traffic_map") { S.mfd.tfcRange = clamp(tfcIdx() + c, 0, TFC.length - 1); return true; }
     if (!JOY_RANGE.has(S.mfd.page)) return false;
     const m = S.mfd.map; m.range = clamp(m.range + c, 0, RANGES.length - 1); return true;
   }
@@ -2100,7 +2105,7 @@ export function createGdu(P, opts = {}) {
     }
     if (pg === "system_status") v.status = { db: M.status.db, lru: LRUS[M.status.lru][0], lrus: LRUS.map(([n, k]) => ({ name: n, ok: k === "pfd" || k === "mfd" ? alive(k) : pw(k) })) };
     if (pg === "fpl_catalog") v.catalog = { plans: S.catalog.map((c) => (c ? c.idents.slice() : null)), sel: M.cur ? M.cur.sel : null, edit: M.cur && M.cur.edit ? { row: M.cur.edit.row, text: M.cur.edit.ins ? editText(M.cur.edit.ins) : null } : null };
-    if (pg === "traffic_map") v.traffic = { tis: M.tis, available: !!D.tisAvail, tnaMute: M.tnaMute, rings_nm: AV.map.traffic_rings_nm.value };
+    if (pg === "traffic_map") v.traffic = { tis: M.tis, available: !!D.tisAvail, tnaMute: M.tnaMute, rings_nm: TFC[tfcIdx()].slice(), range_nm: TFC[tfcIdx()][1] };
     if (pg === "terrain") v.terrain = { view: M.terrainView, arc_deg: AV.map.terrain_colours.arc_view_deg, bands_ft: TERRAIN_BANDS, below_ft: S.last.pos && isNum(S.last.alt) ? S.last.alt - nav.terrainAt(S.last.pos[0], S.last.pos[1]) : null };
     if (pg === "user_wpt") v.users = S.usr.map((u) => u.ident);
     return v;

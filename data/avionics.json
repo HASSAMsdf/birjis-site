@@ -1280,7 +1280,16 @@
       "value": [2,6],
       "src": "CRG p77",
       "confirmed": true,
-      "note": "the CRG names a traffic page range with a 2 nm inner and 6 nm outer ring (in the TAS self-test steps); the rings at other ranges are our rule"
+      "note": "the CRG names a traffic page range with a 2 nm inner and 6 nm outer ring (in the TAS self-test steps): the pair the page opens with; the other pairs are traffic_ranges_nm"
+    },
+    "traffic_ranges_nm": {
+      "value": [[0.5,1],[1,2],[2,6],[6,12],[12,24]],
+      "p_id": "av.traffic_ring_pairs_nm",
+      "default": [2,6],
+      "does": "the joystick on the traffic map page steps through these inner/outer ring pairs (clockwise = larger area); the page's scale, rings, targets and range box follow the pair; its own range, the navigation map's stays",
+      "src": "CRG p76 (joystick on the traffic map page); CRG p77 (the 2 nm / 6 nm pair)",
+      "confirmed": false,
+      "why": "the CRG names only the 2 nm inner / 6 nm outer pair; the other pairs and a range of its own for the page are our proposal"
     },
     "joystick": {
       "turn": "clockwise = larger area (longer range), counter-clockwise = smaller",
@@ -1294,8 +1303,8 @@
       "edge_pan": "the map pans when the pointer reaches the edge; pointer off puts the map back on the aircraft",
       "edge_pan_confirmed": false,
       "edge_pan_why": "not stated in the CRG; our rule",
-      "range_pages": ["nav_map","traffic_map","terrain","airport_info","int_info","vor_info","user_wpt","trip_planning","nrst_airports","nrst_int","nrst_vor","nrst_user","nrst_freq","nrst_airspace","fpl_active"],
-      "range_pages_note": "the MFD pages that draw the map with map.range_nm; on the other pages (utility, GPS and system status, flight plan catalog, checklist, power-up) turning does nothing",
+      "range_pages": ["nav_map","terrain","airport_info","int_info","vor_info","user_wpt","trip_planning","nrst_airports","nrst_int","nrst_vor","nrst_user","nrst_freq","nrst_airspace","fpl_active"],
+      "range_pages_note": "the MFD pages that draw the map with map.range_nm (the traffic map page steps through traffic_ranges_nm instead); on the other pages (utility, GPS and system status, flight plan catalog, checklist, power-up) turning does nothing",
       "pan_pages": ["nav_map","trip_planning","nrst_airports","nrst_int","nrst_vor","nrst_user","nrst_freq","nrst_airspace","fpl_active"],
       "pan_pages_note": "the MFD pages whose map follows the aircraft and draws the pointer (the active flight plan page: CRG p35, graphical flight plan creation); on the other pages pushing does nothing",
       "pages_confirmed": false,
