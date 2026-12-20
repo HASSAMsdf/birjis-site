@@ -25,6 +25,7 @@
 //   { air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps }, sb: { ias_kt, alt_ft,
 //   pitch_deg, roll_deg }, rpm, vs_true_fpm, altStaticApplied, source: "sim"|"fail" }; null otherwise.
 import { esc, factTxt, controlsList, hotspotList } from "./ui.js";
+import { isaSigma, G0 } from "../../../sim/atmosphere.js";
 
 export const MODES = ["explore", "quiz", "check", "sim", "fail"];
 export const MODE_AR = { explore: "استكشاف", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
@@ -77,12 +78,9 @@ export function lagTau(facts) {
   const r = String(f.value).split(/[–—-]/).map((x) => Number(x.trim())).filter((x) => Number.isFinite(x) && x > 0);
   return r.length ? r.reduce((a, b) => a + b, 0) / r.length / 3 : 0;
 }
-// ISA temperature (°C) and density ratio at a pressure altitude in ft (physical constants only, troposphere)
-export function isaTempC(altFt) {
-  const h = Math.min(11000, Math.max(-500, (Number(altFt) || 0) * 0.3048));
-  return 15 - 0.0065 * h;
-}
-export function isaSigma(altFt) { return Math.pow((isaTempC(altFt) + 273.15) / 288.15, 4.25588); }
+// ISA temperature (°C) and density ratio at a pressure altitude in ft: they live in sim/atmosphere.js (the same bits as the
+// functions written here before), exported from here too for the callers that import them from modes.js
+export { isaTempC, isaSigma } from "../../../sim/atmosphere.js";
 // The airspeed the instruments show (the PFD from the air data computer and the standby ASI share the pitot head and the static
 // ports, IM 7-11), from the calibrated airspeed: through the published calibration P.kiasFromKcas of the static source in use
 // (asi.alt_static_* while the ALT STATIC AIR valve is ON), never below 0 (the tables' constant offset does not hold at a stop).
@@ -100,7 +98,7 @@ export function indicatedAirspeed(P, kcas, { flapsDeg = 0, altStatic = false, pi
 // turn rate in °/s from bank and airspeed (coordinated turn: g·tan(bank)/TAS), with a 30 kt floor as in embed.js
 export function turnRate(iasKt, bankDeg, altFt = 0) {
   const tas = (Math.max(30, Number(iasKt) || 0) * 0.514444) / Math.sqrt(isaSigma(altFt));
-  return ((9.80665 * Math.tan(((Number(bankDeg) || 0) * Math.PI) / 180)) / tas) * (180 / Math.PI);
+  return ((G0 * Math.tan(((Number(bankDeg) || 0) * Math.PI) / 180)) / tas) * (180 / Math.PI);
 }
 // one step of the simple simulation: heading from the turn rate, altitude from the set VS, the VSI reading lagging the VS
 export function simAdvance(S, dt, tau = 0) {

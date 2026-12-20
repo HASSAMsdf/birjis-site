@@ -66,6 +66,7 @@
 //   re-arms AUTO. out.elt = { transmitting, triggered }; the switch lamp and the avionics' 121.5 follow transmitting.
 
 import { createRng } from "./rng.js";
+import { air, FT } from "./atmosphere.js";
 import { createEngine } from "./engine.js";
 import { createAvionics } from "./avionics.js";
 
@@ -116,12 +117,10 @@ function table(rows, x) {
   return rows[rows.length - 1][1];
 }
 
-// International Standard Atmosphere (physical constants), used only for the "air" start.
+// International Standard Atmosphere (sim/atmosphere.js), used only for the "air" start: a standard day at that height.
 function isa(altFt) {
-  const h = altFt * 0.3048;
-  const T = 288.15 - 0.0065 * h;
-  const p = 101325 * Math.pow(T / 288.15, 5.25588);
-  return { rho: p / (287.053 * T), oat_c: T - 273.15 };
+  const a = air(altFt * FT);
+  return { rho: a.rho, oat_c: a.oat_c };
 }
 
 const ENV_DEFAULT = { tas_ms: 0, rho: 1.225, oat_c: 15, onGround: true, alt_ft: 0 };

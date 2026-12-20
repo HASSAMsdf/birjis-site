@@ -19,6 +19,7 @@ import CHECKLISTS from "../../../data/checklists.json" with { type: "json" };   
 import { me as whoAmI } from "../common.js";
 import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
+import { pressureAlt, indicatedAlt, STD_INHG, RHO0 } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
 import { createDisplays } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
 import { createCameraRig, partWords, zoomSets } from "./camera.js";
@@ -43,19 +44,13 @@ const SKY = "#9cc3e6";    // UI: the sky seen through the windshield
 const HELD_KEYS = new Set(["ptt", "ptt_left", "hand_mic", "ap_disc", "cws"]);
 const APT = (WORLD.airports || [])[0] || null;
 const PARK = (APT && APT.parking && APT.parking[0]) || { pos: [0, 0], hdg: 360 };
-const ISA_INHG = 29.92126, RHO0 = 1.225;   // standard sea-level pressure and density (physical constants)
-// pressure altitude (ft) of a place at elevFt where the altimeter setting is qnhInHg: the inverse of indicatedAlt below (ISA)
-function pressureAlt(elevFt, qnhInHg) {
-  const q = Number(qnhInHg), e = Number(elevFt) || 0;
-  if (!(q > 0)) return e;
-  const pStatic = q * Math.pow(1 - e / 145366.45, 1 / 0.190284);
-  return 145366.45 * (1 - Math.pow(pStatic / ISA_INHG, 0.190284));
-}
+// pressureAlt(elevFt, qnhInHg): the pressure altitude (ft) of a place at elevFt where the altimeter setting is qnhInHg, and its
+// inverse indicatedAlt(pressureAltFt, baroInHg), what an altimeter set to baro reads: sim/atmosphere.js (ISA, ICAO constants)
 // The home airport of data/world.json: its elevation, and its altimeter setting when the world gives one (qnh_inhg). None today,
 // so a standard day: QNH = the standard altimeter setting (av.std_baro_inhg, what STD BARO sets), and the altimeters set to it read
 // the field elevation on the ramp.
 const FIELD_FT = Number(APT && APT.elev_ft) || 0;
-const FIELD_QNH = Number(APT && APT.qnh_inhg) > 0 ? Number(APT.qnh_inhg) : P.has("av.std_baro_inhg") ? Number(P.v("av.std_baro_inhg")) : ISA_INHG;
+const FIELD_QNH = Number(APT && APT.qnh_inhg) > 0 ? Number(APT.qnh_inhg) : P.has("av.std_baro_inhg") ? Number(P.v("av.std_baro_inhg")) : STD_INHG;
 const FIELD_PA = pressureAlt(FIELD_FT, FIELD_QNH);
 // The parked environment of sys.step: standing on the ramp of the home airport, still air, ISA at its pressure altitude (physical
 // constants, not aircraft numbers). alt_ft is the pressure altitude. The view reads the aircraft's motion and place from here too
@@ -92,13 +87,6 @@ function feedChecklists() {
   }, () => { CHK.loading = false; });
 }
 
-// indicated altitude for a pressure altitude and a Kollsman setting (ISA, physical constants)
-function indicatedAlt(pressureAltFt, baroInHg) {
-  const b = Number(baroInHg);
-  if (!(b > 0)) return pressureAltFt;
-  const pStatic = ISA_INHG * Math.pow(1 - pressureAltFt / 145366.45, 1 / 0.190284);
-  return 145366.45 * (1 - Math.pow(pStatic / b, 0.190284));
-}
 
 let PAID = false, variant = VARIANTS.includes(store.get(VAR_KEY)) ? store.get(VAR_KEY) : "2023+";
 let C = null;            // the open cockpit screen, or null on the start screen
