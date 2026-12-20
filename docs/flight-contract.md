@@ -591,7 +591,7 @@ B6-A): the judge accepts it today without an effect and says so; it is judged fo
 - `out.ctl = { elevator, aileron, rudder, brake_l, brake_r, park, steer_deg }` (ق67): the commands the flight model reads.
   Elevator and aileron from `ctl.yoke` (+ pull, + right), rudder and the toe brakes (0..1) from `ctl.pedals`, `ctl.park`
   SET holds both brakes (IM 7-43). `steer_deg` on the ground: pedal arc up to `gear.steer_pedal_deg`, with one brake up to
-  `gear.steer_brake_max_deg` (IM 7-42); 0 off the ground. Test: `tests/sim/flight_controls.test.mjs`.
+  `gear.steer_brake_max_deg` (IM 7-20); 0 off the ground. Test: `tests/sim/flight_controls.test.mjs`.
 - `out.elt = { transmitting, triggered }` (ق68): AUTO starts transmitting when `env.impact_g` (from the flight model,
   read only on a real step, dt > 0) reaches `elt.auto_g` (a game value, TODO-VERIFY) and keeps it; ON transmits; RESET
   stops it and re-arms AUTO. The switch lamp and the 121.5 transmission follow `transmitting`. State is saved.

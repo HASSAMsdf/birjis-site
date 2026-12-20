@@ -59,7 +59,7 @@
 // - Flight controls (step B6, decision ق67): out.ctl = the commands the flight model reads, from the wheel (ctl.yoke:
 //   elevator = pitch axis, + pull; aileron = roll axis, + right), the pedals (ctl.pedals: rudder, + right; toe brakes
 //   0..1 each) and the parking brake (ctl.park SET holds both main wheel brakes, IM 7-43). Nose-wheel steering on the
-//   ground (IM 7-42): the pedals turn it through the spring bungee up to gear.steer_pedal_deg, one brake more up to
+//   ground (IM 7-20, Ground Control): the pedals turn it through the spring bungee up to gear.steer_pedal_deg, one brake more up to
 //   gear.steer_brake_max_deg; off the ground it is 0 (the aircraft's response is the flight model's, Phase 4).
 // - ELT (IM 7-71, decision ق68): ON transmits at once; AUTO transmits after an impact, when env.impact_g (the longitudinal
 //   deceleration in g, from the flight model) reaches elt.auto_g (a game value), and keeps transmitting; RESET stops it and

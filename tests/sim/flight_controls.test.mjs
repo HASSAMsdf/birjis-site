@@ -26,7 +26,7 @@ test("the wheel: pitch axis = elevator (+ pull), roll axis = aileron (+ right), 
   assert.deepEqual([s.out.ctl.elevator, s.out.ctl.aileron], [1, -1]);
 });
 
-test("the pedals: rudder, toe brakes 0..1, nose-wheel steering on the ground up to gear.steer_pedal_deg (IM 7-42)", () => {
+test("the pedals: rudder, toe brakes 0..1, nose-wheel steering on the ground up to gear.steer_pedal_deg (IM 7-20)", () => {
   const s = make();
   s.set("parking_brake", "OFF");
   s.set("pedals", [1, 0, 0]);
@@ -73,4 +73,26 @@ test("out.ctl survives serialize/restore", () => {
   const t = make();
   t.restore(s.serialize());
   assert.deepEqual(t.out.ctl, s.out.ctl);
+});
+
+test("review B6-B R10: every citation of the nose-wheel steering names the page its values come from (IM 7-20, Ground Control)", () => {
+  const V = J("data/c172s-training-values.json");
+  const vals = (V.values || V).filter ? (V.values || V) : Object.values(V);
+  const pages = new Set(vals.filter((x) => /^gear\.steer_/.test(x.id)).map((x) => (/الصفحة (\d+-\d+)/.exec(x.source) || [])[1]));
+  assert.deepEqual([...pages], ["7-20"], "the steering values' own page");
+  const bad = [];
+  for (const f of ["sim/systems.js", "docs/flight-contract.md", "docs/flight-decisions.md", "TODO-VERIFY.md", "tests/sim/flight_controls.test.mjs"]) {
+    const txt = fs.readFileSync(ROOT + f, "utf8");
+    let prev = 0;
+    const BRK = /[.،,؛;]/;
+    for (const m of txt.matchAll(/IM (\d+-\d+)/g)) {
+      // the clause around the citation (from the last break before it to the first after it): a clause about the steering
+      // cites the steering page
+      const end = m.index + m[0].length;
+      const seg = txt.slice(Math.max(prev, m.index - 200), m.index).split(BRK).pop() + txt.slice(end, end + 200).split(BRK)[0];
+      prev = end;
+      if (/steer|التوجيه/i.test(seg) && !pages.has(m[1])) bad.push(`${f}: IM ${m[1]} in «${seg.replace(/\s+/g, " ")}»`);
+    }
+  }
+  assert.deepEqual(bad, []);
 });
