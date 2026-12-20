@@ -56,6 +56,11 @@
 //   the systems act on the pushes they own (HDG sync), the avionics read the count.
 // - Key feedback: every momentary key that is pressed lights its lamp for FLASH_S (while its unit
 //   has power), whatever the key does.
+// - Flight controls (step B6, decision ق67): out.ctl = the commands the flight model reads, from the wheel (ctl.yoke:
+//   elevator = pitch axis, + pull; aileron = roll axis, + right), the pedals (ctl.pedals: rudder, + right; toe brakes
+//   0..1 each) and the parking brake (ctl.park SET holds both main wheel brakes, IM 7-43). Nose-wheel steering on the
+//   ground (IM 7-42): the pedals turn it through the spring bungee up to gear.steer_pedal_deg, one brake more up to
+//   gear.steer_brake_max_deg; off the ground it is 0 (the aircraft's response is the flight model's, Phase 4).
 
 import { createRng } from "./rng.js";
 import { createEngine } from "./engine.js";
@@ -225,6 +230,7 @@ export function createSystems(P, opts = {}) {
   const baroDef = Math.round(v("sys.baro_default_inhg") * 100);
   const baroStepHpa = v("av.baro_step_hpa");
   const cabinRise = v("sys.cabin_heat_rise_c"), cabinMix = v("sys.cabin_air_mix"), cabinTau = v("sys.cabin_temp_tau_s");
+  const steerPedal = v("gear.steer_pedal_deg"), steerMax = v("gear.steer_brake_max_deg");
 
   // ---- state (everything serialize() needs) ----
   const sw = {};
@@ -700,6 +706,17 @@ export function createSystems(P, opts = {}) {
     const M = S.gi275Menu, inhg = S.nav.gi / 100;
     return { unit: S.gi275Unit, hpa: Math.round(inhg * HPA_PER_INHG), menu: M.open ? { items: GI275_MENU.slice(), item: M.item } : null, batt_pct: Math.round(S.gi275Soc * 100) };
   }
+  // the flight controls' commands (header: decision ق67)
+  function ctlOut() {
+    const ax = (k, n) => { const a = S.sw[k]; return Array.from({ length: n }, (_, i) => clamp(Number(Array.isArray(a) ? a[i] : 0) || 0, -1, 1)); };
+    const [pitch, roll] = ax("ctl.yoke", 2);
+    const [rud, bl0, br0] = ax("ctl.pedals", 3);
+    const park = S.sw["ctl.park"] === "SET";
+    const bl = park ? 1 : Math.max(0, bl0), br = park ? 1 : Math.max(0, br0);
+    const ground = S.env.onGround !== false;
+    const steer = ground ? clamp(rud * steerPedal + (br - bl) * (steerMax - steerPedal), -steerMax, steerMax) : 0;
+    return { elevator: pitch, aileron: roll, rudder: rud, brake_l: bl, brake_r: br, park, steer_deg: steer };
+  }
   function writeOut() {
     const d = S.d;
     const e = S.eng;
@@ -728,6 +745,7 @@ export function createSystems(P, opts = {}) {
     out.flapsMoving = S.flapsMoving;
     out.trim = Number(S.sw["ctl.trim"]) || 0;
     out.alt_static = S.sw["air.alt_static"] === "ON";
+    out.ctl = ctlOut();
     out.annun = d.annun.slice();
     out.feed = { ...(d.feed || {}) };
     if (av) {
