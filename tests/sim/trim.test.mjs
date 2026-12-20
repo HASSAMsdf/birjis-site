@@ -1,5 +1,5 @@
-// node --test tests/sim/ : sim/trim.js, Newton trim on the fdm's own accelerations: level, climb, glide, turn
-// (docs/flight-contract.md «Phase 4, F8», ق93).
+// node --test tests/sim/ : sim/trim.js, Newton trim on the fdm's own accelerations: level, climb, glide, turn, and the
+// scripted test pilot tests/sim/lib/pilot.mjs (docs/flight-contract.md «Phase 4, F8», ق93–ق94).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -10,14 +10,18 @@ import { createAirframe, massProps } from "../../sim/airframe.js";
 import { trim } from "../../sim/trim.js";
 import { createNav } from "../../sim/nav.js";
 import { createGround } from "../../sim/ground.js";
-import { DEG, G0, KT } from "../../sim/atmosphere.js";
+import { createEngine } from "../../sim/engine.js";
+import { FT, DEG, G0, KT } from "../../sim/atmosphere.js";
+import { createPilot } from "./lib/pilot.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const P = makeParams(JSON.parse(fs.readFileSync(ROOT + "data/c172s-training-values.json", "utf8")));
 const WORLD = JSON.parse(fs.readFileSync(ROOT + "data/world.json", "utf8"));
 const GROUND = createGround(WORLD, createNav(WORLD));
 const AF = createAirframe(P);
+const ENGINE = createEngine(P);
 const H = 1 / 120;
+const XSDR = WORLD.airports.find((a) => a.ident === "XSDR");
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 const mk = (o = {}) => createFdm(P, { af: AF, ground: GROUND, world: WORLD, ...o });
 const AWAY = { x_m: 0, z_m: -3000 };   // 3 km north of XSDR's runway, the ground there at 600 ft
@@ -153,4 +157,57 @@ test("60 s hands off from a trim stays there; after a pitch pulse it comes back 
   assert.ok(dAlt < 100 && dV < 8, `the phugoid: ${dAlt} ft, ${dV} kt`);
   const e = f.env();
   assert.ok(Math.abs(e.kcas - e0.kcas) < 0.6 * dV && Math.abs(e.msl_ft - e0.msl_ft) < 0.6 * dAlt, "damped after 90 s");
+});
+
+test("the pilot holds a new heading and speed, and lands on runway 27 with the flare law", (t) => {
+  const f = mk();
+  const r = trim(P, f, { kias: 90, alt_ft: 4000, ...AWAY });
+  const target = P.kcasFromKias(80, 0);
+  const pilot = createPilot({ kcas: target, hdg_deg: 60, ff: r.ctl });
+  const ctl = { ...r.ctl };
+  for (let i = 0; i < 90 * 120; i++) { Object.assign(ctl, pilot.step(H, f)); f.step(H, { ctl, eng: r.eng }); }
+  const s = f.env();
+  near(s.kcas, target, 0.5, "speed held");
+  near(s.hdg_deg, 60, 0.5, "heading held");
+  near(s.roll_deg, 0, 0.5, "wings level");
+  assert.ok(Math.abs(f.sens().f_b[1]) < 0.02, "ball centred");
+  assert.deepEqual(f.events(), []);
+
+  // the approach to runway 27: flaps 30, 65 KIAS, 500 fpm down, aimed 300 m past the threshold; idle and flare at 20 ft
+  const thr = XSDR.runways[0].ends.find((e) => e.id === "27").thr;
+  const tg = { kias: 65, flaps_deg: 30, vs_fpm: -500, hdg_deg: 270, alt_ft: XSDR.elev_ft + 500 };
+  const g0 = trim(P, mk(), { ...tg, x_m: thr[0] + 2000, z_m: thr[1] }).gamma_deg;
+  const x0 = thr[0] - 300 + (500 * FT) / Math.tan(-g0 * DEG);
+  const g = mk();
+  const a = trim(P, g, { ...tg, x_m: x0, z_m: thr[1] });
+  assert.ok(a.ok, a.why);
+  const p = createPilot({ kcas: a.kcas, rwy: { thr, hdg_deg: 270 }, ff: a.ctl, flare_ft: 20, tau_s: 3 });
+  const c = { ...a.ctl };
+  let eng = a.eng, idle = false, td = null;
+  const ev = [];
+  for (let i = 0; i < 150 * 120 && !g.crashed; i++) {
+    const e = g.env();
+    if (e.agl_ft < 20) idle = true;
+    if (idle) {
+      const rpm = ENGINE.steadyRpm({ throttle: 0, mixture: 1, rho: e.rho, tas_ms: e.tas_ms });
+      eng = { thrust_n: ENGINE.propThrust(rpm, e.tas_ms, e.rho), torque_nm: ENGINE.propTorque(rpm, e.tas_ms, e.rho), rpm };
+    }
+    Object.assign(c, p.step(H, g));
+    if (td) c.brake_l = c.brake_r = 0.6;
+    g.step(H, { ctl: c, eng });
+    for (const x of g.events()) { ev.push(x); if (x.kind === "touchdown") td = x; }
+    if (td && g.env().gs_kt < 1) break;
+  }
+  assert.equal(g.crashed, null);
+  assert.ok(td, JSON.stringify(ev));
+  assert.deepEqual(ev.map((x) => x.kind), ["touchdown"], "no hard landing, no bounce, no excursion");
+  assert.equal(td.rwy, "27");
+  assert.ok(td.sink_fps < P.v("limit.sink_fps"), `sink ${td.sink_fps} fps`);
+  assert.ok(td.wheel !== "nose" && td.pitch_deg > 0, `on the mains first, nose up: ${td.wheel} ${td.pitch_deg}°`);
+  assert.ok(Math.abs(td.cl_dev_m) < 3 && td.x_from_thr_m > 0 && td.x_from_thr_m < 600, `${td.cl_dev_m} m, ${td.x_from_thr_m} m`);
+  const end = g.env();
+  assert.ok(end.gs_kt < 1 && end.onGround, "stopped on the runway");
+  assert.ok(Math.abs(end.z_m - thr[1]) < XSDR.runways[0].width_m / 2 && end.x_m > XSDR.runways[0].a[0], `${end.x_m}, ${end.z_m}`);
+  const r1 = (x) => +x.toFixed(1);
+  t.diagnostic(`touchdown: ${JSON.stringify({ wheel: td.wheel, sink_fps: r1(td.sink_fps), kias: r1(td.kias), pitch_deg: r1(td.pitch_deg), x_from_thr_m: r1(td.x_from_thr_m), cl_dev_m: r1(td.cl_dev_m), stop_x_m: r1(end.x_m), t_s: r1(g.t) })}`);
 });

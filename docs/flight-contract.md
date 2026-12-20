@@ -1356,3 +1356,24 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
   - A 1 s pitch pulse: the pitch rate is down to a tenth in 2 s; the phugoid stays within 100 ft and 8 kt and is smaller
     after 90 s.
 
+
+### The test pilot `tests/sim/lib/pilot.mjs` (ق94; a test helper, not a sim module)
+```js
+createPilot({ kcas, hdg_deg, bank_max_deg = 25, ff: { elevator, aileron, rudder }, rwy: { thr: [x, z], hdg_deg },
+              flare_ft = 0, tau_s = 3 }) → pilot
+pilot.step(h, fdm) → { elevator, aileron, rudder }   // reads fdm.sens() and fdm.env(); power, flaps, brakes are the caller's
+pilot.set(partial)   // a new kcas / hdg_deg / rwy / ff ...; pitch_ref_deg resets the pitch reference; kcas resets the speed integral
+pilot.flaring        // true once the flare law has taken over
+```
+- Pitch for speed: θ_cmd = θ_ref + 0.6·ΔV + 0.15·∫ΔV (deg, kt; θ_ref = the pitch at the first step), elevator = ff + 0.08·(θ_cmd
+  − θ) − 1.0·q, θ_cmd within −15..20°. Bank for heading: φ_cmd = 1.5 × the heading error within ±bank_max, aileron = ff +
+  0.04·(φ_cmd − φ) − 0.3·p. The ball in the air: rudder = ff − 0.15·f_y − 0.05·∫f_y. With `rwy` the heading command flies
+  to the centreline (0.6° per metre off, within ±30°); on the ground: rudder = ff + 0.06·heading error − 0.08·offset −
+  1.0·r. The flare below `flare_ft` AGL: the pitch follows the sink rate −agl/τ (0.02°/fpm + 0.004°/(fpm·s)); on the
+  wheels after it the pitch is held. These gains are the method's, tuned by hand on this model; they are not aircraft
+  numbers and are not rows.
+- Tested in `tests/sim/trim.test.mjs`. From a 90 KIAS trim to heading 060 and 80 KIAS: within 0.5° and 0.5 kt after 90 s,
+  wings level, ball centred, no events. An approach to runway 27 at 65 KIAS, flaps 30 and 500 fpm down, aimed 300 m past the
+  threshold, idle and flare at 20 ft, brakes 0.6 on the wheels: one `touchdown` and no other event, on the mains, nose up,
+  under `limit.sink_fps`, within 3 m of the centreline, stopped on the runway. The run prints the touchdown (this model,
+  uncalibrated: main_l, 3.9 fps, 56 KIAS, 2.7° nose up, 321 m past the threshold, 1.4 m left, stopped 256 m later).
