@@ -1146,6 +1146,11 @@ Extensions of the sections above, as built in F3–F4 (decisions ق79–ق84). N
   only (no thrust), in stability axes on `wing.area`; at `qbar_pa` 0 both are 0. `panels` is in `af.panels` order.
 - `alpha_horn_rad` = local angle at the inlet + its incidence + τ·δ_flap − Δcl_max(δ_flap)/a: the flap's shift measured
   against its stall, so one threshold `fdm.horn_alpha_deg` works at every flap angle (ق84).
+- The air must come from ahead at `fdm.stall_flag_min_ms` or more (game row, 10 m/s, below any stall speed) for a strip to
+  count in `stalled` (separated, flow along its chord forward, its local speed at the gate) and for the inlet to give a
+  reading; otherwise `alpha_horn_rad` is 0. So F7 can fire `stall_horn` and `stall` from these fields as they are: parked or
+  taxiing in a tailwind or crosswind, or with the struts bouncing, there is no stall and no horn (review A1). A −0 in `v_b`
+  gives the same output as +0 (a JSON round trip turns −0 into 0).
 - Control deflections (degrees from `surf.*`, `fdm.trim_elev_deg` = [nose-down, nose-up] trim offset): elevator TE up =
   `trim·travel + elevator·(surf.elevator_deg[0] up | [1] down)`, clamped to the travel; aileron +1 = right aileron TE up by
   `surf.aileron_deg[0]`, left TE down by `[1]`; rudder +1 = TE right. `ctl.elevator`, `aileron`, `rudder` and `trim` are each

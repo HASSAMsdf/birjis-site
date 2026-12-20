@@ -29,6 +29,9 @@
 // Body: fdm.cd0_body, the side force fdm.body_cyb, the crossflow drag fdm.body_cd_side on the side and plan areas, and the
 // destabilising body moments fdm.body_cma (pitch) and fdm.body_cnb (yaw).
 // Below fdm.low_speed_ms every strip and body load fades to zero with a smoothstep; nothing divides by the speed.
+// The stall flags and the horn reading need the air coming from ahead (along the strip's or the inlet's chord) at
+// fdm.stall_flag_min_ms or more: parked or taxiing in a tailwind or crosswind, or with the struts bouncing, nothing stalls and
+// the horn reads 0 (the loads themselves still use the flat plate all round).
 
 import { DEG } from "./atmosphere.js";
 
@@ -140,7 +143,7 @@ function prep(af) {
     cma: v("fdm.body_cma"), cnb: v("fdm.body_cnb"), cyb: v("fdm.body_cyb"), cdSide: v("fdm.body_cd_side"),
     pk: v("fdm.pfactor_k"), swirl: v("fdm.swirl_k"),
     trim: v("fdm.trim_elev_deg"), elev: v("surf.elevator_deg"), ail: v("surf.aileron_deg"), rud: v("surf.rudder_deg"),
-    v0: v("fdm.low_speed_ms"),
+    v0: v("fdm.low_speed_ms"), stMin2: v("fdm.stall_flag_min_ms") ** 2,
     body: af.body, prop: af.prop,
     horn: af.horn, hornTau, hornA,
     clw0: 0,
@@ -222,7 +225,8 @@ function strip(p, c) {
   W[X_AE] = ae;   // W[X_A] and W[X_CLM] are set by the caller
   section(p, c);
   const cl = W[X_SCL], sep = W[X_SEP];
-  W[X_ST] = sep > 0 ? 1 : 0;
+  // the stall flag: separated, with the air from ahead at the gate's speed or more (not reverse flow, not a taxi gust)
+  W[X_ST] = sep > 0 && ua > 0 && V2 >= c.stMin2 ? 1 : 0;
   const cdi = sep < 1 ? ((cl * cl * phi) / (Math.PI * c.eOs * p.A)) * (1 - sep) : 0;
   let cd = c.cd0s + dcd + cdi, cm = p.cm0 + dcm;
   if (sep > 0) {
@@ -259,8 +263,9 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
   const c = prep(af);
   const o = out || newOut(c);
   const rho = air.rho, cg = mp.cg_s, R = kin.R_bn;
-  // air-relative velocity of the CG in body axes: v_b − R_bnᵀ w_ned
-  let vx = kin.v_b[0], vy = kin.v_b[1], vz = kin.v_b[2];
+  // air-relative velocity of the CG in body axes: v_b − R_bnᵀ w_ned (+ 0 turns a −0 into +0 and leaves every other number
+  // as it is: JSON writes −0 as 0, so a restored state must give the same angles at rest as the one it was saved from)
+  let vx = kin.v_b[0] + 0, vy = kin.v_b[1] + 0, vz = kin.v_b[2] + 0;
   const wn = wind && wind.w_ned;
   if (wn) {
     vx -= R[0][0] * wn[0] + R[1][0] * wn[1] + R[2][0] * wn[2];
@@ -405,8 +410,9 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
     const un = uy * h.z_s[1] + uz * h.z_s[2];
     // the local angle plus the flap's shift measured against the stall: τ·δ moves the leading-edge loading up, the higher
     // cl_max of the flapped section moves the break up by Δcl_max/a; their difference is how much closer the flapped wing
-    // is to its break at the same angle, so one threshold (fdm.horn_alpha_deg) serves every flap angle (free-air slope)
-    o.alpha_horn_rad = Math.atan2(un, ux) + h.inc_rad + c.hornTau * dFlap - (clmaxF - clmax0) / c.hornA;
+    // is to its break at the same angle, so one threshold (fdm.horn_alpha_deg) serves every flap angle (free-air slope).
+    // No reading (0) unless the air reaches the inlet from ahead at fdm.stall_flag_min_ms or more.
+    o.alpha_horn_rad = ux > 0 && ux * ux + un * un >= c.stMin2 ? Math.atan2(un, ux) + h.inc_rad + c.hornTau * dFlap - (clmaxF - clmax0) / c.hornA : 0;
   }
 
   o.F_b[0] = W[X_SFX]; o.F_b[1] = W[X_SFY]; o.F_b[2] = W[X_SFZ];

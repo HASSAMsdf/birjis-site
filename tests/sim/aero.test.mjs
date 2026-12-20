@@ -241,6 +241,33 @@ test("low speed and wind: nothing at rest without power, the air's own motion an
   assert.deepEqual([...ra.F_b, ...ra.M_b], [...run(kin(40, 3 * DEG)).F_b, ...run(kin(40, 3 * DEG)).M_b]);
 });
 
+test("no stall flag and no horn reading on the ground: parked or taxiing in any wind, strut bounce, signed zeros", () => {
+  // the contract has F7 sound the horn above fdm.horn_alpha_deg and fire `stall` from the flags: both need the air coming
+  // from ahead at fdm.stall_flag_min_ms or more at the strip / the inlet, else no flag and a reading of 0
+  const hornMax = v("fdm.horn_alpha_deg") * DEG, vMin = v("fdm.stall_flag_min_ms");
+  assert.ok(vMin > 3 * v("fdm.low_speed_ms") && vMin < 15, `a taxi speed, far below any stall speed (${vMin} m/s)`);
+  const ground = (v_b, w_ned, w_b = [0, 0, 0]) => run({ v_b, w_b, R_bn: I3, agl_m: 1.26, cg_s: mp.cg_s }, CTL0, null, af, mp, w_ned ? { w_ned, rot_b: [0, 0, 0] } : null);
+  const quiet = (o, msg) => {
+    assert.deepEqual(o.stalled, { l: false, r: false }, `${msg}: no stall flag`);
+    assert.ok(o.alpha_horn_rad < hornMax, `${msg}: horn reading ${(o.alpha_horn_rad / DEG).toFixed(1)}°`);
+  };
+  // parked, heading north (body x = north): tailwinds (air moving north), crosswinds, a headwind, a gusty quartering wind
+  for (const w of [[0.01, 0, 0], [5, 0, 0], [15, 0, 0], [25, 0, -2], [0, 3, 0], [0, -12, 0], [-8, 0, 0], [6, 6, 1]]) quiet(ground([0, 0, 0], w), `parked, air moving ${w}`);
+  quiet(ground([5, 0, 0], [7, 0, 0]), "taxi 5 m/s with a 7 m/s tailwind");
+  for (const [vx, vz] of [[1, 0.3], [0.5, 0.15], [2, 0.5], [4, 1.2]]) quiet(ground([vx, 0, vz]), `taxi ${vx} m/s, strut bounce ${vz} m/s`);
+  quiet(ground([1, 0, 0], null, [0, 0, 0.6]), "turning on the spot");
+  // exact rest: the sign of a zero changes nothing (JSON turns −0 into 0, so a restored state must give the same loads)
+  const zp = ground([0, 0, 0], null, [0, 0, 0]), zm = ground([-0, -0, -0], null, [-0, -0, -0]);
+  quiet(zm, "rest with −0");
+  assert.deepStrictEqual(zm, zp, "−0 and +0 give the same output");
+  assert.equal(zm.alpha_rad, 0);
+  // in the air the gate does not change anything: just above it a high angle still stalls and sounds the horn
+  const o = run(kin(vMin * 1.2, 25 * DEG));
+  assert.deepEqual(o.stalled, { l: true, r: true }, "stalled at 25° just above the gate");
+  assert.ok(o.alpha_horn_rad > hornMax, "horn at 25° just above the gate");
+  assert.deepEqual(run(kin(40, 25 * DEG)).stalled, { l: true, r: true });
+});
+
 test("no NaN for any angle all round, speeds 0..90 m/s, near and far from the ground, any controls", () => {
   let n = 0;
   for (let V = 0; V <= 90; V += 7.5) for (let a = -180; a <= 180; a += 10) for (let b = -180; b <= 180; b += 20) {

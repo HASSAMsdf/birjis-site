@@ -244,7 +244,7 @@ export function createAirframe(P) {
   for (const id of ["fdm.clmax_flaps", "fdm.clmax_neg", "fdm.tail_clmax", "fdm.stall_round_deg", "fdm.stall_drop", "fdm.post_stall_blend_deg",
     "fdm.cd0_body", "fdm.cd0_section", "fdm.e_oswald", "fdm.flap_dcd", "fdm.flap_dcm", "fdm.ctl_eff", "fdm.tail_eta", "fdm.eps0_deg",
     "fdm.sidewash_k", "fdm.body_cma", "fdm.body_cnb", "fdm.body_cyb", "fdm.body_cd_side", "fdm.pfactor_k", "fdm.swirl_k", "fdm.slip_frac",
-    "fdm.trim_elev_deg", "fdm.low_speed_ms", "fdm.horn_y_m", "surf.elevator_deg", "surf.aileron_deg", "surf.rudder_deg", "flaps.positions",
+    "fdm.trim_elev_deg", "fdm.low_speed_ms", "fdm.stall_flag_min_ms", "fdm.horn_y_m", "surf.elevator_deg", "surf.aileron_deg", "surf.rudder_deg", "flaps.positions",
     "wing.camber_ratio", "wing.camber_position", "flap.span_y"]) coef[id] = v(id);
 
   // the stall-warning inlet on the left wing's leading edge (IM 7-62), at fdm.horn_y_m from the centreline
