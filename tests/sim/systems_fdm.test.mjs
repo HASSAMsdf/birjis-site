@@ -208,3 +208,50 @@ test("ق96: the autotrim stops at the wheel's end, the hand wheel still works wi
   assert.equal(u.out.trim, u1, "simple AP: AP DISC held");
   assert.equal(u.out.autotrim.held, "interrupt");
 });
+
+test("ق97: the ELT's impact switch fires once per crash: a wreck's standing impact_g does not start it again after RESET; a new impact does", () => {
+  const g = P.v("elt.auto_g");
+  const s = make({ start: "running", env: FIELD });
+  const hit = { ...FIELD, impact_g: g + 0.5 };
+  const eltEvents = () => s.drainEvents().filter((e) => e.kind === "elt" && e.on).length;
+  s.drainEvents();
+  assert.equal(s.sw["elt.mode"], "AUTO");
+  run(s, 0.2, hit);
+  assert.equal(s.out.elt.transmitting, true, "the crash starts it");
+  assert.equal(eltEvents(), 1, "one start");
+  // the wreck stays still: the flight model keeps its impact_g; RESET, back to AUTO, and nothing starts it again
+  s.set("elt", "RESET"); s.release("elt");
+  assert.equal(s.sw["elt.mode"], "AUTO");
+  run(s, 2, hit);
+  assert.deepEqual(s.out.elt, { transmitting: false, triggered: false }, "the same crash does not start it again");
+  assert.equal(eltEvents(), 0);
+  // the closed switch survives a round trip, and a state from before ق97 (no eltG) takes it from the env it kept
+  const snap = s.serialize();
+  const t = make({ start: "running", env: FIELD });
+  t.restore(snap);
+  run(t, 0.5, hit);
+  assert.equal(t.out.elt.transmitting, false, "restore keeps the closed switch");
+  const old = s.serialize();
+  delete old.eltG;
+  const u = make({ start: "running", env: FIELD });
+  u.restore(old);
+  run(u, 0.5, hit);
+  assert.equal(u.out.elt.transmitting, false, "an old state over a wreck: the switch is already closed");
+  // the switch opens (a reset of the flight: impact_g 0) and a new crash closes it again
+  run(s, 0.1, FIELD);
+  run(s, 0.1, hit);
+  assert.equal(s.out.elt.transmitting, true, "a new impact starts it");
+  assert.equal(eltEvents(), 1);
+  // an impact while RESET is held is used up: letting RESET go over it does not start the ELT
+  s.set("elt", "RESET");
+  run(s, 0.1, FIELD);
+  run(s, 0.1, hit);
+  s.release("elt");
+  run(s, 0.5, hit);
+  assert.equal(s.out.elt.transmitting, false, "the impact came while RESET was held");
+  // ON transmits whatever the switch
+  s.set("elt", "ON");
+  assert.equal(s.out.elt.transmitting, true);
+  s.set("elt", "AUTO");
+  assert.equal(s.out.elt.transmitting, false);
+});

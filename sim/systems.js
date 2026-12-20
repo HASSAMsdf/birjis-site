@@ -64,6 +64,8 @@
 // - ELT (IM 7-71, decision ق68): ON transmits at once; AUTO transmits after an impact, when env.impact_g (the longitudinal
 //   deceleration in g, from the flight model) reaches elt.auto_g (a game value), and keeps transmitting; RESET stops it and
 //   re-arms AUTO. out.elt = { transmitting, triggered }; the switch lamp and the avionics' 121.5 follow transmitting.
+//   The impact switch fires on the rising edge of impact_g >= elt.auto_g (S.eltG, decision ق97): once per crash. The flight
+//   model keeps a wreck's impact_g, so RESET then AUTO over the same wreck does not start it again; a new impact does.
 // - The flight model's side (step F9, decision ق96): out.eng.thrust_n / torque_nm = the propeller (sim/engine.js) at this step's
 //   RPM and the env's TAS and density, for the fdm. Autotrim: env.ap_trim (-1..1, + nose up, the autopilot's trim servo) moves
 //   ctl.trim at sys.met_trim_rate per unit while the AP is engaged and its trim motor works (autotrimHeld); out.autotrim.
@@ -259,6 +261,7 @@ export function createSystems(P, opts = {}) {
     fuelL: perTank, fuelR: perTank, lineGal: lineFull, lowL: 0, lowR: 0,
     flaps: 0, flapsMoving: false, metCmd: 0,
     eltAuto: false,    // the ELT's impact switch has started it (AUTO); RESET clears it
+    eltG: false,       // the impact switch is closed (impact_g >= elt.auto_g at the last step): it fires on the edge (ق97)
     radio: { com: [kHz(comA), kHz(comS)], nav: [kHz(navA), kHz(navS)] },
     nav: { baro: baroDef, sb: baroDef, gi: baroDef, crs: v("sys.crs_default_deg") },
     gi275Menu: { open: false, item: 0 }, gi275Unit: "IN",
@@ -561,9 +564,12 @@ export function createSystems(P, opts = {}) {
     if (!loadCbIn("hobbs")) S.eng.hobbs_h = hobbs0;                     // the hour meter is fed through WARN
 
     // --- ELT impact switch (header: decision ق68) ---
+    // the switch closes once per impact (ق97): only its closing starts the ELT, and the closing is used up in any mode
     const eltMode = S.sw["elt.mode"];
+    const eltHit = dt > 0 && Number(env.impact_g) >= eltAutoG;
     if (eltMode === "RESET") S.eltAuto = false;
-    else if (dt > 0 && eltMode === "AUTO" && !S.eltAuto && Number(env.impact_g) >= eltAutoG) { S.eltAuto = true; emit("elt", { on: true, why: "impact" }); }
+    else if (eltHit && !S.eltG && eltMode === "AUTO" && !S.eltAuto) { S.eltAuto = true; emit("elt", { on: true, why: "impact" }); }
+    if (dt > 0) S.eltG = eltHit;
 
     // --- cabin heat and fresh air (IM 7-57): CABIN HT lets in air heated by the exhaust shroud (so only with the engine running),
     // CABIN AIR fresh outside air; most heat with HT out and AIR in. The cabin follows the air let in (game values sys.cabin_*)
@@ -1235,6 +1241,7 @@ export function createSystems(P, opts = {}) {
     S.variant = variant;
     if (!Number.isFinite(S.metCmd)) S.metCmd = 0;
     S.eltAuto = !!S.eltAuto;
+    if (typeof S.eltG !== "boolean") S.eltG = Number(S.env && S.env.impact_g) >= eltAutoG;   // a state from before ق97
     if (!S.gi275Menu || typeof S.gi275Menu !== "object") S.gi275Menu = { open: false, item: 0 };   // a state from before the menu
     if (S.gi275Unit !== "HPA") S.gi275Unit = "IN";
     if (!S.envGiven || typeof S.envGiven !== "object") S.envGiven = pick(S.env);
