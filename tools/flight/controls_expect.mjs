@@ -670,9 +670,18 @@ function judgeOther(row, A, B, ctx, op) {
       return Math.sign(d) === (plugged ? 1 : -1) ? R(true, `12 V outlet ${plugged ? "in use" : "unplugged"}: bus load ${f2(oa.elec.loadA)} -> ${f2(ob.elec.loadA)} A`) : FAIL(`outlet: load ${oa.elec.loadA} -> ${ob.elec.loadA}`);
     }
     case "elt": {
-      const tx = B.sw[row.state_key] === "ON" || (ob.elt.triggered && B.sw[row.state_key] !== "RESET");
+      const mode = B.sw[row.state_key];
+      const tx = mode === "ON" || (ob.elt.triggered && mode !== "RESET");
       if (ob.elt.transmitting !== tx) return FAIL(`ELT transmitting ${ob.elt.transmitting}, want ${tx}`);
       if (B.out.feed.elt_warn && !!ob.lamps.elt !== tx) return FAIL("ELT lamp does not follow");
+      // AUTO: the impact switch starts it at elt.auto_g (review B6-B R6); B.env carries the deceleration of the step
+      const g = Number(B.env && B.env.impact_g), autoG = ctx.P.v("elt.auto_g");
+      if (mode === "AUTO" && Number.isFinite(g)) {
+        if (g >= autoG && !(ob.elt.triggered && ob.elt.transmitting)) return FAIL(`ELT AUTO: an impact of ${f2(g)} g (switch at ${autoG} g) did not start it`);
+        if (g < autoG && !oa.elt.triggered && ob.elt.triggered) return FAIL(`ELT AUTO: started by ${f2(g)} g, below the switch (${autoG} g)`);
+        if (op.kind === "none") return g >= autoG ? R(true, `ELT AUTO: an impact of ${f2(g)} g (switch ${autoG} g) started it${B.out.feed.elt_warn ? ", lamp lit" : ""}`, !oa.elt.transmitting)
+          : NONE(`ELT AUTO: ${f2(g)} g is below the impact switch (${autoG} g), it stays armed`);
+      }
       const what = op.kind === "release" ? "RESET released: back to AUTO (armed)" : B.sw[row.state_key] === "ON" ? "ON: transmits on 121.5/243 MHz, lamp lit" : B.sw[row.state_key] === "RESET" ? "RESET: transmission stopped, impact switch re-armed" : "AUTO: armed, transmits after an impact";
       return R(true, `ELT ${what}`, oa.elt.transmitting !== ob.elt.transmitting || op.kind === "move");
     }

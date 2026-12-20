@@ -65,7 +65,9 @@ sys.release(key)
 sys.turn(key, clicks)   // an encoder (positions.encoder): its click count += clicks; the driven value changes (see `drives`).
 sys.move(key, [dx, dy]) // the pan of a joystick (positions.stick), for the avionics (step B2); throws on any other control
 sys.av            // the one createAvionics of sim/avionics.js (null without opts.avionics)
-sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, oat_c, onGround, alt_ft, gearLoad, ... } (Phase 4 adds more)
+sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, oat_c, onGround, alt_ft, gearLoad, ... } (Phase 4 adds more;
+                  // it must add impact_g, the longitudinal deceleration in g of a crash or hard landing: the ELT's AUTO reads
+                  // it, and nothing in the page gives it today, so AUTO starts only in the Node tests and check (review B6-B R6))
 sys.out           // read-only results, recomputed by step():
   elec: { mainV, essV, avn1V, avn2V, battA, stbyA, altA, loadA, battSoc, stbySoc, altOnline, stbyFeeding, testLamp }
   pwr:  { pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps,   // each avionics unit (step B2, below)
@@ -593,6 +595,8 @@ B6-A): the judge accepts it today without an effect and says so; it is judged fo
 - `out.elt = { transmitting, triggered }` (ق68): AUTO starts transmitting when `env.impact_g` (from the flight model,
   read only on a real step, dt > 0) reaches `elt.auto_g` (a game value, TODO-VERIFY) and keeps it; ON transmits; RESET
   stops it and re-arms AUTO. The switch lamp and the 121.5 transmission follow `transmitting`. State is saved.
+  No producer of `env.impact_g` exists yet (Phase 4 must add it); the controls check gives it as the step's own env, so
+  the judge reads it in `B.env` and fails an AUTO that an impact at `elt.auto_g` did not start (review B6-B R6).
 - `out.fuel.supply`: fuel can reach the engine now (shutoff valve ON and the selected tank holds usable fuel), so the
   valve's effect shows at once while the engine still runs on the fuel in the lines.
 

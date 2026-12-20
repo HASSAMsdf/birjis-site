@@ -1241,11 +1241,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "ELT ON: transmits on 121.5/243 MHz, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact"
+    "how": "ELT ON: transmits on 121.5/243 MHz, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
    },
    "air": {
     "ok": true,
-    "how": "ELT ON: transmits on 121.5/243 MHz, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact"
+    "how": "ELT ON: transmits on 121.5/243 MHz, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
    }
   },
   "ent": {

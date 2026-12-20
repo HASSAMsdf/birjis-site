@@ -267,7 +267,9 @@ function scenarios(row, ctx, pages) {
     master_alt: () => add("off and on", [SETP(id, "OFF", 1), SETP(id, "ON", 2)]),
     elt: () => {
       add("ON, RESET, AUTO", [SETP(id, "ON"), SETP(id, "RESET"), REL(id)]);
-      add("AUTO, an impact, RESET", [{ do: (s, env) => run(s, 0.2, { ...env, impact_g: ctx.P.v("elt.auto_g") + 0.5 }) }, SETP(id, "RESET"), REL(id)]);
+      // the impact is the step's own env (B.env.impact_g), so the judge sees AUTO start the transmission because of it
+      add("AUTO, an impact, RESET", [{ do: () => {}, env: { impact_g: ctx.P.v("elt.auto_g") + 0.5 }, settle: 0.2 }, SETP(id, "RESET"), REL(id)]);
+      add("AUTO, a jolt below the impact switch", [{ do: () => {}, env: { impact_g: ctx.P.v("elt.auto_g") - 0.5 }, settle: 0.2 }, SETP(id, "ON"), SETP(id, "AUTO")]);
     },
     ignition: () => add("every position", [SETP(id, "L"), SETP(id, "BOTH"), SETP(id, "R"), SETP(id, "BOTH"), SETP(id, "START", 0.5), REL(id, 0.5), SETP(id, "OFF", 1), SETP(id, "BOTH", 2)]),
     throttle: () => add("in and out", [T(id, 10), T(id, -10)]),
@@ -357,9 +359,12 @@ export function checkRow(row, ctx, mk, pages, seen) {
         }
         for (const op of ops) {
           const A = snap(s, env);
-          op.do(s, env);
-          run(s, op.settle ?? SETTLE[row.id] ?? 0.1, env);
-          const B = snap(s, env);
+          // an op with its own env (an impact for the ELT, the aircraft over a marker ...) runs and is snapped in it, so
+          // the judge reads in B.env what the systems were given (review B6-B R6)
+          const envB = op.env ? { ...env, ...op.env } : env;
+          op.do(s, envB);
+          run(s, op.settle ?? SETTLE[row.id] ?? 0.1, envB);
+          const B = snap(s, envB);
           if (seen && skm && Number(B.sw[row.state_key]) > Number(A.sw[row.state_key])) { const u = skm[1] ? "mfd" : "pfd"; seen.add(`${u}:${A.out.av[u].level}:${skm[2]}`); }
           const r = judge(row, A, B, ctx);
           if (!r.ok) { ok = false; fails.push(`${variant} ${sc.name}: ${r.how}`); }

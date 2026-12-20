@@ -235,3 +235,30 @@ test("review B6-B R5: DFLTS is judged on every setting of its default set, after
   assert.deepEqual([r2.ok, r2.effect], [true, false], r2.how);
   assert.match(r2.how, /already the defaults/);
 });
+
+test("review B6-B R6: the ELT in AUTO is judged on the impact the step gave it (B.env.impact_g against elt.auto_g)", () => {
+  const row = rowOf("elt"), autoG = ctx.P.v("elt.auto_g");
+  for (const state of ["cockpit", "air"]) {
+    const { s, env } = sysIn(state);
+    assert.equal(s.sw["elt.mode"], "AUTO");
+    const A = snap(s, env);
+    const hit = { ...env, impact_g: autoG + 0.5 };
+    runFor(s, 0.2, hit);
+    const B = snap(s, hit);
+    const r = judge(row, A, B, ctx);
+    assert.deepEqual([r.ok, r.effect, B.out.elt.transmitting], [true, true, true], `${state}: ${r.how}`);
+    // the impact reached the switch but the ELT stayed silent
+    assert.equal(judge(row, A, fakeOf(A, (X) => { X.env.impact_g = hit.impact_g; }), ctx).ok, false, `${state}: impact without the ELT`);
+    // a jolt below the switch: it stays armed; started by it would be wrong
+    const t = sysIn(state).s;
+    const A2 = snap(t, env), jolt = { ...env, impact_g: autoG - 0.5 };
+    runFor(t, 0.2, jolt);
+    const B2 = snap(t, jolt);
+    const r2 = judge(row, A2, B2, ctx);
+    assert.deepEqual([r2.ok, r2.effect, B2.out.elt.triggered], [true, false, false], `${state}: ${r2.how}`);
+    assert.equal(judge(row, A2, fakeOf(B2, (X) => { X.out.elt.triggered = true; X.out.elt.transmitting = true; X.out.lamps.elt = true; }), ctx).ok, false, `${state}: started below the switch`);
+  }
+  // the check's own scenario carries the impact into B.env
+  const res1 = checkAll(ctx, ["elt"]);
+  assert.match(res1.elt.air.how, new RegExp(`an impact of ${(autoG + 0.5).toFixed(2)} g`));
+});
