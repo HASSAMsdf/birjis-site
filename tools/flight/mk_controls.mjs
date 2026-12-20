@@ -216,6 +216,10 @@ const CB = [
   ["xfeed", "cb_alt_field", "ALT FIELD", "مجال المولّد", ["alt_field"], "the alternator field through the ALT master switch", "cb_xfeed_1"],
   ["xfeed", "cb_xfeed_warn", "WARN", "دوائر التحذير", ["stall_warn", "ap_warn", "elt_warn", "main_volts", "hobbs", "starter", "stby_batt_ctl", "main_sense"], "stall warning, autopilot warning, ELT warning, the main bus voltmeter, the hour meter, the starter relay, the standby battery and main bus sensing", "cb_xfeed_2"],
 ];
+// breakers whose effect when pulled is partly assumed: id -> confirm_why (written in our words; the IM gives only the loads)
+const CB_WHY = {
+  cb_xfeed_warn: "Partly: the IM lists what WARN feeds, not what each load does without it. Assumed when pulled: the M bus volts read 0 (their sense line is cut), the PITCH TRIM annunciation and the autopilot disconnect horn stop (Supplement 3), the ELT lamp stays dark, the hour meter stops, the starter does not turn, and the standby battery controller, losing its power and its sense of the main bus, stops charging and connects the standby battery to the ESS bus as if the main bus had failed. The stall horn works on air pressure, so nothing of it changes.",
+};
 const cbRows = [];
 {
   let x = 75, prev = null;   // 22 between breakers, 33 between buses: the row ends left of the pedestal (checked below)
@@ -225,11 +229,11 @@ const cbRows = [];
     cbRows[cbRows.length - 1].to_x = x + 9;
     r(id, `قاطع ${ar} (${BUS[bus][1]})`, `${lab} breaker (${BUS[bus][0]})`, "toggle", ["IN", "OUT"], id === "cb_alt_field" ? "cb.alt_field" : "cb." + id.slice(3), "IN", "breaker", [x, 800, 18, 18], "switches", HS[bus], { group: "breakers", bus, label: lab, loads });
     const m = old && mapById.get(old);
-    const why = "";
+    const why = CB_WHY[id] || "";
     fn(id,
       m ? m.fn_ar.replace(/،? ?\d+ أمبير/g, "") : `قاطع دائرة ${ar} على ${BUS[bus][1]}: يحمي ${ar} ويغذيه. يخرج وحده إذا زاد التيار، وسحبه يقطع الكهرباء عنه، ودفعه يعيدها.`,
       m ? m.fn_en.replace(/,? ?\d+[- ]amp\b/gi, "") : `Protects and feeds ${to} on the ${BUS[bus][0]}. It pops out on overcurrent; pulling it cuts the power, pushing it back restores it.`,
-      m ? m.src : `${IM} p.7-46 (PDF 240), Figure 7-7 sheet 2`, true, why);
+      m ? m.src : `${IM} p.7-46 (PDF 240), Figure 7-7 sheet 2`, !why, why);
     x += 22; prev = bus;
   }
 }

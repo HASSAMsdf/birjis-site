@@ -1785,6 +1785,7 @@ export function createGdu(P, opts = {}) {
     const egt = num(eng.egt_f, env.egt_f);
     const cht = num(eng.cht_f, env.cht_f);
     const rpm = num(eng.rpm, env.rpm);
+    D.engValid = eng.valid !== false;      // the engine unit's data (sim/systems.js: false without its power; no numbers then)
     D.ff = ff || 0;
     D.rpm = rpm;
     D.egtCyl = Array.isArray(eng.egt_cyl_f) && eng.egt_cyl_f.length === NCYL ? eng.egt_cyl_f.slice() : egt != null ? EGT_SPREAD.slice(0, NCYL).map((s) => egt + s) : null;
@@ -2032,6 +2033,7 @@ export function createGdu(P, opts = {}) {
     const A = E.assist;
     const shown = A.on ? (A.peakCyl != null ? A.peakCyl : D.hotEgt) : E.cylSel != null ? E.cylSel : D.hotEgt;
     return {
+      valid: D.engValid !== false,
       page: E.page[d], cylSel: E.cylSel, cylShown: shown ?? null, hotEgt: D.hotEgt ?? null, hotCht: D.hotCht ?? null,
       egt_cyl: D.egtCyl || null, cht_cyl: D.chtCyl || null,
       assist: { on: A.on, peakCyl: A.peakCyl, peak_f: A.peak, dpeak_f: A.on && A.peakCyl != null && D.egtCyl ? D.egtCyl[A.peakCyl] - A.peak : null },

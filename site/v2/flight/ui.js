@@ -190,7 +190,7 @@ function displayParts(c, out, add) {
   const pw = out.pwr || {};
   if (c.id === "pfd" || c.id === "mfd") { if (typeof pw[c.id] === "boolean") add(pw[c.id] ? "تعمل" : "مطفأة: لا كهرباء"); if (c.id === "pfd" && pw.pfd && out.disp && out.disp.reversion) add("تعرض مؤشرات المحرك أيضاً", "REVERSION"); return; }
   if (c.id === "gi275") { if (typeof pw.gi275 === "boolean") add(pw.gi275 ? "يعمل" : "مطفأ: لا كهرباء"); if (pw.gi275 && pw.gi275Battery) add("على بطاريته الداخلية"); return; }
-  if (c.id === "eis") { if (out.disp) add("معروض على", out.disp.reversion ? "PFD" : "MFD"); return; }
+  if (c.id === "eis") { if (out.disp) add("معروض على", out.disp.reversion ? "PFD" : "MFD"); if (out.eis && out.eis.valid === false) add("لا بيانات من وحدة المحرك: علامات X حمراء"); return; }
   if (c.id === "hour_meter") { if (out.eng && Number.isFinite(out.eng.hobbs_h)) add("القراءة", `${fx(out.eng.hobbs_h, 1)} h`); return; }
   if (c.id === "sb_ai") { if (Number.isFinite(out.vac_inhg)) add("الفاكيوم", `${fx(out.vac_inhg, 1)} inHg`); }
 }

@@ -66,8 +66,10 @@ sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, o
 sys.out           // read-only results, recomputed by step():
   elec: { mainV, essV, avn1V, avn2V, battA, stbyA, altA, loadA, battSoc, stbySoc, altOnline, stbyFeeding, testLamp }
   pwr:  { pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps,   // each avionics unit (step B2, below)
-          radios (any of COM1/COM2/NAV1/NAV2), gi275, gi275Battery, flapsMotor, starter, fuelPump, lights:{beacon,land,taxi,nav,strobe}, pitotHeat }
+          eng (the engine/airframe unit, both NAV 1 ENG breakers, ق35), radios (any of COM1/COM2/NAV1/NAV2), gi275, gi275Battery, flapsMotor, starter, fuelPump, lights:{beacon,land,taxi,nav,strobe}, pitotHeat }
   feed: { [load]: bool }   // each load of the named breakers (their `loads`): its bus live and its breaker IN (step B1)
+  eis:  { valid, mainV, essV }   // what the engine strip reads (ق35): valid = pwr.eng (false: red X over every gauge, no numbers);
+                                 // M volts through the WARN breaker, E volts through NAV 1 ENG on ESS (IM 7-49): 0 when pulled
   eng:  { running, cranking, rpm, ff_gph, oilP, oilT_f, cht_f, egt_f, mapFrac, power_hp, hobbs_h, primed, flooded, starved }
   fuel: { l_gal, r_gal, pressureOk }
   vac_inhg, flaps_deg, trim, alt_static
@@ -289,7 +291,8 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   dual-fed load is fed while either feed is.
 - Follow their breaker: the AVN 1 / AVN 2 buses (and so everything on them), the PFD (`pwr.pfd` = `feed.pfd`), fuel pump,
   beacon, landing, taxi, nav and strobe lights, pitot heat, flaps motor, the outlet's current, ALT FIELD (alternator field),
-  WARN (the starter cannot crank, the hour meter stops), STDBY BATT (the standby battery can neither feed nor charge ESS).
+  WARN (the starter cannot crank, the hour meter stops; since ق35 also below), STDBY BATT (the standby battery can neither feed nor
+  charge ESS).
   A pulled breaker also removes its load's current from `elec.loadA`.
 - Since step B2 (decision ق33) every avionics unit is the feed of its own breaker(s): `pwr.<unit>` = `out.feed[<unit>]` for
   pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps (`pwr.pfd` and `pwr.mfd` also false while their failure
@@ -302,6 +305,20 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   the chart light needs its rheostat, the NAV light switch ON and NAV LTS fed (`map_lts`). The overhead flood lights (`cabin_lts` of
   CABIN LTS/PWR) have their dimmers in the overhead console, which this cockpit does not have: they are not drawn, and that breaker's
   visible job is the cabin power outlet.
+- Decision ق35 (review of B1/B2): every load has something the crew sees or hears (`tests/sim/breaker_loads.test.mjs` pulls the
+  breakers of each load and needs a change; a load with no modelled consumer is named there with its reason: `stall_warn`, the
+  horn is pneumatic, IM 7-62; `pfd_fans`; `cabin_lts`).
+  - `eng` (both NAV 1 ENG): the engine/airframe unit. Without it `out.eis.valid` is false (the strip shows red X), the avionics
+    get `env.eng = { valid:false, cranking, running }` (no fuel flow: the totalizer stops; no cylinder data, no LEAN, no red-RPM
+    page jump; `engineView.valid` false), and the annunciations read from its sensors do not show: OIL PRESSURE, LOW VACUUM,
+    LOW FUEL L/R. The engine itself runs on.
+  - `ess_volts` (NAV 1 ENG on ESS) and `main_volts` (WARN): `out.eis.essV` / `mainV` read 0 when pulled; `out.elec` keeps the
+    true bus volts.
+  - `ap_warn` (WARN): the PITCH TRIM annunciation and the autopilot disconnect horn (the avionics' `ap_disconnect` sound is not
+    passed on), Supplement 3 p.S3-6 and S3-11. `elt_warn` (WARN): the ELT lamp (`out.lamps.elt`).
+  - `stby_batt_ctl` and `main_sense` (WARN): the standby battery controller. Without its power it does not charge the standby
+    battery; without its main-bus sense it takes the main bus as lost and, ARM, connects the standby battery to ESS (STBY BAT,
+    S amps negative). Inferred: `cb_xfeed_warn` is `confirmed:false`.
 
 ### Manual electric trim (MET) and the wheel keys
 - The two halves `ap.met_l` / `ap.met_r` (rotary NOSE DN / OFF / NOSE UP, spring back to OFF on release): `ctl.trim` moves at

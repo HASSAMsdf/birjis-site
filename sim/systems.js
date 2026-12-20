@@ -406,10 +406,14 @@ export function createSystems(P, opts = {}) {
     const stbySw = S.sw["elec.stby"];
     const stbySocEff = F.stby_batt_flat ? 0 : S.stbySoc;
     const armed = stbySw === "ARM" && loadCbIn("stby_batt");    // STDBY BATT breaker: the standby battery's link to ESS
+    // the standby battery controller's power and its sense of the main bus come through WARN (IM 7-46): without its power it
+    // does not charge the battery; without the sense it reads the main bus as lost and connects the battery to ESS (inferred, ق35)
+    const ctlPow = loadCbIn("stby_batt_ctl"), mainSense = loadCbIn("main_sense");
     const withEss = solveMain(base + L.ess, ctx);
     let feed = false;
     if (armed && stbySocEff > 1e-9) {
-      if (S.stbyFeeding) feed = solveMain(base, ctx).V < handover + stbyHyst;
+      if (!mainSense) feed = true;
+      else if (S.stbyFeeding) feed = solveMain(base, ctx).V < handover + stbyHyst;
       else feed = withEss.V < handover;
     }
     let r;
@@ -421,7 +425,7 @@ export function createSystems(P, opts = {}) {
       stbyA = -L.ess;
     } else {
       let chg = 0;
-      if (armed && withEss.V >= handover && !F.stby_batt_flat && S.stbySoc < 1) chg = stbyK * (1 - S.stbySoc) * stbyAh;
+      if (armed && ctlPow && withEss.V >= handover && !F.stby_batt_flat && S.stbySoc < 1) chg = stbyK * (1 - S.stbySoc) * stbyAh;
       r = chg > 0 ? solveMain(base + L.ess + chg, ctx) : withEss;
       essV = r.V;
       stbyA = chg;
@@ -483,6 +487,8 @@ export function createSystems(P, opts = {}) {
       com1: fed("com1", essPow), com2: fed("com2", avn2Pow), nav1: fed("nav1", essPow), nav2: fed("nav2", avn2Pow),
       xpdr: fed("xpdr", avn2Pow), audio: fed("audio", avn2Pow), ap: fed("ap", avn2Pow),
       adc: fed("adc", essPow), ahrs: fed("ahrs", essPow), dme: fed("dme", avn1Pow), gps: fed("gps", essPow),
+      // the engine and airframe unit (GEA 71: every engine and airframe sensor, IM 7-63), on both NAV 1 ENG breakers
+      eng: fed("eng", essPow),
       radios: false,
       gi275,
       gi275Battery: S.gi275Batt,
@@ -575,13 +581,15 @@ export function createSystems(P, opts = {}) {
     }
 
     // --- annunciations (in the order of annun.list) ---
+    // the oil, vacuum and fuel ones come from sensors read by the engine unit (no unit: no annunciation, IM 7-63); PITCH TRIM's
+    // power is the WARN breaker's (Supplement 3 p.S3-6)
     const act = {
-      "OIL PRESSURE": S.eng.oilP <= oilAnnun,
-      "LOW VACUUM": vac != null && vac < vacLow,
-      "LOW FUEL L": S.lowL >= lowFuelDelay,
-      "LOW FUEL R": S.lowR >= lowFuelDelay,
+      "OIL PRESSURE": pw.eng && S.eng.oilP <= oilAnnun,
+      "LOW VACUUM": pw.eng && vac != null && vac < vacLow,
+      "LOW FUEL L": pw.eng && S.lowL >= lowFuelDelay,
+      "LOW FUEL R": pw.eng && S.lowR >= lowFuelDelay,
       "LOW VOLTS": mainV < lowVolts,
-      "PITCH TRIM": S.ptTimer >= ptDelay,
+      "PITCH TRIM": S.ptTimer >= ptDelay && fed("ap_warn", mainPow),
       "HIGH VOLTS": mainV > overvolt,
       "STBY BAT": feed,
     };
@@ -600,7 +608,7 @@ export function createSystems(P, opts = {}) {
   // ---- out (built from S only, so restore() reproduces it) ----
   const out = { events };
   // a load's feed at the last derived step (out.feed); a load without a breaker row: dflt
-  const fedIn = (d, load, dflt) => (d.feed && load in d.feed ? !!d.feed[load] : dflt);
+  const fedIn = (d, load, dflt) => (d && d.feed && load in d.feed ? !!d.feed[load] : dflt);
   function lampsNow(d) {
     const pw = d.pw;
     const lamps = {};
@@ -656,6 +664,9 @@ export function createSystems(P, opts = {}) {
       altOnline: d.altOnline, stbyFeeding: d.stbyFeeding, testLamp: d.testLamp,
     };
     out.pwr = deep(d.pw);
+    // what the engine indication reads: nothing valid without the engine unit (red X); the bus volts through their own
+    // sense lines, M at the WARN breaker and E at NAV 1 ENG on ESS (IM 7-49): a pulled breaker reads 0
+    out.eis = { valid: !!d.pw.eng, mainV: fedIn(d, "main_volts", true) ? d.mainV : 0, essV: fedIn(d, "ess_volts", true) ? d.essV : 0 };
     out.eng = {
       running: e.running, cranking: e.cranking, rpm: e.rpm, ff_gph: e.ff_gph, oilP: e.oilP,
       oilT_f: e.oilT_f, cht_f: e.cht_f, egt_f: e.egt_f, mapFrac: e.mapFrac, power_hp: e.power_hp,
@@ -728,6 +739,7 @@ export function createSystems(P, opts = {}) {
     const hdg = num("hdg_deg", HOME.hdg);
     const alt = num("alt_ft", HOME.elev);
     const eng = S.eng;
+    const engOk = !S.d || !!S.d.pw.eng;
     const o = {
       t: num("t", S.t), x_m: num("x_m", HOME.x), z_m: num("z_m", HOME.z), alt_ft: alt, palt_ft: num("palt_ft", alt),
       ias_kt: num("ias_kt", tasKt * Math.sqrt(rho / ENV_DEFAULT.rho)), tas_kt: tasKt, gs_kt: num("gs_kt", tasKt),
@@ -736,7 +748,9 @@ export function createSystems(P, opts = {}) {
       wind_dir: num("wind_dir", null), wind_kt: num("wind_kt", null), g_load: num("g_load", 1),
       traffic: Array.isArray(envArrays.traffic) ? envArrays.traffic : [],
       annun: S.d ? S.d.annun.slice() : [],
-      eng: { rpm: eng.rpm, ff_gph: eng.ff_gph, egt_f: eng.egt_f, cht_f: eng.cht_f, cranking: !!eng.cranking, running: !!eng.running },
+      // without the engine unit no engine number reaches the displays (only whether the starter turns, for the PFD's strip)
+      eng: engOk ? { valid: true, rpm: eng.rpm, ff_gph: eng.ff_gph, egt_f: eng.egt_f, cht_f: eng.cht_f, cranking: !!eng.cranking, running: !!eng.running }
+        : { valid: false, cranking: !!eng.cranking, running: !!eng.running },
       eltTransmitting: S.sw["elt.mode"] === "ON",
     };
     for (const k of ["ap_elev", "ap_ail"]) if (has(k)) o[k] = g[k];
@@ -758,7 +772,9 @@ export function createSystems(P, opts = {}) {
     av.step(dt, avEnv(), avPwr());
     // what happened in this step (each one once: an input's own sounds/events come back in the next step's out)
     for (const e of av.out.events || []) { const { t, kind, ...rest } = e; emit(kind, { ...rest, av: true }); }
-    for (const s of av.out.sounds || []) { const { t, kind, ...rest } = s; emit("sound", { ...rest, sound: kind }); }
+    // the autopilot disconnect horn is powered through WARN (Supplement 3 p.S3-11)
+    const horn = fedIn(S.d, "ap_warn", true);
+    for (const s of av.out.sounds || []) { const { t, kind, ...rest } = s; if (kind === "ap_disconnect" && !horn) continue; emit("sound", { ...rest, sound: kind }); }
     avBack();
   }
   // The audio panel's keys and the volume knobs are the avionics' (their lamps show it): while the unit that takes them has

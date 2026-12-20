@@ -491,7 +491,7 @@ function openCockpit({ push = true } = {}) {
     const radio = R.com1 ? { ...R, com_active: pr(R.com1, R.com2, "active"), com_stby: pr(R.com1, R.com2, "stby"),
       nav_active: pr(R.nav1, R.nav2, "active"), nav_stby: pr(R.nav1, R.nav2, "stby") } : R;
     return { t: S.t, variant, power: { pfd: !!pw.pfd, mfd: !!pw.mfd, gi275: !!pw.gi275, gi275Battery: !!pw.gi275Battery }, reversion: !!(o.disp && o.disp.reversion),
-      air, sb, nav, ap: o.ap, radio, eng, fuel: o.fuel, elec: o.elec, vac_inhg: o.vac_inhg, annun: o.annun, flaps_deg: o.flaps_deg, trim: o.trim,
+      air, sb, nav, ap: o.ap, radio, eng, fuel: o.fuel, elec: o.elec, eis: o.eis, vac_inhg: o.vac_inhg, annun: o.annun, flaps_deg: o.flaps_deg, trim: o.trim,
       ...(o.av ? { av: o.av } : {}), ...(o.avionics ? { avionics: o.avionics } : {}),
       map: { x_m: Number(ENV.x_m) || 0, z_m: Number(ENV.z_m) || 0, hdg_deg: hdg, airport: APT }, units: { altStep: 20 } };
   }

@@ -165,6 +165,9 @@ function normView(view, defVariant) {
     aoa: clamp(num(a.aoa), 0, 1), oat: typeof a.oat_c === "number" && Number.isFinite(a.oat_c) ? a.oat_c : null,
     sb: { ias: num(sb.ias_kt, num(a.ias_kt)), alt: num(sb.alt_ft, num(a.alt_ft)), pitch: num(sb.pitch_deg, num(a.pitch_deg)), roll: num(sb.roll_deg, num(a.roll_deg)), aiFlag: !!sb.aiFlag },
     nav: view.nav || {}, ap: view.ap || {}, radio: view.radio || {}, eng: view.eng || {}, fuel: view.fuel || {}, elec: view.elec || {},
+    // what the engine indication reads (sim/systems.js out.eis): no data without the engine unit; the bus volts as sensed
+    eisOk: !(view.eis && view.eis.valid === false),
+    eisV: { mainV: num(view.eis && view.eis.mainV, num(view.elec && view.elec.mainV)), essV: num(view.eis && view.eis.essV, num(view.elec && view.elec.essV)) },
     vac: num(view.vac_inhg), annun: Array.isArray(view.annun) ? view.annun : [], map: view.map || {},
     altStep: Math.max(1, num(view.units && view.units.altStep, 20)),
   };
@@ -305,7 +308,18 @@ function eisValue(V, key) {
   const e = V.eng;
   return key === "ff" ? num(e.ff_gph) : key === "oilP" ? num(e.oilP) : key === "oilT" ? num(e.oilT_f) : key === "cht" ? num(e.cht_f) : key === "egt" ? num(e.egt_f) : V.vac;
 }
+// a red X over a value whose data is invalid (the G1000's way of showing it)
+function redX(ctx, x, y, w, h) { seg(ctx, x, y, x + w, y + h, C.red, 3); seg(ctx, x, y + h, x + w, y, C.red, 3); }
 function drawEisDyn(ctx, V, G, K, now) {   // origin at the top of the strip
+  if (!V.eisOk) {   // no engine unit: every gauge of the strip crossed out, no pointer and no number
+    const { cx, cy, r } = G.dial;
+    redX(ctx, cx - r, cy - r, 2 * r, 2 * r);
+    for (const b of G.bars) redX(ctx, BX, b.y + 2, BW, 40);
+    redX(ctx, BX, G.fuelY + 2, BW, 58);
+    redX(ctx, BX, G.elecY, BW, 4 * 24 - 4);
+    redX(ctx, BX + BW - 60, G.hrsY, 60, 18);
+    return;
+  }
   const e = V.eng, rpm = Math.max(0, num(e.rpm));
   const { cx, cy, r } = G.dial, A = (v) => -120 + (clamp(v, 0, K.rpmScale) / K.rpmScale) * 240;
   const [glo, ghi] = K.tachGreen(V.alt);
@@ -329,7 +343,7 @@ function drawEisDyn(ctx, V, G, K, now) {   // origin at the top of the strip
   const fc = (g) => (g <= K.unusableTank ? C.red : g < K.lowFuel ? C.amber : C.white);
   text(ctx, "L " + L.toFixed(1), BX, fy + 57, 17, fc(L)); text(ctx, R.toFixed(1) + " R", BX + BW, fy + 57, 17, fc(R), "right");
   const el = V.elec, ey = G.elecY, sgn = (a) => (a >= 0.05 ? "+" : "") + a.toFixed(1);
-  const mv = num(el.mainV), ev = num(el.essV);
+  const mv = V.eisV.mainV, ev = V.eisV.essV;
   text(ctx, mv.toFixed(1), BX + BW, ey + 12, 18, mv < K.lowVolts ? C.red : C.white, "right");
   text(ctx, ev.toFixed(1), BX + BW, ey + 36, 18, ev < K.lowVolts ? C.red : C.white, "right");
   text(ctx, sgn(num(el.battA)), BX + BW, ey + 60, 18, C.white, "right");
@@ -808,7 +822,8 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
       n.baro_inhg, n.crs_deg, n.cdi_dots, r.com_active, r.com_stby, r.nav_active, r.nav_stby, r.com2_active, r.com2_stby, r.nav2_active, r.nav2_stby, r.mic, r.tx, V.annun]); };
   const sigTop = (V) => { const r = V.radio; return JSON.stringify([r.com_active, r.com_stby, r.nav_active, r.nav_stby, r.com2_active, r.com2_stby, r.nav2_active, r.nav2_stby, r.mic, r.tx, q(V.gs, 1), q(V.trk, 1)]); };
   const sigEis = (V, now) => { const e = V.eng, f = V.fuel, el = V.elec, rpm = num(e.rpm);
-    return `${V.variant},${q(rpm, 10)},${q(e.ff_gph, 0.1)},${q(e.oilP, 1)},${q(e.oilT_f, 1)},${q(e.cht_f, 1)},${q(e.egt_f, 2)},${q(f.l_gal, 0.1)},${q(f.r_gal, 0.1)},${q(el.mainV, 0.1)},${q(el.essV, 0.1)},${q(el.battA, 0.1)},${q(el.stbyA, 0.1)},${q(V.vac, 0.1)},${q(e.hobbs_h, 0.1)},${q(V.alt, 100)},${rpm >= K.rpmRed ? Math.floor(now / 400) % 2 : "-"}`; };
+    if (!V.eisOk) return `${V.variant},X`;
+    return `${V.variant},${q(V.eisV.mainV, 0.1)},${q(V.eisV.essV, 0.1)},${q(rpm, 10)},${q(e.ff_gph, 0.1)},${q(e.oilP, 1)},${q(e.oilT_f, 1)},${q(e.cht_f, 1)},${q(e.egt_f, 2)},${q(f.l_gal, 0.1)},${q(f.r_gal, 0.1)},${q(el.mainV, 0.1)},${q(el.essV, 0.1)},${q(el.battA, 0.1)},${q(el.stbyA, 0.1)},${q(V.vac, 0.1)},${q(e.hobbs_h, 0.1)},${q(V.alt, 100)},${rpm >= K.rpmRed ? Math.floor(now / 400) % 2 : "-"}`; };
   const pfdRev = (V) => V.rev || !V.mfdOn, mfdRev = (V) => V.rev || !V.pfdOn;
   const SIG = {
     pfd: (V, now) => (!V.pfdOn ? "off" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) : ""}`),
