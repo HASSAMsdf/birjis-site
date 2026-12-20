@@ -170,10 +170,10 @@ test("autotrim: runs on the sustained load, not on a gust; stops when the load i
   let started = null, t = 0;
   run(15, 10, ON, { trim: 0 }, (o, s) => { t += H; if (started === null) { if (o.ap_trim) { started = t; assert.ok(s.load > on); } else assert.ok(s.load <= on); } else assert.equal(o.ap_trim, 1); });
   assert.ok(started > 0.3 && started < 10, `started after ${started} s`);
-  // between the thresholds it keeps running; below the stop threshold it stops at once, the load restarting from the effort
+  // between the thresholds it keeps running; below the stop threshold it stops at once, the load restarting from zero
   run(on * 80, 5, ON, { trim: 0 }, (o) => assert.equal(o.ap_trim, 1));
   let stopped = false;
-  run(off * 60, 2, ON, { trim: 0 }, (o, s) => { if (!stopped && o.ap_trim === 0) { stopped = true; assert.ok(s.pitch.effort < off); assert.equal(s.load, s.pitch.effort); } if (stopped) assert.equal(o.ap_trim, 0); });
+  run(off * 60, 2, ON, { trim: 0 }, (o, s) => { if (!stopped && o.ap_trim === 0) { stopped = true; assert.ok(s.pitch.effort < off); assert.equal(s.load, 0); } if (stopped) assert.equal(o.ap_trim, 0); });
   assert.ok(stopped);
   // the other way: nose down
   let o = run(-15, 12);

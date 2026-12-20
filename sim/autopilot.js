@@ -33,7 +33,7 @@
 // - Autotrim: while engaged, the pitch effort through a first-order lag of apsv.autotrim_tau_s is the sustained load; the
 //   trim servo runs the load's way once |load| exceeds apsv.autotrim_thresh[0] (a short gust does not move the trim) and
 //   stops as soon as the effort itself falls below apsv.autotrim_thresh[1] or changes sign — the load is relieved — and
-//   the sustained load starts again from that effort (stopping on the lagged load runs the trim past and hunts). So the
+//   the sustained load starts again from zero (stopping on the lagged load runs the trim past and hunts). So the
 //   trim takes the sustained load off the pitch servo (the IM's KAP 140 supplement: the autotrim relieves the pitch servo's
 //   load; CRG p113: overpowering the pitch controls makes the autotrim run).
 //   It stays off while AP DISC / TRIM INT is held (out.ap.trim_interrupt), when the trim servo is not available
@@ -108,7 +108,7 @@ export function createAutopilot(P) {
       S.load += (x - S.load) * (trimTau > 0 ? 1 - Math.exp(-dt / trimTau) : 1);
       const trimOk = !a.trim_interrupt && !(a.met && a.met.available === false);
       if (!trimOk) S.trim = 0;
-      else if (S.trim !== 0 && (sgn(x) !== S.trim || Math.abs(x) < trimOff)) { S.trim = 0; S.load = x; }   // relieved: stop now
+      else if (S.trim !== 0 && (sgn(x) !== S.trim || Math.abs(x) < trimOff)) { S.trim = 0; S.load = 0; }   // relieved: stop now
       if (trimOk && S.trim === 0 && Math.abs(S.load) > trimOn && sgn(x) === sgn(S.load)) S.trim = sgn(S.load);
     }
     const tr = num(ctl && ctl.trim, 0);

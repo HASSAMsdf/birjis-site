@@ -1457,7 +1457,8 @@ ap.restore(o)   // throws on another v      ap.reset()
   per second and never past ±1 (the clutch's torque); the surface gets effort × `apsv.authority`.
 - **Autotrim (ق106).** load = the pitch effort through a first-order lag of `apsv.autotrim_tau_s`. The trim servo starts
   the load's way when |load| > `apsv.autotrim_thresh[0]` and stops the step the effort itself falls below
-  `apsv.autotrim_thresh[1]` or changes sign; the load then restarts from that effort. `ap_trim` is 0 while not engaged,
+  `apsv.autotrim_thresh[1]` or changes sign; the load then restarts from zero (a gust of the other sign right after a
+  stop must last before the trim runs back). `ap_trim` is 0 while not engaged,
   with `trim_interrupt`, with `met.available === false` (trim or AFCS failure, no AP power, PFT not passed) and at the
   stop it would run into.
 - **What F9 does with `env.ap_trim`** (this checkout's systems do not yet): move `ctl.trim` by
@@ -1501,7 +1502,7 @@ Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc
 | NAV on the XDR VOR (NAV2), course direct | ≤ 0.5 dot | 0.36 dot |
 | a 1-s yoke pull in ALT (65 KIAS flaps 30 aft / 118 KIAS): deviation, then \|VS\| 15–25 s after | ≤ 30 ft, ≤ 100 fpm | 9.2 / 18.4 ft, 1 / 6 fpm |
 | trim failed, the wheel rolled half its range nose up in ALT | ELE DN, PTRM, PITCH TRIM | ELE DN and PITCH TRIM at 5.8 s, effort −0.52 |
-| the same with the autotrim working | unloaded, no alert | effort −0.012 |
+| the same with the autotrim working | unloaded, no alert | effort −0.016 |
 
 Also: AP DISC (outputs 0 from the press, TRIM INT while held, the AP stays off, the wheel still), the servo law alone
 (rate and torque limits, no wind-up, the roll wrap, the autotrim's gust immunity, hysteresis and gating),
