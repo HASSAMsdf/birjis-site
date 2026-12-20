@@ -644,6 +644,11 @@ scene; the display shows Latin only.
 `softkey_levels.rules.lit`: a cycle key is drawn on (grey, black letters, CRG p106) only away from its `cycle.off` state; `off: null`
 (CDI) = a selector, never drawn on (`confirmed:false`).
 
+### The softkeys in `data/cockpit-controls.json`
+`tools/flight/mk_controls.mjs` writes a softkey's `confirm_why` from `data/avionics.json`: each label marked `confirmed:false` with
+its own `why` (labels sharing a reason listed together). The checklist row (CHECK/UNCHECK, RETURN, EXIT, EMERGCY) is drawn in CRG
+p149, so its reason is the position read from an 11-box drawing, not "not drawn" (`controls.test.mjs`).
+
 ### Tests
 `tests/sim/checklists.test.mjs` (data validator and broken copies, build per variant, the page logic of every key and knob, both
 variants, no file, expect on a live sys, own words: no 6-word run shared with the G1000 guides when `BIRJIS_SRC_TEXTS` is set, the
