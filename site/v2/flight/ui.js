@@ -170,6 +170,12 @@ function driven(key, out) {
     case "radio.tx": return r.tx == null ? [] : [[r.tx ? "يرسل الآن" : "لا يرسل", r.mic || ""]];
     case "disp.reversion": return out.disp ? [[out.disp.reversion ? "الشاشتان في الوضع الاحتياطي" : "العرض العادي", out.disp.reversion ? "REVERSION" : ""]] : [];
     case "elec.alt_online": return out.elec ? [[out.elec.altOnline ? "المولّد يشحن" : "المولّد لا يشحن", ""]] : [];
+    case "cabin.temp_c": {   // the cabin temperature, where it is heading, and whether hot air comes in (engine running, HT pulled)
+      const cb = out.cabin;
+      if (!cb || !Number.isFinite(num(cb.temp_c))) return [];
+      const t = Math.round(num(cb.temp_c)), g = Math.round(num(cb.target_c));
+      return [["حرارة المقصورة", `${t}°C`], ...(g !== t ? [[g > t ? "ترتفع نحو" : "تنخفض نحو", `${g}°C`]] : []), [cb.heating ? "هواء ساخن يدخل" : "لا هواء ساخن"]];
+    }
     default: return [];
   }
 }

@@ -73,6 +73,7 @@ sys.out           // read-only results, recomputed by step():
   eng:  { running, cranking, rpm, ff_gph, oilP, oilT_f, cht_f, egt_f, mapFrac, power_hp, hobbs_h, primed, flooded, starved }
   fuel: { l_gal, r_gal, pressureOk }
   vac_inhg, flaps_deg, trim, alt_static
+  cabin: { temp_c, target_c, heating }   // the cabin air (ق38): CABIN HT and CABIN AIR (IM 7-57), game values sys.cabin_*
   annun: [ "OIL PRESSURE", "LOW VOLTS", ... ]   // the names of P.v("annun.list"), in that order, only the active ones
   radio: { com_active, com_stby, nav_active, nav_stby, mic: "COM1"|"COM2", tx, com_vol, nav_vol }   // the knobs' (boxed) radio
   ap:    { on, fd, lmode: "ROL"|"HDG", vmode: "PIT"|"ALT"|"VS", hdg_bug_deg, alt_sel_ft, vs_fpm, alt_hold_ft, pitch_ref_deg,

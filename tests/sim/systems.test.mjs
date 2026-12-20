@@ -1023,3 +1023,42 @@ test("restore: a state saved before B1 loads (ELT ARM becomes AUTO, new keys at 
   assert.equal(b.out.pwr.mfd, true);
   assert.equal(b.out.ap.trim_cmd, 0);
 });
+
+// review of B1+B2: CABIN HT and CABIN AIR did nothing. IM 7-57: HT lets in air heated by the exhaust shroud, AIR fresh outside
+// air; most heat with HT out and AIR in. The cabin temperature follows (game values sys.cabin_*), shown on the knobs' cards.
+test("cabin heat and air: the cabin warms with HT and the engine running, fresh air cools it, nothing without the engine", async () => {
+  const { stateOf, stateText } = await import("../../site/v2/flight/ui.js");
+  const rise = P.v("sys.cabin_heat_rise_c"), mix = P.v("sys.cabin_air_mix"), tau = P.v("sys.cabin_temp_tau_s");
+  const env = { ...ENV, oat_c: 5 };
+  const heatRow = CONTROLS.controls.find((c) => c.id === "cabin_heat"), airRow = CONTROLS.controls.find((c) => c.id === "cabin_air");
+  assert.equal(heatRow.drives, "cabin.temp_c"); assert.equal(airRow.drives, "cabin.temp_c");
+  // engine stopped: HT out brings no heat
+  const cold = make();
+  run(cold, 1, env);
+  cold.set("cabin_heat", 1); run(cold, 3 * tau, env);
+  assert.ok(Math.abs(cold.out.cabin.temp_c - 5) < 0.01, `no engine, no heat: ${cold.out.cabin.temp_c}`);
+  assert.equal(cold.out.cabin.heating, false);
+  // engine running: HT full out, AIR in = the most heat
+  const s = make({ start: "running", env });
+  run(s, 1, env);
+  assert.ok(Math.abs(s.out.cabin.temp_c - 5) < 0.01, "starts at the outside air");
+  s.set("cabin_heat", 1); run(s, 5 * tau, env);
+  assert.ok(Math.abs(s.out.cabin.temp_c - (5 + rise)) < 0.2, `max heat: ${s.out.cabin.temp_c}`);
+  assert.equal(s.out.cabin.heating, true);
+  assert.match(stateText(stateOf(heatRow, s)), new RegExp(`حرارة المقصورة ${Math.round(5 + rise)}°C`));
+  // fresh air pulled: cooler
+  s.set("cabin_air", 1); run(s, 5 * tau, env);
+  assert.ok(Math.abs(s.out.cabin.temp_c - (5 + rise * (1 - mix))) < 0.2, `with fresh air: ${s.out.cabin.temp_c}`);
+  // half heat: in between; it moves gradually (one time constant: about 63 %)
+  s.set("cabin_air", 0); s.set("cabin_heat", 0); run(s, 5 * tau, env);
+  assert.ok(Math.abs(s.out.cabin.temp_c - 5) < 0.2);
+  s.set("cabin_heat", 0.5); run(s, tau, env);
+  const frac = (s.out.cabin.temp_c - 5) / (0.5 * rise);
+  assert.ok(frac > 0.55 && frac < 0.7, `one time constant: ${frac}`);
+  assert.match(stateText(stateOf(airRow, s)), /ترتفع نحو/);
+  // saved and restored (an old state without it starts at the outside air)
+  const t = make({ start: "running", env }); t.restore(JSON.parse(JSON.stringify(s.serialize())));
+  assert.ok(Math.abs(t.out.cabin.temp_c - s.out.cabin.temp_c) < 1e-9);
+  const old = JSON.parse(JSON.stringify(s.serialize())); delete old.cabinC;
+  t.restore(old); assert.ok(Number.isFinite(t.out.cabin.temp_c));
+});

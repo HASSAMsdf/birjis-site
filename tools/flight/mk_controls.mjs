@@ -352,7 +352,7 @@ const DRIVES = { nav_outer: "radio.nav_stby", nav_inner: "radio.nav_stby", nav_f
   baro: "nav.baro_inhg", crs: "nav.crs_deg", hdg: "ap.hdg_bug_deg", alt_sel: "ap.alt_sel_ft", alt_sel_outer: "ap.alt_sel_ft", sb_alt_baro: "nav.sb_baro_inhg", gi275_knob: "nav.gi275_baro_inhg",
   afcs_ap: "ap.on", afcs_fd: "ap.fd", afcs_alt: "ap.vmode", afcs_vs: "ap.vmode", afcs_hdg_mode: "ap.lmode", afcs_up: "ap.vs_fpm", afcs_dn: "ap.vs_fpm", ap_disc: "ap.on",
   ptt: "radio.tx", ptt_left: "radio.tx", hand_mic: "radio.tx", aud_com1: "audio.mic", aud_com2: "audio.mic", display_backup: "disp.reversion", cb_alt_field: "elec.alt_online",
-  met_trim_a: "ctl.trim", met_trim_b: "ctl.trim" };
+  met_trim_a: "ctl.trim", met_trim_b: "ctl.trim", cabin_heat: "cabin.temp_c", cabin_air: "cabin.temp_c" };
 for (const c of C) { const d = DRIVES[c.id] || (c.twin && DRIVES[c.twin]) || (c.id.startsWith("pfd_") && DRIVES[c.id.slice(4)]); if (d) c.drives = d; }
 for (const c of C) if (c.type === "momentary" && !["aud_com1", "aud_com2"].includes(c.id)) { c.positions = ["", "PRESS"]; c.default = 0; c.counter = true; }
 

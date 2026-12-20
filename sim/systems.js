@@ -219,6 +219,7 @@ export function createSystems(P, opts = {}) {
   const baroRange = v("sys.baro_range_inhg").map((x) => Math.round(x * 100));
   const baroDef = Math.round(v("sys.baro_default_inhg") * 100);
   const baroStepHpa = v("av.baro_step_hpa");
+  const cabinRise = v("sys.cabin_heat_rise_c"), cabinMix = v("sys.cabin_air_mix"), cabinTau = v("sys.cabin_temp_tau_s");
 
   // ---- state (everything serialize() needs) ----
   const sw = {};
@@ -236,6 +237,7 @@ export function createSystems(P, opts = {}) {
     held: {},
     eng: E.createState({ hobbs_h: v("sys.hobbs_start_h") }),
     tempsInit: false,
+    cabinC: null,      // the cabin air temperature (°C): set to the outside air at the first step
     battSoc: 1, stbySoc: 1, gi275Soc: 1, gi275On: false, gi275Batt: false,
     altTripped: false, vRegExtra: 0, ovTimer: 0, stbyFeeding: false,
     fuelL: perTank, fuelR: perTank, lineGal: lineFull, lowL: 0, lowR: 0,
@@ -534,6 +536,13 @@ export function createSystems(P, opts = {}) {
     for (const e of evs) emit(e.kind, e.reason ? { reason: e.reason } : e.warm !== undefined ? { warm: e.warm } : undefined);
     if (!loadCbIn("hobbs")) S.eng.hobbs_h = hobbs0;                     // the hour meter is fed through WARN
 
+    // --- cabin heat and fresh air (IM 7-57): CABIN HT lets in air heated by the exhaust shroud (so only with the engine running),
+    // CABIN AIR fresh outside air; most heat with HT out and AIR in. The cabin follows the air let in (game values sys.cabin_*)
+    if (dt > 0) {
+      if (!Number.isFinite(S.cabinC)) S.cabinC = oatOf(env);   // the first real step: the outside air of the caller's env
+      S.cabinC += (cabinTarget() - S.cabinC) * (1 - Math.exp(-dt / cabinTau));
+    }
+
     const gal = (S.eng.ff_gph * dt) / 3600;
     if (S.eng.fuelPressure) {
       S.lineGal = lineFull;
@@ -668,6 +677,12 @@ export function createSystems(P, opts = {}) {
     if (k.startsWith("radio.")) return pw.radios;
     return true;
   }
+  const oatOf = (env) => (env && Number.isFinite(env.oat_c) ? env.oat_c : ENV_DEFAULT.oat_c);
+  // the temperature the cabin tends to: the outside air, plus the heater's rise (HT knob, engine running) less what fresh air cancels
+  function cabinTarget() {
+    const heat = clamp(Number(S.sw["air.cabin_heat"]) || 0, 0, 1), fresh = clamp(Number(S.sw["air.cabin_air"]) || 0, 0, 1);
+    return oatOf(S.env) + cabinRise * heat * (S.eng.running ? 1 : 0) * (1 - cabinMix * fresh);
+  }
   // the GI 275's baro unit and setting in that unit, its menu (items, the highlighted one) and its battery charge for the menu
   function gi275View() {
     const M = S.gi275Menu, inhg = S.nav.gi / 100;
@@ -697,6 +712,7 @@ export function createSystems(P, opts = {}) {
     };
     out.vac_inhg = d.vac;
     out.flaps_deg = S.flaps;
+    out.cabin = { temp_c: Number.isFinite(S.cabinC) ? S.cabinC : oatOf(S.env), target_c: cabinTarget(), heating: !!S.eng.running && (Number(S.sw["air.cabin_heat"]) || 0) > 0 };
     out.flapsMoving = S.flapsMoving;
     out.trim = Number(S.sw["ctl.trim"]) || 0;
     out.alt_static = S.sw["air.alt_static"] === "ON";

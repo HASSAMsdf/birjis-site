@@ -517,6 +517,9 @@
     { "id": "sys.hdg_bug_default_deg", "value": 360, "unit": "°", "condition": "الاتجاه المختار (HDG) في بداية اللعبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.crs_default_deg", "value": 360, "unit": "°", "condition": "المسار المختار (CRS) في بداية اللعبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.gyro_flag_vac_inhg", "value": 3.5, "unit": "in.hg", "condition": "يظهر تحته علم GYRO على الأفق الاحتياطي (نسخة 2017-2022). الدليل (IM صفحة 7-60) يذكر العلم بلا رقم، فأُخذت قيمة vac.low", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
-    { "id": "sys.met_trim_rate", "value": 0.1, "unit": "1/s", "condition": "سرعة حركة الموازنة بمفتاح الموازنة الكهربائية (MET) حين يُدفع نصفاه معاً، كجزء من مداها الكامل (−1 إلى +1) في الثانية: من الطرف إلى الطرف 20 ثانية. الدليلان لا يذكران سرعة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false }
+    { "id": "sys.met_trim_rate", "value": 0.1, "unit": "1/s", "condition": "سرعة حركة الموازنة بمفتاح الموازنة الكهربائية (MET) حين يُدفع نصفاه معاً، كجزء من مداها الكامل (−1 إلى +1) في الثانية: من الطرف إلى الطرف 20 ثانية. الدليلان لا يذكران سرعة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "sys.cabin_heat_rise_c", "value": 25, "unit": "°C", "condition": "ارتفاع حرارة هواء المقصورة فوق حرارة الجو الخارجي بأقصى تدفئة (مقبض CABIN HT مسحوب كله ومقبض CABIN AIR مدفوع كله) والمحرك يعمل. الدليل (IM صفحة 7-57) يصف المقبضين بلا رقم", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "sys.cabin_air_mix", "value": 0.6, "unit": "", "condition": "الجزء من التدفئة الذي يلغيه الهواء الخارجي النقي حين يُسحب مقبض CABIN AIR كله (0 لا شيء، 1 كله)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "sys.cabin_temp_tau_s", "value": 90, "unit": "s", "condition": "ثابت الزمن الذي تقترب به حرارة المقصورة من حرارة الهواء الداخل إليها", "source": "قيمة لعبة", "sourceUrl": "", "verified": false }
   ]
 }
