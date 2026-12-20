@@ -16,7 +16,7 @@ const C = JSON.parse(fs.readFileSync(FILE, "utf8"));
 const ROWS = C.controls;
 const P = makeParams(JSON.parse(fs.readFileSync(ROOT + "data/c172s-training-values.json", "utf8")));
 const GEN = ROOT + "tools/flight/mk_controls.mjs";
-const TEXTS = ["fn_ar", "fn_en", "confirm_why", "note_ar"];
+const TEXTS = ["fn_ar", "fn_en", "confirm_why", "confirm_why_ar", "note_ar"];
 
 test("173 rows, unique ids, every operable row has a state key", () => {
   assert.equal(ROWS.length, 173);
@@ -42,6 +42,10 @@ test("every row has fn_ar, fn_en and src; confirmed is a boolean and confirmed:f
     assert.doesNotMatch(c.fn_en, /[\u0600-\u06FF]/, `${c.id}: fn_en has no Arabic letter`);
     assert.equal(typeof c.confirmed, "boolean", `${c.id}: confirmed`);
     if (c.confirmed === false) assert.ok(typeof c.confirm_why === "string" && c.confirm_why.length > 8, `${c.id}: confirm_why`);
+    // the reason in plain Arabic for the owner's table (decision ق70): only on the rows that need confirmation
+    if (c.confirmed === false) assert.match(c.confirm_why_ar || "", /^[^]{20,}$/u, `${c.id}: confirm_why_ar`);
+    if (c.confirmed === false) assert.match(c.confirm_why_ar, /[\u0600-\u06FF]/, `${c.id}: confirm_why_ar is Arabic`);
+    else assert.equal(c.confirm_why_ar, undefined, `${c.id}: confirm_why_ar on a confirmed row`);
   }
 });
 

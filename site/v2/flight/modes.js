@@ -112,6 +112,70 @@ export function simAdvance(S, dt, tau = 0) {
   return S;
 }
 
+// The failures mode (tests/sim/modes.test.mjs runs these on the real systems): which failures this variant offers, whether one is
+// on, what a press does to the systems, and the hints when its effect cannot show yet. Three failures, all real systems paths:
+//   alt_static  the ALT STATIC AIR valve (the alt_static control, air.alt_static): the instruments on the cabin static source
+//   vac         the vacuum system (sys.fail("vacuum")), 2017-2022 only: the 2023+ panel has no vacuum system (its standby is the GI 275)
+//   backup      the DISPLAY BACKUP button (display_backup, disp.backup): the real reversionary mode (out.disp.reversion, the PFD
+//               shows the engine strip: out.av.pfd.shows "pfd_eis")
+export const FAIL_AR = { alt_static: "مصدر الضغط الساكن البديل", vac: "فشل الفاكيوم", backup: "زر <bdi>DISPLAY BACKUP</bdi>" };
+export const failList = (variant) => ["alt_static", ...(variant === "2017-2022" ? ["vac"] : []), "backup"];
+export function failIsOn(sys, f) {
+  const sw = sys && sys.sw ? sys.sw : {};
+  if (f === "alt_static") return sw["air.alt_static"] === "ON";
+  if (f === "vac") return !!(sys && sys.out && sys.out.fail && sys.out.fail.vacuum);
+  if (f === "backup") return sw["disp.backup"] === "ON";
+  return false;
+}
+export function failToggle(sys, f) {
+  if (!sys) return false;
+  const on = failIsOn(sys, f);
+  if (f === "alt_static") sys.set("alt_static", on ? "OFF" : "ON");
+  else if (f === "vac") sys.fail("vacuum", !on);
+  else if (f === "backup") sys.set("display_backup", on ? "OFF" : "ON");
+  return failIsOn(sys, f);
+}
+// the hints of the failures mode: [text] for each failure that is on but cannot show its effect in this state
+export function failHints(sys, variant) {
+  const out = (sys && sys.out) || {}, lines = [];
+  if (failList(variant).includes("vac") && failIsOn(sys, "vac") && out.eng && !out.eng.running) lines.push("المحرك متوقف، فالفاكيوم صفر أصلاً: شغّل المحرك لترى أثر العطل على الأفق الاحتياطي.");
+  if (failIsOn(sys, "backup") && out.pwr && !out.pwr.pfd) lines.push("الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى أثر الزر.");
+  return lines;
+}
+// the hint of the simulation mode: the sliders drive what the displays draw. One screen without power is no loss (the other one
+// goes to the reversionary PFD with the engine strip, out.disp.reversion), so the hint is for both dark; the 2017-2022 standby
+// dials need no power and show the sliders anyway
+// both screens dark: say so; in 2017-2022 the standby airspeed and altimeter need no power, but the standby attitude indicator
+// turns on the engine's vacuum and shows its GYRO flag below sys.gyro_flag_vac_inhg (review B6-B R9; main.js aiFlag)
+export function simHints(sys, variant, P) {
+  const o = (sys && sys.out) || {}, pw = o.pwr || null, lines = [];
+  if (!pw || pw.pfd || pw.mfd) return lines;
+  let sb = "";
+  if (variant === "2017-2022") {
+    const gyroMin = P && typeof P.v === "function" ? P.v("sys.gyro_flag_vac_inhg") : Infinity;
+    const vacOk = Number(o.vac_inhg) >= gyroMin;
+    sb = "؛ وعدّادا السرعة والارتفاع الاحتياطيان يعملان الآن لأنهما لا يحتاجان كهرباء"
+      + (vacOk ? "، والأفق الاحتياطي يعمل بفاكيوم المحرك" : "، أما الأفق الاحتياطي فيدور بفاكيوم المحرك وعليه علم <bdi>GYRO</bdi> حتى يشتغل المحرك");
+  }
+  lines.push(`الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى السرعة والارتفاع والميلان والدورات عليهما${sb}.`);
+  return lines;
+}
+// what the displays show in the simulation and failures modes, from the six sliders S (ias, alt, pitch, roll, vsShown, rpm, hdg,
+// rate) and the systems' out: the slider is the airspeed with the normal static source, the instruments show it through the static
+// source in use (indicatedAirspeed), 0 with the pitot blocked
+export function simViewOf(S, out, P, source) {
+  const o = out || {}, flaps = Number(o.flaps_deg) || 0;
+  let kcas = S.ias, applied = false;
+  if (P && typeof P.kcasFromKias === "function") try { kcas = P.kcasFromKias(S.ias, flaps, false); applied = !!o.alt_static; } catch {}
+  const ias = indicatedAirspeed(P, kcas, { flapsDeg: flaps, altStatic: !!o.alt_static, pitotBlocked: !!(o.fail && o.fail.pitot_blocked) });
+  const tas = S.ias / Math.sqrt(isaSigma(S.alt));
+  return {
+    air: { ias_kt: ias, tas_kt: tas, gs_kt: tas, alt_ft: S.alt, vs_fpm: S.vsShown, pitch_deg: S.pitch, roll_deg: S.roll, hdg_deg: S.hdg, trk_deg: S.hdg, slip: 0, turn_dps: S.rate },
+    sb: { ias_kt: ias, alt_ft: S.alt, pitch_deg: S.pitch, roll_deg: S.roll },
+    rpm: S.rpm, vs_true_fpm: S.vs, altStaticApplied: applied, source,
+  };
+}
+
 // ---------------------------------------------------------------- DOM part (browser only)
 const CSS = `:where(.fl-modes){letter-spacing:0;line-height:1.6}
 :where(.fl-mtabs){margin:0 0 10px}
@@ -119,7 +183,8 @@ const CSS = `:where(.fl-modes){letter-spacing:0;line-height:1.6}
 :where(.fl-modebox) h3{margin:4px 0 8px;line-height:1.4}
 :where(.fl-modebox) .toolbar .btn{min-height:44px}
 :where(.fl-ckstep){font-size:18px;margin:0 0 6px}
-:where(.fl-tick){margin:0 0 6px;color:var(--ok,#52C28A)}`;
+:where(.fl-tick){margin:0 0 6px;color:var(--ok,#52C28A)}
+.fl-modebox [data-f][aria-pressed="true"],.fl-modebox [data-f][aria-pressed="true"]:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}`;
 function ensureCss() {
   if (typeof document === "undefined" || document.getElementById("fl-modes-css")) return;
   const s = document.createElement("style");
@@ -177,7 +242,12 @@ export function createModes(o = {}) {
     if (m !== "quiz") QZ = null;
     if (m !== "explore" && !PAID) { box.innerHTML = DEFAULT_LOCK(); return; }
     if (m === "explore") box.innerHTML = '<p class="muted">اضغط أي جهاز أو مفتاح: تظهر بطاقته بما هو وماذا يفعل الطيار به. المفاتيح والأذرع والمقابض والراديو والطيار الآلي الأساسي تعمل الآن، ومفاتيح الشاشتين ونوافذهما وصفحاتهما تعمل.</p>';
-    else if (m === "quiz") quizStart();
+    else if (m === "quiz") {
+      // the quiz is answered from the cockpit only (a hit button, or the chooser of a group button, ق72): a sheet or a card left open
+      // by another mode would act on an element instead of answering, so they close
+      try { ui?.closeSheet?.(); ui?.closeCard?.(); } catch {}
+      quizStart();
+    }
     else if (m === "check") checkStart();
     else simUI(m);
   }
@@ -254,14 +324,8 @@ export function createModes(o = {}) {
   // simple simulation and failures: the six sliders of embed.js set what the displays show (state().simView) while the systems run
   const S = { ias: 90, alt: 3000, pitch: 2, roll: 0, hdg: 90, vs: 0, rpm: 2300, vsShown: 0, rate: 0 };
   let failLast = "", outAcc = 0, outHtml = "", hintHtml = "";
-  const sw = (k) => (sys && sys.sw ? sys.sw[k] : undefined);
-  function failOn(f) {
-    if (f === "alt_static") return sw("air.alt_static") === "ON";
-    if (f === "vac") return !!(sys && sys.out && sys.out.fail && sys.out.fail.vacuum);
-    if (f === "backup") return sw("disp.backup") === "ON";
-    return false;
-  }
-  const FAILS = () => [["alt_static", "مصدر الضغط الساكن البديل"], ...(variant === "2017-2022" ? [["vac", "فشل الفاكيوم"]] : []), ["backup", "زر <bdi>DISPLAY BACKUP</bdi>"]];
+  const failOn = (f) => failIsOn(sys, f);
+  const FAILS = () => failList(variant).map((f) => [f, FAIL_AR[f]]);
   function effect(f) { const T = texts(), x = T && T.failures ? T.failures[f] : null; return x ? factTxt(x.effect_ar, FA) : ""; }
   function simUI(m) {
     const T = texts();
@@ -269,7 +333,7 @@ export function createModes(o = {}) {
     if (m === "sim") {
       box.innerHTML = `${T ? `<p class="muted">${factTxt(T.sim_intro_ar, FA)}</p>` : waitBox()}
 <div class="sims">${sl("ias", "السرعة <bdi>IAS (kt)</bdi>", 0, 170)}${sl("alt", "الارتفاع <bdi>(ft)</bdi>", 0, 12000, 50)}${sl("pitch", "الميل الطولي <bdi>°</bdi>", -20, 20)}${sl("roll", "الميلان <bdi>°</bdi>", -45, 45)}${sl("vs", "معدل الصعود <bdi>(ft/min)</bdi>", -1500, 1500, 50)}${sl("rpm", "<bdi>RPM</bdi>", 0, 2800, 10)}</div>
-<p class="muted" data-sim-out></p>`;
+<p class="muted" data-sim-out></p><p class="muted" data-sim-hint></p>`;
     } else {
       box.innerHTML = `${T ? `<p class="muted">${factTxt(T.fail_intro_ar, FA)}</p>` : waitBox()}<div class="toolbar">${FAILS().map(([f, label]) => `<button type="button" class="btn ghost" data-f="${f}" aria-pressed="${failOn(f)}">${label}</button>`).join("")}</div><p data-fail-out></p><p class="muted" data-fail-hint></p><p class="muted" data-sim-out></p>`;
       const on = FAILS().map(([f]) => f).filter(failOn), f = on.includes(failLast) ? failLast : on[0], out = box.querySelector("[data-fail-out]");
@@ -280,12 +344,7 @@ export function createModes(o = {}) {
   }
   function toggleFail(f) {
     if (!sys) return;
-    const on = failOn(f);
-    try {
-      if (f === "alt_static") sys.set("alt_static", on ? "OFF" : "ON");
-      else if (f === "vac") sys.fail("vacuum", !on);
-      else if (f === "backup") sys.set("display_backup", on ? "OFF" : "ON");
-    } catch {}
+    try { failToggle(sys, f); } catch {}
     fb();
     const now = failOn(f), out = box.querySelector("[data-fail-out]");
     if (now) failLast = f;
@@ -295,11 +354,11 @@ export function createModes(o = {}) {
   }
   function syncFails() {
     for (const b of box.querySelectorAll("[data-f]")) { const v = String(failOn(b.dataset.f)); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); }
-    const h = box.querySelector("[data-fail-hint]");
+    hint("[data-fail-hint]", failHints(sys, variant));
+  }
+  function hint(sel, lines) {
+    const h = box.querySelector(sel);
     if (!h) return;
-    const out = (sys && sys.out) || {}, lines = [];
-    if (failOn("vac") && out.eng && !out.eng.running) lines.push("المحرك متوقف، فالفاكيوم صفر أصلاً: شغّل المحرك لترى أثر العطل على الأفق الاحتياطي.");
-    if (failOn("backup") && out.pwr && !out.pwr.pfd) lines.push("الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى أثر الزر.");
     const html = lines.join(" ");
     if (html !== hintHtml) { hintHtml = html; h.innerHTML = html; }
   }
@@ -314,17 +373,7 @@ export function createModes(o = {}) {
   }
   function simView() {
     if (!PAID || (modeName !== "sim" && modeName !== "fail")) return null;
-    const out = (sys && sys.out) || {}, flaps = Number(out.flaps_deg) || 0;
-    // the slider is the airspeed with the normal static source; the instruments show it through the static source in use
-    let kcas = S.ias, applied = false;
-    if (P && typeof P.kcasFromKias === "function") try { kcas = P.kcasFromKias(S.ias, flaps, false); applied = !!out.alt_static; } catch {}
-    const ias = indicatedAirspeed(P, kcas, { flapsDeg: flaps, altStatic: !!out.alt_static, pitotBlocked: !!(out.fail && out.fail.pitot_blocked) });
-    const tas = S.ias / Math.sqrt(isaSigma(S.alt));
-    return {
-      air: { ias_kt: ias, tas_kt: tas, gs_kt: tas, alt_ft: S.alt, vs_fpm: S.vsShown, pitch_deg: S.pitch, roll_deg: S.roll, hdg_deg: S.hdg, trk_deg: S.hdg, slip: 0, turn_dps: S.rate },
-      sb: { ias_kt: ias, alt_ft: S.alt, pitch_deg: S.pitch, roll_deg: S.roll },
-      rpm: S.rpm, vs_true_fpm: S.vs, altStaticApplied: applied, source: modeName,
-    };
+    return simViewOf(S, sys && sys.out, P, modeName);
   }
 
   // ---- events
@@ -379,6 +428,7 @@ export function createModes(o = {}) {
       outAcc += h;
       if (outAcc >= 0.25) { outAcc = 0; renderOut(); }
       if (modeName === "fail") syncFails();
+      else hint("[data-sim-hint]", simHints(sys, variant, P));
     }
   }
 
@@ -409,7 +459,8 @@ export function createModes(o = {}) {
       if (was !== PAID) set(modeName);
     },
     setSys(s) { if (dead) return; sys = s || null; if (CK) CK.snap = snap(CK.ids); if (modeName === "fail") syncFails(); },
-    setVariant(v) { if (dead) return; variant = v === "2023+" ? "2023+" : "2017-2022"; index(); QZ = null; set(modeName); },
+    // a tick of the checklist was made on the other panel (its elements differ): the list starts again on this one (ق72)
+    setVariant(v) { if (dead) return; const nv = v === "2023+" ? "2023+" : "2017-2022"; if (nv !== variant) CK = null; variant = nv; index(); QZ = null; set(modeName); },
     destroy() {
       if (dead) return;
       clearTimers();

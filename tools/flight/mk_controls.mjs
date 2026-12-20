@@ -304,6 +304,7 @@ const WHY = {
   com_ff: "Partly: the swap of the old active and the press-and-hold to {{v:av.com_emergency_mhz}} (about {{v:av.com_hold_121_s}} s) are not documented; the document gives {{v:av.com_emergency_mhz}} only for automatic loading after a failure.",
   joystick: "Partly: documented for the MFD navigation, traffic and flight plan maps only. Assumed: it also sets the PFD inset-map range; a second push ends panning; on an MFD page without a map turning and pushing do nothing, the pointer works only on the pages whose map follows the aircraft, and a page change ends panning; the range ladder and the traffic map's ring pairs other than 2 and 6 NM are not in the documents.",
   fms_inner: "Partly: the push is documented to close Map Setup, Chart Setup and information boxes; that it closes every other page menu the same way is assumed.",
+  aud_mkr: "The marker function of this key is not described; only its stopping a playback of the recorder (the PLAY key) is. Assumed: lamp on = marker audio on; press during a tone = mute; lights always shown.",
 };
 for (const [id, w] of Object.entries(WHY)) { const f = FN.get(id); if (!f) throw new Error("WHY " + id); f.confirm_why = w; }
 // ELT positions renamed ARM -> AUTO (IM 7-71)
@@ -338,6 +339,7 @@ for (const [id] of RIGHT) {
       : src.src.startsWith(BEZEL_SRC + " (") ? `${BEZEL_SRC} (identical bezels; ` + src.src.slice(BEZEL_SRC.length + 2) : `${BEZEL_SRC} (identical bezels)` + src.src.slice(BEZEL_SRC.length),
     src.confirmed, src.confirm_why || "");
 }
+const SK_GROUPS = new Map(); // softkey id -> [[reason, ["LABEL (level)", ...]], ...] of its unconfirmed labels
 const MAIN = { pfd: ["top", "INSET", "PFD", "WIND", "HSI_FRMT", "ALT_UNIT", "XPDR", "CODE"], mfd: ["top", "ENGINE", "LEAN", "SYSTEM", "GAL_REM", "MAP", "CHKLIST"] };
 // 3. softkeys: the label above the key says what it does (data/avionics.json softkeys); the card shows the current one
 const lvlLabels = (side, i) => { const out = {}; for (const [lvl, row] of Object.entries(AV.softkeys[side])) { const k = row[i]; if (k && k.label) out[lvl] = k.label; } return out; };
@@ -350,7 +352,8 @@ for (const [side, pre, n_ar, n_en] of [["pfd", "softkey_", "الـPFD", "PFD"], 
     `${n_en} softkey ${i + 1}: it does what the label above it on the screen says, which changes with the open level; its card shows the current label and its job. ${list ? "Labels: " + list + "." : "Blank on every level (its equipment is not installed in this aircraft)."}`,
     side === "pfd" ? (m ? m.src : `${CRG} p.141-146 (PDF 159-164)`) : `${CRG} p.147-150 (PDF 165-168); ${IM} p.7-15 (PDF 209)`,
     Object.entries(labels).filter(([lvl]) => MAIN[side].includes(lvl)).every(([lvl]) => AV.softkeys[side][lvl][i].confirmed !== false),
-    // each unconfirmed label with its own reason from data/avionics.json (labels sharing a reason are listed together)
+    // each unconfirmed label with its own reason from data/avionics.json (labels sharing a reason are listed together);
+    // the Arabic text (section 5) is built from the same groups, each reason through SK_WHY_AR
     (() => {
       const byWhy = new Map();
       for (const [lvl, l] of Object.entries(labels)) {
@@ -360,6 +363,7 @@ for (const [side, pre, n_ar, n_en] of [["pfd", "softkey_", "الـPFD", "PFD"], 
         if (!byWhy.has(w)) byWhy.set(w, []);
         byWhy.get(w).push(`${l} (${lvl})`);
       }
+      if (byWhy.size) SK_GROUPS.set(id, [...byWhy]);
       return byWhy.size ? "data/avionics.json marks these labels confirmed:false: " + [...byWhy].map(([w, u]) => `${u.join(", ")}: ${w}`).join("; ") + ". The other labels of this key are stated." : "";
     })());
 }
@@ -371,6 +375,63 @@ for (const c of C) {
   if (NOTES[c.id]) c.note_ar = NOTES[c.id];
 }
 for (const id of Object.keys(NOTES)) if (!C.some((c) => c.id === id)) throw new Error("note for an unknown control " + id);
+// 5. why a confirmed:false row needs confirmation, in plain Arabic (docs/cockpit-controls-table.md, decision ق70): our own words for
+// confirm_why. A twin on the MFD bezel (mfd_*) takes its PFD twin's text; a softkey lists the labels data/avionics.json leaves
+// unconfirmed, read from its confirm_why so the two never differ
+const TWIN_AR = (what, then) => `جزئياً: دليل المعلومات يذكر ${what} على الناقل الأساسي ESS وعلى ناقل الإلكترونيات 1، لكنه لا يقول كيف تجتمع التغذيتان. افترضنا أن أي تغذية وحدها تكفي، فـ${then} فقط إذا سُحب القاطعان معاً.`;
+const WHY_AR = {
+  aoa: "لا يذكره دليل المعلومات ولا دليل الطيار المختصر (جهاز من طائرات NXi الأحدث). افترضنا ثلاثة أضواء تتبع زاوية الهجوم من نموذج الطيران كنسبة من زاوية الانهيار (أخضر عادي، أصفر يقترب، أحمر قرب الانهيار)، وكهرباؤه من الناقل الرئيسي.",
+  nav_vol: "لا يصفه أي دليل عندنا. افترضنا من الكتابة VOL/ID عليه: تدويره يغيّر صوت جهاز الملاحة، وضغطه يشغّل أو يوقف سماع رمز مورس للمحطة.",
+  com_vol: "لا يصفه أي دليل عندنا. افترضنا من الكتابة VOL/SQ عليه: تدويره يغيّر الصوت، وضغطه يطفئ كاتم الضجيج أو يعيده.",
+  alt_sel_outer: "الأدلة تسمّي مقبض الارتفاع المختار ALT SEL، لكنها لا تقول إنه مقبض مزدوج ولا تذكر خطواته. افترضنا المقبض المزدوج المعتاد: الحلقة الكبيرة بالألوف والمقبض الصغير بالمئات.",
+  pfd_alt_sel_outer: "المقبض المزدوج وخطواته غير مذكورة في الأدلة (كما في الحلقة الكبيرة على حافة الـMFD).",
+  aud_mkr: "وظيفة منارات الإشارة لهذا المفتاح غير موصوفة؛ الموصوف فقط أن ضغطه يوقف إعادة تشغيل المسجّل (مفتاح PLAY). افترضنا: ضوء المفتاح مشتعل يعني أن صوت المنارات مسموع، والضغط أثناء النغمة يكتمها، وأضواء المنارات تظهر دائماً.",
+  aud_pa: "موثّق فقط تحت عنوان لطرازات أخرى (182T و206H)، ولا يقول الدليل إن في 172S نداءً للركاب. وافترضنا أيضاً أن الميكروفون السابق يعود عند الخروج منه.",
+  afcs_up: "دليل الطيار المختصر يسمّي أوضاع الطيار الآلي وقيمها المرجعية، لكنه لا يذكر هذا المفتاح ولا مقدار خطوته. افترضنا السلوك المعتاد: كل ضغطة تحرّك القيمة المرجعية للوضع الرأسي النشط باتجاه رفع المقدمة.",
+  afcs_dn: "غير مذكور في دليل الطيار المختصر؛ افترضنا مثل مفتاح UP لكن باتجاه خفض المقدمة.",
+  gi275: "هذا الجهاز لا يصفه أي من الدليلين (هما أقدم منه). افترضنا جهازاً احتياطياً إلكترونياً يغذّي نفسه، معه بطارية داخلية.",
+  gi275_knob: "غير موثّق في مصادرنا. افترضنا: تدويره يضبط الضغط الجوي بالوحدة المختارة، وضغطه يفتح قائمة صغيرة (وحدة الضغط، الرجوع، شحن البطارية) يتنقّل فيها المقبض وتختار منها ضغطة.",
+  cb_ess_pfd: TWIN_AR("الشاشة الرئيسية PFD", "تنطفئ الشاشة"),
+  cb_avn1_pfd: TWIN_AR("الشاشة الرئيسية PFD", "تنطفئ الشاشة") + " ومراوح تبريدها على هذا القاطع وحده.",
+  cb_ess_adc_ahrs: TWIN_AR("حاسوب بيانات الهواء ووحدة الوضع والاتجاه", "تضيع بياناتهما"),
+  cb_avn1_adc_ahrs: TWIN_AR("حاسوب بيانات الهواء ووحدة الوضع والاتجاه", "تضيع بياناتهما"),
+  cb_ess_nav1_eng: TWIN_AR("وحدة الإلكترونيات الأولى (الملاحة 1 مع مستقبل GPS فيها) ووحدة المحرك والهيكل", "تضيع الملاحة 1 وGPS 1 وبيانات المحرك (وتظهر على عدادات المحرك علامة X حمراء)") + " وخط قياس جهد الناقل E على هذا القاطع وحده.",
+  cb_avn1_nav1_eng: TWIN_AR("وحدة الإلكترونيات الأولى (الملاحة 1 مع مستقبل GPS فيها) ووحدة المحرك والهيكل", "تضيع الملاحة 1 وGPS 1 وبيانات المحرك (وتظهر على عدادات المحرك علامة X حمراء)"),
+  cb_avn2_nav2: "جزئياً: في كل واحدة من وحدتي الإلكترونيات مستقبل GPS (دليل المعلومات)، لكن الدليل لا يقول كيف يختار النظام بينهما. افترضنا أن موقع الـGPS يبقى ما دامت إحدى الوحدتين فيها كهرباء، فسحب هذا القاطع وحده يُضيع الملاحة 2 ولا يُضيع الـGPS.",
+  cb_xfeed_warn: "جزئياً: دليل المعلومات يذكر ما يغذّيه قاطع WARN، لا ما يحدث لكل حمل بدونه. افترضنا عند سحبه: جهد الناقل M يقرأ صفراً (انقطع خط قياسه)، ويتوقف تنبيه PITCH TRIM وبوق فصل الطيار الآلي (الملحق 3)، ويبقى ضوء ELT مطفأً، ويتوقف عدّاد الساعات، ولا يدور المشغّل، ومتحكّم البطارية الاحتياطية، لأنه فقد كهرباءه وإحساسه بالناقل الرئيسي، يوقف الشحن ويوصل البطارية الاحتياطية بالناقل ESS كأن الناقل الرئيسي تعطّل. بوق الانهيار يعمل بضغط الهواء فلا يتغيّر فيه شيء.",
+  cws: "دليل الطيار المختصر يذكر زر CWS فقط في جدول تشغيل موجّه الطيران. مسكه للطيران باليد والطيار الآلي يعمل، والقيم المرجعية الجديدة عند تركه، هما السلوك المعتاد لنظام GFC 700 وليسا مذكورين. ومكانه على مقود الطيار مفترض أيضاً.",
+};
+// a softkey: each group of its unconfirmed labels (SK_GROUPS, the same groups as confirm_why) with the Arabic of that reason. Every
+// reason data/avionics.json gives an unconfirmed label must be here: a new one throws until it is written
+const PRESET_AR = "الدليل يرسم مفتاحين لكميتين جاهزتين (XX GAL) ولا يقول أيهما الأول";
+const REV_AR = "وصف المفاتيح في وضع العرض الاحتياطي (reversion) غير مرسوم في دليل الطيار المختصر";
+const SK_WHY_AR = {
+  "the drawing says where BACK goes from the XPDR row only; from the CODE row we return to the XPDR row": "الرسم يبيّن إلى أين يرجع BACK من صف XPDR فقط؛ من صف CODE جعلناه يرجع إلى صف XPDR",
+  "reversion row not drawn in the CRG (softkey_levels.rules.reversion)": "صف المفاتيح في وضع العرض الاحتياطي (reversion) غير مرسوم في دليل الطيار المختصر",
+  "the CRG does not say where BACK goes from this row; like LEAN we return to the ENGINE row": "الدليل لا يقول إلى أين يرجع BACK من هذا الصف؛ جعلناه يرجع إلى صف ENGINE كما يرجع من صف LEAN",
+  "the CRG does not say where BACK goes from this row; like LEAN we return to the ENGINE row; reversion row not drawn in the CRG (softkey_levels.rules.reversion)": "الدليل لا يقول إلى أين يرجع BACK من هذا الصف؛ جعلناه يرجع إلى صف ENGINE كما يرجع من صف LEAN؛ " + REV_AR,
+  "the CRG draws two preset keys (XX GAL) without saying which is which; we put full usable fuel first": PRESET_AR + "؛ وضعنا الوقود الصالح للاستعمال كاملاً أولاً",
+  "the CRG draws two preset keys (XX GAL) without saying which is which; we put full usable fuel first; reversion row not drawn in the CRG (softkey_levels.rules.reversion)": PRESET_AR + "؛ وضعنا الوقود الصالح للاستعمال كاملاً أولاً؛ " + REV_AR,
+  "second preset key = usable fuel when both tanks are filled to the tabs; order not stated in the CRG": "المفتاح الجاهز الثاني = الوقود الصالح للاستعمال عند ملء الخزانين حتى العلامات (tabs)؛ الترتيب غير مذكور في الدليل",
+  "second preset key = usable fuel when both tanks are filled to the tabs; order not stated in the CRG; reversion row not drawn in the CRG (softkey_levels.rules.reversion)": "المفتاح الجاهز الثاني = الوقود الصالح للاستعمال عند ملء الخزانين حتى العلامات (tabs)؛ الترتيب غير مذكور في الدليل؛ " + REV_AR,
+  "the p149 drawing has 11 boxes in this row; positions 6, 7, 10 and 11 are our reading of where the labels sit": "رسم صفحة 149 من الدليل فيه 11 مربعاً في هذا الصف والمفاتيح 12؛ المواضع 6 و7 و10 و11 قراءتنا لمكان الكلمات",
+  "the p149 drawing has 11 boxes in the checklist row; the position of this label is our reading of it": "رسم صفحة 149 من الدليل فيه 11 مربعاً في صف قوائم الفحص والمفاتيح 12؛ موضع هذه الكلمة قراءتنا للرسم",
+  "page row not drawn in the CRG (softkey_levels.rules.page_rows)": "صف مفاتيح هذه الصفحة غير مرسوم في دليل الطيار المختصر",
+  "the CRG names this key only inside a datalink procedure; we use it to step through the unit list of this page": "الدليل يذكر هذا المفتاح داخل إجراء لربط البيانات فقط؛ جعلناه يتنقّل في قائمة الوحدات في هذه الصفحة",
+  "our trainer has no data card in the bezel slot; the key shows a no-card message (closest logical behaviour)": "مدرّبنا ليس فيه بطاقة بيانات في فتحة الحافة؛ المفتاح يعرض رسالة أن لا بطاقة (أقرب سلوك منطقي)",
+  "the CRG says the rightmost softkey acknowledges the power-up page but not its caption; OK is ours": "الدليل يقول إن أقصى مفتاح على اليمين يؤكد صفحة التشغيل ولا يذكر كلمته؛ كلمة OK من عندنا",
+};
+for (const c of C) {
+  if (c.confirmed !== false) continue;
+  const sk = /^(?:mfd_)?softkey_\d+$/.test(c.id) && SK_GROUPS.get(c.id);
+  const ar = sk ? "ملف data/avionics.json يعلّم كلمات هذا المفتاح التالية غير مؤكدة: " + sk.map(([w, u]) => {
+    if (!SK_WHY_AR[w]) throw new Error(`${c.id}: no Arabic for the softkey reason "${w}" (SK_WHY_AR)`);
+    return `${u.join("، ")}: ${SK_WHY_AR[w]}`;
+  }).join("؛ ") + ". أما بقية كلماته فمذكورة." : WHY_AR[c.id] || WHY_AR[c.id.replace(/^mfd_/, "")];
+  if (!ar) throw new Error(c.id + ": confirmed:false needs an Arabic reason (WHY_AR)");
+  c.confirm_why_ar = ar;
+}
+for (const id of Object.keys(WHY_AR)) { const c = C.find((x) => x.id === id); if (!c || c.confirmed !== false) throw new Error(`WHY_AR ${id}: not a confirmed:false row`); }
 
 // drives: the system value an encoder or a key changes (its own state_key holds its position, its click count or its press count)
 const DRIVES = { nav_outer: "radio.nav_stby", nav_inner: "radio.nav_stby", nav_ff: "radio.nav_active", com_outer: "radio.com_stby", com_inner: "radio.com_stby", com_ff: "radio.com_active",
@@ -391,7 +452,7 @@ for (const c of C) {
   for (const k of ["fn_ar", "fn_en", "src"]) if (typeof c[k] !== "string" || !c[k].trim()) throw new Error(`${c.id}: no ${k}`);
   if (typeof c.confirmed !== "boolean") throw new Error(c.id + ": confirmed must be true or false");
   if (!c.confirmed && !c.confirm_why) throw new Error(c.id + ": confirmed:false needs confirm_why");
-  for (const t of [c.fn_ar, c.fn_en, c.confirm_why || "", c.note_ar || ""]) {
+  for (const t of [c.fn_ar, c.fn_en, c.confirm_why || "", c.confirm_why_ar || "", c.note_ar || ""]) {
     for (const [, id, i] of t.matchAll(tokRe)) { const v = vById.get(id); if (!v) throw new Error(`${c.id}: no data row ${id}`); if (i != null && !(Array.isArray(v.value) && v.value[+i] != null)) throw new Error(`${c.id}: ${id}[${i}]`); }
     if (/simplified|مبسّط|مبسط/i.test(t)) throw new Error(c.id + " still says simplified");
   }
@@ -400,7 +461,7 @@ const numsLeft = C.filter((c) => /(?<![\w.])\d{2,}(?![\w])/.test((c.fn_ar + " " 
 
 const doc = {
   notice: NOTICE,
-  about: "سطر لكل عنصر في قمرة سيسنا 172S (لوحة G1000 بشاشتين): اسمه، نوعه، مواقفه، مفتاح حالته في sim/systems.js (المفاتيح fms./pfd./mfd./xpdr./radio./audio./ap. وnav.baro وnav.crs وdisp.backup تمر إلى sim/avionics.js)، شكل رسمه ثلاثي الأبعاد، وضع الكاميرا الذي يُرى منه، والنقطة المقابلة في content/c172/cockpit.json (hotspot). الإحداثيات at = [x المنتصف، y المنتصف، العرض، الارتفاع] بوحدات لوحة القمرة المسطّحة (1600×900، site/v2/cockpit/embed.js) فيبقى الترتيب والشكل كما هما. fn_ar/fn_en = وظيفته الحقيقية بكلماتنا، src = مصدرها، confirmed:false = المصدر لا يذكرها فطُبّقت أقرب وظيفة منطقية (confirm_why). الأرقام داخل النص رموز {{v:id}} من data/c172s-training-values.json، تُعرض «القيمة الوحدة» (والقيمة وحدها إذا ذكر النص الوحدة بعدها أو تبعها رمز آخر بـ«و»). unit = الجهاز الذي يجب أن تصله الكهرباء ليعمل العنصر، twin = نظيره في الحافة الأخرى، loads = ما يغذيه القاطع. added = لم يكن مرسوماً وأُضيف في مكانه المنطقي، note_ar = ملاحظة قصيرة تحت الوظيفة، drives = ما يحرّكه في المحاكاة، momentary_to = الموقف الذي يرجع إليه بنابض، legacy = قيمة محفوظة قديمة وما تصير إليه عند التحميل، auto_at = موقف المقبض الذي يعني «تلقائي». cb_rows = صفوف القواطع حسب الناقل (للرسم). الملف يكتبه tools/flight/mk_controls.mjs: لا يُعدَّل باليد",
+  about: "سطر لكل عنصر في قمرة سيسنا 172S (لوحة G1000 بشاشتين): اسمه، نوعه، مواقفه، مفتاح حالته في sim/systems.js (المفاتيح fms./pfd./mfd./xpdr./radio./audio./ap. وnav.baro وnav.crs وdisp.backup تمر إلى sim/avionics.js)، شكل رسمه ثلاثي الأبعاد، وضع الكاميرا الذي يُرى منه، والنقطة المقابلة في content/c172/cockpit.json (hotspot). الإحداثيات at = [x المنتصف، y المنتصف، العرض، الارتفاع] بوحدات لوحة القمرة المسطّحة (1600×900، site/v2/cockpit/embed.js) فيبقى الترتيب والشكل كما هما. fn_ar/fn_en = وظيفته الحقيقية بكلماتنا، src = مصدرها، confirmed:false = المصدر لا يذكرها فطُبّقت أقرب وظيفة منطقية (confirm_why، وconfirm_why_ar بالعربي). الأرقام داخل النص رموز {{v:id}} من data/c172s-training-values.json، تُعرض «القيمة الوحدة» (والقيمة وحدها إذا ذكر النص الوحدة بعدها أو تبعها رمز آخر بـ«و»). unit = الجهاز الذي يجب أن تصله الكهرباء ليعمل العنصر، twin = نظيره في الحافة الأخرى، loads = ما يغذيه القاطع. added = لم يكن مرسوماً وأُضيف في مكانه المنطقي، note_ar = ملاحظة قصيرة تحت الوظيفة، drives = ما يحرّكه في المحاكاة، momentary_to = الموقف الذي يرجع إليه بنابض، legacy = قيمة محفوظة قديمة وما تصير إليه عند التحميل، auto_at = موقف المقبض الذي يعني «تلقائي». cb_rows = صفوف القواطع حسب الناقل (للرسم). الملف يكتبه tools/flight/mk_controls.mjs: لا يُعدَّل باليد",
   types: TYPES,
   cameras: CAMERAS,
   groups: GROUPS,

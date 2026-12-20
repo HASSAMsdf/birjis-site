@@ -65,7 +65,9 @@ sys.release(key)
 sys.turn(key, clicks)   // an encoder (positions.encoder): its click count += clicks; the driven value changes (see `drives`).
 sys.move(key, [dx, dy]) // the pan of a joystick (positions.stick), for the avionics (step B2); throws on any other control
 sys.av            // the one createAvionics of sim/avionics.js (null without opts.avionics)
-sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, oat_c, onGround, alt_ft, gearLoad, ... } (Phase 4 adds more)
+sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, oat_c, onGround, alt_ft, gearLoad, ... } (Phase 4 adds more;
+                  // it must add impact_g, the longitudinal deceleration in g of a crash or hard landing: the ELT's AUTO reads
+                  // it, and nothing in the page gives it today, so AUTO starts only in the Node tests and check (review B6-B R6))
 sys.out           // read-only results, recomputed by step():
   elec: { mainV, essV, avn1V, avn2V, battA, stbyA, altA, loadA, battSoc, stbySoc, altOnline, stbyFeeding, testLamp }
   pwr:  { pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps,   // each avionics unit (step B2, below)
@@ -285,7 +287,7 @@ wind_dir, wind_kt, g_load, traffic:[{x_m, z_m, alt_ft, trk_deg, gs_kt}] }` (park
 altUnit, baroUnit, stdBaro, cdi, obs, minimums, timer, refs:{vr,vx,vy,glide: {kt, on}}, alerts:{list, ack, softkeyLabel}, markers },
 mfd: { softkeys, page:{group, name}, map:{range_nm, pan, dcltr, topo, terrain, traffic, profile, orient}, engine:{page, cylSel, assist,
 galRem, galUsed}, fpl, proc, nrst, dto, chklist, menu }, radio: { com1, com2, nav1, nav2, tune:{com, nav}, rx, tx }, audio: { mic,
-monitor:{com1, com2, nav1, nav2, dme, mkr}, spkr, pa, iso, play, ident:{nav1, nav2, dme} }, xpdr: { mode, code, entry, ident_s, reply },
+monitor:{com1, com2, nav1, nav2, dme, mkr}, spkr, pa, iso, play, ident:{nav1, nav2, dme} }, xpdr: { mode, code, prev (the code VFR keeps for its next press, B6-B R13), entry, ident_s, reply },
 nav: { gps:{...}, nav1:{...}, nav2:{...}, dme:{...}, cdi:{source, dev_dots, toFrom, crs, gs_dots?} }, ap: { on, fd, lat:{active, armed},
 vert:{active, armed}, hdg_bug, alt_sel, vs_ref, flc_ref, pitch_ref, cmd_pitch_deg, cmd_roll_deg, alert }, sounds: [one-shot events for
 the Phase 5 audio: morse idents, marker tones, AP disconnect, minimums, timer, ELT on 121.5] }`.
@@ -670,3 +672,101 @@ cursor box is checked around the selected item and no other, following the curso
 `tests/sim/avionics-gdu.test.mjs` (chk:check, the lit rule); `tests/flight_cockpit_test.js` (a visitor: CHKLIST dim, NO CHECKLIST FILE,
 the card's note; a stub subscriber: CHKLIST opens the page, ENT checks, a list is finished and the next opens); `test:security` (the
 new field names in the tripwire, sentence probes of the lists in every published file).
+
+## Step B6, every control (track cessna-flight-ui, decisions ق67–ق72)
+Proof that each of the 173 rows of `data/cockpit-controls.json` does its real job, in the cockpit and in the air, the five
+modes on the new data, and the owner's table. The MFD checklist page (`goto:CHKLIST`, `chk:*`) is the other track's (step
+B6-A): the judge accepts it today without an effect and says so; it is judged for real once that page works.
+
+### New outputs of `sim/systems.js`
+- `out.ctl = { elevator, aileron, rudder, brake_l, brake_r, park, steer_deg }` (ق67): the commands the flight model reads.
+  Elevator and aileron from `ctl.yoke` (+ pull, + right), rudder and the toe brakes (0..1) from `ctl.pedals`, `ctl.park`
+  SET holds both brakes (IM 7-43). `steer_deg` on the ground: pedal arc up to `gear.steer_pedal_deg`, with one brake up to
+  `gear.steer_brake_max_deg` (IM 7-20); 0 off the ground. Test: `tests/sim/flight_controls.test.mjs`.
+- `out.elt = { transmitting, triggered }` (ق68): AUTO starts transmitting when `env.impact_g` (from the flight model,
+  read only on a real step, dt > 0) reaches `elt.auto_g` (a game value, TODO-VERIFY) and keeps it; ON transmits; RESET
+  stops it and re-arms AUTO. The switch lamp and the 121.5 transmission follow `transmitting`. State is saved.
+  No producer of `env.impact_g` exists yet (Phase 4 must add it); the controls check gives it as the step's own env, so
+  the judge reads it in `B.env` and fails an AUTO that an impact at `elt.auto_g` did not start (review B6-B R6).
+- `out.fuel.supply`: fuel can reach the engine now (shutoff valve ON and the selected tank holds usable fuel), so the
+  valve's effect shows at once while the engine still runs on the fuel in the lines.
+
+### `tools/flight/controls_expect.mjs` (the judge, ق69)
+- `snap(sys, env)` → `{ sw, held, env, out }`, plain JSON (`out` without `events` / `sounds`); `SNAP_SRC` is its source
+  for `page.evaluate`.
+- `judge(row, A, B, ctx)` → `{ ok, effect, how }`. The operation is read from the row's own key between the two snaps
+  (press count, `.push` count, encoder clicks, a new position, a value, axes, a release). `ok`: what the function says
+  happened given state A (the right key, the right `out` / `out.av` field, the bus or breaker consequence recomputed from
+  the breakers and live buses). `effect`: something the crew sees or hears changed; false only where the real unit does
+  nothing in that state (blank softkey, CRS on GPS without OBS, PLAY with nothing recorded, BC on a VOR, FLC reference at
+  its limit, an A/P DISC tap with the AP off), with the reason in `how`.
+- `ctx = loadCtx()` of `controls_check.mjs`: `{ P, C, AV, W, rows, ENVS, lightLevels, indicatedAirspeed }`.
+- Tightened by the review of B6-B: the mixture must move the fuel flow its way (R1); the MFD page keys are judged on their
+  own field of `out.av.mfd.page` (R2); a short MFD CLR closes what is open, only a press held `av.clr_hold_s` is the
+  default-page hold (R3); UP/DN may leave a reference unchanged only at its limit (`afcs.pitch_limits_deg`,
+  `sys.ap_vs_max_fpm`, `afcs.flc_range_kt`) (R4); DFLTS must bring back every setting of the default set (R5); the ELT in
+  AUTO against `B.env.impact_g` and `elt.auto_g` (R6); MKR/MUTE over a marker mutes that tone and keeps MKR selected (R7);
+  the fuel shutoff against the tank the selector takes (R8); STD BARO on `av.std_baro_inhg` read from `out.av.nav`, VFR on
+  `av.vfr_code` and back to `out.av.xpdr.prev` (R13). More no-effect cases with their reason: UP/DN at the limit, DFLTS on
+  the defaults, VFR on the VFR code with no code before it, AUTO after a jolt below the switch, shutoff ON with the selected
+  tank empty.
+- Rules still loose (review B6-B R11; TODO-VERIFY): "something in the unit's signature changed" is all that is checked for
+  the FMS ENT key (outside the direct-to "not found" case), the FMS knobs turned inside a window, cursor or menu (not that
+  the selection moved by the clicks), the MFD FMS push (cursor on or off), the PFD CLR outside a window, menu or cursor, a
+  softkey `toggle:*` without a field of its own, a key pressed with the page menu open, and any FMS key without a rule;
+  `goto:CHKLIST` / `chk:*` pass without an effect until the B6-A checklist page is merged.
+
+### `tools/flight/controls_check.mjs` (ق69)
+- `ENVS.cockpit` (parked at the home airport) and `ENVS.air` (3000 ft, 110 kt, level). Each row runs its scenarios
+  (every position, both directions, every softkey row where the key has a label, the setups a function needs) in both
+  states and in each variant the row exists in; `SETTLE[id]` is the sim time a consequence needs (engine, flaps, tanks).
+  A scenario may carry `env` (merged into the state's env for its setup, every step and every snap, e.g. over the outer
+  marker), `states` (only in those states); a step may carry `env` (its run and its B snap, e.g. an impact for the ELT),
+  so the judge reads in `B.env` what the systems were given (review B6-B R6, R7).
+- Writes `docs/controls-check.json`: per id `{ variants, operable, why?, cockpit: { ok, how }, air: { ok, how } }`,
+  sorted, no time. `--check` fails on a row not ok or a stale file. `checkRow`, `checkAll`, `render` are exported.
+- A row is ok in a state when every judged step is ok and at least one changed what the crew sees or hears. The 10
+  display rows (compass, AoA lights, PFD, MFD, engine strip, the three 2017-2022 standby dials, GI 275 screen, hour meter)
+  are not controls: `operable: false` with `why`, and ok when they show their reading.
+
+### `data/cockpit-controls.json`: `confirm_why_ar` (ق70)
+Every `confirmed:false` row has `confirm_why_ar`, the reason in plain Arabic (`mk_controls.mjs` `WHY_AR`; an MFD twin
+takes its PFD twin's; a softkey's is built from the same groups as its English `confirm_why`: each group of unconfirmed
+labels with the Arabic of its own `why` from `data/avionics.json`, through `SK_WHY_AR`, which throws on a reason not written
+there yet; merge of B6-A and B6-B). A confirmed row has none. The generator refuses a `confirmed:false` row without it.
+
+### `tools/flight/controls_table.mjs` → `docs/cockpit-controls-table.md` (ق70)
+`buildTable()` → `{ text, counts }`; `--check` fails on a stale file. Counts at the top (total, operable, works in the
+cockpit, works in the air logic, needs confirmation, plus the partly assumed rows), then one table per panel area
+(`AREAS`: a data group, or the rows of a camera with no group), then «أزرار تحتاج تأكيد». The function is `fn_ar` through
+`ui.js` `factTxt` (the card's text), Latin runs go inside `<bdi>` (`bdiLatin`), the source through `sourceAr` (document and
+printed page, the PDF page left out, the notes in Arabic). The air column says «نعم (منطق الأنظمة بالجو)» until the
+flight page exists; a line at the top says it is confirmed again after the flight phases.
+
+### Modes (`site/v2/flight/modes.js`, ق72)
+Pure, exported, tested in Node on the real systems (`tests/sim/modes.test.mjs`):
+- `failList(variant)`: `alt_static`, `vac` (2017-2022 only), `backup`. `failIsOn(sys, f)`, `failToggle(sys, f)`: the
+  ALT STATIC AIR row itself (`air.alt_static`), `sys.fail("vacuum")`, the DISPLAY BACKUP row (`disp.backup`, real
+  reversion: `out.disp.reversion`, both units show `pfd_eis`). `FAIL_AR` the button names.
+- `failHints(sys, variant)`, `simHints(sys, variant, P)`: the hint lines when an effect cannot show (vacuum with the engine
+  stopped; DISPLAY BACKUP or the sliders with both screens dark). In 2017-2022 the hint names the standby airspeed and
+  altimeter as working without power, and the standby attitude indicator as turning on the engine's vacuum: below
+  `sys.gyro_flag_vac_inhg` it says the GYRO flag shows until the engine runs (review B6-B R9).
+- `simViewOf(S, out, P, source)`: what the displays draw in the simulation and failures modes (`state().mode.simView`).
+DOM: entering «أين الجهاز؟» closes an open sheet and card (answers come from a hit button or a group's chooser only);
+`setVariant` to the other panel starts the checklist again. A failure key that is on carries `aria-pressed="true"` and
+the accent colour (`.fl-modebox [data-f][aria-pressed="true"]` in the modes CSS).
+
+### Browser test (`tests/flight_cockpit_test.js`, ق71 and ق72)
+- Every activation of every operable element, hold, long press, the MET from the combined control and every knob push
+  starts from the "running" state made in Node (`sys.serialize()` → `__flight.sys.restore`) and is judged by `judge`
+  from snaps taken in the page (`SNAP_SRC`) before, while held and after. A note line lists the taps that do nothing in
+  that state, as the real unit, with the reason.
+- A block «the five modes on the new data» (1280x800, a stubbed subscriber, both variants): the quiz pool's hotspots all
+  have a right answer with a hit button, ten answers by real taps (own button, or group button + chooser), the badge, a
+  group button gives the chooser (never tiles); the checklist with the real steps' hotspot ids (read from the paid file,
+  the texts replaced by placeholders): each step's elements lit and present in 3D, operating one ticks it, a variant
+  switch starts the list again; the simulation sliders reach the view and the PFD, MFD and standby are redrawn, the hint
+  with both screens dark; the failures: DISPLAY BACKUP reversion, ALT STATIC moving the airspeed, the hints, the vacuum
+  failure (2017-2022) flagging the standby gyro.
+- `FLIGHT_SIZES=1280x800[,390x844]` runs the per-size part at those sizes only.

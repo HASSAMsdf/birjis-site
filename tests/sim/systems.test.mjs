@@ -1087,3 +1087,57 @@ test("the AVIONICS buses' currents: the sum of the units each one feeds, a pulle
   sys.set("elec.alt", "OFF"); sys.set("elec.bat", "OFF"); run(sys, 0.2);
   assert.equal(e().avn1A + e().avn2A, 0);
 });
+
+test("ELT (IM 7-71, decision 68): ON transmits; AUTO starts on an impact of elt.auto_g and keeps transmitting; RESET stops and re-arms", () => {
+  const s = make({ start: "running" });
+  run(s, 0.5);
+  const g = P.v("elt.auto_g");
+  assert.equal(s.sw["elt.mode"], "AUTO");
+  assert.deepEqual(s.out.elt, { transmitting: false, triggered: false });
+  assert.ok(!s.out.lamps.elt);
+  run(s, 0.2, { ...ENV, impact_g: g * 0.9 });
+  assert.equal(s.out.elt.transmitting, false, "below the impact switch: nothing");
+  s.drainEvents();
+  run(s, 0.1, { ...ENV, impact_g: g });
+  assert.equal(s.out.elt.transmitting, true, "the impact switch starts it");
+  assert.ok(s.drainEvents().some((e) => e.kind === "elt" && e.on));
+  run(s, 1);
+  assert.equal(s.out.elt.transmitting, true, "it keeps transmitting after the impact");
+  assert.equal(s.out.lamps.elt, true, "the switch lamp shows it");
+  s.set("elt", "RESET");
+  assert.deepEqual(s.out.elt, { transmitting: false, triggered: false }, "RESET stops it at once");
+  assert.ok(!s.out.lamps.elt);
+  s.release("elt");
+  assert.equal(s.sw["elt.mode"], "AUTO", "RESET springs back to AUTO (armed again)");
+  run(s, 0.1, { ...ENV, impact_g: g + 1 });
+  assert.equal(s.out.elt.transmitting, true, "armed again: a new impact starts it");
+  run(s, 0.1);
+  s.set("elt", "ON");
+  assert.equal(s.out.elt.transmitting, true);
+  s.set("elt", "RESET"); s.release("elt");
+  assert.equal(s.out.elt.transmitting, false);
+  s.set("elt", "ON");
+  assert.equal(s.out.elt.transmitting, true, "ON transmits without any impact");
+  const t = make({ start: "running" });
+  t.restore(s.serialize());
+  assert.deepEqual(t.out.elt, s.out.elt);
+});
+
+test("out.fuel.supply: the shutoff valve and the selected tank decide at once whether fuel can reach the engine (B6)", () => {
+  const s = make({ start: "running" });
+  s.step(0.1, ENV);
+  assert.equal(s.out.fuel.supply, true);
+  s.set("fuel_shutoff", "OFF");
+  assert.equal(s.out.fuel.supply, false, "valve OFF: no supply, shown at once");
+  assert.equal(s.out.eng.running, true, "the engine still runs on the fuel in the lines");
+  s.set("fuel_shutoff", "ON");
+  assert.equal(s.out.fuel.supply, true);
+  const unusable = (s.out.fuel.l_gal - s.out.fuel.l_usable_gal);
+  const e = make({ start: "running", fuel_gal: [unusable, 20] });
+  e.step(0.1, ENV);
+  assert.equal(e.out.fuel.supply, true, "BOTH: the right tank feeds");
+  e.set("fuel_selector", "LEFT");
+  assert.equal(e.out.fuel.supply, false, "LEFT with only unusable fuel in it: no supply");
+  e.set("fuel_selector", "RIGHT");
+  assert.equal(e.out.fuel.supply, true);
+});

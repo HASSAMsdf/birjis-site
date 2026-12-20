@@ -1,0 +1,2604 @@
+{
+ "about": "Every cockpit control operated through sim/systems.js and judged against its function (tools/flight/controls_check.mjs, decision ق69). cockpit = on the ramp, power on, engine running; air = in cruise at 3000 ft, engine running, avionics on. Both panel variants where the row exists. Generated: do not edit.",
+ "controls": {
+  "afcs_alt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALT key: holds 600 ft (the altitude when pressed); ALT key again: back to pitch hold"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALT key: holds 3000 ft (the altitude when pressed); ALT key again: back to pitch hold"
+   }
+  },
+  "afcs_ap": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AP key: autopilot engaged in ROL/PIT; AP key: autopilot disconnected (tone)"
+   },
+   "air": {
+    "ok": true,
+    "how": "AP key: autopilot engaged in ROL/PIT; AP key: autopilot disconnected (tone)"
+   }
+  },
+  "afcs_apr": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "APR key on LOC1: LOC armed, GS armed; APR key again: mode cancelled; APR key on VOR2: VAPP armed"
+   },
+   "air": {
+    "ok": true,
+    "how": "APR key on LOC1: LOC captured; APR key again: mode cancelled; APR key on VOR2: VAPP armed"
+   }
+  },
+  "afcs_bc": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "BC key on LOC1: BC armed; BC key again: mode cancelled"
+   },
+   "air": {
+    "ok": true,
+    "how": "BC key on LOC1: BC captured; BC key again: mode cancelled"
+   }
+  },
+  "afcs_dn": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "DN in PIT: pitch_ref 0 -> -0.5; DN in PIT: pitch_ref -0.5 -> -1; DN in VS: vs_ref 0 -> -100; DN in VS: vs_ref -100 -> -200"
+   },
+   "air": {
+    "ok": true,
+    "how": "DN in PIT: pitch_ref 2 -> 1.5; DN in PIT: pitch_ref 1.5 -> 1; DN in VS: vs_ref 0 -> -100; DN in VS: vs_ref -100 -> -200"
+   }
+  },
+  "afcs_fd": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "FD key: flight director on in ROL/PIT; FD key: flight director off"
+   },
+   "air": {
+    "ok": true,
+    "how": "FD key: flight director on in ROL/PIT; FD key: flight director off"
+   }
+  },
+  "afcs_flc": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "FLC key: holds 60 kt (the airspeed when pressed); FLC key again: back to pitch hold"
+   },
+   "air": {
+    "ok": true,
+    "how": "FLC key: holds 105 kt (the airspeed when pressed); FLC key again: back to pitch hold"
+   }
+  },
+  "afcs_hdg_mode": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "HDG key: heading mode on the bug (360); HDG key again: back to roll hold"
+   },
+   "air": {
+    "ok": true,
+    "how": "HDG key: heading mode on the bug (360); HDG key again: back to roll hold"
+   }
+  },
+  "afcs_nav": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV key on VOR2: VOR armed; NAV key again: mode cancelled; NAV key on LOC1: LOC armed"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV key on VOR2: VOR armed; NAV key again: mode cancelled; NAV key on LOC1: LOC captured"
+   }
+  },
+  "afcs_up": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "UP in PIT: pitch_ref 0 -> 0.5; UP in PIT: pitch_ref 0.5 -> 1; UP in VS: vs_ref 0 -> 100; UP in VS: vs_ref 100 -> 200"
+   },
+   "air": {
+    "ok": true,
+    "how": "UP in PIT: pitch_ref 2 -> 2.5; UP in PIT: pitch_ref 2.5 -> 3; UP in VS: vs_ref 0 -> 100; UP in VS: vs_ref 100 -> 200"
+   }
+  },
+  "afcs_vnv": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "VNV key: vertical path VPTH armed; VNV key again: vertical path off"
+   },
+   "air": {
+    "ok": true,
+    "how": "VNV key: vertical path VPTH armed; VNV key again: vertical path off"
+   }
+  },
+  "afcs_vs": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "VS key: holds 0 fpm (the rate when pressed); VS key again: back to pitch hold"
+   },
+   "air": {
+    "ok": true,
+    "how": "VS key: holds 0 fpm (the rate when pressed); VS key again: back to pitch hold"
+   }
+  },
+  "alt_sel": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALT SEL inner: 0 -> 200 ft; ALT SEL inner: 200 -> 0 ft"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALT SEL inner: 0 -> 200 ft; ALT SEL inner: 200 -> 0 ft"
+   }
+  },
+  "alt_sel_outer": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALT SEL outer: 0 -> 2000 ft; ALT SEL outer: 2000 -> 0 ft"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALT SEL outer: 0 -> 2000 ft; ALT SEL outer: 2000 -> 0 ft"
+   }
+  },
+  "alt_static": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "alternate static ON: instruments on cabin static; alternate static OFF: instruments on outside static"
+   },
+   "air": {
+    "ok": true,
+    "how": "alternate static ON: instruments on cabin static, airspeed reads 108.18 -> 110.18 kt; alternate static OFF: instruments on outside static, airspeed reads 110.18 -> 108.18 kt"
+   }
+  },
+  "aoa": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": false,
+   "why": "the AoA indicator: lights that are read, not operated",
+   "cockpit": {
+    "ok": true,
+    "how": "lights from the flight model's angle of attack (main bus)"
+   },
+   "air": {
+    "ok": true,
+    "how": "lights from the flight model's angle of attack (main bus)"
+   }
+  },
+  "ap_disc": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AP DISC: autopilot disconnected (tone); AP DISC released: trim interrupt ends; AP DISC held: trim interrupt (manual electric trim and AP blocked)"
+   },
+   "air": {
+    "ok": true,
+    "how": "AP DISC: autopilot disconnected (tone); AP DISC released: trim interrupt ends; AP DISC held: trim interrupt (manual electric trim and AP blocked)"
+   }
+  },
+  "aud_com1": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MIC COM2 -> COM1 (transmits and is heard on COM1)"
+   },
+   "air": {
+    "ok": true,
+    "how": "MIC COM2 -> COM1 (transmits and is heard on COM1)"
+   }
+  },
+  "aud_com1_rx": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 key on: COM1 heard; COM1 key off: COM1 still heard (it is the MIC radio)"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 key on: COM1 heard; COM1 key off: COM1 still heard (it is the MIC radio)"
+   }
+  },
+  "aud_com2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MIC COM1 -> COM2 (transmits and is heard on COM2)"
+   },
+   "air": {
+    "ok": true,
+    "how": "MIC COM1 -> COM2 (transmits and is heard on COM2)"
+   }
+  },
+  "aud_com2_rx": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM2 key on: COM2 heard; COM2 key off: COM2 not heard"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM2 key on: COM2 heard; COM2 key off: COM2 not heard"
+   }
+  },
+  "aud_coplt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COPLT key on: isolation COPILOT; COPLT key off: isolation ALL"
+   },
+   "air": {
+    "ok": true,
+    "how": "COPLT key on: isolation COPILOT; COPLT key off: isolation ALL"
+   }
+  },
+  "aud_dme": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "DME key on: DME audio heard; DME key off: DME audio off"
+   },
+   "air": {
+    "ok": true,
+    "how": "DME key on: DME audio heard; DME key off: DME audio off"
+   }
+  },
+  "aud_mkr": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MKR key on: marker audio on; MKR key off: marker audio off; MKR/MUTE during playback: playback stops (CRG p17)"
+   },
+   "air": {
+    "ok": true,
+    "how": "MKR key on: marker audio on; MKR key off: marker audio off; MKR/MUTE during playback: playback stops (CRG p17); MKR/MUTE: the outer marker tone muted, MKR stays selected (CRG p17)"
+   }
+  },
+  "aud_nav1": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV1 key on: NAV1 audio heard; NAV1 key off: NAV1 audio off"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV1 key on: NAV1 audio heard; NAV1 key off: NAV1 audio off"
+   }
+  },
+  "aud_nav2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV2 key on: NAV2 audio heard; NAV2 key off: NAV2 audio off"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV2 key on: NAV2 audio heard; NAV2 key off: NAV2 audio off"
+   }
+  },
+  "aud_pa": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PA key on: passenger address (COM MIC off); PA key off: passenger address off (MIC COM1)"
+   },
+   "air": {
+    "ok": true,
+    "how": "PA key on: passenger address (COM MIC off); PA key off: passenger address off (MIC COM1)"
+   }
+  },
+  "aud_pilot": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PILOT key on: isolation PILOT; PILOT key off: isolation ALL"
+   },
+   "air": {
+    "ok": true,
+    "how": "PILOT key on: isolation PILOT; PILOT key off: isolation ALL"
+   }
+  },
+  "aud_play": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PLAY: block 1 of 1 played; PLAY again on the oldest block: playback stops; PLAY: block 1 of 2 played; PLAY again: the block before (2 of 2)"
+   },
+   "air": {
+    "ok": true,
+    "how": "PLAY: block 1 of 1 played; PLAY again on the oldest block: playback stops; PLAY: block 1 of 2 played; PLAY again: the block before (2 of 2)"
+   }
+  },
+  "aud_spkr": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "SPKR key on: cabin speaker on; SPKR key off: cabin speaker off"
+   },
+   "air": {
+    "ok": true,
+    "how": "SPKR key on: cabin speaker on; SPKR key off: cabin speaker off"
+   }
+  },
+  "aux_jack": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "music plays; music stopped (unplugged)"
+   },
+   "air": {
+    "ok": true,
+    "how": "music plays; music stopped (unplugged)"
+   }
+  },
+  "avn_bus1": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AVN BUS 1 OFF: dme lose power; AVN BUS 1 ON: dme powered"
+   },
+   "air": {
+    "ok": true,
+    "how": "AVN BUS 1 OFF: dme lose power; AVN BUS 1 ON: dme powered"
+   }
+  },
+  "avn_bus2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AVN BUS 2 OFF: mfd, xpdr, com2, audio, ap lose power; AVN BUS 2 ON: mfd, xpdr, com2, audio, ap powered"
+   },
+   "air": {
+    "ok": true,
+    "how": "AVN BUS 2 OFF: mfd, xpdr, com2, audio, ap lose power; AVN BUS 2 ON: mfd, xpdr, com2, audio, ap powered"
+   }
+  },
+  "baro": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "BARO: 29.92IN -> 29.94IN; BARO: 29.94IN -> 29.91IN"
+   },
+   "air": {
+    "ok": true,
+    "how": "BARO: 29.92IN -> 29.94IN; BARO: 29.94IN -> 29.91IN"
+   }
+  },
+  "beacon": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "beacon off, bus load 14.70 -> 13.20 A; beacon on, bus load 13.20 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "beacon off, bus load 17.20 -> 15.70 A; beacon on, bus load 15.70 -> 17.20 A"
+   }
+  },
+  "cabin_air": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "fresh air pulled: cabin air target 39.00 -> 31.50 °C; fresh air pushed: cabin air target 31.50 -> 36.00 °C"
+   },
+   "air": {
+    "ok": true,
+    "how": "fresh air pulled: cabin air target 35.00 -> 27.50 °C; fresh air pushed: cabin air target 27.50 -> 32.00 °C"
+   }
+  },
+  "cabin_heat": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "cabin heat pulled: cabin air target 14.00 -> 26.50 °C; cabin heat pushed: cabin air target 26.50 -> 19.00 °C"
+   },
+   "air": {
+    "ok": true,
+    "how": "cabin heat pulled: cabin air target 10.00 -> 22.50 °C; cabin heat pushed: cabin air target 22.50 -> 15.00 °C"
+   }
+  },
+  "cb_alt_field": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALT FIELD OUT: alt_field lost (crew sees it); ALT FIELD IN: alt_field fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALT FIELD OUT: alt_field lost (crew sees it); ALT FIELD IN: alt_field fed again"
+   }
+  },
+  "cb_avn1_adc_ahrs": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ADC AHRS OUT: adc lost (crew sees it), ahrs lost (crew sees it); ADC AHRS IN: adc fed again, ahrs fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "ADC AHRS OUT: adc lost (crew sees it), ahrs lost (crew sees it); ADC AHRS IN: adc fed again, ahrs fed again"
+   }
+  },
+  "cb_avn1_adf_dme": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ADF DME OUT: dme lost (crew sees it); ADF DME IN: dme fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "ADF DME OUT: dme lost (crew sees it); ADF DME IN: dme fed again"
+   }
+  },
+  "cb_avn1_nav1_eng": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV 1 ENG OUT: nav1 lost (crew sees it), gps lost (crew sees it), eng lost (crew sees it); NAV 1 ENG IN: nav1 fed again, gps fed again, eng fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV 1 ENG OUT: nav1 lost (crew sees it), gps lost (crew sees it), eng lost (crew sees it); NAV 1 ENG IN: nav1 fed again, gps fed again, eng fed again"
+   }
+  },
+  "cb_avn1_pfd": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD OUT: pfd kept by its other breaker, pfd_fans lost; PFD IN: pfd_fans fed again; PFD OUT: pfd lost (crew sees it), pfd_fans lost; PFD IN: pfd fed again, pfd_fans fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD OUT: pfd kept by its other breaker, pfd_fans lost; PFD IN: pfd_fans fed again; PFD OUT: pfd lost (crew sees it), pfd_fans lost; PFD IN: pfd fed again, pfd_fans fed again"
+   }
+  },
+  "cb_avn2_audio": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AUDIO OUT: audio lost (crew sees it); AUDIO IN: audio fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "AUDIO OUT: audio lost (crew sees it); AUDIO IN: audio fed again"
+   }
+  },
+  "cb_avn2_autopilot": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AUTO PILOT OUT: ap lost (crew sees it), trim lost; AUTO PILOT IN: ap fed again, trim fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "AUTO PILOT OUT: ap lost (crew sees it), trim lost; AUTO PILOT IN: ap fed again, trim fed again"
+   }
+  },
+  "cb_avn2_comm2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COMM 2 OUT: com2 lost (crew sees it); COMM 2 IN: com2 fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "COMM 2 OUT: com2 lost (crew sees it); COMM 2 IN: com2 fed again"
+   }
+  },
+  "cb_avn2_mfd": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD OUT: mfd lost (crew sees it); MFD IN: mfd fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD OUT: mfd lost (crew sees it); MFD IN: mfd fed again"
+   }
+  },
+  "cb_avn2_nav2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV 2 OUT: nav2 lost (crew sees it), gps kept by its other breaker; NAV 2 IN: nav2 fed again; NAV 2 OUT: nav2 lost (crew sees it), gps lost (crew sees it); NAV 2 IN: nav2 fed again, gps fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV 2 OUT: nav2 lost (crew sees it), gps kept by its other breaker; NAV 2 IN: nav2 fed again; NAV 2 OUT: nav2 lost (crew sees it), gps lost (crew sees it); NAV 2 IN: nav2 fed again, gps fed again"
+   }
+  },
+  "cb_avn2_xpndr": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "XPNDR OUT: xpdr lost (crew sees it); XPNDR IN: xpdr fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "XPNDR OUT: xpdr lost (crew sees it); XPNDR IN: xpdr fed again"
+   }
+  },
+  "cb_bus1_avn1": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AVN 1 OUT: avn1 lost (crew sees it); AVN 1 IN: avn1 fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "AVN 1 OUT: avn1 lost (crew sees it); AVN 1 IN: avn1 fed again"
+   }
+  },
+  "cb_bus1_bcn_lt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "BCN LT OUT: beacon lost (crew sees it); BCN LT IN: beacon fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "BCN LT OUT: beacon lost (crew sees it); BCN LT IN: beacon fed again"
+   }
+  },
+  "cb_bus1_cabin_lts_pwr": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "CABIN LTS/PWR OUT: cabin_lts lost, outlet lost; CABIN LTS/PWR IN: cabin_lts fed again, outlet fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "CABIN LTS/PWR OUT: cabin_lts lost, outlet lost; CABIN LTS/PWR IN: cabin_lts fed again, outlet fed again"
+   }
+  },
+  "cb_bus1_flaps": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "FLAPS OUT: flaps lost (crew sees it); FLAPS IN: flaps fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "FLAPS OUT: flaps lost (crew sees it); FLAPS IN: flaps fed again"
+   }
+  },
+  "cb_bus1_fuel_pump": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "FUEL PUMP OUT: fuel_pump lost (crew sees it); FUEL PUMP IN: fuel_pump fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "FUEL PUMP OUT: fuel_pump lost (crew sees it); FUEL PUMP IN: fuel_pump fed again"
+   }
+  },
+  "cb_bus1_land_lt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "LAND LT OUT: land lost (crew sees it); LAND LT IN: land fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "LAND LT OUT: land lost (crew sees it); LAND LT IN: land fed again"
+   }
+  },
+  "cb_bus2_avn2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "AVN 2 OUT: avn2 lost (crew sees it); AVN 2 IN: avn2 fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "AVN 2 OUT: avn2 lost (crew sees it); AVN 2 IN: avn2 fed again"
+   }
+  },
+  "cb_bus2_nav_lts": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV LTS OUT: nav_lts lost (crew sees it), map_lts lost (crew sees it); NAV LTS IN: nav_lts fed again, map_lts fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV LTS OUT: nav_lts lost (crew sees it), map_lts lost (crew sees it); NAV LTS IN: nav_lts fed again, map_lts fed again"
+   }
+  },
+  "cb_bus2_panel_lts": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PANEL LTS OUT: panel_lts lost (crew sees it); PANEL LTS IN: panel_lts fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "PANEL LTS OUT: panel_lts lost (crew sees it); PANEL LTS IN: panel_lts fed again"
+   }
+  },
+  "cb_bus2_pitot_heat": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PITOT HEAT OUT: pitot_heat lost (crew sees it); PITOT HEAT IN: pitot_heat fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "PITOT HEAT OUT: pitot_heat lost (crew sees it); PITOT HEAT IN: pitot_heat fed again"
+   }
+  },
+  "cb_bus2_strobe_lts": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "STROBE LTS OUT: strobe lost (crew sees it); STROBE LTS IN: strobe fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "STROBE LTS OUT: strobe lost (crew sees it); STROBE LTS IN: strobe fed again"
+   }
+  },
+  "cb_bus2_taxi_lt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "TAXI LT OUT: taxi lost (crew sees it); TAXI LT IN: taxi fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "TAXI LT OUT: taxi lost (crew sees it); TAXI LT IN: taxi fed again"
+   }
+  },
+  "cb_ess_adc_ahrs": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ADC AHRS OUT: adc lost (crew sees it), ahrs lost (crew sees it); ADC AHRS IN: adc fed again, ahrs fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "ADC AHRS OUT: adc lost (crew sees it), ahrs lost (crew sees it); ADC AHRS IN: adc fed again, ahrs fed again"
+   }
+  },
+  "cb_ess_comm1": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COMM 1 OUT: com1 lost (crew sees it); COMM 1 IN: com1 fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "COMM 1 OUT: com1 lost (crew sees it); COMM 1 IN: com1 fed again"
+   }
+  },
+  "cb_ess_nav1_eng": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV 1 ENG OUT: nav1 kept by its other breaker, gps kept by its other breaker, eng kept by its other breaker, ess_volts lost (crew sees it); NAV 1 ENG IN: ess_volts fed again; NAV 1 ENG OUT: nav1 lost (crew sees it), gps lost (crew sees it), eng lost (crew sees it), ess_volts lost (crew sees it); NAV 1 ENG IN: nav1 fed again, gps fed again, eng fed again, ess_volts fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV 1 ENG OUT: nav1 kept by its other breaker, gps kept by its other breaker, eng kept by its other breaker, ess_volts lost (crew sees it); NAV 1 ENG IN: ess_volts fed again; NAV 1 ENG OUT: nav1 lost (crew sees it), gps lost (crew sees it), eng lost (crew sees it), ess_volts lost (crew sees it); NAV 1 ENG IN: nav1 fed again, gps fed again, eng fed again, ess_volts fed again"
+   }
+  },
+  "cb_ess_pfd": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD OUT: pfd lost (crew sees it); PFD IN: pfd fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD OUT: pfd lost (crew sees it); PFD IN: pfd fed again"
+   }
+  },
+  "cb_ess_stby_batt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "STDBY BATT OUT: stby_batt lost; STDBY BATT IN: stby_batt fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "STDBY BATT OUT: stby_batt lost; STDBY BATT IN: stby_batt fed again"
+   }
+  },
+  "cb_ess_stby_ind_lts": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "STDBY IND LTS OUT: stby_ind_lts lost (crew sees it); STDBY IND LTS IN: stby_ind_lts fed again"
+   },
+   "air": {
+    "ok": true,
+    "how": "STDBY IND LTS OUT: stby_ind_lts lost (crew sees it); STDBY IND LTS IN: stby_ind_lts fed again"
+   }
+  },
+  "cb_xfeed_warn": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "WARN OUT: stall_warn lost, ap_warn lost, elt_warn lost (crew sees it), main_volts lost (crew sees it), hobbs lost, starter lost, stby_batt_ctl lost, main_sense lost; WARN IN: stall_warn fed again, ap_warn fed again, elt_warn fed again, main_volts fed again, hobbs fed again, starter fed again, stby_batt_ctl fed again, main_sense fed again; WARN OUT: stall_warn lost, ap_warn lost, elt_warn lost, main_volts lost (crew sees it), hobbs lost, starter lost (crew sees it), stby_batt_ctl lost, main_sense lost"
+   },
+   "air": {
+    "ok": true,
+    "how": "WARN OUT: stall_warn lost, ap_warn lost, elt_warn lost (crew sees it), main_volts lost (crew sees it), hobbs lost, starter lost, stby_batt_ctl lost, main_sense lost; WARN IN: stall_warn fed again, ap_warn fed again, elt_warn fed again, main_volts fed again, hobbs fed again, starter fed again, stby_batt_ctl fed again, main_sense fed again; WARN OUT: stall_warn lost, ap_warn lost, elt_warn lost, main_volts lost (crew sees it), hobbs lost, starter lost (crew sees it), stby_batt_ctl lost, main_sense lost"
+   }
+  },
+  "chart_light": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "control-wheel map light 0.00 -> 0.50; control-wheel map light 0.50 -> 0.30"
+   },
+   "air": {
+    "ok": true,
+    "how": "control-wheel map light 0.00 -> 0.50; control-wheel map light 0.50 -> 0.30"
+   }
+  },
+  "clr": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD CLR: window dto closed; PFD CLR: page menu closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD CLR: window dto closed; PFD CLR: page menu closed"
+   }
+  },
+  "com_ff": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 active/standby swapped: 120.150 <-> 118.500"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 active/standby swapped: 120.150 <-> 118.500"
+   }
+  },
+  "com_inner": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 118.550 MHz (+2 steps); COM1 standby 118.550 -> 118.475 MHz (-3 steps); tuning box COM1 -> COM2"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 118.550 MHz (+2 steps); COM1 standby 118.550 -> 118.475 MHz (-3 steps); tuning box COM1 -> COM2"
+   }
+  },
+  "com_outer": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 120.500 MHz (+2 MHz); COM1 standby 120.500 -> 136.500 MHz (-3 MHz)"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 120.500 MHz (+2 MHz); COM1 standby 120.500 -> 136.500 MHz (-3 MHz)"
+   }
+  },
+  "com_vol": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 volume 0.60 -> 0.75; COM1 volume 0.75 -> 0.45; COM1 squelch off (hiss heard)"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 volume 0.60 -> 0.75; COM1 volume 0.75 -> 0.45; COM1 squelch off (hiss heard)"
+   }
+  },
+  "crs": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "CRS on NAV2: course 360 -> 3; CRS on NAV2: course 3 -> 358; CRS push on NAV2: course 358 -> 19 (centres the needle, TO); CRS on NAV1: course 360 -> 2"
+   },
+   "air": {
+    "ok": true,
+    "how": "CRS on NAV2: course 360 -> 3; CRS on NAV2: course 3 -> 358; CRS push on NAV2: course 358 -> 301 (centres the needle, TO); CRS on NAV1: course 360 -> 2"
+   }
+  },
+  "cws": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "CWS: flight director on in ROL/PIT; CWS held: the servos let go, the pilot flies; CWS released: the autopilot flies again, references re-synced"
+   },
+   "air": {
+    "ok": true,
+    "how": "CWS: flight director on in ROL/PIT; CWS held: the servos let go, the pilot flies; CWS released: the autopilot flies again, references re-synced"
+   }
+  },
+  "dim_displays": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "display and bezel brightness 1.00 -> 0.15; display and bezel brightness 0.15 -> 1.00 (OFF: automatic, photocells)"
+   },
+   "air": {
+    "ok": true,
+    "how": "display and bezel brightness 1.00 -> 0.15; display and bezel brightness 0.15 -> 1.00 (OFF: automatic, photocells)"
+   }
+  },
+  "dim_flood": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "standby gauge and compass lights 0.00 -> 0.15; standby gauge and compass lights 0.15 -> 0.00"
+   },
+   "air": {
+    "ok": true,
+    "how": "standby gauge and compass lights 0.00 -> 0.15; standby gauge and compass lights 0.15 -> 0.00"
+   }
+  },
+  "dim_panel": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "switch and breaker panel lights 0.00 -> 0.15; switch and breaker panel lights 0.15 -> 0.00"
+   },
+   "air": {
+    "ok": true,
+    "how": "switch and breaker panel lights 0.00 -> 0.15; switch and breaker panel lights 0.15 -> 0.00"
+   }
+  },
+  "dim_pedestal": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "pedestal lights 0.00 -> 0.15; pedestal lights 0.15 -> 0.00"
+   },
+   "air": {
+    "ok": true,
+    "how": "pedestal lights 0.00 -> 0.15; pedestal lights 0.15 -> 0.00"
+   }
+  },
+  "direct_to": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD D->: direct-to window opened; PFD D->: direct-to window closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD D->: direct-to window opened; PFD D->: direct-to window closed"
+   }
+  },
+  "display_backup": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "DISPLAY BACKUP: reversionary mode, engine strip on the PFD; DISPLAY BACKUP off: normal PFD and MFD"
+   },
+   "air": {
+    "ok": true,
+    "how": "DISPLAY BACKUP: reversionary mode, engine strip on the PFD; DISPLAY BACKUP off: normal PFD and MFD"
+   }
+  },
+  "eis": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": false,
+   "why": "the engine strip of the MFD: data that is read",
+   "cockpit": {
+    "ok": true,
+    "how": "engine data valid"
+   },
+   "air": {
+    "ok": true,
+    "how": "engine data valid"
+   }
+  },
+  "elt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ELT ON: transmits, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
+   },
+   "air": {
+    "ok": true,
+    "how": "ELT ON: transmits, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
+   }
+  },
+  "ent": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD ENT: entry confirmed (dto)"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD ENT: entry confirmed (dto)"
+   }
+  },
+  "flaps": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "flaps lever 10°: flaps 0.00 -> 7.00° (moving); flaps lever 20°: flaps 7.00 -> 14.00° (moving); flaps lever 30°: flaps 14.00 -> 21.00° (moving); flaps lever 0°: flaps 21.00 -> 0.00°"
+   },
+   "air": {
+    "ok": true,
+    "how": "flaps lever 10°: flaps 0.00 -> 7.00° (moving); flaps lever 20°: flaps 7.00 -> 14.00° (moving); flaps lever 30°: flaps 14.00 -> 21.00° (moving); flaps lever 0°: flaps 21.00 -> 0.00°"
+   }
+  },
+  "fms_inner": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD FMS inner: moves in the dto; PFD FMS push: cursor in the window"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD FMS inner: moves in the dto; PFD FMS push: cursor in the window"
+   }
+  },
+  "fms_outer": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD FMS outer: moves in the dto"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD FMS outer: moves in the dto"
+   }
+  },
+  "fpl": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD FPL: flight plan window opened; PFD FPL: flight plan window closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD FPL: flight plan window opened; PFD FPL: flight plan window closed"
+   }
+  },
+  "fuel_pump": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "aux fuel pump on, bus load 14.70 -> 17.70 A; aux fuel pump off, bus load 17.70 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "aux fuel pump on, bus load 17.20 -> 20.20 A; aux fuel pump off, bus load 20.20 -> 17.20 A"
+   }
+  },
+  "fuel_selector": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "selector LEFT: only the left tank feeds (L -0.001, R 0.000 gal); selector RIGHT: only the right tank feeds (L 0.000, R -0.001 gal); selector BOTH: both tanks feeds (L -0.000, R -0.000 gal)"
+   },
+   "air": {
+    "ok": true,
+    "how": "selector LEFT: only the left tank feeds (L -0.004, R 0.000 gal); selector RIGHT: only the right tank feeds (L 0.000, R -0.004 gal); selector BOTH: both tanks feeds (L -0.002, R -0.002 gal)"
+   }
+  },
+  "fuel_shutoff": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "fuel shutoff OFF: no fuel to the engine (it runs on the fuel in the lines); fuel shutoff ON: fuel flows to the engine"
+   },
+   "air": {
+    "ok": true,
+    "how": "fuel shutoff OFF: no fuel to the engine (it runs on the fuel in the lines); fuel shutoff ON: fuel flows to the engine"
+   }
+  },
+  "ga": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "GA (on the ground): takeoff mode TO/TO"
+   },
+   "air": {
+    "ok": true,
+    "how": "GA (in the air): AP off, go-around GA/GA, missed approach started"
+   }
+  },
+  "gi275": {
+   "variants": [
+    "2023+"
+   ],
+   "operable": false,
+   "why": "the GI 275 electronic standby screen: its knob is the row gi275_knob",
+   "cockpit": {
+    "ok": true,
+    "how": "GI 275 on"
+   },
+   "air": {
+    "ok": true,
+    "how": "GI 275 on"
+   }
+  },
+  "gi275_knob": {
+   "variants": [
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "GI 275 baro: 29.92 -> 29.94 inHg; GI 275 baro: 29.94 -> 29.91 inHg; GI 275 push: menu opened (battery 100 %); GI 275 knob: menu BARO UNITS -> BACK"
+   },
+   "air": {
+    "ok": true,
+    "how": "GI 275 baro: 29.92 -> 29.94 inHg; GI 275 baro: 29.94 -> 29.91 inHg; GI 275 push: menu opened (battery 100 %); GI 275 knob: menu BARO UNITS -> BACK"
+   }
+  },
+  "hand_mic": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "talk switch held: COM1 transmits on 120.150 MHz; talk switch released: transmission ends"
+   },
+   "air": {
+    "ok": true,
+    "how": "talk switch held: COM1 transmits on 120.150 MHz; talk switch released: transmission ends"
+   }
+  },
+  "hdg": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "HDG: bug 360 -> 2; HDG: bug 2 -> 359; HDG push: bug synced to the heading 360"
+   },
+   "air": {
+    "ok": true,
+    "how": "HDG: bug 360 -> 2; HDG: bug 2 -> 359; HDG push: bug synced to the heading 270"
+   }
+  },
+  "hour_meter": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": false,
+   "why": "the Hobbs meter: it counts, nothing to operate",
+   "cockpit": {
+    "ok": true,
+    "how": "1250.00 h"
+   },
+   "air": {
+    "ok": true,
+    "how": "1250.00 h"
+   }
+  },
+  "ignition": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "magneto L only: rpm drop 900 -> 876; BOTH: rpm back 876 -> 897; magneto R only: rpm drop 897 -> 877; BOTH: rpm back 877 -> 897"
+   },
+   "air": {
+    "ok": true,
+    "how": "magneto L only: rpm drop 2301 -> 2261; BOTH: rpm back 2261 -> 2299; magneto R only: rpm drop 2299 -> 2264; BOTH: rpm back 2264 -> 2299"
+   }
+  },
+  "joystick": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD range knob push: inset pan on; PFD range knob push: inset pan off; PFD range knob: inset map range 5 -> 7.5 nm; PFD range knob: inset map range 7.5 -> 4 nm"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD range knob push: inset pan on; PFD range knob push: inset pan off; PFD range knob: inset map range 5 -> 7.5 nm; PFD range knob: inset map range 7.5 -> 4 nm"
+   }
+  },
+  "land": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "landing light on, bus load 14.70 -> 19.70 A; landing light off, bus load 19.70 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "landing light on, bus load 17.20 -> 22.20 A; landing light off, bus load 22.20 -> 17.20 A"
+   }
+  },
+  "magnetic_compass": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": false,
+   "why": "a magnetic compass: it is read, not operated (no power)",
+   "cockpit": {
+    "ok": true,
+    "how": "reads the heading by itself (no power needed)"
+   },
+   "air": {
+    "ok": true,
+    "how": "reads the heading by itself (no power needed)"
+   }
+  },
+  "master_alt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALT OFF: alternator off line (14.70 -> 0 A), battery -14.70 A; ALT ON: alternator on line (14.73 A), BAT ON with it"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALT OFF: alternator off line (17.20 -> 0 A), battery -17.20 A; ALT ON: alternator on line (17.24 A), BAT ON with it"
+   }
+  },
+  "master_bat": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "BAT OFF: battery off the bus, ALT off with it, main bus 28.00 -> 0.00 V, standby battery takes ESS; BAT ON: main bus 0.00 -> 24.22 V"
+   },
+   "air": {
+    "ok": true,
+    "how": "BAT OFF: battery off the bus, ALT off with it, main bus 28.00 -> 0.00 V, standby battery takes ESS; BAT ON: main bus 0.00 -> 24.02 V"
+   }
+  },
+  "menu": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD MENU: page menu opened; PFD MENU: page menu closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD MENU: page menu opened; PFD MENU: page menu closed"
+   }
+  },
+  "met_trim_a": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "both MET halves NOSE UP: trim 0.000 -> 0.048; MET released: trim stops; both MET halves NOSE DN: trim 0.000 -> -0.048; both MET halves NOSE UP: trim 0.000 -> 0.048, autopilot disconnected"
+   },
+   "air": {
+    "ok": true,
+    "how": "both MET halves NOSE UP: trim 0.000 -> 0.048; MET released: trim stops; both MET halves NOSE DN: trim 0.000 -> -0.048; both MET halves NOSE UP: trim 0.000 -> 0.048, autopilot disconnected"
+   }
+  },
+  "met_trim_b": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "both MET halves NOSE UP: trim 0.000 -> 0.048; MET released: trim stops; both MET halves NOSE DN: trim 0.000 -> -0.048; both MET halves NOSE UP: trim 0.000 -> 0.048, autopilot disconnected"
+   },
+   "air": {
+    "ok": true,
+    "how": "both MET halves NOSE UP: trim 0.000 -> 0.048; MET released: trim stops; both MET halves NOSE DN: trim 0.000 -> -0.048; both MET halves NOSE UP: trim 0.000 -> 0.048, autopilot disconnected"
+   }
+  },
+  "mfd": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": false,
+   "why": "the MFD screen area: its keys and knobs are their own rows",
+   "cockpit": {
+    "ok": true,
+    "how": "MFD run"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD run"
+   }
+  },
+  "mfd_baro": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "BARO: 29.92IN -> 29.94IN; BARO: 29.94IN -> 29.91IN"
+   },
+   "air": {
+    "ok": true,
+    "how": "BARO: 29.92IN -> 29.94IN; BARO: 29.94IN -> 29.91IN"
+   }
+  },
+  "mfd_clr": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD CLR: window dto closed; MFD CLR: page menu closed; MFD CLR held: default page nav_map, nothing open"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD CLR: window dto closed; MFD CLR: page menu closed; MFD CLR held: default page nav_map, nothing open"
+   }
+  },
+  "mfd_com_ff": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 active/standby swapped: 120.150 <-> 118.500"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 active/standby swapped: 120.150 <-> 118.500"
+   }
+  },
+  "mfd_com_inner": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 118.550 MHz (+2 steps); COM1 standby 118.550 -> 118.475 MHz (-3 steps); tuning box COM1 -> COM2"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 118.550 MHz (+2 steps); COM1 standby 118.550 -> 118.475 MHz (-3 steps); tuning box COM1 -> COM2"
+   }
+  },
+  "mfd_com_outer": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 120.500 MHz (+2 MHz); COM1 standby 120.500 -> 136.500 MHz (-3 MHz)"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 standby 118.500 -> 120.500 MHz (+2 MHz); COM1 standby 120.500 -> 136.500 MHz (-3 MHz)"
+   }
+  },
+  "mfd_com_vol": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "COM1 volume 0.60 -> 0.75; COM1 volume 0.75 -> 0.45; COM1 squelch off (hiss heard)"
+   },
+   "air": {
+    "ok": true,
+    "how": "COM1 volume 0.60 -> 0.75; COM1 volume 0.75 -> 0.45; COM1 squelch off (hiss heard)"
+   }
+  },
+  "mfd_crs": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "CRS on NAV2: course 360 -> 3; CRS on NAV2: course 3 -> 358; CRS push on NAV2: course 358 -> 19 (centres the needle, TO); CRS on NAV1: course 360 -> 2"
+   },
+   "air": {
+    "ok": true,
+    "how": "CRS on NAV2: course 360 -> 3; CRS on NAV2: course 3 -> 358; CRS push on NAV2: course 358 -> 301 (centres the needle, TO); CRS on NAV1: course 360 -> 2"
+   }
+  },
+  "mfd_direct_to": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD D->: direct-to window opened; MFD D->: direct-to window closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD D->: direct-to window opened; MFD D->: direct-to window closed"
+   }
+  },
+  "mfd_ent": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD ENT: entry confirmed (dto); MFD ENT: entry confirmed (power_up)"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD ENT: entry confirmed (dto); MFD ENT: entry confirmed (power_up)"
+   }
+  },
+  "mfd_fms_inner": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD FMS inner: page nav_map -> traffic_map; MFD FMS inner: page traffic_map -> nav_map; MFD FMS inner: moves in the dto; MFD FMS push: cursor on (airport_info)"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD FMS inner: page nav_map -> traffic_map; MFD FMS inner: page traffic_map -> nav_map; MFD FMS inner: moves in the dto; MFD FMS push: cursor on (airport_info)"
+   }
+  },
+  "mfd_fms_outer": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD FMS outer: page group MAP -> WPT; MFD FMS outer: page group WPT -> MAP; MFD FMS outer: moves in the dto"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD FMS outer: page group MAP -> WPT; MFD FMS outer: page group WPT -> MAP; MFD FMS outer: moves in the dto"
+   }
+  },
+  "mfd_fpl": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD FPL: page nav_map -> fpl_active; MFD FPL: page fpl_active -> nav_map"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD FPL: page nav_map -> fpl_active; MFD FPL: page fpl_active -> nav_map"
+   }
+  },
+  "mfd_joystick": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD range knob: map range 10 -> 15 nm; MFD range knob: map range 15 -> 7.5 nm; MFD range knob push: map pan on; MFD range knob push: map pan off"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD range knob: map range 10 -> 15 nm; MFD range knob: map range 15 -> 7.5 nm; MFD range knob push: map pan on; MFD range knob push: map pan off"
+   }
+  },
+  "mfd_menu": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD MENU: page menu opened; MFD MENU: page menu closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD MENU: page menu opened; MFD MENU: page menu closed"
+   }
+  },
+  "mfd_proc": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MFD PROC: procedures window opened; MFD PROC: procedures window closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "MFD PROC: procedures window opened; MFD PROC: procedures window closed"
+   }
+  },
+  "mfd_softkey_1": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ENGINE at top: softkey row top -> ENGINE; ENGINE at ENGINE: softkey row ENGINE -> ENGINE; ENGINE at LEAN: softkey row LEAN -> ENGINE; ENGINE at SYSTEM: softkey row SYSTEM -> ENGINE"
+   },
+   "air": {
+    "ok": true,
+    "how": "ENGINE at top: softkey row top -> ENGINE; ENGINE at ENGINE: softkey row ENGINE -> ENGINE; ENGINE at LEAN: softkey row LEAN -> ENGINE; ENGINE at SYSTEM: softkey row SYSTEM -> ENGINE"
+   }
+  },
+  "mfd_softkey_10": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map"
+   },
+   "air": {
+    "ok": true,
+    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map"
+   }
+  },
+  "mfd_softkey_11": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "BACK at ENGINE: back to row top; BACK at LEAN: back to row ENGINE; BACK at SYSTEM: back to row ENGINE; BACK at GAL_REM: back to row SYSTEM"
+   },
+   "air": {
+    "ok": true,
+    "how": "BACK at ENGINE: back to row top; BACK at LEAN: back to row ENGINE; BACK at SYSTEM: back to row ENGINE; BACK at GAL_REM: back to row SYSTEM"
+   }
+  },
+  "mfd_softkey_12": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "OK at POWER_UP: power-up page accepted, page nav_map"
+   },
+   "air": {
+    "ok": true,
+    "how": "OK at POWER_UP: power-up page accepted, page nav_map"
+   }
+  },
+  "mfd_softkey_2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "LEAN at ENGINE: softkey row ENGINE -> LEAN; LEAN at LEAN: softkey row LEAN -> LEAN; LEAN at SYSTEM: softkey row SYSTEM -> LEAN; LEAN at GAL_REM: softkey row GAL_REM -> LEAN"
+   },
+   "air": {
+    "ok": true,
+    "how": "LEAN at ENGINE: softkey row ENGINE -> LEAN; LEAN at LEAN: softkey row LEAN -> LEAN; LEAN at SYSTEM: softkey row SYSTEM -> LEAN; LEAN at GAL_REM: softkey row GAL_REM -> LEAN"
+   }
+  },
+  "mfd_softkey_3": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "MAP at top: softkey row top -> MAP; SYSTEM at ENGINE: softkey row ENGINE -> SYSTEM; SYSTEM at LEAN: softkey row LEAN -> SYSTEM; SYSTEM at SYSTEM: softkey row SYSTEM -> SYSTEM"
+   },
+   "air": {
+    "ok": true,
+    "how": "MAP at top: softkey row top -> MAP; SYSTEM at ENGINE: softkey row ENGINE -> SYSTEM; SYSTEM at LEAN: softkey row LEAN -> SYSTEM; SYSTEM at SYSTEM: softkey row SYSTEM -> SYSTEM"
+   }
+  },
+  "mfd_softkey_4": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "-10 GAL at GAL_REM: fuel remaining 53.00 -> 43.00 gal; -10 GAL at GAL_REM: fuel remaining 43.00 -> 33.00 gal; TERRAIN at MAP: map_terrain false -> true; EDIT at FPL_CATALOG: the stored plan open to edit"
+   },
+   "air": {
+    "ok": true,
+    "how": "-10 GAL at GAL_REM: fuel remaining 53.00 -> 43.00 gal; -10 GAL at GAL_REM: fuel remaining 43.00 -> 33.00 gal; TERRAIN at MAP: map_terrain false -> true; EDIT at FPL_CATALOG: the stored plan open to edit"
+   }
+  },
+  "mfd_softkey_5": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "CYL SLCT at LEAN: selected cylinder null -> 0; -1 GAL at GAL_REM: fuel remaining 53.00 -> 52.00 gal; -1 GAL at GAL_REM: fuel remaining 43.00 -> 42.00 gal; AIRWAYS at MAP: map_airways \"off\" -> \"all\""
+   },
+   "air": {
+    "ok": true,
+    "how": "CYL SLCT at LEAN: selected cylinder null -> 0; -1 GAL at GAL_REM: fuel remaining 53.00 -> 52.00 gal; -1 GAL at GAL_REM: fuel remaining 43.00 -> 42.00 gal; AIRWAYS at MAP: map_airways \"off\" -> \"all\""
+   }
+  },
+  "mfd_softkey_6": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ASSIST at LEAN: lean assist false -> true; +1 GAL at GAL_REM: fuel remaining 43.00 -> 44.00 gal; STANDBY at TRAFFIC_PAGE: TIS operate -> standby; VIEW at TERRAIN_PAGE: softkey row TERRAIN_PAGE -> TERRAIN_VIEW"
+   },
+   "air": {
+    "ok": true,
+    "how": "ASSIST at LEAN: lean assist false -> true; +1 GAL at GAL_REM: fuel remaining 43.00 -> 44.00 gal; STANDBY at TRAFFIC_PAGE: TIS operate -> standby; VIEW at TERRAIN_PAGE: softkey row TERRAIN_PAGE -> TERRAIN_VIEW"
+   }
+  },
+  "mfd_softkey_7": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "RST FUEL at SYSTEM: fuel used 0.010 -> 0.000 gal; +10 GAL at GAL_REM: fuel remaining 43.00 -> 53.00 gal; TNA MUTE at TRAFFIC_PAGE: tis_tna_mute toggled; ARC at TERRAIN_VIEW: terrain view 360 -> arc"
+   },
+   "air": {
+    "ok": true,
+    "how": "RST FUEL at SYSTEM: fuel used 0.001 -> 0.000 gal; RST FUEL at SYSTEM: fuel used 0.043 -> 0.000 gal; +10 GAL at GAL_REM: fuel remaining 43.00 -> 53.00 gal; TNA MUTE at TRAFFIC_PAGE: tis_tna_mute toggled"
+   }
+  },
+  "mfd_softkey_8": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "GAL REM at SYSTEM: softkey row SYSTEM -> GAL_REM; 53 GAL at GAL_REM: fuel remaining set to 53.00 gal; WPTS at TRIP_PLAN: trip planning by fpl -> wpts; LRU at SYSTEM_STATUS: unit shown PFD -> MFD"
+   },
+   "air": {
+    "ok": true,
+    "how": "GAL REM at SYSTEM: softkey row SYSTEM -> GAL_REM; 53 GAL at GAL_REM: fuel remaining set to 53.00 gal; WPTS at TRIP_PLAN: trip planning by fpl -> wpts; LRU at SYSTEM_STATUS: unit shown PFD -> MFD"
+   }
+  },
+  "mfd_softkey_9": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled; ACT LEG at FPL_ACTIVE: asks «ACTIVATE LEG?»"
+   },
+   "air": {
+    "ok": true,
+    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled; ACT LEG at FPL_ACTIVE: asks «ACTIVATE LEG?»"
+   }
+  },
+  "mixture": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "mixture leaner: fuel flow 1.73 -> 1.56 gph, 900 -> 912 rpm; mixture richer: fuel flow 1.56 -> 1.73 gph, 912 -> 902 rpm; mixture IDLE CUTOFF: fuel cut, engine stops (902 -> 316 rpm)"
+   },
+   "air": {
+    "ok": true,
+    "how": "mixture leaner: fuel flow 7.47 -> 6.35 gph, 2301 -> 2254 rpm; mixture richer: fuel flow 6.35 -> 7.47 gph, 2254 -> 2298 rpm; mixture IDLE CUTOFF: fuel cut, engine stops (2298 -> 1492 rpm)"
+   }
+  },
+  "nav_ff": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV1 active/standby swapped: 110.500 <-> 113.900"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV1 active/standby swapped: 110.500 <-> 113.900"
+   }
+  },
+  "nav_inner": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV1 standby 113.900 -> 113.000 MHz (+2 steps); NAV1 standby 113.000 -> 113.850 MHz (-3 steps); tuning box NAV1 -> NAV2"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV1 standby 113.900 -> 113.000 MHz (+2 steps); NAV1 standby 113.000 -> 113.850 MHz (-3 steps); tuning box NAV1 -> NAV2"
+   }
+  },
+  "nav_lights": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "position lights off, bus load 14.70 -> 12.70 A; position lights on, bus load 12.70 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "position lights off, bus load 17.20 -> 15.20 A; position lights on, bus load 15.20 -> 17.20 A"
+   }
+  },
+  "nav_outer": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV1 standby 113.900 -> 115.900 MHz (+2 MHz); NAV1 standby 115.900 -> 112.900 MHz (-3 MHz)"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV1 standby 113.900 -> 115.900 MHz (+2 MHz); NAV1 standby 115.900 -> 112.900 MHz (-3 MHz)"
+   }
+  },
+  "nav_vol": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NAV1 volume 0.50 -> 0.65; NAV1 volume 0.65 -> 0.35; NAV1 Morse ident on"
+   },
+   "air": {
+    "ok": true,
+    "how": "NAV1 volume 0.50 -> 0.65; NAV1 volume 0.65 -> 0.35; NAV1 Morse ident on"
+   }
+  },
+  "outlet_12v": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "12 V outlet in use: bus load 14.70 -> 16.70 A; 12 V outlet unplugged: bus load 16.70 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "12 V outlet in use: bus load 17.20 -> 19.20 A; 12 V outlet unplugged: bus load 19.20 -> 17.20 A"
+   }
+  },
+  "parking_brake": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "parking brake OFF: the brakes are the toe brakes again; parking brake SET: both main wheel brakes held"
+   },
+   "air": {
+    "ok": true,
+    "how": "parking brake SET: both main wheel brakes held; parking brake OFF: the brakes are the toe brakes again"
+   }
+  },
+  "pedals": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "pedals: rudder 1.00, brakes L 0.00 R 0.00, nose wheel 10.00°; pedals: rudder 1.00, brakes L 0.00 R 1.00, nose wheel 30.00°; pedals: rudder -0.50, brakes L 0.80 R 0.00, nose wheel -21.00°; pedals: rudder 0.00, brakes L 0.00 R 0.00, nose wheel 0.00°"
+   },
+   "air": {
+    "ok": true,
+    "how": "pedals: rudder 1.00, brakes L 0.00 R 0.00, nose wheel 0.00° (in the air: rudder only); pedals: rudder 1.00, brakes L 0.00 R 1.00, nose wheel 0.00° (in the air: rudder only); pedals: rudder -0.50, brakes L 0.80 R 0.00, nose wheel 0.00° (in the air: rudder only); pedals: rudder 0.00, brakes L 0.00 R 0.00, nose wheel 0.00° (in the air: rudder only)"
+   }
+  },
+  "pfd": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": false,
+   "why": "the PFD screen area: its keys and knobs are their own rows",
+   "cockpit": {
+    "ok": true,
+    "how": "PFD run"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD run"
+   }
+  },
+  "pfd_alt_sel": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALT SEL inner: 0 -> 200 ft; ALT SEL inner: 200 -> 0 ft"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALT SEL inner: 0 -> 200 ft; ALT SEL inner: 200 -> 0 ft"
+   }
+  },
+  "pfd_alt_sel_outer": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALT SEL outer: 0 -> 2000 ft; ALT SEL outer: 2000 -> 0 ft"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALT SEL outer: 0 -> 2000 ft; ALT SEL outer: 2000 -> 0 ft"
+   }
+  },
+  "pfd_hdg": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "HDG: bug 360 -> 2; HDG: bug 2 -> 359; HDG push: bug synced to the heading 360"
+   },
+   "air": {
+    "ok": true,
+    "how": "HDG: bug 360 -> 2; HDG: bug 2 -> 359; HDG push: bug synced to the heading 270"
+   }
+  },
+  "pitot_heat": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "pitot heat on, bus load 14.70 -> 22.70 A; pitot heat off, bus load 22.70 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "pitot heat on, bus load 17.20 -> 25.20 A; pitot heat off, bus load 25.20 -> 17.20 A"
+   }
+  },
+  "proc": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD PROC: procedures window opened; PFD PROC: procedures window closed"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD PROC: procedures window opened; PFD PROC: procedures window closed"
+   }
+  },
+  "ptt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "talk switch held: COM1 transmits on 120.150 MHz; talk switch released: transmission ends"
+   },
+   "air": {
+    "ok": true,
+    "how": "talk switch held: COM1 transmits on 120.150 MHz; talk switch released: transmission ends"
+   }
+  },
+  "ptt_left": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "talk switch held: COM1 transmits on 120.150 MHz; talk switch released: transmission ends"
+   },
+   "air": {
+    "ok": true,
+    "how": "talk switch held: COM1 transmits on 120.150 MHz; talk switch released: transmission ends"
+   }
+  },
+  "sb_ai": {
+   "variants": [
+    "2017-2022"
+   ],
+   "operable": false,
+   "why": "the standby attitude indicator: a gauge (vacuum)",
+   "cockpit": {
+    "ok": true,
+    "how": "vacuum 5.00 inHg"
+   },
+   "air": {
+    "ok": true,
+    "how": "vacuum 5.00 inHg"
+   }
+  },
+  "sb_alt": {
+   "variants": [
+    "2017-2022"
+   ],
+   "operable": false,
+   "why": "the standby altimeter: a gauge; its knob is the row sb_alt_baro",
+   "cockpit": {
+    "ok": true,
+    "how": "pitot-static gauge, no power needed"
+   },
+   "air": {
+    "ok": true,
+    "how": "pitot-static gauge, no power needed"
+   }
+  },
+  "sb_alt_baro": {
+   "variants": [
+    "2017-2022"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "standby altimeter: 29.92 -> 29.94 inHg (mechanical, no power); standby altimeter: 29.94 -> 29.91 inHg (mechanical, no power)"
+   },
+   "air": {
+    "ok": true,
+    "how": "standby altimeter: 29.92 -> 29.94 inHg (mechanical, no power); standby altimeter: 29.94 -> 29.91 inHg (mechanical, no power)"
+   }
+  },
+  "sb_asi": {
+   "variants": [
+    "2017-2022"
+   ],
+   "operable": false,
+   "why": "the standby airspeed indicator: a gauge (pitot-static)",
+   "cockpit": {
+    "ok": true,
+    "how": "pitot-static gauge, no power needed"
+   },
+   "air": {
+    "ok": true,
+    "how": "pitot-static gauge, no power needed"
+   }
+  },
+  "softkey_1": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "OFF at INSET: inset map off, row top; 0 at CODE: code entry \"\" -> \"0\"; 0 at CODE: code entry \"1\" -> \"10\"; ENGINE at top_rev: softkey row top_rev -> ENGINE"
+   },
+   "air": {
+    "ok": true,
+    "how": "OFF at INSET: inset map off, row top; 0 at CODE: code entry \"\" -> \"0\"; 0 at CODE: code entry \"1\" -> \"10\"; ENGINE at top_rev: softkey row top_rev -> ENGINE"
+   }
+  },
+  "softkey_10": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "TMR/REF at top: window null -> tmr; STD BARO at PFD: baro STD (29.92 in); BKSP at CODE: code entry \"1\" -> \"\"; TMR/REF at top_rev: window null -> tmr"
+   },
+   "air": {
+    "ok": true,
+    "how": "TMR/REF at top: window null -> tmr; STD BARO at PFD: baro STD (29.92 in); BKSP at CODE: code entry \"1\" -> \"\"; TMR/REF at top_rev: window null -> tmr"
+   }
+  },
+  "softkey_11": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "NRST at top: window null -> nrst; BACK at INSET: back to row top; BACK at PFD: back to row top; BACK at WIND: back to row PFD"
+   },
+   "air": {
+    "ok": true,
+    "how": "NRST at top: window null -> nrst; BACK at INSET: back to row top; BACK at PFD: back to row top; BACK at WIND: back to row PFD"
+   }
+  },
+  "softkey_12": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "ALERTS at top: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at INSET: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at PFD: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at WIND: alerts window/ack [null,true] -> [\"alerts\",true]"
+   },
+   "air": {
+    "ok": true,
+    "how": "ALERTS at top: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at INSET: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at PFD: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at WIND: alerts window/ack [null,true] -> [\"alerts\",true]"
+   }
+  },
+  "softkey_2": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "INSET at top: softkey row top -> INSET; DCLTR at INSET: inset_dcltr 0 -> 1; DFLTS at PFD: PFD settings to defaults (hsi arc -> 360, brg1 nav1 -> off, brg2 nav2 -> off, wind true -> false, altMeters true -> false, baroUnit HPA -> IN); 1 at CODE: code entry \"\" -> \"1\""
+   },
+   "air": {
+    "ok": true,
+    "how": "INSET at top: softkey row top -> INSET; DCLTR at INSET: inset_dcltr 0 -> 1; DFLTS at PFD: PFD settings to defaults (hsi arc -> 360, brg1 nav1 -> off, brg2 nav2 -> off, wind true -> false, altMeters true -> false, baroUnit HPA -> IN); 1 at CODE: code entry \"\" -> \"1\""
+   }
+  },
+  "softkey_3": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "WIND at PFD: softkey row PFD -> WIND; OPTN 1 at WIND: wind option 1; STBY at XPDR: transponder GND -> STBY; 2 at CODE: code entry \"\" -> \"2\""
+   },
+   "air": {
+    "ok": true,
+    "how": "WIND at PFD: softkey row PFD -> WIND; OPTN 1 at WIND: wind option 1; STBY at XPDR: transponder ALT -> STBY; 2 at CODE: code entry \"\" -> \"2\""
+   }
+  },
+  "softkey_4": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "PFD at top: softkey row top -> PFD; TRAFFIC at INSET: inset_traffic \"off\" -> \"overlay\"; DME at PFD: dme_info false -> true; OPTN 2 at WIND: wind option 2"
+   },
+   "air": {
+    "ok": true,
+    "how": "PFD at top: softkey row top -> PFD; TRAFFIC at INSET: inset_traffic \"off\" -> \"overlay\"; DME at PFD: dme_info false -> true; OPTN 2 at WIND: wind option 2"
+   }
+  },
+  "softkey_5": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "TOPO at INSET: inset_topo true -> false; BRG1 at PFD: brg1 \"off\" -> \"nav1\"; OPTN 3 at WIND: wind option 3; ALT at XPDR: transponder GND -> ALT"
+   },
+   "air": {
+    "ok": true,
+    "how": "TOPO at INSET: inset_topo true -> false; BRG1 at PFD: brg1 \"off\" -> \"nav1\"; OPTN 3 at WIND: wind option 3; 4 at CODE: code entry \"\" -> \"4\""
+   }
+  },
+  "softkey_6": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "CDI at top: cdi \"GPS\" -> \"NAV1\"; TERRAIN at INSET: inset_terrain false -> true; HSI FRMT at PFD: softkey row PFD -> HSI_FRMT; OFF at WIND: wind window off"
+   },
+   "air": {
+    "ok": true,
+    "how": "CDI at top: cdi \"GPS\" -> \"NAV1\"; TERRAIN at INSET: inset_terrain false -> true; HSI FRMT at PFD: softkey row PFD -> HSI_FRMT; OFF at WIND: wind window off"
+   }
+  },
+  "softkey_7": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "DME at top: window null -> dme_tune; BRG2 at PFD: brg2 \"off\" -> \"nav2\"; ARC HSI at HSI_FRMT: HSI arc; VFR at XPDR: code 1234 -> 1200 (VFR), 1234 kept for the next press"
+   },
+   "air": {
+    "ok": true,
+    "how": "DME at top: window null -> dme_tune; BRG2 at PFD: brg2 \"off\" -> \"nav2\"; ARC HSI at HSI_FRMT: HSI arc; VFR at XPDR: code 1234 -> 1200 (VFR), 1234 kept for the next press"
+   }
+  },
+  "softkey_8": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "XPDR at top: softkey row top -> XPDR; CODE at XPDR: softkey row XPDR -> CODE; 7 at CODE: code entry \"\" -> \"7\"; 7 at CODE: code entry \"1\" -> \"17\""
+   },
+   "air": {
+    "ok": true,
+    "how": "XPDR at top: softkey row top -> XPDR; CODE at XPDR: softkey row XPDR -> CODE; 7 at CODE: code entry \"\" -> \"7\"; 7 at CODE: code entry \"1\" -> \"17\""
+   }
+  },
+  "softkey_9": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "IDENT at top: IDENT sent (17.90 s); ALT UNIT at PFD: softkey row PFD -> ALT_UNIT; HPA at ALT_UNIT: baro unit HPA; IDENT at XPDR: IDENT sent (17.90 s)"
+   },
+   "air": {
+    "ok": true,
+    "how": "IDENT at top: IDENT sent (17.90 s); ALT UNIT at PFD: softkey row PFD -> ALT_UNIT; HPA at ALT_UNIT: baro unit HPA; IDENT at XPDR: IDENT sent (17.90 s)"
+   }
+  },
+  "stby_batt": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "STBY BATT TEST: the TEST lamp lights (charge good); TEST released: lamp out, switch OFF; OFF: standby battery off, ESS 25.12 -> 0.00 V; ARM: standby battery feeds ESS (25.12 V, PFD boot)"
+   },
+   "air": {
+    "ok": true,
+    "how": "STBY BATT TEST: the TEST lamp lights (charge good); TEST released: lamp out, switch OFF; OFF: standby battery off, ESS 25.12 -> 0.00 V; ARM: standby battery feeds ESS (25.12 V, PFD boot)"
+   }
+  },
+  "strobe": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "strobes on, bus load 14.70 -> 17.20 A; strobes off, bus load 17.20 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "strobes off, bus load 17.20 -> 14.70 A; strobes on, bus load 14.70 -> 17.20 A"
+   }
+  },
+  "taxi": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "taxi light on, bus load 14.70 -> 18.70 A; taxi light off, bus load 18.70 -> 14.70 A"
+   },
+   "air": {
+    "ok": true,
+    "how": "taxi light on, bus load 17.20 -> 21.20 A; taxi light off, bus load 21.20 -> 17.20 A"
+   }
+  },
+  "throttle": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "throttle in: 900 -> 1315 rpm, 1.73 -> 3.97 gph; throttle out: 1315 -> 963 rpm, 3.97 -> 1.75 gph"
+   },
+   "air": {
+    "ok": true,
+    "how": "throttle in: 2301 -> 2421 rpm, 7.47 -> 8.96 gph; throttle out: 2421 -> 2306 rpm, 8.96 -> 7.48 gph"
+   }
+  },
+  "trim": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "trim wheel nose up: 0.00 -> 0.10; trim wheel nose down: 0.10 -> -0.10"
+   },
+   "air": {
+    "ok": true,
+    "how": "trim wheel nose up: 0.00 -> 0.10; trim wheel nose down: 0.10 -> -0.10"
+   }
+  },
+  "yoke": {
+   "variants": [
+    "2017-2022",
+    "2023+"
+   ],
+   "operable": true,
+   "cockpit": {
+    "ok": true,
+    "how": "wheel: elevator 0.00 -> 0.60, ailerons 0.00 -> -0.40; wheel: elevator 0.60 -> -0.50, ailerons -0.40 -> 0.70; wheel: elevator -0.50 -> 0.00, ailerons 0.70 -> 0.00"
+   },
+   "air": {
+    "ok": true,
+    "how": "wheel: elevator 0.00 -> 0.60, ailerons 0.00 -> -0.40; wheel: elevator 0.60 -> -0.50, ailerons -0.40 -> 0.70; wheel: elevator -0.50 -> 0.00, ailerons 0.70 -> 0.00"
+   }
+  }
+ }
+}

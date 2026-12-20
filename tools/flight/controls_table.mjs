@@ -1,0 +1,185 @@
+#!/usr/bin/env node
+// The owner's table of every cockpit control (step B6, decision ق70): docs/cockpit-controls-table.md, in Arabic.
+// One row per control of data/cockpit-controls.json, grouped by panel area: its name (Arabic, the English label in <bdi>), its
+// function (fn_ar with the {{v:id}} tokens resolved by site/v2/flight/ui.js factTxt, the same text the cockpit card shows), whether
+// it works in the cockpit and in the air (docs/controls-check.json, written by tools/flight/controls_check.mjs), and its source
+// made readable (document and printed page). Then «أزرار تحتاج تأكيد»: every confirmed:false row with confirm_why_ar.
+//   node tools/flight/controls_table.mjs           writes docs/cockpit-controls-table.md
+//   node tools/flight/controls_table.mjs --check   fails when the file is stale
+// Deterministic: no time, the order of the data file inside a fixed order of areas.
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { factTxt } from "../../site/v2/flight/ui.js";
+import { loadCtx } from "./controls_check.mjs";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
+export const OUT_FILE = "docs/cockpit-controls-table.md";
+
+// the areas of the panel, in reading order: a group of the data (its Arabic name from "groups"), or the rows of a camera that
+// belong to no group (named here)
+const AREAS = [
+  ["cam:pfd", "الشاشة الرئيسية <bdi>PFD</bdi>"], ["pfd_left"], ["pfd_right"], ["softkeys"],
+  ["audio"],
+  ["cam:mfd", "الشاشة متعددة الوظائف <bdi>MFD</bdi> وشريط المحرك"], ["mfd_left"], ["afcs"], ["mfd_right"], ["mfd_softkeys"],
+  ["cam:panel", "اللوحة الرئيسية: العدادات الاحتياطية والبوصلة وزر الشاشة الاحتياطية"],
+  ["cam:switches", "لوحة المفاتيح: المفاتيح الرئيسية والإشعال والمقابس والهواء"], ["lights"], ["dimmers"], ["breakers"],
+  ["cam:pedestal", "القاعدة الوسطى: الخانق والخليط والقلابات والموازنة وفرامل الوقوف"],
+  ["cam:fuel", "الوقود: المحدِّد وصمام القطع"],
+  ["cam:eye", "المقودان والدواسات والميكروفون"], ["wheel_left"], ["wheel_right"],
+];
+// why a row is read, not operated (the 10 display rows): in our words, from the check's English "why"
+const READ_ONLY_AR = {
+  magnetic_compass: "بوصلة مغناطيسية تُقرأ ولا تُشغَّل، ولا تحتاج كهرباء",
+  aoa: "أضواء زاوية الهجوم تُقرأ ولا تُشغَّل",
+  pfd: "مساحة الشاشة الرئيسية؛ مقابضها ومفاتيحها صفوف مستقلة في هذا الجدول",
+  mfd: "مساحة الشاشة متعددة الوظائف؛ مقابضها ومفاتيحها صفوف مستقلة في هذا الجدول",
+  eis: "شريط المحرك على يسار الـMFD: قراءات فقط، ومفاتيح صفحاته هي المفاتيح الوظيفية",
+  sb_asi: "عداد سرعة احتياطي يعمل بضغط الهواء، يُقرأ فقط",
+  sb_ai: "أفق احتياطي يعمل بالفاكيوم، يُقرأ فقط",
+  sb_alt: "مقياس ارتفاع احتياطي يُقرأ؛ مقبض ضبطه صف مستقل (sb_alt_baro)",
+  gi275: "شاشة الجهاز الاحتياطي الإلكتروني؛ مقبضه صف مستقل (gi275_knob)",
+  hour_meter: "عدّاد ساعات يعدّ فقط، لا شيء فيه يُشغَّل",
+};
+// the notes inside a source, in Arabic (an unknown note stays in English inside <bdi>)
+const NOTE_AR = {
+  "hotspot aoa_indicator text only": "نص بطاقة الجهاز فقط",
+  "bezel knobs control the NAV radios, no detail": "مقابض الحافة تتحكم بأجهزة الملاحة، بلا تفصيل",
+  "bezel knobs control the COM radios, no detail": "مقابض الحافة تتحكم بأجهزة الاتصال، بلا تفصيل",
+  "NAV audio keys": "مفاتيح سماع الملاحة",
+  "selected altitude": "الارتفاع المختار",
+  "REV mode, other autopilot": "وضع REV، لطيار آلي آخر",
+  "mode table only": "جدول الأوضاع فقط",
+  "analogue, other autopilot": "مماثل، لطيار آلي آخر",
+  "identical bezels": "الحافتان متطابقتان",
+  "identical bezels; bezel knobs control the COM radios, no detail": "الحافتان متطابقتان؛ مقابض الحافة تتحكم بأجهزة الاتصال، بلا تفصيل",
+  "the IM and CRG predate it": "الدليلان أقدم منه",
+  "MET switch, each half separately": "مفتاح الموازنة الكهربائية، كل نصف وحده",
+  "flight director activation table": "جدول تشغيل موجّه الطيران",
+};
+const DOCS = [
+  [/^CRG 190-00384-13B\s*/, () => "دليل الطيار المختصر (<bdi>CRG 190-00384-13B</bdi>)"],
+  [/^IM 172S NAV III r3 Supplement (\d+)\s*/, (m) => `دليل المعلومات، الملحق ${m[1]}`],
+  [/^IM 172S NAV III r3\s*/, () => "دليل معلومات <bdi>172S NAV III</bdi>"],
+  [/^Supplement (\d+)\s*/, (m) => `دليل المعلومات، الملحق ${m[1]}`],
+];
+
+const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
+// Latin runs of an Arabic text (escaped HTML, with <bdi> elements already in it) go inside <bdi>
+const LATIN = /(?:[0-9]+(?=[A-Za-z]))?[A-Za-z](?:[A-Za-z0-9_.\/+%°'-]|&(?:amp|lt|gt|quot|#39);|[ ,()]+(?=[A-Za-z0-9(])|\)+)*/g;
+export function bdiLatin(html) {
+  return html.split(/(<bdi\b[^>]*>.*?<\/bdi>)/).map((part, i) => {
+    if (i % 2) return part.replace(/^<bdi\b[^>]*>/, "<bdi>");
+    return part.replace(LATIN, (m) => {
+      let run = m, tail = "";
+      while (/[ ,.\/'(-]$/.test(run)) { tail = run.slice(-1) + tail; run = run.slice(0, -1); }
+      const open = (run.match(/\(/g) || []).length, close = (run.match(/\)/g) || []).length;
+      if (close > open && run.endsWith(")")) { tail = ")" + tail; run = run.slice(0, -1); }
+      return run ? `<bdi>${run}</bdi>${tail}` : m;
+    });
+  }).join("");
+}
+// "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); CRG 190-00384-13B p.113 (PDF 131)" -> documents with their printed pages
+export function sourceAr(src) {
+  const s = String(src || "").trim();
+  if (/^not in /i.test(s) || /^Not in sources/.test(s)) {
+    const note = /\(([^)]*)\)\s*$/.exec(s);
+    const base = /^not in IM .* nor CRG/i.test(s) ? "ليس في دليل المعلومات ولا في دليل الطيار المختصر" : "ليس في مصادرنا";
+    return base + (note ? ` (${NOTE_AR[note[1]] || `<bdi>${note[1]}</bdi>`})` : "");
+  }
+  // split at "; " outside parentheses
+  const parts = []; let depth = 0, cur = "";
+  for (const ch of s) {
+    if (ch === "(") depth++; else if (ch === ")") depth--;
+    if (ch === ";" && depth === 0) { parts.push(cur.trim()); cur = ""; } else cur += ch;
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  let last = null;
+  const docs = [];   // [name, [page or page with notes, ...]] in order, a piece with no document name continues the one before
+  for (let p of parts) {
+    let name = "";
+    for (const [re, f] of DOCS) { const m = re.exec(p); if (m) { name = f(m); p = p.slice(m[0].length); break; } }
+    p = p.replace(/\s*\(PDF [^)]*\)/g, "");
+    const notes = [];
+    p = p.replace(/\s*\(([^)]*)\)/g, (_, n) => { notes.push(NOTE_AR[n] ? bdiLatin(NOTE_AR[n]) : `<bdi>${n}</bdi>`); return ""; });
+    p = p.replace(/,\s*Figure ([\d-]+) sheet (\d+)/, (_, f, sh) => { notes.push(`الشكل <bdi>${f}</bdi> الورقة <bdi>${sh}</bdi>`); return ""; });
+    p = p.replace(/\s+for 121\.500$/, () => { notes.push("لتردد الطوارئ"); return ""; });
+    // "7-15 to 7-19" and "7-68 - 7-69" are ranges of pages; "16-17" stays as printed
+    const pages = p.replace(/^p\.\s*/, "").split(/,\s*p\.\s*|,\s*/).map((x) => x.trim()).filter(Boolean)
+      .map((x) => x.split(/\s+(?:to|-)\s+/).map((y) => `<bdi>${y.replace(/^p\./, "")}</bdi>`).join(" إلى "));
+    const pg = pages.join("، ") + (notes.length ? ` (${notes.join("؛ ")})` : "");
+    // the pages of one document stay together, in the order the source first names it
+    let d = name ? docs.find((x) => x[0] === name) : last;
+    if (!d) { d = [name, []]; docs.push(d); }
+    if (pg) d[1].push(pg);
+    last = d;
+  }
+  const out = docs.map(([name, pgs]) => `${name}${name && pgs.length ? ": " : ""}${pgs.length ? "ص " + pgs.join("، ") : ""}`);
+  return out.join("؛ ");
+}
+
+const ONLY = { "2017-2022": "بنسخة 2017–2022 فقط", "2023+": "بنسخة 2023 وما بعدها فقط" };
+export function buildTable() {
+  const C = J("data/cockpit-controls.json"), V = J("data/c172s-training-values.json"), CK = J("docs/controls-check.json").controls;
+  const rows = C.controls, G = C.groups || {}, AIR = loadCtx().ENVS.air, NF = new Intl.NumberFormat("en-US");
+  const fn = (s) => bdiLatin(factTxt(s, {}, V));
+  const areaOf = (c) => c.group || "cam:" + c.camera;
+  const known = new Set(AREAS.map((a) => a[0]));
+  for (const c of rows) {
+    if (!known.has(areaOf(c))) throw new Error(`${c.id}: area ${areaOf(c)} is not in AREAS`);
+    if (!CK[c.id]) throw new Error(`${c.id}: not in docs/controls-check.json (run node tools/flight/controls_check.mjs)`);
+    if (c.type === "display" && !READ_ONLY_AR[c.id]) throw new Error(`${c.id}: a display row needs READ_ONLY_AR`);
+    if (c.confirmed === false && !c.confirm_why_ar) throw new Error(`${c.id}: confirmed:false without confirm_why_ar (tools/flight/mk_controls.mjs)`);
+  }
+  const op = rows.filter((c) => c.type !== "display");
+  const okC = op.filter((c) => CK[c.id].cockpit.ok), okA = op.filter((c) => CK[c.id].air.ok), unc = rows.filter((c) => c.confirmed === false);
+  const partly = rows.filter((c) => c.confirmed !== false && c.confirm_why);
+  const inV = (v) => rows.filter((c) => !c.variant || c.variant === v).length;
+  const L = [];
+  L.push("# جدول عناصر قمرة سيسنا <bdi>172S</bdi> (لوحة <bdi>G1000</bdi>)", "");
+  L.push("> للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.", ">");
+  L.push("> ملف مولَّد: يكتبه <bdi>`node tools/flight/controls_table.mjs`</bdi> من <bdi>`data/cockpit-controls.json`</bdi> و<bdi>`docs/controls-check.json`</bdi>، فلا يُعدَّل باليد.", ">");
+  L.push(`> **عمود «يشتغل بالطيران؟» اليوم من فحص منطق الأنظمة بالجو** (<bdi>\`tools/flight/controls_check.mjs\`</bdi>: على ارتفاع ${NF.format(AIR.alt_ft)} قدم وسرعة ${NF.format(AIR.gs_kt)} عقدة، المحرك يعمل والإلكترونيات شغّالة). يُعاد تأكيده على صفحة الطيران نفسها بعد مراحل الطيران.`, "");
+  L.push("## الأعداد", "");
+  L.push("| البند | العدد |", "|---|---|");
+  L.push(`| كل العناصر | ${rows.length} (نسخة 2017–2022: ${inV("2017-2022")}، نسخة 2023 وما بعدها: ${inV("2023+")}) |`);
+  L.push(`| تُشغَّل (زر، مفتاح، مقبض، ذراع، قاطع) | ${op.length} |`);
+  L.push(`| تُقرأ فقط (عدادات وشاشات، ليست أزراراً) | ${rows.length - op.length} |`);
+  L.push(`| يشتغل بالقمرة | ${okC.length} من ${op.length} |`);
+  L.push(`| يشتغل بمنطق الأنظمة بالجو | ${okA.length} من ${op.length} |`);
+  L.push(`| يحتاج تأكيد (<bdi>confirmed: false</bdi>) | ${unc.length} |`, "");
+  L.push(`ومعها ${partly.length} عنصراً وظيفتهم الأساسية موثّقة لكن فيها تفصيل مفترض (مثل حدود نطاق التردد أو خطوة النقرة)، وهذا مكتوب في البيانات (<bdi>confirm_why</bdi>) ولا يجعلها «تحتاج تأكيد».`, "");
+  L.push("مفتاح <bdi>CHKLIST</bdi> بالـ<bdi>MFD</bdi> وصفحة قائمة الفحص يكملها المسار الثاني (الخطوة <bdi>B6-A</bdi>)؛ فحص اليوم يقبل كلماتها بلا أثر.", "");
+  for (const [key, title] of AREAS) {
+    const list = rows.filter((c) => areaOf(c) === key);
+    if (!list.length) continue;
+    L.push(`## ${bdiLatin(title || G[key] || key)}`, "");
+    L.push("| الاسم | الوظيفة | يشتغل بالقمرة؟ | يشتغل بالطيران؟ | مصدر الوظيفة |", "|---|---|---|---|---|");
+    for (const c of list) {
+      const k = CK[c.id], ro = c.type === "display";
+      const name = `${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>${c.variant ? `<br>(${ONLY[c.variant]})` : ""}${c.confirmed === false ? "<br>**يحتاج تأكيد**" : ""}`;
+      const yes = (r, air) => r.ok ? (ro ? `لا يُشغَّل، ليس زراً: ${bdiLatin(factTxt(READ_ONLY_AR[c.id]))}. يعرض قراءته${air ? " بالجو" : ""}: نعم` : air ? "نعم (منطق الأنظمة بالجو)" : "نعم") : `لا: <bdi>${factTxt(r.how)}</bdi>`;
+      L.push(`| ${cell(name)} | ${cell(fn(c.fn_ar))} | ${cell(yes(k.cockpit, false))} | ${cell(yes(k.air, true))} | ${cell(sourceAr(c.src))} |`);
+    }
+    L.push("");
+  }
+  L.push("## أزرار تحتاج تأكيد", "");
+  L.push(`${unc.length} عنصراً المصدر لا يذكر وظيفتهم كاملة، فطُبّقت أقرب وظيفة منطقية، وكلها تشتغل بهذه الوظيفة بالقمرة وبمنطق الأنظمة بالجو. السبب لكل واحد:`, "");
+  L.push("| الاسم | لماذا يحتاج تأكيد |", "|---|---|");
+  for (const c of unc) L.push(`| ${cell(`${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>`)} | ${cell(fn(c.confirm_why_ar))} |`);
+  L.push("");
+  return { text: L.join("\n"), counts: { total: rows.length, operable: op.length, cockpit: okC.length, air: okA.length, confirm: unc.length, partly: partly.length } };
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]);
+if (isMain) {
+  const { text, counts } = buildTable();
+  if (process.argv.includes("--check")) {
+    const cur = fs.existsSync(ROOT + OUT_FILE) ? fs.readFileSync(ROOT + OUT_FILE, "utf8") : "";
+    if (cur !== text) { console.error(`${OUT_FILE} is stale: run node tools/flight/controls_table.mjs`); process.exit(1); }
+    console.log(`${OUT_FILE}: up to date`, JSON.stringify(counts));
+  } else {
+    fs.writeFileSync(ROOT + OUT_FILE, text);
+    console.log(`${OUT_FILE}:`, JSON.stringify(counts));
+  }
+}
