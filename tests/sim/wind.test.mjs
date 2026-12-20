@@ -106,6 +106,39 @@ test("turbulence: σ of each component within ±15 % of the Dryden-form value ov
   assert.ok(Math.abs(pooled / hi[0] - 1) <= 0.15, `high pooled ${pooled} vs ${hi[0]}`);
 });
 
+// The turbulence components u, v, w over a seeded run at a fixed height and speed (the σ test above passes for any filter
+// coefficient, since x ← a·x + σ√(1 − a²)·n keeps σ² whatever a is: this one checks the time scale)
+function series(seed, level, agl_m, tas_ms, sec) {
+  const w = createWind(P, { seed });
+  w.set({ dir_deg: 0, kt: 0, turb: level });
+  const to = 180 * DEG, c = Math.cos(to), s = Math.sin(to);
+  const n = Math.round(sec / H), xs = [new Float64Array(n), new Float64Array(n), new Float64Array(n)];
+  for (let i = 0; i < n; i++) {
+    w.step(H, { agl_m, tas_ms });
+    const [N, E, D] = w.at({ agl_m }).w_ned;
+    xs[0][i] = N * c + E * s; xs[1][i] = -N * s + E * c; xs[2][i] = D;
+  }
+  return { xs, l: w.turbParams(agl_m, level).l };
+}
+const acf = (x, lag) => { let a = 0, b = 0; for (let i = 0; i + lag < x.length; i++) { a += x[i] * x[i]; b += x[i] * x[i + lag]; } return b / a; };
+
+test("turbulence time scale: the step coefficient is exp(−V·h/L) and the correlation at the lag L/V is e⁻¹ (review B2)", () => {
+  // 30 simulated minutes each: low altitude (500 ft, moderate, 50 m/s; u and w have different L) and above
+  // turb.high_base_ft (4000 ft, light, 60 m/s; L = turb.l_high_ft)
+  assert.ok(4000 > P.v("turb.high_base_ft") && 500 < P.v("turb.low_top_ft"));
+  for (const [seed, level, hft, V] of [[31, 2, 500, 50], [32, 1, 4000, 60]]) {
+    const { xs, l } = series(seed, level, hft * FT, V, 1800);
+    for (const k of [0, 2]) {
+      const x = xs[k], a = Math.exp((-V * H) / l[k]);
+      // the fitted one-step coefficient Σx·x₊₁/Σx² of a first-order Gauss–Markov process: standard error √((1 − a²)/n)
+      const se = Math.sqrt((1 - a * a) / x.length);
+      near(acf(x, 1), a, 5 * se, `${hft} ft comp ${k}: one-step coefficient`);
+      // the correlation time is L/V: at that lag the autocorrelation is e⁻¹ (sampling spread ≈ ±0.06 over 30 minutes)
+      near(acf(x, Math.round(l[k] / V / H)), Math.exp(-1), 0.12, `${hft} ft comp ${k}: correlation at L/V = ${(l[k] / V).toFixed(2)} s`);
+    }
+  }
+});
+
 test("turbulence scale and intensity: the low-altitude form, continuous at the top of the low model, blended above", () => {
   const w = createWind(P);
   const top = P.v("turb.low_top_ft"), base = P.v("turb.high_base_ft");
