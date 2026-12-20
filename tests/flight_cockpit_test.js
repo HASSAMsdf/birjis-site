@@ -621,7 +621,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         const t = (await targets(pg, 'yoke')).sort((a, b) => b.own - a.own)[0];
         if (t) {
           await tap(pg, o, t);
-          const zs = await zoomsIn(pg), bad = [], keysSeen = [];
+          const zs = await zoomsIn(pg), bad = [], keysSeen = [], colours = [];
           for (const zz of zs) {
             if (!(await st(pg)).sheet) { await closeAll(pg); await view(pg, yv); await tap(pg, o, t); }
             await pg.locator(`.fl-sheet [data-zoom="${zz.i}"]`).click(); await settle(pg);
@@ -636,7 +636,22 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
               });
             }, keys);
             for (const k of z) { keysSeen.push(k.id); if (!k.own || k.small || k.centre !== k.id) bad.push(`${k.id}: own ${k.own}, centre on ${k.centre}`); }
-            if (col < MIN_COLOURS) bad.push(`«${zz.label}»: ${col} colours (a flat view)`);
+            // a flat view = few colours AND an element of the zoom not seen (the camera inside a wheel or a panel: the old mixed frame
+            // gave 5 colours and the keys' centres on the wheel's button). A close-up of one dark element (the hand mic alone, the
+            // panel zoom of the cluster round the right wheel) has few colours too, but its element is there, under its own button
+            const unseen = await pg.evaluate((ids) => {
+              window.__flight.hits();
+              const L = document.querySelector('.fl-hitlayer').getBoundingClientRect(), rs = window.__flight.rects();
+              return ids.filter((id) => !rs.some((r) => {
+                if (r.id !== id || !r.visible) return false;
+                const x = L.left + r.x + r.w / 2, y = L.top + r.y + r.h / 2;
+                if (x <= L.left || y <= L.top || x >= L.right || y >= L.bottom) return false;
+                const hb = document.elementFromPoint(x, y)?.closest('.fl-hit');
+                return !!hb && hb.dataset.ids.split(' ').includes(id);
+              }));
+            }, zz.ids.filter((id) => id !== 'yoke'));
+            if (col < MIN_COLOURS && unseen.length) bad.push(`«${zz.label}»: ${col} colours and ${unseen.length} of its elements not seen (${unseen.slice(0, 4)}): a flat view`);
+            colours.push(`«${zz.label}» ${col}`);
             await pg.screenshot({ path: path.join(SHOTS, `${tag}-yoke-zoom-${zz.i}.png`) });
             if (keys.includes('ptt')) {   // PTT held from its own button there
               const pt = (await targets(pg, 'ptt')).find((x) => x.kind === 'one');
@@ -646,11 +661,11 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
             }
           }
           const wheelKeys = ROWS.filter((c) => /^wheel_/.test(c.group || '')).map((c) => c.id);
-          res = { zs, bad, missing: wheelKeys.filter((id) => !keysSeen.includes(id)), how: `${t.kind} ${t.group || ''}`.trim() };
+          res = { zs, bad, colours, missing: wheelKeys.filter((id) => !keysSeen.includes(id)), how: `${t.kind} ${t.group || ''}`.trim() };
         }
       }
       ok(res && res.zs.length >= 2 && !res.bad.length && !res.missing.length,
-        `${tag} the wheel's sheet (tapped ${res && res.how}) zooms ${res ? res.zs.map((z) => `«${z.label}»`).join(', ') : 'none'}: real views, each wheel key its own button at its centre, PTT held there ${res ? `${res.bad.join('; ')} missing ${JSON.stringify(res.missing)}` : ''}`);
+        `${tag} the wheel's sheet (tapped ${res && res.how}) zooms ${res ? res.zs.map((z) => `«${z.label}»`).join(', ') : 'none'}: real views (${res ? res.colours.join(', ') : ''} colours), each wheel key its own button at its centre, PTT held there ${res ? `${res.bad.join('; ')} missing ${JSON.stringify(res.missing)}` : ''}`);
       await closeAll(pg);
     }
     {   // the card never covers the scene (decision ق57): it opens over the mode panel, the stage keeps its size, no visible element's
@@ -659,7 +674,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const snap = await pg.evaluate(() => window.__flight.sys.serialize()), res = [];
       const stepIds = ROWS.filter((c) => kindOf(c) === 'press' || (kindOf(c) === 'positions' && !springOnly(c))).map((c) => c.id);
       const stageSize = () => pg.evaluate(() => { const r = document.querySelector('.fl-stage').getBoundingClientRect(); return `${Math.round(r.width)}x${Math.round(r.height)}`; });
-      for (const v of (await views(pg)).filter((v) => ['eye', 'pfd', 'switches', 'yoke'].includes(v.preset) && v.part === 0)) {
+      for (const v of (await views(pg)).filter((v) => v.part === 0)) {   // the first part of every view of the bar
         await closeAll(pg); await view(pg, v);
         const size0 = await stageSize();
         const ones = await pg.evaluate((ok) => {   // own buttons of elements a tap steps or presses (no sheet), nearest that corner first
