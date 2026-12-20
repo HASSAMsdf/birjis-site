@@ -633,7 +633,8 @@ action, checked }], finished, hasNext, goNext, canReturn, ids: { group, list, it
   file (the subscriber's texts arriving, the other panel's lists after a variant switch: main.js serialize → new sys → restore) finds
   the place and RETURN's place again by id, else the same position clamped (a list that panel lacks: the one at its position, from its
   first item); checks of lists and items the new file lacks are dropped, not moved (review of B6-A; `checklists.test.mjs`, and the
-  subscriber block of `flight_cockpit_test.js` switches the panel on em_low_vacuum).
+  subscriber block of `flight_cockpit_test.js` switches the panel on em_low_vacuum). `restore()` reads the file again the same way; a
+  file without ids (lists of strings) keeps the place by position (`avionics-gdu.test.mjs`, the round trip).
 - No file: CHKLIST dim; CHECK, EMERGCY and RETURN dim; the page says NO CHECKLIST FILE; EXIT works (ق62).
 - `data/avionics.json` `checklist_page` notes each behaviour with its source; `cursor_start`, `ent_group`, `ent_checked`, `scroll_to_next`,
   `next`, `power_loss`, `no_file` and `file_line` are `confirmed:false` with the reason (TODO-VERIFY «قوائم الفحص بالشاشة…»).

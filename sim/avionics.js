@@ -1469,14 +1469,14 @@ export function createGdu(P, opts = {}) {
     return chkCache.groups;
   }
   // a place { g, l, item } in the file G: by its ids (at) where the file has them, else the same position clamped to the file (a list
-  // the file lacks: the one at its position, from its first item)
+  // the file lacks: the one at its position, from its first item). A file without ids (a test's lists of strings) keeps positions.
   function chkFind(G, p, at) {
     const idx = (arr, id) => (id != null ? arr.findIndex((x) => x.id === id) : -1);
     let g = at ? idx(G, at.g) : -1;
     if (g < 0) g = clamp(Math.round(Number(p.g)) || 0, 0, G.length - 1);
     const L = G[g].lists;
     let l = at ? idx(L, at.l) : -1;
-    const same = l >= 0 || !at;
+    const same = l >= 0 || !at || at.l == null;
     if (l < 0) l = clamp(Math.round(Number(p.l)) || 0, 0, L.length - 1);
     const I = L[l].items;
     let item = at && same ? idx(I, at.i) : -1;

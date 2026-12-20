@@ -625,6 +625,27 @@ test("softkey rows follow the data: 12 keys, labels, BACK, blank keys do nothing
     assert.equal(SRC.includes('"OPTN 1"'), false, "labels come from the data, not the code");
   }
 });
+// review of B6-A: restore() reads the checklist file again and finds the place by its ids; a file without ids (this test's lists of
+// strings) keeps the place by position, so a serialize/restore round trip leaves the cursor and the checks where they were
+test("checklists: a serialize/restore round trip keeps the place and the checks, with a file without ids too", () => {
+  const g = mk(PARKED);
+  pressLabel(g, "mfd", "CHKLIST");
+  turn(g, "mfd", "outer", -1); turn(g, "mfd", "inner", 1); key(g, "mfd.ent");   // the second list (CRUISE)
+  key(g, "mfd.ent");
+  const before = g.out.mfd.chklist;
+  assert.deepEqual([before.list, before.item, before.items.map((i) => i.checked)], [1, 1, [true, false]]);
+  g.restore(g.serialize()); S(g, 0.1, PARKED);
+  const after = g.out.mfd.chklist;
+  assert.deepEqual([after.list, after.item, after.field, after.items.map((i) => i.checked)], [1, 1, "items", [true, false]]);
+  // RETURN's place too: EMERGCY, a round trip, RETURN comes back to CRUISE's second item
+  pressLabel(g, "mfd", "EMERGCY");
+  assert.equal(g.out.mfd.chklist.groups[g.out.mfd.chklist.group].emergency, true);
+  g.restore(g.serialize()); S(g, 0.1, PARKED);
+  pressLabel(g, "mfd", "RETURN");
+  const back = g.out.mfd.chklist;
+  assert.deepEqual([back.group, back.list, back.item, back.items.map((i) => i.checked)], [0, 1, 1, [true, false]]);
+});
+
 test("softkey lit rule (data softkey_levels.rules.lit): CDI never on at GPS, NAV1 or NAV2; BRG1, DCLTR and TRAFFIC on away from off", () => {
   assert.equal(AV.softkey_levels.rules.lit.confirmed, false, "the CRG is silent on the CDI key's look");
   for (const env of [PARKED, FLIGHT]) {
