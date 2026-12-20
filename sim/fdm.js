@@ -404,9 +404,12 @@ export function createFdm(P, opts = {}) {
       if ("z_m" in o) S.pos_w[2] = num(o.z_m, S.pos_w[2]);
       if ("msl_m" in o) S.pos_w[1] = num(o.msl_m, S.pos_w[1]);
       if ("q" in o && Array.isArray(o.q) && o.q.length === 4) S.q = qNorm(o.q.map((x) => num(x, 0)));
-      if ("hdg_deg" in o || "pitch_deg" in o || "roll_deg" in o) {
+      // onGround: true is the static pose: wings level and the pitch 0 unless the partial gives them (or a q); the last
+      // flight's attitude would put the aircraft on the ground banked and nose high (review R2)
+      const level = o.onGround === true && !("q" in o);
+      if ("hdg_deg" in o || "pitch_deg" in o || "roll_deg" in o || level) {
         const [ps, th, ph] = qToEuler(S.q);
-        S.q = qFromEuler(num(o.hdg_deg, ps * RAD) * DEG, num(o.pitch_deg, th * RAD) * DEG, num(o.roll_deg, ph * RAD) * DEG);
+        S.q = qFromEuler(num(o.hdg_deg, ps * RAD) * DEG, num(o.pitch_deg, level ? 0 : th * RAD) * DEG, num(o.roll_deg, level ? 0 : ph * RAD) * DEG);
       }
       if (o.onGround === true) {
         // the static pose: the tyres on the ground under the CG (the struts settle from there)

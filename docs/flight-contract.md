@@ -1304,7 +1304,9 @@ fdm.af, fdm.wind, fdm.gear, fdm.ground; getters fdm.t, fdm.crashed ({ cause, t, 
   `impact_g` and resets the gear.
 - **setState** keys: `t, chocks, wx, load, fuel, ctl, eng, crashed` and the pose keys `pos_w, q, v_b, w_b, hdg_deg,
   pitch_deg, roll_deg, x_m, z_m, msl_m, onGround` (`onGround: true` = the static pose's tyres on the ground under the CG,
-  velocities zero; the struts settle from there in about a second).
+  velocities zero, wings level and pitch 0 unless the same partial gives `pitch_deg`, `roll_deg` or `q` (review R2: the last
+  flight's attitude put the aircraft on the ramp banked and nose high, and it crashed at once); the heading stays unless
+  given; the struts settle from there in about a second).
 - **State** = `{ v: 1, t, pos_w, q, v_b, w_b, cg_s, chocks, crashed: null | { cause, t, id }, load, fuel, wx, ctl, eng,
   impact_g, flags: { horn, stalled, overspeed, flapOver, overG, inAir, bounds }, gear, wind }`; plain JSON; `restore`
   throws on another `v` and clears the pending events.

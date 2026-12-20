@@ -139,6 +139,27 @@ test("the static pose on the ramp: level, the weight on the three tyres, agl_ft 
   near(e.kcas, 0, 1e-9, "no airspeed in calm air");
 });
 
+test("setState({ onGround: true }) after a banked, nose-high flight is the static pose: level, quiet, no crash (review R2)", () => {
+  const f = mk({ state: { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, pitch_deg: 25, roll_deg: 40, v_b: [50, 0, 0] } });
+  run(f, 0.5);
+  assert.ok(f.sens().pitch_deg > 20 && f.sens().roll_deg > 35, "flying nose high and banked");
+  f.setState(RAMP);
+  const s0 = f.sens();
+  near(s0.pitch_deg, 0, 1e-9, "pitch at once");
+  near(s0.roll_deg, 0, 1e-9, "roll at once");
+  near(((s0.hdg_deg - RAMP.hdg_deg + 540) % 360) - 180, 0, 1e-9, "the partial's heading");
+  const ev = run(f, 3, { ctl: { park: true } });
+  assert.deepEqual(ev, [], "no crash, no tail strike");
+  assert.equal(f.crashed, null);
+  assert.ok(Math.abs(f.sens().pitch_deg) < 0.5 && Math.abs(f.sens().roll_deg) < 0.05, `${f.sens().pitch_deg} ${f.sens().roll_deg}`);
+  // a partial that gives the attitude keeps it; without onGround the old attitude stays
+  f.setState({ ...RAMP, roll_deg: 1.5, pitch_deg: 0.5 });
+  near(f.sens().roll_deg, 1.5, 1e-9, "a given roll");
+  near(f.sens().pitch_deg, 0.5, 1e-9, "a given pitch");
+  f.setState({ x_m: 0, z_m: -3000, msl_m: 1500 });
+  near(f.sens().roll_deg, 1.5, 1e-9, "a teleport in the air keeps the attitude");
+});
+
 test("parked 600 s with the parking brake SET: drift under 1 mm, no jitter, no events", () => {
   const f = mk({ state: RAMP });
   const ev = run(f, 10, { ctl: { park: true } });
