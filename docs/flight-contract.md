@@ -234,7 +234,7 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
 
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), move(id, [dx, dy]), state(), camera(name),
-mode(name), hits(), view(), env, card(id) }` (`card(id)` = the element's card as a tap opens it, step B6-A; `view()` = the snapshot handed to the displays this frame, `env` = a copy of the parked environment). Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
+mode(name), hits(), view(), env, card(id) }` (`card(id)` = the element's card as a tap opens it, step B6-A; `view()` = the snapshot handed to the displays this frame, `env` = a copy of the env the loop handed to `sys.step` at its last step, the parked environment on the start screen). Phase 4 (F14) adds `window.__sim` = `sim/hook.js` on the page's loop (see «Phase 4, F13–F14»).
 
 ## Phase 3b: every control does its real job (owner addendum, decision 23)
 The owner's addendum overrides everything above that mentions `simplified`: no control stays decorative, and every control works in
@@ -1604,7 +1604,7 @@ ap.restore(o)   // throws on another v      ap.reset()
   ×0.5 (outside the range, calm too) settle FLC to 3.9 kt. The range first written (Kp 0.06–0.10, Ki 0.02–0.04, Kd
   0.04–0.10, with L = 1) was never flown at its corners: three of the eight still swung at 30–45 fpm.
 
-### The mini loop `tests/sim/lib/miniloop.mjs` (a test helper; F13's `sim/loop.js` replaces it)
+### The mini loop `tests/sim/lib/miniloop.mjs` (a test helper of F12; deleted in F13, `sim/loop.js` replaced it; the record of F12)
 ```js
 createMiniLoop({ P, sys, fdm, airdata, autopilot, engine?, arrays = {}, trimStandIn = true }) → loop
 loop.step(h) → { servo, env }      loop.run(seconds, h = 1/120, each?) → steps
@@ -1658,12 +1658,115 @@ serialize/restore bit for bit, and a deterministic closed loop in turbulence wit
    inside the calm range above (R4) — never widen a target, and re-run the whole file: the range is about porpoising, not
    FLC. FLC (2.92 kt against 3) is the closest; its slow tail is the AFCS's FLC law with these gains, set mostly by the
    pitch Ki (keep it near 0.04 or higher: 0.028 misses, 0.056 gives 2.2–2.7 kt).
-4. F13 replaces the mini loop in these tests by `sim/loop.js`.
+4. F13 replaces the mini loop in these tests by `sim/loop.js`. Done (ق112–ق113): the tests run on `sim/loop.js`, the
+   stand-ins are gone (F9 gives the torque and moves the trim), and the numbers did not change, so `apsv.*` stayed.
 
 Seen on the way, not F12's: full throttle in level flight runs the engine to 2750–2780 RPM at 124–127 KIAS, above
 `engine.rpm_max` (2700; review R6's item). In ALT hold at 62–70 KIAS with the power fixed, light turbulence lets the
 speed decay to 34–45 KIAS at the 15° pitch limit with 20–71 ft deviations: the AFCS has no underspeed protection and the
 pilot owns the power.
+
+## Phase 4, F13–F14: `sim/loop.js`, `sim/hook.js` and the page's loop as built (ق113–ق117)
+This section wins over «Later steps» above where the two differ.
+
+### `sim/loop.js` (F13, ق113; `setSys` and the env after `setState` in F14)
+```js
+import { createLoop, STEP, MAX_STEPS, MAX_FRAME } from "sim/loop.js";   // 1/120 s, 8 steps a frame, 0.25 s a frame
+createLoop({ P, sys, fdm, airdata, autopilot, arrays? }) → loop
+loop.step(h = STEP) → { env, servo, ad }     loop.advance(dt) → steps (the page's frame; 0 while paused)
+loop.pause() / resume() / paused              loop.events(src?) → [{ ...event, src: "fdm" | "sys" }]
+loop.setArrays({ traffic, radioMessages, messages, checklists })   // the page's four arrays, non-null keys only
+loop.setState(partial)   // fdm.setState, airdata.reset, autopilot.reset; env, ad and servo dropped until the next step
+loop.setChocks(on) / chocks      loop.setSys(s) / sys (a getter)      loop.env / servo / ad / t / steps
+loop.serialize() → { v: 1, sys, fdm, airdata, autopilot }            loop.restore(o)
+```
+- One step, in this order: (1) `ctl = { ...sys.out.ctl, flaps_deg, trim }` (the chocks are the fdm's own state);
+  (2) `servo = autopilot.step(h, sys.out.ap, fdm.sens(), ctl)`, its `elevator` / `aileron` added to the pilot's;
+  (3) `fdm.step(h, { ctl, eng: { thrust_n, torque_nm, rpm }, fuel: { l_gal, r_gal } })` (the propeller and the fuel of the
+  systems' last step: one step late, ق96); (4) `ad = airdata.step(h, fdm.sens(), sys.out)`; (5) `env = { ...fdm.env(),
+  ias_kt, vs_fpm, palt_ft, alt_ft (the ADC's), ap_elev, ap_ail, ap_trim, ...arrays }`; (6) `sys.step(h, env)`; then the
+  step's events go to the queue (the fdm's first, then the systems'), at most 512 kept when nobody drains them.
+- `loop.env` is a copy of the env handed to `sys.step` at the last step; before any step, and after `setState` or
+  `restore` until the next step, it is `fdm.env()` with the arrays (no `ias_kt` then: the page's displays fall back on
+  the flight model's CAS through the IM's table, ق116). `loop.ad` / `loop.servo` are null in those moments.
+- `setSys(s)` keeps the old systems' pending events in the queue, then the next step drives the new object; the flight
+  model, the air data and the servos go on (the page's variant switch; the hook's air start).
+- `restore(o)` throws on another `v`, drops the restored systems' stale events and the whole queue, and sets `steps` to 0.
+  After `sys.restore` the systems recompute their derived outputs (`refresh`), so `serialize()` right after a restore is
+  not byte-equal to the snapshot; every step after it is the same bits as the run that made the snapshot.
+- **Determinism (ق117):** the same bits within one JavaScript engine (the page twice, Node twice, a worker thread). Not
+  across engines: Chromium 158's V8 and Node 22's V8 round `Math.cos`, `exp`, `atan2` and `asin` one ulp apart on some
+  arguments (measured), so 600 steps from one snapshot differ by about 1e-14 (relative) between the page and Node. A
+  replay that must be the same bits in both needs one engine, or the sim's own math functions (not done).
+- Cost (Node 22): one step 155–190 µs with the avionics; a snapshot about 15 KB of JSON.
+- Tests: `tests/sim/loop.test.mjs` (8 tests: the loop with fakes, a snapshot in the air restored into fresh parts, the
+  chocks at run-up RPM, and the cold-to-shutdown flight run three times at once, ق114); `tests/sim/autopilot.test.mjs`
+  runs on it (the mini loop is gone).
+
+### `sim/hook.js` (F14, ق115)
+```js
+import { createSimHook } from "sim/hook.js";   // imports trim.js, engine.js, wind.js, atmosphere.js only
+createSimHook({ P, loop, world, makeSys?, onSys? }) → hook
+//   makeSys(start, env) → a new systems object of the page's variant ("cold" | "running" | "air"); onSys(sys) told after
+hook.pause() / resume() / paused
+hook.step(n = 1) → state()           // paused only (throws "pause() before step(n)"), 1 ≤ n ≤ 72000 (ten minutes)
+hook.state() → { t, x_m, y_m, z_m, alt_ft, msl_ft, agl_ft, kias, kcas, ktas, gs_kt, vs_fpm, pitch, roll, hdg, trk,
+  alpha_deg, beta_deg, p_dps, q_dps, r_dps, nz, slip, turn_dps, aoa, onGround, wheels: [{ id, load_n, comp_m }],
+  flaps_deg, rpm, thrust_n, fuel_gal, mass_kg, cg_in, wind: { dir, kt }, horn, crashed, chocks, paused, steps, seed }
+hook.setState(partial) → state()     hook.teleport(name | { airport, runway, at }) → state()
+hook.trim(target) → trim result      hook.airStart() → trim result
+hook.input({ yoke, pedals, throttle, mixture, flaps, trim, park, ...any sys.set id }) → sys.sw
+hook.wind({ dir, kt, gust_kt, turb }) → wind.get()     hook.seed(n?) → the seed in use     hook.chocks(on?) → on
+hook.events() → the fdm's events (drained)             hook.serialize() / restore(o) → the loop's
+```
+- `state()`: `alt_ft` is the ADC's pressure altitude (the fdm's until the first step), `msl_ft` the CG's height,
+  `agl_ft` the airframe's ground datum above the ground (0 standing on the wheels: the CG is then 4.1 ft above the
+  ramp), `kias` the ADC's, `vs_fpm` the true one, `hdg`/`trk` in 0..360, `slip`/`turn_dps`/`aoa` the air data's,
+  `fuel_gal` both tanks, `seed` the wind's.
+- `setState(partial)`: `x_m`, `z_m`; one of `msl_ft`, `agl_ft` (msl = ground + agl − the CG's height above the datum),
+  `alt_ft` (a pressure altitude, found by bisection in the fdm's weather); `hdg`, `pitch`, `roll`; one of `kias`, `kcas`,
+  `ktas` (along the body's x axis); `onGround`; `t`; `controls` (as `input`); `flaps` (the systems' flap motor runs there
+  with the aircraft held, at most 20 s); `{ trimmed: true, ... }` is `trim()`. Ends with `loop.setState`.
+- `trim(target)`: target as `sim/trim.js` (`kias` | `kcas` | `ktas`, `alt_ft`, `vs_fpm`, `bank`, `hdg`, `x_m`, `z_m`,
+  `flaps`); the engine must run (an "air" start of the systems through `makeSys` when it does not); the chocks off; the
+  throttle that gives the trim's RPM at the mixture in use (`engine.throttleAt`), the trim wheel, the yoke's roll and the
+  rudder as the trim gives them, the pitch hands-off (a fallback to a held elevator when |trim| > 1); the parking brake
+  off; the flaps; 5 s of the systems alone with the aircraft held (the RPM settles); then `loop.setState`.
+- `airStart()`: `sys.air_start` [3000 ft, 100 KTAS, 2300 RPM] over the first airport, heading its first runway end's
+  heading, level, hands-off. The trim needs 2223 RPM there (TODO-VERIFY: the row says 2300).
+- Teleports: `ramp` (the first parking spot), `hold_XX` (the hold-short line of that runway end, facing the runway),
+  `rwy_XX` (the threshold, on the centreline, heading the runway), `final_3nm_XX` (3 nm out on the ILS glide slope of
+  that end, else its approach's glide path, else the PAPI standard; flaps `flaps.max_deg`, the middle of
+  `spd.approach_flaps_full`, descending on the path), `downwind_XX` (the traffic side of that end, `sys.teleport_downwind`
+  [900 m, 80 KIAS] — a game value — at the pattern altitude, abeam the threshold, heading the reciprocal),
+  `cruise_3000` (= `airStart()`); the object form for another airport. On the ground: standing still, the chocks as they
+  were; in the air: trimmed.
+- `seed(n)`: a new turbulence sequence from that seed with the wind's settings kept; `seed()` reads it.
+- Test: `tests/sim/hook.test.mjs` (7 tests, about 3 s).
+
+### The flight page's loop (`site/v2/flight/main.js`, F14, ق116)
+- The cockpit screen builds `sys` (cold, the page's variant, seed 1), `fdm = createFdm(P, { ground (one per page),
+  world, seed: 1, wx: { qnh_inhg: the field's QNH, ref_m: the field's elevation }, state: the first parking spot, on the
+  ground })` with the chocks in, `loop = createLoop({ ..., arrays: ARR })` (`ARR.checklists`: the MFD checklist file of a
+  subscriber, through `loop.setArrays(ARR)`), and `hook = createSimHook({ P, loop, world, makeSys, onSys })`; `onSys`
+  re-wires the modes, the displays and the cards to the new systems.
+- The frame: `dt = min(since the last frame, MAX_FRAME)`; `n = loop.advance(dt)`; `S.t = loop.t`;
+  `toasts(loop.events("sys"))`; `modes.tick(dt)`; `rig.update(dt)`; `displays.tick(now, view())`; `cockpit.update(sys.sw,
+  sys.out, …)`; `ui.update(sys)` when `n > 0`; a render when anything changed. The fdm's events stay in the queue for
+  `__sim.events()` (nothing on the page reads them yet).
+- `view()`: `air` = the ADC's IAS, TAS, vertical speed, OAT and pressure altitude (shown through the PFD's baro), the
+  attitude, heading, ground speed and track from `loop.env` (the AHRS and the GPS; the track is the heading below
+  `TRK_MIN_KT` = 1 kt of ground speed, a UI rule), the slip, turn rate and AoA from the air data; `sb` = the standby's
+  IAS and pressure altitude (its own baro). Without air data (before the first step, after a teleport or a restore while
+  paused) the env stands in, the IAS from the fdm's CAS through the IM's table. The paid modes «المحاكاة البسيطة» and
+  «عروض الأعطال» still put their own `simView` over `air` and `sb`, as before.
+- The chocks stay in on the cockpit screen: the run-up, a mode or a failure never moves the aircraft. `__sim.chocks(false)`
+  and the trim (the air start, the air teleports) take them out.
+- `window.__flight.env` = `loop.env`; the parked environment on the start screen. `window.__flight.sys` follows the
+  systems in use (`loop.sys`).
+- `window.__sim` = the hook's methods on this loop; each call marks the screen dirty and updates the cards (`paused`,
+  `state`, `events` and `serialize` only read). It throws while the start screen is open.
+- Test: `tests/flight_sim_hook_test.js` (41 checks, about 17 s, in check.sh after `tests/flight_cockpit_test.js`).
 
 ## Phase 5, W0–W2: world standards, `sim/markings.js`, `sim/papi.js` as built (ق108–ق111)
 
