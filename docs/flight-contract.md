@@ -1725,7 +1725,10 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
   `fuel_gal` both tanks, `seed` the wind's.
 - `setState(partial)`: `x_m`, `z_m`; one of `msl_ft`, `agl_ft` (msl = ground + agl − the CG's height above the datum),
   `alt_ft` (a pressure altitude, found by bisection in the fdm's weather); `hdg`, `pitch`, `roll`; one of `kias`, `kcas`,
-  `ktas` (along the body's x axis); `onGround`; `t`; `controls` (as `input`); `flaps` (the systems' flap motor runs there
+  `ktas` (through the air, review F2: the true airspeed in the mean wind at the new place — `fdm.deriv`'s `wind_b`, no
+  gusts or turbulence — along the level line of the body's x–z plane: no sideslip, no climb, so α = atan(tan θ / cos φ),
+  the pitch with the wings level; near |bank| or |pitch| 90° along the body's x axis; `v_b` = that air velocity + the
+  wind); `onGround`; `t`; `controls` (as `input`); `flaps` (the systems' flap motor runs there
   with the aircraft held, at most 20 s); `{ trimmed: true, ... }` is `trim()` (a failed trim throws there: `setState`
   answers with `state()`, which cannot say it failed). Ends with `loop.setState`.
 - `trim(target)`: target as `sim/trim.js` (`kias` | `kcas` | `ktas`, `alt_ft`, `vs_fpm`, `bank`, `hdg`, `x_m`, `z_m`,

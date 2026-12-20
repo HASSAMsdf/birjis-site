@@ -17,7 +17,9 @@
 //   horn, crashed, chocks, paused, steps, seed }
 // hook.setState(partial) → state()      x_m, z_m; msl_ft | agl_ft | alt_ft (pressure, the fdm's weather); hdg, pitch, roll;
 //   (agl_ft as state() gives it: the airframe's ground datum, 0 standing on the wheels)
-//   kias | kcas | ktas (along the body's x axis, no sideslip, no climb); onGround (on the ground there); t; controls (as
+//   kias | kcas | ktas (the airspeed in the mean wind at the new place, along the level line of the body's x–z plane: no
+//   sideslip, no climb, so the angle of attack is the pitch wings level; gusts and turbulence not counted); onGround (on
+//   the ground there); t; controls (as
 //   input()); flaps (the systems' motor run there, the aircraft held). { trimmed: true, ... } is trim() with the rest
 //   (it throws when the trim fails, nothing changed). The air data and the servos start fresh (loop.setState).
 // hook.teleport(name | { airport, runway, at }) → state()   "ramp", "hold_09", "rwy_27", "final_3nm_27", "downwind_27",
@@ -46,6 +48,7 @@ const SETTLE_S = 5;           // numerical: the systems alone, the aircraft held
 const FLAPS_MAX_S = 20;       // numerical: the longest the flap motor is given to reach its angle with the aircraft held (s)
 const MAX_STEPS = 120 * 600;  // numerical housekeeping: step(n) at most ten minutes at once
 const H = 1 / 120;
+const LEVEL_MIN = 0.05;       // numerical: below this cos(bank)·cos(pitch) setState's airspeed is along the body's x axis
 
 const num = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const norm360 = (a) => ((a % 360) + 360) % 360;
@@ -126,14 +129,24 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
     if (num(p.hdg) !== null) f.hdg_deg = p.hdg;
     if (num(p.pitch) !== null) f.pitch_deg = p.pitch;
     if (num(p.roll) !== null) f.roll_deg = p.roll;
-    if (num(p.kias) !== null || num(p.kcas) !== null || num(p.ktas) !== null) {
-      f.v_b = [tasOf(p, loop.sys.out.flaps_deg || 0, f.msl_m ?? e.msl_ft * FT), 0, 0];
-      f.w_b = [0, 0, 0];
-    }
-    if (p.onGround === true) { f.onGround = true; f.v_b = f.v_b || [0, 0, 0]; f.w_b = [0, 0, 0]; }
+    const speed = num(p.kias) !== null || num(p.kcas) !== null || num(p.ktas) !== null;
+    if (speed) f.w_b = [0, 0, 0];
+    if (p.onGround === true) { f.onGround = true; f.w_b = [0, 0, 0]; }
     else if (p.onGround === false) f.onGround = false;
     loop.setState(f);
+    if (speed) loop.setState({ v_b: airVelocity(tasOf(p, loop.sys.out.flaps_deg || 0, fdm.kin().pos_w[1])) });
     return state();
+  }
+  // the CG's velocity over the ground (body axes, the fdm's v_b) that gives this true airspeed at the aircraft's new place
+  // and attitude (review F2): the air velocity along the level line of the body's x–z plane (no sideslip, no climb: the
+  // angle of attack is the pitch with the wings level), plus the mean wind there (fdm.deriv's wind_b: no gusts, no
+  // turbulence, as the trim's air). Near a vertical x–z plane (|bank| or |pitch| near 90°) the air comes along the body's x
+  // axis.
+  function airVelocity(tas) {
+    const R = fdm.kin().R_bn;
+    const a = R[2][2] > LEVEL_MIN ? Math.atan2(-R[2][0], R[2][2]) : 0;   // down component R[2][0]·cos a + R[2][2]·sin a = 0
+    const w = fdm.deriv({}, { meanWind: true }).wind_b;
+    return [tas * Math.cos(a) + w[0], w[1], tas * Math.sin(a) + w[2]];
   }
 
   // the trimmed flight of a target: the systems' engine running, the RPM, the trim wheel and the controls as the trim says.

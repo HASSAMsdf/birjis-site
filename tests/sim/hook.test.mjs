@@ -161,6 +161,32 @@ test("setState places the aircraft; trimmed: true trims there; input moves the c
   assert.throws(() => hook.setState(null), /needs an object/);
 });
 
+test("setState's airspeed is through the air: the asked speed in any wind, no sideslip, no climb at any pitch or bank (review F2)", (t) => {
+  const { hook } = rig();
+  hook.wind({ dir: 270, kt: 20 });
+  const want = P.kcasFromKias(90, 0);
+  const cases = [
+    ["headwind", { x_m: 100, z_m: -2000, msl_ft: 2500, hdg: 270, pitch: 0, roll: 0 }],
+    ["crosswind", { hdg: 0 }],
+    ["tailwind, nose 10° up", { hdg: 90, pitch: 10 }],
+    ["crosswind, nose 5° up, banked 30°", { hdg: 180, pitch: 5, roll: 30 }],
+  ];
+  const out = [];
+  for (const [name, pose] of cases) {
+    const s = hook.setState({ ...pose, kias: 90, onGround: false });
+    const wantAlpha = Math.atan(Math.tan(s.pitch * DEG) / Math.cos(s.roll * DEG)) / DEG;
+    out.push(`${name}: ${s.kcas.toFixed(3)} KCAS, β ${s.beta_deg.toFixed(4)}°, VS ${s.vs_fpm.toFixed(3)} fpm, α ${s.alpha_deg.toFixed(3)}° (pitch ${s.pitch.toFixed(1)}), GS ${s.gs_kt.toFixed(1)}`);
+    assert.ok(Math.abs(s.kcas - want) < 0.01, `${name}: ${s.kcas} KCAS, asked ${want}`);
+    assert.ok(Math.abs(s.beta_deg) < 1e-6, `${name}: sideslip ${s.beta_deg}`);
+    assert.ok(Math.abs(s.vs_fpm) < 1e-6, `${name}: VS ${s.vs_fpm}`);
+    assert.ok(Math.abs(s.alpha_deg - wantAlpha) < 1e-6, `${name}: α ${s.alpha_deg} vs ${wantAlpha}`);
+  }
+  t.diagnostic(out.join("; "));
+  // the ground speed is the airspeed plus the wind: 20 kt of headwind at 2500 ft is the profile's (state().wind)
+  const s = hook.setState({ hdg: 270, pitch: 0, roll: 0, kias: 90 });
+  assert.ok(Math.abs(s.gs_kt - (s.ktas - s.wind.kt)) < 1e-6, `GS ${s.gs_kt}, TAS ${s.ktas}, wind ${s.wind.kt}`);
+});
+
 test("a trim that fails changes nothing: not the systems, the chocks, the controls nor the aircraft (review F1)", () => {
   // on the cold ramp with the chocks: 20 KIAS cannot be trimmed (the solver gives up near the ground)
   const A = rig();
