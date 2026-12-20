@@ -1858,11 +1858,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "DCLTR at top: map_dcltr 0 -> 1"
+    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map"
    },
    "air": {
     "ok": true,
-    "how": "DCLTR at top: map_dcltr 0 -> 1"
+    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map"
    }
   },
   "mfd_softkey_11": {
@@ -1933,11 +1933,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "-10 GAL at GAL_REM: fuel remaining 53.00 -> 43.00 gal; -10 GAL at GAL_REM: fuel remaining 43.00 -> 33.00 gal; TERRAIN at MAP: map_terrain false -> true"
+    "how": "-10 GAL at GAL_REM: fuel remaining 53.00 -> 43.00 gal; -10 GAL at GAL_REM: fuel remaining 43.00 -> 33.00 gal; TERRAIN at MAP: map_terrain false -> true; EDIT at FPL_CATALOG: the stored plan open to edit"
    },
    "air": {
     "ok": true,
-    "how": "-10 GAL at GAL_REM: fuel remaining 53.00 -> 43.00 gal; -10 GAL at GAL_REM: fuel remaining 43.00 -> 33.00 gal; TERRAIN at MAP: map_terrain false -> true"
+    "how": "-10 GAL at GAL_REM: fuel remaining 53.00 -> 43.00 gal; -10 GAL at GAL_REM: fuel remaining 43.00 -> 33.00 gal; TERRAIN at MAP: map_terrain false -> true; EDIT at FPL_CATALOG: the stored plan open to edit"
    }
   },
   "mfd_softkey_5": {
@@ -1978,7 +1978,7 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "RST FUEL at SYSTEM: fuel used 0.010 -> 0.000 gal; +10 GAL at GAL_REM: fuel remaining 43.00 -> 53.00 gal; TNA MUTE at TRAFFIC_PAGE: tis_tna_mute toggled"
+    "how": "RST FUEL at SYSTEM: fuel used 0.010 -> 0.000 gal; +10 GAL at GAL_REM: fuel remaining 43.00 -> 53.00 gal; TNA MUTE at TRAFFIC_PAGE: tis_tna_mute toggled; ARC at TERRAIN_VIEW: terrain view 360 -> arc"
    },
    "air": {
     "ok": true,
@@ -2008,11 +2008,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled"
+    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled; ACT LEG at FPL_ACTIVE: asks «ACTIVATE LEG?»"
    },
    "air": {
     "ok": true,
-    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled"
+    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled; ACT LEG at FPL_ACTIVE: asks «ACTIVATE LEG?»"
    }
   },
   "mixture": {

@@ -92,6 +92,29 @@ export function mfdPages(mk) {
   return seen;
 }
 
+const turnTo = (s, [g, p]) => { if (g) s.turn("mfd_fms_outer", g); if (p) s.turn("mfd_fms_inner", p); };
+// a flight plan along the first airway of data/world.json (so LD AIRWY has an airway at its legs), loaded as the active plan
+export function loadPlan(s, ctx, env) {
+  const ids = ctx.W.airways[0].fixes.slice();
+  s.av.gdu.nav.fpl.load(ids, { pos: [env.x_m, env.z_m] });
+  run(s, 0.1, env);
+}
+// the same plan stored in the catalog by the FPL page menu (Store Flight Plan, then ENT on the question), then the plan cleared
+export function storePlan(s, ctx, env) {
+  loadPlan(s, ctx, env);
+  pr("mfd_fpl")(s);
+  pr("mfd_menu")(s);
+  const items = (s.out.av.mfd.menu && s.out.av.mfd.menu.items) || [];
+  const i = items.findIndex((x) => x.label === "Store Flight Plan");
+  if (i < 0) throw new Error("storePlan: no Store Flight Plan in the FPL page menu");
+  if (i) s.turn("mfd_fms_outer", i);
+  pr("mfd_ent")(s);
+  if (s.out.av.mfd.confirm) pr("mfd_ent")(s);
+  pr("mfd_fpl")(s);
+  s.av.gdu.nav.fpl.clear();
+  run(s, 0.1, env);
+}
+
 // ---- scenarios: [{ name, setup(s, env), ops: [{ do(s), settle }] }] per row ----
 const T = (id, n) => ({ do: (s) => s.turn(id, n) });
 const SETP = (id, v, settle) => ({ do: (s) => s.set(id, v), settle });
@@ -118,16 +141,31 @@ function scenarios(row, ctx, pages) {
     const u = id.startsWith("mfd_") ? "mfd" : "pfd";
     const i = Number(sk[1]) - 1;
     const levels = { ...(u === "pfd" ? PFD_PATHS : MFD_PATHS) };
-    if (u === "mfd") for (const [lvl, [g, p]] of pages) if (!(lvl in levels)) levels[lvl] = { turns: [g, p] };
+    if (u === "mfd") {
+      for (const [lvl, [g, p]] of pages) if (!(lvl in levels)) levels[lvl] = { turns: [g, p] };
+      // the rows no page group shows: behind VIEW on the terrain page, and behind the FPL key (active plan, catalog)
+      const tp = pages.get("TERRAIN_PAGE");
+      if (tp) levels.TERRAIN_VIEW = { go: (s) => { turnTo(s, tp); pressLabel(s, "mfd", "VIEW"); } };
+      levels.FPL_ACTIVE = { go: (s) => pr("mfd_fpl")(s) };
+      levels.FPL_CATALOG = { go: (s) => { pr("mfd_fpl")(s); s.turn("mfd_fms_inner", 1); } };
+    }
     for (const [lvl, path] of Object.entries(levels)) {
       const row2 = ctx.AV.softkeys[u][lvl];
       const key = Array.isArray(row2) ? row2[i] : null;
       if (lvl !== "top" && !(key && key.label && key.action)) continue;
       const go = (s) => {
         if (Array.isArray(path)) goLevel(s, u, path);
-        else { if (path.turns[0]) s.turn("mfd_fms_outer", path.turns[0]); if (path.turns[1]) s.turn("mfd_fms_inner", path.turns[1]); }
+        else if (path.go) path.go(s);
+        else turnTo(s, path.turns);
       };
       add(`${u} ${lvl}`, PUSH(id), go);
+      // the flight plan keys act on a plan: the same keys with a plan loaded (FPL_ACTIVE) and with one stored (FPL_CATALOG)
+      if (lvl === "FPL_ACTIVE") add(`${u} ${lvl} with a flight plan`, PUSH(id), (s, env) => { loadPlan(s, ctx, env); go(s); });
+      // GO BACK shows only on a user waypoint made from the navigation map's pointer (ENT with the pointer out)
+      if (lvl === "USER_WPT") add(`${u} ${lvl} made from the map pointer`, PUSH(id), (s) => { pr("mfd_joystick")(s); s.move("mfd_joystick", [1, 1]); pr("mfd_ent")(s); });
+      // LD WPT shows only while the map pointer is out (the joystick pushed on the plan's map)
+      if (lvl === "FPL_ACTIVE") add(`${u} ${lvl} with a flight plan and the map pointer`, PUSH(id), (s, env) => { loadPlan(s, ctx, env); go(s); pr("mfd_joystick")(s); s.move("mfd_joystick", [1, 1]); });
+      if (lvl === "FPL_CATALOG") add(`${u} ${lvl} with a stored plan`, PUSH(id), (s, env) => { storePlan(s, ctx, env); go(s); });
       // a key that selects a page state already selected at the start is also pressed after its other choice (STANDBY then
       // OPERATE, NEW then DELETE ...), so its own change is judged
       if (key && AWAY[key.action]) add(`${u} ${lvl} after ${AWAY[key.action]}`, PUSH(id), (s) => { go(s); pressLabel(s, u, AWAY[key.action]); });
@@ -292,7 +330,10 @@ function metScen(add, id, other) {
 function metFix(row, s, op) { return op; }
 void metFix;
 
-export function checkRow(row, ctx, mk, pages) {
+// seen (optional Set): every softkey press is added as "unit:level:key number" (the row shown when it was pressed), so a test
+// can tell that every key with a label on every row was pressed at least once
+export function checkRow(row, ctx, mk, pages, seen) {
+  const skm = /^(mfd_)?softkey_(\d+)$/.exec(row.id);
   const res = {};
   const vars = row.variant ? [row.variant] : VARIANTS;
   for (const state of ["cockpit", "air"]) {
@@ -315,6 +356,7 @@ export function checkRow(row, ctx, mk, pages) {
           op.do(s, env);
           run(s, op.settle ?? SETTLE[row.id] ?? 0.1, env);
           const B = snap(s, env);
+          if (seen && skm && Number(B.sw[row.state_key]) > Number(A.sw[row.state_key])) { const u = skm[1] ? "mfd" : "pfd"; seen.add(`${u}:${A.out.av[u].level}:${skm[2]}`); }
           const r = judge(row, A, B, ctx);
           if (!r.ok) { ok = false; fails.push(`${variant} ${sc.name}: ${r.how}`); }
           if (r.effect) { effect = true; if (variant === vars[0] && !hows.includes(r.how)) hows.push(r.how); }
@@ -329,13 +371,13 @@ export function checkRow(row, ctx, mk, pages) {
   return res;
 }
 
-export function checkAll(ctx = loadCtx(), only = null) {
+export function checkAll(ctx = loadCtx(), only = null, seen = null) {
   const mk = maker(ctx);
   const pages = mfdPages(mk);
   const out = {};
   for (const row of [...ctx.rows].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
     if (only && !only.includes(row.id)) continue;
-    const r = checkRow(row, ctx, mk, pages);
+    const r = checkRow(row, ctx, mk, pages, seen);
     out[row.id] = {
       variants: row.variant ? [row.variant] : VARIANTS.slice(),
       operable: row.type !== "display",

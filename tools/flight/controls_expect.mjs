@@ -197,9 +197,26 @@ function judgeSoftkey(row, A, B, ctx, op) {
     }
     case "page": return (b.mfd.page || {}).id !== (a.mfd.page || {}).id ? R(true, `${L}: back to page ${b.mfd.page.id}`) : FAIL(`${L}: page stayed ${a.mfd.page.id}`);
     case "powerup": return (a.mfd.page || {}).id === "power_up" && (b.mfd.page || {}).id !== "power_up" ? R(true, `${L}: power-up page accepted, page ${b.mfd.page.id}`) : FAIL(`${L}: page ${J((b.mfd.page || {}).id)}`);
-    default:
-      // the flight plan rows (FPL_ACTIVE, FPL_CATALOG)
-      return modeSig(A, u) !== modeSig(B, u) || J(b.mfd && b.mfd.fpl) !== J(a.mfd && a.mfd.fpl) ? R(true, `${L}: ${act}`) : NONE(`${L}: ${act} (nothing to change here)`);
+    // ---- the flight plan rows (FPL_ACTIVE, FPL_CATALOG): a question to confirm, the catalog editor, or a notice
+    case "fpl": {
+      const cat = (S) => (av(S).mfd.page || {}).catalog || {};
+      const stored = (S) => (cat(S).plans || []).filter(Boolean).length;
+      const legsN = (S) => ((av(S).mfd.fpl || {}).legs || []).length;
+      const asked = !a.mfd.confirm && b.mfd.confirm ? b.mfd.confirm.prompt : null;
+      const none = (why) => (modeSig(A, u) === modeSig(B, u) ? NONE(`${L}: ${why}`) : FAIL(`${L}: acted with ${why}`));
+      const wk = (d) => (d.window ? d.window.kind : null);
+      switch (x) {
+        case "activate_leg": return !legsN(A) ? none("no flight plan, no leg to activate") : asked ? R(true, `${L}: asks «${asked}»`) : FAIL(`${L}: no question with a plan loaded`);
+        case "ld_airway": return !legsN(A) ? none("no flight plan, no leg to load an airway at") : wk(b.mfd) === "airway" ? R(true, `${L}: airway window at ${b.mfd.window.entry}`) : b.mfd.notice ? R(true, `${L}: notice ${b.mfd.notice.code}`) : FAIL(`${L}: no airway window`);
+        case "ld_wpt": return legsN(B) === legsN(A) + 1 && (av(B).mfd.users || []).length === (av(A).mfd.users || []).length + 1 ? R(true, `${L}: a user waypoint at the pointer, put in the plan`) : FAIL(`${L}: plan ${legsN(A)} -> ${legsN(B)} legs`);
+        case "new": return (cat(B).plans || []).length > (cat(A).plans || []).length && cat(B).edit ? R(true, `${L}: a new empty plan in the catalog, open to edit`) : FAIL(`${L}: catalog ${J(cat(B))}`);
+        case "cat_activate": case "cat_invert": case "cat_copy": case "cat_delete": return !stored(A) ? none("no stored plan selected") : asked ? R(true, `${L}: asks «${asked}»`) : FAIL(`${L}: no question with a stored plan`);
+        case "cat_edit": return !stored(A) ? none("no stored plan selected") : cat(B).edit && !cat(A).edit ? R(true, `${L}: the stored plan open to edit`) : FAIL(`${L}: not open to edit`);
+        case "import": case "export": return b.mfd.notice && b.mfd.notice.code ? R(true, `${L}: notice ${b.mfd.notice.code} (the trainer has no data card)`) : FAIL(`${L}: no notice`);
+        default: return FAIL(`${L}: no rule for ${act}`);
+      }
+    }
+    default: return FAIL(`${L}: no rule for ${act}`);
   }
 }
 

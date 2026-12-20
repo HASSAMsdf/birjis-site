@@ -12,7 +12,8 @@ import { snap, judge } from "../../tools/flight/controls_expect.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const ctx = loadCtx();
-const res = checkAll(ctx);
+const pressed = new Set();   // "unit:level:key" of every softkey press of the check
+const res = checkAll(ctx, null, pressed);
 
 test("every one of the controls is checked, in both states, in its variants", () => {
   assert.equal(Object.keys(res).length, ctx.rows.length);
@@ -123,4 +124,31 @@ test("review B6-B R2: the MFD page keys are judged by their own field of out.av.
     assert.deepEqual([r1.ok, r1.effect], [true, true], r1.how);
     assert.equal(judge(sk(6), A, fakeOf(A, (X) => { X.sw["mfd.softkey_6"] = B.sw["mfd.softkey_6"]; }), ctx).ok, false, "DELETE asked nothing");
   }
+});
+
+test("review B6-B: every softkey with a label on every row of data/avionics.json is pressed by the check", () => {
+  const missing = [];
+  for (const u of ["pfd", "mfd"]) {
+    for (const [lvl, keys] of Object.entries(ctx.AV.softkeys[u])) {
+      if (!Array.isArray(keys)) continue;
+      keys.forEach((k, i) => { if (k && k.label && k.action && !pressed.has(`${u}:${lvl}:${i + 1}`)) missing.push(`${u} ${lvl} ${i + 1} ${k.label}`); });
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test("review B6-B: the flight plan keys behind the FPL key are judged by their question, editor or notice", async () => {
+  const { storePlan } = await import("../../tools/flight/controls_check.mjs");
+  const { s, env } = sysIn("cockpit");
+  storePlan(s, ctx, env);
+  s.press("mfd_fpl"); s.release("mfd_fpl"); s.turn("mfd_fms_inner", 1); runFor(s, 0.2, env);
+  assert.equal(s.out.av.mfd.level, "FPL_CATALOG");
+  const A = snap(s, env);
+  s.press("mfd_softkey_3"); s.release("mfd_softkey_3"); runFor(s, 0.1, env);   // ACTIVE
+  const B = snap(s, env);
+  const r = judge(rowOf("mfd_softkey_3"), A, B, ctx);
+  assert.deepEqual([r.ok, r.effect], [true, true], r.how);
+  assert.equal(judge(rowOf("mfd_softkey_3"), A, fakeOf(A, (X) => { X.sw["mfd.softkey_3"] = B.sw["mfd.softkey_3"]; }), ctx).ok, false, "ACTIVE with a stored plan asked nothing");
+  // IMPORT: the notice that there is no data card; without it the key did nothing
+  assert.equal(judge(rowOf("mfd_softkey_8"), A, fakeOf(A, (X) => { X.sw["mfd.softkey_8"] = (Number(X.sw["mfd.softkey_8"]) || 0) + 1; }), ctx).ok, false, "IMPORT without a notice");
 });
