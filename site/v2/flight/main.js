@@ -20,13 +20,13 @@ import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
 import { createDisplays } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
-import { createCameraRig, partWords } from "./camera.js";
+import { createCameraRig, partWords, zoomSets } from "./camera.js";
 import { createHits, nearestFirst, NEAR_CAP } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
 import { createUI, sheetKind, springs, esc } from "./ui.js";
 import { createModes, indicatedAirspeed, isaTempC, isaSigma } from "./modes.js";
 
 const P = makeParams(VALUES);
-const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c]));
+const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
 const PRESETS = Object.entries(CONTROLS.cameras || {});   // [name, Arabic label] in the data's order
 // UI words for the views the rig adds itself: a derived preset with no label in the data, and the halves of a split preset
 const VIEW_AR = { yoke: "المقودان" };
@@ -272,13 +272,24 @@ function openCockpit({ push = true } = {}) {
     const kind = sheetKind(c);
     // an element whose only resting position is one (a MET half: NOSE DN / NOSE UP spring back to OFF) has no tap step: its group's
     // sheet opens, where the halves are held together (decision ق52)
-    if (kind === "positions" && nonSpring(c).length < 2) { const g = groupIds(c).length ? groupIds(c) : [id]; openSheet(g, ev && ev.currentTarget, { zoom: zoomTo(g) }); }
+    if (kind === "positions" && nonSpring(c).length < 2) { const g = groupIds(c).length ? groupIds(c) : [id]; openSheet(g, ev && ev.currentTarget, { zoom: zoomsOf(g) }); }
     else if (kind === "positions") stepPosition(c);
     else if (kind === "press") { input("press", id); input("release", id); }
-    else if (kind !== "display") openSheet([id], ev && ev.currentTarget);
+    else if (kind !== "display") openSheet([id], ev && ev.currentTarget, c.art === "yoke" ? { zoom: zoomsOf([id]) } : {});   // the wheel's sheet holds its keys: their zooms
   }
-  // the zoom of a group's sheet (decision ق53): the camera frames those elements, so that each gets a button of its own there
-  const zoomTo = (list) => () => { if (C !== S) return; try { rig.focus(list); } catch {} S.relayoutHits(); S.dirty = true; };
+  // the zoom of a group's sheet (decision ق53): the camera frames those elements, so that each gets a button of its own there. One
+  // zoom per frame that can show them (zoomSets, ق56): the panel elements with the wheels hidden, and each wheel's keys on their wheel
+  const zoomTo = (list, frame) => () => { if (C !== S) return; try { rig.focus(list, frame ? { frame } : {}); } catch {} S.relayoutHits(); S.dirty = true; };
+  const ZOOM_AR = "كبّر المنطقة";
+  function zoomsOf(list) {
+    let sets = [];
+    try { sets = zoomSets(withMounted(list), cockpit.layout); } catch {}
+    return sets.map((z) => {
+      const gs = [...new Set(z.frame.map((id) => byId.get(id) && byId.get(id).group))];
+      const name = z.wheel != null && gs.length === 1 && GROUP_NAMES[gs[0]] ? GROUP_NAMES[gs[0]] : z.wheel != null ? "مفاتيح المقود" : "";
+      return { label: name ? `كبّر ${name}` : ZOOM_AR, ids: z.ids.slice(), fn: zoomTo(z.ids, z.frame) };
+    });
+  }
   function onGroup(groupId, ids, ev) {
     let used = false;
     try { used = S.modes.onGroup(groupId, ids); } catch {}
@@ -292,14 +303,15 @@ function openCockpit({ push = true } = {}) {
         at = { x: ev.clientX - L.left, y: ev.clientY - L.top }; rects = S.rects();
       } catch {}
       const { shown, more } = nearestFirst(ids, rects, at, NEAR_CAP);
+      // the zoom frames the WHOLE cluster (not only the listed ones): after it every element of it has a button there (ق56)
       openSheet(shown, opener, {
         title: "العناصر تحت إصبعك",
-        note: more > 0 ? `الأقرب ${shown.length} من ${ids.length}: للبقية اضغط قربها أو كبّر المنطقة.` : "",
-        zoom: zoomTo(shown),
+        note: more > 0 ? `الأقرب ${shown.length} من ${ids.length}: للبقية اضغط قربها، أو كبّر المنطقة فتظهر أزرار كل العناصر.` : "",
+        zoom: zoomsOf(ids),
       });
       return;
     }
-    openSheet(ids, ev && ev.currentTarget, { zoom: zoomTo(ids) });   // a designated group's members share a button because they crowd
+    openSheet(ids, ev && ev.currentTarget, { zoom: zoomsOf(ids) });   // a designated group's members share a button because they crowd
   }
   function endHold() {
     clearTimeout(S.longT); S.longT = 0;

@@ -19,7 +19,8 @@
 //   press(id), release(id), turn(id, n), move(id, [dx, dy]), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to
 //   handlers.set/press/release/turn/move when given, else straight to handlers.sys (sys.set/press/release/turn/move): a plain
 //   input, never a decoration. A sheet of TILE_MIN elements or more shows its keys and two-way switches as tiles (.fl-tile, one
-//   big button per element, breakers by bus); with handlers.zoom a «كبّر المنطقة» button in its head closes it and calls zoom(),
+//   big button per element, breakers by bus); with handlers.zoom a «كبّر المنطقة» button in its head closes it and calls zoom()
+//   (handlers.zoom = [{ label, ids, fn }]: one button each, in a row under the title when there are several; zoomList),
 //   and handlers.note is a line under the title. A knob with positions.push has a push button saying what the push does (pushInfo: SYNC, CRSR,
 //   PAN, ID, SQ, the tune box, MENU), held while pressed and pressed-looking while what it switches is on; a map joystick
 //   (positions.stick) has its range − / +, its PAN push and a 2-D pad that moves the map pointer (sys.move) while PAN is on.
@@ -417,6 +418,15 @@ export function cardHTML(c, { hotspot = null, sys = null, facts = {}, values = n
 ${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts, values)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts, values)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
 }
 
+// a sheet's zoom buttons (pure): handlers.zoom = a function (one «كبّر المنطقة», or handlers.zoomLabel) or [{ label, ids?, fn }] (one
+// button each: a sheet whose elements need more than one frame, decision ق56) -> [{ label, ids, fn }]
+export function zoomList(handlers = {}) {
+  const z = handlers && handlers.zoom;
+  if (typeof z === "function") return [{ label: handlers.zoomLabel || "كبّر المنطقة", ids: null, fn: z }];
+  if (!Array.isArray(z)) return [];
+  return z.filter((x) => x && typeof x.fn === "function").map((x) => ({ label: String(x.label || "كبّر المنطقة"), ids: Array.isArray(x.ids) ? x.ids.slice() : null, fn: x.fn }));
+}
+
 // ---------------------------------------------------------------- DOM part (browser only)
 const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:var(--ink,#FAFAFA);letter-spacing:0;line-height:1.6;font-size:16px}
 :where(.fl-ui) bdi[dir="ltr"]{unicode-bidi:isolate;font-family:var(--mono,ui-monospace,monospace);font-size:.95em}
@@ -452,6 +462,8 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-out){flex:1;text-align:center}
 :where(.fl-zoom){min-block-size:44px;padding-inline:14px;border-radius:12px;border:1px solid var(--line,#27272A);background:var(--bg2,#0E0E11);color:var(--ink,#FAFAFA);font:inherit;cursor:pointer;margin-inline-start:auto}
 :where(.fl-sheet-note){margin-block:0 6px}
+:where(.fl-zooms){display:flex;flex-wrap:wrap;gap:8px;margin-block:4px 8px}
+:where(.fl-zooms) .fl-zoom{margin-inline-start:0}
 :where(.fl-tiles){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-block-end:4px}
 :where(.fl-tiles-t){font-size:15px;margin-block:10px 6px}
 :where(.fl-tile){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-block-size:64px;padding:8px 6px;border-radius:12px;border:1px solid var(--line,#27272A);background:var(--bg2,#0E0E11);color:var(--ink,#FAFAFA);font:inherit;text-align:center;cursor:pointer;touch-action:manipulation}
@@ -882,7 +894,9 @@ export function createUI(opts = {}) {
     };
     const g = list[0].group, same = list.every((c) => c.group && c.group === g);
     const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");
-    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2>${typeof handlers.zoom === "function" ? `<button type="button" class="fl-zoom" data-zoom>${esc(handlers.zoomLabel || "كبّر المنطقة")}</button>` : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${esc(handlers.note)}</p>` : ""}`;
+    const zooms = zoomList(handlers);
+    const zoomBtn = (z, i) => `<button type="button" class="fl-zoom" data-zoom="${i}"${z.ids ? ` data-zoom-ids="${esc(z.ids.join(" "))}"` : ""}>${esc(z.label)}</button>`;
+    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2>${zooms.length === 1 ? zoomBtn(zooms[0], 0) : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${esc(handlers.note)}</p>` : ""}${zooms.length > 1 ? `<div class="fl-zooms">${zooms.map(zoomBtn).join("")}</div>` : ""}`;
     const pick = typeof handlers.pick === "function" ? handlers.pick : null;
     const choices = pick && Array.isArray(handlers.choices) ? handlers.choices.filter((ch) => ch && ch.key != null && ch.name_ar) : [];
     let sections;
@@ -904,7 +918,7 @@ export function createUI(opts = {}) {
     for (const s of sections) sheetEl.append(s.el);
     sheetEl.hidden = false;
     sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
-    S = { ids: list.map((c) => c.id), handlers, sections, opener, armT: 0 };
+    S = { ids: list.map((c) => c.id), handlers, sections, opener, armT: 0, zooms };
     placeToast();
     // a tap outside closes the sheet (armed after this event, so the tap that opened it does not)
     S.armT = setTimeout(() => { if (S) document.addEventListener("pointerdown", onDocDown, true); }, 0);
@@ -928,7 +942,11 @@ export function createUI(opts = {}) {
   }
   sheetEl.addEventListener("click", (e) => {
     if (e.target.closest("[data-close]")) closeSheet();
-    else if (e.target.closest("[data-zoom]") && S && typeof S.handlers.zoom === "function") { const z = S.handlers.zoom; feedback(); closeSheet(true); z(); }
+    else if (e.target.closest("[data-zoom]") && S) {
+      const z = S.zooms[Number(e.target.closest("[data-zoom]").dataset.zoom) || 0];
+      if (!z) return;
+      feedback(); closeSheet(true); z.fn();
+    }
   });
   const onKey = (e) => {
     if (e.key !== "Escape") return;

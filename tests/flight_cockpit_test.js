@@ -8,7 +8,9 @@
 //     a tap opens its group's sheet (decision ق52), where its button is held and must spring back when let go
 //   - a sheet's tiles (decision ق53: one big button per key or two-way switch, the breakers by bus) act like the element itself; an
 //     ad hoc cluster ("near") opens the controls of at most NEAR_CAP elements, nearest the finger first, so a tap at an element's
-//     centre and one on its control reach it (two taps); its zoom button frames them
+//     centre and one on its control reach it (two taps); its zoom buttons (one for the panel, one per wheel's keys) frame the whole
+//     cluster, so every element of it gets a button there, and each zoom is a real view (not one flat colour)
+//   - the wheel's sheet: one zoom per wheel, where each key on it (PTT, CWS, A/P TRIM DISC, the trim halves) has its own button
 //   - the manual electric trim held from the combined control (both halves at once, the trim wheel moves); every knob push from
 //     its sheet's push button (sys.sw[key + ".push"] counts it); the map joystick's range, PAN and its pad (the map pointer moves)
 //   - spring positions (START, TEST, RESET) by a long press on the hit button; a knob turned by a vertical drag; a head look by a
@@ -192,6 +194,20 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     return n <= NEAR_CAP ? '' : `an ad hoc cluster's sheet lists ${n} elements (cap ${NEAR_CAP}): ${JSON.stringify(s.sheet)}`;
   }
   const zoomedTo = [];   // elements reached through a sheet's zoom (their centre covered at every view of their camera)
+  // how varied the 3D view is (the canvas drawn and read in one task, 32x32): a camera inside a wheel or a panel gives one flat
+  // colour (the review of B5: a zoom on a wheel and the panel behind it at 360x800 gave 5 colours); a real view gives 25 or more
+  const variety = (pg) => pg.evaluate(() => {
+    window.__flight.render();
+    const t = document.createElement('canvas'); t.width = 32; t.height = 32;
+    const g = t.getContext('2d'); g.drawImage(document.querySelector('.fl-canvas'), 0, 0, 32, 32);
+    const d = g.getImageData(0, 0, 32, 32).data, set = new Set();
+    for (let i = 0; i < d.length; i += 4) set.add(`${d[i] >> 4},${d[i + 1] >> 4},${d[i + 2] >> 4}`);
+    return set.size;
+  });
+  const MIN_COLOURS = 12;
+  // the zoom buttons of the open sheet: [{ i, ids, label }] (one per frame: the panel's, each wheel's keys, decision ق56)
+  const zoomsIn = (pg) => pg.evaluate(() => [...document.querySelectorAll('.fl-sheet [data-zoom]')].map((e) => ({ i: +e.dataset.zoom, ids: (e.dataset.zoomIds || '').split(' ').filter(Boolean), label: e.textContent.trim() })));
+  const settle = async (pg) => { await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150); };
   // the tile of c in the open sheet (decision ق53), or null
   const tileOf = async (pg, c) => { const l = pg.locator(`.fl-sheet .fl-tile[data-id="${c.id}"]`); return (await l.count()) ? l.first() : null; };
   // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or ""
@@ -206,8 +222,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     let s = await st(pg);
     if (t.group === 'near') { const cap = await nearCapped(pg); if (cap) return cap; }
     if (t.kind !== 'one' && !(s.sheet || []).includes(c.id) && (await pg.locator('.fl-sheet [data-zoom]').count())) {
-      // its centre is covered here, so it is not among the nearest: the sheet's zoom, then a tap on it where it has room (ق53)
-      await pg.click('.fl-sheet [data-zoom]');
+      // its centre is covered here, so it is not among the nearest: the sheet's zoom that frames it (ق53, ق56), then a tap on it
+      const zl = pg.locator(`.fl-sheet [data-zoom-ids~="${c.id}"]`);
+      await ((await zl.count()) ? zl : pg.locator('.fl-sheet [data-zoom]')).first().click();
       await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(100);
       const t2 = (await targets(pg, c.id)).sort((a, b) => (b.kind === 'one') - (a.kind === 'one') || b.own - a.own)[0];
       if (!t2) return `not in the sheet of ${JSON.stringify(t.ids)}, and no button after its zoom`;
@@ -498,7 +515,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const capBad = []; let big = null;
       for (const v of await views(pg)) {
         await closeAll(pg); await view(pg, v);
-        const hs = await pg.evaluate(() => { window.__flight.hits(); return [...document.querySelectorAll('.fl-hit[data-group="near"]')].map((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return document.elementFromPoint(x, y) === e ? { x, y, n: e.dataset.ids.split(' ').length } : null; }).filter(Boolean); });
+        const hs = await pg.evaluate(() => { window.__flight.hits(); return [...document.querySelectorAll('.fl-hit[data-group="near"]')].map((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return document.elementFromPoint(x, y) === e ? { x, y, n: e.dataset.ids.split(' ').length, ids: e.dataset.ids.split(' ') } : null; }).filter(Boolean); });
         if (!hs.length) continue;
         const h = hs.reduce((a, b) => (b.n > a.n ? b : a));
         await tap(pg, o, h);
@@ -510,14 +527,28 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       await closeAll(pg);
       ok(!capBad.length, `${tag} every ad hoc cluster's sheet lists at most ${NEAR_CAP} elements nearest the finger (biggest cluster ${big ? `${big.n} at ${viewName(big.v)}` : 'none'}) ${capBad.slice(0, 4).join('; ')}`);
       if (big && big.n > NEAR_CAP) {
+        // the note says the zoom brings the buttons of every element of the cluster (decision ق56): each zoom of the sheet closes it,
+        // moves the camera to a real view (not one flat colour), lays out buttons of at least 44x44 only, and together they give
+        // every element of the cluster a button that lists it, the ones the sheet left out included
         await view(pg, big.v); await tap(pg, o, big);
         const shown = (await st(pg)).sheet || [], p0 = await pg.evaluate(() => JSON.stringify(window.__flight.rig.pose()));
+        const note = await pg.evaluate(() => (document.querySelector('.fl-sheet .fl-sheet-note') || {}).textContent || '');
         await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-near.png`) });
-        await pg.click('.fl-sheet [data-zoom]');
-        await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150);
-        const z = await pg.evaluate((ids) => ({ sheet: window.__flight.state().sheet, pose: JSON.stringify(window.__flight.rig.pose()), own: window.__flight.hits().filter((h) => h.kind === 'one' && ids.includes(h.ids[0])).length, small: window.__flight.hits().filter((h) => h.width < 43.5 || h.height < 43.5).length }), shown);
-        await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-near-zoom.png`) });
-        ok(!z.sheet && z.pose !== p0 && z.own > 0 && !z.small, `${tag} the zoom of a ${big.n}-element cluster's sheet closes it and frames its ${shown.length} nearest: ${z.own} of them get their own button, all buttons at least 44x44`);
+        const zs = await zoomsIn(pg), reached = new Map(), zbad = [];
+        for (const zz of zs) {
+          if (!(await st(pg)).sheet) { await closeAll(pg); await view(pg, big.v); await tap(pg, o, big); }
+          await pg.locator(`.fl-sheet [data-zoom="${zz.i}"]`).click(); await settle(pg);
+          const z = await pg.evaluate(() => ({ sheet: window.__flight.state().sheet, pose: JSON.stringify(window.__flight.rig.pose()), hits: window.__flight.hits().map((h) => ({ kind: h.kind, ids: h.ids, w: h.width, h: h.height })) }));
+          const col = await variety(pg);
+          for (const h of z.hits) for (const id of h.ids) if (!reached.has(id) || h.kind === 'one') reached.set(id, h.kind);
+          const small = z.hits.filter((h) => h.w < 43.5 || h.h < 43.5).length;
+          if (z.sheet || z.pose === p0 || small || col < MIN_COLOURS) zbad.push(`«${zz.label}»: sheet ${JSON.stringify(z.sheet)}, moved ${z.pose !== p0}, ${small} small buttons, ${col} colours`);
+          await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-near-zoom${zz.i ? `-${zz.i}` : ''}.png`) });
+        }
+        const unlisted = big.ids.filter((id) => !shown.includes(id)), missing = big.ids.filter((id) => !reached.has(id));
+        const own = big.ids.filter((id) => reached.get(id) === 'one').length;
+        ok(zs.length >= 1 && /كبّر المنطقة/.test(note) && !zbad.length && !missing.length,
+          `${tag} the ${zs.length} zoom(s) of a ${big.n}-element cluster's sheet (${zs.map((z) => z.label).join(' / ')}) keep the note's promise: all ${big.n} elements get a button there (${own} their own), the ${unlisted.length} left out of the sheet included; missing ${JSON.stringify(missing)} ${zbad.join('; ')}`);
         await closeAll(pg);
       }
     }
@@ -558,6 +589,49 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         if (pt) { await pg.mouse.move(pt.x, pt.y); await pg.mouse.down(); await pg.waitForTimeout(250); held = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get('ptt_left').state_key); await pg.mouse.up(); await pg.waitForTimeout(100); rel = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get('ptt_left').state_key); }
         ok(held && !rel, `${tag} wheel keys: after the zoom the left PTT is held from its own button (${held}, then ${rel})`);
       }
+      await closeAll(pg);
+    }
+    {   // the sheet a tap on the wheel opens at the wheels' view (decision ق56): one zoom for the panel elements around it (wheels
+      // hidden) and one per wheel for its keys; each a real view (not one flat colour); at a wheel's zoom each of its keys has a button
+      // of its own, at least 44x44, that its own centre reaches; PTT is then held from it
+      await closeAll(pg);
+      const yv = (await views(pg)).find((v) => v.preset === 'yoke');
+      let res = null;
+      if (yv) {
+        await view(pg, yv);
+        const t = (await targets(pg, 'yoke')).sort((a, b) => b.own - a.own)[0];
+        if (t) {
+          await tap(pg, o, t);
+          const zs = await zoomsIn(pg), bad = [], keysSeen = [];
+          for (const zz of zs) {
+            if (!(await st(pg)).sheet) { await closeAll(pg); await view(pg, yv); await tap(pg, o, t); }
+            await pg.locator(`.fl-sheet [data-zoom="${zz.i}"]`).click(); await settle(pg);
+            const col = await variety(pg);
+            const keys = zz.ids.filter((id) => id !== 'yoke' && byId.get(id) && /^wheel_/.test(byId.get(id).group || ''));
+            const z = await pg.evaluate((keys) => {
+              const hs = window.__flight.hits(), L = document.querySelector('.fl-hitlayer').getBoundingClientRect(), rs = window.__flight.rects();
+              return keys.map((id) => {
+                const h = hs.find((x) => x.kind === 'one' && x.ids[0] === id), r = rs.find((x) => x.id === id && x.visible);
+                const el = r ? document.elementFromPoint(L.left + r.x + r.w / 2, L.top + r.y + r.h / 2) : null, hb = el && el.closest('.fl-hit');
+                return { id, own: h ? `${Math.round(h.width)}x${Math.round(h.height)}` : null, small: !!h && (h.width < 43.5 || h.height < 43.5), centre: hb ? hb.dataset.ids : el ? String(el.className || el.tagName) : 'off' };
+              });
+            }, keys);
+            for (const k of z) { keysSeen.push(k.id); if (!k.own || k.small || k.centre !== k.id) bad.push(`${k.id}: own ${k.own}, centre on ${k.centre}`); }
+            if (col < MIN_COLOURS) bad.push(`«${zz.label}»: ${col} colours (a flat view)`);
+            await pg.screenshot({ path: path.join(SHOTS, `${tag}-yoke-zoom-${zz.i}.png`) });
+            if (keys.includes('ptt')) {   // PTT held from its own button there
+              const pt = (await targets(pg, 'ptt')).find((x) => x.kind === 'one');
+              let held = null, rel = null;
+              if (pt) { await pg.mouse.move(pt.x, pt.y); await pg.mouse.down(); await pg.waitForTimeout(250); held = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get('ptt').state_key); await pg.mouse.up(); await pg.waitForTimeout(100); rel = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get('ptt').state_key); }
+              if (!held || rel) bad.push(`ptt: held ${held}, after ${rel}`);
+            }
+          }
+          const wheelKeys = ROWS.filter((c) => /^wheel_/.test(c.group || '')).map((c) => c.id);
+          res = { zs, bad, missing: wheelKeys.filter((id) => !keysSeen.includes(id)), how: `${t.kind} ${t.group || ''}`.trim() };
+        }
+      }
+      ok(res && res.zs.length >= 2 && !res.bad.length && !res.missing.length,
+        `${tag} the wheel's sheet (tapped ${res && res.how}) zooms ${res ? res.zs.map((z) => `«${z.label}»`).join(', ') : 'none'}: real views, each wheel key its own button at its centre, PTT held there ${res ? `${res.bad.join('; ')} missing ${JSON.stringify(res.missing)}` : ''}`);
       await closeAll(pg);
     }
     {   // the MFD's map joystick: range + in its sheet, its PAN push, then the pad moves the map pointer and stops when let go

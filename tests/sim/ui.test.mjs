@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN } from "../../site/v2/flight/ui.js";
+import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN, zoomList } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -443,3 +443,15 @@ test("tiles (decision ق53): the keys and the two-way switches without a spring 
   assert.equal(sk, softkeyLabel(11, s, "pfd"), "a softkey: its live label");
   assert.ok(/^[\x20-\x7E⇄]+$/.test(tileLegend(C.afcs_ap, s)), `an AFCS key: a Latin legend (${tileLegend(C.afcs_ap, s)})`);
 });
+
+test("a sheet's zoom buttons (decision ق56): one function, or one button per frame with the ids it shows", () => {
+  const f = () => {}, g = () => {};
+  assert.deepEqual(zoomList({}), []);
+  assert.deepEqual(zoomList({ zoom: f }), [{ label: "كبّر المنطقة", ids: null, fn: f }]);
+  assert.deepEqual(zoomList({ zoom: f, zoomLabel: "x" })[0].label, "x");
+  const z = zoomList({ zoom: [{ label: "كبّر المنطقة", ids: ["a", "b"], fn: f }, { label: "كبّر مفاتيح مقود الطيار", ids: ["ptt_left"], fn: g }, { label: "no fn" }] });
+  assert.equal(z.length, 2, "an entry without a function is dropped");
+  assert.deepEqual(z.map((x) => x.ids), [["a", "b"], ["ptt_left"]]);
+  assert.equal(z[1].fn, g);
+});
+

@@ -17,7 +17,10 @@
 //   rig.update(dt)                     → true while the camera moves (tween or a fresh look/resize)
 //   rig.onChange(cb)                   cb({ preset, part, phase: "start" | "end" | "look" | "resize" }); returns an unsubscribe
 //   rig.setViewport(w, h)              CSS px of the canvas; sets camera.aspect and refits the presets (and may split or join them)
-//   rig.focus(ids, { instant })        frames those elements (a temporary preset named "focus"; a group sheet's zoom, the test hook)
+//   rig.focus(ids, { instant, frame }) frames those elements, or the ids of `frame` (a temporary preset named "focus"; a group
+//                                      sheet's zoom, the test hook); focusIds are `ids` either way;
+//                                      the wheels show only when a wheel or a key on one is among them (zoomSets below splits a
+//                                      sheet's elements so that a zoom never mixes the two)
 //   rig.focusIds                       → the ids that preset frames while it is the current one, else null (main.js then lays out
 //                                      the hit buttons of those elements only, decision ق53)
 //   rig.preset, rig.part, rig.presets, rig.pose(), rig.dispose()
@@ -56,6 +59,25 @@ export function partWords(path, axis, part) {
   const word = (ax) => { const m = (iv[ax][0] + iv[ax][1]) / 2; return m < 1 / 3 ? PART_AR[ax][0] : m > 2 / 3 ? PART_AR[ax][1] : MID_AR[ax]; };
   const w = ["x", "y"].filter((ax) => used.includes(ax)).map(word);
   return w.length ? w.join(" ") : String((part | 0) + 1);
+}
+
+// The zooms of a group sheet (pure, decision ق56): its elements split into what one frame can show. The keys on each wheel
+// (layout.mountOf) are one zoom per wheel, framed on their own with the wheel shown around them (the whole wheel would make them
+// small); when the wheel is among the elements it keeps its button there too (`ids`), under its keys. Every other element is one
+// zoom, framed with the wheels hidden, so that a panel element is never framed through a wheel.
+// -> [{ ids, frame, wheel: copy | null }] (ids = the elements that get buttons, frame = those the camera frames), the panel's first,
+// then the wheels in order.
+export function zoomSets(ids, layout) {
+  const rows = [...new Set(ids || [])].map((id) => layout.byId.get(id)).filter((c) => c && layout.inVariant(c));
+  const hasYoke = rows.some((c) => c.art === "yoke");
+  const keys = hasYoke ? [...layout.byId.values()].filter((c) => layout.inVariant(c) && layout.mountOf(c)) : [];
+  for (const c of rows) if (layout.mountOf(c) && !keys.includes(c)) keys.push(c);
+  const rest = rows.filter((c) => c.art !== "yoke" && !layout.mountOf(c));
+  const wheels = new Map();
+  for (const c of keys) { const k = layout.mountOf(c).yoke; if (!wheels.has(k)) wheels.set(k, []); wheels.get(k).push(c.id); }
+  const out = rest.length ? [{ ids: rest.map((c) => c.id), frame: rest.map((c) => c.id), wheel: null }] : [];
+  for (const k of [...wheels.keys()].sort((a, b) => a - b)) out.push({ ids: hasYoke ? [...wheels.get(k), "yoke"] : wheels.get(k).slice(), frame: wheels.get(k), wheel: k });
+  return out;
 }
 
 export function createCameraRig(camera, layout, opts = {}) {
@@ -220,13 +242,16 @@ export function createCameraRig(camera, layout, opts = {}) {
   // a temporary preset framing some elements (seen from the eye's side, the way the other presets are)
   function focus(ids, o = {}) {
     const rows = (ids || []).map((id) => layout.byId.get(id)).filter((c) => c && layout.inVariant(c));
-    if (!rows.length) return false;
-    const pts = rows.flatMap((c) => Array.from({ length: layout.copies(c) }, (_, i) => layout.corners(c, i))).flat();
+    const framed = Array.isArray(o.frame) ? o.frame.map((id) => layout.byId.get(id)).filter((c) => c && layout.inVariant(c)) : rows;
+    if (!rows.length || !framed.length) return false;
+    const pts = framed.flatMap((c) => Array.from({ length: layout.copies(c) }, (_, i) => layout.corners(c, i))).flat();
     const cen = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length, a[2] + p[2] / pts.length], [0, 0, 0]);
-    const eye = layout.eye, nrm = rows.map((c) => layout.frame(c).n).reduce((a, n) => [a[0] + n[0], a[1] + n[1], a[2] + n[2]], [0, 0, 0]);
+    const eye = layout.eye, nrm = framed.map((c) => layout.frame(c).n).reduce((a, n) => [a[0] + n[0], a[1] + n[1], a[2] + n[2]], [0, 0, 0]);
     const toEye = new THREE.Vector3(eye[0] - cen[0], eye[1] - cen[1], eye[2] - cen[2]).normalize(), nv = new THREE.Vector3(...nrm).normalize();
     const dir = toEye.multiplyScalar(0.65).add(nv.multiplyScalar(0.35)).normalize();
-    presets.focus = { name: "focus", type: "fit", hideYokes: !rows.some((c) => c.camera === "eye"), target: cen, dir: dir.toArray(), points: pts, ids: rows.map((c) => c.id), fov: [40, 40], yaw: [-45, 45], pitch: [-40, 40], margin: 0.25 };
+    // the wheels show only for a wheel's keys (or the wheel itself): any other element is framed with them hidden (zoomSets)
+    const onWheel = rows.some((c) => c.art === "yoke" || layout.mountOf(c));
+    presets.focus = { name: "focus", type: "fit", hideYokes: !onWheel, target: cen, dir: dir.toArray(), points: pts, ids: rows.map((c) => c.id), fov: [40, 40], yaw: [-45, 45], pitch: [-40, 40], margin: 0.25 };
     return setPreset("focus", o);
   }
 
