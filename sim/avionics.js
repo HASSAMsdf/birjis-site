@@ -1982,7 +1982,8 @@ export function createGdu(P, opts = {}) {
     }
   }
   function fplView(cur) {
-    const legs = nav.fpl.legs.map((L) => ({ i: L.i, ident: L.ident, kind: L.kind, seg: L.seg, dtk: L.dtk, dis_nm: L.dis_nm, cum_nm: L.cum_nm, alt_ft: L.alt_ft, designated: L.designated, active: L.active, skip: L.skip, hold: !!L.hold }));
+    // pos: the waypoint in the world frame [x, z] m (the PFD inset map and the MFD map draw the legs)
+    const legs = nav.fpl.legs.map((L) => ({ i: L.i, ident: L.ident, kind: L.kind, seg: L.seg, dtk: L.dtk, dis_nm: L.dis_nm, cum_nm: L.cum_nm, alt_ft: L.alt_ft, designated: L.designated, active: L.active, skip: L.skip, hold: !!L.hold, pos: Array.isArray(L.pos) ? [...L.pos] : null }));
     const v = { legs, active: nav.fpl.active, dto: nav.fpl.dto ? nav.fpl.dto.ident : null, approach: nav.fpl.approach ? { apt: nav.fpl.approach.apt, name: nav.fpl.approach.name, trans: nav.fpl.approach.trans } : null };
     if (cur) {
       v.cursor = { row: cur.row, col: cur.col };
@@ -2128,7 +2129,10 @@ export function createGdu(P, opts = {}) {
     out.xpdr = { mode: pw("xpdr") ? S.xpdr.mode : "OFF", setMode: S.xpdr.mode, code: S.xpdr.code, entry: S.xpdr.fms ? S.xpdr.fms.digits.join("") : S.xpdr.entry, entryPair: S.xpdr.fms ? S.xpdr.fms.pair : null, ident_s: S.xpdr.ident_s, reply: pw("xpdr") && (S.xpdr.mode === "ON" || S.xpdr.mode === "ALT") && !(D.env && D.env.interrogated === false) };
     const G = D.gps;
     out.nav = {
-      gps: G ? { active: G.active ? G.active.ident : null, from: G.from ? G.from.ident : null, dtk: G.dtk, brg: G.brg, dis_nm: G.dis_nm, ete_s: G.ete_s, xtk_nm: G.xtk_nm, toFrom: G.toFrom, cdi_scale: G.cdi_scale, dev_dots: G.dev_dots, obs: G.obs, suspended: G.suspended, susp_why: G.susp_why, approach: G.approach, vnav: G.vnav, gp: G.gp, events: G.events } : null,
+      // active_pos / from_pos: the leg's ends in the world frame (a direct-to starts where it was made: from null,
+      // from_label "D->"), for the maps
+      gps: G ? { active: G.active ? G.active.ident : null, from: G.from ? G.from.ident : null, active_pos: G.active && G.active.pos ? [...G.active.pos] : null,
+        from_pos: G.from && G.from.pos ? [...G.from.pos] : null, from_label: G.from ? G.from.label : null, dtk: G.dtk, brg: G.brg, dis_nm: G.dis_nm, ete_s: G.ete_s, xtk_nm: G.xtk_nm, toFrom: G.toFrom, cdi_scale: G.cdi_scale, dev_dots: G.dev_dots, obs: G.obs, suspended: G.suspended, susp_why: G.susp_why, approach: G.approach, vnav: G.vnav, gp: G.gp, events: G.events } : null,
       nav1: D.nav1 ? navRx(D.nav1) : null, nav2: D.nav2 ? navRx(D.nav2) : null, dme: D.dme || null, marker: D.marker || null,
       cdi: cdiView(),
     };
