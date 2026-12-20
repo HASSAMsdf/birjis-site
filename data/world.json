@@ -28,8 +28,8 @@
           "b": [762, 0],
           "surface": "ASPH",
           "ends": [
-            {"id": "09", "hdg": 90, "thr": [-762, 0], "elev_ft": 600, "traffic": "L"},
-            {"id": "27", "hdg": 270, "thr": [762, 0], "elev_ft": 600, "traffic": "L"}
+            {"id": "09", "hdg": 90, "thr": [-762, 0], "elev_ft": 600, "traffic": "L", "marking": "nonprecision", "papi": "L-880"},
+            {"id": "27", "hdg": 270, "thr": [762, 0], "elev_ft": 600, "traffic": "L", "marking": "precision", "papi": "L-880"}
           ]
         }
       ],
@@ -60,6 +60,12 @@
       ],
       "ramp_spot": {"pos": [-60, 215], "hdg": 360},
       "flat_r_m": 1400,
+      "structures": [
+        {"id": "TWR", "kind": "tower", "name_ar": "برج المراقبة", "pos": [-200, 330], "hdg": 0, "size_m": [6, 6, 18], "cab_m": [9, 9, 4], "eye_h_m": 20, "source": "قيمة لعبة"},
+        {"id": "TERM", "kind": "terminal", "name_ar": "مبنى المطار", "pos": [0, 280], "hdg": 0, "size_m": [50, 14, 7], "source": "قيمة لعبة"},
+        {"id": "HGR1", "kind": "hangar", "name_ar": "حظيرة الطائرات 1", "pos": [-105, 282], "hdg": 0, "size_m": [30, 20, 9], "source": "قيمة لعبة"},
+        {"id": "HGR2", "kind": "hangar", "name_ar": "حظيرة الطائرات 2", "pos": [105, 282], "hdg": 0, "size_m": [30, 20, 9], "source": "قيمة لعبة"}
+      ],
       "procedures": {
         "approaches": [
           {
@@ -140,8 +146,8 @@
           "b": [35958.2, -30172.5],
           "surface": "ASPH",
           "ends": [
-            {"id": "05", "hdg": 50, "thr": [34977.6, -29349.7], "elev_ft": 540, "traffic": "L"},
-            {"id": "23", "hdg": 230, "thr": [35958.2, -30172.5], "elev_ft": 540, "traffic": "L"}
+            {"id": "05", "hdg": 50, "thr": [34977.6, -29349.7], "elev_ft": 540, "traffic": "L", "marking": "nonprecision", "papi": "L-881"},
+            {"id": "23", "hdg": 230, "thr": [35958.2, -30172.5], "elev_ft": 540, "traffic": "L", "marking": "visual", "papi": "L-881"}
           ]
         }
       ],
@@ -164,6 +170,10 @@
       ],
       "ramp_spot": {"pos": [35542.6, -29641], "hdg": 320},
       "flat_r_m": 1200,
+      "structures": [
+        {"id": "HGR1", "kind": "hangar", "name_ar": "حظيرة الطائرات", "pos": [35573.5, -29588.6], "hdg": 320, "size_m": [24, 18, 8], "source": "قيمة لعبة"},
+        {"id": "TERM", "kind": "terminal", "name_ar": "مبنى صغير للطيارين", "pos": [35616.9, -29630.2], "hdg": 320, "size_m": [16, 10, 5], "source": "قيمة لعبة"}
+      ],
       "procedures": {
         "approaches": [
           {
@@ -218,8 +228,8 @@
           "b": [-25062.6, 70087.5],
           "surface": "ASPH",
           "ends": [
-            {"id": "15", "hdg": 150, "thr": [-25611.2, 69137.3], "elev_ft": 1850, "traffic": "L"},
-            {"id": "33", "hdg": 330, "thr": [-25062.6, 70087.5], "elev_ft": 1850, "traffic": "L"}
+            {"id": "15", "hdg": 150, "thr": [-25611.2, 69137.3], "elev_ft": 1850, "traffic": "L", "marking": "visual", "papi": "L-881"},
+            {"id": "33", "hdg": 330, "thr": [-25062.6, 70087.5], "elev_ft": 1850, "traffic": "L", "marking": "visual", "papi": "L-881"}
           ]
         }
       ],
@@ -242,6 +252,10 @@
       ],
       "ramp_spot": {"pos": [-25468.1, 69665.1], "hdg": 60},
       "flat_r_m": 1100,
+      "structures": [
+        {"id": "HGR1", "kind": "hangar", "name_ar": "حظيرة الطائرات", "pos": [-25525.1, 69686.4], "hdg": 60, "size_m": [24, 18, 8], "source": "قيمة لعبة"},
+        {"id": "TERM", "kind": "terminal", "name_ar": "مبنى صغير للطيارين", "pos": [-25491.6, 69736.4], "hdg": 60, "size_m": [16, 10, 5], "source": "قيمة لعبة"}
+      ],
       "procedures": {"approaches": [], "departures": [], "arrivals": []}
     }
   ],
@@ -329,6 +343,99 @@
       {"name_en": "WEST HILL", "name_ar": "التل الغربي", "x": -20000, "z": -8000, "r_m": 3000, "h_ft": 800},
       {"name_en": "EAST HILL", "name_ar": "التل الشرقي", "x": 22000, "z": 9000, "r_m": 2500, "h_ft": 700}
     ]
+  },
+  "standards": {
+    "note": "Airport marking and PAPI numbers for sim/markings.js and sim/papi.js (decisions ق108–ق111 in docs/flight-decisions.md). Each entry is {v, doc, ref, verified}: doc is a key of docs (public FAA advisory circulars, read on 2026-12-20; numbers only, sentences in our own words), ref its paragraph, table or figure. doc \"قيمة لعبة\" = a game value or our own drawing, always verified false. The unit is in the key's suffix: _ft feet, _in inches, _min minutes of arc, _deg degrees, _cd candela, _sm statute miles.",
+    "docs": {
+      "5340-1M": {"title": "AC 150/5340-1M Change 1, Standards for Airport Markings (12/23/2020; errata 6/24/2025)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5340-1M-Chg-1-Airport-Markings.pdf"},
+      "5340-30J": {"title": "AC 150/5340-30J, Design and Installation Details for Airport Visual Aids (2/12/2018; errata 11/17/2020)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5340-30J.pdf"},
+      "5345-28H": {"title": "AC 150/5345-28H, Precision Approach Path Indicator (PAPI) Systems (7/29/2019)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5345-28H.pdf"}
+    },
+    "markings": {
+      "rwy_color": {"v": "white", "doc": "5340-1M", "ref": "§2.3.4, §2.4.4, §2.5.4, §2.6.4, §2.7.4, §2.8.4", "verified": true},
+      "twy_color": {"v": "yellow", "doc": "5340-1M", "ref": "§3.3.3, §4.2.4; Figure A-13 note 1", "verified": true},
+      "required": {"v": {"precision": ["designator", "centerline", "threshold", "aiming", "tdz", "edge"], "nonprecision": ["designator", "centerline", "threshold", "aiming"], "visual": ["designator", "centerline"]}, "doc": "5340-1M", "ref": "Table 2-1 (its notes 1, 2 and 4 apply to approach category C/D airplanes or a runway whose full width is not usable: none of ours)", "verified": true},
+      "aiming_np_min_rwy_ft": {"v": 4200, "doc": "5340-1M", "ref": "Table 2-1 note 3 (non-precision end: aiming point on instrumented runways of 4,200 ft or more)", "verified": true},
+      "threshold_offset_ft": {"v": 20, "doc": "5340-1M", "ref": "§2.5.3; Figures A-1, A-2", "verified": true},
+      "threshold_stripe_len_ft": {"v": 150, "doc": "5340-1M", "ref": "§2.5.5 item 2", "verified": true},
+      "threshold_stripe_wid_ft": {"v": 5.75, "doc": "5340-1M", "ref": "§2.5.5 item 2", "verified": true},
+      "threshold_stripe_gap_ft": {"v": 5.75, "doc": "5340-1M", "ref": "§2.5.5 item 2", "verified": true},
+      "threshold_center_gap_ft": {"v": 11.5, "doc": "5340-1M", "ref": "§2.5.5 item 2 (the two stripes nearest the centerline double spaced); Figure A-1", "verified": true},
+      "threshold_stripes": {"v": [[60, 4], [75, 6], [100, 8], [150, 12], [200, 16]], "doc": "5340-1M", "ref": "Table 2-2 (standard runway width ft, number of stripes)", "verified": true},
+      "threshold_edge_min_ft": {"v": 4, "doc": "5340-1M", "ref": "§2.5.5 item 3 (non-standard widths)", "verified": true},
+      "threshold_pattern_max_ft": {"v": 92, "doc": "5340-1M", "ref": "§2.5.5 item 3 (non-standard widths)", "verified": true},
+      "designator_gap_ft": {"v": 40, "doc": "5340-1M", "ref": "Figures A-1, A-2, A-3 (threshold marking to designator, designator to the first centerline stripe)", "verified": true},
+      "designator_visual_ft": {"v": 20, "doc": "5340-1M", "ref": "Figure A-3 (visual runway: threshold to designator)", "verified": true},
+      "designator_h_ft": {"v": 60, "doc": "5340-1M", "ref": "§2.3.6; Figure A-6 note 2", "verified": true},
+      "designator_h69_ft": {"v": 63, "doc": "5340-1M", "ref": "§2.3.6 (rule of 69: numerals 6 and 9 are 63 ft, their 3-ft tips ignored for the separations); Figure A-6", "verified": true},
+      "designator_w_ft": {"v": 20, "doc": "5340-1M", "ref": "Figure A-6 note 2", "verified": true},
+      "designator_w_char_ft": {"v": {"1": 7, "4": 25, "7": 23}, "doc": "5340-1M", "ref": "Painting Note No. 2 (examples 1 and 2, under §2.3.6); Figure A-6", "verified": true},
+      "designator_space_ft": {"v": 15, "doc": "5340-1M", "ref": "Figure A-6 note 3; Painting Note No. 2", "verified": true},
+      "designator_stroke_ft": {"v": [5, 10, 5], "doc": "5340-1M", "ref": "Figure A-6 note 2 (vertical, horizontal, diagonal stroke; the metric value printed for the horizontal stroke, [30], is a misprint of [3])", "verified": true},
+      "glyphs": {"v": {
+        "0": {"w": 20, "t": [0, 60], "s": [[0, 0, 5, 60], [15, 0, 20, 60], [5, 0, 15, 10], [5, 50, 15, 60]]},
+        "1": {"w": 7, "t": [0, 60], "s": [[2, 0, 7, 60], [0, 50, 2, 60]]},
+        "2": {"w": 20, "t": [0, 60], "s": [[0, 50, 20, 60], [15, 33, 20, 50], [17.5, 35, 2.5, 9, 5], [0, 0, 20, 10]]},
+        "3": {"w": 20, "t": [0, 60], "s": [[0, 50, 15, 60], [15, 0, 20, 60], [5, 25, 15, 35], [0, 0, 15, 10]]},
+        "4": {"w": 25, "t": [0, 60], "s": [[15, 0, 20, 60], [0, 13, 25, 23], [12.5, 57.5, 2.5, 23, 5]]},
+        "5": {"w": 20, "t": [0, 60], "s": [[0, 50, 20, 60], [0, 30, 5, 50], [0, 25, 20, 35], [15, 10, 20, 25], [0, 0, 20, 10]]},
+        "6": {"w": 20, "t": [0, 63], "s": [[0, 0, 5, 45], [2.5, 43, 16, 60.5, 5], [5, 25, 20, 35], [15, 0, 20, 25], [5, 0, 15, 10]]},
+        "7": {"w": 23, "t": [0, 60], "s": [[0, 50, 23, 60], [20.5, 50, 5.5, 2.5, 5]]},
+        "8": {"w": 20, "t": [0, 60], "s": [[0, 0, 5, 60], [15, 0, 20, 60], [5, 50, 15, 60], [5, 25, 15, 35], [5, 0, 15, 10]]},
+        "9": {"w": 20, "t": [-3, 60], "s": [[0, 50, 20, 60], [0, 25, 5, 50], [5, 25, 15, 35], [15, 15, 20, 60], [17.5, 17, 4, -0.5, 5]]}
+      }, "doc": "قيمة لعبة", "ref": "our own stroke drawing after the shapes of Figure A-6, with its box sizes and stroke widths (entries above); feet in the numeral's box: u across from its left edge as the landing pilot reads it, t along the runway from its base; [u0, t0, u1, t1] a straight stroke, [ua, ta, ub, tb, w] a diagonal stroke of width w from a to b. A lone numeral 1 (runway 1) needs its base stroke and is not drawn yet", "verified": false},
+      "centerline_stripe_ft": {"v": 120, "doc": "5340-1M", "ref": "§2.4.5 item 1", "verified": true},
+      "centerline_gap_ft": {"v": 80, "doc": "5340-1M", "ref": "§2.4.5 item 1", "verified": true},
+      "centerline_min_stripe_ft": {"v": 80, "doc": "5340-1M", "ref": "§2.4.5 item 3 (adjustments near the runway midpoint)", "verified": true},
+      "centerline_min_gap_ft": {"v": 40, "doc": "5340-1M", "ref": "§2.4.5 item 3", "verified": true},
+      "centerline_wid_ft": {"v": {"precision": 3, "nonprecision": 1.5, "visual": 1}, "doc": "5340-1M", "ref": "§2.4.5 item 2 (minimum widths 36, 18 and 12 in)", "verified": true},
+      "aiming_start_ft": {"v": 1020, "doc": "5340-1M", "ref": "§2.6.3 (preferred; Figures A-1 to A-3 show it 1,000 ft from the threshold marking's start)", "verified": true},
+      "aiming_len_ft": {"v": 150, "doc": "5340-1M", "ref": "§2.6.5 item 1 (runways of at least 4,200 ft between the thresholds)", "verified": true},
+      "aiming_len_short_ft": {"v": 100, "doc": "5340-1M", "ref": "§2.6.5 item 1 (shorter runways)", "verified": true},
+      "aiming_long_rwy_ft": {"v": 4200, "doc": "5340-1M", "ref": "§2.6.5 item 1", "verified": true},
+      "aiming_wid_ft": {"v": [[60, 12], [75, 15], [100, 20], [150, 30]], "doc": "5340-1M", "ref": "§2.6.5 item 2 (standard runway width ft, bar width ft; 150 means 150 or more)", "verified": true},
+      "aiming_inner_ft": {"v": [[60, 28.8], [75, 36], [100, 48], [150, 72]], "doc": "5340-1M", "ref": "§2.6.5 item 3 (standard runway width ft, spacing between the inner sides ft)", "verified": true},
+      "tdz_bar_len_ft": {"v": 75, "doc": "5340-1M", "ref": "§2.7.5 items 1 and 2", "verified": true},
+      "tdz_bar_wid_150_ft": {"v": 6, "doc": "5340-1M", "ref": "§2.7.5 item 1 (150 ft runway); item 2 and Painting Note No. 6: scaled by width/150 on narrower runways", "verified": true},
+      "tdz_bar_space_150_ft": {"v": 5, "doc": "5340-1M", "ref": "§2.7.5 item 1 (between the bars on one side, 150 ft runway); item 2: scaled by width/150", "verified": true},
+      "tdz_step_ft": {"v": 500, "doc": "5340-1M", "ref": "§2.7.1; Figure A-1", "verified": true},
+      "tdz_groups": {"v": [3, 0, 2, 2, 1, 1], "doc": "5340-1M", "ref": "Figure A-1 and §2.7.3 (bars on each side of the centerline at each 500-ft step from the threshold marking's start; 0 = the aiming point's step)", "verified": true},
+      "tdz_one_end": {"v": [[6065, 0], [5565, 1], [5065, 2], [4565, 3]], "doc": "5340-1M", "ref": "Table 2-3 (distance between thresholds ft from which, groupings left out on the midpoint side)", "verified": true},
+      "tdz_both_ends": {"v": [[7990, 0], [6990, 1], [5990, 2], [4990, 3]], "doc": "5340-1M", "ref": "Table 2-4", "verified": true},
+      "edge_wid_ft": {"v": [[0, 1.5], [100, 3]], "doc": "5340-1M", "ref": "§2.8.5 (runway width ft from which, stripe width ft: 18 in below 100 ft, 36 in from 100 ft)", "verified": true},
+      "taxi_cl_wid_ft": {"v": 0.5, "doc": "5340-1M", "ref": "§4.2.5.1 (6 in; 12 in only on LVO/SMGCS routes, §4.2.5.1.1)", "verified": true},
+      "hold_line_ft": {"v": 1, "doc": "5340-1M", "ref": "§3.3.4.1 (lines and spaces 12 in)", "verified": true},
+      "hold_line_small_ft": {"v": 0.5, "doc": "5340-1M", "ref": "§3.3.4.1 (6 in allowed at airports without an operating tower that are not certificated under Part 139)", "verified": true},
+      "hold_pattern": {"v": ["dash", "dash", "solid", "solid"], "doc": "5340-1M", "ref": "§3.3.4.1, §3.2.4.1; Figure A-13 (from the runway side: the solid lines are on the holding side)", "verified": true},
+      "hold_dash_ft": {"v": 3, "doc": "5340-1M", "ref": "Figure A-13 (dashes and spaces 3 ft long); §3.3.4.1 (a dash centered on the taxiway centerline)", "verified": true},
+      "hold_cl_gap_rwy_ft": {"v": 3, "doc": "5340-1M", "ref": "Figure A-13 (runway side: taxiway centerline 3 ft from the dashed line)", "verified": true},
+      "hold_cl_gap_hold_ft": {"v": 0.5, "doc": "5340-1M", "ref": "Figure A-13 (holding side: 6 to 12 in, the low end taken); the figure does not say whether this gap is the centerline's or only the enhanced centerline's, §4.3.4", "verified": false},
+      "lead_offset_ft": {"v": 3, "doc": "5340-1M", "ref": "§4.2.3.3; Figure A-16 (lead-on/lead-off line to the runway centerline marking, near edge to near edge)", "verified": true},
+      "lead_parallel_ft": {"v": 200, "doc": "5340-1M", "ref": "§4.2.3.3 (parallel to the runway centerline beyond the point of tangency)", "verified": true}
+    },
+    "papi": {
+      "side": {"v": "L", "doc": "5340-30J", "ref": "§7.5.4.1.1", "verified": true},
+      "edge_dist_ft": {"v": 50, "doc": "5340-30J", "ref": "§7.4.4.1; §7.5.4.7.1 item 1 (inboard unit 50 ft +10 −0 from the runway edge)", "verified": true},
+      "spacing_ft": {"v": 30, "doc": "5340-30J", "ref": "§7.5.4.7.2 item 1a (20 to 30 ft center to center; 30 chosen, ق110)", "verified": true},
+      "path_deg": {"v": 3, "doc": "5340-30J", "ref": "§7.5.4.3.4 (standard visual glideslope)", "verified": true},
+      "aim_min": {"v": {"L-880": [30, 10, -10, -30], "L-881": [15, -15]}, "doc": "5340-30J", "ref": "Table 7-2 (standard installation), Table 7-3 (minutes of arc from the glide path, from the unit nearest the runway outward)", "verified": true},
+      "lowest_on_course": {"v": {"L-880": 2, "L-881": 1}, "doc": "5340-30J", "ref": "§7.5.4.3.3 (third unit from the runway edge), §7.5.4.4.4 (L-881: the unit farthest from the runway); index from the unit nearest the runway, 0-based", "verified": true},
+      "tch_ft": {"v": 40, "doc": "5340-30J", "ref": "Table 7-1 height group 1, general aviation (40 ft +5 −20); used with §7.5.4.3.1 where the end has no ILS/GLS/LPV glide path", "verified": true},
+      "rrp_tol_ft": {"v": 30, "doc": "5340-30J", "ref": "§7.5.4.2.2 (runway reference point at the ILS/GLS/LPV touchdown point ±30 ft)", "verified": true},
+      "beam_h_ft": {"v": 0, "doc": "5340-30J", "ref": "§7.5.4.7.4 item 2 (beam centers within 1 ft of the runway centerline elevation; 0 chosen)", "verified": true},
+      "transition_min": {"v": [3, 5], "doc": "5345-28H", "ref": "§3.2.1 item 3 (red to white within 3 min of arc at the beam center, 5 at the beam edges; these widths used, ق111)", "verified": true},
+      "beam_edge_deg": {"v": 10, "doc": "5345-28H", "ref": "§3.2.1 item 4; Figure 3-1", "verified": true},
+      "iso_h_deg": {"v": [2, 4, 6, 8, 10], "doc": "5345-28H", "ref": "Figure 3-1 (half widths of the isocandela contours)", "verified": true},
+      "iso_v_deg": {"v": [2, 2.5, 3, 3.5, 4], "doc": "5345-28H", "ref": "Figure 3-1 (half heights)", "verified": true},
+      "iso_white_cd": {"v": [30000, 20000, 14000, 8000, 5000], "doc": "5345-28H", "ref": "Figure 3-1", "verified": true},
+      "iso_red_cd": {"v": [15000, 10000, 7000, 4000, 2500], "doc": "5345-28H", "ref": "Figure 3-1", "verified": true},
+      "iso_shape": {"v": "stadium", "doc": "قيمة لعبة", "ref": "our reading of Figure 3-1: each contour has a flat top and bottom and round ends (the inner one a circle); between two contours the intensity is interpolated, ق111", "verified": false},
+      "outside_cd": {"v": 0, "doc": "قيمة لعبة", "ref": "outside the outer contour of Figure 3-1 the circular gives no number: the unit is dark there, ق111", "verified": false},
+      "night_frac": {"v": [0.05, 0.2], "doc": "5345-28H", "ref": "§3.3.8 (Style A night settings, approximately 5 and 20 % of the day intensities)", "verified": true},
+      "unit_h_max_in": {"v": 40, "doc": "5345-28H", "ref": "§3.2.2 item 3", "verified": true},
+      "housing_color": {"v": "international orange", "doc": "5345-28H", "ref": "§3.7", "verified": true},
+      "range_sm": {"v": [5, 20], "doc": "5340-30J", "ref": "§7.3.6.4.1 (effective visual range about 5 miles by day, up to 20 at night)", "verified": true}
+    }
   },
   "bounds": {"x": [-60000, 80000], "z": [-70000, 100000]}
 }

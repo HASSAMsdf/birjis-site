@@ -1536,3 +1536,213 @@ Where this differs from «F10: calibration» above, this wins.
   throttle 2621 / 2414 / 2295 / 2041 N at 20 / 40 / 51 / 74 kt (replaces «about 1850 N … grows a little» above);
   `fdm.trim_elev_deg` [7.701, 12.44] (the trim wheel spans [−7.701°, +12.44°]); `gear.mu_brake` 0.4283 (replaces 0.3387
   above).
+
+## Phase 4, F12: `sim/autopilot.js` as built (ق105–ق107)
+The servos of the GFC 700: what the pitch, roll and pitch-trim servos do with the flight director's commands. The mode
+logic and the commands stay in `sim/afcs.js` (`sys.out.ap`); this module only moves the controls. Pure, imports only
+`sim/atmosphere.js`.
+```js
+createAutopilot(P) → ap
+ap.step(h, apOut, sens, ctl) → { elevator, aileron, ap_elev, ap_ail, ap_trim }
+ap.state() → { engaged, pitch: { effort, integ }, roll: { effort, integ }, load, trim, trim_seen }   // tests, debug overlay
+ap.serialize() → { v: 2, engaged, pitch: { x, i, c }, roll: { x, i, c }, load, trim, tp }  // plain JSON, no −0 (v 2: tp, R2)
+ap.restore(o)   // throws on another v      ap.reset()
+```
+- **Reads.** `apOut` = `sys.out.ap`: `on`, `cws`, `trim_interrupt`, `cmd_pitch_deg`, `cmd_roll_deg`, `met.available`.
+  `sens` = the last step's `fdm.sens()`: `pitch_deg`, `roll_deg`, `w_b`. `ctl.trim` (the wheel's stops, and how far it
+  moved since the last engaged step) and `ctl.elevator` (the pilot's share of the elevator). Rows:
+  `apsv.pitch_gains` and `apsv.roll_gains` ([per ° of error, per °·s, per °/s of the error's rate]), `apsv.rate`
+  ([pitch, roll], effort per second), `apsv.authority` ([elevator, aileron], travel at full effort), `apsv.cmd_lead`
+  ([pitch, roll], the part of the command's own rate in the rate term; new after review R3, right after `apsv.roll_gains`),
+  `apsv.autotrim_thresh` (now a pair [start, stop]), `apsv.autotrim_tau_s` (new, right after it) and, read only,
+  `afcs.cmd_rate_dps` (the most the command's own rate counts in the rate term), `fdm.trim_elev_deg` and
+  `surf.elevator_deg` (aero.js's elevator mapping, for the held elevator below).
+- **Outputs.** `elevator` / `aileron` ADD to the pilot's `ctl.elevator` / `ctl.aileron` (the loop sums, aero clamps the
+  sum to −1..1). `ap_elev` / `ap_ail` = the servo effort −1..1 (+ nose up / right wing down) → `env.ap_elev` /
+  `env.ap_ail`: the AFCS's ELE/AIL mistrim (`afcs.mistrim_frac` for `afcs.mistrim_s`) and the systems' PITCH TRIM
+  (`sys.pitch_trim_annun`) read them. `ap_trim` ∈ {−1, 0, +1} → `env.ap_trim`.
+- **The law (ق105).** Engaged = `on && !cws` with both commands present; otherwise every output is exactly 0 that same
+  step and the state is cleared (the clutches open; engaging again starts from no effort). Per axis: u = Kp·e + I + Kd·ė,
+  e = command − attitude (roll wrapped), ė = L·ċ − the Euler attitude rate, ċ the command's own rate (from the last step,
+  within `afcs.cmd_rate_dps`), L = `apsv.cmd_lead` (pitch 0.75, roll 1), I += Ki·e·h held while u sits at a stop in e's
+  direction; the effort follows u at most `apsv.rate` per second and never past ±1 (the clutch's torque); the surface gets
+  effort × `apsv.authority`.
+- **Why L < 1 on pitch (review R3).** The AFCS's vertical modes command θ + (γ_wanted − γ_measured) (`fromVs`: VS, ALT,
+  ALTS, GS, GP, VPTH) or θ + k·ΔV (FLC), so there ċ ≈ θ̇ − γ̇ and ė ≈ −(1 − L)·θ̇ − L·γ̇ (γ̇ from the 1-s-lagged ADC VS). As
+  first built (L = 1) the rate term damped no pitch at all in those modes, only the lagged flight path, and the pitch rows
+  porpoised at ×1.4 (|VS| 150 fpm at 65 KIAS) and ×2 (250 fpm). With L = 0 the servo damps θ̇ alone and chases every
+  pitch-rate gust near its rate limit: in light turbulence at 100 KIAS ALT held within 11–17 ft (|VS| up to 410 fpm,
+  every gain set tried) against 3.1 ft, and Kd ≥ 0.5 chattered at 118 KIAS. L = 0.75 with the rows [0.2, 0.04, 0.2] keeps both: the rows ×0.5 to ×2
+  (scaled together) hold ALT after a pull without porpoising or chattering (×3 chatters at 100–118 KIAS: the effort flips at
+  its rate limit every step, about 0.004), and turbulence 1 is held within 3.2 ft. The roll commands come from heading,
+  track or course, never from φ, so roll keeps L = 1.
+- **The pitch servo holds the elevator while the trim moves (review R2).** aero.js adds the trim's angle to the
+  control's, so each engaged step whose `ctl.trim` differs from the last engaged step's (`tp`; the autotrim, the hand wheel,
+  whoever moved it) shifts the pitch effort and its integrator by the same amount, the one that keeps pilot + servo + trim
+  on the same elevator angle through aero's mapping (exact, both slopes). A stiff servo does that: the surface stays, the
+  load on the servo changes. It is not a servo motion, so `apsv.rate` does not limit it; the clutch (±1) does, and past it
+  the surface moves with the trim. Before: each autotrim run moved the elevator at the trim's rate and the servo caught up
+  only after the nose had moved (about 1.5° of pitch and 160 fpm per run).
+- **Autotrim (ق106).** load = the pitch effort through a first-order lag of `apsv.autotrim_tau_s`. The trim servo starts
+  the load's way when |load| > `apsv.autotrim_thresh[0]` and stops the step the effort itself falls below
+  `apsv.autotrim_thresh[1]` or changes sign; the load then restarts from zero (a gust of the other sign right after a
+  stop must last before the trim runs back). `ap_trim` is 0 while not engaged,
+  with `trim_interrupt`, with `met.available === false` (trim or AFCS failure, no AP power, PFT not passed) and at the
+  stop it would run into.
+- **What F9 does with `env.ap_trim`** (this checkout's systems do not yet): move `ctl.trim` by
+  `ap_trim × sys.met_trim_rate × h` within the wheel's travel — the MET's path and rate (`trim_cmd` has the same scale).
+  The systems may gate it again on their own power and failure state.
+- **The pitch gains are the outer loops' gains too.** In those modes the servo's pitch error is the flight-path (or speed)
+  error, so the pitch rows are also the ALT/VS/FLC loops' gains. The tuned rows: pitch [0.2, 0.04, 0.2] with L 0.75 (the
+  first build had [0.1, 0.04, 0.06] with L 1; its first idea, [0.3, 0.08, 0.15], porpoised at ±300 fpm), roll
+  [0.1, 0.005, 0.08] (higher roll gains raise the HDG overshoot at 65 KIAS; ×0.5 to ×3 stayed stable).
+- **The calm range for re-tuning (review R4).** Pitch Kp 0.14–0.28 and Ki 0.028–0.056 (0.7× to 1.4× the rows), Kd from
+  Kp up to 0.28: its six vertices hold ALT after the 1-s pull at 65 (flaps 30, aft CG), 100 and 118 KIAS with |VS| 1–13 fpm
+  15–25 s after and no chatter, and the test checks the rows lie inside it. Kd below Kp is outside it: Kd/Kp 0.5 at the
+  top (Kp 0.28, Kd 0.14) porpoises at 97 / 132 fpm (Ki 0.028 / 0.056) at 65 KIAS. Calm is not every target: FLC's ±3 kt
+  at 30 s rests mostly on Ki (Ki 0.028: 3.27–3.42 kt at the three vertices, a miss; Ki 0.056: 2.20–2.72 kt), and the rows
+  ×0.5 (outside the range, calm too) settle FLC to 3.9 kt. The range first written (Kp 0.06–0.10, Ki 0.02–0.04, Kd
+  0.04–0.10, with L = 1) was never flown at its corners: three of the eight still swung at 30–45 fpm.
+
+### The mini loop `tests/sim/lib/miniloop.mjs` (a test helper; F13's `sim/loop.js` replaces it)
+```js
+createMiniLoop({ P, sys, fdm, airdata, autopilot, engine?, arrays = {}, trimStandIn = true }) → loop
+loop.step(h) → { servo, env }      loop.run(seconds, h = 1/120, each?) → steps
+loop.servo / loop.env / loop.ad    loop.standIn = { torque, trim }   // steps that used each stand-in
+```
+- The order of «Later steps» `sim/loop.js` exactly: (1) `ctl = { ...sys.out.ctl, flaps_deg, trim }` (the chocks are the
+  fdm's own state), (2) `autopilot.step(h, sys.out.ap, the last fdm.sens(), ctl)`, its `elevator` / `aileron` added,
+  (3) `fdm.step(h, { ctl, eng, fuel })`, (4) `airdata.step(h, fdm.sens(), sys.out)`, (5) `env = { ...fdm.env(), ias_kt,
+  vs_fpm, palt_ft, alt_ft (ADC), ap_elev, ap_ail, ap_trim, ...arrays }`, (6) `sys.step(h, env)`. A test with fakes checks it.
+- Two stand-ins for F9, counted: `eng.torque_nm` from `engine.propTorque(rpm, tas, rho)` while `sys.out.eng.torque_nm`
+  is not a number; and the autotrim: when `ap_trim ≠ 0` and `sys.step` left `out.trim` unchanged, the loop sets
+  `ctl.trim` at `sys.met_trim_rate`. `tests/sim/autopilot.test.mjs` probes whether the systems move the trim themselves
+  and then requires the trim stand-in count to be 0 (after F9) or to run (before). The probe and the stand-in test engage
+  the AP first through `ap.key_ap` (F9 moves the trim only while the AP is engaged, `autotrimHeld` "ap_off"), and the
+  probe's answer must agree with the presence of F9's `out.autotrim` (review R1: without the AP the probe read "no" after
+  the merge and the trim-failed test failed on its own stand-in check).
+
+### Tests, as built (`tests/sim/autopilot.test.mjs`, 24 tests, about 31 s; the numbers are printed with `t.diagnostic`)
+Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc`, the encoders, the PFD CDI softkey,
+`nav.crs`), the systems in the air start, the fdm trimmed level at 4000 ft, 1/120 s.
+
+| check | target | now (uncalibrated) |
+|---|---|---|
+| ROL after CWS in a 15° bank | ±1° | 0.11° |
+| HDG 90° change, overshoot (100 KIAS / 65 KIAS flaps 30 aft CG) | ≤ 5° | −0.04° / 3.59° |
+| ALT through those turns | ±20 ft | 2.0 / 2.4 ft |
+| VS 700 fpm at full power (from 12 s after the key) | ±100 fpm | 5 fpm |
+| ALTS → ALT 1000 ft up: overshoot, then hold | ±20 ft | 1.0 ft, 14.5 ft |
+| FLC 75 kt from 107 KIAS cruise, full power (from 30 s) | ±3 kt | 2.92 kt (1.8 kt before R2: the trim runs' nose-up jolts helped the slow-down; the smallest margin) |
+| VS +500 from 80 KIAS trimmed, full power: 3 autotrim runs (R2) | ±100 fpm from 8 s | 38 fpm (165 before R2) |
+| ALT hold from 80 KIAS trimmed, full power, accelerating to 126 KIAS: 4 autotrim runs (R2) | ±20 ft, \|VS\| ≤ 100 fpm from 8 s | 7.7 ft, 35 fpm (171 fpm before R2) |
+| NAV on the XDR VOR (NAV2), the course 20° off the bearing (needle at full scale): VOR armed in HDG, captured (30.4 s after the key); overshoot past the centre, then 30–60 s after the capture | captured; ≤ 0.5 dot | 0.00 dot, 0.21 dot |
+| a 1-s yoke pull in ALT (65 KIAS flaps 30 aft / 118 KIAS): deviation, then \|VS\| 15–25 s after | ≤ 30 ft, ≤ 100 fpm | 8.1 / 17.6 ft, 1 / 4 fpm |
+| the same pull at the calm range's six vertices, at 65 / 100 / 118 KIAS (R4) | \|VS\| ≤ 25 fpm, effort travel < 0.05/s in the last 5 s | 1–6 / 1–11 / 3–13 fpm, 0.000/s (the first-written range, L = 1: 45 fpm at [0.06, 0.04, 0.04]) |
+| the same pull with the pitch rows ×0.5 and ×2 (R3) | \|VS\| ≤ 25 fpm, effort travel < 0.05/s in the last 5 s | ×0.5: 1 / 2 fpm; ×2: 3 / 6 fpm, 0.008/s at 118 KIAS (L = 1 at ×2: 251 fpm) |
+| ALT in turbulence 1 at 100 KIAS, 60 s (R3) | ±8 ft, \|VS\| ≤ 150 fpm, effort travel ≤ 0.8 × rate limit | 3.2 ft, 87 fpm, 0.336/s (L = 0: 11.4 ft, 332 fpm) |
+| trim failed, the wheel rolled half its range nose up in ALT | ELE DN, PTRM, PITCH TRIM | ELE DN and PITCH TRIM at 5.0 s, effort −0.52 (the held elevator takes the load at once, R2) |
+| the same with the autotrim working | unloaded below the start threshold, no alert | effort −0.050 (the stop threshold) |
+
+Also: AP DISC (outputs 0 from the press, TRIM INT while held, the AP stays off, the wheel still), the servo law alone
+(rate and torque limits, no wind-up, the roll wrap, the rate term with a command that follows θ and with a roll command
+that leads, the autotrim's gust immunity, hysteresis and gating; the elevator
+held to 1e-9° through a trim run, a hand-wheel jump across the middle and back, and the clutch giving way past ±1),
+serialize/restore bit for bit, and a deterministic closed loop in turbulence with a restored servo flying on.
+
+### To re-check after the merge with F9 and after F10's calibration
+1. With the systems' own autotrim the probe reads "yes", the trim stand-in count must be 0, and the "trim motor failed"
+   test's working half must still unload the servo through the systems.
+2. With `sys.out.eng.torque_nm` given, the torque stand-in count must be 0.
+3. After F10 changes the aerodynamics, re-run this file: if the porpoising, HDG or VS tests fail, re-tune `apsv.*`
+   inside the calm range above (R4) — never widen a target, and re-run the whole file: the range is about porpoising, not
+   FLC. FLC (2.92 kt against 3) is the closest; its slow tail is the AFCS's FLC law with these gains, set mostly by the
+   pitch Ki (keep it near 0.04 or higher: 0.028 misses, 0.056 gives 2.2–2.7 kt).
+4. F13 replaces the mini loop in these tests by `sim/loop.js`.
+
+Seen on the way, not F12's: full throttle in level flight runs the engine to 2750–2780 RPM at 124–127 KIAS, above
+`engine.rpm_max` (2700; review R6's item). In ALT hold at 62–70 KIAS with the power fixed, light turbulence lets the
+speed decay to 34–45 KIAS at the 15° pitch limit with 20–71 ft deviations: the AFCS has no underspeed protection and the
+pilot owns the power.
+
+## Phase 5, W0–W2: world standards, `sim/markings.js`, `sim/papi.js` as built (ق108–ق111)
+
+### `data/world.json` additions (W0, ق108)
+- `standards`: `{ note, docs, markings, papi }`. `docs` names the three FAA circulars read for it (AC 150/5340-1M with
+  its change 1, AC 150/5340-30J, AC 150/5345-28H) with their faa.gov addresses. Every entry of `markings` and `papi` is
+  `{ v, doc, ref, verified }`: the value, the circular's key in `docs` (or "قيمة لعبة" for a game value), the paragraph,
+  table or figure, and whether it was read in that circular. Game entries are `verified: false`: `markings.glyphs`
+  (the numeral strokes), `papi.iso_shape`, `papi.outside_cd`; one read entry is `verified: false` because the figure is
+  ambiguous (`markings.hold_cl_gap_hold_ft`). Units are in the key's suffix (`_ft`, `_in`, `_min`, `_deg`, `_cd`, `_sm`).
+- Each runway end: `marking` = "precision" | "nonprecision" | "visual" (the Table 2-1 category: precision where an ILS
+  serves the end, non-precision where another instrument approach does, else visual) and `papi` = "L-880" | "L-881".
+- Each airport: `structures: [{ id, kind: "tower" | "terminal" | "hangar", name_ar, pos: [x, z], hdg (the front faces this
+  way), size_m: [width along the front, depth, height], source: "قيمة لعبة" }]`; the tower adds `cab_m: [w, d, h]` (the
+  glass cab on top) and `eye_h_m` (the controllers' eye, for a tower view). A tower only where `towered` is true.
+- Users that were there before (sim/nav.js, sim/ground.js, avionics, the MFD and PFD maps, tools/flight/controls_check,
+  tools/legacy/c172_gen) ignore the new keys; the flight page bundles world.json, so it grows by about 15 KB unminified.
+- Test: `tests/sim/world_std.test.mjs` (7 tests; the structures check exact footprints, review L3).
+
+### `sim/markings.js` (W1, ق109)
+Pure; imports `FT` from `./atmosphere.js` only. `std` = `world.standards`, its `markings` block, or the bare values.
+- `runwayMarkings(rwy, std) → rect[]`: one runway of `airport.runways`, both ends.
+- `taxiwayMarkings(apt, std) → rect[]`: the taxiway centerlines (cut at the runway edge, interrupted at the holding
+  position marking; a centerline within 0.5 m of a threshold line counts as on it, review L2), the lead-on/lead-off lines of a taxiway meeting a runway away from its ends, and the Pattern A
+  holding position markings at `apt.hold_short` (12-in lines where `apt.towered`, 6-in elsewhere).
+- `rect = { kind, ref, c: [x, z], len_m, wid_m, hdg_deg, color }`: a flat rectangle on the ground (world frame, m), centred
+  at `c`, `len_m` along `hdg_deg` (clockwise from north), `wid_m` across; `color` "white" | "yellow". Kinds: runway
+  `threshold`, `designator`, `centerline`, `aiming`, `tdz`, `edge`; taxiway `taxi_cl`, `taxi_lead`, `hold`. `ref` = the
+  runway end id ("27"), the runway id ("09/27") for whole-runway marks, or the taxiway id.
+- `runwayLayout(rwy, std)`: the same in feet along each end (stations, stripe offsets, the centerline pattern
+  `{ k, m, f, f_gap, fit, stripes }`, the designator text and box), for tests and charts. `fit` = "uniform" (the
+  §2.4.5 rule, all three airports) | "short_gaps" | "centred" | "none": the fallbacks of a short runway (review L1, ق109):
+  stripes at 80 ft with the gaps shortened to as little as 40 ft (200–213 and 320–347 ft of centerline), one 120 ft
+  stripe in the middle (120–200 ft), no stripe under 80 ft. A runway whose two ends' markings leave no room for a
+  centerline throws ("too short"): visual/visual under 240 ft, a threshold-marked end on either side adds 190 ft.
+- Helpers: `thresholdStripes(wid_ft, M)`, `centerlinePattern(from_ft, to_ft, M)`, `designatorText(id)` (throws for letters
+  and a lone "1"), `stdValues(block)`, `rectCorners(rect, inset_m)`.
+- XSDR as built: 12 threshold stripes, 11 designator strokes ("9", "27"), 23 centerline stripes 3 ft wide (10 full from
+  each end, 3 shortened ×0.794 in the middle), 4 aiming bars, 10 touchdown zone bars at 27 (3 pairs at 520 ft, 2 at
+  1,520 ft), 2 edge stripes; 8 taxiway centerline pieces, 18 lead-line pieces (at A2), 48 hold-marking pieces. 136
+  rectangles. XNKL 75, XJBL 69.
+- Test: `tests/sim/markings.test.mjs` (15 tests, two from review L1 and L2; every corner of every rectangle on paved ground by `sim/ground.js`).
+
+### `sim/papi.js` (W2, ق110, ق111)
+Pure; imports `FT` from `./atmosphere.js` only.
+- `papiSite(world, aptIdent, endId, std) → site`: `{ apt, end, type, side: "L", path_deg, d_ft, rrp: "ils" | "gp" | "tch",
+  tch_ft, lowest_tch_ft, land_hdg_deg, out: [x, z], elev_m, units: [{ id, pos_w: [x, y, z], base_w: [x, y, z], aim_deg }] }`.
+  `units[0]` (id 1) is nearest the runway; `pos_w` is the beam centre, i.e. the lens centre (y = runway elevation MSL +
+  `beam_h_ft`, m); `base_w` the ground straight under it (the airport's flat elevation; review L4); `out` points from
+  the units out along the approach. `papiSites(world, std)` gives all six.
+- `papiLights(eye_w, site, std, { mode }) → [{ id, colour: "white" | "red" | "pink" | "dark", white, cd, intensity }]`, one per
+  unit in `site.units` order; `eye_w = [x, y, z]` m (y MSL); `white` = 0…1 (pink between, inside the transition band);
+  `cd` candela toward the eye (0 = dark); `intensity = cd / 30,000`. `eye_w`, `pos_w` and `base_w` are all in the world
+  frame (x east, y up MSL, z south, m), the frame of the FDM state and `sim/nav.js`. `mode`: "day" | "night_high" (20 %) | "night_low" (5 %).
+- `papiReading(lights) → "2W2R"` and the like (a pink unit counts as the colour it is nearer).
+- As built: XSDR 27 (ILS) and 09 (RNAV gp) at 954.07 / 954.06 ft, aims 3°30', 3°10', 2°50', 2°30'; XNKL 05 at 954.06 ft
+  (L-881, 3°15', 2°45'); XNKL 23, XJBL 15/33 at D1 = 832.75 ft. Units 50 ft from the edge, 30 ft apart, on the left.
+- Test: `tests/sim/papi.test.mjs` (9 tests; the ILS 27 readings are checked against `nav.loc`; `base_w` and the eye's frame, review L4).
+
+### For the world renderer (W3–W5)
+- Paint: call `runwayMarkings` per runway and `taxiwayMarkings` per airport once at load; merge all rectangles of one
+  colour into one flat `BufferGeometry` (two triangles each, `rectCorners(r)` gives the corners in order), a few
+  centimetres above the pavement with `polygonOffset`, one draw call per colour per airport. Every rectangle lies on paved
+  ground (tested), so the ground height is the airport's flat elevation (`ground.height(x, z)`).
+- PAPI (review L4): one housing per unit standing on `site.units[i].base_w` (on the ground, not centred on `pos_w`;
+  ≤ 40 in high, `papi.unit_h_max_in`, international orange, `papi.housing_color`; the shape is not in the circular, a
+  game drawing), its front facing `out`; the light (a sprite or point light) on the housing's lens. Each frame colour
+  it from `papiLights(eyeWorld, site, std)`: `white` mixes the white and red, `intensity` scales it (0: not drawn);
+  nothing is drawn behind the units. `papi.range_sm` gives the visual range by day / night for fading.
+  - `pos_w` is the beam centre the colours are measured from. With `beam_h_ft = 0` it is on the grass (`base_w`): the
+    circular puts the beam plane within 1 ft of the runway centreline elevation (§7.5.4.7.4 item 2), and a real pad is
+    graded below it by the runway's transverse slope, which this flat world does not have. So the drawn lens stands
+    the housing's lens height (under 1 m) above `pos_w`. That moves the dot, never its colour: do not move `pos_w` and
+    do not measure from the drawn lens.
+  - `eyeWorld` is the camera's world position (x east, y MSL, z south, m). Under the floating origin of W3 that is the
+    scene position plus the origin offset, never the rebased scene position (a rebased eye reads wrong: tested).
+- Markings: the rectangles' `c` are world-frame too; the renderer subtracts the floating origin when it builds the
+  geometry.
+- Structures: boxes from `airport.structures` (front faces `hdg`), the tower with its cab; their places and sizes are
+  game values and stay clear of every paved area (tested on the whole footprint: exact distance from every runway
+  rectangle, taxiway capsule, ramp polygon and other box, at least 10.9 m today; review L3).
+- Runway end ids with letters or a lone "1" throw in `designatorText`: a new runway needs its glyphs first.
