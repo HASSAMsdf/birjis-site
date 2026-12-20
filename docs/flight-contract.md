@@ -1334,12 +1334,17 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
 ```
 - **Method**: Newton on the fdm's own `deriv`, so a trimmed state is steady in `sim/fdm.js` whatever the aerodynamics. The
   unknowns are α, β, θ, the turn rate ψ̇, the elevator (or the trim wheel), the aileron, the rudder, and the RPM (free
-  "power") or the TAS (free "speed"). The residuals are the six body accelerations, the lateral specific force (the ball)
-  and, unless free "gamma", the climb rate. A free "gamma" drops both the climb-rate residual and its unknown: θ settles
+  "power") or the TAS (free "speed"). The residuals are the six body accelerations (the three translational ones
+  relative to the air: `dv_b + w_b × wind_b`), the lateral specific force (the ball) and, unless free "gamma", the climb
+  rate. A free "gamma" drops both the climb-rate residual and its unknown: θ settles
   where the forces balance. The Jacobian is by central differences; the step is solved by Gaussian elimination with
   partial pivoting, held inside a box and halved until the max-norm residual falls. A control past ±1 is clamped (aero
   clamps it anyway). Converged = every residual below 1e-7; 3 to 5 iterations, about 1.7 ms per trim (Node 22 here).
 - **Turn**: constant body rates `w_b = ψ̇·[−sin θ, sin φ cos θ, cos φ cos θ]` with the ball centred; φ is the Euler bank.
+  In a wind the turn is steady in the air mass: the air-relative velocity is constant, while the velocity over the ground
+  keeps turning (`dv_b = −w_b × wind_b`, not 0; review R3: with `dv_b = 0` a 30° turn in 25 kt drifted 255 ft and 11 kt
+  in 60 s hands off). Above the boundary layer (`wind.bl_top_ft` above the ground) the wind is the same all round the
+  turn; inside it a climbing or descending trim balances the wind at the trim height only.
 - **Wind**: the fdm's mean wind at that height (`wind.mean`), no gusts and no turbulence: every residual is
   `fdm.deriv(inp, { meanWind: true })`, so the turbulence and gust state of the fdm's wind change nothing in the trim and
   are left as they were (review R4: the trim balanced one frozen instant of the turbulence while it reported the mean air's

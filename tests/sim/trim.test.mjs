@@ -130,6 +130,32 @@ test("the trim balances the mean wind: the fdm's turbulence and gusts change not
   assert.ok(Math.abs(rough.f.sens().kcas - rough.r.kcas) > 0.01, "the sensors see the turbulence of the moment");
 });
 
+test("a coordinated turn in a 25 kt wind is steady in the air: 60 s hands off within 10 ft and 0.5 kt (review R3)", () => {
+  for (const [bank, hdg] of [[30, 120], [-30, 300], [45, 30]]) {
+    const f = mk();
+    f.wind.set({ dir_deg: 300, kt: 25 });   // above the boundary layer at 4000 ft (the ground 600 ft): the same wind all round
+    const r = trim(P, f, { kias: 90, alt_ft: 4000, bank_deg: bank, hdg_deg: hdg, ...AWAY });
+    assert.ok(r.ok, `${bank}°: ${r.why}`);
+    // the air-relative acceleration vanishes; the one over the ground is the turning of the wind in body axes
+    const d = f.deriv({}, { meanWind: true }), w = f.kin().w_b, wb = d.wind_b;
+    const air = [d.dv_b[0] + w[1] * wb[2] - w[2] * wb[1], d.dv_b[1] + w[2] * wb[0] - w[0] * wb[2], d.dv_b[2] + w[0] * wb[1] - w[1] * wb[0]];
+    for (const x of air) assert.ok(Math.abs(x) < 1e-6, `${bank}°: air-relative ${x}`);
+    assert.ok(Math.hypot(...d.dv_b) > 0.5, `${bank}°: the ground-relative velocity turns: ${Math.hypot(...d.dv_b)} m/s²`);
+    const e0 = f.env();
+    let dAlt = 0, dV = 0, dPhi = 0, dPsi = 0;
+    for (let i = 0; i < 60 * 120; i++) {
+      f.step(H, { ctl: r.ctl, eng: r.eng });
+      const e = f.env();
+      dAlt = Math.max(dAlt, Math.abs(e.msl_ft - e0.msl_ft));
+      dV = Math.max(dV, Math.abs(e.kcas - e0.kcas));
+      dPhi = Math.max(dPhi, Math.abs(e.roll_deg - e0.roll_deg));
+      dPsi = Math.max(dPsi, Math.abs(((((e.hdg_deg - e0.hdg_deg - r.turn_dps * f.t) % 360) + 540) % 360) - 180));
+    }
+    assert.ok(dAlt < 10 && dV < 0.5 && dPhi < 1 && dPsi < 2, `${bank}°: ${[dAlt, dV, dPhi, dPsi].map((x) => x.toFixed(3))}`);
+    assert.deepEqual(f.events(), []);
+  }
+});
+
 test("failures leave the fdm as it was: below the terrain, slower than the stall, a bad target", () => {
   const f = mk({ state: { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, v_b: [50, 0, 3] } });
   const s0 = f.serialize();

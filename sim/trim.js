@@ -24,7 +24,8 @@
 //
 // The unknowns: α, β (the air's angles at the CG), θ, the turn rate ψ̇, the elevator (or the trim wheel), the aileron, the
 // rudder, and one of the propeller's RPM (free "power") or the airspeed (free "speed"). The residuals: the six body
-// accelerations of fdm.deriv, the lateral specific force (the ball), and with a set flight path the climb rate. A free
+// accelerations of fdm.deriv (the translational three relative to the air: dv_b + w_b × wind_b), the lateral specific force
+// (the ball), and with a set flight path the climb rate. A free
 // "gamma" drops both the climb-rate residual and its unknown: θ settles where the forces balance. Jacobian by central
 // differences, Gaussian elimination with partial pivoting, a step held inside a box and halved until the residual falls.
 // A steady turn has constant body-axis velocities and rates: w_b = ψ̇·[−sin θ, sin φ cos θ, cos φ cos θ].
@@ -161,7 +162,11 @@ export function trim(P, fdm, target = {}, opts = {}) {
     const b = build(x);
     fdm.setState({ pos_w: [X, Y, Z], q: b.q, v_b: b.v, w_b: b.w });
     const d = fdm.deriv({ ctl: b.ctl, eng: b.eng }, { meanWind: true });
-    const r = [...d.dv_b, ...d.dw_b, d.f_b[1]];
+    // the air-relative acceleration d(v_b − wind_b)/dt = dv_b + w_b × wind_b (a uniform wind's body components turn with
+    // the body): zero in a steady turn in a wind, where the velocity over the ground keeps turning (review R3)
+    const w = b.w, wb = d.wind_b;
+    const r = [d.dv_b[0] + (w[1] * wb[2] - w[2] * wb[1]), d.dv_b[1] + (w[2] * wb[0] - w[0] * wb[2]), d.dv_b[2] + (w[0] * wb[1] - w[1] * wb[0]),
+      ...d.dw_b, d.f_b[1]];
     if (free !== "gamma") {
       const vUp = -(b.R[2][0] * b.v[0] + b.R[2][1] * b.v[1] + b.R[2][2] * b.v[2]);
       r.push(vUp - climb(b.V));
