@@ -579,3 +579,79 @@ Nine findings of the display review, each with a test in `tests/sim/display_revi
   (the PFD one has no page rule: both true). The sheet's readout and the state lines show the ring pair on the traffic page,
   dashes and «no map here» on a page without a map; `pushInfo` gives the PAN push a hint on a page without the pointer, and
   the pad shows it while PAN is off. Test: `tests/sim/ui.test.mjs` («the MFD joystick's sheet says what the joystick does…»).
+
+## Step B6, every control (track cessna-flight-ui, decisions ق67–ق72)
+Proof that each of the 173 rows of `data/cockpit-controls.json` does its real job, in the cockpit and in the air, the five
+modes on the new data, and the owner's table. The MFD checklist page (`goto:CHKLIST`, `chk:*`) is the other track's (step
+B6-A): the judge accepts it today without an effect and says so; it is judged for real once that page works.
+
+### New outputs of `sim/systems.js`
+- `out.ctl = { elevator, aileron, rudder, brake_l, brake_r, park, steer_deg }` (ق67): the commands the flight model reads.
+  Elevator and aileron from `ctl.yoke` (+ pull, + right), rudder and the toe brakes (0..1) from `ctl.pedals`, `ctl.park`
+  SET holds both brakes (IM 7-43). `steer_deg` on the ground: pedal arc up to `gear.steer_pedal_deg`, with one brake up to
+  `gear.steer_brake_max_deg` (IM 7-42); 0 off the ground. Test: `tests/sim/flight_controls.test.mjs`.
+- `out.elt = { transmitting, triggered }` (ق68): AUTO starts transmitting when `env.impact_g` (from the flight model,
+  read only on a real step, dt > 0) reaches `elt.auto_g` (a game value, TODO-VERIFY) and keeps it; ON transmits; RESET
+  stops it and re-arms AUTO. The switch lamp and the 121.5 transmission follow `transmitting`. State is saved.
+- `out.fuel.supply`: fuel can reach the engine now (shutoff valve ON and the selected tank holds usable fuel), so the
+  valve's effect shows at once while the engine still runs on the fuel in the lines.
+
+### `tools/flight/controls_expect.mjs` (the judge, ق69)
+- `snap(sys, env)` → `{ sw, held, env, out }`, plain JSON (`out` without `events` / `sounds`); `SNAP_SRC` is its source
+  for `page.evaluate`.
+- `judge(row, A, B, ctx)` → `{ ok, effect, how }`. The operation is read from the row's own key between the two snaps
+  (press count, `.push` count, encoder clicks, a new position, a value, axes, a release). `ok`: what the function says
+  happened given state A (the right key, the right `out` / `out.av` field, the bus or breaker consequence recomputed from
+  the breakers and live buses). `effect`: something the crew sees or hears changed; false only where the real unit does
+  nothing in that state (blank softkey, CRS on GPS without OBS, PLAY with nothing recorded, BC on a VOR, FLC reference at
+  its limit, an A/P DISC tap with the AP off), with the reason in `how`.
+- `ctx = loadCtx()` of `controls_check.mjs`: `{ P, C, AV, W, rows, ENVS, lightLevels, indicatedAirspeed }`.
+
+### `tools/flight/controls_check.mjs` (ق69)
+- `ENVS.cockpit` (parked at the home airport) and `ENVS.air` (3000 ft, 110 kt, level). Each row runs its scenarios
+  (every position, both directions, every softkey row where the key has a label, the setups a function needs) in both
+  states and in each variant the row exists in; `SETTLE[id]` is the sim time a consequence needs (engine, flaps, tanks).
+- Writes `docs/controls-check.json`: per id `{ variants, operable, why?, cockpit: { ok, how }, air: { ok, how } }`,
+  sorted, no time. `--check` fails on a row not ok or a stale file. `checkRow`, `checkAll`, `render` are exported.
+- A row is ok in a state when every judged step is ok and at least one changed what the crew sees or hears. The 10
+  display rows (compass, AoA lights, PFD, MFD, engine strip, the three 2017-2022 standby dials, GI 275 screen, hour meter)
+  are not controls: `operable: false` with `why`, and ok when they show their reading.
+
+### `data/cockpit-controls.json`: `confirm_why_ar` (ق70)
+Every `confirmed:false` row has `confirm_why_ar`, the reason in plain Arabic (`mk_controls.mjs` `WHY_AR`; an MFD twin
+takes its PFD twin's; a softkey's is built from the labels its English reason lists). A confirmed row has none. The
+generator refuses a `confirmed:false` row without it.
+
+### `tools/flight/controls_table.mjs` → `docs/cockpit-controls-table.md` (ق70)
+`buildTable()` → `{ text, counts }`; `--check` fails on a stale file. Counts at the top (total, operable, works in the
+cockpit, works in the air logic, needs confirmation, plus the partly assumed rows), then one table per panel area
+(`AREAS`: a data group, or the rows of a camera with no group), then «أزرار تحتاج تأكيد». The function is `fn_ar` through
+`ui.js` `factTxt` (the card's text), Latin runs go inside `<bdi>` (`bdiLatin`), the source through `sourceAr` (document and
+printed page, the PDF page left out, the notes in Arabic). The air column says «نعم (منطق الأنظمة بالجو)» until the
+flight page exists; a line at the top says it is confirmed again after the flight phases.
+
+### Modes (`site/v2/flight/modes.js`, ق72)
+Pure, exported, tested in Node on the real systems (`tests/sim/modes.test.mjs`):
+- `failList(variant)`: `alt_static`, `vac` (2017-2022 only), `backup`. `failIsOn(sys, f)`, `failToggle(sys, f)`: the
+  ALT STATIC AIR row itself (`air.alt_static`), `sys.fail("vacuum")`, the DISPLAY BACKUP row (`disp.backup`, real
+  reversion: `out.disp.reversion`, both units show `pfd_eis`). `FAIL_AR` the button names.
+- `failHints(sys, variant)`, `simHints(sys, variant)`: the hint lines when an effect cannot show (vacuum with the engine
+  stopped; DISPLAY BACKUP or the sliders with both screens dark; the 2017-2022 standby dials named as showing anyway).
+- `simViewOf(S, out, P, source)`: what the displays draw in the simulation and failures modes (`state().mode.simView`).
+DOM: entering «أين الجهاز؟» closes an open sheet and card (answers come from a hit button or a group's chooser only);
+`setVariant` to the other panel starts the checklist again. A failure key that is on carries `aria-pressed="true"` and
+the accent colour (`.fl-modebox [data-f][aria-pressed="true"]` in the modes CSS).
+
+### Browser test (`tests/flight_cockpit_test.js`, ق71 and ق72)
+- Every activation of every operable element, hold, long press, the MET from the combined control and every knob push
+  starts from the "running" state made in Node (`sys.serialize()` → `__flight.sys.restore`) and is judged by `judge`
+  from snaps taken in the page (`SNAP_SRC`) before, while held and after. A note line lists the taps that do nothing in
+  that state, as the real unit, with the reason.
+- A block «the five modes on the new data» (1280x800, a stubbed subscriber, both variants): the quiz pool's hotspots all
+  have a right answer with a hit button, ten answers by real taps (own button, or group button + chooser), the badge, a
+  group button gives the chooser (never tiles); the checklist with the real steps' hotspot ids (read from the paid file,
+  the texts replaced by placeholders): each step's elements lit and present in 3D, operating one ticks it, a variant
+  switch starts the list again; the simulation sliders reach the view and the PFD, MFD and standby are redrawn, the hint
+  with both screens dark; the failures: DISPLAY BACKUP reversion, ALT STATIC moving the airspeed, the hints, the vacuum
+  failure (2017-2022) flagging the standby gyro.
+- `FLIGHT_SIZES=1280x800[,390x844]` runs the per-size part at those sizes only.
