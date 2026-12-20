@@ -304,6 +304,7 @@ const WHY = {
   com_ff: "Partly: the swap of the old active and the press-and-hold to {{v:av.com_emergency_mhz}} (about {{v:av.com_hold_121_s}} s) are not documented; the document gives {{v:av.com_emergency_mhz}} only for automatic loading after a failure.",
   joystick: "Partly: documented for the MFD navigation, traffic and flight plan maps only. Assumed: it also sets the PFD inset-map range; a second push ends panning; on an MFD page without a map turning and pushing do nothing, the pointer works only on the pages whose map follows the aircraft, and a page change ends panning; the range ladder and the traffic map's ring pairs other than 2 and 6 NM are not in the documents.",
   fms_inner: "Partly: the push is documented to close Map Setup, Chart Setup and information boxes; that it closes every other page menu the same way is assumed.",
+  aud_mkr: "The marker function of this key is not described; only its stopping a playback of the recorder (the PLAY key) is. Assumed: lamp on = marker audio on; press during a tone = mute; lights always shown.",
 };
 for (const [id, w] of Object.entries(WHY)) { const f = FN.get(id); if (!f) throw new Error("WHY " + id); f.confirm_why = w; }
 // ELT positions renamed ARM -> AUTO (IM 7-71)
