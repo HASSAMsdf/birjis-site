@@ -570,3 +570,12 @@ Nine findings of the display review, each with a test in `tests/sim/display_revi
 - `site/v2/flight/displays.js` `drawPfd`: in reversion the inset is not drawn while the PFD has a window, menu or
   confirmation (ق40).
 
+### After the merge with cessna-flight-ui (this track)
+- `sim/avionics.js`: `av.out.mfd.map.joy = { turn, push }` says what the MFD joystick does on the page shown: `turn` is
+  `"range"` (a page of `map.joystick.range_pages`), `"rings"` (the traffic map, ق47) or `null` (no map: a turn does nothing);
+  `push` is true on a page of `pan_pages`, or while panning (a push then ends it). It is read from the same sets as
+  `joyTurn` / `joyPush`, so the sheet and the sim cannot disagree.
+- `site/v2/flight/ui.js` `stickMap(c, sys)` adds `turns`, `pans` and `rings_nm` (the traffic page's pair) for the MFD joystick
+  (the PFD one has no page rule: both true). The sheet's readout and the state lines show the ring pair on the traffic page,
+  dashes and «no map here» on a page without a map; `pushInfo` gives the PAN push a hint on a page without the pointer, and
+  the pad shows it while PAN is off. Test: `tests/sim/ui.test.mjs` («the MFD joystick's sheet says what the joystick does…»).

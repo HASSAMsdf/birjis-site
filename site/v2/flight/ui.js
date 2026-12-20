@@ -166,6 +166,7 @@ export function pushInfo(c, sys) {
       const m = screen === "mfd" ? av.mfd && av.mfd.map : av.pfd && av.pfd.inset;
       if (m) on = !!m.pan;
       if (screen === "pfd" && m && !m.on) hint = "الخريطة الصغيرة مطفأة: شغّلها من مفتاح INSET أولاً";
+      if (screen === "mfd" && m && m.joy && !m.joy.push) hint = `هذه الصفحة بلا مؤشر: ${STICK_PAN_PAGES_AR}`;
       break;
     }
     case "cursor": { const u = av[screen]; if (u) on = !!u.cursor; break; }
@@ -182,14 +183,21 @@ export function pushInfo(c, sys) {
   }
   return { kind: p, ar, latin, on, hint };
 }
-// the map a joystick moves: its range (NM), whether it is panning, and whether it is shown at all (the PFD's inset map)
+// the map a joystick moves: its range (NM), whether it is panning, and whether it is shown at all (the PFD's inset map). On the MFD
+// the joystick acts on the page shown (out.av.mfd.map.joy, decision ق48): turns = turning changes something there, rings = the
+// traffic page's ring pair it steps instead of the map range (ق47), pans = a push shows the map pointer there
 export function stickMap(c, sys) {
   const av = sys && sys.out && sys.out.av;
   if (!isStick(c) || !av) return null;
-  const m = c.unit === "mfd" ? av.mfd && av.mfd.map : av.pfd && av.pfd.inset;
+  const mfd = c.unit === "mfd", m = mfd ? av.mfd && av.mfd.map : av.pfd && av.pfd.inset;
   if (!m) return null;
-  return { range_nm: m.range_nm, pan: !!m.pan, on: c.unit === "mfd" ? true : !!m.on, pointer: m.pointer || null };
+  const j = mfd ? m.joy || null : null, tf = j && j.turn === "rings" ? av.mfd.page && av.mfd.page.traffic : null;
+  return { range_nm: tf ? tf.range_nm : m.range_nm, rings_nm: tf && Array.isArray(tf.rings_nm) ? tf.rings_nm.slice() : null, pan: !!m.pan,
+    on: mfd ? true : !!m.on, pointer: m.pointer || null, turns: !j || !!j.turn, pans: !j || !!j.push };
 }
+// the joystick's readout: the traffic page's ring pair, the map range, or dashes on an MFD page without a map
+const stickRange = (m) => (!m || !m.turns ? "---" : m.rings_nm ? `${m.rings_nm[0]}/${m.rings_nm[1]} NM` : Number.isFinite(Number(m.range_nm)) ? `${m.range_nm} NM` : "---");
+const STICK_PAN_PAGES_AR = "الضغطة تُظهر مؤشر الخريطة في صفحات الخريطة الملاحية وأقرب النقاط وخطة الطيران وتخطيط الرحلة فقط";
 export function softkeyNumber(c) { const m = /^(?:mfd_)?softkey_(\d+)$/.exec((c && c.id) || ""); return m ? Number(m[1]) : 0; }
 // the display a softkey sits under: "mfd" for mfd_softkey_N, else "pfd"
 export const softkeyScreen = (c) => (/^mfd_softkey_/.test((c && c.id) || "") ? "mfd" : "pfd");
@@ -374,7 +382,9 @@ export function stateOf(c, sys) {
       const m = stickMap(c, sys);
       if (m) {   // a map joystick: the range of its map, and the pan
         if (!m.on) add("الخريطة الصغيرة مطفأة");
-        add("مدى الخريطة", Number.isFinite(num(m.range_nm)) ? `${m.range_nm} NM` : "---");
+        if (!m.turns) add("هذه الصفحة بلا خريطة: الدوران والضغط لا يغيّران شيئاً هنا");
+        else if (m.rings_nm) add("حلقتا صفحة الحركة الجوية", stickRange(m));
+        else add("مدى الخريطة", stickRange(m));
         if (m.pan) add("تحريك الخريطة مفعّل", "PAN");
         break;
       }
@@ -821,7 +831,7 @@ export function createUI(opts = {}) {
       minus.textContent = "−"; plus.textContent = "+";
       const o = mk("output", "fl-out", { "aria-live": "off" });
       const val = () => {
-        if (stick) { const m = stickMap(c, sysOf()); return m && Number.isFinite(num(m.range_nm)) ? `${m.range_nm} NM` : "---"; }
+        if (stick) return stickRange(stickMap(c, sysOf()));
         const d = stateOf(c, sysOf()).filter((p) => p.latin); return d.length ? d[d.length - 1].latin : "";
       };
       o.innerHTML = `${stick ? '<span class="fl-k">المدى</span> ' : ""}<bdi dir="ltr">${esc(val())}</bdi>`;

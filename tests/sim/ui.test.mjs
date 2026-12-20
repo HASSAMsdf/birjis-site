@@ -329,6 +329,49 @@ test("the map joystick: range in NM, PAN, and a pan move only while PAN is on", 
   assert.ok(pm && pm.on === false && has(stateOf(C.joystick, s), "الخريطة الصغيرة مطفأة"), JSON.stringify(pm));
 });
 
+// the merge of the two tracks: the joystick's sheet (B5) follows the page rules of the display review (ق47, ق48)
+test("the MFD joystick's sheet says what the joystick does on the page shown: the traffic ring pair, no map, no pointer", () => {
+  const s = poweredAv();
+  const G = AV.pages.mfd.groups;
+  const goto = (id) => {
+    s.press("mfd_clr"); for (let i = 0; i < 120 * (P.v("av.clr_hold_s") + 0.1); i++) s.step(1 / 120); s.release("mfd_clr"); s.step(1 / 120);
+    const gi = G.findIndex((g) => g.pages.some((p) => p.id === id)), pi = G[gi].pages.findIndex((p) => p.id === id);
+    if (gi) { s.turn("mfd_fms_outer", gi); s.step(1 / 120); }
+    const at = G[gi].pages.findIndex((p) => p.id === s.out.av.mfd.page.id);
+    if (pi !== at) { s.turn("mfd_fms_inner", pi - at); s.step(1 / 120); }
+    assert.equal(s.out.av.mfd.page.id, id);
+  };
+  // the navigation map: the range, a push shows the pointer
+  goto("nav_map");
+  let m = stickMap(C.mfd_joystick, s);
+  assert.ok(m.turns && m.pans && !m.rings_nm && has(stateOf(C.mfd_joystick, s), "مدى الخريطة", `${m.range_nm} NM`), JSON.stringify(m));
+  assert.equal(pushInfo(C.mfd_joystick, s).hint, "");
+  // the traffic map: the readout is the ring pair the joystick steps, and it follows a turn (the map range stays)
+  goto("traffic_map");
+  const r0 = s.out.av.mfd.map.range_nm;
+  m = stickMap(C.mfd_joystick, s);
+  assert.ok(m.turns && !m.pans && Array.isArray(m.rings_nm), JSON.stringify(m));
+  assert.ok(has(stateOf(C.mfd_joystick, s), "حلقتا صفحة الحركة الجوية", `${m.rings_nm[0]}/${m.rings_nm[1]} NM`));
+  s.turn("mfd_joystick", 1); s.step(1 / 120);
+  const m1 = stickMap(C.mfd_joystick, s);
+  assert.ok(m1.rings_nm[1] > m.rings_nm[1] && s.out.av.mfd.map.range_nm === r0, `${JSON.stringify(m.rings_nm)} -> ${JSON.stringify(m1.rings_nm)}`);
+  assert.ok(has(stateOf(C.mfd_joystick, s), "حلقتا صفحة الحركة الجوية", `${m1.rings_nm[0]}/${m1.rings_nm[1]} NM`));
+  // no pointer on the traffic page: the push button says where it works, and a push does nothing
+  assert.ok(/هذه الصفحة بلا مؤشر/.test(pushInfo(C.mfd_joystick, s).hint), pushInfo(C.mfd_joystick, s).hint);
+  push(s, "mfd_joystick");
+  assert.equal(stickMap(C.mfd_joystick, s).pan, false);
+  // a page without a map (AUX GPS status): turning and pushing do nothing, and the sheet says so instead of a range
+  goto("gps_status");
+  m = stickMap(C.mfd_joystick, s);
+  assert.ok(!m.turns && !m.pans, JSON.stringify(m));
+  const st = stateOf(C.mfd_joystick, s);
+  assert.ok(has(st, "هذه الصفحة بلا خريطة: الدوران والضغط لا يغيّران شيئاً هنا") && !st.some((p) => p.ar === "مدى الخريطة"), JSON.stringify(st));
+  assert.ok(/هذه الصفحة بلا مؤشر/.test(pushInfo(C.mfd_joystick, s).hint));
+  // the PFD's joystick has no page rule: unchanged
+  const pm = stickMap(C.joystick, s);
+  assert.ok(pm.turns && pm.pans && !pm.rings_nm, JSON.stringify(pm));
+});
+
 test("power per unit: a radio's knobs follow the radio their tune box is on, a mic key its COM, the transponder's softkeys the XPDR", () => {
   setAvionics(AV);
   const s = poweredAv();

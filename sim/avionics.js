@@ -2146,7 +2146,10 @@ export function createGdu(P, opts = {}) {
       window: mfdWin, menu: M.menu ? deep(M.menu) : null, confirm: M.confirm ? { prompt: M.confirm.prompt, sel: M.confirm.sel ? "CANCEL" : "OK" } : null, notice: M.notice,
       map: { range_nm: RANGES[M.map.range], pan: M.map.pan, pointer: ptrView(M.map), dcltr: M.map.dcltr, topo: M.map.topo, terrain: M.map.terrain, traffic: M.map.traffic, profile: M.map.profile, airways: M.map.airways, orient: M.map.orient, up_deg: mapUpDeg(M.map.orient),
         // CRG p109: with the GPS position lost the selected hazards (terrain, traffic) leave the navigation map
-        gpsPos: gpsOk(), hazardsShown: gpsOk() },
+        gpsPos: gpsOk(), hazardsShown: gpsOk(),
+        // what the joystick does on the page shown (joyTurn / joyPush): turn = "range" (this map's range), "rings" (the traffic
+        // page's ring pairs) or null (no map here: turning does nothing); push = whether a push toggles the pointer here
+        joy: { turn: M.page === "traffic_map" ? "rings" : JOY_RANGE.has(M.page) ? "range" : null, push: !!M.map.pan || JOY_PAN.has(M.page) } },
       engine: engineView("mfd"),
       fpl: fplView(M.page === "fpl_active" ? M.cur : null),
       proc: mfdWin && mfdWin.kind === "proc" ? mfdWin : null,
