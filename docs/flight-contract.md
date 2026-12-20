@@ -1579,7 +1579,7 @@ pilot owns the power.
 Pure; imports `FT` from `./atmosphere.js` only. `std` = `world.standards`, its `markings` block, or the bare values.
 - `runwayMarkings(rwy, std) → rect[]`: one runway of `airport.runways`, both ends.
 - `taxiwayMarkings(apt, std) → rect[]`: the taxiway centerlines (cut at the runway edge, interrupted at the holding
-  position marking), the lead-on/lead-off lines of a taxiway meeting a runway away from its ends, and the Pattern A
+  position marking; a centerline within 0.5 m of a threshold line counts as on it, review L2), the lead-on/lead-off lines of a taxiway meeting a runway away from its ends, and the Pattern A
   holding position markings at `apt.hold_short` (12-in lines where `apt.towered`, 6-in elsewhere).
 - `rect = { kind, ref, c: [x, z], len_m, wid_m, hdg_deg, color }`: a flat rectangle on the ground (world frame, m), centred
   at `c`, `len_m` along `hdg_deg` (clockwise from north), `wid_m` across; `color` "white" | "yellow". Kinds: runway

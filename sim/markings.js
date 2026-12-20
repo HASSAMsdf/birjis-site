@@ -59,6 +59,10 @@ const ARC_CHORDS = 8;
 const EPS = 1e-9;
 // numerical method only: a taxiway meets a runway "at right angles" within this many degrees (lead lines need it)
 const PERP_TOL_DEG = 1;
+// data tolerance (m): a taxiway centerline within this of a runway's threshold line counts as on it (the file rounds to
+// 0.1 m; the hold matching takes the same 0.5 m). Review L2: an exact test let 5 cm outside the line paint the yellow
+// line along the runway end to the runway centerline
+const ON_END_M = 0.5;
 
 const D2R = Math.PI / 180;
 const CAT_RANK = { visual: 0, nonprecision: 1, precision: 2 };
@@ -338,13 +342,15 @@ export function runwayMarkings(rwy, std) {
 
 // ---- taxiways ----
 
-// the part [t0, t1] (0..1) of segment p→q inside the rectangle of a runway (Liang–Barsky), or null
+// the part [t0, t1] (0..1) of segment p→q inside the rectangle of a runway (Liang–Barsky), or null. Along the runway the
+// rectangle reaches ON_END_M past each threshold line, so a centerline lying on that line within the file's rounding is
+// cut at the runway's side edges as one lying exactly on it; across the runway the cut is at the pavement edge exactly
 function clipRunway(p, q, R) {
   const d = [q[0] - p[0], q[1] - p[1]];
   const ps = (p[0] - R.a[0]) * R.u[0] + (p[1] - R.a[1]) * R.u[1], ds = d[0] * R.u[0] + d[1] * R.u[1];
   const pt = (p[0] - R.a[0]) * R.n[0] + (p[1] - R.a[1]) * R.n[1], dt = d[0] * R.n[0] + d[1] * R.n[1];
   let t0 = 0, t1 = 1;
-  for (const [pp, dd, lo, hi] of [[ps, ds, 0, R.len], [pt, dt, -R.hw, R.hw]]) {
+  for (const [pp, dd, lo, hi] of [[ps, ds, -ON_END_M, R.len + ON_END_M], [pt, dt, -R.hw, R.hw]]) {
     if (Math.abs(dd) < 1e-12) { if (pp < lo - 1e-9 || pp > hi + 1e-9) return null; continue; }
     let a = (lo - pp) / dd, b = (hi - pp) / dd;
     if (a > b) [a, b] = [b, a];

@@ -398,6 +398,26 @@ test("taxiway centerline: 6 in, interrupted 3 ft before the dashes and 6 in befo
   near(a[0].len_m, 1524, 1e-9, "A from A1 to A3");
 });
 
+// (review L2) A1 and A3 run along the threshold lines of XSDR: a few centimetres of rounding outside the line must not
+// paint their yellow centerline across the runway end to the runway centerline
+test("taxiway centerline at a runway end: the same cut at the runway edge when the taxiway is nudged ±0.1 m off the threshold line", () => {
+  const hw = RW.width_m / 2;
+  const ends = (r) => { const f = [Math.sin(r.hdg_deg * D2R), -Math.cos(r.hdg_deg * D2R)]; return [r.c[1] - f[1] * r.len_m / 2, r.c[1] + f[1] * r.len_m / 2]; };
+  for (const [id, out] of [["A1", -1], ["A3", 1]]) {
+    for (const [d0, d1] of [[0.1, 0.1], [-0.1, -0.1], [0.1, 0], [0, 0.1], [-0.1, 0], [0, -0.1], [0.4, 0.4], [-0.4, 0.1]]) {
+      const apt = JSON.parse(JSON.stringify(XSDR));
+      const tw = apt.taxiways.find((t) => t.id === id);
+      tw.points = [[tw.points[0][0] + out * d0, tw.points[0][1]], [tw.points[1][0] + out * d1, tw.points[1][1]]];
+      const h = apt.hold_short.find((x) => x.twy === id);
+      h.pos = [h.pos[0] + out * (d0 + (d1 - d0) * (120 - h.pos[1]) / 120), h.pos[1]];
+      const cl = taxiwayMarkings(apt, STD).filter((r) => r.ref === id && r.kind === "taxi_cl");
+      assert.equal(cl.length, 2, `${id} ${d0},${d1}: the ramp side and the runway side of the hold`);
+      const zMin = Math.min(...cl.flatMap(ends));
+      near(zMin, hw, 1e-6, `${id} moved ${d0},${d1} m outward: stops at the runway edge`);
+    }
+  }
+});
+
 test("lead-on/lead-off lines: where a taxiway meets the runway away from its ends, both ways, a quarter circle from the edge, then 200 ft 3 ft beside the centerline", () => {
   for (const a of WORLD.airports) {
     const rw = a.runways[0], lay = runwayLayout(rw, STD);
