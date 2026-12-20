@@ -343,7 +343,7 @@ function openCockpit({ push = true } = {}) {
     S.knobAcc.set(id, a);
   }
 
-  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, sys,
+  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, avionics: AVIONICS, sys,
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) try { cockpit.setHighlight(S.hover ? [S.hover] : [], "select"); } catch {} S.dirty = true; } });
   S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes, facts: FACTS, store, variant, P });

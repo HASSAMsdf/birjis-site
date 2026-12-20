@@ -230,18 +230,63 @@ function driven(key, out) {
     default: return [];
   }
 }
-// the power a key or knob needs to act (the rules of sim/systems.js), or null when it needs none. A knob or key on a display
-// bezel (unit pfd or mfd) needs that display unit (decision ق37; the AFCS keys keep their rule: AP power and either display)
-function needsPower(c, pw) {
-  const k = c.state_key || "";
-  const bezel = (c.unit === "pfd" || c.unit === "mfd") && !k.startsWith("ap.key_") ? pw[c.unit] !== false : true;
-  if (/^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|ptt|ptt_hand|ptt_left)$/.test(k)) return bezel && !!pw.radios;
-  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k === "ap.alt_sel_outer") return bezel && !!(pw.pfd || pw.mfd);
-  if (k.startsWith("pfd.") || k.startsWith("fms.")) return bezel && !!pw.pfd;
-  if (k.startsWith("mfd.")) return bezel && !!pw.mfd;
-  if (k === "nav.gi275_baro") return pw.gi275;
-  if (k.startsWith("ap.key_") || k === "ap.cws") return pw.ap;
-  if (k.startsWith("audio.")) return pw.audio;
+// data/avionics.json, for the action under a softkey (createUI opts.avionics; a test sets it with setAvionics)
+let AVX = null;
+export function setAvionics(d) { AVX = d && d.softkeys ? d : null; }
+// the action of the softkey c at the level its display shows now (data/avionics.json softkeys[display][level][n-1]); the MFD's keys
+// run the PFD's levels in reversion (sim/avionics.js logical())
+export function softkeyAction(c, out) {
+  const n = softkeyNumber(c);
+  if (!n || !AVX || !out || !out.av) return null;
+  const scr = softkeyScreen(c), lv = out.av[scr] && out.av[scr].level;
+  const d = scr === "mfd" && out.disp && out.disp.reversion ? "pfd" : scr;
+  const row = lv ? (AVX.softkeys[d] || {})[lv] : null, e = Array.isArray(row) ? row[n - 1] : null;
+  return (e && e.action) || null;
+}
+// the power a key or knob needs to act (the rules of sim/systems.js, sim/radios.js and sim/avionics.js), or null when it needs none:
+// { on, unit } with unit the Latin name of the unit that is off ("" when it has no short name), and turnOnly when only the knob's
+// turn needs that unit (its push still works). A knob or key on a display bezel needs that display (decision ق37; the AFCS keys keep
+// their rule: AP power and either display). A radio's knob follows the radio its tune box is on (COM1/COM2, NAV1/NAV2), a mic key the
+// COM radio it transmits on (COM1 when the audio panel is off: its fail-safe), and a softkey whose action is the transponder's (XPDR,
+// CODE, IDENT, the digits) the transponder (decision ق50)
+export function needsPower(c, out) {
+  const pw = (out && out.pwr) || {}, R = (out && out.radio) || {}, k = c.state_key || "";
+  const yes = { on: true, unit: "" }, no = (unit, turnOnly = false) => ({ on: false, unit, ...(turnOnly ? { turnOnly } : {}) });
+  const bezel = (c.unit === "pfd" || c.unit === "mfd") && !k.startsWith("ap.key_");
+  const radioKey = /^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|com_vol|nav_vol|com_sq|nav_id|ptt|ptt_hand|ptt_left)$/.test(k);
+  const known = radioKey || /^(nav\.baro|nav\.crs|ap\.hdg_bug|ap\.alt_sel|ap\.alt_sel_outer|nav\.gi275_baro|ap\.cws)$/.test(k) || /^(pfd|fms|mfd|ap\.key_|audio)\./.test(k) || k.startsWith("ap.key_");
+  if (!known) return null;
+  if (bezel && pw[c.unit] === false) return no(c.unit.toUpperCase());
+  const disp = !!(pw.pfd || pw.mfd);
+  const unitOf = (kind) => {   // the radio the tune box is on
+    const t = R.tune && R.tune[kind];
+    return kind === "com" ? (t === "COM2" ? "com2" : "com1") : t === "NAV2" ? "nav2" : "nav1";
+  };
+  const radio = (kind, turnOnly = false) => {
+    if (!disp) return no("");
+    const u = unitOf(kind);
+    return pw[u] === false ? no(u.toUpperCase(), turnOnly) : yes;
+  };
+  if (/^radio\.ptt/.test(k)) {
+    if (out && out.audio && out.audio.powered && out.audio.pa) return pw.audio === false ? no("") : yes;   // PA: talks to the cabin
+    const u = R.mic === "COM2" && !(out && out.audio && out.audio.powered === false) ? "com2" : "com1";
+    return pw[u] === false ? no(u.toUpperCase()) : yes;
+  }
+  if (k === "radio.com_inner") return radio("com", true);
+  if (k === "radio.nav_inner") return radio("nav", true);
+  if (/^radio\.(com_)/.test(k)) return radio("com");
+  if (/^radio\.(nav_)/.test(k)) return radio("nav");
+  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k === "ap.alt_sel_outer") return disp ? yes : no("");
+  if (k.startsWith("pfd.") || k.startsWith("fms.") || k.startsWith("mfd.")) {
+    const scr = k.startsWith("mfd.") ? "mfd" : "pfd";
+    if (pw[scr] === false) return no(scr.toUpperCase());
+    const a = softkeyAction(c, out);
+    if (a && a.startsWith("xpdr:") && pw.xpdr === false) return no("XPDR");
+    return yes;
+  }
+  if (k === "nav.gi275_baro") return pw.gi275 === false ? no("") : yes;
+  if (k.startsWith("ap.key_") || k === "ap.cws") return pw.ap === false ? no("") : yes;
+  if (k.startsWith("audio.")) return pw.audio === false ? no("") : yes;
   return null;
 }
 function switchedLoad(c, pw) {   // a switched load that is ON: does it get power?
@@ -322,8 +367,8 @@ export function stateOf(c, sys) {
   }
   if (kind !== "encoder" && c.drives && !(c.value !== undefined)) driven(c.drives, out).forEach(([a, l]) => add(a, l));
   if (pw) {
-    const need = kind === "press" || kind === "encoder" || (kind === "positions" && (c.state_key || "").startsWith("audio.")) ? needsPower(c, pw) : null;
-    if (need === false) add("لا كهرباء: لا يستجيب الآن");
+    const need = kind === "press" || kind === "encoder" || kind === "slider" || (kind === "positions" && (c.state_key || "").startsWith("audio.")) ? needsPower(c, out) : null;
+    if (need && !need.on) add(need.turnOnly ? "لا كهرباء على الراديو المختار: الدوران لا يستجيب الآن، والضغط ينقل المربع" : "لا كهرباء: لا يستجيب الآن", need.unit);
     if (kind === "positions" && v === "ON" && switchedLoad(c, pw) === false) add("لا كهرباء على الناقل");
   }
   return parts;
@@ -443,6 +488,7 @@ export function createUI(opts = {}) {
   const ROWS = controlsList(opts.controls), byId = new Map(ROWS.map((c) => [c.id, c])), GROUPS = groupsOf(opts.controls);
   const HS = Object.fromEntries(hotspotList(opts.hotspots).map((h) => [h.id, h]));
   const FACTS = opts.facts || {}, VALS = opts.values || null;
+  if (opts.avionics) setAvionics(opts.avionics);
   const root = opts.root || document.body;
   ensureCss();
   const host = mk("div", "fl-ui", { dir: "rtl", lang: "ar" });

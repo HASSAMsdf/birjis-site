@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap } from "../../site/v2/flight/ui.js";
+import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -98,7 +98,8 @@ test("knobs: throttle and mixture in words and percent, trim signed", () => {
   assert.deepEqual(parts("trim", sys), [{ ar: "المقدمة لفوق", latin: "+20%" }]);
   sys.set("trim", -0.5);
   assert.deepEqual(parts("trim", sys), [{ ar: "المقدمة لتحت", latin: "-50%" }]);
-  assert.deepEqual(parts("com_vol", sys), [{ ar: "مضبوط على", latin: `${Math.round(C.com_vol.default * 100)}%` }]);
+  // a radio's volume knob is a radio's knob: cold, its display (the PFD) has no power (decision ق50)
+  assert.deepEqual(parts("com_vol", sys), [{ ar: "مضبوط على", latin: `${Math.round(C.com_vol.default * 100)}%` }, { ar: "لا كهرباء: لا يستجيب الآن", latin: "PFD" }]);
 });
 
 test("encoders show the value they drive, and say when they have no power", () => {
@@ -326,4 +327,62 @@ test("the map joystick: range in NM, PAN, and a pan move only while PAN is on", 
   // the PFD's joystick: its inset map is off by default
   const pm = stickMap(C.joystick, s);
   assert.ok(pm && pm.on === false && has(stateOf(C.joystick, s), "الخريطة الصغيرة مطفأة"), JSON.stringify(pm));
+});
+
+test("power per unit: a radio's knobs follow the radio their tune box is on, a mic key its COM, the transponder's softkeys the XPDR", () => {
+  setAvionics(AV);
+  const s = poweredAv();
+  const NO = "لا كهرباء: لا يستجيب الآن", TURN = "لا كهرباء على الراديو المختار: الدوران لا يستجيب الآن، والضغط ينقل المربع";
+  const off = (id) => stateOf(C[id], s).find((p) => p.ar === NO || p.ar === TURN) || null;
+  for (const id of ["com_outer", "com_inner", "com_vol", "com_ff", "nav_outer", "nav_inner", "nav_vol", "nav_ff", "ptt", "ptt_left", "hand_mic", "softkey_10"]) {
+    if (!C[id]) continue;
+    assert.equal(off(id), null, `${id} is powered`);
+  }
+  // COM2 pulled: COM1 (boxed) still answers; box COM2: the COM knobs say COM2 has no power, the inner one that its push still works
+  s.set("cb_avn2_comm2", "OUT"); s.step(1 / 60);
+  assert.equal(off("com_outer"), null, "the box is on COM1");
+  push(s, "com_inner");
+  assert.equal(s.out.radio.tune.com, "COM2");
+  assert.deepEqual(off("com_outer"), { ar: NO, latin: "COM2" });
+  assert.deepEqual(off("com_vol"), { ar: NO, latin: "COM2" }, "its volume and squelch too");
+  assert.deepEqual(off("mfd_com_outer"), { ar: NO, latin: "COM2" }, "the same knob on the MFD");
+  assert.deepEqual(off("com_inner"), { ar: TURN, latin: "COM2" });
+  assert.equal(needsPower(C.com_inner, s.out).turnOnly, true);
+  assert.equal(off("nav_outer"), null, "NAV1 is not COM2");
+  push(s, "com_inner"); s.set("cb_avn2_comm2", "IN"); s.step(1 / 60);
+  // NAV2 pulled with the box on NAV2
+  s.set("cb_avn2_nav2", "OUT"); s.step(1 / 60);
+  push(s, "nav_inner");
+  assert.equal(s.out.radio.tune.nav, "NAV2");
+  assert.deepEqual(off("nav_outer"), { ar: NO, latin: "NAV2" });
+  push(s, "nav_inner"); s.set("cb_avn2_nav2", "IN"); s.step(1 / 60);
+  assert.equal(off("nav_outer"), null);
+  // the mic keys follow the COM selected for transmit: COM1 pulled, MIC on COM1, then COM2
+  s.set("cb_ess_comm1", "OUT"); s.step(1 / 60);
+  assert.equal(s.out.radio.mic, "COM1");
+  for (const id of ["ptt", "ptt_left", "hand_mic"]) assert.deepEqual(off(id), { ar: NO, latin: "COM1" }, id);
+  s.set("aud_com2", "COM2"); s.step(1 / 60);
+  assert.equal(s.out.radio.mic, "COM2");
+  for (const id of ["ptt", "ptt_left", "hand_mic"]) assert.equal(off(id), null, `${id} on COM2`);
+  s.set("cb_ess_comm1", "IN"); s.step(1 / 60);
+  // the transponder's softkeys: XPDR pulled; the top-level softkeys that are not the transponder's still answer
+  s.set("cb_avn2_xpndr", "OUT"); s.step(1 / 60);
+  assert.equal(s.out.av.pfd.level, "top");
+  const top = [];
+  for (let n = 1; n <= 12; n++) { const a = softkeyAction(C[`softkey_${n}`], s.out); top.push(a); if (a && a.startsWith("xpdr:")) assert.deepEqual(off(`softkey_${n}`), { ar: NO, latin: "XPDR" }, `softkey ${n} ${a}`); else assert.equal(off(`softkey_${n}`), null, `softkey ${n} ${a}`); }
+  const xi = top.findIndex((a) => a === "goto:XPDR");
+  assert.ok(xi >= 0, top.join(","));
+  push(s, `softkey_${xi + 1}`);
+  assert.equal(s.out.av.pfd.level, "XPDR");
+  let xp = 0;
+  for (let n = 1; n <= 12; n++) { const a = softkeyAction(C[`softkey_${n}`], s.out); if (a && a.startsWith("xpdr:")) { xp++; assert.deepEqual(off(`softkey_${n}`), { ar: NO, latin: "XPDR" }, `XPDR level softkey ${n} ${a}`); } }
+  assert.ok(xp >= 5, `${xp} transponder keys at the XPDR level`);
+  s.set("cb_avn2_xpndr", "IN"); s.step(1 / 60);
+  for (let n = 1; n <= 12; n++) assert.equal(off(`softkey_${n}`), null, `softkey ${n} powered`);
+  // the PFD off: its bezel says PFD
+  s.set("cb_ess_pfd", "OUT"); s.set("cb_avn1_pfd", "OUT"); s.step(1 / 60);
+  assert.deepEqual(off("softkey_3"), { ar: NO, latin: "PFD" });
+  assert.deepEqual(off("com_outer"), { ar: NO, latin: "PFD" });
+  assert.equal(off("mfd_com_outer"), null, "the MFD's COM knobs still tune");
+  setAvionics(null);
 });
