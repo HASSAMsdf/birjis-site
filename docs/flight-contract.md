@@ -870,7 +870,7 @@ What each module may import (a lane never imports the other lane's files; after 
   (plan §3 test 17) checks the moments they give.
 
 ### `sim/atmosphere.js` (F2)
-Constants (exported): `T0 = 288.15` K, `P0 = 101325` Pa, `L_TROP = 0.0065` K/m, `H_TROP = 11000` m, `G0 = 9.80665` m/s²,
+Constants (exported): `T0 = 288.15` K (`T0_C = 15` °C, `C_K = 273.15`), `P0 = 101325` Pa, `L_TROP = 0.0065` K/m, `H_TROP = 11000` m, `G0 = 9.80665` m/s²,
 `R_AIR = 287.05287` J/(kg·K), `GAMMA = 1.4`, `EXP_P = 5.25588` (= g0/(R·L), the exponent of the published barometric
 formula), `RHO0 = P0/(R_AIR·T0)` (1.2250 kg/m³), `A0` (speed of sound at sea level), `STD_INHG = 29.92126`; conversions
 `FT = 0.3048`, `IN = 0.0254`, `NM = 1852`, `KT = 1852/3600` (m/s), `FPM = FT/60`, `LB = 0.45359237` (kg), `LBF = LB·G0` (N),
@@ -881,6 +881,7 @@ air(h_m, wx = {})  // h_m: height above MSL; wx = { qnh_inhg | qnh_hpa (default 
                    //   ref_m (default 0: the height where QNH was set, a station elevation) }
   → { p, T, rho, a, sigma, palt_m, palt_ft, dalt_ft, oat_c, isa_dev_c }   // Pa, K, kg/m³, m/s, ρ/ρ0, ft, °C
 isaTempC(palt_ft) → °C; isaSigma(palt_ft) → ρ/ρ0      // a standard day at a pressure altitude (the old modes.js helpers)
+densityAltFt(sigma) → ft              // the standard-day height with that density ratio (air() uses it for dalt_ft)
 pressureAt(palt_m) → Pa; paltOf(p_pa) → m              // the ISA pressure ↔ pressure-altitude relation
 pressureAlt(elev_ft, qnh_inhg) → ft   // pressure altitude of a place at elev_ft whose altimeter setting is qnh (main.js)
 indicatedAlt(palt_ft, baro_inhg) → ft // what an altimeter set to baro reads at that pressure altitude (its inverse)
@@ -891,7 +892,9 @@ The model: the ISA deviation is the same at every height and measured at the pre
 tables use it): `T = T0 − L·palt + dev`, `p = P0·(1 − L·palt/T0)^EXP_P`, `ρ = p/(R·T)`. QNH fixes the pressure at `ref_m`
 (the altimeter set to it reads `ref_m` there); between `ref_m` and h the column is hydrostatic with that temperature,
 `dh = (T/T_isa)·dpalt` (closed form, solved by Newton for palt when dev ≠ 0). Without `wx` the results are a standard day
-at `h_m` (palt = h).
+at `h_m` (palt = h). `ref_m` is clamped to the model's range; an ISA deviation beyond ±100 °C is clamped (a numerical guard,
+not weather). Air data: `qcFromTas` and `casFromTas` take either sign of TAS (the pitot has none); `casFromQc` and
+`tasFromCas` give 0 for qc ≤ 0 or CAS ≤ 0.
 
 ### `sim/vec.js` (lane A, F3)
 Arithmetic on plain arrays, each returns a new array: `add(a, b)`, `sub(a, b)`, `scale(a, s)`, `madd(a, b, s)` (= a + b·s),
