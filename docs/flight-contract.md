@@ -802,3 +802,323 @@ the accent colour (`.fl-modebox [data-f][aria-pressed="true"]` in the modes CSS)
   with both screens dark; the failures: DISPLAY BACKUP reversion, ALT STATIC moving the airspeed, the hints, the vacuum
   failure (2017-2022) flagging the standby gyro.
 - `FLIGHT_SIZES=1280x800[,390x844]` runs the per-size part at those sizes only.
+
+## Phase 4: flight model (decisions ق74–ق78)
+The binding interfaces of the pure flight-model modules; the design and its reasons are in `docs/flight-model-plan.md`
+(where the two differ, this section wins). Steps F3–F14 build against this text; changing it is a docs commit with a
+decision. Two lanes build at the same time without talking to each other:
+- **lane A** = `sim/vec.js`, `sim/airframe.js` (F3), `sim/aero.js` (F4);
+- **lane B** = `sim/ground.js`, `sim/gear.js` (F5), `sim/wind.js` (F6), `sim/airdata.js` (F11).
+
+`sim/fdm.js` (F7) joins them; `sim/trim.js` (F8), the systems additions (F9), the calibrator (F10), `sim/autopilot.js`
+(F12), `sim/loop.js` (F13) and `sim/hook.js` + `main.js` (F14) follow. `sim/atmosphere.js` (F2) exists before both lanes.
+
+### Rules for every Phase 4 module (ق74)
+- Pure, as all of `sim/`: no DOM, three.js, JSON import, `Math.random`, `Date.now`. Randomness only from `sim/rng.js`
+  `createRng(seed)`, owned by the module that draws (only `wind.js` in Phase 4).
+- Numbers: every aircraft or game number through `P.v(id)` (P from `makeParams`, passed in by the caller). Physical
+  constants (g0, the ISA constants, the gas constant, γ) and unit conversions are imported from `sim/atmosphere.js`, never
+  written again. Numerical-method constants (a finite-difference step, a Newton tolerance, an iteration cap) may stay in
+  code with a comment saying so; anything that changes how the aircraft behaves is a row.
+- Vectors are plain arrays `[x, y, z]`, 3×3 matrices arrays of 3 rows, quaternions `[w, x, y, z]`. No classes in state.
+- A module with state has `serialize()` → plain JSON `{ v: 1, ... }` (numbers, strings, booleans, null, arrays, objects;
+  never NaN or Infinity, which JSON turns into null) and `restore(o)` (throws on another `v`). The JSON round trip of a
+  double is exact, so serialize → restore → step gives the same bits as step; each module's test checks it.
+- Deterministic: the same inputs give bit-identical results in Node (no time, no unsorted key order in sums). Inputs are
+  never changed; every result is a fresh object.
+- Tests in `tests/sim/<module>.test.mjs` (`index.mjs` loads every `*.test.mjs`); the whole Node suite stays well under
+  2 minutes.
+
+What each module may import (a lane never imports the other lane's files; after F7 merges them, `gear.js` may move to
+`vec.js`):
+
+| module | step, lane | may import |
+|---|---|---|
+| `sim/atmosphere.js` | F2 (done) | nothing |
+| `sim/vec.js` | F3, A | nothing |
+| `sim/airframe.js` | F3, A | `vec`, `atmosphere` |
+| `sim/aero.js` | F4, A | `vec`, `atmosphere` |
+| `sim/ground.js` | F5, B | nothing (the caller passes `nav`) |
+| `sim/gear.js` | F5, B | `atmosphere` (its own 3-vector helpers, a few lines) |
+| `sim/wind.js` | F6, B | `rng`, `atmosphere` |
+| `sim/airdata.js` | F11, B | `atmosphere` |
+| `sim/fdm.js` | F7 | the modules above |
+| `sim/trim.js` | F8 | `fdm`, `vec`, `atmosphere` |
+| `sim/autopilot.js` | F12 | `atmosphere` |
+| `sim/loop.js` | F13 | `fdm`, `airdata`, `autopilot` (the systems instance is passed in) |
+| `sim/hook.js` | F14 | `loop`, `trim` |
+
+### Frames and units
+- SI inside: m, kg, s, N, N·m, rad, Pa, K. A field with a unit suffix is in that unit: `_ft`, `_kt`, `_deg`, `_dps`
+  (°/s), `_fpm`, `_inhg`, `_hpa`, `_c` (°C), `_lb`, `_in`, `_gal`, `_g`, `_ms` (m/s), `_m`, `_n` (N), `_nm` (N·m), `_s`.
+- **World W** (this contract's «Coordinates»): x east, y up (height above mean sea level), z south, metres; heading
+  clockwise from north; magnetic variation 0 (`data/world.json`). Positions are absolute doubles (bounds ±100 km).
+- **NED**: north, east, down. `W = [e, −d, −n]`, `NED = [−z, x, −y]` (`vec.nedToWorld`, `vec.worldToNed`).
+- **Body B**: FRD, origin at the CG of the current loading: x forward along the fuselage reference line (horizontal in
+  the IM side view of the standing aircraft), y right, z down. p = roll right, q = nose up, r = nose right.
+- **Structural S**: FRD axes like B, fixed to the airframe, origin at the CG datum (`cg.datum_x` aft of the spinner tip:
+  the lower front face of the firewall, IM 2-8) on the centreline, at ground level of the standing aircraft. From the values
+  file's frame (X aft of the spinner tip, Y off the centreline, H above the ground standing): `s = [cg.datum_x − X, ±Y, −H]`
+  (+Y right, −Y left). A station arm `a` (inches aft of the datum): `s_x = −a·IN`. A body position is `r = s − cg_s`.
+- **Attitude**: `q` rotates B to NED (`v_ned = q ⊗ v_b ⊗ q*`), `R_bn` is its matrix (`v_ned = R_bn·v_b`). Euler ZYX: ψ heading
+  (0 ≤ ψ < 2π, clockwise from north), θ pitch (nose up +), φ roll (right wing down +).
+- **Velocities**: `v_b` = the CG's velocity over the ground (inertial) in B; the air-relative velocity is
+  `va_b = v_b − R_bnᵀ·w_ned`, with `w_ned` the velocity of the air mass from `wind.js`.
+- **Pilot inputs** (as `sys.out.ctl`, ق67): `elevator` +1 = yoke fully back (nose up), `aileron` +1 = full right roll,
+  `rudder` +1 = full right pedal, toe brakes `brake_l`/`brake_r` 0..1 (the parking brake already folded in), `trim`
+  (`sys.out.trim`) +1 = full nose-up trim. Surface deflection signs inside `aero.js` are lane A's choice; the F10 sign test
+  (plan §3 test 17) checks the moments they give.
+
+### `sim/atmosphere.js` (F2)
+Constants (exported): `T0 = 288.15` K, `P0 = 101325` Pa, `L_TROP = 0.0065` K/m, `H_TROP = 11000` m, `G0 = 9.80665` m/s²,
+`R_AIR = 287.05287` J/(kg·K), `GAMMA = 1.4`, `EXP_P = 5.25588` (= g0/(R·L), the exponent of the published barometric
+formula), `RHO0 = P0/(R_AIR·T0)` (1.2250 kg/m³), `A0` (speed of sound at sea level), `STD_INHG = 29.92126`; conversions
+`FT = 0.3048`, `IN = 0.0254`, `NM = 1852`, `KT = 1852/3600` (m/s), `FPM = FT/60`, `LB = 0.45359237` (kg), `LBF = LB·G0` (N),
+`DEG = π/180`, `INHG_PA = P0/STD_INHG` (Pa per inHg), `HPA_PA = 100`. Heights are treated as geopotential
+(below 4.3 km the difference is under 0.07 %). Pressure altitudes are clamped to −500 m … 11 000 m (`H_MIN`, `H_TROP`).
+```js
+air(h_m, wx = {})  // h_m: height above MSL; wx = { qnh_inhg | qnh_hpa (default standard), isa_dev_c (default 0) | oat_ref_c,
+                   //   ref_m (default 0: the height where QNH was set, a station elevation) }
+  → { p, T, rho, a, sigma, palt_m, palt_ft, dalt_ft, oat_c, isa_dev_c }   // Pa, K, kg/m³, m/s, ρ/ρ0, ft, °C
+isaTempC(palt_ft) → °C; isaSigma(palt_ft) → ρ/ρ0      // a standard day at a pressure altitude (the old modes.js helpers)
+pressureAt(palt_m) → Pa; paltOf(p_pa) → m              // the ISA pressure ↔ pressure-altitude relation
+pressureAlt(elev_ft, qnh_inhg) → ft   // pressure altitude of a place at elev_ft whose altimeter setting is qnh (main.js)
+indicatedAlt(palt_ft, baro_inhg) → ft // what an altimeter set to baro reads at that pressure altitude (its inverse)
+qcFromTas(tas_ms, a) → Pa             // impact pressure (subsonic, compressible), a = an air() result
+casFromQc(qc_pa) → m/s; tasFromCas(cas_ms, a) → m/s; casFromTas(tas_ms, a) → m/s
+```
+The model: the ISA deviation is the same at every height and measured at the pressure altitude (how the performance
+tables use it): `T = T0 − L·palt + dev`, `p = P0·(1 − L·palt/T0)^EXP_P`, `ρ = p/(R·T)`. QNH fixes the pressure at `ref_m`
+(the altimeter set to it reads `ref_m` there); between `ref_m` and h the column is hydrostatic with that temperature,
+`dh = (T/T_isa)·dpalt` (closed form, solved by Newton for palt when dev ≠ 0). Without `wx` the results are a standard day
+at `h_m` (palt = h).
+
+### `sim/vec.js` (lane A, F3)
+Arithmetic on plain arrays, each returns a new array: `add(a, b)`, `sub(a, b)`, `scale(a, s)`, `madd(a, b, s)` (= a + b·s),
+`dot`, `cross`, `norm`, `unit` (zero vector → `[0, 0, 0]`); 3×3: `mulMV(M, v)`, `mulMtV(M, v)` (Mᵀ·v), `mulMM`, `transpose`,
+`inv3`; quaternions `[w, x, y, z]` (Hamilton, B → NED): `qMul(a, b)`, `qNorm(q)`, `qRot(q, v)` (B → NED), `qRotInv(q, v)`
+(NED → B), `qToMat(q)` (= R_bn), `qFromEuler(psi, theta, phi)` (ZYX), `qToEuler(q)` → `[psi, theta, phi]` (psi in [0, 2π)),
+`qDeriv(q, w_b)` (= ½ q ⊗ [0, w_b]); `nedToWorld([n, e, d])` → `[e, −d, −n]`, `worldToNed([x, y, z])` → `[−z, x, −y]`.
+
+### `sim/airframe.js` (lane A, F3)
+```js
+createAirframe(P) → af   // static data built once from the rows (not state, never serialized)
+af = { datum_x,                       // m, cg.datum_x
+  wing: { S, b, A, mac, ... },        // m², m, —, m: wing.area (ft² → m²), wing.span, A = b²/S
+  panels: [ ... ],                    // lane A's own shape, documented in airframe.js; read only by aero.js
+  contacts: [ Contact ],              // the interface with gear.js, below
+  prop: { centre_s, radius, axis_b: [1, 0, 0], disk_m2 },
+  stations: { front_s: [l, r], rear_s, fuel_s: [l, r], bag_s: [a, b] } }   // S frame, m
+massProps(af, P, load, fuel) → MassProps
+  load = { front_lb: [left, right], rear_lb, bag_lb: [a, b] }   // default mass.default_load_lb
+  fuel = { l_gal, r_gal }                                       // sys.out.fuel: tank totals, unusable fuel included
+MassProps = { m, cg_s,                // kg; the CG in S (m)
+  I: [[Ixx, 0, −Ixz], [0, Iyy, 0], [−Ixz, 0, Izz]], Iinv,      // kg·m², body axes about the CG (symmetric loading: Ixy = Iyz = 0
+                                                               // unless the two tanks or front seats differ, then the full matrix)
+  weight_lb, cg_in,                   // cg_in = arm of the CG, inches aft of the datum
+  cg_fwd_in, cg_aft_in, inEnvelope, overweight }               // the IM 2-8 envelope at this weight; > weight.max_takeoff
+```
+- The empty aircraft: `weight.empty_standard` (it includes the unusable fuel and full oil, IM 6-10) at `cg.empty_in`,
+  height `cg.empty_h`. Its inertia is a lumped-mass estimate: `mass.engine_lb` at `engine.center_x`, `mass.wing_lb`
+  spread over the planform, `mass.tail_lb` [horizontal, vertical] on their surfaces, `mass.gear_lb` [nose, mains] at the
+  wheels, and the rest of the empty weight along the fuselage, placed so that the empty CG is `cg.empty_in`.
+- Occupants: front seats at `station.front_in`, `∓seat.front_y`, rear at `station.rear_in`, height `seat.cushion_top_h +
+  mass.occupant_h_m`. Baggage at the middle of `station.bag_a_in` / `station.bag_b_in`, height `mass.bag_h_m`. Fuel: the
+  usable part of each tank (above `fuel.unusable`/2) × `fuel.lb_per_gal` at `station.fuel_in`, `∓mass.fuel_y_m`, height
+  `wing.chord_line_h`.
+- Envelope (IM 2-8): forward limit `cg.fwd_1950_in` at 1950 lb or less, a straight line to `cg.fwd_2550_in` at 2550 lb;
+  aft limit `cg.aft_in` at all weights. The FDM flies any loading; missions refuse one outside the envelope.
+
+**Contacts (the lane A → lane B interface).** Every position comes from rows by these formulas (data frame X, Y, H, then
+`s = [cg.datum_x − X, Y, −H]`), so lane B's tests can build the same list before `airframe.js` exists; F7 tests that both agree.
+
+| id | kind | position (X, Y, H) | other fields | on contact |
+|---|---|---|---|---|
+| `nose` | wheel | axle `[gear.nose_x, 0, tire.nose_diameter/2]` | radius `tire.nose_diameter/2`, width `tire.nose_width`, `steer: true`, `brake: null`, `strut: 0` | |
+| `main_l` | wheel | axle `[gear.nose_x + gear.wheelbase, −gear.track/2, tire.main_diameter/2]` | radius `tire.main_diameter/2`, width `tire.main_width`, `steer: false`, `brake: "l"`, `strut: 1` | |
+| `main_r` | wheel | as `main_l` with `+gear.track/2` | `brake: "r"` | |
+| `prop` | disk | centre `[prop.plane_x, 0, prop.ground_clearance + prop.diameter/2]` | radius `prop.diameter/2`, axis body x | crash `prop_strike` |
+| `tail` | hard | the point of the bottom line of `fuselage.side_profile` (rows `[X, H_top, H_bottom]`) aft of the main axle with the smallest `H_bottom/(X − X_main)` | | event `tail_strike`; crash `structural` |
+| `belly` | hard | the lowest bottom-line point between the nose and main axles (the first when several are equal) | | crash `belly` |
+| `wingtip_l`, `wingtip_r` | hard | `[wing.root_le_x + wing.le_taper_back + wing.chord_tip/2, ∓wing.tip_end_y, wing.chord_line_h + wing.tip_end_y·tan(wing.dihedral_deg)]` | | crash `wingtip` |
+| `fin_top` | hard | `[fin.tip[0], 0, fin.tip[1]]` | | crash `nose_over` |
+
+Contact shape: `{ id, kind: "wheel"|"disk"|"hard", pos_s, radius?, width?, axis_s?, steer?, brake?, strut?, event: null|kind,
+crash: null|cause }` (`pos_s` = the axle, the disk centre or the point; `axis_s` = `[0, 0, 1]` for a wheel, the line the axle
+moves on, and `[1, 0, 0]` for the disk, its shaft). The pose of the IM side view is the **static pose**: every tyre touches
+H = 0 there and that is strut compression 0 (+ = further compressed, the axle moving up the strut; the strut extends down to
+`−gear.strut_ext_m` when unloaded). The prop disk's centre takes the verified clearance, not `prop.hub_h` (a pixel estimate).
+
+### `sim/aero.js` (lane A, F4)
+```js
+aeroLoads(af, mp, kin, air, wind, ctl, eng) → AeroOut      // pure; called at every RK4 stage
+AeroOut = { F_b, M_b,          // N and N·m about the CG, body axes: aerodynamics + propeller (thrust on the shaft line at the disk,
+                               // torque reaction, gyroscopic, P-factor) + slipstream and swirl on the tail
+  alpha_rad, beta_rad, tas_ms, qbar_pa,   // at the CG, from va_b
+  CL, CD,                      // whole aircraft, on wing.area (trim, tests)
+  alpha_horn_rad,              // local α at the stall-warning inlet, left wing leading edge (IM 7-62): fdm sounds the horn
+  stalled: { l, r },           // a wing panel of that side past its section stall angle
+  panels: [{ id, alpha_rad, cl, cd }] }   // for tests
+```
+- `kin`, `ctl`: below (the same objects gear gets). `air` = `atmosphere.air(cg height, wx)`. `wind` = `wind.at(...)`:
+  `{ w_ned, rot_b }` (`rot_b` = the air's own rotation, subtracted from `w_b` for damping; `[0, 0, 0]` allowed).
+- `eng` = `{ thrust_n, torque_nm, rpm }` (`sys.out.eng.thrust_n` exists; `torque_nm` arrives with F9, missing = 0).
+- Ground effect from each panel's height above the ground plane (`kin.agl_m` and the panel's position); induced-drag
+  ratio checked against `ge.reduction_table` (PHAK 5-11).
+- Below `fdm.low_speed_ms` of air-relative speed the panel loads fade smoothly to zero (no NaN α or β at rest).
+- Rows: `fdm.*`, `surf.*`, `ge.reduction_table`, the geometry rows (`wing.`, `flap.`, `aileron.`, `htail.`, `tail.`,
+  `elevator.`, `fin.`, `rudder.`, `dorsal.`, `trim_tab.`, `fuselage.`, `prop.`), `flaps.positions`, `eng.inertia_kgm2`.
+  Elevator angle = trim offset from `fdm.trim_elev_deg` + `ctl.elevator`·travel (`surf.elevator_deg`), clamped to the travel.
+
+### The objects the FDM hands to aero.js and gear.js (built in F7; lanes use hand-made ones in their tests)
+```js
+kin = { t,                  // s
+  pos_w,                    // CG in W (m)
+  q, R_bn,                  // attitude (B → NED)
+  v_b, w_b,                 // CG velocity over the ground in B (m/s); body rates (rad/s)
+  cg_s, m,                  // the CG in S (m), mass (kg): from massProps, held over the step
+  agl_m,                    // CG height above the ground under it (ground.at(x, z).h_m)
+  gnd }                     // ground.at(pos_w[0], pos_w[2]) of this stage
+ctl = { elevator, aileron, rudder, brake_l, brake_r, park, steer_deg,   // sys.out.ctl (ق67); elevator/aileron include the autopilot servo (F12)
+  flaps_deg, trim,          // sys.out.flaps_deg (the motor's real angle), sys.out.trim
+  chocks }                  // fdm state: the chocks are in (cockpit screen, preflight)
+```
+
+### `sim/ground.js` (lane B, F5)
+```js
+createGround(world, nav) → ground     // world = parsed data/world.json; nav = createNav(world, ...) of sim/nav.js
+ground.at(x, z) → { h_m,              // terrain height MSL (m) = nav.terrainAt(x, z)·FT: the one terrain implementation
+  n_w,                                // unit normal in W (y up), central differences of h; [0, 1, 0] on a flat airport
+  surf: "paved" | "grass",
+  area: null | { airport, kind: "runway" | "taxiway" | "ramp", id } }
+```
+Paved = inside a runway rectangle (`a` → `b`, ±`width_m`/2), within `width_m`/2 of a taxiway polyline segment, or inside a
+ramp polygon (`points`); everything else is grass. No state.
+
+### `sim/gear.js` (lane B, F5)
+```js
+createGear(P, contacts) → gear
+gear.loads(kin, ctl, ground) → GearLoads   // pure: reads the gear state, changes nothing (RK4 calls it at every stage)
+gear.commit(kin, ctl, ground, h) → events  // once per step after the RK4 step: stiction anchors, weight on wheels, the nose
+                                           // wheel angle, touchdown/liftoff detection; returns that step's raw events
+gear.serialize() / gear.restore(o)
+GearLoads = { F_b, M_b,                    // N, N·m about the CG, body axes: all contacts together
+  wheels: [{ id, load_n, comp_m, wow, slip_rad, v_roll_ms }],   // in contacts order
+  hard: [{ id, load_n, pen_m }],           // disk and hard points
+  wow }                                    // any wheel loaded: env.onGround
+```
+- A wheel acts at its contact patch (the tyre's lowest point along the ground normal), the disk at its circle's point
+  nearest the ground, a hard point at itself. Strut: spring-damper along `axis_s`, bottom-out spring past the stroke.
+  Rolling resistance by surface, braking on the mains from `brake_l`/`brake_r`, side force from the slip angle with a
+  low-speed ramp, stiction anchors when stopped with brakes or chocks (no creep, no jitter), nose-wheel steering from the
+  pedals while the nose strut is compressed (a bungee cap lets differential braking swing it to `gear.steer_brake_max_deg`).
+- Strut and tyre parameters are lane B's rows, picked by `strut` (0 nose, 1 main): `gear.strut_k`, `gear.strut_c`,
+  `gear.strut_stroke_m`, `gear.strut_ext_m`, `gear.bottom_k`, `gear.c_alpha`, `gear.collapse_n`; and `gear.mu_roll`
+  [paved, grass], `gear.mu_brake`, `gear.mu_peak` [paved, grass], `gear.v_ramp_ms`, `gear.anchor_k`, `gear.anchor_c`,
+  `gear.steer_rate_dps`, `gear.bungee_n`, `gear.hard_k`, `gear.hard_c`, `gear.hard_mu`, `gear.hard_crash_n`,
+  `gear.wow_debounce_s`, with the
+  existing `gear.steer_pedal_deg`, `gear.steer_brake_max_deg`, `limit.sink_fps`, `limit.sink_crash_fps`,
+  `limit.excursion_kt`.
+- Raw events (`{ t, kind, ... }`; fdm.js adds `kias` and the runway-relative place): `liftoff { wheel }` (the last loaded
+  wheel unloads), `touchdown { wheel, sink_fps, pitch_deg, roll_deg, x_m, z_m }` (the first wheel loads after
+  `gear.wow_debounce_s` in the air), `hard_landing { sink_fps }` (sink above `limit.sink_fps`), `tail_strike { pitch_deg }`,
+  `runway_excursion { gs_kt }` (a loaded wheel off paved above `limit.excursion_kt`), `crash { cause, id }`: `prop_strike`,
+  `wingtip`, `belly`, `nose_over` (any contact of `prop`, a wingtip, `belly`, `fin_top`), `structural` (`tail` loaded above
+  `gear.hard_crash_n`; below it only `tail_strike`), `gear_collapse` (a strut load above `gear.collapse_n`), `terrain` (a
+  wheel or hard point reaching the ground with a sink above `limit.sink_crash_fps`).
+- The static pose: standing still with `mass.default_load_lb` and full tanks, the pitch is within ±0.5° of 0 and the CG
+  height within ±3 cm of the static pose (an F7 test; lane B chooses the strut rows so it holds).
+
+### `sim/wind.js` (lane B, F6)
+```js
+createWind(P, { seed }) → wind
+wind.set({ dir_deg, kt, gust_kt = 0, turb = 0 })  // mean wind FROM dir_deg (true = magnetic) at wind.ref_h_m above the ground;
+                                                   // turb 0 none, 1 light, 2 moderate, 3 severe; gust_kt > 0: seeded 1−cos gusts
+wind.gust({ kt, dur_s, dir_deg })    // one discrete 1−cos gust from the next step (missions)
+wind.step(h, { agl_m, tas_ms })      // advance the turbulence filters and gusts once per fdm step (after RK4)
+wind.at({ agl_m, R_bn }) → { w_ned, rot_b }   // m/s, the air's velocity (power-law profile below wind.bl_top_ft + the
+                                              // turbulence and gusts held over the step); rad/s in body axes
+wind.mean(agl_m) → { dir_deg, kt }   // env.wind_dir / env.wind_kt
+wind.serialize() / wind.restore(o)   // settings, filter states, gust timeline, the rng state
+```
+Rows: `wind.ref_h_m`, `wind.profile_exp`, `wind.bl_top_ft`, `turb.*` (MIL-F-8785C form, Dryden), `gust.*`. No wind
+(`kt 0`, `turb 0`, `gust_kt 0`) gives exactly `[0, 0, 0]`. One `createRng(seed)` inside: the same seed and calls give the
+same numbers; another seed gives others.
+
+### `sim/airdata.js` (lane B, F11)
+```js
+createAirdata(P) → ad
+ad.step(h, sens, out) → AirData   // once per fdm step; out = sys.out (alt_static, fail.pitot_blocked, flaps_deg)
+ad.serialize() / ad.restore(o)
+AirData = { adc: { ias_kt, kcas, tas_kt, palt_ft, vs_fpm, oat_c },   // what the air data computer senses (lags, alternate static)
+  sb: { ias_kt, palt_ft },        // the standby instruments: the same pitot and static ports (IM 7-11)
+  slip,                           // ball offset in trapezoid widths (±1.5 drawn), from the lateral specific force
+  turn_dps,                       // heading rate
+  aoa }                           // 0..1 for the AoA indication (green 0.1/0.3/0.5, amber 0.7, red 0.88)
+```
+`indicatedAirspeed` moves here from `modes.js` (which keeps a re-export). Pitot blocked → IAS 0 (as today); ALT STATIC AIR ON
+→ IAS through `asi.alt_static_*`, the static pressure lowered by `airdata.alt_static_cp`·q (altimeter within
+`asi.alt_static_alt_max_ft`, IM 3-29). Lags `airdata.*_tau_s`, ball scale `airdata.ball_k`, AoA mapping `airdata.aoa_deg`.
+The indicated altitude stays `atmosphere.indicatedAlt(palt_ft, baro)` on the display side, as today.
+
+`sens` (built by `fdm.sens()` after each step; lane B's tests make their own):
+```js
+sens = { t,
+  p_pa, T_k, rho, oat_c, palt_ft,     // the static air at the CG (atmosphere.air), true values
+  msl_ft, agl_ft,
+  tas_ms, alpha_rad, beta_rad,        // from va_b at the CG
+  qc_pa, kcas,                        // impact pressure (atmosphere.qcFromTas) and the calibrated airspeed from it (kt)
+  vs_ms, gs_ms, trk_deg,              // true vertical speed (up +), ground speed, track
+  hdg_deg, pitch_deg, roll_deg, w_b,  // attitude; body rates (rad/s)
+  f_b, nz,                            // specific force in B (m/s²: at rest [0, 0, −g0]), load factor = −f_b[2]/g0
+  horn, onGround, flaps_deg }         // the stall horn sounds (fdm: alpha_horn_rad above fdm.horn_alpha_deg)
+```
+
+### `sim/fdm.js` (F7)
+```js
+createFdm(P, { af, ground, wind, wx }) → fdm
+fdm.step(h, inp)          // inp = { ctl, eng, fuel, load? }: one classic RK4 step of h (1/120 s) on (pos_w, q, v_b, w_b); aero
+                          // and gear re-evaluated at each stage, inputs and mass held over the step; q renormalised; then
+                          // gear.commit, wind.step, limits and events
+fdm.kin() / fdm.sens() / fdm.env()   // the last step's kin, sensor snapshot and env part
+fdm.events()              // drain: gear's raw events (enriched) and fdm's own
+fdm.setState(partial) / fdm.serialize() / fdm.restore(o)
+State = { v: 1, t, pos_w, q, v_b, w_b, chocks, crashed: null | { cause, t }, load, wx,
+  flags: { horn, stalled, overspeed, flapOver, overG, inAir }, gear: gear.serialize(), wind: wind.serialize() }
+```
+Derivatives: `pos_w' = nedToWorld(R_bn·v_b)`, `q' = qDeriv(q, w_b)`, `v_b' = (F_aero + F_gear)/m − w_b × v_b + R_bnᵀ·[0, 0, g0]`,
+`w_b' = I⁻¹·(M − w_b × I·w_b)`. A crash freezes the state (velocities zero) and keeps `crashed`.
+- `env()` for `sys.step`: `{ t, x_m, z_m, msl_ft, agl_ft, alt_ft, palt_ft, tas_ms, tas_kt, gs_kt, vs_fpm, hdg_deg, trk_deg,
+  pitch_deg, roll_deg, rho, oat_c, onGround, wind_dir, wind_kt, g_load, impact_g, crashed }`. `alt_ft` keeps its meaning
+  (the static pressure altitude). `impact_g` = the step's longitudinal deceleration in g (ELT AUTO, ق68).
+- fdm's own events: `stall_horn { on }`, `stall { side }`, `overspeed { kias }` (above `spd.vne`), `flap_overspeed { kias,
+  flaps_deg }` (above `spd.vfe_10` / `spd.vfe_full` for the flap angle), `over_g { nz, limit }` (`load.*` by flap state),
+  `crash { cause: "structural" }` (|nz| above `limit.ultimate_factor` × that limit), `bounds { x_m, z_m }` (outside
+  `world.bounds`: a warning, never a crash). gear's `touchdown` gets `kias`, and on a runway `rwy`, `x_from_thr_m`,
+  `cl_dev_m`. Every kind fires on entering its condition and re-arms on leaving it.
+
+### Later steps (fixed here so F7 can call them)
+- `sim/trim.js` (F8): `trim(P, af, target)` with `target = { kias | ktas, alt_ft, flaps_deg, vs_fpm = 0, bank_deg = 0, wx,
+  load, fuel }` → `{ ok, state, ctl: { elevator, aileron, rudder }, thrust_n, alpha_deg, pitch_deg, residual }` (`state` is an
+  fdm state); the caller finds the throttle for `thrust_n` through `sim/engine.js`.
+- `sim/systems.js` (F9): `out.eng.torque_nm`, the autotrim input `env.ap_trim`, ELT AUTO from `env.impact_g` (exists),
+  the engine stopped by `crash { cause: "prop_strike" }`.
+- `sim/autopilot.js` (F12): `createAutopilot(P)`, `ap.step(h, sys.out.ap, sens, ctl)` → `{ elevator, aileron, ap_elev,
+  ap_ail, ap_trim }` (servo effort −1..1, + nose up / right wing down); rows `apsv.*`.
+- `sim/loop.js` (F13): `createLoop({ P, sys, fdm, airdata, autopilot })`; `loop.step(h)` = (1) `ctl` from `sys.out` + chocks,
+  (2) autopilot, (3) `fdm.step`, (4) `airdata.step`, (5) `env = { ...fdm.env(), ias_kt, vs_fpm, palt_ft and alt_ft from the
+  ADC, ap_elev, ap_ail, ap_trim, the page's arrays }`, (6) `sys.step(h, env)`; `loop.serialize()` = `{ v, sys, fdm, airdata,
+  autopilot }`.
+- `sim/hook.js` (F14): `window.__sim` as plan §3.1; `window.__flight.env` = a copy of the env handed to `sys.step`.
+
+### The rows (F1, ق76) and who changes them
+Every Phase 4 row was added in F1 with a first value. A lane changes values in place (one row per line) and adds a new
+row only directly after a row of its own prefix, never at the end of the file.
+- **lane A**: `fdm.`, `mass.`, `inertia.`, `station.`, `surf.`, `ge.`, the new `cg.` rows (`cg.fwd_*`, `cg.aft_in`,
+  `cg.empty_*`) and `fuel.lb_per_gal`.
+- **lane B**: the new `gear.` rows (listed above), `limit.`, the new `wind.` rows, `turb.`, `gust.`, `airdata.`,
+  `asi.alt_static_alt_max_ft`, `asi.alt_static_max_kt`.
+- **later**: `apsv.` (F12), `turn.standard_rate_dps` (F10 pilot). F10's calibrator is the only writer of calibrated values
+  after the lanes. Every other row (geometry, IM numbers, `eng.*`, `sys.*`) is read-only for Phase 4.
+- Pure game prefixes (every row `source: "قيمة لعبة"`, checked by `tests/sim/params.test.mjs`): `fdm.`, `mass.`, `gust.`,
+  `airdata.`, `apsv.`.
