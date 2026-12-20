@@ -1250,3 +1250,63 @@ still hold; these are additions and the exact meanings the text left open).
 - `adc.palt_ft` is a pressure altitude; the display keeps `atmosphere.indicatedAlt(palt_ft, baro)`. `adc.vs_fpm` is the rate
   of the pressure altitude (in non-standard air it differs from the geometric rate, as the real instrument does).
 - `slip` is not limited here (the PFD draws ±1.5). A centred ball is +0. `turn_dps` is 0 within 0.06° of θ = ±90°.
+
+## Phase 4, F7: `sim/fdm.js` as built (decisions ق90–ق92)
+Extends «`sim/fdm.js` (F7)» above; nothing there changes meaning except where this section says so.
+```js
+createFdm(P, { af, ground, wind, wx, world, seed, state, aero, gear }) → fdm
+//   af     createAirframe(P), made when missing           ground  createGround(world, nav) or any { at(x, z), height?(x, z) }
+//   wind   createWind(P, { seed }), made with `seed` (default 1) when missing          wx  air()'s weather (QNH, ISA dev.)
+//   world  the parsed world file (optional): world.bounds (event bounds) and the runways (the touchdown's place)
+//   state  a setState partial for the start (default { x_m: 0, z_m: 0, hdg_deg: 0, onGround: true })
+//   aero, gear   false switches that load off: integrator tests only (the aircraft always has both)
+fdm.step(h, { ctl, eng, fuel, load })   // every input keeps its last value when missing (it is state)
+//   ctl = { elevator, aileron, rudder, brake_l, brake_r, park, steer_deg, flaps_deg, trim }  (sys.out.ctl + flaps_deg + trim)
+//   eng = { thrust_n, torque_nm, rpm }   fuel = { l_gal, r_gal } (tank totals)   load = { front_lb: [l, r], rear_lb, bag_lb: [a, b] }
+fdm.kin() / sens() / env() / detail()   // the snapshot after the last step, fresh objects
+fdm.deriv(inp) → { dv_b, dw_b, f_b, nz, aero: { alpha_rad, beta_rad, CL, CD, stalled, alpha_horn_rad }, mass: { m, cg_s } }
+fdm.events() / setState(partial) / setChocks(on) / serialize() / restore(o)
+fdm.af, fdm.wind, fdm.gear, fdm.ground; getters fdm.t, fdm.crashed ({ cause, t, id } or null), fdm.chocks
+```
+- **The step**: the inputs and the mass are held over the step; RK4's four stages each evaluate aero + gear + gravity; then q
+  is renormalised, −0 becomes +0 (a JSON round trip must give the same bits), a non-finite state throws, `gear.commit`
+  runs once on the end state, `wind.step` once, and the end state is evaluated a fifth time for the snapshot, the limits
+  and the events. `massProps` is called when the fuel numbers or the load change; when the CG moves inside the airframe,
+  the airframe stays where it is: `pos_w += R_bn·Δcg` (in W) and `v_b += w_b × Δcg`.
+- **The ground**: `ground.height(x, z)` (new in F7, h_m alone, the same bits as `at().h_m`) when the ground has it. Within
+  `nearM` (twice the farthest contact from the S origin plus 10 m) of CG height `kin.gnd` is `ground.at()`; above it a
+  level plane at that height (`surf`, `area` null), where the gear's own far shortcut applies anyway. `ground.at` has a
+  fast path inside each airport's flat circle (`flat_r_m` − the difference step − 1 cm): `elev_ft` and `[0, 1, 0]`
+  without the five terrain samples, the same bits as the full computation (`tests/sim/ground.test.mjs`).
+- **sens()** (for `airdata.step`): `{ t, p_pa, T_k, rho, oat_c, palt_ft, msl_ft, agl_ft, tas_ms, alpha_rad, beta_rad, qc_pa,
+  kcas, vs_ms, gs_ms, trk_deg, hdg_deg, pitch_deg, roll_deg, w_b, f_b, nz, horn, onGround, flaps_deg }`.
+- **env()** (for `sys.step`): `{ t, x_m, z_m, msl_ft, agl_ft, alt_ft, palt_ft, tas_ms, tas_kt, gs_kt, vs_fpm, kcas, hdg_deg,
+  trk_deg, pitch_deg, roll_deg, rho, oat_c, onGround, wind_dir, wind_kt, g_load, impact_g, crashed }`. `alt_ft` = `palt_ft`
+  = the CG's pressure altitude with `wx` (F13 puts the ADC's lagged value there); `msl_ft` = the CG's height MSL;
+  `agl_ft` = (agl_m + cg_s[2]) / FT, the height of the standing aircraft's ground plane: 0 parked; `kcas` of the true air.
+  **There is no `ias_kt`**: the indicated airspeed is the air data's (F13). `wind_dir` / `wind_kt` = `wind.mean` at the CG's
+  height (no gusts, no turbulence). `g_load` = nz = −f_b[2]/g0 (1 standing). `crashed` is a boolean here.
+- **detail()**: `{ mass: { m, weight_lb, cg_in, cg_s, inEnvelope, overweight }, aero (AeroOut's numbers), gear (GearLoads),
+  va_b, kcas, kias, crashed, chocks, flags }` for the debug overlay and the tests.
+- **Limits and events** (ق91): the limits are compared in KCAS (`P.kcasFromKias` of the KIAS limit at the flap angle; the
+  event carries the KIAS of the true air). `stall { side }` and `over_g` only in the air (no weight on wheels); the horn
+  wherever the vane lifts. `over_g`: above `load.pos_flaps_up` / `load.pos_flaps_down`, below `load.neg_flaps_up` flaps up
+  and below 0 flaps down (the IM gives no negative limit with flaps). `crash { cause: "structural", nz }`: nz above
+  `limit.ultimate_factor` × the positive limit, or below that factor × `load.neg_flaps_up`. `touchdown` and `liftoff` get
+  `kias`; a touchdown on a runway gets `airport`, `rwy` (the end whose heading is nearest the aircraft's), `x_from_thr_m`
+  (along that end's heading from its threshold) and `cl_dev_m` (+ right of the centreline). `bounds { x_m, z_m }` once on
+  leaving. setState and restore set the flags without events (a teleport is not a transition).
+- **Crash** (ق91): the first crash of a step is kept (`gear`'s in their order, then the structural one); the velocities are
+  zeroed and `impact_g` = max(the step's longitudinal deceleration, |u before the step| / (h·g0)): the stop itself is the
+  impact the ELT's switch feels. Later steps only advance `t`. A setState with any pose key clears `crashed` and
+  `impact_g` and resets the gear.
+- **setState** keys: `t, chocks, wx, load, fuel, ctl, eng, crashed` and the pose keys `pos_w, q, v_b, w_b, hdg_deg,
+  pitch_deg, roll_deg, x_m, z_m, msl_m, onGround` (`onGround: true` = the static pose's tyres on the ground under the CG,
+  velocities zero; the struts settle from there in about a second).
+- **State** = `{ v: 1, t, pos_w, q, v_b, w_b, cg_s, chocks, crashed: null | { cause, t, id }, load, fuel, wx, ctl, eng,
+  impact_g, flags: { horn, stalled, overspeed, flapOver, overG, inAir, bounds }, gear, wind }`; plain JSON; `restore`
+  throws on another `v` and clears the pending events.
+- **Chocks** (ق92): `setChocks(true)` holds every loaded wheel without a limit, and a lifted wheel while its tyre is below
+  `gear.chock_h_m` (see «sim/gear.js»).
+- **Cost** (Node 22 in this container, `tests/sim/fdm.test.mjs` prints it): about 44 µs per step parked on the ramp and 18 µs
+  in the air; 120 steps per simulated second.
