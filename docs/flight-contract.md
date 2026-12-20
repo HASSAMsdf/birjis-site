@@ -1502,7 +1502,7 @@ Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc
 | VS 700 fpm at full power (from 12 s after the key) | ±100 fpm | 6 fpm |
 | ALTS → ALT 1000 ft up: overshoot, then hold | ±20 ft | 1.0 ft, 14.4 ft |
 | FLC 75 kt from 107 KIAS cruise, full power (from 30 s) | ±3 kt | 1.8 kt |
-| NAV on the XDR VOR (NAV2), course direct | ≤ 0.5 dot | 0.36 dot |
+| NAV on the XDR VOR (NAV2), the course 20° off the bearing (needle at full scale): VOR armed in HDG, captured (30.4 s after the key); overshoot past the centre, then 30–60 s after the capture | captured; ≤ 0.5 dot | 0.00 dot, 0.21 dot |
 | a 1-s yoke pull in ALT (65 KIAS flaps 30 aft / 118 KIAS): deviation, then \|VS\| 15–25 s after | ≤ 30 ft, ≤ 100 fpm | 9.2 / 18.4 ft, 1 / 6 fpm |
 | trim failed, the wheel rolled half its range nose up in ALT | ELE DN, PTRM, PITCH TRIM | ELE DN and PITCH TRIM at 5.8 s, effort −0.52 |
 | the same with the autotrim working | unloaded, no alert | effort −0.016 |

@@ -374,7 +374,7 @@ test("FLC: from cruise to a full-power climb at a selected 75 kt: settled within
   assert.ok(dev <= 3, `FLC ±3 kt: ${dev.toFixed(2)}`);
 });
 
-test("NAV: the CDI on NAV2 (a VOR), the course set direct, NAV captures and tracks within half a dot", (t) => {
+test("NAV: the CDI on NAV2 (a VOR), the course 20° off the bearing: VOR arms in HDG, captures, and tracks within half a dot", (t) => {
   const { loop, sys } = rig({ kias: 100 });
   loop.run(0.5);
   const cdiKey = "pfd.softkey_" + (sys.out.av.pfd.softkeys.findIndex((s) => s.label === "CDI") + 1);
@@ -382,15 +382,30 @@ test("NAV: the CDI on NAV2 (a VOR), the course set direct, NAV captures and trac
   assert.equal(sys.out.av.pfd.cdi.source, "NAV2");
   const v = sys.out.av.nav.nav2;
   assert.equal(v.kind, "VOR"); assert.ok(v.inRange);
-  sys.turn("nav.crs", Math.round(wrap180(v.bearing_to - sys.out.av.pfd.navCrs.NAV2)));
+  // the course 20° right of the bearing to the station: the needle at full scale, so NAV can only arm (review R5: with
+  // the course set direct the needle was already centred and VOR went active on the next step, no capture was flown)
+  sys.turn("nav.crs", Math.round(wrap180(v.bearing_to + 20 - sys.out.av.pfd.navCrs.NAV2)));
+  sys.turn("ap.hdg_bug", Math.round(wrap180(loop.env.hdg_deg - sys.out.ap.hdg_bug)));
   loop.run(0.1);
-  press(sys, "ap.key_ap"); press(sys, "ap.key_alt"); press(sys, "ap.key_nav");
+  const dots0 = sys.out.av.nav.nav2.dots;
+  assert.ok(Math.abs(dots0) >= 1.5, `the needle off centre: ${dots0}`);
+  press(sys, "ap.key_ap"); press(sys, "ap.key_alt"); press(sys, "ap.key_hdg_mode"); press(sys, "ap.key_nav");
   loop.run(0.2);
+  assert.equal(sys.out.ap.lat.active, "HDG"); assert.equal(sys.out.ap.lat.armed, "VOR", "VOR armed, not active");
+  // fly the intercept: the time from NAV to the capture, then the needle measured from the capture (t − tCap)
+  const t0 = loop.env.t;
+  let tCap = null, over = 0, dots = 0;
+  const side = Math.sign(dots0);
+  loop.run(90, H, (L) => {
+    const d = sys.out.av.nav.nav2.dots, t = L.env.t - t0;
+    if (tCap === null) { if (sys.out.ap.lat.active === "VOR") tCap = t; return; }
+    over = Math.max(over, -side * d);                     // past the centre, to the other side
+    if (t - tCap > 30 && t - tCap <= 60) dots = Math.max(dots, Math.abs(d));
+  });
+  t.diagnostic(`NAV: captured ${tCap === null ? "never" : `${tCap.toFixed(1)} s after the key`}, overshoot ${over.toFixed(2)} dot, then within ${dots.toFixed(2)} dots (30–60 s after the capture)`);
+  assert.ok(tCap !== null && tCap > 1, `VOR captured from the armed state: ${tCap}`);
   assert.equal(sys.out.ap.lat.active, "VOR");
-  let dots = 0;
-  loop.run(45, H, (L) => { if (L.env.t > 1) dots = Math.max(dots, Math.abs(sys.out.av.nav.nav2.dots)); });
-  assert.equal(sys.out.ap.lat.active, "VOR");
-  t.diagnostic(`NAV: within ${dots.toFixed(2)} dots`);
+  assert.ok(over <= 0.5, `capture overshoot ${over.toFixed(2)} dot`);
   assert.ok(dots <= 0.5, `within ${dots.toFixed(2)} dots`);
   assert.ok(Math.abs(loop.env.roll_deg) < 3, "tracking with the wings nearly level");
 });
