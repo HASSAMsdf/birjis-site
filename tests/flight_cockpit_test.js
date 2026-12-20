@@ -1043,11 +1043,20 @@ async function mfdChk(pg) {
       await closeAll(pp);
       const m = await mfdChk(pp);
       await pp.waitForFunction(() => window.__flight.sys.out.av.mfd.chklist.available, null, { timeout: 10000 });
+      const JA = await snapP(pp);
       await m.f((id) => window.__flight.press(id), m.key);
+      const JB = await snapP(pp);
       const p1 = await m.page();
       // the page opens with the cursor on the current item (checklist_page.cursor_start): ENT checks it
       await m.f(() => window.__flight.press('mfd_ent'));
+      const JC = await snapP(pp);
       const K1 = await m.K(), w1 = await m.words();
+      // the same judge as the Node check (decision ق73): CHKLIST opens the page on the current item, ENT checks exactly it
+      {
+        const rowJ = (id) => JCTX.rows.find((r) => r.id === id);
+        const j1 = CE.judge(rowJ(m.key), JA, JB, JCTX), j2 = CE.judge(rowJ('mfd_ent'), JB, JC, JCTX);
+        ok(j1.ok && j1.effect && j2.ok && j2.effect, `subscriber MFD checklists, judged as in Node: ${j1.how} / ${j2.how}`);
+      }
       await m.f((id) => window.__flight.card(id), 'mfd_ent'); await pp.waitForTimeout(100);
       const x1 = await pp.evaluate(() => { const e = document.querySelector('.fl-card [data-extra]'); return e ? { t: e.textContent, done: e.querySelectorAll('li[data-done]').length, cur: !!e.querySelector('li[aria-current]') } : null; });
       ok(p1 === 'checklist' && K1.ids.list === 'preflight_cabin' && K1.items[0].checked && K1.item === 1 && w1.includes('PREFLIGHT CABIN') && w1.includes('*CHECKLIST NOT FINISHED*')
