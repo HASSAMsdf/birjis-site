@@ -1175,3 +1175,22 @@ still hold; these are additions and the exact meanings the text left open).
 - The test rig `tests/sim/lib/gear_rig.mjs`: `contactsFromRows(P)` is the «Contacts» table computed from the rows
   (F7 should check `airframe.contacts` against it), `massFromRows(P, load, fuel)` the mass formulas, `createRig(...)` the
   RK4 loop at 1/120 s with `gear.loads` at every stage and `gear.commit` after the step: the order F7's `fdm.step` uses.
+
+### `sim/airdata.js` (F11, ق88)
+- Also `ad.get()` (the last `AirData`, null before the first step and after `restore`/`reset`) and `ad.reset()` (a fresh
+  state for `fdm.setState`: the next step starts every lag at its new value, nothing trapped). `indicatedAirspeed` is the
+  same function as before; `site/v2/flight/modes.js` imports it from here and re-exports it.
+- What it reads: from `sens`: `p_pa`, `qc_pa`, `rho`, `tas_ms`, `oat_c` (or `T_k`), `t`, `vs_ms` (only to start the VS lag),
+  `alpha_rad`, `f_b`, `w_b`, `roll_deg`, `pitch_deg` (and `flaps_deg` when `out.flaps_deg` is missing); from `out`:
+  `alt_static`, `flaps_deg`, and `fail.pitot_blocked`, `fail.pitot_drain_blocked`, `fail.static_blocked`. **The last two
+  are not in systems.js's failure list yet**: the failures step (F13) adds them there (`sys.fail(name, on)`); until then
+  only tests set them. `pitot_drain_blocked` traps the pitot line's pressure (the airspeed then follows the altitude:
+  2000 ft of climb is ~5.6 kPa, far above the dynamic pressure of any real speed); `static_blocked` traps the static ports'
+  pressure (the altimeter freezes, the VS goes to 0); the ALT STATIC AIR valve bypasses blocked ports.
+- `adc.kcas` is the CAS of the sensed impact pressure (pitot line − the outside or trapped static), lagged like the IAS;
+  `adc.ias_kt` its calibration for the source in use. With the alternate source the published table's cabin effect is in
+  the IAS only (the KCAS and TAS stay those of the outside static); the altimeter sees `p − airdata.alt_static_cp·½ρV²`.
+- `sb` equals `adc` today (same pressures and lags, IM 7-11); a separate standby lag would be new rows.
+- `adc.palt_ft` is a pressure altitude; the display keeps `atmosphere.indicatedAlt(palt_ft, baro)`. `adc.vs_fpm` is the rate
+  of the pressure altitude (in non-standard air it differs from the geometric rate, as the real instrument does).
+- `slip` is not limited here (the PFD draws ±1.5). A centred ball is +0. `turn_dps` is 0 within 0.06° of θ = ±90°.
