@@ -587,7 +587,9 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
       box(ctx, o.x, o.y, o.w, o.h, C.black, C.dim, 1.5); text(ctx, "OAT", o.x + 6, o.y + o.h / 2, 14, C.white);
       text(ctx, V.oat === null || !V.adcOk ? "--°C" : Math.round(V.oat) + "°C", o.x + o.w - 6, o.y + o.h / 2, 18, C.white, "right");
     }
-    drawInset(ctx, L, V, A, world, terrainBands);
+    // in reversion the inset sits in the window place: an open window, menu or confirmation covers it whole (ق40),
+    // so the map does not show through the windows' translucent panels
+    if (!(rev && !A.ua && (p.window || p.menu || p.confirm))) drawInset(ctx, L, V, A, world, terrainBands);
     drawWindows(ctx, L, A);
     drawXpdrBox(ctx, L, A);
     drawSoftkeys(ctx, (A[unit] || p).softkeys, now);

@@ -261,3 +261,37 @@ test("PFD flight plan window, empty plan: the first small-knob click shows a bla
   press(s, "ent");
   assert.deepEqual(w().legs.map((L) => L.ident), [HOME_APT.ident], "inserted");
 });
+
+// ---------------------------------------------------------------------------------------------------- reversion inset
+test("reversion: the inset map in the window place is not drawn under an open window, menu or confirmation (ق40); it comes back when they close", () => {
+  const s = powered(FLIGHT);
+  pfdKey(s, "INSET", FLIGHT); pfdKey(s, "BACK", FLIGHT);
+  s.set("display_backup", "ON"); run(s, 0.5, FLIGHT);
+  assert.equal(s.out.disp.reversion, true);
+  assert.ok(s.out.av.pfd.inset.shown);
+  // the inset is the only thing on the PFD filled with the map colour (C.map), its frame at the window place
+  const MAP_FILL = /^fill\(\) #0b1317 /m;
+  const insetDrawn = (d) => MAP_FILL.test(d.ops);
+  const alone = draw(s, "pfd", FLIGHT);
+  assert.ok(insetDrawn(alone) && alone.ops.includes("roundRect(803,512,217,184,2)"), "the inset in the window place");
+  const ways = [
+    ["NRST", () => pfdKey(s, "NRST", FLIGHT), () => press(s, "clr", FLIGHT)],
+    ["FPL", () => press(s, "fpl", FLIGHT), () => press(s, "fpl", FLIGHT)],
+    ["PROC", () => press(s, "proc", FLIGHT), () => press(s, "proc", FLIGHT)],
+    ["the page menu", () => press(s, "menu", FLIGHT), () => press(s, "menu", FLIGHT)],
+  ];
+  for (const [what, open, shut] of ways) {
+    open();
+    assert.ok(s.out.av.pfd.window || s.out.av.pfd.menu, `${what} open`);
+    assert.ok(!insetDrawn(draw(s, "pfd", FLIGHT)), `${what}: no inset under it`);
+    shut(); run(s, 0.2, FLIGHT);
+    assert.ok(!s.out.av.pfd.window && !s.out.av.pfd.menu, `${what} closed`);
+  }
+  assert.ok(!s.out.av.pfd.window && !s.out.av.pfd.menu, "all closed");
+  assert.ok(insetDrawn(draw(s, "pfd", FLIGHT)), "the inset again");
+  // normal mode: the inset is lower left, away from the windows, and stays with a window open
+  s.set("display_backup", "OFF"); run(s, 0.5, FLIGHT);
+  pfdKey(s, "NRST", FLIGHT);
+  const n = draw(s, "pfd", FLIGHT);
+  assert.ok(s.out.av.pfd.window && insetDrawn(n) && n.ops.includes("roundRect(6,512,244,178,2)"), "normal mode: the inset stays lower left");
+});
