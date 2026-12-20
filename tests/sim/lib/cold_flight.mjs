@@ -3,8 +3,12 @@
 // to runway 27 with the pedals' nose-wheel steering and the toe brakes, the run-up with the parking brake SET, a takeoff on
 // 27, a closed left-hand circuit with the test pilot (tests/sim/lib/pilot.mjs), the approach and landing on 27, the
 // rollout, a taxi clear of the runway at A2 and the shutdown (decision ق114). A test helper, not a sim module: its gains
-// are the method's, tuned by hand on this model, not aircraft numbers. Every number of the aircraft or the airport comes
-// from the values file (P.v) or data/world.json.
+// are the method's, tuned by hand on this model, not aircraft numbers. The aircraft's own numbers (the IM's speeds and
+// limits, the engine's run-up, the start's timings) and the airport's come from the values file (P.v) or data/world.json:
+// Vy for the climb, spd.rotate, engine.runup_rpm, the middle of spd.approach_flaps_full at flaps.max_deg on final. The
+// rest of the circuit is the script's technique, named below as method constants (review F6): the pattern speed, the
+// flap steps and their speeds (each under its IM flap limit, spd.vfe_10 / spd.vfe_full: tests/sim/loop.test.mjs checks
+// it), the taxi and level-off throttle settings; circuitOf(P) gives the speeds and flaps the circuit flies.
 //
 // createColdFlight({ P, data: { controls, avionics, world }, seed, variant }) → flight
 //   flight.run(each?)     every step until the shutdown is done (each(flight) after every step); returns flight.report
@@ -45,6 +49,17 @@ const DOWNWIND_Z_M = 900;     // method: the downwind leg's distance from the ce
 const BASE_PAST_M = 2500;     // method: the base turn, this far past the threshold on the downwind
 const FINAL_Z_M = 450;        // method: the turn to final (the pilot's centreline intercept takes over)
 const ROLL_ELEV = 0.25, ROT_DEG = 10, ROT_DPS = 3;  // method: the takeoff (tools/flight/fdm_calibrate.mjs's technique)
+const PATTERN_KIAS = 85;      // method: the crosswind and downwind speed, flaps up (a pilot's choice inside the IM's limits)
+const ABEAM = [75, 10];       // method: abeam the threshold on the downwind, [KIAS, flaps °]
+const BASE = [70, 20];        // method: the base leg, [KIAS, flaps °]
+const PILOT_KCAS0 = 70;       // method: the test pilot's first speed, a placeholder (the line-up sets Vy before it flies)
+const TAXI_THR = 0.08;        // method: the throttle after the start and after the run-up (a fast idle for the taxi)
+const LEVEL_THR0 = 0.55;      // method: the power integrator's start at the level-off (fly()'s VS law takes over)
+// the circuit's speeds and flaps (KIAS, degrees): the script's technique, and the IM's approach speed with full flaps
+export function circuitOf(P) {
+  const [lo, hi] = P.v("spd.approach_flaps_full");
+  return { climb: [P.v("spd.vy_sl"), 0], pattern: [PATTERN_KIAS, 0], abeam: ABEAM.slice(), base: BASE.slice(), final: [(lo + hi) / 2, P.v("flaps.max_deg")] };
+}
 
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
@@ -72,7 +87,8 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
     state: { x_m: PARK.pos[0], z_m: PARK.pos[1], hdg_deg: PARK.hdg, onGround: true } });
   fdm.setChocks(true);
   const loop = createLoop({ P, sys, fdm, airdata: createAirdata(P), autopilot: createAutopilot(P) });
-  const pilot = createPilot({ kcas: 70 });
+  const pilot = createPilot({ kcas: PILOT_KCAS0 });
+  const CIRCUIT = circuitOf(P), kcasOf = ([kias, flaps]) => P.kcasFromKias(kias, flaps);
 
   // the taxi routes, from the world's taxiway centrelines (A2 north off the ramp, A east, A3 south to the hold-short line)
   const rampExit = [A2.points[0][0], A2.points[0][1] + 15];
@@ -205,7 +221,7 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
       if (tIn() > 10 && !out().eng.running) throw new Error("the engine did not start");
       if (S.mark.fire && out().eng.oilP >= P.v("oil.press_green")[0]) {
         S.samples.oil_s = r1(tIn() - S.mark.fire_t);
-        sys.set("eng.throttle", 0.08);
+        sys.set("eng.throttle", TAXI_THR);
         sys.set("elec.avn1", "ON"); sys.set("elec.avn2", "ON"); sys.set("lights.nav", "ON"); sys.set("lights.taxi", "ON");
         go("chocks");
       }
@@ -246,13 +262,13 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
       if (t < 22) return;
       // the trim wheel stays where the cold aircraft had it (its default): the IM's TAKEOFF mark is a band on the wheel,
       // not a number in our sources, and the test pilot holds the attitude with the elevator
-      sys.set("eng.throttle", 0.08);
+      sys.set("eng.throttle", TAXI_THR);
       go("lineup");
     },
     lineup() {
       if (once("go")) { sys.set("ctl.park", "OFF"); sys.set("lights.strobe", "ON"); sys.set("lights.land", "ON"); setPath(LINEUP); }
       const r = follow({ vmax: 6, vturn: 5, look: 8 });
-      if (r.done) { pilot.set({ kcas: P.kcasFromKias(P.v("spd.vy_sl"), 0), rwy: { thr: THR, hdg_deg: END27.hdg }, hdg_deg: undefined, flare_ft: 0 }); go("takeoff"); }
+      if (r.done) { pilot.set({ kcas: kcasOf(CIRCUIT.climb), rwy: { thr: THR, hdg_deg: END27.hdg }, hdg_deg: undefined, flare_ft: 0 }); go("takeoff"); }
     },
     // full power on the centreline, the nose up at the rotation speed, the test pilot's climb at Vy from the liftoff
     takeoff() {
@@ -279,7 +295,7 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
     crosswind() {
       const e = env();
       if (e.msl_ft < TPA - 60) fly("full");
-      else { if (once("lvl")) { pilot.set({ kcas: P.kcasFromKias(85, 0) }); S.thrI = 0.55; } fly(vsFor(1e9, e.gs_kt)); }
+      else { if (once("lvl")) { pilot.set({ kcas: kcasOf(CIRCUIT.pattern) }); S.thrI = LEVEL_THR0; } fly(vsFor(1e9, e.gs_kt)); }
       if (e.z_m >= DOWNWIND_Z_M - 250) { pilot.set({ hdg_deg: 90 }); go("downwind"); }
     },
     downwind() {
@@ -287,22 +303,22 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
       const xb = THR[0] + BASE_PAST_M;
       if (e.msl_ft < TPA - 60 && !S.mark.lvl) fly("full");
       else {
-        if (once("lvl")) { pilot.set({ kcas: P.kcasFromKias(85, 0) }); if (S.thrI < 0.3) S.thrI = 0.55; }
+        if (once("lvl")) { pilot.set({ kcas: kcasOf(CIRCUIT.pattern) }); if (S.thrI < 0.3) S.thrI = LEVEL_THR0; }
         if (e.x_m >= THR[0] && once("abeam")) {
-          sys.set("ctl.flaps_cmd", 10); pilot.set({ kcas: P.kcasFromKias(75, 10) });
+          sys.set("ctl.flaps_cmd", CIRCUIT.abeam[1]); pilot.set({ kcas: kcasOf(CIRCUIT.abeam) });
           S.samples.downwind = { msl_ft: r1(e.msl_ft), kias: r1(kias()), z_m: r1(e.z_m) };
         }
         const dist = (xb - e.x_m) + e.z_m + (xb - XAIM);
         fly(vsFor(dist, e.gs_kt));
       }
-      if (e.x_m >= xb - 200) { pilot.set({ hdg_deg: 0 }); sys.set("ctl.flaps_cmd", 20); pilot.set({ kcas: P.kcasFromKias(70, 20) }); go("base"); }
+      if (e.x_m >= xb - 200) { pilot.set({ hdg_deg: 0 }); sys.set("ctl.flaps_cmd", CIRCUIT.base[1]); pilot.set({ kcas: kcasOf(CIRCUIT.base) }); go("base"); }
     },
     base() {
       const e = env();
       fly(vsFor(e.z_m + (e.x_m - XAIM), e.gs_kt));
       if (e.z_m <= FINAL_Z_M) {
-        sys.set("ctl.flaps_cmd", 30);
-        pilot.set({ kcas: P.kcasFromKias(65, 30), rwy: { thr: THR, hdg_deg: END27.hdg }, flare_ft: 20, tau_s: 3 });
+        sys.set("ctl.flaps_cmd", CIRCUIT.final[1]);
+        pilot.set({ kcas: kcasOf(CIRCUIT.final), rwy: { thr: THR, hdg_deg: END27.hdg }, flare_ft: 20, tau_s: 3 });
         go("final");
       }
     },

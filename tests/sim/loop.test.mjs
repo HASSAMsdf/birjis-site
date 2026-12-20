@@ -20,7 +20,7 @@ import { createNav } from "../../sim/nav.js";
 import { createEngine } from "../../sim/engine.js";
 import { trim } from "../../sim/trim.js";
 import { air, FT, KT } from "../../sim/atmosphere.js";
-import { createColdFlight, flightData, endOf } from "./lib/cold_flight.mjs";
+import { createColdFlight, flightData, endOf, circuitOf } from "./lib/cold_flight.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const D = flightData();
@@ -236,6 +236,18 @@ function worker(mode) {
 }
 
 const PHASES = ["start", "chocks", "taxi_out", "runup", "lineup", "takeoff", "crosswind", "downwind", "base", "final", "rollout", "taxi_clear", "shutdown", "done"];
+
+test("the cold flight's numbers: the aircraft's from the values file, the circuit's technique named and inside the IM's flap limits (review F6)", () => {
+  const c = circuitOf(P), [lo, hi] = P.v("spd.approach_flaps_full");
+  assert.deepEqual(c.final, [(lo + hi) / 2, P.v("flaps.max_deg")], "final: the IM's full-flap approach speed");
+  assert.deepEqual(c.climb, [P.v("spd.vy_sl"), 0]);
+  assert.ok(c.abeam[0] <= P.v("spd.vfe_10") && c.abeam[1] === 10, `abeam ${c.abeam} under Vfe 10`);
+  assert.ok(c.base[0] <= P.v("spd.vfe_full") && c.base[1] > 10 && c.base[1] < P.v("flaps.max_deg"), `base ${c.base} under Vfe full`);
+  assert.ok(c.pattern[0] < P.v("spd.vno") && c.pattern[1] === 0, `pattern ${c.pattern}`);
+  // no speed or flap setting of the circuit written as a bare number in the script (only named constants and rows)
+  const code = fs.readFileSync(ROOT + "tests/sim/lib/cold_flight.mjs", "utf8");
+  assert.deepEqual(code.match(/kcasFromKias\(\s*\d|flaps_cmd",\s*[1-9]|createPilot\(\{\s*kcas:\s*\d|"eng\.throttle",\s*0\.\d/g) || [], []);
+});
 
 test("cold and dark to shutdown through the cockpit's controls: start, taxi, run-up, a circuit and a landing on 27, taxi clear, shutdown; deterministic and restorable", async (t) => {
   const t0 = performance.now();
