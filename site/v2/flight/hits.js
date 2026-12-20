@@ -187,6 +187,17 @@ export function targetLabel(t, byId, GROUPS = {}) {
   return t.whole ? g : `${g}: ${t.ids.map(nameOf).join("، ")}`;
 }
 
+// The elements an ad hoc ("near") target's sheet lists (pure, decision ق53): at most `cap` of its ids, nearest the point `at` first
+// (each element's distance = the nearest of its visible rects' centres; ties and ids with no rect keep their order). A tap at an
+// element's centre lists it first, so any element is two taps away. -> { shown, more } (more = how many were left out)
+export const NEAR_CAP = 8;
+export function nearestFirst(ids, rects, at = null, cap = NEAR_CAP) {
+  const d = new Map();
+  if (at) for (const r of rects || []) if (r.visible && ids.includes(r.id)) d.set(r.id, Math.min(d.get(r.id) ?? Infinity, Math.hypot(r.x + r.w / 2 - at.x, r.y + r.h / 2 - at.y)));
+  const shown = ids.map((id, i) => ({ id, i, d: d.get(id) ?? Infinity })).sort((p, q) => p.d - q.d || p.i - q.i).slice(0, cap).map((x) => x.id);
+  return { shown, more: ids.length - shown.length };
+}
+
 // ---------------------------------------------------------------- DOM part (browser only)
 const CSS = `:where(.fl-hits){position:absolute;inset:0;pointer-events:none;overflow:hidden}
 :where(.fl-hit){position:absolute;inset-inline-start:0;inset-block-start:0;margin:0;padding:0;border:0;border-radius:10px;background:transparent;color:transparent;pointer-events:auto;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction } from "../../site/v2/flight/ui.js";
+import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -385,4 +385,19 @@ test("power per unit: a radio's knobs follow the radio their tune box is on, a m
   assert.deepEqual(off("com_outer"), { ar: NO, latin: "PFD" });
   assert.equal(off("mfd_com_outer"), null, "the MFD's COM knobs still tune");
   setAvionics(null);
+});
+
+test("tiles (decision ق53): the keys and the two-way switches without a spring are tiles; their legend is the Latin one of the key", () => {
+  assert.equal(TILE_MIN, 4);
+  const T = ROWS.filter((c) => tileable(c)).map((c) => c.id);
+  for (const c of ROWS.filter((c) => c.art === "breaker")) assert.ok(T.includes(c.id), `${c.id}: a breaker is a tile`);
+  for (const id of ["aud_com1", "aud_com2_rx", "afcs_ap", "afcs_hdg_mode", "softkey_1", "mfd_softkey_12", "com_ff", "ptt", "cws"]) assert.ok(T.includes(id), `${id}: a key is a tile`);
+  // a spring position (START, TEST, the MET halves), more than two positions, a knob, a lever: their own section
+  for (const id of ["met_trim_a", "met_trim_b", "ignition", "stby_batt", "com_outer", "com_vol", "throttle", "yoke", "fuel_selector"]) assert.ok(!T.includes(id), `${id}: not a tile`);
+  const s = poweredAv("2023+");
+  assert.equal(tileLegend(C.cb_avn2_xpndr, s), C.cb_avn2_xpndr.label, "a breaker: its label");
+  assert.equal(tileLegend(C.aud_com2, s), "COM2", "a mic key: its radio");
+  const sk = tileLegend(C.softkey_11, s);
+  assert.equal(sk, softkeyLabel(11, s, "pfd"), "a softkey: its live label");
+  assert.ok(/^[\x20-\x7E⇄]+$/.test(tileLegend(C.afcs_ap, s)), `an AFCS key: a Latin legend (${tileLegend(C.afcs_ap, s)})`);
 });

@@ -193,6 +193,17 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   −2..2 by deflection every 120 ms; arrow keys one step); the hook `__flight.move(id, [dx, dy])` does the same.
 - A card says «لا كهرباء» exactly when its own unit is off (`needsPower` in ui.js, ق50), naming the unit (`PFD`, `COM2`, `XPDR`...).
 - The status toast sits above an open sheet and lets taps through.
+- Dense clusters (ق53): a sheet of `TILE_MIN` (4) elements or more, 3 of them keys or two-way switches without a spring position
+  (`tileable` in ui.js), shows those as tiles in one section `.fl-tiles-sec` (`data-id="tiles"`): a grid `.fl-tiles` of buttons
+  `.fl-tile[data-id=<element id>]` (legend `.fl-tile-l` in `<bdi>`, Arabic name `.fl-tile-n`, state `.fl-tile-s`; `aria-pressed` for
+  ON/OFF and a selected mic key, `data-lit`, `data-off` = no power, `data-out` = breaker pulled). A tap presses a key (held while held)
+  or flips a switch to its other position. Breakers sit under one `h3` per bus row (`cb_rows`), other tiles of a mixed sheet under
+  «أزرار ومفاتيح». The other elements keep their sections.
+- An ad hoc cluster (hits.js `near`) opens the controls of its `NEAR_CAP` (8) elements nearest the finger (`nearestFirst` in hits.js;
+  a wheel among them brings its keys), nearest first, titled
+  «العناصر تحت إصبعك»; a tap at an element's centre puts it first (two taps to any element). A bigger cluster's sheet says so in
+  `.fl-sheet-note` and has a zoom button `[data-zoom]` that frames those 8 (`rig.focus`) and closes the sheet. No chooser any more
+  for these (`choices` / `.fl-pick` stay for the quiz mode).
 
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), move(id, [dx, dy]), state(), camera(name),

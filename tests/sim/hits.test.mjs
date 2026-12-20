@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET } from "../../site/v2/flight/hits.js";
+import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET, nearestFirst, NEAR_CAP } from "../../site/v2/flight/hits.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const CONTROLS = JSON.parse(fs.readFileSync(ROOT + "data/cockpit-controls.json", "utf8"));
@@ -333,4 +333,35 @@ test("the planner stays fast on the whole file (well under a frame budget)", () 
   for (let i = 0; i < 10; i++) planTargets(rects, CONTROLS, 44, view);
   const ms = (performance.now() - t0) / 10;
   assert.ok(ms < 50, `${ms.toFixed(1)} ms per plan`);
+});
+
+// decision ق53: an ad hoc cluster's sheet lists the elements nearest the finger, at most NEAR_CAP of them
+test("nearestFirst: at most NEAR_CAP, nearest the point first, ties and elements with no rect in their order", () => {
+  assert.equal(NEAR_CAP, 8);
+  const ids = ["a", "b", "c", "d"], R = [
+    { id: "a", x: 0, y: 0, w: 10, h: 10, visible: true }, { id: "b", x: 100, y: 0, w: 10, h: 10, visible: true },
+    { id: "c", x: 50, y: 0, w: 10, h: 10, visible: true }, { id: "c", x: 300, y: 0, w: 10, h: 10, visible: true },
+    { id: "a", x: 104, y: 0, w: 2, h: 2, visible: false },   // a hidden copy does not count
+  ];
+  assert.deepEqual(nearestFirst(ids, R, { x: 105, y: 5 }), { shown: ["b", "c", "a", "d"], more: 0 });
+  assert.deepEqual(nearestFirst(ids, R, { x: 105, y: 5 }, 2), { shown: ["b", "c"], more: 2 });
+  assert.deepEqual(nearestFirst(ids, R, null, 3), { shown: ["a", "b", "c"], more: 1 }, "no point (a key, not a tap): the order of the target");
+});
+
+test("real panel: a tap at the centre of any element of an ad hoc cluster lists it in that cluster's sheet (two taps to any element)", () => {
+  let big = 0;
+  for (const variant of ["2017-2022", "2023+"]) {
+    for (const s of [0.25, 0.4, 0.6]) {   // the scales the plan test above checks
+      const rects = panel(s, variant), view = { w: 1600 * s, h: 900 * s };
+      const plan = planTargets(rects, CONTROLS, 44, view);
+      for (const r of rects) {
+        const p = centreOf(r), t = topAt(plan, p);
+        if (!t || t.group !== "near") continue;
+        big = Math.max(big, t.ids.length);
+        const { shown } = nearestFirst(t.ids, rects, p);
+        assert.ok(shown.length <= NEAR_CAP && shown.includes(r.id), `${variant} ${s}: a tap at ${r.id}'s centre opens ${shown} (of ${t.ids.length})`);
+      }
+    }
+  }
+  assert.ok(big > NEAR_CAP, `some cluster is bigger than the cap here (${big}), so the cap is exercised`);
 });

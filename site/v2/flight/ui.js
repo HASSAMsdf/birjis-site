@@ -18,7 +18,9 @@
 // sheet(ids, handlers): a bottom sheet with the right big control per element (see sheetKind). handlers = { sys, set(id, v),
 //   press(id), release(id), turn(id, n), move(id, [dx, dy]), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to
 //   handlers.set/press/release/turn/move when given, else straight to handlers.sys (sys.set/press/release/turn/move): a plain
-//   input, never a decoration. A knob with positions.push has a push button saying what the push does (pushInfo: SYNC, CRSR,
+//   input, never a decoration. A sheet of TILE_MIN elements or more shows its keys and two-way switches as tiles (.fl-tile, one
+//   big button per element, breakers by bus); with handlers.zoom a «كبّر المنطقة» button in its head closes it and calls zoom(),
+//   and handlers.note is a line under the title. A knob with positions.push has a push button saying what the push does (pushInfo: SYNC, CRSR,
 //   PAN, ID, SQ, the tune box, MENU), held while pressed and pressed-looking while what it switches is on; a map joystick
 //   (positions.stick) has its range − / +, its PAN push and a 2-D pad that moves the map pointer (sys.move) while PAN is on.
 //   With pick(id) the sheet is a chooser (the quiz's group target): one big button per element, that calls pick(id) and closes.
@@ -32,6 +34,8 @@
 //   navigator.vibrate?.(10).
 // The pure helpers (esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, ...) need no DOM, so
 // tests/sim/ui.test.mjs runs them in Node.
+
+import { LABELS } from "./layout.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -123,6 +127,17 @@ export function sheetKind(c) {
 }
 // the positions that spring back when let go (momentary_to: START -> BOTH, TEST -> OFF, RESET -> ARM)
 export const springs = (c) => Object.keys((c && c.momentary_to) || {});
+// a sheet of TILE_MIN elements or more shows its keys and two-way switches as tiles (one big button per element, in a grid: a
+// breaker, an audio or AFCS key, a softkey), so a dense cluster's sheet stays short (decision ق53); the rest keep their sections
+export const TILE_MIN = 4;
+export const tileable = (c) => { const k = sheetKind(c); return k === "press" || (k === "positions" && Array.isArray(c.positions) && c.positions.length === 2 && !springs(c).length); };
+// the Latin legend of a tile: a softkey's live label, a mic key's radio, a breaker's label, the legend painted on the key
+export function tileLegend(c, sys) {
+  const n = softkeyNumber(c);
+  if (n) { const scr = softkeyScreen(c); return softkeyLabel(n, sys, scr) || (scr === "mfd" ? `MFD ${n}` : String(n)); }
+  if (c.value !== undefined) return String(c.value);
+  return c.label || (LABELS[c.id] && LABELS[c.id][0]) || c.name_en || "";
+}
 export const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
 // a map joystick (RANGE knob of either bezel): an encoder (turn = map range) with a push (PAN on/off) and a pan move (sys.move)
 export const isStick = (c) => !!(c && c.positions && !Array.isArray(c.positions) && c.positions.stick);
@@ -423,6 +438,21 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-step){flex:none;min-inline-size:56px;min-block-size:56px;border:1px solid var(--line,#27272A);border-radius:12px;background:var(--panel,#111114);color:var(--ink,#FAFAFA);font:inherit;font-size:24px;line-height:1;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :where(.fl-range){flex:1;min-inline-size:0;block-size:44px;margin:0;accent-color:var(--accent,#FFB23E)}
 :where(.fl-out){flex:1;text-align:center}
+:where(.fl-zoom){min-block-size:44px;padding-inline:14px;border-radius:12px;border:1px solid var(--line,#27272A);background:var(--bg2,#0E0E11);color:var(--ink,#FAFAFA);font:inherit;cursor:pointer;margin-inline-start:auto}
+:where(.fl-sheet-note){margin-block:0 6px}
+:where(.fl-tiles){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-block-end:4px}
+:where(.fl-tiles-t){font-size:15px;margin-block:10px 6px}
+:where(.fl-tile){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-block-size:64px;padding:8px 6px;border-radius:12px;border:1px solid var(--line,#27272A);background:var(--bg2,#0E0E11);color:var(--ink,#FAFAFA);font:inherit;text-align:center;cursor:pointer;touch-action:manipulation}
+:where(.fl-tile-l){font-weight:600;font-size:15px;line-height:1.2}
+:where(.fl-tile-n){font-size:12px;line-height:1.3;color:var(--muted,#A1A1AA);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:where(.fl-tile-s){font-size:12px;color:var(--muted,#A1A1AA)}
+:where(.fl-tile[aria-pressed="true"]){border-color:var(--accent,#FFB23E);box-shadow:inset 0 0 0 1px var(--accent,#FFB23E)}
+:where(.fl-tile[data-lit]) .fl-tile-l{color:var(--accent,#FFB23E)}
+:where(.fl-tile[data-out]){border-color:#e5484d;background:#2a1214}
+:where(.fl-tile[data-out]) .fl-tile-s{color:#ff9a9e}
+:where(.fl-tile[data-off]){opacity:.6}
+:where(.fl-tile[data-down]){background:var(--panel,#27272A)}
+:where(.fl-tile:focus-visible){outline:2px solid var(--accent,#FFB23E);outline-offset:2px}
 :where(.fl-push){margin-block-start:8px;min-inline-size:min(100%,240px);text-align:center}
 :where(.fl-push) small{color:inherit;opacity:.8}
 :where(.fl-joy){margin-block-start:10px}
@@ -488,6 +518,7 @@ export function createUI(opts = {}) {
   const ROWS = controlsList(opts.controls), byId = new Map(ROWS.map((c) => [c.id, c])), GROUPS = groupsOf(opts.controls);
   const HS = Object.fromEntries(hotspotList(opts.hotspots).map((h) => [h.id, h]));
   const FACTS = opts.facts || {}, VALS = opts.values || null;
+  const CB_ROWS = (opts.controls && !Array.isArray(opts.controls) && Array.isArray(opts.controls.cb_rows)) ? opts.controls.cb_rows : [];
   if (opts.avionics) setAvionics(opts.avionics);
   const root = opts.root || document.body;
   ensureCss();
@@ -605,6 +636,55 @@ export function createUI(opts = {}) {
       if (t !== hintSig) { hintSig = t; hint.textContent = t; }
     });
     sec.append(pad, hint);
+  }
+  // the tiles of a sheet: one section holding a grid per breaker bus (its label from cb_rows) or one grid for the rest. A key tile
+  // holds while pressed (press / release); a two-way switch tile goes to its other position. Each tile shows its live state.
+  function tilesSection(cs, act, sysOf) {
+    const sec = mk("section", "fl-sec fl-tiles-sec");
+    sec.dataset.id = "tiles";
+    const ends = [], refreshers = [];
+    // breakers under their bus row (as on the panel); in a sheet that mixes them with other keys, those under «أزرار ومفاتيح»
+    const byBus = [...new Set(cs.map((c) => c.bus || null))], heads = byBus.some(Boolean);
+    for (const bus of byBus) {
+      const row = bus ? CB_ROWS.find((r) => r.bus === bus) : null;
+      if (heads) { const h = mk("h3", "fl-sec-t fl-tiles-t"); h.innerHTML = !bus ? "أزرار ومفاتيح" : row ? `${esc(row.label_ar)} <span aria-hidden="true">·</span> <bdi dir="ltr">${esc(row.label)}</bdi>` : `<bdi dir="ltr">${esc(bus)}</bdi>`; sec.append(h); }
+      const grid = mk("div", "fl-tiles", { role: "group", "aria-label": row ? row.label_ar : "أزرار ومفاتيح" });
+      for (const c of cs.filter((x) => (x.bus || null) === bus)) {
+        const id = c.id, kind = sheetKind(c), b = mk("button", "fl-tile", { type: "button" });
+        b.dataset.id = id;
+        b.innerHTML = `<bdi dir="ltr" class="fl-tile-l"></bdi><span class="fl-tile-n"></span><small class="fl-tile-s"></small>`;
+        const lEl = b.querySelector(".fl-tile-l"), nEl = b.querySelector(".fl-tile-n"), sEl = b.querySelector(".fl-tile-s");
+        nEl.textContent = bus ? String(c.name_ar || "").replace(/\s*\([^)]*\)\s*$/, "") : c.name_ar;   // the bus is in the heading
+        const cur = () => { const s = sysOf(); return s && s.sw && c.state_key ? s.sw[c.state_key] : c.default; };
+        if (kind === "press") ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
+        else b.addEventListener("click", () => { const v = cur(), next = c.positions.find((p) => p !== v) ?? c.positions[0]; act.set(id, next, true); });
+        let sig = "";
+        refreshers.push(() => {
+          const sys = sysOf(), out = (sys && sys.out) || {}, v = cur();
+          const legend = tileLegend(c, sys), need = out.pwr ? needsPower(c, out) : null, off = !!(need && !need.on);
+          let st = "", on = null, lit = false;
+          if (kind === "positions") { st = String(v); on = c.positions.includes("ON") ? v === "ON" : null; }
+          else if (c.value !== undefined) { on = v === c.value; st = on ? "مختار" : ""; }
+          else { lit = !!(out.lamps && out.lamps[id]); st = lit ? "مضاء" : ""; }
+          if (off) st = st ? `${st} · لا كهرباء` : "لا كهرباء";
+          const k = [legend, st, on, lit, off, String(v)].join("|");
+          if (k === sig) return;
+          sig = k;
+          lEl.textContent = legend || "";
+          sEl.textContent = st;
+          if (on === null) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", String(on));
+          if (lit) b.dataset.lit = ""; else delete b.dataset.lit;
+          if (off) b.dataset.off = ""; else delete b.dataset.off;
+          if (kind === "positions" && c.positions.includes("OUT") && v === "OUT") b.dataset.out = ""; else delete b.dataset.out;
+          b.setAttribute("aria-label", `${c.name_ar}${legend ? ` ${legend}` : ""}${kind === "positions" ? `: ${posWord(c, v) || v}` : st ? `: ${st}` : ""}`);
+        });
+        grid.append(b);
+      }
+      sec.append(grid);
+    }
+    const refresh = () => { for (const f of refreshers) try { f(); } catch {} };
+    refresh();
+    return { el: sec, refresh, cleanup() { for (const f of ends) try { f(); } catch {} } };
   }
   // the manual electric trim as one switch (decision ق52): its two halves are two elements (ap.met_l / ap.met_r) and the trim moves
   // only while both are pushed the same way (CRG p117), so a sheet holding both gets one control first: «nose down» / «nose up» hold
@@ -790,12 +870,25 @@ export function createUI(opts = {}) {
     };
     const g = list[0].group, same = list.every((c) => c.group && c.group === g);
     const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");
-    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2><button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>`;
+    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2>${typeof handlers.zoom === "function" ? `<button type="button" class="fl-zoom" data-zoom>${esc(handlers.zoomLabel || "كبّر المنطقة")}</button>` : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${esc(handlers.note)}</p>` : ""}`;
     const pick = typeof handlers.pick === "function" ? handlers.pick : null;
     const choices = pick && Array.isArray(handlers.choices) ? handlers.choices.filter((ch) => ch && ch.key != null && ch.name_ar) : [];
-    const sections = (choices.length ? choices.map((ch) => ({ id: String(ch.key), name_ar: ch.name_ar, name_en: ch.name_en || "" })) : list).map((c) => section(c, act, pick, sysOf));
-    const metA = !choices.length && list.find((c) => c.state_key === "ap.met_l"), metB = !choices.length && list.find((c) => c.state_key === "ap.met_r");
-    if (metA && metB) sections.splice(Math.min(list.indexOf(metA), list.indexOf(metB)), 0, metSection(metA, metB, act, sysOf));
+    let sections;
+    if (choices.length || pick) sections = (choices.length ? choices.map((ch) => ({ id: String(ch.key), name_ar: ch.name_ar, name_en: ch.name_en || "" })) : list).map((c) => section(c, act, pick, sysOf));
+    else {
+      // tiles for the keys and two-way switches of a dense sheet (in the place of the first of them), the combined MET control
+      // before the first trim half, a section for everything else
+      const tiles = list.length >= TILE_MIN ? list.filter(tileable) : [];
+      const useTiles = tiles.length >= 3;
+      const metA = list.find((c) => c.state_key === "ap.met_l"), metB = list.find((c) => c.state_key === "ap.met_r");
+      sections = [];
+      let tilesDone = false;
+      for (const c of list) {
+        if (metA && metB && (c === metA || c === metB) && !sections.some((x) => x.el.dataset.id === "met")) sections.push(metSection(metA, metB, act, sysOf));
+        if (useTiles && tiles.includes(c)) { if (!tilesDone) { tilesDone = true; sections.push(tilesSection(tiles, act, sysOf)); } continue; }
+        sections.push(section(c, act, null, sysOf));
+      }
+    }
     for (const s of sections) sheetEl.append(s.el);
     sheetEl.hidden = false;
     sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
@@ -821,7 +914,10 @@ export function createUI(opts = {}) {
     if (!keepFocus && s.opener && s.opener.isConnected && typeof s.opener.focus === "function") try { s.opener.focus({ preventScroll: true }); } catch {}
     try { s.handlers.onClose?.(); } catch {}
   }
-  sheetEl.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+  sheetEl.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) closeSheet();
+    else if (e.target.closest("[data-zoom]") && S && typeof S.handlers.zoom === "function") { const z = S.handlers.zoom; feedback(); closeSheet(true); z(); }
+  });
   const onKey = (e) => {
     if (e.key !== "Escape") return;
     if (S) { e.preventDefault(); closeSheet(); }
