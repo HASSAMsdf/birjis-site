@@ -1511,9 +1511,15 @@ Where this differs from «F10: calibration» above, this wins.
   is the curve's largest), on four targets in the air: the best-glide speed and ratio, the climb at 74 KIAS and the cruise
   rows' mean. `ctRise(k, Jz)` (exported) must be 0 (Ct never rises on [0, Jz]) or the stage throws. The takeoff acceleration
   to 51 KIAS is measured, not fitted. The later stages run on the rounded values that are written.
-- **Stage 4 (R2).** `gear.mu_brake` = the smallest 4-digit value in [0.05, 1] at which the landings stop without a crash,
-  their mean roll is not longer than the IM's and the differential-brake turn reaches `gear.steer_brake_max_deg` − 0.5°
-  (one bisection; `--check` keeps the file's value when it meets this and one unit of its last digit below does not).
+- **Stage 4 (R2, R1).** `gear.mu_brake` = the smallest 4-digit value in [0.05, 1] at which the short-field landings with
+  the IM's technique stop without a crash and without a tail strike at the forward, middle (`lab().MID`: 2550 lb halfway
+  between the CG limits) and aft CG at 0..40 °C (R1), the forward-CG rolls are on mean not longer than the IM's and the
+  differential-brake turn reaches `gear.steer_brake_max_deg` − 0.5° (one bisection; `--check` keeps the file's value when
+  it meets this and one unit of its last digit below does not). Now 0.4283: the CG-range landings bind (one digit lower
+  the aft-CG landing at 40 °C touches its tail), so the roll is 14 % short of the IM's (row 14 is a MISS) and the total
+  27 % short. Still crashing (TODO-VERIFY, to fix before F13): a landing from 300 ft (touchdown about 57 KIAS) at the
+  middle and aft CG, and the yoke full back at the touchdown at every CG; a 4 s pull is safe. The cause is the lift gap
+  of ق100 with `gear.hard_crash_n` (3000 N, a game value).
 - **Constants (R7).** The tool takes `NM`, `FT`, `isaTempC` from `sim/atmosphere.js`; a test fails if it or its test file
   writes 6076, 0.0065, 0.514444, 1.225, 1852 or 0.3048.
 - **Reproducible (R6).** Stages 1, 2+3 and 5 stop only when the next step would move every unknown by less than `SETTLE`
@@ -1524,4 +1530,5 @@ Where this differs from «F10: calibration» above, this wins.
   perturbed start (about 7 s).
 - **Values now:** cd0 0.02012, e 0.7381, `eng.prop_ct` [0.1105, 0, −0.16704, 0.05654]: static thrust 2806 N at 2319 RPM, full
   throttle 2621 / 2414 / 2295 / 2041 N at 20 / 40 / 51 / 74 kt (replaces «about 1850 N … grows a little» above);
-  `fdm.trim_elev_deg` [7.701, 12.44] (the trim wheel spans [−7.701°, +12.44°]).
+  `fdm.trim_elev_deg` [7.701, 12.44] (the trim wheel spans [−7.701°, +12.44°]); `gear.mu_brake` 0.4283 (replaces 0.3387
+  above).

@@ -84,12 +84,14 @@ export function lab(json, over = {}) {
   }
   const FWD = loadingFor(P.v("weight.max_takeoff"), P.v("cg.fwd_2550_in"), "f", "r");   // 2550 lb, forward limit
   const AFT = loadingFor(2400, P.v("cg.aft_in") - 0.3, "r", "b");                          // near the aft limit
+  // 2550 lb halfway between the forward and aft limits (stage 4's landings through the CG range, review R1)
+  const MID = loadingFor(P.v("weight.max_takeoff"), 0.5 * (P.v("cg.fwd_2550_in") + P.v("cg.aft_in")), "r", "b");
   const f = createFdm(P, { af: AF, ground: DEEP });
   // the tail-strike pitch: the tail point on the ground with the main wheels' contact (static struts, level ground)
   const tail = AF.contacts.find((c) => c.id === "tail"), main = AF.contacts.find((c) => c.id === "main_l");
   // (pos_s: x forward, z down from the datum; the main wheel's contact is its radius below its centre)
   const tailStrike_deg = Math.atan2(-tail.pos_s[2] - (-main.pos_s[2] - main.radius), main.pos_s[0] - tail.pos_s[0]) / DEG;
-  return { json: j, P, AF, E, FWD, AFT, f, loadingFor, tailStrike_deg };
+  return { json: j, P, AF, E, FWD, MID, AFT, f, loadingFor, tailStrike_deg };
 }
 
 const fdmAt = (L, isa_dev_c = 0, ground = DEEP) => createFdm(L.P, { af: L.AF, ground, wx: { isa_dev_c } });
@@ -495,19 +497,25 @@ export function diffBrakeDeg(L) {
 const ceilSig = (x) => { const u = unitSig(x); return +(Math.ceil(x / u - 1e-9) * u).toPrecision(SIG); };
 const unitSig = (x) => (x === 0 ? 0 : 10 ** (Math.floor(Math.log10(Math.abs(x))) - SIG + 1));
 /**
- * gear.mu_brake: the smallest value at which the short-field landings (2550 lb, forward CG, 0..40 °C) all stop without a
- * crash, their mean roll is not longer than the IM's and the differential-brake turn reaches gear.steer_brake_max_deg
- * (plan row 20, ق101). Each of these only gets truer as the friction grows, so it is one bisection inside [MU_LO, MU_HI]
+ * gear.mu_brake: the smallest value at which the short-field landings with the IM's technique stop without a crash and
+ * without touching the tail at the forward, middle and aft CG (0..40 °C; review R1: below about 0.43 the full-back yoke
+ * rotates the middle- and aft-CG landings onto the tail, a structural crash), the forward-CG rolls (2550 lb) are on mean
+ * not longer than the IM's and the differential-brake turn reaches gear.steer_brake_max_deg (plan row 20, ق101). Each of these only gets truer as the friction grows, so it is one bisection inside [MU_LO, MU_HI]
  * (review R2: the roll is one-dimensional, and a crashed landing is never read as a roll), rounded up so the written
  * value still meets it. --check keeps the file's value when it meets the test and one unit of its last digit below does not.
  */
 export function stage4(json, cur, log) {
   const need = lab(json, cur).P.v("gear.steer_brake_max_deg") - 0.5, T = targets(lab(json, cur).P);
+  const fail = (r) => (r.crashed ? `crash (${r.crashed.cause})` : !r.ok ? "no stop" : r.tail_touched ? "tail strike" : null);
   const why = (mu) => {
     const L = lab(json, { ...cur, "gear.mu_brake": mu });
+    // the aft and middle CG first: below the bound they are the ones that fail (review R1)
+    for (const [name, load] of [["aft", L.AFT], ["middle", L.MID]]) {
+      for (const t of TEMPS) { const r = fail(landing(L, t, { load })); if (r) return `${name}-CG landing at ${t} °C: ${r}`; }
+    }
     const runs = TEMPS.map((t) => landing(L, t));
-    const bad = runs.findIndex((r) => !r.ok);
-    if (bad >= 0) return `${TEMPS[bad]} °C landing: ${runs[bad].crashed ? `crash (${runs[bad].crashed.cause})` : "no stop"}`;
+    const bad = runs.findIndex((r) => fail(r));
+    if (bad >= 0) return `${TEMPS[bad]} °C landing: ${fail(runs[bad])}`;
     const err = runs.reduce((s, r, i) => s + r.roll_ft / T.ldg[i][1] - 1, 0) / runs.length;
     if (err > 0) return `the roll ${(100 * err).toFixed(2)} % longer than the IM's`;
     const deg = diffBrakeDeg(L);
