@@ -1586,7 +1586,11 @@ Pure; imports `FT` from `./atmosphere.js` only. `std` = `world.standards`, its `
   `threshold`, `designator`, `centerline`, `aiming`, `tdz`, `edge`; taxiway `taxi_cl`, `taxi_lead`, `hold`. `ref` = the
   runway end id ("27"), the runway id ("09/27") for whole-runway marks, or the taxiway id.
 - `runwayLayout(rwy, std)`: the same in feet along each end (stations, stripe offsets, the centerline pattern
-  `{ k, m, f, stripes }`, the designator text and box), for tests and charts.
+  `{ k, m, f, f_gap, fit, stripes }`, the designator text and box), for tests and charts. `fit` = "uniform" (the
+  §2.4.5 rule, all three airports) | "short_gaps" | "centred" | "none": the fallbacks of a short runway (review L1, ق109):
+  stripes at 80 ft with the gaps shortened to as little as 40 ft (200–213 and 320–347 ft of centerline), one 120 ft
+  stripe in the middle (120–200 ft), no stripe under 80 ft. A runway whose two ends' markings leave no room for a
+  centerline throws ("too short"): visual/visual under 240 ft, a threshold-marked end on either side adds 190 ft.
 - Helpers: `thresholdStripes(wid_ft, M)`, `centerlinePattern(from_ft, to_ft, M)`, `designatorText(id)` (throws for letters
   and a lone "1"), `stdValues(block)`, `rectCorners(rect, inset_m)`.
 - XSDR as built: 12 threshold stripes, 11 designator strokes ("9", "27"), 23 centerline stripes 3 ft wide (10 full from

@@ -29,6 +29,8 @@
 //   and gaps of the standard length from each end; the section at the middle has m stripes and m + 1 gaps shortened
 //   uniformly by one factor f (stripes ≥ centerline_min_stripe_ft, gaps ≥ centerline_min_gap_ft), §2.4.5 item 3: the
 //   most full stripes from the ends, then the fewest middle stripes. Width by the highest category of the two ends.
+//   Short runways where that rule fits nothing take the fallbacks of centerlinePattern (shorter gaps, one centred stripe,
+//   none under 80 ft); a runway whose two ends' markings leave no room throws ("too short").
 // - Aiming point: aiming_start_ft from the threshold, aiming_len_ft (aiming_len_short_ft on runways under
 //   aiming_long_rwy_ft), bar width and inner spacing by the runway width (aiming_wid_ft, aiming_inner_ft, proportional
 //   between the rows).
@@ -131,11 +133,19 @@ export function designatorText(id) {
 // the centerline stripes between two stations (ft): k full stripes and k − 1 full gaps from each end, then a middle
 // section of m stripes and m + 1 gaps shortened by f (§2.4.5 item 3). Most k first, then fewest m. Every length of
 // 560 ft or more has one with k ≥ 1 (the middle sections of m ≥ 2 cover every length from 320 ft up).
+// Shorter lines (review L1) take, in this order: the same rule with no full stripes (fit "uniform", k = 0); the stripes at
+// the uniform rule's shortest and the gaps shortened further, to centerline_min_gap_ft ("short_gaps": with today's
+// numbers 200–213 and 320–347 ft); one full stripe in the middle, the spare length shared by the two gaps beside the
+// designators ("centred": 120–200 ft); no stripe under the shortest stripe ("none": under 80 ft). A negative length (the
+// two ends' markings meet) throws. → { k, m, f (the stripe factor), f_gap (the gap factor), fit, stripes: [[from, to]] }
 export function centerlinePattern(from_ft, to_ft, M) {
   const S = M.centerline_stripe_ft, G = M.centerline_gap_ft;
   const fMin = Math.max(M.centerline_min_stripe_ft / S, M.centerline_min_gap_ft / G);
   const fGapOnly = M.centerline_min_gap_ft / G;
   const avail = to_ft - from_ft;
+  if (!Number.isFinite(avail) || avail < -EPS) {
+    throw new Error(`markings: no room for a centerline (${Number.isFinite(avail) ? avail.toFixed(1) : avail} ft): the runway is too short for the markings of its ends`);
+  }
   for (let k = Math.floor((avail + G) / (2 * (S + G))) + 1; k >= 1; k--) {
     const C = avail - 2 * (k * S + (k - 1) * G);
     if (C < -EPS) continue;
@@ -153,7 +163,7 @@ export function centerlinePattern(from_ft, to_ft, M) {
       const tail = [];
       for (let i = 0; i < k; i++) { tail.push([e - S, e]); e -= S + G; }
       st.push(...tail.reverse());
-      return { k, m, f, stripes: st };
+      return { k, m, f, f_gap: f, fit: "uniform", stripes: st };
     }
   }
   // a short runway (under about 560 ft of centerline): no full stripe fits beside the middle section, so the whole line is
@@ -164,9 +174,28 @@ export function centerlinePattern(from_ft, to_ft, M) {
     if (f < fMin - EPS) break;
     const st = [];
     for (let i = 0, s = from_ft; i < m; i++, s += (S + G) * f) st.push([s, s + S * f]);
-    return { k: 0, m, f, stripes: st };
+    return { k: 0, m, f, f_gap: f, fit: "uniform", stripes: st };
   }
-  throw new Error(`markings: no centerline pattern fits ${avail.toFixed(1)} ft`);
+  // still none: §2.4.5 item 3 asks the shortened stripes ≥ centerline_min_stripe_ft and gaps ≥ centerline_min_gap_ft;
+  // one factor for both (above) is our stricter reading. Here the stripes stay at the uniform rule's shortest and the gaps
+  // shorten further: the pattern nearest the uniform one (still one stripe length and one gap length)
+  const sLo = S * fMin;
+  for (let m = 2; m <= 8; m++) {
+    const g = (avail - m * sLo) / (m - 1);
+    if (g > G * fMin + EPS) continue;
+    if (g < M.centerline_min_gap_ft - EPS) break;
+    const st = [];
+    for (let i = 0, s = from_ft; i < m; i++, s += sLo + g) st.push([s, s + sLo]);
+    return { k: 0, m, f: fMin, f_gap: g / G, fit: "short_gaps", stripes: st };
+  }
+  // longer than one full stripe, shorter than two of the shortest with the shortest gap: one full stripe in the middle;
+  // the spare length goes half to each gap beside a designator (each grows by less than (sLo + min gap) / 2)
+  if (avail >= S - EPS) {
+    const s0 = from_ft + (avail - S) / 2;
+    return { k: 0, m: 1, f: 1, f_gap: 1, fit: "centred", stripes: [[s0, s0 + S]] };
+  }
+  // shorter than the shortest stripe: no centerline stripe fits (the uniform rule covers sLo … S)
+  return { k: 0, m: 0, f: 0, f_gap: 0, fit: "none", stripes: [] };
 }
 
 function runwayGeom(rwy) {

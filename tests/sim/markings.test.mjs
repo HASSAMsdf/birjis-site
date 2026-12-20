@@ -224,6 +224,56 @@ test("centerline: 120 ft stripes and 80 ft gaps from each end, the middle shorte
   assert.equal(centerlinePattern(310, 690, M).k, 0, "a 1,000 ft runway: one shortened section");
 });
 
+// (review L1) the uniform middle section does not fit every short length; the pattern must still exist from the shortest
+// runway that has room for the two ends' markings, within the circular's limits (stripes 80–120 ft, gaps 40–80 ft)
+test("centerline on short runways: a pattern for every length from 0 ft of centerline (stripes 80–120 ft, gaps 40–80 ft); too short throws", () => {
+  const sLo = 120 * (2 / 3);   // the shortest stripe of the uniform rule (= centerline_min_stripe_ft here)
+  let n = 0;
+  const seen = new Set();
+  for (let A = 0; A <= 1200; A += 0.25) {
+    const p = centerlinePattern(0, A, M), st = p.stripes;
+    seen.add(p.fit);
+    n++;
+    if (A < 80) { assert.equal(st.length, 0, `${A}: shorter than the shortest stripe: none`); assert.equal(p.fit, "none"); continue; }
+    assert.ok(st.length >= 1, `${A}: at least one stripe`);
+    // the uniform rule as before wherever it fits (the gaps the review found are 120–213.3 and 320–346.7 ft)
+    const gap = (A > 120 + 1e-9 && A < 213 + 1 / 3 - 1e-9) || (A > 320 + 1e-9 && A < 346 + 2 / 3 - 1e-9);
+    assert.equal(p.fit !== "uniform", gap, `${A}: fit ${p.fit}`);
+    for (let i = 0; i < st.length; i++) {
+      const l = st[i][1] - st[i][0];
+      assert.ok(l >= 80 - 1e-9 && l <= 120 + 1e-9, `${A}: stripe ${i} ${l}`);
+      if (i) { const g = st[i][0] - st[i - 1][1]; assert.ok(g >= 40 - 1e-9 && g <= 80 + 1e-9, `${A}: gap ${i} ${g}`); }
+    }
+    // inside the two starts, symmetric, and no more than half a stripe and a gap of spare at each end
+    near(st[0][0] - 0, A - st.at(-1)[1], 1e-6, `${A}: symmetric`);
+    assert.ok(st[0][0] >= -1e-9 && st[0][0] <= (sLo + 40) / 2 + 1e-9, `${A}: spare ${st[0][0]}`);
+    // the middle section is uniform: its stripes one length, its gaps one length
+    const mid = st.slice(p.k, st.length - p.k);
+    for (const s of mid) near(s[1] - s[0], mid[0][1] - mid[0][0], 1e-6, `${A}: uniform stripes`);
+  }
+  assert.deepEqual([...seen].sort(), ["centred", "none", "short_gaps", "uniform"]);
+  assert.ok(n > 4000);
+  assert.deepEqual(centerlinePattern(0, 330, M).stripes.map(([a, b]) => b - a), [80, 80, 80], "330 ft: three 80 ft stripes, 45 ft gaps");
+  near(centerlinePattern(0, 330, M).stripes[1][0], 125, 1e-9, "330 ft: 45 ft gaps");
+  assert.deepEqual(centerlinePattern(0, 150, M).stripes, [[15, 135]], "150 ft: one full stripe in the middle");
+  assert.throws(() => centerlinePattern(0, -0.5, M), /too short/);
+  // whole runways, every category pair, from the shortest with room for both ends' markings: the reviewer's 575 ft
+  // visual/visual and 950 ft non-precision/non-precision runways among them
+  const cats = ["visual", "nonprecision", "precision"];
+  const start = { visual: 120, nonprecision: 310, precision: 310 };
+  for (const c0 of cats) for (const c1 of cats) {
+    const Lmin = start[c0] + start[c1];
+    assert.throws(() => runwayLayout(synth(Lmin - 1, 60, [c0, c1]), STD), /too short/, `${c0}/${c1} ${Lmin - 1} ft`);
+    for (let L = Lmin; L <= 3000; L += L < 1400 ? 1 : 7) {
+      const lay = runwayLayout(synth(L, 60, [c0, c1]), STD), st = lay.centerline.stripes;
+      const marks = runwayMarkings(synth(L, 60, [c0, c1]), STD);
+      assert.equal(marks.filter((r) => r.kind === "centerline").length, st.length, `${c0}/${c1} ${L}`);
+      if (st.length) assert.ok(st[0][0] >= lay.ends[0].cl_from_ft - 1e-9 && st.at(-1)[1] <= L - lay.ends[1].cl_from_ft + 1e-6, `${c0}/${c1} ${L}`);
+    }
+  }
+  for (const [L, c] of [[575, "visual"], [950, "nonprecision"]]) assert.ok(runwayLayout(synth(L, 60, [c, c]), STD).centerline.stripes.length >= 2, `${L} ft ${c}`);
+});
+
 test("aiming point: 1,020 ft from the threshold, 150 ft long, width and spacing by the runway width; only where Table 2-1 wants it", () => {
   for (const id of ["09", "27"]) {
     const ai = kinds(ALL.XSDR.rwy, "aiming").filter((r) => r.ref === id).map((r) => inEnd(r, endOf(RW, id)));
