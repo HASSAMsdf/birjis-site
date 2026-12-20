@@ -143,6 +143,23 @@ test("the empty aircraft: lumped masses sum to the empty weight at cg.empty_in /
   assert.ok(Math.abs(E.fuse_dz_m) < 0.3, `the fuselage mass needed a small vertical shift only (${E.fuse_dz_m} m)`);
 });
 
+test("the wing, tailplane and fin masses sit at mass.struct_chord_frac of the local chord (a row, not a literal)", () => {
+  // the structure's place along the chord is a game row: built at 0 (leading edge) and 1 (trailing edge), every surface
+  // mass of the default build lies that fraction of the way between, and moving it changes the inertia
+  const build = (f) => { const J = JSON.parse(fs.readFileSync(ROOT + "data/c172s-training-values.json", "utf8")); J.values.find((r) => r.id === "mass.struct_chord_frac").value = f; return createAirframe(makeParams(J)); };
+  const f = v("mass.struct_chord_frac");
+  assert.ok(f > 0 && f < 1, `a fraction of the chord (${f})`);
+  const a0 = build(0), a1 = build(1), surf = (a) => a.empty.items.filter((it) => ["wing", "htail", "fin"].includes(it.part));
+  const s = surf(af), s0 = surf(a0), s1 = surf(a1);
+  assert.ok(s.length > 50 && s.length === s0.length && s.length === s1.length);
+  s.forEach((it, i) => {
+    near(it.s[0], s0[i].s[0] + f * (s1[i].s[0] - s0[i].s[0]), 1e-12, `${it.part} mass ${i}: x at the fraction`);
+    assert.ok(s1[i].s[0] < s0[i].s[0], "the trailing edge is aft of the leading edge");
+    assert.deepEqual([it.s[1], it.s[2], it.m], [s0[i].s[1], s0[i].s[2], s0[i].m], "only x moves");
+  });
+  assert.notEqual(build(0.25).empty.I[1][1], af.empty.I[1][1], "Iyy follows the row");
+});
+
 const LOADS = {
   default: [undefined, undefined],
   solo_full: [{ front_lb: [170, 0], rear_lb: 0, bag_lb: [0, 0] }, { l_gal: 28, r_gal: 28 }],

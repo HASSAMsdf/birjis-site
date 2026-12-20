@@ -278,24 +278,26 @@ function emptyMasses(P, g) {
   const mE = v("weight.empty_standard") * LB;
   const cgE = [-v("cg.empty_in") * IN, 0, -v("cg.empty_h")];
   const items = [];   // { m, s:[...], J:[Jxx, Jyy, Jzz] (own inertia about its centre, S axes) , part }
-  // wing: N_WING_MASS strips a side, mass ∝ area, at 40 % chord on the chord line, own inertia of a thin rectangle
-  // (masses ∝ each strip's area, divided by the sum of those areas so that they add up to the row exactly)
+  // wing: N_WING_MASS strips a side, mass ∝ area, at mass.struct_chord_frac of the local chord (the tails' masses too) on the
+  // chord line, own inertia of a thin rectangle (masses ∝ each strip's area, divided by the sum of those areas so that they
+  // add up to the row exactly)
+  const fc = v("mass.struct_chord_frac");
   const spread = (n, a, b, f) => { const e = Array.from({ length: n + 1 }, (_, i) => lerp(a, b, i / n)), A = e.slice(1).map((x, i) => integrate(f, e[i], x, 20)); const tot = A.reduce((s, x) => s + x, 0); return A.map((x, i) => ({ y0: e[i], y1: e[i + 1], k: x / tot })); };
   const mW = v("mass.wing_lb") * LB;
   for (const { y0, y1, k } of spread(N_WING_MASS, 0, g.W.yEnd, g.wChord)) {
     const dy = y1 - y0, yc = (y0 + y1) / 2, c = g.wChord(yc), m = 0.5 * mW * k;
-    for (const sd of [-1, 1]) items.push({ part: "wing", m, s: S(g.wLE(yc) + 0.4 * c, sd * yc, g.wH(yc)), J: [(m * dy * dy) / 12, (m * c * c) / 12, (m * (c * c + dy * dy)) / 12] });
+    for (const sd of [-1, 1]) items.push({ part: "wing", m, s: S(g.wLE(yc) + fc * c, sd * yc, g.wH(yc)), J: [(m * dy * dy) / 12, (m * c * c) / 12, (m * (c * c + dy * dy)) / 12] });
   }
   // tail: horizontal (both halves) and vertical, mass ∝ area over strips
   const [mHt, mVt] = v("mass.tail_lb").map((x) => x * LB);
   const nT = 8;
   for (const { y0, y1, k } of spread(nT, 0, g.T.s, g.tChord)) {
     const yc = (y0 + y1) / 2, c = g.tChord(yc), m = 0.5 * mHt * k;
-    for (const sd of [-1, 1]) items.push({ part: "htail", m, s: S(g.tLE(yc) + 0.4 * c, sd * yc, g.T.h), J: [0, 0, 0] });
+    for (const sd of [-1, 1]) items.push({ part: "htail", m, s: S(g.tLE(yc) + fc * c, sd * yc, g.T.h), J: [0, 0, 0] });
   }
   for (const { y0, y1, k } of spread(nT, g.fH0, g.fH1, g.fChord)) {
     const hc = (y0 + y1) / 2;
-    items.push({ part: "fin", m: mVt * k, s: S(g.fLE(hc) + 0.4 * g.fChord(hc), 0, hc), J: [0, 0, 0] });
+    items.push({ part: "fin", m: mVt * k, s: S(g.fLE(hc) + fc * g.fChord(hc), 0, hc), J: [0, 0, 0] });
   }
   // gear at the axles
   const [mNg, mMg] = v("mass.gear_lb").map((x) => x * LB);
