@@ -25,8 +25,9 @@
 //   (it throws when the trim fails, nothing changed). The air data and the servos start fresh (loop.setState).
 // hook.teleport(name | { airport, runway, at }) → state()   "ramp", "hold_09", "rwy_27", "final_3nm_27", "downwind_27",
 //   "cruise_3000" (= airStart()); the object form names another airport of the world and at = ramp | hold | rwy |
-//   final_3nm | downwind. On the ground: standing still there (the chocks as they were). In the air: trim() there (a trim
-//   that fails throws, nothing changed).
+//   final_3nm | downwind. On the ground: standing still there, the throttle closed, the parking brake SET, the yoke and
+//   the pedals centred (the chocks, flaps and engine as they were); hold_XX puts the spinner tip on the hold-short line
+//   (the whole aircraft on the holding side). In the air: trim() there (a trim that fails throws, nothing changed).
 // hook.airStart() → trim result         the systems' "air" start (sys.air_start: altitude, true airspeed, RPM) over the home
 //   airport, heading its first runway's heading, and the flight model trimmed level there hands-off (sim/trim.js)
 // hook.trim({ kias | kcas | ktas, alt_ft, flaps, vs_fpm, bank, hdg, x_m, z_m }) → trim result (ok, why, ...)
@@ -223,9 +224,18 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
   }
   // the unit vector of an end's landing direction in the world's x (east), z (south) frame
   const dirOf = (hdg) => [Math.sin(hdg * DEG), -Math.cos(hdg * DEG)];
+  // standing still there (review F5): the throttle closed, the parking brake SET, the yoke and the pedals centred, through
+  // the cockpit (the levers move); the flaps, the trim, the engine and the chocks as they were
   function ground(x, z, hdg) {
+    const sys = loop.sys;
+    sys.set("eng.throttle", 0);
+    sys.set("ctl.yoke", [0, 0]);
+    sys.set("ctl.pedals", [0, 0, 0]);
+    if (sys.sw["ctl.park"] !== "SET") sys.set("ctl.park", "SET");
     return setState({ x_m: x, z_m: z, hdg, onGround: true });
   }
+  // how far the spinner tip (the aircraft's foremost point: X = 0 of the values' frame) stands ahead of the CG (m)
+  const noseAhead = () => P.v("cg.datum_x") - fdm.detail().mass.cg_s[0];
   function teleport(where) {
     let apt, at, rw;
     if (typeof where === "string") {
@@ -247,7 +257,10 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
       const along = (h.pos[0] - e.thr[0]) * d[0] + (h.pos[1] - e.thr[1]) * d[1];
       const c = [e.thr[0] + along * d[0], e.thr[1] + along * d[1]];
       const hdg = norm360(Math.atan2(c[0] - h.pos[0], -(c[1] - h.pos[1])) / DEG);
-      return ground(h.pos[0], h.pos[1], hdg);
+      // the whole aircraft on the holding side: the spinner tip on the line (hold_short.pos is the holding-side edge of
+      // its last solid line, sim/markings.js), the CG that far behind it (AIM 2-3-5: no part beyond the marking)
+      const f = dirOf(hdg), back = noseAhead();
+      return ground(h.pos[0] - f[0] * back, h.pos[1] - f[1] * back, hdg);
     }
     const elev = num(e.elev_ft) ?? apt.elev_ft;
     if (at === "final_3nm") {

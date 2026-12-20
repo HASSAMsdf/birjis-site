@@ -1750,13 +1750,17 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
   even with the engine running, under the same rule.
 - `airStart()`: `sys.air_start` [3000 ft, 100 KTAS, 2300 RPM] over the first airport, heading its first runway end's
   heading, level, hands-off. The trim needs 2223 RPM there (TODO-VERIFY: the row says 2300).
-- Teleports: `ramp` (the first parking spot), `hold_XX` (the hold-short line of that runway end, facing the runway),
+- Teleports: `ramp` (the first parking spot), `hold_XX` (the hold-short line of that runway end, facing the runway, the
+  spinner tip on the line's holding-side edge — `hold_short.pos`, as `sim/markings.js` paints it — and the CG
+  `cg.datum_x` + the CG's arm behind it: no part of the aircraft beyond the marking, AIM 2-3-5; review F5),
   `rwy_XX` (the threshold, on the centreline, heading the runway), `final_3nm_XX` (3 nm out on the ILS glide slope of
   that end, else its approach's glide path, else the PAPI standard; flaps `flaps.max_deg`, the middle of
   `spd.approach_flaps_full`, descending on the path), `downwind_XX` (the traffic side of that end, `sys.teleport_downwind`
   [900 m, 80 KIAS] — a game value — at the pattern altitude, abeam the threshold, heading the reciprocal),
-  `cruise_3000` (= `airStart()`); the object form for another airport. On the ground: standing still, the chocks as they
-  were; in the air: trimmed (a failed trim throws «the trim failed (why); nothing changed»).
+  `cruise_3000` (= `airStart()`); the object form for another airport. On the ground: standing still — the throttle
+  closed, the parking brake SET, the yoke and the pedals centred through `sys.set` (the levers move; review F5: after a
+  trimmed flight the trim's throttle used to stay and the aircraft rolled 60 m in 10 s), the chocks, the flaps, the trim
+  wheel and the engine as they were; in the air: trimmed (a failed trim throws «the trim failed (why); nothing changed»).
 - `seed(n)`: a new turbulence sequence from that seed with the wind's settings kept; `seed()` reads it.
 - Test: `tests/sim/hook.test.mjs` (7 tests, about 3 s).
 

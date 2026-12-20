@@ -104,11 +104,14 @@ test("the air start: the systems' air start, the aircraft trimmed level hands-of
 });
 
 test("teleports: ramp, hold-short, threshold on the ground; a 3 nm final on the glide path and a downwind at the pattern altitude, trimmed", (t) => {
-  const { hook } = rig();
+  const { hook, loop } = rig();
   let s = hook.teleport("hold_27");
   assert.equal(s.onGround, true);
   const hs = APT.hold_short.find((h) => h.rwy === "27");
-  assert.ok(Math.abs(s.x_m - hs.pos[0]) < 0.01 && Math.abs(s.z_m - hs.pos[1]) < 0.01);
+  // facing the runway (north, −z), the spinner tip on the line: the CG that far south of it (review F5)
+  const ahead = P.v("cg.datum_x") - loop.fdm.detail().mass.cg_s[0];
+  assert.ok(ahead > 1 && ahead < 4, `the spinner ${ahead} m ahead of the CG`);
+  assert.ok(Math.abs(s.x_m - hs.pos[0]) < 0.01 && Math.abs(s.z_m - (hs.pos[1] + ahead)) < 0.01, `${s.x_m}, ${s.z_m}`);
   assert.ok(Math.abs(s.hdg - 0) < 0.01 || Math.abs(s.hdg - 360) < 0.01, `facing the runway (north): ${s.hdg}`);
   s = hook.teleport("rwy_27");
   assert.ok(Math.abs(s.x_m - 762) < 0.01 && Math.abs(s.hdg - 270) < 0.01);
@@ -219,6 +222,36 @@ test("parked: the AoA indication is dark and the GPS track is the heading at eve
   const s = hook.step(120);
   assert.ok(s.aoa > 0 && s.aoa < 1 && Math.abs(s.aoa - (s.alpha_deg - P.v("airdata.aoa_deg")[0]) / (P.v("airdata.aoa_deg")[1] - P.v("airdata.aoa_deg")[0])) < 0.01, `in the air: ${s.aoa}`);
   assert.equal(s.trk, ((loop.fdm.env().trk_deg % 360) + 360) % 360);
+});
+
+test("a ground teleport stands still: throttle closed, parking brake SET, controls centred, even after a trimmed flight; at the hold the whole aircraft is on the holding side (review F5)", (t) => {
+  const { hook, loop } = rig();
+  const hs = APT.hold_short.find((h) => h.rwy === "27"), out = [];
+  for (const [from, to] of [["final_3nm_27", "hold_27"], ["downwind_27", "rwy_27"], ["cruise_3000", "ramp"], ["final_3nm_09", { airport: "XNKL", at: "ramp" }]]) {
+    hook.resume();
+    hook.teleport(from);
+    assert.equal(loop.sys.out.eng.running, true, `${from}: flying`);
+    const s0 = hook.teleport(to), sw = loop.sys.sw;
+    const name = typeof to === "string" ? to : `${to.airport} ${to.at}`;
+    assert.equal(sw["eng.throttle"], 0, `${name}: the throttle closed`);
+    assert.equal(sw["ctl.park"], "SET", `${name}: the parking brake`);
+    assert.deepEqual([sw["ctl.yoke"], sw["ctl.pedals"]], [[0, 0], [0, 0, 0]], `${name}: hands off`);
+    assert.equal(s0.chocks, false, `${name}: the chocks as they were (the trim took them out)`);
+    hook.pause();
+    const s = hook.step(1200);
+    const moved = Math.hypot(s.x_m - s0.x_m, s.z_m - s0.z_m);
+    out.push(`${from} → ${name}: ${moved.toFixed(4)} m in 10 s at ${s.rpm.toFixed(0)} RPM`);
+    assert.equal(loop.sys.out.eng.running, true, `${name}: the engine still idles`);
+    assert.ok(moved < 0.05 && s.gs_kt < 0.05 && s.onGround && !s.crashed, `${name}: moved ${moved} m, ${s.gs_kt} kt`);
+    if (name === "hold_27") {
+      // the spinner tip (X = 0: cg.datum_x ahead of the datum) projected on the way to the runway (north: −z)
+      const k = loop.fdm.kin(), R = k.R_bn, ahead = P.v("cg.datum_x") - k.cg_s[0];
+      const tipZ = s.z_m - (R[0][0] * ahead);   // body x → north (NED) = R[0][0]; the world's z is south
+      out.push(`hold 27: the spinner ${(hs.pos[1] - tipZ).toFixed(3)} m short of the line`);
+      assert.ok(tipZ >= hs.pos[1] - 0.02, `the spinner tip at z ${tipZ}, the line at ${hs.pos[1]}`);
+    }
+  }
+  t.diagnostic(out.join("; "));
 });
 
 test("a trim that fails changes nothing: not the systems, the chocks, the controls nor the aircraft (review F1)", () => {

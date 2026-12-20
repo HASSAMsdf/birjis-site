@@ -24,7 +24,7 @@ const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
 const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-flight-shots');
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain' };
 const J = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const W = J('data/world.json'), APT = W.airports[0], PK = APT.parking[0];
+const W = J('data/world.json'), APT = W.airports[0], PK = APT.parking[0], VALUES = J('data/c172s-training-values.json').values;
 const NM = 1852, FT = 0.3048;
 const oks = [], fails = [];
 const ok = (c, m) => (c ? oks : fails).push(m);
@@ -240,7 +240,8 @@ async function nodeTwin(variant) {
       s = S.setState({ flaps: 10 });
       out.flaps = s.flaps_deg;
       const t = (n) => { const x = S.teleport(n); return { x: x.x_m, z: x.z_m, msl: x.msl_ft, hdg: x.hdg, onGround: x.onGround, kias: x.kias, flaps: x.flaps_deg }; };
-      out.hold = t('hold_27'); out.rwy = t('rwy_27'); out.final = t('final_3nm_27');
+      out.hold = t('hold_27'); out.holdSw = { thr: window.__flight.sys.sw['eng.throttle'], park: window.__flight.sys.sw['ctl.park'], cg_in: S.state().cg_in };
+      out.rwy = t('rwy_27'); out.final = t('final_3nm_27');
       s = S.step(1200); out.final10 = { kias: s.kias, vs: s.vs_fpm, msl: s.msl_ft, x: s.x_m };
       out.down = t('downwind_27'); out.other = (() => { const x = S.teleport({ airport: 'XNKL', at: 'ramp' }); return { x: x.x_m, z: x.z_m, onGround: x.onGround }; })();
       out.cruise = t('cruise_3000');
@@ -268,9 +269,13 @@ async function nodeTwin(variant) {
     ok(m.trim.ok && Math.abs(m.trim.alt - 4500) < 10 && Math.abs(m.trim.kias - 90) < 1 && Math.abs(m.trim.vs) < 50 && Math.abs(m.trim.hdg - 180) < 1,
       `${tag} trim({ kias 90, 4500 ft, heading 180 }) then 10 s: ${r1(m.trim.alt)} ft, ${r1(m.trim.kias)} KIAS, VS ${r1(m.trim.vs)} fpm, heading ${r1(m.trim.hdg)}`);
     ok(Math.abs(m.flaps - 10) < 0.5, `${tag} setState({ flaps: 10 }): the flap motor ran there, ${r1(m.flaps, 100)}°`);
+    // hold_27 after the trimmed flight above: standing (throttle closed, parking brake SET), the spinner tip on the line, so the
+    // CG cg.datum_x + the CG's arm behind it, south of the line (review F5; the arm a in inches aft of the datum is s_x = −a·IN)
     const hs = APT.hold_short.find((h) => h.rwy === '27');
-    ok(m.hold.onGround && Math.abs(m.hold.x - hs.pos[0]) < 0.01 && Math.abs(m.hold.z - hs.pos[1]) < 0.01 && m.rwy.onGround && Math.abs(m.rwy.x - 762) < 0.01 && Math.abs(m.rwy.hdg - 270) < 0.01,
-      `${tag} teleport hold_27 (${r1(m.hold.x)}, ${r1(m.hold.z)}) and rwy_27 (${r1(m.rwy.x)}, heading ${r1(m.rwy.hdg)}) on the ground`);
+    const ahead = VALUES.find((r) => r.id === 'cg.datum_x').value + m.holdSw.cg_in * 0.0254;
+    ok(m.hold.onGround && Math.abs(m.hold.x - hs.pos[0]) < 0.01 && Math.abs(m.hold.z - (hs.pos[1] + ahead)) < 0.01 && ahead > 1 && ahead < 4 && m.holdSw.thr === 0 && m.holdSw.park === 'SET'
+      && m.rwy.onGround && Math.abs(m.rwy.x - 762) < 0.01 && Math.abs(m.rwy.hdg - 270) < 0.01,
+      `${tag} teleport hold_27 (${r1(m.hold.x)}, ${r1(m.hold.z)}: the spinner ${r1(ahead, 100)} m ahead on the line, throttle ${m.holdSw.thr}, park ${m.holdSw.park}) and rwy_27 (${r1(m.rwy.x)}, heading ${r1(m.rwy.hdg)}) on the ground`);
     ok(!m.final.onGround && Math.abs(m.final.x - (762 + 3 * NM)) < 0.5 && Math.abs(m.final.hdg - 270) < 0.01 && m.final.flaps === 30 && m.final10.kias >= 59 && m.final10.kias <= 71 && m.final10.vs < -250 && m.final10.vs > -450,
       `${tag} teleport final_3nm_27: ${r1(m.final.msl)} ft, flaps ${m.final.flaps}°, after 10 s ${r1(m.final10.kias)} KIAS, VS ${r1(m.final10.vs)} fpm`);
     ok(!m.down.onGround && Math.abs(m.down.msl - APT.tpa_ft) < 1 && Math.abs(m.down.hdg - 90) < 0.01 && Math.abs(m.other.x - W.airports.find((a) => a.ident === 'XNKL').parking[0].pos[0]) < 0.01 && m.other.onGround,
