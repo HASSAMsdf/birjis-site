@@ -604,3 +604,31 @@ test("bezel knobs follow their own display unit: one display failed, its bezel i
   s.turn("pfd_hdg", 1); s.turn("hdg", 1); run(s, 0.05);
   assert.equal(s.out.av.ap.hdg_bug, ((h0 + 1) % 360) + 1);
 });
+
+// review of B1+B2: the transmitter's current came from nowhere while the standby battery fed ESS (the main-bus load was zeroed).
+// COM1 is on ESS (IM 7-46): its TX current is drawn from whatever feeds ESS; COM2's from AVN 2 (the main bus).
+test("TX current where the radio is fed: COM1 from the standby battery when it feeds ESS, COM2 from the main bus", () => {
+  const tx = P.v("sys.load_tx_a");
+  const s = make();
+  s.set("stby_batt", "ARM"); s.set("master_bat", "ON"); run(s, 1);
+  s.set("master_bat", "OFF"); run(s, 1);
+  assert.equal(s.out.elec.stbyFeeding, true, "the standby battery feeds ESS");
+  assert.equal(s.out.pwr.com1, true, "COM1 on ESS");
+  const a0 = s.out.elec.stbyA;
+  s.press("ptt"); run(s, 0.3);
+  assert.equal(s.out.radio.tx, true); assert.equal(s.out.radio.tx_com, "COM1");
+  assert.ok(Math.abs(s.out.elec.stbyA - (a0 - tx)) < 1e-6, `the standby battery gives the TX current: ${a0} -> ${s.out.elec.stbyA}`);
+  s.release("ptt"); run(s, 0.3);
+  assert.ok(Math.abs(s.out.elec.stbyA - a0) < 1e-6);
+  // on the main bus: COM1 and COM2 both add the TX current to the load
+  const m = live();
+  const l0 = m.out.elec.loadA;
+  for (const mic of ["aud_com1", "aud_com2"]) {
+    press(m, mic); run(m, 0.2);
+    m.press("ptt"); run(m, 0.3);
+    assert.equal(m.out.radio.tx_com, mic === "aud_com1" ? "COM1" : "COM2");
+    assert.ok(Math.abs(m.out.elec.loadA - l0 - tx) < 0.05, `${mic}: ${l0} -> ${m.out.elec.loadA}`);
+    m.release("ptt"); run(m, 0.3);
+    assert.ok(Math.abs(m.out.elec.loadA - l0) < 0.05);
+  }
+});

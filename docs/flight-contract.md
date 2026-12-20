@@ -256,7 +256,9 @@ What step B2 wired (decision ق33):
 - Switch positions the avionics keep: while the audio panel has power its ON/OFF keys and MIC selection show what the panel
   keeps (`av.out.audio.sel`; a key moved without power moves freely and does nothing), and the COM/NAV volume knobs show the boxed
   radio's volume.
-- The TX current follows `av.out.radio.tx`; the AP current `av.out.ap.on`.
+- The TX current follows `av.out.radio.tx`; the AP current `av.out.ap.on`. The TX current is drawn where the transmitting radio is
+  fed (review of B1/B2): COM1 is part of the ESS load (so the standby battery gives it while it feeds ESS), COM2 of the main-bus
+  load (AVN 2). Without the avionics the one radio is COM1.
 - `serialize()` adds `o.av`; `restore()` of a state without it (saved before step B2, or by systems without avionics) makes new
   avionics with radio 1's pair of the old state, running when that state had a display powered.
 

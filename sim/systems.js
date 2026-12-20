@@ -392,11 +392,17 @@ export function createSystems(P, opts = {}) {
     const avn2Sw = isOn("elec.avn2") && loadCbIn("avn2");
     // the autopilot engaged and a transmitter keyed (the avionics' state of their last step, else the simple logic's)
     const apOn = av ? !!(av.out.ap && av.out.ap.on) : S.ap.on;
-    const txOn = av ? !!(av.out.radio && av.out.radio.tx && av.out.radio.tx.on) : false;
+    // the transmitter's current is drawn where its radio is fed (IM 7-46): COM1 on ESS (so from the standby battery while it
+    // feeds ESS), COM2 on AVN 2. The simple logic's one radio is COM1 (its power of the last step).
+    const avTx = av && av.out.radio && av.out.radio.tx;
+    const txOn = av ? !!(avTx && avTx.on) : txHeld && !!(prev && prev.pw && prev.pw.com1);
+    const txCom = av ? (avTx && avTx.com) || null : "COM1";
+    const txEss = txOn && txCom === "COM1" ? L.tx : 0;
+    const essLoad = L.ess + txEss;
     let base = 0;
-    if (avn1Sw) base += L.avn1 + (!av && txHeld ? L.tx : 0);
+    if (avn1Sw) base += L.avn1;
     if (avn2Sw) base += L.avn2 + (apOn ? L.ap : 0);
-    if (txOn) base += L.tx;
+    if (txOn && txCom !== "COM1") base += L.tx;
     if (isOn("lights.beacon") && loadCbIn("beacon")) base += L.beacon;
     if (isOn("lights.land") && loadCbIn("land")) base += L.land;
     if (isOn("lights.taxi") && loadCbIn("taxi")) base += L.taxi;
@@ -415,7 +421,7 @@ export function createSystems(P, opts = {}) {
     // the standby battery controller's power and its sense of the main bus come through WARN (IM 7-46): without its power it
     // does not charge the battery; without the sense it reads the main bus as lost and connects the battery to ESS (inferred, ق35)
     const ctlPow = loadCbIn("stby_batt_ctl"), mainSense = loadCbIn("main_sense");
-    const withEss = solveMain(base + L.ess, ctx);
+    const withEss = solveMain(base + essLoad, ctx);
     let feed = false;
     if (armed && stbySocEff > 1e-9) {
       if (!mainSense) feed = true;
@@ -427,12 +433,12 @@ export function createSystems(P, opts = {}) {
     let stbyA = 0;
     if (feed) {
       r = solveMain(base, ctx);
-      essV = Math.max(0, ocvStby(stbySocEff) - L.ess * stbyR);
-      stbyA = -L.ess;
+      essV = Math.max(0, ocvStby(stbySocEff) - essLoad * stbyR);
+      stbyA = -essLoad;
     } else {
       let chg = 0;
       if (armed && ctlPow && withEss.V >= handover && !F.stby_batt_flat && S.stbySoc < 1) chg = stbyK * (1 - S.stbySoc) * stbyAh;
-      r = chg > 0 ? solveMain(base + L.ess + chg, ctx) : withEss;
+      r = chg > 0 ? solveMain(base + essLoad + chg, ctx) : withEss;
       essV = r.V;
       stbyA = chg;
     }
@@ -607,7 +613,7 @@ export function createSystems(P, opts = {}) {
     }
 
     S.d = {
-      mainV, essV, avn1V, avn2V, battA: r.battA, stbyA, altA: r.altA, loadA: base + (feed ? 0 : L.ess),
+      mainV, essV, avn1V, avn2V, battA: r.battA, stbyA, altA: r.altA, loadA: base + (feed ? 0 : essLoad),
       altOnline: altOn, stbyFeeding: feed, testLamp, pw, vac, annun, supply, txHeld, feed: feedMap,
     };
   }
