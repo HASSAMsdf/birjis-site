@@ -16,6 +16,8 @@
 // out.av.mfd.chklist: with no checklist file CHKLIST is dim and does nothing; with one, every key's own change of the page's place,
 // checks and cursor (judgeChk, judgeChkFms).
 
+import { KT, RHO0 } from "../../sim/atmosphere.js";   // unit conversion and ISA sea-level density, written once (ق98)
+
 export function snap(sys, env) {
   const out = JSON.parse(JSON.stringify(sys.out, (k, v) => (k === "events" || k === "sounds" ? undefined : v)));
   const held = {};
@@ -26,8 +28,6 @@ export const SNAP_SRC = snap.toString();
 
 const num = (x, d = 0) => (Number.isFinite(Number(x)) && x !== null && x !== "" ? Number(x) : d);
 const mod = (a, n) => ((a % n) + n) % n;
-const KT_MS = 0.514444;   // unit conversion: 1 kt in m/s (as sim/systems.js)
-const RHO0 = 1.225;       // ISA sea-level density, kg/m^3 (physical constant, as sim/engine.js)
 const near = (a, b, e = 1e-6) => Math.abs(num(a) - num(b)) <= e;
 const J = (x) => JSON.stringify(x);
 const f2 = (x) => (Number.isFinite(Number(x)) ? Number(x).toFixed(2) : String(x));
@@ -810,7 +810,7 @@ function judgeOther(row, A, B, ctx, op) {
       const on = op.to === "ON";
       if (ob.alt_static !== on) return FAIL(`alt_static ${ob.alt_static}`);
       const env = B.env || {};
-      const kcas = num(env.tas_ms) / KT_MS * Math.sqrt(num(env.rho, RHO0) / RHO0);
+      const kcas = num(env.tas_ms) / KT * Math.sqrt(num(env.rho, RHO0) / RHO0);
       const ias = (S) => ctx.indicatedAirspeed(ctx.P, kcas, { flapsDeg: num(S.out.flaps_deg), altStatic: !!S.out.alt_static });
       const ia = ias(A), ib = ias(B);
       return R(true, `alternate static ${on ? "ON" : "OFF"}: instruments on ${on ? "cabin" : "outside"} static${ia !== ib ? `, airspeed reads ${f2(ia)} -> ${f2(ib)} kt` : ""}`, oa.alt_static !== ob.alt_static);

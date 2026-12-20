@@ -12,6 +12,7 @@
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
+import { KT } from "../../sim/atmosphere.js";
 import { createSystems } from "../../sim/systems.js";
 import { lightLevels } from "../../site/v2/flight/lights.js";
 import { indicatedAirspeed } from "../../site/v2/flight/modes.js";
@@ -31,7 +32,7 @@ export function loadCtx() {
   const HA = W.airports[0], HP = HA.parking[0];
   const ENVS = {
     cockpit: { tas_ms: 0, rho: 1.204, oat_c: 14, onGround: true, alt_ft: HA.elev_ft, hdg_deg: HP.hdg, vs_fpm: 0, pitch_deg: 0, roll_deg: 0, x_m: HP.pos[0], z_m: HP.pos[1] },
-    air: { tas_ms: 110 * 0.514444, rho: 1.12, oat_c: 10, onGround: false, alt_ft: 3000, hdg_deg: 270, trk_deg: 270, gs_kt: 110, vs_fpm: 0, pitch_deg: 2, roll_deg: 0, x_m: 15000, z_m: 0 },
+    air: { tas_ms: 110 * KT, rho: 1.12, oat_c: 10, onGround: false, alt_ft: 3000, hdg_deg: 270, trk_deg: 270, gs_kt: 110, vs_fpm: 0, pitch_deg: 2, roll_deg: 0, x_m: 15000, z_m: 0 },
   };
   // a checklist file as the page gets it for a subscriber, built from the public structure (data/checklists.json) with
   // placeholder lines made from the ids: the real lines are paid and never enter this check or its output (decision ق73)

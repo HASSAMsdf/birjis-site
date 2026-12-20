@@ -66,14 +66,13 @@
 //   re-arms AUTO. out.elt = { transmitting, triggered }; the switch lamp and the avionics' 121.5 follow transmitting.
 
 import { createRng } from "./rng.js";
-import { air, FT } from "./atmosphere.js";
+import { air, FT, KT, RHO0 } from "./atmosphere.js";   // unit conversions and ISA constants once (ق98)
 import { createEngine } from "./engine.js";
 import { createAvionics } from "./avionics.js";
 
 const SUBSTEP = 1 / 120;     // the fixed step; larger dt is split into steps of at most this
 const FLASH_S = 0.3;         // UI: a pressed key's lamp lights this long (press feedback)
 const MAX_EVENTS = 256;      // events kept when nobody drains them
-const KT_MS = 0.514444;      // unit conversion: 1 kt in m/s
 export const PUSH = ".push"; // sw[stateKey + PUSH]: how many times a knob with positions.push was pushed
 
 // positions.push of a knob (encoders and continuous knobs alike), or null; an array of detents has none
@@ -123,7 +122,7 @@ function isa(altFt) {
   return { rho: a.rho, oat_c: a.oat_c };
 }
 
-const ENV_DEFAULT = { tas_ms: 0, rho: 1.225, oat_c: 15, onGround: true, alt_ft: 0 };
+const ENV_DEFAULT = { tas_ms: 0, rho: RHO0, oat_c: 15, onGround: true, alt_ft: 0 };
 
 export function createSystems(P, opts = {}) {
   const ctlRows = Array.isArray(opts.controls) ? opts.controls : opts.controls && opts.controls.controls;
@@ -297,7 +296,7 @@ export function createSystems(P, opts = {}) {
     } else {
       const [altFt, ktas, rpm] = v("sys.air_start");
       const a = isa(altFt);
-      const air = { tas_ms: ktas * KT_MS, rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft: altFt, ...(opts.env || {}) };
+      const air = { tas_ms: ktas * KT, rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft: altFt, ...(opts.env || {}) };
       env = { ...ENV_DEFAULT, ...air };
       S.envGiven = pick(air);
       targetRpm = rpm;
@@ -813,7 +812,7 @@ export function createSystems(P, opts = {}) {
     const num = (k, dflt) => (has(k) ? g[k] : dflt);
     const tasMs = num("tas_ms", 0);
     const rho = Number.isFinite(e.rho) && e.rho > 0 ? e.rho : ENV_DEFAULT.rho;
-    const tasKt = num("tas_kt", tasMs / KT_MS);
+    const tasKt = num("tas_kt", tasMs / KT);
     const hdg = num("hdg_deg", HOME.hdg);
     const alt = num("alt_ft", HOME.elev);
     const eng = S.eng;

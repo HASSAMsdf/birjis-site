@@ -25,7 +25,7 @@
 //   { air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps }, sb: { ias_kt, alt_ft,
 //   pitch_deg, roll_deg }, rpm, vs_true_fpm, altStaticApplied, source: "sim"|"fail" }; null otherwise.
 import { esc, factTxt, controlsList, hotspotList } from "./ui.js";
-import { isaSigma, G0 } from "../../../sim/atmosphere.js";
+import { isaSigma, G0, KT } from "../../../sim/atmosphere.js";
 import { indicatedAirspeed } from "../../../sim/airdata.js";
 
 export const MODES = ["explore", "quiz", "check", "sim", "fail"];
@@ -87,7 +87,7 @@ export { isaTempC, isaSigma } from "../../../sim/atmosphere.js";
 export { indicatedAirspeed };
 // turn rate in °/s from bank and airspeed (coordinated turn: g·tan(bank)/TAS), with a 30 kt floor as in embed.js
 export function turnRate(iasKt, bankDeg, altFt = 0) {
-  const tas = (Math.max(30, Number(iasKt) || 0) * 0.514444) / Math.sqrt(isaSigma(altFt));
+  const tas = (Math.max(30, Number(iasKt) || 0) * KT) / Math.sqrt(isaSigma(altFt));
   return ((G0 * Math.tan(((Number(bankDeg) || 0) * Math.PI) / 180)) / tas) * (180 / Math.PI);
 }
 // one step of the simple simulation: heading from the turn rate, altitude from the set VS, the VSI reading lagging the VS

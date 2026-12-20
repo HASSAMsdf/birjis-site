@@ -19,7 +19,7 @@ import CHECKLISTS from "../../../data/checklists.json" with { type: "json" };   
 import { me as whoAmI } from "../common.js";
 import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
-import { pressureAlt, indicatedAlt, STD_INHG, RHO0 } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
+import { pressureAlt, indicatedAlt, STD_INHG, RHO0, KT } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
 import { createDisplays } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
 import { createCameraRig, partWords, zoomSets } from "./camera.js";
@@ -506,7 +506,7 @@ function openCockpit({ push = true } = {}) {
     // calibrated airspeed = equivalent airspeed at these speeds (the compressibility correction is under half a knot below 200 kt);
     // the instruments show it through the static source in use and the state of the pitot (modes.js indicatedAirspeed, shared with
     // the simulation mode)
-    const tasKt = (Number(ENV.tas_ms) || 0) / 0.514444, kcas = tasKt * Math.sqrt((Number(ENV.rho) || RHO0) / RHO0), pa = Number(ENV.alt_ft) || 0, hdg = Number(ENV.hdg_deg) || 0;
+    const tasKt = (Number(ENV.tas_ms) || 0) / KT, kcas = tasKt * Math.sqrt((Number(ENV.rho) || RHO0) / RHO0), pa = Number(ENV.alt_ft) || 0, hdg = Number(ENV.hdg_deg) || 0;
     const iasKt = indicatedAirspeed(P, kcas, { flapsDeg: Number(o.flaps_deg) || 0, altStatic: !!o.alt_static, pitotBlocked: !!(o.fail && o.fail.pitot_blocked) });
     const sbBaro = variant === "2023+" ? nav.gi275_baro_inhg : nav.sb_baro_inhg;
     // the vacuum standby attitude indicator (2017-2022) shows its GYRO flag below the vacuum it needs (IM 7-60)

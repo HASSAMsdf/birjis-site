@@ -8,7 +8,7 @@
 // - Throttle -> open area A(th) = Amin + (1 - Amin)(1 - cos(th * pi / 2)) (a butterfly valve).
 // - Manifold fraction m (manifold / ambient pressure) from the flow balance through that area:
 //   A^2 (1 - m) = c * m^2 * r^2, r = rpm / engine.rpm_max, c = eng.intake_restriction.
-// - Indicated power  = K * m * sigma * r * mixEff(richness) * magEff   (sigma = rho / 1.225)
+// - Indicated power  = K * m * sigma * r * mixEff(richness) * magEff   (sigma = rho / RHO0, ISA sea level)
 //   Losses           = friction (f1 r + f2 r^2) + pumping pump * (1 - m) * r      [hp]
 //   Brake power      = indicated - losses. K is derived so that brake = engine.power at
 //   engine.rpm_max, full throttle, sea level, best-power mixture.
@@ -33,9 +33,10 @@
 //   no prime. W above the flood limit = flooded: it will not fire until cranking with the mixture
 //   at idle cutoff and the throttle open (start.flooded_throttle) brings W back down.
 
+import { RHO0 } from "./atmosphere.js";   // ISA sea-level density, kg/m^3: the physical constant once (ق98)
+
 const HP_W = 745.7;          // watts per horsepower (unit conversion)
 const TWO_PI = 2 * Math.PI;
-const RHO0 = 1.225;          // ISA sea-level density, kg/m^3 (physical constant)
 
 const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
 const cToF = (c) => c * 9 / 5 + 32;
