@@ -19,7 +19,9 @@
 //                        pressure and the airspeed reads 0 (as the explore view always did; FAA PHAK ch. 8)
 //   pitot_drain_blocked  the ram inlet and the drain hole blocked: the pressure in the pitot line is trapped at the moment
 //                        of the failure, so the airspeed follows the static pressure: it rises in a climb and falls in a
-//                        descent like an altimeter (PHAK ch. 8)
+//                        descent like an altimeter (PHAK ch. 8). The trap is the pressure the line held: p + qc from a
+//                        healthy line, but the static p when pitot_blocked had already bled it at the last step (the ram
+//                        blocked first, the drain later: the airspeed stays 0 in level flight, review B3)
 //   static_blocked       the static ports blocked: the static pressure is trapped at the moment of the failure; the
 //                        altimeter freezes, the vertical speed goes to 0, the airspeed reads low in a climb, high in a
 //                        descent
@@ -80,6 +82,7 @@ export function createAirdata(P) {
     vs: 0,            // ft/min, lagged
     praw: 0,          // ft, the unlagged pressure altitude of the last step (for the rate)
     pt_trap: null,    // Pa: the pressure trapped in the pitot line (pitot_drain_blocked), or null
+    bled: false,      // the pitot line was bled down to the static pressure at the last step (pitot_blocked, nothing trapped)
     ps_trap: null,    // Pa: the pressure trapped behind the static ports (static_blocked), or null
   });
   let S = fresh();
@@ -94,8 +97,9 @@ export function createAirdata(P) {
     const altStatic = !!o.alt_static;
     const flaps = num(o.flaps_deg, num(s.flaps_deg, 0));
 
-    // the trapped pressures: caught when the failure starts, released when it ends
-    S.pt_trap = f.pitot_drain_blocked ? (S.pt_trap === null ? p + qc : S.pt_trap) : null;
+    // the trapped pressures: caught when the failure starts (the pressure the line held), released when it ends
+    S.pt_trap = f.pitot_drain_blocked ? (S.pt_trap === null ? (S.bled ? p : p + qc) : S.pt_trap) : null;
+    S.bled = !!f.pitot_blocked && S.pt_trap === null;
     S.ps_trap = f.static_blocked ? (S.ps_trap === null ? p : S.ps_trap) : null;
 
     // the static pressure behind the ports, and the one the instruments get from the source in use
@@ -153,12 +157,12 @@ export function createAirdata(P) {
   }
 
   function serialize() {
-    return { v: VERSION, init: S.init, t: S.t, ias: S.ias, kcas: S.kcas, palt: S.palt, vs: S.vs, praw: S.praw, pt_trap: S.pt_trap, ps_trap: S.ps_trap };
+    return { v: VERSION, init: S.init, t: S.t, ias: S.ias, kcas: S.kcas, palt: S.palt, vs: S.vs, praw: S.praw, pt_trap: S.pt_trap, bled: S.bled, ps_trap: S.ps_trap };
   }
   function restore(o) {
     if (!o || o.v !== VERSION) throw new Error(`airdata: cannot restore version ${o && o.v}`);
     const trap = (x) => (x === null || x === undefined ? null : num(x, null));
-    S = { init: !!o.init, t: num(o.t, 0), ias: num(o.ias, 0), kcas: num(o.kcas, 0), palt: num(o.palt, 0), vs: num(o.vs, 0), praw: num(o.praw, 0), pt_trap: trap(o.pt_trap), ps_trap: trap(o.ps_trap) };
+    S = { init: !!o.init, t: num(o.t, 0), ias: num(o.ias, 0), kcas: num(o.kcas, 0), palt: num(o.palt, 0), vs: num(o.vs, 0), praw: num(o.praw, 0), pt_trap: trap(o.pt_trap), bled: !!o.bled, ps_trap: trap(o.ps_trap) };
     last = null;
   }
   // a fresh state (fdm.setState after a teleport): the next step starts the lags at the new values, nothing trapped

@@ -114,6 +114,43 @@ test("pitot blocked with the drain open reads 0; with the drain blocked too it c
   near(c.adc.ias_kt, ias0, 1e-6, "cleared");
 });
 
+test("the ram inlet blocked first (the line bled to static, IAS 0), then the drain too: the static pressure is trapped, not p + qc (review B3)", () => {
+  const ad = createAirdata(P);
+  fly(ad, 0, 2, () => 3000 * FT, () => 90 * KT, OUT());
+  assert.ok(ad.get().adc.ias_kt > 80);
+  fly(ad, 2, 5, () => 3000 * FT, () => 90 * KT, OUT({ pitot: true }));
+  assert.ok(ad.get().adc.ias_kt < 1e-6, "the drain bled the line: 0");
+  // the drain blocks as well: the line keeps the pressure it had (the static at 3000 ft), level flight still reads 0
+  const lv = fly(ad, 7, 3, () => 3000 * FT, () => 90 * KT, OUT({ pitot: true, drain: true }));
+  assert.ok(lv.adc.ias_kt < 1e-6 && lv.adc.kcas < 1e-6, `level after the second block: IAS ${lv.adc.ias_kt}, KCAS ${lv.adc.kcas}`);
+  // climbing 1000 ft at the same TAS: the trapped static of 3000 ft minus the static at 4000 ft, an airspeed from nothing
+  const climb = (t) => (3000 + (1000 / 60) * (t - 10)) * FT;
+  fly(ad, 10, 60, climb, () => 90 * KT, OUT({ pitot: true, drain: true }));
+  const r = fly(ad, 70, 3, () => 4000 * FT, () => 90 * KT, OUT({ pitot: true, drain: true }));
+  const dp = sens(3000 * FT, 0).p_pa - sens(4000 * FT, 0).p_pa;
+  near(r.adc.kcas, casFromQc(dp) / KT, 1e-6, "KCAS of (the static at 3000 ft − the static at 4000 ft)");
+  // the other order (the drain flag first, then the ram flag) and both at once from a healthy line: the line held p + qc,
+  // that stays trapped
+  const b = createAirdata(P);
+  fly(b, 0, 2, () => 3000 * FT, () => 90 * KT, OUT());
+  const i0 = b.get().adc.ias_kt;
+  fly(b, 2, 2, () => 3000 * FT, () => 90 * KT, OUT({ drain: true }));
+  near(fly(b, 4, 3, () => 3000 * FT, () => 90 * KT, OUT({ drain: true, pitot: true })).adc.ias_kt, i0, 1e-6, "drain first: still the airspeed of the block");
+  const c = createAirdata(P);
+  fly(c, 0, 2, () => 3000 * FT, () => 90 * KT, OUT());
+  near(fly(c, 2, 3, () => 3000 * FT, () => 90 * KT, OUT({ drain: true, pitot: true })).adc.ias_kt, i0, 1e-6, "both at once: the airspeed of the block");
+  // the drain clears while the ram stays blocked: bled to static again, 0
+  assert.ok(fly(ad, 73, 5, () => 4000 * FT, () => 90 * KT, OUT({ pitot: true })).adc.ias_kt < 1e-6, "drain cleared: 0 again (25 lag constants)");
+  // the state carries whether the line was bled (a restore between the two blocks traps the same pressure)
+  const d = createAirdata(P);
+  fly(d, 0, 2, () => 3000 * FT, () => 90 * KT, OUT({ pitot: true }));
+  const e = createAirdata(P);
+  e.restore(JSON.parse(JSON.stringify(d.serialize())));
+  const sd = fly(d, 2, 1, () => 3000 * FT, () => 90 * KT, OUT({ pitot: true, drain: true }));
+  assert.deepEqual(fly(e, 2, 1, () => 3000 * FT, () => 90 * KT, OUT({ pitot: true, drain: true })), sd);
+  assert.ok(sd.adc.ias_kt < 1e-6, "restored between the blocks: 0");
+});
+
 test("static ports blocked: the altimeter freezes, the VS goes to 0, the IAS reads low in a climb; ALT STATIC AIR restores them", () => {
   const ad = createAirdata(P);
   const climb = (t) => (4000 + (800 / 60) * t) * FT;

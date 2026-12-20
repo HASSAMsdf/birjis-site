@@ -1187,7 +1187,9 @@ still hold; these are additions and the exact meanings the text left open).
   `alpha_rad`, `f_b`, `w_b`, `roll_deg`, `pitch_deg` (and `flaps_deg` when `out.flaps_deg` is missing); from `out`:
   `alt_static`, `flaps_deg`, and `fail.pitot_blocked`, `fail.pitot_drain_blocked`, `fail.static_blocked`. **The last two
   are not in systems.js's failure list yet**: the failures step (F13) adds them there (`sys.fail(name, on)`); until then
-  only tests set them. `pitot_drain_blocked` traps the pitot line's pressure (the airspeed then follows the altitude:
+  only tests set them. `pitot_drain_blocked` traps the pressure the pitot line held (p + qc from a healthy line; the static
+  p when `pitot_blocked` had already bled it at the last step, so the ram blocked first and the drain later still reads 0
+  in level flight; the state carries `bled` for that, review B3) (the airspeed then follows the altitude:
   2000 ft of climb is ~5.6 kPa, far above the dynamic pressure of any real speed); `static_blocked` traps the static ports'
   pressure (the altimeter freezes, the VS goes to 0); the ALT STATIC AIR valve bypasses blocked ports.
 - `adc.kcas` is the CAS of the sensed impact pressure (pitot line − the outside or trapped static), lagged like the IAS;
