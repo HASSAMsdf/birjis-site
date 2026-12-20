@@ -1168,12 +1168,15 @@ still hold; these are additions and the exact meanings the text left open).
   needs the phase "air" (after a liftoff, or a first commit with no wheel loaded), so a bounce shorter than the debounce
   gives no second touchdown. The very first commit only sets the phase (no event). `touchdown.x_m`, `z_m` are that wheel's
   contact patch in W. `crash: terrain` is checked for the wheels and the tail point (the other hard points carry their own
-  cause). Every kind fires on entering its condition and re-arms on leaving it.
+  cause). Every kind fires on entering its condition and re-arms on leaving it. A hard point with `crash: "structural"` or
+  `event: "tail_strike"` (the tail of the table) never crashes by touching: touching gives `tail_strike`, and only its load
+  above `gear.hard_crash_n` gives `crash { cause: "structural" }` (review B1: the first version fired the table's
+  `structural` on any touch).
 - The strut rows are chosen so k·ext is the static load of the standard loading (`mass.default_load_lb`, full tanks:
   1052.8 kg, CG 39.3 in): nose 2768 N, each main 3775 N, together 0.06 % under the weight. Another loading moves the
   static pose by ΔN/k (a few cm).
-- The test rig `tests/sim/lib/gear_rig.mjs`: `contactsFromRows(P)` is the «Contacts» table computed from the rows
-  (F7 should check `airframe.contacts` against it), `massFromRows(P, load, fuel)` the mass formulas, `createRig(...)` the
+- The test rig `tests/sim/lib/gear_rig.mjs`: `contactsFromRows(P)` is the «Contacts» table computed from the rows, the
+  `event` and `crash` columns included (F7 should check `airframe.contacts` against it, every field), `massFromRows(P, load, fuel)` the mass formulas, `createRig(...)` the
   RK4 loop at 1/120 s with `gear.loads` at every stage and `gear.commit` after the step: the order F7's `fdm.step` uses.
 
 ### `sim/airdata.js` (F11, ق88)

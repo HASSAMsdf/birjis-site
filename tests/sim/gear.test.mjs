@@ -58,6 +58,11 @@ test("the contact list follows the contract's table (F7 compares airframe.contac
   const n = C[0].pos_s, l = C[1].pos_s, rr = C[2].pos_s;
   near(n[0] - l[0], P.v("gear.wheelbase"), 1e-12, "wheelbase");
   near(rr[1] - l[1], P.v("gear.track"), 1e-12, "track");
+  // the «on contact» column of the table, exactly as airframe.contacts writes it (lane A: the tail has crash "structural")
+  assert.deepEqual(C.map((c) => [c.id, c.event, c.crash]), [
+    ["nose", null, null], ["main_l", null, null], ["main_r", null, null], ["prop", null, "prop_strike"], ["tail", "tail_strike", "structural"],
+    ["belly", null, "belly"], ["wingtip_l", null, "wingtip"], ["wingtip_r", null, "wingtip"], ["fin_top", null, "nose_over"],
+  ]);
   // the mass of the default loading with full tanks
   assert.ok(M.weight_lb > 2200 && M.weight_lb < P.v("weight.max_takeoff") + 1, `weight ${M.weight_lb}`);
 });
@@ -327,11 +332,18 @@ function placed(contactId, att, pen, contacts = C) {
 test("crashes by attitude: propeller strike, tail strike (structural above gear.hard_crash_n), wingtip, nose-over, belly", () => {
   let o = placed("prop", { theta: -40 * DEG }, 0.01);
   assert.ok(o.ev.some((e) => e.kind === "crash" && e.cause === "prop_strike" && e.id === "prop"), JSON.stringify(o.ev));
-  // the tail: 1 cm gives 2000 N (a strike, no damage), 3 cm gives 6000 N (structural)
+  // the tail (crash "structural" in the contract's table): only its load above gear.hard_crash_n is a crash, never the touch
+  // itself. 0.2 cm gives 400 N and 1 cm 2000 N (a strike, no damage), 3 cm gives 6000 N (one structural crash)
+  assert.equal(C.find((c) => c.id === "tail").crash, "structural");
+  o = placed("tail", { theta: 20 * DEG }, 0.002);
+  assert.deepEqual(kinds(o.ev), ["tail_strike"]);
   o = placed("tail", { theta: 20 * DEG }, 0.01);
   assert.deepEqual(kinds(o.ev), ["tail_strike"]);
   near(o.ev[0].pitch_deg, 20, 1e-9, "pitch");
   near(o.r.loads({}).hard.find((h) => h.id === "tail").load_n, P.v("gear.hard_k") * 0.01, 1e-6, "tail load");
+  // still touching, pressed 2 cm further: the load passes gear.hard_crash_n now, a structural crash and no second strike
+  o.r.st.p[1] -= 0.02;
+  assert.deepEqual(kinds(o.g.commit(o.r.kin(), {}, planeGround(0), H)), ["crash:structural"]);
   o = placed("tail", { theta: 20 * DEG }, 0.03);
   assert.deepEqual(kinds(o.ev), ["tail_strike", "crash:structural"]);
   o = placed("wingtip_r", { phi: 30 * DEG }, 0.01);

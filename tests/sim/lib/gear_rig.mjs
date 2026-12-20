@@ -58,7 +58,7 @@ export function contactsFromRows(P) {
     wheel("main_l", xm, -tr / 2, rm, P.v("tire.main_width"), false, "l", 1),
     wheel("main_r", xm, tr / 2, rm, P.v("tire.main_width"), false, "r", 1),
     { id: "prop", kind: "disk", pos_s: S(P.v("prop.plane_x"), 0, P.v("prop.ground_clearance") + D / 2), radius: D / 2, axis_s: [1, 0, 0], event: null, crash: "prop_strike" },
-    { id: "tail", kind: "hard", pos_s: S(tail[0], 0, tail[1]), event: "tail_strike", crash: null },
+    { id: "tail", kind: "hard", pos_s: S(tail[0], 0, tail[1]), event: "tail_strike", crash: "structural" },
     { id: "belly", kind: "hard", pos_s: S(belly[0], 0, belly[1]), event: null, crash: "belly" },
     { id: "wingtip_l", kind: "hard", pos_s: S(tipX, -tipY, tipH), event: null, crash: "wingtip" },
     { id: "wingtip_r", kind: "hard", pos_s: S(tipX, tipY, tipH), event: null, crash: "wingtip" },

@@ -48,6 +48,8 @@
 //   { cause, id }: a contact's own cause on touching (prop_strike, wingtip, belly, nose_over), structural (the tail point's
 //   load above gear.hard_crash_n), gear_collapse (a strut load above gear.collapse_n), terrain (a wheel or the tail point
 //   reaching the ground faster than limit.sink_crash_fps). Every kind fires on entering its condition and re-arms on leaving.
+//   The tail's crash in the contract's table is "structural": a contact with crash "structural" or event "tail_strike" never
+//   crashes by touching, only by its load (a light tail scrape in the flare is a tail_strike, not the end of the flight).
 
 import { FT, KT, DEG } from "./atmosphere.js";
 
@@ -102,6 +104,8 @@ export function createGear(P, contactList) {
   });
   const wheelIdx = C.map((c, i) => (c.kind === "wheel" ? i : -1)).filter((i) => i >= 0);
   const noseI = C.findIndex((c) => c.kind === "wheel" && c.steer);
+  // the contacts whose crash depends on their load (the tail: structural above gear.hard_crash_n), not on touching
+  const loadGated = C.map((c) => c.kind === "hard" && (c.crash === "structural" || c.event === "tail_strike"));
   // the furthest any contact reaches from the S origin plus the strut travel: the "too high to touch" shortcut
   const reach = Math.max(...C.map((c) => len(c.pos_s) + (c.r || 0))) + Math.max(...R.ext) + 1;
 
@@ -351,13 +355,13 @@ export function createGear(P, contactList) {
         S.collapsed[e.i] = over;
       } else {
         if (now && !was) {
-          if (c.crash) ev.push({ t, kind: "crash", cause: c.crash, id: c.id });
+          if (c.crash && !loadGated[e.i]) ev.push({ t, kind: "crash", cause: c.crash, id: c.id });
           if (c.event === "tail_strike") {
             ev.push({ t, kind: "tail_strike", pitch_deg: pitchOf(Rm) });
             if (Math.max(0, e.sink) / FT > R.crashFps) ev.push({ t, kind: "crash", cause: "terrain", id: c.id });
           }
         }
-        if (c.event === "tail_strike") {
+        if (loadGated[e.i]) {
           const over = now && e.N > R.hardCrash;
           if (over && !S.structural) ev.push({ t, kind: "crash", cause: "structural", id: c.id });
           S.structural = over;
