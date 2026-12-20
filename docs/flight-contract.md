@@ -477,3 +477,40 @@ it. Without a `world` the displays build a one-airport world from `airport` (`wo
 - New value: `cht.lean_scale` [100, 500] °F (IM 7-33).
 - `sim/avionics.js`: oil becoming hotter than `oil.temp_max` on LEAN or SYSTEM returns both strips to ENGINE (IM 7-32), like
   the red engine speed (IM 7-30), once when it happens; `sim/systems.js` now passes `eng.oilT_f` to the avionics.
+
+## Review of steps B3 and B4 (track cessna-flight, decisions ق47–ق49)
+Nine findings of the display review, each with a test in `tests/sim/display_review.test.mjs` (plus
+`tests/sim/avionics-gdu.test.mjs` for the transponder) that failed before its fix.
+
+- `sim/avionics.js`:
+  - **Joystick pages**: `map.joystick.range_pages` and `pan_pages` in `data/avionics.json` (confirmed false). A turn
+    on another page and a push there do nothing (`joyTurn` / `joyPush` return false). `setPage` to another page sets
+    `map.pan = false`, `map.ptr = null`.
+  - **Traffic map**: the joystick steps `mfd.tfcRange` through `av.traffic_ring_pairs_nm` (a new training value, default pair
+    `map.traffic_ranges_nm.default` = 2/6, CRG p76-77). `av.out.mfd.page.traffic` gains `rings_nm` (the pair) and
+    `range_nm` (the outer ring). `mfd.tfcRange` is saved with the MFD state (an old save without it opens on the default).
+  - **Menus**: a `push` of the small FMS knob closes the open menu of that unit (`menus.rules.fms_push`, CRG p53 for the
+    map setup).
+  - **Transponder**: `S.prev.xpdrPw` (was the unit powered last step). The first powered step in the air turns GND into ALT.
+    Landing switches back to GND only when the unit was powered on both steps. A save from before the flag counts as a
+    power-up on its first step (a GND left in the air by the old bug becomes ALT).
+- `site/v2/flight/pfd_av.js`:
+  - `editField(ctx, s, x, y, px, charPos)`: the entry field with its character box, shared with `mfd_av.js`. `winFpl`
+    draws `w.ins` (stage `ident`: the letters and the box; `confirm`: the field and ENT TO INSERT), no longer the empty row.
+  - `blinks(A, unit, full)`: the unit's own softkeys, plus the AFCS flashes and the selected-altitude alert when `full`
+    (the PFD picture). `unitSig` passes them, so the normal MFD's signature does not follow a PFD key's blink.
+  - `altMetresBoxes(L, A, V)` → `{ sel, cur }`: the two metres boxes of ALT UNIT METERS. `drawAltBoxes` draws them.
+    `displays.js` `drawAltTape` gets `top` (the tape clips below `sel`) and `gap` (no tape number in `cur`'s band).
+  - `labelPlacer(ctx, R, keep)` → `{ side(x, y, dx, lines), centre(s, x, y, px, col, maxW) }`, and `rectsHit`: map labels
+    whole inside R, never over a `keep` rect, preferring places clear of earlier labels, left out when nothing fits.
+    `drawInset` uses it, with keep-outs for its orientation, range box, DCLTR and pointer box. A flight plan waypoint is
+    named once, by the leg label.
+- `site/v2/flight/mfd_av.js`:
+  - `drawMap` places its labels with `labelPlacer`. Keep-outs come from `ownTexts()` (orientation, north pointer, range
+    box with DCLTR, the pointer's box sized by its lines), the range ring's label, and `o.keep`. `pageNavMap` passes
+    the group indicator's box (`groupBox`). The pointer's feature (`nearFeature`) is found before the labels.
+  - `sideText` is gone.
+  - `pageTraffic` draws the range box with the outer ring.
+- `site/v2/flight/displays.js` `drawPfd`: in reversion the inset is not drawn while the PFD has a window, menu or
+  confirmation (ق40).
+
