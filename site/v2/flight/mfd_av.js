@@ -535,7 +535,9 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     y += 20;
     if (F.approach) { text(ctx, `${F.approach.name || "APPROACH"} ${F.approach.apt || ""}${F.approach.trans ? " " + F.approach.trans : ""}`, P.x + 12, y, 13, C.white, "left", 700, P.w - 24); y += 18; }
     if (F.tempComp) { text(ctx, `TEMP COMP ${isNum(F.tempComp.temp_c) ? Math.round(F.tempComp.temp_c) : "--"}°C`, P.x + 12, y, 13, C.cyan); y += 18; }
-    // a direct-to to a waypoint outside the plan: its own row on top (ours, decision ق44)
+    text(ctx, "DTK", xd, y, 12, C.grey, "right"); text(ctx, "DIS", xs, y, 12, C.grey, "right"); text(ctx, "ALT", xa, y, 12, C.grey, "right");
+    y += 18;
+    // a direct-to to a waypoint outside the plan: its own row on top, under the column names (ours, decision ق44)
     const dtoRow = F.dto && !legs.some((L) => L.active && L.ident === F.dto);
     if (dtoRow) {
       text(ctx, "D", P.x + 10, y + 1, 15, C.magenta); seg(ctx, P.x + 8, y + 1, P.x + 24, y + 1, C.magenta, 2); poly(ctx, [P.x + 27, y + 1, P.x + 20, y - 4, P.x + 20, y + 6], C.magenta, null);
@@ -543,8 +545,7 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       if (g && g.active === F.dto) { text(ctx, isNum(g.dtk) ? hdg3(g.dtk) + "°" : "", xd, y + 1, 15, C.magenta, "right"); text(ctx, disTxt(g.dis_nm), xs, y + 1, 15, C.magenta, "right"); }
       y += 22; seg(ctx, P.x + 6, y - 10, P.x + P.w - 6, y - 10, C.dim, 1);
     }
-    text(ctx, "DTK", xd, y, 12, C.grey, "right"); text(ctx, "DIS", xs, y, 12, C.grey, "right"); text(ctx, "ALT", xa, y, 12, C.grey, "right");
-    y += 14;
+    y -= 4;
     const rows = legs.map((L, i) => ({ L, i }));
     if (c && F.ins) rows.splice(c.row, 0, { ins: F.ins });
     if (c && !F.ins && c.row >= legs.length) rows.push({ end: true });
