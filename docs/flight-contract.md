@@ -1428,3 +1428,94 @@ a ground 2 km down (no ground effect).
 
 The stall agreement is partly by construction: F4 set the ratios of `fdm.clmax_flaps` from these three speeds (ق84). The
 rest came out of the geometry and the game values with no tuning.
+
+## Phase 4, F12: `sim/autopilot.js` as built (ق105–ق107)
+The servos of the GFC 700: what the pitch, roll and pitch-trim servos do with the flight director's commands. The mode
+logic and the commands stay in `sim/afcs.js` (`sys.out.ap`); this module only moves the controls. Pure, imports only
+`sim/atmosphere.js`.
+```js
+createAutopilot(P) → ap
+ap.step(h, apOut, sens, ctl) → { elevator, aileron, ap_elev, ap_ail, ap_trim }
+ap.state() → { engaged, pitch: { effort, integ }, roll: { effort, integ }, load, trim }      // tests, debug overlay
+ap.serialize() → { v: 1, engaged, pitch: { x, i, c }, roll: { x, i, c }, load, trim }      // plain JSON, no −0
+ap.restore(o)   // throws on another v      ap.reset()
+```
+- **Reads.** `apOut` = `sys.out.ap`: `on`, `cws`, `trim_interrupt`, `cmd_pitch_deg`, `cmd_roll_deg`, `met.available`.
+  `sens` = the last step's `fdm.sens()`: `pitch_deg`, `roll_deg`, `w_b`. `ctl.trim` (the wheel's stops). Rows:
+  `apsv.pitch_gains` and `apsv.roll_gains` ([per ° of error, per °·s, per °/s of the error's rate]), `apsv.rate`
+  ([pitch, roll], effort per second), `apsv.authority` ([elevator, aileron], travel at full effort),
+  `apsv.autotrim_thresh` (now a pair [start, stop]), `apsv.autotrim_tau_s` (new, right after it) and, read only,
+  `afcs.cmd_rate_dps` (the most the command's own rate counts in the rate term).
+- **Outputs.** `elevator` / `aileron` ADD to the pilot's `ctl.elevator` / `ctl.aileron` (the loop sums, aero clamps the
+  sum to −1..1). `ap_elev` / `ap_ail` = the servo effort −1..1 (+ nose up / right wing down) → `env.ap_elev` /
+  `env.ap_ail`: the AFCS's ELE/AIL mistrim (`afcs.mistrim_frac` for `afcs.mistrim_s`) and the systems' PITCH TRIM
+  (`sys.pitch_trim_annun`) read them. `ap_trim` ∈ {−1, 0, +1} → `env.ap_trim`.
+- **The law (ق105).** Engaged = `on && !cws` with both commands present; otherwise every output is exactly 0 that same
+  step and the state is cleared (the clutches open; engaging again starts from no effort). Per axis: u = Kp·e + I + Kd·ė,
+  e = command − attitude (roll wrapped), ė = the command's rate (from the last step, within `afcs.cmd_rate_dps`) minus the
+  Euler attitude rate, I += Ki·e·h held while u sits at a stop in e's direction; the effort follows u at most `apsv.rate`
+  per second and never past ±1 (the clutch's torque); the surface gets effort × `apsv.authority`.
+- **Autotrim (ق106).** load = the pitch effort through a first-order lag of `apsv.autotrim_tau_s`. The trim servo starts
+  the load's way when |load| > `apsv.autotrim_thresh[0]` and stops the step the effort itself falls below
+  `apsv.autotrim_thresh[1]` or changes sign; the load then restarts from that effort. `ap_trim` is 0 while not engaged,
+  with `trim_interrupt`, with `met.available === false` (trim or AFCS failure, no AP power, PFT not passed) and at the
+  stop it would run into.
+- **What F9 does with `env.ap_trim`** (this checkout's systems do not yet): move `ctl.trim` by
+  `ap_trim × sys.met_trim_rate × h` within the wheel's travel — the MET's path and rate (`trim_cmd` has the same scale).
+  The systems may gate it again on their own power and failure state.
+- **The pitch gains are the outer loops' gains too.** The AFCS commands θ + γ_wanted − γ_measured in VS/ALT/ALTS/GS/GP
+  (`fromVs`) and θ + k·ΔV in FLC, so the servo's pitch error is the flight-path (or speed) error. On this uncalibrated
+  aircraft ALT hold, 15–25 s after a 1-s yoke pull, stays calm (|VS| ≤ 25 fpm at 65, 100 and 118 KIAS) for pitch Kp
+  0.06–0.10, Ki 0.02–0.04, Kd 0.04–0.10, and starts to porpoise (a |VS| 50–500 fpm limit cycle) from Kp 0.12, Ki 0.05 or
+  Kd 0.2 up. The tuned rows: pitch [0.1, 0.04, 0.06] (the first idea, [0.3, 0.08, 0.15], tracked a pitch step in 1 s but
+  porpoised at ±300 fpm), roll [0.1, 0.005, 0.08] (higher roll gains raise the HDG overshoot at 65 KIAS; ×0.5 to ×3
+  stayed stable).
+
+### The mini loop `tests/sim/lib/miniloop.mjs` (a test helper; F13's `sim/loop.js` replaces it)
+```js
+createMiniLoop({ P, sys, fdm, airdata, autopilot, engine?, arrays = {}, trimStandIn = true }) → loop
+loop.step(h) → { servo, env }      loop.run(seconds, h = 1/120, each?) → steps
+loop.servo / loop.env / loop.ad    loop.standIn = { torque, trim }   // steps that used each stand-in
+```
+- The order of «Later steps» `sim/loop.js` exactly: (1) `ctl = { ...sys.out.ctl, flaps_deg, trim }` (the chocks are the
+  fdm's own state), (2) `autopilot.step(h, sys.out.ap, the last fdm.sens(), ctl)`, its `elevator` / `aileron` added,
+  (3) `fdm.step(h, { ctl, eng, fuel })`, (4) `airdata.step(h, fdm.sens(), sys.out)`, (5) `env = { ...fdm.env(), ias_kt,
+  vs_fpm, palt_ft, alt_ft (ADC), ap_elev, ap_ail, ap_trim, ...arrays }`, (6) `sys.step(h, env)`. A test with fakes checks it.
+- Two stand-ins for F9, counted: `eng.torque_nm` from `engine.propTorque(rpm, tas, rho)` while `sys.out.eng.torque_nm`
+  is not a number; and the autotrim: when `ap_trim ≠ 0` and `sys.step` left `out.trim` unchanged, the loop sets
+  `ctl.trim` at `sys.met_trim_rate`. `tests/sim/autopilot.test.mjs` probes whether the systems move the trim themselves
+  and then requires the trim stand-in count to be 0 (after F9) or to run (before).
+
+### Tests, as built (`tests/sim/autopilot.test.mjs`, 17 tests, about 9 s; the numbers are printed with `t.diagnostic`)
+Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc`, the encoders, the PFD CDI softkey,
+`nav.crs`), the systems in the air start, the fdm trimmed level at 4000 ft, 1/120 s.
+
+| check | target | now (uncalibrated) |
+|---|---|---|
+| ROL after CWS in a 15° bank | ±1° | 0.11° |
+| HDG 90° change, overshoot (100 KIAS / 65 KIAS flaps 30 aft CG) | ≤ 5° | −0.04° / 3.59° |
+| ALT through those turns | ±20 ft | 2.7 / 3.0 ft |
+| VS 700 fpm at full power (from 12 s after the key) | ±100 fpm | 6 fpm |
+| ALTS → ALT 1000 ft up: overshoot, then hold | ±20 ft | 1.0 ft, 14.4 ft |
+| FLC 75 kt from 107 KIAS cruise, full power (from 30 s) | ±3 kt | 1.8 kt |
+| NAV on the XDR VOR (NAV2), course direct | ≤ 0.5 dot | 0.36 dot |
+| a 1-s yoke pull in ALT (65 KIAS flaps 30 aft / 118 KIAS): deviation, then \|VS\| 15–25 s after | ≤ 30 ft, ≤ 100 fpm | 9.2 / 18.4 ft, 1 / 6 fpm |
+| trim failed, the wheel rolled half its range nose up in ALT | ELE DN, PTRM, PITCH TRIM | ELE DN and PITCH TRIM at 5.8 s, effort −0.52 |
+| the same with the autotrim working | unloaded, no alert | effort −0.012 |
+
+Also: AP DISC (outputs 0 from the press, TRIM INT while held, the AP stays off, the wheel still), the servo law alone
+(rate and torque limits, no wind-up, the roll wrap, the autotrim's gust immunity, hysteresis and gating),
+serialize/restore bit for bit, and a deterministic closed loop in turbulence with a restored servo flying on.
+
+### To re-check after the merge with F9 and after F10's calibration
+1. With the systems' own autotrim the probe reads "yes", the trim stand-in count must be 0, and the "trim motor failed"
+   test's working half must still unload the servo through the systems.
+2. With `sys.out.eng.torque_nm` given, the torque stand-in count must be 0.
+3. After F10 changes the aerodynamics, re-run this file: if the porpoising, HDG or VS tests fail, re-tune `apsv.*`
+   inside the calm range above — never widen a target.
+4. F13 replaces the mini loop in these tests by `sim/loop.js`.
+
+Seen on the way, not F12's: full throttle in level flight runs the engine to 2750–2780 RPM at 124–127 KIAS, above
+`engine.rpm_max` (2700; review R6's item). In ALT hold at 62–70 KIAS with the power fixed, light turbulence lets the
+speed decay to 34–45 KIAS at the 15° pitch limit with 20–71 ft deviations: the AFCS has no underspeed protection and the
+pilot owns the power.

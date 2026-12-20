@@ -34,7 +34,8 @@
 //   trim servo runs the load's way once |load| exceeds apsv.autotrim_thresh[0] (a short gust does not move the trim) and
 //   stops as soon as the effort itself falls below apsv.autotrim_thresh[1] or changes sign — the load is relieved — and
 //   the sustained load starts again from that effort (stopping on the lagged load runs the trim past and hunts). So the
-//   trim takes the sustained load off the pitch servo (IM Supplement 3: the autotrim relieves the pitch servo's load).
+//   trim takes the sustained load off the pitch servo (the IM's KAP 140 supplement: the autotrim relieves the pitch servo's
+//   load; CRG p113: overpowering the pitch controls makes the autotrim run).
 //   It stays off while AP DISC / TRIM INT is held (out.ap.trim_interrupt), when the trim servo is not available
 //   (out.ap.met.available false: a trim failure, the AFCS failed, no power, the preflight test not passed) and at the trim
 //   wheel's stop in the direction it would run. With the trim failed the pitch servo keeps the load and the mistrim alerts
