@@ -8,16 +8,24 @@
 // Game simplifications (decision 9 in docs/flight-decisions.md, and these):
 // - Buses: battery and alternator feed the main bus; ESS is fed by the main bus, or by the standby
 //   battery when STBY BATT is ARM and the main bus is below elec.stby_handover (back above it +
-//   sys.stby_hyst_v). PFD on ESS; MFD, radios and audio on AVN1; autopilot on AVN2; lights,
-//   pitot heat, fuel pump, flaps motor and starter on the main bus. Loads are constant currents
-//   (sys.load_*), drawn while their switch is on, their breaker is IN and a source is connected.
+//   sys.stby_hyst_v). Lights, pitot heat, fuel pump, flaps motor and starter on the main bus. Loads are
+//   constant currents (sys.load_*), drawn while their switch is on, their breaker is IN and a source is connected.
 // - Breakers (the 30 named rows of data/cockpit-controls.json, IM 7-46): out.feed[load] = the load's bus is
 //   live and its breaker IN (PFD, ADC/AHRS, NAV1/GPS/ENG have two feeds, ESS and AVN 1: either one is enough).
-//   What follows them now: the AVN 1 / AVN 2 buses (AVN 1 / AVN 2 breakers), the PFD (two feeds), fuel pump,
-//   lights, pitot heat, flaps motor, outlet, the starter and the hour meter (WARN), ALT FIELD, the standby
-//   battery's link to ESS (STDBY BATT), and on top of their decision-9 bus the MFD (MFD breaker), the audio
-//   panel (AUDIO) and the autopilot with the electric trim (AUTO PILOT). The per-unit power of the avionics
-//   (COM1/COM2/NAV2/XPDR/DME/ADC/AHRS on their own breakers and buses) is read from out.feed by step B2.
+//   What follows them: the AVN 1 / AVN 2 buses (AVN 1 / AVN 2 breakers), fuel pump, lights, pitot heat, flaps
+//   motor, outlet, the starter and the hour meter (WARN), ALT FIELD, the standby battery's link to ESS (STDBY BATT),
+//   and every avionics unit (decision 33, step B2): out.pwr.{pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap,
+//   adc, ahrs, dme, gps} = the feed of its own breaker(s), so the PFD, ADC/AHRS, NAV1 and COM1 work on ESS alone,
+//   the MFD, XPDR, NAV2, COM2, audio panel and autopilot are on AVN 2, the DME on AVN 1 (out.pwr.radios = any of
+//   the four radios, for the page's power words).
+// - The avionics (step B2, decision 33): given opts.avionics (data/avionics.json) and opts.world (data/world.json),
+//   createSystems makes ONE sim/avionics.js createAvionics. Every input whose state key data/avionics.json routes
+//   reaches it (set, press, release, turn, move), it is stepped once per step() (and with dt 0 after each input, so
+//   it always has the power of this instant) with the per-unit power above, and out.radio/ap/nav/lamps become views
+//   of its out (out.av = the whole of it). One owner per behaviour: the avionics own the radios, the audio panel,
+//   the AFCS (modes, HDG sync, CWS, the manual electric trim command) and the PFD knobs; the systems own the buses,
+//   the engine, the trim wheel's movement (at the AFCS's command), the standby instruments and every switch position.
+//   Without opts.avionics (node tests of the systems alone) the simple decision-9 logic below stays the fallback.
 // - Manual electric trim (CRG p117): ctl.trim moves at sys.met_trim_rate only while both halves (ap.met_l,
 //   ap.met_r) are pushed the same way, with autopilot power and AP DISC / TRIM INT not held; using it
 //   disconnects the simple autopilot. One half alone does nothing.
@@ -51,18 +59,33 @@
 
 import { createRng } from "./rng.js";
 import { createEngine } from "./engine.js";
+import { createAvionics } from "./avionics.js";
 
 const SUBSTEP = 1 / 120;     // the fixed step; larger dt is split into steps of at most this
 const FLASH_S = 0.3;         // UI: a pressed key's lamp lights this long (press feedback)
 const MAX_EVENTS = 256;      // events kept when nobody drains them
+const KT_MS = 0.514444;      // unit conversion: 1 kt in m/s
 export const PUSH = ".push"; // sw[stateKey + PUSH]: how many times a knob with positions.push was pushed
 
 // positions.push of a knob (encoders and continuous knobs alike), or null; an array of detents has none
 const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
 
+// The avionics failures (step B2): our name -> the name sim/avionics.js takes as input("fail", name, on). Without
+// opts.avionics they are only recorded in out.fail.
+export const AV_FAILURES = {
+  com1_tune: "com1_tune", com2_tune: "com2_tune",
+  afcs_pitch: "pitch", afcs_roll: "roll", afcs_trim: "trim", afcs_system: "system", afcs_pft: "pft",
+};
 export const FAILURES = [
   "vacuum", "alternator", "alt_field_trip", "mag_left_rough", "mag_right_rough", "engine",
-  "pfd", "mfd", "stby_batt_flat", "pitot_blocked", "eng_pump",
+  "pfd", "mfd", "stby_batt_flat", "pitot_blocked", "eng_pump", ...Object.keys(AV_FAILURES),
+];
+// the avionics units of out.pwr (sim/avionics.js PWR_KEYS) and the breaker load that feeds each one
+const AV_UNITS = ["pfd", "mfd", "com1", "com2", "nav1", "nav2", "xpdr", "audio", "ap", "adc", "ahrs", "dme", "gps"];
+// the audio panel's ON/OFF keys and their name in the radios' out.audio.sel
+const AUDIO_SEL = [
+  ["audio.com1", "com1"], ["audio.com2", "com2"], ["audio.nav1", "nav1"], ["audio.nav2", "nav2"], ["audio.dme", "dme"],
+  ["audio.mkr", "mkr"], ["audio.pa", "pa"], ["audio.spkr", "spkr"], ["audio.pilot", "pilot"], ["audio.coplt", "coplt"],
 ];
 
 const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
@@ -97,6 +120,9 @@ export function createSystems(P, opts = {}) {
   const variant = opts.variant === "2023+" ? "2023+" : "2017-2022";
   const startMode = opts.start || "cold";
   if (!["cold", "running", "air"].includes(startMode)) throw new Error(`systems: unknown start "${startMode}"`);
+  const AVD = opts.avionics || null;
+  const WORLD = opts.world || null;
+  if (AVD && !WORLD) throw new Error("systems: opts.avionics needs opts.world (data/world.json)");
 
   const v = (id) => P.v(id);
   const E = createEngine(P);
@@ -216,6 +242,7 @@ export function createSystems(P, opts = {}) {
     flash: {},
     ptTimer: 0,
     env: { ...ENV_DEFAULT },
+    envGiven: {},     // the numbers and booleans of the last env the caller gave (no defaults): what the avionics see
     d: null,          // derived values of the last step (read by writeOut)
     rng: 0,
   };
@@ -241,12 +268,15 @@ export function createSystems(P, opts = {}) {
     let targetRpm;
     if (startMode === "running") {
       env = { ...ENV_DEFAULT, ...(opts.env || {}) };
+      S.envGiven = pick(opts.env);
       const gr = v("engine.ground_rpm");
       targetRpm = 0.5 * (gr[0] + gr[1]);
     } else {
       const [altFt, ktas, rpm] = v("sys.air_start");
       const a = isa(altFt);
-      env = { ...ENV_DEFAULT, tas_ms: ktas * 0.514444, rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft: altFt, ...(opts.env || {}) };
+      const air = { tas_ms: ktas * KT_MS, rho: a.rho, oat_c: a.oat_c, onGround: false, alt_ft: altFt, ...(opts.env || {}) };
+      env = { ...ENV_DEFAULT, ...air };
+      S.envGiven = pick(air);
       targetRpm = rpm;
       Object.assign(S.sw, { "lights.strobe": "ON", "ctl.park": "OFF" });
     }
@@ -269,16 +299,38 @@ export function createSystems(P, opts = {}) {
     S.battSoc = 1;
   } else if (opts.env) {
     S.env = pickEnv({ ...ENV_DEFAULT, ...opts.env });
+    S.envGiven = pick(opts.env);
   }
 
-  function pickEnv(env) {
+  // the finite numbers and the booleans of an env (what the state keeps of it)
+  function pick(env) {
     const o = {};
     for (const [k, x] of Object.entries(env || {})) {
       if (typeof x === "number" && Number.isFinite(x)) o[k] = x;
       else if (typeof x === "boolean") o[k] = x;
     }
-    return { ...ENV_DEFAULT, ...o };
+    return o;
   }
+  function pickEnv(env) {
+    return { ...ENV_DEFAULT, ...pick(env) };
+  }
+
+  // ---- the avionics (step B2) ----
+  // The parked defaults of the avionics' env: the first parking spot (else the ramp spot, else the field) of the home
+  // airport of data/world.json (its first airport), at its elevation, standing still.
+  const HOME = (() => {
+    const apt = (WORLD && Array.isArray(WORLD.airports) && WORLD.airports[0]) || null;
+    const spot = (apt && Array.isArray(apt.parking) && apt.parking[0]) || (apt && apt.ramp_spot) || null;
+    const pos = spot && Array.isArray(spot.pos) ? spot.pos : apt && Array.isArray(apt.pos) ? apt.pos : [0, 0];
+    return { x: Number(pos[0]) || 0, z: Number(pos[1]) || 0, hdg: spot && Number.isFinite(spot.hdg) ? spot.hdg : 360, elev: apt && Number.isFinite(apt.elev_ft) ? apt.elev_ft : 0 };
+  })();
+  let envArrays = {};   // the arrays of the last env (traffic, radioMessages, messages): data of this step, not state
+  const makeAv = (start, radioInit) => createAvionics(P, {
+    data: AVD, world: WORLD, controls: { controls: ctlRows }, variant, seed: opts.seed == null ? 1 : opts.seed, start,
+    checklists: opts.checklists, radioInit,
+  });
+  let av = AVD ? makeAv(startMode) : null;
+  const avRoute = (k) => (av ? av.route(k) : null);
 
   // ---- electrical helpers ----
   const ocvMain = (soc) => (soc <= 1e-9 ? 0 : table(battOcv, soc));
@@ -332,9 +384,13 @@ export function createSystems(P, opts = {}) {
     const txHeld = Object.keys(S.held).some((k) => k.startsWith("radio.ptt") && S.held[k]);
     const avn1Sw = isOn("elec.avn1") && loadCbIn("avn1");
     const avn2Sw = isOn("elec.avn2") && loadCbIn("avn2");
+    // the autopilot engaged and a transmitter keyed (the avionics' state of their last step, else the simple logic's)
+    const apOn = av ? !!(av.out.ap && av.out.ap.on) : S.ap.on;
+    const txOn = av ? !!(av.out.radio && av.out.radio.tx && av.out.radio.tx.on) : false;
     let base = 0;
-    if (avn1Sw) base += L.avn1 + (txHeld ? L.tx : 0);
-    if (avn2Sw) base += L.avn2 + (S.ap.on ? L.ap : 0);
+    if (avn1Sw) base += L.avn1 + (!av && txHeld ? L.tx : 0);
+    if (avn2Sw) base += L.avn2 + (apOn ? L.ap : 0);
+    if (txOn) base += L.tx;
     if (isOn("lights.beacon") && loadCbIn("beacon")) base += L.beacon;
     if (isOn("lights.land") && loadCbIn("land")) base += L.land;
     if (isOn("lights.taxi") && loadCbIn("taxi")) base += L.taxi;
@@ -420,14 +476,16 @@ export function createSystems(P, opts = {}) {
       } else S.gi275On = false;
     }
 
+    // every avionics unit: the feed of its own breaker(s) (a load without a breaker row would keep its bus: none today)
     const pw = {
       pfd: fed("pfd", essPow) && !F.pfd,
-      mfd: avn1Pow && loadCbIn("mfd") && !F.mfd,
+      mfd: fed("mfd", avn2Pow) && !F.mfd,
+      com1: fed("com1", essPow), com2: fed("com2", avn2Pow), nav1: fed("nav1", essPow), nav2: fed("nav2", avn2Pow),
+      xpdr: fed("xpdr", avn2Pow), audio: fed("audio", avn2Pow), ap: fed("ap", avn2Pow),
+      adc: fed("adc", essPow), ahrs: fed("ahrs", essPow), dme: fed("dme", avn1Pow), gps: fed("gps", essPow),
+      radios: false,
       gi275,
       gi275Battery: S.gi275Batt,
-      radios: avn1Pow,
-      audio: avn1Pow && loadCbIn("audio"),
-      ap: avn2Pow && loadCbIn("ap"),
       flapsMotor: fed("flaps", mainPow),
       starter: starterOn && mainV > starterMinV,
       fuelPump: isOn("fuel.pump") && fed("fuel_pump", mainPow),
@@ -438,6 +496,7 @@ export function createSystems(P, opts = {}) {
       },
       pitotHeat: isOn("elec.pitot_heat") && fed("pitot_heat", mainPow),
     };
+    pw.radios = pw.com1 || pw.com2 || pw.nav1 || pw.nav2;
 
     // --- fuel supply and engine ---
     const sel = S.sw["fuel.selector"];
@@ -483,22 +542,30 @@ export function createSystems(P, opts = {}) {
     } else S.flapsMoving = false;
     if (wasMoving && !S.flapsMoving && !pw.flapsMotor) emit("flaps", { deg: Math.round(S.flaps * 10) / 10, stopped: "power" });
 
-    // --- autopilot power ---
-    if (S.ap.on && !pw.ap) { S.ap.on = false; emit("ap_disc", { reason: "power" }); }
-    if (S.ap.fd && (!pw.ap || !pw.pfd)) { S.ap.fd = false; S.ap.on = false; S.ap.lmode = "ROL"; S.ap.vmode = "PIT"; }
+    // --- autopilot power (the simple logic; with the avionics the AFCS disconnects itself) ---
+    if (!av) {
+      if (S.ap.on && !pw.ap) { S.ap.on = false; emit("ap_disc", { reason: "power" }); }
+      if (S.ap.fd && (!pw.ap || !pw.pfd)) { S.ap.fd = false; S.ap.on = false; S.ap.lmode = "ROL"; S.ap.vmode = "PIT"; }
+    }
     const elev = Number(env.ap_elev) || 0;
-    S.ptTimer = S.ap.on && Math.abs(elev) > ptForce ? S.ptTimer + dt : 0;
+    S.ptTimer = apOn && Math.abs(elev) > ptForce ? S.ptTimer + dt : 0;
 
-    // --- manual electric trim: both halves the same way (CRG p117), AP power, TRIM INT not held ---
-    const ml = S.sw["ap.met_l"];
-    const metWay = ml === S.sw["ap.met_r"] ? (ml === "NOSE UP" ? 1 : ml === "NOSE DN" ? -1 : 0) : 0;
-    const metCmd = metWay && pw.ap && !S.held["ap.disc"] ? metWay : 0;
-    if (metCmd !== S.metCmd) emit("trim", { cmd: metCmd });
+    // --- manual electric trim: both halves the same way (CRG p117), AP power, TRIM INT not held. With the avionics
+    // the AFCS gives the command (out.ap.trim_cmd: it also needs its preflight test passed, and disconnects the AP);
+    // the systems move the trim wheel at sys.met_trim_rate either way ---
+    let metCmd;
+    if (av) metCmd = pw.ap ? Math.sign(Number(av.out.ap && av.out.ap.trim_cmd) || 0) : 0;
+    else {
+      const ml = S.sw["ap.met_l"];
+      const metWay = ml === S.sw["ap.met_r"] ? (ml === "NOSE UP" ? 1 : ml === "NOSE DN" ? -1 : 0) : 0;
+      metCmd = metWay && pw.ap && !S.held["ap.disc"] ? metWay : 0;
+      if (metCmd !== S.metCmd) emit("trim", { cmd: metCmd });
+    }
     S.metCmd = metCmd;
     if (metCmd) {
       const tp = ctl("ctl.trim").positions;
       S.sw["ctl.trim"] = clamp((Number(S.sw["ctl.trim"]) || 0) + metCmd * metRate * dt, tp.min, tp.max);
-      if (S.ap.on) { S.ap.on = false; emit("ap_disc", { reason: "met" }); }
+      if (!av && S.ap.on) { S.ap.on = false; emit("ap_disc", { reason: "met" }); }
     }
 
     // --- flash timers ---
@@ -535,6 +602,15 @@ export function createSystems(P, opts = {}) {
   function lampsNow(d) {
     const pw = d.pw;
     const lamps = {};
+    if (av) {
+      // the audio panel's and the AFCS's lamps are the avionics' (radios, AFCS); the systems keep BACKUP and the press flash
+      if (pw.pfd && S.sw["disp.backup"] === "ON") lamps.display_backup = true;
+      for (const id of Object.keys(S.flash)) {
+        const c = ctlById.get(id);
+        if (c && keyPowered(c.state_key, pw)) lamps[id] = true;
+      }
+      return { ...lamps, ...(av.out.lamps || {}) };
+    }
     if (pw.audio) {
       if (S.sw["audio.mic"] === "COM1") lamps.aud_com1 = true;
       if (S.sw["audio.mic"] === "COM2") lamps.aud_com2 = true;
@@ -562,7 +638,8 @@ export function createSystems(P, opts = {}) {
     if (k.startsWith("audio.")) return pw.audio;
     if (k.startsWith("pfd.") || k.startsWith("fms.")) return pw.pfd;
     if (k.startsWith("mfd.")) return pw.mfd;
-    if (k.startsWith("radio.") || k.startsWith("xpdr.")) return pw.radios;
+    if (k.startsWith("xpdr.")) return pw.xpdr;
+    if (k.startsWith("radio.")) return pw.radios;
     return true;
   }
   function writeOut() {
@@ -590,35 +667,144 @@ export function createSystems(P, opts = {}) {
     out.trim = Number(S.sw["ctl.trim"]) || 0;
     out.alt_static = S.sw["air.alt_static"] === "ON";
     out.annun = d.annun.slice();
-    out.radio = {
-      com_active: S.radio.com[0] / 1000, com_stby: S.radio.com[1] / 1000,
-      nav_active: S.radio.nav[0] / 1000, nav_stby: S.radio.nav[1] / 1000,
-      mic: S.sw["audio.mic"], tx: d.txHeld && d.pw.radios,
-      com_vol: Number(S.sw["radio.com_vol"]) || 0, nav_vol: Number(S.sw["radio.nav_vol"]) || 0,
-    };
-    out.ap = {
-      on: S.ap.on, fd: S.ap.fd, lmode: S.ap.lmode, vmode: S.ap.vmode, hdg_bug_deg: S.ap.hdg,
-      alt_sel_ft: S.ap.altSel, vs_fpm: S.ap.vs, alt_hold_ft: S.ap.altHold, pitch_ref_deg: S.ap.pitchRef,
-      trim_cmd: S.metCmd || 0, cws: S.ap.on && !!S.held["ap.cws"],
-    };
     out.feed = { ...(d.feed || {}) };
-    out.nav = { baro_inhg: S.nav.baro / 100, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100, crs_deg: S.nav.crs };
-    out.disp = { reversion: S.sw["disp.backup"] === "ON" || !d.pw.mfd || S.fail.pfd };
+    if (av) {
+      // views of the avionics' out (displays.js, ui.js and main.js read these names); out.av = the whole of it
+      const A = av.out;
+      const R = A.radio || {};
+      const N = A.nav || {};
+      out.av = A;
+      out.radio = { ...R, tx: !!(R.tx && R.tx.on), tx_com: R.tx && R.tx.on ? R.tx.com : null };
+      // the AFCS's own out.ap (it already carries the Phase 3 names lmode/vmode/hdg_bug_deg/...), and the three names the
+      // PFD's status box reads: the armed lateral and vertical modes and the altitude ALT holds
+      const ap = A.ap || {};
+      const va = ap.vert && Array.isArray(ap.vert.armed) ? ap.vert.armed : [];
+      out.ap = {
+        ...ap, armed_l: (ap.lat && ap.lat.armed) || null, armed_v: va.length ? va.join(" ") : null,
+        alt_ref_ft: ap.vert && ap.vert.active === "ALT" && Number.isFinite(ap.alt_ref) ? ap.alt_ref : null,
+      };
+      out.nav = {
+        baro_inhg: N.baro_inhg, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100,
+        crs_deg: Number.isFinite(N.crs_deg) ? N.crs_deg : null,
+        cdi_src: N.cdi ? N.cdi.source : null, cdi_dots: N.cdi && Number.isFinite(N.cdi.dev_dots) ? N.cdi.dev_dots : null,
+      };
+      out.disp = { reversion: !!A.reversion };
+    } else {
+      out.radio = {
+        com_active: S.radio.com[0] / 1000, com_stby: S.radio.com[1] / 1000,
+        nav_active: S.radio.nav[0] / 1000, nav_stby: S.radio.nav[1] / 1000,
+        mic: S.sw["audio.mic"], tx: d.txHeld && d.pw.com1,
+        com_vol: Number(S.sw["radio.com_vol"]) || 0, nav_vol: Number(S.sw["radio.nav_vol"]) || 0,
+      };
+      out.ap = {
+        on: S.ap.on, fd: S.ap.fd, lmode: S.ap.lmode, vmode: S.ap.vmode, hdg_bug_deg: S.ap.hdg,
+        alt_sel_ft: S.ap.altSel, vs_fpm: S.ap.vs, alt_hold_ft: S.ap.altHold, pitch_ref_deg: S.ap.pitchRef,
+        trim_cmd: S.metCmd || 0, cws: S.ap.on && !!S.held["ap.cws"],
+      };
+      out.nav = { baro_inhg: S.nav.baro / 100, sb_baro_inhg: S.nav.sb / 100, gi275_baro_inhg: S.nav.gi / 100, crs_deg: S.nav.crs };
+      out.disp = { reversion: S.sw["disp.backup"] === "ON" || !d.pw.mfd || S.fail.pfd };
+    }
     out.lamps = lampsNow(d);
     out.fail = { ...S.fail };
     out.t = S.t;
   }
 
+  // ---- the avionics: their env, their power, one step, and what the systems take back ----
+  // env (docs/flight-contract.md, Phase 3b): the caller's flight state, with the parked defaults of HOME where a value is
+  // absent; the annunciations, the engine (EIS) and the ELT come from the systems.
+  function avEnv() {
+    const g = S.envGiven || {};
+    const e = S.env;
+    const has = (k) => typeof g[k] === "number" && Number.isFinite(g[k]);
+    const num = (k, dflt) => (has(k) ? g[k] : dflt);
+    const tasMs = num("tas_ms", 0);
+    const rho = Number.isFinite(e.rho) && e.rho > 0 ? e.rho : ENV_DEFAULT.rho;
+    const tasKt = num("tas_kt", tasMs / KT_MS);
+    const hdg = num("hdg_deg", HOME.hdg);
+    const alt = num("alt_ft", HOME.elev);
+    const eng = S.eng;
+    const o = {
+      t: num("t", S.t), x_m: num("x_m", HOME.x), z_m: num("z_m", HOME.z), alt_ft: alt, palt_ft: num("palt_ft", alt),
+      ias_kt: num("ias_kt", tasKt * Math.sqrt(rho / ENV_DEFAULT.rho)), tas_kt: tasKt, gs_kt: num("gs_kt", tasKt),
+      vs_fpm: num("vs_fpm", 0), hdg_deg: hdg, trk_deg: num("trk_deg", hdg), pitch_deg: num("pitch_deg", 0), roll_deg: num("roll_deg", 0),
+      onGround: typeof g.onGround === "boolean" ? g.onGround : e.onGround !== false, oat_c: Number.isFinite(e.oat_c) ? e.oat_c : ENV_DEFAULT.oat_c,
+      wind_dir: num("wind_dir", null), wind_kt: num("wind_kt", null), g_load: num("g_load", 1),
+      traffic: Array.isArray(envArrays.traffic) ? envArrays.traffic : [],
+      annun: S.d ? S.d.annun.slice() : [],
+      eng: { rpm: eng.rpm, ff_gph: eng.ff_gph, egt_f: eng.egt_f, cht_f: eng.cht_f, cranking: !!eng.cranking, running: !!eng.running },
+      eltTransmitting: S.sw["elt.mode"] === "ON",
+    };
+    for (const k of ["ap_elev", "ap_ail"]) if (has(k)) o[k] = g[k];
+    for (const k of ["ahrsValid", "adcValid", "interrogated"]) if (typeof g[k] === "boolean") o[k] = g[k];
+    if (Array.isArray(envArrays.radioMessages)) o.radioMessages = envArrays.radioMessages;
+    if (Array.isArray(envArrays.messages)) o.messages = envArrays.messages;
+    return o;
+  }
+  // pwr: each unit's feed (with its failure), the PFD/MFD failures by name, and the BACKUP switch (a latching button)
+  function avPwr() {
+    const pw = S.d.pw;
+    const o = {};
+    for (const u of AV_UNITS) o[u] = !!pw[u];
+    o.fail = { pfd: !!S.fail.pfd, mfd: !!S.fail.mfd };
+    o.backup = S.sw["disp.backup"] === "ON";
+    return o;
+  }
+  function avStep(dt) {
+    av.step(dt, avEnv(), avPwr());
+    // what happened in this step (each one once: an input's own sounds/events come back in the next step's out)
+    for (const e of av.out.events || []) { const { t, kind, ...rest } = e; emit(kind, { ...rest, av: true }); }
+    for (const s of av.out.sounds || []) { const { t, kind, ...rest } = s; emit("sound", { ...rest, sound: kind }); }
+    avBack();
+  }
+  // The audio panel's keys and the volume knobs are the avionics' (their lamps show it): while the unit that takes them has
+  // power, their switch position follows it (a key it refused, or one moved without power, shows what the unit keeps).
+  // Without power a key moves freely and nothing happens.
+  function avBack() {
+    const A = av.out.audio;
+    if (A && A.powered && A.sel) {
+      for (const [k, n] of AUDIO_SEL) if (k in S.sw && typeof A.sel[n] === "boolean") S.sw[k] = A.sel[n] ? "ON" : "OFF";
+      if (A.sel.mic === "COM1" || A.sel.mic === "COM2") S.sw["audio.mic"] = A.sel.mic;
+    }
+    const R = av.out.radio;
+    const pw = S.d.pw;
+    if (R && (pw.pfd || pw.mfd)) {
+      const bc = R.tune && R.tune.com === "COM2" ? R.com2 : R.com1;
+      const bn = R.tune && R.tune.nav === "NAV2" ? R.nav2 : R.nav1;
+      if (bc && bc.powered && Number.isFinite(bc.vol) && "radio.com_vol" in S.sw) S.sw["radio.com_vol"] = bc.vol;
+      if (bn && bn.powered && Number.isFinite(bn.vol) && "radio.nav_vol" in S.sw) S.sw["radio.nav_vol"] = bn.vol;
+    }
+  }
+
   function step(dt, env) {
-    if (env) S.env = pickEnv(env);
+    if (env) {
+      S.env = pickEnv(env);
+      S.envGiven = pick(env);
+      envArrays = { traffic: env.traffic, radioMessages: env.radioMessages, messages: env.messages };
+    }
     const d = Math.max(0, Number(dt) || 0);
     const n = Math.max(1, Math.ceil(d / SUBSTEP - 1e-9));
     const h = d / n;
     for (let i = 0; i < n; i++) substep(h);
+    if (av) avStep(d);
     writeOut();
     return out;
   }
-  const refresh = () => { substep(0); writeOut(); };
+  // after an input: the derived values now, the avionics told this instant's power (a step of 0 s), then the input itself
+  // forwarded to them (fwd), then out
+  function commit(fwd) {
+    substep(0);
+    if (av) {
+      avStep(0);
+      if (fwd) { fwd(); avBack(); }
+    }
+    writeOut();
+  }
+  const refresh = () => commit(null);
+  // forward one input to the avionics when data/avionics.json routes its state key
+  function fwdOf(kind, k, arg) {
+    if (!avRoute(k)) return null;
+    return () => av.input(kind, k, arg);
+  }
 
   // ---- inputs ----
   function freqTurn(pair, idx, clicks, range, stepK, outer) {
@@ -632,13 +818,14 @@ export function createSystems(P, opts = {}) {
     pair[idx] = clamp(mhz * 1000 + khz, range[0], range[1]);
   }
 
+  // the simple logic of the knobs (without the avionics; the single radio of this logic is radio 1, COM1/NAV1 on ESS)
   function driveTurn(k, clicks) {
     const pw = S.d.pw;
     switch (k) {
-      case "radio.com_outer": if (pw.radios) freqTurn(S.radio.com, 1, clicks, comRange, comStep, true); break;
-      case "radio.com_inner": if (pw.radios) freqTurn(S.radio.com, 1, clicks, comRange, comStep, false); break;
-      case "radio.nav_outer": if (pw.radios) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, true); break;
-      case "radio.nav_inner": if (pw.radios) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, false); break;
+      case "radio.com_outer": if (pw.com1) freqTurn(S.radio.com, 1, clicks, comRange, comStep, true); break;
+      case "radio.com_inner": if (pw.com1) freqTurn(S.radio.com, 1, clicks, comRange, comStep, false); break;
+      case "radio.nav_outer": if (pw.nav1) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, true); break;
+      case "radio.nav_inner": if (pw.nav1) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, false); break;
       case "nav.baro": if (pw.pfd) S.nav.baro = clamp(S.nav.baro + clicks * baroStep, baroRange[0], baroRange[1]); break;
       case "nav.sb_baro": S.nav.sb = clamp(S.nav.sb + clicks * baroStep, baroRange[0], baroRange[1]); break;
       case "nav.gi275_baro": if (pw.gi275) S.nav.gi = clamp(S.nav.gi + clicks * baroStep, baroRange[0], baroRange[1]); break;
@@ -663,8 +850,8 @@ export function createSystems(P, opts = {}) {
     const pw = S.d.pw;
     const env = S.env;
     switch (k) {
-      case "radio.com_swap": if (pw.radios) S.radio.com.reverse(); break;
-      case "radio.nav_swap": if (pw.radios) S.radio.nav.reverse(); break;
+      case "radio.com_swap": if (pw.com1) S.radio.com.reverse(); break;
+      case "radio.nav_swap": if (pw.nav1) S.radio.nav.reverse(); break;
       case "ap.hdg_bug":
         if (pw.pfd && Number.isFinite(env.hdg_deg)) S.ap.hdg = 1 + mod(Math.round(env.hdg_deg) - 1, 360);
         break;
@@ -755,7 +942,7 @@ export function createSystems(P, opts = {}) {
     if (k === "elec.alt" && val === "ON") S.sw["elec.bat"] = "ON";
     if (k === "elec.bat" && val === "OFF") S.sw["elec.alt"] = "OFF";
     if (S.sw["elec.alt"] === "OFF") { S.altTripped = false; S.ovTimer = 0; }
-    refresh();
+    commit(fwdOf("set", k, val));
     return S.sw[k];
   }
 
@@ -778,8 +965,8 @@ export function createSystems(P, opts = {}) {
     if (pushOf(c)) {
       S.sw[k + PUSH] = (Number(S.sw[k + PUSH]) || 0) + 1;
       S.held[k] = true;
-      onPress(k);
-      refresh();
+      if (!avRoute(k)) onPress(k);
+      commit(fwdOf("press", k));
       return S.sw[k];
     }
     const pos = c.positions;
@@ -787,23 +974,27 @@ export function createSystems(P, opts = {}) {
     if (!c.counter) throw new Error(`systems: ${k} is not a key`);
     S.sw[k] = (Number(S.sw[k]) || 0) + 1;
     S.held[k] = true;
-    onPress(k);
+    if (!avRoute(k)) onPress(k);
     flashKeys(own ? [own] : ctlByKey.get(k).filter((row) => row.counter));
-    refresh();
+    commit(fwdOf("press", k));
     return S.sw[k];
   }
 
   // release(key): ends a press or a knob push (held cleared); a spring position returns to momentary_to.
+  // The avionics get the release of every key they route (a held key, a knob push, a spring position such as a MET half).
   function release(key) {
     const k = resolve(key);
     const c = ctl(k);
     const was = !!S.held[k];
     delete S.held[k];
-    if (was) onRelease(k);
+    if (was && !avRoute(k)) onRelease(k);
+    const from = S.sw[k];
     if (c.momentary_to && Object.prototype.hasOwnProperty.call(c.momentary_to, S.sw[k])) {
       S.sw[k] = c.momentary_to[S.sw[k]];
     }
-    refresh();
+    const to = S.sw[k];
+    const rel = fwdOf("release", k);
+    commit(rel && (() => { rel(); if (to !== from) av.input("set", k, to); }));
     return S.sw[k];
   }
 
@@ -812,13 +1003,29 @@ export function createSystems(P, opts = {}) {
     const c = ctl(k);
     const n = Math.trunc(Number(clicks) || 0);
     const pos = c.positions;
+    let fwd = null;
     if (pos && pos.encoder) {
       S.sw[k] = (Number(S.sw[k]) || 0) + n;
-      if (n !== 0) driveTurn(k, n);
+      if (n !== 0) {
+        if (avRoute(k)) fwd = fwdOf("turn", k, n);
+        else driveTurn(k, n);
+      }
     } else if (pos && typeof pos.min === "number") {
       S.sw[k] = clamp((Number(S.sw[k]) || 0) + n * (pos.step || 0.01), pos.min, pos.max);
+      if (n !== 0) fwd = fwdOf("set", k, S.sw[k]);      // a continuous knob (volume): the avionics take its new value
     } else throw new Error(`systems: ${k} cannot be turned`);
-    refresh();
+    commit(fwd);
+    return S.sw[k];
+  }
+
+  // move(key, [dx, dy]): the pan of a joystick (a knob with positions.stick), for the avionics; nothing without them
+  function move(key, d) {
+    const k = resolve(key);
+    const c = ctl(k);
+    if (!(c.positions && !Array.isArray(c.positions) && c.positions.stick)) throw new Error(`systems: ${k} is not a joystick`);
+    const a = Array.isArray(d) ? d : [];
+    const dv = [Math.trunc(Number(a[0]) || 0), Math.trunc(Number(a[1]) || 0)];
+    commit(dv[0] || dv[1] ? fwdOf("move", k, dv) : null);
     return S.sw[k];
   }
 
@@ -831,22 +1038,42 @@ export function createSystems(P, opts = {}) {
       emit("breaker", { key: "cb.alt_field", pos: "OUT" });
     }
     if (name === "alternator" && !on) { S.vRegExtra = 0; }
-    refresh();
+    // the PFD/MFD failures reach the avionics through pwr.fail at the step below; theirs by name (AV_FAILURES)
+    const avName = AV_FAILURES[name];
+    commit(av && avName ? () => av.input("fail", avName, !!on) : null);
     return S.fail[name];
   }
 
+  // serialize(): the systems' state, and the avionics' (o.av) when there are avionics
   function serialize() {
     S.rng = rng.state();
-    return deep(S);
+    const o = deep(S);
+    if (av) o.av = av.serialize();
+    return o;
   }
   // restore(obj): the state of serialize(), possibly from the other panel variant (the page keeps the
   // switches when the variant changes); the derived values (buses, vacuum, annunciations, ...) are
   // recomputed at once for this variant, so the first frame after it is already right.
+  // A state without o.av (saved before step B2, or by systems without avionics) gets new avionics: radio 1's
+  // frequencies from the simple logic's pair, the units running when the snapshot had a display powered; everything
+  // else of the avionics (radio 2, the AFCS, the display pages) starts at its default.
   function restore(obj) {
-    S = deep(obj);
+    const { av: avSnap, ...rest } = obj || {};
+    S = deep(rest);
     rng.setState(S.rng);
     S.variant = variant;
     if (!Number.isFinite(S.metCmd)) S.metCmd = 0;
+    if (!S.envGiven || typeof S.envGiven !== "object") S.envGiven = pick(S.env);
+    for (const f of FAILURES) if (typeof S.fail[f] !== "boolean") S.fail[f] = false;
+    if (AVD) {
+      if (avSnap) av.restore(avSnap);
+      else {
+        const r = S.radio || {};
+        const pair = (a) => (Array.isArray(a) && a.length === 2 && a.every(Number.isFinite) ? a.map((x) => x / 1000) : undefined);
+        const was = S.d && S.d.pw && (S.d.pw.pfd || S.d.pw.mfd);
+        av = makeAv(was ? "running" : "cold", { com1: pair(r.com), nav1: pair(r.nav) });
+      }
+    }
     // a state saved before a row existed: its key starts at the row's default; an old position becomes its new name
     for (const c of ctlRows) {
       if (!c.state_key) continue;
@@ -865,11 +1092,12 @@ export function createSystems(P, opts = {}) {
 
   return {
     get sw() { return S.sw; },
+    get av() { return av; },
     out,
     variant,
     engine: E,
     controls: ctlRows,
-    set, press, release, turn, step, fail, serialize, restore, drainEvents,
+    set, press, release, turn, move, step, fail, serialize, restore, drainEvents,
     held: (key) => !!S.held[resolve(key)],
   };
 }

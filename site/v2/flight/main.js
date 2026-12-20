@@ -14,6 +14,7 @@ import VALUES from "../../../data/c172s-training-values.json" with { type: "json
 import CONTROLS from "../../../data/cockpit-controls.json" with { type: "json" };
 import CK from "../../../content/c172/cockpit.json" with { type: "json" };
 import WORLD from "../../../data/world.json" with { type: "json" };
+import AVIONICS from "../../../data/avionics.json" with { type: "json" };
 import { me as whoAmI } from "../common.js";
 import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
@@ -197,7 +198,9 @@ function openCockpit({ push = true } = {}) {
   scene.background = new THREE.Color(SKY);
   const camera = new THREE.PerspectiveCamera(55, w / h, 0.01, 100);
 
-  let sys = createSystems(P, { controls: CONTROLS, variant, seed: 1, start: "cold" });
+  // the systems with the avionics wired in (step B2, decision ق33): the display units, the radios and the AFCS of sim/avionics.js
+  const mkSys = (v) => createSystems(P, { controls: CONTROLS, variant: v, seed: 1, start: "cold", avionics: AVIONICS, world: WORLD });
+  let sys = mkSys(variant);
   const displays = createDisplays({ P, variant, airport: APT });
   const cockpit = createCockpit({ P, controls: CONTROLS, variant, reducedMotion: !!(RM && RM.matches) });
   scene.add(cockpit.group);
@@ -217,6 +220,7 @@ function openCockpit({ push = true } = {}) {
       else if (kind === "press") sys.press(id);
       else if (kind === "release") sys.release(id);
       else if (kind === "turn") sys.turn(id, a);
+      else if (kind === "move") sys.move(id, a);
     } catch { /* an input this control does not take (e.g. set on a key) is ignored */ }
     after();
   }
@@ -421,8 +425,8 @@ function openCockpit({ push = true } = {}) {
     endHold();
     S.ui.closeSheet(); S.ui.closeCard();
     const snap = sys.serialize();
-    let ns = createSystems(P, { controls: CONTROLS, variant: v, seed: 1, start: "cold" });
-    try { ns.restore(snap); } catch { ns = createSystems(P, { controls: CONTROLS, variant: v, seed: 1, start: "cold" }); }
+    let ns = mkSys(v);
+    try { ns.restore(snap); } catch { ns = mkSys(v); }
     sys = ns;
     cockpit.setVariant(v);
     displays.invalidate();
@@ -482,9 +486,13 @@ function openCockpit({ push = true } = {}) {
         hdg_deg: hdg, trk_deg: hdg, slip: 0, turn_dps: 0, aoa: 0, oat_c: ENV.oat_c };
     const sb = sv ? { ...sv.sb, aiFlag } : { ias_kt: iasKt, alt_ft: indicatedAlt(pa, sbBaro), pitch_deg: air.pitch_deg, roll_deg: air.roll_deg, aiFlag };
     const eng = sv && Number.isFinite(sv.rpm) ? { ...o.eng, rpm: sv.rpm } : o.eng;
+    // both radio pairs for the PFD's top bar (displays.js radioPairs takes [radio 1, radio 2]); the knobs' boxed radio stays in o.radio
+    const R = o.radio || {}, pr = (a, b, f) => [a && a[f], b && b[f]];
+    const radio = R.com1 ? { ...R, com_active: pr(R.com1, R.com2, "active"), com_stby: pr(R.com1, R.com2, "stby"),
+      nav_active: pr(R.nav1, R.nav2, "active"), nav_stby: pr(R.nav1, R.nav2, "stby") } : R;
     return { t: S.t, variant, power: { pfd: !!pw.pfd, mfd: !!pw.mfd, gi275: !!pw.gi275, gi275Battery: !!pw.gi275Battery }, reversion: !!(o.disp && o.disp.reversion),
-      air, sb, nav, ap: o.ap, radio: o.radio, eng, fuel: o.fuel, elec: o.elec, vac_inhg: o.vac_inhg, annun: o.annun, flaps_deg: o.flaps_deg, trim: o.trim,
-      ...(o.avionics ? { avionics: o.avionics } : {}),
+      air, sb, nav, ap: o.ap, radio, eng, fuel: o.fuel, elec: o.elec, vac_inhg: o.vac_inhg, annun: o.annun, flaps_deg: o.flaps_deg, trim: o.trim,
+      ...(o.av ? { av: o.av } : {}), ...(o.avionics ? { avionics: o.avionics } : {}),
       map: { x_m: Number(ENV.x_m) || 0, z_m: Number(ENV.z_m) || 0, hdg_deg: hdg, airport: APT }, units: { altStep: 20 } };
   }
   function relayoutHits() {
@@ -576,6 +584,7 @@ window.__flight = {
   press(id) { const S = need(); S.sys.press(id); S.sys.release(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },
   set(id, v) { const S = need(); const r = S.sys.set(id, v); S.dirty = true; S.ui.update(S.sys); return r; },
   turn(id, n) { const S = need(); const r = S.sys.turn(id, n); S.dirty = true; S.ui.update(S.sys); return r; },
+  move(id, d) { const S = need(); const r = S.sys.move(id, d); S.dirty = true; S.ui.update(S.sys); return r; },   // a joystick's pan
   camera(name, part) { const S = need(); const ok = S.rig.setPreset(name, Number.isInteger(part) ? { part } : {}); S.relayoutHits(); return ok; },
   views() { return need().rig.views(); },
   // the projected rects of the elements at the current camera (cockpit.screenRects): [{ id, x, y, w, h, visible, copy }] in CSS px of

@@ -24,7 +24,7 @@
 |---|---|---|
 | `sim/rng.js` | `createRng(seed)` → `{next() [0,1), int(n), pick(arr), seed}`: mulberry32-style, written here | Node + browser |
 | `sim/params.js` | `makeParams(trainingValuesJson)` → `P` (see below) | Node + browser |
-| `sim/systems.js` | electrical, fuel, magnetos and start, engine (via `sim/engine.js`), oil, vacuum, flaps motor, radios, annunciations, the simple autopilot mode logic | Node + browser |
+| `sim/systems.js` | electrical, fuel, magnetos and start, engine (via `sim/engine.js`), oil, vacuum, flaps motor, annunciations, the power of each avionics unit; with `opts.avionics` it drives `sim/avionics.js` (radios, audio panel, AFCS, display units), else its simple radios and autopilot mode logic | Node + browser |
 | `sim/engine.js` | the piston engine and fixed-pitch propeller RPM model (start, run, mixture, magnetos, oil, CHT, EGT, fuel flow); Phase 4 adds thrust | Node + browser |
 | `site/v2/flight/displays.js` | PFD, MFD (map + engine strip), GI 275, the three mechanical standby dials, compass, AoA: canvas 2D | browser |
 | `site/v2/flight/layout.js` | panel units → cockpit metres, the static panel paint (canvas texture), camera presets | browser |
@@ -50,7 +50,8 @@
 
 ## `sim/systems.js`
 ```js
-const sys = createSystems(P, { controls, variant: "2017-2022" | "2023+", seed, start: "cold" | "running" | "air" });
+const sys = createSystems(P, { controls, variant: "2017-2022" | "2023+", seed, start: "cold" | "running" | "air",
+  avionics, world, checklists });   // since step B2: data/avionics.json + data/world.json (+ optional checklists) = the avionics
 sys.sw            // { [state_key]: position } for every row of data/cockpit-controls.json, from its `default`
 sys.set(key, v)   // a toggle, rotary, knob or lever position. Applies interlocks and returns the accepted value:
                   //   elec.alt ON → elec.bat ON too; elec.bat OFF → elec.alt OFF too.
@@ -58,31 +59,38 @@ sys.press(key)    // a momentary key: its counter +1 (the systems act on the edg
                   // elec.stby TEST, elt.mode RESET) use sys.set(key, "START") then sys.release(key) → back to momentary_to.
 sys.release(key)
 sys.turn(key, clicks)   // an encoder (positions.encoder): its click count += clicks; the driven value changes (see `drives`).
+sys.move(key, [dx, dy]) // the pan of a joystick (positions.stick), for the avionics (step B2); throws on any other control
+sys.av            // the one createAvionics of sim/avionics.js (null without opts.avionics)
 sys.step(dt, env) // dt seconds (the 1/120 s fixed step); env = { tas_ms, rho, oat_c, onGround, alt_ft, gearLoad, ... } (Phase 4 adds more)
 sys.out           // read-only results, recomputed by step():
   elec: { mainV, essV, avn1V, avn2V, battA, stbyA, altA, loadA, battSoc, stbySoc, altOnline, stbyFeeding, testLamp }
-  pwr:  { pfd, mfd, gi275, radios, audio, ap, flapsMotor, starter, fuelPump, lights:{beacon,land,taxi,nav,strobe}, pitotHeat }
+  pwr:  { pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps,   // each avionics unit (step B2, below)
+          radios (any of COM1/COM2/NAV1/NAV2), gi275, gi275Battery, flapsMotor, starter, fuelPump, lights:{beacon,land,taxi,nav,strobe}, pitotHeat }
   feed: { [load]: bool }   // each load of the named breakers (their `loads`): its bus live and its breaker IN (step B1)
   eng:  { running, cranking, rpm, ff_gph, oilP, oilT_f, cht_f, egt_f, mapFrac, power_hp, hobbs_h, primed, flooded, starved }
   fuel: { l_gal, r_gal, pressureOk }
   vac_inhg, flaps_deg, trim, alt_static
   annun: [ "OIL PRESSURE", "LOW VOLTS", ... ]   // the names of P.v("annun.list"), in that order, only the active ones
-  radio: { com_active, com_stby, nav_active, nav_stby, mic: "COM1"|"COM2", tx, com_vol, nav_vol }
+  radio: { com_active, com_stby, nav_active, nav_stby, mic: "COM1"|"COM2", tx, com_vol, nav_vol }   // the knobs' (boxed) radio
   ap:    { on, fd, lmode: "ROL"|"HDG", vmode: "PIT"|"ALT"|"VS", hdg_bug_deg, alt_sel_ft, vs_fpm, alt_hold_ft, pitch_ref_deg,
            trim_cmd: -1|0|1 (manual electric trim running), cws (CWS held with the AP on) }
   nav:   { baro_inhg, sb_baro_inhg, gi275_baro_inhg, crs_deg }
+  av:    the whole av.out of sim/avionics.js (with opts.avionics only); radio/ap/nav/disp/lamps are then views of it (below)
   disp:  { reversion }       // PFD shows the engine strip when the MFD has no power or reversion is on (IM 7-9)
   lamps: { [controlId]: true }   // lit keys (COM1/COM2, AP, FD, HDG, ALT, VS); every pressed momentary key also lights 0.3 s
                                  // (press feedback, while its unit has power)
   events: [ { t, kind, ... } ]   // one-shot happenings since the last read (start, stop, flap limit, breaker, ...): consumers drain it
 sys.serialize() / sys.restore(obj)   // everything needed to resume, as plain JSON
 sys.fail(name, on)   // failures: "vacuum", "alternator", "alt_field_trip", "mag_left_rough", "mag_right_rough", "engine",
-                     // "pfd", "mfd", "stby_batt_flat", "pitot_blocked"
+                     // "pfd", "mfd", "stby_batt_flat", "pitot_blocked", "eng_pump", and for the avionics (AV_FAILURES):
+                     // "com1_tune", "com2_tune", "afcs_pitch", "afcs_roll", "afcs_trim", "afcs_system", "afcs_pft"
 ```
 Buses (decision 9, a game simplification): the battery and alternator feed the main buses; the essential bus (ESS) is fed by the
-main bus, and by the standby battery when `elec.stby` is ARM and the main bus is below `elec.stby_handover`. PFD on ESS,
-MFD + radios + audio on AVN1, autopilot on AVN2, lights, pitot heat, fuel pump, flaps motor and starter on the main bus. The 2023+
-standby display has its own battery. Every load in amperes and every model constant is a `sys.*` or `eng.*` row with
+main bus, and by the standby battery when `elec.stby` is ARM and the main bus is below `elec.stby_handover`. Lights, pitot heat,
+fuel pump, flaps motor and starter on the main bus. Since step B2 (decision ق33) every avionics unit follows its own breaker(s) of
+IM 7-46 (see «Breakers» below): PFD, ADC/AHRS and NAV1/GPS on ESS or AVN 1, COM1 on ESS, the DME on AVN 1, the MFD, transponder,
+NAV2, COM2, audio panel and autopilot on AVN 2 (decision 9 had the MFD, radios and audio on AVN 1). The 2023+ standby display has
+its own battery. Every load in amperes and every model constant is a `sys.*` or `eng.*` row with
 `source: "قيمة لعبة"`.
 
 ## Control positions (`data/cockpit-controls.json`)
@@ -125,8 +133,11 @@ view = { t, variant, power: { pfd, mfd, gi275, gi275Battery }, reversion,
   air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps, aoa, oat_c },
   sb:  { ias_kt, alt_ft, pitch_deg, roll_deg, aiFlag },   // standby (mechanical: vacuum AI tumbles when aiFlag)
   nav, ap, radio, eng, fuel, elec, vac_inhg, annun, flaps_deg, trim,
-  map: { x_m, z_m, hdg_deg, airport }, units: { altStep: 20 } }
+  map: { x_m, z_m, hdg_deg, airport }, units: { altStep: 20 },
+  av }   // since step B2: sys.out.av (the whole avionics out) for the displays of steps B3/B4
 ```
+`view.radio` is `sys.out.radio` with `com_active`, `com_stby`, `nav_active`, `nav_stby` as `[radio 1, radio 2]` pairs (displays.js
+`radioPairs`), so the PFD top bar shows COM1/COM2 and NAV1/NAV2, not twice the boxed radio.
 `air.ias_kt` and `sb.ias_kt` are indicated airspeeds: `modes.js` `indicatedAirspeed(P, kcas, { flapsDeg, altStatic, pitotBlocked })`
 (the calibration of the static source in use, `sys.out.alt_static`; 0 with `sys.out.fail.pitot_blocked`), one function for the explore
 view and the simulation mode. On the ramp `env.alt_ft` is the pressure altitude of the home airport of `data/world.json` (its `elev_ft`,
@@ -158,7 +169,7 @@ An unpowered display is black. Airspeed tape colours from `arc.white/green/yello
   844×390 bar holds 15 buttons, and the last ones were below the screen).
 
 ## Test hook
-`window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), state(), camera(name),
+`window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), move(id, [dx, dy]), state(), camera(name),
 mode(name), hits(), view(), env }` (`view()` = the snapshot handed to the displays this frame, `env` = a copy of the parked environment). Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
 
 ## Phase 3b: every control does its real job (owner addendum, decision 23)
@@ -216,6 +227,29 @@ the Phase 5 audio: morse idents, marker tones, AP disconnect, minimums, timer, E
 `sys.out.radio/ap/nav` as views of `av.out` (so `displays.js` keeps working). The AFCS servo law that moves the aircraft is Phase 4
 (`sim/autopilot.js`): it reads `av.out.ap`.
 
+What step B2 wired (decision ق33):
+- Inputs: `set`, `press`/`release` (keys and knob pushes; a spring position's return is also sent as `set`), `turn` (encoders with
+  their clicks; a continuous knob such as a volume as `set` with its new value) and `move` reach `av.input` whenever `av.route(key)`
+  is not null. The systems' own handling of a routed key (the decision-9 radios, AP keys, HDG sync, CWS) runs only without the
+  avionics. Not routed (`routes.not_forwarded`): breakers, ELT, the standby altimeters' baro knobs.
+- Stepping: `av.step(dt, env, pwr)` once per `sys.step` (after its fixed substeps), and with `dt = 0` before each input so the
+  avionics have the power of that instant. `env` = the caller's env (`t, x_m, z_m, alt_ft, palt_ft, ias_kt, tas_kt, gs_kt, vs_fpm,
+  hdg_deg, trk_deg, pitch_deg, roll_deg, onGround, oat_c, wind_dir, wind_kt, g_load, traffic`, and `ap_elev`, `ap_ail`, `ahrsValid`,
+  `adcValid`, `interrogated`, `radioMessages`, `messages` when given), each absent value from the parked default: the first parking
+  spot of the first airport of `data/world.json`, at its elevation, standing still (`ias_kt` from `tas_ms` and `rho` when absent).
+  The systems add `annun`, `eng` (EIS) and `eltTransmitting` (ELT ON). `pwr` = the 13 units + `fail: { pfd, mfd }` + `backup`.
+- Out: `sys.out.av = av.out`; `out.radio` = `av.out.radio` with `tx` as a boolean (and `tx_com`); `out.ap` = `av.out.ap` (which
+  carries the Phase 3 names) plus `armed_l`, `armed_v`, `alt_ref_ft` for the PFD status box; `out.nav` = `{ baro_inhg, crs_deg,
+  cdi_src, cdi_dots }` of the avionics with the standby baro settings of the systems; `out.disp.reversion` = `av.out.reversion`;
+  `out.lamps` = the press flash and BACKUP of the systems merged with `av.out.lamps`. The avionics' events reach `out.events` with
+  `av: true`, their sounds as `{ kind: "sound", sound }`, each once (at the step that holds it).
+- Switch positions the avionics keep: while the audio panel has power its ON/OFF keys and MIC selection show what the panel
+  keeps (`av.out.audio.sel`; a key moved without power moves freely and does nothing), and the COM/NAV volume knobs show the boxed
+  radio's volume.
+- The TX current follows `av.out.radio.tx`; the AP current `av.out.ap.on`.
+- `serialize()` adds `o.av`; `restore()` of a state without it (saved before step B2, or by systems without avionics) makes new
+  avionics with radio 1's pair of the old state, running when that state had a display powered.
+
 ### Knob pushes and the joystick
 A control with `positions.push` takes `sys.press(stateKey)` as its push (encoders and continuous knobs alike). The RANGE joystick is a
 knob encoder (turn = range) with a push (pan on/off) and a pan move `sys.move(stateKey, [dx, dy])` (from a 2-D pad in the sheet).
@@ -229,15 +263,16 @@ sys.sw[stateKey + PUSH]   // integer, how many times the knob was pushed: 0 from
 sys.held(stateKey)        // true from sys.press until sys.release(stateKey): a long push can be timed
 sys.release(stateKey)     // ends the push (held cleared); nothing else
 ```
-The systems act only on the pushes they own (HDG push = sync the bug to the current heading); every other push is counted for the
-avionics, which take it as `av.input("press", stateKey)` (and `"release"`). A push counts with or without power, like a key's
+The systems act only on the pushes they own; every other push is counted for the avionics, which take it as
+`av.input("press", stateKey)` (and `"release"`). With the avionics (step B2) the HDG push is the AFCS's (sync the bug to the
+current heading, CRG p18): one owner per behaviour, so the systems' own HDG sync runs only without `opts.avionics`. A push counts with or without power, like a key's
 counter: the unit that reads it decides. A knob has no lamp, so a push lights nothing. A press on a knob without `positions.push`
 throws (it is not a key); on an encoder without a push it does nothing.
 
 ### Key feedback
 Every momentary key (a counter key or a select key such as COM1/COM2 MIC) lights its own lamp in `sys.out.lamps` for 0.3 s after a
-press, while its unit has power (`ap.` keys AVN 2, `audio.` audio panel, `pfd.`/`fms.` PFD, `mfd.` MFD, `radio.`/`xpdr.` radios),
-whatever the key does.
+press, while its unit has power (`ap.` keys the autopilot, `audio.` audio panel, `pfd.`/`fms.` PFD, `mfd.` MFD, `radio.` any of
+the four radios, `xpdr.` the transponder), whatever the key does. With the avionics their own lamps (audio panel, AFCS) are merged in.
 When `press()` gets a state key that several counter keys share (not a control id), all of them light. Nothing depends on the
 `simplified` field.
 
@@ -254,15 +289,19 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   beacon, landing, taxi, nav and strobe lights, pitot heat, flaps motor, the outlet's current, ALT FIELD (alternator field),
   WARN (the starter cannot crank, the hour meter stops), STDBY BATT (the standby battery can neither feed nor charge ESS).
   A pulled breaker also removes its load's current from `elec.loadA`.
-- Until step B2 wires the avionics units, `pwr.mfd`, `pwr.audio` and `pwr.ap` keep their decision-9 bus (AVN 1, AVN 1, AVN 2)
-  **and** need their own breaker (MFD, AUDIO, AUTO PILOT); `pwr.radios` is the AVN 1 bus. The other loads (COM1/COM2, NAV2,
-  XPDR, DME, ADC/AHRS, GPS, ENG, stall warning, panel lights, ...) are in `out.feed` for B2 and the displays.
+- Since step B2 (decision ق33) every avionics unit is the feed of its own breaker(s): `pwr.<unit>` = `out.feed[<unit>]` for
+  pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps (`pwr.pfd` and `pwr.mfd` also false while their failure
+  is on). Dual feeds: PFD, ADC/AHRS and NAV1/GPS/ENG (ESS and AVN 1 rows); the GPS also from AVN 2 NAV 2 (its `loads`). MASTER
+  BAT alone (AVN switches OFF): PFD, ADC/AHRS, NAV1, GPS and COM1 work on ESS. A unit without a breaker row would keep its
+  bus: none of the 13 today. The other loads (stall warning, panel lights, ...) stay in `out.feed` for the displays.
 
 ### Manual electric trim (MET) and the wheel keys
 - The two halves `ap.met_l` / `ap.met_r` (rotary NOSE DN / OFF / NOSE UP, spring back to OFF on release): `ctl.trim` moves at
   `sys.met_trim_rate` per second (+ = nose up) only while both halves are pushed the same way (CRG p117), with `pwr.ap` (AUTO
   PILOT breaker) and AP DISC / TRIM INT not held; one half alone or opposite halves do nothing. Using it disconnects the
   autopilot (`ap_disc` reason `met`). `out.ap.trim_cmd` shows it. The PTRM alert of a stuck half is the AFCS's (`sim/afcs.js`).
+  With the avionics (step B2) the command is the AFCS's `out.ap.trim_cmd` (it also needs the preflight test passed, and the AFCS
+  disconnects the AP: event `ap` with `why: "met"`); the systems move the trim wheel at that command.
 - CWS (`ap.cws`): with the FD off a press turns it on (ROL/PIT, CRG p19); held with the AP on, `out.ap.cws` (the servos let go;
   Phase 4 reads it); on release the reference of the active vertical mode follows the aircraft. `confirmed:false`.
 - `radio.ptt_left` transmits like `radio.ptt` (every held `radio.ptt*` key keys the transmitter).

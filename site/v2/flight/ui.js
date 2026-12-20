@@ -126,8 +126,12 @@ export function softkeyNumber(c) { const m = /^(?:mfd_)?softkey_(\d+)$/.exec((c 
 export const softkeyScreen = (c) => (/^mfd_softkey_/.test((c && c.id) || "") ? "mfd" : "pfd");
 // the label the avionics module writes above softkey n of that display (pfd or mfd), when there is one
 export function softkeyLabel(n, sys, screen = "pfd") {
-  const sk = sys && sys.out && sys.out.avionics && sys.out.avionics.softkeys, row = sk ? sk[screen] : null;
-  const l = Array.isArray(row) ? row[n - 1] : null;
+  const o = sys && sys.out;
+  // the avionics wired in (step B2): out.av.pfd / out.av.mfd .softkeys = [12 { label, on, enabled }]; else the older shape
+  const unit = o && o.av && o.av[screen];
+  const sk = o && o.avionics && o.avionics.softkeys, row = unit && Array.isArray(unit.softkeys) ? unit.softkeys : sk ? sk[screen] : null;
+  const e = Array.isArray(row) ? row[n - 1] : null;
+  const l = e && typeof e === "object" ? e.label : e;
   return typeof l === "string" && l.trim() ? l.trim() : null;
 }
 

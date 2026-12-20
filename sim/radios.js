@@ -698,6 +698,11 @@ export function createRadios(P, opts = {}) {
       hiss: { com1: S.hiss[0] ? S.com[0].vol : 0, com2: S.hiss[1] ? S.com[1].vol : 0 },
       markerTone: S.tone,
       keys,
+      // what the panel keeps selected, with or without power (sim/systems.js shows its key positions from it)
+      sel: {
+        mic: NAMES_COM[S.audio.mic] || null, com1: S.audio.rx[0], com2: S.audio.rx[1], nav1: S.audio.nav[0], nav2: S.audio.nav[1],
+        dme: S.audio.dme, mkr: S.audio.mkr, pa: S.audio.pa, spkr: S.audio.spkr, pilot: S.audio.pilot, coplt: S.audio.coplt,
+      },
     };
     out.dme = dmeOut;
     out.markers = A ? S.mkr.cur : null;

@@ -119,6 +119,7 @@ test("switches move without power, displays stay dark", () => {
 test("STBY BATT ARM powers the PFD (ESS) with MASTER off; MFD stays dark; M BUS stays dead", () => {
   const sys = make();
   sys.set("elec.avn1", "ON");
+  sys.set("elec.avn2", "ON");   // the MFD is on AVN 2 (IM 7-46, decision 33)
   sys.set("elec.stby", "ARM");
   run(sys, 1);
   const o = sys.out;
@@ -472,6 +473,7 @@ test("radios: COM 25 kHz / NAV 50 kHz steps, outer MHz, wrap inside the band, sw
   const sys = make();
   sys.set("elec.bat", "ON");
   sys.set("elec.avn1", "ON");
+  sys.set("elec.avn2", "ON");   // the audio panel (MIC keys) is on AVN 2 (IM 7-46, decision 33)
   const [comLo, comHi] = P.v("sys.com_range_mhz");
   const [navLo, navHi] = P.v("sys.nav_range_mhz");
   const r = () => sys.out.radio;
@@ -512,8 +514,8 @@ test("radios: COM 25 kHz / NAV 50 kHz steps, outer MHz, wrap inside the band, sw
   assert.equal(r().tx, true);
   sys.release("radio.ptt");
   assert.equal(r().tx, false);
-  // without power nothing tunes, but the knob count moves
-  sys.set("elec.avn1", "OFF");
+  // without power nothing tunes, but the knob count moves (COM1 is on ESS: MASTER off)
+  sys.set("elec.bat", "OFF");
   const before = r().com_stby;
   const cnt = sys.sw["radio.com_inner"];
   sys.turn("radio.com_inner", 3);
@@ -800,7 +802,7 @@ test("each bus load follows its named breaker: lights, fuel pump, pitot heat, fl
     ["cb.bus2_pitot_heat", (o) => o.pwr.pitotHeat, L("pitot_a")],
     ["cb.bus1_flaps", (o) => o.pwr.flapsMotor, 0],
     ["cb.bus1_cabin_lts_pwr", (o) => o.feed.outlet, L("outlet_a")],
-    ["cb.bus1_avn1", (o) => o.elec.avn1V > 0 && o.pwr.mfd && o.pwr.radios, L("avn1_a")],
+    ["cb.bus1_avn1", (o) => o.elec.avn1V > 0 && o.pwr.dme, L("avn1_a")],
     ["cb.bus2_avn2", (o) => o.elec.avn2V > 0 && o.pwr.ap, L("avn2_a")],
     ["cb.avn2_mfd", (o) => o.pwr.mfd, 0],
     ["cb.avn2_audio", (o) => o.pwr.audio, 0],
