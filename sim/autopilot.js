@@ -8,14 +8,15 @@
 //     h      the step (s), 1/120 in the loop
 //     apOut  sys.out.ap (the AFCS's out.ap): on, cws, trim_interrupt, cmd_pitch_deg, cmd_roll_deg, met.available
 //     sens   fdm.sens() of the last step: pitch_deg, roll_deg, w_b (body rates, rad/s) — the attitude the AHRS gives
-//     ctl    the pilot's controls of this step (sys.out.ctl + trim): ctl.trim tells the trim servo where its stops are
+//     ctl    the pilot's controls of this step (sys.out.ctl + trim): ctl.trim tells the trim servo where its stops are and
+//            the pitch servo how far the trim moved (it holds the elevator), ctl.elevator the pilot's share of the elevator
 //   elevator, aileron   what the servos add to the pilot's ctl.elevator / ctl.aileron (fractions of full travel, + = nose up
 //                       / right wing down); aero.js clamps the sum to −1..1
 //   ap_elev, ap_ail     the servo effort, −1..1 of the servo's most (its clutch's torque): the AFCS's ELE/AIL mistrim alerts
 //                       (afcs.mistrim_frac for afcs.mistrim_s) and the systems' PITCH TRIM annunciation read it
 //   ap_trim             the trim servo: −1 (nose down), 0 or +1 (nose up); the systems move ctl.trim at sys.met_trim_rate
 //                       that way, as they do for the manual electric trim (out.ap.trim_cmd has the same scale)
-//   ap.state() → { engaged, pitch: { effort, integ }, roll: { effort, integ }, load, trim }   (for tests and the debug overlay)
+//   ap.state() → { engaged, pitch: { effort, integ }, roll: { effort, integ }, load, trim, trim_seen }   (tests, debug overlay)
 //   ap.serialize() / ap.restore(o) / ap.reset()
 //
 // The law (every number an apsv.* row, game values; ق105):
@@ -28,6 +29,13 @@
 //   command lead. The effort follows u at most apsv.rate[0] of its range per second and never past ±1 (the clutch's torque);
 //   the elevator gets effort × apsv.authority[0] of its travel. Roll the same with cmd_roll_deg, φ, φ̇, apsv.roll_gains,
 //   apsv.rate[1], apsv.authority[1].
+// - The pitch servo holds the elevator while the trim moves (review R2, ق106): aero.js adds the trim to the elevator
+//   (fdm.trim_elev_deg on top of surf.elevator_deg), so each step the trim wheel moved (ctl.trim against the last engaged
+//   step's, whoever moved it: the autotrim, the hand wheel) the effort and its integrator move by the amount that keeps
+//   pilot + servo + trim on the same elevator angle. A stiff servo does that: the elevator stays, only the load on the
+//   servo changes. It is a change of load at a held surface, not a servo motion, so apsv.rate does not limit it; the
+//   clutch's torque (±1) does. Without it every autotrim run moved the elevator at the trim's rate and the servo caught
+//   up only after the nose had moved (about 1.5° of pitch and 160 fpm per run).
 //   The AFCS's vertical modes command θ + (wanted − measured flight-path angle) (sim/afcs.js fromVs), so the pitch gains are
 //   also the gains of the ALT/VS loops: pitch gains above about 1.2 × the tuned rows make those modes porpoise (ق105).
 // - Autotrim: while engaged, the pitch effort through a first-order lag of apsv.autotrim_tau_s is the sustained load; the
@@ -43,7 +51,7 @@
 
 import { DEG } from "./atmosphere.js";
 
-const VERSION = 1;
+const VERSION = 2;   // 2: tp, the trim of the last engaged step (R2)
 const COS_MIN = 1e-3;   // numerical-method constant: near θ = ±90° the Euler roll rate is undefined (the body roll rate is used)
 
 const num = (x, d) => (typeof x === "number" && Number.isFinite(x) ? x : d);
@@ -66,8 +74,15 @@ export function createAutopilot(P) {
   const trimTau = P.v("apsv.autotrim_tau_s");
   if (typeof trimTau !== "number" || !(trimTau >= 0)) throw new Error("autopilot: apsv.autotrim_tau_s must be a number ≥ 0");
   const [cmdRateP, cmdRateR] = pair("afcs.cmd_rate_dps", 2);
+  // aero.js's elevator: the trim's angle (fdm.trim_elev_deg: [at the nose-down end, at the nose-up end]) plus the control's
+  // (surf.elevator_deg: [up, down]), + = elevator up = nose up; the same mapping here so the held angle is exact
+  const [trimDn, trimUp] = pair("fdm.trim_elev_deg", 2);
+  const [elevUp, elevDn] = pair("surf.elevator_deg", 2);
+  const trimDeg = (t) => (t >= 0 ? t * trimUp : t * trimDn);
+  const elevDeg = (e) => (e >= 0 ? e * elevUp : e * elevDn);
+  const elevOf = (d) => (d >= 0 ? d / elevUp : d / elevDn);
 
-  const fresh = () => ({ engaged: false, pitch: { x: 0, i: 0, c: null }, roll: { x: 0, i: 0, c: null }, load: 0, trim: 0 });
+  const fresh = () => ({ engaged: false, pitch: { x: 0, i: 0, c: null }, roll: { x: 0, i: 0, c: null }, load: 0, trim: 0, tp: null });
   let S = fresh();
 
   // one servo: PID on the attitude error (the rate term on the command's rate minus the attitude rate), the integrator
@@ -97,6 +112,16 @@ export function createAutopilot(P) {
       const th = num(sn.pitch_deg, 0) * DEG, ph = num(sn.roll_deg, 0) * DEG;
       const w = Array.isArray(sn.w_b) ? sn.w_b : [0, 0, 0];
       const p = num(w[0], 0), q = num(w[1], 0), r = num(w[2], 0);
+      // the trim moved since the last engaged step: hold the elevator, the load changes (R2)
+      const tr = clamp(num(ctl && ctl.trim, 0), -1, 1);
+      if (S.tp !== null && tr !== S.tp && authP > 0) {
+        const pil = num(ctl && ctl.elevator, 0);
+        const e0 = clamp(pil + S.pitch.x * authP, -1, 1);
+        const dx = (elevOf(elevDeg(e0) - (trimDeg(tr) - trimDeg(S.tp))) - e0) / authP;
+        S.pitch.x = clamp(S.pitch.x + dx, -1, 1);
+        S.pitch.i = clamp(S.pitch.i + dx, -1, 1);
+      }
+      S.tp = tr;
       const c = Math.cos(th);
       const thDot = (q * Math.cos(ph) - r * Math.sin(ph)) / DEG;
       const phDot = (Math.abs(c) < COS_MIN ? p : p + (Math.sin(th) / c) * (q * Math.sin(ph) + r * Math.cos(ph))) / DEG;
@@ -120,16 +145,17 @@ export function createAutopilot(P) {
   }
 
   function state() {
-    return { engaged: S.engaged, pitch: { effort: S.pitch.x, integ: S.pitch.i }, roll: { effort: S.roll.x, integ: S.roll.i }, load: S.load, trim: S.trim };
+    return { engaged: S.engaged, pitch: { effort: S.pitch.x, integ: S.pitch.i }, roll: { effort: S.roll.x, integ: S.roll.i }, load: S.load, trim: S.trim, trim_seen: S.tp };
   }
   const axOut = (s) => ({ x: pos0(s.x), i: pos0(s.i), c: s.c === null ? null : pos0(s.c) });
   function serialize() {
-    return { v: VERSION, engaged: S.engaged, pitch: axOut(S.pitch), roll: axOut(S.roll), load: pos0(S.load), trim: S.trim };
+    return { v: VERSION, engaged: S.engaged, pitch: axOut(S.pitch), roll: axOut(S.roll), load: pos0(S.load), trim: S.trim, tp: S.tp === null ? null : pos0(S.tp) };
   }
   function restore(o) {
     if (!o || o.v !== VERSION) throw new Error(`autopilot: cannot restore version ${o && o.v}`);
     const ax = (s) => ({ x: clamp(num(s && s.x, 0), -1, 1), i: clamp(num(s && s.i, 0), -1, 1), c: num(s && s.c, null) });
-    S = { engaged: !!o.engaged, pitch: ax(o.pitch), roll: ax(o.roll), load: clamp(num(o.load, 0), -1, 1), trim: sgn(num(o.trim, 0)) };
+    const tp = num(o.tp, null);
+    S = { engaged: !!o.engaged, pitch: ax(o.pitch), roll: ax(o.roll), load: clamp(num(o.load, 0), -1, 1), trim: sgn(num(o.trim, 0)), tp: tp === null ? null : clamp(tp, -1, 1) };
   }
   function reset() { S = fresh(); }
 

@@ -183,9 +183,58 @@ test("autotrim: runs on the sustained load, not on a gust; stops when the load i
   assert.equal(run(-15, H).ap_trim, -1, "runs again once TRIM INT is let go (the load is still there)");
   assert.equal(run(-15, H, { ...ON, met: { available: false } }).ap_trim, 0);
   assert.equal(run(-15, H).ap_trim, -1);
-  assert.equal(run(-15, H, ON, { trim: -1 }).ap_trim, 0, "at the nose-down stop");
-  assert.equal(run(-15, H, ON, { trim: 1 }).ap_trim, -1, "the nose-up stop does not stop a nose-down run");
   assert.equal(run(-15, H, { ...ON, on: false }).ap_trim, 0);
+  // at the stop in the running direction: off; the other stop does not stop it. Servos that sit at a stop from the start
+  // (a jump of the wheel is a change of the held elevator's load, R2, and would unload this one)
+  for (const [tr, want, tag] of [[-1, 0, "at the nose-down stop"], [1, -1, "the nose-up stop does not stop a nose-down run"]]) {
+    const ap2 = createAutopilot(p);
+    let o2;
+    for (let i = 0; i < 12 * 120; i++) o2 = ap2.step(H, { ...ON, cmd_pitch_deg: -15, cmd_roll_deg: 0 }, SENS0, { trim: tr });
+    assert.equal(o2.ap_trim, want, tag);
+    assert.equal(ap2.state().trim, -1, `${tag}: the trim servo wants to run nose down`);
+  }
+});
+
+// aero.js's elevator angle (sim/aero.js: the trim's angle, fdm.trim_elev_deg [nose-down end, nose-up end], plus the
+// control's, surf.elevator_deg [up, down], the control held to −1..1), + = elevator up
+function elevAngle(p, ctlElev, trim) {
+  const [tDn, tUp] = p.v("fdm.trim_elev_deg"), [eUp, eDn] = p.v("surf.elevator_deg");
+  const el = Math.max(-1, Math.min(1, ctlElev)), tr = Math.max(-1, Math.min(1, trim));
+  return (tr >= 0 ? tr * tUp : tr * tDn) + (el >= 0 ? el * eUp : el * eDn);
+}
+
+test("the pitch servo holds the elevator while the trim moves: the autotrim and the hand wheel change its load, not the surface (R2)", () => {
+  const ap = createAutopilot(P);
+  const auth = P.v("apsv.authority")[0], rate = P.v("apsv.rate")[0];
+  const pilot = -0.02;
+  const cmd = (pitch) => ({ ...ON, cmd_pitch_deg: pitch, cmd_roll_deg: 0 });
+  let trim = 0.1, o;
+  // build a sustained nose-up load: 1° of error for 10 s fills the integrator, then on the command it is the effort
+  for (let i = 0; i < 10 * 120; i++) ap.step(H, cmd(3), { ...SENS0, pitch_deg: 2 }, { elevator: pilot, trim });
+  for (let i = 0; i < 20 * 120; i++) o = ap.step(H, cmd(3), { ...SENS0, pitch_deg: 3 }, { elevator: pilot, trim });
+  assert.ok(o.ap_elev > 0.3, `loaded nose up: ${o.ap_elev}`);
+  const angle0 = elevAngle(P, pilot + o.elevator, trim);
+  // the autotrim's way (nose up, 0.1 of the range per second) for 6 s: the angle stays, the effort falls; then a hand
+  // wheel jump nose down through the middle (the trim's two slopes) and back: the angle still stays, faster than the
+  // servo's rate could move it
+  const path = [];
+  for (let i = 0; i < 6 * 120; i++) path.push(trim + 0.1 * (i + 1) * H);
+  path.push(-0.2, -0.2, 0.05, -0.8);
+  let minEff = Infinity, maxJump = 0, prev = o.ap_elev;
+  for (const t of path) {
+    trim = t;
+    o = ap.step(H, cmd(3), { ...SENS0, pitch_deg: 3 }, { elevator: pilot, trim });
+    near(elevAngle(P, pilot + o.elevator, trim), angle0, 1e-9, `the elevator held at trim ${t.toFixed(3)}`);
+    minEff = Math.min(minEff, o.ap_elev); maxJump = Math.max(maxJump, Math.abs(o.ap_elev - prev)); prev = o.ap_elev;
+  }
+  assert.ok(minEff < 0.1 && minEff > -0.2, `the nose-up trim took the load off (through the elevator's middle): ${minEff}`);
+  assert.ok(maxJump > rate * H * 10, "a change of load, not limited by the servo's rate");
+  assert.equal(ap.state().pitch.integ, ap.state().pitch.effort, "the integrator moved with it (no pull back to the old load)");
+  // more than the clutch can hold (the wheel to its nose-down end): the effort stops at +1 and the surface moves
+  o = ap.step(H, cmd(3), { ...SENS0, pitch_deg: 3 }, { elevator: pilot, trim: -1 });
+  assert.equal(o.ap_elev, 1);
+  assert.equal(o.elevator, auth);
+  assert.ok(elevAngle(P, pilot + o.elevator, -1) < angle0 - 0.5, "the surface moved with the trim past the clutch");
 });
 
 test("serialize/restore carries the whole servo state: the restored copy gives the same bits; reset is a fresh servo", () => {
@@ -200,7 +249,8 @@ test("serialize/restore carries the whole servo state: the restored copy gives t
   B.restore(snap);
   for (let i = 700; i < 1400; i++) assert.deepStrictEqual(B.step(H, ...input(i)), A.step(H, ...input(i)), `step ${i}`);
   assert.deepStrictEqual(B.serialize(), A.serialize());
-  assert.throws(() => B.restore({ ...snap, v: 2 }), /version 2/);
+  assert.equal(snap.tp, 0.2, "the trim of the last engaged step (R2)");
+  assert.throws(() => B.restore({ ...snap, v: 1 }), /version 1/);
   assert.throws(() => B.restore(null), /version/);
   B.reset();
   assert.deepStrictEqual(B.serialize(), createAutopilot(P).serialize());
@@ -373,6 +423,37 @@ test("FLC: from cruise to a full-power climb at a selected 75 kt: settled within
   assert.ok(climb > 200, `climbing: ${climb.toFixed(0)} fpm`);
   assert.ok(dev <= 3, `FLC ±3 kt: ${dev.toFixed(2)}`);
 });
+
+// R2: each autotrim run used to move the elevator at the trim's rate (about 1.5° of pitch and 160 fpm per run). From
+// 80 KIAS at full power the aircraft accelerates and the servo's load changes all the time, so the trim runs again and again.
+for (const mode of ["VS", "ALT"]) {
+  test(`autotrim runs do not move the flight path: ${mode === "VS" ? "VS +500 fpm" : "ALT hold"} from 80 KIAS at full power, ${mode === "VS" ? "±100 fpm" : "±20 ft and |VS| ≤ 100 fpm"} through the runs`, (t) => {
+    const { loop, sys } = rig({ kias: 80 });
+    loop.run(0.5);
+    press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+    loop.run(2);
+    const alt0 = sys.out.ap.alt_ref;
+    if (mode === "VS") sys.turn("ap.alt_sel_outer", Math.round((alt0 + 3000 - sys.out.ap.alt_sel) / 1000));
+    sys.set("eng.throttle", 1);
+    if (mode === "VS") { press(sys, "ap.key_vs"); for (let k = 0; k < 5; k++) press(sys, "ap.key_up"); assert.equal(sys.out.ap.vs_ref, 500); }
+    const t0 = loop.env.t, trim0 = sys.out.trim;
+    let runs = 0, prev = 0, vsDev = 0, altDev = 0, trimSteps = 0;
+    loop.run(70, H, (L) => {
+      const tt = L.env.t - t0;
+      if (L.servo.ap_trim && !prev) runs++;
+      prev = L.servo.ap_trim;
+      if (L.servo.ap_trim) trimSteps++;
+      if (mode === "ALT") altDev = Math.max(altDev, Math.abs(L.env.alt_ft - alt0));
+      if (tt > 8) vsDev = Math.max(vsDev, Math.abs(L.env.vs_fpm - (mode === "VS" ? 500 : 0)));
+    });
+    t.diagnostic(`${mode} from 80 KIAS, full power: ${runs} autotrim runs (${(trimSteps / 120).toFixed(1)} s), trim ${trim0.toFixed(3)} → ${sys.out.trim.toFixed(3)}, ` +
+      `|VS − ${mode === "VS" ? 500 : 0}| ≤ ${vsDev.toFixed(0)} fpm from 8 s${mode === "ALT" ? `, ALT within ${altDev.toFixed(1)} ft` : ""}, at ${loop.env.ias_kt.toFixed(0)} KIAS`);
+    assert.equal(sys.out.ap.vert.active, mode);
+    assert.ok(runs >= 2 && trim0 - sys.out.trim > 0.1, `the autotrim ran (${runs} runs) and moved the wheel nose down`);
+    assert.ok(vsDev <= 100, `|VS − target| ${vsDev.toFixed(0)} fpm`);
+    if (mode === "ALT") assert.ok(altDev <= 20, `ALT ±20 ft: ${altDev.toFixed(1)}`);
+  });
+}
 
 test("NAV: the CDI on NAV2 (a VOR), the course 20° off the bearing: VOR arms in HDG, captures, and tracks within half a dot", (t) => {
   const { loop, sys } = rig({ kias: 100 });

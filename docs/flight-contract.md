@@ -1436,16 +1436,18 @@ logic and the commands stay in `sim/afcs.js` (`sys.out.ap`); this module only mo
 ```js
 createAutopilot(P) → ap
 ap.step(h, apOut, sens, ctl) → { elevator, aileron, ap_elev, ap_ail, ap_trim }
-ap.state() → { engaged, pitch: { effort, integ }, roll: { effort, integ }, load, trim }      // tests, debug overlay
-ap.serialize() → { v: 1, engaged, pitch: { x, i, c }, roll: { x, i, c }, load, trim }      // plain JSON, no −0
+ap.state() → { engaged, pitch: { effort, integ }, roll: { effort, integ }, load, trim, trim_seen }   // tests, debug overlay
+ap.serialize() → { v: 2, engaged, pitch: { x, i, c }, roll: { x, i, c }, load, trim, tp }  // plain JSON, no −0 (v 2: tp, R2)
 ap.restore(o)   // throws on another v      ap.reset()
 ```
 - **Reads.** `apOut` = `sys.out.ap`: `on`, `cws`, `trim_interrupt`, `cmd_pitch_deg`, `cmd_roll_deg`, `met.available`.
-  `sens` = the last step's `fdm.sens()`: `pitch_deg`, `roll_deg`, `w_b`. `ctl.trim` (the wheel's stops). Rows:
+  `sens` = the last step's `fdm.sens()`: `pitch_deg`, `roll_deg`, `w_b`. `ctl.trim` (the wheel's stops, and how far it
+  moved since the last engaged step) and `ctl.elevator` (the pilot's share of the elevator). Rows:
   `apsv.pitch_gains` and `apsv.roll_gains` ([per ° of error, per °·s, per °/s of the error's rate]), `apsv.rate`
   ([pitch, roll], effort per second), `apsv.authority` ([elevator, aileron], travel at full effort),
   `apsv.autotrim_thresh` (now a pair [start, stop]), `apsv.autotrim_tau_s` (new, right after it) and, read only,
-  `afcs.cmd_rate_dps` (the most the command's own rate counts in the rate term).
+  `afcs.cmd_rate_dps` (the most the command's own rate counts in the rate term), `fdm.trim_elev_deg` and
+  `surf.elevator_deg` (aero.js's elevator mapping, for the held elevator below).
 - **Outputs.** `elevator` / `aileron` ADD to the pilot's `ctl.elevator` / `ctl.aileron` (the loop sums, aero clamps the
   sum to −1..1). `ap_elev` / `ap_ail` = the servo effort −1..1 (+ nose up / right wing down) → `env.ap_elev` /
   `env.ap_ail`: the AFCS's ELE/AIL mistrim (`afcs.mistrim_frac` for `afcs.mistrim_s`) and the systems' PITCH TRIM
@@ -1455,6 +1457,13 @@ ap.restore(o)   // throws on another v      ap.reset()
   e = command − attitude (roll wrapped), ė = the command's rate (from the last step, within `afcs.cmd_rate_dps`) minus the
   Euler attitude rate, I += Ki·e·h held while u sits at a stop in e's direction; the effort follows u at most `apsv.rate`
   per second and never past ±1 (the clutch's torque); the surface gets effort × `apsv.authority`.
+- **The pitch servo holds the elevator while the trim moves (review R2).** aero.js adds the trim's angle to the
+  control's, so each engaged step whose `ctl.trim` differs from the last engaged step's (`tp`; the autotrim, the hand wheel,
+  whoever moved it) shifts the pitch effort and its integrator by the same amount, the one that keeps pilot + servo + trim
+  on the same elevator angle through aero's mapping (exact, both slopes). A stiff servo does that: the surface stays, the
+  load on the servo changes. It is not a servo motion, so `apsv.rate` does not limit it; the clutch (±1) does, and past it
+  the surface moves with the trim. Before: each autotrim run moved the elevator at the trim's rate and the servo caught up
+  only after the nose had moved (about 1.5° of pitch and 160 fpm per run).
 - **Autotrim (ق106).** load = the pitch effort through a first-order lag of `apsv.autotrim_tau_s`. The trim servo starts
   the load's way when |load| > `apsv.autotrim_thresh[0]` and stops the step the effort itself falls below
   `apsv.autotrim_thresh[1]` or changes sign; the load then restarts from zero (a gust of the other sign right after a
@@ -1490,7 +1499,7 @@ loop.servo / loop.env / loop.ad    loop.standIn = { torque, trim }   // steps th
   probe's answer must agree with the presence of F9's `out.autotrim` (review R1: without the AP the probe read "no" after
   the merge and the trim-failed test failed on its own stand-in check).
 
-### Tests, as built (`tests/sim/autopilot.test.mjs`, 17 tests, about 9 s; the numbers are printed with `t.diagnostic`)
+### Tests, as built (`tests/sim/autopilot.test.mjs`, 20 tests, about 12 s; the numbers are printed with `t.diagnostic`)
 Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc`, the encoders, the PFD CDI softkey,
 `nav.crs`), the systems in the air start, the fdm trimmed level at 4000 ft, 1/120 s.
 
@@ -1501,14 +1510,17 @@ Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc
 | ALT through those turns | ±20 ft | 2.7 / 3.0 ft |
 | VS 700 fpm at full power (from 12 s after the key) | ±100 fpm | 6 fpm |
 | ALTS → ALT 1000 ft up: overshoot, then hold | ±20 ft | 1.0 ft, 14.4 ft |
-| FLC 75 kt from 107 KIAS cruise, full power (from 30 s) | ±3 kt | 1.8 kt |
+| FLC 75 kt from 107 KIAS cruise, full power (from 30 s) | ±3 kt | 2.95 kt (1.8 kt before R2: the trim runs' nose-up jolts helped the slow-down) |
+| VS +500 from 80 KIAS trimmed, full power: 3 autotrim runs (R2) | ±100 fpm from 8 s | 27 fpm (165 before R2) |
+| ALT hold from 80 KIAS trimmed, full power, accelerating to 126 KIAS: 4 autotrim runs (R2) | ±20 ft, \|VS\| ≤ 100 fpm from 8 s | 7.7 ft, 20 fpm (171 fpm before R2) |
 | NAV on the XDR VOR (NAV2), the course 20° off the bearing (needle at full scale): VOR armed in HDG, captured (30.4 s after the key); overshoot past the centre, then 30–60 s after the capture | captured; ≤ 0.5 dot | 0.00 dot, 0.21 dot |
-| a 1-s yoke pull in ALT (65 KIAS flaps 30 aft / 118 KIAS): deviation, then \|VS\| 15–25 s after | ≤ 30 ft, ≤ 100 fpm | 9.2 / 18.4 ft, 1 / 6 fpm |
-| trim failed, the wheel rolled half its range nose up in ALT | ELE DN, PTRM, PITCH TRIM | ELE DN and PITCH TRIM at 5.8 s, effort −0.52 |
-| the same with the autotrim working | unloaded, no alert | effort −0.016 |
+| a 1-s yoke pull in ALT (65 KIAS flaps 30 aft / 118 KIAS): deviation, then \|VS\| 15–25 s after | ≤ 30 ft, ≤ 100 fpm | 9.2 / 18.4 ft, 1 / 1 fpm |
+| trim failed, the wheel rolled half its range nose up in ALT | ELE DN, PTRM, PITCH TRIM | ELE DN and PITCH TRIM at 5.0 s, effort −0.52 (the held elevator takes the load at once, R2) |
+| the same with the autotrim working | unloaded below the start threshold, no alert | effort −0.050 (the stop threshold) |
 
 Also: AP DISC (outputs 0 from the press, TRIM INT while held, the AP stays off, the wheel still), the servo law alone
-(rate and torque limits, no wind-up, the roll wrap, the autotrim's gust immunity, hysteresis and gating),
+(rate and torque limits, no wind-up, the roll wrap, the autotrim's gust immunity, hysteresis and gating; the elevator
+held to 1e-9° through a trim run, a hand-wheel jump across the middle and back, and the clutch giving way past ±1),
 serialize/restore bit for bit, and a deterministic closed loop in turbulence with a restored servo flying on.
 
 ### To re-check after the merge with F9 and after F10's calibration
