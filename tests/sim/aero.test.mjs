@@ -38,6 +38,7 @@ test("the module is pure and imports only atmosphere.js", () => {
 });
 
 test("textbook pieces: Helmbold, thin-airfoil camber and flap theory, the propeller's sense", () => {
+  // Helmbold is a closed formula: checked at the wing's A and at its two limits (no integral behind it)
   near(helmbold(af.surfaces.wing.A), 4.825, 0.002, "wing A 7.49");
   near(helmbold(1e6), 2 * Math.PI, 1e-4, "A → ∞: 2π");
   near(helmbold(1e-4) / 1e-4, Math.PI / 2, 1e-4, "A → 0: πA/2");
@@ -52,10 +53,25 @@ test("textbook pieces: Helmbold, thin-airfoil camber and flap theory, the propel
   const A1 = (2 / Math.PI) * simpson((t) => dz(x(t)) * Math.cos(t)), A2 = (2 / Math.PI) * simpson((t) => dz(x(t)) * Math.cos(2 * t));
   near(ct.cm0, (Math.PI / 4) * (A2 - A1), 1e-5, "cm_c/4");
   assert.deepEqual(camberTheory(0, 0.4), { alpha0_rad: 0, cm0: 0 }, "symmetric section");
-  // flap theory: τ(E) = 1 − (θ − sin θ)/π, cos θ = 2E − 1; a full-chord "flap" turns the whole section (τ = 1)
-  const f = flapTheory(0.25), th = Math.acos(-0.5);
-  near(f.tau, 1 - (th - Math.sin(th)) / Math.PI, 1e-12, "τ(0.25)");
-  near(f.dcm, -0.5 * Math.sin(th) * (1 - Math.cos(th)), 1e-12, "Δcm(0.25)");
+  // flap theory, checked against the Glauert integrals of the flapped mean line itself (not against the module's closed
+  // forms): a plain flap of chord ratio E turned 1 rad trailing edge down is the mean line z = 0 ahead of the hinge
+  // x_h = 1 − E and z = −(x − x_h) behind it, so dz/dx = 0 then −1. Thin-airfoil theory: α_L0 = −(1/π)∫(dz/dx)(cos θ − 1)dθ
+  // (τ = −α_L0 per radian of flap), A_n = (2/π)∫(dz/dx) cos nθ dθ, cm_c/4 = (π/4)(A2 − A1), x = (1 − cos θ)/2; Simpson in
+  // θ, split where x crosses the hinge so each piece is smooth
+  const glauert = (E) => {
+    const xh = 1 - E, slope = (t) => (x(t) < xh ? 0 : -1), th = Math.acos(1 - 2 * xh);
+    const sp = (f, a, b, n = 2000) => { const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; };
+    const I = (g) => sp((t) => slope(Math.min(t, th - 1e-12)) * g(t), 0, th) + sp((t) => slope(Math.max(t, th + 1e-12)) * g(t), th, Math.PI);
+    const a0 = -I((t) => Math.cos(t) - 1) / Math.PI, A1f = (2 / Math.PI) * I(Math.cos), A2f = (2 / Math.PI) * I((t) => Math.cos(2 * t));
+    return { tau: -a0, dcm: (Math.PI / 4) * (A2f - A1f) };
+  };
+  for (const E of [0.1, 0.2, 0.25, 0.3, 0.4, 0.6, 0.9]) {
+    const g = glauert(E), f = flapTheory(E);
+    near(f.tau, g.tau, 1e-9, `τ(${E}) against the Glauert integral`);
+    near(f.dcm, g.dcm, 1e-9, `Δcm(${E}) against the Glauert integral`);
+  }
+  near(flapTheory(0.25).tau, 0.609, 0.001, "τ(0.25) ≈ 0.61");
+  // a full-chord "flap" turns the whole section: τ = 1 and no moment about the quarter chord
   near(flapTheory(1).tau, 1, 1e-12, "τ(1)"); near(flapTheory(1).dcm, 0, 1e-12, "Δcm(1)");
   assert.deepEqual(flapTheory(0), { tau: 0, dcm: 0 });
   for (let E = 0.05; E < 1; E += 0.05) assert.ok(flapTheory(E).tau > flapTheory(E - 0.05 || 0.01).tau - 1e-12 && flapTheory(E).dcm < 0, `τ grows, Δcm < 0 at E ${E}`);
