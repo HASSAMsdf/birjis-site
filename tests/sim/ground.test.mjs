@@ -89,3 +89,29 @@ test("no state: the same point gives the same answer, as a fresh object", () => 
   assert.notEqual(a, b); assert.notEqual(a.n_w, b.n_w);
   a.n_w[0] = 9; assert.deepEqual(G.at(123.4, 56.7).n_w, b.n_w);
 });
+
+// F7 (ق90): at() skips the central differences deep inside an airport's flat circle, and height() gives h_m alone; both must
+// give the same bits as the full computation (the slow path below is the code the fast path replaces)
+test("the flat-airport fast path and height() give the same bits as the full computation, inside, at and past the edge", () => {
+  const FD = 1;
+  const slow = (x, z) => {
+    const h = (a, b) => nav.terrainAt(a, b) * FT;
+    const gx = (h(x + FD, z) - h(x - FD, z)) / (2 * FD), gz = (h(x, z + FD) - h(x, z - FD)) / (2 * FD), l = Math.sqrt(gx * gx + 1 + gz * gz);
+    return { h_m: h(x, z), n_w: [-gx / l + 0, 1 / l, -gz / l + 0] };
+  };
+  let n = 0;
+  for (const a of WORLD.airports) {
+    for (const dr of [-200, -2, -1.02, -1.005, -1, -0.5, 0, 0.5, 1, 3, 50, 400, 900]) {
+      for (const ang of [0, 0.7, 1.9, 3.3, 4.4, 5.9]) {
+        const r = a.flat_r_m + dr, x = a.pos[0] + r * Math.cos(ang), z = a.pos[1] + r * Math.sin(ang);
+        const f = G.at(x, z), s = slow(x, z);
+        assert.equal(f.h_m, s.h_m, `${a.ident} h at r ${r}`);
+        assert.deepEqual(f.n_w, s.n_w, `${a.ident} n at r ${r}`);
+        assert.equal(G.height(x, z), f.h_m, `${a.ident} height() at r ${r}`);
+        n++;
+      }
+    }
+  }
+  for (const [x, z] of [[15000, -20000], [14000, -21500], [-14000, 30000], [52000, -18000], [-59000, 99000]]) assert.equal(G.height(x, z), G.at(x, z).h_m);
+  assert.ok(n > 200);
+});

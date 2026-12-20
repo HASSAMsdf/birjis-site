@@ -7,6 +7,7 @@
 //                                         // exactly [0, 1, 0] where the terrain is flat (inside an airport's flat_r_m)
 //     surf: "paved" | "grass",
 //     area: null | { airport, kind: "runway" | "taxiway" | "ramp", id } }
+//   ground.height(x, z) → h_m alone (the same bits as at(x, z).h_m)
 // Paved = inside a runway rectangle (a → b, ± width_m/2), within width_m/2 of a taxiway polyline segment, or inside a ramp
 // polygon (points, even–odd rule); checked in that order. Everything else is grass.
 // FT comes from sim/atmosphere.js (the one place for unit conversions, ق74).
@@ -16,6 +17,10 @@ import { FT } from "./atmosphere.js";
 // numerical method only: the half step (m) of the central differences for the normal. The hills are cosines thousands of
 // metres wide and the airport blends hundreds, so a 1 m step resolves the slope to far better than the slope matters.
 const FD_M = 1;
+// numerical method only: a point at least FD_M + FLAT_EPS inside an airport's flat_r_m has all five height samples of the
+// central differences inside the flat circle (nav.terrainAt returns exactly elev_ft there), so at() skips the samples and
+// gives the same bits (the fast path of a parked or taxiing aircraft, F7 ق90)
+const FLAT_EPS = 0.01;
 
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const pos0 = (x) => x + 0;   // −0 → +0
@@ -76,6 +81,12 @@ export function createGround(world, nav) {
   if (!nav || typeof nav.terrainAt !== "function") throw new Error("ground: createGround(world, nav) needs sim/nav.js createNav(world)");
   const airports = compile(world);
   const hAt = (x, z) => nav.terrainAt(x, z) * FT;
+  // the flat circles of the airports (world.airports[].pos, flat_r_m, elev_ft: what terrainAt reads)
+  const flats = [];
+  for (const a of world.airports || []) {
+    const p = Array.isArray(a.pos) ? a.pos : a.pos && isNum(a.pos.x) ? [a.pos.x, a.pos.z] : null;
+    if (p && isNum(p[0]) && isNum(p[1]) && isNum(a.flat_r_m) && isNum(a.elev_ft) && a.flat_r_m > FD_M + FLAT_EPS) flats.push({ x: p[0], z: p[1], r: a.flat_r_m - FD_M - FLAT_EPS, h_m: a.elev_ft * FT });
+  }
 
   function pavedAt(x, z) {
     for (const ap of airports) {
@@ -92,6 +103,12 @@ export function createGround(world, nav) {
 
   function at(x, z) {
     const X = Number(x), Z = Number(z);
+    for (const f of flats) {
+      if (Math.hypot(X - f.x, Z - f.z) <= f.r) {
+        const area = pavedAt(X, Z);
+        return { h_m: f.h_m, n_w: [0, 1, 0], surf: area ? "paved" : "grass", area };
+      }
+    }
     const h_m = hAt(X, Z);
     const gx = (hAt(X + FD_M, Z) - hAt(X - FD_M, Z)) / (2 * FD_M);
     const gz = (hAt(X, Z + FD_M) - hAt(X, Z - FD_M)) / (2 * FD_M);
@@ -100,5 +117,13 @@ export function createGround(world, nav) {
     return { h_m, n_w: [pos0(-gx / l), 1 / l, pos0(-gz / l)], surf: area ? "paved" : "grass", area };
   }
 
-  return { at, pavedAt };
+  // the terrain height alone (m MSL): the same bits as at(x, z).h_m, without the normal and the surface (the FDM asks it at the
+  // CG every stage and needs the rest only near the ground)
+  function height(x, z) {
+    const X = Number(x), Z = Number(z);
+    for (const f of flats) if (Math.hypot(X - f.x, Z - f.z) <= f.r) return f.h_m;
+    return hAt(X, Z);
+  }
+
+  return { at, pavedAt, height };
 }
