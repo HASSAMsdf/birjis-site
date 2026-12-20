@@ -17,7 +17,9 @@
 //   rig.update(dt)                     → true while the camera moves (tween or a fresh look/resize)
 //   rig.onChange(cb)                   cb({ preset, part, phase: "start" | "end" | "look" | "resize" }); returns an unsubscribe
 //   rig.setViewport(w, h)              CSS px of the canvas; sets camera.aspect and refits the presets (and may split or join them)
-//   rig.focus(ids, { instant })        frames those elements (a temporary preset named "focus"; the test hook)
+//   rig.focus(ids, { instant })        frames those elements (a temporary preset named "focus"; a group sheet's zoom, the test hook)
+//   rig.focusIds                       → the ids that preset frames while it is the current one, else null (main.js then lays out
+//                                      the hit buttons of those elements only, decision ق53)
 //   rig.preset, rig.part, rig.presets, rig.pose(), rig.dispose()
 //
 // The camera lives in the cockpit frame (layout.js): add it to cockpit.group, or keep the group at the scene origin.
@@ -243,6 +245,7 @@ export function createCameraRig(camera, layout, opts = {}) {
 
   return {
     get preset() { return name; },
+    get focusIds() { return name === "focus" && presets.focus ? presets.focus.ids.slice() : null; },
     get part() { return base ? base.part : 0; },
     get presets() { return Object.keys(presets).filter((k) => k !== "focus"); },
     views,

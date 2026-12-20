@@ -153,4 +153,7 @@ test("a second zoom frames its own elements (the parts cache of the focus view i
   rig.focus(B, { instant: true }); rig.update(0.016);
   assert.notDeepEqual(rig.pose().pos, pa, "the second zoom moves the camera");
   assert.ok(inView(B), "and frames the wheel keys");
+  assert.deepEqual(rig.focusIds, B);
+  rig.setPreset("eye", { instant: true });
+  assert.equal(rig.focusIds, null, "no focus ids once a view of the bar is chosen");
 });

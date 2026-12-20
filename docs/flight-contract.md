@@ -202,8 +202,11 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
 - An ad hoc cluster (hits.js `near`) opens the controls of its `NEAR_CAP` (8) elements nearest the finger (`nearestFirst` in hits.js;
   a wheel among them brings its keys), nearest first, titled
   «العناصر تحت إصبعك»; a tap at an element's centre puts it first (two taps to any element). A bigger cluster's sheet says so in
-  `.fl-sheet-note` and has a zoom button `[data-zoom]` that frames those 8 (`rig.focus`) and closes the sheet. No chooser any more
-  for these (`choices` / `.fl-pick` stay for the quiz mode).
+  `.fl-sheet-note`. No chooser any more for these (`choices` / `.fl-pick` stay for the quiz mode).
+- Every group sheet (a designated group's, an ad hoc cluster's, the wheel keys' sheet a tap on a MET half opens) has a zoom button
+  `[data-zoom]` «كبّر المنطقة»: it closes the sheet and frames those elements (`rig.focus`), where each gets a button of its own.
+  While that "focus" view is on (`rig.focusIds`), the hit layer holds the buttons of the framed elements only; any view of the bar
+  brings every button back.
 - Views (ق54): the parts of a split view are named by their place in the whole (`partWords` in camera.js: left / middle / right, top /
   middle / bottom, numbered where two read the same). The MFD has its own preset `mfd` (the display, its bezel, its softkeys and the
   HDG / ALT SEL / AFCS column), like the PFD's.

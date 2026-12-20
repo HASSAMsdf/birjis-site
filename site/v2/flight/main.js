@@ -272,11 +272,13 @@ function openCockpit({ push = true } = {}) {
     const kind = sheetKind(c);
     // an element whose only resting position is one (a MET half: NOSE DN / NOSE UP spring back to OFF) has no tap step: its group's
     // sheet opens, where the halves are held together (decision ق52)
-    if (kind === "positions" && nonSpring(c).length < 2) { const g = groupIds(c); openSheet(g.length ? g : [id], ev && ev.currentTarget); }
+    if (kind === "positions" && nonSpring(c).length < 2) { const g = groupIds(c).length ? groupIds(c) : [id]; openSheet(g, ev && ev.currentTarget, { zoom: zoomTo(g) }); }
     else if (kind === "positions") stepPosition(c);
     else if (kind === "press") { input("press", id); input("release", id); }
     else if (kind !== "display") openSheet([id], ev && ev.currentTarget);
   }
+  // the zoom of a group's sheet (decision ق53): the camera frames those elements, so that each gets a button of its own there
+  const zoomTo = (list) => () => { if (C !== S) return; try { rig.focus(list); } catch {} S.relayoutHits(); S.dirty = true; };
   function onGroup(groupId, ids, ev) {
     let used = false;
     try { used = S.modes.onGroup(groupId, ids); } catch {}
@@ -293,11 +295,11 @@ function openCockpit({ push = true } = {}) {
       openSheet(shown, opener, {
         title: "العناصر تحت إصبعك",
         note: more > 0 ? `الأقرب ${shown.length} من ${ids.length}: للبقية اضغط قربها أو كبّر المنطقة.` : "",
-        zoom: () => { if (C !== S) return; try { rig.focus(shown); } catch {} S.relayoutHits(); S.dirty = true; },
+        zoom: zoomTo(shown),
       });
       return;
     }
-    openSheet(ids, ev && ev.currentTarget);
+    openSheet(ids, ev && ev.currentTarget, { zoom: zoomTo(ids) });   // a designated group's members share a button because they crowd
   }
   function endHold() {
     clearTimeout(S.longT); S.longT = 0;
@@ -500,7 +502,10 @@ function openCockpit({ push = true } = {}) {
   }
   function relayoutHits() {
     S.relayout = false;
-    S.hits.layout(cockpit.screenRects(camera, w, h));
+    // a zoom (rig.focus) lays out the buttons of the elements it frames only, so that each gets its own (decision ق53): a key on the
+    // wheel never shares one with a breaker seen behind it
+    const r = cockpit.screenRects(camera, w, h), f = rig.focusIds;
+    S.hits.layout(f ? r.filter((x) => f.includes(x.id)) : r);
   }
   function render() { renderer.render(scene, camera); S.frames++; S.dirty = false; }
   function frame(now) {
