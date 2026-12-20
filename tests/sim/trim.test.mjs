@@ -356,7 +356,8 @@ test("the pilot holds a new heading and speed, and lands on runway 27 with the f
   t.diagnostic(`touchdown: ${JSON.stringify({ wheel: td.wheel, sink_fps: r1(td.sink_fps), kias: r1(td.kias), pitch_deg: r1(td.pitch_deg), x_from_thr_m: r1(td.x_from_thr_m), cl_dev_m: r1(td.cl_dev_m), stop_x_m: r1(end.x_m), t_s: r1(g.t) })}`);
 });
 
-test("the first, uncalibrated numbers next to the IM (stall, horn, Vy climb, best glide, cruise)", (t) => {
+// F8's first look with wide bounds; since F10 the plan's tolerances are in tests/sim/fdm_calibration.test.mjs
+test("the performance numbers next to the IM with wide bounds (stall, horn, Vy climb, best glide, cruise)", (t) => {
   const f = createFdm(P, { af: AF, ground: DEEP });
   const idle = { throttle: 0, mixture: 1 };
   // stall: the slowest steady glide at idle with no stalled wing strip, 2550 lb at the forward CG, elevator free
@@ -374,7 +375,7 @@ test("the first, uncalibrated numbers next to the IM (stall, horn, Vy climb, bes
     const vs = edge((k) => stalled(k, fl), 30, 80), vh = edge((k) => horn(k, fl), vs, vs + 30);
     out[`stall_kcas_flaps${fl}`] = +vs.toFixed(1);
     out[`horn_margin_kt_flaps${fl}`] = +(vh - vs).toFixed(1);
-    near(vs, P.v(`stall.vs_kcas_flaps${fl}`), 8, `flaps ${fl}: the stall in the right region before calibration`);
+    near(vs, P.v(`stall.vs_kcas_flaps${fl}`), 8, `flaps ${fl}: the stall in the right region`);
     assert.ok(vh > vs, "the horn sounds before the stall");
   }
   // Vy: 74 KIAS, full throttle, full rich, sea level ISA, 2550 lb
@@ -412,7 +413,7 @@ test("the first, uncalibrated numbers next to the IM (stall, horn, Vy climb, bes
   assert.ok(Math.abs(vmax.ktas - P.v("spd.max_sl")) < 20, `maximum level speed ${vmax.ktas} KTAS`);
   out.cruise_ktas_err_range = [+Math.min(...rows).toFixed(1), +Math.max(...rows).toFixed(1)];
   assert.ok(rows.every((x) => Math.abs(x) < 20), JSON.stringify(rows));
-  t.diagnostic(`uncalibrated: ${JSON.stringify(out)}`);
+  t.diagnostic(`model: ${JSON.stringify(out)}`);
   const im = { stall_kcas: [0, 10, 30].map((fl) => P.v(`stall.vs_kcas_flaps${fl}`)), horn_margin_kt: P.v("stall.warning_margin"),
     vy_roc_fpm: P.v("perf.roc_sl"), best_glide_kias: P.v("spd.best_glide"), glide_nm_per_1000ft: P.v("glide.nm_per_1000ft"), cruise_ktas_err: 0,
     vmax_sl_ktas: P.v("spd.max_sl"), rpm_max: P.v("engine.rpm_max") };
