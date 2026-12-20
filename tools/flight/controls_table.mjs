@@ -158,7 +158,7 @@ export function buildTable() {
     for (const c of list) {
       const k = CK[c.id], ro = c.type === "display";
       const name = `${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>${c.variant ? `<br>(${ONLY[c.variant]})` : ""}${c.confirmed === false ? "<br>**يحتاج تأكيد**" : ""}`;
-      const yes = (r, air) => r.ok ? (ro ? `يُقرأ فقط، ليس زراً: ${bdiLatin(factTxt(READ_ONLY_AR[c.id]))}؛ يعرض قراءته${air ? " بالجو" : ""}` : air ? "نعم (منطق الأنظمة بالجو)" : "نعم") : `لا: <bdi>${factTxt(r.how)}</bdi>`;
+      const yes = (r, air) => r.ok ? (ro ? `لا يُشغَّل، ليس زراً: ${bdiLatin(factTxt(READ_ONLY_AR[c.id]))}. يعرض قراءته${air ? " بالجو" : ""}: نعم` : air ? "نعم (منطق الأنظمة بالجو)" : "نعم") : `لا: <bdi>${factTxt(r.how)}</bdi>`;
       L.push(`| ${cell(name)} | ${cell(fn(c.fn_ar))} | ${cell(yes(k.cockpit, false))} | ${cell(yes(k.air, true))} | ${cell(sourceAr(c.src))} |`);
     }
     L.push("");
