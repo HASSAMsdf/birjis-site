@@ -41,7 +41,8 @@
 //   specific force / g0 (a right wing low at rest → right; a skid to the right → left). Not limited here (the PFD draws
 //   ±1.5).
 // - Turn rate (°/s): the heading rate from the body rates and the attitude, (q sin φ + r cos φ) / cos θ.
-// - AoA indication 0..1: the angle of attack between airdata.aoa_deg[0] (0) and [1] (1), clamped.
+// - AoA indication 0..1: the angle of attack between airdata.aoa_deg[0] (0) and [1] (1), clamped; 0 (dark) while the true
+//   calibrated airspeed (sens.kcas: the flow at the vane, not the pitot's reading) is below airdata.aoa_min_kt.
 
 import { FT, KT, FPM, DEG, G0, GAMMA, R_AIR, C_K, paltOf, casFromQc, tasFromCas } from "./atmosphere.js";
 
@@ -71,7 +72,7 @@ export function createAirdata(P) {
   if (!P || typeof P.v !== "function") throw new Error("airdata: createAirdata(P) needs the params");
   const R = {
     tIas: P.v("airdata.ias_tau_s"), tAlt: P.v("airdata.alt_tau_s"), tVs: P.v("airdata.vs_tau_s"),
-    ballK: P.v("airdata.ball_k"), aoa: P.v("airdata.aoa_deg"), cp: P.v("airdata.alt_static_cp"),
+    ballK: P.v("airdata.ball_k"), aoa: P.v("airdata.aoa_deg"), aoaMin: P.v("airdata.aoa_min_kt"), cp: P.v("airdata.alt_static_cp"),
   };
   const fresh = () => ({
     init: false,
@@ -145,8 +146,10 @@ export function createAirdata(P) {
     const ph = num(s.roll_deg, 0) * DEG, th = num(s.pitch_deg, 0) * DEG;
     const ct = Math.cos(th);
     const turn = Math.abs(ct) < COS_MIN ? 0 : ((num(w[1], 0) * Math.sin(ph) + num(w[2], 0) * Math.cos(ph)) / ct) * RAD;
+    // the AoA rests at 0 (dark) below airdata.aoa_min_kt of true calibrated airspeed: with no flow the angle is noise
+    // (parked, the fdm's velocity is ~1e-5 m/s and its angle any value; review F3)
     const a = num(s.alpha_rad, 0) * RAD;
-    const aoa = clamp((a - R.aoa[0]) / (R.aoa[1] - R.aoa[0]), 0, 1);
+    const aoa = num(s.kcas, 0) >= R.aoaMin ? clamp((a - R.aoa[0]) / (R.aoa[1] - R.aoa[0]), 0, 1) : 0;
 
     last = {
       adc: { ias_kt: ias, kcas, tas_kt: tasKt, palt_ft: S.palt, vs_fpm: S.vs, oat_c: Number.isFinite(oat) ? oat : T - C_K },

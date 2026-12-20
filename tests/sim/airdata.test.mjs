@@ -242,6 +242,13 @@ test("turn rate from the body rates and the attitude; AoA indication from airdat
   const aoa = (deg) => ad.step(H, sens(900, 50, { alpha_deg: deg }), OUT()).aoa;
   near(aoa(a0), 0, 1e-12, "start"); near(aoa(a1), 1, 1e-12, "end"); near(aoa((a0 + a1) / 2), 0.5, 1e-12, "middle");
   assert.equal(aoa(a0 - 10), 0); assert.equal(aoa(a1 + 20), 1);
+  // below airdata.aoa_min_kt of true calibrated airspeed the indication is dark, whatever the angle (review F3: parked, the
+  // angle of a velocity of ~1e-5 m/s is noise); the pitot's reading does not matter (a blocked pitot reads 0 KIAS)
+  const kMin = P.v("airdata.aoa_min_kt");
+  const slow = (kcas, deg, out = OUT()) => { const sn = sens(900, 50, { alpha_deg: deg }); return ad.step(H, { ...sn, kcas }, out).aoa; };
+  for (const deg of [-177, 11.5, 90, 107]) assert.equal(slow(kMin - 1e-9, deg), 0, `${deg}° below ${kMin} KCAS`);
+  near(slow(kMin, 7), (7 - a0) / (a1 - a0), 1e-12, "at the minimum");
+  near(slow(97, 7, OUT({ pitot: true })), (7 - a0) / (a1 - a0), 1e-12, "a blocked pitot leaves the AoA");
 });
 
 test("serialize mid-way with a failure trapping pressure, restore: the continuation is bit-identical; reset starts afresh", () => {

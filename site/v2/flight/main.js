@@ -45,7 +45,6 @@ const PRESETS = Object.entries(CONTROLS.cameras || {});   // [name, Arabic label
 const VIEW_AR = { yoke: "المقودان" };
 const VAR_KEY = "birjis-ck-var", VARIANTS = ["2023+", "2017-2022"];   // the flat cockpit's key and default (embed.js)
 const SEED = 1;           // the systems' and the turbulence's seed on this page (window.__sim.seed(n) changes the turbulence's)
-const TRK_MIN_KT = 1;     // UI: below this ground speed the track shown is the heading (a still aircraft has no track)
 const LONG_MS = 500;      // UI: a press this long on a spring position's element holds it (START, TEST, RESET)
 const KNOB_PX = 12;       // UI: vertical drag per knob click
 const LOOK_PX = 10;       // UI: a press that moves this far on empty space is a head look
@@ -543,7 +542,7 @@ function openCockpit({ push = true } = {}) {
     const E = loop.env, ad = loop.ad, adc = ad ? ad.adc : null;
     const ias0 = adc ? adc.ias_kt : Math.max(0, P.kiasFromKcas(Number(E.kcas) || 0, Number(o.flaps_deg) || 0)) || 0;
     const hdg = ((Number(E.hdg_deg) || 0) % 360 + 360) % 360, pa = adc ? adc.palt_ft : Number(E.palt_ft) || 0;
-    const trk = (Number(E.gs_kt) || 0) >= TRK_MIN_KT ? ((Number(E.trk_deg) || 0) % 360 + 360) % 360 : hdg;
+    const trk = ((Number(E.trk_deg) || 0) % 360 + 360) % 360;   // the GPS's: the heading when still (sim/loop.js, review F3)
     const sbBaro = variant === "2023+" ? nav.gi275_baro_inhg : nav.sb_baro_inhg;
     // the vacuum standby attitude indicator (2017-2022) shows its GYRO flag below the vacuum it needs (IM 7-60)
     const aiFlag = variant === "2017-2022" && !(Number(o.vac_inhg) >= P.v("sys.gyro_flag_vac_inhg"));

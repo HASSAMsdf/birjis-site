@@ -187,6 +187,40 @@ test("setState's airspeed is through the air: the asked speed in any wind, no si
   assert.ok(Math.abs(s.gs_kt - (s.ktas - s.wind.kt)) < 1e-6, `GS ${s.gs_kt}, TAS ${s.ktas}, wind ${s.wind.kt}`);
 });
 
+test("parked: the AoA indication is dark and the GPS track is the heading at every step, so the MFD's track-up map is the heading (review F3)", () => {
+  const { hook, loop } = rig();
+  for (const [k, v] of [["elec.bat", "ON"], ["elec.avn1", "ON"], ["elec.avn2", "ON"]]) loop.sys.set(k, v);
+  hook.pause(); hook.step(120 * 40);   // the displays boot
+  // the MFD map track-up (the setting in the systems' state, as its menu would leave it)
+  const snap = loop.serialize();
+  const path = [];
+  (function find(o, p) { if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) { if (k === "orient" && p.includes("map")) path.push([...p, k]); find(v, [...p, k]); } })(snap, []);
+  assert.equal(path.length, 1, JSON.stringify(path));
+  let o = snap; for (const k of path[0].slice(0, -1)) o = o[k];
+  o.orient = "trk_up";
+  hook.restore(snap);
+  const tooSmall = P.v("sys.gps_trk_min_kt"), aoaMin = P.v("airdata.aoa_min_kt");
+  let n = 0, lit = 0, trkOff = 0, upOff = 0, gsMax = 0, kcasMax = 0;
+  for (let i = 0; i < 1200; i++) {
+    const s = hook.step(1), e = loop.env, m = loop.sys.out.av && loop.sys.out.av.mfd && loop.sys.out.av.mfd.map;
+    n++;
+    if (loop.ad.aoa !== 0 || s.aoa !== 0) lit++;
+    if (e.trk_deg !== e.hdg_deg || Math.abs(s.trk - s.hdg) > 1e-9) trkOff++;
+    if (m && m.orient === "trk_up" && Math.abs(((m.up_deg - s.hdg + 540) % 360) - 180) > 1e-6) upOff++;
+    gsMax = Math.max(gsMax, e.gs_kt); kcasMax = Math.max(kcasMax, loop.fdm.sens().kcas);
+  }
+  assert.ok(gsMax < tooSmall && kcasMax < aoaMin, `still: GS ≤ ${gsMax} kt, KCAS ≤ ${kcasMax}`);
+  assert.equal(lit, 0, `the AoA lit on ${lit} of ${n} steps`);
+  assert.equal(trkOff, 0, `the track left the heading on ${trkOff} of ${n} steps`);
+  assert.equal(upOff, 0, `the track-up map turned away from the heading on ${upOff} steps`);
+  // flying, both are the air's and the ground's again: the air start's AoA is lit, its track is the GPS's
+  const r = hook.airStart();
+  assert.ok(r.ok);
+  const s = hook.step(120);
+  assert.ok(s.aoa > 0 && s.aoa < 1 && Math.abs(s.aoa - (s.alpha_deg - P.v("airdata.aoa_deg")[0]) / (P.v("airdata.aoa_deg")[1] - P.v("airdata.aoa_deg")[0])) < 0.01, `in the air: ${s.aoa}`);
+  assert.equal(s.trk, ((loop.fdm.env().trk_deg % 360) + 360) % 360);
+});
+
 test("a trim that fails changes nothing: not the systems, the chocks, the controls nor the aircraft (review F1)", () => {
   // on the cold ramp with the chocks: 20 KIAS cannot be trimmed (the solver gives up near the ground)
   const A = rig();

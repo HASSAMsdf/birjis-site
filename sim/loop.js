@@ -13,7 +13,8 @@
 //   (2) servo = autopilot.step(h, sys.out.ap, the last step's fdm.sens(), ctl); its elevator / aileron ADD to the pilot's
 //   (3) fdm.step(h, { ctl, eng: { thrust_n, torque_nm, rpm } of sys.out.eng, fuel: { l_gal, r_gal } of sys.out.fuel })
 //   (4) ad = airdata.step(h, fdm.sens(), sys.out)
-//   (5) env = { ...fdm.env(), ias_kt, vs_fpm, palt_ft and alt_ft from the ADC, ap_elev, ap_ail, ap_trim, the arrays }
+//   (5) env = { ...fdm.env(), ias_kt, vs_fpm, palt_ft and alt_ft from the ADC, ap_elev, ap_ail, ap_trim, the arrays }; its
+//       trk_deg is the GPS's: the heading below sys.gps_trk_min_kt of ground speed
 //   (6) sys.step(h, env)
 //   then the step's events (the fdm's, then the systems') go to the loop's queue, each with src "fdm" or "sys".
 // loop.advance(dt) → steps          the page's frame: dt (s, at most MAX_FRAME) into an accumulator, STEP steps while it
@@ -44,6 +45,9 @@ const VERSION = 1;
 const ARRAY_KEYS = ["traffic", "radioMessages", "messages", "checklists"];
 
 const num = (x, d = 0) => (typeof x === "number" && Number.isFinite(x) ? x : d);
+// the GPS's track in the env: the heading below sys.gps_trk_min_kt of ground speed (a still aircraft has no track, and the
+// direction of a velocity of ~1e-5 m/s is noise: it flipped between 0 and 180 parked; review F3)
+const gpsTrack = (e, min) => (num(e.gs_kt, Infinity) < min && typeof e.hdg_deg === "number" ? { ...e, trk_deg: e.hdg_deg } : e);
 
 export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {}) {
   let sys = sys0;
@@ -51,6 +55,7 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
   for (const [k, o, f] of [["sys", sys, "step"], ["fdm", fdm, "step"], ["airdata", airdata, "step"], ["autopilot", autopilot, "step"]]) {
     if (!o || typeof o[f] !== "function") throw new Error(`loop: createLoop needs ${k}`);
   }
+  const TRK_MIN = P.v("sys.gps_trk_min_kt");
   let A = {};
   let paused = false, acc = 0, steps = 0;
   let env = null, servo = null, ad = null;
@@ -92,7 +97,7 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
     // (5) the env of the systems: the fdm's, the instruments' airspeed, altitude and vertical speed (lagged, the static
     //     source in use), the servos' efforts and trim command, the page's arrays
     env = {
-      ...fdm.env(), ias_kt: ad.adc.ias_kt, vs_fpm: ad.adc.vs_fpm, palt_ft: ad.adc.palt_ft, alt_ft: ad.adc.palt_ft,
+      ...gpsTrack(fdm.env(), TRK_MIN), ias_kt: ad.adc.ias_kt, vs_fpm: ad.adc.vs_fpm, palt_ft: ad.adc.palt_ft, alt_ft: ad.adc.palt_ft,
       ap_elev: servo.ap_elev, ap_ail: servo.ap_ail, ap_trim: servo.ap_trim, ...A,
     };
     // (6) the systems (engine, fuel, electrics, flaps motor, avionics with the AFCS)
@@ -151,7 +156,7 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
       sys = s;
     },
     get chocks() { return fdm.chocks; },
-    get env() { return env ? { ...env } : { ...fdm.env(), ...A }; },
+    get env() { return env ? { ...env } : { ...gpsTrack(fdm.env(), TRK_MIN), ...A }; },
     get servo() { return servo; },
     get ad() { return ad; },
     get t() { return fdm.t; },

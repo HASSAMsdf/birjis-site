@@ -12,9 +12,10 @@
 // hook.pause() / resume() / paused      the frame stops stepping; rendering and inputs go on
 // hook.step(n = 1) → state()            n fixed 1/120 s steps, paused only (it throws while running)
 // hook.state() → { t, x_m, y_m, z_m, alt_ft (the ADC's pressure altitude), msl_ft, agl_ft, kias (ADC), kcas, ktas, gs_kt,
-//   vs_fpm (true), pitch, roll, hdg (0..360), trk, alpha_deg, beta_deg, p_dps, q_dps, r_dps, nz, slip, turn_dps, aoa,
-//   onGround, wheels: [{ id, load_n, comp_m }], flaps_deg, rpm, thrust_n, fuel_gal, mass_kg, cg_in, wind: { dir, kt },
-//   horn, crashed, chocks, paused, steps, seed }
+//   vs_fpm (true), pitch, roll, hdg (0..360), trk (the GPS's, as loop.env: the heading when still), alpha_deg, beta_deg,
+//   p_dps, q_dps, r_dps, nz, slip, turn_dps, aoa (dark when still: airdata.aoa_min_kt), onGround,
+//   wheels: [{ id, load_n, comp_m }], flaps_deg, rpm, thrust_n, fuel_gal, mass_kg, cg_in, wind: { dir, kt }, horn, crashed,
+//   chocks, paused, steps, seed }
 // hook.setState(partial) → state()      x_m, z_m; msl_ft | agl_ft | alt_ft (pressure, the fdm's weather); hdg, pitch, roll;
 //   (agl_ft as state() gives it: the airframe's ground datum, 0 standing on the wheels)
 //   kias | kcas | ktas (the airspeed in the mean wind at the new place, along the level line of the body's x–z plane: no
@@ -63,13 +64,13 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
 
   // ---------------------------------------------------------------- reading
   function state() {
-    const e = fdm.env(), s = fdm.sens(), d = fdm.detail(), ad = loop.ad, o = loop.sys.out || {};
+    const e = fdm.env(), s = fdm.sens(), d = fdm.detail(), ad = loop.ad, o = loop.sys.out || {}, le = loop.env;
     const eng = o.eng || {}, fuel = o.fuel || {};
     return {
       t: e.t, x_m: e.x_m, y_m: e.msl_ft * FT, z_m: e.z_m,
       alt_ft: ad ? ad.adc.palt_ft : e.palt_ft, msl_ft: e.msl_ft, agl_ft: e.agl_ft,
       kias: ad ? ad.adc.ias_kt : d.kias, kcas: e.kcas, ktas: e.tas_kt, gs_kt: e.gs_kt, vs_fpm: e.vs_fpm,
-      pitch: e.pitch_deg, roll: e.roll_deg, hdg: norm360(e.hdg_deg), trk: norm360(e.trk_deg),
+      pitch: e.pitch_deg, roll: e.roll_deg, hdg: norm360(e.hdg_deg), trk: norm360(le.trk_deg),
       alpha_deg: s.alpha_rad / DEG, beta_deg: s.beta_rad / DEG, p_dps: s.w_b[0] / DEG, q_dps: s.w_b[1] / DEG, r_dps: s.w_b[2] / DEG,
       nz: s.nz, slip: ad ? ad.slip : 0, turn_dps: ad ? ad.turn_dps : 0, aoa: ad ? ad.aoa : 0, onGround: !!e.onGround,
       wheels: (d.gear && d.gear.wheels ? d.gear.wheels : []).map((w) => ({ id: w.id, load_n: w.load_n, comp_m: w.comp_m })),

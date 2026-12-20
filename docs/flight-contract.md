@@ -1249,6 +1249,9 @@ still hold; these are additions and the exact meanings the text left open).
 - `adc.palt_ft` is a pressure altitude; the display keeps `atmosphere.indicatedAlt(palt_ft, baro)`. `adc.vs_fpm` is the rate
   of the pressure altitude (in non-standard air it differs from the geometric rate, as the real instrument does).
 - `slip` is not limited here (the PFD draws ±1.5). A centred ball is +0. `turn_dps` is 0 within 0.06° of θ = ±90°.
+- `aoa` is 0 (the indicator dark) while `sens.kcas` (the true calibrated airspeed: the flow at the vane, not the pitot's
+  reading, so a blocked pitot leaves it) is below `airdata.aoa_min_kt` (20 KCAS, a game value; review F3: parked, the
+  fdm's velocity is ~1e-5 m/s and its angle any value, so the chevrons flickered between 0 and 1).
 
 ## Phase 4, F7: `sim/fdm.js` as built (decisions ق90–ق92)
 Extends «`sim/fdm.js` (F7)» above; nothing there changes meaning except where this section says so.
@@ -1684,10 +1687,13 @@ loop.serialize() → { v: 1, sys, fdm, airdata, autopilot }            loop.rest
   (2) `servo = autopilot.step(h, sys.out.ap, fdm.sens(), ctl)`, its `elevator` / `aileron` added to the pilot's;
   (3) `fdm.step(h, { ctl, eng: { thrust_n, torque_nm, rpm }, fuel: { l_gal, r_gal } })` (the propeller and the fuel of the
   systems' last step: one step late, ق96); (4) `ad = airdata.step(h, fdm.sens(), sys.out)`; (5) `env = { ...fdm.env(),
-  ias_kt, vs_fpm, palt_ft, alt_ft (the ADC's), ap_elev, ap_ail, ap_trim, ...arrays }`; (6) `sys.step(h, env)`; then the
+  ias_kt, vs_fpm, palt_ft, alt_ft (the ADC's), ap_elev, ap_ail, ap_trim, ...arrays }`, its `trk_deg` the GPS's: the
+  heading below `sys.gps_trk_min_kt` (1 kt, a game value) of ground speed (review F3: parked, the direction of the ~1e-5
+  m/s velocity flipped between 0 and 180 and turned the MFD's track-up map); (6) `sys.step(h, env)`; then the
   step's events go to the queue (the fdm's first, then the systems'), at most 512 kept when nobody drains them.
 - `loop.env` is a copy of the env handed to `sys.step` at the last step; before any step, and after `setState` or
-  `restore` until the next step, it is `fdm.env()` with the arrays (no `ias_kt` then: the page's displays fall back on
+  `restore` until the next step, it is `fdm.env()` (the same GPS track rule) with the arrays (no `ias_kt` then: the
+  page's displays fall back on
   the flight model's CAS through the IM's table, ق116). `loop.ad` / `loop.servo` are null in those moments.
 - `setSys(s)` keeps the old systems' pending events in the queue, then the next step drives the new object; the flight
   model, the air data and the servos go on (the page's variant switch; the hook's air start).
@@ -1721,7 +1727,8 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
 ```
 - `state()`: `alt_ft` is the ADC's pressure altitude (the fdm's until the first step), `msl_ft` the CG's height,
   `agl_ft` the airframe's ground datum above the ground (0 standing on the wheels: the CG is then 4.1 ft above the
-  ramp), `kias` the ADC's, `vs_fpm` the true one, `hdg`/`trk` in 0..360, `slip`/`turn_dps`/`aoa` the air data's,
+  ramp), `kias` the ADC's, `vs_fpm` the true one, `hdg`/`trk` in 0..360 (`trk` = `loop.env`'s: the heading when still),
+  `slip`/`turn_dps`/`aoa` the air data's (`aoa` 0 below `airdata.aoa_min_kt`),
   `fuel_gal` both tanks, `seed` the wind's.
 - `setState(partial)`: `x_m`, `z_m`; one of `msl_ft`, `agl_ft` (msl = ground + agl − the CG's height above the datum),
   `alt_ft` (a pressure altitude, found by bisection in the fdm's weather); `hdg`, `pitch`, `roll`; one of `kias`, `kcas`,
@@ -1764,8 +1771,9 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
   sys.out, …)`; `ui.update(sys)` when `n > 0`; a render when anything changed. The fdm's events stay in the queue for
   `__sim.events()` (nothing on the page reads them yet).
 - `view()`: `air` = the ADC's IAS, TAS, vertical speed, OAT and pressure altitude (shown through the PFD's baro), the
-  attitude, heading, ground speed and track from `loop.env` (the AHRS and the GPS; the track is the heading below
-  `TRK_MIN_KT` = 1 kt of ground speed, a UI rule), the slip, turn rate and AoA from the air data; `sb` = the standby's
+  attitude, heading, ground speed and track from `loop.env` (the AHRS and the GPS; the track is the env's, the heading
+  below `sys.gps_trk_min_kt` of ground speed: the page's own `TRK_MIN_KT` guard moved into `sim/loop.js`, so the MFD
+  map and the AUX GPS page get the same track, review F3), the slip, turn rate and AoA from the air data; `sb` = the standby's
   IAS and pressure altitude (its own baro). Without air data (before the first step, after a teleport or a restore while
   paused) the env stands in, the IAS from the fdm's CAS through the IM's table. The paid modes «المحاكاة البسيطة» and
   «عروض الأعطال» still put their own `simView` over `air` and `sb`, as before.

@@ -359,6 +359,7 @@
     { "id": "airdata.vs_tau_s", "value": 1, "unit": "s", "condition": "تأخر السرعة العمودية في الحاسوب الجوي (ثابت زمني)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "airdata.ball_k", "value": 10, "unit": "", "condition": "إزاحة كرة الانزلاق (بعرض الشبه منحرف) لكل g من القوة الجانبية", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "airdata.aoa_deg", "value": [-2, 16], "unit": "°", "condition": "زاوية الهجوم عند بداية مؤشر الزاوية (0) ونهايته (1)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "airdata.aoa_min_kt", "value": 20, "unit": "KCAS", "condition": "تحت هالسرعة الهوائية (المعايرة الحقيقية، مو قراءة البيتو) مؤشر زاوية الهجوم يبقى مطفي (0): بلا جريان هوا زاوية الهجوم غير معرّفة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "airdata.alt_static_cp", "value": 0.02, "unit": "", "condition": "ضغط المقصورة أقل من الضغط الساكن بهذا الجزء من الضغط الديناميكي (المصدر الساكن البديل)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "display.reversion", "value": "EIS + flight", "unit": "", "condition": "وضع العرض الاحتياطي يضع معلومات الطيران والمحرك على الشاشتين معاً؛ ويظهر شريط المحرك على الـPFD أيضاً أثناء التشغيل أو عند تعطّل الـMFD أو ضغط DISPLAY BACKUP", "source": "دليل معلومات Cessna 172S NAV III (الإصدار الأصلي 2005، المراجعة 3 في 2006)، الصفحة 7-9 و 7-63", "sourceUrl": "https://kerrville.cap.gov/media/cms/C172SP_IM_2005_navIII_B45C89F810DC8.pdf", "verified": true },
 
@@ -409,6 +410,7 @@
     { "id": "sys.flaps_rate_dps", "value": 3.5, "unit": "°/s", "condition": "سرعة حركة القلابات الكهربائية نحو موضع الذراع", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.air_start", "value": [3000, 100, 2300], "unit": "ft, KTAS, RPM", "condition": "بداية اللعبة في الجو (start: air): الارتفاع والسرعة الحقيقية والدورات", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.teleport_downwind", "value": [900, 80], "unit": "m, KIAS", "condition": "النقل إلى الـdownwind (__sim.teleport): بُعد مسار الـdownwind الجانبي عن خط وسط المدرج، والسرعة عليه بالقلابات مرفوعة، على ارتفاع الدورة ومقابل العتبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "sys.gps_trk_min_kt", "value": 1, "unit": "kt", "condition": "تحت هالسرعة الأرضية مسار الـGPS بالبيئة = اتجاه الطيارة (الطيارة الواقفة ما عدها مسار، والسرعة الصغيرة جداً ضجيج حساب)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.hobbs_start_h", "value": 1250.0, "unit": "h", "condition": "قراءة عداد ساعات التشغيل عند بداية اللعبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.ap_vs_step_fpm", "value": 100, "unit": "ft/min", "condition": "تغيير معدل الصعود المختار بكل ضغطة UP أو DN في وضع VS، وتقريب المعدل عند اختيار VS", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.ap_vs_max_fpm", "value": 1500, "unit": "ft/min", "condition": "أقصى معدل صعود أو نزول يختاره الطيار الآلي المبسّط", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
