@@ -116,7 +116,7 @@ function renderStart() {
   root.innerHTML = `<div class="fl-start" dir="rtl" lang="ar">
 ${msg}
 <div class="grid fl-cards">
-<a class="card fl-go" href="#cockpit" data-enter><h3>القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشة الرئيسية ونوافذها تعمل، وصفحات الشاشة متعددة الوظائف قيد البناء.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مجاني، وبقية الأوضاع للمشتركين"}</span></a>
+<a class="card fl-go" href="#cockpit" data-enter><h3>القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشتين ونوافذهما تعمل، وصفحات الشاشة متعددة الوظائف تعمل: الخريطة وخطة الطيران والإجراءات والأقرب ومعلومات النقاط والصفحات المساعدة وصفحات المحرك.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مجاني، وبقية الأوضاع للمشتركين"}</span></a>
 ${SOON.map(([t, d]) => `<div class="card fl-soon" aria-disabled="true"><h3>${esc(t)}</h3><p class="muted">${esc(d)}</p><span class="chip">قريباً</span></div>`).join("\n")}
 </div>
 <div class="toolbar"><a class="btn ghost" href="/c172/">سيسنا 172</a><a class="btn ghost" href="/c172/cockpit/">القمرة المسطّحة</a></div>

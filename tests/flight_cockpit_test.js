@@ -557,7 +557,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const o = SIZES[2];
     const pd = await open({ ...o, paid: false });
     const card = await pd.evaluate(() => (document.querySelector('[data-enter] p') || {}).textContent || '');
-    ok(/قيد البناء/.test(card) && !/كل مفتاح/.test(card), `start card: says what works and that the display keys are being built («${card}»)`);
+    ok(/صفحات الشاشة متعددة الوظائف تعمل/.test(card) && !/قيد البناء/.test(card) && !/كل مفتاح/.test(card), `start card: says what works, the MFD pages included, and does not claim every key yet («${card}»)`);
     await pd.click('[data-enter]'); await pd.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
     const elev = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world.json'), 'utf8')).airports[0].elev_ft;
     const alt = await pd.evaluate(() => { const v = window.__flight.view(), e = window.__flight.env; return { env: e.alt_ft, oat: e.oat_c, rho: e.rho, pfd: v.air.alt_ft, sb: v.sb.alt_ft, baro: v.nav.baro_inhg, sbBaro: window.__flight.state().variant === '2023+' ? v.nav.gi275_baro_inhg : v.nav.sb_baro_inhg, ias: v.air.ias_kt, sbIas: v.sb.ias_kt }; });
