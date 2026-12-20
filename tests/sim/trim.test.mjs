@@ -188,7 +188,7 @@ test("a level flight the engine cannot give is not a trim: beyond full throttle 
   assert.match(fast.why, /^beyond the engine/, fast.why);
   assert.ok(fast.eng.rpm > fast.rpm_full, `${fast.eng.rpm} > ${fast.rpm_full}`);
   assert.deepEqual(f.serialize(), s0, "restored");
-  const redline = trim(P, f, { kias: 135, alt_ft: 0 });
+  const redline = trim(P, f, { kias: 132, alt_ft: 0 });   // past engine.rpm_max (about 130 KIAS since F10), short of full throttle
   assert.equal(redline.ok, false);
   assert.match(redline.why, /^above engine\.rpm_max/, redline.why);
   assert.ok(redline.eng.rpm > P.v("engine.rpm_max") && redline.eng.rpm < redline.rpm_full);

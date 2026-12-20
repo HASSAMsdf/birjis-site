@@ -44,8 +44,10 @@ const run = (f, sec, inp = {}, each) => {
 const hz = (a, b) => Math.hypot(a[0] - b[0], a[2] - b[2]);
 const mvec = (M, v) => [0, 1, 2].map((i) => M[i][0] * v[0] + M[i][1] * v[1] + M[i][2] * v[2]);
 const allFinite = (o) => JSON.stringify(o, (k, v) => { if (typeof v === "number" && !Number.isFinite(v)) throw new Error(`${k} = ${v}`); return v; }) !== undefined;
-// the propeller's thrust and torque standing still at this RPM; FULL_RPM: the engine model's full-throttle static RPM
-const staticEng = (rpm) => { const rho = air(ELEV).rho; return { thrust_n: ENGINE.propThrust(rpm, 0, rho), torque_nm: ENGINE.propTorque(rpm, 0, rho), rpm }; };
+// the propeller's thrust and torque at this RPM and true airspeed (standing still: staticEng); FULL_RPM: the engine model's
+// full-throttle static RPM
+const engAt = (rpm, tas) => { const rho = air(ELEV).rho; return { thrust_n: ENGINE.propThrust(rpm, tas, rho), torque_nm: ENGINE.propTorque(rpm, tas, rho), rpm }; };
+const staticEng = (rpm) => engAt(rpm, 0);
 const FULL_RPM = ENGINE.steadyRpm({ throttle: 1, mixture: 1, mags: "BOTH", rho: air(ELEV).rho, tas_ms: 0 });
 
 test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it imports only the sim modules it drives", () => {
@@ -236,7 +238,8 @@ function flightPlan(f) {
       aileron: s.onGround ? 0 : clamp1(0.04 * (phiT - s.roll_deg) - 0.3 * s.w_b[0]),
       rudder: clamp1(0.1 * hdgErr - s.w_b[2]),
     },
-    eng: staticEng(FULL_RPM),
+    // the thrust at the airspeed (F10: the calibrated propeller's thrust grows with speed at low J, ق100)
+    eng: engAt(FULL_RPM, s.tas_ms),
   };
 }
 const RWY27 = { x_m: XSDR.runways[0].ends[1].thr[0] - 30, z_m: XSDR.runways[0].ends[1].thr[1], hdg_deg: 270, onGround: true };

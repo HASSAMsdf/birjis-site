@@ -304,8 +304,10 @@ test("steering only while the nose strut is loaded; liftoff after the debounce a
 });
 
 test("chocks hold full-power thrust with full rudder; the aircraft cannot move", () => {
+  // at engine.rpm_max, above the full-throttle static RPM, so more than the engine gives standing still (the calibrated
+  // propeller of F10 gives about 1850 N at the static RPM, ق100)
   const T = ENGINE.propThrust(P.v("engine.rpm_max"), 0, air(ELEV).rho);
-  assert.ok(T > 2500, `full-power static thrust ${T}`);
+  assert.ok(T > 2000, `full-power static thrust ${T}`);
   const r = rig({ ground: GROUND, x: -60, z: 215 });
   const ctl = { chocks: true, rudder: 1 };
   run(r, 1, ctl);
