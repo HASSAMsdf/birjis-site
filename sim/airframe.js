@@ -241,7 +241,7 @@ export function createAirframe(P) {
 
   // ---------------------------------------------------------------- the rows aero.js reads (af carries them: aeroLoads has no P)
   const coef = {};
-  for (const id of ["fdm.clmax_flaps", "fdm.stall_round_deg", "fdm.stall_drop",
+  for (const id of ["fdm.clmax_flaps", "fdm.clmax_neg", "fdm.tail_clmax", "fdm.stall_round_deg", "fdm.stall_drop", "fdm.post_stall_blend_deg",
     "fdm.cd0_body", "fdm.cd0_section", "fdm.e_oswald", "fdm.flap_dcd", "fdm.flap_dcm", "fdm.ctl_eff", "fdm.tail_eta", "fdm.eps0_deg",
     "fdm.sidewash_k", "fdm.body_cma", "fdm.body_cnb", "fdm.body_cyb", "fdm.body_cd_side", "fdm.pfactor_k", "fdm.swirl_k", "fdm.slip_frac",
     "fdm.trim_elev_deg", "fdm.low_speed_ms", "fdm.horn_y_m", "surf.elevator_deg", "surf.aileron_deg", "surf.rudder_deg", "flaps.positions",

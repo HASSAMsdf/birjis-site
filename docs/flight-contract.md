@@ -1125,3 +1125,29 @@ row only directly after a row of its own prefix, never at the end of the file.
   after the lanes. Every other row (geometry, IM numbers, `eng.*`, `sys.*`) is read-only for Phase 4.
 - Pure game prefixes (every row `source: "قيمة لعبة"`, checked by `tests/sim/params.test.mjs`): `fdm.`, `mass.`, `gust.`,
   `airdata.`, `apsv.`.
+
+### Phase 4, lane A (airframe, aero)
+Extensions of the sections above, as built in F3–F4 (decisions ق79–ق84). Nothing above changes meaning.
+- `af` has more fields than listed: `wing: { S, b, A, mac, mac_le_s, mac_y, S_panels, dihedral_rad, shift_m }`
+  (`shift_m`: the flight model's wing sits that far forward of the drawn wing so its MAC starts at `cg.lemac_in`, ق80; the
+  3D model and the `wingtip_*` contacts stay on the drawing, 0.138 m behind the sim wing), `surfaces: { wing, htail, fin:
+  { S, b, A } }`, `body: { side_m2, plan_m2, side_c_s, plan_c_s, length_m }`, `horn: { pos_s, inc_rad, y_s, z_s, flap }`,
+  `empty: { m, cg_s, I, fuse_dz_m, fuse_tilt, items }`, `prop.inertia_kgm2`, and `coef` (the ids aero.js reads, for the
+  calibrator). `af` is deep-frozen. Panel shape: `{ id, kind: "wing"|"htail"|"fin", surf, side: −1 left|0|+1 right, y0, y1,
+  area, chord, pos_s (quarter chord), x_s, y_s, z_s (strip axes in S), inc_rad, ctl: null|"flap"|"aileron"|"elevator"|
+  "rudder", ctl_frac, ctl_E, corners_s }`.
+- The forward CG line runs between the weights of the new row `cg.fwd_line_lb` ([1950, 2550], IM 2-8).
+- `aeroLoads(af, mp, kin, air, wind, ctl, eng, out)`: the 8th argument is optional; an AeroOut from an earlier call is
+  filled in place and returned (no new objects). An RK4 stepper that keeps the four stage results must pass four different
+  `out` objects (or none). The CG is `mp.cg_s` (`kin.cg_s` is not read; F7 keeps the two equal). `wind` and `eng` may be
+  `null` (still air, no engine); `kin.agl_m` not finite (e.g. `Infinity`) = no ground effect.
+- AeroOut also has `eps_rad` (downwash angle at the tail), `slip_dv_ms` (far-wake slipstream increment), `ge_phi` (the wing's
+  area-mean ground-effect factor, 1 = none), `Di_n` (the wing's induced drag, N). `CL`, `CD` are from the aerodynamic force
+  only (no thrust), in stability axes on `wing.area`; at `qbar_pa` 0 both are 0. `panels` is in `af.panels` order.
+- `alpha_horn_rad` = local angle at the inlet + its incidence + τ·δ_flap − Δcl_max(δ_flap)/a: the flap's shift measured
+  against its stall, so one threshold `fdm.horn_alpha_deg` works at every flap angle (ق84).
+- Control deflections (degrees from `surf.*`, `fdm.trim_elev_deg` = [nose-down, nose-up] trim offset): elevator TE up =
+  `trim·travel + elevator·(surf.elevator_deg[0] up | [1] down)`, clamped to the travel; aileron +1 = right aileron TE up by
+  `surf.aileron_deg[0]`, left TE down by `[1]`; rudder +1 = TE right. `ctl.flaps_deg` is clamped to 0..last `flaps.positions`.
+- `export const PROP_SPIN = 1` (clockwise from the seat, PHAK 5-31): the torque reaction is −Q about +x (rolls left).
+  Helpers exported for tests and F10: `helmbold(A)`, `camberTheory(m, p)`, `flapTheory(E)`, `geFactor(h_over_b)`.
