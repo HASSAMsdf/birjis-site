@@ -679,19 +679,23 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     sub(ctx, d, y0, `DATABASE  ${S.db === "PFD" ? "PFD1" : "MFD1"}`);
     kv(ctx, d, y0 + 30, "NAVIGATION", "TRAINING WORLD", C.white, false, 14);
     kv(ctx, d, y0 + 56, "COVERAGE", "FICTIONAL", C.white, false, 14);
-    kv(ctx, d, y0 + 82, "CHECKLIST FILE", "N/A", C.white, false, 14);
+    kv(ctx, d, y0 + 82, "CHECKLIST FILE", M.chklist && M.chklist.available ? "READY" : "N/A", C.white, false, 14);
   }
   // power-up page (CRG p104, p153): our own words; no maker's picture; ENT or the right-hand softkey goes on
-  function pagePowerUp(ctx) {
+  function pagePowerUp(ctx, V, A, M) {
     const P = { x: B.x + 120, y: B.y + 110, w: B.w - 240, h: 300 };
     panel(ctx, P.x, P.y, P.w, P.h, "POWER-UP");
     text(ctx, "TRAINING AVIONICS", P.x + P.w / 2, P.y + 60, 22, C.white, "center");
     kv(ctx, P, P.y + 110, "NAVIGATION DATA", "TRAINING WORLD (FICTIONAL)", C.white, false, 15);
-    kv(ctx, P, P.y + 140, "CHECKLIST FILE", "N/A", C.white, false, 15);
+    kv(ctx, P, P.y + 140, "CHECKLIST FILE", M && M.chklist && M.chklist.available ? "READY" : "N/A", C.white, false, 15);
     text(ctx, "FOR TRAINING ONLY", P.x + P.w / 2, P.y + 190, 15, C.amber, "center");
     text(ctx, "PRESS ENT TO CONTINUE", P.x + P.w / 2, P.y + 250, 17, C.cyan, "center");
   }
-  // checklists (CHKLIST): no checklist file in this aircraft's data (CRG p104: N/A); a file's lists when there is one
+  // checklists (CHKLIST, CRG p104-105): without a file (a free explorer, or the subscriber's texts not loaded) NO CHECKLIST FILE; with
+  // one the GROUP and CHECKLIST fields (cyan, the cursor box on the field the large knob is on), then the items: a box each (a check mark
+  // and green once checked), the line on the left and what to do on the right with dots between; the selected item is white text in a
+  // white box (p104 step 5). Bottom left *CHECKLIST NOT FINISHED* in yellow or *Checklist Finished* in green (p105 step 7), bottom right
+  // GO TO NEXT CHECKLIST? when the list has a next one (the cursor box once ENT put the cursor there). Layout and dots are ours.
   function pageChecklist(ctx, V, A, M) {
     const K = M.chklist || {}, P = FULL;
     panel(ctx, P.x, P.y, P.w, P.h, "CHECKLIST");
@@ -701,12 +705,33 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       return;
     }
     const G = (K.groups || [])[num(K.group)] || {}, list = (G.lists || [])[num(K.list)] || "";
-    field(ctx, String(G.name || ""), P.x + 14, P.y + 40, 16, C.cyan, "left", K.field === "group");
-    field(ctx, String(list), P.x + P.w - 14, P.y + 40, 16, C.cyan, "right", K.field === "list");
-    const rows = (K.items || []).map((it, i) => ({ l: `${it.checked ? "[X]" : "[ ]"} ${it.text}`, lc: it.checked ? C.green : C.white, curL: K.field === "items" && K.item === i }));
-    if (K.finished) rows.push({ l: "CHECKLIST FINISHED", lc: C.green });
-    if (K.goNext) rows.push({ l: "GO TO NEXT CHECKLIST?", lc: C.white, curL: K.field === "next" });
-    lines(ctx, P, P.y + 60, rows, num(K.item));
+    text(ctx, "GROUP", P.x + 14, P.y + 42, 13, C.grey, "left");
+    field(ctx, String(G.name || ""), P.x + 120, P.y + 42, 16, C.cyan, "left", K.field === "group", P.w - 140);
+    text(ctx, "CHECKLIST", P.x + 14, P.y + 66, 13, C.grey, "left");
+    field(ctx, String(list), P.x + 120, P.y + 66, 16, C.cyan, "left", K.field === "list", P.w - 140);
+    seg(ctx, P.x + 8, P.y + 80, P.x + P.w - 8, P.y + 80, C.winEdge, 1);
+    const items = K.items || [], y0 = P.y + 88, foot = 34, max = Math.max(1, Math.floor((P.y + P.h - foot - y0) / ROW));
+    const focus = K.field === "items" ? (K.goNext ? items.length - 1 : num(K.item)) : 0;
+    const first = clamp(focus - Math.floor(max / 2), 0, Math.max(0, items.length - max));
+    const xb = P.x + 14, xt = P.x + 36, xr = P.x + P.w - 14;
+    items.slice(first, first + max).forEach((it, k) => {
+      const i = first + k, y = y0 + k * ROW + ROW / 2, col = it.checked ? C.green : C.white;
+      box(ctx, xb, y - 6, 12, 12, null, col, 1.5, 1);
+      if (it.checked) { seg(ctx, xb + 2, y, xb + 5, y + 4, C.green, 2); seg(ctx, xb + 5, y + 4, xb + 11, y - 5, C.green, 2); }
+      const act = String(it.action || ""), aw = act ? textW(ctx, act, 15) : 0, tw = textW(ctx, String(it.text || ""), 15);
+      text(ctx, String(it.text || ""), xt, y, 15, col, "left", 700, xr - xt - aw - 24);
+      if (act) {
+        text(ctx, act, xr, y, 15, col, "right", 700, Math.max(80, xr - xt - tw - 24));
+        const dots = Math.floor((xr - aw - 8 - (xt + tw + 8)) / textW(ctx, ".", 15));
+        if (dots > 2) text(ctx, ".".repeat(Math.min(dots, 120)), xt + tw + 6, y, 15, C.grey, "left", 700, xr - aw - xt - tw - 12);
+      }
+      if (K.field === "items" && !K.goNext && i === num(K.item)) box(ctx, xt - 4, y - ROW / 2 + 1, xr - xt + 8, ROW - 2, null, C.white, 1.5, 2);
+    });
+    if (first > 0) poly(ctx, [xr, y0 - 2, xr - 6, y0 + 6, xr + 6, y0 + 6], C.white, null);
+    if (first + max < items.length) { const y = y0 + max * ROW; poly(ctx, [xr, y + 4, xr - 6, y - 4, xr + 6, y - 4], C.white, null); }
+    const yf = P.y + P.h - foot / 2;
+    text(ctx, K.finished ? "*Checklist Finished*" : "*CHECKLIST NOT FINISHED*", P.x + 14, yf, 15, K.finished ? C.green : C.yellow, "left");
+    if (K.hasNext) field(ctx, "GO TO NEXT CHECKLIST?", xr, yf, 15, C.white, "right", !!K.goNext);
   }
   const PAGES = {
     nav_map: pageNavMap, traffic_map: pageTraffic, terrain: pageTerrain,

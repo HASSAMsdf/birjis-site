@@ -139,6 +139,65 @@ test("power-up page: our words and ENT; the checklist page says there is no chec
   assert.ok(has(log, "NO CHECKLIST FILE"));
 });
 
+// step B6-A: the checklist page with a file (stub texts made from the ids; the real lines are paid): GROUP and CHECKLIST, the
+// items with their boxes, check marks in green, the selected one boxed in white, the status line and GO TO NEXT CHECKLIST?
+test("the checklist page with a file: GROUP / CHECKLIST, items, green checks, white cursor box, status, GO TO NEXT", async () => {
+  const { buildChecklists } = await import("../../sim/checklists.js");
+  const st = J("data/checklists.json"), tx = { groups: {}, lists: {}, lines: {} };
+  for (const g of st.groups) { tx.groups[g.id] = { chk_grp_en: g.id }; for (const l of g.lists) { tx.lists[l.id] = { chk_list_en: l.id }; for (const it of l.items) tx.lines[it.id] = { chk_line_en: it.id, chk_act_en: "set" }; } }
+  const env = { ...PARKED, checklists: buildChecklists(st, tx, { variant: "2017-2022", P }) };
+  const s = powered(env);
+  key(s, "CHKLIST", env);
+  let log;
+  press(s, "mfd_ent", env); press(s, "mfd_ent", env); // GROUP -> CHECKLIST -> the items
+  const K = s.out.av.mfd.chklist;
+  assert.equal(K.field, "items");
+  log = texts(s, env);
+  assert.ok(has(log, "GROUP") && has(log, "NORMAL", (e) => e.color === C.cyan), "GROUP field");
+  assert.ok(has(log, "CHECKLIST") && has(log, "PREFLIGHT_CABIN", (e) => e.color === C.cyan), "CHECKLIST field");
+  const first = K.items[0].text;
+  assert.ok(has(log, first, (e) => e.color === C.white && e.align === "left"), "an unchecked item in white");
+  assert.ok(has(log, "SET", (e) => e.align === "right"), "what to do on the right");
+  assert.ok(has(log, "*CHECKLIST NOT FINISHED*", (e) => e.color === C.yellow), "not finished, yellow");
+  assert.ok(has(log, "GO TO NEXT CHECKLIST?"));
+  // two checks: green
+  press(s, "mfd_ent", env); press(s, "mfd_ent", env);
+  log = texts(s, env);
+  assert.ok(has(log, first, (e) => e.color === C.green), "a checked item in green");
+  // the white box around the selected item: a stroke rectangle drawn by box() is not in the text log, so read the view
+  assert.equal(s.out.av.mfd.chklist.item, 2);
+  // every item checked: *Checklist Finished* in green; ENT puts the cursor on GO TO NEXT CHECKLIST? (black text in the cyan box)
+  while (!s.out.av.mfd.chklist.finished) press(s, "mfd_ent", env);
+  log = texts(s, env);
+  assert.ok(has(log, "*Checklist Finished*", (e) => e.color === C.green), "finished, green");
+  assert.ok(has(log, "GO TO NEXT CHECKLIST?", (e) => e.color === C.white), "GO TO NEXT CHECKLIST? without the cursor");
+  press(s, "mfd_ent", env);
+  log = texts(s, env);
+  assert.ok(has(log, "GO TO NEXT CHECKLIST?", (e) => e.color === C.black), "the cursor on GO TO NEXT CHECKLIST?");
+  // the longest list of ours (run-up) fits the page whole
+  press(s, "mfd_ent", env);
+  turn(s, "mfd_fms_outer", -1);
+  const lk = s.out.av.mfd.chklist;
+  turn(s, "mfd_fms_inner", lk.groups[0].listIds.indexOf("runup") - lk.list); press(s, "mfd_ent", env);
+  assert.equal(s.out.av.mfd.chklist.ids.list, "runup");
+  log = texts(s, env);
+  for (const it of s.out.av.mfd.chklist.items) assert.ok(has(log, it.text), `${it.text} drawn`);
+  // a longer list scrolls: the selected item stays on the page
+  const long = { groups: [{ name: "G", lists: [{ name: "L", items: Array.from({ length: 40 }, (_, i) => ({ id: `i${i}`, text: `ITEM ${i}`, action: "X" })) }] }] };
+  const env2 = { ...PARKED, checklists: long }, q = powered(env2);
+  key(q, "CHKLIST", env2); press(q, "mfd_ent", env2); press(q, "mfd_ent", env2);
+  log = texts(q, env2);
+  assert.ok(has(log, "ITEM 0") && !has(log, "ITEM 39"));
+  turn(q, "mfd_fms_inner", 39, env2);
+  log = texts(q, env2);
+  assert.ok(has(log, "ITEM 39") && !has(log, "ITEM 0"), "scrolled to the selected item");
+  // the power-up page and the system status say the file is there
+  const p = make({ env });
+  for (const id of ["master_bat", "master_alt", "avn_bus1", "avn_bus2"]) p.set(id, "ON");
+  run(p, P.v("av.gdu_boot_s") + 1, env);
+  assert.ok(has(texts(p, env), "READY"), "power-up: CHECKLIST FILE READY");
+});
+
 // ---------------------------------------------------------------------------------------------------- the map
 test("the joystick turns the map range: the range label follows av.map_ranges_nm", () => {
   const s = powered(FLIGHT);
