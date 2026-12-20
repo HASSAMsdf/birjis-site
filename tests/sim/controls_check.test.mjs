@@ -178,3 +178,33 @@ test("review B6-B R3: a short MFD CLR press clears what is open; only a press he
   assert.deepEqual([r2.ok, r2.effect, B2.out.av.mfd.page.id], [true, true, ctx.AV.pages.mfd.default_page], r2.how);
   assert.equal(judge(row, A2, fakeOf(B2, (X) => { X.out.av.mfd.page = A2.out.av.mfd.page; }), ctx).ok, false, "held but the page stayed");
 });
+
+test("review B6-B R4: UP/DN in PIT or VS may leave the reference unchanged only at its limit", () => {
+  const { s, env } = sysIn("air");
+  s.press("afcs_fd"); s.release("afcs_fd"); runFor(s, 0.2, env);
+  const up = rowOf("afcs_up"), dn = rowOf("afcs_dn");
+  let A = snap(s, env);
+  assert.equal(A.out.av.ap.vert.active, "PIT");
+  s.press("afcs_up"); s.release("afcs_up"); runFor(s, 0.1, env);
+  let B = snap(s, env);
+  assert.deepEqual([judge(up, A, B, ctx).ok, judge(up, A, B, ctx).effect], [true, true]);
+  // the key pressed in the middle of the range but the pitch reference stays: a dead key
+  assert.equal(judge(up, A, fakeOf(A, (X) => { X.sw["ap.key_up"] = B.sw["ap.key_up"]; }), ctx).ok, false, "UP did nothing mid-range");
+  assert.equal(judge(dn, A, fakeOf(A, (X) => { X.sw["ap.key_dn"] = (Number(A.sw["ap.key_dn"]) || 0) + 1; }), ctx).ok, false, "DN did nothing mid-range");
+  // pressed up to the top limit: there, and only there, no change is right
+  const [, hi] = ctx.P.v("afcs.pitch_limits_deg");
+  for (let i = 0; i < 60 && snap(s, env).out.av.ap.pitch_ref < hi; i++) { s.press("afcs_up"); s.release("afcs_up"); runFor(s, 0.1, env); }
+  A = snap(s, env);
+  assert.equal(A.out.av.ap.pitch_ref, hi);
+  s.press("afcs_up"); s.release("afcs_up"); runFor(s, 0.1, env);
+  B = snap(s, env);
+  const r = judge(up, A, B, ctx);
+  assert.deepEqual([r.ok, r.effect], [true, false], r.how);
+  assert.match(r.how, /already at its limit/);
+  // VS: no change mid-range fails too
+  s.press("afcs_vs"); s.release("afcs_vs"); runFor(s, 0.2, env);
+  A = snap(s, env);
+  assert.equal(A.out.av.ap.vert.active, "VS");
+  assert.ok(Math.abs(A.out.av.ap.vs_ref) < ctx.P.v("sys.ap_vs_max_fpm"));
+  assert.equal(judge(up, A, fakeOf(A, (X) => { X.sw["ap.key_up"] = (Number(X.sw["ap.key_up"]) || 0) + 1; }), ctx).ok, false, "UP did nothing in VS");
+});

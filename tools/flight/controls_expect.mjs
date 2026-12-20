@@ -430,13 +430,17 @@ function judgeAfcs(row, A, B, ctx, op) {
       const v = vert(a);
       const field = { PIT: "pitch_ref", VS: "vs_ref", FLC: "flc_ref", ALT: "alt_ref" }[v];
       if (!field) return J(b.vert) === J(a.vert) ? NONE(`${k}: no reference in ${v}`) : FAIL(k);
-      const d = num(b[field]) - num(a[field]);
+      // One step, cut at the reference's own limits (review B6-B R4): no change is right only at that limit.
+      const vsMax = P.v("sys.ap_vs_max_fpm");
+      const lim = { PIT: P.v("afcs.pitch_limits_deg"), VS: [-vsMax, vsMax], FLC: P.v("afcs.flc_range_kt") }[v];
+      const a0 = num(a[field]), d = num(b[field]) - a0;
       const want = (v === "FLC" ? -sg : sg) * stepOf[v];
-      if (v === "FLC" && d === 0) {
-        const [lo, hi] = P.v("afcs.flc_range_kt");
-        if ((want < 0 && num(a.flc_ref) <= lo) || (want > 0 && num(a.flc_ref) >= hi)) return NONE(`${sg > 0 ? "UP" : "DN"} in FLC: ${a.flc_ref} kt is the end of the range`);
-      }
-      return near(d, want, 1e-6) || (d === 0 && v === "PIT") ? R(true, `${sg > 0 ? "UP" : "DN"} in ${v}: ${field} ${a[field]} -> ${b[field]}`, d !== 0) : FAIL(`${field} moved ${d}, want ${want}`);
+      const raw = v === "PIT" ? Math.round((a0 + want) * 1000) / 1000 : a0 + want;
+      const to = lim ? Math.min(lim[1], Math.max(lim[0], raw)) : raw;
+      const key = sg > 0 ? "UP" : "DN";
+      if (!near(d, to - a0, 1e-6)) return FAIL(`${field} moved ${d}, want ${to - a0}${to !== raw ? ` (limit ${lim.join("..")})` : ""}`);
+      return d === 0 ? NONE(`${key} in ${v}: ${field} ${a0} is already at its limit (${lim.join("..")})`)
+        : R(true, `${key} in ${v}: ${field} ${a[field]} -> ${b[field]}${to !== raw ? " (stopped at its limit)" : ""}`);
     }
     case "key_ga": {
       const air = env.onGround === false;
