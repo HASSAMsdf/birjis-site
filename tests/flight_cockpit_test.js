@@ -26,6 +26,11 @@
 //     from the yokes' sheet as well
 //   - 2017-2022: the standby instruments and their knob, the variant saved under "birjis-ck-var", the systems kept across the switch
 //   - leaving the cockpit gives renderer.info.memory (geometries, textures, programs) back to its starting numbers
+//   - every one of those activations is also judged by the systems' consequence (step B6, decision ق71): the page's systems are put
+//     in the powered, engine-running state of Node (sim/systems.js "running", restored) before the tap, then the judge of
+//     tools/flight/controls_expect.mjs (the same one tools/flight/controls_check.mjs uses) reads the snapshots before and after it
+//     (and while held, for the pads and the spring positions): the right sw key, the right out / out.av field, the bus or breaker
+//     consequence; the holds (PTT, A/P TRIM DISC, hand mic, START, TEST, RESET), the MET and every knob push are judged the same way
 //   - no console error and no page error anywhere
 // At 1280x800 also: the five modes (explore free; the four others locked for a visitor with no /api/cockpit/1 request, and running for
 // a subscriber with the stub), the checklist ticking a step from a real tap, and the page without WebGL.
@@ -48,8 +53,10 @@ const MODES_STUB = {
   sim_intro_ar: 'نص تجريبي للمحاكاة', sim_realign_ar: 'نص تجريبي', fail_intro_ar: 'نص تجريبي للأعطال',
   failures: { alt_static: { effect_ar: 'أثر تجريبي' }, vac: { effect_ar: 'أثر تجريبي' }, backup: { effect_ar: 'أثر تجريبي' } }, facts_used: [],
 };
-const SIZES = [{ w: 360, h: 800, touch: true }, { w: 390, h: 844, touch: true }, { w: 844, h: 390, touch: true }, { w: 1280, h: 800, touch: false }];
-const DESK = SIZES.find((o) => !o.touch);
+const SIZES_ALL = [{ w: 360, h: 800, touch: true }, { w: 390, h: 844, touch: true }, { w: 844, h: 390, touch: true }, { w: 1280, h: 800, touch: false }];
+// FLIGHT_SIZES=1280x800[,390x844] runs the per-size part at those sizes only (a quicker look while working; the full run uses all four)
+const SIZES = process.env.FLIGHT_SIZES ? SIZES_ALL.filter((o) => process.env.FLIGHT_SIZES.split(',').includes(`${o.w}x${o.h}`)) : SIZES_ALL;
+const DESK = SIZES_ALL.find((o) => !o.touch);
 const NEAR_CAP = 8;   // site/v2/flight/main.js: an ad hoc cluster's sheet lists at most this many elements (plus the keys on a wheel it holds)
 const operable = (c) => c.type !== 'display';
 const kindOf = (c) => {   // the rule of ui.js sheetKind
@@ -74,6 +81,58 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
+  // the judge of every control (step B6, decision ق71): the same module as the Node check, and the powered running state made in Node
+  const { pathToFileURL } = require('url');
+  const CE = await import(pathToFileURL(path.join(ROOT, 'tools/flight/controls_expect.mjs')).href);
+  const CC = await import(pathToFileURL(path.join(ROOT, 'tools/flight/controls_check.mjs')).href);
+  const { createSystems: mkSys } = await import(pathToFileURL(path.join(ROOT, 'sim/systems.js')).href);
+  const JCTX = CC.loadCtx(), RUNNING = {};
+  async function running(pg) {   // the systems of the page's variant, "running" (power on, engine at idle) at the page's parked env
+    const { variant } = await st(pg);
+    if (!RUNNING[variant]) {
+      const env = await pg.evaluate(() => window.__flight.env);
+      const s = mkSys(JCTX.P, { controls: JCTX.C, variant, seed: 1, start: 'running', env, avionics: JCTX.AV, world: JCTX.W });
+      for (let i = 0; i < 30; i++) s.step(1 / 60, env);
+      RUNNING[variant] = s.serialize();
+    }
+    await pg.evaluate((snap) => window.__flight.sys.restore(snap), RUNNING[variant]);
+  }
+  // the cold state of the page's variant (everything off, engine stopped), made in Node the same way
+  const COLD = {};
+  async function coldState(pg) {
+    const { variant } = await st(pg);
+    if (!COLD[variant]) {
+      const env = await pg.evaluate(() => window.__flight.env);
+      const s = mkSys(JCTX.P, { controls: JCTX.C, variant, seed: 1, start: 'cold', env, avionics: JCTX.AV, world: JCTX.W });
+      for (let i = 0; i < 30; i++) s.step(1 / 60, env);
+      COLD[variant] = s.serialize();
+    }
+    await pg.evaluate((snap) => window.__flight.sys.restore(snap), COLD[variant]);
+  }
+  const snapP = (pg) => pg.evaluate(`(${CE.SNAP_SRC})(window.__flight.sys, window.__flight.env)`);
+  // sim time for the consequence to show (the engine, the flaps, the tanks), stepped in the page on top of its own loop
+  const settleSim = (pg, c) => pg.evaluate((n) => { const F = window.__flight; for (let i = 0; i < n; i++) F.sys.step(1 / 60, F.env); }, Math.round((CC.SETTLE[c.id] || 0.1) * 60));
+  const judged = { n: 0, effect: 0, none: [] };
+  // judges c from snapshot A (before) to B (after), through M (while held) when there is one; "" or what is wrong
+  function verdict(c, A, M, B) {
+    const rs = [];
+    if (M) rs.push(CE.judge(c, A, M, JCTX));
+    if (B) rs.push(CE.judge(c, M || A, B, JCTX));
+    const bad = rs.filter((r) => !r.ok);
+    judged.n++;
+    if (rs.some((r) => r.effect)) judged.effect++; else judged.none.push(`${c.id}: ${rs.map((r) => r.how).join(' / ')}`);
+    return bad.length ? `judge: ${bad.map((r) => r.how).join(' / ')}` : '';
+  }
+  // the same for a gesture made by the test itself (a hold, a push): restore the running state, A, act, M, release, B
+  async function judgedGesture(pg, c, act, release) {
+    await running(pg);
+    const A = await snapP(pg);
+    await act();
+    await settleSim(pg, c);
+    const M = await snapP(pg);
+    if (release) { await release(); await settleSim(pg, c); }
+    return verdict(c, A, M, release ? await snapP(pg) : null);
+  }
 
   // a page with the stubs; pg._errs collects console errors and page errors, pg._ck counts /api/cockpit/1 requests
   async function open(o) {
@@ -183,6 +242,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     }
     await pg.mouse.down(); await pg.waitForTimeout(at ? 800 : 400);
     const held = await sw(pg, key);
+    if (pg._judge) { await settleSim(pg, c); pg._M = await snapP(pg); }
     await pg.mouse.up(); await pg.waitForTimeout(120);
     const rel = await sw(pg, key);
     return held === spring && rel === back ? '' : `held ${spring}: ${key} ${held} while held, ${rel} when let go (want ${spring} then ${back})`;
@@ -211,13 +271,23 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const settle = async (pg) => { await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150); };
   // the tile of c in the open sheet (decision ق53), or null
   const tileOf = async (pg, c) => { const l = pg.locator(`.fl-sheet .fl-tile[data-id="${c.id}"]`); return (await l.count()) ? l.first() : null; };
-  // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or ""
+  // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or "".
+  // With pg._judge, the page is first put in the running state and the systems' consequence is judged too (decision ق71)
   async function activate(pg, o, c, smalls) {
+    pg._A = null; pg._M = null;
+    if (pg._judge) await running(pg);
+    const why = await activateRaw(pg, o, c, smalls);
+    if (why || !pg._judge || !pg._A) return why;
+    await settleSim(pg, c);
+    return verdict(c, pg._A, pg._M, await snapP(pg));
+  }
+  async function activateRaw(pg, o, c, smalls) {
     await closeAll(pg);
     const key = c.state_key, kind = kindOf(c);
     let t = await findTarget(pg, c);
     if (!t) return 'no hit button at the views of its camera';
     const before = await sw(pg, key);
+    if (pg._judge) pg._A = await snapP(pg);
     await tap(pg, o, t);
     if (t.kind !== 'one') await throughChooser(pg, c);
     let s = await st(pg);
@@ -285,6 +355,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       await pg.mouse.move(r.x + r.width * 0.85, r.y + r.height * 0.2);
       await pg.mouse.down(); await pg.waitForTimeout(80);
       const held = await sw(pg, key);
+      if (pg._judge) pg._M = await snapP(pg);
       await pg.mouse.up(); await pg.waitForTimeout(80);
       const back = await sw(pg, key);
       if (!(Array.isArray(held) && held.some((x) => Math.abs(x) > 0.3))) return `pad held: ${JSON.stringify(held)}`;
@@ -384,13 +455,16 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const order = (list) => { const a = list.filter((c) => c.id !== 'aud_com1'), i = a.findIndex((c) => c.id === 'aud_com2'); a.splice(i + 1, 0, byId.get('aud_com1')); return a; };   // COM2 first: COM1 is the default
     const smalls = [], bad = [];
     let done = 0;
+    pg._judge = true; judged.n = 0; judged.effect = 0; judged.none = [];
     for (const c of order(vr('2023+'))) {
       let why = '';
       try { why = await activate(pg, o, c, smalls); } catch (e) { why = 'error: ' + String(e.message || e).split('\n')[0]; }
       if (why) bad.push(`${c.id} (${why})`); else done++;
     }
+    pg._judge = false;
     await closeAll(pg);
-    ok(!bad.length, `${tag} 2023+: ${done} of ${vr('2023+').length} operable elements acted on through their hit button or sheet ${bad.slice(0, 8).join('; ')}`);
+    ok(!bad.length, `${tag} 2023+: ${done} of ${vr('2023+').length} operable elements acted on through their hit button or sheet, each judged from the running state by its function (${judged.n} judged, ${judged.effect} with a consequence the crew sees) ${bad.slice(0, 8).join('; ')}`);
+    console.log(`note ${tag}: taps whose element does nothing in the running state (as the real unit): ${judged.none.join(' | ') || 'none'}`);
     console.log(`note ${tag}: reached after a sheet's zoom: ${zoomedTo.length ? zoomedTo.splice(0).join(', ') : 'none'}`);
     ok(!smalls.length, `${tag} 2023+: every control of every sheet opened is at least 44x44 ${smalls.slice(0, 6).join('; ')}`);
 
@@ -418,19 +492,18 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       if (!t) {
         const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-pos .fl-big`, { hasText: spring });
         if (!open || !(await loc.count())) { ok(false, `${tag} long press ${id}: no single hit button, and no ${spring} button in a sheet`); continue; }
-        await pressOn(pg, loc.first(), 400);
-        const held = await sw(pg, c.state_key);
-        await pg.mouse.up(); await pg.waitForTimeout(120);
-        const rel = await sw(pg, c.state_key);
+        let held, rel;
+        const jw = await judgedGesture(pg, c, async () => { await pressOn(pg, loc.first(), 400); held = await sw(pg, c.state_key); },
+          async () => { await pg.mouse.up(); await pg.waitForTimeout(120); rel = await sw(pg, c.state_key); });
         viaSheet.push(`long press ${id}`);
-        ok(held === spring && rel === back, `${tag} long press ${id} (it shares a group button at this size: on its sheet's ${spring} button): ${held} while held, ${rel} when let go (want ${spring} then ${back})`);
+        ok(held === spring && rel === back && !jw, `${tag} long press ${id} (it shares a group button at this size: on its sheet's ${spring} button): ${held} while held, ${rel} when let go (want ${spring} then ${back}) ${jw}`);
         continue;
       }
-      await pg.mouse.move(t.x, t.y); await pg.mouse.down(); await pg.waitForTimeout(800);
-      const held = await sw(pg, c.state_key);
-      await pg.mouse.up(); await pg.waitForTimeout(120);
-      const rel = await sw(pg, c.state_key), card = (await st(pg)).card;
-      ok(held === spring && rel === back && card === id, `${tag} long press ${id}: ${held} while held, ${rel} when let go (want ${spring} then ${back}), card shown`);
+      let held, rel;
+      const jw = await judgedGesture(pg, c, async () => { await pg.mouse.move(t.x, t.y); await pg.mouse.down(); await pg.waitForTimeout(800); held = await sw(pg, c.state_key); },
+        async () => { await pg.mouse.up(); await pg.waitForTimeout(120); rel = await sw(pg, c.state_key); });
+      const card = (await st(pg)).card;
+      ok(held === spring && rel === back && card === id && !jw, `${tag} long press ${id}: ${held} while held, ${rel} when let go (want ${spring} then ${back}), card shown; judged from the running state ${jw}`);
     }
     // ---- a knob turned by a vertical drag (up = more)
     {
@@ -466,19 +539,17 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       if (!t) {
         const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-press, .fl-sheet .fl-tile[data-id="${id}"]`);
         if (!open || !(await loc.count())) { ok(false, `${tag} hold ${id}: no single hit button, and no hold button in a sheet`); continue; }
-        await pressOn(pg, loc.first(), 300);
-        const held = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
-        await pg.mouse.up(); await pg.waitForTimeout(120);
-        const rel = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
+        let held, rel;
+        const jw = await judgedGesture(pg, c, async () => { await pressOn(pg, loc.first(), 300); held = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key); },
+          async () => { await pg.mouse.up(); await pg.waitForTimeout(120); rel = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key); });
         viaSheet.push(`hold ${id}`);
-        ok(held && !rel, `${tag} hold ${id} (it shares a group button at this size: its sheet's hold button): held while pressed (${held}), let go after (${!rel})`);
+        ok(held && !rel && !jw, `${tag} hold ${id} (it shares a group button at this size: its sheet's hold button): held while pressed (${held}), let go after (${!rel}), judged from the running state ${jw}`);
         continue;
       }
-      await pg.mouse.move(t.x, t.y); await pg.mouse.down(); await pg.waitForTimeout(300);
-      const held = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
-      await pg.mouse.up(); await pg.waitForTimeout(120);
-      const rel = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
-      ok(held && !rel, `${tag} hold ${id} from its hit button at view ${viewName(t.view)}: held while pressed (${held}), let go after (${!rel})`);
+      let held, rel;
+      const jw = await judgedGesture(pg, c, async () => { await pg.mouse.move(t.x, t.y); await pg.mouse.down(); await pg.waitForTimeout(300); held = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key); },
+        async () => { await pg.mouse.up(); await pg.waitForTimeout(120); rel = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key); });
+      ok(held && !rel && !jw, `${tag} hold ${id} from its hit button at view ${viewName(t.view)}: held while pressed (${held}), let go after (${!rel}), judged from the running state ${jw}`);
     }
     console.log(`note ${tag}: gestures made on a sheet because the element shares a group button at every view of its camera here: ${viaSheet.length ? viaSheet.join(', ') : 'none'}`);
     // ---- and from the yokes' sheet: PTT and A/P TRIM DISC have their own hold buttons there
@@ -579,13 +650,14 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const bt = pg.locator('.fl-sheet .fl-met [data-met="NOSE UP"]');
       if (!t || !(await bt.count())) ok(false, `${tag} MET: no combined control in the sheet a tap on a half opens (${t && t.kind}, ${JSON.stringify((await st(pg)).sheet)})`);
       else {
-        const t0 = await pg.evaluate(() => window.__flight.sys.out.trim);
+        const t0 = await pg.evaluate(() => window.__flight.sys.out.trim), A = await snapP(pg);
         await pressOn(pg, bt, 1000);
-        const mid = { a: await sw(pg, a.state_key), b: await sw(pg, bb.state_key), t: await pg.evaluate(() => window.__flight.sys.out.trim) };
+        const mid = { a: await sw(pg, a.state_key), b: await sw(pg, bb.state_key), t: await pg.evaluate(() => window.__flight.sys.out.trim) }, M = await snapP(pg);
         await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-met.png`) });
         await pg.mouse.up(); await pg.waitForTimeout(150);
         const rel = [await sw(pg, a.state_key), await sw(pg, bb.state_key)];
-        ok(mid.a === 'NOSE UP' && mid.b === 'NOSE UP' && mid.t !== t0 && same(rel, ['OFF', 'OFF']), `${tag} MET held from the combined control: both halves ${mid.a}/${mid.b}, trim ${t0} -> ${mid.t}, both ${rel.join('/')} when let go`);
+        const jw = verdict(a, A, M, await snapP(pg));   // both halves held: the trim moves the way they say (CRG p117), then stops
+        ok(mid.a === 'NOSE UP' && mid.b === 'NOSE UP' && mid.t !== t0 && same(rel, ['OFF', 'OFF']) && !jw, `${tag} MET held from the combined control: both halves ${mid.a}/${mid.b}, trim ${t0} -> ${mid.t}, both ${rel.join('/')} when let go ${jw}`);
       }
       await closeAll(pg);
     }
@@ -774,14 +846,15 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       for (const c of list) {
         const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"] .fl-push`);
         if (!open || !(await loc.count())) { bad.push(`${c.id}: no push button in its sheet`); continue; }
-        const k = c.state_key + '.push', n0 = await sw(pg, k);
+        const k = c.state_key + '.push', n0 = await sw(pg, k), A = await snapP(pg);
         await tapLoc(loc.first()); await pg.waitForTimeout(60);
         const n1 = await sw(pg, k);
         if (n1 !== n0 + 1) bad.push(`${c.id}: ${k} ${n0} -> ${n1}`);
+        else { await settleSim(pg, c); const jw = verdict(c, A, null, await snapP(pg)); if (jw) bad.push(`${c.id}: ${jw}`); }
         smallsB5.push(...(await smallInSheet(pg)).map((x) => `${c.id} push: ${x.c} ${x.w}x${x.h}`));
       }
       await closeAll(pg);
-      ok(!bad.length, `${tag} the ${list.length} knob pushes, each from its sheet's push button ${bad.slice(0, 6).join('; ')}`);
+      ok(!bad.length, `${tag} the ${list.length} knob pushes, each from its sheet's push button and judged by what it does ${bad.slice(0, 6).join('; ')}`);
     }
     await powerDown();
     ok(!smallsB5.length, `${tag} step B5 sheets (breakers, MET, joystick, pushes): every control at least 44x44 ${smallsB5.slice(0, 6).join('; ')}`);
@@ -802,7 +875,9 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       const gi = await pg.evaluate(() => window.__flight.focus(['gi275', 'gi275_knob']));
       ok(sbReach.length === 4 && !ids.has('gi275') && !ids.has('gi275_knob') && gi === false, `${tag} 2017-2022: the three standby dials and their knob have hit buttons (${sbReach.join(' ')}), the GI 275 none`);
       const bad2 = [], smalls2 = [];
+      pg._judge = true;
       for (const c of vr('2017-2022').filter((c) => c.variant === '2017-2022')) { const why = await activate(pg, o, c, smalls2); if (why) bad2.push(`${c.id} (${why})`); }
+      pg._judge = false;
       for (const id of ['sb_asi', 'sb_ai', 'sb_alt']) {   // a dial's own button shows its card; a group button that holds it lists it
         await closeAll(pg); const t = await findTarget(pg, byId.get(id), { prefer: true }); if (t) await tap(pg, o, t);
         const cs = await st(pg);
@@ -929,7 +1004,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // ---- motion on (390x844 and 1280x800, no reduced motion): the sheet slides up for 0.24 s. A toast already showing when a sheet
   // opens, and one that comes while it is open, sit above the sheet (its layout top), during the slide and after it. The review of
   // B5: the toast was placed from the sliding sheet's top (still below the screen), so with motion on it stayed over the sheet.
-  for (const o of [SIZES[1], DESK]) {
+  for (const o of [SIZES_ALL[1], DESK]) {
     const tag = `${o.w}x${o.h}`, pm = await open({ ...o, paid: false, motion: true });
     await pm.click('[data-enter]'); await pm.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pm.waitForTimeout(300);
     const motionOn = await pm.evaluate(() => matchMedia('(prefers-reduced-motion: no-preference)').matches);
@@ -1106,7 +1181,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   // ---- no WebGL: a message with the flat cockpit's link, no error
   {
-    const pn = await open({ ...SIZES[0], paid: false, nogl: true });
+    const pn = await open({ ...SIZES_ALL[0], paid: false, nogl: true });
     await pn.click('[data-enter]'); await pn.waitForTimeout(300);
     const m = await pn.evaluate(() => ({ box: !!document.querySelector('.fl-nogl'), link: (document.querySelector('.fl-nogl a') || {}).getAttribute?.('href'), app: !!document.querySelector('.fl-app'), screen: window.__flight.screen }));
     ok(m.box && m.link === '/c172/cockpit/' && !m.app && m.screen === 'start', `no WebGL: a message linking /c172/cockpit/, no cockpit screen ${JSON.stringify(m)}`);

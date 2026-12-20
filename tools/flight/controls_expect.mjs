@@ -390,6 +390,8 @@ function judgeAfcs(row, A, B, ctx, op) {
       return NONE("CWS: flight director already on, autopilot off");
     case "disc":
       if (a.on) return !b.on ? R(true, "AP DISC: autopilot disconnected (tone)") : FAIL("AP stayed on");
+      // with the AP off the key only interrupts the trim while held: a tap (B after the release) leaves nothing to see
+      if (!op.held) return !b.trim_interrupt && b.unavailable_why !== "disc" ? NONE("AP DISC tapped with the AP off: the trim interrupt lasts only while held") : FAIL("trim interrupt stuck after the release");
       return b.unavailable_why === "disc" || b.trim_interrupt ? R(true, "AP DISC held: trim interrupt (manual electric trim and AP blocked)") : FAIL("no trim interrupt");
     default: return FAIL(`AFCS key ${k}: no rule`);
   }
@@ -516,7 +518,10 @@ function judgeFuel(row, A, B, ctx, op) {
   // selector: which tank the engine draws from
   if (!A.out.eng.running || !(B.out.eng.ff_gph > 0)) return NONE(`selector ${op.to}: engine not burning fuel`);
   const dl = fb.l_gal - fa.l_gal, dr = fb.r_gal - fa.r_gal;
-  const ok = op.to === "LEFT" ? dl < 0 && dr === 0 : op.to === "RIGHT" ? dr < 0 && dl === 0 : dl < 0 && dr < 0;
+  // the other tank: nothing in the systems; in the page its own frames between snapshot A and the tap drew on the old selection,
+  // so it may show a trace (under 5% of the selected tank's draw; BOTH draws them about equally)
+  const none = (d, of) => d === 0 || (d < 0 && Math.abs(d) < 0.05 * Math.abs(of));
+  const ok = op.to === "LEFT" ? dl < 0 && none(dr, dl) : op.to === "RIGHT" ? dr < 0 && none(dl, dr) : dl < 0 && dr < 0;
   return ok ? R(true, `selector ${op.to}: ${op.to === "BOTH" ? "both tanks" : `only the ${op.to.toLowerCase()} tank`} feeds (L ${f3(dl)}, R ${f3(dr)} gal)`) : FAIL(`selector ${op.to}: L ${dl} R ${dr}`);
 }
 function judgeOther(row, A, B, ctx, op) {

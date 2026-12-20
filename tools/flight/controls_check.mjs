@@ -99,7 +99,7 @@ const PUSH = (id) => [PRESS(id), REL(id)];
 function cdiTo(src) {
   return (s, env) => { for (let i = 0; i < 4 && s.out.av.pfd.cdi.source !== src; i++) { pressLabel(s, "pfd", "CDI"); run(s, 0.1, env); } };
 }
-const SETTLE = { ignition: 1.5, throttle: 1.5, mixture: 1.5, flaps: 2, fuel_selector: 2, master_alt: 2, master_bat: 0.5, met_trim_a: 0.5, met_trim_b: 0.5, cabin_heat: 0.2, cabin_air: 0.2 };
+export const SETTLE = { ignition: 1.5, throttle: 1.5, mixture: 1.5, flaps: 2, fuel_selector: 2, master_alt: 2, master_bat: 0.5, met_trim_a: 0.5, met_trim_b: 0.5, cabin_heat: 0.2, cabin_air: 0.2 };
 const ALL_ON = (s) => {
   for (const id of ["land", "taxi", "strobe", "pitot_heat", "fuel_pump", "nav_lights", "beacon"]) s.set(id, "ON");
   s.set("outlet_12v", "PLUGGED");
