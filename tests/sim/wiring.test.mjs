@@ -632,3 +632,21 @@ test("TX current where the radio is fed: COM1 from the standby battery when it f
     assert.ok(Math.abs(m.out.elec.loadA - l0) < 0.05);
   }
 });
+
+// review of B1+B2 (finding 9): the tests above pass a checklist fixture, so nothing noticed that the page itself passes none and
+// its MFD CHKLIST softkey is disabled. As the page runs it: while data/checklists.json is missing, the contract must name the gap;
+// once the file exists, main.js must pass it (and then CHKLIST works).
+test("MFD CHKLIST as the page runs it: disabled without data/checklists.json, and the contract records that gap", () => {
+  const s = make({ checklists: undefined, start: "running" }); run(s, 1);
+  const k = s.out.av.mfd.softkeys.find((x) => x.label === "CHKLIST");
+  assert.ok(k, "the MFD top row has CHKLIST");
+  const has = fs.existsSync(ROOT + "data/checklists.json");
+  const contract = fs.readFileSync(ROOT + "docs/flight-contract.md", "utf8");
+  const main = fs.readFileSync(ROOT + "site/v2/flight/main.js", "utf8");
+  if (!has) {
+    assert.equal(k.enabled, false, "no data: disabled");
+    assert.match(contract, /Known gap[^\n]*\n[^\n]*CHKLIST[\s\S]{0,400}disabled/, "the contract names the disabled CHKLIST softkey");
+  } else {
+    assert.match(main, /checklists/, "main.js passes data/checklists.json to the systems");
+  }
+});

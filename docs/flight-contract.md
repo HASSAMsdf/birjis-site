@@ -196,6 +196,10 @@ traffic, DME (our audio panel has a DME key), GFC 700 AFCS with its keys, GPS (W
 in Phase 6), the standby instruments of each variant. Not installed: ADF, datalink weather (FIS/XM/Connext), Stormscope, SVT, TAWS-B,
 charts, telephone, COM3. A softkey whose option is not installed is **blank**, exactly as on a unit without that option; pressing a
 blank softkey does nothing (that is the real behaviour, not a simplification).
+**Known gap (review of B1+B2):** `data/checklists.json` does not exist yet (Phase 6), so the GDU has no checklist groups and the
+MFD CHKLIST softkey (`goto:CHKLIST`, `sim/avionics.js` `enabledFor`) is drawn disabled and pressing it does nothing. That is
+*not* the real behaviour (the real MFD has its checklists); it ends when Phase 6 writes the file and `main.js` passes it as
+`checklists`. Until then it stays listed here and in the step reports as "disabled: no checklist data" (`wiring.test.mjs` checks).
 
 ### New data files
 - `data/avionics.json` (game data, sourced): `equipment`; `softkeys.pfd` and `softkeys.mfd` = menu levels, each with 12 entries
