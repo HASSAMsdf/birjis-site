@@ -443,11 +443,22 @@ export function drawSpeedRefs(ctx, T, ias, A, ppk) {
     text(ctx, tag, x + 15, y + 1, 14, C.black, "center");
   }
 }
+// ALT UNIT METERS (CRG p143): the selected altitude in metres in a box at the top of the tape, the altitude in metres
+// in a box under the readout. The tape leaves both bands free (displays.js drawAltTape top / gap) so no tape number
+// hides half under them.
+export function altMetresBoxes(L, A, V) {
+  const p = A.pfd || {}, alt = L.alt, sel = p.altSel || {};
+  if (!p.altMeters) return { sel: null, cur: null };
+  return {
+    sel: sel.shown !== false && isNum(sel.ft) ? { x: alt.x, y: alt.y + 2, w: alt.w, h: 22 } : null,
+    cur: V.adcOk ? { x: alt.x + 4, y: L.cy + 38, w: alt.w - 4, h: 24 } : null,
+  };
+}
 // selected altitude box (with the altitude alerter's blinking), baro box (IN / HPA / STD BARO), meters, minimums,
 // marker beacons, glideslope / glidepath indicator, VNV target, the TRAFFIC annunciation
 export function drawAltBoxes(ctx, L, V, A, now) {
   const p = A.pfd, alt = L.alt;
-  const sel = p.altSel || {};
+  const sel = p.altSel || {}, mb = altMetresBoxes(L, A, V);
   if (sel.shown !== false && isNum(sel.ft)) {
     const al = sel.alert || {}, lit = al.flash && blink(now);
     const inv = lit && al.why !== "deviation", col = lit && al.why === "deviation" ? C.yellow : C.cyan;
@@ -455,14 +466,14 @@ export function drawAltBoxes(ctx, L, V, A, now) {
     const c = inv ? C.black : col;
     poly(ctx, [alt.x + 6, alt.y - 26, alt.x + 15, alt.y - 26, alt.x + 15, alt.y - 19, alt.x + 11, alt.y - 16, alt.x + 15, alt.y - 13, alt.x + 15, alt.y - 6, alt.x + 6, alt.y - 6], c, null);
     text(ctx, String(Math.round(sel.ft)), alt.x + alt.w - 6, alt.y - 15, 20, c, "right");
-    if (p.altMeters) { box(ctx, alt.x, alt.y + 2, alt.w, 22, C.black, C.dim, 1); text(ctx, Math.round(sel.ft * M_PER_FT) + "M", alt.x + alt.w - 6, alt.y + 13, 16, C.cyan, "right"); }
+    if (mb.sel) { const r = mb.sel; box(ctx, r.x, r.y, r.w, r.h, C.black, C.dim, 1); text(ctx, Math.round(sel.ft * M_PER_FT) + "M", r.x + r.w - 6, r.y + r.h / 2, 16, C.cyan, "right"); }
   }
   const b = p.baro || {};
   if (b.shown !== false) { box(ctx, alt.x, alt.y + alt.h + 2, alt.w, 26, C.black, C.dim, 1.5); text(ctx, b.text || "--.--IN", alt.x + alt.w / 2, alt.y + alt.h + 15, 18, C.cyan, "center", 700, alt.w - 6); }
-  if (p.altMeters && V.adcOk) {   // the altitude in metres beside the readout (CRG p143 ALT UNIT > METERS)
-    const y = L.cy + 38;
-    box(ctx, alt.x + 4, y, alt.w - 4, 24, C.black, C.white, 1.5);
-    text(ctx, Math.round(V.alt * M_PER_FT) + "M", alt.x + alt.w - 4, y + 12, 17, C.white, "right");
+  if (mb.cur) {   // the altitude in metres under the readout (CRG p143 ALT UNIT > METERS)
+    const r = mb.cur;
+    box(ctx, r.x, r.y, r.w, r.h, C.black, C.white, 1.5);
+    text(ctx, Math.round(V.alt * M_PER_FT) + "M", r.x + r.w, r.y + r.h / 2, 17, C.white, "right");
   }
   const m = p.minimums || {};
   if (m.shown && m.mode !== "OFF") {
@@ -472,8 +483,8 @@ export function drawAltBoxes(ctx, L, V, A, now) {
     text(ctx, m.mode === "TEMP COMP" ? "TEMP" : "BARO", r.x + 5, r.y + 9, 12, C.white); text(ctx, "MIN", r.x + 5, r.y + 23, 12, C.white);
     text(ctx, isNum(ft) ? Math.round(ft) + "FT" : "----FT", r.x + r.w - 5, r.y + r.h / 2, 18, col, "right", 700, 60);
     if (V.adcOk && isNum(ft)) {   // the minimums bug on the tape
-      const y = alt.y + alt.h / 2 - (ft - V.alt) * 0.6;
-      if (y > alt.y + 4 && y < alt.y + alt.h - 4) { seg(ctx, alt.x, y, alt.x + 22, y, col, 3); seg(ctx, alt.x + 1.5, y, alt.x + 1.5, y + (ft > V.alt ? 12 : -12), col, 3); }
+      const y = alt.y + alt.h / 2 - (ft - V.alt) * 0.6, top = mb.sel ? mb.sel.y + mb.sel.h : alt.y;
+      if (y > top + 4 && y < alt.y + alt.h - 4) { seg(ctx, alt.x, y, alt.x + 22, y, col, 3); seg(ctx, alt.x + 1.5, y, alt.x + 1.5, y + (ft > V.alt ? 12 : -12), col, 3); }
     }
   }
   if (p.markers) {   // marker beacons: O cyan, M amber, I white (the receiver's own colours)

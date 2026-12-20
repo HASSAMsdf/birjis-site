@@ -320,3 +320,32 @@ test("a blinking PFD alert key repaints the PFD on each blink, not the MFD (whos
   assert.equal(m.mfd, 1, "reversion MFD: no blinking key of its own");
   assert.ok(m.pfd >= 5, "reversion PFD: its WARNING key blinks");
 });
+
+// ---------------------------------------------------------------------------------------------------- ALT UNIT METERS
+test("ALT UNIT METERS: no altitude-tape number hides under the two metres boxes, at any altitude", () => {
+  const s = powered(FLIGHT);
+  pfdKey(s, "PFD", FLIGHT); pfdKey(s, "ALT UNIT", FLIGHT); pfdKey(s, "METERS", FLIGHT);
+  assert.equal(s.out.av.pfd.altMeters, true);
+  const tapeNum = (e) => /^\d+$/.test(e.s) && /\b21px\b/.test(e.font) && e.color === "#ffffff";
+  let near = 0;
+  const counts = {};
+  for (let a = 3000; a < 3100; a += 4) {
+    const env = { ...FLIGHT, alt_ft: a }, { log } = draw(s, "pfd", env);
+    const boxes = log.filter((e) => /^-?\d+M$/.test(e.s));
+    assert.equal(boxes.length, 2, `${a} ft: the selected altitude's and the altitude's metres`);
+    const nums = log.filter(tapeNum);
+    counts[a] = nums.length;
+    for (const n of nums) for (const m of boxes) {
+      const d = Math.abs(n.y - m.y);
+      if (d < 40) near++;
+      assert.ok(d >= 23, `${a} ft: tape number ${n.s} (y ${n.y.toFixed(1)}) under the box ${m.s} (y ${m.y.toFixed(1)})`);
+    }
+  }
+  assert.ok(near > 0, "the sweep brought numbers right beside the boxes");
+  // METERS again: feet only, the tape writes its numbers over its full height (more numbers somewhere in the sweep)
+  pfdKey(s, "METERS", FLIGHT);
+  assert.equal(s.out.av.pfd.altMeters, false);
+  let more = 0;
+  for (let a = 3000; a < 3100; a += 4) { const n = draw(s, "pfd", { ...FLIGHT, alt_ft: a }).log.filter(tapeNum).length; assert.ok(n >= counts[a]); if (n > counts[a]) more++; }
+  assert.ok(more > 0, "the numbers come back where the boxes were");
+});

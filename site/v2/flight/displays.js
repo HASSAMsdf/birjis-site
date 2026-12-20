@@ -52,7 +52,7 @@ import {
 } from "./draw2d.js";
 import {
   avView, extLayout, drawTopBar, drawAfcsBar, drawFdAv, drawUaChevrons, drawHsiAv, drawHsiSide, drawSpeedRefs,
-  drawAltBoxes, drawXpdrBox, drawWindows, drawInset, unitSig, drawBoot,
+  drawAltBoxes, altMetresBoxes, drawXpdrBox, drawWindows, drawInset, unitSig, drawBoot,
 } from "./pfd_av.js";
 import { createMfdPainter } from "./mfd_av.js";
 
@@ -453,16 +453,24 @@ function drawSpeedTape(ctx, T, ias, K, o) {
   for (let k = -1; k <= 2; k++) text(ctx, String((unit + k + 10) % 10), (xd + xe) / 2, cy + (frac - k) * 27 * s, 30 * s, col, "center");
   restore(ctx);
 }
-// altitude tape: o = { ppf (px per foot), s, step (the rolling digits step, view.units.altStep) }
+// altitude tape: o = { ppf (px per foot), s, step (the rolling digits step, view.units.altStep), top (px at the top of
+// the tape kept for the selected altitude's metres box), gap ([y0, y1]: the band of the altitude's metres box, where no
+// tape number is written) }
 function drawAltTape(ctx, T, alt, sel, o) {
   const s = o.s, cy = T.y + T.h / 2, yOf = (a) => cy - (a - alt) * o.ppf, half = T.h / 2 / o.ppf;
-  ctx.save(); ctx.beginPath(); ctx.rect(T.x, T.y, T.w, T.h); ctx.clip();
+  const top = T.y + num(o.top), nh = 11 * s, gap = o.gap;
+  ctx.save(); ctx.beginPath(); ctx.rect(T.x, top, T.w, T.y + T.h - top); ctx.clip();
   ctx.beginPath();
   for (let a = Math.ceil((alt - half) / 20) * 20; a <= alt + half; a += 20) { const y = yOf(a); ctx.moveTo(T.x, y); ctx.lineTo(T.x + (a % 100 ? 8 : 15) * s, y); }
   ctx.strokeStyle = C.white; ctx.lineWidth = 2 * s; ctx.stroke();
-  for (let a = Math.ceil((alt - half) / 100) * 100; a <= alt + half; a += 100) text(ctx, String(a), T.x + 20 * s, yOf(a), 21 * s, C.white);
+  for (let a = Math.ceil((alt - half) / 100) * 100; a <= alt + half; a += 100) {
+    const y = yOf(a);
+    if (o.top && y - nh < top) continue;                         // would hide half under the selected-altitude metres
+    if (gap && y + nh > gap[0] && y - nh < gap[1]) continue;     // under the altitude's metres box
+    text(ctx, String(a), T.x + 20 * s, y, 21 * s, C.white);
+  }
   if (typeof sel === "number" && Number.isFinite(sel)) {
-    const y = clamp(yOf(sel), T.y + 10, T.y + T.h - 10);
+    const y = clamp(yOf(sel), top + 10, T.y + T.h - 10);
     poly(ctx, [T.x, y - 13 * s, T.x + 11 * s, y - 13 * s, T.x + 11 * s, y - 5 * s, T.x + 5 * s, y, T.x + 11 * s, y + 5 * s, T.x + 11 * s, y + 13 * s, T.x, y + 13 * s], C.cyan, null);
   }
   restore(ctx);
@@ -569,7 +577,8 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     if (V.adcOk) {
       drawSpeedTape(ctx, L.asi, V.ias, K, { ppk: 6, s: 1 });
       drawSpeedRefs(ctx, L.asi, V.ias, A, 6);
-      drawAltTape(ctx, L.alt, V.alt, sel, { ppf: 0.6, s: 1, step: V.altStep });
+      const mb = altMetresBoxes(L, A, V);   // ALT UNIT METERS: the tape keeps its numbers out of the metres boxes
+      drawAltTape(ctx, L.alt, V.alt, sel, { ppf: 0.6, s: 1, step: V.altStep, top: mb.sel ? mb.sel.y + mb.sel.h - L.alt.y : 0, gap: mb.cur ? [mb.cur.y, mb.cur.y + mb.cur.h] : null });
       drawVsi(ctx, L, V);
     } else {   // IM 3-19: red X over the airspeed and altitude indicators (and the vertical speed, from the same computer)
       for (const T of [L.asi, L.alt, L.vsi]) { box(ctx, T.x, T.y, T.w, T.h, C.black, C.dim, 1); redX(ctx, T.x, T.y, T.w, T.h); }
