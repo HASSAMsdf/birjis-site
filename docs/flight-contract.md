@@ -1149,3 +1149,29 @@ still hold; these are additions and the exact meanings the text left open).
 - `ground.pavedAt(x, z)` → the `area` alone (null on grass), for callers that need no height.
 - The normal's central differences use a 1 m half step (a numerical-method constant in the code). Every paved feature of
   an airport is skipped at once when the point is outside that airport's box (the features' extent ± their width).
+
+### `sim/gear.js` (F5, ق87)
+- `GearLoads` also carries `nose_deg` (the nose wheel's physical angle, degrees, + right) and, per wheel, `surf` (the
+  ground under it, null when it is not touching) and `anchored` (held by a stiction anchor). `gear.reset()` gives the fresh
+  state (for `fdm.setState` after a teleport); `gear.contacts` is a copy of the list it was made with.
+- What it reads: `kin.t, pos_w, R_bn, v_b, w_b, cg_s`; `kin.agl_m` (optional: above twice the aircraft's reach nothing is
+  evaluated and the ground is not asked) and `kin.gnd` (optional: the CG's ground, to skip contacts well above its plane).
+  `kin.q` and `kin.m` are not read. From `ctl`: `rudder`, `brake_l`, `brake_r`, `park` (true or "SET" = both toe brakes
+  full), `chocks` (truthy). **`ctl.steer_deg` is not read**: the gear makes the physical nose-wheel angle itself from
+  `ctl.rudder` (× `gear.steer_pedal_deg` while the nose strut is loaded, centred in the air, at `gear.nose_slew_dps`) and
+  the bungee's castering; `sys.out.ctl.steer_deg` stays the kinematic command of the cockpit, and the 3D model (F14)
+  should draw `GearLoads.nose_deg`.
+- Anchors: the nose wheel's anchor holds it along its rolling direction only (sideways the tyre force stays, so a parked
+  aircraft can pivot about a braked main wheel); chocks hold every wheel both ways without a limit and lock the castering.
+- Events: `liftoff.t` is the time the last wheel unloaded (the event itself comes `gear.wow_debounce_s` later, from that
+  later commit); `liftoff.wheel` is the wheel that carried the most at the last commit with weight on wheels. A touchdown
+  needs the phase "air" (after a liftoff, or a first commit with no wheel loaded), so a bounce shorter than the debounce
+  gives no second touchdown. The very first commit only sets the phase (no event). `touchdown.x_m`, `z_m` are that wheel's
+  contact patch in W. `crash: terrain` is checked for the wheels and the tail point (the other hard points carry their own
+  cause). Every kind fires on entering its condition and re-arms on leaving it.
+- The strut rows are chosen so k·ext is the static load of the standard loading (`mass.default_load_lb`, full tanks:
+  1052.8 kg, CG 39.3 in): nose 2768 N, each main 3775 N, together 0.06 % under the weight. Another loading moves the
+  static pose by ΔN/k (a few cm).
+- The test rig `tests/sim/lib/gear_rig.mjs`: `contactsFromRows(P)` is the «Contacts» table computed from the rows
+  (F7 should check `airframe.contacts` against it), `massFromRows(P, load, fuel)` the mass formulas, `createRig(...)` the
+  RK4 loop at 1/120 s with `gear.loads` at every stage and `gear.commit` after the step: the order F7's `fdm.step` uses.
