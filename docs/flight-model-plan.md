@@ -196,7 +196,7 @@ dynamic ones; steady points use `sim/trim.js` (fast). Budget: the whole calibrat
 | 2 | stall at 30/45/60° bank (`stall.table_fwd_cg`) | level turn deceleration | ±2 kt |
 | 3 | horn 5–10 kt above stall (`stall.warning_margin`) | same runs | inside band |
 | 4 | stall recovery loss ≤ 230 ft (`stall.alt_loss_max`) | pilot recovers at the break | ≤ 230 ft |
-| 5 | Vy ROC at SL ISA in [730, 802] fpm (`perf.roc_sl`; `perf.max_roc_table` interpolated to 15 °C) | trimmed climb, full throttle, 74 KIAS | band ±3 % |
+| 5 | Vy ROC at SL ISA 730 fpm (`perf.time_to_climb` sea-level row; `perf.max_roc_table` interpolated to 15 °C gives 729; corrected in F10, ق104: the earlier [730, 802] was a misreading) | trimmed climb, full throttle, 74 KIAS | ±3 % |
 | 6 | best-rate speed = 74 / 72 KIAS at SL / 10 000 ft (`spd.vy_*`); best angle 62/67 (`spd.vx_*`) | 1 kt sweep | ±4 kt / ±5 kt |
 | 7 | all `perf.max_roc_table` cells (temperatures via ISA deviation) | trim | each ±12 %, mean ≤ 7 % |
 | 8 | time/fuel to 4000/8000 ft (`perf.time_to_climb`) | integrate ROC/fuel flow | ±15 % / ±20 % |
@@ -343,6 +343,7 @@ W7 last (main.js). Phase 6: M1, M2, M6 in parallel; M3 after M1+M2; M4/M5 after 
 
 ## 7. Risks and open questions (each decided)
 1. **Two climb numbers disagree** (spec 730 fpm vs max-ROC table ≈ 802 at 15 °C): calibrate to the band [730, 802]; note it.
+   *Corrected in F10 (ق104):* they agree; the table interpolated to 15 °C gives 729 fpm, so the target is 730 ±3 %.
 2. **Glide ratio is a chart reading** (`verified:false`): best-glide *speed* (V) drives the fit; ratio ±10 % and flagged.
 3. **No public inertia, derivatives or control travels for the 172S**: derive from geometry (strip panels, lumped masses); travels
    from TCDS 3A12 once read, else estimates marked game; handling "feel" checked by the mode tests, not by numbers we do not have.

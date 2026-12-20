@@ -1470,3 +1470,31 @@ Step F9 (decisions ق96–ق98) as built. It adds to the sections above; where t
 `tests/sim/systems_fdm.test.mjs` (8 tests): the constants, the thrust and torque, a mini loop (FDM ↔ systems) holding the
 air start's trimmed flight, the autotrim and its stops, the ELT once per crash, a prop strike, a terrain and a structural
 crash from the FDM stopping the engine until `setState`.
+
+### F10: calibration (ق99–ق104)
+Step F10 as built: the free values solved, the plan's 23 targets tested.
+- **`sim/engine.js`.** `eng.prop_ct` takes 3 or 4 coefficients: Ct = b0 + b1·J + b2·J² (+ b3·J³). `engine.Jz` (on the engine
+  object) is the working curve's first positive zero (a scan in steps of 0.01 up to J = 5, then bisection); the engine throws
+  unless b0 > 0, a zero exists below J = 5 and `eng.prop_ct_stop` ≤ 0. Below `Jz`, `propThrust(rpm, V, rho)` =
+  rho·(b0·n²D⁴ + b1·n·V·D³ + b2·V²·D² + b3·V³·D/n) (n > 0 there); past it, or with n = 0, the ق99 branch. `ct(J)` the same.
+  `prop_cp` unchanged, so every RPM and every generator output is unchanged.
+- **`tools/flight/fdm_calibrate.mjs`** (Node, deterministic, about 3 s). `node tools/flight/fdm_calibrate.mjs` prints the
+  solve; `--write` changes only the `value` of the existing rows `fdm.clmax_flaps`, `fdm.cd0_body`, `fdm.e_oswald`,
+  `eng.prop_ct`, `gear.mu_brake`, `fdm.horn_alpha_deg`, `fdm.trim_elev_deg` (4 significant digits); `--check` exits 1 when
+  a value would move by more than about one unit of the 4th digit; `--metrics` prints the measured targets as JSON. Its
+  measurements are exported for the tests: `lab(json, over)` (the model with values replaced: P, AF, E, FWD/AFT loadings,
+  a free-air fdm, the tail-strike pitch), `stallKcas`, `hornMargin`, `climb`, `vyVx`, `glide`, `cruiseErrors`, `vmax`,
+  `takeoff(L, tempC, o)` and `landing(L, tempC, o)` (the test pilot; options `wind`, `aileron(kias)`, `wingLow`,
+  `start_ft`, `trace`), `diffBrakeDeg`, `trimExtremes`, `calibrate`, `metrics`, `writeValues`.
+- **Stages** (each a commit): (1) `fdm.clmax_flaps` from the stall KCAS; (2+3) one Newton on cd0, e and the cubic Ct through
+  the fixed `Jz` (ق100), rounds with stage 1 until the rounded values stand; (4) `gear.mu_brake` from the landing roll,
+  bounded below by the differential-brake turn (ق101); (5) `fdm.horn_alpha_deg` to the middle of the horn margin; (6)
+  `fdm.trim_elev_deg` = the hands-off trim corners ÷ 0.8 (ق102).
+- **`tests/sim/fdm_calibration.test.mjs`** (13 tests, about 15 s): rows 1–16, 18–20 and 22 with the plan's tolerances; rows
+  17, 21, 23 and the value-free parts of 20 stay in aero/gear/fdm tests (a test checks they are there). Misses are asserted
+  at their measured values within a tight bound (`MISS`, ق103). The spiral bound: divergent with a time to double ≥ 20 s
+  (ق104).
+- **For F12 (autopilot) and F13 (loop):** the trim wheel now spans [−7.696°, +12.44°] of elevator equivalent (hands-off trims
+  use up to 80 % of it); full-power static thrust is about 1850 N at the static RPM (was about 2600) and grows a little with
+  speed up to J ≈ 0.25; the top level speed at sea level is 126 KTAS at `engine.rpm_max`; the short-field liftoff comes at
+  about 61 KIAS (tail-limited rotation, ق100); `gear.mu_brake` = 0.3387, so a pivot on one braked wheel needs a slow taxi.
