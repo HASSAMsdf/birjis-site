@@ -56,7 +56,8 @@ test("the module is pure: no DOM, three.js, JSON import, time or Math.random", (
 test("trims converge at several speeds, flap settings and CGs: the fdm's accelerations vanish, the controls inside travel", () => {
   const cases = [];
   for (const load of [FWD, undefined, AFT]) {
-    for (const [kias, flaps] of [[65, 0], [90, 0], [120, 0], [70, 10], [65, 30], [80, 30]]) cases.push({ kias, flaps_deg: flaps, load });
+    // 80 KIAS with flaps 30 descends 400 fpm: level there needs more than full throttle at 2550 lb (review R6, TODO-VERIFY)
+    for (const [kias, flaps, vs] of [[65, 0, 0], [90, 0, 0], [120, 0, 0], [70, 10, 0], [65, 30, 0], [80, 30, -400]]) cases.push({ kias, flaps_deg: flaps, vs_fpm: vs, load });
   }
   const f = mk();
   for (const c of cases) {
@@ -65,7 +66,7 @@ test("trims converge at several speeds, flap settings and CGs: the fdm's acceler
     assert.ok(r.ok, `${tag}: ${r.why}`);
     assert.ok(r.residual < 1e-7 && r.iterations <= 12, `${tag}: ${r.residual} in ${r.iterations}`);
     near(r.kias, c.kias, 1e-6, `${tag}: speed`);
-    near(r.vs_fpm, 0, 1e-4, `${tag}: level`);
+    near(r.vs_fpm, c.vs_fpm, 1e-4, `${tag}: the flight path`);
     for (const k of ["trim", "aileron", "rudder"]) assert.ok(Math.abs(r.ctl[k]) <= 1, `${tag}: ${k} ${r.ctl[k]}`);
     assert.equal(r.ctl.elevator, 0, "hands off");
     assert.ok(!r.stalled.l && !r.stalled.r, `${tag}: not stalled`);
@@ -177,6 +178,26 @@ test("a trim that needs more than a control's travel says which control is at it
   const steep = trim(P, f, { ...tg, bank_deg: 30 });
   assert.equal(steep.ok, false);
   assert.match(steep.why, /^trim at its stop \(1\)/, steep.why);
+});
+
+test("a level flight the engine cannot give is not a trim: beyond full throttle or above engine.rpm_max (review R6)", () => {
+  const f = createFdm(P, { af: AF, ground: DEEP });
+  const s0 = f.serialize();
+  const fast = trim(P, f, { kias: 140, alt_ft: 0 });
+  assert.equal(fast.ok, false);
+  assert.match(fast.why, /^beyond the engine/, fast.why);
+  assert.ok(fast.eng.rpm > fast.rpm_full, `${fast.eng.rpm} > ${fast.rpm_full}`);
+  assert.deepEqual(f.serialize(), s0, "restored");
+  const redline = trim(P, f, { kias: 135, alt_ft: 0 });
+  assert.equal(redline.ok, false);
+  assert.match(redline.why, /^above engine\.rpm_max/, redline.why);
+  assert.ok(redline.eng.rpm > P.v("engine.rpm_max") && redline.eng.rpm < redline.rpm_full);
+  const high = trim(P, f, { kias: 120, alt_ft: 8000 });
+  assert.equal(high.ok, false, "thin air: full throttle gives less");
+  assert.match(high.why, /^beyond the engine/, high.why);
+  const ok = trim(P, f, { kias: 120, alt_ft: 0 });
+  assert.ok(ok.ok && ok.eng.rpm < ok.rpm_full && ok.rpm_full > 0, `${ok.why} ${ok.eng.rpm} ${ok.rpm_full}`);
+  assert.equal(trim(P, f, { alt_ft: 4000, power: { rpm: 2400 }, free: "speed" }).rpm_full, null, "only with the power free");
 });
 
 test("a misuse or a failure leaves the fdm exactly as it was, the target's load and the pending events too (review R8)", () => {
@@ -335,10 +356,19 @@ test("the first, uncalibrated numbers next to the IM (stall, horn, Vy climb, bes
     return r.ktas - ktas;
   });
   out.cruise_ktas_err_mean = +(rows.reduce((s, x) => s + x, 0) / rows.length).toFixed(1);
+  // the maximum level speed at sea level: where the RPM level flight needs reaches what full throttle gives (review R6)
+  const need = (kcas) => trim(P, f, { kcas, alt_ft: 0, load: FWD });
+  let lo = 100, hi = 160;
+  for (let i = 0; i < 14; i++) { const m = 0.5 * (lo + hi), r = need(m); if (r.eng.rpm < r.rpm_full) lo = m; else hi = m; }
+  const vmax = need(lo);
+  out.vmax_sl_ktas = +vmax.ktas.toFixed(1);
+  out.vmax_sl_rpm = Math.round(vmax.eng.rpm);
+  assert.ok(Math.abs(vmax.ktas - P.v("spd.max_sl")) < 20, `maximum level speed ${vmax.ktas} KTAS`);
   out.cruise_ktas_err_range = [+Math.min(...rows).toFixed(1), +Math.max(...rows).toFixed(1)];
   assert.ok(rows.every((x) => Math.abs(x) < 20), JSON.stringify(rows));
   t.diagnostic(`uncalibrated: ${JSON.stringify(out)}`);
   const im = { stall_kcas: [0, 10, 30].map((fl) => P.v(`stall.vs_kcas_flaps${fl}`)), horn_margin_kt: P.v("stall.warning_margin"),
-    vy_roc_fpm: P.v("perf.roc_sl"), best_glide_kias: P.v("spd.best_glide"), glide_nm_per_1000ft: P.v("glide.nm_per_1000ft"), cruise_ktas_err: 0 };
+    vy_roc_fpm: P.v("perf.roc_sl"), best_glide_kias: P.v("spd.best_glide"), glide_nm_per_1000ft: P.v("glide.nm_per_1000ft"), cruise_ktas_err: 0,
+    vmax_sl_ktas: P.v("spd.max_sl"), rpm_max: P.v("engine.rpm_max") };
   t.diagnostic(`IM: ${JSON.stringify(im)}`);
 });

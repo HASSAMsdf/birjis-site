@@ -1339,7 +1339,8 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
   rate. A free "gamma" drops both the climb-rate residual and its unknown: θ settles
   where the forces balance. The Jacobian is by central differences; the step is solved by Gaussian elimination with
   partial pivoting, held inside a box and halved until the max-norm residual falls. A control past ±1 is clamped (aero
-  clamps it anyway), and remembered for the failure message. Converged = every residual below 1e-7; 3 to 5 iterations, about 1.7 ms per trim (Node 22 here).
+  clamps it anyway), and remembered for the failure message. Converged = every residual below 1e-7; 3 to 5 iterations,
+  about 2 ms per trim (Node 22 here; about 0.3 ms of it is the engine check of free "power").
 - **Turn**: constant body rates `w_b = ψ̇·[−sin θ, sin φ cos θ, cos φ cos θ]` with the ball centred; φ is the Euler bank.
   In a wind the turn is steady in the air mass: the air-relative velocity is constant, while the velocity over the ground
   keeps turning (`dv_b = −w_b × wind_b`, not 0; review R3: with `dv_b = 0` a 30° turn in 25 kt drifted 255 ft and 11 kt
@@ -1360,12 +1361,16 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
   target's load or fuel went in restores the fdm the same way first (review R8: the load stayed behind and the pending
   events were lost).
 - **Failures it reports** (`why`): not converged, a singular Jacobian (a control at its stop or a stall), no descent, a
-  negative RPM. When the iterations held a control at ±1 and the solver then gives up, `why` starts with that control:
+  negative RPM, and in free "power" a flight the engine cannot give (review R6): `"beyond the engine: N RPM needed, full
+  throttle gives M here"` (M = `rpm_full`: sim/engine.js `steadyRpm` at full throttle with the mixture lever of the most
+  brake power, at the trim's air and TAS) or `"above engine.rpm_max: …"`. The result has `rpm_full` (null unless free
+  "power") and, even when not ok, the `eng` the solver found, so a caller can bisect on it. When the iterations held a control at ±1 and the solver then gives up, `why` starts with that control:
   `"trim at its stop (1): no descent (the line search failed)"` (review R7: the old «past its travel» check could never
   fire, the control being clamped inside the loop). A trim that converges with a control exactly at ±1 is a real one. A stalled or horn state can converge (the stall search uses it): read `stalled`
   and `horn`.
 - Tests: `tests/sim/trim.test.mjs`.
-  - 18 cases converge: 65/90/120 KIAS flaps up, 70 flaps 10, 65 and 80 flaps 30, each at 2550 lb at the forward limit,
+  - 18 cases converge: 65/90/120 KIAS flaps up, 70 flaps 10, 65 flaps 30 level and 80 flaps 30 down 400 fpm (level
+    there needs more than full throttle at 2550 lb, R6), each at 2550 lb at the forward limit,
     the default load and 2400 lb near the aft limit. `deriv` is zero there, and the trim wheel moves with speed and CG the
     stable way.
   - Climb, glide, a held RPM, and turns at ±30° and 45° (turn rate g·tan φ/V within 2 %, the specific force exactly
@@ -1410,6 +1415,8 @@ a ground 2 km down (no ground effect).
 | climb at 74 KIAS (`spd.vy_sl`), SL, full throttle full rich (2378 RPM) | 707 fpm | 730 (`perf.roc_sl`); the table `perf.max_roc_table` at 15 °C ≈ 729 |
 | best glide (mixture cut off, the propeller windmilling at 462 RPM; 6000 ft, 1 kt steps) | 67 KIAS, 1.31 NM per 1000 ft (L/D 7.9) | 68 KIAS (`spd.best_glide`), about 1.5 read from a graph (`glide.nm_per_1000ft`) |
 | cruise, all 19 rows of `perf.cruise_table` (level at the row's RPM and altitude) | +1.5 to +3.1 kt, mean +2.2 | 0 (the table is with speed fairings, IM p. ii) |
+| maximum level speed at sea level (where the RPM level flight needs reaches `rpm_full`; review R6) | 135.3 KTAS at 2830 RPM, above `engine.rpm_max` 2700 | 126 kt (`spd.max_sl`, with speed fairings) |
+| the fastest level flight at full throttle, 3000 ft, 2550 lb forward CG, flaps 30 / 20 / 10 (a probe, not in the test) | 70.5 / 90.1 / 110.7 KIAS | no published number |
 
 The stall agreement is partly by construction: F4 set the ratios of `fdm.clmax_flaps` from these three speeds (ق84). The
 rest came out of the geometry and the game values with no tuning.

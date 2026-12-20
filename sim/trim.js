@@ -45,6 +45,9 @@ const LD_GUESS = 10;           // the lift-to-drag ratio of the first guess for 
 const CL_GUESS = 0.5;          // the lift coefficient of the first guess for a free airspeed
 const A_GUESS = 4.5;           // per radian: the lift slope of the first guess for α
 const RPM_HI = 4000;           // the top of the first guess's RPM search (engine.js's steadyRpm searches the same range)
+const MIX_GRID = 20;           // steps of the mixture lever 0..1 in the search for the engine's best full-throttle RPM
+const MIX_REFINE = 30;         // golden-section steps around the best grid point (the lever to about 1e-6)
+const RPM_PROBE = 2400;        // the RPM at which the best lever is looked for (any running RPM: the lever does not depend on it)
 
 const num = (x, d) => (x !== null && x !== "" && x !== undefined && Number.isFinite(Number(x)) ? Number(x) : d);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
@@ -145,6 +148,27 @@ function trimFrom(P, fdm, t, opts, saved) {
     const r = power.rpm !== undefined ? Math.max(0, num(power.rpm, 0))
       : e.steadyRpm({ throttle: clamp(num(power.throttle, 0), 0, 1), mixture: clamp(num(power.mixture, 1), 0, 1), mags: power.mags || "BOTH", rho: A.rho, tas_ms: V });
     return { thrust_n: e.propThrust(r, V, A.rho), torque_nm: e.propTorque(r, V, A.rho), rpm: r };
+  }
+
+  // the most RPM the engine turns the propeller at at full throttle, at this air and TAS: engine.js steadyRpm with the
+  // mixture lever of the most brake power at full throttle (engine.js's mixture acts through the richness alone, so that
+  // lever depends on the air, not on the RPM or the speed: a grid over the lever, then a golden-section search)
+  let bestLever = null;
+  function fullRpm(V) {
+    const e = engine();
+    if (bestLever === null) {
+      const pw = (l) => e.perf({ rpm: RPM_PROBE, throttle: 1, mixture: l, mags: "BOTH", rho: A.rho, tas_ms: 0 }).power_hp;
+      let bl = 1, bp = -Infinity;
+      for (let i = 0; i <= MIX_GRID; i++) { const l = i / MIX_GRID, w = pw(l); if (w > bp) { bp = w; bl = l; } }
+      const g = (Math.sqrt(5) - 1) / 2;
+      let a = Math.max(0, bl - 1 / MIX_GRID), c = Math.min(1, bl + 1 / MIX_GRID);
+      let l1 = c - g * (c - a), l2 = a + g * (c - a), w1 = pw(l1), w2 = pw(l2);
+      for (let i = 0; i < MIX_REFINE; i++) {
+        if (w1 < w2) { a = l1; l1 = l2; w1 = w2; l2 = a + g * (c - a); w2 = pw(l2); } else { c = l2; l2 = l1; w2 = w1; l1 = c - g * (c - a); w1 = pw(l1); }
+      }
+      bestLever = bp >= Math.max(w1, w2) ? bl : w1 >= w2 ? l1 : l2;
+    }
+    return e.steadyRpm({ throttle: 1, mixture: bestLever, mags: "BOTH", rho: A.rho, tas_ms: V });
   }
 
   // the unknowns: [α, β, θ, ψ̇, elevator|trim, aileron, rudder, (rpm | V)]
@@ -248,11 +272,19 @@ function trimFrom(P, fdm, t, opts, saved) {
     }
   }
   if (ok && free === "power" && x[7] < 0) { ok = false; why = "negative RPM"; }
+  // a steady flight the engine cannot give: more RPM than full throttle (the best mixture lever) turns the propeller at this
+  // air and speed, or more than its limit engine.rpm_max (review R6)
+  const rpmFull = free === "power" ? fullRpm(cur.b.V) : null;
+  if (ok && free === "power") {
+    const lim = P.v("engine.rpm_max");
+    if (x[7] > rpmFull) { ok = false; why = `beyond the engine: ${x[7].toFixed(0)} RPM needed, full throttle gives ${rpmFull.toFixed(0)} here`; }
+    else if (x[7] > lim) { ok = false; why = `above engine.rpm_max: ${x[7].toFixed(0)} RPM needed, the limit is ${lim}`; }
+  }
 
   const vUp = -(b.R[2][0] * b.v[0] + b.R[2][1] * b.v[1] + b.R[2][2] * b.v[2]);
   const kcas = casFromTas(b.V, A) / KT;
   const out = {
-    ok, why: ok ? null : why, iterations: it, residual: res,
+    ok, why: ok ? null : why, iterations: it, residual: res, rpm_full: rpmFull,
     state: { pos_w: [X, Y, Z], q: b.q, v_b: b.v, w_b: b.w },
     ctl: b.ctl, eng: b.eng,
     kcas, kias: P.kiasFromKcas(kcas, flaps), ktas: b.V / KT, alt_ft: A.palt_ft, msl_ft: Y / FT,
