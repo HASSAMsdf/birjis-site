@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, isaTempC, indicatedAirspeed, turnRate, simAdvance, variantRows } from "../../site/v2/flight/modes.js";
+import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, isaTempC, indicatedAirspeed, turnRate, simAdvance, variantRows, failList, failIsOn, failToggle, failHints, simHints, simViewOf, FAIL_AR } from "../../site/v2/flight/modes.js";
 import { makeParams } from "../../sim/params.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -155,3 +155,136 @@ test("simAdvance: heading wraps, altitude follows the VS, the VSI reading lags w
   simAdvance(Z, -5, 2.5);
   assert.equal(Z.hdg, 10, "a negative dt does nothing");
 });
+
+// ---- step B6 (decision ق72): the five modes on the new data (173 controls, the avionics), both variants, on the real systems
+const { createSystems } = await import("../../sim/systems.js");
+const CC = await import("../../tools/flight/controls_check.mjs");
+const CTX = CC.loadCtx();
+const VARIANTS = ["2017-2022", "2023+"];
+const sysOf = (variant, start = "running") => {
+  const env = CTX.ENVS.cockpit, s = createSystems(CTX.P, { controls: CTX.C, variant, seed: 1, start, env, avionics: CTX.AV, world: CTX.W });
+  s.env = env;
+  for (let i = 0; i < 30; i++) s.step(1 / 60, env);
+  return s;
+};
+const run = (s, sec = 0.5) => { for (let i = 0; i < Math.round(sec * 60); i++) s.step(1 / 60, s.env); };
+const HSID = new Map(HOTSPOTS.map((h) => [h.id, h]));
+
+test("quiz on the new rows: every hotspot an element of the variant points at is in the pool, and each has an element to tap", () => {
+  for (const v of VARIANTS) {
+    const pool = new Set(quizPool(ROWS, HOTSPOTS, v)), rows = variantRows(ROWS, v), frames = frameSets(rows);
+    const want = [...new Set(rows.map((c) => c.hotspot).filter((h) => h && HSID.has(h) && (!Array.isArray(HSID.get(h).variants) || HSID.get(h).variants.includes(v))))];
+    assert.deepEqual([...pool].sort(), want.sort(), `${v}: the pool is exactly the hotspots of its rows`);
+    for (const h of pool) {
+      // the right answer: an element of this variant drawn on the panel (it has a hit button in the 3D cockpit, "at"), or the pad
+      const right = rows.filter((c) => quizOk(h, c.id, BY, frames));
+      assert.ok(right.some((c) => Array.isArray(c.at)), `${v} ${h}: an element on the panel answers it (${right.map((c) => c.id)})`);
+    }
+    // the rows added since the flat cockpit (B1, "added") that carry a hotspot are all asked about in some question
+    for (const c of rows.filter((c) => c.added && c.hotspot && HSID.has(c.hotspot))) assert.ok(pool.has(c.hotspot), `${v}: ${c.id} (${c.hotspot}) in the pool`);
+  }
+});
+
+test("checklist on the new rows: every NXi step of the subscriber file has elements in both variants, each drawn on the panel, and one that the systems act on", () => {
+  // only the hotspot ids are read from content/c172/cockpit-modes.json (its texts stay there, paid)
+  const T = JSON.parse(fs.readFileSync(ROOT + "content/c172/cockpit-modes.json", "utf8"));
+  const steps = stepsFor({ checklist: T.checklist.map((s) => ({ panels: s.panels, hotspots: s.hotspots })) }, "nxi");
+  assert.ok(steps.length >= 10, `${steps.length} NXi steps`);
+  for (const v of VARIANTS) {
+    const rows = variantRows(ROWS, v);
+    steps.forEach((st, i) => {
+      if (!st.hs) return;   // a step with no element (said in words only)
+      const els = rows.filter((c) => c.hotspot === st.hs);
+      assert.ok(els.length, `${v} step ${i + 1} (${st.hs}): elements to light`);
+      for (const c of els) assert.ok(Array.isArray(c.at), `${v} step ${i + 1}: ${c.id} drawn on the panel (lit and tapped in 3D)`);
+      // operating one of them changes its state: the tick (a tap on a display element ticks it as well)
+      const op = els.find((c) => c.type !== "display" && c.state_key);
+      if (!op) { assert.ok(els.every((c) => c.type === "display"), `${v} step ${i + 1}: only displays, ticked by a tap`); return; }
+      const s = sysOf(v), k = op.state_key, before = JSON.stringify(s.sw[k]);
+      const pos = op.positions, other = Array.isArray(pos) ? pos.find((p) => p !== s.sw[k] && !(op.momentary_to && p in op.momentary_to)) : null;
+      if (op.type === "momentary") { s.press(op.id); s.release(op.id); }
+      else if (other !== null && other !== undefined) s.set(op.id, other);
+      else if (pos && pos.encoder) s.turn(op.id, 1);
+      else if (pos && typeof pos.min === "number") s.set(op.id, Number(s.sw[k]) === pos.max ? pos.min : pos.max);
+      else if (pos && Array.isArray(pos.axes)) s.set(op.id, pos.axes.map(() => 0.5));
+      assert.notEqual(JSON.stringify(s.sw[k]), before, `${v} step ${i + 1}: operating ${op.id} changes ${k} (the step ticks)`);
+    });
+  }
+});
+
+test("failures mode on the real systems: the three switches, the vacuum only in 2017-2022, DISPLAY BACKUP is the reversionary mode", () => {
+  assert.deepEqual(failList("2017-2022"), ["alt_static", "vac", "backup"]);
+  assert.deepEqual(failList("2023+"), ["alt_static", "backup"]);
+  for (const f of ["alt_static", "vac", "backup"]) assert.ok(FAIL_AR[f], f);
+  for (const v of VARIANTS) {
+    const s = sysOf(v);
+    for (const f of failList(v)) assert.equal(failIsOn(s, f), false, `${v} ${f} off at the start`);
+    // alternate static: the ALT STATIC AIR control itself (the alt_static row), the instruments on the cabin source
+    assert.equal(failToggle(s, "alt_static"), true);
+    assert.equal(s.sw["air.alt_static"], "ON");
+    assert.equal(s.out.alt_static, true, `${v}: out.alt_static`);
+    assert.equal(failToggle(s, "alt_static"), false);
+    assert.equal(s.out.alt_static, false);
+    // DISPLAY BACKUP: the display_backup row; both screens go to the reversionary PFD with the engine strip
+    assert.equal(failToggle(s, "backup"), true);
+    run(s, 0.2);
+    assert.equal(s.sw["disp.backup"], "ON");
+    assert.equal(s.out.disp.reversion, true, `${v}: reversion`);
+    assert.equal(s.out.av.pfd.shows, "pfd_eis", `${v}: the PFD shows the engine strip`);
+    assert.equal(s.out.av.mfd.shows, "pfd_eis", `${v}: the MFD shows the reversionary PFD`);
+    assert.equal(failToggle(s, "backup"), false);
+    run(s, 0.2);
+    assert.equal(s.out.disp.reversion, false);
+    assert.equal(s.out.av.pfd.shows, "pfd");
+  }
+  // the vacuum (2017-2022): the pump's suction goes, LOW VACUUM comes, and the standby attitude indicator would lose its gyro
+  const s = sysOf("2017-2022");
+  run(s, 1);
+  const vac0 = s.out.vac_inhg;
+  assert.ok(vac0 > 3, `running: ${vac0} in.hg`);
+  assert.equal(failToggle(s, "vac"), true);
+  run(s, 2);
+  assert.ok(s.out.vac_inhg < vac0 / 2, `failed: ${s.out.vac_inhg} in.hg`);
+  assert.ok(s.out.annun.includes("LOW VACUUM"), JSON.stringify(s.out.annun));
+  assert.equal(failToggle(s, "vac"), false);
+});
+
+test("failures hints: the vacuum with the engine stopped, DISPLAY BACKUP without power; none while the effect can show", () => {
+  const cold = sysOf("2017-2022", "cold"), warm = sysOf("2017-2022");
+  failToggle(cold, "vac"); failToggle(warm, "vac");
+  assert.equal(failHints(cold, "2017-2022").length, 1, "engine stopped: the vacuum is zero anyway");
+  assert.deepEqual(failHints(warm, "2017-2022"), []);
+  assert.deepEqual(failHints(cold, "2023+"), [], "2023+: no vacuum failure offered, so no hint about it");
+  const c2 = sysOf("2023+", "cold"), w2 = sysOf("2023+");
+  failToggle(c2, "backup"); failToggle(w2, "backup"); run(c2, 0.2); run(w2, 0.2);
+  assert.equal(c2.out.pwr.pfd, false);
+  assert.equal(failHints(c2, "2023+").length, 1, "no power: the button shows nothing yet");
+  assert.deepEqual(failHints(w2, "2023+"), []);
+});
+
+test("simulation: the view the displays get follows the sliders; the hint names the display without power", () => {
+  const S = { ias: 110, alt: 4500, pitch: 3, roll: -20, hdg: 270, vs: 500, rpm: 2400, vsShown: 300, rate: -2 };
+  for (const v of VARIANTS) {
+    const s = sysOf(v), V = simViewOf(S, s.out, CTX.P, "sim");
+    assert.ok(Math.abs(V.air.ias_kt - 110) < 1e-6, `${v}: IAS ${V.air.ias_kt}`);
+    assert.equal(V.air.alt_ft, 4500); assert.equal(V.air.pitch_deg, 3); assert.equal(V.air.roll_deg, -20); assert.equal(V.air.hdg_deg, 270);
+    assert.equal(V.air.vs_fpm, 300, "the VSI shows the lagged value"); assert.equal(V.vs_true_fpm, 500); assert.equal(V.rpm, 2400);
+    assert.ok(V.air.tas_kt > 110, "TAS above IAS up high");
+    assert.deepEqual(V.sb, { ias_kt: V.air.ias_kt, alt_ft: 4500, pitch_deg: 3, roll_deg: -20 }, "the standby instruments show the same");
+    // ALT STATIC AIR on: the published table of the alternate source moves both airspeeds the same way
+    s.set("alt_static", "ON");
+    const A = simViewOf(S, s.out, CTX.P, "sim");
+    assert.ok(A.altStaticApplied && Math.abs(A.air.ias_kt - 110) > 0.1 && A.sb.ias_kt === A.air.ias_kt, `${v}: alternate static ${A.air.ias_kt}`);
+    assert.deepEqual(simHints(s, v), [], `${v}: powered, no hint`);
+    // one screen dark is no loss: the other shows the reversionary PFD with the engine strip (the rpm)
+    s.set("avn_bus2", "OFF"); run(s, 0.2);
+    assert.equal(s.out.pwr.mfd, false, `${v}: AVN BUS 2 off, MFD off`);
+    assert.equal(s.out.disp.reversion, true, `${v}: the PFD reverts`);
+    assert.equal(s.out.av.pfd.shows, "pfd_eis");
+    assert.deepEqual(simHints(s, v), [], "the PFD shows it all");
+    const cold = sysOf(v, "cold");
+    assert.equal(simHints(cold, v).length, 1, "both screens dark");
+    assert.equal(/الاحتياطية/.test(simHints(cold, v)[0]), v === "2017-2022", "the mechanical standby dials named only where they exist");
+  }
+});
+

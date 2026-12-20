@@ -142,7 +142,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
     pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
     pg._ck = 0;
-    await pg.route('**/api/cockpit/1', (r) => { pg._ck++; return r.fulfill({ status: o.paid ? 200 : 401, contentType: 'application/json', body: JSON.stringify(o.paid ? { modes: MODES_STUB, facts: {} } : { error: 'signin', section: 1 }) }); });
+    await pg.route('**/api/cockpit/1', (r) => { pg._ck++; return r.fulfill({ status: o.paid ? 200 : 401, contentType: 'application/json', body: JSON.stringify(o.paid ? { modes: o.modes || MODES_STUB, facts: {} } : { error: 'signin', section: 1 }) }); });
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.paid ? PAID_ME : VISITOR) }));
     await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
     if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
@@ -999,6 +999,187 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     }
     ok(!pp._errs.length, `subscriber modes: no console or page error ${pp._errs.slice(0, 3).join(' | ')}`);
     await pp.context().close();
+  }
+
+  // ---- the five modes on the new data (step B6, decision ق72), both variants, a subscriber. The checklist stub carries the real
+  // steps' hotspot ids, read here from content/c172/cockpit-modes.json (ids and panels only: its texts stay placeholders)
+  {
+    const o = DESK, MD = await import(pathToFileURL(path.join(ROOT, 'site/v2/flight/modes.js')).href);
+    const HSL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit.json'), 'utf8')).hotspots;
+    const PAIDT = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit-modes.json'), 'utf8'));
+    const realSteps = PAIDT.checklist.map((x, i) => ({ panels: x.panels, hotspots: x.hotspots, phase_ar: 'مرحلة تجريبية', step_ar: `خطوة تجريبية ${i + 1}`, step_en: `Placeholder step ${i + 1}` }));
+    const nxi = MD.stepsFor({ checklist: realSteps }, 'nxi');
+    const pm = await open({ ...o, paid: true, modes: { ...MODES_STUB, checklist: realSteps } });
+    await pm.click('[data-enter]'); await pm.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+    await pm.waitForFunction('window.__flight.state().mode.texts === "ready"', null, { timeout: 10000 });
+    const tab = async (m) => { await pm.click(`.fl-mtabs [data-m="${m}"]`); await pm.waitForTimeout(120); };
+    const M = () => pm.evaluate(() => window.__flight.state().mode);
+    const hashOf = (n) => pm.evaluate((n) => { const c = window.__flight.displays[n], d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i += 3) h = (Math.imul(h, 31) + d[i]) >>> 0; return h; }, n);
+    const textOf = (sel) => pm.evaluate((sel) => (document.querySelector(sel) || {}).textContent || '', sel);
+    for (const v of ['2023+', '2017-2022']) {
+      await tab('explore'); await closeAll(pm);
+      if ((await st(pm)).variant !== v) { await pm.evaluate((v) => window.__flight.variant(v), v); await pm.waitForFunction((v) => window.__flight.state().variant === v && window.__flight.ready, v, { timeout: 60000 }); }
+      const rows = ROWS.filter((c) => !c.variant || c.variant === v), frames = MD.frameSets(rows), RB = new Map(rows.map((c) => [c.id, c]));
+      await running(pm);
+
+      // quiz: every hotspot of the pool has a right answer with a hit button at some view
+      const reach = new Set();
+      for (const w of await views(pm)) { await view(pm, w); for (const i of await pm.evaluate(() => window.__flight.hits().flatMap((h) => h.ids))) reach.add(i); }
+      const pool = MD.quizPool(ROWS, HSL, v), noTap = pool.filter((h) => !rows.some((c) => MD.quizOk(h, c.id, RB, frames) && reach.has(c.id)));
+      ok(pool.length >= 50 && !noTap.length, `${v} quiz: each of the ${pool.length} hotspots of the pool has a right answer with a hit button in the 3D cockpit ${noTap.join(' ')}`);
+      // a sheet left open in explore (here the breakers' tiles) closes when the quiz starts: answers come from the cockpit only
+      let tiles = 0;
+      for (const w of (await views(pm)).filter((w) => w.preset === 'switches')) {
+        await view(pm, w);
+        const g = (await pm.evaluate(() => window.__flight.hits())).find((h) => h.kind !== 'one' && h.ids.filter((id) => /^cb_/.test(id)).length >= 4);
+        if (!g) continue;
+        await tap(pm, o, { x: g.left + g.width / 2, y: g.top + g.height / 2 }); await pm.waitForTimeout(150);
+        tiles = await pm.locator('.fl-sheet .fl-tile').count();
+        break;
+      }
+      await tab('quiz');
+      const s0 = await st(pm);
+      ok(tiles >= 4 && !s0.sheet && !s0.card, `${v} quiz: the breakers' tiles open in explore (${tiles}) close when the quiz starts (sheet ${JSON.stringify(s0.sheet)})`);
+      // ten answers by real taps: the element's own hit button, or a group button and the quiz's chooser (it replaces the tiles)
+      const q0 = (await M()).quiz, paths = [], wrong = [];
+      for (let i = 0; i < q0.ids.length; i++) {
+        const need = q0.ids[i], els = rows.filter((c) => MD.quizOk(need, c.id, RB, frames) && Array.isArray(c.at));
+        let done = false;
+        for (const el of els.sort((a, b) => (a.hotspot === need ? 0 : 1) - (b.hotspot === need ? 0 : 1))) {
+          const t = await findTarget(pm, el);
+          if (!t) continue;
+          await tap(pm, o, t);
+          let how = t.kind;
+          if (t.kind !== 'one') {
+            const picks = await pm.locator('.fl-sheet .fl-pick').count(), tl = await pm.locator('.fl-sheet .fl-tile').count();
+            const loc = pm.locator(`.fl-sheet .fl-sec[data-id="${el.id}"] .fl-pick`);
+            if (!picks || tl || !(await loc.count())) { wrong.push(`${need}: ${el.id} group ${t.kind} gave ${picks} picks, ${tl} tiles`); await closeAll(pm); continue; }
+            await loc.first().scrollIntoViewIfNeeded(); await loc.first().click(); how = `${t.kind}+chooser(${picks})`;
+          }
+          await pm.waitForFunction((n) => { const q = window.__flight.state().mode.quiz; return q && q.i >= n; }, i + 1, { timeout: 3000 }).catch(() => {});
+          paths.push(`${need}:${el.id}:${how}`);
+          done = true;
+          break;
+        }
+        if (!done) wrong.push(`${need}: no element reached`);
+        // the next question comes after the feedback (0.7 s right, 1.8 s wrong)
+        await pm.waitForFunction((n) => { const q = window.__flight.state().mode.quiz; const fb = document.querySelector('.fl-modebox [data-qz-fb]'); return q && q.i === n && (n >= q.ids.length || (fb && !fb.textContent)); }, i + 1, { timeout: 4000 }).catch(() => {});
+      }
+      // the score shows after the last answer's feedback
+      await pm.waitForFunction(() => /النتيجة/.test((document.querySelector('.fl-modebox h3') || {}).textContent || ''), null, { timeout: 4000 }).catch(() => {});
+      const q1 = (await M()).quiz, badge = await pm.evaluate(() => { try { return JSON.parse(localStorage.getItem('birjis-v2-progress') || 'null')?.badges || []; } catch { return []; } });
+      ok(q1 && q1.score === q0.ids.length && !wrong.length && /النتيجة/.test(await textOf('.fl-modebox h3')) && badge.includes('cockpit_master'),
+        `${v} quiz: ten answers by real taps, all right (${q1 && q1.score}/${q0.ids.length}), the badge saved; paths ${paths.join(', ')} ${wrong.join('; ')}`);
+      // a group button in the quiz always gives the chooser (one button per element), never tiles; a pick answers
+      {
+        await pm.click('.fl-modebox [data-qz-again]'); await pm.waitForTimeout(100);
+        let r = null;
+        for (const w of (await views(pm)).filter((w) => w.preset === 'switches')) {
+          await view(pm, w);
+          const g = (await pm.evaluate(() => window.__flight.hits())).find((h) => h.kind !== 'one' && h.ids.length >= 4);
+          if (!g) continue;
+          await tap(pm, o, { x: g.left + g.width / 2, y: g.top + g.height / 2 }); await pm.waitForTimeout(150);
+          r = { ids: g.ids.length, picks: await pm.locator('.fl-sheet .fl-pick').count(), tiles: await pm.locator('.fl-sheet .fl-tile').count() };
+          await pm.locator('.fl-sheet .fl-pick').first().click(); await pm.waitForTimeout(120);
+          r.i = (await M()).quiz.i; r.sheet = (await st(pm)).sheet;
+          break;
+        }
+        ok(r && r.picks === r.ids && !r.tiles && r.i === 1 && !r.sheet, `${v} quiz: a group button of ${r && r.ids} elements opens the chooser (${r && r.picks} picks, ${r && r.tiles} tiles), a pick answers and closes it ${JSON.stringify(r)}`);
+      }
+
+      // checklist: the real steps; each step's elements are in the 3D cockpit and lit, and operating one ticks the step. After a
+      // variant switch the list starts again (a tick made on the other panel is not one on this panel, ق72)
+      await tab('check');
+      { const c = (await M()).check; if (c.i !== 0 || c.done.length) ok(false, `${v} checklist: starts at step 1 with nothing done (${c.i + 1}, ${JSON.stringify(c.done)})`); }
+      const bad = [];
+      let ticked = 0;
+      for (let i = 0; i < nxi.length; i++) {
+        const c0 = (await M()).check, hs = nxi[i].hs, want = hs ? rows.filter((c) => c.hotspot === hs).map((c) => c.id) : [];
+        if (c0.i !== i) { bad.push(`step ${i + 1}: at ${c0.i + 1}`); break; }
+        // in the 3D cockpit: a part of its own, or for a display drawn on a screen (the engine strip of the MFD) its frame there
+        const lit = (await st(pm)).highlights.step, parts = (await pm.evaluate((ids) => ids.filter((id) => !(window.__flight.cockpit.parts(id) || []).length), c0.ids)).filter((id) => RB.get(id).type !== 'display');
+        if (!same([...c0.ids].sort(), [...want].sort()) || !same([...lit].sort(), [...want].sort()) || parts.length) bad.push(`step ${i + 1} ${hs}: ids ${JSON.stringify(c0.ids)} lit ${JSON.stringify(lit)} no 3D ${parts}`);
+        if (hs) {
+          const op = c0.ids.map((id) => RB.get(id)).find((c) => c.type !== 'display' && c.state_key);
+          if (op) await pm.evaluate((c) => {
+            const F = window.__flight, sw = F.sys.sw, p = c.positions, cur = sw[c.state_key];
+            if (c.type === 'momentary') return F.press(c.id);
+            if (Array.isArray(p)) return F.set(c.id, p.find((x) => x !== cur && !(c.momentary_to && x in c.momentary_to)));
+            if (p && p.encoder) return F.turn(c.id, 1);
+            if (p && typeof p.min === 'number') return F.set(c.id, Number(cur) === p.max ? p.min : p.max);
+          }, op);
+          else { const t = await findTarget(pm, RB.get(c0.ids[0])); if (t) { await tap(pm, o, t); if (t.kind !== 'one') await throughChooser(pm, RB.get(c0.ids[0])); } await closeAll(pm); }
+          await pm.waitForTimeout(120);
+          const c1 = (await M()).check, okLit = (await st(pm)).highlights.ok;
+          if (!c1.done.includes(i) || !same([...okLit].sort(), [...want].sort())) bad.push(`step ${i + 1} ${hs}: operating ${op ? op.id : `a tap on ${c0.ids[0]}`} did not tick it (${JSON.stringify(c1.done)}, ok lit ${JSON.stringify(okLit)})`);
+          else ticked++;
+        }
+        await pm.click('.fl-modebox [data-ck-next]'); await pm.waitForTimeout(80);
+      }
+      ok(!bad.length && ticked === nxi.filter((x) => x.hs).length, `${v} checklist: the ${nxi.length} steps of the real list; each one's elements exist in the 3D cockpit and light up, and operating one ticks it (${ticked} ticked) ${bad.join('; ')}`);
+
+      // simple simulation: the sliders drive the view handed to the displays, and the PFD, the MFD and the standby are redrawn
+      await closeAll(pm); await running(pm); await tab('sim');
+      const sbName = v === '2023+' ? 'gi275' : 'standby';
+      const h0 = { pfd: await hashOf('pfd'), mfd: await hashOf('mfd'), sb: await hashOf(sbName) };
+      // other values on each variant: the sliders keep their place across a variant switch, and a slider set to where it is draws nothing new
+      const SL = v === '2023+' ? { vs: 0, ias: 123, alt: 5550, pitch: 7, roll: -18, rpm: 2410 } : { vs: 0, ias: 104, alt: 4250, pitch: -4, roll: 15, rpm: 2350 };
+      await pm.evaluate((SL) => { for (const [k, x] of Object.entries(SL)) { const r = document.querySelector(`.fl-modebox input[data-k="${k}"]`); r.value = String(x); r.dispatchEvent(new Event('input', { bubbles: true })); } }, SL);
+      await pm.waitForTimeout(600);
+      const vw = await pm.evaluate(() => { const x = window.__flight.view(); return { air: x.air, sb: x.sb, rpm: x.eng && x.eng.rpm, src: window.__flight.state().mode.simView.source }; });
+      const h1 = { pfd: await hashOf('pfd'), mfd: await hashOf('mfd'), sb: await hashOf(sbName) };
+      const near = (a, b, e = 0.5) => Math.abs(a - b) <= e;
+      ok(vw.src === 'sim' && near(vw.air.ias_kt, SL.ias) && near(vw.air.alt_ft, SL.alt, 50) && vw.air.pitch_deg === SL.pitch && vw.air.roll_deg === SL.roll && vw.rpm === SL.rpm && near(vw.sb.ias_kt, SL.ias) && near(vw.sb.alt_ft, SL.alt, 50) && vw.sb.roll_deg === SL.roll
+        && h1.pfd !== h0.pfd && h1.mfd !== h0.mfd && h1.sb !== h0.sb && !(await textOf('.fl-modebox [data-sim-hint]')),
+        `${v} simulation: the sliders reach the view of the displays (IAS ${vw.air.ias_kt}, ALT ${vw.air.alt_ft}, pitch ${vw.air.pitch_deg}, roll ${vw.air.roll_deg}, rpm ${vw.rpm}; standby ${JSON.stringify(vw.sb)}), PFD ${h0.pfd !== h1.pfd}, MFD ${h0.mfd !== h1.mfd}, ${sbName} ${h0.sb !== h1.sb} redrawn, no hint while powered`);
+      {
+        await coldState(pm); await pm.waitForTimeout(400);
+        const cold = await pm.evaluate(() => window.__flight.sys.out.pwr.pfd || window.__flight.sys.out.pwr.mfd);
+        const ht = await textOf('.fl-modebox [data-sim-hint]');
+        ok(!cold && /الشاشتان/.test(ht) && /الاحتياطية/.test(ht) === (v === '2017-2022'), `${v} simulation: both screens dark, the hint says so («${ht}»)`);
+        await running(pm);
+      }
+
+      // failures: DISPLAY BACKUP is the real reversion, the vacuum only in 2017-2022, the alternate static moves the airspeed; hints
+      await tab('fail');
+      const fs0 = await pm.evaluate(() => [...document.querySelectorAll('.fl-modebox [data-f]')].map((b) => b.dataset.f));
+      const mfd0 = await hashOf('mfd');
+      await pm.click('.fl-modebox [data-f="backup"]'); await pm.waitForTimeout(400);
+      const bk = await pm.evaluate(() => { const F = window.__flight, x = F.view(); return { rev: F.sys.out.disp.reversion, pfd: F.sys.out.av.pfd.shows, mfd: F.sys.out.av.mfd.shows, viewRev: !!x.reversion, sw: F.sys.sw['disp.backup'] }; });
+      const mfd1 = await hashOf('mfd');
+      ok(same(fs0, MD.failList(v)) && bk.rev && bk.pfd === 'pfd_eis' && bk.mfd === 'pfd_eis' && bk.viewRev && bk.sw === 'ON' && mfd1 !== mfd0,
+        `${v} failures: the buttons ${JSON.stringify(fs0)}; DISPLAY BACKUP -> reversion, both screens the PFD with the engine strip ${JSON.stringify(bk)}, the MFD redrawn ${mfd0 !== mfd1}`);
+      await pm.click('.fl-modebox [data-f="backup"]'); await pm.waitForTimeout(150);
+      {
+        const ias = await pm.evaluate(() => window.__flight.state().mode.simView.air.ias_kt);
+        await pm.click('.fl-modebox [data-f="alt_static"]'); await pm.waitForTimeout(150);
+        const a = await pm.evaluate(() => ({ sw: window.__flight.sys.sw['air.alt_static'], sv: window.__flight.state().mode.simView, shown: window.__flight.view().air.ias_kt }));
+        ok(a.sw === 'ON' && a.sv.altStaticApplied && Math.abs(a.sv.air.ias_kt - ias) > 0.1 && Math.abs(a.shown - a.sv.air.ias_kt) < 1e-9, `${v} failures: ALT STATIC AIR on, the airspeed shown moves with the alternate source (${ias} -> ${a.sv.air.ias_kt.toFixed(2)} kt)`);
+        await pm.click('.fl-modebox [data-f="alt_static"]'); await pm.waitForTimeout(100);
+      }
+      // the hints: DISPLAY BACKUP without power; the vacuum with the engine stopped (2017-2022), and its effect with it running
+      {
+        await coldState(pm);
+        await pm.click('.fl-modebox [data-f="backup"]'); await pm.waitForTimeout(300);
+        const h1 = await textOf('.fl-modebox [data-fail-hint]');
+        await pm.click('.fl-modebox [data-f="backup"]'); await pm.waitForTimeout(100);
+        let vac = 'no vacuum button';
+        if (v === '2017-2022') {
+          await pm.click('.fl-modebox [data-f="vac"]'); await pm.waitForTimeout(300);
+          const hStop = await textOf('.fl-modebox [data-fail-hint]');
+          await pm.click('.fl-modebox [data-f="vac"]'); await pm.waitForTimeout(100);   // off, then on again with the engine running
+          await running(pm); await pm.click('.fl-modebox [data-f="vac"]'); await pm.waitForTimeout(2500);
+          const r = await pm.evaluate(() => ({ vac: window.__flight.sys.out.vac_inhg, flag: !!window.__flight.view().sb.aiFlag, annun: window.__flight.sys.out.annun.includes('LOW VACUUM') }));
+          const hRun = await textOf('.fl-modebox [data-fail-hint]');
+          vac = /المحرك متوقف/.test(hStop) && !hRun && r.flag && r.annun ? '' : `vacuum: stopped «${hStop}», running «${hRun}» ${JSON.stringify(r)}`;
+          await pm.click('.fl-modebox [data-f="vac"]'); await pm.waitForTimeout(100);
+        } else vac = (await pm.locator('.fl-modebox [data-f="vac"]').count()) ? 'a vacuum button on 2023+' : '';
+        ok(/BAT/.test(h1) && !vac, `${v} failures: the hints (DISPLAY BACKUP without power «${h1}»)${vac ? ' ' + vac : ', the vacuum failure stops the standby gyro'}`);
+        await running(pm);
+      }
+    }
+    ok(!pm._errs.length, `modes on the new data: no console or page error ${pm._errs.slice(0, 3).join(' | ')}`);
+    await pm.context().close();
   }
 
   // ---- motion on (390x844 and 1280x800, no reduced motion): the sheet slides up for 0.24 s. A toast already showing when a sheet
