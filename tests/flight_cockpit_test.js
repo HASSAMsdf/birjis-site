@@ -1,11 +1,16 @@
 // The live cockpit /c172/flight/ in Chromium (SwiftShader), with real clicks and taps (site/v2/flight/main.js, docs/flight-contract.md).
-// At 390x844 (phone, touch), 844x390 (phone on its side, touch) and 1280x800 (desktop, mouse):
+// At 360x800 and 390x844 (phones, touch), 844x390 (phone on its side, touch) and 1280x800 (desktop, mouse):
 //   - the start screen and its cards; entering the cockpit
 //   - EVERY operable element of data/cockpit-controls.json valid for the variant is activated through its hit button (a tap, or a
 //     group target that opens the bottom sheet) and then through the sheet where it is a knob or a lever; sys.sw[state_key] must
 //     change: keys count up, toggles flip, rotaries step, knobs and levers move, the yoke and the pedals move and spring back
-//   - an element whose every other position springs back (the two halves of the manual trim switch: NOSE DN / NOSE UP -> OFF) is
-//     held there (its own hit button, else its sheet's button) and must spring back when let go
+//   - an element whose every other position springs back (the two halves of the manual trim switch: NOSE DN / NOSE UP -> OFF):
+//     a tap opens its group's sheet (decision ق52), where its button is held and must spring back when let go
+//   - a sheet's tiles (decision ق53: one big button per key or two-way switch, the breakers by bus) act like the element itself; an
+//     ad hoc cluster ("near") opens the controls of at most NEAR_CAP elements, nearest the finger first, so a tap at an element's
+//     centre and one on its control reach it (two taps); its zoom button frames them
+//   - the manual electric trim held from the combined control (both halves at once, the trim wheel moves); every knob push from
+//     its sheet's push button (sys.sw[key + ".push"] counts it); the map joystick's range, PAN and its pad (the map pointer moves)
 //   - spring positions (START, TEST, RESET) by a long press on the hit button; a knob turned by a vertical drag; a head look by a
 //     drag on empty space
 //   - every hit button and every control of every sheet opened is at least 44x44 CSS px
@@ -40,7 +45,9 @@ const MODES_STUB = {
   sim_intro_ar: 'نص تجريبي للمحاكاة', sim_realign_ar: 'نص تجريبي', fail_intro_ar: 'نص تجريبي للأعطال',
   failures: { alt_static: { effect_ar: 'أثر تجريبي' }, vac: { effect_ar: 'أثر تجريبي' }, backup: { effect_ar: 'أثر تجريبي' } }, facts_used: [],
 };
-const SIZES = [{ w: 390, h: 844, touch: true }, { w: 844, h: 390, touch: true }, { w: 1280, h: 800, touch: false }];
+const SIZES = [{ w: 360, h: 800, touch: true }, { w: 390, h: 844, touch: true }, { w: 844, h: 390, touch: true }, { w: 1280, h: 800, touch: false }];
+const DESK = SIZES.find((o) => !o.touch);
+const NEAR_CAP = 8;   // site/v2/flight/main.js: an ad hoc cluster's sheet lists at most this many elements (plus the keys on a wheel it holds)
 const operable = (c) => c.type !== 'display';
 const kindOf = (c) => {   // the rule of ui.js sheetKind
   const p = c.positions;
@@ -101,32 +108,41 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // the views where element c is looked for: its camera's own (every part), then the views derived from it ("yoke" of "eye")
   const viewsOf = async (pg, c) => { const vs = await views(pg); return [...vs.filter((v) => v.preset === c.camera), ...vs.filter((v) => v.of && v.of === c.camera)]; };
   // a point of the hit button of `id` that no other button covers: [{ x, y, kind, ids }] (one per button, the clickable ones)
+  // The element's own projected centre comes first when a button that holds it is there (a user taps on the element; an ad hoc
+  // cluster's sheet then lists it first), else a point of the button.
   const targets = (pg, id) => pg.evaluate((id) => {
     window.__flight.hits();   // lays the buttons out for the current camera
-    const out = [];
+    const out = [], L = document.querySelector('.fl-hitlayer').getBoundingClientRect();
+    const own = window.__flight.rects().filter((r) => r.id === id && r.visible).map((r) => ({ x: Math.round(L.left + r.x + r.w / 2), y: Math.round(L.top + r.y + r.h / 2) }));
     for (const el of document.querySelectorAll('.fl-hit')) {
       if (!el.dataset.ids.split(' ').includes(id)) continue;
       const r = el.getBoundingClientRect();
       const fr = [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9];
-      let pt = null;
-      for (const fy of fr) { for (const fx of fr) { const x = r.left + r.width * fx, y = r.top + r.height * fy; if (x < 1 || y < 1 || x > innerWidth - 1 || y > innerHeight - 1) continue; if (document.elementFromPoint(x, y) === el) { pt = { x, y }; break; } } if (pt) break; }
-      if (pt) out.push({ ...pt, kind: el.dataset.kind, ids: el.dataset.ids.split(' '), w: r.width, h: r.height });
+      let pt = own.find((p) => p.x >= 1 && p.y >= 1 && p.x <= innerWidth - 1 && p.y <= innerHeight - 1 && document.elementFromPoint(p.x, p.y) === el) || null;
+      const atOwn = !!pt;
+      if (!pt) for (const fy of fr) { for (const fx of fr) { const x = Math.round(r.left + r.width * fx), y = Math.round(r.top + r.height * fy); if (x < 1 || y < 1 || x > innerWidth - 1 || y > innerHeight - 1) continue; if (document.elementFromPoint(x, y) === el) { pt = { x, y }; break; } } if (pt) break; }
+      if (pt) out.push({ ...pt, own: atOwn, kind: el.dataset.kind, group: el.dataset.group || '', ids: el.dataset.ids.split(' '), w: r.width, h: r.height });
     }
     return out;
   }, id);
-  // a hit button of c at one of its views, as a user finds it (no __flight.focus): { x, y, kind, ids, view } or null.
-  // one: only a one-element button; prefer: a one-element button if any view has it, else any
+  // a hit button of c at one of its views, as a user finds it (no __flight.focus): { x, y, own, kind, ids, view } or null: its own
+  // button at the first view that has one, else a group button tapped at the element's own centre (own), else any group button.
+  // one: only a one-element button; prefer: look at every view for a one-element button first
   async function findTarget(pg, c, opt = {}) {
-    let any = null;
+    let own = null, any = null;
     for (const v of await viewsOf(pg, c)) {
       await view(pg, v);
       const t = await targets(pg, c.id);
       const one = t.find((x) => x.kind === 'one');
       if (one) return { ...one, view: v };
-      if (t.length && !any && !opt.one) { any = { ...t[0], view: v }; if (!opt.prefer) return any; }
+      if (opt.one || !t.length) continue;
+      const at = t.find((x) => x.own);
+      if (at && !own) { own = { ...at, view: v }; if (!opt.prefer) break; }
+      if (!any) any = { ...t[0], view: v };
     }
-    if (any) await view(pg, any.view);
-    return any;
+    const best = own || any;
+    if (best) await view(pg, best.view);
+    return best;
   }
   // after a tap on a group target: a big ad hoc group opens a chooser first (one choice per element, a designated group as one
   // choice); pick the one that holds c, like a user. Returns true when there was a chooser.
@@ -168,18 +184,46 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     const rel = await sw(pg, key);
     return held === spring && rel === back ? '' : `held ${spring}: ${key} ${held} while held, ${rel} when let go (want ${spring} then ${back})`;
   }
+  // the keys mounted on a wheel (layout.js mountOf): a sheet that holds the wheel holds them too, beyond an ad hoc cluster's cap
+  const mountedOf = (pg) => pg.evaluate((rows) => rows.filter((c) => { try { const L = window.__flight.cockpit.layout; return L.inVariant(c) && !!L.mountOf(c); } catch { return false; } }).map((c) => c.id), ROWS);
+  // an ad hoc cluster's sheet: at most NEAR_CAP elements besides a wheel's keys; "" or what is wrong
+  async function nearCapped(pg) {
+    const s = await st(pg), m = new Set(await mountedOf(pg)), n = (s.sheet || []).filter((id) => !m.has(id)).length;
+    return n <= NEAR_CAP ? '' : `an ad hoc cluster's sheet lists ${n} elements (cap ${NEAR_CAP}): ${JSON.stringify(s.sheet)}`;
+  }
+  const zoomedTo = [];   // elements reached through a sheet's zoom (their centre covered at every view of their camera)
+  // the tile of c in the open sheet (decision ق53), or null
+  const tileOf = async (pg, c) => { const l = pg.locator(`.fl-sheet .fl-tile[data-id="${c.id}"]`); return (await l.count()) ? l.first() : null; };
   // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or ""
   async function activate(pg, o, c, smalls) {
     await closeAll(pg);
     const key = c.state_key, kind = kindOf(c);
-    const t = await findTarget(pg, c);
+    let t = await findTarget(pg, c);
     if (!t) return 'no hit button at the views of its camera';
-    if (springOnly(c) && t.kind === 'one') return holdSpring(pg, c, t);
     const before = await sw(pg, key);
     await tap(pg, o, t);
     if (t.kind !== 'one') await throughChooser(pg, c);
-    const s = await st(pg);
-    let sheetOpen = !!(s.sheet && s.sheet.includes(c.id)) && (await pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"]`).count()) > 0;
+    let s = await st(pg);
+    if (t.group === 'near') { const cap = await nearCapped(pg); if (cap) return cap; }
+    if (t.kind !== 'one' && !(s.sheet || []).includes(c.id) && (await pg.locator('.fl-sheet [data-zoom]').count())) {
+      // its centre is covered here, so it is not among the nearest: the sheet's zoom, then a tap on it where it has room (ق53)
+      await pg.click('.fl-sheet [data-zoom]');
+      await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(100);
+      const t2 = (await targets(pg, c.id)).sort((a, b) => (b.kind === 'one') - (a.kind === 'one') || b.own - a.own)[0];
+      if (!t2) return `not in the sheet of ${JSON.stringify(t.ids)}, and no button after its zoom`;
+      t = t2; zoomedTo.push(c.id);
+      await tap(pg, o, t);
+      if (t.kind !== 'one') await throughChooser(pg, c);
+      s = await st(pg);
+    }
+    const tile = await tileOf(pg, c);
+    let sheetOpen = !!(s.sheet && s.sheet.includes(c.id)) && ((await pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"]`).count()) > 0 || !!tile);
+    // a MET half: a tap opens its group's sheet with the combined control first; the half itself is held there
+    if (springOnly(c)) {
+      if (!sheetOpen) return `a tap on a spring-only element did not open a sheet with it (${t.kind}, ${JSON.stringify(s.sheet)})`;
+      if (!(await pg.locator('.fl-sheet .fl-met').count())) return 'its sheet has no combined MET control';
+      return holdSpring(pg, c);
+    }
     if (t.kind === 'one') {
       if (kind === 'positions' || kind === 'press') {
         const after = await sw(pg, key);
@@ -191,6 +235,13 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     } else if (!sheetOpen) return `group target ${JSON.stringify(t.ids)} did not open a sheet with it (${JSON.stringify(s.sheet)})`;
     // in the sheet
     smalls.push(...(await smallInSheet(pg)).map((x) => `${c.id}: ${x.c} ${x.w}x${x.h}`));
+    if (tile) {   // a tile: a tap presses the key, or flips the switch to its other position
+      await tile.scrollIntoViewIfNeeded(); await tile.click(); await pg.waitForTimeout(60);
+      const after = await sw(pg, key);
+      if (c.value !== undefined) return after === c.value ? '' : `tile: ${key} ${before} -> ${after}, want ${c.value}`;
+      if (kind === 'press') return after === before + 1 ? '' : `tile: key count ${before} -> ${after}`;
+      return after !== before && c.positions.includes(after) ? '' : `tile: ${key} ${before} -> ${after}`;
+    }
     if (kind === 'positions') {
       const idx = await pg.evaluate((id) => [...document.querySelectorAll(`.fl-sheet .fl-sec[data-id="${id}"] .fl-pos .fl-big`)].findIndex((b) => b.getAttribute('aria-pressed') === 'false' && !b.querySelector('small')), c.id);
       if (idx < 0) return springOnly(c) ? holdSpring(pg, c) : 'sheet: no other position button';
@@ -248,7 +299,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     await pg.click('[data-enter]');
     await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
     await pg.waitForTimeout(300);
-    const s0 = await st(pg);
+    const s0 = await st(pg), cold = await pg.evaluate(() => window.__flight.sys.serialize());   // the cold cockpit, for the B5 checks
     ok(s0.screen === 'cockpit' && s0.variant === '2023+' && s0.preset === 'eye' && s0.mode.mode === 'explore', `${tag} cockpit: open, 2023+ by default, eye preset, explore`);
     const dirs = await pg.evaluate(() => ({ app: document.querySelector('.fl-app').getAttribute('dir'), stage: document.querySelector('.fl-stage').getAttribute('dir'), hits: document.querySelector('.fl-hitlayer').getAttribute('dir'),
       canvas: getComputedStyle(document.querySelector('.fl-canvas')).direction, scrollX: document.documentElement.scrollWidth > innerWidth, inert: document.querySelector('main').inert && document.querySelector('header.top').inert }));
@@ -304,6 +355,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     }
     await closeAll(pg);
     ok(!bad.length, `${tag} 2023+: ${done} of ${vr('2023+').length} operable elements acted on through their hit button or sheet ${bad.slice(0, 8).join('; ')}`);
+    console.log(`note ${tag}: reached after a sheet's zoom: ${zoomedTo.length ? zoomedTo.splice(0).join(', ') : 'none'}`);
     ok(!smalls.length, `${tag} 2023+: every control of every sheet opened is at least 44x44 ${smalls.slice(0, 6).join('; ')}`);
 
     // A gesture on a hit button (a long press, a drag, a hold) needs the element's own button. Where the element shares a group
@@ -316,7 +368,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       if (!t) return false;
       await tap(pg, o, t);
       if (t.kind !== 'one') await throughChooser(pg, c);
-      return (await pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"]`).count()) > 0;
+      return (await pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"], .fl-sheet .fl-tile[data-id="${c.id}"]`).count()) > 0;
     }
     async function pressOn(pg, loc, ms) {
       await loc.scrollIntoViewIfNeeded(); const r = await loc.boundingBox();
@@ -376,7 +428,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       await closeAll(pg);
       const c = byId.get(id), t = await findTarget(pg, c, { one: true });
       if (!t) {
-        const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-press`);
+        const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-press, .fl-sheet .fl-tile[data-id="${id}"]`);
         if (!open || !(await loc.count())) { ok(false, `${tag} hold ${id}: no single hit button, and no hold button in a sheet`); continue; }
         await pressOn(pg, loc.first(), 300);
         const held = await pg.evaluate((k) => window.__flight.sys.held(k), c.state_key);
@@ -400,7 +452,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       if (t) { await tap(pg, o, t); if (t.kind !== 'one') await throughChooser(pg, y); }
       const s = await st(pg), res = [];
       for (const id of ['ap_disc', 'ptt']) {
-        const loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-press`);
+        const loc = pg.locator(`.fl-sheet .fl-sec[data-id="${id}"] .fl-press, .fl-sheet .fl-tile[data-id="${id}"]`);
         if (!(await loc.count())) { res.push(`${id}: not in the sheet`); continue; }
         await loc.scrollIntoViewIfNeeded(); const r = await loc.boundingBox();
         await pg.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await pg.mouse.down(); await pg.waitForTimeout(200);
@@ -412,6 +464,151 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       ok(t && s.sheet && s.sheet.includes('yoke') && !res.length, `${tag} the yokes' sheet holds A/P TRIM DISC and PTT, each held while pressed ${JSON.stringify(s.sheet)} ${res.join('; ')}`);
       await closeAll(pg);
     }
+
+    // ---- step B5: dense clusters, the combined MET control, the map joystick and every knob push, all from real taps
+    const smallsB5 = [];
+    // the cold cockpit again (the loop above left every breaker pulled and every switch moved), then BAT, ALT and both AVN buses on
+    const powerUp = () => pg.evaluate((snap) => { const F = window.__flight; F.sys.restore(snap); for (const id of ['master_bat', 'master_alt', 'avn_bus1', 'avn_bus2']) F.set(id, 'ON'); for (let i = 0; i < 120 * 60; i++) F.sys.step(1 / 120); }, cold);
+    const powerDown = () => pg.evaluate(() => { const F = window.__flight; for (const id of ['avn_bus2', 'avn_bus1', 'master_alt', 'master_bat']) F.set(id, 'OFF'); });
+    const tapLoc = async (loc) => { await loc.scrollIntoViewIfNeeded(); const r = await loc.boundingBox(); await tap(pg, o, { x: r.x + r.width / 2, y: r.y + r.height / 2 }); };
+    {   // the breakers: a group button holding four or more of them opens tiles under their bus rows (ق53); a tile pulls and pushes one
+      await closeAll(pg);
+      await pg.evaluate((snap) => window.__flight.sys.restore(snap), cold);
+      let tb = null;
+      for (const v of (await views(pg)).filter((v) => v.preset === 'switches')) {
+        await view(pg, v);
+        tb = await pg.evaluate(() => { window.__flight.hits(); for (const e of document.querySelectorAll('.fl-hit')) { if (e.dataset.kind === 'one' || e.dataset.ids.split(' ').filter((i) => i.startsWith('cb_')).length < 4) continue; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (document.elementFromPoint(x, y) === e) return { x, y, n: e.dataset.ids.split(' ').length }; } return null; });
+        if (tb) break;
+      }
+      if (tb) {
+        await tap(pg, o, tb);
+        const s = await pg.evaluate(() => ({ sheet: window.__flight.state().sheet || [], tiles: [...document.querySelectorAll('.fl-sheet .fl-tile')].map((e) => e.dataset.id), heads: [...document.querySelectorAll('.fl-tiles-sec h3')].map((h) => h.textContent), secs: document.querySelectorAll('.fl-sheet .fl-sec[data-id^="cb_"]').length }));
+        const cbs = s.sheet.filter((i) => i.startsWith('cb_')), id = cbs[0], k = id && byId.get(id).state_key;
+        const tl = pg.locator(`.fl-sheet .fl-tile[data-id="${id}"]`), before = await sw(pg, k);
+        await tapLoc(tl); const mid = await sw(pg, k), mark = await tl.getAttribute('data-out');
+        await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-breakers.png`) });
+        await tapLoc(tl); const back = await sw(pg, k);
+        smallsB5.push(...(await smallInSheet(pg)).map((x) => `breakers' sheet: ${x.c} ${x.w}x${x.h}`));
+        ok(cbs.length >= 4 && cbs.every((i) => s.tiles.includes(i)) && !s.secs && s.heads.length >= 1 && before === 'IN' && mid === 'OUT' && mark === '' && back === 'IN',
+          `${tag} breakers: a group button of ${tb.n} opens ${s.tiles.length} tiles under ${s.heads.length} bus rows (${s.heads.join(' / ')}), no section per breaker; a tap on ${id}'s tile pulls it (${before} -> ${mid}, data-out), a second pushes it in (${back})`);
+      } else console.log(`note ${tag}: no group button of breakers at the switches views here (each breaker has its own)`);
+      await closeAll(pg);
+    }
+    {   // every ad hoc cluster: at most NEAR_CAP elements in its sheet (beside a wheel's keys); past that a note and a zoom that frames them
+      const capBad = []; let big = null;
+      for (const v of await views(pg)) {
+        await closeAll(pg); await view(pg, v);
+        const hs = await pg.evaluate(() => { window.__flight.hits(); return [...document.querySelectorAll('.fl-hit[data-group="near"]')].map((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return document.elementFromPoint(x, y) === e ? { x, y, n: e.dataset.ids.split(' ').length } : null; }).filter(Boolean); });
+        if (!hs.length) continue;
+        const h = hs.reduce((a, b) => (b.n > a.n ? b : a));
+        await tap(pg, o, h);
+        const cap = await nearCapped(pg), u = await pg.evaluate(() => ({ note: (document.querySelector('.fl-sheet .fl-sheet-note') || {}).textContent || '', zoom: !!document.querySelector('.fl-sheet [data-zoom]'), title: (document.querySelector('.fl-sheet h2') || {}).textContent || '' }));
+        if (cap) capBad.push(`${viewName(v)}: ${cap}`);
+        if (h.n > NEAR_CAP && !(u.zoom && u.note.includes(String(h.n)))) capBad.push(`${viewName(v)}: ${h.n} elements, note «${u.note}», zoom ${u.zoom}`);
+        if (!big || h.n > big.n) big = { ...h, v };
+      }
+      await closeAll(pg);
+      ok(!capBad.length, `${tag} every ad hoc cluster's sheet lists at most ${NEAR_CAP} elements nearest the finger (biggest cluster ${big ? `${big.n} at ${viewName(big.v)}` : 'none'}) ${capBad.slice(0, 4).join('; ')}`);
+      if (big && big.n > NEAR_CAP) {
+        await view(pg, big.v); await tap(pg, o, big);
+        const shown = (await st(pg)).sheet || [], p0 = await pg.evaluate(() => JSON.stringify(window.__flight.rig.pose()));
+        await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-near.png`) });
+        await pg.click('.fl-sheet [data-zoom]');
+        await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150);
+        const z = await pg.evaluate((ids) => ({ sheet: window.__flight.state().sheet, pose: JSON.stringify(window.__flight.rig.pose()), own: window.__flight.hits().filter((h) => h.kind === 'one' && ids.includes(h.ids[0])).length, small: window.__flight.hits().filter((h) => h.width < 43.5 || h.height < 43.5).length }), shown);
+        await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-near-zoom.png`) });
+        ok(!z.sheet && z.pose !== p0 && z.own > 0 && !z.small, `${tag} the zoom of a ${big.n}-element cluster's sheet closes it and frames its ${shown.length} nearest: ${z.own} of them get their own button, all buttons at least 44x44`);
+        await closeAll(pg);
+      }
+    }
+    await powerUp();
+    {   // the manual electric trim from the combined control (ق52): both halves held together, the trim wheel moves, both back to OFF
+      await closeAll(pg);
+      const a = byId.get('met_trim_a'), bb = byId.get('met_trim_b'), t = await findTarget(pg, a);
+      if (t) { await tap(pg, o, t); if (t.kind !== 'one') await throughChooser(pg, a); }
+      const bt = pg.locator('.fl-sheet .fl-met [data-met="NOSE UP"]');
+      if (!t || !(await bt.count())) ok(false, `${tag} MET: no combined control in the sheet a tap on a half opens (${t && t.kind}, ${JSON.stringify((await st(pg)).sheet)})`);
+      else {
+        const t0 = await pg.evaluate(() => window.__flight.sys.out.trim);
+        await pressOn(pg, bt, 1000);
+        const mid = { a: await sw(pg, a.state_key), b: await sw(pg, bb.state_key), t: await pg.evaluate(() => window.__flight.sys.out.trim) };
+        await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-met.png`) });
+        await pg.mouse.up(); await pg.waitForTimeout(150);
+        const rel = [await sw(pg, a.state_key), await sw(pg, bb.state_key)];
+        ok(mid.a === 'NOSE UP' && mid.b === 'NOSE UP' && mid.t !== t0 && same(rel, ['OFF', 'OFF']), `${tag} MET held from the combined control: both halves ${mid.a}/${mid.b}, trim ${t0} -> ${mid.t}, both ${rel.join('/')} when let go`);
+      }
+      await closeAll(pg);
+    }
+    {   // the keys on the left wheel: the zoom of their sheet frames them, and then each has a button of its own, at least 44x44
+      await closeAll(pg);
+      const ids = ROWS.filter((c) => c.group === 'wheel_left').map((c) => c.id), t = await findTarget(pg, byId.get('met_trim_a'));
+      if (t) { await tap(pg, o, t); if (t.kind !== 'one') await throughChooser(pg, byId.get('met_trim_a')); }
+      const zb = pg.locator('.fl-sheet [data-zoom]');
+      if (!t || !(await zb.count())) ok(false, `${tag} wheel keys: no zoom in the sheet a tap on a MET half opens (${JSON.stringify((await st(pg)).sheet)})`);
+      else {
+        const sheet0 = (await st(pg)).sheet;
+        await zb.click();
+        await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150);
+        const z = await pg.evaluate((ids) => { const hs = window.__flight.hits(); return { sheet: window.__flight.state().sheet, focus: window.__flight.rig.focusIds, own: ids.map((id) => { const h = hs.find((x) => x.kind === 'one' && x.ids[0] === id); return h ? `${id} ${Math.round(h.width)}x${Math.round(h.height)}` : `${id} none`; }), small: hs.filter((h) => h.width < 43.5 || h.height < 43.5).length }; }, ids);
+        await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-yoke-keys.png`) });
+        ok(!z.sheet && z.own.every((x) => !x.endsWith('none')) && !z.small, `${tag} wheel keys: the zoom of their sheet gives each its own button (${z.own.join(', ')}; tapped ${t.kind} ${t.group} at ${viewName(t.view)}, sheet ${JSON.stringify(sheet0)}, framed ${JSON.stringify(z.focus)})`);
+        // and one of them works from there: PTT on the left wheel held from its own button
+        const pt = (await targets(pg, 'ptt_left')).find((x) => x.kind === 'one');
+        let held = null, rel = null;
+        if (pt) { await pg.mouse.move(pt.x, pt.y); await pg.mouse.down(); await pg.waitForTimeout(250); held = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get('ptt_left').state_key); await pg.mouse.up(); await pg.waitForTimeout(100); rel = await pg.evaluate((k) => window.__flight.sys.held(k), byId.get('ptt_left').state_key); }
+        ok(held && !rel, `${tag} wheel keys: after the zoom the left PTT is held from its own button (${held}, then ${rel})`);
+      }
+      await closeAll(pg);
+    }
+    {   // the MFD's map joystick: range + in its sheet, its PAN push, then the pad moves the map pointer and stops when let go
+      await closeAll(pg);
+      const c = byId.get('mfd_joystick'), open = await openSheetOf(pg, c), sec = `.fl-sheet .fl-sec[data-id="${c.id}"]`;
+      const map = () => pg.evaluate(() => { const m = window.__flight.sys.out.av.mfd.map; return { r: m.range_nm, pan: !!m.pan, p: JSON.stringify(m.pointer) }; });
+      const m0 = await map(), plus = pg.locator(`${sec} .fl-step[aria-label*="أكبر"]`);
+      if (open && (await plus.count())) await tapLoc(plus.first());
+      const m1 = await map(), push = pg.locator(`${sec} .fl-push`);
+      if (open && (await push.count())) await tapLoc(push.first());
+      const m2 = await map(), pressed = open && (await push.count()) ? await push.first().getAttribute('aria-pressed') : null;
+      const pad = pg.locator(`${sec} .fl-joy`);
+      let m3 = m2, m4 = m2;
+      if (open && (await pad.count())) {
+        await pad.scrollIntoViewIfNeeded(); const r = await pad.boundingBox(), cx = r.x + r.width / 2, cy = r.y + r.height / 2, ex = r.x + r.width * 0.95;
+        if (o.touch) {   // a real touch drag (CDP): Playwright's mouse in a touch page is not a finger
+          const cdp = await pg.context().newCDPSession(pg);
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx, y: cy }] });
+          for (let i = 1; i <= 4; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx + (ex - cx) * i / 4, y: cy }] });
+          await pg.waitForTimeout(600);
+          await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-joystick.png`) });
+          await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          await cdp.detach();
+        } else {
+          await pg.mouse.move(cx, cy); await pg.mouse.down(); await pg.mouse.move(ex, cy, { steps: 4 }); await pg.waitForTimeout(600);
+          await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-joystick.png`) });
+          await pg.mouse.up();
+        }
+        await pg.waitForTimeout(150); m3 = await map(); await pg.waitForTimeout(500); m4 = await map();
+      }
+      ok(open && m1.r > m0.r && !m0.pan && m2.pan && pressed === 'true' && m3.p !== m2.p && m4.p === m3.p,
+        `${tag} MFD joystick from its sheet: range ${m0.r} -> ${m1.r} NM, PAN ${m0.pan} -> ${m2.pan} (aria-pressed ${pressed}), the pad moves the pointer (${m2.p} -> ${m3.p}) and it stops when let go (${m4.p === m3.p})`);
+      if (open && (await push.count())) await tapLoc(push.first());   // PAN off again
+      await closeAll(pg);
+    }
+    {   // every knob push: its sheet's push button counts one push (sys.sw[key + ".push"]), whatever it then does
+      const bad = [], list = ROWS.filter((c) => c.positions && !Array.isArray(c.positions) && c.positions.push && (!c.variant || c.variant === '2023+'));
+      for (const c of list) {
+        const open = await openSheetOf(pg, c), loc = pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"] .fl-push`);
+        if (!open || !(await loc.count())) { bad.push(`${c.id}: no push button in its sheet`); continue; }
+        const k = c.state_key + '.push', n0 = await sw(pg, k);
+        await tapLoc(loc.first()); await pg.waitForTimeout(60);
+        const n1 = await sw(pg, k);
+        if (n1 !== n0 + 1) bad.push(`${c.id}: ${k} ${n0} -> ${n1}`);
+        smallsB5.push(...(await smallInSheet(pg)).map((x) => `${c.id} push: ${x.c} ${x.w}x${x.h}`));
+      }
+      await closeAll(pg);
+      ok(!bad.length, `${tag} the ${list.length} knob pushes, each from its sheet's push button ${bad.slice(0, 6).join('; ')}`);
+    }
+    await powerDown();
+    ok(!smallsB5.length, `${tag} step B5 sheets (breakers, MET, joystick, pushes): every control at least 44x44 ${smallsB5.slice(0, 6).join('; ')}`);
 
     // ---- 2017-2022: the standby instruments, their knob, the variant saved, the systems kept
     {
@@ -465,7 +662,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   // ---- the five modes (1280x800): a visitor sees the lock, a subscriber runs them
   {
-    const o = SIZES[2];
+    const o = DESK;
     const pv = await open({ ...o, paid: false });
     await pv.click('[data-enter]'); await pv.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
     const res = {};
@@ -554,7 +751,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   // ---- page details (1280x800, a visitor): the honest start card, the altimeters at the field elevation, the airspeed at a stop,
   // the toasts (Latin names in <bdi>, LOW VACUUM not told on the ramp with the engine stopped), the GYRO flag of the vacuum standby AI
   {
-    const o = SIZES[2];
+    const o = DESK;
     const pd = await open({ ...o, paid: false });
     const card = await pd.evaluate(() => (document.querySelector('[data-enter] p') || {}).textContent || '');
     ok(/قيد البناء/.test(card) && !/كل مفتاح/.test(card), `start card: says what works and that the display keys are being built («${card}»)`);
