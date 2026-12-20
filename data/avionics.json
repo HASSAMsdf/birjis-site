@@ -1197,7 +1197,14 @@
         "confirmed": false,
         "why": "the CRG gives the menus of these contexts only; the empty-menu box is our closest logical behaviour"
       },
-      "fms": {"does":"large FMS moves the highlight, ENT runs the item, CLR or MENU again closes the menu","src":"CRG p24; CRG p25","confirmed":true}
+      "fms": {"does":"large FMS moves the highlight, ENT runs the item, CLR or MENU again closes the menu","src":"CRG p24; CRG p25","confirmed":true},
+      "fms_push": {
+        "does": "a push of the small FMS knob closes the menu; from the map setup the navigation map page shows again",
+        "src": "CRG p53",
+        "confirmed": true,
+        "others_confirmed": false,
+        "others_why": "the CRG gives the push only for the map setup; the other menus (and the no-options box) close the same way as our closest logical behaviour"
+      }
     },
     "pfd_fpl": {
       "context": "PFD with the flight plan window open",

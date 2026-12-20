@@ -789,6 +789,9 @@ export function createGdu(P, opts = {}) {
   }
   function menuKey(d, ctl, c) {
     const M = S[d].menu;
+    // the small knob's push closes the menu: the map setup back to the navigation map (CRG p53), the other menus the
+    // same way (menus.rules.fms_push, confirmed:false for them)
+    if (ctl === "push") { S[d].menu = null; return true; }
     if (M.ctx === "none") { if (ctl === "ent" || ctl === "clr" || ctl === "menu") { S[d].menu = null; return true; } return false; }
     if (ctl === "outer" || ctl === "inner") { M.sel = clamp(M.sel + c, 0, M.items.length - 1); return true; }
     if (ctl === "clr" || ctl === "menu") { S[d].menu = null; return true; }

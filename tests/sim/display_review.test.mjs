@@ -168,3 +168,28 @@ test("MFD joystick: on a page without a map it does nothing (no hidden pan, no h
   assert.ok(s.out.av.mfd.map.range_nm < r1, "terrain page: the range");
   assert.notEqual(mfdPage(s).ops, t0.ops, "terrain page: the picture follows the range");
 });
+
+// ---------------------------------------------------------------------------------------------------- menus
+test("map setup: a push of the small FMS knob closes it and the navigation map shows again (CRG p53); other menus close the same way", () => {
+  const s = powered();
+  const map = mfdPage(s);
+  press(s, "mfd_menu");
+  assert.equal(s.out.av.mfd.menu.ctx, "mfd_nav_map");
+  press(s, "mfd_ent");
+  assert.equal(s.out.av.mfd.menu.ctx, "mfd_map_setup");
+  const open = mfdPage(s);
+  assert.notEqual(open.ops, map.ops, "the map setup is drawn");
+  assert.ok(has(open.log, "Traffic") || has(open.log, "Topo data"), "its items are written");
+  press(s, "mfd_fms_inner");
+  assert.equal(s.out.av.mfd.menu, null, "the push closes the map setup");
+  assert.equal(s.out.av.mfd.page.id, "nav_map");
+  assert.equal(s.out.av.mfd.cursor, false, "the push does not also put a cursor on the map");
+  assert.equal(mfdPage(s).ops, map.ops, "the navigation map as before");
+  // the PFD: the flight plan window's menu closes too, the window and its cursor stay
+  press(s, "fpl"); press(s, "menu");
+  assert.ok(s.out.av.pfd.menu && s.out.av.pfd.menu.items.length, "the flight plan menu");
+  press(s, "fms_inner");
+  assert.equal(s.out.av.pfd.menu, null);
+  assert.equal(s.out.av.pfd.window.kind, "fpl");
+  assert.notEqual(s.out.av.pfd.window.cursorOn, false, "the window keeps its cursor");
+});
