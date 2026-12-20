@@ -26,6 +26,7 @@
 //   pitch_deg, roll_deg }, rpm, vs_true_fpm, altStaticApplied, source: "sim"|"fail" }; null otherwise.
 import { esc, factTxt, controlsList, hotspotList } from "./ui.js";
 import { isaSigma, G0 } from "../../../sim/atmosphere.js";
+import { indicatedAirspeed } from "../../../sim/airdata.js";
 
 export const MODES = ["explore", "quiz", "check", "sim", "fail"];
 export const MODE_AR = { explore: "استكشاف", quiz: "أين الجهاز؟", check: "قائمة الفحص", sim: "محاكاة", fail: "أعطال" };
@@ -81,20 +82,9 @@ export function lagTau(facts) {
 // ISA temperature (°C) and density ratio at a pressure altitude in ft: they live in sim/atmosphere.js (the same bits as the
 // functions written here before), exported from here too for the callers that import them from modes.js
 export { isaTempC, isaSigma } from "../../../sim/atmosphere.js";
-// The airspeed the instruments show (the PFD from the air data computer and the standby ASI share the pitot head and the static
-// ports, IM 7-11), from the calibrated airspeed: through the published calibration P.kiasFromKcas of the static source in use
-// (asi.alt_static_* while the ALT STATIC AIR valve is ON), never below 0 (the tables' constant offset does not hold at a stop).
-// A blocked pitot (sys.fail("pitot_blocked"): the ram inlet blocked, the drain hole open) reads 0, as the FAA Pilot's Handbook of
-// Aeronautical Knowledge (ch. 8) describes. Without P the calibrated airspeed is shown as it is.
-// One function for the explore view (main.js) and the simulation mode (simView below).
-export function indicatedAirspeed(P, kcas, { flapsDeg = 0, altStatic = false, pitotBlocked = false } = {}) {
-  if (pitotBlocked) return 0;
-  const k = Math.max(0, Number(kcas) || 0);
-  if (!P || typeof P.kiasFromKcas !== "function") return k;
-  let i = k;
-  try { i = P.kiasFromKcas(k, Number(flapsDeg) || 0, !!altStatic); } catch {}
-  return Number.isFinite(i) ? Math.max(0, i) : k;
-}
+// The airspeed the instruments show: indicatedAirspeed lives in sim/airdata.js now (the pitot-static model, ق88), the same
+// function; exported from here too for the callers that import it from modes.js (main.js, tools/flight/controls_check.mjs)
+export { indicatedAirspeed };
 // turn rate in °/s from bank and airspeed (coordinated turn: g·tan(bank)/TAS), with a 30 kt floor as in embed.js
 export function turnRate(iasKt, bankDeg, altFt = 0) {
   const tas = (Math.max(30, Number(iasKt) || 0) * 0.514444) / Math.sqrt(isaSigma(altFt));

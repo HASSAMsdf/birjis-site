@@ -1046,7 +1046,9 @@ wind.serialize() / wind.restore(o)   // settings, filter states, gust timeline, 
 ```
 Rows: `wind.ref_h_m`, `wind.profile_exp`, `wind.bl_top_ft`, `turb.*` (MIL-F-8785C form, Dryden), `gust.*`. No wind
 (`kt 0`, `turb 0`, `gust_kt 0`) gives exactly `[0, 0, 0]`. One `createRng(seed)` inside: the same seed and calls give the
-same numbers; another seed gives others.
+same numbers; another seed **in the domain 1..2³²−1** gives others. Outside it the seed folds as `sim/rng.js` does
+(`Math.floor(n) >>> 0`, then 0 → 1: seed 0 runs as 1, 1.7 as 1, −0.5 as 2³²−1, 2³² + 5 as 5, a non-number as 1), and
+`wind.seed` is the seed in use after that fold (review B4, ق89).
 
 ### `sim/airdata.js` (lane B, F11)
 ```js
@@ -1113,6 +1115,8 @@ Derivatives: `pos_w' = nedToWorld(R_bn·v_b)`, `q' = qDeriv(q, w_b)`, `v_b' = (F
   ADC, ap_elev, ap_ail, ap_trim, the page's arrays }`, (6) `sys.step(h, env)`; `loop.serialize()` = `{ v, sys, fdm, airdata,
   autopilot }`.
 - `sim/hook.js` (F14): `window.__sim` as plan §3.1; `window.__flight.env` = a copy of the env handed to `sys.step`.
+  `__sim.seed(n)` returns the seed in use (`wind.seed`, after the fold of «sim/wind.js»), and tests that need two different
+  sequences pick two integers in 1..2³²−1 (ق89).
 
 ### The rows (F1, ق76) and who changes them
 Every Phase 4 row was added in F1 with a first value. A lane changes values in place (one row per line) and adds a new
@@ -1167,3 +1171,80 @@ Extensions of the sections above, as built in F3–F4 (decisions ق79–ق84). N
   clamped to 0..last `flaps.positions`.
 - `export const PROP_SPIN = 1` (clockwise from the seat, PHAK 5-31): the torque reaction is −Q about +x (rolls left).
   Helpers exported for tests and F10: `helmbold(A)`, `camberTheory(m, p)`, `flapTheory(E)`, `geFactor(h_over_b)`.
+
+## Phase 4, lane B (ground, gear, wind, airdata)
+What lane B built beyond the text above (the sections «sim/wind.js», «sim/ground.js», «sim/gear.js», «sim/airdata.js»
+still hold; these are additions and the exact meanings the text left open).
+
+### `sim/wind.js` (F6, ق85)
+- `wind.set(o)`: `dir_deg` and `kt` keep their value when missing; `gust_kt` and `turb` default to 0 (a call without them
+  stops the gusts and the turbulence at once). `gust_kt` is the gust's size **above the mean wind** at `wind.ref_h_m` (a
+  METAR «G25» over 15 kt is `gust_kt: 10`). `turb` is rounded and clamped to 0..3. Returns `wind.get()`.
+- `wind.get()` → `{ dir_deg, kt, gust_kt, turb }`; `wind.seed` (getter); `wind.turbParams(agl_m, level)` → `{ s: [σu, σv, σw],
+  l: [Lu, Lv, Lw] }` (m/s, m) for tests and the hook.
+- `wind.at()` → `rot_b` is always `[0, 0, 0]` (ق85). The turbulence is in the mean wind's frame (u along the direction the
+  wind blows to, v to its right, w down) and isotropic above `turb.high_base_ft`.
+- `wind.step(h, { agl_m, tas_ms })`: V = max(|tas_ms|, `turb.v_min_ms`). Nothing is drawn from the rng while `turb` is 0
+  and `gust_kt` is 0.
+- State: `{ v: 1, seed, rng, set, t, x: [u, v, w], next_gust_t, gusts: [{ t0, dur, kt, dir_deg }], gv: [n, e] }`.
+- New rows (after `turb.high_base_ft`): `turb.sigma_w_k`, `turb.low_coef`, `turb.low_exp` (MIL-F-8785C form, to verify),
+  `turb.h_min_ft`, `turb.v_min_ms` (game). `gust.rise_s` is the whole gust's duration, now [2, 5] s (game).
+
+### `sim/ground.js` (F5, ق86)
+- It imports `FT` from `sim/atmosphere.js` (the units rule of ق74 wins over «nothing» in the import table) and nothing else.
+- `ground.pavedAt(x, z)` → the `area` alone (null on grass), for callers that need no height.
+- The normal's central differences use a 1 m half step (a numerical-method constant in the code). Every paved feature of
+  an airport is skipped at once when the point is outside that airport's box (the features' extent ± their width).
+
+### `sim/gear.js` (F5, ق87)
+- `GearLoads` also carries `nose_deg` (the nose wheel's physical angle, degrees, + right) and, per wheel, `surf` (the
+  ground under it, null when it is not touching) and `anchored` (held by a stiction anchor). `gear.reset()` gives the fresh
+  state (for `fdm.setState` after a teleport); `gear.contacts` is a copy of the list it was made with.
+- What it reads: `kin.t, pos_w, R_bn, v_b, w_b, cg_s`; `kin.agl_m` (optional: above twice the aircraft's reach nothing is
+  evaluated and the ground is not asked) and `kin.gnd` (optional: the CG's ground, to skip contacts well above its plane).
+  `kin.q` and `kin.m` are not read. From `ctl`: `rudder`, `brake_l`, `brake_r`, `park` (true or "SET" = both toe brakes
+  full), `chocks` (truthy). **`ctl.steer_deg` is not read**: the gear makes the physical nose-wheel angle itself from
+  `ctl.rudder` (× `gear.steer_pedal_deg` while the nose strut is loaded, centred in the air, at `gear.nose_slew_dps`) and
+  the bungee's castering; `sys.out.ctl.steer_deg` stays the kinematic command of the cockpit, and the 3D model (F14)
+  should draw `GearLoads.nose_deg`.
+- Anchors: a wheel is anchored below `CAPTURE`·`gear.v_ramp_ms` (CAPTURE = ½, a named method constant in the code: the
+  hysteresis against the drop above `gear.v_ramp_ms`, review B6). The nose wheel's anchor holds it along its rolling
+  direction only (sideways the tyre force stays, so a parked aircraft can pivot about a braked main wheel); chocks hold
+  every wheel both ways without a limit and lock the castering.
+- Events: `liftoff.t` is the time the last wheel unloaded (the event itself comes `gear.wow_debounce_s` later, from that
+  later commit); `liftoff.wheel` is the wheel that carried the most at the last commit with weight on wheels. A touchdown
+  needs the phase "air" (after a liftoff, or a first commit with no wheel loaded), so a bounce shorter than the debounce
+  gives no second touchdown. The very first commit only sets the phase (no event). `touchdown.x_m`, `z_m` are that wheel's
+  contact patch in W. `crash: terrain` is checked for the wheels and the tail point (the other hard points carry their own
+  cause). Every kind fires on entering its condition and re-arms on leaving it. A hard point with `crash: "structural"` or
+  `event: "tail_strike"` (the tail of the table) never crashes by touching: touching gives `tail_strike`, and only its load
+  above `gear.hard_crash_n` gives `crash { cause: "structural" }` (review B1: the first version fired the table's
+  `structural` on any touch).
+- The strut rows are chosen so k·ext is the static load of the standard loading (`mass.default_load_lb`, full tanks:
+  1052.8 kg, CG 39.3 in): nose 2768 N, each main 3775 N, together 0.06 % under the weight. Another loading moves the
+  static pose by ΔN/k (a few cm).
+- The test rig `tests/sim/lib/gear_rig.mjs`: `contactsFromRows(P)` is the «Contacts» table computed from the rows, the
+  `event` and `crash` columns included (F7 should check `airframe.contacts` against it, every field), `massFromRows(P, load, fuel)` the mass formulas, `createRig(...)` the
+  RK4 loop at 1/120 s with `gear.loads` at every stage and `gear.commit` after the step: the order F7's `fdm.step` uses.
+
+### `sim/airdata.js` (F11, ق88)
+- Also `ad.get()` (the last `AirData`, null before the first step and after `restore`/`reset`) and `ad.reset()` (a fresh
+  state for `fdm.setState`: the next step starts every lag at its new value, nothing trapped). `indicatedAirspeed` is the
+  same function as before; `site/v2/flight/modes.js` imports it from here and re-exports it.
+- What it reads: from `sens`: `p_pa`, `qc_pa`, `rho`, `tas_ms`, `oat_c` (or `T_k`), `t`, `vs_ms` (only to start the VS lag),
+  `alpha_rad`, `f_b`, `w_b`, `roll_deg`, `pitch_deg` (and `flaps_deg` when `out.flaps_deg` is missing); from `out`:
+  `alt_static`, `flaps_deg`, and `fail.pitot_blocked`, `fail.pitot_drain_blocked`, `fail.static_blocked`. **The last two
+  are not in systems.js's failure list yet**: the failures step (F13) adds them there (`sys.fail(name, on)`); until then
+  only tests set them. `pitot_drain_blocked` traps the pressure the pitot line held (p + qc from a healthy line; the static
+  p when `pitot_blocked` had already bled it at the last step, so the ram blocked first and the drain later still reads 0
+  in level flight; the state carries `bled` for that, review B3) (the airspeed then follows the altitude:
+  2000 ft of climb is 7.1 kPa from sea level and 6.5 kPa from 3000 ft (5.6 kPa only near 9000 ft, `sim/atmosphere.js`
+  pressureAt), above the impact pressure of 163 KCAS, 4.4 kPa); `static_blocked` traps the static ports'
+  pressure (the altimeter freezes, the VS goes to 0); the ALT STATIC AIR valve bypasses blocked ports.
+- `adc.kcas` is the CAS of the sensed impact pressure (pitot line − the outside or trapped static), lagged like the IAS;
+  `adc.ias_kt` its calibration for the source in use. With the alternate source the published table's cabin effect is in
+  the IAS only (the KCAS and TAS stay those of the outside static); the altimeter sees `p − airdata.alt_static_cp·½ρV²`.
+- `sb` equals `adc` today (same pressures and lags, IM 7-11); a separate standby lag would be new rows.
+- `adc.palt_ft` is a pressure altitude; the display keeps `atmosphere.indicatedAlt(palt_ft, baro)`. `adc.vs_fpm` is the rate
+  of the pressure altitude (in non-standard air it differs from the geometric rate, as the real instrument does).
+- `slip` is not limited here (the PFD draws ±1.5). A centred ball is +0. `turn_dps` is 0 within 0.06° of θ = ±90°.
