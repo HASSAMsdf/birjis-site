@@ -59,6 +59,8 @@ const PFD_PATHS = { top: [], INSET: ["INSET"], PFD: ["PFD"], WIND: ["PFD", "WIND
 const MFD_PATHS = { top: [], ENGINE: ["ENGINE"], LEAN: ["ENGINE", "LEAN"], SYSTEM: ["ENGINE", "SYSTEM"], GAL_REM: ["ENGINE", "SYSTEM", "GAL REM"], MAP: ["MAP"] };
 // the other choice of a page-state key (pressed first, so the key itself changes something)
 const AWAY = { "tis:operate": "STANDBY", "trip:auto": "MANUAL", "trip:wpts": "FPL", "terrain:view:360": "ARC", "user_wpt:delete": "NEW" };
+// the PFD settings moved off their defaults, from the PFD row and back to it
+const PFD_AWAY = ["WIND", "OPTN 2", "BACK", "BRG1", "BRG2", "HSI FRMT", "ARC HSI", "BACK", "ALT UNIT", "METERS", "HPA", "BACK"];
 function pressLabel(s, u, label) {
   const i = s.out.av[u].softkeys.findIndex((k) => k.label === label && k.enabled);
   if (i < 0) return false;
@@ -169,6 +171,8 @@ function scenarios(row, ctx, pages) {
       // a key that selects a page state already selected at the start is also pressed after its other choice (STANDBY then
       // OPERATE, NEW then DELETE ...), so its own change is judged
       if (key && AWAY[key.action]) add(`${u} ${lvl} after ${AWAY[key.action]}`, PUSH(id), (s) => { go(s); pressLabel(s, u, AWAY[key.action]); });
+      // DFLTS after every setting of its default set was changed (wind, both bearings, ARC HSI, meters, hPa), so its effect is judged
+      if (key && key.action === "pfd:dflts") add(`${u} ${lvl} after the PFD settings changed`, PUSH(id), (s) => { go(s); for (const l of PFD_AWAY) pressLabel(s, u, l); });
       if (lvl === "CODE") add(`${u} CODE after a digit`, PUSH(id), (s) => { go(s); pr("softkey_2")(s); });
       if (key && key.action === "eng:rst_fuel") add(`${u} ${lvl} after 20 s of fuel burn`, PUSH(id), (s, env) => { run(s, 20, env); go(s); });
       if (lvl === "GAL_REM") add(`${u} GAL_REM after -10 GAL`, PUSH(id), (s) => { go(s); pressLabel(s, u, "-10 GAL"); });

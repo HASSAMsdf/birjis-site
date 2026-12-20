@@ -2398,11 +2398,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "INSET at top: softkey row top -> INSET; DCLTR at INSET: inset_dcltr 0 -> 1; 1 at CODE: code entry \"\" -> \"1\"; 1 at CODE: code entry \"1\" -> \"11\""
+    "how": "INSET at top: softkey row top -> INSET; DCLTR at INSET: inset_dcltr 0 -> 1; DFLTS at PFD: PFD settings to defaults (hsi arc -> 360, brg1 nav1 -> off, brg2 nav2 -> off, wind true -> false, altMeters true -> false, baroUnit HPA -> IN); 1 at CODE: code entry \"\" -> \"1\""
    },
    "air": {
     "ok": true,
-    "how": "INSET at top: softkey row top -> INSET; DCLTR at INSET: inset_dcltr 0 -> 1; 1 at CODE: code entry \"\" -> \"1\"; 1 at CODE: code entry \"1\" -> \"11\""
+    "how": "INSET at top: softkey row top -> INSET; DCLTR at INSET: inset_dcltr 0 -> 1; DFLTS at PFD: PFD settings to defaults (hsi arc -> 360, brg1 nav1 -> off, brg2 nav2 -> off, wind true -> false, altMeters true -> false, baroUnit HPA -> IN); 1 at CODE: code entry \"\" -> \"1\""
    }
   },
   "softkey_3": {

@@ -113,6 +113,10 @@ function skAction(ctx, u, S, i) {
   const k = Array.isArray(row) ? row[i] : null;
   return k ? k.action : null;
 }
+// the PFD settings DFLTS restores: data/avionics.json "pfd:dflts" (CRG p143; our default set: wind off, bearings off, 360 HSI,
+// feet, inches)
+const PFD_DEFAULTS = { hsi: "360", brg1: "off", brg2: "off", wind: false, altMeters: false, baroUnit: "IN" };
+const pfdSet = (S) => { const p = av(S).pfd; return { hsi: p.hsi, brg1: p.brg1 && p.brg1.src, brg2: p.brg2 && p.brg2.src, wind: !!(p.wind && p.wind.on), altMeters: !!p.altMeters, baroUnit: p.baroUnit }; };
 function judgeSoftkey(row, A, B, ctx, op) {
   const u = row.id.startsWith("mfd_") ? "mfd" : "pfd";
   const i = Number(/softkey_(\d+)$/.exec(row.id)[1]) - 1;
@@ -150,7 +154,13 @@ function judgeSoftkey(row, A, B, ctx, op) {
     }
     case "hsi": return b.pfd.hsi === (x === "arc" ? "arc" : "360") ? R(true, `${L}: HSI ${b.pfd.hsi}`, a.pfd.hsi !== b.pfd.hsi) : FAIL(`${L}: HSI ${b.pfd.hsi}`);
     case "inset": return !b.pfd.inset.on && b.pfd.level !== lvl ? R(true, `${L}: inset map off, row ${b.pfd.level}`) : FAIL(`${L}: inset ${b.pfd.inset.on}`);
-    case "pfd": return R(true, `${L}: PFD settings to defaults`, modeSig(A, "pfd") !== modeSig(B, "pfd"));
+    case "pfd": {   // DFLTS (review B6-B R5): every setting of the default set, read from B, not "something changed"
+      const got = pfdSet(B), was = pfdSet(A);
+      const off = Object.keys(PFD_DEFAULTS).filter((f) => got[f] !== PFD_DEFAULTS[f]);
+      if (off.length) return FAIL(`${L}: not the default ${off.map((f) => `${f} ${got[f]} (want ${PFD_DEFAULTS[f]})`).join(", ")}`);
+      const back = Object.keys(PFD_DEFAULTS).filter((f) => was[f] !== got[f]);
+      return back.length ? R(true, `${L}: PFD settings to defaults (${back.map((f) => `${f} ${was[f]} -> ${got[f]}`).join(", ")})`) : NONE(`${L}: the PFD settings were already the defaults`);
+    }
     case "toggle": {
       const get = { alt_meters: (S) => av(S).pfd.altMeters, dme_info: (S) => av(S).pfd.dmeWin.on, inset_terrain: (S) => av(S).pfd.inset.terrain, inset_topo: (S) => av(S).pfd.inset.topo,
         map_profile: (S) => av(S).mfd.map.profile, map_terrain: (S) => av(S).mfd.map.terrain, map_topo: (S) => av(S).mfd.map.topo, map_traffic: (S) => av(S).mfd.map.traffic,

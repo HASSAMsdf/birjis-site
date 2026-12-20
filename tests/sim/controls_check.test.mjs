@@ -208,3 +208,30 @@ test("review B6-B R4: UP/DN in PIT or VS may leave the reference unchanged only 
   assert.ok(Math.abs(A.out.av.ap.vs_ref) < ctx.P.v("sys.ap_vs_max_fpm"));
   assert.equal(judge(up, A, fakeOf(A, (X) => { X.sw["ap.key_up"] = (Number(X.sw["ap.key_up"]) || 0) + 1; }), ctx).ok, false, "UP did nothing in VS");
 });
+
+test("review B6-B R5: DFLTS is judged on every setting of its default set, after they were changed", () => {
+  const { s, env } = sysIn("cockpit");
+  const pressL = (label) => { const i = s.out.av.pfd.softkeys.findIndex((k) => k.label === label && k.enabled); assert.ok(i >= 0, label); s.press(`softkey_${i + 1}`); s.release(`softkey_${i + 1}`); runFor(s, 0.1, env); return i; };
+  pressL("PFD");
+  for (const l of ["WIND", "OPTN 2", "BACK", "BRG1", "BRG2", "HSI FRMT", "ARC HSI", "BACK", "ALT UNIT", "METERS", "HPA", "BACK"]) pressL(l);
+  const A = snap(s, env);
+  const p = A.out.av.pfd;
+  assert.deepEqual([p.hsi, p.brg1.src, p.brg2.src, p.wind.on, p.altMeters, p.baroUnit], ["arc", "nav1", "nav2", true, true, "HPA"]);
+  const i = pressL("DFLTS");
+  const B = snap(s, env);
+  const row = rowOf(`softkey_${i + 1}`);
+  const r = judge(row, A, B, ctx);
+  assert.deepEqual([r.ok, r.effect], [true, true], r.how);
+  // a DFLTS that misses one setting fails, whichever it is
+  for (const [f, set] of [["hsi", (X) => { X.out.av.pfd.hsi = "arc"; }], ["brg1", (X) => { X.out.av.pfd.brg1.src = "nav1"; }], ["brg2", (X) => { X.out.av.pfd.brg2.src = "nav2"; }],
+    ["wind", (X) => { X.out.av.pfd.wind.on = true; }], ["altMeters", (X) => { X.out.av.pfd.altMeters = true; }], ["baroUnit", (X) => { X.out.av.pfd.baroUnit = "HPA"; }]]) {
+    assert.equal(judge(row, A, fakeOf(B, set), ctx).ok, false, `DFLTS left ${f}`);
+  }
+  // pressed with the settings already at their defaults: right, but no effect
+  assert.equal(snap(s, env).out.av.pfd.level, "PFD");
+  const A2 = snap(s, env);
+  pressL("DFLTS");
+  const r2 = judge(row, A2, snap(s, env), ctx);
+  assert.deepEqual([r2.ok, r2.effect], [true, false], r2.how);
+  assert.match(r2.how, /already the defaults/);
+});
