@@ -1528,6 +1528,10 @@ Where this differs from «F10: calibration» above, this wins.
   stage 6 always writes need ÷ 0.8. A calibration from the pre-F10 values or from a perturbed start writes the file's
   digits exactly. `fdm_calibration.test.mjs` spawns `fdm_calibrate.mjs --check` (about 4 s) and calibrates from a
   perturbed start (about 7 s).
+- **Tests (R5).** The file header and the test names say which rows the calibrator fits (`[fitted: stage N]`: rows 1, 3,
+  5, 10, 11's mean, 16's trim travel and 20's differential-brake turn); those only catch a drift. Row 18 is flown by the
+  test pilot from wings level (speed by pitch, bank φ toward a heading 90° ahead, the ball by rudder, the banked trim's
+  power). `fdm_calibration.test.mjs` now has 22 tests, about 40 s.
 - **Values now:** cd0 0.02012, e 0.7381, `eng.prop_ct` [0.1105, 0, −0.16704, 0.05654]: static thrust 2806 N at 2319 RPM, full
   throttle 2621 / 2414 / 2295 / 2041 N at 20 / 40 / 51 / 74 kt (replaces «about 1850 N … grows a little» above);
   `fdm.trim_elev_deg` [7.701, 12.44] (the trim wheel spans [−7.701°, +12.44°]); `gear.mu_brake` 0.4283 (replaces 0.3387

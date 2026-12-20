@@ -6,6 +6,14 @@
 // Rows 17 (derivative signs), 21 (ground effect) and 23 (limit and crash events), and the parts of row 20 that do not
 // depend on the calibrated values (600 s parked, the pedal turn radius), are asserted with the plan's checks in
 // aero.test.mjs, gear.test.mjs and fdm.test.mjs on the same values file; the last test here makes sure they are there.
+//
+// Fitted and measured (review R5). The calibrator solves its 7 values so that some rows hold by construction: their
+// tests are labelled «[fitted: stage N]» and only catch a drift (together with the --check test below), they are not an
+// independent check of the model. Those are row 1 (the stall per flap, stage 1), row 3 (the horn, stage 5), row 5 (the
+// climb at 74 KIAS, stage 2+3), row 10 (best glide, stage 2+3), row 11's mean (stage 2+3; each cruise row is measured),
+// row 16's trim travel (need ÷ 0.8, stage 6; the neutral point is measured) and row 20's differential-brake turn (a bound
+// of stage 4). Every other row measures the calibrated model: 2, 4, 6–9, 12, 13 and 14 (nothing fitted to them since
+// reviews R4 and R1), 15, 18 (flown by the test pilot from wings level), 19, 20's parking brake and 22.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -45,7 +53,7 @@ const MISS = {
 const MISS_TOL = { kt: 0.4, rel: 0.015, ft: 300, pct: 0.5 };
 
 // ---------------------------------------------------------------- rows 1–3: the stall and the horn
-test("rows 1–3: the stall KCAS per flap (±1.5 kt), in 30/45/60° of bank (±2 kt), the horn 5–10 kt above it", (t) => {
+test("rows 1–3: the stall KCAS per flap (±1.5 kt) [fitted: stage 1], in 30/45/60° of bank (±2 kt), the horn 5–10 kt above it [fitted: stage 5]", (t) => {
   const out = [];
   for (const [i, fl] of [0, 10, 30].entries()) {
     const vs = stallKcas(L, fl);
@@ -90,7 +98,7 @@ test("row 4: a wings-level stall at 1 kt/s, recovered at the break (nose down, f
 });
 
 // ---------------------------------------------------------------- rows 5–9: the climb
-test("rows 5, 6: the Vy climb at sea level (730 fpm ±3 %), Vy and Vx at sea level and 10 000 ft (±4 / ±5 kt)", (t) => {
+test("rows 5, 6: the Vy climb at sea level (730 fpm ±3 %) [fitted: stage 2+3], Vy and Vx at sea level and 10 000 ft (±4 / ±5 kt)", (t) => {
   const roc = climb(L, P.v("spd.vy_sl"), 0).vs_fpm;
   const im = P.v("perf.time_to_climb")[0][2];
   assert.ok(Math.abs(rel(roc, im)) <= 0.03, `row 5: ${roc} fpm vs ${im}`);
@@ -135,7 +143,7 @@ test("rows 7–9: every perf.max_roc_table cell, the time and fuel to 4000/8000 
 });
 
 // ---------------------------------------------------------------- rows 10–12: glide, cruise, top speed
-test("rows 10–12: best glide 68 KIAS (±3) and 1.5 NM per 1000 ft (±10 %); every cruise row (±3 kt); the top speed 126 kt (±5)", (t) => {
+test("rows 10–12: best glide 68 KIAS (±3) and 1.5 NM per 1000 ft (±10 %) [fitted: stage 2+3]; every cruise row (±3 kt) [the mean fitted: stage 2+3]; the top speed 126 kt (±5)", (t) => {
   const g = glide(L);
   near(g.kias, P.v("spd.best_glide"), 3, "row 10: best glide KIAS");
   assert.ok(Math.abs(rel(g.nm_per_1000ft, P.v("glide.nm_per_1000ft"))) <= 0.1, `row 10: ${g.nm_per_1000ft} NM per 1000 ft`);
@@ -274,7 +282,7 @@ test("row 15: short period, phugoid, dutch roll, roll mode and spiral (ق104)", 
 });
 
 // ---------------------------------------------------------------- row 16: static margin and trim range
-test("row 16: the neutral point ≥ 3 % MAC aft of cg.aft_in; hands-off trims from 1.2·Vs30 (forward CG) to Vne (aft CG) inside the trim travel", (t) => {
+test("row 16: the neutral point ≥ 3 % MAC aft of cg.aft_in; hands-off trims from 1.2·Vs30 (forward CG) to Vne (aft CG) inside the trim travel [fitted: stage 6]", (t) => {
   // the classic flight-test way: the elevator angle to trim against CL (power off, so the slipstream does not change with
   // the speed) at two CGs; the CG where its slope would vanish. The slope is not quite linear in the CG here, so the point
   // is approximate (59–62 in from the pairs 36/40/44 against 47.3 in): the margin asserted is far below it
@@ -299,28 +307,40 @@ test("row 16: the neutral point ≥ 3 % MAC aft of cg.aft_in; hands-off trims fr
 });
 
 // ---------------------------------------------------------------- row 18: the standard-rate turn
-test("row 18: a 360° standard-rate turn at 90 KIAS: bank atan(ωV/g) ±1°, n = 1/cos φ ±0.02, ball centred, height ±50 ft", (t) => {
+test("row 18: a 360° standard-rate turn at 90 KIAS flown by the test pilot from wings level: bank atan(ωV/g) ±1°, n = 1/cos φ ±0.02, ball centred, height ±50 ft", (t) => {
   const f = mkAir();
   const w = P.v("turn.standard_rate_dps") * DEG;
-  const r0 = trim(P, f, { kias: 90, alt_ft: 3000, ...AWAY }, { engine: L.E });
-  const phi = Math.atan((w * r0.ktas * KT) / G0) / DEG;
-  const r = trim(P, f, { kias: 90, alt_ft: 3000, bank_deg: phi, ...AWAY }, { engine: L.E });
-  assert.ok(r.ok, r.why);
+  const lvl = trim(P, f, { kias: 90, alt_ft: 3000, ...AWAY }, { engine: L.E });
+  const phi = Math.atan((w * lvl.ktas * KT) / G0) / DEG;
+  // the power for the turn: the banked trim's (the test pilot flies the three primary controls only; review R5)
+  const turnEng = trim(P, f, { kias: 90, alt_ft: 3000, bank_deg: phi, ...AWAY }, { engine: L.E }).eng;
+  const r = trim(P, f, { kias: 90, alt_ft: 3000, ...AWAY }, { engine: L.E });   // back to wings level
+  assert.ok(lvl.ok && r.ok, r.why);
+  // the pilot: hold the speed, bank to φ for a heading always 90° ahead, the ball by rudder; the level trim as feed-forward
+  const pilot = createPilot({ kcas: f.sens().kcas, bank_max_deg: phi, ff: { elevator: r.ctl.elevator, aileron: r.ctl.aileron, rudder: r.ctl.rudder } });
   const e0 = f.env();
-  let turned = 0, last = e0.hdg_deg, dAlt = 0, nErr = 0, ball = 0, bank = 0;
-  for (let i = 0; turned < 360 && i < 200 * 120; i++) {
-    f.step(H, { ctl: r.ctl, eng: r.eng });
+  let turned = 0, last = e0.hdg_deg, dAlt = 0, nErr = 0, ball = 0, bank = 0, t0 = null, from = 0, ctlMax = 0;
+  for (let i = 0; i < 200 * 120; i++) {
+    pilot.set({ hdg_deg: (f.env().hdg_deg + 90) % 360 });
+    const c = pilot.step(H, f);
+    f.step(H, { ctl: { ...r.ctl, ...c }, eng: turnEng });
     const e = f.env(), s = f.sens();
     turned += ((e.hdg_deg - last + 540) % 360) - 180; last = e.hdg_deg;
     dAlt = Math.max(dAlt, Math.abs(e.msl_ft - e0.msl_ft));
-    nErr = Math.max(nErr, Math.abs(s.nz - 1 / Math.cos(phi * DEG)));
-    ball = Math.max(ball, Math.abs(s.f_b[1]));
+    if (t0 === null && Math.abs(e.roll_deg - phi) < 0.5) { t0 = f.t; from = turned; }   // rolled in
+    if (t0 === null) continue;
+    nErr = Math.max(nErr, Math.abs(s.nz - 1 / Math.cos(e.roll_deg * DEG)));
     bank = Math.max(bank, Math.abs(e.roll_deg - phi));
+    if (f.t > t0 + 5) ball = Math.max(ball, Math.abs(s.f_b[1]));                          // after the roll-in
+    ctlMax = Math.max(ctlMax, Math.abs(c.rudder - r.ctl.rudder), Math.abs(c.aileron - r.ctl.aileron));
+    if (turned - from >= 360) break;
   }
-  const rate = turned / f.t;
+  assert.ok(t0 !== null && turned - from >= 360, `rolled in at ${t0} s, turned ${turned - from}°`);
+  const rate = (turned - from) / (f.t - t0);
   near(Math.atan((rate * DEG * r.ktas * KT) / G0) / DEG, phi, 1, "the bank of the measured rate");
   assert.ok(bank < 1 && nErr < 0.02 && ball < 0.1 && dAlt < 50, JSON.stringify({ bank, nErr, ball, dAlt }));
-  t.diagnostic(`${phi.toFixed(1)}° of bank: ${rate.toFixed(3)} °/s, 360° in ${f.t.toFixed(1)} s, n error ${nErr.toFixed(4)}, lateral ${ball.toFixed(3)} m/s², height ±${dAlt.toFixed(1)} ft`);
+  assert.ok(ctlMax > 0.005, `the pilot moved the aileron or rudder away from the level trim (${ctlMax})`);
+  t.diagnostic(`${phi.toFixed(1)}° of bank (held ±${bank.toFixed(2)}°): ${rate.toFixed(3)} °/s, 360° in ${(f.t - t0).toFixed(1)} s after a ${t0.toFixed(1)} s roll-in, n error ${nErr.toFixed(4)}, lateral ${ball.toFixed(3)} m/s², height ±${dAlt.toFixed(1)} ft`);
 });
 
 // ---------------------------------------------------------------- row 19: crosswind (a gap: the test pilot, ق103)
@@ -338,7 +358,7 @@ test("row 19: 15 kt of crosswind, takeoff and wing-low landing: measured (MISS, 
 });
 
 // ---------------------------------------------------------------- row 20: ground (the calibrated parts)
-test("row 20: the parking brake holds engine.runup_rpm for 30 s (< 5 cm); differential braking reaches gear.steer_brake_max_deg in the full aircraft", (t) => {
+test("row 20: the parking brake holds engine.runup_rpm for 30 s (< 5 cm); differential braking reaches gear.steer_brake_max_deg in the full aircraft [fitted: stage 4]", (t) => {
   const W = JSON.parse(fs.readFileSync(ROOT + "data/world.json", "utf8"));
   const ap = W.airports.find((x) => x.ident === "XSDR");
   const f = createFdm(P, { af: L.AF, ground: { at: () => ({ h_m: ap.elev_ft * FT, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => ap.elev_ft * FT } });
@@ -409,6 +429,19 @@ test("a calibration from a perturbed start writes the file's digits: no valley l
   const t0 = performance.now();
   assert.deepEqual(calibrate(json), file);
   t.diagnostic(`reproduced in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+});
+
+// ---------------------------------------------------------------- review R5: what is fitted is said, row 18 is flown
+test("the fitted rows' tests say [fitted: stage N], and row 18 is flown by the test pilot (review R5)", () => {
+  const src = fs.readFileSync(ROOT + "tests/sim/fdm_calibration.test.mjs", "utf8");
+  const title = (start) => { const m = src.match(new RegExp(`^test\\("(${start}[^"]*)"`, "m")); assert.ok(m, start); return m[1]; };
+  for (const [start, stages] of [["rows 1–3", ["stage 1", "stage 5"]], ["rows 5, 6", ["stage 2\\+3"]], ["rows 10–12", ["stage 2\\+3"]],
+    ["row 16", ["stage 6"]], ["row 20", ["stage 4"]]]) {
+    for (const st of stages) assert.match(title(start), new RegExp(`\\[(the mean )?fitted: ${st}\\]`), start);
+  }
+  const body18 = src.slice(src.indexOf('test("row 18'), src.indexOf('test("row 19'));
+  assert.match(body18, /createPilot\(/, "row 18 flies the test pilot");
+  assert.doesNotMatch(body18, /ctl: r\.ctl, eng: r\.eng/, "row 18 does not hold the banked trim's controls");
 });
 
 // ---------------------------------------------------------------- the rows asserted elsewhere
