@@ -201,7 +201,7 @@ function openCockpit({ push = true } = {}) {
   // the systems with the avionics wired in (step B2, decision ق33): the display units, the radios and the AFCS of sim/avionics.js
   const mkSys = (v) => createSystems(P, { controls: CONTROLS, variant: v, seed: 1, start: "cold", avionics: AVIONICS, world: WORLD });
   let sys = mkSys(variant);
-  const displays = createDisplays({ P, variant, airport: APT });
+  const displays = createDisplays({ P, variant, airport: APT, world: WORLD });
   const cockpit = createCockpit({ P, controls: CONTROLS, variant, reducedMotion: !!(RM && RM.matches) });
   scene.add(cockpit.group);
   cockpit.setScreens(displays);

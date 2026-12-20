@@ -5,7 +5,8 @@
 // colours, scale paddings and refresh rates (UI constants). Canvas text is Latin only (instrument digits and letters);
 // Arabic lives in the HTML over the scene.
 //
-//   const d = createDisplays({ P, variant: "2017-2022" | "2023+", airport })
+//   const d = createDisplays({ P, variant: "2017-2022" | "2023+", airport, world?, canvas? })
+//                  world: data/world.json (the PFD inset map); canvas(w, h): a canvas factory (Node tests pass a recording fake)
 //   d.pfd, d.mfd   1024×768 canvases (the 4:3 of the panel screens, 480×360 panel units)
 //   d.gi275        512×512, the 2023+ electronic standby: a round face inside the square, black corners
 //   d.standby      768×256 ATLAS of the three 2017–2022 mechanical dials: airspeed | attitude | altimeter, each a
@@ -23,10 +24,18 @@
 //   d.stats()       { pfd: { count, avgMs, maxMs }, ... } draw times measured with performance.now(); d.resetStats()
 //   d.dispose()
 //
-// Screens: an unpowered screen is black. The PFD shows the engine strip (EIS) on its left when view.reversion is on or
-// the MFD has no power (IM 7-9: engine start, MFD failure, DISPLAY BACKUP); the MFD shows the same reversionary
-// PFD + EIS when view.reversion is on or the PFD has no power. The GI 275 is lit when power.gi275 or power.gi275Battery
-// (its own battery; a BATT mark shows then). The mechanical dials need no power.
+// Screens: an unpowered screen is black. The PFD shows the engine strip (EIS) on its left when view.reversion is on,
+// the MFD has no power, or the avionics put it there (view.av.pfd.eis: engine start; IM 7-9: engine start, MFD
+// failure, DISPLAY BACKUP); the MFD shows the same reversionary PFD + EIS when view.reversion is on or the PFD has no
+// power. The GI 275 is lit when power.gi275 or power.gi275Battery (its own battery; a BATT mark shows then). The
+// mechanical dials need no power.
+//
+// view.av (sim/avionics.js out, Phase 3b step B3): what the PFD draws of the avionics is in pfd_av.js (the top bar's
+// radios and status line, the AFCS box and FD, the HSI in 360 or ARC format with its source, bearing pointers and side
+// windows, the boxes around the tapes, the V-speed bugs, the windows with the FMS cursor, menus and confirmations, the
+// inset map, the transponder box, the unusual-attitude declutter), the 12 softkey labels of each screen in draw2d.js.
+// A unit in its "boot" phase shows our start screen, an "off" one is black. Without view.av the PFD draws the same parts
+// from the old fields below (pfd_av.js avView).
 //
 // view.map.airport (or the airport option): metres in the world frame (x east, z south), headings clockwise from north:
 //   { runways: [ { ids: ["09", "27"], x_m, z_m, hdg_deg, length_m, width_m } | { ids, a: [x, z], b: [x, z], width_m } ],
@@ -37,14 +46,15 @@
 // bars sit on the aircraft symbol), ap.armed_l / ap.armed_v, ap.alt_ref_ft (the ALT hold reference), nav.cdi_dots,
 // map.range_nm, power.aoa, radio.com2_active / com2_stby / nav2_active / nav2_stby (or arrays in com_active ...).
 
-const FAM = 'Arial, "Liberation Sans", Helvetica, sans-serif';
-const D2R = Math.PI / 180, TAU = Math.PI * 2;
-const C = {
-  white: "#ffffff", grey: "#c3c7cd", dim: "#5d636c", line: "#3b4048", black: "#000000",
-  cyan: "#25d7ff", green: "#3ce35a", magenta: "#ff4dff", amber: "#ffc21a", red: "#ff3434", yellow: "#ffd21f",
-  orange: "#ff8a1c", tape: "rgba(30,34,42,0.66)", eis: "#0c0f13", map: "#0b1317", runway: "#a9aeb5",
-  taxi: "#5d636b", ramp: "#3a4047", sky0: "#1a4ba3", sky1: "#3b84e3", gnd0: "#8b5b2c", gnd1: "#553618",
-};
+import {
+  C, D2R, TAU, clamp, num, wrap, sdiff, hdg3, text, rrect, box, seg, poly, polar, radial, arcStroke, needle, planeShape, redX,
+  restore, makeCanvas, paintSoftStatic, drawSoftkeys,
+} from "./draw2d.js";
+import {
+  avView, extLayout, drawTopBar, drawAfcsBar, drawFdAv, drawUaChevrons, drawHsiAv, drawHsiSide, drawSpeedRefs,
+  drawAltBoxes, drawXpdrBox, drawWindows, drawInset, unitSig, drawBoot,
+} from "./pfd_av.js";
+
 export const DISPLAY_SIZES = Object.freeze({ pfd: [1024, 768], mfd: [1024, 768], gi275: [512, 512], standby: [768, 256], compass: [256, 200], aoa: [128, 196] });
 export const STANDBY_ATLAS = Object.freeze({
   width: 768, height: 256,
@@ -55,7 +65,7 @@ export const STANDBY_ATLAS = Object.freeze({
 const NAMES = ["pfd", "mfd", "gi275", "standby", "compass", "aoa"];
 const PERIOD = { pfd: 1000 / 30, mfd: 100, gi275: 1000 / 30, standby: 1000 / 30, compass: 1000 / 15, aoa: 1000 / 15 };
 const SLACK = 8;   // ms of frame jitter tolerated; the long-run rate never exceeds 1000 / PERIOD
-const TOP_H = 58, ROW1 = 15, ROW2 = 44, SOFT_Y = 736, EIS_W = 235, EIS_H = SOFT_Y - TOP_H;
+const TOP_H = 58, SOFT_Y = 736, EIS_W = 235, EIS_H = SOFT_Y - TOP_H;
 const BX = 14, BW = 207;   // EIS bar gauges: left edge and width
 // Display class of the annunciations (annun.list in the data file holds only the names): warnings red, the rest amber.
 // The split follows the IM wording of warnings (low volts, oil pressure) and cautions (low fuel, standby battery,
@@ -66,62 +76,8 @@ const ANN_RED = ["OIL PRESSURE", "LOW VOLTS", "HIGH VOLTS", "PITCH TRIM"];
 const PLACEHOLDER_AIRPORT = Object.freeze({ placeholder: true, runways: [{ ids: ["09", "27"], x_m: 0, z_m: 0, hdg_deg: 90, length_m: 900, width_m: 22.86 }], taxiways: [], ramps: [] });
 
 // ---------------------------------------------------------------------------------------------------- small helpers
-const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-const num = (v, d = 0) => (typeof v === "number" && Number.isFinite(v) ? v : d);
-const wrap = (d) => ((d % 360) + 360) % 360;
-const sdiff = (a, b) => { const d = wrap(a - b); return d > 180 ? d - 360 : d; };
-const hdg3 = (d) => { const r = Math.round(wrap(d)) % 360; return String(r === 0 ? 360 : r).padStart(3, "0"); };
 const q = (v, s) => Math.round(num(v) / s);
 const nowMs = () => (typeof performance !== "undefined" && performance.now ? performance.now() : 0);
-
-function makeCanvas(w, h) {
-  if (typeof document !== "undefined" && typeof document.createElement === "function") {
-    const c = document.createElement("canvas"); c.width = w; c.height = h; return c;
-  }
-  if (typeof OffscreenCanvas !== "undefined") return new OffscreenCanvas(w, h);
-  throw new Error("displays.js: no canvas in this environment");
-}
-function setFont(ctx, px, weight) { const f = `${weight} ${px}px ${FAM}`; if (ctx.__font !== f) { ctx.font = f; ctx.__font = f; } }
-function restore(ctx) { ctx.restore(); ctx.__font = ""; }   // restore() also brings back the font: forget the cache
-function text(ctx, s, x, y, px, color, align = "left", weight = 700, maxW = 0) {
-  setFont(ctx, px, weight); ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = "middle";
-  if (maxW > 0) ctx.fillText(s, x, y, maxW); else ctx.fillText(s, x, y);
-}
-function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (r > 0 && typeof ctx.roundRect === "function") ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
-function box(ctx, x, y, w, h, fill, stroke, lw = 1.5, r = 0) {
-  rrect(ctx, x, y, w, h, r);
-  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-}
-function seg(ctx, x1, y1, x2, y2, color, w) { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke(); }
-function poly(ctx, pts, fill, stroke, lw = 1.5) {
-  ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath();
-  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.stroke(); }
-}
-function polar(cx, cy, r, deg) { const a = (deg - 90) * D2R; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }   // deg clockwise from up
-function radial(ctx, cx, cy, r0, r1, deg, color, w) { const [a, b] = polar(cx, cy, r0, deg), [c, d] = polar(cx, cy, r1, deg); seg(ctx, a, b, c, d, color, w); }
-function arcStroke(ctx, cx, cy, r, d0, d1, color, w) {
-  if (!(d1 > d0)) return;
-  ctx.beginPath(); ctx.arc(cx, cy, r, (d0 - 90) * D2R, (d1 - 90) * D2R); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.stroke();
-}
-function needle(ctx, cx, cy, deg, len, w, tail, color) {
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(deg * D2R);
-  poly(ctx, [-w / 2, tail, w / 2, tail, w * 0.3, -len + w, 0, -len, -w * 0.3, -len + w], color, "#000", 1);
-  restore(ctx);
-}
-function dblArrow(ctx, cx, y) {
-  ctx.beginPath(); ctx.moveTo(cx - 11, y); ctx.lineTo(cx + 11, y);
-  ctx.moveTo(cx - 6, y - 4); ctx.lineTo(cx - 11, y); ctx.lineTo(cx - 6, y + 4);
-  ctx.moveTo(cx + 6, y - 4); ctx.lineTo(cx + 11, y); ctx.lineTo(cx + 6, y + 4);
-  ctx.strokeStyle = C.white; ctx.lineWidth = 1.6; ctx.stroke();
-}
-// the small white airplane (HSI centre, map): nose up, unit ≈ 60 px tall at s = 1
-function planeShape(ctx, x, y, deg, s, fill = C.white) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(deg * D2R); ctx.scale(s, s);
-  poly(ctx, [0, -30, 4, -24, 4, -8, 30, 2, 30, 8, 4, 4, 4, 18, 12, 24, 12, 29, 0, 27, -12, 29, -12, 24, -4, 18, -4, 4, -30, 8, -30, 2, -4, -8, -4, -24], fill, "#000", 1.5 / s);
-  restore(ctx);
-}
 
 // ---------------------------------------------------------------------------------------------------- parameters
 function tachFromRows(rows, alt) {   // engine.tach_green rows [alt, lo, hi], linear between rows, clamped at the ends
@@ -172,21 +128,11 @@ function normView(view, defVariant) {
     eisV: { mainV: num(view.eis && view.eis.mainV, num(view.elec && view.elec.mainV)), essV: num(view.eis && view.eis.essV, num(view.elec && view.elec.essV)) },
     vac: num(view.vac_inhg), annun: Array.isArray(view.annun) ? view.annun : [], map: view.map || {},
     altStep: Math.max(1, num(view.units && view.units.altStep, 20)),
+    // the avionics (sim/avionics.js out: softkeys, windows, radios, AFCS box, HSI source, ...), or the same names made
+    // from the fields above when the systems run without the avionics (pfd_av.js avView)
+    A: avView(view),
   };
 }
-// COM / NAV pairs: [[active, stby] of radio 1, [active, stby] of radio 2]. Accepts scalars (radio 1 only), arrays, or
-// the optional com2_* / nav2_* fields.
-function radioPairs(r, kind) {
-  const a = r[kind + "_active"], s = r[kind + "_stby"];
-  const at = (x, i) => (Array.isArray(x) ? x[i] : i === 0 ? x : undefined);
-  return [[at(a, 0), at(s, 0)], [at(a, 1) ?? r[kind + "2_active"], at(s, 1) ?? r[kind + "2_stby"]]];
-}
-function freq(v, dec) {   // MHz (118.3) or kHz (118300) numbers, or a ready string
-  if (typeof v === "number" && Number.isFinite(v)) return (v >= 1000 ? v / 1000 : v).toFixed(dec);
-  if (typeof v === "string" && v) return v;
-  return dec === 3 ? "---.---" : "---.--";
-}
-
 // ---------------------------------------------------------------------------------------------------- PFD layout
 function pfdLayout(rev) {
   const x0 = rev ? EIS_W : 0, cx = rev ? 545 : 512, cy = 300;
@@ -194,24 +140,16 @@ function pfdLayout(rev) {
   const alt = { x: cx + (rev ? 196 : 230), y: cy - 180, w: 92, h: 360 };
   const vsi = { x: alt.x + alt.w, y: cy - 150, w: 50, h: 300 };
   const annX = vsi.x + vsi.w + 6;
-  return { rev, x0, cx, cy, ppd: 7, roll: 172, ladder: [cx - 150, cy - 152, 300, 280], asi, alt, vsi,
-    ann: { x: annX, y: TOP_H + 34, w: 1020 - annX }, hsi: { cx, cy: 614, r: 120 } };
+  return extLayout({ rev, x0, cx, cy, ppd: 7, roll: 172, ladder: [cx - 150, cy - 152, 300, 280], asi, alt, vsi,
+    ann: { x: annX, y: TOP_H + 34, w: 1020 - annX }, hsi: { cx, cy: 614, r: 120 } });
 }
 const LAY = { norm: pfdLayout(false), rev: pfdLayout(true) };
 
+// the top bar's frame: its labels, frequencies, tuning boxes and status line are drawn each time from the avionics
+// (pfd_av.js drawTopBar), the radios' boxes move with the knobs
 function paintTopStatic(ctx) {
   ctx.fillStyle = C.black; ctx.fillRect(0, 0, 1024, TOP_H);
   ctx.fillStyle = C.line; ctx.fillRect(0, TOP_H - 2, 1024, 2); ctx.fillRect(300, 5, 1.5, TOP_H - 12); ctx.fillRect(723, 5, 1.5, TOP_H - 12);
-  text(ctx, "NAV1", 8, ROW1, 15, C.white); text(ctx, "NAV2", 8, ROW2, 15, C.white);
-  box(ctx, 60, 3, 88, 24, null, C.cyan, 1.5, 2);       // the NAV knobs tune NAV1 standby
-  box(ctx, 878, 3, 88, 24, null, C.cyan, 1.5, 2);      // the COM knobs tune COM1 standby
-  dblArrow(ctx, 162, ROW1); dblArrow(ctx, 162, ROW2); dblArrow(ctx, 864, ROW1); dblArrow(ctx, 864, ROW2);
-  text(ctx, "GS", 318, ROW1, 15, C.white); text(ctx, "TRK", 466, ROW1, 15, C.white);
-}
-function paintSoftStatic(ctx) {
-  ctx.fillStyle = C.black; ctx.fillRect(0, SOFT_Y, 1024, 768 - SOFT_Y);
-  ctx.fillStyle = C.line; ctx.fillRect(0, SOFT_Y, 1024, 2);
-  for (let i = 1; i < 12; i++) ctx.fillRect(Math.round((i * 1024) / 12), SOFT_Y + 6, 1.5, 768 - SOFT_Y - 10);   // 12 unnamed softkeys (decision 8)
 }
 function paintRollScale(ctx, cx, cy, R) {
   arcStroke(ctx, cx, cy, R, -60, 60, C.white, 2);
@@ -227,16 +165,6 @@ function paintVsiStatic(ctx, Vs, cy) {
     if (major && v) text(ctx, String(Math.abs(v) / 1000), x + 22, yy, 17, C.white);
   }
 }
-function paintHsiStatic(ctx, H) {
-  const { cx, cy, r } = H;
-  ctx.beginPath(); ctx.arc(cx, cy, r + 2, 0, TAU); ctx.fillStyle = "rgba(18,20,24,0.9)"; ctx.fill();
-  for (const d of [45, 135, 225, 315]) radial(ctx, cx, cy, r + 4, r + 14, d, C.white, 2);
-  for (const d of [-18, -9, 9, 18]) radial(ctx, cx, cy, r + 6, r + 18, d, C.white, 2);   // turn rate: half and standard rate over 6 s
-  poly(ctx, [cx, cy - r + 3, cx - 9, cy - r - 9, cx + 9, cy - r - 9], C.white, "#000", 1);  // lubber
-  box(ctx, cx - 36, cy - r - 48, 72, 30, C.black, C.white, 1.5);
-  box(ctx, cx - r - 132, cy - r + 30, 114, 28, C.black, C.dim, 1.5); text(ctx, "HDG", cx - r - 126, cy - r + 44, 15, C.white);
-  box(ctx, cx + r + 18, cy - r + 30, 114, 28, C.black, C.dim, 1.5); text(ctx, "CRS", cx + r + 24, cy - r + 44, 15, C.white);
-}
 function paintPfdStatic(ctx, L) {
   paintTopStatic(ctx); paintSoftStatic(ctx);
   const { cx, cy, asi, alt } = L;
@@ -244,12 +172,8 @@ function paintPfdStatic(ctx, L) {
   ctx.fillStyle = C.line; ctx.fillRect(cx - 76, TOP_H + 6, 1.5, 22); ctx.fillRect(cx + 75, TOP_H + 6, 1.5, 22);
   ctx.fillStyle = C.tape; ctx.fillRect(asi.x, asi.y, asi.w, asi.h); ctx.fillRect(alt.x, alt.y, alt.w, alt.h);
   box(ctx, asi.x, asi.y + asi.h + 2, asi.w, 26, C.black, C.dim, 1.5); text(ctx, "TAS", asi.x + 5, asi.y + asi.h + 15, 13, C.white);
-  box(ctx, alt.x, alt.y - 30, alt.w, 28, C.black, C.dim, 1.5);
-  box(ctx, alt.x, alt.y + alt.h + 2, alt.w, 26, C.black, C.dim, 1.5);
   paintVsiStatic(ctx, L.vsi, cy);
   paintRollScale(ctx, cx, cy, L.roll);
-  paintHsiStatic(ctx, L.hsi);
-  box(ctx, L.x0 + 8, 696, 132, 30, C.black, C.dim, 1.5); text(ctx, "OAT", L.x0 + 15, 711, 15, C.white);
 }
 function paintRose(ctx, r) {
   const c = r + 2;
@@ -310,8 +234,6 @@ function eisValue(V, key) {
   const e = V.eng;
   return key === "ff" ? num(e.ff_gph) : key === "oilP" ? num(e.oilP) : key === "oilT" ? num(e.oilT_f) : key === "cht" ? num(e.cht_f) : key === "egt" ? num(e.egt_f) : V.vac;
 }
-// a red X over a value whose data is invalid (the G1000's way of showing it)
-function redX(ctx, x, y, w, h) { seg(ctx, x, y, x + w, y + h, C.red, 3); seg(ctx, x, y + h, x + w, y, C.red, 3); }
 function drawEisDyn(ctx, V, G, K, now) {   // origin at the top of the strip
   if (!V.eisOk) {   // no engine unit: every gauge of the strip crossed out, no pointer and no number
     const { cx, cy, r } = G.dial;
@@ -403,14 +325,6 @@ function drawAcSymbol(ctx, cx, cy, s) {   // single-cue symbol, yellow, with the
   box(ctx, cx - 152 * s, cy - 3.5 * s, 32 * s, 7 * s, C.yellow, "#000", 1.5);
   box(ctx, cx + 120 * s, cy - 3.5 * s, 32 * s, 7 * s, C.yellow, "#000", 1.5);
 }
-function drawFdBars(ctx, cx, cy, V, ppd) {
-  const a = V.ap;
-  const dp = typeof a.cmd_pitch_deg === "number" ? a.cmd_pitch_deg - V.pitch : 0;
-  const dr = typeof a.cmd_roll_deg === "number" ? a.cmd_roll_deg - V.roll : 0;
-  ctx.save(); ctx.translate(cx, cy - clamp(dp, -20, 20) * ppd); ctx.rotate(clamp(dr, -45, 45) * D2R);
-  poly(ctx, [-96, 30, 0, -4, 96, 30, 86, 36, 0, 8, -86, 36], C.magenta, "#000", 1.5);
-  restore(ctx);
-}
 // speed tape: T = {x, y, w, h}; o = { ppk (px per knot), s (scale of the readout and labels) }
 function drawSpeedTape(ctx, T, ias, K, o) {
   const s = o.s, cy = T.y + T.h / 2, yOf = (v) => cy - (v - ias) * o.ppk, half = T.h / 2 / o.ppk;
@@ -486,79 +400,6 @@ function drawVsi(ctx, L, V) {
   poly(ctx, [x + 2, y, x + 13, y - 12, x + w + 5, y - 12, x + w + 5, y + 12, x + 13, y + 12], C.black, C.white, 1.5);
   if (Math.abs(V.vs) >= 100) text(ctx, String(Math.round(Math.abs(V.vs) / 50) * 50), x + 13 + (w - 8) / 2, y, 15, C.white, "center");
 }
-function drawHsi(ctx, H, V, rose) {
-  const { cx, cy, r } = H, hdg = V.hdg;
-  if (!V.ahrsOk) {   // IM 3-20: red X over the HSI; the selected heading and course stay (pilot settings)
-    ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, TAU); ctx.fillStyle = C.black; ctx.fill();
-    redX(ctx, cx - r, cy - r, 2 * r, 2 * r);
-    text(ctx, "---°", cx + 2, cy - r - 32, 24, C.white, "center");
-    const b = num(V.ap.hdg_bug_deg, NaN), c = num(V.nav.crs_deg, NaN);
-    text(ctx, Number.isFinite(b) ? hdg3(b) + "°" : "---°", cx - r - 26, cy - r + 44, 20, C.cyan, "right");
-    text(ctx, Number.isFinite(c) ? hdg3(c) + "°" : "---°", cx + r + 126, cy - r + 44, 20, C.green, "right");
-    return;
-  }
-  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-hdg * D2R); ctx.drawImage(rose, -rose.width / 2, -rose.height / 2); restore(ctx);
-  const crs = num(V.nav.crs_deg, NaN);
-  if (Number.isFinite(crs)) {   // course pointer (NAV1, green) with the deviation bar and dots
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(sdiff(crs, hdg) * D2R);
-    ctx.strokeStyle = C.white; ctx.lineWidth = 2;
-    for (const dx of [-0.5, -0.25, 0.25, 0.5]) { ctx.beginPath(); ctx.arc(dx * r, 0, 5, 0, TAU); ctx.stroke(); }
-    const dev = clamp(num(V.nav.cdi_dots), -2.5, 2.5) * 0.25 * r;
-    ctx.strokeStyle = C.green; ctx.lineWidth = 6; ctx.lineCap = "butt"; ctx.beginPath();
-    ctx.moveTo(0, -0.44 * r); ctx.lineTo(0, -r + 30); ctx.moveTo(0, 0.44 * r); ctx.lineTo(0, r - 12); ctx.moveTo(dev, -0.38 * r); ctx.lineTo(dev, 0.38 * r);
-    ctx.stroke();
-    poly(ctx, [0, -r + 9, -12, -r + 32, 12, -r + 32], C.green, null);
-    restore(ctx);
-  }
-  const bug = num(V.ap.hdg_bug_deg, NaN);
-  if (Number.isFinite(bug)) {
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(sdiff(bug, hdg) * D2R);
-    poly(ctx, [-11, -r - 1, 11, -r - 1, 11, -r + 10, 5, -r + 10, 0, -r + 4, -5, -r + 10, -11, -r + 10], C.cyan, "#000", 1);
-    restore(ctx);
-  }
-  const trend = V.turn * 6;   // heading in 6 s
-  if (Math.abs(trend) > 0.3) {
-    const a = clamp(trend, -26, 26) * D2R;
-    ctx.beginPath(); ctx.arc(cx, cy, r + 12, -Math.PI / 2, -Math.PI / 2 + a, a < 0); ctx.strokeStyle = C.magenta; ctx.lineWidth = 5; ctx.stroke();
-    if (Math.abs(trend) > 26) {
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
-      poly(ctx, [Math.sign(trend) * 10, -r - 12, 0, -r - 20, 0, -r - 4], C.magenta, null);
-      restore(ctx);
-    }
-  }
-  planeShape(ctx, cx, cy, 0, 0.95);
-  text(ctx, hdg3(hdg) + "°", cx + 2, cy - r - 32, 24, C.white, "center");
-  text(ctx, Number.isFinite(bug) ? hdg3(bug) + "°" : "---°", cx - r - 26, cy - r + 44, 20, C.cyan, "right");
-  text(ctx, Number.isFinite(crs) ? hdg3(crs) + "°" : "---°", cx + r + 126, cy - r + 44, 20, C.green, "right");
-}
-function drawTopDyn(ctx, V) {
-  const r = V.radio, nav = radioPairs(r, "nav"), com = radioPairs(r, "com"), mic = r.mic === "COM2" ? 1 : 0;
-  for (let i = 0; i < 2; i++) {
-    const y = i ? ROW2 : ROW1;
-    text(ctx, freq(nav[i][1], 2), 144, y, 20, C.white, "right");
-    text(ctx, freq(nav[i][0], 2), 180, y, 20, i === 0 ? C.green : C.white);
-    text(ctx, freq(com[i][0], 3), 850, y, 20, i === mic ? C.green : C.white, "right");
-    text(ctx, freq(com[i][1], 3), 962, y, 20, C.white, "right");
-    text(ctx, i ? "COM2" : "COM1", 1016, y, 15, i === mic ? C.green : C.white, "right");
-  }
-  if (r.tx) { const y = mic ? ROW2 : ROW1; box(ctx, 734, y - 10, 34, 20, C.green, null, 0, 3); text(ctx, "TX", 751, y + 1, 14, C.black, "center"); }
-  text(ctx, Math.round(Math.max(0, V.gs)) + "KT", 346, ROW1, 18, C.magenta);
-  text(ctx, hdg3(V.trk) + "°", 504, ROW1, 18, C.magenta);
-}
-function drawAfcs(ctx, L, V) {
-  const a = V.ap, y = TOP_H + 18, cx = L.cx;
-  if (!(a.on || a.fd)) return;
-  text(ctx, a.lmode || "ROL", cx - 120, y, 21, C.green, "center");
-  if (a.armed_l) text(ctx, String(a.armed_l), cx - 200, y, 18, C.white, "center");
-  if (a.on) text(ctx, "AP", cx, y, 21, C.green, "center");
-  const vm = a.vmode || "PIT";
-  text(ctx, vm, cx + 104, y, 21, C.green, "center");
-  let ref = "";
-  if (vm === "VS" && typeof a.vs_fpm === "number") ref = (a.vs_fpm > 0 ? "+" : "") + Math.round(a.vs_fpm) + "FPM";
-  else if (vm === "ALT") { const h = num(a.alt_ref_ft, num(a.alt_sel_ft, NaN)); if (Number.isFinite(h)) ref = Math.round(h) + "FT"; }
-  if (ref) text(ctx, ref, cx + 134, y, 18, C.white, "left", 700, 92);
-  else if (a.armed_v) text(ctx, String(a.armed_v), cx + 180, y, 18, C.white, "center");
-}
 function drawAnnun(ctx, L, V, K) {
   const act = V.annun.map(String);
   if (!act.length) return;
@@ -573,15 +414,17 @@ function drawAnnun(ctx, L, V, K) {
 /**
  * @param {{ P: { v(id: string): any, has?(id: string): boolean, tachGreen?(altFt: number): number[] }, variant?: string, airport?: object }} opts
  */
-export function createDisplays({ P, variant = "2017-2022", airport = null } = {}) {
+export function createDisplays({ P, variant = "2017-2022", airport = null, world = null, canvas = null } = {}) {
   const K = readParams(P);
   const defVariant = variant === "2023+" ? "2023+" : "2017-2022";
+  // the inset map's terrain colours: red within the first height of our altitude, yellow within the second (CRG p82)
+  const terrainBands = typeof P.has === "function" && P.has("av.terrain_bands_ft") ? P.v("av.terrain_bands_ft") : null;
   const cv = {}, cx2 = {};
-  for (const n of NAMES) { cv[n] = makeCanvas(DISPLAY_SIZES[n][0], DISPLAY_SIZES[n][1]); cx2[n] = cv[n].getContext("2d"); }
+  for (const n of NAMES) { cv[n] = makeCanvas(DISPLAY_SIZES[n][0], DISPLAY_SIZES[n][1], canvas); cx2[n] = cv[n].getContext("2d"); }
   let cache = new Map();
   const layer = (key, w, h, paint) => {
     let c = cache.get(key);
-    if (!c) { c = makeCanvas(w, h); const g = c.getContext("2d"); paint(g); cache.set(key, c); }
+    if (!c) { c = makeCanvas(w, h, canvas); const g = c.getContext("2d"); paint(g); cache.set(key, c); }
     return c;
   };
   const eisLay = { "2017-2022": eisLayout(K, "2017-2022"), "2023+": eisLayout(K, "2023+") };
@@ -594,8 +437,9 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
   const stat = {}; const resetStats = () => { for (const n of NAMES) stat[n] = { count: 0, sum: 0, max: 0 }; }; resetStats();
 
   // ------------------------------------------------ PFD (also the reversionary MFD)
-  function drawPfd(ctx, V, rev, now) {
-    const L = rev ? LAY.rev : LAY.norm;
+  // unit: the physical display drawn ("pfd" or "mfd" in reversion): its own softkeys (sim/avionics.js softkeysOf)
+  function drawPfd(ctx, V, rev, now, unit = "pfd") {
+    const L = rev ? LAY.rev : LAY.norm, A = V.A, p = A.pfd;
     if (V.ahrsOk) drawAttitude(ctx, (g) => { g.beginPath(); g.rect(L.x0, TOP_H, 1024 - L.x0, SOFT_Y - TOP_H); }, L.cx, L.cy, V.pitch, V.roll, L.ppd, L.ladder, 60, 18, 700);
     else { ctx.fillStyle = C.black; ctx.fillRect(L.x0, TOP_H, 1024 - L.x0, SOFT_Y - TOP_H); }
     ctx.drawImage(pfdLayer(rev), 0, 0);
@@ -604,32 +448,40 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
       ctx.save(); ctx.translate(0, TOP_H); drawEisDyn(ctx, V, eisLay[V.variant], K, now); restore(ctx);
     }
     if (V.ahrsOk) {
+      drawUaChevrons(ctx, L, V, A);
       drawRollPointer(ctx, L.cx, L.cy, L.roll, V.roll, V.slip, 1);
-      if (V.ap.fd || V.ap.on) drawFdBars(ctx, L.cx, L.cy, V, L.ppd);
+      drawFdAv(ctx, L, V, A);
       drawAcSymbol(ctx, L.cx, L.cy, 1);
     } else {   // IM 3-20: red X over the attitude indicator (between the tapes, down to the HSI)
       const x0 = L.asi.x + L.asi.w + 12, x1 = L.alt.x - 12, y0 = TOP_H + 40, y1 = L.hsi.cy - L.hsi.r - 60;
       redX(ctx, x0, y0, x1 - x0, y1 - y0);
     }
+    const sel = p.altSel && p.altSel.shown !== false ? num(p.altSel.ft, NaN) : NaN;
     if (V.adcOk) {
       drawSpeedTape(ctx, L.asi, V.ias, K, { ppk: 6, s: 1 });
-      drawAltTape(ctx, L.alt, V.alt, num(V.ap.alt_sel_ft, NaN), { ppf: 0.6, s: 1, step: V.altStep });
+      drawSpeedRefs(ctx, L.asi, V.ias, A, 6);
+      drawAltTape(ctx, L.alt, V.alt, sel, { ppf: 0.6, s: 1, step: V.altStep });
       drawVsi(ctx, L, V);
     } else {   // IM 3-19: red X over the airspeed and altitude indicators (and the vertical speed, from the same computer)
       for (const T of [L.asi, L.alt, L.vsi]) { box(ctx, T.x, T.y, T.w, T.h, C.black, C.dim, 1); redX(ctx, T.x, T.y, T.w, T.h); }
     }
-    drawHsi(ctx, L.hsi, V, roseLayer());
-    drawTopDyn(ctx, V);
-    drawAfcs(ctx, L, V);
+    drawHsiAv(ctx, L, V, A, roseLayer(), now);
+    drawHsiSide(ctx, L, V, A);
+    drawTopBar(ctx, V, A);
+    drawAfcsBar(ctx, L, A, now);
     drawAnnun(ctx, L, V, K);
-    const { asi, alt } = L, sel = num(V.ap.alt_sel_ft, NaN), baro = num(V.nav.baro_inhg, NaN);
+    const { asi } = L;
     text(ctx, V.adcOk ? Math.round(Math.max(0, V.tas)) + "KT" : "---KT", asi.x + asi.w - 5, asi.y + asi.h + 15, 18, C.white, "right");
-    if (Number.isFinite(sel)) {
-      poly(ctx, [alt.x + 6, alt.y - 26, alt.x + 15, alt.y - 26, alt.x + 15, alt.y - 19, alt.x + 11, alt.y - 16, alt.x + 15, alt.y - 13, alt.x + 15, alt.y - 6, alt.x + 6, alt.y - 6], C.cyan, null);
-      text(ctx, String(Math.round(sel)), alt.x + alt.w - 6, alt.y - 15, 20, C.cyan, "right");
+    drawAltBoxes(ctx, L, V, A, now);
+    if (!p.oat || p.oat.shown !== false) {   // CRG p110: the OAT box leaves the screen in an unusual attitude
+      const o = L.oat;
+      box(ctx, o.x, o.y, o.w, o.h, C.black, C.dim, 1.5); text(ctx, "OAT", o.x + 6, o.y + o.h / 2, 14, C.white);
+      text(ctx, V.oat === null || !V.adcOk ? "--°C" : Math.round(V.oat) + "°C", o.x + o.w - 6, o.y + o.h / 2, 18, C.white, "right");
     }
-    text(ctx, Number.isFinite(baro) ? baro.toFixed(2) + "IN" : "--.--IN", alt.x + alt.w / 2, alt.y + alt.h + 15, 18, C.cyan, "center");
-    text(ctx, V.oat === null || !V.adcOk ? "--°C" : Math.round(V.oat) + "°C", L.x0 + 132, 711, 18, C.white, "right");
+    drawInset(ctx, L, V, A, world, terrainBands);
+    drawWindows(ctx, L, A);
+    drawXpdrBox(ctx, L, A);
+    drawSoftkeys(ctx, (A[unit] || p).softkeys, now);
   }
 
   // ------------------------------------------------ MFD: engine strip + north-up airport map
@@ -680,9 +532,10 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
   }
   function drawMfd(ctx, V, now) {
     ctx.drawImage(mfdLayer(V.variant), 0, 0);
-    drawTopDyn(ctx, V);
+    drawTopBar(ctx, V, V.A);
     ctx.save(); ctx.translate(0, TOP_H); drawEisDyn(ctx, V, eisLay[V.variant], K, now); restore(ctx);
     drawMap(ctx, V);
+    drawSoftkeys(ctx, V.A.mfd && V.A.mfd.softkeys, now);
   }
 
   // ------------------------------------------------ GI 275 (2023+): attitude with speed and altitude tapes around it
@@ -856,11 +709,15 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
   const sigEis = (V, now) => { const e = V.eng, f = V.fuel, el = V.elec, rpm = num(e.rpm);
     if (!V.eisOk) return `${V.variant},X`;
     return `${V.variant},${q(V.eisV.mainV, 0.1)},${q(V.eisV.essV, 0.1)},${q(rpm, 10)},${q(e.ff_gph, 0.1)},${q(e.oilP, 1)},${q(e.oilT_f, 1)},${q(e.cht_f, 1)},${q(e.egt_f, 2)},${q(f.l_gal, 0.1)},${q(f.r_gal, 0.1)},${q(el.mainV, 0.1)},${q(el.essV, 0.1)},${q(el.battA, 0.1)},${q(el.stbyA, 0.1)},${q(V.vac, 0.1)},${q(e.hobbs_h, 0.1)},${q(V.alt, 100)},${rpm >= K.rpmRed ? Math.floor(now / 400) % 2 : "-"}`; };
-  const pfdRev = (V) => V.rev || !V.mfdOn, mfdRev = (V) => V.rev || !V.pfdOn;
+  // the PFD shows the engine strip in reversion, without the MFD, and while the avionics put it there (engine start, IM 7-9)
+  const pfdRev = (V) => V.rev || !V.mfdOn || !!(V.A.live && V.A.pfd.eis), mfdRev = (V) => V.rev || !V.pfdOn;
+  // a display whose avionics unit is off or still starting (sim/avionics.js unitView: off, boot)
+  const dark = (V, u) => V.A.live && V.A[u] && V.A[u].phase === "off", booting = (V, u) => V.A.live && V.A[u] && V.A[u].phase === "boot";
+  const insetSig = (V) => (V.A.pfd.inset && V.A.pfd.inset.shown ? `${q(V.map.x_m, 2)},${q(V.map.z_m, 2)}` : "");
   const SIG = {
-    pfd: (V, now) => (!V.pfdOn ? "off" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) : ""}|${V.adcOk}${V.ahrsOk}`),
-    mfd: (V, now) => (!V.mfdOn ? "off" : mfdRev(V) ? `R|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${sigEis(V, now)}|${V.adcOk}${V.ahrsOk}`
-      : `M|${sigEis(V, now)}|${sigTop(V)}|${q(V.map.x_m, 1)},${q(V.map.z_m, 1)},${q(num(V.map.hdg_deg, V.hdg), 1)},${ringNm(V)},${aptId(V.map.airport)}`),
+    pfd: (V, now) => (!V.pfdOn || dark(V, "pfd") ? "off" : booting(V, "pfd") ? "boot" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) : ""}|${V.adcOk}${V.ahrsOk}|${unitSig(V.A, "pfd", now, true)}|${insetSig(V)}`),
+    mfd: (V, now) => (!V.mfdOn || dark(V, "mfd") ? "off" : booting(V, "mfd") ? "boot" : mfdRev(V) ? `R|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${sigEis(V, now)}|${V.adcOk}${V.ahrsOk}|${unitSig(V.A, "mfd", now, true)}|${insetSig(V)}`
+      : `M|${sigEis(V, now)}|${sigTop(V)}|${unitSig(V.A, "mfd", now, false)}|${q(V.map.x_m, 1)},${q(V.map.z_m, 1)},${q(num(V.map.hdg_deg, V.hdg), 1)},${ringNm(V)},${aptId(V.map.airport)}`),
     gi275: (V) => (!V.giOn ? "off" : `${q(V.sb.ias, 0.1)},${q(V.sb.alt, 1)},${q(V.sb.pitch, 0.05)},${q(V.sb.roll, 0.05)},${q(V.hdg, 0.5)},${q(V.slip, 0.02)},${V.nav.gi275_baro_inhg},${V.giBatt},${q(V.altStep, 1)},${JSON.stringify(V.nav.gi275 || null)}`),
     standby: (V, now) => `${q(V.sb.ias, 0.2)},${q(V.sb.alt, 2)},${q(V.sb.pitch, 0.1)},${q(V.sb.roll, 0.1)},${V.nav.sb_baro_inhg},${V.sb.aiFlag ? q(Number.isFinite(V.t) ? V.t * 1000 : now, 33) : "-"}`,
     compass: (V) => `${q(V.hdg, 0.2)}`,
@@ -868,8 +725,8 @@ export function createDisplays({ P, variant = "2017-2022", airport = null } = {}
   };
   const black = (ctx, n) => { ctx.fillStyle = C.black; ctx.fillRect(0, 0, DISPLAY_SIZES[n][0], DISPLAY_SIZES[n][1]); };
   const PAINT = {
-    pfd: (ctx, V, now) => (V.pfdOn ? drawPfd(ctx, V, pfdRev(V), now) : black(ctx, "pfd")),
-    mfd: (ctx, V, now) => (!V.mfdOn ? black(ctx, "mfd") : mfdRev(V) ? drawPfd(ctx, V, true, now) : drawMfd(ctx, V, now)),
+    pfd: (ctx, V, now) => (!V.pfdOn || dark(V, "pfd") ? black(ctx, "pfd") : booting(V, "pfd") ? drawBoot(ctx, "PFD") : drawPfd(ctx, V, pfdRev(V), now, "pfd")),
+    mfd: (ctx, V, now) => (!V.mfdOn || dark(V, "mfd") ? black(ctx, "mfd") : booting(V, "mfd") ? drawBoot(ctx, "MFD") : mfdRev(V) ? drawPfd(ctx, V, true, now, "mfd") : drawMfd(ctx, V, now)),
     gi275: (ctx, V) => (V.giOn ? drawGi(ctx, V) : black(ctx, "gi275")),
     standby: (ctx, V, now) => drawStandby(ctx, V, now),
     compass: (ctx, V) => drawCompass(ctx, V),
