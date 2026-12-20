@@ -408,6 +408,7 @@
     { "id": "sys.fuel_line_gal", "value": 0.03, "unit": "gal", "condition": "الوقود في الأنابيب بعد الخزان وصمام القطع: يُبقي المحرك دائراً ثواني بعد انقطاع الوقود", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.flaps_rate_dps", "value": 3.5, "unit": "°/s", "condition": "سرعة حركة القلابات الكهربائية نحو موضع الذراع", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.air_start", "value": [3000, 100, 2300], "unit": "ft, KTAS, RPM", "condition": "بداية اللعبة في الجو (start: air): الارتفاع والسرعة الحقيقية والدورات", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "sys.teleport_downwind", "value": [900, 80], "unit": "m, KIAS", "condition": "النقل إلى الـdownwind (__sim.teleport): بُعد مسار الـdownwind الجانبي عن خط وسط المدرج، والسرعة عليه بالقلابات مرفوعة، على ارتفاع الدورة ومقابل العتبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.hobbs_start_h", "value": 1250.0, "unit": "h", "condition": "قراءة عداد ساعات التشغيل عند بداية اللعبة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.ap_vs_step_fpm", "value": 100, "unit": "ft/min", "condition": "تغيير معدل الصعود المختار بكل ضغطة UP أو DN في وضع VS، وتقريب المعدل عند اختيار VS", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.ap_vs_max_fpm", "value": 1500, "unit": "ft/min", "condition": "أقصى معدل صعود أو نزول يختاره الطيار الآلي المبسّط", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
