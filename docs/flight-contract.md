@@ -1573,7 +1573,7 @@ pilot owns the power.
   glass cab on top) and `eye_h_m` (the controllers' eye, for a tower view). A tower only where `towered` is true.
 - Users that were there before (sim/nav.js, sim/ground.js, avionics, the MFD and PFD maps, tools/flight/controls_check,
   tools/legacy/c172_gen) ignore the new keys; the flight page bundles world.json, so it grows by about 15 KB unminified.
-- Test: `tests/sim/world_std.test.mjs` (6 tests).
+- Test: `tests/sim/world_std.test.mjs` (7 tests; the structures check exact footprints, review L3).
 
 ### `sim/markings.js` (W1, ق109)
 Pure; imports `FT` from `./atmosphere.js` only. `std` = `world.standards`, its `markings` block, or the bare values.
@@ -1597,7 +1597,7 @@ Pure; imports `FT` from `./atmosphere.js` only. `std` = `world.standards`, its `
   each end, 3 shortened ×0.794 in the middle), 4 aiming bars, 10 touchdown zone bars at 27 (3 pairs at 520 ft, 2 at
   1,520 ft), 2 edge stripes; 8 taxiway centerline pieces, 18 lead-line pieces (at A2), 48 hold-marking pieces. 136
   rectangles. XNKL 75, XJBL 69.
-- Test: `tests/sim/markings.test.mjs` (13 tests; every corner of every rectangle on paved ground by `sim/ground.js`).
+- Test: `tests/sim/markings.test.mjs` (15 tests, two from review L1 and L2; every corner of every rectangle on paved ground by `sim/ground.js`).
 
 ### `sim/papi.js` (W2, ق110, ق111)
 Pure; imports `FT` from `./atmosphere.js` only.
@@ -1623,5 +1623,6 @@ Pure; imports `FT` from `./atmosphere.js` only.
   light from `papiLights(cameraPos, site, std)`: `white` mixes the white and red, `intensity` scales it (0: not drawn).
   The units face `out`; nothing is drawn behind them. `papi.range_sm` gives the visual range by day / night for fading.
 - Structures: boxes from `airport.structures` (front faces `hdg`), the tower with its cab; their places and sizes are
-  game values and stay clear of every paved area (tested).
+  game values and stay clear of every paved area (tested on the whole footprint: exact distance from every runway
+  rectangle, taxiway capsule, ramp polygon and other box, at least 10.9 m today; review L3).
 - Runway end ids with letters or a lone "1" throw in `designatorText`: a new runway needs its glyphs first.

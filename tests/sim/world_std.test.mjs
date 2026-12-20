@@ -129,6 +129,66 @@ test("runway ends: a marking category from Table 2-1 and a PAPI type; precision 
   assert.deepEqual(x.map((e) => [e.id, e.marking, e.papi]), [["09", "nonprecision", "L-880"], ["27", "precision", "L-880"]]);
 });
 
+// ---- exact clearance of the structures from the paved areas (review L3: five sample points per box missed a taxiway
+// passing between them). The paved model is sim/ground.js's: runway rectangles (a → b ± width_m/2), taxiway capsules
+// (within width_m/2 of a segment), ramp polygons.
+
+// the footprint of a structure: its box (the tower: the larger of the shaft and the cab), corners in order
+function footprint(s) {
+  const h = s.hdg * D2R, f = [Math.sin(h), -Math.cos(h)], r = [Math.cos(h), Math.sin(h)];
+  const sz = s.kind === "tower" ? [Math.max(s.size_m[0], s.cab_m[0]), Math.max(s.size_m[1], s.cab_m[1])] : s.size_m;
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [s.pos[0] + i * r[0] * sz[0] / 2 + j * f[0] * sz[1] / 2, s.pos[1] + i * r[1] * sz[0] / 2 + j * f[1] * sz[1] / 2]);
+}
+const ptSeg = (p, a, b) => {
+  const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz;
+  const t = l2 > 0 ? Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / l2)) : 0;
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dz);
+};
+const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+const segsCross = (a, b, c, d) => {
+  const d1 = cross(c, d, a), d2 = cross(c, d, b), d3 = cross(a, b, c), d4 = cross(a, b, d);
+  return ((d1 > 0) !== (d2 > 0)) && ((d3 > 0) !== (d4 > 0));
+};
+const segSeg = (a, b, c, d) => (segsCross(a, b, c, d) ? 0 : Math.min(ptSeg(a, c, d), ptSeg(b, c, d), ptSeg(c, a, b), ptSeg(d, a, b)));
+const inPoly = (P, p) => {
+  let inside = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++) {
+    const [xi, zi] = P[i], [xj, zj] = P[j];
+    if ((zi > p[1]) !== (zj > p[1]) && p[0] < ((xj - xi) * (p[1] - zi)) / (zj - zi) + xi) inside = !inside;
+  }
+  return inside;
+};
+const edges = (P) => P.map((p, i) => [p, P[(i + 1) % P.length]]);
+// distance between a polygon and a segment (0 when they touch or the segment lies inside)
+const polySeg = (P, a, b) => (inPoly(P, a) || inPoly(P, b) ? 0 : Math.min(...edges(P).map(([c, d]) => segSeg(a, b, c, d))));
+// distance between two polygons (0 when they overlap or one holds the other)
+const polyPoly = (P, Q) => (P.some((p) => inPoly(Q, p)) || Q.some((q) => inPoly(P, q)) ? 0 : Math.min(...edges(P).map(([a, b]) => polySeg(Q, a, b))));
+
+// every structure's clearance from every paved area and every other structure of its airport (m; ≤ 0 = on it)
+function clearances(world) {
+  const out = [];
+  for (const a of world.airports) {
+    const boxes = (a.structures || []).map((s) => ({ s, P: footprint(s) }));
+    for (const { s, P } of boxes) {
+      for (const r of a.runways || []) {
+        const L = Math.hypot(r.b[0] - r.a[0], r.b[1] - r.a[1]), n = [-(r.b[1] - r.a[1]) / L * r.width_m / 2, (r.b[0] - r.a[0]) / L * r.width_m / 2];
+        const R = [[r.a[0] + n[0], r.a[1] + n[1]], [r.b[0] + n[0], r.b[1] + n[1]], [r.b[0] - n[0], r.b[1] - n[1]], [r.a[0] - n[0], r.a[1] - n[1]]];
+        out.push({ apt: a.ident, id: s.id, what: "runway " + r.id, d: polyPoly(P, R) });
+      }
+      for (const t of a.taxiways || []) {
+        let d = Infinity;
+        for (let i = 1; i < t.points.length; i++) d = Math.min(d, polySeg(P, t.points[i - 1], t.points[i]) - t.width_m / 2);
+        out.push({ apt: a.ident, id: s.id, what: "taxiway " + t.id, d });
+      }
+      for (const r of a.ramps || []) out.push({ apt: a.ident, id: s.id, what: "ramp " + r.id, d: polyPoly(P, r.points) });
+    }
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      out.push({ apt: a.ident, id: boxes[i].s.id, what: "structure " + boxes[j].s.id, d: polyPoly(boxes[i].P, boxes[j].P) });
+    }
+  }
+  return out;
+}
+
 test("structures: game boxes on the grass of their airport's flat circle, clear of the runway, a tower only where there is one", () => {
   const kinds = new Set(["tower", "terminal", "hangar"]);
   for (const a of WORLD.airports) {
@@ -138,13 +198,6 @@ test("structures: game boxes on the grass of their airport's flat circle, clear 
     assert.ok(st.some((s) => s.kind === "hangar") && st.some((s) => s.kind === "terminal"), a.ident);
     assert.equal(new Set(st.map((s) => s.id)).size, st.length, `${a.ident} ids`);
     const rw = a.runways[0], u = [(rw.b[0] - rw.a[0]), (rw.b[1] - rw.a[1])], L = Math.hypot(...u);
-    const corners = (s) => {
-      const h = s.hdg * D2R, f = [Math.sin(h), -Math.cos(h)], r = [Math.cos(h), Math.sin(h)];
-      const sz = s.kind === "tower" ? [Math.max(s.size_m[0], s.cab_m[0]), Math.max(s.size_m[1], s.cab_m[1])] : s.size_m;
-      const out = [];
-      for (const i of [-1, 1]) for (const j of [-1, 1]) out.push([s.pos[0] + i * r[0] * sz[0] / 2 + j * f[0] * sz[1] / 2, s.pos[1] + i * r[1] * sz[0] / 2 + j * f[1] * sz[1] / 2]);
-      return out;
-    };
     for (const s of st) {
       assert.equal(s.source, GAME, `${a.ident} ${s.id}`);
       assert.ok(kinds.has(s.kind), s.kind);
@@ -152,18 +205,39 @@ test("structures: game boxes on the grass of their airport's flat circle, clear 
       assert.equal(s.size_m.length, 3);
       assert.ok(s.size_m.every((v) => v > 0) && s.hdg >= 0 && s.hdg < 360, `${a.ident} ${s.id}`);
       if (s.kind === "tower") assert.ok(s.cab_m.length === 3 && s.eye_h_m > s.size_m[2] && s.eye_h_m < s.size_m[2] + s.cab_m[2], "tower eye inside the cab");
-      for (const [x, z] of [s.pos, ...corners(s)]) {
-        assert.equal(G.at(x, z).surf, "grass", `${a.ident} ${s.id}: ${x},${z} on the grass`);
+      for (const [x, z] of [s.pos, ...footprint(s)]) {
         assert.ok(Math.hypot(x - a.pos[0], z - a.pos[1]) < a.flat_r_m, `${a.ident} ${s.id}: inside the flat circle`);
         // distance to the runway centerline (an infinite line): at least 150 m (game rule of this world)
         const d = Math.abs(((x - rw.a[0]) * u[1] - (z - rw.a[1]) * u[0]) / L);
         assert.ok(d >= 150, `${a.ident} ${s.id}: ${d.toFixed(0)} m from the runway centerline`);
       }
     }
-    // no two boxes overlap (their circumscribed circles are apart)
-    for (let i = 0; i < st.length; i++) for (let j = i + 1; j < st.length; j++) {
-      const ri = Math.hypot(st[i].size_m[0], st[i].size_m[1]) / 2, rj = Math.hypot(st[j].size_m[0], st[j].size_m[1]) / 2;
-      assert.ok(Math.hypot(st[i].pos[0] - st[j].pos[0], st[i].pos[1] - st[j].pos[1]) > ri + rj, `${a.ident} ${st[i].id}/${st[j].id}`);
+  }
+  // the whole footprint clear of every runway, taxiway and ramp, and of the other structures (exact geometry)
+  const c = clearances(WORLD);
+  const pairs = WORLD.airports.reduce((n, a) => { const k = a.structures.length; return n + k * (a.runways.length + a.taxiways.length + a.ramps.length) + (k * (k - 1)) / 2; }, 0);
+  assert.equal(c.length, pairs, "every pair checked");
+  for (const x of c) assert.ok(x.d > 0, `${x.apt} ${x.id}: ${x.d.toFixed(2)} m from ${x.what}`);
+  // and sim/ground.js agrees: grass on a 0.5 m grid over every footprint
+  for (const a of WORLD.airports) for (const s of a.structures) {
+    const P = footprint(s), xs = P.map((p) => p[0]), zs = P.map((p) => p[1]);
+    for (let x = Math.min(...xs); x <= Math.max(...xs); x += 0.5) for (let z = Math.min(...zs); z <= Math.max(...zs); z += 0.5) {
+      if (inPoly(P, [x, z])) assert.equal(G.at(x, z).surf, "grass", `${a.ident} ${s.id}: ${x},${z}`);
     }
   }
+});
+
+test("structures clearance check: it finds a taxiway, a ramp or a box passing between the sample points of a footprint", () => {
+  const W = JSON.parse(JSON.stringify(WORLD));
+  const X = W.airports[0];
+  // the review's probe: a 10.7 m taxiway under the XSDR terminal (50 × 14 m at [0, 280]) between its centre and corners
+  X.taxiways.push({ id: "B", points: [[12, 262], [12, 300]], width_m: 10.7 });
+  // a narrow ramp across the hangar HGR1 (30 × 20 m at [-105, 282]), no corner and not its centre inside
+  X.ramps.push({ id: "THIN", points: [[-125, 288], [-85, 288], [-85, 290], [-125, 290]] });
+  // the cab of the tower (9 × 9 m) reaching a box placed against its 6 m shaft
+  X.structures.push({ id: "SHED", kind: "hangar", name_ar: "مخزن", pos: [-200 + 3 + 3.5, 330], hdg: 0, size_m: [6, 6, 3], source: GAME });
+  const bad = clearances(W).filter((x) => !(x.d > 0)).map((x) => `${x.id}~${x.what}`).sort();
+  assert.deepEqual(bad, ["HGR1~ramp THIN", "TERM~taxiway B", "TWR~structure SHED"]);
+  const G2 = createGround(W, createNav(W));
+  assert.equal(G2.at(12, 280).surf, "paved", "the probe's taxiway is paved under the terminal");
 });
