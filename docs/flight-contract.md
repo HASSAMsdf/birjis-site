@@ -1516,5 +1516,12 @@ Where this differs from «F10: calibration» above, this wins.
   (one bisection; `--check` keeps the file's value when it meets this and one unit of its last digit below does not).
 - **Constants (R7).** The tool takes `NM`, `FT`, `isaTempC` from `sim/atmosphere.js`; a test fails if it or its test file
   writes 6076, 0.0065, 0.514444, 1.225, 1852 or 0.3048.
-- **Values now:** cd0 0.02007, e 0.7379, `eng.prop_ct` [0.1105, 0, −0.1672, 0.05654]: static thrust 2805 N at 2319 RPM, full
-  throttle 2620 / 2413 / 2294 / 2041 N at 20 / 40 / 51 / 74 kt (replaces «about 1850 N … grows a little» above).
+- **Reproducible (R6).** Stages 1, 2+3 and 5 stop only when the next step would move every unknown by less than `SETTLE`
+  (0.02) of its last written digit, or they throw «did not settle»; the stall KCAS is bisected 24 times (`STALL_HALVINGS`);
+  `Jz` is the fixed `CT_JZ` = 1, and `eng.prop_ct` is written in its shape (b0 and b3 to 4 digits, b2 = −(b0 + b3) to 6);
+  stage 6 always writes need ÷ 0.8. A calibration from the pre-F10 values or from a perturbed start writes the file's
+  digits exactly. `fdm_calibration.test.mjs` spawns `fdm_calibrate.mjs --check` (about 4 s) and calibrates from a
+  perturbed start (about 7 s).
+- **Values now:** cd0 0.02012, e 0.7381, `eng.prop_ct` [0.1105, 0, −0.16704, 0.05654]: static thrust 2806 N at 2319 RPM, full
+  throttle 2621 / 2414 / 2295 / 2041 N at 20 / 40 / 51 / 74 kt (replaces «about 1850 N … grows a little» above);
+  `fdm.trim_elev_deg` [7.701, 12.44] (the trim wheel spans [−7.701°, +12.44°]).

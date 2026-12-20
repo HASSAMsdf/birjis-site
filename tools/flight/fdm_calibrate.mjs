@@ -36,6 +36,7 @@ export const H = 1 / 120;
 const STALL_ALT_FT = 3000;     // the stall and horn trims (CAS hardly depends on it)
 const GLIDE_ALT_FT = 6000;     // the best-glide sweep
 const SIG = 4;                 // significant digits written
+const SETTLE = 0.02;           // an iteration stops when its next step is below this part of a written digit (review R6)
 const ROT_MARGIN_DEG = 1;      // the takeoff rotation stops this far below the tail-strike pitch (ق100)
 const ROT_EARLY_KT = 3;        // the rotation starts this many KIAS before the IM's liftoff speed
 const ROT_RATE_DPS = 3;       // the rotation: the pitch command rises this fast to its target ...
@@ -55,8 +56,11 @@ const XW_KY = 0.5, XW_KV = 3, XW_BANK_MAX = 15, XW_KPHI = 0.05, XW_KP = 0.3, XW_
 const clamp1 = (x) => Math.max(-1, Math.min(1, x));
 const MU_LO = 0.05, MU_HI = 1;  // stage 4 searches gear.mu_brake inside these (review R2: never an unbounded step)
 const MU_BISECT = 14;          // bisections of [MU_LO, MU_HI]: about 6e-5, below the written 4th digit
-const TOL_STALL_KT = 0.02, TOL_23 = [0.15, 0.005, 2, 0.05], TOL_HORN_KT = 0.03, TOL_TRIM_USE = 0.005;
+const TOL_STALL_KT = 0.02, TOL_23 = [0.15, 0.005, 2, 0.05], TOL_HORN_KT = 0.03;
 const CT_SCAN = 200;           // points of [0, Jz] where the fitted Ct must not rise (review R4)
+// the zero-thrust advance ratio the fit keeps (ق100): the F9 curve's zero (1.0001), rounded. A fixed number, not the
+// file's own zero, which moved with each written rounding, so a calibration from any start gives the same values (review R6)
+const CT_JZ = 1;
 
 export const DEEP = { at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 };
 export const FLAT = { at: () => ({ h_m: 0, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => 0 };
@@ -89,6 +93,7 @@ export function lab(json, over = {}) {
 }
 
 const fdmAt = (L, isa_dev_c = 0, ground = DEEP) => createFdm(L.P, { af: L.AF, ground, wx: { isa_dev_c } });
+const STALL_HALVINGS = 24;
 const edge = (bad, lo, hi, n = 16) => { for (let i = 0; i < n; i++) { const m = 0.5 * (lo + hi); if (bad(m)) lo = m; else hi = m; } return hi; };
 
 // ---------------------------------------------------------------- steady measurements (sim/trim.js)
@@ -98,7 +103,9 @@ function idleTrim(L, kcas, flaps, bank = 0, load = L.FWD) {
 }
 /** The stall KCAS: the slowest steady idle glide (wings level or a steady turn at that bank) with no stalled wing strip. */
 export function stallKcas(L, flaps, bank = 0) {
-  return edge((k) => { const r = idleTrim(L, k, flaps, bank); return !r.ok || r.stalled.l || r.stalled.r; }, 25, 110);
+  // 24 halvings: 5e-6 kt, far below one written digit of fdm.clmax_flaps (16 left a 0.0013 kt staircase, about 0.14 of a
+  // digit, on which stage 1 stopped at a different point for each start: review R6)
+  return edge((k) => { const r = idleTrim(L, k, flaps, bank); return !r.ok || r.stalled.l || r.stalled.r; }, 25, 110, STALL_HALVINGS);
 }
 /** The horn's KCAS above that stall (the same trims). */
 export function hornMargin(L, flaps, vs = stallKcas(L, flaps)) {
@@ -310,6 +317,15 @@ export function landing(L, tempC, o = {}) {
 // ---------------------------------------------------------------- the stages
 const round = (x) => (x === 0 ? 0 : +x.toPrecision(SIG));
 const roundV = (v) => (Array.isArray(v) ? v.map(round) : round(v));
+/**
+ * The written form of a value. eng.prop_ct keeps its shape when written (review R6): b0 and b3 to SIG digits, b1 = 0, and
+ * b2 = −(b0 + b3) to SIG + 2 digits, so the written curve still has its zero at CT_JZ = 1 and reads back as the same (b, c).
+ */
+const roundId = (id, v) => {
+  if (id !== "eng.prop_ct" || v[1] !== 0) return roundV(v);
+  const b0 = round(v[0]), b3 = round(v[3]);
+  return [b0, 0, +(-(b0 + b3)).toPrecision(SIG + 2), b3];
+};
 const STALL_FLAPS = [[0, 0], [10, 1], [30, 3]];            // [flaps, index in fdm.clmax_flaps]
 export const targets = (P) => {
   const st = P.v("stall.table_fwd_cg");
@@ -332,25 +348,30 @@ export function stage1(json, cur, log) {
     const vs = STALL_FLAPS.map(([fl]) => stallKcas(L, fl));
     const err = vs.map((v, i) => v - T.stall[i]);
     log(`  stage 1 it ${it}: clmax ${c.map((x) => x.toFixed(4))} stall ${vs.map((v) => v.toFixed(3))}`);
-    if (Math.max(...err.map(Math.abs)) < TOL_STALL_KT) return { "fdm.clmax_flaps": c };
-    STALL_FLAPS.forEach(([, k], i) => { c[k] *= (vs[i] / T.stall[i]) ** 2; });
-    c[2] = 0.5 * (c[1] + c[3]);
+    const n = c.slice();
+    STALL_FLAPS.forEach(([, k], i) => { n[k] *= (vs[i] / T.stall[i]) ** 2; });
+    n[2] = 0.5 * (n[1] + n[3]);
+    // met, and the next step would not move a written digit (review R6: the same digits from any start)
+    if (Math.max(...err.map(Math.abs)) < TOL_STALL_KT && n.every((v, i) => Math.abs(v - c[i]) <= SETTLE * unitSig(c[i]))) return { "fdm.clmax_flaps": c };
+    c = n;
   }
-  throw new Error(`stage 1 did not converge: fdm.clmax_flaps ${c}`);
+  throw new Error(`stage 1 did not settle: fdm.clmax_flaps ${c}`);
 }
 
 /**
  * Newton on F(x) = 0 with a forward-difference Jacobian and step halving; x0 and steps are arrays. A step is taken only
  * when it lowers the error (scaled by tol), and the result must meet tol, or it throws (review R2): a value that did not
- * converge is never written.
+ * converge is never written. With settle, meeting tol is not enough (review R6: tol alone leaves a valley in which each
+ * start stops somewhere else): it goes on until the next Newton step moves no unknown by more than SETTLE of a unit of
+ * its last written digit, so every start that converges writes the same digits.
  */
-export function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
-  let x = x0.slice(), Fx = F(x);
+export function solveN(F, x0, steps, log, tag, tol, maxIt = 8, settle = false) {
+  let x = x0.slice(), Fx = F(x), settled = !settle;
   const ok = (v) => v.every((u, i) => Math.abs(u) < tol[i]);
   if (!Fx.every(Number.isFinite)) throw new Error(`${tag}: the start ${x.map((v) => v.toPrecision(6))} gives F ${Fx}`);
   for (let it = 0; it < maxIt; it++) {
     log(`  ${tag} it ${it}: x ${x.map((v) => v.toPrecision(6))} F ${Fx.map((v) => v.toPrecision(4))}`);
-    if (ok(Fx)) break;
+    if (ok(Fx) && !settle) break;
     const n = x.length, J = [];
     for (let k = 0; k < n; k++) { const y = x.slice(); y[k] += steps[k]; const Fy = F(y); J.push(Fy.map((v, i) => (v - Fx[i]) / steps[k])); }
     // J[k][i] = dF_i/dx_k → solve Σ_k J[k][i] dx_k = −F_i
@@ -361,6 +382,7 @@ export function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
       for (let r = 0; r < n; r++) if (r !== p) { const k = A[r][p] / A[p][p]; for (let c2 = p; c2 <= n; c2++) A[r][c2] -= k * A[p][c2]; }
     }
     const dx = A.map((row, i) => row[n] / row[i]);
+    if (settle && ok(Fx) && dx.every((d, i) => Math.abs(d) <= SETTLE * unitSig(x[i]))) { settled = true; break; }
     let lam = 1, better = false;
     const norm = (v) => Math.hypot(...v.map((u, i) => u / tol[i]));
     for (let h = 0; h < 6 && !better; h++) {
@@ -371,7 +393,7 @@ export function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
     }
     if (!better) break;
   }
-  if (!ok(Fx)) throw new Error(`${tag} did not converge: x ${x.map((v) => v.toPrecision(6))} F ${Fx.map((v) => v.toPrecision(4))} (tolerance ${tol})`);
+  if (!ok(Fx) || !settled) throw new Error(`${tag} did not ${ok(Fx) ? "settle" : "converge"}: x ${x.map((v) => v.toPrecision(6))} F ${Fx.map((v) => v.toPrecision(4))} (tolerance ${tol})`);
   return { x, F: Fx };
 }
 
@@ -433,7 +455,7 @@ export function takeoffAccErrors(L) {
  * with unverified ground terms (gear.mu_roll, fdm.flap_dcd), so the free curve grew a hump; it is measured, not fitted.
  */
 export function stage23(json, cur, log) {
-  const T = targets(lab(json, cur).P), Jz = ctZero(json, cur);
+  const T = targets(lab(json, cur).P), Jz = CT_JZ;
   const F = ([cd0, e, b, c]) => {
     const L = lab(json, { ...cur, "fdm.cd0_body": cd0, "fdm.e_oswald": e, "eng.prop_ct": ctFromFlat(Jz, b, c) });
     const g = glide(L);
@@ -441,10 +463,10 @@ export function stage23(json, cur, log) {
   };
   // the start: the file's curve when it already has this shape (b1 = 0); else the curve of this shape closest to the
   // file's over the flying range (least squares on J 0.3..0.85, where the climb and cruise targets sit)
-  const [a0, , c0] = ctFactor(Jz, cur["eng.prop_ct"]);
-  const start = cur["eng.prop_ct"][1] === 0 ? [a0 / Jz, c0] : ctFitFlat(Jz, cur["eng.prop_ct"]);
+  const k = cur["eng.prop_ct"];
+  const start = k[1] === 0 ? [k[0] / (Jz * Jz), -k[3]] : ctFitFlat(Jz, k);
   const r = solveN(F, [cur["fdm.cd0_body"], cur["fdm.e_oswald"], ...start], [2e-4, 5e-3, 0.002, 0.002],
-    log, `stages 2+3 (Jz ${Jz.toFixed(4)})`, TOL_23, 12);
+    log, `stages 2+3 (Jz ${Jz.toFixed(4)})`, TOL_23, 12, true);
   const ct = ctFromFlat(Jz, r.x[2], r.x[3]), rise = ctRise(ct, Jz);
   if (rise > 0) throw new Error(`stages 2+3: the fitted Ct ${ct} rises ${(100 * rise).toFixed(2)} % above its static value`);
   return { "fdm.cd0_body": r.x[0], "fdm.e_oswald": r.x[1], "eng.prop_ct": ct };
@@ -509,7 +531,7 @@ export function stage5(json, cur, log) {
   const L0 = lab(json, cur), [lo, hi] = targets(L0.P).horn, mid = 0.5 * (lo + hi);
   const vs = STALL_FLAPS.map(([fl]) => stallKcas(L0, fl));
   const F = ([a]) => { const L = lab(json, { ...cur, "fdm.horn_alpha_deg": a }); const m = STALL_FLAPS.map(([fl], i) => hornMargin(L, fl, vs[i])); return [0.5 * (Math.min(...m) + Math.max(...m)) - mid]; };
-  const r = solveN(F, [cur["fdm.horn_alpha_deg"]], [0.1], log, "stage 5", [TOL_HORN_KT]);
+  const r = solveN(F, [cur["fdm.horn_alpha_deg"]], [0.1], log, "stage 5", [TOL_HORN_KT], 8, true);
   return { "fdm.horn_alpha_deg": r.x[0] };
 }
 
@@ -543,8 +565,9 @@ export function trimExtremes(L) {
 export function stage6(json, cur, log) {
   const t = trimExtremes(lab(json, cur));
   log(`  stage 6: hands-off needs ${t.noseDown_deg.toFixed(2)}° nose-down and ${t.noseUp_deg.toFixed(2)}° nose-up (${t.ok ? "every case trimmed" : "a case failed"})`);
-  const cur6 = cur["fdm.trim_elev_deg"], use = [t.noseDown_deg / cur6[0], t.noseUp_deg / cur6[1]];
-  if (use.every((u) => Math.abs(u - TRIM_USE) < TOL_TRIM_USE)) return { "fdm.trim_elev_deg": cur6 };
+  if (!t.ok) throw new Error(`stage 6: a hands-off trim failed: ${JSON.stringify(t.cases.filter((c) => !c.ok))}`);
+  // a direct measure (the trims hold the elevator, not the tab), so no window around the file's value: the same
+  // earlier values give the same digits from any start (review R6)
   return { "fdm.trim_elev_deg": [t.noseDown_deg / TRIM_USE, t.noseUp_deg / TRIM_USE] };
 }
 
@@ -553,23 +576,21 @@ export const FREE = ["fdm.clmax_flaps", "fdm.cd0_body", "fdm.e_oswald", "eng.pro
 /** Run every stage from the file's values; returns the rounded values and the log. */
 export function calibrate(json, log = () => {}) {
   const cur = Object.fromEntries(FREE.map((id) => [id, json.values.find((r) => r.id === id).value]));
-  const close = (a, b) => JSON.stringify(roundV(a)) === JSON.stringify(roundV(b));
   for (let round_ = 0; round_ < 6; round_++) {
     log(`round ${round_}`);
-    const before = JSON.stringify(FREE.slice(0, 4).map((id) => roundV(cur[id])));
+    const before = JSON.stringify(FREE.slice(0, 4).map((id) => roundId(id, cur[id])));
     Object.assign(cur, stage1(json, cur, log));
     Object.assign(cur, stage23(json, cur, log));
-    const after = JSON.stringify(FREE.slice(0, 4).map((id) => roundV(cur[id])));
+    const after = JSON.stringify(FREE.slice(0, 4).map((id) => roundId(id, cur[id])));
     if (before === after) break;
   }
   // the later stages see the values as they will be written (rounded), so --check reproduces them
-  const rounded = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, roundV(v)]));
+  const rounded = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, roundId(k, v)]));
   Object.assign(cur, rounded(cur));
   Object.assign(cur, rounded(stage4(json, cur, log)));
   Object.assign(cur, rounded(stage5(json, cur, log)));
   Object.assign(cur, rounded(stage6(json, cur, log)));
-  void close;
-  return Object.fromEntries(FREE.map((id) => [id, roundV(cur[id])]));
+  return Object.fromEntries(FREE.map((id) => [id, roundId(id, cur[id])]));
 }
 
 /** The metrics a report prints (the main targets). */
@@ -614,7 +635,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (args.includes("--metrics")) { console.log(JSON.stringify(metrics(lab(json)), null, 1)); process.exit(0); }
   const vals = calibrate(json, log);
   const now = Object.fromEntries(FREE.map((id) => [id, json.values.find((r) => r.id === id).value]));
-  const diff = FREE.filter((id) => JSON.stringify(roundV(now[id])) !== JSON.stringify(vals[id]));
+  const diff = FREE.filter((id) => JSON.stringify(now[id]) !== JSON.stringify(vals[id]));
   // beyond the rounding: more than one unit of the last written digit
   const unit = unitSig;
   const beyond = diff.filter((id) => {

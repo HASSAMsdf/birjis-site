@@ -9,13 +9,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
 import { trim } from "../../sim/trim.js";
 import { createFdm } from "../../sim/fdm.js";
 import { FT, KT, DEG, G0, RHO0, isaTempC } from "../../sim/atmosphere.js";
 import { createPilot } from "./lib/pilot.mjs";
 import {
   ROOT, H, DEEP, lab, readJson, stallKcas, hornMargin, climb, vyVx, glide, cruiseErrors, vmax, takeoff, landing,
-  diffBrakeDeg, trimExtremes, landingErrors, solveN, stage4, FREE, ctRise,
+  diffBrakeDeg, trimExtremes, landingErrors, solveN, stage4, FREE, ctRise, calibrate,
 } from "../../tools/flight/fdm_calibrate.mjs";
 
 const L = lab(readJson());
@@ -30,14 +31,14 @@ const mkAir = (o = {}) => createFdm(P, { af: L.AF, ground: DEEP, ...o });
 const MISS = {
   bank60_stall_kcas: [78.64, 76.2, 72.6],            // row 2, 60° of bank, flaps 0/10/30 (IM 75/72/68)
   vy_sl_kias: 82.8,                                  // row 6 (IM 74)
-  roc_table_mean_abs_pct: 9.30, roc_table_max_abs_pct: 27.65,  // row 7 (plan: mean ≤ 7 %, each ±12 %)
-  ceiling_ft: 15936,                                 // row 9 (IM 14 000)
+  roc_table_mean_abs_pct: 9.28, roc_table_max_abs_pct: 27.79,  // row 7 (plan: mean ≤ 7 %, each ±12 %)
+  ceiling_ft: 15944,                                 // row 9 (IM 14 000)
   to_acc_pct: [-15.2, -13.2, -11.2, -9.3, -7.3],     // row 13: the distance to 51 KIAS against the IM's roll, 0..40 °C
                                                      // (measured since review R4: the monotone Ct, ق100)
-  to_roll_ft: [978, 1075, 1184, 1307, 1445],         // row 13, 0..40 °C (IM 860..1150)
-  to_total_ft: [1626, 1769, 1926, 2101, 2294],       // (IM 1465..1945)
+  to_roll_ft: [977, 1075, 1184, 1306, 1445],         // row 13, 0..40 °C (IM 860..1150)
+  to_total_ft: [1625, 1768, 1926, 2101, 2293],       // (IM 1465..1945)
   to_liftoff_kias: 61.3,                             // (IM 51)
-  ldg_total_ft: [1015, 1047, 1079, 1113, 1146],      // row 14 (IM 1290..1415)
+  ldg_total_ft: [1015, 1047, 1080, 1113, 1145],      // row 14 (IM 1290..1415)
 };
 const MISS_TOL = { kt: 0.4, rel: 0.015, ft: 300, pct: 0.5 };
 
@@ -317,7 +318,7 @@ test("row 19: 15 kt of crosswind, takeoff and wing-low landing: measured (MISS, 
   const b = landing(L, 15, { wind, start_ft: 300, wingLow: -0.8 });
   assert.ok(!a.crashed && !b.crashed && !a.tail_touched, `${a.events} ${b.events}`);
   // the plan's ±3 m and ≤ 90 % of travel are not met by this pilot: its measured values, so a change shows
-  near(a.off_max_m, 9.16, 0.5, "takeoff: off the centreline (plan ±3 m)");
+  near(a.off_max_m, 9.06, 0.5, "takeoff: off the centreline (plan ±3 m)");
   near(b.off_max_m, 34.19, 1, "landing: off the centreline (plan ±3 m)");
   assert.equal(a.ctl_max.rudder, 1, "takeoff: the rudder at its stop");
   t.diagnostic(`takeoff: ${a.off_max_m.toFixed(1)} m off, controls ${JSON.stringify(a.ctl_max)}; landing: ${b.off_max_m.toFixed(1)} m off, controls ${JSON.stringify(b.ctl_max)}`);
@@ -373,6 +374,28 @@ test("the calibrator and this file write no unit or ISA constant of sim/atmosphe
     const src = fs.readFileSync(ROOT + f, "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l) && !/doesNotMatch/.test(l)).join("\n");
     assert.doesNotMatch(src, /6076|0\.0065|0\.514444|\b1\.225\b|\b1852\b|\b0\.3048\b/, `${f}: a constant of sim/atmosphere.js written again`);
   }
+});
+
+// ---------------------------------------------------------------- review R6: the calibrated rows stay calibrated
+test("fdm_calibrate --check passes: the 7 calibrated rows are what the calibrator writes today (review R6)", (t) => {
+  const t0 = performance.now();
+  const r = spawnSync(process.execPath, [ROOT + "tools/flight/fdm_calibrate.mjs", "--check"], { encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr + r.stdout);
+  for (const id of FREE) assert.match(r.stdout, new RegExp(`^${id.replace(".", "\\.")} `, "m"), id);
+  assert.doesNotMatch(r.stdout, /\(changed\)/);
+  t.diagnostic(`--check in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+});
+
+test("a calibration from a perturbed start writes the file's digits: no valley left to stop in (review R6)", (t) => {
+  const json = readJson();
+  const file = Object.fromEntries(FREE.map((id) => [id, json.values.find((r) => r.id === id).value]));
+  // the reviewer's two starts (cd0 0.0212; a Ct with a slope at J = 0) plus a low horn, e and clmax
+  const start = { "fdm.cd0_body": 0.0212, "eng.prop_ct": [0.0708, 0.1704, -0.396, 0.1547], "fdm.horn_alpha_deg": 12,
+    "fdm.e_oswald": 0.72, "fdm.clmax_flaps": [1.55, 1.9, 2.2, 2.5] };
+  for (const r of json.values) if (r.id in start) r.value = start[r.id];
+  const t0 = performance.now();
+  assert.deepEqual(calibrate(json), file);
+  t.diagnostic(`reproduced in ${((performance.now() - t0) / 1000).toFixed(1)} s`);
 });
 
 // ---------------------------------------------------------------- the rows asserted elsewhere
