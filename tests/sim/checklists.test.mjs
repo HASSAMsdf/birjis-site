@@ -1,0 +1,376 @@
+// node --test tests/sim/ : step B6-A, the MFD checklists (docs/flight-contract.md «Step B6, checklists»).
+// 1. The data: data/checklists.json (public structure) and the paid texts (content/c172/cockpit-modes.json mfd_checklists) pass
+//    sim/checklists.js checklistIssues: every id, control, state key, sys.out path and {{v:}} token exists, Latin and Arabic both
+//    ways; and broken copies are caught. The tests read the texts only to check them: no paid line is written here.
+// 2. The page logic of sim/avionics.js on the built file (CRG p104-105): the FMS knobs on GROUP / CHECKLIST / the items, ENT
+//    checks and moves on, CLR and UNCHECK remove a check, *Checklist Finished*, GO TO NEXT CHECKLIST?, EXIT, EMERGCY and RETURN,
+//    a power loss, both panel variants, and the unit without a file. The display texts used here are stubs made from the ids.
+// 3. expect: evalExpect on a live sys. 4. Our own words: no run of six words in a row shared with the G1000 guides on disk
+//    (BIRJIS_SRC_TEXTS, skipped without it). 5. The Arabic panel (site/v2/flight/chk_panel.js).
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { makeParams } from "../../sim/params.js";
+import { createSystems } from "../../sim/systems.js";
+import { buildChecklists, evalExpect, checklistIssues, latin } from "../../sim/checklists.js";
+import { checklistPanel, panelFor } from "../../site/v2/flight/chk_panel.js";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
+const VALUES = J("data/c172s-training-values.json");
+const P = makeParams(VALUES);
+const CT = J("data/cockpit-controls.json");
+const AV = J("data/avionics.json");
+const W = J("data/world.json");
+const ST = J("data/checklists.json");
+const TEXTS = J("content/c172/cockpit-modes.json").mfd_checklists;
+const HOME_APT = W.airports[0], HOME = HOME_APT.parking[0];
+const PARKED = { tas_ms: 0, rho: 1.204, oat_c: 14, onGround: true, alt_ft: HOME_APT.elev_ft, hdg_deg: HOME.hdg, vs_fpm: 0, pitch_deg: 0, roll_deg: 0, x_m: HOME.pos[0], z_m: HOME.pos[1] };
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const VARIANTS = ["2017-2022", "2023+"];
+
+// stub display texts made from the ids (the real lines are paid)
+function stubTexts(st = ST) {
+  const t = { chk_poh_en: "stub", chk_poh_ar: "تجربة", groups: {}, lists: {}, lines: {} };
+  for (const g of st.groups) {
+    t.groups[g.id] = { chk_grp_en: g.id, chk_grp_ar: "مجموعة " + g.id };
+    for (const l of g.lists) {
+      t.lists[l.id] = { chk_list_en: l.id, chk_list_ar: "قائمة " + l.id };
+      for (const it of l.items) t.lines[it.id] = { chk_line_en: it.id, chk_line_ar: "بند " + it.id, chk_act_en: "x", chk_act_ar: "س" };
+    }
+  }
+  return t;
+}
+const make = (variant = "2017-2022", o = {}) => createSystems(P, { controls: CT, variant, seed: 1, start: "cold", avionics: AV, world: W, ...o });
+function run(s, sec, env, dt = 1 / 60) { for (let i = 0; i < Math.round(sec / dt); i++) s.step(dt, env); return s.out; }
+const outsOf = () => Object.fromEntries(VARIANTS.map((v) => { const s = make(v); s.step(0.1, {}); return [v, s.out]; }));
+
+// ---------------------------------------------------------------------------------------------------- 1. the data
+test("data/checklists.json + the paid texts pass the validator (ids, controls, state keys, out paths, tokens, both ways)", () => {
+  const issues = checklistIssues({ structure: ST, texts: TEXTS, controls: CT, values: VALUES, outs: outsOf() });
+  assert.deepEqual(issues, []);
+  const normal = ST.groups.find((g) => g.id === "normal"), em = ST.groups.find((g) => g.id === "emergency");
+  assert.deepEqual(normal.lists.map((l) => l.id), ["preflight_cabin", "before_start", "start", "after_start", "taxi", "runup", "takeoff", "climb", "cruise", "descent", "before_landing", "after_landing", "securing"]);
+  assert.ok(em && em.emergency === true, "the emergency group is flagged");
+  for (const id of ["em_fire_start", "em_fail_after_to", "em_fail_flight", "em_low_volts", "em_cabin_fire", "em_descent"]) assert.ok(em.lists.some((l) => l.id === id), id);
+  // the structure carries no text, and its about says the aircraft's own checklist rules
+  assert.ok(!/chk_(?:line|act|list|grp|poh)_/.test(JSON.stringify(ST.groups)), "no text field in the structure");
+  assert.match(ST.about, /POH/);
+  assert.ok(TEXTS.chk_poh_en && TEXTS.chk_poh_ar, "the notice that the real POH checklist rules");
+  // every item that names a control names a real one; most say when they are done
+  const items = ST.groups.flatMap((g) => g.lists.flatMap((l) => l.items));
+  assert.ok(items.length >= 150, `${items.length} items`);
+  assert.ok(items.filter((it) => it.expect).length >= 80, "expect on the items where it is clear");
+});
+
+test("the validator catches broken copies", () => {
+  const outs = outsOf();
+  const issues = (st, tx) => checklistIssues({ structure: st, texts: tx, controls: CT, values: VALUES, outs });
+  const first = (st) => st.groups[0].lists[0].items[0];
+  let st = clone(ST); first(st).controls = ["no_such_control"];
+  assert.ok(issues(st, TEXTS).some((m) => /unknown control no_such_control/.test(m)));
+  st = clone(ST); first(st).expect = { sw: "no.such_key", is: "ON" };
+  assert.ok(issues(st, TEXTS).some((m) => /not a state key/.test(m)));
+  st = clone(ST); first(st).expect = { out: "eng.no_such", is: true };
+  assert.ok(issues(st, TEXTS).some((m) => /sys\.out\.eng\.no_such does not exist/.test(m)));
+  st = clone(ST); first(st).expect = { out: "eng.rpm", min: 1800 };
+  assert.ok(issues(st, TEXTS).some((m) => /bare number/.test(m)));
+  st = clone(ST); first(st).expect = { out: "eng.rpm", min: "v:no.such_value" };
+  assert.ok(issues(st, TEXTS).some((m) => /not a value of the data file/.test(m)));
+  st = clone(ST); first(st).expect = { sw: "elec.bat", is: "MAYBE" };
+  assert.ok(issues(st, TEXTS).some((m) => /MAYBE is not a position/.test(m)));
+  st = clone(ST); first(st).expect = { out: "annun", has: "NO SUCH LIGHT" };
+  assert.ok(issues(st, TEXTS).some((m) => /not an annunciation/.test(m)));
+  st = clone(ST); first(st).text = "x";
+  assert.ok(issues(st, TEXTS).some((m) => /carries no text/.test(m)));
+  const id = first(ST).id;
+  let tx = clone(TEXTS); delete tx.lines[id].chk_line_ar;
+  assert.ok(issues(ST, tx).some((m) => m.includes(`texts.lines.${id}: no chk_line_ar`)));
+  tx = clone(TEXTS); tx.lines[id].chk_line_en = "SET {{v:no.such}}"; tx.lines[id].chk_line_ar = "اضبط {{v:no.such}}";
+  assert.ok(issues(ST, tx).some((m) => /not a value of the data file/.test(m)));
+  tx = clone(TEXTS); tx.lines[id].chk_line_en = "SET {{v:engine.ground_rpm[0]}}"; tx.lines[id].chk_line_ar = "اضبط";
+  assert.ok(issues(ST, tx).some((m) => /tokens differ/.test(m)));
+  tx = clone(TEXTS); tx.lines[id].chk_act_en = "1800 RPM";
+  assert.ok(issues(ST, tx).some((m) => /a number with a unit/.test(m)));
+  tx = clone(TEXTS); tx.lines[id].chk_line_en = "مرحبا";
+  assert.ok(issues(ST, tx).some((m) => /plain Latin/.test(m)));
+  tx = clone(TEXTS); tx.lines.not_in_structure = { chk_line_en: "A", chk_line_ar: "ب" };
+  assert.ok(issues(ST, tx).some((m) => /not_in_structure: not in the structure/.test(m)));
+  tx = clone(TEXTS); delete tx.chk_poh_ar;
+  assert.ok(issues(ST, tx).some((m) => /chk_poh_ar/.test(m)));
+});
+
+test("buildChecklists: Latin upper case, tokens as values, per variant; no texts, no file", () => {
+  assert.equal(buildChecklists(ST, null), null);
+  const b = { };
+  for (const v of VARIANTS) b[v] = buildChecklists(ST, stubTexts(), { variant: v, P });
+  const lists = (v) => b[v].groups.flatMap((g) => g.lists.map((l) => l.id));
+  const items = (v) => b[v].groups.flatMap((g) => g.lists.flatMap((l) => l.items.map((i) => i.id)));
+  assert.ok(lists("2017-2022").includes("em_low_vacuum") && !lists("2023+").includes("em_low_vacuum"), "vacuum list only with the vacuum system");
+  assert.ok(items("2017-2022").includes("ru_vacuum") && !items("2023+").includes("ru_vacuum"));
+  assert.ok(items("2017-2022").includes("df_standby") && !items("2023+").includes("df_standby"));
+  assert.ok(items("2023+").includes("df_gi275") && !items("2017-2022").includes("df_gi275"));
+  const it = b["2017-2022"].groups[0].lists[0].items[0];
+  assert.equal(it.text, it.id.toUpperCase()); assert.equal(it.action, "X");
+  // the real texts build too, and every token becomes a number (no "---" left)
+  for (const v of VARIANTS) {
+    const r = buildChecklists(ST, TEXTS, { variant: v, P });
+    assert.equal(r.groups.length, 2);
+    const all = r.groups.flatMap((g) => [g.name, ...g.lists.flatMap((l) => [l.name, ...l.items.flatMap((i) => [i.text, i.action])])]);
+    assert.ok(all.every((s) => !s.includes("---") && !s.includes("{{")), "every token resolved");
+    assert.ok(all.every((s) => /^[\x20-\x7E]*$/.test(s)), "Latin on the display");
+  }
+  assert.equal(latin("A {{v:engine.ground_rpm}} B", P), `A ${P.v("engine.ground_rpm").join("-")} B`);
+  assert.equal(latin("{{v:engine.ground_rpm[1]}}", P), String(P.v("engine.ground_rpm")[1]));
+  assert.equal(latin("{{v:no.such}}", P), "---");
+});
+
+// ---------------------------------------------------------------------------------------------------- 2. the page logic
+function onPage(variant = "2017-2022", texts = stubTexts()) {
+  const env = { ...PARKED, checklists: texts ? buildChecklists(ST, texts, { variant, P }) : null };
+  const s = make(variant, { env });
+  for (const id of ["master_bat", "master_alt", "avn_bus1", "avn_bus2"]) s.set(id, "ON");
+  run(s, P.v("av.gdu_boot_s") + 1, env);
+  const u = {
+    s, env,
+    get M() { return s.out.av.mfd; },
+    get K() { return s.out.av.mfd.chklist; },
+    press(id) { s.press(id); s.release(id); run(s, 0.1, env); },
+    turn(id, n) { s.turn(id, n); run(s, 0.1, env); },
+    labels() { return s.out.av.mfd.softkeys.map((k) => k.label); },
+    soft(label) { const k = s.out.av.mfd.softkeys; const i = k.findIndex((x) => x.label === label); assert.ok(i >= 0, `no ${label} in [${u.labels().join("|")}]`); u.press(`mfd_softkey_${i + 1}`); return k[i]; },
+    key(label) { return s.out.av.mfd.softkeys.find((x) => x.label === label); },
+  };
+  u.press("mfd_ent"); run(s, 0.3, env);
+  return u;
+}
+const ids = (u) => u.K.ids;
+// from GROUP or CHECKLIST, ENT accepts the field until the cursor is on the items (CRG p104 steps 3-5)
+const toItems = (u) => { for (let i = 0; i < 3 && u.K.field !== "items"; i++) u.press("mfd_ent"); assert.equal(u.K.field, "items"); };
+
+test("CHKLIST opens the page on the first list; the large knob moves GROUP -> CHECKLIST -> items, the small knob changes the field", () => {
+  const u = onPage();
+  assert.equal(u.M.page.id, "nav_map");
+  assert.equal(u.key("CHKLIST").enabled, true);
+  u.soft("CHKLIST");
+  assert.equal(u.M.page.id, "checklist");
+  assert.deepEqual(u.labels().filter(Boolean), ["ENGINE", "CHECK", "RETURN", "EXIT", "EMERGCY"]);
+  assert.equal(u.K.available, true);
+  assert.equal(u.K.field, "group", "the cursor starts on the GROUP field");
+  assert.deepEqual([ids(u).group, ids(u).list, ids(u).item], ["normal", "preflight_cabin", null]);
+  // large knob: GROUP -> CHECKLIST -> the items, and back
+  u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "list");
+  u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "items"); assert.equal(ids(u).item, ST.groups[0].lists[0].items[0].id);
+  u.turn("mfd_fms_outer", -1); assert.equal(u.K.field, "list");
+  u.turn("mfd_fms_outer", -1); assert.equal(u.K.field, "group");
+  // small knob on GROUP: the emergency group, and back
+  u.turn("mfd_fms_inner", 1); assert.equal(ids(u).group, "emergency"); assert.equal(ids(u).list, "em_fire_start");
+  u.turn("mfd_fms_inner", -1); assert.equal(ids(u).group, "normal");
+  // ENT accepts the group (to CHECKLIST); small knob picks a list; ENT goes to its items
+  u.press("mfd_ent"); assert.equal(u.K.field, "list");
+  u.turn("mfd_fms_inner", 5); assert.equal(ids(u).list, "runup");
+  u.press("mfd_ent"); assert.equal(u.K.field, "items"); assert.equal(u.K.item, 0);
+  // either knob scrolls the items
+  u.turn("mfd_fms_inner", 2); assert.equal(u.K.item, 2);
+  u.turn("mfd_fms_outer", 1); assert.equal(u.K.item, 3);
+  u.turn("mfd_fms_outer", -3); assert.equal(u.K.item, 0);
+  u.turn("mfd_fms_outer", -1); assert.equal(u.K.field, "list", "large knob back from the first item: the CHECKLIST field");
+});
+
+test("ENT checks the item and selects the next; CLR and UNCHECK remove a check; ENT on a checked item moves on", () => {
+  const u = onPage();
+  u.soft("CHKLIST"); toItems(u);
+  u.press("mfd_ent");
+  assert.deepEqual(u.K.items.slice(0, 2).map((x) => x.checked), [true, false]);
+  assert.equal(u.K.item, 1);
+  assert.equal(u.K.finished, false);
+  // CHECK softkey does the same as ENT
+  u.soft("CHECK");
+  assert.equal(u.K.items[1].checked, true); assert.equal(u.K.item, 2);
+  // back on a checked item the softkey reads UNCHECK and removes it
+  u.turn("mfd_fms_inner", -1);
+  assert.ok(u.key("UNCHECK") && !u.key("CHECK"), "CHECK becomes UNCHECK on a checked item");
+  u.soft("UNCHECK");
+  assert.equal(u.K.items[1].checked, false); assert.equal(u.K.item, 1, "the cursor stays");
+  assert.ok(u.key("CHECK"));
+  // CLR removes a check too
+  u.turn("mfd_fms_inner", -1); assert.equal(u.K.items[0].checked, true);
+  u.press("mfd_clr"); assert.equal(u.K.items[0].checked, false);
+  // ENT on a checked item that is not the last: on to the next
+  u.press("mfd_ent"); assert.equal(u.K.items[0].checked, true); assert.equal(u.K.item, 1);
+  u.turn("mfd_fms_inner", -1); u.press("mfd_ent"); assert.equal(u.K.item, 1); assert.equal(u.K.items[1].checked, false);
+});
+
+test("the finished list: *Checklist Finished*, ENT to GO TO NEXT CHECKLIST?, ENT opens the next list; the last list has no next", () => {
+  const u = onPage();
+  u.soft("CHKLIST"); toItems(u);
+  const n = u.K.items.length;
+  for (let i = 0; i < n; i++) u.press("mfd_ent");
+  assert.equal(u.K.finished, true);
+  assert.equal(u.K.item, n - 1, "the cursor stays on the last item");
+  assert.equal(u.K.goNext, false);
+  assert.equal(u.K.hasNext, true);
+  u.press("mfd_ent");
+  assert.equal(u.K.goNext, true, "GO TO NEXT CHECKLIST? under the cursor");
+  assert.equal(u.K.ids.item, null);
+  // CLR backs out to the last item, the small knob forward past it comes back
+  u.press("mfd_clr"); assert.equal(u.K.goNext, false); assert.equal(u.K.item, n - 1); assert.equal(u.K.finished, true, "CLR on GO TO NEXT takes no check");
+  u.turn("mfd_fms_inner", 1); assert.equal(u.K.goNext, true);
+  u.press("mfd_ent");
+  assert.equal(u.K.ids.list, "before_start"); assert.equal(u.K.item, 0); assert.equal(u.K.finished, false);
+  // the checks of the first list are kept
+  u.turn("mfd_fms_outer", -1); u.turn("mfd_fms_inner", -1); u.press("mfd_ent");
+  assert.equal(u.K.ids.list, "preflight_cabin"); assert.equal(u.K.finished, true, "its checks are kept");
+  // the last list of the group: finished, but no GO TO NEXT
+  u.turn("mfd_fms_outer", -1); u.turn("mfd_fms_inner", 20); u.press("mfd_ent");
+  assert.equal(u.K.ids.list, "securing");
+  const m = u.K.items.length;
+  for (let i = 0; i < m + 2; i++) u.press("mfd_ent");
+  assert.equal(u.K.finished, true); assert.equal(u.K.hasNext, false); assert.equal(u.K.goNext, false);
+  u.turn("mfd_fms_inner", 3); assert.equal(u.K.goNext, false); assert.equal(u.K.item, m - 1);
+});
+
+test("EXIT returns to the page before; EMERGCY jumps to the emergency group and RETURN back to the same item", () => {
+  const u = onPage();
+  u.turn("mfd_fms_outer", 2); // AUX
+  const before = u.M.page.id;
+  u.soft("CHKLIST");
+  assert.equal(u.key("RETURN").enabled, false, "RETURN dim until EMERGCY was used");
+  toItems(u);
+  u.press("mfd_ent"); u.press("mfd_ent");
+  u.soft("EMERGCY");
+  assert.equal(u.K.ids.group, "emergency"); assert.equal(u.K.ids.list, "em_fire_start"); assert.equal(u.K.field, "list");
+  assert.equal(u.key("RETURN").enabled, true);
+  u.turn("mfd_fms_inner", 2); u.press("mfd_ent"); u.press("mfd_ent");
+  assert.equal(u.K.items[0].checked, true);
+  u.soft("RETURN");
+  assert.equal(u.K.ids.group, "normal"); assert.equal(u.K.ids.list, "preflight_cabin"); assert.equal(u.K.item, 2); assert.equal(u.K.field, "items");
+  assert.equal(u.K.items.filter((x) => x.checked).length, 2, "the normal list's checks are kept");
+  assert.equal(u.key("RETURN").enabled, false);
+  u.soft("EXIT");
+  assert.equal(u.M.page.id, before, "EXIT: back to the page shown before");
+  // the large FMS knob reaches the page too (after NRST), and EXIT from there goes to the default page
+  u.turn("mfd_fms_outer", 2); // AUX -> NRST -> CHECKLIST
+  assert.equal(u.M.page.id, "checklist");
+  // ENGINE on the checklist row opens the engine softkeys (LEAN, SYSTEM) of the engine strip (CRG p149)
+  u.soft("ENGINE");
+  assert.ok(u.labels().includes("LEAN") && u.labels().includes("SYSTEM"), u.labels().join("|"));
+});
+
+test("a power loss of the MFD clears the checks and the place in the lists", () => {
+  const u = onPage();
+  u.soft("CHKLIST"); toItems(u);
+  u.press("mfd_ent"); u.press("mfd_ent");
+  assert.equal(u.K.items.filter((x) => x.checked).length, 2);
+  u.s.set("avn_bus2", "OFF"); u.s.set("avn_bus1", "OFF"); run(u.s, 1, u.env);
+  u.s.set("master_bat", "OFF"); u.s.set("master_alt", "OFF"); run(u.s, 1, u.env);
+  for (const id of ["master_bat", "master_alt", "avn_bus1", "avn_bus2"]) u.s.set(id, "ON");
+  run(u.s, P.v("av.gdu_boot_s") + 1, u.env);
+  u.press("mfd_ent"); run(u.s, 0.3, u.env);
+  u.soft("CHKLIST");
+  assert.equal(u.K.items.filter((x) => x.checked).length, 0, "no check survives");
+  assert.equal(u.K.ids.list, "preflight_cabin");
+});
+
+test("both panel variants: the 2023+ lists have no vacuum list and the GI 275 item", () => {
+  for (const v of VARIANTS) {
+    const u = onPage(v);
+    u.soft("CHKLIST");
+    u.soft("EMERGCY");
+    const em = u.K.groups.find((g) => g.id === "emergency");
+    assert.equal(em.listIds.includes("em_low_vacuum"), v === "2017-2022", v);
+    const i = em.listIds.indexOf("em_display");
+    u.turn("mfd_fms_inner", i); u.press("mfd_ent");
+    const items = u.K.items.map((x) => x.id);
+    assert.equal(items.includes("df_gi275"), v === "2023+", v);
+    assert.equal(items.includes("df_standby"), v === "2017-2022", v);
+  }
+});
+
+test("no checklist file: CHKLIST dim, the page (large knob) says so, only EXIT works", () => {
+  const u = onPage("2017-2022", null);
+  assert.equal(u.key("CHKLIST").enabled, false);
+  u.soft("CHKLIST");
+  assert.equal(u.M.page.id, "nav_map", "a dim key does nothing");
+  u.turn("mfd_fms_outer", 4);
+  assert.equal(u.M.page.id, "checklist");
+  assert.equal(u.K.available, false);
+  for (const l of ["CHECK", "EMERGCY", "RETURN"]) assert.equal(u.key(l).enabled, false, l);
+  assert.equal(u.key("EXIT").enabled, true);
+  u.press("mfd_ent"); u.press("mfd_clr");
+  assert.equal(u.M.page.id, "checklist");
+  u.soft("EXIT");
+  assert.notEqual(u.M.page.id, "checklist");
+});
+
+// ---------------------------------------------------------------------------------------------------- 3. expect
+test("evalExpect on a live sys: switches, knob ends, breakers, out paths, annunciations, all/any", () => {
+  const s = make("2017-2022", { start: "cold" });
+  s.step(0.1, PARKED);
+  const ctx = { P, controls: CT };
+  const item = (id) => ST.groups.flatMap((g) => g.lists.flatMap((l) => l.items)).find((x) => x.id === id);
+  const ev = (id) => evalExpect(item(id).expect, s, ctx);
+  assert.equal(ev("pc_bat_off"), true);
+  assert.equal(ev("pc_bat_on"), false);
+  s.set("master_bat", "ON"); s.step(0.1, PARKED);
+  assert.equal(ev("pc_bat_on"), true);
+  assert.equal(ev("bs_cb"), true, "every breaker in (cb.*)");
+  assert.equal(evalExpect({ sw: "eng.mixture", at: "max" }, s, ctx), s.sw["eng.mixture"] >= 0.99);
+  s.set("mixture", 0); s.step(0.1, PARKED);
+  assert.equal(ev("st_mix_cut"), true, "mixture at cutoff");
+  assert.equal(evalExpect({ sw: "eng.mixture", at: "max" }, s, ctx), false);
+  s.set("mixture", 1); s.step(0.1, PARKED);
+  assert.equal(ev("st_mix_cut"), false);
+  assert.equal(ev("ru_mixture"), true, "full rich: at max");
+  assert.equal(ev("as_flaps"), true, "flaps up (v:flaps.positions[0])");
+  assert.equal(evalExpect({ out: "eng.running", is: true }, s, ctx), false);
+  assert.equal(evalExpect({ out: "no.such", is: true }, s, ctx), null, "unknown path: cannot tell");
+  assert.equal(evalExpect({ any: [{ sw: "elec.bat", is: "OFF" }, { sw: "elec.bat", is: "ON" }] }, s, ctx), true);
+  assert.equal(evalExpect({ all: [{ sw: "elec.bat", is: "ON" }, { out: "no.such", is: 1 }] }, s, ctx), null);
+  // a running engine: the after-start items read the engine
+  const r = make("2017-2022", { start: "running", env: PARKED });
+  run(r, 2, PARKED);
+  assert.equal(evalExpect(item("st_ignition").expect, r, ctx), true);
+  assert.equal(evalExpect(item("as_annun").expect, r, ctx), true, "no OIL PRESSURE / LOW VOLTS");
+  // every expect of the structure evaluates to true / false / null on a live sys, never throws
+  for (const g of ST.groups) for (const l of g.lists) for (const it of l.items) if (it.expect) assert.ok([true, false, null].includes(evalExpect(it.expect, r, ctx)), it.id);
+});
+
+// ---------------------------------------------------------------------------------------------------- 4. our own words
+test("own words: no run of six words in a row shared with the G1000 guides on disk (BIRJIS_SRC_TEXTS)", (t) => {
+  const srcs = (process.env.BIRJIS_SRC_TEXTS || "").split(",").filter((p) => p && fs.existsSync(p));
+  if (!srcs.length) { t.skip("BIRJIS_SRC_TEXTS not set"); return; }
+  const N = 6, words = (s) => String(s).toLowerCase().match(/[a-z0-9]+(?:'[a-z]+)?/g) || [];
+  const grams = new Set();
+  for (const p of srcs) { const w = words(fs.readFileSync(p, "utf8")); for (let i = 0; i + N <= w.length; i++) grams.add(w.slice(i, i + N).join(" ")); }
+  const hits = [];
+  for (const g of ST.groups) for (const l of g.lists) {
+    const w = words(l.items.map((it) => `${TEXTS.lines[it.id].chk_line_en} ${TEXTS.lines[it.id].chk_act_en || ""}`).join(" "));
+    for (let i = 0; i + N <= w.length; i++) if (grams.has(w.slice(i, i + N).join(" "))) hits.push(l.id);
+  }
+  assert.deepEqual(hits, []);
+});
+
+// ---------------------------------------------------------------------------------------------------- 5. the Arabic panel
+test("chk_panel: a subscriber note for free users, the Arabic lines with the check marks for subscribers", () => {
+  const tx = stubTexts();
+  const u = onPage("2017-2022", tx);
+  const mfd = { id: "mfd" }, sk = (lbl) => ({ id: `mfd_softkey_${u.labels().indexOf(lbl) + 1}` });
+  assert.equal(panelFor({ id: "master_bat" }, u.s), false);
+  assert.equal(panelFor(mfd, u.s), true);
+  assert.equal(panelFor(sk("CHKLIST"), u.s), true);
+  assert.equal(panelFor({ id: "mfd_ent" }, u.s), false, "ENT belongs to the panel only on the checklist page");
+  const free = checklistPanel(mfd, u.s, { paid: false });
+  assert.match(free, /للمشتركين/); assert.match(free, /NO CHECKLIST FILE/);
+  assert.match(checklistPanel(mfd, u.s, { paid: true, texts: null, loading: true }), /جارٍ تحميل/);
+  u.soft("CHKLIST"); toItems(u);
+  u.press("mfd_ent");
+  assert.equal(panelFor({ id: "mfd_ent" }, u.s), true);
+  const h = checklistPanel({ id: "mfd_ent" }, u.s, { paid: true, texts: tx, facts: {}, values: VALUES });
+  assert.match(h, /قائمة preflight_cabin/);
+  assert.match(h, /data-done/);
+  assert.match(h, /aria-current="true"/);
+  assert.equal((h.match(/<li/g) || []).length, u.K.items.length);
+  assert.match(h, /تجربة/, "the POH notice");
+});

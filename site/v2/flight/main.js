@@ -15,6 +15,7 @@ import CONTROLS from "../../../data/cockpit-controls.json" with { type: "json" }
 import CK from "../../../content/c172/cockpit.json" with { type: "json" };
 import WORLD from "../../../data/world.json" with { type: "json" };
 import AVIONICS from "../../../data/avionics.json" with { type: "json" };
+import CHECKLISTS from "../../../data/checklists.json" with { type: "json" };   // the MFD checklists' structure (no text: step B6-A)
 import { me as whoAmI } from "../common.js";
 import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
@@ -24,6 +25,8 @@ import { createCameraRig, partWords, zoomSets } from "./camera.js";
 import { createHits, nearestFirst, NEAR_CAP } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
 import { createUI, sheetKind, springs, esc } from "./ui.js";
 import { createModes, indicatedAirspeed, isaTempC, isaSigma } from "./modes.js";
+import { buildChecklists } from "../../../sim/checklists.js";
+import { checklistPanel, CHK_CSS } from "./chk_panel.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -71,6 +74,23 @@ async function gate() {
 async function loadModes() {
   try { const r = await fetch("/api/cockpit/1", { credentials: "same-origin" }); return r.ok ? (await r.json()).modes || null : null; } catch { return null; }
 }
+// one request for the modes' texts and the MFD checklists' texts (both in the same answer); a failure is asked again next time
+let modesP = null;
+function modesOnce() { if (!modesP) modesP = loadModes().then((m) => { if (!m) modesP = null; return m; }); return modesP; }
+// The MFD checklists (step B6-A, decision ق62): the public structure (data/checklists.json) and the subscriber's texts (mfd_checklists of
+// GET /api/cockpit/1) make the unit's checklist file, handed to the avionics in the env of every step (ENV.checklists). Without it (a
+// free explorer, or the texts not here yet) the unit has no file: CHKLIST is not available and the page says NO CHECKLIST FILE.
+const CHK = { texts: null, loading: false };
+function feedChecklists() {
+  if (!PAID || CHK.texts || CHK.loading) { if (CHK.texts) ENV.checklists = buildChecklists(CHECKLISTS, CHK.texts, { variant, P }); return; }
+  CHK.loading = true;
+  modesOnce().then((m) => {
+    CHK.loading = false;
+    CHK.texts = m && m.mfd_checklists && typeof m.mfd_checklists === "object" ? m.mfd_checklists : null;
+    ENV.checklists = CHK.texts ? buildChecklists(CHECKLISTS, CHK.texts, { variant, P }) : null;
+    if (C) { C.dirty = true; try { C.ui.update(C.sys); } catch {} }
+  }, () => { CHK.loading = false; });
+}
 
 // indicated altitude for a pressure altitude and a Kollsman setting (ISA, physical constants)
 function indicatedAlt(pressureAltFt, baroInHg) {
@@ -90,7 +110,7 @@ if (noticeEl && P.notice) noticeEl.textContent = P.notice;
 
 function start() {
   renderStart();
-  gate().then((p) => { PAID = p; if (C) C.modes.setPaid(p); renderStart(); }, () => {});
+  gate().then((p) => { PAID = p; if (C) { C.modes.setPaid(p); feedChecklists(); C.ui.update(C.sys); } renderStart(); }, () => {});
   window.addEventListener("popstate", () => {
     if (C && location.hash !== "#cockpit") leave({ fromHistory: true });
     else if (!C && location.hash === "#cockpit") enter({ push: false });
@@ -346,10 +366,13 @@ function openCockpit({ push = true } = {}) {
   }
 
   // the card over the mode panel, never over the scene (decision ق57): the next element is one tap away whatever card is open
+  if (!document.getElementById("fl-chk-css")) { const st = document.createElement("style"); st.id = "fl-chk-css"; st.textContent = CHK_CSS; document.head.append(st); }
   S.ui = createUI({ root: app.querySelector(".fl-uiroot"), cardRoot: app.querySelector(".fl-dock"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, avionics: AVIONICS, sys,
+    extra: (c, sy) => checklistPanel(c, sy, { paid: PAID, texts: CHK.texts, loading: CHK.loading, facts: FACTS, values: P }),
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) try { cockpit.setHighlight(S.hover ? [S.hover] : [], "select"); } catch {} S.dirty = true; } });
-  S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes, facts: FACTS, store, variant, P });
+  S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P });
+  feedChecklists();
   S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onDrag, onSlide });
 
   // ---- head look: a drag on empty space (or one that leaves a hit button)
@@ -449,6 +472,7 @@ function openCockpit({ push = true } = {}) {
     cockpit.setVariant(v);
     displays.invalidate();
     S.modes.setSys(sys); S.modes.setVariant(v);
+    feedChecklists();   // the lists of this variant (vacuum items 2017-2022, the GI 275 2023+)
     S.ui.update(sys);
     if (rig.preset && rig.preset !== "focus") rig.setPreset(rig.preset, { instant: true, part: rig.part });
     renderPresets(); syncPresets();

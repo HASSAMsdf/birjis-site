@@ -183,10 +183,12 @@ T["chk:check"] = (env) => {
   assert.deepEqual(g.out.mfd.chklist.items.map((i) => i.checked), [true, false, false]);
   assert.equal(g.out.mfd.chklist.item, 1);
   key(g, "mfd.ent"); key(g, "mfd.ent");
-  assert.equal(g.out.mfd.chklist.finished, true);
-  assert.equal(g.out.mfd.chklist.goNext, true);
+  assert.equal(g.out.mfd.chklist.finished, true, "*Checklist Finished* once every item is checked (CRG p105 step 7)");
+  assert.equal(g.out.mfd.chklist.goNext, false, "the cursor stays on the last item");
   key(g, "mfd.ent");
-  assert.equal(g.out.mfd.chklist.list, 1, "GO TO NEXT CHECKLIST? + ENT opens the next list");
+  assert.equal(g.out.mfd.chklist.goNext, true, "ENT: GO TO NEXT CHECKLIST? under the cursor (step 8)");
+  key(g, "mfd.ent");
+  assert.equal(g.out.mfd.chklist.list, 1, "GO TO NEXT CHECKLIST? + ENT opens the next list (step 9)");
 };
 T["chk:uncheck"] = (env) => {
   const g = chkOpen(env);

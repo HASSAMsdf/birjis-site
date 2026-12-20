@@ -633,20 +633,31 @@ test("TX current where the radio is fed: COM1 from the standby battery when it f
   }
 });
 
-// review of B1+B2 (finding 9): the tests above pass a checklist fixture, so nothing noticed that the page itself passes none and
-// its MFD CHKLIST softkey is disabled. As the page runs it: while data/checklists.json is missing, the contract must name the gap;
-// once the file exists, main.js must pass it (and then CHKLIST works).
-test("MFD CHKLIST as the page runs it: disabled without data/checklists.json, and the contract records that gap", () => {
+// review of B1+B2 (finding 9): the tests above pass a checklist fixture, so nothing noticed that the page itself passes none.
+// Step B6-A: the page builds the file from the public structure (data/checklists.json) and the subscriber's texts
+// (sim/checklists.js buildChecklists) and hands it over in env.checklists. Without texts (a free explorer, or texts not loaded)
+// there is no file and CHKLIST is disabled (CRG p104); with them it is enabled and opens the page.
+test("MFD CHKLIST as the page runs it: no file without texts (disabled), the built file through env.checklists (enabled)", async () => {
+  const { buildChecklists } = await import("../../sim/checklists.js");
+  const st = J("data/checklists.json");
+  // stub texts made from the ids (the real lines are paid and stay out of the tests)
+  const tx = { groups: {}, lists: {}, lines: {} };
+  for (const g of st.groups) { tx.groups[g.id] = { chk_grp_en: g.id }; for (const l of g.lists) { tx.lists[l.id] = { chk_list_en: l.id }; for (const it of l.items) tx.lines[it.id] = { chk_line_en: it.id, chk_act_en: "x" }; } }
+  assert.equal(buildChecklists(st, null), null, "no texts: no file");
   const s = make({ checklists: undefined, start: "running" }); run(s, 1);
-  const k = s.out.av.mfd.softkeys.find((x) => x.label === "CHKLIST");
+  let k = s.out.av.mfd.softkeys.find((x) => x.label === "CHKLIST");
   assert.ok(k, "the MFD top row has CHKLIST");
-  const has = fs.existsSync(ROOT + "data/checklists.json");
-  const contract = fs.readFileSync(ROOT + "docs/flight-contract.md", "utf8");
+  assert.equal(k.enabled, false, "no file: CHKLIST disabled");
+  assert.equal(s.out.av.mfd.chklist.available, false);
+  const env = { ...PARKED, checklists: buildChecklists(st, tx, { variant: "2017-2022", P }) };
+  run(s, 0.2, env);
+  k = s.out.av.mfd.softkeys.find((x) => x.label === "CHKLIST");
+  assert.equal(k.enabled, true, "with the file: CHKLIST enabled");
+  press(s, `mfd_softkey_${s.out.av.mfd.softkeys.indexOf(k) + 1}`); run(s, 0.2, env);
+  assert.equal(s.out.av.mfd.page.id, "checklist");
+  assert.deepEqual(s.out.av.mfd.chklist.groups.map((g) => g.id), ["normal", "emergency"]);
   const main = fs.readFileSync(ROOT + "site/v2/flight/main.js", "utf8");
-  if (!has) {
-    assert.equal(k.enabled, false, "no data: disabled");
-    assert.match(contract, /Known gap[^\n]*\n[^\n]*CHKLIST[\s\S]{0,400}disabled/, "the contract names the disabled CHKLIST softkey");
-  } else {
-    assert.match(main, /checklists/, "main.js passes data/checklists.json to the systems");
-  }
+  assert.match(main, /data\/checklists\.json/, "main.js imports the structure");
+  assert.match(main, /buildChecklists\(/, "main.js builds the file");
+  assert.match(main, /ENV\.checklists\s*=/, "main.js hands it over in env.checklists");
 });

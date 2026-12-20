@@ -803,6 +803,8 @@ export function createSystems(P, opts = {}) {
     for (const k of ["ahrsValid", "adcValid", "interrogated"]) if (typeof g[k] === "boolean") o[k] = g[k];
     if (Array.isArray(envArrays.radioMessages)) o.radioMessages = envArrays.radioMessages;
     if (Array.isArray(envArrays.messages)) o.messages = envArrays.messages;
+    // the checklist file (sim/checklists.js buildChecklists: the page hands it over once the subscriber's texts are loaded)
+    if (envArrays.checklists && typeof envArrays.checklists === "object") o.checklists = envArrays.checklists;
     return o;
   }
   // pwr: each unit's feed (with its failure), the PFD/MFD failures by name, and the BACKUP switch (a latching button)
@@ -846,7 +848,7 @@ export function createSystems(P, opts = {}) {
     if (env) {
       S.env = pickEnv(env);
       S.envGiven = pick(env);
-      envArrays = { traffic: env.traffic, radioMessages: env.radioMessages, messages: env.messages };
+      envArrays = { traffic: env.traffic, radioMessages: env.radioMessages, messages: env.messages, checklists: env.checklists };
     }
     const d = Math.max(0, Number(dt) || 0);
     const n = Math.max(1, Math.ceil(d / SUBSTEP - 1e-9));

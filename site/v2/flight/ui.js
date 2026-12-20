@@ -567,6 +567,9 @@ export function createUI(opts = {}) {
   const dock = opts.cardRoot ? mk("div", "fl-ui fl-ui-dock", { dir: "rtl", lang: "ar" }) : null;
   if (dock) { dock.append(cardEl); opts.cardRoot.append(dock); }
   let lastSys = opts.sys || null, cardId = null, cardSig = "", S = null, toastT = 0, dead = false;
+  // opts.extra(c, sys) -> HTML added under an element's card and refreshed with it (the MFD checklists' Arabic panel, chk_panel.js)
+  let extraSig = "";
+  const extraOf = (c) => { try { return typeof opts.extra === "function" ? String(opts.extra(c, lastSys) || "") : ""; } catch { return ""; } };
 
   // ---- click sound and vibration
   let ac = null, buf = null, muted = !!opts.muted;
@@ -602,7 +605,9 @@ export function createUI(opts = {}) {
     if (!c) { closeCard(); return null; }
     if (sys) lastSys = sys;
     cardId = id;
-    cardEl.innerHTML = cardHTML(c, { hotspot: HS[c.hotspot] || null, sys: lastSys, facts: FACTS, values: VALS, control: typeof opts.onControl === "function" && c.type !== "display", titleId: cardTitle });
+    extraSig = extraOf(c);
+    cardEl.innerHTML = cardHTML(c, { hotspot: HS[c.hotspot] || null, sys: lastSys, facts: FACTS, values: VALS, control: typeof opts.onControl === "function" && c.type !== "display", titleId: cardTitle })
+      + `<div class="fl-extra" data-extra${extraSig ? "" : " hidden"}>${extraSig}</div>`;
     cardEl.dataset.id = id;
     cardEl.hidden = false;
     cardSig = stateText(stateOf(c, lastSys));
@@ -976,6 +981,8 @@ export function createUI(opts = {}) {
     if (cardId != null) {
       const c = byId.get(cardId), parts = stateOf(c, lastSys), t = stateText(parts);
       if (t !== cardSig) { cardSig = t; const el = cardEl.querySelector("[data-state]"); if (el) el.innerHTML = stateHTML(parts); }
+      const x = extraOf(c);
+      if (x !== extraSig) { extraSig = x; const el = cardEl.querySelector("[data-extra]"); if (el) { el.innerHTML = x; el.hidden = !x; } }
     }
     if (S) for (const s of S.sections) s.refresh();
   }

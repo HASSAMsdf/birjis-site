@@ -197,6 +197,9 @@ export function createGdu(P, opts = {}) {
       mins: { mode: MINS.default, alt: 0, temp: 0 },
     };
   }
+  // the checklist page's place and checks (S.mfd.chk): group, list, item, the field the large knob is on, the checks by "g/l",
+  // the checklist RETURN goes back to, and whether GO TO NEXT CHECKLIST? holds the cursor
+  const freshChk = () => ({ g: 0, l: 0, item: 0, field: "group", checked: {}, ret: null, next: false });
   function freshMfd() {
     const last = {};
     for (const g of GROUPS) last[g.id] = g.pages[0];
@@ -208,7 +211,7 @@ export function createGdu(P, opts = {}) {
       info: { airport_info: null, int_info: null, vor_info: null, user_wpt: null },
       trip: { mode: "AUTO", sub: "wpts", from: "P.POS", to: null, leg: 0, man: null },
       status: { lru: 0, db: "MFD" },
-      chk: { g: 0, l: 0, item: 0, field: "group", checked: {}, ret: null, next: false },
+      chk: freshChk(),
       clrHeld: null,
     };
   }
@@ -367,6 +370,8 @@ export function createGdu(P, opts = {}) {
     if (a === "eis:cyl_slct") return !S.eis.assist.on && !S.eis.snap.chtRed;
     if (a === "goto:CHKLIST") return chkGroups().length > 0;
     if (a === "chk:return") return !!S.mfd.chk.ret;
+    // without a checklist file the page (reached with the large FMS knob) has nothing to check or open: only EXIT works
+    if ((a === "chk:check" || a === "chk:uncheck" || a === "chk:emergency" || a === "chk:uncheck_all" || a === "chk:reset_all") && !chkGroups().length) return false;
     if (a.startsWith("xpdr:")) return pw("xpdr");
     if (a === "tis:operate" || a === "tis:standby" || a === "cycle:inset_traffic" || a === "toggle:map_traffic") return installed("tis");
     return true;
@@ -1442,9 +1447,12 @@ export function createGdu(P, opts = {}) {
     const itemText = (it) => (typeof it === "string" ? it : it && (it.text_en || it.text || it.label || it.item || it.title || it.step_en || it.step)) || "";
     let groups = Array.isArray(src) ? src : src.groups || src.checklists || [];
     if (groups.length && !(groups[0].lists || groups[0].checklists)) groups = [{ name: "CHECKLISTS", lists: groups }];
+    // an item: a string, or { id, text, action } (sim/checklists.js buildChecklists: the line and what to do, drawn apart)
+    const item = (it) => ({ id: it && typeof it === "object" && it.id != null ? String(it.id) : null, text: String(itemText(it)), action: it && typeof it === "object" && it.action != null ? String(it.action) : "" });
+    const idOf = (o) => (o && typeof o === "object" && o.id != null ? String(o.id) : null);
     return groups.map((g) => ({
-      name: String(nm(g)), emergency: !!g.emergency || /emerg/i.test(String(nm(g))),
-      lists: (g.lists || g.checklists || []).map((l) => ({ name: String(nm(l)), items: (l.items || l.steps || []).map((it) => String(itemText(it))) })),
+      id: idOf(g), name: String(nm(g)), emergency: !!g.emergency || /emerg/i.test(String(nm(g))),
+      lists: (g.lists || g.checklists || []).map((l) => ({ id: idOf(l), name: String(nm(l)), items: (l.items || l.steps || []).map(item) })),
     })).filter((g) => g.lists.length > 0);
   }
   function chkGroups() {
@@ -1471,13 +1479,13 @@ export function createGdu(P, opts = {}) {
     return true;
   }
   function chkDone() { const c = chkCur(); return !!c && c.l.items.length > 0 && c.l.items.every((_, i) => !!c.checked[i]); }
+  // the next checklist: the next one of the same group; the last list of a group has none (no GO TO NEXT CHECKLIST?), so a
+  // normal list never leads into the emergency group (closest logical behaviour: data/avionics.json checklist_page.next)
+  function chkHasNext() { const G = chkGroups(), C = S.mfd.chk, g = G[C.g]; return !!g && C.l + 1 < g.lists.length; }
   function chkNext() {
-    const G = chkGroups();
     const C = S.mfd.chk;
-    const g = G[C.g];
-    if (!g) return false;
-    if (C.l + 1 < g.lists.length) C.l += 1; else if (C.g + 1 < G.length) { C.g += 1; C.l = 0; } else return false;
-    C.item = 0; C.next = false; C.field = "items";
+    if (!chkHasNext()) return false;
+    C.l += 1; C.item = 0; C.next = false; C.field = "items";
     return true;
   }
   function chkKey(ctl, c) {
@@ -1500,14 +1508,27 @@ export function createGdu(P, opts = {}) {
     }
     if (!cur) return false;
     const n = cur.l.items.length;
+    // GO TO NEXT CHECKLIST? under the cursor (CRG p105 steps 8-9): ENT opens the next list; back up with a knob or CLR
     if (C.next) {
       if (ctl === "ent") return chkNext();
-      if (ctl === "clr" || ctl === "outer" || ctl === "inner") { C.next = false; return true; }
-      return false;
+      if (ctl === "clr" || ((ctl === "outer" || ctl === "inner") && c < 0)) { C.next = false; C.item = Math.max(0, n - 1); return true; }
+      return ctl === "outer" || ctl === "inner";
     }
     if (ctl === "outer" && c < 0 && C.item === 0) { C.field = "list"; return true; }
-    if (ctl === "outer" || ctl === "inner") { C.item = clamp(C.item + c, 0, Math.max(0, n - 1)); return true; }
-    if (ctl === "ent") return doChk("check");
+    // either knob scrolls the items (CRG p104 step 6); past the last one the cursor goes on to GO TO NEXT CHECKLIST?
+    if (ctl === "outer" || ctl === "inner") {
+      if (c > 0 && C.item >= n - 1 && chkHasNext()) { C.next = true; return true; }
+      C.item = clamp(C.item + c, 0, Math.max(0, n - 1));
+      return true;
+    }
+    if (ctl === "ent") {
+      if (!cur.checked[C.item]) return doChk("check");
+      // ENT on an item already checked: on to the next item, and from the last one to GO TO NEXT CHECKLIST? (CRG p105 step 8;
+      // that ENT on a checked item that is not the last moves on is our closest logical reading: checklist_page.ent_checked)
+      if (C.item + 1 < n) { C.item += 1; return true; }
+      if (chkHasNext()) { C.next = true; return true; }
+      return false;
+    }
     if (ctl === "clr") return doChk("uncheck");
     return false;
   }
@@ -1522,12 +1543,12 @@ export function createGdu(P, opts = {}) {
         const c = chkCur();
         if (!c) return false;
         chkSet(C.item, true);
-        C.field = "items";
+        C.field = "items"; C.next = false;
+        // the next item is selected (CRG p104 step 6); on the last one the cursor stays, and the next ENT goes to GO TO NEXT CHECKLIST?
         if (C.item + 1 < c.l.items.length) C.item += 1;
-        else if (chkDone()) C.next = true;
         return true;
       }
-      case "uncheck": { const c = chkCur(); if (!c) return false; return chkSet(C.item, false); }
+      case "uncheck": { const c = chkCur(); if (!c) return false; C.next = false; return chkSet(C.item, false); }
       case "uncheck_all": { const c = chkCur(); if (!c) return false; C.checked[c.key] = []; C.item = 0; C.next = false; return true; }
       case "reset_all": C.checked = {}; C.item = 0; C.next = false; return true;
       case "emergency": {
@@ -1546,11 +1567,16 @@ export function createGdu(P, opts = {}) {
     const C = S.mfd.chk;
     if (!G.length) return { available: false, groups: [], empty: true };
     const c = chkCur();
+    const it = c ? c.l.items[C.item] : null;
     return {
       available: true, empty: false, field: C.field, group: C.g, list: C.l, item: C.item,
-      groups: G.map((g) => ({ name: g.name, emergency: g.emergency, lists: g.lists.map((l) => l.name) })),
-      items: c ? c.l.items.map((text, i) => ({ text, checked: !!c.checked[i] })) : [],
-      finished: chkDone(), goNext: C.next, canReturn: !!C.ret,
+      groups: G.map((g) => ({ id: g.id, name: g.name, emergency: g.emergency, lists: g.lists.map((l) => l.name), listIds: g.lists.map((l) => l.id) })),
+      items: c ? c.l.items.map((x, i) => ({ id: x.id, text: x.text, action: x.action, checked: !!c.checked[i] })) : [],
+      // finished: every item checked (*Checklist Finished*, green), else *CHECKLIST NOT FINISHED* (yellow) (CRG p105 step 7);
+      // hasNext: this list has a next one (GO TO NEXT CHECKLIST? is shown); goNext: the cursor is on it
+      finished: chkDone(), goNext: C.next, hasNext: chkHasNext(), canReturn: !!C.ret,
+      // the ids under the cursor (the page's Arabic panel shows that item's own text)
+      ids: { group: G[C.g] ? G[C.g].id : null, list: c ? c.l.id : null, item: it && C.field === "items" && !C.next ? it.id : null },
     };
   }
 
@@ -1863,7 +1889,9 @@ export function createGdu(P, opts = {}) {
       const U = S.units[u];
       const on = pwrOk(pwr, u) && !failed(u);
       if (!on) {
-        if (U.phase !== "off") { U.phase = "off"; U.bootT = 0; S[u].win = null; S[u].menu = null; S[u].confirm = null; S[u].notice = null; if (u === "mfd") S.mfd.cur = null; }
+        // the MFD restarts without its checklist checks: they are not kept through a power loss (closest logical behaviour,
+        // data/avionics.json pages.mfd.checklist_page.power_loss: confirmed false)
+        if (U.phase !== "off") { U.phase = "off"; U.bootT = 0; S[u].win = null; S[u].menu = null; S[u].confirm = null; S[u].notice = null; if (u === "mfd") { S.mfd.cur = null; S.mfd.chk = freshChk(); } }
         continue;
       }
       if (U.phase === "off") { U.phase = "boot"; U.bootT = 0; }
