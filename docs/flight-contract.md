@@ -192,6 +192,8 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   in NM, its PAN push and a 2-D pad (`.fl-pad.fl-joy`) that sends `sys.move(id, [dx, dy])` while PAN is on (screen x right, y down,
   −2..2 by deflection every 120 ms; arrow keys one step); the hook `__flight.move(id, [dx, dy])` does the same.
 - A card says «لا كهرباء» exactly when its own unit is off (`needsPower` in ui.js, ق50), naming the unit (`PFD`, `COM2`, `XPDR`...).
+  The AFCS keys and CWS follow `sim/afcs.js` (`afcsPower`, ق55): `PFD MFD` with both displays off, `AHRS`, `ADC` for the vertical
+  modes, `AUTO PILOT` for the AP key only.
 - The status toast sits above an open sheet and lets taps through.
 - Dense clusters (ق53): a sheet of `TILE_MIN` (4) elements or more, 3 of them keys or two-way switches without a spring position
   (`tileable` in ui.js), shows those as tiles in one section `.fl-tiles-sec` (`data-id="tiles"`): a grid `.fl-tiles` of buttons
@@ -282,7 +284,8 @@ What step B2 wired (decision ق33):
 - A bezel's own display (decision ق37): an input given by the control id of a row whose `unit` is `pfd` or `mfd` (its knobs, keys,
   volume and joystick) is dropped while `pwr[unit]` is false (failed or unfed): the knob or key moves (its counter), nothing else
   happens, with or without the avionics. The twins of the other bezel keep working. The AFCS keys (`ap.key_*`, on the MFD bezel)
-  keep `sim/afcs.js`'s rule (AP power and either display). A bare state key given instead of an id is not gated. `ui.js`
+  keep `sim/afcs.js`'s rule: every key needs either display, every mode the AHRS, ALT / VS / FLC / VNV the ADC too, and only the AP
+  key (engage) the AUTO PILOT breaker (decision ق55). A bare state key given instead of an id is not gated. `ui.js`
   `needsPower` follows the same rule, so a card says «لا كهرباء» exactly when the input does nothing.
 - Stepping: `av.step(dt, env, pwr)` once per `sys.step` (after its fixed substeps), and with `dt = 0` before each input so the
   avionics have the power of that instant. `env` = the caller's env (`t, x_m, z_m, alt_ft, palt_ft, ias_kt, tas_kt, gs_kt, vs_fpm,

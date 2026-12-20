@@ -258,10 +258,22 @@ export function softkeyAction(c, out) {
   const row = lv ? (AVX.softkeys[d] || {})[lv] : null, e = Array.isArray(row) ? row[n - 1] : null;
   return (e && e.action) || null;
 }
+// the AFCS keys and CWS (decision ق55). With the avionics (out.av) the rule of sim/afcs.js: every key acts only while a display is on
+// (keysOn), every mode needs the attitude (fdAvail: the AHRS), the vertical modes the air data too (vertKey, vnvKey: adcOk), and only
+// the AP key the AUTO PILOT breaker (apBlock). Without the avionics the systems' own rule (sim/systems.js: AP power alone)
+function afcsPower(k, out) {
+  const pw = (out && out.pwr) || {}, yes = { on: true, unit: "" }, no = (unit) => ({ on: false, unit });
+  if (!(out && out.av)) return pw.ap === false ? no("AUTO PILOT") : yes;
+  if (!(pw.pfd || pw.mfd)) return no("PFD MFD");
+  if (pw.ahrs === false) return no("AHRS");
+  if (/^ap\.key_(alt|vs|flc|vnv)$/.test(k) && pw.adc === false) return no("ADC");
+  if (k === "ap.key_ap" && pw.ap === false) return no("AUTO PILOT");
+  return yes;
+}
 // the power a key or knob needs to act (the rules of sim/systems.js, sim/radios.js and sim/avionics.js), or null when it needs none:
 // { on, unit } with unit the Latin name of the unit that is off ("" when it has no short name), and turnOnly when only the knob's
 // turn needs that unit (its push still works). A knob or key on a display bezel needs that display (decision ق37; the AFCS keys keep
-// their rule: AP power and either display). A radio's knob follows the radio its tune box is on (COM1/COM2, NAV1/NAV2), a mic key the
+// their rule: afcsPower). A radio's knob follows the radio its tune box is on (COM1/COM2, NAV1/NAV2), a mic key the
 // COM radio it transmits on (COM1 when the audio panel is off: its fail-safe), and a softkey whose action is the transponder's (XPDR,
 // CODE, IDENT, the digits) the transponder (decision ق50)
 export function needsPower(c, out) {
@@ -300,7 +312,7 @@ export function needsPower(c, out) {
     return yes;
   }
   if (k === "nav.gi275_baro") return pw.gi275 === false ? no("") : yes;
-  if (k.startsWith("ap.key_") || k === "ap.cws") return pw.ap === false ? no("") : yes;
+  if (k.startsWith("ap.key_") || k === "ap.cws") return afcsPower(k, out);
   if (k.startsWith("audio.")) return pw.audio === false ? no("") : yes;
   return null;
 }

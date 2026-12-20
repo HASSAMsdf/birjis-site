@@ -387,6 +387,48 @@ test("power per unit: a radio's knobs follow the radio their tune box is on, a m
   setAvionics(null);
 });
 
+test("power of the AFCS keys and CWS (decision ق55): the card says «لا كهرباء» exactly when a press does nothing for want of power (sim/afcs.js)", () => {
+  setAvionics(AV);
+  const NO = "لا كهرباء: لا يستجيب الآن";
+  const ids = ["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt", "afcs_vs", "afcs_flc", "afcs_nav", "afcs_apr", "afcs_bc", "afcs_vnv", "afcs_up", "afcs_dn", "ga", "cws"].filter((id) => C[id]);
+  assert.ok(ids.length >= 13, ids.join(","));
+  const apOf = (s) => { const a = s.out.av.ap; return JSON.stringify({ on: a.on, fd: a.fd, lat: a.lat, vert: a.vert }); };
+  const offOf = (s, id) => stateOf(C[id], s).find((p) => p.ar === NO) || null;
+  // the keys whose press always changes the AFCS when it has the power (the others need a FD, a nav source or a VNV plan)
+  const sure = new Set(["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt", "afcs_vs", "afcs_flc", "ga", "cws"]);
+  const base = poweredAv(), cold = base.serialize();
+  const fresh = (setup) => { const s = base; s.restore(cold); s.step(1 / 120); setup(s); for (let i = 0; i < 12; i++) s.step(1 / 120); return s; };
+  const cases = [
+    { name: "all powered", setup: () => {}, unit: () => "" },
+    { name: "AUTO PILOT breaker out, both displays on", setup: (s) => s.set("cb_avn2_autopilot", "OUT"), unit: (id) => (id === "afcs_ap" ? "AUTO PILOT" : "") },
+    { name: "both displays out (AP power on)", setup: (s) => { for (const b of ["cb_ess_pfd", "cb_avn1_pfd", "cb_avn2_mfd"]) s.set(b, "OUT"); }, unit: () => "PFD MFD" },
+    { name: "only the PFD on", setup: (s) => s.set("cb_avn2_mfd", "OUT"), unit: () => "" },
+    { name: "ADC/AHRS out", setup: (s) => { for (const b of ["cb_ess_adc_ahrs", "cb_avn1_adc_ahrs"]) s.set(b, "OUT"); }, unit: () => "AHRS" },
+  ];
+  for (const cs of cases) {
+    for (const id of ids) {
+      const s = fresh(cs.setup);
+      assert.equal(s.out.pwr.ap, cs.name.startsWith("AUTO PILOT") ? false : true, `${cs.name}: AP power`);
+      const want = cs.unit(id), off = offOf(s, id);
+      if (want) assert.deepEqual(off, { ar: NO, latin: want }, `${cs.name}: ${id} says no power (${want})`);
+      else assert.equal(off, null, `${cs.name}: ${id} says nothing about power`);
+      const before = apOf(s);
+      s.press(id); s.step(1 / 120); s.release(id); s.step(1 / 120);
+      const after = apOf(s);
+      if (want) assert.equal(after, before, `${cs.name}: ${id} without power does nothing`);
+      else if (sure.has(id)) assert.notEqual(after, before, `${cs.name}: ${id} with power acts (${before} -> ${after})`);
+    }
+  }
+  // the air data alone (a fake out: the two units share their breakers): the vertical modes need it, the lateral ones do not
+  const out = { av: {}, pwr: { pfd: true, mfd: true, ahrs: true, adc: false, ap: true } };
+  for (const id of ["afcs_alt", "afcs_vs", "afcs_flc", "afcs_vnv"]) assert.deepEqual(needsPower(C[id], out), { on: false, unit: "ADC" }, id);
+  for (const id of ["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_nav", "cws"]) assert.equal(needsPower(C[id], out).on, true, id);
+  // without the avionics: the systems' own rule (AP power alone)
+  assert.deepEqual(needsPower(C.afcs_fd, { pwr: { pfd: true, mfd: true, ap: false } }), { on: false, unit: "AUTO PILOT" });
+  assert.equal(needsPower(C.afcs_fd, { pwr: { pfd: false, mfd: false, ap: true } }).on, true);
+  setAvionics(null);
+});
+
 test("tiles (decision ق53): the keys and the two-way switches without a spring are tiles; their legend is the Latin one of the key", () => {
   assert.equal(TILE_MIN, 4);
   const T = ROWS.filter((c) => tileable(c)).map((c) => c.id);
