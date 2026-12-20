@@ -26,8 +26,12 @@
 // loop.setState(partial)            fdm.setState(partial), then the air data and the servos start fresh (a teleport or a
 //                                   trim is not a motion: no lag carries the old place, no servo effort the old attitude)
 // loop.setChocks(on) / loop.chocks  the fdm's chocks
-// loop.env                          a copy of the env handed to sys.step at the last step (before any step: fdm.env())
-// loop.servo / loop.ad              the last step's autopilot output and air data (null before the first step)
+// loop.setSys(s)                    another systems object in place of the first (the page's variant switch and the air
+//                                   start make a new one); the flight model, the air data and the servos go on
+// loop.env                          a copy of the env handed to sys.step at the last step; before any step, and after a
+//                                   setState or a restore until the next step: fdm.env() with the page's arrays
+// loop.servo / loop.ad              the last step's autopilot output and air data (null before the first step, and after a
+//                                   setState or a restore until the next step)
 // loop.t / loop.steps               the fdm's time; the steps since createLoop or the last restore
 // loop.serialize() → { v: 1, sys, fdm, airdata, autopilot }   plain JSON;  loop.restore(o) (throws on another v)
 // loop.sys / fdm / airdata / autopilot   the parts
@@ -41,7 +45,8 @@ const ARRAY_KEYS = ["traffic", "radioMessages", "messages", "checklists"];
 
 const num = (x, d = 0) => (typeof x === "number" && Number.isFinite(x) ? x : d);
 
-export function createLoop({ P, sys, fdm, airdata, autopilot, arrays } = {}) {
+export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {}) {
+  let sys = sys0;
   if (!P || typeof P.v !== "function") throw new Error("loop: createLoop needs the params P");
   for (const [k, o, f] of [["sys", sys, "step"], ["fdm", fdm, "step"], ["airdata", airdata, "step"], ["autopilot", autopilot, "step"]]) {
     if (!o || typeof o[f] !== "function") throw new Error(`loop: createLoop needs ${k}`);
@@ -118,7 +123,7 @@ export function createLoop({ P, sys, fdm, airdata, autopilot, arrays } = {}) {
     fdm.setState(partial);
     airdata.reset();
     autopilot.reset();
-    ad = null; servo = null;
+    ad = null; servo = null; env = null;   // until the next step, loop.env is the fdm's at the new state (not the last step's)
   }
 
   function serialize() {
@@ -140,12 +145,17 @@ export function createLoop({ P, sys, fdm, airdata, autopilot, arrays } = {}) {
     resume() { paused = false; acc = 0; },
     get paused() { return paused; },
     setChocks(on) { fdm.setChocks(!!on); },
+    setSys(s) {
+      if (!s || typeof s.step !== "function") throw new Error("loop: setSys needs a systems object");
+      collect();   // the old systems' pending events stay in the queue
+      sys = s;
+    },
     get chocks() { return fdm.chocks; },
     get env() { return env ? { ...env } : { ...fdm.env(), ...A }; },
     get servo() { return servo; },
     get ad() { return ad; },
     get t() { return fdm.t; },
     get steps() { return steps; },
-    sys, fdm, airdata, autopilot,
+    get sys() { return sys; }, fdm, airdata, autopilot,
   };
 }

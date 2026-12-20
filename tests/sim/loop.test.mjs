@@ -140,7 +140,19 @@ test("setState resets the air data and the servos; serialize carries the four pa
   loop.setState({ x_m: 1 });
   assert.deepEqual(F.calls.map((c) => c[0]), ["fdm.setState", "airdata.reset", "ap.reset"]);
   assert.equal(loop.servo, null); assert.equal(loop.ad, null);
+  assert.deepEqual(loop.env, F.fdm.env(), "the fdm's env at the new state, not the last step's");
   loop.setChocks(1); assert.equal(loop.chocks, true); loop.setChocks(0); assert.equal(loop.chocks, false);
+  // another systems object (the variant switch, the air start): the next step drives it; the old one's events are kept
+  const G = fakes();
+  loop.events();
+  F.sys.step(0, {});
+  loop.setSys(G.sys);
+  assert.equal(loop.sys, G.sys);
+  assert.throws(() => loop.setSys(null), /setSys/);
+  loop.step();
+  assert.equal(G.calls.filter((c) => c[0] === "sys").length, 1, "the new systems stepped");
+  assert.deepEqual(loop.events("sys").map((e) => e.kind), ["beep", "beep"], "the old systems' beep, then the new one's");
+  loop.setSys(F.sys);
   const snap = loop.serialize();
   assert.deepEqual(snap, { v: 1, sys: { s: 1 }, fdm: { f: 1 }, airdata: { a: 1 }, autopilot: { p: 1 } });
   assert.throws(() => loop.restore({ ...snap, v: 2 }), /version 2/);
