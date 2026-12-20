@@ -1142,8 +1142,10 @@ Extensions of the sections above, as built in F3–F4 (decisions ق79–ق84). N
   `out` objects (or none). The CG is `mp.cg_s` (`kin.cg_s` is not read; F7 keeps the two equal). `wind` and `eng` may be
   `null` (still air, no engine); `kin.agl_m` not finite (e.g. `Infinity`) = no ground effect.
 - AeroOut also has `eps_rad` (downwash angle at the tail), `slip_dv_ms` (far-wake slipstream increment), `ge_phi` (the wing's
-  area-mean ground-effect factor, 1 = none), `Di_n` (the wing's induced drag, N). `CL`, `CD` are from the aerodynamic force
-  only (no thrust), in stability axes on `wing.area`; at `qbar_pa` 0 both are 0. `panels` is in `af.panels` order.
+  area-mean ground-effect factor, 1 = none), `Di_n` (the wing's induced drag, N). `CL`, `CD` are the free-stream aerodynamic
+  force (no propeller, and not the slipstream's increment on the tail: power changes `F_b`, `M_b`, never `CL`, `CD`) in
+  stability axes over ½ρ·max(V, `fdm.low_speed_ms`)²·`wing.area`: the usual coefficients at V ≥ `fdm.low_speed_ms`, finite
+  below it (the force fades, the divisor stays), 0 at rest (review A4). `panels` is in `af.panels` order.
 - `alpha_horn_rad` = local angle at the inlet + its incidence + τ·δ_flap − Δcl_max(δ_flap)/a: the flap's shift measured
   against its stall, so one threshold `fdm.horn_alpha_deg` works at every flap angle (ق84).
 - The air must come from ahead at `fdm.stall_flag_min_ms` or more (game row, 10 m/s, below any stall speed) for a strip to

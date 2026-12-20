@@ -171,7 +171,7 @@ function wingClAt(c, alpha_b) {
 // A typed array: writing a number into it allocates nothing (a module-level `let` holding a double, or a double returned
 // from a call that is not inlined, is boxed on the heap in V8). Nothing is carried from one call to the next.
 // The helpers below take their numbers from it too (a double passed to a call that is not inlined is boxed as well).
-const W = new Float64Array(40);
+const W = new Float64Array(42);
 // results: section (SEP, SIN, COS, SCL), strip (F*, M*, AL, CL, CD, CDI, QS, ST), sums (SF*, SM*, SA*)
 const X_SEP = 0, X_SIN = 1, X_COS = 2, X_FX = 3, X_FY = 4, X_FZ = 5, X_MX = 6, X_MY = 7, X_MZ = 8, X_AL = 9, X_CL = 10, X_CD = 11,
   X_CDI = 12, X_QS = 13, X_ST = 14, X_SFX = 15, X_SFY = 16, X_SFZ = 17, X_SMX = 18, X_SMY = 19, X_SMZ = 20, X_SAX = 21, X_SAY = 22,
@@ -180,6 +180,8 @@ const X_SEP = 0, X_SIN = 1, X_COS = 2, X_FX = 3, X_FY = 4, X_FZ = 5, X_MX = 6, X
 // cl_max, ground-effect factor, lift slope; the section's angle; the arm of a load (R*)
 const X_UX = 25, X_UY = 26, X_UZ = 27, X_RHO = 28, X_QK = 29, X_DA = 30, X_DCM = 31, X_DCD = 32, X_CLM = 33, X_PHI = 34, X_A = 35,
   X_AE = 36, X_RX = 37, X_RY = 38, X_RZ = 39;
+// the scales addLoad applies: to the loads (KF) and to the free-stream aerodynamic force behind CL and CD (KA)
+const X_KF = 40, X_KA = 41;
 
 // ------------------------------------------------------------------ the section
 // cl at the effective angle ae (from the zero-lift line, any angle): straight to a rounded top at clP (below: −clN), a drop
@@ -202,12 +204,12 @@ function section(p, c) {
   W[X_SCL] = neg ? -cl : cl;
 }
 
-// adds the load in W[X_F*], W[X_M*] acting at W[X_R*] (from the CG) to the sums: all loads (W[X_SF*], W[X_SM*]) and the
-// aerodynamic force alone (W[X_SA*], for CL and CD)
+// adds the load in W[X_F*], W[X_M*] acting at W[X_R*] (from the CG) to the sums: all loads, times W[X_KF] (W[X_SF*],
+// W[X_SM*]), and the free-stream aerodynamic force, times W[X_KA] (W[X_SA*], for CL and CD)
 function addLoad() {
-  const fx = W[X_FX], fy = W[X_FY], fz = W[X_FZ], rx = W[X_RX], ry = W[X_RY], rz = W[X_RZ];
-  W[X_SFX] += fx; W[X_SFY] += fy; W[X_SFZ] += fz; W[X_SAX] += fx; W[X_SAY] += fy; W[X_SAZ] += fz;
-  W[X_SMX] += W[X_MX] + ry * fz - rz * fy; W[X_SMY] += W[X_MY] + rz * fx - rx * fz; W[X_SMZ] += W[X_MZ] + rx * fy - ry * fx;
+  const kf = W[X_KF], ka = W[X_KA], fx = W[X_FX], fy = W[X_FY], fz = W[X_FZ], rx = W[X_RX], ry = W[X_RY], rz = W[X_RZ];
+  W[X_SFX] += kf * fx; W[X_SFY] += kf * fy; W[X_SFZ] += kf * fz; W[X_SAX] += ka * fx; W[X_SAY] += ka * fy; W[X_SAZ] += ka * fz;
+  W[X_SMX] += kf * (W[X_MX] + ry * fz - rz * fy); W[X_SMY] += kf * (W[X_MY] + rz * fx - rx * fz); W[X_SMZ] += kf * (W[X_MZ] + rx * fy - ry * fx);
 }
 
 // loads of one strip at panel velocity (ux, uy, uz) relative to the air, dynamic-pressure factor qk, zero-lift shift dA (rad),
@@ -292,7 +294,7 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
   const dRud = (ru >= 0 ? ru * c.rud[1] : ru * c.rud[0]) * DEG;
   const dFlap = flap * DEG;
   W.fill(0);
-  W[X_RHO] = rho;
+  W[X_RHO] = rho; W[X_KF] = 1; W[X_KA] = 1;
   interpW(c.flapPos, c.clmaxFlaps, flap, X_SEP); const clmaxF = W[X_SEP], clmax0 = c.clmaxFlaps[0];
   interpW(c.flapPos, c.flapDcd, flap, X_SEP); const flapDcd = W[X_SEP];
   interpW(c.flapPos, c.flapDcm, flap, X_SEP); const flapDcm = W[X_SEP];
@@ -343,15 +345,18 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
     const d = P.kind === 1 ? dElev : dRud, dA = P.tau * d, dcm = P.dcm * d, f = P.slip;
     let al = 0, cl = 0, cd = 0;
     W[X_DA] = dA; W[X_DCM] = dcm; W[X_DCD] = 0; W[X_CLM] = P.clmaxFixed; W[X_PHI] = 1; W[X_RX] = rx; W[X_RY] = ry; W[X_RZ] = rz;
-    if (f < 1) {
-      W[X_UX] = ux; W[X_UY] = uy; W[X_UZ] = uz; W[X_QK] = c.eta * (1 - f); W[X_A] = P.a;
-      strip(P, c);
-      addLoad();
-      al = W[X_AL]; cl = (1 - f) * W[X_CL]; cd = (1 - f) * W[X_CD];
-    }
+    // the strip in the free stream at unit dynamic-pressure factor: the loads take the share outside the slipstream (η),
+    // CL and CD take the whole strip as if there were no slipstream (η outside it, 1 in it: what the model gives at T = 0)
+    W[X_UX] = ux; W[X_UY] = uy; W[X_UZ] = uz; W[X_QK] = 1; W[X_A] = P.a;
+    strip(P, c);
+    W[X_KF] = c.eta * (1 - f); W[X_KA] = c.eta * (1 - f) + f;
+    addLoad();
+    al = W[X_AL]; cl = (1 - f) * W[X_CL]; cd = (1 - f) * W[X_CD];
     if (f > 0) {
+      // the share in the slipstream: the loads only (the propeller's effect is not in CL and CD)
       W[X_UX] = ux + dv; W[X_UY] = uy - vsw * P.tY; W[X_UZ] = uz - vsw * P.tZ; W[X_QK] = f; W[X_A] = P.a;
       strip(P, c);
+      W[X_KF] = 1; W[X_KA] = 0;
       addLoad();
       if (f >= 1) al = W[X_AL];
       cl += f * W[X_CL]; cd += f * W[X_CD];
@@ -364,6 +369,7 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
     const fade = smooth(V / c.v0), k = 0.5 * rho * c.Sref * fade, bd = c.body;
     const sc = bd.side_c_s, rx = sc[0] - cg[0], ry = sc[1] - cg[1], rz = sc[2] - cg[2];
     const vxz = Math.sqrt(vx * vx + vz * vz);
+    W[X_KF] = 1; W[X_KA] = 1;
     // CD0 against the motion, the side force, and the crossflow drag of the side area, at the side-area centroid
     W[X_FX] = -k * c.cd0b * V * vx;
     W[X_FY] = -k * c.cd0b * V * vy + k * c.cyb * vy * vxz - 0.5 * rho * fade * c.cdSide * bd.side_m2 * vy * Math.abs(vy);
@@ -418,12 +424,16 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
   o.F_b[0] = W[X_SFX]; o.F_b[1] = W[X_SFY]; o.F_b[2] = W[X_SFZ];
   o.M_b[0] = W[X_SMX]; o.M_b[1] = W[X_SMY]; o.M_b[2] = W[X_SMZ];
   o.alpha_rad = alpha; o.beta_rad = beta; o.tas_ms = V; o.qbar_pa = qbar;
-  if (qbar > 1e-9) {
+  // CL, CD: the free-stream aerodynamic force (no propeller, no slipstream increment on the tail) in stability axes, over
+  // ½ρ·max(V, fdm.low_speed_ms)²·S: the usual coefficients in flight; below fdm.low_speed_ms the force fades with V while
+  // the divisor stays, so they go smoothly to 0 at rest and stay finite when the aircraft turns on the spot
+  const qr = 0.5 * rho * (V2 > c.v0 * c.v0 ? V2 : c.v0 * c.v0);
+  if (qr > 0) {
     const ca = Math.cos(alpha), sa = Math.sin(alpha);
     // stability axes: drag against the x–z velocity, lift perpendicular to it (up)
     const ax = W[X_SAX], az = W[X_SAZ];
-    o.CD = -(ax * ca + az * sa) / (qbar * c.Sref);
-    o.CL = (ax * sa - az * ca) / (qbar * c.Sref);
+    o.CD = -(ax * ca + az * sa) / (qr * c.Sref) + 0;   // + 0: a −0 at rest becomes 0
+    o.CL = (ax * sa - az * ca) / (qr * c.Sref) + 0;
   } else { o.CL = 0; o.CD = 0; }
   o.stalled.l = stL; o.stalled.r = stR;
   o.eps_rad = eps; o.slip_dv_ms = dv; o.ge_phi = phiBar; o.Di_n = Di;

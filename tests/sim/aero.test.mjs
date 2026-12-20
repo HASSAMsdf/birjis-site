@@ -268,6 +268,32 @@ test("no stall flag and no horn reading on the ground: parked or taxiing in any 
   assert.deepEqual(run(kin(40, 25 * DEG)).stalled, { l: true, r: true });
 });
 
+test("CL and CD: the airframe in the free stream, finite at any speed, the usual coefficients in flight", () => {
+  // engine off above fdm.low_speed_ms: the aerodynamic force in stability axes over the free stream's q·S (F_b is that force)
+  const S = af.wing.S, v0 = v("fdm.low_speed_ms");
+  for (const [V, a, fl] of [[40, 4, 0], [30, 12, 30], [60, -3, 10], [2 * v0, 8, 0]]) {
+    const o = run(kin(V, a * DEG), { ...CTL0, flaps_deg: fl }), ca = Math.cos(o.alpha_rad), sa = Math.sin(o.alpha_rad), qS = o.qbar_pa * S;
+    near(o.CL, (o.F_b[0] * sa - o.F_b[2] * ca) / qS, 1e-9, `CL = L/qS at ${V} m/s ${a}°`);
+    near(o.CD, -(o.F_b[0] * ca + o.F_b[2] * sa) / qS, 1e-9, `CD = D/qS at ${V} m/s ${a}°`);
+  }
+  // the propeller and its slipstream are not in them (they are in F_b, M_b): power changes F_b, not CL or CD
+  const full = { thrust_n: 2000, torque_nm: 400, rpm: 2400 };
+  for (const [V, a] of [[40, 4], [25, 14], [12, 2]]) {
+    const off = run(kin(V, a * DEG)), on = run(kin(V, a * DEG), CTL0, full);
+    assert.equal(on.CL, off.CL, `CL with power at ${V} m/s`); assert.equal(on.CD, off.CD, `CD with power at ${V} m/s`);
+    assert.ok(Math.abs(on.F_b[2] - off.F_b[2]) > 1, "the slipstream does load the tail");
+  }
+  // finite and small near rest: full power standing or creeping (the tail's blast used to be divided by q → 0), and a
+  // pivot on the spot (rotation with no airspeed); continuous through fdm.low_speed_ms, 0 at rest
+  for (const V of [0, 1e-9, 1e-6, 0.01, 0.5, 0.99 * v0, v0, 2, 5]) for (const w of [[0, 0, 0], [0, 0, 0.5], [0.3, 0.2, 0]]) {
+    const o = run(kin(V, 0, 0, w, 1.26), CTL0, full);
+    assert.ok(Math.abs(o.CL) < 3 && Math.abs(o.CD) < 3, `V ${V} m/s, rates ${w}: CL ${o.CL}, CD ${o.CD}`);
+  }
+  assert.deepEqual([run(kin(0, 0), CTL0, full).CL, run(kin(0, 0), CTL0, full).CD], [0, 0], "0 at rest");
+  const lo = run(kin(v0 * (1 - 1e-9), 6 * DEG)), hi = run(kin(v0 * (1 + 1e-9), 6 * DEG));
+  near(lo.CL, hi.CL, 1e-6, "continuous at fdm.low_speed_ms"); near(lo.CD, hi.CD, 1e-6, "CD continuous");
+});
+
 test("no NaN for any angle all round, speeds 0..90 m/s, near and far from the ground, any controls", () => {
   let n = 0;
   for (let V = 0; V <= 90; V += 7.5) for (let a = -180; a <= 180; a += 10) for (let b = -180; b <= 180; b += 20) {
