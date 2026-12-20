@@ -7,7 +7,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems, FAILURES, AV_FAILURES, PUSH } from "../../sim/systems.js";
-import { softkeyLabel } from "../../site/v2/flight/ui.js";
+import { softkeyLabel, stateOf, stateText } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
@@ -552,4 +552,55 @@ test("determinism: the same inputs and steps give the same state and the same ev
     return JSON.stringify([s.serialize(), log, s.out.lamps, s.out.radio, s.out.ap]);
   };
   assert.equal(go(), go());
+});
+
+// review of B1+B2: a knob on a display bezel is read by that display unit (decision ق37). With the PFD failed the MFD bezel's
+// HDG / ALT SEL / BARO / COM knobs work and their cards say so; the PFD bezel's twins do nothing and their cards say «لا كهرباء».
+test("bezel knobs follow their own display unit: one display failed, its bezel is dead, the other bezel works (and the cards say so)", () => {
+  const NO_PWR = "لا كهرباء";
+  // [the PFD bezel's row, the MFD bezel's row, clicks, what changes]
+  const EFFECT = [
+    ["pfd_hdg", "hdg", 5, (o) => o.av.ap.hdg_bug],
+    ["pfd_alt_sel", "alt_sel", 3, (o) => o.av.ap.alt_sel],
+    ["pfd_alt_sel_outer", "alt_sel_outer", 2, (o) => o.av.ap.alt_sel],
+    ["baro", "mfd_baro", 4, (o) => o.av.nav.baro_inhg],
+    ["com_inner", "mfd_com_inner", 3, (o) => o.av.radio.com1.stby],
+    ["com_outer", "mfd_com_outer", 1, (o) => o.av.radio.com1.stby],
+  ];
+  // every encoder twin pair across the two bezels is checked (crs: its card only, the course is the GPS's here)
+  const twins = ROWS.filter((c) => c.twin && (c.unit === "pfd" || c.unit === "mfd") && c.positions && c.positions.encoder);
+  for (const c of twins) {
+    const pair = [c.id, c.twin];
+    assert.ok(EFFECT.some(([a, b]) => pair.includes(a) && pair.includes(b)) || pair.includes("crs") || /fms_|joystick/.test(c.id), `twin ${c.id}/${c.twin} not checked`);
+  }
+  const unitOf = (id) => byId.get(id).unit;
+  for (const failed of ["pfd", "mfd"]) {
+    const s = live();
+    s.fail(failed, true); run(s, 0.3);
+    assert.equal(s.out.pwr[failed], false);
+    for (const [a, b, n, get] of EFFECT) {
+      const [deadId, liveId] = unitOf(a) === failed ? [a, b] : [b, a];
+      const v0 = get(s.out);
+      s.turn(deadId, n); run(s, 0.05);
+      assert.deepEqual(get(s.out), v0, `${failed} failed: ${deadId} (its bezel) does nothing`);
+      assert.ok(stateText(stateOf(byId.get(deadId), s)).includes(NO_PWR), `${deadId}: its card says no power`);
+      s.turn(liveId, n); run(s, 0.05);
+      assert.notDeepEqual(get(s.out), v0, `${failed} failed: ${liveId} (the other bezel) works`);
+      assert.ok(!stateText(stateOf(byId.get(liveId), s)).includes(NO_PWR), `${liveId}: its card does not say no power`);
+    }
+    for (const id of ["crs", "mfd_crs", "pfd_hdg", "hdg"]) {
+      const dead = unitOf(id) === failed;
+      assert.equal(stateText(stateOf(byId.get(id), s)).includes(NO_PWR), dead, `${id} card with the ${failed} failed`);
+    }
+    // the dead bezel's swap key and push do nothing either
+    const ffDead = failed === "pfd" ? "com_ff" : "mfd_com_ff";
+    const r0 = JSON.stringify([s.out.av.radio.com1.active, s.out.av.radio.com1.stby]);
+    press(s, ffDead); run(s, 0.05);
+    assert.equal(JSON.stringify([s.out.av.radio.com1.active, s.out.av.radio.com1.stby]), r0, `${ffDead}: dead bezel`);
+  }
+  // both displays on: either bezel works
+  const s = live();
+  const h0 = s.out.av.ap.hdg_bug;
+  s.turn("pfd_hdg", 1); s.turn("hdg", 1); run(s, 0.05);
+  assert.equal(s.out.av.ap.hdg_bug, ((h0 + 1) % 360) + 1);
 });

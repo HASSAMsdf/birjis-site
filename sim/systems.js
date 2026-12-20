@@ -834,6 +834,14 @@ export function createSystems(P, opts = {}) {
   }
   const refresh = () => commit(null);
   // forward one input to the avionics when data/avionics.json routes its state key
+  // A knob or key on a display bezel (its row's unit pfd or mfd) is read by that display unit: without its power it moves and
+  // does nothing (decision ق37). Called by its control id; a bare state key (shared by both bezels) is not gated here. The
+  // AFCS keys on the MFD bezel keep their own rule (sim/afcs.js: they need either display).
+  function bezelDead(key) {
+    const own = ctlById.get(key);
+    if (!own || (own.unit !== "pfd" && own.unit !== "mfd") || String(own.state_key || "").startsWith("ap.key_")) return false;
+    return !!(S.d && S.d.pw) && !S.d.pw[own.unit];
+  }
   function fwdOf(kind, k, arg) {
     if (!avRoute(k)) return null;
     return () => av.input(kind, k, arg);
@@ -859,7 +867,7 @@ export function createSystems(P, opts = {}) {
       case "radio.com_inner": if (pw.com1) freqTurn(S.radio.com, 1, clicks, comRange, comStep, false); break;
       case "radio.nav_outer": if (pw.nav1) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, true); break;
       case "radio.nav_inner": if (pw.nav1) freqTurn(S.radio.nav, 1, clicks, navRange, navStep, false); break;
-      case "nav.baro": if (pw.pfd) S.nav.baro = clamp(S.nav.baro + clicks * baroStep, baroRange[0], baroRange[1]); break;
+      case "nav.baro": if (pw.pfd || pw.mfd) S.nav.baro = clamp(S.nav.baro + clicks * baroStep, baroRange[0], baroRange[1]); break;
       case "nav.sb_baro": S.nav.sb = clamp(S.nav.sb + clicks * baroStep, baroRange[0], baroRange[1]); break;
       case "nav.gi275_baro":
         if (!pw.gi275) break;
@@ -867,10 +875,10 @@ export function createSystems(P, opts = {}) {
         else if (S.gi275Unit === "HPA") S.nav.gi = clamp(((Math.round((S.nav.gi / 100) * HPA_PER_INHG) + clicks * baroStepHpa) / HPA_PER_INHG) * 100, baroRange[0], baroRange[1]);
         else S.nav.gi = clamp(S.nav.gi + clicks * baroStep, baroRange[0], baroRange[1]);
         break;
-      case "nav.crs": if (pw.pfd) S.nav.crs = 1 + mod(S.nav.crs - 1 + clicks, 360); break;
-      case "ap.hdg_bug": if (pw.pfd) S.ap.hdg = 1 + mod(S.ap.hdg - 1 + clicks, 360); break;
-      case "ap.alt_sel": if (pw.pfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelStep, altSelLo, altSelHi); break;
-      case "ap.alt_sel_outer": if (pw.pfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelOuter, altSelLo, altSelHi); break;
+      case "nav.crs": if (pw.pfd || pw.mfd) S.nav.crs = 1 + mod(S.nav.crs - 1 + clicks, 360); break;
+      case "ap.hdg_bug": if (pw.pfd || pw.mfd) S.ap.hdg = 1 + mod(S.ap.hdg - 1 + clicks, 360); break;
+      case "ap.alt_sel": if (pw.pfd || pw.mfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelStep, altSelLo, altSelHi); break;
+      case "ap.alt_sel_outer": if (pw.pfd || pw.mfd) S.ap.altSel = clamp(S.ap.altSel + clicks * altSelOuter, altSelLo, altSelHi); break;
       default: break; // the other encoders (FMS): their count moves; the avionics act on it
     }
   }
@@ -901,7 +909,7 @@ export function createSystems(P, opts = {}) {
         break;
       }
       case "ap.hdg_bug":
-        if (pw.pfd && Number.isFinite(env.hdg_deg)) S.ap.hdg = 1 + mod(Math.round(env.hdg_deg) - 1, 360);
+        if ((pw.pfd || pw.mfd) && Number.isFinite(env.hdg_deg)) S.ap.hdg = 1 + mod(Math.round(env.hdg_deg) - 1, 360);
         break;
       case "ap.key_ap":
         if (!pw.ap) break;
@@ -990,7 +998,7 @@ export function createSystems(P, opts = {}) {
     if (k === "elec.alt" && val === "ON") S.sw["elec.bat"] = "ON";
     if (k === "elec.bat" && val === "OFF") S.sw["elec.alt"] = "OFF";
     if (S.sw["elec.alt"] === "OFF") { S.altTripped = false; S.ovTimer = 0; }
-    commit(fwdOf("set", k, val));
+    commit(bezelDead(key) ? null : fwdOf("set", k, val));
     return S.sw[k];
   }
 
@@ -1010,9 +1018,11 @@ export function createSystems(P, opts = {}) {
       flashKeys([c]);
       return set(k, c.value);
     }
+    const dead = bezelDead(key);
     if (pushOf(c)) {
       S.sw[k + PUSH] = (Number(S.sw[k + PUSH]) || 0) + 1;
       S.held[k] = true;
+      if (dead) { commit(null); return S.sw[k]; }
       if (!avRoute(k)) onPress(k);
       commit(fwdOf("press", k));
       return S.sw[k];
@@ -1022,6 +1032,7 @@ export function createSystems(P, opts = {}) {
     if (!c.counter) throw new Error(`systems: ${k} is not a key`);
     S.sw[k] = (Number(S.sw[k]) || 0) + 1;
     S.held[k] = true;
+    if (dead) { commit(null); return S.sw[k]; }
     if (!avRoute(k)) onPress(k);
     flashKeys(own ? [own] : ctlByKey.get(k).filter((row) => row.counter));
     commit(fwdOf("press", k));
@@ -1041,7 +1052,7 @@ export function createSystems(P, opts = {}) {
       S.sw[k] = c.momentary_to[S.sw[k]];
     }
     const to = S.sw[k];
-    const rel = fwdOf("release", k);
+    const rel = bezelDead(key) ? null : fwdOf("release", k);
     commit(rel && (() => { rel(); if (to !== from) av.input("set", k, to); }));
     return S.sw[k];
   }
@@ -1052,15 +1063,16 @@ export function createSystems(P, opts = {}) {
     const n = Math.trunc(Number(clicks) || 0);
     const pos = c.positions;
     let fwd = null;
+    const dead = bezelDead(key);
     if (pos && pos.encoder) {
       S.sw[k] = (Number(S.sw[k]) || 0) + n;
-      if (n !== 0) {
+      if (n !== 0 && !dead) {
         if (avRoute(k)) fwd = fwdOf("turn", k, n);
         else driveTurn(k, n);
       }
     } else if (pos && typeof pos.min === "number") {
       S.sw[k] = clamp((Number(S.sw[k]) || 0) + n * (pos.step || 0.01), pos.min, pos.max);
-      if (n !== 0) fwd = fwdOf("set", k, S.sw[k]);      // a continuous knob (volume): the avionics take its new value
+      if (n !== 0 && !dead) fwd = fwdOf("set", k, S.sw[k]);      // a continuous knob (volume): the avionics take its new value
     } else throw new Error(`systems: ${k} cannot be turned`);
     commit(fwd);
     return S.sw[k];
@@ -1073,7 +1085,7 @@ export function createSystems(P, opts = {}) {
     if (!(c.positions && !Array.isArray(c.positions) && c.positions.stick)) throw new Error(`systems: ${k} is not a joystick`);
     const a = Array.isArray(d) ? d : [];
     const dv = [Math.trunc(Number(a[0]) || 0), Math.trunc(Number(a[1]) || 0)];
-    commit(dv[0] || dv[1] ? fwdOf("move", k, dv) : null);
+    commit((dv[0] || dv[1]) && !bezelDead(key) ? fwdOf("move", k, dv) : null);
     return S.sw[k];
   }
 

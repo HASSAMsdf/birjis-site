@@ -173,12 +173,15 @@ function driven(key, out) {
     default: return [];
   }
 }
-// the power a key or knob needs to act (the rules of sim/systems.js), or null when it needs none
+// the power a key or knob needs to act (the rules of sim/systems.js), or null when it needs none. A knob or key on a display
+// bezel (unit pfd or mfd) needs that display unit (decision ق37; the AFCS keys keep their rule: AP power and either display)
 function needsPower(c, pw) {
   const k = c.state_key || "";
-  if (/^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|ptt|ptt_hand|ptt_left)$/.test(k)) return pw.radios;
-  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k === "ap.alt_sel_outer" || k.startsWith("pfd.") || k.startsWith("fms.")) return pw.pfd;
-  if (k.startsWith("mfd.")) return pw.mfd;
+  const bezel = (c.unit === "pfd" || c.unit === "mfd") && !k.startsWith("ap.key_") ? pw[c.unit] !== false : true;
+  if (/^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|ptt|ptt_hand|ptt_left)$/.test(k)) return bezel && !!pw.radios;
+  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k === "ap.alt_sel_outer") return bezel && !!(pw.pfd || pw.mfd);
+  if (k.startsWith("pfd.") || k.startsWith("fms.")) return bezel && !!pw.pfd;
+  if (k.startsWith("mfd.")) return bezel && !!pw.mfd;
   if (k === "nav.gi275_baro") return pw.gi275;
   if (k.startsWith("ap.key_") || k === "ap.cws") return pw.ap;
   if (k.startsWith("audio.")) return pw.audio;

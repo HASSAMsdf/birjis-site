@@ -237,6 +237,11 @@ What step B2 wired (decision ق33):
   their clicks; a continuous knob such as a volume as `set` with its new value) and `move` reach `av.input` whenever `av.route(key)`
   is not null. The systems' own handling of a routed key (the decision-9 radios, AP keys, HDG sync, CWS) runs only without the
   avionics. Not routed (`routes.not_forwarded`): breakers, ELT, the standby altimeters' baro knobs.
+- A bezel's own display (decision ق37): an input given by the control id of a row whose `unit` is `pfd` or `mfd` (its knobs, keys,
+  volume and joystick) is dropped while `pwr[unit]` is false (failed or unfed): the knob or key moves (its counter), nothing else
+  happens, with or without the avionics. The twins of the other bezel keep working. The AFCS keys (`ap.key_*`, on the MFD bezel)
+  keep `sim/afcs.js`'s rule (AP power and either display). A bare state key given instead of an id is not gated. `ui.js`
+  `needsPower` follows the same rule, so a card says «لا كهرباء» exactly when the input does nothing.
 - Stepping: `av.step(dt, env, pwr)` once per `sys.step` (after its fixed substeps), and with `dt = 0` before each input so the
   avionics have the power of that instant. `env` = the caller's env (`t, x_m, z_m, alt_ft, palt_ft, ias_kt, tas_kt, gs_kt, vs_fpm,
   hdg_deg, trk_deg, pitch_deg, roll_deg, onGround, oat_c, wind_dir, wind_kt, g_load, traffic`, and `ap_elev`, `ap_ail`, `ahrsValid`,
