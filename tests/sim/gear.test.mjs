@@ -322,6 +322,44 @@ test("chocks hold full-power thrust with full rudder; the aircraft cannot move",
   assert.ok(L.wheels[0].load_n > P.v("gear.strut_k")[0] * P.v("gear.strut_ext_m")[0] * 1.5, "the nose strut carries the couple");
 });
 
+test("chocks hold a wheel that lifts off them: full thrust with the aircraft rocked onto its nose and its tail cannot walk it (ق92)", () => {
+  const T = ENGINE.propThrust(P.v("engine.rpm_max"), 0, air(ELEV).rho);
+  const r = rig({ ground: GROUND, x: -60, z: 215 });
+  const ctl = { chocks: true };
+  run(r, 1, ctl);
+  const p0 = r.st.p.slice(), a0 = r.save().gear.anchors;
+  // a pitching moment that rocks the aircraft onto its nose (−7°, the main wheels up) and back onto its tail (+5°, the nose
+  // wheel up) every 2 s, as the elevator in the slipstream does in the FDM: a stiff spring to that attitude. Without the
+  // hold the lifted wheels drop their anchors and the aircraft walks forward a step each cycle.
+  const pitchM = (rr) => {
+    const th = euler(qToMat(rr.st.q))[1], target = (Math.floor(rr.st.t / 2) % 2 ? 5 : -7) * DEG;
+    return 120000 * (target - th) - 8000 * rr.st.w[1];
+  };
+  let lifted = { nose: false, main: false }, maxD = 0;
+  const ev = run(r, 30, ctl, (rr) => ({ thrust_n: T, M_b: [0, pitchM(rr), 0] }), (rr) => {
+    const L = rr.loads(ctl);
+    if (L.wheels[0].load_n === 0) lifted.nose = true;
+    if (L.wheels[1].load_n === 0 && L.wheels[2].load_n === 0) lifted.main = true;
+    maxD = Math.max(maxD, Math.hypot(rr.st.p[0] - p0[0], rr.st.p[2] - p0[2]));
+  });
+  assert.ok(lifted.nose && lifted.main, `both ends lifted: ${JSON.stringify(lifted)}`);
+  assert.deepEqual(ev, []);
+  assert.deepEqual(r.save().gear.anchors, a0, "the anchors (the chocks) never moved");
+  assert.ok(maxD < 0.25, `the CG moves only as the aircraft rocks (about 1 m above the ground, ±7°): ${maxD} m`);
+  // engine off, no moment: back where it stood
+  run(r, 5, ctl);
+  assert.ok(Math.hypot(r.st.p[0] - p0[0], r.st.p[2] - p0[2]) < 0.002, "back on the chocks");
+  // lifted clear of the chocks (above gear.chock_h_m), the anchors go at the next commit
+  const g = createGear(P, C), hi = rig({ gear: g, ground: GROUND, x: -60, z: 215 });
+  run(hi, 1, ctl);
+  assert.ok(g.serialize().anchors.slice(0, 3).every(Boolean));
+  hi.st.p[1] += P.v("gear.chock_h_m") + 0.02 + Math.max(...P.v("gear.strut_ext_m"));
+  hi.st.v = [0, 0, 0]; hi.st.w = [0, 0, 0];
+  assert.deepEqual(hi.loads(ctl).F_b.map((x) => Math.abs(x) < 1e-12), [true, true, true], "no force from the chocks up there");
+  g.commit(hi.kin(), ctl, GROUND, H);
+  assert.deepEqual(g.serialize().anchors.slice(0, 3), [null, null, null]);
+});
+
 // place the aircraft at an attitude with one contact 'pen' metres into a flat ground and commit once
 function placed(contactId, att, pen, contacts = C) {
   const g = createGear(P, contacts);

@@ -1210,7 +1210,9 @@ still hold; these are additions and the exact meanings the text left open).
 - Anchors: a wheel is anchored below `CAPTURE`·`gear.v_ramp_ms` (CAPTURE = ½, a named method constant in the code: the
   hysteresis against the drop above `gear.v_ramp_ms`, review B6). The nose wheel's anchor holds it along its rolling
   direction only (sideways the tyre force stays, so a parked aircraft can pivot about a braked main wheel); chocks hold
-  every wheel both ways without a limit and lock the castering.
+  every wheel both ways without a limit and lock the castering. A chocked wheel that lifts (full power with the elevator
+  rocking the aircraft onto its nose or tail) keeps its anchor and is held to it in the ground plane while its tyre's
+  lowest point is below `gear.chock_h_m` (F7, ق92); `GearLoads.wheels[i].anchored` is true for it, with `load_n` 0.
 - Events: `liftoff.t` is the time the last wheel unloaded (the event itself comes `gear.wow_debounce_s` later, from that
   later commit); `liftoff.wheel` is the wheel that carried the most at the last commit with weight on wheels. A touchdown
   needs the phase "air" (after a liftoff, or a first commit with no wheel loaded), so a bounce shorter than the debounce

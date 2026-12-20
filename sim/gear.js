@@ -33,7 +33,9 @@
 //   (rolling resistance at rest, and the brake), sideways up to μ_peak·N, together inside μ_peak·N; beyond that the anchor
 //   is dragged (commit), which is sliding friction. Faster than v_ramp the anchor is dropped. Chocks (ctl.chocks): every
 //   loaded wheel slower than v_ramp is anchored without a limit (the aircraft cannot move whatever the controls), and faster
-//   wheels brake fully.
+//   wheels brake fully. A chocked wheel that lifts (the struts fully out: full power with the elevator rocking the aircraft
+//   onto its nose or its tail) keeps its anchor and is held to it in the ground plane while its tyre's lowest point is below
+//   gear.chock_h_m: the blocks are still in front of and behind it, so the aircraft cannot walk off them (F7, ق92).
 // - Nose wheel: steered by the pedals, ctl.rudder × gear.steer_pedal_deg, while its strut is loaded (centred when it is
 //   not); the wheel turns toward its target at gear.nose_slew_dps. Spring bungee: when the tyre's side force exceeds
 //   gear.bungee_n, the wheel swivels (castors) toward the direction its patch is moving, up to gear.steer_brake_max_deg
@@ -91,7 +93,7 @@ export function createGear(P, contactList) {
     muRoll: P.v("gear.mu_roll"), muBrake: P.v("gear.mu_brake"), muPeak: P.v("gear.mu_peak"), vRamp: P.v("gear.v_ramp_ms"),
     ak: P.v("gear.anchor_k"), ac: P.v("gear.anchor_c"), slew: P.v("gear.nose_slew_dps"), bungee: P.v("gear.bungee_n"),
     hk: P.v("gear.hard_k"), hc: P.v("gear.hard_c"), hmu: P.v("gear.hard_mu"), hardCrash: P.v("gear.hard_crash_n"),
-    debounce: P.v("gear.wow_debounce_s"), pedalDeg: P.v("gear.steer_pedal_deg"), maxDeg: P.v("gear.steer_brake_max_deg"),
+    chockH: P.v("gear.chock_h_m"), debounce: P.v("gear.wow_debounce_s"), pedalDeg: P.v("gear.steer_pedal_deg"), maxDeg: P.v("gear.steer_brake_max_deg"),
     sinkFps: P.v("limit.sink_fps"), crashFps: P.v("limit.sink_crash_fps"), excKt: P.v("limit.excursion_kt"),
   };
   const C = contactList.map((c, i) => {
@@ -166,7 +168,8 @@ export function createGear(P, contactList) {
     }
     if (c.kind === "wheel") {
       const aB = c.axis, cosT = -dot(nB, aB);
-      if (!(s < 0) || cosT < COS_MIN) return { i, c, g, nB, loaded: false, N: 0, comp: -ext, s };
+      // unloaded: s is the gap under the tyre; pB its lowest point with the strut fully out (a chock's hold, ق92)
+      if (!(s < 0) || cosT < COS_MIN) return { i, c, g, nB, loaded: false, N: 0, comp: -ext, s, pB: sub(ref, scl(nB, c.r)) };
       const delta = -s / cosT;
       const vRef = add(kin.v_b, crs(kin.w_b, ref));
       const dDelta = -dot(nB, vRef) / cosT;
@@ -227,6 +230,9 @@ export function createGear(P, contactList) {
     return { er, el, vr, vl, vT, Fr, Fl, slip, capR, capL, muP, chocks };
   }
 
+  // a wheel that lifted off while chocked is still held by its chocks (ق92)
+  const chockHeld = (e, ctl) => e.c.kind === "wheel" && !!ctl.chocks && !!S.anchors[e.i] && e.s < R.chockH;
+
   function evaluate(kin, ctl, ground) {
     const k = kin, c0 = ctl || {};
     const agl = num(k.agl_m, NaN);
@@ -237,6 +243,18 @@ export function createGear(P, contactList) {
     for (let i = 0; i < C.length; i++) {
       const e = far ? null : evalContact(i, k, c0, ground, planeOK);
       const c = C[i];
+      if (e && !e.loaded && chockHeld(e, c0)) {
+        // a lifted wheel against its chocks: the anchor's spring-damper in the ground plane at the tyre's lowest point
+        const dB = mtv(k.R_bn, wToNed(sub(add(k.pos_w, nedToW(mv(k.R_bn, e.pB))), S.anchors[i])));
+        const vP = add(k.v_b, crs(k.w_b, e.pB));
+        const dT = sub(dB, scl(e.nB, dot(e.nB, dB))), vT = sub(vP, scl(e.nB, dot(e.nB, vP)));
+        const f = scl(add(scl(dT, R.ak), scl(vT, R.ac)), -1);
+        e.f = f; e.chocked = true;
+        F = add(F, f);
+        M = add(M, crs(e.pB, f));
+        res.push(e);
+        continue;
+      }
       if (!e || !e.loaded) {
         res.push(e || { i, c, loaded: false, N: 0, comp: c.kind === "wheel" ? -R.ext[c.strut] : 0, pen: 0 });
         continue;
@@ -267,7 +285,7 @@ export function createGear(P, contactList) {
         wow = wow || e.loaded;
         wheels.push({
           id: c.id, load_n: e.N, comp_m: e.loaded ? e.comp : -R.ext[c.strut], wow: !!e.loaded,
-          slip_rad: e.fr ? e.fr.slip : 0, v_roll_ms: e.fr ? e.fr.vr : 0, surf: e.g ? e.g.surf : null, anchored: !!(e.loaded && S.anchors[e.i]),
+          slip_rad: e.fr ? e.fr.slip : 0, v_roll_ms: e.fr ? e.fr.vr : 0, surf: e.g ? e.g.surf : null, anchored: !!((e.loaded || e.chocked) && S.anchors[e.i]),
         });
       } else hard.push({ id: c.id, load_n: e.N, pen_m: e.loaded ? e.pen : 0 });
     }
@@ -295,7 +313,7 @@ export function createGear(P, contactList) {
     let noseFr = null, noseLoaded = false;
     for (const e of res) {
       if (e.c.kind !== "wheel") continue;
-      if (!e.loaded) { anchors[e.i] = null; continue; }
+      if (!e.loaded) { if (!chockHeld(e, c0)) anchors[e.i] = null; continue; }
       const fr = e.fr;
       if (e.i === noseI) { noseFr = fr; noseLoaded = true; }
       const speed = len(fr.vT);
