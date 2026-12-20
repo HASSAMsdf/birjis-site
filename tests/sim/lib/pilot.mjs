@@ -92,5 +92,17 @@ export function createPilot(opts = {}) {
     if ("pitch_ref_deg" in partial) thRef = partial.pitch_ref_deg;
   }
 
-  return { step, set, get flaring() { return flaring; } };
+  // the whole pilot as plain JSON (its options and integrators), so a scripted flight can be saved and resumed bit for bit
+  // (tests/sim/loop.test.mjs); restore(x) takes what serialize() gave
+  function serialize() {
+    return JSON.parse(JSON.stringify({ o, thRef, iV, iY, iF, flaring, thFlare }));
+  }
+  function restore(x) {
+    const c = JSON.parse(JSON.stringify(x));
+    for (const k of Object.keys(o)) delete o[k];
+    Object.assign(o, c.o);
+    ({ thRef, iV, iY, iF, flaring, thFlare } = c);
+  }
+
+  return { step, set, serialize, restore, get flaring() { return flaring; } };
 }

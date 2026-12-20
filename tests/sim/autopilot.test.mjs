@@ -1,9 +1,9 @@
 // node --test tests/sim/ : sim/autopilot.js, the GFC 700 servos (pitch, roll, pitch trim). The servo law alone (limits,
 // clutch release, autotrim, serialize/restore), then the closed loop in Node: the real systems (the AFCS inside them),
-// fdm, air data and trim, stepped at 1/120 s through tests/sim/lib/miniloop.mjs in the contract's loop order, every mode
-// engaged through the real keys (docs/flight-contract.md «Phase 4, F12», ق105–ق107).
-// The aircraft is not calibrated yet: the targets below are met by the tuned apsv.* game gains, and must be met again after
-// the calibration (and after the merge with the systems' own autotrim, step F9).
+// fdm, air data and trim, stepped at 1/120 s through the page's own loop (sim/loop.js, F13, which replaced the test's
+// mini loop: ق113), every mode engaged through the real keys (docs/flight-contract.md «Phase 4, F12», ق105–ق107).
+// The targets below are met by the tuned apsv.* game gains on the calibrated aircraft (F10) with the systems' own autotrim
+// (F9); after the merge they held with no retune (ق112).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -19,7 +19,7 @@ import { createAirdata } from "../../sim/airdata.js";
 import { createSystems } from "../../sim/systems.js";
 import { createAutopilot } from "../../sim/autopilot.js";
 import { air, FT, KT } from "../../sim/atmosphere.js";
-import { createMiniLoop } from "./lib/miniloop.mjs";
+import { createLoop } from "../../sim/loop.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
@@ -37,6 +37,16 @@ const AF = createAirframe(P);
 const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
 const press = (sys, k) => { sys.press(k); sys.release(k); };
 const ZERO = { elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: 0 };
+// the page's loop with a run(seconds, h, each) for these tests (each(loop) after every step); returns the steps
+function mkLoop(o) {
+  const loop = createLoop(o);
+  loop.run = (seconds, h = H, each) => {
+    const n = Math.round(seconds / h);
+    for (let i = 0; i < n; i++) { loop.step(h); if (each) each(loop); }
+    return n;
+  };
+  return loop;
+}
 
 // a loading of this weight and CG from two stations (as in trim.test.mjs)
 function loadingFor(weight_lb, cg_in, a, b) {
@@ -51,8 +61,8 @@ const AFT = loadingFor(2400, P.v("cg.aft_in") - 0.3, "r", "b");
 
 // The closed-loop rig: the systems started in the air ("air" start, no preflight test), the fdm trimmed level there
 // (3 km north of XSDR, heading north) at a speed (the throttle set for that trim's RPM) or at the systems' own throttle
-// (free speed), the pilot's controls on the trim's, the engine let settle for the systems alone, then the mini loop.
-function rig({ alt_ft = 4000, kias, load, flaps = 0, p = P, trimStandIn = true } = {}) {
+// (free speed), the pilot's controls on the trim's, the engine let settle for the systems alone, then the page's loop.
+function rig({ alt_ft = 4000, kias, load, flaps = 0, p = P } = {}) {
   const fdm = createFdm(p, { af: createAirframe(p), ground: GROUND, world: WORLD });
   const a = air(alt_ft * FT);
   const env0 = { tas_ms: 100 * KT, rho: a.rho, oat_c: a.oat_c, alt_ft, onGround: false };
@@ -76,7 +86,7 @@ function rig({ alt_ft = 4000, kias, load, flaps = 0, p = P, trimStandIn = true }
   sys.set("ctl.pedals", [r.ctl.rudder, 0, 0]);
   const airdata = createAirdata(p);
   const autopilot = createAutopilot(p);
-  const loop = createMiniLoop({ P: p, sys, fdm, airdata, autopilot, engine, trimStandIn });
+  const loop = mkLoop({ P: p, sys, fdm, airdata, autopilot });
   { // the engine (and the flaps) settle at the trim's air: the systems alone, the aircraft held
     const ad = airdata.step(H, fdm.sens(), sys.out);
     const env = { ...fdm.env(), ias_kt: ad.adc.ias_kt, vs_fpm: ad.adc.vs_fpm, palt_ft: ad.adc.palt_ft, alt_ft: ad.adc.palt_ft };
@@ -283,69 +293,30 @@ test("serialize/restore carries the whole servo state: the restored copy gives t
   assert.deepStrictEqual(B.serialize(), createAutopilot(P).serialize());
 });
 
-// ---------------------------------------------------------------- the mini loop
-test("the mini loop follows the contract's loop order and sums the servo onto the pilot's controls", () => {
-  const calls = [];
-  const sysOut = { ctl: { elevator: 0.1, aileron: -0.05, rudder: 0, throttle: 0.5 }, flaps_deg: 10, trim: 0.2, ap: { on: true },
-    eng: { thrust_n: 1000, torque_nm: 200, rpm: 2300 }, fuel: { l_gal: 20, r_gal: 21 } };
-  const sys = { out: sysOut, step(h, env) { calls.push(["sys", env]); }, set() { throw new Error("no trim stand-in expected"); } };
-  const sens = { tas_ms: 50, rho: 1.1, pitch_deg: 1, roll_deg: 0, w_b: [0, 0, 0] };
-  const fdm = { sens: () => sens, env: () => ({ t: 1, alt_m: 1000 }), step(h, inp) { calls.push(["fdm", inp]); } };
-  const airdata = { step(h, s, out) { calls.push(["airdata", out]); return { adc: { ias_kt: 90, vs_fpm: 100, palt_ft: 3500 } }; } };
-  const autopilot = { step(h, apOut, s, ctl) { calls.push(["ap", apOut, s, ctl]); return { elevator: 0.2, aileron: 0.1, ap_elev: 0.4, ap_ail: 0.25, ap_trim: 0 }; } };
-  const loop = createMiniLoop({ P, sys, fdm, airdata, autopilot, arrays: { lights: [1] } });
-  loop.step(H);
-  assert.deepEqual(calls.map((c) => c[0]), ["ap", "fdm", "airdata", "sys"]);
-  const [, apOut, s, ctl] = calls[0];
-  assert.equal(apOut, sysOut.ap); assert.equal(s, sens);
-  assert.deepEqual(ctl, { ...sysOut.ctl, flaps_deg: 10, trim: 0.2 });
-  const inp = calls[1][1];
-  near(inp.ctl.elevator, 0.3, 1e-15, "pilot + servo"); near(inp.ctl.aileron, 0.05, 1e-15, "pilot + servo");
-  assert.deepEqual(inp.eng, sysOut.eng); assert.deepEqual(inp.fuel, sysOut.fuel);
-  assert.deepEqual(calls[3][1], { t: 1, alt_m: 1000, ias_kt: 90, vs_fpm: 100, palt_ft: 3500, alt_ft: 3500, ap_elev: 0.4, ap_ail: 0.25, ap_trim: 0, lights: [1] });
-  assert.deepEqual(loop.standIn, { torque: 0, trim: 0 }, "the systems gave the torque");
-});
+// ---------------------------------------------------------------- the systems' autotrim (F9) in the page's loop
 function near(a, b, tol, msg) { assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`); }
 
-// Do this checkout's systems move the trim from env.ap_trim themselves (step F9)? Before the merge they do not, and the
-// mini loop's stand-in does it; after it the stand-in must never run. F9 moves the trim only while the AP is engaged (the
-// automatic trim is the autopilot's: autotrimHeld "ap_off"), so the probe engages it through the real key first (review R1).
-// The fake servo gives no elevator, so the AP holds nothing and the trim command is the only thing that acts.
+// The automatic trim is the systems' (F9): they move the trim wheel at sys.met_trim_rate from the servo's env.ap_trim while
+// the AP is engaged (autotrimHeld "ap_off" otherwise), and they give the propeller's torque; the loop has no stand-in for
+// either (the mini loop had them until the merge, ق107/ق112). The fake servo gives no elevator, so the AP holds nothing and
+// the trim command is the only thing that acts; the AP is engaged through the real key first (review R1).
 const FAKE_TRIM_DOWN = { step: () => ({ elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: -1 }) };
-function trimRig(trimStandIn) {
+test("the systems move the trim from env.ap_trim at sys.met_trim_rate only while the AP is engaged, and give the torque (F9)", () => {
+  const rate = P.v("sys.met_trim_rate");
   const R = rig({ kias: 100 });
-  const loop = createMiniLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: FAKE_TRIM_DOWN, trimStandIn });
+  const loop = mkLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: FAKE_TRIM_DOWN });
+  let t0 = R.sys.out.trim;
+  loop.run(0.5);
+  assert.equal(R.sys.out.trim, t0, "AP off: ap_trim does not move the wheel");
   press(R.sys, "ap.key_ap");
   loop.run(H);
   assert.equal(R.sys.out.ap.on, true, "the AP engaged");
-  return { ...R, loop };
-}
-function systemsAutotrim() {
-  const { sys, loop } = trimRig(false);
-  const t0 = sys.out.trim;
-  loop.run(0.5);
-  return sys.out.trim !== t0;
-}
-const SYSTEMS_AUTOTRIM = systemsAutotrim();
-
-test("the mini loop's F9 stand-ins: the torque from the engine model, the autotrim at sys.met_trim_rate, each only while the systems do not", (t) => {
-  const rate = P.v("sys.met_trim_rate");
-  t.diagnostic(`the systems move the trim from env.ap_trim: ${SYSTEMS_AUTOTRIM ? "yes (F9 merged)" : "no (the mini loop's stand-in does)"}`);
-  for (const standIn of [false, true]) {
-    const R = trimRig(standIn);
-    const loop = R.loop;
-    // the probe agrees with the systems' own report of the autotrim (F9's out.autotrim, lane 1's contract)
-    assert.equal(SYSTEMS_AUTOTRIM, R.sys.out.autotrim !== undefined, "the probe and out.autotrim agree");
-    loop.standIn.torque = 0; loop.standIn.trim = 0;
-    const t0 = R.sys.out.trim;
-    loop.run(1);
-    assert.equal(R.sys.out.ap.on, true, "still engaged");
-    assert.equal(loop.standIn.torque, typeof R.sys.out.eng.torque_nm === "number" ? 0 : 120);
-    const moved = t0 - R.sys.out.trim;
-    if (SYSTEMS_AUTOTRIM || standIn) near(moved, rate * 1, 1e-9, "one second at the trim rate, nose down");
-    else assert.equal(moved, 0);
-    assert.equal(loop.standIn.trim, standIn && !SYSTEMS_AUTOTRIM ? 120 : 0);
-  }
+  assert.notEqual(R.sys.out.autotrim, undefined, "the systems report their autotrim");
+  assert.equal(typeof R.sys.out.eng.torque_nm, "number", "the systems give the propeller's torque");
+  t0 = R.sys.out.trim;
+  loop.run(1);
+  assert.equal(R.sys.out.ap.on, true, "still engaged");
+  near(t0 - R.sys.out.trim, rate * 1, 1e-9, "one second at the trim rate, nose down");
 });
 
 // ---------------------------------------------------------------- the closed loop
@@ -558,10 +529,10 @@ test("trim motor failed: the pitch servo keeps the load, ELE and PTRM alerts and
       if (pitchTrim === null && sys.out.annun.includes("PITCH TRIM")) pitchTrim = t;
       if (Math.abs(L.servo.ap_elev) > ptFrac) over += H;
     });
-    res[failed] = { trimNonZero, wrongWay, ele, pitchTrim, eff: loop.servo.ap_elev, over, ids: (sys.out.ap.alerts || []).map((a) => a.id), standIn: loop.standIn.trim, on: sys.out.ap.on };
+    res[failed] = { trimNonZero, wrongWay, ele, pitchTrim, eff: loop.servo.ap_elev, over, ids: (sys.out.ap.alerts || []).map((a) => a.id), on: sys.out.ap.on };
   }
   const f = res[true], w = res[false];
-  t.diagnostic(`trim failed: ELE DN at ${f.ele?.toFixed(1)} s, PITCH TRIM at ${f.pitchTrim?.toFixed(1)} s, effort ${f.eff.toFixed(3)}; working: effort ${w.eff.toFixed(3)}, the stand-in moved the trim ${w.standIn} steps`);
+  t.diagnostic(`trim failed: ELE DN at ${f.ele?.toFixed(1)} s, PITCH TRIM at ${f.pitchTrim?.toFixed(1)} s, effort ${f.eff.toFixed(3)}; working: effort ${w.eff.toFixed(3)}, the systems' autotrim ran ${w.trimNonZero} steps`);
   assert.equal(f.trimNonZero, 0, "no trim servo: ap_trim stays 0");
   assert.ok(f.ids.includes("PTRM") && f.ids.includes("ELE DN"), f.ids.join(","));
   assert.ok(f.ele !== null && f.ele >= P.v("afcs.mistrim_s") - 0.1, `ELE DN after ${f.ele}`);
@@ -569,8 +540,6 @@ test("trim motor failed: the pitch servo keeps the load, ELE and PTRM alerts and
   assert.ok(f.eff < -ptFrac, `the servo still holds the load: ${f.eff}`);
   assert.equal(f.on, true, "a trim failure does not disconnect the AP");
   assert.ok(w.trimNonZero > 0 && w.wrongWay === 0, `the autotrim ran the effort's way (${w.trimNonZero} steps)`);
-  if (SYSTEMS_AUTOTRIM) assert.equal(w.standIn, 0, "the systems move the trim (F9): the stand-in never runs");
-  else assert.ok(w.standIn > 0, "moved by the mini loop's F9 stand-in in this checkout");
   assert.ok(Math.abs(w.eff) < P.v("apsv.autotrim_thresh")[0], `unloaded: ${w.eff}`);
   assert.equal(w.ele, null); assert.equal(w.pitchTrim, null);
   assert.ok(w.over < f.over, `less time above ${ptFrac}: ${w.over.toFixed(1)} s vs ${f.over.toFixed(1)} s`);
@@ -683,7 +652,7 @@ test("the closed loop is deterministic, and a restored servo flies on with the s
   // B's servo is replaced by a copy restored from its own snapshot: the flight goes on bit for bit as A's
   const copy = createAutopilot(P);
   copy.restore(JSON.parse(JSON.stringify(B.autopilot.serialize())));
-  const loopB = createMiniLoop({ P, sys: B.sys, fdm: B.fdm, airdata: B.airdata, autopilot: copy });
+  const loopB = mkLoop({ P, sys: B.sys, fdm: B.fdm, airdata: B.airdata, autopilot: copy });
   for (let i = 0; i < 600; i++) { A.loop.step(H); loopB.step(H); assert.deepStrictEqual(loopB.servo, A.loop.servo, `step ${i}`); }
   assert.deepStrictEqual(B.fdm.sens(), A.fdm.sens());
 });

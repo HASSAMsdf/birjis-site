@@ -1,0 +1,151 @@
+// The fixed-step loop of the live Cessna 172S (Node + browser): the one place that ties the systems (sim/systems.js, with
+// the avionics and the AFCS inside them), the autopilot's servos (sim/autopilot.js), the flight model (sim/fdm.js) and the
+// air data (sim/airdata.js) together, in the contract's order, at 1/120 s. Pure: no DOM, three.js, JSON import, time or
+// randomness (the turbulence is the fdm's wind's, seeded); the page's frame and the Node tests drive the same object.
+// Contract: docs/flight-contract.md «Later steps» (sim/loop.js) and «Phase 4, F13»; decision ق113.
+//
+// createLoop({ P, sys, fdm, airdata, autopilot, arrays }) → loop
+//   sys        createSystems(P, ...)            fdm  createFdm(P, ...)       airdata  createAirdata(P)
+//   autopilot  createAutopilot(P)               arrays  the page's per-step data for the avionics (optional): traffic,
+//              radioMessages, messages, checklists (only these four keys are copied into the env)
+// loop.step(h = STEP) → { env, servo, ad }   one step, whatever the pause:
+//   (1) ctl = { ...sys.out.ctl, flaps_deg: sys.out.flaps_deg, trim: sys.out.trim }; the chocks are the fdm's state (setChocks)
+//   (2) servo = autopilot.step(h, sys.out.ap, the last step's fdm.sens(), ctl); its elevator / aileron ADD to the pilot's
+//   (3) fdm.step(h, { ctl, eng: { thrust_n, torque_nm, rpm } of sys.out.eng, fuel: { l_gal, r_gal } of sys.out.fuel })
+//   (4) ad = airdata.step(h, fdm.sens(), sys.out)
+//   (5) env = { ...fdm.env(), ias_kt, vs_fpm, palt_ft and alt_ft from the ADC, ap_elev, ap_ail, ap_trim, the arrays }
+//   (6) sys.step(h, env)
+//   then the step's events (the fdm's, then the systems') go to the loop's queue, each with src "fdm" or "sys".
+// loop.advance(dt) → steps          the page's frame: dt (s, at most MAX_FRAME) into an accumulator, STEP steps while it
+//                                   holds one, at most MAX_STEPS a frame (a long stall is dropped, not replayed); 0 and
+//                                   the accumulator emptied while paused
+// loop.pause() / resume() / paused  the frame loop stops stepping; step() still steps (the hook's step(n))
+// loop.events(src?) → [...]         drain the queue (only the events of one src when given: "fdm" or "sys"); the oldest
+//                                   go first when nobody drains (MAX_EVENTS)
+// loop.setArrays(a)                 replace the page's arrays (the same four keys)
+// loop.setState(partial)            fdm.setState(partial), then the air data and the servos start fresh (a teleport or a
+//                                   trim is not a motion: no lag carries the old place, no servo effort the old attitude)
+// loop.setChocks(on) / loop.chocks  the fdm's chocks
+// loop.env                          a copy of the env handed to sys.step at the last step (before any step: fdm.env())
+// loop.servo / loop.ad              the last step's autopilot output and air data (null before the first step)
+// loop.t / loop.steps               the fdm's time; the steps since createLoop or the last restore
+// loop.serialize() → { v: 1, sys, fdm, airdata, autopilot }   plain JSON;  loop.restore(o) (throws on another v)
+// loop.sys / fdm / airdata / autopilot   the parts
+
+export const STEP = 1 / 120;
+export const MAX_STEPS = 8;      // the page's frame: steps at most per frame (method constant, as main.js had it)
+export const MAX_FRAME = 0.25;   // the page's frame: the longest dt it takes (s; a background tab comes back without a burst)
+const MAX_EVENTS = 512;          // numerical housekeeping: events kept when nobody drains them
+const VERSION = 1;
+const ARRAY_KEYS = ["traffic", "radioMessages", "messages", "checklists"];
+
+const num = (x, d = 0) => (typeof x === "number" && Number.isFinite(x) ? x : d);
+
+export function createLoop({ P, sys, fdm, airdata, autopilot, arrays } = {}) {
+  if (!P || typeof P.v !== "function") throw new Error("loop: createLoop needs the params P");
+  for (const [k, o, f] of [["sys", sys, "step"], ["fdm", fdm, "step"], ["airdata", airdata, "step"], ["autopilot", autopilot, "step"]]) {
+    if (!o || typeof o[f] !== "function") throw new Error(`loop: createLoop needs ${k}`);
+  }
+  let A = {};
+  let paused = false, acc = 0, steps = 0;
+  let env = null, servo = null, ad = null;
+  let Q = [];
+
+  function setArrays(a) {
+    A = {};
+    for (const k of ARRAY_KEYS) if (a && a[k] !== undefined && a[k] !== null) A[k] = a[k];
+  }
+  setArrays(arrays);
+
+  function push(list, src) {
+    for (const e of list) Q.push({ ...e, src });
+    if (Q.length > MAX_EVENTS) Q.splice(0, Q.length - MAX_EVENTS);
+  }
+  // whatever the fdm and the systems hold now (a press between two steps leaves its event in the systems' queue)
+  function collect() {
+    push(fdm.events(), "fdm");
+    push(sys.drainEvents(), "sys");
+  }
+
+  function step(h = STEP) {
+    const out = sys.out;
+    // (1) the pilot's controls as the systems give them (the yoke, the pedals with the nose-wheel steering, the toe and
+    //     parking brakes), the flap motor's real angle and the trim wheel
+    const ctl = { ...out.ctl, flaps_deg: out.flaps_deg, trim: out.trim };
+    // (2) the servos, from the AFCS's commands of the last systems step and the attitude of the last fdm step
+    servo = autopilot.step(h, out.ap, fdm.sens(), ctl);
+    const ctlIn = servo.elevator === 0 && servo.aileron === 0 ? ctl
+      : { ...ctl, elevator: ctl.elevator + servo.elevator, aileron: ctl.aileron + servo.aileron };
+    // (3) the flight model with the propeller and the fuel of the systems' last step (one step late: ق96)
+    const e = out.eng || {};
+    const eng = { thrust_n: num(e.thrust_n), torque_nm: num(e.torque_nm), rpm: num(e.rpm) };
+    const inp = { ctl: ctlIn, eng };
+    if (out.fuel) inp.fuel = { l_gal: num(out.fuel.l_gal), r_gal: num(out.fuel.r_gal) };
+    fdm.step(h, inp);
+    // (4) the pitot-static system and the attitude sensors
+    ad = airdata.step(h, fdm.sens(), out);
+    // (5) the env of the systems: the fdm's, the instruments' airspeed, altitude and vertical speed (lagged, the static
+    //     source in use), the servos' efforts and trim command, the page's arrays
+    env = {
+      ...fdm.env(), ias_kt: ad.adc.ias_kt, vs_fpm: ad.adc.vs_fpm, palt_ft: ad.adc.palt_ft, alt_ft: ad.adc.palt_ft,
+      ap_elev: servo.ap_elev, ap_ail: servo.ap_ail, ap_trim: servo.ap_trim, ...A,
+    };
+    // (6) the systems (engine, fuel, electrics, flaps motor, avionics with the AFCS)
+    sys.step(h, env);
+    steps++;
+    collect();
+    return { env, servo, ad };
+  }
+
+  function advance(dt) {
+    if (paused) { acc = 0; return 0; }
+    acc += Math.min(Math.max(0, num(dt)), MAX_FRAME);
+    let n = 0;
+    while (acc >= STEP && n < MAX_STEPS) { step(STEP); acc -= STEP; n++; }
+    if (n === MAX_STEPS) acc = Math.min(acc, STEP);
+    return n;
+  }
+
+  function events(src) {
+    collect();
+    if (!src) { const all = Q; Q = []; return all; }
+    const mine = Q.filter((e) => e.src === src);
+    Q = Q.filter((e) => e.src !== src);
+    return mine;
+  }
+
+  function setState(partial) {
+    fdm.setState(partial);
+    airdata.reset();
+    autopilot.reset();
+    ad = null; servo = null;
+  }
+
+  function serialize() {
+    return { v: VERSION, sys: sys.serialize(), fdm: fdm.serialize(), airdata: airdata.serialize(), autopilot: autopilot.serialize() };
+  }
+  function restore(o) {
+    if (!o || o.v !== VERSION) throw new Error(`loop: cannot restore version ${o && o.v}`);
+    sys.restore(o.sys);
+    fdm.restore(o.fdm);
+    airdata.restore(o.airdata);
+    autopilot.restore(o.autopilot);
+    sys.drainEvents();
+    Q = []; env = null; servo = null; ad = null; acc = 0; steps = 0;
+  }
+
+  return {
+    step, advance, events, setArrays, setState, serialize, restore,
+    pause() { paused = true; acc = 0; },
+    resume() { paused = false; acc = 0; },
+    get paused() { return paused; },
+    setChocks(on) { fdm.setChocks(!!on); },
+    get chocks() { return fdm.chocks; },
+    get env() { return env ? { ...env } : { ...fdm.env(), ...A }; },
+    get servo() { return servo; },
+    get ad() { return ad; },
+    get t() { return fdm.t; },
+    get steps() { return steps; },
+    sys, fdm, airdata, autopilot,
+  };
+}
