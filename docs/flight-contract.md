@@ -1194,7 +1194,8 @@ still hold; these are additions and the exact meanings the text left open).
   only tests set them. `pitot_drain_blocked` traps the pressure the pitot line held (p + qc from a healthy line; the static
   p when `pitot_blocked` had already bled it at the last step, so the ram blocked first and the drain later still reads 0
   in level flight; the state carries `bled` for that, review B3) (the airspeed then follows the altitude:
-  2000 ft of climb is ~5.6 kPa, far above the dynamic pressure of any real speed); `static_blocked` traps the static ports'
+  2000 ft of climb is 7.1 kPa from sea level and 6.5 kPa from 3000 ft (5.6 kPa only near 9000 ft, `sim/atmosphere.js`
+  pressureAt), above the impact pressure of 163 KCAS, 4.4 kPa); `static_blocked` traps the static ports'
   pressure (the altimeter freezes, the VS goes to 0); the ALT STATIC AIR valve bypasses blocked ports.
 - `adc.kcas` is the CAS of the sensed impact pressure (pitot line − the outside or trapped static), lagged like the IAS;
   `adc.ias_kt` its calibration for the source in use. With the alternate source the published table's cabin effect is in

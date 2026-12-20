@@ -102,8 +102,10 @@ test("pitot blocked with the drain open reads 0; with the drain blocked too it c
   const top = sens(5000 * FT, 90 * KT);
   assert.ok(top.kcas < s.kcas, "the real CAS fell");
   assert.ok(r.adc.ias_kt > ias0 + 10, `${r.adc.ias_kt} vs ${ias0}`);
-  // level at 5000 ft, the lag settled: the IAS of (the trapped pressure − the static there); 2000 ft is ~5.6 kPa, several
+  // level at 5000 ft, the lag settled: the IAS of (the trapped pressure − the static there); 3000 → 5000 ft is 6.5 kPa, several
   // times the dynamic pressure of 90 kt, so it reads far above any real speed
+  near(s.p_pa - top.p_pa, 6504, 1, "3000 → 5000 ft of static pressure (Pa), the number the comment and the contract give");
+  assert.ok(s.p_pa - top.p_pa > 5 * s.qc_pa, "several times the impact pressure of 90 kt");
   const lv = fly(b, 124, 3, () => 5000 * FT, () => 90 * KT, OUT({ drain: true }));
   near(lv.adc.ias_kt, P.kiasFromKcas(casFromQc(pt - top.p_pa) / KT, 0), 1e-6, "IAS of the trapped pressure minus the static");
   // even stopped in the air (tas 0) it is the altitude that drives it, and back at 3000 ft it reads as at the block
