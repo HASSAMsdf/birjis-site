@@ -1,5 +1,6 @@
 // node --test tests/sim/ : sim/trim.js, Newton trim on the fdm's own accelerations: level, climb, glide, turn, and the
-// scripted test pilot tests/sim/lib/pilot.mjs (docs/flight-contract.md «Phase 4, F8», ق93–ق94).
+// scripted test pilot tests/sim/lib/pilot.mjs, and the first, uncalibrated performance numbers next to the IM's
+// (docs/flight-contract.md «Phase 4, F8», ق93–ق95).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -24,6 +25,8 @@ const H = 1 / 120;
 const XSDR = WORLD.airports.find((a) => a.ident === "XSDR");
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
 const mk = (o = {}) => createFdm(P, { af: AF, ground: GROUND, world: WORLD, ...o });
+// the IM's performance points are at sea level, below every place in the world: a ground 2 km down (no ground effect)
+const DEEP = { at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 };
 const AWAY = { x_m: 0, z_m: -3000 };   // 3 km north of XSDR's runway, the ground there at 600 ft
 
 // a loading of this weight and CG from two stations (front seats shared, rear seat, baggage area A), full fuel
@@ -210,4 +213,58 @@ test("the pilot holds a new heading and speed, and lands on runway 27 with the f
   assert.ok(Math.abs(end.z_m - thr[1]) < XSDR.runways[0].width_m / 2 && end.x_m > XSDR.runways[0].a[0], `${end.x_m}, ${end.z_m}`);
   const r1 = (x) => +x.toFixed(1);
   t.diagnostic(`touchdown: ${JSON.stringify({ wheel: td.wheel, sink_fps: r1(td.sink_fps), kias: r1(td.kias), pitch_deg: r1(td.pitch_deg), x_from_thr_m: r1(td.x_from_thr_m), cl_dev_m: r1(td.cl_dev_m), stop_x_m: r1(end.x_m), t_s: r1(g.t) })}`);
+});
+
+test("the first, uncalibrated numbers next to the IM (stall, horn, Vy climb, best glide, cruise)", (t) => {
+  const f = createFdm(P, { af: AF, ground: DEEP });
+  const idle = { throttle: 0, mixture: 1 };
+  // stall: the slowest steady glide at idle with no stalled wing strip, 2550 lb at the forward CG, elevator free
+  const stalled = (kcas, flaps) => {
+    const r = trim(P, f, { kcas, alt_ft: 3000, flaps_deg: flaps, load: FWD, power: idle, handsOff: false });
+    return !r.ok || r.stalled.l || r.stalled.r;
+  };
+  const horn = (kcas, flaps) => {
+    const r = trim(P, f, { kcas, alt_ft: 3000, flaps_deg: flaps, load: FWD, power: idle, handsOff: false });
+    return !r.ok || r.horn;
+  };
+  const edge = (fn, lo, hi) => { for (let i = 0; i < 14; i++) { const m = 0.5 * (lo + hi); if (fn(m)) lo = m; else hi = m; } return hi; };
+  const out = {};
+  for (const fl of [0, 10, 30]) {
+    const vs = edge((k) => stalled(k, fl), 30, 80), vh = edge((k) => horn(k, fl), vs, vs + 30);
+    out[`stall_kcas_flaps${fl}`] = +vs.toFixed(1);
+    out[`horn_margin_kt_flaps${fl}`] = +(vh - vs).toFixed(1);
+    near(vs, P.v(`stall.vs_kcas_flaps${fl}`), 8, `flaps ${fl}: the stall in the right region before calibration`);
+    assert.ok(vh > vs, "the horn sounds before the stall");
+  }
+  // Vy: 74 KIAS, full throttle, full rich, sea level ISA, 2550 lb
+  const vy = trim(P, f, { kias: P.v("spd.vy_sl"), alt_ft: 0, load: FWD, power: { throttle: 1, mixture: 1 } });
+  assert.ok(vy.ok, vy.why);
+  out.vy_roc_fpm = Math.round(vy.vs_fpm);
+  out.vy_rpm = Math.round(vy.eng.rpm);
+  assert.ok(vy.vs_fpm > 400 && vy.vs_fpm < 1200, `Vy climb ${vy.vs_fpm}`);
+  // best glide: engine off, the propeller windmilling (mixture cut off), 2550 lb, 1 kt steps
+  let best = null;
+  for (let k = 55; k <= 90; k++) {
+    const r = trim(P, f, { kias: k, alt_ft: 6000, load: FWD, power: { throttle: 0, mixture: 0 } });
+    if (!r.ok) continue;
+    const ratio = -1 / Math.tan(r.gamma_deg * DEG);
+    if (!best || ratio > best.ratio) best = { kias: k, ratio, rpm: r.eng.rpm };
+  }
+  out.best_glide_kias = best.kias;
+  out.glide_nm_per_1000ft = +((best.ratio * 1000) / 6076.12).toFixed(2);
+  out.windmill_rpm = Math.round(best.rpm);
+  assert.ok(best.kias > 55 && best.kias < 90 && best.ratio > 5, JSON.stringify(best));
+  // cruise: every row of the IM's table, level at its RPM and pressure altitude, standard day, 2550 lb
+  const rows = P.v("perf.cruise_table").map(([alt, rpm, , ktas]) => {
+    const r = trim(P, f, { alt_ft: alt, power: { rpm }, free: "speed", load: FWD });
+    assert.ok(r.ok, `${alt} ft ${rpm} RPM: ${r.why}`);
+    return r.ktas - ktas;
+  });
+  out.cruise_ktas_err_mean = +(rows.reduce((s, x) => s + x, 0) / rows.length).toFixed(1);
+  out.cruise_ktas_err_range = [+Math.min(...rows).toFixed(1), +Math.max(...rows).toFixed(1)];
+  assert.ok(rows.every((x) => Math.abs(x) < 20), JSON.stringify(rows));
+  t.diagnostic(`uncalibrated: ${JSON.stringify(out)}`);
+  const im = { stall_kcas: [0, 10, 30].map((fl) => P.v(`stall.vs_kcas_flaps${fl}`)), horn_margin_kt: P.v("stall.warning_margin"),
+    vy_roc_fpm: P.v("perf.roc_sl"), best_glide_kias: P.v("spd.best_glide"), glide_nm_per_1000ft: P.v("glide.nm_per_1000ft"), cruise_ktas_err: 0 };
+  t.diagnostic(`IM: ${JSON.stringify(im)}`);
 });

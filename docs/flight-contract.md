@@ -1377,3 +1377,19 @@ pilot.flaring        // true once the flare law has taken over
   threshold, idle and flare at 20 ft, brakes 0.6 on the wheels: one `touchdown` and no other event, on the mains, nose up,
   under `limit.sink_fps`, within 3 m of the centreline, stopped on the runway. The run prints the touchdown (this model,
   uncalibrated: main_l, 3.9 fps, 56 KIAS, 2.7° nose up, 321 m past the threshold, 1.4 m left, stopped 256 m later).
+
+### The first, uncalibrated numbers (ق95)
+`tests/sim/trim.test.mjs` prints them (`t.diagnostic`) next to the IM's rows. The asserts are loose sanity bounds, so F10
+can move every coefficient without touching the test. Conditions: 2550 lb at the forward limit (41.0 in), full fuel, ISA,
+a ground 2 km down (no ground effect).
+
+| | the model now | the IM (row) |
+|---|---|---|
+| stall, flaps 0 / 10 / 30 (idle, elevator solved, the slowest steady glide with no stalled strip) | 52.7 / 50.5 / 47.1 KCAS | 53 / 51 / 48 (`stall.vs_kcas_flaps*`) |
+| horn above the stall, flaps 0 / 10 / 30 | 7.3 / 6.5 / 5.6 kt | 5–10 (`stall.warning_margin`) |
+| climb at 74 KIAS (`spd.vy_sl`), SL, full throttle full rich (2378 RPM) | 707 fpm | 730 (`perf.roc_sl`); the table `perf.max_roc_table` at 15 °C ≈ 729 |
+| best glide (mixture cut off, the propeller windmilling at 462 RPM; 6000 ft, 1 kt steps) | 67 KIAS, 1.31 NM per 1000 ft (L/D 7.9) | 68 KIAS (`spd.best_glide`), about 1.5 read from a graph (`glide.nm_per_1000ft`) |
+| cruise, all 19 rows of `perf.cruise_table` (level at the row's RPM and altitude) | +1.5 to +3.1 kt, mean +2.2 | 0 (the table is with speed fairings, IM p. ii) |
+
+The stall agreement is partly by construction: F4 set the ratios of `fdm.clmax_flaps` from these three speeds (ق84). The
+rest came out of the geometry and the game values with no tuning.
