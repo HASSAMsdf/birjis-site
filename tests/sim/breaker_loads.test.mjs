@@ -161,3 +161,32 @@ test("WARN out with the standby battery armed: the controller loses its main-bus
   s.set("stby_batt", "ARM"); s.set("cb_xfeed_warn", "IN"); run(s, 2);
   assert.equal(s.out.elec.stbyFeeding, false, "WARN back: the main bus feeds ESS again");
 });
+
+// review of B1+B2 (finding 12): a load fed from two breakers is an inference (ق25), so those rows cannot read as confirmed;
+// and a row that carries the GPS must say so and cite where the IM puts a GPS receiver in each integrated avionics unit
+test("a load fed by more than one breaker: every such row is confirmed:false with its reason; GPS rows say GPS and cite IM 7-63", () => {
+  const rowsOf = new Map();
+  for (const c of CB_ROWS) for (const l of c.loads) rowsOf.set(l, [...(rowsOf.get(l) || []), c]);
+  const shared = new Set();
+  for (const [, rows] of rowsOf) if (rows.length > 1) for (const c of rows) shared.add(c);
+  assert.ok(shared.size >= 7, "the PFD, ADC/AHRS, NAV1 ENG twins and NAV 2 share loads");
+  for (const c of shared) {
+    assert.equal(c.confirmed, false, `${c.id} shares a load and must not read as confirmed`);
+    assert.ok(typeof c.confirm_why === "string" && c.confirm_why.length > 40, `${c.id} says what is assumed`);
+  }
+  for (const c of CB_ROWS.filter((r) => r.loads.includes("gps"))) {
+    assert.match(c.fn_en, /GPS/, `${c.id} fn_en names the GPS`);
+    assert.match(c.fn_ar, /GPS/, `${c.id} fn_ar names the GPS`);
+    assert.match(c.src, /p\.7-63 \(PDF 257\)/, `${c.id} cites IM 7-63`);
+  }
+});
+
+test("NAV 2 out alone keeps the GPS (the other unit's receiver), loses NAV2; all three GPS breakers out lose it (ق25)", () => {
+  const s = air();
+  assert.ok(s.out.av.nav.gps != null && s.out.av.radio.nav2.powered);
+  s.set("cb_avn2_nav2", "OUT"); run(s, 0.5, FLIGHT);
+  assert.equal(s.out.av.radio.nav2.powered, false);
+  assert.ok(s.out.av.nav.gps != null, "GPS stays on unit 1");
+  s.set("cb_ess_nav1_eng", "OUT"); s.set("cb_avn1_nav1_eng", "OUT"); run(s, 0.5, FLIGHT);
+  assert.equal(s.out.av.nav.gps, null, "no receiver left");
+});

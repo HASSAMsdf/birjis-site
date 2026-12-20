@@ -809,8 +809,8 @@
   },
   {
    "id": "cb_ess_3",
-   "fn_en": "Protects the essential-bus feed of the NAV1 receiver unit and the engine data unit; the essential-bus voltage reading (E volts) is taken here.",
-   "fn_ar": "يحمي تغذية وحدة الملاحة 1 ووحدة بيانات المحرك من الناقل الأساسي، وقراءة جهد الناقل الأساسي (E) تؤخذ من هنا.",
+   "fn_en": "Protects the essential-bus feed of the first integrated avionics unit (NAV1 and GPS 1) and the engine data unit; the essential-bus voltage reading (E volts) is taken here.",
+   "fn_ar": "يحمي تغذية وحدة الإلكترونيات الأولى (الملاحة 1 وGPS 1) ووحدة بيانات المحرك من الناقل الأساسي، وقراءة جهد الناقل الأساسي (E) تؤخذ من هنا.",
    "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204); p.7-50 (PDF 244)",
    "confirmed": true,
    "behaviour": "Load: NAV1 unit + engine/airframe data unit feed 1 (feed 2 = cb_avn1_3). Both OUT: NAV1 frequencies invalid, CDI NAV1 flagged, engine strip values red X. E volts shown from this point (IM 7-50). Breaker model: spec section 1.",
@@ -849,8 +849,8 @@
   },
   {
    "id": "cb_avn1_3",
-   "fn_en": "Second feed of the NAV1 receiver unit and the engine data unit.",
-   "fn_ar": "التغذية الثانية لوحدة الملاحة 1 ووحدة بيانات المحرك.",
+   "fn_en": "Second feed of the first integrated avionics unit (NAV1 and GPS 1) and the engine data unit.",
+   "fn_ar": "التغذية الثانية لوحدة الإلكترونيات الأولى (الملاحة 1 وGPS 1) ووحدة بيانات المحرك.",
    "src": "IM 172S NAV III r3 p.7-46 (PDF 240); p.7-10 (PDF 204)",
    "confirmed": true,
    "behaviour": "Load: NAV1 + engine data feed 2. Out alone: no visible change. Breaker model: spec section 1.",

@@ -197,7 +197,7 @@ const CB = [
   ["avn1", "cb_avn1_adf_dme", "ADF DME", "جهاز قياس المسافة", ["dme"], "the distance measuring equipment (no ADF fitted)", "cb_avn1_4"],
   ["avn2", "cb_avn2_mfd", "MFD", "الشاشة متعددة الوظائف", ["mfd"], "the multi-function display and its fan", "cb_avn2_1"],
   ["avn2", "cb_avn2_xpndr", "XPNDR", "جهاز الإرسال الراداري", ["xpdr"], "the transponder", "cb_avn2_2"],
-  ["avn2", "cb_avn2_nav2", "NAV 2", "الملاحة 2", ["nav2", "gps"], "navigation 2 and the aft avionics cooling fan", null],
+  ["avn2", "cb_avn2_nav2", "NAV 2", "الملاحة 2", ["nav2", "gps"], "the second integrated avionics unit (navigation 2 and its GPS receiver, GPS 2) and the aft avionics cooling fan", null],
   ["avn2", "cb_avn2_comm2", "COMM 2", "جهاز الاتصال 2", ["com2"], "VHF communication 2", null],
   ["avn2", "cb_avn2_audio", "AUDIO", "لوحة الصوت", ["audio"], "the audio panel", "cb_avn2_3"],
   ["avn2", "cb_avn2_autopilot", "AUTO PILOT", "الطيار الآلي", ["ap", "trim"], "the autopilot system (servos and the electric trim)", "cb_avn2_4"],
@@ -217,9 +217,19 @@ const CB = [
   ["xfeed", "cb_xfeed_warn", "WARN", "دوائر التحذير", ["stall_warn", "ap_warn", "elt_warn", "main_volts", "hobbs", "starter", "stby_batt_ctl", "main_sense"], "stall warning, autopilot warning, ELT warning, the main bus voltmeter, the hour meter, the starter relay, the standby battery and main bus sensing", "cb_xfeed_2"],
 ];
 // breakers whose effect when pulled is partly assumed: id -> confirm_why (written in our words; the IM gives only the loads)
+const TWIN = (what, then) => `Partly: the IM lists ${what} under both the ESS bus and avionics bus 1 but does not say how the two feeds combine. Assumed: either feed alone keeps it working, so ${then} only when both breakers are out.`;
 const CB_WHY = {
+  cb_ess_pfd: TWIN("the PFD", "the PFD goes dark"),
+  cb_avn1_pfd: TWIN("the PFD", "the PFD goes dark") + " Its cooling fans are on this breaker alone.",
+  cb_ess_adc_ahrs: TWIN("the air data computer and the attitude/heading unit", "their data are lost"),
+  cb_avn1_adc_ahrs: TWIN("the air data computer and the attitude/heading unit", "their data are lost"),
+  cb_ess_nav1_eng: TWIN("the first integrated avionics unit (NAV1 with its GPS receiver) and the engine/airframe unit", "NAV1, GPS 1 and the engine data are lost (the engine gauges then show a red X)") + " The E volts sense line is on this breaker alone.",
+  cb_avn1_nav1_eng: TWIN("the first integrated avionics unit (NAV1 with its GPS receiver) and the engine/airframe unit", "NAV1, GPS 1 and the engine data are lost (the engine gauges then show a red X)"),
+  cb_avn2_nav2: "Partly: each of the two integrated avionics units holds a GPS receiver (IM 7-63), but the IM does not say how the system chooses between them. Assumed: GPS position stays while either unit has power, so pulling this breaker alone loses NAV2 but not the GPS.",
   cb_xfeed_warn: "Partly: the IM lists what WARN feeds, not what each load does without it. Assumed when pulled: the M bus volts read 0 (their sense line is cut), the PITCH TRIM annunciation and the autopilot disconnect horn stop (Supplement 3), the ELT lamp stays dark, the hour meter stops, the starter does not turn, and the standby battery controller, losing its power and its sense of the main bus, stops charging and connects the standby battery to the ESS bus as if the main bus had failed. The stall horn works on air pressure, so nothing of it changes.",
 };
+// the Arabic text of a breaker without a checked map text, when its label alone does not say what it feeds (each GIA 63 holds a GPS receiver: IM 7-63)
+const AR_FN = { cb_avn2_nav2: "قاطع دائرة الملاحة 2 على ناقل الإلكترونيات 2: يحمي ويغذّي وحدة الإلكترونيات الثانية (الملاحة 2 ومستقبل GPS 2) ومروحة تبريد الإلكترونيات الخلفية. يخرج وحده إذا زاد التيار، وسحبه يقطع الكهرباء عنها، ودفعه يعيدها." };
 const cbRows = [];
 {
   let x = 75, prev = null;   // 22 between breakers, 33 between buses: the row ends left of the pedestal (checked below)
@@ -231,9 +241,9 @@ const cbRows = [];
     const m = old && mapById.get(old);
     const why = CB_WHY[id] || "";
     fn(id,
-      m ? m.fn_ar.replace(/،? ?\d+ أمبير/g, "") : `قاطع دائرة ${ar} على ${BUS[bus][1]}: يحمي ${ar} ويغذيه. يخرج وحده إذا زاد التيار، وسحبه يقطع الكهرباء عنه، ودفعه يعيدها.`,
+      m ? m.fn_ar.replace(/،? ?\d+ أمبير/g, "") : AR_FN[id] || `قاطع دائرة ${ar} على ${BUS[bus][1]}: يحمي ${ar} ويغذيه. يخرج وحده إذا زاد التيار، وسحبه يقطع الكهرباء عنه، ودفعه يعيدها.`,
       m ? m.fn_en.replace(/,? ?\d+[- ]amp\b/gi, "") : `Protects and feeds ${to} on the ${BUS[bus][0]}. It pops out on overcurrent; pulling it cuts the power, pushing it back restores it.`,
-      m ? m.src : `${IM} p.7-46 (PDF 240), Figure 7-7 sheet 2`, !why, why);
+      (m ? m.src : `${IM} p.7-46 (PDF 240), Figure 7-7 sheet 2`) + (loads.includes("gps") ? "; p.7-63 (PDF 257)" : ""), !why, why);
     x += 22; prev = bus;
   }
 }

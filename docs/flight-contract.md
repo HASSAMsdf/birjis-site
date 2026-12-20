@@ -331,6 +331,10 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   - `stby_batt_ctl` and `main_sense` (WARN): the standby battery controller. Without its power it does not charge the standby
     battery; without its main-bus sense it takes the main bus as lost and, ARM, connects the standby battery to ESS (STBY BAT,
     S amps negative). Inferred: `cb_xfeed_warn` is `confirmed:false`.
+  - A load named by more than one breaker row (the PFD, ADC/AHRS and NAV1/GPS/engine twins on ESS and AVN 1; `gps` also on
+    NAV 2: each GIA 63 holds a GPS receiver, IM 7-63) works while any of its rows is fed. That is inferred from the drawing, so
+    every such row is `confirmed:false` with `confirm_why` (`CB_WHY` in `tools/flight/mk_controls.mjs`), and every row carrying
+    `gps` names the GPS and cites IM p.7-63 (tested in `breaker_loads.test.mjs`).
 
 ### The GI 275 knob (2023+, decision ق36)
 `nav.gi275_baro` (`gi275_knob`, `positions.push: "menu"`), owned by `sim/systems.js`, with the GI 275 powered (`pwr.gi275`):
