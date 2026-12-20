@@ -126,7 +126,7 @@ test("the static pose on the ramp: level, the weight on the three tyres, agl_ft 
   const f = mk({ state: RAMP });
   run(f, 10, { ctl: { park: true } });
   const s = f.sens(), e = f.env(), d = f.detail();
-  assert.ok(Math.abs(s.pitch_deg) < 1 && Math.abs(s.roll_deg) < 0.05, `pitch ${s.pitch_deg} roll ${s.roll_deg}`);
+  assert.ok(Math.abs(s.pitch_deg) < 0.5 && Math.abs(s.roll_deg) < 0.05, `pitch ${s.pitch_deg} roll ${s.roll_deg} (the contract's ±0.5°)`);
   near(Math.abs(((s.hdg_deg + 180) % 360) - 180), 0, 0.05, "heading (north)");
   near(e.agl_ft, 0, 0.05, "agl_ft (the static pose's ground plane)");
   near(e.msl_ft, (ELEV - d.mass.cg_s[2]) / FT, 0.2, "msl_ft = the CG's height (the S frame's z is down)");
@@ -178,7 +178,7 @@ test("parked 600 s with the parking brake SET: drift under 1 mm, no jitter, no e
   near(f.t, 600, 1e-9, "time");
 });
 
-test("on the chocks, full power and every control rocked fore and aft cannot move it; without them it rolls away", () => {
+test("on the chocks, full power and every control rocked fore and aft cannot move it; without them it rolls away", (t) => {
   const f = mk({ state: RAMP });
   run(f, 5, { ctl: { park: false } });
   f.setChocks(true);
@@ -186,17 +186,21 @@ test("on the chocks, full power and every control rocked fore and aft cannot mov
   const p0 = f.kin().pos_w, a0 = f.gear.serialize().anchors;
   assert.ok(a0.slice(0, 3).every(Boolean), "every wheel on its chocks");
   const eng = staticEng(FULL_RPM);
-  let maxD = 0, liftedMain = false;
+  let maxD = 0, minMain = Infinity, minNose = Infinity;
   const ev = run(f, 30, (ff) => {
     const s = Math.floor(ff.t / 2) % 2 ? 1 : -1;
     return { ctl: { elevator: s, aileron: -s, rudder: s, brake_l: 0, brake_r: 0, park: false }, eng };
   }, (ff) => {
     maxD = Math.max(maxD, hz(ff.kin().pos_w, p0));
     const w = ff.detail().gear.wheels;
-    if (w[1].load_n === 0 && w[2].load_n === 0) liftedMain = true;
+    minMain = Math.min(minMain, w[1].load_n + w[2].load_n);
+    minNose = Math.min(minNose, w[0].load_n);
   });
   assert.deepEqual(ev, []);
-  assert.ok(liftedMain, "the slipstream on the elevator lifts the main wheels (the case the chocks must hold, ق92)");
+  // whether a wheel unloads here is the rocking's transient (statically the mains stay loaded: the weight's moment about the
+  // nose wheel is about twice the thrust's and the elevator's), so it is printed, not asserted (review R9); the lifted
+  // wheel the chocks must hold is driven by an explicit moment in tests/sim/gear.test.mjs (ق92)
+  t.diagnostic(`on the chocks, rocking at full power: the least load on the mains ${minMain.toFixed(0)} N, on the nose ${minNose.toFixed(0)} N`);
   assert.deepEqual(f.gear.serialize().anchors, a0, "the chocks never moved");
   assert.ok(maxD < 0.25, `the CG moves only as the aircraft rocks: ${maxD} m`);
   run(f, 5, { ctl: { elevator: 0, aileron: 0, rudder: 0 }, eng: { thrust_n: 0, torque_nm: 0, rpm: 0 } });

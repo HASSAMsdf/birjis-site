@@ -1209,8 +1209,8 @@ still hold; these are additions and the exact meanings the text left open).
 - Anchors: a wheel is anchored below `CAPTURE`·`gear.v_ramp_ms` (CAPTURE = ½, a named method constant in the code: the
   hysteresis against the drop above `gear.v_ramp_ms`, review B6). The nose wheel's anchor holds it along its rolling
   direction only (sideways the tyre force stays, so a parked aircraft can pivot about a braked main wheel); chocks hold
-  every wheel both ways without a limit and lock the castering. A chocked wheel that lifts (full power with the elevator
-  rocking the aircraft onto its nose or tail) keeps its anchor and is held to it in the ground plane while its tyre's
+  every wheel both ways without a limit and lock the castering. A chocked wheel that lifts (a transient of full power with the
+  elevator rocking the aircraft onto its nose or tail; statically neither end lifts, review R9) keeps its anchor and is held to it in the ground plane while its tyre's
   lowest point is below `gear.chock_h_m` (F7, ق92); `GearLoads.wheels[i].anchored` is true for it, with `load_n` 0.
 - Events: `liftoff.t` is the time the last wheel unloaded (the event itself comes `gear.wow_debounce_s` later, from that
   later commit); `liftoff.wheel` is the wheel that carried the most at the last commit with weight on wheels. A touchdown
@@ -1265,7 +1265,7 @@ fdm.step(h, { ctl, eng, fuel, load })   // every input keeps its last value when
 fdm.kin() / sens() / env() / detail()   // the snapshot after the last step, fresh objects
 fdm.deriv(inp, { meanWind }) → { dv_b, dw_b, f_b, nz, wind_b, aero: { alpha_rad, beta_rad, CL, CD, stalled, alpha_horn_rad },
   mass: { m, cg_s } }   // wind_b = R_bnᵀ·w_ned of the air used; meanWind: true = wind.mean alone (no gusts, no turbulence)
-fdm.events() / setState(partial) / setChocks(on) / serialize() / restore(o)
+fdm.events() / setState(partial) / setChocks(on) / serialize() / restore(o, { keepEvents })
 fdm.af, fdm.wind, fdm.gear, fdm.ground; getters fdm.t, fdm.crashed ({ cause, t, id } or null), fdm.chocks
 ```
 - **The step**: the inputs and the mass are held over the step; RK4's four stages each evaluate aero + gear + gravity; then q
