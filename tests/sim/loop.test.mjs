@@ -270,7 +270,7 @@ test("cold and dark to shutdown through the cockpit's controls: start, taxi, run
     t.diagnostic(`flight ${f.fdm.t.toFixed(0)} s in ${f.n} steps; this run ${tA.toFixed(1)} s, with the worker runs ${ms().toFixed(1)} s; snapshot at ${snapAt.t.toFixed(0)} s (downwind)`);
     t.diagnostic(`phases: ${rep.phases.map((p) => `${p.name} ${p.t.toFixed(0)}`).join(", ")}`);
     t.diagnostic(`oil green ${S.oil_s} s after the start; run-up ${S.runup.rpm} RPM, drops L ${S.runup.drop_l} R ${S.runup.drop_r}, moved ${(S.runup.moved_m * 1000).toFixed(0)} mm; taxi ≤ ${S.taxiMaxKt.toFixed(1)} kt, ≤ ${S.maxCrossTrack_m.toFixed(2)} m off the centrelines`);
-    t.diagnostic(`liftoff at ${S.liftoff.kias} KIAS after ${S.roll.x_m} m; climb ${S.climb_fpm.toFixed(0)} fpm; downwind ${S.downwind.msl_ft} ft at ${S.downwind.kias} KIAS; 300 ft AGL on final: ${S.gate300.kias} KIAS, ${S.gate300.cl_m} m off, ${S.gate300.vs_fpm} fpm`);
+    t.diagnostic(`liftoff at ${S.liftoff.kias} KIAS after ${S.roll.x_m} m; climb peak ${S.climb_fpm.toFixed(0)} fpm (200–400 ft), steady ${S.climb_steady.fpm.toFixed(0)} fpm at ${S.climb_steady.kias} KIAS, ${S.climb_steady.rpm} RPM, ${S.climb_steady.lb} lb (350–500 ft); downwind ${S.downwind.msl_ft} ft at ${S.downwind.kias} KIAS; 300 ft AGL on final: ${S.gate300.kias} KIAS, ${S.gate300.cl_m} m off, ${S.gate300.vs_fpm} fpm`);
     const td = S.touchdown;
     t.diagnostic(`touchdown ${td.airport} ${td.rwy}: ${td.wheel}, ${td.sink_fps.toFixed(2)} ft/s, ${td.kias.toFixed(1)} KIAS, pitch ${td.pitch_deg.toFixed(1)}°, ${td.x_from_thr_m.toFixed(0)} m past the threshold, ${td.cl_dev_m.toFixed(2)} m off the centreline`);
 
@@ -306,6 +306,9 @@ test("cold and dark to shutdown through the cockpit's controls: start, taxi, run
     assert.ok(S.liftoff.kias >= P.v("spd.rotate") && S.liftoff.kias <= P.v("spd.rotate") + 15, `liftoff ${S.liftoff.kias} KIAS`);
     assert.ok(S.rollMaxOff_m + track / 2 < rwy.width_m / 2, `the takeoff roll ${S.rollMaxOff_m.toFixed(2)} m off the centreline`);
     assert.ok(S.climb_fpm > 500, `climbing ${S.climb_fpm.toFixed(0)} fpm`);
+    // the steady climb at Vy (review F4: the peak above is not the climb rate): the test pilot holds Vy, slower than the peak
+    const cs = S.climb_steady;
+    assert.ok(cs && Math.abs(cs.kias - P.v("spd.vy_sl")) <= 1.5 && cs.fpm > 500 && cs.fpm < S.climb_fpm, `steady climb ${JSON.stringify(cs)}`);
     // the circuit: the downwind at the pattern altitude
     assert.ok(Math.abs(S.downwind.msl_ft - APT.tpa_ft) <= 100, `downwind at ${S.downwind.msl_ft} ft`);
     // the approach and the landing on 27: on the centreline, the sink rate well inside the gear's

@@ -45,6 +45,7 @@ const HC = CTL_EVERY * STEP;
 const GLIDE_DEG = 3;          // method: the approach path the script flies (the ILS 27 glide slope's angle in world.json)
 const AIM_M = 300;            // method: the aim point past the threshold (tests/sim/trim.test.mjs's approach)
 const XWIND_AGL_FT = 500;     // method: the crosswind turn
+const STEADY_AGL_FT = 350;    // method: the steady climb's sample starts here (the liftoff's extra speed is gone by then)
 const DOWNWIND_Z_M = 900;     // method: the downwind leg's distance from the centreline
 const BASE_PAST_M = 2500;     // method: the base turn, this far past the threshold on the downwind
 const FINAL_Z_M = 450;        // method: the turn to final (the pilot's centreline intercept takes over)
@@ -98,7 +99,7 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
   // the script's state: plain JSON (serialize)
   let S = {
     phase: "before_start", t0: 0, n: 0, done: false, path: null, seg: 0, thrI: 0, trimI: 0, rot: false, thCmd: 0, td: null,
-    log: [], ev: [], samples: { chockDrift_m: 0, runup: null, maxCrossTrack_m: 0, roll: null, climb_fpm: null, downwind: null,
+    log: [], ev: [], samples: { chockDrift_m: 0, runup: null, maxCrossTrack_m: 0, roll: null, climb_fpm: null, climb_steady: null, downwind: null,
       touchdown: null, stop: null, clear: null, shutdown: null, ctlMax: 0, taxiMaxKt: 0 }, park0: null, mark: {},
   };
 
@@ -289,8 +290,18 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
         return;
       }
       fly("full");
+      // the climb: its peak from 200 to 400 ft (the speed still bleeding off from the liftoff to Vy), and the steady climb
+      // at Vy, the mean from STEADY_AGL_FT to the crosswind turn (review F4)
       if (e.agl_ft >= 200 && e.agl_ft < 400) S.samples.climb_fpm = Math.max(S.samples.climb_fpm || 0, e.vs_fpm);
-      if (e.agl_ft >= XWIND_AGL_FT) { pilot.set({ rwy: null, hdg_deg: 180 }); go("crosswind"); }
+      if (e.agl_ft >= STEADY_AGL_FT) {
+        const a = S.samples.climb_steady || (S.samples.climb_steady = { n: 0, fpm: 0, kias: 0, rpm: 0 });
+        a.n++; a.fpm += e.vs_fpm; a.kias += kias(); a.rpm += out().eng.rpm;
+      }
+      if (e.agl_ft >= XWIND_AGL_FT) {
+        const a = S.samples.climb_steady;
+        if (a) S.samples.climb_steady = { fpm: r1(a.fpm / a.n), kias: r1(a.kias / a.n), rpm: Math.round(a.rpm / a.n), lb: r1(fdm.detail().mass.weight_lb) };
+        pilot.set({ rwy: null, hdg_deg: 180 }); go("crosswind");
+      }
     },
     crosswind() {
       const e = env();
