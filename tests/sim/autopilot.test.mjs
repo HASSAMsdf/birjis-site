@@ -230,19 +230,32 @@ test("the mini loop follows the contract's loop order and sums the servo onto th
 });
 function near(a, b, tol, msg) { assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`); }
 
-test("the mini loop's F9 stand-ins: the torque from the engine model, the autotrim at sys.met_trim_rate (off with trimStandIn false)", () => {
+// Do this checkout's systems move the trim from env.ap_trim themselves (step F9)? Before the merge they do not, and the
+// mini loop's stand-in does it; after it the stand-in must never run.
+function systemsAutotrim() {
+  const R = rig({ kias: 100 });
+  const fake = { step: () => ({ elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: -1 }) };
+  const loop = createMiniLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: fake, trimStandIn: false });
+  const t0 = R.sys.out.trim;
+  loop.run(0.5);
+  return R.sys.out.trim !== t0;
+}
+const SYSTEMS_AUTOTRIM = systemsAutotrim();
+
+test("the mini loop's F9 stand-ins: the torque from the engine model, the autotrim at sys.met_trim_rate, each only while the systems do not", (t) => {
   const rate = P.v("sys.met_trim_rate");
-  for (const standIn of [true, false]) {
-    const R = rig({ kias: 100, trimStandIn: standIn });
+  t.diagnostic(`the systems move the trim from env.ap_trim: ${SYSTEMS_AUTOTRIM ? "yes (F9 merged)" : "no (the mini loop's stand-in does)"}`);
+  for (const standIn of [false, true]) {
+    const R = rig({ kias: 100 });
     const fake = { step: () => ({ elevator: 0, aileron: 0, ap_elev: 0, ap_ail: 0, ap_trim: -1 }) };
     const loop = createMiniLoop({ P, sys: R.sys, fdm: R.fdm, airdata: R.airdata, autopilot: fake, trimStandIn: standIn });
     const t0 = R.sys.out.trim;
     loop.run(1);
-    if (typeof R.sys.out.eng.torque_nm !== "number") assert.equal(loop.standIn.torque, 120);
-    // this checkout's systems do not move the trim from env.ap_trim yet (F9): the stand-in does, or nothing does
+    assert.equal(loop.standIn.torque, typeof R.sys.out.eng.torque_nm === "number" ? 0 : 120);
     const moved = t0 - R.sys.out.trim;
-    if (standIn) { near(moved, rate * 1, 1e-9, "one second at the trim rate"); assert.equal(loop.standIn.trim, 120); }
-    else { assert.equal(loop.standIn.trim, 0); assert.ok(moved === 0 || Math.abs(moved - rate) < 1e-9, `the systems' own autotrim, or none: ${moved}`); }
+    if (SYSTEMS_AUTOTRIM || standIn) near(moved, rate * 1, 1e-9, "one second at the trim rate, nose down");
+    else assert.equal(moved, 0);
+    assert.equal(loop.standIn.trim, standIn && !SYSTEMS_AUTOTRIM ? 120 : 0);
   }
 });
 
@@ -421,7 +434,8 @@ test("trim motor failed: the pitch servo keeps the load, ELE and PTRM alerts and
   assert.ok(f.eff < -ptFrac, `the servo still holds the load: ${f.eff}`);
   assert.equal(f.on, true, "a trim failure does not disconnect the AP");
   assert.ok(w.trimNonZero > 0 && w.wrongWay === 0, `the autotrim ran the effort's way (${w.trimNonZero} steps)`);
-  assert.ok(w.standIn > 0, "moved by the mini loop's F9 stand-in in this checkout");
+  if (SYSTEMS_AUTOTRIM) assert.equal(w.standIn, 0, "the systems move the trim (F9): the stand-in never runs");
+  else assert.ok(w.standIn > 0, "moved by the mini loop's F9 stand-in in this checkout");
   assert.ok(Math.abs(w.eff) < P.v("apsv.autotrim_thresh")[0], `unloaded: ${w.eff}`);
   assert.equal(w.ele, null); assert.equal(w.pitchTrim, null);
   assert.ok(w.over < f.over, `less time above ${ptFrac}: ${w.over.toFixed(1)} s vs ${f.over.toFixed(1)} s`);
