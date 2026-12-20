@@ -24,6 +24,10 @@
 //   Written as polynomials in n and V they stay finite when the propeller stops (n = 0).
 //   Efficiency eta = T V / P = J Ct / Cp, so propThrust is consistent with the absorbed power:
 //   T = eta * P / V in flight and T = rho n^2 D^4 ct0 standing still. Negative P = windmilling.
+//   Past the working curve's zero thrust (J > Jz: a windmilling, idling or stopped propeller) Ct follows its own quadratic
+//   Ct = cs J^2 + bh J + ah with the same value (0) and slope at Jz, whose J^2 coefficient cs = eng.prop_ct_stop is the
+//   stopped propeller's drag (T = rho cs V^2 D^2 at n = 0): the working quadratic's J^2 term no longer sets the drag of a
+//   propeller that does not drive the aircraft (F10, ق99). Written in n and V it stays finite at n = 0 as well.
 // - RPM: I dw/dt = Q_indicated - Q_losses - Q_prop + Q_starter (I = eng.inertia_kgm2), never < 0.
 // - Start: "W" = fuel wetting the cylinders, in prime-seconds (1 = one second of priming at full
 //   rich). The aux pump adds W with the engine stopped (rate = mixture lever), cranking adds a
@@ -57,6 +61,12 @@ export function createEngine(P) {
   const restr = g("eng.intake_restriction");
   const [cp0, cp1, cp2] = g("eng.prop_cp");
   const [ct0, ct1, ct2] = g("eng.prop_ct");
+  const cs = g("eng.prop_ct_stop");
+  // the working curve's zero thrust (the positive root of ct0 + ct1 J + ct2 J^2) and its slope there; the branch past it
+  if (!(ct2 < 0 && ct0 > 0 && cs <= 0)) throw new Error("engine: eng.prop_ct needs ct0 > 0 and ct2 < 0, eng.prop_ct_stop <= 0");
+  const Jz = (-ct1 - Math.sqrt(ct1 * ct1 - 4 * ct2 * ct0)) / (2 * ct2);
+  const bh = ct1 + 2 * ct2 * Jz - 2 * cs * Jz;
+  const ah = -cs * Jz * Jz - bh * Jz;
   const inertia = g("eng.inertia_kgm2");
 
   const fullRich = g("eng.mix_full_rich_rch");
@@ -176,6 +186,7 @@ export function createEngine(P) {
   function propThrust(rpm, tas_ms, rho) {
     const n = Math.max(0, rpm) / 60;
     const V = Math.max(0, tas_ms || 0);
+    if (V > Jz * n * D) return rho * (ah * n * n * D ** 4 + bh * n * V * D ** 3 + cs * V * V * D * D);
     return rho * (ct0 * n * n * D ** 4 + ct1 * n * V * D ** 3 + ct2 * V * V * D * D);
   }
   function advanceRatio(rpm, tas_ms) {
@@ -183,7 +194,7 @@ export function createEngine(P) {
     return n > 0 ? Math.max(0, tas_ms || 0) / (n * D) : Infinity;
   }
   function cp(J) { return cp0 + cp1 * J + cp2 * J * J; }
-  function ct(J) { return ct0 + ct1 * J + ct2 * J * J; }
+  function ct(J) { return J > Jz ? ah + bh * J + cs * J * J : ct0 + ct1 * J + ct2 * J * J; }
   /** eta = J Ct / Cp (0 standing still; meaningless once Cp <= 0). */
   function propEfficiency(J) {
     const c = cp(J);
@@ -446,7 +457,7 @@ export function createEngine(P) {
   }
 
   return {
-    K, mWot, rpmMax, D,
+    K, mWot, rpmMax, D, Jz,
     throttleArea, mapFrac, leverFrac, richness, mixEff, egtDrop, magEff,
     propPower, propTorque, propThrust, propEfficiency, advanceRatio, cp, ct,
     perf, steadyRpm, throttleAt, recommendedLean, createState, step, settle, isWarm,

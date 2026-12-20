@@ -142,6 +142,36 @@ test("propThrust: consistent with the absorbed power (T V = eta P), positive sta
   assert.ok(E.propThrust(2350, 0, rho * 0.8) < T0, "less thrust in thinner air");
 });
 
+test("propThrust past zero thrust (F10, ق99): a continuous branch with the same slope, the stopped drag = eng.prop_ct_stop", () => {
+  const rho = 1.225, D = E.D, Jz = E.Jz;
+  const [ct0, ct1, ct2] = P.v("eng.prop_ct"), cs = P.v("eng.prop_ct_stop");
+  assert.ok(Jz > 0.8 && Jz < 1.5, `Jz ${Jz}`);
+  assert.ok(Math.abs(ct0 + ct1 * Jz + ct2 * Jz * Jz) < 1e-12, "Jz is the working curve's zero");
+  // value and slope continuous at Jz; the working curve unchanged below it
+  const d = 1e-6;
+  assert.ok(Math.abs(E.ct(Jz + d)) < 1e-5 && Math.abs(E.ct(Jz - d)) < 1e-5);
+  const sL = (E.ct(Jz - d) - E.ct(Jz - 2 * d)) / d, sR = (E.ct(Jz + 2 * d) - E.ct(Jz + d)) / d;
+  assert.ok(Math.abs(sL - sR) < 1e-4, `slopes ${sL} ${sR}`);
+  assert.equal(E.ct(0.5), ct0 + ct1 * 0.5 + ct2 * 0.25);
+  // propThrust = rho n^2 D^4 ct(J) on both sides, and the stopped propeller's drag is rho cs V^2 D^2
+  for (const [rpm, kt] of [[2400, 90], [1200, 70], [600, 68], [450, 80], [300, 90]]) {
+    const V = kt * KT, n = rpm / 60;
+    assert.ok(Math.abs(E.propThrust(rpm, V, rho) - rho * n * n * D ** 4 * E.ct(V / (n * D))) < 1e-9 * Math.max(1, Math.abs(E.propThrust(rpm, V, rho))));
+  }
+  const V = 35;
+  assert.ok(Math.abs(E.propThrust(0, V, rho) - rho * cs * V * V * D * D) < 1e-9);
+  // a windmilling propeller (n > 0, J past the dip) drags more than a stopped one, and less than the old quadratic did
+  const nW = 430 / 60, TW = E.propThrust(430, V, rho), Told = rho * (ct0 * nW * nW * D ** 4 + ct1 * nW * V * D ** 3 + ct2 * V * V * D * D);
+  assert.ok(TW < E.propThrust(0, V, rho) && TW > Told, `windmill ${TW}, stopped ${E.propThrust(0, V, rho)}, old ${Told}`);
+  // finite everywhere, monotone in V at a fixed RPM past Jz
+  let last = Infinity;
+  for (let v = Jz * 7 * D + 0.1; v < 80; v += 2) { const T = E.propThrust(420, v, rho); assert.ok(Number.isFinite(T) && T < last); last = T; }
+  // eng.prop_ct_stop = eng.prop_ct's J^2 term gives back the single quadratic (the method before ق99)
+  const P2 = makeParams(JSON.parse(fs.readFileSync(ROOT + "data/c172s-training-values.json", "utf8").replace(/("id": "eng\.prop_ct_stop", "value": )[^,]+/, `$1${ct2}`)));
+  const E2 = createEngine(P2);
+  for (const J of [0.3, 1, 2, 3.5]) assert.ok(Math.abs(E2.ct(J) - (ct0 + ct1 * J + ct2 * J * J)) < 1e-12);
+});
+
 test("fuel flow in fuel.flow_green at idle, run-up and every cruise row at recommended lean", () => {
   const [ffLo, ffMax] = P.v("fuel.flow_green");
   const inG = (ff, what) => assert.ok(ff > ffLo && ff <= ffMax, `${what}: ff ${ff}`);
