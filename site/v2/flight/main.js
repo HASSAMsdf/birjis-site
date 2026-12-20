@@ -250,6 +250,7 @@ function openCockpit({ push = true } = {}) {
     S.ui.sheet(ids, {
       sys,
       set: (id, v) => input("set", id, v), press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
+      move: (id, d) => input("move", id, d),
       returnFocus: opener || null,
       onClose: () => { S.sheetSel = false; try { cockpit.setHighlight(S.selected ? [S.selected] : [], "select"); } catch {} S.dirty = true; },
     });

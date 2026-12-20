@@ -16,8 +16,11 @@
 //   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
 //   open card and every live value of the open sheet (cheap: call it when sys changed or once a frame).
 // sheet(ids, handlers): a bottom sheet with the right big control per element (see sheetKind). handlers = { sys, set(id, v),
-//   press(id), release(id), turn(id, n), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to handlers.set/press/
-//   release/turn when given, else straight to handlers.sys (sys.set/press/release/turn): a plain input, never a decoration.
+//   press(id), release(id), turn(id, n), move(id, [dx, dy]), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to
+//   handlers.set/press/release/turn/move when given, else straight to handlers.sys (sys.set/press/release/turn/move): a plain
+//   input, never a decoration. A knob with positions.push has a push button saying what the push does (pushInfo: SYNC, CRSR,
+//   PAN, ID, SQ, the tune box, MENU), held while pressed and pressed-looking while what it switches is on; a map joystick
+//   (positions.stick) has its range − / +, its PAN push and a 2-D pad that moves the map pointer (sys.move) while PAN is on.
 //   With pick(id) the sheet is a chooser (the quiz's group target): one big button per element, that calls pick(id) and closes.
 //   With pick and choices = [{ key, name_ar, name_en? }] its buttons are those choices instead (a whole group as one choice), and
 //   pick gets the chosen key.
@@ -121,6 +124,54 @@ export function sheetKind(c) {
 // the positions that spring back when let go (momentary_to: START -> BOTH, TEST -> OFF, RESET -> ARM)
 export const springs = (c) => Object.keys((c && c.momentary_to) || {});
 export const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
+// a map joystick (RANGE knob of either bezel): an encoder (turn = map range) with a push (PAN on/off) and a pan move (sys.move)
+export const isStick = (c) => !!(c && c.positions && !Array.isArray(c.positions) && c.positions.stick);
+// What a knob's push does (positions.push of the data: sync, cursor, pan, ident, squelch, tune_box, menu), in words, with its
+// Latin legend and its live state: { kind, ar, latin, on, hint } (on: true/false for a push that switches something on and off,
+// null for one that acts once; latin: what it switches between, or the legend of that function on the real knob).
+const PUSH_AR = {
+  sync: ["مزامنة", "SYNC"], cursor: ["إظهار المؤشر أو إخفاؤه", "CRSR"], pan: ["تحريك الخريطة", "PAN"], ident: ["سماع رمز المحطة", "ID"],
+  squelch: ["فتح كاتم الضجيج", "SQ"], tune_box: ["نقل مربع الضبط", ""], menu: ["القائمة", "MENU"],
+};
+const PUSH_SYNC_AR = { "ap.hdg_bug": "مؤشر الاتجاه إلى اتجاه الطائرة الآن", "nav.crs": "المسار نحو المحطة أو النقطة الآن" };
+export function pushInfo(c, sys) {
+  const p = pushOf(c);
+  if (!p) return null;
+  const o = (sys && sys.out) || {}, av = o.av || {}, R = o.radio || {}, k = (c && c.state_key) || "";
+  const screen = c.unit === "mfd" ? "mfd" : "pfd";
+  const [ar, legend] = PUSH_AR[p] || ["اضغطه", String(p).toUpperCase()];
+  let latin = legend, on = null, hint = "";
+  const boxed = (kind) => { const n = R.tune && R.tune[kind]; return n ? R[String(n).toLowerCase()] || null : null; };
+  switch (p) {
+    case "sync": if (PUSH_SYNC_AR[k]) hint = PUSH_SYNC_AR[k]; break;
+    case "pan": {
+      const m = screen === "mfd" ? av.mfd && av.mfd.map : av.pfd && av.pfd.inset;
+      if (m) on = !!m.pan;
+      if (screen === "pfd" && m && !m.on) hint = "الخريطة الصغيرة مطفأة: شغّلها من مفتاح INSET أولاً";
+      break;
+    }
+    case "cursor": { const u = av[screen]; if (u) on = !!u.cursor; break; }
+    case "squelch": { const r = boxed("com"); if (r) { on = !!r.sq; latin = `${legend} ${R.tune.com}`; } break; }
+    case "ident": { const r = boxed("nav"); if (r) { on = !!r.id; latin = `${legend} ${R.tune.nav}`; } break; }
+    case "tune_box": {
+      const kind = k.includes("com") ? "com" : "nav", t = R.tune && R.tune[kind];
+      latin = kind === "com" ? "COM1 ⇄ COM2" : "NAV1 ⇄ NAV2";
+      if (t) hint = `المربع الآن على ${t}`;
+      break;
+    }
+    case "menu": { const g = o.nav && o.nav.gi275; if (g) on = !!g.menu; break; }
+    default: break;
+  }
+  return { kind: p, ar, latin, on, hint };
+}
+// the map a joystick moves: its range (NM), whether it is panning, and whether it is shown at all (the PFD's inset map)
+export function stickMap(c, sys) {
+  const av = sys && sys.out && sys.out.av;
+  if (!isStick(c) || !av) return null;
+  const m = c.unit === "mfd" ? av.mfd && av.mfd.map : av.pfd && av.pfd.inset;
+  if (!m) return null;
+  return { range_nm: m.range_nm, pan: !!m.pan, on: c.unit === "mfd" ? true : !!m.on, pointer: m.pointer || null };
+}
 export function softkeyNumber(c) { const m = /^(?:mfd_)?softkey_(\d+)$/.exec((c && c.id) || ""); return m ? Number(m[1]) : 0; }
 // the display a softkey sits under: "mfd" for mfd_softkey_N, else "pfd"
 export const softkeyScreen = (c) => (/^mfd_softkey_/.test((c && c.id) || "") ? "mfd" : "pfd");
@@ -245,6 +296,13 @@ export function stateOf(c, sys) {
       break;
     }
     case "encoder": {
+      const m = stickMap(c, sys);
+      if (m) {   // a map joystick: the range of its map, and the pan
+        if (!m.on) add("الخريطة الصغيرة مطفأة");
+        add("مدى الخريطة", Number.isFinite(num(m.range_nm)) ? `${m.range_nm} NM` : "---");
+        if (m.pan) add("تحريك الخريطة مفعّل", "PAN");
+        break;
+      }
       const d = c.drives ? driven(c.drives, out) : [];
       if (d.length) d.forEach(([a, l]) => add(a, l)); else add("عدد النقرات", String(Number.isFinite(num(v)) ? num(v) : 0));
       break;
@@ -320,7 +378,10 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-step){flex:none;min-inline-size:56px;min-block-size:56px;border:1px solid var(--line,#27272A);border-radius:12px;background:var(--panel,#111114);color:var(--ink,#FAFAFA);font:inherit;font-size:24px;line-height:1;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :where(.fl-range){flex:1;min-inline-size:0;block-size:44px;margin:0;accent-color:var(--accent,#FFB23E)}
 :where(.fl-out){flex:1;text-align:center}
-:where(.fl-sync){margin-block-start:8px}
+:where(.fl-push){margin-block-start:8px;min-inline-size:min(100%,240px);text-align:center}
+:where(.fl-push) small{color:inherit;opacity:.8}
+:where(.fl-joy){margin-block-start:10px}
+:where(.fl-joy[data-off]){opacity:.45;cursor:not-allowed}
 :where(.fl-pad){position:relative;inline-size:min(260px,70vw);aspect-ratio:1;margin-inline:auto;border:1px solid var(--line,#27272A);border-radius:16px;background:var(--bg2,#0E0E11);touch-action:none;cursor:crosshair}
 :where(.fl-pad)::before,:where(.fl-pad)::after{content:"";position:absolute;background:var(--line,#27272A)}
 :where(.fl-pad)::before{inset-inline:0;inset-block-start:50%;block-size:1px}
@@ -337,6 +398,7 @@ function ensureCss() {
   document.head.append(s);
 }
 let uid = 0;
+const STICK_MS = 120;   // UI: a held joystick pad moves the map pointer one step (or two) this often
 const now = () => (typeof performance !== "undefined" ? performance.now() : 0);
 
 // a button held down (a key, a spring position): down() once on press, up() once on release, from the pointer or the keyboard;
@@ -442,6 +504,62 @@ export function createUI(opts = {}) {
   });
 
   // ---- sheet
+  // a knob's push (positions.push): one big button that says what the push does (pushInfo), held while the finger, the mouse or the
+  // key stays down (sys.press, then sys.release when let go), pressed-looking while what it switches is on
+  function pushButton(c, act, sysOf, sec, ends, refreshers) {
+    const id = c.id, b = mk("button", "fl-big fl-push", { type: "button" });
+    b.dataset.push = pushOf(c);
+    let sig = "";
+    const draw = () => {
+      const p = pushInfo(c, sysOf()) || { ar: "", latin: "", on: null, hint: "" }, s = JSON.stringify(p);
+      if (s === sig) return;
+      sig = s;
+      b.innerHTML = `<span>اضغطه: ${esc(p.ar)}</span>${p.latin ? `<bdi dir="ltr">${esc(p.latin)}</bdi>` : ""}${p.hint ? `<small>${esc(p.hint)}</small>` : ""}`;
+      if (p.on === null) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", String(p.on));
+    };
+    ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
+    refreshers.push(draw);
+    draw();
+    sec.append(b);
+  }
+  // a map joystick's pan: a 2-D pad. While PAN is on, holding the finger off the centre moves the map pointer that way, a step every
+  // STICK_MS (two steps when pushed past three quarters of the way out); the arrow keys move it one step. Off without PAN.
+  function stickPad(c, act, sysOf, sec, ends, refreshers) {
+    const id = c.id;
+    const pad = mk("div", "fl-pad fl-joy", { tabindex: "0", role: "group", dir: "ltr", "aria-label": `حرّك مؤشر الخريطة: ${c.name_ar}` });
+    const dot = mk("div", "fl-dot", { "aria-hidden": "true" });
+    pad.append(dot);
+    const hint = mk("p", "fl-hint");
+    let nx = 0, ny = 0, ptr = null, timer = 0, hintSig = "";
+    const panning = () => { const m = stickMap(c, sysOf()); return !!(m && m.pan); };
+    const tick = () => { const d = [Math.round(nx * 2), Math.round(ny * 2)]; if ((d[0] || d[1]) && panning()) act.move(id, d); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const at = (e) => { const r = pad.getBoundingClientRect(); nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); dotAt(); };
+    const dotAt = () => { const r = pad.clientWidth / 2 - 18; dot.style.transform = `translate(${(nx * r).toFixed(1)}px,${(ny * r).toFixed(1)}px)`; };
+    const centre = () => { nx = 0; ny = 0; stop(); dotAt(); };
+    pad.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button > 0) return;
+      e.preventDefault(); ptr = e.pointerId; try { pad.setPointerCapture(ptr); } catch {}
+      at(e); stop(); tick(); timer = setInterval(tick, STICK_MS);
+    });
+    pad.addEventListener("pointermove", (e) => { if (ptr === e.pointerId) at(e); });
+    const up = (e) => { if (ptr !== e.pointerId) return; ptr = null; centre(); };
+    pad.addEventListener("pointerup", up);
+    pad.addEventListener("pointercancel", up);
+    pad.addEventListener("lostpointercapture", up);
+    const KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    pad.addEventListener("keydown", (e) => { const k = KEYS[e.key]; if (!k) return; e.preventDefault(); if (panning()) act.move(id, k); });
+    pad.addEventListener("blur", () => { if (ptr == null) centre(); });
+    ends.push(() => { ptr = null; centre(); });
+    refreshers.push(() => {
+      const on = panning(), p = pushInfo(c, sysOf());
+      if (on !== !pad.hasAttribute("data-off")) { if (on) delete pad.dataset.off; else pad.dataset.off = ""; pad.setAttribute("aria-disabled", String(!on)); }
+      const t = on ? "اسحب نحو الجهة التي تريد أن يتحرك إليها مؤشر الخريطة، وكلما أبعدت إصبعك عن الوسط أسرع. وتعمل الأسهم في لوحة المفاتيح."
+        : p && p.hint ? p.hint : "اضغط زر التحريك أعلاه أولاً لتظهر علامة المؤشر على الخريطة، ثم اسحب هنا.";
+      if (t !== hintSig) { hintSig = t; hint.textContent = t; }
+    });
+    sec.append(pad, hint);
+  }
   function section(c, act, pick, sysOf) {
     const sec = mk("section", "fl-sec");
     sec.dataset.id = c.id;
@@ -506,24 +624,24 @@ export function createUI(opts = {}) {
       refreshers.push(() => { const v = String(Number(cur()) || 0); if (!dragging && r.value !== v) r.value = v; const t = stateText(stateOf(c, sysOf())); if (r.getAttribute("aria-valuetext") !== t) r.setAttribute("aria-valuetext", t); });
       row.append(minus, r, plus);
       sec.append(row);
+      if (pushOf(c)) pushButton(c, act, sysOf, sec, ends, refreshers);
     } else if (kind === "encoder") {
+      const stick = isStick(c);
       const row = mk("div", "fl-row");
-      const minus = mk("button", "fl-step", { type: "button", "aria-label": `أدِره للخلف: ${c.name_ar}` }), plus = mk("button", "fl-step", { type: "button", "aria-label": `أدِره للأمام: ${c.name_ar}` });
+      const minus = mk("button", "fl-step", { type: "button", "aria-label": stick ? `مدى أصغر: ${c.name_ar}` : `أدِره للخلف: ${c.name_ar}` }), plus = mk("button", "fl-step", { type: "button", "aria-label": stick ? `مدى أكبر: ${c.name_ar}` : `أدِره للأمام: ${c.name_ar}` });
       minus.textContent = "−"; plus.textContent = "+";
       const o = mk("output", "fl-out", { "aria-live": "off" });
-      const val = () => { const d = stateOf(c, sysOf()).filter((p) => p.latin); return d.length ? d[d.length - 1].latin : ""; };
-      o.innerHTML = `<bdi dir="ltr">${esc(val())}</bdi>`;
+      const val = () => {
+        if (stick) { const m = stickMap(c, sysOf()); return m && Number.isFinite(num(m.range_nm)) ? `${m.range_nm} NM` : "---"; }
+        const d = stateOf(c, sysOf()).filter((p) => p.latin); return d.length ? d[d.length - 1].latin : "";
+      };
+      o.innerHTML = `${stick ? '<span class="fl-k">المدى</span> ' : ""}<bdi dir="ltr">${esc(val())}</bdi>`;
       ends.push(repeatButton(minus, () => act.turn(id, -1, true)), repeatButton(plus, () => act.turn(id, 1, true)));
-      refreshers.push(() => { const t = esc(val()); if (o.firstChild && o.firstChild.innerHTML !== t) o.firstChild.innerHTML = t; });
+      refreshers.push(() => { const t = esc(val()), bd = o.querySelector("bdi"); if (bd && bd.innerHTML !== t) bd.innerHTML = t; });
       row.append(minus, o, plus);
       sec.append(row);
-      const push = pushOf(c);
-      if (push) {
-        const b = mk("button", "fl-big fl-sync", { type: "button" });
-        b.innerHTML = `<span>${push === "sync" ? "مزامنة" : "اضغطه"}</span>`;
-        ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
-        sec.append(b);
-      }
+      if (pushOf(c)) pushButton(c, act, sysOf, sec, ends, refreshers);
+      if (stick) stickPad(c, act, sysOf, sec, ends, refreshers);
     } else if (kind === "pad") {
       const axes = c.positions.axes, yoke = axes[0] === "pitch";
       const pad = mk("div", "fl-pad", { tabindex: "0", role: "group", dir: "ltr", "aria-label": c.name_ar });
@@ -588,6 +706,7 @@ export function createUI(opts = {}) {
       press(id) { if (handlers.press) handlers.press(id); else sysOf()?.press(id); after(true); },
       release(id) { if (handlers.release) handlers.release(id); else sysOf()?.release(id); after(false); },
       turn(id, n, click) { if (handlers.turn) handlers.turn(id, n); else sysOf()?.turn(id, n); after(click); },
+      move(id, d) { if (handlers.move) handlers.move(id, d); else sysOf()?.move(id, d); after(false); },
     };
     const g = list[0].group, same = list.every((c) => c.group && c.group === g);
     const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");

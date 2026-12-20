@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs } from "../../site/v2/flight/ui.js";
+import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -17,6 +17,17 @@ const C = Object.fromEntries(ROWS.map((c) => [c.id, c]));
 const HS = Object.fromEntries(read("content/c172/cockpit.json").hotspots.map((h) => [h.id, h]));
 const FACTS = Object.fromEntries(read("content/facts/c172s.json").map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status }]));
 const make = (variant = "2017-2022") => createSystems(P, { controls: CONTROLS, variant, seed: 1, start: "cold" });
+// the systems with the avionics (as the page runs them), powered up: BAT, ALT, both AVN buses, the boot, ENT on the MFD
+const AV = read("data/avionics.json"), WORLD = read("data/world.json");
+function poweredAv(variant = "2023+") {
+  const s = createSystems(P, { controls: CONTROLS, variant, seed: 1, start: "cold", avionics: AV, world: WORLD });
+  for (const id of ["master_bat", "master_alt", "avn_bus1", "avn_bus2"]) s.set(id, "ON");
+  for (let i = 0; i < 120 * 40; i++) s.step(1 / 120);
+  s.press("mfd_ent"); s.release("mfd_ent");
+  for (let i = 0; i < 12; i++) s.step(1 / 120);
+  return s;
+}
+const push = (s, id) => { s.press(id); s.release(id); s.step(1 / 120); };
 const parts = (id, sys) => stateOf(C[id], sys);
 const has = (ps, ar, latin) => ps.some((p) => p.ar === ar && (latin === undefined || p.latin === latin));
 
@@ -255,4 +266,64 @@ test("the rows added in step B1: words for their positions, MFD softkeys, power 
   // the new breakers speak like the old ones
   sys.set("cb_avn2_mfd", "OUT");
   assert.ok(has(parts("cb_avn2_mfd", sys), "مسحوب: الدائرة مفصولة", "OUT"));
+});
+
+test("knob pushes: every knob with positions.push says what its push does, in Arabic with its Latin legend, and its live state", () => {
+  const s = poweredAv();
+  const knobs = ROWS.filter((c) => pushOf(c));
+  assert.ok(knobs.length >= 15, `${knobs.length} knobs with a push`);
+  for (const c of knobs) {
+    const p = pushInfo(c, s);
+    assert.ok(p && p.kind === pushOf(c) && /[\u0600-\u06FF]/.test(p.ar) && !/[\u0600-\u06FF]/.test(p.latin), `${c.id}: ${JSON.stringify(p)}`);
+    assert.ok(p.latin, `${c.id}: a Latin legend`);
+  }
+  assert.equal(pushInfo(C.throttle, s), null, "no push, no push button");
+  // PAN on the MFD joystick: off, on after a push, off after another
+  assert.equal(pushInfo(C.mfd_joystick, s).on, false);
+  push(s, "mfd_joystick");
+  assert.equal(pushInfo(C.mfd_joystick, s).on, true);
+  assert.ok(has(stateOf(C.mfd_joystick, s), "تحريك الخريطة مفعّل", "PAN"));
+  push(s, "mfd_joystick");
+  assert.equal(pushInfo(C.mfd_joystick, s).on, false);
+  // the PFD joystick moves the inset map: with the inset off its push says so
+  const pj = pushInfo(C.joystick, s);
+  assert.ok(pj.on === false && /INSET/.test(pj.hint), JSON.stringify(pj));
+  // squelch and ident name the boxed radio and follow it
+  const sq0 = pushInfo(C.com_vol, s);
+  assert.ok(sq0.on === false && /SQ COM1/.test(sq0.latin), JSON.stringify(sq0));
+  push(s, "com_vol");
+  assert.equal(pushInfo(C.com_vol, s).on, true, "squelch off after a push");
+  const id0 = pushInfo(C.nav_vol, s);
+  assert.ok(id0.on === false && /ID NAV1/.test(id0.latin), JSON.stringify(id0));
+  push(s, "nav_vol");
+  assert.equal(pushInfo(C.nav_vol, s).on, true);
+  // the tune box moves COM1 -> COM2 on the inner COM knob's push
+  assert.ok(/COM1/.test(pushInfo(C.com_inner, s).hint));
+  push(s, "com_inner");
+  assert.ok(/COM2/.test(pushInfo(C.com_inner, s).hint), pushInfo(C.com_inner, s).hint);
+  assert.ok(/SQ COM2/.test(pushInfo(C.com_vol, s).latin), "the squelch push now names COM2");
+  // HDG and CRS: sync, with what they sync to
+  for (const id of ["pfd_hdg", "hdg", "crs", "mfd_crs"]) { const p = pushInfo(C[id], s); assert.ok(p.kind === "sync" && p.latin === "SYNC" && p.hint, id); }
+});
+
+test("the map joystick: range in NM, PAN, and a pan move only while PAN is on", () => {
+  const s = poweredAv();
+  assert.ok(isStick(C.mfd_joystick) && isStick(C.joystick) && !isStick(C.fms_inner));
+  const m0 = stickMap(C.mfd_joystick, s);
+  assert.ok(m0 && Number.isFinite(m0.range_nm) && m0.pan === false && m0.on === true, JSON.stringify(m0));
+  assert.ok(has(stateOf(C.mfd_joystick, s), "مدى الخريطة", `${m0.range_nm} NM`));
+  s.turn("mfd_joystick", 1); s.step(1 / 120);
+  assert.ok(stickMap(C.mfd_joystick, s).range_nm > m0.range_nm, "turned: a bigger range");
+  s.turn("mfd_joystick", -1); s.step(1 / 120);
+  const p0 = JSON.stringify(stickMap(C.mfd_joystick, s).pointer);
+  s.move("mfd_joystick", [2, 0]); s.step(1 / 120);
+  assert.equal(JSON.stringify(stickMap(C.mfd_joystick, s).pointer), p0, "no PAN: the move does nothing");
+  push(s, "mfd_joystick");
+  const a = stickMap(C.mfd_joystick, s).pointer;
+  s.move("mfd_joystick", [2, 0]); s.step(1 / 120);
+  const b = stickMap(C.mfd_joystick, s).pointer;
+  assert.ok(a && b && JSON.stringify(a) !== JSON.stringify(b), `PAN: the pointer moves ${JSON.stringify(a)} -> ${JSON.stringify(b)}`);
+  // the PFD's joystick: its inset map is off by default
+  const pm = stickMap(C.joystick, s);
+  assert.ok(pm && pm.on === false && has(stateOf(C.joystick, s), "الخريطة الصغيرة مطفأة"), JSON.stringify(pm));
 });
