@@ -264,8 +264,10 @@ test("full pedal: the nose wheel at gear.steer_pedal_deg and a turn radius of wh
 
 test("differential braking turns the nose wheel past the pedal range to gear.steer_brake_max_deg (the bungee yields)", () => {
   const max = P.v("gear.steer_brake_max_deg");
+  // a slow taxi (1 m/s): with the calibrated gear.mu_brake (F10, ق101) a pivot on one wheel needs the speed low, as in a
+  // real one; the full aircraft (rudder and slipstream too) is checked in tests/sim/fdm_calibration.test.mjs (plan row 20)
   for (const [rud, bl, br, s] of [[1, 0, 1, 1], [-1, 1, 0, -1]]) {
-    const r = rig({ v_b: [2, 0, 0] });
+    const r = rig({ v_b: [1, 0, 0] });
     let ext = 0;
     run(r, 20, { rudder: rud, brake_l: bl, brake_r: br }, { thrust_n: 1000 }, (rr) => { ext = Math.max(ext, s * rr.loads({}).nose_deg); });
     assert.ok(ext >= max - 0.5 && ext <= max + 1e-9, `${s > 0 ? "right" : "left"}: ${ext}°`);
