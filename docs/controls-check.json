@@ -1633,11 +1633,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "MFD CLR: window dto closed; MFD CLR: page menu closed; MFD CLR held: default page nav_map, nothing open"
+    "how": "MFD CLR unchecks item 1: normal/preflight_cabin item 1 -> normal/preflight_cabin item 1; MFD CLR on GO TO NEXT CHECKLIST?: normal/preflight_cabin GO TO NEXT -> normal/preflight_cabin item 12; MFD CLR: window dto closed; MFD CLR: page menu closed"
    },
    "air": {
     "ok": true,
-    "how": "MFD CLR: window dto closed; MFD CLR: page menu closed; MFD CLR held: default page nav_map, nothing open"
+    "how": "MFD CLR unchecks item 1: normal/preflight_cabin item 1 -> normal/preflight_cabin item 1; MFD CLR on GO TO NEXT CHECKLIST?: normal/preflight_cabin GO TO NEXT -> normal/preflight_cabin item 12; MFD CLR: window dto closed; MFD CLR: page menu closed"
    }
   },
   "mfd_com_ff": {
@@ -1738,11 +1738,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "MFD ENT: entry confirmed (dto); MFD ENT: entry confirmed (power_up)"
+    "how": "MFD ENT checks item 1: normal/preflight_cabin item 1 -> normal/preflight_cabin item 2; MFD ENT checks item 2: normal/preflight_cabin item 2 -> normal/preflight_cabin item 3; MFD ENT checks item 3: normal/preflight_cabin item 3 -> normal/preflight_cabin item 4; MFD ENT checks item 4: normal/preflight_cabin item 4 -> normal/preflight_cabin item 5"
    },
    "air": {
     "ok": true,
-    "how": "MFD ENT: entry confirmed (dto); MFD ENT: entry confirmed (power_up)"
+    "how": "MFD ENT checks item 1: normal/preflight_cabin item 1 -> normal/preflight_cabin item 2; MFD ENT checks item 2: normal/preflight_cabin item 2 -> normal/preflight_cabin item 3; MFD ENT checks item 3: normal/preflight_cabin item 3 -> normal/preflight_cabin item 4; MFD ENT checks item 4: normal/preflight_cabin item 4 -> normal/preflight_cabin item 5"
    }
   },
   "mfd_fms_inner": {
@@ -1753,11 +1753,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "MFD FMS inner: page nav_map -> traffic_map; MFD FMS inner: page traffic_map -> nav_map; MFD FMS inner: moves in the dto; MFD FMS push: cursor on (airport_info)"
+    "how": "MFD FMS inner +1: normal/preflight_cabin item 1 -> normal/preflight_cabin item 2; MFD FMS inner +1: normal/preflight_cabin item 2 -> normal/preflight_cabin item 3; MFD FMS inner -1: normal/preflight_cabin item 3 -> normal/preflight_cabin item 2; MFD FMS inner +1: normal/preflight_cabin list -> normal/before_start list"
    },
    "air": {
     "ok": true,
-    "how": "MFD FMS inner: page nav_map -> traffic_map; MFD FMS inner: page traffic_map -> nav_map; MFD FMS inner: moves in the dto; MFD FMS push: cursor on (airport_info)"
+    "how": "MFD FMS inner +1: normal/preflight_cabin item 1 -> normal/preflight_cabin item 2; MFD FMS inner +1: normal/preflight_cabin item 2 -> normal/preflight_cabin item 3; MFD FMS inner -1: normal/preflight_cabin item 3 -> normal/preflight_cabin item 2; MFD FMS inner +1: normal/preflight_cabin list -> normal/before_start list"
    }
   },
   "mfd_fms_outer": {
@@ -1768,11 +1768,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "MFD FMS outer: page group MAP -> WPT; MFD FMS outer: page group WPT -> MAP; MFD FMS outer: moves in the dto"
+    "how": "MFD FMS outer -1: normal/preflight_cabin item 1 -> normal/preflight_cabin list; MFD FMS outer -1: normal/preflight_cabin list -> normal/preflight_cabin group; MFD FMS outer +1: normal/preflight_cabin group -> normal/preflight_cabin list; MFD FMS outer +1: normal/preflight_cabin list -> normal/preflight_cabin item 1"
    },
    "air": {
     "ok": true,
-    "how": "MFD FMS outer: page group MAP -> WPT; MFD FMS outer: page group WPT -> MAP; MFD FMS outer: moves in the dto"
+    "how": "MFD FMS outer -1: normal/preflight_cabin item 1 -> normal/preflight_cabin list; MFD FMS outer -1: normal/preflight_cabin list -> normal/preflight_cabin group; MFD FMS outer +1: normal/preflight_cabin group -> normal/preflight_cabin list; MFD FMS outer +1: normal/preflight_cabin list -> normal/preflight_cabin item 1"
    }
   },
   "mfd_fpl": {
@@ -1858,11 +1858,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map"
+    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map; EXIT at CHKLIST: back to page nav_map; EXIT at CHKLIST: back to page traffic_map"
    },
    "air": {
     "ok": true,
-    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map"
+    "how": "DCLTR at top: map_dcltr 0 -> 1; GO BACK at USER_WPT: back to page nav_map; EXIT at CHKLIST: back to page nav_map; EXIT at CHKLIST: back to page traffic_map"
    }
   },
   "mfd_softkey_11": {
@@ -1888,11 +1888,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "OK at POWER_UP: power-up page accepted, page nav_map"
+    "how": "CHKLIST at top: checklist page, cursor on normal/preflight_cabin item 1; CHKLIST at TRAFFIC_PAGE: checklist page, cursor on normal/preflight_cabin item 1; CHKLIST at TERRAIN_PAGE: checklist page, cursor on normal/preflight_cabin item 1; CHKLIST at AIRPORT_INFO: checklist page, cursor on normal/preflight_cabin item 1"
    },
    "air": {
     "ok": true,
-    "how": "OK at POWER_UP: power-up page accepted, page nav_map"
+    "how": "CHKLIST at top: checklist page, cursor on normal/preflight_cabin item 1; CHKLIST at TRAFFIC_PAGE: checklist page, cursor on normal/preflight_cabin item 1; CHKLIST at TERRAIN_PAGE: checklist page, cursor on normal/preflight_cabin item 1; CHKLIST at AIRPORT_INFO: checklist page, cursor on normal/preflight_cabin item 1"
    }
   },
   "mfd_softkey_2": {
@@ -1978,7 +1978,7 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "RST FUEL at SYSTEM: fuel used 0.010 -> 0.000 gal; +10 GAL at GAL_REM: fuel remaining 43.00 -> 53.00 gal; TNA MUTE at TRAFFIC_PAGE: tis_tna_mute toggled; ARC at TERRAIN_VIEW: terrain view 360 -> arc"
+    "how": "RST FUEL at SYSTEM: fuel used 0.010 -> 0.000 gal; +10 GAL at GAL_REM: fuel remaining 43.00 -> 53.00 gal; TNA MUTE at TRAFFIC_PAGE: tis_tna_mute toggled; RETURN at CHKLIST: back from the emergency list to normal/preflight_cabin item 2"
    },
    "air": {
     "ok": true,

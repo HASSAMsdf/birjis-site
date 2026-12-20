@@ -1628,7 +1628,8 @@ export function createGdu(P, opts = {}) {
   function chkView() {
     const G = chkGroups();
     const C = S.mfd.chk;
-    if (!G.length) return { available: false, groups: [], empty: true };
+    const exitTo = S.mfd.prevPage && S.mfd.prevPage !== CHK_PAGE ? S.mfd.prevPage : PM.default_page;
+    if (!G.length) return { available: false, groups: [], empty: true, exitTo };
     chkPin();
     const c = chkCur();
     const it = c ? c.l.items[C.item] : null;
@@ -1639,6 +1640,10 @@ export function createGdu(P, opts = {}) {
       // finished: every item checked (*Checklist Finished*, green), else *CHECKLIST NOT FINISHED* (yellow) (CRG p105 step 7);
       // hasNext: this list has a next one (GO TO NEXT CHECKLIST? is shown); goNext: the cursor is on it
       finished: chkDone(), goNext: C.next, hasNext: chkHasNext(), canReturn: !!C.ret,
+      // ret: the place RETURN goes back to (pinned by EMERGCY); exitTo: the page EXIT goes back to (the page shown before the
+      // checklist page, else the default page). Read by the every-control check (tools/flight/controls_expect.mjs)
+      ret: C.ret ? { group: C.ret.g, list: C.ret.l, item: C.ret.item } : null,
+      exitTo,
       // the ids under the cursor (the page's Arabic panel shows that item's own text)
       ids: { group: G[C.g] ? G[C.g].id : null, list: c ? c.l.id : null, item: it && C.field === "items" && !C.next ? it.id : null },
     };

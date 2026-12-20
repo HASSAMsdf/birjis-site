@@ -16,6 +16,7 @@ import { createSystems } from "../../sim/systems.js";
 import { lightLevels } from "../../site/v2/flight/lights.js";
 import { indicatedAirspeed } from "../../site/v2/flight/modes.js";
 import { snap, judge, displayWhy } from "./controls_expect.mjs";
+import { buildChecklists } from "../../sim/checklists.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
@@ -32,7 +33,17 @@ export function loadCtx() {
     cockpit: { tas_ms: 0, rho: 1.204, oat_c: 14, onGround: true, alt_ft: HA.elev_ft, hdg_deg: HP.hdg, vs_fpm: 0, pitch_deg: 0, roll_deg: 0, x_m: HP.pos[0], z_m: HP.pos[1] },
     air: { tas_ms: 110 * 0.514444, rho: 1.12, oat_c: 10, onGround: false, alt_ft: 3000, hdg_deg: 270, trk_deg: 270, gs_kt: 110, vs_fpm: 0, pitch_deg: 2, roll_deg: 0, x_m: 15000, z_m: 0 },
   };
-  return { P, C, AV, W, rows: C.controls, ENVS, lightLevels, indicatedAirspeed };
+  // a checklist file as the page gets it for a subscriber, built from the public structure (data/checklists.json) with
+  // placeholder lines made from the ids: the real lines are paid and never enter this check or its output (decision ق73)
+  const ST = J("data/checklists.json");
+  const stub = { groups: {}, lists: {}, lines: {} };
+  for (const g of ST.groups) {
+    stub.groups[g.id] = { chk_grp_en: g.id };
+    for (const l of g.lists) { stub.lists[l.id] = { chk_list_en: l.id }; for (const it of l.items) stub.lines[it.id] = { chk_line_en: it.id, chk_act_en: "x" }; }
+  }
+  const files = new Map();
+  const chkFile = (variant) => { if (!files.has(variant)) files.set(variant, buildChecklists(ST, stub, { variant, P })); return files.get(variant); };
+  return { P, C, AV, W, rows: C.controls, ENVS, lightLevels, indicatedAirspeed, chkFile };
 }
 
 const STEP = 1 / 60;
@@ -183,6 +194,25 @@ function scenarios(row, ctx, pages) {
       if (lvl === "CODE") add(`${u} CODE after a digit`, PUSH(id), (s) => { go(s); pr("softkey_2")(s); });
       if (key && key.action === "eng:rst_fuel") add(`${u} ${lvl} after 20 s of fuel burn`, PUSH(id), (s, env) => { run(s, 20, env); go(s); });
       if (lvl === "GAL_REM") add(`${u} GAL_REM after -10 GAL`, PUSH(id), (s) => { go(s); pressLabel(s, u, "-10 GAL"); });
+      // the checklist keys with a checklist file (a subscriber; without one CHKLIST is dim and the page, reached with the large
+      // FMS knob above, has only EXIT): CHKLIST from every row that has it, and the CHKLIST row's keys on the open page
+      if (key && key.action === "goto:CHKLIST") add(`${u} ${lvl} with a checklist file`, PUSH(id), go, { chk: true });
+      if (u === "mfd" && lvl === "CHKLIST") {
+        const open = (s) => pressLabel(s, "mfd", "CHKLIST");
+        add(`${u} CHKLIST with a checklist file`, PUSH(id), open, { chk: true });
+        const act = key && key.action;
+        if (act === "chk:check") {
+          // on a checked item the key reads UNCHECK; and the last item of a list, which finishes it
+          add(`${u} CHKLIST on a checked item (UNCHECK)`, PUSH(id), (s) => { open(s); pressLabel(s, "mfd", "CHECK"); s.turn("mfd_fms_inner", -1); }, { chk: true });
+          add(`${u} CHKLIST checking a whole list`, (s) => Array.from({ length: s.out.av.mfd.chklist.items.length }, () => PUSH(id)).flat(), open, { chk: true });
+        }
+        if (act === "chk:return") add(`${u} CHKLIST after EMERGCY`, PUSH(id), (s) => { open(s); pressLabel(s, "mfd", "CHECK"); pressLabel(s, "mfd", "EMERGCY"); }, { chk: true });
+        if (act === "chk:emergency") add(`${u} CHKLIST pressed twice`, [...PUSH(id), ...PUSH(id)], (s) => { open(s); pressLabel(s, "mfd", "CHECK"); }, { chk: true });
+        if (act === "chk:exit") {
+          const tp = pages.get("TRAFFIC_PAGE");
+          if (tp) add(`${u} CHKLIST opened from the traffic page`, PUSH(id), (s) => { turnTo(s, tp); open(s); }, { chk: true });
+        }
+      }
     }
     if (u === "mfd") add("MFD powered again: power-up page", PUSH(id), mfdRepower);
     return S;
@@ -202,6 +232,8 @@ function scenarios(row, ctx, pages) {
     const p = u === "pfd" ? "" : "mfd_";
     const f = fms[2];
     if (/direct_to|menu|fpl|proc/.test(f)) { add("twice", [...PUSH(id), ...PUSH(id)]); return S; }
+    // on the checklist page with a file (CRG p104-105): the place, the cursor and the checks
+    if (u === "mfd" && /clr|ent|outer|inner/.test(f)) chkFmsScen(add, f, id);
     if (f === "clr") {
       add("nothing open", PUSH(id));
       add("direct-to window open", PUSH(id), pr(`${p}direct_to`));
@@ -333,6 +365,35 @@ function scenarios(row, ctx, pages) {
   }
   return S;
 }
+// the MFD checklist page with a checklist file: the FMS keys on each field (GROUP, CHECKLIST, the items, GO TO NEXT CHECKLIST?)
+function chkFmsScen(add, f, id) {
+  const open = (s) => pressLabel(s, "mfd", "CHKLIST");
+  const last = (s) => s.out.av.mfd.chklist.items.length - 1;
+  const o = { chk: true };
+  if (f === "fms_outer") {
+    add("checklist page: items, CHECKLIST, GROUP and back", [T(id, -1), T(id, -1), T(id, 1), T(id, 1), T(id, 1)], open, o);
+    add("checklist page: back past GROUP", [T(id, -1), T(id, -1), T(id, -1)], open, o);
+    add("checklist page: past the last item", [T(id, 1), T(id, -1)], (s) => { open(s); s.turn("mfd_fms_inner", last(s)); }, o);
+  }
+  if (f === "fms_inner") {
+    add("checklist page: the items", [T(id, 1), T(id, 1), T(id, -1), ...PUSH(id)], open, o);
+    add("checklist page: the CHECKLIST field", [T(id, 1), T(id, -1)], (s) => { open(s); s.turn("mfd_fms_outer", -1); }, o);
+    add("checklist page: the GROUP field", [T(id, 1), T(id, -1)], (s) => { open(s); s.turn("mfd_fms_outer", -1); s.turn("mfd_fms_outer", -1); }, o);
+    add("checklist page: past the last item", [T(id, 1), T(id, 1), T(id, -1)], (s) => { open(s); s.turn(id, last(s)); }, o);
+  }
+  if (f === "ent") {
+    // every item checked by ENT, then GO TO NEXT CHECKLIST?, then the next list (CRG p104-105 steps 6-9)
+    add("checklist page: a whole list and the next", (s) => Array.from({ length: last(s) + 3 }, () => PUSH(id)).flat(), open, o);
+    add("checklist page: on a checked item", PUSH(id), (s) => { open(s); pressLabel(s, "mfd", "CHECK"); s.turn("mfd_fms_inner", -1); }, o);
+    add("checklist page: the CHECKLIST field", PUSH(id), (s) => { open(s); s.turn("mfd_fms_outer", -1); }, o);
+    add("checklist page: the GROUP field", PUSH(id), (s) => { open(s); s.turn("mfd_fms_outer", -1); s.turn("mfd_fms_outer", -1); }, o);
+  }
+  if (f === "clr") {
+    add("checklist page: a checked item", PUSH(id), (s) => { open(s); pressLabel(s, "mfd", "CHECK"); s.turn("mfd_fms_inner", -1); }, o);
+    add("checklist page: an item not checked", PUSH(id), open, o);
+    add("checklist page: GO TO NEXT CHECKLIST?", PUSH(id), (s) => { open(s); s.turn("mfd_fms_inner", last(s)); s.turn("mfd_fms_inner", 1); }, o);
+  }
+}
 // the MFD powered off and on again (AVN BUS 2): it boots to the power-up page that asks for an acknowledgement
 function mfdRepower(s, env) {
   s.set("avn_bus2", "OFF"); run(s, 1, env); s.set("avn_bus2", "ON");
@@ -370,8 +431,11 @@ export function checkRow(row, ctx, mk, pages, seen) {
       for (const sc of scenarios(row, ctx, pages)) {
         if (sc.states && !sc.states.includes(state)) continue;
         // a scenario with its own env (the aircraft over a marker ...) keeps it for its setup, every op and every snap
-        const env = sc.env ? { ...ctx.ENVS[state], ...sc.env } : ctx.ENVS[state];
+        // a scenario with a checklist file (sc.chk) gives it in the env of every step, as the page does for a subscriber
+        // (site/v2/flight/main.js feedChecklists); one step first, so the page has the file before the setup presses CHKLIST
+        const env = sc.env || sc.chk ? { ...ctx.ENVS[state], ...(sc.env || {}), ...(sc.chk ? { checklists: ctx.chkFile(variant) } : {}) } : ctx.ENVS[state];
         const s = mk(state, variant);
+        if (sc.chk) s.step(STEP, env);
         if (sc.setup) sc.setup(s, env);
         run(s, 0.2, env);
         const ops = typeof sc.ops === "function" ? sc.ops(s) : sc.ops;

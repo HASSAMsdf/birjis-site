@@ -149,7 +149,7 @@ export function buildTable() {
   L.push(`| يشتغل بمنطق الأنظمة بالجو | ${okA.length} من ${op.length} |`);
   L.push(`| يحتاج تأكيد (<bdi>confirmed: false</bdi>) | ${unc.length} |`, "");
   L.push(`ومعها ${partly.length} عنصراً وظيفتهم الأساسية موثّقة لكن فيها تفصيل مفترض (مثل حدود نطاق التردد أو خطوة النقرة)، وهذا مكتوب في البيانات (<bdi>confirm_why</bdi>) ولا يجعلها «تحتاج تأكيد».`, "");
-  L.push("مفتاح <bdi>CHKLIST</bdi> بالـ<bdi>MFD</bdi> وصفحة قائمة الفحص يكملها المسار الثاني (الخطوة <bdi>B6-A</bdi>)؛ فحص اليوم يقبل كلماتها بلا أثر.", "");
+  L.push("مفتاح <bdi>CHKLIST</bdi> بالـ<bdi>MFD</bdi> وصفحة قائمة الفحص: بلا ملف قوائم (الزائر) المفتاح باهت ولا يعمل كما يقول دليل الطيار المختصر، وللمشترك يفتح الصفحة. الفحص يحكم الحالتين، ويحكم كل مفتاح في الصفحة ومقبضي <bdi>FMS</bdi> و<bdi>ENT</bdi> و<bdi>CLR</bdi> عليها بملف بديل أسطره أرقام البنود، لا النص المدفوع (ق73).", "");
   for (const [key, title] of AREAS) {
     const list = rows.filter((c) => areaOf(c) === key);
     if (!list.length) continue;

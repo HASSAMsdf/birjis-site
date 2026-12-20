@@ -12,7 +12,9 @@
 //                            the CRS knob on GPS without OBS, the PLAY key with nothing recorded); how: one line saying which.
 //   ctx = { rows, AV, P, lightLevels, indicatedAirspeed }: the controls, data/avionics.json, the params, and the two pure
 //   functions of site/v2/flight (lights.js, modes.js) the page itself uses for the cockpit lights and the airspeed.
-// The MFD checklist (goto:CHKLIST, chk:*) is the other track's (step B6-A): judged ok without an effect, with that reason.
+// The MFD checklist page (CHKLIST, its softkeys and the FMS keys on it; CRG p104-105 and p149, decisions ق62/ق64/ق73) is judged on
+// out.av.mfd.chklist: with no checklist file CHKLIST is dim and does nothing; with one, every key's own change of the page's place,
+// checks and cursor (judgeChk, judgeChkFms).
 
 export function snap(sys, env) {
   const out = JSON.parse(JSON.stringify(sys.out, (k, v) => (k === "events" || k === "sounds" ? undefined : v)));
@@ -64,6 +66,8 @@ export function modeSig(S, u) {
       dto: d.dto, proc: d.proc, users: (d.users || []).map((x) => x.ident), info: pg.info ? pg.info.cursor || pg.info.ident : null,
       status: pg.status ? pick(pg.status, ["db", "lru"]) : null, trip: pg.trip ? pick(pg.trip, ["mode", "sub", "from", "to", "leg", "cursor"]) : null,
       traffic: pg.traffic ? pick(pg.traffic, ["tis", "tnaMute", "rings_nm"]) : null, terrainView: pg.terrain ? pg.terrain.view : null, catalog: pg.catalog || null,
+      // the checklist page's place, cursor and checks (sim/avionics.js chkView)
+      chk: d.chklist ? { ...pick(d.chklist, ["available", "field", "group", "list", "item", "goNext", "finished", "canReturn", "ret"]), checked: (d.chklist.items || []).map((x) => !!x.checked) } : null,
     });
   }
   return J(base);
@@ -113,7 +117,11 @@ function skAction(ctx, u, S, i) {
   const lvl = d && d.level;
   const row = lvl && ctx.AV.softkeys[u] && ctx.AV.softkeys[u][lvl];
   const k = Array.isArray(row) ? row[i] : null;
-  return k ? k.action : null;
+  if (!k) return null;
+  // a key whose label changes with the state and, with it, its action (CHECK -> UNCHECK on a checked item, CRG p149)
+  const shown = ((d.softkeys || [])[i] || {}).label;
+  const alt = (k.label_alt || []).find((x) => x.label === shown && x.action);
+  return alt ? alt.action : k.action;
 }
 // the PFD settings DFLTS restores: data/avionics.json "pfd:dflts" (CRG p143; our default set: wind off, bearings off, 360 HSI,
 // feet, inches)
@@ -129,14 +137,14 @@ function judgeSoftkey(row, A, B, ctx, op) {
   const lvl = a[u].level;
   const act = skAction(ctx, u, A, i);
   const same = modeSig(A, u) === modeSig(B, u) && J(a.xpdr) === J(b.xpdr);
+  if (key.label && act && (act === "goto:CHKLIST" || act.startsWith("chk:"))) return judgeChk(`${key.label} at ${lvl}`, act, key, A, B, ctx, same);
   if (!key.label || !key.enabled || !act) return same ? NONE(`blank or disabled at ${lvl}: nothing (as the unit)`) : FAIL(`blank key ${row.id} at ${lvl} changed the unit`);
   const L = `${key.label} at ${lvl}`;
   const [verb, x, y] = act.split(":");
   const eng = (S) => (u === "mfd" ? av(S).mfd.engine : av(S).pfd.eis) || {};
   const flip = (get, what) => (J(get(A)) !== J(get(B)) ? R(true, `${L}: ${what} ${J(get(A))} -> ${J(get(B))}`) : FAIL(`${L}: ${what} stayed ${J(get(A))}`));
   switch (verb) {
-    case "goto": return x === "CHKLIST" ? NONE(`${L}: the MFD checklist is the other track's (B6-A)`) : b[u].level === x ? R(true, `${L}: softkey row ${lvl} -> ${x}`) : FAIL(`${L}: row ${b[u].level}, not ${x}`);
-    case "chk": return NONE(`${L}: the MFD checklist is the other track's (B6-A)`);
+    case "goto": return b[u].level === x ? R(true, `${L}: softkey row ${lvl} -> ${x}`) : FAIL(`${L}: row ${b[u].level}, not ${x}`);
     case "back": return b[u].level !== lvl ? R(true, `${L}: back to row ${b[u].level}`) : FAIL(`${L}: still on ${lvl}`);
     case "alerts": return flip((S) => [av(S).pfd.window && av(S).pfd.window.kind, av(S).pfd.alerts && av(S).pfd.alerts.ack], "alerts window/ack");
     case "baro": if (x === "std") {   // STD BARO: the altimeter on av.std_baro_inhg, the value read from B (review B6-B R13)
@@ -240,6 +248,128 @@ function judgeSoftkey(row, A, B, ctx, op) {
   }
 }
 
+// ---- the MFD checklist page (CRG p104-105, p149; sim/avionics.js chkKey/doChk; decisions ق62, ق64, ق73) ----
+const CHKV = (S) => (av(S).mfd && av(S).mfd.chklist) || { available: false };
+const chkPage = (ctx) => (ctx.AV.pages.mfd.checklist_page || {}).id || "checklist";
+const onChk = (S, ctx) => ((av(S).mfd && av(S).mfd.page) || {}).id === chkPage(ctx);
+const checks = (K) => (K.items || []).map((x) => !!x.checked);
+const listId = (K, g = K.group, l = K.list) => ((K.groups[g] || {}).listIds || [])[l];
+const place = (K) => (K.available ? `${(K.groups[K.group] || {}).id}/${listId(K)} ${K.field === "items" ? (K.goNext ? "GO TO NEXT" : `item ${K.item + 1}`) : K.field}` : "no file");
+const samePlace = (P, Q) => P.group === Q.group && P.list === Q.list && P.item === Q.item;
+// whether a checklist key is lit: CHKLIST and the keys that act on a list need a checklist file (CRG p104: without a valid file
+// CHKLIST is not available, ق62); RETURN needs a place pinned by EMERGCY; EXIT always works
+function chkLit(act, K) {
+  if (act === "chk:exit") return true;
+  if (act === "chk:return") return !!K.canReturn;
+  return !!K.available;
+}
+function judgeChk(L, act, key, A, B, ctx, same) {
+  const KA = CHKV(A), KB = CHKV(B), pa = av(A).mfd, pb = av(B).mfd;
+  const lit = chkLit(act, KA);
+  if (!!key.enabled !== lit) return FAIL(`${L}: ${key.enabled ? "lit" : "dim"} with ${KA.available ? "a checklist file" : "no checklist file"}${act === "chk:return" ? `, return place ${J(KA.ret)}` : ""} (want ${lit ? "lit" : "dim"})`);
+  if (!key.enabled) {
+    if (!same) return FAIL(`${L}: dim, but the unit changed`);
+    return NONE(act === "goto:CHKLIST" ? `${L}: no checklist file, CHKLIST is dim and does nothing (CRG p104, ق62)`
+      : act === "chk:return" ? `${L}: dim, no place pinned by EMERGCY to return to` : `${L}: dim, no checklist file`);
+  }
+  const n = (KA.items || []).length, i = KA.item;
+  switch (act) {
+    case "goto:CHKLIST":
+      if (!onChk(B, ctx) || pb.level !== "CHKLIST") return FAIL(`${L}: page ${(pb.page || {}).id}, row ${pb.level} (want ${chkPage(ctx)}, row CHKLIST)`);
+      // the page opens on the current item of the current list (checklist_page.cursor_start)
+      if (KB.field !== "items" || KB.goNext || !samePlace(KA, KB)) return FAIL(`${L}: opened on ${place(KB)} (want the current item, ${place({ ...KA, field: "items", goNext: false })})`);
+      return R(true, `${L}: checklist page, cursor on ${place(KB)}`);
+    case "chk:check": case "chk:uncheck": {
+      const on = act === "chk:check";
+      if (!onChk(A, ctx) || !n) return FAIL(`${L}: pressed off the checklist page or on an empty list`);
+      if (KB.group !== KA.group || KB.list !== KA.list) return FAIL(`${L}: the list changed, ${place(KA)} -> ${place(KB)}`);
+      const want = checks(KA).map((c, j) => (j === i ? on : c));
+      if (J(checks(KB)) !== J(want)) return FAIL(`${L}: checks ${J(checks(KB))} (want item ${i + 1} ${on ? "checked" : "unchecked"}, the others kept: ${J(want)})`);
+      // CHECK selects the next item (CRG p104 step 6; on the last one the cursor stays); UNCHECK leaves the cursor where it is
+      const next = on ? Math.min(i + 1, n - 1) : i;
+      if (KB.item !== next || KB.field !== "items" || KB.goNext) return FAIL(`${L}: cursor on ${place(KB)} (want item ${next + 1})`);
+      if (KB.finished !== want.every(Boolean)) return FAIL(`${L}: finished ${KB.finished} with ${want.filter(Boolean).length}/${n} checked`);
+      return R(true, `${L}: item ${i + 1} of ${listId(KA)} ${on ? "checked" : "unchecked"}, cursor on item ${next + 1}${KB.finished ? ", *Checklist Finished*" : ""}`);
+    }
+    case "chk:emergency": {
+      const ge = KA.groups.findIndex((g) => g.emergency);
+      if (ge < 0) return pb.notice ? R(true, `${L}: no emergency group, notice ${pb.notice.code}`) : FAIL(`${L}: no emergency group and no notice`);
+      if (KB.group !== ge || KB.list !== 0 || KB.item !== 0 || KB.field !== "list" || KB.goNext) return FAIL(`${L}: on ${place(KB)} (want the first emergency list, cursor on the CHECKLIST field)`);
+      // from a normal list, its place is pinned for RETURN (CRG p149)
+      const fromNormal = !(KA.groups[KA.group] || {}).emergency;
+      if (fromNormal && !(KB.canReturn && KB.ret && samePlace(KB.ret, KA))) return FAIL(`${L}: return place ${J(KB.ret)} (want ${J({ group: KA.group, list: KA.list, item: KA.item })})`);
+      if (!fromNormal && J(KB.ret) !== J(KA.ret)) return FAIL(`${L}: from an emergency list the return place changed ${J(KA.ret)} -> ${J(KB.ret)}`);
+      return R(true, `${L}: emergency group, ${place(KB)}${fromNormal ? `, RETURN to ${place(KA)}` : ""}`, !same);
+    }
+    case "chk:return":
+      if (!KA.ret || !samePlace(KB, KA.ret) || KB.field !== "items" || KB.goNext || KB.canReturn) return FAIL(`${L}: on ${place(KB)}, return ${J(KB.ret)} (want ${J(KA.ret)}, the return place used up)`);
+      return R(true, `${L}: back from the emergency list to ${place(KB)}`);
+    case "chk:exit": {
+      const to = KA.exitTo;
+      if (((pb.page || {}).id) !== to || pb.level === "CHKLIST") return FAIL(`${L}: page ${(pb.page || {}).id}, row ${pb.level} (want ${to} with its own row)`);
+      // the place and the checks are kept for the next time the page opens
+      if (KA.available && (!samePlace(KA, KB) || J(checks(KA)) !== J(checks(KB)))) return FAIL(`${L}: the checklist place or checks changed on EXIT`);
+      return R(true, `${L}: back to page ${to}`);
+    }
+    default: return FAIL(`${L}: no rule for ${act}`);
+  }
+}
+// the FMS knobs, ENT and CLR on the checklist page with a file (CRG p104-105): the large knob moves between the GROUP and
+// CHECKLIST fields and the items, the small one changes the choice, either scrolls the items and passes the last one to GO TO
+// NEXT CHECKLIST?; ENT accepts the list, checks the selected item (or moves on from a checked one) and opens the next list from
+// GO TO NEXT; CLR unchecks the selected item or backs off GO TO NEXT. Without a file the page is any page (the generic rules)
+function judgeChkFms(k, op, A, B, ctx) {
+  const KA = CHKV(A), KB = CHKV(B);
+  const n = (KA.items || []).length, i = KA.item, c = op.clicks;
+  const ga = KA.groups.length, la = ((KA.groups[KA.group] || {}).lists || []).length;
+  // where the cursor must be after the key, and the checks of the list (kept, unless the key checks an item; another list has its own)
+  const at = (want, what, wantChecks = checks(KA)) => {
+    const ck = KB.group !== KA.group || KB.list !== KA.list || J(checks(KB)) === J(wantChecks);
+    const ok = KB.available && KB.field === want.field && KB.group === want.group && KB.list === want.list && KB.item === want.item && !!KB.goNext === !!want.goNext && ck;
+    return ok ? R(true, `MFD ${what}: ${place(KA)} -> ${place(KB)}`, !samePlace(KA, KB) || KA.field !== KB.field || !!KA.goNext !== !!KB.goNext || J(checks(KA)) !== J(checks(KB)))
+      : FAIL(`MFD ${what}: ${place(KB)} checks ${J(checks(KB))} (want ${place({ ...KA, ...want })} checks ${J(wantChecks)})`);
+  };
+  const here = { field: KA.field, group: KA.group, list: KA.list, item: i, goNext: KA.goNext };
+  const inner = /inner/.test(k);
+  if (/outer|inner/.test(k)) {
+    if (op.kind === "push") return modeSig(A, "mfd") === modeSig(B, "mfd") ? NONE("MFD FMS push: the checklist page has no cursor to toggle") : FAIL("MFD FMS push changed the checklist page");
+    if (Math.abs(c) !== 1) return modeSig(A, "mfd") !== modeSig(B, "mfd") ? R(true, `MFD FMS ${inner ? "inner" : "outer"} ${c} detents on the checklist page`) : FAIL("MFD FMS knob: nothing moved on the checklist page");
+    const what = `FMS ${inner ? "inner" : "outer"} ${c > 0 ? "+1" : "-1"}`;
+    if (KA.field === "group") {
+      // the small knob picks the group; its first list and item are selected (also at the end of the groups)
+      if (inner) return at({ ...here, group: Math.min(Math.max(KA.group + c, 0), ga - 1), list: 0, item: 0 }, what);
+      if (c > 0) return at({ ...here, field: "list" }, what);
+      // back past GROUP the large knob leaves the page for the page groups, as on any page
+      const pg = (av(B).mfd.page || {});
+      return pg.id !== chkPage(ctx) ? R(true, `MFD ${what}: off the checklist page to ${pg.group}`) : FAIL(`MFD ${what}: stayed on the checklist page`);
+    }
+    if (KA.field === "list") {
+      if (inner) return at({ ...here, list: Math.min(Math.max(KA.list + c, 0), la - 1), item: 0 }, what);
+      return at({ ...here, field: c > 0 ? "items" : "group", item: 0 }, what);
+    }
+    if (KA.goNext) return c < 0 ? at({ ...here, goNext: false, item: n - 1 }, what) : at(here, what);
+    if (!inner && c < 0 && i === 0) return at({ ...here, field: "list" }, what);
+    if (c > 0 && i >= n - 1 && KA.hasNext) return at({ ...here, goNext: true }, what);
+    return at({ ...here, item: Math.min(Math.max(i + c, 0), n - 1) }, what);
+  }
+  if (k === "ent") {
+    if (KA.field === "group") return at(here, "ENT on GROUP (the group accepted, checklist_page.ent_group)");
+    if (KA.field === "list") return at({ ...here, field: "items", item: 0 }, "ENT on CHECKLIST (the list accepted)");
+    if (KA.goNext) return at({ field: "items", group: KA.group, list: KA.list + 1, item: 0, goNext: false }, "ENT on GO TO NEXT CHECKLIST?");
+    if (!n) return modeSig(A, "mfd") === modeSig(B, "mfd") ? NONE("MFD ENT: an empty list") : FAIL("MFD ENT changed an empty list");
+    if (!checks(KA)[i]) return at({ ...here, field: "items", item: Math.min(i + 1, n - 1) }, `ENT checks item ${i + 1}`, checks(KA).map((x, j) => (j === i ? true : x)));
+    // on a checked item: on to the next, from the last to GO TO NEXT CHECKLIST? (checklist_page.ent_checked)
+    if (i + 1 < n) return at({ ...here, item: i + 1 }, `ENT on item ${i + 1}, already checked`);
+    return KA.hasNext ? at({ ...here, goNext: true }, "ENT on the last checked item") : at(here, "ENT on the last checked item (no next list)");
+  }
+  if (k === "clr") {
+    if (KA.goNext) return at({ ...here, goNext: false, item: n - 1 }, "CLR on GO TO NEXT CHECKLIST?");
+    if (KA.field !== "items" || !checks(KA)[i]) return modeSig(A, "mfd") === modeSig(B, "mfd") ? NONE(`MFD CLR: nothing checked under the cursor (${place(KA)})`) : FAIL("MFD CLR changed the checklist page with nothing to clear");
+    return at(here, `CLR unchecks item ${i + 1}`, checks(KA).map((x, j) => (j === i ? false : x)));
+  }
+  return null;
+}
+
 // ---- the FMS keys, knobs and joystick of each display ----
 function judgeFms(row, A, B, ctx, op) {
   const u = unitOf(row);
@@ -251,6 +381,11 @@ function judgeFms(row, A, B, ctx, op) {
   const ch = modeSig(A, u) !== modeSig(B, u);
   const U = u.toUpperCase();
   if (a.menu && k !== "menu" && k !== "clr" && !/outer|inner|ent/.test(k)) return ch ? R(true, `${U}: with the page menu open`) : NONE(`${U}: the page menu takes the key`);
+  // the checklist page with a file, nothing in front of it (no menu, window or question): its own rules
+  if (u === "mfd" && onChk(A, ctx) && CHKV(A).available && !a.menu && !a.window && !a.confirm && /^(ent|clr|outer|inner|fms_outer|fms_inner)$/.test(k) && !(k === "clr" && op.held && num(av(B).t) - num(av(A).t) >= ctx.P.v("av.clr_hold_s") - 1e-6)) {
+    const r = judgeChkFms(k.replace(/^fms_/, ""), op, A, B, ctx);
+    if (r) return r;
+  }
   switch (k) {
     case "menu": return !!a.menu !== !!b.menu ? R(true, `${U} MENU: page menu ${a.menu ? "closed" : "opened"}`) : FAIL(`${U} MENU: menu ${J(!!b.menu)}`);
     case "direct_to": return win(a) === "dto" ? (win(b) !== "dto" ? R(true, `${U} D->: direct-to window closed`) : FAIL("dto stayed")) : win(b) === "dto" ? R(true, `${U} D->: direct-to window opened`) : a.confirm || a.window ? NONE(`${U} D->: another window is open`) : FAIL(`${U} D->: no window`);

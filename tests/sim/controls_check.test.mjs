@@ -348,7 +348,10 @@ test("review B6-B R11: the rules the judge still checks loosely are written down
   const contract = fs.readFileSync(ROOT + "docs/flight-contract.md", "utf8");
   const todo = fs.readFileSync(ROOT + "TODO-VERIFY.md", "utf8");
   const loose = (/- Rules still loose \(review B6-B R11[^]*?(?=\n- |\n\n)/.exec(contract) || [""])[0];
-  for (const w of ["ENT", "FMS knobs", "FMS push", "PFD CLR", "toggle", "CHKLIST"]) assert.ok(loose.includes(w), `the contract's loose rules name ${w}`);
+  for (const w of ["ENT", "FMS knobs", "FMS push", "PFD CLR", "toggle"]) assert.ok(loose.includes(w), `the contract's loose rules name ${w}`);
+  // the checklist page is judged for real since the merge of B6-A (ق73): no longer a loose rule
+  assert.doesNotMatch(loose, /CHKLIST|chk:/, "the checklist keys are not loose any more");
+  assert.match(contract, /### The checklist page in the every-control check \(ق73\)/);
   assert.match(todo, /قواعد بالحَكَم بعدها عامة \(مراجعة B6-B، R11\)/);
   assert.match(todo, /مصدر الصدمة لجهاز ELT \(مراجعة B6-B، R6\)/);
   // and a key the judge has no rule for fails, it is not passed as "something changed"
@@ -356,4 +359,174 @@ test("review B6-B R11: the rules the judge still checks loosely are written down
   const A = snap(s, env);
   const fakeRow = { ...rowOf("aud_com1"), state_key: "audio.unknown_key" };
   assert.equal(judge(fakeRow, A, fakeOf(A, (X) => { X.sw["audio.unknown_key"] = "ON"; }), ctx).ok, false);
+});
+
+// ---- the MFD checklist page (merge of B6-A and B6-B, decision ق73): CHKLIST and the page's keys judged on out.av.mfd.chklist
+function chkSys(o = {}) {
+  const variant = o.variant || "2023+", state = o.state || "cockpit";
+  const env = { ...ctx.ENVS[state], ...(o.file === false ? {} : { checklists: ctx.chkFile(variant) }) };
+  const s = createSystems(ctx.P, { controls: ctx.C, variant, seed: 1, start: state === "air" ? "air" : "running", env, avionics: ctx.AV, world: ctx.W });
+  runFor(s, 0.5, env);
+  const keyOf = (label) => s.out.av.mfd.softkeys.findIndex((k) => k.label === label) + 1;
+  const pressId = (id) => { s.press(id); s.release(id); runFor(s, 0.1, env); };
+  const press = (label) => { const n = keyOf(label); assert.ok(n > 0, `no ${label} key on ${s.out.av.mfd.level}`); pressId(`mfd_softkey_${n}`); return `mfd_softkey_${n}`; };
+  return { s, env, keyOf, press, pressId, K: () => s.out.av.mfd.chklist, turn: (id, n) => { s.turn(id, n); runFor(s, 0.1, env); } };
+}
+const chkPage = ctx.AV.pages.mfd.checklist_page.id;
+
+test("checklist file in the check: built from the public structure with placeholder lines only (no paid text)", () => {
+  const paid = JSON.parse(fs.readFileSync(ROOT + "content/c172/cockpit-modes.json", "utf8")).mfd_checklists;
+  for (const v of ["2017-2022", "2023+"]) {
+    const f = ctx.chkFile(v);
+    assert.ok(f && f.groups.some((g) => g.emergency) && f.groups.some((g) => !g.emergency), v);
+    const ids = new Set(JSON.parse(fs.readFileSync(ROOT + "data/checklists.json", "utf8")).groups.flatMap((g) => g.lists.flatMap((l) => l.items.map((i) => i.id.toUpperCase()))));
+    for (const g of f.groups) for (const l of g.lists) for (const it of l.items) assert.ok(ids.has(it.text), `${v}: ${it.text} is an id, not a line`);
+  }
+  // no paid display line or action of three words or more is in the check's output (shorter ones are control names and
+  // switch positions, such as a light and ON, which the check names itself)
+  const out = fs.readFileSync(ROOT + OUT_FILE, "utf8").toUpperCase();
+  const lines = Object.values(paid.lines || {}).flatMap((t) => [t.chk_line_en, t.chk_act_en]).map((t) => String(t || "").toUpperCase()).filter((t) => t.split(/\s+/).length >= 3);
+  assert.ok(lines.length > 50);
+  for (const t of lines) assert.ok(!out.includes(t), `a paid line in ${OUT_FILE}`);
+});
+
+test("CHKLIST: dim and dead with no checklist file, opens the page on the current item with one, and the judge tells them apart", () => {
+  for (const file of [false, true]) {
+    const c = chkSys({ file });
+    const id = `mfd_softkey_${c.keyOf("CHKLIST")}`;
+    const A = snap(c.s, c.env);
+    c.pressId(id);
+    const B = snap(c.s, c.env);
+    const r = judge(rowOf(id), A, B, ctx);
+    assert.equal(r.ok, true, r.how);
+    assert.equal(r.effect, file, r.how);
+    if (!file) {
+      assert.match(r.how, /no checklist file, CHKLIST is dim/);
+      // lit with no file, or the page opened with no file: wrong
+      assert.equal(judge(rowOf(id), fakeOf(A, (X) => { X.out.av.mfd.softkeys[Number(id.split("_")[2]) - 1].enabled = true; }), B, ctx).ok, false, "CHKLIST lit with no file");
+    } else {
+      assert.equal(B.out.av.mfd.page.id, chkPage);
+      assert.equal(judge(rowOf(id), A, fakeOf(A, (X) => { X.sw[rowOf(id).state_key] = B.sw[rowOf(id).state_key]; }), ctx).ok, false, "CHKLIST pressed, page not opened");
+      assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.item = 3; }), ctx).ok, false, "opened on another item");
+      const dim = (X) => { X.out.av.mfd.softkeys[Number(id.split("_")[2]) - 1].enabled = false; };
+      assert.equal(judge(rowOf(id), fakeOf(A, dim), fakeOf(A, (X) => { dim(X); X.sw[rowOf(id).state_key] = B.sw[rowOf(id).state_key]; }), ctx).ok, false, "CHKLIST dim with a file");
+    }
+  }
+});
+
+test("CHECK, UNCHECK, EMERGCY, RETURN and EXIT: each judged by its own change of the page", () => {
+  const c = chkSys();
+  c.press("CHKLIST");
+  // CHECK: item 1 checked, the cursor on item 2
+  let A = snap(c.s, c.env);
+  let id = c.press("CHECK");
+  let B = snap(c.s, c.env);
+  let r = judge(rowOf(id), A, B, ctx);
+  assert.deepEqual([r.ok, r.effect, B.out.av.mfd.chklist.items[0].checked, B.out.av.mfd.chklist.item], [true, true, true, 1], r.how);
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.items[0].checked = false; }), ctx).ok, false, "CHECK checked nothing");
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.items[2].checked = true; }), ctx).ok, false, "CHECK checked another item too");
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.item = 0; }), ctx).ok, false, "CHECK left the cursor");
+  // back on the checked item the key reads UNCHECK and unchecks it
+  c.turn("mfd_fms_inner", -1);
+  assert.equal(c.keyOf("UNCHECK") > 0, true);
+  A = snap(c.s, c.env);
+  id = c.press("UNCHECK");
+  B = snap(c.s, c.env);
+  r = judge(rowOf(id), A, B, ctx);
+  assert.deepEqual([r.ok, r.effect, B.out.av.mfd.chklist.items[0].checked], [true, true, false], r.how);
+  assert.match(r.how, /unchecked/);
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.items[0].checked = true; }), ctx).ok, false, "UNCHECK left the check");
+  // EMERGCY from item 2 of the first list: the emergency group, RETURN pinned there
+  c.press("CHECK");
+  A = snap(c.s, c.env);
+  id = c.press("EMERGCY");
+  B = snap(c.s, c.env);
+  r = judge(rowOf(id), A, B, ctx);
+  assert.equal(r.ok && r.effect, true, r.how);
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.ret = null; X.out.av.mfd.chklist.canReturn = false; }), ctx).ok, false, "EMERGCY pinned no return place");
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.group = A.out.av.mfd.chklist.group; }), ctx).ok, false, "EMERGCY stayed in the normal group");
+  // RETURN: back to item 2 of the first list
+  A = snap(c.s, c.env);
+  id = c.press("RETURN");
+  B = snap(c.s, c.env);
+  r = judge(rowOf(id), A, B, ctx);
+  assert.deepEqual([r.ok, B.out.av.mfd.chklist.group, B.out.av.mfd.chklist.list, B.out.av.mfd.chklist.item], [true, 0, 0, 1], r.how);
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.item = 0; }), ctx).ok, false, "RETURN to another item");
+  // RETURN with nothing pinned is dim
+  assert.equal(c.keyOf("RETURN") > 0 && !c.s.out.av.mfd.softkeys[c.keyOf("RETURN") - 1].enabled, true);
+  // EXIT: to the page before, the checks kept
+  A = snap(c.s, c.env);
+  id = c.press("EXIT");
+  B = snap(c.s, c.env);
+  r = judge(rowOf(id), A, B, ctx);
+  assert.deepEqual([r.ok, B.out.av.mfd.page.id], [true, A.out.av.mfd.chklist.exitTo], r.how);
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.page.id = "traffic_map"; }), ctx).ok, false, "EXIT to another page");
+  assert.equal(judge(rowOf(id), A, fakeOf(B, (X) => { X.out.av.mfd.chklist.items[0].checked = !X.out.av.mfd.chklist.items[0].checked; }), ctx).ok, false, "EXIT changed the checks");
+});
+
+test("EXIT goes back to the page the checklist was opened from (the traffic page), not always the map", () => {
+  const c = chkSys();
+  for (let i = 0; i < 5 && c.s.out.av.mfd.page.id !== "traffic_map"; i++) c.turn("mfd_fms_inner", 1);
+  assert.equal(c.s.out.av.mfd.page.id, "traffic_map");
+  c.press("CHKLIST");
+  c.press("EXIT");
+  assert.equal(c.s.out.av.mfd.page.id, "traffic_map");
+});
+
+test("the FMS knobs, ENT and CLR on the checklist page: the fields, the scroll, the checks and GO TO NEXT CHECKLIST?", () => {
+  const c = chkSys({ state: "air" });
+  c.press("CHKLIST");
+  const row = (id) => rowOf(id);
+  const step = (id, f) => { const A = snap(c.s, c.env); f(); const B = snap(c.s, c.env); return { A, B, r: judge(row(id), A, B, ctx) }; };
+  // the large knob back: items -> CHECKLIST -> GROUP; a fake that stays on the items fails
+  let x = step("mfd_fms_outer", () => c.turn("mfd_fms_outer", -1));
+  assert.deepEqual([x.r.ok, x.r.effect, x.B.out.av.mfd.chklist.field], [true, true, "list"], x.r.how);
+  assert.equal(judge(row("mfd_fms_outer"), x.A, fakeOf(x.B, (X) => { X.out.av.mfd.chklist.field = "items"; }), ctx).ok, false, "outer knob: the field did not move");
+  x = step("mfd_fms_inner", () => c.turn("mfd_fms_inner", 1));
+  assert.deepEqual([x.r.ok, x.B.out.av.mfd.chklist.list], [true, 1], x.r.how);
+  x = step("mfd_ent", () => c.pressId("mfd_ent"));
+  assert.deepEqual([x.r.ok, x.B.out.av.mfd.chklist.field, x.B.out.av.mfd.chklist.item], [true, "items", 0], x.r.how);
+  // the small knob scrolls one item per detent: a fake jump of two fails
+  x = step("mfd_fms_inner", () => c.turn("mfd_fms_inner", 1));
+  assert.equal(x.r.ok, true, x.r.how);
+  assert.equal(judge(row("mfd_fms_inner"), x.A, fakeOf(x.B, (X) => { X.out.av.mfd.chklist.item = 2; }), ctx).ok, false, "inner knob: two items for one detent");
+  c.turn("mfd_fms_inner", -1);
+  // ENT through the whole list: each item checked; then GO TO NEXT CHECKLIST?, then the next list
+  const n = c.K().items.length, list = c.K().list;
+  for (let i = 0; i < n; i++) {
+    x = step("mfd_ent", () => c.pressId("mfd_ent"));
+    assert.equal(x.r.ok && x.r.effect, true, x.r.how);
+    if (i === 0) assert.equal(judge(row("mfd_ent"), x.A, fakeOf(x.B, (X) => { X.out.av.mfd.chklist.items[0].checked = false; }), ctx).ok, false, "ENT checked nothing");
+  }
+  assert.equal(c.K().finished, true);
+  x = step("mfd_ent", () => c.pressId("mfd_ent"));
+  assert.deepEqual([x.r.ok, x.B.out.av.mfd.chklist.goNext], [true, true], x.r.how);
+  // CLR backs off GO TO NEXT; a CLR that stays there fails
+  x = step("mfd_clr", () => c.pressId("mfd_clr"));
+  assert.deepEqual([x.r.ok, x.B.out.av.mfd.chklist.goNext, x.B.out.av.mfd.chklist.item], [true, false, n - 1], x.r.how);
+  assert.equal(judge(row("mfd_clr"), x.A, fakeOf(x.B, (X) => { X.out.av.mfd.chklist.goNext = true; }), ctx).ok, false, "CLR stayed on GO TO NEXT");
+  // CLR on the checked last item unchecks it
+  x = step("mfd_clr", () => c.pressId("mfd_clr"));
+  assert.deepEqual([x.r.ok, x.B.out.av.mfd.chklist.items[n - 1].checked], [true, false], x.r.how);
+  assert.equal(judge(row("mfd_clr"), x.A, fakeOf(x.B, (X) => { X.out.av.mfd.chklist.items[n - 1].checked = true; }), ctx).ok, false, "CLR left the check");
+  c.pressId("mfd_ent");
+  c.pressId("mfd_ent");
+  x = step("mfd_ent", () => c.pressId("mfd_ent"));
+  assert.deepEqual([x.r.ok, x.B.out.av.mfd.chklist.list, x.B.out.av.mfd.chklist.item], [true, list + 1, 0], x.r.how);
+  assert.equal(judge(row("mfd_ent"), x.A, fakeOf(x.B, (X) => { X.out.av.mfd.chklist.list = list; }), ctx).ok, false, "ENT on GO TO NEXT opened nothing");
+});
+
+test("the check covers the checklist page: every CHKLIST-row key and the FMS keys are judged there with a file", () => {
+  for (const id of ["mfd_softkey_6", "mfd_softkey_7", "mfd_softkey_10", "mfd_softkey_11", "mfd_softkey_12"]) {
+    const t = res[id].cockpit.how + " " + res[id].air.how;
+    assert.ok(res[id].cockpit.ok && res[id].air.ok, id);
+    void t;
+  }
+  for (const k of ["6", "7", "10", "11"]) assert.ok(pressed.has(`mfd:CHKLIST:${k}`), `mfd CHKLIST key ${k} pressed`);
+  // the FMS keys' texts name the checklist page's moves (the four first texts of each are kept in the file)
+  assert.match(res.mfd_fms_outer.cockpit.how, /item 1 -> .* list/);
+  assert.match(res.mfd_fms_inner.cockpit.how, /item 1 -> .* item 2/);
+  assert.match(res.mfd_ent.cockpit.how, /ENT checks item 1/);
+  assert.match(res.mfd_clr.cockpit.how, /CLR unchecks item 1/);
+  assert.match(res.mfd_softkey_12.cockpit.how, /CHKLIST at top: checklist page, cursor on/);
 });

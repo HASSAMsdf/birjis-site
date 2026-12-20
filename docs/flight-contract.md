@@ -675,8 +675,8 @@ new field names in the tripwire, sentence probes of the lists in every published
 
 ## Step B6, every control (track cessna-flight-ui, decisions ق67–ق72)
 Proof that each of the 173 rows of `data/cockpit-controls.json` does its real job, in the cockpit and in the air, the five
-modes on the new data, and the owner's table. The MFD checklist page (`goto:CHKLIST`, `chk:*`) is the other track's (step
-B6-A): the judge accepts it today without an effect and says so; it is judged for real once that page works.
+modes on the new data, and the owner's table. The MFD checklist page (`goto:CHKLIST`, `chk:*`, the FMS keys on it) came from
+the other track (step B6-A) and is judged for real since the merge (section «The checklist page in the every-control check», ق73).
 
 ### New outputs of `sim/systems.js`
 - `out.ctl = { elevator, aileron, rudder, brake_l, brake_r, park, steer_deg }` (ق67): the commands the flight model reads.
@@ -713,8 +713,8 @@ B6-A): the judge accepts it today without an effect and says so; it is judged fo
 - Rules still loose (review B6-B R11; TODO-VERIFY): "something in the unit's signature changed" is all that is checked for
   the FMS ENT key (outside the direct-to "not found" case), the FMS knobs turned inside a window, cursor or menu (not that
   the selection moved by the clicks), the MFD FMS push (cursor on or off), the PFD CLR outside a window, menu or cursor, a
-  softkey `toggle:*` without a field of its own, a key pressed with the page menu open, and any FMS key without a rule;
-  `goto:CHKLIST` / `chk:*` pass without an effect until the B6-A checklist page is merged.
+  softkey `toggle:*` without a field of its own, a key pressed with the page menu open, and any FMS key without a rule.
+  (The checklist page is not among them since the merge of B6-A: ق73.)
 
 ### `tools/flight/controls_check.mjs` (ق69)
 - `ENVS.cockpit` (parked at the home airport) and `ENVS.air` (3000 ft, 110 kt, level). Each row runs its scenarios
@@ -728,6 +728,38 @@ B6-A): the judge accepts it today without an effect and says so; it is judged fo
 - A row is ok in a state when every judged step is ok and at least one changed what the crew sees or hears. The 10
   display rows (compass, AoA lights, PFD, MFD, engine strip, the three 2017-2022 standby dials, GI 275 screen, hour meter)
   are not controls: `operable: false` with `why`, and ok when they show their reading.
+
+### The checklist page in the every-control check (ق73)
+After the merge of B6-A (checklists) and B6-B (every control), `tools/flight/controls_expect.mjs` judges the MFD checklist
+page on `out.av.mfd.chklist` (sim/avionics.js `chkView`, which now also gives `ret`, the place RETURN goes back to, and
+`exitTo`, the page EXIT goes back to); `modeSig` of the MFD includes the page's place, cursor and checks.
+- Lit or dim (`chkLit`): CHKLIST, CHECK/UNCHECK and EMERGCY lit only with a checklist file (CRG p104, ق62), RETURN only with a
+  place pinned by EMERGCY, EXIT always. A key lit or dim against that rule fails; a dim key must change nothing (with no
+  file: «no checklist file, CHKLIST is dim and does nothing», ok without an effect).
+- With a file (`judgeChk`): CHKLIST opens the checklist page with the CHKLIST row, the cursor on the current item of the
+  current list (`checklist_page.cursor_start`); CHECK checks exactly the selected item and selects the next (the last stays),
+  `finished` true only when every item is checked; UNCHECK (the label of a checked item: `skAction` reads `label_alt`'s
+  action) unchecks it and keeps the cursor; EMERGCY goes to the first emergency list on the CHECKLIST field and, from a
+  normal list, pins that place for RETURN; RETURN goes back to that place and uses it up; EXIT goes to `exitTo` with that
+  page's own row and keeps the place and the checks.
+- The FMS keys on the page with a file, nothing in front of it (`judgeChkFms`): one detent of the large knob moves between
+  GROUP, CHECKLIST and the items (from the first item back to CHECKLIST; back past GROUP it leaves the page), the small
+  knob changes the group (first list) or the list (first item) or scrolls one item; past the last item either knob goes to
+  GO TO NEXT CHECKLIST? (when the list has a next) and back; ENT on CHECKLIST selects its first item, on GROUP keeps the
+  cursor there, on an item checks it and moves on (on a checked one only moves on; from the last to GO TO NEXT), on GO TO NEXT
+  opens the next list; CLR unchecks a checked item, backs off GO TO NEXT, and with nothing to clear changes nothing; the
+  push does nothing on this page. The checks of the list may change only where the key checks or unchecks.
+- `tools/flight/controls_check.mjs`: `ctx.chkFile(variant)` is the file the page builds for a subscriber
+  (`buildChecklists`), made from `data/checklists.json` with placeholder lines (the item ids): no paid line enters the check
+  or `docs/controls-check.json` (`controls_check.test.mjs` probes it). A scenario with `chk: true` gives it in `env.checklists`
+  of every step, one step before its setup. Scenarios: CHKLIST from every row that has it, with a file; each CHKLIST-row
+  key with a file (CHECK on a checked item and through a whole list, RETURN after EMERGCY, EMERGCY twice, EXIT from the
+  traffic page); the FMS knobs, ENT and CLR on each field. Without a file the earlier scenarios still run (the page reached
+  with the large FMS knob: only EXIT works).
+- Tests: `tests/sim/controls_check.test.mjs` (the judge refuses CHKLIST lit with no file or dim with one, a page not opened
+  or opened elsewhere, a CHECK that checks nothing or another item too or leaves the cursor, an UNCHECK that leaves the check,
+  EMERGCY with no return place, RETURN elsewhere, EXIT to another page or with the checks changed, a knob that does not move
+  the field or jumps two items, ENT that checks nothing or does not open the next list, CLR that leaves a check or GO TO NEXT).
 
 ### `data/cockpit-controls.json`: `confirm_why_ar` (ق70)
 Every `confirmed:false` row has `confirm_why_ar`, the reason in plain Arabic (`mk_controls.mjs` `WHY_AR`; an MFD twin
