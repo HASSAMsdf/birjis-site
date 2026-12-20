@@ -350,7 +350,18 @@ for (const [side, pre, n_ar, n_en] of [["pfd", "softkey_", "الـPFD", "PFD"], 
     `${n_en} softkey ${i + 1}: it does what the label above it on the screen says, which changes with the open level; its card shows the current label and its job. ${list ? "Labels: " + list + "." : "Blank on every level (its equipment is not installed in this aircraft)."}`,
     side === "pfd" ? (m ? m.src : `${CRG} p.141-146 (PDF 159-164)`) : `${CRG} p.147-150 (PDF 165-168); ${IM} p.7-15 (PDF 209)`,
     Object.entries(labels).filter(([lvl]) => MAIN[side].includes(lvl)).every(([lvl]) => AV.softkeys[side][lvl][i].confirmed !== false),
-    (() => { const u = Object.entries(labels).filter(([lvl]) => AV.softkeys[side][lvl][i].confirmed === false).map(([lvl, l]) => `${l} (${lvl})`); return u.length ? "Not drawn in the CRG, so data/avionics.json marks them confirmed:false: " + u.join(", ") + ". The other labels of this key are stated." : ""; })());
+    // each unconfirmed label with its own reason from data/avionics.json (labels sharing a reason are listed together)
+    (() => {
+      const byWhy = new Map();
+      for (const [lvl, l] of Object.entries(labels)) {
+        const k = AV.softkeys[side][lvl][i];
+        if (k.confirmed !== false) continue;
+        const w = k.why || "not stated in the CRG";
+        if (!byWhy.has(w)) byWhy.set(w, []);
+        byWhy.get(w).push(`${l} (${lvl})`);
+      }
+      return byWhy.size ? "data/avionics.json marks these labels confirmed:false: " + [...byWhy].map(([w, u]) => `${u.join(", ")}: ${w}`).join("; ") + ". The other labels of this key are stated." : "";
+    })());
 }
 // 4. every row gets its text and its note
 for (const c of C) {

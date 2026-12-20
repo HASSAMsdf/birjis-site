@@ -675,11 +675,11 @@
         {"label":"","action":null,"src":"CRG p149","confirmed":true},
         {"label":"","action":null,"src":"CRG p149","confirmed":true},
         {"label":"CHECK","action":"chk:check","src":"CRG p149; CRG p104","confirmed":false,"label_alt":[{"when":"chk.item_checked","label":"UNCHECK","action":"chk:uncheck","src":"CRG p149; CRG p104","confirmed":true}],"why":"the p149 drawing has 11 boxes in this row; positions 6, 7, 10 and 11 are our reading of where the labels sit"},
-        {"label":"RETURN","action":"chk:return","src":"CRG p149; CRG p105","confirmed":false,"why":"position read from an 11-box drawing (see CHECK)"},
+        {"label":"RETURN","action":"chk:return","src":"CRG p149; CRG p105","confirmed":false,"why":"the p149 drawing has 11 boxes in the checklist row; the position of this label is our reading of it"},
         {"label":"","action":null,"src":"CRG p149","confirmed":true},
         {"label":"","action":null,"src":"CRG p149","confirmed":true},
-        {"label":"EXIT","action":"chk:exit","src":"CRG p149; CRG p105","confirmed":false,"why":"position read from an 11-box drawing (see CHECK)"},
-        {"label":"EMERGCY","action":"chk:emergency","src":"CRG p149; CRG p105","confirmed":false,"why":"position read from an 11-box drawing (see CHECK)"},
+        {"label":"EXIT","action":"chk:exit","src":"CRG p149; CRG p105","confirmed":false,"why":"the p149 drawing has 11 boxes in the checklist row; the position of this label is our reading of it"},
+        {"label":"EMERGCY","action":"chk:emergency","src":"CRG p149; CRG p105","confirmed":false,"why":"the p149 drawing has 11 boxes in the checklist row; the position of this label is our reading of it"},
         {"label":"","action":null,"src":"CRG p149","confirmed":true}
       ],
       "PAGE_BASIC": [

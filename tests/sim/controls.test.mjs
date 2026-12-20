@@ -116,3 +116,22 @@ test("the generator: --check passes on the committed file and fails on a changed
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("a softkey's confirm_why names each unconfirmed label with its own reason from data/avionics.json (the checklist keys included)", () => {
+  const AV = JSON.parse(fs.readFileSync(ROOT + "data/avionics.json", "utf8"));
+  let seen = 0;
+  for (const [side, pre] of [["pfd", "softkey_"], ["mfd", "mfd_softkey_"]]) for (let i = 0; i < 12; i++) {
+    const c = ROWS.find((x) => x.id === pre + (i + 1));
+    for (const [lvl, row] of Object.entries(AV.softkeys[side])) {
+      const k = row[i];
+      if (!k || !k.label || k.confirmed !== false) continue;
+      seen++;
+      assert.ok(c.confirm_why && c.confirm_why.includes(`${k.label} (${lvl})`), `${c.id}: ${k.label} (${lvl}) is not named`);
+      assert.ok(k.why && c.confirm_why.includes(k.why), `${c.id}: the reason of ${k.label} (${lvl}) is missing`);
+    }
+  }
+  assert.ok(seen > 40, "unconfirmed labels exist");
+  const chk = ROWS.find((x) => x.id === "mfd_softkey_6");
+  assert.match(chk.confirm_why, /CHECK \(CHKLIST\): the p149 drawing has 11 boxes/);
+  assert.doesNotMatch(chk.confirm_why, /Not drawn in the CRG, so/, "the checklist row is drawn (CRG p149): no blanket wording");
+});
