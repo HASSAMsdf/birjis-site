@@ -49,6 +49,20 @@ test("the module is pure and imports only the atmosphere's units", () => {
   assert.throws(() => createGear(P, [{ kind: "wheel" }]), /id/);
 });
 
+test("every numerical-method constant in the code is named and commented; every other number is a row (ق74, review B6)", () => {
+  // a decimal or exponent literal may appear only in a top-level «const NAME = …; // why» line; small integers (indices,
+  // 0, 1, 2, unit factors such as 180) are not scanned
+  const lines = fs.readFileSync(ROOT + "sim/gear.js", "utf8").split("\n");
+  const bad = [];
+  lines.forEach((ln, i) => {
+    if (/^\s*\/\//.test(ln)) return;
+    if (/^const [A-Z][A-Z0-9_]* = [^;]+;\s*\/\/\s*\S/.test(ln)) return;
+    const code = ln.replace(/\/\/.*$/, "");
+    if (/(?<![\w.])(\d*\.\d+|\d+(\.\d+)?e[-+]?\d+)(?![\w.])/.test(code)) bad.push(`${i + 1}: ${ln.trim()}`);
+  });
+  assert.deepEqual(bad, []);
+});
+
 test("the contact list follows the contract's table (F7 compares airframe.contacts with it)", () => {
   assert.deepEqual(C.map((c) => c.id), ["nose", "main_l", "main_r", "prop", "tail", "belly", "wingtip_l", "wingtip_r", "fin_top"]);
   const g = createGear(P, C);

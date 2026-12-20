@@ -27,12 +27,13 @@
 //   ctl.park folds in as full brakes) along the wheel's rolling direction; side force −min(Cα·|slip angle|, μ_peak·N·ramp)
 //   (gear.c_alpha, gear.mu_peak) with the slip angle atan2(|v_lat|, |v_roll|); every friction force ramps from zero over
 //   gear.v_ramp_ms of sliding speed (no hard switch, so RK4 at 1/120 s stays smooth); the total stays inside μ_peak·N.
-// - Stiction anchors: a loaded wheel whose patch slides slower than ½·v_ramp gets an anchor, a point on the ground, and is
-//   held to it by a spring-damper (gear.anchor_k, gear.anchor_c) instead of the ramped friction: no creep, no jitter. Along
-//   the rolling direction the anchor holds up to (μ_roll + μ_brake·brake)·N (rolling resistance at rest, and the brake),
-//   sideways up to μ_peak·N, together inside μ_peak·N; beyond that the anchor is dragged (commit), which is sliding
-//   friction. Faster than v_ramp the anchor is dropped. Chocks (ctl.chocks): every loaded wheel slower than v_ramp is
-//   anchored without a limit (the aircraft cannot move whatever the controls), and faster wheels brake fully.
+// - Stiction anchors: a loaded wheel whose patch slides slower than CAPTURE·v_ramp (CAPTURE = ½, a method constant) gets
+//   an anchor, a point on the ground, and is held to it by a spring-damper (gear.anchor_k, gear.anchor_c) instead of the
+//   ramped friction: no creep, no jitter. Along the rolling direction the anchor holds up to (μ_roll + μ_brake·brake)·N
+//   (rolling resistance at rest, and the brake), sideways up to μ_peak·N, together inside μ_peak·N; beyond that the anchor
+//   is dragged (commit), which is sliding friction. Faster than v_ramp the anchor is dropped. Chocks (ctl.chocks): every
+//   loaded wheel slower than v_ramp is anchored without a limit (the aircraft cannot move whatever the controls), and faster
+//   wheels brake fully.
 // - Nose wheel: steered by the pedals, ctl.rudder × gear.steer_pedal_deg, while its strut is loaded (centred when it is
 //   not); the wheel turns toward its target at gear.nose_slew_dps. Spring bungee: when the tyre's side force exceeds
 //   gear.bungee_n, the wheel swivels (castors) toward the direction its patch is moving, up to gear.steer_brake_max_deg
@@ -55,9 +56,13 @@ import { FT, KT, DEG } from "./atmosphere.js";
 
 const VERSION = 1;
 const RAD = 180 / Math.PI;
-// numerical-method constants (they do not change how the aircraft behaves):
+// numerical-method constants (properties of the method, not of the aircraft, ق74; every other number is a row):
 const COS_MIN = 0.2;        // a strut tilted more than ~78° from the ground normal cannot carry load (the aircraft is on its side)
 const SKIP_M = 0.5;         // a contact this far above the CG's ground plane cannot touch (the terrain bends by millimetres over the aircraft)
+const CAPTURE = 0.5;        // hysteresis of the friction regularization: anchored below CAPTURE·v_ramp, let go above v_ramp
+//                             (a wheel near the edge does not toggle every step; 0.25 or 0.75 moves a braked stop from 10 m/s
+//                             by 3 cm of 27 m and a coast from 3 m/s by 11 cm of 23 m, inside the creep band; review B6)
+const AXIS_EPS = 1e-9;      // the disk's axis along the ground normal (no lowest point on its rim): take the centre
 
 // ---- 3-vector helpers (own, ق74) ----
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -152,7 +157,7 @@ export function createGear(P, contactList) {
       s = nW[1] * (refW[1] - g.h_m) - c.r;
     } else if (c.kind === "disk") {
       const ax = c.axis, u0 = sub(nB, scl(ax, dot(ax, nB))), ul = len(u0);
-      pB = ul > 1e-9 ? sub(ref, scl(u0, c.r / ul)) : ref;
+      pB = ul > AXIS_EPS ? sub(ref, scl(u0, c.r / ul)) : ref;
       const pW = add(kin.pos_w, nedToW(mv(Rm, pB)));
       s = nW[1] * (pW[1] - g.h_m);
     } else {
@@ -296,7 +301,7 @@ export function createGear(P, contactList) {
       const speed = len(fr.vT);
       let a = anchors[e.i];
       if (a && !chocks && speed > R.vRamp) a = null;
-      if (!a && speed < (chocks ? R.vRamp : 0.5 * R.vRamp)) a = add(kin.pos_w, nedToW(mv(Rm, e.pB)));
+      if (!a && speed < (chocks ? R.vRamp : CAPTURE * R.vRamp)) a = add(kin.pos_w, nedToW(mv(Rm, e.pB)));
       if (a && !chocks && S.anchors[e.i]) {
         // drag the anchor so the spring alone stays inside its limits (sliding friction)
         let dr = fr.dr, dl = e.c.steer ? 0 : fr.dl;
