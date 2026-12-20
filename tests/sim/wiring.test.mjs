@@ -659,5 +659,8 @@ test("MFD CHKLIST as the page runs it: no file without texts (disabled), the bui
   const main = fs.readFileSync(ROOT + "site/v2/flight/main.js", "utf8");
   assert.match(main, /data\/checklists\.json/, "main.js imports the structure");
   assert.match(main, /buildChecklists\(/, "main.js builds the file");
-  assert.match(main, /ENV\.checklists\s*=/, "main.js hands it over in env.checklists");
+  // F14 (ق116): the page's arrays go to the loop, which puts them in the env of every step (tests/sim/loop.test.mjs)
+  assert.match(main, /ARR\.checklists\s*=/, "main.js keeps it in the page's arrays");
+  assert.match(main, /loop\.setArrays\(ARR\)/, "main.js hands them to the loop (env.checklists of every step)");
+  assert.match(main, /createLoop\(\{[^}]*arrays: ARR/, "the loop starts with them");
 });

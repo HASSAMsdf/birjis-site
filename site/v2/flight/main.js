@@ -1,13 +1,15 @@
 // /c172/flight/: the live Cessna 172S cockpit and the start screen of the flight game (docs/flight-design.md «الشاشات» 1 and 2,
 // docs/flight-contract.md). The start screen offers the cockpit (the other cards say «قريباً» until their phase lands); the cockpit
-// screen runs sim/systems.js at a fixed 1/120 s step with a parked environment, draws the panel with cockpit3d.js and displays.js,
-// and puts the hit buttons (hits.js), the card and bottom sheet (ui.js) and the five modes (modes.js) over it.
+// screen runs the live aircraft through sim/loop.js at a fixed 1/120 s step (the systems, the autopilot's servos, the flight model
+// and the air data; F14, decision ق116), the chocks in on the ramp, draws the panel with cockpit3d.js and displays.js, and puts the
+// hit buttons (hits.js), the card and bottom sheet (ui.js) and the five modes (modes.js) over it.
 //
 // Gating (decision ق1): the same line as site/v2/cockpit/main.js. Explore is free; the other modes are for section 1 or an admin,
 // and their texts come only from GET /api/cockpit/1 (loadModes), never from this bundle. To change who may play, change gate().
-// Every control is a plain input forwarded to sys.set / press / release / turn (decision ق23); nothing here assumes a parked
-// aircraft beyond ENV, the environment handed to sys.step (Phase 5 replaces it with the flight model's).
-// window.__flight is the test hook of the contract (tests/flight_cockpit_test.js).
+// Every control is a plain input forwarded to sys.set / press / release / turn (decision ق23). The env handed to sys.step is the
+// loop's (the flight model's, with the air data's airspeed, altitude and vertical speed); the instruments read the air data.
+// window.__flight is the test hook of the contract (tests/flight_cockpit_test.js); window.__sim is sim/hook.js on this page's loop
+// (tests/flight_sim_hook_test.js).
 import * as THREE from "three";
 import FACTS from "birjis:facts";   // content/facts + facts.d as {key:{value,unit,status}} (a virtual module of tools/pages/build.mjs)
 import VALUES from "../../../data/c172s-training-values.json" with { type: "json" };
@@ -19,13 +21,20 @@ import CHECKLISTS from "../../../data/checklists.json" with { type: "json" };   
 import { me as whoAmI } from "../common.js";
 import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
-import { pressureAlt, indicatedAlt, STD_INHG, RHO0, KT } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
+import { createFdm } from "../../../sim/fdm.js";
+import { createAirdata } from "../../../sim/airdata.js";
+import { createAutopilot } from "../../../sim/autopilot.js";
+import { createGround } from "../../../sim/ground.js";
+import { createNav } from "../../../sim/nav.js";
+import { createLoop, MAX_FRAME } from "../../../sim/loop.js";
+import { createSimHook } from "../../../sim/hook.js";
+import { pressureAlt, indicatedAlt, STD_INHG, RHO0, FT } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
 import { createDisplays } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
 import { createCameraRig, partWords, zoomSets } from "./camera.js";
 import { createHits, nearestFirst, NEAR_CAP } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
 import { createUI, sheetKind, springs, esc } from "./ui.js";
-import { createModes, indicatedAirspeed, isaTempC, isaSigma } from "./modes.js";
+import { createModes, isaTempC, isaSigma } from "./modes.js";
 import { buildChecklists } from "../../../sim/checklists.js";
 import { checklistPanel, CHK_CSS } from "./chk_panel.js";
 
@@ -35,7 +44,8 @@ const PRESETS = Object.entries(CONTROLS.cameras || {});   // [name, Arabic label
 // UI words for the views the rig adds itself: a derived preset with no label in the data, and the halves of a split preset
 const VIEW_AR = { yoke: "المقودان" };
 const VAR_KEY = "birjis-ck-var", VARIANTS = ["2023+", "2017-2022"];   // the flat cockpit's key and default (embed.js)
-const STEP = 1 / 120, MAX_STEPS = 8, MAX_FRAME = 0.25;
+const SEED = 1;           // the systems' and the turbulence's seed on this page (window.__sim.seed(n) changes the turbulence's)
+const TRK_MIN_KT = 1;     // UI: below this ground speed the track shown is the heading (a still aircraft has no track)
 const LONG_MS = 500;      // UI: a press this long on a spring position's element holds it (START, TEST, RESET)
 const KNOB_PX = 12;       // UI: vertical drag per knob click
 const LOOK_PX = 10;       // UI: a press that moves this far on empty space is a head look
@@ -52,11 +62,15 @@ const PARK = (APT && APT.parking && APT.parking[0]) || { pos: [0, 0], hdg: 360 }
 const FIELD_FT = Number(APT && APT.elev_ft) || 0;
 const FIELD_QNH = Number(APT && APT.qnh_inhg) > 0 ? Number(APT.qnh_inhg) : P.has("av.std_baro_inhg") ? Number(P.v("av.std_baro_inhg")) : STD_INHG;
 const FIELD_PA = pressureAlt(FIELD_FT, FIELD_QNH);
-// The parked environment of sys.step: standing on the ramp of the home airport, still air, ISA at its pressure altitude (physical
-// constants, not aircraft numbers). alt_ft is the pressure altitude. The view reads the aircraft's motion and place from here too
-// (x_m, z_m, roll_deg are ignored by sys.step), so the flight model of Phase 5 only has to hand over its own env.
-const ENV = { tas_ms: 0, rho: RHO0 * isaSigma(FIELD_PA), oat_c: isaTempC(FIELD_PA), onGround: true, alt_ft: FIELD_PA, hdg_deg: PARK.hdg, vs_fpm: 0, pitch_deg: 0, roll_deg: 0,
+// The parked environment, what __flight.env gives on the start screen (no aircraft yet): standing on the ramp of the home airport,
+// still air, ISA at its pressure altitude (physical constants, not aircraft numbers). On the cockpit screen the env is the loop's.
+const PARKED_ENV = { tas_ms: 0, rho: RHO0 * isaSigma(FIELD_PA), oat_c: isaTempC(FIELD_PA), onGround: true, alt_ft: FIELD_PA, hdg_deg: PARK.hdg, vs_fpm: 0, pitch_deg: 0, roll_deg: 0,
   x_m: PARK.pos[0], z_m: PARK.pos[1] };
+// The weather of the flight model: the home airport's altimeter setting at its elevation (a standard day when the world gives none)
+const WX = { qnh_inhg: FIELD_QNH, ref_m: FIELD_FT * FT };
+// the page's per-step data for the avionics (sim/loop.js setArrays): the MFD checklists' file
+const ARR = { checklists: null };
+let GROUND = null;       // the terrain and the paved areas of the world (sim/ground.js), made on the first cockpit screen
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const RM = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : null;
 
@@ -73,17 +87,18 @@ async function loadModes() {
 let modesP = null;
 function modesOnce() { if (!modesP) modesP = loadModes().then((m) => { if (!m) modesP = null; return m; }); return modesP; }
 // The MFD checklists (step B6-A, decision ق62): the public structure (data/checklists.json) and the subscriber's texts (mfd_checklists of
-// GET /api/cockpit/1) make the unit's checklist file, handed to the avionics in the env of every step (ENV.checklists). Without it (a
+// GET /api/cockpit/1) make the unit's checklist file, handed to the avionics in the env of every step (ARR.checklists through the
+// loop's arrays). Without it (a
 // free explorer, or the texts not here yet) the unit has no file: CHKLIST is not available and the page says NO CHECKLIST FILE.
 const CHK = { texts: null, loading: false };
 function feedChecklists() {
-  if (!PAID || CHK.texts || CHK.loading) { if (CHK.texts) ENV.checklists = buildChecklists(CHECKLISTS, CHK.texts, { variant, P }); return; }
+  if (!PAID || CHK.texts || CHK.loading) { if (CHK.texts) { ARR.checklists = buildChecklists(CHECKLISTS, CHK.texts, { variant, P }); if (C) C.loop.setArrays(ARR); } return; }
   CHK.loading = true;
   modesOnce().then((m) => {
     CHK.loading = false;
     CHK.texts = m && m.mfd_checklists && typeof m.mfd_checklists === "object" ? m.mfd_checklists : null;
-    ENV.checklists = CHK.texts ? buildChecklists(CHECKLISTS, CHK.texts, { variant, P }) : null;
-    if (C) { C.dirty = true; try { C.ui.update(C.sys); } catch {} }
+    ARR.checklists = CHK.texts ? buildChecklists(CHECKLISTS, CHK.texts, { variant, P }) : null;
+    if (C) { C.loop.setArrays(ARR); C.dirty = true; try { C.ui.update(C.sys); } catch {} }
   }, () => { CHK.loading = false; });
 }
 
@@ -204,18 +219,34 @@ function openCockpit({ push = true } = {}) {
   const camera = new THREE.PerspectiveCamera(55, w / h, 0.01, 100);
 
   // the systems with the avionics wired in (step B2, decision ق33): the display units, the radios and the AFCS of sim/avionics.js
-  const mkSys = (v) => createSystems(P, { controls: CONTROLS, variant: v, seed: 1, start: "cold", avionics: AVIONICS, world: WORLD });
+  const mkSys = (v, start = "cold", env) => createSystems(P, { controls: CONTROLS, variant: v, seed: SEED, start, env, avionics: AVIONICS, world: WORLD });
   let sys = mkSys(variant);
+  // the live aircraft (F14, decision ق116): standing at the home airport's parking spot with the chocks in, so that nothing on this
+  // screen (a run-up, a mode, a failure) makes it roll away; the loop steps the systems, the servos, the flight model and the air data
+  if (!GROUND) GROUND = createGround(WORLD, createNav(WORLD));
+  const fdm = createFdm(P, { ground: GROUND, world: WORLD, seed: SEED, wx: WX, state: { x_m: PARK.pos[0], z_m: PARK.pos[1], hdg_deg: PARK.hdg, onGround: true } });
+  fdm.setChocks(true);
+  const loop = createLoop({ P, sys, fdm, airdata: createAirdata(P), autopilot: createAutopilot(P), arrays: ARR });
   const displays = createDisplays({ P, variant, airport: APT, world: WORLD });
   const cockpit = createCockpit({ P, controls: CONTROLS, variant, reducedMotion: !!(RM && RM.matches) });
   scene.add(cockpit.group);
   cockpit.setScreens(displays);
   const rig = createCameraRig(camera, cockpit.layout, { viewport: { w, h }, preset: "eye", cockpit });
 
-  const S = { app, stage, renderer, scene, camera, cockpit, displays, rig, raf: 0, last: 0, acc: 0, t: 0, frames: 0, dirty: true, relayout: true,
+  const S = { app, stage, renderer, scene, camera, cockpit, displays, rig, loop, raf: 0, last: 0, t: 0, frames: 0, dirty: true, relayout: true,
     yokeSig: "", inerted, selected: null, hover: null, longT: 0, holding: null, swallow: null, drag: null, knobAcc: new Map(), sheetSel: false, memStart, mem, off: [] };
   C = S;
   Object.defineProperty(S, "sys", { get: () => sys });
+  // window.__sim on this loop; an air start or an air teleport makes new systems ("air" start) that the screen takes over here
+  S.hook = createSimHook({ P, loop, world: WORLD, makeSys: (start, env) => mkSys(variant, start, env), onSys: (ns) => adoptSys(ns) });
+  function adoptSys(ns) {
+    sys = ns;
+    endHold();
+    S.modes.setSys(sys);
+    displays.invalidate();
+    S.ui.update(sys);
+    S.relayout = true; S.dirty = true;
+  }
 
   // ---- inputs: every control is a plain input to sys (decision ق23)
   const after = () => { S.dirty = true; try { S.ui.update(sys); } catch {} };
@@ -457,6 +488,7 @@ function openCockpit({ push = true } = {}) {
     let ns = mkSys(v);
     try { ns.restore(snap); } catch { ns = mkSys(v); }
     sys = ns;
+    loop.setSys(ns);
     cockpit.setVariant(v);
     displays.invalidate();
     S.modes.setSys(sys); S.modes.setVariant(v);
@@ -487,7 +519,7 @@ function openCockpit({ push = true } = {}) {
   const annunToast = (name) => {
     const o = sys.out, pw = o.pwr || {};
     if (!pw.pfd && !pw.mfd) return false;
-    if (name === "LOW VACUUM" && ENV.onGround && !(o.eng && o.eng.running)) return false;
+    if (name === "LOW VACUUM" && fdm.env().onGround && !(o.eng && o.eng.running)) return false;
     return true;
   };
   function toasts(events) {
@@ -503,18 +535,23 @@ function openCockpit({ push = true } = {}) {
   function view() {
     const o = sys.out, pw = o.pwr || {}, nav = o.nav || {};
     const sv = PAID && (S.modes.name === "sim" || S.modes.name === "fail") ? S.modes.state().simView : null;
-    // calibrated airspeed = equivalent airspeed at these speeds (the compressibility correction is under half a knot below 200 kt);
-    // the instruments show it through the static source in use and the state of the pitot (modes.js indicatedAirspeed, shared with
-    // the simulation mode)
-    const tasKt = (Number(ENV.tas_ms) || 0) / KT, kcas = tasKt * Math.sqrt((Number(ENV.rho) || RHO0) / RHO0), pa = Number(ENV.alt_ft) || 0, hdg = Number(ENV.hdg_deg) || 0;
-    const iasKt = indicatedAirspeed(P, kcas, { flapsDeg: Number(o.flaps_deg) || 0, altStatic: !!o.alt_static, pitotBlocked: !!(o.fail && o.fail.pitot_blocked) });
+    // the air data of the live aircraft (sim/airdata.js, decision ق116): the ADC's airspeed, pressure altitude, vertical speed, true
+    // airspeed and OAT through the static source in use and the state of the pitot, the standby instruments on the same pitot and
+    // static, the slip ball, the turn rate and the AoA; the attitude, heading, track and ground speed from the AHRS and the GPS
+    // (the flight model's). Before the first step, and after a teleport or a restore until the next one (no air data yet: the
+    // hook paused there), the loop's env stands in: the flight model's calibrated airspeed through the IM's table, its height.
+    const E = loop.env, ad = loop.ad, adc = ad ? ad.adc : null;
+    const ias0 = adc ? adc.ias_kt : Math.max(0, P.kiasFromKcas(Number(E.kcas) || 0, Number(o.flaps_deg) || 0)) || 0;
+    const hdg = ((Number(E.hdg_deg) || 0) % 360 + 360) % 360, pa = adc ? adc.palt_ft : Number(E.palt_ft) || 0;
+    const trk = (Number(E.gs_kt) || 0) >= TRK_MIN_KT ? ((Number(E.trk_deg) || 0) % 360 + 360) % 360 : hdg;
     const sbBaro = variant === "2023+" ? nav.gi275_baro_inhg : nav.sb_baro_inhg;
     // the vacuum standby attitude indicator (2017-2022) shows its GYRO flag below the vacuum it needs (IM 7-60)
     const aiFlag = variant === "2017-2022" && !(Number(o.vac_inhg) >= P.v("sys.gyro_flag_vac_inhg"));
-    const air = sv ? { ...sv.air, aoa: 0, oat_c: ENV.oat_c }
-      : { ias_kt: iasKt, tas_kt: tasKt, gs_kt: tasKt, alt_ft: indicatedAlt(pa, nav.baro_inhg), vs_fpm: Number(ENV.vs_fpm) || 0, pitch_deg: Number(ENV.pitch_deg) || 0, roll_deg: Number(ENV.roll_deg) || 0,
-        hdg_deg: hdg, trk_deg: hdg, slip: 0, turn_dps: 0, aoa: 0, oat_c: ENV.oat_c };
-    const sb = sv ? { ...sv.sb, aiFlag } : { ias_kt: iasKt, alt_ft: indicatedAlt(pa, sbBaro), pitch_deg: air.pitch_deg, roll_deg: air.roll_deg, aiFlag };
+    const air = sv ? { ...sv.air, aoa: 0, oat_c: adc ? adc.oat_c : E.oat_c }
+      : { ias_kt: ias0, tas_kt: adc ? adc.tas_kt : Number(E.tas_kt) || 0, gs_kt: Number(E.gs_kt) || 0, alt_ft: indicatedAlt(pa, nav.baro_inhg),
+        vs_fpm: adc ? adc.vs_fpm : Number(E.vs_fpm) || 0, pitch_deg: Number(E.pitch_deg) || 0, roll_deg: Number(E.roll_deg) || 0,
+        hdg_deg: hdg, trk_deg: trk, slip: ad ? ad.slip : 0, turn_dps: ad ? ad.turn_dps : 0, aoa: ad ? ad.aoa : 0, oat_c: adc ? adc.oat_c : E.oat_c };
+    const sb = sv ? { ...sv.sb, aiFlag } : { ias_kt: ad ? ad.sb.ias_kt : ias0, alt_ft: indicatedAlt(ad ? ad.sb.palt_ft : pa, sbBaro), pitch_deg: air.pitch_deg, roll_deg: air.roll_deg, aiFlag };
     const eng = sv && Number.isFinite(sv.rpm) ? { ...o.eng, rpm: sv.rpm } : o.eng;
     // both radio pairs for the PFD's top bar (displays.js radioPairs takes [radio 1, radio 2]); the knobs' boxed radio stays in o.radio
     const R = o.radio || {}, pr = (a, b, f) => [a && a[f], b && b[f]];
@@ -523,7 +560,7 @@ function openCockpit({ push = true } = {}) {
     return { t: S.t, variant, power: { pfd: !!pw.pfd, mfd: !!pw.mfd, gi275: !!pw.gi275, gi275Battery: !!pw.gi275Battery, adc: pw.adc !== false, ahrs: pw.ahrs !== false }, reversion: !!(o.disp && o.disp.reversion),
       air, sb, nav, ap: o.ap, radio, eng, fuel: o.fuel, elec: o.elec, eis: o.eis, vac_inhg: o.vac_inhg, annun: o.annun, flaps_deg: o.flaps_deg, trim: o.trim,
       ...(o.av ? { av: o.av } : {}), ...(o.avionics ? { avionics: o.avionics } : {}),
-      map: { x_m: Number(ENV.x_m) || 0, z_m: Number(ENV.z_m) || 0, hdg_deg: hdg, airport: APT }, units: { altStep: 20 } };
+      map: { x_m: Number(E.x_m) || 0, z_m: Number(E.z_m) || 0, hdg_deg: hdg, airport: APT }, units: { altStep: 20 } };
   }
   function relayoutHits() {
     S.relayout = false;
@@ -540,11 +577,11 @@ function openCockpit({ push = true } = {}) {
     S.last = now;
     if (!(dt > 0)) dt = 0;
     dt = Math.min(dt, MAX_FRAME);
-    S.acc += dt;
-    let n = 0;
-    while (S.acc >= STEP && n < MAX_STEPS) { sys.step(STEP, ENV); S.acc -= STEP; S.t += STEP; n++; }
-    if (n === MAX_STEPS) S.acc = Math.min(S.acc, STEP);   // a long stall is dropped, not replayed
-    toasts(sys.drainEvents());
+    // the fixed steps of the live aircraft (sim/loop.js: at most MAX_STEPS a frame, a long stall dropped, nothing while paused);
+    // the systems' news go to the toasts, the flight model's wait for window.__sim.events()
+    const n = loop.advance(dt);
+    S.t = loop.t;
+    toasts(loop.events("sys"));
     S.modes.tick(dt);
     const moving = rig.update(dt);
     const flags = displays.tick(now, view());
@@ -630,7 +667,9 @@ window.__flight = {
   render() { return need().render(); },
   // the view snapshot handed to the displays this frame (docs/flight-contract.md «The view snapshot»), and the parked environment
   view() { return need().view(); },
-  get env() { return { ...ENV }; },
+  // the env handed to sys.step at the last step (the loop's: the flight model's, the air data's, the servos', the page's arrays);
+  // the parked environment on the start screen
+  get env() { return C ? C.loop.env : { ...PARKED_ENV }; },
   hits() {
     if (!C) return [];
     C.relayoutHits();
@@ -642,6 +681,29 @@ window.__flight = {
     return { screen: "cockpit", variant, paid: PAID, preset: S.rig.preset, part: S.rig.part, mode: S.modes.state(), memory: S.mem(), memStart: S.memStart,
       calls: S.renderer.info.render.calls, frames: S.frames, card: S.ui.cardId, sheet: S.ui.sheetIds, highlights: S.cockpit.highlights() };
   },
+};
+
+// ---------------------------------------------------------------- window.__sim (sim/hook.js on the open cockpit screen's loop; F14)
+// The same object the Node tests drive (tests/sim/hook.test.mjs), here on the page's own loop: what it changes shows at the next
+// frame (the cockpit, the cards and the displays follow the systems). It throws while the start screen is open.
+const simDo = (f) => (...a) => { const S = need(); const r = f(S.hook, ...a); S.dirty = true; S.relayout = true; try { S.ui.update(S.sys); } catch {} return r; };
+window.__sim = {
+  pause: simDo((h) => h.pause()),
+  resume: simDo((h) => h.resume()),
+  get paused() { return need().hook.paused; },
+  step: simDo((h, n) => h.step(n)),
+  state: () => need().hook.state(),
+  setState: simDo((h, p) => h.setState(p)),
+  teleport: simDo((h, w) => h.teleport(w)),
+  trim: simDo((h, t) => h.trim(t)),
+  airStart: simDo((h) => h.airStart()),
+  input: simDo((h, o) => h.input(o)),
+  wind: simDo((h, o) => h.wind(o)),
+  seed: simDo((h, n) => h.seed(n)),
+  chocks: simDo((h, on) => h.chocks(on)),
+  events: () => need().hook.events(),
+  serialize: () => need().hook.serialize(),
+  restore: simDo((h, o) => h.restore(o)),
 };
 
 if (root) start();   // last: every const above is initialised
