@@ -181,11 +181,54 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
   and the mixture open the bottom sheet (big slider or − / + buttons); a vertical drag on a knob turns it. `touch-action: none` and
   `setPointerCapture` on the scene; a short click sound (Web Audio, generated) and `navigator.vibrate(10)` where available.
 - The element under the finger is lit by its own `emissive` (a highlight copy of its mesh), never by a screen overlay.
-- Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, switches, pedestal, fuel; a
+- Drag on empty space turns the head around the eye point within limits. Presets: eye, panel, pfd, mfd (since B5), switches, pedestal, fuel, and the derived yoke view; a
   0.5 s tween, a cut under `prefers-reduced-motion`.
 - The view bar (`.fl-presets`) is one row that scrolls sideways in portrait; in landscape its buttons wrap in the side column and
   the box scrolls up and down past 45% of the screen height (a phone on its side with presets split in parts: since step B1 the
   844×390 bar holds 15 buttons, and the last ones were below the screen).
+
+### Touch and mouse, step B5 (this track: the cockpit UI; decisions ق50 to ق60)
+- A long press (`LONG_MS`) on a momentary key's own hit button holds it until the finger lifts (the COM transfer key held for
+  121.5, CLR held, UP/DN repeating); a short tap still presses and releases. PTT, the hand mic, AP/TRIM DISC and CWS go down at
+  once. A press that becomes a drag (hits.js `onSlide`) drops a pending long press.
+- Every knob with `positions.push` has a push button in its sheet (`.fl-push`, `data-push` = the push kind) that says what the push
+  does (`pushInfo` in ui.js: SYNC, CRSR, PAN, the squelch / ident of the boxed radio, the tune box, the GI 275 menu) and its live
+  state (`aria-pressed` where it toggles); it holds while pressed. A map joystick's sheet (`isStick`) has range − / + with the range
+  in NM, its PAN push and a 2-D pad (`.fl-pad.fl-joy`) that sends `sys.move(id, [dx, dy])` while PAN is on (screen x right, y down,
+  −2..2 by deflection every 120 ms; arrow keys one step); the hook `__flight.move(id, [dx, dy])` does the same.
+- A card says «لا كهرباء» exactly when its own unit is off (`needsPower` in ui.js, ق50), naming the unit (`PFD`, `COM2`, `XPDR`...).
+  The AFCS keys and CWS follow `sim/afcs.js` (`afcsPower`, ق55): `PFD MFD` with both displays off, `AHRS`, `ADC` for the vertical
+  modes, `AUTO PILOT` for the AP key only.
+- The status toast sits above an open sheet and lets taps through. It is placed from the sheet's layout height (`offsetHeight`), not
+  from its sliding position, so it is above the sheet with motion on too (the sheet slides up for 0.24 s); a `ResizeObserver` moves
+  it when the open sheet's height changes.
+- No hit button is a sliver (ق58): planTargets folds a box whose part under no box above it holds no `CLEAR_MIN` (24 px) square into
+  the box above that covers most of it (that box grows over its place; its elements become that box's own). So every button keeps
+  a clear 24×24 square at least (its box stays 44×44 or more), and a tap at any element's centre still lands on a button that holds it.
+- The card is never over the scene (ق57): `createUI({ cardRoot })` puts it in `.fl-dock`, a box over the mode panel's grid area
+  (`grid-area: panel`, click-through while no card is open); the card fills that area and scrolls. The stage keeps its size when a
+  card opens, and the next element is one tap away. While a card is open it covers the mode tabs (× or Escape closes it). In the
+  checklist mode a tap on the current step's element opens no card (and closes an open one), so the step's tick line stays in view.
+- Dense clusters (ق53): a sheet of `TILE_MIN` (4) elements or more, 3 of them keys or two-way switches without a spring position
+  (`tileable` in ui.js), shows those as tiles in one section `.fl-tiles-sec` (`data-id="tiles"`): a grid `.fl-tiles` of buttons
+  `.fl-tile[data-id=<element id>]` (legend `.fl-tile-l` in `<bdi>`, Arabic name `.fl-tile-n`, state `.fl-tile-s`; `aria-pressed` for
+  ON/OFF and a selected mic key, `data-lit`, `data-off` = no power, `data-out` = breaker pulled). A tap presses a key (held while held)
+  or flips a switch to its other position. Breakers sit under one `h3` per bus row (`cb_rows`), other tiles of a mixed sheet under
+  «أزرار ومفاتيح». The other elements keep their sections.
+- An ad hoc cluster (hits.js `near`) opens the controls of its `NEAR_CAP` (8) elements nearest the finger (`nearestFirst` in hits.js;
+  a wheel among them brings its keys), nearest first, titled
+  «العناصر تحت إصبعك»; a tap at an element's centre puts it first (two taps to any element). A bigger cluster's sheet says so in
+  `.fl-sheet-note`. No chooser any more for these (`choices` / `.fl-pick` stay for the quiz mode).
+- Every group sheet (a designated group's, an ad hoc cluster's, the wheel keys' sheet a tap on a MET half opens, the wheel's own
+  sheet) has zoom buttons `[data-zoom="<i>"]` (`data-zoom-ids` = the elements it gives buttons to): each closes the sheet and frames
+  its elements (`rig.focus(ids, { frame })`), where each gets a button. One zoom per frame (`zoomSets` in camera.js, ق56): the keys
+  of each wheel framed on their own with that wheel shown (the wheel keeps its button under them when it is in the sheet), and
+  every other element in one frame with the wheels hidden; one zoom sits in the sheet's head, several in a row `.fl-zooms` under
+  it. An ad hoc cluster's zooms frame the whole cluster, not only the elements its sheet lists. While that "focus" view is on
+  (`rig.focusIds`), the hit layer holds the buttons of those elements only; any view of the bar brings every button back.
+- Views (ق54): the parts of a split view are named by their place in the whole (`partWords` in camera.js: left / middle / right, top /
+  middle / bottom, numbered where two read the same). The MFD has its own preset `mfd` (the display, its bezel, its softkeys and the
+  HDG / ALT SEL / AFCS column), like the PFD's.
 
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), move(id, [dx, dy]), state(), camera(name),
@@ -258,7 +301,8 @@ What step B2 wired (decision ق33):
 - A bezel's own display (decision ق37): an input given by the control id of a row whose `unit` is `pfd` or `mfd` (its knobs, keys,
   volume and joystick) is dropped while `pwr[unit]` is false (failed or unfed): the knob or key moves (its counter), nothing else
   happens, with or without the avionics. The twins of the other bezel keep working. The AFCS keys (`ap.key_*`, on the MFD bezel)
-  keep `sim/afcs.js`'s rule (AP power and either display). A bare state key given instead of an id is not gated. `ui.js`
+  keep `sim/afcs.js`'s rule: every key needs either display, every mode the AHRS, ALT / VS / FLC / VNV the ADC too, and only the AP
+  key (engage) the AUTO PILOT breaker (decision ق55). A bare state key given instead of an id is not gated. `ui.js`
   `needsPower` follows the same rule, so a card says «لا كهرباء» exactly when the input does nothing.
 - Stepping: `av.step(dt, env, pwr)` once per `sys.step` (after its fixed substeps), and with `dt = 0` before each input so the
   avionics have the power of that instant. `env` = the caller's env (`t, x_m, z_m, alt_ft, palt_ft, ias_kt, tas_kt, gs_kt, vs_fpm,
@@ -320,6 +364,13 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   WARN (the starter cannot crank, the hour meter stops; since ق35 also below), STDBY BATT (the standby battery can neither feed nor
   charge ESS).
   A pulled breaker also removes its load's current from `elec.loadA`.
+- Since step B5 (decision ق51) the AVIONICS buses draw the current of the units they feed, not a fixed bus load: each unit an
+  AVN breaker feeds has its row `sys.load_unit_<load>_a` (game values; the sums are the old 3.0 + 5.0 = 8.0 A of the two bus rows,
+  which are gone), counted while its bus switch is on, its bus breaker (AVN 1 / AVN 2 on ELEC BUS 1 / 2) IN and its own breaker IN.
+  A unit on two AVN breakers (the GPS) counts once, on the first that feeds it (AVN 1's NAV1/ENG, else AVN 2's NAV2). The engaged
+  autopilot (`sys.load_ap_a`) and COM2's transmitter (`sys.load_tx_a`) add on the bus that feeds them. `out.elec.avn1A` and
+  `out.elec.avn2A` are those two currents (0 with no battery and no alternator); `elec.loadA` includes them. ESS keeps its fixed
+  `sys.load_ess_a` (plus COM1's transmitter).
 - Since step B2 (decision ق33) every avionics unit is the feed of its own breaker(s): `pwr.<unit>` = `out.feed[<unit>]` for
   pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps (`pwr.pfd` and `pwr.mfd` also false while their failure
   is on). Dual feeds: PFD, ADC/AHRS and NAV1/GPS/ENG (ESS and AVN 1 rows); the GPS also from AVN 2 NAV 2 (its `loads`). MASTER
@@ -367,6 +418,11 @@ battery charge, and the baro box in the chosen unit. Not in our documents: `conf
 - CWS (`ap.cws`): with the FD off a press turns it on (ROL/PIT, CRG p19); held with the AP on, `out.ap.cws` (the servos let go;
   Phase 4 reads it); on release the reference of the active vertical mode follows the aircraft. `confirmed:false`.
 - `radio.ptt_left` transmits like `radio.ptt` (every held `radio.ptt*` key keys the transmitter).
+- The page (step B5, decision ق52): a sheet that holds both halves starts with one combined control, `.fl-met` (`data-id="met"`),
+  whose «nose down» / «nose up» buttons (`[data-met="NOSE DN"]`, `[data-met="NOSE UP"]`) set BOTH halves on press and release both
+  on release; the halves keep their own sections. A tap on a half's own hit button opens its group's sheet (`wheel_left`): an
+  element whose only resting position is one has no tap step. The wheel keys are drawn `YOKE_KEY_SCALE` (layout.js) times their
+  real size; their place on the wheel is unchanged.
 - `ap.key_bc`, `audio.play` and every `mfd.*` key or knob are counted for the avionics (B2) and light like their twins;
   the MFD's radio, BARO/CRS, HDG and ALT SEL knobs share the PFD's state keys. `ap.alt_sel_outer` steps by `afcs.alt_sel_outer_ft`.
 - `restore()` fills a key a saved state does not have with its row's default and maps `legacy` positions (ELT ARM → AUTO).

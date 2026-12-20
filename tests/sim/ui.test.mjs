@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs } from "../../site/v2/flight/ui.js";
+import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN, zoomList } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -17,6 +17,17 @@ const C = Object.fromEntries(ROWS.map((c) => [c.id, c]));
 const HS = Object.fromEntries(read("content/c172/cockpit.json").hotspots.map((h) => [h.id, h]));
 const FACTS = Object.fromEntries(read("content/facts/c172s.json").map((f) => [f.key, { value: f.value, unit: f.unit, status: f.status }]));
 const make = (variant = "2017-2022") => createSystems(P, { controls: CONTROLS, variant, seed: 1, start: "cold" });
+// the systems with the avionics (as the page runs them), powered up: BAT, ALT, both AVN buses, the boot, ENT on the MFD
+const AV = read("data/avionics.json"), WORLD = read("data/world.json");
+function poweredAv(variant = "2023+") {
+  const s = createSystems(P, { controls: CONTROLS, variant, seed: 1, start: "cold", avionics: AV, world: WORLD });
+  for (const id of ["master_bat", "master_alt", "avn_bus1", "avn_bus2"]) s.set(id, "ON");
+  for (let i = 0; i < 120 * 40; i++) s.step(1 / 120);
+  s.press("mfd_ent"); s.release("mfd_ent");
+  for (let i = 0; i < 12; i++) s.step(1 / 120);
+  return s;
+}
+const push = (s, id) => { s.press(id); s.release(id); s.step(1 / 120); };
 const parts = (id, sys) => stateOf(C[id], sys);
 const has = (ps, ar, latin) => ps.some((p) => p.ar === ar && (latin === undefined || p.latin === latin));
 
@@ -87,7 +98,8 @@ test("knobs: throttle and mixture in words and percent, trim signed", () => {
   assert.deepEqual(parts("trim", sys), [{ ar: "المقدمة لفوق", latin: "+20%" }]);
   sys.set("trim", -0.5);
   assert.deepEqual(parts("trim", sys), [{ ar: "المقدمة لتحت", latin: "-50%" }]);
-  assert.deepEqual(parts("com_vol", sys), [{ ar: "مضبوط على", latin: `${Math.round(C.com_vol.default * 100)}%` }]);
+  // a radio's volume knob is a radio's knob: cold, its display (the PFD) has no power (decision ق50)
+  assert.deepEqual(parts("com_vol", sys), [{ ar: "مضبوط على", latin: `${Math.round(C.com_vol.default * 100)}%` }, { ar: "لا كهرباء: لا يستجيب الآن", latin: "PFD" }]);
 });
 
 test("encoders show the value they drive, and say when they have no power", () => {
@@ -256,3 +268,190 @@ test("the rows added in step B1: words for their positions, MFD softkeys, power 
   sys.set("cb_avn2_mfd", "OUT");
   assert.ok(has(parts("cb_avn2_mfd", sys), "مسحوب: الدائرة مفصولة", "OUT"));
 });
+
+test("knob pushes: every knob with positions.push says what its push does, in Arabic with its Latin legend, and its live state", () => {
+  const s = poweredAv();
+  const knobs = ROWS.filter((c) => pushOf(c));
+  assert.ok(knobs.length >= 15, `${knobs.length} knobs with a push`);
+  for (const c of knobs) {
+    const p = pushInfo(c, s);
+    assert.ok(p && p.kind === pushOf(c) && /[\u0600-\u06FF]/.test(p.ar) && !/[\u0600-\u06FF]/.test(p.latin), `${c.id}: ${JSON.stringify(p)}`);
+    assert.ok(p.latin, `${c.id}: a Latin legend`);
+  }
+  assert.equal(pushInfo(C.throttle, s), null, "no push, no push button");
+  // PAN on the MFD joystick: off, on after a push, off after another
+  assert.equal(pushInfo(C.mfd_joystick, s).on, false);
+  push(s, "mfd_joystick");
+  assert.equal(pushInfo(C.mfd_joystick, s).on, true);
+  assert.ok(has(stateOf(C.mfd_joystick, s), "تحريك الخريطة مفعّل", "PAN"));
+  push(s, "mfd_joystick");
+  assert.equal(pushInfo(C.mfd_joystick, s).on, false);
+  // the PFD joystick moves the inset map: with the inset off its push says so
+  const pj = pushInfo(C.joystick, s);
+  assert.ok(pj.on === false && /INSET/.test(pj.hint), JSON.stringify(pj));
+  // squelch and ident name the boxed radio and follow it
+  const sq0 = pushInfo(C.com_vol, s);
+  assert.ok(sq0.on === false && /SQ COM1/.test(sq0.latin), JSON.stringify(sq0));
+  push(s, "com_vol");
+  assert.equal(pushInfo(C.com_vol, s).on, true, "squelch off after a push");
+  const id0 = pushInfo(C.nav_vol, s);
+  assert.ok(id0.on === false && /ID NAV1/.test(id0.latin), JSON.stringify(id0));
+  push(s, "nav_vol");
+  assert.equal(pushInfo(C.nav_vol, s).on, true);
+  // the tune box moves COM1 -> COM2 on the inner COM knob's push
+  assert.ok(/COM1/.test(pushInfo(C.com_inner, s).hint));
+  push(s, "com_inner");
+  assert.ok(/COM2/.test(pushInfo(C.com_inner, s).hint), pushInfo(C.com_inner, s).hint);
+  assert.ok(/SQ COM2/.test(pushInfo(C.com_vol, s).latin), "the squelch push now names COM2");
+  // HDG and CRS: sync, with what they sync to
+  for (const id of ["pfd_hdg", "hdg", "crs", "mfd_crs"]) { const p = pushInfo(C[id], s); assert.ok(p.kind === "sync" && p.latin === "SYNC" && p.hint, id); }
+});
+
+test("the map joystick: range in NM, PAN, and a pan move only while PAN is on", () => {
+  const s = poweredAv();
+  assert.ok(isStick(C.mfd_joystick) && isStick(C.joystick) && !isStick(C.fms_inner));
+  const m0 = stickMap(C.mfd_joystick, s);
+  assert.ok(m0 && Number.isFinite(m0.range_nm) && m0.pan === false && m0.on === true, JSON.stringify(m0));
+  assert.ok(has(stateOf(C.mfd_joystick, s), "مدى الخريطة", `${m0.range_nm} NM`));
+  s.turn("mfd_joystick", 1); s.step(1 / 120);
+  assert.ok(stickMap(C.mfd_joystick, s).range_nm > m0.range_nm, "turned: a bigger range");
+  s.turn("mfd_joystick", -1); s.step(1 / 120);
+  const p0 = JSON.stringify(stickMap(C.mfd_joystick, s).pointer);
+  s.move("mfd_joystick", [2, 0]); s.step(1 / 120);
+  assert.equal(JSON.stringify(stickMap(C.mfd_joystick, s).pointer), p0, "no PAN: the move does nothing");
+  push(s, "mfd_joystick");
+  const a = stickMap(C.mfd_joystick, s).pointer;
+  s.move("mfd_joystick", [2, 0]); s.step(1 / 120);
+  const b = stickMap(C.mfd_joystick, s).pointer;
+  assert.ok(a && b && JSON.stringify(a) !== JSON.stringify(b), `PAN: the pointer moves ${JSON.stringify(a)} -> ${JSON.stringify(b)}`);
+  // the PFD's joystick: its inset map is off by default
+  const pm = stickMap(C.joystick, s);
+  assert.ok(pm && pm.on === false && has(stateOf(C.joystick, s), "الخريطة الصغيرة مطفأة"), JSON.stringify(pm));
+});
+
+test("power per unit: a radio's knobs follow the radio their tune box is on, a mic key its COM, the transponder's softkeys the XPDR", () => {
+  setAvionics(AV);
+  const s = poweredAv();
+  const NO = "لا كهرباء: لا يستجيب الآن", TURN = "لا كهرباء على الراديو المختار: الدوران لا يستجيب الآن، والضغط ينقل المربع";
+  const off = (id) => stateOf(C[id], s).find((p) => p.ar === NO || p.ar === TURN) || null;
+  for (const id of ["com_outer", "com_inner", "com_vol", "com_ff", "nav_outer", "nav_inner", "nav_vol", "nav_ff", "ptt", "ptt_left", "hand_mic", "softkey_10"]) {
+    if (!C[id]) continue;
+    assert.equal(off(id), null, `${id} is powered`);
+  }
+  // COM2 pulled: COM1 (boxed) still answers; box COM2: the COM knobs say COM2 has no power, the inner one that its push still works
+  s.set("cb_avn2_comm2", "OUT"); s.step(1 / 60);
+  assert.equal(off("com_outer"), null, "the box is on COM1");
+  push(s, "com_inner");
+  assert.equal(s.out.radio.tune.com, "COM2");
+  assert.deepEqual(off("com_outer"), { ar: NO, latin: "COM2" });
+  assert.deepEqual(off("com_vol"), { ar: NO, latin: "COM2" }, "its volume and squelch too");
+  assert.deepEqual(off("mfd_com_outer"), { ar: NO, latin: "COM2" }, "the same knob on the MFD");
+  assert.deepEqual(off("com_inner"), { ar: TURN, latin: "COM2" });
+  assert.equal(needsPower(C.com_inner, s.out).turnOnly, true);
+  assert.equal(off("nav_outer"), null, "NAV1 is not COM2");
+  push(s, "com_inner"); s.set("cb_avn2_comm2", "IN"); s.step(1 / 60);
+  // NAV2 pulled with the box on NAV2
+  s.set("cb_avn2_nav2", "OUT"); s.step(1 / 60);
+  push(s, "nav_inner");
+  assert.equal(s.out.radio.tune.nav, "NAV2");
+  assert.deepEqual(off("nav_outer"), { ar: NO, latin: "NAV2" });
+  push(s, "nav_inner"); s.set("cb_avn2_nav2", "IN"); s.step(1 / 60);
+  assert.equal(off("nav_outer"), null);
+  // the mic keys follow the COM selected for transmit: COM1 pulled, MIC on COM1, then COM2
+  s.set("cb_ess_comm1", "OUT"); s.step(1 / 60);
+  assert.equal(s.out.radio.mic, "COM1");
+  for (const id of ["ptt", "ptt_left", "hand_mic"]) assert.deepEqual(off(id), { ar: NO, latin: "COM1" }, id);
+  s.set("aud_com2", "COM2"); s.step(1 / 60);
+  assert.equal(s.out.radio.mic, "COM2");
+  for (const id of ["ptt", "ptt_left", "hand_mic"]) assert.equal(off(id), null, `${id} on COM2`);
+  s.set("cb_ess_comm1", "IN"); s.step(1 / 60);
+  // the transponder's softkeys: XPDR pulled; the top-level softkeys that are not the transponder's still answer
+  s.set("cb_avn2_xpndr", "OUT"); s.step(1 / 60);
+  assert.equal(s.out.av.pfd.level, "top");
+  const top = [];
+  for (let n = 1; n <= 12; n++) { const a = softkeyAction(C[`softkey_${n}`], s.out); top.push(a); if (a && a.startsWith("xpdr:")) assert.deepEqual(off(`softkey_${n}`), { ar: NO, latin: "XPDR" }, `softkey ${n} ${a}`); else assert.equal(off(`softkey_${n}`), null, `softkey ${n} ${a}`); }
+  const xi = top.findIndex((a) => a === "goto:XPDR");
+  assert.ok(xi >= 0, top.join(","));
+  push(s, `softkey_${xi + 1}`);
+  assert.equal(s.out.av.pfd.level, "XPDR");
+  let xp = 0;
+  for (let n = 1; n <= 12; n++) { const a = softkeyAction(C[`softkey_${n}`], s.out); if (a && a.startsWith("xpdr:")) { xp++; assert.deepEqual(off(`softkey_${n}`), { ar: NO, latin: "XPDR" }, `XPDR level softkey ${n} ${a}`); } }
+  assert.ok(xp >= 5, `${xp} transponder keys at the XPDR level`);
+  s.set("cb_avn2_xpndr", "IN"); s.step(1 / 60);
+  for (let n = 1; n <= 12; n++) assert.equal(off(`softkey_${n}`), null, `softkey ${n} powered`);
+  // the PFD off: its bezel says PFD
+  s.set("cb_ess_pfd", "OUT"); s.set("cb_avn1_pfd", "OUT"); s.step(1 / 60);
+  assert.deepEqual(off("softkey_3"), { ar: NO, latin: "PFD" });
+  assert.deepEqual(off("com_outer"), { ar: NO, latin: "PFD" });
+  assert.equal(off("mfd_com_outer"), null, "the MFD's COM knobs still tune");
+  setAvionics(null);
+});
+
+test("power of the AFCS keys and CWS (decision ق55): the card says «لا كهرباء» exactly when a press does nothing for want of power (sim/afcs.js)", () => {
+  setAvionics(AV);
+  const NO = "لا كهرباء: لا يستجيب الآن";
+  const ids = ["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt", "afcs_vs", "afcs_flc", "afcs_nav", "afcs_apr", "afcs_bc", "afcs_vnv", "afcs_up", "afcs_dn", "ga", "cws"].filter((id) => C[id]);
+  assert.ok(ids.length >= 13, ids.join(","));
+  const apOf = (s) => { const a = s.out.av.ap; return JSON.stringify({ on: a.on, fd: a.fd, lat: a.lat, vert: a.vert }); };
+  const offOf = (s, id) => stateOf(C[id], s).find((p) => p.ar === NO) || null;
+  // the keys whose press always changes the AFCS when it has the power (the others need a FD, a nav source or a VNV plan)
+  const sure = new Set(["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt", "afcs_vs", "afcs_flc", "ga", "cws"]);
+  const base = poweredAv(), cold = base.serialize();
+  const fresh = (setup) => { const s = base; s.restore(cold); s.step(1 / 120); setup(s); for (let i = 0; i < 12; i++) s.step(1 / 120); return s; };
+  const cases = [
+    { name: "all powered", setup: () => {}, unit: () => "" },
+    { name: "AUTO PILOT breaker out, both displays on", setup: (s) => s.set("cb_avn2_autopilot", "OUT"), unit: (id) => (id === "afcs_ap" ? "AUTO PILOT" : "") },
+    { name: "both displays out (AP power on)", setup: (s) => { for (const b of ["cb_ess_pfd", "cb_avn1_pfd", "cb_avn2_mfd"]) s.set(b, "OUT"); }, unit: () => "PFD MFD" },
+    { name: "only the PFD on", setup: (s) => s.set("cb_avn2_mfd", "OUT"), unit: () => "" },
+    { name: "ADC/AHRS out", setup: (s) => { for (const b of ["cb_ess_adc_ahrs", "cb_avn1_adc_ahrs"]) s.set(b, "OUT"); }, unit: () => "AHRS" },
+  ];
+  for (const cs of cases) {
+    for (const id of ids) {
+      const s = fresh(cs.setup);
+      assert.equal(s.out.pwr.ap, cs.name.startsWith("AUTO PILOT") ? false : true, `${cs.name}: AP power`);
+      const want = cs.unit(id), off = offOf(s, id);
+      if (want) assert.deepEqual(off, { ar: NO, latin: want }, `${cs.name}: ${id} says no power (${want})`);
+      else assert.equal(off, null, `${cs.name}: ${id} says nothing about power`);
+      const before = apOf(s);
+      s.press(id); s.step(1 / 120); s.release(id); s.step(1 / 120);
+      const after = apOf(s);
+      if (want) assert.equal(after, before, `${cs.name}: ${id} without power does nothing`);
+      else if (sure.has(id)) assert.notEqual(after, before, `${cs.name}: ${id} with power acts (${before} -> ${after})`);
+    }
+  }
+  // the air data alone (a fake out: the two units share their breakers): the vertical modes need it, the lateral ones do not
+  const out = { av: {}, pwr: { pfd: true, mfd: true, ahrs: true, adc: false, ap: true } };
+  for (const id of ["afcs_alt", "afcs_vs", "afcs_flc", "afcs_vnv"]) assert.deepEqual(needsPower(C[id], out), { on: false, unit: "ADC" }, id);
+  for (const id of ["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_nav", "cws"]) assert.equal(needsPower(C[id], out).on, true, id);
+  // without the avionics: the systems' own rule (AP power alone)
+  assert.deepEqual(needsPower(C.afcs_fd, { pwr: { pfd: true, mfd: true, ap: false } }), { on: false, unit: "AUTO PILOT" });
+  assert.equal(needsPower(C.afcs_fd, { pwr: { pfd: false, mfd: false, ap: true } }).on, true);
+  setAvionics(null);
+});
+
+test("tiles (decision ق53): the keys and the two-way switches without a spring are tiles; their legend is the Latin one of the key", () => {
+  assert.equal(TILE_MIN, 4);
+  const T = ROWS.filter((c) => tileable(c)).map((c) => c.id);
+  for (const c of ROWS.filter((c) => c.art === "breaker")) assert.ok(T.includes(c.id), `${c.id}: a breaker is a tile`);
+  for (const id of ["aud_com1", "aud_com2_rx", "afcs_ap", "afcs_hdg_mode", "softkey_1", "mfd_softkey_12", "com_ff", "ptt", "cws"]) assert.ok(T.includes(id), `${id}: a key is a tile`);
+  // a spring position (START, TEST, the MET halves), more than two positions, a knob, a lever: their own section
+  for (const id of ["met_trim_a", "met_trim_b", "ignition", "stby_batt", "com_outer", "com_vol", "throttle", "yoke", "fuel_selector"]) assert.ok(!T.includes(id), `${id}: not a tile`);
+  const s = poweredAv("2023+");
+  assert.equal(tileLegend(C.cb_avn2_xpndr, s), C.cb_avn2_xpndr.label, "a breaker: its label");
+  assert.equal(tileLegend(C.aud_com2, s), "COM2", "a mic key: its radio");
+  const sk = tileLegend(C.softkey_11, s);
+  assert.equal(sk, softkeyLabel(11, s, "pfd"), "a softkey: its live label");
+  assert.ok(/^[\x20-\x7E⇄]+$/.test(tileLegend(C.afcs_ap, s)), `an AFCS key: a Latin legend (${tileLegend(C.afcs_ap, s)})`);
+});
+
+test("a sheet's zoom buttons (decision ق56): one function, or one button per frame with the ids it shows", () => {
+  const f = () => {}, g = () => {};
+  assert.deepEqual(zoomList({}), []);
+  assert.deepEqual(zoomList({ zoom: f }), [{ label: "كبّر المنطقة", ids: null, fn: f }]);
+  assert.deepEqual(zoomList({ zoom: f, zoomLabel: "x" })[0].label, "x");
+  const z = zoomList({ zoom: [{ label: "كبّر المنطقة", ids: ["a", "b"], fn: f }, { label: "كبّر مفاتيح مقود الطيار", ids: ["ptt_left"], fn: g }, { label: "no fn" }] });
+  assert.equal(z.length, 2, "an entry without a function is dropped");
+  assert.deepEqual(z.map((x) => x.ids), [["a", "b"], ["ptt_left"]]);
+  assert.equal(z[1].fn, g);
+});
+

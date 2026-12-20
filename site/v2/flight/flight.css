@@ -34,6 +34,12 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-panel .locked{margin:8px 0;padding-block:16px}
 .fl-small{margin:8px 0 0;color:var(--muted);font-size:13px}
 .fl-stage .fl-card{max-block-size:min(48%,60vh)}   /* the card leaves most of the panel in view (it scrolls) */
+/* the card docked over the mode panel (decision ق57): the same grid area as .fl-panel, above it, empty and click-through while no
+   card is open; the card fills the area and scrolls, so it never covers the scene and never changes the stage's size */
+.fl-dock{grid-area:panel;position:relative;z-index:2;min-block-size:0;pointer-events:none}
+.fl-dock .fl-ui{position:absolute;inset:0}
+.fl-dock .fl-card{position:absolute;inset:0;inline-size:auto;max-block-size:none;overflow:auto;overscroll-behavior:contain;border-radius:0;border-inline:0;border-block-end:0;box-shadow:none;pointer-events:auto}
+@media (orientation:landscape){.fl-dock .fl-card{border-inline-end:1px solid var(--line)}}
 /* the mode box (modes.js): classes, not style attributes, in the HTML it writes */
 .fl-modebox .fl-flush{margin-block-start:0}
 .fl-modebox .fl-qz-en{text-align:end}

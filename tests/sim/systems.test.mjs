@@ -765,6 +765,7 @@ test("restore refreshes the derived values at once, for the variant of the new s
 
 const CBS = CONTROLS.controls.filter((c) => c.group === "breakers");
 const L = (k) => P.v("sys.load_" + k);
+const U = (...units) => units.reduce((a, u) => a + P.v(`sys.load_unit_${u}_a`), 0);
 // running, every switch with a load on (so each breaker has something to cut)
 function allOn(o = {}) {
   const sys = make({ start: "running", ...o });
@@ -802,20 +803,26 @@ test("each bus load follows its named breaker: lights, fuel pump, pitot heat, fl
     ["cb.bus2_pitot_heat", (o) => o.pwr.pitotHeat, L("pitot_a")],
     ["cb.bus1_flaps", (o) => o.pwr.flapsMotor, 0],
     ["cb.bus1_cabin_lts_pwr", (o) => o.feed.outlet, L("outlet_a")],
-    ["cb.bus1_avn1", (o) => o.elec.avn1V > 0 && o.pwr.dme, L("avn1_a")],
-    ["cb.bus2_avn2", (o) => o.elec.avn2V > 0 && o.pwr.ap, L("avn2_a")],
-    ["cb.avn2_mfd", (o) => o.pwr.mfd, 0],
-    ["cb.avn2_audio", (o) => o.pwr.audio, 0],
-    ["cb.avn2_autopilot", (o) => o.pwr.ap, 0],
+    // the AVIONICS buses: their units' own currents (decision ق51); the GPS moves to AVN 2 (NAV2) when AVN 1 is lost
+    ["cb.bus1_avn1", (o) => o.elec.avn1V > 0 && o.pwr.dme, U("pfd", "pfd_fans", "adc", "ahrs", "nav1", "eng", "dme")],
+    ["cb.bus2_avn2", (o) => o.elec.avn2V > 0 && o.pwr.ap, U("mfd", "xpdr", "nav2", "com2", "audio", "ap", "trim")],
+    ["cb.avn2_mfd", (o) => o.pwr.mfd, U("mfd")],
+    ["cb.avn2_audio", (o) => o.pwr.audio, U("audio")],
+    ["cb.avn2_autopilot", (o) => o.pwr.ap, U("ap", "trim")],
+    ["cb.avn2_xpndr", (o) => o.pwr.xpdr, U("xpdr")],
+    ["cb.avn2_comm2", (o) => o.pwr.com2, U("com2")],
+    ["cb.avn1_adf_dme", (o) => o.pwr.dme, U("dme")],
   ];
   for (const [k, on, amps] of cases) {
     const sys = allOn();
     assert.equal(!!on(sys.out), true, `${k}: on before`);
-    const a0 = sys.out.elec.loadA;
+    const a0 = sys.out.elec.loadA, n0 = sys.out.elec.avn1A + sys.out.elec.avn2A;
     sys.set(k, "OUT");
     run(sys, 0.2);
     assert.equal(!!on(sys.out), false, `${k} OUT: its load is off`);
     if (amps) assert.ok(Math.abs(a0 - sys.out.elec.loadA - amps) < 1e-6, `${k}: ${a0} - ${sys.out.elec.loadA} = ${amps} A`);
+    const n1 = sys.out.elec.avn1A + sys.out.elec.avn2A;
+    assert.ok(Math.abs(n0 - n1 - (k.includes("avn") ? amps : 0)) < 1e-6, `${k}: the AVN buses' current ${n0} -> ${n1}`);
     sys.set(k, "IN");
     run(sys, 0.2);
     assert.equal(!!on(sys.out), true, `${k} IN: back on`);
@@ -1061,4 +1068,22 @@ test("cabin heat and air: the cabin warms with HT and the engine running, fresh 
   assert.ok(Math.abs(t.out.cabin.temp_c - s.out.cabin.temp_c) < 1e-9);
   const old = JSON.parse(JSON.stringify(s.serialize())); delete old.cabinC;
   t.restore(old); assert.ok(Number.isFinite(t.out.cabin.temp_c));
+});
+
+test("the AVIONICS buses' currents: the sum of the units each one feeds, a pulled breaker lowering it, the AP and COM2's transmitter on top", () => {
+  const sys = allOn();
+  const e = () => sys.out.elec;
+  const A1 = U("pfd", "pfd_fans", "adc", "ahrs", "nav1", "gps", "eng", "dme"), A2 = U("mfd", "xpdr", "nav2", "com2", "audio", "ap", "trim");
+  assert.ok(Math.abs(e().avn1A - A1) < 1e-9 && Math.abs(e().avn2A - A2) < 1e-9, `${e().avn1A} ${e().avn2A}`);
+  sys.set("cb.avn2_mfd", "OUT"); run(sys, 0.2);
+  assert.ok(Math.abs(e().avn2A - (A2 - U("mfd"))) < 1e-9, "MFD out: AVN 2 lighter");
+  sys.set("cb.avn2_mfd", "IN"); sys.set("cb.avn1_nav1_eng", "OUT"); run(sys, 0.2);
+  assert.ok(Math.abs(e().avn1A - (A1 - U("nav1", "gps", "eng"))) < 1e-9 && Math.abs(e().avn2A - (A2 + U("gps"))) < 1e-9, "the GPS on NAV2's breaker now");
+  sys.set("cb.avn1_nav1_eng", "IN"); sys.set("elec.avn1", "OFF"); run(sys, 0.2);
+  assert.equal(e().avn1A, 0, "AVN 1 switched off: no current");
+  assert.ok(Math.abs(e().avn2A - (A2 + U("gps"))) < 1e-9);
+  sys.set("elec.avn1", "ON"); run(sys, 0.2);
+  // the master switch off: no current anywhere
+  sys.set("elec.alt", "OFF"); sys.set("elec.bat", "OFF"); run(sys, 0.2);
+  assert.equal(e().avn1A + e().avn2A, 0);
 });

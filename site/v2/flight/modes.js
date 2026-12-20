@@ -17,7 +17,8 @@
 //             of main.js: the published calibration of the static source in use (alternate while air.alt_static is ON), 0 while
 //             the pitot is blocked (sys.fail("pitot_blocked"))
 // onTap(id): call it first for every tap on an element; true = the mode used the tap (a quiz answer: do not act on the element),
-//   false = act on it as usual. Outside an answered quiz it opens ui.card(id, sys): after acting, main.js calls ui.update(sys).
+//   false = act on it as usual. Outside an answered quiz it opens ui.card(id, sys) (not for the current checklist step's own element:
+//   the step's tick line is its feedback): after acting, main.js calls ui.update(sys).
 // onGroup(groupId, ids): call it for a group target; true = the mode opened its own chooser (the quiz), else open the sheet.
 // tick(dt): once a frame (sim view, VSI lag, checklist auto-tick, failure buttons). state().simView: in the sim and fail modes
 //   (paid) the values the displays should show instead of the flight state, while the systems keep running:
@@ -356,7 +357,9 @@ export function createModes(o = {}) {
   function onTap(id) {
     if (dead || !byId.has(id)) return false;
     if (modeName === "quiz" && PAID && QZ && QZ.i < QZ.ids.length) { quizAnswer(id); return true; }
-    if (modeName === "check" && PAID && CK && CK.ids.includes(id)) tickStep();
+    // the checklist's own element: the tick line in the mode panel is its feedback, and the card (docked over that panel, ق57) would
+    // hide it, so no card then (and an open one closes)
+    if (modeName === "check" && PAID && CK && CK.ids.includes(id)) { tickStep(); light("select", [id]); try { ui?.closeCard?.(); } catch {} return false; }
     light("select", [id]);
     try { ui?.card?.(id, sys); } catch {}
     return false;

@@ -37,14 +37,16 @@ test("the yoke view: derived from the eye's own elements (the wheels, the keys o
   }
 });
 
-test("every row of this variant is in the preset of its camera (the 173 rows of step B1: MFD bezel, breakers, wheel keys)", () => {
+test("every row of this variant is in the preset of its camera (the 173 rows of step B1: MFD bezel, breakers, wheel keys; the MFD view of B5)", () => {
   for (const variant of ["2023+", "2017-2022"]) {
     const L = createLayout(P, CONTROLS, { variant }), pr = L.presets();
     for (const c of CONTROLS.controls) {
       if (!L.inVariant(c) || !c.camera || c.camera === "eye") continue;
       assert.ok(pr[c.camera] && pr[c.camera].ids.includes(c.id), `${variant}: ${c.id} in ${c.camera}`);
     }
-    for (const id of ["mfd_menu", "mfd_softkey_12", "mfd_fms_inner", "alt_sel_outer", "afcs_bc", "aud_play", "aud_com1_rx", "aud_coplt"]) assert.ok(pr.panel.ids.includes(id), `${variant}: ${id} on the panel`);
+    // the MFD, its bezel, its softkeys and the HDG / ALT SEL / AFCS column have their own view since step B5 (decision ق54)
+    for (const id of ["mfd", "mfd_menu", "mfd_softkey_12", "mfd_fms_inner", "mfd_joystick", "alt_sel_outer", "afcs_bc", "hdg"]) assert.ok(pr.mfd.ids.includes(id), `${variant}: ${id} at the MFD`);
+    for (const id of ["aud_play", "aud_com1_rx", "aud_coplt", "display_backup"]) assert.ok(pr.panel.ids.includes(id), `${variant}: ${id} on the panel`);
     for (const id of ["pfd_hdg", "pfd_alt_sel", "pfd_alt_sel_outer"]) assert.ok(pr.pfd.ids.includes(id), `${variant}: ${id} at the PFD`);
     assert.equal(CONTROLS.controls.filter((c) => c.art === "breaker" && pr.switches.ids.includes(c.id)).length, 30, `${variant}: the 30 breakers`);
   }
@@ -118,6 +120,82 @@ test("fit presets frame all their elements at the viewport's aspect (no zoom pas
       const want = v.parts > 1 ? L.presets()[v.name].els.filter((e) => v.ids.includes(e.id)).flatMap((e) => e.pts) : pr[v.name].points;
       const out = want.map((p) => new THREE.Vector3(...p).project(cam)).filter((q) => Math.abs(q.x) > 1.0001 || Math.abs(q.y) > 1.0001 || q.z > 1);
       assert.equal(out.length, 0, `${w}x${h} ${v.name}: ${out.length} corners out of the view`);
+    }
+  }
+});
+
+test("a split view's parts are named by their place in the whole: left / middle / right, top / middle / bottom", async () => {
+  const { partWords } = await import("../../site/v2/flight/camera.js");
+  assert.equal(partWords([["x", 0]]), "اليسار");
+  assert.equal(partWords([["x", 1]]), "اليمين");
+  assert.equal(partWords([["y", 0]]), "الأعلى");
+  assert.equal(partWords([["x", 0], ["y", 1]]), "اليسار الأسفل");
+  assert.equal(partWords([["x", 1], ["x", 0]]), "الوسط", "the right half's left part of three columns");
+  assert.equal(partWords([["x", 1], ["x", 1]]), "اليمين");
+  // every split view at every size: its parts' words, numbered where two read the same, never just a number
+  for (const variant of ["2023+", "2017-2022"]) {
+    const L = createLayout(P, CONTROLS, { variant });
+    for (const [w, h] of [PORTRAIT, LANDSCAPE, DESKTOP, SMALL]) {
+      const vs = rigAt(L, w, h).views().filter((v) => v.parts > 1);
+      for (const v of vs) assert.ok(/[\u0600-\u06FF]/.test(partWords(v.path, v.axis, v.part)), `${variant} ${w}x${h} ${v.name}/${v.part}: ${partWords(v.path, v.axis, v.part)}`);
+    }
+  }
+});
+
+test("a second zoom frames its own elements (the parts cache of the focus view is per set of elements)", () => {
+  const L = createLayout(P, CONTROLS, { variant: "2023+" });
+  const [w, h] = SMALL, cam = new THREE.PerspectiveCamera(55, w / h, 0.01, 100), rig = createCameraRig(cam, L, { viewport: { w, h }, reducedMotion: true });
+  const inView = (ids) => ids.every((id) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(...L.frame(L.byId.get(id)).p).project(cam); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1; });
+  const A = ["afcs_ap", "afcs_hdg_mode", "aud_com1", "mfd_softkey_1"], B = ["met_trim_a", "met_trim_b", "ptt_left", "cws"];
+  rig.focus(A, { instant: true }); rig.update(0.016);
+  const pa = rig.pose().pos;
+  assert.ok(inView(A), "the first zoom frames its elements");
+  rig.focus(B, { instant: true }); rig.update(0.016);
+  assert.notDeepEqual(rig.pose().pos, pa, "the second zoom moves the camera");
+  assert.ok(inView(B), "and frames the wheel keys");
+  assert.deepEqual(rig.focusIds, B);
+  rig.setPreset("eye", { instant: true });
+  assert.equal(rig.focusIds, null, "no focus ids once a view of the bar is chosen");
+});
+
+test("a zoom never mixes a wheel with the panel behind it (decision ق56): one zoom per wheel's keys, the panel's with the wheels hidden", async () => {
+  const { zoomSets } = await import("../../site/v2/flight/camera.js");
+  for (const variant of ["2023+", "2017-2022"]) {
+    const L = createLayout(P, CONTROLS, { variant });
+    const keysOn = (k) => CONTROLS.controls.filter((c) => L.inVariant(c) && L.mountOf(c) && L.mountOf(c).yoke === k).map((c) => c.id);
+    assert.ok(keysOn(0).length >= 4 && keysOn(1).length >= 2, `${variant}: the wheel keys ${keysOn(0)} / ${keysOn(1)}`);
+    // the cluster a tap on the wheel gave at 360x800 in the review: the wheel, panel elements behind it and the keys
+    const panel = ["hour_meter", "cb_avn1_pfd", "outlet_12v", "cb_ess_stby_batt", "aux_jack", "avn_bus2", "avn_bus1"].filter((id) => L.byId.get(id) && L.inVariant(L.byId.get(id)));
+    const z = zoomSets(["yoke", ...panel, "ptt"], L);
+    assert.deepEqual(z.map((x) => x.wheel), [null, 0, 1], `${variant}: the panel, then each wheel`);
+    assert.deepEqual(z[0].ids, panel, `${variant}: the panel's zoom holds the panel elements only`);
+    assert.deepEqual(z[1].frame.slice().sort(), keysOn(0).slice().sort(), `${variant}: a wheel brings all its keys`);
+    assert.deepEqual(z[2].frame.slice().sort(), keysOn(1).slice().sort());
+    assert.ok(z.every((x) => !x.frame.includes("yoke")), "the whole wheel is never framed (its keys would be small)");
+    assert.ok(z[1].ids.includes("yoke") && z[2].ids.includes("yoke") && !z[0].ids.includes("yoke"), "the wheel keeps its button at its keys' zooms");
+    assert.deepEqual(zoomSets(["met_trim_a", "met_trim_b"], L), [{ ids: ["met_trim_a", "met_trim_b"], frame: ["met_trim_a", "met_trim_b"], wheel: 0 }], "keys alone: their wheel only");
+    assert.deepEqual(zoomSets(["afcs_ap", "aud_com1"], L), [{ ids: ["afcs_ap", "aud_com1"], frame: ["afcs_ap", "aud_com1"], wheel: null }], "panel elements alone: one zoom");
+    // each zoom at the phone sizes: the wheels hidden for the panel, shown for the keys; the camera in front of the wheel, every key
+    // in view and its centre at least 44 px from the others
+    for (const [w, h] of [SMALL, PORTRAIT, LANDSCAPE, DESKTOP]) {
+      let hidden = null;
+      const cam = new THREE.PerspectiveCamera(55, w / h, 0.01, 100);
+      const rig = createCameraRig(cam, L, { viewport: { w, h }, reducedMotion: true, cockpit: { setYokesHidden: (on) => { hidden = on; }, highlights: () => ({}) } });
+      rig.focus(z[0].ids, { instant: true }); rig.update(0);
+      assert.equal(hidden, true, `${variant} ${w}x${h}: the panel's zoom hides the wheels`);
+      for (const k of [1, 2]) {
+        rig.focus(z[k].ids, { instant: true, frame: z[k].frame }); rig.update(0); cam.updateMatrixWorld(true);
+        assert.equal(hidden, false, `${variant} ${w}x${h}: a wheel's zoom shows it`);
+        assert.deepEqual(rig.focusIds, z[k].ids, "the buttons: the keys and the wheel");
+        const hub = L.yoke(z[k].wheel).hub;
+        assert.ok(cam.position.z > hub[2] + 0.05, `${variant} ${w}x${h} wheel ${z[k].wheel}: the camera is in front of the wheel (${cam.position.z.toFixed(3)} vs ${hub[2].toFixed(3)})`);
+        const px = z[k].frame.map((id) => { const v = new THREE.Vector3(...L.frame(L.byId.get(id)).p).project(cam); return { id, x: (v.x + 1) / 2 * w, y: (1 - v.y) / 2 * h, ok: Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1 }; });
+        for (const p of px) assert.ok(p.ok, `${variant} ${w}x${h}: ${p.id} in view`);
+        for (let i = 0; i < px.length; i++) for (let j = i + 1; j < px.length; j++) {
+          const d = Math.hypot(px[i].x - px[j].x, px[i].y - px[j].y);
+          assert.ok(d >= 44, `${variant} ${w}x${h}: ${px[i].id} and ${px[j].id} ${d.toFixed(1)} px apart`);
+        }
+      }
     }
   }
 });

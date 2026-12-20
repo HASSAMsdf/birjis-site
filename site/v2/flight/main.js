@@ -20,18 +20,16 @@ import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
 import { createDisplays } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
-import { createCameraRig } from "./camera.js";
-import { createHits } from "./hits.js";
+import { createCameraRig, partWords, zoomSets } from "./camera.js";
+import { createHits, nearestFirst, NEAR_CAP } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
 import { createUI, sheetKind, springs, esc } from "./ui.js";
 import { createModes, indicatedAirspeed, isaTempC, isaSigma } from "./modes.js";
 
 const P = makeParams(VALUES);
-const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c]));
+const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
 const PRESETS = Object.entries(CONTROLS.cameras || {});   // [name, Arabic label] in the data's order
-const GROUP_AR = CONTROLS.groups || {};                   // designated group -> its Arabic name
 // UI words for the views the rig adds itself: a derived preset with no label in the data, and the halves of a split preset
 const VIEW_AR = { yoke: "المقودان" };
-const PART_AR = { x: ["اليسار", "اليمين"], y: ["الأعلى", "الأسفل"] };
 const VAR_KEY = "birjis-ck-var", VARIANTS = ["2023+", "2017-2022"];   // the flat cockpit's key and default (embed.js)
 const STEP = 1 / 120, MAX_STEPS = 8, MAX_FRAME = 0.25;
 const LONG_MS = 500;      // UI: a press this long on a spring position's element holds it (START, TEST, RESET)
@@ -40,7 +38,6 @@ const LOOK_PX = 10;       // UI: a press that moves this far on empty space is a
 const SKY = "#9cc3e6";    // UI: the sky seen through the windshield
 // keys that act while held down (transmit on either wheel's PTT or the hand mic; A/P TRIM DISC held = trim interrupt; CWS held = steer by hand)
 const HELD_KEYS = new Set(["ptt", "ptt_left", "hand_mic", "ap_disc", "cws"]);
-const NEAR_SHEET_MAX = 24;   // UI: an ad hoc group target (hits.js "near") with more elements than this opens a chooser, not every control
 const APT = (WORLD.airports || [])[0] || null;
 const PARK = (APT && APT.parking && APT.parking[0]) || { pos: [0, 0], hdg: 360 };
 const ISA_INHG = 29.92126, RHO0 = 1.225;   // standard sea-level pressure and density (physical constants)
@@ -166,7 +163,7 @@ function openCockpit({ push = true } = {}) {
 <label class="fl-var"><span>اللوحة</span> <select data-var aria-label="نسخة اللوحة">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${v}</option>`).join("")}</select></label></div>
 <div class="fl-presets" role="group" aria-label="زاوية النظر"></div>
 <div class="fl-stage" dir="ltr"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div></div>
-<div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div>`;
+<div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div><div class="fl-dock"></div>`;
   document.body.append(app);
   document.documentElement.classList.add("fl-lock");
   startMsg = "";
@@ -226,6 +223,7 @@ function openCockpit({ push = true } = {}) {
   }
   const quizOn = () => PAID && S.modes && S.modes.name === "quiz";
   const nonSpring = (c) => c.positions.filter((p) => !springs(c).includes(p));
+  const groupIds = (c) => (c.group ? ROWS.filter((x) => x.group === c.group && cockpit.layout.inVariant(x)).map((x) => x.id) : []);
   const dirs = new Map();   // rotary: the direction of the next step (it turns back at either end)
   function stepPosition(c) {
     const ps = nonSpring(c), cur = sys.sw[c.state_key];
@@ -243,13 +241,15 @@ function openCockpit({ push = true } = {}) {
   // the wheels' sheet also holds the keys mounted on them (A/P TRIM DISC, PTT, ...): data-driven, from where the keys sit (layout.js)
   const mounted = () => ROWS.filter((c) => { try { return cockpit.layout.inVariant(c) && !!cockpit.layout.mountOf(c); } catch { return false; } }).map((c) => c.id);
   const withMounted = (ids) => (ids.some((id) => byId.get(id) && byId.get(id).art === "yoke") ? [...new Set([...ids, ...mounted()])] : ids);
-  function openSheet(ids, opener) {
+  function openSheet(ids, opener, extra = {}) {
     ids = withMounted(ids);
     try { cockpit.setHighlight(ids, "select"); } catch {}
     S.sheetSel = true;
     S.ui.sheet(ids, {
+      ...extra,
       sys,
       set: (id, v) => input("set", id, v), press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
+      move: (id, d) => input("move", id, d),
       returnFocus: opener || null,
       onClose: () => { S.sheetSel = false; try { cockpit.setHighlight(S.selected ? [S.selected] : [], "select"); } catch {} S.dirty = true; },
     });
@@ -270,49 +270,48 @@ function openCockpit({ push = true } = {}) {
     S.dirty = true;
     if (used) return;
     const kind = sheetKind(c);
-    if (kind === "positions") stepPosition(c);
+    // an element whose only resting position is one (a MET half: NOSE DN / NOSE UP spring back to OFF) has no tap step: its group's
+    // sheet opens, where the halves are held together (decision ق52)
+    if (kind === "positions" && nonSpring(c).length < 2) { const g = groupIds(c).length ? groupIds(c) : [id]; openSheet(g, ev && ev.currentTarget, { zoom: zoomsOf(g) }); }
+    else if (kind === "positions") stepPosition(c);
     else if (kind === "press") { input("press", id); input("release", id); }
-    else if (kind !== "display") openSheet([id], ev && ev.currentTarget);
+    else if (kind !== "display") openSheet([id], ev && ev.currentTarget, c.art === "yoke" ? { zoom: zoomsOf([id]) } : {});   // the wheel's sheet holds its keys: their zooms
+  }
+  // the zoom of a group's sheet (decision ق53): the camera frames those elements, so that each gets a button of its own there. One
+  // zoom per frame that can show them (zoomSets, ق56): the panel elements with the wheels hidden, and each wheel's keys on their wheel
+  const zoomTo = (list, frame) => () => { if (C !== S) return; try { rig.focus(list, frame ? { frame } : {}); } catch {} S.relayoutHits(); S.dirty = true; };
+  const ZOOM_AR = "كبّر المنطقة";
+  function zoomsOf(list) {
+    let sets = [];
+    try { sets = zoomSets(withMounted(list), cockpit.layout); } catch {}
+    return sets.map((z) => {
+      const gs = [...new Set(z.frame.map((id) => byId.get(id) && byId.get(id).group))];
+      const name = z.wheel != null && gs.length === 1 && GROUP_NAMES[gs[0]] ? GROUP_NAMES[gs[0]] : z.wheel != null ? "مفاتيح المقود" : "";
+      return { label: name ? `كبّر ${name}` : ZOOM_AR, ids: z.ids.slice(), fn: zoomTo(z.ids, z.frame) };
+    });
   }
   function onGroup(groupId, ids, ev) {
     let used = false;
     try { used = S.modes.onGroup(groupId, ids); } catch {}
     if (used) return;
     S.ui.feedback();
-    if (groupId === "near" && ids.length > NEAR_SHEET_MAX) {   // too many for one sheet of controls: choose first (a designated group
-      const opener = ev && ev.currentTarget;                      // it holds is one choice), then the chosen one's controls
-      const d = new Map();
+    if (groupId === "near") {   // an ad hoc cluster (hits.js): its controls straight away, nearest the finger first, at most NEAR_CAP of
+      const opener = ev && ev.currentTarget;   // them (each element is first when tapped at its centre: two taps), and a zoom to them
+      let at = null, rects = [];
       if (ev && ev.detail > 0) try {   // a tap or a click (not a key): what is nearest the finger comes first
-        const L = hitLayer.getBoundingClientRect(), px = ev.clientX - L.left, py = ev.clientY - L.top;
-        for (const r of S.rects()) if (r.visible && ids.includes(r.id)) d.set(r.id, Math.min(d.get(r.id) ?? Infinity, Math.hypot(r.x + r.w / 2 - px, r.y + r.h / 2 - py)));
+        const L = hitLayer.getBoundingClientRect();
+        at = { x: ev.clientX - L.left, y: ev.clientY - L.top }; rects = S.rects();
       } catch {}
-      const members = new Map(), choices = [];
-      for (const id of ids) {
-        const g = byId.get(id) && byId.get(id).group;
-        if (g && GROUP_AR[g] && ids.filter((x) => byId.get(x) && byId.get(x).group === g).length > 1) {
-          if (!members.has(g)) { members.set(g, []); choices.push({ key: "group:" + g, name_ar: GROUP_AR[g], ids: members.get(g) }); }
-          members.get(g).push(id);
-        } else if (byId.get(id)) choices.push({ key: id, name_ar: byId.get(id).name_ar, name_en: byId.get(id).name_en, ids: [id] });
-      }
-      const dist = (ch) => Math.min(...ch.ids.map((id) => d.get(id) ?? Infinity));
-      choices.sort((a, b) => dist(a) - dist(b));
-      try { cockpit.setHighlight(ids, "select"); } catch {}
-      S.sheetSel = true;
-      S.ui.sheet(ids, { sys, title: "اختر العنصر", returnFocus: opener || null, choices,
-        onClose: () => { S.sheetSel = false; try { cockpit.setHighlight(S.selected ? [S.selected] : [], "select"); } catch {} S.dirty = true; },
-        pick: (key) => {
-          if (C !== S) return;
-          const ch = choices.find((x) => x.key === key);
-          if (!ch) return;
-          if (ch.ids.length > 1) { openSheet(ch.ids, opener); S.dirty = true; return; }
-          const id = ch.ids[0];
-          S.selected = id; try { S.modes.onTap(id); } catch {}
-          const c = byId.get(id); if (c && sheetKind(c) !== "display") openSheet([id], opener);
-          S.dirty = true;
-        } });
+      const { shown, more } = nearestFirst(ids, rects, at, NEAR_CAP);
+      // the zoom frames the WHOLE cluster (not only the listed ones): after it every element of it has a button there (ق56)
+      openSheet(shown, opener, {
+        title: "العناصر تحت إصبعك",
+        note: more > 0 ? `الأقرب ${shown.length} من ${ids.length}: للبقية اضغط قربها، أو كبّر المنطقة فتظهر أزرار كل العناصر.` : "",
+        zoom: zoomsOf(ids),
+      });
       return;
     }
-    openSheet(ids, ev && ev.currentTarget);
+    openSheet(ids, ev && ev.currentTarget, { zoom: zoomsOf(ids) });   // a designated group's members share a button because they crowd
   }
   function endHold() {
     clearTimeout(S.longT); S.longT = 0;
@@ -324,9 +323,13 @@ function openCockpit({ push = true } = {}) {
     const c = byId.get(id);
     if (!c || quizOn()) return;
     if (HELD_KEYS.has(id)) { S.holding = id; S.swallow = id; input("press", id); S.ui.feedback(); return; }
+    // a long press holds: a spring position (START, TEST, RESET) of an element that also rests elsewhere, or any momentary key (the
+    // COM transfer key held for 121.5, CLR held, UP/DN repeating): the key goes down at LONG_MS and up when the finger lifts
     const spr = Array.isArray(c.positions) ? springs(c) : [];
-    if (spr.length) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("set", id, spr[0]); S.ui.feedback(); }, LONG_MS);
+    if (spr.length && nonSpring(c).length >= 2) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("set", id, spr[0]); S.ui.feedback(); }, LONG_MS);
+    else if (sheetKind(c) === "press" && c.value === undefined) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("press", id); S.ui.feedback(); }, LONG_MS);
   }
+  function onSlide() { clearTimeout(S.longT); S.longT = 0; }   // the press became a drag (a head look): no long press
   function onUp() { clearTimeout(S.longT); S.longT = 0; if (S.holding) { const id = S.holding; S.holding = null; input("release", id); } }
   function onHover(id) {
     S.hover = id;
@@ -342,11 +345,12 @@ function openCockpit({ push = true } = {}) {
     S.knobAcc.set(id, a);
   }
 
-  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, sys,
+  // the card over the mode panel, never over the scene (decision ق57): the next element is one tap away whatever card is open
+  S.ui = createUI({ root: app.querySelector(".fl-uiroot"), cardRoot: app.querySelector(".fl-dock"), controls: CONTROLS, hotspots: CK, facts: FACTS, values: P, avionics: AVIONICS, sys,
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) try { cockpit.setHighlight(S.hover ? [S.hover] : [], "select"); } catch {} S.dirty = true; } });
   S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes, facts: FACTS, store, variant, P });
-  S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onDrag });
+  S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onDrag, onSlide });
 
   // ---- head look: a drag on empty space (or one that leaves a hit button)
   const on = (el, type, fn, o) => { el.addEventListener(type, fn, o); S.off.push(() => el.removeEventListener(type, fn, o)); };
@@ -374,9 +378,22 @@ function openCockpit({ push = true } = {}) {
   on(app.querySelector("[data-var]"), "change", (e) => setVariant(e.target.value));
   const preBox = app.querySelector(".fl-presets");
   let preBtns = [], preSig = "";
-  const labelOfView = (v) => {
-    const base = (CONTROLS.cameras && CONTROLS.cameras[v.name]) || VIEW_AR[v.name] || v.name;
-    return v.parts > 1 ? `${base}: ${(PART_AR[v.axis] || [])[v.part] || v.part + 1}` : base;
+  const baseOfView = (v) => (CONTROLS.cameras && CONTROLS.cameras[v.name]) || VIEW_AR[v.name] || v.name;
+  // a part of a split view is named by where it lies in the whole (partWords: its cuts' path), and numbered left to right / top to
+  // bottom where two parts would read the same (decision ق54)
+  const labelsOfViews = (vs) => {
+    const out = new Map();
+    const byName = new Map();
+    for (const v of vs) { if (!byName.has(v.name)) byName.set(v.name, []); byName.get(v.name).push(v); }
+    for (const [, list] of byName) {
+      if (list.length < 2 || list.every((v) => !(v.parts > 1))) { for (const v of list) out.set(v, baseOfView(v)); continue; }
+      const words = list.map((v) => partWords(v.path, v.axis, v.part));
+      const seen = new Map();
+      for (const w of words) seen.set(w, (seen.get(w) || 0) + 1);
+      const n = new Map();
+      list.forEach((v, i) => { const w = words[i]; const k = (n.get(w) || 0) + 1; n.set(w, k); out.set(v, `${baseOfView(v)}: ${seen.get(w) > 1 ? `${w} ${k}` : w}`); });
+    }
+    return out;
   };
   function orderedViews() {
     const all = rig.views(), out = [], take = (f) => { for (const v of all) if (!out.includes(v) && f(v)) out.push(v); };
@@ -389,7 +406,8 @@ function openCockpit({ push = true } = {}) {
     if (sig === preSig) return;
     preSig = sig;
     const had = preBox.contains(document.activeElement) ? document.activeElement.dataset : null;
-    preBox.innerHTML = vs.map((v) => `<button type="button" class="fl-pre" data-preset="${esc(v.name)}" data-part="${v.part}" aria-pressed="false">${esc(labelOfView(v))}</button>`).join("");
+    const labs = labelsOfViews(vs);
+    preBox.innerHTML = vs.map((v) => `<button type="button" class="fl-pre" data-preset="${esc(v.name)}" data-part="${v.part}" aria-pressed="false">${esc(labs.get(v))}</button>`).join("");
     preBtns = [...preBox.querySelectorAll("[data-preset]")];
     if (had) (preBtns.find((b) => b.dataset.preset === had.preset && b.dataset.part === had.part) || preBtns.find((b) => b.dataset.preset === had.preset))?.focus({ preventScroll: true });
   }
@@ -497,7 +515,10 @@ function openCockpit({ push = true } = {}) {
   }
   function relayoutHits() {
     S.relayout = false;
-    S.hits.layout(cockpit.screenRects(camera, w, h));
+    // a zoom (rig.focus) lays out the buttons of the elements it frames only, so that each gets its own (decision ق53): a key on the
+    // wheel never shares one with a breaker seen behind it
+    const r = cockpit.screenRects(camera, w, h), f = rig.focusIds;
+    S.hits.layout(f ? r.filter((x) => f.includes(x.id)) : r);
   }
   function render() { renderer.render(scene, camera); S.frames++; S.dirty = false; }
   function frame(now) {

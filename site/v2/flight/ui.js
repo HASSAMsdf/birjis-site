@@ -2,7 +2,7 @@
 // Arabic RTL HTML over the scene: nothing here draws into a canvas or the 3D scene. Every text is escaped; Latin words, numbers and
 // units sit inside <bdi dir="ltr">.
 //
-// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?() }) ->
+// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?(), cardRoot? }) ->
 //   { card(id, sys), closeCard(), sheet(ids, handlers), closeSheet(), update(sys), toast(text, ms?), feedback(), setMuted(bool),
 //     cardId, sheetIds, el, destroy() }
 //   controls  data/cockpit-controls.json (whole object: its "groups" name a sheet of several elements) or its controls array
@@ -12,12 +12,20 @@
 //   values    P of sim/params.js (or the parsed data/c172s-training-values.json): {{v:id}} / {{v:id[i]}} in a control's fn_ar
 //             and note_ar shows «value unit» (see factTxt)
 //   onControl when given, the card of an operable element has a «تحكّم به بأزرار كبيرة» button that calls onControl(id)
+//   cardRoot  when given, the card is put there (in a host of its own) instead of over the scene in root (the page docks it over
+//             its mode panel, decision ق57)
 // card(id, sys): name_ar, name_en (dir ltr), the live state in words, what it does (the control's fn_ar when present, else the
 //   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
 //   open card and every live value of the open sheet (cheap: call it when sys changed or once a frame).
 // sheet(ids, handlers): a bottom sheet with the right big control per element (see sheetKind). handlers = { sys, set(id, v),
-//   press(id), release(id), turn(id, n), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to handlers.set/press/
-//   release/turn when given, else straight to handlers.sys (sys.set/press/release/turn): a plain input, never a decoration.
+//   press(id), release(id), turn(id, n), move(id, [dx, dy]), title?, returnFocus?, onClose?(), pick?(id) }: each input goes to
+//   handlers.set/press/release/turn/move when given, else straight to handlers.sys (sys.set/press/release/turn/move): a plain
+//   input, never a decoration. A sheet of TILE_MIN elements or more shows its keys and two-way switches as tiles (.fl-tile, one
+//   big button per element, breakers by bus); with handlers.zoom a «كبّر المنطقة» button in its head closes it and calls zoom()
+//   (handlers.zoom = [{ label, ids, fn }]: one button each, in a row under the title when there are several; zoomList),
+//   and handlers.note is a line under the title. A knob with positions.push has a push button saying what the push does (pushInfo: SYNC, CRSR,
+//   PAN, ID, SQ, the tune box, MENU), held while pressed and pressed-looking while what it switches is on; a map joystick
+//   (positions.stick) has its range − / +, its PAN push and a 2-D pad that moves the map pointer (sys.move) while PAN is on.
 //   With pick(id) the sheet is a chooser (the quiz's group target): one big button per element, that calls pick(id) and closes.
 //   With pick and choices = [{ key, name_ar, name_en? }] its buttons are those choices instead (a whole group as one choice), and
 //   pick gets the chosen key.
@@ -29,6 +37,8 @@
 //   navigator.vibrate?.(10).
 // The pure helpers (esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, ...) need no DOM, so
 // tests/sim/ui.test.mjs runs them in Node.
+
+import { LABELS } from "./layout.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -120,7 +130,66 @@ export function sheetKind(c) {
 }
 // the positions that spring back when let go (momentary_to: START -> BOTH, TEST -> OFF, RESET -> ARM)
 export const springs = (c) => Object.keys((c && c.momentary_to) || {});
+// a sheet of TILE_MIN elements or more shows its keys and two-way switches as tiles (one big button per element, in a grid: a
+// breaker, an audio or AFCS key, a softkey), so a dense cluster's sheet stays short (decision ق53); the rest keep their sections
+export const TILE_MIN = 4;
+export const tileable = (c) => { const k = sheetKind(c); return k === "press" || (k === "positions" && Array.isArray(c.positions) && c.positions.length === 2 && !springs(c).length); };
+// the Latin legend of a tile: a softkey's live label, a mic key's radio, a breaker's label, the legend painted on the key
+export function tileLegend(c, sys) {
+  const n = softkeyNumber(c);
+  if (n) { const scr = softkeyScreen(c); return softkeyLabel(n, sys, scr) || (scr === "mfd" ? `MFD ${n}` : String(n)); }
+  if (c.value !== undefined) return String(c.value);
+  return c.label || (LABELS[c.id] && LABELS[c.id][0]) || c.name_en || "";
+}
 export const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
+// a map joystick (RANGE knob of either bezel): an encoder (turn = map range) with a push (PAN on/off) and a pan move (sys.move)
+export const isStick = (c) => !!(c && c.positions && !Array.isArray(c.positions) && c.positions.stick);
+// What a knob's push does (positions.push of the data: sync, cursor, pan, ident, squelch, tune_box, menu), in words, with its
+// Latin legend and its live state: { kind, ar, latin, on, hint } (on: true/false for a push that switches something on and off,
+// null for one that acts once; latin: what it switches between, or the legend of that function on the real knob).
+const PUSH_AR = {
+  sync: ["مزامنة", "SYNC"], cursor: ["إظهار المؤشر أو إخفاؤه", "CRSR"], pan: ["تحريك الخريطة", "PAN"], ident: ["سماع رمز المحطة", "ID"],
+  squelch: ["فتح كاتم الضجيج", "SQ"], tune_box: ["نقل مربع الضبط", ""], menu: ["القائمة", "MENU"],
+};
+const PUSH_SYNC_AR = { "ap.hdg_bug": "مؤشر الاتجاه إلى اتجاه الطائرة الآن", "nav.crs": "المسار نحو المحطة أو النقطة الآن" };
+export function pushInfo(c, sys) {
+  const p = pushOf(c);
+  if (!p) return null;
+  const o = (sys && sys.out) || {}, av = o.av || {}, R = o.radio || {}, k = (c && c.state_key) || "";
+  const screen = c.unit === "mfd" ? "mfd" : "pfd";
+  const [ar, legend] = PUSH_AR[p] || ["اضغطه", String(p).toUpperCase()];
+  let latin = legend, on = null, hint = "";
+  const boxed = (kind) => { const n = R.tune && R.tune[kind]; return n ? R[String(n).toLowerCase()] || null : null; };
+  switch (p) {
+    case "sync": if (PUSH_SYNC_AR[k]) hint = PUSH_SYNC_AR[k]; break;
+    case "pan": {
+      const m = screen === "mfd" ? av.mfd && av.mfd.map : av.pfd && av.pfd.inset;
+      if (m) on = !!m.pan;
+      if (screen === "pfd" && m && !m.on) hint = "الخريطة الصغيرة مطفأة: شغّلها من مفتاح INSET أولاً";
+      break;
+    }
+    case "cursor": { const u = av[screen]; if (u) on = !!u.cursor; break; }
+    case "squelch": { const r = boxed("com"); if (r) { on = !!r.sq; latin = `${legend} ${R.tune.com}`; } break; }
+    case "ident": { const r = boxed("nav"); if (r) { on = !!r.id; latin = `${legend} ${R.tune.nav}`; } break; }
+    case "tune_box": {
+      const kind = k.includes("com") ? "com" : "nav", t = R.tune && R.tune[kind];
+      latin = kind === "com" ? "COM1 ⇄ COM2" : "NAV1 ⇄ NAV2";
+      if (t) hint = `المربع الآن على ${t}`;
+      break;
+    }
+    case "menu": { const g = o.nav && o.nav.gi275; if (g) on = !!g.menu; break; }
+    default: break;
+  }
+  return { kind: p, ar, latin, on, hint };
+}
+// the map a joystick moves: its range (NM), whether it is panning, and whether it is shown at all (the PFD's inset map)
+export function stickMap(c, sys) {
+  const av = sys && sys.out && sys.out.av;
+  if (!isStick(c) || !av) return null;
+  const m = c.unit === "mfd" ? av.mfd && av.mfd.map : av.pfd && av.pfd.inset;
+  if (!m) return null;
+  return { range_nm: m.range_nm, pan: !!m.pan, on: c.unit === "mfd" ? true : !!m.on, pointer: m.pointer || null };
+}
 export function softkeyNumber(c) { const m = /^(?:mfd_)?softkey_(\d+)$/.exec((c && c.id) || ""); return m ? Number(m[1]) : 0; }
 // the display a softkey sits under: "mfd" for mfd_softkey_N, else "pfd"
 export const softkeyScreen = (c) => (/^mfd_softkey_/.test((c && c.id) || "") ? "mfd" : "pfd");
@@ -179,18 +248,75 @@ function driven(key, out) {
     default: return [];
   }
 }
-// the power a key or knob needs to act (the rules of sim/systems.js), or null when it needs none. A knob or key on a display
-// bezel (unit pfd or mfd) needs that display unit (decision ق37; the AFCS keys keep their rule: AP power and either display)
-function needsPower(c, pw) {
-  const k = c.state_key || "";
-  const bezel = (c.unit === "pfd" || c.unit === "mfd") && !k.startsWith("ap.key_") ? pw[c.unit] !== false : true;
-  if (/^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|ptt|ptt_hand|ptt_left)$/.test(k)) return bezel && !!pw.radios;
-  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k === "ap.alt_sel_outer") return bezel && !!(pw.pfd || pw.mfd);
-  if (k.startsWith("pfd.") || k.startsWith("fms.")) return bezel && !!pw.pfd;
-  if (k.startsWith("mfd.")) return bezel && !!pw.mfd;
-  if (k === "nav.gi275_baro") return pw.gi275;
-  if (k.startsWith("ap.key_") || k === "ap.cws") return pw.ap;
-  if (k.startsWith("audio.")) return pw.audio;
+// data/avionics.json, for the action under a softkey (createUI opts.avionics; a test sets it with setAvionics)
+let AVX = null;
+export function setAvionics(d) { AVX = d && d.softkeys ? d : null; }
+// the action of the softkey c at the level its display shows now (data/avionics.json softkeys[display][level][n-1]); the MFD's keys
+// run the PFD's levels in reversion (sim/avionics.js logical())
+export function softkeyAction(c, out) {
+  const n = softkeyNumber(c);
+  if (!n || !AVX || !out || !out.av) return null;
+  const scr = softkeyScreen(c), lv = out.av[scr] && out.av[scr].level;
+  const d = scr === "mfd" && out.disp && out.disp.reversion ? "pfd" : scr;
+  const row = lv ? (AVX.softkeys[d] || {})[lv] : null, e = Array.isArray(row) ? row[n - 1] : null;
+  return (e && e.action) || null;
+}
+// the AFCS keys and CWS (decision ق55). With the avionics (out.av) the rule of sim/afcs.js: every key acts only while a display is on
+// (keysOn), every mode needs the attitude (fdAvail: the AHRS), the vertical modes the air data too (vertKey, vnvKey: adcOk), and only
+// the AP key the AUTO PILOT breaker (apBlock). Without the avionics the systems' own rule (sim/systems.js: AP power alone)
+function afcsPower(k, out) {
+  const pw = (out && out.pwr) || {}, yes = { on: true, unit: "" }, no = (unit) => ({ on: false, unit });
+  if (!(out && out.av)) return pw.ap === false ? no("AUTO PILOT") : yes;
+  if (!(pw.pfd || pw.mfd)) return no("PFD MFD");
+  if (pw.ahrs === false) return no("AHRS");
+  if (/^ap\.key_(alt|vs|flc|vnv)$/.test(k) && pw.adc === false) return no("ADC");
+  if (k === "ap.key_ap" && pw.ap === false) return no("AUTO PILOT");
+  return yes;
+}
+// the power a key or knob needs to act (the rules of sim/systems.js, sim/radios.js and sim/avionics.js), or null when it needs none:
+// { on, unit } with unit the Latin name of the unit that is off ("" when it has no short name), and turnOnly when only the knob's
+// turn needs that unit (its push still works). A knob or key on a display bezel needs that display (decision ق37; the AFCS keys keep
+// their rule: afcsPower). A radio's knob follows the radio its tune box is on (COM1/COM2, NAV1/NAV2), a mic key the
+// COM radio it transmits on (COM1 when the audio panel is off: its fail-safe), and a softkey whose action is the transponder's (XPDR,
+// CODE, IDENT, the digits) the transponder (decision ق50)
+export function needsPower(c, out) {
+  const pw = (out && out.pwr) || {}, R = (out && out.radio) || {}, k = c.state_key || "";
+  const yes = { on: true, unit: "" }, no = (unit, turnOnly = false) => ({ on: false, unit, ...(turnOnly ? { turnOnly } : {}) });
+  const bezel = (c.unit === "pfd" || c.unit === "mfd") && !k.startsWith("ap.key_");
+  const radioKey = /^radio\.(nav_swap|com_swap|nav_outer|nav_inner|com_outer|com_inner|com_vol|nav_vol|com_sq|nav_id|ptt|ptt_hand|ptt_left)$/.test(k);
+  const known = radioKey || /^(nav\.baro|nav\.crs|ap\.hdg_bug|ap\.alt_sel|ap\.alt_sel_outer|nav\.gi275_baro|ap\.cws)$/.test(k) || /^(pfd|fms|mfd|ap\.key_|audio)\./.test(k) || k.startsWith("ap.key_");
+  if (!known) return null;
+  if (bezel && pw[c.unit] === false) return no(c.unit.toUpperCase());
+  const disp = !!(pw.pfd || pw.mfd);
+  const unitOf = (kind) => {   // the radio the tune box is on
+    const t = R.tune && R.tune[kind];
+    return kind === "com" ? (t === "COM2" ? "com2" : "com1") : t === "NAV2" ? "nav2" : "nav1";
+  };
+  const radio = (kind, turnOnly = false) => {
+    if (!disp) return no("");
+    const u = unitOf(kind);
+    return pw[u] === false ? no(u.toUpperCase(), turnOnly) : yes;
+  };
+  if (/^radio\.ptt/.test(k)) {
+    if (out && out.audio && out.audio.powered && out.audio.pa) return pw.audio === false ? no("") : yes;   // PA: talks to the cabin
+    const u = R.mic === "COM2" && !(out && out.audio && out.audio.powered === false) ? "com2" : "com1";
+    return pw[u] === false ? no(u.toUpperCase()) : yes;
+  }
+  if (k === "radio.com_inner") return radio("com", true);
+  if (k === "radio.nav_inner") return radio("nav", true);
+  if (/^radio\.(com_)/.test(k)) return radio("com");
+  if (/^radio\.(nav_)/.test(k)) return radio("nav");
+  if (k === "nav.baro" || k === "nav.crs" || k === "ap.hdg_bug" || k === "ap.alt_sel" || k === "ap.alt_sel_outer") return disp ? yes : no("");
+  if (k.startsWith("pfd.") || k.startsWith("fms.") || k.startsWith("mfd.")) {
+    const scr = k.startsWith("mfd.") ? "mfd" : "pfd";
+    if (pw[scr] === false) return no(scr.toUpperCase());
+    const a = softkeyAction(c, out);
+    if (a && a.startsWith("xpdr:") && pw.xpdr === false) return no("XPDR");
+    return yes;
+  }
+  if (k === "nav.gi275_baro") return pw.gi275 === false ? no("") : yes;
+  if (k.startsWith("ap.key_") || k === "ap.cws") return afcsPower(k, out);
+  if (k.startsWith("audio.")) return pw.audio === false ? no("") : yes;
   return null;
 }
 function switchedLoad(c, pw) {   // a switched load that is ON: does it get power?
@@ -245,6 +371,13 @@ export function stateOf(c, sys) {
       break;
     }
     case "encoder": {
+      const m = stickMap(c, sys);
+      if (m) {   // a map joystick: the range of its map, and the pan
+        if (!m.on) add("الخريطة الصغيرة مطفأة");
+        add("مدى الخريطة", Number.isFinite(num(m.range_nm)) ? `${m.range_nm} NM` : "---");
+        if (m.pan) add("تحريك الخريطة مفعّل", "PAN");
+        break;
+      }
       const d = c.drives ? driven(c.drives, out) : [];
       if (d.length) d.forEach(([a, l]) => add(a, l)); else add("عدد النقرات", String(Number.isFinite(num(v)) ? num(v) : 0));
       break;
@@ -264,8 +397,8 @@ export function stateOf(c, sys) {
   }
   if (kind !== "encoder" && c.drives && !(c.value !== undefined)) driven(c.drives, out).forEach(([a, l]) => add(a, l));
   if (pw) {
-    const need = kind === "press" || kind === "encoder" || (kind === "positions" && (c.state_key || "").startsWith("audio.")) ? needsPower(c, pw) : null;
-    if (need === false) add("لا كهرباء: لا يستجيب الآن");
+    const need = kind === "press" || kind === "encoder" || kind === "slider" || (kind === "positions" && (c.state_key || "").startsWith("audio.")) ? needsPower(c, out) : null;
+    if (need && !need.on) add(need.turnOnly ? "لا كهرباء على الراديو المختار: الدوران لا يستجيب الآن، والضغط ينقل المربع" : "لا كهرباء: لا يستجيب الآن", need.unit);
     if (kind === "positions" && v === "ON" && switchedLoad(c, pw) === false) add("لا كهرباء على الناقل");
   }
   return parts;
@@ -285,6 +418,15 @@ export function cardHTML(c, { hotspot = null, sys = null, facts = {}, values = n
 <p class="fl-en" dir="ltr" lang="en">${esc(c.name_en)}</p>
 <p class="fl-state" data-state aria-live="off">${stateHTML(stateOf(c, sys))}</p>
 ${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts, values)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts, values)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
+}
+
+// a sheet's zoom buttons (pure): handlers.zoom = a function (one «كبّر المنطقة», or handlers.zoomLabel) or [{ label, ids?, fn }] (one
+// button each: a sheet whose elements need more than one frame, decision ق56) -> [{ label, ids, fn }]
+export function zoomList(handlers = {}) {
+  const z = handlers && handlers.zoom;
+  if (typeof z === "function") return [{ label: handlers.zoomLabel || "كبّر المنطقة", ids: null, fn: z }];
+  if (!Array.isArray(z)) return [];
+  return z.filter((x) => x && typeof x.fn === "function").map((x) => ({ label: String(x.label || "كبّر المنطقة"), ids: Array.isArray(x.ids) ? x.ids.slice() : null, fn: x.fn }));
 }
 
 // ---------------------------------------------------------------- DOM part (browser only)
@@ -320,14 +462,34 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-step){flex:none;min-inline-size:56px;min-block-size:56px;border:1px solid var(--line,#27272A);border-radius:12px;background:var(--panel,#111114);color:var(--ink,#FAFAFA);font:inherit;font-size:24px;line-height:1;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 :where(.fl-range){flex:1;min-inline-size:0;block-size:44px;margin:0;accent-color:var(--accent,#FFB23E)}
 :where(.fl-out){flex:1;text-align:center}
-:where(.fl-sync){margin-block-start:8px}
+:where(.fl-zoom){min-block-size:44px;padding-inline:14px;border-radius:12px;border:1px solid var(--line,#27272A);background:var(--bg2,#0E0E11);color:var(--ink,#FAFAFA);font:inherit;cursor:pointer;margin-inline-start:auto}
+:where(.fl-sheet-note){margin-block:0 6px}
+:where(.fl-zooms){display:flex;flex-wrap:wrap;gap:8px;margin-block:4px 8px}
+:where(.fl-zooms) .fl-zoom{margin-inline-start:0}
+:where(.fl-tiles){display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-block-end:4px}
+:where(.fl-tiles-t){font-size:15px;margin-block:10px 6px}
+:where(.fl-tile){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-block-size:64px;padding:8px 6px;border-radius:12px;border:1px solid var(--line,#27272A);background:var(--bg2,#0E0E11);color:var(--ink,#FAFAFA);font:inherit;text-align:center;cursor:pointer;touch-action:manipulation}
+:where(.fl-tile-l){font-weight:600;font-size:15px;line-height:1.2}
+:where(.fl-tile-n){font-size:12px;line-height:1.3;color:var(--muted,#A1A1AA);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:where(.fl-tile-s){font-size:12px;color:var(--muted,#A1A1AA)}
+:where(.fl-tile[aria-pressed="true"]){border-color:var(--accent,#FFB23E);box-shadow:inset 0 0 0 1px var(--accent,#FFB23E)}
+:where(.fl-tile[data-lit]) .fl-tile-l{color:var(--accent,#FFB23E)}
+:where(.fl-tile[data-out]){border-color:#e5484d;background:#2a1214}
+:where(.fl-tile[data-out]) .fl-tile-s{color:#ff9a9e}
+:where(.fl-tile[data-off]){opacity:.6}
+:where(.fl-tile[data-down]){background:var(--panel,#27272A)}
+:where(.fl-tile:focus-visible){outline:2px solid var(--accent,#FFB23E);outline-offset:2px}
+:where(.fl-push){margin-block-start:8px;min-inline-size:min(100%,240px);text-align:center}
+:where(.fl-push) small{color:inherit;opacity:.8}
+:where(.fl-joy){margin-block-start:10px}
+:where(.fl-joy[data-off]){opacity:.45;cursor:not-allowed}
 :where(.fl-pad){position:relative;inline-size:min(260px,70vw);aspect-ratio:1;margin-inline:auto;border:1px solid var(--line,#27272A);border-radius:16px;background:var(--bg2,#0E0E11);touch-action:none;cursor:crosshair}
 :where(.fl-pad)::before,:where(.fl-pad)::after{content:"";position:absolute;background:var(--line,#27272A)}
 :where(.fl-pad)::before{inset-inline:0;inset-block-start:50%;block-size:1px}
 :where(.fl-pad)::after{inset-block:0;inset-inline-start:50%;inline-size:1px}
 :where(.fl-dot){position:absolute;inset-inline-start:50%;inset-block-start:50%;inline-size:36px;block-size:36px;margin:-18px;border-radius:50%;background:var(--accent,#FFB23E);pointer-events:none;z-index:1}
 :where(.fl-hint){margin:6px 0 0;color:var(--muted,#A1A1AA);font-size:14px}
-:where(.fl-toast){position:fixed;z-index:50;inset-inline:16px;inset-block-end:calc(16px + env(safe-area-inset-bottom));margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--panel2,#18181B);border:1px solid var(--line,#27272A);color:var(--ink,#FAFAFA)}
+:where(.fl-toast){position:fixed;z-index:50;pointer-events:none;inset-inline:16px;inset-block-end:calc(16px + env(safe-area-inset-bottom));margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--panel2,#18181B);border:1px solid var(--line,#27272A);color:var(--ink,#FAFAFA)}
 :where(.fl-toast:not([data-on])){display:none}`;
 function ensureCss() {
   if (document.getElementById("fl-ui-css")) return;
@@ -337,6 +499,7 @@ function ensureCss() {
   document.head.append(s);
 }
 let uid = 0;
+const STICK_MS = 120;   // UI: a held joystick pad moves the map pointer one step (or two) this often
 const now = () => (typeof performance !== "undefined" ? performance.now() : 0);
 
 // a button held down (a key, a spring position): down() once on press, up() once on release, from the pointer or the keyboard;
@@ -381,6 +544,8 @@ export function createUI(opts = {}) {
   const ROWS = controlsList(opts.controls), byId = new Map(ROWS.map((c) => [c.id, c])), GROUPS = groupsOf(opts.controls);
   const HS = Object.fromEntries(hotspotList(opts.hotspots).map((h) => [h.id, h]));
   const FACTS = opts.facts || {}, VALS = opts.values || null;
+  const CB_ROWS = (opts.controls && !Array.isArray(opts.controls) && Array.isArray(opts.controls.cb_rows)) ? opts.controls.cb_rows : [];
+  if (opts.avionics) setAvionics(opts.avionics);
   const root = opts.root || document.body;
   ensureCss();
   const host = mk("div", "fl-ui", { dir: "rtl", lang: "ar" });
@@ -388,6 +553,9 @@ export function createUI(opts = {}) {
   host.innerHTML = `<section class="fl-card" hidden aria-live="polite" aria-labelledby="${cardTitle}"></section><div class="fl-sheet" role="dialog" aria-modal="false" aria-labelledby="${sheetTitle}" hidden></div><div class="fl-toast" role="status" aria-live="polite"></div>`;
   root.append(host);
   const cardEl = host.querySelector(".fl-card"), sheetEl = host.querySelector(".fl-sheet"), toastEl = host.querySelector(".fl-toast");
+  // opts.cardRoot: the card lives there (its own .fl-ui host), out of the scene, so that it never covers a hit button (decision ق57)
+  const dock = opts.cardRoot ? mk("div", "fl-ui fl-ui-dock", { dir: "rtl", lang: "ar" }) : null;
+  if (dock) { dock.append(cardEl); opts.cardRoot.append(dock); }
   let lastSys = opts.sys || null, cardId = null, cardSig = "", S = null, toastT = 0, dead = false;
 
   // ---- click sound and vibration
@@ -442,6 +610,145 @@ export function createUI(opts = {}) {
   });
 
   // ---- sheet
+  // a knob's push (positions.push): one big button that says what the push does (pushInfo), held while the finger, the mouse or the
+  // key stays down (sys.press, then sys.release when let go), pressed-looking while what it switches is on
+  function pushButton(c, act, sysOf, sec, ends, refreshers) {
+    const id = c.id, b = mk("button", "fl-big fl-push", { type: "button" });
+    b.dataset.push = pushOf(c);
+    let sig = "";
+    const draw = () => {
+      const p = pushInfo(c, sysOf()) || { ar: "", latin: "", on: null, hint: "" }, s = JSON.stringify(p);
+      if (s === sig) return;
+      sig = s;
+      b.innerHTML = `<span>اضغطه: ${esc(p.ar)}</span>${p.latin ? `<bdi dir="ltr">${esc(p.latin)}</bdi>` : ""}${p.hint ? `<small>${esc(p.hint)}</small>` : ""}`;
+      if (p.on === null) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", String(p.on));
+    };
+    ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
+    refreshers.push(draw);
+    draw();
+    sec.append(b);
+  }
+  // a map joystick's pan: a 2-D pad. While PAN is on, holding the finger off the centre moves the map pointer that way, a step every
+  // STICK_MS (two steps when pushed past three quarters of the way out); the arrow keys move it one step. Off without PAN.
+  function stickPad(c, act, sysOf, sec, ends, refreshers) {
+    const id = c.id;
+    const pad = mk("div", "fl-pad fl-joy", { tabindex: "0", role: "group", dir: "ltr", "aria-label": `حرّك مؤشر الخريطة: ${c.name_ar}` });
+    const dot = mk("div", "fl-dot", { "aria-hidden": "true" });
+    pad.append(dot);
+    const hint = mk("p", "fl-hint");
+    let nx = 0, ny = 0, ptr = null, timer = 0, hintSig = "";
+    const panning = () => { const m = stickMap(c, sysOf()); return !!(m && m.pan); };
+    const tick = () => { const d = [Math.round(nx * 2), Math.round(ny * 2)]; if ((d[0] || d[1]) && panning()) act.move(id, d); };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const at = (e) => { const r = pad.getBoundingClientRect(); nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); dotAt(); };
+    const dotAt = () => { const r = pad.clientWidth / 2 - 18; dot.style.transform = `translate(${(nx * r).toFixed(1)}px,${(ny * r).toFixed(1)}px)`; };
+    const centre = () => { nx = 0; ny = 0; stop(); dotAt(); };
+    pad.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button > 0) return;
+      e.preventDefault(); ptr = e.pointerId; try { pad.setPointerCapture(ptr); } catch {}
+      at(e); stop(); tick(); timer = setInterval(tick, STICK_MS);
+    });
+    pad.addEventListener("pointermove", (e) => { if (ptr === e.pointerId) at(e); });
+    const up = (e) => { if (ptr !== e.pointerId) return; ptr = null; centre(); };
+    pad.addEventListener("pointerup", up);
+    pad.addEventListener("pointercancel", up);
+    pad.addEventListener("lostpointercapture", up);
+    const KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    pad.addEventListener("keydown", (e) => { const k = KEYS[e.key]; if (!k) return; e.preventDefault(); if (panning()) act.move(id, k); });
+    pad.addEventListener("blur", () => { if (ptr == null) centre(); });
+    ends.push(() => { ptr = null; centre(); });
+    refreshers.push(() => {
+      const on = panning(), p = pushInfo(c, sysOf());
+      if (on !== !pad.hasAttribute("data-off")) { if (on) delete pad.dataset.off; else pad.dataset.off = ""; pad.setAttribute("aria-disabled", String(!on)); }
+      const t = on ? "اسحب نحو الجهة التي تريد أن يتحرك إليها مؤشر الخريطة، وكلما أبعدت إصبعك عن الوسط أسرع. وتعمل الأسهم في لوحة المفاتيح."
+        : p && p.hint ? p.hint : "اضغط زر التحريك أعلاه أولاً لتظهر علامة المؤشر على الخريطة، ثم اسحب هنا.";
+      if (t !== hintSig) { hintSig = t; hint.textContent = t; }
+    });
+    sec.append(pad, hint);
+  }
+  // the tiles of a sheet: one section holding a grid per breaker bus (its label from cb_rows) or one grid for the rest. A key tile
+  // holds while pressed (press / release); a two-way switch tile goes to its other position. Each tile shows its live state.
+  function tilesSection(cs, act, sysOf) {
+    const sec = mk("section", "fl-sec fl-tiles-sec");
+    sec.dataset.id = "tiles";
+    const ends = [], refreshers = [];
+    // breakers under their bus row (as on the panel); in a sheet that mixes them with other keys, those under «أزرار ومفاتيح»
+    const byBus = [...new Set(cs.map((c) => c.bus || null))], heads = byBus.some(Boolean);
+    for (const bus of byBus) {
+      const row = bus ? CB_ROWS.find((r) => r.bus === bus) : null;
+      if (heads) { const h = mk("h3", "fl-sec-t fl-tiles-t"); h.innerHTML = !bus ? "أزرار ومفاتيح" : row ? `${esc(row.label_ar)} <span aria-hidden="true">·</span> <bdi dir="ltr">${esc(row.label)}</bdi>` : `<bdi dir="ltr">${esc(bus)}</bdi>`; sec.append(h); }
+      const grid = mk("div", "fl-tiles", { role: "group", "aria-label": row ? row.label_ar : "أزرار ومفاتيح" });
+      for (const c of cs.filter((x) => (x.bus || null) === bus)) {
+        const id = c.id, kind = sheetKind(c), b = mk("button", "fl-tile", { type: "button" });
+        b.dataset.id = id;
+        b.innerHTML = `<bdi dir="ltr" class="fl-tile-l"></bdi><span class="fl-tile-n"></span><small class="fl-tile-s"></small>`;
+        const lEl = b.querySelector(".fl-tile-l"), nEl = b.querySelector(".fl-tile-n"), sEl = b.querySelector(".fl-tile-s");
+        nEl.textContent = bus ? String(c.name_ar || "").replace(/\s*\([^)]*\)\s*$/, "") : c.name_ar;   // the bus is in the heading
+        const cur = () => { const s = sysOf(); return s && s.sw && c.state_key ? s.sw[c.state_key] : c.default; };
+        if (kind === "press") ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
+        else b.addEventListener("click", () => { const v = cur(), next = c.positions.find((p) => p !== v) ?? c.positions[0]; act.set(id, next, true); });
+        let sig = "";
+        refreshers.push(() => {
+          const sys = sysOf(), out = (sys && sys.out) || {}, v = cur();
+          const legend = tileLegend(c, sys), need = out.pwr ? needsPower(c, out) : null, off = !!(need && !need.on);
+          let st = "", on = null, lit = false;
+          if (kind === "positions") { st = String(v); on = c.positions.includes("ON") ? v === "ON" : null; }
+          else if (c.value !== undefined) { on = v === c.value; st = on ? "مختار" : ""; }
+          else { lit = !!(out.lamps && out.lamps[id]); st = lit ? "مضاء" : ""; }
+          if (off) st = st ? `${st} · لا كهرباء` : "لا كهرباء";
+          const k = [legend, st, on, lit, off, String(v)].join("|");
+          if (k === sig) return;
+          sig = k;
+          lEl.textContent = legend || "";
+          sEl.textContent = st;
+          if (on === null) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", String(on));
+          if (lit) b.dataset.lit = ""; else delete b.dataset.lit;
+          if (off) b.dataset.off = ""; else delete b.dataset.off;
+          if (kind === "positions" && c.positions.includes("OUT") && v === "OUT") b.dataset.out = ""; else delete b.dataset.out;
+          b.setAttribute("aria-label", `${c.name_ar}${legend ? ` ${legend}` : ""}${kind === "positions" ? `: ${posWord(c, v) || v}` : st ? `: ${st}` : ""}`);
+        });
+        grid.append(b);
+      }
+      sec.append(grid);
+    }
+    const refresh = () => { for (const f of refreshers) try { f(); } catch {} };
+    refresh();
+    return { el: sec, refresh, cleanup() { for (const f of ends) try { f(); } catch {} } };
+  }
+  // the manual electric trim as one switch (decision ق52): its two halves are two elements (ap.met_l / ap.met_r) and the trim moves
+  // only while both are pushed the same way (CRG p117), so a sheet holding both gets one control first: «nose down» / «nose up» hold
+  // BOTH halves while pressed and let both go on release. The halves keep their own sections (one alone does nothing: that is real).
+  function metSection(a, b, act, sysOf) {
+    const sec = mk("section", "fl-sec fl-met");
+    sec.dataset.id = "met";
+    sec.innerHTML = `<h3 class="fl-sec-t">مفتاح التريم الكهربائي: النصفان معاً</h3><p class="fl-state" data-state></p>`;
+    const stateEl = sec.querySelector("[data-state]"), ends = [];
+    const row = mk("div", "fl-pos", { role: "group", "aria-label": "مفتاح التريم الكهربائي" });
+    for (const [pos, ar] of [["NOSE DN", "المقدمة لتحت"], ["NOSE UP", "المقدمة لفوق"]]) {
+      const btn = mk("button", "fl-big fl-met-b", { type: "button" });
+      btn.dataset.met = pos;
+      btn.innerHTML = `<span>${esc(ar)}</span><bdi dir="ltr">${esc(pos)}</bdi><small>اضغط مطوّلاً: النصفان معاً</small>`;
+      ends.push(holdButton(btn, () => { act.set(a.id, pos); act.set(b.id, pos, true); }, () => { act.release(a.id); act.release(b.id); }));
+      row.append(btn);
+    }
+    const hint = mk("p", "fl-hint");
+    hint.textContent = "التريم يتحرك فقط والنصفان مدفوعان سوية بنفس الاتجاه، ونصف واحد وحده لا يحرك شيئاً. استعماله يفصل الطيار الآلي، وزر AP/TRIM DISC المضغوط يقطعه.";
+    sec.append(row, hint);
+    let sig = "";
+    const refresh = () => {
+      const sys = sysOf(), out = (sys && sys.out) || {}, pw = out.pwr || {}, parts = [];
+      const add = (ar, latin = "") => parts.push({ ar, latin });
+      const t = Number(out.trim);
+      if (Number.isFinite(t)) add("عجلة التريم", spct(t));
+      const cmd = Number(out.ap && out.ap.trim_cmd) || 0;
+      if (cmd) add(cmd > 0 ? "يتحرك الآن: المقدمة لفوق" : "يتحرك الآن: المقدمة لتحت");
+      if (pw.ap === false) add("لا كهرباء: لا يستجيب الآن", "AUTO PILOT");
+      const txt = stateText(parts);
+      if (txt !== sig) { sig = txt; stateEl.innerHTML = stateHTML(parts); }
+    };
+    refresh();
+    return { el: sec, refresh, cleanup() { for (const f of ends) try { f(); } catch {} } };
+  }
   function section(c, act, pick, sysOf) {
     const sec = mk("section", "fl-sec");
     sec.dataset.id = c.id;
@@ -506,24 +813,24 @@ export function createUI(opts = {}) {
       refreshers.push(() => { const v = String(Number(cur()) || 0); if (!dragging && r.value !== v) r.value = v; const t = stateText(stateOf(c, sysOf())); if (r.getAttribute("aria-valuetext") !== t) r.setAttribute("aria-valuetext", t); });
       row.append(minus, r, plus);
       sec.append(row);
+      if (pushOf(c)) pushButton(c, act, sysOf, sec, ends, refreshers);
     } else if (kind === "encoder") {
+      const stick = isStick(c);
       const row = mk("div", "fl-row");
-      const minus = mk("button", "fl-step", { type: "button", "aria-label": `أدِره للخلف: ${c.name_ar}` }), plus = mk("button", "fl-step", { type: "button", "aria-label": `أدِره للأمام: ${c.name_ar}` });
+      const minus = mk("button", "fl-step", { type: "button", "aria-label": stick ? `مدى أصغر: ${c.name_ar}` : `أدِره للخلف: ${c.name_ar}` }), plus = mk("button", "fl-step", { type: "button", "aria-label": stick ? `مدى أكبر: ${c.name_ar}` : `أدِره للأمام: ${c.name_ar}` });
       minus.textContent = "−"; plus.textContent = "+";
       const o = mk("output", "fl-out", { "aria-live": "off" });
-      const val = () => { const d = stateOf(c, sysOf()).filter((p) => p.latin); return d.length ? d[d.length - 1].latin : ""; };
-      o.innerHTML = `<bdi dir="ltr">${esc(val())}</bdi>`;
+      const val = () => {
+        if (stick) { const m = stickMap(c, sysOf()); return m && Number.isFinite(num(m.range_nm)) ? `${m.range_nm} NM` : "---"; }
+        const d = stateOf(c, sysOf()).filter((p) => p.latin); return d.length ? d[d.length - 1].latin : "";
+      };
+      o.innerHTML = `${stick ? '<span class="fl-k">المدى</span> ' : ""}<bdi dir="ltr">${esc(val())}</bdi>`;
       ends.push(repeatButton(minus, () => act.turn(id, -1, true)), repeatButton(plus, () => act.turn(id, 1, true)));
-      refreshers.push(() => { const t = esc(val()); if (o.firstChild && o.firstChild.innerHTML !== t) o.firstChild.innerHTML = t; });
+      refreshers.push(() => { const t = esc(val()), bd = o.querySelector("bdi"); if (bd && bd.innerHTML !== t) bd.innerHTML = t; });
       row.append(minus, o, plus);
       sec.append(row);
-      const push = pushOf(c);
-      if (push) {
-        const b = mk("button", "fl-big fl-sync", { type: "button" });
-        b.innerHTML = `<span>${push === "sync" ? "مزامنة" : "اضغطه"}</span>`;
-        ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
-        sec.append(b);
-      }
+      if (pushOf(c)) pushButton(c, act, sysOf, sec, ends, refreshers);
+      if (stick) stickPad(c, act, sysOf, sec, ends, refreshers);
     } else if (kind === "pad") {
       const axes = c.positions.axes, yoke = axes[0] === "pitch";
       const pad = mk("div", "fl-pad", { tabindex: "0", role: "group", dir: "ltr", "aria-label": c.name_ar });
@@ -588,17 +895,36 @@ export function createUI(opts = {}) {
       press(id) { if (handlers.press) handlers.press(id); else sysOf()?.press(id); after(true); },
       release(id) { if (handlers.release) handlers.release(id); else sysOf()?.release(id); after(false); },
       turn(id, n, click) { if (handlers.turn) handlers.turn(id, n); else sysOf()?.turn(id, n); after(click); },
+      move(id, d) { if (handlers.move) handlers.move(id, d); else sysOf()?.move(id, d); after(false); },
     };
     const g = list[0].group, same = list.every((c) => c.group && c.group === g);
     const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");
-    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2><button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>`;
+    const zooms = zoomList(handlers);
+    const zoomBtn = (z, i) => `<button type="button" class="fl-zoom" data-zoom="${i}"${z.ids ? ` data-zoom-ids="${esc(z.ids.join(" "))}"` : ""}>${esc(z.label)}</button>`;
+    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2>${zooms.length === 1 ? zoomBtn(zooms[0], 0) : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${esc(handlers.note)}</p>` : ""}${zooms.length > 1 ? `<div class="fl-zooms">${zooms.map(zoomBtn).join("")}</div>` : ""}`;
     const pick = typeof handlers.pick === "function" ? handlers.pick : null;
     const choices = pick && Array.isArray(handlers.choices) ? handlers.choices.filter((ch) => ch && ch.key != null && ch.name_ar) : [];
-    const sections = (choices.length ? choices.map((ch) => ({ id: String(ch.key), name_ar: ch.name_ar, name_en: ch.name_en || "" })) : list).map((c) => section(c, act, pick, sysOf));
+    let sections;
+    if (choices.length || pick) sections = (choices.length ? choices.map((ch) => ({ id: String(ch.key), name_ar: ch.name_ar, name_en: ch.name_en || "" })) : list).map((c) => section(c, act, pick, sysOf));
+    else {
+      // tiles for the keys and two-way switches of a dense sheet (in the place of the first of them), the combined MET control
+      // before the first trim half, a section for everything else
+      const tiles = list.length >= TILE_MIN ? list.filter(tileable) : [];
+      const useTiles = tiles.length >= 3;
+      const metA = list.find((c) => c.state_key === "ap.met_l"), metB = list.find((c) => c.state_key === "ap.met_r");
+      sections = [];
+      let tilesDone = false;
+      for (const c of list) {
+        if (metA && metB && (c === metA || c === metB) && !sections.some((x) => x.el.dataset.id === "met")) sections.push(metSection(metA, metB, act, sysOf));
+        if (useTiles && tiles.includes(c)) { if (!tilesDone) { tilesDone = true; sections.push(tilesSection(tiles, act, sysOf)); } continue; }
+        sections.push(section(c, act, null, sysOf));
+      }
+    }
     for (const s of sections) sheetEl.append(s.el);
     sheetEl.hidden = false;
     sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
-    S = { ids: list.map((c) => c.id), handlers, sections, opener, armT: 0 };
+    S = { ids: list.map((c) => c.id), handlers, sections, opener, armT: 0, zooms };
+    placeToast();
     // a tap outside closes the sheet (armed after this event, so the tap that opened it does not)
     S.armT = setTimeout(() => { if (S) document.addEventListener("pointerdown", onDocDown, true); }, 0);
     const first = sheetEl.querySelector(".fl-sec button, .fl-sec input, .fl-sec [tabindex]") || sheetEl.querySelector("[data-close]");
@@ -615,10 +941,18 @@ export function createUI(opts = {}) {
     document.removeEventListener("pointerdown", onDocDown, true);
     for (const sec of s.sections) try { sec.cleanup(); } catch {}   // a key or spring still held is released
     sheetEl.hidden = true; sheetEl.innerHTML = ""; delete sheetEl.dataset.ids;
+    placeToast();
     if (!keepFocus && s.opener && s.opener.isConnected && typeof s.opener.focus === "function") try { s.opener.focus({ preventScroll: true }); } catch {}
     try { s.handlers.onClose?.(); } catch {}
   }
-  sheetEl.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+  sheetEl.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) closeSheet();
+    else if (e.target.closest("[data-zoom]") && S) {
+      const z = S.zooms[Number(e.target.closest("[data-zoom]").dataset.zoom) || 0];
+      if (!z) return;
+      feedback(); closeSheet(true); z.fn();
+    }
+  });
   const onKey = (e) => {
     if (e.key !== "Escape") return;
     if (S) { e.preventDefault(); closeSheet(); }
@@ -635,8 +969,19 @@ export function createUI(opts = {}) {
     }
     if (S) for (const s of S.sections) s.refresh();
   }
+  // the toast never covers an open sheet's controls: it sits just above the sheet (and taps go through it in any case). The sheet
+  // is fixed to the bottom, so its layout height is the room it takes; getBoundingClientRect() would include the fl-up slide (a
+  // transform: 100% down when the sheet opens with motion on), which put the toast over the sheet (review of B5). The observer
+  // follows a sheet whose height changes while it is open (a section refreshed, the screen turned).
+  function placeToast() {
+    const h = S && !sheetEl.hidden ? sheetEl.offsetHeight : 0;
+    toastEl.style.insetBlockEnd = h > 0 ? `${Math.round(h + 8)}px` : "";
+  }
+  const sheetRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { if (!dead) placeToast(); }) : null;
+  try { sheetRO?.observe(sheetEl); } catch {}
   function toast(text, ms = 2600) {
     if (dead) return;
+    placeToast();
     toastEl.replaceChildren(...(Array.isArray(text) ? text : [text]).flatMap((p) => {
       if (p && typeof p === "object") { const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = String(p.ltr ?? ""); return [b]; }
       return p == null || p === "" ? [] : [document.createTextNode(String(p))];
@@ -661,7 +1006,8 @@ export function createUI(opts = {}) {
       document.removeEventListener("pointerdown", onGesture, true);
       document.removeEventListener("keydown", onGesture, true);
       try { ac?.close(); } catch {}
-      host.remove();
+      try { sheetRO?.disconnect(); } catch {}
+      host.remove(); dock?.remove();
     },
   };
 }

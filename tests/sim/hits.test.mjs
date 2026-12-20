@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET } from "../../site/v2/flight/hits.js";
+import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET, nearestFirst, NEAR_CAP, CLEAR_MIN, holdsSquare } from "../../site/v2/flight/hits.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const CONTROLS = JSON.parse(fs.readFileSync(ROOT + "data/cockpit-controls.json", "utf8"));
@@ -27,7 +27,8 @@ const flat = (C, s, variant) => C.controls.filter((c) => Array.isArray(c.at) && 
 // ONE home target; one box per target, at least min x min and inside the view; designated groups stay pure, a mix is an ad hoc
 // "near" group; a near target lists only what it reaches (no chain: each listed element's centre is within the fingertip of its
 // box) and only elements whose home sits below it; and a tap at the centre of every element, or anywhere within the fingertip of
-// it, reaches a target that lists it, never only a neighbour's.
+// it, reaches a target that lists it, never only a neighbour's. And no target is a sliver (the review of B5, ق58): the part of its
+// box that no box above it covers holds a CLEAR_MIN x CLEAR_MIN square.
 function checkPlan(tag, rects, C, plan, view, min = 44) {
   const by = new Map(C.controls.map((c) => [c.id, c]));
   const homes = plan.flatMap((x) => x.home);
@@ -40,6 +41,8 @@ function checkPlan(tag, rects, C, plan, view, min = 44) {
     assert.ok(b.w >= min - 1e-9 && b.h >= min - 1e-9, `${tag}: ${x.ids} has a ${b.w}x${b.h} box`);
     assert.ok(b.x >= -1e-9 && b.y >= -1e-9 && b.x + b.w <= view.w + 1e-9 && b.y + b.h <= view.h + 1e-9, `${tag}: ${x.ids} leaves the view`);
     assert.deepEqual(x.ids.slice(0, x.home.length), x.home, `${tag}: ids start with the home`);
+    const over = plan.filter((y) => y.z > x.z).map((y) => y.boxes[0]);
+    assert.ok(holdsSquare(b, over, Math.min(CLEAR_MIN, min)), `${tag}: ${x.ids.slice(0, 4)} keeps no clear ${CLEAR_MIN} px square under the boxes above it`);
     for (const id of x.ids.slice(x.home.length)) {   // what it lists: local, and only above that element's home
       assert.ok(rects.some((r) => r.id === id && reaches(b, centreOf(r), min)), `${tag}: ${x.home} lists ${id}, which it does not reach`);
       assert.ok(homeOf.get(id).z < x.z, `${tag}: ${x.home} lists ${id} but sits under its home`);
@@ -124,8 +127,9 @@ test("merging is repeated: a merged target that now reaches a third member takes
 
 test("elements of different groups that crowd: the upper box lists the one under it (an ad hoc \"near\" group); a knob on a big display stays its own target above it", () => {
   const rows = [ctl("x", "g1"), ctl("y", "g2"), { id: "disp", type: "display", name_ar: "d" }, { id: "knob", type: "knob", name_ar: "k" }];
+  // centres 28 px apart: the boxes reach each other's centre, and the lower one keeps 28 px of its own
   const rects = [
-    { id: "x", x: 0, y: 0, w: 20, h: 20, visible: true }, { id: "y", x: 10, y: 0, w: 20, h: 20, visible: true },
+    { id: "x", x: 100, y: 0, w: 20, h: 20, visible: true }, { id: "y", x: 128, y: 0, w: 20, h: 20, visible: true },
     { id: "disp", x: 200, y: 200, w: 300, h: 300, visible: true }, { id: "knob", x: 300, y: 300, w: 10, h: 10, visible: true },
   ];
   const t = planTargets(rects, rows, 44, { w: 1000, h: 1000 });
@@ -142,11 +146,17 @@ test("elements of different groups that crowd: the upper box lists the one under
   assert.ok(near[0].z > z.x, "the listing box is above the home it lists");
   assert.deepEqual(t.map((x) => x.z).sort((a, b) => a - b), [0, 1, 2, 3], "one z per box");
   checkPlan("mixed", rects, { controls: rows }, t, { w: 1000, h: 1000 });
+  // centres 10 px apart (the review of B5, ق58): the lower box would keep a 10 px sliver, so the two share one target, both its home
+  const r2 = [{ id: "x", x: 100, y: 0, w: 20, h: 20, visible: true }, { id: "y", x: 110, y: 0, w: 20, h: 20, visible: true }];
+  const t2 = planTargets(r2, rows, 44, { w: 1000, h: 1000 });
+  assert.deepEqual(t2.map((x) => [x.kind, x.group, [...x.home].sort()]), [["group", "near", ["x", "y"]]]);
+  assert.equal(planTargets(r2, rows, 44, { w: 1000, h: 1000 }, 0).length, 2, "without the fold (clear 0): the old plan, a box under a box");
+  checkPlan("sliver", r2, { controls: rows }, t2, { w: 1000, h: 1000 });
 });
 
-test("the reviewer's case: two ungrouped switches side by side (MASTER ALT and BAT): when they crowd one keeps its own button and the other lists both; two buttons when they do not", () => {
+test("the reviewer's case: two ungrouped switches side by side (MASTER ALT and BAT): when they crowd one keeps its own button and the other lists both; two buttons when they do not; one shared when the lower would be a sliver", () => {
   const ids = ["master_alt", "master_bat"];
-  const rects = ids.map((id) => rectOf(byId.get(id), 0.5)), view = { w: 800, h: 450 };
+  const rects = ids.map((id) => rectOf(byId.get(id), 0.8)), view = { w: 1280, h: 720 };   // centres 30 px apart
   const small = planTargets(rects, CONTROLS, 44, view);
   assert.equal(small.length, 2);
   const near = small.find((x) => x.group === "near"), one = small.find((x) => x.kind === "one");
@@ -154,6 +164,10 @@ test("the reviewer's case: two ungrouped switches side by side (MASTER ALT and B
   assert.deepEqual([...near.ids].sort(), [...ids].sort());
   assert.equal(targetLabel(near, byId, CONTROLS.groups), near.ids.map((id) => byId.get(id).name_ar).join("، "));
   checkPlan("alt|bat", rects, CONTROLS, small, view);
+  // centres 19 px apart: the lower box would keep 19 px, less than CLEAR_MIN, so one target holds both (ق58)
+  const tiny = ids.map((id) => rectOf(byId.get(id), 0.5)), shared = planTargets(tiny, CONTROLS, 44, { w: 800, h: 450 });
+  assert.deepEqual(shared.map((x) => [x.kind, [...x.home].sort()]), [["group", [...ids].sort()]]);
+  checkPlan("alt|bat 0.5", tiny, CONTROLS, shared, { w: 800, h: 450 });
   const big = planTargets(ids.map((id) => rectOf(byId.get(id), 2)), CONTROLS);
   assert.deepEqual(big.map((x) => x.kind), ["one", "one"]);
   assert.equal(targetLabel(big[0], byId, CONTROLS.groups), byId.get(big[0].ids[0]).name_ar);
@@ -178,7 +192,8 @@ test("the fingertip (min/4): neighbours 21 px from each other's centre keep thei
 test("a near group that lists a designated group whole is named by that group, the rest by their own names", () => {
   // three tiny keys in a row (one group, merged) and a lone key just under them whose box reaches all three centres
   const rows = [...["k1", "k2", "k3"].map((id) => ctl(id, "keys")), ctl("lone")];
-  const rects = [...[100, 110, 120].map((x, i) => ({ id: rows[i].id, x, y: 100, w: 8, h: 8 })), { id: "lone", x: 118, y: 120, w: 8, h: 8 }].map((r) => ({ ...r, visible: true }));
+  // (lone's box reaches the three centres and leaves the keys' box 26 px of its own: no fold)
+  const rects = [...[100, 110, 120].map((x, i) => ({ id: rows[i].id, x, y: 100, w: 8, h: 8 })), { id: "lone", x: 118, y: 126, w: 8, h: 8 }].map((r) => ({ ...r, visible: true }));
   const t = planTargets(rects, { controls: rows, groups: { keys: "KEYS" } }, 44, { w: 400, h: 300 });
   const near = t.find((x) => x.group === "near");
   assert.ok(near, JSON.stringify(t.map((x) => x.ids)));
@@ -215,7 +230,8 @@ test("no chains: a long crowded row of ungrouped keys lists each key's neighbour
   const rects = rows.map((c, i) => ({ id: c.id, x: 20 + 20 * i, y: 100, w: 16, h: 16, visible: true }));
   const view = { w: 500, h: 300 }, t = planTargets(rects, { controls: rows }, 44, view);
   assert.ok(widest(t) <= 3, `the widest target lists ${widest(t)}`);
-  assert.ok(t.some((x) => x.kind === "one"), "some keys keep their own button");
+  // keys 20 px apart: one button per key would leave each a 20 px sliver (ق58), so they pair up, each pair listing one neighbour
+  assert.ok(t.every((x) => x.home.length <= 2) && t.length === 10, JSON.stringify(t.map((x) => x.ids)));
   checkPlan("row", rects, { controls: rows }, t, view);
 });
 
@@ -333,4 +349,69 @@ test("the planner stays fast on the whole file (well under a frame budget)", () 
   for (let i = 0; i < 10; i++) planTargets(rects, CONTROLS, 44, view);
   const ms = (performance.now() - t0) / 10;
   assert.ok(ms < 50, `${ms.toFixed(1)} ms per plan`);
+});
+
+// decision ق53: an ad hoc cluster's sheet lists the elements nearest the finger, at most NEAR_CAP of them
+test("nearestFirst: at most NEAR_CAP, nearest the point first, ties and elements with no rect in their order", () => {
+  assert.equal(NEAR_CAP, 8);
+  const ids = ["a", "b", "c", "d"], R = [
+    { id: "a", x: 0, y: 0, w: 10, h: 10, visible: true }, { id: "b", x: 100, y: 0, w: 10, h: 10, visible: true },
+    { id: "c", x: 50, y: 0, w: 10, h: 10, visible: true }, { id: "c", x: 300, y: 0, w: 10, h: 10, visible: true },
+    { id: "a", x: 104, y: 0, w: 2, h: 2, visible: false },   // a hidden copy does not count
+  ];
+  assert.deepEqual(nearestFirst(ids, R, { x: 105, y: 5 }), { shown: ["b", "c", "a", "d"], more: 0 });
+  assert.deepEqual(nearestFirst(ids, R, { x: 105, y: 5 }, 2), { shown: ["b", "c"], more: 2 });
+  assert.deepEqual(nearestFirst(ids, R, null, 3), { shown: ["a", "b", "c"], more: 1 }, "no point (a key, not a tap): the order of the target");
+});
+
+test("real panel: a tap at the centre of any element of an ad hoc cluster lists it in that cluster's sheet (two taps to any element)", () => {
+  let big = 0;
+  for (const variant of ["2017-2022", "2023+"]) {
+    for (const s of [0.25, 0.4, 0.6]) {   // the scales the plan test above checks
+      const rects = panel(s, variant), view = { w: 1600 * s, h: 900 * s };
+      const plan = planTargets(rects, CONTROLS, 44, view);
+      for (const r of rects) {
+        const p = centreOf(r), t = topAt(plan, p);
+        if (!t || t.group !== "near") continue;
+        big = Math.max(big, t.ids.length);
+        const { shown } = nearestFirst(t.ids, rects, p);
+        assert.ok(shown.length <= NEAR_CAP && shown.includes(r.id), `${variant} ${s}: a tap at ${r.id}'s centre opens ${shown} (of ${t.ids.length})`);
+      }
+    }
+  }
+  assert.ok(big > NEAR_CAP, `some cluster is bigger than the cap here (${big}), so the cap is exercised`);
+});
+
+// the review of B5 (decision ق58): some own buttons were almost or wholly under a neighbour's button (SOFTKEY 12 at 360x800: 0 % of it
+// left). A box whose clear part (under no box above it) holds no CLEAR_MIN square joins the box above that covers most of it.
+test("no target is a sliver: every box keeps a clear CLEAR_MIN square on the real panel; without the fold some did not", () => {
+  assert.equal(CLEAR_MIN, 24);
+  let before = 0, folded = 0;
+  const lacks = (plan) => plan.filter((x) => !holdsSquare(x.boxes[0], plan.filter((y) => y.z > x.z).map((y) => y.boxes[0]), CLEAR_MIN));
+  for (const variant of ["2017-2022", "2023+"]) {
+    for (const s of [0.25, 0.4, 0.6, 0.8, 1, 1.6, 2.5]) {
+      const rects = panel(s, variant), view = { w: 1600 * s, h: 900 * s };
+      const old = planTargets(rects, CONTROLS, 44, view, 0), plan = planTargets(rects, CONTROLS, 44, view);
+      before += lacks(old).length;
+      folded += old.length - plan.length;
+      assert.deepEqual(lacks(plan).map((x) => x.ids.slice(0, 4)), [], `${variant} ${s}`);
+      // what a fold costs: an element that had a clear own button of its own keeps one (only slivers fold)
+      const ownOld = old.filter((x) => x.kind === "one" && !lacks(old).includes(x)).map((x) => x.ids[0]);
+      const ownNew = new Set(plan.filter((x) => x.kind === "one").map((x) => x.ids[0]));
+      const lost = ownOld.filter((id) => !ownNew.has(id));
+      assert.ok(lost.length <= Math.ceil(ownOld.length * 0.1), `${variant} ${s}: ${lost.length} of ${ownOld.length} clear own buttons lost: ${lost.slice(0, 8)}`);
+    }
+  }
+  assert.ok(before > 0 && folded > 0, `the old plan left ${before} slivers here (the test sees the case), ${folded} boxes folded`);
+});
+
+test("holdsSquare: a free square slides to the edges of the boxes over it", () => {
+  const a = { x: 0, y: 0, w: 44, h: 44 };
+  assert.ok(holdsSquare(a, [], 24));
+  assert.ok(holdsSquare(a, [{ x: 24, y: 0, w: 44, h: 44 }], 24), "the left 24 px are free");
+  assert.ok(!holdsSquare(a, [{ x: 23, y: 0, w: 44, h: 44 }], 24), "23 px free");
+  assert.ok(holdsSquare(a, [{ x: 0, y: 0, w: 20, h: 20 }], 24), "a free square under the corner box");
+  assert.ok(!holdsSquare(a, [{ x: 10, y: 0, w: 4, h: 44 }, { x: 30, y: 0, w: 4, h: 44 }], 24), "two posts leave strips of 10, 16 and 10 px");
+  assert.ok(holdsSquare(a, [{ x: 0, y: 0, w: 44, h: 10 }, { x: 0, y: 40, w: 44, h: 4 }], 24) === true, "30 px between a top band and a bottom band");
+  assert.ok(!holdsSquare({ x: 0, y: 0, w: 20, h: 44 }, [], 24), "a box narrower than the square");
 });

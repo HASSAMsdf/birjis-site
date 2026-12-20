@@ -182,12 +182,17 @@ export function createSystems(P, opts = {}) {
   const starterVMax = v("sys.starter_volt_ratio_max");
   const starterMinV = v("sys.starter_min_v");
   const L = {
-    ess: v("sys.load_ess_a"), avn1: v("sys.load_avn1_a"), avn2: v("sys.load_avn2_a"),
+    ess: v("sys.load_ess_a"),
     ap: v("sys.load_ap_a"), tx: v("sys.load_tx_a"), beacon: v("sys.load_beacon_a"),
     land: v("sys.load_land_a"), taxi: v("sys.load_taxi_a"), nav: v("sys.load_nav_a"),
     strobe: v("sys.load_strobe_a"), pitot: v("sys.load_pitot_a"), pump: v("sys.load_fuel_pump_a"),
     flaps: v("sys.load_flaps_a"), outlet: v("sys.load_outlet_a"), starter: v("sys.starter_a"),
   };
+  // each unit an AVIONICS bus breaker feeds draws its own current (decision ق51): sys.load_unit_<load>_a. A unit on two AVN breakers
+  // (the GPS: NAV1/ENG on AVN 1 and NAV2 on AVN 2) is counted once, on the first of its breakers that feeds it (AVN 1's first)
+  const AVN_ROWS = CB_ROWS.filter((c) => c.bus === "avn1" || c.bus === "avn2");
+  const UNIT_A = {};
+  for (const c of AVN_ROWS) for (const l of c.loads) if (!(l in UNIT_A)) UNIT_A[l] = v(`sys.load_unit_${l}_a`);
   const starterFree = v("eng.starter_free_rpm");
   const gi275Min = v("sys.gi275_batt_min");
   const perTank = v("fuel.per_tank");
@@ -402,9 +407,16 @@ export function createSystems(P, opts = {}) {
     const txEss = txOn && txCom === "COM1" ? L.tx : 0;
     const essLoad = L.ess + txEss;
     let base = 0;
-    if (avn1Sw) base += L.avn1;
-    if (avn2Sw) base += L.avn2 + (apOn ? L.ap : 0);
-    if (txOn && txCom !== "COM1") base += L.tx;
+    // the AVIONICS buses: the units their switch, their bus breaker and each unit's own breaker let through (a pulled breaker
+    // lowers the load); the engaged autopilot's servos and COM2's transmitter on top, on the bus that feeds them
+    const avnSw = { avn1: avn1Sw, avn2: avn2Sw }, avnA = { avn1: 0, avn2: 0 }, unitBus = {};
+    for (const c of AVN_ROWS) {
+      if (!avnSw[c.bus] || !cbIn(c.state_key)) continue;
+      for (const l of c.loads) if (!unitBus[l]) { unitBus[l] = c.bus; avnA[c.bus] += UNIT_A[l]; }
+    }
+    if (apOn && unitBus.ap) avnA[unitBus.ap] += L.ap;
+    if (txOn && txCom !== "COM1") { if (unitBus.com2) avnA[unitBus.com2] += L.tx; else base += L.tx; }
+    base += avnA.avn1 + avnA.avn2;
     if (isOn("lights.beacon") && loadCbIn("beacon")) base += L.beacon;
     if (isOn("lights.land") && loadCbIn("land")) base += L.land;
     if (isOn("lights.taxi") && loadCbIn("taxi")) base += L.taxi;
@@ -415,7 +427,7 @@ export function createSystems(P, opts = {}) {
     if (S.flapsMoving) base += L.flaps;
     if (S.sw["elec.outlet"] === "PLUGGED" && loadCbIn("outlet")) base += L.outlet;
     if (starterOn) base += L.starter * clamp(1 - rpm / starterFree, starterMinFrac, 1);
-    if (!batConn && !altOn) base = 0;
+    if (!batConn && !altOn) { base = 0; avnA.avn1 = 0; avnA.avn2 = 0; }
 
     const stbySw = S.sw["elec.stby"];
     const stbySocEff = F.stby_batt_flat ? 0 : S.stbySoc;
@@ -622,7 +634,7 @@ export function createSystems(P, opts = {}) {
     }
 
     S.d = {
-      mainV, essV, avn1V, avn2V, battA: r.battA, stbyA, altA: r.altA, loadA: base + (feed ? 0 : essLoad),
+      mainV, essV, avn1V, avn2V, avn1A: avnA.avn1, avn2A: avnA.avn2, battA: r.battA, stbyA, altA: r.altA, loadA: base + (feed ? 0 : essLoad),
       altOnline: altOn, stbyFeeding: feed, testLamp, pw, vac, annun, supply, txHeld, feed: feedMap,
     };
   }
@@ -692,7 +704,7 @@ export function createSystems(P, opts = {}) {
     const d = S.d;
     const e = S.eng;
     out.elec = {
-      mainV: d.mainV, essV: d.essV, avn1V: d.avn1V, avn2V: d.avn2V, battA: d.battA, stbyA: d.stbyA,
+      mainV: d.mainV, essV: d.essV, avn1V: d.avn1V, avn2V: d.avn2V, avn1A: d.avn1A || 0, avn2A: d.avn2A || 0, battA: d.battA, stbyA: d.stbyA,
       altA: d.altA, loadA: d.loadA, battSoc: S.battSoc, stbySoc: S.fail.stby_batt_flat ? 0 : S.stbySoc,
       altOnline: d.altOnline, stbyFeeding: d.stbyFeeding, testLamp: d.testLamp,
     };
