@@ -1888,11 +1888,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "OK at POWER_UP: powerup:ack"
+    "how": "OK at POWER_UP: power-up page accepted, page nav_map"
    },
    "air": {
     "ok": true,
-    "how": "OK at POWER_UP: powerup:ack"
+    "how": "OK at POWER_UP: power-up page accepted, page nav_map"
    }
   },
   "mfd_softkey_2": {
@@ -1963,11 +1963,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "ASSIST at LEAN: lean assist false -> true; +1 GAL at GAL_REM: fuel remaining 43.00 -> 44.00 gal; STANDBY at TRAFFIC_PAGE: tis:standby; VIEW at TERRAIN_PAGE: softkey row TERRAIN_PAGE -> TERRAIN_VIEW"
+    "how": "ASSIST at LEAN: lean assist false -> true; +1 GAL at GAL_REM: fuel remaining 43.00 -> 44.00 gal; STANDBY at TRAFFIC_PAGE: TIS operate -> standby; VIEW at TERRAIN_PAGE: softkey row TERRAIN_PAGE -> TERRAIN_VIEW"
    },
    "air": {
     "ok": true,
-    "how": "ASSIST at LEAN: lean assist false -> true; +1 GAL at GAL_REM: fuel remaining 43.00 -> 44.00 gal; STANDBY at TRAFFIC_PAGE: tis:standby; VIEW at TERRAIN_PAGE: softkey row TERRAIN_PAGE -> TERRAIN_VIEW"
+    "how": "ASSIST at LEAN: lean assist false -> true; +1 GAL at GAL_REM: fuel remaining 43.00 -> 44.00 gal; STANDBY at TRAFFIC_PAGE: TIS operate -> standby; VIEW at TERRAIN_PAGE: softkey row TERRAIN_PAGE -> TERRAIN_VIEW"
    }
   },
   "mfd_softkey_7": {
@@ -1993,11 +1993,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "GAL REM at SYSTEM: softkey row SYSTEM -> GAL_REM; 53 GAL at GAL_REM: fuel remaining set to 53.00 gal"
+    "how": "GAL REM at SYSTEM: softkey row SYSTEM -> GAL_REM; 53 GAL at GAL_REM: fuel remaining set to 53.00 gal; WPTS at TRIP_PLAN: trip planning by fpl -> wpts; LRU at SYSTEM_STATUS: unit shown PFD -> MFD"
    },
    "air": {
     "ok": true,
-    "how": "GAL REM at SYSTEM: softkey row SYSTEM -> GAL_REM; 53 GAL at GAL_REM: fuel remaining set to 53.00 gal"
+    "how": "GAL REM at SYSTEM: softkey row SYSTEM -> GAL_REM; 53 GAL at GAL_REM: fuel remaining set to 53.00 gal; WPTS at TRIP_PLAN: trip planning by fpl -> wpts; LRU at SYSTEM_STATUS: unit shown PFD -> MFD"
    }
   },
   "mfd_softkey_9": {
@@ -2008,11 +2008,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip:fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled"
+    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled"
    },
    "air": {
     "ok": true,
-    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip:fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled"
+    "how": "35 GAL at GAL_REM: fuel remaining set to 35.00 gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled"
    }
   },
   "mixture": {

@@ -87,3 +87,40 @@ test("review B6-B R1: a lean or rich mixture move must change the fuel flow that
   const r = judge(rowOf("mixture"), A, snap(s, env), ctx);
   assert.deepEqual([r.ok, r.effect], [true, false], r.how);
 });
+
+test("review B6-B R2: the MFD page keys are judged by their own field of out.av.mfd.page", async () => {
+  const { maker, mfdPages } = await import("../../tools/flight/controls_check.mjs");
+  const mk = maker(ctx), pages = mfdPages(mk);
+  const at = (lvl) => { const [g, p] = pages.get(lvl); const s = mk("cockpit", "2023+"); if (g) s.turn("mfd_fms_outer", g); if (p) s.turn("mfd_fms_inner", p); runFor(s, 0.2, ctx.ENVS.cockpit); return s; };
+  const env = ctx.ENVS.cockpit;
+  const press = (s, i) => { const A = snap(s, env); s.press(`mfd_softkey_${i}`); s.release(`mfd_softkey_${i}`); runFor(s, 0.1, env); return [A, snap(s, env)]; };
+  const sk = (i) => rowOf(`mfd_softkey_${i}`);
+  {   // SYSTEM STATUS, LRU (key 8): the unit shown moves on; a LRU key that does nothing fails
+    const s = at("SYSTEM_STATUS");
+    const [A, B] = press(s, 8);
+    assert.notEqual(B.out.av.mfd.page.status.lru, A.out.av.mfd.page.status.lru);
+    assert.equal(judge(sk(8), A, B, ctx).ok, true);
+    const dead = fakeOf(A, (X) => { X.sw["mfd.softkey_8"] = B.sw["mfd.softkey_8"]; });
+    assert.equal(judge(sk(8), A, dead, ctx).ok, false, "LRU did nothing");
+  }
+  {   // TRAFFIC, OPERATE (key 5) after STANDBY (key 6)
+    const s = at("TRAFFIC_PAGE");
+    press(s, 6);
+    const [A, B] = press(s, 5);
+    const r = judge(sk(5), A, B, ctx);
+    assert.deepEqual([r.ok, r.effect, B.out.av.mfd.page.traffic.tis], [true, true, "operate"], r.how);
+    assert.equal(judge(sk(5), A, fakeOf(A, (X) => { X.sw["mfd.softkey_5"] = B.sw["mfd.softkey_5"]; }), ctx).ok, false, "OPERATE left TIS in standby");
+  }
+  {   // USER WPT: DELETE with no waypoint does nothing (as the unit); after NEW it asks to delete that one
+    const s = at("USER_WPT");
+    let [A, B] = press(s, 6);
+    const r0 = judge(sk(6), A, B, ctx);
+    assert.deepEqual([r0.ok, r0.effect], [true, false], r0.how);
+    [A, B] = press(s, 5);
+    assert.equal(judge(sk(5), A, B, ctx).effect, true, "NEW made a waypoint");
+    [A, B] = press(s, 6);
+    const r1 = judge(sk(6), A, B, ctx);
+    assert.deepEqual([r1.ok, r1.effect], [true, true], r1.how);
+    assert.equal(judge(sk(6), A, fakeOf(A, (X) => { X.sw["mfd.softkey_6"] = B.sw["mfd.softkey_6"]; }), ctx).ok, false, "DELETE asked nothing");
+  }
+});

@@ -53,12 +53,17 @@ export function modeSig(S, u) {
     timer: pick(d.timer, ["dir", "run", "cmd"]), refs: d.refs, alerts: d.alerts && [d.alerts.ack, (d.alerts.list || []).length], baro: d.baro, navCrs: d.navCrs,
     eis: d.eis ? pick(d.eis, ["page", "cylSel", "assist"]) : null, xpdr: av(S).xpdr ? pick(av(S).xpdr, ["mode", "setMode", "code", "entry"]) : null,
   });
-  else Object.assign(base, {
-    page: d.page && d.page.id, map: d.map ? pick(d.map, ["range_nm", "pan", "pointer", "dcltr", "topo", "terrain", "traffic", "profile", "airways", "orient"]) : null,
-    engine: d.engine ? pick(d.engine, ["page", "cylSel", "assist"]) : null, fpl: d.fpl ? [d.fpl.legs && d.fpl.legs.length, d.fpl.active, d.fpl.dto] : null,
-    dto: d.dto, proc: d.proc, users: (d.users || []).length, info: d.page && d.page.info ? d.page.info.cursor || d.page.info.ident : null,
-    trip: d.trip || null, tis: d.tis || null, status: d.status || null, terrainView: d.terrainView || null,
-  });
+  else {
+    // the page's own state is under out.av.mfd.page (sim/avionics.js pageView): status, trip, traffic, terrain, users, catalog
+    const pg = d.page || {};
+    Object.assign(base, {
+      page: pg.id, map: d.map ? pick(d.map, ["range_nm", "pan", "pointer", "dcltr", "topo", "terrain", "traffic", "profile", "airways", "orient"]) : null,
+      engine: d.engine ? pick(d.engine, ["page", "cylSel", "assist"]) : null, fpl: d.fpl ? [d.fpl.legs && d.fpl.legs.length, d.fpl.active, d.fpl.dto] : null,
+      dto: d.dto, proc: d.proc, users: (d.users || []).map((x) => x.ident), info: pg.info ? pg.info.cursor || pg.info.ident : null,
+      status: pg.status ? pick(pg.status, ["db", "lru"]) : null, trip: pg.trip ? pick(pg.trip, ["mode", "sub", "from", "to", "leg", "cursor"]) : null,
+      traffic: pg.traffic ? pick(pg.traffic, ["tis", "tnaMute", "rings_nm"]) : null, terrainView: pg.terrain ? pg.terrain.view : null, catalog: pg.catalog || null,
+    });
+  }
   return J(base);
 }
 
@@ -166,8 +171,34 @@ function judgeSoftkey(row, A, B, ctx, op) {
       if (x === "bksp" && !a.xpdr.entry) return J(a.xpdr) === J(b.xpdr) ? NONE(`${L}: no digit typed yet, nothing to erase`) : FAIL(`${L}: changed the code with nothing typed`);
       return J([a.xpdr.entry, a.xpdr.code]) !== J([b.xpdr.entry, b.xpdr.code]) ? R(true, `${L}: code entry ${J(a.xpdr.entry)} -> ${J(b.xpdr.entry)}`) : FAIL(`${L}: entry unchanged`);
     }
+    // ---- the MFD page rows: each key's own field of out.av.mfd.page (sim/avionics.js pageView)
+    case "tis": case "terrain": case "trip": {
+      const pg = (S) => av(S).mfd.page || {};
+      const [what, get, want] = verb === "tis" ? ["TIS", (S) => (pg(S).traffic || {}).tis, x]
+        : verb === "terrain" ? ["terrain view", (S) => (pg(S).terrain || {}).view, y]
+        : x === "auto" || x === "manual" ? ["trip planning mode", (S) => (pg(S).trip || {}).mode, x.toUpperCase()] : ["trip planning by", (S) => (pg(S).trip || {}).sub, x];
+      if (get(B) !== want) return FAIL(`${L}: ${what} ${J(get(B))}, want ${want}`);
+      return get(A) === want ? NONE(`${L}: ${what} already ${want}`) : R(true, `${L}: ${what} ${get(A)} -> ${get(B)}`);
+    }
+    case "status": {
+      const lru = (S) => ((av(S).mfd.page || {}).status || {}).lru;
+      return x === "lru" && lru(B) && lru(B) !== lru(A) ? R(true, `${L}: unit shown ${lru(A)} -> ${lru(B)}`) : FAIL(`${L}: unit shown stayed ${J(lru(B))}`);
+    }
+    case "user_wpt": {
+      const ids = (S) => (av(S).mfd.users || []).map((w) => w.ident);
+      const shown = ((a.mfd.page || {}).info || {}).ident;
+      if (x === "new") {
+        const added = ids(B).filter((i) => !ids(A).includes(i));
+        if (added.length === 1 && ((b.mfd.page || {}).info || {}).ident === added[0]) return R(true, `${L}: user waypoint ${added[0]} made at the aircraft's position`);
+        return !added.length && b.mfd.notice ? R(true, `${L}: refused, notice ${b.mfd.notice.code}`) : FAIL(`${L}: no user waypoint made (${J(ids(B))})`);
+      }
+      if (!shown || !ids(A).includes(shown)) return modeSig(A, u) === modeSig(B, u) ? NONE(`${L}: no user waypoint on the page, nothing to delete`) : FAIL(`${L}: acted with no waypoint`);
+      return b.mfd.confirm && /DELETE/.test(b.mfd.confirm.prompt) && b.mfd.confirm.prompt.includes(shown) ? R(true, `${L}: asks «${b.mfd.confirm.prompt}»`) : FAIL(`${L}: no delete question (${J(b.mfd.confirm)})`);
+    }
+    case "page": return (b.mfd.page || {}).id !== (a.mfd.page || {}).id ? R(true, `${L}: back to page ${b.mfd.page.id}`) : FAIL(`${L}: page stayed ${a.mfd.page.id}`);
+    case "powerup": return (a.mfd.page || {}).id === "power_up" && (b.mfd.page || {}).id !== "power_up" ? R(true, `${L}: power-up page accepted, page ${b.mfd.page.id}`) : FAIL(`${L}: page ${J((b.mfd.page || {}).id)}`);
     default:
-      // the MFD page rows (flight plan catalog, trip planning, user waypoints, terrain view, TIS, system status, power-up)
+      // the flight plan rows (FPL_ACTIVE, FPL_CATALOG)
       return modeSig(A, u) !== modeSig(B, u) || J(b.mfd && b.mfd.fpl) !== J(a.mfd && a.mfd.fpl) ? R(true, `${L}: ${act}`) : NONE(`${L}: ${act} (nothing to change here)`);
   }
 }
