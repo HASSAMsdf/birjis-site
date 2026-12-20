@@ -141,3 +141,16 @@ test("a split view's parts are named by their place in the whole: left / middle 
     }
   }
 });
+
+test("a second zoom frames its own elements (the parts cache of the focus view is per set of elements)", () => {
+  const L = createLayout(P, CONTROLS, { variant: "2023+" });
+  const [w, h] = SMALL, cam = new THREE.PerspectiveCamera(55, w / h, 0.01, 100), rig = createCameraRig(cam, L, { viewport: { w, h }, reducedMotion: true });
+  const inView = (ids) => ids.every((id) => { cam.updateMatrixWorld(); const v = new THREE.Vector3(...L.frame(L.byId.get(id)).p).project(cam); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1; });
+  const A = ["afcs_ap", "afcs_hdg_mode", "aud_com1", "mfd_softkey_1"], B = ["met_trim_a", "met_trim_b", "ptt_left", "cws"];
+  rig.focus(A, { instant: true }); rig.update(0.016);
+  const pa = rig.pose().pos;
+  assert.ok(inView(A), "the first zoom frames its elements");
+  rig.focus(B, { instant: true }); rig.update(0.016);
+  assert.notDeepEqual(rig.pose().pos, pa, "the second zoom moves the camera");
+  assert.ok(inView(B), "and frames the wheel keys");
+});

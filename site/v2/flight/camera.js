@@ -91,11 +91,11 @@ export function createCameraRig(camera, layout, opts = {}) {
     return { target, D, pxm: vh / 2 / (D * L.tanV), wide: (b - a) / L.tanH >= (d - c) / L.tanV };
   }
   // the parts of a fit preset at this viewport: [{ ids, pts, axis, path, pxm }] (one = not split); cached per preset, variant and
-  // viewport. pxm = px per metre of the part's fit.
+  // viewport, and for "focus" per set of elements too (each zoom frames other ones). pxm = px per metre of the part's fit.
   const partCache = new Map();
   function partsOf(pr) {
     if (!pr || pr.type !== "fit") return [{ ids: null, pts: null, axis: null, path: null }];
-    const key = `${pr.name}|${layout.variant}|${vw}x${vh}`;
+    const key = `${pr.name}|${pr.name === "focus" ? (pr.ids || []).join(",") : ""}|${layout.variant}|${vw}x${vh}`;
     if (partCache.has(key)) return partCache.get(key);
     let out = [{ ids: pr.ids || null, pts: pr.points, axis: null, path: null }];
     const els = Array.isArray(pr.els) ? pr.els : [];
