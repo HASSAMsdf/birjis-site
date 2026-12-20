@@ -26,7 +26,9 @@
 | `sim/params.js` | `makeParams(trainingValuesJson)` → `P` (see below) | Node + browser |
 | `sim/systems.js` | electrical, fuel, magnetos and start, engine (via `sim/engine.js`), oil, vacuum, flaps motor, annunciations, the power of each avionics unit; with `opts.avionics` it drives `sim/avionics.js` (radios, audio panel, AFCS, display units), else its simple radios and autopilot mode logic | Node + browser |
 | `sim/engine.js` | the piston engine and fixed-pitch propeller RPM model (start, run, mixture, magnetos, oil, CHT, EGT, fuel flow); Phase 4 adds thrust | Node + browser |
-| `site/v2/flight/displays.js` | PFD, MFD (map + engine strip), GI 275, the three mechanical standby dials, compass, AoA: canvas 2D | browser |
+| `site/v2/flight/displays.js` | PFD, MFD (map + engine strip), GI 275, the three mechanical standby dials, compass, AoA: canvas 2D | browser (Node tests with a fake canvas) |
+| `site/v2/flight/draw2d.js` | the shared canvas kit of the displays: colours, primitives, panels, the FMS cursor field, the softkey strip (step B3) | Node + browser |
+| `site/v2/flight/pfd_av.js` | the PFD overlays that read `view.av`: top bar, AFCS box, HSI, boxes, windows, inset map, boot screen (step B3) | Node + browser |
 | `site/v2/flight/layout.js` | panel units → cockpit metres, the static panel paint (canvas texture), camera presets | browser |
 | `site/v2/flight/cockpit3d.js` | the three.js cockpit: panel faces, instanced controls, yokes, pedals, screens, highlight | browser |
 | `site/v2/flight/lights.js` | `lightLevels(sw, out, {minV, dispAuto})`: how bright the cockpit's own lights are (panel, pedestal, standby instruments, chart light, displays) from their dimmers, switches and breaker feeds; pure | Node + browser |
@@ -145,14 +147,16 @@ view = { t, variant, power: { pfd, mfd, gi275, gi275Battery, adc, ahrs }, revers
   map: { x_m, z_m, hdg_deg, airport }, units: { altStep: 20 },
   av }   // since step B2: sys.out.av (the whole avionics out) for the displays of steps B3/B4
 ```
-`view.radio` is `sys.out.radio` with `com_active`, `com_stby`, `nav_active`, `nav_stby` as `[radio 1, radio 2]` pairs (displays.js
-`radioPairs`), so the PFD top bar shows COM1/COM2 and NAV1/NAV2, not twice the boxed radio.
+Since step B3 the PFD and MFD draw the avionics from `view.av` (= `sys.out.av`): the top bar from `av.radio`, the AFCS box from
+`av.ap`, the HSI from `av.nav` and `av.pfd` (see "Step B3" below). A view without `av` (systems without avionics, old tests) goes
+through `pfd_av.js` `avView`, which builds the same shape from `view.radio` (`com_active`/`com_stby`/`nav_active`/`nav_stby` pairs or
+the single radio), `view.ap` and `view.nav`; `radioPairs` is gone.
 `air.ias_kt` and `sb.ias_kt` are indicated airspeeds: `modes.js` `indicatedAirspeed(P, kcas, { flapsDeg, altStatic, pitotBlocked })`
 (the calibration of the static source in use, `sys.out.alt_static`; 0 with `sys.out.fail.pitot_blocked`), one function for the explore
 view and the simulation mode. On the ramp `env.alt_ft` is the pressure altitude of the home airport of `data/world.json` (its `elev_ft`,
 with its `qnh_inhg` when the world gives one, else the standard setting `av.std_baro_inhg`) and `rho`/`oat_c` are ISA there, so the
 altimeters set to that setting read the field elevation.
-`createDisplays({ P, variant })` → `{ pfd, mfd, gi275, standby, tick(nowMs, view) → { pfd, mfd, gi275, standby } }` (each a canvas;
+`createDisplays({ P, variant, airport, world, canvas })` → `{ pfd, mfd, gi275, standby, tick(nowMs, view) → { pfd, mfd, gi275, standby } }` (each a canvas;
 `tick` says which ones it redrew so the 3D textures upload only then). The PFD is redrawn at most 30 times a second, the MFD at most
 10, never both in one call; static parts (bezel-free backgrounds, scales, labels) are drawn once to an offscreen canvas and copied.
 An unpowered display is black. Airspeed tape colours from `arc.white/green/yellow/red_low` and the red line `spd.vne`.
@@ -365,3 +369,49 @@ battery charge, and the baro box in the chosen unit. Not in our documents: `conf
 - `ap.key_bc`, `audio.play` and every `mfd.*` key or knob are counted for the avionics (B2) and light like their twins;
   the MFD's radio, BARO/CRS, HDG and ALT SEL knobs share the PFD's state keys. `ap.alt_sel_outer` steps by `afcs.alt_sel_outer_ft`.
 - `restore()` fills a key a saved state does not have with its row's default and maps `legacy` positions (ELT ARM → AUTO).
+
+## Step B3: the PFD draws the avionics (track cessna-flight, decisions ق39–ق41)
+Files: `site/v2/flight/draw2d.js` (the shared canvas kit: colours `C`, `SOFT` strip geometry, `BLINK_MS`, primitives, `panel`,
+`field`, `softkeyStyle`, `drawSoftkeys`), `site/v2/flight/pfd_av.js` (every PFD overlay that reads `view.av`), `displays.js` (layout,
+tapes, attitude, MFD map and engine strip, signatures; it calls the two), test `tests/sim/pfd_draw.test.mjs`.
+
+- `createDisplays({ P, variant, airport, world = null, canvas = null })`: `world` = `data/world.json` (the inset map; `main.js` passes
+  it), `canvas(w, h)` an optional factory for the canvases (Node tests pass a recording fake; default `document.createElement`).
+  `av.terrain_bands_ft` (when `P` has it) colours the inset's terrain.
+- **Softkeys** (both strips): `drawSoftkeys(ctx, keys, now)` draws the 12 `{label, on, enabled}` of `av.out.pfd.softkeys` /
+  `av.out.mfd.softkeys` in the bottom 32 px (`SOFT.y = 736`). A blank label draws nothing; `on` = grey key, black label; not
+  `enabled` = dim label; `WARNING` / `CAUTION` / `ADVISORY` (the ALERTS key, `doAlerts`) blink every `BLINK_MS` between a key filled in
+  the level's colour and the coloured label. B4 calls the same helper for the MFD pages. `softkeysBlink(keys)` says whether the strip
+  must be redrawn for the blink.
+- **Unit phase**: `av.out.pfd/mfd.phase` `"off"` = black, `"boot"` = our own `PFD` / `MFD` `INITIALIZING` screen, `"run"` = the
+  display. `av.out.pfd.eis` (engine start, before the MFD runs) draws the engine strip on the PFD like a reversion.
+- **Top bar** (`drawTopBar(ctx, V, A)`, PFD and MFD): NAV1/NAV2 at the left (standby, arrow, active in green when it is the CDI
+  source, ident), COM1/COM2 at the right (active in green when `audio.mic` is that radio, standby, `TX`/`RX` tag); the cyan tune box
+  on `radio.tune.nav/com`; a red X over a radio without power. Centre: with an active GPS leg `from → to` (or `D→to`) in magenta and
+  DIS / DTK / TRK; else GS / TRK.
+- **AFCS box** (`drawAfcsBar`, from `pfd.afcs`): lateral armed (white) and active (green), AP (`ap_color`) and the AFCS alerts
+  (PFT, PTRM, ... in their colours) in the middle, vertical active, its reference (ALT/VS/FLC) and armed. A mode that changed
+  (`ap.lat.flash`, `ap.vert.flash`) and the AP after a disconnect (`ap.alert.flash`) blink inverted. FD bars from `pfd.fd`
+  (`shown`, `pitch_deg`, `roll_deg`).
+- **HSI** (`drawHsiAv`): `pfd.hsi` `"360"` or `"arc"` (±60°, CDI centred on the aircraft). CDI from `nav.cdi`: source label and
+  colour (GPS magenta, NAV green), course pointer, deviation bar and dots, TO/FROM, GPS scale (ENR/TERM/APR...), OBS/SUSP. GPS
+  without a course (no leg) shows the pointer at `obs.crs` without a deviation bar (the old ramp behaviour). BRG1 (single line) and
+  BRG2 (double line) in cyan with their windows (distance, ident, source); DME window; wind window (`pfd.wind` option 1/2/3, NO WIND
+  DATA); heading bug; HDG/CRS boxes while `pfd.hdgBox`/`crsBox` time out; glideslope / glidepath on the altitude tape; marker box.
+- **Boxes**: transponder (`xpdr`: mode, code, a code typed on the softkeys digit by digit, or the FMS knobs' entry with the pair
+  under the knob boxed (`entryPair`), IDNT, reply R; red X when OFF), selected altitude (`pfd.altSel`, blinking while its `alert`
+  flashes: inverted cyan, yellow for a deviation), baro (`pfd.baro.text`: IN, HPA or STD) and metres (`pfd.altMeters`), minimums
+  (`pfd.minimums`: BARO/TEMP, yellow below, bug on the tape), V-speed tags G/R/X/Y on the speed tape when `pfd.refs.*.on`, VNV
+  target, TRAFFIC, OAT (`pfd.oat.shown`).
+- **Windows** (`drawWindows`, lower right; `pfd.window.kind`): `dto`, `fpl`, `proc`, `nrst`, `tmr`, `alerts`, `dme_tune`, `hold`,
+  `airway`, `tcomp`, the page menu and confirm boxes; the FMS cursor is a cyan box with black text (`field`). Notices
+  (`pfd.notice`) in amber.
+- **Inset map** (`drawInset`, lower left; in reversion the lower-right slot, under an open window): `world.json` airports, runways,
+  VORs, intersections, airways and hills (TOPO / TERRAIN), flight-plan legs (leg `pos`, active leg magenta, direct-to from
+  `gps.from_pos` to `gps.active_pos`), traffic, the map pointer; range and DCLTR level from `pfd.inset`; NO GPS POSITION without a GPS.
+- **Unusual attitude**: past the UA limits the PFD keeps the attitude, tapes and the red chevrons and drops the inset, windows, HSI
+  side windows and HDG/CRS boxes.
+- `sim/avionics.js` adds for the drawing: each `fpl.legs[i].pos` (`[x_m, z_m]` or null) and `nav.gps.active_pos`, `from_pos`,
+  `from_label`.
+- Redraws: the signature of each screen holds the phase, the avionics state that is drawn (`unitSig`) and the blink phase only when
+  something blinks, so a still screen is not redrawn; the PFD at most 30 times a second, as before.
