@@ -110,6 +110,26 @@ test("climb, glide, a held RPM and a coordinated turn; the elevator mode; the sa
   assert.deepEqual(a, b);
 });
 
+test("the trim balances the mean wind: the fdm's turbulence and gusts change nothing in it and are left as they were (review R4)", () => {
+  const go = (w) => {
+    const f = mk({ seed: 4 });
+    f.wind.set(w);
+    for (let i = 0; i < 120; i++) f.step(H, {});   // the turbulence and the gust timeline have a state by now
+    const w0 = f.wind.serialize();
+    const r = trim(P, f, { kias: 90, alt_ft: 4000, hdg_deg: 120, ...AWAY });
+    return { f, r, w0 };
+  };
+  const calm = go({ dir_deg: 300, kt: 25 }), rough = go({ dir_deg: 300, kt: 25, gust_kt: 12, turb: 2 });
+  assert.ok(calm.r.ok && rough.r.ok, `${calm.r.why} / ${rough.r.why}`);
+  assert.notDeepEqual(rough.w0.x, [0, 0, 0], "turbulence is running");
+  assert.deepEqual(rough.r, calm.r, "the same trim, bit for bit");
+  assert.deepEqual(rough.f.wind.serialize(), rough.w0, "the wind's state is untouched");
+  // steady in the mean air; the instant's air (turbulence) is what the fdm's sensors see
+  const d = rough.f.deriv({}, { meanWind: true });
+  for (const x of [...d.dv_b, ...d.dw_b]) assert.ok(Math.abs(x) < 1e-6, `steady in the mean wind: ${x}`);
+  assert.ok(Math.abs(rough.f.sens().kcas - rough.r.kcas) > 0.01, "the sensors see the turbulence of the moment");
+});
+
 test("failures leave the fdm as it was: below the terrain, slower than the stall, a bad target", () => {
   const f = mk({ state: { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, v_b: [50, 0, 3] } });
   const s0 = f.serialize();

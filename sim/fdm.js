@@ -18,7 +18,8 @@
 //   eng  = { thrust_n, torque_nm, rpm }   fuel = { l_gal, r_gal } (tank totals)   load = { front_lb, rear_lb, bag_lb }
 //   Every input keeps its last value when missing (the state holds it).
 // fdm.kin() / sens() / env() / detail()   the snapshot of the state after the last step (fresh objects)
-// fdm.deriv(inp) → { dv_b, dw_b, f_b, nz }  the accelerations at the current state (no change; the trim solver)
+// fdm.deriv(inp, { meanWind }) → { dv_b, dw_b, f_b, nz, wind_b, aero, mass }  the accelerations at the current state (no
+//   change; the trim solver); meanWind: true evaluates them in the mean wind alone (no gusts, no turbulence: the trim's air)
 // fdm.events()       drain the events: gear's raw ones (enriched) and the fdm's own
 // fdm.setState(partial) / setChocks(on) / serialize() / restore(o); fdm.af, fdm.wind, fdm.gear, fdm.ground
 //
@@ -129,14 +130,14 @@ export function createFdm(P, opts = {}) {
 
   // ---------------------------------------------------------------- the loads and the derivatives at one state
   // y = { p, q, v, w }; returns the derivatives and what the loads were made of
-  function evalAt(y, t, mp, ctl, eng, which) {
+  function evalAt(y, t, mp, ctl, eng, which, meanOnly) {
     const qn = qNorm(y.q), R = qToMat(qn);
     const hg = heightAt(y.p[0], y.p[2]);
     const agl = y.p[1] - hg;
     const gnd = agl < nearM ? ground.at(y.p[0], y.p[2]) : { h_m: hg, n_w: [0, 1, 0], surf: null, area: null };
     const kin = { t, pos_w: y.p, q: qn, R_bn: R, v_b: y.v, w_b: y.w, cg_s: mp.cg_s, m: mp.m, agl_m: agl, gnd };
     const ai = air(y.p[1], S.wx);
-    const wv = wind.at({ agl_m: agl, R_bn: R });
+    const wv = meanOnly ? meanAir(agl) : wind.at({ agl_m: agl, R_bn: R });
     let Fx = 0, Fy = 0, Fz = 0, Mx = 0, My = 0, Mz = 0, ao = null, gl = null;
     if (model.aero) {
       ao = aeroLoads(af, mp, kin, ai, wv, ctl, eng, aOut[which] || undefined);
@@ -157,6 +158,11 @@ export function createFdm(P, opts = {}) {
     const dw = [Ii[0][0] * rx + Ii[0][1] * ry + Ii[0][2] * rz, Ii[1][0] * rx + Ii[1][1] * ry + Ii[1][2] * rz, Ii[2][0] * rx + Ii[2][1] * ry + Ii[2][2] * rz];
     const vn = [R[0][0] * v[0] + R[0][1] * v[1] + R[0][2] * v[2], R[1][0] * v[0] + R[1][1] * v[1] + R[1][2] * v[2], R[2][0] * v[0] + R[2][1] * v[1] + R[2][2] * v[2]];
     return { dp: nedToWorld(vn), dq: qDeriv(y.q, w), dv, dw, f_b: [fx, fy, fz], v_ned: vn, kin, air: ai, wind: wv, aero: ao, gear: gl };
+  }
+  // the mean wind alone at a height, as wind.at gives the air (NED, m/s; FROM dir_deg): what a trim balances (review R4)
+  function meanAir(agl) {
+    const wm = wind.mean(agl), to = (wm.dir_deg + 180) * DEG, m = wm.kt * KT;
+    return { w_ned: [m * Math.cos(to) + 0, m * Math.sin(to) + 0, 0], rot_b: [0, 0, 0] };
   }
   const yOf = () => ({ p: S.pos_w, q: S.q, v: S.v_b, w: S.w_b });
   const yAdd = (y, d, k) => ({
@@ -372,14 +378,17 @@ export function createFdm(P, opts = {}) {
     };
   }
 
-  // the accelerations at the current state with these inputs (pure: nothing changes; the trim solver's residuals)
-  function deriv(inp) {
+  // the accelerations at the current state with these inputs (pure: nothing changes; the trim solver's residuals). wind_b:
+  // the air's velocity used, in body axes (R_bnᵀ w_ned); with meanWind the gusts and the turbulence are left out
+  function deriv(inp, o) {
     const keep = { ctl: { ...S.ctl }, eng: { ...S.eng }, fuel: S.fuel, load: S.load };
     applyInputs(inp);
     try {
       const mp = mass();
-      const e = evalAt(yOf(), S.t, mp, ctlOf(), S.eng, 0);
-      return { dv_b: e.dv.slice(), dw_b: e.dw.slice(), f_b: e.f_b.slice(), nz: -e.f_b[2] / G0, aero: e.aero ? { alpha_rad: e.aero.alpha_rad, beta_rad: e.aero.beta_rad, CL: e.aero.CL, CD: e.aero.CD, stalled: { ...e.aero.stalled }, alpha_horn_rad: e.aero.alpha_horn_rad } : null, mass: { m: mp.m, cg_s: mp.cg_s.slice() } };
+      const e = evalAt(yOf(), S.t, mp, ctlOf(), S.eng, 0, !!(o && o.meanWind));
+      const R = e.kin.R_bn, wn = e.wind.w_ned;
+      const wind_b = [0, 1, 2].map((i) => R[0][i] * wn[0] + R[1][i] * wn[1] + R[2][i] * wn[2]);
+      return { dv_b: e.dv.slice(), dw_b: e.dw.slice(), f_b: e.f_b.slice(), nz: -e.f_b[2] / G0, wind_b, aero: e.aero ? { alpha_rad: e.aero.alpha_rad, beta_rad: e.aero.beta_rad, CL: e.aero.CL, CD: e.aero.CD, stalled: { ...e.aero.stalled }, alpha_horn_rad: e.aero.alpha_horn_rad } : null, mass: { m: mp.m, cg_s: mp.cg_s.slice() } };
     } finally {
       S.ctl = keep.ctl; S.eng = keep.eng; S.fuel = keep.fuel; S.load = keep.load;
     }

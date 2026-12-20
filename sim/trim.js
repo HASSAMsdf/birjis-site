@@ -28,7 +28,8 @@
 // "gamma" drops both the climb-rate residual and its unknown: θ settles where the forces balance. Jacobian by central
 // differences, Gaussian elimination with partial pivoting, a step held inside a box and halved until the residual falls.
 // A steady turn has constant body-axis velocities and rates: w_b = ψ̇·[−sin θ, sin φ cos θ, cos φ cos θ].
-// The air is the fdm's mean wind (wind.mean at the height): trim in a wind without gusts or turbulence.
+// The air is the fdm's mean wind (wind.mean at the height): fdm.deriv's meanWind leaves the gusts and the turbulence out of
+// every residual, whatever their state in the fdm (which the trim leaves as it was; review R4).
 
 import { air, tasFromCas, casFromTas, G0, FT, KT, FPM, DEG } from "./atmosphere.js";
 import { qFromEuler, qToMat } from "./vec.js";
@@ -159,7 +160,7 @@ export function trim(P, fdm, target = {}, opts = {}) {
   function resid(x) {
     const b = build(x);
     fdm.setState({ pos_w: [X, Y, Z], q: b.q, v_b: b.v, w_b: b.w });
-    const d = fdm.deriv({ ctl: b.ctl, eng: b.eng });
+    const d = fdm.deriv({ ctl: b.ctl, eng: b.eng }, { meanWind: true });
     const r = [...d.dv_b, ...d.dw_b, d.f_b[1]];
     if (free !== "gamma") {
       const vUp = -(b.R[2][0] * b.v[0] + b.R[2][1] * b.v[1] + b.R[2][2] * b.v[2]);

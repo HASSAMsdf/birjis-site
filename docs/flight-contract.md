@@ -1263,7 +1263,8 @@ fdm.step(h, { ctl, eng, fuel, load })   // every input keeps its last value when
 //   ctl = { elevator, aileron, rudder, brake_l, brake_r, park, steer_deg, flaps_deg, trim }  (sys.out.ctl + flaps_deg + trim)
 //   eng = { thrust_n, torque_nm, rpm }   fuel = { l_gal, r_gal } (tank totals)   load = { front_lb: [l, r], rear_lb, bag_lb: [a, b] }
 fdm.kin() / sens() / env() / detail()   // the snapshot after the last step, fresh objects
-fdm.deriv(inp) → { dv_b, dw_b, f_b, nz, aero: { alpha_rad, beta_rad, CL, CD, stalled, alpha_horn_rad }, mass: { m, cg_s } }
+fdm.deriv(inp, { meanWind }) → { dv_b, dw_b, f_b, nz, wind_b, aero: { alpha_rad, beta_rad, CL, CD, stalled, alpha_horn_rad },
+  mass: { m, cg_s } }   // wind_b = R_bnᵀ·w_ned of the air used; meanWind: true = wind.mean alone (no gusts, no turbulence)
 fdm.events() / setState(partial) / setChocks(on) / serialize() / restore(o)
 fdm.af, fdm.wind, fdm.gear, fdm.ground; getters fdm.t, fdm.crashed ({ cause, t, id } or null), fdm.chocks
 ```
@@ -1339,7 +1340,11 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
   partial pivoting, held inside a box and halved until the max-norm residual falls. A control past ±1 is clamped (aero
   clamps it anyway). Converged = every residual below 1e-7; 3 to 5 iterations, about 1.7 ms per trim (Node 22 here).
 - **Turn**: constant body rates `w_b = ψ̇·[−sin θ, sin φ cos θ, cos φ cos θ]` with the ball centred; φ is the Euler bank.
-- **Wind**: the fdm's mean wind at that height (`wind.mean`), no gusts and no turbulence; `v_b` is over the ground.
+- **Wind**: the fdm's mean wind at that height (`wind.mean`), no gusts and no turbulence: every residual is
+  `fdm.deriv(inp, { meanWind: true })`, so the turbulence and gust state of the fdm's wind change nothing in the trim and
+  are left as they were (review R4: the trim balanced one frozen instant of the turbulence while it reported the mean air's
+  α, β and KCAS). The trimmed fdm's `sens()` and `env()` show the air of the moment, turbulence included. `v_b` is over the
+  ground.
 - **The ground**: `ok: false` ("below the terrain's clearance") when the CG is within the farthest contact's reach of
   `ground.height(x_m, z_m)`. The IM's sea-level points are below every place in the world (lowest terrain 540 ft): give the
   fdm a ground far down, e.g. `{ at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 }`.
