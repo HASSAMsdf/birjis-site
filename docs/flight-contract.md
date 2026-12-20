@@ -1428,3 +1428,45 @@ a ground 2 km down (no ground effect).
 
 The stall agreement is partly by construction: F4 set the ratios of `fdm.clmax_flaps` from these three speeds (ق84). The
 rest came out of the geometry and the game values with no tuning.
+
+## Phase 4, lane 1 (systems hook, calibration)
+Step F9 (decisions ق96–ق98) as built. It adds to the sections above; where they differ, this wins.
+
+### `fdm.env()` gains `crash_cause` (ق97)
+- `crash_cause` = `fdm.crashed.cause` (`prop_strike`, `terrain`, `structural`, `gear_collapse`, `wingtip`, `belly`,
+  `nose_over`), `null` without a crash. `crashed` stays the boolean. A `setState` with a pose clears both.
+- `sim/systems.js` keeps the finite numbers and the booleans of an env, and now also `crash_cause` when it is a non-empty
+  string (the only text it keeps). The loop (F13) hands `fdm.env()` over as it is.
+
+### New outputs and inputs of `sim/systems.js`
+- `out.eng.thrust_n`, `out.eng.torque_nm` (ق96): `engine.propThrust(rpm, tas_ms, rho)` and `engine.propTorque(...)` at this
+  step's RPM and the env's `tas_ms` and `rho` (`RHO0` without a density), the same bits. `out.eng.rpm` as before. The FDM
+  takes `eng = { thrust_n, torque_nm, rpm }` = these three; in the loop it reads the out of the previous systems step (one
+  step, 1/120 s, late). Stopped: 0, 0, 0 standing; a stopped propeller in moving air gives its drag (negative thrust).
+- `env.ap_trim` (ق96): the autopilot's trim servo, a rate command −1..1 (+ nose up; clamped; missing = 0). It moves
+  `sw["ctl.trim"]` (= `out.trim`, the FDM's `ctl.trim`) at `ap_trim × sys.met_trim_rate` per second, stopping at the wheel's
+  ends. It does not run, in this order of reasons, when: MET is commanded (`met`; MET wins and the AFCS disconnects the AP),
+  the AP has no power (`power`), AP DISC / TRIM INT is held (`interrupt`), the trim motor failed (`trim_fail`, failure
+  `afcs_trim`: PTRM, the AP stays on), the AFCS failed (`system`, failure `afcs_system`), the AP is off (`ap_off`), CWS is held
+  (`cws`), or the AFCS says MET is not available (`unavailable`). Without the avionics the AP's power, on, DISC and CWS are
+  read from the simple AP state (no `unavailable`).
+- `out.autotrim = { cmd, rate, held }`: the command of this step, the rate the wheel moved at (1/s, + nose up) and the
+  reason above, or `null` when it ran or had no command.
+- ELT (ق97, changes ق68): the impact switch fires on the rising edge of `env.impact_g >= elt.auto_g` (state `eltG`, saved;
+  a state without it takes it from the env it kept). The edge is used up in any mode, so RESET then AUTO over the same wreck
+  (whose `impact_g` the FDM keeps) does not start it again; an impact after the env's `impact_g` fell below the threshold does.
+  Real steps only (dt > 0), as before.
+- A crash (ق97): `env.crash_cause` (or `env.crashed === true`, cause `"crash"`) stops the engine at the first real step
+  that carries it, every cause, with the event `stop { reason: "crash", cause }` when the engine was turning. While the env
+  carries the crash the engine cannot turn: no starter, no windmilling, `rpm` 0, `running` false (state `crash`, saved).
+  It ends with the env's crash (the FDM's reset); the engine then starts normally. `out.crash = null | { cause }`.
+
+### Constants (ق98)
+- `sim/systems.js`, `sim/engine.js`, `site/v2/flight/modes.js`, `site/v2/flight/main.js`, `tools/flight/controls_expect.mjs`
+  and `tools/flight/controls_check.mjs` import `KT` and `RHO0` from `sim/atmosphere.js`; `KT_MS = 0.514444` and
+  `RHO0 = 1.225` are gone (tested by `tests/sim/systems_fdm.test.mjs`). Largest change of a probed number: relative 8.6e-7.
+
+### Tests
+`tests/sim/systems_fdm.test.mjs` (8 tests): the constants, the thrust and torque, a mini loop (FDM ↔ systems) holding the
+air start's trimmed flight, the autotrim and its stops, the ELT once per crash, a prop strike, a terrain and a structural
+crash from the FDM stopping the engine until `setState`.
