@@ -1030,11 +1030,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "PFD CLR: window dto cleared; PFD CLR: menu cleared"
+    "how": "PFD CLR: window dto closed; PFD CLR: page menu closed"
    },
    "air": {
     "ok": true,
-    "how": "PFD CLR: window dto cleared; PFD CLR: menu cleared"
+    "how": "PFD CLR: window dto closed; PFD CLR: page menu closed"
    }
   },
   "com_ff": {
@@ -1633,11 +1633,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "MFD CLR held: default page"
+    "how": "MFD CLR: window dto closed; MFD CLR: page menu closed; MFD CLR held: default page nav_map, nothing open"
    },
    "air": {
     "ok": true,
-    "how": "MFD CLR held: default page"
+    "how": "MFD CLR: window dto closed; MFD CLR: page menu closed; MFD CLR held: default page nav_map, nothing open"
    }
   },
   "mfd_com_ff": {

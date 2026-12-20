@@ -238,10 +238,22 @@ function judgeFms(row, A, B, ctx, op) {
       if (u === "mfd") return (b.page && b.page.id) !== (a.page && a.page.id) ? R(true, `MFD FPL: page ${a.page.id} -> ${b.page.id}`) : FAIL("MFD FPL: page unchanged");
       return win(a) === "fpl" ? (win(b) !== "fpl" ? R(true, "PFD FPL: flight plan window closed") : FAIL("fpl stayed")) : win(b) === "fpl" ? R(true, "PFD FPL: flight plan window opened") : a.window ? NONE("PFD FPL: another window is open") : FAIL("PFD FPL: no window");
     case "proc": return win(a) === "proc" ? (win(b) !== "proc" ? R(true, `${U} PROC: procedures window closed`) : FAIL("proc stayed")) : win(b) === "proc" ? R(true, `${U} PROC: procedures window opened`) : a.window ? NONE(`${U} PROC: another window is open`) : FAIL(`${U} PROC: no window`);
-    case "clr":
-      if (op.held && u === "mfd") return R(true, "MFD CLR held: default page", ch);
-      if (a.menu || a.window || a.cursor || a.confirm) return ch ? R(true, `${U} CLR: ${a.menu ? "menu" : a.window ? `window ${win(a)}` : a.confirm ? "question" : "cursor"} cleared`) : FAIL(`${U} CLR: nothing cleared`);
+    case "clr": {
+      // held on the MFD for av.clr_hold_s (the avionics' own clock, out.av.t, between the two snaps): the default page with
+      // nothing open (sim/avionics.js clrHold). A shorter press acts at once, as a press: the question, the menu, the window
+      // (or its entry) or the cursor in front is cleared, and nothing new opens
+      const dflt = ctx.AV.pages.mfd.default_page;
+      if (u === "mfd" && op.held && num(av(B).t) - num(av(A).t) >= ctx.P.v("av.clr_hold_s") - 1e-6) {
+        const home = b.page && b.page.id === dflt && !b.menu && !b.window && !b.confirm && !b.cursor && b.level === "top";
+        return home ? R(true, `MFD CLR held: default page ${dflt}, nothing open`, ch) : FAIL(`MFD CLR held: page ${b.page && b.page.id}, open ${J([!!b.menu, win(b), !!b.confirm, !!b.cursor])}`);
+      }
+      if (b.menu && !a.menu || b.confirm && !a.confirm || b.window && !a.window) return FAIL(`${U} CLR opened something (${b.menu ? "menu" : b.confirm ? "question" : `window ${win(b)}`})`);
+      if (a.confirm) return !b.confirm ? R(true, `${U} CLR: question «${a.confirm.prompt}» cancelled`) : FAIL(`${U} CLR: question still open`);
+      if (a.menu) return !b.menu ? R(true, `${U} CLR: page menu closed`) : FAIL(`${U} CLR: menu still open`);
+      if (a.window) return !b.window ? R(true, `${U} CLR: window ${win(a)} closed`) : ch && win(b) === win(a) ? R(true, `${U} CLR: entry in the ${win(a)} window cleared`) : FAIL(`${U} CLR: window ${win(a)} not cleared`);
+      if (a.cursor) return !b.cursor || ch ? R(true, `${U} CLR: ${b.cursor ? "entry under the cursor cleared" : "cursor removed"}`) : FAIL(`${U} CLR: cursor not cleared`);
       return ch ? R(true, `${U} CLR`) : NONE(`${U} CLR: nothing to clear`);
+    }
     case "ent":
       if (win(a) === "dto" && !a.window.found && !ch) return NONE(`${U} ENT: no waypoint with the ident "${a.window.ident}", nothing to confirm`);
       if (a.menu || a.window || a.cursor || a.confirm || (a.page && a.page.id === "power_up") || (u === "mfd" && a.map && a.map.pan)) return ch || J(av(A).nav) !== J(av(B).nav) ? R(true, `${U} ENT: entry confirmed (${win(a) || (a.menu ? "menu" : a.cursor ? "cursor" : a.page ? a.page.id : "")})`) : FAIL(`${U} ENT: nothing confirmed`);

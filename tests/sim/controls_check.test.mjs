@@ -152,3 +152,29 @@ test("review B6-B: the flight plan keys behind the FPL key are judged by their q
   // IMPORT: the notice that there is no data card; without it the key did nothing
   assert.equal(judge(rowOf("mfd_softkey_8"), A, fakeOf(A, (X) => { X.sw["mfd.softkey_8"] = (Number(X.sw["mfd.softkey_8"]) || 0) + 1; }), ctx).ok, false, "IMPORT without a notice");
 });
+
+test("review B6-B R3: a short MFD CLR press clears what is open; only a press held av.clr_hold_s is judged as the default-page hold", () => {
+  const row = rowOf("mfd_clr");
+  const { s, env } = sysIn("cockpit");
+  s.press("mfd_direct_to"); s.release("mfd_direct_to"); runFor(s, 0.2, env);
+  const A = snap(s, env);
+  s.press("mfd_clr"); runFor(s, 0.1, env);
+  const B = snap(s, env);
+  assert.equal(B.held["mfd.clr"], true, "still held at the second snap");
+  const r = judge(row, A, B, ctx);
+  assert.deepEqual([r.ok, r.effect], [true, true], r.how);
+  assert.match(r.how, /window dto closed/);
+  // the wrong effect: the window stays and a menu opens
+  assert.equal(judge(row, A, fakeOf(B, (X) => { X.out.av.mfd.window = A.out.av.mfd.window; X.out.av.mfd.menu = { items: [] }; }), ctx).ok, false, "CLR opened a menu");
+  // the window stays and nothing changes
+  assert.equal(judge(row, A, fakeOf(A, (X) => { X.sw["mfd.clr"] = B.sw["mfd.clr"]; X.held["mfd.clr"] = true; }), ctx).ok, false, "CLR cleared nothing");
+  // held long enough on another page: the default page; held long but still on the other page fails
+  const t = sysIn("cockpit").s;
+  t.turn("mfd_fms_outer", 1); runFor(t, 0.2, env);
+  const A2 = snap(t, env);
+  t.press("mfd_clr"); runFor(t, ctx.P.v("av.clr_hold_s") + 0.2, env);
+  const B2 = snap(t, env);
+  const r2 = judge(row, A2, B2, ctx);
+  assert.deepEqual([r2.ok, r2.effect, B2.out.av.mfd.page.id], [true, true, ctx.AV.pages.mfd.default_page], r2.how);
+  assert.equal(judge(row, A2, fakeOf(B2, (X) => { X.out.av.mfd.page = A2.out.av.mfd.page; }), ctx).ok, false, "held but the page stayed");
+});
