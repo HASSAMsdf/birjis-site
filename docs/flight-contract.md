@@ -1293,7 +1293,10 @@ fdm.af, fdm.wind, fdm.gear, fdm.ground; getters fdm.t, fdm.crashed ({ cause, t, 
   and below 0 flaps down (the IM gives no negative limit with flaps). `crash { cause: "structural", nz }`: nz above
   `limit.ultimate_factor` × the positive limit, or below that factor × `load.neg_flaps_up`. `touchdown` and `liftoff` get
   `kias`; a touchdown on a runway gets `airport`, `rwy` (the end whose heading is nearest the aircraft's), `x_from_thr_m`
-  (along that end's heading from its threshold) and `cl_dev_m` (+ right of the centreline). `bounds { x_m, z_m }` once on
+  (along that end's heading from its threshold) and `cl_dev_m` (+ right of the centreline). Both are the **CG's** place at
+  the step of the touchdown (review R1: the touching wheel is half the track off the centreline of a centred landing); the
+  runway is the one under the touching wheel, else the one under the CG; `x_m`, `z_m` stay gear's, the wheel's contact
+  patch. `bounds { x_m, z_m }` once on
   leaving. setState and restore set the flags without events (a teleport is not a transition).
 - **Crash** (ق91): the first crash of a step is kept (`gear`'s in their order, then the structural one); the velocities are
   zeroed and `impact_g` = max(the step's longitudinal deceleration, |u before the step| / (h·g0)): the stop itself is the
@@ -1376,7 +1379,8 @@ pilot.flaring        // true once the flare law has taken over
   wings level, ball centred, no events. An approach to runway 27 at 65 KIAS, flaps 30 and 500 fpm down, aimed 300 m past the
   threshold, idle and flare at 20 ft, brakes 0.6 on the wheels: one `touchdown` and no other event, on the mains, nose up,
   under `limit.sink_fps`, within 3 m of the centreline, stopped on the runway. The run prints the touchdown (this model,
-  uncalibrated: main_l, 3.9 fps, 56 KIAS, 2.7° nose up, 321 m past the threshold, 1.4 m left, stopped 256 m later).
+  uncalibrated: main_l, 3.9 fps, 56 KIAS, 2.7° nose up, 321 m past the threshold, 0.1 m left, stopped 256 m later; before review R1 the place was the
+  left wheel's patch and read 1.4 m left).
 
 ### The first, uncalibrated numbers (ق95)
 `tests/sim/trim.test.mjs` prints them (`t.diagnostic`) next to the IM's rows. The asserts are loose sanity bounds, so F10

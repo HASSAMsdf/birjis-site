@@ -265,19 +265,33 @@ test("no NaN from rest to 90 m/s in every direction, attitude and rate, in the a
   assert.equal(n, 60);
 });
 
-test("events: a touchdown on runway 27 says where (threshold distance, centreline offset) and how fast", () => {
+test("events: a touchdown on runway 27 says where the aircraft is (its CG past the threshold and off the centreline) and how fast", () => {
   const thr = XSDR.runways[0].ends[1].thr;   // 27: landing west from the east end
-  const f = mk({ state: { x_m: thr[0] - 350, z_m: thr[1] + 1.5, msl_m: ELEV + 2.2, hdg_deg: 270, pitch_deg: 5, v_b: [30, 0, 0.5] } });
-  const ev = run(f, 5, { ctl: { flaps_deg: 30 }, eng: { thrust_n: 0 } }, (ff, e) => e.some((x) => x.kind === "touchdown"));
-  const td = ev.find((e) => e.kind === "touchdown");
+  const td0 = (state, ctl) => {
+    const f = mk({ state });
+    let cg = null;
+    const ev = run(f, 5, { ctl, eng: { thrust_n: 0 } }, (ff, e) => { if (e.some((x) => x.kind === "touchdown")) { cg = ff.kin().pos_w; return true; } });
+    return { f, td: ev.find((e) => e.kind === "touchdown"), ev, cg };
+  };
+  const { f, td, ev, cg } = td0({ x_m: thr[0] - 350, z_m: thr[1] + 1.5, msl_m: ELEV + 2.2, hdg_deg: 270, pitch_deg: 5, v_b: [30, 0, 0.5] }, { flaps_deg: 30 });
   assert.ok(td, JSON.stringify(ev));
   assert.equal(td.airport, "XSDR");
   assert.equal(td.rwy, "27");
-  near(td.x_from_thr_m, thr[0] - td.x_m, 1e-9, "distance past the threshold");
-  near(td.cl_dev_m, -(td.z_m - thr[1]), 1e-9, "centreline (+ right: north of it on 27)");
+  // the place is the CG's at the step of the touchdown; x_m, z_m stay the touching wheel's contact patch (gear's)
+  near(td.x_from_thr_m, thr[0] - cg[0], 1e-9, "distance past the threshold");
+  near(td.cl_dev_m, -(cg[2] - thr[1]), 1e-9, "centreline (+ right: north of it on 27)");
   assert.ok(td.cl_dev_m < 0 && td.cl_dev_m > -2, `south of the centreline is left on 27: ${td.cl_dev_m}`);
   assert.ok(td.kias > 30 && td.kias < 70, `kias ${td.kias}`);
   assert.equal(f.detail().flags.inAir, false);
+  // banked 3° right with the CG on the centreline: the right main touches first, about half the track right of the CG; the
+  // aircraft is still near the centreline (review R1: the wheel's patch read 1.4 m off for a 0.1 m landing)
+  const half = Math.abs(AF.contacts.find((c) => c.id === "main_r").pos_s[1]);
+  const static_h = mk({ state: { x_m: thr[0] - 350, z_m: thr[1], hdg_deg: 270, onGround: true } }).kin().pos_w[1];
+  const b = td0({ x_m: thr[0] - 350, z_m: thr[1], msl_m: static_h + 0.3, hdg_deg: 270, pitch_deg: 5, roll_deg: 3, v_b: [28, 0, 0.8] }, { flaps_deg: 30, elevator: 0.2 });
+  assert.ok(b.td && b.td.wheel === "main_r", JSON.stringify(b.ev));
+  near(b.td.cl_dev_m, -(b.cg[2] - thr[1]), 1e-9, "the CG's offset");
+  assert.ok(Math.abs(b.td.cl_dev_m) < 0.6, `near the centreline: ${b.td.cl_dev_m} m`);
+  near(-(b.td.z_m - thr[1]) - b.td.cl_dev_m, half, 0.3, "the wheel's patch is about half the track right of the CG");
 });
 
 test("events: the stall horn on and off, the stall of both wings; teleports are not transitions", () => {

@@ -252,9 +252,13 @@ export function createFdm(P, opts = {}) {
   }
 
   // ---------------------------------------------------------------- limits and events
-  function runwayPlace(x, z, hdgDeg) {
+  // where on a runway the aircraft is: its CG (x, z) along and across the runway; the runway is the one under the wheel that
+  // touched (ax, az), else the one under the CG. Not the wheel's own patch: a centred landing on one main wheel would read
+  // half the track off the centreline (review R1)
+  function runwayPlace(x, z, hdgDeg, ax, az) {
     if (!world) return null;
-    const g = ground.at(x, z);
+    let g = ground.at(ax, az);
+    if (!g.area || g.area.kind !== "runway") g = ground.at(x, z);
     if (!g.area || g.area.kind !== "runway") return null;
     const ap = (world.airports || []).find((a) => a.ident === g.area.airport);
     const rw = ap && (ap.runways || []).find((r) => r.id === g.area.id);
@@ -277,7 +281,7 @@ export function createFdm(P, opts = {}) {
       const o = { ...e };
       if (e.kind === "touchdown" || e.kind === "liftoff") o.kias = kiasOf(s);
       if (e.kind === "touchdown") {
-        const rp = runwayPlace(num(e.x_m, S.pos_w[0]), num(e.z_m, S.pos_w[2]), s.psi * RAD);
+        const rp = runwayPlace(S.pos_w[0], S.pos_w[2], s.psi * RAD, num(e.x_m, S.pos_w[0]), num(e.z_m, S.pos_w[2]));
         if (rp) Object.assign(o, rp);
         F.inAir = false;
       }
