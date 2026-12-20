@@ -1143,3 +1143,9 @@ still hold; these are additions and the exact meanings the text left open).
 - State: `{ v: 1, seed, rng, set, t, x: [u, v, w], next_gust_t, gusts: [{ t0, dur, kt, dir_deg }], gv: [n, e] }`.
 - New rows (after `turb.high_base_ft`): `turb.sigma_w_k`, `turb.low_coef`, `turb.low_exp` (MIL-F-8785C form, to verify),
   `turb.h_min_ft`, `turb.v_min_ms` (game). `gust.rise_s` is the whole gust's duration, now [2, 5] s (game).
+
+### `sim/ground.js` (F5, ق86)
+- It imports `FT` from `sim/atmosphere.js` (the units rule of ق74 wins over «nothing» in the import table) and nothing else.
+- `ground.pavedAt(x, z)` → the `area` alone (null on grass), for callers that need no height.
+- The normal's central differences use a 1 m half step (a numerical-method constant in the code). Every paved feature of
+  an airport is skipped at once when the point is outside that airport's box (the features' extent ± their width).
