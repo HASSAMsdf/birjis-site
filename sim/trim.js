@@ -239,9 +239,13 @@ function trimFrom(P, fdm, t, opts, saved) {
   let ok = res < TOL;
   if (!ok && !why) why = `not converged in ${it} iterations (residual ${res})`;
   const b = cur.b, d = cur.d;
-  // a control past its travel converges to nothing useful: aero holds every input to −1..1
-  for (const [k, v] of [[handsOff ? "trim" : "elevator", x[4]], ["aileron", x[5]], ["rudder", x[6]]]) {
-    if (ok && Math.abs(v) > 1) { ok = false; why = `${k} past its travel (${v})`; }
+  // a control the iterations held at its stop (aero holds every input to −1..1): when the solver then gives up, that is the
+  // reason to report, not the line search's or the Jacobian's symptom (review R7). A trim that converges with a control
+  // exactly at its stop is a real one.
+  if (!ok) {
+    for (const [k, v] of [[handsOff ? "trim" : "elevator", x[4]], ["aileron", x[5]], ["rudder", x[6]]]) {
+      if (Math.abs(v) >= 1) { why = `${k} at its stop (${v}): ${why}`; break; }
+    }
   }
   if (ok && free === "power" && x[7] < 0) { ok = false; why = "negative RPM"; }
 

@@ -1339,7 +1339,7 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
   rate. A free "gamma" drops both the climb-rate residual and its unknown: θ settles
   where the forces balance. The Jacobian is by central differences; the step is solved by Gaussian elimination with
   partial pivoting, held inside a box and halved until the max-norm residual falls. A control past ±1 is clamped (aero
-  clamps it anyway). Converged = every residual below 1e-7; 3 to 5 iterations, about 1.7 ms per trim (Node 22 here).
+  clamps it anyway), and remembered for the failure message. Converged = every residual below 1e-7; 3 to 5 iterations, about 1.7 ms per trim (Node 22 here).
 - **Turn**: constant body rates `w_b = ψ̇·[−sin θ, sin φ cos θ, cos φ cos θ]` with the ball centred; φ is the Euler bank.
   In a wind the turn is steady in the air mass: the air-relative velocity is constant, while the velocity over the ground
   keeps turning (`dv_b = −w_b × wind_b`, not 0; review R3: with `dv_b = 0` a 30° turn in 25 kt drifted 255 ft and 11 kt
@@ -1360,7 +1360,9 @@ trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed stat
   target's load or fuel went in restores the fdm the same way first (review R8: the load stayed behind and the pending
   events were lost).
 - **Failures it reports** (`why`): not converged, a singular Jacobian (a control at its stop or a stall), no descent, a
-  control past its travel, a negative RPM. A stalled or horn state can converge (the stall search uses it): read `stalled`
+  negative RPM. When the iterations held a control at ±1 and the solver then gives up, `why` starts with that control:
+  `"trim at its stop (1): no descent (the line search failed)"` (review R7: the old «past its travel» check could never
+  fire, the control being clamped inside the loop). A trim that converges with a control exactly at ±1 is a real one. A stalled or horn state can converge (the stall search uses it): read `stalled`
   and `horn`.
 - Tests: `tests/sim/trim.test.mjs`.
   - 18 cases converge: 65/90/120 KIAS flaps up, 70 flaps 10, 65 and 80 flaps 30, each at 2550 lb at the forward limit,

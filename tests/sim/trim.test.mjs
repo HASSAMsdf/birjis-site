@@ -169,6 +169,16 @@ test("failures leave the fdm as it was: below the terrain, slower than the stall
   assert.throws(() => trim(P, f, { alt_ft: 3000, power: { rpm: 2300 }, free: "power" }), /free power/);
 });
 
+test("a trim that needs more than a control's travel says which control is at its stop (review R7)", () => {
+  const f = createFdm(P, { af: AF, ground: DEEP });
+  const tg = { kias: 60, alt_ft: 0, vs_fpm: -500 };   // slow, flaps up: the trim wheel near its nose-up stop already wings level
+  const level = trim(P, f, tg);
+  assert.ok(level.ok && level.ctl.trim > 0.7 && level.ctl.trim < 1, `${level.why} ${level.ctl.trim}`);
+  const steep = trim(P, f, { ...tg, bank_deg: 30 });
+  assert.equal(steep.ok, false);
+  assert.match(steep.why, /^trim at its stop \(1\)/, steep.why);
+});
+
 test("a misuse or a failure leaves the fdm exactly as it was, the target's load and the pending events too (review R8)", () => {
   const f = mk({ state: { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, v_b: [60, 0, 2] } });
   f.step(H, {});
