@@ -186,10 +186,13 @@ function onPage(variant = "2017-2022", texts = stubTexts()) {
   return u;
 }
 const ids = (u) => u.K.ids;
-// from GROUP or CHECKLIST, ENT accepts the field until the cursor is on the items (CRG p104 steps 3-5)
-const toItems = (u) => { for (let i = 0; i < 3 && u.K.field !== "items"; i++) u.press("mfd_ent"); assert.equal(u.K.field, "items"); };
+// from GROUP the large knob goes on to CHECKLIST (p104 step 4), and ENT there puts the cursor on the first item (step 5)
+const toItems = (u) => {
+  for (let i = 0; i < 3 && u.K.field !== "items"; i++) { if (u.K.field === "group") u.turn("mfd_fms_outer", 1); else u.press("mfd_ent"); }
+  assert.equal(u.K.field, "items");
+};
 
-test("CHKLIST opens the page on the first list; the large knob moves GROUP -> CHECKLIST -> items, the small knob changes the field", () => {
+test("CHKLIST opens the page on the current item; the large knob moves items -> CHECKLIST -> GROUP and back, the small knob changes the field", () => {
   const u = onPage();
   assert.equal(u.M.page.id, "nav_map");
   assert.equal(u.key("CHKLIST").enabled, true);
@@ -197,18 +200,21 @@ test("CHKLIST opens the page on the first list; the large knob moves GROUP -> CH
   assert.equal(u.M.page.id, "checklist");
   assert.deepEqual(u.labels().filter(Boolean), ["ENGINE", "CHECK", "RETURN", "EXIT", "EMERGCY"]);
   assert.equal(u.K.available, true);
-  assert.equal(u.K.field, "group", "the cursor starts on the GROUP field");
-  assert.deepEqual([ids(u).group, ids(u).list, ids(u).item], ["normal", "preflight_cabin", null]);
-  // large knob: GROUP -> CHECKLIST -> the items, and back
-  u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "list");
-  u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "items"); assert.equal(ids(u).item, ST.groups[0].lists[0].items[0].id);
+  // the cursor starts on the current item (the first item of the first list): checklist_page.cursor_start
+  assert.equal(u.K.field, "items", "the cursor starts on the items");
+  assert.deepEqual([ids(u).group, ids(u).list, ids(u).item], ["normal", "preflight_cabin", ST.groups[0].lists[0].items[0].id]);
+  // large knob back: CHECKLIST, then GROUP; on again: CHECKLIST, the items
   u.turn("mfd_fms_outer", -1); assert.equal(u.K.field, "list");
   u.turn("mfd_fms_outer", -1); assert.equal(u.K.field, "group");
+  u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "list");
+  u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "items"); assert.equal(ids(u).item, ST.groups[0].lists[0].items[0].id);
+  u.turn("mfd_fms_outer", -2); assert.equal(u.K.field, "group");
   // small knob on GROUP: the emergency group, and back
   u.turn("mfd_fms_inner", 1); assert.equal(ids(u).group, "emergency"); assert.equal(ids(u).list, "em_fire_start");
   u.turn("mfd_fms_inner", -1); assert.equal(ids(u).group, "normal");
-  // ENT accepts the group (to CHECKLIST); small knob picks a list; ENT goes to its items
-  u.press("mfd_ent"); assert.equal(u.K.field, "list");
+  // ENT accepts the group and the cursor stays on GROUP (checklist_page.ent_group); the large knob goes on to CHECKLIST
+  u.press("mfd_ent"); assert.equal(u.K.field, "group");
+  u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "list");
   u.turn("mfd_fms_inner", 5); assert.equal(ids(u).list, "runup");
   u.press("mfd_ent"); assert.equal(u.K.field, "items"); assert.equal(u.K.item, 0);
   // either knob scrolls the items
@@ -216,6 +222,47 @@ test("CHKLIST opens the page on the first list; the large knob moves GROUP -> CH
   u.turn("mfd_fms_outer", 1); assert.equal(u.K.item, 3);
   u.turn("mfd_fms_outer", -3); assert.equal(u.K.item, 0);
   u.turn("mfd_fms_outer", -1); assert.equal(u.K.field, "list", "large knob back from the first item: the CHECKLIST field");
+  // leaving and opening again: the cursor is back on the current item of the list left (runup, item 0)
+  u.soft("EXIT"); assert.equal(u.M.page.id, "nav_map");
+  u.soft("CHKLIST"); assert.equal(u.K.field, "items"); assert.equal(ids(u).list, "runup");
+  // a turn of several detents is that many steps: from the first item four back are CHECKLIST, GROUP, then two page groups (NRST, AUX)
+  u.turn("mfd_fms_outer", -4); assert.equal(u.M.page.group, "AUX");
+});
+
+// review of B6-A (F2): the procedures of CRG p104 (steps 1-6) and p105 (emergency, steps 1-4) followed literally, key by key. "Turn the
+// large FMS knob to select GROUP" is turning it back until the cursor is on GROUP (the fields sit above the items), and the page must
+// never be left on the way; "turn the large knob to select CHECKLIST" after the ENT of step 3 is one turn on.
+test("CRG p104 steps 1-6 and p105 steps 1-4, followed literally, open and check the wanted list", () => {
+  for (const v of VARIANTS) {
+    const u = onPage(v);
+    const want = { g: "emergency", l: "em_low_volts" };
+    // p104 1) CHKLIST
+    u.soft("CHKLIST"); assert.equal(u.M.page.id, "checklist", v);
+    // 2) turn the large knob to the GROUP field (back, at most the items above the cursor plus CHECKLIST)
+    let turns = 0;
+    while (u.K.field !== "group" && turns < 30) { u.turn("mfd_fms_outer", -1); turns++; assert.equal(u.M.page.id, "checklist", `${v} step 2 stays on the page`); }
+    assert.equal(u.K.field, "group", `${v} step 2 reaches GROUP`); assert.equal(turns, 2, `${v} two turns from the first item`);
+    // 3) the small knob to the group, ENT
+    u.turn("mfd_fms_inner", u.K.groups.findIndex((g) => g.id === want.g) - u.K.group); u.press("mfd_ent");
+    assert.equal(ids(u).group, want.g); assert.equal(u.K.field, "group", `${v} step 3: ENT keeps the cursor on GROUP`);
+    // 4) the large knob to the CHECKLIST field: one turn on
+    u.turn("mfd_fms_outer", 1); assert.equal(u.K.field, "list", `${v} step 4 reaches CHECKLIST`);
+    // 5) the knob to the list, ENT: the first item in the white box
+    const li = u.K.groups[u.K.group].listIds.indexOf(want.l);
+    u.turn("mfd_fms_inner", li - u.K.list); u.press("mfd_ent");
+    assert.deepEqual([ids(u).list, u.K.field, u.K.item], [want.l, "items", 0], `${v} step 5`);
+    // 6) ENT checks the selected item and selects the next; CHECK does the same
+    u.press("mfd_ent"); u.soft("CHECK");
+    assert.deepEqual(u.K.items.map((x) => x.checked).slice(0, 3), [true, true, false], `${v} step 6`); assert.equal(u.K.item, 2);
+    assert.equal(ids(u).list, want.l, `${v} no other list was touched`);
+    // p105: EXIT, then 1) CHKLIST 2) EMERGCY 3) the knob to the emergency list, ENT 4) ENT checks
+    u.soft("EXIT"); u.soft("CHKLIST"); u.soft("EMERGCY");
+    assert.deepEqual([ids(u).group, u.K.field], ["emergency", "list"], `${v} p105 step 2`);
+    const fi = u.K.groups[u.K.group].listIds.indexOf("em_fire_flight");
+    u.turn("mfd_fms_inner", fi - u.K.list); u.press("mfd_ent");
+    assert.deepEqual([ids(u).list, u.K.field, u.K.item], ["em_fire_flight", "items", 0], `${v} p105 step 3`);
+    u.press("mfd_ent"); assert.equal(u.K.items[0].checked, true, `${v} p105 step 4`); assert.equal(u.K.item, 1);
+  }
 });
 
 test("ENT checks the item and selects the next; CLR and UNCHECK remove a check; ENT on a checked item moves on", () => {

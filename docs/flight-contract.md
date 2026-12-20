@@ -613,9 +613,14 @@ Decisions ق61–ق66. CRG = Cockpit Reference Guide (p104-105 the checklist pag
 ### The page (`sim/avionics.js`, `out.av.mfd.chklist`)
 `{ available, field: "group"|"list"|"items", group, list, item, groups: [{ id, name, emergency, lists, listIds }], items: [{ id, text,
 action, checked }], finished, hasNext, goNext, canReturn, ids: { group, list, item } }`.
-- CHKLIST (top row, softkey 12) or the large FMS knob after NRST opens the page; the cursor starts on GROUP.
-- Large knob: GROUP → CHECKLIST → items and back (backwards from GROUP: the previous page group). Small knob: the group / the
-  list / the item. ENT on GROUP or CHECKLIST accepts and moves on (CRG p104 steps 2-5).
+- CHKLIST (top row, softkey 12) or the large FMS knob after NRST opens the page; each time it opens the cursor is on the current item
+  of the current list (`cursor_start`, `confirmed:false`: the CRG does not say; p104 steps 2 and 4 turn the large knob to reach GROUP,
+  then CHECKLIST, which needs a cursor on neither).
+- Large knob: the items (it scrolls them) ← back from the first item CHECKLIST ← GROUP ← (back from GROUP) the previous page group, and
+  forward the same way back. Small knob: the group / the list / the item. A turn of n detents is n single steps. ENT on GROUP accepts
+  the group and the cursor stays there (`ent_group`, `confirmed:false`: step 4 then turns the large knob to CHECKLIST); ENT on
+  CHECKLIST accepts the list and puts the cursor on its first item (p104 step 5, the white box). CRG p104 steps 1-6 and p105 steps 1-4
+  work key by key as written (`checklists.test.mjs`, review of B6-A).
 - Items: either knob scrolls (p104 step 6). ENT (or CHECK) checks the selected item and selects the next; on the last one the cursor
   stays; ENT on a checked item moves on (ق64), and on the checked last item puts the cursor on GO TO NEXT CHECKLIST?; ENT there
   opens the next list of the same group (p105 steps 8-9). A knob forward past the last item also reaches it; back or CLR returns.
@@ -625,8 +630,8 @@ action, checked }], finished, hasNext, goNext, canReturn, ids: { group, list, it
   shown before the checklist (p105 step 10). ENGINE: the engine softkeys.
 - A power loss of the MFD clears the checks and the place (ق64, `confirmed:false`). The checks of each list are kept while powered.
 - No file: CHKLIST dim; CHECK, EMERGCY and RETURN dim; the page says NO CHECKLIST FILE; EXIT works (ق62).
-- `data/avionics.json` `checklist_page` notes each behaviour with its source; `ent_checked`, `scroll_to_next`, `next`, `power_loss`,
-  `no_file` and `file_line` are `confirmed:false` with the reason (TODO-VERIFY «قوائم الفحص بالشاشة…»).
+- `data/avionics.json` `checklist_page` notes each behaviour with its source; `cursor_start`, `ent_group`, `ent_checked`, `scroll_to_next`,
+  `next`, `power_loss`, `no_file` and `file_line` are `confirmed:false` with the reason (TODO-VERIFY «قوائم الفحص بالشاشة…»).
 
 ### Drawing (`site/v2/flight/mfd_av.js` `pageChecklist`)
 Panel «CHECKLIST»; GROUP and CHECKLIST fields in cyan (the cursor box on the field the knob is on); one row per item: a box (a green

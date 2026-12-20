@@ -202,7 +202,7 @@ T["chk:uncheck"] = (env) => {
 T["chk:emergency"] = (env) => { const g = chkOpen(env); act(g, "mfd", "CHKLIST", "chk:emergency"); assert.equal(g.out.mfd.chklist.groups[g.out.mfd.chklist.group].emergency, true); };
 T["chk:return"] = (env) => {
   const g = chkOpen(env);
-  turn(g, "mfd", "outer", 1); turn(g, "mfd", "inner", 1); key(g, "mfd.ent");
+  turn(g, "mfd", "outer", -1); turn(g, "mfd", "inner", 1); key(g, "mfd.ent");   // the first item -> CHECKLIST, the second list
   assert.equal(g.out.mfd.chklist.list, 1);
   pressLabel(g, "mfd", "EMERGCY");
   act(g, "mfd", "CHKLIST", "chk:return");
@@ -899,6 +899,12 @@ for (const [name, env] of ENVS) {
     for (let i = 0; i < 5; i++) { seen.push(g.out.mfd.page.group); turn(g, "mfd", "outer", 1); }
     assert.deepEqual(seen, ["MAP", "WPT", "AUX", "NRST", "CHKLIST"]);
     assert.equal(g.out.mfd.page.id, "checklist", "on the checklist page the large knob moves the cursor (CRG p104)");
+    // the page opens with the cursor on the current item, and the large knob turned on scrolls the items (CRG p104 step 6); back from
+    // the first item it reaches CHECKLIST, then GROUP (p104 steps 2 and 4: checklist_page.cursor_start)
+    assert.deepEqual([g.out.mfd.chklist.field, g.out.mfd.chklist.item], ["items", 1]);
+    turn(g, "mfd", "outer", -1);
+    assert.deepEqual([g.out.mfd.chklist.field, g.out.mfd.chklist.item], ["items", 0]);
+    turn(g, "mfd", "outer", -1);
     assert.equal(g.out.mfd.chklist.field, "list");
     turn(g, "mfd", "outer", -1);
     assert.equal(g.out.mfd.chklist.field, "group");

@@ -149,7 +149,7 @@ test("the checklist page with a file: GROUP / CHECKLIST, items, green checks, wh
   const s = powered(env);
   key(s, "CHKLIST", env);
   let log;
-  press(s, "mfd_ent", env); press(s, "mfd_ent", env); // GROUP -> CHECKLIST -> the items
+  // the page opens with the cursor on the current item (checklist_page.cursor_start)
   const K = s.out.av.mfd.chklist;
   assert.equal(K.field, "items");
   log = texts(s, env);
@@ -185,7 +185,7 @@ test("the checklist page with a file: GROUP / CHECKLIST, items, green checks, wh
   // a longer list scrolls: the selected item stays on the page
   const long = { groups: [{ name: "G", lists: [{ name: "L", items: Array.from({ length: 40 }, (_, i) => ({ id: `i${i}`, text: `ITEM ${i}`, action: "X" })) }] }] };
   const env2 = { ...PARKED, checklists: long }, q = powered(env2);
-  key(q, "CHKLIST", env2); press(q, "mfd_ent", env2); press(q, "mfd_ent", env2);
+  key(q, "CHKLIST", env2);
   log = texts(q, env2);
   assert.ok(has(log, "ITEM 0") && !has(log, "ITEM 39"));
   turn(q, "mfd_fms_inner", 39, env2);

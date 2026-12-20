@@ -198,8 +198,10 @@ export function createGdu(P, opts = {}) {
     };
   }
   // the checklist page's place and checks (S.mfd.chk): group, list, item, the field the large knob is on, the checks by "g/l",
-  // the checklist RETURN goes back to, and whether GO TO NEXT CHECKLIST? holds the cursor
-  const freshChk = () => ({ g: 0, l: 0, item: 0, field: "group", checked: {}, ret: null, next: false });
+  // the checklist RETURN goes back to, and whether GO TO NEXT CHECKLIST? holds the cursor. The cursor is on the items (the current
+  // item of the current list) whenever the page opens: CRG p104 steps 2 and 4 turn the large knob to reach GROUP, then CHECKLIST
+  // (data/avionics.json checklist_page.cursor_start, confirmed false)
+  const freshChk = () => ({ g: 0, l: 0, item: 0, field: "items", checked: {}, ret: null, next: false });
   function freshMfd() {
     const last = {};
     for (const g of GROUPS) last[g.id] = g.pages[0];
@@ -1164,7 +1166,8 @@ export function createGdu(P, opts = {}) {
     const p = PAGE.get(id);
     if (!p) return false;
     const M = S.mfd;
-    if (id === CHK_PAGE && M.page !== CHK_PAGE) M.prevPage = M.page;
+    // opening the checklist page (CHKLIST or the large FMS knob): the cursor on the current item (checklist_page.cursor_start)
+    if (id === CHK_PAGE && M.page !== CHK_PAGE) { M.prevPage = M.page; M.chk.field = "items"; M.chk.next = false; }
     if (FPL_PAGES.includes(id) && !FPL_PAGES.includes(M.page)) M.fplPrev = M.page;
     if (id !== M.page) { M.map.pan = false; M.map.ptr = null; }   // leaving the page ends panning (map.joystick.leave_page)
     M.page = id;
@@ -1492,17 +1495,31 @@ export function createGdu(P, opts = {}) {
     const G = chkGroups();
     const C = S.mfd.chk;
     if (!G.length) return ctl === "outer" ? groupStep(c) : ctl === "inner" ? pageStep(c) : false;
+    // a turn of several detents is that many single steps (a field, an item or a list each); once a step has left the page (back
+    // from GROUP), the detents left turn the page groups as on any page
+    if ((ctl === "outer" || ctl === "inner") && isNum(c) && Math.abs(c) > 1) {
+      const d = Math.sign(c), n = Math.round(Math.abs(c));
+      let r = false;
+      for (let k = 0; k < n; k++) {
+        if (S.mfd.page !== CHK_PAGE) { r = mfdPageKey(ctl, d * (n - k)) || r; break; }
+        r = chkKey(ctl, d) || r;
+      }
+      return r;
+    }
     const cur = chkCur();
     if (C.field === "group") {
       if (ctl === "inner") { C.g = clamp(C.g + c, 0, G.length - 1); C.l = 0; C.item = 0; return true; }
       if (ctl === "outer") { if (c > 0) C.field = "list"; else return groupStep(c); return true; }
-      if (ctl === "ent") { C.field = "list"; return true; }
+      // ENT accepts the group and the cursor stays on GROUP: CRG p104 step 4 then turns the large knob to the CHECKLIST field
+      // (checklist_page.ent_group, confirmed false)
+      if (ctl === "ent") return true;
       return false;
     }
     if (C.field === "list") {
       const n = G[C.g] ? G[C.g].lists.length : 0;
       if (ctl === "inner") { C.l = clamp(C.l + c, 0, Math.max(0, n - 1)); C.item = 0; return true; }
       if (ctl === "outer") { C.field = c > 0 ? "items" : "group"; C.item = 0; return true; }
+      // ENT accepts the list and puts the cursor on its first item (the white box of CRG p104 step 5)
       if (ctl === "ent") { C.field = "items"; C.item = 0; return true; }
       return false;
     }

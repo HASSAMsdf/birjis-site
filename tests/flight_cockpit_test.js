@@ -962,7 +962,7 @@ async function mfdChk(pg) {
       await pp.waitForFunction(() => window.__flight.sys.out.av.mfd.chklist.available, null, { timeout: 10000 });
       await m.f((id) => window.__flight.press(id), m.key);
       const p1 = await m.page();
-      for (let i = 0; i < 2; i++) await m.f(() => window.__flight.press('mfd_ent'));   // GROUP -> CHECKLIST -> the items
+      // the page opens with the cursor on the current item (checklist_page.cursor_start): ENT checks it
       await m.f(() => window.__flight.press('mfd_ent'));
       const K1 = await m.K(), w1 = await m.words();
       await m.f((id) => window.__flight.card(id), 'mfd_ent'); await pp.waitForTimeout(100);
