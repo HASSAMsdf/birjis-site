@@ -634,6 +634,27 @@ test("CHKLIST is disabled without a checklist file (CRG p105); the page then sho
   assert.equal(h.out.mfd.softkeys[k].enabled, true, "checklists can come with env");
 });
 
+test("the MFD page view names its group's pages and the groups (page group indicator, step B4); user waypoints have places", () => {
+  const g = mk(FLIGHT);
+  let p = g.out.mfd.page;
+  assert.deepEqual(p.groups, AV.pages.mfd.groups.map((x) => x.id).concat(["CHKLIST"]), "MAP, WPT, AUX, NRST, then the checklist page");
+  assert.deepEqual(p.groupPages.map((x) => x.id), AV.pages.mfd.groups[0].pages.map((x) => x.id));
+  assert.equal(p.index, 0);
+  assert.equal(p.groupPages[0].name, "NAVIGATION MAP");
+  turn(g, "mfd", "inner", 2);
+  p = g.out.mfd.page;
+  assert.equal(p.index, 2, "the small knob moves the page within the group");
+  assert.equal(p.groupPages[p.index].id, p.id);
+  key(g, "mfd.fpl");
+  p = g.out.mfd.page;
+  assert.deepEqual([p.group, p.index, p.groupPages.map((x) => x.id).join()], ["FPL", 0, "fpl_active,fpl_catalog"]);
+  assert.deepEqual(g.out.mfd.users, []);
+  gotoPage(g, "user_wpt");
+  pressLabel(g, "mfd", "NEW");
+  assert.equal(g.out.mfd.users.length, 1);
+  assert.deepEqual(g.out.mfd.users[0].pos, [FLIGHT.x_m, FLIGHT.z_m], "a new user waypoint at the present position");
+});
+
 // ---------------------------------------------------------------------------------------------------- windows
 for (const [name, env] of ENVS) {
   test(`Direct-to window: letters, altitude, offset, course, CLR (${name})`, () => {

@@ -2061,6 +2061,12 @@ export function createGdu(P, opts = {}) {
     const pg = M.page;
     const p = PAGE.get(pg) || {};
     const v = { id: pg, group: p.group || null, name: p.label || pg };
+    // for the page group indicator (step B4): the large knob's groups, the pages of this page's group (the small knob's
+    // stops) and where this page is among them
+    const gp = p.group === "FPL" ? FPL_PAGES : (GROUPS.find((g) => g.id === p.group) || { pages: [pg] }).pages;
+    v.groups = GROUPS.map((g) => g.id);
+    v.groupPages = gp.map((id) => ({ id, name: (PAGE.get(id) || {}).label || id }));
+    v.index = Math.max(0, gp.indexOf(pg));
     if (INFO_PAGES.has(pg)) {
       const id = M.info[pg];
       const f = find(id);
@@ -2125,6 +2131,8 @@ export function createGdu(P, opts = {}) {
       nrst: M.page.startsWith("nrst_") ? pageView().nrst : null,
       chklist: chkView(),
       traffic: trafficView(),
+      // the user waypoints with their places, for the navigation map (step B4)
+      users: S.usr.map((u) => ({ ident: u.ident, pos: u.pos.slice() })),
     };
     out.xpdr = { mode: pw("xpdr") ? S.xpdr.mode : "OFF", setMode: S.xpdr.mode, code: S.xpdr.code, entry: S.xpdr.fms ? S.xpdr.fms.digits.join("") : S.xpdr.entry, entryPair: S.xpdr.fms ? S.xpdr.fms.pair : null, ident_s: S.xpdr.ident_s, reply: pw("xpdr") && (S.xpdr.mode === "ON" || S.xpdr.mode === "ALT") && !(D.env && D.env.interrogated === false) };
     const G = D.gps;
