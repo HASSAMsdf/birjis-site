@@ -73,8 +73,37 @@ test("siting XSDR 27 (ILS): four units on the left, 50 ft from the edge, 30 ft a
   near(S27.lowest_tch_ft, 47.22, 0.01, "reported, ق110");
 });
 
-test("siting every end: on the grass, at least 50 ft from the runway and every taxiway, inside the airport's flat circle; D1 = 40 ft · cot(lowest on-course) where no glide path", () => {
+test("siting every end: on the pilot's left, at least 50 ft from the runway edge and every taxiway, on the grass inside the airport's flat circle, clear of the other end's beams; D1 = 40 ft · cot(lowest on-course) where no glide path", () => {
   const sites = papiSites(WORLD, STD);
+  for (const s of sites) {
+    const apt = WORLD.airports.find((a) => a.ident === s.apt);
+    const rw = apt.runways.find((r) => r.ends.some((e) => e.id === s.end));
+    const end = rw.ends.find((e) => e.id === s.end), other = rw.ends.find((e) => e.id !== s.end);
+    const L = Math.hypot(other.thr[0] - end.thr[0], other.thr[1] - end.thr[1]);
+    const f = [(other.thr[0] - end.thr[0]) / L, (other.thr[1] - end.thr[1]) / L];   // the landing direction
+    near(s.out[0], -f[0], 1e-12, `${s.apt} ${s.end}: out`); near(s.out[1], -f[1], 1e-12, `${s.apt} ${s.end}: out`);
+    s.units.forEach((u, i) => {
+      const dx = u.pos_w[0] - end.thr[0], dz = u.pos_w[2] - end.thr[1];
+      // the pilot's left: the landing direction crossed with the unit's offset is negative (x east, z south, seen from above)
+      const lat = f[0] * dz - f[1] * dx;
+      assert.ok(lat < 0, `${s.apt} ${s.end} unit ${u.id}: on the pilot's left`);
+      const edge_ft = (Math.abs(lat) - rw.width_m / 2) / FT;
+      assert.ok(edge_ft >= 50 - 1e-6, `${s.apt} ${s.end} unit ${u.id}: ${edge_ft.toFixed(2)} ft from the runway edge (§7.5.4.7.1: not less than 50 ft)`);
+      near(edge_ft, P.edge_dist_ft + P.spacing_ft * i, 1e-6, `${s.apt} ${s.end} unit ${u.id}: inboard unit at edge_dist_ft, then spacing_ft apart`);
+      near((dx * f[0] + dz * f[1]) / FT, s.d_ft, 1e-6, `${s.apt} ${s.end} unit ${u.id}: on the line across the runway at d_ft`);
+    });
+  }
+  // no unit stands in another PAPI's beam: from every unit of every other site of the airport it is behind (the units
+  // shine only out along their approach) or wider than the beam edge (§3.2.1 item 4), so it neither blocks that light
+  // nor sits where a pilot looks for it
+  for (const s of sites) for (const t of sites) {
+    if (s === t || s.apt !== t.apt) continue;
+    for (const u of s.units) for (const v of t.units) {
+      const dx = u.pos_w[0] - v.pos_w[0], dz = u.pos_w[2] - v.pos_w[2];
+      const along = dx * t.out[0] + dz * t.out[1], across = Math.abs(-dx * t.out[1] + dz * t.out[0]);
+      assert.ok(along <= 0 || Math.atan2(across, along) / D2R > P.beam_edge_deg, `${s.apt} ${s.end} unit ${u.id} in the beam of ${t.end} unit ${v.id}`);
+    }
+  }
   for (const s of sites) {
     const apt = WORLD.airports.find((a) => a.ident === s.apt);
     for (const u of s.units) {
@@ -87,7 +116,7 @@ test("siting every end: on the grass, at least 50 ft from the runway and every t
         const d = Math.hypot(x - p[0] - k * dx, z - p[1] - k * dz) - t.width_m / 2;
         assert.ok(d >= 50 * FT, `${s.apt} ${s.end} unit ${u.id}: ${(d / FT).toFixed(0)} ft from taxiway ${t.id}`);
       }
-      // no unit stands in front of the other end's PAPI line of sight: it is beside its own runway only
+      // the beam centres of a bar on one horizontal plane (§7.5.4.7.4 item 1: within ±1 in)
       assert.ok(s.units.every((v) => Math.abs(v.pos_w[1] - u.pos_w[1]) < 1e-9), "one horizontal plane");
     }
     if (s.rrp === "tch") {
