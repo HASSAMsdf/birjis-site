@@ -388,7 +388,7 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-pad)::after{inset-block:0;inset-inline-start:50%;inline-size:1px}
 :where(.fl-dot){position:absolute;inset-inline-start:50%;inset-block-start:50%;inline-size:36px;block-size:36px;margin:-18px;border-radius:50%;background:var(--accent,#FFB23E);pointer-events:none;z-index:1}
 :where(.fl-hint){margin:6px 0 0;color:var(--muted,#A1A1AA);font-size:14px}
-:where(.fl-toast){position:fixed;z-index:50;inset-inline:16px;inset-block-end:calc(16px + env(safe-area-inset-bottom));margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--panel2,#18181B);border:1px solid var(--line,#27272A);color:var(--ink,#FAFAFA)}
+:where(.fl-toast){position:fixed;z-index:50;pointer-events:none;inset-inline:16px;inset-block-end:calc(16px + env(safe-area-inset-bottom));margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 32px);padding:10px 16px;border-radius:12px;background:var(--panel2,#18181B);border:1px solid var(--line,#27272A);color:var(--ink,#FAFAFA)}
 :where(.fl-toast:not([data-on])){display:none}`;
 function ensureCss() {
   if (document.getElementById("fl-ui-css")) return;
@@ -718,6 +718,7 @@ export function createUI(opts = {}) {
     sheetEl.hidden = false;
     sheetEl.dataset.ids = list.map((c) => c.id).join(" ");
     S = { ids: list.map((c) => c.id), handlers, sections, opener, armT: 0 };
+    placeToast();
     // a tap outside closes the sheet (armed after this event, so the tap that opened it does not)
     S.armT = setTimeout(() => { if (S) document.addEventListener("pointerdown", onDocDown, true); }, 0);
     const first = sheetEl.querySelector(".fl-sec button, .fl-sec input, .fl-sec [tabindex]") || sheetEl.querySelector("[data-close]");
@@ -734,6 +735,7 @@ export function createUI(opts = {}) {
     document.removeEventListener("pointerdown", onDocDown, true);
     for (const sec of s.sections) try { sec.cleanup(); } catch {}   // a key or spring still held is released
     sheetEl.hidden = true; sheetEl.innerHTML = ""; delete sheetEl.dataset.ids;
+    placeToast();
     if (!keepFocus && s.opener && s.opener.isConnected && typeof s.opener.focus === "function") try { s.opener.focus({ preventScroll: true }); } catch {}
     try { s.handlers.onClose?.(); } catch {}
   }
@@ -754,8 +756,14 @@ export function createUI(opts = {}) {
     }
     if (S) for (const s of S.sections) s.refresh();
   }
+  // the toast never covers an open sheet's controls: it sits just above the sheet (and taps go through it in any case)
+  function placeToast() {
+    const top = S && !sheetEl.hidden ? sheetEl.getBoundingClientRect().top : 0;
+    toastEl.style.insetBlockEnd = top > 0 ? `${Math.round(Math.max(0, window.innerHeight - top) + 8)}px` : "";
+  }
   function toast(text, ms = 2600) {
     if (dead) return;
+    placeToast();
     toastEl.replaceChildren(...(Array.isArray(text) ? text : [text]).flatMap((p) => {
       if (p && typeof p === "object") { const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = String(p.ltr ?? ""); return [b]; }
       return p == null || p === "" ? [] : [document.createTextNode(String(p))];
