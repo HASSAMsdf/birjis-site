@@ -120,6 +120,18 @@ test("transponder: the avionics switched on in the air (cold aircraft, FLIGHT) s
   s.set("avn_bus1", "ON"); s.set("avn_bus2", "ON"); run(s, 1, FLIGHT);
   assert.equal(s.out.av.xpdr.mode, "ALT");
   assert.equal(s.out.av.xpdr.reply, true);
+  // a save (in the air, GND) from before S.prev.xpdrPw: its first step counts as a power-up in the air, ALT
+  pfdKey(s, "GND", FLIGHT); run(s, 0.2, FLIGHT);   // still on the XPDR keys
+  const old = s.serialize();
+  assert.equal(old.av.gdu.S.xpdr.mode, "GND");
+  delete old.av.gdu.S.prev.xpdrPw;
+  const r = make({ env: FLIGHT });
+  r.restore(old); run(r, 0.2, FLIGHT);
+  assert.equal(r.out.av.xpdr.mode, "ALT");
+  // the same save with the flag: the pilot's GND stays
+  const keep = s.serialize(), k = make({ env: FLIGHT });
+  k.restore(keep); run(k, 0.2, FLIGHT);
+  assert.equal(k.out.av.xpdr.mode, "GND");
 });
 
 // ---------------------------------------------------------------------------------------------------- MFD pages
@@ -225,9 +237,19 @@ test("traffic map: the joystick steps the ring pairs (2/6 NM first, CRG p76-77) 
   turn(s, "mfd_joystick", -99, FLIGHT); assert.deepEqual(T().rings_nm, pairs[0]);
   turn(s, "mfd_joystick", 99, FLIGHT); assert.deepEqual(T().rings_nm, pairs[pairs.length - 1]);
   assert.equal(s.out.av.mfd.map.range_nm, r0, "the navigation map keeps its own range");
-  // the choice stays with the page
+  // the choice stays with the page, and with a save
   gotoPage(s, "nav_map", FLIGHT); gotoPage(s, "traffic_map", FLIGHT);
   assert.deepEqual(T().rings_nm, pairs[pairs.length - 1]);
+  const saved = s.serialize(), r = make({ env: FLIGHT });
+  r.restore(saved); run(r, 0.1, FLIGHT);
+  assert.equal(r.out.av.mfd.page.id, "traffic_map");
+  assert.deepEqual(r.out.av.mfd.page.traffic.rings_nm, pairs[pairs.length - 1], "restored");
+  // a save from before the ring pairs (no mfd.tfcRange): the page opens on 2/6
+  const old = JSON.parse(JSON.stringify(saved));
+  delete old.av.gdu.S.mfd.tfcRange;
+  const o2 = make({ env: FLIGHT });
+  o2.restore(old); run(o2, 0.1, FLIGHT);
+  assert.deepEqual(o2.out.av.mfd.page.traffic.rings_nm, [2, 6], "an older save");
 });
 
 // ---------------------------------------------------------------------------------------------------- PFD flight plan entry
