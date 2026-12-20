@@ -1125,3 +1125,21 @@ row only directly after a row of its own prefix, never at the end of the file.
   after the lanes. Every other row (geometry, IM numbers, `eng.*`, `sys.*`) is read-only for Phase 4.
 - Pure game prefixes (every row `source: "قيمة لعبة"`, checked by `tests/sim/params.test.mjs`): `fdm.`, `mass.`, `gust.`,
   `airdata.`, `apsv.`.
+
+## Phase 4, lane B (ground, gear, wind, airdata)
+What lane B built beyond the text above (the sections «sim/wind.js», «sim/ground.js», «sim/gear.js», «sim/airdata.js»
+still hold; these are additions and the exact meanings the text left open).
+
+### `sim/wind.js` (F6, ق85)
+- `wind.set(o)`: `dir_deg` and `kt` keep their value when missing; `gust_kt` and `turb` default to 0 (a call without them
+  stops the gusts and the turbulence at once). `gust_kt` is the gust's size **above the mean wind** at `wind.ref_h_m` (a
+  METAR «G25» over 15 kt is `gust_kt: 10`). `turb` is rounded and clamped to 0..3. Returns `wind.get()`.
+- `wind.get()` → `{ dir_deg, kt, gust_kt, turb }`; `wind.seed` (getter); `wind.turbParams(agl_m, level)` → `{ s: [σu, σv, σw],
+  l: [Lu, Lv, Lw] }` (m/s, m) for tests and the hook.
+- `wind.at()` → `rot_b` is always `[0, 0, 0]` (ق85). The turbulence is in the mean wind's frame (u along the direction the
+  wind blows to, v to its right, w down) and isotropic above `turb.high_base_ft`.
+- `wind.step(h, { agl_m, tas_ms })`: V = max(|tas_ms|, `turb.v_min_ms`). Nothing is drawn from the rng while `turb` is 0
+  and `gust_kt` is 0.
+- State: `{ v: 1, seed, rng, set, t, x: [u, v, w], next_gust_t, gusts: [{ t0, dur, kt, dir_deg }], gv: [n, e] }`.
+- New rows (after `turb.high_base_ft`): `turb.sigma_w_k`, `turb.low_coef`, `turb.low_exp` (MIL-F-8785C form, to verify),
+  `turb.h_min_ft`, `turb.v_min_ms` (game). `gust.rise_s` is the whole gust's duration, now [2, 5] s (game).

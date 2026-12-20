@@ -272,10 +272,11 @@
 كل صف هنا `verified:false` بـ`data/c172s-training-values.json`، وشرطه يسمّي المرجع. ما قرينا هالمراجع بهالجلسة (مو على www.faa.gov أو ما وصلنالها).
 - [ ] **حركة أسطح التحكم `surf.elevator_deg` و`surf.aileron_deg` و`surf.rudder_deg` و`surf.trim_tab_deg`:** تُقرأ من FAA TCDS 3A12، عمود 172S (Control surface movements). صفوف `anim.*` للرسم بس وما تتغيّر.
 - [ ] **ذراع الطائرة الفارغة `cg.empty_in` (38.1 إنش) وذراع المقعدين الأماميين `station.front_in` (37 إنش):** محسوبة من مسألة التحميل النموذجية بدليل المعلومات ص 6-10، مو مكتوبة كرقم. طائرة المثال مو طائرتنا؛ الذراع الحقيقي من سجل الوزن والتوازن للطائرة.
-- [ ] **الاضطراب `turb.w20_kt` و`turb.sigma_high_fps` و`turb.l_high_ft` و`turb.low_top_ft` و`turb.high_base_ft`:** MIL-F-8785C الفقرة 3.7 (نموذج Dryden).
+- [ ] **الاضطراب `turb.w20_kt` و`turb.sigma_high_fps` و`turb.l_high_ft` و`turb.low_top_ft` و`turb.high_base_ft`، ومعاملات النموذج المنخفض `turb.sigma_w_k` و`turb.low_coef` و`turb.low_exp` (F6، ق85):** MIL-F-8785C الفقرة 3.7 (نموذج Dryden). حاولنا نلاقي النموذج بوثيقة على www.faa.gov (AC 120-28D وAC 120-29A) وما لقيناه بالنسخ المتوفرة هناك.
 - [ ] **الهبوط القاسي `limit.sink_fps` (8.6 قدم/ث):** معادلة 14 CFR 23.473(d) (قبل التعديل 23-64) بتحميل الجناح `loading.wing`.
 - [ ] **معامل الأمان `limit.ultimate_factor` (1.5):** 14 CFR 23.303.
 - [ ] **ارتفاع قياس الريح `wind.ref_h_m` (10 م):** WMO-No. 8.
 - [ ] **مقاومة الدحرجة `gear.mu_roll` (0.02 مرصوف، 0.05 عشب):** قيم نموذجية من كتب الأداء (Anderson)؛ تحتاج مصدر مقروء.
 - [ ] **أنصاف أقطار الدوران `inertia.rgyr_ref`:** لفحص تقدير القصور الذاتي بس (±30٪)، مرجعها كتب التصميم (Roskam).
 - [ ] **68 قيمة لعبة** (`fdm.*` و`mass.*` و`gust.*` و`airdata.*` و`apsv.*`، ونوابض العجلات واحتكاكها `gear.strut_*` و`gear.mu_*` وغيرها، و`limit.sink_crash_fps` و`limit.excursion_kt` و`wind.profile_exp` و`wind.bl_top_ft` و`cg.empty_h`): مو أرقام الطائرة. المعاملات الهوائية تنضبط بالمرحلة F11 لحد ما الأداء يطابق جداول دليل المعلومات (سرعة الانهيار، معدل الصعود، الانزلاق)؛ والفرق اللي يبقى ينكتب هنا.
+- [ ] **قيم لعبة للمسار ب (ريح، عجلات، أجهزة الهوا):** F6 (ق85): `turb.h_min_ft` (10 قدم) و`turb.v_min_ms` (5 م/ث)، و`gust.rise_s` صار [2، 5] ثانية.
