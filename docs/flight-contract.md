@@ -315,6 +315,13 @@ What `sim/systems.js` does with them since step B1 (decision 31):
   WARN (the starter cannot crank, the hour meter stops; since ق35 also below), STDBY BATT (the standby battery can neither feed nor
   charge ESS).
   A pulled breaker also removes its load's current from `elec.loadA`.
+- Since step B5 (decision ق51) the AVIONICS buses draw the current of the units they feed, not a fixed bus load: each unit an
+  AVN breaker feeds has its row `sys.load_unit_<load>_a` (game values; the sums are the old 3.0 + 5.0 = 8.0 A of the two bus rows,
+  which are gone), counted while its bus switch is on, its bus breaker (AVN 1 / AVN 2 on ELEC BUS 1 / 2) IN and its own breaker IN.
+  A unit on two AVN breakers (the GPS) counts once, on the first that feeds it (AVN 1's NAV1/ENG, else AVN 2's NAV2). The engaged
+  autopilot (`sys.load_ap_a`) and COM2's transmitter (`sys.load_tx_a`) add on the bus that feeds them. `out.elec.avn1A` and
+  `out.elec.avn2A` are those two currents (0 with no battery and no alternator); `elec.loadA` includes them. ESS keeps its fixed
+  `sys.load_ess_a` (plus COM1's transmitter).
 - Since step B2 (decision ق33) every avionics unit is the feed of its own breaker(s): `pwr.<unit>` = `out.feed[<unit>]` for
   pfd, mfd, com1, com2, nav1, nav2, xpdr, audio, ap, adc, ahrs, dme, gps (`pwr.pfd` and `pwr.mfd` also false while their failure
   is on). Dual feeds: PFD, ADC/AHRS and NAV1/GPS/ENG (ESS and AVN 1 rows); the GPS also from AVN 2 NAV 2 (its `loads`). MASTER
