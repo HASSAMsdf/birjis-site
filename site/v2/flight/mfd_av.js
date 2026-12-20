@@ -15,7 +15,7 @@
 //   MFD_BODY, MFD_PANEL    the rects of the page body and of the right-hand panel (tests and screenshots)
 
 import { C, D2R, clamp, num, isNum, wrap, sdiff, hdg3, text, box, seg, poly, polar, planeShape, panel, field, restore } from "./draw2d.js";
-import { drawWindowSet, listRows, hms, nm, deg, noticeText, rangeLabel, posOf, freqTxt, textW, editField } from "./pfd_av.js";
+import { drawWindowSet, listRows, hms, nm, deg, noticeText, rangeLabel, posOf, freqTxt, textW, editField, labelPlacer } from "./pfd_av.js";
 import { createNav } from "../../../sim/nav.js";
 
 const TOP_H = 58, SOFT_Y = 736, X0 = 235, X1 = 1024, TITLE_H = 26;
@@ -198,10 +198,20 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       const cx = clamp(px, R.x + mg, R.x + R.w - mg), cy = clamp(py, R.y + mg, R.y + R.h - mg);
       if (cx !== px || cy !== py) { const w = F.world(cx, cy); F.c = [own[0] + ptr[0] - w[0], own[1] + ptr[1] - w[1]]; }
     }
+    // the map's own texts, drawn last over everything, and what the page puts over the map (o.keep): the labels keep
+    // away from them and inside the map (labelPlacer, decision ق49)
+    const pinfo = ptr ? (() => { const [px, py] = F.scr(ptr[0], ptr[1]); return nearFeature(F, M, px, py); })() : null;
+    const keep = [...(o.keep || []), ...ownTexts(ctx, R, map, up, range, dc, ptr && map.pointer ? 1 + (pinfo ? 2 : 0) + (nav ? 1 : 0) : 0)];
+    let ringLab = null;
+    if (gpsOk && o.ring !== false) {
+      const [ox, oy] = F.scr(own[0], own[1]), [lx, ly] = polar(ox, oy, F.ringPx, 45);
+      if (F.inside(lx, ly, -20)) { ringLab = { lx, ly }; keep.push({ x: lx + 2, y: ly - 22, w: 62, h: 20 }); }
+    }
+    const LP = labelPlacer(ctx, R, keep);
     raster(ctx, F, topoOn, terrOn, V.alt, false);
     if (topoOn && dc < 1) for (const h of hills) {
       const [x, y] = F.scr(h.x, h.z), r = num(h.r_m) * F.ppm;
-      if (r > 26 && F.inside(x, y, -10)) text(ctx, String(h.name_en || ""), x, y, 12, "#d9c7a3", "center", 700, 2 * r);
+      if (r > 26 && F.inside(x, y, -10)) LP.centre(String(h.name_en || ""), x, y, 12, "#d9c7a3", 2 * r);
     }
     // airways (AIRWAYS key: all, low or high; none in DCLTR-2 and -3)
     if (map.airways && map.airways !== "off" && dc < 2) for (const aw of W.airways || []) {
@@ -212,7 +222,7 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       ctx.strokeStyle = "rgba(150,160,176,0.75)"; ctx.lineWidth = 1.6; ctx.stroke();
       const [x1, y1] = F.scr(pts[0][0], pts[0][1]), [x2, y2] = F.scr(pts[1][0], pts[1][1]);
       const ax = (x1 + x2) / 2, ay = (y1 + y2) / 2 - 9;
-      if (dc < 1 && F.inside(ax, ay, -24)) text(ctx, String(aw.ident), ax, ay, 11, C.grey, "center");
+      if (dc < 1 && F.inside(ax, ay, -24)) LP.centre(String(aw.ident), ax, ay, 11, C.grey);
     }
     // airports: the layout when it is big enough on the screen, else the symbol; DCLTR-3 keeps only the airports of
     // the route (CRG p88-89)
@@ -230,10 +240,9 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
         const rw = (a.runways || [])[0];
         if (rw && isNum(rw.hdg)) { const [ax, ay] = polar(x, y, 6, rw.hdg - up), [bx, by] = polar(x, y, 6, rw.hdg + 180 - up); seg(ctx, ax, ay, bx, by, C.white, 2.5); }
       }
-      const nm1 = dc < 1 && range <= 25 && a.name_en, dx = clear(a.pos, 12);
-      const ws = Math.max(route.has(a.ident) ? 0 : textW(ctx, String(a.ident), 13), nm1 ? Math.min(150, textW(ctx, String(a.name_en), 11)) : 0);
-      if (!route.has(a.ident)) sideText(ctx, R, String(a.ident), x, y - 12, dx, 13, C.white, 0, ws);   // a waypoint of the route: its label is the plan's
-      if (nm1) sideText(ctx, R, String(a.name_en), x, y + 4, dx, 11, C.grey, 150, ws);
+      // the ident and the name as one block; a waypoint of the route: its ident is the plan's label
+      const nm1 = dc < 1 && range <= 25 && a.name_en;
+      LP.side(x, y, clear(a.pos, 12), [route.has(a.ident) ? null : { s: String(a.ident), dy: -12, px: 13, col: C.white }, nm1 ? { s: String(a.name_en), dy: 4, px: 11, col: C.grey, maxW: 150 } : null]);
     }
     if (dc < 3) for (const n of W.navaids || []) {
       if (n.type === "ILS") continue;
@@ -244,20 +253,20 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       poly(ctx, hx, null, C.cyan, 1.6);
       if (/DME/.test(String(n.type))) box(ctx, x - 11, y - 9, 22, 18, null, C.cyan, 1.2);
       ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fillStyle = C.cyan; ctx.fill();
-      if (!route.has(n.ident)) sideText(ctx, R, String(n.ident), x, y - 12, clear(n.pos, 14), 13, C.cyan);
+      if (!route.has(n.ident)) LP.side(x, y, clear(n.pos, 14), [{ s: String(n.ident), dy: -12, px: 13, col: C.cyan }]);
     }
     if (dc < 2) {
       for (const n of W.intersections || []) {
         const [x, y] = F.scr(n.pos[0], n.pos[1]);
         if (!F.inside(x, y, 20)) continue;
         poly(ctx, [x, y - 6, x - 6, y + 5, x + 6, y + 5], null, C.white, 1.3);
-        if (range <= 25 && !route.has(n.ident)) sideText(ctx, R, String(n.ident), x, y - 8, clear(n.pos, 8), 11, C.grey);
+        if (range <= 25 && !route.has(n.ident)) LP.side(x, y, clear(n.pos, 8), [{ s: String(n.ident), dy: -8, px: 11, col: C.grey }]);
       }
       for (const u of M.users || []) {
         const [x, y] = F.scr(u.pos[0], u.pos[1]);
         if (!F.inside(x, y, 20)) continue;
         box(ctx, x - 5, y - 5, 10, 10, null, C.white, 1.5);
-        if (!route.has(u.ident)) sideText(ctx, R, String(u.ident), x, y - 9, clear(u.pos, 9), 11, C.white);
+        if (!route.has(u.ident)) LP.side(x, y, clear(u.pos, 9), [{ s: String(u.ident), dy: -9, px: 11, col: C.white }]);
       }
     }
     // the flight plan: legs white, the active leg magenta; a direct-to from where it started (CRG p23-24)
@@ -274,9 +283,9 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       const [x, y] = F.scr(lp[i][0], lp[i][1]), col = L.active ? C.magenta : C.white;
       if (L.hold) box(ctx, x + 6, y + 6, 26, 10, null, col, 1.5, 5);
       // where the feature's own ident would be (it is left out for the route's waypoints), clear of an airport's name
-      sideText(ctx, R, String(L.ident), x, y - 12, clear(lp[i], 12), 12, col);
+      LP.side(x, y, clear(lp[i], 12), [{ s: String(L.ident), dy: -12, px: 12, col }]);
     });
-    if (dto && !legs.some((L) => L.ident === g.active)) { const [x, y] = F.scr(g.active_pos[0], g.active_pos[1]); sideText(ctx, R, String(g.active), x, y - 12, clear(g.active_pos, 12), 12, C.magenta); }
+    if (dto && !legs.some((L) => L.ident === g.active)) { const [x, y] = F.scr(g.active_pos[0], g.active_pos[1]); LP.side(x, y, clear(g.active_pos, 12), [{ s: String(g.active), dy: -12, px: 12, col: C.magenta }]); }
     if (o.mark) { const [x, y] = F.scr(o.mark[0], o.mark[1]); ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.strokeStyle = C.cyan; ctx.lineWidth = 2.5; ctx.stroke(); }
     if (map.traffic && map.traffic !== "off" && haz) drawTraffic(ctx, F, own, M.traffic, up);
     // the range ring around the aircraft and the aircraft
@@ -284,17 +293,14 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
       const [ox, oy] = F.scr(own[0], own[1]);
       if (o.ring !== false) {
         ctx.setLineDash([9, 7]); ctx.beginPath(); ctx.arc(ox, oy, F.ringPx, 0, Math.PI * 2); ctx.strokeStyle = "rgba(255,255,255,0.55)"; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
-        const [lx, ly] = polar(ox, oy, F.ringPx, 45);
-        if (F.inside(lx, ly, -20)) { box(ctx, lx + 2, ly - 22, 62, 20, "rgba(0,0,0,0.78)", C.dim, 1); text(ctx, rangeLabel(range), lx + 33, ly - 12, 14, C.white, "center"); }
+        if (ringLab) { const { lx, ly } = ringLab; box(ctx, lx + 2, ly - 22, 62, 20, "rgba(0,0,0,0.78)", C.dim, 1); text(ctx, rangeLabel(range), lx + 33, ly - 12, 14, C.white, "center"); }
       }
       if (F.inside(ox, oy, 20)) planeShape(ctx, ox, oy, sdiff(V.hdg, up), 0.55);
     }
-    let pinfo = null;
     if (ptr) {
       const [px, py] = F.scr(ptr[0], ptr[1]);
       seg(ctx, px - 11, py, px + 11, py, "#000", 4); seg(ctx, px, py - 11, px, py + 11, "#000", 4);
       seg(ctx, px - 10, py, px + 10, py, C.white, 2); seg(ctx, px, py - 10, px, py + 10, C.white, 2);
-      pinfo = nearFeature(F, M, px, py);
     }
     restore(ctx);
     // orientation and a north pointer, range, declutter level, the pointer's information
@@ -373,19 +379,21 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     if (first + max < L.length) { const y = P.y + P.h - 6; poly(ctx, [P.x + P.w - 14, y, P.x + P.w - 20, y - 8, P.x + P.w - 8, y - 8], C.white, null); }
   }
   // the identifier being typed with the small knob: the letter under the cursor in a cyan box
-  // a map label right of its symbol, or left of it when it would run past the map's right edge
-  // (wSide: the width that decides the side, so that two lines of one feature stay on the same side)
-  function sideText(ctx, R, s, x, y, dx, px, col, maxW = 0, wSide = 0) {
-    if (x < R.x || x > R.x + R.w || y < R.y - px || y > R.y + R.h + px) return;   // the symbol is off the map: no label
-    const w = wSide || (maxW > 0 ? Math.min(maxW, textW(ctx, s, px)) : textW(ctx, s, px));
-    if (x + dx + w > R.x + R.w - 4 && x - dx - w >= R.x + 4) text(ctx, s, x - dx, y, px, col, "right", 700, maxW);
-    else text(ctx, s, x + dx, y, px, col, "left", 700, maxW);
+  // where drawMap writes its own texts over the map (the end of drawMap and rangeBox), for the labels to keep away:
+  // orientation (and the north pointer when north is not up) top right, range box and DCLTR low left, the pointer's
+  // box of n lines top left
+  function ownTexts(ctx, R, map, up, range, dc, n) {
+    const ow = textW(ctx, ORIENT[map.orient] || "NORTH UP", 14), r = [{ x: R.x + R.w - 12 - ow, y: R.y + 4, w: ow + 4, h: 20 }];
+    if (Math.abs(sdiff(up, 0)) > 0.5) r.push({ x: R.x + R.w - 52, y: R.y + 22, w: 50, h: 50 });
+    r.push({ x: R.x + 6, y: R.y + R.h - 34, w: dc > 0 ? 84 + textW(ctx, `DCLTR-${dc}`, 13) : 76, h: 28 });
+    if (n) r.push({ x: R.x + 6, y: R.y + 6, w: 276, h: 14 + n * 19 });
+    return r;
   }
 
   // ------------------------------------------------------------------------------------------------ pages
   function pageNavMap(ctx, V, A, M, pg, map) {
-    const prof = !!map.profile && A.live;
-    drawMap(ctx, prof ? { x: B.x, y: B.y, w: B.w, h: B.h - PROFILE_H } : B, V, A, map);
+    const prof = !!map.profile && A.live, G = groupBox(ctx, pg, prof ? SOFT_Y - PROFILE_H : SOFT_Y);
+    drawMap(ctx, prof ? { x: B.x, y: B.y, w: B.w, h: B.h - PROFILE_H } : B, V, A, map, { keep: G ? [{ x: G.x - 2, y: G.y - 2, w: G.w + 4, h: G.h + 4 }] : [] });
     if (prof) drawProfile(ctx, { x: B.x, y: SOFT_Y - PROFILE_H, w: B.w, h: PROFILE_H }, V, A, map);
   }
   // traffic map (CRG p76-77): heading up, the two range rings of the pair the joystick chose (page.traffic.rings_nm;
@@ -717,12 +725,19 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
   }
   // the page group indicator (lower right; CRG p149 "page group"): the large knob's groups with the one shown in cyan,
   // and one box per page of the group (the small knob's stops) with the page shown filled
-  function drawGroupIndicator(ctx, pg, bottom = SOFT_Y) {
+  // (groupBox: its place, also the navigation map's keep-out for labels)
+  function groupBox(ctx, pg, bottom = SOFT_Y) {
     const pages = Array.isArray(pg.groupPages) ? pg.groupPages : null;
     const groups = pg.group === "FPL" ? ["FPL"] : Array.isArray(pg.groups) && pg.groups.includes(pg.group) ? pg.groups : null;
-    if (!pages || !groups) return;
+    if (!pages || !groups) return null;
     const px = 13, gap = 12, ws = groups.map((g) => textW(ctx, g, px)), wl = ws.reduce((a, b) => a + b, 0) + gap * (groups.length - 1);
-    const bw = 13, bg = 5, wb = pages.length * bw + (pages.length - 1) * bg, w = Math.max(wl, wb) + 20, h = 42, x = X1 - 8 - w, y = bottom - 6 - h;
+    const bw = 13, bg = 5, wb = pages.length * bw + (pages.length - 1) * bg, w = Math.max(wl, wb) + 20, h = 42;
+    return { x: X1 - 8 - w, y: bottom - 6 - h, w, h, pages, groups, px, gap, ws, bw, bg, wb };
+  }
+  function drawGroupIndicator(ctx, pg, bottom = SOFT_Y) {
+    const G = groupBox(ctx, pg, bottom);
+    if (!G) return;
+    const { x, y, w, h, pages, groups, px, gap, ws, bw, bg, wb } = G;
     box(ctx, x, y, w, h, "rgba(0,0,0,0.88)", C.winEdge, 1, 3);
     let gx = x + 10, ac = x + w / 2;
     groups.forEach((g, i) => { const on = g === pg.group; text(ctx, g, gx, y + h - 11, px, on ? C.cyan : C.grey); if (on) ac = gx + ws[i] / 2; gx += ws[i] + gap; });

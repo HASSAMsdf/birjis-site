@@ -749,6 +749,45 @@ export function drawWindowSet(ctx, b, U, A, mark, solid = false) {
   } finally { SOLID = false; }
 }
 
+// ---------------------------------------------------------------------------------------------------- map labels
+// The labels of a map (the MFD maps and the PFD inset) are written whole inside the map box R and clear of the map's
+// own texts (keep: orientation, north pointer, range box, DCLTR, the pointer's box, the range ring's label, the page
+// group indicator). A label beside its symbol goes right of it, else left, else the same a line lower or higher, and
+// takes a place clear of the labels already written when there is one; with no place inside the box clear of keep it
+// is left out (decision ق49). keep and the labels are rects { x, y, w, h }.
+export const rectsHit = (r, k) => r.x < k.x + k.w && k.x < r.x + r.w && r.y < k.y + k.h && k.y < r.y + r.h;
+export function labelPlacer(ctx, R, keep = []) {
+  const hard = keep.filter(Boolean), soft = [];
+  const fits = (r) => r.x >= R.x + 2 && r.x + r.w <= R.x + R.w - 2 && r.y >= R.y + 1 && r.y + r.h <= R.y + R.h - 1 && !hard.some((k) => rectsHit(r, k));
+  const pick = (cs) => cs.find((c) => fits(c.r) && !soft.some((k) => rectsHit(c.r, k))) || cs.find((c) => fits(c.r)) || null;
+  const wOf = (s, px, maxW) => (maxW > 0 ? Math.min(maxW, textW(ctx, s, px)) : textW(ctx, s, px));
+  // lines [{ s, dy, px, col, maxW }]: the labels of one feature, as one block (they stay together), beside its symbol
+  // at (x, y) and dx away from it; dy is each line's middle from y
+  function side(x, y, dx, lines) {
+    const ls = lines.filter((l) => l && l.s);
+    if (!ls.length || x < R.x || x > R.x + R.w || y < R.y - 14 || y > R.y + R.h + 14) return null;   // symbol off the map: no label
+    const w = Math.max(...ls.map((l) => wOf(l.s, l.px, l.maxW))), top = Math.min(...ls.map((l) => l.dy - l.px / 2 - 1));
+    const h = Math.max(...ls.map((l) => l.dy + l.px / 2 + 1)) - top, cs = [];
+    for (const sy of [0, h + 4, -(h + 4)]) for (const right of [true, false]) cs.push({ right, sy, r: { x: right ? x + dx : x - dx - w, y: y + top + sy, w, h } });
+    const c = pick(cs);
+    if (!c) return null;
+    soft.push(c.r);
+    for (const l of ls) text(ctx, l.s, c.right ? x + dx : x - dx, y + l.dy + c.sy, l.px, l.col, c.right ? "left" : "right", 700, l.maxW || 0);
+    return c.r;
+  }
+  // a centred label (a hill's name, an airway's ident): moved sideways to stay whole inside, else a line lower or higher
+  function centre(s, x, y, px, col, maxW = 0) {
+    if (!s) return null;
+    const w = wOf(s, px, maxW), h = px + 2, cx = clamp(x, R.x + 2 + w / 2, R.x + R.w - 2 - w / 2);
+    const c = pick([0, h + 2, -(h + 2)].map((sy) => ({ sy, r: { x: cx - w / 2, y: y + sy - h / 2, w, h } })));
+    if (!c) return null;
+    soft.push(c.r);
+    text(ctx, s, cx, y + c.sy, px, col, "center", 700, maxW);
+    return c.r;
+  }
+  return { side, centre };
+}
+
 // ---------------------------------------------------------------------------------------------------- inset map
 // The PFD inset map (INSET softkey; CRG p141): data/world.json around the aircraft, heading-up (or the MFD map's
 // orientation), its range on the joystick. TOPO shades the hills, TERRAIN colours them against our altitude
@@ -773,6 +812,16 @@ export function drawInset(ctx, L, V, A, world, terrainBands) {
   if (ptr) { const [px, py] = scr(ptr[0], ptr[1]); if (px < b.x + 8 || px > b.x + b.w - 8 || py < b.y + 8 || py > b.y + b.h - 8) ctr = ptr; }
   if (!I.gpsPos) { restore(ctx); text(ctx, "NO GPS POSITION", b.x + b.w / 2, b.y + b.h / 2, 15, C.amber, "center"); text(ctx, rangeLabel(range), b.x + b.w - 6, b.y + b.h - 12, 13, C.white, "right"); return; }
   const W = world || {}, dc = num(I.dcltr, 0), haz = I.hazardsShown !== false, alt = V.alt;
+  // the inset's own texts, drawn last, keep the labels away (orientation top right, range box lower right, DCLTR lower
+  // left, the pointer's box top left)
+  const upTxt = A.mfd && A.mfd.map && A.mfd.map.orient ? { north_up: "NORTH UP", trk_up: "TRK UP", dtk_up: "DTK UP", hdg_up: "HDG UP" }[A.mfd.map.orient] || "HDG UP" : "HDG UP";
+  const upW = textW(ctx, upTxt, 11), dcTxt = dc > 0 ? `DCLTR-${dc}` : "";
+  const LP = labelPlacer(ctx, b, [
+    { x: b.x + b.w - 8 - upW, y: b.y + 5, w: upW + 4, h: 16 },
+    { x: b.x + b.w - 58, y: b.y + b.h - 24, w: 56, h: 22 },
+    dcTxt ? { x: b.x + 4, y: b.y + b.h - 22, w: textW(ctx, dcTxt, 11) + 4, h: 18 } : null,
+    ptr ? { x: b.x + 2, y: b.y + 2, w: 120, h: 24 } : null,
+  ]);
   const hills = (W.terrain && W.terrain.hills) || [], base = num(W.terrain && W.terrain.base_ft, 0);
   // the hills of data/world.json (a cosine bump: h_ft at the centre, nothing at r_m): TOPO shades them; TERRAIN fills the
   // part of each hill higher than our altitude less the first band in red, less the second in yellow (the flat ground
@@ -788,7 +837,7 @@ export function drawInset(ctx, L, V, A, world, terrainBands) {
         if (k > 0) { ctx.beginPath(); ctx.arc(x, y, r * k, 0, TAU); ctx.fillStyle = col; ctx.fill(); }
       }
     }
-    if (dc < 1 && h.name_en && r > 14) text(ctx, String(h.name_en), x, y, 11, "#d9c7a3", "center", 700, 2 * r);
+    if (dc < 1 && h.name_en && r > 14) LP.centre(String(h.name_en), x, y, 11, "#d9c7a3", 2 * r);
   }
   if (dc < 2) for (const a of W.airways || []) {
     const pts = (a.fixes || []).map((id) => posOf(W, id)).filter(Boolean);
@@ -801,27 +850,28 @@ export function drawInset(ctx, L, V, A, world, terrainBands) {
     const [x1, y1] = scr(rw.a[0], rw.a[1]), [x2, y2] = scr(rw.b[0], rw.b[1]);
     seg(ctx, x1, y1, x2, y2, C.runway, Math.max(3, num(rw.width_m, 23) * ppm));
   }
+  // a waypoint of the flight plan is named once, by the plan's label (as on the MFD map)
+  const legs = (A.mfd && A.mfd.fpl && A.mfd.fpl.legs) || [], route = new Set(legs.map((L) => L.ident));
   if (dc < 3) {
     for (const a of W.airports || []) {
       const [x, y] = scr(a.pos[0], a.pos[1]);
       ctx.beginPath(); ctx.arc(x, y, 6, 0, TAU); ctx.strokeStyle = C.cyan; ctx.lineWidth = 2; ctx.stroke();
-      text(ctx, String(a.ident), x + 9, y - 9, 12, C.white);
+      if (!route.has(a.ident)) LP.side(x, y, 9, [{ s: String(a.ident), dy: -9, px: 12, col: C.white }]);
     }
     for (const n of W.navaids || []) {
       if (n.type === "ILS") continue;
       const [x, y] = scr(n.pos[0], n.pos[1]);
       const hx = []; for (let k = 0; k < 6; k++) { const t = (k * 60 + 30) * D2R; hx.push(x + 7 * Math.cos(t), y + 7 * Math.sin(t)); }
       poly(ctx, hx, null, C.cyan, 1.5); ctx.beginPath(); ctx.arc(x, y, 1.6, 0, TAU); ctx.fillStyle = C.cyan; ctx.fill();
-      text(ctx, String(n.ident), x + 10, y - 9, 12, C.cyan);
+      if (!route.has(n.ident)) LP.side(x, y, 10, [{ s: String(n.ident), dy: -9, px: 12, col: C.cyan }]);
     }
     if (dc < 2) for (const n of W.intersections || []) {
       const [x, y] = scr(n.pos[0], n.pos[1]);
       poly(ctx, [x, y - 5, x - 5, y + 4, x + 5, y + 4], null, C.white, 1.2);
-      if (range <= 15) text(ctx, String(n.ident), x + 7, y - 7, 10, C.grey);
+      if (range <= 15 && !route.has(n.ident)) LP.side(x, y, 7, [{ s: String(n.ident), dy: -7, px: 10, col: C.grey }]);
     }
   }
   // the flight plan: legs white, the active leg magenta (a direct-to not in the plan from where it started)
-  const legs = (A.mfd && A.mfd.fpl && A.mfd.fpl.legs) || [];
   const lp = legs.map((L) => (Array.isArray(L.pos) ? L.pos : posOf(W, L.ident)));
   for (let i = 1; i < legs.length; i++) {
     if (!lp[i - 1] || !lp[i]) continue;
@@ -833,7 +883,7 @@ export function drawInset(ctx, L, V, A, world, terrainBands) {
     const [x1, y1] = scr(g.from_pos[0], g.from_pos[1]), [x2, y2] = scr(g.active_pos[0], g.active_pos[1]);
     seg(ctx, x1, y1, x2, y2, C.magenta, 3.5);
   }
-  legs.forEach((L, i) => { if (!lp[i] || dc >= 3 && !L.active) return; const [x, y] = scr(lp[i][0], lp[i][1]); text(ctx, String(L.ident), x + 6, y + 10, 11, L.active ? C.magenta : C.white); });
+  legs.forEach((L, i) => { if (!lp[i] || dc >= 3 && !L.active) return; const [x, y] = scr(lp[i][0], lp[i][1]); LP.side(x, y, 6, [{ s: String(L.ident), dy: 10, px: 11, col: L.active ? C.magenta : C.white }]); });
   if (I.traffic && I.traffic !== "off" && haz) for (const t of (A.mfd && A.mfd.traffic) || []) {   // TIS targets around us
     if (!isNum(t.brg_deg) || !isNum(t.dist_nm)) continue;
     const d = t.dist_nm * M_PER_NM, q = [own[0] + d * Math.sin(t.brg_deg * D2R), own[1] - d * Math.cos(t.brg_deg * D2R)];
@@ -851,11 +901,10 @@ export function drawInset(ctx, L, V, A, world, terrainBands) {
   }
   restore(ctx);
   // orientation, range, declutter level
-  const upTxt = A.mfd && A.mfd.map && A.mfd.map.orient ? { north_up: "NORTH UP", trk_up: "TRK UP", dtk_up: "DTK UP", hdg_up: "HDG UP" }[A.mfd.map.orient] || "HDG UP" : "HDG UP";
   text(ctx, upTxt, b.x + b.w - 6, b.y + 13, 11, C.white, "right");
   box(ctx, b.x + b.w - 56, b.y + b.h - 22, 52, 18, "rgba(0,0,0,0.8)", C.dim, 1);
   text(ctx, rangeLabel(range), b.x + b.w - 30, b.y + b.h - 13, 13, C.white, "center");
-  if (dc > 0) text(ctx, `DCLTR-${dc}`, b.x + 6, b.y + b.h - 13, 11, C.white);
+  if (dcTxt) text(ctx, dcTxt, b.x + 6, b.y + b.h - 13, 11, C.white);
 }
 export const rangeLabel = (r) => (r < 1 ? String(r).replace(/^0/, "") : String(r)) + "NM";
 const posCache = new WeakMap();

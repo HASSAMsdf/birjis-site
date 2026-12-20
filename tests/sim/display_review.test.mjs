@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
 import { createDisplays } from "../../site/v2/flight/displays.js";
-import { createMfdPainter } from "../../site/v2/flight/mfd_av.js";
+import { createMfdPainter, MFD_BODY } from "../../site/v2/flight/mfd_av.js";
 import { avView, drawWindowSet } from "../../site/v2/flight/pfd_av.js";
 import { num } from "../../site/v2/flight/draw2d.js";
 
@@ -57,7 +57,7 @@ function recCanvas(w, h) {
   const ctx = new Proxy(t, {
     get: (o, k) => (k in o ? o[k] : (...a) => {
       ops.push(`${String(k)}(${a.map(r1).join(",")}) ${o.fillStyle} ${o.strokeStyle} ${o.lineWidth}`);
-      if (k === "fillText") log.push({ s: String(a[0]), x: a[1], y: a[2], color: o.fillStyle, align: o.textAlign, font: o.font });
+      if (k === "fillText") log.push({ s: String(a[0]), x: a[1], y: a[2], color: o.fillStyle, align: o.textAlign, font: o.font, maxW: a[3] || 0 });
     }),
     set: (o, k, v) => { o[k] = v; return true; },
   });
@@ -348,4 +348,99 @@ test("ALT UNIT METERS: no altitude-tape number hides under the two metres boxes,
   let more = 0;
   for (let a = 3000; a < 3100; a += 4) { const n = draw(s, "pfd", { ...FLIGHT, alt_ft: a }).log.filter(tapeNum).length; assert.ok(n >= counts[a]); if (n > counts[a]) more++; }
   assert.ok(more > 0, "the numbers come back where the boxes were");
+});
+
+// ---------------------------------------------------------------------------------------------------- map labels
+// a text's rect as the fake canvas measures it (the drawing measures with the same canvas)
+const pxOf = (e) => Number((/(\d+)px/.exec(e.font) || [0, 10])[1]);
+function rectOf(e) {
+  const px = pxOf(e);
+  let w = e.s.length * px * 0.6;
+  if (e.maxW > 0) w = Math.min(w, e.maxW);
+  return { x: e.align === "right" ? e.x - w : e.align === "center" ? e.x - w / 2 : e.x, y: e.y - px / 2, w, h: px };
+}
+const hit = (r, k) => r.x < k.x + k.w - 0.5 && k.x < r.x + r.w - 0.5 && r.y < k.y + k.h - 0.5 && k.y < r.y + r.h - 0.5;
+const LABELS = new Set([
+  ...W.airports.flatMap((a) => [a.ident, a.name_en]), ...W.navaids.map((n) => n.ident), ...(W.intersections || []).map((n) => n.ident),
+  ...((W.terrain && W.terrain.hills) || []).map((h) => h.name_en), ...(W.airways || []).map((a) => a.ident),
+].filter(Boolean));
+// every map label in R is whole inside R and off every other text of the map (orientation, range, DCLTR, the pointer's
+// box, the ring's label, the page group indicator); the traffic tags (+03) are not counted. Returns the labels.
+function checkLabels(log, R, what) {
+  const inR = (e) => e.x >= R.x - 1 && e.x <= R.x + R.w + 1 && e.y >= R.y - 1 && e.y <= R.y + R.h + 1;
+  const labels = log.filter((e) => LABELS.has(e.s) && inR(e) && pxOf(e) <= 13);
+  const others = log.filter((e) => !labels.includes(e) && inR(e) && !/^[+-]\d\d$/.test(e.s)).map(rectOf);
+  for (const l of labels) {
+    const r = rectOf(l);
+    assert.ok(r.x >= R.x && r.x + r.w <= R.x + R.w && r.y >= R.y && r.y + r.h <= R.y + R.h, `${what}: ${l.s} whole inside the map (${r.x.toFixed(0)}..${(r.x + r.w).toFixed(0)}, ${r.y.toFixed(0)})`);
+    for (const o of others) assert.ok(!hit(r, o), `${what}: ${l.s} over another text at (${o.x.toFixed(0)}, ${o.y.toFixed(0)})`);
+  }
+  return labels;
+}
+
+test("MFD navigation map: the labels stay whole inside the map and off its own texts (XNAJM / HDG UP, EAST HILL at the edge, the group indicator)", () => {
+  const s = powered();
+  // the review's picture: parked at the start, heading up
+  const start = mfdPage(s);
+  const L0 = checkLabels(start.log, MFD_BODY, "parked start");
+  for (const n of ["XNAJM", "EAST HILL", "XDR"]) assert.ok(L0.some((e) => e.s === n), `${n} still written`);
+  // around the world: positions, headings, three ranges, the pointer's box, DCLTR-1
+  const spots = [[HOME.pos[0], HOME.pos[1]], [15000, 0], [9000, -6000], [26000, -20000], [-20000, 40000]];
+  let n = 0;
+  for (const [dr, extra] of [[0, null], [-1, null], [1, null], [0, "pointer"], [0, "dcltr"]]) {
+    const t = powered();
+    if (dr) turn(t, "mfd_joystick", dr);
+    if (extra === "pointer") press(t, "mfd_joystick");
+    if (extra === "dcltr") softKey(t, "mfd", "DCLTR");
+    for (const [x, z] of spots) for (let h = 0; h < 360; h += 45) {
+      const env = { ...FLIGHT, x_m: x, z_m: z, hdg_deg: h, trk_deg: h };
+      run(t, 0.05, env);
+      n += checkLabels(mfdPage(t, env).log, MFD_BODY, `${x},${z} hdg ${h} range ${t.out.av.mfd.map.range_nm} ${extra || ""}`).length;
+    }
+  }
+  assert.ok(n > 300, `labels checked: ${n}`);
+});
+
+// a flight plan typed on the PFD's flight plan window: each waypoint opened with the small knob, spelled, ENT twice
+function enterPlan(s, idents, env = PARKED) {
+  press(s, "fpl", env);
+  for (const id of idents) {
+    turn(s, "fms_inner", 1, env);
+    [...id].forEach((ch, i) => { if (i) turn(s, "fms_outer", 1, env); turn(s, "fms_inner", ALPHA.indexOf(ch) + 1, env); });
+    press(s, "ent", env); press(s, "ent", env);
+  }
+  press(s, "fpl", env);
+  assert.deepEqual(s.out.av.mfd.fpl.legs.map((L) => L.ident), idents, "the plan entered");
+}
+
+test("MFD pages with the map beside a panel (flight plan, nearest, waypoint): labels stay left of the panel", () => {
+  const s = powered(FLIGHT);
+  enterPlan(s, ["XSDR", "XRIMA", "XKAMR", "XNAJM", "XFAJR", "XNKL"], FLIGHT);
+  const MAPL = { x: MFD_BODY.x, y: MFD_BODY.y, w: 700 - 6 - MFD_BODY.x, h: MFD_BODY.h };
+  let n = 0;
+  for (const id of ["fpl_active", "nrst_airports", "nrst_int", "airport_info", "trip_planning"]) {
+    gotoPage(s, id, FLIGHT);
+    for (const [x, z] of [[15000, 0], [26000, -20000], [30000, -26000]]) for (let h = 0; h < 360; h += 90) {
+      const env = { ...FLIGHT, x_m: x, z_m: z, hdg_deg: h, trk_deg: h };
+      run(s, 0.05, env);
+      n += checkLabels(mfdPage(s, env).log, MAPL, `${id} ${x},${z} hdg ${h}`).length;
+    }
+  }
+  assert.ok(n > 40, `labels checked: ${n}`);
+});
+
+test("PFD inset map: the labels stay whole inside the inset and off its orientation, range and DCLTR texts", () => {
+  const s = powered(FLIGHT);
+  pfdKey(s, "INSET", FLIGHT);
+  const IN = { x: 6, y: 512, w: 244, h: 178 };
+  let n = 0;
+  for (const dc of [0, 1]) {
+    if (dc) pfdKey(s, "DCLTR", FLIGHT);
+    for (const [x, z] of [[HOME.pos[0], HOME.pos[1]], [2600, -9000], [15000, 0], [9000, -6000], [26000, -20000]]) for (let h = 0; h < 360; h += 45) {
+      const env = { ...FLIGHT, x_m: x, z_m: z, hdg_deg: h, trk_deg: h };
+      run(s, 0.05, env);
+      n += checkLabels(draw(s, "pfd", env).log, IN, `inset ${x},${z} hdg ${h} dcltr ${dc}`).length;
+    }
+  }
+  assert.ok(n > 60, `labels checked: ${n}`);
 });
