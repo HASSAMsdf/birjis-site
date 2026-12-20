@@ -520,6 +520,7 @@
     { "id": "sys.met_trim_rate", "value": 0.1, "unit": "1/s", "condition": "سرعة حركة الموازنة بمفتاح الموازنة الكهربائية (MET) حين يُدفع نصفاه معاً، كجزء من مداها الكامل (−1 إلى +1) في الثانية: من الطرف إلى الطرف 20 ثانية. الدليلان لا يذكران سرعة", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.cabin_heat_rise_c", "value": 25, "unit": "°C", "condition": "ارتفاع حرارة هواء المقصورة فوق حرارة الجو الخارجي بأقصى تدفئة (مقبض CABIN HT مسحوب كله ومقبض CABIN AIR مدفوع كله) والمحرك يعمل. الدليل (IM صفحة 7-57) يصف المقبضين بلا رقم", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "sys.cabin_air_mix", "value": 0.6, "unit": "", "condition": "الجزء من التدفئة الذي يلغيه الهواء الخارجي النقي حين يُسحب مقبض CABIN AIR كله (0 لا شيء، 1 كله)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
-    { "id": "sys.cabin_temp_tau_s", "value": 90, "unit": "s", "condition": "ثابت الزمن الذي تقترب به حرارة المقصورة من حرارة الهواء الداخل إليها", "source": "قيمة لعبة", "sourceUrl": "", "verified": false }
+    { "id": "sys.cabin_temp_tau_s", "value": 90, "unit": "s", "condition": "ثابت الزمن الذي تقترب به حرارة المقصورة من حرارة الهواء الداخل إليها", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "cht.lean_scale", "value": [100, 500], "unit": "°F", "condition": "مجال أعمدة حرارة رؤوس الأسطوانات في صفحة الإفقار LEAN؛ الخط الأحمر 500", "source": "دليل معلومات Cessna 172S NAV III (الإصدار الأصلي 2005، المراجعة 3 في 2006)، الصفحة 7-33", "sourceUrl": "https://kerrville.cap.gov/media/cms/C172SP_IM_2005_navIII_B45C89F810DC8.pdf", "verified": true }
   ]
 }

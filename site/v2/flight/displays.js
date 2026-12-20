@@ -47,13 +47,14 @@
 // map.range_nm, power.aoa, radio.com2_active / com2_stby / nav2_active / nav2_stby (or arrays in com_active ...).
 
 import {
-  C, D2R, TAU, clamp, num, wrap, sdiff, hdg3, text, rrect, box, seg, poly, polar, radial, arcStroke, needle, planeShape, redX,
-  restore, makeCanvas, paintSoftStatic, drawSoftkeys,
+  C, D2R, TAU, clamp, num, isNum, wrap, sdiff, hdg3, text, rrect, box, seg, poly, polar, radial, arcStroke, needle, planeShape, redX,
+  restore, makeCanvas, paintSoftStatic, drawSoftkeys, field,
 } from "./draw2d.js";
 import {
   avView, extLayout, drawTopBar, drawAfcsBar, drawFdAv, drawUaChevrons, drawHsiAv, drawHsiSide, drawSpeedRefs,
   drawAltBoxes, drawXpdrBox, drawWindows, drawInset, unitSig, drawBoot,
 } from "./pfd_av.js";
+import { createMfdPainter } from "./mfd_av.js";
 
 export const DISPLAY_SIZES = Object.freeze({ pfd: [1024, 768], mfd: [1024, 768], gi275: [512, 512], standby: [768, 256], compass: [256, 200], aoa: [128, 196] });
 export const STANDBY_ATLAS = Object.freeze({
@@ -74,6 +75,18 @@ const ANN_RED = ["OIL PRESSURE", "LOW VOLTS", "HIGH VOLTS", "PITCH TRIM"];
 // Placeholder airport when none is given: runway 09/27 at the origin, 75 ft = 22.86 m wide (decision 11).
 // The length is only how long the placeholder is drawn (not an aircraft number, not the game airport).
 const PLACEHOLDER_AIRPORT = Object.freeze({ placeholder: true, runways: [{ ids: ["09", "27"], x_m: 0, z_m: 0, hdg_deg: 90, length_m: 900, width_m: 22.86 }], taxiways: [], ramps: [] });
+// a one-airport world for the MFD map when no data/world.json is given (the airport option, else the placeholder)
+function worldFromAirport(apt) {
+  const a = apt && typeof apt === "object" ? apt : PLACEHOLDER_AIRPORT;
+  const runways = (a.runways || []).map((rw) => {
+    if (Array.isArray(rw.a) && Array.isArray(rw.b)) return { ...rw };
+    const h = num(rw.hdg_deg, 90), L = num(rw.length_m, 900) / 2, dx = Math.sin(h * D2R) * L, dz = -Math.cos(h * D2R) * L;
+    return { ids: rw.ids, width_m: rw.width_m, hdg: h, a: [num(rw.x_m) - dx, num(rw.z_m) - dz], b: [num(rw.x_m) + dx, num(rw.z_m) + dz] };
+  });
+  const ramps = (a.ramps || []).map((r) => (Array.isArray(r.points) ? r : typeof r.w_m === "number"
+    ? { points: [[num(r.x_m) - r.w_m / 2, num(r.z_m) - num(r.h_m) / 2], [num(r.x_m) + r.w_m / 2, num(r.z_m) - num(r.h_m) / 2], [num(r.x_m) + r.w_m / 2, num(r.z_m) + num(r.h_m) / 2], [num(r.x_m) - r.w_m / 2, num(r.z_m) + num(r.h_m) / 2]] } : null)).filter(Boolean);
+  return { airports: [{ ident: String(a.ident || ""), pos: Array.isArray(a.pos) ? a.pos : [0, 0], elev_ft: num(a.elev_ft), runways, taxiways: a.taxiways || [], ramps, freqs: [] }], navaids: [], intersections: [], airways: [] };
+}
 
 // ---------------------------------------------------------------------------------------------------- small helpers
 const q = (v, s) => Math.round(num(v) / s);
@@ -97,6 +110,8 @@ function readParams(P) {
     rpmMax: v("engine.rpm_max"), rpmRed: v("engine.rpm_red_display"),
     ff: v("fuel.flow_green"), oilPRed: v("oil.press_red_low"), oilPGreen: v("oil.press_green"), oilPMax: v("oil.press_max"),
     oilTGreen: v("oil.temp_green"), oilTMax: v("oil.temp_max"), cht: v("cht.green"), egt: v("egt.gauge"), vac: v("vac.green"),
+    // the LEAN page's CHT bars (IM 7-33: 100 to 500 °F, red line at the top of cht.green)
+    chtLean: has("cht.lean_scale") ? v("cht.lean_scale") : v("cht.green"), cyl: v("av.eis_cylinders"),
     tank: v("fuel.per_tank"), unusableTank: v("fuel.unusable") / 2, lowFuel: v("annun.low_fuel_gal"), lowVolts: v("elec.low_volts"),
     annunOrder: v("annun.list"),
   };
@@ -205,7 +220,22 @@ function eisLayout(K, variant) {
   return { bars, fuelY, elecY, hrsY: elecY + 4 * 24 + 6, dial: { cx: 117, cy: 92, r: 66 } };
 }
 const barX = (lo, hi, v) => BX + (clamp(v, lo, hi) - lo) / (hi - lo) * BW;
-function paintEis(ctx, G, K) {   // EIS_W × EIS_H, origin at the top of the strip
+// The LEAN and SYSTEM pages (IM 7-29, 7-33; CRG p7-10): the RPM dial on top and the fuel, electrical and hours blocks
+// where the 2017-2022 ENGINE page has them (on both variants); in between the fuel flow bar and the EGT / CHT columns
+// of every cylinder (LEAN), or the numbers of the ENGINE page's bars with the fuel used and remaining (SYSTEM).
+// Pixels only (our layout, decision ق45).
+function eisPageLayout(G0, G) {
+  return { ...G, bars: G.bars, fuelY: G0.fuelY, elecY: G0.elecY, hrsY: G0.hrsY,
+    ffBar: G.bars[0], egtY: 228, dpY: 247, egtTop: 260, egtBot: 334, numY: 348, chtTop: 362, chtBot: 426, chtY: 444, sysY: 182, sysRow: 24 };
+}
+function paintEisBar(ctx, b) {
+  text(ctx, b.label, BX, b.y + 10, 14, C.grey);
+  ctx.fillStyle = "#3a3f47"; ctx.fillRect(BX, b.y + 30, BW, 8);
+  for (const [lo, hi, col] of b.bands) { const x0 = barX(b.lo, b.hi, lo), x1 = barX(b.lo, b.hi, hi); ctx.fillStyle = col; ctx.fillRect(x0, b.y + 30, Math.max(2, x1 - x0), 8); }
+  ctx.fillStyle = C.white; ctx.fillRect(BX, b.y + 27, 1.5, 14); ctx.fillRect(BX + BW - 1.5, b.y + 27, 1.5, 14);
+}
+const cylX = (n, i) => BX + (BW / n) * (i + 0.5);
+function paintEis(ctx, G, K, page = "ENGINE") {   // EIS_W × EIS_H, origin at the top of the strip
   ctx.fillStyle = C.eis; ctx.fillRect(0, 0, EIS_W, EIS_H);
   ctx.fillStyle = C.line; ctx.fillRect(EIS_W - 2, 0, 2, EIS_H);
   const { cx, cy, r } = G.dial, A = (v) => -120 + (clamp(v, 0, K.rpmScale) / K.rpmScale) * 240;
@@ -214,12 +244,22 @@ function paintEis(ctx, G, K) {   // EIS_W × EIS_H, origin at the top of the str
   arcStroke(ctx, cx, cy, r, A(K.rpmMax), 120, C.red, 8);
   radial(ctx, cx, cy, r - 14, r + 6, A(K.rpmMax), C.red, 3);
   text(ctx, "RPM", cx, cy + 60, 15, C.grey, "center");
-  for (const b of G.bars) {
-    text(ctx, b.label, BX, b.y + 10, 14, C.grey);
-    ctx.fillStyle = "#3a3f47"; ctx.fillRect(BX, b.y + 30, BW, 8);
-    for (const [lo, hi, col] of b.bands) { const x0 = barX(b.lo, b.hi, lo), x1 = barX(b.lo, b.hi, hi); ctx.fillStyle = col; ctx.fillRect(x0, b.y + 30, Math.max(2, x1 - x0), 8); }
-    ctx.fillStyle = C.white; ctx.fillRect(BX, b.y + 27, 1.5, 14); ctx.fillRect(BX + BW - 1.5, b.y + 27, 1.5, 14);
-  }
+  if (page === "LEAN") {
+    paintEisBar(ctx, G.ffBar);
+    const n = K.cyl;
+    for (let i = 0; i < n; i++) {   // the column of each cylinder, EGT above, CHT below, the red line of CHT on top
+      const x = cylX(n, i);
+      ctx.fillStyle = "#1c2026"; ctx.fillRect(x - 12, G.egtTop, 24, G.egtBot - G.egtTop); ctx.fillRect(x - 12, G.chtTop, 24, G.chtBot - G.chtTop);
+    }
+    const yr = G.chtBot - (G.chtBot - G.chtTop) * (clamp(K.cht[1], K.chtLean[0], K.chtLean[1]) - K.chtLean[0]) / (K.chtLean[1] - K.chtLean[0]);
+    ctx.fillStyle = C.red; ctx.fillRect(BX, yr - 1, BW, 2.5);
+    ctx.fillStyle = C.line; ctx.fillRect(BX, G.egtBot + 1, BW, 1); ctx.fillRect(BX, G.chtBot + 1, BW, 1);
+  } else if (page === "SYSTEM") {
+    G.bars.forEach((b, i) => text(ctx, b.label, BX, G.sysY + i * G.sysRow, 14, C.grey));
+    const y = G.sysY + G.bars.length * G.sysRow + 8;
+    ctx.fillStyle = C.line; ctx.fillRect(BX, y - 14, BW, 1.5);
+    text(ctx, "GAL USED", BX, y, 14, C.grey); text(ctx, "GAL REM", BX, y + G.sysRow, 14, C.grey);
+  } else for (const b of G.bars) paintEisBar(ctx, b);
   const fy = G.fuelY;
   text(ctx, "FUEL QTY GAL", BX, fy + 10, 14, C.grey);
   ctx.fillStyle = "#3a3f47"; ctx.fillRect(BX, fy + 28, BW, 8);
@@ -234,16 +274,32 @@ function eisValue(V, key) {
   const e = V.eng;
   return key === "ff" ? num(e.ff_gph) : key === "oilP" ? num(e.oilP) : key === "oilT" ? num(e.oilT_f) : key === "cht" ? num(e.cht_f) : key === "egt" ? num(e.egt_f) : V.vac;
 }
-function drawEisDyn(ctx, V, G, K, now) {   // origin at the top of the strip
+function drawEisDyn(ctx, V, G, K, now, E = null) {   // origin at the top of the strip; E: the unit's engine view (av)
   if (!V.eisOk) {   // no engine unit: every gauge of the strip crossed out, no pointer and no number
-    const { cx, cy, r } = G.dial;
-    redX(ctx, cx - r, cy - r, 2 * r, 2 * r);
+    eisRedX(ctx, G);
     for (const b of G.bars) redX(ctx, BX, b.y + 2, BW, 40);
-    redX(ctx, BX, G.fuelY + 2, BW, 58);
-    redX(ctx, BX, G.elecY, BW, 4 * 24 - 4);
-    redX(ctx, BX + BW - 60, G.hrsY, 60, 18);
     return;
   }
+  drawEisCommon(ctx, V, G, K, now);
+  for (const b of G.bars) {
+    const v = eisValue(V, b.key), x = barX(b.lo, b.hi, v);
+    // the EGT pointer carries the number of the hottest cylinder (IM 7-33)
+    if (b.key === "egt" && E && isNum(E.hotEgt)) {
+      poly(ctx, [x - 10, b.y + 15, x + 10, b.y + 15, x, b.y + 31], C.white, "#000", 1);
+      text(ctx, String(E.hotEgt + 1), x, b.y + 20, 11, C.black, "center");
+    } else poly(ctx, [x, b.y + 30, x - 7, b.y + 18, x + 7, b.y + 18], C.white, "#000", 1);
+    text(ctx, v.toFixed(b.digits), BX + BW, b.y + 10, 18, b.alarm && b.alarm(v) ? C.red : C.white, "right");
+  }
+}
+function eisRedX(ctx, G) {   // the dial and the fuel, electrical and hours blocks crossed out
+  const { cx, cy, r } = G.dial;
+  redX(ctx, cx - r, cy - r, 2 * r, 2 * r);
+  redX(ctx, BX, G.fuelY + 2, BW, 58);
+  redX(ctx, BX, G.elecY, BW, 4 * 24 - 4);
+  redX(ctx, BX + BW - 60, G.hrsY, 60, 18);
+}
+// the parts every page has: RPM, fuel quantity, bus volts and battery amps, engine hours
+function drawEisCommon(ctx, V, G, K, now) {
   const e = V.eng, rpm = Math.max(0, num(e.rpm));
   const { cx, cy, r } = G.dial, A = (v) => -120 + (clamp(v, 0, K.rpmScale) / K.rpmScale) * 240;
   const [glo, ghi] = K.tachGreen(V.alt);
@@ -255,11 +311,6 @@ function drawEisDyn(ctx, V, G, K, now) {   // origin at the top of the strip
     if (Math.floor(now / 400) % 2) { box(ctx, cx - 44, cy + 17, 88, 30, C.red); text(ctx, rs, cx, cy + 32, 28, C.white, "center"); }
     else text(ctx, rs, cx, cy + 32, 28, C.red, "center");
   } else text(ctx, rs, cx, cy + 32, 28, C.white, "center");
-  for (const b of G.bars) {
-    const v = eisValue(V, b.key), x = barX(b.lo, b.hi, v);
-    poly(ctx, [x, b.y + 30, x - 7, b.y + 18, x + 7, b.y + 18], C.white, "#000", 1);
-    text(ctx, v.toFixed(b.digits), BX + BW, b.y + 10, 18, b.alarm && b.alarm(v) ? C.red : C.white, "right");
-  }
   const fy = G.fuelY, f = V.fuel, L = Math.max(0, num(f.l_gal)), R = Math.max(0, num(f.r_gal));
   const xl = barX(0, K.tank, L), xr = barX(0, K.tank, R);
   poly(ctx, [xl, fy + 28, xl - 7, fy + 17, xl + 7, fy + 17], C.white, "#000", 1);
@@ -273,6 +324,46 @@ function drawEisDyn(ctx, V, G, K, now) {   // origin at the top of the strip
   text(ctx, sgn(num(el.battA)), BX + BW, ey + 60, 18, C.white, "right");
   text(ctx, sgn(num(el.stbyA)), BX + BW, ey + 84, 18, C.white, "right");
   text(ctx, num(e.hobbs_h).toFixed(1), BX + BW, G.hrsY + 12, 18, C.white, "right");
+}
+// LEAN (IM 7-33, 4-34; CRG p7-8): fuel flow, and per cylinder an EGT column and a CHT column. The hottest EGT and the
+// hottest CHT in cyan, the cylinder chosen with CYL SLCT boxed in cyan, the numbers of the cylinder shown (chosen, else
+// the hottest; the peaked one with ASSIST), the peak as a hollow block on its column and DPEAK under the EGT number
+// (ASSIST), CHT legend and number red at the red line. A cylinder without data gets a red X.
+function drawLeanDyn(ctx, V, G, K, now, E) {
+  if (!V.eisOk || !E || E.valid === false) { eisRedX(ctx, G); redX(ctx, BX, G.ffBar.y + 2, BW, 40); redX(ctx, BX, G.egtY - 10, BW, G.chtY - G.egtY + 20); return; }
+  drawEisCommon(ctx, V, G, K, now);
+  const b = G.ffBar, ff = eisValue(V, "ff"), fx = barX(b.lo, b.hi, ff);
+  poly(ctx, [fx, b.y + 30, fx - 7, b.y + 18, fx + 7, b.y + 18], C.white, "#000", 1);
+  text(ctx, ff.toFixed(b.digits), BX + BW, b.y + 10, 18, C.white, "right");
+  const egt = Array.isArray(E.egt_cyl) ? E.egt_cyl : [], cht = Array.isArray(E.cht_cyl) ? E.cht_cyl : [], n = K.cyl;
+  const as = E.assist || {}, shown = isNum(E.cylShown) ? E.cylShown : null, red = K.cht[1];
+  const yE = (v) => G.egtBot - (G.egtBot - G.egtTop) * (clamp(v, K.egt[0], K.egt[1]) - K.egt[0]) / (K.egt[1] - K.egt[0]);
+  const yC = (v) => G.chtBot - (G.chtBot - G.chtTop) * (clamp(v, K.chtLean[0], K.chtLean[1]) - K.chtLean[0]) / (K.chtLean[1] - K.chtLean[0]);
+  for (let i = 0; i < n; i++) {
+    const x = cylX(n, i);
+    if (isNum(egt[i])) { const y = yE(egt[i]); ctx.fillStyle = i === E.hotEgt ? C.cyan : C.white; ctx.fillRect(x - 9, y, 18, G.egtBot - y); }
+    else redX(ctx, x - 12, G.egtTop, 24, G.egtBot - G.egtTop);
+    if (as.on && as.peakCyl === i && isNum(as.peak_f)) { const y = yE(as.peak_f); box(ctx, x - 12, y - 4, 24, 8, "#000", C.white, 2); }
+    if (isNum(cht[i])) { const y = yC(cht[i]); ctx.fillStyle = cht[i] >= red ? C.red : i === E.hotCht ? C.cyan : C.white; ctx.fillRect(x - 9, y, 18, G.chtBot - y); }
+    else redX(ctx, x - 12, G.chtTop, 24, G.chtBot - G.chtTop);
+    const sel = isNum(E.cylSel) && E.cylSel === i;
+    if (sel) box(ctx, x - 11, G.numY - 10, 22, 20, null, C.cyan, 2, 2);
+    text(ctx, String(i + 1), x, G.numY, 15, sel || i === shown ? C.cyan : C.white, "center");
+  }
+  const ev = shown !== null ? egt[shown] : null, cv = shown !== null ? cht[shown] : null, hot = isNum(cv) && cv >= red;
+  text(ctx, "EGT °F", BX, G.egtY, 14, C.grey); text(ctx, isNum(ev) ? String(Math.round(ev)) : "----", BX + BW, G.egtY, 18, C.white, "right");
+  if (as.on) { text(ctx, "DPEAK °F", BX, G.dpY, 13, C.grey); text(ctx, isNum(as.dpeak_f) ? (as.dpeak_f > 0 ? "+" : "") + Math.round(as.dpeak_f) : "----", BX + BW, G.dpY, 16, C.cyan, "right"); }
+  text(ctx, "CHT °F", BX, G.chtY, 14, hot ? C.red : C.grey); text(ctx, isNum(cv) ? String(Math.round(cv)) : "---", BX + BW, G.chtY, 18, hot ? C.red : C.white, "right");
+}
+// SYSTEM (IM 7-29; CRG p10): the numbers of the ENGINE page's bars, the fuel used and the fuel remaining (GAL REM: set
+// with its softkeys, the number in the cyan box while they show)
+function drawSystemDyn(ctx, V, G, K, now, E, galRemEdit) {
+  if (!V.eisOk || !E || E.valid === false) { eisRedX(ctx, G); redX(ctx, BX + BW - 80, G.sysY - 10, 80, (G.bars.length + 3) * G.sysRow); return; }
+  drawEisCommon(ctx, V, G, K, now);
+  G.bars.forEach((b, i) => { const v = eisValue(V, b.key); text(ctx, v.toFixed(b.digits), BX + BW, G.sysY + i * G.sysRow, 18, b.alarm && b.alarm(v) ? C.red : C.white, "right"); });
+  const y = G.sysY + G.bars.length * G.sysRow + 8;
+  text(ctx, isNum(E.galUsed) ? E.galUsed.toFixed(1) : "--.-", BX + BW, y, 18, C.white, "right");
+  field(ctx, isNum(E.galRem) ? E.galRem.toFixed(1) : "--.-", BX + BW, y + G.sysRow, 18, C.cyan, "right", !!galRemEdit);
 }
 
 // ---------------------------------------------------------------------------------------------------- shared flight parts
@@ -428,11 +519,31 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     return c;
   };
   const eisLay = { "2017-2022": eisLayout(K, "2017-2022"), "2023+": eisLayout(K, "2023+") };
-  const eisLayer = (vr) => layer("eis" + vr, EIS_W, EIS_H, (g) => paintEis(g, eisLay[vr], K));
+  const eisPgLay = { "2017-2022": eisPageLayout(eisLay["2017-2022"], eisLay["2017-2022"]), "2023+": eisPageLayout(eisLay["2017-2022"], eisLay["2023+"]) };
+  const eisLayer = (vr, pg = "ENGINE") => layer("eis" + vr + pg, EIS_W, EIS_H, (g) => paintEis(g, pg === "ENGINE" ? eisLay[vr] : eisPgLay[vr], K, pg));
+  // the engine view of a display unit (sim/avionics.js engineView: page, cylinders, lean assist, fuel used / remaining):
+  // the MFD's own, the PFD's while it shows the strip (reversion, engine start)
+  const engOf = (V, unit) => (!V.A.live ? null : unit === "mfd" ? V.A.mfd && V.A.mfd.engine : (V.A.pfd && V.A.pfd.eis) || (V.A.mfd && V.A.mfd.engine)) || null;
+  const eisPg = (E) => (E && (E.page === "LEAN" || E.page === "SYSTEM") ? E.page : "ENGINE");
+  // the strip at the top of the page area (origin already moved down by TOP_H)
+  function drawEisPage(ctx, V, unit, now) {
+    const E = engOf(V, unit), pg = eisPg(E), vr = V.variant;
+    ctx.drawImage(eisLayer(vr, pg), 0, 0);
+    if (pg === "LEAN") drawLeanDyn(ctx, V, eisPgLay[vr], K, now, E);
+    else if (pg === "SYSTEM") drawSystemDyn(ctx, V, eisPgLay[vr], K, now, E, (V.A[unit] || {}).level === "GAL_REM");
+    else drawEisDyn(ctx, V, eisLay[vr], K, now, E);
+  }
+  const engSig = (V, unit) => {
+    const E = engOf(V, unit);
+    if (!E) return "-";
+    const a = E.assist || {}, c = (x, s) => (Array.isArray(x) ? x.map((v) => (isNum(v) ? q(v, s) : "x")).join(":") : "-");
+    return `${E.page},${E.valid},${E.cylSel},${E.cylShown},${E.hotEgt},${E.hotCht},${c(E.egt_cyl, 2)},${c(E.cht_cyl, 1)},${a.on},${a.peakCyl},${q(a.peak_f, 2)},${q(a.dpeak_f, 1)},${q(E.galRem, 0.1)},${q(E.galUsed, 0.1)},${(V.A[unit] || {}).level === "GAL_REM"}`;
+  };
+  // the MFD page area: page title, group indicator, maps and pages, windows (mfd_av.js); without data/world.json the
+  // map shows the airport option (or the placeholder runway) the way the old map did
+  const mfdPainter = createMfdPainter({ world: world || worldFromAirport(airport), terrainBands });
   const pfdLayer = (rev) => layer(rev ? "pfd-rev" : "pfd", 1024, 768, (g) => paintPfdStatic(g, rev ? LAY.rev : LAY.norm));
   const roseLayer = () => layer("rose", 244, 244, (g) => paintRose(g, 120));
-  const aptIds = new WeakMap(); let aptN = 0;
-  const aptId = (o) => { if (!o || typeof o !== "object") return 0; let i = aptIds.get(o); if (!i) { i = ++aptN; aptIds.set(o, i); } return i; };
   let sig = {}, next = {}, lastBig = "", flagSince = null;
   const stat = {}; const resetStats = () => { for (const n of NAMES) stat[n] = { count: 0, sum: 0, max: 0 }; }; resetStats();
 
@@ -443,10 +554,7 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     if (V.ahrsOk) drawAttitude(ctx, (g) => { g.beginPath(); g.rect(L.x0, TOP_H, 1024 - L.x0, SOFT_Y - TOP_H); }, L.cx, L.cy, V.pitch, V.roll, L.ppd, L.ladder, 60, 18, 700);
     else { ctx.fillStyle = C.black; ctx.fillRect(L.x0, TOP_H, 1024 - L.x0, SOFT_Y - TOP_H); }
     ctx.drawImage(pfdLayer(rev), 0, 0);
-    if (rev) {
-      ctx.drawImage(eisLayer(V.variant), 0, TOP_H);
-      ctx.save(); ctx.translate(0, TOP_H); drawEisDyn(ctx, V, eisLay[V.variant], K, now); restore(ctx);
-    }
+    if (rev) { ctx.save(); ctx.translate(0, TOP_H); drawEisPage(ctx, V, unit, now); restore(ctx); }
     if (V.ahrsOk) {
       drawUaChevrons(ctx, L, V, A);
       drawRollPointer(ctx, L.cx, L.cy, L.roll, V.roll, V.slip, 1);
@@ -484,57 +592,16 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     drawSoftkeys(ctx, (A[unit] || p).softkeys, now);
   }
 
-  // ------------------------------------------------ MFD: engine strip + north-up airport map
-  const MAP = { x: EIS_W, y: TOP_H + 26, w: 1024 - EIS_W, h: SOFT_Y - TOP_H - 26 };
-  const mfdLayer = (vr) => layer("mfd" + vr, 1024, 768, (g) => {
+  // ------------------------------------------------ MFD: engine strip + the page of the avionics (mfd_av.js)
+  const mfdLayer = (vr, pg) => layer("mfd" + vr + pg, 1024, 768, (g) => {
     paintTopStatic(g); paintSoftStatic(g);
-    g.drawImage(eisLayer(vr), 0, TOP_H);
-    g.fillStyle = "#23272e"; g.fillRect(EIS_W, TOP_H, 1024 - EIS_W, 26);
-    text(g, "MAP - NAVIGATION MAP", EIS_W + (1024 - EIS_W) / 2, TOP_H + 13, 16, C.white, "center");
-    g.fillStyle = C.map; g.fillRect(MAP.x, MAP.y, MAP.w, MAP.h);
-    text(g, "NORTH UP", 1016, MAP.y + 16, 15, C.white, "right");
+    g.drawImage(eisLayer(vr, pg), 0, TOP_H);
   });
-  const ringNm = (V) => num(V.map.range_nm, 0) || (V.gs < 35 ? 0.25 : V.gs < 80 ? 0.5 : 1);
-  function drawMap(ctx, V) {
-    const apt = (V.map.airport && typeof V.map.airport === "object" ? V.map.airport : null) || airport || PLACEHOLDER_AIRPORT;
-    const nm = ringNm(V), ringPx = 200, ppm = ringPx / (nm * 1852);
-    const mcx = MAP.x + MAP.w / 2, mcy = MAP.y + MAP.h / 2 + 20, ax = num(V.map.x_m), az = num(V.map.z_m);
-    const sx = (x) => mcx + (x - ax) * ppm, sy = (z) => mcy + (z - az) * ppm;
-    ctx.save(); ctx.beginPath(); ctx.rect(MAP.x, MAP.y, MAP.w, MAP.h); ctx.clip();
-    for (const rp of apt.ramps || []) {
-      if (Array.isArray(rp.points) && rp.points.length > 2) poly(ctx, rp.points.flatMap(([x, z]) => [sx(x), sy(z)]), C.ramp, null);
-      else if (typeof rp.w_m === "number") { ctx.fillStyle = C.ramp; ctx.fillRect(sx(num(rp.x_m) - rp.w_m / 2), sy(num(rp.z_m) - num(rp.h_m) / 2), rp.w_m * ppm, num(rp.h_m) * ppm); }
-    }
-    for (const tw of apt.taxiways || []) {
-      if (!Array.isArray(tw.points) || tw.points.length < 2) continue;
-      ctx.beginPath(); tw.points.forEach(([x, z], i) => (i ? ctx.lineTo(sx(x), sy(z)) : ctx.moveTo(sx(x), sy(z))));
-      ctx.strokeStyle = C.taxi; ctx.lineWidth = Math.max(2, num(tw.width_m, 10) * ppm); ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
-    }
-    for (const rw of apt.runways || []) {
-      let x, z, h, len;
-      if (Array.isArray(rw.a) && Array.isArray(rw.b)) { x = (rw.a[0] + rw.b[0]) / 2; z = (rw.a[1] + rw.b[1]) / 2; h = Math.atan2(rw.b[0] - rw.a[0], -(rw.b[1] - rw.a[1])) / D2R; len = Math.hypot(rw.b[0] - rw.a[0], rw.b[1] - rw.a[1]); }
-      else { x = num(rw.x_m); z = num(rw.z_m); h = num(rw.hdg_deg, 90); len = num(rw.length_m, 900); }
-      const dx = Math.sin(h * D2R), dz = -Math.cos(h * D2R), hw = Math.max(1.6, (num(rw.width_m, 22.86) * ppm) / 2), hl = (len / 2) * ppm;
-      const X = sx(x), Z = sy(z);
-      poly(ctx, [X - dx * hl - dz * hw, Z - dz * hl + dx * hw, X + dx * hl - dz * hw, Z + dz * hl + dx * hw, X + dx * hl + dz * hw, Z + dz * hl - dx * hw, X - dx * hl + dz * hw, Z - dz * hl - dx * hw], C.runway, null);
-      if (hw > 4) { ctx.setLineDash([10, 8]); seg(ctx, X - dx * (hl - 6), Z - dz * (hl - 6), X + dx * (hl - 6), Z + dz * (hl - 6), "#f4f4f4", 1.5); ctx.setLineDash([]); }
-      const ids = Array.isArray(rw.ids) ? rw.ids : [];
-      if (ids[0]) text(ctx, String(ids[0]), X - dx * (hl + 18), Z - dz * (hl + 18), 17, C.white, "center");
-      if (ids[1]) text(ctx, String(ids[1]), X + dx * (hl + 18), Z + dz * (hl + 18), 17, C.white, "center");
-    }
-    ctx.setLineDash([9, 7]); ctx.beginPath(); ctx.arc(mcx, mcy, ringPx, 0, TAU); ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
-    const lab = (nm < 1 ? String(nm).replace(/^0/, "") : String(nm)) + "NM";
-    const [lx, ly] = polar(mcx, mcy, ringPx, 45);
-    box(ctx, lx + 4, ly - 26, 66, 24, "rgba(0,0,0,0.75)", C.dim, 1); text(ctx, lab, lx + 37, ly - 14, 16, C.white, "center");
-    planeShape(ctx, mcx, mcy, num(V.map.hdg_deg, V.hdg), 0.7);
-    restore(ctx);
-    box(ctx, 1024 - 84, SOFT_Y - 34, 76, 26, C.black, C.dim, 1); text(ctx, lab, 1024 - 46, SOFT_Y - 21, 16, C.white, "center");
-  }
   function drawMfd(ctx, V, now) {
-    ctx.drawImage(mfdLayer(V.variant), 0, 0);
+    ctx.drawImage(mfdLayer(V.variant, eisPg(engOf(V, "mfd"))), 0, 0);
     drawTopBar(ctx, V, V.A);
-    ctx.save(); ctx.translate(0, TOP_H); drawEisDyn(ctx, V, eisLay[V.variant], K, now); restore(ctx);
-    drawMap(ctx, V);
+    ctx.save(); ctx.translate(0, TOP_H); drawEisPage(ctx, V, "mfd", now); restore(ctx);
+    mfdPainter.draw(ctx, V, now);
     drawSoftkeys(ctx, V.A.mfd && V.A.mfd.softkeys, now);
   }
 
@@ -715,9 +782,9 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
   const dark = (V, u) => V.A.live && V.A[u] && V.A[u].phase === "off", booting = (V, u) => V.A.live && V.A[u] && V.A[u].phase === "boot";
   const insetSig = (V) => (V.A.pfd.inset && V.A.pfd.inset.shown ? `${q(V.map.x_m, 2)},${q(V.map.z_m, 2)}` : "");
   const SIG = {
-    pfd: (V, now) => (!V.pfdOn || dark(V, "pfd") ? "off" : booting(V, "pfd") ? "boot" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) : ""}|${V.adcOk}${V.ahrsOk}|${unitSig(V.A, "pfd", now, true)}|${insetSig(V)}`),
-    mfd: (V, now) => (!V.mfdOn || dark(V, "mfd") ? "off" : booting(V, "mfd") ? "boot" : mfdRev(V) ? `R|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${sigEis(V, now)}|${V.adcOk}${V.ahrsOk}|${unitSig(V.A, "mfd", now, true)}|${insetSig(V)}`
-      : `M|${sigEis(V, now)}|${sigTop(V)}|${unitSig(V.A, "mfd", now, false)}|${q(V.map.x_m, 1)},${q(V.map.z_m, 1)},${q(num(V.map.hdg_deg, V.hdg), 1)},${ringNm(V)},${aptId(V.map.airport)}`),
+    pfd: (V, now) => (!V.pfdOn || dark(V, "pfd") ? "off" : booting(V, "pfd") ? "boot" : `${pfdRev(V)}|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${pfdRev(V) ? sigEis(V, now) + engSig(V, "pfd") : ""}|${V.adcOk}${V.ahrsOk}|${unitSig(V.A, "pfd", now, true)}|${insetSig(V)}`),
+    mfd: (V, now) => (!V.mfdOn || dark(V, "mfd") ? "off" : booting(V, "mfd") ? "boot" : mfdRev(V) ? `R|${sigAir(V)}|${sigNav(V)}|${q(V.altStep, 1)}|${sigEis(V, now)}${engSig(V, "mfd")}|${V.adcOk}${V.ahrsOk}|${unitSig(V.A, "mfd", now, true)}|${insetSig(V)}`
+      : `M|${sigEis(V, now)}${engSig(V, "mfd")}|${sigTop(V)}|${unitSig(V.A, "mfd", now, false)}|${mfdPainter.sig(V)}`),
     gi275: (V) => (!V.giOn ? "off" : `${q(V.sb.ias, 0.1)},${q(V.sb.alt, 1)},${q(V.sb.pitch, 0.05)},${q(V.sb.roll, 0.05)},${q(V.hdg, 0.5)},${q(V.slip, 0.02)},${V.nav.gi275_baro_inhg},${V.giBatt},${q(V.altStep, 1)},${JSON.stringify(V.nav.gi275 || null)}`),
     standby: (V, now) => `${q(V.sb.ias, 0.2)},${q(V.sb.alt, 2)},${q(V.sb.pitch, 0.1)},${q(V.sb.roll, 0.1)},${V.nav.sb_baro_inhg},${V.sb.aiFlag ? q(Number.isFinite(V.t) ? V.t * 1000 : now, 33) : "-"}`,
     compass: (V) => `${q(V.hdg, 0.2)}`,

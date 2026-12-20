@@ -56,7 +56,7 @@ export function avView(view) {
   };
 }
 
-const gpsLite = (A) => (A.nav && A.nav.gps ? { ...A.nav.gps, events: null } : null);
+export const gpsLite = (A) => (A.nav && A.nav.gps ? { ...A.nav.gps, events: null } : null);
 // the parts of av.out that the PFD drawing reads (with the MFD's map orientation, plan and traffic for the inset)
 export function pfdSig(A) {
   const p = A.pfd || {};
@@ -112,12 +112,12 @@ export function extLayout(L) {
 }
 
 // ---------------------------------------------------------------------------------------------------- top bar
-function freqTxt(v, dec) {
+export function freqTxt(v, dec) {
   if (typeof v === "number" && Number.isFinite(v)) return (v >= 1000 ? v / 1000 : v).toFixed(dec);
   if (typeof v === "string" && v) return v;
   return dec === 3 ? "---.---" : "---.--";
 }
-function textW(ctx, s, px) { setFont(ctx, px, 700); return ctx.measureText ? ctx.measureText(String(s)).width : String(s).length * px * 0.58; }
+export function textW(ctx, s, px) { setFont(ctx, px, 700); return ctx.measureText ? ctx.measureText(String(s)).width : String(s).length * px * 0.58; }
 function arrowRight(ctx, x, y, w, color) {
   seg(ctx, x, y, x + w - 6, y, color, 2.5);
   poly(ctx, [x + w, y, x + w - 9, y - 6, x + w - 9, y + 6], color, null);
@@ -503,10 +503,10 @@ export function drawXpdrBox(ctx, L, A) {
 }
 
 // ---------------------------------------------------------------------------------------------------- lower-right windows
-const hms = (s) => { const t = Math.max(0, Math.floor(num(s))); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), q = t % 60; return [h, m, q].map((v) => String(v).padStart(2, "0")); };
-const nm = (v) => (isNum(v) ? (v < 10 ? v.toFixed(1) : String(Math.round(v))) + "NM" : "--.-NM");
-const deg = (v) => (isNum(v) ? hdg3(v) + "°" : "---°");
-const LEVEL_COL = { warning: C.red, caution: C.yellow, advisory: C.white };
+export const hms = (s) => { const t = Math.max(0, Math.floor(num(s))); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), q = t % 60; return [h, m, q].map((v) => String(v).padStart(2, "0")); };
+export const nm = (v) => (isNum(v) ? (v < 10 ? v.toFixed(1) : String(Math.round(v))) + "NM" : "--.-NM");
+export const deg = (v) => (isNum(v) ? hdg3(v) + "°" : "---°");
+export const LEVEL_COL = { warning: C.red, caution: C.yellow, advisory: C.white };
 const NOTICE = {
   wpt_not_found: (n) => `${n.ident || "WAYPOINT"} NOT FOUND`, no_gps: () => "NO GPS POSITION", not_available: () => "NOT AVAILABLE",
   not_supported: () => "NOT AVAILABLE", no_procedure: (n) => `NO PROCEDURE${n.apt ? " " + n.apt : ""}`, no_airway: (n) => `NO AIRWAY AT ${n.ident || ""}`,
@@ -515,7 +515,7 @@ const NOTICE = {
 };
 export const noticeText = (n) => (n && n.code ? (NOTICE[n.code] ? NOTICE[n.code](n) : String(n.code).toUpperCase().replace(/_/g, " ")) : "");
 // a list in a window: rows of [text, colour, cursor?, right text?], scrolled so the row `focus` is in view
-function listRows(ctx, b, y0, rows, focus, px = 16) {
+export function listRows(ctx, b, y0, rows, focus, px = 16) {
   const max = Math.max(1, Math.floor((b.y + b.h - 6 - y0) / ROW));
   const first = clamp(focus - Math.floor(max / 2), 0, Math.max(0, rows.length - max));
   rows.slice(first, first + max).forEach((r, i) => {
@@ -678,13 +678,14 @@ function winTcomp(ctx, b, w, on) {
   text(ctx, "DEST TEMP", b.x + 10, b.y + 46, 14, C.white); field(ctx, (isNum(w.temp_c) ? Math.round(w.temp_c) : "--") + "°C", b.x + b.w - 10, b.y + 46, 16, C.cyan, "right", on);
   text(ctx, "COMP", b.x + 10, b.y + 74, 14, C.white); text(ctx, w.on ? "ON" : "OFF", b.x + b.w - 10, b.y + 74, 16, C.cyan, "right");
 }
-function winMenu(ctx, b, m) {
+// mark(item): an optional right-hand text for an item (the MFD map setup shows which choices are on, step B4)
+function winMenu(ctx, b, m, mark) {
   const items = Array.isArray(m.items) ? m.items : [];
   const h = items.length ? Math.min(b.h, 34 + items.length * ROW + 6) : 70, mb = { x: b.x, y: b.y, w: b.w, h };
   panel(ctx, mb.x, mb.y, mb.w, mb.h, "PAGE MENU");
   if (!items.length) { text(ctx, "NO OPTIONS", mb.x + mb.w / 2, mb.y + 46, 15, C.white, "center"); return; }
   text(ctx, "OPTIONS", mb.x + 10, mb.y + 32, 11, C.dim);
-  listRows(ctx, mb, mb.y + 38, items.map((it, i) => [String(it.label), C.white, i === m.sel]), num(m.sel), 15);
+  listRows(ctx, mb, mb.y + 38, items.map((it, i) => { const r = mark ? mark(it) : null; return [String(it.label), C.white, i === m.sel, r || "", C.cyan]; }), num(m.sel), 15);
 }
 function winConfirm(ctx, b, c) {
   const h = 92, y = b.y + Math.max(0, (b.h - h) / 2);
@@ -695,14 +696,18 @@ function winConfirm(ctx, b, c) {
 }
 const WIN = { dto: winDto, fpl: winFpl, proc: winProc, nrst: winNrst, alerts: (ctx, b, w, on, A) => winAlerts(ctx, b, w, A), tmr: winTmr, dme_tune: winDme, hold: winHold, airway: winAirway, tcomp: winTcomp };
 export function drawWindows(ctx, L, A) {
-  const p = A.pfd, b = L.win;
   if (A.ua) return;                                   // CRG p110
-  const w = p.window;
+  drawWindowSet(ctx, L.win, A.pfd, A);
+}
+// the window, menu, confirmation and notice of one display unit (U = av.out.pfd or av.out.mfd) in the box b; the MFD
+// draws its pop-up windows (direct-to, procedures, hold, airway, temperature compensation) with the same pieces (step B4)
+export function drawWindowSet(ctx, b, U, A, mark) {
+  const w = U.window;
   if (w && WIN[w.kind]) WIN[w.kind](ctx, b, w, w.cursorOn !== false, A);
   else if (w) panel(ctx, b.x, b.y, b.w, 60, String(w.kind || "").toUpperCase());
-  if (p.menu) winMenu(ctx, b, p.menu);
-  if (p.confirm) winConfirm(ctx, b, p.confirm);
-  const n = noticeText(p.notice);
+  if (U.menu) winMenu(ctx, b, U.menu, mark);
+  if (U.confirm) winConfirm(ctx, b, U.confirm);
+  const n = noticeText(U.notice);
   if (n) { const y = b.y + b.h - 26; box(ctx, b.x + 6, y, b.w - 12, 22, C.black, C.amber, 1.5, 2); text(ctx, n, b.x + b.w / 2, y + 11, 14, C.amber, "center", 700, b.w - 20); }
 }
 
@@ -814,9 +819,9 @@ export function drawInset(ctx, L, V, A, world, terrainBands) {
   text(ctx, rangeLabel(range), b.x + b.w - 30, b.y + b.h - 13, 13, C.white, "center");
   if (dc > 0) text(ctx, `DCLTR-${dc}`, b.x + 6, b.y + b.h - 13, 11, C.white);
 }
-const rangeLabel = (r) => (r < 1 ? String(r).replace(/^0/, "") : String(r)) + "NM";
+export const rangeLabel = (r) => (r < 1 ? String(r).replace(/^0/, "") : String(r)) + "NM";
 const posCache = new WeakMap();
-function posOf(W, ident) {
+export function posOf(W, ident) {
   let m = posCache.get(W);
   if (!m) {
     m = new Map();
