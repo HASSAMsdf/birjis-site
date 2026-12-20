@@ -232,7 +232,7 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
 
 ## Test hook
 `window.__flight` = `{ sys, controls, cockpit, rig, displays, renderer, press(id), set(id, v), turn(id, n), move(id, [dx, dy]), state(), camera(name),
-mode(name), hits(), view(), env }` (`view()` = the snapshot handed to the displays this frame, `env` = a copy of the parked environment). Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
+mode(name), hits(), view(), env, card(id) }` (`card(id)` = the element's card as a tap opens it, step B6-A; `view()` = the snapshot handed to the displays this frame, `env` = a copy of the parked environment). Phase 4 adds `window.__sim` = `{ pause(), step(n), setState(s), seed(n) }`.
 
 ## Phase 3b: every control does its real job (owner addendum, decision 23)
 The owner's addendum overrides everything above that mentions `simplified`: no control stays decorative, and every control works in
@@ -245,14 +245,14 @@ those rows make the report's "controls that need confirmation" list.
 
 ### Equipment of our trainer (`data/avionics.json` → `equipment`)
 Installed: PFD + MFD (identical bezels, IM 7-15/7-62), GMA 1347 audio panel, NAV1/COM1, NAV2/COM2, Mode S transponder with TIS
-traffic, DME (our audio panel has a DME key), GFC 700 AFCS with its keys, GPS (WAAS), the MFD checklist (fed by `data/checklists.json`
-in Phase 6), the standby instruments of each variant. Not installed: ADF, datalink weather (FIS/XM/Connext), Stormscope, SVT, TAWS-B,
+traffic, DME (our audio panel has a DME key), GFC 700 AFCS with its keys, GPS (WAAS), the MFD checklist (our lists: structure in
+`data/checklists.json`, texts for subscribers, step B6-A), the standby instruments of each variant. Not installed: ADF, datalink weather (FIS/XM/Connext), Stormscope, SVT, TAWS-B,
 charts, telephone, COM3. A softkey whose option is not installed is **blank**, exactly as on a unit without that option; pressing a
 blank softkey does nothing (that is the real behaviour, not a simplification).
-**Known gap (review of B1+B2):** `data/checklists.json` does not exist yet (Phase 6), so the GDU has no checklist groups and the
-MFD CHKLIST softkey (`goto:CHKLIST`, `sim/avionics.js` `enabledFor`) is drawn disabled and pressing it does nothing. That is
-*not* the real behaviour (the real MFD has its checklists); it ends when Phase 6 writes the file and `main.js` passes it as
-`checklists`. Until then it stays listed here and in the step reports as "disabled: no checklist data" (`wiring.test.mjs` checks).
+**Closed gap (review of B1+B2, closed in step B6-A):** the MFD's checklist file is built by the page from `data/checklists.json`
+(public structure) and the subscriber's texts (`mfd_checklists` of GET /api/cockpit/1), and handed to the avionics as `env.checklists`.
+A free explorer has no file, as a real unit without a checklist card: CHKLIST is drawn dim (CRG p104) and the page, reached with the
+large FMS knob, says NO CHECKLIST FILE (decision ق62). `wiring.test.mjs` checks both.
 
 ### New data files
 - `data/avionics.json` (game data, sourced): `equipment`; `softkeys.pfd` and `softkeys.mfd` = menu levels, each with 12 entries
@@ -520,8 +520,8 @@ it. Without a `world` the displays build a one-airport world from `airport` (`wo
   `pfd_av.js` `drawWindowSet(ctx, box, unit, A, mark, solid)` with a solid backing on the MFD; the page menu (with ON/OFF
   marks for the map setup items) and confirmations there too; notices (`mfd.notice`) amber at the bottom centre.
 - **Power-up** (`mfd.phase === "powerup"`, page `power_up`): our «POWER-UP / TRAINING AVIONICS / PRESS ENT TO CONTINUE» page: navigation
-  data «TRAINING WORLD (FICTIONAL)», checklist file N/A (CRG p104). **Checklist** (`chklist.available === false`): «NO CHECKLIST FILE» (CRG p153); a list
-  when a file is ever given.
+  data «TRAINING WORLD (FICTIONAL)», checklist file N/A without a file (CRG p104) or READY with one (our word). **Checklist**: without a
+  file «NO CHECKLIST FILE»; with one the page of step B6-A (section «Step B6, checklists»).
 - **Engine strip pages** (`displays.js`, `av.out.mfd.engine`, the MFD and the PFD in reversion): ENGINE (as before, the EGT
   pointer carries the hottest cylinder's number, IM 7-33), LEAN (fuel flow bar; per cylinder an EGT column on `egt.gauge`
   and a CHT column on `cht.lean_scale` with its red line; hottest in cyan; CYL SLCT boxes the chosen one; EGT/CHT numbers
@@ -579,3 +579,75 @@ Nine findings of the display review, each with a test in `tests/sim/display_revi
   (the PFD one has no page rule: both true). The sheet's readout and the state lines show the ring pair on the traffic page,
   dashes and «no map here» on a page without a map; `pushInfo` gives the PAN push a hint on a page without the pointer, and
   the pad shows it while PAN is off. Test: `tests/sim/ui.test.mjs` («the MFD joystick's sheet says what the joystick does…»).
+
+## Step B6, checklists (track cessna-flight)
+Decisions ق61–ق66. CRG = Cockpit Reference Guide (p104-105 the checklist page, p149 its softkeys, p106 softkey colours).
+
+### Files
+- `data/checklists.json` (public, no text): `{ about, texts, sources, groups: [{ id, emergency?, variant?, lists: [{ id, variant?,
+  items: [{ id, controls: [<control id>], expect?, variant? }] }] }] }`. Group `normal` (13 lists: preflight_cabin, before_start, start,
+  after_start, taxi, runup, takeoff, climb, cruise, descent, before_landing, after_landing, securing) and `emergency` (`emergency:true`,
+  10 lists: em_fire_start, em_fail_roll, em_fail_after_to, em_fail_flight, em_fire_flight, em_low_volts, em_cabin_fire, em_descent,
+  em_display, em_low_vacuum (2017-2022 only)). `variant` = the panel that has it ("2017-2022" or "2023+"); `controls` = ids of
+  `data/cockpit-controls.json` the item concerns (empty when none).
+- `content/c172/cockpit-modes.json` key `mfd_checklists` (PAID, served by GET /api/cockpit/1 only; schema
+  `content/schemas/cockpit-modes.schema.json` `chk_group` / `chk_list` / `chk_line`): `{ sources, chk_poh_ar, chk_poh_en,
+  groups: { id: { chk_grp_en, chk_grp_ar } }, lists: { id: { chk_list_en, chk_list_ar } }, lines: { id: { chk_line_en, chk_line_ar,
+  chk_act_en?, chk_act_ar? } } }`. `*_en` = the short Latin display line (G1000 style, plain ASCII), `*_ar` its Arabic sibling for the
+  HTML panel. Numbers only as `{{v:id}}` / `{{v:id[i]}}` tokens of `data/c172s-training-values.json` (validate:content accepts them
+  there and refuses a number with a unit). `chk_poh_*` = the notice that the aircraft's own POH checklist always rules.
+- `sim/checklists.js`: `buildChecklists(structure, texts, { variant, P })` → the unit's file `{ groups: [{ id, name, emergency,
+  lists: [{ id, name, items: [{ id, text, action }] }] }] }` (upper-case Latin, tokens as values) or `null` without texts;
+  `evalExpect(cond, sys, { P, controls })` → true / false / null; `checklistIssues({ structure, texts, controls, values, outs })` →
+  problems (ids, controls and their variant, state keys, `sys.out` paths per variant, annunciation words, `v:` refs, both languages,
+  same tokens, ASCII display lines, no number with a unit, the POH notice).
+
+### expect (when the trainer can see an item done; nothing ticks itself in this step: Phase 6 reads it for auto-tick and grading)
+`{ all: [c…] }`, `{ any: [c…] }`, `{ sw: "<state key>", is | in | min | max | at }` (`"cb.*"` = every key with that prefix),
+`{ out: "<dotted path of sys.out>", is | min | max | has | lacks }`. `is` / `in`: a position word, true / false, or `"v:<id>[i]"`;
+`min` / `max`: `"v:<id>"` only (no bare number); `at: "min" | "max"`: a knob at the end of its range (half a step, from the control's
+`positions`); `has` / `lacks`: an array (`annun`) holds the word of `annun.list`. Unknown path → `null`.
+
+### The page (`sim/avionics.js`, `out.av.mfd.chklist`)
+`{ available, field: "group"|"list"|"items", group, list, item, groups: [{ id, name, emergency, lists, listIds }], items: [{ id, text,
+action, checked }], finished, hasNext, goNext, canReturn, ids: { group, list, item } }`.
+- CHKLIST (top row, softkey 12) or the large FMS knob after NRST opens the page; the cursor starts on GROUP.
+- Large knob: GROUP → CHECKLIST → items and back (backwards from GROUP: the previous page group). Small knob: the group / the
+  list / the item. ENT on GROUP or CHECKLIST accepts and moves on (CRG p104 steps 2-5).
+- Items: either knob scrolls (p104 step 6). ENT (or CHECK) checks the selected item and selects the next; on the last one the cursor
+  stays; ENT on a checked item moves on (ق64), and on the checked last item puts the cursor on GO TO NEXT CHECKLIST?; ENT there
+  opens the next list of the same group (p105 steps 8-9). A knob forward past the last item also reaches it; back or CLR returns.
+  CLR or UNCHECK (the CHECK label on a checked item, p149) removes the check.
+- Status bottom left: *CHECKLIST NOT FINISHED* yellow, *Checklist Finished* green (p105 step 7).
+- EMERGCY: the emergency group, cursor on CHECKLIST (p105); RETURN (dim until then) back to the list and item left. EXIT: the page
+  shown before the checklist (p105 step 10). ENGINE: the engine softkeys.
+- A power loss of the MFD clears the checks and the place (ق64, `confirmed:false`). The checks of each list are kept while powered.
+- No file: CHKLIST dim; CHECK, EMERGCY and RETURN dim; the page says NO CHECKLIST FILE; EXIT works (ق62).
+- `data/avionics.json` `checklist_page` notes each behaviour with its source; `ent_checked`, `scroll_to_next`, `next`, `power_loss`,
+  `no_file` and `file_line` are `confirmed:false` with the reason (TODO-VERIFY «قوائم الفحص بالشاشة…»).
+
+### Drawing (`site/v2/flight/mfd_av.js` `pageChecklist`)
+Panel «CHECKLIST»; GROUP and CHECKLIST fields in cyan (the cursor box on the field the knob is on); one row per item: a box (a green
+check mark once checked), the line on the left, the action on the right, dots between, green when checked; the selected item in a
+white box (p104); a list longer than the page scrolls with the cursor (up/down arrows); bottom left the status, bottom right GO TO NEXT
+CHECKLIST? (the cursor box when `goNext`). Power-up page and AUX SYSTEM STATUS: CHECKLIST FILE READY / N/A.
+
+### The page wiring
+`main.js`: `modesOnce()` (one GET /api/cockpit/1 for the modes and the lists); for a subscriber `feedChecklists()` sets
+`ENV.checklists = buildChecklists(...)` on entering, after the gate answers and on a variant change. `ui.js` `createUI({ extra })`:
+HTML added under an element's card and refreshed with it; `chk_panel.js` `checklistPanel` gives it for the MFD, the CHKLIST softkey
+and, on the checklist page, the MFD keys: the Arabic lines with their check marks and the current item, the status, the POH notice;
+a free explorer gets a note that the lists are for subscribers and why the page says NO CHECKLIST FILE. Arabic stays HTML over the
+scene; the display shows Latin only.
+
+### CDI softkey (ق61)
+`softkey_levels.rules.lit`: a cycle key is drawn on (grey, black letters, CRG p106) only away from its `cycle.off` state; `off: null`
+(CDI) = a selector, never drawn on (`confirmed:false`).
+
+### Tests
+`tests/sim/checklists.test.mjs` (data validator and broken copies, build per variant, the page logic of every key and knob, both
+variants, no file, expect on a live sys, own words: no 6-word run shared with the G1000 guides when `BIRJIS_SRC_TEXTS` is set, the
+Arabic panel); `tests/sim/mfd_draw.test.mjs` (the page with a file); `tests/sim/wiring.test.mjs` (no file / the built file);
+`tests/sim/avionics-gdu.test.mjs` (chk:check, the lit rule); `tests/flight_cockpit_test.js` (a visitor: CHKLIST dim, NO CHECKLIST FILE,
+the card's note; a stub subscriber: CHKLIST opens the page, ENT checks, a list is finished and the next opens); `test:security` (the
+new field names in the tripwire, sentence probes of the lists in every published file).

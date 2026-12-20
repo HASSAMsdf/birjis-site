@@ -899,7 +899,7 @@ const ckProbes = []; let ckMfd = 0; { const f = path.join(ROOT, "content/c172/co
     for (const t of allEn) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n;:]/).map((x) => x.trim()).filter((x) => x.length > 25 && !pub.includes(x))) ckProbes.push(probe);
     // the MFD checklists (mfd_checklists, step B6-A): the notice, the list names and the item texts, Arabic and English. Short names such as
     // «منتقي خزانات الوقود» are the public controls' names too (data/cockpit-controls.json, in the flight page), so a piece that the public
-    // data or code of the flight page already says is no probe; and a piece of three words or fewer («الهبوط الاضطراري», a list name) is a
+    // data or code of the flight page already says is no probe; and a piece of three words or fewer (a list name, say) is a
     // common term that free lessons say too: a probe has four words or more
     const MC = M.mfd_checklists;
     if (MC) { const pubFlight = pub + ["data/cockpit-controls.json", "data/avionics.json", "data/c172s-training-values.json", "data/checklists.json"].map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n");
