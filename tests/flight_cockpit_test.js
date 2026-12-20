@@ -721,9 +721,24 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       await pg.evaluate((s) => window.__flight.sys.restore(s), snap);
       ok(res.length >= 3 && res.every((r) => !r.bad), `${tag} the card over the mode panel, never over the scene (ق57): ${res.map((r) => `${r.v}: ${r.bad || `0 of ${r.n} centres under it, next element one tap`}`).join(' | ')}`);
     }
-    {   // the MFD's map joystick: range + in its sheet, its PAN push, then the pad moves the map pointer and stops when let go
+    {   // the MFD's map joystick: range + in its sheet, its PAN push, then the pad moves the map pointer and stops when let go.
+      // It acts only on a page that draws a map (ق48): on the power-up page its sheet says so and a turn does nothing; then ENT,
+      // as a pilot does, and the navigation map takes it.
       await closeAll(pg);
-      const c = byId.get('mfd_joystick'), open = await openSheetOf(pg, c), sec = `.fl-sheet .fl-sec[data-id="${c.id}"]`;
+      const c = byId.get('mfd_joystick'), sec = `.fl-sheet .fl-sec[data-id="${c.id}"]`;
+      {
+        const open0 = await openSheetOf(pg, c), page0 = await pg.evaluate(() => window.__flight.sys.out.av.mfd.page.id);
+        const r0 = await pg.evaluate(() => window.__flight.sys.out.av.mfd.map.range_nm), plus0 = pg.locator(`${sec} .fl-step[aria-label*="أكبر"]`);
+        if (open0 && (await plus0.count())) await tapLoc(plus0.first());
+        const r1 = await pg.evaluate(() => window.__flight.sys.out.av.mfd.map.range_nm);
+        const out0 = open0 ? ((await pg.locator(`${sec} .fl-out`).first().textContent()) || '').trim() : '', txt0 = open0 ? await pg.locator(sec).first().textContent() : '';
+        ok(open0 && page0 === 'power_up' && r1 === r0 && /---/.test(out0) && txt0.includes('هذه الصفحة بلا خريطة'),
+          `${tag} MFD joystick on the power-up page: its sheet reads «${out0}» and says there is no map here, and + leaves the range at ${r0} -> ${r1} NM (page ${page0})`);
+        await closeAll(pg);
+        await pg.evaluate(() => window.__flight.press('mfd_ent'));
+        await pg.waitForFunction(() => window.__flight.sys.out.av.mfd.page.id === 'nav_map', null, { timeout: 5000 });
+      }
+      const open = await openSheetOf(pg, c);
       const map = () => pg.evaluate(() => { const m = window.__flight.sys.out.av.mfd.map; return { r: m.range_nm, pan: !!m.pan, p: JSON.stringify(m.pointer) }; });
       const m0 = await map(), plus = pg.locator(`${sec} .fl-step[aria-label*="أكبر"]`);
       if (open && (await plus.count())) await tapLoc(plus.first());
