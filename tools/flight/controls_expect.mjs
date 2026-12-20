@@ -590,8 +590,13 @@ function judgeEngine(row, A, B, ctx, op) {
 function judgeFuel(row, A, B, ctx, op) {
   const fa = A.out.fuel, fb = B.out.fuel;
   if (row.id === "fuel_shutoff") {
-    const want = op.to === "ON" && (fb.l_usable_gal > 0 || fb.r_usable_gal > 0);
-    if (fb.supply !== want) return FAIL(`shutoff ${op.to}: supply ${fb.supply}`);
+    // fuel reaches the engine only from the tank the selector takes it from (review B6-B R8): LEFT the left tank, RIGHT the
+    // right one, BOTH either
+    const sel = B.sw["fuel.selector"];
+    const tank = sel === "LEFT" ? fb.l_usable_gal > 0 : sel === "RIGHT" ? fb.r_usable_gal > 0 : fb.l_usable_gal > 0 || fb.r_usable_gal > 0;
+    const want = op.to === "ON" && tank;
+    if (fb.supply !== want) return FAIL(`shutoff ${op.to}, selector ${sel}: supply ${fb.supply}, want ${want}`);
+    if (op.to === "ON" && !tank) return NONE(`fuel shutoff ON: the ${sel.toLowerCase()} tank the selector takes has no usable fuel, none reaches the engine`);
     return R(true, op.to === "OFF" ? `fuel shutoff OFF: no fuel to the engine (it runs on the fuel in the lines${B.out.eng.running ? "" : ", stopped"})` : "fuel shutoff ON: fuel flows to the engine", fa.supply !== fb.supply);
   }
   // selector: which tank the engine draws from

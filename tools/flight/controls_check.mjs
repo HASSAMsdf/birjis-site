@@ -284,7 +284,17 @@ function scenarios(row, ctx, pages) {
     throttle: () => add("in and out", [T(id, 10), T(id, -10)]),
     mixture: () => add("lean, rich, cutoff", [T(id, -10), T(id, 10), SETP(id, 0, 1.5)]),
     fuel_selector: () => add("every tank", [SETP(id, "LEFT"), SETP(id, "RIGHT"), SETP(id, "BOTH")]),
-    fuel_shutoff: () => add("off and on", [SETP(id, "OFF"), SETP(id, "ON")]),
+    fuel_shutoff: () => {
+      add("off and on", [SETP(id, "OFF"), SETP(id, "ON")]);
+      // the selector on the left tank, emptied to its unusable fuel: ON gives no supply (review B6-B R8)
+      const emptyLeft = (s) => {
+        s.set("fuel_selector", "LEFT");
+        const o = s.serialize();
+        o.fuelL = ctx.P.v("fuel.per_tank") - ctx.P.v("fuel.usable_per_tank");
+        s.restore(o);
+      };
+      add("off and on, the left tank selected and empty", [SETP(id, "OFF"), SETP(id, "ON")], emptyLeft);
+    },
     flaps: () => add("every detent", [SETP(id, 10), SETP(id, 20), SETP(id, 30), SETP(id, 0, 6)]),
     trim: () => add("both ways", [T(id, 5), T(id, -10)]),
     yoke: () => add("pull, push, roll", [SETP(id, [0.6, -0.4]), SETP(id, [-0.5, 0.7]), SETP(id, [0, 0])]),

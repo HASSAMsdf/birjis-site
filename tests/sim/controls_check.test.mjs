@@ -286,3 +286,24 @@ test("review B6-B R7: MKR/MUTE over a marker must mute that tone and keep MKR se
   // the check presses it over the outer marker in the air
   assert.match(checkAll(ctx, ["aud_mkr"]).aud_mkr.air.how, /outer marker tone muted/);
 });
+
+test("review B6-B R8: the fuel shutoff gives supply only from the tank the selector takes", () => {
+  const row = rowOf("fuel_shutoff");
+  const unusable = ctx.P.v("fuel.per_tank") - ctx.P.v("fuel.usable_per_tank");
+  const { s, env } = sysIn("cockpit", "2023+", { fuel_gal: [unusable, 20] });
+  s.set("fuel_selector", "LEFT"); s.set("fuel_shutoff", "OFF"); runFor(s, 0.2, env);
+  const A = snap(s, env);
+  s.set("fuel_shutoff", "ON"); runFor(s, 0.2, env);
+  const B = snap(s, env);
+  assert.deepEqual([B.out.fuel.supply, B.out.fuel.l_usable_gal, B.out.fuel.r_usable_gal > 0], [false, 0, true]);
+  const r = judge(row, A, B, ctx);
+  assert.deepEqual([r.ok, r.effect], [true, false], r.how);
+  // a supply from the right tank while the selector takes the empty left one is wrong
+  assert.equal(judge(row, A, fakeOf(B, (X) => { X.out.fuel.supply = true; }), ctx).ok, false, "supply from an unselected tank");
+  // the selector on RIGHT: supply
+  s.set("fuel_shutoff", "OFF"); s.set("fuel_selector", "RIGHT"); runFor(s, 0.2, env);
+  const A2 = snap(s, env);
+  s.set("fuel_shutoff", "ON"); runFor(s, 0.2, env);
+  const r2 = judge(row, A2, snap(s, env), ctx);
+  assert.deepEqual([r2.ok, r2.effect], [true, true], r2.how);
+});
