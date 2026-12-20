@@ -977,6 +977,29 @@ async function mfdChk(pg) {
       const K4 = await m.K();
       ok(K2.finished && w2.includes('*Checklist Finished*') && w2.includes('GO TO NEXT CHECKLIST?') && K3.goNext && K4.ids.list === 'before_start' && !K4.finished,
         `subscriber MFD checklists: the list finished (*Checklist Finished*: ${w2.includes('*Checklist Finished*')}), ENT to GO TO NEXT CHECKLIST? (${K3.goNext}) and on to ${K4.ids.list}`);
+      // the variant switch (review of B6-A): on 2017-2022 the first item of em_low_vacuum (that panel's only) checked, then 2023+: a list
+      // of that panel's emergency group, nothing checked, ENT checks; back on 2017-2022 the checks of preflight_cabin are still there
+      {
+        const v0 = await m.f(() => window.__flight.state().variant);
+        const go = async (v) => { await m.f((x) => window.__flight.variant(x), v); await pp.waitForFunction((x) => window.__flight.state().variant === x && window.__flight.sys.out.av.mfd.chklist.available, v, { timeout: 10000 }); await pp.waitForTimeout(300); };
+        await go('2017-2022');
+        await m.f(() => {
+          const F = window.__flight, sk = () => F.sys.out.av.mfd.softkeys, K = () => F.sys.out.av.mfd.chklist, soft = (l) => F.press(`mfd_softkey_${sk().findIndex((k) => k.label === l) + 1}`);
+          soft('EMERGCY'); F.turn('mfd_fms_inner', K().groups[K().group].listIds.indexOf('em_low_vacuum') - K().list); F.press('mfd_ent'); F.press('mfd_ent');
+        });
+        const V1 = await m.K();
+        await go('2023+');
+        const V2 = await m.K(), em2 = V2.groups.find((g) => g.id === 'emergency');
+        await m.f(() => window.__flight.press('mfd_ent'));
+        const V3 = await m.K(), w3 = await m.words();
+        await go('2017-2022');
+        await m.f(() => { const F = window.__flight, sk = F.sys.out.av.mfd.softkeys; F.press(`mfd_softkey_${sk.findIndex((k) => k.label === 'RETURN') + 1}`); });
+        const V4 = await m.K();
+        ok(V1.ids.list === 'em_low_vacuum' && V1.items[0].checked && em2 && !em2.listIds.includes('em_low_vacuum') && em2.listIds.includes(V2.ids.list) && V2.items.length > 0
+          && V2.items.every((i) => !i.checked) && V3.items[0].checked && w3.includes('*CHECKLIST NOT FINISHED*') && V4.ids.list === 'before_start' && V4.items.length > 0,
+          `subscriber MFD checklists: a variant switch finds the list again or a real one of the other panel (${V1.ids.list} -> ${V2.ids.list}, ${V2.items.length} items, checked ${V2.items.filter((i) => i.checked).length}), ENT checks there (${V3.items[0] && V3.items[0].checked}), RETURN back to ${V4.ids.list}`);
+        if (v0 !== '2017-2022') await go(v0);
+      }
       await closeAll(pp);
       await m.f(() => { window.__flight.press('mfd_softkey_10'); for (const id of ['avn_bus1', 'avn_bus2', 'master_alt', 'master_bat']) window.__flight.set(id, 'OFF'); });
     }

@@ -197,11 +197,13 @@ export function createGdu(P, opts = {}) {
       mins: { mode: MINS.default, alt: 0, temp: 0 },
     };
   }
-  // the checklist page's place and checks (S.mfd.chk): group, list, item, the field the large knob is on, the checks by "g/l",
-  // the checklist RETURN goes back to, and whether GO TO NEXT CHECKLIST? holds the cursor. The cursor is on the items (the current
+  // the checklist page's place and checks (S.mfd.chk): group, list, item, the field the large knob is on, the checks (by list id: the
+  // ids of the checked items), the checklist RETURN goes back to, whether GO TO NEXT CHECKLIST? holds the cursor, and at = the ids of
+  // the place (group, list, item) to find it again in another file (the other panel's lists after a variant switch, review of B6-A:
+  // the place and the checks were kept by position, so they pointed at other lists and items). The cursor is on the items (the current
   // item of the current list) whenever the page opens: CRG p104 steps 2 and 4 turn the large knob to reach GROUP, then CHECKLIST
   // (data/avionics.json checklist_page.cursor_start, confirmed false)
-  const freshChk = () => ({ g: 0, l: 0, item: 0, field: "items", checked: {}, ret: null, next: false });
+  const freshChk = () => ({ g: 0, l: 0, item: 0, field: "items", checked: {}, ret: null, next: false, at: null });
   function freshMfd() {
     const last = {};
     for (const g of GROUPS) last[g.id] = g.pages[0];
@@ -1458,10 +1460,52 @@ export function createGdu(P, opts = {}) {
       lists: (g.lists || g.checklists || []).map((l) => ({ id: idOf(l), name: String(nm(l)), items: (l.items || l.steps || []).map(item) })),
     })).filter((g) => g.lists.length > 0);
   }
+  // a list's and an item's key: its id (a file without ids, such as a test's list of strings: its position)
+  const chkLKey = (gi, li, l) => (l && l.id != null ? l.id : `${gi}/${li}`);
+  const chkIKey = (i, it) => (it && it.id != null ? it.id : `#${i}`);
   function chkGroups() {
     const src = opts.checklists || chkEnvSrc || null;
-    if (src !== chkCache.src) chkCache = { src, groups: normChecklists(src) };
+    if (src !== chkCache.src) { chkCache = { src, groups: normChecklists(src) }; if (chkCache.groups.length) chkRemap(chkCache.groups); }
     return chkCache.groups;
+  }
+  // a place { g, l, item } in the file G: by its ids (at) where the file has them, else the same position clamped to the file (a list
+  // the file lacks: the one at its position, from its first item)
+  function chkFind(G, p, at) {
+    const idx = (arr, id) => (id != null ? arr.findIndex((x) => x.id === id) : -1);
+    let g = at ? idx(G, at.g) : -1;
+    if (g < 0) g = clamp(Math.round(Number(p.g)) || 0, 0, G.length - 1);
+    const L = G[g].lists;
+    let l = at ? idx(L, at.l) : -1;
+    const same = l >= 0 || !at;
+    if (l < 0) l = clamp(Math.round(Number(p.l)) || 0, 0, L.length - 1);
+    const I = L[l].items;
+    let item = at && same ? idx(I, at.i) : -1;
+    if (item < 0) item = same ? clamp(Math.round(Number(p.item)) || 0, 0, Math.max(0, I.length - 1)) : 0;
+    return { g, l, item };
+  }
+  // a new file (the subscriber's texts arrived, or the other panel's lists after a variant switch): the place and RETURN's place found
+  // again by their ids, and the checks of lists and items this file does not have dropped (a check on the other panel's item is not
+  // one on this panel)
+  function chkRemap(G) {
+    const C = S.mfd.chk;
+    const p = chkFind(G, C, C.at);
+    if (p.g !== C.g || p.l !== C.l) C.next = false;
+    Object.assign(C, p);
+    if (C.ret) C.ret = { ...chkFind(G, C.ret, C.ret.at), at: C.ret.at || null };
+    const keep = {};
+    G.forEach((g, gi) => g.lists.forEach((l, li) => {
+      const k = chkLKey(gi, li, l), had = Array.isArray(C.checked[k]) ? C.checked[k] : [];
+      const ks = new Set(l.items.map((it, i) => chkIKey(i, it)));
+      const left = had.filter((x) => ks.has(x));
+      if (left.length) keep[k] = left;
+    }));
+    C.checked = keep;
+    if (!G[C.g].lists[C.l].items.length) C.next = false;
+  }
+  // the ids of the place, kept with it (state) after every input and step
+  function chkPin() {
+    const G = chkCache.groups, C = S.mfd.chk, g = G[C.g], l = g && g.lists[C.l], it = l && l.items[C.item];
+    if (g) C.at = { g: g.id, l: l ? l.id : null, i: it ? it.id : null };
   }
   function chkCur() {
     const G = chkGroups();
@@ -1469,16 +1513,18 @@ export function createGdu(P, opts = {}) {
     const g = G[C.g];
     const l = g && g.lists[C.l];
     if (!l) return null;
-    const key = C.g + "/" + C.l;
-    const checked = C.checked[key] || [];
+    const key = chkLKey(C.g, C.l, l);
+    const set = Array.isArray(C.checked[key]) ? C.checked[key] : [];
+    const checked = l.items.map((it, i) => set.includes(chkIKey(i, it)));
     return { g, l, key, item: C.item, checked };
   }
   function chkSet(i, v) {
     const c = chkCur();
-    if (!c) return false;
-    const arr = (S.mfd.chk.checked[c.key] = (S.mfd.chk.checked[c.key] || []).slice());
-    while (arr.length < c.l.items.length) arr.push(false);
-    arr[i] = v;
+    if (!c || !c.l.items[i]) return false;
+    const k = chkIKey(i, c.l.items[i]), C = S.mfd.chk;
+    const arr = (Array.isArray(C.checked[c.key]) ? C.checked[c.key] : []).filter((x) => x !== k);
+    if (v) arr.push(k);
+    C.checked[c.key] = arr;
     return true;
   }
   function chkDone() { const c = chkCur(); return !!c && c.l.items.length > 0 && c.l.items.every((_, i) => !!c.checked[i]); }
@@ -1571,11 +1617,11 @@ export function createGdu(P, opts = {}) {
       case "emergency": {
         const gi = G.findIndex((g) => g.emergency);
         if (gi < 0) { notice("mfd", "no_emergency_list"); return false; }
-        if (!G[C.g] || !G[C.g].emergency) C.ret = { g: C.g, l: C.l, item: C.item };
+        if (!G[C.g] || !G[C.g].emergency) { chkPin(); C.ret = { g: C.g, l: C.l, item: C.item, at: C.at }; }
         Object.assign(C, { g: gi, l: 0, item: 0, field: "list", next: false });
         return true;
       }
-      case "return": { if (!C.ret) return false; Object.assign(C, C.ret, { field: "items", next: false }); C.ret = null; return true; }
+      case "return": { if (!C.ret) return false; const { g, l, item } = C.ret; Object.assign(C, { g, l, item, field: "items", next: false }); C.ret = null; return true; }
       default: return false;
     }
   }
@@ -1583,6 +1629,7 @@ export function createGdu(P, opts = {}) {
     const G = chkGroups();
     const C = S.mfd.chk;
     if (!G.length) return { available: false, groups: [], empty: true };
+    chkPin();
     const c = chkCur();
     const it = c ? c.l.items[C.item] : null;
     return {
@@ -2252,6 +2299,9 @@ export function createGdu(P, opts = {}) {
   function restore(o) {
     if (!o || o.v !== 1 || !o.S) throw new Error("avionics: restore() needs an object from serialize()");
     S = deep(o.S);
+    // the checklist file is read again at the next look: the restored place is found again in it by its ids (chkRemap)
+    chkCache = { src: null, groups: [] };
+    if (S.mfd && S.mfd.chk && S.mfd.chk.at === undefined) S.mfd.chk.at = null;
     if (ownNav) nav = createNav(worldWith(S.usr), NAV_CFG);
     nav.restore(o.nav);
     D = {};

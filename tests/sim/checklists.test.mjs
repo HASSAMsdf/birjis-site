@@ -172,6 +172,21 @@ function onPage(variant = "2017-2022", texts = stubTexts()) {
   const s = make(variant, { env });
   for (const id of ["master_bat", "master_alt", "avn_bus1", "avn_bus2"]) s.set(id, "ON");
   run(s, P.v("av.gdu_boot_s") + 1, env);
+  const u = pageOf(s, env);
+  u.press("mfd_ent"); run(s, 0.3, env);
+  return u;
+}
+// the other panel, as site/v2/flight/main.js setVariant does it: serialize, a new sys of that variant, restore, then the steps carry
+// that variant's checklist file (feedChecklists)
+function switchTo(u, variant, texts = stubTexts()) {
+  const snap = u.s.serialize();
+  const env = { ...PARKED, checklists: buildChecklists(ST, texts, { variant, P }) };
+  const s = make(variant, { env });
+  s.restore(snap);
+  run(s, 0.2, env);
+  return pageOf(s, env);
+}
+function pageOf(s, env) {
   const u = {
     s, env,
     get M() { return s.out.av.mfd; },
@@ -182,7 +197,6 @@ function onPage(variant = "2017-2022", texts = stubTexts()) {
     soft(label) { const k = s.out.av.mfd.softkeys; const i = k.findIndex((x) => x.label === label); assert.ok(i >= 0, `no ${label} in [${u.labels().join("|")}]`); u.press(`mfd_softkey_${i + 1}`); return k[i]; },
     key(label) { return s.out.av.mfd.softkeys.find((x) => x.label === label); },
   };
-  u.press("mfd_ent"); run(s, 0.3, env);
   return u;
 }
 const ids = (u) => u.K.ids;
@@ -373,6 +387,65 @@ test("both panel variants: the 2023+ lists have no vacuum list and the GI 275 it
     assert.equal(items.includes("df_gi275"), v === "2023+", v);
     assert.equal(items.includes("df_standby"), v === "2017-2022", v);
   }
+});
+
+// review of B6-A (F1): the place and the checks are kept by id, so a variant switch (main.js: serialize -> a new sys -> restore, then the
+// other panel's file) finds them again in the other panel's lists; a list or an item that panel does not have is dropped, never moved
+// onto another one
+test("a variant switch keeps the place and the checks by id; what the other panel lacks is dropped, not moved", () => {
+  const checkedIds = (u) => u.K.items.filter((x) => x.checked).map((x) => x.id);
+  const toList = (u, gid, lid) => {   // from the current item: back to GROUP, the group, on to CHECKLIST, the list, ENT
+    while (u.K.field !== "group") u.turn("mfd_fms_outer", -1);
+    u.turn("mfd_fms_inner", u.K.groups.findIndex((g) => g.id === gid) - u.K.group); u.press("mfd_ent"); u.turn("mfd_fms_outer", 1);
+    u.turn("mfd_fms_inner", u.K.groups[u.K.group].listIds.indexOf(lid) - u.K.list); u.press("mfd_ent");
+    assert.deepEqual([u.K.ids.group, u.K.ids.list, u.K.field], [gid, lid, "items"]);
+  };
+  // 1. runup on 2017-2022 (ru_vacuum is only there): ru_vacuum and ru_engine checked, the cursor on ru_idle
+  let u = onPage("2017-2022");
+  u.soft("CHKLIST"); toList(u, "normal", "runup");
+  const at = (id) => u.K.items.findIndex((x) => x.id === id);
+  u.turn("mfd_fms_inner", at("ru_vacuum")); u.press("mfd_ent"); u.press("mfd_ent");
+  assert.deepEqual(checkedIds(u), ["ru_vacuum", "ru_engine"]); assert.equal(u.K.ids.item, "ru_idle");
+  // a check of the first list, kept through the switch too
+  u = switchTo(u, "2023+");
+  assert.deepEqual([u.K.ids.group, u.K.ids.list, u.K.ids.item, u.K.field], ["normal", "runup", "ru_idle", "items"], "the same list and item");
+  assert.deepEqual(checkedIds(u), ["ru_engine"], "ru_engine still checked (not the item at its old position); ru_vacuum dropped");
+  u.press("mfd_ent"); assert.deepEqual(checkedIds(u), ["ru_engine", "ru_idle"]);
+  // back to 2017-2022: ru_vacuum's check is gone for good, the others are kept
+  u = switchTo(u, "2017-2022");
+  assert.deepEqual(checkedIds(u), ["ru_engine", "ru_idle"]); assert.equal(u.K.ids.list, "runup");
+  // 2. em_low_vacuum (2017-2022 only), vc_gauge checked, then 2023+: a real list of the emergency group, nothing checked on it, and
+  // the knobs, ENT, CLR and CHECK work there
+  u = onPage("2017-2022");
+  u.soft("CHKLIST"); u.soft("EMERGCY");
+  u.turn("mfd_fms_inner", u.K.groups[u.K.group].listIds.indexOf("em_low_vacuum")); u.press("mfd_ent"); u.press("mfd_ent");
+  assert.deepEqual(checkedIds(u), ["vc_gauge"]);
+  u = switchTo(u, "2023+");
+  const em = u.K.groups.find((g) => g.id === "emergency");
+  assert.ok(!em.listIds.includes("em_low_vacuum") && em.listIds.includes(u.K.ids.list), `a list of the 2023+ emergency group (${u.K.ids.list})`);
+  assert.ok(u.K.items.length > 0 && u.K.item >= 0 && u.K.item < u.K.items.length, `the cursor on one of its items (${u.K.item}/${u.K.items.length})`);
+  assert.deepEqual(checkedIds(u), []);
+  assert.equal(u.key("CHECK").enabled, true);
+  u.press("mfd_ent"); assert.equal(u.K.items[0].checked, true, "ENT checks");
+  u.press("mfd_clr"); u.turn("mfd_fms_inner", -1); u.press("mfd_clr"); assert.deepEqual(checkedIds(u), [], "CLR unchecks");
+  u.turn("mfd_fms_outer", -1); assert.equal(u.K.field, "list", "the large knob moves on");
+  u.turn("mfd_fms_inner", -1); assert.notEqual(u.K.ids.list, null);
+  // 3. RETURN's place too: EMERGCY from runup's ru_idle, switch, RETURN comes back to runup's ru_idle on the other panel
+  u = onPage("2017-2022");
+  u.soft("CHKLIST"); toList(u, "normal", "runup");
+  u.turn("mfd_fms_inner", u.K.items.findIndex((x) => x.id === "ru_idle"));
+  u.soft("EMERGCY");
+  u = switchTo(u, "2023+");
+  assert.equal(u.key("RETURN").enabled, true);
+  u.soft("RETURN");
+  assert.deepEqual([u.K.ids.list, u.K.ids.item], ["runup", "ru_idle"]);
+  // 4. em_display's df_standby (2017-2022) checked with df_backup: df_backup kept, df_standby dropped, df_gi275 not checked
+  u = onPage("2017-2022");
+  u.soft("CHKLIST"); u.soft("EMERGCY");
+  u.turn("mfd_fms_inner", u.K.groups[u.K.group].listIds.indexOf("em_display")); u.press("mfd_ent"); u.press("mfd_ent"); u.press("mfd_ent");
+  assert.deepEqual(checkedIds(u), ["df_backup", "df_standby"]);
+  u = switchTo(u, "2023+");
+  assert.deepEqual(checkedIds(u), ["df_backup"]); assert.equal(u.K.ids.list, "em_display");
 });
 
 test("no checklist file: CHKLIST dim, the page (large knob) says so, only EXIT works", () => {
