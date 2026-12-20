@@ -360,7 +360,9 @@ function judgeAudio(row, A, B, ctx, op) {
   if (!n) return FAIL(`audio key ${k}: no rule`);
   const on = B.sw[k] === "ON";
   if (n === "mkr" && a.play && a.play.on) return !(b.play && b.play.on) ? R(true, "MKR/MUTE during playback: playback stops (CRG p17)") : FAIL("playback not stopped");
-  if (n === "mkr" && av(A).nav && av(A).nav.marker && a.sel.mkr) return R(true, "MKR: marker tone muted", true);
+  // a marker tone sounding with MKR selected: the press mutes that tone and MKR stays selected (CRG p17; review B6-B R7)
+  if (n === "mkr" && a.markerTone && a.sel.mkr) return !b.markerTone && b.sel.mkr ? R(true, `MKR/MUTE: the ${{ O: "outer", M: "middle", I: "inner" }[a.markerTone] || a.markerTone} marker tone muted, MKR stays selected (CRG p17)`)
+    : FAIL(`MKR/MUTE over a marker: tone ${b.markerTone}, MKR ${b.sel.mkr ? "selected" : "deselected"} (want the tone muted, MKR selected)`);
   if (n === "dme" && !(A.out.pwr.dme)) return b.sel.dme === a.sel.dme ? NONE("no DME power") : FAIL("dme");
   if (b.sel[n] !== on) return FAIL(`${n} key lamp ${b.sel[n]} but switch ${B.sw[k]}`);
   if (a.sel[n] === b.sel[n]) return NONE(`${n} already ${on ? "on" : "off"}`);

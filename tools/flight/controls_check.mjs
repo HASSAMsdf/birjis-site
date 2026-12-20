@@ -59,6 +59,11 @@ const PFD_PATHS = { top: [], INSET: ["INSET"], PFD: ["PFD"], WIND: ["PFD", "WIND
 const MFD_PATHS = { top: [], ENGINE: ["ENGINE"], LEAN: ["ENGINE", "LEAN"], SYSTEM: ["ENGINE", "SYSTEM"], GAL_REM: ["ENGINE", "SYSTEM", "GAL REM"], MAP: ["MAP"] };
 // the other choice of a page-state key (pressed first, so the key itself changes something)
 const AWAY = { "tis:operate": "STANDBY", "trip:auto": "MANUAL", "trip:wpts": "FPL", "terrain:view:360": "ARC", "user_wpt:delete": "NEW" };
+// the position of a marker beacon of data/world.json (type O outer, M middle ...): the first navaid that has one
+function markerAt(ctx, type) {
+  for (const n of ctx.W.navaids || []) for (const m of n.markers || []) if (m.type === type) return m.pos;
+  return null;
+}
 // the PFD settings moved off their defaults, from the PFD row and back to it
 const PFD_AWAY = ["WIND", "OPTN 2", "BACK", "BRG1", "BRG2", "HSI FRMT", "ARC HSI", "BACK", "ALT UNIT", "METERS", "HPA", "BACK"];
 function pressLabel(s, u, label) {
@@ -137,7 +142,7 @@ const ALL_ON = (s) => {
 function scenarios(row, ctx, pages) {
   const id = row.id, pos = row.positions, k = row.state_key;
   const S = [];
-  const add = (name, ops, setup) => S.push({ name, ops, setup });
+  const add = (name, ops, setup, o = {}) => S.push({ name, ops, setup, ...o });
   const sk = /softkey_(\d+)$/.exec(id);
   if (sk) {
     const u = id.startsWith("mfd_") ? "mfd" : "pfd";
@@ -255,6 +260,10 @@ function scenarios(row, ctx, pages) {
     aud_mkr: () => {
       add("every position", (s) => [SETP(id, s.sw[k] === "ON" ? "OFF" : "ON"), SETP(id, s.sw[k])]);
       add("during playback", [SETP(id, "ON")], (s, env) => { record(s, env, 1); pr("aud_play")(s); });
+      // over the outer marker with MKR selected: the first press mutes the tone (MKR stays selected), the second deselects
+      // MKR (CRG p17; review B6-B R7)
+      const om = markerAt(ctx, "O");
+      if (om) add("over the outer marker, tone sounding", [SETP(id, "OFF"), SETP(id, "OFF")], (s) => s.set(id, "ON"), { states: ["air"], env: { x_m: om[0], z_m: om[1] } });
     },
     aud_com1: () => add("MIC from COM2", PUSH(id), pr("aud_com2")),
     aud_com2: () => add("MIC from COM1", PUSH(id)),
@@ -343,11 +352,13 @@ export function checkRow(row, ctx, mk, pages, seen) {
   const res = {};
   const vars = row.variant ? [row.variant] : VARIANTS;
   for (const state of ["cockpit", "air"]) {
-    const env = ctx.ENVS[state];
     let ok = true, effect = false;
     const hows = [], fails = [];
     for (const variant of vars) {
       for (const sc of scenarios(row, ctx, pages)) {
+        if (sc.states && !sc.states.includes(state)) continue;
+        // a scenario with its own env (the aircraft over a marker ...) keeps it for its setup, every op and every snap
+        const env = sc.env ? { ...ctx.ENVS[state], ...sc.env } : ctx.ENVS[state];
         const s = mk(state, variant);
         if (sc.setup) sc.setup(s, env);
         run(s, 0.2, env);

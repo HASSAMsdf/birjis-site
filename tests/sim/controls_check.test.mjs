@@ -262,3 +262,27 @@ test("review B6-B R6: the ELT in AUTO is judged on the impact the step gave it (
   const res1 = checkAll(ctx, ["elt"]);
   assert.match(res1.elt.air.how, new RegExp(`an impact of ${(autoG + 0.5).toFixed(2)} g`));
 });
+
+test("review B6-B R7: MKR/MUTE over a marker must mute that tone and keep MKR selected", () => {
+  const row = rowOf("aud_mkr");
+  const om = ctx.W.navaids.flatMap((n) => n.markers || []).find((m) => m.type === "O").pos;
+  const env = { ...ctx.ENVS.air, x_m: om[0], z_m: om[1] };
+  const { s } = sysIn("air", "2023+", { env });
+  s.set("aud_mkr", "ON"); runFor(s, 0.2, env);
+  const A = snap(s, env);
+  assert.deepEqual([A.out.av.audio.markerTone, A.out.av.audio.sel.mkr], ["O", true], "the outer marker tone sounds");
+  s.set("aud_mkr", "OFF"); runFor(s, 0.1, env);
+  const B = snap(s, env);
+  const r = judge(row, A, B, ctx);
+  assert.deepEqual([r.ok, r.effect, B.out.av.audio.markerTone, B.out.av.audio.sel.mkr], [true, true, null, true], r.how);
+  // the press deselected MKR instead of muting, or left the tone sounding: both fail
+  assert.equal(judge(row, A, fakeOf(B, (X) => { X.out.av.audio.sel.mkr = false; X.sw["audio.mkr"] = "OFF"; }), ctx).ok, false, "MKR deselected over the marker");
+  assert.equal(judge(row, A, fakeOf(B, (X) => { X.out.av.audio.markerTone = "O"; }), ctx).ok, false, "tone still sounding");
+  // the second press, tone already muted: MKR off
+  s.set("aud_mkr", "OFF"); runFor(s, 0.1, env);
+  const r2 = judge(row, B, snap(s, env), ctx);
+  assert.deepEqual([r2.ok, r2.effect], [true, true], r2.how);
+  assert.match(r2.how, /marker audio off/);
+  // the check presses it over the outer marker in the air
+  assert.match(checkAll(ctx, ["aud_mkr"]).aud_mkr.air.how, /outer marker tone muted/);
+});

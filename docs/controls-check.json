@@ -359,7 +359,7 @@
    },
    "air": {
     "ok": true,
-    "how": "MKR key on: marker audio on; MKR key off: marker audio off; MKR/MUTE during playback: playback stops (CRG p17)"
+    "how": "MKR key on: marker audio on; MKR key off: marker audio off; MKR/MUTE during playback: playback stops (CRG p17); MKR/MUTE: the outer marker tone muted, MKR stays selected (CRG p17)"
    }
   },
   "aud_nav1": {
