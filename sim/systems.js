@@ -727,9 +727,17 @@ export function createSystems(P, opts = {}) {
     const steer = ground ? clamp(rud * steerPedal + (br - bl) * (steerMax - steerPedal), -steerMax, steerMax) : 0;
     return { elevator: pitch, aileron: roll, rudder: rud, brake_l: bl, brake_r: br, park, steer_deg: steer };
   }
+  // the propeller's thrust (N, + forward) and the torque it absorbs (N·m, + while the engine drives it) for the flight model
+  // (ق96): sim/engine.js propThrust / propTorque at this step's RPM, the env's TAS and density (the same arguments engine.step
+  // gives propThrust, so thrust_n has the bits of the engine state's), as trim.js computes them
+  function propNow() {
+    const rho = S.env.rho > 0 ? S.env.rho : RHO0;
+    return { thrust_n: E.propThrust(S.eng.rpm, S.env.tas_ms, rho), torque_nm: E.propTorque(S.eng.rpm, S.env.tas_ms, rho) };
+  }
   function writeOut() {
     const d = S.d;
     const e = S.eng;
+    const pr = propNow();
     out.elec = {
       mainV: d.mainV, essV: d.essV, avn1V: d.avn1V, avn2V: d.avn2V, avn1A: d.avn1A || 0, avn2A: d.avn2A || 0, battA: d.battA, stbyA: d.stbyA,
       altA: d.altA, loadA: d.loadA, battSoc: S.battSoc, stbySoc: S.fail.stby_batt_flat ? 0 : S.stbySoc,
@@ -743,7 +751,7 @@ export function createSystems(P, opts = {}) {
       running: e.running, cranking: e.cranking, rpm: e.rpm, ff_gph: e.ff_gph, oilP: e.oilP,
       oilT_f: e.oilT_f, cht_f: e.cht_f, egt_f: e.egt_f, mapFrac: e.mapFrac, power_hp: e.power_hp,
       hobbs_h: e.hobbs_h, primed: e.primed, flooded: e.flooded, starved: e.starved,
-      thrust_n: e.thrust_n, prime_s: e.W,
+      thrust_n: pr.thrust_n, torque_nm: pr.torque_nm, prime_s: e.W,
     };
     out.fuel = {
       l_gal: S.fuelL, r_gal: S.fuelR, pressureOk: e.fuelPressure,

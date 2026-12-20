@@ -5,9 +5,27 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { KT, RHO0 } from "../../sim/atmosphere.js";
+import { makeParams } from "../../sim/params.js";
+import { createSystems } from "../../sim/systems.js";
+import { createEngine } from "../../sim/engine.js";
+import { createFdm } from "../../sim/fdm.js";
+import { trim } from "../../sim/trim.js";
+import { KT, RHO0, FT, air } from "../../sim/atmosphere.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
+const P = makeParams(J("data/c172s-training-values.json"));
+const C = J("data/cockpit-controls.json");
+const AV = J("data/avionics.json");
+const W = J("data/world.json");
+const ENGINE = createEngine(P);
+const H = 1 / 120;
+const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a} vs ${b} (±${tol})`);
+const make = (o = {}) => createSystems(P, { controls: C, variant: "2017-2022", seed: 1, start: "cold", ...o });
+const run = (s, sec, env) => { for (let i = 0; i < Math.round(sec / H); i++) s.step(H, env); return s.out; };
+// the sea-level points of the IM are below every place in the world (lowest terrain 540 ft): a ground far down
+const DEEP = { at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 };
+const FIELD = { tas_ms: 0, rho: air(W.airports[0].elev_ft * FT).rho, oat_c: air(W.airports[0].elev_ft * FT).oat_c, onGround: true, alt_ft: W.airports[0].elev_ft };
 
 test("ق98: the knot and the sea-level density are written once (sim/atmosphere.js), not again in the systems, engine, page or judge", () => {
   assert.equal(KT, 1852 / 3600);
@@ -17,4 +35,67 @@ test("ق98: the knot and the sea-level density are written once (sim/atmosphere.
     const src = fs.readFileSync(ROOT + f, "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
     assert.doesNotMatch(src, /0\.514444|\b1\.225\b|KT_MS\s*=|RHO0\s*=/, `${f}: a constant of sim/atmosphere.js written again`);
   }
+});
+
+test("ق96: out.eng.thrust_n and out.eng.torque_nm are sim/engine.js's propeller at the step's RPM, TAS and density", () => {
+  const cases = [
+    ["running on the ground", make({ start: "running", env: FIELD }), FIELD],
+    ["the air start", make({ start: "air" }), null],
+    ["the air start with the avionics", make({ start: "air", avionics: AV, world: W }), null],
+  ];
+  for (const [name, s, env0] of cases) {
+    const env = env0 || { tas_ms: P.v("sys.air_start")[1] * KT, rho: air(P.v("sys.air_start")[0] * FT).rho, oat_c: air(P.v("sys.air_start")[0] * FT).oat_c, onGround: false, alt_ft: P.v("sys.air_start")[0] };
+    run(s, 2, env);
+    const e = s.out.eng;
+    assert.equal(e.running, true, name);
+    assert.equal(e.thrust_n, ENGINE.propThrust(e.rpm, env.tas_ms, env.rho), `${name}: thrust, the same bits`);
+    assert.equal(e.torque_nm, ENGINE.propTorque(e.rpm, env.tas_ms, env.rho), `${name}: torque, the same bits`);
+    assert.ok(e.thrust_n > 0 && e.torque_nm > 0, `${name}: the engine drives the propeller`);
+    // the torque times the shaft speed is the power the propeller absorbs; steady, it is the engine's brake power
+    const w = (e.rpm * 2 * Math.PI) / 60;
+    near(e.torque_nm * w, ENGINE.propPower(e.rpm, env.tas_ms, env.rho), 1e-9 * e.torque_nm * w, `${name}: Q·ω = P`);
+    near(e.torque_nm * w / 745.7, e.power_hp, 0.002 * e.power_hp, `${name}: steady: the brake power`);
+    // what trim.js gives the fdm for this RPM is the same object
+    const t = make();
+    t.restore(s.serialize());
+    assert.deepEqual([t.out.eng.thrust_n, t.out.eng.torque_nm], [e.thrust_n, e.torque_nm], `${name}: restore`);
+  }
+  // stopped: no thrust, no torque; the density of a missing env is the ISA sea level
+  const cold = make();
+  run(cold, 0.5);
+  assert.deepEqual([cold.out.eng.rpm, cold.out.eng.thrust_n, cold.out.eng.torque_nm], [0, 0, 0]);
+});
+
+test("ق96: the systems drive the fdm: a trimmed flight at the air start stays steady with eng = sys.out.eng (and sinks without it)", (t) => {
+  const [altFt, ktas] = P.v("sys.air_start");
+  const fly = (withEng) => {
+    const s = make({ start: "air" });
+    const f = createFdm(P, { ground: DEEP, state: { x_m: 0, z_m: 0, msl_m: altFt * FT, hdg_deg: 90, v_b: [ktas * KT, 0, 0] } });
+    const fuel = { l_gal: s.out.fuel.l_gal, r_gal: s.out.fuel.r_gal };
+    // the flight path the air start's levers give at its speed (the engine's steady RPM there: the systems' own RPM)
+    const tr = trim(P, f, { ktas, alt_ft: altFt, hdg_deg: 90, fuel, free: "gamma", power: { throttle: s.sw["eng.throttle"], mixture: s.sw["eng.mixture"], mags: "BOTH" } }, { engine: ENGINE });
+    assert.ok(tr.ok, tr.why);
+    near(tr.eng.rpm, s.out.eng.rpm, 0.01, "the trim's RPM is the systems' steady RPM");
+    s.set("ctl.trim", tr.ctl.trim); s.set("ctl.yoke", [0, tr.ctl.aileron]); s.set("ctl.pedals", [tr.ctl.rudder, 0, 0]);
+    const k0 = f.env().kcas, v0 = f.env().vs_fpm, r0 = s.out.eng.rpm, h0 = f.env().msl_ft;
+    for (let i = 0; i < 20 * 120; i++) {
+      const o = s.out;
+      f.step(H, { ctl: { ...o.ctl, flaps_deg: o.flaps_deg, trim: o.trim }, eng: withEng ? o.eng : { thrust_n: 0, torque_nm: 0, rpm: 0 }, fuel: { l_gal: o.fuel.l_gal, r_gal: o.fuel.r_gal } });
+      s.step(H, f.env());
+    }
+    // the path the trim gave, flown for 20 s
+    const dh = f.env().msl_ft - h0 - (tr.vs_fpm / 60) * 20;
+    return { dk: f.env().kcas - k0, dv: f.env().vs_fpm - v0, dh, dr: s.out.eng.rpm - r0, held: f.serialize().eng, out: s.out.eng };
+  };
+  const a = fly(true);
+  t.diagnostic(`with the systems' propeller, 20 s: KCAS ${a.dk.toFixed(3)}, VS ${a.dv.toFixed(1)} fpm, height ${a.dh.toFixed(2)} ft off the trimmed path, RPM ${a.dr.toFixed(3)}`);
+  near(a.dk, 0, 0.5, "KCAS after 20 s");
+  near(a.dv, 0, 50, "vertical speed after 20 s");
+  near(a.dh, 0, 20, "height against the trimmed path after 20 s");
+  near(a.dr, 0, 2, "RPM after 20 s");
+  // the fdm holds what the systems gave it one step before (the 1/120 s lag the plan accepts)
+  near(a.held.thrust_n, a.out.thrust_n, 2, "thrust held by the fdm");
+  near(a.held.torque_nm, a.out.torque_nm, 0.5, "torque held by the fdm");
+  const b = fly(false);
+  assert.ok(b.dh < -300, `without the propeller's thrust the aircraft sinks below the trimmed path: ${b.dh.toFixed(0)} ft in 20 s (KCAS ${b.dk.toFixed(1)}, VS ${b.dv.toFixed(0)} fpm)`);
 });
