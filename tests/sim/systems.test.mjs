@@ -1122,3 +1122,22 @@ test("ELT (IM 7-71, decision 68): ON transmits; AUTO starts on an impact of elt.
   t.restore(s.serialize());
   assert.deepEqual(t.out.elt, s.out.elt);
 });
+
+test("out.fuel.supply: the shutoff valve and the selected tank decide at once whether fuel can reach the engine (B6)", () => {
+  const s = make({ start: "running" });
+  s.step(0.1, ENV);
+  assert.equal(s.out.fuel.supply, true);
+  s.set("fuel_shutoff", "OFF");
+  assert.equal(s.out.fuel.supply, false, "valve OFF: no supply, shown at once");
+  assert.equal(s.out.eng.running, true, "the engine still runs on the fuel in the lines");
+  s.set("fuel_shutoff", "ON");
+  assert.equal(s.out.fuel.supply, true);
+  const unusable = (s.out.fuel.l_gal - s.out.fuel.l_usable_gal);
+  const e = make({ start: "running", fuel_gal: [unusable, 20] });
+  e.step(0.1, ENV);
+  assert.equal(e.out.fuel.supply, true, "BOTH: the right tank feeds");
+  e.set("fuel_selector", "LEFT");
+  assert.equal(e.out.fuel.supply, false, "LEFT with only unusable fuel in it: no supply");
+  e.set("fuel_selector", "RIGHT");
+  assert.equal(e.out.fuel.supply, true);
+});

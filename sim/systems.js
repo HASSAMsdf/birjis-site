@@ -750,6 +750,8 @@ export function createSystems(P, opts = {}) {
     out.fuel = {
       l_gal: S.fuelL, r_gal: S.fuelR, pressureOk: e.fuelPressure,
       l_usable_gal: Math.max(0, S.fuelL - unusable), r_usable_gal: Math.max(0, S.fuelR - unusable),
+      // fuel can flow to the engine: the shutoff valve ON and the selected tank (or one of BOTH) with usable fuel (B6)
+      supply: !!(S.d && S.d.supply),
     };
     out.vac_inhg = d.vac;
     out.flaps_deg = S.flaps;
