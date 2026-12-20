@@ -24,7 +24,10 @@ export function loadCockpitModes() { return fs.existsSync(path.join(ROOT, "conte
 export function cockpitModesPayload(ck) {
   if (!ck) return null; const o = { checklist: ck.checklist };
   for (const k of ["sim_intro", "sim_realign", "fail_intro"]) { o[k + "_ar"] = ck[k + "_ar"]; if (typeof ck[k + "_en"] === "string" && ck[k + "_en"]) o[k + "_en"] = ck[k + "_en"]; }
-  o.failures = ck.failures; o.facts_used = ck.facts_used || []; return o;
+  o.failures = ck.failures; o.facts_used = ck.facts_used || [];
+  // the MFD checklists' texts (step B6-A, docs/flight-contract.md «Step B6, checklists»): paid like the rest, last, only when present
+  if (ck.mfd_checklists) o.mfd_checklists = ck.mfd_checklists;
+  return o;
 }
 // free = the first lesson of each unit (module), by catalog order
 export function freeLessonIds() { const s = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of rd(`content/catalog/${t}.json`)) if (!seen.has(c.module)) { seen.add(c.module); s.add(c.id); } } return s; }

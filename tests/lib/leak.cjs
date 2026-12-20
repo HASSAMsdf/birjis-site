@@ -10,7 +10,9 @@ const zlib = require("zlib");
 // cockpit's subscriber modes (content/c172/cockpit-modes.json: checklist phases and steps, simulation and failure explanations), and the
 // English sibling of each (objectives_en …, CLAUDE.md: a *_en field is paid exactly where its Arabic is)
 const PAID_AR = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
-  "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar"];
+  "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar",
+  // the MFD checklists' texts (content/c172/cockpit-modes.json mfd_checklists, step B6-A); public code reads them only as t.chk_line_en
+  "chk_poh_ar", "chk_grp_ar", "chk_list_ar", "chk_line_ar", "chk_act_ar"];
 const PAID_FIELDS = [...PAID_AR, ...PAID_AR.map((k) => k.replace(/_ar$/, "_en"))];
 const TRIP = new RegExp(`BIRJIS_C172_REVIEW|(?<![.\\w$])(["']?)(?:${PAID_FIELDS.join("|")})\\1\\s*:`);
 const unescapeJs = (t) => t.replace(/\\u\{([0-9a-fA-F]{1,6})\}|\\u([0-9a-fA-F]{4})/g, (m, a, b) => { const c = parseInt(a || b, 16); return c <= 0x10ffff ? String.fromCodePoint(c) : m; });

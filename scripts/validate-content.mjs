@@ -69,7 +69,7 @@ const NUMUNIT = new RegExp(String.raw`(?<![\w.\-/])[-+±]?\d[\d,٬]*(?:[.,٫]\d+
 const NUMUNIT_EN = new RegExp(NUMUNIT.source.replace(String.raw`|in\b|`, "|"), "u");
 const ALLOW = [/فحص(?:ي)?\s(?:ال)?100\s?ساعة/g, /100[\-\s]hour/gi, /\bATA\s?\d{2}(?:[\-–]\d{2})?/g, /\b(?:Part|Form|FAR|CFR|AC|SI|SL|Chapter|Section|ch|الفصل|الفقرة|القسم)\s?[\d.\-A-Z]+/g, /\b[EP]\d{3}\b/g, /§\s?[\d.]+/g, /\b\d+(?:\.\d+)+\b/g,
   /(?:سيسنا|Cessna|طرازات|طراز|الطرازات|الطراز)\s+(?:سيسنا\s+)?1\d\d[A-Z]{0,2}(?:\s*(?:،|,|و|and)\s*1\d\d[A-Z]{0,2})*(?![\d.])/g];   // Cessna model names («طرازات 150 و172 و175»)
-const plain = (s) => { let t = s.replace(/\{\{fact:[^}]+\}\}/g, " FACT "); for (const T of TITLES) t = t.split(T).join(" TITLE "); for (const r of ALLOW) t = t.replace(r, " OK "); return t; };
+const plain = (s) => { let t = s.replace(/\{\{fact:[^}]+\}\}/g, " FACT ").replace(/\{\{v:[^}]+\}\}/g, " VALUE "); for (const T of TITLES) t = t.split(T).join(" TITLE "); for (const r of ALLOW) t = t.replace(r, " OK "); return t; };
 const PN = /\bP\/N\b|\b\d{7}-\d{1,3}\b|\b0\d{6}\b/;
 function texts(o, out = [], key = "") {
   if (typeof o === "string") { if (!/^(id|track|module|status|updated|type|tone|diagram|panel|mode|level|reviewed_by|loc)$/.test(key)) out.push([key, o]); }
@@ -77,11 +77,14 @@ function texts(o, out = [], key = "") {
   return out;
 }
 const words = (s) => s.replace(/\{\{fact:[^}]+\}\}/g, "X").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-function common(doc, where) {
-  const used = new Set();
+// opts.values: the rows of data/c172s-training-values.json by id; with it a {{v:id}} / {{v:id[i]}} token naming one of them is allowed
+// (only the cockpit modes' MFD checklists, mfd_checklists, whose numbers are the simulator's: sim/checklists.js resolves them)
+function common(doc, where, opts = {}) {
+  const used = new Set(), VAL = opts.values || null;
+  const vOk = (tok) => { const m = /^\{\{v:([A-Za-z0-9_.]+)(?:\[(\d+)\])?\}\}$/.exec(tok); if (!m || !VAL || !VAL.has(m[1])) return false; const v = VAL.get(m[1]).value; return m[2] == null || (Array.isArray(v) && v[+m[2]] !== undefined); };
   for (const [k, t] of texts(doc)) {
     for (const m of t.matchAll(/\{\{fact:([^}]+)\}\}/g)) { used.add(m[1]); if (!FK.has(m[1])) err(where, `unknown fact {{fact:${m[1]}}}`); }
-    for (const m of t.matchAll(/\{\{(?!fact:)[^}]*\}\}/g)) err(where, `unknown token ${m[0]}`);
+    for (const m of t.matchAll(/\{\{(?!fact:)[^}]*\}\}/g)) if (!vOk(m[0])) err(where, `unknown token ${m[0]}`);
     const p = plain(t), m = p.match(k.endsWith("_en") ? NUMUNIT_EN : NUMUNIT); if (m) err(where, `free number with a unit in ${k}: «${m[0].trim()}» (use {{fact:key}})`);
     if (PN.test(t)) err(where, `looks like a part number in ${k}`);
     if (/<\s*\/?\s*[a-z][^>]*>/i.test(t)) err(where, `HTML markup in ${k} (content is plain text)`);
@@ -216,7 +219,10 @@ for (const f of pfiles) if (!PCAT.some((c) => `${c.id}.json` === f)) err(`parts/
 // and every checklist step's hotspot exists on the panel it is shown on (a hotspot of panel "both" is on both)
 const ckmFile = path.join(ROOT, "content/c172/cockpit-modes.json");
 if (fs.existsSync(ckmFile) && !ONLY.length) { const M = rd("content/c172/cockpit-modes.json"), where = "c172/cockpit-modes.json"; check(schema("cockpit-modes"), M, where); enParity(M, where);
-  if (Array.isArray(M.checklist)) { common(M, where);
+  // the MFD checklists (mfd_checklists, step B6-A): their {{v:id}} tokens name rows of the simulator's numbers, their sources exist
+  const VALS = new Map(rd("data/c172s-training-values.json").values.map((r) => [r.id, r]));
+  if (M.mfd_checklists) for (const s of M.mfd_checklists.sources || []) if (!SID.has(s.id)) err(where, `mfd_checklists: unknown source ${s.id}`);
+  if (Array.isArray(M.checklist)) { common(M, where, { values: VALS });
     const PANEL = fs.existsSync(ckFile) ? new Map(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.panel])) : new Map();
     M.checklist.forEach((st, i) => { for (const [p, id] of Object.entries(st.hotspots || {})) {
       if (!(st.panels || []).includes(p)) err(where, `checklist step ${i + 1}: a ${p} hotspot on a step not shown on the ${p} panel`);

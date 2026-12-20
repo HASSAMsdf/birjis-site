@@ -39,6 +39,24 @@
   "sim_realign_en": { "type": "string", "minLength": 1 },
   "fail_intro_ar": { "type": "string", "minLength": 1 },
   "fail_intro_en": { "type": "string", "minLength": 1 },
+  "mfd_checklists": {
+   "description": "PAID: the texts of the MFD checklists (step B6-A). The structure (ids, controls, expect, variant) is data/checklists.json (public); for each group, list and item a short Latin display line (chk_*_en, ASCII, G1000 style) and its Arabic sibling (chk_*_ar); numbers only as {{v:id}} tokens of data/c172s-training-values.json. Checked by sim/checklists.js checklistIssues (tests/sim/checklists.test.mjs).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["sources", "chk_poh_ar", "chk_poh_en", "groups", "lists", "lines"],
+   "properties": {
+    "sources": {
+     "type": "array",
+     "minItems": 1,
+     "items": { "type": "object", "required": ["id", "loc"], "additionalProperties": false, "properties": { "id": { "type": "string", "minLength": 1 }, "loc": { "type": "string" } } }
+    },
+    "chk_poh_ar": { "type": "string", "minLength": 1 },
+    "chk_poh_en": { "type": "string", "minLength": 1 },
+    "groups": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/chk_group" } },
+    "lists": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/chk_list" } },
+    "lines": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/chk_line" } }
+   }
+  },
   "failures": {
    "type": "object",
    "additionalProperties": false,
@@ -51,6 +69,9 @@
   }
  },
  "definitions": {
+  "chk_group": { "type": "object", "additionalProperties": false, "required": ["chk_grp_ar", "chk_grp_en"], "properties": { "chk_grp_ar": { "type": "string", "minLength": 1 }, "chk_grp_en": { "type": "string", "minLength": 1 } } },
+  "chk_list": { "type": "object", "additionalProperties": false, "required": ["chk_list_ar", "chk_list_en"], "properties": { "chk_list_ar": { "type": "string", "minLength": 1 }, "chk_list_en": { "type": "string", "minLength": 1 } } },
+  "chk_line": { "type": "object", "additionalProperties": false, "required": ["chk_line_ar", "chk_line_en"], "properties": { "chk_line_ar": { "type": "string", "minLength": 1 }, "chk_line_en": { "type": "string", "minLength": 1 }, "chk_act_ar": { "type": "string", "minLength": 1 }, "chk_act_en": { "type": "string", "minLength": 1 } } },
   "failure": { "type": "object", "additionalProperties": false, "required": ["effect_ar"], "properties": { "effect_ar": { "type": "string", "minLength": 1 }, "effect_en": { "type": "string", "minLength": 1 } } }
  }
 }

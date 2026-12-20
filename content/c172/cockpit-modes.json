@@ -308,5 +308,1145 @@
    "effect_ar": "الوضع الاحتياطي: الشاشة المتبقية تعرض معلومات الطيران الأساسية ومعها شريط المحرك. هذا ما يحدث أيضاً عند فشل إحدى الشاشتين.",
    "effect_en": "Reversionary mode: the remaining display shows the essential flight information together with the engine indication strip. This is also what happens when one of the two displays fails."
   }
+ },
+ "mfd_checklists": {
+  "sources": [
+   {
+    "id": "AFH",
+    "loc": "Chapters 2, 5, 18"
+   },
+   {
+    "id": "PHAK",
+    "loc": "Chapters 2, 7, 17"
+   }
+  ],
+  "chk_poh_ar": "هذه القوائم بكلماتنا للتدريب على الشاشة، مبنية على كتابي إدارة الطيران الفيدرالية العامين وقيم ملف أرقام الطائرة. ليست قائمة الطائرة: قائمة دليل الطيار (POH) لطائرتك هي المرجع دائماً.",
+  "chk_poh_en": "These lists are ours, for training on the display, built from the two public FAA handbooks and the values of the aircraft data file. They are not the aircraft checklist: the POH checklist of your aircraft always rules.",
+  "groups": {
+   "normal": {
+    "chk_grp_en": "NORMAL PROCEDURES",
+    "chk_grp_ar": "الإجراءات العادية"
+   },
+   "emergency": {
+    "chk_grp_en": "EMERGENCY PROCEDURES",
+    "chk_grp_ar": "إجراءات الطوارئ"
+   }
+  },
+  "lists": {
+   "preflight_cabin": {
+    "chk_list_en": "PREFLIGHT - CABIN",
+    "chk_list_ar": "الفحص قبل الطيران: المقصورة"
+   },
+   "before_start": {
+    "chk_list_en": "BEFORE STARTING ENGINE",
+    "chk_list_ar": "قبل تشغيل المحرك"
+   },
+   "start": {
+    "chk_list_en": "STARTING ENGINE",
+    "chk_list_ar": "تشغيل المحرك"
+   },
+   "after_start": {
+    "chk_list_en": "AFTER STARTING",
+    "chk_list_ar": "بعد التشغيل"
+   },
+   "taxi": {
+    "chk_list_en": "TAXIING",
+    "chk_list_ar": "السير على الأرض"
+   },
+   "runup": {
+    "chk_list_en": "BEFORE TAKEOFF",
+    "chk_list_ar": "قبل الإقلاع"
+   },
+   "takeoff": {
+    "chk_list_en": "NORMAL TAKEOFF",
+    "chk_list_ar": "الإقلاع العادي"
+   },
+   "climb": {
+    "chk_list_en": "AFTER TAKEOFF / CLIMB",
+    "chk_list_ar": "بعد الإقلاع والصعود"
+   },
+   "cruise": {
+    "chk_list_en": "CRUISE",
+    "chk_list_ar": "الطيران المستوي"
+   },
+   "descent": {
+    "chk_list_en": "DESCENT",
+    "chk_list_ar": "النزول"
+   },
+   "before_landing": {
+    "chk_list_en": "BEFORE LANDING",
+    "chk_list_ar": "قبل الهبوط"
+   },
+   "after_landing": {
+    "chk_list_en": "AFTER LANDING",
+    "chk_list_ar": "بعد الهبوط"
+   },
+   "securing": {
+    "chk_list_en": "SECURING AIRPLANE",
+    "chk_list_ar": "إيقاف الطائرة وتأمينها"
+   },
+   "em_fire_start": {
+    "chk_list_en": "ENGINE FIRE DURING START",
+    "chk_list_ar": "حريق في المحرك أثناء التشغيل"
+   },
+   "em_fail_roll": {
+    "chk_list_en": "ENGINE FAILURE ON TAKEOFF ROLL",
+    "chk_list_ar": "توقف المحرك أثناء جري الإقلاع"
+   },
+   "em_fail_after_to": {
+    "chk_list_en": "ENGINE FAILURE AFTER TAKEOFF",
+    "chk_list_ar": "توقف المحرك بعد الإقلاع"
+   },
+   "em_fail_flight": {
+    "chk_list_en": "ENGINE FAILURE IN FLIGHT",
+    "chk_list_ar": "توقف المحرك أثناء الطيران"
+   },
+   "em_fire_flight": {
+    "chk_list_en": "ENGINE FIRE IN FLIGHT",
+    "chk_list_ar": "حريق في المحرك أثناء الطيران"
+   },
+   "em_low_volts": {
+    "chk_list_en": "LOW VOLTS / ALTERNATOR FAILURE",
+    "chk_list_ar": "تنبيه LOW VOLTS: عطل المولد"
+   },
+   "em_cabin_fire": {
+    "chk_list_en": "ELECTRICAL OR CABIN FIRE",
+    "chk_list_ar": "حريق كهربائي أو في المقصورة"
+   },
+   "em_descent": {
+    "chk_list_en": "EMERGENCY DESCENT",
+    "chk_list_ar": "النزول الاضطراري"
+   },
+   "em_display": {
+    "chk_list_en": "DISPLAY FAILURE",
+    "chk_list_ar": "تعطل إحدى الشاشتين"
+   },
+   "em_low_vacuum": {
+    "chk_list_en": "LOW VACUUM",
+    "chk_list_ar": "تنبيه LOW VACUUM"
+   }
+  },
+  "lines": {
+   "pc_docs": {
+    "chk_line_en": "REQUIRED DOCUMENTS",
+    "chk_line_ar": "الوثائق المطلوبة",
+    "chk_act_en": "ON BOARD",
+    "chk_act_ar": "موجودة في الطائرة"
+   },
+   "pc_park": {
+    "chk_line_en": "PARKING BRAKE",
+    "chk_line_ar": "فرامل الوقوف",
+    "chk_act_en": "SET",
+    "chk_act_ar": "مشدودة"
+   },
+   "pc_avn": {
+    "chk_line_en": "AVIONICS BUS 1 AND 2",
+    "chk_line_ar": "ناقلا الإلكترونيات 1 و2",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفآن"
+   },
+   "pc_mags": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "pc_bat_on": {
+    "chk_line_en": "MASTER SWITCH (BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (البطارية)",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "pc_fuel_qty": {
+    "chk_line_en": "FUEL QUANTITY (EIS)",
+    "chk_line_ar": "كمية الوقود على شريط المحرك",
+    "chk_act_en": "CHECK",
+    "chk_act_ar": "افحصها"
+   },
+   "pc_low_fuel": {
+    "chk_line_en": "LOW FUEL ANNUNCIATORS",
+    "chk_line_ar": "تنبيها انخفاض الوقود",
+    "chk_act_en": "NOT SHOWN",
+    "chk_act_ar": "غير ظاهرين"
+   },
+   "pc_bat_off": {
+    "chk_line_en": "MASTER SWITCH (BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (البطارية)",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "pc_alt_static": {
+    "chk_line_en": "ALTERNATE STATIC AIR",
+    "chk_line_ar": "مصدر الضغط الساكن البديل",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مغلق"
+   },
+   "pc_shutoff": {
+    "chk_line_en": "FUEL SHUTOFF VALVE",
+    "chk_line_ar": "صمام قطع الوقود",
+    "chk_act_en": "ON (PUSHED IN)",
+    "chk_act_ar": "مفتوح (مدفوع للداخل)"
+   },
+   "pc_selector": {
+    "chk_line_en": "FUEL SELECTOR",
+    "chk_line_ar": "منتقي خزانات الوقود",
+    "chk_act_en": "BOTH",
+    "chk_act_ar": "الخزانان"
+   },
+   "pc_elt": {
+    "chk_line_en": "ELT SWITCH",
+    "chk_line_ar": "مفتاح جهاز الطوارئ ELT",
+    "chk_act_en": "AUTO",
+    "chk_act_ar": "على AUTO"
+   },
+   "bs_brief": {
+    "chk_line_en": "PASSENGER BRIEFING",
+    "chk_line_ar": "إيجاز الركاب",
+    "chk_act_en": "COMPLETE",
+    "chk_act_ar": "تمّ"
+   },
+   "bs_seats": {
+    "chk_line_en": "SEATS AND BELTS",
+    "chk_line_ar": "المقاعد والأحزمة",
+    "chk_act_en": "ADJUST, LOCK",
+    "chk_act_ar": "اضبطها وثبّتها"
+   },
+   "bs_brakes": {
+    "chk_line_en": "BRAKES",
+    "chk_line_ar": "الفرامل",
+    "chk_act_en": "TEST, SET",
+    "chk_act_ar": "اختبرها ثم شدّها"
+   },
+   "bs_cb": {
+    "chk_line_en": "CIRCUIT BREAKERS",
+    "chk_line_ar": "القواطع",
+    "chk_act_en": "CHECK IN",
+    "chk_act_ar": "تأكد أنها كلها مدفوعة"
+   },
+   "bs_elec": {
+    "chk_line_en": "ELECTRICAL EQUIPMENT",
+    "chk_line_ar": "الأجهزة الكهربائية",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأة"
+   },
+   "bs_avn": {
+    "chk_line_en": "AVIONICS BUS 1 AND 2",
+    "chk_line_ar": "ناقلا الإلكترونيات 1 و2",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفآن"
+   },
+   "bs_selector": {
+    "chk_line_en": "FUEL SELECTOR",
+    "chk_line_ar": "منتقي خزانات الوقود",
+    "chk_act_en": "BOTH",
+    "chk_act_ar": "الخزانان"
+   },
+   "bs_shutoff": {
+    "chk_line_en": "FUEL SHUTOFF VALVE",
+    "chk_line_ar": "صمام قطع الوقود",
+    "chk_act_en": "ON (PUSHED IN)",
+    "chk_act_ar": "مفتوح (مدفوع للداخل)"
+   },
+   "bs_stby_test": {
+    "chk_line_en": "STBY BATT SWITCH",
+    "chk_line_ar": "مفتاح البطارية الاحتياطية",
+    "chk_act_en": "TEST, HOLD {{v:start.stby_test_s}} SEC",
+    "chk_act_ar": "اختبار، أمسكه {{v:start.stby_test_s}}"
+   },
+   "bs_stby_lamp": {
+    "chk_line_en": "STBY BATT TEST LAMP",
+    "chk_line_ar": "لمبة اختبار البطارية الاحتياطية",
+    "chk_act_en": "STAYS ON",
+    "chk_act_ar": "تبقى مضاءة"
+   },
+   "bs_stby_arm": {
+    "chk_line_en": "STBY BATT SWITCH",
+    "chk_line_ar": "مفتاح البطارية الاحتياطية",
+    "chk_act_en": "ARM",
+    "chk_act_ar": "ARM (جاهزة)"
+   },
+   "bs_ess_volts": {
+    "chk_line_en": "ESS BUS VOLTS",
+    "chk_line_ar": "جهد الناقل الأساسي ESS",
+    "chk_act_en": "{{v:start.ess_min_volts}} V MIN",
+    "chk_act_ar": "{{v:start.ess_min_volts}} على الأقل"
+   },
+   "st_throttle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "OPEN {{v:start.throttle_open_in}} INCH",
+    "chk_act_ar": "افتحه {{v:start.throttle_open_in}}"
+   },
+   "st_mix_cut": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "IDLE CUTOFF",
+    "chk_act_ar": "قطع الوقود (مسحوب للآخر)"
+   },
+   "st_beacon": {
+    "chk_line_en": "BEACON LIGHT",
+    "chk_line_ar": "ضوء التحذير الدوّار",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "st_master": {
+    "chk_line_en": "MASTER SWITCH (ALT/BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد والبطارية)",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "st_pump": {
+    "chk_line_en": "FUEL PUMP",
+    "chk_line_ar": "مضخة الوقود الكهربائية",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّلة"
+   },
+   "st_prime": {
+    "chk_line_en": "MIXTURE (PRIME)",
+    "chk_line_ar": "ذراع الخليط (التحضير)",
+    "chk_act_en": "RICH {{v:engine.prime_s[0]}}-{{v:engine.prime_s[1]}} SEC",
+    "chk_act_ar": "غني بين {{v:engine.prime_s[0]}} و{{v:engine.prime_s[1]}}"
+   },
+   "st_mix_cut2": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "IDLE CUTOFF",
+    "chk_act_ar": "قطع الوقود"
+   },
+   "st_pump_off": {
+    "chk_line_en": "FUEL PUMP",
+    "chk_line_ar": "مضخة الوقود الكهربائية",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأة"
+   },
+   "st_prop": {
+    "chk_line_en": "PROPELLER AREA",
+    "chk_line_ar": "منطقة المروحة",
+    "chk_act_en": "CLEAR",
+    "chk_act_ar": "خالية"
+   },
+   "st_ignition": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "START, RELEASE WHEN RUNNING",
+    "chk_act_ar": "START ثم اتركه عند دوران المحرك"
+   },
+   "st_mix_rich": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "ADVANCE SMOOTHLY TO RICH",
+    "chk_act_ar": "ادفعه بهدوء إلى الغني"
+   },
+   "st_oil": {
+    "chk_line_en": "OIL PRESSURE",
+    "chk_line_ar": "ضغط الزيت",
+    "chk_act_en": "CHECK RISING",
+    "chk_act_ar": "تأكد أنه يرتفع"
+   },
+   "as_rpm": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "{{v:engine.ground_rpm[0]}}-{{v:engine.ground_rpm[1]}} RPM",
+    "chk_act_ar": "بين {{v:engine.ground_rpm[0]}} و{{v:engine.ground_rpm[1]}}"
+   },
+   "as_avn1": {
+    "chk_line_en": "AVIONICS BUS 1",
+    "chk_line_ar": "ناقل الإلكترونيات 1",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "as_avn2": {
+    "chk_line_en": "AVIONICS BUS 2",
+    "chk_line_ar": "ناقل الإلكترونيات 2",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "as_volts": {
+    "chk_line_en": "ALTERNATOR (BUS VOLTS)",
+    "chk_line_ar": "المولد (جهد الناقلين)",
+    "chk_act_en": "CHECK CHARGING",
+    "chk_act_ar": "تأكد أنه يشحن"
+   },
+   "as_annun": {
+    "chk_line_en": "ANNUNCIATORS",
+    "chk_line_ar": "التنبيهات على الشاشة",
+    "chk_act_en": "CHECK",
+    "chk_act_ar": "افحصها"
+   },
+   "as_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "UP",
+    "chk_act_ar": "مرفوعة"
+   },
+   "as_altimeters": {
+    "chk_line_en": "ALTIMETERS",
+    "chk_line_ar": "مقاييس الارتفاع",
+    "chk_act_en": "SET",
+    "chk_act_ar": "اضبطها على ضغط المطار"
+   },
+   "as_nav_lights": {
+    "chk_line_en": "NAV LIGHTS",
+    "chk_line_ar": "أضواء الملاحة",
+    "chk_act_en": "AS REQUIRED",
+    "chk_act_ar": "حسب الحاجة"
+   },
+   "tx_light": {
+    "chk_line_en": "TAXI LIGHT",
+    "chk_line_ar": "ضوء السير",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "tx_park": {
+    "chk_line_en": "PARKING BRAKE",
+    "chk_line_ar": "فرامل الوقوف",
+    "chk_act_en": "RELEASE",
+    "chk_act_ar": "حرّرها"
+   },
+   "tx_brakes": {
+    "chk_line_en": "BRAKES",
+    "chk_line_ar": "الفرامل",
+    "chk_act_en": "CHECK",
+    "chk_act_ar": "افحصها عند بدء الحركة"
+   },
+   "tx_instr": {
+    "chk_line_en": "FLIGHT INSTRUMENTS",
+    "chk_line_ar": "أجهزة الطيران",
+    "chk_act_en": "CHECK IN TURNS",
+    "chk_act_ar": "افحصها في المنعطفات"
+   },
+   "ru_park": {
+    "chk_line_en": "PARKING BRAKE",
+    "chk_line_ar": "فرامل الوقوف",
+    "chk_act_en": "SET",
+    "chk_act_ar": "مشدودة"
+   },
+   "ru_doors": {
+    "chk_line_en": "SEATS, BELTS, DOORS",
+    "chk_line_ar": "المقاعد والأحزمة والأبواب",
+    "chk_act_en": "SECURE",
+    "chk_act_ar": "مثبّتة"
+   },
+   "ru_controls": {
+    "chk_line_en": "FLIGHT CONTROLS",
+    "chk_line_ar": "أسطح التحكم",
+    "chk_act_en": "FREE AND CORRECT",
+    "chk_act_ar": "حرة وتتحرك بالاتجاه الصحيح"
+   },
+   "ru_instr": {
+    "chk_line_en": "FLIGHT INSTRUMENTS",
+    "chk_line_ar": "أجهزة الطيران",
+    "chk_act_en": "CHECK, SET",
+    "chk_act_ar": "افحصها واضبطها"
+   },
+   "ru_selector": {
+    "chk_line_en": "FUEL SELECTOR",
+    "chk_line_ar": "منتقي خزانات الوقود",
+    "chk_act_en": "BOTH",
+    "chk_act_ar": "الخزانان"
+   },
+   "ru_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "RICH",
+    "chk_act_ar": "غني"
+   },
+   "ru_trim": {
+    "chk_line_en": "ELEVATOR TRIM",
+    "chk_line_ar": "موازن الرافع",
+    "chk_act_en": "TAKEOFF",
+    "chk_act_ar": "وضع الإقلاع"
+   },
+   "ru_rpm": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "{{v:engine.runup_rpm}} RPM",
+    "chk_act_ar": "ارفع الدوران إلى {{v:engine.runup_rpm}}"
+   },
+   "ru_mags": {
+    "chk_line_en": "MAGNETOS",
+    "chk_line_ar": "المغنيطان",
+    "chk_act_en": "CHECK R, L, BOTH",
+    "chk_act_ar": "افحص R ثم L ثم BOTH"
+   },
+   "ru_drop": {
+    "chk_line_en": "MAGNETO RPM DROP",
+    "chk_line_ar": "هبوط الدورات لكل مغنيط",
+    "chk_act_en": "{{v:engine.mag_drop_max}} RPM MAX",
+    "chk_act_ar": "{{v:engine.mag_drop_max}} كحد أقصى"
+   },
+   "ru_diff": {
+    "chk_line_en": "MAGNETO DIFFERENCE",
+    "chk_line_ar": "الفرق بين المغنيطين",
+    "chk_act_en": "{{v:engine.mag_diff_max}} RPM MAX",
+    "chk_act_ar": "{{v:engine.mag_diff_max}} كحد أقصى"
+   },
+   "ru_vacuum": {
+    "chk_line_en": "VACUUM",
+    "chk_line_ar": "الفاكيوم",
+    "chk_act_en": "CHECK GREEN",
+    "chk_act_ar": "تأكد أنه في الأخضر"
+   },
+   "ru_engine": {
+    "chk_line_en": "ENGINE INDICATIONS",
+    "chk_line_ar": "مؤشرات المحرك",
+    "chk_act_en": "CHECK GREEN",
+    "chk_act_ar": "تأكد أنها في الأخضر"
+   },
+   "ru_idle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "CHECK IDLE, THEN {{v:engine.after_runup_rpm_max}} RPM MAX",
+    "chk_act_ar": "افحص الدوران البطيء ثم {{v:engine.after_runup_rpm_max}} كحد أقصى"
+   },
+   "ru_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "UP TO {{v:flaps.takeoff_max}} DEG",
+    "chk_act_ar": "حتى {{v:flaps.takeoff_max}}"
+   },
+   "ru_strobe": {
+    "chk_line_en": "STROBE LIGHTS",
+    "chk_line_ar": "الأضواء الوامضة",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّلة"
+   },
+   "ru_park_off": {
+    "chk_line_en": "PARKING BRAKE",
+    "chk_line_ar": "فرامل الوقوف",
+    "chk_act_en": "RELEASE",
+    "chk_act_ar": "حرّرها"
+   },
+   "to_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "UP TO {{v:flaps.takeoff_max}} DEG",
+    "chk_act_ar": "حتى {{v:flaps.takeoff_max}}"
+   },
+   "to_land_light": {
+    "chk_line_en": "LANDING LIGHT",
+    "chk_line_ar": "ضوء الهبوط",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "to_throttle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "FULL OPEN",
+    "chk_act_ar": "مفتوح بالكامل"
+   },
+   "to_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "RICH",
+    "chk_act_ar": "غني"
+   },
+   "to_engine": {
+    "chk_line_en": "ENGINE INDICATIONS",
+    "chk_line_ar": "مؤشرات المحرك",
+    "chk_act_en": "CHECK",
+    "chk_act_ar": "افحصها"
+   },
+   "to_rotate": {
+    "chk_line_en": "ROTATE",
+    "chk_line_ar": "رفع المقدمة",
+    "chk_act_en": "{{v:spd.rotate}} KIAS",
+    "chk_act_ar": "عند {{v:spd.rotate}}"
+   },
+   "to_climb": {
+    "chk_line_en": "CLIMB SPEED",
+    "chk_line_ar": "سرعة الصعود",
+    "chk_act_en": "{{v:spd.climb_after_takeoff_checklist[0]}}-{{v:spd.climb_after_takeoff_checklist[1]}} KIAS",
+    "chk_act_ar": "بين {{v:spd.climb_after_takeoff_checklist[0]}} و{{v:spd.climb_after_takeoff_checklist[1]}}"
+   },
+   "cl_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "UP",
+    "chk_act_ar": "مرفوعة"
+   },
+   "cl_speed": {
+    "chk_line_en": "CLIMB SPEED",
+    "chk_line_ar": "سرعة الصعود",
+    "chk_act_en": "{{v:spd.climb_enroute[0]}}-{{v:spd.climb_enroute[1]}} KIAS",
+    "chk_act_ar": "بين {{v:spd.climb_enroute[0]}} و{{v:spd.climb_enroute[1]}}"
+   },
+   "cl_throttle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "FULL OPEN",
+    "chk_act_ar": "مفتوح بالكامل"
+   },
+   "cl_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "RICH, LEAN WITH ALTITUDE",
+    "chk_act_ar": "غني، ويُفقَّر مع الارتفاع"
+   },
+   "cl_engine": {
+    "chk_line_en": "ENGINE INDICATIONS",
+    "chk_line_ar": "مؤشرات المحرك",
+    "chk_act_en": "MONITOR",
+    "chk_act_ar": "راقبها"
+   },
+   "cr_power": {
+    "chk_line_en": "POWER",
+    "chk_line_ar": "القدرة",
+    "chk_act_en": "{{v:engine.cruise_rpm[0]}}-{{v:engine.cruise_rpm[1]}} RPM",
+    "chk_act_ar": "بين {{v:engine.cruise_rpm[0]}} و{{v:engine.cruise_rpm[1]}}"
+   },
+   "cr_trim": {
+    "chk_line_en": "ELEVATOR TRIM",
+    "chk_line_ar": "موازن الرافع",
+    "chk_act_en": "ADJUST",
+    "chk_act_ar": "اضبطه"
+   },
+   "cr_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "LEAN",
+    "chk_act_ar": "أفقِره"
+   },
+   "cr_fuel": {
+    "chk_line_en": "FUEL QUANTITY",
+    "chk_line_ar": "كمية الوقود",
+    "chk_act_en": "MONITOR",
+    "chk_act_ar": "راقبها"
+   },
+   "de_altimeters": {
+    "chk_line_en": "ALTIMETERS",
+    "chk_line_ar": "مقاييس الارتفاع",
+    "chk_act_en": "SET",
+    "chk_act_ar": "اضبطها على ضغط المنطقة"
+   },
+   "de_selector": {
+    "chk_line_en": "FUEL SELECTOR",
+    "chk_line_ar": "منتقي خزانات الوقود",
+    "chk_act_en": "BOTH",
+    "chk_act_ar": "الخزانان"
+   },
+   "de_power": {
+    "chk_line_en": "POWER",
+    "chk_line_ar": "القدرة",
+    "chk_act_en": "AS REQUIRED",
+    "chk_act_ar": "حسب الحاجة"
+   },
+   "de_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "ENRICH AS REQUIRED",
+    "chk_act_ar": "زِد الغنى حسب الحاجة"
+   },
+   "de_speed": {
+    "chk_line_en": "AIRSPEED IN ROUGH AIR",
+    "chk_line_ar": "السرعة في الهواء المضطرب",
+    "chk_act_en": "{{v:spd.vno}} KIAS MAX",
+    "chk_act_ar": "{{v:spd.vno}} كحد أقصى"
+   },
+   "bl_seats": {
+    "chk_line_en": "SEATS AND BELTS",
+    "chk_line_ar": "المقاعد والأحزمة",
+    "chk_act_en": "SECURE",
+    "chk_act_ar": "مثبّتة"
+   },
+   "bl_selector": {
+    "chk_line_en": "FUEL SELECTOR",
+    "chk_line_ar": "منتقي خزانات الوقود",
+    "chk_act_en": "BOTH",
+    "chk_act_ar": "الخزانان"
+   },
+   "bl_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "RICH",
+    "chk_act_ar": "غني"
+   },
+   "bl_land_light": {
+    "chk_line_en": "LANDING LIGHT",
+    "chk_line_ar": "ضوء الهبوط",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "bl_ap": {
+    "chk_line_en": "AUTOPILOT",
+    "chk_line_ar": "الطيار الآلي",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مفصول"
+   },
+   "bl_app_up": {
+    "chk_line_en": "APPROACH SPEED, FLAPS UP",
+    "chk_line_ar": "سرعة الاقتراب بلا قلابات",
+    "chk_act_en": "{{v:spd.approach_flaps_up[0]}}-{{v:spd.approach_flaps_up[1]}} KIAS",
+    "chk_act_ar": "بين {{v:spd.approach_flaps_up[0]}} و{{v:spd.approach_flaps_up[1]}}"
+   },
+   "bl_app_full": {
+    "chk_line_en": "APPROACH SPEED, FLAPS FULL",
+    "chk_line_ar": "سرعة الاقتراب بالقلابات كاملة",
+    "chk_act_en": "{{v:spd.approach_flaps_full[0]}}-{{v:spd.approach_flaps_full[1]}} KIAS",
+    "chk_act_ar": "بين {{v:spd.approach_flaps_full[0]}} و{{v:spd.approach_flaps_full[1]}}"
+   },
+   "bl_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "AS REQUIRED, BELOW {{v:spd.vfe_10}} KIAS",
+    "chk_act_ar": "حسب الحاجة، تحت {{v:spd.vfe_10}}"
+   },
+   "al_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "UP",
+    "chk_act_ar": "مرفوعة"
+   },
+   "al_land_light": {
+    "chk_line_en": "LANDING LIGHT",
+    "chk_line_ar": "ضوء الهبوط",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "al_strobe": {
+    "chk_line_en": "STROBE LIGHTS",
+    "chk_line_ar": "الأضواء الوامضة",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأة"
+   },
+   "al_taxi_light": {
+    "chk_line_en": "TAXI LIGHT",
+    "chk_line_ar": "ضوء السير",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "se_park": {
+    "chk_line_en": "PARKING BRAKE",
+    "chk_line_ar": "فرامل الوقوف",
+    "chk_act_en": "SET",
+    "chk_act_ar": "مشدودة"
+   },
+   "se_throttle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "IDLE",
+    "chk_act_ar": "دوران بطيء"
+   },
+   "se_elec": {
+    "chk_line_en": "ELECTRICAL EQUIPMENT",
+    "chk_line_ar": "الأجهزة الكهربائية",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأة"
+   },
+   "se_avn": {
+    "chk_line_en": "AVIONICS BUS 1 AND 2",
+    "chk_line_ar": "ناقلا الإلكترونيات 1 و2",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفآن"
+   },
+   "se_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "IDLE CUTOFF",
+    "chk_act_ar": "قطع الوقود"
+   },
+   "se_ignition": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "se_master": {
+    "chk_line_en": "MASTER SWITCH (ALT/BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد والبطارية)",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "se_stby": {
+    "chk_line_en": "STBY BATT SWITCH",
+    "chk_line_ar": "مفتاح البطارية الاحتياطية",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "se_secure": {
+    "chk_line_en": "CONTROL LOCK, CHOCKS, TIE-DOWNS",
+    "chk_line_ar": "قفل المقود والحاجزات والربط",
+    "chk_act_en": "INSTALL",
+    "chk_act_ar": "ركّبها"
+   },
+   "fs_crank": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "START, KEEP CRANKING",
+    "chk_act_ar": "START واستمر بالتدوير"
+   },
+   "fs_if_starts": {
+    "chk_line_en": "IF ENGINE STARTS",
+    "chk_line_ar": "إذا اشتغل المحرك",
+    "chk_act_en": "RUN BRIEFLY, SHUT DOWN",
+    "chk_act_ar": "شغّله قليلاً ثم أطفئه"
+   },
+   "fs_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "IDLE CUTOFF",
+    "chk_act_ar": "قطع الوقود"
+   },
+   "fs_throttle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "FULL OPEN",
+    "chk_act_ar": "مفتوح بالكامل"
+   },
+   "fs_pump": {
+    "chk_line_en": "FUEL PUMP",
+    "chk_line_ar": "مضخة الوقود الكهربائية",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأة"
+   },
+   "fs_shutoff": {
+    "chk_line_en": "FUEL SHUTOFF VALVE",
+    "chk_line_ar": "صمام قطع الوقود",
+    "chk_act_en": "OFF (PULLED OUT)",
+    "chk_act_ar": "مغلق (مسحوب)"
+   },
+   "fs_ignition": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "fs_master": {
+    "chk_line_en": "MASTER SWITCH (ALT/BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد والبطارية)",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "fs_evacuate": {
+    "chk_line_en": "FIRE",
+    "chk_line_ar": "الحريق",
+    "chk_act_en": "EXTINGUISH, LEAVE AIRPLANE",
+    "chk_act_ar": "أطفئه وغادر الطائرة"
+   },
+   "fr_throttle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "IDLE",
+    "chk_act_ar": "دوران بطيء"
+   },
+   "fr_brakes": {
+    "chk_line_en": "BRAKES",
+    "chk_line_ar": "الفرامل",
+    "chk_act_en": "APPLY",
+    "chk_act_ar": "اضغطها"
+   },
+   "fr_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "UP",
+    "chk_act_ar": "مرفوعة"
+   },
+   "fr_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "IDLE CUTOFF",
+    "chk_act_ar": "قطع الوقود"
+   },
+   "fr_ignition": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "fr_master": {
+    "chk_line_en": "MASTER SWITCH (ALT/BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد والبطارية)",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "fa_speed_up": {
+    "chk_line_en": "GLIDE SPEED, FLAPS UP",
+    "chk_line_ar": "سرعة الانزلاق بلا قلابات",
+    "chk_act_en": "{{v:spd.engine_fail_flaps_up}} KIAS",
+    "chk_act_ar": "حافظ على {{v:spd.engine_fail_flaps_up}}"
+   },
+   "fa_speed_dn": {
+    "chk_line_en": "GLIDE SPEED, FLAPS DOWN",
+    "chk_line_ar": "سرعة الانزلاق بالقلابات",
+    "chk_act_en": "{{v:spd.engine_fail_flaps_down}} KIAS",
+    "chk_act_ar": "حافظ على {{v:spd.engine_fail_flaps_down}}"
+   },
+   "fa_area": {
+    "chk_line_en": "LANDING AREA",
+    "chk_line_ar": "مكان الهبوط",
+    "chk_act_en": "AHEAD, SMALL TURNS ONLY",
+    "chk_act_ar": "إلى الأمام، بانعطافات صغيرة فقط"
+   },
+   "fa_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "IDLE CUTOFF",
+    "chk_act_ar": "قطع الوقود"
+   },
+   "fa_shutoff": {
+    "chk_line_en": "FUEL SHUTOFF VALVE",
+    "chk_line_ar": "صمام قطع الوقود",
+    "chk_act_en": "OFF (PULLED OUT)",
+    "chk_act_ar": "مغلق (مسحوب)"
+   },
+   "fa_ignition": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "fa_flaps": {
+    "chk_line_en": "FLAPS",
+    "chk_line_ar": "القلابات",
+    "chk_act_en": "AS REQUIRED",
+    "chk_act_ar": "حسب الحاجة"
+   },
+   "fa_master": {
+    "chk_line_en": "MASTER SWITCH (ALT/BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد والبطارية)",
+    "chk_act_en": "OFF BEFORE TOUCHDOWN",
+    "chk_act_ar": "أطفئه قبل ملامسة الأرض"
+   },
+   "ff_glide": {
+    "chk_line_en": "AIRSPEED (BEST GLIDE)",
+    "chk_line_ar": "السرعة (أفضل انزلاق)",
+    "chk_act_en": "{{v:spd.best_glide}} KIAS",
+    "chk_act_ar": "حافظ على {{v:spd.best_glide}}"
+   },
+   "ff_site": {
+    "chk_line_en": "LANDING SITE",
+    "chk_line_ar": "مكان الهبوط",
+    "chk_act_en": "CHOOSE",
+    "chk_act_ar": "اختره"
+   },
+   "ff_selector": {
+    "chk_line_en": "FUEL SELECTOR",
+    "chk_line_ar": "منتقي خزانات الوقود",
+    "chk_act_en": "BOTH",
+    "chk_act_ar": "الخزانان"
+   },
+   "ff_shutoff": {
+    "chk_line_en": "FUEL SHUTOFF VALVE",
+    "chk_line_ar": "صمام قطع الوقود",
+    "chk_act_en": "ON (PUSHED IN)",
+    "chk_act_ar": "مفتوح (مدفوع للداخل)"
+   },
+   "ff_pump": {
+    "chk_line_en": "FUEL PUMP",
+    "chk_line_ar": "مضخة الوقود الكهربائية",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّلة"
+   },
+   "ff_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "RICH",
+    "chk_act_ar": "غني"
+   },
+   "ff_ignition": {
+    "chk_line_en": "IGNITION SWITCH",
+    "chk_line_ar": "مفتاح الإشعال",
+    "chk_act_en": "BOTH (START IF PROP STOPPED)",
+    "chk_act_ar": "BOTH (و START إذا وقفت المروحة)"
+   },
+   "ff_pump_off": {
+    "chk_line_en": "FUEL PUMP AFTER RESTART",
+    "chk_line_ar": "مضخة الوقود بعد عودة المحرك",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأة"
+   },
+   "ef_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "IDLE CUTOFF",
+    "chk_act_ar": "قطع الوقود"
+   },
+   "ef_shutoff": {
+    "chk_line_en": "FUEL SHUTOFF VALVE",
+    "chk_line_ar": "صمام قطع الوقود",
+    "chk_act_en": "OFF (PULLED OUT)",
+    "chk_act_ar": "مغلق (مسحوب)"
+   },
+   "ef_pump": {
+    "chk_line_en": "FUEL PUMP",
+    "chk_line_ar": "مضخة الوقود الكهربائية",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأة"
+   },
+   "ef_master": {
+    "chk_line_en": "MASTER SWITCH (ALT/BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد والبطارية)",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "ef_cabin": {
+    "chk_line_en": "CABIN HEAT AND AIR",
+    "chk_line_ar": "تدفئة المقصورة وهواؤها",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مغلقان"
+   },
+   "ef_land": {
+    "chk_line_en": "FORCED LANDING",
+    "chk_line_ar": "الهبوط الاضطراري",
+    "chk_act_en": "EXECUTE",
+    "chk_act_ar": "نفّذه"
+   },
+   "lv_avn": {
+    "chk_line_en": "AVIONICS BUS 1 AND 2",
+    "chk_line_ar": "ناقلا الإلكترونيات 1 و2",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفآن"
+   },
+   "lv_cb": {
+    "chk_line_en": "ALT FIELD BREAKER",
+    "chk_line_ar": "قاطع ملف المولد ALT FIELD",
+    "chk_act_en": "CHECK IN",
+    "chk_act_ar": "تأكد أنه مدفوع"
+   },
+   "lv_alt_off": {
+    "chk_line_en": "MASTER SWITCH (ALT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد)",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "lv_alt_on": {
+    "chk_line_en": "MASTER SWITCH (ALT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد)",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّل"
+   },
+   "lv_volts": {
+    "chk_line_en": "M BUS VOLTS",
+    "chk_line_ar": "جهد الناقل الرئيسي",
+    "chk_act_en": "{{v:elec.min_after_reset}} V MIN",
+    "chk_act_ar": "{{v:elec.min_after_reset}} على الأقل"
+   },
+   "lv_avn_on": {
+    "chk_line_en": "AVIONICS BUS 1 AND 2",
+    "chk_line_ar": "ناقلا الإلكترونيات 1 و2",
+    "chk_act_en": "ON",
+    "chk_act_ar": "مشغّلان"
+   },
+   "lv_still": {
+    "chk_line_en": "IF LOW VOLTS STAYS",
+    "chk_line_ar": "إذا بقي التنبيه",
+    "chk_act_en": "REDUCE LOAD, LAND SOON",
+    "chk_act_ar": "قلّل الأحمال واهبط قريباً"
+   },
+   "cf_master": {
+    "chk_line_en": "MASTER SWITCH (ALT/BAT)",
+    "chk_line_ar": "المفتاح الرئيسي (المولد والبطارية)",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "cf_stby": {
+    "chk_line_en": "STBY BATT SWITCH",
+    "chk_line_ar": "مفتاح البطارية الاحتياطية",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفأ"
+   },
+   "cf_vents": {
+    "chk_line_en": "VENTS, CABIN HEAT AND AIR",
+    "chk_line_ar": "الفتحات وتدفئة المقصورة وهواؤها",
+    "chk_act_en": "CLOSED",
+    "chk_act_ar": "مغلقة"
+   },
+   "cf_extinguish": {
+    "chk_line_en": "FIRE EXTINGUISHER",
+    "chk_line_ar": "مطفأة الحريق",
+    "chk_act_en": "USE",
+    "chk_act_ar": "استعملها"
+   },
+   "cf_avn": {
+    "chk_line_en": "AVIONICS BUS 1 AND 2",
+    "chk_line_ar": "ناقلا الإلكترونيات 1 و2",
+    "chk_act_en": "OFF",
+    "chk_act_ar": "مطفآن"
+   },
+   "cf_ventilate": {
+    "chk_line_en": "CABIN AIR (FIRE OUT)",
+    "chk_line_ar": "هواء المقصورة (بعد انطفاء الحريق)",
+    "chk_act_en": "OPEN, CLEAR SMOKE",
+    "chk_act_ar": "افتحه لإخراج الدخان"
+   },
+   "cf_land": {
+    "chk_line_en": "LAND",
+    "chk_line_ar": "الهبوط",
+    "chk_act_en": "AS SOON AS POSSIBLE",
+    "chk_act_ar": "بأسرع ما يمكن"
+   },
+   "ed_throttle": {
+    "chk_line_en": "THROTTLE",
+    "chk_line_ar": "ذراع القدرة",
+    "chk_act_en": "IDLE",
+    "chk_act_ar": "دوران بطيء"
+   },
+   "ed_mixture": {
+    "chk_line_en": "MIXTURE",
+    "chk_line_ar": "ذراع الخليط",
+    "chk_act_en": "ENRICH AS REQUIRED",
+    "chk_act_ar": "زِد الغنى حسب الحاجة"
+   },
+   "ed_turn": {
+    "chk_line_en": "DESCENDING TURN",
+    "chk_line_ar": "منعطف نازل",
+    "chk_act_en": "BANKED, CLEAR OF TRAFFIC",
+    "chk_act_ar": "بميلان، بعيداً عن الطائرات الأخرى"
+   },
+   "ed_speed": {
+    "chk_line_en": "AIRSPEED",
+    "chk_line_ar": "السرعة",
+    "chk_act_en": "{{v:spd.vne}} KIAS NEVER EXCEED",
+    "chk_act_ar": "لا تتجاوز {{v:spd.vne}}"
+   },
+   "ed_rough": {
+    "chk_line_en": "AIRSPEED IN ROUGH AIR",
+    "chk_line_ar": "السرعة في الهواء المضطرب",
+    "chk_act_en": "{{v:spd.vno}} KIAS MAX",
+    "chk_act_ar": "{{v:spd.vno}} كحد أقصى"
+   },
+   "ed_recover": {
+    "chk_line_en": "RECOVERY",
+    "chk_line_ar": "الخروج من النزول",
+    "chk_act_en": "START ABOVE SAFE ALTITUDE",
+    "chk_act_ar": "ابدأه فوق الارتفاع الآمن"
+   },
+   "df_backup": {
+    "chk_line_en": "DISPLAY BACKUP BUTTON",
+    "chk_line_ar": "زر DISPLAY BACKUP",
+    "chk_act_en": "PUSH",
+    "chk_act_ar": "اضغطه"
+   },
+   "df_standby": {
+    "chk_line_en": "STANDBY INSTRUMENTS",
+    "chk_line_ar": "الأجهزة الاحتياطية",
+    "chk_act_en": "CROSS-CHECK",
+    "chk_act_ar": "قارن بها"
+   },
+   "df_gi275": {
+    "chk_line_en": "STANDBY DISPLAY",
+    "chk_line_ar": "الشاشة الاحتياطية",
+    "chk_act_en": "CROSS-CHECK",
+    "chk_act_ar": "قارن بها"
+   },
+   "df_land": {
+    "chk_line_en": "LAND",
+    "chk_line_ar": "الهبوط",
+    "chk_act_en": "AS SOON AS PRACTICAL",
+    "chk_act_ar": "في أقرب وقت مناسب"
+   },
+   "vc_gauge": {
+    "chk_line_en": "VACUUM",
+    "chk_line_ar": "الفاكيوم",
+    "chk_act_en": "CHECK",
+    "chk_act_ar": "افحصه"
+   },
+   "vc_attitude": {
+    "chk_line_en": "STANDBY ATTITUDE",
+    "chk_line_ar": "مؤشر الوضع الاحتياطي",
+    "chk_act_en": "DO NOT TRUST, USE PFD",
+    "chk_act_ar": "لا تعتمد عليه، استعمل الشاشة الرئيسية"
+   }
+  }
  }
 }
