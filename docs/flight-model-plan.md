@@ -203,7 +203,7 @@ dynamic ones; steady points use `sim/trim.js` (fast). Budget: the whole calibrat
 | 9 | ROC 100 fpm at `perf.ceiling` (service-ceiling definition, PHAK) | trim | ±1000 ft |
 | 10 | best glide 68 KIAS (`spd.best_glide`), ratio 1.5 NM/1000 ft (`glide.nm_per_1000ft`, not V) | engine off, sweep | ±3 kt; ±10 % |
 | 11 | every `perf.cruise_table` row: KTAS at its RPM, recommended lean | trim level, throttle for RPM | ±3 kt |
-| 12 | max level speed SL `spd.max_sl` 126 kt | full throttle | ±5 kt |
+| 12 | max level speed SL `spd.max_sl` 126 kt | full throttle, or `engine.rpm_max` (2700) when full throttle would pass it (corrected in F10, ق104: full throttle at that speed turns past 2700) | ±5 kt |
 | 13 | short-field takeoff, 5 temperatures (`perf.short_to_sl`): roll, 50 ft distance | flaps 10, brakes, full power, liftoff 51 KIAS, 56 at 50 ft | ±10 % / ±15 % |
 | 14 | short-field landing (`perf.short_ldg_sl`) | 61 KIAS at 50 ft, flaps 30, idle, max brakes | ±10 % / ±15 % |
 | 15 | dynamic modes | pitch pulse: q back < 10 % in 2 s; phugoid period vs π√2·V/g ±30 %, damped or neutral (the envelope, every half-cycle); dutch roll ratio/cycle < 0.7; roll mode τ < 1 s; spiral: time to double (or half) from a small bank, hands off, measured (review R5; no published number: F10 writes its bound and the reason in a decision) | as stated |

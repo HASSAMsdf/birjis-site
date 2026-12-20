@@ -24,7 +24,7 @@ import { createFdm } from "../../sim/fdm.js";
 import { createAirframe, massProps } from "../../sim/airframe.js";
 import { trim } from "../../sim/trim.js";
 import { createEngine } from "../../sim/engine.js";
-import { FT, DEG, KT } from "../../sim/atmosphere.js";
+import { FT, DEG, KT, NM } from "../../sim/atmosphere.js";
 import { createPilot } from "../../tests/sim/lib/pilot.mjs";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -61,8 +61,7 @@ export const FLAT = { at: () => ({ h_m: 0, n_w: [0, 1, 0], surf: "paved", area: 
 
 export function readJson() { return JSON.parse(fs.readFileSync(VALUES, "utf8")); }
 
-/** ISA temperature (°C) at a pressure altitude in feet. */
-export const isaC = (alt_ft) => 15 - 0.0065 * alt_ft * FT;
+const FT_PER_NM = NM / FT;   // the units of sim/atmosphere.js (ق98): written once there, never again here (review R7)
 
 /** The model built from the JSON with some values replaced: params, airframe, engine, the loadings and a free-air fdm. */
 export function lab(json, over = {}) {
@@ -161,7 +160,7 @@ export function glide(L) {
     return r.ok ? -1 / Math.tan(r.gamma_deg * DEG) : NaN;
   };
   const b = sweep(ratio, 55, 90);
-  return { kias: b.x, ratio: b.y, nm_per_1000ft: (b.y * 1000) / 6076.12 };
+  return { kias: b.x, ratio: b.y, nm_per_1000ft: (b.y * 1000) / FT_PER_NM };
 }
 /** Every cruise row: the KTAS error at its RPM (level, ISA, 2550 lb forward CG). */
 export function cruiseErrors(L) {
@@ -316,7 +315,7 @@ export const targets = (P) => {
   return {
     stall: STALL_FLAPS.map(([fl]) => row(fl)[1][1]),                         // KCAS, 0° bank
     stallBank: STALL_FLAPS.map(([fl]) => [2, 3, 4].map((k) => row(fl)[k][1])), // 30°, 45°, 60°
-    vbg: P.v("spd.best_glide"), ratio: (P.v("glide.nm_per_1000ft") * 6076.12) / 1000,
+    vbg: P.v("spd.best_glide"), ratio: (P.v("glide.nm_per_1000ft") * FT_PER_NM) / 1000,
     roc: P.v("perf.roc_sl"), vyKias: P.v("spd.vy_sl"),
     to: P.v("perf.short_to_sl"), ldg: P.v("perf.short_ldg_sl"),
     horn: P.v("stall.warning_margin"),

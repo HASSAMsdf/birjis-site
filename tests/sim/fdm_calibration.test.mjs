@@ -11,10 +11,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { trim } from "../../sim/trim.js";
 import { createFdm } from "../../sim/fdm.js";
-import { FT, KT, DEG, G0 } from "../../sim/atmosphere.js";
+import { FT, KT, DEG, G0, isaTempC } from "../../sim/atmosphere.js";
 import { createPilot } from "./lib/pilot.mjs";
 import {
-  ROOT, H, DEEP, lab, readJson, isaC, stallKcas, hornMargin, climb, vyVx, glide, cruiseErrors, vmax, takeoff, landing,
+  ROOT, H, DEEP, lab, readJson, stallKcas, hornMargin, climb, vyVx, glide, cruiseErrors, vmax, takeoff, landing,
   diffBrakeDeg, trimExtremes, landingErrors, solveN, stage4, FREE,
 } from "../../tools/flight/fdm_calibrate.mjs";
 
@@ -102,7 +102,7 @@ test("rows 5, 6: the Vy climb at sea level (730 fpm ±3 %), Vy and Vx at sea lev
 test("rows 7–9: every perf.max_roc_table cell, the time and fuel to 4000/8000 ft, the service ceiling", (t) => {
   const errs = [];
   for (const [alt, kias, ...rocs] of P.v("perf.max_roc_table")) {
-    [-20, 0, 20, 40].forEach((T, i) => { if (rocs[i] != null) errs.push(100 * rel(climb(L, kias, alt, T - isaC(alt)).vs_fpm, rocs[i])); });
+    [-20, 0, 20, 40].forEach((T, i) => { if (rocs[i] != null) errs.push(100 * rel(climb(L, kias, alt, T - isaTempC(alt)).vs_fpm, rocs[i])); });
   }
   const meanAbs = errs.reduce((s, e) => s + Math.abs(e), 0) / errs.length, maxAbs = Math.max(...errs.map(Math.abs));
   near(meanAbs, MISS.roc_table_mean_abs_pct, MISS_TOL.pct, "row 7 MISS: the mean error (plan ≤ 7 %)");
@@ -351,6 +351,14 @@ test("row 22: 10 minutes of turbulent flight twice give the same JSON; a restore
   // end is the same bits
   assert.equal(c, a);
   t.diagnostic(`${a.length} bytes of state after 600 s, identical twice and after a restore at 300 s`);
+});
+
+// ---------------------------------------------------------------- review R7: the constants of sim/atmosphere.js (ق98)
+test("the calibrator and this file write no unit or ISA constant of sim/atmosphere.js again (review R7, ق98)", () => {
+  for (const f of ["tools/flight/fdm_calibrate.mjs", "tests/sim/fdm_calibration.test.mjs"]) {
+    const src = fs.readFileSync(ROOT + f, "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l) && !/doesNotMatch/.test(l)).join("\n");
+    assert.doesNotMatch(src, /6076|0\.0065|0\.514444|\b1\.225\b|\b1852\b|\b0\.3048\b/, `${f}: a constant of sim/atmosphere.js written again`);
+  }
 });
 
 // ---------------------------------------------------------------- the rows asserted elsewhere
