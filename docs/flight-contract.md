@@ -1103,9 +1103,8 @@ Derivatives: `pos_w' = nedToWorld(R_bn·v_b)`, `q' = qDeriv(q, w_b)`, `v_b' = (F
   `cl_dev_m`. Every kind fires on entering its condition and re-arms on leaving it.
 
 ### Later steps (fixed here so F7 can call them)
-- `sim/trim.js` (F8): `trim(P, af, target)` with `target = { kias | ktas, alt_ft, flaps_deg, vs_fpm = 0, bank_deg = 0, wx,
-  load, fuel }` → `{ ok, state, ctl: { elevator, aileron, rudder }, thrust_n, alpha_deg, pitch_deg, residual }` (`state` is an
-  fdm state); the caller finds the throttle for `thrust_n` through `sim/engine.js`.
+- `sim/trim.js` (F8): built as `trim(P, fdm, target, opts)`, on the fdm itself rather than on the airframe; see «Phase 4,
+  F8» at the end (the plan here was `trim(P, af, target)` → `thrust_n`).
 - `sim/systems.js` (F9): `out.eng.torque_nm`, the autotrim input `env.ap_trim`, ELT AUTO from `env.impact_g` (exists),
   the engine stopped by `crash { cause: "prop_strike" }`.
 - `sim/autopilot.js` (F12): `createAutopilot(P)`, `ap.step(h, sys.out.ap, sens, ctl)` → `{ elevator, aileron, ap_elev,
@@ -1310,3 +1309,50 @@ fdm.af, fdm.wind, fdm.gear, fdm.ground; getters fdm.t, fdm.crashed ({ cause, t, 
   `gear.chock_h_m` (see «sim/gear.js»).
 - **Cost** (Node 22 in this container, `tests/sim/fdm.test.mjs` prints it): about 44 µs per step parked on the ramp and 18 µs
   in the air; 120 steps per simulated second.
+
+## Phase 4, F8: `sim/trim.js` and the test pilot (decisions ق93–ق95)
+### `sim/trim.js` (ق93)
+```js
+trim(P, fdm, target, opts) → result     // the fdm is left in the trimmed state when ok, exactly as it was when not
+// target = { kcas | kias | ktas, alt_ft (pressure altitude with the fdm's wx; required), vs_fpm | gamma_deg (default level),
+//   bank_deg = 0 (a coordinated turn, right = right), hdg_deg = 0, x_m = 0, z_m = 0, flaps_deg = 0, load, fuel,
+//   power: { thrust_n, torque_nm, rpm } held | { rpm } the propeller there | { throttle, mixture, mags } the engine's steady RPM
+//          at each trial speed (sim/engine.js steadyRpm; mixture 0 = cut off: the windmilling propeller),
+//   free = "power" (default: the RPM is solved) | "gamma" (default when power is given without a path: the flight path is
+//          the answer) | "speed" (power given: the airspeed is the answer, level unless a path is given),
+//   handsOff = true (elevator 0, ctl.trim solved) | false (the elevator solved, ctl.trim = target.trim, default 0) }
+// opts = { engine (a createEngine(P) to reuse), maxIter = 40 }
+// result = { ok, why, iterations, residual, state: { pos_w, q, v_b, w_b }, ctl, eng: { thrust_n, torque_nm, rpm }, kcas,
+//   kias, ktas, alt_ft, msl_ft, vs_fpm, gamma_deg, alpha_deg, beta_deg, pitch_deg, roll_deg, turn_dps, nz, CL, CD,
+//   stalled: { l, r }, horn }
+```
+- **Method**: Newton on the fdm's own `deriv`, so a trimmed state is steady in `sim/fdm.js` whatever the aerodynamics. The
+  unknowns are α, β, θ, the turn rate ψ̇, the elevator (or the trim wheel), the aileron, the rudder, and the RPM (free
+  "power") or the TAS (free "speed"). The residuals are the six body accelerations, the lateral specific force (the ball)
+  and, unless free "gamma", the climb rate. A free "gamma" drops both the climb-rate residual and its unknown: θ settles
+  where the forces balance. The Jacobian is by central differences; the step is solved by Gaussian elimination with
+  partial pivoting, held inside a box and halved until the max-norm residual falls. A control past ±1 is clamped (aero
+  clamps it anyway). Converged = every residual below 1e-7; 3 to 5 iterations, about 1.7 ms per trim (Node 22 here).
+- **Turn**: constant body rates `w_b = ψ̇·[−sin θ, sin φ cos θ, cos φ cos θ]` with the ball centred; φ is the Euler bank.
+- **Wind**: the fdm's mean wind at that height (`wind.mean`), no gusts and no turbulence; `v_b` is over the ground.
+- **The ground**: `ok: false` ("below the terrain's clearance") when the CG is within the farthest contact's reach of
+  `ground.height(x_m, z_m)`. The IM's sea-level points are below every place in the world (lowest terrain 540 ft): give the
+  fdm a ground far down, e.g. `{ at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 }`.
+- **What it leaves**: on success `fdm.setState({ ...state, ctl, eng })`, and the target's load and fuel stay in the fdm. The
+  caller steps on with the same `ctl` and `eng` (the fdm holds both as state anyway). On failure `fdm.restore()` of the state
+  before the call, load included. Misuse throws: no `alt_ft`, `free: "power"` with a power, another `free` without one, no
+  speed when one is needed.
+- **Failures it reports** (`why`): not converged, a singular Jacobian (a control at its stop or a stall), no descent, a
+  control past its travel, a negative RPM. A stalled or horn state can converge (the stall search uses it): read `stalled`
+  and `horn`.
+- Tests: `tests/sim/trim.test.mjs`.
+  - 18 cases converge: 65/90/120 KIAS flaps up, 70 flaps 10, 65 and 80 flaps 30, each at 2550 lb at the forward limit,
+    the default load and 2400 lb near the aft limit. `deriv` is zero there, and the trim wheel moves with speed and CG the
+    stable way.
+  - Climb, glide, a held RPM, and turns at ±30° and 45° (turn rate g·tan φ/V within 2 %, the specific force exactly
+    √(1 + (Vψ̇/g)²) g). Elevator mode. Same bits twice.
+  - Failures restore the fdm.
+  - 60 s hands off stays within 10 ft and 0.5 kt (level, flaps 30, a 20° turn, a full-throttle climb).
+  - A 1 s pitch pulse: the pitch rate is down to a tenth in 2 s; the phugoid stays within 100 ft and 8 kt and is smaller
+    after 90 s.
+
