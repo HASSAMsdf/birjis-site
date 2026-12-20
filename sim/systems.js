@@ -64,6 +64,9 @@
 // - ELT (IM 7-71, decision ق68): ON transmits at once; AUTO transmits after an impact, when env.impact_g (the longitudinal
 //   deceleration in g, from the flight model) reaches elt.auto_g (a game value), and keeps transmitting; RESET stops it and
 //   re-arms AUTO. out.elt = { transmitting, triggered }; the switch lamp and the avionics' 121.5 follow transmitting.
+// - The flight model's side (step F9, decision ق96): out.eng.thrust_n / torque_nm = the propeller (sim/engine.js) at this step's
+//   RPM and the env's TAS and density, for the fdm. Autotrim: env.ap_trim (-1..1, + nose up, the autopilot's trim servo) moves
+//   ctl.trim at sys.met_trim_rate per unit while the AP is engaged and its trim motor works (autotrimHeld); out.autotrim.
 
 import { createRng } from "./rng.js";
 import { air, FT, KT, RHO0 } from "./atmosphere.js";   // unit conversions and ISA constants once (ق98)
@@ -622,6 +625,17 @@ export function createSystems(P, opts = {}) {
       if (!av && S.ap.on) { S.ap.on = false; emit("ap_disc", { reason: "met" }); }
     }
 
+    // --- autotrim (ق96): the autopilot's trim servo, env.ap_trim (-1..1, + = nose up; sim/autopilot.js through the loop), moves
+    // the trim wheel at sys.met_trim_rate per unit of command (the trim motor's one speed, apsv.autotrim_thresh's row) while the
+    // autopilot is engaged and its trim motor works; autotrimHeld says what stops it ---
+    const apTrim = clamp(Number(env.ap_trim) || 0, -1, 1);
+    const atHeld = apTrim ? autotrimHeld(metCmd, pw) : null;
+    const atRate = apTrim && !atHeld ? apTrim * metRate : 0;
+    if (atRate) {
+      const tp = ctl("ctl.trim").positions;
+      S.sw["ctl.trim"] = clamp((Number(S.sw["ctl.trim"]) || 0) + atRate * dt, tp.min, tp.max);
+    }
+
     // --- flash timers ---
     for (const id of Object.keys(S.flash)) {
       S.flash[id] -= dt;
@@ -650,6 +664,7 @@ export function createSystems(P, opts = {}) {
     S.d = {
       mainV, essV, avn1V, avn2V, avn1A: avnA.avn1, avn2A: avnA.avn2, battA: r.battA, stbyA, altA: r.altA, loadA: base + (feed ? 0 : essLoad),
       altOnline: altOn, stbyFeeding: feed, testLamp, pw, vac, annun, supply, txHeld, feed: feedMap,
+      autotrim: { cmd: apTrim, rate: atRate, held: atHeld },
     };
   }
 
@@ -714,6 +729,23 @@ export function createSystems(P, opts = {}) {
     const M = S.gi275Menu, inhg = S.nav.gi / 100;
     return { unit: S.gi275Unit, hpa: Math.round(inhg * HPA_PER_INHG), menu: M.open ? { items: GI275_MENU.slice(), item: M.item } : null, batt_pct: Math.round(S.gi275Soc * 100) };
   }
+  // What stops the autotrim (ق96), or null when it runs: the manual electric trim running (it disconnects the AP, IM S3-11), no
+  // AUTO PILOT power, AP DISC / TRIM INT held (CRG p113: power is removed from the trim motor), the pitch trim failed (PTRM,
+  // CRG p117), the AFCS failed (AP and MET unavailable, CRG p117), the AP not engaged (the automatic trim is the autopilot's,
+  // CRG p113 «Overpowering»), CWS held (the servos let go; the CRG does not say it of the trim: our choice, ق96). With the
+  // avionics these are the AFCS's own (out.ap.trim_interrupt, on, cws, met.available: the trim motor's availability)
+  function autotrimHeld(metCmd, pw) {
+    const A = av ? av.out.ap || {} : null;
+    if (metCmd) return "met";
+    if (!pw.ap) return "power";
+    if (A ? A.trim_interrupt : S.held["ap.disc"]) return "interrupt";
+    if (S.fail.afcs_trim) return "trim_fail";
+    if (S.fail.afcs_system) return "system";
+    if (!(A ? A.on : S.ap.on)) return "ap_off";
+    if (A ? A.cws : S.held["ap.cws"]) return "cws";
+    if (A && !(A.met && A.met.available)) return "unavailable";
+    return null;
+  }
   // the ELT transmits: switched ON, or started by its impact switch on AUTO (not while RESET is held)
   const eltTx = () => S.sw["elt.mode"] === "ON" || (!!S.eltAuto && S.sw["elt.mode"] !== "RESET");
   // the flight controls' commands (header: decision ق67)
@@ -764,6 +796,9 @@ export function createSystems(P, opts = {}) {
     out.cabin = { temp_c: Number.isFinite(S.cabinC) ? S.cabinC : oatOf(S.env), target_c: cabinTarget(), heating: !!S.eng.running && (Number(S.sw["air.cabin_heat"]) || 0) > 0 };
     out.flapsMoving = S.flapsMoving;
     out.trim = Number(S.sw["ctl.trim"]) || 0;
+    // the autotrim of this step (ق96): the command it was given (env.ap_trim), the rate it moved the trim wheel at (1/s, + nose up)
+    // and what held it (null: it ran, or there was no command)
+    out.autotrim = d.autotrim ? { ...d.autotrim } : { cmd: 0, rate: 0, held: null };
     out.alt_static = S.sw["air.alt_static"] === "ON";
     out.ctl = ctlOut();
     out.elt = { transmitting: eltTx(), triggered: !!S.eltAuto };

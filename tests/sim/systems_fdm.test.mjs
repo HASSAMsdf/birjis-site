@@ -99,3 +99,112 @@ test("ق96: the systems drive the fdm: a trimmed flight at the air start stays s
   const b = fly(false);
   assert.ok(b.dh < -300, `without the propeller's thrust the aircraft sinks below the trimmed path: ${b.dh.toFixed(0)} ft in 20 s (KCAS ${b.dk.toFixed(1)}, VS ${b.dv.toFixed(0)} fpm)`);
 });
+
+// the air start's own air (3000 ft, 100 KTAS, ISA), flying level east
+const [AIR_FT, AIR_KT] = P.v("sys.air_start");
+const AIR = { tas_ms: AIR_KT * KT, rho: air(AIR_FT * FT).rho, oat_c: air(AIR_FT * FT).oat_c, onGround: false, alt_ft: AIR_FT, palt_ft: AIR_FT,
+  ias_kt: 95, tas_kt: AIR_KT, gs_kt: AIR_KT, vs_fpm: 0, hdg_deg: 90, trk_deg: 90, pitch_deg: 2, roll_deg: 0, x_m: 15000, z_m: 0 };
+const tap = (s, id) => { s.press(id); s.release(id); };
+
+test("ق96: the autotrim moves the trim wheel at sys.met_trim_rate × env.ap_trim while the AP is engaged; AP DISC, a trim or AFCS failure, CWS, MET, no power and the AP off stop it", () => {
+  const rate = P.v("sys.met_trim_rate");
+  const s = make({ start: "air", avionics: AV, world: W });
+  run(s, 0.5, AIR);
+  const tr = () => s.out.trim;
+  const at = (cmd, sec) => { const t0 = tr(); run(s, sec, { ...AIR, ap_trim: cmd }); return tr() - t0; };
+  // the AP off: nothing moves
+  assert.equal(s.out.ap.on, false);
+  assert.equal(at(1, 1), 0, "AP off");
+  assert.deepEqual(s.out.autotrim, { cmd: 1, rate: 0, held: "ap_off" });
+  // engaged: the command times the motor's rate, both ways, and nothing without a command
+  tap(s, "afcs_ap");
+  assert.equal(s.out.ap.on, true);
+  near(at(1, 2), 2 * rate, 1e-9, "nose up at the full command");
+  assert.deepEqual(s.out.autotrim, { cmd: 1, rate, held: null });
+  near(at(-0.5, 1), -0.5 * rate, 1e-9, "nose down at half the command");
+  near(at(3, 0.5), 0.5 * rate, 1e-9, "a command past 1 is 1");
+  assert.equal(at(0, 1), 0, "no command");
+  assert.deepEqual(s.out.autotrim, { cmd: 0, rate: 0, held: null });
+  // AP DISC / TRIM INT held: the AP disconnects and the trim motor has no power (CRG p113); released, the AP stays off
+  s.press("ap_disc");
+  assert.equal(at(1, 1), 0, "AP DISC held");
+  assert.equal(s.out.autotrim.held, "interrupt");
+  s.release("ap_disc");
+  assert.equal(at(1, 0.5), 0, "AP DISC released: the AP stays off");
+  assert.equal(s.out.autotrim.held, "ap_off");
+  // a failed trim motor (PTRM): the AP stays engaged and its trim does not run; back when the failure goes
+  tap(s, "afcs_ap");
+  s.fail("afcs_trim", true);
+  assert.equal(at(1, 1), 0, "trim failed");
+  assert.equal(s.out.ap.on, true, "a trim failure does not disconnect the AP");
+  assert.ok(s.out.ap.alerts.some((a) => a.id === "PTRM"), "PTRM");
+  assert.equal(s.out.autotrim.held, "trim_fail");
+  s.fail("afcs_trim", false);
+  near(at(1, 1), rate, 1e-9, "the trim back");
+  // CWS held: the servos let go, the trim too; released, it runs again
+  s.press("cws");
+  assert.equal(s.out.ap.cws, true);
+  assert.equal(at(1, 1), 0, "CWS held");
+  assert.equal(s.out.autotrim.held, "cws");
+  s.release("cws");
+  near(at(-1, 1), -rate, 1e-9, "CWS released");
+  // MET (both halves NOSE DN) against a nose-up command: MET moves the trim its own way and disconnects the AP
+  s.drainEvents();
+  s.set("met_trim_a", "NOSE DN"); s.set("met_trim_b", "NOSE DN");
+  // the AFCS gives MET's command at its step (once per systems step), so for the first 1/120 s the AP's trim still runs: 2 steps
+  near(at(1, 1), -rate, 2 * rate * H + 1e-9, "MET wins, at its own rate");
+  assert.equal(s.out.autotrim.held, "met");
+  assert.equal(s.out.ap.on, false, "MET disconnects the AP");
+  s.release("met_trim_a"); s.release("met_trim_b");
+  assert.equal(at(1, 0.5), 0, "MET let go: the AP is off");
+  // the AFCS failed: the AP disconnects, no trim
+  tap(s, "afcs_ap");
+  assert.equal(s.out.ap.on, true);
+  s.fail("afcs_system", true);
+  assert.equal(at(1, 1), 0, "AFCS failed");
+  assert.equal(s.out.ap.on, false);
+  s.fail("afcs_system", false);
+  // no AUTO PILOT power: nothing
+  tap(s, "afcs_ap");
+  assert.equal(s.out.ap.on, true);
+  s.set("cb.avn2_autopilot", "OUT");
+  assert.equal(at(1, 1), 0, "AUTO PILOT breaker out");
+  assert.equal(s.out.autotrim.held, "power");
+  s.set("cb.avn2_autopilot", "IN");
+});
+
+test("ق96: the autotrim stops at the wheel's end, the hand wheel still works with it, and the state round-trips", () => {
+  const rate = P.v("sys.met_trim_rate");
+  const s = make({ start: "air", avionics: AV, world: W });
+  run(s, 0.5, AIR);
+  tap(s, "afcs_ap");
+  s.set("ctl.trim", 0.9);
+  run(s, 3, { ...AIR, ap_trim: 1 });
+  assert.equal(s.out.trim, 1, "at the stop (CRG p113: prolonged, the trim hits the stop)");
+  assert.equal(s.out.ap.on, true);
+  // the pilot's wheel moves it; the autotrim goes on from there
+  s.set("ctl.trim", 0.2);
+  assert.equal(s.out.trim, 0.2);
+  run(s, 1, { ...AIR, ap_trim: -1 });
+  near(s.out.trim, 0.2 - rate, 1e-9, "on from the hand's setting");
+  // serialize in the middle of it: the same bits after 1 s more
+  const t = make({ start: "air", avionics: AV, world: W });
+  t.restore(s.serialize());
+  run(s, 1, { ...AIR, ap_trim: 0.7 });
+  run(t, 1, { ...AIR, ap_trim: 0.7 });
+  assert.equal(t.out.trim, s.out.trim);
+  assert.deepEqual(t.out.autotrim, s.out.autotrim);
+  // without the avionics (the simple autopilot logic of decision 9): the same rule
+  const u = make({ start: "air" });
+  run(u, 0.5, AIR);
+  tap(u, "afcs_ap");
+  assert.equal(u.out.ap.on, true);
+  const u0 = u.out.trim;
+  run(u, 1, { ...AIR, ap_trim: 1 });
+  near(u.out.trim - u0, rate, 1e-9, "simple AP: runs");
+  u.press("ap_disc");
+  const u1 = u.out.trim;
+  run(u, 1, { ...AIR, ap_trim: 1 });
+  assert.equal(u.out.trim, u1, "simple AP: AP DISC held");
+  assert.equal(u.out.autotrim.held, "interrupt");
+});
