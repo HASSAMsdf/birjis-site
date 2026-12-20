@@ -623,6 +623,28 @@ test("the pitch gains have margin: the rows ×0.5 and ×2 still hold ALT after a
   }
 });
 
+// R4: the calm range the contract and TODO-VERIFY give for re-tuning after F10. It is the region these six vertices span:
+// Kp and Ki from 0.7× to 1.4× the rows, Kd from Kp up to 0.28, flown at 65, 100 and 118 KIAS (Kd/Kp 0.5 is outside it:
+// |VS| 97–132 fpm at 65 KIAS with Kp 0.28, Kd 0.14). As first written the range was Kp 0.06–0.10, Ki 0.02–0.04,
+// Kd 0.04–0.10 (with the first law, L = 1), never flown at its corners: three of the eight were still swinging 15–25 s
+// after the pull, [0.06, 0.04, 0.04] at 45 fpm (65 KIAS), [0.06, 0.04, 0.10] at 40 and [0.06, 0.02, 0.10] at 30 (118 KIAS).
+const CALM = { kp: [0.14, 0.28], ki: [0.028, 0.056], kdTop: 0.28 }, MID = { kias: 100 };
+test("the calm range in the docs: the rows lie in it, and its six vertices (Kd ≥ Kp) hold ALT after a pull at 65, 100 and 118 KIAS without porpoising or chattering (R4)", (t) => {
+  const [kp0, ki0, kd0] = P.v("apsv.pitch_gains");
+  assert.ok(kp0 >= CALM.kp[0] && kp0 <= CALM.kp[1] && ki0 >= CALM.ki[0] && ki0 <= CALM.ki[1] && kd0 >= kp0 && kd0 <= CALM.kdTop,
+    `the rows [${kp0}, ${ki0}, ${kd0}] inside the calm range`);
+  const pairs = [[CALM.kp[0], CALM.kp[0]], [CALM.kp[0], CALM.kdTop], [CALM.kp[1], CALM.kdTop]];
+  for (const ki of CALM.ki) for (const [kp, kd] of pairs) {
+    const p = params({ "apsv.pitch_gains": [kp, ki, kd] });
+    for (const c of [SLOW, MID, FAST]) {
+      const { vsLate, chat } = altPull({ ...c, p });
+      t.diagnostic(`[${kp}, ${ki}, ${kd}] at ${c.kias} KIAS: |VS| ${vsLate.toFixed(0)} fpm 15–25 s after the pull, effort travel ${chat.toFixed(3)}/s`);
+      assert.ok(vsLate <= 25, `[${kp}, ${ki}, ${kd}] at ${c.kias} KIAS: |VS| ${vsLate.toFixed(0)} fpm`);
+      assert.ok(chat < 0.05, `[${kp}, ${ki}, ${kd}] at ${c.kias} KIAS: no chatter (${chat.toFixed(3)}/s)`);
+    }
+  }
+});
+
 // R3: the other way, the attitude rate alone (no lead at all), made the servo chase every pitch-rate gust at its rate
 // limit: ALT within 11–17 ft and |VS| up to 410 fpm in light turbulence at 100 KIAS (the first-built law: 3.1 ft, 60 fpm).
 test("light turbulence: ALT holds ±8 ft and the pitch servo stays below its rate limit at 100 KIAS (R3)", (t) => {

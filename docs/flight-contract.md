@@ -1487,8 +1487,14 @@ ap.restore(o)   // throws on another v      ap.reset()
 - **The pitch gains are the outer loops' gains too.** In those modes the servo's pitch error is the flight-path (or speed)
   error, so the pitch rows are also the ALT/VS/FLC loops' gains. The tuned rows: pitch [0.2, 0.04, 0.2] with L 0.75 (the
   first build had [0.1, 0.04, 0.06] with L 1; its first idea, [0.3, 0.08, 0.15], porpoised at ±300 fpm), roll
-  [0.1, 0.005, 0.08] (higher roll gains raise the HDG overshoot at 65 KIAS; ×0.5 to ×3 stayed stable). Too low pitch gains
-  make FLC slow, not unstable: the rows ×0.7 settle FLC to 3.4 kt at 30 s (the test's limit is 3), ×0.5 to 3.9 kt.
+  [0.1, 0.005, 0.08] (higher roll gains raise the HDG overshoot at 65 KIAS; ×0.5 to ×3 stayed stable).
+- **The calm range for re-tuning (review R4).** Pitch Kp 0.14–0.28 and Ki 0.028–0.056 (0.7× to 1.4× the rows), Kd from
+  Kp up to 0.28: its six vertices hold ALT after the 1-s pull at 65 (flaps 30, aft CG), 100 and 118 KIAS with |VS| 1–13 fpm
+  15–25 s after and no chatter, and the test checks the rows lie inside it. Kd below Kp is outside it: Kd/Kp 0.5 at the
+  top (Kp 0.28, Kd 0.14) porpoises at 97 / 132 fpm (Ki 0.028 / 0.056) at 65 KIAS. Calm is not every target: FLC's ±3 kt
+  at 30 s rests mostly on Ki (Ki 0.028: 3.27–3.42 kt at the three vertices, a miss; Ki 0.056: 2.20–2.72 kt), and the rows
+  ×0.5 (outside the range, calm too) settle FLC to 3.9 kt. The range first written (Kp 0.06–0.10, Ki 0.02–0.04, Kd
+  0.04–0.10, with L = 1) was never flown at its corners: three of the eight still swung at 30–45 fpm.
 
 ### The mini loop `tests/sim/lib/miniloop.mjs` (a test helper; F13's `sim/loop.js` replaces it)
 ```js
@@ -1508,7 +1514,7 @@ loop.servo / loop.env / loop.ad    loop.standIn = { torque, trim }   // steps th
   probe's answer must agree with the presence of F9's `out.autotrim` (review R1: without the AP the probe read "no" after
   the merge and the trim-failed test failed on its own stand-in check).
 
-### Tests, as built (`tests/sim/autopilot.test.mjs`, 23 tests, about 23 s; the numbers are printed with `t.diagnostic`)
+### Tests, as built (`tests/sim/autopilot.test.mjs`, 24 tests, about 31 s; the numbers are printed with `t.diagnostic`)
 Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc`, the encoders, the PFD CDI softkey,
 `nav.crs`), the systems in the air start, the fdm trimmed level at 4000 ft, 1/120 s.
 
@@ -1524,6 +1530,7 @@ Modes engaged through the real keys and switches (`ap.key_*`, `ap.cws`, `ap.disc
 | ALT hold from 80 KIAS trimmed, full power, accelerating to 126 KIAS: 4 autotrim runs (R2) | ±20 ft, \|VS\| ≤ 100 fpm from 8 s | 7.7 ft, 35 fpm (171 fpm before R2) |
 | NAV on the XDR VOR (NAV2), the course 20° off the bearing (needle at full scale): VOR armed in HDG, captured (30.4 s after the key); overshoot past the centre, then 30–60 s after the capture | captured; ≤ 0.5 dot | 0.00 dot, 0.21 dot |
 | a 1-s yoke pull in ALT (65 KIAS flaps 30 aft / 118 KIAS): deviation, then \|VS\| 15–25 s after | ≤ 30 ft, ≤ 100 fpm | 8.1 / 17.6 ft, 1 / 4 fpm |
+| the same pull at the calm range's six vertices, at 65 / 100 / 118 KIAS (R4) | \|VS\| ≤ 25 fpm, effort travel < 0.05/s in the last 5 s | 1–6 / 1–11 / 3–13 fpm, 0.000/s (the first-written range, L = 1: 45 fpm at [0.06, 0.04, 0.04]) |
 | the same pull with the pitch rows ×0.5 and ×2 (R3) | \|VS\| ≤ 25 fpm, effort travel < 0.05/s in the last 5 s | ×0.5: 1 / 2 fpm; ×2: 3 / 6 fpm, 0.008/s at 118 KIAS (L = 1 at ×2: 251 fpm) |
 | ALT in turbulence 1 at 100 KIAS, 60 s (R3) | ±8 ft, \|VS\| ≤ 150 fpm, effort travel ≤ 0.8 × rate limit | 3.2 ft, 87 fpm, 0.336/s (L = 0: 11.4 ft, 332 fpm) |
 | trim failed, the wheel rolled half its range nose up in ALT | ELE DN, PTRM, PITCH TRIM | ELE DN and PITCH TRIM at 5.0 s, effort −0.52 (the held elevator takes the load at once, R2) |
@@ -1540,8 +1547,9 @@ serialize/restore bit for bit, and a deterministic closed loop in turbulence wit
    test's working half must still unload the servo through the systems.
 2. With `sys.out.eng.torque_nm` given, the torque stand-in count must be 0.
 3. After F10 changes the aerodynamics, re-run this file: if the porpoising, HDG or VS tests fail, re-tune `apsv.*`
-   inside the calm range above — never widen a target. FLC (2.92 kt against 3) is the closest; its slow tail is the
-   AFCS's FLC law with these gains, and higher pitch rows speed it up (×1.4: 2.6 kt).
+   inside the calm range above (R4) — never widen a target, and re-run the whole file: the range is about porpoising, not
+   FLC. FLC (2.92 kt against 3) is the closest; its slow tail is the AFCS's FLC law with these gains, set mostly by the
+   pitch Ki (keep it near 0.04 or higher: 0.028 misses, 0.056 gives 2.2–2.7 kt).
 4. F13 replaces the mini loop in these tests by `sim/loop.js`.
 
 Seen on the way, not F12's: full throttle in level flight runs the engine to 2750–2780 RPM at 124–127 KIAS, above
