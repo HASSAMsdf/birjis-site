@@ -26,9 +26,10 @@
 | `sim/params.js` | `makeParams(trainingValuesJson)` → `P` (see below) | Node + browser |
 | `sim/systems.js` | electrical, fuel, magnetos and start, engine (via `sim/engine.js`), oil, vacuum, flaps motor, annunciations, the power of each avionics unit; with `opts.avionics` it drives `sim/avionics.js` (radios, audio panel, AFCS, display units), else its simple radios and autopilot mode logic | Node + browser |
 | `sim/engine.js` | the piston engine and fixed-pitch propeller RPM model (start, run, mixture, magnetos, oil, CHT, EGT, fuel flow); Phase 4 adds thrust | Node + browser |
-| `site/v2/flight/displays.js` | PFD, MFD (map + engine strip), GI 275, the three mechanical standby dials, compass, AoA: canvas 2D | browser (Node tests with a fake canvas) |
+| `site/v2/flight/displays.js` | PFD, MFD (canvas, engine strip pages ENGINE/LEAN/SYSTEM; its page area by `mfd_av.js`), GI 275, the three mechanical standby dials, compass, AoA: canvas 2D | browser (Node tests with a fake canvas) |
 | `site/v2/flight/draw2d.js` | the shared canvas kit of the displays: colours, primitives, panels, the FMS cursor field, the softkey strip (step B3) | Node + browser |
 | `site/v2/flight/pfd_av.js` | the PFD overlays that read `view.av`: top bar, AFCS box, HSI, boxes, windows, inset map, boot screen (step B3) | Node + browser |
+| `site/v2/flight/mfd_av.js` | the MFD page area that reads `view.av`: title, page group indicator, navigation map, traffic/terrain, WPT, AUX, NRST, FPL and catalog pages, power-up and checklist pages, windows, menus, notices (step B4) | Node + browser |
 | `site/v2/flight/layout.js` | panel units → cockpit metres, the static panel paint (canvas texture), camera presets | browser |
 | `site/v2/flight/cockpit3d.js` | the three.js cockpit: panel faces, instanced controls, yokes, pedals, screens, highlight | browser |
 | `site/v2/flight/lights.js` | `lightLevels(sw, out, {minV, dispAuto})`: how bright the cockpit's own lights are (panel, pedestal, standby instruments, chart light, displays) from their dimmers, switches and breaker feeds; pure | Node + browser |
@@ -415,3 +416,64 @@ tapes, attitude, MFD map and engine strip, signatures; it calls the two), test `
   `from_label`.
 - Redraws: the signature of each screen holds the phase, the avionics state that is drawn (`unitSig`) and the blink phase only when
   something blinks, so a still screen is not redrawn; the PFD at most 30 times a second, as before.
+
+## Step B4: the MFD draws the avionics (track cessna-flight, decisions ق42–ق46)
+Files: `site/v2/flight/mfd_av.js` (new: everything the MFD page area draws of `view.av`), `displays.js` (the MFD canvas:
+static layer, top bar, engine strip pages, the painter, softkeys, signature), `pfd_av.js` (shares its window drawing),
+test `tests/sim/mfd_draw.test.mjs`. The MFD map that `displays.js` drew itself (`drawMap`, `MAP`) is gone: the painter draws
+it. Without a `world` the displays build a one-airport world from `airport` (`worldFromAirport`), so old callers keep their map.
+
+- `createMfdPainter({ world, terrainBands })` → `{ draw(ctx, V, now), sig(V) }`. `draw` paints the page area (x 235..1024,
+  y 58..736) of a normal MFD: the page from `av.out.mfd.page.id`, the title, the group indicator, then the windows. `sig`
+  is the part of the MFD redraw signature that depends on the page: `av.out.mfd` (phase, page, map, fpl, window, menu,
+  confirm, notice, cursor, level, the checklist on its page, the traffic on map pages, user waypoints) and, on map
+  pages only, our position quantized to 1.5 map pixels and the heading to 0.5°; altitude, track, VS, GS and the selected
+  altitude only when terrain colours or the profile show. A still MFD is not redrawn (at most 10 times a second, never
+  in the PFD's tick, as before).
+- `MFD_BODY` = `{ x: 235, y: 84, w: 789, h: 652 }` (under the title band), `MFD_PANEL` = the right-hand panel of the WPT,
+  NRST, FPL and trip pages (x 700, 316 wide); those pages draw the map in the rest, centred on the waypoint or list
+  entry under the cursor, marked by a cyan ring.
+- **Frame**: title band `GROUP - NAME` (MAP, WPT, AUX, NRST, FPL; otherwise the page name) moved by `mfd_fms_outer`/`inner`;
+  the page group indicator low right (`page.groups`, the current one cyan; one box per page of `page.groupPages`, the
+  current one filled); softkeys from `av.out.mfd.softkeys` (`drawSoftkeys`); the FMS cursor as the cyan field of B3.
+- **Navigation map** (`nav_map`): `data/world.json` airports (runway layout when the runway is longer than 26 px, else the
+  symbol), VORs (DME box), intersections, user waypoints, airways (`map.airways` all/low/high), hills with TOPO (200 ft
+  brown steps) and TERRAIN (red/yellow by `av.terrain_bands_ft`), the plan (`fpl.legs[i].pos`, active leg magenta 4 px,
+  direct-to from `gps.from_pos`), TIS targets (`mfd.traffic`: TA filled yellow, others a white diamond, ±hundreds of feet,
+  track line), the dashed range ring with its label, the range box low left with `DCLTR-n`, the orientation
+  (`map.orient`, `map.up_deg`) and a north arrow. Range = `map.range_nm` (joystick, `map.ranges_nm`). Pan
+  (`map.pan`, `map.pointer`): crosshair, the map follows it at the edge, a box with the feature under it (ident, name,
+  kind), `BRG  DIS` and lat/lon. `map.gpsPos === false`: «NO GPS POSITION», no map (CRG p109). DCLTR (CRG p88-89):
+  1 drops hill and airport names and airway names, 2 airways, intersections and user waypoints, 3 keeps only the plan
+  (the active leg's label), the traffic and the runway layout of the route's airports (VORs, TOPO and TERRAIN go too). `map.profile`: the vertical profile
+  strip under the map (terrain along the track, selected altitude, our VS path, distance ticks).
+- **Other MAP pages**: `traffic_map` (heading up, rings `page.traffic.rings_nm`, TRAFFIC MODE OPERATING/STANDBY, TIS NOT
+  AVAILABLE, TNA MUTE ON); `terrain` (solid colours, 360° or `page.terrain.arc_deg` arc, the two band labels).
+- **WPT** (`airport_info`, `int_info`, `vor_info`, `user_wpt`): `page.info` ident (editable with the cursor: `cursor.text`,
+  `charPos`), name, type, BRG, DIS, ELEV, lat/lon, runways (`RWY 09/27`, `5000X75FT ASPH`), frequencies (cursor row),
+  approaches, nearest VOR radial and distance.
+- **AUX**: `trip_planning` (page mode, FROM/TO, sensor data, DTK/DIS/ETE/ETA/fuel/endurance/range/efficiency),
+  `utility` (timers, odometer, trip, RESET fields), `gps_status`, `system_status` (LRUs OK/FAIL, database, checklist file N/A).
+- **NRST**: airports (header row, runway line, frequency rows with the cursor; ENT loads COM standby), VOR (frequency),
+  intersections, frequencies, user waypoints, airspaces («NO AIRSPACES IN THE DATABASE»).
+- **FPL**: `fpl_active` panel «ACTIVE FLIGHT PLAN», plan name `A / B`, approach, a D→ row when the direct-to waypoint is not
+  a leg (ق44), DTK/DIS/ALT, the active arrow, insert row and end row, altitude edit, temperature-compensated altitudes,
+  TOTAL, the pick list over it; `fpl_catalog` (stored plans and the selected plan's waypoints). On the map the legs' labels
+  take the place of their waypoints' idents.
+- **Windows** (`mfd.window.kind`): `dto`, `proc`, `hold`, `airway`, `tcomp` (and `fpl`, `nrst`) top right, drawn by
+  `pfd_av.js` `drawWindowSet(ctx, box, unit, A, mark, solid)` with a solid backing on the MFD; the page menu (with ON/OFF
+  marks for the map setup items) and confirmations there too; notices (`mfd.notice`) amber at the bottom centre.
+- **Power-up** (`mfd.phase === "powerup"`, page `power_up`): our «POWER-UP / TRAINING AVIONICS / PRESS ENT TO CONTINUE» page: navigation
+  data «TRAINING WORLD (FICTIONAL)», checklist file N/A (CRG p104). **Checklist** (`chklist.available === false`): «NO CHECKLIST FILE» (CRG p153); a list
+  when a file is ever given.
+- **Engine strip pages** (`displays.js`, `av.out.mfd.engine`, the MFD and the PFD in reversion): ENGINE (as before, the EGT
+  pointer carries the hottest cylinder's number, IM 7-33), LEAN (fuel flow bar; per cylinder an EGT column on `egt.gauge`
+  and a CHT column on `cht.lean_scale` with its red line; hottest in cyan; CYL SLCT boxes the chosen one; EGT/CHT numbers
+  of the shown cylinder; ASSIST: the peak as a hollow block and DPEAK), SYSTEM (numbers, GAL USED, GAL REM in a field, cyan
+  under the cursor at level `GAL_REM`). `engine.valid === false`: red X. Layout pixels: `eisPageLayout` (ق45).
+- **Readability** (from the screenshots): labels flip to the left of their symbol at the right edge and are left out when
+  the symbol is off the map; labels clear the ring of the marked waypoint; the group indicator moves above the profile.
+- `readParams` adds `chtLean` (`cht.lean_scale`, else `cht.green`) and `cyl` (`av.eis_cylinders`).
+- New value: `cht.lean_scale` [100, 500] °F (IM 7-33).
+- `sim/avionics.js`: oil becoming hotter than `oil.temp_max` on LEAN or SYSTEM returns both strips to ENGINE (IM 7-32), like
+  the red engine speed (IM 7-30), once when it happens; `sim/systems.js` now passes `eng.oilT_f` to the avionics.
