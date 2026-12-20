@@ -273,9 +273,17 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const tileOf = async (pg, c) => { const l = pg.locator(`.fl-sheet .fl-tile[data-id="${c.id}"]`); return (await l.count()) ? l.first() : null; };
   // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or "".
   // With pg._judge, the page is first put in the running state and the systems' consequence is judged too (decision ق71)
+  // what the Node check sets up before an element's press (tools/flight/controls_check.mjs, its scenario), done here on the
+  // restored running state so the tap has something to change: MIC on COM2 before the COM1 MIC key (review B6-B R12; an order
+  // of the list cannot do it, running() restores MIC COM1 before every tap)
+  const BEFORE = { aud_com1: ['aud_com2'] };
   async function activate(pg, o, c, smalls) {
     pg._A = null; pg._M = null;
     if (pg._judge) await running(pg);
+    if (pg._judge && BEFORE[c.id]) {
+      await pg.evaluate((ids) => { for (const id of ids) { window.__flight.sys.press(id); window.__flight.sys.release(id); } }, BEFORE[c.id]);
+      await pg.waitForTimeout(100);
+    }
     const why = await activateRaw(pg, o, c, smalls);
     if (why || !pg._judge || !pg._A) return why;
     await settleSim(pg, c);
@@ -452,11 +460,10 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
     // ---- every operable element of 2023+, through the cockpit
     const vr = (v) => ROWS.filter((c) => operable(c) && (!c.variant || c.variant === v));
-    const order = (list) => { const a = list.filter((c) => c.id !== 'aud_com1'), i = a.findIndex((c) => c.id === 'aud_com2'); a.splice(i + 1, 0, byId.get('aud_com1')); return a; };   // COM2 first: COM1 is the default
     const smalls = [], bad = [];
     let done = 0;
     pg._judge = true; judged.n = 0; judged.effect = 0; judged.none = [];
-    for (const c of order(vr('2023+'))) {
+    for (const c of vr('2023+')) {
       let why = '';
       try { why = await activate(pg, o, c, smalls); } catch (e) { why = 'error: ' + String(e.message || e).split('\n')[0]; }
       if (why) bad.push(`${c.id} (${why})`); else done++;
@@ -465,6 +472,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     await closeAll(pg);
     ok(!bad.length, `${tag} 2023+: ${done} of ${vr('2023+').length} operable elements acted on through their hit button or sheet, each judged from the running state by its function (${judged.n} judged, ${judged.effect} with a consequence the crew sees) ${bad.slice(0, 8).join('; ')}`);
     console.log(`note ${tag}: taps whose element does nothing in the running state (as the real unit): ${judged.none.join(' | ') || 'none'}`);
+    ok(!judged.none.some((x) => /^aud_com1:/.test(x)), `${tag} 2023+: the COM1 MIC key, tapped with MIC on COM2, moves MIC to COM1 (${judged.none.filter((x) => /^aud_com1:/.test(x)).join('') || 'it did'})`);
     console.log(`note ${tag}: reached after a sheet's zoom: ${zoomedTo.length ? zoomedTo.splice(0).join(', ') : 'none'}`);
     ok(!smalls.length, `${tag} 2023+: every control of every sheet opened is at least 44x44 ${smalls.slice(0, 6).join('; ')}`);
 
