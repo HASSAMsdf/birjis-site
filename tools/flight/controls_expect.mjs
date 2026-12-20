@@ -503,8 +503,11 @@ function judgeEngine(row, A, B, ctx, op) {
   if (row.id === "mixture") {
     const mix = num(B.sw[row.state_key]);
     if (mix <= 0) return !eb.running || eb.ff_gph === 0 ? R(true, `mixture IDLE CUTOFF: fuel cut, engine stops (${rpm(ea)} -> ${rpm(eb)} rpm)`) : FAIL("cutoff: still running");
+    // a lean or rich move changes the fuel flow that way (the engine model meters fuel by the mixture); no change is right only
+    // when the lever did not move (already at its end)
+    if (!op.dv) return near(eb.ff_gph, ea.ff_gph, 1e-3) ? NONE(`mixture at its end (${f2(mix)}): nothing moves`) : FAIL(`mixture not moved but fuel flow ${f2(ea.ff_gph)} -> ${f2(eb.ff_gph)}`);
     const d = eb.ff_gph - ea.ff_gph;
-    return Math.sign(d) === Math.sign(op.dv) || Math.abs(d) < 1e-3 ? R(true, `mixture ${op.dv > 0 ? "richer" : "leaner"}: fuel flow ${f2(ea.ff_gph)} -> ${f2(eb.ff_gph)} gph, ${rpm(ea)} -> ${rpm(eb)} rpm`, Math.abs(d) >= 1e-3) : FAIL(`mixture ${f2(op.dv)}: ff ${f2(ea.ff_gph)} -> ${f2(eb.ff_gph)}`);
+    return Math.sign(d) === Math.sign(op.dv) && Math.abs(d) >= 1e-3 ? R(true, `mixture ${op.dv > 0 ? "richer" : "leaner"}: fuel flow ${f2(ea.ff_gph)} -> ${f2(eb.ff_gph)} gph, ${rpm(ea)} -> ${rpm(eb)} rpm`) : FAIL(`mixture ${f2(op.dv)}: fuel flow ${f2(ea.ff_gph)} -> ${f2(eb.ff_gph)} gph`);
   }
   return FAIL(`${row.id}: no rule`);
 }
