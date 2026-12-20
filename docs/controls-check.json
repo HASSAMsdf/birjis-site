@@ -1241,11 +1241,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "ELT ON: transmits on 121.5/243 MHz, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
+    "how": "ELT ON: transmits, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
    },
    "air": {
     "ok": true,
-    "how": "ELT ON: transmits on 121.5/243 MHz, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
+    "how": "ELT ON: transmits, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact; ELT AUTO: an impact of 2.80 g (switch 2.3 g) started it, lamp lit"
    }
   },
   "ent": {
@@ -2473,11 +2473,11 @@
    "operable": true,
    "cockpit": {
     "ok": true,
-    "how": "DME at top: window null -> dme_tune; BRG2 at PFD: brg2 \"off\" -> \"nav2\"; ARC HSI at HSI_FRMT: HSI arc; 6 at CODE: code entry \"\" -> \"6\""
+    "how": "DME at top: window null -> dme_tune; BRG2 at PFD: brg2 \"off\" -> \"nav2\"; ARC HSI at HSI_FRMT: HSI arc; VFR at XPDR: code 1234 -> 1200 (VFR), 1234 kept for the next press"
    },
    "air": {
     "ok": true,
-    "how": "DME at top: window null -> dme_tune; BRG2 at PFD: brg2 \"off\" -> \"nav2\"; ARC HSI at HSI_FRMT: HSI arc; 6 at CODE: code entry \"\" -> \"6\""
+    "how": "DME at top: window null -> dme_tune; BRG2 at PFD: brg2 \"off\" -> \"nav2\"; ARC HSI at HSI_FRMT: HSI arc; VFR at XPDR: code 1234 -> 1200 (VFR), 1234 kept for the next press"
    }
   },
   "softkey_8": {

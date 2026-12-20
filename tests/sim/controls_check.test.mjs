@@ -307,3 +307,39 @@ test("review B6-B R8: the fuel shutoff gives supply only from the tank the selec
   const r2 = judge(row, A2, snap(s, env), ctx);
   assert.deepEqual([r2.ok, r2.effect], [true, true], r2.how);
 });
+
+test("review B6-B R13: the judge reads its aircraft numbers from the values file and claims nothing it does not check", () => {
+  const src = fs.readFileSync(ROOT + "tools/flight/controls_expect.mjs", "utf8");
+  assert.doesNotMatch(src, /29\.92|"1200"|121\.5|243 MHz|kcas > \d/, "no aircraft number written in the judge");
+  const { s, env } = sysIn("cockpit");
+  const pressL = (label) => { const i = s.out.av.pfd.softkeys.findIndex((k) => k.label === label && k.enabled); assert.ok(i >= 0, label); s.press(`softkey_${i + 1}`); s.release(`softkey_${i + 1}`); runFor(s, 0.1, env); return i; };
+  // STD BARO: the setting is av.std_baro_inhg, read from B
+  pressL("PFD");
+  let A = snap(s, env);
+  let i = pressL("STD BARO");
+  let B = snap(s, env);
+  const std = ctx.P.v("av.std_baro_inhg");
+  let r = judge(rowOf(`softkey_${i + 1}`), A, B, ctx);
+  assert.deepEqual([r.ok, r.effect], [true, true], r.how);
+  assert.ok(r.how.includes(String(std)), r.how);
+  assert.equal(judge(rowOf(`softkey_${i + 1}`), A, fakeOf(B, (X) => { X.out.av.nav.baro_inhg = std + 0.1; }), ctx).ok, false, "STD shown but the altimeter not on the standard setting");
+  // VFR: the VFR code of the values file, then the typed code back
+  pressL("BACK");
+  pressL("XPDR"); pressL("CODE");
+  for (const d of "1234") pressL(d);
+  pressL("BACK");
+  const VFR = String(ctx.P.v("av.vfr_code"));
+  A = snap(s, env);
+  i = pressL("VFR");
+  B = snap(s, env);
+  r = judge(rowOf(`softkey_${i + 1}`), A, B, ctx);
+  assert.deepEqual([r.ok, r.effect, B.out.av.xpdr.code], [true, true, VFR], r.how);
+  pressL("VFR");
+  const C2 = snap(s, env);
+  r = judge(rowOf(`softkey_${i + 1}`), B, C2, ctx);
+  assert.deepEqual([r.ok, r.effect, C2.out.av.xpdr.code], [true, true, "1234"], r.how);
+  assert.equal(judge(rowOf(`softkey_${i + 1}`), B, fakeOf(C2, (X) => { X.out.av.xpdr.code = "7000"; }), ctx).ok, false, "VFR again brought back another code");
+  // the ELT text: no frequency it does not check
+  const elt = checkAll(ctx, ["elt"]).elt;
+  assert.doesNotMatch(elt.cockpit.how + elt.air.how, /MHz/);
+});

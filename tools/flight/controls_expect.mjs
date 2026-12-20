@@ -24,6 +24,8 @@ export const SNAP_SRC = snap.toString();
 
 const num = (x, d = 0) => (Number.isFinite(Number(x)) && x !== null && x !== "" ? Number(x) : d);
 const mod = (a, n) => ((a % n) + n) % n;
+const KT_MS = 0.514444;   // unit conversion: 1 kt in m/s (as sim/systems.js)
+const RHO0 = 1.225;       // ISA sea-level density, kg/m^3 (physical constant, as sim/engine.js)
 const near = (a, b, e = 1e-6) => Math.abs(num(a) - num(b)) <= e;
 const J = (x) => JSON.stringify(x);
 const f2 = (x) => (Number.isFinite(Number(x)) ? Number(x).toFixed(2) : String(x));
@@ -137,8 +139,11 @@ function judgeSoftkey(row, A, B, ctx, op) {
     case "chk": return NONE(`${L}: the MFD checklist is the other track's (B6-A)`);
     case "back": return b[u].level !== lvl ? R(true, `${L}: back to row ${b[u].level}`) : FAIL(`${L}: still on ${lvl}`);
     case "alerts": return flip((S) => [av(S).pfd.window && av(S).pfd.window.kind, av(S).pfd.alerts && av(S).pfd.alerts.ack], "alerts window/ack");
-    case "baro": return x === "std" ? (b.pfd.baro && b.pfd.baro.std ? R(true, `${L}: baro STD (29.92 in)`) : FAIL(`${L}: not STD`))
-      : (b.pfd.baroUnit === y.toUpperCase() ? R(a.pfd.baroUnit !== b.pfd.baroUnit || true, `${L}: baro unit ${b.pfd.baroUnit}`, a.pfd.baroUnit !== b.pfd.baroUnit) : FAIL(`${L}: unit ${b.pfd.baroUnit}`));
+    case "baro": if (x === "std") {   // STD BARO: the altimeter on av.std_baro_inhg, the value read from B (review B6-B R13)
+        const std = ctx.P.v("av.std_baro_inhg"), got = av(B).nav && av(B).nav.baro_inhg;
+        return b.pfd.baro && b.pfd.baro.std && near(got, std, 1e-6) ? R(true, `${L}: baro STD (${got} in)`, !(a.pfd.baro && a.pfd.baro.std)) : FAIL(`${L}: STD ${b.pfd.baro && b.pfd.baro.std}, baro ${got} in (want ${std})`);
+      }
+      return b.pfd.baroUnit === y.toUpperCase() ? R(true, `${L}: baro unit ${b.pfd.baroUnit}`, a.pfd.baroUnit !== b.pfd.baroUnit) : FAIL(`${L}: unit ${b.pfd.baroUnit}`);
     case "cycle": {
       const get = { brg1: (S) => av(S).pfd.brg1.src, brg2: (S) => av(S).pfd.brg2.src, cdi: (S) => av(S).pfd.cdi.source, inset_dcltr: (S) => av(S).pfd.inset.dcltr,
         inset_traffic: (S) => av(S).pfd.inset.traffic, map_airways: (S) => av(S).mfd.map.airways, map_dcltr: (S) => av(S).mfd.map.dcltr }[x];
@@ -177,7 +182,12 @@ function judgeSoftkey(row, A, B, ctx, op) {
     case "xpdr": {
       if (x === "mode") return b.xpdr.setMode === y || b.xpdr.mode === y ? R(true, `${L}: transponder ${a.xpdr.mode} -> ${b.xpdr.mode}`, a.xpdr.setMode !== b.xpdr.setMode) : FAIL(`${L}: mode ${b.xpdr.mode}`);
       if (x === "ident") return num(b.xpdr.ident_s) > 0 ? R(true, `${L}: IDENT sent (${f2(b.xpdr.ident_s)} s)`) : FAIL(`${L}: no ident`);
-      if (x === "vfr") return b.xpdr.code === "1200" ? R(true, `${L}: code ${a.xpdr.code} -> 1200`, a.xpdr.code !== "1200") : FAIL(`${L}: code ${b.xpdr.code}`);
+      if (x === "vfr") {   // av.vfr_code; pressed on the VFR code it brings back the code before (CRG p15; review B6-B R13)
+        const VFR = String(ctx.P.v("av.vfr_code"));
+        if (a.xpdr.code !== VFR) return b.xpdr.code === VFR && b.xpdr.prev === a.xpdr.code ? R(true, `${L}: code ${a.xpdr.code} -> ${VFR} (VFR), ${a.xpdr.code} kept for the next press`) : FAIL(`${L}: code ${b.xpdr.code}, kept ${b.xpdr.prev} (want ${VFR}, kept ${a.xpdr.code})`);
+        if (a.xpdr.prev) return b.xpdr.code === a.xpdr.prev ? R(true, `${L}: on the VFR code: back to the code before, ${a.xpdr.prev}`) : FAIL(`${L}: code ${b.xpdr.code}, want the code before ${a.xpdr.prev}`);
+        return J(a.xpdr) === J(b.xpdr) ? NONE(`${L}: already the VFR code ${VFR}, no code before it to bring back`) : FAIL(`${L}: changed ${J(a.xpdr)} -> ${J(b.xpdr)}`);
+      }
       if (x === "bksp" && !a.xpdr.entry) return J(a.xpdr) === J(b.xpdr) ? NONE(`${L}: no digit typed yet, nothing to erase`) : FAIL(`${L}: changed the code with nothing typed`);
       return J([a.xpdr.entry, a.xpdr.code]) !== J([b.xpdr.entry, b.xpdr.code]) ? R(true, `${L}: code entry ${J(a.xpdr.entry)} -> ${J(b.xpdr.entry)}`) : FAIL(`${L}: entry unchanged`);
     }
@@ -665,10 +675,10 @@ function judgeOther(row, A, B, ctx, op) {
       const on = op.to === "ON";
       if (ob.alt_static !== on) return FAIL(`alt_static ${ob.alt_static}`);
       const env = B.env || {};
-      const kcas = num(env.tas_ms) / 0.514444 * Math.sqrt(num(env.rho, 1.225) / 1.225);
+      const kcas = num(env.tas_ms) / KT_MS * Math.sqrt(num(env.rho, RHO0) / RHO0);
       const ias = (S) => ctx.indicatedAirspeed(ctx.P, kcas, { flapsDeg: num(S.out.flaps_deg), altStatic: !!S.out.alt_static });
       const ia = ias(A), ib = ias(B);
-      return R(true, `alternate static ${on ? "ON" : "OFF"}: instruments on ${on ? "cabin" : "outside"} static${kcas > 30 ? `, airspeed reads ${f2(ia)} -> ${f2(ib)} kt` : ""}`, oa.alt_static !== ob.alt_static);
+      return R(true, `alternate static ${on ? "ON" : "OFF"}: instruments on ${on ? "cabin" : "outside"} static${ia !== ib ? `, airspeed reads ${f2(ia)} -> ${f2(ib)} kt` : ""}`, oa.alt_static !== ob.alt_static);
     }
     case "outlet_12v": {
       const plugged = op.to === "PLUGGED";
@@ -689,7 +699,7 @@ function judgeOther(row, A, B, ctx, op) {
         if (op.kind === "none") return g >= autoG ? R(true, `ELT AUTO: an impact of ${f2(g)} g (switch ${autoG} g) started it${B.out.feed.elt_warn ? ", lamp lit" : ""}`, !oa.elt.transmitting)
           : NONE(`ELT AUTO: ${f2(g)} g is below the impact switch (${autoG} g), it stays armed`);
       }
-      const what = op.kind === "release" ? "RESET released: back to AUTO (armed)" : B.sw[row.state_key] === "ON" ? "ON: transmits on 121.5/243 MHz, lamp lit" : B.sw[row.state_key] === "RESET" ? "RESET: transmission stopped, impact switch re-armed" : "AUTO: armed, transmits after an impact";
+      const what = op.kind === "release" ? "RESET released: back to AUTO (armed)" : B.sw[row.state_key] === "ON" ? `ON: transmits${B.out.feed.elt_warn ? ", lamp lit" : ""}` : B.sw[row.state_key] === "RESET" ? "RESET: transmission stopped, impact switch re-armed" : "AUTO: armed, transmits after an impact";
       return R(true, `ELT ${what}`, oa.elt.transmitting !== ob.elt.transmitting || op.kind === "move");
     }
     case "display_backup": {

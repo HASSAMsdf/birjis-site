@@ -287,7 +287,7 @@ wind_dir, wind_kt, g_load, traffic:[{x_m, z_m, alt_ft, trk_deg, gs_kt}] }` (park
 altUnit, baroUnit, stdBaro, cdi, obs, minimums, timer, refs:{vr,vx,vy,glide: {kt, on}}, alerts:{list, ack, softkeyLabel}, markers },
 mfd: { softkeys, page:{group, name}, map:{range_nm, pan, dcltr, topo, terrain, traffic, profile, orient}, engine:{page, cylSel, assist,
 galRem, galUsed}, fpl, proc, nrst, dto, chklist, menu }, radio: { com1, com2, nav1, nav2, tune:{com, nav}, rx, tx }, audio: { mic,
-monitor:{com1, com2, nav1, nav2, dme, mkr}, spkr, pa, iso, play, ident:{nav1, nav2, dme} }, xpdr: { mode, code, entry, ident_s, reply },
+monitor:{com1, com2, nav1, nav2, dme, mkr}, spkr, pa, iso, play, ident:{nav1, nav2, dme} }, xpdr: { mode, code, prev (the code VFR keeps for its next press, B6-B R13), entry, ident_s, reply },
 nav: { gps:{...}, nav1:{...}, nav2:{...}, dme:{...}, cdi:{source, dev_dots, toFrom, crs, gs_dots?} }, ap: { on, fd, lat:{active, armed},
 vert:{active, armed}, hdg_bug, alt_sel, vs_ref, flc_ref, pitch_ref, cmd_pitch_deg, cmd_roll_deg, alert }, sounds: [one-shot events for
 the Phase 5 audio: morse idents, marker tones, AP disconnect, minimums, timer, ELT on 121.5] }`.

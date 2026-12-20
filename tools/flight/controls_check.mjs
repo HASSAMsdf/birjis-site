@@ -178,6 +178,8 @@ function scenarios(row, ctx, pages) {
       if (key && AWAY[key.action]) add(`${u} ${lvl} after ${AWAY[key.action]}`, PUSH(id), (s) => { go(s); pressLabel(s, u, AWAY[key.action]); });
       // DFLTS after every setting of its default set was changed (wind, both bearings, ARC HSI, meters, hPa), so its effect is judged
       if (key && key.action === "pfd:dflts") add(`${u} ${lvl} after the PFD settings changed`, PUSH(id), (s) => { go(s); for (const l of PFD_AWAY) pressLabel(s, u, l); });
+      // VFR after a code was typed, pressed twice: the VFR code, then the typed code back (review B6-B R13)
+      if (key && key.action === "xpdr:vfr") add(`${u} ${lvl} after a code typed, twice`, [...PUSH(id), ...PUSH(id)], (s) => { go(s); pressLabel(s, u, "CODE"); for (const d of "1234") pressLabel(s, u, d); pressLabel(s, u, "BACK"); });
       if (lvl === "CODE") add(`${u} CODE after a digit`, PUSH(id), (s) => { go(s); pr("softkey_2")(s); });
       if (key && key.action === "eng:rst_fuel") add(`${u} ${lvl} after 20 s of fuel burn`, PUSH(id), (s, env) => { run(s, 20, env); go(s); });
       if (lvl === "GAL_REM") add(`${u} GAL_REM after -10 GAL`, PUSH(id), (s) => { go(s); pressLabel(s, u, "-10 GAL"); });
@@ -204,7 +206,7 @@ function scenarios(row, ctx, pages) {
       add("nothing open", PUSH(id));
       add("direct-to window open", PUSH(id), pr(`${p}direct_to`));
       add("menu open", PUSH(id), pr(`${p}menu`));
-      if (u === "mfd") add("held: default page", [PRESS(id, 1.2), REL(id)], (s) => s.turn("mfd_fms_outer", 1));
+      if (u === "mfd") add("held: default page", [PRESS(id, ctx.P.v("av.clr_hold_s") + 0.2), REL(id)], (s) => s.turn("mfd_fms_outer", 1));
       return S;
     }
     if (f === "ent") {

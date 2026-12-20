@@ -2160,7 +2160,7 @@ export function createGdu(P, opts = {}) {
       // the user waypoints with their places, for the navigation map (step B4)
       users: S.usr.map((u) => ({ ident: u.ident, pos: u.pos.slice() })),
     };
-    out.xpdr = { mode: pw("xpdr") ? S.xpdr.mode : "OFF", setMode: S.xpdr.mode, code: S.xpdr.code, entry: S.xpdr.fms ? S.xpdr.fms.digits.join("") : S.xpdr.entry, entryPair: S.xpdr.fms ? S.xpdr.fms.pair : null, ident_s: S.xpdr.ident_s, reply: pw("xpdr") && (S.xpdr.mode === "ON" || S.xpdr.mode === "ALT") && !(D.env && D.env.interrogated === false) };
+    out.xpdr = { mode: pw("xpdr") ? S.xpdr.mode : "OFF", setMode: S.xpdr.mode, code: S.xpdr.code, prev: S.xpdr.prev, entry: S.xpdr.fms ? S.xpdr.fms.digits.join("") : S.xpdr.entry, entryPair: S.xpdr.fms ? S.xpdr.fms.pair : null, ident_s: S.xpdr.ident_s, reply: pw("xpdr") && (S.xpdr.mode === "ON" || S.xpdr.mode === "ALT") && !(D.env && D.env.interrogated === false) };
     const G = D.gps;
     out.nav = {
       // active_pos / from_pos: the leg's ends in the world frame (a direct-to starts where it was made: from null,
