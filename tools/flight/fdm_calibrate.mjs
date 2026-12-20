@@ -3,9 +3,10 @@
 // It measures the model against the IM's numbers and solves the free game values in the plan's order:
 //   1. fdm.clmax_flaps       from the stall KCAS at flaps 0 / 10 / 30 (the 20° row stays halfway between 10 and 30)
 //   2. fdm.cd0_body, fdm.e_oswald   from the best-glide speed and ratio, the propeller windmilling (ق99)
-//   3. eng.prop_ct           a cubic through its zero-thrust point, from the takeoff acceleration to the IM's liftoff speed,
-//                            the Vy climb and the cruise rows (ق100); stages 2 and 3 are solved together
-//   4. gear.mu_brake         from the short-field landing ground roll (ق101)
+//   3. eng.prop_ct           a cubic through its zero-thrust point, flat at J = 0 and never rising (review R4), from the
+//                            Vy climb and the cruise rows (ق100); stages 2 and 3 are solved together; the takeoff
+//                            acceleration is measured, not fitted
+//   4. gear.mu_brake         from the short-field landing ground roll (ق101), bounded below (review R1, R2)
 //   5. fdm.horn_alpha_deg    the stall-warning margin centred in the IM's band (ق102)
 //   6. fdm.trim_elev_deg     the trim range: the hands-off extremes use TRIM_USE of the travel (ق102)
 // Stages 1–3 are coupled (the idle and windmilling thrust depend on Ct, the drag sets the cruise), so they repeat until
@@ -54,7 +55,8 @@ const XW_KY = 0.5, XW_KV = 3, XW_BANK_MAX = 15, XW_KPHI = 0.05, XW_KP = 0.3, XW_
 const clamp1 = (x) => Math.max(-1, Math.min(1, x));
 const MU_LO = 0.05, MU_HI = 1;  // stage 4 searches gear.mu_brake inside these (review R2: never an unbounded step)
 const MU_BISECT = 14;          // bisections of [MU_LO, MU_HI]: about 6e-5, below the written 4th digit
-const TOL_STALL_KT = 0.02, TOL_23 = [0.15, 0.005, 2, 0.05, 0.003], TOL_HORN_KT = 0.03, TOL_TRIM_USE = 0.005;
+const TOL_STALL_KT = 0.02, TOL_23 = [0.15, 0.005, 2, 0.05], TOL_HORN_KT = 0.03, TOL_TRIM_USE = 0.005;
+const CT_SCAN = 200;           // points of [0, Jz] where the fitted Ct must not rise (review R4)
 
 export const DEEP = { at: () => ({ h_m: -2000, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => -2000 };
 export const FLAT = { at: () => ({ h_m: 0, n_w: [0, 1, 0], surf: "paved", area: null }), height: () => 0 };
@@ -345,6 +347,7 @@ export function stage1(json, cur, log) {
 export function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
   let x = x0.slice(), Fx = F(x);
   const ok = (v) => v.every((u, i) => Math.abs(u) < tol[i]);
+  if (!Fx.every(Number.isFinite)) throw new Error(`${tag}: the start ${x.map((v) => v.toPrecision(6))} gives F ${Fx}`);
   for (let it = 0; it < maxIt; it++) {
     log(`  ${tag} it ${it}: x ${x.map((v) => v.toPrecision(6))} F ${Fx.map((v) => v.toPrecision(4))}`);
     if (ok(Fx)) break;
@@ -361,8 +364,10 @@ export function solveN(F, x0, steps, log, tag, tol, maxIt = 8) {
     let lam = 1, better = false;
     const norm = (v) => Math.hypot(...v.map((u, i) => u / tol[i]));
     for (let h = 0; h < 6 && !better; h++) {
-      const xn = x.map((v, i) => v + lam * dx[i]), Fn = F(xn);
-      if (Fn.every(Number.isFinite) && norm(Fn) < norm(Fx)) { x = xn; Fx = Fn; better = true; } else lam /= 2;
+      const xn = x.map((v, i) => v + lam * dx[i]);
+      let Fn = null;
+      try { Fn = dx.every(Number.isFinite) ? F(xn) : null; } catch { Fn = null; }   // a trial the model refuses is not better
+      if (Fn && Fn.every(Number.isFinite) && norm(Fn) < norm(Fx)) { x = xn; Fx = Fn; better = true; } else lam /= 2;
     }
     if (!better) break;
   }
@@ -383,6 +388,28 @@ export const ctZero = (json, cur) => lab(json, cur).E.Jz;
 export const ctFrom = (Jz, a, b, c) => [Jz * a, Jz * b - a, Jz * c - b, -c];
 /** The cubic's (a, b, c) from coefficients that have Jz as a root (synthetic division). */
 const ctFactor = (Jz, k) => { const [k0, k1, k2, k3 = 0] = k; const c = -k3, b = Jz * c - k2, a = k0 / Jz; void k1; return [a, b, c]; };
+/**
+ * The monotone cubic (review R4): Ct = (Jz − J)(b (Jz + J) + c J²), i.e. a = Jz·b, so dCt/dJ = 0 at J = 0 and the static
+ * thrust is the curve's largest; ctMonotone() checks that it does not rise anywhere on [0, Jz].
+ */
+export const ctFromFlat = (Jz, b, c) => ctFrom(Jz, Jz * b, b, c);
+/** The (b, c) of the monotone shape nearest a Ct polynomial on J 0.3..0.85 (linear least squares). */
+function ctFitFlat(Jz, k) {
+  const ct = (J) => k.reduce((s, v, i) => s + v * J ** i, 0);
+  let s11 = 0, s12 = 0, s22 = 0, r1 = 0, r2 = 0;
+  for (let i = 0; i <= 20; i++) {
+    const J = 0.3 + (0.55 * i) / 20, u = (Jz - J) * (Jz + J), w = (Jz - J) * J * J, y = ct(J);
+    s11 += u * u; s12 += u * w; s22 += w * w; r1 += u * y; r2 += w * y;
+  }
+  const det = s11 * s22 - s12 * s12;
+  return [(r1 * s22 - r2 * s12) / det, (s11 * r2 - s12 * r1) / det];
+}
+export function ctRise(k, Jz) {
+  const [k0, k1, k2, k3 = 0] = k, ct = (J) => k0 + k1 * J + k2 * J * J + k3 * J ** 3;
+  let peak = 0;
+  for (let i = 1; i <= CT_SCAN; i++) peak = Math.max(peak, ct((Jz * i) / CT_SCAN) / k0 - 1);
+  return peak;   // the most Ct rises above its static value on [0, Jz] (0 for a curve that never rises)
+}
 /** The stage-3 errors: the Vy climb at sea level (fpm) and the cruise rows' mean (kt). */
 export function stage3Errors(L) {
   const T = targets(L.P), cr = cruiseErrors(L);
@@ -398,21 +425,29 @@ export function takeoffAccErrors(L) {
   });
 }
 /**
- * Stages 2 and 3 together, one Newton on five unknowns: the body drag and e (the glide), Ct as a cubic through its
- * zero-thrust point (the takeoff acceleration, the Vy climb, the cruise rows). Solved together because the windmilling
- * branch (ق99) ties the glide to Ct's slope at its zero; the zero itself stays where it was, as the three performance
- * targets cannot also set it without trading the cruise thrust against the body drag through the glide (ق100).
+ * Stages 2 and 3 together, one Newton on four unknowns: the body drag and e (the glide), and Ct as the monotone cubic
+ * through its zero-thrust point (two free coefficients: the Vy climb and the cruise rows). Solved together because the
+ * windmilling branch (ق99) ties the glide to Ct's slope at its zero; the zero itself stays where it was, as the
+ * performance targets cannot also set it without trading the cruise thrust against the body drag through the glide (ق100).
+ * The takeoff acceleration no longer shapes Ct (review R4): below J 0.3 it was the only target, and it mixes the thrust
+ * with unverified ground terms (gear.mu_roll, fdm.flap_dcd), so the free curve grew a hump; it is measured, not fitted.
  */
 export function stage23(json, cur, log) {
   const T = targets(lab(json, cur).P), Jz = ctZero(json, cur);
-  const F = ([cd0, e, a, b, c]) => {
-    const L = lab(json, { ...cur, "fdm.cd0_body": cd0, "fdm.e_oswald": e, "eng.prop_ct": ctFrom(Jz, a, b, c) });
-    const g = glide(L), acc = takeoffAccErrors(L);
-    return [g.kias - T.vbg, g.ratio - T.ratio, ...stage3Errors(L), acc.reduce((s, x) => s + x, 0) / acc.length];
+  const F = ([cd0, e, b, c]) => {
+    const L = lab(json, { ...cur, "fdm.cd0_body": cd0, "fdm.e_oswald": e, "eng.prop_ct": ctFromFlat(Jz, b, c) });
+    const g = glide(L);
+    return [g.kias - T.vbg, g.ratio - T.ratio, ...stage3Errors(L)];
   };
-  const r = solveN(F, [cur["fdm.cd0_body"], cur["fdm.e_oswald"], ...ctFactor(Jz, cur["eng.prop_ct"])], [2e-4, 5e-3, 0.002, 0.002, 0.002],
+  // the start: the file's curve when it already has this shape (b1 = 0); else the curve of this shape closest to the
+  // file's over the flying range (least squares on J 0.3..0.85, where the climb and cruise targets sit)
+  const [a0, , c0] = ctFactor(Jz, cur["eng.prop_ct"]);
+  const start = cur["eng.prop_ct"][1] === 0 ? [a0 / Jz, c0] : ctFitFlat(Jz, cur["eng.prop_ct"]);
+  const r = solveN(F, [cur["fdm.cd0_body"], cur["fdm.e_oswald"], ...start], [2e-4, 5e-3, 0.002, 0.002],
     log, `stages 2+3 (Jz ${Jz.toFixed(4)})`, TOL_23, 12);
-  return { "fdm.cd0_body": r.x[0], "fdm.e_oswald": r.x[1], "eng.prop_ct": ctFrom(Jz, r.x[2], r.x[3], r.x[4]) };
+  const ct = ctFromFlat(Jz, r.x[2], r.x[3]), rise = ctRise(ct, Jz);
+  if (rise > 0) throw new Error(`stages 2+3: the fitted Ct ${ct} rises ${(100 * rise).toFixed(2)} % above its static value`);
+  return { "fdm.cd0_body": r.x[0], "fdm.e_oswald": r.x[1], "eng.prop_ct": ct };
 }
 
 /** The landing roll against the IM's, per temperature; a landing that crashes or never stops throws (review R2). */
@@ -463,8 +498,11 @@ export function stage4(json, cur, log) {
   if (!good(MU_HI)) throw new Error(`stage 4: no gear.mu_brake up to ${MU_HI} works: ${why(MU_HI)}`);
   let lo = MU_LO, hi = MU_HI;
   for (let i = 0; i < MU_BISECT; i++) { const m = 0.5 * (lo + hi); if (good(m)) hi = m; else lo = m; }
-  log(`  stage 4: gear.mu_brake ${hi.toFixed(5)}; just below it: ${why(lo)}`);
-  return { "gear.mu_brake": ceilSig(hi) };
+  // the smallest value with SIG digits that passes (the bisection's end may sit just past a digit boundary)
+  let mu = ceilSig(hi);
+  if (good(+(mu - unitSig(mu)).toPrecision(SIG))) mu = +(mu - unitSig(mu)).toPrecision(SIG);
+  log(`  stage 4: gear.mu_brake ${mu}; just below it: ${why(+(mu - unitSig(mu)).toPrecision(SIG))}`);
+  return { "gear.mu_brake": mu };
 }
 
 export function stage5(json, cur, log) {
@@ -524,9 +562,12 @@ export function calibrate(json, log = () => {}) {
     const after = JSON.stringify(FREE.slice(0, 4).map((id) => roundV(cur[id])));
     if (before === after) break;
   }
-  Object.assign(cur, stage4(json, cur, log));
-  Object.assign(cur, stage5(json, cur, log));
-  Object.assign(cur, stage6(json, cur, log));
+  // the later stages see the values as they will be written (rounded), so --check reproduces them
+  const rounded = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, roundV(v)]));
+  Object.assign(cur, rounded(cur));
+  Object.assign(cur, rounded(stage4(json, cur, log)));
+  Object.assign(cur, rounded(stage5(json, cur, log)));
+  Object.assign(cur, rounded(stage6(json, cur, log)));
   void close;
   return Object.fromEntries(FREE.map((id) => [id, roundV(cur[id])]));
 }

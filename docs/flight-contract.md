@@ -1486,7 +1486,7 @@ Step F10 as built: the free values solved, the plan's 23 targets tested.
   a free-air fdm, the tail-strike pitch), `stallKcas`, `hornMargin`, `climb`, `vyVx`, `glide`, `cruiseErrors`, `vmax`,
   `takeoff(L, tempC, o)` and `landing(L, tempC, o)` (the test pilot; options `wind`, `aileron(kias)`, `wingLow`,
   `start_ft`, `trace`), `diffBrakeDeg`, `trimExtremes`, `calibrate`, `metrics`, `writeValues`.
-- **Stages** (each a commit): (1) `fdm.clmax_flaps` from the stall KCAS; (2+3) one Newton on cd0, e and the cubic Ct through
+- **Stages** (each a commit; stage 2+3 corrected after review R4, see below): (1) `fdm.clmax_flaps` from the stall KCAS; (2+3) one Newton on cd0, e and the cubic Ct through
   the fixed `Jz` (ق100), rounds with stage 1 until the rounded values stand; (4) `gear.mu_brake` from the landing roll,
   bounded below by the differential-brake turn (ق101); (5) `fdm.horn_alpha_deg` to the middle of the horn margin; (6)
   `fdm.trim_elev_deg` = the hands-off trim corners ÷ 0.8 (ق102).
@@ -1498,3 +1498,23 @@ Step F10 as built: the free values solved, the plan's 23 targets tested.
   use up to 80 % of it); full-power static thrust is about 1850 N at the static RPM (was about 2600) and grows a little with
   speed up to J ≈ 0.25; the top level speed at sea level is 126 KTAS at `engine.rpm_max`; the short-field liftoff comes at
   about 61 KIAS (tail-limited rotation, ق100); `gear.mu_brake` = 0.3387, so a pivot on one braked wheel needs a slow taxi.
+
+### F10 after review (fixes R1–R7)
+Where this differs from «F10: calibration» above, this wins.
+- **Runs (R2, R3).** `takeoff()` and `landing()` keep every event they drain (`fdm.events()` empties the queue), so `events` and
+  `tail_touched` are the run's. `landing()` is `ok` only for a real stop without a crash (a crash freezes the aircraft; its
+  roll and total are `null`); its elevator after the touchdown is neutral for `LDG_NOSE_S` (1 s) then full back over
+  `LDG_PULL_S` (0.5 s), options `elevWait_s`, `elevPull_s`. `landingErrors()` and `takeoffAccErrors()` throw on a failed run.
+  `solveN` (exported) takes a step only when it lowers the scaled error, and throws when the result misses its tolerance;
+  stage 1 throws the same way. So `--write` never writes a value that did not converge.
+- **Stage 2+3 (R4).** Four unknowns: cd0, e and Ct = (Jz − J)(b (Jz + J) + c J²) (`ctFromFlat`; b1 = 0, so the static thrust
+  is the curve's largest), on four targets in the air: the best-glide speed and ratio, the climb at 74 KIAS and the cruise
+  rows' mean. `ctRise(k, Jz)` (exported) must be 0 (Ct never rises on [0, Jz]) or the stage throws. The takeoff acceleration
+  to 51 KIAS is measured, not fitted. The later stages run on the rounded values that are written.
+- **Stage 4 (R2).** `gear.mu_brake` = the smallest 4-digit value in [0.05, 1] at which the landings stop without a crash,
+  their mean roll is not longer than the IM's and the differential-brake turn reaches `gear.steer_brake_max_deg` − 0.5°
+  (one bisection; `--check` keeps the file's value when it meets this and one unit of its last digit below does not).
+- **Constants (R7).** The tool takes `NM`, `FT`, `isaTempC` from `sim/atmosphere.js`; a test fails if it or its test file
+  writes 6076, 0.0065, 0.514444, 1.225, 1852 or 0.3048.
+- **Values now:** cd0 0.02007, e 0.7379, `eng.prop_ct` [0.1105, 0, −0.1672, 0.05654]: static thrust 2805 N at 2319 RPM, full
+  throttle 2620 / 2413 / 2294 / 2041 N at 20 / 40 / 51 / 74 kt (replaces «about 1850 N … grows a little» above).

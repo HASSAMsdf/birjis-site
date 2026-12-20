@@ -11,11 +11,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { trim } from "../../sim/trim.js";
 import { createFdm } from "../../sim/fdm.js";
-import { FT, KT, DEG, G0, isaTempC } from "../../sim/atmosphere.js";
+import { FT, KT, DEG, G0, RHO0, isaTempC } from "../../sim/atmosphere.js";
 import { createPilot } from "./lib/pilot.mjs";
 import {
   ROOT, H, DEEP, lab, readJson, stallKcas, hornMargin, climb, vyVx, glide, cruiseErrors, vmax, takeoff, landing,
-  diffBrakeDeg, trimExtremes, landingErrors, solveN, stage4, FREE,
+  diffBrakeDeg, trimExtremes, landingErrors, solveN, stage4, FREE, ctRise,
 } from "../../tools/flight/fdm_calibrate.mjs";
 
 const L = lab(readJson());
@@ -29,13 +29,15 @@ const mkAir = (o = {}) => createFdm(P, { af: L.AF, ground: DEEP, ...o });
 // a gap written in TODO-VERIFY.md
 const MISS = {
   bank60_stall_kcas: [78.64, 76.2, 72.6],            // row 2, 60° of bank, flaps 0/10/30 (IM 75/72/68)
-  vy_sl_kias: 84.4,                                  // row 6 (IM 74)
-  roc_table_mean_abs_pct: 9.16, roc_table_max_abs_pct: 31.3,   // row 7 (plan: mean ≤ 7 %, each ±12 %)
-  ceiling_ft: 16200,                                 // row 9 (IM 14 000)
-  to_roll_ft: [1082, 1186, 1302, 1432, 1578],        // row 13, 0..40 °C (IM 860..1150)
-  to_total_ft: [1738, 1887, 2051, 2232, 2431],       // (IM 1465..1945)
+  vy_sl_kias: 82.8,                                  // row 6 (IM 74)
+  roc_table_mean_abs_pct: 9.30, roc_table_max_abs_pct: 27.65,  // row 7 (plan: mean ≤ 7 %, each ±12 %)
+  ceiling_ft: 15936,                                 // row 9 (IM 14 000)
+  to_acc_pct: [-15.2, -13.2, -11.2, -9.3, -7.3],     // row 13: the distance to 51 KIAS against the IM's roll, 0..40 °C
+                                                     // (measured since review R4: the monotone Ct, ق100)
+  to_roll_ft: [978, 1075, 1184, 1307, 1445],         // row 13, 0..40 °C (IM 860..1150)
+  to_total_ft: [1626, 1769, 1926, 2101, 2294],       // (IM 1465..1945)
   to_liftoff_kias: 61.3,                             // (IM 51)
-  ldg_total_ft: [1014, 1046, 1080, 1112, 1144],      // row 14 (IM 1290..1415)
+  ldg_total_ft: [1015, 1047, 1079, 1113, 1146],      // row 14 (IM 1290..1415)
 };
 const MISS_TOL = { kt: 0.4, rel: 0.015, ft: 300, pct: 0.5 };
 
@@ -148,8 +150,8 @@ test("rows 13, 14: the short-field takeoff and landing at 0..40 °C (roll ±10 %
   to.forEach(([T, roll, total], i) => {
     const r = takeoff(L, T);
     assert.ok(!r.crashed && !r.tail_touched && r.total_ft, `${T} °C: ${r.events}`);
-    // the thrust's part (calibrated, ق100): the distance to the IM's liftoff IAS on the ground
-    assert.ok(Math.abs(rel(r.acc_ft, roll)) <= 0.05, `row 13: ${r.acc_ft} ft to 51 KIAS at ${T} °C vs the IM's roll ${roll}`);
+    // the thrust's part: the distance to the IM's liftoff IAS on the ground (fitted until review R4, measured since)
+    near(100 * rel(r.acc_ft, roll), MISS.to_acc_pct[i], MISS_TOL.pct, `row 13 MISS: ${r.acc_ft} ft to 51 KIAS at ${T} °C vs the IM's roll ${roll} (%)`);
     near(r.roll_ft, MISS.to_roll_ft[i], MISS.to_roll_ft[i] * MISS_TOL.rel, `row 13 MISS: the roll at ${T} °C (IM ${roll})`);
     near(r.total_ft, MISS.to_total_ft[i], MISS.to_total_ft[i] * MISS_TOL.rel, `row 13 MISS: to 50 ft at ${T} °C (IM ${total})`);
     near(r.lo_kias, MISS.to_liftoff_kias, 1, `row 13 MISS: the liftoff KIAS (IM ${P.v("spd.short_liftoff")})`);
@@ -160,6 +162,18 @@ test("rows 13, 14: the short-field takeoff and landing at 0..40 °C (roll ±10 %
     lines.push(`${T} °C: TO ${r.acc_ft.toFixed(0)}/${r.roll_ft.toFixed(0)}/${r.total_ft.toFixed(0)} ft (lift-off ${r.lo_kias.toFixed(1)} KIAS); LDG ${l.roll_ft.toFixed(0)}/${l.total_ft.toFixed(0)} ft (touchdown ${l.td_kias.toFixed(1)} KIAS)`);
   });
   t.diagnostic(lines.join("; "));
+});
+
+// review R4: below J 0.3 only the takeoff acceleration shaped the free cubic, and it grew a hump (Ct up 28 % from J 0 to
+// 0.24, the static thrust down to 1800 N): the curve is now flat at J 0 and never rises
+test("eng.prop_ct: flat at J = 0 and never rising on [0, Jz]; the static thrust and figure of merit printed (review R4)", (t) => {
+  const k = P.v("eng.prop_ct"), E = L.E;
+  assert.equal(k[1], 0, "b1: the slope at J = 0");
+  assert.equal(ctRise(k, E.Jz), 0, `Ct rises ${(100 * ctRise(k, E.Jz)).toFixed(1)} % above its static value`);
+  const rho = RHO0, rpm = E.steadyRpm({ throttle: 1, mixture: 1, rho, tas_ms: 0 });
+  const T0 = E.propThrust(rpm, 0, rho), P0 = E.propPower(rpm, 0, rho), fm = T0 ** 1.5 / Math.sqrt(2 * rho * Math.PI * (E.D / 2) ** 2) / P0;
+  const at = (kt) => { const V = kt * KT, n = E.steadyRpm({ throttle: 1, mixture: 1, rho, tas_ms: V }); return E.propThrust(n, V, rho); };
+  t.diagnostic(`static ${T0.toFixed(0)} N at ${rpm.toFixed(0)} RPM (figure of merit ${fm.toFixed(3)}); full throttle at 20/40/51/74 kt: ${[20, 40, 51, 74].map((kt) => at(kt).toFixed(0)).join("/")} N`);
 });
 
 // review R3: fdm.events() empties the queue, so the runs must keep every event they drain; a list read after the loop is
@@ -303,7 +317,7 @@ test("row 19: 15 kt of crosswind, takeoff and wing-low landing: measured (MISS, 
   const b = landing(L, 15, { wind, start_ft: 300, wingLow: -0.8 });
   assert.ok(!a.crashed && !b.crashed && !a.tail_touched, `${a.events} ${b.events}`);
   // the plan's ±3 m and ≤ 90 % of travel are not met by this pilot: its measured values, so a change shows
-  near(a.off_max_m, 10.08, 0.5, "takeoff: off the centreline (plan ±3 m)");
+  near(a.off_max_m, 9.16, 0.5, "takeoff: off the centreline (plan ±3 m)");
   near(b.off_max_m, 34.19, 1, "landing: off the centreline (plan ±3 m)");
   assert.equal(a.ctl_max.rudder, 1, "takeoff: the rudder at its stop");
   t.diagnostic(`takeoff: ${a.off_max_m.toFixed(1)} m off, controls ${JSON.stringify(a.ctl_max)}; landing: ${b.off_max_m.toFixed(1)} m off, controls ${JSON.stringify(b.ctl_max)}`);
