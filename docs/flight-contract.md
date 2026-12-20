@@ -194,7 +194,9 @@ come from the same computer); the IM names only airspeed and altitude. Checked i
 - A card says «لا كهرباء» exactly when its own unit is off (`needsPower` in ui.js, ق50), naming the unit (`PFD`, `COM2`, `XPDR`...).
   The AFCS keys and CWS follow `sim/afcs.js` (`afcsPower`, ق55): `PFD MFD` with both displays off, `AHRS`, `ADC` for the vertical
   modes, `AUTO PILOT` for the AP key only.
-- The status toast sits above an open sheet and lets taps through.
+- The status toast sits above an open sheet and lets taps through. It is placed from the sheet's layout height (`offsetHeight`), not
+  from its sliding position, so it is above the sheet with motion on too (the sheet slides up for 0.24 s); a `ResizeObserver` moves
+  it when the open sheet's height changes.
 - The card is never over the scene (ق57): `createUI({ cardRoot })` puts it in `.fl-dock`, a box over the mode panel's grid area
   (`grid-area: panel`, click-through while no card is open); the card fills that area and scrolls. The stage keeps its size when a
   card opens, and the next element is one tap away. While a card is open it covers the mode tabs (× or Escape closes it). In the

@@ -969,11 +969,16 @@ export function createUI(opts = {}) {
     }
     if (S) for (const s of S.sections) s.refresh();
   }
-  // the toast never covers an open sheet's controls: it sits just above the sheet (and taps go through it in any case)
+  // the toast never covers an open sheet's controls: it sits just above the sheet (and taps go through it in any case). The sheet
+  // is fixed to the bottom, so its layout height is the room it takes; getBoundingClientRect() would include the fl-up slide (a
+  // transform: 100% down when the sheet opens with motion on), which put the toast over the sheet (review of B5). The observer
+  // follows a sheet whose height changes while it is open (a section refreshed, the screen turned).
   function placeToast() {
-    const top = S && !sheetEl.hidden ? sheetEl.getBoundingClientRect().top : 0;
-    toastEl.style.insetBlockEnd = top > 0 ? `${Math.round(Math.max(0, window.innerHeight - top) + 8)}px` : "";
+    const h = S && !sheetEl.hidden ? sheetEl.offsetHeight : 0;
+    toastEl.style.insetBlockEnd = h > 0 ? `${Math.round(h + 8)}px` : "";
   }
+  const sheetRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { if (!dead) placeToast(); }) : null;
+  try { sheetRO?.observe(sheetEl); } catch {}
   function toast(text, ms = 2600) {
     if (dead) return;
     placeToast();
@@ -1001,6 +1006,7 @@ export function createUI(opts = {}) {
       document.removeEventListener("pointerdown", onGesture, true);
       document.removeEventListener("keydown", onGesture, true);
       try { ac?.close(); } catch {}
+      try { sheetRO?.disconnect(); } catch {}
       host.remove(); dock?.remove();
     },
   };

@@ -76,7 +76,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   // a page with the stubs; pg._errs collects console errors and page errors, pg._ck counts /api/cockpit/1 requests
   async function open(o) {
-    const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, isMobile: o.touch, hasTouch: o.touch, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, isMobile: o.touch, hasTouch: o.touch, deviceScaleFactor: 1, reducedMotion: o.motion ? 'no-preference' : 'reduce' });
     const pg = await ctx.newPage();
     pg._errs = [];
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
@@ -875,6 +875,52 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     }
     ok(!pp._errs.length, `subscriber modes: no console or page error ${pp._errs.slice(0, 3).join(' | ')}`);
     await pp.context().close();
+  }
+
+  // ---- motion on (390x844 and 1280x800, no reduced motion): the sheet slides up for 0.24 s. A toast already showing when a sheet
+  // opens, and one that comes while it is open, sit above the sheet (its layout top), during the slide and after it. The review of
+  // B5: the toast was placed from the sliding sheet's top (still below the screen), so with motion on it stayed over the sheet.
+  for (const o of [SIZES[1], DESK]) {
+    const tag = `${o.w}x${o.h}`, pm = await open({ ...o, paid: false, motion: true });
+    await pm.click('[data-enter]'); await pm.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pm.waitForTimeout(300);
+    const motionOn = await pm.evaluate(() => matchMedia('(prefers-reduced-motion: no-preference)').matches);
+    // a button that opens a sheet: a group's, else a knob's or a lever's own one, at the first view that has one with a free centre
+    const sheetKinds = ROWS.filter((c) => ['encoder', 'slider', 'detents', 'pad'].includes(kindOf(c))).map((c) => c.id);
+    let at = null;
+    for (const v of await views(pm)) {
+      await view(pm, v);
+      at = await pm.evaluate((ok) => {
+        window.__flight.hits();
+        const free = (el) => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return document.elementFromPoint(x, y) === el ? { x, y } : null; };
+        for (const el of document.querySelectorAll('.fl-hit[data-kind="group"]')) { const p = free(el); if (p) return p; }
+        for (const el of document.querySelectorAll('.fl-hit[data-kind="one"]')) { if (!ok.includes(el.dataset.ids)) continue; const p = free(el); if (p) return p; }
+        return null;
+      }, sheetKinds);
+      if (at) break;
+    }
+    const geo = () => pm.evaluate(() => {
+      const t = document.querySelector('.fl-toast'), s = document.querySelector('.fl-sheet'), tr = t.getBoundingClientRect();
+      const top = s.hidden ? null : innerHeight - s.offsetHeight;   // the open sheet's top when it has slid up
+      return { on: t.hasAttribute('data-on'), text: t.textContent, bottom: Math.round(tr.bottom), top: top == null ? null : Math.round(top), shown: s.hidden ? null : Math.round(s.getBoundingClientRect().top), anim: s.getAnimations().length };
+    });
+    const above = (g) => g.on && g.top != null && g.bottom <= g.top + 1;
+    const res = {};
+    if (at) {
+      await pm.evaluate(() => window.__flight.set('master_bat', 'ON')); await pm.waitForTimeout(300);   // its news: a toast
+      const g0 = await geo();
+      if (o.touch) await pm.touchscreen.tap(at.x, at.y); else await pm.mouse.click(at.x, at.y);
+      const g1 = await geo(); await pm.waitForTimeout(600); const g2 = await geo();
+      res.first = { g0, g1, g2, ok: g0.on && above(g1) && above(g2) };
+      await pm.screenshot({ path: path.join(SHOTS, `${tag}-motion-toast.png`) });
+      await pm.evaluate(() => { window.__flight.set('stby_batt', 'ARM'); window.__flight.set('master_bat', 'OFF'); }); await pm.waitForTimeout(400);
+      const g3 = await geo();   // a new toast while it is open (the standby battery takes the essential bus)
+      res.then = { g3, ok: above(g3) && g3.text !== g0.text };
+      await closeAll(pm);
+      await pm.evaluate(() => window.__flight.set('stby_batt', 'OFF'));
+    }
+    ok(motionOn && at && res.first.ok && res.then.ok, `${tag} motion on: a toast showing when a sheet slides up, and one that comes while it is open, sit above the sheet ${JSON.stringify({ motionOn, at, ...res })}`);
+    ok(!pm._errs.length, `${tag} motion on: no console or page error ${pm._errs.slice(0, 3).join(' | ')}`);
+    await pm.context().close();
   }
 
   // ---- page details (1280x800, a visitor): the honest start card, the altimeters at the field elevation, the airspeed at a stop,
