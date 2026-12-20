@@ -15,7 +15,7 @@
 //   MFD_BODY, MFD_PANEL    the rects of the page body and of the right-hand panel (tests and screenshots)
 
 import { C, D2R, clamp, num, isNum, wrap, sdiff, hdg3, text, box, seg, poly, polar, planeShape, panel, field, restore } from "./draw2d.js";
-import { drawWindowSet, listRows, hms, nm, deg, noticeText, rangeLabel, posOf, freqTxt, textW } from "./pfd_av.js";
+import { drawWindowSet, listRows, hms, nm, deg, noticeText, rangeLabel, posOf, freqTxt, textW, editField } from "./pfd_av.js";
 import { createNav } from "../../../sim/nav.js";
 
 const TOP_H = 58, SOFT_Y = 736, X0 = 235, X1 = 1024, TITLE_H = 26;
@@ -380,11 +380,6 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
     const w = wSide || (maxW > 0 ? Math.min(maxW, textW(ctx, s, px)) : textW(ctx, s, px));
     if (x + dx + w > R.x + R.w - 4 && x - dx - w >= R.x + 4) text(ctx, s, x - dx, y, px, col, "right", 700, maxW);
     else text(ctx, s, x + dx, y, px, col, "left", 700, maxW);
-  }
-  function editField(ctx, s, x, y, px, charPos) {
-    const t = String(s || "_"), pre = textW(ctx, t.slice(0, charPos), px), cw = Math.max(px * 0.6, textW(ctx, t.charAt(charPos) || "_", px));
-    text(ctx, t, x, y, px, C.cyan);
-    if (isNum(charPos)) box(ctx, x + pre - 2, y - px / 2 - 3, cw + 4, px + 6, null, C.cyan, 2, 2);
   }
 
   // ------------------------------------------------------------------------------------------------ pages

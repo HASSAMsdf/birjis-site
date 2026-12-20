@@ -127,6 +127,13 @@ export function freqTxt(v, dec) {
   return dec === 3 ? "---.---" : "---.--";
 }
 export function textW(ctx, s, px) { setFont(ctx, px, 700); return ctx.measureText ? ctx.measureText(String(s)).width : String(s).length * px * 0.58; }
+// an identifier being typed (CRG p36: the small knob opens a blank entry): the letters so far in cyan and an outline
+// box at the character the knob changes, unlike the filled cursor of a field that is only selected (PFD and MFD)
+export function editField(ctx, s, x, y, px, charPos) {
+  const t = String(s || "_"), pre = textW(ctx, t.slice(0, charPos), px), cw = Math.max(px * 0.6, textW(ctx, t.charAt(charPos) || "_", px));
+  text(ctx, t, x, y, px, C.cyan);
+  if (isNum(charPos)) box(ctx, x + pre - 2, y - px / 2 - 3, cw + 4, px + 6, null, C.cyan, 2, 2);
+}
 function arrowRight(ctx, x, y, w, color) {
   seg(ctx, x, y, x + w - 6, y, color, 2.5);
   poly(ctx, [x + w, y, x + w - 9, y - 6, x + w - 9, y + 6], color, null);
@@ -564,7 +571,12 @@ function winFpl(ctx, b, w, on) {
   const first = clamp(foc - Math.floor(max / 2), 0, Math.max(0, rows.length - max));
   rows.slice(first, first + max).forEach((r, i) => {
     const y = y0 + i * ROW + ROW / 2, k = first + i;
-    if (r.empty || r.ins) { field(ctx, r.ins ? (r.ins.text || "_____") : "_____", b.x + 22, y, 16, C.cyan, "left", on); return; }
+    if (r.ins) {   // a new waypoint being entered: the letters and the character box, then the identifier to confirm
+      if (r.ins.stage === "ident") editField(ctx, r.ins.text, b.x + 22, y, 16, r.ins.charPos);
+      else { field(ctx, String(r.ins.text || ""), b.x + 22, y, 16, C.cyan, "left", true, 90); text(ctx, "ENT TO INSERT", b.x + b.w - 8, y, 11, C.grey, "right"); }
+      return;
+    }
+    if (r.empty) { field(ctx, "_____", b.x + 22, y, 16, C.cyan, "left", on); return; }
     const L = r.L, act = !!L.active, col = act ? C.magenta : C.white;
     if (act) poly(ctx, [b.x + 6, y - 6, b.x + 16, y, b.x + 6, y + 6], C.magenta, null);
     if (L.seg === "apr" && k > 0 && rows[k - 1].L && rows[k - 1].L.seg !== "apr") seg(ctx, b.x + 4, y - ROW / 2, b.x + b.w - 4, y - ROW / 2, C.dim, 1);

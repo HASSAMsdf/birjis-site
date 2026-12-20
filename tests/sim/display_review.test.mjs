@@ -11,7 +11,7 @@ import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
 import { createDisplays } from "../../site/v2/flight/displays.js";
 import { createMfdPainter } from "../../site/v2/flight/mfd_av.js";
-import { avView } from "../../site/v2/flight/pfd_av.js";
+import { avView, drawWindowSet } from "../../site/v2/flight/pfd_av.js";
 import { num } from "../../site/v2/flight/draw2d.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -94,6 +94,16 @@ function mfdPage(s, env = PARKED, now = 0) {
   return { ops: PAGE_CANVAS.ops.join("\n"), log: PAGE_CANVAS.log.slice() };
 }
 const has = (log, str, where = () => true) => log.some((e) => e.s === str && where(e));
+// the PFD's window alone, in its place on the PFD (the window box of the layout; no clock, no attitude)
+const WIN_BOX = { x: 803, y: 512, w: 217, h: 184 }, WIN_CANVAS = recCanvas(1024, 768);
+function pfdWin(s, env = PARKED) {
+  const A = avView(viewOf(s, env)), g = WIN_CANVAS.getContext("2d");
+  WIN_CANVAS.ops.length = 0; WIN_CANVAS.log.length = 0;
+  Object.assign(g, { fillStyle: "#000", strokeStyle: "#000", lineWidth: 1, font: "", textAlign: "left", __font: "" });
+  drawWindowSet(g, WIN_BOX, A.pfd, A);
+  return { ops: WIN_CANVAS.ops.join("\n"), log: WIN_CANVAS.log.slice() };
+}
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
 // ---------------------------------------------------------------------------------------------------- transponder
 test("transponder: the avionics switched on in the air (cold aircraft, FLIGHT) start in ALT and reply; again after the bus is cycled", () => {
@@ -218,4 +228,36 @@ test("traffic map: the joystick steps the ring pairs (2/6 NM first, CRG p76-77) 
   // the choice stays with the page
   gotoPage(s, "nav_map", FLIGHT); gotoPage(s, "traffic_map", FLIGHT);
   assert.deepEqual(T().rings_nm, pairs[pairs.length - 1]);
+});
+
+// ---------------------------------------------------------------------------------------------------- PFD flight plan entry
+test("PFD flight plan window, empty plan: the first small-knob click shows a blank entry unlike the empty row (CRG p36); letters and ENT TO INSERT follow", () => {
+  const s = powered();
+  press(s, "fpl");
+  const w = () => s.out.av.pfd.window;
+  assert.equal(w().kind, "fpl"); assert.equal(w().legs.length, 0);
+  const empty = pfdWin(s);
+  assert.ok(has(empty.log, "_____"), "the empty row");
+  turn(s, "fms_inner", 1);
+  assert.equal(w().ins.stage, "ident", "the first click opens the entry");
+  const blank = pfdWin(s);
+  assert.notEqual(blank.ops, empty.ops, "the first click changes the picture");
+  assert.ok(!has(blank.log, "_____") && has(blank.log, "_"), "a one-character blank with its box, not the empty row again");
+  // each letter shows; the character box moves with the large knob
+  const typed = [];
+  for (const ch of HOME_APT.ident) {
+    turn(s, "fms_inner", ALPHA.indexOf(ch) + 1);
+    typed.push(ch);
+    assert.ok(has(pfdWin(s).log, typed.join("")), `typed ${typed.join("")}`);
+    turn(s, "fms_outer", 1);
+  }
+  press(s, "ent");
+  assert.equal(w().ins.stage, "confirm");
+  const conf = pfdWin(s);
+  const t = conf.log.find((e) => e.s === "ENT TO INSERT");
+  assert.ok(t, "the confirmation line");
+  const id = conf.log.find((e) => e.s === HOME_APT.ident);
+  assert.ok(id && t.x <= WIN_BOX.x + WIN_BOX.w && id.x >= WIN_BOX.x, "inside the window");
+  press(s, "ent");
+  assert.deepEqual(w().legs.map((L) => L.ident), [HOME_APT.ident], "inserted");
 });
