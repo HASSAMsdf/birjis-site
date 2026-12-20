@@ -186,6 +186,12 @@ test("derivative signs by finite differences (plan §3 test 17) and the controls
   assert.ok(M(kin(V, al), { ...CTL0, rudder: 0.5 })[2] > 0, "right pedal: yaw right");
   // travel limits: full pull already at the elevator stop, nose-up trim cannot add to it
   assert.deepEqual(M(kin(V, al), { ...CTL0, elevator: 1, trim: 1 }), M(kin(V, al), { ...CTL0, elevator: 1 }));
+  // inputs past ±1 (a pilot input plus an autopilot servo, F12) stop at the surface's travel: aileron, rudder, elevator, trim
+  for (const [k, x] of [["aileron", 1.5], ["aileron", -1.5], ["rudder", 1.7], ["rudder", -1.7], ["elevator", 1.5], ["elevator", -1.5], ["trim", 3], ["trim", -3]]) {
+    assert.deepEqual(run(kin(V, al), { ...CTL0, [k]: x }), run(kin(V, al), { ...CTL0, [k]: Math.sign(x) }), `${k} ${x} = ${k} ${Math.sign(x)}`);
+  }
+  // trim past its stop cannot take the elevator past the full-down input's angle either
+  assert.deepEqual(M(kin(V, al), { ...CTL0, elevator: -1, trim: 3 }), M(kin(V, al), { ...CTL0, elevator: -1, trim: 1 }), "trim 3 = trim 1 with full push");
   const fMax = Math.max(...v("flaps.positions"));
   assert.deepEqual(run(kin(V, al), { ...CTL0, flaps_deg: fMax + 15 }), run(kin(V, al), { ...CTL0, flaps_deg: fMax }), "flaps held at their stop");
   assert.deepEqual(run(kin(V, al), { ...CTL0, flaps_deg: -5 }), run(kin(V, al)), "no negative flap");

@@ -275,9 +275,11 @@ export function aeroLoads(af, mp, kin, air, wind, ctl, eng, out) {
   const R20 = R[2][0], R21 = R[2][1], R22 = R[2][2];
   const b = c.b;
 
-  // controls (degrees → radians; TE down / TE right positive in each strip's frame)
+  // controls (degrees → radians; TE down / TE right positive in each strip's frame); every input held to −1..1 (a pilot input
+  // plus an autopilot servo can pass 1), so no surface goes past its travel
   const ce = ctl || {};
-  const el = ce.elevator || 0, ai = ce.aileron || 0, ru = ce.rudder || 0, tr = ce.trim || 0, flap = ce.flaps_deg > 0 ? Math.min(ce.flaps_deg, c.flapMax) : 0;
+  const el = clamp(ce.elevator || 0, -1, 1), ai = clamp(ce.aileron || 0, -1, 1), ru = clamp(ce.rudder || 0, -1, 1), tr = clamp(ce.trim || 0, -1, 1);
+  const flap = ce.flaps_deg > 0 ? Math.min(ce.flaps_deg, c.flapMax) : 0;
   const trimUp = tr >= 0 ? tr * c.trim[1] : tr * c.trim[0];
   const eUp = clamp(trimUp + (el >= 0 ? el * c.elev[0] : el * c.elev[1]), -c.elev[1], c.elev[0]);
   const dElev = -eUp * DEG;

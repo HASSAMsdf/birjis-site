@@ -1148,6 +1148,8 @@ Extensions of the sections above, as built in F3–F4 (decisions ق79–ق84). N
   against its stall, so one threshold `fdm.horn_alpha_deg` works at every flap angle (ق84).
 - Control deflections (degrees from `surf.*`, `fdm.trim_elev_deg` = [nose-down, nose-up] trim offset): elevator TE up =
   `trim·travel + elevator·(surf.elevator_deg[0] up | [1] down)`, clamped to the travel; aileron +1 = right aileron TE up by
-  `surf.aileron_deg[0]`, left TE down by `[1]`; rudder +1 = TE right. `ctl.flaps_deg` is clamped to 0..last `flaps.positions`.
+  `surf.aileron_deg[0]`, left TE down by `[1]`; rudder +1 = TE right. `ctl.elevator`, `aileron`, `rudder` and `trim` are each
+  held to −1..1 first (a pilot input plus an autopilot servo may pass 1; no surface goes past its travel). `ctl.flaps_deg` is
+  clamped to 0..last `flaps.positions`.
 - `export const PROP_SPIN = 1` (clockwise from the seat, PHAK 5-31): the torque reaction is −Q about +x (rolls left).
   Helpers exported for tests and F10: `helmbold(A)`, `camberTheory(m, p)`, `flapTheory(E)`, `geFactor(h_over_b)`.
