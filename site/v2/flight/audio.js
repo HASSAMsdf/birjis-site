@@ -13,7 +13,10 @@
 //              rumble: { gain, lp }, flap: { gain, f }, horn: { gain, f }, apDisc: { gain, f },
 //              marker: { gain, f, code, key }, elt: { gain, sweep: [hi, lo, period_s] },
 //              triggers: [{ voice: "chirp", gain, dur } | { voice: "ident", f, morse, gain, unit_s }],
-//              state: { apDisc, apDiscUntil } }
+//              state: { apDisc, apDiscLeft } }
+//        the autopilot tone's duration counts down on env.t from the frame its event arrives (apDiscLeft, s): the event's
+//        own t is the systems' clock, which starts again at 0 with each new systems object (hook.airStart(), trim())
+//        while env.t runs on; a clock taken back (a restore) counts as no time
 //   morsePattern(morse, unit_s) → [[on_s, off_s], ...]    morse = sim/radios.js morseOf() (".- -.." : letters by spaces)
 //   markerPattern(code, key) → [[on_s, off_s], ...]       one repeat of a marker's keying (AIM TBL 1-1-9's codes)
 //
@@ -126,14 +129,16 @@ export function soundParams(out = {}, env = {}, events = [], prev = null, K) {
   // the ELT heard on a COM tuned to it: a downward sweep, at that COM's volume
   const eltA = av.elt || {};
   const elt = { gain: eltA.heard ? M.avionics * clamp(num(eltA.vol, 1), 0, 1) : 0, sweep: K.eltSweep };
-  // the autopilot disconnect tone: on from its event until its off event (or afcs.disc_tone_s, the normal disconnect)
-  let apOn = prev ? !!prev.state.apDisc : false, apUntil = prev ? prev.state.apDiscUntil : null;
+  // the autopilot disconnect tone: on from its event until its off event (or afcs.disc_tone_s, the normal disconnect),
+  // counted on this clock (env.t): the time since the last frame, none when the clock went back
+  let apOn = prev ? !!prev.state.apDisc : false, apLeft = prev ? prev.state.apDiscLeft : null;
+  if (apLeft != null) apLeft -= prev && isNum(prev.t) ? Math.max(0, t - prev.t) : 0;
   const triggers = [];
   let sink = -1;
   for (const e of events || []) {
     if (!e) continue;
     if (e.kind === "sound" && e.sound === "ap_disconnect") {
-      if (e.on) { apOn = true; apUntil = isNum(e.dur_s) ? num(e.t, t) + e.dur_s : null; } else { apOn = false; apUntil = null; }
+      if (e.on) { apOn = true; apLeft = isNum(e.dur_s) ? e.dur_s : null; } else { apOn = false; apLeft = null; }
     } else if (e.kind === "sound" && e.sound === "ident" && e.morse) {
       const dme = String(e.radio || "").toUpperCase() === "DME";
       triggers.push({ voice: "ident", f: K.identHz[dme ? 1 : 0], morse: e.morse, gain: M.avionics * clamp(num(e.vol, 1), 0, 1), unit_s: 1.2 / K.morseWpm, radio: e.radio || null });
@@ -143,9 +148,9 @@ export function soundParams(out = {}, env = {}, events = [], prev = null, K) {
   // sink rate, full at the landing-gear limit (limit.sink_fps)
   const k = clamp(sink / K.sinkRef, 0, 1);
   if (k > CHIRP_MIN) triggers.push({ voice: "chirp", gain: M.chirp * k, dur: K.chirpS * (0.6 + 0.4 * k), sink_fps: sink });
-  if (apOn && apUntil != null && t > apUntil) { apOn = false; apUntil = null; }
+  if (apOn && apLeft != null && apLeft < 0) { apOn = false; apLeft = null; }
   const apDisc = { gain: apOn ? M.avionics : 0, f: K.apDiscHz };
-  return { t, engine, starter, wind, rumble, flap, horn, apDisc, marker, elt, triggers, state: { apDisc: apOn, apDiscUntil: apUntil } };
+  return { t, engine, starter, wind, rumble, flap, horn, apDisc, marker, elt, triggers, state: { apDisc: apOn, apDiscLeft: apLeft } };
 }
 
 // ------------------------------------------------------------------------------------------------ the WebAudio graph

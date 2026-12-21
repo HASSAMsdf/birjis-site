@@ -12,6 +12,13 @@ import { fileURLToPath } from "node:url";
 import { soundParams, audioConsts, engineF0, morsePattern, markerPattern, MIX, VOICES } from "../../site/v2/flight/audio.js";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
+import { createLoop } from "../../sim/loop.js";
+import { createSimHook } from "../../sim/hook.js";
+import { createFdm } from "../../sim/fdm.js";
+import { createAirdata } from "../../sim/airdata.js";
+import { createAutopilot } from "../../sim/autopilot.js";
+import { createGround } from "../../sim/ground.js";
+import { createNav } from "../../sim/nav.js";
 import { morseOf } from "../../sim/radios.js";
 import { createColdFlight, flightData } from "./lib/cold_flight.mjs";
 
@@ -146,8 +153,60 @@ test("the autopilot disconnect tone: on from its event for afcs.disc_tone_s, or 
   at(5, [{ t: 5, kind: "sound", src: "sys", sound: "ap_disconnect", on: true, abnormal: true, dur_s: null }]);
   assert.equal(at(50).apDisc.gain, K.mix.avionics, "abnormal: still on");
   assert.equal(at(51, [{ t: 51, kind: "sound", src: "sys", sound: "ap_disconnect", on: false }]).apDisc.gain, 0, "the off event");
-  assert.deepEqual(prev.state, { apDisc: false, apDiscUntil: null });
+  assert.deepEqual(prev.state, { apDisc: false, apDiscLeft: null });
   assert.equal(at(52).apDisc.f, P.v("audio.ap_disc_hz"));
+});
+
+test("the disconnect tone is timed on the page's clock (env.t), from the frame its event arrives: the event's own t (the systems' clock) is not used", () => {
+  // review F1: hook.airStart() makes new systems whose clock starts again at 0 while the loop's clock (env.t) runs on, and a
+  // restore can take env.t back; the tone must still last afcs.disc_tone_s
+  const disc = P.v("afcs.disc_tone_s");
+  const on = (t) => ({ t, kind: "sound", src: "sys", sound: "ap_disconnect", on: true, abnormal: false, why: "ap_key", dur_s: disc });
+  const heard = (frames) => { let prev = null; return frames.map(([t, evs]) => (prev = soundParams(outOf(), envOf({ t }), evs || [], prev, K)).apDisc.gain > 0); };
+  // the systems' clock far behind the loop's (an air start after 120 s on the ramp): the tone is heard, for its duration
+  assert.deepEqual(heard([[122, [on(7)]], [122 + disc / 2], [122 + disc - 0.01], [122 + disc + 0.01]]), [true, true, true, false], "systems' clock behind");
+  // the systems' clock ahead (just after an air start): it ends after its duration, not at e.t + dur_s
+  assert.deepEqual(heard([[2, [on(7)]], [2 + disc / 2], [2 + disc + 0.01], [7 + disc - 0.01]]), [true, true, false, false], "systems' clock ahead");
+  // the page's clock taken back while it sounds (a restore): it still ends after its duration
+  assert.deepEqual(heard([[100, [on(100)]], [100 + disc / 2], [0], [disc / 2 - 0.01], [disc / 2 + 0.01], [50]]), [true, true, true, true, false, false], "clock taken back");
+  // the state carried to the next frame is plain JSON
+  const p = soundParams(outOf(), envOf({ t: 3 }), [on(0)], null, K);
+  assert.deepEqual(JSON.parse(JSON.stringify(p.state)), p.state);
+});
+
+test("the disconnect tone through sim/loop.js and sim/hook.js: an air start after time on the ramp, then the AP key twice", () => {
+  // the page's rig (tests/sim/hook.test.mjs, docs/flight-contract.md «audio.js»): the events drained once a frame and the
+  // sound parameters made from sys.out, loop.env and fdm.sens().horn
+  const CONTROLS = J("data/cockpit-controls.json"), AV = J("data/avionics.json"), W = J("data/world.json"), PK = W.airports[0].parking[0];
+  const ground = createGround(W, createNav(W));
+  const makeSys = (start, env) => createSystems(P, { controls: CONTROLS, variant: "2017-2022", seed: 1, start, env, avionics: AV, world: W });
+  for (const ramp_s of [0.01, 10]) {
+    const fdm = createFdm(P, { ground, world: W, state: { x_m: PK.pos[0], z_m: PK.pos[1], hdg_deg: PK.hdg, onGround: true } });
+    fdm.setChocks(true);
+    const loop = createLoop({ P, sys: makeSys("cold"), fdm, airdata: createAirdata(P), autopilot: createAutopilot(P) });
+    const hook = createSimHook({ P, loop, world: W, makeSys, onSys: () => {} });
+    hook.pause(); hook.step(Math.round(ramp_s * 120)); loop.events();
+    assert.ok(hook.airStart().ok, "air start");
+    let prev = null, onFrames = 0, evT = null;
+    const frames = (n) => {
+      for (let i = 0; i < n; i++) {
+        hook.step(2);
+        const evs = loop.events();
+        for (const e of evs) if (e.kind === "sound" && e.sound === "ap_disconnect" && e.on) evT = [e.t, loop.env.t];
+        prev = soundParams(loop.sys.out, { ...loop.env, horn: fdm.sens().horn }, evs, prev, K);
+        if (prev.apDisc.gain > 0) onFrames++;
+      }
+    };
+    frames(60);
+    loop.sys.press("ap.key_ap"); loop.sys.release("ap.key_ap");
+    frames(60);
+    assert.equal(loop.sys.out.av.ap.on, true, "the AP engaged");
+    onFrames = 0;
+    loop.sys.press("ap.key_ap"); loop.sys.release("ap.key_ap");
+    frames(60 * 4);
+    assert.ok(evT && Math.abs(evT[0] - evT[1]) > 1, `the two clocks differ here (${evT})`);
+    near(onFrames / 60, P.v("afcs.disc_tone_s"), 0.05, `the tone heard (s) after ${ramp_s} s on the ramp`);
+  }
 });
 
 test("the ELT heard on a COM: a downward sweep at that COM's volume", () => {

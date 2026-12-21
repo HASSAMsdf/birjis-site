@@ -2013,6 +2013,10 @@ audio.setPaused(simPaused); audio.setVolume(v); audio.mute(m);   // from the pag
   state }` (plain JSON). `f0 = engineF0(rpm, K)` = rpm/30. Events read: fdm `touchdown` (`sink_fps`: one chirp a frame,
   full at `limit.sink_fps`), sys `sound` with `sound: "ident"` (`radio`, `morse`, `vol`) and `"ap_disconnect"` (`on`,
   `dur_s`). The marker from `out.av.audio.markerTone` ("O" | "M" | "I"), the ELT from `out.av.audio.elt`.
+- The disconnect tone's `dur_s` counts down on `env.t` from the frame its event arrives (`state.apDiscLeft`, s); the
+  event's own `t` is not read: it is the systems' clock, which starts again at 0 with each new systems object
+  (`hook.airStart()`, `hook.trim()`), while `env.t` runs on. A frame whose `env.t` is behind the last one (a restore)
+  counts as no time (review F1 of lane 2).
 - Helpers: `morsePattern(morse, unit_s)`, `markerPattern(code, key)`, `MIX`, `VOICES`.
 - `createAudio({ P, volume, muted, ctx?, only? })` → `{ update, unlock, attachUnlock, setVolume, mute, setPaused, state,
   dispose, context, consts }`. The context suspends while `document.hidden` and resumes after (a context the page passes
