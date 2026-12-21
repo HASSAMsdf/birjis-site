@@ -80,6 +80,13 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       ok(COVERS.every((i) => o0.items.includes(i)) && planted.length === 1, `${tag} the free flight's walk: the ${COVERS.length} covers and one defect planted (${planted.join(', ')})`);
       ok(o0.holds.wheels && o0.chocks && o0.pitot === true, `${tag} the covers hold: the wheels (loop chocks ${o0.chocks}) and the pitot blocked (${o0.pitot})`);
       ok(ck >= 1, `${tag} the card words asked of GET /api/cockpit/1 (${ck} requests)`);
+      // the area arrows point the RTL way: «السابقة» at the inline start (right) points right, «التالية» at the end points left
+      // (the arrow is written as in English and base.css's .dir-icon mirrors it in RTL)
+      const arw = await ev(() => { const look = (sel) => { const b = document.querySelector(sel), i = b.querySelector('.dir-icon'), r = b.getBoundingClientRect();
+          const m = getComputedStyle(i).transform, flip = /^matrix\(-1,/.test(m), g = i.textContent.trim(); return { x: r.x + r.width / 2, g, flip, shows: flip ? (g === '←' ? '→' : g === '→' ? '←' : g) : g }; };
+        return { dir: getComputedStyle(document.querySelector('.fl-walk-bar')).direction, prev: look('[data-wprev]'), next: look('[data-wnext]') }; });
+      ok(arw.dir === 'rtl' && arw.prev.x > arw.next.x && arw.prev.shows === '→' && arw.next.shows === '←',
+        `${tag} the area arrows: ${arw.dir}, previous at x ${Math.round(arw.prev.x)} shows ${arw.prev.shows} (written ${arw.prev.g}), next at x ${Math.round(arw.next.x)} shows ${arw.next.shows} (written ${arw.next.g})`);
       // ---- every item, area by area
       const set = await ev((ids) => window.__flight.walk.setItems(ids), ITEM_IDS); await frames(3);
       ok(JSON.stringify(set) === JSON.stringify(ITEM_IDS), `${tag} setItems: all ${set.length} items planted`);

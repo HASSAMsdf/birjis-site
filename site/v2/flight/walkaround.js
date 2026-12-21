@@ -44,9 +44,9 @@ export function createWalkUI(o = {}) {
   el.className = "fl-walk"; el.dir = "rtl"; el.lang = "ar"; el.hidden = true;
   el.setAttribute("role", "region"); el.setAttribute("aria-label", AR.title);
   el.innerHTML = `<div class="fl-walk-layer" dir="ltr"><svg class="fl-walk-lines" aria-hidden="true"></svg><div class="fl-walk-pts" role="group" aria-label="${AR.points}"></div></div>
-<div class="fl-walk-bar"><button type="button" class="fl-ib" data-wprev aria-label="${AR.prev}"><span class="dir-icon" aria-hidden="true">→</span></button>
+<div class="fl-walk-bar"><button type="button" class="fl-ib" data-wprev aria-label="${AR.prev}"><span class="dir-icon" aria-hidden="true">←</span></button>
 <p class="fl-walk-area" aria-live="polite"><span data-warea></span> <bdi dir="ltr" data-wnum></bdi></p>
-<button type="button" class="fl-ib" data-wnext aria-label="${AR.next}"><span class="dir-icon" aria-hidden="true">←</span></button>
+<button type="button" class="fl-ib" data-wnext aria-label="${AR.next}"><span class="dir-icon" aria-hidden="true">→</span></button>
 <p class="fl-walk-prog" data-wprog></p><button type="button" class="btn ghost fl-walk-end" data-wend>${AR.end}</button></div>
 <section class="fl-walk-card" role="dialog" aria-labelledby="flWalkT" hidden><div class="fl-walk-head"><h3 id="flWalkT" tabindex="-1"></h3><button type="button" class="fl-ib" data-wclose aria-label="${AR.close}">×</button></div>
 <p class="fl-walk-check" data-wcheck></p><div class="fl-walk-seen" data-wseen></div><p class="fl-walk-why" data-wwhy hidden></p>
