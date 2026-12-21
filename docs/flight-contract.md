@@ -2399,9 +2399,12 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   72 k triangles; 33 draw calls in the seat (12 the world's), 29 outside; the exterior 17 meshes, 16 draw calls, built
   in 170–190 ms. 844x390, quality low: ≈ 18–20 frames a second at real time, world ≈ 22 k triangles. The flight bundle
   grew from 1.45 MB to 1.54 MB.
-- With the touch overlay shown, 33 of 35 hit buttons answer at their centre at 1280x800 lined up on 27 (the MFD's lower
-  right keys under the yoke pad's «ثبّت», the flaps knob under the pad); 8 of 14 at 844x390. «أدوات» hides the overlay
-  and then all of them answer (ق126).
+- With the touch overlay shown, lined up on 27 in the eye view (review F6: «covered» = the hit button's centre is under the
+  overlay, «answering» = the rest): 1280x800 covered 2, answering 33 of 35 (the MFD's lower right keys under the yoke pad's
+  «ثبّت», the flaps knob under the pad); 915x412 covered 5, answering 10 of 15; 844x390 covered 6, answering 8 of 14 (the
+  MFD bezel cluster and the GI 275 group under «ثبّت», the MFD softkeys and the hand mic under the yoke pad, the yoke's two
+  buttons under the yoke pad and the rudder strip; 915x412 the same without the bezel cluster). «أدوات» hides the overlay
+  and then all of them answer (ق126); a layout that needs no hiding is not done.
 
 - C2, CPU ×4 (`tests/flight_perf_test.js`), cockpit eye: draw calls 32–35, triangles 30–33 k (phone, low)
   and 75–83 k (desktop, high); the world ≈ 22 k (phone). Chase and tower: 24–29 calls, 37–43 k (phone) and 83–100 k
