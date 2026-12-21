@@ -352,6 +352,59 @@ test("the auto-rudder on the live aircraft: a 25° turn and back, the ball neare
   }
 });
 
+// review F6: the hook's trim (and a cockpit sheet) leave the yoke and the rudder off the centre; the pad and the strip add to
+// that rest and spring back to it exactly, never to 0 (the trimmed aileron and rudder are not thrown away by a touch)
+test("a trimmed yoke and rudder are the rest: the pad and the strip add to them and spring back to them, not to 0 (review F6)", () => {
+  const tau = P.v("input.spring_tau_s"), n = Math.ceil((tau * Math.log(1 / 0.002)) / FRAME) + 1;
+  for (const autoRudderOn of [false, true]) {
+    const { loop, hook } = rig();
+    hook.airStart();
+    hook.trim({ kias: 70, alt_ft: 3000 });
+    hook.pause();
+    const sys = loop.sys, y0 = sys.sw["ctl.yoke"].slice(), r0 = sys.sw["ctl.pedals"][0];
+    assert.ok(Math.abs(y0[1]) > 0.01 && Math.abs(r0) > 0.01, `the trim holds an aileron and a rudder: ${y0} ${r0}`);
+    const air = { onGround: false, slip: 0 };
+    const m = createInputModel({ P, controls: CONTROLS, settings: { autoRudder: autoRudderOn, yokeSens: "high" } });
+    assert.equal(ticks(m, sys, 30, air).length, 0, `${autoRudderOn}: at rest after the trim nothing is written`);
+    // the pad: the rest plus the curve (yokeSens high = linear), then back to the rest exactly
+    const size = 200, full = size * PAD_FULL;
+    apply(sys, m.pointer("yoke", "start", { size }, sys.sw));
+    apply(sys, m.pointer("yoke", "move", { dx: 0.2 * full, dy: -0.1 * full, size }, sys.sw));
+    assert.ok(near(sys.sw["ctl.yoke"][0], y0[0] - 0.1, 1e-12) && near(sys.sw["ctl.yoke"][1], y0[1] + 0.2, 1e-12), `rest + drag: ${sys.sw["ctl.yoke"]}`);
+    apply(sys, m.pointer("yoke", "end", {}, sys.sw));
+    ticks(m, sys, n, air);
+    assert.deepEqual(sys.sw["ctl.yoke"], y0, `${autoRudderOn}: the pad let go, back to the trimmed yoke`);
+    // the keys too: a held roll key, let go
+    m.key("ArrowLeft", true, {}, sys.sw);
+    ticks(m, sys, 20, air);
+    assert.ok(sys.sw["ctl.yoke"][1] < y0[1] - 0.05, "a roll key moves from the rest");
+    apply(sys, m.key("ArrowLeft", false, {}, sys.sw).sets);
+    ticks(m, sys, n, air);
+    assert.deepEqual(sys.sw["ctl.yoke"], y0, `${autoRudderOn}: the key let go, back to the trimmed yoke`);
+    // the rudder strip: the rest plus the drag, then back to the rest (the auto-rudder, on, takes over from it at 0 slip)
+    apply(sys, m.pointer("rudder", "start", { size: 300 }, sys.sw));
+    apply(sys, m.pointer("rudder", "move", { dx: 75, size: 300 }, sys.sw));
+    assert.ok(near(sys.sw["ctl.pedals"][0], r0 + 0.5, 1e-12), `rest + strip: ${sys.sw["ctl.pedals"][0]}`);
+    apply(sys, m.pointer("rudder", "end", {}, sys.sw));
+    ticks(m, sys, n, air);
+    // (the auto-rudder, on, takes the rudder over without a jump once the player's is under PILOT_RUDDER_DEAD: it then holds
+    // what was there, within that band of the rest, and moves it with the ball)
+    if (autoRudderOn) assert.ok(Math.abs(sys.sw["ctl.pedals"][0] - r0) < PILOT_RUDDER_DEAD, `the strip let go, the auto-rudder holds near the trimmed rudder: ${sys.sw["ctl.pedals"][0]} ${r0}`);
+    else assert.equal(sys.sw["ctl.pedals"][0], r0, "the strip let go, back to the trimmed rudder");
+    assert.equal(ticks(m, sys, 30, air).length, 0, "and quiet again");
+  }
+  // a cockpit sheet's yoke is the rest too
+  const sys = sysRunning();
+  const m = createInputModel({ P, controls: CONTROLS, settings: { yokeSens: "high" } });
+  sys.set("yoke", [0.1, -0.05]);
+  apply(sys, m.pointer("yoke", "start", { size: 100 }, sys.sw));
+  apply(sys, m.pointer("yoke", "move", { dx: 0, dy: 100 * PAD_FULL * 0.5, size: 100 }, sys.sw));
+  assert.ok(near(sys.sw["ctl.yoke"][0], 0.6, 1e-12) && near(sys.sw["ctl.yoke"][1], -0.05, 1e-12), `${sys.sw["ctl.yoke"]}`);
+  apply(sys, m.pointer("yoke", "end", {}, sys.sw));
+  ticks(m, sys, n);
+  assert.deepEqual(sys.sw["ctl.yoke"], [0.1, -0.05]);
+});
+
 test("efficiency: a model at rest writes nothing; a held control writes once per OUT_EPS of movement", () => {
   const sys = sysRunning();
   const m = createInputModel({ P, controls: CONTROLS, settings: {} });

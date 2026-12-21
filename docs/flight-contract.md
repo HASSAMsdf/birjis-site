@@ -1999,6 +1999,12 @@ modules with no import of their own; `main.js` passes them `P`, `CONTROLS` and t
   `throttle`, `mixture`, `flaps` (a position of `flaps.positions`), `trim` (+ nose up), `parking_brake` ("OFF"/"SET"). A value is
   written only when it moved more than `OUT_EPS` (0.002); the yoke and pedals are written only after the player (or the
   auto-rudder) moved them, so a set from a cockpit sheet or the hook stays.
+- The rest (review F6): a yoke or rudder that someone else set (the hook's trim: the trimmed flight's aileron, elevator and
+  rudder; a cockpit sheet; a teleport's centring) while the player holds nothing of it (no pad drag or lock, the pad and the
+  keys at 0, no stick deflection) becomes the rest, without a write. The pad, the keys and the stick add `curve(deflection)` to
+  it (clamped to −1..1), the strip adds its drag, and the springs end exactly on it (a write when the command reaches the rest
+  exactly). The auto-rudder holds the part beyond the rudder's rest (`cur` = the rudder now − the rest) and restarts at an
+  adoption. With a rest of 0 every number is as before.
 - The pure model, `createInputModel({ P, controls, settings }) → { travel, rates, settings, setSettings(s), pointer(zone, phase,
   { dx, dy, size }, sw), button(name, down, sw), lock(on), locked, key(code, down, mods, sw) → { sets, action, handled },
   releaseAll(), tick(dt, { sw, onGround, slip, gp }) → { sets, action }, state() }`: zones `yoke`, `rudder`, `throttle`, `trim`;

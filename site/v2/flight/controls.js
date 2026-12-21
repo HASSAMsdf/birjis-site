@@ -171,25 +171,46 @@ export function createInputModel({ P, controls, settings = {} }) {
     // what was written last: the resting command at first, so the model writes only when the player (or the auto-rudder) moves
     // a control; a yoke or rudder set by someone else (a cockpit sheet, the hook's trim) stays until then
     out: { yoke: [0, 0], pedals: [0, 0, 0] },
+    // the rest (review F6): where the yoke and the rudder go back to when the player lets go. 0 at first; a yoke or rudder set by
+    // someone else while the player holds nothing (the hook's trim: the aileron and rudder of the trimmed flight; a cockpit
+    // sheet) becomes the rest, and the pad, the keys, the stick and the strip add to it
+    rest: [0, 0], rudRest: 0,
   };
   const yokeCmd = () => {
     const g = st.gp || { pitch: 0, roll: 0 };
     const p = clamp(st.pad[0] + st.keyAx[0] + g.pitch, -1, 1), r = clamp(st.pad[1] + st.keyAx[1] + g.roll, -1, 1);
-    return [sgn0((S.invertPitch ? -1 : 1) * curve(p, expo)), sgn0(curve(r, expo))];
+    return [clamp(st.rest[0] + sgn0((S.invertPitch ? -1 : 1) * curve(p, expo)), -1, 1), clamp(st.rest[1] + sgn0(curve(r, expo)), -1, 1)];
   };
   const pilotRudder = () => clamp(st.rud + st.keyRud + (st.gp ? st.gp.rudder : 0), -1, 1);
   const brakes = () => {
     const g = st.gp || { brakeL: 0, brakeR: 0 }, all = st.brk.both || st.brk.key;
     return [Math.max(all || st.brk.l ? 1 : 0, g.brakeL), Math.max(all || st.brk.r ? 1 : 0, g.brakeR)];
   };
-  const pedalsCmd = () => { const [l, r] = brakes(); return [sgn0(clamp(pilotRudder() + st.auto, -1, 1)), l, r]; };
-  const moved = (a, b) => !b || a.some((x, i) => Math.abs(x - b[i]) > OUT_EPS || (x === 0) !== (b[i] === 0));
+  const pedalsCmd = () => { const [l, r] = brakes(); const d = pilotRudder() + st.auto; return [clamp(st.rudRest + sgn0(d), -1, 1), l, r]; };
+  // moved: past OUT_EPS, or onto / off the rest exactly (a spring ends exactly at its rest)
+  const moved = (a, b, rest) => !b || a.some((x, i) => Math.abs(x - b[i]) > OUT_EPS || (x === rest[i]) !== (b[i] === rest[i]));
+  const pedRest = () => [st.rudRest, 0, 0];
   function flush() {
     const sets = [];
     const y = yokeCmd(), p = pedalsCmd();
-    if (moved(y, st.out.yoke)) { st.out.yoke = y; sets.push([CTL.yoke, y]); }
-    if (moved(p, st.out.pedals)) { st.out.pedals = p; sets.push([CTL.pedals, p]); }
+    if (moved(y, st.out.yoke, st.rest)) { st.out.yoke = y; sets.push([CTL.yoke, y]); }
+    if (moved(p, st.out.pedals, pedRest())) { st.out.pedals = p; sets.push([CTL.pedals, p]); }
     return sets;
+  }
+  // a yoke / rudder that someone else set while the player holds nothing of it becomes the rest (review F6), written by nobody
+  const yokeIdle = () => !st.padOn && !st.lock && st.pad[0] === 0 && st.pad[1] === 0 && st.keyAx[0] === 0 && st.keyAx[1] === 0 && !(st.gp && (st.gp.pitch || st.gp.roll));
+  const rudIdle = () => !st.rudOn && st.rud === 0 && st.keyRud === 0 && !(st.gp && st.gp.rudder);
+  function adopt(sw) {
+    if (!sw) return;
+    const y = sw[T.key.yoke], pd = sw[T.key.pedals];
+    if (Array.isArray(y) && yokeIdle()) {
+      const v = [clamp(num(y[0]), -1, 1), clamp(num(y[1]), -1, 1)];
+      if (moved(v, st.out.yoke, st.rest)) { st.rest = v; st.out.yoke = v.slice(); }
+    }
+    if (Array.isArray(pd) && rudIdle()) {
+      const v = clamp(num(pd[0]), -1, 1);
+      if (moved([v], [st.out.pedals[0]], [st.rudRest])) { st.rudRest = v; st.ar = { on: false, i: 0 }; st.auto = 0; st.out.pedals = [v, st.out.pedals[1], st.out.pedals[2]]; }
+    }
   }
   const swNum = (sw, k, d = 0) => num(sw && sw[T.key[k]], d);
   const trimStep = (sw, dir) => [CTL.trim, clamp(swNum(sw, "trim") + dir * T.trim[2], T.trim[0], T.trim[1])];
@@ -203,6 +224,7 @@ export function createInputModel({ P, controls, settings = {} }) {
     /** a drag on a zone: zone "yoke" | "rudder" | "throttle" | "trim"; phase "start" | "move" | "end"; dx, dy px from the press;
      *  size = the zone's length in px (the pad's side, the strip's length or height). */
     pointer(zone, phase, { dx = 0, dy = 0, size = 1 } = {}, sw = null) {
+      if (phase === "start" && (zone === "yoke" || zone === "rudder")) adopt(sw);
       if (zone === "yoke") {
         if (phase === "start") { st.padOn = true; st.padBase = st.pad.slice(); }
         else if (phase === "move" && st.padOn) st.pad = padDeflect(st.padBase, dx, dy, size * PAD_FULL);
@@ -260,6 +282,7 @@ export function createInputModel({ P, controls, settings = {} }) {
       const a = keyAction(code, mods);
       if (!a) return none;
       if (st.keys.has(code) || st.taps.has(code)) return { sets: [], action: null, handled: true };   // the key's auto-repeat
+      if (a.kind === "pitch" || a.kind === "roll" || a.kind === "rudder") adopt(sw);
       if (HOLD_KINDS.includes(a.kind)) {
         st.keys.add(code);
         st.brk.key = st.keys.has("KeyB");
@@ -282,6 +305,7 @@ export function createInputModel({ P, controls, settings = {} }) {
     tick(dt, { sw = null, onGround = true, slip = 0, gp = null } = {}) {
       const h = Math.max(0, num(dt));
       const sets = [];
+      adopt(sw);
       const held = (k) => [...st.keys].some((c) => { const a = KEYS[c]; return a && a[0] === k[0] && a[1] === k[1]; });
       const dir = (kind) => (held([kind, 1]) ? 1 : 0) - (held([kind, -1]) ? 1 : 0);
       // the yoke: the pad springs unless held or locked; the keys ramp / spring
@@ -304,7 +328,7 @@ export function createInputModel({ P, controls, settings = {} }) {
       if (edge("flapsDn")) sets.push(flapsTo(sw, 1));
       // the auto-rudder (settings.autoRudder): in the air, the player's rudder above it
       st.onGround = !!onGround;
-      const curRud = Array.isArray(sw && sw[T.key.pedals]) ? num(sw[T.key.pedals][0]) : 0;
+      const curRud = (Array.isArray(sw && sw[T.key.pedals]) ? num(sw[T.key.pedals][0]) : 0) - st.rudRest;   // the part beyond the rest
       const ar = autoRudder(st.ar, { slip, onGround, pilot: pilotRudder(), dt: h, cur: curRud, enabled: S.autoRudder !== false }, R.arK, R.arMax);
       st.ar = ar.st; st.auto = ar.out;
       sets.push(...flush());
