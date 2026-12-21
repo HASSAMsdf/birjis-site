@@ -23,8 +23,9 @@
 // Geometry interpretations (the same ones site/v2/viewer/model.js draws): the wing chord is wing.chord_root out to
 // wing.taper_start_y, then straight to wing.chord_tip at wing.tip_station_y, and the tip cap keeps that chord to
 // wing.tip_end_y; the leading edge moves back wing.le_taper_back over the taper; the incidence goes straight from
-// wing.incidence_root_deg at the fuselage side (fuselage.width_max/2) to wing.incidence_tip_deg at wing.tip_station_y; the
-// dihedral rises from the fuselage side. Along X the flight model's wing sits wing.shift_m forward of the drawn one, so that
+// wing.incidence_root_deg at the fuselage side (fuselage.width_max/2) to wing.incidence_tip_deg at wing.tip_station_y,
+// and the flight model adds fdm.wing_incidence_add_deg to both (a calibrated game value, ق119: the drawing keeps the two
+// rows, the aero strips are turned by the sum); the dihedral rises from the fuselage side. Along X the flight model's wing sits wing.shift_m forward of the drawn one, so that
 // its MAC starts at the IM's cg.lemac_in (ق80). The wingtip contact keeps the contract's formula (dihedral from the centreline,
 // 1.6 cm higher). The tailplane has a straight trailing edge (htail.te_x) and a straight leading edge from htail.root_le_x to
 // the tip chord; the elevator has a constant chord (elevator.chord) behind a straight hinge. The fin runs from the rudder's
@@ -67,7 +68,8 @@ export function createAirframe(P) {
   const W = {
     le0: v("wing.root_le_x"), c0: v("wing.chord_root"), c1: v("wing.chord_tip"), yT: v("wing.taper_start_y"), yE: v("wing.tip_station_y"),
     yEnd: v("wing.tip_end_y"), back: v("wing.le_taper_back"), h0: v("wing.chord_line_h"), gam: v("wing.dihedral_deg") * DEG,
-    i0: v("wing.incidence_root_deg") * DEG, i1: v("wing.incidence_tip_deg") * DEG, yF: v("fuselage.width_max") / 2,
+    i0: (v("wing.incidence_root_deg") + v("fdm.wing_incidence_add_deg")) * DEG, i1: (v("wing.incidence_tip_deg") + v("fdm.wing_incidence_add_deg")) * DEG,
+    yF: v("fuselage.width_max") / 2,
   };
   const wk = (y) => clamp((y - W.yT) / (W.yE - W.yT), 0, 1);
   const wChord = (y) => lerp(W.c0, W.c1, wk(y));

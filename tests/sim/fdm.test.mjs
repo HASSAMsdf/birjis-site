@@ -315,7 +315,8 @@ test("events: a touchdown on runway 27 says where the aircraft is (its CG past t
   // aircraft is still near the centreline (review R1: the wheel's patch read 1.4 m off for a 0.1 m landing)
   const half = Math.abs(AF.contacts.find((c) => c.id === "main_r").pos_s[1]);
   const static_h = mk({ state: { x_m: thr[0] - 350, z_m: thr[1], hdg_deg: 270, onGround: true } }).kin().pos_w[1];
-  const b = td0({ x_m: thr[0] - 350, z_m: thr[1], msl_m: static_h + 0.3, hdg_deg: 270, pitch_deg: 5, roll_deg: 3, v_b: [28, 0, 0.8] }, { flaps_deg: 30, elevator: 0.2 });
+  // (pitch 5° − 2.68°: the same wing angle as before the wing's incidence moved up 2.68° in ق119)
+  const b = td0({ x_m: thr[0] - 350, z_m: thr[1], msl_m: static_h + 0.3, hdg_deg: 270, pitch_deg: 2.32, roll_deg: 3, v_b: [28, 0, 0.8] }, { flaps_deg: 30, elevator: 0.2 });
   assert.ok(b.td && b.td.wheel === "main_r", JSON.stringify(b.ev));
   near(b.td.cl_dev_m, -(b.cg[2] - thr[1]), 1e-9, "the CG's offset");
   assert.ok(Math.abs(b.td.cl_dev_m) < 0.6, `near the centreline: ${b.td.cl_dev_m} m`);
@@ -324,7 +325,9 @@ test("events: a touchdown on runway 27 says where the aircraft is (its CG past t
 
 test("events: the stall horn on and off, the stall of both wings; teleports are not transitions", () => {
   const f = mk({ state: { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, v_b: [32, 0, 2] } });
-  const ev = run(f, 15, (ff) => ({ ctl: { elevator: ff.t < 4 ? 0.7 : -0.4 }, eng: { thrust_n: 600 } }),
+  // (a pull of 0.5, 0.7 before ق119: with the wing's incidence 2.68° higher, 0.7 stalls deeper and the left wing stalls
+  // again in the recovery, a second stall event this test is not about)
+  const ev = run(f, 15, (ff) => ({ ctl: { elevator: ff.t < 4 ? 0.5 : -0.4 }, eng: { thrust_n: 600 } }),
     (ff, e) => e.some((x) => x.kind === "stall_horn" && x.on === false));
   const k = ev.map((e) => `${e.kind}${e.on === true ? ":on" : e.on === false ? ":off" : ""}${e.side ? ":" + e.side : ""}`);
   assert.deepEqual(k, ["stall_horn:on", "stall:both", "stall_horn:off"]);
@@ -343,7 +346,9 @@ test("events: the stall horn on and off, the stall of both wings; teleports are 
 test("events: overspeed past Vne (in KIAS through the calibration) and flaps out above their speed", () => {
   const f = mk({ state: { x_m: 0, z_m: -3000, msl_m: 1500, hdg_deg: 90, pitch_deg: -10, v_b: [85, 0, 0] } });
   assert.ok(f.env().kcas < P.v("spd.vne") - 5);
-  const ev = run(f, 15, { ctl: { elevator: -0.15 }, eng: { thrust_n: 1200 } }, (ff, e) => e.some((x) => x.kind === "overspeed"));
+  // (elevator −0.25, −0.15 before ق119: the wing's incidence 2.68° higher lifts more at the same pitch, and −0.15 pulled
+  // out of the dive short of Vne)
+  const ev = run(f, 15, { ctl: { elevator: -0.25 }, eng: { thrust_n: 1200 } }, (ff, e) => e.some((x) => x.kind === "overspeed"));
   const o = ev.find((e) => e.kind === "overspeed");
   assert.ok(o, JSON.stringify(ev));
   near(o.kias, P.v("spd.vne"), 0.5, "at Vne");

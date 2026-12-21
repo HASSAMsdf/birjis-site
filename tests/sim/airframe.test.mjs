@@ -66,11 +66,12 @@ test("panels: 6 strips a wing side, 2 a tailplane side, 2 on the fin; mirror ima
   const ra = af.panels.find((p) => p.id === "wing_r_a2"), la = af.panels.find((p) => p.id === "wing_l_a2");
   near(Math.atan2(ra.z_s[1], ra.z_s[2]), v("wing.dihedral_deg") * DEG, 1e-12, "the outboard strip's dihedral");
   assert.ok(-ra.z_s[1] < 0 && -la.z_s[1] > 0, "the up-normal of a dihedral wing leans inboard");
-  // washout: incidence from the root value down to the tip value, never up
-  const inc = by("wing").filter((p) => p.side > 0).map((p) => p.inc_rad);
-  near(inc[0], v("wing.incidence_root_deg") * DEG, 1e-12, "the centre strip at the root incidence");
+  // washout: incidence from the root value down to the tip value, never up; the flight model adds its calibrated
+  // fdm.wing_incidence_add_deg to the drawn rows (ق119)
+  const inc = by("wing").filter((p) => p.side > 0).map((p) => p.inc_rad), add = v("fdm.wing_incidence_add_deg");
+  near(inc[0], (v("wing.incidence_root_deg") + add) * DEG, 1e-12, "the centre strip at the root incidence");
   for (let i = 1; i < inc.length; i++) assert.ok(inc[i] <= inc[i - 1], "washout");
-  assert.ok(inc[inc.length - 1] >= v("wing.incidence_tip_deg") * DEG - 1e-12, "not past the tip incidence");
+  assert.ok(inc[inc.length - 1] >= (v("wing.incidence_tip_deg") + add) * DEG - 1e-12, "not past the tip incidence");
 });
 
 test("control surfaces: flap and aileron spans, chord ratios from the rows", () => {

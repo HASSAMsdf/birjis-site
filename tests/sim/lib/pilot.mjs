@@ -7,6 +7,7 @@
 //   opts = { kcas, hdg_deg, bank_max_deg = 25, ff: { elevator, aileron, rudder } (feed-forward: a trim's controls),
 //            rwy: { thr: [x, z], hdg_deg } (the centreline to hold on the ground, and to fly to in the air),
 //            flare_ft (the height where the flare law takes over pitch; 0 = never), tau_s (its sink time constant) }
+// tailStrikeDeg(af) → the pitch at which the tail touches with the main wheels on level ground (static struts)
 // pilot.set(partial)          change any of those (a new speed, heading, runway)
 // pilot.step(h, fdm) → { elevator, aileron, rudder }
 //
@@ -15,7 +16,10 @@
 //   roll:  φ_cmd = clamp(KPSI·heading error, ±bank_max), aileron = ff + KPHI·(φ_cmd − φ) − KP·p
 //   ball:  rudder = ff − KY·f_y − KYI·∫f_y (f_y the lateral specific force: the ball's push)
 //   ground: rudder = ff + KG·heading error − KGC·centreline offset − KR·r, aileron into the wind is the caller's
-//   flare: below flare_ft the pitch command follows the sink rate −agl/tau instead of the speed
+//   flare (AFH ch. 9, ق122): below flare_ft the pitch follows a sink rate instead of the speed: −(agl − HOLD_FT)/tau, the
+//          round-out to the wheels a few inches up, and never less than VS_HOLD_FPM, the hold-off in which the aircraft
+//          settles as the speed decays; the pitch never above the landing attitude (LAND_MARGIN_DEG under the tail
+//          strike); on the wheels it holds the attitude (never pushes) and lets the nose down
 //   centreline in the air: heading command = runway heading − clamp(KX·offset, ±30°)
 
 const DEG = Math.PI / 180;
@@ -24,16 +28,27 @@ const KPSI = 1.5, KPHI = 0.04, KP = 0.3;                  // deg/deg, per deg, p
 const KY = 0.15, KYI = 0.05;                              // per m/s², per (m/s²·s)
 const KG = 0.06, KGC = 0.08, KR = 1.0;                    // per deg, per m, per rad/s
 const KX = 0.6;                                           // deg of heading per m off the centreline (air)
-const KFL = 0.02, KFLI = 0.004;                           // deg per fpm, deg per (fpm·s) in the flare
+const KFL = 0.04, KFLI = 0.02;                            // deg per fpm, deg per (fpm·s) in the flare ...
+const KTHI_FL = 0.05;                                     // ... and the back pressure that builds while the attitude lags (per deg·s)
+const HOLD_FT = 0.3;                                      // ft: the hold-off height the round-out aims at ...
+const VS_HOLD_FPM = 60;                                   // ... and the slowest settling held there (fpm)
+const LAND_MARGIN_DEG = 1.5;                              // deg: the landing attitude's margin under the tail strike
 const TH_MIN = -15, TH_MAX = 20;                          // deg: the pitch commands it will ever ask for
 
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+
+/** The tail-strike pitch (deg): the tail point on level ground with the main wheels' contact (static struts). */
+export function tailStrikeDeg(af) {
+  const tail = af.contacts.find((c) => c.id === "tail"), main = af.contacts.find((c) => c.id === "main_l");
+  // pos_s: x forward, z down from the datum; the main wheel's contact is its radius below its centre
+  return Math.atan2(-tail.pos_s[2] - (-main.pos_s[2] - main.radius), main.pos_s[0] - tail.pos_s[0]) / DEG;
+}
 const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
 
 export function createPilot(opts = {}) {
   const o = { bank_max_deg: 25, ff: { elevator: 0, aileron: 0, rudder: 0 }, rwy: null, flare_ft: 0, tau_s: 3, ...opts };
   o.ff = { elevator: 0, aileron: 0, rudder: 0, ...(opts.ff || {}) };
-  let thRef = null, iV = 0, iY = 0, iF = 0, flaring = false, thFlare = 0;
+  let thRef = null, iV = 0, iY = 0, iF = 0, iT = 0, flaring = false, thFlare = 0, thLand = null;
 
   // the runway's frame: the distance along it from the threshold and the offset (+ right of the centreline)
   function rwyPlace(x, z) {
@@ -68,11 +83,13 @@ export function createPilot(opts = {}) {
     // pitch: the speed, or the sink rate in the flare
     let thCmd;
     if (o.flare_ft > 0 && !s.onGround && e.agl_ft < o.flare_ft) {
-      if (!flaring) { flaring = true; thFlare = s.pitch_deg; iF = 0; }
-      const vsCmd = (-e.agl_ft / o.tau_s) * 60;   // fpm
+      if (!flaring) { flaring = true; thFlare = s.pitch_deg; iF = 0; iT = 0; }
+      if (thLand === null) thLand = tailStrikeDeg(fdm.af) - LAND_MARGIN_DEG;
+      const vsCmd = -Math.max(VS_HOLD_FPM, ((e.agl_ft - HOLD_FT) / o.tau_s) * 60);   // fpm
       const err = vsCmd - e.vs_fpm;               // sinking faster than wanted → positive → nose up
-      iF += h * err;
-      thCmd = thFlare + KFL * err + KFLI * iF;
+      // the integrator stops while the landing attitude caps the command (it would wind up against the cap)
+      if (thFlare + KFL * err + KFLI * iF < thLand || err < 0) iF += h * err;
+      thCmd = Math.min(thFlare + KFL * err + KFLI * iF, thLand);
     } else if (s.onGround && flaring) {
       thCmd = s.pitch_deg;                        // on the wheels after the flare: hold the attitude, let the nose down
     } else {
@@ -81,13 +98,19 @@ export function createPilot(opts = {}) {
       thCmd = thRef + KV * dv + KI * iV;
     }
     thCmd = clamp(thCmd, TH_MIN, TH_MAX);
-    out.elevator = clamp(o.ff.elevator + KTH * (thCmd - s.pitch_deg) - KQ * q, -1, 1);
+    // in the flare and after it the back pressure builds while the attitude lags its command, and stays (held) on the wheels
+    const el = o.ff.elevator + KTH * (thCmd - s.pitch_deg) + KTHI_FL * iT - KQ * q;
+    if (flaring && !s.onGround && Math.abs(el) < 1) iT += h * (thCmd - s.pitch_deg);
+    out.elevator = clamp(el, -1, 1);
     return out;
   }
 
   function set(partial = {}) {
     if (partial.ff) o.ff = { ...o.ff, ...partial.ff };
     for (const k of Object.keys(partial)) if (k !== "ff") o[k] = partial[k];
+    // a new speed keeps the pitch the integrator had found (bumpless: it moves into the reference, ق122; dumping it made
+    // the pitch jump by KI·iV at every new speed, 9° at the turn to final)
+    if ("kcas" in partial && thRef !== null) thRef += KI * iV;
     if ("kcas" in partial || "pitch_ref_deg" in partial) iV = 0;
     if ("pitch_ref_deg" in partial) thRef = partial.pitch_ref_deg;
   }
@@ -95,13 +118,14 @@ export function createPilot(opts = {}) {
   // the whole pilot as plain JSON (its options and integrators), so a scripted flight can be saved and resumed bit for bit
   // (tests/sim/loop.test.mjs); restore(x) takes what serialize() gave
   function serialize() {
-    return JSON.parse(JSON.stringify({ o, thRef, iV, iY, iF, flaring, thFlare }));
+    return JSON.parse(JSON.stringify({ o, thRef, iV, iY, iF, iT, flaring, thFlare, thLand }));
   }
   function restore(x) {
     const c = JSON.parse(JSON.stringify(x));
     for (const k of Object.keys(o)) delete o[k];
     Object.assign(o, c.o);
     ({ thRef, iV, iY, iF, flaring, thFlare } = c);
+    thLand = c.thLand ?? null; iT = c.iT ?? 0;
   }
 
   return { step, set, serialize, restore, get flaring() { return flaring; } };

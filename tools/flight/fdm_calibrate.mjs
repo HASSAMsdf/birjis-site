@@ -25,7 +25,7 @@ import { createFdm } from "../../sim/fdm.js";
 import { createAirframe, massProps } from "../../sim/airframe.js";
 import { trim } from "../../sim/trim.js";
 import { createEngine } from "../../sim/engine.js";
-import { FT, DEG, KT, NM } from "../../sim/atmosphere.js";
+import { FT, DEG, KT, NM, G0 } from "../../sim/atmosphere.js";
 import { createPilot } from "../../tests/sim/lib/pilot.mjs";
 
 export const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -43,7 +43,10 @@ const ROT_RATE_DPS = 3;       // the rotation: the pitch command rises this fast
 const ROT_KTH = 0.15, ROT_KQ = 6;   // ... held by elevator per degree of pitch error and per rad/s of pitch rate
 const ELEV_ROLL = 0.25;        // «elevator slightly tail low» on the takeoff roll: back pressure up to this fraction of
 const TH_LIGHT_DEG = 2;        // travel, eased so the nose (the wheel light or just off) stays below this pitch
-const APPROACH_DEG = 3;       // the landing's stabilised approach to the 50 ft point: the standard glide path (ق101)
+const APPROACH_DEG = 3;       // the landing's stabilised approach to the 50 ft point: the standard glide path (ق101),
+const IDLE_FT = 50;            // with the trim's power down to this height, then idle (the IM: idle past the obstacle)
+const FLARE_FT = 20, FLARE_TAU_S = 2;   // the round-out from the top of the AFH's 10–20 ft (the idle descent is steep, ق122)
+const THR_BISECT = 30;         // halvings that find the throttle of the trim's RPM
 const LDG_NOSE_S = 1;          // after the touchdown the elevator stays neutral this long (the nose let down) ...
 const LDG_PULL_S = 0.5;        // ... then the wheel comes full back over this time (the IM's maximum-brake technique)
 const TRIM_USE = 0.8;          // the hands-off trim extremes use this fraction of the trim travel (ق102)
@@ -57,6 +60,11 @@ const clamp1 = (x) => Math.max(-1, Math.min(1, x));
 const MU_LO = 0.05, MU_HI = 1;  // stage 4 searches gear.mu_brake inside these (review R2: never an unbounded step)
 const MU_BISECT = 14;          // bisections of [MU_LO, MU_HI]: about 6e-5, below the written 4th digit
 const TOL_STALL_KT = 0.02, TOL_23 = [0.15, 0.005, 2, 0.05], TOL_HORN_KT = 0.03;
+// stage 0 (ق119): the flight model's added wing incidence is searched inside [INC_LO, INC_HI] (deg, over the drawn rows)
+// by INC_BISECT halvings (from any start the same value for the same other values: the rounds below settle it, review R6)
+const INC_LO = -2, INC_HI = 6, INC_BISECT = 40;
+const LEVEL_IT = 40, LEVEL_TOL = 1e-7;   // the level solve's Newton: iterations, and the residual (in g and rad/s²)
+const WHEEL_CLEAR_M = 0.001;             // ... with the main tyres (struts fully extended) this far above the ground
 const CT_SCAN = 200;           // points of [0, Jz] where the fitted Ct must not rise (review R4)
 // the zero-thrust advance ratio the fit keeps (ق100): the F9 curve's zero (1.0001), rounded. A fixed number, not the
 // file's own zero, which moved with each written rounding, so a calibration from any start gives the same values (review R6)
@@ -264,8 +272,10 @@ export function takeoff(L, tempC, o = {}) {
 
 /**
  * The IM's short-field landing at sea level: 61 KIAS at 50 ft over the threshold (flaps 30, a stabilised APPROACH_DEG
- * approach), then idle, the pilot's flare; on the mains: full brakes, the flaps up at the motor's rate, the nose let down
- * then the wheel full back (the IM's maximum-brake technique). Distances from the 50 ft point and from the touchdown.
+ * approach at the trim's power, ق122), idle below IDLE_FT, the pilot's flare from FLARE_FT (vertical speed proportional
+ * to the height over FLARE_TAU_S, pitch capped 1.5° under the tail strike); on the mains: full brakes, the flaps up at
+ * the motor's rate, the nose let down then the wheel full back (the IM's maximum-brake technique). Distances from the
+ * 50 ft point and from the touchdown. o.start_ft starts higher on the same path; o.flare_ft / o.tau_s change the flare.
  */
 export function landing(L, tempC, o = {}) {
   const { P } = L;
@@ -275,7 +285,12 @@ export function landing(L, tempC, o = {}) {
   const gam = o.approach_deg ?? APPROACH_DEG, h0 = o.start_ft ?? 50, wait = o.elevWait_s ?? LDG_NOSE_S, pull = o.elevPull_s ?? LDG_PULL_S;
   const a = trim(P, f, { kias: v50, alt_ft: h0, flaps_deg: flaps, gamma_deg: -gam, hdg_deg: 90, x_m: -((h0 - 50) * FT) / Math.tan(gam * DEG), z_m: 0, load: o.load || L.FWD }, { engine: L.E });
   if (!a.ok) return { ok: false, why: a.why };
-  const pilot = createPilot({ kcas: a.kcas, rwy: { thr: [0, 0], hdg_deg: 90 }, ff: a.ctl, flare_ft: o.flare_ft ?? 15, tau_s: o.tau_s ?? 2.5 });
+  const pilot = createPilot({ kcas: a.kcas, rwy: { thr: [0, 0], hdg_deg: 90 }, ff: a.ctl, flare_ft: o.flare_ft ?? FLARE_FT, tau_s: o.tau_s ?? FLARE_TAU_S });
+  // a stabilised approach (ق122): the trim's power (the throttle whose steady RPM is the trim's) down to IDLE_FT, then idle
+  let lo = 0, hi = 1;
+  const e0 = f.env();
+  for (let i = 0; i < THR_BISECT; i++) { const m = 0.5 * (lo + hi); if (L.E.steadyRpm({ throttle: m, mixture: 1, rho: e0.rho, tas_ms: e0.tas_ms }) < a.eng.rpm) lo = m; else hi = m; }
+  let throttle = h0 > IDLE_FT ? 0.5 * (lo + hi) : 0;
   const ctl = { ...a.ctl, flaps_deg: flaps, brake_l: 0, brake_r: 0 };
   const rate = P.v("sys.flaps_rate_dps");
   const x0 = f.env().x_m;
@@ -308,7 +323,8 @@ export function landing(L, tempC, o = {}) {
     }
     for (const k in ctlMax) ctlMax[k] = Math.max(ctlMax[k], Math.abs(ctl[k]));
     if (o.trace && i % 120 === 0) o.trace(f, ctl, !!td);
-    f.step(H, { ctl, eng: engQS(L, 0, 1, e) });
+    if (e.agl_ft < IDLE_FT) throttle = 0;
+    f.step(H, { ctl, eng: engQS(L, throttle, 1, e) });
     for (const x of f.events()) { ev.push(x.kind); if (x.kind === "touchdown" && !td) { td = { ...x, x: f.env().x_m - x0 }; tdt = f.t; } }
     // a crash freezes the aircraft: it is not a stop (review R2)
     if (td && !f.crashed && f.env().gs_kt < 0.5) { stop = f.env().x_m - x0; break; }
@@ -346,6 +362,77 @@ export const targets = (P) => {
   };
 };
 const TEMPS = [0, 10, 20, 30, 40];
+
+/**
+ * The pitch (deg) at which the aircraft flies level at kcas with its main wheels just off the ground (the tyres on the
+ * fully extended struts WHEEL_CLEAR_M up; sea level ISA, so ground effect is in), the flaps at flaps_deg, the engine output
+ * (thrust along the body axis), the elevator holding zero pitch acceleration. A Newton on (pitch, elevator) through
+ * fdm.deriv: sim/trim.js refuses heights within the airframe's reach. Returns { ok, pitch, elevator, stalled }.
+ */
+export function levelOnWheels(L, load, flaps, kcas, eng) {
+  const { P, AF } = L;
+  const f = createFdm(P, { af: AF, ground: FLAT });
+  const mp = massProps(AF, P, load);
+  const main = AF.contacts.find((c) => c.id === "main_l");
+  // the tyre's bottom on the extended strut (S: x forward, z down; the strut slides along body z)
+  const rx = main.pos_s[0] - mp.cg_s[0], rz = main.pos_s[2] + main.radius + P.v("gear.strut_ext_m")[main.strut] - mp.cg_s[2];
+  const V = kcas * KT;   // sea level ISA: CAS = TAS
+  const F = (th, el) => {
+    const t = th * DEG;
+    f.setState({ x_m: 0, z_m: 0, msl_m: WHEEL_CLEAR_M - rx * Math.sin(t) + rz * Math.cos(t), hdg_deg: 90, pitch_deg: th, roll_deg: 0, v_b: [V * Math.cos(t), 0, V * Math.sin(t)], w_b: [0, 0, 0], load, onGround: false });
+    const d = f.deriv({ ctl: { elevator: el, aileron: 0, rudder: 0, flaps_deg: flaps, trim: 0, brake_l: 0, brake_r: 0 }, eng }, { meanWind: true });
+    return { r: [(-d.f_b[0] * Math.sin(t) + d.f_b[2] * Math.cos(t)) / G0 + 1, d.dw_b[1]], d };
+  };
+  let x = [8, 0];
+  for (let it = 0; it < LEVEL_IT; it++) {
+    const a = F(x[0], x[1]);
+    if (Math.hypot(...a.r) < LEVEL_TOL) {
+      const st = a.d.aero.stalled;
+      return { ok: Math.abs(x[1]) <= 1, pitch: x[0], elevator: x[1], stalled: st.l || st.r };
+    }
+    const e1 = 1e-3, e2 = 1e-4, b = F(x[0] + e1, x[1]).r, c = F(x[0], x[1] + e2).r;
+    const J = [[(b[0] - a.r[0]) / e1, (c[0] - a.r[0]) / e2], [(b[1] - a.r[1]) / e1, (c[1] - a.r[1]) / e2]];
+    const det = J[0][0] * J[1][1] - J[0][1] * J[1][0];
+    const dx = [-(a.r[0] * J[1][1] - J[0][1] * a.r[1]) / det, -(J[0][0] * a.r[1] - a.r[0] * J[1][0]) / det];
+    const cap = Math.max(Math.abs(dx[0]) / 3, Math.abs(dx[1]) / 0.3, 1);   // at most 3° of pitch, 0.3 of elevator a step
+    x = [x[0] + dx[0] / cap, x[1] + dx[1] / cap];
+    if (!x.every(Number.isFinite)) break;
+  }
+  return { ok: false };
+}
+/** The level pitch on the wheels at the IM's short-field liftoff (51 KIAS, flaps 10, 2550 lb forward CG, full throttle). */
+export function liftoffPitch(L) {
+  const { P } = L, flaps = 10, kcas = P.kcasFromKias(P.v("spd.short_liftoff"), flaps);
+  const f = fdmAt(L, 0, FLAT);
+  f.setState({ x_m: 0, z_m: 0, hdg_deg: 90, onGround: true, load: L.FWD });
+  const e = { ...f.env(), tas_ms: kcas * KT };
+  return levelOnWheels(L, L.FWD, flaps, kcas, engQS(L, 1, 1, e));
+}
+const INC = "fdm.wing_incidence_add_deg";
+/**
+ * Stage 0 (ق119): the incidence the flight model adds to the drawn wing (root and tip alike, so the drawn twist stays).
+ * With the drawn rows alone (estimates with no source) the aircraft could neither lift off at the IM's short-field
+ * liftoff speed nor fly near the stall in ground effect below the tail-strike pitch. The addition at which the IM's
+ * liftoff (liftoffPitch) is flown at the takeoff's rotation attitude (ROT_MARGIN_DEG under the tail strike). The pitch
+ * falls as the incidence grows: one bisection.
+ */
+export function stage0(json, cur, log) {
+  const L0 = lab(json, cur), target = L0.tailStrike_deg - ROT_MARGIN_DEG;
+  // no level flight below the stall at that speed (or none inside the elevator's travel): the incidence is too small
+  const err = (add, must) => {
+    const r = liftoffPitch(lab(json, { ...cur, [INC]: add }));
+    if (r.ok && !r.stalled) return r.pitch - target;
+    if (must) throw new Error(`stage 0: no level liftoff with ${add}° added: ${JSON.stringify(r)}`);
+    return Infinity;
+  };
+  let lo = INC_LO, hi = INC_HI;
+  if (!(err(lo) > 0 && err(hi) < 0)) throw new Error(`stage 0: the liftoff pitch does not cross ${target}° inside [${lo}, ${hi}]`);
+  for (let i = 0; i < INC_BISECT; i++) { const m = 0.5 * (lo + hi); if (err(m) > 0) lo = m; else hi = m; }
+  const add = 0.5 * (lo + hi);
+  err(add, true);
+  log(`  stage 0: wing incidence +${add.toFixed(4)}° over the drawn rows`);
+  return { [INC]: add };
+}
 
 export function stage1(json, cur, log) {
   let c = cur["fdm.clmax_flaps"].slice();
@@ -539,7 +626,8 @@ export function stage5(json, cur, log) {
 /**
  * The elevator (degrees up, + nose up) a hands-off flight needs at the corners of the normal envelope (row 16, widened
  * to the flap limits, ق102): nose down at Vne (aft CG, idle) and at each flap's limit speed (aft CG, idle and the
- * trim tests' powered -400 fpm descent); nose up at 1.2 Vs (forward CG) flaps 0 and 30, idle and at full throttle.
+ * trim tests' powered -400 fpm descent at flaps 10; at flaps 30 full throttle, because that descent needs more than full
+ * throttle with the calibrated incidence, ق119); nose up at 1.2 Vs (forward CG) flaps 0 and 30, idle and at full throttle.
  */
 export function trimExtremes(L) {
   const { P } = L;
@@ -552,7 +640,9 @@ export function trimExtremes(L) {
     go({ kias: P.v("spd.vfe_10"), flaps_deg: 10, load: L.AFT, power: IDLE }),
     go({ kias: P.v("spd.vfe_10"), flaps_deg: 10, load: L.AFT, vs_fpm: -400 }),
     go({ kias: P.v("spd.vfe_full"), flaps_deg: 30, load: L.AFT, power: IDLE }),
-    go({ kias: P.v("spd.vfe_full"), flaps_deg: 30, load: L.AFT, vs_fpm: -400 }),
+    // (full throttle, not −400 fpm as at flaps 10: since the incidence of stage 0 (ق119) the flaps-30 drag at 85 KIAS is
+    // more than full throttle can hold at −400 fpm, and full throttle is the strongest slipstream there is)
+    go({ kias: P.v("spd.vfe_full"), flaps_deg: 30, load: L.AFT, power: FULL }),
   ];
   const upC = [
     go({ kcas: 1.2 * st[2], flaps_deg: 30, load: L.FWD, power: IDLE }),
@@ -572,18 +662,21 @@ export function stage6(json, cur, log) {
   return { "fdm.trim_elev_deg": [t.noseDown_deg / TRIM_USE, t.noseUp_deg / TRIM_USE] };
 }
 
-export const FREE = ["fdm.clmax_flaps", "fdm.cd0_body", "fdm.e_oswald", "eng.prop_ct", "gear.mu_brake", "fdm.horn_alpha_deg", "fdm.trim_elev_deg"];
+export const FREE = ["fdm.wing_incidence_add_deg", "fdm.clmax_flaps", "fdm.cd0_body", "fdm.e_oswald", "eng.prop_ct", "gear.mu_brake", "fdm.horn_alpha_deg", "fdm.trim_elev_deg"];
+const ROUNDS = FREE.slice(0, 5);   // the values the rounds of stages 0–3 settle
 
 /** Run every stage from the file's values; returns the rounded values and the log. */
 export function calibrate(json, log = () => {}) {
   const cur = Object.fromEntries(FREE.map((id) => [id, json.values.find((r) => r.id === id).value]));
   for (let round_ = 0; round_ < 6; round_++) {
     log(`round ${round_}`);
-    const before = JSON.stringify(FREE.slice(0, 4).map((id) => roundId(id, cur[id])));
+    const before = JSON.stringify(ROUNDS.map((id) => roundId(id, cur[id]))), inc0 = cur[INC];
+    Object.assign(cur, stage0(json, cur, log));
     Object.assign(cur, stage1(json, cur, log));
     Object.assign(cur, stage23(json, cur, log));
-    const after = JSON.stringify(FREE.slice(0, 4).map((id) => roundId(id, cur[id])));
-    if (before === after) break;
+    const after = JSON.stringify(ROUNDS.map((id) => roundId(id, cur[id])));
+    // settled: no written digit moved, and the incidence moved less than SETTLE of its last digit in this round
+    if (before === after && Math.abs(cur[INC] - inc0) <= SETTLE * unitSig(inc0)) break;
   }
   // the later stages see the values as they will be written (rounded), so --check reproduces them
   const rounded = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, roundId(k, v)]));

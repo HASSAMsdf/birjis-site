@@ -256,7 +256,8 @@ test("the pitch servo holds the elevator while the trim moves: the autotrim and 
   // servo's rate could move it
   const path = [];
   for (let i = 0; i < 6 * 120; i++) path.push(trim + 0.1 * (i + 1) * H);
-  path.push(-0.2, -0.2, 0.05, -0.8);
+  // (to −0.6, −0.8 before ق119: the recalibrated trim travel, 11.31° nose down, asks more of the clutch at −0.8 than it holds)
+  path.push(-0.2, -0.2, 0.05, -0.6);
   let minEff = Infinity, maxJump = 0, prev = o.ap_elev;
   for (const t of path) {
     trim = t;

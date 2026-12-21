@@ -1871,3 +1871,39 @@ Pure; imports `FT` from `./atmosphere.js` only.
   game values and stay clear of every paved area (tested on the whole footprint: exact distance from every runway
   rectangle, taxiway capsule, ramp polygon and other box, at least 10.9 m today; review L3).
 - Runway end ids with letters or a lone "1" throw in `designatorText`: a new runway needs its glyphs first.
+
+## Phase 5, lane 1 (landing, controls, UI fixes)
+Where this differs from the F10 and test-pilot sections above, this wins.
+
+### Wing incidence calibrated, stage 0 (L1a, ق119)
+- `sim/airframe.js` turns each wing strip by the drawn incidence (`wing.incidence_root_deg` → `wing.incidence_tip_deg`,
+  still 1.5° → −1.5°, estimates; `site/v2/viewer/model.js` draws them) plus `fdm.wing_incidence_add_deg`, a calibrated
+  game value (+2.679°, so 4.179° → 1.179° in the flight model). Stage 0 bisects it (40 halvings in [−2°, 6°]) so the
+  level flight on the wheels at
+  the IM's short-field liftoff (`spd.short_liftoff` KIAS → KCAS, flaps 10, the forward CG, full throttle at the quasi-steady
+  RPM) is at the rotation pitch, `tailStrike_deg − ROT_MARGIN_DEG` (7.29°). Each calibration round runs stage 0, 1, then
+  2+3; the rounds stop when the rounded values of the first five free rows stand and the incidence moved less than `SETTLE`
+  of its last digit. `--write` now also writes this row (`FREE` starts with it).
+- New exports of `tools/flight/fdm_calibrate.mjs`: `levelOnWheels(L, load, flaps, kcas, eng)` → `{ ok, pitch, elevator,
+  stalled }` (a Newton on pitch and elevator through `fdm.deriv` over flat ground at sea level ISA, the tyres on the fully
+  extended struts `WHEEL_CLEAR_M` = 1 mm up; `ok` needs |elevator| ≤ 1), `liftoffPitch(L)` and `stage0(json, cur, log)`.
+- `trimExtremes`: the flaps-30 corner at `spd.vfe_full` (aft CG) is flown at full throttle, because the −400 fpm descent
+  there now needs more than full throttle.
+- `lab().MID` is the front and rear seats at 2550 lb halfway between the CG limits; `loadingFor` throws on a negative
+  station load (ق121).
+
+### Landing, crash rule and the test pilot's flare (L1a, ق120, ق122)
+- `gear.hard_crash_n` is gone. A tail contact gives `tail_strike { pitch_deg, sink_fps }`; `crash { cause: "structural" }`
+  only when the tail's first touch is faster than `limit.sink_fps` (8.6 ft/s, AC 23-19A's landing-gear design sink speed;
+  a game rule, ق120). The other crashes are unchanged (`terrain` > `limit.sink_crash_fps`, `gear_collapse`,
+  `prop_strike`, `wingtip`, `nose_over`).
+- `landing(L, tempC, o)`: a stabilised approach at the trim's power (the throttle whose steady RPM is the trim's) on the 3°
+  path down to `IDLE_FT` (50 ft), then idle; the flare from `o.flare_ft ?? FLARE_FT` (20 ft) with `o.tau_s ?? FLARE_TAU_S`
+  (2 s). Options as before, plus `flare_ft`, `tau_s`.
+- `tests/sim/lib/pilot.mjs` exports `tailStrikeDeg(af)` (the same formula as `lab()`). The flare below `flare_ft`: the sink
+  command is `max(60 fpm, (agl − 0.3 ft)/τ × 60)`, turned into a pitch command `θ_flare + 0.04·err + 0.02·∫err` (deg, fpm),
+  capped at `tailStrikeDeg − 1.5°`; the attitude loop adds `0.05·∫(θ_cmd − θ)` while flaring in the air and unsaturated,
+  held on the wheels. `pilot.set({ kcas })` is bumpless (the speed integral is moved into the pitch reference before it
+  resets). `serialize()` carries the two new states (`iT`, `thLand`).
+- The cold flight (`tests/sim/lib/cold_flight.mjs`) slews every speed change at `SLOW_KT_S` = 1 kt/s and flares from
+  20 ft with τ = 3 s; `loop.test.mjs` allows `stall_horn` only from the flare to 3 s after the touchdown.

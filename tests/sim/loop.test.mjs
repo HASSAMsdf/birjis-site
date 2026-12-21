@@ -281,7 +281,11 @@ test("cold and dark to shutdown through the cockpit's controls: start, taxi, run
     // the script went through every phase, in order
     assert.deepEqual(rep.phases.map((p) => p.name), PHASES);
     const fdmEv = rep.events.filter((e) => e.src === "fdm");
-    assert.deepEqual(fdmEv.map((e) => e.kind), ["liftoff", "touchdown"], "one liftoff, one touchdown, nothing else (no stall, excursion, hard landing, tail strike)");
+    // the stall horn may sound in the flare only (from the idle at 20 ft to 3 s after the touchdown): the IM's horn sounds
+    // 5 to 10 kt above the stall, and the flare ends near it (ق122)
+    const horn = fdmEv.filter((e) => e.kind === "stall_horn"), tdT = fdmEv.find((e) => e.kind === "touchdown").t;
+    assert.ok(horn.every((e) => e.t >= S.flare_t && e.t <= tdT + 3), `the horn in the flare only: ${JSON.stringify(horn.map((e) => e.t))}, flare ${S.flare_t}, touchdown ${tdT}`);
+    assert.deepEqual(fdmEv.filter((e) => e.kind !== "stall_horn").map((e) => e.kind), ["liftoff", "touchdown"], "one liftoff, one touchdown, nothing else (no stall, excursion, hard landing, tail strike)");
     const sysKinds = new Set(rep.events.filter((e) => e.src === "sys").map((e) => e.kind));
     for (const k of ["start", "stop", "flaps"]) assert.ok(sysKinds.has(k), `the systems' ${k} event`);
 

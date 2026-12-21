@@ -41,6 +41,9 @@ export function flightData() {
 export function endOf(flight) { return JSON.stringify({ loop: flight.loop.serialize(), report: flight.report(), n: flight.n }); }
 
 export const CTL_EVERY = 4;   // the controls are moved every 4 steps (30 Hz: a page's input rate), the loop runs at 120 Hz
+// a slower speed is flown down to at this rate (kt/s), not stepped: a 10 kt step made the pitch-for-speed law pull 9° up in
+// the turn to base, an accelerated alpha that blew the stall horn once the wing's incidence was set (ق122)
+const SLOW_KT_S = 1;
 const HC = CTL_EVERY * STEP;
 const GLIDE_DEG = 3;          // method: the approach path the script flies (the ILS 27 glide slope's angle in world.json)
 const AIM_M = 300;            // method: the aim point past the threshold (tests/sim/trim.test.mjs's approach)
@@ -316,26 +319,26 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
       else {
         if (once("lvl")) { pilot.set({ kcas: kcasOf(CIRCUIT.pattern) }); if (S.thrI < 0.3) S.thrI = LEVEL_THR0; }
         if (e.x_m >= THR[0] && once("abeam")) {
-          sys.set("ctl.flaps_cmd", CIRCUIT.abeam[1]); pilot.set({ kcas: kcasOf(CIRCUIT.abeam) });
+          sys.set("ctl.flaps_cmd", CIRCUIT.abeam[1]); slowTo(kcasOf(CIRCUIT.abeam));
           S.samples.downwind = { msl_ft: r1(e.msl_ft), kias: r1(kias()), z_m: r1(e.z_m) };
         }
         const dist = (xb - e.x_m) + e.z_m + (xb - XAIM);
         fly(vsFor(dist, e.gs_kt));
       }
-      if (e.x_m >= xb - 200) { pilot.set({ hdg_deg: 0 }); sys.set("ctl.flaps_cmd", CIRCUIT.base[1]); pilot.set({ kcas: kcasOf(CIRCUIT.base) }); go("base"); }
+      if (e.x_m >= xb - 200) { pilot.set({ hdg_deg: 0 }); sys.set("ctl.flaps_cmd", CIRCUIT.base[1]); slowTo(kcasOf(CIRCUIT.base)); go("base"); }
     },
     base() {
       const e = env();
       fly(vsFor(e.z_m + (e.x_m - XAIM), e.gs_kt));
       if (e.z_m <= FINAL_Z_M) {
         sys.set("ctl.flaps_cmd", CIRCUIT.final[1]);
-        pilot.set({ kcas: kcasOf(CIRCUIT.final), rwy: { thr: THR, hdg_deg: END27.hdg }, flare_ft: 20, tau_s: 3 });
+        pilot.set({ rwy: { thr: THR, hdg_deg: END27.hdg }, flare_ft: 20, tau_s: 3 }); slowTo(kcasOf(CIRCUIT.final));
         go("final");
       }
     },
     final() {
       const e = env();
-      if (e.agl_ft < 20 || S.mark.idle) { S.mark.idle = true; fly("idle"); }
+      if (e.agl_ft < 20 || S.mark.idle) { if (!S.mark.idle) S.samples.flare_t = fdm.t; S.mark.idle = true; fly("idle"); }
       else fly(vsFor(Math.hypot(e.x_m - XAIM, e.z_m - THR[1]), e.gs_kt));
       if (e.agl_ft < 300 && e.agl_ft > 200 && once("gate")) S.samples.gate300 = { kias: r1(kias()), cl_m: r1(e.z_m - THR[1]), vs_fpm: Math.round(e.vs_fpm) };
       if (S.td) go("rollout");
@@ -380,8 +383,14 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
     done() {},
   };
 
+  // the pilot's speed command walks down to S.slow.goal at SLOW_KT_S from the speed flown when it was set
+  function slowTo(goal) { S.slow = { cmd: fdm.env().kcas, goal }; }
   function control() {
     PH[S.phase]();
+    if (S.slow && S.slow.cmd > S.slow.goal) {
+      S.slow.cmd = Math.max(S.slow.goal, S.slow.cmd - SLOW_KT_S * CTL_EVERY * STEP);
+      pilot.set({ kcas: S.slow.cmd });
+    }
   }
   function step() {
     if (S.n % CTL_EVERY === 0) control();
