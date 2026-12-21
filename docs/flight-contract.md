@@ -2603,6 +2603,7 @@ by `tests/security_test.mjs` (26 paid English keys). The tests use placeholder w
   44 px button over the exterior model (`exterior.anchor()` + `walk_view.js project/spread`, at least `MIN_PX` 48 apart, a
   leader line past `LEADER_PX` 6), a card per point (paid words, a fuel-sample or dipstick drawing, «سليم» / «فيه مشكلة», the
   item's act), the covers drawn on the model (a red pitot cover with its streamer, two chocks, the tie-down ropes).
+  The bar's area arrows are `.dir-icon` written as in English (← previous, → next) and mirrored by `base.css` in RTL.
 - `main.js`: a flight-bar button shown on the ground at under `WALK_GS_KT` 1 kt and `WALK_RPM` 50; a free flight plants the
   five covers and one defect drawn with `createRng(SEED * WALK_SEED_K + n)` (never the last walk's); while the page owns the
   items (`own(true)`) their effects are applied (`loop.setChocks`, `sys.fail("pitot_blocked")`). One card over the scene at
@@ -2659,7 +2660,7 @@ by `tests/security_test.mjs` (26 paid English keys). The tests use placeholder w
   not heard (wrong frequency, no power, a short press and a one-frame tap, no call chosen, a reply the COM is not tuned to);
   the CTAF and the unicom; the next call and serialize/restore; the value rows; the paid words' keys and slots; the card;
   purity).
-- Browser (serve `dist/site`, so build first): `tests/flight_walk_test.js` (262 checks) and `tests/flight_radio_test.js`
+- Browser (serve `dist/site`, so build first): `tests/flight_walk_test.js` (264 checks) and `tests/flight_radio_test.js`
   (49 checks), each at 1280x800 with the mouse and 844x390 with touch, no console error, no other host; both in `check.sh`.
 - `npm run test:security` (SECURITY OK, 293 checks; 186 walk probes, 116 radio probes, none found in `dist/site` or
   `dist/aircraft-atlas.html`), `npm run validate:content` (0 errors, `en_missing` 0/14206).
