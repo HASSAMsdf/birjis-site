@@ -32,7 +32,7 @@ import { createAirdata } from "../../../sim/airdata.js";
 import { createAutopilot } from "../../../sim/autopilot.js";
 import { createGround } from "../../../sim/ground.js";
 import { createNav } from "../../../sim/nav.js";
-import { createLoop, MAX_FRAME } from "../../../sim/loop.js";
+import { createLoop, MAX_FRAME, STEP } from "../../../sim/loop.js";
 import { createSimHook } from "../../../sim/hook.js";
 import { pressureAlt, indicatedAlt, STD_INHG, RHO0, FT } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
 import { createDisplays } from "./displays.js";
@@ -52,7 +52,7 @@ import { createControls } from "./controls.js";
 import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
 import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
-import { createStageClock, createFrameStats, createDprGovernor, hudLines, STAGES, DPR_CAP } from "./perf.js";
+import { createStageClock, createFrameStats, createDprGovernor, createSlowWatch, hudLines, STAGES, DPR_CAP } from "./perf.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -248,6 +248,9 @@ const ICON = {
   set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
 const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: "من البرج" };   // the camera button's modes (extcam.js MODES)
+// the «slower than real time» badge of the flight bar (ق161): Arabic on the page; its English twin in title and data-en (the flight
+// page has no English mode yet: this is the line an English page shows)
+const SLOW_TXT = { ar: "الطيران أبطأ من الحقيقي", en: "Flying slower than real time" };
 function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   const FLY = fly ? startById(STARTS, fly) : null;
   const app = document.createElement("div");
@@ -259,7 +262,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // the flight bar (ق139): exit, pause and the other flight buttons; the panel's version moves into the settings
   const bar = FLY ? `<div class="fl-bar fl-fbar"><button type="button" class="btn ghost fl-back" data-leave>خروج</button>
 <h2 class="fl-title">طيران حر</h2>
-<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button><button type="button" class="fl-ib" data-snd aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت">${ICON.snd}</button><button type="button" class="fl-ib" data-set aria-haspopup="dialog" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">${ICON.set}</button></div></div>`
+<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button><button type="button" class="fl-ib" data-snd aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت">${ICON.snd}</button><button type="button" class="fl-ib" data-set aria-haspopup="dialog" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">${ICON.set}</button></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p></div>`
     : `<div class="fl-bar"><button type="button" class="btn ghost fl-back" data-leave><span class="dir-icon" aria-hidden="true">←</span> رجوع</button>
 <h2 class="fl-title">القمرة</h2>
 <label class="fl-var"><span>اللوحة</span> ${varSel}</label></div>`;
@@ -691,6 +694,9 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.stats = createFrameStats();
     S.gov = createDprGovernor({ cap: dprOf(quality) });
     S.drewLast = false; S.hudAt = 0;
+    // the «slower than real time» notice (ق161): the flight's pace over the last frames, from the game rows game.slow_*
+    S.slow = createSlowWatch({ ratio: P.v("game.slow_ratio"), holdS: P.v("game.slow_s") });
+    S.slowShown = false;
     S.hud = null;
     if (PERF_ON) {
       S.hud = document.createElement("div");
@@ -732,6 +738,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.start = () => {
       applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, FLY);
       S.fdmBuf.length = 0;
+      if (S.slow) S.slow.reset();
       S.relayout = true; S.dirty = true;
     };
     S.start();
@@ -767,7 +774,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   ro.observe(stage);
   S.off.push(() => ro.disconnect());
   on(document, "visibilitychange", () => {
-    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (S.fly && !loop.paused) setPaused(true); if (S.fly) S.rotPaused = false; }   // in flight: paused, the player resumes (ق147)
+    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (S.fly && !loop.paused) setPaused(true); if (S.fly) { S.rotPaused = false; S.slow.reset(); } }   // in flight: paused, the player resumes (ق147)
     else if (!S.raf && C === S) { S.last = performance.now(); S.drewLast = false; S.raf = requestAnimationFrame(frame); }
   });
   on(canvas, "webglcontextlost", (e) => { e.preventDefault(); leave({ lost: true }); });
@@ -932,6 +939,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // the small HTML of the flight screen, written only when it changes: the state chip, the pause button
   function flyChrome() {
     if (!S.fly) return;
+    const slow = !!S.slow.slow && !S.crash && !S.rotate;
+    if (slow !== S.slowShown) { S.slowShown = slow; const b = app.querySelector("[data-slow]"); if (b) b.hidden = !slow; }
     const E = loop.env || {};
     const parts = stateParts({ crashed: !!S.crash, paused: loop.paused, rotate: !!S.rotate, onGround: !!E.onGround, park: sys.sw["ctl.park"] === "SET" });
     const sig = `${partsText(parts)}|${loop.paused}`;
@@ -953,6 +962,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   function flyFrame(dt, now, intervalMs) {
     if (S.rotate) {   // the rotate message covers everything: no steps, no drawing, the sounds paused
       if (S.audPaused !== loop.paused) { S.audPaused = loop.paused; S.audio.setPaused(loop.paused); }
+      S.slow.reset();
       flyChrome();
       S.drewLast = false;
       return;
@@ -966,6 +976,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     lap("input");
     const n = loop.advance(dt);
     S.t = loop.t;
+    // the flight's pace against real time (the interval as measured, not capped): paused, nothing is behind
+    if (loop.paused) S.slow.reset(); else S.slow.update(n * STEP, intervalMs / 1000);
     lap("sim");
     const all = loop.events(), sysEv = [], fdmEv = [];
     for (const e of all) (e.src === "fdm" ? fdmEv : sysEv).push(e);
@@ -1162,7 +1174,7 @@ window.__flight = {
   state() {
     const S = C;
     if (!S) return { screen: "start", variant, paid: PAID, lastLeave };
-    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, audio: S.audio.state(), settingsOpen: !!S.setForm, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, chip: S.chip.split("|")[0],
+    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, audio: S.audio.state(), settingsOpen: !!S.setForm, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, chip: S.chip.split("|")[0], slow: !!S.slowShown,
       world: (({ drawn, meshes, pending, triangles, rebases, origin }) => ({ drawn, meshes, pending, triangles, rebases, origin }))(S.world.stats()), draw: S.draw } : null;
     return { screen: S.fly ? "flight" : "cockpit", fly: fl, variant, paid: PAID, preset: S.rig.preset, part: S.rig.part, mode: S.modes.state(), memory: S.mem(), memStart: S.memStart,
       calls: S.renderer.info.render.calls, frames: S.frames, card: S.ui.cardId, sheet: S.ui.sheetIds, highlights: S.cockpit.highlights() };

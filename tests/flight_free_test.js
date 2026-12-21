@@ -323,6 +323,25 @@ let LAST_ERRS = [];
     const ra = await reach(pg);
     ok(ra.n > 5, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.length})`);
     await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-844x390.png`) });
+    // ---- the «slower than real time» badge (ق161): frames made slow on purpose (each animation frame first blocks 120 ms: the loop
+    // then runs 8 steps, 67 ms of flight, in about 140 ms), then back to normal
+    const slowRead = () => ev(pg, () => { const b = document.querySelector('[data-slow]'), r = b.getBoundingClientRect(), bar = document.querySelector('.fl-fbar').getBoundingClientRect();
+      return { slow: window.__flight.state().fly.slow, hidden: b.hidden, shown: !b.hidden && r.width > 0, text: b.textContent, en: b.dataset.en, role: b.getAttribute('role'),
+        inBar: r.left >= bar.left - 1 && r.right <= bar.right + 1 && r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1, t: window.__sim.state().t }; });
+    const sw0 = await slowRead();
+    await ev(pg, () => { window.__slowOn = true; const busy = () => { if (!window.__slowOn) return; const t = performance.now(); while (performance.now() - t < 120) {} requestAnimationFrame(busy); }; requestAnimationFrame(busy); });
+    await pg.waitForTimeout(1000);
+    const sw1 = await slowRead();
+    await pg.waitForTimeout(2500);
+    const sw2 = await slowRead();
+    await pg.screenshot({ path: path.join(SHOTS, `free-slow-badge-844x390.png`) });
+    await ev(pg, () => { window.__slowOn = false; });
+    await pg.waitForTimeout(1500);
+    const sw3 = await slowRead();
+    ok(sw0.hidden && !sw0.slow && sw1.hidden, `844x390 the slow badge: hidden at the phone's own pace, and still hidden 1 s into the slow frames (the ratio must stay low for game.slow_s)`);
+    ok(sw2.shown && sw2.slow && /أبطأ من الحقيقي/.test(sw2.text) && /slower than real time/i.test(sw2.en) && sw2.role === 'status' && sw2.inBar,
+      `844x390 after 3.5 s of 120 ms frames the badge «${sw2.text}» (${sw2.en}) shows in the flight bar (role ${sw2.role}, inside the bar ${sw2.inBar}); flight time ${r1(sw2.t - sw1.t, 100)} s in 2.5 s`);
+    ok(sw3.hidden && !sw3.slow, `844x390 the frames fast again: the badge gone after 1.5 s`);
     await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(500);
     const b2 = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, paused: window.__sim.paused }));
     ok(b2.shown && b2.paused, `${tag} upright again: the message back, the flight stopped`);

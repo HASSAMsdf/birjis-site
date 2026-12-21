@@ -206,3 +206,6 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-rot-ic{inline-size:72px;block-size:72px;color:var(--accent)}
 @media (prefers-reduced-motion: no-preference){.fl-rot-ic{animation:fl-rot 2.4s ease-in-out infinite}}
 @keyframes fl-rot{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+/* the «slower than real time» badge (ق161): a small status line in the flight bar, its own row when the bar wraps */
+.fl-slow{flex-basis:100%;margin:0;padding-block:2px;padding-inline:10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink);font-size:13px;line-height:1.5;text-align:center;letter-spacing:0}
+.fl-slow[hidden]{display:none}

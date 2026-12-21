@@ -21,6 +21,12 @@
 //   seconds; back to `cap` once it has stayed at or under `upMs` for `upS` seconds; each drop that comes within
 //   `upS + overS` of a rise doubles `upS` (up to `maxUpS`): the hysteresis that keeps a device near the line from switching
 //   every few seconds. With cap ≤ floor it never changes anything.
+// createSlowWatch({ ratio, holdS, winS })   the «slower than real time» notice (Phase 6, decision ق161): watch.update(simS,
+//   realS) with each frame's flight time (fixed steps × STEP) and its real time (the frame interval, not capped) → { slow,
+//   ratio }: ratio = flight time / real time over the last `winS` seconds of real time (SLOW_WIN_S, like the pixel ratio's
+//   median window); slow once that ratio has stayed under `ratio` for `holdS` seconds of real time without a break (one
+//   hitch is not a slow device), false again as soon as it is at or over `ratio`; watch.reset() forgets everything (a
+//   pause, a hidden page, a restart: those seconds are not a slow device).
 //
 // The numbers below are the plan's budget (§4) and UI method constants, not aircraft or game numbers.
 
@@ -35,6 +41,7 @@ export const DPR_UP_S = 4;            // method: … for this long (the first ti
 export const DPR_UP_MAX_S = 64;       // method: … and at most this long after drops that followed a rise
 export const DPR_WIN_S = 0.5;        // method: the frame time is the median interval over this long
 export const STEPS_60 = 2;            // a 60 fps frame's fixed steps (1/60 s at sim/loop.js STEP = 1/120 s)
+export const SLOW_WIN_S = 0.5;        // method: the slow-motion notice reads the flight's pace over this much real time
 
 const isNum = (x) => typeof x === "number" && Number.isFinite(x);
 
@@ -142,4 +149,19 @@ export function hudLines(sum, extra = {}) {
     `steps ${k(sum.steps.p50)}  calls ${k(sum.calls.last)}  tris ${k(sum.triangles.last)}`,
     `dpr ${f1(extra.dpr)} (cap ${f1(extra.cap)})${extra.cam ? `  ${extra.cam}` : ""}`,
   ];
+}
+
+export function createSlowWatch({ ratio = 0.9, holdS = 2, winS = SLOW_WIN_S } = {}) {
+  let win = [], sim = 0, real = 0, below = 0, slow = false;
+  function reset() { win = []; sim = 0; real = 0; below = 0; slow = false; }
+  function update(simS, realS) {
+    if (!(isNum(realS) && realS > 0) || !isNum(simS) || simS < 0) return { slow, ratio: real > 0 ? sim / real : 1 };
+    win.push([simS, realS]); sim += simS; real += realS;
+    while (win.length > 1 && real - win[0][1] >= winS) { const [a, b] = win.shift(); sim -= a; real -= b; }
+    const r = real > 0 ? sim / real : 1;
+    below = r < ratio ? below + realS : 0;
+    slow = below >= holdS - 1e-9;
+    return { slow, ratio: r };
+  }
+  return { update, reset, get slow() { return slow; } };
 }
