@@ -24,7 +24,10 @@
 //                  as smoothly as the frame rate allows; the map and the engine page follow at a third of it).
 //   d.poke(first?)  an input on a screen's bezel ("pfd" or "mfd" first, the other after): the next tick redraws a poked
 //                  screen whose drawing changed whatever its period (still one of the two in a call), so a key or a knob
-//                  is answered on the next frame; a poked screen whose drawing did not change is left to its period
+//                  is answered on the next frame; a poked screen whose drawing did not change is left to its period. A
+//                  screen that won a call by a poke yields the next call to the other screen when that one wants a paint,
+//                  so inputs every frame on one bezel never freeze the other (review B-1). pokeFirst(control) names the
+//                  screen to poke first for a control of cockpit-controls.json
 //   d.draw(name, view, nowMs) → ms   draws one display now, ignoring the rates (tests, screenshots, benchmarks)
 //   d.invalidate()  forget the signatures and static layers (next tick redraws everything due)
 //   d.stats()       { pfd: { count, avgMs, maxMs, poked }, ... } draw times measured with performance.now() (poked: paints
@@ -521,6 +524,14 @@ function drawAnnun(ctx, L, V, K) {
 /**
  * @param {{ P: { v(id: string): any, has?(id: string): boolean, tachGreen?(altFt: number): number[] }, variant?: string, airport?: object }} opts
  */
+// the screen a bezel input pokes first (main.js pokeScreens, d.poke): the MFD's own keys and knobs the MFD; every other
+// control the PFD, and so do the heading, selected altitude, course and baro knobs of either bezel, which set what the
+// PFD shows (review B-1)
+const PFD_KNOBS = /^(mfd_)?(hdg|alt_sel|alt_sel_outer|crs|baro)$/;
+export function pokeFirst(c) {
+  return c && /^mfd/.test(c.group || "") && !PFD_KNOBS.test(c.id || "") ? "mfd" : "pfd";
+}
+
 export function createDisplays({ P, variant = "2017-2022", airport = null, world = null, canvas = null } = {}) {
   const K = readParams(P);
   const defVariant = variant === "2023+" ? "2023+" : "2017-2022";
@@ -560,7 +571,7 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
   const mfdPainter = createMfdPainter({ world: world || worldFromAirport(airport), terrainBands });
   const pfdLayer = (rev) => layer(rev ? "pfd-rev" : "pfd", 1024, 768, (g) => paintPfdStatic(g, rev ? LAY.rev : LAY.norm));
   const roseLayer = () => layer("rose", 244, 244, (g) => paintRose(g, 120));
-  let sig = {}, next = {}, flagSince = null, poked = [];
+  let sig = {}, next = {}, flagSince = null, poked = [], pokeWon = "";
   const stat = {}; const resetStats = () => { for (const n of NAMES) stat[n] = { count: 0, sum: 0, max: 0, poked: 0 }; }; resetStats();
 
   // ------------------------------------------------ PFD (also the reversionary MFD)
@@ -840,12 +851,20 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
       if (s !== sig[n]) want[n] = s;
       else if (p) poked = poked.filter((x) => x !== n);   // the input did not change this screen: back to its period
     }
-    // one of the two big screens a call: a poked one first, else the one furthest behind its own period (ق160)
+    // one of the two big screens a call: a poked one first, else the one furthest behind its own period (ق160). A screen
+    // that won the last call by a poke does not win the next one while the other wants a paint (due, or poked, with a
+    // change): an input every frame on one bezel then alternates the two screens instead of freezing the other (review B-1)
     const late = (n) => (now - num(next[n])) / PERIOD[n];
-    const first = poked.find((n) => want[n] !== undefined);
+    const other = (n) => (n === "pfd" ? "mfd" : "pfd");
+    let first = poked.find((n) => want[n] !== undefined);
+    if (first && first === pokeWon && want[other(first)] !== undefined) first = other(first);
     const big = first || (want.pfd !== undefined && want.mfd !== undefined ? (late("pfd") >= late("mfd") ? "pfd" : "mfd")
       : want.pfd !== undefined ? "pfd" : want.mfd !== undefined ? "mfd" : "");
-    if (big) { paint(big, V, now, want[big]); out[big] = true; if (first) { stat[big].poked++; poked = poked.filter((x) => x !== big); } }
+    pokeWon = "";
+    if (big) {
+      paint(big, V, now, want[big]); out[big] = true;
+      if (poked.includes(big)) { stat[big].poked++; poked = poked.filter((x) => x !== big); pokeWon = big; }
+    }
     for (const n of ["gi275", "standby", "compass", "aoa"]) {
       if (!active(n, V) || now < num(next[n])) continue;
       const s = SIG[n](V, now);

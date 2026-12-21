@@ -8,7 +8,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { createDisplays } from "../../site/v2/flight/displays.js";
+import { createDisplays, pokeFirst } from "../../site/v2/flight/displays.js";
 import { createMfdPainter } from "../../site/v2/flight/mfd_av.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -104,6 +104,38 @@ test("a key on the MFD's bezel repaints the MFD on the next frame, whatever its 
   s2.turn("mfd_fms_outer", 1);
   o = D2.tick(t2, viewOf(s2, k));
   assert.equal(o.mfd, false, "without the poke the MFD would have waited (the PFD's turn)");
+});
+
+test("a knob turned every frame on one bezel never freezes the other screen: neither goes two periods without a paint, never both in one frame (review B-1)", () => {
+  const s = powered();
+  const PERIOD = { pfd: 1000 / 30, mfd: 100 };
+  for (const who of ["mfd", "pfd"]) {
+    const D = createDisplays({ P, variant: "2017-2022", world: W, canvas: nullCanvas });
+    const last = { pfd: null, mfd: null }, gap = { pfd: 0, mfd: 0 }, n = { pfd: 0, mfd: 0 };
+    let both = 0;
+    // 60 frames a second; one input a frame on that bezel for 2 s (a knob turned or the joystick dragged)
+    for (let t = 0, i = 0; t <= 3000; t += 1000 / 60, i++) {
+      if (t >= 500 && t <= 2500) D.poke(who);
+      const o = D.tick(t, viewOf(s, i));
+      if (o.pfd && o.mfd) both++;
+      for (const k of ["pfd", "mfd"]) {
+        // the time since the screen's last paint, at every frame of the drag (a screen never painted again shows too)
+        if (t > 500 && t <= 2500 && last[k] !== null) gap[k] = Math.max(gap[k], t - last[k]);
+        if (o[k]) { n[k]++; last[k] = t; }
+      }
+    }
+    assert.equal(both, 0, `${who}: never both screens in one frame`);
+    for (const k of ["pfd", "mfd"]) assert.ok(gap[k] <= 2 * PERIOD[k] + 1e-6, `${who} poked every frame: the ${k.toUpperCase()}'s longest gap ${gap[k].toFixed(0)} ms > ${(2 * PERIOD[k]).toFixed(0)} ms`);
+  }
+  // the bezel knobs that set what the PFD shows (heading bug, selected altitude, course, baro) poke the PFD first, from
+  // either bezel; the MFD's own keys and knobs poke the MFD first
+  const CTL = J("data/cockpit-controls.json");
+  const rows = Array.isArray(CTL) ? CTL : CTL.controls;
+  const byId = new Map(rows.map((c) => [c.id, c]));
+  for (const id of ["hdg", "alt_sel_outer", "alt_sel", "mfd_crs", "mfd_baro"]) assert.equal(pokeFirst(byId.get(id)), "pfd", id);
+  for (const id of ["mfd_fms_outer", "mfd_fms_inner", "mfd_joystick", "mfd_ent", "mfd_softkey_3", "mfd_com_inner"]) assert.equal(pokeFirst(byId.get(id)), "mfd", id);
+  for (const id of ["softkey_8"]) assert.equal(pokeFirst(byId.get(id)), "pfd", id);
+  assert.equal(pokeFirst(undefined), "pfd");
 });
 
 test("a poke on a screen whose drawing did not change paints nothing and leaves the screen to its period", () => {

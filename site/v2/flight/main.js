@@ -35,7 +35,7 @@ import { createNav } from "../../../sim/nav.js";
 import { createLoop, MAX_FRAME, STEP } from "../../../sim/loop.js";
 import { createSimHook } from "../../../sim/hook.js";
 import { pressureAlt, indicatedAlt, STD_INHG, RHO0, FT } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
-import { createDisplays } from "./displays.js";
+import { createDisplays, pokeFirst } from "./displays.js";
 import { createCockpit } from "./cockpit3d.js";
 import { createCameraRig, partWords, zoomSets } from "./camera.js";
 import { createHits, nearestFirst, NEAR_CAP } from "./hits.js";   // NEAR_CAP: an ad hoc cluster's sheet lists at most this many
@@ -368,8 +368,9 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     after();
   }
   // a key or a knob of a screen's bezel is answered on the next frame (displays.poke, ق160): that screen first, the other after
-  // (a knob of one bezel can move a bug shown on both)
-  function pokeScreens(id) { const c = byId.get(id); try { displays.poke(c && /^mfd/.test(c.group || "") ? "mfd" : "pfd"); } catch {} }
+  // (a knob of one bezel can move a bug shown on both); the heading, altitude, course and baro knobs of the MFD's bezel set
+  // what the PFD shows, so they poke the PFD first (displays.js pokeFirst, review B-1)
+  function pokeScreens(id) { try { displays.poke(pokeFirst(byId.get(id))); } catch {} }
   S.pokeScreens = pokeScreens;
   const quizOn = () => PAID && S.modes && S.modes.name === "quiz";
   const nonSpring = (c) => c.positions.filter((p) => !springs(c).includes(p));
