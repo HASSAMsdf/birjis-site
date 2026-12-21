@@ -14,7 +14,7 @@
 //            to take prompt corrective action", ACS p. 69); a shorter one is a note. measured = the worst value.
 //   max/min  a value against a limit (the engine's red lines, the acs row itself: 1500 ft AGL), the same grace
 //   event    a limit event of the flight model (overspeed, flap overspeed, over-g, tail strike, runway excursion, stall,
-//            crash)
+//            crash); a stall in the landing's flare over the runway is spared (rule flare_stall, a note)
 //   sink     the touchdowns' sink rate against limit.sink_fps (hard); above score.sink_smooth_frac of it a firm-landing note
 //   touchdown  the first touchdown's distance past the mission's aim point (ctx.aim_ft) against acs.touchdown_ft
 //   brake    the brake check: the toe brakes within score.brake_check_s of the aircraft first moving (acs.taxi_brake_check)
@@ -75,6 +75,8 @@ const V = {
 };
 const ALL = ["*"];
 const VY = ["spd.vy_sl", "spd.vy_10000"];
+const LANDING_PHASES = ["final", "final_short", "landing", "landing_short", "glide"];
+const FLARE_STALL = (e, S, P) => LANDING_PHASES.some((p) => S.phase.includes(p)) && Number.isFinite(S.agl) && S.agl <= P.v("score.stall_flare_agl_ft");
 const GROUND_LIMIT = (s, st, P) => !s.running || st.runT == null || s.t - st.runT < P.v("engine.oil_press_rise_s")[1];
 
 // the catalogue: what each criterion judges, against which acs row, with which weight, in which phases by default
@@ -120,7 +122,9 @@ export const CRITERIA = {
   overspeed: { kind: "event", acs: "acs.unsat_safety", w: "score.w_overspeed", phases: ALL, events: ["overspeed"], measure: (e) => e.kias, limit: "spd.vne" },
   flap_overspeed: { kind: "event", acs: "acs.unsat_safety", w: "score.w_flap_overspeed", phases: ALL, events: ["flap_overspeed"], measure: (e) => e.kias, rows: ["spd.vfe_10", "spd.vfe_full", "flaps.positions"] },
   over_g: { kind: "event", acs: "acs.unsat_safety", w: "score.w_over_g", phases: ALL, events: ["over_g"], measure: (e) => e.nz, rows: ["load.pos_flaps_up", "load.neg_flaps_up", "load.pos_flaps_down"] },
-  stall: { kind: "event", acs: "acs.unsat_safety", w: "score.w_stall", phases: ALL, events: ["stall"], measure: () => 1 },
+  // an inadvertent stall; in the landing's flare over the runway (a landing phase, under score.stall_flare_agl_ft at the
+  // last sample) it is the touchdown at the stall speed: a note, not a deduction (review A-5)
+  stall: { kind: "event", acs: "acs.unsat_safety", w: "score.w_stall", phases: ALL, events: ["stall"], measure: () => 1, spare: FLARE_STALL, spareRule: "flare_stall" },
   crash: { kind: "event", acs: "acs.unsat_safety", w: "score.w_crash", phases: ALL, events: ["crash"], measure: (e) => e.cause, rule: "crash" },
   eng_rpm: { kind: "max", acs: "acs.unsat_safety", w: "score.w_eng_limit", phases: ALL, value: V.rpm, limit: "engine.rpm_max" },
   eng_cht: { kind: "max", acs: "acs.unsat_safety", w: "score.w_eng_limit", phases: ALL, value: V.cht, limit: ["cht.green", 1] },
@@ -269,6 +273,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
   function sample(s) {
     if (!s || !Number.isFinite(s.t)) return;
     S.t = s.t;
+    S.agl = Number.isFinite(s.agl_ft) ? s.agl_ft : null;
     if (s.running && S.runT == null) S.runT = s.t;
     if (!s.running) S.runT = null;
     for (const [id, d] of Object.entries(DEF)) {
@@ -295,7 +300,10 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     for (const [id, d] of Object.entries(DEF)) {
       const st = S.crit[id];
       if (!st.active) continue;
-      if (d.kind === "event" && d.events.includes(e.kind)) { st.n++; st.hits.push({ t: e.t, value: d.measure(e) }); }
+      if (d.kind === "event" && d.events.includes(e.kind)) {
+        if (d.spare && d.spare(e, S, P)) st.spared = (st.spared || 0) + 1;
+        else { st.n++; st.hits.push({ t: e.t, value: d.measure(e) }); }
+      }
       else if ((d.kind === "sink" || d.kind === "touchdown") && e.kind === "touchdown") {
         st.n++;
         st.tds.push({ t: e.t, sink_fps: e.sink_fps, x_from_thr_m: e.x_from_thr_m, rwy: e.rwy || null, cl_dev_m: e.cl_dev_m });
@@ -332,7 +340,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
       if (st.fails) { r.pass = false; r.rule_id = d.kind === "band" ? "out_of_band" : "over_limit"; lost = W(d.w); }
       else { r.pass = true; r.rule_id = st.brief ? "brief_out" : "ok"; r.coach = st.brief > 0; }
     } else if (d.kind === "event") {
-      if (!st.n) { r.pass = true; r.rule_id = "ok"; r.n = 0; return r; }
+      if (!st.n) { r.pass = true; r.rule_id = st.spared ? d.spareRule : "ok"; r.coach = !!st.spared; r.n = 0; return r; }
       const vals = st.hits.map((h) => h.value);
       r.measured = vals.every((x) => typeof x === "number") ? r1(Math.max(...vals)) : vals[0];
       r.limit = d.limit ? rowValue(P, d.limit) : null;
@@ -447,6 +455,6 @@ export function scoreIssues(P) {
     if (d.kind === "event" && d.limit && !has(d.limit)) out.push(`${id}: limit ${d.limit}`);
     for (const r of criterionRows(d, {})) if (!has(r)) out.push(`${id}: row ${r}`);
   }
-  for (const k of ["score.grace_s", "score.capture_s", "score.approach_floor_agl_ft", "score.taxi_moving_kt", "score.brake_check_s", "score.brake_min", "score.sink_smooth_frac", "score.w_chk_item", "score.w_chk_order", "score.w_chk_cap", "score.grade_min", "limit.sink_fps", "game.pattern.downwind_kias"]) if (!has(k)) out.push(`missing ${k}`);
+  for (const k of ["score.grace_s", "score.capture_s", "score.approach_floor_agl_ft", "score.taxi_moving_kt", "score.brake_check_s", "score.brake_min", "score.sink_smooth_frac", "score.w_chk_item", "score.w_chk_order", "score.w_chk_cap", "score.grade_min", "limit.sink_fps", "game.pattern.downwind_kias", "score.stall_flare_agl_ft"]) if (!has(k)) out.push(`missing ${k}`);
   return out;
 }

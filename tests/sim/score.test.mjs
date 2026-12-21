@@ -222,6 +222,26 @@ test("events: the flight model's limit events deduct in their phases; a crash ta
   assert.deepEqual([crit(r, "crash").rule_id, crit(r, "crash").measured, r.points, r.grade], ["crash", "terrain", 0, "C"]);
 });
 
+test("a stall in the landing's flare over the runway (under score.stall_flare_agl_ft) is the touchdown, not an inadvertent stall: a note; higher up or in another phase it deducts (review A-5)", () => {
+  const FL = P.v("score.stall_flare_agl_ft");
+  assert.equal(P.entry("score.stall_flare_agl_ft").verified, false, "a game value: it only softens the judgement");
+  const one = (phase, agl) => {
+    const sc = createScorer({ P, criteria: ["approach_spd", "touchdown_zone", "touchdown_sink", "tail_strike", "excursion", "stall"] });
+    sc.phase(phase);
+    feed(sc, 0, 1, () => ({ agl_ft: agl, kias: 50 }));
+    sc.event({ t: 1, kind: "stall", side: "both" });
+    return sc.result();
+  };
+  for (const ph of ["final", "landing", "glide"]) {
+    const r = one(ph, FL - 2), c = crit(r, "stall");
+    assert.deepEqual([c.pass, c.deducted, c.rule_id, c.coach, r.points], [true, 0, "flare_stall", true, 100], ph);
+  }
+  const hi = crit(one("final", FL + 50), "stall");
+  assert.deepEqual([hi.pass, hi.deducted, hi.rule_id], [false, P.v("score.w_stall"), "limit_event"], "a stall on the approach");
+  const cr = crit(one("cruise", 2), "stall");
+  assert.equal(cr.deducted, P.v("score.w_stall"), "low but not landing");
+});
+
 test("the touchdown: the sink rate's bands (smooth, firm note, hard), the zone past the aim point, off the runway", () => {
   const L = P.v("limit.sink_fps"), frac = P.v("score.sink_smooth_frac");
   const td = (sink, xm, rwy = "27") => ({ t: 1, kind: "touchdown", wheel: "main_l", sink_fps: sink, x_from_thr_m: xm, rwy, airport: "X" });

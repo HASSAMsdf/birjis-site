@@ -386,6 +386,7 @@
     { "id": "score.w_over_g", "value": 25, "unit": "نقطة", "condition": "الخصم لتجاوز حد الحِمل (load.*)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "score.w_eng_limit", "value": 10, "unit": "نقطة", "condition": "الخصم لتجاوز حد من حدود المحرك (الدورات، حرارة رؤوس الأسطوانات، حرارة الزيت وضغطه) أطول من score.grace_s", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "score.w_stall", "value": 15, "unit": "نقطة", "condition": "الخصم لانهيار غير مقصود في مهمة لا تطلب الانهيار", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
+    { "id": "score.stall_flare_agl_ft", "value": 5, "unit": "ft", "condition": "الانهيار بآخر التسوية فوق المدرج (مراحل الاقتراب والهبوط والانزلاق، والطائرة تحت هذا الارتفاع فوق الأرض) هو لمس الهبوط على سرعة الانهيار، مو انهيار غير مقصود: ما ينخصم بـscore.w_stall، يبقى ملاحظة. يخفّف الحكم بس (ما يفشّل شي)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "score.w_crash", "value": 100, "unit": "نقطة", "condition": "الخصم للتحطم: كل النقاط", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "score.w_chk_item", "value": 2, "unit": "نقطة", "condition": "الخصم لكل بند يراه المدرّب ولم يُنجز حين أُغلقت قائمته", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
     { "id": "score.w_chk_order", "value": 1, "unit": "نقطة", "condition": "الخصم لكل بند أُنجز قبل بند سابق يراه المدرّب (بلا خصم إذا كان البند المنتظر يدوياً)", "source": "قيمة لعبة", "sourceUrl": "", "verified": false },
