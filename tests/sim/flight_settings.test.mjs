@@ -1,11 +1,12 @@
 // node tests/sim/index.mjs : site/v2/flight/settings.js (step L1b, decision ق125): the local key birjis-flight-settings, its
-// defaults and choices, a corrupt or foreign value ignored and never overwritten until the player changes a setting, no other
-// key ever touched (the old atlas-, birjis-, bw- keys), and a storage that throws.
+// defaults and choices, a corrupt value ignored and never overwritten until the player changes a setting, another version's
+// value never overwritten at all (review F5), no other key ever touched (the old atlas-, birjis-, bw- keys), and a storage that
+// throws.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { SETTINGS_KEY, DEFAULTS, CHOICES, sanitize, parseSettings, mergeSettings, serialize, createSettings, PADS_MAX } from "../../site/v2/flight/settings.js";
+import { SETTINGS_KEY, DEFAULTS, CHOICES, sanitize, parseSettings, mergeSettings, serialize, createSettings, settingsNote, PADS_MAX } from "../../site/v2/flight/settings.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 // a storage like localStorage's (strings), with a log of the writes
@@ -59,7 +60,7 @@ test("mergeSettings and serialize: a bad value in a change is ignored; the unkno
 });
 
 test("createSettings: nothing written on load (absent, ok, fixed, corrupt, other); the player's change writes the whole value once", () => {
-  for (const raw of [undefined, '{"v":1,"hand":"left"}', '{"v":1,"hand":"up"}', "{not json", '{"v":9}']) {
+  for (const raw of [undefined, '{"v":1,"hand":"left"}', '{"v":1,"hand":"up"}', "{not json", "[1,2]"]) {
     const st = fakeStorage({ ...OLD, ...(raw === undefined ? {} : { [SETTINGS_KEY]: raw }) });
     const store = createSettings({ storage: st });
     store.get(); store.get();
@@ -82,6 +83,33 @@ test("createSettings: nothing written on load (absent, ok, fixed, corrupt, other
   const d = store.reset();
   assert.equal(d.hand, "right");
   assert.equal(JSON.parse(st.m.get(SETTINGS_KEY)).future, undefined, "reset drops the extras too");
+});
+
+// review F5: a value of another version (a newer game, or an object without our v) is read-only: the player's changes hold
+// for the session and are never written over it, not by set and not by reset; the form says so (settingsNote)
+test("another version is never overwritten: set and reset hold for the session, saved stays false, the note says why (review F5)", () => {
+  for (const raw of ['{"v":9}', '{"v":2,"hand":"left","newField":{"a":[1,2]},"pads":{"x":{"pitch":1}}}', '{"hand":"left"}', '{"v":"1"}']) {
+    const st = fakeStorage({ ...OLD, [SETTINGS_KEY]: raw });
+    const store = createSettings({ storage: st });
+    assert.equal(store.state, "other", raw); assert.equal(store.readOnly, true, raw);
+    assert.equal(settingsNote(store), "other", "the form explains it at once");
+    let told = null;
+    store.onChange((s) => { told = s; });
+    const s = store.set({ autoRudder: false, hand: "left" });
+    assert.equal(s.autoRudder, false); assert.equal(told.autoRudder, false, "the page still follows the change");
+    assert.equal(store.saved, false);
+    assert.equal(store.reset().hand, "right");
+    assert.deepEqual(st.writes, [], `never written: ${raw}`);
+    assert.equal(st.m.get(SETTINGS_KEY), raw, "the stored value left byte for byte");
+    for (const [k, v] of Object.entries(OLD)) assert.equal(st.m.get(k), v, `${k} untouched`);
+  }
+  // the other states write on the player's change and the note follows the write
+  const ok = createSettings({ storage: fakeStorage({ [SETTINGS_KEY]: '{"v":1}' }) });
+  assert.equal(ok.readOnly, false); assert.equal(settingsNote(ok), null);
+  ok.set({ muted: true }); assert.equal(settingsNote(ok), null);
+  const refuse = createSettings({ storage: { get: () => null, set: () => false } });
+  assert.equal(settingsNote(refuse), null, "nothing to say before a change");
+  refuse.set({ muted: true }); assert.equal(settingsNote(refuse), "unsaved");
 });
 
 test("a storage that throws or refuses: the defaults, no exception, saved = false (the page says it holds for this session only)", () => {

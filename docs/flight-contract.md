@@ -1966,11 +1966,16 @@ modules with no import of their own; `main.js` passes them `P`, `CONTROLS` and t
 - Pure: `sanitize(obj) → { settings, bad }`, `parseSettings(text) → { settings, state: "absent"|"ok"|"fixed"|"corrupt"|"other",
   extra, bad }` ("other" = a `v` that is not 1), `mergeSettings(cur, patch)` (a bad field of the patch keeps the current value),
   `serialize(settings, extra)`.
-- `createSettings({ storage, key }) → { state, bad, saved, get(), set(patch), reset(), onChange(fn) → unsubscribe }`; `storage` =
-  `{ get(key) → string|null, set(key, text) → bool }`, by default localStorage behind try/catch. It never writes on load;
-  `set`/`reset` write the whole object (plus the stored v:1 object's unknown fields) and call the `onChange` listeners. A corrupt
-  or other-version value is ignored and stays untouched until the user changes a setting. `saved` = whether the last write
-  reached the storage (false after a failed write: the settings live for this session only). No other key is read or written.
+- `createSettings({ storage, key }) → { state, bad, readOnly, saved, written, get(), set(patch), reset(), onChange(fn) →
+  unsubscribe }`; `storage` = `{ get(key) → string|null, set(key, text) → bool }`, by default localStorage behind try/catch. It
+  never writes on load; `set`/`reset` write the whole object (plus the stored v:1 object's unknown fields) and call the
+  `onChange` listeners. A corrupt value (not JSON, not an object) is ignored and stays untouched until the user changes a
+  setting, which writes over it. An other-version value (`state` "other": an object whose `v` is not 1, a newer game's or not
+  ours) is `readOnly` (review F5): `set`/`reset` change the session's settings and tell the listeners but never write, and
+  `saved` stays false. `saved` = whether the last write reached the storage (false after a failed write: the settings live for
+  this session only); `written` = a write was tried. No other key is read or written.
+- `settingsNote(store) → "other" | "unsaved" | null`: the form's note (shown from the start for "other": «الإعدادات المحفوظة في
+  هذا المتصفح من نسخة أخرى من اللعبة، فلن نكتب فوقها…»; "unsaved" after a write that failed).
 - `settingsForm(root, store, { onClose }) → { el, destroy() }`: `<form class="fl-set fl-ui" dir="rtl">`, every change is
   `store.set`. Inside a card it flows; as a direct child of `.fl-dock` it fills the dock and scrolls (flight.css).
 - Not consumed yet: `volume`, `muted` (for `audio.js`) and `quality` (for the renderer).

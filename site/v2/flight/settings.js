@@ -5,10 +5,13 @@
 //
 // The rules of the key (ق125):
 // - every read and write in try/catch: no storage (a private window, a blocked origin) = the defaults, nothing thrown;
-// - a value that does not parse, is not an object, or has another `v` is IGNORED (the defaults are used) and NEVER overwritten
-//   while the page only reads it; a v:1 object with a bad field uses that field's default and keeps the rest; the key is written
-//   only when the user changes a setting (set / reset), and then whole: the sanitized settings plus any unknown field of the stored
-//   v:1 object (a later step may add fields);
+// - a value that does not parse or is not an object is IGNORED (the defaults are used) and NEVER overwritten while the page only
+//   reads it; the user's first change writes over it (no version of the game writes such a value, so nothing is lost);
+// - an object with another `v` (a newer game, or not ours) is READ-ONLY (review F5): the defaults are used, the user's changes
+//   hold for this session, and nothing is ever written over it (not by set, not by reset); the form says so (settingsNote);
+// - a v:1 object with a bad field uses that field's default and keeps the rest; the key is written only when the user changes a
+//   setting (set / reset), and then whole: the sanitized settings plus any unknown field of the stored v:1 object (a later step
+//   may add fields);
 // - nothing is written on load, on a read, or when the defaults are used.
 //
 // Pure part (Node tests import it): DEFAULTS, CHOICES, sanitize, parseSettings, serialize, mergeSettings.
@@ -117,25 +120,29 @@ const localStore = () => ({
 
 /** createSettings({ storage, key }) → store. storage = { get(key) → string|null, set(key, text) → bool } (localStorage behind
  *  try/catch by default). store.get() → a copy of the settings; store.state → how the stored value read (parseSettings);
- *  store.set(patch) → the new settings, written whole (the user's change); store.reset() → the defaults, written;
- *  store.onChange(fn) → off(); store.saved → whether the last write reached the storage. */
+ *  store.readOnly → the stored value is another version's ("other"): never written; store.set(patch) → the new settings,
+ *  written whole (the user's change); store.reset() → the defaults, written; store.onChange(fn) → off(); store.saved → whether
+ *  the last write reached the storage (false while readOnly). */
 export function createSettings({ storage = localStore(), key = SETTINGS_KEY } = {}) {
   let raw = null;
   try { raw = storage.get(key); } catch { raw = null; }
   const first = parseSettings(raw);
   let cur = first.settings, extra = first.extra;
   const subs = new Set();
+  const readOnly = first.state === "other";
   const store = {
     state: first.state,
     bad: first.bad || [],
+    readOnly,
     saved: false,
+    written: false,   // a write was tried (the form's note waits for one before saying it failed)
     get: () => ({ ...cur, pads: { ...cur.pads } }),
     set(patch) {
       const next = mergeSettings(cur, patch);
       cur = next;
       let ok = false;
-      try { ok = storage.set(key, serialize(cur, extra)) !== false; } catch { ok = false; }
-      store.saved = ok;
+      if (!readOnly) try { ok = storage.set(key, serialize(cur, extra)) !== false; } catch { ok = false; }
+      store.saved = ok; store.written = true;
       for (const f of subs) try { f(store.get()); } catch {}
       return store.get();
     },
@@ -156,7 +163,15 @@ const AR = {
   device: "الجهاز", quality: "جودة الرسم", qAuto: "تلقائية", qLow: "منخفضة (أسرع)", qHigh: "عالية",
   reset: "أعد الإعدادات الأصلية", close: "أغلق",
   unsaved: "تعذّر حفظ الإعدادات في هذا المتصفح: ستبقى لهذه الجلسة فقط.",
+  other: "الإعدادات المحفوظة في هذا المتصفح من نسخة أخرى من اللعبة، فلن نكتب فوقها: تغييراتك هنا لهذه الجلسة فقط.",
 };
+
+/** settingsNote(store) → what the form's note says: "other" (the stored value is another version's, from the start), "unsaved"
+ *  (a write was tried and did not reach the storage) or null. */
+export function settingsNote(store) {
+  if (store && store.readOnly) return "other";
+  return store && store.written && !store.saved ? "unsaved" : null;
+}
 
 let formN = 0;   // UI: the ids of the forms on this page
 /** settingsForm(root, store, { onClose }) → { el, destroy() }: the settings as a form (radio groups, check boxes, a select, the
@@ -179,10 +194,11 @@ export function settingsForm(root, store, { onClose } = {}) {
 ${ck("invertPitch", AR.invert)}</fieldset>
 <fieldset><legend>${AR.sound}</legend><label class="fl-set-row fl-set-col"><span>${AR.volume} <bdi dir="ltr" data-vol>${Math.round(s.volume * 100)}%</bdi></span><input type="range" name="volume" min="0" max="1" step="0.05" value="${s.volume}" dir="auto"></label>${ck("muted", AR.muted)}</fieldset>
 <fieldset><legend>${AR.device}</legend><label class="fl-set-row fl-set-col"><span>${AR.quality}</span><select name="quality" dir="auto">${opt("auto", AR.qAuto, s.quality)}${opt("low", AR.qLow, s.quality)}${opt("high", AR.qHigh, s.quality)}</select></label></fieldset>
-<p class="fl-set-note" data-note hidden>${AR.unsaved}</p>
+<p class="fl-set-note" data-note hidden></p>
 <button type="button" class="btn ghost fl-set-reset" data-reset>${AR.reset}</button>`;
   const note = el.querySelector("[data-note]");
-  const after = () => { note.hidden = store.saved; };
+  const after = () => { const k = settingsNote(store); note.hidden = !k; note.textContent = k ? AR[k] : ""; };
+  after();
   const read = (f) => {
     const n = f.name;
     if (f.type === "checkbox") return { [n]: f.checked };
