@@ -224,6 +224,12 @@ function trimFrom(P, fdm, t, opts, saved) {
       for (let i = 0; i < 50; i++) { const m = 0.5 * (a + c); if (e.propThrust(m, V, A.rho) < need) a = m; else c = m; }
       x[7] = 0.5 * (a + c);
     } else if (free === "speed") x[7] = V0;
+    // α from the lift wanted over the airframe's own lift at α = 0 (camber, flaps and wing incidence: one evaluation), so
+    // the guess starts on the attached-flow side of the lift curve whatever the zero-lift angle (ق118: a guess that
+    // ignored it began past the stall with the flaps down, and the post-stall branch caught the Newton steps)
+    const cl0 = resid([0, 0, g0, ...x.slice(3)]).d.aero.CL;
+    x[0] = clamp((W / (qd * S) - cl0) / A_GUESS, -0.1, 0.25);
+    x[2] = x[0] + g0;
   }
 
   let cur = resid(x), it = 0, why = null;
