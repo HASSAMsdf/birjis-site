@@ -2395,7 +2395,7 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
 - 1280x800, quality high: ≈ 6–7 frames a second; the sim runs at ≈ 0.43–0.5 of real time (review F4: the cap that bites is
   `MAX_STEPS` = 8 steps a frame, 66.7 ms of flight, so below 15 frames a second the flight runs slow; `MAX_FRAME` 0.25 s bites
   only below 4. Kept at 8 on purpose: more steps a frame make a slow device's frames heavier still; no hint to the player
-  yet). World
+  yet; Phase 6 ق161 adds the badge «الطيران أبطأ من الحقيقي»). World
   72 k triangles; 33 draw calls in the seat (12 the world's), 29 outside; the exterior 17 meshes, 16 draw calls, built
   in 170–190 ms. 844x390, quality low: ≈ 18–20 frames a second at real time, world ≈ 22 k triangles. The flight bundle
   grew from 1.45 MB to 1.54 MB.
@@ -2404,7 +2404,8 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   «ثبّت», the flaps knob under the pad); 915x412 covered 5, answering 10 of 15; 844x390 covered 6, answering 8 of 14 (the
   MFD bezel cluster and the GI 275 group under «ثبّت», the MFD softkeys and the hand mic under the yoke pad, the yoke's two
   buttons under the yoke pad and the rudder strip; 915x412 the same without the bezel cluster). «أدوات» hides the overlay
-  and then all of them answer (ق126); a layout that needs no hiding is not done.
+  and then all of them answer (ق126); a layout that needs no hiding is not done. (Phase 6 ق163: 0 covered with the right
+  hand at all three sizes; see «Phase 6, lane B part 1».)
 
 - C2, CPU ×4 (`tests/flight_perf_test.js`), cockpit eye: draw calls 32–35, triangles 30–33 k (phone, low)
   and 75–83 k (desktop, high); the world ≈ 22 k (phone). Chase and tower: 24–29 calls, 37–43 k (phone) and 83–100 k
@@ -2424,3 +2425,118 @@ C2: the 6 ms JS budget is not met (above; asserted only under the 25 ms ceiling)
 radios at a lower rate than the flight model, fewer allocations a step (`pick` twice a step, deep copies in `writeOut`),
 the MFD map labels and terrain raster cached across paints or split over frames, chunk building in a Worker. The `?perf=1`
 HUD covers the phone's flaps chip (a debug view only).
+
+## Phase 6, lane B part 1 (carry-overs and night lights)
+
+Decisions ق160–ق164 (ق150–ق159 belong to lane A). Files: `site/v2/flight/displays.js`, `site/v2/flight/mfd_av.js` (ق160),
+`site/v2/flight/perf.js` (`createSlowWatch`, ق161), `site/v2/flight/freeflight.js` and `main.js` (ق162),
+`site/v2/flight/flight.css` and the header of `controls.js` (ق163), `sim/airfield_lights.js` (new, pure), the
+`standards.lights` block of `data/world.json`, `site/v2/flight/world_geom.js` (`lampPx`, `lampAlpha`), `world.js`,
+`settings.js` (`time`) and `main.js` (ق164). Value rows: `game.slow_ratio` 0.9 and `game.slow_s` 2 (`data/c172s-training-values.json`,
+«قيمة لعبة», verified false). New Node tests: `tests/sim/display_rate.test.mjs` (5), `tests/sim/slow_watch.test.mjs` (5),
+`tests/sim/airfield_lights.test.mjs` (6), and new tests or assertions in `freeflight.test.mjs`, `world_std.test.mjs`,
+`world_geom.test.mjs`, `flight_settings.test.mjs`. Browser: `tests/flight_free_test.js` (slow badge, toasts, overlay,
+night), `tests/flight_perf_test.js` (the PFD/MFD share, a poked MFD paint). No new browser test file; `check.sh` unchanged.
+
+### Display redraw rate (ق160)
+- `displays.tick(nowMs, view)` still paints the PFD at most 30 times a second and the MFD at most 10, never both in one call.
+  New: when both are due, the one furthest behind its own period goes first, so at 4–10 frames a second the PFD paints
+  about 2.4–2.6 times as often as the MFD (final run of `flight_perf_test.js`: 2.42–2.63 : 1, the cockpit eye at 5–10
+  frames a second; before: 1:1, they took turns).
+- `displays.poke(first?)` (`"pfd"` or `"mfd"` first, the other after): the next tick repaints a poked screen whose drawing
+  changed whatever its period (still one big screen a call). `main.js` pokes from `input()` (the bezel's own screen first)
+  and from the `__flight` press/set/turn/move hooks. A poked screen whose drawing did not change is left to its period.
+  `stats().pfd|mfd.poked` counts the paints that answered a poke.
+- `mfd_av.js`: the terrain raster reads each cell's height at its centre snapped to a one-cell world grid and keeps the
+  heights between paints (the map only redraws heights when it pans past a cell).
+
+### Slow-motion badge (ق161)
+- `createSlowWatch({ ratio, holdS, winS })` (`perf.js`, pure): `update(simS, realS)` with each frame's flight time (steps ×
+  STEP) and real time (the frame interval, not capped) → `{ slow, ratio }`; slow once flight/real over the last `winS`
+  (`SLOW_WIN_S` 0.5 s) has stayed under `ratio` for `holdS` seconds without a break; `reset()` on pause, hidden page, the
+  rotate message and a restart.
+- `main.js`: `<p class="fl-slow" data-slow role="status">` «الطيران أبطأ من الحقيقي» in the flight bar (English in
+  `data-en`), hidden over the crash and rotate overlays; `state().fly.slow`.
+
+### Toasts and LOW VOLTS at the running starts (ق162)
+- Cause (measured in Node): the teleport closes the throttle, the engine idles at 594 RPM, the alternator (`sys.alt_rpm`, a
+  game row) gives 2.5 A against 14.7 A of load, the bus falls under `elec.low_volts` (24.5 V) in about 2.5 s. The IM says a
+  real one does the same at low RPM with a load, so the physics stays.
+- `freeStarts()` gains `thr`: `"ground"` for `ramp_run` and `hold` (the systems' running-start throttle, the middle of
+  `engine.ground_rpm`: 895 RPM, 28 V, no LOW VOLTS, 9 mm of creep in 20 s against the parking brake), `"idle"` for `lineup`
+  (it must stand at the threshold with the brakes released; 900 RPM would roll 38 m in 20 s). LOW VOLTS shows on the PFD
+  there, as in the aircraft.
+- `main.js`: `S.quiet` after a flight start: no annunciation toast until the player taps, clicks or presses a key.
+  `hushToasts()` clears the toast on show when the crash screen or the rotate message opens, and no news is told while
+  they show. `state().fly.quiet`.
+
+### Touch overlay layout (ق163)
+- `flight.css` only: the yoke pad (see-through, its label on a small chip) sits in the top corner of the hand's side over
+  the windshield; «ثبّت» moved into the column under «أدوات»; a stage under 520 px high and at least 480 px wide puts the
+  rudder strip beside the levers with its foot at 46 % of the stage height, over the glareshield. Every control stays
+  ≥ 44 px; logical properties only.
+- Hit buttons whose centre is under the overlay, eye view, lined up on 27, overlay shown (`flight_free_test.js` asserts
+  0 covered on the right hand at the three sizes and no overlay control under 44 px; the old layout fails all three):
+
+  | Stage | Right hand, before | Right hand, after | Left hand, before | Left hand, after |
+  |---|---|---|---|---|
+  | 844x390 | 8 of 14 answer | 14 of 14 | 9 of 14 | 10 of 14 |
+  | 915x412 | 10 of 15 | 15 of 15 | 10 of 15 | 12 of 15 |
+  | 1280x800 | 33 of 35 | 35 of 35 | not measured | not measured |
+
+  The left hand on a phone still covers some: the levers' column then lies over the MFD's bezel («أدوات» hides the
+  overlay, ق126).
+
+### Airfield lights (ق164)
+- `sim/airfield_lights.js` (pure: imports only `sim/atmosphere.js`; no JSON import, no three.js, no DOM, no clock, no
+  randomness; inputs frozen in the test):
+  - `airportLights(apt, std)` → `{ apt, runways: [report], lights }`; `airfieldLights(world, std)` → every airport's lights.
+  - A light: `{ apt, kind: "rwy_edge" | "rwy_thr" | "twy_edge", ref, sys, pos_w: [x, y, z], flush, colour, faces: [{ n: [x, z], colour }] }`.
+    `lightColour(light, eye_w)` → the colour of the first face whose normal points at the eye, else `colour`.
+  - A runway report: `{ id, sys, cat, n_side, s_ft, gap_max_ft, omitted, flush, caution, thr_n, thr_flush }`.
+  - `edgeSpacing(len_ft, max_ft)` → `{ n, s_ft }` (fewest equal intervals ≤ max); `twySpacing(len_ft, table)` → `{ n, s_ft, max_ft }`
+    (Table 2-1: N = ceil(L / max) + 1).
+- The rules (AC 150/5340-30J, every number a row of `world.standards.lights` with doc, paragraph and `verified`):
+  - System by the runway's higher end category: precision → HIRL, nonprecision → MIRL, visual → LIRL (§2.2).
+  - Threshold/end lights 10 ft before each threshold, groups of 4 on an instrument runway and 3 on a visual one, 10 ft
+    apart, the outer light in line with the edge line; green outward, red toward the runway; a group with any light on
+    other pavement is all in pavement (§2.3.2).
+  - Edge lights white, 2 ft outside the pavement, from threshold line to threshold line at the fewest intervals ≤ 200 ft;
+    a light on a taxiway or apron is left out while the gap on that side stays ≤ 400 ft, else kept in pavement; on MIRL and
+    HIRL the last min(2000 ft, L/2) toward each instrument end shows yellow toward that end (§2.3.1).
+  - Taxiway and apron edges blue, 2 ft outside the pavement, spacing by Table 2-1 (two edges 50/50/100/200 ft, one edge
+    50/50/50/100 ft by length band), opposite sides aligned over their common part, clear of other pavement, of the runway
+    box (edge line + 3 ft) and 10 ft past the end lights (§2.5).
+  - Game rows («قيمة لعبة», verified false): `rwy_h_in` 14 (fixture height; AC 150/5345-46 not read), `dedupe_ft` 10,
+    `lit_times` ["dusk", "night"], `dot_rel` (LIRL 0.6, MIRL 0.8, HIRL 1, MITL 0.55).
+  - Today: XSDR HIRL 25/24 edge lights a side (one left out on A2, largest gap 386 ft), 10 yellow a side at each end, both
+    threshold groups in pavement, 105 taxiway lights; XNKL MIRL, yellow only toward 05, 23 taxiway lights; XJBL LIRL, groups
+    of 3, no yellow, 23 taxiway lights. 321 lights in all.
+- `world.js`: one `THREE.Points` named `"airfield-lights"` with the PAPI's dot shader (`dotMat`), `renderOrder` 5, hidden
+  and not updated by day. `world.setTime(name)` turns it on for `lit_times`. Each frame while on: positions rewritten only
+  when the floating origin moves; per light the colour toward the eye, `lampPx(dist_m, viewportH, rel)` (2.5–8 px, full at
+  120 m, at least 2 px) and `lampAlpha(dist_m, vis_m, far_m)` (haze transmission^0.35, faded over the last 15 % of the far
+  plane); lights of an airport whose group is hidden get alpha 0. `world.stats().lamps = { n, on, lit, seen: { colour: count } }`.
+- `settings.js`: `time` ∈ `day | dusk | night` (default `day`; a stored v:1 key without it reads `day`), a `<select name="time">`
+  fieldset «الوقت». `main.js`: `S.time`, `createWorld({ time })`, `setTimeOfDay(t)` on a settings change (the world's
+  `setTime`, and the cockpit's two lights `cockpit-ambient` / `cockpit-sun` scaled by `COCKPIT_LIGHT` day 1, dusk 0.6,
+  night 0.3, a UI factor); `state().fly.time`.
+
+### Measured (Chromium, SwiftShader: software WebGL and canvas, not GPU or phone numbers)
+- ق160, CPU ×4, 2D raster stubbed: MFD paint JS avg ms phone lineup 3.80 → 2.63, cruise 3.32 → 3.22; desktop lineup
+  4.54 → 3.14, cruise 3.46 → 3.54. Displays stage p95 ms 7.88 → 5.99, 8.46 → 7.36, 10.05 → 9.14, 8.2 → 8.08. Paints in
+  8 s: phone PFD/MFD 42/41 → 61/23, desktop 17/18 → 27/10. sim + displays p95 in a 60 fps frame is still 10.35–12.11 ms with the
+  raster stubbed and 11.93–13.46 ms with the software canvas in the final run: the 6 ms budget stays missed. A poked MFD
+  paints on the next frame in all four perf runs (1 poked paint each).
+- ق161: with 120 ms frames the badge is hidden at 1 s, shown at 3.5 s, gone 1.5 s after the frames recover.
+- ق164 at 1280x800 high, night, 3 NM final: 250 of 321 lights drawn (red 16, green 16, yellow 40, white 50, blue 128),
+  34 draw calls (world 13) and 77,664 triangles against 33 calls and the same triangles by day: +1 draw call, 0
+  triangles. Chase 29 calls, 85,979 triangles. Phone 844x390 eye 36 calls, 30,288 triangles. Night lineup 34 calls,
+  83,424 triangles. 0 console errors, 0 requests to another host.
+
+### Not done in this part
+No rotating beacon (§2.2 asks for one), approach lights, centreline or touchdown-zone lights, taxiway centreline lights,
+runway guard lights, aircraft navigation/landing lights, pilot-controlled lighting; no panel or flood light in the cockpit
+(the night cockpit is the two scene lights dimmed); the night sky and terrain are the Phase 5 `TIMES` palette. The left
+hand on a phone still has hit buttons under the overlay. The JS budget (sim + displays < 6 ms at p95) is still missed.
+No number here comes from a real GPU or phone.
