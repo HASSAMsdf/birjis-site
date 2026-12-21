@@ -960,9 +960,15 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     const moving = rig.update(dt);
     const v = flyView(dt);
     lap("camera");
-    const flags = displays.tick(now, view());
-    cockpit.markDirty(flags);
-    const changed = cockpit.update(sys.sw, sys.out, { dt, held: sys.held });
+    // the displays and the 3D cockpit only while the camera is in the seat or on its way there (W10): outside, nothing of the
+    // cockpit is drawn, and the screens repaint from their signatures when the camera comes back
+    let changed = false;
+    if (v.mode === "cockpit") {
+      const flags = displays.tick(now, view());
+      cockpit.markDirty(flags);
+      changed = cockpit.update(sys.sw, sys.out, { dt, held: sys.held });
+      if (Object.values(flags).some(Boolean)) changed = true;
+    }
     lap("displays");
     const ys = JSON.stringify(sys.sw["ctl.yoke"] || null);
     if (ys !== S.yokeSig && now - S.hitsAt >= FLY_HITS_MS) { S.yokeSig = ys; S.relayout = true; }   // the keys on the yoke move with it
@@ -973,7 +979,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.snd = soundParams(sys.out, { ...loop.env, horn: fdm.sens().horn, crashed: !!fdm.crashed }, all, S.snd, S.sndK);
     S.audio.update(S.snd);
     lap("sound");
-    const draw = !loop.paused || S.dirty || changed || moving || v.tween != null || Object.values(flags).some(Boolean) || S.world.stats().pending > 0;
+    const draw = !loop.paused || S.dirty || changed || moving || v.tween != null || S.world.stats().pending > 0;
     if (draw) render();
     lap("render");
     if (n || S.ctlSet) { S.ctlSet = false; S.ui.update(sys); }
