@@ -3,7 +3,7 @@
 // scene (never inside it), and says why there is no list when there is none. Pure: checklistPanel(c, sys, ctx) -> HTML string ("" =
 // nothing to add). ctx: { paid, texts (content/c172/cockpit-modes.json mfd_checklists, from GET /api/cockpit/1, or null),
 // loading, facts, values }. This file carries no paid text: it shows what texts holds.
-import { esc, factTxt } from "./ui.js";
+import { bidi, factHTML } from "./ui.js";
 
 const MFD_KEYS = /^(?:mfd_softkey_\d+|mfd_ent|mfd_clr|mfd_fms_outer|mfd_fms_inner|mfd_menu)$/;
 // the panel belongs to the MFD itself, to the softkey labelled CHKLIST, and to the MFD keys and knobs while the checklist page is shown
@@ -33,7 +33,7 @@ export function checklistPanel(c, sys, ctx = {}) {
   const ids = K.ids || {}, G = (K.groups || [])[K.group] || {};
   const gName = T(texts.groups, ids.group, "chk_grp_ar"), lName = T(texts.lists, ids.list, "chk_list_ar");
   const items = K.items || [], done = items.filter((x) => x.checked).length;
-  const fmt = (s) => factTxt(s, facts, values);
+  const fmt = (s) => factHTML(s, facts, values);
   const rows = items.map((x, i) => {
     const cur = K.field === "items" && !K.goNext && i === K.item;
     const line = T(texts.lines, x.id, "chk_line_ar"), act = T(texts.lines, x.id, "chk_act_ar");
@@ -41,8 +41,8 @@ export function checklistPanel(c, sys, ctx = {}) {
   }).join("");
   const status = K.finished ? '<p class="fl-chk-s" data-ok>القائمة منتهية: كل بنودها مؤشَّرة.</p>' : `<p class="fl-chk-s">لم تنته القائمة: <bdi dir="ltr">${done}/${items.length}</bdi> مؤشَّرة.</p>`;
   const next = K.goNext ? '<p class="fl-muted">المؤشر على «الانتقال للقائمة التالية؟»: اضغط <bdi dir="ltr">ENT</bdi>.</p>' : "";
-  return `<div class="fl-chk callout">${head}<p class="fl-chk-where">${esc(gName)}${G.emergency ? ' <span class="chip warn">طوارئ</span>' : ""} · <strong>${esc(lName)}</strong></p>`
-    + `<ol class="fl-chk-l">${rows}</ol>${status}${next}<p class="fl-muted fl-chk-n">${esc(texts.chk_poh_ar || "")}</p></div>`;
+  return `<div class="fl-chk callout">${head}<p class="fl-chk-where">${bidi(gName)}${G.emergency ? ' <span class="chip warn">طوارئ</span>' : ""} · <strong>${bidi(lName)}</strong></p>`
+    + `<ol class="fl-chk-l">${rows}</ol>${status}${next}<p class="fl-muted fl-chk-n">${bidi(texts.chk_poh_ar || "")}</p></div>`;
 }
 
 // the panel's look (added once by the page next to ui.js's own CSS); logical properties only, letter-spacing 0 for Arabic

@@ -41,6 +41,25 @@
 import { LABELS } from "./layout.js";
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+// An Arabic text as HTML, escaped, with each Latin run (a name such as «A/P TRIM DISC», «AVN BUS 2», «MFD») inside its own <bdi>
+// (the rule of site/v2/render.mjs): a neutral beside it (a bracket, «؟», «:») then keeps its place in the Arabic sentence. A run
+// that brackets enclose whole goes into the <bdi> with its brackets, and a short one (NOWRAP_MAX characters, the brackets counted)
+// is never split across two lines (class fl-nw): split, each line of it is reordered on its own and the brackets cross
+// («A/P TRIM) … ؟(DISC»). Without it a closing bracket after a Latin run at the end of a line jumps to the line's other end
+// («(AVN BUS 2 (2»).
+const LATIN_RUN = /[A-Za-z][A-Za-z0-9 _.,'’/+\-–×:]*[A-Za-z0-9]|[A-Za-z]/g;
+const NOWRAP_MAX = 24;   // UI: the longest Latin run kept on one line (wider ones may wrap on a 360 px phone)
+export function bidi(s) {
+  const t = String(s ?? "");
+  let o = "", last = 0;
+  for (const m of t.matchAll(LATIN_RUN)) {
+    let a = m.index, b = a + m[0].length;
+    if (t[a - 1] === "(" && t[b] === ")") { a--; b++; }
+    o += esc(t.slice(last, a)) + `<bdi${b - a <= NOWRAP_MAX ? ' class="fl-nw"' : ""}>${esc(t.slice(a, b))}</bdi>`;
+    last = b;
+  }
+  return o + esc(t.slice(last));
+}
 
 // {{fact:key}} -> «value unit» (verified facts only); a fact still under review «قيد التحقق»; an unknown key «؟»
 // {{v:id}} / {{v:id[i]}} (a row of data/c172s-training-values.json, given as `values`) -> «value unit» inside <bdi dir="ltr">, the
@@ -65,22 +84,29 @@ function unitNamedAfter(unit, rest) {
   const w = rest.replace(/^\s+/, "");
   return [...(UNIT_WORDS[unit] || []), unit].some((word) => word && w.startsWith(word) && !/^[A-Za-z]/.test(w.slice(word.length)));
 }
-export function factTxt(s, facts = {}, values = null) {
-  const FA = facts || {};
-  return esc(s).replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => {
+// The text around the tokens goes through bidi(); each token's HTML is kept aside meanwhile (a private-use mark stands in for it)
+// factTxt escapes the rest of the text (the controls table, tools/flight/controls_table.mjs, isolates it its own way); factHTML,
+// for the cards, sheets and modes, also puts each Latin run of it in a <bdi> (bidi)
+export const factTxt = (s, facts = {}, values = null) => factWith(esc, s, facts, values);
+export const factHTML = (s, facts = {}, values = null) => factWith(bidi, s, facts, values);
+function factWith(fmt, s, facts, values) {
+  const FA = facts || {}, kept = [];
+  const keep = (html) => `\uE000${kept.push(html) - 1}\uE001`;
+  const raw = String(s ?? "").replace(/[\uE000\uE001]/g, "").replace(/\{\{fact:([a-z0-9_.]+)\}\}/g, (_, k) => {
     const f = FA[k];
-    if (f && f.status === "verified") return `<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`;
-    return f ? `<span class="nr" data-k="${esc(k)}" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>` : "؟";
+    if (f && f.status === "verified") return keep(`<bdi class="fact">${esc(f.value)}${f.unit ? (/^°|^%/.test(f.unit) ? "" : " ") + esc(f.unit) : ""}</bdi>`);
+    return keep(f ? `<span class="nr" data-k="${esc(k)}" title="هذه القيمة قيد التحقق من مصدر منشور">قيد التحقق</span>` : "؟");
   }).replace(/\{\{v:([A-Za-z0-9_.]+)(?:\[(\d+)\])?\}\}/g, (m, id, i, off, all) => {
     const r = valueRow(values, id);
     let x = r ? r.value : undefined;
     if (i !== undefined) x = Array.isArray(x) ? x[Number(i)] : undefined;
-    if (typeof x !== "number" && typeof x !== "string") return "؟";
+    if (typeof x !== "number" && typeof x !== "string") return keep("؟");
     const rest = all.slice(off + m.length), unit = r.unit ? String(r.unit) : "";
     const bare = !unit || LIST_NEXT.test(rest) || unitNamedAfter(unit, rest);
     const n = typeof x === "number" ? NF.format(x) : x;
-    return `<bdi class="fact" dir="ltr">${esc(n)}${bare ? "" : (/^°|^%/.test(unit) ? "" : " ") + esc(unit)}</bdi>`;
+    return keep(`<bdi class="fact" dir="ltr">${esc(n)}${bare ? "" : (/^°|^%/.test(unit) ? "" : " ") + esc(unit)}</bdi>`);
   });
+  return fmt(raw).replace(/\uE000(\d+)\uE001/g, (_, n) => kept[Number(n)]);
 }
 
 export const controlsList = (c) => (Array.isArray(c) ? c : c && Array.isArray(c.controls) ? c.controls : []);
@@ -413,7 +439,7 @@ export function stateOf(c, sys) {
   }
   return parts;
 }
-export const stateHTML = (parts) => parts.map((p) => `${esc(p.ar)}${p.latin ? ` <bdi dir="ltr">${esc(p.latin)}</bdi>` : ""}`).join(" · ");
+export const stateHTML = (parts) => parts.map((p) => `${bidi(p.ar)}${p.latin ? ` <bdi dir="ltr">${esc(p.latin)}</bdi>` : ""}`).join(" · ");
 export const stateText = (parts) => parts.map((p) => (p.latin ? `${p.ar} ${p.latin}` : p.ar)).join("، ");
 
 // the card's inner HTML (pure)
@@ -421,13 +447,13 @@ export function cardHTML(c, { hotspot = null, sys = null, facts = {}, values = n
   if (!c) return "";
   const h = hotspot;
   const fn = typeof c.fn_ar === "string" && c.fn_ar.trim() ? c.fn_ar : "";
-  const steps = h && Array.isArray(h.checklist_steps) && h.checklist_steps.length ? `<p class="fl-muted">في قائمة الفحص: ${h.checklist_steps.map(esc).join("، ")}</p>` : "";
-  const review = h && Array.isArray(h.needs_review) && h.needs_review.length ? `<p class="chip draft">قيد التحقق: ${h.needs_review.map((n) => esc(n && n.claim_ar)).join(" · ")}</p>` : "";
-  const about = h ? `<details class="fl-read"${fn ? "" : " open"}><summary>اقرأ عنه${h.name_ar && h.name_ar !== c.name_ar ? `: ${esc(h.name_ar)}` : ""}</summary><p>${factTxt(h.desc_ar, facts)}</p>${steps}${review}</details>` : "";
-  return `<div class="fl-card-head"><h3 class="fl-card-t"${titleId ? ` id="${esc(titleId)}"` : ""}>${esc(c.name_ar)}</h3><button type="button" class="fl-x" data-close aria-label="أغلق البطاقة">×</button></div>
+  const steps = h && Array.isArray(h.checklist_steps) && h.checklist_steps.length ? `<p class="fl-muted">في قائمة الفحص: ${h.checklist_steps.map(bidi).join("، ")}</p>` : "";
+  const review = h && Array.isArray(h.needs_review) && h.needs_review.length ? `<p class="chip draft"><span>قيد التحقق: ${h.needs_review.map((n) => bidi(n && n.claim_ar)).join(" · ")}</span></p>` : "";
+  const about = h ? `<details class="fl-read"${fn ? "" : " open"}><summary><span>اقرأ عنه${h.name_ar && h.name_ar !== c.name_ar ? `: ${bidi(h.name_ar)}` : ""}</span></summary><p>${factHTML(h.desc_ar, facts)}</p>${steps}${review}</details>` : "";
+  return `<div class="fl-card-head"><h3 class="fl-card-t"${titleId ? ` id="${esc(titleId)}"` : ""}>${bidi(c.name_ar)}</h3><button type="button" class="fl-x" data-close aria-label="أغلق البطاقة">×</button></div>
 <p class="fl-en" dir="ltr" lang="en">${esc(c.name_en)}</p>
 <p class="fl-state" data-state aria-live="off">${stateHTML(stateOf(c, sys))}</p>
-${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts, values)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts, values)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-card-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
+${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factHTML(fn, facts, values)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factHTML(c.note_ar, facts, values)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-card-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
 }
 
 // a sheet's zoom buttons (pure): handlers.zoom = a function (one «كبّر المنطقة», or handlers.zoomLabel) or [{ label, ids?, fn }] (one
@@ -442,6 +468,7 @@ export function zoomList(handlers = {}) {
 // ---------------------------------------------------------------- DOM part (browser only)
 const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:var(--ink,#FAFAFA);letter-spacing:0;line-height:1.6;font-size:16px}
 :where(.fl-ui) bdi[dir="ltr"]{unicode-bidi:isolate;font-family:var(--mono,ui-monospace,monospace);font-size:.95em}
+:where(.fl-ui) bdi.fl-nw{white-space:nowrap}
 :where(.fl-ui) :focus-visible{outline:3px solid var(--accent,#FFB23E);outline-offset:2px}
 :where(.fl-card){position:absolute;inset-inline-start:12px;inset-block-end:12px;z-index:20;inline-size:min(380px,calc(100% - 24px));max-block-size:min(60vh,calc(100% - 24px));overflow:auto;background:var(--panel,#111114);border:1px solid var(--line,#27272A);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow,0 10px 30px rgba(0,0,0,.35))}
 :where(.fl-card-head),:where(.fl-sheet-head){display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -635,7 +662,7 @@ export function createUI(opts = {}) {
       const p = pushInfo(c, sysOf()) || { ar: "", latin: "", on: null, hint: "" }, s = JSON.stringify(p);
       if (s === sig) return;
       sig = s;
-      b.innerHTML = `<span>اضغطه: ${esc(p.ar)}</span>${p.latin ? `<bdi dir="ltr">${esc(p.latin)}</bdi>` : ""}${p.hint ? `<small>${esc(p.hint)}</small>` : ""}`;
+      b.innerHTML = `<span>اضغطه: ${bidi(p.ar)}</span>${p.latin ? `<bdi dir="ltr">${esc(p.latin)}</bdi>` : ""}${p.hint ? `<small>${bidi(p.hint)}</small>` : ""}`;
       if (p.on === null) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", String(p.on));
     };
     ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
@@ -677,7 +704,7 @@ export function createUI(opts = {}) {
       if (on !== !pad.hasAttribute("data-off")) { if (on) delete pad.dataset.off; else pad.dataset.off = ""; pad.setAttribute("aria-disabled", String(!on)); }
       const t = on ? "اسحب نحو الجهة التي تريد أن يتحرك إليها مؤشر الخريطة، وكلما أبعدت إصبعك عن الوسط أسرع. وتعمل الأسهم في لوحة المفاتيح."
         : p && p.hint ? p.hint : "اضغط زر التحريك أعلاه أولاً لتظهر علامة المؤشر على الخريطة، ثم اسحب هنا.";
-      if (t !== hintSig) { hintSig = t; hint.textContent = t; }
+      if (t !== hintSig) { hintSig = t; hint.innerHTML = bidi(t); }
     });
     sec.append(pad, hint);
   }
@@ -691,14 +718,14 @@ export function createUI(opts = {}) {
     const byBus = [...new Set(cs.map((c) => c.bus || null))], heads = byBus.some(Boolean);
     for (const bus of byBus) {
       const row = bus ? CB_ROWS.find((r) => r.bus === bus) : null;
-      if (heads) { const h = mk("h3", "fl-sec-t fl-tiles-t"); h.innerHTML = !bus ? "أزرار ومفاتيح" : row ? `${esc(row.label_ar)} <span aria-hidden="true">·</span> <bdi dir="ltr">${esc(row.label)}</bdi>` : `<bdi dir="ltr">${esc(bus)}</bdi>`; sec.append(h); }
+      if (heads) { const h = mk("h3", "fl-sec-t fl-tiles-t"); h.innerHTML = !bus ? "أزرار ومفاتيح" : row ? `${bidi(row.label_ar)} <span aria-hidden="true">·</span> <bdi dir="ltr">${esc(row.label)}</bdi>` : `<bdi dir="ltr">${esc(bus)}</bdi>`; sec.append(h); }
       const grid = mk("div", "fl-tiles", { role: "group", "aria-label": row ? row.label_ar : "أزرار ومفاتيح" });
       for (const c of cs.filter((x) => (x.bus || null) === bus)) {
         const id = c.id, kind = sheetKind(c), b = mk("button", "fl-tile", { type: "button" });
         b.dataset.id = id;
         b.innerHTML = `<bdi dir="ltr" class="fl-tile-l"></bdi><span class="fl-tile-n"></span><small class="fl-tile-s"></small>`;
         const lEl = b.querySelector(".fl-tile-l"), nEl = b.querySelector(".fl-tile-n"), sEl = b.querySelector(".fl-tile-s");
-        nEl.textContent = bus ? String(c.name_ar || "").replace(/\s*\([^)]*\)\s*$/, "") : c.name_ar;   // the bus is in the heading
+        nEl.innerHTML = bidi(bus ? String(c.name_ar || "").replace(/\s*\([^)]*\)\s*$/, "") : c.name_ar);   // the bus is in the heading
         const cur = () => { const s = sysOf(); return s && s.sw && c.state_key ? s.sw[c.state_key] : c.default; };
         if (kind === "press") ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
         else b.addEventListener("click", () => { const v = cur(), next = c.positions.find((p) => p !== v) ?? c.positions[0]; act.set(id, next, true); });
@@ -715,7 +742,7 @@ export function createUI(opts = {}) {
           if (k === sig) return;
           sig = k;
           lEl.textContent = legend || "";
-          sEl.textContent = st;
+          sEl.innerHTML = bidi(st);
           if (on === null) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", String(on));
           if (lit) b.dataset.lit = ""; else delete b.dataset.lit;
           if (off) b.dataset.off = ""; else delete b.dataset.off;
@@ -747,7 +774,7 @@ export function createUI(opts = {}) {
       row.append(btn);
     }
     const hint = mk("p", "fl-hint");
-    hint.textContent = "التريم يتحرك فقط والنصفان مدفوعان سوية بنفس الاتجاه، ونصف واحد وحده لا يحرك شيئاً. استعماله يفصل الطيار الآلي، وزر AP/TRIM DISC المضغوط يقطعه.";
+    hint.innerHTML = bidi("التريم يتحرك فقط والنصفان مدفوعان سوية بنفس الاتجاه، ونصف واحد وحده لا يحرك شيئاً. استعماله يفصل الطيار الآلي، وزر AP/TRIM DISC المضغوط يقطعه.");
     sec.append(row, hint);
     let sig = "";
     const refresh = () => {
@@ -769,12 +796,12 @@ export function createUI(opts = {}) {
     sec.dataset.id = c.id;
     if (pick) {
       const b = mk("button", "fl-big fl-pick", { type: "button" }), id = c.id;
-      b.innerHTML = `<span>${esc(c.name_ar)}</span>${c.name_en ? `<small dir="ltr" lang="en">${esc(c.name_en)}</small>` : ""}`;
+      b.innerHTML = `<span>${bidi(c.name_ar)}</span>${c.name_en ? `<small dir="ltr" lang="en">${esc(c.name_en)}</small>` : ""}`;
       b.addEventListener("click", () => { feedback(); const p = pick; closeSheet(); p(id); });
       sec.append(b);
       return { el: sec, refresh() {}, cleanup() {} };
     }
-    sec.innerHTML = `<h3 class="fl-sec-t">${esc(c.name_ar)}</h3><p class="fl-state" data-state>${stateHTML(stateOf(c, sysOf()))}</p>`;
+    sec.innerHTML = `<h3 class="fl-sec-t">${bidi(c.name_ar)}</h3><p class="fl-state" data-state>${stateHTML(stateOf(c, sysOf()))}</p>`;
     const stateEl = sec.querySelector("[data-state]");
     let sig = "";
     const ends = [], refreshers = [];
@@ -915,8 +942,8 @@ export function createUI(opts = {}) {
     const g = list[0].group, same = list.every((c) => c.group && c.group === g);
     const title = handlers.title || (list.length === 1 ? list[0].name_ar : same && GROUPS[g] ? GROUPS[g] : "اختر العنصر");
     const zooms = zoomList(handlers);
-    const zoomBtn = (z, i) => `<button type="button" class="fl-zoom" data-zoom="${i}"${z.ids ? ` data-zoom-ids="${esc(z.ids.join(" "))}"` : ""}>${esc(z.label)}</button>`;
-    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${esc(title)}</h2>${zooms.length === 1 ? zoomBtn(zooms[0], 0) : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${esc(handlers.note)}</p>` : ""}${zooms.length > 1 ? `<div class="fl-zooms">${zooms.map(zoomBtn).join("")}</div>` : ""}`;
+    const zoomBtn = (z, i) => `<button type="button" class="fl-zoom" data-zoom="${i}"${z.ids ? ` data-zoom-ids="${esc(z.ids.join(" "))}"` : ""}>${bidi(z.label)}</button>`;
+    sheetEl.innerHTML = `<div class="fl-sheet-head"><h2 class="fl-sheet-t" id="${sheetTitle}">${bidi(title)}</h2>${zooms.length === 1 ? zoomBtn(zooms[0], 0) : ""}<button type="button" class="fl-x" data-close aria-label="أغلق">×</button></div>${handlers.note ? `<p class="fl-hint fl-sheet-note">${bidi(handlers.note)}</p>` : ""}${zooms.length > 1 ? `<div class="fl-zooms">${zooms.map(zoomBtn).join("")}</div>` : ""}`;
     const pick = typeof handlers.pick === "function" ? handlers.pick : null;
     const choices = pick && Array.isArray(handlers.choices) ? handlers.choices.filter((ch) => ch && ch.key != null && ch.name_ar) : [];
     let sections;

@@ -38,7 +38,8 @@
 // /api/progress. usage: node tests/flight_cockpit_test.js  (FLIGHT_SHOTS=<dir> keeps the screenshots there)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
-const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
+// FLIGHT_SITE=<dir> serves another build (an older one, to see a check fail before its fix)
+const ROOT = path.dirname(__dirname), SITE = process.env.FLIGHT_SITE ? path.resolve(process.env.FLIGHT_SITE) : path.join(ROOT, 'dist/site');
 const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-flight-shots');
 const CONTROLS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cockpit-controls.json'), 'utf8'));
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c]));
@@ -1477,6 +1478,45 @@ async function mfdChk(pg) {
       if (b && b.hit) { await pu.click('.fl-card [data-control]'); await pu.waitForTimeout(100); }
       const sh = (await st(pu)).sheet;
       ok(same(sh, ['stby_batt']), `${tag}: the card's control button opens the element's sheet ${JSON.stringify(sh)}`);
+      await closeAll(pu);
+    }
+    // a Latin run inside an Arabic line is isolated (<bdi>, ui.js bidi): a bracket after it no longer jumps to the far end of the
+    // line («(AVN BUS 2 (2» on the breaker card). By character rects: «(» left of «A», «)» right of the last «2», on one line
+    {
+      await pu.evaluate(() => window.__flight.card('cb_avn2_xpndr')); await pu.waitForTimeout(100);
+      const q = await pu.evaluate(() => {
+        const w = document.createTreeWalker(document.querySelector('.fl-card'), NodeFilter.SHOW_TEXT), out = [];
+        const at = (n, i) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); return { x: Math.round(b.left), r: Math.round(b.right), y: Math.round(b.top) }; };
+        for (let n; (n = w.nextNode());) { const i = n.nodeValue.indexOf('(AVN BUS 2)'); if (i >= 0) out.push({ open: at(n, i), a: at(n, i + 1), two: at(n, i + 9), close: at(n, i + 10) }); }
+        // the «اقرأ عنه» line: a space between the bus number in Arabic and the bracket on its left
+        const sw = document.createTreeWalker(document.querySelector('.fl-card summary'), NodeFilter.SHOW_TEXT);
+        for (let n; (n = sw.nextNode());) { const i = n.nodeValue.indexOf('الإلكترونيات 2'); if (i >= 0) out.ar2 = at(n, i + 13); }
+        return { runs: out, ar2: out.ar2 };
+      });
+      ok(q.runs.length >= 2 && q.runs.every((r) => r.open.x < r.a.x && r.close.x > r.two.x && r.open.y === r.close.y)
+        && q.ar2 && (q.ar2.y !== q.runs[1].close.y || q.ar2.x - q.runs[1].close.r >= 2),   // the narrow side card wraps it at 844x390
+        `${tag}: «(AVN BUS 2)» reads in order on the breaker card, brackets around it ${JSON.stringify(q)}`);
+      await closeAll(pu);
+    }
+    // no text node of any card or sheet mixes Arabic and Latin letters outside an isolate (once, at the desk size)
+    if (!o.touch) {
+      const mixed = await pu.evaluate(() => {
+        const out = [], lint = (root, id, where) => { if (!root) return;
+          const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          for (let n; (n = w.nextNode());) { const t = n.nodeValue; if (/[A-Za-z]/.test(t) && /[\u0600-\u06FF]/.test(t) && !n.parentElement.closest('bdi,[dir="ltr"],[dir="auto"]')) out.push(`${where} ${id}: ${t.trim().slice(0, 50)}`); }
+          // and no isolate is an item of a flex or grid box beside loose text: the text would be an item of its own, its space before
+          // the isolate dropped («الإلكترونيات 2(AVN BUS 2)»)
+          for (const b of root.querySelectorAll('bdi')) { const p = b.parentElement;
+            if (/flex|grid/.test(getComputedStyle(p).display) && [...p.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) out.push(`${where} ${id}: a flex item beside text: ${p.textContent.slice(0, 40)}`); } };
+        for (const c of window.__flight.controls.controls) {
+          if (window.__flight.card(c.id) !== c.id) continue;
+          lint(document.querySelector('.fl-card'), c.id, 'card');
+          const b = document.querySelector('.fl-card [data-control]'); if (!b) continue;
+          b.click(); lint(document.querySelector('.fl-sheet'), c.id, 'sheet'); document.querySelector('.fl-sheet [data-close]')?.click();
+        }
+        return out;
+      });
+      ok(!mixed.length, `${tag}: no card or sheet text mixes Arabic and Latin outside <bdi>, no <bdi> beside loose text in a flex box (${mixed.length}) ${JSON.stringify(mixed.slice(0, 4))}`);
       await closeAll(pu);
     }
     ok(!pu._errs.length, `${tag}: no console or page error ${pu._errs.slice(0, 3).join(' | ')}`);

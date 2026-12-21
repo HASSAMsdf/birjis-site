@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN, zoomList } from "../../site/v2/flight/ui.js";
+import { esc, bidi, factTxt, factHTML, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN, zoomList } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -36,9 +36,21 @@ test("esc escapes the five HTML characters", () => {
   assert.equal(esc(null), "");
 });
 
+test("bidi: each Latin run of an Arabic text in its own <bdi>, with the brackets that enclose it whole, short ones never split; escaped (step L1c)", () => {
+  assert.equal(bidi("قواطع ناقل الإلكترونيات 2 (AVN BUS 2)"), 'قواطع ناقل الإلكترونيات 2 <bdi class="fl-nw">(AVN BUS 2)</bdi>', "the bracket after a Latin run at the end stays with it");
+  assert.equal(bidi("أين: زر فصل الطيار الآلي والتريم (A/P TRIM DISC)؟"), 'أين: زر فصل الطيار الآلي والتريم <bdi class="fl-nw">(A/P TRIM DISC)</bdi>؟');
+  assert.equal(bidi("زر AP/TRIM DISC المضغوط"), 'زر <bdi class="fl-nw">AP/TRIM DISC</bdi> المضغوط');
+  assert.equal(bidi("(قبل) X و(Y"), '(قبل) <bdi class="fl-nw">X</bdi> و(<bdi class="fl-nw">Y</bdi>', "only brackets that enclose a Latin run whole go in");
+  const long = "Cabin power outlet and auxiliary audio jack";
+  assert.equal(bidi(`نص ${long}`), `نص <bdi>${long}</bdi>`, "a long run may wrap");
+  assert.equal(bidi('<img src="x"> ب'), '&lt;<bdi class="fl-nw">img src</bdi>=&quot;<bdi class="fl-nw">x</bdi>&quot;&gt; ب');
+  assert.equal(bidi("نص عربي فقط 12"), "نص عربي فقط 12");
+  assert.equal(bidi(null), "");
+});
+
 test("factTxt: a verified fact shows value and unit, a fact under review «قيد التحقق», an unknown key «؟», text escaped", () => {
   const F = { "a.b": { value: 25, unit: "A", status: "verified" }, "d.e": { value: 30, unit: "°", status: "verified" }, "r.v": { value: 1, unit: "x", status: "needs_review" } };
-  assert.equal(factTxt("I {{fact:a.b}} <x>", F), 'I <bdi class="fact">25 A</bdi> &lt;x&gt;');
+  assert.equal(factTxt("أ {{fact:a.b}} <س>", F), 'أ <bdi class="fact">25 A</bdi> &lt;س&gt;');
   assert.equal(factTxt("{{fact:d.e}}", F), '<bdi class="fact">30°</bdi>');
   assert.match(factTxt("{{fact:r.v}}", F), /قيد التحقق/);
   assert.doesNotMatch(factTxt("{{fact:r.v}}", F), /\b1\b/);
@@ -182,13 +194,13 @@ test("card: names (English dir=ltr), live state, fn_ar first when present, «ا�
   const { fn_ar, ...noFn } = C.master_bat;
   assert.ok(fn_ar, "every row of the file has fn_ar");
   const html = cardHTML(noFn, { hotspot: HS.master_switch, sys, facts: FACTS });
-  assert.match(html, /<h3 class="fl-card-t">المفتاح الرئيسي: البطارية \(BAT\)<\/h3>/);
+  assert.match(html, /<h3 class="fl-card-t">المفتاح الرئيسي: البطارية <bdi class="fl-nw">\(BAT\)<\/bdi><\/h3>/, "a Latin name in its own <bdi>, with its brackets");
   assert.match(html, /<p class="fl-en" dir="ltr" lang="en">MASTER switch, BAT side<\/p>/);
   assert.match(html, /مطفأ <bdi dir="ltr">OFF<\/bdi>/);
-  assert.match(html, /<details class="fl-read" open><summary>اقرأ عنه: المفتاح الرئيسي \(ALT\/BAT\)<\/summary>/, "no fn_ar: the description opens by itself");
+  assert.match(html, /<details class="fl-read" open><summary><span>اقرأ عنه: المفتاح الرئيسي <bdi class="fl-nw">\(ALT\/BAT\)<\/bdi><\/span><\/summary>/, "no fn_ar: the description opens by itself; one span, as the summary is a flex box");
   assert.doesNotMatch(html, /data-control/);
-  const withFn = cardHTML({ ...C.master_bat, fn_ar: "يصل البطارية <b>" }, { hotspot: HS.master_switch, sys, facts: FACTS, control: true });
-  assert.match(withFn, /ماذا يفعل:<\/span> يصل البطارية &lt;b&gt;/);
+  const withFn = cardHTML({ ...C.master_bat, fn_ar: "يصل البطارية <ب>" }, { hotspot: HS.master_switch, sys, facts: FACTS, control: true });
+  assert.match(withFn, /ماذا يفعل:<\/span> يصل البطارية &lt;ب&gt;/);
   assert.match(withFn, /<details class="fl-read"><summary>/);
   assert.match(withFn, /data-control/);
   // its class is its own: .fl-ctl is the flight controls' overlay (controls.js), which made the button absolute and click-through (L1c)
@@ -207,17 +219,21 @@ test("card: names (English dir=ltr), live state, fn_ar first when present, «ا�
 // ---- step B1: the {{v:id}} tokens of the controls file and the rows added with it
 const V_TOK = /\{\{v:([^}\[]+)(?:\[(\d+)\])?\}\}/g;
 test("{{v:id}}: value and unit inside <bdi dir=ltr> in Western digits; the unit once when the text names it or a list follows", () => {
-  assert.equal(factTxt("A {{v:av.com_emergency_mhz}} B", {}, P), `A <bdi class="fact" dir="ltr">${P.v("av.com_emergency_mhz")} MHz</bdi> B`);
+  assert.equal(factTxt("أ {{v:av.com_emergency_mhz}} ب", {}, P), `أ <bdi class="fact" dir="ltr">${P.v("av.com_emergency_mhz")} MHz</bdi> ب`);
   assert.equal(factTxt("({{v:afcs.alt_sel_outer_ft}} قدم)", {}, P), '(<bdi class="fact" dir="ltr">1,000</bdi> قدم)', "the text names the unit: value only");
   assert.equal(factTxt("{{v:flaps.positions[1]}} و{{v:flaps.positions[2]}} درجة، {{v:flaps.positions[3]}}", {}, P),
     `<bdi class="fact" dir="ltr">${P.v("flaps.positions")[1]}</bdi> و<bdi class="fact" dir="ltr">${P.v("flaps.positions")[2]}</bdi> درجة، <bdi class="fact" dir="ltr">${P.v("flaps.positions")[3]}°</bdi>`);
   assert.equal(factTxt("{{v:av.knob_box_s}} s", {}, P), `<bdi class="fact" dir="ltr">${P.v("av.knob_box_s")}</bdi> s`);
   assert.equal(factTxt("{{v:av.knob_box_s}} since", {}, P), `<bdi class="fact" dir="ltr">${P.v("av.knob_box_s")} s</bdi> since`, "a Latin word that only starts like the unit is not the unit");
+  // factHTML (cards, sheets, modes): the same, and each Latin run of the text in its own <bdi> (step L1c)
+  assert.equal(factHTML("{{v:av.knob_box_s}} since", {}, P), `<bdi class="fact" dir="ltr">${P.v("av.knob_box_s")} s</bdi> <bdi class="fl-nw">since</bdi>`);
+  assert.equal(factHTML("مقبض الـPFD ({{v:afcs.alt_sel_outer_ft}} قدم) <ب>", {}, P), 'مقبض الـ<bdi class="fl-nw">PFD</bdi> (<bdi class="fact" dir="ltr">1,000</bdi> قدم) &lt;ب&gt;');
+  assert.equal(factHTML("أ {{v:av.com_emergency_mhz}} ب", {}, P), factTxt("أ {{v:av.com_emergency_mhz}} ب", {}, P), "Arabic only: the two agree");
   // the raw values file works as well as P; no values, an unknown id or an array without index: «؟», never the raw token
   assert.equal(factTxt("{{v:av.com_emergency_mhz}}", {}, read("data/c172s-training-values.json")), factTxt("{{v:av.com_emergency_mhz}}", {}, P));
   assert.equal(factTxt("{{v:av.com_emergency_mhz}}", {}), "؟");
   assert.equal(factTxt("{{v:no.such}} {{v:flaps.positions}} {{v:flaps.positions[99]}}", {}, P), "؟ ؟ ؟");
-  assert.equal(factTxt("<b>{{v:elec.outlet_v}}</b>", {}, P), '&lt;b&gt;<bdi class="fact" dir="ltr">12 V</bdi>&lt;/b&gt;');
+  assert.equal(factTxt("<ب>{{v:elec.outlet_v}}</ب>", {}, P), '&lt;ب&gt;<bdi class="fact" dir="ltr">12 V</bdi>&lt;/ب&gt;');
 });
 
 test("every card with the values shows each {{v:id}} as its number in a <bdi>, never a raw token or «؟»", () => {

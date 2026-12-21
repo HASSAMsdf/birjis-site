@@ -528,7 +528,7 @@ test("chk_panel: a subscriber note for free users, the Arabic lines with the che
   u.press("mfd_ent");
   assert.equal(panelFor({ id: "mfd_ent" }, u.s), true);
   const h = checklistPanel({ id: "mfd_ent" }, u.s, { paid: true, texts: tx, facts: {}, values: VALUES });
-  assert.match(h, /قائمة preflight_cabin/);
+  assert.match(h, /قائمة <bdi class="fl-nw">preflight_cabin<\/bdi>/, "the Latin part of a name is isolated (ui.js bidi)");
   assert.match(h, /data-done/);
   assert.match(h, /aria-current="true"/);
   assert.equal((h.match(/<li/g) || []).length, u.K.items.length);
