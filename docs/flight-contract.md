@@ -1907,3 +1907,12 @@ Where this differs from the F10 and test-pilot sections above, this wins.
   resets). `serialize()` carries the two new states (`iT`, `thLand`).
 - The cold flight (`tests/sim/lib/cold_flight.mjs`) slews every speed change at `SLOW_KT_S` = 1 kt/s and flares from
   20 ft with τ = 3 s; `loop.test.mjs` allows `stall_horn` only from the flare to 3 s after the touchdown.
+
+### Autopilot: the VS entry (L1a, ق123)
+- `sim/autopilot.js` reads `out.ap.vert.active`, and `sens.nz` and `sens.tas_ms`. Only while the vertical mode is `VS`:
+  the pitch servo's rate term becomes `L·ċ − θ̇ − apsv.vs_path_damp · γ̇` with γ̇ = (G0/V)(nz·cos φ − cos θ) in deg/s
+  (V = max(tas, 20 m/s)), and its integrator adds only while |e| ≤ `apsv.vs_int_band_deg`. Both are game rows (0.5,
+  0.5°). Every other mode, and the servo with no `vert`, is bit for bit as before.
+- Tested in `tests/sim/autopilot.test.mjs`: from the key press the VS never passes the selected value by more than
+  100 fpm (700 fpm at full power: +26, was +219; five more conditions +1 to +66, were +113 to +269), and it stays within
+  50 fpm from 12 s on. ALT, FLC, HDG, NAV, the gain-margin and turbulence tests are unchanged.

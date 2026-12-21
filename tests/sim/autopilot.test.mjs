@@ -106,7 +106,7 @@ test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it
   const imports = [...code.matchAll(/^import .* from "(.*)";$/gm)].map((m) => m[1]).sort();
   assert.deepEqual(imports, ["./atmosphere.js"]);
   const ids = [...code.matchAll(/"((?:apsv|afcs)\.[a-z_]+)"/g)].map((m) => m[1]).sort();
-  assert.deepEqual(ids, ["afcs.cmd_rate_dps", "apsv.authority", "apsv.autotrim_tau_s", "apsv.autotrim_thresh", "apsv.cmd_lead", "apsv.pitch_gains", "apsv.rate", "apsv.roll_gains"]);
+  assert.deepEqual(ids, ["afcs.cmd_rate_dps", "apsv.authority", "apsv.autotrim_tau_s", "apsv.autotrim_thresh", "apsv.cmd_lead", "apsv.pitch_gains", "apsv.rate", "apsv.roll_gains", "apsv.vs_int_band_deg", "apsv.vs_path_damp"]);
   for (const id of ids.filter((i) => i.startsWith("apsv."))) {
     const r = ROWS.values.find((x) => x.id === id);
     assert.equal(r.source, "قيمة لعبة", id); assert.equal(r.verified, false, id);
@@ -115,6 +115,8 @@ test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it
   assert.throws(() => createAutopilot(params({ "apsv.pitch_gains": [0.1, 0.04] })), /apsv.pitch_gains must be 3 numbers/);
   assert.throws(() => createAutopilot(params({ "apsv.autotrim_tau_s": -1 })), /autotrim_tau_s/);
   assert.throws(() => createAutopilot(params({ "apsv.cmd_lead": [1.5, 1] })), /cmd_lead/);
+  assert.throws(() => createAutopilot(params({ "apsv.vs_path_damp": -0.1 })), /vs_path_damp/);
+  assert.throws(() => createAutopilot(params({ "apsv.vs_int_band_deg": 0 })), /vs_int_band_deg/);
 });
 
 test("not engaged (AP off, CWS held, no command): every output is exactly 0 at once and the servo state is cleared", () => {
@@ -382,22 +384,58 @@ test("VS: a 700 fpm climb at full power holds ±100 fpm, ALTS captures 1000 ft u
   assert.equal(sys.out.ap.vert.active, "VS"); assert.equal(sys.out.ap.vs_ref, 700);
   assert.ok(sys.out.ap.vert.armed.includes("ALTS"));
   const t0 = loop.env.t;
-  let vsDev = 0, capT = null, over = 0, altDev = 0, n = 0;
+  let vsDev = 0, capT = null, over = 0, altDev = 0, n = 0, entry = -1e9;
   loop.run(150, H, (L) => {
     const ap = sys.out.ap, t = L.env.t - t0;
+    if (ap.vert.active === "VS") entry = Math.max(entry, L.env.vs_fpm - ap.vs_ref);   // from the key press (ق123)
     if (ap.vert.active === "VS" && t > 12) { vsDev = Math.max(vsDev, Math.abs(L.env.vs_fpm - ap.vs_ref)); n++; }
     if (ap.vert.active === "ALT" && capT === null) capT = t;
     over = Math.max(over, L.env.alt_ft - target);
     if (capT !== null && t > capT + 3) altDev = Math.max(altDev, Math.abs(L.env.alt_ft - target));
   });
-  t.diagnostic(`VS: within ${vsDev.toFixed(0)} fpm from 12 s on, ALT at ${capT.toFixed(0)} s, overshoot ${over.toFixed(1)} ft, then within ${altDev.toFixed(1)} ft`);
+  t.diagnostic(`VS: entry overshoot ${entry.toFixed(0)} fpm, within ${vsDev.toFixed(0)} fpm from 12 s on, ALT at ${capT.toFixed(0)} s, overshoot ${over.toFixed(1)} ft, then within ${altDev.toFixed(1)} ft`);
   assert.ok(n > 120 * 30, `a long VS climb was measured (${(n / 120).toFixed(0)} s)`);
+  // ق123: the entry itself (before: 919 fpm, +219, at 3.9 s; now +26)
+  assert.ok(entry <= 100, `VS entry overshoot ${entry.toFixed(0)} fpm`);
   assert.ok(vsDev <= 100, `VS ±100 fpm after the entry: ${vsDev.toFixed(0)}`);
   assert.ok(capT !== null && capT < 140, `ALTS → ALT at ${capT}`);
   assert.equal(sys.out.ap.alt_ref, target);
   assert.ok(over <= 20, `capture overshoot ${over.toFixed(1)} ft`);
   assert.ok(altDev <= 20, `ALT ±20 ft after the capture: ${altDev.toFixed(1)}`);
 });
+
+// ق123: the VS entry in other conditions: from the key press, the VS never goes more than 100 fpm past the selected one
+// (before the VS terms: +113 to +269 fpm). Not here: −500 fpm at idle with flaps 30 at 65 KIAS, which no power setting
+// holds: VS mode has no speed protection, so the aircraft slows to the stall in it, before as now (TODO-VERIFY).
+for (const c of [
+  { tag: "+500 fpm, full power, 80 KIAS", vs: 500, thr: 1, kias: 80 },
+  { tag: "+1000 fpm, full power, 100 KIAS", vs: 1000, thr: 1, kias: 100 },
+  { tag: "−700 fpm, idle, 100 KIAS", vs: -700, thr: 0, kias: 100 },
+  { tag: "−500 fpm, cruise power, 100 KIAS", vs: -500, thr: null, kias: 100 },
+  { tag: "+300 fpm, full power, flaps 30, aft CG, 65 KIAS", vs: 300, thr: 1, kias: 65, flaps: 30, load: AFT },
+]) {
+  test(`VS entry ${c.tag}: never more than 100 fpm past the target, ±50 fpm from 12 s (ق123)`, (t) => {
+    const { loop, sys } = rig({ kias: c.kias, flaps: c.flaps, load: c.load });
+    loop.run(0.5);
+    press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+    loop.run(2);
+    sys.turn("ap.alt_sel_outer", Math.sign(c.vs) * 3);
+    if (c.thr !== null) sys.set("eng.throttle", c.thr);
+    press(sys, "ap.key_vs");
+    for (let k = 0; k < Math.abs(c.vs) / 100; k++) press(sys, c.vs > 0 ? "ap.key_up" : "ap.key_dn");
+    assert.equal(sys.out.ap.vs_ref, c.vs);
+    const t0 = loop.env.t;
+    let over = -1e9, late = 0;
+    loop.run(40, H, (L) => {
+      assert.equal(sys.out.ap.vert.active, "VS");
+      over = Math.max(over, (L.env.vs_fpm - c.vs) * Math.sign(c.vs));
+      if (L.env.t - t0 > 12) late = Math.max(late, Math.abs(L.env.vs_fpm - c.vs));
+    });
+    t.diagnostic(`VS ${c.tag}: ${over.toFixed(0)} fpm past the target at most, within ${late.toFixed(0)} fpm from 12 s`);
+    assert.ok(over <= 100, `overshoot ${over.toFixed(0)} fpm`);
+    assert.ok(late <= 50, `from 12 s: ${late.toFixed(0)} fpm`);
+  });
+}
 
 test("FLC: from cruise to a full-power climb at a selected 75 kt: settled within 30 s, then ±3 kt", (t) => {
   const { loop, sys } = rig();

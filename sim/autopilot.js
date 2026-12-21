@@ -6,8 +6,10 @@
 // createAutopilot(P) → ap
 //   ap.step(h, apOut, sens, ctl) → { elevator, aileron, ap_elev, ap_ail, ap_trim }
 //     h      the step (s), 1/120 in the loop
-//     apOut  sys.out.ap (the AFCS's out.ap): on, cws, trim_interrupt, cmd_pitch_deg, cmd_roll_deg, met.available
-//     sens   fdm.sens() of the last step: pitch_deg, roll_deg, w_b (body rates, rad/s) — the attitude the AHRS gives
+//     apOut  sys.out.ap (the AFCS's out.ap): on, cws, trim_interrupt, cmd_pitch_deg, cmd_roll_deg, met.available,
+//            vert.active (the VS terms, ق123)
+//     sens   fdm.sens() of the last step: pitch_deg, roll_deg, w_b (body rates, rad/s) — the attitude the AHRS gives —
+//            and nz, tas_ms (the VS path rate, ق123)
 //     ctl    the pilot's controls of this step (sys.out.ctl + trim): ctl.trim tells the trim servo where its stops are and
 //            the pitch servo how far the trim moved (it holds the elevator), ctl.elevator the pilot's share of the elevator
 //   elevator, aileron   what the servos add to the pilot's ctl.elevator / ctl.aileron (fractions of full travel, + = nose up
@@ -44,6 +46,12 @@
 //   up only after the nose had moved (about 1.5° of pitch and 160 fpm per run).
 // - In those vertical modes the pitch error is the flight-path (or speed) error, so the pitch gains are also the gains of
 //   the ALT/VS/FLC loops (ق105).
+// - VS (out.ap.vert.active "VS", ق123): the command chases the ADC vertical speed, which lags the aircraft by
+//   airdata.vs_tau_s, and the flight path itself lags the pitch; at the entry the pitch ran on past what the new VS needs
+//   and the integrator wound up on the long error (700 fpm selected at full power: 919 fpm, +219). Two terms, in VS only:
+//   (1) flight-path damping: the rate term also opposes the path's own rate, γ̇ = (g/V)(nz·cos φ − cos θ) from the AHRS's
+//   normal acceleration (no lag), times apsv.vs_path_damp; (2) the integrator only adds while |e| ≤ apsv.vs_int_band_deg,
+//   so it trims the last fraction of a degree and does not store the entry. The ALT, FLC, PIT and path modes are unchanged.
 // - Autotrim: while engaged, the pitch effort through a first-order lag of apsv.autotrim_tau_s is the sustained load; the
 //   trim servo runs the load's way once |load| exceeds apsv.autotrim_thresh[0] (a short gust does not move the trim) and
 //   stops as soon as the effort itself falls below apsv.autotrim_thresh[1] or changes sign — the load is relieved — and
@@ -55,10 +63,11 @@
 //   wheel's stop in the direction it would run. With the trim failed the pitch servo keeps the load and the mistrim alerts
 //   come (CRG p117). ق106.
 
-import { DEG } from "./atmosphere.js";
+import { DEG, G0 } from "./atmosphere.js";
 
 const VERSION = 2;   // 2: tp, the trim of the last engaged step (R2)
 const COS_MIN = 1e-3;   // numerical-method constant: near θ = ±90° the Euler roll rate is undefined (the body roll rate is used)
+const V_MIN_MS = 20;    // numerical-method constant: the path rate's speed is never taken below this (no division by ~0 on the ground)
 
 const num = (x, d) => (typeof x === "number" && Number.isFinite(x) ? x : d);
 const clamp = (x, lo, hi) => (x < lo ? lo : x > hi ? hi : x);
@@ -81,6 +90,9 @@ export function createAutopilot(P) {
   if (typeof trimTau !== "number" || !(trimTau >= 0)) throw new Error("autopilot: apsv.autotrim_tau_s must be a number ≥ 0");
   const [cmdRateP, cmdRateR] = pair("afcs.cmd_rate_dps", 2);
   const [leadP, leadR] = pair("apsv.cmd_lead", 2);   // the part of the command's own rate that leads (R3)
+  const vsDamp = P.v("apsv.vs_path_damp"), vsBand = P.v("apsv.vs_int_band_deg");   // VS only (ق123)
+  if (!(typeof vsDamp === "number" && vsDamp >= 0)) throw new Error("autopilot: apsv.vs_path_damp must be a number ≥ 0");
+  if (!(typeof vsBand === "number" && vsBand > 0)) throw new Error("autopilot: apsv.vs_int_band_deg must be a number > 0");
   if (!(leadP >= 0 && leadP <= 1 && leadR >= 0 && leadR <= 1)) throw new Error("autopilot: apsv.cmd_lead must be within 0..1");
   // aero.js's elevator: the trim's angle (fdm.trim_elev_deg: [at the nose-down end, at the nose-up end]) plus the control's
   // (surf.elevator_deg: [up, down]), + = elevator up = nose up; the same mapping here so the held angle is exact
@@ -94,15 +106,15 @@ export function createAutopilot(P) {
   let S = fresh();
 
   // one servo: PID on the attitude error (the rate term on a part `lead` of the command's own rate minus the attitude rate),
-  // the integrator held at a stop, then the effort's rate and torque limits
-  function servo(s, g, rate, h, cmd, cur, curRate, cmdRateMax, lead, wrap) {
+  // the integrator held at a stop and outside ±band, then the effort's rate and torque limits
+  function servo(s, g, rate, h, cmd, cur, curRate, cmdRateMax, lead, wrap, band = Infinity) {
     const [kp, ki, kd] = g;
     const err = wrap ? wrap180(cmd - cur) : cmd - cur;
     const cRate = s.c === null || !(h > 0) ? 0 : lead * clamp((wrap ? wrap180(cmd - s.c) : cmd - s.c) / h, -cmdRateMax, cmdRateMax);
     s.c = cmd;
     const dErr = cRate - curRate;
     const u0 = kp * err + s.i + kd * dErr;
-    if (!(Math.abs(u0) >= 1 && sgn(u0) === sgn(err))) s.i = clamp(s.i + ki * err * h, -1, 1);
+    if (!(Math.abs(u0) >= 1 && sgn(u0) === sgn(err)) && Math.abs(err) <= band) s.i = clamp(s.i + ki * err * h, -1, 1);
     const u = clamp(kp * err + s.i + kd * dErr, -1, 1);
     s.x = clamp(s.x + clamp(u - s.x, -rate * h, rate * h), -1, 1);
   }
@@ -133,7 +145,10 @@ export function createAutopilot(P) {
       const c = Math.cos(th);
       const thDot = (q * Math.cos(ph) - r * Math.sin(ph)) / DEG;
       const phDot = (Math.abs(c) < COS_MIN ? p : p + (Math.sin(th) / c) * (q * Math.sin(ph) + r * Math.cos(ph))) / DEG;
-      servo(S.pitch, G.pitch, rateP, dt, cp, num(sn.pitch_deg, 0), thDot, cmdRateP, leadP, false);
+      // VS (ق123): the path's rate from the normal acceleration damps too, and the integrator works only near the target
+      const vs = !!(a.vert && a.vert.active === "VS");
+      const gDot = vs ? ((num(sn.nz, 1) * Math.cos(ph) - c) * G0) / Math.max(num(sn.tas_ms, 0), V_MIN_MS) / DEG : 0;
+      servo(S.pitch, G.pitch, rateP, dt, cp, num(sn.pitch_deg, 0), thDot + vsDamp * gDot, cmdRateP, leadP, false, vs ? vsBand : Infinity);
       servo(S.roll, G.roll, rateR, dt, cr, num(sn.roll_deg, 0), phDot, cmdRateR, leadR, true);
       // the trim servo: the pitch effort through a first-order lag (the sustained load), a latch with two thresholds, off
       // without its power or with TRIM INT held
