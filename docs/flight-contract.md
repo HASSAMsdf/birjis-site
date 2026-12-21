@@ -2374,7 +2374,9 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   `__sim.step(CTL_EVERY)` (4 steps, 30 Hz control). Phases: takeoff → crosswind → downwind → base → final → rollout →
   stopped. On the final a frame is drawn every 15 control ticks and `world.papi()` read for site "XSDR 27".
 - Asserted: a `liftoff` event; on the downwind (level-off to abeam the threshold) the MSL altitude within ±100 ft of
-  `tpa_ft`; the PAPI read two white, two red at least once on the final; one `touchdown`, no alarm event (stall, excursion,
+  `tpa_ft`; the PAPI on the final (review F7 of the free-flight core: «at least once» passed a dive through the path): of the
+  readings between `PAPI_BAND_FT` 100–500 ft AGL, at least 10 and at least `PAPI_ON_PATH` 60 % two white two red, and no
+  four red below `PAPI_LOW_FT` 300 ft (method numbers of the test); one `touchdown`, no alarm event (stall, excursion,
   hard landing, tail strike); the touchdown inside the painted touchdown zone of runway 27 (from the threshold to the end
   of its last TDZ bar group, `sim/markings.js` `runwayLayout`: 1595 ft) and on the centreline: both main wheels inside the
   unpainted lane between the TDZ bars (|`cl_dev_m`| + half the main-wheel track 1.285 m ≤ `inner_ft`/2 = 5.49 m, so
@@ -2382,8 +2384,9 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   other host. Pictures `circuit-1-lineup` … `circuit-7-stopped` (the final's taken at the first 2W2R below 400 ft AGL with
   the heading within 5° of 270). `FLIGHT_CIRCUIT_JSON=<file>` writes the phases and samples.
 - Result (deterministic, the same numbers in two runs, ≈ 2 min): liftoff 63.8 KIAS at 25.0 s; downwind 1540.9–1620.7 ft
-  (worst 59.1 ft from 1600), abeam 1619.1 ft, 84.9 KIAS, 992 m out; PAPI 2W2R in 143 of 175 readings, the first 514 ft
-  AGL 2595 m before the threshold; touchdown 332 m (1090 ft) past the threshold, −0.61 m off the centreline, 1.76 ft/s,
+  (worst 59.1 ft from 1600), abeam 1619.1 ft, 84.9 KIAS, 992 m out; PAPI 2W2R in 121 of the 131 readings between 100 and 500 ft AGL
+  (92.4 %; the other 10 1W2R), no four red below 300 ft, in all 143 of 175 readings, the first 514 ft AGL 2595 m before the
+  threshold; touchdown 332 m (1090 ft) past the threshold, −0.61 m off the centreline, 1.76 ft/s,
   49.8 KIAS, pitch 2.7° (the Node cold flight: 331.9 m, −0.614 m, 1.84 ft/s); stopped at 338.7 s, 654 m past the threshold,
   0.07 m off the centreline. Events: `liftoff`, `touchdown` only. Wind calm.
 

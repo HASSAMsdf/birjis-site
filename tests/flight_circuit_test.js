@@ -7,7 +7,9 @@
 // cold flight); frames are drawn only where the test needs the world: on the final (the PAPI's colours are the world's, seen
 // from the pilot's eye) and for the pictures.
 //   asserted: a liftoff event; on the downwind, from the level-off to abeam the threshold, the altitude within ±100 ft of the
-//   airport's pattern altitude (world.json tpa_ft); the runway 27 PAPI seen two white two red on the final at least once;
+//   airport's pattern altitude (world.json tpa_ft); the runway 27 PAPI on the final: two white two red in at least
+//   PAPI_ON_PATH of the readings between PAPI_BAND_FT (one reading would pass a dive through the path: review F7), and never
+//   four red below PAPI_LOW_FT;
 //   one touchdown, inside the painted touchdown zone of runway 27 (sim/markings.js runwayLayout: from the threshold to the
 //   end of its last touchdown-zone bar group) and on the centreline: both main wheels inside the unpainted lane between the
 //   touchdown-zone and aiming-point bars (their inner edges inner_ft/2 either side of the centreline: |off| + half the main
@@ -28,6 +30,10 @@ const PATTERN_TOL_FT = 100;     // the task's pattern-altitude tolerance (the AC
 const STOP_KT = 0.5;            // method: stopped
 const TICKS_FINAL = 15;         // method: on the final a frame (and a PAPI reading) every 15 control ticks (0.5 s)
 const TICKS_CHUNK = 150;        // method: elsewhere the script runs 5 s of flight between two looks from the test
+// the final on the PAPI (review F7 of the free-flight core: «seen once» passed any approach that crossed the path once)
+const PAPI_BAND_FT = [100, 500];  // method: the part of the final the PAPI is judged on (stabilised below 500 ft AGL, before the flare)
+const PAPI_ON_PATH = 0.6;         // method: at least this part of the readings in that band two white two red
+const PAPI_LOW_FT = 300;          // method: below this height never four red (well under the path near the ground)
 const oks = [], fails = [];
 const ok = (c, m) => (c ? oks : fails).push(m);
 const r1 = (x, k = 10) => (typeof x === 'number' ? Math.round(x * k) / k : x);
@@ -242,7 +248,7 @@ function circuitScript(C) {
   await shot('1-lineup');
 
   // fly: 5 s of flight between two looks, a frame and a PAPI reading every 0.5 s on the final
-  const papi = { reads: 0, seen2w2r: 0, first: null, min: [], last: null };
+  const papi = { reads: 0, seen2w2r: 0, first: null, last: null, list: [] };
   let r = { phase: 'takeoff', done: false }, guard = 0, pictured = {};
   while (!r.done && guard++ < 2000) {
     const n = r.phase === 'final' ? TICKS_FINAL : TICKS_CHUNK;
@@ -253,6 +259,7 @@ function circuitScript(C) {
       papi.reads++;
       const w = L.filter((c) => c === 'white').length, rd = L.filter((c) => c === 'red').length;
       papi.last = { agl: r1(r.agl_ft), colours: L.join(' ') };
+      papi.list.push({ agl: r1(r.agl_ft), w, rd, n: L.length });
       if (L.length === 4 && w === 2 && rd === 2) {
         papi.seen2w2r++;
         if (!papi.first) { papi.first = { agl_ft: r1(r.agl_ft), x_m: r1(r.x_m) }; }
@@ -284,7 +291,12 @@ function circuitScript(C) {
   ok(!!S.liftoff, `liftoff: ${S.liftoff ? `${r1(S.liftoff.kias)} KIAS, ${r1(Math.abs(S.liftoff.x_m - END27.thr[0]))} m from the start` : 'none'}`);
   ok(S.dw.n > 50 && S.dw.maxDev <= PATTERN_TOL_FT && S.abeam && Math.abs(S.abeam.msl_ft - APT.tpa_ft) <= PATTERN_TOL_FT,
     `the downwind at the pattern altitude ${APT.tpa_ft} ft ±${PATTERN_TOL_FT}: ${r1(S.dw.minFt)}–${r1(S.dw.maxFt)} ft MSL from the level-off to abeam (largest error ${r1(S.dw.maxDev)} ft, ${S.dw.n} ticks); abeam ${S.abeam ? `${r1(S.abeam.msl_ft)} ft, ${r1(S.abeam.kias)} KIAS, ${r1(S.abeam.z_m)} m from the centreline` : 'never'}`);
-  ok(papi.seen2w2r >= 1, `the runway 27 PAPI two white two red on the final: ${papi.seen2w2r} of ${papi.reads} readings (first at ${papi.first ? `${papi.first.agl_ft} ft AGL, ${Math.round(papi.first.x_m - END27.thr[0])} m before the threshold` : '-'}; last ${JSON.stringify(papi.last)})`);
+  const band = papi.list.filter((x) => x.agl >= PAPI_BAND_FT[0] && x.agl <= PAPI_BAND_FT[1]);
+  const onPath = band.filter((x) => x.n === 4 && x.w === 2 && x.rd === 2).length, frac = band.length ? onPath / band.length : 0;
+  const low4r = papi.list.filter((x) => x.agl < PAPI_LOW_FT && x.rd === 4);
+  const byKind = {}; for (const x of band) { const k = `${x.w}W${x.rd}R`; byKind[k] = (byKind[k] || 0) + 1; }
+  ok(band.length >= 10 && frac >= PAPI_ON_PATH && !low4r.length,
+    `the runway 27 PAPI on the final: two white two red in ${onPath} of ${band.length} readings between ${PAPI_BAND_FT[0]} and ${PAPI_BAND_FT[1]} ft AGL (${r1(frac * 100)} %, at least ${PAPI_ON_PATH * 100} %; ${JSON.stringify(byKind)}), four red below ${PAPI_LOW_FT} ft: ${low4r.length}; in all ${papi.seen2w2r} of ${papi.reads} readings, the first at ${papi.first ? `${papi.first.agl_ft} ft AGL, ${Math.round(papi.first.x_m - END27.thr[0])} m before the threshold` : '-'}; last ${JSON.stringify(papi.last)}`);
   const tds = S.events.filter((e) => e.kind === 'touchdown'), td = S.td;
   const alarms = S.events.filter((e) => !['liftoff', 'touchdown', 'stall_horn'].includes(e.kind)).map((e) => e.kind);
   ok(tds.length === 1 && alarms.length === 0, `one touchdown (${tds.length}) and no alarm event from the flight model (${alarms.join(', ') || 'none'}; ${S.events.length} events: ${[...new Set(S.events.map((e) => e.kind))].join(', ')})`);
