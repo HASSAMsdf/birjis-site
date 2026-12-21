@@ -2063,3 +2063,165 @@ The issues the picture boards' curators found. Each fix has a check that fails o
   WebGL context shows `.vlost` (a line in Arabic and «أعد تشغيل العرض», a reload) over the hidden canvas; the standard
   views (general, front, side, top) step back and pan so the whole aircraft sits between the stage's edges and the
   tool bar where it did not (phone portrait), and stay as they were where it did.
+
+## Phase 5, lane 2 (world, cameras, sound)
+
+### W3–W5: the world renderer as built (ق128–ق134)
+Files: `site/v2/flight/world.js` (three.js), `site/v2/flight/world_geom.js` and `site/v2/flight/world_frame.js` (pure:
+no three.js, no DOM, no JSON import, no randomness, no clock; tested in Node by `tests/sim/world_geom.test.mjs` (13) and
+`tests/sim/world_frame.test.mjs` (4)). Not imported by `main.js` yet: the core step wires it after the merge.
+
+#### `world_frame.js`
+- `cameraPose(P, kin, camPos, camQuat) → { eye: [x, y, z], quat: [x, y, z, w] }`: the cockpit camera (position and
+  three.js quaternion in the cockpit frame of `layout.js`, the cockpit group at the scene origin as `main.js` keeps it)
+  as a camera of the world frame. `kin = fdm.kin()` (`{ pos_w, R_bn | q, cg_s }`).
+- `cockpitToWorld(P, kin, c)`, `cockpitToStruct(P, c)`, `cockpitAxesToWorld(kin)` (3×3, columns = the cockpit's x, y, z
+  in W), `quatToMat`, `matToQuat` (three.js's `[x, y, z, w]` order).
+- Frames: cockpit +x right, +y up from the floor, +z aft from the panel face; `X = panel.x + c_z`, `Y = c_x`,
+  `H = cabin.floor_h + c_y`; `s = [cg.datum_x − X, Y, −H]`; body `r = s − cg_s`; W = `nedToWorld(R_bn · r) + pos_w`.
+
+#### `world.js`
+```js
+import { createWorld, renderLayered } from "./world.js";
+import { cameraPose } from "./world_frame.js";
+const world = createWorld({ P, world: WORLD, ground, std: WORLD.standards, quality: phone ? "low" : "high",
+                            time: "day", vis_km: undefined /* P.v("world.vis_km") */, renderer });
+// every frame, after the cockpit camera moved:
+const pose = cameraPose(P, fdm.kin(), camera.position.toArray(), camera.quaternion.toArray());
+world.update(pose.eye, dt, { quat: pose.quat, fov: camera.fov, aspect: camera.aspect, viewportH: canvas.clientHeight });
+const info = renderLayered(renderer, world, scene, camera);   // { calls, triangles, world: { calls, triangles } }
+```
+- `createWorld` throws without `P` (with `P.v`), `world.airports`, or `ground.height`.
+- `update(eye, dt, { quat, fov, aspect, viewportH, near })`: `eye` in the world frame (never a rebased scene point);
+  `quat` `[x, y, z, w]` in the world frame; `fov` vertical degrees; `viewportH` CSS px (the PAPI dot sizes); `near` (m,
+  default 1) for an outside camera closer to the airframe. Rebases the origin (512 m grid when the eye is 1024 m from it),
+  picks the terrain, builds at most one chunk (plus any base chunk nothing covers: the first frame builds 12–14), merges
+  per size, places the airports (visible within the terrain's reach + 3 km), colours the PAPI.
+- `render(renderer)`: the world alone (autoClear). `renderLayered(renderer, world, scene, camera)`: the world, then
+  `clearDepth()`, then `scene` with its `background` set to `null` for that render (put back after). The cockpit keeps its
+  own lights; the world's sun and hemisphere light only the world. `setTime` does not touch the cockpit scene.
+- `setTime("day" | "dusk" | "night", { papi })`: sky, fog colour, sun, ambient; PAPI step `day` / `night_high` (or the
+  `papi` option: `night_low`). `setVisibility(km)`: fog density `√3.912 / V`, terrain reach `1.085 V`, camera far `1.25 V`.
+- `origin` (getter, copy), `toScene(p, v3?)`, `place(obj, p)` (kept at world point `p` across rebases), `unplace(obj)`.
+- `papi()` → `[{ site: "XSDR 27", id, colour, white, intensity, dark }]` of the last update (the in-range sites only);
+  `papiSpread()` → `[{ site, k, sepPx, gapPx }]`; `sites` (`papiSites`); `height(x, z)` m MSL; `elevFt(x, z)`.
+- `stats()` → `{ leaves, drawn, meshes, cached, pending, builds, forced, rebases, origin, triangles, buildMs, time,
+  papiMode, vis_km, eye, airports: [{ ident, visible, rects: { white, yellow } }] }`. `dispose()` frees all it made.
+- Draw calls (SwiftShader, `renderer.info`): world 8–15, total with the cockpit 34–37; triangles: world ≤ 77 k at
+  1280×800 high, ≤ 24 k at 844×390 low (ق134).
+
+#### `world_geom.js` (the pure arrays)
+- Terrain: `terrainLeaves(eye, { far_m, agl_m, base_m = 32768, min_m = 1024, k = 1 })`, `ancestors`, `coverNodes(leaves,
+  isBuilt)` → `{ draw, need, force }`, `chunkArrays(node, heightAt, colourAt, segs)` → `{ pos, nrm, col, fw, uv, idx }`
+  (16 segments high, 8 low; skirts facing out), `mergeChunks(list, anchor)`, `rebase(origin, eye, 1024, 512)`.
+- Colours: `groundContext(world)`, `groundBase(x, z, h_m, ny, cell_m, ctx) → [r, g, b, fw]`, `groundColour(…, fade)`,
+  `fieldIndex(x, z)` (the shader repeats its hash: `uint` arithmetic, `FIELD_OFF` added), `fieldFade(dist_m)`,
+  `paveDist(x, z, inf)`, `hexLinear`, `srgbToLinear`, `grainPixels(size)`.
+- Airports: `pavementArrays(apt, anchor, lift_m)`, `markingArrays(apt, std, anchor, lift_m)` (one quad per
+  `sim/markings.js` rectangle; XSDR 62 white + 74 yellow), `structureArrays(apt, anchor)`, `earClip(pts)`.
+- PAPI: `papiHousingArrays(sites, anchor)` (a box on each `base_w`, front to `out`), `papiLens(site)` (on the front face,
+  0.5 m up), `papiDots(eye_w, sites, std, mode)`, `dotPx(dist_m, viewportH, intensity)`, `papiFade(dist_m, range_m)`,
+  `papiSpread(lensPts, eye_w, pxPerRad, viewportH)` → `{ k, sepPx, gapPx, pivot }` (screen-only spread from the inboard
+  unit to 6 px at 800 px, never under 4; colours still from `pos_w`).
+- Fog: `fogDensity(vis_m)`, `fogReach(vis_m, left = 0.01)`.
+
+#### Not drawn
+Holding-position signs (ق133: AC 150/5340-18 not read), runway and taxiway edge lights, curved taxiway fillets, shadows.
+
+### W8–W9: the aircraft from outside, the outside cameras and the sounds as built (ق135–ق137)
+Files: `site/v2/flight/exterior.js` (three.js) with its pure numbers in `site/v2/flight/world_ext.js`;
+`site/v2/flight/extcam.js` (pure); `site/v2/flight/audio.js` (`soundParams` and its helpers pure, `createAudio` WebAudio).
+Tests: `tests/sim/world_ext.test.mjs` (12), `tests/sim/extcam.test.mjs` (8), `tests/sim/audio.test.mjs` (12). None is
+imported by `main.js` yet: the core step wires them (below). New rows: `ext.*`, `cam.*`, `audio.*` in the block after the
+last `annun.` row (all game values except `audio.ident_hz` and `audio.marker_codes`, read in the AIM on faa.gov).
+
+#### `exterior.js` and `world_ext.js` (W8, ق135)
+```js
+import { createExterior } from "./exterior.js";
+import { extInputs } from "./world_ext.js";
+const ext = createExterior({ P, renderer, quality: phone ? "low" : "high" });   // buildC172() merged: 17 meshes
+world.scene.add(ext.group);                     // world.scene's coordinates (world.origin taken off)
+ext.setTime("day");                             // with world.setTime: reflections, glow size, disc brightness
+// every frame, after world.update:
+ext.update({ t: kin.t, dt, kin, origin: world.origin,
+             inp: extInputs(sys.out, loop.servo, { nose_deg: fdm.detail().gear.nose_deg }),
+             wheels: fdm.detail().gear.wheels });   // gnd_h defaults to kin.gnd.h_m
+```
+- `kin = fdm.kin()`. The model sits where the flight model says: `modelToWorld(P, kin, noseX)` → `{ A, b }`,
+  `poseElements(P, kin, noseX, origin)` (a Matrix4's elements, origin off). The CG of the model is `pos_w`.
+- Surfaces by `surfaceAngles(P, c)`, the same rows and lines as `sim/aero.js` (elevator with the trim, tab, ailerons,
+  rudder, flaps, nose steer); `extInputs` adds `loop.servo` (`elevator + ap_elev`, `aileron + ap_ail`) as `sim/loop.js`.
+- Propeller: `propStep` (`PROP_SPIN`), disc above `ext.prop_disc_rpm` (back below 0.9 of it). Lamps from
+  `sys.out.pwr.lights` (`lampStates`, `flashOn`: a flash between two frames is drawn). Wheels: `comp_m` per wheel id.
+- `ext.setVisible(view.showExterior)`, `ext.stats()` → `{ meshes, drawCalls, triangles, lamps, discOn, srcMeshes,
+  buildMs }`, `ext.lampWorld()`, `ext.modelToWorld(kin, m)`, `ext.noseX`, `ext.dispose()`.
+- Measured (SwiftShader, not GPU numbers): the aircraft 16 draw calls in the air, 17 near the ground (the shadow), 19,165
+  triangles; with the world 28–29 calls and ~100 k triangles at 1280×800 and 844×390 (both pictures used the world's
+  `quality: "high"`). Build 180–320 ms once (64 source meshes).
+
+#### `extcam.js` (W8, ق136)
+```js
+import { createExtCam } from "./extcam.js";
+import { cameraPose } from "./world_frame.js";
+const cam = createExtCam(P, { world: WORLD, heightAt: ground.height,
+                              reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, mode: "cockpit" });
+// every frame: the cockpit rig (camera.js) runs as today, then
+const kin = fdm.kin();
+const cp = cameraPose(P, kin, camera.position.toArray(), camera.quaternion.toArray());
+const view = cam.update(dt, { kin, cockpitPose: { ...cp, fov: camera.fov }, viewport: { w: canvas.clientWidth, h: canvas.clientHeight } });
+world.update(view.eye, dt, { quat: view.quat, fov: view.fov, aspect, viewportH: canvas.clientHeight, near: view.near ?? undefined });
+// (renderLayered draws the cockpit `scene` with the rig's `camera`; when drawCockpit is true view.eye/quat are the rig's own)
+ext.setVisible(view.showExterior);
+ext.update({ /* as above */ });
+if (view.drawCockpit) renderLayered(renderer, world, scene, camera);   // fully in the cockpit: world + cockpit layer
+else world.render(renderer);                                           // chase, tower, or any move between modes
+```
+- `view = { mode, eye, quat, fov, near, drawCockpit, showExterior, tween, airport }`; `near` is 0.25 (chase), 1 (tower)
+  or `null` (cockpit: world.js's own). `world.update` already sets `world.camera` from `eye`, `quat`, `fov`, `near`.
+- Modes `MODES = ["cockpit", "chase", "tower"]`: `cam.setMode(name, { instant })`, `cam.cycle()` (the camera button);
+  `TWEEN_S` 0.5 s eased (camera.js's own), a cut with `reducedMotion` (re-create or `setState` when the media query
+  changes). Drags: in `chase` to `cam.look(dx, dy)`, in `cockpit` to the rig as today; `cam.resetLook()`.
+- Chase: `cam.chase_m` [14 m behind, 3.5 m up], `cam.chase_tau_s` 0.6, `cam.chase_fov_deg` 50, `cam.min_agl_m` 1.5;
+  level horizon; snap on a jump > 300 m or dt > 1 s. Tower: the nearest airport's tower at its `eye_h_m`
+  (`data/world.json`), else `cam.roof_eye_m` above the tallest roof, else above the field; the span fills
+  `cam.tower_frame` of the screen, fov held to `cam.tower_fov_deg` [1.2, 50]. `cam.towerEye(kin)`, `cam.state()`,
+  `cam.setState(s)` (plain JSON), `cam.lookAngles()`.
+- The cockpit eye, its presets and `rig.look` stay in `camera.js`: `extcam` only reads the rig's pose.
+
+#### `audio.js` (W9, ق137)
+```js
+import { createAudio, soundParams, audioConsts } from "./audio.js";
+const K = audioConsts(P);
+const audio = createAudio({ P, volume: settings.volume, muted: settings.muted });   // the page keeps both (settings.js)
+audio.attachUnlock(document);           // the context is made in the first pointerdown / keydown / touchend
+let snd = null;
+// every frame, with the SAME drained events the page shows as toasts (one loop.events() call per frame):
+const evs = loop.events();
+snd = soundParams(sys.out, { ...loop.env, horn: fdm.sens().horn }, evs, snd, K);
+audio.update(snd);                      // false (nothing) before the first gesture
+audio.setPaused(simPaused); audio.setVolume(v); audio.mute(m);   // from the page's controls
+```
+- `soundParams(out, env, events, prev, K)` → `{ t, engine: { gain, f0, harm, noiseGain, noiseLp }, starter, wind, rumble,
+  flap, horn, apDisc, marker: { gain, f, code, key }, elt: { gain, sweep }, triggers: [{ voice: "chirp" | "ident", … }],
+  state }` (plain JSON). `f0 = engineF0(rpm, K)` = rpm/30. Events read: fdm `touchdown` (`sink_fps`: one chirp a frame,
+  full at `limit.sink_fps`), sys `sound` with `sound: "ident"` (`radio`, `morse`, `vol`) and `"ap_disconnect"` (`on`,
+  `dur_s`). The marker from `out.av.audio.markerTone` ("O" | "M" | "I"), the ELT from `out.av.audio.elt`.
+- The disconnect tone's `dur_s` counts down on `env.t` from the frame its event arrives (`state.apDiscLeft`, s); the
+  event's own `t` is not read: it is the systems' clock, which starts again at 0 with each new systems object
+  (`hook.airStart()`, `hook.trim()`), while `env.t` runs on. A frame whose `env.t` is behind the last one (a restore)
+  counts as no time (review F1 of lane 2).
+- Helpers: `morsePattern(morse, unit_s)`, `markerPattern(code, key)`, `markerKey(code, perMin, split)`, `MIX`, `VOICES`.
+- The marker's `key` = [dot, dash, gap] s of that marker (`null` with no marker): `markerKey(code, audio.marker_rate[i],
+  audio.marker_key_split)`. The code's shortest repeating group (OM "-", MM ".-", IM ".") with each sign's gap lasts
+  60 / rate s: OM 2 dashes a second, MM 95 dot-dash pairs a minute, IM 6 dots a second (Instrument Flying Handbook,
+  FAA-H-8083-15B p. 9-40, verified); only the 1 : 3 : 1 split inside the period is a game value (review F2 of lane 2).
+  Measured in Chromium (OfflineAudioContext, `update()` every 0.05 s, 2 ms envelope): 120, 95.04 and 360.06 a minute.
+- `createAudio({ P, volume, muted, ctx?, only? })` → `{ update, unlock, attachUnlock, setVolume, mute, setPaused, state,
+  dispose, context, consts }`. The context suspends while `document.hidden` and resumes after (a context the page passes
+  in `ctx` is left alone). No sound files: oscillators (a `PeriodicWave` engine) and noise from a seeded generator.
+- Measured in Chromium (OfflineAudioContext, 48 kHz, last second of 2 s): the engine's spectral peak at 26.668, 49.998
+  and 80.002 Hz for 800, 1500 and 2400 rpm.
+
+#### Not done in W8–W9
+Not wired into `main.js`; the lamps light no ground; the G1000 alert sounds (`alertTone`, chimes, altitude alert) are not
+voiced; the outside aircraft is hidden while a move from or to the cockpit has the eye inside the airframe.
