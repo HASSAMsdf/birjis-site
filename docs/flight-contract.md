@@ -1063,7 +1063,9 @@ AirData = { adc: { ias_kt, kcas, tas_kt, palt_ft, vs_fpm, oat_c },   // what the
 ```
 `indicatedAirspeed` moves here from `modes.js` (which keeps a re-export). Pitot blocked → IAS 0 (as today); ALT STATIC AIR ON
 → IAS through `asi.alt_static_*`, the static pressure lowered by `airdata.alt_static_cp`·q (altimeter within
-`asi.alt_static_alt_max_ft`, IM 3-29). Lags `airdata.*_tau_s`, ball scale `airdata.ball_k`, AoA mapping `airdata.aoa_deg`.
+`asi.alt_static_alt_max_ft`, IM 3-29). Lags `airdata.*_tau_s`, ball scale `airdata.ball_k`, AoA mapping `airdata.aoa_deg` (body angle of attack; [−9.2, 13.1] since
+review F7, chosen so the amber chevron lights at the horn's onset and not the red one, the red at the stall, and not the amber
+at 1.3 Vs, at every flap setting and CG: `tests/sim/aoa_scale.test.mjs`).
 The indicated altitude stays `atmosphere.indicatedAlt(palt_ft, baro)` on the display side, as today.
 
 `sens` (built by `fdm.sens()` after each step; lane B's tests make their own):
