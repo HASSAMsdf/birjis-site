@@ -123,12 +123,22 @@ export function failToggle(sys, f) {
   else if (f === "backup") sys.set("display_backup", on ? "OFF" : "ON");
   return failIsOn(sys, f);
 }
-// the hints of the failures mode: [text] for each failure that is on but cannot show its effect in this state
+// The engine does not run in the simulation and failures modes unless the pilot started it: the displays draw the sliders' flight
+// while the engine's own annunciations stay on, red OIL PRESSURE (and LOW VOLTS on the battery alone, LOW VACUUM in 2017-2022). One
+// line, in our words, says this is expected (the picture boards, step L1c). [] while the engine runs or both screens are dark.
+export const ENGINE_OFF_ANNUN = ["OIL PRESSURE", "LOW VOLTS", "LOW VACUUM"];
+export function engineOffHint(sys) {
+  const o = (sys && sys.out) || {}, pw = o.pwr || {};
+  if (!(pw.pfd || pw.mfd) || !o.eng || o.eng.running) return [];
+  const on = ENGINE_OFF_ANNUN.filter((n) => (o.annun || []).includes(n));
+  return on.length ? [`المحرك متوقف فعلاً في هذا الوضع والشاشات تعرض طيراناً تمثيلياً فقط، لذلك ضغط الزيت صفر وظهور <bdi dir="ltr">${on.join(", ")}</bdi> متوقَّع وليس عطلاً.`] : [];
+}
+// the hints of the failures mode: [text] for each failure that is on but cannot show its effect in this state, then engineOffHint
 export function failHints(sys, variant) {
   const out = (sys && sys.out) || {}, lines = [];
   if (failList(variant).includes("vac") && failIsOn(sys, "vac") && out.eng && !out.eng.running) lines.push("المحرك متوقف، فالفاكيوم صفر أصلاً: شغّل المحرك لترى أثر العطل على الأفق الاحتياطي.");
   if (failIsOn(sys, "backup") && out.pwr && !out.pwr.pfd) lines.push("الكهرباء مقطوعة عن الشاشتين: شغّل <bdi>BAT</bdi> لترى أثر الزر.");
-  return lines;
+  return [...lines, ...engineOffHint(sys)];
 }
 // the hint of the simulation mode: the sliders drive what the displays draw. One screen without power is no loss (the other one
 // goes to the reversionary PFD with the engine strip, out.disp.reversion), so the hint is for both dark; the 2017-2022 standby
@@ -137,7 +147,8 @@ export function failHints(sys, variant) {
 // turns on the engine's vacuum and shows its GYRO flag below sys.gyro_flag_vac_inhg (review B6-B R9; main.js aiFlag)
 export function simHints(sys, variant, P) {
   const o = (sys && sys.out) || {}, pw = o.pwr || null, lines = [];
-  if (!pw || pw.pfd || pw.mfd) return lines;
+  if (!pw) return lines;
+  if (pw.pfd || pw.mfd) return engineOffHint(sys);
   let sb = "";
   if (variant === "2017-2022") {
     const gyroMin = P && typeof P.v === "function" ? P.v("sys.gyro_flag_vac_inhg") : Infinity;

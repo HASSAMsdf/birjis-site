@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, isaTempC, indicatedAirspeed, turnRate, simAdvance, variantRows, failList, failIsOn, failToggle, failHints, simHints, simViewOf, FAIL_AR } from "../../site/v2/flight/modes.js";
+import { MODES, QUIZ_N, BADGE_SCORE, quizPool, frameSets, quizOk, pickQuiz, stepsFor, stdRate, lagTau, isaSigma, isaTempC, indicatedAirspeed, turnRate, simAdvance, variantRows, failList, failIsOn, failToggle, failHints, simHints, simViewOf, FAIL_AR, engineOffHint } from "../../site/v2/flight/modes.js";
 import { makeParams } from "../../sim/params.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -261,6 +261,25 @@ test("failures hints: the vacuum with the engine stopped, DISPLAY BACKUP without
   assert.equal(failHints(c2, "2023+").length, 1, "no power: the button shows nothing yet");
   assert.deepEqual(failHints(w2, "2023+"), []);
 });
+
+test("sim and failures: with the screens on and the engine stopped, one line says the red annunciations are expected", () => {
+  for (const v of VARIANTS) {
+    const cold = sysOf(v, "cold");
+    cold.set("master_bat", "ON"); cold.set("avn_bus1", "ON"); cold.set("avn_bus2", "ON"); run(cold, 1);
+    assert.ok(cold.out.pwr.pfd && !cold.out.eng.running && cold.out.annun.includes("OIL PRESSURE"), `${v}: ${JSON.stringify(cold.out.annun)}`);
+    for (const [name, lines] of [["sim", simHints(cold, v, CTX.P)], ["fail", failHints(cold, v)]]) {
+      const h = lines.find((x) => /المحرك متوقف فعلاً/.test(x)) || "";
+      assert.ok(/<bdi dir="ltr">[^<]*OIL PRESSURE[^<]*<\/bdi>/.test(h) && /متوقَّع وليس عطلاً/.test(h), `${v} ${name}: «${h}»`);
+      const on = cold.out.annun.filter((n) => ENGINE_NAMES.includes(n));
+      assert.equal(h.match(/<bdi dir="ltr">([^<]*)<\/bdi>/)[1], on.join(", "), `${v} ${name}: the names on now, in the list's order`);
+    }
+    const warm = sysOf(v);
+    assert.deepEqual(engineOffHint(warm), [], `${v}: the engine running, no line`);
+    assert.deepEqual(simHints(warm, v, CTX.P), [], `${v}: the engine running, no sim hint`);
+    assert.deepEqual(engineOffHint(sysOf(v, "cold")), [], `${v}: both screens dark, the line about them is the one that shows`);
+  }
+});
+const ENGINE_NAMES = ["OIL PRESSURE", "LOW VOLTS", "LOW VACUUM"];
 
 test("simulation: the view the displays get follows the sliders; the hint names the display without power", () => {
   const S = { ias: 110, alt: 4500, pitch: 3, roll: -20, hdg: 270, vs: 500, rpm: 2400, vsShown: 300, rate: -2 };
