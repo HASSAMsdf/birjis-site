@@ -45,6 +45,8 @@
 //   state()            { id, phase, phases, t, over, reason, walk, aids, aid_level, live, lists, fired, logbook, result }
 //   result()           the scorer's result now ({ points, grade, aids, criteria }); null for the free flight
 //   logbook()          the entry, only after mission_done: { mission, dep, arr, hobbs_h, air_h, landings, grade, points,
+//                      (hours, air time and landings from sim/logbook.js createFlightTimer: a bounce shorter than
+//                      game.log_min_air_s is air time but no landing, one rule with the page's logbook; review C-1)
 //                      aids, secured }
 //   defect             the planted defect's id (tests and the debrief; the page shows it only once seen)
 //   serialize() / restore(o)
@@ -58,6 +60,7 @@
 import { createChecklist } from "./checklist.js";
 import { createScorer, sampleOf, gradeOf } from "./score.js";
 import { createRng } from "./rng.js";
+import { createFlightTimer } from "./logbook.js";
 
 const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
 const DEG = Math.PI / 180;
@@ -236,11 +239,14 @@ export function createMission({ P, missions, structure, world, controls = null, 
     t: null, t0: null, idx: -1, cur: null, list: PH.map((p) => p.id), over: null, reason: null, gateT: 0, phaseT0: 0,
     aids: 0, live: [], failed: {}, fired: [], failures: (DEF.failures || []).map(failOf),
     walk: { seen: [], covers: coversOn, defect: DEFECT, fixed: false, boarded: false, installed: [] },
-    eff: { hold: null, fail: {} }, td: false, airborne: null, liftT: null, air_s: 0, landings: 0, hobbs0: null, hobbs: null,
+    eff: { hold: null, fail: {} }, td: false, airborne: null,
     abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, eta: null, cp: null, xtk: 0, etaWorst: null, endPos: null,
     start: null, logbook: null, result: null, ckWait: { key: null, t0: 0 },
   };
 
+  // the flight's clock for the logbook (sim/logbook.js, the page's rule too: review C-1), made at begin()
+  let TM = null;
+  const hobbsOf = (sn) => (sn.sys.out.eng && Number.isFinite(sn.sys.out.eng.hobbs_h) ? sn.sys.out.eng.hobbs_h : null);
   const out = [];   // this call's events
   const ev = (kind, o = {}) => out.push({ src: "mission", kind, t: r3(S.t || 0), ...o });
   const ckEv = (list) => {
@@ -338,11 +344,11 @@ export function createMission({ P, missions, structure, world, controls = null, 
   }
   function logEntry(res, secured) {
     const p = S.endPos || S.start || [0, 0];
-    const air = S.air_s + (S.airborne && S.liftT !== null ? Math.max(0, S.t - S.liftT) : 0);
+    const tm = TM ? TM.finish(S.t) : { hobbs_h: 0, air_h: 0, air_s: 0, landings: 0 };
     return {
       mission: DEF.id, dep: S.start ? nearestApt(S.start[0], S.start[1]) : null, arr: nearestApt(p[0], p[1]),
-      hobbs_h: S.hobbs0 !== null && S.hobbs !== null ? r1(S.hobbs - S.hobbs0) : 0, air_h: r1(air / 3600),
-      air_s: Math.round(air), landings: S.landings, grade: res ? res.grade : null, points: res ? res.points : null, aids: S.aids, secured: !!secured,
+      hobbs_h: r1(tm.hobbs_h), air_h: r1(tm.air_h),
+      air_s: Math.round(tm.air_s), landings: tm.landings, grade: res ? res.grade : null, points: res ? res.points : null, aids: S.aids, secured: !!secured,
     };
   }
 
@@ -470,8 +476,8 @@ export function createMission({ P, missions, structure, world, controls = null, 
     out.length = 0;
     S.t = sn.env.t; S.t0 = sn.env.t; S.phaseT0 = sn.env.t;
     S.start = [sn.env.x_m, sn.env.z_m];
-    S.airborne = !sn.env.onGround; if (S.airborne) S.liftT = sn.env.t;
-    S.hobbs0 = sn.sys.out.eng && Number.isFinite(sn.sys.out.eng.hobbs_h) ? sn.sys.out.eng.hobbs_h : null; S.hobbs = S.hobbs0;
+    S.airborne = !sn.env.onGround;
+    TM = createFlightTimer({ minAirS: P.v("game.log_min_air_s"), t: sn.env.t, onGround: !!sn.env.onGround, hobbs_h: hobbsOf(sn) });
     effects();
     if (PH.length) go(0);
     return out.splice(0);
@@ -482,17 +488,14 @@ export function createMission({ P, missions, structure, world, controls = null, 
     out.length = 0;
     const t = sn.env.t, dt = Math.max(0, t - S.t);
     S.t = t;
-    if (sn.sys.out.eng && Number.isFinite(sn.sys.out.eng.hobbs_h)) S.hobbs = sn.sys.out.eng.hobbs_h;
     S.endPos = [sn.env.x_m, sn.env.z_m];
     // the flight model's events: the logbook, the scorer, a crash (after the others of the frame: a crash's touchdown counts)
     let crashed = false;
-    for (const e of sn.events || []) {
-      if (!isObj(e) || (e.src && e.src !== "fdm")) continue;
-      if (e.kind === "liftoff") { S.airborne = true; S.liftT = e.t; S.td = false; }
-      if (e.kind === "touchdown") {
-        if (S.airborne) { S.air_s += Math.max(0, e.t - S.liftT); S.landings++; }
-        S.airborne = false; S.td = true;
-      }
+    const fdmEv = (sn.events || []).filter((e) => isObj(e) && (!e.src || e.src === "fdm"));
+    if (TM) TM.update({ t, hobbs_h: hobbsOf(sn), events: fdmEv });
+    for (const e of fdmEv) {
+      if (e.kind === "liftoff") { S.airborne = true; S.td = false; }
+      if (e.kind === "touchdown") { S.airborne = false; S.td = true; }
       if (scorer) scorer.event(e);
       if (e.kind === "crash") crashed = true;
     }
@@ -638,12 +641,14 @@ export function createMission({ P, missions, structure, world, controls = null, 
     get over() { return S.over; },
     get checklist() { return ck; },
     get scorer() { return scorer; },
-    serialize: () => ({ v: 1, id: DEF.id, S: clone(S), ck: ck.serialize(), sc: scorer ? scorer.serialize() : null }),
+    serialize: () => ({ v: 1, id: DEF.id, S: clone(S), ck: ck.serialize(), sc: scorer ? scorer.serialize() : null, tm: TM ? TM.serialize() : null }),
     restore(o) {
       if (!isObj(o) || o.v !== 1 || o.id !== DEF.id || !isObj(o.S)) throw new Error("mission: bad state");
       S = clone(o.S);
       ck.restore(o.ck);
       if (scorer) scorer.restore(o.sc);
+      TM = null;
+      if (isObj(o.tm)) { TM = createFlightTimer({ minAirS: P.v("game.log_min_air_s") }); TM.restore(o.tm); }
     },
   };
 }

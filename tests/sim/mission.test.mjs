@@ -46,10 +46,10 @@ const kinds = (evs, k) => evs.filter((e) => e.kind === k);
 const critOf = (res, id) => res.criteria.find((c) => c.id === id);
 
 // ---------------------------------------------------------------- the module and the data
-test("sim/mission.js is pure: it imports only sim/checklist.js, sim/score.js and sim/rng.js, and uses no DOM, three.js, JSON, time or Math.random", () => {
+test("sim/mission.js is pure: it imports only sim/checklist.js, sim/score.js, sim/rng.js and sim/logbook.js, and uses no DOM, three.js, JSON, time or Math.random", () => {
   const code = fs.readFileSync(ROOT + "sim/mission.js", "utf8");
   const imports = [...code.matchAll(/^import .* from "(.*)";$/gm)].map((m) => m[1]).sort();
-  assert.deepEqual(imports, ["./checklist.js", "./rng.js", "./score.js"]);
+  assert.deepEqual(imports, ["./checklist.js", "./logbook.js", "./rng.js", "./score.js"]);
   for (const bad of ["Math.random", "Date.now", "performance.", "document.", "window.", "THREE", "require(", "fetch(", "JSON."]) assert.ok(!code.includes(bad), bad);
 });
 
@@ -334,11 +334,10 @@ test("the circuit's gates and a go-around (m4, made-up snapshots): back to the c
   assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
 });
 
-// review C-1: lane B's logbook (sim/logbook.js createFlightTimer, the row game.log_min_air_s, both on cessna-flight-ui only)
-// counts a bounce shorter than game.log_min_air_s as air time but no landing; this mission's own counter counts every
-// touchdown after a liftoff. Decision: at the merge the mission's logbook takes its landings and air time from lane B's
-// timer (one rule, one row). Until then this test is a todo: it fails here (2 landings) and must pass after the merge.
-test("a bounce after the touchdown is one landing in the mission's logbook (review C-1: lane B's timer at the merge)", { todo: "the merge with cessna-flight-ui (sim/logbook.js, game.log_min_air_s)" }, () => {
+// review C-1: the mission's logbook takes its hours, air time and landings from sim/logbook.js createFlightTimer (the page's
+// logbook rule, the row game.log_min_air_s): a bounce shorter than it is air time but no landing. Before the merge the
+// mission counted every touchdown after a liftoff (2 here); it was a todo until the merge brought lane B's timer.
+test("a bounce after the touchdown is one landing in the mission's logbook (review C-1: lane B's timer)", () => {
   const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m4_pattern" });
   const evs = m.begin(snapOf({ t: 0, x: 750, z: 0, hdg: 270 }));
   let t = 0;
