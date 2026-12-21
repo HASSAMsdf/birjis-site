@@ -26,10 +26,10 @@ test("every row has the fields, ids are unique, one row per line", () => {
 });
 
 // the prefixes whose every row is a game value: the systems, engine and cockpit rows, and the flight model's pure game
-// prefixes of Phase 4 (docs/flight-contract.md «The rows», decision ق76)
-const GAME_PREFIXES = ["sys.", "eng.", "ck.", "fdm.", "mass.", "gust.", "airdata.", "apsv."];
+// prefixes of Phase 4 (docs/flight-contract.md «The rows», decision ق76), and the flight controls' input.* of Phase 5 (ق126)
+const GAME_PREFIXES = ["sys.", "eng.", "ck.", "fdm.", "mass.", "gust.", "airdata.", "apsv.", "input."];
 
-test("game rows (sys.*, eng.*, ck.*, and Phase 4's fdm.*, mass.*, gust.*, airdata.*, apsv.*) are marked as game values", () => {
+test("game rows (sys.*, eng.*, ck.*, Phase 4's fdm.*, mass.*, gust.*, airdata.*, apsv.*, Phase 5's input.*) are marked as game values", () => {
   const game = JSON_DATA.values.filter((r) => GAME_PREFIXES.some((p) => r.id.startsWith(p)));
   assert.ok(game.length > 50, "the systems/engine rows are there");
   for (const p of GAME_PREFIXES) assert.ok(game.some((r) => r.id.startsWith(p)), `the ${p} rows are checked too`);

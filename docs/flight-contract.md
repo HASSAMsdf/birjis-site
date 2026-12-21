@@ -1930,9 +1930,9 @@ Where this differs from the F10 and test-pilot sections above, this wins.
   AFT 40 °C exactly), the 15-ft flare at AFT 20 °C with the short-field roll (a scrape > 1.5 s after the touchdown,
   8.5–9.2°), and a nose-first 14 ft/s drop (`hard_landing`, no crash).
 
-### Flight settings (L1b, ق125)
-A new module for the flight screen, NOT wired into `main.js` yet (the core step does it after the merge); a plain ES module
-with no import of its own.
+### Flight controls and settings (L1b, ق125–ق127)
+Two new modules for the flight screen, NOT wired into `main.js` yet (the core step does it after the merge). Both are plain ES
+modules with no import of their own; `main.js` passes them `P`, `CONTROLS` and the systems.
 
 **`site/v2/flight/settings.js`** (ق125). Key `SETTINGS_KEY = "birjis-flight-settings"`, `SETTINGS_V = 1`.
 - `DEFAULTS = { v: 1, hand: "right", overlay: true, yokeSens: "normal", invertPitch: false, autoRudder: true, gamepad: true,
@@ -1950,3 +1950,43 @@ with no import of its own.
 - `settingsForm(root, store, { onClose }) → { el, destroy() }`: `<form class="fl-set fl-ui" dir="rtl">`, every change is
   `store.set`. Inside a card it flows; as a direct child of `.fl-dock` it fills the dock and scrolls (flight.css).
 - Not consumed yet: `volume`, `muted` (for `audio.js`) and `quality` (for the renderer).
+
+**`site/v2/flight/controls.js`** (ق126, ق127).
+- `createControls(opts) → api`, `opts = { root, dock, P, controls, sys, settings, set, onPause, onCamera, onSheet, keyTarget,
+  gamepads }`:
+  `root` = `.fl-stage` (the overlay `.fl-ctl.fl-ui` is appended to it: main.js's head look already ignores `.fl-ui`); `dock` =
+  `.fl-dock` (the mixture sheet `.fl-ctl-sheet.fl-ui` opens there); `P` = `makeParams(VALUES)` (reads the `input.*` rows);
+  `controls` = `data/cockpit-controls.json` (throws if `yoke`, `pedals`, `throttle`, `mixture`, `flaps`, `trim` or
+  `parking_brake` is missing); `sys` = a getter `() => S.sys` (the systems change with the panel variant); `settings` = a
+  `createSettings()` store (followed through `onChange`) or a plain object; `set(id, v)` = the page's `input("set", id, v)`
+  (default `sys().set`); `onPause()`, `onCamera()` = the P / C keys and the gamepad's Start / Y; `onSheet(open)` = the page closes
+  its card when the sheet opens; `keyTarget` = `window`; `gamepads` = `() => navigator.getGamepads()`.
+- `api`: `el`, `model`, `tick(dt, { onGround, slip })` (call once per frame BEFORE `loop.advance`, with `loop.env.onGround` and the
+  air data's `slip` in ball widths; returns the sets it made), `enable(on)` (off = hidden and every held input let go: use it
+  outside free flight, e.g. while a quiz or a sheet of `ui.js` owns the screen), `enabled`, `show(on)` / `shown` (the «أدوات»
+  toggle), `setSettings(s)`, `openSheet()`, `closeSheet()`, `sheet`, `zones()` → `[{ zone, x, y, w, h }]` in the root's CSS px
+  (the overlay's controls; `hits.js` could plan its buttons around them), `state()` (the model's), `destroy()`.
+- Every output is `set(id, v)` on `yoke` [pitch + pull, roll + right], `pedals` [rudder + right, brake L, brake R],
+  `throttle`, `mixture`, `flaps` (a position of `flaps.positions`), `trim` (+ nose up), `parking_brake` ("OFF"/"SET"). A value is
+  written only when it moved more than `OUT_EPS` (0.002); the yoke and pedals are written only after the player (or the
+  auto-rudder) moved them, so a set from a cockpit sheet or the hook stays.
+- The pure model, `createInputModel({ P, controls, settings }) → { travel, rates, settings, setSettings(s), pointer(zone, phase,
+  { dx, dy, size }, sw), button(name, down, sw), lock(on), locked, key(code, down, mods, sw) → { sets, action, handled },
+  releaseAll(), tick(dt, { sw, onGround, slip, gp }) → { sets, action }, state() }`: zones `yoke`, `rudder`, `throttle`, `trim`;
+  phases `start`, `move`, `end`; buttons `brakeL`, `brakeR`, `brakes`, `trimDn`, `trimUp`, `flapsUp`, `flapsDn`, `park`; every
+  method returns `[[id, v], ...]`. Helpers: `curve`, `sensExpo`, `springTo`, `keyAxis`, `padDeflect`, `dragTo`, `detentNext`,
+  `repeatDue`, `autoRudder`, `placement`, `keyAction`, `KEY_CODES`, `readGamepad`, `GP_STD`, `controlTravel`.
+- New value rows (game values, after the last `hobbs.` row): `input.yoke_key_rate` 2, `input.rudder_key_rate` 2 (1/s),
+  `input.spring_tau_s` 0.12 s, `input.throttle_key_rate` 0.5, `input.trim_key_rate` 0.25 (1/s), `input.yoke_expo`
+  [0.6, 0.3, 0] (low/normal/high), `input.auto_rudder_k` [0.3, 0.1] (per ball width, and per ball width·s), `input.auto_rudder_max`
+  0.5. `tests/sim/params.test.mjs` has `input.` among the game prefixes.
+- CSS: the section «the flight controls» at the end of `site/v2/flight/flight.css` (also the sheet and `.fl-set`). `.fl-ctl` is
+  `position:absolute; inset:0; z-index:3` in the stage (above `.fl-hitlayer`, z 1) and a size container `fl-ctl`; a stage
+  narrower than 480 px puts the rudder strip across the bottom.
+
+**For the core step (main.js), measured on the harness, not done here:**
+- `ui.js`'s sheet is `position:fixed` at the bottom with `z-index:40`: over a phone's stage it covers the overlay's bottom row.
+  In flight, open it in the dock (like the card, ق57) or `enable(false)` the controls while it is open.
+- Moving the yoke changes the 3D yoke every frame, so `yokeSig` relays out the hit buttons every frame while the pad is held.
+- The overlay covers some hit buttons' centres at the edges (844x390: 7 of 19, the yoke, the pedals, the yoke switches, the fuel
+  shutoff and trim wheel; 390x844: 4 of 15; 1280x800: 1 of 40). None in the middle third above the rudder strip.
