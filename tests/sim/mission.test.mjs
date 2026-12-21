@@ -334,6 +334,33 @@ test("the circuit's gates and a go-around (m4, made-up snapshots): back to the c
   assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
 });
 
+// review C-1: lane B's logbook (sim/logbook.js createFlightTimer, the row game.log_min_air_s, both on cessna-flight-ui only)
+// counts a bounce shorter than game.log_min_air_s as air time but no landing; this mission's own counter counts every
+// touchdown after a liftoff. Decision: at the merge the mission's logbook takes its landings and air time from lane B's
+// timer (one rule, one row). Until then this test is a todo: it fails here (2 landings) and must pass after the merge.
+test("a bounce after the touchdown is one landing in the mission's logbook (review C-1: lane B's timer at the merge)", { todo: "the merge with cessna-flight-ui (sim/logbook.js, game.log_min_air_s)" }, () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m4_pattern" });
+  const evs = m.begin(snapOf({ t: 0, x: 750, z: 0, hdg: 270 }));
+  let t = 0;
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  const at = (o, kind) => { t += 0.25; evs.push(...feed(m, [{ ...o, t, events: [{ kind, t, sink_fps: 2, x_from_thr_m: 162, rwy: "27", cl_dev_m: 0 }] }])); };
+  leg({ x: 740, z: 0, hdg: 270, gs: 20, thr: 1 }, 3);
+  at({ x: 300, z: 0, hdg: 270, gs: 55, thr: 1 }, "liftoff");
+  leg({ x: 0, z: 0, hdg: 270, agl: 100, thr: 1, vs: 700 }, 3);
+  leg({ x: -1500, z: 200, hdg: 180, agl: 600, thr: 1 }, 3);
+  leg({ x: -500, z: 900, hdg: 90, agl: 1000, thr: 0.6 }, 3);
+  leg({ x: 2000, z: 700, hdg: 0, agl: 800, thr: 0.4 }, 3);
+  leg({ x: 2000, z: 50, hdg: 270, agl: 500, thr: 0.3, vs: -500 }, 3);
+  at({ x: 600, z: 0, hdg: 270, gs: 55 }, "touchdown");
+  at({ x: 590, z: 0, hdg: 270, gs: 54 }, "liftoff");      // a bounce: half a second in the air
+  at({ x: 580, z: 0, hdg: 270, gs: 53 }, "touchdown");
+  leg({ x: 400, z: 0, hdg: 270, gs: 40 }, 3);
+  leg({ x: 300, z: 0, hdg: 270, gs: 10 }, 3);
+  const done = kinds(evs, "mission_done")[0];
+  assert.ok(done, "the mission is done");
+  assert.equal(done.logbook.landings, 1, "the bounce is not a second landing");
+});
+
 test("no go-around in a failure's then-list without a circuit (m6, made-up snapshots): a bounce at full throttle after the engine failure stays in the landing, then rolls out to done (review A-6)", () => {
   const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m6_efato" });
   const evs = m.begin(snapOf({ t: 0, x: 750, z: 0, hdg: 270 }));
