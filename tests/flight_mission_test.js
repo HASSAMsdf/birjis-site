@@ -89,6 +89,30 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
     });
     ok(lay.inStage && !lay.overlaps.length && lay.top.h > 0 && lay.n >= 3, `${tag} ${when}: the mission stack (${Math.round(lay.top.w)}x${Math.round(lay.top.h)} at ${Math.round(lay.top.l)},${Math.round(lay.top.t)}) inside the stage, over none of the ${lay.n} flight controls: ${lay.overlaps.join(', ') || 'none'}`);
   }
+  // a screen of the start page (#missions, #mission-<id>, #logbook) shows from its top: its back link and heading below the sticky
+  // header, inside the window
+  async function seen(pg, tag, what) {
+    const v = await ev(pg, () => {
+      const top = document.querySelector('.top'), hb = top ? top.getBoundingClientRect().bottom : 0;
+      const back = document.querySelector('.fl-sub-nav a'), h = document.querySelector('.fl-start h2');
+      const r = (e) => (e ? e.getBoundingClientRect() : null), b = r(back), hr = r(h);
+      return { hb: Math.round(hb), back: b && Math.round(b.top), h: hr && Math.round(hr.top), hbot: hr && Math.round(hr.bottom), vh: innerHeight,
+        ok: !!b && !!hr && b.top >= hb - 1 && hr.top >= hb - 1 && hr.bottom <= innerHeight };
+    });
+    ok(v.ok, `${tag} ${what} shows from its top: header ends at ${v.hb}, back link at ${v.back}, heading ${v.h}–${v.hbot} (window ${v.vh})`);
+  }
+  // a toast in a mission over none of the flight controls' overlay parts
+  async function toastClear(pg, tag, when) {
+    const t = await ev(pg, () => {
+      const el = document.querySelector('.fl-toast[data-on]');
+      if (!el || !el.getBoundingClientRect().width) return { on: false };
+      const R = (e) => e.getBoundingClientRect(), a = R(el);
+      const hit = (c) => a.left < c.right && c.left < a.right && a.top < c.bottom && c.top < a.bottom;
+      const over = [...document.querySelectorAll('.fl-ctl-yoke, .fl-ctl-levers, .fl-ctl-toggle, .fl-ctl-rudrow')].filter((e) => R(e).width > 0 && hit(R(e))).map((e) => e.className);
+      return { on: true, w: Math.round(a.width), l: Math.round(a.left), over };
+    });
+    ok(t.on && !t.over.length, `${tag} ${when}: the toast (${t.on ? t.w + ' px at ' + t.l : 'not shown'}) over none of the flight controls: ${(t.over || []).join(', ') || 'none'}`);
+  }
   // the mission's walk-around done through its own cards: every point opened; a cover or the defect there is acted on, else «سليم»
   async function walkAll(pg) {
     const pts = await ev(pg, () => window.__flight.walk.state().points.map((p) => ({ id: p.id, present: p.present })));
@@ -118,6 +142,7 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
       `${tag} ladder: ${lad.rows.length} missions (${GRADED.length} graded), open: ${lad.rows.filter((r) => r.open).map((r) => r.id).join(', ')}, focus #${lad.focus}`);
     ok(!(await small(pg, 'a.fl-mis')).length, `${tag} ladder rows are 44 px or more`);
     await shot(pg, `m-ladder-${tag}`);
+    await seen(pg, tag, 'the ladder');
 
     // ---- the briefing of mission 0
     await pg.click('a.fl-mis[data-mission="m0_walkaround"]');
@@ -132,6 +157,7 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
       `${tag} briefing: goal «${br.goal}», criteria ${br.crit.join(', ')}, weather ${br.wx.join(' | ')}, aids ${br.aids.join(' ')}, /api/cockpit/1 once (${pg._ck})`);
     ok(!(await small(pg, '.fl-br-lv, .fl-brief .btn')).length, `${tag} briefing targets are 44 px or more`);
     await shot(pg, `m-brief-${tag}`);
+    await seen(pg, tag, 'the briefing');
     // the browser's back button: the ladder, then the start screen; forward again to the briefing
     await pg.goBack(); await pg.waitForSelector('.fl-ladder');
     const bk1 = await ev(pg, () => location.hash);
@@ -192,6 +218,7 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
     const lb = await ev(pg, () => ({ hash: location.hash, text: document.querySelector('.fl-log').textContent }));
     ok(lb.hash === '#logbook' && /الفحص الخارجي/.test(lb.text), `${tag} the logbook screen lists the mission`);
     await shot(pg, `m-logbook-${tag}`);
+    await seen(pg, tag, 'the logbook');
 
     // ---- mission 1: the top bar, the checklist panel, «خذني إليه», the coach
     ok(await ev(pg, () => window.__flight.mission.start('m1_start')), `${tag} __flight.mission.start("m1_start")`);
@@ -208,6 +235,8 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
       const done = await ev(pg, (i) => { const li = document.querySelector(`.fl-mpanel li[data-item="${i}"]`); return !!li && li.hasAttribute('data-done'); }, id);
       ok(done, `${tag} a tick by hand in the panel: ${id} done ${done}`);
     }
+    await ev(pg, () => document.querySelector('.fl-mpanel').scrollIntoView({ block: 'start' }));
+    await shot(pg, `m-play-chk-${tag}`);
     await pg.click('.fl-mtop [data-take]');
     await pg.waitForTimeout(500);
     const tk = await ev(pg, () => ({ card: window.__flight.state().card, aids: window.__flight.mission.state().aids, cur: window.__flight.mission.current() }));
@@ -250,15 +279,22 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
   // ================================================================ a phone on its side, a subscriber
   {
     const tag = '844x390';
-    const pg = await open({ w: 844, h: 390, paid: true, touch: true, hash: '#missions' });
+    const pg = await open({ w: 844, h: 390, paid: true, touch: true });
+    await pg.waitForSelector('.fl-mcard[data-card="missions"] a[href="#missions"]', { timeout: 30000 });
+    ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the start cards do not scroll sideways`);
+    await shot(pg, `m-start-${tag}`);
+    await pg.tap('.fl-mcard[data-card="missions"] a[href="#missions"]');
     await pg.waitForSelector('.fl-ladder', { timeout: 30000 });
+    ok(await ev(pg, () => location.hash === '#missions'), `${tag} a tap on the missions card opens #missions`);
     ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the ladder does not scroll sideways`);
     await shot(pg, `m-ladder-${tag}`);
+    await seen(pg, tag, 'the ladder');
     await pg.tap('a.fl-mis[data-mission="m0_walkaround"]');
     await pg.waitForSelector('.fl-brief');
     await pg.waitForTimeout(500);
     ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the briefing does not scroll sideways`);
     await shot(pg, `m-brief-${tag}`);
+    await seen(pg, tag, 'the briefing');
     await pg.tap('[data-go]');
     await pg.waitForFunction('window.__flight.ready && window.__flight.mission.id === "m0_walkaround"', null, { timeout: 60000 });
     await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 60000 }).catch(() => {});
@@ -267,11 +303,18 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
     await pg.waitForTimeout(400);
     // the top bar clear of the yoke pad, its column, the levers and the rudder strip; then the same with the coach speaking
     await layout(pg, tag, 'after the walk card closes');
+    await toastClear(pg, tag, 'the walk closed before its end');
+    // the side panel (the phase, the lists) keeps room under the view buttons: two rows of 44 px or more, with the slow-motion
+    // badge in the bar too (SwiftShader often shows it); with three rows of view buttons the first run's picture shows about 70 px
+    const pan = await ev(pg, () => { const r = document.querySelector('.fl-panel').getBoundingClientRect(); return { h: Math.round(Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)), pre: Math.round(document.querySelector('.fl-presets').getBoundingClientRect().height) }; });
+    ok(pan.h >= 2 * 44, `${tag} the side panel in a mission: ${pan.h} px tall in view (the view buttons ${pan.pre} px)`);
     await ev(pg, () => { window.__sim.pause(); window.__sim.step(120 * 25); window.__sim.resume(); });
     await pg.waitForFunction('window.__flight.mission.top().coach', null, { timeout: 10000 }).catch(() => {});
     ok(!!(await ev(pg, () => window.__flight.mission.top().coach)), `${tag} the coach speaks in mission 0's walk-around phase`);
     await layout(pg, tag, 'with the coach');
     await shot(pg, `m-play-${tag}`);
+    await ev(pg, () => document.querySelector('.fl-mpanel').scrollIntoView({ block: 'start' }));
+    await shot(pg, `m-play-chk-${tag}`);
     // finish mission 0 through the walk-around's cards (touch) and look at the debrief
     await ev(pg, () => window.__flight.walk.open());
     await pg.waitForTimeout(300);
@@ -288,9 +331,11 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
     await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 30000 });
     const after = await ev(pg, () => location.hash);
     ok(after === '#logbook' || after === '#mission-m1_start', `${tag} from the debrief to ${after}`);
-    if (after === '#mission-m1_start') { await pg.goto(U + '/c172/flight/#logbook'); }
+    // «التالي»: the next mission's briefing shows from its top (it was drawn where «ابدأ» of mission 0 had been)
+    if (after === '#mission-m1_start') { await pg.waitForSelector('.fl-brief'); await seen(pg, tag, 'the next briefing'); await pg.goto(U + '/c172/flight/#logbook'); }
     await pg.waitForSelector('.fl-log');
     await shot(pg, `m-logbook-${tag}`);
+    await seen(pg, tag, 'the logbook');
     clean(pg, tag);
     await pg.context().close();
   }

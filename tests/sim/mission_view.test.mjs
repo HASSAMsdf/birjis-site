@@ -40,6 +40,9 @@ test("the ladder: every graded mission, the first open on an empty logbook, a lo
   // the crosswind missions say their wind from the values file
   const kt = P.v("game.mission.xwind_kt");
   assert.ok(one.includes(`ريح جانبية <bdi dir="ltr">${kt[1]} kt</bdi>`), "m5b's wind");
+  // the first of them has no crosswind (0 kt in the values file): it says so, not «ريح جانبية 0 kt»
+  assert.equal(kt[0], 0, "game.mission.xwind_kt starts at 0");
+  assert.ok(one.includes("بلا ريح جانبية") && !one.includes(`ريح جانبية <bdi dir="ltr">0 kt</bdi>`), "m5a: no crosswind");
   assert.ok(!arDigits.test(one), "Latin digits only");
 });
 

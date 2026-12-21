@@ -295,7 +295,7 @@ function missionCards() {
 }
 const ltrN = (n) => `<bdi dir="ltr">${nf.format(Number(n) || 0)}</bdi>`;
 let startMsg = "";   // the message above the cards (no WebGL), kept when the sign-in answer redraws them
-let lastSub = "start";   // the start page's screen drawn last (a new one scrolls into view)
+let lastSub = "start";   // the start page's screen drawn last ("brief:<id>" for a briefing): a new one scrolls into view
 // which screen of the start page the address names: "start", "missions", "brief" (#mission-<id>) or "logbook"
 const subOf = (h) => (h === "#missions" ? "missions" : h === "#logbook" ? "logbook" : misHash(h, "mission") ? "brief" : "start");
 function renderStart(o = {}) {
@@ -344,11 +344,14 @@ ${tools}
     for (const r of root.querySelectorAll('input[name="aids"]')) r.addEventListener("change", () => { if (r.checked) createSettings().set({ aids: r.value }); });
     go.addEventListener("click", () => { const r = root.querySelector('input[name="aids"]:checked'); playWhenAllowed(id, true, true, { aids: r ? r.value : undefined }); });
   }
-  if (had) root.querySelector(had)?.focus();
-  else if (o.top || sub !== lastSub) {   // a new screen of the page: its heading takes the focus (a screen reader starts there) and shows
+  // the same screen drawn again (the sign-in answer, the briefing's texts) keeps the focus where it was; a new screen (another
+  // briefing too, «التالي» of the debrief) shows from its top, even when the focus was on a button of the screen before it
+  const key = sub === "brief" ? "brief:" + misHash(location.hash, "mission") : sub, fresh = o.top || key !== lastSub;
+  if (had && !fresh) root.querySelector(had)?.focus();
+  else if (fresh) {   // a new screen of the page: its heading takes the focus (a screen reader starts there) and shows
     try { const hd = root.querySelector(sub === "start" ? "[data-enter]" : "h2"); if (hd && sub !== "start") hd.tabIndex = -1; hd?.focus({ preventScroll: true }); root.scrollIntoView({ block: "start" }); } catch {}
   }
-  lastSub = sub;
+  lastSub = key;
 }
 function noGL(why) {
   const text = why === "lost" ? "توقّف الرسم ثلاثي الأبعاد على هذا الجهاز (فُقد سياق <bdi>WebGL</bdi>)."

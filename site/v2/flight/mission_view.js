@@ -173,7 +173,7 @@ export function ladderHTML({ missions, P, summary = null, isOpen = () => true })
     const s = summary && summary.missions && summary.missions[m.id];
     const open = isOpen(m.id);
     const wind = m.weather && m.weather.wind ? (() => { try { return resolveRef(P, m.weather.wind.kt); } catch { return null; } })() : null;
-    const sub = isNum(wind) ? `ريح جانبية ${ltr(NF0.format(wind) + " kt")}` : `${esc((SYS_AR[m.start && m.start.sys] || [""])[0])}${m.start && m.start.teleport ? " · " + placeOf(m.start.teleport)[0] : ""}`;
+    const sub = isNum(wind) ? (wind > 0 ? `ريح جانبية ${ltr(NF0.format(wind) + " kt")}` : "بلا ريح جانبية") : `${esc((SYS_AR[m.start && m.start.sys] || [""])[0])}${m.start && m.start.teleport ? " · " + placeOf(m.start.teleport)[0] : ""}`;
     const grade = s && s.best ? `<span class="fl-log-g fl-log-g-${s.best.toLowerCase()}" aria-label="أفضل درجة ${esc(s.best)}">${ltr(s.best)}</span>` : `<span class="fl-log-g fl-log-g-none" aria-label="بلا درجة بعد">—</span>`;
     const tries = s && s.n ? `<span class="fl-mis-n">${ltr(NF0.format(s.n))} ${s.n === 1 ? "محاولة" : "محاولات"}</span>` : "";
     const after = m.unlock && byId.get(m.unlock.after);

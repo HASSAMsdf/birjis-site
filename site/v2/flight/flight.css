@@ -386,6 +386,8 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-coach[hidden]{display:none}
 .fl-co-k{flex:none}
 .fl-app[data-mission] .fl-toast{inset-block-start:auto;inset-block-end:calc(2 * var(--ct,44px) + 16px)}
+/* the start page's screens (#missions, #mission-<id>, #logbook) show from their top, below the sticky header (base.css 72px) */
+#flight{scroll-margin-block-start:72px}
 /* the side panel: the phases, the open lists, the securing's covers, the restart */
 .fl-mpanel{display:grid;gap:6px;letter-spacing:0}
 .fl-mpanel:empty{display:none}
@@ -439,6 +441,10 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .fl-coach{font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
   .fl-co-t{flex:1;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .fl-mstack:has(> .fl-coach:not([hidden])) > .fl-chip{display:none}
+  /* in a mission the toast stays between the levers and the yoke pad's column (each 2 x 44 px + gaps from the stage's edge), and
+     the view buttons take two rows, so the side panel (the phase, the lists) keeps more than two rows of its own */
+  .fl-app[data-mission] .fl-toast{inset-inline:calc(2 * 8px + 2 * 44px + 6px + 4px);max-inline-size:calc(100% - 2 * (2 * 8px + 2 * 44px + 6px + 4px))}
+  .fl-app[data-mission] .fl-presets{max-block-size:calc(2 * 44px + 6px + 12px)}
   .fl-debrief{padding:8px}
   .fl-db-box{padding-block:12px;padding-inline:14px;gap:8px}
   .fl-db-g{min-inline-size:44px;block-size:44px;font-size:22px}
