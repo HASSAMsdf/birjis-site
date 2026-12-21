@@ -1238,7 +1238,7 @@ async function mfdChk(pg) {
         await coldState(pm); await pm.waitForTimeout(400);
         const cold = await pm.evaluate(() => window.__flight.sys.out.pwr.pfd || window.__flight.sys.out.pwr.mfd);
         const ht = await textOf('.fl-modebox [data-sim-hint]');
-        ok(!cold && /الشاشتان/.test(ht) && /الاحتياطي/.test(ht) === (v === '2017-2022') && /GYRO/.test(ht) === (v === '2017-2022'), `${v} simulation: both screens dark, the hint says so, and the standby attitude indicator has no vacuum with the engine stopped («${ht}»)`);
+        ok(!cold && /الكهرباء مقطوعة عن الشاشتين/.test(ht) && /الاحتياطي/.test(ht) === (v === '2017-2022') && /GYRO/.test(ht) === (v === '2017-2022'), `${v} simulation: both screens dark, the hint says so, and the standby attitude indicator has no vacuum with the engine stopped («${ht}»)`);
         await running(pm);
       }
 
