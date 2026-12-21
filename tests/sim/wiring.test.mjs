@@ -555,9 +555,9 @@ test("determinism: the same inputs and steps give the same state and the same ev
 });
 
 // review of B1+B2: a knob on a display bezel is read by that display unit (decision ق37). With the PFD failed the MFD bezel's
-// HDG / ALT SEL / BARO / COM knobs work and their cards say so; the PFD bezel's twins do nothing and their cards say «لا كهرباء».
+// HDG / ALT SEL / BARO / COM knobs work and their cards say so; the PFD bezel's twins do nothing and their cards say «الكهرباء مقطوعة».
 test("bezel knobs follow their own display unit: one display failed, its bezel is dead, the other bezel works (and the cards say so)", () => {
-  const NO_PWR = "لا كهرباء";
+  const NO_PWR = "الكهرباء مقطوعة";
   // [the PFD bezel's row, the MFD bezel's row, clicks, what changes]
   const EFFECT = [
     ["pfd_hdg", "hdg", 5, (o) => o.av.ap.hdg_bug],

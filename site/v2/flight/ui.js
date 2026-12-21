@@ -313,6 +313,11 @@ function afcsPower(k, out) {
 // their rule: afcsPower). A radio's knob follows the radio its tune box is on (COM1/COM2, NAV1/NAV2), a mic key the
 // COM radio it transmits on (COM1 when the audio panel is off: its fail-safe), and a softkey whose action is the transponder's (XPDR,
 // CODE, IDENT, the digits) the transponder (decision ق50)
+// the words of a control that does nothing for want of power (step L1c: «الكهرباء مقطوعة», not «لا كهرباء», whose space the
+// kaf of IBM Plex Sans Arabic swallows: «لاكهرباء»); the unit, when known, follows in a <bdi> (stateHTML)
+export const CUT_AR = "الكهرباء مقطوعة";
+export const NO_PWR = "لا يستجيب الآن: الكهرباء مقطوعة", NO_PWR_UNIT = "لا يستجيب الآن: الكهرباء مقطوعة عن";
+export const NO_PWR_TURN = "الضغط ينقل المربع، أما الدوران فلا يستجيب الآن: الكهرباء مقطوعة عن الراديو المختار";
 export function needsPower(c, out) {
   const pw = (out && out.pwr) || {}, R = (out && out.radio) || {}, k = c.state_key || "";
   const yes = { on: true, unit: "" }, no = (unit, turnOnly = false) => ({ on: false, unit, ...(turnOnly ? { turnOnly } : {}) });
@@ -362,8 +367,8 @@ function switchedLoad(c, pw) {   // a switched load that is ON: does it get powe
 }
 function displayParts(c, out, add) {
   const pw = out.pwr || {};
-  if (c.id === "pfd" || c.id === "mfd") { if (typeof pw[c.id] === "boolean") add(pw[c.id] ? "تعمل" : "مطفأة: لا كهرباء"); if (c.id === "pfd" && pw.pfd && out.disp && out.disp.reversion) add("تعرض مؤشرات المحرك أيضاً", "REVERSION"); return; }
-  if (c.id === "gi275") { if (typeof pw.gi275 === "boolean") add(pw.gi275 ? "يعمل" : "مطفأ: لا كهرباء"); if (pw.gi275 && pw.gi275Battery) add("على بطاريته الداخلية"); return; }
+  if (c.id === "pfd" || c.id === "mfd") { if (typeof pw[c.id] === "boolean") add(pw[c.id] ? "تعمل" : "مطفأة: الكهرباء مقطوعة"); if (c.id === "pfd" && pw.pfd && out.disp && out.disp.reversion) add("تعرض مؤشرات المحرك أيضاً", "REVERSION"); return; }
+  if (c.id === "gi275") { if (typeof pw.gi275 === "boolean") add(pw.gi275 ? "يعمل" : "مطفأ: الكهرباء مقطوعة"); if (pw.gi275 && pw.gi275Battery) add("على بطاريته الداخلية"); return; }
   if (c.id === "eis") { if (out.disp) add("معروض على", out.disp.reversion ? "PFD" : "MFD"); if (out.eis && out.eis.valid === false) add("لا بيانات من وحدة المحرك: علامات X حمراء"); return; }
   if (c.id === "hour_meter") { if (out.eng && Number.isFinite(out.eng.hobbs_h)) add("القراءة", `${fx(out.eng.hobbs_h, 1)} h`); return; }
   if (c.id === "sb_ai") { if (Number.isFinite(out.vac_inhg)) add("الفاكيوم", `${fx(out.vac_inhg, 1)} inHg`); }
@@ -381,7 +386,7 @@ export function stateOf(c, sys) {
     case "positions":
       add(posWord(c, v) || "الموضع", v);
       // the ELT's own lamp in the middle of its rocker (it lights while transmitting, from the WARN breaker)
-      if (c.id === "elt" && v === "ON" && out.lamps) add(out.lamps.elt ? "المصباح مضاء" : "المصباح مطفأ: لا كهرباء على دائرته");
+      if (c.id === "elt" && v === "ON" && out.lamps) add(out.lamps.elt ? "المصباح مضاء" : "المصباح مطفأ: الكهرباء مقطوعة عن دائرته");
       break;
     case "press": {
       if (c.value !== undefined) {
@@ -421,7 +426,7 @@ export function stateOf(c, sys) {
     case "detents": {
       add("الذراع على", `${v}°`);
       if (Number.isFinite(out.flaps_deg)) add("القلابات الآن", `${Math.round(out.flaps_deg)}°`);
-      if (pw && pw.flapsMotor === false && Number.isFinite(out.flaps_deg) && Math.abs(out.flaps_deg - num(v)) > 0.5) add("لا كهرباء: القلابات لا تتحرك");
+      if (pw && pw.flapsMotor === false && Number.isFinite(out.flaps_deg) && Math.abs(out.flaps_deg - num(v)) > 0.5) add("القلابات لا تتحرك: الكهرباء مقطوعة عن محركها");
       break;
     }
     case "pad": {
@@ -434,8 +439,8 @@ export function stateOf(c, sys) {
   if (kind !== "encoder" && c.drives && !(c.value !== undefined)) driven(c.drives, out).forEach(([a, l]) => add(a, l));
   if (pw) {
     const need = kind === "press" || kind === "encoder" || kind === "slider" || (kind === "positions" && (c.state_key || "").startsWith("audio.")) ? needsPower(c, out) : null;
-    if (need && !need.on) add(need.turnOnly ? "لا كهرباء على الراديو المختار: الدوران لا يستجيب الآن، والضغط ينقل المربع" : "لا كهرباء: لا يستجيب الآن", need.unit);
-    if (kind === "positions" && v === "ON" && switchedLoad(c, pw) === false) add("لا كهرباء على الناقل");
+    if (need && !need.on) add(need.turnOnly ? NO_PWR_TURN : need.unit ? NO_PWR_UNIT : NO_PWR, need.unit);
+    if (kind === "positions" && v === "ON" && switchedLoad(c, pw) === false) add("الكهرباء مقطوعة عن الناقل");
   }
   return parts;
 }
@@ -737,7 +742,7 @@ export function createUI(opts = {}) {
           if (kind === "positions") { st = String(v); on = c.positions.includes("ON") ? v === "ON" : null; }
           else if (c.value !== undefined) { on = v === c.value; st = on ? "مختار" : ""; }
           else { lit = !!(out.lamps && out.lamps[id]); st = lit ? "مضاء" : ""; }
-          if (off) st = st ? `${st} · لا كهرباء` : "لا كهرباء";
+          if (off) st = st ? `${st} · ${CUT_AR}` : CUT_AR;
           const k = [legend, st, on, lit, off, String(v)].join("|");
           if (k === sig) return;
           sig = k;
@@ -784,7 +789,7 @@ export function createUI(opts = {}) {
       if (Number.isFinite(t)) add("عجلة التريم", spct(t));
       const cmd = Number(out.ap && out.ap.trim_cmd) || 0;
       if (cmd) add(cmd > 0 ? "يتحرك الآن: المقدمة لفوق" : "يتحرك الآن: المقدمة لتحت");
-      if (pw.ap === false) add("لا كهرباء: لا يستجيب الآن", "AUTO PILOT");
+      if (pw.ap === false) add(NO_PWR_UNIT, "AUTO PILOT");
       const txt = stateText(parts);
       if (txt !== sig) { sig = txt; stateEl.innerHTML = stateHTML(parts); }
     };

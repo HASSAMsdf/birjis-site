@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
-import { esc, bidi, factTxt, factHTML, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN, zoomList } from "../../site/v2/flight/ui.js";
+import { esc, bidi, factTxt, factHTML, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, softkeyNumber, softkeyScreen, posWord, springs, pushOf, pushInfo, isStick, stickMap, needsPower, setAvionics, softkeyAction, tileable, tileLegend, TILE_MIN, zoomList, NO_PWR, NO_PWR_UNIT, NO_PWR_TURN } from "../../site/v2/flight/ui.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const read = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -30,6 +30,8 @@ function poweredAv(variant = "2023+") {
 const push = (s, id) => { s.press(id); s.release(id); s.step(1 / 120); };
 const parts = (id, sys) => stateOf(C[id], sys);
 const has = (ps, ar, latin) => ps.some((p) => p.ar === ar && (latin === undefined || p.latin === latin));
+// «لا يستجيب الآن: الكهرباء مقطوعة» (no unit named) or «… مقطوعة عن» + the unit (step L1c: not «لا كهرباء», read «لاكهرباء»)
+const noPwr = (ps) => ps.some((p) => p.ar === NO_PWR || p.ar === NO_PWR_UNIT);
 
 test("esc escapes the five HTML characters", () => {
   assert.equal(esc(`<a href="x">'&'</a>`), "&lt;a href=&quot;x&quot;&gt;&#39;&amp;&#39;&lt;/a&gt;");
@@ -83,10 +85,10 @@ test("a switched load that is ON without power says so", () => {
   const sys = make();
   sys.set("beacon", "ON");
   assert.ok(has(parts("beacon", sys), "مشغّل", "ON"));
-  assert.ok(has(parts("beacon", sys), "لا كهرباء على الناقل"));
+  assert.ok(has(parts("beacon", sys), "الكهرباء مقطوعة عن الناقل"));
   sys.set("master_bat", "ON");
   sys.step(0.1);
-  assert.ok(!has(parts("beacon", sys), "لا كهرباء على الناقل"));
+  assert.ok(!has(parts("beacon", sys), "الكهرباء مقطوعة عن الناقل"));
 });
 
 test("rotary with a spring: START then release goes back to BOTH", () => {
@@ -111,25 +113,25 @@ test("knobs: throttle and mixture in words and percent, trim signed", () => {
   sys.set("trim", -0.5);
   assert.deepEqual(parts("trim", sys), [{ ar: "المقدمة لتحت", latin: "-50%" }]);
   // a radio's volume knob is a radio's knob: cold, its display (the PFD) has no power (decision ق50)
-  assert.deepEqual(parts("com_vol", sys), [{ ar: "مضبوط على", latin: `${Math.round(C.com_vol.default * 100)}%` }, { ar: "لا كهرباء: لا يستجيب الآن", latin: "PFD" }]);
+  assert.deepEqual(parts("com_vol", sys), [{ ar: "مضبوط على", latin: `${Math.round(C.com_vol.default * 100)}%` }, { ar: NO_PWR_UNIT, latin: "PFD" }]);
 });
 
 test("encoders show the value they drive, and say when they have no power", () => {
   const sys = make();
   const baro = parts("baro", sys);
   assert.ok(has(baro, "ضبط الضغط", `${P.v("sys.baro_default_inhg").toFixed(2)} inHg`));
-  assert.ok(has(baro, "لا كهرباء: لا يستجيب الآن"), "the PFD is off in a cold aircraft");
+  assert.ok(noPwr(baro), "the PFD is off in a cold aircraft");
   const [comA, comS] = P.v("sys.com_default_mhz");
   const com = parts("com_outer", sys);
   assert.ok(has(com, "الفعّال", `COM ${comA.toFixed(3)}`));
   assert.ok(has(com, "الاحتياطي", comS.toFixed(3)));
-  assert.ok(!has(parts("sb_alt_baro", sys), "لا كهرباء: لا يستجيب الآن"), "the mechanical standby altimeter needs no power");
+  assert.ok(!noPwr(parts("sb_alt_baro", sys)), "the mechanical standby altimeter needs no power");
   sys.set("master_bat", "ON");
   sys.set("avn_bus1", "ON");
   sys.step(0.1);
   sys.turn("com_outer", 1);
   assert.ok(has(parts("com_outer", sys), "الاحتياطي", (comS + 1).toFixed(3)));
-  assert.ok(!has(parts("com_outer", sys), "لا كهرباء: لا يستجيب الآن"));
+  assert.ok(!noPwr(parts("com_outer", sys)));
   assert.ok(has(parts("hdg", sys), "مؤشر الاتجاه"));
   assert.ok(has(parts("fms_outer", sys), "عدد النقرات", "0"), "an encoder that drives nothing yet shows its clicks");
 });
@@ -139,7 +141,7 @@ test("lever with detents: the lever and the flaps now; yoke and pedals per axis"
   assert.deepEqual(parts("flaps", sys).slice(0, 2), [{ ar: "الذراع على", latin: "0°" }, { ar: "القلابات الآن", latin: "0°" }]);
   sys.set("flaps", 10);
   assert.ok(has(parts("flaps", sys), "الذراع على", "10°"));
-  assert.ok(has(parts("flaps", sys), "لا كهرباء: القلابات لا تتحرك"));
+  assert.ok(has(parts("flaps", sys), "القلابات لا تتحرك: الكهرباء مقطوعة عن محركها"));
   sys.set("yoke", [0.25, -0.5]);
   assert.deepEqual(parts("yoke", sys), [{ ar: "الميل الطولي", latin: "+25%" }, { ar: "الميلان", latin: "-50%" }]);
   sys.set("pedals", [0.1, 1, 0]);
@@ -165,7 +167,7 @@ test("momentary keys: «اضغط», the softkey's dynamic label, the audio COM k
 
 test("displays: power in words, the hour meter reading", () => {
   const sys = make();
-  assert.ok(has(parts("pfd", sys), "مطفأة: لا كهرباء"));
+  assert.ok(has(parts("pfd", sys), "مطفأة: الكهرباء مقطوعة"));
   sys.set("master_bat", "ON");
   sys.step(0.1);
   assert.ok(has(parts("pfd", sys), "تعمل"));
@@ -275,9 +277,9 @@ test("the rows added in step B1: words for their positions, MFD softkeys, power 
   assert.ok(has(stateOf(C.mfd_softkey_4, fake), "اسمه على الشاشة الآن", "TERRAIN"));
   assert.ok(has(stateOf(C.softkey_4, fake), "اسمه على الشاشة الآن", "PFD"));
   // cold and dark: the MFD keys, the left PTT, CWS and the PLAY key have no power to act
-  for (const id of ["mfd_menu", "mfd_softkey_4", "ptt_left", "cws", "aud_play", "afcs_bc", "alt_sel_outer"]) assert.ok(has(parts(id, sys), "لا كهرباء: لا يستجيب الآن"), id);
+  for (const id of ["mfd_menu", "mfd_softkey_4", "ptt_left", "cws", "aud_play", "afcs_bc", "alt_sel_outer"]) assert.ok(noPwr(parts(id, sys)), id);
   sys.set("master_bat", "ON"); sys.set("avn_bus1", "ON"); sys.set("avn_bus2", "ON"); sys.step(0.1);
-  for (const id of ["mfd_menu", "ptt_left", "aud_play", "cws"]) assert.ok(!has(parts(id, sys), "لا كهرباء: لا يستجيب الآن"), id);
+  for (const id of ["mfd_menu", "ptt_left", "aud_play", "cws"]) assert.ok(!noPwr(parts(id, sys)), id);
   // the display dimmer at its automatic end, then turned up
   assert.ok(has(parts("dim_displays", sys), "على أوله: الشاشات تضبط إضاءتها بنفسها", "OFF"));
   sys.set("dim_displays", 0.5);
@@ -393,8 +395,8 @@ test("the MFD joystick's sheet says what the joystick does on the page shown: th
 test("power per unit: a radio's knobs follow the radio their tune box is on, a mic key its COM, the transponder's softkeys the XPDR", () => {
   setAvionics(AV);
   const s = poweredAv();
-  const NO = "لا كهرباء: لا يستجيب الآن", TURN = "لا كهرباء على الراديو المختار: الدوران لا يستجيب الآن، والضغط ينقل المربع";
-  const off = (id) => stateOf(C[id], s).find((p) => p.ar === NO || p.ar === TURN) || null;
+  const NO = NO_PWR_UNIT, TURN = NO_PWR_TURN;
+  const off = (id) => stateOf(C[id], s).find((p) => p.ar === NO || p.ar === TURN || p.ar === NO_PWR) || null;
   for (const id of ["com_outer", "com_inner", "com_vol", "com_ff", "nav_outer", "nav_inner", "nav_vol", "nav_ff", "ptt", "ptt_left", "hand_mic", "softkey_10"]) {
     if (!C[id]) continue;
     assert.equal(off(id), null, `${id} is powered`);
@@ -448,13 +450,13 @@ test("power per unit: a radio's knobs follow the radio their tune box is on, a m
   setAvionics(null);
 });
 
-test("power of the AFCS keys and CWS (decision ق55): the card says «لا كهرباء» exactly when a press does nothing for want of power (sim/afcs.js)", () => {
+test("power of the AFCS keys and CWS (decision ق55): the card says «الكهرباء مقطوعة» exactly when a press does nothing for want of power (sim/afcs.js)", () => {
   setAvionics(AV);
-  const NO = "لا كهرباء: لا يستجيب الآن";
+  const NO = NO_PWR_UNIT;
   const ids = ["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt", "afcs_vs", "afcs_flc", "afcs_nav", "afcs_apr", "afcs_bc", "afcs_vnv", "afcs_up", "afcs_dn", "ga", "cws"].filter((id) => C[id]);
   assert.ok(ids.length >= 13, ids.join(","));
   const apOf = (s) => { const a = s.out.av.ap; return JSON.stringify({ on: a.on, fd: a.fd, lat: a.lat, vert: a.vert }); };
-  const offOf = (s, id) => stateOf(C[id], s).find((p) => p.ar === NO) || null;
+  const offOf = (s, id) => stateOf(C[id], s).find((p) => p.ar === NO || p.ar === NO_PWR) || null;
   // the keys whose press always changes the AFCS when it has the power (the others need a FD, a nav source or a VNV plan)
   const sure = new Set(["afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt", "afcs_vs", "afcs_flc", "ga", "cws"]);
   const base = poweredAv(), cold = base.serialize();
@@ -516,3 +518,15 @@ test("a sheet's zoom buttons (decision ق56): one function, or one button per fr
   assert.equal(z[1].fn, g);
 });
 
+
+// step L1c: «لا» + space + «ك» reads as one word in IBM Plex Sans Arabic (the kaf's stroke closes the gap: «لاكهرباء»). None in
+// the texts the flight page shows: its modules (comments aside) and every Arabic text of the controls data
+test("no «لا ك» in the flight page's texts (read «لاكهرباء»)", () => {
+  const LAK = /\u0644\u0627\s+\u0643/;
+  for (const f of ["ui.js", "modes.js", "main.js", "chk_panel.js", "controls.js", "settings.js"]) {
+    const src = fs.readFileSync(ROOT + "site/v2/flight/" + f, "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l)).join("\n");
+    const m = LAK.exec(src);
+    assert.equal(m, null, `${f}: …${m ? src.slice(Math.max(0, m.index - 30), m.index + 20) : ""}…`);
+  }
+  for (const c of ROWS) for (const k of ["name_ar", "fn_ar", "confirm_why_ar", "note_ar"]) if (typeof c[k] === "string") assert.doesNotMatch(c[k], LAK, `${c.id}.${k}`);
+});

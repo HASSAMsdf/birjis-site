@@ -531,7 +531,7 @@
   {
    "id": "sb_asi",
    "fn_en": "Mechanical standby airspeed indicator, driven by pitot and static pressure, with no electrical power. Use it when the PFD airspeed has a red X.",
-   "fn_ar": "مؤشر السرعة الجوية الاحتياطي الميكانيكي، يعمل بضغط البيتوت والضغط الساكن بلا كهرباء. يُستعمل عندما يظهر علامة X حمراء على سرعة الشاشة الرئيسية.",
+   "fn_ar": "مؤشر السرعة الجوية الاحتياطي الميكانيكي، يعمل بضغط البيتوت والضغط الساكن دون كهرباء. يُستعمل عندما يظهر علامة X حمراء على سرعة الشاشة الرئيسية.",
    "src": "IM 172S NAV III r3 p.3-19 (PDF 79); p.7-14 (PDF 208); p.7-56 (PDF 250)",
    "confirmed": true,
    "behaviour": "Display: needle from the flight model's indicated airspeed (pitot + static); pitot blocked/iced -> wrong reading like the PFD; alternate static changes it per the correction table. Lighting only from the STDBY IND dimmer. Works with all power off. Variant 2017-2022 only."

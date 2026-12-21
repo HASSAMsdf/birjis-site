@@ -127,7 +127,7 @@ export function failToggle(sys, f) {
 export function failHints(sys, variant) {
   const out = (sys && sys.out) || {}, lines = [];
   if (failList(variant).includes("vac") && failIsOn(sys, "vac") && out.eng && !out.eng.running) lines.push("المحرك متوقف، فالفاكيوم صفر أصلاً: شغّل المحرك لترى أثر العطل على الأفق الاحتياطي.");
-  if (failIsOn(sys, "backup") && out.pwr && !out.pwr.pfd) lines.push("الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى أثر الزر.");
+  if (failIsOn(sys, "backup") && out.pwr && !out.pwr.pfd) lines.push("الكهرباء مقطوعة عن الشاشتين: شغّل <bdi>BAT</bdi> لترى أثر الزر.");
   return lines;
 }
 // the hint of the simulation mode: the sliders drive what the displays draw. One screen without power is no loss (the other one
@@ -145,7 +145,7 @@ export function simHints(sys, variant, P) {
     sb = "؛ وعدّادا السرعة والارتفاع الاحتياطيان يعملان الآن لأنهما لا يحتاجان كهرباء"
       + (vacOk ? "، والأفق الاحتياطي يعمل بفاكيوم المحرك" : "، أما الأفق الاحتياطي فيدور بفاكيوم المحرك وعليه علم <bdi>GYRO</bdi> حتى يشتغل المحرك");
   }
-  lines.push(`الشاشتان بلا كهرباء: شغّل <bdi>BAT</bdi> لترى السرعة والارتفاع والميلان والدورات عليهما${sb}.`);
+  lines.push(`الكهرباء مقطوعة عن الشاشتين: شغّل <bdi>BAT</bdi> لترى السرعة والارتفاع والميلان والدورات عليهما${sb}.`);
   return lines;
 }
 // what the displays show in the simulation and failures modes, from the six sliders S (ias, alt, pitch, roll, vsShown, rpm, hdg,
