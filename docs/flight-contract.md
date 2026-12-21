@@ -1870,3 +1870,67 @@ Pure; imports `FT` from `./atmosphere.js` only.
   game values and stay clear of every paved area (tested on the whole footprint: exact distance from every runway
   rectangle, taxiway capsule, ramp polygon and other box, at least 10.9 m today; review L3).
 - Runway end ids with letters or a lone "1" throw in `designatorText`: a new runway needs its glyphs first.
+
+## Phase 5, lane 2 (world, cameras, sound)
+
+### W3–W5: the world renderer as built (ق128–ق134)
+Files: `site/v2/flight/world.js` (three.js), `site/v2/flight/world_geom.js` and `site/v2/flight/world_frame.js` (pure:
+no three.js, no DOM, no JSON import, no randomness, no clock; tested in Node by `tests/sim/world_geom.test.mjs` (13) and
+`tests/sim/world_frame.test.mjs` (4)). Not imported by `main.js` yet: the core step wires it after the merge.
+
+#### `world_frame.js`
+- `cameraPose(P, kin, camPos, camQuat) → { eye: [x, y, z], quat: [x, y, z, w] }`: the cockpit camera (position and
+  three.js quaternion in the cockpit frame of `layout.js`, the cockpit group at the scene origin as `main.js` keeps it)
+  as a camera of the world frame. `kin = fdm.kin()` (`{ pos_w, R_bn | q, cg_s }`).
+- `cockpitToWorld(P, kin, c)`, `cockpitToStruct(P, c)`, `cockpitAxesToWorld(kin)` (3×3, columns = the cockpit's x, y, z
+  in W), `quatToMat`, `matToQuat` (three.js's `[x, y, z, w]` order).
+- Frames: cockpit +x right, +y up from the floor, +z aft from the panel face; `X = panel.x + c_z`, `Y = c_x`,
+  `H = cabin.floor_h + c_y`; `s = [cg.datum_x − X, Y, −H]`; body `r = s − cg_s`; W = `nedToWorld(R_bn · r) + pos_w`.
+
+#### `world.js`
+```js
+import { createWorld, renderLayered } from "./world.js";
+import { cameraPose } from "./world_frame.js";
+const world = createWorld({ P, world: WORLD, ground, std: WORLD.standards, quality: phone ? "low" : "high",
+                            time: "day", vis_km: undefined /* P.v("world.vis_km") */, renderer });
+// every frame, after the cockpit camera moved:
+const pose = cameraPose(P, fdm.kin(), camera.position.toArray(), camera.quaternion.toArray());
+world.update(pose.eye, dt, { quat: pose.quat, fov: camera.fov, aspect: camera.aspect, viewportH: canvas.clientHeight });
+const info = renderLayered(renderer, world, scene, camera);   // { calls, triangles, world: { calls, triangles } }
+```
+- `createWorld` throws without `P` (with `P.v`), `world.airports`, or `ground.height`.
+- `update(eye, dt, { quat, fov, aspect, viewportH, near })`: `eye` in the world frame (never a rebased scene point);
+  `quat` `[x, y, z, w]` in the world frame; `fov` vertical degrees; `viewportH` CSS px (the PAPI dot sizes); `near` (m,
+  default 1) for an outside camera closer to the airframe. Rebases the origin (512 m grid when the eye is 1024 m from it),
+  picks the terrain, builds at most one chunk (plus any base chunk nothing covers: the first frame builds 12–14), merges
+  per size, places the airports (visible within the terrain's reach + 3 km), colours the PAPI.
+- `render(renderer)`: the world alone (autoClear). `renderLayered(renderer, world, scene, camera)`: the world, then
+  `clearDepth()`, then `scene` with its `background` set to `null` for that render (put back after). The cockpit keeps its
+  own lights; the world's sun and hemisphere light only the world. `setTime` does not touch the cockpit scene.
+- `setTime("day" | "dusk" | "night", { papi })`: sky, fog colour, sun, ambient; PAPI step `day` / `night_high` (or the
+  `papi` option: `night_low`). `setVisibility(km)`: fog density `√3.912 / V`, terrain reach `1.085 V`, camera far `1.25 V`.
+- `origin` (getter, copy), `toScene(p, v3?)`, `place(obj, p)` (kept at world point `p` across rebases), `unplace(obj)`.
+- `papi()` → `[{ site: "XSDR 27", id, colour, white, intensity, dark }]` of the last update (the in-range sites only);
+  `papiSpread()` → `[{ site, k, sepPx, gapPx }]`; `sites` (`papiSites`); `height(x, z)` m MSL; `elevFt(x, z)`.
+- `stats()` → `{ leaves, drawn, meshes, cached, pending, builds, forced, rebases, origin, triangles, buildMs, time,
+  papiMode, vis_km, eye, airports: [{ ident, visible, rects: { white, yellow } }] }`. `dispose()` frees all it made.
+- Draw calls (SwiftShader, `renderer.info`): world 8–15, total with the cockpit 34–37; triangles: world ≤ 77 k at
+  1280×800 high, ≤ 24 k at 844×390 low (ق134).
+
+#### `world_geom.js` (the pure arrays)
+- Terrain: `terrainLeaves(eye, { far_m, agl_m, base_m = 32768, min_m = 1024, k = 1 })`, `ancestors`, `coverNodes(leaves,
+  isBuilt)` → `{ draw, need, force }`, `chunkArrays(node, heightAt, colourAt, segs)` → `{ pos, nrm, col, fw, uv, idx }`
+  (16 segments high, 8 low; skirts facing out), `mergeChunks(list, anchor)`, `rebase(origin, eye, 1024, 512)`.
+- Colours: `groundContext(world)`, `groundBase(x, z, h_m, ny, cell_m, ctx) → [r, g, b, fw]`, `groundColour(…, fade)`,
+  `fieldIndex(x, z)` (the shader repeats its hash: `uint` arithmetic, `FIELD_OFF` added), `fieldFade(dist_m)`,
+  `paveDist(x, z, inf)`, `hexLinear`, `srgbToLinear`, `grainPixels(size)`.
+- Airports: `pavementArrays(apt, anchor, lift_m)`, `markingArrays(apt, std, anchor, lift_m)` (one quad per
+  `sim/markings.js` rectangle; XSDR 62 white + 74 yellow), `structureArrays(apt, anchor)`, `earClip(pts)`.
+- PAPI: `papiHousingArrays(sites, anchor)` (a box on each `base_w`, front to `out`), `papiLens(site)` (on the front face,
+  0.5 m up), `papiDots(eye_w, sites, std, mode)`, `dotPx(dist_m, viewportH, intensity)`, `papiFade(dist_m, range_m)`,
+  `papiSpread(lensPts, eye_w, pxPerRad, viewportH)` → `{ k, sepPx, gapPx, pivot }` (screen-only spread from the inboard
+  unit to 6 px at 800 px, never under 4; colours still from `pos_w`).
+- Fog: `fogDensity(vis_m)`, `fogReach(vis_m, left = 0.01)`.
+
+#### Not drawn
+Holding-position signs (ق133: AC 150/5340-18 not read), runway and taxiway edge lights, curved taxiway fillets, shadows.
