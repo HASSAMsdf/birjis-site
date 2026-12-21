@@ -4,7 +4,9 @@
 // A mission picks criteria from CRITERIA by id (or "chk.*" for every checklist it closes). Each criterion is judged over
 // the samples of the phases it belongs to, against the tolerance of an acs.* row of data/c172s-training-values.json (the
 // ACS, FAA-S-ACS-6C) and the game's score.* rows (window, grace, weight). Only a verified acs.* row deducts: a criterion
-// whose row is not verified gives a coach note and never costs a point (decision ق150).
+// whose row is not verified gives a coach note and never costs a point (decision ق150). The same holds for every other
+// row that decides it (criterionRows: the target, the limit, a window such as limit.sink_fps or score.brake_check_s):
+// one of them unverified and the criterion is a coach note (result: verified false, unverified [rows]; review A-3).
 //
 //   band     a value against a target and the acs row's [low, high] (relative to it): Vy +10/-5 in the climb, pattern
 //            altitude ±100. Judged from the phase's start once captured (first inside, or score.capture_s after the
@@ -35,10 +37,12 @@
 //   edges()                the band criteria of the phase at their last judged sample: { id, value, lo, hi, mid, frac,
 //                          inside } (frac = |value − mid| / half the band: 1 at the edge), for the coach (sim/assist.js)
 //   result({ aids })       { points, grade, aids, criteria: [{ id, acs_id, measured, limit, pass, deducted, rule_id,
-//                          verified, coach, out_s, n }] }; it does not change the state (it may be called mid-flight)
+//                          verified, unverified?, coach, out_s, n }] }; it does not change the state (it may be called
+//                          mid-flight)
 //   serialize() / restore(o)
 // gradeOf(points, aids, P): S at score.grade_min[0] (100) with no aid, then A, B at grade_min[1], [2], C below.
 // scoreIssues(P): the catalogue's rows exist, its acs rows' tolerances have the shape the kind needs (tests).
+// criterionRows(d, ctx): the rows that decide a criterion (its verified flag is theirs together).
 const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const wrap180 = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
@@ -70,27 +74,28 @@ const V = {
   rpm: (s) => s.rpm, cht: (s) => s.cht, oilT: (s) => s.oilT, oilP: (s) => s.oilP, powerPct: (s) => s.power_pct,
 };
 const ALL = ["*"];
+const VY = ["spd.vy_sl", "spd.vy_10000"];
 const GROUND_LIMIT = (s, st, P) => !s.running || st.runT == null || s.t - st.runT < P.v("engine.oil_press_rise_s")[1];
 
 // the catalogue: what each criterion judges, against which acs row, with which weight, in which phases by default
 export const CRITERIA = {
   // takeoff and climb (PA.IV.A, PA.IV.E, PA.IV.N)
-  takeoff_vy: { kind: "band", acs: "acs.takeoff_vy_kt", w: "score.w_band", phases: ["climb"], value: V.kias, target: T.vy, air: true, capture: true },
-  short_climb_vx: { kind: "band", acs: "acs.short_climb_vx_kt", w: "score.w_band", phases: ["climb_vx"], value: V.kias, target: T.vx, air: true, capture: true },
-  goaround_vy: { kind: "band", acs: "acs.goaround_vy_kt", w: "score.w_band", phases: ["go_around"], value: V.kias, target: T.vy, air: true, capture: true },
+  takeoff_vy: { kind: "band", acs: "acs.takeoff_vy_kt", w: "score.w_band", phases: ["climb"], value: V.kias, target: T.vy, rows: VY, air: true, capture: true },
+  short_climb_vx: { kind: "band", acs: "acs.short_climb_vx_kt", w: "score.w_band", phases: ["climb_vx"], value: V.kias, target: T.vx, rows: ["spd.vx_sl", "spd.vx_10000"], air: true, capture: true },
+  goaround_vy: { kind: "band", acs: "acs.goaround_vy_kt", w: "score.w_band", phases: ["go_around"], value: V.kias, target: T.vy, rows: VY, air: true, capture: true },
   // the traffic pattern (PA.III.B): level on the downwind until abeam the touchdown point
   pattern_alt: { kind: "band", acs: "acs.pattern_alt_ft", w: "score.w_band", phases: ["downwind"], value: V.msl, target: T.ctx("tpa_ft"), air: true, capture: true },
-  pattern_spd: { kind: "band", acs: "acs.pattern_spd_kt", w: "score.w_band", phases: ["downwind"], value: V.kias, target: T.patternKias, air: true, capture: true },
+  pattern_spd: { kind: "band", acs: "acs.pattern_spd_kt", w: "score.w_band", phases: ["downwind"], value: V.kias, target: T.patternKias, rows: (c) => (Number.isFinite(c.pattern_kias) ? [] : ["game.pattern.downwind_kias"]), air: true, capture: true },
   // the approach and the landing (PA.IV.B, PA.IV.F)
-  approach_spd: { kind: "band", acs: "acs.approach_spd_kt", w: "score.w_band", phases: ["final"], value: V.kias, target: T.approach, air: true, capture: true, floor: true },
-  short_approach_spd: { kind: "band", acs: "acs.short_approach_spd_kt", w: "score.w_band", phases: ["final_short"], value: V.kias, target: T.val("spd.short_approach"), air: true, capture: true, floor: true },
+  approach_spd: { kind: "band", acs: "acs.approach_spd_kt", w: "score.w_band", phases: ["final"], value: V.kias, target: T.approach, rows: ["spd.approach_flaps_up", "spd.approach_flaps_full", "flaps.max_deg"], air: true, capture: true, floor: true },
+  short_approach_spd: { kind: "band", acs: "acs.short_approach_spd_kt", w: "score.w_band", phases: ["final_short"], value: V.kias, target: T.val("spd.short_approach"), rows: ["spd.short_approach"], air: true, capture: true, floor: true },
   touchdown_zone: { kind: "touchdown", acs: "acs.touchdown_ft", w: "score.w_touchdown", phases: ["final", "final_short", "landing"] },
   short_touchdown_zone: { kind: "touchdown", acs: "acs.short_touchdown_ft", w: "score.w_touchdown", phases: ["final_short", "landing_short"] },
-  touchdown_sink: { kind: "sink", acs: "acs.landing_control", w: "score.w_hard_landing", phases: ["final", "final_short", "landing", "landing_short", "glide"] },
+  touchdown_sink: { kind: "sink", acs: "acs.landing_control", w: "score.w_hard_landing", phases: ["final", "final_short", "landing", "landing_short", "glide"], rows: ["limit.sink_fps"] },
   tail_strike: { kind: "event", acs: "acs.landing_control", w: "score.w_tail_strike", phases: ALL, events: ["tail_strike"], measure: (e) => e.pitch_deg },
   excursion: { kind: "event", acs: "acs.landing_control", w: "score.w_excursion", phases: ["takeoff", "final", "final_short", "landing", "landing_short"], events: ["runway_excursion"], measure: (e) => e.gs_kt },
   // the emergency glide (PA.IX.B)
-  best_glide: { kind: "band", acs: "acs.best_glide_kt", w: "score.w_band", phases: ["glide"], value: V.kias, target: T.val("spd.best_glide"), air: true, capture: true },
+  best_glide: { kind: "band", acs: "acs.best_glide_kt", w: "score.w_band", phases: ["glide"], value: V.kias, target: T.val("spd.best_glide"), rows: ["spd.best_glide"], air: true, capture: true },
   // navigation (PA.VI.A-C)
   nav_alt: { kind: "band", acs: "acs.nav_alt_ft", w: "score.w_band", phases: ["cruise"], value: V.msl, target: T.ctx("cruise_ft"), air: true, capture: true },
   nav_hdg: { kind: "band", acs: "acs.nav_hdg_deg", w: "score.w_band", phases: ["cruise"], value: V.hdg, target: T.ctx("hdg_deg"), air: true, capture: true, angle: true },
@@ -99,7 +104,7 @@ export const CRITERIA = {
   // steep turns (PA.V.A)
   steep_alt: { kind: "band", acs: "acs.steep_turn_alt_ft", w: "score.w_band", phases: ["steep_turn"], value: V.msl, target: T.ctx("entry_ft"), air: true },
   steep_spd: { kind: "band", acs: "acs.steep_turn_spd_kt", w: "score.w_band", phases: ["steep_turn"], value: V.kias, target: T.ctx("entry_kias"), air: true },
-  steep_bank: { kind: "band", acs: "acs.steep_turn_bank_tol_deg", w: "score.w_band", phases: ["steep_turn"], value: V.absRoll, target: T.val("acs.steep_turn_bank_deg"), air: true, capture: true },
+  steep_bank: { kind: "band", acs: "acs.steep_turn_bank_tol_deg", w: "score.w_band", phases: ["steep_turn"], value: V.absRoll, target: T.val("acs.steep_turn_bank_deg"), rows: ["acs.steep_turn_bank_deg"], air: true, capture: true },
   steep_rollout: { kind: "measure", acs: "acs.steep_turn_rollout_deg", w: "score.w_band", phases: ALL, target: T.ctx("entry_hdg"), angle: true },
   // slow flight and stalls (PA.VII.A-C)
   slow_alt: { kind: "band", acs: "acs.slow_flight_alt_ft", w: "score.w_band", phases: ["slow_flight"], value: V.msl, target: T.ctx("entry_ft"), air: true, capture: true },
@@ -110,11 +115,11 @@ export const CRITERIA = {
   stall_hdg: { kind: "band", acs: "acs.stall_hdg_deg", w: "score.w_band", phases: ["stall_entry"], value: V.hdg, target: T.ctx("hdg_deg"), air: true, angle: true },
   stall_bank: { kind: "band", acs: "acs.stall_bank_tol_deg", w: "score.w_band", phases: ["stall_entry"], value: V.absRoll, target: (s, c) => (Number.isFinite(c.bank_deg) ? c.bank_deg : 0), air: true },
   stall_bank_max: { kind: "max", acs: "acs.stall_bank_max_deg", w: "score.w_band", phases: ["stall_entry"], value: V.absRoll, limit: "acs.stall_bank_max_deg", air: true },
-  power_on_stall: { kind: "min", acs: "acs.power_on_stall_min_pct", w: "score.w_band", phases: ["power_on_stall"], value: V.powerPct, limit: "acs.power_on_stall_min_pct", air: true },
+  power_on_stall: { kind: "min", acs: "acs.power_on_stall_min_pct", w: "score.w_band", phases: ["power_on_stall"], value: V.powerPct, limit: "acs.power_on_stall_min_pct", rows: ["engine.power"], air: true },
   // the aircraft's and the engine's limits, in every phase (ACS p. 69: an unsafe act)
   overspeed: { kind: "event", acs: "acs.unsat_safety", w: "score.w_overspeed", phases: ALL, events: ["overspeed"], measure: (e) => e.kias, limit: "spd.vne" },
-  flap_overspeed: { kind: "event", acs: "acs.unsat_safety", w: "score.w_flap_overspeed", phases: ALL, events: ["flap_overspeed"], measure: (e) => e.kias },
-  over_g: { kind: "event", acs: "acs.unsat_safety", w: "score.w_over_g", phases: ALL, events: ["over_g"], measure: (e) => e.nz },
+  flap_overspeed: { kind: "event", acs: "acs.unsat_safety", w: "score.w_flap_overspeed", phases: ALL, events: ["flap_overspeed"], measure: (e) => e.kias, rows: ["spd.vfe_10", "spd.vfe_full", "flaps.positions"] },
+  over_g: { kind: "event", acs: "acs.unsat_safety", w: "score.w_over_g", phases: ALL, events: ["over_g"], measure: (e) => e.nz, rows: ["load.pos_flaps_up", "load.neg_flaps_up", "load.pos_flaps_down"] },
   stall: { kind: "event", acs: "acs.unsat_safety", w: "score.w_stall", phases: ALL, events: ["stall"], measure: () => 1 },
   crash: { kind: "event", acs: "acs.unsat_safety", w: "score.w_crash", phases: ALL, events: ["crash"], measure: (e) => e.cause, rule: "crash" },
   eng_rpm: { kind: "max", acs: "acs.unsat_safety", w: "score.w_eng_limit", phases: ALL, value: V.rpm, limit: "engine.rpm_max" },
@@ -124,14 +129,14 @@ export const CRITERIA = {
   // the low red line of the oil pressure, once the engine has run engine.oil_press_rise_s[1] (the IM's time for it to rise)
   eng_oil_p_lo: { kind: "min", acs: "acs.unsat_safety", w: "score.w_eng_limit", phases: ALL, value: V.oilP, limit: ["oil.press_red_low", 1], skip: GROUND_LIMIT },
   // the ground (PA.II.D)
-  brake_check: { kind: "brake", acs: "acs.taxi_brake_check", w: "score.w_brake_check", phases: ["taxi"] },
+  brake_check: { kind: "brake", acs: "acs.taxi_brake_check", w: "score.w_brake_check", phases: ["taxi"], rows: ["score.brake_check_s", "score.brake_min", "score.taxi_moving_kt"] },
   taxi_excursion: { kind: "event", acs: "acs.taxi_control", w: "score.w_excursion", phases: ["taxi", "taxi_in"], events: ["runway_excursion"], measure: (e) => e.gs_kt },
   hold_short: { kind: "measure", acs: "acs.taxi_hold_line", w: "score.w_hold_short", phases: ALL, max: true, limitValue: 0, rule: "past_hold_line" },
   // the walk-around (PA.II.A): the planted defect found and put right (1), no cover, tie-down or chock left on when the
   // pilot boards (0 left); the run-up (PA.II.F): both magnetos checked one at a time at the run-up RPM (2)
   preflight_defect: { kind: "measure", acs: "acs.preflight_inspect", w: "score.w_preflight", phases: ALL, min: true, limitValue: 1, rule: "defect_missed" },
   preflight_covers: { kind: "measure", acs: "acs.preflight_inspect", w: "score.w_preflight", phases: ALL, max: true, limitValue: 0, rule: "covers_left" },
-  runup_check: { kind: "measure", acs: "acs.before_takeoff_checklist", w: "score.w_runup", phases: ALL, min: true, limitValue: 2, rule: "runup_missed" },
+  runup_check: { kind: "measure", acs: "acs.before_takeoff_checklist", w: "score.w_runup", phases: ALL, min: true, limitValue: 2, rule: "runup_missed", rows: ["engine.runup_rpm", "game.mission.runup_rpm_tol", "game.mission.mag_check_s"] },
 };
 
 // the sample the scorer reads: loop.env (the fdm's env with the instruments' airspeed) and the systems' state
@@ -158,6 +163,19 @@ export function gradeOf(points, aids, P) {
 }
 
 const rowValue = (P, ref) => (Array.isArray(ref) ? P.v(ref[0])[ref[1]] : P.v(ref));
+
+/** Every row of the values file that decides whether a criterion passes: its acs row, its limit row, and the rows of its
+ *  target, limit or window (d.rows; a function of the mission's ctx when the mission may give the target itself). The
+ *  rows that only soften the judgement (score.grace_s, score.capture_s, score.approach_floor_agl_ft, the oil pressure's
+ *  rise time) are not among them: they can let a stretch pass, never fail one (review A-3). */
+export function criterionRows(d, ctx = {}, acs = d.acs) {
+  const out = [];
+  const add = (r) => { if (typeof r === "string" && !out.includes(r)) out.push(r); };
+  add(acs);
+  if (d.limit) add(Array.isArray(d.limit) ? d.limit[0] : d.limit);
+  for (const r of typeof d.rows === "function" ? d.rows(ctx || {}) : d.rows || []) add(r);
+  return out;
+}
 
 export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
   if (!P || typeof P.v !== "function") throw new Error("score: needs the params");
@@ -299,8 +317,12 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     const st = clone(st0);
     if (st.run) endRun(st, S.t);
     const acs = acsOf(id, d);
-    const verified = !!(acs && P.has(acs) && P.entry(acs).verified === true);
+    // it deducts only when its acs row and every row that decides it are verified (ق150, review A-3)
+    const rows = acs ? criterionRows(d, S.ctx, acs) : [];
+    const unverified = rows.filter((k) => !(P.has(k) && P.entry(k).verified === true));
+    const verified = !!acs && !unverified.length;
     const r = { id, acs_id: acs || null, measured: null, limit: null, pass: null, deducted: 0, rule_id: "not_judged", verified, coach: false, out_s: r1(st.out_s), n: st.n };
+    if (unverified.length) r.unverified = unverified;
     const W = (k) => P.v(k);
     let lost = 0;
     if (d.kind === "band" || d.kind === "max" || d.kind === "min") {
@@ -423,6 +445,7 @@ export function scoreIssues(P) {
       if (!ok) out.push(`${id}: limit ${ref}`);
     }
     if (d.kind === "event" && d.limit && !has(d.limit)) out.push(`${id}: limit ${d.limit}`);
+    for (const r of criterionRows(d, {})) if (!has(r)) out.push(`${id}: row ${r}`);
   }
   for (const k of ["score.grace_s", "score.capture_s", "score.approach_floor_agl_ft", "score.taxi_moving_kt", "score.brake_check_s", "score.brake_min", "score.sink_smooth_frac", "score.w_chk_item", "score.w_chk_order", "score.w_chk_cap", "score.grade_min", "limit.sink_fps", "game.pattern.downwind_kias"]) if (!has(k)) out.push(`missing ${k}`);
   return out;

@@ -221,7 +221,7 @@ test("a forgotten checklist item deducts with its rule id and measured value: th
 });
 
 // ---------------------------------------------------------------- a hard landing (m5a, calm)
-test("a hard landing deducts with its rule id and measured value: no flare, idle from 30 ft (m5a)", () => {
+test("a hard landing is judged with its rule id and measured value, a coach note while limit.sink_fps is unverified: no flare, idle from 30 ft (m5a)", () => {
   const { hook, loop, fdm } = rig();
   hook.mission.start("m5a_xwind");
   const pilot = createPilot({ kcas: P.kcasFromKias(65, P.v("flaps.max_deg")), rwy: { thr: [762, 0], hdg_deg: 270 }, flare_ft: 0 });
@@ -237,7 +237,8 @@ test("a hard landing deducts with its rule id and measured value: no flare, idle
   assert.ok(td && done, "landed and done");
   const c = critOf(done.result, "touchdown_sink");
   assert.ok(td.sink_fps > P.v("limit.sink_fps") && td.sink_fps < P.v("limit.sink_crash_fps"), `sink ${td.sink_fps}`);
-  assert.deepEqual([c.pass, c.rule_id, c.measured, c.limit, c.deducted], [false, "hard_landing", Math.round(td.sink_fps * 10) / 10, P.v("limit.sink_fps"), P.v("score.w_hard_landing")]);
+  // limit.sink_fps is a computed, unverified row (ق154): the failure is told, no point is lost (review A-3)
+  assert.deepEqual([c.pass, c.rule_id, c.measured, c.limit, c.deducted, c.coach, c.unverified], [false, "hard_landing", Math.round(td.sink_fps * 10) / 10, P.v("limit.sink_fps"), 0, true, ["limit.sink_fps"]]);
   assert.ok(kinds(ev, "criterion_fail").some((e) => e.id === "touchdown_sink" && e.rule_id === "hard_landing"));
   assert.deepEqual(kinds(ev, "phase_change").map((e) => e.to), ["approach", "landing", "rollout", "done"]);
   assert.equal(done.logbook.landings, 1);
@@ -422,7 +423,8 @@ test("the taxi's way out (m2, made-up snapshots): the run-up at any hold line of
   const r = kinds(b.evs, "mission_done")[0].result;
   assert.deepEqual([critOf(r, "runup_check").measured, critOf(r, "runup_check").rule_id], [0, "runup_missed"]);
   assert.equal(critOf(r, "hold_short").rule_id, "past_hold_line", "onto the runway without holding short");
-  assert.ok(critOf(r, "hold_short").deducted > 0 && critOf(r, "runup_check").deducted > 0);
+  assert.ok(critOf(r, "hold_short").deducted > 0, "the hold line: acs.taxi_hold_line, no game row");
+  assert.deepEqual([critOf(r, "runup_check").pass, critOf(r, "runup_check").deducted, critOf(r, "runup_check").coach], [false, 0, true], "the run-up's rows are game values (review A-3)");
 });
 
 test("the trip's legs (m8, made-up snapshots): the course of each leg, the checkpoint's time against its ETA, the cross-track, the descent and the arrival at XNKL 05", () => {

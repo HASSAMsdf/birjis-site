@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { makeParams } from "../../sim/params.js";
-import { createScorer, sampleOf, gradeOf, scoreIssues, CRITERIA } from "../../sim/score.js";
+import { createScorer, sampleOf, gradeOf, scoreIssues, CRITERIA, criterionRows } from "../../sim/score.js";
 import { createChecklist } from "../../sim/checklist.js";
 import { createColdFlight, flightData } from "./lib/cold_flight.mjs";
 
@@ -23,6 +23,12 @@ const GRACE = P.v("score.grace_s"), CAPTURE = P.v("score.capture_s"), W_BAND = P
 function unverified(id) {
   const v = JSON.parse(JSON.stringify(D.values));
   v.values.find((r) => r.id === id).verified = false;
+  return makeParams(v);
+}
+// the values with these rows marked verified (what reading them in a source would make them)
+function verifiedRows(ids) {
+  const v = JSON.parse(JSON.stringify(D.values));
+  for (const id of ids) v.values.find((r) => r.id === id).verified = true;
   return makeParams(v);
 }
 // a level sample at msl ft and kias, in the air
@@ -50,6 +56,44 @@ test("the catalogue: every row it names is in the values file, every acs row is 
   const v = JSON.parse(JSON.stringify(D.values));
   v.values.find((r) => r.id === "acs.pattern_alt_ft").value = 100;
   assert.ok(scoreIssues(makeParams(v)).some((s) => /pattern_alt: acs\.pattern_alt_ft is not a \[low, high\]/.test(s)));
+});
+
+test("a criterion deducts only when its acs row and every row that decides it are verified (review A-3)", () => {
+  // every criterion of the catalogue: its result's verified flag is its rows' together, the rows named
+  const all = createScorer({ P, criteria: Object.keys(CRITERIA) }).result().criteria;
+  for (const c of all) {
+    const rows = criterionRows(CRITERIA[c.id], {});
+    assert.ok(rows.includes(CRITERIA[c.id].acs), c.id);
+    const bad = rows.filter((k) => P.entry(k).verified !== true);
+    assert.equal(c.verified, !bad.length, `${c.id}: ${bad.join()}`);
+    assert.deepEqual(c.unverified || [], bad, c.id);
+  }
+  // today: the four criteria the review names are coach notes, by their game rows
+  const unv = Object.fromEntries(all.filter((c) => !c.verified).map((c) => [c.id, c.unverified]));
+  assert.deepEqual(unv, {
+    pattern_spd: ["game.pattern.downwind_kias"], touchdown_sink: ["limit.sink_fps"],
+    brake_check: ["score.brake_check_s", "score.brake_min", "score.taxi_moving_kt"],
+    runup_check: ["game.mission.runup_rpm_tol", "game.mission.mag_check_s"],
+  });
+  // each failed: no point lost; the same failures with those rows verified (read in a source) deduct their weights
+  const fail = (p) => {
+    const sc = createScorer({ P: p, criteria: ["pattern_spd", "touchdown_sink", "brake_check", "runup_check"], ctx: {} });
+    sc.phase(["downwind", "taxi"]);
+    feed(sc, 0, 40, (t) => ({ kias: 100, onGround: t >= 30, gs_kt: t >= 30 ? 3 : 100 }));
+    feed(sc, 40, 40 + p.v("score.brake_check_s") + 2, () => ({ onGround: true, gs_kt: 3 }));
+    sc.phase("final");
+    sc.event({ t: 60, kind: "touchdown", sink_fps: p.v("limit.sink_fps") + 1, x_from_thr_m: 300, rwy: "27" });
+    sc.measure("runup_check", 0);
+    return sc.result();
+  };
+  const a = fail(P), b = fail(verifiedRows(["game.pattern.downwind_kias", "limit.sink_fps", "score.brake_check_s", "score.brake_min", "score.taxi_moving_kt", "game.mission.runup_rpm_tol", "game.mission.mag_check_s"]));
+  for (const id of ["pattern_spd", "touchdown_sink", "brake_check", "runup_check"]) {
+    assert.deepEqual([crit(a, id).pass, crit(a, id).deducted, crit(a, id).coach], [false, 0, true], id);
+    assert.ok(crit(b, id).pass === false && crit(b, id).deducted > 0 && crit(b, id).verified, id);
+  }
+  assert.equal(a.points, 100);
+  // a mission that names its own pattern speed (ctx.pattern_kias) is judged on the acs row alone
+  assert.equal(createScorer({ P, criteria: ["pattern_spd"], ctx: { pattern_kias: 80 } }).result().criteria[0].verified, true);
 });
 
 test("band: judged once captured; a stretch outside longer than the grace deducts the weight, a shorter one is a note", () => {
@@ -98,7 +142,7 @@ test("an unverified acs row never deducts: the criterion fails as a coach note, 
   const r = sc.result();
   const c = crit(r, "pattern_alt");
   assert.deepEqual([c.pass, c.rule_id, c.verified, c.deducted, c.coach, c.measured], [false, "out_of_band", false, 0, true, 1800]);
-  assert.equal(crit(r, "pattern_spd").verified, true);
+  assert.deepEqual([crit(r, "pattern_spd").verified, crit(r, "pattern_spd").unverified], [false, ["game.pattern.downwind_kias"]], "its centre is a game value");
   assert.equal(r.points, 100);
   assert.equal(r.grade, "S");
 });
@@ -188,7 +232,8 @@ test("the touchdown: the sink rate's bands (smooth, firm note, hard), the zone p
   assert.deepEqual([crit(r, "touchdown_sink").pass, crit(r, "touchdown_sink").rule_id, crit(r, "touchdown_sink").coach, crit(r, "touchdown_sink").deducted], [true, "firm_landing", true, 0]);
   r = one(td(L + 1, (AIM_FT + 100) * 0.3048));
   assert.deepEqual([crit(r, "touchdown_sink").pass, crit(r, "touchdown_sink").rule_id, crit(r, "touchdown_sink").measured, crit(r, "touchdown_sink").limit], [false, "hard_landing", r1(L + 1), L]);
-  assert.equal(crit(r, "touchdown_sink").deducted, P.v("score.w_hard_landing"));
+  // limit.sink_fps is not verified (computed from AC 23-19A, ق154): a coach note, no deduction (review A-3)
+  assert.deepEqual([crit(r, "touchdown_sink").deducted, crit(r, "touchdown_sink").coach, crit(r, "touchdown_sink").unverified], [0, true, ["limit.sink_fps"]]);
   const [lo, hi] = P.v("acs.touchdown_ft");
   r = one(td(1, (AIM_FT + lo - 50) * 0.3048));
   assert.equal(crit(r, "touchdown_zone").rule_id, "td_short");
@@ -212,7 +257,8 @@ test("the ground: the brake check within its window, the hold-short line, the ro
   sc = mk();
   feed(sc, 0, P.v("score.brake_check_s") + 3, () => ({ onGround: true, gs_kt: 3 }));
   c = crit(sc.result(), "brake_check");
-  assert.deepEqual([c.pass, c.rule_id, c.deducted], [false, "brake_late", P.v("score.w_brake_check")]);
+  // the window and the pedal travel are game values: a coach note (review A-3)
+  assert.deepEqual([c.pass, c.rule_id, c.deducted, c.coach], [false, "brake_late", 0, true]);
   sc.measure("hold_short", 6);
   sc.measure("steep_rollout", 8);                                        // 13° right of 355
   sc.measure("nav_eta", -4);
@@ -331,7 +377,7 @@ test("a real flown pattern, clean: grade S or A, every flight criterion judged a
     const c = crit(r, id);
     assert.equal(c.pass, true, `${id}: ${JSON.stringify(c)}`);
     assert.ok(c.n > 0, `${id} judged`);
-    assert.equal(c.verified, true, id);
+    assert.equal(c.verified, criterionRows(CRITERIA[id], {}).every((k) => P.entry(k).verified === true), id);
   }
   // what the script flew, as the scorer saw it: the pattern altitude within ±100 ft of world.json's, the touchdown past the
   // aim point (tests/sim/loop.test.mjs: 300 m past the threshold), the sink of its touchdown event
