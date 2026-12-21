@@ -116,6 +116,31 @@ test("the frame: advance() steps whole STEPs from an accumulator, at most MAX_ST
   assert.equal(loop.advance(STEP), 1, "the paused time is not replayed");
 });
 
+test("the render blend: prevKin = fdm.kin() before the last step of the last advance() that stepped, alpha = the accumulator's part of a step", () => {
+  const F = fakes();
+  let k = 0;
+  F.fdm.kin = () => ({ t: F.fdm.t, n: k++ });
+  const loop = createLoop({ P, sys: F.sys, fdm: F.fdm, airdata: F.airdata, autopilot: F.autopilot });
+  assert.equal(loop.prevKin, null); assert.equal(loop.alpha, 0);
+  loop.advance(3.25 * STEP);
+  assert.ok(Math.abs(loop.prevKin.t - 2 * STEP) < 1e-12, "the state before the third (last) step");
+  assert.equal(k, 1, "fdm.kin() once a frame, not once a step");
+  assert.ok(Math.abs(loop.alpha - 0.25) < 1e-9);
+  const pk = loop.prevKin;
+  loop.advance(0.5 * STEP);
+  assert.equal(loop.prevKin, pk, "a frame without a step keeps the pair; alpha grows");
+  assert.ok(Math.abs(loop.alpha - 0.75) < 1e-9);
+  loop.advance(10);
+  assert.ok(loop.alpha <= 1 && loop.prevKin.t > pk.t, "a long frame: the pair of its last step");
+  loop.step(); assert.equal(loop.prevKin, null, "a step alone");
+  loop.advance(STEP); assert.ok(loop.prevKin);
+  loop.setState({ x_m: 1 }); assert.equal(loop.prevKin, null, "setState");
+  loop.advance(STEP); loop.pause(); assert.equal(loop.prevKin, null, "pause"); assert.equal(loop.alpha, 0);
+  const G = fakes();
+  const l2 = createLoop({ P, sys: G.sys, fdm: G.fdm, airdata: G.airdata, autopilot: G.autopilot });
+  l2.advance(2 * STEP); assert.equal(l2.prevKin, null, "an fdm without kin(): nothing to blend");
+});
+
 test("the events: the fdm's and the systems' of every step, each with its src; events(src) drains that one only", () => {
   const F = fakes();
   const loop = createLoop({ P, sys: F.sys, fdm: F.fdm, airdata: F.airdata, autopilot: F.autopilot });

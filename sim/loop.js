@@ -20,6 +20,11 @@
 // loop.advance(dt) → steps          the page's frame: dt (s, at most MAX_FRAME) into an accumulator, STEP steps while it
 //                                   holds one, at most MAX_STEPS a frame (a long stall is dropped, not replayed); 0 and
 //                                   the accumulator emptied while paused
+// loop.alpha / loop.prevKin         the page's render blend (docs/flight-design.md «ترتيب التحديث في الإطار»: the frame is
+//                                   drawn between the two last states): prevKin = fdm.kin() taken just before the LAST step
+//                                   of the last advance() that stepped, alpha = the accumulator's part of a step (0..1), so
+//                                   the frame shows prevKin → kin at alpha. prevKin is null after a step() called alone (the
+//                                   hook's step(n)), a setState, a restore or a pause (then the page draws kin as it is)
 // loop.pause() / resume() / paused  the frame loop stops stepping; step() still steps (the hook's step(n))
 // loop.events(src?) → [...]         drain the queue (only the events of one src when given: "fdm" or "sys"); the oldest
 //                                   go first when nobody drains (MAX_EVENTS)
@@ -59,6 +64,7 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
   let A = {};
   let paused = false, acc = 0, steps = 0;
   let env = null, servo = null, ad = null;
+  let prevKin = null;   // the render blend: fdm.kin() before the last step of the last advance() that stepped
   let Q = [];
 
   function setArrays(a) {
@@ -78,6 +84,7 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
   }
 
   function step(h = STEP) {
+    prevKin = null;   // a step alone (the hook's step(n)) leaves nothing to blend from; advance() sets it after
     const out = sys.out;
     // (1) the pilot's controls as the systems give them (the yoke, the pedals with the nose-wheel steering, the toe and
     //     parking brakes), the flap motor's real angle and the trim wheel
@@ -111,7 +118,13 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
     if (paused) { acc = 0; return 0; }
     acc += Math.min(Math.max(0, num(dt)), MAX_FRAME);
     let n = 0;
-    while (acc >= STEP && n < MAX_STEPS) { step(STEP); acc -= STEP; n++; }
+    while (acc >= STEP && n < MAX_STEPS) {
+      // the last step of this frame (what is left after it is less than a step, or the cap): the state before it is kept
+      const last = acc - STEP < STEP || n === MAX_STEPS - 1;
+      const pk = last && typeof fdm.kin === "function" ? fdm.kin() : null;
+      step(STEP); acc -= STEP; n++;
+      if (pk) prevKin = pk;
+    }
     if (n === MAX_STEPS) acc = Math.min(acc, STEP);
     return n;
   }
@@ -125,6 +138,7 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
   }
 
   function setState(partial) {
+    prevKin = null;
     fdm.setState(partial);
     airdata.reset();
     autopilot.reset();
@@ -141,14 +155,16 @@ export function createLoop({ P, sys: sys0, fdm, airdata, autopilot, arrays } = {
     airdata.restore(o.airdata);
     autopilot.restore(o.autopilot);
     sys.drainEvents();
-    Q = []; env = null; servo = null; ad = null; acc = 0; steps = 0;
+    Q = []; env = null; servo = null; ad = null; acc = 0; steps = 0; prevKin = null;
   }
 
   return {
     step, advance, events, setArrays, setState, serialize, restore,
-    pause() { paused = true; acc = 0; },
+    pause() { paused = true; acc = 0; prevKin = null; },
     resume() { paused = false; acc = 0; },
     get paused() { return paused; },
+    get alpha() { return Math.min(1, Math.max(0, acc / STEP)); },
+    get prevKin() { return prevKin; },
     setChocks(on) { fdm.setChocks(!!on); },
     setSys(s) {
       if (!s || typeof s.step !== "function") throw new Error("loop: setSys needs a systems object");
