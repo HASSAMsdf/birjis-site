@@ -2670,3 +2670,18 @@ The logbook is not shown or recorded by the flight page yet (the core step wires
 markers on a phone are pushed into a column beside an open card. The radio has no other traffic, no ATIS broadcast,
 no readback check, no voice; the tower is open or closed by a toggle, not by a schedule; the wind in the unicom's answer is
 the world's true direction, not magnetic. The radio texts are drafts not yet reviewed by a pilot.
+
+## Phase 6, lane B: the review fixes (B-1 to B-3; «إضافة» paragraphs under ق160, ق162, ق166)
+- `displays.js` (B-1): a screen that won the last `tick` by a poke does not win the next one while the other screen wants
+  a paint (due, or poked, with a changed drawing): inputs every frame on one bezel alternate the two screens instead of
+  freezing the other. `stats().pfd|mfd.poked` counts every paint of a poked screen. New export
+  `pokeFirst(control) → "pfd" | "mfd"`: `"mfd"` for the MFD bezel's own keys and knobs (`group` `mfd_*`), `"pfd"` for every
+  other control and for the bezel knobs that set what the PFD shows (`hdg`, `alt_sel`, `alt_sel_outer`, `mfd_crs`,
+  `mfd_baro`); `main.js` `pokeScreens(id)` uses it.
+- `controls.js` (B-2): `createInputModel().tick()` → `{ sets, action, acted }`, `acted` = the gamepad was used this frame (a
+  stick past `GP_DEAD`, a brake trigger or a button; false with no pad or `settings.gamepad` false). `createControls(opts)`
+  takes `opts.onActed()`, called on such a frame; `main.js` clears `S.quiet` there (ق162: a gamepad-only player acts too).
+- `main.js` (B-3): `walkClose(toSeat = true, tell = true)`: when covers are still on (`walk.result().left` of kind `cover`),
+  a toast «ما زال على الطائرة: ...» names them (not on a restart, nor over the crash or rotate overlays); the walk button
+  carries their count in `data-left` (a CSS badge, `flight.css`) and in its `aria-label`, removed once they are off.
+
