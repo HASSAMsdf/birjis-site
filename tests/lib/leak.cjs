@@ -10,6 +10,8 @@ const zlib = require("zlib");
 // cockpit's subscriber modes (content/c172/cockpit-modes.json: checklist phases and steps, simulation and failure explanations), and the
 // English sibling of each (objectives_en …, CLAUDE.md: a *_en field is paid exactly where its Arabic is)
 const PAID_AR = ["objectives_ar", "choices_ar", "explain_ar", "description_ar", "location_ar", "inspection_ar", "pilot_notes_ar",
+  // the flight walk-around's cards (cockpit-modes.json flight_walk, Phase 6 M7); public code reads them only as t.walk_check_ar
+  "walk_intro_ar", "walk_check_ar", "walk_ok_ar", "walk_seen_ar", "walk_why_ar",
   "phase_ar", "step_ar", "sim_intro_ar", "sim_realign_ar", "fail_intro_ar", "effect_ar",
   // the MFD checklists' texts (content/c172/cockpit-modes.json mfd_checklists, step B6-A); public code reads them only as t.chk_line_en
   "chk_poh_ar", "chk_grp_ar", "chk_list_ar", "chk_line_ar", "chk_act_ar"];

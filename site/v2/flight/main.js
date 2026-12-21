@@ -53,6 +53,9 @@ import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
 import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
 import { createStageClock, createFrameStats, createDprGovernor, createSlowWatch, hudLines, STAGES, DPR_CAP } from "./perf.js";
+import { createWalkaround, pickItems, ITEMS, ITEM_IDS } from "../../../sim/walkaround.js";
+import { createRng } from "../../../sim/rng.js";
+import { createWalkUI } from "./walkaround.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -106,6 +109,9 @@ const qualityOf = (q) => (q === "low" || q === "high" ? q : COARSE && COARSE.mat
 // themselves are always kept (a few performance.now() calls a frame) for the adaptive pixel ratio and __flight.perf()
 const PERF_ON = (() => { try { return new URLSearchParams(location.search).get("perf") === "1"; } catch { return false; } })();
 const PERF_HUD_MS = 500;    // UI: the HUD is written at most this often (and the User Timing entries cleared then)
+// the walk-around (ق166): offered on the ground below this ground speed with the engine below this RPM (UI: «standing, engine
+// off»), the failures its items may hold, and the free flight's seed step per walk-around (a free flight's own draws)
+const WALK_GS_KT = 1, WALK_RPM = 50, WALK_FAILS = ["pitot_blocked"], WALK_SEED_K = 7919;
 // the pixel ratio of quality "high": the screen's, at most DPR_CAP (1.5); "low" draws at 1 (ق143); the adaptive pixel ratio
 // drops "high" to 1 on a slow device and puts it back (perf.js createDprGovernor)
 const dprCap = () => Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, DPR_CAP);
@@ -248,6 +254,7 @@ const ICON = {
   snd: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   mute: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   rot: '<svg class="fl-rot-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="17" y="5" width="14" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 33a17 9 0 0 0 30 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M34 31l5 2-2 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  walk: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13" cy="4.5" r="2"/><path d="M11 8.5l-3 3v4h2v-3l1.5-1.5 1 4-2.5 6h2.3l2.2-5 1.5 2v3h2v-3.8l-2.2-3.2.7-3 1.3 1.6 2.7.6v-2l-1.9-.4-2.4-3a1.8 1.8 0 0 0-1.6-.7z"/></svg>',
   set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
 const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: "من البرج" };   // the camera button's modes (extcam.js MODES)
@@ -265,7 +272,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // the flight bar (ق139): exit, pause and the other flight buttons; the panel's version moves into the settings
   const bar = FLY ? `<div class="fl-bar fl-fbar"><button type="button" class="btn ghost fl-back" data-leave>خروج</button>
 <h2 class="fl-title">طيران حر</h2>
-<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button><button type="button" class="fl-ib" data-snd aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت">${ICON.snd}</button><button type="button" class="fl-ib" data-set aria-haspopup="dialog" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">${ICON.set}</button></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p></div>`
+<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-walk aria-pressed="false" aria-label="جولة الفحص الخارجي" title="جولة الفحص الخارجي" hidden>${ICON.walk}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button><button type="button" class="fl-ib" data-snd aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت">${ICON.snd}</button><button type="button" class="fl-ib" data-set aria-haspopup="dialog" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">${ICON.set}</button></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p></div>`
     : `<div class="fl-bar"><button type="button" class="btn ghost fl-back" data-leave><span class="dir-icon" aria-hidden="true">←</span> رجوع</button>
 <h2 class="fl-title">القمرة</h2>
 <label class="fl-var"><span>اللوحة</span> ${varSel}</label></div>`;
@@ -695,10 +702,73 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   }
   function cycleCam() {
     if (!S.extcam) return;
+    if (S.walkUI && S.walkUI.isOpen) walkClose(false);   // the camera button leaves the walk-around for the next camera
     ensureExt();
     S.extcam.cycle();
     camChanged();
     S.ui.toast(["الكاميرا: ", CAM_AR[S.extcam.mode]], 1500);
+  }
+  // ---- the walk-around (Phase 6, M7, ق166): sim/walkaround.js on the exterior model, opened from the flight bar on the ground with
+  // the engine stopped; a free flight plants what a parked aircraft has on (the covers) and one defect drawn by the page's seed and
+  // the number of walk-arounds so far (a mission plants its own: window.__flight.walk.setItems). What the items still on do to the
+  // aircraft (walk.holds(): the chocks and tie-downs hold it, the pitot cover blocks the pitot) is applied here while the page owns
+  // them (S.walkOwn; a mission that applies its own effects turns it off)
+  function walkAllowed() {
+    const E = loop.env || {}, rpm = (sys.out.eng || {}).rpm || 0;
+    return !!S.fly && !S.crash && !S.rotate && E.onGround !== false && Math.abs(E.gs_kt || 0) < WALK_GS_KT && rpm < WALK_RPM;
+  }
+  function applyWalk() {
+    if (!S.walk || !S.walkOwn) return;
+    const h = S.walk.holds(), sig = `${h.wheels}|${Object.keys(h.fails).sort().join(",")}|${S.walkSysOf === sys}`;
+    if (sig === S.walkSig) return;
+    S.walkSig = sig; S.walkSysOf = sys;
+    if (h.wheels !== loop.chocks) loop.setChocks(h.wheels);
+    for (const f of WALK_FAILS) { try { sys.fail(f, !!h.fails[f]); } catch {} }
+    S.dirty = true;
+  }
+  function walkEvent(ev) {
+    S.walkLog.push(ev); if (S.walkLog.length > 200) S.walkLog.shift();
+    applyWalk();
+    for (const fn of S.walkOn) { try { fn(ev); } catch {} }
+  }
+  function walkPlantFree() {
+    // the free flight's walk-around: the covers of a parked aircraft and one defect, never the last walk-around's (ق17, ق166)
+    const covers = ITEM_IDS.filter((i) => ITEMS[i].kind === "cover"), defects = ITEM_IDS.filter((i) => ITEMS[i].kind === "defect");
+    S.walkN++;
+    const d = pickItems(createRng(SEED * WALK_SEED_K + S.walkN), { n: 1, pool: defects, avoid: S.walkLast });
+    S.walkLast = d;
+    S.walk.setItems([...covers, ...d]);
+    S.walkPlanted = true;
+  }
+  function walkOpen() {
+    if (!S.walkUI || S.walkUI.isOpen || !walkAllowed()) return false;
+    if (!S.walkPlanted) walkPlantFree();
+    applyWalk();
+    modesOnce().then((m) => { S.walkTexts = (m && m.flight_walk) || null; if (C === S) S.walkUI.refresh(); });
+    endHold(); S.ui.closeSheet(); closeSettings(); hushToasts();
+    ensureExt();
+    S.ctl.enable(false);
+    S.extcam.setMode("chase");
+    S.walkUI.open();
+    camChanged();
+    syncWalkBtn();
+    return true;
+  }
+  function walkClose(toSeat = true) {
+    if (!S.walkUI || !S.walkUI.isOpen) return false;
+    S.walkUI.close();
+    if (toSeat) S.extcam.setMode("cockpit");
+    S.ctl.enable(!S.rotate && !S.crash);
+    camChanged();
+    syncWalkBtn();
+    return true;
+  }
+  function syncWalkBtn() {
+    const b = app.querySelector("[data-walk]");
+    if (!b) return;
+    const open = !!(S.walkUI && S.walkUI.isOpen), show = open || walkAllowed();
+    if (b.hidden === show) b.hidden = !show;
+    if (b.getAttribute("aria-pressed") !== String(open)) b.setAttribute("aria-pressed", String(open));
   }
   if (FLY) {
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality, renderer, time: S.time });
@@ -727,6 +797,11 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.extcam = createExtCam(P, { world: WORLD, heightAt: (x, z) => GROUND.height(x, z), reducedMotion: !!(RM && RM.matches) });
     S.ext = null;
     on(app.querySelector("[data-cam]"), "click", () => cycleCam());
+    S.walk = createWalkaround({}); S.walkN = 0; S.walkLast = []; S.walkPlanted = false; S.walkOwn = true; S.walkSig = ""; S.walkLog = []; S.walkOn = new Set(); S.walkTexts = null;
+    S.walkUI = createWalkUI({ P, stage, walk: S.walk, extcam: S.extcam, ext: () => S.ext, texts: () => S.walkTexts, onEvent: walkEvent, onEnd: () => walkClose() });
+    S.off.push(() => S.walkUI.dispose());
+    S.walkOpen = walkOpen; S.walkClose = walkClose; S.applyWalk = applyWalk;
+    on(app.querySelector("[data-walk]"), "click", () => (S.walkUI.isOpen ? walkClose() : walkOpen()));
     on(crashEl.querySelector("[data-again]"), "click", again);
     on(crashEl.querySelector("[data-crash-leave]"), "click", exitFly);
     // the sounds (ق145): made in the start button's tap when there is one (a browser starts sound only from a gesture), else at the
@@ -751,6 +826,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     syncSound();
     // a start (and «أعد»): fresh systems of that start, the hook's teleport, the chocks out, the parking brake (freeflight.js)
     S.start = () => {
+      if (S.walkUI) { walkClose(); S.walk.clear(); S.walkPlanted = false; S.walkSig = ""; }   // a start (and «أعد»): no walk-around items yet
       applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, FLY);
       S.quiet = true;   // ق162: no annunciation toast until the player acts (a tap, a click or a key on the page)
       S.fdmBuf.length = 0;
@@ -955,12 +1031,14 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
         S.ext.update({ t: kin.t, dt, kin, origin: S.world.origin, inp: extInputs(sys.out, loop.servo, { nose_deg: g.nose_deg }), wheels: g.wheels });
       }
     }
+    if (S.walkUI && v.showExterior) S.walkUI.frame(v, kin, { w, h });   // the walk-around's markers and the covers on the model
     S.lastView = v;
     return v;
   }
   // the small HTML of the flight screen, written only when it changes: the state chip, the pause button
   function flyChrome() {
     if (!S.fly) return;
+    if (S.walkUI) { if (S.walkUI.isOpen && !walkAllowed()) walkClose(); applyWalk(); syncWalkBtn(); }
     const slow = !!S.slow.slow && !S.crash && !S.rotate;
     if (slow !== S.slowShown) { S.slowShown = slow; const b = app.querySelector("[data-slow]"); if (b) b.hidden = !slow; }
     const E = loop.env || {};
@@ -1155,6 +1233,23 @@ window.__flight = {
     return { start: S.fly.id, world: S.world, controls: S.ctl, settings: S.settings, extcam: S.extcam, exterior: S.ext, audio: S.audio, sound: S.snd, view: S.lastView,
       openSettings() { S.openSettings(); return !!S.setForm; }, closeSettings() { S.closeSettings(); return !S.setForm; }, draw: S.draw, quality: S.quality, crash: S.crash || null, rotate: !!S.rotate,
       cycleCamera() { S.cycleCam(); return S.extcam.mode; }, again() { S.again(); return !S.crash; } };
+  },
+  // the walk-around of the flight screen (Phase 6, M7, ق166; null elsewhere): open / close it, plant items (a mission's: the covers
+  // and its defect; the page then applies their holds unless own(false)), its state, result and events (also on(fn) as they happen)
+  get walk() {
+    const S = C;
+    if (!S || !S.walk) return null;
+    const sync = () => { S.walkSig = ""; S.applyWalk(); S.walkUI.refresh(); S.dirty = true; };
+    return {
+      open: () => S.walkOpen(), close: () => S.walkClose(),
+      get isOpen() { return S.walkUI.isOpen; }, get area() { return S.walkUI.area; }, get card() { return S.walkUI.card; },
+      setArea(i) { S.walkUI.setArea(i); return S.walkUI.area; }, openCard(id) { return S.walkUI.openCard(id); },
+      setItems(ids) { const r = S.walk.setItems(ids); S.walkPlanted = true; sync(); return r; },
+      clear() { S.walk.clear(); S.walkPlanted = true; sync(); return []; },
+      items: () => S.walk.items(), state: () => S.walk.state(), result: () => S.walk.result(), holds: () => S.walk.holds(),
+      events: () => S.walkLog.splice(0), on(fn) { S.walkOn.add(fn); return () => S.walkOn.delete(fn); },
+      own(on) { if (on !== undefined) { S.walkOwn = !!on; if (S.walkOwn) sync(); } return S.walkOwn; },
+    };
   },
   leave() { leave(); return lastLeave; },
   // the flight screen's frame budget (W10; null on the other screens): the last frames' stage times (p50/p95/max ms), sim +

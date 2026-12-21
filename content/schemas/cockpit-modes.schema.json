@@ -39,6 +39,20 @@
   "sim_realign_en": { "type": "string", "minLength": 1 },
   "fail_intro_ar": { "type": "string", "minLength": 1 },
   "fail_intro_en": { "type": "string", "minLength": 1 },
+  "flight_walk": {
+   "description": "PAID: the words of the walk-around's cards (Phase 6, M7, decision ق166). The structure (point ids and areas, items, actions, the drawings' numbers) is public in sim/walkaround.js and data/c172s-training-values.json; here only words, each Arabic text with its English sibling, no number. points: what to check (walk_check_*) and what is seen when it is fine (walk_ok_*) per point id of sim/walkaround.js POINTS; items: what is seen when an item is there (walk_seen_*) and why it matters (walk_why_*) per item id of ITEMS. Checked by tests/sim/walkaround.test.mjs (every point and item has its keys).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["sources", "walk_intro_ar", "walk_intro_en", "points", "items"],
+   "properties": {
+    "note": { "type": "string" },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "loc"], "additionalProperties": false, "properties": { "id": { "type": "string", "minLength": 1 }, "loc": { "type": "string" } } } },
+    "walk_intro_ar": { "type": "string", "minLength": 1 },
+    "walk_intro_en": { "type": "string", "minLength": 1 },
+    "points": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/walk_point" } },
+    "items": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/walk_item" } }
+   }
+  },
   "mfd_checklists": {
    "description": "PAID: the texts of the MFD checklists (step B6-A). The structure (ids, controls, expect, variant) is data/checklists.json (public); for each group, list and item a short Latin display line (chk_*_en, ASCII, G1000 style) and its Arabic sibling (chk_*_ar); numbers only as {{v:id}} tokens of data/c172s-training-values.json. Checked by sim/checklists.js checklistIssues (tests/sim/checklists.test.mjs).",
    "type": "object",
@@ -69,6 +83,8 @@
   }
  },
  "definitions": {
+  "walk_point": { "type": "object", "additionalProperties": false, "required": ["walk_check_ar", "walk_check_en", "walk_ok_ar", "walk_ok_en"], "properties": { "walk_check_ar": { "type": "string", "minLength": 1 }, "walk_check_en": { "type": "string", "minLength": 1 }, "walk_ok_ar": { "type": "string", "minLength": 1 }, "walk_ok_en": { "type": "string", "minLength": 1 } } },
+  "walk_item": { "type": "object", "additionalProperties": false, "required": ["walk_seen_ar", "walk_seen_en", "walk_why_ar", "walk_why_en"], "properties": { "walk_seen_ar": { "type": "string", "minLength": 1 }, "walk_seen_en": { "type": "string", "minLength": 1 }, "walk_why_ar": { "type": "string", "minLength": 1 }, "walk_why_en": { "type": "string", "minLength": 1 } } },
   "chk_group": { "type": "object", "additionalProperties": false, "required": ["chk_grp_ar", "chk_grp_en"], "properties": { "chk_grp_ar": { "type": "string", "minLength": 1 }, "chk_grp_en": { "type": "string", "minLength": 1 } } },
   "chk_list": { "type": "object", "additionalProperties": false, "required": ["chk_list_ar", "chk_list_en"], "properties": { "chk_list_ar": { "type": "string", "minLength": 1 }, "chk_list_en": { "type": "string", "minLength": 1 } } },
   "chk_line": { "type": "object", "additionalProperties": false, "required": ["chk_line_ar", "chk_line_en"], "properties": { "chk_line_ar": { "type": "string", "minLength": 1 }, "chk_line_en": { "type": "string", "minLength": 1 }, "chk_act_ar": { "type": "string", "minLength": 1 }, "chk_act_en": { "type": "string", "minLength": 1 } } },

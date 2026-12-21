@@ -184,6 +184,8 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the flight bar in the side column: exit, then the icon buttons (they wrap under the title rather than overflow) */
 .fl-fbar{flex-wrap:wrap;row-gap:4px}
 .fl-fbtns{display:flex;flex-wrap:wrap;gap:4px;margin-inline-start:auto}
+/* the title keeps its words on one line: with more buttons than fit beside it (the walk-around's, the radio's) they wrap to a row of their own */
+.fl-fbar .fl-title{min-inline-size:max-content}
 .fl-ib{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-inline-size:44px;min-block-size:44px;padding-inline:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:13px;cursor:pointer;touch-action:manipulation}
 .fl-ib svg{inline-size:20px;block-size:20px;fill:currentColor;flex:none}
 .fl-ib[aria-pressed="true"],.fl-ib[aria-expanded="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
@@ -248,3 +250,37 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-log-stars span{color:var(--dim)}.fl-log-stars span.on{color:var(--accent)}
 .fl-log-empty{margin:0;color:var(--muted)}
 .fl-log-warn{margin:0;padding-block:8px;padding-inline:12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+/* the walk-around (Phase 6, M7, ق166): the markers over the exterior model, the bar of the areas and the point's card. The overlay
+   lets drags through to the stage (the walker looks around); its buttons and card take the taps */
+.fl-walk{position:absolute;inset:0;z-index:4;pointer-events:none;letter-spacing:0}
+.fl-walk[hidden]{display:none}
+.fl-walk-layer{position:absolute;inset:0}
+.fl-walk-lines{position:absolute;inset:0;inline-size:100%;block-size:100%;overflow:visible}
+.fl-walk-ln{stroke:#fff;stroke-width:2;stroke-dasharray:3 3;opacity:.85}
+.fl-walk-pts{position:absolute;inset:0}
+.fl-walk-pt{position:absolute;inset-block-start:0;inset-inline-start:0;translate:-50% -50%;display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:3px solid #fff;border-radius:50%;background:color-mix(in srgb,#10161c 62%,transparent);color:#fff;font:600 15px/1 "IBM Plex Mono",monospace;box-shadow:0 1px 4px rgba(0,0,0,.5);cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.fl-walk-pt[hidden]{display:none}
+.fl-walk-pt[data-mark="ok"]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 55%,#10161c)}
+.fl-walk-pt[data-mark="issue"]{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 60%,#10161c)}
+.fl-walk-pt[aria-expanded="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.fl-walk-pt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-walk-bar{position:absolute;inset-block-end:8px;inset-inline:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);pointer-events:auto}
+.fl-walk-area{margin:0;font-weight:600;font-size:15px}
+.fl-walk-prog{margin:0;margin-inline-start:auto;color:var(--muted);font-size:14px}
+.fl-walk-end{min-block-size:44px}
+.fl-walk-bar .fl-ib:disabled{opacity:.4;cursor:default}
+.fl-walk-card{position:absolute;inset-block-start:8px;inset-inline-start:8px;inline-size:min(320px,calc(100% - 16px));max-block-size:calc(100% - 84px);overflow:auto;display:grid;gap:8px;padding-block:12px;padding-inline:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-align:start;pointer-events:auto;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.fl-walk-card[hidden]{display:none}
+.fl-walk-head{display:flex;align-items:center;gap:8px}
+.fl-walk-head h3{margin:0;font-size:17px;flex:1}
+.fl-walk-check,.fl-walk-why,.fl-walk-st{margin:0;font-size:14px;line-height:1.6}
+.fl-walk-why{color:var(--info)}
+.fl-walk-st{color:var(--muted);min-block-size:1.6em}
+.fl-walk-seen{display:flex;align-items:center;gap:10px}
+.fl-walk-seen p{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
+.fl-walk-svg{flex:none;background:#fff;border-radius:10px;padding:4px}
+.fl-walk-acts{display:flex;flex-wrap:wrap;gap:6px}
+.fl-walk-acts .btn{min-block-size:44px;min-inline-size:88px}
+.fl-walk-acts .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.fl-walk-act{background:var(--accent);color:var(--accent-ink)}
+@media (max-height:420px){.fl-walk-card{inline-size:min(300px,calc(100% - 16px));gap:6px;padding-block:8px}.fl-walk-head h3{font-size:15px}.fl-walk-svg{inline-size:64px;block-size:auto}}

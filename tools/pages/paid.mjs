@@ -25,6 +25,7 @@ export function cockpitModesPayload(ck) {
   if (!ck) return null; const o = { checklist: ck.checklist };
   for (const k of ["sim_intro", "sim_realign", "fail_intro"]) { o[k + "_ar"] = ck[k + "_ar"]; if (typeof ck[k + "_en"] === "string" && ck[k + "_en"]) o[k + "_en"] = ck[k + "_en"]; }
   o.failures = ck.failures; o.facts_used = ck.facts_used || [];
+  if (ck.flight_walk) o.flight_walk = ck.flight_walk;   // the walk-around cards' words (Phase 6, M7, site/v2/flight/walkaround.js)
   // the MFD checklists' texts (step B6-A, docs/flight-contract.md «Step B6, checklists»): paid like the rest, last, only when present
   if (ck.mfd_checklists) o.mfd_checklists = ck.mfd_checklists;
   return o;
