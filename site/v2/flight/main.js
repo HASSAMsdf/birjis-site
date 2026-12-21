@@ -51,7 +51,7 @@ import { createExtCam } from "./extcam.js";
 import { createControls } from "./controls.js";
 import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
-import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, blendKin } from "./freeflight.js";
+import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -252,7 +252,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   app.innerHTML = `${bar}
 <div class="fl-presets" role="group" aria-label="زاوية النظر"></div>
 <div class="fl-stage" dir="ltr"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div>${FLY ? '<div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div>' : ""}</div>
-<div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div><div class="fl-dock"></div>`;
+<div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div><div class="fl-dock"></div>${FLY ? `
+<div class="fl-crash" role="alertdialog" aria-modal="true" aria-labelledby="flCrashT" aria-describedby="flCrashD" hidden><div class="fl-crash-box"><h2 id="flCrashT">تحطّمت الطائرة</h2><p id="flCrashD" data-cause></p><p class="fl-crash-d" data-detail hidden></p><div class="fl-crash-btns"><button type="button" class="btn" data-again>أعد</button><button type="button" class="btn ghost" data-crash-leave>خروج</button></div></div></div>` : ""}`;
   document.body.append(app);
   document.documentElement.classList.add("fl-lock");
   startMsg = "";
@@ -548,7 +549,37 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   syncPresets();
 
   // ---- free flight (ق138–ق149): the world under the cockpit, the controls over the stage's edges, the bar, the start
-  const chipEl = app.querySelector(".fl-chip");
+  const chipEl = app.querySelector(".fl-chip"), crashEl = app.querySelector(".fl-crash");
+  const exitFly = () => { if (pushed && location.hash === S.hash) history.back(); else leave(); };
+  // the crash screen (ق148): the cause in Arabic (freeflight.js crashInfo), «أعد» = the same start again on the same page (applyStart:
+  // fresh systems, the teleport clears the crash, the chocks out), «خروج» = the start screen. The loop and the sounds stop meanwhile.
+  function showCrash(ev) {
+    const c = ev || fdm.crashed || {};
+    S.crash = { cause: String(c.cause || ""), id: c.id == null ? null : String(c.id) };
+    const info = crashInfo(c);
+    loop.pause();
+    endHold();
+    S.ctl.enable(false);
+    S.ui.closeSheet(); closeSettings();
+    crashEl.querySelector("[data-cause]").textContent = info.cause;
+    const d = crashEl.querySelector("[data-detail]");
+    d.innerHTML = info.detail ? partsHTML(info.detail, esc) : ""; d.hidden = !info.detail;
+    crashEl.hidden = false;
+    try { crashEl.querySelector("[data-again]").focus({ preventScroll: true }); } catch {}
+    S.dirty = true; flyChrome();
+  }
+  function again() {
+    if (!S.crash) return;
+    crashEl.hidden = true;
+    S.crash = null;
+    S.start();
+    S.snd = null;
+    S.ctl.enable(true);
+    S.extcam.resetLook({ instant: true });
+    if (!S.rotate) loop.resume();
+    S.dirty = true; flyChrome();
+    try { app.querySelector("[data-pause]").focus({ preventScroll: true }); } catch {}
+  }
   function setPaused(on) {
     if (on) loop.pause();
     else if (!S.crash && !S.rotate) loop.resume();
@@ -627,6 +658,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.extcam = createExtCam(P, { world: WORLD, heightAt: (x, z) => GROUND.height(x, z), reducedMotion: !!(RM && RM.matches) });
     S.ext = null;
     on(app.querySelector("[data-cam]"), "click", () => cycleCam());
+    on(crashEl.querySelector("[data-again]"), "click", again);
+    on(crashEl.querySelector("[data-crash-leave]"), "click", exitFly);
     // the sounds (ق145): made in the start button's tap when there is one (a browser starts sound only from a gesture), else at the
     // first tap or key; the volume and the mute are settings (the sound button is the settings' mute)
     const st0 = store2.get();
@@ -696,7 +729,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.relayout = true; S.dirty = true;
   }
   S.setVariant = setVariant;
-  S.cycleCam = cycleCam;
+  S.cycleCam = cycleCam; S.again = again;
   S.openSettings = openSettings; S.closeSettings = closeSettings;
 
   // ---- the frame: fixed-step systems, then the view, the displays, the cockpit, the camera, the hit buttons, the render
@@ -853,6 +886,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     for (const e of all) (e.src === "fdm" ? fdmEv : sysEv).push(e);
     if (fdmEv.length) { S.fdmBuf.push(...fdmEv); if (S.fdmBuf.length > FDM_KEEP) S.fdmBuf.splice(0, S.fdmBuf.length - FDM_KEEP); }
     toasts(sysEv, flyNews(fdmEv));
+    if (fdm.crashed && !S.crash) showCrash(fdmEv.find((e) => e.kind === "crash"));
     S.modes.tick(dt);
     const moving = rig.update(dt);
     const v = flyView(dt);
@@ -971,7 +1005,7 @@ window.__flight = {
     if (!S || !S.fly) return null;
     return { start: S.fly.id, world: S.world, controls: S.ctl, settings: S.settings, extcam: S.extcam, exterior: S.ext, audio: S.audio, sound: S.snd, view: S.lastView,
       openSettings() { S.openSettings(); return !!S.setForm; }, closeSettings() { S.closeSettings(); return !S.setForm; }, draw: S.draw, quality: S.quality, crash: S.crash || null, rotate: !!S.rotate,
-      cycleCamera() { S.cycleCam(); return S.extcam.mode; } };
+      cycleCamera() { S.cycleCam(); return S.extcam.mode; }, again() { S.again(); return !S.crash; } };
   },
   leave() { leave(); return lastLeave; },
   press(id) { const S = need(); S.sys.press(id); S.sys.release(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },

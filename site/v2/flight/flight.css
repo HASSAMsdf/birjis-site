@@ -184,3 +184,12 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the bottom sheet docked in flight (ui.js sheetRoot, ق140): it fills the dock like the card and scrolls */
 .fl-dock .fl-sheet{position:absolute;inset:0;max-block-size:none;border-radius:0;box-shadow:none;pointer-events:auto;animation:none;padding-block:10px;padding-inline:12px}
 @media (orientation:landscape){.fl-dock .fl-sheet{border-block-start:0;border-inline-end:1px solid var(--line)}}
+/* the crash screen over the stage (ق148): the cause and two buttons; the bar stays in reach */
+.fl-crash{grid-area:stage;position:relative;z-index:6;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.fl-crash[hidden]{display:none}
+.fl-crash-box{display:grid;gap:10px;inline-size:min(440px,100%);max-block-size:100%;overflow:auto;padding-block:18px;padding-inline:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
+.fl-crash-box h2{margin:0;font-size:20px;color:var(--bad,var(--warn))}
+.fl-crash-box p{margin:0}
+.fl-crash-d{color:var(--muted);font-size:14px}
+.fl-crash-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:4px}
+.fl-crash-btns .btn{min-block-size:44px;min-inline-size:96px}
