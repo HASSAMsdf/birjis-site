@@ -2947,3 +2947,114 @@ the world's true direction, not magnetic. The radio texts are drafts not yet rev
   a toast «ما زال على الطائرة: ...» names them (not on a restart, nor over the crash or rotate overlays); the walk button
   carries their count in `data-left` (a CSS badge, `flight.css`) and in its `aria-label`, removed once they are off.
 
+
+## Phase 6, core (mission screens)
+
+Decisions ق170–ق176. Lane A's missions (`sim/mission.js`, `sim/assist.js`, `sim/score.js`, `sim/checklist.js`) and lane B's
+logbook, walk-around and radio are wired into `/c172/flight/` (`site/v2/flight/main.js`). Everything new is behind the same
+`gate()` as free flight, unchanged: a visitor sees the lock and `/account/?buy=1`. The paid texts are only READ (dot access)
+from the `/api/cockpit/1` answer (`modes.flight_game`, `modes.mfd_checklists`), loaded once by `modesOnce()` and only on the
+mission screens; without them every screen shows a placeholder line and works. No new value row, no new paid key.
+
+### Routes (ق170)
+| Hash | Screen | Visitor / before the sign-in answer |
+|---|---|---|
+| `#missions` | the ladder (start page) | the start page with the locks |
+| `#mission-<id>` | the briefing (start page); a mission still locked → `#missions` | the start page |
+| `#logbook` | lane B's `logbookHTML` (start page) | the start page |
+| `#play-<id>` | the flight screen running the mission; locked → `#mission-<id>` | the start page, no `/api/cockpit/1` |
+
+Links of the start page (`a[data-nav]`, the ladder's rows) push a history entry and redraw (`nav(hash)`); `popstate` →
+`route()`. A new screen (another address than the one drawn last; each briefing is its own, `brief:<id>`) focuses its heading
+and scrolls `#flight` to its top below the sticky header (`scroll-margin-block-start: 72px`); the same screen drawn again (the
+sign-in answer, the briefing's texts arriving) keeps the focus where it was. `misHash(h, "mission"|"play")` accepts only a graded mission id of `data/missions.json`. On the flight screen of a
+mission `S.hash = "#play-<id>"` and `S.back = "#mission-<id>"`: «خروج» (and the debrief's «خروج») leave to the briefing.
+
+### Start page (ق171)
+Cards, in order: «القمرة» (`[data-enter]`, free to explore), «المهمات» (`[data-card="missions"]`: done/total, link to the
+ladder), «رحلة كاملة» (`[data-card="full"]`: mission `m9_full` by its own `unlock`), «طيران حر» (unchanged, `.fl-free`),
+«دفتر الطيار» (`[data-card="logbook"]`: flights and landings in this browser). The ladder (`mission_view.js` `ladderHTML`):
+the 13 graded missions in file order as `ol.fl-mis-list > li > a.fl-mis[data-mission]` (open) or
+`div.fl-mis[aria-disabled="true"]` (locked, with «بعد «…» بدرجة X أو أعلى»); each row: number, title (`data-en` the English
+title), a sub line (crosswind kt, or start and place), the best grade and attempts from the logbook summary. Open =
+`unlocked(MISSIONS, id, grades)` with the logbook's best grades.
+
+### Briefing (ق172)
+`briefHTML({ def, P, texts, mfd, setup, qnh_inhg, time, aids, ctx, attempt })`: mission number and attempt, title, the goal
+(`texts.missions[id].fg_brief_ar`, else `[data-placeholder]`), the weather and start (`createMission(...).setup().wind`,
+`FIELD_QNH`, the settings' `time`, the start's systems and place), «كيف تُقيَّم»: `mainCriteria(def)` = the mission's own
+first three criteria (not `@limits`) with `ruleHTML(id, P, ctx)` (numbers from `acs.*` / `score.*` rows, Latin in
+`<bdi dir="ltr">`; an unverified row → «ملاحظة فقط»), a «N more» line and one `@limits` line; the aid levels
+(`input[name="aids"]`, saved to the settings on change); `[data-go]` «ابدأ» and «كل المهمات». `ctxOf(def)` gives the
+pattern altitude of its airport and its cruise altitude.
+
+### Play (ق173)
+`enter({ mission: id, attempt, aids })` → `openCockpit` with `S.mis`. The five cockpit modes are hidden in a mission
+(`.fl-modesroot[hidden]`). New DOM on the flight screen:
+- `.fl-stage > .fl-mstack` (keeps the stage's `dir="ltr"`, z 4, pointer-events none but its button): `.fl-mtop[dir=rtl]`
+  (`topHTML({ phase, itemHtml, take, walk, paused })`: phase name, current item = `itemHTML(current())` from
+  `mfd_checklists.lines[item].chk_line_ar` or the control's public name, or «الجولة: n/25 نقطة»; `[data-take]`
+  «خذني إليه»), `.fl-chip[dir=rtl]`, `p.fl-coach[dir=rtl][data-cls]` (`coachHTML(line, texts)` from
+  `flight_game.coach[rule].fg_line_ar`, shown `COACH_MS` 6 s). Top corner away from the yoke pad; hidden while the walk or
+  radio card is open. Phone landscape (`max-height: 480px`): after the levers' column (110 px), before the pad's column,
+  above the rudder strip; the top bar one row; the chip hidden while the coach speaks; the coach clamped to two lines.
+- `.fl-panel > section.fl-mpanel` (above the hidden modes): `progressHTML(state)`, the open lists (`chk_panel.js` `missionListsHTML(lists, …)`:
+  `.fl-chk-game[data-list] li[data-item][data-done][aria-current]`, `button[data-tick]` for manual items), in the secure
+  phase `button[data-install]` (chocks, pitot cover), `button[data-mrestart]`.
+- Each frame with steps: `hook.mission.drive(fdmEvents)`; `missionFrame(now)` drains the events (`S.mlog`, at most 500),
+  repaints the bar and panel at most every 250 ms when changed, opens the walk-around in the preflight phase.
+- «خذني إليه» = `hook.mission.takeMe()` (counts one aid) + cockpit camera + zoom on its control + its card.
+- Walk-around bridge: `walk_mark` of an area not yet seen → `mission.walk(area)`; `walk_act` → `mission.fix(item)`; closing
+  the walk-around complete in preflight → `mission.board()`. The mission plants its items (`walk.setItems(covers +
+  defect)`) and applies their effects itself (`walkOwn = false`).
+- A refused action → a toast (`REFUSE_AR`). Toasts sit at the bottom in a mission; on a phone on its side between the levers'
+  column and the yoke pad's column (`inset-inline` 2 x 44 px + gaps from each edge), and the view buttons (`.fl-presets`) keep two
+  rows instead of three so the side panel has two rows of 44 px or more.
+
+### Debrief (ق174)
+`mission_done` → `finishMission`: the loop pauses, the controls are disabled, the walk/radio/sheets close, `BOOK.record` (ق176),
+then `.fl-debrief[role=dialog][aria-modal=true] > .fl-db-box` = `debriefHTML({ def, result, step, self, texts, P, saved, next,
+mfd })`. Step `"self"`: three `button[data-self]` (focus on `#flDbT`). Step `"result"`: grade, points/100, the self-rating,
+the aids used, `li.fl-db-c[data-crit][data-st="bad"|"note"|"ok"]` (failed first; measured value, limit, rule, deduction),
+the quiet limits in one line, one tip (`fg_tip_ar` or a placeholder), the logbook line, `[data-db-again]` «أعد»
+(`restartFly()`: attempt + 1, no reload), `[data-db-next]` (next open mission's briefing) or `[data-db-log]`, `[data-db-leave]`.
+The crash screen's «أعد» also counts attempt + 1 in a mission.
+
+### Settings (ق175)
+`settings.js`: `aids` ∈ `["all", "some", "none"]`, default `"all"`, in `birjis-flight-settings` (same key, new field; a bad
+value → default). The sheet has a fieldset `name="aids"`. A mission takes `opts.aids`, else the settings', else its first level.
+
+### Logbook (ق176)
+A graded mission is recorded at `mission_done` (`{ date, mission, dep, arr, times: lb, result, stamp: lb.secured }`); a crash or
+abort is not. Free flight: `S.ftimer = BOOK.timer({...})` from the start, `update` each frame with the loop's events;
+`freeLogEnd()` records mission `"free"` (dep/arr = the airport within 5 NM) at «خروج» or «أعد» when `hobbs_h > 0` or
+`air_s > 0`.
+
+### Test hook `window.__flight.mission`
+`list()` → `[{ id, n, title, open, unlock }]`; `start(id, { attempt, aids })` (a subscriber's; ignores the ladder's lock)
+→ true when the mission runs; getters `id`, `attempt`, `aids`; `state()` (drains), `current()`, `events()` (drained, coach
+lines included); `top()` → `{ text, take, coach, coachCls, panel }`; `takeMe()`, `tick(item)`, `install(item)`, `walk(area)`,
+`fix(item)`, `board()`, `abort()`; `debrief()` → `{ open, step, self, grade, points, saved, next, criteria: [{ id, st }],
+text }`; `rate(k)`, `again()`, `next()` (click the debrief's buttons); `logbook()` = `BOOK.read()`.
+`__flight.state().fly` gains `mission` (id or null) and `debrief` (bool).
+
+### Pure view module
+`site/v2/flight/mission_view.js` (no DOM, no fetch): `ladderHTML`, `briefHTML`, `mainCriteria`, `ruleHTML`, `itemHTML`,
+`topHTML`, `coachHTML`, `progressHTML`, `debriefHTML`, word tables (`PHASE_AR/EN`, `LIST_AR`, `CRIT`, `RULE_AR`, `LEVEL_AR`,
+`TIME_AR`, `SYS_AR`, `SELF`, `GRADE_AR`). Every text escaped; Latin runs in `<bdi>`; English twins in `data-en` (`en()`).
+
+### Tests
+- Node: `tests/sim/mission_view.test.mjs` (7: the ladder, m5a's «بلا ريح جانبية» at 0 kt included; the briefing with and without the paid words; every rule's numbers
+  from the rows; the top bar, item, coach and progress; the debrief's order, tip and buttons; the leak tripwire `TRIP` of
+  `tests/lib/leak.cjs` over `mission_view.js`, `main.js` and `chk_panel.js`; and the security test's 302 probes of the paid
+  `flight_walk` / `flight_radio` sentences over the same three files: the first wording of two start places (final approach, downwind) matched
+  three radio fragments, caught by `test:security` in `dist/site`, reworded), `tests/sim/flight_settings.test.mjs` (7, aids added).
+- Browser: `tests/flight_mission_test.js` (54 checks; 1280x800 mouse, 844x390 touch, visitor; placeholder paid words from a
+  stubbed `/api/cockpit/1`; the mission stack clear of the yoke pad, its column, the levers and the rudder strip; each screen of
+  the start page shown from its top below the header, the next briefing after «التالي» on the phone too; the phone's toast clear
+  of the controls and its side panel two rows of 44 px or more; no console error, no other host), added to `check.sh`. `tests/flight_cockpit_test.js` expects the five start cards.
+
+### Not done
+The radio card is free flight's (ق169), not tied to the mission's phases. The debrief's tip is one per mission, not one per
+failed rule. Closing the tab in free flight records nothing. The coach is clamped to two lines on a phone on its side. All
+browser numbers are SwiftShader (software WebGL), not GPU or phone numbers.
