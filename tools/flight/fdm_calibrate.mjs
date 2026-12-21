@@ -34,6 +34,7 @@ export const H = 1 / 120;
 
 // method constants (how the calibration measures, not aircraft numbers)
 const STALL_ALT_FT = 3000;     // the stall and horn trims (CAS hardly depends on it)
+const F30_DESCENT_ALT_FT = 2000; // trimExtremes' flaps-30 −400 fpm descent: at 3000 ft it is 7 RPM past full throttle (review F4)
 const GLIDE_ALT_FT = 6000;     // the best-glide sweep
 const SIG = 4;                 // significant digits written
 const SETTLE = 0.02;           // an iteration stops when its next step is below this part of a written digit (review R6)
@@ -632,8 +633,10 @@ export function stage5(json, cur, log) {
 /**
  * The elevator (degrees up, + nose up) a hands-off flight needs at the corners of the normal envelope (row 16, widened
  * to the flap limits, ق102): nose down at Vne (aft CG, idle) and at each flap's limit speed (aft CG, idle and the
- * trim tests' powered -400 fpm descent at flaps 10; at flaps 30 full throttle, because that descent needs more than full
- * throttle with the calibrated incidence, ق119); nose up at 1.2 Vs (forward CG) flaps 0 and 30, idle and at full throttle.
+ * trim tests' powered −400 fpm descent; at flaps 30 also full throttle, the strongest slipstream); nose up at 1.2 Vs
+ * (forward CG) flaps 0 and 30, idle and at full throttle. The flaps-30 −400 fpm descent is flown at F30_DESCENT_ALT_FT:
+ * with the calibrated incidence (ق119) it needs 2496 RPM at 3000 ft where full throttle gives 2489 (full throttle there
+ * descends 510 fpm), a margin of 0.3 %, not a rule; at 2000 ft it trims at 2456 RPM (review F4).
  */
 export function trimExtremes(L) {
   const { P } = L;
@@ -646,8 +649,8 @@ export function trimExtremes(L) {
     go({ kias: P.v("spd.vfe_10"), flaps_deg: 10, load: L.AFT, power: IDLE }),
     go({ kias: P.v("spd.vfe_10"), flaps_deg: 10, load: L.AFT, vs_fpm: -400 }),
     go({ kias: P.v("spd.vfe_full"), flaps_deg: 30, load: L.AFT, power: IDLE }),
-    // (full throttle, not −400 fpm as at flaps 10: since the incidence of stage 0 (ق119) the flaps-30 drag at 85 KIAS is
-    // more than full throttle can hold at −400 fpm, and full throttle is the strongest slipstream there is)
+    // (the −400 fpm descent 1000 ft lower: at STALL_ALT_FT it is just past full throttle, see above)
+    go({ kias: P.v("spd.vfe_full"), flaps_deg: 30, load: L.AFT, vs_fpm: -400, alt_ft: F30_DESCENT_ALT_FT }),
     go({ kias: P.v("spd.vfe_full"), flaps_deg: 30, load: L.AFT, power: FULL }),
   ];
   const upC = [

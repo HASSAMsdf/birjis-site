@@ -259,8 +259,14 @@ test("the pitch servo holds the elevator while the trim moves: the autotrim and 
   // servo's rate could move it
   const path = [];
   for (let i = 0; i < 6 * 120; i++) path.push(trim + 0.1 * (i + 1) * H);
-  // (to −0.6, −0.8 before ق119: the recalibrated trim travel, 11.31° nose down, asks more of the clutch at −0.8 than it holds)
-  path.push(-0.2, -0.2, 0.05, -0.6);
+  // The wheel's last step goes as deep as the clutch can hold (−0.8 before ق119, −0.6 since; review F4: not a loosening).
+  // The surface angle held here needs 0.93 of the clutch's torque at −0.8 with the old nose-down travel (7.70°) and 0.94
+  // at −0.6 with the recalibrated one (11.31°); at −0.8 it would need 1.10, past the clutch, the case the block after
+  // the path tests at −1.
+  const DEEP = -0.6;
+  assert.ok(elevAngle(P, pilot + auth, -0.8) < angle0, "at −0.8 even the clutch's full torque cannot hold the angle");
+  assert.ok(elevAngle(P, pilot + 0.9 * auth, DEEP) < angle0 && elevAngle(P, pilot + auth, DEEP) > angle0, "at −0.6 the hold needs 0.9 to 1 of it");
+  path.push(-0.2, -0.2, 0.05, DEEP);
   let minEff = Infinity, maxJump = 0, prev = o.ap_elev;
   for (const t of path) {
     trim = t;
@@ -269,6 +275,7 @@ test("the pitch servo holds the elevator while the trim moves: the autotrim and 
     minEff = Math.min(minEff, o.ap_elev); maxJump = Math.max(maxJump, Math.abs(o.ap_elev - prev)); prev = o.ap_elev;
   }
   assert.ok(minEff < 0.1 && minEff > -0.2, `the nose-up trim took the load off (through the elevator's middle): ${minEff}`);
+  assert.ok(o.ap_elev > 0.9 && o.ap_elev < 1, `the last step loads the clutch near its torque: ${o.ap_elev}`);
   assert.ok(maxJump > rate * H * 10, "a change of load, not limited by the servo's rate");
   assert.equal(ap.state().pitch.integ, ap.state().pitch.effort, "the integrator moved with it (no pull back to the old load)");
   // more than the clutch can hold (the wheel to its nose-down end): the effort stops at +1 and the surface moves

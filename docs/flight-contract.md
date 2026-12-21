@@ -1893,8 +1893,11 @@ Where this differs from the F10 and test-pilot sections above, this wins.
 - New exports of `tools/flight/fdm_calibrate.mjs`: `levelOnWheels(L, load, flaps, kcas, eng)` → `{ ok, pitch, elevator,
   stalled }` (a Newton on pitch and elevator through `fdm.deriv` over flat ground at sea level ISA, the tyres on the fully
   extended struts `WHEEL_CLEAR_M` = 1 mm up; `ok` needs |elevator| ≤ 1), `liftoffPitch(L)` and `stage0(json, cur, log)`.
-- `trimExtremes`: the flaps-30 corner at `spd.vfe_full` (aft CG) is flown at full throttle, because the −400 fpm descent
-  there now needs more than full throttle.
+- `trimExtremes`: the flaps-30 corner at `spd.vfe_full` (aft CG) is flown at idle, at full throttle (the strongest
+  slipstream) and in the −400 fpm descent at `F30_DESCENT_ALT_FT` = 2000 ft (2456 RPM). At 3000 ft that descent needs
+  2496 RPM and full throttle gives 2489 (full throttle descends 510 fpm there): a 0.3 % margin, not a rule (review F4).
+  The idle corner (−9.05°) sets the nose-down end, so `fdm.trim_elev_deg` did not move. `fdm_calibration.test.mjs`
+  row 16 checks the case is in and trims, and that at 3000 ft the descent is within 1 % of full throttle.
 - `lab().MID` is the front and rear seats at 2550 lb halfway between the CG limits; `loadingFor` throws on a negative
   station load (ق121).
 

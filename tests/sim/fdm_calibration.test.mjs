@@ -301,6 +301,16 @@ test("row 16: the neutral point ≥ 3 % MAC aft of cg.aft_in; hands-off trims fr
   assert.ok(s1 > 0 && s2 > 0 && margin >= 0.03, `neutral point ${np} in, ${(100 * margin).toFixed(1)} % MAC aft of ${c2}`);
   const ex = trimExtremes(L), [dn, up] = P.v("fdm.trim_elev_deg");
   assert.ok(ex.ok && ex.noseUp_deg <= up && ex.noseDown_deg <= dn, JSON.stringify({ up: ex.noseUp_deg, dn: ex.noseDown_deg }));
+  // review F4: the trim tests' −400 fpm descent is a nose-down corner at both flap limits (flaps 30 at 2000 ft, where it
+  // trims), and at 3000 ft it is a margin past full throttle, not "far beyond" it; the idle corner sets the nose-down end
+  const vfeF = P.v("spd.vfe_full"), f30 = ex.cases.filter((c) => c.kias === vfeF && c.flaps_deg === 30);
+  const d400 = f30.find((c) => c.vs_fpm === -400), idle = f30.find((c) => c.power && c.power.throttle === 0);
+  assert.ok(d400 && d400.ok && d400.alt_ft === 2000, `the flaps-30 −400 fpm descent is a trimmed case: ${JSON.stringify(d400)}`);
+  assert.ok(ex.cases.some((c) => c.flaps_deg === 10 && c.vs_fpm === -400 && c.ok), "the flaps-10 −400 fpm descent too");
+  assert.equal(ex.noseDown_deg, -idle.deg, "the nose-down end is the flaps-30 idle corner");
+  const hi = trim(P, L.f, { kias: vfeF, flaps_deg: 30, load: L.AFT, vs_fpm: -400, alt_ft: 3000, handsOff: false }, { engine: L.E });
+  const m = /([0-9]+) RPM needed, full throttle gives ([0-9]+)/.exec(hi.why || "");
+  assert.ok(hi.ok || (m && +m[1] - +m[2] < 0.01 * +m[2]), `at 3000 ft within 1 % of full throttle: ${hi.why}`);
   const st = P.v("stall.vs_kcas_flaps30");
   for (const tg of [{ kcas: 1.2 * st, flaps_deg: 30, load: L.FWD }, { kias: P.v("spd.vne"), load: L.AFT }]) {
     const r = trim(P, L.f, { alt_ft: 3000, power: { throttle: 0, mixture: 1 }, ...tg }, { engine: L.E });
