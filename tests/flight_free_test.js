@@ -10,7 +10,8 @@
 //     also freezes the auto-rudder and a held throttle key (review F2)
 //   - the camera (C and the button): seat → chase → tower → seat; outside the seat the hit buttons are hidden and the outside model
 //     is drawn
-//   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute), the sound button = its mute, Escape closes it
+//   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute, time of day), the sound button = its mute,
+//     Escape closes it; «ليل» lights the airfield within the draw budget and «نهار» puts the lights out (ق164)
 //   - a crash (a wing on the ground): the crash screen with the cause in Arabic, the loop paused, the screen behind inert (Tab stays
 //     in the dialog: review F3); «أعد» puts the aircraft back at the start on the same page (no reload), «خروج» from the bar goes
 //     back to the start screen and frees what the screen made
@@ -208,9 +209,23 @@ let LAST_ERRS = [];
     // ---- the settings sheet
     await pg.click('[data-set]'); await pg.waitForTimeout(300);
     const set = await ev(pg, () => { const f = document.querySelector('.fl-set'); if (!f) return null; const names = [...new Set([...f.elements].map((e) => e.name).filter(Boolean))]; const r = f.getBoundingClientRect(); return { names, open: window.__flight.state().fly.settingsOpen, expanded: document.querySelector('[data-set]').getAttribute('aria-expanded'), inForm: f.contains(document.activeElement), w: r.width, h: r.height }; });
-    ok(set && ['hand', 'yokeSens', 'autoRudder', 'volume', 'muted'].every((n) => set.names.includes(n)) && set.open && set.expanded === 'true' && set.inForm,
+    ok(set && ['hand', 'yokeSens', 'autoRudder', 'volume', 'muted', 'time'].every((n) => set.names.includes(n)) && set.open && set.expanded === 'true' && set.inForm,
       `${tag} the settings sheet: ${set && set.names.join(', ')}; focus inside`);
     await pg.screenshot({ path: path.join(SHOTS, `free-settings-${tag}.png`) });
+    // the time of day (ق164): «ليل» in the sheet lights the airfield (sim/airfield_lights.js) in the world's one Points object;
+    // lined up on 27 the pilot sees the white edge lines, the yellow caution zone at the far end, the far end's red and the blue
+    // taxiway edges; the draw budget holds (≤ 150 draw calls, ≤ 300k triangles in the cockpit); «نهار» puts them out again
+    await pg.selectOption('.fl-set select[name=time]', 'night'); await pg.waitForTimeout(600);
+    const nt = await ev(pg, () => { const f = window.__flight.state().fly, w = window.__flight.flight.world, ws = w.stats(), o = w.scene.getObjectByName('airfield-lights');
+      return { time: f.time, lamps: ws.lamps, visible: !!(o && o.visible), draw: f.draw, stored: JSON.parse(localStorage.getItem('birjis-flight-settings') || '{}').time }; });
+    const seen = nt.lamps.seen || {};
+    ok(nt.time === 'night' && nt.stored === 'night' && nt.lamps.on && nt.visible && nt.lamps.lit > 100 && ['white', 'yellow', 'red', 'blue'].every((c) => seen[c] > 0)
+      && nt.draw && nt.draw.calls <= 150 && nt.draw.triangles <= 300000,
+      `${tag} «ليل»: ${nt.lamps.lit} of ${nt.lamps.n} airfield lights drawn (${Object.entries(seen).map(([c, n]) => c + ' ' + n).join(', ')}), ${nt.draw && nt.draw.calls} draw calls, ${nt.draw && nt.draw.triangles} triangles`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-night-lineup-${tag}.png`) });
+    await pg.selectOption('.fl-set select[name=time]', 'day'); await pg.waitForTimeout(400);
+    const dy = await ev(pg, () => { const w = window.__flight.flight.world, ws = w.stats(); return { time: window.__flight.state().fly.time, lamps: ws.lamps, visible: w.scene.getObjectByName('airfield-lights').visible }; });
+    ok(dy.time === 'day' && !dy.lamps.on && !dy.visible && dy.lamps.lit === 0, `${tag} «نهار»: the airfield lights out (${dy.lamps.lit} drawn, hidden ${!dy.visible})`);
     await pg.click('[data-snd]'); await pg.waitForTimeout(200);
     const mu = await ev(pg, () => ({ box: document.querySelector('.fl-set input[name=muted]').checked, pressed: document.querySelector('[data-snd]').getAttribute('aria-pressed'), audio: window.__flight.state().fly.audio.muted }));
     ok(mu.box && mu.pressed === 'true' && mu.audio, `${tag} the sound button mutes: the sheet's box ${mu.box}, pressed ${mu.pressed}, audio muted ${mu.audio}`);

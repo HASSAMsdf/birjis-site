@@ -33,6 +33,8 @@
 //   papiDots(eye_w, sites, std, mode) → [{ site, id, colour, white, intensity, dark }] papiLights(eye_w, site, std) per unit
 //   dotPx(dist_m, viewportH, intensity) → the PAPI dot's size on the screen (px); papiFade(dist_m, range_m)
 //   papiSpread(lensPts, eye_w, pxPerRad, viewportH) → { k, sepPx, gapPx, pivot }  the screen-only spread of a far bar
+//   lampPx(dist_m, viewportH, rel) and lampAlpha(dist_m, vis_m, far_m): an airfield light's dot (ق164; the lights' places
+//   and colours are sim/airfield_lights.js), LAMP_RGB its colours
 // Haze: fogDensity(vis_m), fogReach(vis_m, left). The ground's grain: grainPixels(size) (RGBA, tileable)
 //
 // The numbers: the world's from data/world.json, the visibility from data/c172s-training-values.json (world.vis_km, read
@@ -105,6 +107,12 @@ export const DOT_PX = [3, 12], DOT_FULL_M = 250;
 // (for an 800 px viewport, never under DOT_SEP_MIN_PX), and a dot is never wider than DOT_SEP_FILL × that gap. Only the drawing
 // moves: the colours are still taken at the real lens points (papiLights on pos_w).
 export const DOT_SEP_PX = 6, DOT_SEP_MIN_PX = 4, DOT_SEP_FILL = 0.9;
+// the airfield lights (ق164, sim/airfield_lights.js) as drawn. UI: each light colour as seen (sRGB, the shader writes it as
+// it is); the dot's size (px at a viewport 800 px high: smallest, largest, never under LAMP_MIN_PX on any screen) and the
+// distance (m) under which it is largest; LAMP_FOG = how much of the haze a light keeps (its exponent: lights are seen
+// through more haze than the ground they stand on)
+export const LAMP_RGB = { white: [1.0, 0.93, 0.8], yellow: [1.0, 0.76, 0.16], green: [0.3, 1.0, 0.55], red: [1.0, 0.16, 0.1], blue: [0.32, 0.5, 1.0] };
+export const LAMP_PX = [2.5, 8], LAMP_FULL_M = 120, LAMP_MIN_PX = 2, LAMP_FOG = 0.35;
 
 // ---------------------------------------------------------------------------------------------------- small helpers
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
@@ -540,6 +548,20 @@ export function papiSpread(pts, eye_w, pxPerRad, viewportH) {
 // the fade of the PAPI with distance: 1 within 0.8 × the range, 0 beyond it (papi.range_sm: by day, at night)
 export function papiFade(dist_m, range_m) {
   return 1 - smooth(0.8 * range_m, range_m, dist_m);
+}
+
+// an airfield light's dot (px): LAMP_PX[1] nearer than LAMP_FULL_M, shrinking as 1/distance to LAMP_PX[0], scaled by the
+// viewport's height (never under LAMP_MIN_PX) and by the system's relative brightness (lights.dot_rel, a game value)
+export function lampPx(dist_m, viewportH, rel = 1) {
+  const k = clamp(viewportH / 800, 0.6, 2.5);
+  const base = LAMP_PX[0] + (LAMP_PX[1] - LAMP_PX[0]) * clamp(LAMP_FULL_M / Math.max(1, dist_m), 0, 1);
+  return Math.max(LAMP_MIN_PX, base * k * (0.6 + 0.4 * clamp(rel, 0, 1)));
+}
+// an airfield light's opacity at dist_m in the haze of visibility vis_m: the exp² transmission to the power LAMP_FOG, and
+// gone at the camera's far plane far_m (from 0.85 × far_m)
+export function lampAlpha(dist_m, vis_m, far_m) {
+  const t = Math.exp(-Math.pow(fogDensity(vis_m) * dist_m, 2));
+  return Math.pow(t, LAMP_FOG) * (1 - smooth(0.85 * far_m, far_m, dist_m));
 }
 
 // ---------------------------------------------------------------------------------------------------- fog

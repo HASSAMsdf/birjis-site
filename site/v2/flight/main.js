@@ -92,6 +92,9 @@ const RM = typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motio
 const STARTS = freeStarts(WORLD, P);   // the seven starts of the home airport (freeflight.js)
 const FLY_HITS_MS = 100;    // UI: in flight the hit buttons follow the moving yoke at most this often (ms; ق144)
 const FLY_HEAD_UP_DEG = 8;  // UI: in flight the eye starts with the head raised this much from the PFD, to see out (ق142)
+// UI: the cockpit's two lights (cockpit3d.js) at each time of day, a share of their day intensity (ق164): dim enough at night
+// that the airfield lights and the displays stand out, light enough that the controls stay readable
+const COCKPIT_LIGHT = { day: 1, dusk: 0.6, night: 0.3 };
 const FDM_KEEP = 512;       // the flight model's events kept for window.__sim.events() in flight (as sim/loop.js MAX_EVENTS)
 const COARSE = typeof matchMedia === "function" ? matchMedia("(pointer: coarse)") : null;   // a touch screen: quality "auto" = low
 // a phone held upright: free flight is landscape only (ق149), the cockpit screen keeps working upright
@@ -324,7 +327,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
 
   const S = { app, stage, renderer, scene, camera, cockpit, displays, rig, loop, raf: 0, last: 0, t: 0, frames: 0, dirty: true, relayout: true,
     yokeSig: "", inerted, selected: null, hover: null, longT: 0, holding: null, swallow: null, drag: null, knobAcc: new Map(), sheetSel: false, memStart, mem, off: [],
-    fly: FLY, hash: FLY ? hashOf(FLY.id) : "#cockpit", fdm, settings: store2, quality, fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
+    fly: FLY, hash: FLY ? hashOf(FLY.id) : "#cockpit", fdm, settings: store2, quality, time: FLY ? store2.get().time : "day", fdmBuf: [], hitsAt: 0, chip: "", ctlSet: false, draw: null };
   C = S;
   Object.defineProperty(S, "sys", { get: () => sys });
   // window.__sim on this loop; an air start or an air teleport makes new systems ("air" start) that the screen takes over here
@@ -627,7 +630,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     if (b.getAttribute("aria-pressed") !== String(m)) { b.setAttribute("aria-pressed", String(m)); b.innerHTML = m ? ICON.mute : ICON.snd; }
   }
   // the settings sheet (ق146), docked over the mode panel like the cards: settings.js's form (hand, overlay, gamepad, auto-rudder,
-  // the yoke's sensitivity, invert, volume, mute, quality) and the panel's version (the cockpit's own key, not a flight setting)
+  // the yoke's sensitivity, invert, volume, mute, time of day, quality) and the panel's version (the cockpit's own key, not a flight setting)
   function openSettings() {
     if (S.setForm || !S.fly) return;
     S.ui.closeSheet(); S.ctl.closeSheet();
@@ -656,8 +659,17 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     renderer.setSize(w, h, false);
     if (S.ext) { S.world.scene.remove(S.ext.group); S.ext.dispose(); S.ext = null; }
     S.world.dispose();
-    S.world = createWorld({ P, world: WORLD, ground: GROUND, quality: q, renderer });
+    S.world = createWorld({ P, world: WORLD, ground: GROUND, quality: q, renderer, time: S.time });
     flyView(0);   // the new world's first update (its whole base cover) here, not in a frame (world.js: one chunk a frame after it)
+    S.dirty = true;
+  }
+  // the time of day (ق164, the settings' time): the world's sky, sun, haze and airfield lights, and the cockpit's own two lights
+  // dimmed with it (UI factors: this cockpit has no panel or flood lighting of its own yet, TODO-VERIFY)
+  const ckLights = ["cockpit-ambient", "cockpit-sun"].map((n) => scene.getObjectByName(n)).filter(Boolean).map((l) => ({ l, base: l.intensity }));
+  function setTimeOfDay(t) {
+    S.time = t;
+    S.world.setTime(t);
+    for (const c of ckLights) c.l.intensity = c.base * (COCKPIT_LIGHT[t] ?? 1);
     S.dirty = true;
   }
   // the adaptive pixel ratio (perf.js): quality "high" drops to 1 on frames that stay slow, and comes back
@@ -689,7 +701,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.ui.toast(["الكاميرا: ", CAM_AR[S.extcam.mode]], 1500);
   }
   if (FLY) {
-    S.world = createWorld({ P, world: WORLD, ground: GROUND, quality, renderer });
+    S.world = createWorld({ P, world: WORLD, ground: GROUND, quality, renderer, time: S.time });
+    setTimeOfDay(S.time);
     // the frame budget (W10): the stage clock, the last frames' statistics, the adaptive pixel ratio, the ?perf=1 HUD
     S.clock = createStageClock(() => performance.now());
     S.stats = createFrameStats();
@@ -731,6 +744,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
       if (box && box.checked !== !!st.muted) box.checked = !!st.muted;
       const q = qualityOf(st.quality);
       if (q !== S.quality) setQuality(q);
+      if (st.time !== S.time) setTimeOfDay(st.time);
     }));
     on(app.querySelector("[data-snd]"), "click", () => store2.set({ muted: !store2.get().muted }));
     on(app.querySelector("[data-set]"), "click", () => (S.setForm ? closeSettings() : openSettings()));
@@ -1182,7 +1196,7 @@ window.__flight = {
   state() {
     const S = C;
     if (!S) return { screen: "start", variant, paid: PAID, lastLeave };
-    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, audio: S.audio.state(), settingsOpen: !!S.setForm, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, chip: S.chip.split("|")[0], slow: !!S.slowShown, quiet: !!S.quiet,
+    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, audio: S.audio.state(), settingsOpen: !!S.setForm, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, time: S.time, chip: S.chip.split("|")[0], slow: !!S.slowShown, quiet: !!S.quiet,
       world: (({ drawn, meshes, pending, triangles, rebases, origin }) => ({ drawn, meshes, pending, triangles, rebases, origin }))(S.world.stats()), draw: S.draw } : null;
     return { screen: S.fly ? "flight" : "cockpit", fly: fl, variant, paid: PAID, preset: S.rig.preset, part: S.rig.part, mode: S.modes.state(), memory: S.mem(), memStart: S.memStart,
       calls: S.renderer.info.render.calls, frames: S.frames, card: S.ui.cardId, sheet: S.ui.sheetIds, highlights: S.cockpit.highlights() };

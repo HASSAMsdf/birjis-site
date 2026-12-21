@@ -1,7 +1,8 @@
 // The flight game's settings (docs/flight-design.md «الإعدادات», docs/flight-model-plan.md §4 «Controls», decisions ق12 and ق125):
 // one local key, birjis-flight-settings = { v: 1, hand, overlay, yokeSens, invertPitch, autoRudder, gamepad, pads, volume, muted,
-// quality }. Local only (the server never sees it); no other key is read or written here (the old atlas-, birjis-, bw- keys and
-// the IndexedDB birjis-notes are never touched).
+// quality, time }. Local only (the server never sees it); no other key is read or written here (the old atlas-, birjis-, bw- keys
+// and the IndexedDB birjis-notes are never touched). time (Phase 6, ق164) came after the first v:1 keys were written: a stored
+// v:1 object without it reads the default ("day") and keeps v 1.
 //
 // The rules of the key (ق125):
 // - every read and write in try/catch: no storage (a private window, a blocked origin) = the defaults, nothing thrown;
@@ -26,6 +27,7 @@ export const CHOICES = Object.freeze({
   hand: ["right", "left"],                 // the yoke pad under this thumb; the throttle, trim and flaps under the other
   yokeSens: ["low", "normal", "high"],     // the yoke's sensitivity curve near the centre (input.yoke_expo, by index)
   quality: ["auto", "low", "high"],        // the 3D drawing (W10 reads it: auto = adaptive pixel ratio)
+  time: ["day", "dusk", "night"],          // the time of day of the outside world (ق164: the airfield lights at dusk and night)
 });
 export const VOLUME_DEFAULT = 0.8;         // UI: the master volume a new player starts with (0..1)
 export const PADS_MAX = 8;                 // UI: at most this many gamepads keep a mapping of their own
@@ -44,6 +46,7 @@ export const DEFAULTS = Object.freeze({
   volume: VOLUME_DEFAULT,
   muted: false,
   quality: "auto",
+  time: "day",
 });
 
 const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
@@ -66,6 +69,7 @@ export function sanitize(obj) {
   take("hand", (x) => CHOICES.hand.includes(x));
   take("yokeSens", (x) => CHOICES.yokeSens.includes(x));
   take("quality", (x) => CHOICES.quality.includes(x));
+  take("time", (x) => CHOICES.time.includes(x));
   for (const k of ["overlay", "invertPitch", "autoRudder", "gamepad", "muted"]) take(k, bool);
   take("volume", (x) => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 1);
   if ("pads" in src) {
@@ -161,6 +165,7 @@ const AR = {
   sensLow: "منخفضة (أنعم)", sensNormal: "عادية", sensHigh: "عالية (مباشرة)", invert: "اعكس محور الخشم (للأعلى = سحب المقود)",
   sound: "الصوت", volume: "مستوى الصوت", muted: "اكتم الصوت",
   device: "الجهاز", quality: "جودة الرسم", qAuto: "تلقائية", qLow: "منخفضة (أسرع)", qHigh: "عالية",
+  when: "الوقت", time: "وقت الطيران (أضواء المطار تشتغل بالغسق والليل)", tDay: "نهار", tDusk: "غسق", tNight: "ليل",
   reset: "أعد الإعدادات الأصلية", close: "أغلق",
   unsaved: "تعذّر حفظ الإعدادات في هذا المتصفح: ستبقى لهذه الجلسة فقط.",
   other: "الإعدادات المحفوظة في هذا المتصفح من نسخة أخرى من اللعبة، فلن نكتب فوقها: تغييراتك هنا لهذه الجلسة فقط.",
@@ -193,6 +198,7 @@ export function settingsForm(root, store, { onClose } = {}) {
 <label class="fl-set-row fl-set-col"><span>${AR.sens}</span><select name="yokeSens" dir="auto">${opt("low", AR.sensLow, s.yokeSens)}${opt("normal", AR.sensNormal, s.yokeSens)}${opt("high", AR.sensHigh, s.yokeSens)}</select></label>
 ${ck("invertPitch", AR.invert)}</fieldset>
 <fieldset><legend>${AR.sound}</legend><label class="fl-set-row fl-set-col"><span>${AR.volume} <bdi dir="ltr" data-vol>${Math.round(s.volume * 100)}%</bdi></span><input type="range" name="volume" min="0" max="1" step="0.05" value="${s.volume}" dir="auto"></label>${ck("muted", AR.muted)}</fieldset>
+<fieldset><legend>${AR.when}</legend><label class="fl-set-row fl-set-col"><span>${AR.time}</span><select name="time" dir="auto">${opt("day", AR.tDay, s.time)}${opt("dusk", AR.tDusk, s.time)}${opt("night", AR.tNight, s.time)}</select></label></fieldset>
 <fieldset><legend>${AR.device}</legend><label class="fl-set-row fl-set-col"><span>${AR.quality}</span><select name="quality" dir="auto">${opt("auto", AR.qAuto, s.quality)}${opt("low", AR.qLow, s.quality)}${opt("high", AR.qHigh, s.quality)}</select></label></fieldset>
 <p class="fl-set-note" data-note hidden></p>
 <button type="button" class="btn ghost fl-set-reset" data-reset>${AR.reset}</button>`;

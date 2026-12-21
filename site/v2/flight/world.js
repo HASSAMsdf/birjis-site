@@ -1,6 +1,6 @@
 // The outside world of the flight page in three.js (Phase 5, W3–W5; docs/flight-contract.md «Phase 5, lane 2»; decisions
 // ق128–ق134): terrain chunks around the eye, sky, sun and haze; the airports' pavement, markings and buildings; the PAPI
-// lights. Its own scene and camera with a floating origin, drawn under the cockpit (renderLayered). WebGLRenderer, plain ES
+// lights; the runway, threshold and taxiway lights at dusk and at night (Phase 6, ق164). Its own scene and camera with a floating origin, drawn under the cockpit (renderLayered). WebGLRenderer, plain ES
 // module; the arrays come from world_geom.js (pure, tested in Node).
 //
 //   const world = createWorld({ P, world: WORLD, ground, std?, quality?: "high" | "low", time?: "day" | "dusk" | "night" })
@@ -22,13 +22,17 @@
 //   world.origin                                  the floating origin [x, y, z] (world frame)
 //   world.toScene([x, y, z], v3?)                 a world point in scene coordinates (a THREE.Vector3)
 //   world.place(object3d, [x, y, z]) / unplace(o) an object kept at that world point across rebases (added to world.scene)
-//   world.setTime("day" | "dusk" | "night", { papi })   sky, haze, sun, ambient and the PAPI's intensity step
+//   world.setTime("day" | "dusk" | "night", { papi })   sky, haze, sun, ambient and the PAPI's intensity step; the airfield
+//                                                 lights (sim/airfield_lights.js, one Points object) on at the times of
+//                                                 standards lights.lit_times (dusk, night), hidden and not updated by day
 //   world.setVisibility(km)                       the haze (exp² fog, 2 % contrast at that distance) and how far the
 //                                                 terrain reaches
 //   world.papi()                                  the last PAPI colours: [{ site, id, colour, white, intensity, dark }]
 //   world.papiSpread()                            the screen-only spread of each bar in range: [{ site, k, sepPx, gapPx }]
 //   world.stats()                                 { leaves, drawn, meshes, cached, pending, builds, forced, rebases,
 //                                                   origin, triangles, buildMs, time, papiMode, vis_km, eye, airports,
+//                                                   lamps: { n, on, lit, seen: { colour: count } } (the airfield lights:
+//                                                   how many, on now, drawn in the last update, by the colour each shows),
 //                                                   frameBuilds, maxFrameBuilds, frameMerges, mergeMs, updateMs } (the
 //                                                   last update's builds and merges, the most builds in one update
 //                                                   since the first, the last merge's and the last update's ms)
@@ -40,10 +44,12 @@
 
 import * as THREE from "three";
 import { papiSites } from "../../../sim/papi.js";
+import { airfieldLights, lightColour } from "../../../sim/airfield_lights.js";
 import { FT } from "../../../sim/atmosphere.js";
 import {
   terrainLeaves, coverNodes, chunkArrays, mergeChunks, groundContext, groundBase, rebase, pavementArrays, markingArrays,
   structureArrays, papiHousingArrays, papiLens, papiDots, papiSpread, dotPx, papiFade, fogDensity, fogReach, grainPixels, PAVE_COL,
+  lampPx, lampAlpha, LAMP_RGB,
   DOT_PX, DOT_SEP_FILL, GROUND_COL, FIELD_M, FIELD_DEG, FIELD_OFF, FIELD_FADE_D, hexLinear,
   T_SEGS, T_BASE_M, REBASE_M, REBASE_GRID_M,
 } from "./world_geom.js";
@@ -328,6 +334,48 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     for (const n of ["position", "dotColor", "dotSize", "dotAlpha"]) dotGeo.attributes[n].needsUpdate = true;
   }
 
+  // ---- the airfield lights (ق164): one Points object for every light of every airport, the PAPI's dot shader; on at dusk and
+  // at night only (standards lights.lit_times), each light's colour toward the eye (sim/airfield_lights.js lightColour), its
+  // size by the distance and its system (lights.dot_rel), its opacity by the haze; an airport out of reach draws none
+  const lamps = airfieldLights(W, std);
+  const LS = std.lights || {};
+  const lv = (k, d) => { const e = LS[k]; return e === undefined ? d : e && typeof e === "object" && "v" in e ? e.v : e; };
+  const litTimes = lv("lit_times", ["dusk", "night"]), lampRel = lv("dot_rel", {});
+  const nLamps = lamps.length, lampApt = lamps.map((l) => airports.findIndex((a) => a.ident === l.apt));
+  const lampGeo = G(new THREE.BufferGeometry());
+  const lampPos = new Float32Array(nLamps * 3), lampCol = new Float32Array(nLamps * 3), lampSize = new Float32Array(nLamps), lampA = new Float32Array(nLamps);
+  lampGeo.setAttribute("position", new THREE.BufferAttribute(lampPos, 3));
+  lampGeo.setAttribute("dotColor", new THREE.BufferAttribute(lampCol, 3));
+  lampGeo.setAttribute("dotSize", new THREE.BufferAttribute(lampSize, 1));
+  lampGeo.setAttribute("dotAlpha", new THREE.BufferAttribute(lampA, 1));
+  const lampObj = new THREE.Points(lampGeo, dotMat); lampObj.name = "airfield-lights"; lampObj.frustumCulled = false; lampObj.renderOrder = 5;
+  lampObj.visible = false;
+  scene.add(lampObj);
+  let lampsOn = false, lampOrigin = null, lampLit = 0, lampSeen = {};
+  function airfield(eye, viewportH) {
+    lampObj.visible = lampsOn && nLamps > 0;
+    if (!lampObj.visible) { lampLit = 0; lampSeen = {}; return; }
+    if (!lampOrigin || lampOrigin.some((v, i) => v !== origin[i])) {
+      for (let k = 0; k < nLamps; k++) for (let i = 0; i < 3; i++) lampPos[k * 3 + i] = lamps[k].pos_w[i] - origin[i];
+      lampOrigin = origin.slice();
+      lampGeo.attributes.position.needsUpdate = true;
+    }
+    lampLit = 0; lampSeen = {};
+    for (let k = 0; k < nLamps; k++) {
+      const l = lamps[k], a = airports[lampApt[k]];
+      if (!a || !a.grp.visible) { lampA[k] = 0; continue; }
+      const p = l.pos_w, d = Math.hypot(eye[0] - p[0], eye[1] - p[1], eye[2] - p[2]);
+      const al = lampAlpha(d, vis_m, camera.far);
+      if (!(al > 0.01)) { lampA[k] = 0; continue; }
+      const c = lightColour(l, eye), rgb = LAMP_RGB[c] || LAMP_RGB.white;
+      for (let i = 0; i < 3; i++) lampCol[k * 3 + i] = rgb[i];
+      lampSize[k] = lampPx(d, viewportH, lampRel[l.sys] ?? 1);
+      lampA[k] = al;
+      lampLit++; lampSeen[c] = (lampSeen[c] || 0) + 1;
+    }
+    for (const n of ["dotColor", "dotSize", "dotAlpha"]) lampGeo.attributes[n].needsUpdate = true;
+  }
+
   // ---- time of day and haze
   let timeName = "day";
   function setTime(name, o = {}) {
@@ -351,6 +399,7 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     sun.target.position.set(0, 0, 0);
     hemi.color.set(T.hemi[0]); hemi.groundColor.set(T.hemi[1]); hemi.intensity = T.hemi[2];
     papiMode = o.papi || T.papi;
+    lampsOn = litTimes.includes(name);
   }
   function setVisibility(km) {
     if (!(km > 0)) throw new Error("world: setVisibility(km > 0)");
@@ -383,6 +432,7 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     terrain(eye);
     for (const a of airports) a.grp.visible = Math.hypot(eye[0] - a.x, eye[2] - a.z) < reach + APT_MARGIN_M;
     papi(eye, viewH);
+    airfield(eye, viewH);
     lastEye = eye.slice();
     updateMs = performance.now() - u0;
     return true;
@@ -397,6 +447,7 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     for (const a of airports) if (a.grp.visible) tris += a.tris;
     return { leaves: leaves.length, drawn, meshes: levels.size, cached: cache.size, pending, builds, forced, rebases, origin: origin.slice(), triangles: tris,
       buildMs, time: timeName, papiMode, vis_km: vis_m / 1000, eye: lastEye, airports: airports.map((a) => ({ ident: a.ident, visible: a.grp.visible, rects: a.rects })),
+      lamps: { n: nLamps, on: lampsOn, lit: lampLit, seen: { ...lampSeen } },
       frameBuilds, maxFrameBuilds, frameMerges, mergeMs, updateMs };
   }
   function dispose() {
