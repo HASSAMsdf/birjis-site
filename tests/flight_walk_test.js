@@ -80,6 +80,21 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       ok(COVERS.every((i) => o0.items.includes(i)) && planted.length === 1, `${tag} the free flight's walk: the ${COVERS.length} covers and one defect planted (${planted.join(', ')})`);
       ok(o0.holds.wheels && o0.chocks && o0.pitot === true, `${tag} the covers hold: the wheels (loop chocks ${o0.chocks}) and the pitot blocked (${o0.pitot})`);
       ok(ck >= 1, `${tag} the card words asked of GET /api/cockpit/1 (${ck} requests)`);
+      // ---- closed without acting (review B-3): what the covers hold stays applied, so the close tells what is still on the
+      // aircraft and the walk button keeps the count; then the walk-around opens again for the rest of the test
+      await pressSel('[data-wend]'); await frames(4);
+      const lf = await ev(() => { const t = document.querySelector('.fl-toast'), b = document.querySelector('[data-walk]');
+        return { open: window.__flight.walk.isOpen, toast: t && 'on' in t.dataset ? t.textContent : '', left: b.dataset.left || '', label: b.getAttribute('aria-label'), hidden: b.hidden, chocks: window.__sim.state().chocks,
+          badge: getComputedStyle(b, '::after').content }; });
+      const LEFT_NAMES = ['غطاء أنبوب البيتوت', 'حواجز العجلة', ...POINTS.filter((p) => /tiedown/.test(p.id)).map((p) => p.name_ar)];
+      ok(!lf.open && lf.chocks && /ما زال على الطائرة/.test(lf.toast) && LEFT_NAMES.every((n) => lf.toast.includes(n)),
+        `${tag} the walk closed with the covers on (the wheels held ${lf.chocks}): the toast «${lf.toast}»`);
+      ok(!lf.hidden && lf.left === String(COVERS.length) && lf.label.includes(String(COVERS.length)) && lf.badge.includes(String(COVERS.length)),
+        `${tag} the walk button keeps the count: data-left ${lf.left}, badge ${lf.badge}, «${lf.label}»`);
+      if (!sz.touch) await pg.screenshot({ path: path.join(SHOTS, `walk-${tag}-0-left.png`) });
+      await pressSel('[data-walk]');
+      await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 10000 }).catch(() => {});
+      await frames(4);
       // the area arrows point the RTL way: «السابقة» at the inline start (right) points right, «التالية» at the end points left
       // (the arrow is written as in English and base.css's .dir-icon mirrors it in RTL)
       const arw = await ev(() => { const look = (sel) => { const b = document.querySelector(sel), i = b.querySelector('.dir-icon'), r = b.getBoundingClientRect();
@@ -171,6 +186,8 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       await pressSel('[data-wend]'); await frames(4);
       const e = await ev(() => { const F = window.__flight, c = document.querySelector('.fl-ctl'); return { open: F.walk.isOpen, cam: F.state().fly.cam, pressed: document.querySelector('[data-walk]').getAttribute('aria-pressed'), shown: [...document.querySelectorAll('.fl-walk-pt')].filter((x) => !x.hidden).length, ctl: !!c && !c.hidden, walkHidden: document.querySelector('.fl-walk').hidden }; });
       ok(!e.open && e.cam === 'cockpit' && e.pressed === 'false' && !e.shown && e.walkHidden && e.ctl, `${tag} «إنهاء الجولة»: closed, camera ${e.cam}, no marker left (${e.shown}), the controls overlay back ${e.ctl}`);
+      const e2 = await ev(() => { const t = document.querySelector('.fl-toast'), b = document.querySelector('[data-walk]'); return { toast: t && 'on' in t.dataset ? t.textContent : '', left: b.dataset.left || '' }; });
+      ok(!/ما زال على الطائرة/.test(e2.toast) && !e2.left, `${tag} everything off: no «still on» toast (${e2.toast || 'none'}), no count on the walk button (${e2.left || 'none'})`);
       await pg.screenshot({ path: path.join(SHOTS, `walk-${tag}-9-seat.png`) });
     } catch (x) { ok(false, `${tag} threw: ${String(x && x.stack || x).slice(0, 400)}`); }
     ok(!errs.length, `${tag}: no console or page error ${errs.slice(0, 3).join(' | ')}`);

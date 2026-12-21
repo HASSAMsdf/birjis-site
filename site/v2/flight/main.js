@@ -53,7 +53,7 @@ import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
 import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
 import { createStageClock, createFrameStats, createDprGovernor, createSlowWatch, hudLines, STAGES, DPR_CAP } from "./perf.js";
-import { createWalkaround, pickItems, ITEMS, ITEM_IDS } from "../../../sim/walkaround.js";
+import { createWalkaround, pickItems, ITEMS, ITEM_IDS, POINTS as WALK_POINTS } from "../../../sim/walkaround.js";
 import { createRng } from "../../../sim/rng.js";
 import { createWalkUI } from "./walkaround.js";
 import { createRadioCalls } from "../../../sim/radio_calls.js";
@@ -264,6 +264,11 @@ const ICON = {
   set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
 const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: "من البرج" };   // the camera button's modes (extcam.js MODES)
+// the walk-around's covers still on after it closes (review B-3): the toast and the walk button's name (the tie-downs keep their
+// point's name, sim/walkaround.js POINTS)
+const WALK_BTN_AR = "جولة الفحص الخارجي", WALK_LEFT_TXT = "ما زال على الطائرة: ";
+const WALK_LEFT_AR = { pitot_cover: "غطاء أنبوب البيتوت", chocks: "حواجز العجلة" };
+const nf = new Intl.NumberFormat("en-US");
 // the «slower than real time» badge of the flight bar (ق161): Arabic on the page; its English twin in title and data-en (the flight
 // page has no English mode yet: this is the line an English page shows)
 const SLOW_TXT = { ar: "الطيران أبطأ من الحقيقي", en: "Flying slower than real time" };
@@ -762,13 +767,19 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     syncWalkBtn();
     return true;
   }
-  function walkClose(toSeat = true) {
+  // the covers still on the aircraft (chocks, tie-downs, the pitot cover): what they hold stays applied after the walk-around
+  // closes, so the player is told (review B-3): a toast on the close, and the walk button keeps their count
+  const walkLeft = () => (S.walk ? S.walk.result().left.filter((i) => ITEMS[i] && ITEMS[i].kind === "cover") : []);
+  const walkLeftName = (i) => WALK_LEFT_AR[i] || ((WALK_POINTS.find((p) => p.id === ITEMS[i].point) || {}).name_ar) || i;
+  function walkClose(toSeat = true, tell = true) {
     if (!S.walkUI || !S.walkUI.isOpen) return false;
     S.walkUI.close();
     if (toSeat) S.extcam.setMode("cockpit");
     S.ctl.enable(!S.rotate && !S.crash);
     camChanged();
     syncWalkBtn();
+    const left = walkLeft();
+    if (tell && left.length && !S.crash && !S.rotate) S.ui.toast([WALK_LEFT_TXT, left.map(walkLeftName).join("، ")], TOAST_MS * 2);
     return true;
   }
   function syncWalkBtn() {
@@ -777,6 +788,11 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     const open = !!(S.walkUI && S.walkUI.isOpen), show = open || walkAllowed();
     if (b.hidden === show) b.hidden = !show;
     if (b.getAttribute("aria-pressed") !== String(open)) b.setAttribute("aria-pressed", String(open));
+    const n = open ? 0 : walkLeft().length, was = b.dataset.left || "";
+    if (was !== (n ? String(n) : "")) {
+      if (n) b.dataset.left = String(n); else delete b.dataset.left;
+      b.setAttribute("aria-label", n ? `${WALK_BTN_AR}: ${WALK_LEFT_TXT}${nf.format(n)}` : WALK_BTN_AR);
+    }
   }
   // ---- the radio calls (Phase 6, M8, ق167–ق168): sim/radio_calls.js judges each call from the real radios' out (the PTT held, what
   // went out on which frequency), the station's answer goes to the radios as a message (heard only on a powered COM tuned to it: the
@@ -941,7 +957,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     syncSound();
     // a start (and «أعد»): fresh systems of that start, the hook's teleport, the chocks out, the parking brake (freeflight.js)
     S.start = () => {
-      if (S.walkUI) { walkClose(); S.walk.clear(); S.walkPlanted = false; S.walkSig = ""; }   // a start (and «أعد»): no walk-around items yet
+      if (S.walkUI) { walkClose(true, false); S.walk.clear(); S.walkPlanted = false; S.walkSig = ""; syncWalkBtn(); }   // a start (and «أعد»): no walk-around items yet
       if (S.radio) {   // and no call made, no answer on its way
         radioRelease(); S.radio.restore({ v: 1, sel: null, due: [], n: 0, log: [], last: null }); S.radioResult = null; S.radioSig = ""; S.radioLogSig = ""; S.radioCtxAt = -1;
         S.radioMsgSig = ""; ARR.radioMessages = []; loop.setArrays(ARR);
