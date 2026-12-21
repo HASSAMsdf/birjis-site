@@ -513,6 +513,12 @@ test("tiles (decision ق53): the keys and the two-way switches without a spring 
   const sk = tileLegend(C.softkey_11, s);
   assert.equal(sk, softkeyLabel(11, s, "pfd"), "a softkey: its live label");
   assert.ok(/^[\x20-\x7E⇄]+$/.test(tileLegend(C.afcs_ap, s)), `an AFCS key: a Latin legend (${tileLegend(C.afcs_ap, s)})`);
+  // never the English name as a legend (step L1c: «Cabin power outlet», «Auxiliary audio jack» stood there in bold): the key's
+  // printed legend, its twin's on the other bezel, or nothing (the tile then leads with the Arabic name)
+  for (const id of T) assert.notEqual(tileLegend(C[id], s), C[id].name_en, `${id}: the English name as a legend`);
+  assert.equal(tileLegend(C.mfd_menu, s), tileLegend(C.menu, s), "an MFD key: its PFD twin's legend");
+  assert.equal(tileLegend(C.mfd_menu, s), "MENU");
+  assert.equal(tileLegend(C.outlet_12v, s), "", "no legend on the real outlet");
 });
 
 test("a sheet's zoom buttons (decision ق56): one function, or one button per frame with the ids it shows", () => {

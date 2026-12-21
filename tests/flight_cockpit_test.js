@@ -1524,6 +1524,27 @@ async function mfdChk(pg) {
         `${tag}: the quiz question keeps «(A/P TRIM DISC)» whole on one line, in order, «؟» on its left ${JSON.stringify(q)}`);
       await pu.evaluate(() => window.__flight.mode('explore'));
     }
+    // the near sheet with the audio jack and the cabin outlet (the eye view): no tile shows an English name as its legend, and
+    // no tile name is cut (a two-line clamp cut «مضخة الوقود…», «صمام مصدر الضغط…»)
+    {
+      let h = null;
+      for (const v of await pu.evaluate(() => window.__flight.views().map((x) => x.name || x))) {
+        await pu.evaluate((v) => window.__flight.camera(v), v); await pu.waitForTimeout(120);
+        h = (await pu.evaluate(() => window.__flight.hits())).filter((x) => x.ids.includes('aux_jack') && x.ids.length > 1).sort((a, b) => b.ids.length - a.ids.length)[0];
+        if (h) break;
+      }
+      if (h) { const x = h.left + h.width / 2, y = h.top + h.height / 2; if (o.touch) await pu.touchscreen.tap(x, y); else await pu.mouse.click(x, y); await pu.waitForTimeout(300); }
+      const t = await pu.evaluate(() => {
+        const en = new Set(window.__flight.controls.controls.map((c) => c.name_en));
+        return [...document.querySelectorAll('.fl-sheet .fl-tile')].map((e) => { const l = e.querySelector('.fl-tile-l'), n = e.querySelector('.fl-tile-n');
+          return { id: e.dataset.id, l: getComputedStyle(l).display === 'none' ? '' : l.textContent, n: n.textContent, cut: n.scrollHeight > n.clientHeight + 1 }; })
+          .map((x) => ({ ...x, en: en.has(x.l) }));
+      });
+      const bad = t.filter((x) => x.en || x.cut || !(x.l || x.n));
+      ok(h && t.some((x) => x.id === 'aux_jack') && t.some((x) => x.id === 'outlet_12v') && !bad.length,
+        `${tag}: the near sheet's tiles: no English name as a legend, no name cut (${t.length} tiles) ${JSON.stringify(bad.slice(0, 4))}`);
+      await closeAll(pu); await pu.evaluate(() => window.__flight.camera('eye'));
+    }
     // no text node of any card or sheet mixes Arabic and Latin letters outside an isolate (once, at the desk size)
     if (!o.touch) {
       const mixed = await pu.evaluate(() => {

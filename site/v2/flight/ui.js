@@ -165,7 +165,10 @@ export function tileLegend(c, sys) {
   const n = softkeyNumber(c);
   if (n) { const scr = softkeyScreen(c); return softkeyLabel(n, sys, scr) || (scr === "mfd" ? `MFD ${n}` : String(n)); }
   if (c.value !== undefined) return String(c.value);
-  return c.label || (LABELS[c.id] && LABELS[c.id][0]) || c.name_en || "";
+  // the legend printed on the key (its own, or its twin's on the other bezel); none: "" and the tile leads with the Arabic
+  // name (step L1c: the English name stood there in bold, «Cabin power outlet», «Auxiliary audio jack»)
+  const L = LABELS[c.id] || (c.twin && LABELS[c.twin]);
+  return c.label || (L && L[0]) || "";
 }
 export const pushOf = (c) => (c && c.positions && !Array.isArray(c.positions) && c.positions.push) || null;
 // a map joystick (RANGE knob of either bezel): an encoder (turn = map range) with a push (PAN on/off) and a pan move (sys.move)
@@ -512,7 +515,9 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-tiles-t){font-size:15px;margin-block:10px 6px}
 :where(.fl-tile){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-block-size:64px;padding:8px 6px;border-radius:12px;border:1px solid var(--line,#27272A);background:var(--bg2,#0E0E11);color:var(--ink,#FAFAFA);font:inherit;text-align:center;cursor:pointer;touch-action:manipulation}
 :where(.fl-tile-l){font-weight:600;font-size:15px;line-height:1.2}
-:where(.fl-tile-n){font-size:12px;line-height:1.3;color:var(--muted,#A1A1AA);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:where(.fl-tile-n){font-size:12px;line-height:1.3;color:var(--muted,#A1A1AA);text-align:center}   /* whole: no line clamp (it cut names) */
+:where(.fl-tile[data-nolabel]) .fl-tile-l{display:none}
+:where(.fl-tile[data-nolabel]) .fl-tile-n{font-size:14px;font-weight:600;color:var(--ink,#FAFAFA)}
 :where(.fl-tile-s){font-size:12px;color:var(--muted,#A1A1AA)}
 :where(.fl-tile[aria-pressed="true"]){border-color:var(--accent,#FFB23E);box-shadow:inset 0 0 0 1px var(--accent,#FFB23E)}
 :where(.fl-tile[data-lit]) .fl-tile-l{color:var(--accent,#FFB23E)}
@@ -730,7 +735,8 @@ export function createUI(opts = {}) {
         b.dataset.id = id;
         b.innerHTML = `<bdi dir="ltr" class="fl-tile-l"></bdi><span class="fl-tile-n"></span><small class="fl-tile-s"></small>`;
         const lEl = b.querySelector(".fl-tile-l"), nEl = b.querySelector(".fl-tile-n"), sEl = b.querySelector(".fl-tile-s");
-        nEl.innerHTML = bidi(bus ? String(c.name_ar || "").replace(/\s*\([^)]*\)\s*$/, "") : c.name_ar);   // the bus is in the heading
+        // the bus is in the heading, and a Latin name in brackets is the legend above it (step L1c: shorter names, never cut)
+        nEl.innerHTML = bidi(String(c.name_ar || "").replace(bus ? /\s*\([^)]*\)\s*$/ : /\s*\([^)\u0600-\u06FF]*\)\s*$/, ""));
         const cur = () => { const s = sysOf(); return s && s.sw && c.state_key ? s.sw[c.state_key] : c.default; };
         if (kind === "press") ends.push(holdButton(b, () => act.press(id), () => act.release(id)));
         else b.addEventListener("click", () => { const v = cur(), next = c.positions.find((p) => p !== v) ?? c.positions[0]; act.set(id, next, true); });
@@ -747,6 +753,7 @@ export function createUI(opts = {}) {
           if (k === sig) return;
           sig = k;
           lEl.textContent = legend || "";
+          if (legend) delete b.dataset.nolabel; else b.dataset.nolabel = "";
           sEl.innerHTML = bidi(st);
           if (on === null) b.removeAttribute("aria-pressed"); else b.setAttribute("aria-pressed", String(on));
           if (lit) b.dataset.lit = ""; else delete b.dataset.lit;
