@@ -1929,3 +1929,24 @@ Where this differs from the F10 and test-pilot sections above, this wins.
   strike 8.5–10°, under `limit.sink_fps`, no crash; held with flaps 30 and no brakes: wingtip crashes at AFT 20 and
   AFT 40 °C exactly), the 15-ft flare at AFT 20 °C with the short-field roll (a scrape > 1.5 s after the touchdown,
   8.5–9.2°), and a nose-first 14 ft/s drop (`hard_landing`, no crash).
+
+### Flight settings (L1b, ق125)
+A new module for the flight screen, NOT wired into `main.js` yet (the core step does it after the merge); a plain ES module
+with no import of its own.
+
+**`site/v2/flight/settings.js`** (ق125). Key `SETTINGS_KEY = "birjis-flight-settings"`, `SETTINGS_V = 1`.
+- `DEFAULTS = { v: 1, hand: "right", overlay: true, yokeSens: "normal", invertPitch: false, autoRudder: true, gamepad: true,
+  pads: {}, volume: 0.8, muted: false, quality: "auto" }`; `CHOICES = { hand: ["right","left"], yokeSens: ["low","normal","high"],
+  quality: ["auto","low","high"] }`; `pads` = `{ [gamepad id ≤ 120 chars]: { pitch, roll, rudder, throttle: axis 0..15 or −1 } }`,
+  at most `PADS_MAX` = 8 devices.
+- Pure: `sanitize(obj) → { settings, bad }`, `parseSettings(text) → { settings, state: "absent"|"ok"|"fixed"|"corrupt"|"other",
+  extra, bad }` ("other" = a `v` that is not 1), `mergeSettings(cur, patch)` (a bad field of the patch keeps the current value),
+  `serialize(settings, extra)`.
+- `createSettings({ storage, key }) → { state, bad, saved, get(), set(patch), reset(), onChange(fn) → unsubscribe }`; `storage` =
+  `{ get(key) → string|null, set(key, text) → bool }`, by default localStorage behind try/catch. It never writes on load;
+  `set`/`reset` write the whole object (plus the stored v:1 object's unknown fields) and call the `onChange` listeners. A corrupt
+  or other-version value is ignored and stays untouched until the user changes a setting. `saved` = whether the last write
+  reached the storage (false after a failed write: the settings live for this session only). No other key is read or written.
+- `settingsForm(root, store, { onClose }) → { el, destroy() }`: `<form class="fl-set fl-ui" dir="rtl">`, every change is
+  `store.set`. Inside a card it flows; as a direct child of `.fl-dock` it fills the dock and scrolls (flight.css).
+- Not consumed yet: `volume`, `muted` (for `audio.js`) and `quality` (for the renderer).

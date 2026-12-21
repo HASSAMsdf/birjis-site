@@ -55,3 +55,18 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
   .fl-title{display:none}
   .fl-pre{font-size:14px;padding-inline:10px}
 }
+/* the flight settings form (site/v2/flight/settings.js, decision ق125) */
+.fl-set{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;letter-spacing:0}
+.fl-set.fl-ui{position:static}   /* inside a card or a sheet: in its flow (the dock's .fl-ui rule is for its own panels) */
+.fl-dock > .fl-set.fl-ui{position:absolute;inset:0;align-content:start;overflow:auto;overscroll-behavior:contain;padding-block:12px;padding-inline:16px;background:var(--panel);pointer-events:auto}
+.fl-set-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fl-set-t{margin:0;font-size:16px}
+.fl-set fieldset{min-inline-size:0;margin:0;padding-block:6px 8px;padding-inline:10px;border:1px solid var(--line);border-radius:12px}
+.fl-set legend{padding-inline:4px;color:var(--muted);font-size:13px}
+.fl-set-row{display:flex;align-items:center;gap:8px;min-block-size:44px}
+.fl-set-col{flex-direction:column;align-items:stretch;gap:4px}
+.fl-set input[type="checkbox"],.fl-set input[type="radio"]{inline-size:22px;block-size:22px;accent-color:var(--accent)}
+.fl-set input[type="range"]{min-block-size:44px;accent-color:var(--accent)}
+.fl-set select{min-block-size:44px;padding-inline:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit}
+.fl-set-note{margin:0;color:var(--warn);font-size:13px}
+@media (prefers-reduced-motion:reduce){.fl-set *{transition:none!important;animation:none!important}}

@@ -1,0 +1,221 @@
+// The flight game's settings (docs/flight-design.md «الإعدادات», docs/flight-model-plan.md §4 «Controls», decisions ق12 and ق125):
+// one local key, birjis-flight-settings = { v: 1, hand, overlay, yokeSens, invertPitch, autoRudder, gamepad, pads, volume, muted,
+// quality }. Local only (the server never sees it); no other key is read or written here (the old atlas-, birjis-, bw- keys and
+// the IndexedDB birjis-notes are never touched).
+//
+// The rules of the key (ق125):
+// - every read and write in try/catch: no storage (a private window, a blocked origin) = the defaults, nothing thrown;
+// - a value that does not parse, is not an object, or has another `v` is IGNORED (the defaults are used) and NEVER overwritten
+//   while the page only reads it; a v:1 object with a bad field uses that field's default and keeps the rest; the key is written
+//   only when the user changes a setting (set / reset), and then whole: the sanitized settings plus any unknown field of the stored
+//   v:1 object (a later step may add fields);
+// - nothing is written on load, on a read, or when the defaults are used.
+//
+// Pure part (Node tests import it): DEFAULTS, CHOICES, sanitize, parseSettings, serialize, mergeSettings.
+// Browser part: createSettings({ storage }) (localStorage by default) and settingsForm(root, store) (the Arabic form; the page
+// decides where it opens).
+
+export const SETTINGS_KEY = "birjis-flight-settings";
+export const SETTINGS_V = 1;
+// The choices of each setting. UI preferences, not aircraft numbers: the defaults are named here (the game's input rates and
+// curves are rows input.* of data/c172s-training-values.json).
+export const CHOICES = Object.freeze({
+  hand: ["right", "left"],                 // the yoke pad under this thumb; the throttle, trim and flaps under the other
+  yokeSens: ["low", "normal", "high"],     // the yoke's sensitivity curve near the centre (input.yoke_expo, by index)
+  quality: ["auto", "low", "high"],        // the 3D drawing (W10 reads it: auto = adaptive pixel ratio)
+});
+export const VOLUME_DEFAULT = 0.8;         // UI: the master volume a new player starts with (0..1)
+export const PADS_MAX = 8;                 // UI: at most this many gamepads keep a mapping of their own
+export const PAD_ID_MAX = 120;             // UI: a gamepad id is cut to this many characters
+export const PAD_AXES = ["pitch", "roll", "rudder", "throttle"];   // the axes a gamepad mapping may move
+export const PAD_AXIS_MAX = 15;            // UI: axis indexes 0..15 (the standard mapping has 4), −1 = not used
+export const DEFAULTS = Object.freeze({
+  v: SETTINGS_V,
+  hand: "right",
+  overlay: true,          // the touch controls over the cockpit in flight
+  yokeSens: "normal",
+  invertPitch: false,     // the pitch axis turned over (up = pull) for every source
+  autoRudder: true,       // the rudder centres the ball in the air (an assist; off on the ground)
+  gamepad: true,          // a connected gamepad flies the aircraft too
+  pads: Object.freeze({}),   // { [gamepad id]: { pitch, roll, rudder, throttle } } axis indexes per device (ق12: «تعيين الذراع لكل جهاز»)
+  volume: VOLUME_DEFAULT,
+  muted: false,
+  quality: "auto",
+});
+
+const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
+const bool = (x) => typeof x === "boolean";
+
+// one gamepad's mapping: the known axes as integers in −1..PAD_AXIS_MAX; anything else dropped (null when nothing is left)
+function padMap(m) {
+  if (!isObj(m)) return null;
+  const o = {};
+  for (const a of PAD_AXES) if (Number.isInteger(m[a]) && m[a] >= -1 && m[a] <= PAD_AXIS_MAX) o[a] = m[a];
+  return Object.keys(o).length ? o : null;
+}
+
+/** sanitize(obj) → { settings, bad }: every known field checked against its type and choices; a bad or missing field takes its
+ *  default (named in `bad` when it was present but wrong). Unknown fields are not in `settings` (see mergeSettings). */
+export function sanitize(obj) {
+  const src = isObj(obj) ? obj : {};
+  const s = { ...DEFAULTS, pads: {} }, bad = [];
+  const take = (k, ok) => { if (!(k in src)) return; if (ok(src[k])) s[k] = src[k]; else bad.push(k); };
+  take("hand", (x) => CHOICES.hand.includes(x));
+  take("yokeSens", (x) => CHOICES.yokeSens.includes(x));
+  take("quality", (x) => CHOICES.quality.includes(x));
+  for (const k of ["overlay", "invertPitch", "autoRudder", "gamepad", "muted"]) take(k, bool);
+  take("volume", (x) => typeof x === "number" && Number.isFinite(x) && x >= 0 && x <= 1);
+  if ("pads" in src) {
+    if (!isObj(src.pads)) bad.push("pads");
+    else {
+      let n = 0;
+      for (const [id, m] of Object.entries(src.pads)) {
+        const pm = padMap(m);
+        if (!pm || typeof id !== "string" || !id || id.length > PAD_ID_MAX || n >= PADS_MAX) { if (!bad.includes("pads")) bad.push("pads"); continue; }
+        s.pads[id] = pm; n++;
+      }
+    }
+  }
+  s.v = SETTINGS_V;
+  return { settings: s, bad };
+}
+
+/** parseSettings(text) → { settings, state, extra }: what a stored value means. state: "absent" (null / ""), "ok", "fixed" (a v:1
+ *  object with a bad field: that field's default), "corrupt" (not JSON, not an object), "other" (another `v`). `extra` = the
+ *  unknown fields of a v:1 object (kept when the user saves). Never throws. */
+export function parseSettings(text) {
+  if (text == null || text === "") return { settings: sanitize({}).settings, state: "absent", extra: {} };
+  let o;
+  try { o = JSON.parse(String(text)); } catch { return { settings: sanitize({}).settings, state: "corrupt", extra: {} }; }
+  if (!isObj(o)) return { settings: sanitize({}).settings, state: "corrupt", extra: {} };
+  if (o.v !== SETTINGS_V) return { settings: sanitize({}).settings, state: "other", extra: {} };
+  const { settings, bad } = sanitize(o);
+  const extra = {};
+  for (const [k, x] of Object.entries(o)) if (!(k in DEFAULTS)) extra[k] = x;
+  return { settings, state: bad.length ? "fixed" : "ok", extra, bad };
+}
+
+/** mergeSettings(cur, patch) → the settings after a user change: the patch's known fields sanitized over cur (a bad value in the
+ *  patch is ignored: the field keeps cur's value). */
+export function mergeSettings(cur, patch) {
+  const base = sanitize(cur).settings;
+  if (!isObj(patch)) return base;
+  const tried = sanitize({ ...base, ...patch });
+  const out = { ...tried.settings };
+  for (const k of tried.bad) out[k] = base[k];   // the patch's bad field: unchanged
+  return out;
+}
+
+/** serialize(settings, extra) → the JSON text written to the key: the unknown fields first, the known ones over them. */
+export const serialize = (settings, extra = {}) => JSON.stringify({ ...(isObj(extra) ? extra : {}), ...sanitize(settings).settings });
+
+// ---------------------------------------------------------------- browser part
+const localStore = () => ({
+  get(k) { try { return globalThis.localStorage ? globalThis.localStorage.getItem(k) : null; } catch { return null; } },
+  set(k, v) { try { if (!globalThis.localStorage) return false; globalThis.localStorage.setItem(k, v); return true; } catch { return false; } },
+});
+
+/** createSettings({ storage, key }) → store. storage = { get(key) → string|null, set(key, text) → bool } (localStorage behind
+ *  try/catch by default). store.get() → a copy of the settings; store.state → how the stored value read (parseSettings);
+ *  store.set(patch) → the new settings, written whole (the user's change); store.reset() → the defaults, written;
+ *  store.onChange(fn) → off(); store.saved → whether the last write reached the storage. */
+export function createSettings({ storage = localStore(), key = SETTINGS_KEY } = {}) {
+  let raw = null;
+  try { raw = storage.get(key); } catch { raw = null; }
+  const first = parseSettings(raw);
+  let cur = first.settings, extra = first.extra;
+  const subs = new Set();
+  const store = {
+    state: first.state,
+    bad: first.bad || [],
+    saved: false,
+    get: () => ({ ...cur, pads: { ...cur.pads } }),
+    set(patch) {
+      const next = mergeSettings(cur, patch);
+      cur = next;
+      let ok = false;
+      try { ok = storage.set(key, serialize(cur, extra)) !== false; } catch { ok = false; }
+      store.saved = ok;
+      for (const f of subs) try { f(store.get()); } catch {}
+      return store.get();
+    },
+    reset() { extra = {}; cur = sanitize({}).settings; return store.set({}); },
+    onChange(fn) { subs.add(fn); return () => subs.delete(fn); },
+  };
+  return store;
+}
+
+// the Arabic words of the form (HTML over the scene, never in it)
+const AR = {
+  title: "الإعدادات",
+  hand: "اليد", handRight: "اليمنى: المقود تحت إبهامك الأيمن", handLeft: "اليسرى: المقود تحت إبهامك الأيسر",
+  ctl: "التحكم", overlay: "أظهر أدوات اللمس فوق القمرة أثناء الطيران", gamepad: "استعمل ذراع ألعاب (Gamepad) إذا كان موصولاً",
+  help: "المساعدة", autoRudder: "الدفة التلقائية: تبقي كرة الانزلاق في الوسط بالجو", sens: "حساسية المقود قرب الوسط",
+  sensLow: "منخفضة (أنعم)", sensNormal: "عادية", sensHigh: "عالية (مباشرة)", invert: "اعكس محور الخشم (للأعلى = سحب المقود)",
+  sound: "الصوت", volume: "مستوى الصوت", muted: "اكتم الصوت",
+  device: "الجهاز", quality: "جودة الرسم", qAuto: "تلقائية", qLow: "منخفضة (أسرع)", qHigh: "عالية",
+  reset: "أعد الإعدادات الأصلية", close: "أغلق",
+  unsaved: "تعذّر حفظ الإعدادات في هذا المتصفح: ستبقى لهذه الجلسة فقط.",
+};
+
+let formN = 0;   // UI: the ids of the forms on this page
+/** settingsForm(root, store, { onClose }) → { el, destroy() }: the settings as a form (radio groups, check boxes, a select, the
+ *  volume); every change is a user change (store.set, written at once). Pure DOM, no styles of its own beyond flight.css. */
+export function settingsForm(root, store, { onClose } = {}) {
+  const s = store.get();
+  const id = "flset" + ++formN;
+  const ck = (k, label) => `<label class="fl-set-row"><input type="checkbox" name="${k}"${s[k] ? " checked" : ""}> <span>${label}</span></label>`;
+  const radio = (k, v, label) => `<label class="fl-set-row"><input type="radio" name="${k}" value="${v}"${s[k] === v ? " checked" : ""}> <span>${label}</span></label>`;
+  const opt = (v, label, cur) => `<option value="${v}"${cur === v ? " selected" : ""}>${label}</option>`;
+  const el = document.createElement("form");
+  el.className = "fl-set fl-ui";
+  el.setAttribute("dir", "rtl"); el.setAttribute("lang", "ar");
+  el.setAttribute("aria-labelledby", id + "-t");
+  el.innerHTML = `<div class="fl-set-head"><h3 class="fl-set-t" id="${id}-t">${AR.title}</h3>${onClose ? `<button type="button" class="fl-x" data-close aria-label="${AR.close}">×</button>` : ""}</div>
+<fieldset><legend>${AR.hand}</legend>${radio("hand", "right", AR.handRight)}${radio("hand", "left", AR.handLeft)}</fieldset>
+<fieldset><legend>${AR.ctl}</legend>${ck("overlay", AR.overlay)}${ck("gamepad", AR.gamepad.replace("Gamepad", '<bdi dir="ltr">Gamepad</bdi>'))}</fieldset>
+<fieldset><legend>${AR.help}</legend>${ck("autoRudder", AR.autoRudder)}
+<label class="fl-set-row fl-set-col"><span>${AR.sens}</span><select name="yokeSens" dir="auto">${opt("low", AR.sensLow, s.yokeSens)}${opt("normal", AR.sensNormal, s.yokeSens)}${opt("high", AR.sensHigh, s.yokeSens)}</select></label>
+${ck("invertPitch", AR.invert)}</fieldset>
+<fieldset><legend>${AR.sound}</legend><label class="fl-set-row fl-set-col"><span>${AR.volume} <bdi dir="ltr" data-vol>${Math.round(s.volume * 100)}%</bdi></span><input type="range" name="volume" min="0" max="1" step="0.05" value="${s.volume}" dir="auto"></label>${ck("muted", AR.muted)}</fieldset>
+<fieldset><legend>${AR.device}</legend><label class="fl-set-row fl-set-col"><span>${AR.quality}</span><select name="quality" dir="auto">${opt("auto", AR.qAuto, s.quality)}${opt("low", AR.qLow, s.quality)}${opt("high", AR.qHigh, s.quality)}</select></label></fieldset>
+<p class="fl-set-note" data-note hidden>${AR.unsaved}</p>
+<button type="button" class="btn ghost fl-set-reset" data-reset>${AR.reset}</button>`;
+  const note = el.querySelector("[data-note]");
+  const after = () => { note.hidden = store.saved; };
+  const read = (f) => {
+    const n = f.name;
+    if (f.type === "checkbox") return { [n]: f.checked };
+    if (f.type === "radio") return f.checked ? { [n]: f.value } : null;
+    if (f.type === "range") return { [n]: Number(f.value) };
+    return { [n]: f.value };
+  };
+  const onInput = (e) => {
+    const f = e.target;
+    if (!f || !f.name) return;
+    const p = read(f);
+    if (!p) return;
+    store.set(p);
+    if (f.name === "volume") el.querySelector("[data-vol]").textContent = `${Math.round(Number(f.value) * 100)}%`;
+    after();
+  };
+  el.addEventListener("change", onInput);
+  el.addEventListener("input", (e) => { if (e.target && e.target.type === "range") onInput(e); });
+  el.addEventListener("submit", (e) => e.preventDefault());
+  el.addEventListener("click", (e) => {
+    if (e.target.closest("[data-close]")) { onClose && onClose(); return; }
+    if (e.target.closest("[data-reset]")) {
+      const d = store.reset();
+      for (const f of el.elements) {
+        if (!f.name) continue;
+        if (f.type === "checkbox") f.checked = !!d[f.name];
+        else if (f.type === "radio") f.checked = d[f.name] === f.value;
+        else f.value = String(d[f.name]);
+      }
+      el.querySelector("[data-vol]").textContent = `${Math.round(d.volume * 100)}%`;
+      after();
+    }
+  });
+  root.append(el);
+  return { el, destroy() { el.remove(); } };
+}
