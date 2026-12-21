@@ -1498,6 +1498,25 @@ async function mfdChk(pg) {
         `${tag}: «(AVN BUS 2)» reads in order on the breaker card, brackets around it ${JSON.stringify(q)}`);
       await closeAll(pu);
     }
+    // the quiz question «أين: زر فصل الطيار الآلي والتريم (A/P TRIM DISC)؟»: the bracketed Latin name was split over two lines on
+    // a phone, each line ordered alone («(A/P TRIM» / «؟(DISC»); isolated and kept on one line now, in order, «؟» on its left.
+    // The shuffle is driven (Math.random) so that the first question is that one: every step keeps its element but one, which
+    // swaps the element it reaches with the first
+    {
+      const q = await pu.evaluate(() => {
+        const R = Math.random, ask = (k) => { let n = 0; Math.random = () => (n++ === k ? 0 : 0.999999); window.__flight.mode('explore'); window.__flight.mode('quiz'); Math.random = R; return document.querySelector('.fl-modes h3'); };
+        let h = null;
+        for (let k = 0; k < 400 && !(h && h.textContent.includes('A/P TRIM DISC')); k++) h = ask(k);
+        if (!h || !h.textContent.includes('A/P TRIM DISC')) return { text: h && h.textContent };
+        const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), at = {};
+        const r1 = (n, i) => { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1); const b = r.getBoundingClientRect(); return { x: Math.round(b.left), r: Math.round(b.right), y: Math.round(b.top) }; };
+        for (let n; (n = w.nextNode());) { const t = n.nodeValue, i = t.indexOf('(A/P TRIM DISC)'); if (i >= 0) { at.open = r1(n, i); at.a = r1(n, i + 1); at.c = r1(n, i + 13); at.close = r1(n, i + 14); } const k = t.indexOf('؟'); if (k >= 0) at.qm = r1(n, k); }
+        return { text: h.textContent, ...at };
+      });
+      ok(q.open && q.qm && q.open.y === q.close.y && q.a.y === q.c.y && q.open.x < q.a.x && q.close.x > q.c.x && q.qm.y === q.open.y && q.qm.r <= q.open.x + 1,
+        `${tag}: the quiz question keeps «(A/P TRIM DISC)» whole on one line, in order, «؟» on its left ${JSON.stringify(q)}`);
+      await pu.evaluate(() => window.__flight.mode('explore'));
+    }
     // no text node of any card or sheet mixes Arabic and Latin letters outside an isolate (once, at the desk size)
     if (!o.touch) {
       const mixed = await pu.evaluate(() => {

@@ -24,7 +24,7 @@
 //   (paid) the values the displays should show instead of the flight state, while the systems keep running:
 //   { air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps }, sb: { ias_kt, alt_ft,
 //   pitch_deg, roll_deg }, rpm, vs_true_fpm, altStaticApplied, source: "sim"|"fail" }; null otherwise.
-import { esc, factTxt, controlsList, hotspotList } from "./ui.js";
+import { esc, bidi, factHTML, controlsList, hotspotList } from "./ui.js";
 import { isaSigma, G0, KT } from "../../../sim/atmosphere.js";
 import { indicatedAirspeed } from "../../../sim/airdata.js";
 
@@ -251,7 +251,7 @@ export function createModes(o = {}) {
       return;
     }
     const h = HS[QZ.ids[QZ.i]];
-    box.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${esc(h.name_ar)}؟</h3><p class="muted fl-qz-en" dir="ltr" lang="en">${esc(h.name_en)}</p><p data-qz-fb aria-live="assertive"></p>`;
+    box.innerHTML = `<p class="muted">السؤال <bdi>${QZ.i + 1}</bdi> من <bdi>${QZ.ids.length}</bdi> · النقاط <bdi>${QZ.score}</bdi></p><h3>أين: ${bidi(h.name_ar)}؟</h3><p class="muted fl-qz-en" dir="ltr" lang="en">${esc(h.name_en)}</p><p data-qz-fb aria-live="assertive"></p>`;
   }
   // the same badge rule and key as embed.js (birjis-v2-progress, "cockpit_master" at 9 or more)
   function badge() {
@@ -267,7 +267,7 @@ export function createModes(o = {}) {
     light("ok", right);
     if (!ok) { light("no", [id]); if (right[0]) go(right[0]); }   // the right one is lit in green, and brought into view
     if (ok) QZ.score++;
-    if (out) out.textContent = ok ? "صحيح!" : `ليس هذا. المطلوب مضاء بالأخضر: ${HS[need].name_ar}`;
+    if (out) out.innerHTML = ok ? "صحيح!" : `ليس هذا. المطلوب مضاء بالأخضر: ${bidi(HS[need].name_ar)}`;
     QZ.i++;
     QZ.wait = true;
     fb();
@@ -295,8 +295,8 @@ export function createModes(o = {}) {
     light("step", done ? [] : ids);
     if (ids[0]) go(ids[0]);
     box.innerHTML = `<p class="callout warn fl-flush"><strong class="ct">للتعليم فقط</strong>استخدم دائماً قائمة POH الفعلية لطائرتك. هذه الخطوات بكلماتنا لفهم المنطق.</p>
-<p class="muted">${esc(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count>${CK.done.size}</bdi></p>
-<p class="fl-ckstep">${factTxt(s.step, FA)}</p><p class="fl-tick" data-tick>${tickLine(done, ids.length)}</p>
+<p class="muted">${bidi(s.phase)} · الخطوة <bdi>${i + 1}</bdi> من <bdi>${steps.length}</bdi> · أُنجز <bdi data-ck-count>${CK.done.size}</bdi></p>
+<p class="fl-ckstep">${factHTML(s.step, FA)}</p><p class="fl-tick" data-tick>${tickLine(done, ids.length)}</p>
 <div class="toolbar"><button type="button" class="btn ghost" data-ck-prev${i ? "" : " disabled"}>السابق</button>${ids.length ? '<button type="button" class="btn ghost" data-ck-goto>خذني إليه</button>' : ""}<button type="button" class="btn" data-ck-next>${i < steps.length - 1 ? "التالي" : "من البداية"}</button></div>`;
   }
   function tickStep() {
@@ -314,16 +314,16 @@ export function createModes(o = {}) {
   let failLast = "", outAcc = 0, outHtml = "", hintHtml = "";
   const failOn = (f) => failIsOn(sys, f);
   const FAILS = () => failList(variant).map((f) => [f, FAIL_AR[f]]);
-  function effect(f) { const T = texts(), x = T && T.failures ? T.failures[f] : null; return x ? factTxt(x.effect_ar, FA) : ""; }
+  function effect(f) { const T = texts(), x = T && T.failures ? T.failures[f] : null; return x ? factHTML(x.effect_ar, FA) : ""; }
   function simUI(m) {
     const T = texts();
     const sl = (k, label, min, max, step = 1) => `<label class="field">${label} <output data-o="${k}"><bdi dir="ltr">${S[k]}</bdi></output><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}"></label>`;
     if (m === "sim") {
-      box.innerHTML = `${T ? `<p class="muted">${factTxt(T.sim_intro_ar, FA)}</p>` : waitBox()}
+      box.innerHTML = `${T ? `<p class="muted">${factHTML(T.sim_intro_ar, FA)}</p>` : waitBox()}
 <div class="sims">${sl("ias", "السرعة <bdi>IAS (kt)</bdi>", 0, 170)}${sl("alt", "الارتفاع <bdi>(ft)</bdi>", 0, 12000, 50)}${sl("pitch", "الميل الطولي <bdi>°</bdi>", -20, 20)}${sl("roll", "الميلان <bdi>°</bdi>", -45, 45)}${sl("vs", "معدل الصعود <bdi>(ft/min)</bdi>", -1500, 1500, 50)}${sl("rpm", "<bdi>RPM</bdi>", 0, 2800, 10)}</div>
 <p class="muted" data-sim-out></p><p class="muted" data-sim-hint></p>`;
     } else {
-      box.innerHTML = `${T ? `<p class="muted">${factTxt(T.fail_intro_ar, FA)}</p>` : waitBox()}<div class="toolbar">${FAILS().map(([f, label]) => `<button type="button" class="btn ghost" data-f="${f}" aria-pressed="${failOn(f)}">${label}</button>`).join("")}</div><p data-fail-out></p><p class="muted" data-fail-hint></p><p class="muted" data-sim-out></p>`;
+      box.innerHTML = `${T ? `<p class="muted">${factHTML(T.fail_intro_ar, FA)}</p>` : waitBox()}<div class="toolbar">${FAILS().map(([f, label]) => `<button type="button" class="btn ghost" data-f="${f}" aria-pressed="${failOn(f)}">${label}</button>`).join("")}</div><p data-fail-out></p><p class="muted" data-fail-hint></p><p class="muted" data-sim-out></p>`;
       const on = FAILS().map(([f]) => f).filter(failOn), f = on.includes(failLast) ? failLast : on[0], out = box.querySelector("[data-fail-out]");
       if (f && out) out.innerHTML = effect(f);   // drawn again with a failure still on: its explanation is back
     }

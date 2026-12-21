@@ -468,7 +468,7 @@ export function zoomList(handlers = {}) {
 // ---------------------------------------------------------------- DOM part (browser only)
 const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:var(--ink,#FAFAFA);letter-spacing:0;line-height:1.6;font-size:16px}
 :where(.fl-ui) bdi[dir="ltr"]{unicode-bidi:isolate;font-family:var(--mono,ui-monospace,monospace);font-size:.95em}
-:where(.fl-ui) bdi.fl-nw{white-space:nowrap}
+:where(bdi.fl-nw){white-space:nowrap}   /* the cards, sheets and the modes panel (modes.js) alike */
 :where(.fl-ui) :focus-visible{outline:3px solid var(--accent,#FFB23E);outline-offset:2px}
 :where(.fl-card){position:absolute;inset-inline-start:12px;inset-block-end:12px;z-index:20;inline-size:min(380px,calc(100% - 24px));max-block-size:min(60vh,calc(100% - 24px));overflow:auto;background:var(--panel,#111114);border:1px solid var(--line,#27272A);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow,0 10px 30px rgba(0,0,0,.35))}
 :where(.fl-card-head),:where(.fl-sheet-head){display:flex;align-items:center;justify-content:space-between;gap:8px}
