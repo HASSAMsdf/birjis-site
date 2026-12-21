@@ -1,0 +1,315 @@
+// Free flight on /c172/flight/ in Chromium (SwiftShader): the start card, the flight screen (Phase 5, W7; decisions ق138–ق149;
+// docs/flight-contract.md «Phase 5, core (free flight)»). A subscriber (stubbed /api/auth/me) at 1280x800 with the mouse and the
+// keyboard, and on a phone (touch) at 390x844 upright and 844x390 landscape; a visitor at 1280x800:
+//   - the start card «طيران حر»: seven start buttons, 44 px targets, behind the same check as the cockpit's modes (gate(), ق1)
+//   - lined up on 27 (a real click): the world's pixels show through the windshield (the frame with the world against the same
+//     frame with the world's scene hidden), the touch overlay is there, the hit buttons not under it answer a click, and with the
+//     overlay hidden («أدوات») every hit button does; a tap on a cockpit switch in flight changes the systems
+//   - the keyboard throttle (PageUp / PageDown) moves the systems' throttle and the 3D lever
+//   - pause (the button and P): the sim time stops, the sounds are paused, the chip says so; resumed it goes on
+//   - the camera (C and the button): seat → chase → tower → seat; outside the seat the hit buttons are hidden and the outside model
+//     is drawn
+//   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute), the sound button = its mute, Escape closes it
+//   - a crash (a wing on the ground): the crash screen with the cause in Arabic, the loop paused; «أعد» puts the aircraft back at the
+//     start on the same page (no reload), «خروج» from the bar goes back to the start screen and frees what the screen made
+//   - a deep link #fly-<start> opens the flight for a subscriber
+//   - the phone: upright the rotate message covers the screen and the flight stops; turned, the flight goes on with the overlay
+//   - a visitor: the lock, no start button, __flight.fly() refused, #fly-lineup stays on the start screen, no /api/cockpit/1
+//   - every page: no console error, no page error, no request to another host
+// Frame times under SwiftShader are not GPU numbers. Stubs: /api/auth/me, /api/progress, /api/cockpit/1.
+// usage: node tests/flight_free_test.js  (FLIGHT_SHOTS=<dir> keeps the shots; run it under flock with the other browser tests)
+const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
+let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
+
+const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
+const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-flight-shots');
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.bin': 'application/octet-stream' };
+const PAID_ME = { user: { email: 'pilot', ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } }, config: {} };
+const VISITOR = { user: null, config: {} };
+const STARTS = ['ramp_cold', 'ramp_run', 'hold', 'lineup', 'final', 'downwind', 'cruise'];
+const oks = [], fails = [];
+const ok = (c, m) => (c ? oks : fails).push(m);
+const r1 = (x, k = 10) => Math.round(x * k) / k;
+let LAST_ERRS = [];
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const srv = http.createServer((q, r) => {
+    let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+    const f = path.join(SITE, p);
+    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+    r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const U = `http://127.0.0.1:${srv.address().port}`;
+  const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+
+  // a page with the stubs; pg._errs: console and page errors, pg._far: requests to another host, pg._ck: /api/cockpit/1 requests
+  async function open(o) {
+    const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, isMobile: !!o.touch, hasTouch: !!o.touch, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    const pg = await ctx.newPage();
+    pg._errs = []; pg._far = []; pg._ck = 0; LAST_ERRS = pg._errs;
+    pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
+    pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
+    pg.on('request', (q) => { const u = q.url(); if (!u.startsWith(U) && !/^(data|blob|about):/.test(u)) pg._far.push(u.slice(0, 120)); });
+    await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.paid ? PAID_ME : VISITOR) }));
+    await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
+    await pg.route('**/api/cockpit/1', (r) => { pg._ck++; return r.fulfill({ status: o.paid ? 200 : 401, contentType: 'application/json', body: o.paid ? '{"modes":null,"facts":{}}' : '{"error":"signin","section":1}' }); });
+    if (o.texLedger) await pg.addInitScript(() => {   // the GL textures alive (created, not deleted) with their first size
+      const L = (window.__tex = new Map()), P = WebGL2RenderingContext.prototype, oc = P.createTexture, od = P.deleteTexture, ob = P.bindTexture, oi = P.texImage2D, os = P.texStorage2D, o3 = P.texImage3D;
+      let cur = null;
+      P.createTexture = function () { const t = oc.call(this); L.set(t, ''); return t; };
+      P.deleteTexture = function (t) { L.delete(t); return od.call(this, t); };
+      P.bindTexture = function (g, t) { cur = t; return ob.call(this, g, t); };
+      P.texImage2D = function (...a) { if (cur && L.get(cur) === '') L.set(cur, a.length >= 8 ? `${a[3]}x${a[4]}` : `${a[5] && a[5].width}x${a[5] && a[5].height}`); return oi.apply(this, a); };
+      P.texStorage2D = function (...a) { if (cur && L.get(cur) === '') L.set(cur, `${a[3]}x${a[4]}`); return os.apply(this, a); };
+      P.texImage3D = function (...a) { if (cur && L.get(cur) === '') L.set(cur, `${a[3]}x${a[4]}x${a[5]}`); return o3.apply(this, a); };
+    });
+    await pg.goto(U + '/c172/flight/' + (o.hash || ''));
+    await pg.waitForFunction('window.__flight && window.__sim && document.querySelector("[data-enter]")', null, { timeout: 30000 });
+    return pg;
+  }
+  const ev = (pg, f, a) => pg.evaluate(f, a);
+  const fly = (pg) => ev(pg, () => window.__flight.state().fly);
+  const sim = (pg) => ev(pg, () => window.__sim.state());
+  const settle = (pg, ms = 60000) => pg.waitForFunction('window.__flight.state().fly && window.__flight.state().fly.world.pending === 0', null, { timeout: ms }).then(() => true, () => false);
+  const clean = async (pg, tag) => {
+    ok(!pg._errs.length, `${tag}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    ok(!pg._far.length, `${tag}: no request to another host ${pg._far.slice(0, 3).join(' ')}`);
+  };
+  // the hit buttons in the stage and how many answer at their centre (elementFromPoint is a hit button: the yoke's keys sit on the yoke)
+  const reach = (pg) => ev(pg, () => {
+    const st = document.querySelector('.fl-stage').getBoundingClientRect();
+    const bs = [...document.querySelectorAll('.fl-hitlayer button')].filter((e) => { const r = e.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2; return r.width > 0 && x > st.left && x < st.right && y > st.top && y < st.bottom; });
+    const hidden = [];
+    for (const e of bs) { const r = e.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(h && h.closest('.fl-hitlayer'))) hidden.push(`${e.dataset.ids}<${h ? (h.className || h.tagName) : 'none'}`); }
+    return { n: bs.length, hidden };
+  });
+
+  // ================================================================ desktop, a subscriber
+  {
+    const tag = '1280x800';
+    const pg = await open({ w: 1280, h: 800, paid: true, texLedger: true });
+    // ---- the start card
+    await pg.waitForSelector('[data-fly]', { timeout: 30000 });
+    const card = await ev(pg, () => {
+      const bs = [...document.querySelectorAll('[data-fly]')];
+      return { ids: bs.map((x) => x.dataset.fly), small: bs.filter((x) => { const r = x.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).length, lock: !!document.querySelector('.fl-flylock'), starts: window.__flight.starts.length };
+    });
+    ok(JSON.stringify(card.ids) === JSON.stringify(STARTS) && card.starts === 7 && !card.small && !card.lock, `${tag} start card: ${card.ids.join(', ')}, all ≥ 44 px, no lock`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-start-${tag}.png`) });
+
+    // ---- lined up on 27, by a real click (the sounds start in that gesture)
+    await pg.click('[data-fly="lineup"]');
+    await pg.waitForFunction('window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 60000 });
+    const f0 = await fly(pg), s0 = await sim(pg), hash0 = await ev(pg, () => location.hash);
+    ok(f0.start === 'lineup' && hash0 === '#fly-lineup' && s0.onGround && !s0.chocks && f0.cam === 'cockpit' && f0.audio.unlocked,
+      `${tag} lineup: on the ground, chocks out, hash ${hash0}, camera ${f0.cam}, sound unlocked ${f0.audio.unlocked}, quality ${f0.quality}`);
+    const settled = await settle(pg, 90000);
+    const fx = await fly(pg);
+    ok(settled && fx.world.drawn > 0 && fx.draw && fx.draw.world.calls > 0 && fx.draw.world.triangles > 0,
+      `${tag} the world drawn under the cockpit: ${fx.world.drawn} pieces, ${fx.draw && fx.draw.world.calls} of ${fx.draw && fx.draw.calls} draw calls, ${fx.draw && fx.draw.world.triangles} triangles (settled ${settled})`);
+    // the world's pixels in the windshield: the same frame with and without the world's scene (copied in the render's own task)
+    const px = await ev(pg, () => {
+      const F = window.__flight, cv = F.renderer.domElement, w = cv.width, h = cv.height;
+      const grab = () => { F.render(); const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(cv, 0, 0); return g.getImageData(0, 0, w, Math.round(h * 0.45)).data; };
+      window.__sim.pause();
+      const a = grab(); F.flight.world.scene.visible = false; const n = grab(); F.flight.world.scene.visible = true; grab();
+      window.__sim.resume();
+      let diff = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - n[i]) + Math.abs(a[i + 1] - n[i + 1]) + Math.abs(a[i + 2] - n[i + 2]) > 30) diff++;
+      return { frac: diff / (a.length / 4) };
+    });
+    ok(px.frac > 0.05, `${tag} the world's pixels through the windshield: ${r1(px.frac * 100)} % of the stage's upper 45 % change when the world is left out`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-lineup-eye-${tag}.png`) });
+    // the overlay, and the hit layer under it
+    const ov = await ev(pg, () => { const c = document.querySelector('.fl-ctl'); return { shown: !!c && !c.hidden, zones: c ? c.querySelectorAll('[data-zone]').length : 0 }; });
+    const ra = await reach(pg);
+    ok(ov.shown && ov.zones >= 3 && ra.n > 20 && ra.hidden.length <= 3, `${tag} the overlay (${ov.zones} drag zones) over the edges: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'})`);
+    await pg.click('.fl-ctl-toggle');
+    const rb = await reach(pg);
+    ok(rb.hidden.length === 0 && rb.n >= ra.n, `${tag} the overlay hidden («أدوات»): ${rb.n - rb.hidden.length} of ${rb.n} hit buttons answer ${rb.hidden.join(', ')}`);
+    await pg.click('.fl-ctl-toggle');
+    // a cockpit switch tapped in flight: the switch panel's view (a preset works in flight as on the cockpit screen), then the first
+    // single two-position switch in sight
+    await ev(pg, () => window.__flight.camera('switches', 0)); await pg.waitForTimeout(400);
+    const sw = await ev(pg, () => {
+      const F = window.__flight, CS = F.controls.controls || F.controls, two = new Set(CS.filter((c) => Array.isArray(c.positions) && c.positions.length === 2 && c.type !== 'breaker' && !/^cb_/.test(c.id)).map((c) => c.id));
+      const st = document.querySelector('.fl-stage').getBoundingClientRect();
+      for (const e of document.querySelectorAll('.fl-hitlayer button')) {
+        const ids = (e.dataset.ids || '').split(' ');
+        if (ids.length !== 1 || !two.has(ids[0])) continue;
+        const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        if (x < st.left + 60 || x > st.right - 60 || y < st.top + 60 || y > st.bottom - 60) continue;
+        const h = document.elementFromPoint(x, y); if (!(h && (h === e || e.contains(h)))) continue;
+        const c = CS.find((k) => k.id === ids[0]);
+        return { id: ids[0], key: c.state_key, x, y, v: F.sys.sw[c.state_key] };
+      }
+      return null;
+    });
+    if (sw) {
+      await pg.mouse.click(sw.x, sw.y); await pg.waitForTimeout(300);
+      const v1 = await ev(pg, (k) => window.__flight.sys.sw[k], sw.key);
+      ok(v1 !== sw.v, `${tag} a tap on «${sw.id}» in flight: ${sw.v} → ${v1}`);
+      if (v1 !== sw.v) { await pg.mouse.click(sw.x, sw.y); await pg.waitForTimeout(200); }
+      await ev(pg, () => window.__flight.state().card && document.querySelector('[data-close]') && document.querySelector('[data-close]').click());
+    } else ok(false, `${tag} no single two-position switch in sight to tap`);
+    await ev(pg, () => window.__flight.camera('eye')); await pg.waitForTimeout(300);
+
+    // ---- the keyboard throttle: the systems' throttle and the 3D lever
+    const pull = () => ev(pg, () => { const p = window.__flight.cockpit.parts('throttle') || []; const s = p.find((q) => q.role === 'pull') || p[0]; return s ? s.m.slice(12, 15) : null; });
+    await ev(pg, () => document.querySelector('[data-pause]').focus());
+    const th0 = await ev(pg, () => window.__flight.sys.sw['eng.throttle']), m0 = await pull();
+    await pg.keyboard.down('PageUp'); await pg.waitForTimeout(700); await pg.keyboard.up('PageUp'); await pg.waitForTimeout(200);
+    const th1 = await ev(pg, () => window.__flight.sys.sw['eng.throttle']), m1 = await pull();
+    const moved = m0 && m1 && m0.some((x, i) => Math.abs(x - m1[i]) > 1e-4);
+    ok(th1 - th0 > 0.1 && moved, `${tag} PageUp held 0.7 s: throttle ${r1(th0, 100)} → ${r1(th1, 100)}, the 3D knob ${moved ? 'moved' : 'did not move'} (${m0 && m0.map((x) => r1(x, 1000))} → ${m1 && m1.map((x) => r1(x, 1000))})`);
+    await pg.keyboard.down('F2'); await pg.waitForTimeout(1200); await pg.keyboard.up('F2'); await pg.waitForTimeout(200);
+    const th2 = await ev(pg, () => window.__flight.sys.sw['eng.throttle']);
+    ok(th2 < th1 - 0.1, `${tag} F2 held: throttle back to ${r1(th2, 100)}`);
+
+    // ---- pause: the button and P
+    await pg.click('[data-pause]'); await pg.waitForTimeout(150);
+    const p0 = await sim(pg); await pg.waitForTimeout(700); const p1 = await sim(pg), fp = await fly(pg);
+    ok(fp.paused && p1.t === p0.t && fp.audio.paused && /متوقّف/.test(fp.chip), `${tag} paused by the button: t ${r1(p0.t, 1000)} → ${r1(p1.t, 1000)}, sounds paused ${fp.audio.paused}, chip «${fp.chip}»`);
+    await pg.keyboard.press('p'); await pg.waitForTimeout(700);
+    const p2 = await sim(pg), fq = await fly(pg);
+    ok(!fq.paused && p2.t > p1.t && !fq.audio.paused, `${tag} P resumes: t ${r1(p1.t, 1000)} → ${r1(p2.t, 1000)}`);
+    await pg.keyboard.press('p'); await pg.waitForTimeout(150);
+    const p3 = await fly(pg); await pg.keyboard.press('p');
+    ok(p3.paused, `${tag} P pauses too`);
+
+    // ---- the cameras: seat → chase → tower → seat (C and the button)
+    const cams = [];
+    for (const how of ['key', 'button', 'key']) {
+      if (how === 'key') await pg.keyboard.press('c'); else await pg.click('[data-cam]');
+      await pg.waitForTimeout(900);
+      const f = await fly(pg);
+      cams.push(f);
+      if (f.cam !== 'cockpit') { await settle(pg, 45000); await pg.waitForTimeout(300); await pg.screenshot({ path: path.join(SHOTS, `free-lineup-${f.cam}-${tag}.png`) }); }
+    }
+    const camLabel = await ev(pg, () => document.querySelector('[data-cam]').getAttribute('aria-label'));
+    ok(cams.map((f) => f.cam).join() === 'chase,tower,cockpit' && cams[0].hitsHidden && cams[1].hitsHidden && !cams[2].hitsHidden && cams[0].ext && cams[0].ext.meshes > 0 && cams[0].draw.world.calls > 0,
+      `${tag} the camera cycles ${cams.map((f) => f.cam).join(' → ')}: hit buttons hidden outside the seat, the outside model ${cams[0].ext && cams[0].ext.meshes} meshes / ${cams[0].ext && cams[0].ext.drawCalls} draw calls (built in ${cams[0].ext && Math.round(cams[0].ext.buildMs)} ms), button «${camLabel}»`);
+
+    // ---- the settings sheet
+    await pg.click('[data-set]'); await pg.waitForTimeout(300);
+    const set = await ev(pg, () => { const f = document.querySelector('.fl-set'); if (!f) return null; const names = [...new Set([...f.elements].map((e) => e.name).filter(Boolean))]; const r = f.getBoundingClientRect(); return { names, open: window.__flight.state().fly.settingsOpen, expanded: document.querySelector('[data-set]').getAttribute('aria-expanded'), inForm: f.contains(document.activeElement), w: r.width, h: r.height }; });
+    ok(set && ['hand', 'yokeSens', 'autoRudder', 'volume', 'muted'].every((n) => set.names.includes(n)) && set.open && set.expanded === 'true' && set.inForm,
+      `${tag} the settings sheet: ${set && set.names.join(', ')}; focus inside`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-settings-${tag}.png`) });
+    await pg.click('[data-snd]'); await pg.waitForTimeout(200);
+    const mu = await ev(pg, () => ({ box: document.querySelector('.fl-set input[name=muted]').checked, pressed: document.querySelector('[data-snd]').getAttribute('aria-pressed'), audio: window.__flight.state().fly.audio.muted }));
+    ok(mu.box && mu.pressed === 'true' && mu.audio, `${tag} the sound button mutes: the sheet's box ${mu.box}, pressed ${mu.pressed}, audio muted ${mu.audio}`);
+    await pg.click('[data-snd]');
+    await ev(pg, () => document.querySelector('.fl-set input[name=volume]').focus());
+    await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+    const sc = await ev(pg, () => ({ open: window.__flight.state().fly.settingsOpen, focus: document.activeElement && document.activeElement.hasAttribute('data-set') }));
+    ok(!sc.open && sc.focus, `${tag} Escape closes the sheet, the focus back on its button`);
+
+    // ---- a crash, then «أعد» on the same page
+    await ev(pg, () => { window.__mark = 42; window.__sim.setState({ agl_ft: 30, roll: 80, kias: 90 }); });
+    const crashed = await pg.waitForFunction('window.__flight.state().fly.crash', null, { timeout: 60000 }).then(() => true, () => false);
+    await pg.waitForTimeout(300);
+    const cr = await ev(pg, () => { const c = document.querySelector('.fl-crash'); return { fly: window.__flight.state().fly, shown: !c.hidden, cause: c.querySelector('[data-cause]').textContent, focus: document.activeElement && document.activeElement.textContent, t: window.__sim.state().t, simCrash: window.__sim.state().crashed }; });
+    await pg.waitForTimeout(500);
+    const crT = await ev(pg, () => window.__sim.state().t);
+    ok(crashed && cr.shown && /[\u0600-\u06FF]/.test(cr.cause) && cr.fly.paused && crT === cr.t && cr.focus === 'أعد' && cr.fly.audio.paused && /تحطّم/.test(cr.fly.chip),
+      `${tag} the crash (${cr.fly.crash && cr.fly.crash.cause}): «${cr.cause}», the loop stopped, the focus on «${cr.focus}»`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-crash-${tag}.png`) });
+    await pg.click('[data-again]'); await pg.waitForTimeout(600);
+    const ag = await ev(pg, () => ({ mark: window.__mark, fly: window.__flight.state().fly, s: window.__sim.state(), shown: !document.querySelector('.fl-crash').hidden, hash: location.hash, ctl: !document.querySelector('.fl-ctl').hidden }));
+    ok(ag.mark === 42 && !ag.fly.crash && !ag.shown && !ag.fly.paused && !ag.s.crashed && ag.s.onGround && ag.s.kias < 5 && ag.hash === '#fly-lineup' && ag.ctl,
+      `${tag} «أعد»: the same page (mark ${ag.mark}), back on the runway (on the ground ${ag.s.onGround}, ${r1(ag.s.kias)} kt), flying again, the overlay back`);
+
+    // ---- «خروج»: the start screen, the focus on the start button, what the screen made freed
+    await ev(pg, () => { const r = window.__flight.renderer, d = r.dispose.bind(r); r.dispose = () => { window.__texAlive = [...window.__tex.values()]; return d(); }; });
+    await pg.click('[data-leave]');
+    await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 15000 });
+    const lv = await ev(pg, () => ({ hash: location.hash, focus: document.activeElement && document.activeElement.dataset.fly, last: window.__flight.lastLeave, alive: window.__texAlive }));
+    ok(lv.hash === '' && lv.focus === 'lineup', `${tag} «خروج»: the start screen, hash «${lv.hash}», the focus on the lineup button`);
+    // what the screen made is freed: the same geometries and programs; the textures too but for three.js's own 16x16 DFG table (a
+    // module-level texture every PBR material shares, uploaded when the outside model is first drawn and freed with the context that
+    // leave() drops), told apart by the GL texture sizes still alive when the renderer is disposed (the renderer's own 1x1 empty
+    // textures, one per texture kind, also live until then; three.js does not count them)
+    const L = lv.last || { start: {}, end: {} }, extra = (L.end.textures || 0) - (L.start.textures || 0), alive = lv.alive || [];
+    ok(L.end.geometries === L.start.geometries && L.end.programs === L.start.programs && extra === alive.filter((x) => x === '16x16').length && alive.every((x) => /^(16x16|1x1|1x1x1)$/.test(x)) && extra <= 1,
+      `${tag} memory after leaving the flight: ${JSON.stringify(L.start)} → ${JSON.stringify(L.end)}; GL textures alive at dispose: ${alive.join(', ') || 'none'} (three's DFG table)`);
+    await clean(pg, tag);
+    await pg.context().close();
+  }
+
+  // ================================================================ a deep link, a subscriber
+  {
+    const tag = 'deep link';
+    const pg = await open({ w: 1280, h: 800, paid: true, hash: '#fly-cruise' });
+    const okd = await pg.waitForFunction('window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 60000 }).then(() => true, () => false);
+    await pg.waitForTimeout(1500);
+    const s = okd ? await sim(pg) : null, f = okd ? await fly(pg) : null;
+    ok(okd && f.start === 'cruise' && !s.onGround && s.agl_ft > 1500 && s.kias > 70 && !f.paused, `${tag} #fly-cruise: in the air at ${s && r1(s.agl_ft)} ft AGL, ${s && r1(s.kias)} kt`);
+    await clean(pg, tag);
+    await pg.context().close();
+  }
+
+  // ================================================================ a phone, a subscriber: upright, then turned
+  {
+    const tag = '390x844';
+    const pg = await open({ w: 390, h: 844, paid: true, touch: true });
+    await pg.waitForSelector('[data-fly="lineup"]', { timeout: 30000 });
+    await pg.tap('[data-fly="lineup"]');
+    await pg.waitForFunction('window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 60000 });
+    await pg.waitForTimeout(300);
+    const r0 = await ev(pg, () => ({ fly: window.__flight.state().fly, t: window.__sim.state().t, shown: !document.querySelector('.fl-rotate').hidden, text: document.querySelector('.fl-rotate').innerText, inert: document.querySelector('.fl-stage').inert, focus: document.activeElement && document.activeElement.textContent }));
+    await pg.waitForTimeout(700);
+    const t1 = await ev(pg, () => window.__sim.state().t);
+    ok(r0.shown && r0.fly.rotate && r0.fly.paused && t1 === r0.t && r0.inert && /أدر الهاتف/.test(r0.text) && r0.focus === 'خروج',
+      `${tag} upright: the rotate message («${r0.text.split('\n')[0]}»), the flight stopped (t ${r1(r0.t, 1000)} → ${r1(t1, 1000)}), the screen behind inert, the focus on «خروج»`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-rotate-${tag}.png`) });
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(800);
+    const a = await ev(pg, () => ({ fly: window.__flight.state().fly, t: window.__sim.state().t, shown: !document.querySelector('.fl-rotate').hidden, ctl: !document.querySelector('.fl-ctl').hidden, zones: document.querySelectorAll('.fl-ctl [data-zone]').length }));
+    await pg.waitForTimeout(800);
+    const t2 = await ev(pg, () => window.__sim.state().t);
+    ok(!a.shown && !a.fly.rotate && !a.fly.paused && t2 > a.t && a.ctl && a.zones >= 3 && a.fly.quality === 'low',
+      `844x390 turned: the message gone, the flight goes on (t ${r1(a.t, 1000)} → ${r1(t2, 1000)}), the overlay with ${a.zones} drag zones, quality ${a.fly.quality}`);
+    await settle(pg, 45000);
+    const ra = await reach(pg);
+    ok(ra.n > 5, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.length})`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-844x390.png`) });
+    await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(500);
+    const b2 = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, paused: window.__sim.paused }));
+    ok(b2.shown && b2.paused, `${tag} upright again: the message back, the flight stopped`);
+    await pg.tap('[data-rot-leave]');
+    await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 15000 }).catch(() => {});
+    ok((await ev(pg, () => window.__flight.screen)) === 'start', `${tag} «خروج» on the rotate message: the start screen`);
+    // the cockpit screen keeps working upright
+    await pg.tap('[data-enter]');
+    await pg.waitForFunction('window.__flight.ready && window.__flight.screen === "cockpit"', null, { timeout: 60000 });
+    const cp = await ev(pg, () => ({ rot: document.querySelectorAll('.fl-rotate').length, hits: document.querySelectorAll('.fl-hitlayer button').length, t0: window.__sim.state().t }));
+    await pg.waitForTimeout(600);
+    const cpt = await ev(pg, () => window.__sim.state().t);
+    ok(cp.rot === 0 && cp.hits > 5 && cpt > cp.t0, `${tag} the cockpit screen upright: no rotate message, ${cp.hits} hit buttons, the loop runs`);
+    await clean(pg, tag);
+    await pg.context().close();
+  }
+
+  // ================================================================ a visitor
+  {
+    const tag = 'visitor';
+    const pg = await open({ w: 1280, h: 800, paid: false });
+    await pg.waitForSelector('.fl-flylock', { timeout: 30000 });
+    const v = await ev(pg, () => ({ starts: document.querySelectorAll('[data-fly]').length, buy: !!document.querySelector('.fl-flylock a[href="/account/?buy=1"]'), enter: !!document.querySelector('[data-enter]'), fly: window.__flight.fly('lineup'), screen: window.__flight.screen }));
+    ok(v.starts === 0 && v.buy && v.enter && v.fly === false && v.screen === 'start', `${tag}: the lock with the subscribe link, no start button, the free cockpit card, __flight.fly() refused`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-visitor-${tag}.png`) });
+    await ev(pg, () => { location.hash = '#fly-lineup'; });
+    await pg.waitForTimeout(1500);
+    const h = await ev(pg, () => ({ screen: window.__flight.screen, hash: location.hash }));
+    ok(h.screen === 'start' && h.hash !== '#fly-lineup', `${tag}: #fly-lineup stays on the start screen (hash «${h.hash}»)`);
+    ok(pg._ck === 0, `${tag}: no /api/cockpit/1 request`);
+    await clean(pg, tag);
+    await pg.context().close();
+  }
+
+  await b.close(); srv.close();
+  oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x));
+  console.log(`screenshots: ${SHOTS}`);
+  console.log(fails.length ? `FLIGHT FREE FAILED: ${fails.length}` : `FLIGHT FREE OK: ${oks.length} checks`); process.exit(fails.length ? 1 : 0);
+})().catch((e) => { oks.forEach((x) => console.log('ok  ', x)); fails.forEach((x) => console.log('FAIL', x)); for (const m of LAST_ERRS) console.log('page error:', m); console.error(e); process.exit(1); });

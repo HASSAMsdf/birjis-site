@@ -39,4 +39,5 @@ node scripts/check-cessna-3d.mjs    # the Cessna viewer part by part: the 100 ca
 node tests/sim/index.mjs              # the live cockpit's pure modules in Node (params, systems, engine, nav, avionics, hits, ui, modes, the flight model, autopilot, loop), the files in parallel (ق112)
 node tests/flight_cockpit_test.js     # the live cockpit /c172/flight/: every control from its hit button or sheet, 44 px targets, draw calls per preset, 2017-2022, modes, memory after leaving
 node tests/flight_sim_hook_test.js    # window.__sim on the live loop: every method, pause/step determinism, the air start level hands-off 30 s on the PFD, the chocks at run-up RPM, save and restore
+node tests/flight_free_test.js        # free flight: the start card behind the same check, the world through the windows, the overlay and the hit buttons, keyboard throttle and 3D lever, pause, cameras, settings, crash and «أعد» without a reload, «خروج», the phone's rotate message, a visitor's lock, no other host
 echo "ALL CHECKS PASSED"
