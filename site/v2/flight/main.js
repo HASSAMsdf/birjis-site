@@ -883,7 +883,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     // the controls' sets go straight to the systems (the 3D yoke and levers move with them); the cards follow once a frame
     S.ctl = createControls({ root: stage, dock: app.querySelector(".fl-dock"), P, controls: CONTROLS, sys: () => sys, settings: store2,
       set: (id, v) => { try { sys.set(id, v); } catch {} S.ctlSet = true; S.dirty = true; },
-      onPause: togglePause, onCamera: () => cycleCam(), onSheet: (open) => { if (open) closeSettings(); } });
+      onPause: togglePause, onCamera: () => cycleCam(), onSheet: (open) => { if (open) closeSettings(); },
+      onActed: () => { S.quiet = false; } });   // ق162: a gamepad-only player acts too (review B-2)
     on(app.querySelector("[data-pause]"), "click", togglePause);
     // the cameras (ق141): the cockpit's eye and its presets, then the chase camera, then the tower's (extcam.js); the outside model
     // (exterior.js, 180–320 ms to build) is made the first time a camera leaves the seat
@@ -946,7 +947,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
         S.radioMsgSig = ""; ARR.radioMessages = []; loop.setArrays(ARR);
       }
       applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, FLY);
-      S.quiet = true;   // ق162: no annunciation toast until the player acts (a tap, a click or a key on the page)
+      S.quiet = true;   // ق162: no annunciation toast until the player acts (a tap, a click or a key on the page, or the gamepad)
       S.fdmBuf.length = 0;
       if (S.slow) S.slow.reset();
       S.relayout = true; S.dirty = true;

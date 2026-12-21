@@ -301,8 +301,8 @@ export function createInputModel({ P, controls, settings = {} }) {
       return flush();
     },
     /** the frame (before the fixed steps): dt s; air = { onGround, slip } (the air data's ball); gp = readGamepad() or null; sw =
-     *  sys.sw. Springs, held keys and buttons, the gamepad and the auto-rudder → { sets, action } (action: a gamepad's pause /
-     *  camera press, or null). dt 0 (the page while the flight is paused, review F2): the springs, the key ramps, the throttle
+     *  sys.sw. Springs, held keys and buttons, the gamepad and the auto-rudder → { sets, action, acted } (action: a gamepad's
+     *  pause / camera press, or null; acted: the pad was used this frame, a stick past its dead zone, a trigger or a button). dt 0 (the page while the flight is paused, review F2): the springs, the key ramps, the throttle
      *  and trim rates and the auto-rudder's integrator all hold, and nothing is written; a gamepad's press still acts. */
     tick(dt, { sw = null, onGround = true, slip = 0, gp = null } = {}) {
       const h = Math.max(0, num(dt));
@@ -335,7 +335,9 @@ export function createInputModel({ P, controls, settings = {} }) {
       const ar = autoRudder(st.ar, { slip, onGround, pilot: pilotRudder(), dt: h, cur: curRud, enabled: S.autoRudder !== false }, R.arK, R.arMax);
       st.ar = ar.st; st.auto = ar.out;
       sets.push(...flush());
-      return { sets, action: edge("pause") ? "pause" : edge("camera") ? "camera" : null };
+      // the player acted on the pad this frame: a stick past its dead zone, a trigger or a button (the page's quiet start, ق162)
+      const g = st.gp, acted = !!g && (["pitch", "roll", "rudder", "thr", "brakeL", "brakeR"].some((k) => num(g[k]) !== 0) || Object.values(g.btn || {}).some(Boolean));
+      return { sets, action: edge("pause") ? "pause" : edge("camera") ? "camera" : null, acted };
     },
     /** what the model holds now (for the overlay and the tests) */
     state() {
@@ -367,7 +369,8 @@ const pct = (x) => `${Math.round(clamp(num(x), 0, 1) * 100)}%`;
  *  opts = { root (the stage: position relative), dock (where the mixture sheet opens: .fl-dock; default root), P, controls (the
  *  cockpit-controls.json object), sys: () => the systems in use, settings (a createSettings store, or a plain settings object),
  *  set(id, v) (default sys().set; the page passes its input("set", ...) so that its cards follow), onPause(), onCamera(),
- *  onSheet(open) (the page closes its card when the sheet opens), keyTarget (window), gamepads (() => navigator.getGamepads()) }
+ *  onSheet(open) (the page closes its card when the sheet opens), onActed() (a frame the gamepad was used: the page's quiet
+ *  start ends, review B-2), keyTarget (window), gamepads (() => navigator.getGamepads()) }
  *  → { el, model, tick(dt, air), enable(on), enabled, show(on), shown, setSettings(s), openSheet(), closeSheet(), zones(),
  *      state(), destroy() } */
 export function createControls(opts) {
@@ -607,8 +610,9 @@ export function createControls(opts) {
     tick(dt, air = {}) {
       if (!alive || !enabled) return [];
       // the keyboard and a gamepad fly with the touch overlay hidden too
-      const { sets, action } = model.tick(dt, { sw: swNow(), onGround: air.onGround !== false, slip: num(air.slip), gp: gamepad() });
+      const { sets, action, acted } = model.tick(dt, { sw: swNow(), onGround: air.onGround !== false, slip: num(air.slip), gp: gamepad() });
       apply(sets);
+      if (acted && opts.onActed) opts.onActed();
       if (action === "pause" && opts.onPause) opts.onPause();
       if (action === "camera" && opts.onCamera) opts.onCamera();
       render();

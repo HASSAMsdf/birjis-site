@@ -118,6 +118,21 @@ let LAST_ERRS = [];
     const q0 = await ev(pg, () => ({ annun: window.__flight.sys.out.annun.slice(), rpm: window.__flight.sys.out.eng.rpm, quiet: window.__flight.state().fly.quiet, t: window.__sim.state().t })), qt0 = await toastNow();
     ok(q0.annun.includes('LOW VOLTS') && q0.quiet && !qt0.on,
       `${tag} the start's own news: at ${r1(q0.rpm, 1)} RPM LOW VOLTS is on (${q0.annun.join(', ')}) at t ${r1(q0.t, 10)} s, and no toast before the player acts (toast ${qt0.on ? '«' + qt0.text + '»' : 'none'})`);
+    // a gamepad-only player acts too (review B-2): a pad at rest leaves the start quiet, its stick moved ends it (no tap, no key)
+    const gq = await ev(pg, async () => {
+      const pad = { id: 'test pad', index: 0, connected: true, mapping: 'standard', axes: [0, 0, 0, 0], buttons: [] };
+      const own = Object.getOwnPropertyDescriptor(navigator, 'getGamepads');
+      Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [pad] });
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      await wait(300);
+      const rest = window.__flight.state().fly.quiet;
+      pad.axes = [0, 0.6, 0, 0]; await wait(300);
+      pad.axes = [0, 0, 0, 0]; await wait(200);
+      const moved = window.__flight.state().fly.quiet;
+      if (own) Object.defineProperty(navigator, 'getGamepads', own); else delete navigator.getGamepads;
+      return { rest, moved };
+    });
+    ok(gq.rest === true && gq.moved === false, `${tag} a gamepad: at rest the start stays quiet (${gq.rest}), its stick moved ends the quiet start (quiet ${gq.moved})`);
     ok(settled && fx.world.drawn > 0 && fx.draw && fx.draw.world.calls > 0 && fx.draw.world.triangles > 0,
       `${tag} the world drawn under the cockpit: ${fx.world.drawn} pieces, ${fx.draw && fx.draw.world.calls} of ${fx.draw && fx.draw.calls} draw calls, ${fx.draw && fx.draw.world.triangles} triangles (settled ${settled})`);
     // the world's pixels in the windshield: the same frame with and without the world's scene (copied in the render's own task)
