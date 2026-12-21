@@ -26,10 +26,11 @@ test("every row has the fields, ids are unique, one row per line", () => {
 });
 
 // the prefixes whose every row is a game value: the systems, engine and cockpit rows, and the flight model's pure game
-// prefixes of Phase 4 (docs/flight-contract.md «The rows», decision ق76), and the flight controls' input.* of Phase 5 (ق126)
-const GAME_PREFIXES = ["sys.", "eng.", "ck.", "fdm.", "mass.", "gust.", "airdata.", "apsv.", "input."];
+// prefixes of Phase 4 (docs/flight-contract.md «The rows», decision ق76), the flight controls' input.* of Phase 5 (ق126),
+// and Phase 6's scoring and mission targets score.* and game.* (ق150)
+const GAME_PREFIXES = ["sys.", "eng.", "ck.", "fdm.", "mass.", "gust.", "airdata.", "apsv.", "input.", "score.", "game."];
 
-test("game rows (sys.*, eng.*, ck.*, Phase 4's fdm.*, mass.*, gust.*, airdata.*, apsv.*, Phase 5's input.*) are marked as game values", () => {
+test("game rows (sys.*, eng.*, ck.*, Phase 4's fdm.*, mass.*, gust.*, airdata.*, apsv.*, Phase 5's input.*, Phase 6's score.*, game.*) are marked as game values", () => {
   const game = JSON_DATA.values.filter((r) => GAME_PREFIXES.some((p) => r.id.startsWith(p)));
   assert.ok(game.length > 50, "the systems/engine rows are there");
   for (const p of GAME_PREFIXES) assert.ok(game.some((r) => r.id.startsWith(p)), `the ${p} rows are checked too`);
@@ -117,4 +118,51 @@ test("Phase 4 rows: the CG envelope and loading stations of the IM, and the grou
     assert.equal(r.verified, false, id);
     assert.match(r.condition, /للتحقق/, `${id}: the condition names the document to check`);
   }
+});
+
+// Phase 6 (ق150): the ACS tolerances the missions grade with. Every acs.* row was read in FAA-S-ACS-6C at the page it names,
+// so it is verified and names the page and the task element; the rows stay one block (lane B adds its rows elsewhere)
+test("acs.* rows: FAA-S-ACS-6C with a page and a task element, verified, one block", () => {
+  const ids = JSON_DATA.values.map((r) => r.id);
+  const acs = JSON_DATA.values.filter((r) => r.id.startsWith("acs."));
+  assert.ok(acs.length >= 40, "the graded criteria are there");
+  const first = ids.indexOf(acs[0].id);
+  assert.deepEqual(ids.slice(first, first + acs.length), acs.map((r) => r.id), "the acs.* rows are contiguous");
+  for (const r of acs) {
+    assert.equal(r.verified, true, r.id);
+    assert.match(r.source, /^FAA-S-ACS-6C، .*الصفحة \d+، /, `${r.id}: names the page`);
+    assert.match(r.source, /PA\.[IVX]+\.[A-Z]\.S\d+|الأداء غير المرضي|قسم الأداء/, `${r.id}: names the task element`);
+    assert.equal(r.sourceUrl, "https://www.faa.gov/training_testing/testing/acs/private_airplane_acs_6.pdf", r.id);
+    assert.match(r.condition, /[؀-ۿ]/, `${r.id}: condition in Arabic`);
+    const v = r.value;
+    assert.ok(v === true || Number.isFinite(v) || (Array.isArray(v) && v.length === 2 && v[0] <= v[1]), `${r.id}: a flag, a number or a [low, high] band`);
+  }
+  // the numbers as printed (pages 17-52)
+  assert.deepEqual(P.v("acs.takeoff_vy_kt"), [-5, 10]);
+  assert.deepEqual(P.v("acs.pattern_alt_ft"), [-100, 100]);
+  assert.deepEqual(P.v("acs.pattern_spd_kt"), [-10, 10]);
+  assert.deepEqual(P.v("acs.approach_spd_kt"), [-5, 10]);
+  assert.deepEqual(P.v("acs.touchdown_ft"), [0, 400]);
+  assert.deepEqual(P.v("acs.short_touchdown_ft"), [0, 200]);
+  assert.deepEqual(P.v("acs.best_glide_kt"), [-10, 10]);
+  assert.equal(P.v("acs.nav_route_nm"), 3);
+  assert.deepEqual(P.v("acs.nav_alt_ft"), [-200, 200]);
+  assert.deepEqual(P.v("acs.nav_hdg_deg"), [-15, 15]);
+  assert.equal(P.v("acs.steep_turn_bank_deg"), 45);
+  assert.deepEqual(P.v("acs.slow_flight_spd_kt"), [0, 10]);
+  assert.equal(P.v("acs.stall_bank_max_deg"), 20);
+});
+
+test("score.* rows: grade thresholds fall, weights are positive points, the sink bands sit under limit.sink_fps", () => {
+  const [s, a, b] = P.v("score.grade_min");
+  assert.ok(s === 100 && s > a && a > b && b > 0);
+  for (const id of P.ids().filter((i) => i.startsWith("score.w_"))) {
+    assert.ok(P.v(id) > 0, id);
+    assert.equal(P.entry(id).unit, "نقطة", id);
+  }
+  const f = P.v("score.sink_smooth_frac");
+  assert.ok(f > 0 && f < 1);
+  assert.ok(P.v("limit.sink_fps") < P.v("limit.sink_crash_fps"));
+  assert.ok(P.v("game.pattern.downwind_kias") < P.v("spd.vno"), "the pattern target is under Vno");
+  assert.ok(P.v("score.chk_order_dwell_s") > P.v("score.chk_dwell_s"));
 });
