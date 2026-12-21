@@ -153,6 +153,12 @@ function boot() {
     // the plane keeps the far half, so the side opened is the one the general and side views look at, and it starts where the slider stands
     const cutAt = () => -0.7 + (cutR.value / 100) * 1.6, cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -cutAt());
     for (const m of SHELL) m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n if(!gl_FrontFacing) gl_FragColor.rgb = vec3(1.0,0.62,0.2)*0.55;"); };
+    // what sits on the skin goes with it under the cut: the lights, the antennas, the seams and the small inlets wear materials of their own (a lamp, the dark
+    // one the cabin shares), so the plane that opened the skin left them standing in the air (the beacon was an orange dot over the cut: the picture boards).
+    // The dark ones get a copy of the dark material that only they wear; the gear, the propeller, the tubes and the cabin's parts stay whole as before
+    const ON_SKIN = /^(beacon|tail_light|nav_light_[lr]|strobes|landing_lights|antennas_body|gps_antenna|fuselage_seams|door_seams|air_inlets|stall_warning_inlet)$/;
+    const skinDark = mats.dark.clone(); M.root.traverse((o) => { if (o.isMesh && ON_SKIN.test(o.name) && o.material === mats.dark) o.material = skinDark; });
+    const CUT = [...SHELL, mats.light_red, mats.light_green, mats.light_white, skinDark];
 
     // ---- selection, hover, labels
     const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let selected = null, hovered = null;
@@ -177,7 +183,8 @@ function boot() {
         const m = b.clone(); m.clippingPlanes = b.clippingPlanes /* the same plane, not a copy of it: the cut follows the slider */; if (Object.hasOwn(b, "onBeforeCompile")) m.onBeforeCompile = b.onBeforeCompile;
         m.emissive = new THREE.Color(L[0]); m.emissiveIntensity = L[1]; glow.set(o, b); o.material = m; }); req(); }
     function pick(cx, cy) { const r = canvas.getBoundingClientRect(); ptr.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1); ray.setFromCamera(ptr, camera);
-      const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material)));
+      const ghost = mode.xray || mode.system || mode.cut; const hits = ray.intersectObjects(M.root.children, true).filter((h) => h.object.isMesh && !h.object.userData.fx /* the turning propeller's faint disc is not a thing to click */ && visibleChain(h.object) && !(ghost && SHELL.includes(glow.get(h.object) || h.object.material))
+        && !(mode.cut && CUT.includes(glow.get(h.object) || h.object.material) && cutPlane.distanceToPoint(h.point) < 0) /* a light or an antenna the cut took away is not there to click */);
       // a click goes through what the eye goes through: a window pane in front of a cabin part that shows through it (the seats, the control wheels,
       // the displays), and in the engine lab the see-through casing in front of the parts moving inside it. With nothing of that behind, the pane or the casing is chosen
       let first = null, through = "";
@@ -244,7 +251,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       req(); }
     function setMode(m, on) {
       if (m === "xray") { mode.xray = on; ghost(on || !!mode.system); show(); }
-      if (m === "cut") { mode.cut = on; cutR.hidden = !on; for (const mm of SHELL) { mm.clippingPlanes = on ? [cutPlane] : null; mm.side = on ? THREE.DoubleSide : THREE.FrontSide; mm.needsUpdate = true; } relight(true); show(); }
+      if (m === "cut") { mode.cut = on; cutR.hidden = !on; for (const mm of CUT) { mm.clippingPlanes = on ? [cutPlane] : null; if (SHELL.includes(mm)) mm.side = on ? THREE.DoubleSide : THREE.FrontSide; mm.needsUpdate = true; } relight(true); show(); }
       if (m === "explode") explode(on);
       host.querySelector(`[data-a="${m}"]`)?.setAttribute("aria-pressed", String(!!on)); req();
     }

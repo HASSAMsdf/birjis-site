@@ -165,6 +165,19 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   await press("lab"); await set("pick", "engine_io360"); await settle(300); await pg.click('#v3d .vcard [data-c="lift"]'); await settle(300); const lf1 = await engPos(); await pg.click('#v3d .vcard [data-c="lift"]'); await settle(300); const lf2 = await engPos(); await press("reset"); await settle(700);
   const lfd = Math.hypot(lf1[0], lf1[1] - 1.2, lf1[2]);
   ok(lfd > 0.05 && lfd < 1.5 && lf2.join() === "0,1.2,0", `${name}: «فكّ القطعة» on the engine in the lab lifts it from the lab's place and puts it back there (${lf1} then ${lf2})`);
+  // the cut view (the picture boards): what sits on the skin goes with the skin where the plane takes it away. The beacon on the fin stayed as an orange dot
+  // in the air at 80 %, the tail light, the antennas and the seams beside it. A mesh named for a skin piece, drawn wholly on the removed side, must be clipped
+  await press("cut"); const SKIN = ["beacon", "tail_light", "nav_light_l", "nav_light_r", "strobes", "landing_lights", "antennas_body", "gps_antenna", "fuselage_seams", "door_seams", "air_inlets", "stall_warning_inlet"], cutOut = [];
+  for (const at of [20, 50, 80]) { await ev((at) => { const e = document.querySelector("#v3d .vcut"); e.value = String(at); e.dispatchEvent(new Event("input", { bubbles: true })); }, at); await settle(200);
+    cutOut.push(await ev(([at, SKIN]) => { const V = __v3d, W = V.camera.position.constructor, w = new W(), out = { at, seen: 0, left: [] }; let plane = null;
+      V.scene.traverse((o) => { if (!plane && o.isMesh && o.material.clippingPlanes && o.material.clippingPlanes.length) plane = o.material.clippingPlanes[0]; }); if (!plane) return { at, noPlane: true };
+      const drawn = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; }; V.scene.updateMatrixWorld(true);
+      V.scene.traverse((o) => { if (!o.isMesh || !SKIN.includes(o.name) || !drawn(o)) return; out.seen++; if ((o.material.clippingPlanes || []).includes(plane)) return;
+        const p = o.geometry.attributes.position; let most = -Infinity; for (let i = 0; i < p.count; i++) most = Math.max(most, plane.distanceToPoint(w.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld)));
+        if (most < 0) out.left.push(o.name); });
+      return out; }, [at, SKIN])); }
+  await press("cut"); await settle(200); R.cut = cutOut;
+  ok(cutOut.every((c) => !c.noPlane && c.seen >= 10 && c.left.length === 0), `${name}: the cut view at 20/50/80 % takes the lights, antennas and seams on the skin with the skin (${cutOut.map((c) => `${c.at}%: ${c.seen} seen, left ${c.left.join("/") || "none"}`).join("; ")})`);
   const strays = await ev(async () => { const v = __v3d, P = v.parts, w = (ms) => new Promise((o) => setTimeout(o, ms)), out = [], iso = () => document.querySelector('#v3d .vcard [data-c="iso"]');
     const partOf = (o) => { for (let x = o; x; x = x.parent) if (x.userData.part_id) return x; return null; }, under = (a, g) => { for (let x = a; x; x = x.parent) if (x === g) return true; return false; };
     const drawn = (o) => { if (!o.layers.isEnabled(0)) return false; for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };

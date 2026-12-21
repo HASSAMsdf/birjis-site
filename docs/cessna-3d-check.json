@@ -75,6 +75,23 @@
      "textures": 14
     }
    },
+   "cut": [
+    {
+     "at": 20,
+     "seen": 12,
+     "left": []
+    },
+    {
+     "at": 50,
+     "seen": 12,
+     "left": []
+    },
+    {
+     "at": 80,
+     "seen": 12,
+     "left": []
+    }
+   ],
    "after": {
     "calls": 67,
     "triangles": 19647,
@@ -158,9 +175,26 @@
      "calls": 34,
      "triangles": 4654,
      "geometries": 151,
-     "textures": 18
+     "textures": 25
     }
    },
+   "cut": [
+    {
+     "at": 20,
+     "seen": 12,
+     "left": []
+    },
+    {
+     "at": 50,
+     "seen": 12,
+     "left": []
+    },
+    {
+     "at": 80,
+     "seen": 12,
+     "left": []
+    }
+   ],
    "after": {
     "calls": 67,
     "triangles": 19647,
