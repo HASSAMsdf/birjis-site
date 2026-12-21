@@ -134,7 +134,7 @@ let LAST_ERRS = [];
     // the overlay, and the hit layer under it
     const ov = await ev(pg, () => { const c = document.querySelector('.fl-ctl'); return { shown: !!c && !c.hidden, zones: c ? c.querySelectorAll('[data-zone]').length : 0 }; });
     const ra = await reach(pg);
-    ok(ov.shown && ov.zones >= 3 && ra.n > 20 && ra.hidden.length <= 3, `${tag} the overlay (${ov.zones} drag zones) over the edges: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'})`);
+    ok(ov.shown && ov.zones >= 3 && ra.n > 20 && ra.hidden.length === 0, `${tag} the overlay (${ov.zones} drag zones) over the edges (ق163: the pad over the windshield): ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'})`);
     await pg.click('.fl-ctl-toggle');
     const rb = await reach(pg);
     ok(rb.hidden.length === 0 && rb.n >= ra.n, `${tag} the overlay hidden («أدوات»): ${rb.n - rb.hidden.length} of ${rb.n} hit buttons answer ${rb.hidden.join(', ')}`);
@@ -334,7 +334,11 @@ let LAST_ERRS = [];
       `844x390 turned: the message gone, the flight goes on (t ${r1(a.t, 1000)} → ${r1(t2, 1000)}), the overlay with ${a.zones} drag zones, quality ${a.fly.quality}`);
     await settle(pg, 45000);
     const ra = await reach(pg);
-    ok(ra.n > 5, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.length})`);
+    // ق163: the pad over the windshield, «ثبّت» under «أدوات», the rudder strip over the glareshield: no hit button under the overlay
+    // (6 of 14 before), and every overlay control at least 44 px
+    const small = () => ev(pg, () => [...document.querySelectorAll('.fl-ctl button, .fl-ctl [data-zone]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 44 || r.height < 44); }).map((e) => e.dataset.act || e.dataset.hold || e.dataset.zone));
+    const sm = await small();
+    ok(ra.n > 5 && ra.hidden.length === 0 && !sm.length, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'}); controls under 44 px: ${sm.join(', ') || 'none'}`);
     await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-844x390.png`) });
     // ---- the «slower than real time» badge (ق161): frames made slow on purpose (each animation frame first blocks 120 ms: the loop
     // then runs 8 steps, 67 ms of flight, in about 140 ms), then back to normal
@@ -355,6 +359,12 @@ let LAST_ERRS = [];
     ok(sw2.shown && sw2.slow && /أبطأ من الحقيقي/.test(sw2.text) && /slower than real time/i.test(sw2.en) && sw2.role === 'status' && sw2.inBar,
       `844x390 after 3.5 s of 120 ms frames the badge «${sw2.text}» (${sw2.en}) shows in the flight bar (role ${sw2.role}, inside the bar ${sw2.inBar}); flight time ${r1(sw2.t - sw1.t, 100)} s in 2.5 s`);
     ok(sw3.hidden && !sw3.slow, `844x390 the frames fast again: the badge gone after 1.5 s`);
+    // a larger phone on its side (915x412): the same, nothing under the overlay
+    await pg.setViewportSize({ width: 915, height: 412 }); await pg.waitForTimeout(800);
+    const rc = await reach(pg), sm2 = await small();
+    ok(rc.n > 5 && rc.hidden.length === 0 && !sm2.length, `915x412: ${rc.n - rc.hidden.length} of ${rc.n} hit buttons answer at their centre (under the overlay: ${rc.hidden.join(', ') || 'none'}); controls under 44 px: ${sm2.join(', ') || 'none'}`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-915x412.png`) });
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(500);
     // a toast on show (the camera's, 1.5 s) when the phone is turned upright: it goes with the rotate message (ق162)
     await pg.keyboard.press('KeyC'); await pg.waitForTimeout(150);
     const rt0 = await ev(pg, () => { const t = document.querySelector('.fl-toast'); return { on: !!t && 'on' in t.dataset, text: t ? t.textContent : '' }; });

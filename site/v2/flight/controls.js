@@ -5,14 +5,15 @@
 //
 // The overlay (HTML over the scene, dir="ltr" like the stage; Arabic words in their own rtl spans; logical CSS in flight.css
 // «Flight controls»): EDGE ZONES ONLY, so the cockpit's hit buttons in the middle stay tappable —
-//   the yoke pad under one thumb (relative drag, 2 axes, springs to the centre, optional hold lock «ثبّت»), at the bottom
-//   inline-end corner for the right hand (mirrored for the left: settings.hand);
+//   the yoke pad under one thumb (relative drag, 2 axes, springs to the centre, optional hold lock «ثبّت»), see-through in the
+//   top inline-end corner over the windshield for the right hand, «ثبّت» under «أدوات» (mirrored for the left: settings.hand;
+//   ق163: the panel's hit buttons start under the glareshield);
 //   the levers under the other thumb: the throttle (relative vertical drag), the trim wheel strip (vertical drag, nose-down /
 //   nose-up buttons that repeat while held), the flaps up/down one detent of flaps.positions, the both-brakes button (on the
 //   ground) and «الخليط» = a sheet with the mixture and the parking brake, opened in the dock (.fl-dock, ق57), never over the
 //   overlay;
 //   the rudder strip at the bottom (relative drag, springs to the centre) between the left and right toe-brake buttons (on the
-//   ground);
+//   ground); on a short stage (a phone on its side) over the glareshield beside the levers (flight.css);
 //   a small «أدوات» button that hides / shows the whole overlay (settings.overlay), so that every cockpit button under it can be
 //   reached.
 // Keyboard (event.code, so it works with an Arabic layout too): arrows / WASD yoke (up = push), Z X or , . rudder, B brakes

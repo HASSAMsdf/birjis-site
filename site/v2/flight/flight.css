@@ -61,9 +61,10 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
   .fl-presets{max-block-size:calc(3 * 44px + 2 * 6px + 12px)}
 }
 /* ---- the flight controls (site/v2/flight/controls.js, decision ق126): the touch overlay over the stage. Its root covers the stage
-   and lets every tap through; only its controls take taps, and they sit on the edges (the yoke pad in the bottom corner on the
-   hand's side, the flaps, brakes, throttle and trim on the other, the rudder strip along the bottom), so the panel's middle and
-   its hit buttons stay free. dir="ltr" ("end" is the right edge); the hand setting swaps the sides (data-yoke, data-levers). The
+   and lets every tap through; only its controls take taps, and they sit where the cockpit has no hit button (ق163): the yoke pad,
+   see-through, in the top corner on the hand's side over the windshield with «ثبّت» under the «أدوات» button; the flaps, brakes,
+   throttle and trim on the other side; the rudder strip along the bottom, or on a short stage (a phone on its side) over the
+   glareshield beside the levers, so the panel, the displays' bezel keys and the 3D yoke stay free. dir="ltr" ("end" is the right edge); the hand setting swaps the sides (data-yoke, data-levers). The
    root is a size container: the stage's size sizes the pad, and a narrow stage puts the rudder strip across the whole bottom. */
 .fl-ctl{position:absolute;inset:0;z-index:3;pointer-events:none;container:fl-ctl/size;color:var(--ink);font-family:var(--font);font-size:13px;line-height:1.2;letter-spacing:0;
   --cg:8px;--ct:44px;--cpad:clamp(104px,32cqmin,176px);--clev:calc(2 * var(--ct) + 6px);--crow:calc(var(--ct) + 2 * var(--cg));--cbot:var(--cg);
@@ -81,11 +82,14 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-ctl-toggle{position:absolute;inset-block-start:var(--cg);inset-inline-end:var(--cg)}
 .fl-ctl[data-yoke="start"] .fl-ctl-toggle{inset-inline-end:auto;inset-inline-start:var(--cg)}
 .fl-ctl-body{position:absolute;inset:0}
-/* the yoke pad: in the bottom corner of the hand's thumb (above the rudder strip when the strip takes the whole bottom) */
-.fl-ctl-yoke{position:absolute;inset-block-end:var(--cbot);inset-inline-end:var(--cg);display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.fl-ctl[data-yoke="start"] .fl-ctl-yoke{inset-inline-end:auto;inset-inline-start:var(--cg);align-items:flex-start}
-.fl-ctl-pad{position:relative;inline-size:var(--cpad);block-size:var(--cpad);border:1px solid var(--cln);border-radius:20px;background:var(--cbg);cursor:grab}
+/* the yoke pad (ق163): in the top corner of the hand's side, over the windshield (the panel's hit buttons start under the
+   glareshield), beside the column of «أدوات» and «ثبّت» */
+.fl-ctl-yoke{position:absolute;inset-block-start:var(--cg);inset-inline-end:var(--cg);display:flex;flex-direction:row-reverse;align-items:flex-start;gap:var(--cg)}
+.fl-ctl[data-yoke="start"] .fl-ctl-yoke{inset-inline-end:auto;inset-inline-start:var(--cg);flex-direction:row}
+.fl-ctl-lock{margin-block-start:calc(var(--ct) + var(--cg))}
+.fl-ctl-pad{position:relative;inline-size:var(--cpad);block-size:var(--cpad);border:1px solid var(--cln);border-radius:20px;background:color-mix(in srgb,var(--panel) 42%,transparent);cursor:grab}   /* see-through: the world behind it */
 .fl-ctl-pad[data-on]{border-color:var(--accent);cursor:grabbing}
+.fl-ctl-pad .fl-ctl-cap > span{padding-inline:6px;border-radius:6px;background:color-mix(in srgb,var(--panel) 72%,transparent);color:var(--ink)}   /* readable over the sky */
 .fl-ctl-cross::before,.fl-ctl-cross::after{content:"";position:absolute;background:var(--cln);pointer-events:none}
 .fl-ctl-cross::before{inset-inline:12px;inset-block-start:50%;block-size:1px}
 .fl-ctl-cross::after{inset-block:12px;inset-inline-start:50%;inline-size:1px}
@@ -120,6 +124,13 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-ctl-rud .fl-ctl-cap{inset-inline:auto 8px;inset-block-start:50%;translate:0 -50%}
 .fl-ctl:not([data-ground]) .fl-ctl-brk{display:none}
 .fl-ctl[data-brakes*="L"] [data-hold="brakeL"],.fl-ctl[data-brakes*="R"] [data-hold="brakeR"],.fl-ctl[data-brakes="LR"] [data-hold="brakes"]{background:var(--con);border-color:var(--accent)}
+/* a short stage (a phone on its side): the bottom is the panel and the 3D yoke, so the rudder strip goes over the glareshield,
+   beside the levers and clear of the pad (its foot at 46 % of the stage's height, on the glareshield: the panel's hit buttons
+   there start further in, under the compass and the displays' bezels) */
+@container fl-ctl (max-height:520px) and (min-width:480px){
+  .fl-ctl-rudrow{inset-block-end:auto;inset-block-start:calc(46cqb - var(--ct));inset-inline-start:calc(2 * var(--cg) + var(--clev));inset-inline-end:calc(3 * var(--cg) + var(--ct) + var(--cpad));max-inline-size:300px;margin-inline:0 auto}
+  .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline-start:calc(3 * var(--cg) + var(--ct) + var(--cpad));inset-inline-end:calc(2 * var(--cg) + var(--clev));margin-inline:auto 0}
+}
 @container fl-ctl (max-width:479px){
   .fl-ctl-body{--cbot:var(--crow)}
   .fl-ctl-pad,.fl-ctl-knob{--cpad:clamp(96px,calc(33cqi - 2 * var(--cg)),140px)}   /* the pad stays in its third of the width */
