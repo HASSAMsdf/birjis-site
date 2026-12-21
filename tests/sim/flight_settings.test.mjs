@@ -18,9 +18,10 @@ const OLD = { "atlas-fly-best": '{"x":1}', "birjis-xp": '{"aw":{"c7land:c172":3}
 
 test("the key, the defaults and the choices", () => {
   assert.equal(SETTINGS_KEY, "birjis-flight-settings");
-  assert.deepEqual({ ...DEFAULTS, pads: {} }, { v: 1, hand: "right", overlay: true, yokeSens: "normal", invertPitch: false, autoRudder: true, gamepad: true, pads: {}, volume: 0.8, muted: false, quality: "auto", time: "day" });
+  assert.deepEqual({ ...DEFAULTS, pads: {} }, { v: 1, hand: "right", overlay: true, yokeSens: "normal", invertPitch: false, autoRudder: true, gamepad: true, pads: {}, volume: 0.8, muted: false, quality: "auto", time: "day", aids: "all" });
   assert.deepEqual(CHOICES.hand, ["right", "left"]); assert.deepEqual(CHOICES.yokeSens, ["low", "normal", "high"]); assert.deepEqual(CHOICES.quality, ["auto", "low", "high"]);
   assert.deepEqual(CHOICES.time, ["day", "dusk", "night"]);
+  assert.deepEqual(CHOICES.aids, ["all", "some", "none"]);
   // the settings module touches no storage but its own key: no other key name in its code
   const code = fs.readFileSync(ROOT + "site/v2/flight/settings.js", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
   for (const k of ["atlas-", "bw-", "birjis-v2-progress", "birjis-notes", "indexedDB", "removeItem", "clear()"]) assert.ok(!code.includes(k), k);
@@ -41,6 +42,11 @@ test("sanitize: every field checked, a bad one takes its default and is named; g
   assert.equal(sanitize({ time: "night" }).settings.time, "night");
   assert.deepEqual(sanitize({ time: "noon" }).bad, ["time"]); assert.equal(sanitize({ time: "noon" }).settings.time, "day");
   assert.equal(sanitize({ v: 1, hand: "left", quality: "low" }).settings.time, "day");
+  // the missions' aid level (ق175): one of the three, else the default and named; a v:1 key written before it existed reads "all"
+  assert.equal(sanitize({ aids: "none" }).settings.aids, "none");
+  assert.deepEqual(sanitize({ aids: "most" }).bad, ["aids"]); assert.equal(sanitize({ aids: "most" }).settings.aids, "all");
+  assert.equal(sanitize({ v: 1, hand: "left", time: "night" }).settings.aids, "all");
+  assert.equal(parseSettings(JSON.stringify({ v: 1, time: "dusk" })).state, "ok");
 });
 
 test("parseSettings: absent, ok, fixed, corrupt, another version", () => {
