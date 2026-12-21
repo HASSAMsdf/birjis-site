@@ -19,6 +19,8 @@
 //        while env.t runs on; a clock taken back (a restore) counts as no time
 //   morsePattern(morse, unit_s) → [[on_s, off_s], ...]    morse = sim/radios.js morseOf() (".- -.." : letters by spaces)
 //   markerPattern(code, key) → [[on_s, off_s], ...]       one repeat of a marker's keying (AIM TBL 1-1-9's codes)
+//   markerKey(code, perMin, split) → [dot, dash, gap] s   the lengths that key `code` at the Instrument Flying Handbook's
+//                                                          rate (audio.marker_rate) with the game's split (audio.marker_key_split)
 //
 //  (2) the page's WebAudio graph
 //   const audio = createAudio({ P, volume, muted, ctx?, only? })   ctx: an AudioContext or OfflineAudioContext (made on
@@ -61,7 +63,8 @@ export function audioConsts(P) {
     harm: P.v("audio.engine_harm"), engGain: P.v("audio.engine_gain"), engNoise: P.v("audio.engine_noise"), lpX: P.v("audio.engine_lp_x"),
     starterHz: P.v("audio.starter_hz"), wind: P.v("audio.wind"), rumble: P.v("audio.rumble"), chirpS: P.v("audio.chirp_s"), sinkRef: P.v("limit.sink_fps"),
     flapHz: P.v("audio.flap_hz"), hornHz: P.v("audio.horn_hz"), apDiscHz: P.v("audio.ap_disc_hz"), discS: P.v("afcs.disc_tone_s"),
-    markerHz: P.v("audio.marker_hz"), markerCodes: P.v("audio.marker_codes"), markerKey: P.v("audio.marker_key_s"),
+    markerHz: P.v("audio.marker_hz"), markerCodes: P.v("audio.marker_codes"),
+    markerKeys: P.v("audio.marker_codes").map((c, i) => markerKey(c, P.v("audio.marker_rate")[i], P.v("audio.marker_key_split"))),
     identHz: P.v("audio.ident_hz"), morseWpm: P.v("audio.morse_wpm"), eltSweep: P.v("audio.elt_sweep"), mix: M,
   };
 }
@@ -76,6 +79,18 @@ export function markerPattern(code, key) {
     else if (ch === "-" || ch === "−" || ch === "–") out.push([dash, gap]);
   }
   return out;
+}
+// The keying of a marker at its rate (FAA-H-8083-15B p. 9-40, audio.marker_rate): OM dashes 2 a second, MM dot-dash
+// pairs 95 a minute, IM dots 6 a second. What the handbook counts is the code's shortest repeating group ("-", ".-", ".");
+// one group, each sign followed by its gap, lasts 60/perMin s, shared out as split = [dot, dash, gap] (a game value).
+export function markerKey(code, perMin, split) {
+  const signs = [...String(code || "")].filter((ch) => ".•-−–".includes(ch)).map((ch) => (ch === "." || ch === "•" ? "." : "-"));
+  let n = signs.length;
+  for (let p = 1; p <= signs.length; p++) if (signs.length % p === 0 && signs.every((c, i) => c === signs[i % p])) { n = p; break; }
+  const [d, D, g] = split, units = signs.slice(0, n).reduce((s, c) => s + (c === "." ? d : D) + g, 0);
+  if (!(units > 0) || !(perMin > 0)) return [0, 0, 0];
+  const u = 60 / perMin / units;
+  return [d * u, D * u, g * u];
 }
 // Morse at unit_s per unit (PARIS: dot 1, dash 3, between signs 1, between letters 3, between words 7)
 export function morsePattern(morse, unit_s) {
@@ -125,7 +140,7 @@ export function soundParams(out = {}, env = {}, events = [], prev = null, K) {
   // avionics: the marker tone (the audio panel's MKR selection and mute are in markerTone already)
   const mk = av.powered === false ? null : av.markerTone;
   const mi = mk != null && mk in MARKERS ? MARKERS[mk] : -1;
-  const marker = { gain: mi >= 0 ? M.avionics : 0, f: mi >= 0 ? K.markerHz[mi] : 0, code: mi >= 0 ? K.markerCodes[mi] : null, key: K.markerKey };
+  const marker = { gain: mi >= 0 ? M.avionics : 0, f: mi >= 0 ? K.markerHz[mi] : 0, code: mi >= 0 ? K.markerCodes[mi] : null, key: mi >= 0 ? K.markerKeys[mi] : null };
   // the ELT heard on a COM tuned to it: a downward sweep, at that COM's volume
   const eltA = av.elt || {};
   const elt = { gain: eltA.heard ? M.avionics * clamp(num(eltA.vol, 1), 0, 1) : 0, sweep: K.eltSweep };

@@ -2,14 +2,15 @@
 // do, from the systems' outputs, the loop's air data and the frame's events. The engine's tone at its firing frequency
 // (rpm/30 for four cylinders, the blade rate of the two-blade propeller), louder with power; the starter's whine; the
 // wind with TAS²; the wheels' rumble on the ground only; the tyres' chirp from the fdm's touchdown, scaled by the sink rate
-// up to limit.sink_fps; the flap motor; the stall horn; the avionics (the marker tones and codes of AIM TBL 1-1-9, the
-// Morse idents at the AIM 1-1-7 tones, the autopilot disconnect tone and its duration, the ELT sweep); a cold flight
+// up to limit.sink_fps; the flap motor; the stall horn; the avionics (the marker tones and codes of AIM TBL 1-1-9 keyed at
+// the Instrument Flying Handbook's rates, the Morse idents at the AIM 1-1-7 tones, the autopilot disconnect tone and its
+// duration on the page's clock, the ELT sweep); a cold flight
 // through sim/loop.js heard from start to shutdown; the real systems' ident and disconnect events; purity; the audio rows.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { soundParams, audioConsts, engineF0, morsePattern, markerPattern, MIX, VOICES } from "../../site/v2/flight/audio.js";
+import { soundParams, audioConsts, engineF0, morsePattern, markerPattern, markerKey, MIX, VOICES } from "../../site/v2/flight/audio.js";
 import { makeParams } from "../../sim/params.js";
 import { createSystems } from "../../sim/systems.js";
 import { createLoop } from "../../sim/loop.js";
@@ -117,12 +118,49 @@ test("the marker beacons: AIM TBL 1-1-9's codes, keyed while the audio panel let
   assert.equal(mk(null).gain, 0, "no marker (or MKR off or muted: radios.js holds the tone back)");
   assert.equal(mk("O", false).gain, 0, "the audio panel unpowered");
   assert.equal(mk("X").gain, 0, "an unknown letter");
-  // OM dashes, MM dot dash, IM dots (AIM TBL 1-1-9)
-  const [dot, dash, gap] = P.v("audio.marker_key_s");
+  // OM dashes, MM dot dash, IM dots (AIM TBL 1-1-9), with any [dot, dash, gap] lengths
+  const [dot, dash, gap] = [1, 3, 1.5];
   assert.deepEqual(markerPattern(P.v("audio.marker_codes")[0], [dot, dash, gap]), [[dash, gap], [dash, gap], [dash, gap]]);
   assert.deepEqual(markerPattern(P.v("audio.marker_codes")[1], [dot, dash, gap]), [[dot, gap], [dash, gap], [dot, gap], [dash, gap]]);
   assert.deepEqual(markerPattern(P.v("audio.marker_codes")[2], [dot, dash, gap]), [[dot, gap], [dot, gap], [dot, gap], [dot, gap]]);
   assert.deepEqual(markerPattern("• −×−", [1, 3, 1]), [[1, 1], [3, 1], [3, 1]], "the AIM page's own signs (the × is not a sign)");
+});
+
+test("the marker keying at the Instrument Flying Handbook's rates (FAA-H-8083-15B p. 9-40): OM 2 dashes a second, MM 95 dot-dash pairs a minute, IM 6 dots a second", () => {
+  // review F2: the rates are the handbook's (verified); only the dot : dash : gap split inside each period is a game value
+  const row = P.entry("audio.marker_rate");
+  assert.deepEqual(row.value, [120, 95, 360]);
+  assert.equal(row.unit, "1/min");
+  assert.equal(row.verified, true);
+  assert.match(row.source, /FAA-H-8083-15B/); assert.match(row.source, /9-40/);
+  assert.equal(row.sourceUrl, "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf");
+  const split = P.entry("audio.marker_key_split");
+  assert.equal(split.verified, false); assert.equal(split.source, "قيمة لعبة");
+  const [sd, sD, sg] = split.value;
+  // what the handbook counts in each marker's code: OM "---" three dashes, MM ".-.-" two dot-dash pairs, IM "...." four dots
+  const counted = [3, 2, 4];
+  for (const [i, c] of ["O", "M", "I"].entries()) {
+    const m = soundParams(outOf({ audio: { markerTone: c } }), envOf(), [], null, K).marker;
+    const pat = markerPattern(m.code, m.key), period = pat.reduce((s, [a, b]) => s + a + b, 0);
+    near((counted[i] / period) * 60, row.value[i], 1e-9, `${c}: per minute`);
+    // the split: a dash sD/sd dots long, the gap after each sign sg/sd of a dot
+    near(m.key[1] / m.key[0], sD / sd, 1e-12, `${c}: dash / dot`); near(m.key[2] / m.key[0], sg / sd, 1e-12, `${c}: gap / dot`);
+    // repeated with no extra gap: the rate holds across the repeats (audio.js keyAhead lays the pattern end to end)
+    assert.ok(pat.every(([a, b]) => a > 0 && b > 0), `${c}: every sign keyed and followed by its gap`);
+  }
+  // markerKey: the shortest repeating group of the code takes 60/perMin s, shared out as the split
+  const close = (a, b, msg) => a.forEach((x, k) => near(x, b[k], 1e-12, `${msg}[${k}]`));
+  close(markerKey("---", 120, [1, 3, 1]), [0.125, 0.375, 0.125], "OM: dash + gap = 0.5 s");
+  close(markerKey(".-.-", 95, [1, 3, 1]), [1, 3, 1].map((x) => (x * 60) / 95 / 6), "MM: dot + gap + dash + gap = 60/95 s");
+  close(markerKey("....", 360, [1, 3, 1]), [1 / 12, 0.25, 1 / 12], "IM: dot + gap = 1/6 s");
+  close(markerKey("• −•−", 95, [1, 3, 1]), markerKey(".-.-", 95, [1, 3, 1]), "the AIM page's own signs");
+  close(markerKey("-..", 60, [1, 3, 1]), [1 / 8, 3 / 8, 1 / 8], "no repeat inside: the whole code (4 + 2 + 2 units) is the group");
+  assert.deepEqual(markerKey("", 95, [1, 3, 1]), [0, 0, 0]); assert.deepEqual(markerKey("---", 0, [1, 3, 1]), [0, 0, 0]);
+  assert.equal(soundParams(outOf(), envOf(), [], null, K).marker.key, null, "no marker: no keying");
+  // the old game timings missed these rates by +25 % (OM), +9 % (MM) and −7 % (IM): 0.08, 0.3, 0.1 s
+  const old = [0.08, 0.3, 0.1], codes = P.v("audio.marker_codes");
+  const oldRate = codes.map((c, i) => (counted[i] / markerPattern(c, old).reduce((s, [a, b]) => s + a + b, 0)) * 60);
+  assert.ok(oldRate.every((r, i) => Math.abs(r / row.value[i] - 1) > 0.05), `the old timings were off (${oldRate.map((r) => r.toFixed(1))})`);
 });
 
 test("Morse idents: dot 1, dash 3, 1 between signs, 3 between letters (PARIS = 43 units without the word gap); the tones of AIM 1-1-7", () => {
@@ -307,7 +345,7 @@ test("a cold flight heard through sim/loop.js: start, taxi, takeoff, flaps, touc
   assert.equal(prev.rumble.gain, 0, "standing still");
 });
 
-test("the audio rows: in the block after the last annun. row, game values unverified, the AIM's two rows verified on faa.gov", () => {
+test("the audio rows: in the block after the last annun. row, game values unverified, the AIM's two rows and the handbook's marker rates verified on faa.gov", () => {
   const ids = VALUES.values.map((r) => r.id);
   const lastAnnun = ids.reduce((k, id, i) => (id.startsWith("annun.") ? i : k), -1);
   let end = lastAnnun + 1;
@@ -322,7 +360,7 @@ test("the audio rows: in the block after the last annun. row, game values unveri
     assert.match(r.condition, /[\u0600-\u06FF]/, `${r.id}: an Arabic condition`);
     if (r.verified) {
       assert.match(r.sourceUrl, /^https:\/\/www\.faa\.gov\//, `${r.id}: a verified row read on faa.gov`);
-      assert.ok(["audio.ident_hz", "audio.marker_codes"].includes(r.id), `${r.id}: only the rows read this session are verified`);
+      assert.ok(["audio.ident_hz", "audio.marker_codes", "audio.marker_rate"].includes(r.id), `${r.id}: only the rows read on faa.gov are verified`);
     } else assert.ok(["قيمة لعبة", "تقدير"].includes(r.source), `${r.id}: ${r.source}`);
   }
   assert.equal(P.entry("audio.marker_hz").verified, false, "the marker tones are not in the AIM");

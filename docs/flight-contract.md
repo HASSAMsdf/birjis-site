@@ -2017,7 +2017,12 @@ audio.setPaused(simPaused); audio.setVolume(v); audio.mute(m);   // from the pag
   event's own `t` is not read: it is the systems' clock, which starts again at 0 with each new systems object
   (`hook.airStart()`, `hook.trim()`), while `env.t` runs on. A frame whose `env.t` is behind the last one (a restore)
   counts as no time (review F1 of lane 2).
-- Helpers: `morsePattern(morse, unit_s)`, `markerPattern(code, key)`, `MIX`, `VOICES`.
+- Helpers: `morsePattern(morse, unit_s)`, `markerPattern(code, key)`, `markerKey(code, perMin, split)`, `MIX`, `VOICES`.
+- The marker's `key` = [dot, dash, gap] s of that marker (`null` with no marker): `markerKey(code, audio.marker_rate[i],
+  audio.marker_key_split)`. The code's shortest repeating group (OM "-", MM ".-", IM ".") with each sign's gap lasts
+  60 / rate s: OM 2 dashes a second, MM 95 dot-dash pairs a minute, IM 6 dots a second (Instrument Flying Handbook,
+  FAA-H-8083-15B p. 9-40, verified); only the 1 : 3 : 1 split inside the period is a game value (review F2 of lane 2).
+  Measured in Chromium (OfflineAudioContext, `update()` every 0.05 s, 2 ms envelope): 120, 95.04 and 360.06 a minute.
 - `createAudio({ P, volume, muted, ctx?, only? })` → `{ update, unlock, attachUnlock, setVolume, mute, setPaused, state,
   dispose, context, consts }`. The context suspends while `document.hidden` and resumes after (a context the page passes
   in `ctx` is left alone). No sound files: oscillators (a `PeriodicWave` engine) and noise from a seeded generator.
