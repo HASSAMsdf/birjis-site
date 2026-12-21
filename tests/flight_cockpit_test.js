@@ -1524,6 +1524,26 @@ async function mfdChk(pg) {
         `${tag}: the quiz question keeps «(A/P TRIM DISC)» whole on one line, in order, «؟» on its left ${JSON.stringify(q)}`);
       await pu.evaluate(() => window.__flight.mode('explore'));
     }
+    // the view buttons: at every view the pressed one is inside the list (the side column of a phone on its side showed it cut in
+    // half, or not at all); on a phone on its side the list shows whole rows only (scroll snap, three rows of 44 px)
+    {
+      const bad = [];
+      for (const [n, part, label] of await pu.evaluate(() => [...document.querySelectorAll('.fl-presets [data-preset]')].map((b) => [b.dataset.preset, Number(b.dataset.part), b.textContent]))) {
+        await pu.evaluate(([n, part]) => window.__flight.camera(n, part), [n, part]); await pu.waitForTimeout(220);
+        const r = await pu.evaluate(() => {
+          const box = document.querySelector('.fl-presets'), q = box.getBoundingClientRect(), cut = []; let pressed = null;
+          for (const b of box.querySelectorAll('[data-preset]')) { const r = b.getBoundingClientRect();
+            const inside = r.top >= q.top - 0.5 && r.bottom <= q.bottom + 0.5 && r.left >= q.left - 0.5 && r.right <= q.right + 0.5;
+            const outside = r.bottom <= q.top + 0.5 || r.top >= q.bottom - 0.5 || r.right <= q.left + 0.5 || r.left >= q.right - 0.5;
+            if (!inside && !outside) cut.push(b.textContent); if (b.getAttribute('aria-pressed') === 'true') pressed = inside; }
+          return { cut, pressed };
+        });
+        if (r.pressed !== true) bad.push(`${label}: the pressed button is ${r.pressed === null ? 'missing' : 'not inside the list'}`);
+        if (o.touch && o.w > o.h && r.cut.length) bad.push(`${label}: half shown ${r.cut.join(' | ')}`);
+      }
+      ok(!bad.length, `${tag}: the pressed view button is always inside the list${o.touch && o.w > o.h ? ', and no button shows in part' : ''} ${bad.slice(0, 3).join('; ')}`);
+      await pu.evaluate(() => window.__flight.camera('eye'));
+    }
     // the near sheet with the audio jack and the cabin outlet (the eye view): no tile shows an English name as its legend, and
     // no tile name is cut (a two-line clamp cut «مضخة الوقود…», «صمام مصدر الضغط…»)
     {

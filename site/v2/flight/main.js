@@ -453,7 +453,13 @@ function openCockpit({ push = true } = {}) {
     if (had) (preBtns.find((b) => b.dataset.preset === had.preset && b.dataset.part === had.part) || preBtns.find((b) => b.dataset.preset === had.preset))?.focus({ preventScroll: true });
   }
   on(preBox, "click", (e) => { const b = e.target.closest("[data-preset]"); if (b) { rig.setPreset(b.dataset.preset, { part: Number(b.dataset.part) || 0 }); S.ui.feedback(); } });
-  const syncPresets = () => { for (const b of preBtns) { const v = String(b.dataset.preset === rig.preset && Number(b.dataset.part) === rig.part); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); } };
+  // the pressed view button is scrolled into the list's view, the list only (the side column of a phone on its side cut it in half)
+  const reveal = (b) => {
+    const r = b.getBoundingClientRect(), q = preBox.getBoundingClientRect();
+    if (r.top < q.top || r.bottom > q.bottom) preBox.scrollTop += r.top < q.top ? r.top - q.top - 6 : r.bottom - q.bottom + 6;
+    if (r.left < q.left || r.right > q.right) preBox.scrollLeft += r.left < q.left ? r.left - q.left - 12 : r.right - q.right + 12;
+  };
+  const syncPresets = () => { for (const b of preBtns) { const v = String(b.dataset.preset === rig.preset && Number(b.dataset.part) === rig.part); if (b.getAttribute("aria-pressed") !== v) { b.setAttribute("aria-pressed", v); if (v === "true") reveal(b); } } };
   S.off.push(rig.onChange((ev) => { S.relayout = true; S.dirty = true; if (ev.phase === "resize") renderPresets(); if (ev.phase === "start" || ev.phase === "resize") syncPresets(); }));
   renderPresets();
   syncPresets();
