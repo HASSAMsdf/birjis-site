@@ -1783,7 +1783,8 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
   ground })` with the chocks in, `loop = createLoop({ ..., arrays: ARR })` (`ARR.checklists`: the MFD checklist file of a
   subscriber, through `loop.setArrays(ARR)`), and `hook = createSimHook({ P, loop, world, makeSys, onSys })`; `onSys`
   re-wires the modes, the displays and the cards to the new systems.
-- The frame: `dt = min(since the last frame, MAX_FRAME)`; `n = loop.advance(dt)`; `S.t = loop.t`;
+- The frame: `dt = min(since the last frame, MAX_FRAME)`; `n = loop.advance(dt)` (at most `MAX_STEPS` = 8 steps, 66.7 ms of
+  flight: below 15 frames a second the flight runs slower than real time, review F4 of the free-flight core); `S.t = loop.t`;
   `toasts(loop.events("sys"))`; `modes.tick(dt)`; `rig.update(dt)`; `displays.tick(now, view())`; `cockpit.update(sys.sw,
   sys.out, …)`; `ui.update(sys)` when `n > 0`; a render when anything changed. The fdm's events stay in the queue for
   `__sim.events()` (nothing on the page reads them yet).
@@ -2391,7 +2392,10 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   0.07 m off the centreline. Events: `liftoff`, `touchdown` only. Wind calm.
 
 ### Measured (Chromium, SwiftShader: not GPU numbers)
-- 1280x800, quality high: ≈ 6–7 frames a second; the sim runs at ≈ 0.43–0.5 of real time (the 0.25 s frame cap). World
+- 1280x800, quality high: ≈ 6–7 frames a second; the sim runs at ≈ 0.43–0.5 of real time (review F4: the cap that bites is
+  `MAX_STEPS` = 8 steps a frame, 66.7 ms of flight, so below 15 frames a second the flight runs slow; `MAX_FRAME` 0.25 s bites
+  only below 4. Kept at 8 on purpose: more steps a frame make a slow device's frames heavier still; no hint to the player
+  yet). World
   72 k triangles; 33 draw calls in the seat (12 the world's), 29 outside; the exterior 17 meshes, 16 draw calls, built
   in 170–190 ms. 844x390, quality low: ≈ 18–20 frames a second at real time, world ≈ 22 k triangles. The flight bundle
   grew from 1.45 MB to 1.54 MB.
@@ -2406,7 +2410,7 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   13.4 / 13.6 ms (phone lineup / cruise), 11.5 / 13.4 ms (desktop); with the software canvas raster 14.0–19.3 ms. The sim
   is ≈ 5.6–5.9 ms for two steps at p95 (≈ 1–1.5 ms a step at p50; spread over avionics, systems, radios, aero, gear and
   allocation, no single hot spot), the displays 6.8–9.4 ms at p95 (the MFD painter ≈ 3–4 ms of JS, mostly `fillText` of
-  the map labels and top bar, then the terrain raster). The frame as run takes 8 steps (the 0.25 s cap), so the sim stage
+  the map labels and top bar, then the terrain raster). The frame as run takes 8 steps (the `MAX_STEPS` cap, review F4), so the sim stage
   is 8.6–16 ms p50 there. Render (software WebGL) 31–48 ms p50 in the seat, 3 ms outside; frame interval 100–117 ms on the
   phone, 200–250 ms on the desktop.
 
