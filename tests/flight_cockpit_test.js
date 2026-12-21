@@ -60,6 +60,8 @@ const MODES_STUB = {
 const SIZES_ALL = [{ w: 360, h: 800, touch: true }, { w: 390, h: 844, touch: true }, { w: 844, h: 390, touch: true }, { w: 1280, h: 800, touch: false }];
 // FLIGHT_SIZES=1280x800[,390x844] runs the per-size part at those sizes only (a quicker look while working; the full run uses all four)
 const SIZES = process.env.FLIGHT_SIZES ? SIZES_ALL.filter((o) => process.env.FLIGHT_SIZES.split(',').includes(`${o.w}x${o.h}`)) : SIZES_ALL;
+// FLIGHT_ONLY=boards runs only the block of the picture boards' UI issues (step L1c; a quick look while working)
+const ONLY = process.env.FLIGHT_ONLY || '';
 const DESK = SIZES_ALL.find((o) => !o.touch);
 const NEAR_CAP = 8;   // site/v2/flight/main.js: an ad hoc cluster's sheet lists at most this many elements (plus the keys on a wheel it holds)
 const operable = (c) => c.type !== 'display';
@@ -404,7 +406,7 @@ async function mfdChk(pg) {
     return !same(after, before) ? '' : `sheet: ${key} stayed ${JSON.stringify(before)}`;
   }
 
-  for (const o of SIZES) {
+  for (const o of ONLY ? [] : SIZES) {
     const tag = `${o.w}x${o.h}`;
     const pg = await open({ ...o, paid: false });
     // ---- start screen
@@ -939,7 +941,7 @@ async function mfdChk(pg) {
   }
 
   // ---- the five modes (1280x800): a visitor sees the lock, a subscriber runs them
-  {
+  if (!ONLY) {
     const o = DESK;
     const pv = await open({ ...o, paid: false });
     await pv.click('[data-enter]'); await pv.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
@@ -1101,7 +1103,7 @@ async function mfdChk(pg) {
 
   // ---- the five modes on the new data (step B6, decision ق72), both variants, a subscriber. The checklist stub carries the real
   // steps' hotspot ids, read here from content/c172/cockpit-modes.json (ids and panels only: its texts stay placeholders)
-  {
+  if (!ONLY) {
     const o = DESK, MD = await import(pathToFileURL(path.join(ROOT, 'site/v2/flight/modes.js')).href);
     const HSL = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit.json'), 'utf8')).hotspots;
     const PAIDT = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit-modes.json'), 'utf8'));
@@ -1283,7 +1285,7 @@ async function mfdChk(pg) {
   // ---- motion on (390x844 and 1280x800, no reduced motion): the sheet slides up for 0.24 s. A toast already showing when a sheet
   // opens, and one that comes while it is open, sit above the sheet (its layout top), during the slide and after it. The review of
   // B5: the toast was placed from the sliding sheet's top (still below the screen), so with motion on it stayed over the sheet.
-  for (const o of [SIZES_ALL[1], DESK]) {
+  for (const o of ONLY ? [] : [SIZES_ALL[1], DESK]) {
     const tag = `${o.w}x${o.h}`, pm = await open({ ...o, paid: false, motion: true });
     await pm.click('[data-enter]'); await pm.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pm.waitForTimeout(300);
     const motionOn = await pm.evaluate(() => matchMedia('(prefers-reduced-motion: no-preference)').matches);
@@ -1328,7 +1330,7 @@ async function mfdChk(pg) {
 
   // ---- page details (1280x800, a visitor): the honest start card, the altimeters at the field elevation, the airspeed at a stop,
   // the toasts (Latin names in <bdi>, LOW VACUUM not told on the ramp with the engine stopped), the GYRO flag of the vacuum standby AI
-  {
+  if (!ONLY) {
     const o = DESK;
     const pd = await open({ ...o, paid: false });
     const card = await pd.evaluate(() => (document.querySelector('[data-enter] p') || {}).textContent || '');
@@ -1460,8 +1462,29 @@ async function mfdChk(pg) {
     await pd.context().close();
   }
 
+  // ---- the picture boards' UI issues (step L1c: what the curators of the owner's picture boards found), a subscriber at 390x844, 844x390
+  // and 1280x800: each check below failed before its fix
+  for (const o of [SIZES_ALL[1], SIZES_ALL[2], DESK]) {
+    const tag = `${o.w}x${o.h} boards`, pu = await open({ ...o, paid: true });
+    await pu.click('[data-enter]'); await pu.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pu.waitForTimeout(300);
+    // the card's «تحكّم به بأزرار كبيرة» button is a button of its own: the flight controls' overlay class (.fl-ctl, decision ق126)
+    // made it absolute, click-through and borderless
+    {
+      await pu.evaluate(() => window.__flight.card('stby_batt')); await pu.waitForTimeout(100);
+      const b = await pu.evaluate(() => { const e = document.querySelector('.fl-card [data-control]'); if (!e) return null; e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        return { hit: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === e, pos: cs.position, pe: cs.pointerEvents, border: cs.borderTopWidth, w: Math.round(r.width), h: Math.round(r.height) }; });
+      ok(b && b.hit && b.pos === 'static' && b.pe !== 'none' && b.border !== '0px' && b.w >= 44 && b.h >= 44, `${tag}: the card's control button is a real, clickable button ${JSON.stringify(b)}`);
+      if (b && b.hit) { await pu.click('.fl-card [data-control]'); await pu.waitForTimeout(100); }
+      const sh = (await st(pu)).sheet;
+      ok(same(sh, ['stby_batt']), `${tag}: the card's control button opens the element's sheet ${JSON.stringify(sh)}`);
+      await closeAll(pu);
+    }
+    ok(!pu._errs.length, `${tag}: no console or page error ${pu._errs.slice(0, 3).join(' | ')}`);
+    await pu.context().close();
+  }
+
   // ---- no WebGL: a message with the flat cockpit's link, no error
-  {
+  if (!ONLY) {
     const pn = await open({ ...SIZES_ALL[0], paid: false, nogl: true });
     await pn.click('[data-enter]'); await pn.waitForTimeout(300);
     const m = await pn.evaluate(() => ({ box: !!document.querySelector('.fl-nogl'), link: (document.querySelector('.fl-nogl a') || {}).getAttribute?.('href'), app: !!document.querySelector('.fl-app'), screen: window.__flight.screen }));

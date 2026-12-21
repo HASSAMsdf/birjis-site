@@ -191,6 +191,8 @@ test("card: names (English dir=ltr), live state, fn_ar first when present, «ا�
   assert.match(withFn, /ماذا يفعل:<\/span> يصل البطارية &lt;b&gt;/);
   assert.match(withFn, /<details class="fl-read"><summary>/);
   assert.match(withFn, /data-control/);
+  // its class is its own: .fl-ctl is the flight controls' overlay (controls.js), which made the button absolute and click-through (L1c)
+  assert.doesNotMatch(withFn, /class="[^"]*\bfl-ctl\b/);
   // a fact token in a hotspot text is replaced by its verified value (embed.js factTxt), never shown raw
   const lowVolts = cardHTML(C.cb_alt_field, { hotspot: HS.cb_ess_bus, sys, facts: FACTS });
   assert.doesNotMatch(lowVolts, /\{\{fact:/);

@@ -427,7 +427,7 @@ export function cardHTML(c, { hotspot = null, sys = null, facts = {}, values = n
   return `<div class="fl-card-head"><h3 class="fl-card-t"${titleId ? ` id="${esc(titleId)}"` : ""}>${esc(c.name_ar)}</h3><button type="button" class="fl-x" data-close aria-label="أغلق البطاقة">×</button></div>
 <p class="fl-en" dir="ltr" lang="en">${esc(c.name_en)}</p>
 <p class="fl-state" data-state aria-live="off">${stateHTML(stateOf(c, sys))}</p>
-${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts, values)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts, values)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
+${fn ? `<p class="fl-fn"><span class="fl-k">ماذا يفعل:</span> ${factTxt(fn, facts, values)}</p>` : ""}${c.note_ar ? `<p class="fl-note">${factTxt(c.note_ar, facts, values)}</p>` : ""}${about}${control ? `<button type="button" class="btn ghost fl-card-ctl" data-control>تحكّم به بأزرار كبيرة</button>` : ""}`;
 }
 
 // a sheet's zoom buttons (pure): handlers.zoom = a function (one «كبّر المنطقة», or handlers.zoomLabel) or [{ label, ids?, fn }] (one
@@ -453,7 +453,7 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-read) summary{cursor:pointer;min-block-size:44px;display:flex;align-items:center;color:var(--accent,#FFB23E)}
 :where(.fl-read) p{margin:0 0 8px}
 :where(.fl-x){min-inline-size:44px;min-block-size:44px;border:1px solid var(--line,#27272A);border-radius:12px;background:transparent;color:var(--ink,#FAFAFA);font:inherit;font-size:20px;line-height:1;cursor:pointer}
-:where(.fl-ctl){margin-block-start:4px}
+:where(.fl-card-ctl){margin-block-start:4px}   /* not .fl-ctl: that is the flight controls' overlay (controls.js, flight.css) */
 :where(.fl-sheet){position:fixed;inset-inline:0;inset-block-end:0;z-index:40;max-block-size:min(72vh,72dvh);overflow:auto;overscroll-behavior:contain;background:var(--panel2,#18181B);border-block-start:1px solid var(--line,#27272A);border-start-start-radius:20px;border-start-end-radius:20px;padding-block:12px max(16px,env(safe-area-inset-bottom));padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));box-shadow:0 -10px 30px rgba(0,0,0,.35)}
 :where(.fl-sheet:not([hidden])){animation:fl-up .24s ease-out}
 @keyframes fl-up{from{transform:translateY(100%)}to{transform:none}}
