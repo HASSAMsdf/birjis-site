@@ -1934,3 +1934,92 @@ const info = renderLayered(renderer, world, scene, camera);   // { calls, triang
 
 #### Not drawn
 Holding-position signs (ق133: AC 150/5340-18 not read), runway and taxiway edge lights, curved taxiway fillets, shadows.
+
+### W8–W9: the aircraft from outside, the outside cameras and the sounds as built (ق135–ق137)
+Files: `site/v2/flight/exterior.js` (three.js) with its pure numbers in `site/v2/flight/world_ext.js`;
+`site/v2/flight/extcam.js` (pure); `site/v2/flight/audio.js` (`soundParams` and its helpers pure, `createAudio` WebAudio).
+Tests: `tests/sim/world_ext.test.mjs` (12), `tests/sim/extcam.test.mjs` (8), `tests/sim/audio.test.mjs` (12). None is
+imported by `main.js` yet: the core step wires them (below). New rows: `ext.*`, `cam.*`, `audio.*` in the block after the
+last `annun.` row (all game values except `audio.ident_hz` and `audio.marker_codes`, read in the AIM on faa.gov).
+
+#### `exterior.js` and `world_ext.js` (W8, ق135)
+```js
+import { createExterior } from "./exterior.js";
+import { extInputs } from "./world_ext.js";
+const ext = createExterior({ P, renderer, quality: phone ? "low" : "high" });   // buildC172() merged: 17 meshes
+world.scene.add(ext.group);                     // world.scene's coordinates (world.origin taken off)
+ext.setTime("day");                             // with world.setTime: reflections, glow size, disc brightness
+// every frame, after world.update:
+ext.update({ t: kin.t, dt, kin, origin: world.origin,
+             inp: extInputs(sys.out, loop.servo, { nose_deg: fdm.detail().gear.nose_deg }),
+             wheels: fdm.detail().gear.wheels });   // gnd_h defaults to kin.gnd.h_m
+```
+- `kin = fdm.kin()`. The model sits where the flight model says: `modelToWorld(P, kin, noseX)` → `{ A, b }`,
+  `poseElements(P, kin, noseX, origin)` (a Matrix4's elements, origin off). The CG of the model is `pos_w`.
+- Surfaces by `surfaceAngles(P, c)`, the same rows and lines as `sim/aero.js` (elevator with the trim, tab, ailerons,
+  rudder, flaps, nose steer); `extInputs` adds `loop.servo` (`elevator + ap_elev`, `aileron + ap_ail`) as `sim/loop.js`.
+- Propeller: `propStep` (`PROP_SPIN`), disc above `ext.prop_disc_rpm` (back below 0.9 of it). Lamps from
+  `sys.out.pwr.lights` (`lampStates`, `flashOn`: a flash between two frames is drawn). Wheels: `comp_m` per wheel id.
+- `ext.setVisible(view.showExterior)`, `ext.stats()` → `{ meshes, drawCalls, triangles, lamps, discOn, srcMeshes,
+  buildMs }`, `ext.lampWorld()`, `ext.modelToWorld(kin, m)`, `ext.noseX`, `ext.dispose()`.
+- Measured (SwiftShader, not GPU numbers): the aircraft 16 draw calls in the air, 17 near the ground (the shadow), 19,165
+  triangles; with the world 28–29 calls and ~100 k triangles at 1280×800 and 844×390 (both pictures used the world's
+  `quality: "high"`). Build 180–320 ms once (64 source meshes).
+
+#### `extcam.js` (W8, ق136)
+```js
+import { createExtCam } from "./extcam.js";
+import { cameraPose } from "./world_frame.js";
+const cam = createExtCam(P, { world: WORLD, heightAt: ground.height,
+                              reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches, mode: "cockpit" });
+// every frame: the cockpit rig (camera.js) runs as today, then
+const kin = fdm.kin();
+const cp = cameraPose(P, kin, camera.position.toArray(), camera.quaternion.toArray());
+const view = cam.update(dt, { kin, cockpitPose: { ...cp, fov: camera.fov }, viewport: { w: canvas.clientWidth, h: canvas.clientHeight } });
+world.update(view.eye, dt, { quat: view.quat, fov: view.fov, aspect, viewportH: canvas.clientHeight, near: view.near ?? undefined });
+// (renderLayered draws the cockpit `scene` with the rig's `camera`; when drawCockpit is true view.eye/quat are the rig's own)
+ext.setVisible(view.showExterior);
+ext.update({ /* as above */ });
+if (view.drawCockpit) renderLayered(renderer, world, scene, camera);   // fully in the cockpit: world + cockpit layer
+else world.render(renderer);                                           // chase, tower, or any move between modes
+```
+- `view = { mode, eye, quat, fov, near, drawCockpit, showExterior, tween, airport }`; `near` is 0.25 (chase), 1 (tower)
+  or `null` (cockpit: world.js's own). `world.update` already sets `world.camera` from `eye`, `quat`, `fov`, `near`.
+- Modes `MODES = ["cockpit", "chase", "tower"]`: `cam.setMode(name, { instant })`, `cam.cycle()` (the camera button);
+  `TWEEN_S` 0.5 s eased (camera.js's own), a cut with `reducedMotion` (re-create or `setState` when the media query
+  changes). Drags: in `chase` to `cam.look(dx, dy)`, in `cockpit` to the rig as today; `cam.resetLook()`.
+- Chase: `cam.chase_m` [14 m behind, 3.5 m up], `cam.chase_tau_s` 0.6, `cam.chase_fov_deg` 50, `cam.min_agl_m` 1.5;
+  level horizon; snap on a jump > 300 m or dt > 1 s. Tower: the nearest airport's tower at its `eye_h_m`
+  (`data/world.json`), else `cam.roof_eye_m` above the tallest roof, else above the field; the span fills
+  `cam.tower_frame` of the screen, fov held to `cam.tower_fov_deg` [1.2, 50]. `cam.towerEye(kin)`, `cam.state()`,
+  `cam.setState(s)` (plain JSON), `cam.lookAngles()`.
+- The cockpit eye, its presets and `rig.look` stay in `camera.js`: `extcam` only reads the rig's pose.
+
+#### `audio.js` (W9, ق137)
+```js
+import { createAudio, soundParams, audioConsts } from "./audio.js";
+const K = audioConsts(P);
+const audio = createAudio({ P, volume: settings.volume, muted: settings.muted });   // the page keeps both (settings.js)
+audio.attachUnlock(document);           // the context is made in the first pointerdown / keydown / touchend
+let snd = null;
+// every frame, with the SAME drained events the page shows as toasts (one loop.events() call per frame):
+const evs = loop.events();
+snd = soundParams(sys.out, { ...loop.env, horn: fdm.sens().horn }, evs, snd, K);
+audio.update(snd);                      // false (nothing) before the first gesture
+audio.setPaused(simPaused); audio.setVolume(v); audio.mute(m);   // from the page's controls
+```
+- `soundParams(out, env, events, prev, K)` → `{ t, engine: { gain, f0, harm, noiseGain, noiseLp }, starter, wind, rumble,
+  flap, horn, apDisc, marker: { gain, f, code, key }, elt: { gain, sweep }, triggers: [{ voice: "chirp" | "ident", … }],
+  state }` (plain JSON). `f0 = engineF0(rpm, K)` = rpm/30. Events read: fdm `touchdown` (`sink_fps`: one chirp a frame,
+  full at `limit.sink_fps`), sys `sound` with `sound: "ident"` (`radio`, `morse`, `vol`) and `"ap_disconnect"` (`on`,
+  `dur_s`). The marker from `out.av.audio.markerTone` ("O" | "M" | "I"), the ELT from `out.av.audio.elt`.
+- Helpers: `morsePattern(morse, unit_s)`, `markerPattern(code, key)`, `MIX`, `VOICES`.
+- `createAudio({ P, volume, muted, ctx?, only? })` → `{ update, unlock, attachUnlock, setVolume, mute, setPaused, state,
+  dispose, context, consts }`. The context suspends while `document.hidden` and resumes after (a context the page passes
+  in `ctx` is left alone). No sound files: oscillators (a `PeriodicWave` engine) and noise from a seeded generator.
+- Measured in Chromium (OfflineAudioContext, 48 kHz, last second of 2 s): the engine's spectral peak at 26.668, 49.998
+  and 80.002 Hz for 800, 1500 and 2400 rpm.
+
+#### Not done in W8–W9
+Not wired into `main.js`; the lamps light no ground; the G1000 alert sounds (`alertTone`, chimes, altitude alert) are not
+voiced; the outside aircraft is hidden while a move from or to the cockpit has the eye inside the airframe.
