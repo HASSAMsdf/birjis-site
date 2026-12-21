@@ -595,6 +595,13 @@ export function createCockpit(opts = {}) {
     gb.box([hx + t / 2, 0, z], [t, 2 * hy, 0.0015], null); gb.box([-hx - t / 2, 0, z], [t, 2 * hy, 0.0015], null);
     const g = gb.geometry(); g.deleteAttribute("normal"); g.applyMatrix4(b.m); return g;
   }
+  // a round dial (the 2017-2022 standby gauges): a ring just outside its rim, not a square frame. A square on the panel plane looks
+  // tilted beside the round dial in a slanted view and cut across the rim (its sides at the dial's radius): the picture boards
+  function ringGeometry(b) {
+    const r0 = b.h[0] + 7 * s, t = Math.max(0.0025, 0.05 * Math.min(b.h[0], b.h[1]));
+    const ring = new THREE.RingGeometry(r0, r0 + t, 48, 1), g = posOnly(ring); ring.dispose();   // position only, not indexed: merges with the others
+    g.translate(0, 0, b.h[2] + 0.0008); g.applyMatrix4(b.m); return g;
+  }
   const GROW = new THREE.Matrix4().makeScale(1.06, 1.06, 1.06);
   function rebuildHighlight(kind) {
     const m = hlMesh[kind], ki = HIGHLIGHT_KINDS.indexOf(kind), geos = [];
@@ -602,7 +609,7 @@ export function createCockpit(opts = {}) {
       if (!e.ok || !hl[kind].has(e.id) || rankOf(e.id) !== ki) continue;
       const parts = e.slots.filter((sl) => !sl.hidden && sl.kind !== "lamp");
       if (parts.length) for (const sl of parts) { const g = kinds[sl.kind].pos.clone(); g.applyMatrix4(mul(sl.matrix.clone(), GROW)); geos.push(g); }
-      else for (const bx of e.boxes) for (const b of bx) geos.push(frameGeometry(b));
+      else for (const bx of e.boxes) for (const b of bx) geos.push(e.c.art === "gauge" ? ringGeometry(b) : frameGeometry(b));
     }
     owned.geo.delete(m.geometry); m.geometry.dispose();
     m.geometry = G(geos.length ? mergeGeometries(geos) : new THREE.BufferGeometry()); geos.forEach((g) => g.dispose());

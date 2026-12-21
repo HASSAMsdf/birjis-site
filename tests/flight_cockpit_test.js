@@ -1606,6 +1606,29 @@ async function mfdChk(pg) {
         `${tag}: a toast's Latin names read «A, B»: each comma against the name on its left, a space before the next («${c.text}» ${JSON.stringify(c.commas)})`);
       await pu.evaluate((s) => window.__flight.sys.restore(s), snap); await pu.waitForTimeout(100);
     }
+    if (!o.touch) {   // 2017-2022: the highlight of a round standby dial is a ring just outside its rim, centred on it (it was a square on the
+      // panel plane, its sides at the dial's radius: tilted beside the dial in a slanted view and cut across the rim)
+      await pu.evaluate(() => window.__flight.variant('2017-2022')); await pu.waitForTimeout(200);
+      await pu.evaluate(() => window.__flight.camera('panel', 1)); await pu.waitForTimeout(900);
+      const res = {};
+      for (const id of ['sb_asi', 'sb_ai', 'sb_alt']) {
+        const h = (await pu.evaluate(() => window.__flight.hits())).find((x) => x.ids.length === 1 && x.ids[0] === id);
+        if (!h) { res[id] = 'no own button'; continue; }
+        await pu.mouse.move(h.left + h.width / 2, h.top + h.height / 2); await pu.waitForTimeout(200);
+        res[id] = await pu.evaluate((id) => {
+          const F = window.__flight, L = F.cockpit.layout, c = F.controls.controls.find((x) => x.id === id), f = L.frame(c, 0), r0 = f.w / 2 + 7 * L.s;
+          const g = F.cockpit.group.getObjectByName('highlight-select'), p = g.geometry.attributes.position;
+          if (!g.visible || !p || !p.count) return { sel: F.state().highlights.select, none: true };
+          let dMin = Infinity, dMax = 0, zMin = Infinity;
+          for (let i = 0; i < p.count; i++) { const dx = p.getX(i) - f.p[0], dy = p.getY(i) - f.p[1], d = Math.hypot(dx, dy); dMin = Math.min(dMin, d); dMax = Math.max(dMax, d); zMin = Math.min(zMin, p.getZ(i)); }
+          return { sel: F.state().highlights.select, rim: +r0.toFixed(4), dMin: +dMin.toFixed(4), dMax: +dMax.toFixed(4) };
+        }, id);
+      }
+      await pu.screenshot({ path: path.join(SHOTS, `${tag}-sb-highlight.png`) });
+      await pu.mouse.move(5, 5); await pu.evaluate(() => { window.__flight.variant('2023+'); window.__flight.camera('eye'); }); await pu.waitForTimeout(200);
+      ok(Object.entries(res).every(([id, r]) => r && r.sel && r.sel.includes(id) && r.dMin >= r.rim - 1e-4 && r.dMax <= r.rim + 0.0045),
+        `${tag}: 2017-2022 the standby dials' highlight is a ring just outside the rim, not a square across it ${JSON.stringify(res)}`);
+    }
     if (!o.touch) {   // an annunciation that goes off leaves the toast on show: master ON tells OIL PRESSURE; the engine started at once
       // (primed, cranked until it runs, 15 s of the systems in one go), the toast no longer lists OIL PRESSURE, nor LOW VOLTS of the
       // cranking, both off now (it kept them until its time ran out)
