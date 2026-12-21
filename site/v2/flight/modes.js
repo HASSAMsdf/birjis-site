@@ -4,7 +4,7 @@
 //
 // createModes({ root, controls, hotspots, cockpit, rig, sys, ui, paid, loadModes, facts, store, variant, P? }) ->
 //   { set(name), name, onTap(id) -> bool, onGroup(groupId, ids) -> bool, tick(dt), state(), setPaid(p), setSys(sys),
-//     setVariant(v), destroy() }
+//     setVariant(v), setLive(fn), destroy() }
 //   root      the element the mode tabs and the mode box are drawn in (main.js places it)
 //   controls  data/cockpit-controls.json (or its array) · hotspots content/c172/cockpit.json (or its array)
 //   cockpit   { setHighlight(ids, kind "select"|"step"|"ok"|"no") }: an empty ids array clears that kind
@@ -24,6 +24,11 @@
 //   (paid) the values the displays should show instead of the flight state, while the systems keep running:
 //   { air: { ias_kt, tas_kt, gs_kt, alt_ft, vs_fpm, pitch_deg, roll_deg, hdg_deg, trk_deg, slip, turn_dps }, sb: { ias_kt, alt_ft,
 //   pitch_deg, roll_deg }, rpm, vs_true_fpm, altStaticApplied, source: "sim"|"fail" }; null otherwise.
+// setLive(fn): free flight (main.js, review F1 of the free-flight core): fn() → { turn_dps, vsi_fpm, vs_fpm, lag } of the aircraft
+//   flying. While set, simView is always null (the displays show the aircraft, never the sliders), the simulation mode has no
+//   sliders and its line (turn rate, the standard-rate chip, the VSI against the true vertical speed) reads the aircraft, the
+//   failures act on the flying aircraft's systems as on the cockpit screen, and the hints leave out the line that says the
+//   displays draw a representative flight. null (the cockpit screen) = the sliders, as before.
 import { esc, bidi, factHTML, controlsList, hotspotList } from "./ui.js";
 import { isaSigma, G0, KT } from "../../../sim/atmosphere.js";
 import { indicatedAirspeed } from "../../../sim/airdata.js";
@@ -134,21 +139,21 @@ export function engineOffHint(sys) {
   return on.length ? [`المحرك متوقف فعلاً في هذا الوضع والشاشات تعرض طيراناً تمثيلياً فقط، لذلك ضغط الزيت صفر وظهور <bdi dir="ltr">${on.join(", ")}</bdi> متوقَّع وليس عطلاً.`] : [];
 }
 // the hints of the failures mode: [text] for each failure that is on but cannot show its effect in this state, then engineOffHint
-export function failHints(sys, variant) {
+export function failHints(sys, variant, { live = false } = {}) {
   const out = (sys && sys.out) || {}, lines = [];
   if (failList(variant).includes("vac") && failIsOn(sys, "vac") && out.eng && !out.eng.running) lines.push("المحرك متوقف، فالفاكيوم صفر أصلاً: شغّل المحرك لترى أثر العطل على الأفق الاحتياطي.");
   if (failIsOn(sys, "backup") && out.pwr && !out.pwr.pfd) lines.push("الكهرباء مقطوعة عن الشاشتين: شغّل <bdi>BAT</bdi> لترى أثر الزر.");
-  return [...lines, ...engineOffHint(sys)];
+  return live ? lines : [...lines, ...engineOffHint(sys)];   // in free flight the displays show the aircraft: no «representative flight» line
 }
 // the hint of the simulation mode: the sliders drive what the displays draw. One screen without power is no loss (the other one
 // goes to the reversionary PFD with the engine strip, out.disp.reversion), so the hint is for both dark; the 2017-2022 standby
 // dials need no power and show the sliders anyway
 // both screens dark: say so; in 2017-2022 the standby airspeed and altimeter need no power, but the standby attitude indicator
 // turns on the engine's vacuum and shows its GYRO flag below sys.gyro_flag_vac_inhg (review B6-B R9; main.js aiFlag)
-export function simHints(sys, variant, P) {
+export function simHints(sys, variant, P, { live = false } = {}) {
   const o = (sys && sys.out) || {}, pw = o.pwr || null, lines = [];
   if (!pw) return lines;
-  if (pw.pfd || pw.mfd) return engineOffHint(sys);
+  if (pw.pfd || pw.mfd) return live ? [] : engineOffHint(sys);
   let sb = "";
   if (variant === "2017-2022") {
     const gyroMin = P && typeof P.v === "function" ? P.v("sys.gyro_flag_vac_inhg") : Infinity;
@@ -322,6 +327,9 @@ export function createModes(o = {}) {
 
   // simple simulation and failures: the six sliders of embed.js set what the displays show (state().simView) while the systems run
   const S = { ias: 90, alt: 3000, pitch: 2, roll: 0, hdg: 90, vs: 0, rpm: 2300, vsShown: 0, rate: 0 };
+  let live = null;   // free flight: () => the flying aircraft's readings (setLive); the sliders and simView are not used then
+  const LV = { rate: 0, vsShown: 0, vs: 0, lag: false };   // the last readings of the aircraft (live), for the mode's line
+  const LIVE_NOTE = "في الطيران الحر تعرض الشاشات طائرتك كما تطير، لذلك لا منزلقات هنا (هي في شاشة القمرة). هذا السطر من طيرانك الآن:";
   let failLast = "", outAcc = 0, outHtml = "", hintHtml = "";
   const failOn = (f) => failIsOn(sys, f);
   const FAILS = () => failList(variant).map((f) => [f, FAIL_AR[f]]);
@@ -329,7 +337,10 @@ export function createModes(o = {}) {
   function simUI(m) {
     const T = texts();
     const sl = (k, label, min, max, step = 1) => `<label class="field">${label} <output data-o="${k}"><bdi dir="ltr">${S[k]}</bdi></output><input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${S[k]}"></label>`;
-    if (m === "sim") {
+    if (m === "sim" && live) {
+      box.innerHTML = `${T ? `<p class="muted">${factHTML(T.sim_intro_ar, FA)}</p>` : waitBox()}
+<p class="muted" data-live-note>${LIVE_NOTE}</p><p class="muted" data-sim-out></p><p class="muted" data-sim-hint></p>`;
+    } else if (m === "sim") {
       box.innerHTML = `${T ? `<p class="muted">${factHTML(T.sim_intro_ar, FA)}</p>` : waitBox()}
 <div class="sims">${sl("ias", "السرعة <bdi>IAS (kt)</bdi>", 0, 170)}${sl("alt", "الارتفاع <bdi>(ft)</bdi>", 0, 12000, 50)}${sl("pitch", "الميل الطولي <bdi>°</bdi>", -20, 20)}${sl("roll", "الميلان <bdi>°</bdi>", -45, 45)}${sl("vs", "معدل الصعود <bdi>(ft/min)</bdi>", -1500, 1500, 50)}${sl("rpm", "<bdi>RPM</bdi>", 0, 2800, 10)}</div>
 <p class="muted" data-sim-out></p><p class="muted" data-sim-hint></p>`;
@@ -353,7 +364,7 @@ export function createModes(o = {}) {
   }
   function syncFails() {
     for (const b of box.querySelectorAll("[data-f]")) { const v = String(failOn(b.dataset.f)); if (b.getAttribute("aria-pressed") !== v) b.setAttribute("aria-pressed", v); }
-    hint("[data-fail-hint]", failHints(sys, variant));
+    hint("[data-fail-hint]", failHints(sys, variant, { live: !!live }));
   }
   function hint(sel, lines) {
     const h = box.querySelector(sel);
@@ -364,14 +375,15 @@ export function createModes(o = {}) {
   function renderOut() {
     const o = box.querySelector("[data-sim-out]");
     if (!o) return;
-    const r = S.rate, chip = STD && Math.abs(Math.abs(r) - STD) < 0.3 ? ' <span class="chip ok">انعطاف بالمعدل القياسي</span>' : "";
-    const html = `معدل الانعطاف <bdi dir="ltr">${r.toFixed(1)}°/s</bdi>${chip} · <bdi>VSI</bdi> يُظهر <bdi dir="ltr">${Math.round(S.vsShown)}</bdi> من <bdi dir="ltr">${S.vs}</bdi> <bdi dir="ltr">ft/min</bdi>${TAU > 0 ? " (يتأخر قليلاً)" : ""}`;
+    const R = live ? LV : S, lag = live ? LV.lag : TAU > 0;   // free flight: the aircraft's own turn rate and VSI
+    const r = R.rate, chip = STD && Math.abs(Math.abs(r) - STD) < 0.3 ? ' <span class="chip ok">انعطاف بالمعدل القياسي</span>' : "";
+    const html = `معدل الانعطاف <bdi dir="ltr">${r.toFixed(1)}°/s</bdi>${chip} · <bdi>VSI</bdi> يُظهر <bdi dir="ltr">${Math.round(R.vsShown)}</bdi> من <bdi dir="ltr">${Math.round(R.vs)}</bdi> <bdi dir="ltr">ft/min</bdi>${lag ? " (يتأخر قليلاً)" : ""}`;
     if (html !== outHtml) { outHtml = html; o.innerHTML = html; }
     const a = box.querySelector('input[data-k="alt"]'), ao = box.querySelector('[data-o="alt"] bdi');   // the altitude follows the set VS
     if (a && document.activeElement !== a) { const v = String(Math.round(S.alt / 50) * 50); if (a.value !== v) a.value = v; if (ao && ao.textContent !== v) ao.textContent = v; }
   }
   function simView() {
-    if (!PAID || (modeName !== "sim" && modeName !== "fail")) return null;
+    if (!PAID || live || (modeName !== "sim" && modeName !== "fail")) return null;
     return simViewOf(S, sys && sys.out, P, modeName);
   }
 
@@ -423,11 +435,16 @@ export function createModes(o = {}) {
     if (modeName === "check" && CK && CK.ids.length) { const s = snap(CK.ids); if (s !== CK.snap) { CK.snap = s; tickStep(); } }
     if (modeName === "sim" || modeName === "fail") {
       const h = Math.min(0.25, Math.max(0, Number(dt) || 0));
-      simAdvance(S, h, TAU);
+      if (live) {   // free flight: the line reads the aircraft (the sliders' state stays as it was)
+        let L = null;
+        try { L = live(); } catch {}
+        const v = (x) => (Number.isFinite(Number(x)) ? Number(x) : 0);
+        if (L) { LV.rate = v(L.turn_dps); LV.vsShown = v(L.vsi_fpm); LV.vs = v(L.vs_fpm); LV.lag = !!L.lag; }
+      } else simAdvance(S, h, TAU);
       outAcc += h;
       if (outAcc >= 0.25) { outAcc = 0; renderOut(); }
       if (modeName === "fail") syncFails();
-      else hint("[data-sim-hint]", simHints(sys, variant, P));
+      else hint("[data-sim-hint]", simHints(sys, variant, P, { live: !!live }));
     }
   }
 
@@ -458,6 +475,8 @@ export function createModes(o = {}) {
       if (was !== PAID) set(modeName);
     },
     setSys(s) { if (dead) return; sys = s || null; if (CK) CK.snap = snap(CK.ids); if (modeName === "fail") syncFails(); },
+    // free flight (review F1): fn() → { turn_dps, vsi_fpm, vs_fpm, lag } of the flying aircraft, or null for the cockpit screen
+    setLive(fn) { if (dead) return; const was = !!live; live = typeof fn === "function" ? fn : null; if (was !== !!live && (modeName === "sim" || modeName === "fail")) set(modeName); },
     // a tick of the checklist was made on the other panel (its elements differ): the list starts again on this one (ق72)
     setVariant(v) { if (dead) return; const nv = v === "2023+" ? "2023+" : "2017-2022"; if (nv !== variant) CK = null; variant = nv; index(); QZ = null; set(modeName); },
     destroy() {

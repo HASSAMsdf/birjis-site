@@ -12,7 +12,8 @@
 //   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute), the sound button = its mute, Escape closes it
 //   - a crash (a wing on the ground): the crash screen with the cause in Arabic, the loop paused; «أعد» puts the aircraft back at the
 //     start on the same page (no reload), «خروج» from the bar goes back to the start screen and frees what the screen made
-//   - a deep link #fly-<start> opens the flight for a subscriber
+//   - a deep link #fly-<start> opens the flight for a subscriber; in the air, each of the five cockpit modes leaves the displays on
+//     the aircraft flying (review F1), «محاكاة» has no slider there and «أعطال» acts on the flying aircraft
 //   - the phone: upright the rotate message covers the screen and the flight stops; turned, the flight goes on with the overlay
 //   - a visitor: the lock, no start button, __flight.fly() refused, #fly-lineup stays on the start screen, no /api/cockpit/1
 //   - every page: no console error, no page error, no request to another host
@@ -246,6 +247,32 @@ let LAST_ERRS = [];
     await pg.waitForTimeout(1500);
     const s = okd ? await sim(pg) : null, f = okd ? await fly(pg) : null;
     ok(okd && f.start === 'cruise' && !s.onGround && s.agl_ft > 1500 && s.kias > 70 && !f.paused, `${tag} #fly-cruise: in the air at ${s && r1(s.agl_ft)} ft AGL, ${s && r1(s.kias)} kt`);
+    // ---- the five cockpit modes in flight (review F1 of the free-flight core): whatever the mode, the displays get the aircraft
+    // flying (the sliders of «محاكاة» and «أعطال» are the cockpit screen's), «محاكاة» has no slider here and its line reads the
+    // aircraft, «أعطال» acts on the flying aircraft's systems. A bank first, so that a frozen picture cannot pass.
+    await ev(pg, () => window.__sim.input({ yoke: [0, 0.4] }));
+    await pg.waitForTimeout(2000);
+    const md = [];
+    for (const m of ['sim', 'fail', 'check', 'quiz', 'explore']) {
+      await ev(pg, (m) => document.querySelector(`.fl-mtabs [data-m="${m}"]`).click(), m);
+      await pg.waitForTimeout(400);
+      md.push(await ev(pg, () => {
+        const a = window.__flight.view().air, s = window.__sim.state(), st = window.__flight.state().mode;
+        const d = { ias: a.ias_kt - s.kias, roll: a.roll_deg - s.roll, pitch: a.pitch_deg - s.pitch };
+        return { m: st.mode, sv: !!st.simView, roll: s.roll, err: Math.max(...Object.values(d).map(Math.abs)), d, sliders: document.querySelectorAll('.fl-modebox input[type=range]').length, line: ((document.querySelector('.fl-modebox [data-sim-out]') || {}).textContent || '').trim() };
+      }));
+    }
+    ok(md.map((x) => x.m).join() === 'sim,fail,check,quiz,explore' && md.every((x) => !x.sv && x.err < 0.5) && Math.abs(md[0].roll) > 10,
+      `${tag} the five modes in flight: the displays get the aircraft flying in each (${md.map((x) => `${x.m} ${x.sv ? 'SLIDERS' : 'live'} err ${r1(x.err, 100)}`).join(', ')}; bank ${r1(md[0].roll)}°)`);
+    ok(md[0].sliders === 0 && /°\/s/.test(md[0].line), `${tag} «محاكاة» in flight: ${md[0].sliders} sliders, the line reads the aircraft «${md[0].line}»`);
+    await ev(pg, () => document.querySelector('.fl-mtabs [data-m="fail"]').click()); await pg.waitForTimeout(300);
+    const fm = await ev(pg, () => {
+      const F = window.__flight, b = document.querySelector('.fl-modebox [data-f="alt_static"]');
+      b.click(); const on = F.sys.sw['air.alt_static'], a = F.view().air, s = window.__sim.state(), sv = !!F.state().mode.simView;
+      b.click(); return { on, off: F.sys.sw['air.alt_static'], err: Math.abs(a.ias_kt - s.kias), sv };
+    });
+    ok(fm.on === 'ON' && fm.off === 'OFF' && !fm.sv && fm.err < 0.5, `${tag} «أعطال» in flight: ALT STATIC AIR ${fm.on} then ${fm.off} on the flying aircraft, the displays still live (IAS error ${r1(fm.err, 100)} kt)`);
+    await ev(pg, () => { document.querySelector('.fl-mtabs [data-m="explore"]').click(); window.__sim.input({ yoke: [0, 0] }); });
     await clean(pg, tag);
     await pg.context().close();
   }

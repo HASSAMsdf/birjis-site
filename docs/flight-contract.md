@@ -785,6 +785,11 @@ Pure, exported, tested in Node on the real systems (`tests/sim/modes.test.mjs`):
   altimeter as working without power, and the standby attitude indicator as turning on the engine's vacuum: below
   `sys.gyro_flag_vac_inhg` it says the GYRO flag shows until the engine runs (review B6-B R9).
 - `simViewOf(S, out, P, source)`: what the displays draw in the simulation and failures modes (`state().mode.simView`).
+- `failHints(sys, variant, { live })`, `simHints(sys, variant, P, { live })`: with `live` (free flight) the engine-off line
+  that says the displays draw a representative flight is left out (review F1 of the free-flight core).
+- `createModes(…).setLive(fn | null)`: free flight. `fn()` → `{ turn_dps, vsi_fpm, vs_fpm, lag }` of the flying aircraft;
+  while set `simView` is null, «محاكاة» draws no slider and its line (turn rate, standard-rate chip, VSI against the true
+  vertical speed) reads `fn()`, «أعطال» acts on the live systems as on the cockpit screen.
 DOM: entering «أين الجهاز؟» closes an open sheet and card (answers come from a hit button or a group's chooser only);
 `setVariant` to the other panel starts the checklist again. A failure key that is on carries `aria-pressed="true"` and
 the accent colour (`.fl-modebox [data-f][aria-pressed="true"]` in the modes CSS).
@@ -1786,8 +1791,9 @@ hook.events() → the fdm's events (drained)             hook.serialize() / rest
   below `sys.gps_trk_min_kt` of ground speed: the page's own `TRK_MIN_KT` guard moved into `sim/loop.js`, so the MFD
   map and the AUX GPS page get the same track, review F3), the slip, turn rate and AoA from the air data; `sb` = the standby's
   IAS and pressure altitude (its own baro). Without air data (before the first step, after a teleport or a restore while
-  paused) the env stands in, the IAS from the fdm's CAS through the IM's table. The paid modes «المحاكاة البسيطة» and
-  «عروض الأعطال» still put their own `simView` over `air` and `sb`, as before.
+  paused) the env stands in, the IAS from the fdm's CAS through the IM's table. On the cockpit screen the paid modes
+  «المحاكاة البسيطة» and «عروض الأعطال» still put their own `simView` over `air` and `sb`, as before; in free flight never
+  (review F1 of the free-flight core: «Phase 5, core (free flight)», «Modes in flight»).
 - The chocks stay in on the cockpit screen: the run-up, a mode or a failure never moves the aircraft. `__sim.chocks(false)`
   and the trim (the air start, the air teleports) take them out.
 - `window.__flight.env` = `loop.env`; the parked environment on the start screen. `window.__flight.sys` follows the
@@ -2281,6 +2287,11 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   while the cockpit is drawn → `soundParams` / `audio.update` (paused with the loop) → render (`renderLayered` in the
   seat, the world alone outside; skipped while paused with nothing changed) → `ui.update` when steps ran, the chip.
 - Pause: the button and P (`controls.js` `onPause`); the page hidden pauses; resuming is refused while crashed or upright.
+- Modes in flight (review F1): the five modes stay and work. `view()` never takes `simView` while `S.fly` (the displays show
+  the aircraft flying in every mode); `modes.setLive(() => ({ turn_dps: loop.ad.turn_dps, vsi_fpm: loop.ad.adc.vs_fpm,
+  vs_fpm: loop.env.vs_fpm, lag: airdata.vs_tau_s > 0 }))`, so «محاكاة» has no slider and reads the aircraft, «أعطال» toggles
+  ALT STATIC AIR, the vacuum (2017-2022) and DISPLAY BACKUP on the live systems. `flight_free_test.js` checks each mode in the
+  air, banked: the PFD's IAS, roll and pitch equal `__sim.state()`.
 - Cameras: C and the button cycle `cockpit` (the eye and every preset) → `chase` → `tower`; outside the seat the hit layer
   is hidden, a preset button returns to the seat, a drag turns the chase camera.
 - Crash: `fdm.crashed` → loop paused, controls off, sheets closed, the dialog with `crashInfo(cause)`, focus on «أعد».

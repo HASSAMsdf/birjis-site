@@ -277,6 +277,11 @@ test("sim and failures: with the screens on and the engine stopped, one line say
     assert.deepEqual(engineOffHint(warm), [], `${v}: the engine running, no line`);
     assert.deepEqual(simHints(warm, v, CTX.P), [], `${v}: the engine running, no sim hint`);
     assert.deepEqual(engineOffHint(sysOf(v, "cold")), [], `${v}: both screens dark, the line about them is the one that shows`);
+    // free flight (review F1 of the free-flight core): the displays show the aircraft, so no line says they draw a representative
+    // flight; the failures' own hints stay
+    assert.deepEqual(simHints(cold, v, CTX.P, { live: true }), [], `${v}: free flight, no «representative flight» line in the sim mode`);
+    assert.ok(!failHints(cold, v, { live: true }).some((x) => /المحرك متوقف فعلاً/.test(x)), `${v}: free flight, no «representative flight» line in the failures mode`);
+    if (v === "2017-2022") { failToggle(cold, "vac"); assert.equal(failHints(cold, v, { live: true }).length, 1, "free flight: the vacuum failure's own hint stays"); failToggle(cold, "vac"); }
   }
 });
 const ENGINE_NAMES = ["OIL PRESSURE", "LOW VOLTS", "LOW VACUUM"];

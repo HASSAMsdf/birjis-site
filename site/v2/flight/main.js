@@ -480,6 +480,10 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     onControl: (id) => openSheet([id], null),
     onCardClose: () => { S.selected = null; if (!S.sheetSel) try { cockpit.setHighlight(S.hover ? [S.hover] : [], "select"); } catch {} S.dirty = true; } });
   S.modes = createModes({ root: app.querySelector(".fl-modesroot"), controls: CONTROLS, hotspots: CK, cockpit, rig, sys, ui: S.ui, paid: PAID, loadModes: modesOnce, facts: FACTS, store, variant, P });
+  // in free flight the five modes stay (every one works in flight), and «محاكاة» / «أعطال» read the aircraft flying: no sliders, the
+  // turn rate and the VSI of the air data, the failures on the live systems (review F1; modes.js setLive)
+  const VSI_LAG = P.v("airdata.vs_tau_s") > 0;
+  if (FLY) S.modes.setLive(() => { const ad = loop.ad, E = loop.env || {}; return { turn_dps: ad ? ad.turn_dps : 0, vsi_fpm: ad ? ad.adc.vs_fpm : Number(E.vs_fpm) || 0, vs_fpm: Number(E.vs_fpm) || 0, lag: VSI_LAG }; });
   feedChecklists();
   S.hits = createHits(hitLayer, { controls: CONTROLS, onActivate, onGroup, onDown, onUp, onHover, onDrag, onSlide });
 
@@ -835,7 +839,9 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   }
   function view() {
     const o = sys.out, pw = o.pwr || {}, nav = o.nav || {};
-    const sv = PAID && (S.modes.name === "sim" || S.modes.name === "fail") ? S.modes.state().simView : null;
+    // the paid modes «محاكاة» and «أعطال» draw their sliders' flight on the cockpit screen (the aircraft chocked on the ramp, ق116);
+    // in free flight never: the displays show the aircraft flying (review F1 of the free-flight core; modes.setLive where the modes are made)
+    const sv = PAID && !S.fly && (S.modes.name === "sim" || S.modes.name === "fail") ? S.modes.state().simView : null;
     // the air data of the live aircraft (sim/airdata.js, decision ق116): the ADC's airspeed, pressure altitude, vertical speed, true
     // airspeed and OAT through the static source in use and the state of the pitot, the standby instruments on the same pitot and
     // static, the slip ball, the turn rate and the AoA; the attitude, heading, track and ground speed from the AHRS and the GPS
