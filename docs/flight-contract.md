@@ -1990,3 +1990,41 @@ modules with no import of their own; `main.js` passes them `P`, `CONTROLS` and t
 - Moving the yoke changes the 3D yoke every frame, so `yokeSig` relays out the hit buttons every frame while the pad is held.
 - The overlay covers some hit buttons' centres at the edges (844x390: 7 of 19, the yoke, the pedals, the yoke switches, the fuel
   shutoff and trim wheel; 390x844: 4 of 15; 1280x800: 1 of 40). None in the middle third above the rudder strip.
+
+### Picture-board fixes (L1c, no new decision)
+The issues the picture boards' curators found. Each fix has a check that fails on the build before it
+(`FLIGHT_SITE=<dir>` serves another build to the browser test; `SITE_DIR=<dir>` to `check:cessna3d`).
+- **Latin inside Arabic (`ui.js`).** `bidi(text)` returns escaped HTML with each Latin run in a `<bdi>` (its first strong
+  letter makes it LTR), the brackets that enclose a run whole inside it; runs up to 24 characters get `class="fl-nw"` and never break
+  (`:where(bdi.fl-nw){white-space:nowrap}`, page-wide). `factHTML(text)` = `factTxt` (plain, as before: the controls
+  table is built from it) + `bidi`. Used by the card (title, `fn_ar`, note, description, «اقرأ عنه», needs_review chips),
+  the sheets (titles, tiles, pick buttons, states, push hints, zoom labels), the MFD checklist panel and `modes.js`
+  (quiz question and feedback, checklist phase, steps, failure and intro texts). Text beside a `<bdi>` in a flex box
+  sits in one `<span>` (a flex container drops the space before an isolate). An `<option>` takes LRI…PDI (U+2066,
+  U+2069) instead: the panel selector shows «2023+», the stored values are unchanged.
+- **Words.** «لا كهرباء» is «الكهرباء مقطوعة» everywhere (ui.js `NO_PWR`, `NO_PWR_UNIT`, `NO_PWR_TURN`, modes.js, the
+  generator inputs); the controls data says «شاشة PFD» / «شاشة MFD» / «موقع GPS», never «الـ» + Latin
+  (`tests/sim/controls.test.mjs`). «اقرأ عنه: <name>» always names its part. A near-sheet tile without a printed legend
+  leads with its Arabic name (`data-nolabel`), never the English name.
+- **Toast (`ui.toast(parts, ms)`).** A part is a string, `{ ltr: text }` (one isolate) or `{ ltr: [names] }` (one LTR
+  isolate `bdi.fl-list` holding the names joined by a Latin «, », which may wrap); an empty `parts` hides the toast.
+  main.js `toasts(events)` keeps the toast on show (`told = { msgs, names, until }`): an `annun` event that goes off
+  removes its name, and the toast goes when nothing is left (the start toast no longer keeps «OIL PRESSURE» and
+  «LOW VOLTS» after the engine runs).
+- **Sim and failure modes (`modes.js`).** `ENGINE_OFF_ANNUN` and `engineOffHint(sys)`: with a display powered and the
+  engine not running, one line in our words says the red OIL PRESSURE / LOW VOLTS / LOW VACUUM shown are expected (the
+  names on, in an isolate). `simHints` returns it while the screens fly; `failHints` appends it.
+- **Mode texts.** Unchanged: subscriber texts only from `/api/cockpit/1`; with the server silent, the callout
+  «نصوص هذا الوضع للمشتركين … لم تصل الآن» and its retry (`[data-ckretry]`). The browser test now holds the route at
+  503, asserts the callout and no placeholder, then retries.
+- **View buttons.** `syncPresets` scrolls the pressed preset into its list (only the list scrolls); the landscape list snaps
+  to whole rows and is three rows high on a short screen.
+- **3D highlight (`cockpit3d.js`).** An element with no slot parts whose art is `gauge` (the standby dials) gets a ring
+  (`ringGeometry`: inner radius the pick box's half width + 7·s, 0.05 of its smaller half size thick and at least
+  2.5 mm, 48 segments) in the face's plane, instead of
+  the square frame of its pick box.
+- Outside the flight page, the C172 viewer (`site/v2/viewer/main.js`, checked by `check:cessna3d`): the cut view clips the
+  lamp materials and a copy of the dark material worn only by the skin's lights, antennas, seams and inlets; a lost
+  WebGL context shows `.vlost` (a line in Arabic and «أعد تشغيل العرض», a reload) over the hidden canvas; the standard
+  views (general, front, side, top) step back and pan so the whole aircraft sits between the stage's edges and the
+  tool bar where it did not (phone portrait), and stay as they were where it did.
