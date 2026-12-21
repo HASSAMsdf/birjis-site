@@ -49,8 +49,9 @@
 //   the air; x_m, z_m = its contact patch in W), hard_landing { sink_fps } (above limit.sink_fps), tail_strike { pitch_deg }
 //   (the tail point touches), runway_excursion { gs_kt } (a loaded wheel on grass above limit.excursion_kt), crash
 //   { cause, id }: a contact's own cause on touching (prop_strike, wingtip, belly, nose_over), structural (the tail point
-//   reaching the ground faster than limit.sink_fps), gear_collapse (a strut load above gear.collapse_n), terrain (a wheel
-//   reaching the ground faster than limit.sink_crash_fps). Every kind fires on entering its condition and re-arms on leaving.
+//   reaching the ground faster than limit.sink_fps; with its sink_fps), gear_collapse (a strut load above gear.collapse_n), terrain
+//   (a wheel reaching the ground faster than limit.sink_crash_fps; with its sink_fps, review F5 of the free-flight core). Every
+//   kind fires on entering its condition and re-arms on leaving.
 //   The tail's crash in the contract's table is "structural": a contact with crash "structural" or event "tail_strike" never
 //   crashes by touching alone, only by the speed it hits the ground with (ق120): faster than the descent the main gear is
 //   designed for (limit.sink_fps, 4.4·(W/S)^¼ of 14 CFR 23.473(d), AC 23-19A) the tail cone breaks; slower, and resting on
@@ -372,7 +373,7 @@ export function createGear(P, contactList) {
             const pW = add(kin.pos_w, nedToW(mv(Rm, e.pB)));
             firstWheel = { id: c.id, sink_fps: sinkFps, x_m: pW[0], z_m: pW[2] };
           }
-          if (sinkFps > R.crashFps) ev.push({ t, kind: "crash", cause: "terrain", id: c.id });
+          if (sinkFps > R.crashFps) ev.push({ t, kind: "crash", cause: "terrain", id: c.id, sink_fps: sinkFps });   // the sink it hit with (the crash screen's detail)
         }
         const over = now && e.N > R.collapse[c.strut];
         if (over && !S.collapsed[e.i]) ev.push({ t, kind: "crash", cause: "gear_collapse", id: c.id });

@@ -1033,7 +1033,8 @@ GearLoads = { F_b, M_b,                    // N, N·m about the CG, body axes: a
   `runway_excursion { gs_kt }` (a loaded wheel off paved above `limit.excursion_kt`), `crash { cause, id }`: `prop_strike`,
   `wingtip`, `belly`, `nose_over` (any contact of `prop`, a wingtip, `belly`, `fin_top`), `structural` (`tail` touching the
   ground faster than `limit.sink_fps`, ق120; slower, or resting on it at any load, only `tail_strike`), `gear_collapse` (a strut load above `gear.collapse_n`), `terrain` (a
-  wheel reaching the ground with a sink above `limit.sink_crash_fps`).
+  wheel reaching the ground with a sink above `limit.sink_crash_fps`; the event carries that wheel's `sink_fps`, review F5 of
+  the free-flight core, so that the crash screen can say it). `structural` also carries `sink_fps`.
 - The static pose: standing still with `mass.default_load_lb` and full tanks, the pitch is within ±0.5° of 0 and the CG
   height within ±3 cm of the static pose (an F7 test; lane B chooses the strut rows so it holds).
 
@@ -2264,7 +2265,8 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   chocks in.
 - `stateParts({ crashed, paused, rotate, onGround, park })`, `fdmToast(ev, hard)` (touchdown with the sink rate in fpm,
   tail strike, runway excursion, bounds, over-g), `crashInfo(c)` → `{ title, cause, detail, known }` (Arabic, for every
-  cause of `sim/gear.js` and `sim/fdm.js`: `CRASH_CAUSES`), `partsHTML(parts, esc)`, `partsText(parts)`.
+  cause of `sim/gear.js` and `sim/fdm.js`: `CRASH_CAUSES`; `detail` = the sink rate in ft/min when the event has `sink_fps`
+  (`terrain`, `structural`) or the load factor when it has `nz`, else none), `partsHTML(parts, esc)`, `partsText(parts)`.
 - `blendKin(prev, cur, alpha)`: positions, time and AGL lerped, the attitude quaternion nlerped on the short arc, `R_bn`
   rebuilt from it; `prev` null or `alpha ≥ 1` → `cur`.
 

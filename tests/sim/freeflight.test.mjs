@@ -112,6 +112,25 @@ test("«أعد» after a crash: the same start again, the crash gone, on the sam
   assert.equal(R.fdm.crashed, null, "flying again");
 });
 
+test("a terrain crash of the flight model carries its sink rate, and the crash screen tells it (review F5 of the free-flight core)", () => {
+  const R = rig();
+  applyStart(ctxOf(R), startById(freeStarts(W, P), "final"));
+  // stalled 40 ft above the ground, the throttle closed and the yoke back: it drops onto its wheels faster than limit.sink_crash_fps
+  R.hook.setState({ agl_ft: 40, pitch: 14, kias: 45 });
+  R.hook.input({ throttle: 0, yoke: [0.6, 0] });
+  R.hook.pause();
+  let n = 0;
+  while (!R.fdm.crashed && n < 120 * 15) { R.hook.step(12); n += 12; }
+  const all = R.loop.events("fdm"), ev = all.find((e) => e.kind === "crash");
+  assert.ok(ev && ev.cause === "terrain" && R.fdm.crashed && R.fdm.crashed.cause === "terrain", `a terrain crash: ${JSON.stringify(all)}`);
+  assert.ok(ev.sink_fps > P.v("limit.sink_crash_fps"), `the crash event's own sink rate: ${ev.sink_fps} ft/s`);
+  const td = all.find((e) => e.kind === "touchdown" && e.wheel === ev.id);
+  if (td) assert.equal(ev.sink_fps, td.sink_fps, "the same contact's sink as its touchdown");
+  const info = crashInfo(ev);
+  assert.ok(info.known && info.detail && partsText(info.detail).includes(String(Math.round(ev.sink_fps * FPM_PER_FPS))), `the detail line: ${info.detail && partsText(info.detail)}`);
+  R.hook.resume();
+});
+
 test("the words: touchdown in ft/min, the other flight-model toasts, every crash cause in Arabic, the state chip", () => {
   const td = fdmToast({ kind: "touchdown", sink_fps: 4.2 });
   assert.equal(partsText(td), `لامست العجلات الأرض · معدل النزول ${Math.round(4.2 * FPM_PER_FPS)} قدماً في الدقيقة`);
