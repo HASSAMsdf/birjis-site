@@ -283,4 +283,36 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-walk-acts .btn{min-block-size:44px;min-inline-size:88px}
 .fl-walk-acts .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .fl-walk-act{background:var(--accent);color:var(--accent-ink)}
+/* the radio calls' card (Phase 6, M8, ق168): beside the flight, over the scene; the phrase is Latin, left to right, the rest Arabic */
+.fl-radio{position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:5;inline-size:min(340px,calc(100% - 16px));max-block-size:calc(100% - 16px);overflow:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:8px;padding-block:12px;padding-inline:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-align:start;letter-spacing:0;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.fl-radio[hidden]{display:none}
+.fl-radio-card{display:grid;gap:8px}
+.fl-radio-head{display:flex;align-items:center;gap:8px}
+.fl-radio-head h3{margin:0;font-size:17px;flex:1}
+.fl-radio-field,.fl-radio-com,.fl-radio-twr,.fl-radio-ar,.fl-radio-why,.fl-radio-st{margin:0;font-size:14px;line-height:1.6}
+.fl-radio-com[data-rcom="ok"]{color:var(--ok)}
+.fl-radio-com[data-rcom="other"],.fl-radio-com[data-rcom="off"]{color:var(--warn)}
+.fl-radio-twr{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.fl-radio-twr .btn{min-block-size:44px;padding-inline:14px}
+.fl-radio-twr .btn[aria-pressed="false"]{border-color:var(--warn);color:var(--warn)}
+.fl-radio-calls{display:flex;flex-wrap:wrap;gap:6px}
+.fl-radio-call{min-block-size:44px;padding-inline:12px;font-size:14px}
+.fl-radio-call[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.fl-radio-next{font-size:12px;color:var(--info)}
+.fl-radio-say{margin:0;padding-block:8px;padding-inline:10px;border-radius:10px;background:#10161c;color:#e8f0f6;font:500 14px/1.5 "IBM Plex Mono",monospace;text-align:start;overflow-wrap:anywhere}
+.fl-radio-k{font-weight:600;color:var(--muted)}
+.fl-radio-why{color:var(--info)}
+/* the talk key and its result stay in sight at the foot of the card while the calls above it scroll (a phone on its side) */
+.fl-radio-tx{position:sticky;inset-block-end:0;z-index:1;display:grid;gap:4px;padding-block:8px 4px;background:var(--panel)}
+.fl-radio-ptt{min-block-size:56px;font-size:16px;font-weight:600;background:var(--accent);color:var(--accent-ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fl-radio-ptt[data-on]{background:var(--warn);border-color:var(--warn);box-shadow:inset 0 0 0 3px #fff}
+.fl-radio-st{color:var(--muted);min-block-size:1.6em}
+.fl-radio-lh{margin:0;font-size:14px;color:var(--muted)}
+.fl-radio-log{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.fl-radio-li{display:grid;gap:2px;padding-block:6px;padding-inline:8px;border-radius:8px;background:var(--panel2);font-size:13px;line-height:1.5}
+.fl-radio-li[data-dir="tx"]{border-inline-start:3px solid var(--accent)}
+.fl-radio-li[data-dir="rx"]{border-inline-start:3px solid var(--info)}
+.fl-radio-li-h{color:var(--muted)}
+.fl-radio-li-en{font-family:"IBM Plex Mono",monospace;text-align:start;overflow-wrap:anywhere}
+.fl-radio-li-why{color:var(--warn)}
 @media (max-height:420px){.fl-walk-card{inline-size:min(300px,calc(100% - 16px));gap:6px;padding-block:8px}.fl-walk-head h3{font-size:15px}.fl-walk-svg{inline-size:64px;block-size:auto}}

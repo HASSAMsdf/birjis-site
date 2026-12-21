@@ -56,6 +56,8 @@ import { createStageClock, createFrameStats, createDprGovernor, createSlowWatch,
 import { createWalkaround, pickItems, ITEMS, ITEM_IDS } from "../../../sim/walkaround.js";
 import { createRng } from "../../../sim/rng.js";
 import { createWalkUI } from "./walkaround.js";
+import { createRadioCalls } from "../../../sim/radio_calls.js";
+import { radioCardHTML, radioLogHTML, sayText, AR as RADIO_AR } from "./radio_view.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -109,6 +111,9 @@ const qualityOf = (q) => (q === "low" || q === "high" ? q : COARSE && COARSE.mat
 // themselves are always kept (a few performance.now() calls a frame) for the adaptive pixel ratio and __flight.perf()
 const PERF_ON = (() => { try { return new URLSearchParams(location.search).get("perf") === "1"; } catch { return false; } })();
 const PERF_HUD_MS = 500;    // UI: the HUD is written at most this often (and the User Timing entries cleared then)
+// the radio calls (Phase 6, M8, ق168): the cockpit's transmit keys (data/cockpit-controls.json rows whose state is radio.ptt*: the
+// wheels' PTT, the hand microphone, as sim/radios.js reads them); the card's hold-to-talk key holds the right wheel's, "ptt"
+const PTT_KEYS = ROWS.filter((c) => /^radio\.ptt/.test(c.state_key || "")).map((c) => c.state_key), PTT_ID = "ptt";
 // the walk-around (ق166): offered on the ground below this ground speed with the engine below this RPM (UI: «standing, engine
 // off»), the failures its items may hold, and the free flight's seed step per walk-around (a free flight's own draws)
 const WALK_GS_KT = 1, WALK_RPM = 50, WALK_FAILS = ["pitot_blocked"], WALK_SEED_K = 7919;
@@ -255,6 +260,7 @@ const ICON = {
   mute: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   rot: '<svg class="fl-rot-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="17" y="5" width="14" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 33a17 9 0 0 0 30 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M34 31l5 2-2 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   walk: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="13" cy="4.5" r="2"/><path d="M11 8.5l-3 3v4h2v-3l1.5-1.5 1 4-2.5 6h2.3l2.2-5 1.5 2v3h2v-3.8l-2.2-3.2.7-3 1.3 1.6 2.7.6v-2l-1.9-.4-2.4-3a1.8 1.8 0 0 0-1.6-.7z"/></svg>',
+  radio: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a8 8 0 0 0-8 8v6a2 2 0 0 0 2 2h2.5v-7H6v-1a6 6 0 0 1 12 0v1h-2.5v7H18a2 2 0 0 0 2-2v-6a8 8 0 0 0-8-8z"/></svg>',
   set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
 const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: "من البرج" };   // the camera button's modes (extcam.js MODES)
@@ -272,7 +278,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // the flight bar (ق139): exit, pause and the other flight buttons; the panel's version moves into the settings
   const bar = FLY ? `<div class="fl-bar fl-fbar"><button type="button" class="btn ghost fl-back" data-leave>خروج</button>
 <h2 class="fl-title">طيران حر</h2>
-<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-walk aria-pressed="false" aria-label="جولة الفحص الخارجي" title="جولة الفحص الخارجي" hidden>${ICON.walk}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button><button type="button" class="fl-ib" data-snd aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت">${ICON.snd}</button><button type="button" class="fl-ib" data-set aria-haspopup="dialog" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">${ICON.set}</button></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p></div>`
+<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-walk aria-pressed="false" aria-label="جولة الفحص الخارجي" title="جولة الفحص الخارجي" hidden>${ICON.walk}</button><button type="button" class="fl-ib" data-radio aria-pressed="false" aria-label="الراديو" title="نداءات الراديو">${ICON.radio}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button><button type="button" class="fl-ib" data-snd aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت">${ICON.snd}</button><button type="button" class="fl-ib" data-set aria-haspopup="dialog" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">${ICON.set}</button></div><p class="fl-slow" data-slow role="status" title="${SLOW_TXT.en}" data-en="${SLOW_TXT.en}" hidden>${SLOW_TXT.ar}</p></div>`
     : `<div class="fl-bar"><button type="button" class="btn ghost fl-back" data-leave><span class="dir-icon" aria-hidden="true">←</span> رجوع</button>
 <h2 class="fl-title">القمرة</h2>
 <label class="fl-var"><span>اللوحة</span> ${varSel}</label></div>`;
@@ -743,6 +749,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   function walkOpen() {
     if (!S.walkUI || S.walkUI.isOpen || !walkAllowed()) return false;
     if (!S.walkPlanted) walkPlantFree();
+    if (S.radioOpen) radioClose(false);   // one card over the scene at a time
     applyWalk();
     modesOnce().then((m) => { S.walkTexts = (m && m.flight_walk) || null; if (C === S) S.walkUI.refresh(); });
     endHold(); S.ui.closeSheet(); closeSettings(); hushToasts();
@@ -769,6 +776,91 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     const open = !!(S.walkUI && S.walkUI.isOpen), show = open || walkAllowed();
     if (b.hidden === show) b.hidden = !show;
     if (b.getAttribute("aria-pressed") !== String(open)) b.setAttribute("aria-pressed", String(open));
+  }
+  // ---- the radio calls (Phase 6, M8, ق167–ق168): sim/radio_calls.js judges each call from the real radios' out (the PTT held, what
+  // went out on which frequency), the station's answer goes to the radios as a message (heard only on a powered COM tuned to it: the
+  // loop's radioMessages), and the card (radio_view.js) shows the field, the station, the calls, the phrase, the result and the log;
+  // the words are the subscriber's (GET /api/cockpit/1 → modes.flight_radio)
+  function radioEvent(ev) {
+    S.radioLog.push(ev); if (S.radioLog.length > 200) S.radioLog.shift();
+    if (ev.kind === "radio_call") S.radioResult = ev.why;
+    if (ev.kind === "radio_missed") S.radioResult = "not_heard";
+    for (const fn of S.radioOn) { try { fn(ev); } catch {} }
+  }
+  function radioCom() {   // the COM the audio panel transmits on (its MIC key; COM1 when the panel has no power, CRG fail-safe)
+    const av = sys.out.av || {}, R = av.radio || {}, A = av.audio || {};
+    const name = A.mic || "COM1", c = R[String(name).toLowerCase()];
+    return c ? { name, act: c.act, powered: !!c.powered } : null;
+  }
+  const radioWords = (d) => { const w = sayText(S.radioTexts, "reply", d.id, { en: d.slots }); return w ? w.en : null; };
+  function radioContext(force) {
+    const E = loop.env || {}, t = loop.t;
+    if (!force && t - S.radioCtxAt < 0.5 && t >= S.radioCtxAt) return;
+    S.radioCtxAt = t;
+    const wind = Number.isFinite(E.wind_kt) && Number.isFinite(E.wind_dir) ? { dir_deg: E.wind_dir, kt: E.wind_kt } : null;   // the flight model's wind (none: calm)
+    S.radio.setContext({ x_m: E.x_m, z_m: E.z_m, onGround: E.onGround !== false, towerOpen: S.towerOpen, wind });
+  }
+  function radioTick() {
+    const t = loop.t, av = sys.out.av || {};
+    radioContext(false);
+    S.radio.heard((av.audio && av.audio.heard) || [], t);
+    // the card's key pressed since the last frame counts once even if already let go (a quick tap on a touch screen)
+    S.radio.update(t, { ptt: S.radioTap || PTT_KEYS.some((k) => sys.held(k)), tx: (av.radio && av.radio.tx) || { on: false }, com: radioCom() });
+    S.radioTap = false;
+    const msgs = S.radio.messages(t, radioWords), sig = msgs.map((m) => `${m.mhz}|${m.t}`).join(",");
+    if (sig !== S.radioMsgSig) { S.radioMsgSig = sig; ARR.radioMessages = msgs; loop.setArrays(ARR); }
+    for (const ev of S.radio.events()) radioEvent(ev);
+    if (S.radioOpen) radioPaint();
+  }
+  function radioPaint(force) {
+    const info = S.radio.info(), sel = S.radio.selected, next = S.radio.suggest(), com = radioCom(), log = S.radio.log();
+    const comSig = com ? `${com.name}|${Math.round(com.act * 1000)}|${com.powered}` : "";
+    const cardSig = JSON.stringify([info.apt, info.kind, info.place, sel, next, comSig, S.towerOpen, S.radioResult, !!S.radioTexts]);
+    const logSig = log.map((e) => `${e.n}${e.dir}${e.heard ? 1 : 0}${e.why}`).join(",") + (S.radioTexts ? "+" : "");
+    // the card is not rewritten while its talk key is held (the key under the finger stays the same element)
+    if ((force || cardSig !== S.radioSig) && !S.radioPtt) {
+      S.radioSig = cardSig;
+      const a = document.activeElement, keep = a && S.radioEl.contains(a) ? (a.id === "flRadioT" ? "title" : ["rcall", "rtower", "rptt", "rclose"].find((k) => k in a.dataset)) : null, keepV = keep && keep !== "title" ? a.dataset[keep] : null;
+      S.radioEl.querySelector("[data-rcard]").innerHTML = radioCardHTML({ info, texts: S.radioTexts, sel, next, slots: sel ? S.radio.slotsOf(sel) : null, com, towerOpen: S.towerOpen, result: S.radioResult });
+      if (keep) { const el = S.radioEl.querySelector(keep === "title" ? "#flRadioT" : keep === "rcall" ? `[data-rcall="${keepV}"]` : `[data-${keep}]`); try { if (el) el.focus({ preventScroll: true }); } catch {} }
+    }
+    if (force || logSig !== S.radioLogSig) { S.radioLogSig = logSig; S.radioEl.querySelector("[data-rlog]").innerHTML = radioLogHTML(log, S.radioTexts); }
+  }
+  function radioPress(b) {
+    if (S.radioPtt) return;
+    S.radioPtt = true; S.radioTap = true; if (b) b.dataset.on = "";
+    input("press", PTT_ID);
+  }
+  function radioRelease() {
+    if (!S.radioPtt) return;
+    S.radioPtt = false;
+    const b = S.radioEl.querySelector("[data-rptt]"); if (b) delete b.dataset.on;
+    input("release", PTT_ID);
+  }
+  function radioOpen() {
+    if (!S.radio || S.radioOpen) return false;
+    if (S.walkUI && S.walkUI.isOpen) walkClose();
+    S.ui.closeSheet(); closeSettings();
+    S.radioOpen = true; S.radioEl.hidden = false;
+    radioContext(true);
+    modesOnce().then((m) => { S.radioTexts = (m && m.flight_radio) || null; if (C === S && S.radioOpen) radioPaint(true); });
+    radioPaint(true); syncRadioBtn();
+    try { S.radioEl.querySelector("#flRadioT").focus({ preventScroll: true }); } catch {}
+    return true;
+  }
+  function radioClose(focusBtn = true) {
+    if (!S.radio || !S.radioOpen) return false;
+    radioRelease();
+    S.radioOpen = false; S.radioEl.hidden = true; syncRadioBtn();
+    if (focusBtn) try { app.querySelector("[data-radio]").focus({ preventScroll: true }); } catch {}
+    return true;
+  }
+  function syncRadioBtn() { const b = app.querySelector("[data-radio]"); if (b && b.getAttribute("aria-pressed") !== String(!!S.radioOpen)) b.setAttribute("aria-pressed", String(!!S.radioOpen)); }
+  function radioClick(e) {
+    const b = e.target.closest("button"); if (!b || !S.radioEl.contains(b)) return;
+    if ("rclose" in b.dataset) { radioClose(); return; }
+    if (b.dataset.rcall) { S.radio.select(b.dataset.rcall === S.radio.selected ? null : b.dataset.rcall); S.radioResult = null; radioPaint(true); return; }
+    if ("rtower" in b.dataset) { S.towerOpen = !S.towerOpen; radioContext(true); S.radioResult = null; radioPaint(true); }
   }
   if (FLY) {
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality, renderer, time: S.time });
@@ -802,6 +894,27 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.off.push(() => S.walkUI.dispose());
     S.walkOpen = walkOpen; S.walkClose = walkClose; S.applyWalk = applyWalk;
     on(app.querySelector("[data-walk]"), "click", () => (S.walkUI.isOpen ? walkClose() : walkOpen()));
+    // the radio card (ق168): over the scene, beside the flight; the talk key holds the cockpit's PTT for as long as it is held
+    S.radio = createRadioCalls({ world: WORLD, P }); S.radioOpen = false; S.radioTexts = null; S.towerOpen = true; S.radioResult = null;
+    S.radioSig = ""; S.radioLogSig = ""; S.radioMsgSig = ""; S.radioLog = []; S.radioOn = new Set(); S.radioPtt = false; S.radioTap = false; S.radioCtxAt = -1;
+    ARR.radioMessages = []; loop.setArrays(ARR);
+    S.off.push(() => { ARR.radioMessages = []; });
+    S.radioEl = document.createElement("section");
+    S.radioEl.className = "fl-radio"; S.radioEl.dir = "rtl"; S.radioEl.lang = "ar"; S.radioEl.hidden = true;
+    S.radioEl.setAttribute("role", "region"); S.radioEl.setAttribute("aria-labelledby", "flRadioT");
+    S.radioEl.innerHTML = `<div class="fl-radio-card" data-rcard></div><h4 class="fl-radio-lh">${RADIO_AR.log}</h4><ol class="fl-radio-log" data-rlog></ol>`;
+    stage.append(S.radioEl);
+    on(S.radioEl, "click", radioClick);
+    on(S.radioEl, "pointerdown", (e) => { const b = e.target.closest("[data-rptt]"); if (!b) return; e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch {} radioPress(b); });
+    for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) on(S.radioEl, ev, (e) => { if (e.target.closest && e.target.closest("[data-rptt]")) radioRelease(); });
+    on(S.radioEl, "keydown", (e) => {
+      if (e.key === "Escape") { e.stopPropagation(); radioClose(); return; }
+      const b = e.target.closest && e.target.closest("[data-rptt]");
+      if (b && (e.key === " " || e.key === "Enter")) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) radioPress(b); }
+    });
+    on(S.radioEl, "keyup", (e) => { if (e.target.closest && e.target.closest("[data-rptt]") && (e.key === " " || e.key === "Enter")) { e.preventDefault(); e.stopPropagation(); radioRelease(); } });
+    S.radioOpenFn = radioOpen; S.radioCloseFn = radioClose; S.radioPaint = radioPaint; S.radioContext = radioContext;
+    on(app.querySelector("[data-radio]"), "click", () => (S.radioOpen ? radioClose() : radioOpen()));
     on(crashEl.querySelector("[data-again]"), "click", again);
     on(crashEl.querySelector("[data-crash-leave]"), "click", exitFly);
     // the sounds (ق145): made in the start button's tap when there is one (a browser starts sound only from a gesture), else at the
@@ -827,6 +940,10 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     // a start (and «أعد»): fresh systems of that start, the hook's teleport, the chocks out, the parking brake (freeflight.js)
     S.start = () => {
       if (S.walkUI) { walkClose(); S.walk.clear(); S.walkPlanted = false; S.walkSig = ""; }   // a start (and «أعد»): no walk-around items yet
+      if (S.radio) {   // and no call made, no answer on its way
+        radioRelease(); S.radio.restore({ v: 1, sel: null, due: [], n: 0, log: [], last: null }); S.radioResult = null; S.radioSig = ""; S.radioLogSig = ""; S.radioCtxAt = -1;
+        S.radioMsgSig = ""; ARR.radioMessages = []; loop.setArrays(ARR);
+      }
       applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, FLY);
       S.quiet = true;   // ق162: no annunciation toast until the player acts (a tap, a click or a key on the page)
       S.fdmBuf.length = 0;
@@ -1084,6 +1201,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     if (fdmEv.length) { S.fdmBuf.push(...fdmEv); if (S.fdmBuf.length > FDM_KEEP) S.fdmBuf.splice(0, S.fdmBuf.length - FDM_KEEP); }
     toasts(sysEv, flyNews(fdmEv));
     if (fdm.crashed && !S.crash) showCrash(fdmEv.find((e) => e.kind === "crash"));
+    if (S.radio) radioTick();   // the radio calls: a call ended, an answer due or heard (ق168)
     lap("news");
     S.modes.tick(dt);
     lap("modes");
@@ -1236,6 +1354,21 @@ window.__flight = {
   },
   // the walk-around of the flight screen (Phase 6, M7, ق166; null elsewhere): open / close it, plant items (a mission's: the covers
   // and its defect; the page then applies their holds unless own(false)), its state, result and events (also on(fn) as they happen)
+  // the radio calls of the flight screen (Phase 6, M8, ق167–ق168; null elsewhere): the card, the field's calls, the call chosen, the
+  // log, the events (radio_call, radio_heard, radio_missed; also on(fn) as they happen), the tower open or closed, the messages the
+  // radios carry now, the PTT control the card's key holds
+  get radio() {
+    const S = C;
+    if (!S || !S.radio) return null;
+    return {
+      open: () => S.radioOpenFn(), close: () => S.radioCloseFn(), get isOpen() { return !!S.radioOpen; },
+      info: () => S.radio.info(), select(id) { S.radio.select(id || null); S.radioResult = null; if (S.radioOpen) S.radioPaint(true); return S.radio.selected; },
+      get selected() { return S.radio.selected; }, suggest: () => S.radio.suggest(), log: () => S.radio.log(), state: () => S.radio.state(),
+      events: () => S.radioLog.splice(0), on(fn) { S.radioOn.add(fn); return () => S.radioOn.delete(fn); },
+      tower(open) { if (open !== undefined) { S.towerOpen = !!open; S.radioContext(true); if (S.radioOpen) S.radioPaint(true); } return S.towerOpen; },
+      messages: () => (ARR.radioMessages || []).map((m) => ({ ...m })), ptt: PTT_ID, words: () => !!S.radioTexts,
+    };
+  },
   get walk() {
     const S = C;
     if (!S || !S.walk) return null;
