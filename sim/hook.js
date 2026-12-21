@@ -41,22 +41,37 @@
 // hook.chocks(on?) → on                 the fdm's chocks
 // hook.events() → [...]                 drain the flight model's events (the page drains the systems' for its toasts)
 // hook.serialize() / restore(o)         the loop's: { v, sys, fdm, airdata, autopilot } (the wind is inside the fdm's)
+//
+// Missions (Phase 6, sim/mission.js; createSimHook({ ..., missions, checklists }) with data/missions.json and
+// data/checklists.json, else hook.mission.start throws). Nothing below runs until a mission is started:
+// hook.mission.start(id, { seed, attempt, aids }) → state()   the mission's start (its systems, wind, teleport, parking
+//   brake), then its first phase; from here hook.step(n) drives it every MISSION_EVERY steps (the page's input rate)
+// hook.mission.drive(events?) → its events   one update of the mission now: the page calls it once per frame with the
+//   flight model's events it drained itself; without them the hook drains them and keeps them for hook.events()
+// hook.mission.state() / events() (drain) / result() / logbook() / current() / takeMe() / aid(kind)
+// hook.mission.walk(point) / fix(item) / board() / install(item) / tick(item) / skip(item) / abort() / end()
+// hook.mission.serialize() / restore(o)   { id, seed, attempt, aids, n, state }: with hook.serialize() of the loop, a
+//   mission continues bit for bit
+// hook.mission.active / runner           a mission running (not over) / the sim/mission.js object
 import { trim as trimSolve } from "./trim.js";
 import { createEngine } from "./engine.js";
 import { createWind } from "./wind.js";
 import { air, tasFromCas, FT, KT, NM, DEG } from "./atmosphere.js";
+import { createMission, missionSnap, applyEffects } from "./mission.js";
 
 const SETTLE_S = 5;           // numerical: the systems alone, the aircraft held, until the engine's RPM settles (s)
 const FLAPS_MAX_S = 20;       // numerical: the longest the flap motor is given to reach its angle with the aircraft held (s)
 const MAX_STEPS = 120 * 600;  // numerical housekeeping: step(n) at most ten minutes at once
 const H = 1 / 120;
 const LEVEL_MIN = 0.05;       // numerical: below this cos(bank)·cos(pitch) setState's airspeed is along the body's x axis
+const MISSION_EVERY = 4;      // numerical: step(n) updates a running mission every 4 steps (30 Hz, the page's input rate)
+const MISSION_BUF = 4096;     // numerical housekeeping: the mission events kept for mission.events()
 
 const num = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const norm360 = (a) => ((a % 360) + 360) % 360;
 const round = (x, k = 1e6) => Math.round(x * k) / k;
 
-export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
+export function createSimHook({ P, loop, world, makeSys, onSys, missions = null, checklists = null } = {}) {
   if (!P || typeof P.v !== "function") throw new Error("hook: createSimHook needs the params P");
   if (!loop || typeof loop.step !== "function") throw new Error("hook: createSimHook needs the loop");
   const W = world || { airports: [] };
@@ -321,6 +336,76 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
     return loop.chocks;
   }
 
+  // ---------------------------------------------------------------- missions (sim/mission.js)
+  let MS = null, mArgs = null, mN = 0, mBuf = [], fBuf = [];
+  function mNew(a) {
+    if (!missions || !checklists) throw new Error("hook: this page has no missions (createSimHook({ missions, checklists }))");
+    return createMission({ P, missions, structure: checklists, world: W, controls: loop.sys.controls, variant: loop.sys.variant, ...a });
+  }
+  function mKeep(evs) {
+    applyEffects(loop, evs);
+    for (const e of evs) mBuf.push(e);
+    if (mBuf.length > MISSION_BUF) mBuf.splice(0, mBuf.length - MISSION_BUF);
+    return evs;
+  }
+  function mStart(id, o = {}) {
+    const a = { id, seed: num(o.seed) ?? 1, attempt: num(o.attempt) ?? 1, aids: o.aids || "all" };
+    const m = mNew(a);
+    const su = m.setup();
+    if (su.sys) {
+      if (typeof makeSys !== "function") throw new Error("hook: this page cannot restart the systems (no makeSys)");
+      // an air start is a cold aircraft that the teleport's trim restarts in the air (as the free flight's starts)
+      const s = makeSys(su.sys === "air" ? "cold" : su.sys, su.sys === "running" ? { onGround: true, tas_ms: 0 } : undefined);
+      loop.setSys(s);
+      if (typeof onSys === "function") onSys(s);
+      loop.setChocks(false);
+      // the mission's weather (calm when it has none), before the teleport: an air start trims in it
+      const w = su.wind || { dir_deg: 0, kt: 0, gust_kt: 0, turb: 0 };
+      wind({ dir: w.dir_deg, kt: w.kt, gust_kt: w.gust_kt, turb: w.turb });
+      if (su.teleport) teleport(su.teleport);
+      if (su.park) loop.sys.set("ctl.park", su.park);
+    }
+    loop.events();
+    MS = m; mArgs = a; mN = 0; mBuf = []; fBuf = [];
+    mKeep(m.begin(missionSnap(loop, [], { nose_m: noseAhead() })));
+    return m.state();
+  }
+  function drive(events) {
+    if (!MS || MS.over) return [];
+    let evs = events;
+    if (!Array.isArray(evs)) { evs = loop.events("fdm"); for (const e of evs) fBuf.push(e); }
+    return mKeep(MS.update(missionSnap(loop, evs)));
+  }
+  const need = () => { if (!MS) throw new Error("hook: no mission (mission.start first)"); return MS; };
+  const mission = {
+    start: mStart, drive,
+    state: () => (MS ? MS.state() : null),
+    events() { const o = mBuf; mBuf = []; return o; },
+    result: () => need().result(),
+    logbook: () => need().logbook(),
+    current: () => need().current(),
+    takeMe: () => need().takeMe(),
+    aid: (k) => need().aid(k),
+    walk: (p) => mKeep(need().walk(p)),
+    fix: (i) => mKeep(need().fix(i)),
+    board: () => mKeep(need().board()),
+    install: (i) => mKeep(need().install(i)),
+    tick: (i, by) => mKeep(need().tick(i, by)),
+    skip: (i) => mKeep(need().skip(i)),
+    abort: () => mKeep(need().abort()),
+    end: () => mKeep(need().end()),
+    serialize: () => (MS ? { ...mArgs, n: mN, state: MS.serialize() } : null),
+    restore(o) {
+      if (!o || typeof o.id !== "string" || !o.state) throw new Error("hook: mission.restore needs mission.serialize()");
+      const m = mNew({ id: o.id, seed: o.seed, attempt: o.attempt, aids: o.aids });
+      m.restore(o.state);
+      MS = m; mArgs = { id: o.id, seed: o.seed, attempt: o.attempt, aids: o.aids }; mN = num(o.n) ?? 0; mBuf = []; fBuf = [];
+      return m.state();
+    },
+    get active() { return !!MS && !MS.over; },
+    get runner() { return MS; },
+  };
+
   return {
     pause() { loop.pause(); return true; },
     resume() { loop.resume(); return false; },
@@ -329,11 +414,16 @@ export function createSimHook({ P, loop, world, makeSys, onSys } = {}) {
       if (!loop.paused) throw new Error("hook: pause() before step(n)");
       const k = Math.floor(Number(n));
       if (!(k >= 1 && k <= MAX_STEPS)) throw new Error(`hook: step(n) takes 1..${MAX_STEPS}`);
-      for (let i = 0; i < k; i++) loop.step();
+      for (let i = 0; i < k; i++) {
+        loop.step();
+        if (MS && !MS.over && ++mN % MISSION_EVERY === 0) drive();
+      }
       return state();
     },
     state, setState, teleport, trim, airStart, input, wind, seed, chocks,
-    events: () => loop.events("fdm"),
+    // the flight model's events (those a mission's drive() drained for itself first, in order)
+    events() { const o = fBuf.concat(loop.events("fdm")); fBuf = []; return o; },
+    mission,
     serialize: () => loop.serialize(),
     restore(o) { loop.restore(o); return state(); },
     get loop() { return loop; },

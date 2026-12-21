@@ -16,8 +16,16 @@
 //   flight.done / phase / report / loop / sys / fdm
 //   flight.serialize() / restore(o)   the loop's state and the script's (phase, integrators, the test pilot), plain JSON
 //
-// report = { phases: [{ name, t }], events: [...], samples: {...} }: what the test asserts on.
+// report = { phases: [{ name, t }], events: [...], samples: {...}, mission: [...] }: what the test asserts on.
 // flightData() → { values, data } from the project's files; endOf(flight) → the JSON two runs must agree on.
+//
+// With opts.mission = { missions, structure, id, seed, attempt, leave: [items], forget: [switch ids] } the flight is a
+// mission of sim/mission.js (Phase 6, the full flight m9_full): before the before-start items the cabin's preflight items
+// (the battery on, then off) and the walk-around (walk every point, fix what it shows but the items in leave, board), the
+// chocks off by the walk-around (not by the script), after the landing the landing light and the strobes off, the taxi
+// back to the ramp's first parking spot, the shutdown there and the securing (the chocks and the pitot cover put back).
+// The mission is updated every CTL_EVERY steps with the events the script drained (flight.mission is the runner,
+// report().mission its events); the script stops when the mission is over. forget: switches the script never sets.
 import { makeParams } from "../../../sim/params.js";
 import { createSystems } from "../../../sim/systems.js";
 import { createFdm } from "../../../sim/fdm.js";
@@ -28,6 +36,7 @@ import { createNav } from "../../../sim/nav.js";
 import { createLoop, STEP } from "../../../sim/loop.js";
 import { FT, DEG } from "../../../sim/atmosphere.js";
 import { createPilot } from "./pilot.mjs";
+import { createMission, missionSnap, applyEffects, noseAhead } from "../../../sim/mission.js";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -74,7 +83,7 @@ function segDist(x, z, a, b) {
   return Math.hypot(x - a[0] - f * dx, z - a[1] - f * dz);
 }
 
-export function createColdFlight({ P: P0, values, data, seed = 1, variant = "2017-2022" } = {}) {
+export function createColdFlight({ P: P0, values, data, seed = 1, variant = "2017-2022", mission: MO = null } = {}) {
   const P = P0 || makeParams(values);
   const W = data.world;
   const APT = W.airports[0];
@@ -92,6 +101,13 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
   fdm.setChocks(true);
   const loop = createLoop({ P, sys, fdm, airdata: createAirdata(P), autopilot: createAutopilot(P) });
   const pilot = createPilot({ kcas: PILOT_KCAS0 });
+  // the mission (opts.mission): its runner, its first phase now (the covers' chocks, the pitot cover's failure)
+  const M = MO ? createMission({ P, missions: MO.missions, structure: MO.structure, world: W, controls: data.controls, variant, id: MO.id, seed: MO.seed ?? 1, attempt: MO.attempt ?? 1 }) : null;
+  const FORGET = new Set((MO && MO.forget) || []), LEAVE = new Set((MO && MO.leave) || []);
+  const mEv = [];
+  let pend = [];
+  function mKeep(evs) { applyEffects(loop, evs); for (const e of evs) mEv.push(e); return evs; }
+  if (M) mKeep(M.begin(missionSnap(loop, [], { nose_m: noseAhead(P, fdm) })));
   const CIRCUIT = circuitOf(P), kcasOf = ([kias, flaps]) => P.kcasFromKias(kias, flaps);
 
   // the taxi routes, from the world's taxiway centrelines (A2 north off the ramp, A east, A3 south to the hold-short line)
@@ -101,7 +117,7 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
 
   // the script's state: plain JSON (serialize)
   let S = {
-    phase: "before_start", t0: 0, n: 0, done: false, path: null, seg: 0, thrI: 0, trimI: 0, rot: false, thCmd: 0, td: null,
+    phase: M ? "preflight" : "before_start", t0: 0, n: 0, done: false, path: null, seg: 0, thrI: 0, trimI: 0, rot: false, thCmd: 0, td: null,
     log: [], ev: [], samples: { chockDrift_m: 0, runup: null, maxCrossTrack_m: 0, roll: null, climb_fpm: null, climb_steady: null, downwind: null,
       touchdown: null, stop: null, clear: null, shutdown: null, ctlMax: 0, taxiMaxKt: 0 }, park0: null, mark: {},
   };
@@ -113,6 +129,7 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
   function go(name) { S.phase = name; S.t0 = fdm.t; S.log.push({ name, t: r1(fdm.t) }); S.mark = {}; }
   const once = (k) => (S.mark[k] ? false : (S.mark[k] = true));
   const yoke = (pitch, roll) => sys.set("ctl.yoke", [pitch, roll]);
+  if (FORGET.size) { const swSet = sys.set; sys.set = (id, v) => (FORGET.has(id) ? sys.sw : swSet(id, v)); }   // never moved
   const pedals = (rud, bl, br) => sys.set("ctl.pedals", [rud, bl, br]);
   const kias = () => P.kiasFromKcas(sens().kcas, out().flaps_deg);
   // the throttle of a steady RPM standing still, full rich, in this air (sim/engine.js steadyRpm, bisection)
@@ -205,6 +222,19 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
   }
 
   const PH = {
+    // the mission's preflight (IM pp. 4-7 to 4-11): the cabin's battery check, then the walk-around point by point, each
+    // cover and the defect put right as it is seen (but those in leave), then aboard
+    preflight() {
+      const t = tIn(), pts = M.state().walk.points;
+      if (once("bat")) sys.set("elec.bat", "ON");
+      if (t >= 3 && once("batoff")) sys.set("elec.bat", "OFF");
+      if (t < 6) return;
+      const k = Math.floor(t - 6);
+      if (k < pts.length && once("walk" + k)) {
+        for (const e of mKeep(M.walk(pts[k]))) if (e.kind === "walk_seen") for (const it of e.items) if (!LEAVE.has(it)) mKeep(M.fix(it));
+      }
+      if (k >= pts.length + 1 && once("board")) { mKeep(M.board()); go("before_start"); }
+    },
     // cold and dark on the ramp, the chocks in: the IM's before-start items, then the start
     before_start() {
       const t = tIn();
@@ -234,7 +264,7 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
     chocks() {
       const e = env();
       S.samples.chockDrift_m = Math.hypot(e.x_m - S.park0[0], e.z_m - S.park0[1]);
-      loop.setChocks(false);
+      if (!M) loop.setChocks(false);   // a mission's chocks came off in the walk-around
       sys.set("ctl.park", "OFF");
       setPath(OUT);
       go("taxi_out");
@@ -353,13 +383,15 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
       pedals(c.rudder, brake, brake);
       if (e.gs_kt < 12) {
         S.samples.stop = { x_m: r1(e.x_m), gs_kt: r1(e.gs_kt) };
-        // the exit is A2's centreline (the taxiway from the runway to the ramp), past its hold-short line
-        setPath([[e.x_m, THR[1]], [A2.points[2][0] + 18, THR[1]], [A2.points[2][0], THR[1] + 12], [A2.points[2][0], HOLD.pos[1] + 24]]);
+        // the exit is A2's centreline (the taxiway from the runway to the ramp), past its hold-short line; a mission goes on
+        // up A2 to the ramp and the first parking spot
+        const exit = [[e.x_m, THR[1]], [A2.points[2][0] + 18, THR[1]], [A2.points[2][0], THR[1] + 12], [A2.points[2][0], HOLD.pos[1] + 24]];
+        setPath(M ? exit.concat([[A2.points[0][0], rampExit[1]], [PARK.pos[0], rampExit[1]], [PARK.pos[0], PARK.pos[1]]]) : exit);
         go("taxi_clear");
       }
     },
     taxi_clear() {
-      if (once("flaps")) sys.set("ctl.flaps_cmd", 0);
+      if (once("flaps")) { sys.set("ctl.flaps_cmd", 0); if (M) { sys.set("lights.land", "OFF"); sys.set("lights.strobe", "OFF"); } }
       const r = follow({ vmax: 10, vturn: 6, look: 9 });
       if (r.done) {
         const e = env();
@@ -378,7 +410,11 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
         sys.set("lights.beacon", "OFF"); sys.set("lights.nav", "OFF"); sys.set("elec.alt", "OFF"); sys.set("elec.bat", "OFF"); sys.set("elec.stby", "OFF");
         S.samples.shutdown = { t_stop_s: r1(S.mark.stopped - 2) };
       }
-      if (S.mark.master && t >= S.mark.stopped + 3) { S.done = true; go("done"); }
+      if (S.mark.master && t >= S.mark.stopped + 3) { if (M) go("secure"); else { S.done = true; go("done"); } }
+    },
+    // the mission's securing: once the mission says secure, the chocks and the pitot cover go back on; then it is over
+    secure() {
+      if (M.phase === "secure" && once("install")) for (const it of ["chocks", "pitot_cover"]) mKeep(M.install(it));
     },
     done() {},
   };
@@ -397,10 +433,12 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
     loop.step();
     S.n++;
     for (const e of loop.events()) {
+      if (M) pend.push(e);
       S.ev.push(e.src === "fdm" ? { ...e } : { src: "sys", kind: e.kind, t: e.t });
       if (e.src === "fdm" && e.kind === "touchdown" && !S.td) { S.td = e; S.samples.touchdown = { ...e }; }
       if (e.src === "fdm" && e.kind === "liftoff" && !S.samples.liftoff) S.samples.liftoff = { t: e.t, kias: r1(kias()), x_m: r1(fdm.env().x_m) };
     }
+    if (M && S.n % CTL_EVERY === 0 && !M.over) { const evs = pend; pend = []; mKeep(M.update(missionSnap(loop, evs))); if (M.over) { S.done = true; if (S.phase !== "done") go("done"); } }
     if (fdm.crashed) throw new Error(`crashed in ${S.phase}: ${JSON.stringify(fdm.crashed)}`);
   }
   function run(each, maxS = 1500) {
@@ -409,18 +447,19 @@ export function createColdFlight({ P: P0, values, data, seed = 1, variant = "201
     if (!S.done) throw new Error(`the flight did not end within ${maxS} s (phase ${S.phase})`);
     return report();
   }
-  function report() { return { phases: S.log, events: S.ev, samples: S.samples }; }
-  function serialize() { return JSON.parse(JSON.stringify({ loop: loop.serialize(), script: S, pilot: pilot.serialize() })); }
+  function report() { return M ? { phases: S.log, events: S.ev, samples: S.samples, mission: mEv } : { phases: S.log, events: S.ev, samples: S.samples }; }
+  function serialize() { return JSON.parse(JSON.stringify({ loop: loop.serialize(), script: S, pilot: pilot.serialize(), mission: M ? M.serialize() : null, pend, mEv: M ? mEv : null })); }
   function restore(o) {
     const c = JSON.parse(JSON.stringify(o));
     loop.restore(c.loop);
     S = c.script;
     pilot.restore(c.pilot);
+    if (M) { M.restore(c.mission); pend = c.pend; mEv.length = 0; mEv.push(...c.mEv); }
   }
   const api = {
     run, step, serialize, restore, report,
     get done() { return S.done; }, get phase() { return S.phase; }, get n() { return S.n; },
-    loop, sys, fdm, P,
+    loop, sys, fdm, P, mission: M,
   };
   return api;
 }

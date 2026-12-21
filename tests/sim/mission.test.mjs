@@ -1,0 +1,429 @@
+// node --test tests/sim/ : the game's missions (Phase 6, lane A part 2, M3; decisions ق155–ق159). sim/mission.js drives the
+// checklist runner (sim/checklist.js) and the grading (sim/score.js) over the flight; data/missions.json holds the ladder.
+// The full flight (m9_full) is flown by the scripted test pilot of tests/sim/lib/cold_flight.mjs from cold and dark on the
+// ramp, through the walk-around, the start, the taxi, the run-up, a circuit, the landing, the taxi back and the shutdown,
+// to the securing: no teleport anywhere. The short missions start through the hook (sim/hook.js mission.start), as the
+// page and the browser tests do. The gate machine's branches (a go-around, the trip's legs) are fed snapshots made here.
+// About a minute (the full flight once and a half, ~35 s).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { makeParams } from "../../sim/params.js";
+import { createLoop } from "../../sim/loop.js";
+import { createSimHook } from "../../sim/hook.js";
+import { createSystems, FAILURES } from "../../sim/systems.js";
+import { createFdm } from "../../sim/fdm.js";
+import { createAirdata } from "../../sim/airdata.js";
+import { createAutopilot } from "../../sim/autopilot.js";
+import { createGround } from "../../sim/ground.js";
+import { createNav } from "../../sim/nav.js";
+import { CRITERIA } from "../../sim/score.js";
+import { createMission, defectOf, unlocked, missionIssues, resolveRef } from "../../sim/mission.js";
+import { createColdFlight, flightData, endOf } from "./lib/cold_flight.mjs";
+import { createPilot } from "./lib/pilot.mjs";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
+const D = flightData();
+const P = makeParams(D.values);
+const W = D.data.world, STRUCT = J("data/checklists.json"), MISSIONS = J("data/missions.json");
+const APT = W.airports[0], PK = APT.parking[0];
+const GROUND = createGround(W, createNav(W));
+const HC = 4 / 120;
+
+// the page's rig with the missions (as tests/sim/hook.test.mjs, plus missions and checklists)
+function rig(variant = "2017-2022") {
+  const makeSys = (start, env) => createSystems(P, { controls: D.data.controls, variant, seed: 1, start, env, avionics: D.data.avionics, world: W });
+  const fdm = createFdm(P, { ground: GROUND, world: W, state: { x_m: PK.pos[0], z_m: PK.pos[1], hdg_deg: PK.hdg, onGround: true } });
+  fdm.setChocks(true);
+  const loop = createLoop({ P, sys: makeSys("cold"), fdm, airdata: createAirdata(P), autopilot: createAutopilot(P) });
+  const hook = createSimHook({ P, loop, world: W, makeSys, missions: MISSIONS, checklists: STRUCT });
+  hook.pause();
+  return { hook, loop, fdm };
+}
+const kinds = (evs, k) => evs.filter((e) => e.kind === k);
+const critOf = (res, id) => res.criteria.find((c) => c.id === id);
+
+// ---------------------------------------------------------------- the module and the data
+test("sim/mission.js is pure: it imports only sim/checklist.js, sim/score.js and sim/rng.js, and uses no DOM, three.js, JSON, time or Math.random", () => {
+  const code = fs.readFileSync(ROOT + "sim/mission.js", "utf8");
+  const imports = [...code.matchAll(/^import .* from "(.*)";$/gm)].map((m) => m[1]).sort();
+  assert.deepEqual(imports, ["./checklist.js", "./rng.js", "./score.js"]);
+  for (const bad of ["Math.random", "Date.now", "performance.", "document.", "window.", "THREE", "require(", "fetch(", "JSON."]) assert.ok(!code.includes(bad), bad);
+});
+
+test("data/missions.json: the ladder 0–9 and the free flight, every phase, criterion, list, failure, value reference, teleport and unlock exists", () => {
+  assert.deepEqual(missionIssues(MISSIONS, { P, structure: STRUCT, world: W, criteria: CRITERIA, failures: FAILURES }), []);
+  const ids = MISSIONS.missions.map((m) => m.id);
+  assert.deepEqual(ids, ["m0_walkaround", "m1_start", "m2_taxi_runup", "m3_takeoff", "m4_pattern", "m5a_xwind", "m5b_xwind", "m5c_xwind", "m5d_xwind", "m6_efato", "m7_electrical", "m8_trip", "m9_full", "free"]);
+  for (const m of MISSIONS.missions) {
+    assert.ok(m.title_ar && m.title_en && !/[\u0600-\u06FF]/.test(m.title_en), `${m.id}: titles`);
+    assert.deepEqual(m.aids.levels, ["all", "some", "none"], `${m.id}: aid levels`);
+  }
+  // no number lives in the file: every number is a v: reference to the values file (ق155)
+  const nums = [];
+  (function walk(o, path) {
+    if (typeof o === "number" && !/\.n$/.test(path)) nums.push(path);
+    else if (Array.isArray(o)) o.forEach((x, i) => walk(x, `${path}[${i}]`));
+    else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) walk(v, `${path}.${k}`);
+  })(MISSIONS, "");
+  assert.deepEqual(nums, []);
+  // a broken copy is caught
+  const bad = JSON.parse(JSON.stringify(MISSIONS));
+  bad.missions[1].phases.splice(1, 0, "warp");
+  bad.missions[5].weather.wind.kt = 12;
+  bad.missions[6].criteria.push("nonsense");
+  bad.missions[9].failures[0].fail = "gremlins";
+  const iss = missionIssues(bad, { P, structure: STRUCT, world: W, criteria: CRITERIA, failures: FAILURES });
+  for (const re of [/unknown phase warp/, /12 is not a v: reference/, /unknown criterion nonsense/, /unknown failure gremlins/]) assert.ok(iss.some((x) => re.test(x)), `${re}: ${iss.join("; ")}`);
+});
+
+test("every mission loads through the hook: its start (systems, wind, place, parking brake) and its first phase", () => {
+  const { hook, loop, fdm } = rig();
+  for (const m of MISSIONS.missions) {
+    const st = hook.mission.start(m.id, { seed: 3, attempt: 2 });
+    const first = m.phases.length ? (typeof m.phases[0] === "string" ? m.phases[0] : m.phases[0].id) : null;
+    assert.equal(st.phase, first, `${m.id}: first phase`);
+    assert.equal(st.over, null, `${m.id}: running`);
+    const evs = hook.mission.events();
+    if (first) assert.deepEqual(kinds(evs, "phase_change").map((e) => [e.from, e.to]), [[null, first]], m.id);
+    if (!m.start) continue;
+    const s = hook.state();
+    assert.equal(loop.sys.out.eng.running, m.start.sys !== "cold", `${m.id}: engine`);
+    assert.equal(s.onGround, m.start.sys !== "air", `${m.id}: on the ground`);
+    // the cold starts with covers hold the aircraft (the chocks, the tie-downs)
+    assert.equal(s.chocks, m.start.sys === "cold", `${m.id}: chocks`);
+    if (m.start.park) assert.equal(loop.sys.sw["ctl.park"], m.start.park, `${m.id}: parking brake`);
+    if (!m.weather) assert.equal(fdm.wind.get().kt, 0, `${m.id}: calm`);
+  }
+});
+
+test("the crosswind missions set the wind: 0, 5, 10 and 15 kt (game.mission.xwind_kt) square across runway 27, from the right", () => {
+  const { hook, fdm } = rig();
+  const kts = P.v("game.mission.xwind_kt");
+  assert.ok(kts[kts.length - 1] <= P.v("wind.max_demo_xwind"), "never above the IM's demonstrated crosswind");
+  ["m5a_xwind", "m5b_xwind", "m5c_xwind", "m5d_xwind"].forEach((id, i) => {
+    hook.mission.start(id);
+    const w = fdm.wind.get();
+    assert.equal(w.kt, kts[i], `${id}: kt`);
+    assert.equal(w.dir_deg, (270 + P.v("game.mission.xwind_rel_deg")) % 360, `${id}: from 360`);
+    const s = hook.state();
+    assert.ok(!s.onGround && s.agl_ft > 900, `${id}: on final, trimmed in that wind`);
+    const eff = kinds(hook.mission.events(), "effect");
+    assert.ok(!eff.some((e) => e.do === "chocks" && e.on), id);
+  });
+});
+
+test("the planted defect: the same seed and attempt give the same one, two attempts in a row never the same, every defect is drawn", () => {
+  const all = MISSIONS.walkaround.defects.map((d) => d.id), seen = new Set();
+  for (let seed = 1; seed <= 6; seed++) {
+    let prev = null;
+    for (let a = 1; a <= 12; a++) {
+      const d = defectOf(MISSIONS, seed, a);
+      assert.equal(defectOf(MISSIONS, seed, a), d, "reproducible");
+      assert.ok(all.includes(d));
+      assert.notEqual(d, prev, `seed ${seed}: attempts ${a - 1} and ${a}`);
+      prev = d; seen.add(d);
+    }
+  }
+  assert.deepEqual([...seen].sort(), all.slice().sort());
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m0_walkaround", seed: 5, attempt: 3 });
+  assert.equal(m.defect, defectOf(MISSIONS, 5, 3));
+  assert.equal(createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m1_start", seed: 5, attempt: 3 }).defect, null, "no walk-around, no defect");
+});
+
+test("unlock: mission 0 and the free flight are open; each next one opens on the previous mission's grade", () => {
+  assert.equal(unlocked(MISSIONS, "m0_walkaround", {}), true);
+  assert.equal(unlocked(MISSIONS, "free", {}), true);
+  assert.equal(unlocked(MISSIONS, "m1_start", {}), false);
+  for (const g of ["S", "A", "B", "C"]) assert.equal(unlocked(MISSIONS, "m1_start", { m0_walkaround: g }), true, g);
+  assert.equal(unlocked(MISSIONS, "m1_start", { m0_walkaround: "F" }), false);
+  assert.equal(unlocked(MISSIONS, "m9_full", { m7_electrical: "S" }), false, "m9 after m8");
+  assert.equal(resolveRef(P, "v:game.mission.xwind_kt[2]"), P.v("game.mission.xwind_kt")[2]);
+});
+
+// ---------------------------------------------------------------- the walk-around
+test("the walk-around: the covers hold the aircraft and block the pitot until removed; a defect left on deducts with its rule id", () => {
+  const { hook, loop } = rig();
+  // a seed and attempt whose defect is the blocked pitot: the cover off is not enough
+  let seed = 1;
+  while (defectOf(MISSIONS, seed, 1) !== "pitot_blocked") seed++;
+  hook.mission.start("m0_walkaround", { seed, attempt: 1 });
+  let ev = hook.mission.events();
+  assert.deepEqual(kinds(ev, "effect").map((e) => [e.do, e.name || null, e.on]), [["chocks", null, true], ["fail", "pitot_blocked", true]]);
+  assert.equal(loop.chocks, true);
+  // refused: fixing before seeing it, boarding before every point
+  assert.equal(kinds(hook.mission.fix("pitot_cover"), "refused")[0].why, "not_seen");
+  assert.equal(kinds(hook.mission.board(), "refused")[0].why, "walk_not_done");
+  for (const p of MISSIONS.walkaround.points) {
+    const seen = kinds(hook.mission.walk(p), "walk_seen")[0];
+    for (const it of seen.items) if (it !== "pitot_blocked") hook.mission.fix(it);
+  }
+  ev = hook.mission.events();
+  assert.ok(kinds(ev, "walk_seen").some((e) => e.point === "wing_l" && e.items.includes("pitot_blocked")), "the defect is seen at its point");
+  assert.equal(loop.chocks, false, "every hold off: free to roll");
+  assert.equal(loop.sys.serialize().fail.pitot_blocked, true, "the pitot still blocked (the defect)");
+  hook.mission.board();
+  hook.step(8); hook.step(8); hook.step(8);
+  ev = hook.mission.events();
+  const done = kinds(ev, "mission_done")[0];
+  assert.ok(done, "m0 ends aboard");
+  const c = critOf(done.result, "preflight_defect");
+  assert.deepEqual([c.pass, c.rule_id, c.measured, c.limit, c.deducted], [false, "defect_missed", 0, 1, P.v("score.w_preflight")]);
+  assert.deepEqual([critOf(done.result, "preflight_covers").pass, critOf(done.result, "preflight_covers").measured], [true, 0]);
+  const f = kinds(ev, "criterion_fail").find((e) => e.id === "preflight_defect");
+  assert.deepEqual([f.rule_id, f.measured], ["defect_missed", 0]);
+  assert.equal(done.logbook.secured, false);
+});
+
+// ---------------------------------------------------------------- a forgotten item (the engine start)
+// the IM's before-start and start items as tests/sim/lib/cold_flight.mjs does them, with the hook; forget: switches never set
+function startEngine(hook, loop, { forget = [] } = {}) {
+  const sys = loop.sys, set = (k, v) => { if (!forget.includes(k)) sys.set(k, v); };
+  const run = (s) => { for (let i = 0; i < Math.round(s * 30); i++) hook.step(4); };
+  set("eng.throttle", P.v("start.throttle_open_in") / P.v("eng.throttle_travel_in"));
+  set("eng.mixture", 0); set("elec.stby", "TEST");
+  run(P.v("start.stby_test_s")); sys.release("elec.stby"); set("elec.stby", "ARM");
+  run(1); set("elec.bat", "ON"); set("elec.alt", "ON"); set("lights.beacon", "ON");
+  run(1); set("fuel.pump", "ON"); set("eng.mixture", 1);
+  run(P.v("engine.prime_s")[0]); set("eng.mixture", 0); set("fuel.pump", "OFF");
+  set("eng.mags", "START");
+  for (let i = 0; i < 300 && !sys.out.eng.running; i++) hook.step(4);
+  set("eng.mixture", 1); sys.release("eng.mags");
+  for (let i = 0; i < 3000 && sys.out.eng.oilP < P.v("oil.press_green")[0]; i++) hook.step(4);
+  set("eng.throttle", 0.08); set("elec.avn1", "ON"); set("elec.avn2", "ON"); set("lights.nav", "ON"); set("lights.taxi", "ON");
+  for (let i = 0; i < 30 * 120 && hook.mission.active; i++) hook.step(4);
+}
+test("a forgotten checklist item deducts with its rule id and measured value: the nav lights left off after the start (m1)", () => {
+  const ok = rig();
+  ok.hook.mission.start("m1_start");
+  startEngine(ok.hook, ok.loop);
+  const evOk = ok.hook.mission.events(), doneOk = kinds(evOk, "mission_done")[0];
+  assert.ok(doneOk, "m1 done");
+  assert.deepEqual(kinds(evOk, "phase_change").map((e) => e.to), ["before_start", "start", "before_taxi", "done"]);
+  assert.equal(critOf(doneOk.result, "chk.start").pass, true, JSON.stringify(critOf(doneOk.result, "chk.start")));
+  const okAs = critOf(doneOk.result, "chk.after_start");
+
+  const bad = rig();
+  bad.hook.mission.start("m1_start");
+  startEngine(bad.hook, bad.loop, { forget: ["lights.nav"] });
+  const ev = bad.hook.mission.events(), done = kinds(ev, "mission_done")[0];
+  assert.ok(done, "m1 done (the after-start list's wait, game.mission.after_start_max_s)");
+  const c = critOf(done.result, "chk.after_start");
+  assert.deepEqual([c.pass, c.rule_id, c.measured, c.items.missed], [false, "chk_missed", okAs.measured + 1, [...okAs.items.missed, "as_nav_lights"]]);
+  assert.equal(c.deducted, okAs.deducted + P.v("score.w_chk_item"));
+  assert.equal(done.result.points, doneOk.result.points - P.v("score.w_chk_item"));
+  // the coach's moment: the miss is told as it happens, when the list closes
+  const f = kinds(ev, "criterion_fail").find((e) => e.id === "chk.after_start");
+  assert.deepEqual([f.rule_id, f.measured], ["chk_missed", okAs.measured + 1]);
+  assert.ok(kinds(ev, "list_closed").some((e) => e.list === "after_start" && e.missed.includes("as_nav_lights")));
+});
+
+// ---------------------------------------------------------------- a hard landing (m5a, calm)
+test("a hard landing deducts with its rule id and measured value: no flare, idle from 30 ft (m5a)", () => {
+  const { hook, loop, fdm } = rig();
+  hook.mission.start("m5a_xwind");
+  const pilot = createPilot({ kcas: P.kcasFromKias(65, P.v("flaps.max_deg")), rwy: { thr: [762, 0], hdg_deg: 270 }, flare_ft: 0 });
+  let td = null;
+  for (let i = 0; i < 30 * 200 && hook.mission.active; i++) {
+    const c = pilot.step(HC, fdm);
+    loop.sys.set("eng.throttle", fdm.env().agl_ft < 30 ? 0 : 0.25);
+    loop.sys.set("ctl.yoke", [c.elevator, c.aileron]); loop.sys.set("ctl.pedals", [c.rudder, 0, 0]);
+    hook.step(4);
+    for (const e of hook.events()) if (e.kind === "touchdown" && !td) td = e;
+  }
+  const ev = hook.mission.events(), done = kinds(ev, "mission_done")[0];
+  assert.ok(td && done, "landed and done");
+  const c = critOf(done.result, "touchdown_sink");
+  assert.ok(td.sink_fps > P.v("limit.sink_fps") && td.sink_fps < P.v("limit.sink_crash_fps"), `sink ${td.sink_fps}`);
+  assert.deepEqual([c.pass, c.rule_id, c.measured, c.limit, c.deducted], [false, "hard_landing", Math.round(td.sink_fps * 10) / 10, P.v("limit.sink_fps"), P.v("score.w_hard_landing")]);
+  assert.ok(kinds(ev, "criterion_fail").some((e) => e.id === "touchdown_sink" && e.rule_id === "hard_landing"));
+  assert.deepEqual(kinds(ev, "phase_change").map((e) => e.to), ["approach", "landing", "rollout", "done"]);
+  assert.equal(done.logbook.landings, 1);
+});
+
+// ---------------------------------------------------------------- the engine failure after takeoff (m6)
+test("the engine failure after takeoff fires at its trigger (game.mission.efato_agl_ft in the climb), opens its list, and best glide is measured", () => {
+  const { hook, loop, fdm } = rig();
+  hook.mission.start("m6_efato");
+  const sw = (k, v) => loop.sys.set(k, v);
+  const pilot = createPilot({ kcas: P.kcasFromKias(P.v("spd.vy_sl"), 0), rwy: { thr: [762, 0], hdg_deg: 270 }, flare_ft: 0 });
+  let rot = false, th = 0, air = false, fired = null, aglAt = null;
+  const all = [];
+  for (let i = 0; i < 30 * 300 && hook.mission.active; i++) {
+    const s = fdm.sens(), e = fdm.env(), kias = P.kiasFromKcas(s.kcas, loop.sys.out.flaps_deg), c = pilot.step(HC, fdm);
+    if (!air) {
+      // the takeoff as the cold flight flies it: the nose light on the roll, rotation at spd.rotate
+      sw("eng.throttle", 1);
+      if (!rot && kias >= P.v("spd.rotate")) { rot = true; th = s.pitch_deg; }
+      if (rot) th = Math.min(10, th + 3 * HC);
+      const el = rot ? Math.max(-1, Math.min(1, 0.25 + 0.15 * (th - s.pitch_deg) - 6 * s.w_b[1])) : Math.max(-1, Math.min(0.25, 0.15 * (2 - s.pitch_deg) - 6 * s.w_b[1]));
+      sw("ctl.yoke", [el, c.aileron]); sw("ctl.pedals", [c.rudder, 0, 0]);
+      if (!s.onGround && e.agl_ft > 5) { air = true; pilot.set({ pitch_ref_deg: s.pitch_deg }); }
+    } else {
+      sw("ctl.yoke", [c.elevator, c.aileron]); sw("ctl.pedals", [c.rudder, 0, 0]);
+      if (!fired) sw("eng.throttle", 1);
+    }
+    hook.step(4);
+    for (const x of hook.mission.events()) {
+      all.push(x);
+      if (x.kind === "failure_fired" && !fired) { fired = x; aglAt = fdm.env().agl_ft; sw("eng.throttle", 0); pilot.set({ kcas: P.kcasFromKias(P.v("spd.best_glide"), 0), flare_ft: 20, tau_s: 3 }); }
+    }
+  }
+  const trig = P.v("game.mission.efato_agl_ft");
+  assert.ok(fired, "fired");
+  assert.deepEqual([fired.fail, fired.opens], ["engine", "em_fail_after_to"]);
+  // within the 4 steps of one update of the climb rate (under 1000 fpm: 1 ft) of the trigger
+  assert.ok(aglAt >= trig && aglAt < trig + 3, `fired at ${aglAt.toFixed(1)} ft AGL`);
+  assert.ok(all.some((e) => e.kind === "effect" && e.do === "fail" && e.name === "engine" && e.on));
+  assert.ok(all.some((e) => e.kind === "list_open" && e.list === "em_fail_after_to"));
+  assert.deepEqual(kinds(all, "phase_change").map((e) => e.to), ["before_takeoff", "takeoff", "climb", "glide", "landing", "rollout", "done"]);
+  const done = kinds(all, "mission_done")[0];
+  const g = critOf(done.result, "best_glide");
+  assert.ok(g.n > 100 && Number.isFinite(g.measured), `best glide judged: ${JSON.stringify(g)}`);
+  assert.deepEqual(g.limit, [P.v("spd.best_glide") + P.v("acs.best_glide_kt")[0], P.v("spd.best_glide") + P.v("acs.best_glide_kt")[1]]);
+  assert.equal(g.acs_id, "acs.best_glide_kt");
+  assert.equal(critOf(done.result, "chk.em_fail_after_to").rule_id, "chk_missed", "the script did none of its items");
+  assert.equal(loop.sys.out.eng.running, false);
+});
+
+// ---------------------------------------------------------------- the gate machine's branches, from made-up snapshots
+// a snapshot of a made-up flight: what update() reads (env, the switches and the engine's outputs)
+function snapOf(o, events = []) {
+  const elev = o.elev ?? 600, agl = o.agl ?? (o.msl !== undefined ? o.msl - elev : 0);
+  return {
+    env: { t: o.t, x_m: o.x, z_m: o.z, hdg_deg: o.hdg, trk_deg: o.hdg, onGround: agl <= 0, gs_kt: o.gs ?? 0, agl_ft: agl, msl_ft: o.msl ?? elev + agl, alt_ft: o.msl ?? elev + agl, vs_fpm: o.vs ?? 0, ias_kt: o.kias ?? 90, kcas: o.kias ?? 90, roll_deg: 0, pitch_deg: 0 },
+    sys: { sw: { "eng.throttle": o.thr ?? 0.6, "ctl.park": o.park ?? "OFF", "eng.mags": "BOTH", "elec.bat": "ON", "elec.alt": "ON", "eng.mixture": 1, "ctl.pedals": [0, 0, 0] }, out: { eng: { running: true, rpm: 2300, oilP: 60, cht_f: 300, oilT_f: 180, hobbs_h: 1250 + o.t / 3600 }, flaps_deg: 0, annun: [], elec: {} } },
+    events, nose_m: 1.5,
+  };
+}
+function feed(m, frames) {
+  const evs = [];
+  for (const f of frames) evs.push(...m.update(snapOf(f, f.events || [])));
+  return evs;
+}
+const hold = (o, from, s, dt = 0.25) => Array.from({ length: Math.round(s / dt) }, (_, i) => ({ ...o, t: from + (i + 1) * dt }));
+
+test("the circuit's gates and a go-around (m4, made-up snapshots): back to the crosswind leg, then the landing", () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m4_pattern" });
+  const evs = m.begin(snapOf({ t: 0, x: 750, z: 0, hdg: 270 }));
+  let t = 0;
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  leg({ x: 740, z: 0, hdg: 270, gs: 20, thr: 1 }, 3);               // the takeoff roll
+  leg({ x: 0, z: 0, hdg: 270, agl: 100, thr: 1, vs: 700 }, 3);       // airborne
+  leg({ x: -1500, z: 200, hdg: 180, agl: 600, thr: 1 }, 3);          // crosswind
+  leg({ x: -500, z: 900, hdg: 90, agl: 1000, thr: 0.6 }, 3);         // downwind
+  leg({ x: 2000, z: 700, hdg: 0, agl: 800, thr: 0.4 }, 3);           // base
+  leg({ x: 2000, z: 50, hdg: 270, agl: 500, thr: 0.3, vs: -500 }, 3); // final
+  leg({ x: 1500, z: 20, hdg: 270, agl: 200, thr: 1, vs: 600 }, 3);   // go-around: full power, climbing
+  leg({ x: 0, z: 0, hdg: 270, agl: 500, thr: 1, vs: 600, kias: P.v("spd.vy_sl") }, 20); // the climb-out at Vy
+  leg({ x: -800, z: 300, hdg: 180, agl: 600, thr: 1 }, 3);
+  leg({ x: -500, z: 900, hdg: 90, agl: 1000 }, 3);
+  leg({ x: 2000, z: 700, hdg: 0, agl: 800 }, 3);
+  leg({ x: 2000, z: 50, hdg: 270, agl: 500, vs: -500 }, 3);
+  evs.push(...feed(m, [{ t: t + 0.25, x: 600, z: 0, hdg: 270, gs: 55, events: [{ kind: "touchdown", t: t + 0.25, sink_fps: 2, x_from_thr_m: 162, rwy: "27", cl_dev_m: 0 }] }]));
+  t += 0.25;
+  leg({ x: 400, z: 0, hdg: 270, gs: 40 }, 3);
+  leg({ x: 300, z: 0, hdg: 270, gs: 10 }, 3);
+  assert.deepEqual(kinds(evs, "phase_change").map((e) => e.to), ["before_takeoff", "takeoff", "climb", "crosswind", "downwind", "base", "approach", "go_around", "crosswind", "downwind", "base", "approach", "landing", "rollout", "done"]);
+  const done = kinds(evs, "mission_done")[0];
+  assert.ok(done);
+  assert.equal(critOf(done.result, "goaround_vy").n > 0, true, "Vy judged in the go-around");
+  assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
+});
+
+test("the trip's legs (m8, made-up snapshots): the course of each leg, the checkpoint's time against its ETA, the cross-track, the descent and the arrival at XNKL 05", () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m8_trip" });
+  const evs = m.begin(snapOf({ t: 0, x: -762, z: 61, hdg: 0, park: "SET" }));
+  let t = 0;
+  const go = (o, s, dt = 0.25) => { const fr = hold(o, t, s, dt); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  const CR = P.v("game.mission.cruise_ft"), KR = W.intersections.find((x) => x.ident === "XKAMR").pos, NK = W.airports.find((a) => a.ident === "XNKL");
+  go({ x: -700, z: 0, hdg: 90, gs: 30, thr: 1 }, 3);
+  go({ x: 0, z: 0, hdg: 90, agl: 200, thr: 1, vs: 700 }, 3);
+  // level at the cruise altitude 3 km east, 100 kt: the ETA is set here
+  go({ x: 3000, z: 0, hdg: 90, msl: CR, gs: 100 }, 3);
+  assert.equal(m.phase, "cruise");
+  // the first leg flown at 100 kt, 300 m north of the course (cross-track), arriving on time
+  const v = 100 * 1852 / 3600, x0 = 3000;
+  for (let x = x0; x < KR[0] - 1700; x += v * 1) go({ x, z: -300, hdg: 90, msl: CR, gs: 100 }, 1, 1);
+  assert.equal(m.phase, "cruise");
+  const live1 = m.scorer.result().criteria.find((c) => c.id === "nav_hdg");
+  assert.ok(live1.n > 100 && live1.pass, "on the first leg's course 090");
+  // the second leg: toward XNKL, the course from XKAMR
+  const crs = (Math.atan2(NK.pos[0] - KR[0], -(NK.pos[1] - KR[1])) * 180) / Math.PI;
+  const u = [Math.sin(crs * Math.PI / 180), -Math.cos(crs * Math.PI / 180)];
+  for (let d = 2000; d < 26000; d += v * 2) go({ x: KR[0] + u[0] * d, z: KR[1] + u[1] * d, hdg: crs, msl: CR, gs: 100 }, 2, 2);
+  assert.equal(m.phase, "descent");
+  // the straight-in to 05: 3 km before the threshold on its centreline, then the touchdown and the roll-out
+  const R5 = NK.runways[0].ends.find((e) => e.id === "05"), u5 = [Math.sin(50 * Math.PI / 180), -Math.cos(50 * Math.PI / 180)];
+  go({ x: R5.thr[0] - u5[0] * 3000, z: R5.thr[1] - u5[1] * 3000, hdg: 50, agl: 600, elev: NK.elev_ft, vs: -500 }, 3);
+  assert.equal(m.phase, "approach");
+  evs.push(...feed(m, [{ t: t + 0.25, x: R5.thr[0] + u5[0] * 150, z: R5.thr[1] + u5[1] * 150, hdg: 50, gs: 55, elev: NK.elev_ft, events: [{ kind: "touchdown", t: t + 0.25, sink_fps: 2, x_from_thr_m: 150, rwy: "05", cl_dev_m: 0 }] }]));
+  t += 0.25;
+  go({ x: R5.thr[0] + u5[0] * 300, z: R5.thr[1] + u5[1] * 300, hdg: 50, gs: 30, elev: NK.elev_ft }, 3);
+  go({ x: R5.thr[0] + u5[0] * 350, z: R5.thr[1] + u5[1] * 350, hdg: 50, gs: 5, elev: NK.elev_ft }, 3);
+  assert.deepEqual(kinds(evs, "phase_change").map((e) => e.to), ["before_takeoff", "takeoff", "climb", "cruise", "descent", "approach", "landing", "rollout", "done"]);
+  const done = kinds(evs, "mission_done")[0];
+  const route = critOf(done.result, "nav_route"), eta = critOf(done.result, "nav_eta"), hdg = critOf(done.result, "nav_hdg");
+  assert.equal(route.measured, Math.round(300 / 1852 * 10) / 10, "the worst cross-track (NM)");
+  assert.ok(route.pass && eta.pass && Math.abs(eta.measured) <= 1, `ETA ${eta.measured} min`);
+  assert.ok(hdg.pass && hdg.n > 200, "the second leg's course judged too");
+  assert.equal(done.logbook.arr, "XNKL");
+});
+
+// ---------------------------------------------------------------- the full flight, cold and dark to secure (m9)
+let FULL = null;
+function fullFlight() {
+  if (FULL) return FULL;
+  const opts = { values: D.values, data: D.data, mission: { missions: MISSIONS, structure: STRUCT, id: "m9_full", seed: 1, attempt: 1 } };
+  const f = createColdFlight(opts);
+  let snap = null, prev = null, jump = 0;
+  f.run((fl) => {
+    const e = fl.fdm.env();
+    if (prev) jump = Math.max(jump, Math.hypot(e.x_m - prev[0], e.z_m - prev[1]));
+    prev = [e.x_m, e.z_m];
+    if (!snap && fl.mission.phase === "downwind" && fl.n % 4 === 0) snap = fl.serialize();
+  });
+  FULL = { f, opts, snap, jump, end: endOf(f) };
+  return FULL;
+}
+
+test("the full flight (m9) from cold and dark to secure, flown by the test pilot with no teleport: every phase in order, mission_done with a grade, the logbook entry", () => {
+  const { f, jump } = fullFlight();
+  const mev = f.report().mission;
+  const def = MISSIONS.missions.find((m) => m.id === "m9_full");
+  assert.deepEqual(kinds(mev, "phase_change").map((e) => e.to), def.phases);
+  assert.ok(jump < 1, `no teleport: the largest move in one step ${jump.toFixed(3)} m`);
+  const done = kinds(mev, "mission_done");
+  assert.equal(done.length, 1);
+  assert.equal(kinds(mev, "mission_failed").length, 0);
+  const r = done[0].result;
+  assert.ok(["S", "A", "B", "C"].includes(r.grade) && r.points > 0, `${r.grade} ${r.points}`);
+  // what the walk-around, the hold line, the run-up and the landing measured
+  for (const id of ["preflight_defect", "preflight_covers", "hold_short", "runup_check", "takeoff_vy", "pattern_alt", "approach_spd", "touchdown_zone", "touchdown_sink", "brake_check"]) {
+    const c = critOf(r, id);
+    assert.equal(c.pass, true, `${id}: ${JSON.stringify(c)}`);
+  }
+  assert.equal(critOf(r, "runup_check").measured, 2, "both magnetos");
+  assert.ok(critOf(r, "hold_short").measured < 0, "the nose short of the line");
+  // the securing: only after it, the logbook entry (secured), with its hour meter and its one landing
+  const lb = done[0].logbook;
+  assert.deepEqual([lb.mission, lb.dep, lb.arr, lb.landings, lb.secured, lb.grade], ["m9_full", "XSDR", "XSDR", 1, true, r.grade]);
+  assert.ok(lb.hobbs_h > 0 && lb.air_s > 120, JSON.stringify(lb));
+  const inst = kinds(mev, "item_installed").map((e) => e.item);
+  assert.deepEqual(inst, ["chocks", "pitot_cover"]);
+  const before = mev.findIndex((e) => e.kind === "phase_change" && e.to === "secure"), stamp = mev.findIndex((e) => e.kind === "mission_done");
+  assert.ok(before >= 0 && stamp > before, "the stamp after secure");
+  assert.equal(f.mission.logbook().secured, true);
+});
+
+test("serialize / restore in the middle of the full flight (on the downwind) continues bit for bit to the same end", () => {
+  const { opts, snap, end } = fullFlight();
+  assert.ok(snap, "a snapshot on the downwind");
+  const g = createColdFlight(opts);
+  g.restore(snap);
+  g.run();
+  assert.equal(endOf(g), end);
+  assert.equal(JSON.stringify(g.mission.serialize()), JSON.stringify(FULL.f.mission.serialize()));
+});

@@ -1,0 +1,69 @@
+{
+  "notice": "للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة",
+  "about": "The game's missions (Phase 6, sim/mission.js; docs/flight-contract.md «Phase 6 / lane A part 2», decisions ق155–ق159). Public: ids, the structure, the titles (as lesson titles are) and references to rows of data/c172s-training-values.json written \"v:<row>\" or \"v:<row>[i]\" (no number lives here). The texts a player reads during a mission (briefings, coach lines, debrief tips) are paid: content/c172/cockpit-modes.json flight_game, served by /api/cockpit/1 only.",
+  "texts": "content/c172/cockpit-modes.json#flight_game (paid)",
+  "sources": [
+    {"id":"im","loc":"IM pp. 4-7 to 4-11 (Preflight Inspection: the walk-around's areas, the tie-downs, the pitot tube cover, the fuel samples, the oil level)"},
+    {"id":"acs","loc":"FAA-S-ACS-6C (the acs.* rows the criteria grade against)"}
+  ],
+  "walkaround": {
+    "about": "The IM's preflight inspection in its order (cabin, empennage, right wing, nose, left wing; the trailing and leading edges merged into their wing). covers: what a secured aircraft has on at a cold start, all to be removed (the IM's tie-downs and pitot tube cover; the chocks are not in the IM). defects: one is planted per attempt (decision ق17, ق155), drawn by seed and attempt, never the same twice in a row; it is seen only at its point. effect: hold = the fdm's chocks while on; fail = a failure of sim/systems.js while on (or until fixed); armed = a failure the flight will have if the defect is not put right before boarding. install: what the securing puts back.",
+    "points": ["cabin","tail","wing_r","nose","wing_l"],
+    "covers": [
+      {"id":"pitot_cover","at":"wing_l","effect":{"fail":"pitot_blocked"}},
+      {"id":"tiedown_tail","at":"tail","effect":{"hold":true}},
+      {"id":"tiedown_r","at":"wing_r","effect":{"hold":true}},
+      {"id":"tiedown_l","at":"wing_l","effect":{"hold":true}},
+      {"id":"chocks","at":"nose","effect":{"hold":true}}
+    ],
+    "defects": [
+      {"id":"fuel_water","at":"wing_r","effect":{"armed":{"fail":"engine","at":{"phase":"climb","agl_ft":"v:game.mission.efato_agl_ft"},"opens":"em_fail_after_to","then":["glide","landing","rollout","done"]}}},
+      {"id":"oil_low","at":"nose","effect":null},
+      {"id":"pitot_blocked","at":"wing_l","effect":{"fail":"pitot_blocked"}}
+    ],
+    "install": ["chocks","pitot_cover"]
+  },
+  "phases": {
+    "preflight": {"ck":["preflight"],"sc":[]},
+    "before_start": {"ck":["before_start","start"],"sc":[]},
+    "start": {"ck":["start"],"sc":[]},
+    "before_taxi": {"ck":["after_start"],"sc":[]},
+    "taxi": {"ck":["taxi"],"sc":["taxi"]},
+    "runup": {"ck":["runup"],"sc":[]},
+    "before_takeoff": {"ck":["takeoff"],"sc":[]},
+    "takeoff": {"ck":["takeoff"],"sc":["takeoff"]},
+    "climb": {"ck":["climb"],"sc":["climb"]},
+    "crosswind": {"ck":[],"sc":[]},
+    "downwind": {"ck":["downwind"],"sc":["downwind"]},
+    "base": {"ck":["base"],"sc":[]},
+    "approach": {"ck":["approach"],"sc":["final"]},
+    "go_around": {"ck":[],"sc":["go_around"]},
+    "landing": {"ck":[],"sc":["landing"]},
+    "rollout": {"ck":[],"sc":["landing"]},
+    "taxi_in": {"ck":["after_landing"],"sc":["taxi_in"]},
+    "shutdown": {"ck":["securing"],"sc":[]},
+    "secure": {"ck":["securing"],"sc":[]},
+    "glide": {"ck":[],"sc":["glide"]},
+    "cruise": {"ck":["cruise"],"sc":["cruise"]},
+    "descent": {"ck":["descent"],"sc":[]}
+  },
+  "criteria_sets": {
+    "limits": ["overspeed","flap_overspeed","over_g","stall","crash","eng_rpm","eng_cht","eng_oil_t","eng_oil_p_hi","eng_oil_p_lo"]
+  },
+  "missions": [
+    {"id":"m0_walkaround","n":0,"title_ar":"الفحص الخارجي","title_en":"Walk-around","start":{"sys":"cold","teleport":"ramp","covers":"all","defect":true},"dep":{"apt":"XSDR"},"phases":["preflight","done"],"criteria":["preflight_defect","preflight_covers","chk.preflight_cabin"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":null},
+    {"id":"m1_start","n":1,"title_ar":"تشغيل المحرك من البرودة","title_en":"Engine start from cold and dark","start":{"sys":"cold","teleport":"ramp","covers":["chocks"]},"dep":{"apt":"XSDR"},"phases":["before_start","start","before_taxi","done"],"criteria":["chk.before_start","chk.start","chk.after_start","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m0_walkaround","min_grade":"C"}},
+    {"id":"m2_taxi_runup","n":2,"title_ar":"التاكسي وفحص المحرك","title_en":"Taxi and run-up","start":{"sys":"running","teleport":"ramp"},"dep":{"apt":"XSDR","rwy":"27"},"phases":["before_taxi","taxi","runup",{"id":"before_takeoff","ck":[]},"done"],"criteria":["brake_check","taxi_excursion","hold_short","runup_check","chk.taxi","chk.runup","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m1_start","min_grade":"C"}},
+    {"id":"m3_takeoff","n":3,"title_ar":"أول إقلاع","title_en":"First takeoff","start":{"sys":"running","teleport":"rwy_27","park":"OFF"},"dep":{"apt":"XSDR","rwy":"27"},"phases":["before_takeoff","takeoff","climb","done"],"criteria":["takeoff_vy","excursion","chk.takeoff","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m2_taxi_runup","min_grade":"C"}},
+    {"id":"m4_pattern","n":4,"title_ar":"دورة المطار","title_en":"Traffic pattern","start":{"sys":"running","teleport":"rwy_27","park":"OFF"},"dep":{"apt":"XSDR","rwy":"27"},"arr":{"apt":"XSDR","rwy":"27"},"phases":["before_takeoff","takeoff","climb","crosswind","downwind","base","approach","landing","rollout","done"],"criteria":["takeoff_vy","pattern_alt","pattern_spd","approach_spd","goaround_vy","touchdown_zone","touchdown_sink","tail_strike","excursion","chk.takeoff","chk.before_landing","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m3_takeoff","min_grade":"C"}},
+    {"id":"m5a_xwind","n":5,"title_ar":"هبوط بريح جانبية","title_en":"Crosswind landing","start":{"sys":"air","teleport":"final_3nm_27"},"weather":{"wind":{"rwy":"27","rel_deg":"v:game.mission.xwind_rel_deg","kt":"v:game.mission.xwind_kt[0]"}},"arr":{"apt":"XSDR","rwy":"27"},"phases":["approach","landing","rollout","done"],"criteria":["approach_spd","touchdown_zone","touchdown_sink","tail_strike","excursion","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m4_pattern","min_grade":"C"}},
+    {"id":"m5b_xwind","n":5,"title_ar":"هبوط بريح جانبية","title_en":"Crosswind landing","start":{"sys":"air","teleport":"final_3nm_27"},"weather":{"wind":{"rwy":"27","rel_deg":"v:game.mission.xwind_rel_deg","kt":"v:game.mission.xwind_kt[1]"}},"arr":{"apt":"XSDR","rwy":"27"},"phases":["approach","landing","rollout","done"],"criteria":["approach_spd","touchdown_zone","touchdown_sink","tail_strike","excursion","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m5a_xwind","min_grade":"C"}},
+    {"id":"m5c_xwind","n":5,"title_ar":"هبوط بريح جانبية","title_en":"Crosswind landing","start":{"sys":"air","teleport":"final_3nm_27"},"weather":{"wind":{"rwy":"27","rel_deg":"v:game.mission.xwind_rel_deg","kt":"v:game.mission.xwind_kt[2]"}},"arr":{"apt":"XSDR","rwy":"27"},"phases":["approach","landing","rollout","done"],"criteria":["approach_spd","touchdown_zone","touchdown_sink","tail_strike","excursion","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m5b_xwind","min_grade":"C"}},
+    {"id":"m5d_xwind","n":5,"title_ar":"هبوط بريح جانبية","title_en":"Crosswind landing","start":{"sys":"air","teleport":"final_3nm_27"},"weather":{"wind":{"rwy":"27","rel_deg":"v:game.mission.xwind_rel_deg","kt":"v:game.mission.xwind_kt[3]"}},"arr":{"apt":"XSDR","rwy":"27"},"phases":["approach","landing","rollout","done"],"criteria":["approach_spd","touchdown_zone","touchdown_sink","tail_strike","excursion","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m5c_xwind","min_grade":"C"}},
+    {"id":"m6_efato","n":6,"title_ar":"عطل المحرك بعد الإقلاع","title_en":"Engine failure after takeoff","start":{"sys":"running","teleport":"rwy_27","park":"OFF"},"dep":{"apt":"XSDR","rwy":"27"},"phases":["before_takeoff","takeoff","climb"],"failures":[{"fail":"engine","at":{"phase":"climb","agl_ft":"v:game.mission.efato_agl_ft"},"opens":"em_fail_after_to","then":["glide","landing","rollout","done"]}],"criteria":["takeoff_vy","best_glide","touchdown_sink","chk.em_fail_after_to","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m5d_xwind","min_grade":"C"}},
+    {"id":"m7_electrical","n":7,"title_ar":"عطل كهربائي","title_en":"Electrical failure","start":{"sys":"air","teleport":"downwind_27"},"arr":{"apt":"XSDR","rwy":"27"},"phases":["downwind","base","approach","landing","rollout","done"],"failures":[{"fail":"alt_field_trip","at":{"phase":"*","after_s":"v:game.mission.elec_fail_s"},"opens":"em_low_volts"}],"criteria":["approach_spd","touchdown_zone","touchdown_sink","excursion","chk.em_low_volts","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m6_efato","min_grade":"C"}},
+    {"id":"m8_trip","n":8,"title_ar":"رحلة بمسارين","title_en":"Two-leg trip","start":{"sys":"running","teleport":"hold_09"},"dep":{"apt":"XSDR","rwy":"09"},"arr":{"apt":"XNKL","rwy":"05"},"route":[{"fix":"XKAMR"},{"apt":"XNKL"}],"cruise_ft":"v:game.mission.cruise_ft","phases":["before_takeoff","takeoff","climb","cruise","descent","approach","landing","rollout","done"],"criteria":["takeoff_vy","nav_alt","nav_hdg","nav_route","nav_eta","approach_spd","touchdown_zone","touchdown_sink","excursion","chk.cruise","chk.before_landing","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m7_electrical","min_grade":"C"}},
+    {"id":"m9_full","n":9,"title_ar":"رحلة كاملة من البرودة إلى التأمين","title_en":"Full flight, cold and dark to secure","start":{"sys":"cold","teleport":"ramp","covers":"all","defect":true},"dep":{"apt":"XSDR","rwy":"27"},"arr":{"apt":"XSDR","rwy":"27"},"phases":["preflight","before_start","start","before_taxi","taxi","runup","before_takeoff","takeoff","climb","crosswind","downwind","base","approach","landing","rollout","taxi_in","shutdown","secure","done"],"criteria":["preflight_defect","preflight_covers","brake_check","taxi_excursion","hold_short","runup_check","takeoff_vy","pattern_alt","pattern_spd","approach_spd","goaround_vy","best_glide","touchdown_zone","touchdown_sink","tail_strike","excursion","chk.*","@limits"],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":{"after":"m8_trip","min_grade":"C"}},
+    {"id":"free","n":null,"title_ar":"طيران حر","title_en":"Free flight","graded":false,"start":null,"phases":[],"criteria":[],"aids":{"levels":["all","some","none"],"take_me":true},"unlock":null}
+  ]
+}
