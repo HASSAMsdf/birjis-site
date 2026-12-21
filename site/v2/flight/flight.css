@@ -220,3 +220,31 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the «slower than real time» badge (ق161): a small status line in the flight bar, its own row when the bar wraps */
 .fl-slow{flex-basis:100%;margin:0;padding-block:2px;padding-inline:10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink);font-size:13px;line-height:1.5;text-align:center;letter-spacing:0}
 .fl-slow[hidden]{display:none}
+/* the pilot's logbook (ق165, logbook_view.js): totals, a table of the missions, the last flights, the old app's rows */
+.fl-log{display:grid;gap:12px;letter-spacing:0}
+.fl-log h2{margin:0;font-size:22px}
+.fl-log h3{margin:8px 0 0;font-size:17px}
+.fl-log-who{margin:0;color:var(--muted)}
+.fl-log-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:0}
+.fl-log-tot div{padding-block:10px;padding-inline:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.fl-log-tot dt{color:var(--muted);font-size:14px}
+.fl-log-tot dd{margin:0;font-family:var(--mono);font-size:22px;font-weight:600}
+.fl-log-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.fl-log-t{inline-size:100%;border-collapse:collapse;font-size:15px}
+.fl-log-t th,.fl-log-t td{padding-block:8px;padding-inline:10px;text-align:start;border-block-end:1px solid var(--line);white-space:nowrap}
+.fl-log-t thead th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
+.fl-log-t tbody tr:last-child>*{border-block-end:0}
+.fl-log-t tbody th{font-weight:600;white-space:normal}
+.fl-log-g{display:inline-grid;place-items:center;min-inline-size:28px;block-size:28px;border-radius:8px;font-family:var(--mono);font-weight:700;border:1px solid var(--line)}
+.fl-log-g-s{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);color:var(--accent)}
+.fl-log-g-a{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.fl-log-g-b{color:var(--info);border-color:color-mix(in srgb,var(--info) 60%,transparent)}
+.fl-log-g-c{color:var(--muted)}
+.fl-log-g-none{color:var(--dim)}
+.fl-log-stamp{display:inline-block;padding-inline:8px;border:1px dashed var(--accent);border-radius:999px;color:var(--accent);font-size:13px}
+.fl-log-bad{color:var(--bad)}
+.fl-log-note{color:var(--muted);font-size:13px}
+.fl-log-last,.fl-log-old{margin:0;padding-inline-start:20px;display:grid;gap:4px}
+.fl-log-stars span{color:var(--dim)}.fl-log-stars span.on{color:var(--accent)}
+.fl-log-empty{margin:0;color:var(--muted)}
+.fl-log-warn{margin:0;padding-block:8px;padding-inline:12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);background:color-mix(in srgb,var(--warn) 12%,transparent)}
