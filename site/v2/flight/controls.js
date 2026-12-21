@@ -301,7 +301,8 @@ export function createInputModel({ P, controls, settings = {} }) {
     },
     /** the frame (before the fixed steps): dt s; air = { onGround, slip } (the air data's ball); gp = readGamepad() or null; sw =
      *  sys.sw. Springs, held keys and buttons, the gamepad and the auto-rudder → { sets, action } (action: a gamepad's pause /
-     *  camera press, or null). */
+     *  camera press, or null). dt 0 (the page while the flight is paused, review F2): the springs, the key ramps, the throttle
+     *  and trim rates and the auto-rudder's integrator all hold, and nothing is written; a gamepad's press still acts. */
     tick(dt, { sw = null, onGround = true, slip = 0, gp = null } = {}) {
       const h = Math.max(0, num(dt));
       const sets = [];
@@ -319,11 +320,12 @@ export function createInputModel({ P, controls, settings = {} }) {
       const edge = (b) => st.gp && st.gp.btn[b] && !was[b];
       let thrRate = dir("throttle") + (st.gp ? st.gp.thr : 0);
       if (st.thr) thrRate = 0;   // a drag owns the throttle
-      if (thrRate) sets.push([CTL.throttle, clamp(swNum(sw, "throttle") + clamp(thrRate, -1, 1) * R.thrRate * h, T.thr[0], T.thr[1])]);
+      // a rate moves nothing in a frame without time (dt 0: the page's frames while the flight is paused, review F2)
+      if (thrRate && h > 0) sets.push([CTL.throttle, clamp(swNum(sw, "throttle") + clamp(thrRate, -1, 1) * R.thrRate * h, T.thr[0], T.thr[1])]);
       // the trim: Home / End, a held button past its delay, the d-pad
       if (st.trimHeld.dir) st.trimHeld.ms += h * 1000;
       const trimDir = clamp(dir("trim") + (st.trimHeld.dir && repeatDue(st.trimHeld.ms) > 0 ? st.trimHeld.dir : 0) + (st.gp ? (st.gp.btn.trimUp ? 1 : 0) - (st.gp.btn.trimDn ? 1 : 0) : 0), -1, 1);
-      if (trimDir && !st.trim) sets.push([CTL.trim, clamp(swNum(sw, "trim") + trimDir * R.trimRate * h, T.trim[0], T.trim[1])]);
+      if (trimDir && !st.trim && h > 0) sets.push([CTL.trim, clamp(swNum(sw, "trim") + trimDir * R.trimRate * h, T.trim[0], T.trim[1])]);
       if (edge("flapsUp")) sets.push(flapsTo(sw, -1));
       if (edge("flapsDn")) sets.push(flapsTo(sw, 1));
       // the auto-rudder (settings.autoRudder): in the air, the player's rudder above it

@@ -950,7 +950,10 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     }
     S.clock.start();
     const E0 = loop.env || {};
-    S.ctl.tick(dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0 });
+    // paused, the controls' own clocks stop with the flight (review F2): the auto-rudder would wind up on the frozen slip and a held
+    // key would run the throttle or the trim; with dt 0 the springs, the key ramps and the integrator hold, while a drag (a
+    // position, not a rate) and a gamepad's pause press still act
+    S.ctl.tick(loop.paused ? 0 : dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0 });
     lap("input");
     const n = loop.advance(dt);
     S.t = loop.t;

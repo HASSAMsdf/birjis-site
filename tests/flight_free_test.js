@@ -6,7 +6,8 @@
 //     frame with the world's scene hidden), the touch overlay is there, the hit buttons not under it answer a click, and with the
 //     overlay hidden («أدوات») every hit button does; a tap on a cockpit switch in flight changes the systems
 //   - the keyboard throttle (PageUp / PageDown) moves the systems' throttle and the 3D lever
-//   - pause (the button and P): the sim time stops, the sounds are paused, the chip says so; resumed it goes on
+//   - pause (the button and P): the sim time stops, the sounds are paused, the chip says so; resumed it goes on; in the air a pause
+//     also freezes the auto-rudder and a held throttle key (review F2)
 //   - the camera (C and the button): seat → chase → tower → seat; outside the seat the hit buttons are hidden and the outside model
 //     is drawn
 //   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute), the sound button = its mute, Escape closes it
@@ -273,6 +274,20 @@ let LAST_ERRS = [];
     });
     ok(fm.on === 'ON' && fm.off === 'OFF' && !fm.sv && fm.err < 0.5, `${tag} «أعطال» in flight: ALT STATIC AIR ${fm.on} then ${fm.off} on the flying aircraft, the displays still live (IAS error ${r1(fm.err, 100)} kt)`);
     await ev(pg, () => { document.querySelector('.fl-mtabs [data-m="explore"]').click(); window.__sim.input({ yoke: [0, 0] }); });
+    // ---- a pause freezes the controls' own clocks too (review F2): the auto-rudder does not wind up on the frozen slip, and a held
+    // throttle key does not move the throttle; banked first, so that the ball is off centre
+    await ev(pg, () => window.__sim.input({ yoke: [0, 0.4] }));
+    await pg.waitForTimeout(1500);
+    await pg.click('[data-pause]'); await pg.waitForTimeout(200);
+    const pz = () => ev(pg, () => ({ auto: window.__flight.flight.controls.state().auto, ped: window.__flight.sys.sw['ctl.pedals'][0], slip: window.__sim.state().slip, thr: window.__flight.sys.sw['eng.throttle'], t: window.__sim.state().t, paused: window.__flight.state().fly.paused }));
+    const z0 = await pz();
+    await pg.keyboard.down('PageDown'); await pg.waitForTimeout(1200); await pg.keyboard.up('PageDown');
+    await pg.waitForTimeout(1500);
+    const z1 = await pz();
+    ok(z0.paused && z1.paused && z1.t === z0.t && Math.abs(z0.slip) > 0.01 && z1.auto === z0.auto && z1.ped === z0.ped && z1.thr === z0.thr,
+      `${tag} paused 2.9 s with the ball off centre (slip ${r1(z0.slip, 1000)}) and PageDown held 1.2 s: auto-rudder ${r1(z0.auto, 1000)} → ${r1(z1.auto, 1000)}, rudder ${r1(z0.ped, 1000)} → ${r1(z1.ped, 1000)}, throttle ${r1(z0.thr, 100)} → ${r1(z1.thr, 100)}`);
+    await pg.click('[data-pause]');
+    await ev(pg, () => window.__sim.input({ yoke: [0, 0] }));
     await clean(pg, tag);
     await pg.context().close();
   }

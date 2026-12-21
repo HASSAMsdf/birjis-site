@@ -1997,7 +1997,9 @@ modules with no import of their own; `main.js` passes them `P`, `CONTROLS` and t
   (default `sys().set`); `onPause()`, `onCamera()` = the P / C keys and the gamepad's Start / Y; `onSheet(open)` = the page closes
   its card when the sheet opens; `keyTarget` = `window`; `gamepads` = `() => navigator.getGamepads()`.
 - `api`: `el`, `model`, `tick(dt, { onGround, slip })` (call once per frame BEFORE `loop.advance`, with `loop.env.onGround` and the
-  air data's `slip` in ball widths; returns the sets it made), `enable(on)` (off = hidden and every held input let go: use it
+  air data's `slip` in ball widths; returns the sets it made; the page passes dt 0 while the flight is paused, review F2: the
+  springs, the key ramps, the throttle and trim rates and the auto-rudder's integrator then hold and nothing is written, while a
+  drag and a gamepad's press still act), `enable(on)` (off = hidden and every held input let go: use it
   outside free flight, e.g. while a quiz or a sheet of `ui.js` owns the screen), `enabled`, `show(on)` / `shown` (the «أدوات»
   toggle), `setSettings(s)`, `openSheet()`, `closeSheet()`, `sheet`, `zones()` → `[{ zone, x, y, w, h }]` in the root's CSS px
   (the overlay's controls; `hits.js` could plan its buttons around them), `state()` (the model's), `destroy()`.
@@ -2286,7 +2288,10 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   ≤ 30 Hz, MFD ≤ 10 Hz, never both in one frame) and `cockpit.update`, hit buttons relaid at most every 100 ms and only
   while the cockpit is drawn → `soundParams` / `audio.update` (paused with the loop) → render (`renderLayered` in the
   seat, the world alone outside; skipped while paused with nothing changed) → `ui.update` when steps ran, the chip.
-- Pause: the button and P (`controls.js` `onPause`); the page hidden pauses; resuming is refused while crashed or upright.
+- Pause: the button and P (`controls.js` `onPause`); the page hidden pauses; resuming is refused while crashed or upright. Paused,
+  `S.ctl.tick` gets dt 0 (review F2): the auto-rudder does not wind up on the frozen slip and a held key does not run the
+  throttle or the trim (`flight_free_test.js`: 2.9 s paused, banked, PageDown held 1.2 s, the auto value, pedals and throttle
+  unchanged).
 - Modes in flight (review F1): the five modes stay and work. `view()` never takes `simView` while `S.fly` (the displays show
   the aircraft flying in every mode); `modes.setLive(() => ({ turn_dps: loop.ad.turn_dps, vsi_fpm: loop.ad.adc.vs_fpm,
   vs_fpm: loop.env.vs_fpm, lag: airdata.vs_tau_s > 0 }))`, so «محاكاة» has no slider and reads the aircraft, «أعطال» toggles

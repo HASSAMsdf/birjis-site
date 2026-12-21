@@ -405,6 +405,25 @@ test("a trimmed yoke and rudder are the rest: the pad and the strip add to them 
   assert.deepEqual(sys.sw["ctl.yoke"], [0.1, -0.05]);
 });
 
+test("a frame without time (dt 0: the page's frames while the flight is paused, review F2): held keys and the auto-rudder write nothing", () => {
+  const sys = sysRunning();
+  const m = createInputModel({ P, controls: CONTROLS, settings: { autoRudder: true } });
+  sys.set("throttle", 0.5); sys.set("trim", 0);
+  const air = { onGround: false, slip: 0.3 };   // in the air with the ball off centre: the auto-rudder works
+  ticks(m, sys, 30, air);
+  const ped = sys.sw["ctl.pedals"][0], auto = m.state().auto;
+  assert.ok(Math.abs(auto) > 0.01, `the auto-rudder took the ball: ${auto}`);
+  apply(sys, m.key("PageDown", true, {}, sys.sw).sets); apply(sys, m.key("End", true, {}, sys.sw).sets); apply(sys, m.key("ArrowLeft", true, {}, sys.sw).sets);
+  let n = 0;
+  for (let i = 0; i < 600; i++) n += apply(sys, m.tick(0, { sw: sys.sw, ...air }).sets).length;   // ten seconds of paused frames
+  assert.equal(n, 0, "nothing written");
+  assert.equal(sys.sw["eng.throttle"], 0.5, "the throttle key held"); assert.equal(sys.sw["ctl.trim"], 0, "the trim key held");
+  assert.equal(sys.sw["ctl.pedals"][0], ped, "the rudder"); assert.equal(m.state().auto, auto, "the auto-rudder's integrator");
+  // the same keys with time move them again
+  ticks(m, sys, 6, air);
+  assert.ok(sys.sw["eng.throttle"] < 0.5 && sys.sw["ctl.trim"] > 0 && sys.sw["ctl.yoke"][1] < 0, `${sys.sw["eng.throttle"]} ${sys.sw["ctl.trim"]} ${sys.sw["ctl.yoke"]}`);
+});
+
 test("efficiency: a model at rest writes nothing; a held control writes once per OUT_EPS of movement", () => {
   const sys = sysRunning();
   const m = createInputModel({ P, controls: CONTROLS, settings: {} });
