@@ -1018,17 +1018,17 @@ GearLoads = { F_b, M_b,                    // N, N·m about the CG, body axes: a
 - Strut and tyre parameters are lane B's rows, picked by `strut` (0 nose, 1 main): `gear.strut_k`, `gear.strut_c`,
   `gear.strut_stroke_m`, `gear.strut_ext_m`, `gear.bottom_k`, `gear.c_alpha`, `gear.collapse_n`; and `gear.mu_roll`
   [paved, grass], `gear.mu_brake`, `gear.mu_peak` [paved, grass], `gear.v_ramp_ms`, `gear.anchor_k`, `gear.anchor_c`,
-  `gear.nose_slew_dps`, `gear.bungee_n`, `gear.hard_k`, `gear.hard_c`, `gear.hard_mu`, `gear.hard_crash_n`,
-  `gear.wow_debounce_s`, with the
+  `gear.nose_slew_dps`, `gear.bungee_n`, `gear.hard_k`, `gear.hard_c`, `gear.hard_mu`,
+  `gear.wow_debounce_s` (`gear.hard_crash_n` retired in Phase 5, ق120), with the
   existing `gear.steer_pedal_deg`, `gear.steer_brake_max_deg`, `limit.sink_fps`, `limit.sink_crash_fps`,
   `limit.excursion_kt`.
 - Raw events (`{ t, kind, ... }`; fdm.js adds `kias` and the runway-relative place): `liftoff { wheel }` (the last loaded
   wheel unloads), `touchdown { wheel, sink_fps, pitch_deg, roll_deg, x_m, z_m }` (the first wheel loads after
   `gear.wow_debounce_s` in the air), `hard_landing { sink_fps }` (sink above `limit.sink_fps`), `tail_strike { pitch_deg }`,
   `runway_excursion { gs_kt }` (a loaded wheel off paved above `limit.excursion_kt`), `crash { cause, id }`: `prop_strike`,
-  `wingtip`, `belly`, `nose_over` (any contact of `prop`, a wingtip, `belly`, `fin_top`), `structural` (`tail` loaded above
-  `gear.hard_crash_n`; below it only `tail_strike`), `gear_collapse` (a strut load above `gear.collapse_n`), `terrain` (a
-  wheel or hard point reaching the ground with a sink above `limit.sink_crash_fps`).
+  `wingtip`, `belly`, `nose_over` (any contact of `prop`, a wingtip, `belly`, `fin_top`), `structural` (`tail` touching the
+  ground faster than `limit.sink_fps`, ق120; slower, or resting on it at any load, only `tail_strike`), `gear_collapse` (a strut load above `gear.collapse_n`), `terrain` (a
+  wheel reaching the ground with a sink above `limit.sink_crash_fps`).
 - The static pose: standing still with `mass.default_load_lb` and full tanks, the pitch is within ±0.5° of 0 and the CG
   height within ±3 cm of the static pose (an F7 test; lane B chooses the strut rows so it holds).
 
@@ -1216,11 +1216,12 @@ still hold; these are additions and the exact meanings the text left open).
   later commit); `liftoff.wheel` is the wheel that carried the most at the last commit with weight on wheels. A touchdown
   needs the phase "air" (after a liftoff, or a first commit with no wheel loaded), so a bounce shorter than the debounce
   gives no second touchdown. The very first commit only sets the phase (no event). `touchdown.x_m`, `z_m` are that wheel's
-  contact patch in W. `crash: terrain` is checked for the wheels and the tail point (the other hard points carry their own
+  contact patch in W. `crash: terrain` is checked for the wheels (the hard points carry their own
   cause). Every kind fires on entering its condition and re-arms on leaving it. A hard point with `crash: "structural"` or
-  `event: "tail_strike"` (the tail of the table) never crashes by touching: touching gives `tail_strike`, and only its load
-  above `gear.hard_crash_n` gives `crash { cause: "structural" }` (review B1: the first version fired the table's
-  `structural` on any touch).
+  `event: "tail_strike"` (the tail of the table) never crashes by touching: touching gives `tail_strike { pitch_deg, sink_fps }`, and only
+  touching faster than `limit.sink_fps` gives `crash { cause: "structural" }` (review B1: the first version fired the
+  table's `structural` on any touch; Phase 5, ق120: the load rule `gear.hard_crash_n` 3000 N crashed on a slow scrape
+  and on the weight resting on the tail, and is replaced by this impact speed).
 - The strut rows are chosen so k·ext is the static load of the standard loading (`mass.default_load_lb`, full tanks:
   1052.8 kg, CG 39.3 in): nose 2768 N, each main 3775 N, together 0.06 % under the weight. Another loading moves the
   static pose by ΔN/k (a few cm).

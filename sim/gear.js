@@ -48,11 +48,13 @@
 //   touchdown { wheel, sink_fps, pitch_deg, roll_deg, x_m, z_m } (the first loaded wheel after a liftoff, or after a start in
 //   the air; x_m, z_m = its contact patch in W), hard_landing { sink_fps } (above limit.sink_fps), tail_strike { pitch_deg }
 //   (the tail point touches), runway_excursion { gs_kt } (a loaded wheel on grass above limit.excursion_kt), crash
-//   { cause, id }: a contact's own cause on touching (prop_strike, wingtip, belly, nose_over), structural (the tail point's
-//   load above gear.hard_crash_n), gear_collapse (a strut load above gear.collapse_n), terrain (a wheel or the tail point
+//   { cause, id }: a contact's own cause on touching (prop_strike, wingtip, belly, nose_over), structural (the tail point
+//   reaching the ground faster than limit.sink_fps), gear_collapse (a strut load above gear.collapse_n), terrain (a wheel
 //   reaching the ground faster than limit.sink_crash_fps). Every kind fires on entering its condition and re-arms on leaving.
 //   The tail's crash in the contract's table is "structural": a contact with crash "structural" or event "tail_strike" never
-//   crashes by touching, only by its load (a light tail scrape in the flare is a tail_strike, not the end of the flight).
+//   crashes by touching alone, only by the speed it hits the ground with (ق120): faster than the descent the main gear is
+//   designed for (limit.sink_fps, 4.4·(W/S)^¼ of 14 CFR 23.473(d), AC 23-19A) the tail cone breaks; slower, and resting on
+//   the tail at any load, it is a tail_strike (a scrape: inspection, not the end of the flight).
 
 import { FT, KT, DEG } from "./atmosphere.js";
 
@@ -92,7 +94,7 @@ export function createGear(P, contactList) {
     bottom: P.v("gear.bottom_k"), calpha: P.v("gear.c_alpha"), collapse: P.v("gear.collapse_n"),
     muRoll: P.v("gear.mu_roll"), muBrake: P.v("gear.mu_brake"), muPeak: P.v("gear.mu_peak"), vRamp: P.v("gear.v_ramp_ms"),
     ak: P.v("gear.anchor_k"), ac: P.v("gear.anchor_c"), slew: P.v("gear.nose_slew_dps"), bungee: P.v("gear.bungee_n"),
-    hk: P.v("gear.hard_k"), hc: P.v("gear.hard_c"), hmu: P.v("gear.hard_mu"), hardCrash: P.v("gear.hard_crash_n"),
+    hk: P.v("gear.hard_k"), hc: P.v("gear.hard_c"), hmu: P.v("gear.hard_mu"),
     chockH: P.v("gear.chock_h_m"), debounce: P.v("gear.wow_debounce_s"), pedalDeg: P.v("gear.steer_pedal_deg"), maxDeg: P.v("gear.steer_brake_max_deg"),
     sinkFps: P.v("limit.sink_fps"), crashFps: P.v("limit.sink_crash_fps"), excKt: P.v("limit.excursion_kt"),
   };
@@ -111,8 +113,8 @@ export function createGear(P, contactList) {
   });
   const wheelIdx = C.map((c, i) => (c.kind === "wheel" ? i : -1)).filter((i) => i >= 0);
   const noseI = C.findIndex((c) => c.kind === "wheel" && c.steer);
-  // the contacts whose crash depends on their load (the tail: structural above gear.hard_crash_n), not on touching
-  const loadGated = C.map((c) => c.kind === "hard" && (c.crash === "structural" || c.event === "tail_strike"));
+  // the contacts whose crash depends on the speed they touch with (the tail: structural above limit.sink_fps), not on touching
+  const impactGated = C.map((c) => c.kind === "hard" && (c.crash === "structural" || c.event === "tail_strike"));
   // the furthest any contact reaches from the S origin plus the strut travel: the "too high to touch" shortcut
   const reach = Math.max(...C.map((c) => len(c.pos_s) + (c.r || 0))) + Math.max(...R.ext) + 1;
 
@@ -123,7 +125,6 @@ export function createGear(P, contactList) {
     touch: C.map(() => false),           // the contact touched at the last commit
     collapsed: C.map(() => false),
     crashed: C.map(() => false),
-    structural: false,
     excursion: false,
     phase: null,                         // null (not known yet), "ground", "air"
     air_t: 0,                            // time with no wheel loaded
@@ -378,16 +379,10 @@ export function createGear(P, contactList) {
         S.collapsed[e.i] = over;
       } else {
         if (now && !was) {
-          if (c.crash && !loadGated[e.i]) ev.push({ t, kind: "crash", cause: c.crash, id: c.id });
-          if (c.event === "tail_strike") {
-            ev.push({ t, kind: "tail_strike", pitch_deg: pitchOf(Rm) });
-            if (Math.max(0, e.sink) / FT > R.crashFps) ev.push({ t, kind: "crash", cause: "terrain", id: c.id });
-          }
-        }
-        if (loadGated[e.i]) {
-          const over = now && e.N > R.hardCrash;
-          if (over && !S.structural) ev.push({ t, kind: "crash", cause: "structural", id: c.id });
-          S.structural = over;
+          const sinkFps = Math.max(0, e.sink) / FT;
+          if (c.crash && !impactGated[e.i]) ev.push({ t, kind: "crash", cause: c.crash, id: c.id });
+          if (c.event === "tail_strike") ev.push({ t, kind: "tail_strike", pitch_deg: pitchOf(Rm), sink_fps: sinkFps });
+          if (impactGated[e.i] && sinkFps > R.sinkFps) ev.push({ t, kind: "crash", cause: c.crash || "structural", id: c.id, sink_fps: sinkFps });
         }
       }
       S.touch[e.i] = now;
@@ -427,7 +422,7 @@ export function createGear(P, contactList) {
     return {
       v: VERSION, t: S.t, nose_deg: S.nose_deg,
       anchors: S.anchors.map((a) => (a ? a.slice() : null)),
-      touch: S.touch.slice(), collapsed: S.collapsed.slice(), structural: S.structural, excursion: S.excursion,
+      touch: S.touch.slice(), collapsed: S.collapsed.slice(), excursion: S.excursion,
       phase: S.phase, air_t: S.air_t, unload: S.unload ? { ...S.unload } : null,
     };
   }
@@ -440,7 +435,7 @@ export function createGear(P, contactList) {
       t: num(o.t, 0), nose_deg: clamp(num(o.nose_deg, 0), -R.maxDeg, R.maxDeg),
       anchors: arr(o.anchors, null).map((a) => (Array.isArray(a) && a.length === 3 ? a.map((x) => num(x, 0)) : null)),
       touch: arr(o.touch, false).map(Boolean), collapsed: arr(o.collapsed, false).map(Boolean),
-      structural: !!o.structural, excursion: !!o.excursion,
+      excursion: !!o.excursion,
       phase: o.phase === "ground" || o.phase === "air" ? o.phase : null, air_t: num(o.air_t, 0),
       unload: o.unload ? { t: num(o.unload.t, 0), wheel: o.unload.wheel == null ? null : String(o.unload.wheel) } : null,
     };

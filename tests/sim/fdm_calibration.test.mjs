@@ -214,7 +214,9 @@ test("takeoff() and landing() return every event of their run, and tail_touched 
 // review R2: a crash freezes the aircraft, so its ground speed falls to 0; that is not a stop, and the calibration must
 // never read it as a roll nor write a value its solver did not converge to
 test("a crashed landing is not a stop; the landing errors, Newton and stage 4 fail loudly or stay bounded (review R2)", (t) => {
-  const low = lab(readJson(), { "gear.mu_brake": 0.2 });
+  // (since ق120 the tail breaks only when it hits faster than limit.sink_fps: this slow-braking roll still rotates onto its
+  // tail, and a limit of 1 ft/s makes that touch the crash this test needs)
+  const low = lab(readJson(), { "gear.mu_brake": 0.2, "limit.sink_fps": 1 });
   const l = landing(low, 20);
   assert.ok(l.crashed && !l.ok && l.roll_ft === null && l.total_ft === null, JSON.stringify({ ok: l.ok, roll: l.roll_ft, crashed: l.crashed }));
   assert.throws(() => landingErrors(low), /crash/);

@@ -365,9 +365,11 @@ test("chocks hold a wheel that lifts off them: full thrust with the aircraft roc
 });
 
 // place the aircraft at an attitude with one contact 'pen' metres into a flat ground and commit once
-function placed(contactId, att, pen, contacts = C) {
+function placed(contactId, att, pen, contacts = C, sink_ms = 0) {
   const g = createGear(P, contacts);
   const r = rig({ gear: g, ...att });
+  // moving straight down at sink_ms (NED z): the body velocity Rᵀ·[0, 0, sink]
+  if (sink_ms) { const R = qToMat(r.st.q); r.st.v = [0, 1, 2].map((i) => R[2][i] * sink_ms); }
   const c = contacts.find((x) => x.id === contactId);
   let s = c.pos_s;
   if (c.kind === "disk") {
@@ -385,11 +387,12 @@ function placed(contactId, att, pen, contacts = C) {
   return { r, ev: g.commit(r.kin(), {}, planeGround(0), H), g };
 }
 
-test("crashes by attitude: propeller strike, tail strike (structural above gear.hard_crash_n), wingtip, nose-over, belly", () => {
+test("crashes by attitude: propeller strike, tail strike (structural when it hits faster than limit.sink_fps), wingtip, nose-over, belly", () => {
   let o = placed("prop", { theta: -40 * DEG }, 0.01);
   assert.ok(o.ev.some((e) => e.kind === "crash" && e.cause === "prop_strike" && e.id === "prop"), JSON.stringify(o.ev));
-  // the tail (crash "structural" in the contract's table): only its load above gear.hard_crash_n is a crash, never the touch
-  // itself. 0.2 cm gives 400 N and 1 cm 2000 N (a strike, no damage), 3 cm gives 6000 N (one structural crash)
+  // the tail (crash "structural" in the contract's table): never a crash by touching or by its load, only by the speed it
+  // hits the ground with (ق120). Resting on it, even pressed 3 cm (6000 N), is a strike; touching faster than
+  // limit.sink_fps (the main gear's design descent velocity) breaks it, once
   assert.equal(C.find((c) => c.id === "tail").crash, "structural");
   o = placed("tail", { theta: 20 * DEG }, 0.002);
   assert.deepEqual(kinds(o.ev), ["tail_strike"]);
@@ -397,11 +400,19 @@ test("crashes by attitude: propeller strike, tail strike (structural above gear.
   assert.deepEqual(kinds(o.ev), ["tail_strike"]);
   near(o.ev[0].pitch_deg, 20, 1e-9, "pitch");
   near(o.r.loads({}).hard.find((h) => h.id === "tail").load_n, P.v("gear.hard_k") * 0.01, 1e-6, "tail load");
-  // still touching, pressed 2 cm further: the load passes gear.hard_crash_n now, a structural crash and no second strike
+  // still touching, pressed 2 cm further (6000 N): no crash and no second strike (the old 3000 N load rule is gone)
   o.r.st.p[1] -= 0.02;
-  assert.deepEqual(kinds(o.g.commit(o.r.kin(), {}, planeGround(0), H)), ["crash:structural"]);
+  assert.deepEqual(kinds(o.g.commit(o.r.kin(), {}, planeGround(0), H)), []);
   o = placed("tail", { theta: 20 * DEG }, 0.03);
+  assert.deepEqual(kinds(o.ev), ["tail_strike"]);
+  // moving down at the touch: just under the limit a strike with its sink speed, just over it a structural crash
+  const lim = P.v("limit.sink_fps") * FT;
+  o = placed("tail", { theta: 20 * DEG }, 0.002, C, 0.97 * lim);
+  assert.deepEqual(kinds(o.ev), ["tail_strike"]);
+  near(o.ev[0].sink_fps, 0.97 * P.v("limit.sink_fps"), 1e-9, "the strike's sink speed");
+  o = placed("tail", { theta: 20 * DEG }, 0.002, C, 1.03 * lim);
   assert.deepEqual(kinds(o.ev), ["tail_strike", "crash:structural"]);
+  assert.equal(o.ev[1].id, "tail");
   o = placed("wingtip_r", { phi: 30 * DEG }, 0.01);
   assert.ok(o.ev.some((e) => e.cause === "wingtip" && e.id === "wingtip_r"), JSON.stringify(o.ev));
   o = placed("wingtip_l", { phi: -30 * DEG }, 0.01);
