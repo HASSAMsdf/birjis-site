@@ -2540,3 +2540,132 @@ runway guard lights, aircraft navigation/landing lights, pilot-controlled lighti
 (the night cockpit is the two scene lights dimmed); the night sky and terrain are the Phase 5 `TIMES` palette. The left
 hand on a phone still has hit buttons under the overlay. The JS budget (sim + displays < 6 ms at p95) is still missed.
 No number here comes from a real GPU or phone.
+
+## Phase 6, lane B part 2 (logbook, walk-around, radio calls)
+
+Decisions ق165–ق169. Three parts, each its own commit with its tests: the logbook (M6, ق165), the preflight walk-around
+(M7, ق166) and the radio calls (M8, ق167–ق169). The pure cores (`sim/logbook.js`, `sim/walkaround.js`, `sim/radio_calls.js`)
+import no JSON, three.js, DOM, clock or randomness, and none of them imports lane A's modules (`sim/checklist.js`,
+`sim/score.js`, `sim/mission.js`, `sim/assist.js`): a mission hands them ids and results. Value rows (all «قيمة لعبة»,
+verified false): `game.log_min_air_s` 10 s, `cam.walk_m` [5.5, 1.6] m, `game.walk.oil_qt` [7, 4] qt, `game.radio.reply_s`
+2 s, `game.radio.ptt_min_s` 1 s. Paid text: two new keys of `content/c172/cockpit-modes.json`, `flight_walk` and
+`flight_radio`, served only by `GET /api/cockpit/1` (one line each in `tools/pages/paid.mjs`, in the file's key order:
+… `failures`, `flight_walk`, `flight_radio`, `mfd_checklists`); their Arabic fields are in the leak tripwire
+(`tests/lib/leak.cjs`: `walk_*_ar`, `radio_intro_ar`, `radio_tx_ar`, `radio_why_ar`) and their English siblings are probed
+by `tests/security_test.mjs` (26 paid English keys). The tests use placeholder words (as `flight_cockpit_test.js` does for
+`mfd_checklists`); no paid word is copied into a doc, a page or a test.
+
+### Logbook (M6, ق165)
+- `sim/logbook.js` (pure):
+  - `createFlightTimer({ minAirS, t, onGround, hobbs_h })` → `{ update({ t, hobbs_h, events }), finish(t), times(), serialize(), restore(o) }`.
+    Engine hours = the forward movement of `sys.out.eng.hobbs_h` (a meter that goes back, after «أعد» or an air start, starts a
+    new base). Air time runs from a `liftoff` event of the loop to the next `touchdown`. An air stretch shorter than
+    `game.log_min_air_s` adds air time but no landing; a landing counts once the flight goes on after it or ends without a
+    crash. `finish(t)` → `{ hobbs_h, air_h, landings, crashed }`.
+  - `buildEntry({ date, mission, dep, arr, times, result, stamp })` → one entry `{ date, mission, dep, arr, hobbs_h, air_h,
+    landings, grade, points, crashed, stamp, criteria }` (throws on a bad ISO date or mission id `^[a-z0-9_]{1,40}$`; an
+    airport not `^[A-Z0-9]{2,6}$` is null; `result` = lane A's `sim/score.js` result `{ points, grade, criteria }` or null for a
+    free flight; criteria kept short: `{ id, pass?, ded?, val?, lim?, rule? }`, at most `CRIT_MAX` 40; a crashed flight never
+    earns its stamp).
+  - `addFlight(summary, entry)` → a new summary `{ v: 1, missions: { id: { best, points, n, hobbs_h, air_h, landings, stamp? } },
+    total: { n, hobbs_h, air_h, landings }, last: [LAST_N 10 newest], student? }`; best grade by `GRADES` S > A > B > C, then
+    points; at most `MISSIONS_MAX` 32 mission rows (a 33rd still counts in the totals); the JSON stays under `SUMMARY_MAX`
+    8192 characters (it rides in every progress PUT, ق21). `setStudent(summary, { name, call })`, `addEntry(log, entry)`
+    (at most `LOG_MAX` 200, the oldest go first), `checkSummary`, `checkLog`, `parseStored`, `parseProgress`, `legacyRows`.
+- `site/v2/flight/logbook.js`: `createLogbook({ storage = localStorage, P })` →
+  - `read()` → `{ summary, entries, legacy, state: { progress, flight, log }, caps }` (each state `"empty" | "ok" | "corrupt"`);
+  - `record({ date, mission, dep, arr, times, result, stamp })` → `{ entry, summary: { ok, why? }, log: { ok, why? } }`
+    (`why`: `progress_corrupt`, `flight_corrupt`, `log_corrupt`, `storage`);
+  - `setStudent({ name, call })` → bool; `timer(o)` = `createFlightTimer` with the values file's `minAirS`; `keys`.
+  - Stores: the summary is the field `flight` of `birjis-v2-progress` (the other fields are `common.js`'s and are written back
+    as read, from a fresh read right before the write); the detailed log is `birjis-flight-log` `{ v: 1, entries }`, local
+    only. `atlas-fly-best` and `birjis-xp` (the old app) are read as raw strings for «من التطبيق القديم» rows and never
+    written or removed. Every read and write is in try/catch; a key that does not parse or does not have its shape is
+    «corrupt»: ignored, never written over.
+- `site/v2/flight/logbook_view.js`: `logbookHTML(book, { titles, order, idPrefix })` / `renderLogbook(el, book, opts)`: the
+  mission table, the totals, the last flights and the old rows; Arabic HTML, numbers and idents in `<bdi dir="ltr">`.
+- Not wired into the flight page yet: the core step calls `timer()` at a start, `update()` every frame with the loop's
+  drained events, `finish()` and `record()` at shutdown, «خروج» or the crash screen.
+
+### Walk-around (M7, ق166)
+- `sim/walkaround.js` (pure): `AREAS` (5: `cabin`, `tail`, `wing_r`, `nose`, `wing_l`, each with the walker's azimuth),
+  `POINTS` (25, the IM's exterior-inspection order inside each area; each `{ id, area, name_ar, name_en, at: { node, box?,
+  pick }, items, show }` with `at` naming a node of `site/v2/viewer/model.js`), `ITEMS` (covers `pitot_cover`,
+  `tiedown_tail`, `tiedown_r`, `tiedown_l`, `chocks`; defects `fuel_water`, `oil_low`, `pitot_blocked`; each with its point,
+  its act and its effect: `hold` = the loop's chocks, `fail` = a failure of `sim/systems.js`), `ACTS`, `pickItems(rng, { n,
+  pool, avoid })`.
+- `createWalkaround({ items, onEvent })` → `setItems(ids)` (unknown id throws; marks and acts start over), `clear()`,
+  `items()`, `present(id)`, `mark(pointId, "ok" | "issue")` → event `walk_mark { point, area, verdict, items, correct, first,
+  areaDone }`, `act(pointId, itemId)` → event `walk_act { point, area, item, act, kind_, areaDone }` or null,
+  `holds()` → `{ wheels, fails }`, `state()`, `result()` → `{ total, marked, correct, missed, wrong, left, complete }`,
+  `events()` (drains), `serialize()` / `restore(s)`.
+- `site/v2/flight/walkaround.js` `createWalkUI(...)`: the walker on foot (`extcam.setWalk`, `cam.walk_m`), each point a
+  44 px button over the exterior model (`exterior.anchor()` + `walk_view.js project/spread`, at least `MIN_PX` 48 apart, a
+  leader line past `LEADER_PX` 6), a card per point (paid words, a fuel-sample or dipstick drawing, «سليم» / «فيه مشكلة», the
+  item's act), the covers drawn on the model (a red pitot cover with its streamer, two chocks, the tie-down ropes).
+- `main.js`: a flight-bar button shown on the ground at under `WALK_GS_KT` 1 kt and `WALK_RPM` 50; a free flight plants the
+  five covers and one defect drawn with `createRng(SEED * WALK_SEED_K + n)` (never the last walk's); while the page owns the
+  items (`own(true)`) their effects are applied (`loop.setChocks`, `sys.fail("pitot_blocked")`). One card over the scene at
+  a time (the walk closes the radio and the other way round).
+- Hook: `window.__flight.walk = { open, close, isOpen, area, card, setArea(i), openCard(id), setItems(ids), clear, items,
+  state, result, holds, events() (drains), on(fn) → off, own(on?) }`. A mission plants its own with `setItems(ids)` and
+  turns `own(false)` when it applies the effects itself.
+
+### Radio calls (M8, ق167–ق169)
+- `sim/radio_calls.js` (pure; imports only `FREQ_TOL_KHZ` 2 from `sim/radios.js`, now exported):
+  - `CALLSIGN` `{ type: "Cessna", reg: "XBJ" }` (fictional), `LOG_N` 12, `SLOTS` (`station`, `callsign`, `loc`, `rwy`,
+    `twy`, `route`, `field`, `gnd_freq`, `wind`).
+  - `CALLS` (14): towered `taxi_req` (to ground), `ready`, `crosswind`, `downwind`, `base`, `final`, `clear_rwy` (to the
+    tower); a field without a working tower: `ctaf_taxi`, `unicom_req`, `ctaf_depart`, `ctaf_downwind`, `ctaf_base`,
+    `ctaf_final`, `ctaf_clear`. Each `{ to, kind, slots, reply, ground, name_ar, name_en }`. `REPLIES` (7): `taxi_clr`,
+    `takeoff_clr`, `roger`, `report_base`, `land_clr`, `contact_gnd`, `unicom_adv`, each `{ from, slots }`.
+  - Spoken values adapted from the AIM, chapter 4 (source `AIM` of `content/sources.json`): `spellDigits`, `spellFreq`
+    («one two one point eight five»), `spellLetters` (the phonetic alphabet), `spellRunway`, `spellWind` (three digits, then
+    the speed digit by digit; «calm»), `spellCallsign`.
+  - The field: `fieldOf(world, x_m, z_m)`, `runwayInUse(world, apt)` (its ILS end, else its first, as the free flight's
+    starts), `stationsOf(apt, { towerOpen })` → `{ kind, gnd, twr, ctaf, unicom }` (a closed tower: the CTAF on the tower
+    frequency, no unicom; a field without a tower: its CTAF, and a unicom on the same frequency), `taxiRoute(apt, rwy)`, `placeOf(apt, x, z)` (`ramp`, `hold`, `runway`, `taxiway`, `away`),
+    `callsAt(ctx)`.
+  - Words: `fill(template, slots)` (every `{slot}` replaced; an unknown or missing slot throws), `slotsIn(template)`,
+    `callSlots` / `replySlots` (English), `callSlotsAr` / `replySlotsAr` (the Arabic page's values).
+  - `createRadioCalls({ world, P, callsign })` → `rc`: `setContext({ x_m, z_m, onGround, towerOpen, wind: { dir_deg, kt } })`,
+    `select(id)`, `update(t, { ptt, tx: { on, com, mhz }, com: { powered } })` (from the systems' `out.av.radio.tx` every
+    frame), `messages(t, textOf)` → the loop's `radioMessages` `[{ mhz, text, t, dur_s }]`, `heard(out.audio.heard, t)`,
+    `suggest()`, `info()`, `selected`, `transmitting`, `base`, `station`, `log()`, `slotsOf(id)` → `{ en, ar }`, `events()`
+    (drains), `state()`, `serialize()` / `restore(s)`.
+  - Events: `radio_call { n, t, id, mhz, to, heard, why, dur_s }` at each PTT release, `why` ∈ `ok`, `no_power` (the COM
+    has no power), `no_tx` (nothing went out), `no_call` (no call chosen), `no_station` (no station for it here),
+    `wrong_freq` (out on a frequency more than 2 kHz from the station's), `short` (held under `game.radio.ptt_min_s`, a tap
+    included); `radio_heard { n, id, mhz, com }` once a reply is in `out.audio.heard`; `radio_missed` when a reply ends
+    unheard (its log entry: `not_heard`). An `ok` call with a reply puts it due `game.radio.reply_s` later.
+- Reception is the radios' own: the reply is a loop `radioMessage` on the station's frequency, so `sim/radios.js` plays it
+  only on a powered COM whose active frequency is within 2 kHz, through the audio panel. The call goes out only while a
+  real PTT (`radio.ptt`, `radio.ptt_left`, `radio.ptt_hand`) is held and the transmitting COM has power.
+- `site/v2/flight/radio_view.js`: `fmtMHz` (null = «—»), `AR`, `WHY_AR`, `sayText(texts, kind, id, slots)` → `{ en, ar, why }`
+  (the paid templates filled; null before they arrive), `radioCardHTML(o)`, `radioLogHTML(entries, texts)`.
+- `main.js`: `PTT_KEYS` (the control rows whose state is `radio.ptt*`), `PTT_ID` `"ptt"`. The bar's radio button opens
+  `section.fl-radio` in the stage (`dir="rtl"`, `role="region"`): the field and the station with its frequency, the active
+  COM against it, the tower open/closed toggle, the calls (the suggested one marked «التالي»), the chosen phrase (English in
+  `dir="ltr"`, then its meaning and why), a sticky hold-to-talk key (pointer capture; Space/Enter; it holds the cockpit's
+  `ptt` through `input("press"/"release")`), the result line and the log. The card is not rewritten while the key is held;
+  focus stays on the element it was on; Escape and the close key close it and return focus to the bar button. The context
+  is refreshed every 0.5 s of flight time (the wind from `loop.env`).
+- Hook: `window.__flight.radio = { open(), close(), isOpen, info(), select(id), selected, suggest(), log(), state(),
+  events() (drains), on(fn) → off, tower(open?), messages(), ptt: "ptt", words() }`.
+
+### Tests
+- Node: `tests/sim/logbook.test.mjs` (9), `tests/sim/walkaround.test.mjs` (8), `tests/sim/radio_calls.test.mjs` (11: the
+  spoken values; the fields, stations, runway, route and place; the calls, their slots and answers; a call heard; the calls
+  not heard (wrong frequency, no power, a short press and a one-frame tap, no call chosen, a reply the COM is not tuned to);
+  the CTAF and the unicom; the next call and serialize/restore; the value rows; the paid words' keys and slots; the card;
+  purity).
+- Browser (serve `dist/site`, so build first): `tests/flight_walk_test.js` (262 checks) and `tests/flight_radio_test.js`
+  (49 checks), each at 1280x800 with the mouse and 844x390 with touch, no console error, no other host; both in `check.sh`.
+- `npm run test:security` (SECURITY OK, 293 checks; 186 walk probes, 116 radio probes, none found in `dist/site` or
+  `dist/aircraft-atlas.html`), `npm run validate:content` (0 errors, `en_missing` 0/14206).
+
+### Not done in this part
+The logbook is not shown or recorded by the flight page yet (the core step wires it with lane A's score). The walk's
+markers on a phone are pushed into a column beside an open card. The radio has no other traffic, no ATIS broadcast,
+no readback check, no voice; the tower is open or closed by a toggle, not by a schedule; the wind in the unicom's answer is
+the world's true direction, not magnetic. The radio texts are drafts not yet reviewed by a pilot.
