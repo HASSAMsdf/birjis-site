@@ -36,7 +36,7 @@ const TYPES = { toggle: "قلّاب", momentary: "لحظي", rotary: "دوّار
 // mfd (step B5, decision ق54): the MFD with its bezel, its softkeys and the HDG / ALT SEL / AFCS column left of it, a view of its own
 // like the PFD's, so its keys are reachable at every phone size; "panel" keeps the audio panel, the standby instruments and the rest
 const CAMERAS = { eye: "عين الطيار", panel: "اللوحة الرئيسية", pfd: "PFD", mfd: "MFD", switches: "لوحة المفاتيح", pedestal: "القاعدة الوسطى", fuel: "محدِّد الوقود" };
-const GROUPS = { pfd_left: "مقابض يسار الـPFD", pfd_right: "مقابض ومفاتيح يمين الـPFD", softkeys: "المفاتيح الوظيفية أسفل الـPFD", audio: "لوحة الصوت", mfd_left: "مقبضا الاتجاه والارتفاع", afcs: "مفاتيح الطيار الآلي", lights: "مفاتيح المضخة والأضواء والبيتوت", dimmers: "لوحة التعتيم", breakers: "القواطع", mfd_right: "مقابض ومفاتيح يمين الـMFD", mfd_softkeys: "المفاتيح الوظيفية أسفل الـMFD", wheel_left: "مفاتيح مقود الطيار", wheel_right: "مفاتيح المقود الأيمن" };
+const GROUPS = { pfd_left: "مقابض يسار شاشة PFD", pfd_right: "مقابض ومفاتيح يمين شاشة PFD", softkeys: "المفاتيح الوظيفية أسفل شاشة PFD", audio: "لوحة الصوت", mfd_left: "مقبضا الاتجاه والارتفاع", afcs: "مفاتيح الطيار الآلي", lights: "مفاتيح المضخة والأضواء والبيتوت", dimmers: "لوحة التعتيم", breakers: "القواطع", mfd_right: "مقابض ومفاتيح يمين شاشة MFD", mfd_softkeys: "المفاتيح الوظيفية أسفل شاشة MFD", wheel_left: "مفاتيح مقود الطيار", wheel_right: "مفاتيح المقود الأيمن" };
 const PHASE3_IDS = ("magnetic_compass aoa pfd nav_vol nav_ff nav_outer nav_inner com_vol com_ff com_outer com_inner baro crs joystick direct_to menu fpl proc clr ent fms_outer fms_inner " +
   "softkey_1 softkey_2 softkey_3 softkey_4 softkey_5 softkey_6 softkey_7 softkey_8 softkey_9 softkey_10 softkey_11 softkey_12 aud_com1 aud_com2 aud_nav1 aud_nav2 aud_mkr aud_dme aud_pa aud_spkr aud_pilot " +
   "display_backup mfd eis hdg alt_sel afcs_ap afcs_fd afcs_nav afcs_alt afcs_vs afcs_flc afcs_hdg_mode afcs_apr afcs_vnv afcs_up afcs_dn sb_asi sb_ai sb_alt sb_alt_baro gi275 gi275_knob master_alt master_bat " +
@@ -90,9 +90,9 @@ r("nav_vol", "مقبض صوت الملاحة وتعريف المحطة", "NAV VO
 r("nav_ff", "مفتاح تبديل تردد الملاحة", "NAV frequency transfer key", "momentary", ["", "PRESS"], "radio.nav_swap", "", "key", [62, 180, 40, 20], "pfd", "nav_ff_transfer", { group: "pfd_left", unit: "pfd" });
 r("nav_outer", "مقبض الملاحة الخارجي (ميغاهيرتز)", "NAV outer knob (MHz)", "knob", { encoder: true }, "radio.nav_outer", 0, "knob_outer", [62, 240, 44, 44], "pfd", "nav_knob", { group: "pfd_left", unit: "pfd" });
 r("nav_inner", "مقبض الملاحة الداخلي (كيلوهيرتز)", "NAV inner knob (kHz)", "knob", { encoder: true, push: "tune_box" }, "radio.nav_inner", 0, "knob_inner", [62, 240, 24, 24], "pfd", "nav_knob", { group: "pfd_left", unit: "pfd" });
-r("pfd_hdg", "مقبض الاتجاه في الـPFD (HDG)", "PFD HDG knob (push SYNC)", "knob", { encoder: true, push: "sync" }, "ap.hdg_bug", 0, "knob", [62, 300, 30, 30], "pfd", "hdg_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "hdg" });
-r("pfd_alt_sel_outer", "مقبض الارتفاع المختار في الـPFD، الحلقة الكبيرة", "PFD ALT SEL knob, large ring", "knob", { encoder: true }, "ap.alt_sel_outer", 0, "knob_outer", [62, 470, 40, 40], "pfd", "alt_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "alt_sel_outer" });
-r("pfd_alt_sel", "مقبض الارتفاع المختار في الـPFD، المقبض الصغير", "PFD ALT SEL knob, small knob", "knob", { encoder: true }, "ap.alt_sel", 0, "knob_inner", [62, 470, 22, 22], "pfd", "alt_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "alt_sel" });
+r("pfd_hdg", "مقبض الاتجاه في شاشة PFD (HDG)", "PFD HDG knob (push SYNC)", "knob", { encoder: true, push: "sync" }, "ap.hdg_bug", 0, "knob", [62, 300, 30, 30], "pfd", "hdg_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "hdg" });
+r("pfd_alt_sel_outer", "مقبض الارتفاع المختار في شاشة PFD، الحلقة الكبيرة", "PFD ALT SEL knob, large ring", "knob", { encoder: true }, "ap.alt_sel_outer", 0, "knob_outer", [62, 470, 40, 40], "pfd", "alt_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "alt_sel_outer" });
+r("pfd_alt_sel", "مقبض الارتفاع المختار في شاشة PFD، المقبض الصغير", "PFD ALT SEL knob, small knob", "knob", { encoder: true }, "ap.alt_sel", 0, "knob_inner", [62, 470, 22, 22], "pfd", "alt_knob", { group: "pfd_left", unit: "pfd", added: true, twin: "alt_sel" });
 // right side of a bezel: the same keys and knobs on the PFD and (moved right) on the MFD
 const RIGHT = [
   // [id, ar, en, type, positions, key, def, art, x, y, w, h, hotspot, extra]
@@ -117,7 +117,7 @@ const RIGHT = [
 const MFD_KEY = { "fms.joystick": "mfd.joystick", "fms.direct_to": "mfd.direct_to", "fms.menu": "mfd.menu", "fms.fpl": "mfd.fpl", "fms.proc": "mfd.proc", "fms.clr": "mfd.clr", "fms.ent": "mfd.ent", "fms.outer": "mfd.fms_outer", "fms.inner": "mfd.fms_inner" };
 for (const [id, ar, en, type, pos, key, def, art, x, y, w, h, hs] of RIGHT)
   r(id, ar, en, type, pos, key, def, art, [x, y, w, h], "pfd", hs, { group: "pfd_right", unit: "pfd" });
-for (let i = 0; i < 12; i++) r(`softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـPFD`, `PFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `pfd.softkey_${i + 1}`, "", "key", [117 + i * 39.5, 499, 34, 18], "pfd", "pfd_softkeys", { group: "softkeys", unit: "pfd" });
+for (let i = 0; i < 12; i++) r(`softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل شاشة PFD`, `PFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `pfd.softkey_${i + 1}`, "", "key", [117 + i * 39.5, 499, 34, 18], "pfd", "pfd_softkeys", { group: "softkeys", unit: "pfd" });
 
 // ---- audio panel and DISPLAY BACKUP (the radios own every audio.* key: sim/radios.js)
 const AUD = [["com1", "COM1", "ميكروفون الاتصال 1", "Audio panel COM1 MIC key"], ["com2", "COM2", "ميكروفون الاتصال 2", "Audio panel COM2 MIC key"], ["nav1", "NAV1", "سماع الملاحة 1"], ["nav2", "NAV2", "سماع الملاحة 2"], ["mkr", "MKR", "منارات الإشارة وكتمها", "Audio panel MKR/MUTE key"], ["dme", "DME", "سماع جهاز قياس المسافة"], ["pa", "PA", "النداء للركاب"], ["spkr", "SPKR", "سمّاعة المقصورة"], ["pilot", "PILOT", "عزل الطيار"]];
@@ -148,8 +148,8 @@ AFCS.forEach(([k, lab, ar], i) => {
 });
 // MFD right bezel (+727) and softkeys
 for (const [id, ar, en, type, pos, key, def, art, x, y, w, h, hs] of RIGHT)
-  r(`mfd_${id}`, ar.replace(/\)$/, "") + (ar.endsWith(")") ? ") في الـMFD" : " في الـMFD"), `MFD ${en}`, type, pos, MFD_KEY[key] || key, def, art, [x + MFD_DX, y, w, h], "mfd", hs, { group: "mfd_right", unit: "mfd", added: true, twin: id });
-for (let i = 0; i < 12; i++) r(`mfd_softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل الـMFD`, `MFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `mfd.softkey_${i + 1}`, "", "key", [842 + i * 39.5, 499, 34, 18], "mfd", "mfd", { group: "mfd_softkeys", unit: "mfd", added: true });   // content/c172/cockpit.json has no hotspot of their own: the MFD's
+  r(`mfd_${id}`, ar.replace(/\)$/, "") + (ar.endsWith(")") ? ") في شاشة MFD" : " في شاشة MFD"), `MFD ${en}`, type, pos, MFD_KEY[key] || key, def, art, [x + MFD_DX, y, w, h], "mfd", hs, { group: "mfd_right", unit: "mfd", added: true, twin: id });
+for (let i = 0; i < 12; i++) r(`mfd_softkey_${i + 1}`, `المفتاح الوظيفي ${i + 1} أسفل شاشة MFD`, `MFD softkey ${i + 1}`, "momentary", ["", "PRESS"], `mfd.softkey_${i + 1}`, "", "key", [842 + i * 39.5, 499, 34, 18], "mfd", "mfd", { group: "mfd_softkeys", unit: "mfd", added: true });   // content/c172/cockpit.json has no hotspot of their own: the MFD's
 
 // ---- standby instruments
 r("sb_asi", "مؤشر السرعة الاحتياطي", "Standby airspeed indicator", "display", null, "ind.sb_asi", null, "gauge", [1460, 145, 104, 104], "panel", "standby_2017_2022", { variant: "2017-2022" });
@@ -311,10 +311,10 @@ for (const [id, w] of Object.entries(WHY)) { const f = FN.get(id); if (!f) throw
 { const f = FN.get("elt"); f.fn_ar = f.fn_ar.replace("ARM (تلقائي)", "AUTO (تلقائي)"); f.fn_en = f.fn_en.replace(/\bARM\b/g, "AUTO").replace("AUTO (AUTO)", "AUTO"); }
 // the radio ff key: name the long press as the stated idea it is
 // 2. new controls
-fn("pfd_hdg", "مقبض الاتجاه على حافة الـPFD اليسرى: يعمل مثل مقبض الاتجاه في الـMFD تماماً (الحافتان متطابقتان): تدويره يحرّك علامة الاتجاه، والضغط عليه يضعها على الاتجاه الحالي.", "HDG knob on the left PFD bezel: the same as the MFD HDG knob (the two bezels are identical): turning moves the heading bug, pushing syncs it to the current heading.", `${IM} p.7-15 (PDF 209); ${CRG} p.22 (PDF 40)`, true);
+fn("pfd_hdg", "مقبض الاتجاه على حافة شاشة PFD اليسرى: يعمل مثل مقبض الاتجاه في شاشة MFD تماماً (الحافتان متطابقتان): تدويره يحرّك علامة الاتجاه، والضغط عليه يضعها على الاتجاه الحالي.", "HDG knob on the left PFD bezel: the same as the MFD HDG knob (the two bezels are identical): turning moves the heading bug, pushing syncs it to the current heading.", `${IM} p.7-15 (PDF 209); ${CRG} p.22 (PDF 40)`, true);
 fn("alt_sel_outer", "الحلقة الكبيرة لمقبض الارتفاع المختار: كل نقرة تغيّر الارتفاع المختار بخطوة كبيرة ({{v:afcs.alt_sel_outer_ft}} قدم)، والمقبض الصغير بخطوة صغيرة.", "Large ring of the ALT SEL knob: each click changes the selected altitude by a large step ({{v:afcs.alt_sel_outer_ft}} ft); the small knob changes it by a small step.", `${CRG} p.21 (PDF 39) (selected altitude); ${IM} p.7-17 (PDF 211)`, false, "The documents name the ALT SEL knob but not a dual knob or its steps. Assumed the usual dual concentric knob: large ring = thousands, small knob = hundreds.");
-fn("pfd_alt_sel_outer", "مثل الحلقة الكبيرة لمقبض الارتفاع في الـMFD: تغيّر الارتفاع المختار بخطوة كبيرة ({{v:afcs.alt_sel_outer_ft}} قدم).", "Same as the large ring of the MFD ALT SEL knob: changes the selected altitude by a large step ({{v:afcs.alt_sel_outer_ft}} ft).", `${CRG} p.21 (PDF 39); ${IM} p.7-15 (PDF 209)`, false, "Dual knob and steps not stated (see alt_sel_outer).");
-fn("pfd_alt_sel", "مقبض الارتفاع المختار على حافة الـPFD: يعمل مثل نظيره في الـMFD، يحرّك علامة الارتفاع السماوية ويضبط الرقم أعلى شريط الارتفاع.", "ALT SEL knob on the PFD bezel: the same as its MFD twin, it moves the cyan altitude bug and sets the number above the altitude tape.", `${IM} p.7-15 (PDF 209); p.7-17 (PDF 211)`, true);
+fn("pfd_alt_sel_outer", "مثل الحلقة الكبيرة لمقبض الارتفاع في شاشة MFD: تغيّر الارتفاع المختار بخطوة كبيرة ({{v:afcs.alt_sel_outer_ft}} قدم).", "Same as the large ring of the MFD ALT SEL knob: changes the selected altitude by a large step ({{v:afcs.alt_sel_outer_ft}} ft).", `${CRG} p.21 (PDF 39); ${IM} p.7-15 (PDF 209)`, false, "Dual knob and steps not stated (see alt_sel_outer).");
+fn("pfd_alt_sel", "مقبض الارتفاع المختار على حافة شاشة PFD: يعمل مثل نظيره في شاشة MFD، يحرّك علامة الارتفاع السماوية ويضبط الرقم أعلى شريط الارتفاع.", "ALT SEL knob on the PFD bezel: the same as its MFD twin, it moves the cyan altitude bug and sets the number above the altitude tape.", `${IM} p.7-15 (PDF 209); p.7-17 (PDF 211)`, true);
 fn("afcs_bc", "مفتاح المسار الخلفي: يجعل الطيار الآلي وموجّه الطيران يلتقطان إشارة المحدد (LOC) ويتبعانها في الاقتراب بالمسار الخلفي، فتنعكس الاستجابة لانحراف الإبرة، ولا يُلتقط مسار الانزلاق. يعمل فقط إذا كان جهاز الملاحة المختار على تردد محدد بإشارة صالحة.", "Back course key: the autopilot and flight director capture and track a localizer signal for a back course approach, with the response to the needle reversed and no glideslope. It works only when the selected NAV receiver has a valid LOC signal.", `${CRG} p.19 (PDF 37); p.21 (PDF 39); ${IM} Supplement 3 p.S3-11 (PDF 323) (REV mode, other autopilot)`, true);
 fn("aud_play", "مفتاح إعادة التشغيل: يعيد آخر رسالة سجّلها مسجّل الاتصال، والضغط مرة ثانية أثناء الإعادة ينتقل للرسالة التي قبلها، ومفتاح MKR/MUTE يوقف الإعادة.", "PLAY key: plays back the latest block recorded from the COM radio; a press during playback goes to the block before; MKR/MUTE stops the playback.", `${CRG} p.17 (PDF 35)`, true);
 fn("met_trim_a", "النصف الأيسر من مفتاح الموازنة الكهربائية على مقود الطيار. الموازنة تتحرك فقط إذا دُفع النصفان معاً للاتجاه نفسه (للأمام = خفض المقدمة، للخلف = رفعها). استعماله يفصل الطيار الآلي، ونصف واحد مضغوط طويلاً يعطي تنبيه PTRM.", "Left half of the manual electric trim switch on the pilot's wheel. The trim moves only when both halves are pushed the same way (forward = nose down, back = nose up). Using it disconnects the autopilot; one half held alone gives the PTRM alert.", `${CRG} p.117 (PDF 135) (MET switch, each half separately); ${IM} Supplement 3 p.S3-5 (PDF 317), p.S3-6 (PDF 318)`, true);
@@ -333,7 +333,7 @@ for (const [id] of RIGHT) {
   const pa = /^مقترح: /.exec(src.fn_ar), pe = /^Proposed: /i.exec(src.fn_en);
   const ar = pa ? src.fn_ar.slice(pa[0].length) : src.fn_ar, en = pe ? src.fn_en.slice(pe[0].length) : src.fn_en;
   fn(`mfd_${id}`,
-    (pa ? "مقترح: " : "") + (shared ? "على حافة الـMFD اليمنى، ويعمل مثل نظيره في الـPFD تماماً: " : "على حافة الـMFD اليمنى، ويعمل في صفحات الـMFD كما يعمل نظيره في الـPFD: ") + ar,
+    (pa ? "مقترح: " : "") + (shared ? "على حافة شاشة MFD اليمنى، ويعمل مثل نظيره في شاشة PFD تماماً: " : "على حافة شاشة MFD اليمنى، ويعمل في صفحات شاشة MFD كما يعمل نظيره في شاشة PFD: ") + ar,
     (pe ? "Proposed: on" : "On") + (shared ? " the right MFD bezel, the same as its PFD twin: " : " the right MFD bezel, acting on the MFD pages as its PFD twin does on the PFD: ") + en.charAt(0).toLowerCase() + en.slice(1),
     !src.src.startsWith(BEZEL_SRC) ? `${BEZEL_SRC} (identical bezels); ` + src.src
       : src.src.startsWith(BEZEL_SRC + " (") ? `${BEZEL_SRC} (identical bezels; ` + src.src.slice(BEZEL_SRC.length + 2) : `${BEZEL_SRC} (identical bezels)` + src.src.slice(BEZEL_SRC.length),
@@ -343,7 +343,7 @@ const SK_GROUPS = new Map(); // softkey id -> [[reason, ["LABEL (level)", ...]],
 const MAIN = { pfd: ["top", "INSET", "PFD", "WIND", "HSI_FRMT", "ALT_UNIT", "XPDR", "CODE"], mfd: ["top", "ENGINE", "LEAN", "SYSTEM", "GAL_REM", "MAP", "CHKLIST"] };
 // 3. softkeys: the label above the key says what it does (data/avionics.json softkeys); the card shows the current one
 const lvlLabels = (side, i) => { const out = {}; for (const [lvl, row] of Object.entries(AV.softkeys[side])) { const k = row[i]; if (k && k.label) out[lvl] = k.label; } return out; };
-for (const [side, pre, n_ar, n_en] of [["pfd", "softkey_", "الـPFD", "PFD"], ["mfd", "mfd_softkey_", "الـMFD", "MFD"]]) for (let i = 0; i < 12; i++) {
+for (const [side, pre, n_ar, n_en] of [["pfd", "softkey_", "شاشة PFD", "PFD"], ["mfd", "mfd_softkey_", "شاشة MFD", "MFD"]]) for (let i = 0; i < 12; i++) {
   const id = pre + (i + 1), labels = lvlLabels(side, i), m = side === "pfd" ? mapById.get(id) : null;
   const c = C.find((x) => x.id === id); c.labels = labels;
   const list = [...new Set(Object.values(labels))].join(", ");
@@ -384,7 +384,7 @@ const WHY_AR = {
   nav_vol: "لا يصفه أي دليل عندنا. افترضنا من الكتابة VOL/ID عليه: تدويره يغيّر صوت جهاز الملاحة، وضغطه يشغّل أو يوقف سماع رمز مورس للمحطة.",
   com_vol: "لا يصفه أي دليل عندنا. افترضنا من الكتابة VOL/SQ عليه: تدويره يغيّر الصوت، وضغطه يطفئ كاتم الضجيج أو يعيده.",
   alt_sel_outer: "الأدلة تسمّي مقبض الارتفاع المختار ALT SEL، لكنها لا تقول إنه مقبض مزدوج ولا تذكر خطواته. افترضنا المقبض المزدوج المعتاد: الحلقة الكبيرة بالألوف والمقبض الصغير بالمئات.",
-  pfd_alt_sel_outer: "المقبض المزدوج وخطواته غير مذكورة في الأدلة (كما في الحلقة الكبيرة على حافة الـMFD).",
+  pfd_alt_sel_outer: "المقبض المزدوج وخطواته غير مذكورة في الأدلة (كما في الحلقة الكبيرة على حافة شاشة MFD).",
   aud_mkr: "وظيفة منارات الإشارة لهذا المفتاح غير موصوفة؛ الموصوف فقط أن ضغطه يوقف إعادة تشغيل المسجّل (مفتاح PLAY). افترضنا: ضوء المفتاح مشتعل يعني أن صوت المنارات مسموع، والضغط أثناء النغمة يكتمها، وأضواء المنارات تظهر دائماً.",
   aud_pa: "موثّق فقط تحت عنوان لطرازات أخرى (182T و206H)، ولا يقول الدليل إن في 172S نداءً للركاب. وافترضنا أيضاً أن الميكروفون السابق يعود عند الخروج منه.",
   afcs_up: "دليل الطيار المختصر يسمّي أوضاع الطيار الآلي وقيمها المرجعية، لكنه لا يذكر هذا المفتاح ولا مقدار خطوته. افترضنا السلوك المعتاد: كل ضغطة تحرّك القيمة المرجعية للوضع الرأسي النشط باتجاه رفع المقدمة.",
@@ -397,7 +397,7 @@ const WHY_AR = {
   cb_avn1_adc_ahrs: TWIN_AR("حاسوب بيانات الهواء ووحدة الوضع والاتجاه", "تضيع بياناتهما"),
   cb_ess_nav1_eng: TWIN_AR("وحدة الإلكترونيات الأولى (الملاحة 1 مع مستقبل GPS فيها) ووحدة المحرك والهيكل", "تضيع الملاحة 1 وGPS 1 وبيانات المحرك (وتظهر على عدادات المحرك علامة X حمراء)") + " وخط قياس جهد الناقل E على هذا القاطع وحده.",
   cb_avn1_nav1_eng: TWIN_AR("وحدة الإلكترونيات الأولى (الملاحة 1 مع مستقبل GPS فيها) ووحدة المحرك والهيكل", "تضيع الملاحة 1 وGPS 1 وبيانات المحرك (وتظهر على عدادات المحرك علامة X حمراء)"),
-  cb_avn2_nav2: "جزئياً: في كل واحدة من وحدتي الإلكترونيات مستقبل GPS (دليل المعلومات)، لكن الدليل لا يقول كيف يختار النظام بينهما. افترضنا أن موقع الـGPS يبقى ما دامت إحدى الوحدتين فيها كهرباء، فسحب هذا القاطع وحده يُضيع الملاحة 2 ولا يُضيع الـGPS.",
+  cb_avn2_nav2: "جزئياً: في كل واحدة من وحدتي الإلكترونيات مستقبل GPS (دليل المعلومات)، لكن الدليل لا يقول كيف يختار النظام بينهما. افترضنا أن موقع GPS يبقى ما دامت إحدى الوحدتين فيها كهرباء، فسحب هذا القاطع وحده يُضيع الملاحة 2 ولا يُضيع موقع GPS.",
   cb_xfeed_warn: "جزئياً: دليل المعلومات يذكر ما يغذّيه قاطع WARN، لا ما يحدث لكل حمل بدونه. افترضنا عند سحبه: جهد الناقل M يقرأ صفراً (انقطع خط قياسه)، ويتوقف تنبيه PITCH TRIM وبوق فصل الطيار الآلي (الملحق 3)، ويبقى ضوء ELT مطفأً، ويتوقف عدّاد الساعات، ولا يدور المشغّل، ومتحكّم البطارية الاحتياطية، لأنه فقد كهرباءه وإحساسه بالناقل الرئيسي، يوقف الشحن ويوصل البطارية الاحتياطية بالناقل ESS كأن الناقل الرئيسي تعطّل. بوق الانهيار يعمل بضغط الهواء فلا يتغيّر فيه شيء.",
   cws: "دليل الطيار المختصر يذكر زر CWS فقط في جدول تشغيل موجّه الطيران. مسكه للطيران باليد والطيار الآلي يعمل، والقيم المرجعية الجديدة عند تركه، هما السلوك المعتاد لنظام GFC 700 وليسا مذكورين. ومكانه على مقود الطيار مفترض أيضاً.",
 };

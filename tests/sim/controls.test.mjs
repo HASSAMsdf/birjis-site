@@ -57,6 +57,15 @@ test("no row is \"simplified\": no simplified key and no text says so", () => {
   assert.doesNotMatch(JSON.stringify(C), /"simplified"/);
 });
 
+// step L1c: «الـ» joined to a Latin word shows as «ال» (the tatweel of IBM Plex Sans Arabic is a tenth of an em: «الMFD»,
+// «PFDال» on the cards and in the controls table); the rows say «شاشة PFD», «شاشة MFD», as the picture boards' curators did
+test("no Arabic text of a row joins «الـ» to a Latin word", () => {
+  for (const c of ROWS) for (const k of ["name_ar", "fn_ar", "confirm_why_ar", "note_ar"]) {
+    if (typeof c[k] === "string") assert.doesNotMatch(c[k], /\u0627\u0644\u0640+\s*[A-Za-z]/, `${c.id}.${k}: ${c[k].slice(0, 60)}`);
+  }
+  for (const [g, t] of Object.entries(C.groups || {})) assert.doesNotMatch(String(t), /\u0627\u0644\u0640+\s*[A-Za-z]/, `group ${g}`);
+});
+
 test("every {{v:id}} / {{v:id[i]}} token resolves to a value of the training values file", () => {
   let n = 0;
   for (const c of ROWS) {
