@@ -19,9 +19,16 @@
 //                  both in one call; the GI 275 and the mechanical dials at most 30, compass and AoA at most 15; a display
 //                  whose inputs did not change is not redrawn. The GI 275 is drawn only for "2023+", the mechanical
 //                  dials only for "2017-2022" (view.variant wins over the option).
+//                  When both screens are due in one call, the one furthest behind its own period goes first (decision
+//                  ق160), so on a slow frame rate the PFD gets three turns for each of the MFD's (attitude and heading move
+//                  as smoothly as the frame rate allows; the map and the engine page follow at a third of it).
+//   d.poke(first?)  an input on a screen's bezel ("pfd" or "mfd" first, the other after): the next tick redraws a poked
+//                  screen whose drawing changed whatever its period (still one of the two in a call), so a key or a knob
+//                  is answered on the next frame; a poked screen whose drawing did not change is left to its period
 //   d.draw(name, view, nowMs) → ms   draws one display now, ignoring the rates (tests, screenshots, benchmarks)
 //   d.invalidate()  forget the signatures and static layers (next tick redraws everything due)
-//   d.stats()       { pfd: { count, avgMs, maxMs }, ... } draw times measured with performance.now(); d.resetStats()
+//   d.stats()       { pfd: { count, avgMs, maxMs, poked }, ... } draw times measured with performance.now() (poked: paints
+//                  answering a poke); d.resetStats()
 //   d.dispose()
 //
 // Screens: an unpowered screen is black. The PFD shows the engine strip (EIS) on its left when view.reversion is on,
@@ -553,8 +560,8 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
   const mfdPainter = createMfdPainter({ world: world || worldFromAirport(airport), terrainBands });
   const pfdLayer = (rev) => layer(rev ? "pfd-rev" : "pfd", 1024, 768, (g) => paintPfdStatic(g, rev ? LAY.rev : LAY.norm));
   const roseLayer = () => layer("rose", 244, 244, (g) => paintRose(g, 120));
-  let sig = {}, next = {}, lastBig = "", flagSince = null;
-  const stat = {}; const resetStats = () => { for (const n of NAMES) stat[n] = { count: 0, sum: 0, max: 0 }; }; resetStats();
+  let sig = {}, next = {}, flagSince = null, poked = [];
+  const stat = {}; const resetStats = () => { for (const n of NAMES) stat[n] = { count: 0, sum: 0, max: 0, poked: 0 }; }; resetStats();
 
   // ------------------------------------------------ PFD (also the reversionary MFD)
   // unit: the physical display drawn ("pfd" or "mfd" in reversion): its own softkeys (sim/avionics.js softkeysOf)
@@ -826,10 +833,19 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     if (!view || typeof view !== "object") return out;
     now = num(now);
     const V = normView(view, defVariant), want = {};
-    for (const n of ["pfd", "mfd"]) if (now >= num(next[n])) { const s = SIG[n](V, now); if (s !== sig[n]) want[n] = s; }
-    const hasP = want.pfd !== undefined, hasM = want.mfd !== undefined;
-    const big = hasP && hasM ? (lastBig === "pfd" ? "mfd" : "pfd") : hasP ? "pfd" : hasM ? "mfd" : "";
-    if (big) { paint(big, V, now, want[big]); lastBig = big; out[big] = true; }
+    for (const n of ["pfd", "mfd"]) {
+      const p = poked.includes(n);
+      if (!p && now < num(next[n])) continue;
+      const s = SIG[n](V, now);
+      if (s !== sig[n]) want[n] = s;
+      else if (p) poked = poked.filter((x) => x !== n);   // the input did not change this screen: back to its period
+    }
+    // one of the two big screens a call: a poked one first, else the one furthest behind its own period (ق160)
+    const late = (n) => (now - num(next[n])) / PERIOD[n];
+    const first = poked.find((n) => want[n] !== undefined);
+    const big = first || (want.pfd !== undefined && want.mfd !== undefined ? (late("pfd") >= late("mfd") ? "pfd" : "mfd")
+      : want.pfd !== undefined ? "pfd" : want.mfd !== undefined ? "mfd" : "");
+    if (big) { paint(big, V, now, want[big]); out[big] = true; if (first) { stat[big].poked++; poked = poked.filter((x) => x !== big); } }
     for (const n of ["gi275", "standby", "compass", "aoa"]) {
       if (!active(n, V) || now < num(next[n])) continue;
       const s = SIG[n](V, now);
@@ -843,13 +859,16 @@ export function createDisplays({ P, variant = "2017-2022", airport = null, world
     return paint(name, V, num(now), SIG[name](V, num(now)));
   }
   function invalidate() { sig = {}; next = {}; cache = new Map(); }
+  function poke(first) {
+    poked = first === "mfd" ? ["mfd", "pfd"] : ["pfd", "mfd"];
+  }
   function stats() {
     const o = {};
-    for (const n of NAMES) { const s = stat[n]; o[n] = { count: s.count, avgMs: s.count ? s.sum / s.count : 0, maxMs: s.max }; }
+    for (const n of NAMES) { const s = stat[n]; o[n] = { count: s.count, avgMs: s.count ? s.sum / s.count : 0, maxMs: s.max, poked: s.poked }; }
     return o;
   }
   function dispose() { cache = new Map(); for (const n of NAMES) { cv[n].width = 1; cv[n].height = 1; } }
 
   return { pfd: cv.pfd, mfd: cv.mfd, gi275: cv.gi275, standby: cv.standby, compass: cv.compass, aoa: cv.aoa,
-    standbyAtlas: STANDBY_ATLAS, sizes: DISPLAY_SIZES, tick, draw, invalidate, stats, resetStats, dispose };
+    standbyAtlas: STANDBY_ATLAS, sizes: DISPLAY_SIZES, tick, poke, draw, invalidate, stats, resetStats, dispose };
 }

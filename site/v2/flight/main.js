@@ -345,8 +345,13 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
       else if (kind === "turn") sys.turn(id, a);
       else if (kind === "move") sys.move(id, a);
     } catch { /* an input this control does not take (e.g. set on a key) is ignored */ }
+    pokeScreens(id);
     after();
   }
+  // a key or a knob of a screen's bezel is answered on the next frame (displays.poke, ق160): that screen first, the other after
+  // (a knob of one bezel can move a bug shown on both)
+  function pokeScreens(id) { const c = byId.get(id); try { displays.poke(c && /^mfd/.test(c.group || "") ? "mfd" : "pfd"); } catch {} }
+  S.pokeScreens = pokeScreens;
   const quizOn = () => PAID && S.modes && S.modes.name === "quiz";
   const nonSpring = (c) => c.positions.filter((p) => !springs(c).includes(p));
   const groupIds = (c) => (c.group ? ROWS.filter((x) => x.group === c.group && cockpit.layout.inVariant(x)).map((x) => x.id) : []);
@@ -1130,10 +1135,10 @@ window.__flight = {
       world: { frameBuilds: ws.frameBuilds, maxFrameBuilds: ws.maxFrameBuilds, frameMerges: ws.frameMerges, mergeMs: ws.mergeMs, buildMs: ws.buildMs, updateMs: ws.updateMs, builds: ws.builds, pending: ws.pending, triangles: ws.triangles },
       paint: S.displays.stats(), hud: S.hud ? S.hud.textContent : null };
   },
-  press(id) { const S = need(); S.sys.press(id); S.sys.release(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },
-  set(id, v) { const S = need(); const r = S.sys.set(id, v); S.dirty = true; S.ui.update(S.sys); return r; },
-  turn(id, n) { const S = need(); const r = S.sys.turn(id, n); S.dirty = true; S.ui.update(S.sys); return r; },
-  move(id, d) { const S = need(); const r = S.sys.move(id, d); S.dirty = true; S.ui.update(S.sys); return r; },   // a joystick's pan
+  press(id) { const S = need(); S.sys.press(id); S.sys.release(id); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },
+  set(id, v) { const S = need(); const r = S.sys.set(id, v); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },
+  turn(id, n) { const S = need(); const r = S.sys.turn(id, n); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },
+  move(id, d) { const S = need(); const r = S.sys.move(id, d); S.pokeScreens(id); S.dirty = true; S.ui.update(S.sys); return r; },   // a joystick's pan
   camera(name, part) { const S = need(); const ok = S.rig.setPreset(name, Number.isInteger(part) ? { part } : {}); S.relayoutHits(); return ok; },
   views() { return need().rig.views(); },
   // the projected rects of the elements at the current camera (cockpit.screenRects): [{ id, x, y, w, h, visible, copy }] in CSS px of
