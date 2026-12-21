@@ -2653,3 +2653,36 @@ The page side (mission menu, briefing, checklist panel, coach line, «خذني �
 the aid-level setting in `site/v2/flight/settings.js` (the UI lane owns that file now), the debrief tips' texts, the
 radio phrase templates and the walk-around item texts. m8 is checked from made-up snapshots, not flown end to end in Node.
 `oil_low` has no oil-quantity model: it is graded only.
+
+## Phase 6 / lane A: the review fixes (A-1 to A-6, C-1; «إضافة» paragraphs under ق150, ق151, ق153, ق154, ق156, ق157)
+### `sim/score.js`
+- `criterionRows(d, ctx = {}, acs = d.acs) → [row ids]`: every values row that decides a criterion: its `acs.*` row, its
+  `limit` row, and the target / threshold / window rows (`rows` of the definition; `pattern_spd` names
+  `game.pattern.downwind_kias` only when the mission gives no `ctx.pattern_kias`). Softening rows (grace, capture, the
+  approach floor, the oil rise time) are not listed: they only lessen a deduction.
+- A criterion's result has `verified = !!acs && every criterionRows row verified`, and `unverified: [ids]` when some are
+  not; an unverified criterion still passes or fails but deducts 0 and gives a coach line (ق150 «إضافة A-3»). Today:
+  `pattern_spd`, `touchdown_sink` (`limit.sink_fps`), `brake_check` (`score.brake_check_s`, `score.brake_min`,
+  `score.taxi_moving_kt`) and `runup_check` (`game.mission.runup_rpm_tol`, `game.mission.mag_check_s`).
+- `stall` is spared (`rule_id: "flare_stall"`, coach, 0 deducted) in the phases `final`, `final_short`, `landing`,
+  `landing_short`, `glide` at or below `score.stall_flare_agl_ft` (new row, 5 ft, «قيمة لعبة», `verified:false`); the
+  height is the last `sample()`'s `agl_ft` (the mission samples every update). `scoreIssues` checks the new row.
+- `chk` criteria: `items.preset` (the lists' preset items) is a note, like `unconfirmed`.
+### `sim/checklist.js` and `data/checklists.json`
+- New event `item_preset { item }`: an auto item whose expect held the dwell as the cursor but was never seen otherwise
+  since its list opened (nobody set it). It no longer holds the cursor; it is done only by `tick(item)`; `state().items[]`
+  carries `preset`; `list_closed` carries `preset: [ids]` (not missed). A list with a preset item is not `done` until the
+  pilot ticks it.
+- `structure.final_lists` (`["securing"]`): in such a list a done auto item whose expect turns false is undone
+  (`item_undone { item }`) and waits again, and a preset item turned false waits again; the close judges the state then.
+  `runnerIssues` checks the ids.
+### `sim/mission.js`
+- The run-up at any hold-short line of the departure runway (`holdsOf(apt, R)`: every `hold_short` whose `rwy` lists the
+  runway's id); with the run-up skipped (lined up on the runway, the before_takeoff gate true and the runup gate false),
+  taxi goes on to before_takeoff: `runup_check` 0 and `hold_short` positive (past the line).
+- A go-around goes back to `crosswind` when the phase list has it, else `approach`, else there is none (a failure's
+  `then` list without a circuit stays in the landing).
+- `secured()`: engine stopped (rpm ≤ 1), mags, battery and alternator OFF, parking brake SET, mixture ≤
+  `eng.mix_cutoff_pos`. It gates `secure`, `install` (refused `not_secure`), `done` and the logbook stamp.
+- The logbook's `landings` counts every touchdown after a liftoff; at the merge it takes lane B's flight timer
+  (`sim/logbook.js`, `game.log_min_air_s`) instead (C-1; a `todo` test in `tests/sim/mission.test.mjs` until then).
