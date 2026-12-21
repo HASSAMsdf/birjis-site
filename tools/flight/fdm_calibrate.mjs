@@ -326,7 +326,7 @@ export function landing(L, tempC, o = {}) {
       if (o.post) o.post(ctl, dt, f);   // a test's own after-touchdown actions over the IM's (tests/sim/landings.test.mjs)
     }
     for (const k in ctlMax) ctlMax[k] = Math.max(ctlMax[k], Math.abs(ctl[k]));
-    if (o.trace && i % 120 === 0) o.trace(f, ctl, !!td);
+    if (o.trace && i % (o.every ?? 120) === 0) o.trace(f, ctl, !!td);   // every 120 steps (1 s), or o.every
     if (e.agl_ft < IDLE_FT) throttle = 0;
     f.step(H, { ctl, eng: engQS(L, throttle, 1, e) });
     for (const x of f.events()) { ev.push(x.kind); evFull.push(x); if (x.kind === "touchdown" && !td) { td = { ...x, x: f.env().x_m - x0 }; tdt = f.t; } }

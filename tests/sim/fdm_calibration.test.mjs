@@ -44,9 +44,10 @@ const MISS = {
   to_acc_pct: [-13.9, -11.7, -9.6, -7.5, -5.3],      // row 13: the distance to 51 KIAS against the IM's roll, 0..40 °C
                                                      // (measured since review R4: the monotone Ct, ق100)
   to_liftoff_kias: [56.7, 56.1, 55.6, 55.1, 54.7],   // row 13, 0..40 °C (IM 51; 61.3 before the incidence of ق119)
-  ldg_roll_ft: [433, 451, 469, 486, 505],            // row 14, 0..40 °C (IM 545..625): since review R1 gear.mu_brake is
+  ldg_roll_ft: [455, 469, 483, 497, 514],            // row 14, 0..40 °C (IM 545..625): since review R1 gear.mu_brake is
                                                      // bounded by the landings through the CG range, not by this roll
-  ldg_total_ft: [1063, 1092, 1124, 1155, 1184],      // row 14 (IM 1290..1415; 937..1058 before the handbook flare, ق122)
+  ldg_total_ft: [1053, 1088, 1123, 1159, 1192],      // row 14 (IM 1290..1415; 937..1058 before the handbook flare, ق122;
+                                                     // 433..505 / 1063..1184 before the damped flare of review F2)
 };
 const MISS_TOL = { kt: 0.4, rel: 0.015, ft: 300, pct: 0.5 };
 
@@ -354,7 +355,7 @@ test("row 19: 15 kt of crosswind, takeoff and wing-low landing: measured (MISS, 
   assert.ok(!a.crashed && !b.crashed && !a.tail_touched && !b.tail_touched, `${a.events} ${b.events}`);
   // the plan's ±3 m and ≤ 90 % of travel are not met by this pilot: its measured values, so a change shows
   near(a.off_max_m, 6.55, 0.5, "takeoff: off the centreline (plan ±3 m)");
-  near(b.off_max_m, 13.76, 1, "landing: off the centreline (plan ±3 m)");
+  near(b.off_max_m, 15.70, 1, "landing: off the centreline (plan ±3 m; 13.76 before the damped flare of review F2)");
   // the takeoff's rudder is inside the plan's 90 % since ق119 (at its stop before: the faster liftoff kept the wheels down
   // longer in the crosswind)
   near(a.ctl_max.rudder, 0.746, 0.02, "takeoff: the rudder's largest use (plan ≤ 0.9)");

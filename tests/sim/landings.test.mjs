@@ -6,7 +6,7 @@
 // into the fdm over flat ground. Deterministic, no browser, about 5 s.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readJson, lab, landing, FLAT, H } from "../../tools/flight/fdm_calibrate.mjs";
+import { readJson, lab, landing, levelOnWheels, FLAT, H } from "../../tools/flight/fdm_calibrate.mjs";
 import { createFdm } from "../../sim/fdm.js";
 import { KT, FT, DEG } from "../../sim/atmosphere.js";
 
@@ -75,7 +75,9 @@ test("MISS (ق124): a 15-ft round-out at the aft CG then the short-field roll's 
 // the horn and a hard landing; the touchdowns' sink, and which cells touch nose first or hard, are the recorded envelope
 // (MISS, ق124), asserted at today's values so a change shows. (With the short-field technique's full-back wheel and heavy
 // braking after such a fast touchdown, about 54 KIAS, the tail touches: see notes in ق124.)
-const LATE = { sink_fps: [2.7, 9.2], nose: ["AFT 0"], hard: ["FWD 40"] };
+// (2.8–9.1 ft/s, nose first at AFT 0 °C and hard at FWD 40 °C with the flare law before review F2, which pushed the yoke
+// forward in the air; the damped law rounds out less hard when late: no nose-first touchdown, more hard ones)
+const LATE = { sink_fps: [5.1, 11.0], nose: [], hard: ["FWD 20", "FWD 40", "MID 20", "MID 40", "AFT 40"] };
 test("a late round-out from 10 ft at every CG and temperature: no crash, no tail strike; the recorded envelope of firm, hard and nose-first touchdowns (MISS, ق124)", (t) => {
   const nose = [], hard = [], sinks = [];
   for (const [n, load] of Object.entries(LOADS)) for (const tc of TEMPS) {
@@ -97,6 +99,72 @@ test("a late round-out from 10 ft at every CG and temperature: no crash, no tail
   assert.deepEqual(hard, LATE.hard, "the hard-landing cells (recorded)");
 });
 
+// ---------------------------------------------------------------- the flare's shape (review F2)
+// Once the round-out has started the elevator never goes forward of where it was at the flare's start (AFH ch. 9: «the
+// pilot should not push the elevator control forward», only relax or hold), and the attitude rises once: at most one
+// reversal of the pitch's trend by more than REV_DEG on the way down (the earlier law pushed by up to 0.13 of the travel
+// and swung the pitch 4.3° → −1.6° → 5.4° → 1.7° → 5.7° at the aft CG). Every step from the flare height to the touchdown,
+// over the handbook's landings, the flare grid and the late round-out.
+const REV_DEG = 0.5;
+function flareShape(tc, o) {
+  const ff = o.flare_ft ?? 20;
+  let el0 = null, elMin = Infinity, prev = null, rev = 0, dir = 0, ext = null, peak = -Infinity, dip = 0;
+  const r = landing(L, tc, { ...o, every: 1, trace: (f, ctl, td) => {
+    const agl = f.env().agl_ft, p = f.sens().pitch_deg;
+    if (!td && agl < ff && !f.sens().onGround) {
+      if (el0 === null) el0 = prev;
+      elMin = Math.min(elMin, ctl.elevator);
+      if (ext === null) ext = p;
+      // a reversal: the trend turns by more than REV_DEG from its last extreme
+      if (dir >= 0 && p < ext - REV_DEG) { if (dir > 0) rev++; dir = -1; ext = p; }
+      else if (dir <= 0 && p > ext + REV_DEG) { if (dir < 0) rev++; dir = 1; ext = p; }
+      else if ((dir > 0 && p > ext) || (dir < 0 && p < ext)) ext = p;
+      peak = Math.max(peak, p); dip = Math.max(dip, peak - p);
+    }
+    if (!td && agl >= ff) prev = ctl.elevator;
+  } });
+  return { r, push: elMin - el0, rev, dip };
+}
+test("the flare never pushes the yoke forward in the air and the attitude rises once: at most one reversal over 0.5° (review F2)", (t) => {
+  const runs = [];
+  for (const [n, load] of Object.entries(LOADS)) for (const tc of TEMPS) {
+    runs.push([`50 ft ${n} ${tc}`, tc, { load }]);
+    runs.push([`late ${n} ${tc}`, tc, { load, flare_ft: 10, tau_s: 2, brake: 0.3, post: normalRoll }]);
+  }
+  for (const [flare_ft, extra] of [[20, {}], [15, { brake: 0.3, post: normalRoll }]]) for (const tau_s of [2, 3, 4]) for (const [n, load] of Object.entries(LOADS)) {
+    runs.push([`flare ${flare_ft} τ ${tau_s} ${n}`, 20, { load, flare_ft, tau_s, ...extra }]);
+  }
+  let pushMin = Infinity, revMax = 0, dipMax = 0;
+  for (const [tag, tc, o] of runs) {
+    const x = flareShape(tc, o);
+    assert.ok(x.r.td_kias, `${tag}: touched down`);
+    assert.ok(x.push >= 0, `${tag}: the elevator went ${(-x.push).toFixed(3)} forward of the flare's start in the air`);
+    assert.ok(x.rev <= 1, `${tag}: ${x.rev} reversals of the pitch over ${REV_DEG}°`);
+    pushMin = Math.min(pushMin, x.push); revMax = Math.max(revMax, x.rev); dipMax = Math.max(dipMax, x.dip);
+  }
+  t.diagnostic(`${runs.length} landings: the elevator at least ${pushMin.toFixed(3)} aft of the flare's start, at most ${revMax} reversal, the pitch at most ${dipMax.toFixed(2)}° under its peak`);
+});
+
+// The hold-off at the forward and middle CG is limited by the tail, not the stall (review F2): level flight with the
+// wheels 1 mm over the runway (flaps 30, idle, sea level) needs more pitch than the tail strike below these speeds, a few
+// knots over the flaps-30 stall (stall.table_fwd_cg: 48 KCAS); the pilot's landing attitude (1.5° under the tail strike)
+// below the second. Recorded (MISS, ق122) so a change shows.
+const HOLD_KCAS = { FWD: [50.80, 52.99], MID: [50.35, 52.53], AFT: [48.44, 50.55] };
+test("MISS (ق122): the hold-off over the runway is tail-limited at the forward and middle CG, a few knots over the stall", (t) => {
+  const idle = { thrust_n: 0, torque_nm: 0, rpm: 0 };
+  const stall = P.v("stall.table_fwd_cg").find((r) => r[0] === 30)[1][1];
+  const lines = [];
+  for (const [n, load] of Object.entries(LOADS)) {
+    // the speed under which the pitch for level flight is over th (or the elevator cannot hold it)
+    const cross = (th) => { let lo = 44, hi = 58; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2, r = levelOnWheels(L, load, 30, m, idle); if (!r.ok || r.pitch > th) lo = m; else hi = m; } return hi; };
+    const tail = cross(L.tailStrike_deg), cap = cross(L.tailStrike_deg - 1.5);
+    lines.push(`${n} ${tail.toFixed(2)}/${cap.toFixed(2)} KCAS`);
+    assert.ok(Math.abs(tail - HOLD_KCAS[n][0]) < 0.1 && Math.abs(cap - HOLD_KCAS[n][1]) < 0.1, `${n}: ${tail.toFixed(2)} and ${cap.toFixed(2)} KCAS`);
+  }
+  assert.ok(HOLD_KCAS.FWD[0] > stall + 2 && HOLD_KCAS.MID[0] > stall + 2 && Math.abs(HOLD_KCAS.AFT[0] - stall) < 1, "tail-limited at FWD and MID, near the stall at AFT");
+  t.diagnostic(`level 1 mm over the runway, flaps 30, idle: over the tail strike / over the landing attitude below ${lines.join(", ")} (the stall ${stall} KCAS)`);
+});
+
 // ---------------------------------------------------------------- the abrupt pull (a recorded miss, ق124)
 // Full back the moment the mains touch. The aircraft touches at 43–46 KIAS, above the stall: the wing still has lift to
 // spare and the elevator (strong enough to stall the aircraft in the air, as the IM's spin entry needs) rotates it about
@@ -116,7 +184,7 @@ test("MISS (ق124): full back at the touchdown with the IM's brakes and flaps up
   }
 });
 
-test("MISS (ق124): full back at the touchdown and held with flaps 30 and no brakes: a balloon and a stall; a wingtip crash at the aft CG at 20 and 40 °C", (t) => {
+test("MISS (ق124): full back at the touchdown and held with flaps 30 and no brakes: a balloon and a stall; a wingtip crash at the aft CG", (t) => {
   const crashes = [];
   for (const [n, load] of Object.entries(LOADS)) for (const tc of TEMPS) {
     const r = landing(L, tc, { load, brake: 0, tmax_s: 40, post: (c) => { c.elevator = 1; c.flaps_deg = 30; } });
@@ -124,7 +192,8 @@ test("MISS (ق124): full back at the touchdown and held with flaps 30 and no bra
     assert.ok(r.events.includes("tail_strike") && r.events.includes("stall"), `${n} ${tc}: tail strike and stall`);
     if (r.crashed) crashes.push(`${n} ${tc} ${r.crashed.cause}`);
   }
-  assert.deepEqual(crashes, ["AFT 20 wingtip", "AFT 40 wingtip"]);
+  // (AFT 20 and 40 °C before review F2's flare law; AFT 0 °C too since, its touchdown faster: 45.3 KIAS, was 43.2)
+  assert.deepEqual(crashes, ["AFT 0 wingtip", "AFT 20 wingtip", "AFT 40 wingtip"]);
 });
 
 // ---------------------------------------------------------------- really hard landings still crash

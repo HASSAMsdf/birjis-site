@@ -1405,9 +1405,13 @@ pilot.flaring        // true once the flare law has taken over
   − θ) − 1.0·q, θ_cmd within −15..20°. Bank for heading: φ_cmd = 1.5 × the heading error within ±bank_max, aileron = ff +
   0.04·(φ_cmd − φ) − 0.3·p. The ball in the air: rudder = ff − 0.15·f_y − 0.05·∫f_y. With `rwy` the heading command flies
   to the centreline (0.6° per metre off, within ±30°); on the ground: rudder = ff + 0.06·heading error − 0.08·offset −
-  1.0·r. The flare below `flare_ft` AGL: the pitch follows the sink rate −agl/τ (0.02°/fpm + 0.004°/(fpm·s)); on the
-  wheels after it the pitch is held. These gains are the method's, tuned by hand on this model; they are not aircraft
-  numbers and are not rows.
+  1.0·r. The flare below `flare_ft` AGL (ق122): the pitch follows the sink rate −max(60 fpm, (agl − 0.3 ft)/τ), capped
+  1.5° under the tail strike; since review F2 the error leads with the vertical acceleration (KD_FL 0.15 s), the gains
+  are KFL 0.02°/fpm and KFLI 0.02°/(fpm·s), the pitch rate is damped with KQ_FL 2.0 in the air in the flare, the
+  attitude integral KTHI_FL is 0.04, and the elevator never goes forward of its value at the flare's start while in the
+  air (no push); on the wheels after it the pitch is held. These gains are the method's, tuned by hand on this model;
+  they are not aircraft numbers and are not rows. `serialize()` also carries the flare's last elevator, its floor and
+  the last vertical speed (older saves restore with defaults).
 - Tested in `tests/sim/trim.test.mjs`. From a 90 KIAS trim to heading 060 and 80 KIAS: within 0.5° and 0.5 kt after 90 s,
   wings level, ball centred, no events. An approach to runway 27 at 65 KIAS, flaps 30 and 500 fpm down, aimed 300 m past the
   threshold, idle and flare at 20 ft, brakes 0.6 on the wheels: one `touchdown` and no other event, on the mains, nose up,
@@ -1920,16 +1924,22 @@ Where this differs from the F10 and test-pilot sections above, this wins.
 ### Landings test (L1a, ق124)
 - `landing(L, tempC, o)` also takes `o.post(ctl, t_s, fdm)`, called every step on the wheels after the IM's roll
   controls (so it overrides them), and returns `event_list` (the fdm's event objects, with `t`) and `pitch_max_deg`.
+  `o.trace(f, ctl, touched)` is called every `o.every` steps (120 by default: once a second).
   Nothing else in the calibrator changed; `--check` gives the same values.
 - `tests/sim/landings.test.mjs` (about 9 s): clean = stopped, mains first, sink < `limit.sink_fps`, no tail strike, no
   event but `touchdown` and `stall_horn`. Clean: 50 and 300 ft × FWD/MID/AFT × 0/20/40 °C (touchdown 41–48 KIAS,
   2–7° pitch); the flare over τ 2/3/4 s from 20 ft (short-field roll) and 15 ft (normal roll: elevator 0, flaps 30,
   brake 0.3). A late flare from 10 ft (normal roll) over the whole grid: no crash, no tail strike, no event but the
   touchdown, the horn and `hard_landing`; its envelope recorded (review F1: 2.8–9.1 ft/s, nose first at AFT 0 °C, hard at
-  FWD 40 °C). Crash: a stall 10 and 15 ft up (8°, 35 kt), a
-  −6°/70 kt/17 ft/s nose-first drop. Recorded misses, asserted at today's values: full back at the touchdown (tail
-  strike 8.5–10°, under `limit.sink_fps`, no crash; held with flaps 30 and no brakes: wingtip crashes at AFT 20 and
-  AFT 40 °C exactly), the 15-ft flare at AFT 20 °C with the short-field roll (a scrape > 1.5 s after the touchdown,
+  FWD 40 °C; with review F2's damped flare 5.2–10.9 ft/s, no nose-first, hard at FWD 20/40, MID 20/40 and AFT 40 °C).
+  The flare's shape (review F2, 36 landings: the 50-ft grid, the late grid and the flare grid, every step): the
+  elevator never forward of its value at the flare's start in the air, and at most one reversal of the pitch's trend
+  over 0.5°. The hold-off's limit (MISS, ق122): level flight 1 mm over the runway at flaps 30 and idle needs more pitch
+  than the tail strike below 50.80 / 50.35 / 48.44 KCAS at FWD / MID / AFT (the flaps-30 stall is 48 KCAS), and more
+  than the pilot's landing attitude below 52.99 / 52.53 / 50.55 KCAS (`levelOnWheels`, ±0.1 kt). Crash: a stall 10 and
+  15 ft up (8°, 35 kt), a −6°/70 kt/17 ft/s nose-first drop. Recorded misses, asserted at today's values: full back at
+  the touchdown (tail strike 8.5–10°, under `limit.sink_fps`, no crash; held with flaps 30 and no brakes: wingtip
+  crashes at AFT 0, 20 and 40 °C exactly; AFT 20 and 40 before review F2), the 15-ft flare at AFT 20 °C with the short-field roll (a scrape > 1.5 s after the touchdown,
   8.5–9.2°), and a nose-first 14 ft/s drop (`hard_landing`, no crash).
 
 ### Flight controls and settings (L1b, ق125–ق127)
