@@ -639,6 +639,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     if (S.ext) { S.world.scene.remove(S.ext.group); S.ext.dispose(); S.ext = null; }
     S.world.dispose();
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality: q, renderer });
+    flyView(0);   // the new world's first update (its whole base cover) here, not in a frame (world.js: one chunk a frame after it)
     S.dirty = true;
   }
   // the adaptive pixel ratio (perf.js): quality "high" drops to 1 on frames that stay slow, and comes back

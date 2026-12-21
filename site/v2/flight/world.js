@@ -12,8 +12,10 @@
 //              rebased scene position; quat = its orientation [x, y, z, w] in the world frame; fov (deg, vertical) and
 //              aspect as the cockpit camera's; viewportH (CSS px) for the PAPI dots; near (m) for a chase or tower view.
 //       Rebases the floating origin when the eye is REBASE_M from it, picks the terrain chunks, builds at most one per
-//       call (a base chunk that nothing covers yet is built at once), merges the chunks of each size into one mesh, colours
-//       the PAPI from papiLights(eye, site, std).
+//       call (BUILDS_PER_UPDATE; a base chunk that nothing covers yet goes first, and leaves a hole until it is built), merges
+//       the chunks of each size into one mesh, colours the PAPI from papiLights(eye, site, std). The first update (nothing
+//       drawn yet) builds the whole base cover at once (12–14 chunks): the page makes it when the screen opens or the
+//       quality changes, outside its frame loop (plan §4: the chunks off the hot path, one per frame).
 //   world.render(renderer)                        draws the world (clears colour and depth first)
 //   renderLayered(renderer, world, scene, camera) the world, then the cockpit scene over it (depth cleared between; the
 //                                                 cockpit scene's background is left out for that render) → { calls, triangles }
@@ -26,7 +28,10 @@
 //   world.papi()                                  the last PAPI colours: [{ site, id, colour, white, intensity, dark }]
 //   world.papiSpread()                            the screen-only spread of each bar in range: [{ site, k, sepPx, gapPx }]
 //   world.stats()                                 { leaves, drawn, meshes, cached, pending, builds, forced, rebases,
-//                                                   origin, triangles, buildMs, time, papiMode, vis_km, eye, airports }
+//                                                   origin, triangles, buildMs, time, papiMode, vis_km, eye, airports,
+//                                                   frameBuilds, maxFrameBuilds, frameMerges, mergeMs, updateMs } (the
+//                                                   last update's builds and merges, the most builds in one update
+//                                                   since the first, the last merge's and the last update's ms)
 //   world.sites, world.height(x, z), world.elevFt(x, z)   the PAPI sites; the terrain height (m MSL, ft MSL)
 //   world.dispose()                               frees every geometry, material and texture it made
 //
@@ -54,6 +59,8 @@ const TERRAIN_LEFT = 0.01;
 const RESELECT_M = 8, RESELECT_AGL_K = 0.05;
 // at most this many chunks kept built (the least recently drawn go first)
 const CACHE_MAX = 320;
+// at most this many chunks built per update after the first (plan §4 «Performance»: one per frame)
+export const BUILDS_PER_UPDATE = 1;
 // pavement and paint: a lift above the flat ground (m) and a polygon offset (factor, units), so that neither fights the
 // terrain or each other in the depth buffer at a distance
 const LIFT_PAVE = 0.03, LIFT_MARK = 0.06;
@@ -181,13 +188,14 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
   const cache = new Map();   // key → { node, arr, used }
   const levels = new Map();  // size → { mesh, sig }
   let leaves = [], lastSel = null, frame = 0, builds = 0, forced = 0, buildMs = 0, pending = 0;
+  let frameBuilds = 0, maxFrameBuilds = 0, frameMerges = 0, mergeMs = 0, updateMs = 0, firstDone = false;
   const terrainGroup = new THREE.Group(); terrainGroup.name = "terrain"; scene.add(terrainGroup);
   function build(node) {
     const t0 = performance.now();
     const arr = chunkArrays(node, hAt, cAt, SEGS);
     buildMs = performance.now() - t0;
     cache.set(node.key, { node, arr, used: frame });
-    builds++;
+    builds++; frameBuilds++;
   }
   function geometryOf(a) {
     const g = new THREE.BufferGeometry();
@@ -206,22 +214,29 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
       lastSel = { x: eye[0], z: eye[2], agl, reach };
     }
     let cov = coverNodes(leaves, (k) => cache.has(k), T_BASE_M);
-    for (const n of cov.force) { build(n); forced++; }
-    if (cov.force.length || cov.need.length) {
-      if (cov.need.length) build(cov.need[0]);
-      cov = coverNodes(leaves, (k) => cache.has(k), T_BASE_M);
-    }
-    pending = cov.need.length;
-    // group by size; a size whose set changed gets a new merged mesh (anchor = the origin now)
+    frameBuilds = 0;
+    if (!firstDone) {   // the first update: the whole base cover at once (the page makes it before its frame loop)
+      for (const n of cov.force) { build(n); forced++; }
+    } else if (cov.force.length) { build(cov.force[0]); forced++; }   // a base chunk nothing covers goes first
+    if (frameBuilds < BUILDS_PER_UPDATE && cov.need.length) build(cov.need[0]);
+    if (frameBuilds) cov = coverNodes(leaves, (k) => cache.has(k), T_BASE_M);
+    if (firstDone) maxFrameBuilds = Math.max(maxFrameBuilds, frameBuilds);
+    firstDone = true;
+    pending = new Set([...cov.need, ...cov.force].map((n) => n.key)).size;
+    // group by size; a size whose set changed gets a new merged mesh (anchor = the origin now); a base chunk not built yet
+    // (one waiting its turn) is left out: a hole far out in the haze for a frame or two
     const bySize = new Map();
-    for (const n of cov.draw) { const e = cache.get(n.key); e.used = frame; if (!bySize.has(n.size)) bySize.set(n.size, []); bySize.get(n.size).push(e); }
+    for (const n of cov.draw) { const e = cache.get(n.key); if (!e) continue; e.used = frame; if (!bySize.has(n.size)) bySize.set(n.size, []); bySize.get(n.size).push(e); }
     for (const [size, L] of levels) if (!bySize.has(size)) { terrainGroup.remove(L.mesh); placed.delete(L.mesh); L.mesh.geometry.dispose(); own.geo.delete(L.mesh.geometry); levels.delete(size); }
+    frameMerges = 0;
     for (const [size, list] of bySize) {
       const sig = list.map((e) => e.node.key).sort().join("|");
       const L = levels.get(size);
       if (L && L.sig === sig) continue;
       const anchor = origin.slice();
+      const m0 = performance.now();
       const g = geometryOf(mergeChunks(list, anchor));
+      mergeMs = performance.now() - m0; frameMerges++;
       if (L) { L.mesh.geometry.dispose(); own.geo.delete(L.mesh.geometry); L.mesh.geometry = g; L.sig = sig; placed.set(L.mesh, anchor); setAt(L.mesh, anchor); }
       else {
         const mesh = new THREE.Mesh(g, terrainMat); mesh.name = `terrain-${size}`; mesh.matrixAutoUpdate = true;
@@ -351,6 +366,7 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
   function update(eye, dt, o = {}) {
     if (!Array.isArray(eye) || eye.length !== 3 || !eye.every(isNum)) throw new Error("world: update(eye = [x, y, z] in the world frame, dt, opts)");
     frame++;
+    const u0 = performance.now();
     const no = rebase(origin, eye, REBASE_M, REBASE_GRID_M);
     if (no !== origin) doRebase(no);
     camera.position.set(eye[0] - origin[0], eye[1] - origin[1], eye[2] - origin[2]);
@@ -368,6 +384,7 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     for (const a of airports) a.grp.visible = Math.hypot(eye[0] - a.x, eye[2] - a.z) < reach + APT_MARGIN_M;
     papi(eye, viewH);
     lastEye = eye.slice();
+    updateMs = performance.now() - u0;
     return true;
   }
   function render(renderer) {
@@ -379,7 +396,8 @@ varying float vFieldW; varying vec2 vWxz; varying float vFieldD;`)
     for (const L of levels.values()) { tris += L.mesh.geometry.index ? L.mesh.geometry.index.count / 3 : 0; drawn += L.sig.split("|").length; }
     for (const a of airports) if (a.grp.visible) tris += a.tris;
     return { leaves: leaves.length, drawn, meshes: levels.size, cached: cache.size, pending, builds, forced, rebases, origin: origin.slice(), triangles: tris,
-      buildMs, time: timeName, papiMode, vis_km: vis_m / 1000, eye: lastEye, airports: airports.map((a) => ({ ident: a.ident, visible: a.grp.visible, rects: a.rects })) };
+      buildMs, time: timeName, papiMode, vis_km: vis_m / 1000, eye: lastEye, airports: airports.map((a) => ({ ident: a.ident, visible: a.grp.visible, rects: a.rects })),
+      frameBuilds, maxFrameBuilds, frameMerges, mergeMs, updateMs };
   }
   function dispose() {
     for (const g of own.geo) g.dispose();
