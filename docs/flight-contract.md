@@ -2547,3 +2547,109 @@ The missions themselves, the HTML checklist panel and the MFD's ENT forwarding (
 PA.IV.B.S7 adds to the approach speed is not added to the target. The centreline alignment at touchdown and the
 ground-reference maneuver bands (600–1000 ft AGL, PA.V.B) have no criterion yet. The hold-short, roll-out heading and
 checkpoint measures need the mission to measure them.
+
+## Phase 6 / lane A part 2: the missions, the coach and their texts (M3–M4, decisions ق155–ق159)
+
+Files: `data/missions.json` (new), `sim/mission.js` (new), `sim/assist.js` (new), `sim/hook.js` (`hook.mission`),
+`sim/score.js` (min measures, `edges()`, four criteria), `data/c172s-training-values.json` (`game.mission.*`,
+`game.coach.*`, `score.w_preflight`, `score.w_runup`: one block after `game.pattern.downwind_kias`, all «قيمة لعبة»,
+`verified: false`), `content/c172/cockpit-modes.json` (`flight_game`, paid), `content/schemas/cockpit-modes.schema.json`,
+`tools/pages/paid.mjs` (one line). Both modules are pure (no three.js, no DOM, no JSON import, no clock, no randomness but
+the seeded `sim/rng.js`; data and values passed in) and serialize to plain data. Tests: `tests/sim/mission.test.mjs`
+(14), `tests/sim/assist.test.mjs` (11), `tests/sim/hook.test.mjs` (imports), `tests/security_test.mjs` (probes; the tripwire self-test now counts 21 paid English keys).
+
+### `data/missions.json` (public: ids, structure, titles; no number, only `v:` references to the values file)
+- `walkaround`: `points` (cabin, tail, wing_r, nose, wing_l: the IM's order, pp. 4-7 to 4-11), `covers` (`pitot_cover`
+  blocks the pitot, the three tie-downs and the chocks hold the aircraft), `defects` (`fuel_water` arms an engine failure
+  in the climb, `oil_low`, `pitot_blocked`), `install` (chocks and pitot cover, put back at the securing).
+- `phases`: the catalogue, phase → `ck` (the checklist phases it opens) and `sc` (the scorer phases it judges).
+- `criteria_sets`: `@limits` (overspeed, flap overspeed, over-g, stall, crash, the engine limits).
+- `missions[]`: `{ id, n, title_ar, title_en, graded?, start: { sys: "cold"|"running"|"air", teleport, park, covers,
+  defect }, dep: { apt, rwy }, arr?, route?, cruise_ft?, weather?: { wind: { rwy, rel_deg, kt } }, phases: [id |
+  { id, ck, sc }], failures?: [{ fail, at: { phase, agl_ft | after_s }, opens, then }], criteria: [ids | "@set" |
+  "chk.<list>" | "chk.*"], aids: { levels: ["all","some","none"], take_me }, unlock: null | { after, min_grade } }`.
+- The ladder: `m0_walkaround`, `m1_start`, `m2_taxi_runup`, `m3_takeoff`, `m4_pattern`, `m5a_xwind`…`m5d_xwind`
+  (`game.mission.xwind_kt` 0/5/10/15 from the right of runway 27), `m6_efato`, `m7_electrical`, `m8_trip` (XSDR 09 →
+  XKAMR → XNKL 05 at `game.mission.cruise_ft`), `m9_full` (cold and dark to secure, 19 phases), `free` (`graded: false`).
+- `missionIssues(missions, { P, structure, world, criteria, failures })` → [] when every phase, criterion, list,
+  failure, `v:` reference, teleport and unlock exists.
+
+### `sim/mission.js`
+```js
+import { createMission, missionSnap, applyEffects, noseAhead, defectOf, unlocked, resolveRef, missionIssues } from "../sim/mission.js";
+const m = createMission({ P, missions, structure /* data/checklists.json */, world, controls, variant, id, seed, attempt, aids: "all" | "some" | "none" });
+m.setup()          // { sys, teleport, park, wind: { dir_deg, kt, gust_kt, turb } | null }: the driver does it before begin()
+m.begin(snap)      // first phase; returns events (effects: the covers' chocks and pitot block)
+m.update(snap)     // one frame: snap = missionSnap(loop, loop.events(), { nose_m? }) = { env, sys: { sw, out }, events }
+applyEffects(loop, events)   // the driver's side: { do: "chocks", on } → loop.setChocks; { do: "fail", name, on } → sys.fail; { do: "wind" }
+m.walk(point) / m.fix(item) / m.board() / m.install(item) / m.tick(item, by) / m.skip(item) / m.abort() / m.end()
+m.current()        // { list, item, control, auto, now }: emergency lists first; the runner's cursor, else a manual item
+m.takeMe()         // the same, counted as an aid; null with aids "none" or aids.take_me false
+m.aid("hint" | "take_me")   // counted (an S needs none)
+m.state()          // { id, phase, phases, t, over, reason, walk, aids, aid_level, live, lists, fired, logbook, result }
+m.result()         // the scorer's { points, grade, aids, criteria } now (null for the free flight)
+m.logbook()        // after mission_done: { mission, dep, arr, hobbs_h, air_h, air_s, landings, grade, points, aids, secured }
+m.live(), m.edges(), m.phase, m.over ("done" | "failed" | null), m.defect, m.def, m.checklist, m.scorer, m.serialize(), m.restore(o)
+```
+- Events `{ src: "mission", kind, t, ... }`: `phase_change { from, to }` (the last one `to: "done"`),
+  `criterion_warn { id, value, limit }`, `criterion_fail { id, rule_id, measured, limit, deducted }`,
+  `failure_fired { fail, opens }`, `walk_seen { point, items }`, `item_fixed`, `item_installed`, `boarded`,
+  `refused { what, why }`, `effect`, `mission_done { result, logbook }`, `mission_failed { reason: "crash" | "aborted",
+  result }`; and the runner's (`src: "checklist"`: `list_open`, `item_done`, `out_of_order`, `list_closed`, ...).
+- Gates (ق156): every condition holds `game.mission.gate_dwell_s` (before_start, start, landing at once); a go-around
+  from approach or landing goes back to the crosswind leg. Exit measures (ق157): `preflight_defect`, `preflight_covers`,
+  `hold_short` (nose past the line, ft), `runup_check` (magnetos checked), `nav_route` (NM), `nav_eta` (minutes).
+- `secured: true` only when the mission has a `secure` phase and reached done (the logbook stamp); the free flight's
+  `end()` gives an entry with `result: null`; a graded mission refuses `end()` (`graded_mission`).
+- New criteria in `sim/score.js`: `preflight_defect` (min 1), `preflight_covers` (max 0) on `acs.preflight_inspect`
+  (`score.w_preflight`), `runup_check` (min 2) on `acs.before_takeoff_checklist` (`score.w_runup`), `hold_short` (max 0,
+  `past_hold_line`). `edges()` → `[{ id, value, lo, hi, dev, frac, inside }]` for the active captured bands.
+
+### `sim/assist.js` (the coach, ق159)
+```js
+import { createAssist, assistView, COACH_RULES, LEVELS, quantityOf, controlOf, assistIssues } from "../sim/assist.js";
+const a = createAssist({ P, level: "all" | "some" | "none", structure });
+a.update(assistView(P, mission, snap, fdmEvents.concat(missionEvents)))
+  // → [] or [{ src: "assist", kind: "coach", rule, cls: "warn" | "hint", t, cause, criterion?, side?, list?, item?, target?, aid }]
+a.takeMe(mission.current())   // the control id, or null; a.level, a.count, a.serialize(), a.restore(o)
+```
+- Rules (`COACH_RULES`, by priority): `emergency`, `stall_horn`, `vne_near`, `flap_speed`, `speed_hi|lo`, `alt_hi|lo`,
+  `hdg_hi|lo`, `bank_hi|lo`, `eng_hi|lo`, `power_lo`, `agl_lo`, `item_forgotten`, `item_waiting` (the only hint). The
+  line's `rule` is the key of its text. Rows: `game.coach.min_gap_s`, `edge_frac`, `item_wait_s`, `margin_kt`,
+  `quiet_agl_ft`, `repeat_s`.
+
+### `hook.mission` (ق158; tests and the page)
+`createSimHook({ P, loop, world, makeSys, onSys, missions, checklists })`; without a started mission nothing changes.
+`hook.mission.start(id, { seed, attempt, aids })` → `state()`; then `hook.step(n)` updates it every 4 steps (30 Hz) or the
+page calls `hook.mission.drive(fdmEvents)` once per frame; the coach runs inside drive (its lines join the events; a hint
+is counted). `events()` drains; `state()`, `result()`, `logbook()`, `current()`, `takeMe()`, `aid(k)`, `walk`, `fix`,
+`board`, `install`, `tick`, `skip`, `abort`, `end`, `serialize()` (`{ id, seed, attempt, aids, n, state, assist }`),
+`restore(o)`, `active`, `runner`, `coach`. `hook.events()` still returns every fdm event (those the mission drained
+first, in order).
+
+### The paid texts (`content/c172/cockpit-modes.json` → `flight_game`)
+`{ note, missions: { <mission id>: { fg_brief_ar, fg_brief_en, fg_tip_ar, fg_tip_en } }, coach: { <rule>: { fg_line_ar,
+fg_line_en } }, debrief?: { <score rule_id>: { fg_tip_ar, fg_tip_en } } }` (debrief planned, schema only). The `fg_` prefix
+keeps the paid field names (`tests/lib/leak.cjs` PAID_AR and their `_en`) unlike any public identifier: a bare `tip_en` is
+inside `wing.tip_end_y` of the generated model, which `tests/c172_gen_test.mjs` would take for a paid field. Served with the other mode texts by
+`GET /api/cockpit/1` (`cockpitModesPayload` → `modes.flight_game`), behind the same subscription gate; never in
+`dist/site`, `dist/app` or `dist/aircraft-atlas.html`. No number in them (validate:content).
+
+### Measured (Node; the scripted test pilot, seed 1)
+- m9 full flight, cold and dark to secure: every phase in order, no step moves the aircraft more than 1 m; the
+  walk-around's defect `pitot_blocked`; 96 points, grade A (two after-start / run-up items missed, −2 each);
+  `hold_short` −30.2 ft, `runup_check` 2, `takeoff_vy` 76.4 KIAS, `pattern_alt` 1507.9 ft, `approach_spd` 67.1,
+  touchdown 68.8 ft past the aim point at 1.8 ft/s; logbook XSDR → XSDR, 0.2 h Hobbs, 292 s in the air, 1 landing,
+  secured. ≈ 700 s of flight in ≈ 23 s of wall time (one core).
+- m5a with no flare and idle from 30 ft: 12.4 ft/s, `hard_landing` −20; from 60 ft it is a crash (16.6 ft/s).
+- m6: the engine stops at 500.3 ft AGL in the climb; best glide judged over 1435 samples, worst 57.8 KIAS (a brief
+  stretch under the band), `chk.em_fail_after_to` 4 items missed by the script; 92 points, A.
+- m1 with the nav lights left off, aids "all": one coach line (`item_waiting`, target `nav_lights`, 56 s), one aid,
+  98 points, A; aids "some" / "none": no line.
+- The Node suite (`tests/sim/index.mjs`): 1444 tests, all pass (1419 before this part, + 14 mission, + 11 assist).
+
+### Not done in lane A part 2
+The page side (mission menu, briefing, checklist panel, coach line, «خذني إليه» camera move, debrief, logbook storage),
+the aid-level setting in `site/v2/flight/settings.js` (the UI lane owns that file now), the debrief tips' texts, the
+radio phrase templates and the walk-around item texts. m8 is checked from made-up snapshots, not flown end to end in Node.
+`oil_low` has no oil-quantity model: it is graded only.
