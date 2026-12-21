@@ -2424,3 +2424,126 @@ C2: the 6 ms JS budget is not met (above; asserted only under the 25 ms ceiling)
 radios at a lower rate than the flight model, fewer allocations a step (`pick` twice a step, deep copies in `writeOut`),
 the MFD map labels and terrain raster cached across paints or split over frames, chunk building in a Worker. The `?perf=1`
 HUD covers the phone's flaps chip (a debug view only).
+
+## Phase 6 / lane A: the checklist runner, the grading and their rows (M0–M2, decisions ق150–ق154)
+
+Files: `data/c172s-training-values.json` (the `acs.*`, `score.*` and `game.*` rows, one block after `limit.excursion_kt`),
+`data/checklists.json` (new top-level keys `phases` and `list_acs`), `sim/checklist.js`, `sim/score.js`. Both modules are
+pure (no three.js, no DOM, no JSON import, no clock, no randomness; the structure, the values and the controls are passed
+in) and serialize to plain data. Tests: `tests/sim/params.test.mjs` (the rows), `tests/sim/checklist.test.mjs` (10 tests),
+`tests/sim/score.test.mjs` (14 tests, two of them fly the cold-and-dark circuit of `tests/sim/lib/cold_flight.mjs`).
+
+### The rows (M0, ق150)
+- `acs.*` (43 rows): tolerances and procedural items read in FAA-S-ACS-6C (November 2023), each with the printed page and
+  the task element in `source` (for example «الصفحة 17، العنصر PA.III.B.S5») and `verified: true`. A band is relative to the
+  mission's target: `acs.takeoff_vy_kt` `[-5, 10]` = Vy −5/+10; `acs.pattern_alt_ft` `[-100, 100]`; `acs.touchdown_ft`
+  `[0, 400]` = on or past the aim point by at most 400 ft (`acs.short_touchdown_ft` `[0, 200]`). Single numbers are limits
+  (`acs.nav_route_nm` 3, `acs.stall_bank_max_deg` 20, `acs.slow_stall_min_agl_ft` 1500, `acs.power_on_stall_min_pct` 65,
+  `acs.steep_turn_bank_deg` 45). Procedural items have `value: true` (`acs.start_checklist`, `acs.taxi_brake_check`,
+  `acs.taxi_hold_line`, `acs.landing_control`, `acs.unsat_safety`, `acs.unsat_tolerance`, ...).
+- `score.*` (26 rows, game values): `score.grace_s` 3, `score.capture_s` 20, `score.approach_floor_agl_ft` 50,
+  `score.taxi_moving_kt` 1, `score.brake_check_s` 10, `score.brake_min` 0.2, `score.sink_smooth_frac` 0.35,
+  `score.chk_dwell_s` 1, `score.chk_order_dwell_s` 8, the weights `score.w_*` (points: band 10, touchdown 10, hard landing
+  20, tail strike 25, excursion 25, overspeed 20, flap overspeed 10, over-g 25, engine limit 10, stall 15, crash 100,
+  checklist item 2, item out of order 1, a list's cap 10, brake check 5, hold-short 10) and `score.grade_min`
+  `[100, 85, 70]` (S, A, B; C below).
+- `game.pattern.downwind_kias` 80 (ق154): the downwind speed the pattern mission asks for (the IM gives no pattern speeds,
+  `pattern.speeds` is null, ق19).
+- `tests/sim/params.test.mjs`: `score.` and `game.` are game prefixes (source «قيمة لعبة», no URL, not verified); every
+  `acs.*` row is verified, names FAA-S-ACS-6C, a page and a task element, and the block is contiguous.
+
+### `data/checklists.json` additions (M1)
+- `phases`: mission phase → the lists it opens: `preflight` → `preflight_cabin`, `before_start`, `start`, `after_start`,
+  `taxi`, `runup`, `takeoff`, `climb`, `cruise`, `descent` (each its own list), `downwind` / `base` / `approach` →
+  `before_landing`, `after_landing`, `securing`. Emergency lists are in no phase: they are opened by name.
+- `list_acs`: list → the `acs.*` row its grade uses (`start`, `before_start`, `after_start` → `acs.start_checklist`;
+  `runup` → `acs.before_takeoff_checklist`; `before_landing`, `after_landing` → `acs.landing_checklist`; `em_*` →
+  `acs.emergency_checklist`; ...). `runnerIssues(structure, P)` checks both (every normal list in a phase, every list with
+  a row of the values file).
+
+### `sim/checklist.js` (M1, ق151, ق152)
+```js
+import { createChecklist, runnerIssues } from "../sim/checklist.js";
+const ck = createChecklist({ structure /* data/checklists.json */, P, controls /* data/cockpit-controls.json */, variant });
+ck.phase("taxi") | ck.phase(["after_start", "taxi"])   // opens the phase's lists, closes the other phase lists
+ck.open("em_low_volts"); ck.close("em_low_volts")      // by name (stays open across phases)
+ck.update({ sw: sys.sw, out: sys.out }, dt)            // the runner's clock moves by dt; returns events
+ck.tick(itemId, "hand" | "mfd"); ck.skip(itemId)
+ck.state(listId) → { id, open, done, cursor, current, items: [{ id, auto, done, by, t, ooo, skipped, now }] }
+ck.openLists(), ck.closed(), ck.lists(), ck.listOfItem(id), ck.phases(), ck.t, ck.serialize(), ck.restore(o)
+```
+- The judge is `evalExpect` of `sim/checklists.js` (imported, not copied). An item with `expect` is auto, one without is
+  manual. `cursor` = the first auto item not done; `current` = the first item not done (what the panel highlights).
+- Auto tick: the cursor's expect has held `score.chk_dwell_s`; items behind it that already hold follow in the same update.
+  A cursor seen true at an update (even for less than the dwell) ticks once the next auto item holds for the dwell (the
+  start list's mixture at cut-off while cranking: 0.33 s in the cold flight).
+- Out of order: an auto item after the cursor that was false since the list opened (or since an earlier item with the same
+  expect ticked) and then held `score.chk_order_dwell_s` ticks with `ooo: true` and an `out_of_order` event naming the item
+  the list expected. A state true since the open never counts as the player's.
+- `tick(id)`: a manual item always; an auto item unless its expect was false at the last update (`tick_refused`
+  `not_yet`); a closed list refuses (`closed`).
+- Events: `list_open`, `item_done { item, by: "auto" | "hand" | "mfd", ooo }`, `out_of_order { item, expected }`,
+  `item_skipped`, `tick_refused { item, why }`, `list_done`, `list_closed { missed, unchecked, unknown, unconfirmed,
+  skipped, out_of_order }`. At the close an auto item not done is `missed` when its expect is false then (or it was
+  skipped), `unchecked` when it is true then (the list never got there), `unknown` when it cannot be told; `unconfirmed`
+  = manual items not ticked. Each event has `list` and `t` (the runner's clock).
+- The MFD CHECKLIST page keeps the real unit's manual check (ق152). The page may pass an ENT check of a manual item as
+  `tick(id, "mfd")`; nothing the runner does changes the MFD's own list state.
+
+### `sim/score.js` (M2, ق150, ق153, ق154)
+```js
+import { createScorer, sampleOf, gradeOf, scoreIssues, CRITERIA } from "../sim/score.js";
+const sc = createScorer({ P, criteria: ["takeoff_vy", "pattern_alt", ..., "chk.*"], ctx: { tpa_ft, aim_ft, ... }, listAcs: structure.list_acs });
+sc.phase("downwind") | sc.phase(["taxi"])             // which criteria are judged
+sc.sample(sampleOf(loop.env, sys, P))                 // every few steps; s.t is the flight's clock
+sc.event(e)                                           // loop.events() of the fdm (touchdown, overspeed, ...) and the runner's list_closed
+sc.measure("hold_short", past_ft)                     // the mission's own measures (hold_short, steep_rollout, nav_route, nav_eta)
+sc.target("hdg_deg", 270)                             // a ctx target from here on
+sc.live() → [{ id, out_s, dev, value, limit, failed, grace_s }]   // stretches outside now: the coach warns before a deduction
+sc.result({ aids }) → { points, grade, aids, criteria: [{ id, acs_id, measured, limit, pass, deducted, rule_id, verified, coach, out_s, n, items? }] }
+sc.criteria(), sc.t, sc.serialize(), sc.restore(o)
+```
+- `sampleOf(env, sys, P)` → `{ t, kias (env.ias_kt, else P.kiasFromKcas), msl_ft, agl_ft, alt_ft, vs_fpm, gs_kt, hdg, trk,
+  roll, pitch, onGround, x, z, flaps, rpm, cht, oilT, oilP, running, power_pct, brake (the larger toe brake), park }`.
+- Criteria (`CRITERIA`, phases by default; a mission may pass `{ id, phases }` to change them):
+  band `takeoff_vy` (climb), `short_climb_vx` (climb_vx), `goaround_vy` (go_around), `pattern_alt` and `pattern_spd`
+  (downwind: level, until abeam), `approach_spd` (final, above `score.approach_floor_agl_ft`), `short_approach_spd`
+  (final_short), `best_glide` (glide), `nav_alt`, `nav_hdg` (cruise), `steep_alt`, `steep_spd`, `steep_bank`
+  (steep_turn), `slow_alt`, `slow_hdg`, `slow_spd`, `slow_bank` (slow_flight), `stall_hdg`, `stall_bank` (stall_entry);
+  max/min `stall_bank_max`, `slow_stall_agl`, `power_on_stall`, `eng_rpm`, `eng_cht`, `eng_oil_t`, `eng_oil_p_hi`,
+  `eng_oil_p_lo` (after `engine.oil_press_rise_s[1]` of running); events `overspeed`, `flap_overspeed`, `over_g`,
+  `stall`, `crash`, `tail_strike` (every phase), `excursion` (takeoff, final, landing), `taxi_excursion` (taxi, taxi_in);
+  `touchdown_sink`, `touchdown_zone`, `short_touchdown_zone`; `brake_check` (taxi); measures `hold_short`,
+  `steep_rollout`, `nav_route`, `nav_eta`; `chk.<list>` or `chk.*`.
+- Targets: Vy and Vx by altitude between the sea-level and 10,000 ft rows; the approach band between
+  `spd.approach_flaps_up` and `spd.approach_flaps_full` by the flaps' angle; `ctx.tpa_ft`, `ctx.aim_ft`,
+  `ctx.pattern_kias` (else `game.pattern.downwind_kias`), `ctx.cruise_ft`, `ctx.hdg_deg`, `ctx.entry_ft`,
+  `ctx.entry_kias`, `ctx.entry_hdg`, `ctx.slow_kias`, `ctx.bank_deg`. A criterion without its target is `not_judged`.
+- Judging: from the phase's start once captured (first sample inside, or `score.capture_s` later); air criteria skip the
+  ground. A stretch outside longer than `score.grace_s` fails the criterion (its weight once); a shorter one is
+  `brief_out` (a coach note). `measured` = the worst value (of the failing stretches when it failed), `limit` = the band
+  then. Rule ids: `ok`, `not_judged`, `out_of_band`, `brief_out`, `over_limit`, `limit_event`, `crash`, `hard_landing`,
+  `firm_landing`, `td_short`, `td_long`, `td_off_runway`, `brake_late`, `past_hold_line`, `chk_missed`, `chk_order`,
+  `chk_unconfirmed`.
+- Only a verified `acs.*` row deducts. With an unverified row the criterion still fails (`pass: false`) but `deducted: 0`,
+  `coach: true`, `verified: false`.
+- Checklists: `chk.<list>` deducts `missed × score.w_chk_item + out_of_order × score.w_chk_order`, at most
+  `score.w_chk_cap`; unchecked and manual items only coach.
+- Grade: `points = max(0, 100 − Σ deducted)`; `gradeOf(points, aids, P)`: S = `score.grade_min[0]` (100) and no aid, A ≥
+  `[1]`, B ≥ `[2]`, C below. `result()` does not change the state.
+
+### Measured (Node, `tests/sim/score.test.mjs`, the scripted cold-and-dark circuit, seed 1)
+- Clean: 100 points, grade S. `takeoff_vy` worst 76.4 KIAS (band 68.9–83.9), `pattern_alt` worst 1500.1 ft (the capture,
+  band 1500–1700), `pattern_spd` 73.1 KIAS (70–90), `approach_spd` 68.4 (55.8–80.8), touchdown 68.8 ft past the aim point
+  (1020 ft, `markings.aiming_start_ft`), sink 1.8 ft/s, brake check 2.4 s after first moving; every list closed with no
+  auto item missed (the test turns the landing light and the strobes off after landing; the script leaves them on).
+- The world copy with the pattern altitude 200 ft higher (the mission still asks for 1600 ft): `pattern_alt` fails at
+  1800.9 ft (band 1500–1700, 35 s outside), −10 → 90 points, grade A; the same recorded stream with
+  `acs.pattern_alt_ft` unverified: `deducted: 0`, `coach: true`, 100 points.
+- The two flights take ≈ 40 s of the test's wall time (the file runs in its own process under `tests/sim/index.mjs`).
+
+### Not done in lane A part 1
+The missions themselves, the HTML checklist panel and the MFD's ENT forwarding (part 2 and the page). The gust factor
+PA.IV.B.S7 adds to the approach speed is not added to the target. The centreline alignment at touchdown and the
+ground-reference maneuver bands (600–1000 ft AGL, PA.V.B) have no criterion yet. The hold-short, roll-out heading and
+checkpoint measures need the mission to measure them.
