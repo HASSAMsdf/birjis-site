@@ -32,7 +32,9 @@
 //   The sheet closes on Escape, its close button or a tap outside it, and gives the focus back (Escape and the close button) to
 //   handlers.returnFocus or to what had it before.
 // toast(text | parts, ms?): a short message at the foot of the screen. parts = an array of Arabic strings and { ltr } objects; each
-//   { ltr } (a Latin name such as an annunciation) goes into its own <bdi dir="ltr">. Everything is set as text, never as HTML.
+//   { ltr } (a Latin name such as an annunciation) goes into its own <bdi dir="ltr">; { ltr: [names] } is a Latin list: one
+//   <bdi dir="ltr"> that reads left to right, «A, B», each name in its own unbreakable <bdi> (an Arabic comma between two Latin
+//   names sat against the second one: «LOW VOLTS ،OIL PRESSURE»). Everything is set as text, never as HTML.
 // feedback(): a short generated click (Web Audio; the AudioContext is made on the first user gesture, no audio file) and
 //   navigator.vibrate?.(10).
 // The pure helpers (esc, factTxt, sheetKind, stateOf, stateHTML, stateText, cardHTML, softkeyLabel, ...) need no DOM, so
@@ -1038,8 +1040,14 @@ export function createUI(opts = {}) {
   function toast(text, ms = 2600) {
     if (dead) return;
     placeToast();
+    const ltr = (t) => { const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = String(t ?? ""); return b; };
     toastEl.replaceChildren(...(Array.isArray(text) ? text : [text]).flatMap((p) => {
-      if (p && typeof p === "object") { const b = document.createElement("bdi"); b.dir = "ltr"; b.textContent = String(p.ltr ?? ""); return [b]; }
+      if (p && typeof p === "object" && Array.isArray(p.ltr)) {
+        const list = document.createElement("bdi"); list.dir = "ltr"; list.className = "fl-list";
+        p.ltr.forEach((n, i) => { if (i) list.append(", "); list.append(ltr(n)); });
+        return [list];
+      }
+      if (p && typeof p === "object") return [ltr(p.ltr)];
       return p == null || p === "" ? [] : [document.createTextNode(String(p))];
     }));
     toastEl.dataset.on = "";

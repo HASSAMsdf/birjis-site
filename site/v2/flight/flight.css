@@ -44,6 +44,7 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-modebox .fl-flush{margin-block-start:0}
 .fl-modebox .fl-qz-en{text-align:end}
 .fl-toast bdi{white-space:nowrap}   /* a Latin name (an annunciation) is never split across two lines */
+.fl-toast bdi.fl-list{white-space:normal}   /* a list of them may wrap between two names */
 @media (orientation:landscape){
   .fl-app{grid-template-columns:minmax(240px,min(34vw,340px)) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"bar stage" "pre stage" "panel stage"}
   /* the view buttons wrap in the side column; when they do not fit (a phone on its side, a preset split in parts) they scroll */

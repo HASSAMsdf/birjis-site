@@ -534,7 +534,7 @@ function openCockpit({ push = true } = {}) {
       const t = toastOf(ev);
       if (t) msgs.push(t);
     }
-    if (names.length) msgs.push(["تنبيه: ", ...names.flatMap((n, i) => (i ? ["، ", { ltr: n }] : [{ ltr: n }]))]);   // the annunciations' own (Latin) names
+    if (names.length) msgs.push(["تنبيه: ", { ltr: names }]);   // the annunciations' own (Latin) names, one Latin list «A, B»
     if (msgs.length) S.ui.toast(msgs.flatMap((m, i) => (i ? [" · ", ...m] : m)));   // all of this frame's news in one toast
   }
   function view() {

@@ -1586,6 +1586,25 @@ async function mfdChk(pg) {
       ok(!mixed.length, `${tag}: no card or sheet text mixes Arabic and Latin outside <bdi>, no <bdi> beside loose text in a flex box (${mixed.length}) ${JSON.stringify(mixed.slice(0, 4))}`);
       await closeAll(pu);
     }
+    {   // two annunciations in one toast: the comma follows the Latin name on its left and a space parts it from the next one
+      // («LOW VOLTS, STBY BAT»), not an Arabic comma against the second name («STBY BAT ،LOW VOLTS»)
+      const snap = await pu.evaluate(() => window.__flight.sys.serialize());
+      for (const [id, v] of [['master_bat', 'ON'], ['stby_batt', 'ARM'], ['master_bat', 'OFF']]) { await pu.evaluate(([id, v]) => window.__flight.set(id, v), [id, v]); await pu.waitForTimeout(300); }
+      await pu.waitForTimeout(100);
+      const c = await pu.evaluate(() => {
+        const t = document.querySelector('.fl-toast'), names = [...t.querySelectorAll('bdi')].filter((b) => !b.querySelector('bdi')).map((b) => { const x = b.getBoundingClientRect(); return { t: b.textContent, l: x.left, r: x.right, top: x.top }; });
+        const out = [], w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+        for (let n; (n = w.nextNode());) for (let i = 0; i < n.data.length; i++) if (/[,،]/.test(n.data[i])) {
+          const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const x = g.getBoundingClientRect(), row = names.filter((m) => Math.abs(m.top - x.top) < 6);
+          const L = row.filter((m) => m.r <= x.left + 1).sort((a, b) => b.r - a.r)[0], R = row.filter((m) => m.l >= x.right - 1).sort((a, b) => a.l - b.l)[0];
+          out.push({ c: n.data[i], L: L && L.t, gapL: L ? Math.round((x.left - L.r) * 10) / 10 : null, R: R && R.t, gapR: R ? Math.round((R.l - x.right) * 10) / 10 : null });
+        }
+        return { text: t.textContent, names: names.map((m) => m.t), commas: out };
+      });
+      ok(c.names.includes('LOW VOLTS') && c.names.includes('STBY BAT') && c.commas.length === c.names.length - 1 && c.commas.every((x) => x.L && x.R && x.gapL < 1.5 && x.gapR >= 3),
+        `${tag}: a toast's Latin names read «A, B»: each comma against the name on its left, a space before the next («${c.text}» ${JSON.stringify(c.commas)})`);
+      await pu.evaluate((s) => window.__flight.sys.restore(s), snap); await pu.waitForTimeout(100);
+    }
     ok(!pu._errs.length, `${tag}: no console or page error ${pu._errs.slice(0, 3).join(' | ')}`);
     await pu.context().close();
   }
