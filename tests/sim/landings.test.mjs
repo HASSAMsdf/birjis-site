@@ -69,19 +69,32 @@ test("MISS (ق124): a 15-ft round-out at the aft CG then the short-field roll's 
   }
 });
 
-// a late round-out from 10 ft lands firmly, near 6 ft/s; the nose lowered after it (the IM's normal landing: lower the
-// nose wheel gently, the minimum braking): no crash, no tail strike. (With the short-field technique's full-back wheel
-// and heavy braking after such a fast touchdown, about 54 KIAS, the tail touches: see notes in ق124.)
-test("a firm touchdown near 6 ft/s (the round-out late, from 10 ft): no crash, no tail strike, on the mains", (t) => {
-  for (const [n, tc] of [["FWD", 0], ["MID", 20], ["AFT", 40]]) {
-    const r = landing(L, tc, { load: LOADS[n], flare_ft: 10, tau_s: 2, brake: 0.3, post: (c) => { c.elevator = 0; c.flaps_deg = 30; } });
-    t.diagnostic(`firm ${n} ${tc} °C: ${fmt(r)}`);
-    assert.ok(r.ok && !r.crashed, `${n}: no crash`);
-    assert.match(r.wheel, /^main_/);
-    assert.ok(r.td_sink_fps > 5 && r.td_sink_fps < 7.5, `${n}: firm, ${r.td_sink_fps.toFixed(2)} ft/s`);
-    assert.ok(!r.tail_touched, `${n}: no tail strike`);
-    assert.deepEqual(others(r), [], `${n}: no other event`);
+// A late round-out from 10 ft (τ 2 s), the nose lowered after it (the IM's normal landing: lower the nose wheel gently,
+// the minimum braking), over the whole grid of CG and temperature (review F1: three hand-picked cells, asserted «near
+// 6 ft/s», hid a nose-first touchdown and a hard landing). Never a crash or a tail strike, never anything but the touchdown,
+// the horn and a hard landing; the touchdowns' sink, and which cells touch nose first or hard, are the recorded envelope
+// (MISS, ق124), asserted at today's values so a change shows. (With the short-field technique's full-back wheel and heavy
+// braking after such a fast touchdown, about 54 KIAS, the tail touches: see notes in ق124.)
+const LATE = { sink_fps: [2.7, 9.2], nose: ["AFT 0"], hard: ["FWD 40"] };
+test("a late round-out from 10 ft at every CG and temperature: no crash, no tail strike; the recorded envelope of firm, hard and nose-first touchdowns (MISS, ق124)", (t) => {
+  const nose = [], hard = [], sinks = [];
+  for (const [n, load] of Object.entries(LOADS)) for (const tc of TEMPS) {
+    const r = landing(L, tc, { load, flare_ft: 10, tau_s: 2, brake: 0.3, post: normalRoll });
+    const tag = `${n} ${tc}`;
+    t.diagnostic(`late ${tag} °C: ${fmt(r)}${r.events.includes("hard_landing") ? ", hard landing" : ""}`);
+    assert.ok(r.ok && !r.crashed, `${tag}: no crash (${r.crashed && r.crashed.cause})`);
+    assert.ok(!r.tail_touched, `${tag}: no tail strike`);
+    assert.ok(r.td_sink_fps < CRASH_SINK, `${tag}: ${r.td_sink_fps.toFixed(2)} ft/s under limit.sink_crash_fps`);
+    assert.deepEqual(others(r).filter((k) => k !== "hard_landing"), [], `${tag}: no other event`);
+    if (!/^main_/.test(r.wheel)) nose.push(tag);
+    if (r.events.includes("hard_landing")) hard.push(tag);
+    sinks.push(r.td_sink_fps);
   }
+  const lo = Math.min(...sinks), hi = Math.max(...sinks);
+  t.diagnostic(`late round-out: ${lo.toFixed(2)}–${hi.toFixed(2)} ft/s; nose first ${nose.join(", ") || "none"}; hard ${hard.join(", ") || "none"}`);
+  assert.ok(lo >= LATE.sink_fps[0] && hi <= LATE.sink_fps[1], `the sink ${lo.toFixed(2)}–${hi.toFixed(2)} ft/s (recorded ${LATE.sink_fps.join("–")})`);
+  assert.deepEqual(nose, LATE.nose, "the nose-first cells (recorded)");
+  assert.deepEqual(hard, LATE.hard, "the hard-landing cells (recorded)");
 });
 
 // ---------------------------------------------------------------- the abrupt pull (a recorded miss, ق124)

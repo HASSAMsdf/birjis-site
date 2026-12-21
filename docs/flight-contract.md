@@ -1924,7 +1924,9 @@ Where this differs from the F10 and test-pilot sections above, this wins.
 - `tests/sim/landings.test.mjs` (about 9 s): clean = stopped, mains first, sink < `limit.sink_fps`, no tail strike, no
   event but `touchdown` and `stall_horn`. Clean: 50 and 300 ft × FWD/MID/AFT × 0/20/40 °C (touchdown 41–48 KIAS,
   2–7° pitch); the flare over τ 2/3/4 s from 20 ft (short-field roll) and 15 ft (normal roll: elevator 0, flaps 30,
-  brake 0.3); a late flare from 10 ft at 5–7.5 ft/s (normal roll). Crash: a stall 10 and 15 ft up (8°, 35 kt), a
+  brake 0.3). A late flare from 10 ft (normal roll) over the whole grid: no crash, no tail strike, no event but the
+  touchdown, the horn and `hard_landing`; its envelope recorded (review F1: 2.8–9.1 ft/s, nose first at AFT 0 °C, hard at
+  FWD 40 °C). Crash: a stall 10 and 15 ft up (8°, 35 kt), a
   −6°/70 kt/17 ft/s nose-first drop. Recorded misses, asserted at today's values: full back at the touchdown (tail
   strike 8.5–10°, under `limit.sink_fps`, no crash; held with flaps 30 and no brakes: wingtip crashes at AFT 20 and
   AFT 40 °C exactly), the 15-ft flare at AFT 20 °C with the short-field roll (a scrape > 1.5 s after the touchdown,
