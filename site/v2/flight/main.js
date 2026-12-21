@@ -497,6 +497,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
 
   // ---- head look: a drag on empty space (or one that leaves a hit button)
   const on = (el, type, fn, o) => { el.addEventListener(type, fn, o); S.off.push(() => el.removeEventListener(type, fn, o)); };
+  let told = null;   // the system toast on show, { msgs, names, until } (toasts() below); declared here: the flight's rotate message hushes it at once
   on(stage, "pointerdown", (e) => {
     if ((e.pointerType === "mouse" && e.button > 0) || e.target.closest(".fl-ui")) return;
     S.drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, on: false };
@@ -590,7 +591,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     loop.pause();
     endHold();
     S.ctl.enable(false);
-    S.ui.closeSheet(); closeSettings();
+    S.ui.closeSheet(); closeSettings(); hushToasts();
     crashEl.querySelector("[data-cause]").textContent = info.cause;
     const d = crashEl.querySelector("[data-detail]");
     d.innerHTML = info.detail ? partsHTML(info.detail, esc) : ""; d.hidden = !info.detail;
@@ -737,11 +738,14 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     // a start (and «أعد»): fresh systems of that start, the hook's teleport, the chocks out, the parking brake (freeflight.js)
     S.start = () => {
       applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, FLY);
+      S.quiet = true;   // ق162: no annunciation toast until the player acts (a tap, a click or a key on the page)
       S.fdmBuf.length = 0;
       if (S.slow) S.slow.reset();
       S.relayout = true; S.dirty = true;
     };
     S.start();
+    const acted = () => { S.quiet = false; };
+    on(document, "pointerdown", acted, true); on(document, "keydown", acted, true);
     rig.look(0, (FLY_HEAD_UP_DEG * h) / camera.fov);   // px of the stage's height per degree of the camera's field of view
     // a phone held upright (ق149): the rotate message over everything, the screen behind out of reach, the flight and the sounds
     // stopped; turned back, the flight goes on only if this message stopped it (a pause the player chose stays)
@@ -750,7 +754,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
       const r = !!(ROT && ROT.matches);
       if (r === !!S.rotate || C !== S) return;
       S.rotate = r;
-      if (r) { endHold(); S.ui.closeSheet(); closeSettings(); if (!loop.paused) { loop.pause(); S.rotPaused = true; } }
+      if (r) { endHold(); S.ui.closeSheet(); closeSettings(); hushToasts(); if (!loop.paused) { loop.pause(); S.rotPaused = true; } }
       syncInert();
       rotEl.hidden = !r;
       S.ctl.enable(!r && !S.crash);
@@ -822,6 +826,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // LOW VACUUM is not told while the engine is stopped on the ground (no engine, no vacuum: on the ramp it is expected, not news).
   // The PFD annunciation itself stays; in the air LOW VACUUM is always told.
   const annunToast = (name) => {
+    if (S.fly && S.quiet) return false;   // ق162: a flight start's own annunciations (LOW VOLTS at idle) are not news: the PFD shows them
     const o = sys.out, pw = o.pwr || {};
     if (!pw.pfd && !pw.mfd) return false;
     if (name === "LOW VACUUM" && fdm.env().onGround && !(o.eng && o.eng.running)) return false;
@@ -829,14 +834,17 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   };
   // The toast on show keeps its parts: an annunciation that goes off while it shows leaves it (the engine started: OIL PRESSURE
   // and LOW VOLTS go off, the toast told at master ON no longer lists them), and a toast left with nothing goes.
+  // Over the crash screen and the rotate message no system toast shows (ق162): the one on show goes when they open, and the
+  // news that come while they show are not told.
   const TOAST_MS = 2600;
-  let told = null;   // { msgs, names, until }
+  function hushToasts() { told = null; S.ui.toast([]); }
   const showTold = () => {
     const parts = told.names.length ? [...told.msgs, ["تنبيه: ", { ltr: told.names }]] : told.msgs;   // the annunciations' own (Latin) names, one Latin list «A, B»
     if (!parts.length) { told = null; S.ui.toast([]); return; }
     S.ui.toast(parts.flatMap((m, i) => (i ? [" · ", ...m] : m)), Math.max(0, Math.round(told.until - performance.now())));   // all the news in one toast
   };
   function toasts(events, extra = []) {   // extra: the flight model's toasts in flight (flyNews), already parts
+    if (S.fly && (S.crash || S.rotate)) { if (told) hushToasts(); return; }
     const msgs = [...extra], names = [], off = [];
     for (const ev of events) {
       if (ev.kind === "annun") {
@@ -1174,7 +1182,7 @@ window.__flight = {
   state() {
     const S = C;
     if (!S) return { screen: "start", variant, paid: PAID, lastLeave };
-    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, audio: S.audio.state(), settingsOpen: !!S.setForm, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, chip: S.chip.split("|")[0], slow: !!S.slowShown,
+    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, audio: S.audio.state(), settingsOpen: !!S.setForm, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, chip: S.chip.split("|")[0], slow: !!S.slowShown, quiet: !!S.quiet,
       world: (({ drawn, meshes, pending, triangles, rebases, origin }) => ({ drawn, meshes, pending, triangles, rebases, origin }))(S.world.stats()), draw: S.draw } : null;
     return { screen: S.fly ? "flight" : "cockpit", fly: fl, variant, paid: PAID, preset: S.rig.preset, part: S.rig.part, mode: S.modes.state(), memory: S.mem(), memStart: S.memStart,
       calls: S.renderer.info.render.calls, frames: S.frames, card: S.ui.cardId, sheet: S.ui.sheetIds, highlights: S.cockpit.highlights() };

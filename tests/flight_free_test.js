@@ -110,6 +110,13 @@ let LAST_ERRS = [];
       `${tag} lineup: on the ground, chocks out, hash ${hash0}, camera ${f0.cam}, sound unlocked ${f0.audio.unlocked}, quality ${f0.quality}`);
     const settled = await settle(pg, 90000);
     const fx = await fly(pg);
+    // ---- the start's own annunciations are not toasted (ق162): lined up at idle, LOW VOLTS lights on the PFD (the alternator gives
+    // less than the loads at idle, IM), but no toast greets the player before a tap or a key
+    await pg.waitForFunction('window.__sim.state().t > 5', null, { timeout: 60000 }).catch(() => {});
+    const toastNow = () => ev(pg, () => { const t = document.querySelector('.fl-toast'); return { on: !!t && 'on' in t.dataset, text: t ? t.textContent : '' }; });
+    const q0 = await ev(pg, () => ({ annun: window.__flight.sys.out.annun.slice(), rpm: window.__flight.sys.out.eng.rpm, quiet: window.__flight.state().fly.quiet, t: window.__sim.state().t })), qt0 = await toastNow();
+    ok(q0.annun.includes('LOW VOLTS') && q0.quiet && !qt0.on,
+      `${tag} the start's own news: at ${r1(q0.rpm, 1)} RPM LOW VOLTS is on (${q0.annun.join(', ')}) at t ${r1(q0.t, 10)} s, and no toast before the player acts (toast ${qt0.on ? '«' + qt0.text + '»' : 'none'})`);
     ok(settled && fx.world.drawn > 0 && fx.draw && fx.draw.world.calls > 0 && fx.draw.world.triangles > 0,
       `${tag} the world drawn under the cockpit: ${fx.world.drawn} pieces, ${fx.draw && fx.draw.world.calls} of ${fx.draw && fx.draw.calls} draw calls, ${fx.draw && fx.draw.world.triangles} triangles (settled ${settled})`);
     // the world's pixels in the windshield: the same frame with and without the world's scene (copied in the render's own task)
@@ -169,6 +176,10 @@ let LAST_ERRS = [];
     await pg.keyboard.down('F2'); await pg.waitForTimeout(1200); await pg.keyboard.up('F2'); await pg.waitForTimeout(200);
     const th2 = await ev(pg, () => window.__flight.sys.sw['eng.throttle']);
     ok(th2 < th1 - 0.1, `${tag} F2 held: throttle back to ${r1(th2, 100)}`);
+    // the player acted: back at idle, LOW VOLTS comes on again and is told
+    const told = await pg.waitForFunction(() => { const t = document.querySelector('.fl-toast'); return t && 'on' in t.dataset && /LOW VOLTS/.test(t.textContent); }, null, { timeout: 12000 }).then(() => true, () => false);
+    const q1 = await ev(pg, () => ({ quiet: window.__flight.state().fly.quiet, rpm: window.__flight.sys.out.eng.rpm })), qt1 = await toastNow();
+    ok(told && !q1.quiet, `${tag} after the player's keys, back at idle (${r1(q1.rpm, 1)} RPM): the toast «${qt1.text}»`);
 
     // ---- pause: the button and P
     await pg.click('[data-pause]'); await pg.waitForTimeout(150);
@@ -218,6 +229,8 @@ let LAST_ERRS = [];
     const crT = await ev(pg, () => window.__sim.state().t);
     ok(crashed && cr.shown && /[\u0600-\u06FF]/.test(cr.cause) && cr.fly.paused && crT === cr.t && cr.focus === 'أعد' && cr.fly.audio.paused && /تحطّم/.test(cr.fly.chip),
       `${tag} the crash (${cr.fly.crash && cr.fly.crash.cause}): «${cr.cause}», the loop stopped, the focus on «${cr.focus}»`);
+    const ct0 = await toastNow(); await pg.waitForTimeout(700); const ct1 = await toastNow();
+    ok(!ct0.on && !ct1.on, `${tag} no toast over the crash screen (ق162): ${ct0.on || ct1.on ? '«' + (ct0.text || ct1.text) + '»' : 'none'}, 0.7 s later ${ct1.on ? 'shown' : 'none'}`);
     await pg.screenshot({ path: path.join(SHOTS, `free-crash-${tag}.png`) });
     // the crash dialog is modal (review F3): the screen behind is inert, so Tab stays in the dialog (or leaves the page for the
     // browser's own controls), as on the rotate message
@@ -342,9 +355,12 @@ let LAST_ERRS = [];
     ok(sw2.shown && sw2.slow && /أبطأ من الحقيقي/.test(sw2.text) && /slower than real time/i.test(sw2.en) && sw2.role === 'status' && sw2.inBar,
       `844x390 after 3.5 s of 120 ms frames the badge «${sw2.text}» (${sw2.en}) shows in the flight bar (role ${sw2.role}, inside the bar ${sw2.inBar}); flight time ${r1(sw2.t - sw1.t, 100)} s in 2.5 s`);
     ok(sw3.hidden && !sw3.slow, `844x390 the frames fast again: the badge gone after 1.5 s`);
+    // a toast on show (the camera's, 1.5 s) when the phone is turned upright: it goes with the rotate message (ق162)
+    await pg.keyboard.press('KeyC'); await pg.waitForTimeout(150);
+    const rt0 = await ev(pg, () => { const t = document.querySelector('.fl-toast'); return { on: !!t && 'on' in t.dataset, text: t ? t.textContent : '' }; });
     await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(500);
-    const b2 = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, paused: window.__sim.paused }));
-    ok(b2.shown && b2.paused, `${tag} upright again: the message back, the flight stopped`);
+    const b2 = await ev(pg, () => { const t = document.querySelector('.fl-toast'); return { shown: !document.querySelector('.fl-rotate').hidden, paused: window.__sim.paused, toast: !!t && 'on' in t.dataset, text: t ? t.textContent : '' }; });
+    ok(b2.shown && b2.paused && rt0.on && !b2.toast, `${tag} upright again: the message back, the flight stopped, the toast «${rt0.text}» shown before it gone (${b2.toast ? '«' + b2.text + '» still shown' : 'none'})`);
     await pg.tap('[data-rot-leave]');
     await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 15000 }).catch(() => {});
     ok((await ev(pg, () => window.__flight.screen)) === 'start', `${tag} «خروج» on the rotate message: the start screen`);

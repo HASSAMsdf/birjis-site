@@ -3,12 +3,15 @@
 // crash screen's cause) and the render blend of the two last states. No DOM, no three.js, no JSON import, no clock, no
 // randomness: tests/sim/freeflight.test.mjs runs it in Node, and site/v2/flight/main.js draws what it returns.
 //
-//   freeStarts(world, P) → [{ id, teleport, sys, park, air, title, note }]   the seven starts of the home airport (its
+//   freeStarts(world, P) → [{ id, teleport, sys, park, thr, air, title, note }]   the seven starts of the home airport (its
 //        runway end with an ILS, else its first end): ramp cold and dark, ramp with the engine running, the hold-short
 //        line, lined up, 3 NM final, downwind, cruise at sys.air_start's altitude. teleport = a sim/hook.js teleport name;
 //        sys = the systems' start for a fresh systems object ("cold" | "running"; the hook's trim makes the "air" start of
 //        an air teleport itself); park = the parking brake after the teleport (null: as the teleport leaves it, SET on the
-//        ground); title / note = text parts (below)
+//        ground); thr = the throttle of a running start on the ground (ق162): "ground" = the systems' running start's own
+//        (the middle of engine.ground_rpm, the IM's 800–1000 RPM for ground operations), the parking brake holding it;
+//        "idle" = closed, as the teleport leaves it (lined up with the brakes released: it stands still at the threshold);
+//        null in the air and on a cold start; title / note = text parts (below)
 //   startById(starts, id), hashOf(id) → "#fly-<id>", idOfHash(hash) → id | null
 //   applyStart({ hook, loop, makeSys, onSys }, start) → hook.state()   a start (and «أعد»): below
 //   parts: an array of Arabic strings and { ltr: text } (a Latin run, a number: one <bdi dir="ltr">); partsHTML(parts, esc)
@@ -43,12 +46,12 @@ export function homeEnd(world) {
 export function freeStarts(world, P) {
   const { rwy } = homeEnd(world);
   const cruiseFt = P && typeof P.v === "function" ? P.v("sys.air_start")[0] : null;
-  const s = (id, teleport, sys, title, note, o = {}) => ({ id, teleport, sys, park: o.park || null, air: !!o.air, title, note });
+  const s = (id, teleport, sys, title, note, o = {}) => ({ id, teleport, sys, park: o.park || null, thr: o.thr || null, air: !!o.air, title, note });
   return [
     s("ramp_cold", "ramp", "cold", ["الساحة، والطائرة باردة ومطفأة"], ["شغّلها بنفسك من القمرة مفتاحاً مفتاحاً، ثم تاكسي إلى المدرج."]),
-    s("ramp_run", "ramp", "running", ["الساحة، والمحرك يعمل"], ["فرامل الوقوف مشدودة: أطلقها من «الخليط» أو بـ", L("Shift+B"), " ثم تاكسي."]),
-    s("hold", `hold_${rwy}`, "running", ["خط الانتظار قبل المدرج ", L(rwy)], ["المحرك يعمل وفرامل الوقوف مشدودة، والطائرة خلف الخط."]),
-    s("lineup", `rwy_${rwy}`, "running", ["على المدرج ", L(rwy), "، جاهزة للإقلاع"], ["على المحور عند العتبة، والفرامل محرّرة: زد الخانق وانطلق."], { park: "OFF" }),
+    s("ramp_run", "ramp", "running", ["الساحة، والمحرك يعمل"], ["فرامل الوقوف مشدودة: أطلقها من «الخليط» أو بـ", L("Shift+B"), " ثم تاكسي."], { thr: "ground" }),
+    s("hold", `hold_${rwy}`, "running", ["خط الانتظار قبل المدرج ", L(rwy)], ["المحرك يعمل وفرامل الوقوف مشدودة، والطائرة خلف الخط."], { thr: "ground" }),
+    s("lineup", `rwy_${rwy}`, "running", ["على المدرج ", L(rwy), "، جاهزة للإقلاع"], ["على المحور عند العتبة، والفرامل محرّرة: زد الخانق وانطلق."], { park: "OFF", thr: "idle" }),
     s("final", `final_${FINAL_NM}nm_${rwy}`, "cold", ["اقتراب نهائي على بعد ", L(FINAL_NM), " أميال بحرية من المدرج ", L(rwy)], ["على مسار الانزلاق، والقلابات منزلة كاملة."], { air: true }),
     s("downwind", `downwind_${rwy}`, "cold", ["ضلع الريح الخلفية للمدرج ", L(rwy)], ["على ارتفاع الدورة بمحاذاة العتبة، بلا قلابات."], { air: true }),
     s("cruise", "cruise_3000", "cold", ["طيران مستوٍ على ارتفاع ", L(cruiseFt), " قدم"], ["فوق المطار متجهاً مع المدرج، والطائرة متوازنة."], { air: true }),
@@ -67,11 +70,15 @@ export function applyStart(ctx, st) {
   if (!hook || !loop || typeof makeSys !== "function") throw new Error("freeflight: applyStart({ hook, loop, makeSys }, start)");
   if (!st || !st.teleport) throw new Error("freeflight: applyStart needs a start of freeStarts()");
   const sys = makeSys(st.sys, st.sys === "running" ? { ...GROUND_ENV } : undefined);
+  const thrRun = sys.sw["eng.throttle"];   // a running start's throttle: the middle of engine.ground_rpm (sim/systems.js)
   loop.setSys(sys);
   if (onSys) onSys(sys);
   hook.teleport(st.teleport);
   loop.setChocks(false);
   if (st.park) loop.sys.set("ctl.park", st.park);
+  // the ground teleport closes the throttle (standing still, review F5 of Phase 4); with the parking brake holding the aircraft,
+  // a running start keeps the systems' ground RPM: at idle the alternator gives less than the loads and LOW VOLTS lights (IM)
+  if (st.thr === "ground" && st.sys === "running" && !st.air && Number.isFinite(thrRun)) loop.sys.set("eng.throttle", thrRun);
   loop.events();
   return hook.state();
 }
