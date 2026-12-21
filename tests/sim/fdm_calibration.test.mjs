@@ -287,10 +287,12 @@ test("row 15: short period, phugoid, dutch roll, roll mode and spiral (ق104)", 
 test("row 16: the neutral point ≥ 3 % MAC aft of cg.aft_in; hands-off trims from 1.2·Vs30 (forward CG) to Vne (aft CG) inside the trim travel [fitted: stage 6]", (t) => {
   // the classic flight-test way: the elevator angle to trim against CL (power off, so the slipstream does not change with
   // the speed) at two CGs; the CG where its slope would vanish. The slope is not quite linear in the CG here, so the point
-  // is approximate (59–62 in from the pairs 36/40/44 against 47.3 in): the margin asserted is far below it
+  // is approximate (about 58 in from the pair 40/47.3 in since ق121): the margin asserted is far below it
   const el = P.v("surf.elevator_deg"), deg = (e) => (e >= 0 ? e * el[0] : e * el[1]);
   const slope = (cg) => {
-    const load = L.loadingFor(2400, cg, "r", "f");
+    // (a real loading: the front and rear seats forward of 44 in, the rear seat and baggage aft of it; ق121: the old
+    // pair needed −105 lb in the front seats at 47.3 in, which the mass model clipped to 0, so it flew another CG)
+    const load = cg < 44 ? L.loadingFor(2400, cg, "f", "r") : L.loadingFor(2400, cg, "r", "b");
     const pts = [75, 95].map((kias) => { const r = trim(P, L.f, { kias, alt_ft: 3000, load, power: { throttle: 0, mixture: 1 }, free: "gamma", handsOff: false }, { engine: L.E }); assert.ok(r.ok, r.why); return [r.CL, deg(r.ctl.elevator)]; });
     return (pts[1][1] - pts[0][1]) / (pts[1][0] - pts[0][0]);
   };

@@ -80,12 +80,16 @@ export function lab(json, over = {}) {
     const [w0, m0] = mom({}), [wa, ma] = mom({ [a]: 1 }), [wb, mb] = mom({ [b]: 1 });
     const A = [[wa - w0, wb - w0], [ma - m0, mb - m0]], r = [weight_lb - w0, weight_lb * cg_in - m0];
     const det = A[0][0] * A[1][1] - A[0][1] * A[1][0];
-    return L({ [a]: (r[0] * A[1][1] - A[0][1] * r[1]) / det, [b]: (A[0][0] * r[1] - r[0] * A[1][0]) / det });
+    const k = { [a]: (r[0] * A[1][1] - A[0][1] * r[1]) / det, [b]: (A[0][0] * r[1] - r[0] * A[1][0]) / det };
+    // a station cannot hold a negative weight (massProps would clip it to 0 and give another weight and CG, ق121)
+    if (!(k[a] >= 0 && k[b] >= 0)) throw new Error(`loading ${weight_lb} lb at ${cg_in} in from ${a} and ${b}: ${JSON.stringify(k)}`);
+    return L(k);
   }
   const FWD = loadingFor(P.v("weight.max_takeoff"), P.v("cg.fwd_2550_in"), "f", "r");   // 2550 lb, forward limit
   const AFT = loadingFor(2400, P.v("cg.aft_in") - 0.3, "r", "b");                          // near the aft limit
-  // 2550 lb halfway between the forward and aft limits (stage 4's landings through the CG range, review R1)
-  const MID = loadingFor(P.v("weight.max_takeoff"), 0.5 * (P.v("cg.fwd_2550_in") + P.v("cg.aft_in")), "r", "b");
+  // 2550 lb halfway between the forward and aft limits (stage 4's landings through the CG range, review R1), from the
+  // front and rear seats (ق121: the rear seat and baggage needed −388 lb of baggage for it)
+  const MID = loadingFor(P.v("weight.max_takeoff"), 0.5 * (P.v("cg.fwd_2550_in") + P.v("cg.aft_in")), "f", "r");
   const f = createFdm(P, { af: AF, ground: DEEP });
   // the tail-strike pitch: the tail point on the ground with the main wheels' contact (static struts, level ground)
   const tail = AF.contacts.find((c) => c.id === "tail"), main = AF.contacts.find((c) => c.id === "main_l");
