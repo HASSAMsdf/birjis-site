@@ -156,3 +156,22 @@ test("the mission screens' code reads paid fields and never writes one (the leak
     assert.ok(/\.fg_brief_ar|\.chk_line_ar/.test(code) || f !== "site/v2/flight/mission_view.js", "it reads them");
   }
 });
+
+// the security test's probes of lane B's paid words (tests/security_test.mjs: every sentence of four words or more of
+// cockpit-modes.json flight_walk and flight_radio, cut at its punctuation and slots), looked for in the mission screens' code
+// before any build: a public UI phrase of ours must not say one of them (the start places «… للمدرج N» did, review of core 1)
+test("the mission screens' code says no sentence of the paid walk-around or radio words", () => {
+  const M = J("content/c172/cockpit-modes.json"), words = (x) => x.split(/\s+/).length;
+  const cut = (t, ar) => String(t).split(ar ? /[.\n؛:،]/ : /[.\n;:,]/).map((x) => x.trim()).filter((x) => x.length > (ar ? 15 : 25) && words(x) >= 4);
+  const probes = [];
+  const W = M.flight_walk || {}, R = M.flight_radio || {};
+  for (const o of [W, ...Object.values(W.points || {}), ...Object.values(W.items || {})]) for (const [k, v] of Object.entries(o)) if (/^walk_.*_(ar|en)$/.test(k) && typeof v === "string") probes.push(...cut(v, k.endsWith("_ar")));
+  for (const o of [R, ...Object.values(R.calls || {}), ...Object.values(R.replies || {})]) for (const [k, v] of Object.entries(o)) if (/^radio_.*_(ar|en)$/.test(k) && typeof v === "string") probes.push(...cut(v.replace(/\{\w+\}/g, " "), k.endsWith("_ar")));
+  assert.ok(probes.length >= 140, `${probes.length} probes`);
+  for (const f of ["site/v2/flight/mission_view.js", "site/v2/flight/main.js", "site/v2/flight/chk_panel.js"]) {
+    const code = fs.readFileSync(ROOT + f, "utf8"), hits = probes.filter((p) => code.includes(p));
+    assert.equal(hits.length, 0, `${f}: ${hits.length} paid sentence(s) of ${hits.map((h) => h.length).join(", ")} characters`);
+  }
+  // the places still read as places, with their numbers in <bdi>
+  for (const tp of ["final_2nm_27", "downwind_27"]) { const [ar, en] = placeOf(tp); assert.match(ar, /<bdi[^>]*>27<\/bdi>/); assert.match(en, /27/); }
+});

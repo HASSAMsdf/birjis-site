@@ -108,8 +108,8 @@ export function placeOf(tp) {
   if (tp === "ramp") return ["الموقف في المطار التدريبي", "The ramp of the training airport"];
   if ((m = /^rwy_(\w+)$/.exec(tp))) return [`على المدرج ${ltr(m[1])} جاهزاً للإقلاع`, `Lined up on runway ${m[1]}`];
   if ((m = /^hold_(\w+)$/.exec(tp))) return [`عند خط الانتظار قبل المدرج ${ltr(m[1])}`, `Holding short of runway ${m[1]}`];
-  if ((m = /^final_(\d+)nm_(\w+)$/.exec(tp))) return [`في الاقتراب النهائي للمدرج ${ltr(m[2])}، على بعد ${ltr(m[1] + " NM")}`, `On final for runway ${m[2]}, ${m[1]} NM out`];
-  if ((m = /^downwind_(\w+)$/.exec(tp))) return [`في ضلع الريح الخلفية للمدرج ${ltr(m[1])}`, `On the downwind leg of runway ${m[1]}`];
+  if ((m = /^final_(\d+)nm_(\w+)$/.exec(tp))) return [`على خط الاقتراب، ${ltr(m[1] + " NM")} قبل المدرج ${ltr(m[2])}`, `On final for runway ${m[2]}, ${m[1]} NM out`];
+  if ((m = /^downwind_(\w+)$/.exec(tp))) return [`على الضلع الخلفي من دورة المدرج ${ltr(m[1])}`, `On the downwind leg of runway ${m[1]}`];
   if ((m = /^cruise_(\d+)$/.exec(tp))) return [`في الجو على ${ltr(m[1] + " ft")}`, `In the air at ${m[1]} ft`];
   return [ltr(tp), tp];
 }
