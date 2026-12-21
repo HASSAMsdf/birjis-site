@@ -454,7 +454,7 @@ export function cardHTML(c, { hotspot = null, sys = null, facts = {}, values = n
   const fn = typeof c.fn_ar === "string" && c.fn_ar.trim() ? c.fn_ar : "";
   const steps = h && Array.isArray(h.checklist_steps) && h.checklist_steps.length ? `<p class="fl-muted">في قائمة الفحص: ${h.checklist_steps.map(bidi).join("، ")}</p>` : "";
   const review = h && Array.isArray(h.needs_review) && h.needs_review.length ? `<p class="chip draft"><span>قيد التحقق: ${h.needs_review.map((n) => bidi(n && n.claim_ar)).join(" · ")}</span></p>` : "";
-  const about = h ? `<details class="fl-read"${fn ? "" : " open"}><summary><span>اقرأ عنه${h.name_ar && h.name_ar !== c.name_ar ? `: ${bidi(h.name_ar)}` : ""}</span></summary><p>${factHTML(h.desc_ar, facts)}</p>${steps}${review}</details>` : "";
+  const about = h ? `<details class="fl-read"${fn ? "" : " open"}><summary><span>اقرأ عنه${h.name_ar ? `: ${bidi(h.name_ar)}` : ""}</span></summary><p>${factHTML(h.desc_ar, facts)}</p>${steps}${review}</details>` : "";
   return `<div class="fl-card-head"><h3 class="fl-card-t"${titleId ? ` id="${esc(titleId)}"` : ""}>${bidi(c.name_ar)}</h3><button type="button" class="fl-x" data-close aria-label="أغلق البطاقة">×</button></div>
 <p class="fl-en" dir="ltr" lang="en">${esc(c.name_en)}</p>
 <p class="fl-state" data-state aria-live="off">${stateHTML(stateOf(c, sys))}</p>

@@ -216,6 +216,14 @@ test("card: names (English dir=ltr), live state, fn_ar first when present, «ا�
   const evil = cardHTML({ id: "x", type: "toggle", positions: ["OFF", "ON"], state_key: "elec.bat", default: "OFF", name_ar: `<img src=x onerror=1>`, name_en: `"><script>`, note_ar: "<i>" }, { sys });
   assert.doesNotMatch(evil, /<img|<script|<i>/);
   assert.equal(cardHTML(C.pedals, { hotspot: null, sys }).includes("fl-read"), false, "no hotspot: no «اقرأ عنه»");
+  // «اقرأ عنه» always names what it opens, also when the hotspot's name is the card's own (the PTT, the fuel selector: a bare
+  // «اقرأ عنه» before step L1c)
+  for (const c of ROWS) {
+    const h = HS[c.hotspot];
+    if (!h || !h.name_ar) continue;
+    const sum = /<summary><span>(.*?)<\/span><\/summary>/.exec(cardHTML(c, { hotspot: h, sys, facts: FACTS }));
+    assert.ok(sum && sum[1].startsWith("اقرأ عنه: ") && sum[1].length > "اقرأ عنه: ".length, `${c.id}: ${sum && sum[1]}`);
+  }
 });
 
 // ---- step B1: the {{v:id}} tokens of the controls file and the rows added with it
