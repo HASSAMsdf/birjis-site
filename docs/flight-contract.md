@@ -2228,11 +2228,14 @@ voiced; the outside aircraft is hidden while a move from or to the cockpit has t
 
 ## Phase 5, core (free flight)
 
-Decisions ق138–ق149. Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flight/freeflight.js` (pure: imports only
+Decisions ق138–ق149 (C1), and the C2 additions «إضافة C2» under ق129, ق140, ق143 and ق144 (no free decision number was
+left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flight/freeflight.js` (pure: imports only
 `sim/vec.js`; no three.js, no DOM, no JSON import, no clock, no randomness; `tests/sim/freeflight.test.mjs`, 6 tests),
-`site/v2/flight/ui.js` (`sheetRoot`), `site/v2/flight/flight.css`, `sim/loop.js` (`alpha`, `prevKin`),
-`tools/pages/build.mjs` (the page's description). Browser test: `tests/flight_free_test.js` (in `check.sh` after
-`tests/flight_sim_hook_test.js`).
+`site/v2/flight/perf.js` (C2, pure: the frame budget; `tests/sim/perf.test.mjs`, 7 tests), `site/v2/flight/world.js`
+(C2: `BUILDS_PER_UPDATE`), `site/v2/flight/ui.js` (`sheetRoot`), `site/v2/flight/flight.css`, `sim/loop.js` (`alpha`,
+`prevKin`), `tools/pages/build.mjs` (the page's description). Browser tests, in `check.sh` in this order after
+`tests/flight_sim_hook_test.js`: `tests/flight_free_test.js`, `tests/flight_perf_test.js` (C2),
+`tests/flight_circuit_test.js` (C2).
 
 ### Who may fly
 - The start screen shows two cards: «القمرة» (free explore, unchanged) and «طيران حر». The free-flight card holds seven
@@ -2301,6 +2304,69 @@ Decisions ق138–ق149. Files: `site/v2/flight/main.js` (the flight screen), `s
   world: { drawn, meshes, pending, triangles, rebases, origin }, draw }` (null on the cockpit screen).
 - `__sim.events()` in free flight returns the flight-model events the page drained (kept up to 512) followed by any newer.
 
+### The frame budget (C2, W10; plan §4; ق129, ق143, ق144 «إضافة C2»)
+- `site/v2/flight/perf.js` (pure; the page passes the times): `STAGES` = `input, sim, news, modes, camera, displays, hits,
+  sound, render, html` (the frame order of ق144); `createStageClock(now)` → `{ start(), lap(stage) → ms, at, stages,
+  total() }`; `createFrameStats({ size = PERF_FRAMES })` → `add({ stages, steps, interval, calls, triangles, dpr, rendered })`,
+  `summary()` → `{ n, p50, p95, max (per stage and "frame" = the frame's whole JS), simDisplays (sim + displays as run),
+  sim2Displays (sim scaled to `STEPS_60` = 2 steps + displays: a 60 fps frame), calls, triangles, steps, interval, dpr }`,
+  `reset()`; `quantile(values, q)`; `hudLines(summary, extra)`; `createDprGovernor({ cap, floor, overMs, overS, upMs, upS,
+  maxUpS })` → `update(intervalMs, dtS)` → the pixel ratio, `dpr`, `state()`, `reset(cap?)`.
+- Constants: `PERF_FRAMES` 240 (method), `DPR_CAP` 1.5 and `DPR_FLOOR` 1, `DPR_OVER_MS` 22 for `DPR_OVER_S` 2 s (plan §4);
+  `DPR_UP_MS` 18 for `DPR_UP_S` 4 s, doubled after each drop that comes within `upS + overS` of a rise, up to
+  `DPR_UP_MAX_S` 64 s, the frame time being the median interval over `DPR_WIN_S` 0.5 s (method: hysteresis, and a hitch is
+  not a slow device). With cap ≤ floor (quality «low») the governor changes nothing.
+- `main.js`: every stage of `flyFrame` is lapped; the governor is fed only drawn frames that follow a drawn frame
+  (`drewLast`, reset when the page is hidden) and sets `renderer.setPixelRatio` (`setDpr`) when its answer changes.
+  `setQuality` resets it to `dprOf(q)` (low = 1, high = min(devicePixelRatio, 1.5)) and makes the new world's first update
+  at once (`flyView(0)`), outside the frame loop.
+- `?perf=1`: a HUD `.fl-perf` (`dir="ltr"`, `lang="en"`, `aria-hidden`, Latin, fixed width) over the stage, written at most
+  every `PERF_HUD_MS` 500 ms: p50/p95 ms of sim, displays, render and the frame's JS, sim + displays (as run and for two
+  steps), the frame interval and fps, steps, draw calls, triangles, the pixel ratio and its cap, the camera; each stage is
+  also a User Timing measure `fl:<stage>` (cleared with each HUD write). Without `?perf=1`: no HUD and no measures (the
+  stage clock still runs, a few `performance.now()` calls a frame, for the governor and `__flight.perf()`).
+- Outside the seat (chase, tower) `displays.tick` and `cockpit.update` are not called: nothing shows them. Back in the seat
+  the displays repaint from their signatures as before.
+- `world.js` `BUILDS_PER_UPDATE` = 1: the first update after `createWorld` builds the whole base cover (12–14 chunks; the
+  page makes it when the screen opens or the quality changes, outside the frame loop); after it at most ONE chunk is
+  built per update, a base chunk that nothing covers first (left out of the merged mesh until built: a hole far out in the
+  haze for a frame or two). `stats()` adds `frameBuilds`, `maxFrameBuilds` (the most in one update after the first),
+  `frameMerges`, `mergeMs`, `updateMs`; `pending` counts needed and forced chunks.
+- `__flight.perf(reset = false)` (null outside free flight): `{ on, ...summary, dprNow, cap, gov, quality, cam, world: {
+  frameBuilds, maxFrameBuilds, frameMerges, mergeMs, buildMs, updateMs, builds, pending, triangles }, paint:
+  displays.stats(), hud }`; `reset` starts the statistics and the displays' paint times again.
+- `tests/flight_perf_test.js` (flock; CDP `Emulation.setCPUThrottlingRate` 4): a 844x390 touch phone (DPR 3, `?perf=1`,
+  quality low) and a 1280x800 desktop (DPR 2, quality high), starts `lineup` and `cruise`, the loop running. Cockpit eye
+  view, 8 s: draw calls ≤ 150 and triangles ≤ 300 k (asserted); then 8 s with the 2D canvas raster calls (`fill`, `stroke`,
+  `fillRect`, `strokeRect`, `clearRect`, `fillText`, `strokeText`, `drawImage`, `putImageData`) made no-ops on both 2D
+  context prototypes, because here the 2D canvas is software and its raster lands on the page's CPU: the p95 of
+  `sim2Displays` is REPORTED against the plan's 6 ms and ASSERTED only under a regression ceiling `CEILING_MS` = 25 ms.
+  Chase and tower, 5 s each: zero display paints, calls and triangles reported. In every window `maxFrameBuilds` ≤ 1. The
+  desktop governor goes 1.5 → 1; the phone HUD and measures exist, the desktop (no `?perf=1`) has neither. No console
+  error, no other host. `FLIGHT_PERF_JSON=<file>` writes the numbers; pictures `perf-<phone|desktop>-<cam>.png`.
+
+### The circuit test (C2, W11; ق140 «إضافة C2»)
+- `tests/flight_circuit_test.js`: the page's own loop flies a whole left circuit on runway 27 from the `lineup` start. The
+  pilot is a script the test injects (nothing of it is in the product): `tests/sim/lib/pilot.mjs` bundled by esbuild as an
+  IIFE (`window.__pilotLib`) plus the circuit of `tests/sim/lib/cold_flight.mjs` ported with the same method constants. It
+  reads only `window.__sim.state()` (an adapter builds the pilot's `sens()`/`env()`; the side force from `slip` and
+  `ball_k`) and moves the controls only through `window.__sim.input()`; the loop is paused and stepped with
+  `__sim.step(CTL_EVERY)` (4 steps, 30 Hz control). Phases: takeoff → crosswind → downwind → base → final → rollout →
+  stopped. On the final a frame is drawn every 15 control ticks and `world.papi()` read for site "XSDR 27".
+- Asserted: a `liftoff` event; on the downwind (level-off to abeam the threshold) the MSL altitude within ±100 ft of
+  `tpa_ft`; the PAPI read two white, two red at least once on the final; one `touchdown`, no alarm event (stall, excursion,
+  hard landing, tail strike); the touchdown inside the painted touchdown zone of runway 27 (from the threshold to the end
+  of its last TDZ bar group, `sim/markings.js` `runwayLayout`: 1595 ft) and on the centreline: both main wheels inside the
+  unpainted lane between the TDZ bars (|`cl_dev_m`| + half the main-wheel track 1.285 m ≤ `inner_ft`/2 = 5.49 m, so
+  |off| ≤ 4.2 m; the lane a pilot aims the wheels at); no crash; stopped under 0.5 kt on the runway; no console error, no
+  other host. Pictures `circuit-1-lineup` … `circuit-7-stopped` (the final's taken at the first 2W2R below 400 ft AGL with
+  the heading within 5° of 270). `FLIGHT_CIRCUIT_JSON=<file>` writes the phases and samples.
+- Result (deterministic, the same numbers in two runs, ≈ 2 min): liftoff 63.8 KIAS at 25.0 s; downwind 1540.9–1620.7 ft
+  (worst 59.1 ft from 1600), abeam 1619.1 ft, 84.9 KIAS, 992 m out; PAPI 2W2R in 143 of 175 readings, the first 514 ft
+  AGL 2595 m before the threshold; touchdown 332 m (1090 ft) past the threshold, −0.61 m off the centreline, 1.76 ft/s,
+  49.8 KIAS, pitch 2.7° (the Node cold flight: 331.9 m, −0.614 m, 1.84 ft/s); stopped at 338.7 s, 654 m past the threshold,
+  0.07 m off the centreline. Events: `liftoff`, `touchdown` only. Wind calm.
+
 ### Measured (Chromium, SwiftShader: not GPU numbers)
 - 1280x800, quality high: ≈ 6–7 frames a second; the sim runs at ≈ 0.43–0.5 of real time (the 0.25 s frame cap). World
   72 k triangles; 33 draw calls in the seat (12 the world's), 29 outside; the exterior 17 meshes, 16 draw calls, built
@@ -2310,6 +2376,21 @@ Decisions ق138–ق149. Files: `site/v2/flight/main.js` (the flight screen), `s
   right keys under the yoke pad's «ثبّت», the flaps knob under the pad); 8 of 14 at 844x390. «أدوات» hides the overlay
   and then all of them answer (ق126).
 
+- C2, CPU ×4 (`tests/flight_perf_test.js`), cockpit eye: draw calls 32–35, triangles 30–33 k (phone, low)
+  and 75–83 k (desktop, high); the world ≈ 22 k (phone). Chase and tower: 24–29 calls, 37–43 k (phone) and 83–100 k
+  (desktop) triangles, 0 display paints, frame JS p50 10–19 ms. One chunk at most per frame everywhere.
+- The JS budget (plan: sim + displays < 6 ms at p95) is MISSED, about 2×: with the raster stubbed, `sim2Displays` p95 =
+  13.4 / 13.6 ms (phone lineup / cruise), 11.5 / 13.4 ms (desktop); with the software canvas raster 14.0–19.3 ms. The sim
+  is ≈ 5.6–5.9 ms for two steps at p95 (≈ 1–1.5 ms a step at p50; spread over avionics, systems, radios, aero, gear and
+  allocation, no single hot spot), the displays 6.8–9.4 ms at p95 (the MFD painter ≈ 3–4 ms of JS, mostly `fillText` of
+  the map labels and top bar, then the terrain raster). The frame as run takes 8 steps (the 0.25 s cap), so the sim stage
+  is 8.6–16 ms p50 there. Render (software WebGL) 31–48 ms p50 in the seat, 3 ms outside; frame interval 100–117 ms on the
+  phone, 200–250 ms on the desktop.
+
 ### Not done in the core step
 No missions, checklists in flight, logbook or role play (later phases); no frame-time numbers on a real phone or GPU;
 the overlay still covers a few cockpit buttons until «أدوات» hides it; the chase camera's drag has no keyboard twin.
+C2: the 6 ms JS budget is not met (above; asserted only under the 25 ms ceiling). Ideas, not done: the avionics and
+radios at a lower rate than the flight model, fewer allocations a step (`pick` twice a step, deep copies in `writeOut`),
+the MFD map labels and terrain raster cached across paints or split over frames, chunk building in a Worker. The `?perf=1`
+HUD covers the phone's flaps chip (a debug view only).
