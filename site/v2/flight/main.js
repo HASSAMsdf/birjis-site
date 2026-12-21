@@ -52,6 +52,7 @@ import { createControls } from "./controls.js";
 import { createSettings, settingsForm } from "./settings.js";
 import { createAudio, soundParams, audioConsts } from "./audio.js";
 import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, crashInfo, blendKin } from "./freeflight.js";
+import { createStageClock, createFrameStats, createDprGovernor, hudLines, STAGES, DPR_CAP } from "./perf.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -97,6 +98,15 @@ const COARSE = typeof matchMedia === "function" ? matchMedia("(pointer: coarse)"
 const FLY_ROTATE_MAX_W = 600;   // UI: px, the widest screen still treated as a phone held upright
 const ROT = typeof matchMedia === "function" ? matchMedia(`(orientation: portrait) and (max-width: ${FLY_ROTATE_MAX_W}px)`) : null;
 const qualityOf = (q) => (q === "low" || q === "high" ? q : COARSE && COARSE.matches ? "low" : "high");
+// the frame budget (Phase 5, W10; plan §4 «Performance»; perf.js): ?perf=1 shows the HUD and adds a User Timing measure
+// («fl:<stage>») around each stage of every flight frame, for a trace on a phone through remote debugging; the stage times
+// themselves are always kept (a few performance.now() calls a frame) for the adaptive pixel ratio and __flight.perf()
+const PERF_ON = (() => { try { return new URLSearchParams(location.search).get("perf") === "1"; } catch { return false; } })();
+const PERF_HUD_MS = 500;    // UI: the HUD is written at most this often (and the User Timing entries cleared then)
+// the pixel ratio of quality "high": the screen's, at most DPR_CAP (1.5); "low" draws at 1 (ق143); the adaptive pixel ratio
+// drops "high" to 1 on a slow device and puts it back (perf.js createDprGovernor)
+const dprCap = () => Math.min((typeof window !== "undefined" && window.devicePixelRatio) || 1, DPR_CAP);
+const dprOf = (q) => (q === "low" ? 1 : dprCap());
 
 // decision ق1: explore is free; the other modes (and later the missions) need section 1 or an admin
 async function gate() {
@@ -278,7 +288,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // at one device pixel per CSS pixel
   const store2 = FLY ? createSettings() : null;
   const quality = FLY ? qualityOf(store2.get().quality) : null;
-  renderer.setPixelRatio(quality === "low" ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(FLY ? dprOf(quality) : Math.min(window.devicePixelRatio || 1, DPR_CAP));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const canvas = renderer.domElement;
   canvas.className = "fl-canvas";
@@ -623,11 +633,19 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // a quality change rebuilds the world (and the outside model, at its next use) at that quality
   function setQuality(q) {
     S.quality = q;
-    renderer.setPixelRatio(q === "low" ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    S.gov.reset(dprOf(q));
+    renderer.setPixelRatio(dprOf(q));
     renderer.setSize(w, h, false);
     if (S.ext) { S.world.scene.remove(S.ext.group); S.ext.dispose(); S.ext = null; }
     S.world.dispose();
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality: q, renderer });
+    S.dirty = true;
+  }
+  // the adaptive pixel ratio (perf.js): quality "high" drops to 1 on frames that stay slow, and comes back
+  function setDpr(d) {
+    if (d === renderer.getPixelRatio()) return;
+    renderer.setPixelRatio(d);
+    renderer.setSize(w, h, false);
     S.dirty = true;
   }
   function ensureExt() {
@@ -653,6 +671,17 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   }
   if (FLY) {
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality, renderer });
+    // the frame budget (W10): the stage clock, the last frames' statistics, the adaptive pixel ratio, the ?perf=1 HUD
+    S.clock = createStageClock(() => performance.now());
+    S.stats = createFrameStats();
+    S.gov = createDprGovernor({ cap: dprOf(quality) });
+    S.drewLast = false; S.hudAt = 0;
+    S.hud = null;
+    if (PERF_ON) {
+      S.hud = document.createElement("div");
+      S.hud.className = "fl-perf"; S.hud.setAttribute("dir", "ltr"); S.hud.setAttribute("lang", "en"); S.hud.setAttribute("aria-hidden", "true");
+      stage.append(S.hud);
+    }
     // the controls' sets go straight to the systems (the 3D yoke and levers move with them); the cards follow once a frame
     S.ctl = createControls({ root: stage, dock: app.querySelector(".fl-dock"), P, controls: CONTROLS, sys: () => sys, settings: store2,
       set: (id, v) => { try { sys.set(id, v); } catch {} S.ctlSet = true; S.dirty = true; },
@@ -725,7 +754,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   S.off.push(() => ro.disconnect());
   on(document, "visibilitychange", () => {
     if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (S.fly && !loop.paused) setPaused(true); if (S.fly) S.rotPaused = false; }   // in flight: paused, the player resumes (ق147)
-    else if (!S.raf && C === S) { S.last = performance.now(); S.raf = requestAnimationFrame(frame); }
+    else if (!S.raf && C === S) { S.last = performance.now(); S.drewLast = false; S.raf = requestAnimationFrame(frame); }
   });
   on(canvas, "webglcontextlost", (e) => { e.preventDefault(); leave({ lost: true }); });
   try { document.fonts?.load('500 16px "IBM Plex Mono"').then(() => { if (C === S) { cockpit.repaint(); S.dirty = true; } }, () => {}); } catch {}
@@ -900,37 +929,69 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // news, (4) the modes, (5) the cameras and the world, (6) the displays (displays.tick: the PFD at most 30 times a second, the MFD at
   // most 10, never both in one frame) and the 3D cockpit, (7) the sound, (8) the render between the two last states, (9) the HTML
   // when it changed
-  function flyFrame(dt, now) {
+  // the frame's stages are timed (perf.js STAGES; with ?perf=1 also as User Timing measures «fl:<stage>»)
+  function lap(stage) {
+    const d = S.clock.lap(stage);
+    if (PERF_ON) try { performance.measure("fl:" + stage, { start: S.clock.at - d, end: S.clock.at }); } catch {}
+  }
+  function flyFrame(dt, now, intervalMs) {
     if (S.rotate) {   // the rotate message covers everything: no steps, no drawing, the sounds paused
       if (S.audPaused !== loop.paused) { S.audPaused = loop.paused; S.audio.setPaused(loop.paused); }
       flyChrome();
+      S.drewLast = false;
       return;
     }
+    S.clock.start();
     const E0 = loop.env || {};
     S.ctl.tick(dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0 });
+    lap("input");
     const n = loop.advance(dt);
     S.t = loop.t;
+    lap("sim");
     const all = loop.events(), sysEv = [], fdmEv = [];
     for (const e of all) (e.src === "fdm" ? fdmEv : sysEv).push(e);
     if (fdmEv.length) { S.fdmBuf.push(...fdmEv); if (S.fdmBuf.length > FDM_KEEP) S.fdmBuf.splice(0, S.fdmBuf.length - FDM_KEEP); }
     toasts(sysEv, flyNews(fdmEv));
     if (fdm.crashed && !S.crash) showCrash(fdmEv.find((e) => e.kind === "crash"));
+    lap("news");
     S.modes.tick(dt);
+    lap("modes");
     const moving = rig.update(dt);
     const v = flyView(dt);
+    lap("camera");
     const flags = displays.tick(now, view());
     cockpit.markDirty(flags);
     const changed = cockpit.update(sys.sw, sys.out, { dt, held: sys.held });
+    lap("displays");
     const ys = JSON.stringify(sys.sw["ctl.yoke"] || null);
     if (ys !== S.yokeSig && now - S.hitsAt >= FLY_HITS_MS) { S.yokeSig = ys; S.relayout = true; }   // the keys on the yoke move with it
     if (v.drawCockpit && (S.relayout || moving)) { relayoutHits(); S.hitsAt = now; }
+    lap("hits");
     // (7) the sound: what each voice should do now (audio.js soundParams, the same drained events as the toasts); silent while paused
     if (S.audPaused !== loop.paused) { S.audPaused = loop.paused; S.audio.setPaused(loop.paused); }
     S.snd = soundParams(sys.out, { ...loop.env, horn: fdm.sens().horn, crashed: !!fdm.crashed }, all, S.snd, S.sndK);
     S.audio.update(S.snd);
-    if (!loop.paused || S.dirty || changed || moving || v.tween != null || Object.values(flags).some(Boolean) || S.world.stats().pending) render();
+    lap("sound");
+    const draw = !loop.paused || S.dirty || changed || moving || v.tween != null || Object.values(flags).some(Boolean) || S.world.stats().pending > 0;
+    if (draw) render();
+    lap("render");
     if (n || S.ctlSet) { S.ctlSet = false; S.ui.update(sys); }
     flyChrome();
+    lap("html");
+    frameDone(draw, n, intervalMs, now);
+  }
+  // after the frame: its record (perf.js), the adaptive pixel ratio from drawn frames that follow a drawn frame (the interval
+  // between them is the device's drawing rate), the HUD
+  function frameDone(drew, n, intervalMs, now) {
+    S.stats.add({ stages: S.clock.stages, steps: n, interval: S.drewLast && drew ? intervalMs : null, calls: drew && S.draw ? S.draw.calls : null,
+      triangles: drew && S.draw ? S.draw.triangles : null, dpr: renderer.getPixelRatio(), rendered: drew });
+    if (drew && S.drewLast && intervalMs > 0) setDpr(S.gov.update(intervalMs, intervalMs / 1000));
+    S.drewLast = drew;
+    if (S.hud && now - S.hudAt >= PERF_HUD_MS) {
+      S.hudAt = now;
+      S.hud.textContent = hudLines(S.stats.summary(), { dpr: renderer.getPixelRatio(), cap: dprOf(S.quality), cam: S.extcam.mode }).join("\n");
+      try { for (const st of STAGES) performance.clearMeasures("fl:" + st); } catch {}
+    }
   }
   function frame(now) {
     if (C !== S) return;
@@ -938,8 +999,9 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     let dt = S.last ? (now - S.last) / 1000 : 0;
     S.last = now;
     if (!(dt > 0)) dt = 0;
+    const intervalMs = dt * 1000;
     dt = Math.min(dt, MAX_FRAME);
-    if (S.fly) { flyFrame(dt, now); return; }
+    if (S.fly) { flyFrame(dt, now, intervalMs); return; }
     // the fixed steps of the live aircraft (sim/loop.js: at most MAX_STEPS a frame, a long stall dropped, nothing while paused);
     // the systems' news go to the toasts, the flight model's wait for window.__sim.events()
     const n = loop.advance(dt);
@@ -1036,6 +1098,18 @@ window.__flight = {
       cycleCamera() { S.cycleCam(); return S.extcam.mode; }, again() { S.again(); return !S.crash; } };
   },
   leave() { leave(); return lastLeave; },
+  // the flight screen's frame budget (W10; null on the other screens): the last frames' stage times (p50/p95/max ms), sim +
+  // displays as run and scaled to a 60 fps frame's two steps, draw calls and triangles, the pixel ratio and its governor, the
+  // world's chunk builds and merges, the displays' paint times; reset = true starts the statistics again
+  perf(reset = false) {
+    const S = C;
+    if (!S || !S.fly) return null;
+    if (reset) { S.stats.reset(); try { S.displays.resetStats(); } catch {} }
+    const ws = S.world.stats();
+    return { on: PERF_ON, ...S.stats.summary(), dprNow: S.renderer.getPixelRatio(), cap: dprOf(S.quality), gov: S.gov.state(), quality: S.quality, cam: S.extcam.mode,
+      world: { frameBuilds: ws.frameBuilds, maxFrameBuilds: ws.maxFrameBuilds, frameMerges: ws.frameMerges, mergeMs: ws.mergeMs, buildMs: ws.buildMs, updateMs: ws.updateMs, builds: ws.builds, pending: ws.pending, triangles: ws.triangles },
+      paint: S.displays.stats(), hud: S.hud ? S.hud.textContent : null };
+  },
   press(id) { const S = need(); S.sys.press(id); S.sys.release(id); S.dirty = true; S.ui.update(S.sys); return S.sys.sw[S.sys.controls.find((c) => c.id === id)?.state_key ?? id]; },
   set(id, v) { const S = need(); const r = S.sys.set(id, v); S.dirty = true; S.ui.update(S.sys); return r; },
   turn(id, n) { const S = need(); const r = S.sys.turn(id, n); S.dirty = true; S.ui.update(S.sys); return r; },

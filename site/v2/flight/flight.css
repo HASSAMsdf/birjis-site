@@ -180,6 +180,9 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the state chip at the top of the stage (no taps) and the toasts under it, away from the controls on the bottom edge */
 .fl-chip{position:absolute;z-index:4;inset-block-start:8px;inset-inline:0;margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 128px);padding-block:3px;padding-inline:12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;pointer-events:none;letter-spacing:0}
 .fl-chip:empty{display:none}
+/* the ?perf=1 HUD (W10): Latin figures in a fixed-width face, over the stage's top inline-start corner, never in the way of a tap */
+.fl-perf{position:absolute;z-index:5;inset-block-start:8px;inset-inline-start:8px;margin:0;padding-block:4px;padding-inline:6px;border-radius:6px;background:rgba(0,0,0,.62);color:#e8f0ff;font:11px/1.35 "IBM Plex Mono",ui-monospace,monospace;white-space:pre;text-align:start;pointer-events:none;letter-spacing:0}
+.fl-perf:empty{display:none}
 .fl-app[data-fly] .fl-toast{position:absolute;inset-block-start:48px;inset-block-end:auto}
 /* the bottom sheet docked in flight (ui.js sheetRoot, ق140): it fills the dock like the card and scrolls */
 .fl-dock .fl-sheet{position:absolute;inset:0;max-block-size:none;border-radius:0;box-shadow:none;pointer-events:auto;animation:none;padding-block:10px;padding-inline:12px}
