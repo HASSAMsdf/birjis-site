@@ -49,7 +49,8 @@ import { createExterior } from "./exterior.js";
 import { extInputs } from "./world_ext.js";
 import { createExtCam } from "./extcam.js";
 import { createControls } from "./controls.js";
-import { createSettings } from "./settings.js";
+import { createSettings, settingsForm } from "./settings.js";
+import { createAudio, soundParams, audioConsts } from "./audio.js";
 import { freeStarts, startById, applyStart, hashOf, idOfHash, partsHTML, partsText, stateParts, fdmToast, blendKin } from "./freeflight.js";
 
 const P = makeParams(VALUES);
@@ -228,6 +229,9 @@ const ICON = {
   pause: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
   play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"/></svg>',
   cam: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h12v10H3zM16 10.5l5-3v9l-5-3z"/></svg>',
+  snd: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  mute: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
 const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: "من البرج" };   // the camera button's modes (extcam.js MODES)
 function openCockpit({ push = true, fly = null, gesture = false } = {}) {
@@ -241,7 +245,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // the flight bar (ق139): exit, pause and the other flight buttons; the panel's version moves into the settings
   const bar = FLY ? `<div class="fl-bar fl-fbar"><button type="button" class="btn ghost fl-back" data-leave>خروج</button>
 <h2 class="fl-title">طيران حر</h2>
-<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button></div></div>`
+<div class="fl-fbtns" role="group" aria-label="أدوات الطيران"><button type="button" class="fl-ib" data-pause aria-pressed="false" aria-label="إيقاف مؤقت" title="إيقاف مؤقت (P)">${ICON.pause}</button><button type="button" class="fl-ib" data-cam aria-label="الكاميرا: ${CAM_AR.cockpit}" title="الكاميرا (C)">${ICON.cam}</button><button type="button" class="fl-ib" data-snd aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت">${ICON.snd}</button><button type="button" class="fl-ib" data-set aria-haspopup="dialog" aria-expanded="false" aria-label="الإعدادات" title="الإعدادات">${ICON.set}</button></div></div>`
     : `<div class="fl-bar"><button type="button" class="btn ghost fl-back" data-leave><span class="dir-icon" aria-hidden="true">←</span> رجوع</button>
 <h2 class="fl-title">القمرة</h2>
 <label class="fl-var"><span>اللوحة</span> ${varSel}</label></div>`;
@@ -348,6 +352,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   const mounted = () => ROWS.filter((c) => { try { return cockpit.layout.inVariant(c) && !!cockpit.layout.mountOf(c); } catch { return false; } }).map((c) => c.id);
   const withMounted = (ids) => (ids.some((id) => byId.get(id) && byId.get(id).art === "yoke") ? [...new Set([...ids, ...mounted()])] : ids);
   function openSheet(ids, opener, extra = {}) {
+    if (S.setForm) closeSettings();
     ids = withMounted(ids);
     try { cockpit.setHighlight(ids, "select"); } catch {}
     S.sheetSel = true;
@@ -551,6 +556,44 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     flyChrome();
   }
   const togglePause = () => setPaused(!loop.paused);
+  function syncSound() {
+    const b = app.querySelector("[data-snd]");
+    if (!b || !S.settings) return;
+    const m = !!S.settings.get().muted;
+    if (b.getAttribute("aria-pressed") !== String(m)) { b.setAttribute("aria-pressed", String(m)); b.innerHTML = m ? ICON.mute : ICON.snd; }
+  }
+  // the settings sheet (ق146), docked over the mode panel like the cards: settings.js's form (hand, overlay, gamepad, auto-rudder,
+  // the yoke's sensitivity, invert, volume, mute, quality) and the panel's version (the cockpit's own key, not a flight setting)
+  function openSettings() {
+    if (S.setForm || !S.fly) return;
+    S.ui.closeSheet(); S.ctl.closeSheet();
+    S.setForm = settingsForm(app.querySelector(".fl-dock"), S.settings, { onClose: closeSettings });
+    const el = S.setForm.el;
+    el.setAttribute("role", "dialog");
+    const fs = document.createElement("fieldset");
+    fs.innerHTML = `<legend>اللوحة</legend><label class="fl-set-row fl-set-col"><span>نسخة اللوحة</span><select data-var aria-label="نسخة اللوحة" dir="ltr">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${v}</option>`).join("")}</select></label>`;
+    el.insertBefore(fs, el.querySelector("[data-note]"));
+    fs.querySelector("select").addEventListener("change", (e) => setVariant(e.target.value));
+    el.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); closeSettings(); } });
+    app.querySelector("[data-set]").setAttribute("aria-expanded", "true");
+    try { el.querySelector("input, select")?.focus({ preventScroll: true }); } catch {}
+  }
+  function closeSettings() {
+    if (!S.setForm) return;
+    S.setForm.destroy(); S.setForm = null;
+    const b = app.querySelector("[data-set]");
+    if (b) { b.setAttribute("aria-expanded", "false"); try { b.focus({ preventScroll: true }); } catch {} }
+  }
+  // a quality change rebuilds the world (and the outside model, at its next use) at that quality
+  function setQuality(q) {
+    S.quality = q;
+    renderer.setPixelRatio(q === "low" ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(w, h, false);
+    if (S.ext) { S.world.scene.remove(S.ext.group); S.ext.dispose(); S.ext = null; }
+    S.world.dispose();
+    S.world = createWorld({ P, world: WORLD, ground: GROUND, quality: q, renderer });
+    S.dirty = true;
+  }
   function ensureExt() {
     if (!S.ext) { S.ext = createExterior({ P, renderer, quality: S.quality }); S.world.scene.add(S.ext.group); }
     return S.ext;
@@ -577,13 +620,32 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     // the controls' sets go straight to the systems (the 3D yoke and levers move with them); the cards follow once a frame
     S.ctl = createControls({ root: stage, dock: app.querySelector(".fl-dock"), P, controls: CONTROLS, sys: () => sys, settings: store2,
       set: (id, v) => { try { sys.set(id, v); } catch {} S.ctlSet = true; S.dirty = true; },
-      onPause: togglePause, onCamera: () => cycleCam(), onSheet: () => {} });
+      onPause: togglePause, onCamera: () => cycleCam(), onSheet: (open) => { if (open) closeSettings(); } });
     on(app.querySelector("[data-pause]"), "click", togglePause);
     // the cameras (ق141): the cockpit's eye and its presets, then the chase camera, then the tower's (extcam.js); the outside model
     // (exterior.js, 180–320 ms to build) is made the first time a camera leaves the seat
     S.extcam = createExtCam(P, { world: WORLD, heightAt: (x, z) => GROUND.height(x, z), reducedMotion: !!(RM && RM.matches) });
     S.ext = null;
     on(app.querySelector("[data-cam]"), "click", () => cycleCam());
+    // the sounds (ق145): made in the start button's tap when there is one (a browser starts sound only from a gesture), else at the
+    // first tap or key; the volume and the mute are settings (the sound button is the settings' mute)
+    const st0 = store2.get();
+    S.audio = createAudio({ P, volume: st0.volume, muted: st0.muted });
+    S.audio.attachUnlock(document);
+    if (gesture) S.audio.unlock();
+    S.sndK = audioConsts(P); S.snd = null; S.audPaused = false;
+    S.ui.setMuted(!!st0.muted);
+    S.off.push(store2.onChange((st) => {
+      S.audio.setVolume(st.volume); S.audio.mute(!!st.muted); S.ui.setMuted(!!st.muted);
+      syncSound();
+      const box = S.setForm && S.setForm.el.elements.namedItem("muted");   // the sound button changed it: the open form follows
+      if (box && box.checked !== !!st.muted) box.checked = !!st.muted;
+      const q = qualityOf(st.quality);
+      if (q !== S.quality) setQuality(q);
+    }));
+    on(app.querySelector("[data-snd]"), "click", () => store2.set({ muted: !store2.get().muted }));
+    on(app.querySelector("[data-set]"), "click", () => (S.setForm ? closeSettings() : openSettings()));
+    syncSound();
     // a start (and «أعد»): fresh systems of that start, the hook's teleport, the chocks out, the parking brake (freeflight.js)
     S.start = () => {
       applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, FLY);
@@ -606,7 +668,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   ro.observe(stage);
   S.off.push(() => ro.disconnect());
   on(document, "visibilitychange", () => {
-    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); }
+    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (S.fly && !loop.paused) setPaused(true); }   // in flight: paused, the player resumes (ق147)
     else if (!S.raf && C === S) { S.last = performance.now(); S.raf = requestAnimationFrame(frame); }
   });
   on(canvas, "webglcontextlost", (e) => { e.preventDefault(); leave({ lost: true }); });
@@ -635,6 +697,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   }
   S.setVariant = setVariant;
   S.cycleCam = cycleCam;
+  S.openSettings = openSettings; S.closeSettings = closeSettings;
 
   // ---- the frame: fixed-step systems, then the view, the displays, the cockpit, the camera, the hit buttons, the render
   // A toast is a list of parts for ui.toast: Arabic text, and { ltr } for a Latin name (it goes into a <bdi>, as text)
@@ -786,8 +849,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.ctl.tick(dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0 });
     const n = loop.advance(dt);
     S.t = loop.t;
-    const sysEv = [], fdmEv = [];
-    for (const e of loop.events()) (e.src === "fdm" ? fdmEv : sysEv).push(e);
+    const all = loop.events(), sysEv = [], fdmEv = [];
+    for (const e of all) (e.src === "fdm" ? fdmEv : sysEv).push(e);
     if (fdmEv.length) { S.fdmBuf.push(...fdmEv); if (S.fdmBuf.length > FDM_KEEP) S.fdmBuf.splice(0, S.fdmBuf.length - FDM_KEEP); }
     toasts(sysEv, flyNews(fdmEv));
     S.modes.tick(dt);
@@ -799,6 +862,10 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     const ys = JSON.stringify(sys.sw["ctl.yoke"] || null);
     if (ys !== S.yokeSig && now - S.hitsAt >= FLY_HITS_MS) { S.yokeSig = ys; S.relayout = true; }   // the keys on the yoke move with it
     if (v.drawCockpit && (S.relayout || moving)) { relayoutHits(); S.hitsAt = now; }
+    // (7) the sound: what each voice should do now (audio.js soundParams, the same drained events as the toasts); silent while paused
+    if (S.audPaused !== loop.paused) { S.audPaused = loop.paused; S.audio.setPaused(loop.paused); }
+    S.snd = soundParams(sys.out, { ...loop.env, horn: fdm.sens().horn, crashed: !!fdm.crashed }, all, S.snd, S.sndK);
+    S.audio.update(S.snd);
     if (!loop.paused || S.dirty || changed || moving || v.tween != null || Object.values(flags).some(Boolean) || S.world.stats().pending) render();
     if (n || S.ctlSet) { S.ctlSet = false; S.ui.update(sys); }
     flyChrome();
@@ -856,6 +923,8 @@ function leave({ fromHistory = false, lost = false } = {}) {
   for (const f of S.off) try { f(); } catch {}
   try { if (S.holding) S.sys.release(S.holding); } catch {}
   try { S.ctl?.destroy(); } catch {}
+  try { S.setForm?.destroy(); } catch {}
+  try { S.audio?.dispose(); } catch {}
   try { S.hits.destroy(); } catch {}
   try { S.ui.destroy(); } catch {}
   try { S.modes.destroy(); } catch {}
@@ -900,7 +969,8 @@ window.__flight = {
   get flight() {
     const S = C;
     if (!S || !S.fly) return null;
-    return { start: S.fly.id, world: S.world, controls: S.ctl, settings: S.settings, extcam: S.extcam, exterior: S.ext, view: S.lastView, draw: S.draw, quality: S.quality, crash: S.crash || null, rotate: !!S.rotate,
+    return { start: S.fly.id, world: S.world, controls: S.ctl, settings: S.settings, extcam: S.extcam, exterior: S.ext, audio: S.audio, sound: S.snd, view: S.lastView,
+      openSettings() { S.openSettings(); return !!S.setForm; }, closeSettings() { S.closeSettings(); return !S.setForm; }, draw: S.draw, quality: S.quality, crash: S.crash || null, rotate: !!S.rotate,
       cycleCamera() { S.cycleCam(); return S.extcam.mode; } };
   },
   leave() { leave(); return lastLeave; },
@@ -931,7 +1001,7 @@ window.__flight = {
   state() {
     const S = C;
     if (!S) return { screen: "start", variant, paid: PAID, lastLeave };
-    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, chip: S.chip.split("|")[0],
+    const fl = S.fly ? { start: S.fly.id, paused: S.loop.paused, cam: S.extcam.mode, audio: S.audio.state(), settingsOpen: !!S.setForm, hitsHidden: !!S.stage.querySelector(".fl-hitlayer").hidden, ext: S.ext ? S.ext.stats() : null, crash: S.crash || null, rotate: !!S.rotate, quality: S.quality, chip: S.chip.split("|")[0],
       world: (({ drawn, meshes, pending, triangles, rebases, origin }) => ({ drawn, meshes, pending, triangles, rebases, origin }))(S.world.stats()), draw: S.draw } : null;
     return { screen: S.fly ? "flight" : "cockpit", fly: fl, variant, paid: PAID, preset: S.rig.preset, part: S.rig.part, mode: S.modes.state(), memory: S.mem(), memStart: S.memStart,
       calls: S.renderer.info.render.calls, frames: S.frames, card: S.ui.cardId, sheet: S.ui.sheetIds, highlights: S.cockpit.highlights() };
