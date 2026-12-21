@@ -93,6 +93,9 @@ const FLY_HITS_MS = 100;    // UI: in flight the hit buttons follow the moving y
 const FLY_HEAD_UP_DEG = 8;  // UI: in flight the eye starts with the head raised this much from the PFD, to see out (ق142)
 const FDM_KEEP = 512;       // the flight model's events kept for window.__sim.events() in flight (as sim/loop.js MAX_EVENTS)
 const COARSE = typeof matchMedia === "function" ? matchMedia("(pointer: coarse)") : null;   // a touch screen: quality "auto" = low
+// a phone held upright: free flight is landscape only (ق149), the cockpit screen keeps working upright
+const FLY_ROTATE_MAX_W = 600;   // UI: px, the widest screen still treated as a phone held upright
+const ROT = typeof matchMedia === "function" ? matchMedia(`(orientation: portrait) and (max-width: ${FLY_ROTATE_MAX_W}px)`) : null;
 const qualityOf = (q) => (q === "low" || q === "high" ? q : COARSE && COARSE.matches ? "low" : "high");
 
 // decision ق1: explore is free; the other modes (and later the missions) need section 1 or an admin
@@ -231,6 +234,7 @@ const ICON = {
   cam: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h12v10H3zM16 10.5l5-3v9l-5-3z"/></svg>',
   snd: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
   mute: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  rot: '<svg class="fl-rot-ic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="17" y="5" width="14" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 33a17 9 0 0 0 30 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M34 31l5 2-2 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   set: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>',
 };
 const CAM_AR = { cockpit: "من المقعد", chase: "من الخلف", tower: "من البرج" };   // the camera button's modes (extcam.js MODES)
@@ -253,7 +257,8 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
 <div class="fl-presets" role="group" aria-label="زاوية النظر"></div>
 <div class="fl-stage" dir="ltr"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div>${FLY ? '<div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div>' : ""}</div>
 <div class="fl-panel"><div class="fl-modesroot"></div><p class="fl-small">${esc(P.notice)}</p></div><div class="fl-dock"></div>${FLY ? `
-<div class="fl-crash" role="alertdialog" aria-modal="true" aria-labelledby="flCrashT" aria-describedby="flCrashD" hidden><div class="fl-crash-box"><h2 id="flCrashT">تحطّمت الطائرة</h2><p id="flCrashD" data-cause></p><p class="fl-crash-d" data-detail hidden></p><div class="fl-crash-btns"><button type="button" class="btn" data-again>أعد</button><button type="button" class="btn ghost" data-crash-leave>خروج</button></div></div></div>` : ""}`;
+<div class="fl-crash" role="alertdialog" aria-modal="true" aria-labelledby="flCrashT" aria-describedby="flCrashD" hidden><div class="fl-crash-box"><h2 id="flCrashT">تحطّمت الطائرة</h2><p id="flCrashD" data-cause></p><p class="fl-crash-d" data-detail hidden></p><div class="fl-crash-btns"><button type="button" class="btn" data-again>أعد</button><button type="button" class="btn ghost" data-crash-leave>خروج</button></div></div></div>
+<div class="fl-rotate" role="alertdialog" aria-modal="true" aria-labelledby="flRotT" aria-describedby="flRotD" hidden><div class="fl-rotate-box">${ICON.rot}<h2 id="flRotT">أدر الهاتف أفقياً</h2><p id="flRotD">الطيران الحر بالعرض فقط، والطيران متوقف حتى تديره. القمرة تعمل بالطول من شاشة البداية.</p><button type="button" class="btn ghost" data-rot-leave>خروج</button></div></div>` : ""}`;
   document.body.append(app);
   document.documentElement.classList.add("fl-lock");
   startMsg = "";
@@ -574,7 +579,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     S.crash = null;
     S.start();
     S.snd = null;
-    S.ctl.enable(true);
+    S.ctl.enable(!S.rotate);
     S.extcam.resetLook({ instant: true });
     if (!S.rotate) loop.resume();
     S.dirty = true; flyChrome();
@@ -687,6 +692,24 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     };
     S.start();
     rig.look(0, (FLY_HEAD_UP_DEG * h) / camera.fov);   // px of the stage's height per degree of the camera's field of view
+    // a phone held upright (ق149): the rotate message over everything, the screen behind out of reach, the flight and the sounds
+    // stopped; turned back, the flight goes on only if this message stopped it (a pause the player chose stays)
+    const rotEl = app.querySelector(".fl-rotate");
+    on(rotEl.querySelector("[data-rot-leave]"), "click", exitFly);
+    S.syncRotate = () => {
+      const r = !!(ROT && ROT.matches);
+      if (r === !!S.rotate || C !== S) return;
+      S.rotate = r;
+      if (r) { endHold(); S.ui.closeSheet(); closeSettings(); if (!loop.paused) { loop.pause(); S.rotPaused = true; } }
+      for (const c of app.children) if (c !== rotEl) c.inert = r;
+      rotEl.hidden = !r;
+      S.ctl.enable(!r && !S.crash);
+      if (!r) { if (S.rotPaused && !S.crash) loop.resume(); S.rotPaused = false; }
+      S.dirty = true; S.relayout = true; flyChrome();
+      try { (r ? rotEl.querySelector("[data-rot-leave]") : app.querySelector(S.crash ? "[data-again]" : "[data-pause]")).focus({ preventScroll: true }); } catch {}
+    };
+    if (ROT) on(ROT, "change", S.syncRotate);
+    S.syncRotate();
   }
 
   // ---- size, visibility, context loss, font
@@ -701,7 +724,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   ro.observe(stage);
   S.off.push(() => ro.disconnect());
   on(document, "visibilitychange", () => {
-    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (S.fly && !loop.paused) setPaused(true); }   // in flight: paused, the player resumes (ق147)
+    if (document.hidden) { cancelAnimationFrame(S.raf); S.raf = 0; endHold(); if (S.fly && !loop.paused) setPaused(true); if (S.fly) S.rotPaused = false; }   // in flight: paused, the player resumes (ق147)
     else if (!S.raf && C === S) { S.last = performance.now(); S.raf = requestAnimationFrame(frame); }
   });
   on(canvas, "webglcontextlost", (e) => { e.preventDefault(); leave({ lost: true }); });
@@ -878,6 +901,11 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   // most 10, never both in one frame) and the 3D cockpit, (7) the sound, (8) the render between the two last states, (9) the HTML
   // when it changed
   function flyFrame(dt, now) {
+    if (S.rotate) {   // the rotate message covers everything: no steps, no drawing, the sounds paused
+      if (S.audPaused !== loop.paused) { S.audPaused = loop.paused; S.audio.setPaused(loop.paused); }
+      flyChrome();
+      return;
+    }
     const E0 = loop.env || {};
     S.ctl.tick(dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0 });
     const n = loop.advance(dt);

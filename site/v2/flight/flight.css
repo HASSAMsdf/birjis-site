@@ -193,3 +193,13 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-crash-d{color:var(--muted);font-size:14px}
 .fl-crash-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:4px}
 .fl-crash-btns .btn{min-block-size:44px;min-inline-size:96px}
+/* a phone held upright in free flight (ق149): the rotate message over the whole screen */
+.fl-rotate{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:var(--bg)}
+.fl-rotate[hidden]{display:none}
+.fl-rotate-box{display:grid;justify-items:center;gap:12px;inline-size:min(360px,100%);text-align:center}
+.fl-rotate-box h2{margin:0;font-size:20px}
+.fl-rotate-box p{margin:0;color:var(--muted)}
+.fl-rotate-box .btn{min-block-size:44px;min-inline-size:120px}
+.fl-rot-ic{inline-size:72px;block-size:72px;color:var(--accent)}
+@media (prefers-reduced-motion: no-preference){.fl-rot-ic{animation:fl-rot 2.4s ease-in-out infinite}}
+@keyframes fl-rot{0%,30%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
