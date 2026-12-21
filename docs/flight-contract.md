@@ -3058,3 +3058,98 @@ text }`; `rate(k)`, `again()`, `next()` (click the debrief's buttons); `logbook(
 The radio card is free flight's (ق169), not tied to the mission's phases. The debrief's tip is one per mission, not one per
 failed rule. Closing the tab in free flight records nothing. The coach is clamped to two lines on a phone on its side. All
 browser numbers are SwiftShader (software WebGL), not GPU or phone numbers.
+
+## Phase 6, core 2 (the full flight in the page; the mission checks)
+Decisions ق177–ق179. Test code only: no product file changed in this step.
+
+### The hook test pilot in the page (ق177)
+`tests/lib/page_pilot.cjs` (CommonJS, Node side):
+- `bundle(ROOT)` → the IIFE text of `tests/sim/lib/pilot.mjs` (esbuild, `globalName: "__pilotLib"`), for `page.addScriptTag`.
+- `config(ROOT, plan)` → `C`: the world's places (runway 27's threshold and heading, `tpa_ft`, parking P1, the hold-short line of
+  27, taxiways A, A2, A3), the cold flight's method constants unchanged (`GLIDE_DEG`, `AIM_M`, `XWIND_AGL_FT`, `DOWNWIND_Z_M`,
+  `BASE_PAST_M`, `FINAL_Z_M`, `ROT_DEG`, `TAXI_THR`, ...), the airframe's tail and main-wheel contacts, `airdata.ball_k`, and
+  `plan = { start, afterStart, aim_m, glide, taxiIn, kias }`.
+- `script` → a function of `C`; `(${script})(${JSON.stringify(C)})` evaluated in the page sets `window.__mpilot`:
+  `run(n)` (at most `n` control ticks; stops at a phase change or the end) → `{ phase, done, over, missionPhase, t, hdg, agl_ft,
+  msl_ft, kias, x_m, z_m, gs_kt, rpm, crash }`; `go(phase)`; getters `S` (the phase log, `samples`, the flight model's events,
+  `jump` = the largest move of one tick, `kiasAir` with `plan.kias`) and `phase`.
+One control tick = one batch of flight controls through `window.__sim.input({ yoke, pedals, throttle, mixture, flaps, park })`,
+then `window.__sim.step(4)` (1/30 s), then `window.__sim.events()`. Switches go through `window.__flight.set(id, pos)`, the end
+of a held spring position (starter, standby battery TEST) through `window.__flight.sys.release(id)`; the run-up's throttle from
+`window.__flight.sys.engine.steadyRpm` in `window.__flight.env.rho`. The mission's state is read with
+`window.__flight.mission.state()` every 15 ticks (every tick in the phases that wait on it).
+Script phases: `preflight` (battery ON, OFF at 3 s) → `walk` (the test's) → `before_start` → `start` → `hold` | `chocks` →
+`taxi_out` → `runup` → `lineup` → `takeoff` → `crosswind` → `downwind` → `base` → `final` → `rollout` → `taxi_clear` |
+`stopped` → `shutdown` → `secure` → `install` (the test's) → `wait`; `glide` after an engine failure (`plan.glide`).
+A mission is started and paused in one evaluate (`mission.start(id); __sim.pause()`): no real-time frame steps it, so the
+flight is the same step for step on every run. While paused the page's controls write nothing (review F2).
+
+`tests/lib/flight_stubs.cjs`: `placeholderModes(ROOT)` → the `/api/cockpit/1` modes with placeholder words under the paid keys
+(`mfd_checklists`, `flight_game`, `flight_walk`, `flight_radio`; ids from the public data files), `PAID_ME`, `VISITOR`.
+
+### The full flight (ق178): `tests/flight_full_test.js`
+Mission `m9_full`, 1280x800 (or `FULL_VIEW=844x390`, touch), `FULL_TIME=day|dusk|night`, flown `FULL_RUNS` times (default 2)
+in fresh browser contexts. The walk-around through `.fl-walk-card [data-wact]` / `[data-wv="ok"]` with every point opened,
+boarding by `.fl-walk [data-wend]`; the securing by `.fl-mpanel [data-install="chocks"]` and `[data-install="pitot_cover"]`;
+the debrief's `rate("good")`; the logbook before and after `page.reload()`.
+Asserted: phases in the order of `data/missions.json`; one `mission_done`, no `mission_failed`; no crash; the largest move of one
+control tick under 3 m (no teleport); `preflight_defect`, `preflight_covers`, `hold_short`, `runup_check`, `takeoff_vy`,
+`pattern_alt`, `approach_spd`, `touchdown_zone`, `touchdown_sink`, `brake_check` pass; `touchdown_zone.measured` =
+`x_from_thr_m / 0.3048 − aiming_start_ft` and `touchdown_sink.measured` = `sink_fps` of the flight model's touchdown event (to
+0.05); both magnetos in the run-up; the installs after the shutdown and the stamp after them; the logbook entry (XSDR → XSDR,
+stamp, one landing, Hobbs > 0) and the same after a reload; every run's numbers equal (wall time and calendar date aside); no
+console error, no other host. `FLIGHT_FULL_JSON=<file>` writes the numbers; `FLIGHT_SHOTS=<dir>` (+ `SHOT_DSF=2`) the pictures
+`full-01-walk-defect` … `full-11-logbook`.
+Measured (SwiftShader, 2 runs identical): grade A, 96 points, aids 2; sim 694.6 s, about 76 s wall per run.
+
+| criterion | measured | limit |
+|---|---|---|
+| preflight_defect | 1 (pitot_blocked put right) | 1 |
+| preflight_covers | 0 | 0 |
+| brake_check | 0 s | 10 s |
+| hold_short | −30.2 ft | ≤ 0 |
+| runup_check | 2 (drops 47.7 / 43.5 RPM at 1796.1) | 2 |
+| takeoff_vy | 76.4 kt | 68.9–83.9 |
+| pattern_alt | 1507.9 ft | 1500–1700 |
+| pattern_spd | 73.7 kt | 70–90 |
+| approach_spd | 67.1 kt | 55–80 |
+| touchdown_zone | 69.2 ft past the aim point | 0–400 |
+| touchdown_sink | 1.8 ft/s | 8.6 |
+| chk.after_start, chk.runup | 1 item missed each (−2, −2) | 0 |
+
+Touchdown 1089.2 ft past the threshold, 1.84 ft/s, 49.8 KIAS, 0.61 m left of the centreline; Hobbs 0.2 h, 292 s in the air
+(0.1 h), one landing, stamped.
+
+### The mission checks (ق179): `tests/flight_mission_test.js`, added blocks
+- 1280x800 with a seeded `birjis-v2-progress.flight` (grade C for every graded mission): each of the 13 missions opens
+  `#mission-<id>` (heading = `title_ar`, the placeholder goal, its criteria), «ابدأ» starts it at its first phase in
+  `#play-<id>`, «خروج» back. m1 from cold and dark with the pilot (`start: "before_start", afterStart: "hold"`): the engine
+  running, checklist `item_done` events with `by: "auto"`, items shown done in `.fl-mpanel`; `mission_done`. m5a from the final
+  (`start: "final", kias: true`): debrief grade and points = the mission's result, `touchdown_zone` / `touchdown_sink` = the
+  touchdown event, `approach_spd.measured` ∈ the pilot's airborne KIAS (same sample instants: `MISSION_EVERY` = 4 steps);
+  «أعد» (`[data-db-again]`) on the same page (`window.__mark` kept, attempt + 1); aimed at the threshold (`aim_m: 0`):
+  `touchdown_zone` fails with `td_short`, deducted `score.w_touchdown`, a `criterion_fail` event, the debrief row shows it; the
+  log entries kept after a reload. m6 (`start: "takeoff", glide: true`): `failure_fired { fail: "engine", opens:
+  "em_fail_after_to" }` at `game.mission.efato_agl_ft` ≤ AGL < +3 ft, the list open, the engine stopped 5 s later.
+- 1280x800 with `atlas-fly-best`, `birjis-xp` and a corrupt `birjis-flight-log` seeded: the three old rows on `#logbook`, the
+  corrupt-log note, `state.log === "corrupt"`; m0's grade into the summary; the three raw strings byte-identical after the write
+  and after a reload.
+- m0's «أعد»: the next attempt's defect = `defectOf(missions, 1, attempt)`.
+- 844x390: upright (390x844) the rotate message over a mission, the flight stopped and the stage inert; turned again the
+  mission goes on.
+- visitor: no run of 24 characters or more of the paid game texts (`content/c172/cockpit-modes.json`, read at run time, never
+  printed) in the page or in any same-origin file it loaded.
+`open(o)` takes `init: [[key, value], ...]`, put into `localStorage` before the page's first script, once per tab.
+
+### Measured mission-check numbers (SwiftShader)
+m1: 10 items ticked by themselves, grade S 100. m5a good: A 100, touchdown 106.8 ft past the aim point (1126.8 ft past the
+threshold), 1.7 ft/s, approach 64.5 kt. m5a aimed at the threshold: −878.8 ft, `td_short` −10, A 90. m6: fired at 500.3 ft AGL
+(trigger 500), 407 RPM windmilling 5 s later. 81 checks, about 3 min.
+
+### check.sh
+`node tests/flight_full_test.js` after `flight_circuit_test.js`; `flight_mission_test.js` keeps its place.
+
+### Not done
+The full flight is the only mission flown end to end in the page; m2, m3, m4, m5b–d, m7 and m8 are started (briefing and first
+phase) but not flown there (m4's circuit is the circuit test's and the full flight's law). The pilot does none of the emergency
+list's items in m6 and is stopped 5 s after the failure. All numbers are SwiftShader in a headless Chromium, not a GPU or a phone.
