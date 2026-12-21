@@ -319,3 +319,127 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the walk-around's covers still on (review B-3): their count on the walk button */
 .fl-ib[data-left]{position:relative}
 .fl-ib[data-left]::after{content:attr(data-left);position:absolute;inset-block-start:-6px;inset-inline-end:-6px;min-inline-size:18px;block-size:18px;padding-inline:4px;border-radius:9px;background:var(--warn);color:var(--bg);font-size:12px;line-height:18px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+/* ---- the missions (Phase 6, core 1, ق170–ق176): the start page's cards, the ladder, the briefing; the stage's top bar and the
+   coach's line, the side panel, the debrief. Logical properties only; Latin figures in <bdi dir="ltr">; targets 44 px */
+.fl-mcard{display:flex;flex-direction:column;gap:8px}
+.fl-mcard > p{margin:0}
+.fl-mcard .btn,.fl-mcard .locked{align-self:flex-start}
+.fl-mcard .locked{margin:4px 0 0;align-self:stretch;padding-block:16px}
+.fl-mc-k{font-weight:600}
+.fl-mis-lock{color:var(--muted);font-size:14px}
+.fl-sub-nav{margin-block:12px 4px}
+.fl-start[data-sub="missions"],.fl-start[data-sub="brief"],.fl-start[data-sub="logbook"]{max-inline-size:760px}
+.fl-start h2:focus{outline:none}
+.fl-start h2:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+/* the ladder: one row per mission (number, title and the line under it, the best grade and the attempts); a locked one is dimmed */
+.fl-ladder h2,.fl-brief h2{margin:0 0 4px;font-size:22px}
+.fl-ladder > p{margin:0 0 12px}
+.fl-mis-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fl-mis{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-block-size:56px;padding-block:10px;padding-inline:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-decoration:none}
+a.fl-mis:hover,a.fl-mis:focus-visible{border-color:var(--accent)}
+a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-mis[aria-disabled="true"]{background:var(--bg2);color:var(--muted)}
+.fl-mis-num{display:inline-grid;place-items:center;inline-size:36px;block-size:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-family:var(--mono);font-weight:700}
+.fl-mis-txt{display:grid;gap:2px;min-inline-size:0}
+.fl-mis-t{font-weight:600}
+.fl-mis-s{color:var(--muted);font-size:14px}
+.fl-mis-g{display:grid;justify-items:center;gap:2px}
+.fl-mis-n{color:var(--muted);font-size:12px;white-space:nowrap}
+/* the briefing */
+.fl-brief{display:grid;gap:8px;letter-spacing:0}
+.fl-brief h3{margin:10px 0 0;font-size:17px}
+.fl-br-k{margin:0;color:var(--muted)}
+.fl-br-goal{margin:0;line-height:1.7}
+.fl-br-wait{padding-block:8px;padding-inline:12px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+.fl-br-wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0}
+.fl-br-wx div{padding-block:8px;padding-inline:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.fl-br-wx dt{color:var(--muted);font-size:14px}
+.fl-br-wx dd{margin:0;font-weight:600}
+.fl-br-crit{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.fl-br-crit li{line-height:1.6}
+.fl-br-rule{display:block;color:var(--muted);font-size:14px}
+.fl-br-more{color:var(--muted);font-size:14px}
+.fl-br-aids{display:grid;gap:6px;margin:6px 0 0;padding-block:10px;padding-inline:12px;border:1px solid var(--line);border-radius:12px}
+.fl-br-aids legend{padding-inline:6px;font-weight:600}
+.fl-br-aids p{margin:0}
+.fl-br-lv{display:flex;align-items:center;gap:10px;min-block-size:44px;cursor:pointer}
+.fl-br-lv input{inline-size:20px;block-size:20px;accent-color:var(--accent);flex:none}
+.fl-br-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:8px}
+.fl-br-btns .btn{min-inline-size:120px}
+/* the play screen: the top bar, the chip and the coach in one stack over the stage's top corner away from the yoke pad (the
+   windshield; no hit buttons there). The stack lets taps through, its button takes them. The stack itself keeps the stage's
+   dir="ltr" (its inline-start is the stage's left, like the controls' overlay); its three children are dir="rtl" */
+.fl-mstack{position:absolute;z-index:4;inset-block-start:8px;inset-inline-start:8px;max-inline-size:min(420px,calc(100% - 200px));display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none;letter-spacing:0}
+.fl-stage:has(.fl-ctl[data-yoke="start"]) .fl-mstack{inset-inline-start:auto;inset-inline-end:8px;align-items:flex-end}
+.fl-stage:has(> .fl-walk:not([hidden])) .fl-mstack,.fl-stage:has(> .fl-radio:not([hidden])) .fl-mstack{display:none}
+.fl-mstack .fl-chip{position:static;margin:0;max-inline-size:100%}
+.fl-mtop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-inline-size:100%;padding-block:6px;padding-inline:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);font-size:15px;line-height:1.45}
+.fl-mtop:empty{display:none}
+.fl-mt-ph{font-weight:700;color:var(--accent)}
+.fl-mt-it{flex:1 1 180px;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.fl-mt-p{padding-inline:8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13px}
+.fl-mt-take{pointer-events:auto;min-block-size:44px;min-inline-size:44px;padding-inline:12px;border:1px solid var(--accent);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.fl-mt-take:hover{background:var(--accent);color:var(--accent-ink)}
+.fl-mt-take:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fl-coach{display:flex;gap:8px;align-items:flex-start;margin:0;max-inline-size:100%;padding-block:8px;padding-inline:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--info) 60%,transparent);background:color-mix(in srgb,var(--panel) 90%,transparent);color:var(--ink);font-size:15px;line-height:1.55}
+.fl-coach[data-cls="warn"]{border-color:color-mix(in srgb,var(--warn) 70%,transparent)}
+.fl-coach[hidden]{display:none}
+.fl-co-k{flex:none}
+.fl-app[data-mission] .fl-toast{inset-block-start:auto;inset-block-end:calc(2 * var(--ct,44px) + 16px)}
+/* the side panel: the phases, the open lists, the securing's covers, the restart */
+.fl-mpanel{display:grid;gap:6px;letter-spacing:0}
+.fl-mpanel:empty{display:none}
+.fl-mp-prog{margin:0;font-size:15px}
+.fl-mp-bar{inline-size:100%;block-size:6px;accent-color:var(--accent)}
+.fl-mp-none{margin:4px 0}
+.fl-mp-inst{display:grid;gap:6px;margin-block-start:8px}
+.fl-mp-inst .btn{justify-content:flex-start}
+.fl-mp-done{margin:0;color:var(--ok)}
+.fl-mp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:6px}
+.fl-mp-btns .btn{min-block-size:44px;font-size:14px}
+/* the debrief over the whole flight screen (a modal dialog): the self-assessment first, then the grade and the criteria */
+.fl-debrief{position:fixed;inset:0;z-index:55;display:grid;place-items:center;overflow:auto;padding:16px;background:color-mix(in srgb,var(--bg) 84%,transparent);letter-spacing:0}
+.fl-debrief[hidden]{display:none}
+.fl-db-box{display:grid;gap:10px;inline-size:min(640px,100%);max-block-size:100%;overflow:auto;overscroll-behavior:contain;padding-block:18px;padding-inline:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
+.fl-db-box h2{margin:0;font-size:20px}
+.fl-db-box h2:focus{outline:none}
+.fl-db-box p{margin:0}
+.fl-db-self{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.fl-db-self .btn{min-block-size:52px}
+.fl-db-top{display:flex;align-items:center;gap:14px}
+.fl-db-g{min-inline-size:56px;block-size:56px;font-size:28px;border-radius:14px}
+.fl-db-pts{font-weight:600}
+.fl-db-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.fl-db-c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px;padding-inline:12px;border:1px solid var(--line);border-inline-start-width:4px;border-radius:10px;background:var(--panel2)}
+.fl-db-c[data-st="bad"]{border-inline-start-color:var(--bad)}
+.fl-db-c[data-st="note"]{border-inline-start-color:var(--warn)}
+.fl-db-c[data-st="ok"]{border-inline-start-color:var(--ok)}
+.fl-db-n{font-weight:600}
+.fl-db-m{grid-column:1;font-size:14px}
+.fl-db-lim{color:var(--muted)}
+.fl-db-r{grid-column:1;color:var(--muted);font-size:13px}
+.fl-db-ded{grid-column:2;grid-row:1;align-self:center;color:var(--bad);font-family:var(--mono);font-weight:700}
+.fl-db-c .chip{grid-column:2;grid-row:1;align-self:center}
+.fl-db-tip{padding-block:8px;padding-inline:12px;border-radius:10px;background:color-mix(in srgb,var(--info) 12%,transparent)}
+.fl-db-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:4px}
+.fl-db-btns .btn{min-block-size:44px;min-inline-size:96px}
+@media (orientation:landscape) and (max-height:480px){
+  /* a phone on its side: the levers take the start side's height and the rudder strip sits over the glareshield (its top at
+     46 % of the stage's height less 44 px), so the stack goes past the levers, stops short of the yoke pad's column and stays
+     above the rudder strip: the top bar is one row (the phase over the item, «خذني إليه» beside them), and while the coach
+     speaks the chip steps aside (the side panel and the coach say what matters then) */
+  .fl-mstack{gap:4px;inset-inline-start:calc(2 * 8px + 2 * 44px + 6px);max-inline-size:calc(100% - (2 * 8px + 2 * 44px + 6px) - (3 * 8px + 44px) - clamp(104px,32vmin,176px))}
+  .fl-stage:has(.fl-ctl[data-yoke="start"]) .fl-mstack{inset-inline-start:auto;inset-inline-end:calc(2 * 8px + 2 * 44px + 6px)}
+  .fl-mtop{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;font-size:13px;line-height:1.35;padding-block:3px;padding-inline:10px}
+  .fl-mt-ph,.fl-mt-it,.fl-mt-p{grid-column:1}
+  .fl-mt-p{justify-self:start}
+  .fl-mt-take{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:13px;padding-inline:10px}
+  .fl-mt-it{-webkit-line-clamp:1}
+  .fl-mstack .fl-chip{font-size:13px;padding-block:2px}
+  .fl-coach{font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
+  .fl-co-t{flex:1;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  .fl-mstack:has(> .fl-coach:not([hidden])) > .fl-chip{display:none}
+  .fl-debrief{padding:8px}
+  .fl-db-box{padding-block:12px;padding-inline:14px;gap:8px}
+  .fl-db-g{min-inline-size:44px;block-size:44px;font-size:22px}
+}

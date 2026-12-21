@@ -1,0 +1,296 @@
+// The mission screens of the flight game as HTML (Phase 6, core 1; docs/flight-contract.md «Phase 6, core (mission screens)»,
+// decisions ق170–ق176): the ladder of missions, the briefing, the play screen's top bar and side panel, the coach's bubble, the
+// debrief. Pure: no DOM, no clock, no storage; main.js puts the strings in the page. Node tests import it (tests/sim/mission_view.test.mjs).
+//
+// The words here are public UI labels (headings, buttons, the names of the phases and of the criteria, the rules' wording around
+// numbers). Every number comes from the values file through P (sim/params.js) or from the mission's own result; numbers, units,
+// grades and identifiers are Latin inside <bdi dir="ltr">. The texts a player reads during a mission (the briefing's goal, the
+// coach's lines, the debrief's tip, the checklist lines) are paid: they come in `texts` (GET /api/cockpit/1 → modes.flight_game and
+// modes.mfd_checklists) and are only read here, never written; without them a placeholder line says so. The page has no English
+// mode: an English twin rides in data-en (and title on icon-only buttons), as SLOW_TXT does in main.js.
+import { CRITERIA, criterionRows } from "../../../sim/score.js";
+import { resolveRef } from "../../../sim/mission.js";
+import { esc, bidi } from "./ui.js";
+
+const NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+const NF0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const NF2 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const isNum = (x) => typeof x === "number" && Number.isFinite(x);
+export const ltr = (s) => `<bdi dir="ltr">${esc(s)}</bdi>`;
+const en = (s) => ` data-en="${esc(s)}"`;
+const fmtN = (x) => (isNum(x) ? NF.format(x) : String(x));
+const span = (x) => (Array.isArray(x) && x.length === 2 && x.every(isNum) ? `${fmtN(x[0])}–${fmtN(x[1])}` : isNum(x) ? fmtN(x) : null);
+
+// ---- the words
+export const PHASE_AR = {
+  preflight: "الفحص الخارجي", before_start: "قبل تشغيل المحرك", start: "تشغيل المحرك", before_taxi: "بعد التشغيل", taxi: "التاكسي",
+  runup: "فحص المحرك قبل الإقلاع", before_takeoff: "قبل الإقلاع", takeoff: "الإقلاع", climb: "الصعود", crosswind: "الضلع العرضي",
+  downwind: "ضلع الريح الخلفية", base: "الضلع القاعدي", approach: "الاقتراب النهائي", go_around: "الإلغاء والصعود", landing: "الهبوط",
+  rollout: "الدحرجة بعد الهبوط", taxi_in: "التاكسي إلى الموقف", shutdown: "إيقاف المحرك", secure: "تأمين الطائرة", cruise: "الطيران المستوي",
+  descent: "النزول", glide: "الانزلاق بلا محرك", done: "انتهت المهمة",
+};
+export const PHASE_EN = {
+  preflight: "Preflight inspection", before_start: "Before engine start", start: "Engine start", before_taxi: "After start", taxi: "Taxi",
+  runup: "Run-up", before_takeoff: "Before takeoff", takeoff: "Takeoff", climb: "Climb", crosswind: "Crosswind leg", downwind: "Downwind leg",
+  base: "Base leg", approach: "Final approach", go_around: "Go-around", landing: "Landing", rollout: "Rollout", taxi_in: "Taxi to the ramp",
+  shutdown: "Shutdown", secure: "Securing", cruise: "Cruise", descent: "Descent", glide: "Power-off glide", done: "Mission over",
+};
+// the checklists' names when the subscriber's texts (mfd_checklists.lists) are not here: the phase words, public UI labels
+export const LIST_AR = {
+  preflight_cabin: "الفحص الخارجي: المقصورة", before_start: "قبل تشغيل المحرك", start: "تشغيل المحرك", after_start: "بعد التشغيل", taxi: "التاكسي",
+  runup: "فحص المحرك", takeoff: "الإقلاع", climb: "الصعود", cruise: "الطيران المستوي", descent: "النزول", before_landing: "قبل الهبوط",
+  after_landing: "بعد الهبوط", securing: "تأمين الطائرة",
+};
+export const listName = (texts, id) => {
+  const t = texts && texts.lists && texts.lists[id];
+  if (t && typeof t.chk_list_ar === "string" && t.chk_list_ar) return bidi(t.chk_list_ar);
+  return esc(LIST_AR[id] || (/^em_/.test(id) ? "قائمة طوارئ" : id));
+};
+// [Arabic, English] of each criterion the missions name (sim/score.js CRITERIA ids)
+export const CRIT = {
+  preflight_defect: ["العطل المزروع: وجدته وأصلحته", "The planted defect found and put right"],
+  preflight_covers: ["الأغطية والمرابط وحواجز العجلات", "Covers, tie-downs and chocks removed"],
+  brake_check: ["فحص الفرامل عند أول حركة", "Brake check as the aircraft starts to move"],
+  taxi_excursion: ["البقاء على الممرات في التاكسي", "Staying on the pavement while taxiing"],
+  hold_short: ["الوقوف قبل خط الانتظار", "Holding short of the hold line"],
+  runup_check: ["فحص المغناطيسين", "The magneto check"],
+  takeoff_vy: ["سرعة الصعود بعد الإقلاع", "Climb speed after takeoff"],
+  pattern_alt: ["ارتفاع الدورة", "Pattern altitude"],
+  pattern_spd: ["سرعة الدورة", "Pattern speed"],
+  approach_spd: ["سرعة الاقتراب", "Approach speed"],
+  goaround_vy: ["سرعة الصعود في الإلغاء", "Go-around climb speed"],
+  best_glide: ["سرعة أفضل انزلاق", "Best glide speed"],
+  touchdown_zone: ["نقطة الملامسة", "Touchdown point"],
+  touchdown_sink: ["معدل النزول عند الملامسة", "Sink rate at touchdown"],
+  tail_strike: ["ضرب الذيل بالمدرج", "Tail strike"],
+  excursion: ["البقاء على المدرج", "Staying on the runway"],
+  nav_alt: ["الارتفاع في الطريق", "Altitude en route"],
+  nav_hdg: ["الاتجاه في الطريق", "Heading en route"],
+  nav_route: ["البعد عن المسار", "Distance off the route"],
+  nav_eta: ["الوقت إلى نقاط الطريق", "Time to the checkpoints"],
+  overspeed: ["السرعة القصوى", "Never-exceed speed"],
+  flap_overspeed: ["سرعة القلابات", "Flap speed"],
+  over_g: ["حمل الجاذبية", "Load factor"],
+  stall: ["الانهيار", "Stall"],
+  crash: ["التحطّم", "Crash"],
+  eng_rpm: ["دورات المحرك", "Engine RPM"],
+  eng_cht: ["حرارة رؤوس الأسطوانات", "Cylinder head temperature"],
+  eng_oil_t: ["حرارة الزيت", "Oil temperature"],
+  eng_oil_p_hi: ["ضغط الزيت (الحد الأعلى)", "Oil pressure (high limit)"],
+  eng_oil_p_lo: ["ضغط الزيت (الحد الأدنى)", "Oil pressure (low limit)"],
+};
+export const critName = (id, texts) => (String(id).startsWith("chk.") ? `قائمة الفحص: ${listName(texts, id.slice(4))}` : esc((CRIT[id] || [id])[0]));
+const critEn = (id) => (String(id).startsWith("chk.") ? `Checklist ${id.slice(4)}` : (CRIT[id] || [id, id])[1]);
+// what a criterion's rule_id (sim/score.js result) means
+export const RULE_AR = {
+  ok: "ضمن الحد", not_judged: "لم يُقَس في هذه الرحلة", out_of_band: "خرج عن المدى أطول من المسموح", brief_out: "خرج قليلاً ثم عاد في وقته",
+  over_limit: "تجاوز الحد", under_limit: "أقل من الحد", limit_event: "وقع التجاوز", crash: "تحطّمت الطائرة", hard_landing: "هبوط عنيف",
+  firm_landing: "هبوط قاسٍ قليلاً", td_short: "لامست قبل المنطقة", td_long: "لامست بعد المنطقة", td_off_runway: "لامست خارج المدرج",
+  brake_late: "فحص الفرامل لم يتم في وقته", past_hold_line: "تجاوزت خط الانتظار", chk_missed: "بنود فاتتك", chk_order: "بنود بغير ترتيبها",
+  chk_unconfirmed: "بنود لم تؤكدها", flare_stall: "انهيار عند التسوية فوق المدرج", defect_missed: "العطل لم يُكتشف أو لم يُصلح",
+  covers_left: "بقي غطاء أو مربط", runup_missed: "لم يُفحص كل مغناطيس وحده",
+};
+export const LEVEL_AR = {
+  all: ["كاملة", "تنبيهات المدرّب وتذكيره بالبند المنتظر، و«خذني إليه»", "Full: warnings, reminders and «take me there»"],
+  some: ["بعضها", "تنبيهات المدرّب و«خذني إليه»، بلا تذكير بالبنود", "Some: warnings and «take me there», no reminders"],
+  none: ["بلا مساعدة", "لا مدرّب ولا «خذني إليه»", "None: no coach, no «take me there»"],
+};
+export const TIME_AR = { day: ["نهار", "Day"], dusk: ["غسق", "Dusk"], night: ["ليل", "Night"] };
+export const SYS_AR = { cold: ["الطائرة باردة ومطفأة", "Cold and dark"], running: ["المحرك يعمل", "Engine running"], air: ["في الجو", "In the air"] };
+// the self-assessment of the debrief (ق174): three answers, before the grade is shown
+export const SELF = [["good", "طرت جيداً", "I flew well"], ["ok", "مقبول، فيه أخطاء", "Fair, some mistakes"], ["hard", "كان صعباً", "It was hard"]];
+export const GRADE_AR = { S: "ممتاز بلا مساعدة", A: "ممتاز", B: "جيد", C: "يحتاج تمريناً" };
+
+/** The start place of a mission, from its teleport name (sim/hook.js teleport; the numbers are the name's own). */
+export function placeOf(tp) {
+  let m;
+  if (!tp) return ["", ""];
+  if (tp === "ramp") return ["الموقف في المطار التدريبي", "The ramp of the training airport"];
+  if ((m = /^rwy_(\w+)$/.exec(tp))) return [`على المدرج ${ltr(m[1])} جاهزاً للإقلاع`, `Lined up on runway ${m[1]}`];
+  if ((m = /^hold_(\w+)$/.exec(tp))) return [`عند خط الانتظار قبل المدرج ${ltr(m[1])}`, `Holding short of runway ${m[1]}`];
+  if ((m = /^final_(\d+)nm_(\w+)$/.exec(tp))) return [`في الاقتراب النهائي للمدرج ${ltr(m[2])}، على بعد ${ltr(m[1] + " NM")}`, `On final for runway ${m[2]}, ${m[1]} NM out`];
+  if ((m = /^downwind_(\w+)$/.exec(tp))) return [`في ضلع الريح الخلفية للمدرج ${ltr(m[1])}`, `On the downwind leg of runway ${m[1]}`];
+  if ((m = /^cruise_(\d+)$/.exec(tp))) return [`في الجو على ${ltr(m[1] + " ft")}`, `In the air at ${m[1]} ft`];
+  return [ltr(tp), tp];
+}
+
+// ---- the rules of the criteria (the briefing), from the values file
+const unitOf = (P, row) => (row && P.has(row) ? String(P.entry(row).unit || "") : "");
+const verifiedRows = (P, id, ctx) => {
+  const d = CRITERIA[id];
+  if (!d) return true;
+  return criterionRows(d, ctx || {}).every((k) => P.has(k) && P.entry(k).verified === true);
+};
+const tol = (P, row) => {
+  const v = P.v(row), u = unitOf(P, row);
+  if (!Array.isArray(v)) return ltr(`${fmtN(v)} ${u}`.trim());
+  const [lo, hi] = v;
+  return ltr(-lo === hi ? `±${fmtN(hi)} ${u}` : `+${fmtN(hi)} / ${fmtN(lo)} ${u}`);
+};
+const row = (P, k, i) => { const v = P.v(k), x = i === undefined ? v : v[i]; return ltr(`${fmtN(x)} ${unitOf(P, k)}`.trim()); };
+/** ruleHTML(id, P, ctx) → the rule of one criterion in Arabic, its numbers from the rows (ctx: tpa_ft, cruise_ft of the mission) */
+export function ruleHTML(id, P, ctx = {}) {
+  if (String(id).startsWith("chk.")) return id === "chk.*" ? "كل قوائم الفحص التي تفتحها المراحل: بنودها كلها وبترتيبها" : "بنود القائمة كلها وبترتيبها؛ البنود اليدوية لا تُخصم";
+  const d = CRITERIA[id];
+  if (!d) return "";
+  switch (id) {
+    case "takeoff_vy": case "goaround_vy": return `السرعة ${ltr("Vy")} (${row(P, "spd.vy_sl")} عند مستوى البحر) بفرق ${tol(P, d.acs)}`;
+    case "pattern_alt": return isNum(ctx.tpa_ft) ? `ارتفاع الدورة ${ltr(NF0.format(ctx.tpa_ft) + " ft")} بفرق ${tol(P, d.acs)}` : `ارتفاع الدورة بفرق ${tol(P, d.acs)}`;
+    case "pattern_spd": return `سرعة ضلع الريح الخلفية ${row(P, "game.pattern.downwind_kias")} بفرق ${tol(P, d.acs)}`;
+    case "approach_spd": return `سرعة الاقتراب في الدليل (${ltr(span(P.v("spd.approach_flaps_full")) + " " + unitOf(P, "spd.approach_flaps_full"))} بالقلابات كاملة) بفرق ${tol(P, d.acs)}`;
+    case "best_glide": return `سرعة أفضل انزلاق ${row(P, "spd.best_glide")} بفرق ${tol(P, d.acs)}`;
+    case "nav_alt": return isNum(ctx.cruise_ft) ? `ارتفاع الطريق ${ltr(NF0.format(ctx.cruise_ft) + " ft")} بفرق ${tol(P, d.acs)}` : `ارتفاع الطريق بفرق ${tol(P, d.acs)}`;
+    case "nav_hdg": return `اتجاه كل ضلع بفرق ${tol(P, d.acs)}`;
+    case "nav_route": return `ابقَ ضمن ${row(P, d.acs)} من المسار`;
+    case "nav_eta": return `صل كل نقطة خلال ${row(P, d.acs)} من الوقت المقدّر`;
+    case "touchdown_zone": { const [lo, hi] = P.v(d.acs); return `الملامسة من نقطة التصويب إلى ${ltr(`${fmtN(hi - lo)} ${unitOf(P, d.acs)}`)} بعدها`; }
+    case "touchdown_sink": return `معدل النزول عند الملامسة دون ${row(P, "limit.sink_fps")}`;
+    case "brake_check": return `اضغط الفرامل خلال ${row(P, "score.brake_check_s")} من أول حركة`;
+    case "hold_short": return "لا يتجاوز أي جزء من الطائرة خط الانتظار";
+    case "runup_check": return `كل مغناطيس وحده عند ${row(P, "engine.runup_rpm")}`;
+    case "preflight_defect": return "اعثر على العطل المزروع في الجولة وأصلحه قبل الركوب";
+    case "preflight_covers": return "انزع كل غطاء ومربط وحاجز قبل الركوب";
+    case "tail_strike": return "لا يلمس الذيل المدرج";
+    case "excursion": return "لا تخرج عن المدرج";
+    case "taxi_excursion": return "لا تخرج عن الممرات والمدرج";
+    case "overspeed": return `لا تتجاوز ${row(P, "spd.vne")}`;
+    default: return "";
+  }
+}
+/** The criteria a briefing names (ق172): the mission's own first three (the limits set "@limits" told apart in one line). */
+export function mainCriteria(def, n = 3) {
+  const own = (def && def.criteria ? def.criteria : []).filter((c) => typeof c === "string" && !c.startsWith("@"));
+  return { ids: own.slice(0, n), more: Math.max(0, own.length - n), limits: !!(def && def.criteria && def.criteria.includes("@limits")) };
+}
+
+// ---- the ladder (ق171)
+/** ladderHTML({ missions, P, summary, isOpen }) → the ladder of graded missions: the number, the title, a line under it, the best
+ *  grade and the attempts (the logbook's summary), a lock with the mission it waits for */
+export function ladderHTML({ missions, P, summary = null, isOpen = () => true }) {
+  const list = (missions.missions || []).filter((m) => m.graded !== false);
+  const byId = new Map(list.map((m) => [m.id, m]));
+  const rows = list.map((m) => {
+    const s = summary && summary.missions && summary.missions[m.id];
+    const open = isOpen(m.id);
+    const wind = m.weather && m.weather.wind ? (() => { try { return resolveRef(P, m.weather.wind.kt); } catch { return null; } })() : null;
+    const sub = isNum(wind) ? `ريح جانبية ${ltr(NF0.format(wind) + " kt")}` : `${esc((SYS_AR[m.start && m.start.sys] || [""])[0])}${m.start && m.start.teleport ? " · " + placeOf(m.start.teleport)[0] : ""}`;
+    const grade = s && s.best ? `<span class="fl-log-g fl-log-g-${s.best.toLowerCase()}" aria-label="أفضل درجة ${esc(s.best)}">${ltr(s.best)}</span>` : `<span class="fl-log-g fl-log-g-none" aria-label="بلا درجة بعد">—</span>`;
+    const tries = s && s.n ? `<span class="fl-mis-n">${ltr(NF0.format(s.n))} ${s.n === 1 ? "محاولة" : "محاولات"}</span>` : "";
+    const after = m.unlock && byId.get(m.unlock.after);
+    const lock = open ? "" : `<span class="fl-mis-lock"><span aria-hidden="true">🔒</span> بعد «${esc(after ? after.title_ar : m.unlock.after)}» بدرجة ${ltr(m.unlock.min_grade || "C")} أو أعلى</span>`;
+    const inner = `<span class="fl-mis-num">${ltr(String(m.n))}</span><span class="fl-mis-txt"><span class="fl-mis-t"${en(m.title_en)}>${esc(m.title_ar)}</span><span class="fl-mis-s">${sub}</span>${lock}</span><span class="fl-mis-g">${grade}${tries}</span>`;
+    return `<li>${open ? `<a class="fl-mis" href="#mission-${esc(m.id)}" data-mission="${esc(m.id)}">${inner}</a>` : `<div class="fl-mis" data-mission="${esc(m.id)}" aria-disabled="true">${inner}</div>`}</li>`;
+  });
+  return `<section class="fl-ladder" aria-labelledby="flLadT"><h2 id="flLadT"${en("Missions")}>المهمات</h2><p class="muted">كل مهمة تُفتح بعد سابقتها بدرجة <bdi dir="ltr">C</bdi> أو أعلى. الدرجة من <bdi dir="ltr">100</bdi> نقطة: <bdi dir="ltr">S</bdi> ثم <bdi dir="ltr">A</bdi> ثم <bdi dir="ltr">B</bdi> ثم <bdi dir="ltr">C</bdi>.</p><ol class="fl-mis-list">${rows.join("")}</ol></section>`;
+}
+
+// ---- the briefing (ق172)
+/** briefHTML({ def, P, texts, setup, qnh_inhg, time, aids, paid, ctx }) → the briefing: the goal (paid, or a placeholder), the
+ *  weather (the mission's wind from setup(), the field's QNH, the time of day of the settings), the start, the three criteria with
+ *  their rules, the aid levels, «ابدأ». texts = modes.flight_game, mfd = modes.mfd_checklists (the lists' names) */
+export function briefHTML({ def, P, texts = null, mfd = null, setup = null, qnh_inhg = null, time = "day", aids = "all", ctx = {}, attempt = 1 }) {
+  const fg = texts && texts.missions && texts.missions[def.id];
+  const goal = fg && typeof fg.fg_brief_ar === "string" && fg.fg_brief_ar
+    ? `<p class="fl-br-goal"${en(typeof fg.fg_brief_en === "string" ? fg.fg_brief_en : "")}>${bidi(fg.fg_brief_ar)}</p>`
+    : `<p class="fl-br-goal fl-br-wait" data-placeholder>نص الإيجاز لم يصل من الخادم بعد. المعايير والطقس أدناه كاملة، ويمكنك البدء.</p>`;
+  const w = setup && setup.wind;
+  const wind = w && isNum(w.kt) && w.kt > 0 ? `من ${ltr(String(Math.round(w.dir_deg)).padStart(3, "0") + "°")} بسرعة ${ltr(NF0.format(w.kt) + " kt")}` : "هادئة";
+  const qnh = isNum(qnh_inhg) ? ltr(NF2.format(qnh_inhg) + " inHg") : "—";
+  const [tAr, tEn] = TIME_AR[time] || TIME_AR.day;
+  const st = def.start || {}, [pl] = placeOf(st.teleport), [sy] = SYS_AR[st.sys] || [""];
+  const mc = mainCriteria(def);
+  const crit = mc.ids.map((id) => {
+    const note = verifiedRows(P, id, ctx) ? "" : ' <span class="chip warn" title="Not deducted: its limit is under review" data-en="Note only">ملاحظة فقط</span>';
+    const r = ruleHTML(id, P, ctx);
+    return `<li data-crit="${esc(id)}"><strong${en(critEn(id))}>${critName(id, mfd)}</strong>${note}${r ? `<span class="fl-br-rule">${r}</span>` : ""}</li>`;
+  }).join("");
+  const extra = (mc.more ? `<li class="fl-br-more">و${ltr(String(mc.more))} ${mc.more === 1 ? "معيار آخر" : "معايير أخرى"} تظهر في التقييم.</li>` : "")
+    + (mc.limits ? `<li class="fl-br-more">وحدود الطائرة والمحرك طوال المهمة: السرعة القصوى، سرعة القلابات، حمل الجاذبية، الانهيار، المحرك.</li>` : "");
+  const levels = ((def.aids && def.aids.levels) || ["all", "some", "none"]).map((k) => `<label class="fl-br-lv"><input type="radio" name="aids" value="${esc(k)}"${k === aids ? " checked" : ""}> <span><strong${en((LEVEL_AR[k] || [k, k, k])[2])}>${esc((LEVEL_AR[k] || [k])[0])}</strong>: ${esc((LEVEL_AR[k] || ["", ""])[1])}</span></label>`).join("");
+  return `<section class="fl-brief" aria-labelledby="flBrT">
+<p class="fl-br-k"><span${en("Mission")}>المهمة</span> ${ltr(String(def.n))}${attempt > 1 ? ` · <span${en("Attempt")}>المحاولة</span> ${ltr(String(attempt))}` : ""}</p>
+<h2 id="flBrT"${en(def.title_en)}>${esc(def.title_ar)}</h2>
+<h3${en("Goal")}>الهدف</h3>${goal}
+<h3${en("Weather and start")}>الطقس والبداية</h3>
+<dl class="fl-br-wx"><div><dt${en("Wind")}>الريح</dt><dd>${wind}</dd></div><div><dt${en("Altimeter")}>الضغط <span class="fl-log-note">(${ltr("QNH")})</span></dt><dd>${qnh}</dd></div><div><dt${en("Time of day")}>الوقت</dt><dd${en(tEn)}>${esc(tAr)}</dd></div><div><dt${en("Start")}>البداية</dt><dd>${esc(sy)}${pl ? "، " + pl : ""}</dd></div></dl>
+<h3${en("How you are graded")}>كيف تُقيَّم</h3><ul class="fl-br-crit">${crit}${extra}</ul>
+<fieldset class="fl-br-aids"><legend${en("Aids")}>المساعدة</legend>${levels}<p class="fl-log-note">الدرجة ${ltr("S")} تحتاج مهمة بلا تذكير ولا «خذني إليه».</p></fieldset>
+<div class="fl-br-btns"><button type="button" class="btn" data-go${en("Start")}>ابدأ</button><a class="btn ghost" href="#missions" data-nav${en("All missions")}>كل المهمات</a></div>
+</section>`;
+}
+
+// ---- the play screen (ق173)
+/** itemHTML(cur, { texts, byId, fmt }) → the text of the checklist item the pilot is on: the subscriber's line (and its action),
+ *  else the name of its control (public), else its id */
+export function itemHTML(cur, { texts = null, byId = null, fmt = bidi } = {}) {
+  if (!cur || !cur.item) return "";
+  const L = texts && texts.lines && texts.lines[cur.item];
+  if (L && typeof L.chk_line_ar === "string" && L.chk_line_ar) return `${fmt(L.chk_line_ar)}${typeof L.chk_act_ar === "string" && L.chk_act_ar ? `: <span class="fl-chk-a">${fmt(L.chk_act_ar)}</span>` : ""}`;
+  const c = byId && cur.control && byId.get(cur.control);
+  return c && c.name_ar ? bidi(c.name_ar) : ltr(cur.item);
+}
+/** topHTML({ phase, item, take, walk }) → the stage's top bar: the phase, the item (or the walk-around's progress), «خذني إليه» */
+export function topHTML({ phase, itemHtml = "", take = false, walk = null, paused = false }) {
+  const ph = `<span class="fl-mt-ph"${en(PHASE_EN[phase] || phase || "")}>${esc(PHASE_AR[phase] || phase || "")}</span>`;
+  const what = walk ? `<span class="fl-mt-it">الجولة: ${ltr(`${walk.marked}/${walk.total}`)} نقطة</span>` : itemHtml ? `<span class="fl-mt-it">${itemHtml}</span>` : "";
+  return `${ph}${what}${paused ? `<span class="fl-mt-p"${en("Paused")}>متوقف</span>` : ""}${take ? `<button type="button" class="fl-mt-take" data-take${en("Take me there")}>خذني إليه</button>` : ""}`;
+}
+/** coachHTML(line, texts) → the coach's line: the subscriber's words for its rule, else a placeholder */
+export function coachHTML(line, texts = null) {
+  if (!line) return "";
+  const t = texts && texts.coach && texts.coach[line.rule];
+  const words = t && typeof t.fg_line_ar === "string" && t.fg_line_ar ? bidi(t.fg_line_ar) : `<span data-placeholder>${line.cls === "hint" ? "تذكير" : "تنبيه"} من المدرّب (نصّه لم يصل من الخادم)</span>`;
+  const enW = t && typeof t.fg_line_en === "string" ? t.fg_line_en : "";
+  return `<span class="fl-co-k" aria-hidden="true">${line.cls === "hint" ? "💡" : "⚠"}</span><span class="fl-co-t"${en(enW)}>${words}</span>`;
+}
+/** progressHTML(state) → the mission's phases as a short line: «المرحلة 3 من 9» and a bar */
+export function progressHTML(st) {
+  if (!st || !Array.isArray(st.phases) || !st.phases.length) return "";
+  const list = st.phases.filter((p) => p !== "done"), i = Math.max(0, list.indexOf(st.phase));
+  const n = st.phase === "done" ? list.length : i + 1;
+  return `<p class="fl-mp-prog"><span>المرحلة ${ltr(`${n}/${list.length}`)}</span>: <strong${en(PHASE_EN[st.phase] || "")}>${esc(PHASE_AR[st.phase] || st.phase || "")}</strong></p><progress class="fl-mp-bar" max="${list.length}" value="${n}" aria-hidden="true"></progress>`;
+}
+
+// ---- the debrief (ق174)
+const LIMITS_HINT = new Set(["overspeed", "flap_overspeed", "over_g", "stall", "crash", "eng_rpm", "eng_cht", "eng_oil_t", "eng_oil_p_hi", "eng_oil_p_lo"]);
+function measuredHTML(c, P) {
+  const id = c.id;
+  if (id === "preflight_defect") return c.measured === 1 ? "أُصلح" : c.measured === 0 ? "لم يُصلح" : "—";
+  if (id === "preflight_covers") return isNum(c.measured) ? `${ltr(NF0.format(c.measured))} بقي` : "—";
+  if (id === "runup_check") return isNum(c.measured) ? `${ltr(`${NF0.format(c.measured)}/2`)}` : "—";
+  if (id.startsWith("chk.")) return isNum(c.measured) ? `${ltr(NF0.format(c.measured))} فاتك` : "—";
+  if (id === "crash") return c.measured ? ltr(String(c.measured)) : "—";
+  const d = CRITERIA[id] || {};
+  const u = d.kind === "band" || d.kind === "touchdown" ? unitOf(P, d.acs) : d.kind === "sink" ? unitOf(P, "limit.sink_fps") : d.kind === "brake" ? unitOf(P, "score.brake_check_s")
+    : (d.kind === "max" || d.kind === "min") ? unitOf(P, Array.isArray(d.limit) ? d.limit[0] : d.limit) : d.kind === "event" && d.limit ? unitOf(P, d.limit)
+    : id === "hold_short" ? "ft" : id === "nav_route" || id === "nav_eta" ? unitOf(P, d.acs) : "";
+  const m = span(c.measured), l = span(c.limit);
+  return `${m != null ? ltr(`${m} ${u}`.trim()) : "—"}${l != null ? ` <span class="fl-db-lim">(الحد ${ltr(`${l} ${u}`.trim())})</span>` : ""}`;
+}
+/** debriefHTML({ def, result, step, self, texts, P, saved, next, crit }) → the debrief: first «كيف كان طيرانك؟», then the grade,
+ *  each criterion judged (measured, limit, rule, the points it cost, «ملاحظة» when its row is not verified), one tip, the logbook */
+export function debriefHTML({ def, result, step = "self", self = null, texts = null, P, saved = null, next = null, mfd = null }) {
+  const head = `<h2 id="flDbT"${en("Debrief: " + def.title_en)}>التقييم: ${esc(def.title_ar)}</h2>`;
+  if (step === "self") {
+    return `${head}<p id="flDbD"${en("Before the grade: how did you fly?")}>قبل الدرجة: كيف كان طيرانك برأيك؟</p><div class="fl-db-self" role="group" aria-labelledby="flDbD">${SELF.map(([k, ar, e]) => `<button type="button" class="btn ghost" data-self="${k}"${en(e)}>${esc(ar)}</button>`).join("")}</div>`;
+  }
+  const r = result || { points: null, grade: null, criteria: [] };
+  const judged = (r.criteria || []).filter((c) => c.rule_id !== "not_judged");
+  const quiet = judged.filter((c) => LIMITS_HINT.has(c.id) && c.pass !== false && !c.coach);
+  const shown = judged.filter((c) => !quiet.includes(c)).sort((a, b) => (a.pass === false ? 0 : a.coach ? 1 : 2) - (b.pass === false ? 0 : b.coach ? 1 : 2));
+  const notJudged = (r.criteria || []).length - judged.length;
+  const rows = shown.map((c) => {
+    const cls = c.pass === false ? "bad" : c.coach ? "note" : "ok";
+    const ded = c.deducted > 0 ? `<span class="fl-db-ded">${ltr("-" + NF0.format(c.deducted))}</span>` : c.pass === false && !c.verified ? '<span class="chip warn" title="Not deducted: its limit is under review" data-en="Note only">ملاحظة فقط</span>' : "";
+    return `<li class="fl-db-c" data-crit="${esc(c.id)}" data-st="${cls}"><span class="fl-db-n"${en(critEn(c.id))}>${critName(c.id, mfd)}</span><span class="fl-db-m">${measuredHTML(c, P)}</span><span class="fl-db-r">${esc(RULE_AR[c.rule_id] || c.rule_id)}</span>${ded}</li>`;
+  }).join("");
+  const fg = texts && texts.missions && texts.missions[def.id];
+  const tip = fg && typeof fg.fg_tip_ar === "string" && fg.fg_tip_ar ? `<p class="fl-db-tip"${en(typeof fg.fg_tip_en === "string" ? fg.fg_tip_en : "")}><strong>نصيحة:</strong> ${bidi(fg.fg_tip_ar)}</p>`
+    : `<p class="fl-db-tip" data-placeholder><strong>نصيحة:</strong> نص النصيحة لم يصل من الخادم بعد.</p>`;
+  const selfW = (SELF.find((x) => x[0] === self) || [null, ""])[1];
+  const g = r.grade || "—";
+  const log = saved == null ? "" : saved.ok ? `<p class="fl-db-log">كُتبت الرحلة في دفتر الطيار${saved.stamp ? ' <span class="fl-log-stamp">مختومة: الطائرة مؤمّنة</span>' : ""}.</p>` : `<p class="fl-db-log fl-log-warn">تعذّر حفظ الرحلة في دفتر الطيار على هذا الجهاز.</p>`;
+  return `${head}<div class="fl-db-top"><span class="fl-db-g fl-log-g fl-log-g-${esc(String(g).toLowerCase())}" aria-label="الدرجة ${esc(g)}">${ltr(g)}</span><div><p class="fl-db-pts">${isNum(r.points) ? `${ltr(`${NF0.format(r.points)}/100`)} نقطة` : ""}${GRADE_AR[g] ? ` · ${esc(GRADE_AR[g])}` : ""}</p>${selfW ? `<p class="fl-log-note">قيّمت طيرانك: ${esc(selfW)}</p>` : ""}${r.aids ? `<p class="fl-log-note">استعملت المساعدة ${ltr(NF0.format(r.aids))} ${r.aids === 1 ? "مرة" : "مرات"}.</p>` : ""}</div></div>
+<ul class="fl-db-list">${rows || '<li class="fl-db-c" data-st="ok">لم يُقَس شيء في هذه الرحلة.</li>'}</ul>${quiet.length ? `<p class="fl-log-note">حدود الطائرة والمحرك: لم تتجاوز أياً منها (${ltr(String(quiet.length))}).</p>` : ""}${notJudged ? `<p class="fl-log-note">${ltr(String(notJudged))} ${notJudged === 1 ? "معيار لم يُقَس" : "معايير لم تُقَس"} في هذه الرحلة.</p>` : ""}
+${tip}${log}<div class="fl-db-btns"><button type="button" class="btn" data-db-again${en("Again")}>أعد</button>${next ? `<button type="button" class="btn ghost" data-db-next="${esc(next.id)}"${en("Next: " + next.title_en)}>التالي: ${esc(next.title_ar)}</button>` : `<button type="button" class="btn ghost" data-db-log${en("Logbook")}>دفتر الطيار</button>`}<button type="button" class="btn ghost" data-db-leave${en("Exit")}>خروج</button></div>`;
+}

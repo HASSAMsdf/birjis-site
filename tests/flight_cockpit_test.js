@@ -414,7 +414,7 @@ async function mfdChk(pg) {
     // ---- start screen
     const startUi = await pg.evaluate(() => ({ cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent), soon: document.querySelectorAll('.fl-soon[aria-disabled="true"]').length,
       links: [...document.querySelectorAll('.fl-start a')].map((a) => a.getAttribute('href')), notice: (document.getElementById('flNotice') || {}).textContent || '' }));
-    ok(same(startUi.cards, ['القمرة', 'طيران حر']) && startUi.soon === 0, `${tag} start: the cockpit card and the free flight card, no «قريباً» card (ق138) ${JSON.stringify(startUi.cards)}`);
+    ok(same(startUi.cards, ['القمرة', 'المهمات', 'رحلة كاملة', 'طيران حر', 'دفتر الطيار']) && startUi.soon === 0, `${tag} start: the cockpit, the missions, the full flight, free flight and the logbook (ق171), no «قريباً» card (ق138) ${JSON.stringify(startUi.cards)}`);
     ok(startUi.links.includes('/c172/') && startUi.links.includes('/c172/cockpit/') && /ليست بيانات تشغيل/.test(startUi.notice), `${tag} start: links /c172/ and /c172/cockpit/, and the notice`);
     await pg.click('[data-enter]');
     await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });

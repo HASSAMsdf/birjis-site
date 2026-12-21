@@ -1,0 +1,158 @@
+// node tests/sim/index.mjs : site/v2/flight/mission_view.js (Phase 6, core 1; decisions ق170–ق176): the ladder's locks and best
+// grades, the briefing with and without the subscriber's texts (placeholder words here, never the real ones), its numbers from the
+// values file in <bdi dir="ltr">, the top bar, the coach's line, the debrief's two steps and its criteria, escaping; the module
+// writes no paid key (it only reads them).
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { makeParams } from "../../sim/params.js";
+import { unlocked, createMission } from "../../sim/mission.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, listName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
+
+const ROOT = fileURLToPath(new URL("../../", import.meta.url));
+const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
+const VALUES = J("data/c172s-training-values.json"), MISSIONS = J("data/missions.json"), WORLD = J("data/world.json"), CHECKLISTS = J("data/checklists.json");
+const P = makeParams(VALUES);
+const def = (id) => MISSIONS.missions.find((m) => m.id === id);
+// placeholder paid texts: the real keys, words of no meaning
+const TEXTS = { missions: { m0_walkaround: { fg_brief_ar: "هدف تجريبي <b>", fg_brief_en: "Placeholder goal", fg_tip_ar: "نصيحة تجريبية", fg_tip_en: "Placeholder tip" } }, coach: { item_waiting: { fg_line_ar: "سطر تجريبي", fg_line_en: "Placeholder line" } } };
+const MFD = { lists: { before_start: { chk_list_ar: "قائمة تجريبية", chk_list_en: "Placeholder list" } }, lines: { seats: { chk_line_ar: "بند تجريبي", chk_act_ar: "افحص" } } };
+const bdis = (h) => [...h.matchAll(/<bdi([^>]*)>([^<]*)<\/bdi>/g)].map((m) => ({ attr: m[1], text: m[2] }));
+const arDigits = /[\u0660-\u0669\u06F0-\u06F9]/;
+
+test("the ladder: every graded mission, the first open on an empty logbook, a lock naming the one before, the best grade", () => {
+  const graded = MISSIONS.missions.filter((m) => m.graded !== false);
+  const empty = ladderHTML({ missions: MISSIONS, P, summary: null, isOpen: (id) => unlocked(MISSIONS, id, {}) });
+  assert.equal((empty.match(/class="fl-mis"/g) || []).length, graded.length);
+  assert.equal((empty.match(/<a class="fl-mis"/g) || []).length, 1);
+  assert.match(empty, /<a class="fl-mis" href="#mission-m0_walkaround"/);
+  assert.match(empty, /aria-disabled="true"/);
+  assert.match(empty, /بعد «الفحص الخارجي» بدرجة <bdi dir="ltr">C<\/bdi>/);
+  assert.ok(!empty.includes("free"), "free flight is not on the ladder");
+  const grades = { m0_walkaround: "B" };
+  const sum = { missions: { m0_walkaround: { best: "B", n: 2 } } };
+  const one = ladderHTML({ missions: MISSIONS, P, summary: sum, isOpen: (id) => unlocked(MISSIONS, id, grades) });
+  assert.equal((one.match(/<a class="fl-mis"/g) || []).length, 2);
+  assert.match(one, /fl-log-g-b" aria-label="أفضل درجة B"><bdi dir="ltr">B<\/bdi>/);
+  assert.match(one, /<bdi dir="ltr">2<\/bdi> محاولات/);
+  // the crosswind missions say their wind from the values file
+  const kt = P.v("game.mission.xwind_kt");
+  assert.ok(one.includes(`ريح جانبية <bdi dir="ltr">${kt[1]} kt</bdi>`), "m5b's wind");
+  assert.ok(!arDigits.test(one), "Latin digits only");
+});
+
+test("the briefing: the subscriber's goal or a placeholder, the weather, three criteria with their rows' numbers, the aids", () => {
+  const d = def("m3_takeoff");
+  const setup = createMission({ P, missions: MISSIONS, structure: CHECKLISTS, world: WORLD, id: d.id }).setup();
+  const h = briefHTML({ def: d, P, texts: null, setup, qnh_inhg: 29.92, time: "night", aids: "some", ctx: {}, attempt: 3 });
+  assert.match(h, /data-placeholder/);
+  assert.match(h, /<bdi dir="ltr">29\.92 inHg<\/bdi>/);
+  assert.match(h, /data-en="Night">ليل/);
+  assert.match(h, /الريح<\/dt><dd>هادئة/);
+  assert.match(h, /<bdi dir="ltr">3<\/bdi>/);   // the attempt
+  const mc = mainCriteria(d);
+  assert.deepEqual(mc.ids, ["takeoff_vy", "excursion", "chk.takeoff"]);
+  for (const id of mc.ids) assert.ok(h.includes(`data-crit="${id}"`), id);
+  const vy = P.v("spd.vy_sl"), tol = P.v("acs.takeoff_vy_kt");
+  assert.ok(h.includes(`<bdi dir="ltr">${vy} ${P.entry("spd.vy_sl").unit}</bdi>`), "Vy from the values file");
+  assert.ok(h.includes(`+${tol[1]} / ${tol[0]} ${P.entry("acs.takeoff_vy_kt").unit}`), "the tolerance from the ACS row");
+  assert.match(h, /وحدود الطائرة والمحرك/);   // "@limits"
+  assert.match(h, /<input type="radio" name="aids" value="some" checked>/);
+  assert.equal((h.match(/name="aids"/g) || []).length, 3);
+  assert.match(h, /data-go/);
+  assert.match(h, /href="#missions" data-nav/);
+  for (const b of bdis(h)) assert.equal(b.attr, ' dir="ltr"', b.text);
+  assert.ok(!arDigits.test(h));
+  // the subscriber's goal, escaped; a crosswind mission's wind from its rows
+  const w = def("m5c_xwind"), su = createMission({ P, missions: MISSIONS, structure: CHECKLISTS, world: WORLD, id: w.id }).setup();
+  const h2 = briefHTML({ def: def("m0_walkaround"), P, texts: TEXTS, setup: null, qnh_inhg: 29.92 });
+  assert.match(h2, /هدف تجريبي &lt;<bdi class="fl-nw">b<\/bdi>&gt;/);   // escaped (the Latin run in its own bdi)
+  assert.ok(!h2.includes("<b>"));
+  assert.match(h2, /data-en="Placeholder goal"/);
+  const h3 = briefHTML({ def: w, P, setup: su, qnh_inhg: 29.92 });
+  assert.ok(h3.includes(`<bdi dir="ltr">${P.v("game.mission.xwind_kt")[2]} kt</bdi>`), "m5c's wind speed");
+});
+
+test("the rules: every criterion a briefing can name has its numbers from the rows, no free number", () => {
+  const ids = new Set();
+  for (const m of MISSIONS.missions) for (const c of m.criteria || []) if (!String(c).startsWith("@")) ids.add(c);
+  for (const id of ids) {
+    const r = ruleHTML(id, P, { tpa_ft: 1000, cruise_ft: 4500 });
+    assert.ok(typeof r === "string", id);
+    // every number in the rule is inside a <bdi dir="ltr">
+    const outside = r.replace(/<bdi dir="ltr">[^<]*<\/bdi>/g, "");
+    assert.ok(!/\d/.test(outside), `${id}: a number outside <bdi>: ${outside}`);
+  }
+  assert.equal(ruleHTML("touchdown_sink", P), `معدل النزول عند الملامسة دون <bdi dir="ltr">${P.v("limit.sink_fps")} ${P.entry("limit.sink_fps").unit}</bdi>`);
+  assert.equal(ruleHTML("brake_check", P), `اضغط الفرامل خلال <bdi dir="ltr">${P.v("score.brake_check_s")} ${P.entry("score.brake_check_s").unit}</bdi> من أول حركة`);
+});
+
+test("the top bar, the item, the coach, the progress", () => {
+  const t = topHTML({ phase: "before_start", itemHtml: "x", take: true, paused: true });
+  assert.match(t, new RegExp(PHASE_AR.before_start));
+  assert.match(t, new RegExp(`data-en="${PHASE_EN.before_start}"`));
+  assert.match(t, /data-take/);
+  assert.match(t, /متوقف/);
+  assert.ok(!topHTML({ phase: "taxi", take: false }).includes("data-take"));
+  assert.match(topHTML({ phase: "preflight", walk: { marked: 3, total: 17 } }), /<bdi dir="ltr">3\/17<\/bdi>/);
+  // the item: the subscriber's line, else the control's public name, else its id
+  const byId = new Map([["seats_ctl", { name_ar: "المقاعد" }]]);
+  assert.match(itemHTML({ item: "seats", control: "seats_ctl" }, { texts: MFD, byId }), /بند تجريبي: <span class="fl-chk-a">افحص<\/span>/);
+  assert.equal(itemHTML({ item: "zz", control: "seats_ctl" }, { texts: MFD, byId }), "المقاعد");
+  assert.equal(itemHTML({ item: "zz_1", control: null }, {}), '<bdi dir="ltr">zz_1</bdi>');
+  assert.equal(itemHTML(null), "");
+  assert.match(coachHTML({ rule: "item_waiting", cls: "hint" }, TEXTS), /سطر تجريبي/);
+  assert.match(coachHTML({ rule: "stall_horn", cls: "warn" }, TEXTS), /data-placeholder>تنبيه من المدرّب/);
+  assert.equal(coachHTML(null, TEXTS), "");
+  assert.equal(listName(MFD, "before_start"), "قائمة تجريبية");
+  assert.equal(listName(null, "before_start"), "قبل تشغيل المحرك");
+  const pr = progressHTML({ phase: "taxi", phases: ["before_taxi", "taxi", "runup", "done"] });
+  assert.match(pr, /<bdi dir="ltr">2\/3<\/bdi>/);
+  assert.match(pr, /<progress class="fl-mp-bar" max="3" value="2"/);
+  assert.equal(placeOf("rwy_27")[1], "Lined up on runway 27");
+});
+
+test("the debrief: the self-assessment first, then the grade, the criteria sorted, the tip, the logbook line", () => {
+  const d = def("m3_takeoff");
+  const s1 = debriefHTML({ def: d, result: null, step: "self", P });
+  assert.equal((s1.match(/data-self="/g) || []).length, SELF.length);
+  assert.ok(!s1.includes("fl-db-g"), "no grade before the answer");
+  const result = { points: 82, grade: "B", aids: 1, criteria: [
+    { id: "excursion", pass: true, deducted: 0, rule_id: "ok", verified: true, measured: 0, limit: null },
+    { id: "takeoff_vy", pass: false, deducted: 10, rule_id: "out_of_band", verified: true, measured: 81.2, limit: [69, 84] },
+    { id: "overspeed", pass: true, deducted: 0, rule_id: "ok", verified: true, measured: 90, limit: 163 },
+    { id: "chk.takeoff", pass: true, deducted: 0, rule_id: "ok", verified: true, coach: "order", measured: 0 },
+    { id: "tail_strike", rule_id: "not_judged" },
+  ] };
+  const h = debriefHTML({ def: d, result, step: "result", self: "ok", texts: { missions: { m3_takeoff: { fg_tip_ar: "نصيحة <i>" } } }, P, saved: { ok: true, stamp: false }, next: def("m4_pattern") });
+  const order = [...h.matchAll(/data-crit="([^"]+)" data-st="(\w+)"/g)].map((m) => `${m[1]}:${m[2]}`);
+  assert.deepEqual(order, ["takeoff_vy:bad", "chk.takeoff:note", "excursion:ok"]);   // failed → notes → ok; a quiet limit folded
+  assert.match(h, /<bdi dir="ltr">-10<\/bdi>/);
+  assert.match(h, /<bdi dir="ltr">82\/100<\/bdi> نقطة/);
+  assert.match(h, /fl-log-g-b/);
+  assert.match(h, /نصيحة &lt;<bdi class="fl-nw">i<\/bdi>&gt;/);
+  assert.ok(!h.includes("<i>"));
+  assert.match(h, /قيّمت طيرانك: مقبول/);
+  assert.match(h, /كُتبت الرحلة في دفتر الطيار/);
+  assert.match(h, /data-db-next="m4_pattern"/);
+  assert.match(h, /data-db-again/);
+  assert.match(h, /لم تتجاوز أياً منها \(<bdi dir="ltr">1<\/bdi>\)/);
+  assert.match(h, /<bdi dir="ltr">1<\/bdi> معيار لم يُقَس/);
+  assert.ok(!arDigits.test(h));
+  // no next mission: the logbook button; the tip's placeholder; a failed save says so
+  const h2 = debriefHTML({ def: def("m9_full"), result, step: "result", P, saved: { ok: false }, next: null });
+  assert.match(h2, /data-db-log/);
+  assert.match(h2, /fl-db-tip" data-placeholder/);
+  assert.match(h2, /تعذّر حفظ الرحلة/);
+});
+
+test("the mission screens' code reads paid fields and never writes one (the leak tripwire of tests/lib/leak.cjs)", () => {
+  const { TRIP } = createRequire(import.meta.url)("../lib/leak.cjs");
+  for (const f of ["site/v2/flight/mission_view.js", "site/v2/flight/main.js", "site/v2/flight/chk_panel.js"]) {
+    const code = fs.readFileSync(ROOT + f, "utf8");
+    assert.ok(!TRIP.test(code), `${f}: ${(code.match(TRIP) || [])[0]}`);
+    assert.ok(/\.fg_brief_ar|\.chk_line_ar/.test(code) || f !== "site/v2/flight/mission_view.js", "it reads them");
+  }
+});
