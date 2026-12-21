@@ -178,6 +178,20 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
       return out; }, [at, SKIN])); }
   await press("cut"); await settle(200); R.cut = cutOut;
   ok(cutOut.every((c) => !c.noPlane && c.seen >= 10 && c.left.length === 0), `${name}: the cut view at 20/50/80 % takes the lights, antennas and seams on the skin with the skin (${cutOut.map((c) => `${c.at}%: ${c.seen} seen, left ${c.left.join("/") || "none"}`).join("; ")})`);
+  // the standard views frame the whole aircraft between the stage's edges and the tool bar (the picture boards: on a phone the side view cut off the nose and
+  // the tail, the top view the wing tips): every drawn vertex of the aircraft, projected, lies inside the stage and above the bar
+  const frames = [];
+  for (const vw of ["general", "front", "side", "top"]) { await set("view", vw); await settle(300);
+    frames.push(await ev((vw) => { const V = __v3d, cam = V.camera, cr = V.renderer.domElement.getBoundingClientRect(), bar = document.querySelector("#v3d .vbar").getBoundingClientRect(), w = new cam.position.constructor();
+      let root = V.parts.fuselage; while (root.parent && root.parent !== V.scene) root = root.parent; V.scene.updateMatrixWorld(true); cam.updateMatrixWorld(true);
+      const drawn = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; }; const b = [Infinity, -Infinity, Infinity, -Infinity];
+      root.traverse((o) => { if (!o.isMesh || o.userData.fx || !drawn(o)) return; const p = o.geometry.attributes.position, st = Math.max(1, Math.floor(p.count / 400));
+        for (let i = 0; i < p.count; i += st) { w.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(cam); const x = cr.left + ((w.x + 1) / 2) * cr.width, y = cr.top + ((1 - w.y) / 2) * cr.height;
+          b[0] = Math.min(b[0], x); b[1] = Math.max(b[1], x); b[2] = Math.min(b[2], y); b[3] = Math.max(b[3], y); } });
+      const out = [Math.round(cr.left - b[0]), Math.round(b[1] - cr.right), Math.round(cr.top - b[2]), Math.round(b[3] - bar.top)];   // how far past the left, right, top edge and the bar top (≤ 0 is inside)
+      return { view: vw, out, ok: out.every((d) => d <= 1) }; }, vw)); }
+  await press("reset"); await settle(700); R.framing = frames;
+  ok(frames.every((f) => f.ok), `${name}: the general, front, side and top views show the whole aircraft inside the stage and above the tool bar (px past left/right/top/bar: ${frames.map((f) => `${f.view} ${f.out.join("/")}`).join("; ")})`);
   const strays = await ev(async () => { const v = __v3d, P = v.parts, w = (ms) => new Promise((o) => setTimeout(o, ms)), out = [], iso = () => document.querySelector('#v3d .vcard [data-c="iso"]');
     const partOf = (o) => { for (let x = o; x; x = x.parent) if (x.userData.part_id) return x; return null; }, under = (a, g) => { for (let x = a; x; x = x.parent) if (x === g) return true; return false; };
     const drawn = (o) => { if (!o.layers.isEnabled(0)) return false; for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };

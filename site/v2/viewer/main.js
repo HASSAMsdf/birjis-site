@@ -226,9 +226,31 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
       const dir = camera.position.clone().sub(controls.target).normalize(); const d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
     const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.5, 17, 0.01], [-1.5, 1, 0]], inside: [CABIN.eye, CABIN.look] };
-    function view(v) { const [p, t] = VIEWS[v]; const inside = v === "inside"; controls.minDistance = inside ? 0.05 : 2.2; controls.maxDistance = inside ? 1.2 : 24; controls.maxPolarAngle = inside ? Math.PI : Math.PI * 0.58;
+    // a standard view is framed for the stage it is drawn on. On a tall phone stage the side view cut off the nose and the tail and the top view the wing
+    // tips (the picture boards): where the aircraft as it is shown does not fit between the stage's edges and the tool bar, the camera steps back along the
+    // same line and the picture moves so the aircraft sits in the middle of the free part. Where it fits (a desktop stage), the view is the one it always was
+    const fitCam = new THREE.PerspectiveCamera(), FIT = 0.94;
+    function fitView(p, t) {
+      const r = stage.getBoundingClientRect(), bar = host.querySelector(".vbar").getBoundingClientRect(); if (!r.width || !r.height) return [p, t];
+      const bot = Math.max(-FIT, Math.min(0, 1 - (2 * (bar.top - r.top - 6)) / r.height)), pts = [], c = new THREE.Vector3(); M.root.updateMatrixWorld(true);
+      M.root.traverse((o) => { if (!o.isMesh || o.userData.fx || !visibleChain(o)) return; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const { min, max } = g.boundingBox;
+        for (let i = 0; i < 8; i++) pts.push(new THREE.Vector3(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).applyMatrix4(o.matrixWorld)); });
+      if (!pts.length) return [p, t];
+      fitCam.copy(camera); fitCam.up.set(0, 1, 0); fitCam.updateProjectionMatrix();
+      const ndc = (P, T) => { fitCam.position.copy(P); fitCam.lookAt(T); fitCam.updateMatrixWorld(true); const b = [Infinity, -Infinity, Infinity, -Infinity];
+        for (const q of pts) { c.copy(q).project(fitCam); b[0] = Math.min(b[0], c.x); b[1] = Math.max(b[1], c.x); b[2] = Math.min(b[2], c.y); b[3] = Math.max(b[3], c.y); } return b; };
+      const fits = (b) => b[0] >= -FIT && b[1] <= FIT && b[2] >= bot && b[3] <= FIT;
+      if (fits(ndc(p, t))) return [p, t];
+      const dir = p.clone().sub(t), P = new THREE.Vector3(), T = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3(), tan = Math.tan((camera.fov * Math.PI) / 360);
+      for (let k = 1; k < 3; k *= 1.04) { P.copy(t).addScaledVector(dir, k); T.copy(t); let b = ndc(P, T);
+        for (let j = 0; j < 3; j++) { const d = P.distanceTo(T), dx = ((b[0] + b[1]) / 2) * d * tan * camera.aspect, dy = ((b[2] + b[3]) / 2 - (FIT + bot) / 2) * d * tan;
+          right.setFromMatrixColumn(fitCam.matrixWorld, 0); up.setFromMatrixColumn(fitCam.matrixWorld, 1); const m = right.multiplyScalar(dx).addScaledVector(up, dy); P.add(m); T.add(m); b = ndc(P, T); }
+        if (fits(b)) break; }
+      return [P, T]; }
+    function view(v) { const [p, t] = VIEWS[v].map((a) => new THREE.Vector3(...a)); const inside = v === "inside"; controls.minDistance = inside ? 0.05 : 2.2; controls.maxPolarAngle = inside ? Math.PI : Math.PI * 0.58;
       mode.inside = inside; show(); menu("view", v);
-      flyTo(new THREE.Vector3(...p), new THREE.Vector3(...t)); }
+      const [P, T] = inside ? [p, t] : fitView(p, t); controls.maxDistance = inside ? 1.2 : Math.max(24, P.distanceTo(T) + 1);
+      flyTo(P, T); }
 
     // ---- modes
     function ghost(on, k = 0.12) { for (const m of SHELL) { const o = m.userData.o; m.transparent = on ? true : o.transparent; m.opacity = on ? Math.min(o.opacity, k) : o.opacity; m.depthWrite = on ? false : o.depthWrite; m.needsUpdate = true; } relight(true); }
