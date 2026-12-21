@@ -16,7 +16,9 @@
 //   sink     the touchdowns' sink rate against limit.sink_fps (hard); above score.sink_smooth_frac of it a firm-landing note
 //   touchdown  the first touchdown's distance past the mission's aim point (ctx.aim_ft) against acs.touchdown_ft
 //   brake    the brake check: the toe brakes within score.brake_check_s of the aircraft first moving (acs.taxi_brake_check)
-//   measure  a value the mission measures itself (the hold-short line, a roll-out heading, a checkpoint's distance)
+//   measure  a value the mission measures itself (the hold-short line, a roll-out heading, a checkpoint's distance, the
+//            walk-around's defect and coverings, the run-up's magnetos): max (at most the limit), min (at least), or a band
+//            around a target; limitValue in place of the acs row's value when the row is a procedural item (true)
 //   chk      a checklist the runner (sim/checklist.js) closed: missed items × score.w_chk_item and items out of order ×
 //            score.w_chk_order, at most score.w_chk_cap; manual items never deduct
 //
@@ -30,6 +32,8 @@
 //   measure(id, value)     a measure criterion's value
 //   target(key, value)     a target of ctx, from here on (a new leg's heading)
 //   live()                 the band and limit criteria now outside, with how long: the coach warns before a deduction
+//   edges()                the band criteria of the phase at their last judged sample: { id, value, lo, hi, mid, frac,
+//                          inside } (frac = |value − mid| / half the band: 1 at the edge), for the coach (sim/assist.js)
 //   result({ aids })       { points, grade, aids, criteria: [{ id, acs_id, measured, limit, pass, deducted, rule_id,
 //                          verified, coach, out_s, n }] }; it does not change the state (it may be called mid-flight)
 //   serialize() / restore(o)
@@ -122,7 +126,12 @@ export const CRITERIA = {
   // the ground (PA.II.D)
   brake_check: { kind: "brake", acs: "acs.taxi_brake_check", w: "score.w_brake_check", phases: ["taxi"] },
   taxi_excursion: { kind: "event", acs: "acs.taxi_control", w: "score.w_excursion", phases: ["taxi", "taxi_in"], events: ["runway_excursion"], measure: (e) => e.gs_kt },
-  hold_short: { kind: "measure", acs: "acs.taxi_hold_line", w: "score.w_hold_short", phases: ALL, max: true, limitValue: 0 },
+  hold_short: { kind: "measure", acs: "acs.taxi_hold_line", w: "score.w_hold_short", phases: ALL, max: true, limitValue: 0, rule: "past_hold_line" },
+  // the walk-around (PA.II.A): the planted defect found and put right (1), no cover, tie-down or chock left on when the
+  // pilot boards (0 left); the run-up (PA.II.F): both magnetos checked one at a time at the run-up RPM (2)
+  preflight_defect: { kind: "measure", acs: "acs.preflight_inspect", w: "score.w_preflight", phases: ALL, min: true, limitValue: 1, rule: "defect_missed" },
+  preflight_covers: { kind: "measure", acs: "acs.preflight_inspect", w: "score.w_preflight", phases: ALL, max: true, limitValue: 0, rule: "covers_left" },
+  runup_check: { kind: "measure", acs: "acs.before_takeoff_checklist", w: "score.w_runup", phases: ALL, min: true, limitValue: 2, rule: "runup_missed" },
 };
 
 // the sample the scorer reads: loop.env (the fdm's env with the instruments' airspeed) and the systems' state
@@ -168,7 +177,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
   }
   const chkDef = (list) => ({ kind: "chk", list, phases: ALL });
 
-  const newState = () => ({ n: 0, active: false, t0: null, captured: false, run: null, fails: 0, brief: 0, out_s: 0, worst: null, failWorst: null, hits: [], meas: [], tds: [], moveT: null, brakeT: null, chk: [] });
+  const newState = () => ({ n: 0, active: false, t0: null, captured: false, run: null, fails: 0, brief: 0, out_s: 0, worst: null, failWorst: null, hits: [], meas: [], tds: [], moveT: null, brakeT: null, chk: [], last: null });
   let S = { t: 0, phase: [], ctx: clone(ctx), runT: null, crit: {} };
   for (const id of Object.keys(DEF)) S.crit[id] = newState();
 
@@ -187,7 +196,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     for (const [id, d] of Object.entries(DEF)) {
       const st = S.crit[id], now = inPhase(d);
       if (now && !st.active) { st.active = true; st.t0 = S.t; st.captured = !d.capture; st.moveT = null; }
-      else if (!now && st.active) { st.active = false; endRun(st, S.t); }
+      else if (!now && st.active) { st.active = false; endRun(st, S.t); st.last = null; }
     }
   }
   // the band of a band criterion at this sample: [low, high] absolute (angles: relative to the target, see judge)
@@ -200,14 +209,14 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     return { lo: a + tol[0], hi: b + tol[1], mid: (a + b) / 2, tol };
   }
   function judge(id, d, st, s) {
-    if (d.air && s.onGround) return endRun(st, s.t);
-    if (d.floor && !(s.agl_ft >= FLOOR)) return endRun(st, s.t);
-    if (d.skip && d.skip(s, S, P)) return endRun(st, s.t);
+    if (d.air && s.onGround) { st.last = null; return endRun(st, s.t); }
+    if (d.floor && !(s.agl_ft >= FLOOR)) { st.last = null; return endRun(st, s.t); }
+    if (d.skip && d.skip(s, S, P)) { st.last = null; return endRun(st, s.t); }
     const v = d.value(s);
     if (!Number.isFinite(v)) return;
-    let inside, dev, limit, mid;
+    let inside, dev, limit, mid, b = null;
     if (d.kind === "band") {
-      const b = bandOf(d, s);
+      b = bandOf(d, s);
       if (!b) return;
       if (d.angle) {
         const r = wrap180(v - b.mid);
@@ -228,6 +237,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
       limit = L;
       mid = d.kind === "max" ? v - L : L - v;
     }
+    if (b) { st.last = { value: v, lo: limit[0], hi: limit[1], dev: d.angle ? wrap180(v - b.mid) : v - b.mid, half: (b.hi - b.lo) / 2, inside, t: s.t }; }
     if (!st.captured) { if (inside || s.t - st.t0 >= CAPTURE - 1e-9) st.captured = true; else return; }
     st.n++;
     const w = { value: v, limit, dev, score: dev !== 0 ? 1e9 + Math.abs(dev) : mid, t: s.t };
@@ -331,10 +341,10 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
       if (!st.meas.length) return r;
       const v = st.meas[st.meas.length - 1];
       r.measured = r1(v);
-      if (d.max) {
+      if (d.max || d.min) {
         const L = d.limitValue != null ? d.limitValue : P.v(d.acs), x = d.abs ? Math.abs(v) : v;
-        r.limit = L; r.pass = x <= L;
-        r.rule_id = r.pass ? "ok" : id === "hold_short" ? "past_hold_line" : "over_limit";
+        r.limit = L; r.pass = d.max ? x <= L : x >= L;
+        r.rule_id = r.pass ? "ok" : d.rule || (d.max ? "over_limit" : "under_limit");
       } else {
         const tg = d.target({}, S.ctx, P);
         if (!Number.isFinite(tg)) return r;
@@ -362,6 +372,16 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     const points = Math.max(0, 100 - lost);
     return { points, grade: gradeOf(points, aids, P), aids, criteria: list };
   }
+  function edges() {
+    const out = [];
+    for (const [id, d] of Object.entries(DEF)) {
+      const st = S.crit[id];
+      if (d.kind !== "band" || !st.active || !st.last || !st.captured) continue;
+      const L = st.last, frac = L.half > 0 ? Math.abs(L.dev) / L.half : 0;
+      out.push({ id, value: r1(L.value), lo: r1(L.lo), hi: r1(L.hi), dev: r1(L.dev), frac: Math.round(frac * 100) / 100, inside: L.inside });
+    }
+    return out;
+  }
   function live() {
     const out = [];
     for (const [id, d] of Object.entries(DEF)) {
@@ -372,7 +392,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     return out;
   }
   return {
-    phase, sample, event, measure, target, result, live,
+    phase, sample, event, measure, target, result, live, edges,
     criteria: () => Object.keys(DEF),
     get t() { return S.t; },
     serialize: () => clone(S),
@@ -396,8 +416,8 @@ export function scoreIssues(P) {
     if (!Array.isArray(d.phases) || !d.phases.length) out.push(`${id}: no phases`);
     const v = P.v(d.acs);
     const pair = Array.isArray(v) && v.length === 2 && v.every(Number.isFinite) && v[0] <= 0 && v[1] >= 0;
-    if ((d.kind === "band" || d.kind === "touchdown" || (d.kind === "measure" && !d.max)) && !pair) out.push(`${id}: ${d.acs} is not a [low, high] tolerance around 0`);
-    if (d.kind === "measure" && d.max && d.limitValue == null && !Number.isFinite(v)) out.push(`${id}: ${d.acs} is not a number`);
+    if ((d.kind === "band" || d.kind === "touchdown" || (d.kind === "measure" && !d.max && !d.min)) && !pair) out.push(`${id}: ${d.acs} is not a [low, high] tolerance around 0`);
+    if (d.kind === "measure" && (d.max || d.min) && d.limitValue == null && !Number.isFinite(v)) out.push(`${id}: ${d.acs} is not a number`);
     if (d.kind === "max" || d.kind === "min") {
       const ref = d.limit, ok = Array.isArray(ref) ? has(ref[0]) && Number.isFinite(P.v(ref[0])[ref[1]]) : has(ref) && Number.isFinite(P.v(ref));
       if (!ok) out.push(`${id}: limit ${ref}`);
