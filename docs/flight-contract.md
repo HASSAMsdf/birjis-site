@@ -2225,3 +2225,91 @@ audio.setPaused(simPaused); audio.setVolume(v); audio.mute(m);   // from the pag
 #### Not done in W8–W9
 Not wired into `main.js`; the lamps light no ground; the G1000 alert sounds (`alertTone`, chimes, altitude alert) are not
 voiced; the outside aircraft is hidden while a move from or to the cockpit has the eye inside the airframe.
+
+## Phase 5, core (free flight)
+
+Decisions ق138–ق149. Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flight/freeflight.js` (pure: imports only
+`sim/vec.js`; no three.js, no DOM, no JSON import, no clock, no randomness; `tests/sim/freeflight.test.mjs`, 6 tests),
+`site/v2/flight/ui.js` (`sheetRoot`), `site/v2/flight/flight.css`, `sim/loop.js` (`alpha`, `prevKin`),
+`tools/pages/build.mjs` (the page's description). Browser test: `tests/flight_free_test.js` (in `check.sh` after
+`tests/flight_sim_hook_test.js`).
+
+### Who may fly
+- The start screen shows two cards: «القمرة» (free explore, unchanged) and «طيران حر». The free-flight card holds seven
+  start buttons `[data-fly="<id>"]` for a subscriber and a lock (`.fl-flylock`, link `/account/?buy=1`) for anyone else.
+- The check is `gate()` of decision ق1, unchanged: `!!(me && (me.admin || me.ent?.["1"]?.live))`. `enter({ fly })` refuses
+  a flight without it; a `#fly-<id>` hash without it goes back to the start screen and clears the hash. No card for a later
+  phase is shown (ق138).
+
+### Starts (`freeflight.js`)
+- `homeEnd(world)` → the runway end with the ILS (`"27"` in `data/world.json`).
+- `freeStarts(world, P)` → `[{ id, teleport, sys, park, air, title, note }]` (title and note: arrays of Arabic text and
+  `{ ltr }` parts): `ramp_cold` (ramp, cold), `ramp_run` (ramp, running, park SET), `hold` (`hold_27`, running),
+  `lineup` (`rwy_27`, running, park OFF), `final` (`final_3nm_27`), `downwind` (`downwind_27`), `cruise` (`cruise_3000`).
+  `startById`, `hashOf(id)` = `"#fly-" + id`, `idOfHash`.
+- `applyStart({ hook, loop, makeSys, onSys }, start)`: `makeSys(start.sys, running ? { onGround: true, tas_ms: 0 } :
+  undefined)` → `loop.setSys` → `onSys` → `hook.teleport(start.teleport)` → `loop.setChocks(false)` → the parking brake
+  (`park`) → `loop.events()` drained → returns `hook.state()`. Used by the start and by «أعد». The cockpit screen keeps the
+  chocks in.
+- `stateParts({ crashed, paused, rotate, onGround, park })`, `fdmToast(ev, hard)` (touchdown with the sink rate in fpm,
+  tail strike, runway excursion, bounds, over-g), `crashInfo(c)` → `{ title, cause, detail, known }` (Arabic, for every
+  cause of `sim/gear.js` and `sim/fdm.js`: `CRASH_CAUSES`), `partsHTML(parts, esc)`, `partsText(parts)`.
+- `blendKin(prev, cur, alpha)`: positions, time and AGL lerped, the attitude quaternion nlerped on the short arc, `R_bn`
+  rebuilt from it; `prev` null or `alpha ≥ 1` → `cur`.
+
+### `sim/loop.js` additions
+- `loop.alpha`: the leftover accumulator over `STEP`, clamped to [0, 1]. `loop.prevKin`: `fdm.kin()` taken before the
+  last step of the last `advance()` that stepped; `null` after `step()` alone, `setState`, `restore` or `pause`. The page
+  draws `blendKin(loop.prevKin, fdm.kin(), loop.alpha)`. Nothing else in the loop changed (`tests/sim/loop.test.mjs`).
+
+### The flight screen (`main.js`)
+- `openCockpit({ fly })` builds the cockpit screen plus: the bar `.fl-fbar` («خروج», `[data-pause]`, `[data-cam]`,
+  `[data-snd]`, `[data-set]`, 44 px, Arabic `aria-label`), the state chip `.fl-chip` (HTML, written on change), the crash
+  dialog `.fl-crash` (`[data-again]` «أعد», `[data-crash-leave]` «خروج»), the rotate message `.fl-rotate`
+  (`[data-rot-leave]`). The panel's version select moves into the settings sheet.
+- Parts: `createWorld` (quality from the settings), `createControls` (its sets go straight to `sys.set`), `createExtCam`,
+  `createExterior` (made the first time a camera leaves the seat), `createAudio` (unlocked in the start button's gesture),
+  `createSettings` (`birjis-flight-settings`, ق125). `ui.js` gets `sheetRoot` = `.fl-dock`, so its sheets dock over the
+  mode panel in flight.
+- The frame (ق144): `controls.tick` → `loop.advance` → one `loop.events()` (system events to the toasts, flight-model
+  events to the toasts and to `__sim.events()`, the crash check) → `modes.tick` → `rig.update` and the world camera
+  (`cameraPose` of the blended kin, `extcam.update`, `world.update`, `exterior.update` when shown) → `displays.tick` (PFD
+  ≤ 30 Hz, MFD ≤ 10 Hz, never both in one frame) and `cockpit.update`, hit buttons relaid at most every 100 ms and only
+  while the cockpit is drawn → `soundParams` / `audio.update` (paused with the loop) → render (`renderLayered` in the
+  seat, the world alone outside; skipped while paused with nothing changed) → `ui.update` when steps ran, the chip.
+- Pause: the button and P (`controls.js` `onPause`); the page hidden pauses; resuming is refused while crashed or upright.
+- Cameras: C and the button cycle `cockpit` (the eye and every preset) → `chase` → `tower`; outside the seat the hit layer
+  is hidden, a preset button returns to the seat, a drag turns the chase camera.
+- Crash: `fdm.crashed` → loop paused, controls off, sheets closed, the dialog with `crashInfo(cause)`, focus on «أعد».
+  «أعد» = `applyStart` of the same start on the same page; «خروج» = the start screen (focus back on that start button).
+- Phone upright (ق149): `(orientation: portrait) and (max-width: 600px)` → the rotate message, the rest `inert`, controls
+  off, loop and sound paused, nothing drawn; turned back, the loop resumes only if the message paused it.
+- Settings sheet: `settingsForm` in `.fl-dock` (`role="dialog"`) plus the panel version; Escape closes it; the sound
+  button toggles the settings' `muted`; a quality change rebuilds the world (`low` = pixel ratio 1; `auto` = low on a
+  coarse pointer).
+- Routing: `#cockpit` (the cockpit screen), `#fly-<id>` (a start; waits for the gate). Leaving disposes the controls,
+  settings form, audio, hits, ui, modes, rig, cockpit, displays, exterior and world; `lastLeave` compares the renderer's
+  memory before and after (geometries and programs equal; one texture may stay: three.js's shared 16x16 DFG table of the
+  PBR materials, uploaded when the outside model is drawn and freed with the context).
+
+### Test hook additions
+- `__flight.screen` = `"flight"` in free flight; `__flight.fly(id)` (false for a visitor); `__flight.starts` (id,
+  teleport, sys, air, title text).
+- `__flight.flight` (null outside free flight): `{ start, world, controls, settings, extcam, exterior, audio, sound,
+  view, draw, quality, crash, rotate, openSettings(), closeSettings(), cycleCamera(), again() }`.
+- `__flight.state().fly`: `{ start, paused, cam, audio, settingsOpen, hitsHidden, ext, crash, rotate, quality, chip,
+  world: { drawn, meshes, pending, triangles, rebases, origin }, draw }` (null on the cockpit screen).
+- `__sim.events()` in free flight returns the flight-model events the page drained (kept up to 512) followed by any newer.
+
+### Measured (Chromium, SwiftShader: not GPU numbers)
+- 1280x800, quality high: ≈ 6–7 frames a second; the sim runs at ≈ 0.43–0.5 of real time (the 0.25 s frame cap). World
+  72 k triangles; 33 draw calls in the seat (12 the world's), 29 outside; the exterior 17 meshes, 16 draw calls, built
+  in 170–190 ms. 844x390, quality low: ≈ 18–20 frames a second at real time, world ≈ 22 k triangles. The flight bundle
+  grew from 1.45 MB to 1.54 MB.
+- With the touch overlay shown, 33 of 35 hit buttons answer at their centre at 1280x800 lined up on 27 (the MFD's lower
+  right keys under the yoke pad's «ثبّت», the flaps knob under the pad); 8 of 14 at 844x390. «أدوات» hides the overlay
+  and then all of them answer (ق126).
+
+### Not done in the core step
+No missions, checklists in flight, logbook or role play (later phases); no frame-time numbers on a real phone or GPU;
+the overlay still covers a few cockpit buttons until «أدوات» hides it; the chase camera's drag has no keyboard twin.
