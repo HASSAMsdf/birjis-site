@@ -333,6 +333,29 @@ test("the circuit's gates and a go-around (m4, made-up snapshots): back to the c
   assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
 });
 
+test("the taxi's way out (m2, made-up snapshots): the run-up at any hold line of the departure runway (A2 as well as A3), or skipped onto the runway with the run-up and the hold line deducted (review A-1)", () => {
+  const holds = APT.hold_short.filter((h) => String(h.rwy).split("/").includes("27"));
+  assert.deepEqual(holds.map((h) => h.pos), [[762, 61], [0, 61]], "A3 and A2 serve runway 27");
+  const run = (frames) => {
+    const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m2_taxi_runup" });
+    const evs = m.begin(snapOf({ t: 0, x: PK.pos[0], z: PK.pos[1], hdg: 0, park: "SET" }));
+    let t = 0;
+    for (const [o, s] of frames) { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); }
+    return { m, evs };
+  };
+  const taxi = [[{ x: 0, z: 150, hdg: 0, gs: 8 }, 3]];
+  // stopped at A2's line (0, 61), the nose 3.5 m short of it: the run-up
+  const a = run([...taxi, [{ x: 0, z: 66, hdg: 0 }, 5]]);
+  assert.deepEqual(kinds(a.evs, "phase_change").map((e) => e.to), ["before_taxi", "taxi", "runup"]);
+  // the run-up skipped: onto runway 27 at its threshold and lined up, then stopped there: before_takeoff, then done
+  const b = run([...taxi, [{ x: 762, z: 20, hdg: 0, gs: 8 }, 2], [{ x: 740, z: 0, hdg: 270, gs: 3 }, 3], [{ x: 735, z: 0, hdg: 270 }, 4]]);
+  assert.deepEqual(kinds(b.evs, "phase_change").map((e) => e.to), ["before_taxi", "taxi", "before_takeoff", "done"]);
+  const r = kinds(b.evs, "mission_done")[0].result;
+  assert.deepEqual([critOf(r, "runup_check").measured, critOf(r, "runup_check").rule_id], [0, "runup_missed"]);
+  assert.equal(critOf(r, "hold_short").rule_id, "past_hold_line", "onto the runway without holding short");
+  assert.ok(critOf(r, "hold_short").deducted > 0 && critOf(r, "runup_check").deducted > 0);
+});
+
 test("the trip's legs (m8, made-up snapshots): the course of each leg, the checkpoint's time against its ETA, the cross-track, the descent and the arrival at XNKL 05", () => {
   const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m8_trip" });
   const evs = m.begin(snapOf({ t: 0, x: -762, z: 61, hdg: 0, park: "SET" }));

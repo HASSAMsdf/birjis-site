@@ -13,7 +13,7 @@
 // The gates (the next phase's entry; "done" by the phase before it), every number a row of the values file:
 //   before_start  the pilot boarded (board(): every walk-around point seen)       start   the key at START, or running
 //   before_taxi   running, oil pressure at the bottom of the green               taxi    moving, parking brake off
-//   runup         stopped, the nose near the departure's hold-short line         before_takeoff  from the run-up: brake
+//   runup         stopped, the nose near a hold-short line of the departure runway   before_takeoff  from the run-up: brake
 //                 off and moving; from the taxi (run-up skipped): on the runway  takeoff  on the runway, aligned, throttle
 //   climb         airborne, game.mission.climb_agl_ft up                        crosswind / base  within turn_deg of the
 //   leg's heading; downwind / approach within leg_align_deg (approach: before the threshold, final_lat_m of the centreline)
@@ -186,16 +186,18 @@ export function createMission({ P, missions, structure, world, controls = null, 
     return airportOf(world, leg.apt).pos;
   };
   const ROUTE = (DEF.route || []).map((l) => ({ ...l, pos: fixPos(l) }));
-  const holdOf = (apt, R) => {
-    if (!apt || !R) return null;
-    const h = (apt.hold_short || []).find((x) => x.rwy === R.e.id || String(x.rwy).split("/").includes(R.e.id));
-    if (!h) return null;
-    // toward the runway: the nearest point of the centreline from the line's middle
-    const u = dirOf(R.e.hdg), along = (h.pos[0] - R.e.thr[0]) * u[0] + (h.pos[1] - R.e.thr[1]) * u[1];
-    const c = [R.e.thr[0] + along * u[0], R.e.thr[1] + along * u[1]], L = Math.hypot(c[0] - h.pos[0], c[1] - h.pos[1]) || 1;
-    return { pos: h.pos, toward: [(c[0] - h.pos[0]) / L, (c[1] - h.pos[1]) / L] };
+  // every hold-short line of the departure runway (its "rwy" names it, alone or as "09/27"): the pilot may hold at any of
+  // them (XSDR 27: A3 at the threshold and A2 at mid-field; review A-1)
+  const holdsOf = (apt, R) => {
+    if (!apt || !R) return [];
+    return (apt.hold_short || []).filter((x) => String(x.rwy).split("/").includes(R.e.id)).map((h) => {
+      // toward the runway: the nearest point of the centreline from the line's middle
+      const u = dirOf(R.e.hdg), along = (h.pos[0] - R.e.thr[0]) * u[0] + (h.pos[1] - R.e.thr[1]) * u[1];
+      const c = [R.e.thr[0] + along * u[0], R.e.thr[1] + along * u[1]], L = Math.hypot(c[0] - h.pos[0], c[1] - h.pos[1]) || 1;
+      return { pos: h.pos, toward: [(c[0] - h.pos[0]) / L, (c[1] - h.pos[1]) / L] };
+    });
   };
-  const HOLD = holdOf(depApt, DEP);
+  const HOLDS = holdsOf(depApt, DEP);
   // the pattern's headings at the arrival end: a left-hand circuit turns left (crosswind = runway − 90)
   const PAT = ARR ? (() => {
     const H = ARR.e.hdg, left = (ARR.e.traffic || "L") === "L";
@@ -349,8 +351,15 @@ export function createMission({ P, missions, structure, world, controls = null, 
   const onGround = () => !!E().onGround;
   const hdgNear = (h, tol) => Math.abs(wrap180(E().hdg_deg - h)) <= tol;
   const noseOf = () => { const n = Number.isFinite(snap.nose_m) ? snap.nose_m : S.nose_m || 0, d = dirOf(E().hdg_deg); return [E().x_m + d[0] * n, E().z_m + d[1] * n]; };
-  function holdPast() { if (!HOLD) return 0; const n = noseOf(); return (n[0] - HOLD.pos[0]) * HOLD.toward[0] + (n[1] - HOLD.pos[1]) * HOLD.toward[1]; }
-  function holdNear() { if (!HOLD) return false; const n = noseOf(); return Math.hypot(n[0] - HOLD.pos[0], n[1] - HOLD.pos[1]) <= HOLD_NEAR; }
+  // the hold line nearest the nose, how far the nose is past it (+ toward the runway), and whether it is near one
+  function holdAt() {
+    const n = noseOf();
+    let best = null, bd = Infinity;
+    for (const h of HOLDS) { const d = Math.hypot(n[0] - h.pos[0], n[1] - h.pos[1]); if (d < bd) { bd = d; best = h; } }
+    return best ? { d: bd, past: (n[0] - best.pos[0]) * best.toward[0] + (n[1] - best.pos[1]) * best.toward[1] } : null;
+  }
+  function holdPast() { const h = holdAt(); return h ? h.past : 0; }
+  function holdNear() { const h = holdAt(); return !!h && h.d <= HOLD_NEAR; }
   // on the runway's pavement, at the nose (a pilot lines up with the nose at the threshold)
   function onRunway(R) { if (!R) return false; const n = noseOf(), p = rwyPlace(R, n[0], n[1]); return Math.abs(p.off) <= R.width_m / 2 && p.along >= 0 && p.along <= R.len_m; }
   function onFinal(R) { if (!R) return false; const p = rwyPlace(R, E().x_m, E().z_m); return p.along < 0 && Math.abs(p.off) <= FINAL_LAT && hdgNear(R.e.hdg, LEG); }
@@ -504,15 +513,18 @@ export function createMission({ P, missions, structure, world, controls = null, 
     // the next phase's gate, held for the dwell (or at once: an event, a press). A go-around from the approach (full power
     // and climbing) goes back to the crosswind leg of the circuit (or to the approach of a straight-in)
     const goAround = (S.cur === "approach" || S.cur === "landing") && !onGround() && throttle() >= TO_THR && E().vs_fpm > 0;
-    const want = goAround ? "go_around" : S.list[S.idx + 1] || null;
-    if (want && (goAround || gate(want, S.cur))) {
+    // the run-up passed over: from the taxi straight onto the departure runway (its gate from the taxi) goes on to
+    // before_takeoff; leaving the taxi there measures the hold line and a run-up of no magneto (exitActions)
+    const skipRunup = !goAround && S.cur === "taxi" && S.list[S.idx + 1] === "runup" && S.list[S.idx + 2] === "before_takeoff" && !gate("runup", S.cur) && gate("before_takeoff", S.cur);
+    const want = goAround ? "go_around" : skipRunup ? "before_takeoff" : S.list[S.idx + 1] || null;
+    if (want && (goAround || skipRunup || gate(want, S.cur))) {
       S.gateT += dt;
       if (instant(want, S.cur) || S.gateT >= DWELL - 1e-9) {
         if (goAround) {
           S.td = false;
           S.idx = S.list.indexOf(S.list.includes("crosswind") ? "crosswind" : "approach") - 1;
           enter("go_around", extraPhase("go_around"));
-        } else go(S.idx + 1);
+        } else go(S.idx + (skipRunup ? 2 : 1));
       }
     } else S.gateT = 0;
     if (!S.over) diffCriteria();
