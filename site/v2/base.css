@@ -149,6 +149,8 @@ main{flex:1;padding-block-end:40px}
 @media (max-width:720px){.vstage{aspect-ratio:4/5}}
 .vstage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .vlabels{position:absolute;inset:0;pointer-events:none}
+.vlost{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#09090b;color:var(--ink)}.vlost p{margin:0;max-inline-size:38ch;line-height:1.8}
+.vstage.vgone canvas,.vstage.vgone .vlabels{visibility:hidden}
 .vlabel{background:rgba(9,9,11,.85);border:1px solid var(--accent);color:var(--ink);padding:4px 10px;border-radius:10px;font-size:14px;line-height:1.4;text-align:center;transform:translateY(-22px);white-space:nowrap}
 .vlabel small{display:block;color:var(--muted);font-size:11px}
 .vbar{position:absolute;inset-block-end:12px;inset-inline:0;margin-inline:auto;width:max-content;max-width:calc(100% - 16px);display:flex;gap:4px;padding:6px;border-radius:16px;background:rgba(17,17,20,.88);border:1px solid var(--line);backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none}

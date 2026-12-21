@@ -200,6 +200,20 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   await pg.goto(base + "/c172/?parts=wing#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await pg.waitForTimeout(700);
   const c = await pg.evaluate(() => { const c = document.querySelector("#v3d .vcard"); return c.hidden ? null : c.querySelector("a.btn").getAttribute("href"); });
   report.deepLink = { url: "/c172/?parts=wing", card: c }; ok(c && c.includes("/parts/wing/") && !errs.length, `the link ?parts=wing opens the wing's card (${c}; ${errs.join(" | ")})`); await ctx.close(); }
+// the graphics context taken away on a phone (the picture boards: the browser's white picture with a broken-image face and nothing said): the canvas is
+// hidden, a line in Arabic says what happened and a button loads the page again; when the context comes back the picture is there again by itself
+{ const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, hasTouch: true, isMobile: true, reducedMotion: "reduce" }), pg = await ctx.newPage(), errs = []; pg.on("pageerror", (e) => errs.push(e.message));
+  await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));
+  await pg.goto(base + "/c172/#viewer"); await pg.waitForFunction("window.__v3d", null, { timeout: 90000 }); await pg.waitForTimeout(1200);
+  const lostUI = () => pg.evaluate(() => { const box = document.querySelector("#v3d .vlost"), c = __v3d.renderer.domElement, s = document.querySelector("#v3d .vstage").getBoundingClientRect(), btn = box && box.querySelector("button");
+    const r = box && !box.hidden ? box.getBoundingClientRect() : null, br = btn && r ? btn.getBoundingClientRect() : null;
+    return { shown: !!r, text: box ? box.textContent.trim() : "", canvas: getComputedStyle(c).visibility, covers: !!r && Math.abs(r.width - s.width) < 1 && Math.abs(r.height - s.height) < 1, button: br ? [Math.round(br.width), Math.round(br.height), btn.textContent] : null, top: r ? document.elementFromPoint(s.left + s.width / 2, s.top + s.height / 2)?.closest(".vlost") === box : false }; });
+  const l0 = await lostUI(); await pg.evaluate(() => { window.__lc = __v3d.renderer.getContext().getExtension("WEBGL_lose_context"); __lc.loseContext(); }); await pg.waitForTimeout(400); const l1 = await lostUI();
+  await pg.evaluate(() => __lc.restoreContext()); await pg.waitForTimeout(900); const l2 = await lostUI();
+  report.lost = { before: l0, lost: l1, back: l2 };
+  ok(!l0.shown && l0.canvas === "visible" && l1.shown && l1.covers && l1.top && l1.canvas === "hidden" && /المتصفح/.test(l1.text) && l1.button && l1.button[0] >= 44 && l1.button[1] >= 44 && /أعد/.test(l1.button[2]) && !l2.shown && l2.canvas === "visible" && !errs.length,
+    `phone: the graphics context taken away hides the canvas behind a line in Arabic and a «أعد» button of 44 px or more, gone again when the context is back (${JSON.stringify({ l0: [l0.shown, l0.canvas], l1: [l1.shown, l1.covers, l1.top, l1.canvas, l1.button], l2: [l2.shown, l2.canvas] })}; ${errs.join(" | ")})`);
+  await ctx.close(); }
 // motion on (every context above asks for reduced motion, which hid these from the checks until the review)
 { const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), noise = []; pg.on("pageerror", (e) => noise.push("pageerror: " + e.message)); pg.on("console", (m) => { if (/error|warning/.test(m.type()) && !KNOWN.some((k) => k.test(m.text()))) noise.push(m.type() + ": " + m.text().slice(0, 200)); });
   await pg.route("**/api/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: "{}" }));

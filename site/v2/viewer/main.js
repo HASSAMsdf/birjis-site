@@ -49,7 +49,7 @@ function boot() {
     const tone = (name, exposure) => { renderer.toneMapping = TONES[name]; renderer.toneMappingExposure = exposure; scene.traverse((o) => { for (const m of [].concat(o.material || [])) m.needsUpdate = true; }); req(); };
     renderer.toneMapping = TONES.aces; renderer.toneMappingExposure = 1;   // chosen by picture against AgX (docs/cessna-3d-decisions.md)
 
-    host.innerHTML = `<div class="vwrap" id="vwrap"><div class="vstage"></div>
+    host.innerHTML = `<div class="vwrap" id="vwrap"><div class="vstage"><div class="vlost" hidden role="alert"><p>توقّف العرض ثلاثي الأبعاد مؤقتاً: أخذ المتصفح ذاكرة الرسم من هذه الصفحة، وهذا يحدث عادةً بعد تركها في الخلفية. يرجع وحده خلال ثوانٍ في أغلب الأحيان، وقائمة القطع أسفل العرض تعمل دائماً.</p><button type="button" class="btn vretry">أعد تشغيل العرض</button></div></div>
 <div class="vbar" role="toolbar" aria-label="أدوات المجسّم">
  <button data-a="reset" title="إعادة الضبط" aria-label="إعادة الضبط">⟲</button><button data-a="explode" aria-pressed="false" title="تفكيك">✣</button>
  <button data-a="xray" aria-pressed="false" title="داخل الطائرة (أشعة سينية)">◍</button><button data-a="cut" aria-pressed="false" title="مقطع">◧</button>
@@ -412,7 +412,11 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     // draw the picture again; and what was made on the graphics card and lives only there is empty: the three environments, the shadow on the ground, the baked
     // shade of the skin. They are made again (the old ones are let go, not disposed: they belong to the context that is gone). three has already set itself up
     // again when this runs (its own listener was added first)
-    canvas.addEventListener("webglcontextrestored", () => { if (gone) return; for (const k of Object.keys(envRT)) delete envRT[k]; pm = null;
+    // while it is gone the canvas is the browser's own empty picture (white, with a broken-image face: the picture boards): it is hidden and a line in Arabic
+    // says what happened, with a button that loads the page again for a context that does not come back by itself
+    const lostBox = stage.querySelector(".vlost"); lostBox.querySelector(".vretry").addEventListener("click", () => location.reload());
+    canvas.addEventListener("webglcontextlost", () => { if (gone) return; stage.classList.add("vgone"); lostBox.hidden = false; });
+    canvas.addEventListener("webglcontextrestored", () => { if (gone) return; stage.classList.remove("vgone"); lostBox.hidden = true; for (const k of Object.keys(envRT)) delete envRT[k]; pm = null;
       setEnv(envNow); contactShadow(); bake(400); relight(true); req(); });
     addEventListener("pageshow", (e) => { if (e.persisted && !gone) req(); });   // back from the browser's page cache: one picture, in case the canvas was emptied meanwhile
 
