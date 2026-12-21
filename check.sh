@@ -40,4 +40,5 @@ node tests/sim/index.mjs              # the live cockpit's pure modules in Node 
 node tests/flight_cockpit_test.js     # the live cockpit /c172/flight/: every control from its hit button or sheet, 44 px targets, draw calls per preset, 2017-2022, modes, memory after leaving
 node tests/flight_sim_hook_test.js    # window.__sim on the live loop: every method, pause/step determinism, the air start level hands-off 30 s on the PFD, the chocks at run-up RPM, save and restore
 node tests/flight_free_test.js        # free flight: the start card behind the same check, the world through the windows, the overlay and the hit buttons, keyboard throttle and 3D lever, pause, cameras, settings, crash and «أعد» without a reload, «خروج», the phone's rotate message, a visitor's lock, no other host
+node tests/flight_perf_test.js        # the flight frame budget, CPU x4 (SwiftShader: NOT GPU numbers): draw calls, triangles, one chunk a frame, no paints outside the seat, the adaptive pixel ratio, the ?perf=1 HUD; sim + displays JS reported against 6 ms (over today), under a regression ceiling
 echo "ALL CHECKS PASSED"
