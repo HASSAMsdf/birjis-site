@@ -39,7 +39,7 @@ const run = (hook, s) => { hook.pause(); return hook.step(Math.round(s * 120)); 
 test("sim/hook.js is pure: it imports only sim modules, and uses no DOM, three.js, JSON, time or Math.random", () => {
   const code = fs.readFileSync(ROOT + "sim/hook.js", "utf8");
   const imports = [...code.matchAll(/^import .* from "(.*)";$/gm)].map((m) => m[1]).sort();
-  assert.deepEqual(imports, ["./atmosphere.js", "./engine.js", "./mission.js", "./trim.js", "./wind.js"]);
+  assert.deepEqual(imports, ["./assist.js", "./atmosphere.js", "./engine.js", "./mission.js", "./trim.js", "./wind.js"]);
   for (const bad of ["Math.random", "Date.now", "performance.", "document.", "window.", "THREE", "require(", "fetch(", "JSON."]) assert.ok(!code.includes(bad), bad);
   assert.throws(() => createSimHook({}), /needs the params/);
   assert.throws(() => createSimHook({ P }), /needs the loop/);

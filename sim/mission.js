@@ -33,11 +33,14 @@
 //                      the clock is env.t. Returns the events of this frame (below)
 //   walk(point) / fix(item) / board()       the walk-around (on the ground, the engine stopped)
 //   install(item)      the securing (secure phase)        tick(item, by) / skip(item)   the checklist runner's, passed on
+//   aids               the aid level, one of the mission's aids.levels: "all" | "some" | "none" (sim/assist.js, ق159)
 //   aid(kind)          a hint shown or «خذني إليه» used ("hint" | "take_me"): counted, an S needs none (ق150)
-//   current()          { list, item, control, waited_s } the item the pilot is on (emergency lists first); takeMe() the same,
-//                      counted as an aid
+//   current()          { list, item, control, auto, now } the item the pilot is on (emergency lists first; the runner's
+//                      cursor, else the first manual item not ticked; control: its first control id, now: its expect now,
+//                      true / false / null); takeMe() the same, counted as an aid;
+//                      null with the aids "none" or a mission without «خذني إليه» (aids.take_me false)
 //   abort() / end()    give up (mission_failed "aborted"); end the free flight (mission_done with its logbook entry)
-//   state()            { id, phase, phases, t, over, reason, walk, aids, live, lists, fired, logbook, result }
+//   state()            { id, phase, phases, t, over, reason, walk, aids, aid_level, live, lists, fired, logbook, result }
 //   result()           the scorer's result now ({ points, grade, aids, criteria }); null for the free flight
 //   logbook()          the entry, only after mission_done: { mission, dep, arr, hobbs_h, air_h, landings, grade, points,
 //                      aids, secured }
@@ -151,6 +154,9 @@ export function createMission({ P, missions, structure, world, controls = null, 
   const DEF = missions.missions.find((m) => m.id === id);
   if (!DEF) throw new Error(`mission: unknown mission ${id}`);
   const GRADED = DEF.graded !== false;
+  const LEVELS = (DEF.aids && DEF.aids.levels) || ["all", "some", "none"];
+  if (!LEVELS.includes(aids)) throw new Error(`mission: aid level ${aids} is not one of ${LEVELS.join(", ")}`);
+  const LEVEL = aids, TAKE_ME = LEVEL !== "none" && !(DEF.aids && DEF.aids.take_me === false);
   const V = (k) => P.v(k);
   const DWELL = V("game.mission.gate_dwell_s"), STOP = V("game.mission.stop_kt"), SLOW = V("game.mission.slow_kt");
   const MOVING = V("score.taxi_moving_kt"), TO_THR = V("game.mission.takeoff_throttle"), CLIMB_AGL = V("game.mission.climb_agl_ft");
@@ -560,9 +566,12 @@ export function createMission({ P, missions, structure, world, controls = null, 
     const order = open.filter((l) => /^em_/.test(l)).reverse().concat(open.filter((l) => !/^em_/.test(l)));
     for (const l of order) {
       const s = ck.state(l);
-      if (!s.current) continue;
-      const it = structureItem(l, s.current);
-      return { list: l, item: s.current, control: it && it.controls && it.controls.length ? it.controls[0] : null, auto: !!(it && it.expect), now: (s.items.find((x) => x.id === s.current) || {}).now ?? null };
+      // the runner's cursor (its first automatic item not done) before an unticked manual item: manual items never block
+      // the list (ق151), so the cursor is what the pilot has to do next; the manual ones left when no automatic one is
+      const id = s.cursor || s.current;
+      if (!id) continue;
+      const it = structureItem(l, id);
+      return { list: l, item: id, control: it && it.controls && it.controls.length ? it.controls[0] : null, auto: !!(it && it.expect), now: (s.items.find((x) => x.id === id) || {}).now ?? null };
     }
     return null;
   }
@@ -576,7 +585,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
     skip: (item) => { out.length = 0; ckEv(ck.skip(item)); return out.splice(0); },
     aid(kind) { if (kind !== "hint" && kind !== "take_me") throw new Error(`mission: unknown aid ${kind}`); S.aids++; return S.aids; },
     current,
-    takeMe() { const c = current(); if (c && c.control) S.aids++; return c; },
+    takeMe() { if (!TAKE_ME) return null; const c = current(); if (c && c.control) S.aids++; return c; },
     abort() { out.length = 0; fail("aborted"); return out.splice(0); },
     end() {
       out.length = 0;
@@ -593,7 +602,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
     edges: () => (scorer ? scorer.edges() : []),
     state() {
       return {
-        id: DEF.id, phase: S.cur, phases: S.list.slice(), t: S.t, over: S.over, reason: S.reason, aids: S.aids,
+        id: DEF.id, phase: S.cur, phases: S.list.slice(), t: S.t, over: S.over, reason: S.reason, aids: S.aids, aid_level: LEVEL,
         walk: { points: W.points.slice(), seen: S.walk.seen.slice(), covers: S.walk.covers.slice(), fixed: S.walk.fixed, boarded: S.walk.boarded, installed: S.walk.installed.slice() },
         live: scorer ? scorer.live() : [], lists: ck.openLists(), fired: S.fired.slice(), logbook: S.over === "done" ? clone(S.logbook) : null,
         result: S.result ? clone(S.result) : null,

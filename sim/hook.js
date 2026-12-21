@@ -49,6 +49,8 @@
 // hook.mission.drive(events?) → its events   one update of the mission now: the page calls it once per frame with the
 //   flight model's events it drained itself; without them the hook drains them and keeps them for hook.events()
 // hook.mission.state() / events() (drain) / result() / logbook() / current() / takeMe() / aid(kind)
+//   The coach (sim/assist.js, ق159) rides along at the mission's aid level: each drive() its lines join the mission's
+//   events as { src: "assist", kind: "coach", rule, cls, target?, ... }; a hint (aid: true) is counted (mission.aid)
 // hook.mission.walk(point) / fix(item) / board() / install(item) / tick(item) / skip(item) / abort() / end()
 // hook.mission.serialize() / restore(o)   { id, seed, attempt, aids, n, state }: with hook.serialize() of the loop, a
 //   mission continues bit for bit
@@ -58,6 +60,7 @@ import { createEngine } from "./engine.js";
 import { createWind } from "./wind.js";
 import { air, tasFromCas, FT, KT, NM, DEG } from "./atmosphere.js";
 import { createMission, missionSnap, applyEffects } from "./mission.js";
+import { createAssist, assistView } from "./assist.js";
 
 const SETTLE_S = 5;           // numerical: the systems alone, the aircraft held, until the engine's RPM settles (s)
 const FLAPS_MAX_S = 20;       // numerical: the longest the flap motor is given to reach its angle with the aircraft held (s)
@@ -337,7 +340,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
   }
 
   // ---------------------------------------------------------------- missions (sim/mission.js)
-  let MS = null, mArgs = null, mN = 0, mBuf = [], fBuf = [];
+  let MS = null, AS = null, mArgs = null, mN = 0, mBuf = [], fBuf = [];
   function mNew(a) {
     if (!missions || !checklists) throw new Error("hook: this page has no missions (createSimHook({ missions, checklists }))");
     return createMission({ P, missions, structure: checklists, world: W, controls: loop.sys.controls, variant: loop.sys.variant, ...a });
@@ -366,7 +369,7 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
       if (su.park) loop.sys.set("ctl.park", su.park);
     }
     loop.events();
-    MS = m; mArgs = a; mN = 0; mBuf = []; fBuf = [];
+    MS = m; AS = createAssist({ P, level: a.aids, structure: checklists }); mArgs = a; mN = 0; mBuf = []; fBuf = [];
     mKeep(m.begin(missionSnap(loop, [], { nose_m: noseAhead() })));
     return m.state();
   }
@@ -374,7 +377,11 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
     if (!MS || MS.over) return [];
     let evs = events;
     if (!Array.isArray(evs)) { evs = loop.events("fdm"); for (const e of evs) fBuf.push(e); }
-    return mKeep(MS.update(missionSnap(loop, evs)));
+    const snap = missionSnap(loop, evs), mev = MS.update(snap);
+    // the coach sees the frame's flight-model events (the stall horn) and the mission's (failures, checklist order)
+    const lines = AS.update(assistView(P, MS, snap, evs.concat(mev)));
+    for (const l of lines) if (l.aid) MS.aid("hint");
+    return mKeep(mev.concat(lines));
   }
   const need = () => { if (!MS) throw new Error("hook: no mission (mission.start first)"); return MS; };
   const mission = {
@@ -394,16 +401,19 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
     skip: (i) => mKeep(need().skip(i)),
     abort: () => mKeep(need().abort()),
     end: () => mKeep(need().end()),
-    serialize: () => (MS ? { ...mArgs, n: mN, state: MS.serialize() } : null),
+    serialize: () => (MS ? { ...mArgs, n: mN, state: MS.serialize(), assist: AS.serialize() } : null),
     restore(o) {
       if (!o || typeof o.id !== "string" || !o.state) throw new Error("hook: mission.restore needs mission.serialize()");
       const m = mNew({ id: o.id, seed: o.seed, attempt: o.attempt, aids: o.aids });
       m.restore(o.state);
-      MS = m; mArgs = { id: o.id, seed: o.seed, attempt: o.attempt, aids: o.aids }; mN = num(o.n) ?? 0; mBuf = []; fBuf = [];
+      const as = createAssist({ P, level: o.aids || "all", structure: checklists });
+      if (o.assist) as.restore(o.assist);
+      MS = m; AS = as; mArgs = { id: o.id, seed: o.seed, attempt: o.attempt, aids: o.aids }; mN = num(o.n) ?? 0; mBuf = []; fBuf = [];
       return m.state();
     },
     get active() { return !!MS && !MS.over; },
     get runner() { return MS; },
+    get coach() { return AS; },
   };
 
   return {
