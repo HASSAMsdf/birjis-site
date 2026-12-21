@@ -11,8 +11,9 @@
 //   - the camera (C and the button): seat → chase → tower → seat; outside the seat the hit buttons are hidden and the outside model
 //     is drawn
 //   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute), the sound button = its mute, Escape closes it
-//   - a crash (a wing on the ground): the crash screen with the cause in Arabic, the loop paused; «أعد» puts the aircraft back at the
-//     start on the same page (no reload), «خروج» from the bar goes back to the start screen and frees what the screen made
+//   - a crash (a wing on the ground): the crash screen with the cause in Arabic, the loop paused, the screen behind inert (Tab stays
+//     in the dialog: review F3); «أعد» puts the aircraft back at the start on the same page (no reload), «خروج» from the bar goes
+//     back to the start screen and frees what the screen made
 //   - a deep link #fly-<start> opens the flight for a subscriber; in the air, each of the five cockpit modes leaves the displays on
 //     the aircraft flying (review F1), «محاكاة» has no slider there and «أعطال» acts on the flying aircraft
 //   - the phone: upright the rotate message covers the screen and the flight stops; turned, the flight goes on with the overlay
@@ -218,10 +219,16 @@ let LAST_ERRS = [];
     ok(crashed && cr.shown && /[\u0600-\u06FF]/.test(cr.cause) && cr.fly.paused && crT === cr.t && cr.focus === 'أعد' && cr.fly.audio.paused && /تحطّم/.test(cr.fly.chip),
       `${tag} the crash (${cr.fly.crash && cr.fly.crash.cause}): «${cr.cause}», the loop stopped, the focus on «${cr.focus}»`);
     await pg.screenshot({ path: path.join(SHOTS, `free-crash-${tag}.png`) });
+    // the crash dialog is modal (review F3): the screen behind is inert, so Tab stays in the dialog (or leaves the page for the
+    // browser's own controls), as on the rotate message
+    const tabs = [];
+    for (let i = 0; i < 4; i++) { await pg.keyboard.press('Tab'); tabs.push(await ev(pg, () => { const a = document.activeElement; return !a || a === document.body ? 'page' : a.closest('.fl-crash') ? a.textContent.trim() : 'OUT ' + (a.getAttribute('aria-label') || a.textContent || a.tagName).trim().slice(0, 24); })); }
+    const behind = await ev(pg, () => [...document.querySelector('.fl-app').children].filter((c) => !c.classList.contains('fl-crash') && !c.inert).map((c) => c.className));
+    ok(tabs.every((x) => !x.startsWith('OUT')) && !behind.length, `${tag} the crash dialog is modal: Tab goes ${tabs.join(' → ')}; not inert behind it: ${behind.join(', ') || 'nothing'}`);
     await pg.click('[data-again]'); await pg.waitForTimeout(600);
-    const ag = await ev(pg, () => ({ mark: window.__mark, fly: window.__flight.state().fly, s: window.__sim.state(), shown: !document.querySelector('.fl-crash').hidden, hash: location.hash, ctl: !document.querySelector('.fl-ctl').hidden }));
-    ok(ag.mark === 42 && !ag.fly.crash && !ag.shown && !ag.fly.paused && !ag.s.crashed && ag.s.onGround && ag.s.kias < 5 && ag.hash === '#fly-lineup' && ag.ctl,
-      `${tag} «أعد»: the same page (mark ${ag.mark}), back on the runway (on the ground ${ag.s.onGround}, ${r1(ag.s.kias)} kt), flying again, the overlay back`);
+    const ag = await ev(pg, () => ({ mark: window.__mark, fly: window.__flight.state().fly, s: window.__sim.state(), shown: !document.querySelector('.fl-crash').hidden, hash: location.hash, ctl: !document.querySelector('.fl-ctl').hidden, inert: [...document.querySelector('.fl-app').children].filter((c) => c.inert).map((c) => c.className) }));
+    ok(ag.mark === 42 && !ag.fly.crash && !ag.shown && !ag.fly.paused && !ag.s.crashed && ag.s.onGround && ag.s.kias < 5 && ag.hash === '#fly-lineup' && ag.ctl && !ag.inert.length,
+      `${tag} «أعد»: the same page (mark ${ag.mark}), back on the runway (on the ground ${ag.s.onGround}, ${r1(ag.s.kias)} kt), flying again, the overlay back, nothing inert (${ag.inert.join(', ') || 'none'})`);
 
     // ---- «خروج»: the start screen, the focus on the start button, what the screen made freed
     await ev(pg, () => { const r = window.__flight.renderer, d = r.dispose.bind(r); r.dispose = () => { window.__texAlive = [...window.__tex.values()]; return d(); }; });

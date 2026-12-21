@@ -568,7 +568,10 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
   syncPresets();
 
   // ---- free flight (ق138–ق149): the world under the cockpit, the controls over the stage's edges, the bar, the start
-  const chipEl = app.querySelector(".fl-chip"), crashEl = app.querySelector(".fl-crash");
+  const chipEl = app.querySelector(".fl-chip"), crashEl = app.querySelector(".fl-crash"), rotEl = app.querySelector(".fl-rotate");
+  // the two modal dialogs of the flight screen (the rotate message over everything, then the crash screen): while one shows, the
+  // rest of the screen is inert, so that Tab and a screen reader stay in it (review F3 of the free-flight core)
+  const syncInert = () => { const top = S.rotate ? rotEl : S.crash ? crashEl : null; for (const c of app.children) c.inert = !!top && c !== top; };
   const exitFly = () => { if (pushed && location.hash === S.hash) history.back(); else leave(); };
   // the crash screen (ق148): the cause in Arabic (freeflight.js crashInfo), «أعد» = the same start again on the same page (applyStart:
   // fresh systems, the teleport clears the crash, the chocks out), «خروج» = the start screen. The loop and the sounds stop meanwhile.
@@ -584,6 +587,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     const d = crashEl.querySelector("[data-detail]");
     d.innerHTML = info.detail ? partsHTML(info.detail, esc) : ""; d.hidden = !info.detail;
     crashEl.hidden = false;
+    syncInert();
     try { crashEl.querySelector("[data-again]").focus({ preventScroll: true }); } catch {}
     S.dirty = true; flyChrome();
   }
@@ -591,6 +595,7 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     if (!S.crash) return;
     crashEl.hidden = true;
     S.crash = null;
+    syncInert();
     S.start();
     S.snd = null;
     S.ctl.enable(!S.rotate);
@@ -728,14 +733,13 @@ function openCockpit({ push = true, fly = null, gesture = false } = {}) {
     rig.look(0, (FLY_HEAD_UP_DEG * h) / camera.fov);   // px of the stage's height per degree of the camera's field of view
     // a phone held upright (ق149): the rotate message over everything, the screen behind out of reach, the flight and the sounds
     // stopped; turned back, the flight goes on only if this message stopped it (a pause the player chose stays)
-    const rotEl = app.querySelector(".fl-rotate");
     on(rotEl.querySelector("[data-rot-leave]"), "click", exitFly);
     S.syncRotate = () => {
       const r = !!(ROT && ROT.matches);
       if (r === !!S.rotate || C !== S) return;
       S.rotate = r;
       if (r) { endHold(); S.ui.closeSheet(); closeSettings(); if (!loop.paused) { loop.pause(); S.rotPaused = true; } }
-      for (const c of app.children) if (c !== rotEl) c.inert = r;
+      syncInert();
       rotEl.hidden = !r;
       S.ctl.enable(!r && !S.crash);
       if (!r) { if (S.rotPaused && !S.crash) loop.resume(); S.rotPaused = false; }

@@ -2299,7 +2299,9 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   air, banked: the PFD's IAS, roll and pitch equal `__sim.state()`.
 - Cameras: C and the button cycle `cockpit` (the eye and every preset) → `chase` → `tower`; outside the seat the hit layer
   is hidden, a preset button returns to the seat, a drag turns the chase camera.
-- Crash: `fdm.crashed` → loop paused, controls off, sheets closed, the dialog with `crashInfo(cause)`, focus on «أعد».
+- Crash: `fdm.crashed` → loop paused, controls off, sheets closed, the dialog with `crashInfo(cause)`, focus on «أعد». The dialog is
+  modal (review F3): `syncInert()` makes every other child of `.fl-app` inert while the rotate message (on top) or the crash
+  screen shows, and nothing once both are gone («أعد», the phone turned).
   «أعد» = `applyStart` of the same start on the same page; «خروج» = the start screen (focus back on that start button).
 - Phone upright (ق149): `(orientation: portrait) and (max-width: 600px)` → the rotate message, the rest `inert`, controls
   off, loop and sound paused, nothing drawn; turned back, the loop resumes only if the message paused it.
