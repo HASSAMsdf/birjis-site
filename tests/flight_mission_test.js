@@ -14,14 +14,29 @@
 //     item's card and an aid counted, the coach's hint after the item has waited (game.coach.item_wait_s, the stubbed line)
 //   - a mission's crash: the crash screen, «أعد» = attempt + 1; no logbook entry for it
 //   - free flight: a flight with the engine running goes into the logbook at «خروج» (mission "free")
-//   - the phone on its side: the top bar clear of the yoke pad and the levers, the debrief inside the screen
+//   - the phone on its side: the top bar clear of the yoke pad and the levers, the debrief inside the screen; upright, the rotate
+//     message over a mission (the flight stopped), turned again the mission goes on
 //   - a visitor: four locks with /account/?buy=1, the mission addresses stay on the start screen, __flight.mission.start refused,
-//     no /api/cockpit/1
+//     no /api/cockpit/1, and no run of the paid game texts in the page or in any file it loaded (read from
+//     content/c172/cockpit-modes.json at run time and compared, never printed)
+//   Phase 6, core 2 (decisions ق177–ق179), flown by the hook test pilot (tests/lib/page_pilot.cjs: the switches by
+//   __flight.set, the flight controls by __sim.input, the time by __sim.step with the page paused):
+//   - every graded mission (the ladder opened by a seeded logbook summary) opens its briefing and starts at its first phase
+//   - mission 0's «أعد» plants the next attempt's defect (sim/mission.js defectOf, seed 1)
+//   - mission 1: the engine started from cold and dark with the real switches and levers; the checklist items tick themselves
+//   - mission 5a (a final at 3 NM): a good landing, its debrief's grade and points = the mission's result, its touchdown =
+//     the flight model's touchdown event, its approach speed = a KIAS the pilot saw; «أعد» without a reload; then a landing aimed
+//     at the threshold: touchdown_zone fails by td_short and takes score.w_touchdown off; both in the logbook, after a reload too
+//   - mission 6: the engine fails in the climb at game.mission.efato_agl_ft, the emergency list opens, the engine stops
+//   - the old app's keys atlas-fly-best and birjis-xp (seeded) show as the old app's rows and stay byte-identical; a corrupt
+//     birjis-flight-log is ignored (a mission's grade still goes into the summary) and never written over, after a reload too
 //   - every page: no console error, no page error, no request to another host
 // Frame times under SwiftShader are not GPU numbers. Stubs: /api/auth/me, /api/progress, /api/cockpit/1.
 // usage: node tests/flight_mission_test.js  (FLIGHT_SHOTS=<dir> keeps the shots; run it under flock with the other browser tests)
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
+const PP = require('./lib/page_pilot.cjs');
+const { placeholderModes } = require('./lib/flight_stubs.cjs');
 
 const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
 const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-mission-shots');
@@ -43,9 +58,24 @@ const MODES = (() => {
 const oks = [], fails = [];
 const ok = (c, m) => (c ? oks : fails).push(m);
 const DSF = Number(process.env.SHOT_DSF) || 1;
+const FT = 0.3048;
+const r1 = (x, k = 10) => (typeof x === 'number' ? Math.round(x * k) / k : x);
+const phase0 = (m) => (typeof m.phases[0] === 'string' ? m.phases[0] : m.phases[0].id);
+// runs of the paid game texts (content/c172/cockpit-modes.json, read at run time, compared, never printed): every string of 24
+// characters or more of its game keys, cut at the radio templates' slots
+function paidRuns() {
+  const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit-modes.json'), 'utf8'));
+  const out = new Set();
+  const walk = (o) => { if (typeof o === 'string') { for (const piece of o.split(/\{[^}]*\}/)) { const t = piece.trim(); if (t.length >= 24) out.add(t); } } else if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (k !== 'note' && k !== 'needs_review' && k !== 'sources') walk(v); };
+  for (const k of ['flight_game', 'flight_walk', 'flight_radio', 'mfd_checklists']) walk(J[k]);
+  return [...out];
+}
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
+  Object.assign(MODES, await placeholderModes(ROOT));   // the walk-around's and the radio's placeholder words too
+  const { defectOf } = await import(path.join(ROOT, 'sim/mission.js'));
+  const LIB = PP.bundle(ROOT);
   const srv = http.createServer((q, r) => {
     let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
     const f = path.join(SITE, p);
@@ -58,6 +88,8 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
 
   async function open(o) {
     const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, isMobile: !!o.touch, hasTouch: !!o.touch, deviceScaleFactor: DSF, reducedMotion: 'reduce' });
+    // keys put into localStorage before the page's first script, once (a reload keeps what the page did with them)
+    if (o.init) await ctx.addInitScript((kv) => { for (const [k, v] of kv) { try { if (localStorage.getItem(k) === null && !sessionStorage.getItem('seeded:' + k)) { localStorage.setItem(k, v); sessionStorage.setItem('seeded:' + k, '1'); } } catch {} } }, o.init);
     const pg = await ctx.newPage();
     pg._errs = []; pg._far = []; pg._ck = 0;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
@@ -112,6 +144,23 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
       return { on: true, w: Math.round(a.width), l: Math.round(a.left), over };
     });
     ok(t.on && !t.over.length, `${tag} ${when}: the toast (${t.on ? t.w + ' px at ' + t.l : 'not shown'}) over none of the flight controls: ${(t.over || []).join(', ') || 'none'}`);
+  }
+  // the hook test pilot in the page (tests/lib/page_pilot.cjs) for a mission started paused: inject(pg, plan) puts it in,
+  // fly(pg, stop, max) runs it 5 s at a time (stop(r) true or the mission over), with the mission's events collected
+  async function inject(pg, plan) {
+    if (!(await ev(pg, () => !!window.__pilotLib))) await pg.addScriptTag({ content: LIB });
+    const C = await PP.config(ROOT, plan);
+    return ev(pg, `(${PP.script})(${JSON.stringify(C)})`);
+  }
+  async function fly(pg, stop, max = 200) {
+    let r = null;
+    const evs = [];
+    for (let i = 0; i < max; i++) {
+      r = await ev(pg, () => window.__mpilot.run(150));
+      evs.push(...(await ev(pg, () => window.__flight.mission.events())));
+      if (r.done || (stop && stop(r))) break;
+    }
+    return { r, evs };
   }
   // the mission's walk-around done through its own cards: every point opened; a cover or the defect there is acted on, else «سليم»
   async function walkAll(pg) {
@@ -203,6 +252,11 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
     await pg.waitForTimeout(400);
     const ag = await ev(pg, () => ({ mark: window.__mark, d: window.__flight.mission.debrief(), st: window.__flight.mission.state(), attempt: window.__flight.mission.attempt, paused: window.__flight.state().fly.paused, hidden: document.querySelector('.fl-debrief').hidden }));
     ok(ag.mark === 7 && !ag.d && ag.hidden && ag.st.phase === 'preflight' && ag.attempt === 2 && !ag.paused, `${tag} «أعد» without a reload: attempt ${ag.attempt}, phase ${ag.st.phase}, running ${!ag.paused}`);
+    // the next attempt plants another defect (seeded: sim/mission.js defectOf(missions, 1, attempt))
+    const it2 = await ev(pg, () => window.__flight.walk.items());
+    const d1x = defectOf(MISSIONS, 1, 1), d2x = defectOf(MISSIONS, 1, 2);
+    ok(p0.items.includes(d1x) && it2.includes(d2x) && !it2.includes(d1x) && d1x !== d2x,
+      `${tag} m0 attempt 1 planted ${d1x}, attempt 2 plants ${d2x} (items ${it2.join(',')})`);
     // «خروج» back to the briefing (attempt 2 now), the ladder has mission 1 open
     await pg.click('[data-leave]');
     await pg.waitForSelector('.fl-brief');
@@ -304,6 +358,16 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
     // the top bar clear of the yoke pad, its column, the levers and the rudder strip; then the same with the coach speaking
     await layout(pg, tag, 'after the walk card closes');
     await toastClear(pg, tag, 'the walk closed before its end');
+    // upright: the rotate message over the mission, the flight stopped; turned again, the mission goes on (ق162)
+    await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(800);
+    const ro = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, text: document.querySelector('.fl-rotate').innerText, paused: window.__flight.state().fly.paused, inert: document.querySelector('.fl-stage').inert, t: window.__sim.state().t, phase: window.__flight.mission.state().phase }));
+    await pg.waitForTimeout(600);
+    const roT = await ev(pg, () => window.__sim.state().t);
+    ok(ro.shown && /أدر الهاتف/.test(ro.text) && ro.paused && ro.inert && roT === ro.t, `${tag} upright in mission 0: the rotate message («${ro.text.split('\n')[0]}»), the flight stopped (t ${r1(ro.t, 1000)} → ${r1(roT, 1000)}), the stage inert`);
+    await shot(pg, `m-rotate-390x844`);
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(800);
+    const rb = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, paused: window.__flight.state().fly.paused, id: window.__flight.mission.id, phase: window.__flight.mission.state().phase }));
+    ok(!rb.shown && !rb.paused && rb.id === 'm0_walkaround' && rb.phase === ro.phase, `${tag} turned again: the message gone, mission ${rb.id} goes on in ${rb.phase}`);
     // the side panel (the phase, the lists) keeps room under the view buttons: two rows of 44 px or more, with the slow-motion
     // badge in the bar too (SwiftShader often shows it); with three rows of view buttons the first run's picture shows about 70 px
     const pan = await ev(pg, () => { const r = document.querySelector('.fl-panel').getBoundingClientRect(); return { h: Math.round(Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)), pre: Math.round(document.querySelector('.fl-presets').getBoundingClientRect().height) }; });
@@ -340,6 +404,152 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
     await pg.context().close();
   }
 
+  // ================================================================ desktop, a subscriber with every mission open (a seeded summary)
+  {
+    const tag = '1280x800 missions';
+    const seedProgress = { lessons: {}, parts: [], badges: [], days: [], flight: { v: 1, missions: Object.fromEntries(GRADED.map((m) => [m.id, { best: 'C', points: 70, n: 1, hobbs_h: 0, air_h: 0, landings: 0 }])), total: { n: GRADED.length, hobbs_h: 0, air_h: 0, landings: 0 }, last: [] } };
+    const pg = await open({ w: 1280, h: 800, paid: true, init: [['birjis-v2-progress', JSON.stringify(seedProgress)]] });
+    await pg.waitForSelector('[data-card="missions"] a[href="#missions"]', { timeout: 30000 });
+    const lst = await ev(pg, () => window.__flight.mission.list());
+    ok(GRADED.every((m) => (lst.find((x) => x.id === m.id) || {}).open), `${tag}: every graded mission open on the seeded summary (${lst.filter((x) => x.open).length}/${lst.length})`);
+    // every mission: its briefing, «ابدأ», its first phase, «خروج»
+    const started = [];
+    for (const m of GRADED) {
+      await ev(pg, (id) => { location.hash = '#mission-' + id; }, m.id);
+      const bOk = await pg.waitForFunction((t) => { const b = document.querySelector('.fl-brief'); return !!b && b.querySelector('h2').textContent === t && !!b.querySelector('[data-go]'); }, m.title_ar, { timeout: 15000 }).then(() => true, () => false);
+      const br = await ev(pg, () => ({ hash: location.hash, goal: (document.querySelector('.fl-br-goal') || {}).textContent, crit: document.querySelectorAll('.fl-br-crit li[data-crit]').length }));
+      await pg.click('.fl-brief [data-go]');
+      const go = await pg.waitForFunction((id) => window.__flight.ready && window.__flight.screen === 'flight' && window.__flight.mission.id === id, m.id, { timeout: 60000 }).then(() => true, () => false);
+      const st = await ev(pg, () => ({ phase: window.__flight.mission.state() && window.__flight.mission.state().phase, hash: location.hash }));
+      const good = bOk && br.hash === '#mission-' + m.id && br.goal === 'هدف تجريبي للمهمة' && br.crit >= 1 && go && st.phase === phase0(m) && st.hash === '#play-' + m.id;
+      if (good) started.push(m.id); else ok(false, `${tag}: ${m.id} briefing ${bOk} (${br.hash}, goal «${br.goal}», ${br.crit} criteria), started ${go} in ${st.phase} (first phase ${phase0(m)}, ${st.hash})`);
+      await pg.click('[data-leave]');
+      await pg.waitForFunction(() => window.__flight.screen === 'start', null, { timeout: 30000 });
+    }
+    ok(started.length === GRADED.length, `${tag}: every mission opens its briefing (the stubbed goal, its criteria) and «ابدأ» starts it at its first phase: ${started.length}/${GRADED.length}`);
+
+    // ---- mission 1: the engine started from cold and dark with the real controls; the items tick themselves
+    {
+      const s0 = await ev(pg, () => { const okS = window.__flight.mission.start('m1_start'); window.__sim.pause(); return { okS, sim: window.__sim.state(), phase: window.__flight.mission.state().phase }; });
+      ok(s0.okS && s0.sim.rpm === 0 && s0.phase === 'before_start', `${tag} m1 starts cold and dark: ${s0.sim.rpm} RPM, phase ${s0.phase}`);
+      await inject(pg, { start: 'before_start', afterStart: 'hold' });
+      const a = await fly(pg, (r) => r.phase === 'hold', 40);
+      await ev(pg, () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      await pg.waitForTimeout(300);
+      const run = await ev(pg, () => ({ out: { running: window.__flight.sys.out.eng.running, rpm: window.__sim.state().rpm, oilP: window.__flight.sys.out.eng.oilP }, done: [...document.querySelectorAll('.fl-mpanel li[data-done]')].length, phase: window.__flight.mission.state().phase, sw: { bat: window.__flight.sys.sw['elec.bat'], mags: window.__flight.sys.sw['eng.mags'] } }));
+      const autos = a.evs.filter((e) => e.src === 'checklist' && e.kind === 'item_done' && e.by === 'auto').map((e) => e.item);
+      ok(a.r.phase === 'hold' && run.out.running && run.out.rpm > 500 && run.sw.bat === 'ON' && run.sw.mags === 'BOTH',
+        `${tag} m1: the engine started with the real switches and levers (battery ${run.sw.bat}, magnetos ${run.sw.mags}): ${Math.round(run.out.rpm)} RPM, oil ${r1(run.out.oilP)} psi, mission phase ${run.phase}`);
+      ok(autos.length >= 5 && run.done >= 1, `${tag} m1: ${autos.length} checklist items ticked themselves (${autos.slice(0, 8).join(', ')}…), ${run.done} shown done in the panel`);
+      await pg.screenshot({ path: path.join(SHOTS, `m-m1-started-${tag.replace(/ /g, '-')}.png`) });
+      const b1 = await fly(pg, null, 40);
+      const dn = b1.evs.find((e) => e.src === 'mission' && e.kind === 'mission_done');
+      const db = await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 }).then(() => ev(pg, () => window.__flight.mission.debrief()), () => null);
+      ok(!!dn && b1.r.over === 'done' && !!db && /^[SABC]$/.test(dn.result.grade), `${tag} m1 done: grade ${dn && dn.result.grade} (${dn && dn.result.points}), the debrief open ${!!db}`);
+      await ev(pg, () => window.__flight.leave());
+      await pg.waitForFunction(() => window.__flight.screen === 'start', null, { timeout: 30000 });
+    }
+
+    // ---- mission 5a: a good landing and its debrief; «أعد»; a landing aimed at the threshold (td_short)
+    {
+      const at5 = await ev(pg, () => { window.__mark = 11; window.__flight.mission.start('m5a_xwind'); window.__sim.pause(); return window.__flight.mission.attempt; });
+      await inject(pg, { start: 'final', kias: true });
+      const a = await fly(pg, null, 80);
+      const S = await ev(pg, () => JSON.parse(JSON.stringify(window.__mpilot.S)));
+      const dn = a.evs.find((e) => e.src === 'mission' && e.kind === 'mission_done');
+      const res = dn && dn.result, crit = (id) => (res ? res.criteria.find((c) => c.id === id) : null);
+      const td = S.events.find((e) => e.kind === 'touchdown');
+      const aimFt = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world.json'), 'utf8')).standards.markings.aiming_start_ft.v;
+      const tz = crit('touchdown_zone'), sk = crit('touchdown_sink'), as = crit('approach_spd');
+      ok(!!dn && !S.crash && tz && tz.pass && sk && sk.pass && as && as.pass, `${tag} m5a flown to a stop: ${res && res.grade} ${res && res.points}; touchdown_zone ${tz && tz.measured} ft, sink ${sk && sk.measured} ft/s, approach ${as && as.measured} kt`);
+      ok(td && tz && Math.abs(tz.measured - r1(td.x_from_thr_m / FT - aimFt)) < 0.051 && Math.abs(sk.measured - r1(td.sink_fps)) < 0.051,
+        `${tag} m5a the debrief's touchdown is __sim's touchdown event: ${tz && tz.measured} ft past the aim point (${td && r1(td.x_from_thr_m / FT)} ft past the threshold − ${aimFt}), ${sk && sk.measured} ft/s (event ${td && r1(td.sink_fps, 100)})`);
+      ok(as && S.kiasAir.length > 100 && S.kiasAir.some((k) => Math.abs(k - as.measured) < 0.051), `${tag} m5a approach_spd ${as && as.measured} kt is one of the ${S.kiasAir.length} KIAS the pilot read in the air (${Math.min(...S.kiasAir)}–${Math.max(...S.kiasAir)})`);
+      await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 });
+      await pg.click('.fl-debrief [data-self="good"]');
+      const d = await ev(pg, () => ({ d: window.__flight.mission.debrief(), rows: [...document.querySelectorAll('.fl-debrief [data-crit]')].map((r) => r.dataset.crit) }));
+      ok(res && d.d.step === 'result' && d.d.grade === res.grade && d.d.points === res.points && d.d.saved.ok,
+        `${tag} m5a the debrief shows the mission's result: ${d.d.grade} ${d.d.points} (result ${res && res.grade} ${res && res.points}), saved ${JSON.stringify(d.d.saved)}`);
+      await pg.screenshot({ path: path.join(SHOTS, `m-m5a-debrief-${tag.replace(/ /g, '-')}.png`) });
+      // «أعد»: attempt 2 on the same page, then a landing aimed at the threshold
+      await pg.click('.fl-debrief [data-db-again]');
+      await ev(pg, () => window.__sim.pause());
+      const ag = await ev(pg, () => ({ mark: window.__mark, attempt: window.__flight.mission.attempt, phase: window.__flight.mission.state().phase, db: window.__flight.mission.debrief() }));
+      ok(ag.mark === 11 && ag.attempt === at5 + 1 && ag.phase === 'approach' && !ag.db, `${tag} m5a «أعد» without a reload: attempt ${at5} → ${ag.attempt} (the seeded summary counted one), phase ${ag.phase}`);
+      await inject(pg, { start: 'final', aim_m: 0 });
+      const b2 = await fly(pg, null, 80);
+      const dn2 = b2.evs.find((e) => e.src === 'mission' && e.kind === 'mission_done');
+      const tz2 = dn2 && dn2.result.criteria.find((c) => c.id === 'touchdown_zone');
+      const fail2 = b2.evs.find((e) => e.src === 'mission' && e.kind === 'criterion_fail' && e.id === 'touchdown_zone');
+      const wTd = await ev(pg, () => window.__flight.P.v('score.w_touchdown'));
+      ok(!!tz2 && tz2.pass === false && tz2.rule_id === 'td_short' && tz2.deducted === wTd && tz2.measured < 0 && !!fail2 && fail2.rule_id === 'td_short',
+        `${tag} m5a aimed at the threshold: touchdown_zone ${tz2 && tz2.measured} ft (short of the aim point), rule ${tz2 && tz2.rule_id}, −${tz2 && tz2.deducted} (score.w_touchdown ${wTd}); grade ${dn2 && dn2.result.grade} ${dn2 && dn2.result.points}`);
+      await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 });
+      await pg.click('.fl-debrief [data-self="ok"]');
+      const row = await ev(pg, () => { const r = document.querySelector('.fl-debrief [data-crit="touchdown_zone"]'); return r ? r.textContent : ''; });
+      ok(new RegExp(`${wTd}`).test(row), `${tag} m5a the debrief's row for touchdown_zone shows the −${wTd}`);
+      await pg.screenshot({ path: path.join(SHOTS, `m-m5a-short-${tag.replace(/ /g, '-')}.png`) });
+      const lg = await ev(pg, () => { const l = window.__flight.mission.logbook(); return { n: l.entries.filter((e) => e.mission === 'm5a_xwind').length, m: l.summary.missions.m5a_xwind }; });
+      await pg.reload();
+      await pg.waitForFunction('window.__flight && window.__flight.mission', null, { timeout: 30000 });
+      const lg2 = await ev(pg, () => { const l = window.__flight.mission.logbook(); return { n: l.entries.filter((e) => e.mission === 'm5a_xwind').length, m: l.summary.missions.m5a_xwind, st: l.state }; });
+      ok(lg.n === 2 && lg.m.n === 3 && lg2.n === 2 && lg2.m.n === 3 && lg2.m.best === lg.m.best && lg2.st.log === 'ok',
+        `${tag} m5a both landings in the logbook (${lg.n} entries; the summary ${lg.m.n} with the seeded one, best ${lg.m.best}), and after a reload (${lg2.n}, ${lg2.m.n}, ${lg2.m.best})`);
+    }
+
+    // ---- mission 6: the engine fails in the climb at its height
+    {
+      await pg.waitForSelector('[data-card="missions"]', { timeout: 30000 });
+      await ev(pg, () => { window.__flight.mission.start('m6_efato'); window.__sim.pause(); });
+      await inject(pg, { start: 'takeoff', glide: true });
+      const trig = await ev(pg, () => window.__flight.P.v('game.mission.efato_agl_ft'));
+      const a = await fly(pg, (r) => r.phase === 'glide', 40);
+      const S = await ev(pg, () => JSON.parse(JSON.stringify(window.__mpilot.S)));
+      const ff = a.evs.find((e) => e.src === 'mission' && e.kind === 'failure_fired');
+      const ms = await ev(pg, () => window.__flight.mission.state());
+      await ev(pg, () => window.__mpilot.run(150));
+      const eng = await ev(pg, () => ({ running: window.__flight.sys.out.eng.running, rpm: window.__sim.state().rpm }));
+      ok(!!ff && ff.fail === 'engine' && ff.opens === 'em_fail_after_to' && S.samples.fail && S.samples.fail.agl_ft >= trig && S.samples.fail.agl_ft < trig + 3 && ms.lists.includes('em_fail_after_to') && !eng.running,
+        `${tag} m6: the engine failure fired at ${S.samples.fail && S.samples.fail.agl_ft} ft AGL (trigger ${trig}), the list ${ff && ff.opens} open ${ms.lists.includes('em_fail_after_to')}, 5 s later the engine stopped (${Math.round(eng.rpm)} RPM windmilling)`);
+      await pg.screenshot({ path: path.join(SHOTS, `m-m6-fail-${tag.replace(/ /g, '-')}.png`) });
+      await ev(pg, () => window.__flight.leave());
+    }
+    clean(pg, tag);
+    await pg.context().close();
+  }
+
+  // ================================================================ the old app's keys and a corrupt log
+  {
+    const tag = '1280x800 old keys';
+    const OLD = { 'atlas-fly-best': '{"st":2,"sink":420}', 'birjis-xp': '{"xp":120,"aw":{"c7land:c172":1,"land:a380":1,"land:b737":1}}', 'birjis-flight-log': '{not json' };
+    const pg = await open({ w: 1280, h: 800, paid: true, hash: '#logbook', init: Object.entries(OLD) });
+    await pg.waitForSelector('.fl-log', { timeout: 30000 });
+    const raw = () => ev(pg, (ks) => Object.fromEntries(ks.map((k) => [k, localStorage.getItem(k)])), Object.keys(OLD));
+    const v0 = await ev(pg, () => ({ old: [...document.querySelectorAll('.fl-log-old li')].map((l) => l.textContent), warn: (document.querySelector('.fl-log-warn') || {}).textContent || '', st: window.__flight.mission.logbook().state, legacy: window.__flight.mission.logbook().legacy.map((r) => r.id) }));
+    ok(v0.old.length === 3 && v0.legacy.join() === 'old_best_landing,old_cessna_landing,old_landings' && /420/.test(v0.old[0]) && /2/.test(v0.old[2]),
+      `${tag}: the old app's rows on the logbook screen: ${v0.legacy.join(', ')}`);
+    ok(v0.st.log === 'corrupt' && /تعذّرت قراءته/.test(v0.warn), `${tag}: the corrupt log is named and left: state ${v0.st.log}`);
+    await shot(pg, `m-logbook-old-${tag.replace(/ /g, '-')}`);
+    // a mission's end with these keys: the summary takes the grade, the log is not written over, the old keys untouched
+    await ev(pg, () => window.__flight.mission.start('m0_walkaround'));
+    await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 60000 }).catch(() => {});
+    await walkAll(pg);
+    await pg.click('.fl-walk [data-wend]');
+    await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 });
+    await pg.click('.fl-debrief [data-self="good"]');
+    const d = await ev(pg, () => ({ d: window.__flight.mission.debrief(), sum: window.__flight.mission.logbook().summary.missions.m0_walkaround }));
+    const r1v = await raw();
+    ok(d.d.saved.ok && d.sum && d.sum.n === 1 && JSON.stringify(r1v) === JSON.stringify(OLD),
+      `${tag}: m0's grade ${d.d.grade} in the summary (n ${d.sum && d.sum.n}); the corrupt log and the old keys byte-identical after the write`);
+    await pg.reload();
+    await pg.waitForFunction('window.__flight && window.__flight.mission', null, { timeout: 30000 });
+    const r2v = await raw();
+    const v2 = await ev(pg, () => ({ st: window.__flight.mission.logbook().state, n: (window.__flight.mission.logbook().summary.missions.m0_walkaround || {}).n }));
+    ok(JSON.stringify(r2v) === JSON.stringify(OLD) && v2.st.log === 'corrupt' && v2.n === 1, `${tag}: after a reload the same: the three keys byte-identical, the summary keeps m0 (${v2.n})`);
+    clean(pg, tag);
+    await pg.context().close();
+  }
+
   // ================================================================ a visitor
   {
     const tag = 'visitor';
@@ -355,6 +565,20 @@ const DSF = Number(process.env.SHOT_DSF) || 1;
       ok(s.sub === 'start' && s.screen === 'start', `${tag}: ${h} stays on the start screen (${s.hash || '«»'})`);
     }
     ok(pg._ck === 0, `${tag}: no /api/cockpit/1 (${pg._ck})`);
+    // no paid text: not in the page, not in any file of this site it loaded (the files read from dist/site, as served)
+    {
+      const runs = paidRuns();
+      const urls = await ev(pg, () => [location.href, ...performance.getEntriesByType('resource').map((e) => e.name)]);
+      let text = await ev(pg, () => document.documentElement.outerHTML + '\n' + document.body.innerText);
+      let files = 0;
+      for (const u of new Set(urls.filter((x) => x.startsWith(U)).map((x) => x.split(/[?#]/)[0]))) {
+        let pth = decodeURIComponent(u.slice(U.length)); if (pth.endsWith('/')) pth += 'index.html';
+        const f = path.join(SITE, pth);
+        if (f.startsWith(SITE) && fs.existsSync(f) && fs.statSync(f).isFile() && /\.(html|js|json|css|txt)$/.test(f)) { text += '\n' + fs.readFileSync(f, 'utf8'); files++; }
+      }
+      const hits = runs.filter((t) => text.includes(t)).length;
+      ok(runs.length > 50 && files > 5 && hits === 0, `${tag}: none of ${runs.length} runs of the paid game texts in the page or the ${files} files it loaded (${hits} found)`);
+    }
     await shot(pg, `m-start-${tag}`);
     clean(pg, tag);
     await pg.context().close();
