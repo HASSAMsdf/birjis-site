@@ -333,6 +333,25 @@ test("the circuit's gates and a go-around (m4, made-up snapshots): back to the c
   assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
 });
 
+test("no go-around in a failure's then-list without a circuit (m6, made-up snapshots): a bounce at full throttle after the engine failure stays in the landing, then rolls out to done (review A-6)", () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m6_efato" });
+  const evs = m.begin(snapOf({ t: 0, x: 750, z: 0, hdg: 270 }));
+  let t = 0;
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  leg({ x: 740, z: 0, hdg: 270, gs: 20, thr: 1 }, 3);
+  leg({ x: 0, z: 0, hdg: 270, agl: 100, thr: 1, vs: 700 }, 3);
+  leg({ x: -800, z: 0, hdg: 270, agl: P.v("game.mission.efato_agl_ft") + 10, thr: 1, vs: 700 }, 1);   // the engine fails
+  leg({ x: -1500, z: 0, hdg: 270, agl: 200, thr: 1, vs: -700, kias: P.v("spd.best_glide") }, 5);       // the glide
+  evs.push(...feed(m, [{ t: t + 0.25, x: -2000, z: 0, hdg: 270, gs: 55, events: [{ kind: "touchdown", t: t + 0.25, sink_fps: 3, x_from_thr_m: 2700, rwy: null, cl_dev_m: 0 }] }]));
+  t += 0.25;
+  leg({ x: -2050, z: 0, hdg: 270, agl: 5, thr: 1, vs: 200, kias: 50 }, 3);   // a bounce, the dead engine's throttle full
+  leg({ x: -2100, z: 0, hdg: 270, gs: 20 }, 3);
+  leg({ x: -2120, z: 0, hdg: 270, gs: 5 }, 3);
+  assert.equal(m.state().phases.indexOf(m.phase) >= 0, true, `phase ${m.phase} in the list`);
+  assert.deepEqual(kinds(evs, "phase_change").map((e) => e.to), ["before_takeoff", "takeoff", "climb", "glide", "landing", "rollout", "done"]);
+  assert.equal(kinds(evs, "mission_done").length, 1);
+});
+
 test("the taxi's way out (m2, made-up snapshots): the run-up at any hold line of the departure runway (A2 as well as A3), or skipped onto the runway with the run-up and the hold line deducted (review A-1)", () => {
   const holds = APT.hold_short.filter((h) => String(h.rwy).split("/").includes("27"));
   assert.deepEqual(holds.map((h) => h.pos), [[762, 61], [0, 61]], "A3 and A2 serve runway 27");

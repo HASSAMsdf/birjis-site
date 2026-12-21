@@ -20,7 +20,8 @@
 //   landing       a touchdown (at once)                    rollout  on the wheels  taxi_in  slower than game.mission.slow_kt
 //   shutdown      stopped at a parking spot, parking brake SET                   secure  engine stopped, key OFF, master OFF
 //   cruise        at the cruise altitude (its acs.nav_alt_ft low edge)           descent  game.mission.descent_nm from the
-//   destination   glide  only by a failure (its then)      go_around (from approach)  full throttle and climbing
+//   destination   glide  only by a failure (its then)      go_around (from approach)  full throttle and climbing, when the
+//                 list has a crosswind or an approach to go back to (not a failure's glide-landing then-list)
 //   done          after preflight: boarded; before_taxi: the after-start list done (or after_start_max_s); before_takeoff:
 //                 lined up; climb: at the pattern altitude (acs.pattern_alt_ft low edge); rollout: slower than slow_kt;
 //                 secure: the chocks and the pitot cover put back (install)
@@ -512,7 +513,10 @@ export function createMission({ P, missions, structure, world, controls = null, 
     }
     // the next phase's gate, held for the dwell (or at once: an event, a press). A go-around from the approach (full power
     // and climbing) goes back to the crosswind leg of the circuit (or to the approach of a straight-in)
-    const goAround = (S.cur === "approach" || S.cur === "landing") && !onGround() && throttle() >= TO_THR && E().vs_fpm > 0;
+    // a failure's then-list without a circuit (glide, landing, rollout: the engine has failed) has nowhere to go around to:
+    // there the landing goes on (review A-6)
+    const gaBack = S.list.includes("crosswind") ? "crosswind" : S.list.includes("approach") ? "approach" : null;
+    const goAround = !!gaBack && (S.cur === "approach" || S.cur === "landing") && !onGround() && throttle() >= TO_THR && E().vs_fpm > 0;
     // the run-up passed over: from the taxi straight onto the departure runway (its gate from the taxi) goes on to
     // before_takeoff; leaving the taxi there measures the hold line and a run-up of no magneto (exitActions)
     const skipRunup = !goAround && S.cur === "taxi" && S.list[S.idx + 1] === "runup" && S.list[S.idx + 2] === "before_takeoff" && !gate("runup", S.cur) && gate("before_takeoff", S.cur);
@@ -522,7 +526,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
       if (instant(want, S.cur) || S.gateT >= DWELL - 1e-9) {
         if (goAround) {
           S.td = false;
-          S.idx = S.list.indexOf(S.list.includes("crosswind") ? "crosswind" : "approach") - 1;
+          S.idx = S.list.indexOf(gaBack) - 1;
           enter("go_around", extraPhase("go_around"));
         } else go(S.idx + (skipRunup ? 2 : 1));
       }
