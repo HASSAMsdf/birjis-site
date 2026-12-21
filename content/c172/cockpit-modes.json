@@ -1452,5 +1452,168 @@
     "chk_act_ar": "لا تعتمد عليه، استعمل الشاشة الرئيسية"
    }
   }
+ },
+ "flight_game": {
+  "note": "PAID: the texts a player reads during a mission of the flight game (Phase 6, sim/mission.js and sim/assist.js): each mission's briefing and tip, and the coach's lines by rule id (sim/assist.js COACH_RULES). The structure (ids, phases, criteria, numbers) is public in data/missions.json and data/c172s-training-values.json; no number is written here. Our own words, after the FAA handbooks (AFH, PHAK) and the order of the NAV III information manual's procedures.",
+  "missions": {
+   "m0_walkaround": {
+    "fg_brief_ar": "قبل كل رحلة تدور حول الطائرة بالترتيب نفسه: المقصورة، ثم الذيل، ثم الجناح الأيمن، ثم المقدمة، ثم الجناح الأيسر. في هذه المهمة عيب واحد مخفي في مكان ما. انظر عند كل نقطة، وأزل الأغطية والأربطة وحاجز العجلات، وأصلح ما تجده قبل أن تصعد إلى الطائرة.",
+    "fg_brief_en": "Before every flight you walk around the aircraft in the same order: the cabin, then the tail, then the right wing, then the nose, then the left wing. One defect is hidden somewhere in this mission. Look at each point, remove the covers, tie-downs and chocks, and fix what you find before you climb aboard.",
+    "fg_tip_ar": "خذ عينة الوقود من كل نقطة تصريف وانظر فيها جيداً، فالماء يتجمع في قاع الكأس. وإن بقي غطاء أنبوب البيتو في مكانه فلن يعمل مؤشر السرعة.",
+    "fg_tip_en": "Take a fuel sample at every drain and look at it closely, since water settles at the bottom of the cup. And if the pitot tube cover stays in place, the airspeed indicator will not work."
+   },
+   "m1_start": {
+    "fg_brief_ar": "الطائرة باردة ومطفأة على الموقف. اتبع قائمة ما قبل التشغيل ثم قائمة التشغيل بالترتيب، شغّل المحرك، ثم أكمل قائمة ما بعد التشغيل.",
+    "fg_brief_en": "The aircraft is cold and dark on the ramp. Follow the before-start checklist, then the start checklist in order, start the engine, then complete the after-start checklist.",
+    "fg_tip_ar": "بعد أن يدور المحرك راقب ضغط الزيت أولاً، فإن لم يصعد إلى المنطقة الخضراء في وقته فأطفئ المحرك.",
+    "fg_tip_en": "Once the engine runs, watch the oil pressure first, and if it does not rise into the green in time, shut the engine down."
+   },
+   "m2_taxi_runup": {
+    "fg_brief_ar": "المحرك يعمل. افحص المكابح حين تبدأ الحركة، ثم تحرّك إلى نقطة الانتظار قبل المدرج وقف قبل خطها، ثم افحص المحرك والمغنيطين.",
+    "fg_brief_en": "The engine is running. Check the brakes as you start rolling, then taxi to the holding point before the runway and stop short of its line, then run up the engine and check both magnetos.",
+    "fg_tip_ar": "في فحص المغنيطين جرّب كل واحد منهما وحده، ثم ارجع إلى الاثنين معاً قبل أن تجرّب الآخر.",
+    "fg_tip_en": "In the magneto check, try each one alone, then go back to both before you try the other."
+   },
+   "m3_takeoff": {
+    "fg_brief_ar": "أنت مصطفّ على المدرج والمحرك يعمل. أكمل قائمة ما قبل الإقلاع، ثم ادفع الخانق إلى آخره، وارفع الأنف عند سرعة الدوران، وتسلّق بسرعة أفضل معدل تسلق حتى ارتفاع الدائرة.",
+    "fg_brief_en": "You are lined up on the runway with the engine running. Complete the before-takeoff checklist, then open the throttle fully, raise the nose at the rotation speed, and climb at the best rate of climb speed up to pattern altitude.",
+    "fg_tip_ar": "أبقِ الطائرة على خط المنتصف بالدواسات أثناء الدحرجة، فالمروحة تميل بالأنف نحو اليسار.",
+    "fg_tip_en": "Keep the aircraft on the centreline with the pedals during the takeoff roll, since the propeller swings the nose to the left."
+   },
+   "m4_pattern": {
+    "fg_brief_ar": "دائرة مطار كاملة: الإقلاع، ثم ضلع الريح العرضية، ثم الضلع الموازي على ارتفاع الدائرة، ثم الضلع الأساسي، ثم الاقتراب النهائي، ثم الهبوط والوقوف. إن لم يكن الاقتراب مستقراً فاصعد من جديد ودُر مرة أخرى.",
+    "fg_brief_en": "A full traffic pattern: the takeoff, then the crosswind leg, then the downwind leg at pattern altitude, then the base leg, then the final approach, then the landing and the stop. If the approach is not stable, go around and fly the circuit again.",
+    "fg_tip_ar": "ابدأ النزول على الضلع الموازي حين تحاذي نقطة الهبوط على المدرج، لا قبلها.",
+    "fg_tip_en": "Begin the descent on the downwind leg when you are abeam the touchdown point on the runway, not before."
+   },
+   "m5a_xwind": {
+    "fg_brief_ar": "اقتراب نهائي إلى المدرج والريح ساكنة. ثبّت سرعة الاقتراب، والمس المدرج في منطقة الهبوط بنزول هادئ، ثم توقف على خط المنتصف.",
+    "fg_brief_en": "A final approach to the runway in calm wind. Hold the approach speed, touch down in the touchdown zone with a gentle sink, then stop on the centreline.",
+    "fg_tip_ar": "في التسوية فوق المدرج اسحب المقود ببطء حتى تلمس العجلات الرئيسية الأرض أولاً.",
+    "fg_tip_en": "In the flare over the runway, ease the yoke back slowly until the main wheels touch the ground first."
+   },
+   "m5b_xwind": {
+    "fg_brief_ar": "الاقتراب نفسه مع ريح جانبية خفيفة تأتي من يمين المدرج. صحّح الانجراف واهبط على خط المنتصف.",
+    "fg_brief_en": "The same approach with a light crosswind blowing from the right of the runway. Correct the drift and land on the centreline.",
+    "fg_tip_ar": "أنزل الجناح الذي تأتي منه الريح قليلاً، وأبقِ الأنف موازياً للمدرج بالدواسة المعاكسة.",
+    "fg_tip_en": "Lower the wing the wind comes from a little, and keep the nose lined up with the runway with the opposite pedal."
+   },
+   "m5c_xwind": {
+    "fg_brief_ar": "ريح جانبية متوسطة تأتي من يمين المدرج. التصحيح أكبر من قبل، والتسوية تحتاج انتباهاً أكثر.",
+    "fg_brief_en": "A moderate crosswind blowing from the right of the runway. The correction is larger than before, and the flare needs more attention.",
+    "fg_tip_ar": "بعد ملامسة المدرج لا تترك تصحيح الجنيحات، بل أدر المقود نحو الريح أكثر كلما نقصت السرعة.",
+    "fg_tip_en": "After touchdown do not let go of the aileron correction, and turn the yoke further into the wind as the speed falls."
+   },
+   "m5d_xwind": {
+    "fg_brief_ar": "ريح جانبية قوية من يمين المدرج بقدر أقصى ريح جانبية مُثبتة في دليل الطائرة. هذه أصعب مهمات الهبوط.",
+    "fg_brief_en": "A strong crosswind from the right of the runway, as strong as the maximum demonstrated crosswind in the aircraft's handbook. This is the hardest of the landing missions.",
+    "fg_tip_ar": "إن لم يكفِ التصحيح لإبقاء الطائرة على خط المنتصف فاصعد من جديد، فالصعود من جديد قرار جيد وليس فشلاً.",
+    "fg_tip_en": "If the correction is not enough to hold the centreline, go around, since a go-around is a good decision and not a failure."
+   },
+   "m6_efato": {
+    "fg_brief_ar": "إقلاع عادي، لكن المحرك سيتوقف في التسلق بعد الإقلاع. اخفض الأنف فوراً إلى سرعة أفضل انزلاق، واتبع قائمة الطوارئ، واهبط أمامك تقريباً.",
+    "fg_brief_en": "A normal takeoff, but the engine will stop in the climb after takeoff. Lower the nose at once to the best glide speed, follow the emergency checklist, and land roughly straight ahead.",
+    "fg_tip_ar": "لا تحاول الرجوع إلى المدرج بانعطاف حاد وأنت قريب من الأرض، بل اختر مكاناً أمامك ضمن مدى الانزلاق.",
+    "fg_tip_en": "Do not try to turn back to the runway with a steep turn close to the ground, and pick a place ahead of you within gliding reach instead."
+   },
+   "m7_electrical": {
+    "fg_brief_ar": "أنت على الضلع الموازي. بعد قليل سيتوقف المولّد عن الشحن. لاحظ التحذير، واتبع قائمة انخفاض الجهد، وخفّف الحمل الكهربائي، ثم أكمل الدائرة واهبط.",
+    "fg_brief_en": "You are on the downwind leg. Soon the alternator will stop charging. Notice the warning, follow the low-voltage checklist, shed the electrical load, then finish the circuit and land.",
+    "fg_tip_ar": "البطارية وحدها لا تدوم طويلاً، فأطفئ ما لا تحتاجه وخطّط للهبوط قريباً.",
+    "fg_tip_en": "The battery alone does not last long, so turn off what you do not need and plan to land soon."
+   },
+   "m8_trip": {
+    "fg_brief_ar": "رحلة من مرحلتين: أقلع، وتسلّق إلى ارتفاع الطيران، وطِر إلى نقطة التفتيش على المسار، ثم إلى مطار الوصول، وانزل واهبط هناك. يُقاس بُعدك عن المسار وفرق وقت وصولك إلى نقطة التفتيش.",
+    "fg_brief_en": "A two-leg trip: take off, climb to cruise altitude, fly to the checkpoint on the route, then on to the destination airport, and descend and land there. Your distance from the course and your time at the checkpoint are measured.",
+    "fg_tip_ar": "احسب وقت الوصول المتوقع عند بداية كل مرحلة، وصحّح الاتجاه مبكراً بدل أن تنتظر انحرافاً كبيراً.",
+    "fg_tip_en": "Work out the expected arrival time at the start of each leg, and correct the heading early instead of waiting for a large deviation."
+   },
+   "m9_full": {
+    "fg_brief_ar": "رحلة كاملة من أولها إلى آخرها: الفحص الخارجي، والتشغيل، والتحرك وفحص المحرك، والإقلاع، ودائرة المطار، والهبوط، والعودة إلى الموقف، والإطفاء وتأمين الطائرة. لا يُكتب شيء في دفتر الطيران قبل أن تُؤمَّن الطائرة.",
+    "fg_brief_en": "A whole flight from beginning to end: the walk-around, the start, the taxi and run-up, the takeoff, the traffic pattern, the landing, the taxi back to parking, the shutdown and securing the aircraft. Nothing goes into the logbook until the aircraft is secured.",
+    "fg_tip_ar": "عند التأمين أعد حاجز العجلات وغطاء أنبوب البيتو كما وجدتهما في الفحص الخارجي.",
+    "fg_tip_en": "When securing, put the chocks and the pitot tube cover back the way you found them in the walk-around."
+   },
+   "free": {
+    "fg_brief_ar": "طيران حر بلا تقييم. طِر كما تشاء، وتُكتب الرحلة في دفتر طيرانك حين تنهيها.",
+    "fg_brief_en": "Free flight with no grading. Fly as you like, and the flight goes into your logbook when you end it.",
+    "fg_tip_ar": "جرّب ما تعلمته في المهمات من غير ضغط النقاط.",
+    "fg_tip_en": "Try what you learned in the missions without the pressure of points."
+   }
+  },
+  "coach": {
+   "emergency": {
+    "fg_line_ar": "قائمة طوارئ فُتحت الآن، فاتبعها بنداً بنداً.",
+    "fg_line_en": "An emergency checklist has just opened, so follow it item by item."
+   },
+   "stall_horn": {
+    "fg_line_ar": "بوق الانهيار يعمل: اخفض الأنف قليلاً وزد القدرة.",
+    "fg_line_en": "The stall horn is sounding: lower the nose a little and add power."
+   },
+   "vne_near": {
+    "fg_line_ar": "السرعة تقترب من السرعة التي لا تُتجاوز أبداً: خفّف القدرة وارفع الأنف بلطف.",
+    "fg_line_en": "The speed is nearing the never-exceed speed: reduce power and raise the nose gently."
+   },
+   "flap_speed": {
+    "fg_line_ar": "القلابات ممدودة والسرعة تقترب من حدها الأعلى: خفّف السرعة أو ارفع القلابات.",
+    "fg_line_en": "The flaps are out and the speed is nearing their upper limit: slow down or raise the flaps."
+   },
+   "speed_hi": {
+    "fg_line_ar": "السرعة أعلى من المطلوب: خفّف القدرة أو ارفع الأنف قليلاً.",
+    "fg_line_en": "The speed is above the target: reduce power or raise the nose a little."
+   },
+   "speed_lo": {
+    "fg_line_ar": "السرعة أقل من المطلوب: اخفض الأنف قليلاً أو زد القدرة.",
+    "fg_line_en": "The speed is below the target: lower the nose a little or add power."
+   },
+   "alt_hi": {
+    "fg_line_ar": "أنت أعلى من الارتفاع المطلوب: انزل إليه بهدوء.",
+    "fg_line_en": "You are above the target altitude: descend back to it gently."
+   },
+   "alt_lo": {
+    "fg_line_ar": "أنت أدنى من الارتفاع المطلوب: اصعد إليه بهدوء.",
+    "fg_line_en": "You are below the target altitude: climb back to it gently."
+   },
+   "hdg_hi": {
+    "fg_line_ar": "اتجاهك انحرف يميناً عن المطلوب: انعطف قليلاً إلى اليسار.",
+    "fg_line_en": "Your heading has drifted right of the target: turn a little to the left."
+   },
+   "hdg_lo": {
+    "fg_line_ar": "اتجاهك انحرف يساراً عن المطلوب: انعطف قليلاً إلى اليمين.",
+    "fg_line_en": "Your heading has drifted left of the target: turn a little to the right."
+   },
+   "bank_hi": {
+    "fg_line_ar": "الميلان أكبر من المطلوب: خفّفه قليلاً.",
+    "fg_line_en": "The bank is steeper than the target: ease it off a little."
+   },
+   "bank_lo": {
+    "fg_line_ar": "الميلان أقل من المطلوب: زده قليلاً.",
+    "fg_line_en": "The bank is shallower than the target: steepen it a little."
+   },
+   "eng_hi": {
+    "fg_line_ar": "أحد مؤشرات المحرك يقترب من خطه الأحمر: انظر إلى شاشة المحرك، وخفّف القدرة أو أغنِ الخليط.",
+    "fg_line_en": "An engine gauge is nearing its red line: look at the engine display, and reduce power or enrich the mixture."
+   },
+   "eng_lo": {
+    "fg_line_ar": "ضغط الزيت منخفض: راقبه، وإن بقي منخفضاً فاستعد لهبوط قريب.",
+    "fg_line_en": "The oil pressure is low: watch it, and if it stays low get ready to land soon."
+   },
+   "power_lo": {
+    "fg_line_ar": "القدرة أقل مما يحتاجه هذا التمرين: زدها.",
+    "fg_line_en": "The power is lower than this exercise needs: add some."
+   },
+   "agl_lo": {
+    "fg_line_ar": "أنت أقرب إلى الأرض مما يسمح به هذا التمرين: اصعد قبل أن تكمل.",
+    "fg_line_en": "You are closer to the ground than this exercise allows: climb before you go on."
+   },
+   "item_forgotten": {
+    "fg_line_ar": "تجاوزت بنداً في القائمة: ارجع إليه قبل أن تُغلق القائمة.",
+    "fg_line_en": "You passed over an item on the checklist: go back to it before the list closes."
+   },
+   "item_waiting": {
+    "fg_line_ar": "بند القائمة التالي ما زال ينتظرك.",
+    "fg_line_en": "The next checklist item is still waiting for you."
+   }
+  }
  }
 }

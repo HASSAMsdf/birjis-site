@@ -57,6 +57,18 @@
     "lines": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/chk_line" } }
    }
   },
+  "flight_game": {
+   "description": "PAID: the texts a player reads during a mission of the flight game (Phase 6). The structure (mission ids, phases, criteria, numbers) is public in data/missions.json and data/c172s-training-values.json; here only words, each Arabic text with its English sibling, no number. missions: one briefing and one tip per mission id of data/missions.json; coach: one line per rule id of sim/assist.js COACH_RULES; debrief (planned): one tip per rule id of the grading (sim/score.js). Checked by tests/sim/assist.test.mjs (every rule and mission has its keys).",
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["missions", "coach"],
+   "properties": {
+    "note": { "type": "string" },
+    "missions": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/fg_mission" } },
+    "coach": { "type": "object", "minProperties": 1, "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/fg_line" } },
+    "debrief": { "type": "object", "propertyNames": { "pattern": "^[a-z0-9_]+$" }, "additionalProperties": { "$ref": "#/definitions/fg_tip" } }
+   }
+  },
   "failures": {
    "type": "object",
    "additionalProperties": false,
@@ -72,6 +84,9 @@
   "chk_group": { "type": "object", "additionalProperties": false, "required": ["chk_grp_ar", "chk_grp_en"], "properties": { "chk_grp_ar": { "type": "string", "minLength": 1 }, "chk_grp_en": { "type": "string", "minLength": 1 } } },
   "chk_list": { "type": "object", "additionalProperties": false, "required": ["chk_list_ar", "chk_list_en"], "properties": { "chk_list_ar": { "type": "string", "minLength": 1 }, "chk_list_en": { "type": "string", "minLength": 1 } } },
   "chk_line": { "type": "object", "additionalProperties": false, "required": ["chk_line_ar", "chk_line_en"], "properties": { "chk_line_ar": { "type": "string", "minLength": 1 }, "chk_line_en": { "type": "string", "minLength": 1 }, "chk_act_ar": { "type": "string", "minLength": 1 }, "chk_act_en": { "type": "string", "minLength": 1 } } },
+  "fg_mission": { "type": "object", "additionalProperties": false, "required": ["fg_brief_ar", "fg_brief_en", "fg_tip_ar", "fg_tip_en"], "properties": { "fg_brief_ar": { "type": "string", "minLength": 1 }, "fg_brief_en": { "type": "string", "minLength": 1 }, "fg_tip_ar": { "type": "string", "minLength": 1 }, "fg_tip_en": { "type": "string", "minLength": 1 } } },
+  "fg_line": { "type": "object", "additionalProperties": false, "required": ["fg_line_ar", "fg_line_en"], "properties": { "fg_line_ar": { "type": "string", "minLength": 1 }, "fg_line_en": { "type": "string", "minLength": 1 } } },
+  "fg_tip": { "type": "object", "additionalProperties": false, "required": ["fg_tip_ar", "fg_tip_en"], "properties": { "fg_tip_ar": { "type": "string", "minLength": 1 }, "fg_tip_en": { "type": "string", "minLength": 1 } } },
   "failure": { "type": "object", "additionalProperties": false, "required": ["effect_ar"], "properties": { "effect_ar": { "type": "string", "minLength": 1 }, "effect_en": { "type": "string", "minLength": 1 } } }
  }
 }

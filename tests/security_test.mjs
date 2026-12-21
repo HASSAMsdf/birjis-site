@@ -868,7 +868,7 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
     "leak tripwire self-test: a paid key inside a payload inside a payload is found, the review payload's name too; reading a field is not a hit; \\u escapes are decoded");
   // positive controls for the English siblings: each paid *_en key is a hit (as JSON, as JS, and inside a payload), reading one is not
   const enKeys = LEAK.PAID_FIELDS.filter((k) => k.endsWith("_en")), innerEn = '{"pilot_notes_en":["x"]}', st2 = { opened: 0, failed: 0 };
-  ok(enKeys.length === 18 && enKeys.every((k) => LEAK.tripHits(`{"${k}":"x"}`).length === 1 && LEAK.tripHits(`x={${k}:1}`).length === 1)
+  ok(enKeys.length === 21 && enKeys.every((k) => LEAK.tripHits(`{"${k}":"x"}`).length === 1 && LEAK.tripHits(`x={${k}:1}`).length === 1)
     && LEAK.tripHits(`var Q={n:${Buffer.byteLength(innerEn)},z:"${z(innerEn)}"};`, st2).length === 1 && st2.opened === 1 && !LEAK.tripHits("L.description_en||L.description_ar;q.choices_en").length,
     `leak tripwire self-test: the ${enKeys.length} paid English keys (${enKeys.join(", ")}) are hits as keys, inside a payload too; reading them is not`); }
 const site = path.join(ROOT, "dist/site");
@@ -891,7 +891,7 @@ for (const pf of fs.existsSync(partDir) ? fs.readdirSync(partDir) : []) { const 
   for (const probe of candEn.slice(0, 2)) partProbes.push([P.id + " (English)", probe]); }
 // the cockpit's subscriber-mode texts (content/c172/cockpit-modes.json: checklist steps, simulation and failure explanations) left the public
 // cockpit JS for GET /api/cockpit/1: every sentence of them is a probe, unless it is public anyway (a free lesson, the hotspot cards)
-const ckProbes = []; let ckMfd = 0; { const f = path.join(ROOT, "content/c172/cockpit-modes.json"), pub = publicText + fs.readFileSync(path.join(ROOT, "content/c172/cockpit.json"), "utf8");
+const ckProbes = []; let ckMfd = 0, ckFg = 0; { const f = path.join(ROOT, "content/c172/cockpit-modes.json"), pub = publicText + fs.readFileSync(path.join(ROOT, "content/c172/cockpit.json"), "utf8");
   if (fs.existsSync(f)) { const M = JSON.parse(fs.readFileSync(f, "utf8")), all = [...M.checklist.map((x) => x.step_ar), M.sim_intro_ar, M.sim_realign_ar, M.fail_intro_ar, ...Object.values(M.failures).map((x) => x.effect_ar)];
     for (const t of all) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:]/).map((x) => x.trim()).filter((x) => x.length > 15 && !pub.includes(x))) ckProbes.push(probe);
     // their English (step_en, sim_intro_en …), sentence by sentence, once it exists: paid like the Arabic
@@ -909,10 +909,20 @@ const ckProbes = []; let ckMfd = 0; { const f = path.join(ROOT, "content/c172/co
       const words = (x) => x.split(/\s+/).length;
       for (const t of mcAr) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n؛:،]/).map((x) => x.trim()).filter((x) => x.length > 15 && words(x) >= 4 && !pubFlight.includes(x))) ckProbes.push(probe);
       for (const t of mcEn) for (const probe of t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n;:,]/).map((x) => x.trim()).filter((x) => x.length > 25 && words(x) >= 4 && !pubFlight.includes(x))) ckProbes.push(probe);
-      ckMfd = ckProbes.length - before; } } }
+      ckMfd = ckProbes.length - before; }
+    // the flight game's texts (flight_game, Phase 6: sim/mission.js, sim/assist.js): the mission briefings and tips, the coach lines and
+    // the debrief tips, Arabic and English, cut as the MFD checklists' (four words or more, not said by the flight page's public data)
+    const FG = M.flight_game;
+    if (FG) { const pubFg = pub + ["data/cockpit-controls.json", "data/checklists.json", "data/missions.json", "data/c172s-training-values.json"].map((f) => fs.readFileSync(path.join(ROOT, f), "utf8")).join("\n");
+      const fgAll = [...Object.values(FG.missions || {}), ...Object.values(FG.coach || {}), ...Object.values(FG.debrief || {})];
+      const fgAr = fgAll.flatMap((x) => [x.fg_brief_ar, x.fg_tip_ar, x.fg_line_ar]).filter((t) => typeof t === "string"), fgEn = fgAll.flatMap((x) => [x.fg_brief_en, x.fg_tip_en, x.fg_line_en]).filter((t) => typeof t === "string");
+      const before = ckProbes.length, words = (x) => x.split(/\s+/).length;
+      for (const t of fgAr) for (const probe of t.split(/[.\n؛:،]/).map((x) => x.trim()).filter((x) => x.length > 15 && words(x) >= 4 && !pubFg.includes(x))) ckProbes.push(probe);
+      for (const t of fgEn) for (const probe of t.split(/[.\n;:,]/).map((x) => x.trim()).filter((x) => x.length > 25 && words(x) >= 4 && !pubFg.includes(x))) ckProbes.push(probe);
+      ckFg = ckProbes.length - before; } } }
 { const enL = lessonFiles.filter((lf) => !free.has(path.basename(lf, ".json")) && /"text_en"/.test(fs.readFileSync(lf, "utf8"))).length;
   ok(lessonEnProbes === enL || lessonEnProbes >= enL - 2, `English probes: ${lessonEnProbes} paid lessons with English give a probe sentence (${enL} paid lessons have text_en; the probes run with the Arabic ones below)`); }
-ok(ckProbes.length >= 25 && ckMfd >= 20, `cockpit mode texts: ${ckProbes.length} probes from content/c172/cockpit-modes.json (${ckMfd} of them from the MFD checklists)`);
+ok(ckProbes.length >= 25 && ckMfd >= 20 && ckFg >= 60, `cockpit mode texts: ${ckProbes.length} probes from content/c172/cockpit-modes.json (${ckMfd} of them from the MFD checklists, ${ckFg} from the flight game)`);
 // the paid English of every kind, not one first sentence per lesson: each *_en text of the paid lessons (objectives, body texts, headings,
 // lists, labels, captions, checks, quiz questions, choices and explanations), of the part cards' paid sections and of the cockpit modes, cut
 // at its fact tokens and sentence ends (30+ characters, the public ones left out: tests/lib/en_probes.cjs), searched in every file at once

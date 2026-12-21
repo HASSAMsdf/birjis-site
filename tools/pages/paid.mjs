@@ -27,6 +27,7 @@ export function cockpitModesPayload(ck) {
   o.failures = ck.failures; o.facts_used = ck.facts_used || [];
   // the MFD checklists' texts (step B6-A, docs/flight-contract.md «Step B6, checklists»): paid like the rest, last, only when present
   if (ck.mfd_checklists) o.mfd_checklists = ck.mfd_checklists;
+  if (ck.flight_game) o.flight_game = ck.flight_game;   // the flight game's mission briefings and coach lines (Phase 6, sim/assist.js)
   return o;
 }
 // free = the first lesson of each unit (module), by catalog order
