@@ -2,7 +2,7 @@
 // Arabic RTL HTML over the scene: nothing here draws into a canvas or the 3D scene. Every text is escaped; Latin words, numbers and
 // units sit inside <bdi dir="ltr">.
 //
-// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?(), cardRoot? }) ->
+// createUI({ root, controls, hotspots, facts, values?, sys?, onControl?(id), onCardClose?(), cardRoot?, sheetRoot? }) ->
 //   { card(id, sys), closeCard(), sheet(ids, handlers), closeSheet(), update(sys), toast(text, ms?), feedback(), setMuted(bool),
 //     cardId, sheetIds, el, destroy() }
 //   controls  data/cockpit-controls.json (whole object: its "groups" name a sheet of several elements) or its controls array
@@ -14,6 +14,8 @@
 //   onControl when given, the card of an operable element has a «تحكّم به بأزرار كبيرة» button that calls onControl(id)
 //   cardRoot  when given, the card is put there (in a host of its own) instead of over the scene in root (the page docks it over
 //             its mode panel, decision ق57)
+//   sheetRoot when given, the bottom sheet is put there too (in a host of its own; the flight screen docks it over its mode panel,
+//             decision ق140, so that it never covers the flight controls on the stage's edges); the toast then stays where it is
 // card(id, sys): name_ar, name_en (dir ltr), the live state in words, what it does (the control's fn_ar when present, else the
 //   «اقرأ عنه» part opens by itself), note_ar, and «اقرأ عنه» with the hotspot's desc_ar. update(sys) refreshes the state line of the
 //   open card and every live value of the open sheet (cheap: call it when sys changed or once a frame).
@@ -606,6 +608,8 @@ export function createUI(opts = {}) {
   // opts.cardRoot: the card lives there (its own .fl-ui host), out of the scene, so that it never covers a hit button (decision ق57)
   const dock = opts.cardRoot ? mk("div", "fl-ui fl-ui-dock", { dir: "rtl", lang: "ar" }) : null;
   if (dock) { dock.append(cardEl); opts.cardRoot.append(dock); }
+  const sheetDock = opts.sheetRoot ? mk("div", "fl-ui fl-ui-dock fl-sheet-dock", { dir: "rtl", lang: "ar" }) : null;
+  if (sheetDock) { sheetDock.append(sheetEl); opts.sheetRoot.append(sheetDock); }
   let lastSys = opts.sys || null, cardId = null, cardSig = "", S = null, toastT = 0, dead = false;
   // opts.extra(c, sys) -> HTML added under an element's card and refreshed with it (the MFD checklists' Arabic panel, chk_panel.js)
   let extraSig = "";
@@ -1033,7 +1037,7 @@ export function createUI(opts = {}) {
   // transform: 100% down when the sheet opens with motion on), which put the toast over the sheet (review of B5). The observer
   // follows a sheet whose height changes while it is open (a section refreshed, the screen turned).
   function placeToast() {
-    const h = S && !sheetEl.hidden ? sheetEl.offsetHeight : 0;
+    const h = S && !sheetEl.hidden && !sheetDock ? sheetEl.offsetHeight : 0;   // a docked sheet is not under the toast
     toastEl.style.insetBlockEnd = h > 0 ? `${Math.round(h + 8)}px` : "";
   }
   const sheetRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { if (!dead) placeToast(); }) : null;
@@ -1074,7 +1078,7 @@ export function createUI(opts = {}) {
       document.removeEventListener("keydown", onGesture, true);
       try { ac?.close(); } catch {}
       try { sheetRO?.disconnect(); } catch {}
-      host.remove(); dock?.remove();
+      host.remove(); dock?.remove(); sheetDock?.remove();
     },
   };
 }
