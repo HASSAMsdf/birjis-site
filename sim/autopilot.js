@@ -50,7 +50,9 @@
 //   airdata.vs_tau_s, and the flight path itself lags the pitch; at the entry the pitch ran on past what the new VS needs
 //   and the integrator wound up on the long error (700 fpm selected at full power: 919 fpm, +219). Two terms, in VS only:
 //   (1) flight-path damping: the rate term also opposes the path's own rate, γ̇ = (g/V)(nz·cos φ − cos θ) from the AHRS's
-//   normal acceleration (no lag), times apsv.vs_path_damp; (2) the integrator only adds while |e| ≤ apsv.vs_int_band_deg,
+//   normal acceleration, through a first-order lag of apsv.vs_path_tau_s (review F3: unfiltered, every gust of light
+//   turbulence reached the servo, 0.47/s of travel against its 0.5/s limit), times apsv.vs_path_damp; the lag starts
+//   from the raw rate at each VS entry; (2) the integrator only adds while |e| ≤ apsv.vs_int_band_deg,
 //   so it trims the last fraction of a degree and does not store the entry. The ALT, FLC, PIT and path modes are unchanged.
 // - Autotrim: while engaged, the pitch effort through a first-order lag of apsv.autotrim_tau_s is the sustained load; the
 //   trim servo runs the load's way once |load| exceeds apsv.autotrim_thresh[0] (a short gust does not move the trim) and
@@ -65,7 +67,7 @@
 
 import { DEG, G0 } from "./atmosphere.js";
 
-const VERSION = 2;   // 2: tp, the trim of the last engaged step (R2)
+const VERSION = 3;   // 2: tp, the trim of the last engaged step (R2); 3: gf, VS's filtered path rate (F3). restore() takes 2 too
 const COS_MIN = 1e-3;   // numerical-method constant: near θ = ±90° the Euler roll rate is undefined (the body roll rate is used)
 const V_MIN_MS = 20;    // numerical-method constant: the path rate's speed is never taken below this (no division by ~0 on the ground)
 
@@ -90,9 +92,10 @@ export function createAutopilot(P) {
   if (typeof trimTau !== "number" || !(trimTau >= 0)) throw new Error("autopilot: apsv.autotrim_tau_s must be a number ≥ 0");
   const [cmdRateP, cmdRateR] = pair("afcs.cmd_rate_dps", 2);
   const [leadP, leadR] = pair("apsv.cmd_lead", 2);   // the part of the command's own rate that leads (R3)
-  const vsDamp = P.v("apsv.vs_path_damp"), vsBand = P.v("apsv.vs_int_band_deg");   // VS only (ق123)
+  const vsDamp = P.v("apsv.vs_path_damp"), vsBand = P.v("apsv.vs_int_band_deg"), vsTau = P.v("apsv.vs_path_tau_s");   // VS only (ق123, F3)
   if (!(typeof vsDamp === "number" && vsDamp >= 0)) throw new Error("autopilot: apsv.vs_path_damp must be a number ≥ 0");
   if (!(typeof vsBand === "number" && vsBand > 0)) throw new Error("autopilot: apsv.vs_int_band_deg must be a number > 0");
+  if (!(typeof vsTau === "number" && vsTau >= 0)) throw new Error("autopilot: apsv.vs_path_tau_s must be a number ≥ 0");
   if (!(leadP >= 0 && leadP <= 1 && leadR >= 0 && leadR <= 1)) throw new Error("autopilot: apsv.cmd_lead must be within 0..1");
   // aero.js's elevator: the trim's angle (fdm.trim_elev_deg: [at the nose-down end, at the nose-up end]) plus the control's
   // (surf.elevator_deg: [up, down]), + = elevator up = nose up; the same mapping here so the held angle is exact
@@ -102,7 +105,7 @@ export function createAutopilot(P) {
   const elevDeg = (e) => (e >= 0 ? e * elevUp : e * elevDn);
   const elevOf = (d) => (d >= 0 ? d / elevUp : d / elevDn);
 
-  const fresh = () => ({ engaged: false, pitch: { x: 0, i: 0, c: null }, roll: { x: 0, i: 0, c: null }, load: 0, trim: 0, tp: null });
+  const fresh = () => ({ engaged: false, pitch: { x: 0, i: 0, c: null }, roll: { x: 0, i: 0, c: null }, load: 0, trim: 0, tp: null, gf: null });
   let S = fresh();
 
   // one servo: PID on the attitude error (the rate term on a part `lead` of the command's own rate minus the attitude rate),
@@ -147,7 +150,12 @@ export function createAutopilot(P) {
       const phDot = (Math.abs(c) < COS_MIN ? p : p + (Math.sin(th) / c) * (q * Math.sin(ph) + r * Math.cos(ph))) / DEG;
       // VS (ق123): the path's rate from the normal acceleration damps too, and the integrator works only near the target
       const vs = !!(a.vert && a.vert.active === "VS");
-      const gDot = vs ? ((num(sn.nz, 1) * Math.cos(ph) - c) * G0) / Math.max(num(sn.tas_ms, 0), V_MIN_MS) / DEG : 0;
+      let gDot = 0;
+      if (vs) {
+        const g = ((num(sn.nz, 1) * Math.cos(ph) - c) * G0) / Math.max(num(sn.tas_ms, 0), V_MIN_MS) / DEG;
+        S.gf = S.gf === null ? g : S.gf + (g - S.gf) * (vsTau > 0 ? 1 - Math.exp(-dt / vsTau) : 1);
+        gDot = S.gf;
+      } else S.gf = null;
       servo(S.pitch, G.pitch, rateP, dt, cp, num(sn.pitch_deg, 0), thDot + vsDamp * gDot, cmdRateP, leadP, false, vs ? vsBand : Infinity);
       servo(S.roll, G.roll, rateR, dt, cr, num(sn.roll_deg, 0), phDot, cmdRateR, leadR, true);
       // the trim servo: the pitch effort through a first-order lag (the sustained load), a latch with two thresholds, off
@@ -172,13 +180,14 @@ export function createAutopilot(P) {
   }
   const axOut = (s) => ({ x: pos0(s.x), i: pos0(s.i), c: s.c === null ? null : pos0(s.c) });
   function serialize() {
-    return { v: VERSION, engaged: S.engaged, pitch: axOut(S.pitch), roll: axOut(S.roll), load: pos0(S.load), trim: S.trim, tp: S.tp === null ? null : pos0(S.tp) };
+    return { v: VERSION, engaged: S.engaged, pitch: axOut(S.pitch), roll: axOut(S.roll), load: pos0(S.load), trim: S.trim, tp: S.tp === null ? null : pos0(S.tp), gf: S.gf === null ? null : pos0(S.gf) };
   }
   function restore(o) {
-    if (!o || o.v !== VERSION) throw new Error(`autopilot: cannot restore version ${o && o.v}`);
+    if (!o || (o.v !== VERSION && o.v !== 2)) throw new Error(`autopilot: cannot restore version ${o && o.v}`);
     const ax = (s) => ({ x: clamp(num(s && s.x, 0), -1, 1), i: clamp(num(s && s.i, 0), -1, 1), c: num(s && s.c, null) });
     const tp = num(o.tp, null);
-    S = { engaged: !!o.engaged, pitch: ax(o.pitch), roll: ax(o.roll), load: clamp(num(o.load, 0), -1, 1), trim: sgn(num(o.trim, 0)), tp: tp === null ? null : clamp(tp, -1, 1) };
+    // a version-2 save has no filtered path rate: the next VS step starts it from the raw rate, as at a VS entry
+    S = { engaged: !!o.engaged, pitch: ax(o.pitch), roll: ax(o.roll), load: clamp(num(o.load, 0), -1, 1), trim: sgn(num(o.trim, 0)), tp: tp === null ? null : clamp(tp, -1, 1), gf: num(o.gf, null) };
   }
   function reset() { S = fresh(); }
 

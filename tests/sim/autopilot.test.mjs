@@ -18,7 +18,7 @@ import { createEngine } from "../../sim/engine.js";
 import { createAirdata } from "../../sim/airdata.js";
 import { createSystems } from "../../sim/systems.js";
 import { createAutopilot } from "../../sim/autopilot.js";
-import { air, FT, KT } from "../../sim/atmosphere.js";
+import { air, DEG, FT, G0, KT } from "../../sim/atmosphere.js";
 import { createLoop } from "../../sim/loop.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -106,7 +106,7 @@ test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it
   const imports = [...code.matchAll(/^import .* from "(.*)";$/gm)].map((m) => m[1]).sort();
   assert.deepEqual(imports, ["./atmosphere.js"]);
   const ids = [...code.matchAll(/"((?:apsv|afcs)\.[a-z_]+)"/g)].map((m) => m[1]).sort();
-  assert.deepEqual(ids, ["afcs.cmd_rate_dps", "apsv.authority", "apsv.autotrim_tau_s", "apsv.autotrim_thresh", "apsv.cmd_lead", "apsv.pitch_gains", "apsv.rate", "apsv.roll_gains", "apsv.vs_int_band_deg", "apsv.vs_path_damp"]);
+  assert.deepEqual(ids, ["afcs.cmd_rate_dps", "apsv.authority", "apsv.autotrim_tau_s", "apsv.autotrim_thresh", "apsv.cmd_lead", "apsv.pitch_gains", "apsv.rate", "apsv.roll_gains", "apsv.vs_int_band_deg", "apsv.vs_path_damp", "apsv.vs_path_tau_s"]);
   for (const id of ids.filter((i) => i.startsWith("apsv."))) {
     const r = ROWS.values.find((x) => x.id === id);
     assert.equal(r.source, "قيمة لعبة", id); assert.equal(r.verified, false, id);
@@ -117,6 +117,7 @@ test("the module is pure: no DOM, three.js, JSON import, time or Math.random; it
   assert.throws(() => createAutopilot(params({ "apsv.cmd_lead": [1.5, 1] })), /cmd_lead/);
   assert.throws(() => createAutopilot(params({ "apsv.vs_path_damp": -0.1 })), /vs_path_damp/);
   assert.throws(() => createAutopilot(params({ "apsv.vs_int_band_deg": 0 })), /vs_int_band_deg/);
+  assert.throws(() => createAutopilot(params({ "apsv.vs_path_tau_s": -0.5 })), /vs_path_tau_s/);
 });
 
 test("not engaged (AP off, CWS held, no command): every output is exactly 0 at once and the servo state is cleared", () => {
@@ -294,6 +295,38 @@ test("serialize/restore carries the whole servo state: the restored copy gives t
   assert.throws(() => B.restore(null), /version/);
   B.reset();
   assert.deepStrictEqual(B.serialize(), createAutopilot(P).serialize());
+});
+
+// review F3: VS's path rate goes through a first-order lag of apsv.vs_path_tau_s; its value is part of the saved state
+// (version 3), and a version-2 save (no filter) restores and starts the lag again from the raw rate, as at a VS entry
+test("VS's filtered path rate is in the saved state (v3); a version-2 save restores and restarts the filter (review F3)", () => {
+  const VS = { ...ON, vert: { active: "VS" } };
+  const input = (i) => [{ ...VS, cmd_pitch_deg: 2 + Math.sin(i / 40), cmd_roll_deg: 0 },
+    { pitch_deg: 2 * Math.sin(i / 37), roll_deg: 0, w_b: [0, 0.03 * Math.sin(i / 25), 0], nz: 1 + 0.2 * Math.sin(i / 7), tas_ms: 50 }, { trim: 0 }];
+  const A = createAutopilot(P);
+  for (let i = 0; i < 300; i++) A.step(H, ...input(i));
+  const snap = JSON.parse(JSON.stringify(A.serialize()));
+  assert.equal(snap.v, 3);
+  assert.ok(typeof snap.gf === "number" && snap.gf !== 0, `the filtered path rate is saved (${snap.gf})`);
+  const B = createAutopilot(P);
+  B.restore(snap);
+  for (let i = 300; i < 600; i++) assert.deepStrictEqual(B.step(H, ...input(i)), A.step(H, ...input(i)), `step ${i}`);
+  const old = { ...snap, v: 2 };
+  delete old.gf;
+  const C = createAutopilot(P);
+  C.restore(old);
+  assert.equal(C.serialize().gf, null);
+  C.step(H, ...input(600));
+  assert.equal(typeof C.serialize().gf, "number", "the filter starts again at the next VS step");
+  // the lag itself: a constant raw path rate is approached by 1 − e^(−h/τ) of the gap per step
+  const D = createAutopilot(P), tau = P.v("apsv.vs_path_tau_s"), k = 1 - Math.exp(-H / tau);
+  const raw = (nz) => ((nz - 1) * G0) / 50 / DEG;
+  D.step(H, ...[{ ...VS, cmd_pitch_deg: 0, cmd_roll_deg: 0 }, { pitch_deg: 0, roll_deg: 0, w_b: [0, 0, 0], nz: 1, tas_ms: 50 }, { trim: 0 }]);
+  D.step(H, ...[{ ...VS, cmd_pitch_deg: 0, cmd_roll_deg: 0 }, { pitch_deg: 0, roll_deg: 0, w_b: [0, 0, 0], nz: 1.5, tas_ms: 50 }, { trim: 0 }]);
+  near(D.serialize().gf, raw(1.5) * k, 1e-9, "one step of the lag");
+  // out of VS the filter is dropped
+  D.step(H, ...[{ ...ON, cmd_pitch_deg: 0, cmd_roll_deg: 0 }, { pitch_deg: 0, roll_deg: 0, w_b: [0, 0, 0], nz: 1.5, tas_ms: 50 }, { trim: 0 }]);
+  assert.equal(D.serialize().gf, null);
 });
 
 // ---------------------------------------------------------------- the systems' autotrim (F9) in the page's loop
@@ -674,6 +707,43 @@ test("light turbulence: ALT holds ±8 ft and the pitch servo stays below its rat
   assert.ok(vs <= 150, `|VS| ${vs.toFixed(0)} fpm`);
   assert.ok(travel / 60 <= 0.8 * rate, `the servo below its rate limit: ${(travel / 60).toFixed(3)}/s`);
 });
+
+// review F3: VS's path-rate damping (ق123) fed the AHRS's raw normal acceleration into the pitch servo, so in light
+// turbulence the servo chased every gust at nearly its rate limit (0.47/s of travel against 0.5/s; ALT at the same speed
+// 0.33/s). The path rate now goes through a first-order lag (apsv.vs_path_tau_s). The same bound as the ALT test above,
+// climbing at full power and descending at cruise power (0.47/s before, 0.29/s now). MISS: −700 fpm at idle slows to
+// 68–90 KIAS and the servo stays near its limit, 0.47/s, with or without the path term (0.467/s with
+// apsv.vs_path_damp 0): the slow flight in turbulence, not the path rate (ALT at 75 KIAS: 0.39/s); recorded.
+for (const c of [
+  { tag: "+500 fpm, full power", vs: 500, thr: 1 },
+  { tag: "−500 fpm, cruise power", vs: -500, thr: null },
+  { tag: "−700 fpm, idle (MISS: recorded)", vs: -700, thr: 0, miss: 0.467 },
+]) {
+  test(`light turbulence: VS ${c.tag} at 100 KIAS: ${c.miss ? "the pitch servo's travel recorded" : "the pitch servo below its rate limit"} (review F3)`, (t) => {
+    const { loop, sys, fdm } = rig({ kias: 100 });
+    fdm.wind.set({ turb: 1 });
+    loop.run(0.5);
+    press(sys, "ap.key_ap"); press(sys, "ap.key_alt");
+    loop.run(2);
+    sys.turn("ap.alt_sel_outer", Math.sign(c.vs) * 3);
+    if (c.thr !== null) sys.set("eng.throttle", c.thr);
+    press(sys, "ap.key_vs");
+    for (let k = 0; k < Math.abs(c.vs) / 100; k++) press(sys, c.vs > 0 ? "ap.key_up" : "ap.key_dn");
+    loop.run(12);
+    let travel = 0, pe = null, dev = 0;
+    loop.run(40, H, (L) => {
+      assert.equal(sys.out.ap.vert.active, "VS");
+      dev = Math.max(dev, Math.abs(L.env.vs_fpm - c.vs));
+      if (pe !== null) travel += Math.abs(L.servo.ap_elev - pe);
+      pe = L.servo.ap_elev;
+    });
+    const rate = P.v("apsv.rate")[0];
+    t.diagnostic(`turbulence 1, VS ${c.tag}: effort travel ${(travel / 40).toFixed(3)}/s (rate limit ${rate}/s), VS within ${dev.toFixed(0)} fpm`);
+    if (c.miss) near(travel / 40, c.miss, 0.02, "the recorded servo travel (MISS)");
+    else assert.ok(travel / 40 <= 0.8 * rate, `the servo below its rate limit: ${(travel / 40).toFixed(3)}/s`);
+    assert.ok(dev <= (c.miss ? 250 : 100), `VS ${c.vs} in turbulence: within ${dev.toFixed(0)} fpm`);
+  });
+}
 
 test("the closed loop is deterministic, and a restored servo flies on with the same bits", () => {
   const fly = () => {

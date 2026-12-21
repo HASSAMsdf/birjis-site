@@ -1919,8 +1919,15 @@ Where this differs from the F10 and test-pilot sections above, this wins.
   the pitch servo's rate term becomes `L·ċ − θ̇ − apsv.vs_path_damp · γ̇` with γ̇ = (G0/V)(nz·cos φ − cos θ) in deg/s
   (V = max(tas, 20 m/s)), and its integrator adds only while |e| ≤ `apsv.vs_int_band_deg`. Both are game rows (0.5,
   0.5°). Every other mode, and the servo with no `vert`, is bit for bit as before.
+- γ̇ goes through a first-order lag of `apsv.vs_path_tau_s` (0.5 s, game row; review F3): it starts at the raw value on
+  the first VS step and is dropped (null) outside VS. Its value `gf` is in `serialize()` (version 3); `restore()` also
+  takes a version-2 object (no `gf`: the lag starts again). Light turbulence (level 1, 100 KIAS): the pitch servo's
+  effort travel stays ≤ 0.8 × `apsv.rate` in VS +500 at full power (0.291/s) and VS −500 at cruise power (0.294/s), was
+  0.471/0.472 with the raw nz. MISS, recorded: VS −700 at idle 0.467/s (the aircraft slows to 68–90 KIAS; with the
+  path term at 0 the travel is the same, so the lag is not the cause).
 - Tested in `tests/sim/autopilot.test.mjs`: from the key press the VS never passes the selected value by more than
-  100 fpm (700 fpm at full power: +26, was +219; five more conditions +1 to +66, were +113 to +269), and it stays within
+  100 fpm (700 fpm at full power: +11 with the F3 lag, +26 before it, was +219; five more conditions −7 to +51, were
+  +113 to +269), and it stays within
   50 fpm from 12 s on. ALT, FLC, HDG, NAV, the gain-margin and turbulence tests are unchanged.
 
 ### Landings test (L1a, ق124)
