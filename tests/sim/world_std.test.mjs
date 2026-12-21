@@ -1,5 +1,5 @@
-// node --test tests/sim/ : data/world.json, the Phase 5 additions of step W0 (decisions ق108–ق111): the standards block
-// (airport markings, PAPI) where every number names its document and paragraph, the marking category and PAPI type of
+// node --test tests/sim/ : data/world.json, the Phase 5 additions of step W0 (decisions ق108–ق111) and the Phase 6 airfield
+// lights (ق164): the standards block (airport markings, PAPI, lights) where every number names its document and paragraph, the marking category and PAPI type of
 // every runway end, and the airport structures (game boxes).
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -23,13 +23,13 @@ test("standards: three FAA circulars, each on faa.gov", () => {
     assert.match(d.title, new RegExp("AC 150/" + k.replace("-", "-")), k);
     assert.match(d.url, /^https:\/\/www\.faa\.gov\/documentLibrary\/media\/Advisory_Circular\/[^ ]+\.pdf$/, k);
   }
-  assert.deepEqual(Object.keys(S).sort(), ["docs", "markings", "note", "papi"]);
+  assert.deepEqual(Object.keys(S).sort(), ["docs", "lights", "markings", "note", "papi"]);
 });
 
 test("standards: every entry is {v, doc, ref, verified}; a document entry names a paragraph, table or figure; a game entry is unverified", () => {
   const S = WORLD.standards;
   let n = 0, game = 0;
-  for (const block of ["markings", "papi"]) {
+  for (const block of ["markings", "papi", "lights"]) {
     for (const [k, e] of Object.entries(S[block])) {
       n++;
       assert.deepEqual(Object.keys(e).sort(), ["doc", "ref", "v", "verified"], `${block}.${k}`);
@@ -43,8 +43,13 @@ test("standards: every entry is {v, doc, ref, verified}; a document entry names 
       if (/_(ft|in|min|deg|cd|sm)$/.test(k)) assert.ok(JSON.stringify(e.v).match(/\d/), `${block}.${k}`);
     }
   }
-  assert.ok(n >= 60, `${n} entries`);
-  assert.equal(game, 3, "glyphs, iso_shape and outside_cd are the only game entries");
+  assert.ok(n >= 90, `${n} entries`);
+  // glyphs, iso_shape and outside_cd; the lights' rwy_h_in, dedupe_ft, lit_times and dot_rel (ق164)
+  assert.equal(game, 7, "the game entries");
+  const lg = Object.entries(S.lights).filter(([, e]) => e.doc === GAME).map(([k]) => k).sort();
+  assert.deepEqual(lg, ["dedupe_ft", "dot_rel", "lit_times", "rwy_h_in"]);
+  // every lights entry from a document names 5340-30J (the circular read for them)
+  for (const [k, e] of Object.entries(S.lights)) if (e.doc !== GAME) assert.equal(e.doc, "5340-30J", `lights.${k}`);
 });
 
 test("standards: the tables are ordered and consistent with each other", () => {

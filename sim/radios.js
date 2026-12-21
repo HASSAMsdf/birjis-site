@@ -68,7 +68,7 @@
 import { createNav } from "./nav.js";
 
 const MAX_LOG = 128;          // sounds/events kept when nobody steps
-const FREQ_TOL_KHZ = 2;       // frequency match tolerance (numerical rounding of MHz values)
+export const FREQ_TOL_KHZ = 2;   // frequency match tolerance (numerical rounding of MHz values; also sim/radio_calls.js)
 
 const MORSE = {
   A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....", I: "..", J: ".---",

@@ -2395,7 +2395,7 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
 - 1280x800, quality high: ≈ 6–7 frames a second; the sim runs at ≈ 0.43–0.5 of real time (review F4: the cap that bites is
   `MAX_STEPS` = 8 steps a frame, 66.7 ms of flight, so below 15 frames a second the flight runs slow; `MAX_FRAME` 0.25 s bites
   only below 4. Kept at 8 on purpose: more steps a frame make a slow device's frames heavier still; no hint to the player
-  yet). World
+  yet; Phase 6 ق161 adds the badge «الطيران أبطأ من الحقيقي»). World
   72 k triangles; 33 draw calls in the seat (12 the world's), 29 outside; the exterior 17 meshes, 16 draw calls, built
   in 170–190 ms. 844x390, quality low: ≈ 18–20 frames a second at real time, world ≈ 22 k triangles. The flight bundle
   grew from 1.45 MB to 1.54 MB.
@@ -2404,7 +2404,8 @@ left for C2). Files: `site/v2/flight/main.js` (the flight screen), `site/v2/flig
   «ثبّت», the flaps knob under the pad); 915x412 covered 5, answering 10 of 15; 844x390 covered 6, answering 8 of 14 (the
   MFD bezel cluster and the GI 275 group under «ثبّت», the MFD softkeys and the hand mic under the yoke pad, the yoke's two
   buttons under the yoke pad and the rudder strip; 915x412 the same without the bezel cluster). «أدوات» hides the overlay
-  and then all of them answer (ق126); a layout that needs no hiding is not done.
+  and then all of them answer (ق126); a layout that needs no hiding is not done. (Phase 6 ق163: 0 covered with the right
+  hand at all three sizes; see «Phase 6, lane B part 1».)
 
 - C2, CPU ×4 (`tests/flight_perf_test.js`), cockpit eye: draw calls 32–35, triangles 30–33 k (phone, low)
   and 75–83 k (desktop, high); the world ≈ 22 k (phone). Chase and tower: 24–29 calls, 37–43 k (phone) and 83–100 k
@@ -2686,3 +2687,263 @@ radio phrase templates and the walk-around item texts. m8 is checked from made-u
   `eng.mix_cutoff_pos`. It gates `secure`, `install` (refused `not_secure`), `done` and the logbook stamp.
 - The logbook's `landings` counts every touchdown after a liftoff; at the merge it takes lane B's flight timer
   (`sim/logbook.js`, `game.log_min_air_s`) instead (C-1; a `todo` test in `tests/sim/mission.test.mjs` until then).
+
+## Phase 6, lane B part 1 (carry-overs and night lights)
+
+Decisions ق160–ق164 (ق150–ق159 belong to lane A). Files: `site/v2/flight/displays.js`, `site/v2/flight/mfd_av.js` (ق160),
+`site/v2/flight/perf.js` (`createSlowWatch`, ق161), `site/v2/flight/freeflight.js` and `main.js` (ق162),
+`site/v2/flight/flight.css` and the header of `controls.js` (ق163), `sim/airfield_lights.js` (new, pure), the
+`standards.lights` block of `data/world.json`, `site/v2/flight/world_geom.js` (`lampPx`, `lampAlpha`), `world.js`,
+`settings.js` (`time`) and `main.js` (ق164). Value rows: `game.slow_ratio` 0.9 and `game.slow_s` 2 (`data/c172s-training-values.json`,
+«قيمة لعبة», verified false). New Node tests: `tests/sim/display_rate.test.mjs` (5), `tests/sim/slow_watch.test.mjs` (5),
+`tests/sim/airfield_lights.test.mjs` (6), and new tests or assertions in `freeflight.test.mjs`, `world_std.test.mjs`,
+`world_geom.test.mjs`, `flight_settings.test.mjs`. Browser: `tests/flight_free_test.js` (slow badge, toasts, overlay,
+night), `tests/flight_perf_test.js` (the PFD/MFD share, a poked MFD paint). No new browser test file; `check.sh` unchanged.
+
+### Display redraw rate (ق160)
+- `displays.tick(nowMs, view)` still paints the PFD at most 30 times a second and the MFD at most 10, never both in one call.
+  New: when both are due, the one furthest behind its own period goes first, so at 4–10 frames a second the PFD paints
+  about 2.4–2.6 times as often as the MFD (final run of `flight_perf_test.js`: 2.42–2.63 : 1, the cockpit eye at 5–10
+  frames a second; before: 1:1, they took turns).
+- `displays.poke(first?)` (`"pfd"` or `"mfd"` first, the other after): the next tick repaints a poked screen whose drawing
+  changed whatever its period (still one big screen a call). `main.js` pokes from `input()` (the bezel's own screen first)
+  and from the `__flight` press/set/turn/move hooks. A poked screen whose drawing did not change is left to its period.
+  `stats().pfd|mfd.poked` counts the paints that answered a poke.
+- `mfd_av.js`: the terrain raster reads each cell's height at its centre snapped to a one-cell world grid and keeps the
+  heights between paints (the map only redraws heights when it pans past a cell).
+
+### Slow-motion badge (ق161)
+- `createSlowWatch({ ratio, holdS, winS })` (`perf.js`, pure): `update(simS, realS)` with each frame's flight time (steps ×
+  STEP) and real time (the frame interval, not capped) → `{ slow, ratio }`; slow once flight/real over the last `winS`
+  (`SLOW_WIN_S` 0.5 s) has stayed under `ratio` for `holdS` seconds without a break; `reset()` on pause, hidden page, the
+  rotate message and a restart.
+- `main.js`: `<p class="fl-slow" data-slow role="status">` «الطيران أبطأ من الحقيقي» in the flight bar (English in
+  `data-en`), hidden over the crash and rotate overlays; `state().fly.slow`.
+
+### Toasts and LOW VOLTS at the running starts (ق162)
+- Cause (measured in Node): the teleport closes the throttle, the engine idles at 594 RPM, the alternator (`sys.alt_rpm`, a
+  game row) gives 2.5 A against 14.7 A of load, the bus falls under `elec.low_volts` (24.5 V) in about 2.5 s. The IM says a
+  real one does the same at low RPM with a load, so the physics stays.
+- `freeStarts()` gains `thr`: `"ground"` for `ramp_run` and `hold` (the systems' running-start throttle, the middle of
+  `engine.ground_rpm`: 895 RPM, 28 V, no LOW VOLTS, 9 mm of creep in 20 s against the parking brake), `"idle"` for `lineup`
+  (it must stand at the threshold with the brakes released; 900 RPM would roll 38 m in 20 s). LOW VOLTS shows on the PFD
+  there, as in the aircraft.
+- `main.js`: `S.quiet` after a flight start: no annunciation toast until the player taps, clicks or presses a key.
+  `hushToasts()` clears the toast on show when the crash screen or the rotate message opens, and no news is told while
+  they show. `state().fly.quiet`.
+
+### Touch overlay layout (ق163)
+- `flight.css` only: the yoke pad (see-through, its label on a small chip) sits in the top corner of the hand's side over
+  the windshield; «ثبّت» moved into the column under «أدوات»; a stage under 520 px high and at least 480 px wide puts the
+  rudder strip beside the levers with its foot at 46 % of the stage height, over the glareshield. Every control stays
+  ≥ 44 px; logical properties only.
+- Hit buttons whose centre is under the overlay, eye view, lined up on 27, overlay shown (`flight_free_test.js` asserts
+  0 covered on the right hand at the three sizes and no overlay control under 44 px; the old layout fails all three):
+
+  | Stage | Right hand, before | Right hand, after | Left hand, before | Left hand, after |
+  |---|---|---|---|---|
+  | 844x390 | 8 of 14 answer | 14 of 14 | 9 of 14 | 10 of 14 |
+  | 915x412 | 10 of 15 | 15 of 15 | 10 of 15 | 12 of 15 |
+  | 1280x800 | 33 of 35 | 35 of 35 | not measured | not measured |
+
+  The left hand on a phone still covers some: the levers' column then lies over the MFD's bezel («أدوات» hides the
+  overlay, ق126).
+
+### Airfield lights (ق164)
+- `sim/airfield_lights.js` (pure: imports only `sim/atmosphere.js`; no JSON import, no three.js, no DOM, no clock, no
+  randomness; inputs frozen in the test):
+  - `airportLights(apt, std)` → `{ apt, runways: [report], lights }`; `airfieldLights(world, std)` → every airport's lights.
+  - A light: `{ apt, kind: "rwy_edge" | "rwy_thr" | "twy_edge", ref, sys, pos_w: [x, y, z], flush, colour, faces: [{ n: [x, z], colour }] }`.
+    `lightColour(light, eye_w)` → the colour of the first face whose normal points at the eye, else `colour`.
+  - A runway report: `{ id, sys, cat, n_side, s_ft, gap_max_ft, omitted, flush, caution, thr_n, thr_flush }`.
+  - `edgeSpacing(len_ft, max_ft)` → `{ n, s_ft }` (fewest equal intervals ≤ max); `twySpacing(len_ft, table)` → `{ n, s_ft, max_ft }`
+    (Table 2-1: N = ceil(L / max) + 1).
+- The rules (AC 150/5340-30J, every number a row of `world.standards.lights` with doc, paragraph and `verified`):
+  - System by the runway's higher end category: precision → HIRL, nonprecision → MIRL, visual → LIRL (§2.2).
+  - Threshold/end lights 10 ft before each threshold, groups of 4 on an instrument runway and 3 on a visual one, 10 ft
+    apart, the outer light in line with the edge line; green outward, red toward the runway; a group with any light on
+    other pavement is all in pavement (§2.3.2).
+  - Edge lights white, 2 ft outside the pavement, from threshold line to threshold line at the fewest intervals ≤ 200 ft;
+    a light on a taxiway or apron is left out while the gap on that side stays ≤ 400 ft, else kept in pavement; on MIRL and
+    HIRL the last min(2000 ft, L/2) toward each instrument end shows yellow toward that end (§2.3.1).
+  - Taxiway and apron edges blue, 2 ft outside the pavement, spacing by Table 2-1 (two edges 50/50/100/200 ft, one edge
+    50/50/50/100 ft by length band), opposite sides aligned over their common part, clear of other pavement, of the runway
+    box (edge line + 3 ft) and 10 ft past the end lights (§2.5).
+  - Game rows («قيمة لعبة», verified false): `rwy_h_in` 14 (fixture height; AC 150/5345-46 not read), `dedupe_ft` 10,
+    `lit_times` ["dusk", "night"], `dot_rel` (LIRL 0.6, MIRL 0.8, HIRL 1, MITL 0.55).
+  - Today: XSDR HIRL 25/24 edge lights a side (one left out on A2, largest gap 386 ft), 10 yellow a side at each end, both
+    threshold groups in pavement, 105 taxiway lights; XNKL MIRL, yellow only toward 05, 23 taxiway lights; XJBL LIRL, groups
+    of 3, no yellow, 23 taxiway lights. 321 lights in all.
+- `world.js`: one `THREE.Points` named `"airfield-lights"` with the PAPI's dot shader (`dotMat`), `renderOrder` 5, hidden
+  and not updated by day. `world.setTime(name)` turns it on for `lit_times`. Each frame while on: positions rewritten only
+  when the floating origin moves; per light the colour toward the eye, `lampPx(dist_m, viewportH, rel)` (2.5–8 px, full at
+  120 m, at least 2 px) and `lampAlpha(dist_m, vis_m, far_m)` (haze transmission^0.35, faded over the last 15 % of the far
+  plane); lights of an airport whose group is hidden get alpha 0. `world.stats().lamps = { n, on, lit, seen: { colour: count } }`.
+- `settings.js`: `time` ∈ `day | dusk | night` (default `day`; a stored v:1 key without it reads `day`), a `<select name="time">`
+  fieldset «الوقت». `main.js`: `S.time`, `createWorld({ time })`, `setTimeOfDay(t)` on a settings change (the world's
+  `setTime`, and the cockpit's two lights `cockpit-ambient` / `cockpit-sun` scaled by `COCKPIT_LIGHT` day 1, dusk 0.6,
+  night 0.3, a UI factor); `state().fly.time`.
+
+### Measured (Chromium, SwiftShader: software WebGL and canvas, not GPU or phone numbers)
+- ق160, CPU ×4, 2D raster stubbed: MFD paint JS avg ms phone lineup 3.80 → 2.63, cruise 3.32 → 3.22; desktop lineup
+  4.54 → 3.14, cruise 3.46 → 3.54. Displays stage p95 ms 7.88 → 5.99, 8.46 → 7.36, 10.05 → 9.14, 8.2 → 8.08. Paints in
+  8 s: phone PFD/MFD 42/41 → 61/23, desktop 17/18 → 27/10. sim + displays p95 in a 60 fps frame is still 10.35–12.11 ms with the
+  raster stubbed and 11.93–13.46 ms with the software canvas in the final run: the 6 ms budget stays missed. A poked MFD
+  paints on the next frame in all four perf runs (1 poked paint each).
+- ق161: with 120 ms frames the badge is hidden at 1 s, shown at 3.5 s, gone 1.5 s after the frames recover.
+- ق164 at 1280x800 high, night, 3 NM final: 250 of 321 lights drawn (red 16, green 16, yellow 40, white 50, blue 128),
+  34 draw calls (world 13) and 77,664 triangles against 33 calls and the same triangles by day: +1 draw call, 0
+  triangles. Chase 29 calls, 85,979 triangles. Phone 844x390 eye 36 calls, 30,288 triangles. Night lineup 34 calls,
+  83,424 triangles. 0 console errors, 0 requests to another host.
+
+### Not done in this part
+No rotating beacon (§2.2 asks for one), approach lights, centreline or touchdown-zone lights, taxiway centreline lights,
+runway guard lights, aircraft navigation/landing lights, pilot-controlled lighting; no panel or flood light in the cockpit
+(the night cockpit is the two scene lights dimmed); the night sky and terrain are the Phase 5 `TIMES` palette. The left
+hand on a phone still has hit buttons under the overlay. The JS budget (sim + displays < 6 ms at p95) is still missed.
+No number here comes from a real GPU or phone.
+
+## Phase 6, lane B part 2 (logbook, walk-around, radio calls)
+
+Decisions ق165–ق169. Three parts, each its own commit with its tests: the logbook (M6, ق165), the preflight walk-around
+(M7, ق166) and the radio calls (M8, ق167–ق169). The pure cores (`sim/logbook.js`, `sim/walkaround.js`, `sim/radio_calls.js`)
+import no JSON, three.js, DOM, clock or randomness, and none of them imports lane A's modules (`sim/checklist.js`,
+`sim/score.js`, `sim/mission.js`, `sim/assist.js`): a mission hands them ids and results. Value rows (all «قيمة لعبة»,
+verified false): `game.log_min_air_s` 10 s, `cam.walk_m` [5.5, 1.6] m, `game.walk.oil_qt` [7, 4] qt, `game.radio.reply_s`
+2 s, `game.radio.ptt_min_s` 1 s. Paid text: two new keys of `content/c172/cockpit-modes.json`, `flight_walk` and
+`flight_radio`, served only by `GET /api/cockpit/1` (one line each in `tools/pages/paid.mjs`, in the file's key order:
+… `failures`, `flight_walk`, `flight_radio`, `mfd_checklists`); their Arabic fields are in the leak tripwire
+(`tests/lib/leak.cjs`: `walk_*_ar`, `radio_intro_ar`, `radio_tx_ar`, `radio_why_ar`) and their English siblings are probed
+by `tests/security_test.mjs` (26 paid English keys). The tests use placeholder words (as `flight_cockpit_test.js` does for
+`mfd_checklists`); no paid word is copied into a doc, a page or a test.
+
+### Logbook (M6, ق165)
+- `sim/logbook.js` (pure):
+  - `createFlightTimer({ minAirS, t, onGround, hobbs_h })` → `{ update({ t, hobbs_h, events }), finish(t), times(), serialize(), restore(o) }`.
+    Engine hours = the forward movement of `sys.out.eng.hobbs_h` (a meter that goes back, after «أعد» or an air start, starts a
+    new base). Air time runs from a `liftoff` event of the loop to the next `touchdown`. An air stretch shorter than
+    `game.log_min_air_s` adds air time but no landing; a landing counts once the flight goes on after it or ends without a
+    crash. `finish(t)` → `{ hobbs_h, air_h, landings, crashed }`.
+  - `buildEntry({ date, mission, dep, arr, times, result, stamp })` → one entry `{ date, mission, dep, arr, hobbs_h, air_h,
+    landings, grade, points, crashed, stamp, criteria }` (throws on a bad ISO date or mission id `^[a-z0-9_]{1,40}$`; an
+    airport not `^[A-Z0-9]{2,6}$` is null; `result` = lane A's `sim/score.js` result `{ points, grade, criteria }` or null for a
+    free flight; criteria kept short: `{ id, pass?, ded?, val?, lim?, rule? }`, at most `CRIT_MAX` 40; a crashed flight never
+    earns its stamp).
+  - `addFlight(summary, entry)` → a new summary `{ v: 1, missions: { id: { best, points, n, hobbs_h, air_h, landings, stamp? } },
+    total: { n, hobbs_h, air_h, landings }, last: [LAST_N 10 newest], student? }`; best grade by `GRADES` S > A > B > C, then
+    points; at most `MISSIONS_MAX` 32 mission rows (a 33rd still counts in the totals); the JSON stays under `SUMMARY_MAX`
+    8192 characters (it rides in every progress PUT, ق21). `setStudent(summary, { name, call })`, `addEntry(log, entry)`
+    (at most `LOG_MAX` 200, the oldest go first), `checkSummary`, `checkLog`, `parseStored`, `parseProgress`, `legacyRows`.
+- `site/v2/flight/logbook.js`: `createLogbook({ storage = localStorage, P })` →
+  - `read()` → `{ summary, entries, legacy, state: { progress, flight, log }, caps }` (each state `"empty" | "ok" | "corrupt"`);
+  - `record({ date, mission, dep, arr, times, result, stamp })` → `{ entry, summary: { ok, why? }, log: { ok, why? } }`
+    (`why`: `progress_corrupt`, `flight_corrupt`, `log_corrupt`, `storage`);
+  - `setStudent({ name, call })` → bool; `timer(o)` = `createFlightTimer` with the values file's `minAirS`; `keys`.
+  - Stores: the summary is the field `flight` of `birjis-v2-progress` (the other fields are `common.js`'s and are written back
+    as read, from a fresh read right before the write); the detailed log is `birjis-flight-log` `{ v: 1, entries }`, local
+    only. `atlas-fly-best` and `birjis-xp` (the old app) are read as raw strings for «من التطبيق القديم» rows and never
+    written or removed. Every read and write is in try/catch; a key that does not parse or does not have its shape is
+    «corrupt»: ignored, never written over.
+- `site/v2/flight/logbook_view.js`: `logbookHTML(book, { titles, order, idPrefix })` / `renderLogbook(el, book, opts)`: the
+  mission table, the totals, the last flights and the old rows; Arabic HTML, numbers and idents in `<bdi dir="ltr">`.
+- Not wired into the flight page yet: the core step calls `timer()` at a start, `update()` every frame with the loop's
+  drained events, `finish()` and `record()` at shutdown, «خروج» or the crash screen.
+
+### Walk-around (M7, ق166)
+- `sim/walkaround.js` (pure): `AREAS` (5: `cabin`, `tail`, `wing_r`, `nose`, `wing_l`, each with the walker's azimuth),
+  `POINTS` (25, the IM's exterior-inspection order inside each area; each `{ id, area, name_ar, name_en, at: { node, box?,
+  pick }, items, show }` with `at` naming a node of `site/v2/viewer/model.js`), `ITEMS` (covers `pitot_cover`,
+  `tiedown_tail`, `tiedown_r`, `tiedown_l`, `chocks`; defects `fuel_water`, `oil_low`, `pitot_blocked`; each with its point,
+  its act and its effect: `hold` = the loop's chocks, `fail` = a failure of `sim/systems.js`), `ACTS`, `pickItems(rng, { n,
+  pool, avoid })`.
+- `createWalkaround({ items, onEvent })` → `setItems(ids)` (unknown id throws; marks and acts start over), `clear()`,
+  `items()`, `present(id)`, `mark(pointId, "ok" | "issue")` → event `walk_mark { point, area, verdict, items, correct, first,
+  areaDone }`, `act(pointId, itemId)` → event `walk_act { point, area, item, act, kind_, areaDone }` or null,
+  `holds()` → `{ wheels, fails }`, `state()`, `result()` → `{ total, marked, correct, missed, wrong, left, complete }`,
+  `events()` (drains), `serialize()` / `restore(s)`.
+- `site/v2/flight/walkaround.js` `createWalkUI(...)`: the walker on foot (`extcam.setWalk`, `cam.walk_m`), each point a
+  44 px button over the exterior model (`exterior.anchor()` + `walk_view.js project/spread`, at least `MIN_PX` 48 apart, a
+  leader line past `LEADER_PX` 6), a card per point (paid words, a fuel-sample or dipstick drawing, «سليم» / «فيه مشكلة», the
+  item's act), the covers drawn on the model (a red pitot cover with its streamer, two chocks, the tie-down ropes).
+  The bar's area arrows are `.dir-icon` written as in English (← previous, → next) and mirrored by `base.css` in RTL.
+- `main.js`: a flight-bar button shown on the ground at under `WALK_GS_KT` 1 kt and `WALK_RPM` 50; a free flight plants the
+  five covers and one defect drawn with `createRng(SEED * WALK_SEED_K + n)` (never the last walk's); while the page owns the
+  items (`own(true)`) their effects are applied (`loop.setChocks`, `sys.fail("pitot_blocked")`). One card over the scene at
+  a time (the walk closes the radio and the other way round).
+- Hook: `window.__flight.walk = { open, close, isOpen, area, card, setArea(i), openCard(id), setItems(ids), clear, items,
+  state, result, holds, events() (drains), on(fn) → off, own(on?) }`. A mission plants its own with `setItems(ids)` and
+  turns `own(false)` when it applies the effects itself.
+
+### Radio calls (M8, ق167–ق169)
+- `sim/radio_calls.js` (pure; imports only `FREQ_TOL_KHZ` 2 from `sim/radios.js`, now exported):
+  - `CALLSIGN` `{ type: "Cessna", reg: "XBJ" }` (fictional), `LOG_N` 12, `SLOTS` (`station`, `callsign`, `loc`, `rwy`,
+    `twy`, `route`, `field`, `gnd_freq`, `wind`).
+  - `CALLS` (14): towered `taxi_req` (to ground), `ready`, `crosswind`, `downwind`, `base`, `final`, `clear_rwy` (to the
+    tower); a field without a working tower: `ctaf_taxi`, `unicom_req`, `ctaf_depart`, `ctaf_downwind`, `ctaf_base`,
+    `ctaf_final`, `ctaf_clear`. Each `{ to, kind, slots, reply, ground, name_ar, name_en }`. `REPLIES` (7): `taxi_clr`,
+    `takeoff_clr`, `roger`, `report_base`, `land_clr`, `contact_gnd`, `unicom_adv`, each `{ from, slots }`.
+  - Spoken values adapted from the AIM, chapter 4 (source `AIM` of `content/sources.json`): `spellDigits`, `spellFreq`
+    («one two one point eight five»), `spellLetters` (the phonetic alphabet), `spellRunway`, `spellWind` (three digits, then
+    the speed digit by digit; «calm»), `spellCallsign`.
+  - The field: `fieldOf(world, x_m, z_m)`, `runwayInUse(world, apt)` (its ILS end, else its first, as the free flight's
+    starts), `stationsOf(apt, { towerOpen })` → `{ kind, gnd, twr, ctaf, unicom }` (a closed tower: the CTAF on the tower
+    frequency, no unicom; a field without a tower: its CTAF, and a unicom on the same frequency), `taxiRoute(apt, rwy)`, `placeOf(apt, x, z)` (`ramp`, `hold`, `runway`, `taxiway`, `away`),
+    `callsAt(ctx)`.
+  - Words: `fill(template, slots)` (every `{slot}` replaced; an unknown or missing slot throws), `slotsIn(template)`,
+    `callSlots` / `replySlots` (English), `callSlotsAr` / `replySlotsAr` (the Arabic page's values).
+  - `createRadioCalls({ world, P, callsign })` → `rc`: `setContext({ x_m, z_m, onGround, towerOpen, wind: { dir_deg, kt } })`,
+    `select(id)`, `update(t, { ptt, tx: { on, com, mhz }, com: { powered } })` (from the systems' `out.av.radio.tx` every
+    frame), `messages(t, textOf)` → the loop's `radioMessages` `[{ mhz, text, t, dur_s }]`, `heard(out.audio.heard, t)`,
+    `suggest()`, `info()`, `selected`, `transmitting`, `base`, `station`, `log()`, `slotsOf(id)` → `{ en, ar }`, `events()`
+    (drains), `state()`, `serialize()` / `restore(s)`.
+  - Events: `radio_call { n, t, id, mhz, to, heard, why, dur_s }` at each PTT release, `why` ∈ `ok`, `no_power` (the COM
+    has no power), `no_tx` (nothing went out), `no_call` (no call chosen), `no_station` (no station for it here),
+    `wrong_freq` (out on a frequency more than 2 kHz from the station's), `short` (held under `game.radio.ptt_min_s`, a tap
+    included); `radio_heard { n, id, mhz, com }` once a reply is in `out.audio.heard`; `radio_missed` when a reply ends
+    unheard (its log entry: `not_heard`). An `ok` call with a reply puts it due `game.radio.reply_s` later.
+- Reception is the radios' own: the reply is a loop `radioMessage` on the station's frequency, so `sim/radios.js` plays it
+  only on a powered COM whose active frequency is within 2 kHz, through the audio panel. The call goes out only while a
+  real PTT (`radio.ptt`, `radio.ptt_left`, `radio.ptt_hand`) is held and the transmitting COM has power.
+- `site/v2/flight/radio_view.js`: `fmtMHz` (null = «—»), `AR`, `WHY_AR`, `sayText(texts, kind, id, slots)` → `{ en, ar, why }`
+  (the paid templates filled; null before they arrive), `radioCardHTML(o)`, `radioLogHTML(entries, texts)`.
+- `main.js`: `PTT_KEYS` (the control rows whose state is `radio.ptt*`), `PTT_ID` `"ptt"`. The bar's radio button opens
+  `section.fl-radio` in the stage (`dir="rtl"`, `role="region"`): the field and the station with its frequency, the active
+  COM against it, the tower open/closed toggle, the calls (the suggested one marked «التالي»), the chosen phrase (English in
+  `dir="ltr"`, then its meaning and why), a sticky hold-to-talk key (pointer capture; Space/Enter; it holds the cockpit's
+  `ptt` through `input("press"/"release")`), the result line and the log. The card is not rewritten while the key is held;
+  focus stays on the element it was on; Escape and the close key close it and return focus to the bar button. The context
+  is refreshed every 0.5 s of flight time (the wind from `loop.env`).
+- Hook: `window.__flight.radio = { open(), close(), isOpen, info(), select(id), selected, suggest(), log(), state(),
+  events() (drains), on(fn) → off, tower(open?), messages(), ptt: "ptt", words() }`.
+
+### Tests
+- Node: `tests/sim/logbook.test.mjs` (9), `tests/sim/walkaround.test.mjs` (8), `tests/sim/radio_calls.test.mjs` (11: the
+  spoken values; the fields, stations, runway, route and place; the calls, their slots and answers; a call heard; the calls
+  not heard (wrong frequency, no power, a short press and a one-frame tap, no call chosen, a reply the COM is not tuned to);
+  the CTAF and the unicom; the next call and serialize/restore; the value rows; the paid words' keys and slots; the card;
+  purity).
+- Browser (serve `dist/site`, so build first): `tests/flight_walk_test.js` (264 checks) and `tests/flight_radio_test.js`
+  (49 checks), each at 1280x800 with the mouse and 844x390 with touch, no console error, no other host; both in `check.sh`.
+- `npm run test:security` (SECURITY OK, 293 checks; 186 walk probes, 116 radio probes, none found in `dist/site` or
+  `dist/aircraft-atlas.html`), `npm run validate:content` (0 errors, `en_missing` 0/14206).
+
+### Not done in this part
+The logbook is not shown or recorded by the flight page yet (the core step wires it with lane A's score). The walk's
+markers on a phone are pushed into a column beside an open card. The radio has no other traffic, no ATIS broadcast,
+no readback check, no voice; the tower is open or closed by a toggle, not by a schedule; the wind in the unicom's answer is
+the world's true direction, not magnetic. The radio texts are drafts not yet reviewed by a pilot.
+
+## Phase 6, lane B: the review fixes (B-1 to B-3; «إضافة» paragraphs under ق160, ق162, ق166)
+- `displays.js` (B-1): a screen that won the last `tick` by a poke does not win the next one while the other screen wants
+  a paint (due, or poked, with a changed drawing): inputs every frame on one bezel alternate the two screens instead of
+  freezing the other. `stats().pfd|mfd.poked` counts every paint of a poked screen. New export
+  `pokeFirst(control) → "pfd" | "mfd"`: `"mfd"` for the MFD bezel's own keys and knobs (`group` `mfd_*`), `"pfd"` for every
+  other control and for the bezel knobs that set what the PFD shows (`hdg`, `alt_sel`, `alt_sel_outer`, `mfd_crs`,
+  `mfd_baro`); `main.js` `pokeScreens(id)` uses it.
+- `controls.js` (B-2): `createInputModel().tick()` → `{ sets, action, acted }`, `acted` = the gamepad was used this frame (a
+  stick past `GP_DEAD`, a brake trigger or a button; false with no pad or `settings.gamepad` false). `createControls(opts)`
+  takes `opts.onActed()`, called on such a frame; `main.js` clears `S.quiet` there (ق162: a gamepad-only player acts too).
+- `main.js` (B-3): `walkClose(toSeat = true, tell = true)`: when covers are still on (`walk.result().left` of kind `cover`),
+  a toast «ما زال على الطائرة: ...» names them (not on a restart, nor over the crash or rotate overlays); the walk button
+  carries their count in `data-left` (a CSS badge, `flight.css`) and in its `aria-label`, removed once they are off.
+

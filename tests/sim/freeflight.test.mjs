@@ -91,6 +91,37 @@ test("applyStart: each start puts the aircraft where it says, the chocks out, th
   }
 });
 
+test("the running starts on the ground (ق162): hold and ramp_run at the IM's ground RPM held by the parking brake, lineup at idle standing still; LOW VOLTS only at idle", () => {
+  const R = rig(), S = freeStarts(W, P);
+  assert.deepEqual(S.map((s) => s.thr), [null, "ground", "ground", "idle", null, null, null]);
+  const [g0, g1] = P.v("engine.ground_rpm"), idle = P.v("engine.idle_rpm"), low = P.v("elec.low_volts");
+  const thrRun = R.makeSys("running", { onGround: true, tas_ms: 0 }).sw["eng.throttle"];
+  assert.ok(thrRun > 0.02, `the systems' running start opens the throttle: ${thrRun}`);
+  for (const id of ["ramp_run", "hold", "lineup"]) {
+    const st = startById(S, id);
+    const s0 = applyStart(ctxOf(R), st);
+    const sys = R.loop.sys;
+    assert.equal(sys.sw["eng.throttle"], st.thr === "ground" ? thrRun : 0, `${id}: throttle ${sys.sw["eng.throttle"]}`);
+    R.hook.pause(); R.hook.step(120 * 20); R.hook.resume();
+    const s = R.hook.state(), o = sys.out, rpm = o.eng.rpm, lit = o.annun.includes("LOW VOLTS");
+    const moved = Math.hypot(s.x_m - s0.x_m, s.z_m - s0.z_m);
+    // the parking brake holds the ground RPM; at idle with the brakes released the aircraft creeps (0.5 m in 20 s today)
+    assert.ok(moved < (st.thr === "ground" ? 0.05 : 1), `${id}: stands in 20 s (${moved.toFixed(3)} m)`);
+    if (st.thr === "ground") {
+      assert.ok(rpm >= g0 && rpm <= g1, `${id}: ${rpm.toFixed(0)} RPM inside engine.ground_rpm ${g0}–${g1}`);
+      assert.ok(!lit && o.elec.mainV > low, `${id}: the alternator covers the loads, no LOW VOLTS (${o.elec.mainV.toFixed(2)} V, ${o.annun.join(", ") || "no annunciation"})`);
+    } else {
+      // the physics kept (IM: the least alternator output is at idle, and VOLTS may come on at low RPM with a load; it goes out
+      // at higher RPM): the page does not toast it before the player acts (main.js S.quiet)
+      assert.ok(Math.abs(rpm - idle) < 50, `${id}: idle ${rpm.toFixed(0)} RPM (engine.idle_rpm ${idle})`);
+      assert.ok(lit && o.elec.altA < o.elec.loadA, `${id}: at idle the alternator (${o.elec.altA.toFixed(1)} A) is under the loads (${o.elec.loadA.toFixed(1)} A): LOW VOLTS ${lit}`);
+      sys.set("eng.throttle", thrRun);
+      R.hook.pause(); R.hook.step(120 * 5); R.hook.resume();
+      assert.ok(!sys.out.annun.includes("LOW VOLTS"), `${id}: at the ground RPM LOW VOLTS goes out (${sys.out.eng.rpm.toFixed(0)} RPM, ${sys.out.elec.mainV.toFixed(2)} V)`);
+    }
+  }
+});
+
 test("«أعد» after a crash: the same start again, the crash gone, on the same loop (no new page)", () => {
   const R = rig(), st = startById(freeStarts(W, P), "final");
   applyStart(ctxOf(R), st);

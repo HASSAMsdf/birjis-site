@@ -31,6 +31,8 @@ const WINB = Object.freeze({ x: X1 - 8 - 308, y: B.y + 8, w: 308, h: 300 });    
 const WIN_H = { dto: 200, proc: 300, hold: 176, airway: 260, tcomp: 100, fpl: 300, nrst: 300 };
 const NOTICE = Object.freeze({ x: B.x + 96, y: SOFT_Y - 34, w: 420, h: 24 });
 const PROFILE_H = 150, CELL = 6, ROW = 22;
+// the raster's height memory (ق160): at most ELEV_KEEP cells (a full map is about 17 000), keys packed in one number
+const ELEV_KEEP = 60000, ELEV_OFF = 2 ** 20, ELEV_SPAN = 2 ** 21;
 const ORIENT = { north_up: "NORTH UP", trk_up: "TRK UP", dtk_up: "DTK UP", hdg_up: "HDG UP" };
 // UI colours of the map (ours): the land with TOPO on, the topography steps (every 200 ft above the plain), the terrain
 // hazard colours on the map (translucent) and on the terrain page (solid)
@@ -81,9 +83,20 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
   // Cells of CELL px over the hills of data/world.json (the plain around them is base_ft and is not coloured: decision
   // ق40): TOPO in brown steps by height, the hazard (TERRAIN) red within the first band of our altitude or above it,
   // yellow within the second (av.terrain_bands_ft, CRG p82-83).
+  // The height under a cell is read at the cell's centre snapped to a world grid one cell wide and kept between paints
+  // (decision ق160): a map that moved less than half a cell reads its cells from memory instead of the terrain model (the
+  // costliest part of an MFD paint); the colour stays within half a cell of where it was sampled before.
+  let elev = new Map(), elevStep = 0;
+  function elevAt(x, z, step) {
+    if (step !== elevStep || elev.size > ELEV_KEEP) { elev = new Map(); elevStep = step; }
+    const i = Math.round(x / step), j = Math.round(z / step), k = (i + ELEV_OFF) * ELEV_SPAN + (j + ELEV_OFF);
+    let e = elev.get(k);
+    if (e === undefined) { e = terrainAt(i * step, j * step); elev.set(k, e); }
+    return e;
+  }
   function raster(ctx, F, topo, haz, alt, solid) {
     if (!topo && !(haz && bands)) return;
-    const R = F.R, nx = Math.ceil(R.w / CELL), ny = Math.ceil(R.h / CELL), seen = new Set(), buckets = new Map();
+    const R = F.R, nx = Math.ceil(R.w / CELL), ny = Math.ceil(R.h / CELL), seen = new Set(), buckets = new Map(), step = CELL / F.ppm;
     const red = solid ? PAGE_RED : MAP_RED, yel = solid ? PAGE_YEL : MAP_YEL;
     for (const h of hills) {
       const [hx, hy] = F.scr(h.x, h.z), r = num(h.r_m) * F.ppm;
@@ -94,7 +107,7 @@ export function createMfdPainter({ world = null, terrainBands = null } = {}) {
         const k = j * nx + i;
         if (seen.has(k)) continue;
         seen.add(k);
-        const X = R.x + i * CELL, Y = R.y + j * CELL, p = F.world(X + CELL / 2, Y + CELL / 2), e = terrainAt(p[0], p[1]);
+        const X = R.x + i * CELL, Y = R.y + j * CELL, p = F.world(X + CELL / 2, Y + CELL / 2), e = elevAt(p[0], p[1], step);
         if (!(e > base + 1)) continue;
         let col = haz && bands ? (e > alt - bands[0] ? red : e > alt - bands[1] ? yel : null) : null;
         if (!col && topo) col = TOPO[Math.min(TOPO.length - 1, Math.floor((e - base) / 200))];

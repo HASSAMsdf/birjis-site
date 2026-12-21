@@ -868,7 +868,7 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
     "leak tripwire self-test: a paid key inside a payload inside a payload is found, the review payload's name too; reading a field is not a hit; \\u escapes are decoded");
   // positive controls for the English siblings: each paid *_en key is a hit (as JSON, as JS, and inside a payload), reading one is not
   const enKeys = LEAK.PAID_FIELDS.filter((k) => k.endsWith("_en")), innerEn = '{"pilot_notes_en":["x"]}', st2 = { opened: 0, failed: 0 };
-  ok(enKeys.length === 21 && enKeys.every((k) => LEAK.tripHits(`{"${k}":"x"}`).length === 1 && LEAK.tripHits(`x={${k}:1}`).length === 1)
+  ok(enKeys.length === 29 && enKeys.every((k) => LEAK.tripHits(`{"${k}":"x"}`).length === 1 && LEAK.tripHits(`x={${k}:1}`).length === 1)
     && LEAK.tripHits(`var Q={n:${Buffer.byteLength(innerEn)},z:"${z(innerEn)}"};`, st2).length === 1 && st2.opened === 1 && !LEAK.tripHits("L.description_en||L.description_ar;q.choices_en").length,
     `leak tripwire self-test: the ${enKeys.length} paid English keys (${enKeys.join(", ")}) are hits as keys, inside a payload too; reading them is not`); }
 const site = path.join(ROOT, "dist/site");
@@ -889,6 +889,22 @@ for (const pf of fs.existsSync(partDir) ? fs.readdirSync(partDir) : []) { const 
   for (const probe of cand.slice(0, 3)) partProbes.push([P.id, probe]);
   const candEn = [P.description_en || "", ...(P.inspection_en || []), ...(P.pilot_notes_en || [])].flatMap((t) => t.replace(/\{\{[^}]+\}\}/g, "").split(/[.\n;:]/)).map((s) => s.trim()).filter((s) => s.length > 40 && !publicText.includes(s));
   for (const probe of candEn.slice(0, 2)) partProbes.push([P.id + " (English)", probe]); }
+// the flight game's lane B texts (cockpit-modes.json flight_walk: the walk-around's cards, Phase 6 M7; flight_radio: the radio calls'
+// explanations, M8): every sentence of four words or more that the flight page's public code and data do not say is a probe, Arabic and English
+const fwProbes = []; let fwWalk = 0, fwRadio = 0; { const f = path.join(ROOT, "content/c172/cockpit-modes.json");
+  if (fs.existsSync(f)) { const M = JSON.parse(fs.readFileSync(f, "utf8")), words = (x) => x.split(/\s+/).length;
+    const pubB = publicText + ["content/c172/cockpit.json", "data/cockpit-controls.json", "data/c172s-training-values.json", "sim/walkaround.js", "site/v2/flight/walkaround.js", "sim/radio_calls.js", "site/v2/flight/radio_view.js"].map((g) => fs.existsSync(path.join(ROOT, g)) ? fs.readFileSync(path.join(ROOT, g), "utf8") : "").join("\n");
+    const cut = (t, ar) => String(t).split(ar ? /[.\n؛:،]/ : /[.\n;:,]/).map((x) => x.trim()).filter((x) => x.length > (ar ? 15 : 25) && words(x) >= 4 && !pubB.includes(x));
+    const W = M.flight_walk;
+    if (W) { const all = [W, ...Object.values(W.points || {}), ...Object.values(W.items || {})];
+      for (const o of all) for (const [k, v] of Object.entries(o)) if (/^walk_.*_(ar|en)$/.test(k) && typeof v === "string") fwProbes.push(...cut(v, k.endsWith("_ar")));
+      fwWalk = fwProbes.length; }
+    const Rd = M.flight_radio;
+    if (Rd) { const all = [Rd, ...Object.values(Rd.calls || {}), ...Object.values(Rd.replies || {})];
+      for (const o of all) for (const [k, v] of Object.entries(o)) if (/^radio_.*_(ar|en)$/.test(k) && typeof v === "string") fwProbes.push(...cut(v.replace(/\{\w+\}/g, " "), k.endsWith("_ar")));
+      fwRadio = fwProbes.length - fwWalk; } } }
+ok(fwWalk >= 60, `flight walk-around card texts: ${fwWalk} probes from content/c172/cockpit-modes.json flight_walk`);
+ok(fwRadio >= 80, `flight radio call texts: ${fwRadio} probes from content/c172/cockpit-modes.json flight_radio`);
 // the cockpit's subscriber-mode texts (content/c172/cockpit-modes.json: checklist steps, simulation and failure explanations) left the public
 // cockpit JS for GET /api/cockpit/1: every sentence of them is a probe, unless it is public anyway (a free lesson, the hotspot cards)
 const ckProbes = []; let ckMfd = 0, ckFg = 0; { const f = path.join(ROOT, "content/c172/cockpit-modes.json"), pub = publicText + fs.readFileSync(path.join(ROOT, "content/c172/cockpit.json"), "utf8");
@@ -940,6 +956,8 @@ const scan = (files, where, minPayloads) => { const st = { opened: 0, failed: 0 
   for (const [id, probe] of partProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { pleaks++; console.log("LEAK part", id, "in", rel(i)); } });
   let cleaks = 0; for (const probe of ckProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { cleaks++; console.log("LEAK cockpit mode text in", rel(i) + ":", probe.slice(0, 40)); } });
   ok(cleaks === 0, `no paid cockpit-mode text (checklist steps, simulation and failure explanations) in ${where} (${ckProbes.length} probes, ${files.length} files)`);
+  let wleaks = 0; for (const probe of fwProbes) pages.forEach((txt, i) => { if (txt.includes(probe)) { wleaks++; console.log("LEAK flight walk/radio text in", rel(i) + ":", probe.slice(0, 40)); } });
+  ok(wleaks === 0, `no paid flight walk-around or radio text in ${where} (${fwProbes.length} probes, ${files.length} files)`);
   const eh = LEAK.probeHits(pages, EN_T); eh.slice(0, 5).forEach(([pi, ti]) => console.log("LEAK paid English", EN_P.probes[pi][0], EN_P.probes[pi][1], "in", rel(ti) + ":", EN_T[pi].slice(0, 50)));
   ok(!eh.length, `no paid Cessna English in ${where} (${EN_T.length} sentences of every *_en kind, ${files.length} files)`);
   ok(!trips && !st.failed && st.opened >= minPayloads, `leak tripwire: no BIRJIS_C172_REVIEW and no paid field key in ${where} (${files.length} files, ${st.opened} compressed payloads opened${st.failed ? ", " + st.failed + " UNREADABLE" : ""})`);

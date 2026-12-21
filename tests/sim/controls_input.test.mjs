@@ -281,6 +281,23 @@ test("a gamepad flies the yoke, the rudder, the brakes, the throttle and the fla
   assert.deepEqual(off.tick(FRAME, { sw: sys.sw, gp: gp([1, 1, 1, 1]) }).sets, []);
 });
 
+test("the frame says when a gamepad acted (a stick past its dead zone, a trigger or a button): the page's quiet start ends on it as on a tap or a key (review B-2)", () => {
+  const sys = sysRunning();
+  const m = createInputModel({ P, controls: CONTROLS, settings: { gamepad: true } });
+  const gp = (axes, b = {}) => ({ pitch: axes[0], roll: axes[1], rudder: axes[2], thr: axes[3], brakeL: b.l || 0, brakeR: b.r || 0, btn: { flapsUp: false, flapsDn: false, trimDn: false, trimUp: !!b.tu, pause: false, camera: false } });
+  assert.equal(m.tick(FRAME, { sw: sys.sw }).acted, false, "no pad");
+  assert.equal(m.tick(FRAME, { sw: sys.sw, gp: gp([0, 0, 0, 0]) }).acted, false, "a pad at rest (inside its dead zone, readGamepad gives zeros)");
+  assert.equal(m.tick(FRAME, { sw: sys.sw, gp: gp([0.2, 0, 0, 0]) }).acted, true, "a stick");
+  assert.equal(m.tick(FRAME, { sw: sys.sw, gp: gp([0, 0, 0, 0], { l: 0.4 }) }).acted, true, "a brake trigger");
+  assert.equal(m.tick(FRAME, { sw: sys.sw, gp: gp([0, 0, 0, 0], { tu: true }) }).acted, true, "a button");
+  assert.equal(m.tick(FRAME, { sw: sys.sw, gp: gp([0, 0, 0, 0]) }).acted, false, "at rest again");
+  const off = createInputModel({ P, controls: CONTROLS, settings: { gamepad: false } });
+  assert.equal(off.tick(FRAME, { sw: sys.sw, gp: gp([1, 0, 0, 0]) }).acted, false, "the gamepad turned off in the settings");
+  // a pad at rest reads zeros through readGamepad (worn sticks inside GP_DEAD)
+  const rest = readGamepad({ axes: [GP_DEAD * 0.9, -GP_DEAD * 0.9, 0, 0], buttons: [] });
+  assert.equal(m.tick(FRAME, { sw: sys.sw, gp: rest }).acted, false);
+});
+
 test("the auto-rudder law: step on the ball in the air, nothing on the ground, it lets go to the player's rudder, it starts without a jump", () => {
   const K = P.v("input.auto_rudder_k"), MAX = P.v("input.auto_rudder_max");
   let r = autoRudder(null, { slip: 1, onGround: false, dt: FRAME }, K, MAX);

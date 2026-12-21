@@ -309,6 +309,360 @@
    "effect_en": "Reversionary mode: the remaining display shows the essential flight information together with the engine indication strip. This is also what happens when one of the two displays fails."
   }
  },
+ "flight_walk": {
+  "note": "PAID: the words of the walk-around cards (Phase 6, M7, sim/walkaround.js, site/v2/flight/walkaround.js). The structure (point ids, areas, items, actions, the drawings' numbers) is public in sim/walkaround.js and data/c172s-training-values.json; here only words, no number. Our own words after the NAV III information manual's preflight inspection (Section 4).",
+  "sources": [
+   {
+    "id": "NAV3-IM",
+    "loc": "Section 4, Preflight Inspection (Figure 4-1 and the checklist)"
+   }
+  ],
+  "walk_intro_ar": "دُر حول الطائرة بترتيب دليل التشغيل: المقصورة، ثم الذيل، فالجناح الأيمن، فالمقدمة، فالجناح الأيسر. اضغط كل نقطة وقل إن كانت سليمة أو فيها مشكلة، وأزل ما يجب إزالته قبل الطيران.",
+  "walk_intro_en": "Walk around the aircraft in the handbook's order: the cabin, then the tail, the right wing, the nose and the left wing. Tap each point, say whether it is fine or has a problem, and remove what must come off before flight.",
+  "points": {
+   "cabin_door": {
+    "walk_check_ar": "انظر إلى المقصورة قبل أن تدور حول الطائرة: الوثائق والدليل في مكانهما، وقفل المقود منزوع، والمفاتيح مطفأة. هذه البنود تُكمَل من المقعد بقائمة الفحص.",
+    "walk_check_en": "Look into the cabin before you walk around: the documents and the handbook are on board, the control lock is out and the switches are off. These items are done from the seat with the checklist.",
+    "walk_ok_ar": "الباب يُغلق ويُقفل جيداً، والنوافذ نظيفة بلا شقوق.",
+    "walk_ok_en": "The door closes and latches well, and the windows are clean with no cracks."
+   },
+   "tail_tiedown": {
+    "walk_check_ar": "رباط الذيل يُفك قبل أن تتحرك الطائرة.",
+    "walk_check_en": "The tail tie-down comes off before the aircraft moves.",
+    "walk_ok_ar": "لا حبل في حلقة الذيل.",
+    "walk_ok_en": "There is no rope at the tail ring."
+   },
+   "tail_surfaces": {
+    "walk_check_ar": "حرّك الدفة والرافع بيدك: يتحركان بحرية ومثبتان جيداً، ولسان التوازن مثبت بلا ارتخاء.",
+    "walk_check_en": "Move the rudder and the elevator by hand: they move freely and are well attached, and the trim tab is secure with no play.",
+    "walk_ok_ar": "الحركة حرة، والمفصلات والبراغي سليمة.",
+    "walk_ok_en": "They move freely, and the hinges and fasteners are sound."
+   },
+   "antennas": {
+    "walk_check_ar": "الهوائيات مثبتة جيداً وحالتها العامة سليمة.",
+    "walk_check_en": "The antennas are firmly attached and in good general condition.",
+    "walk_ok_ar": "لا هوائي مرتخٍ ولا مكسور.",
+    "walk_ok_en": "No antenna is loose or broken."
+   },
+   "right_te": {
+    "walk_check_ar": "الجنيح يتحرك بحرية ومثبت جيداً، والقلاب مثبت وحالته سليمة.",
+    "walk_check_en": "The aileron moves freely and is well attached, and the flap is secure and in good condition.",
+    "walk_ok_ar": "الجنيح حر الحركة، والقلاب ثابت بلا ضرر.",
+    "walk_ok_en": "The aileron moves freely, and the flap is firm with no damage."
+   },
+   "right_tiedown": {
+    "walk_check_ar": "رباط الجناح يُفك قبل أن تتحرك الطائرة.",
+    "walk_check_en": "The wing tie-down comes off before the aircraft moves.",
+    "walk_ok_ar": "لا حبل تحت الجناح.",
+    "walk_ok_en": "There is no rope under the wing."
+   },
+   "right_tire": {
+    "walk_check_ar": "الإطار منفوخ كما يجب وحالته العامة سليمة: لا تشققات من الطقس، والنقشة غير ممسوحة.",
+    "walk_check_en": "The tire is properly inflated and in good general condition: no weather cracks, and the tread is not worn away.",
+    "walk_ok_ar": "الإطار ممتلئ ونقشته واضحة.",
+    "walk_ok_en": "The tire is full and its tread is clear."
+   },
+   "right_sump": {
+    "walk_check_ar": "صرّف كوباً من الوقود بكوب العينة من صنبور التصريف وافحصه: لا ماء ولا رواسب، ولونه لون الدرجة الصحيحة.",
+    "walk_check_en": "Drain a cupful of fuel into the sampler cup from the sump drain and check it: no water, no sediment, and the colour of the right grade.",
+    "walk_ok_ar": "العينة صافية بلون واحد، ولا ماء في قاع الكوب.",
+    "walk_ok_en": "The sample is clear and of one colour, and there is no water at the bottom of the cup."
+   },
+   "right_fuel": {
+    "walk_check_ar": "انظر إلى مستوى الوقود في الخزان بعينك، ثم أحكم الغطاء وتأكد أن فتحة تهويته مفتوحة.",
+    "walk_check_en": "Check the fuel level in the tank by eye, then close the cap firmly and make sure its vent is open.",
+    "walk_ok_ar": "الوقود بالمستوى المطلوب، والغطاء محكم.",
+    "walk_ok_en": "The fuel is at the level you want, and the cap is tight."
+   },
+   "strainer": {
+    "walk_check_ar": "صرّف عينة من صنبور المصفاة تحت جسم الطائرة وافحصها كما تفحص عينات الجناحين.",
+    "walk_check_en": "Drain a sample from the strainer drain under the fuselage and check it as you check the wing samples.",
+    "walk_ok_ar": "العينة صافية بلا ماء ولا رواسب.",
+    "walk_ok_en": "The sample is clear, with no water and no sediment."
+   },
+   "oil": {
+    "walk_check_ar": "اقرأ مستوى الزيت على العصا، ثم أرجعها وأحكمها. لا يُشغَّل المحرك والزيت أقل من الحد الأدنى في دليل التشغيل.",
+    "walk_check_en": "Read the oil level on the dipstick, then put it back and secure it. The engine is not run with less oil than the minimum in the handbook.",
+    "walk_ok_ar": "القراءة فوق الحد الأدنى، والعصا محكمة.",
+    "walk_ok_en": "The reading is above the minimum, and the dipstick is secure."
+   },
+   "inlets": {
+    "walk_check_ar": "فتحات هواء تبريد المحرك خالية من أي عائق.",
+    "walk_check_en": "The engine's cooling air inlets are clear of anything in the way.",
+    "walk_ok_ar": "لا عش طيور ولا قطعة قماش في الفتحات.",
+    "walk_ok_en": "There is no bird's nest and no rag in the inlets."
+   },
+   "prop": {
+    "walk_check_ar": "افحص المروحة والمخروط: لا ثلمات في حواف الشفرات، وكل شيء مثبت.",
+    "walk_check_en": "Check the propeller and the spinner: no nicks on the blade edges, and everything secure.",
+    "walk_ok_ar": "الحواف ملساء والمخروط ثابت.",
+    "walk_ok_en": "The edges are smooth and the spinner is firm."
+   },
+   "air_filter": {
+    "walk_check_ar": "فلتر الهواء غير مسدود بالغبار أو بغيره.",
+    "walk_check_en": "The air filter is not blocked by dust or anything else.",
+    "walk_ok_ar": "الفلتر نظيف.",
+    "walk_ok_en": "The filter is clean."
+   },
+   "nose_tire": {
+    "walk_check_ar": "مساعد عجلة الأنف ممدود كما يجب، والإطار بحالة سليمة. وحواجز العجلات تُسحب قبل أن تتحرك الطائرة.",
+    "walk_check_en": "The nose strut is properly extended and the tire is in good condition. The chocks come out before the aircraft moves.",
+    "walk_ok_ar": "المساعد ممدود والإطار سليم، ولا حواجز عند العجلة.",
+    "walk_ok_en": "The strut is extended, the tire is sound, and there are no chocks at the wheel."
+   },
+   "static": {
+    "walk_check_ar": "فتحة الضغط الساكن على جانب الجسم غير مسدودة.",
+    "walk_check_en": "The static port on the side of the fuselage is not blocked.",
+    "walk_ok_ar": "الفتحة نظيفة ومفتوحة.",
+    "walk_ok_en": "The port is clean and open."
+   },
+   "left_fuel": {
+    "walk_check_ar": "انظر إلى مستوى الوقود في الخزان الأيسر بعينك، ثم أحكم الغطاء وتأكد أن فتحة تهويته مفتوحة.",
+    "walk_check_en": "Check the fuel level in the left tank by eye, then close the cap firmly and make sure its vent is open.",
+    "walk_ok_ar": "الوقود بالمستوى المطلوب، والغطاء محكم.",
+    "walk_ok_en": "The fuel is at the level you want, and the cap is tight."
+   },
+   "left_sump": {
+    "walk_check_ar": "صرّف كوباً من الوقود من صنبور تصريف الخزان الأيسر وافحصه: لا ماء ولا رواسب، ولونه لون الدرجة الصحيحة.",
+    "walk_check_en": "Drain a cupful of fuel from the left tank's sump drain and check it: no water, no sediment, and the colour of the right grade.",
+    "walk_ok_ar": "العينة صافية بلون واحد، ولا ماء في قاع الكوب.",
+    "walk_ok_en": "The sample is clear and of one colour, and there is no water at the bottom of the cup."
+   },
+   "left_tire": {
+    "walk_check_ar": "إطار العجلة اليسرى منفوخ كما يجب وحالته العامة سليمة.",
+    "walk_check_en": "The left wheel's tire is properly inflated and in good general condition.",
+    "walk_ok_ar": "الإطار ممتلئ ونقشته واضحة.",
+    "walk_ok_en": "The tire is full and its tread is clear."
+   },
+   "pitot": {
+    "walk_check_ar": "غطاء أنبوب البيتوت يُنزع قبل الطيران، ثم تأكد أن فتحة الأنبوب غير مسدودة.",
+    "walk_check_en": "The pitot tube's cover comes off before flight; then make sure the tube's opening is not blocked.",
+    "walk_ok_ar": "لا غطاء على الأنبوب، وفتحته نظيفة.",
+    "walk_ok_en": "There is no cover on the tube, and its opening is clean."
+   },
+   "fuel_vent": {
+    "walk_check_ar": "فتحة تهوية خزان الوقود غير مسدودة.",
+    "walk_check_en": "The fuel tank's vent opening is not blocked.",
+    "walk_ok_ar": "فتحة التهوية مفتوحة.",
+    "walk_ok_en": "The vent opening is clear."
+   },
+   "stall_warn": {
+    "walk_check_ar": "فتحة منبّه الانهيار غير مسدودة. لفحص المنبّه غطِّ الفتحة بمنديل نظيف واسحب الهواء منها، فيُسمع صوته.",
+    "walk_check_en": "The stall warning opening is not blocked. To test the warning, cover the opening with a clean handkerchief and draw air from it: its horn sounds.",
+    "walk_ok_ar": "الفتحة نظيفة، والمنبّه يصدر صوته عند الفحص.",
+    "walk_ok_en": "The opening is clean, and the horn sounds when tested."
+   },
+   "left_tiedown": {
+    "walk_check_ar": "رباط الجناح الأيسر يُفك قبل أن تتحرك الطائرة.",
+    "walk_check_en": "The left wing's tie-down comes off before the aircraft moves.",
+    "walk_ok_ar": "لا حبل تحت الجناح.",
+    "walk_ok_en": "There is no rope under the wing."
+   },
+   "landing_light": {
+    "walk_check_ar": "غطاء مصباح الهبوط والتاكسي سليم ونظيف.",
+    "walk_check_en": "The cover of the landing and taxi light is sound and clean.",
+    "walk_ok_ar": "الغطاء نظيف بلا شقوق.",
+    "walk_ok_en": "The cover is clean with no cracks."
+   },
+   "left_te": {
+    "walk_check_ar": "الجنيح الأيسر يتحرك بحرية ومثبت جيداً، والقلاب مثبت وحالته سليمة.",
+    "walk_check_en": "The left aileron moves freely and is well attached, and the flap is secure and in good condition.",
+    "walk_ok_ar": "الجنيح حر الحركة، والقلاب ثابت بلا ضرر.",
+    "walk_ok_en": "The aileron moves freely, and the flap is firm with no damage."
+   }
+  },
+  "items": {
+   "pitot_cover": {
+    "walk_seen_ar": "غطاء أحمر على أنبوب البيتوت وشريطه يتدلى منه.",
+    "walk_seen_en": "A red cover is on the pitot tube, with its streamer hanging from it.",
+    "walk_why_ar": "مع الغطاء يبقى مؤشر السرعة على الصفر في الإقلاع، لذلك يُنزع قبل الطيران.",
+    "walk_why_en": "With the cover on, the airspeed indicator stays at zero on the takeoff run, so it comes off before flight."
+   },
+   "tiedown_tail": {
+    "walk_seen_ar": "حبل مربوط من حلقة الذيل إلى الأرض.",
+    "walk_seen_en": "A rope runs from the tail ring down to the ground.",
+    "walk_why_ar": "الطائرة المربوطة لا تتحرك، فيُفك الرباط قبل تشغيل المحرك.",
+    "walk_why_en": "A tied aircraft cannot move, so the rope comes off before the engine is started."
+   },
+   "tiedown_r": {
+    "walk_seen_ar": "حبل مربوط من تحت الجناح الأيمن إلى الأرض.",
+    "walk_seen_en": "A rope runs from under the right wing down to the ground.",
+    "walk_why_ar": "الطائرة المربوطة لا تتحرك، فيُفك الرباط قبل تشغيل المحرك.",
+    "walk_why_en": "A tied aircraft cannot move, so the rope comes off before the engine is started."
+   },
+   "tiedown_l": {
+    "walk_seen_ar": "حبل مربوط من تحت الجناح الأيسر إلى الأرض.",
+    "walk_seen_en": "A rope runs from under the left wing down to the ground.",
+    "walk_why_ar": "الطائرة المربوطة لا تتحرك، فيُفك الرباط قبل تشغيل المحرك.",
+    "walk_why_en": "A tied aircraft cannot move, so the rope comes off before the engine is started."
+   },
+   "chocks": {
+    "walk_seen_ar": "حاجزان أمام عجلة الأنف وخلفها.",
+    "walk_seen_en": "Two chocks sit in front of and behind the nose wheel.",
+    "walk_why_ar": "الحواجز تمنع الطائرة من الحركة، فتُسحب قبل التاكسي.",
+    "walk_why_en": "The chocks keep the aircraft from moving, so they come out before taxi."
+   },
+   "fuel_water": {
+    "walk_seen_ar": "في قاع كوب العينة فقاعة ماء منفصلة عن الوقود.",
+    "walk_seen_en": "At the bottom of the sampler cup there is a bubble of water, apart from the fuel.",
+    "walk_why_ar": "صرّف عينات أخرى حتى تصفو. وإن بقي الماء بعد تكرار العينات فلا تطر بالطائرة.",
+    "walk_why_en": "Drain more samples until it is clear. If there is still water after repeated samples, do not fly the aircraft."
+   },
+   "oil_low": {
+    "walk_seen_ar": "الزيت على العصا تحت علامة الحد الأدنى.",
+    "walk_seen_en": "The oil on the dipstick is below the minimum mark.",
+    "walk_why_ar": "أضف زيتاً قبل تشغيل المحرك.",
+    "walk_why_en": "Add oil before the engine is started."
+   },
+   "pitot_blocked": {
+    "walk_seen_ar": "فتحة أنبوب البيتوت مسدودة بأوساخ.",
+    "walk_seen_en": "The pitot tube's opening is blocked with debris.",
+    "walk_why_ar": "الأنبوب المسدود يجعل قراءة السرعة خاطئة، فنظّفه قبل الطيران.",
+    "walk_why_en": "A blocked tube makes the airspeed reading wrong, so clear it before flight."
+   }
+  }
+ },
+ "flight_radio": {
+  "note": "PAID: the words of the radio calls (Phase 6, M8, sim/radio_calls.js, site/v2/flight/radio.js): the English radio phrase of each call and reply (radio_tx_en, with {slot} places filled by sim/radio_calls.js from data/world.json), its meaning in Arabic (radio_tx_ar, the same slots) and why it is said (radio_why_ar, radio_why_en). Our own words adapted from the FAA Aeronautical Information Manual, chapter 4; no number here: frequencies, runways and call signs are slots.",
+  "sources": [
+   {
+    "id": "AIM",
+    "loc": "Chapter 4: 4-1-9 (CTAF, self-announce, UNICOM), 4-2-3 and 4-2-4 (contact procedures, call signs), 4-2-7 and 4-2-8 (phonetic alphabet, figures), 4-3-2 (traffic pattern legs), 4-3-10 (ready for departure), 4-3-18 (taxiing), 4-3-21 (exiting the runway)"
+   }
+  ],
+  "radio_intro_ar": "اختر النداء، وتأكد أن جهاز الاتصال المختار على تردد المحطة، ثم اضغط مفتاح الإرسال مطوّلاً وقل النداء. المحطة لا تسمعك إن كان الجهاز بلا كهرباء أو على تردد آخر.",
+  "radio_intro_en": "Pick the call, make sure the selected radio is on the station's frequency, then hold the push-to-talk switch and say the call. The station does not hear you if the radio has no power or is on another frequency.",
+  "calls": {
+   "taxi_req": {
+    "radio_tx_en": "{station}, {callsign}, {loc}, ready to taxi, VFR, remaining in the pattern.",
+    "radio_tx_ar": "يا {station}، هنا {callsign}، {loc}، جاهزون للتحرك على الأرض، طيران بصري، وسنبقى في دورة المطار.",
+    "radio_why_ar": "قبل أن تتحرك من مكان الوقوف في مطار له برج، تطلب الإذن من المراقبة الأرضية. تذكر من تنادي، ثم من أنت، ثم مكانك، ثم أنك تطير طيراناً بصرياً وما تنوي فعله.",
+    "radio_why_en": "Before you move from the parking area at a towered airport, ask ground control. Say who you are calling, then who you are, where you are, that you fly VFR and what you intend to do."
+   },
+   "ready": {
+    "radio_tx_en": "{station}, {callsign}, holding short runway {rwy}, ready for departure.",
+    "radio_tx_ar": "يا {station}، هنا {callsign}، ننتظر قبل المدرج {rwy}، جاهزون للإقلاع.",
+    "radio_why_ar": "بعد فحوص ما قبل الإقلاع عند خط الانتظار، تنتقل إلى تردد البرج وتبلغه أنك جاهز. لا تدخل المدرج قبل أن يأذن لك البرج.",
+    "radio_why_en": "After the before-takeoff checks at the hold-short line, change to the tower frequency and tell it you are ready. Do not enter the runway before the tower clears you."
+   },
+   "crosswind": {
+    "radio_tx_en": "{station}, {callsign}, crosswind, runway {rwy}.",
+    "radio_tx_ar": "يا {station}، هنا {callsign}، في الضلع العرضي للمدرج {rwy}.",
+    "radio_why_ar": "الضلع العرضي يأتي بعد الإقلاع، بزاوية قائمة على المدرج من نهايته. البلاغ القصير يخبر البرج أين أنت في الدورة.",
+    "radio_why_en": "The crosswind leg comes after the takeoff, at right angles to the runway off its departure end. A short report tells the tower where you are in the pattern."
+   },
+   "downwind": {
+    "radio_tx_en": "{station}, {callsign}, downwind, runway {rwy}, full stop.",
+    "radio_tx_ar": "يا {station}، هنا {callsign}، في ضلع الريح الخلفية للمدرج {rwy}، للهبوط الكامل.",
+    "radio_why_ar": "ضلع الريح الخلفية موازٍ للمدرج وباتجاه معاكس للهبوط. اذكر نيتك: هبوط كامل أو لمس ثم إقلاع.",
+    "radio_why_en": "The downwind leg runs parallel to the runway, opposite to the landing direction. Say what you intend: a full stop or a touch-and-go."
+   },
+   "base": {
+    "radio_tx_en": "{station}, {callsign}, base, runway {rwy}.",
+    "radio_tx_ar": "يا {station}، هنا {callsign}، في الضلع الأساسي للمدرج {rwy}.",
+    "radio_why_ar": "الضلع الأساسي بزاوية قائمة على المدرج قبل بدايته، ويصل ضلع الريح الخلفية بالاقتراب النهائي.",
+    "radio_why_en": "The base leg is at right angles to the runway off its approach end, joining the downwind leg to the final approach."
+   },
+   "final": {
+    "radio_tx_en": "{station}, {callsign}, final, runway {rwy}.",
+    "radio_tx_ar": "يا {station}، هنا {callsign}، في الاقتراب النهائي للمدرج {rwy}.",
+    "radio_why_ar": "الاقتراب النهائي على امتداد محور المدرج نحو الهبوط. في مطار له برج لا تهبط قبل أن تسمع الإذن بالهبوط.",
+    "radio_why_en": "The final approach is on the extended runway centreline towards the landing. At a towered airport, do not land before you hear the landing clearance."
+   },
+   "clear_rwy": {
+    "radio_tx_en": "{station}, {callsign}, clear of runway {rwy} at {twy}.",
+    "radio_tx_ar": "يا {station}، هنا {callsign}، خرجنا من المدرج {rwy} عند الممر {twy}.",
+    "radio_why_ar": "تكون خارج المدرج حين تتجاوز الطائرة كلها خط الانتظار. بعدها ينقلك البرج إلى المراقبة الأرضية لتطلب طريقك إلى الوقوف.",
+    "radio_why_en": "You are clear of the runway when the whole aircraft is past the hold-short line. Then the tower sends you to ground control to ask for your way to parking."
+   },
+   "ctaf_taxi": {
+    "radio_tx_en": "{field} traffic, {callsign}, {loc}, taxiing to runway {rwy}, {field}.",
+    "radio_tx_ar": "يا حركة {field}، هنا {callsign}، {loc}، نتحرك نحو المدرج {rwy}، {field}.",
+    "radio_why_ar": "في مطار بلا برج عامل لا أحد يعطيك إذناً: تعلن مكانك ونيتك على التردد المشترك ليسمعك الآخرون. اذكر اسم المطار في أول البلاغ وآخره، ورقم المدرج لا عبارة المدرج النشط.",
+    "radio_why_en": "At an airport without an operating tower nobody clears you: you announce where you are and what you will do on the common frequency so that others hear you. Say the airport's name at the start and at the end, and the runway number, not the words active runway."
+   },
+   "unicom_req": {
+    "radio_tx_en": "{field} unicom, {callsign}, {loc}, taxiing to runway {rwy}, request wind and traffic information, {field}.",
+    "radio_tx_ar": "يا محطة معلومات {field}، هنا {callsign}، {loc}، نتحرك نحو المدرج {rwy}، نطلب معلومات الريح والحركة، {field}.",
+    "radio_why_ar": "محطة المعلومات في المطار بلا برج تعطي معلومات فقط: الريح والمدرج المناسب والحركة المعروفة. لا تعطي إذناً، والقرار يبقى لك.",
+    "radio_why_en": "The unicom station at an airport without a tower gives information only: the wind, the suitable runway and the known traffic. It gives no clearance; the decision stays yours."
+   },
+   "ctaf_depart": {
+    "radio_tx_en": "{field} traffic, {callsign}, departing runway {rwy}, remaining in the pattern, {field}.",
+    "radio_tx_ar": "يا حركة {field}، هنا {callsign}، نقلع من المدرج {rwy}، ونبقى في دورة المطار، {field}.",
+    "radio_why_ar": "أعلن الإقلاع قبل أن تدخل المدرج، واذكر هل تبقى في الدورة أم تغادرها وإلى أي اتجاه.",
+    "radio_why_en": "Announce the takeoff before you enter the runway, and say whether you stay in the pattern or leave it and in which direction."
+   },
+   "ctaf_downwind": {
+    "radio_tx_en": "{field} traffic, {callsign}, entering downwind for runway {rwy}, full stop, {field}.",
+    "radio_tx_ar": "يا حركة {field}، هنا {callsign}، ندخل ضلع الريح الخلفية للمدرج {rwy}، للهبوط الكامل، {field}.",
+    "radio_why_ar": "في المطار بلا برج تبلّغ عن كل ضلع من الدورة: الريح الخلفية ثم الأساسي ثم النهائي، ليعرف الطيارون الآخرون مكانك.",
+    "radio_why_en": "At an airport without a tower report each leg of the pattern: downwind, then base, then final, so that other pilots know where you are."
+   },
+   "ctaf_base": {
+    "radio_tx_en": "{field} traffic, {callsign}, base, runway {rwy}, {field}.",
+    "radio_tx_ar": "يا حركة {field}، هنا {callsign}، في الضلع الأساسي للمدرج {rwy}، {field}.",
+    "radio_why_ar": "بلاغ الضلع الأساسي يخبر من على الأرض ومن في الدورة متى تصل إلى المدرج تقريباً.",
+    "radio_why_en": "The base report tells those on the ground and in the pattern roughly when you will reach the runway."
+   },
+   "ctaf_final": {
+    "radio_tx_en": "{field} traffic, {callsign}, final, runway {rwy}, full stop, {field}.",
+    "radio_tx_ar": "يا حركة {field}، هنا {callsign}، في الاقتراب النهائي للمدرج {rwy}، للهبوط الكامل، {field}.",
+    "radio_why_ar": "آخر بلاغ قبل الهبوط. من ينتظر قبل المدرج يسمعه فلا يدخل أمامك.",
+    "radio_why_en": "The last report before landing. Whoever waits before the runway hears it and does not enter ahead of you."
+   },
+   "ctaf_clear": {
+    "radio_tx_en": "{field} traffic, {callsign}, clear of runway {rwy}, {field}.",
+    "radio_tx_ar": "يا حركة {field}، هنا {callsign}، خرجنا من المدرج {rwy}، {field}.",
+    "radio_why_ar": "أعلن خروجك من المدرج ليعرف الطيار التالي أن المدرج صار خالياً.",
+    "radio_why_en": "Announce that you have left the runway so that the next pilot knows it is free."
+   }
+  },
+  "replies": {
+   "taxi_clr": {
+    "radio_tx_en": "{callsign}, {station}, runway {rwy}, taxi via {route}.",
+    "radio_tx_ar": "{callsign}، هنا {station}: المدرج {rwy}، تحرّك عبر {route}.",
+    "radio_why_ar": "المراقبة الأرضية تعطيك المدرج والطريق إليه. الإذن بالتحرك نحو المدرج لا يعني الدخول إليه: توقف عند خط الانتظار.",
+    "radio_why_en": "Ground control gives you the runway and the way to it. A clearance to taxi to a runway is not a clearance onto it: stop at the hold-short line."
+   },
+   "takeoff_clr": {
+    "radio_tx_en": "{callsign}, runway {rwy}, cleared for takeoff.",
+    "radio_tx_ar": "{callsign}، المدرج {rwy}، مأذون لك بالإقلاع.",
+    "radio_why_ar": "الإذن بالإقلاع يذكر المدرج. أعد قوله باختصار قبل أن تدخل المدرج.",
+    "radio_why_en": "The takeoff clearance names the runway. Read it back briefly before you enter the runway."
+   },
+   "roger": {
+    "radio_tx_en": "{callsign}, roger.",
+    "radio_tx_ar": "{callsign}، عُلم.",
+    "radio_why_ar": "كلمة روجر تعني أن البرج سمع بلاغك، ولا تعني إذناً بشيء.",
+    "radio_why_en": "The word roger means the tower heard your report; it does not clear you for anything."
+   },
+   "report_base": {
+    "radio_tx_en": "{callsign}, report base.",
+    "radio_tx_ar": "{callsign}، بلّغ عند الضلع الأساسي.",
+    "radio_why_ar": "البرج يطلب بلاغاً عند الضلع الأساسي ليرتّب الحركة. بلّغ حين تصل إليه.",
+    "radio_why_en": "The tower asks for a report on base to sequence the traffic. Make it when you get there."
+   },
+   "land_clr": {
+    "radio_tx_en": "{callsign}, runway {rwy}, cleared to land.",
+    "radio_tx_ar": "{callsign}، المدرج {rwy}، مأذون لك بالهبوط.",
+    "radio_why_ar": "بدون هذا الإذن لا تهبط في مطار له برج: إن لم تسمعه وأنت قريب من المدرج فاسأل، أو ارتفع وأعد المحاولة.",
+    "radio_why_en": "Without this clearance you do not land at a towered airport: if you have not heard it close to the runway, ask, or go around."
+   },
+   "contact_gnd": {
+    "radio_tx_en": "{callsign}, contact ground {gnd_freq}.",
+    "radio_tx_ar": "{callsign}، اتصل بالمراقبة الأرضية على {gnd_freq}.",
+    "radio_why_ar": "بعد الخروج من المدرج ينقلك البرج إلى المراقبة الأرضية: غيّر التردد واطلب طريقك إلى الوقوف.",
+    "radio_why_en": "After you leave the runway the tower sends you to ground control: change the frequency and ask for your way to parking."
+   },
+   "unicom_adv": {
+    "radio_tx_en": "{callsign}, {field} unicom, wind {wind}, runway {rwy} favoured.",
+    "radio_tx_ar": "{callsign}، هنا محطة معلومات {field}: الريح {wind}، والمدرج المناسب {rwy}.",
+    "radio_why_ar": "معلومة لا إذن: الريح والمدرج الذي يناسبها. أنت من يقرر، ثم تعلن نيتك على التردد المشترك.",
+    "radio_why_en": "Information, not a clearance: the wind and the runway that suits it. You decide, then announce your intention on the common frequency."
+   }
+  }
+ },
  "mfd_checklists": {
   "sources": [
    {

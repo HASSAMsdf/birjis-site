@@ -402,3 +402,19 @@ test("the values file: world.vis_km is a game value (no source read), in the new
   const lastAnnun = list.map((x) => x.id).findLastIndex((id) => id.startsWith("annun."));
   assert.ok(i > lastAnnun, "after the last annun. row");
 });
+
+test("world_geom: an airfield light's dot (ق164): largest near, shrinking with the distance, never under LAMP_MIN_PX; faded by the haze and gone at the far plane", () => {
+  const { lampPx, lampAlpha, LAMP_PX, LAMP_FULL_M, LAMP_MIN_PX, LAMP_RGB } = WG;
+  assert.equal(lampPx(10, 800, 1), LAMP_PX[1]);
+  assert.equal(lampPx(LAMP_FULL_M, 800, 1), LAMP_PX[1]);
+  let prev = Infinity;
+  for (const d of [200, 500, 1000, 5556, 20000]) { const p = lampPx(d, 800, 1); assert.ok(p < prev && p >= LAMP_MIN_PX, `${d} m: ${p} px`); prev = p; }
+  assert.ok(lampPx(5556, 390, 0.55) >= LAMP_MIN_PX, "a phone's dot at 3 NM is still a dot");
+  assert.ok(lampPx(500, 800, 0.55) < lampPx(500, 800, 1), "a dimmer system draws a smaller dot");
+  const vis = 40000, far = 1.25 * vis;
+  assert.ok(lampAlpha(100, vis, far) > 0.99);
+  assert.ok(lampAlpha(5556, vis, far) > 0.9, "3 NM in clear air");
+  assert.ok(lampAlpha(vis, vis, far) > 0.25 && lampAlpha(vis, vis, far) < 0.5, "at the visibility: lights keep more than the ground's 2 %");
+  assert.equal(lampAlpha(far, vis, far), 0);
+  for (const c of ["white", "yellow", "green", "red", "blue"]) assert.equal(LAMP_RGB[c].length, 3, c);
+});

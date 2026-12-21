@@ -10,7 +10,8 @@
 //     also freezes the auto-rudder and a held throttle key (review F2)
 //   - the camera (C and the button): seat → chase → tower → seat; outside the seat the hit buttons are hidden and the outside model
 //     is drawn
-//   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute), the sound button = its mute, Escape closes it
+//   - the settings sheet (hand, the yoke's sensitivity, auto-rudder, volume, mute, time of day), the sound button = its mute,
+//     Escape closes it; «ليل» lights the airfield within the draw budget and «نهار» puts the lights out (ق164)
 //   - a crash (a wing on the ground): the crash screen with the cause in Arabic, the loop paused, the screen behind inert (Tab stays
 //     in the dialog: review F3); «أعد» puts the aircraft back at the start on the same page (no reload), «خروج» from the bar goes
 //     back to the start screen and frees what the screen made
@@ -110,6 +111,28 @@ let LAST_ERRS = [];
       `${tag} lineup: on the ground, chocks out, hash ${hash0}, camera ${f0.cam}, sound unlocked ${f0.audio.unlocked}, quality ${f0.quality}`);
     const settled = await settle(pg, 90000);
     const fx = await fly(pg);
+    // ---- the start's own annunciations are not toasted (ق162): lined up at idle, LOW VOLTS lights on the PFD (the alternator gives
+    // less than the loads at idle, IM), but no toast greets the player before a tap or a key
+    await pg.waitForFunction('window.__sim.state().t > 5', null, { timeout: 60000 }).catch(() => {});
+    const toastNow = () => ev(pg, () => { const t = document.querySelector('.fl-toast'); return { on: !!t && 'on' in t.dataset, text: t ? t.textContent : '' }; });
+    const q0 = await ev(pg, () => ({ annun: window.__flight.sys.out.annun.slice(), rpm: window.__flight.sys.out.eng.rpm, quiet: window.__flight.state().fly.quiet, t: window.__sim.state().t })), qt0 = await toastNow();
+    ok(q0.annun.includes('LOW VOLTS') && q0.quiet && !qt0.on,
+      `${tag} the start's own news: at ${r1(q0.rpm, 1)} RPM LOW VOLTS is on (${q0.annun.join(', ')}) at t ${r1(q0.t, 10)} s, and no toast before the player acts (toast ${qt0.on ? '«' + qt0.text + '»' : 'none'})`);
+    // a gamepad-only player acts too (review B-2): a pad at rest leaves the start quiet, its stick moved ends it (no tap, no key)
+    const gq = await ev(pg, async () => {
+      const pad = { id: 'test pad', index: 0, connected: true, mapping: 'standard', axes: [0, 0, 0, 0], buttons: [] };
+      const own = Object.getOwnPropertyDescriptor(navigator, 'getGamepads');
+      Object.defineProperty(navigator, 'getGamepads', { configurable: true, value: () => [pad] });
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      await wait(300);
+      const rest = window.__flight.state().fly.quiet;
+      pad.axes = [0, 0.6, 0, 0]; await wait(300);
+      pad.axes = [0, 0, 0, 0]; await wait(200);
+      const moved = window.__flight.state().fly.quiet;
+      if (own) Object.defineProperty(navigator, 'getGamepads', own); else delete navigator.getGamepads;
+      return { rest, moved };
+    });
+    ok(gq.rest === true && gq.moved === false, `${tag} a gamepad: at rest the start stays quiet (${gq.rest}), its stick moved ends the quiet start (quiet ${gq.moved})`);
     ok(settled && fx.world.drawn > 0 && fx.draw && fx.draw.world.calls > 0 && fx.draw.world.triangles > 0,
       `${tag} the world drawn under the cockpit: ${fx.world.drawn} pieces, ${fx.draw && fx.draw.world.calls} of ${fx.draw && fx.draw.calls} draw calls, ${fx.draw && fx.draw.world.triangles} triangles (settled ${settled})`);
     // the world's pixels in the windshield: the same frame with and without the world's scene (copied in the render's own task)
@@ -127,7 +150,7 @@ let LAST_ERRS = [];
     // the overlay, and the hit layer under it
     const ov = await ev(pg, () => { const c = document.querySelector('.fl-ctl'); return { shown: !!c && !c.hidden, zones: c ? c.querySelectorAll('[data-zone]').length : 0 }; });
     const ra = await reach(pg);
-    ok(ov.shown && ov.zones >= 3 && ra.n > 20 && ra.hidden.length <= 3, `${tag} the overlay (${ov.zones} drag zones) over the edges: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'})`);
+    ok(ov.shown && ov.zones >= 3 && ra.n > 20 && ra.hidden.length === 0, `${tag} the overlay (${ov.zones} drag zones) over the edges (ق163: the pad over the windshield): ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'})`);
     await pg.click('.fl-ctl-toggle');
     const rb = await reach(pg);
     ok(rb.hidden.length === 0 && rb.n >= ra.n, `${tag} the overlay hidden («أدوات»): ${rb.n - rb.hidden.length} of ${rb.n} hit buttons answer ${rb.hidden.join(', ')}`);
@@ -169,6 +192,10 @@ let LAST_ERRS = [];
     await pg.keyboard.down('F2'); await pg.waitForTimeout(1200); await pg.keyboard.up('F2'); await pg.waitForTimeout(200);
     const th2 = await ev(pg, () => window.__flight.sys.sw['eng.throttle']);
     ok(th2 < th1 - 0.1, `${tag} F2 held: throttle back to ${r1(th2, 100)}`);
+    // the player acted: back at idle, LOW VOLTS comes on again and is told
+    const told = await pg.waitForFunction(() => { const t = document.querySelector('.fl-toast'); return t && 'on' in t.dataset && /LOW VOLTS/.test(t.textContent); }, null, { timeout: 12000 }).then(() => true, () => false);
+    const q1 = await ev(pg, () => ({ quiet: window.__flight.state().fly.quiet, rpm: window.__flight.sys.out.eng.rpm })), qt1 = await toastNow();
+    ok(told && !q1.quiet, `${tag} after the player's keys, back at idle (${r1(q1.rpm, 1)} RPM): the toast «${qt1.text}»`);
 
     // ---- pause: the button and P
     await pg.click('[data-pause]'); await pg.waitForTimeout(150);
@@ -197,9 +224,23 @@ let LAST_ERRS = [];
     // ---- the settings sheet
     await pg.click('[data-set]'); await pg.waitForTimeout(300);
     const set = await ev(pg, () => { const f = document.querySelector('.fl-set'); if (!f) return null; const names = [...new Set([...f.elements].map((e) => e.name).filter(Boolean))]; const r = f.getBoundingClientRect(); return { names, open: window.__flight.state().fly.settingsOpen, expanded: document.querySelector('[data-set]').getAttribute('aria-expanded'), inForm: f.contains(document.activeElement), w: r.width, h: r.height }; });
-    ok(set && ['hand', 'yokeSens', 'autoRudder', 'volume', 'muted'].every((n) => set.names.includes(n)) && set.open && set.expanded === 'true' && set.inForm,
+    ok(set && ['hand', 'yokeSens', 'autoRudder', 'volume', 'muted', 'time'].every((n) => set.names.includes(n)) && set.open && set.expanded === 'true' && set.inForm,
       `${tag} the settings sheet: ${set && set.names.join(', ')}; focus inside`);
     await pg.screenshot({ path: path.join(SHOTS, `free-settings-${tag}.png`) });
+    // the time of day (ق164): «ليل» in the sheet lights the airfield (sim/airfield_lights.js) in the world's one Points object;
+    // lined up on 27 the pilot sees the white edge lines, the yellow caution zone at the far end, the far end's red and the blue
+    // taxiway edges; the draw budget holds (≤ 150 draw calls, ≤ 300k triangles in the cockpit); «نهار» puts them out again
+    await pg.selectOption('.fl-set select[name=time]', 'night'); await pg.waitForTimeout(600);
+    const nt = await ev(pg, () => { const f = window.__flight.state().fly, w = window.__flight.flight.world, ws = w.stats(), o = w.scene.getObjectByName('airfield-lights');
+      return { time: f.time, lamps: ws.lamps, visible: !!(o && o.visible), draw: f.draw, stored: JSON.parse(localStorage.getItem('birjis-flight-settings') || '{}').time }; });
+    const seen = nt.lamps.seen || {};
+    ok(nt.time === 'night' && nt.stored === 'night' && nt.lamps.on && nt.visible && nt.lamps.lit > 100 && ['white', 'yellow', 'red', 'blue'].every((c) => seen[c] > 0)
+      && nt.draw && nt.draw.calls <= 150 && nt.draw.triangles <= 300000,
+      `${tag} «ليل»: ${nt.lamps.lit} of ${nt.lamps.n} airfield lights drawn (${Object.entries(seen).map(([c, n]) => c + ' ' + n).join(', ')}), ${nt.draw && nt.draw.calls} draw calls, ${nt.draw && nt.draw.triangles} triangles`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-night-lineup-${tag}.png`) });
+    await pg.selectOption('.fl-set select[name=time]', 'day'); await pg.waitForTimeout(400);
+    const dy = await ev(pg, () => { const w = window.__flight.flight.world, ws = w.stats(); return { time: window.__flight.state().fly.time, lamps: ws.lamps, visible: w.scene.getObjectByName('airfield-lights').visible }; });
+    ok(dy.time === 'day' && !dy.lamps.on && !dy.visible && dy.lamps.lit === 0, `${tag} «نهار»: the airfield lights out (${dy.lamps.lit} drawn, hidden ${!dy.visible})`);
     await pg.click('[data-snd]'); await pg.waitForTimeout(200);
     const mu = await ev(pg, () => ({ box: document.querySelector('.fl-set input[name=muted]').checked, pressed: document.querySelector('[data-snd]').getAttribute('aria-pressed'), audio: window.__flight.state().fly.audio.muted }));
     ok(mu.box && mu.pressed === 'true' && mu.audio, `${tag} the sound button mutes: the sheet's box ${mu.box}, pressed ${mu.pressed}, audio muted ${mu.audio}`);
@@ -218,6 +259,8 @@ let LAST_ERRS = [];
     const crT = await ev(pg, () => window.__sim.state().t);
     ok(crashed && cr.shown && /[\u0600-\u06FF]/.test(cr.cause) && cr.fly.paused && crT === cr.t && cr.focus === 'أعد' && cr.fly.audio.paused && /تحطّم/.test(cr.fly.chip),
       `${tag} the crash (${cr.fly.crash && cr.fly.crash.cause}): «${cr.cause}», the loop stopped, the focus on «${cr.focus}»`);
+    const ct0 = await toastNow(); await pg.waitForTimeout(700); const ct1 = await toastNow();
+    ok(!ct0.on && !ct1.on, `${tag} no toast over the crash screen (ق162): ${ct0.on || ct1.on ? '«' + (ct0.text || ct1.text) + '»' : 'none'}, 0.7 s later ${ct1.on ? 'shown' : 'none'}`);
     await pg.screenshot({ path: path.join(SHOTS, `free-crash-${tag}.png`) });
     // the crash dialog is modal (review F3): the screen behind is inert, so Tab stays in the dialog (or leaves the page for the
     // browser's own controls), as on the rotate message
@@ -321,11 +364,43 @@ let LAST_ERRS = [];
       `844x390 turned: the message gone, the flight goes on (t ${r1(a.t, 1000)} → ${r1(t2, 1000)}), the overlay with ${a.zones} drag zones, quality ${a.fly.quality}`);
     await settle(pg, 45000);
     const ra = await reach(pg);
-    ok(ra.n > 5, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.length})`);
+    // ق163: the pad over the windshield, «ثبّت» under «أدوات», the rudder strip over the glareshield: no hit button under the overlay
+    // (6 of 14 before), and every overlay control at least 44 px
+    const small = () => ev(pg, () => [...document.querySelectorAll('.fl-ctl button, .fl-ctl [data-zone]')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 44 || r.height < 44); }).map((e) => e.dataset.act || e.dataset.hold || e.dataset.zone));
+    const sm = await small();
+    ok(ra.n > 5 && ra.hidden.length === 0 && !sm.length, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'}); controls under 44 px: ${sm.join(', ') || 'none'}`);
     await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-844x390.png`) });
+    // ---- the «slower than real time» badge (ق161): frames made slow on purpose (each animation frame first blocks 120 ms: the loop
+    // then runs 8 steps, 67 ms of flight, in about 140 ms), then back to normal
+    const slowRead = () => ev(pg, () => { const b = document.querySelector('[data-slow]'), r = b.getBoundingClientRect(), bar = document.querySelector('.fl-fbar').getBoundingClientRect();
+      return { slow: window.__flight.state().fly.slow, hidden: b.hidden, shown: !b.hidden && r.width > 0, text: b.textContent, en: b.dataset.en, role: b.getAttribute('role'),
+        inBar: r.left >= bar.left - 1 && r.right <= bar.right + 1 && r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1, t: window.__sim.state().t }; });
+    const sw0 = await slowRead();
+    await ev(pg, () => { window.__slowOn = true; const busy = () => { if (!window.__slowOn) return; const t = performance.now(); while (performance.now() - t < 120) {} requestAnimationFrame(busy); }; requestAnimationFrame(busy); });
+    await pg.waitForTimeout(1000);
+    const sw1 = await slowRead();
+    await pg.waitForTimeout(2500);
+    const sw2 = await slowRead();
+    await pg.screenshot({ path: path.join(SHOTS, `free-slow-badge-844x390.png`) });
+    await ev(pg, () => { window.__slowOn = false; });
+    await pg.waitForTimeout(1500);
+    const sw3 = await slowRead();
+    ok(sw0.hidden && !sw0.slow && sw1.hidden, `844x390 the slow badge: hidden at the phone's own pace, and still hidden 1 s into the slow frames (the ratio must stay low for game.slow_s)`);
+    ok(sw2.shown && sw2.slow && /أبطأ من الحقيقي/.test(sw2.text) && /slower than real time/i.test(sw2.en) && sw2.role === 'status' && sw2.inBar,
+      `844x390 after 3.5 s of 120 ms frames the badge «${sw2.text}» (${sw2.en}) shows in the flight bar (role ${sw2.role}, inside the bar ${sw2.inBar}); flight time ${r1(sw2.t - sw1.t, 100)} s in 2.5 s`);
+    ok(sw3.hidden && !sw3.slow, `844x390 the frames fast again: the badge gone after 1.5 s`);
+    // a larger phone on its side (915x412): the same, nothing under the overlay
+    await pg.setViewportSize({ width: 915, height: 412 }); await pg.waitForTimeout(800);
+    const rc = await reach(pg), sm2 = await small();
+    ok(rc.n > 5 && rc.hidden.length === 0 && !sm2.length, `915x412: ${rc.n - rc.hidden.length} of ${rc.n} hit buttons answer at their centre (under the overlay: ${rc.hidden.join(', ') || 'none'}); controls under 44 px: ${sm2.join(', ') || 'none'}`);
+    await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-915x412.png`) });
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(500);
+    // a toast on show (the camera's, 1.5 s) when the phone is turned upright: it goes with the rotate message (ق162)
+    await pg.keyboard.press('KeyC'); await pg.waitForTimeout(150);
+    const rt0 = await ev(pg, () => { const t = document.querySelector('.fl-toast'); return { on: !!t && 'on' in t.dataset, text: t ? t.textContent : '' }; });
     await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(500);
-    const b2 = await ev(pg, () => ({ shown: !document.querySelector('.fl-rotate').hidden, paused: window.__sim.paused }));
-    ok(b2.shown && b2.paused, `${tag} upright again: the message back, the flight stopped`);
+    const b2 = await ev(pg, () => { const t = document.querySelector('.fl-toast'); return { shown: !document.querySelector('.fl-rotate').hidden, paused: window.__sim.paused, toast: !!t && 'on' in t.dataset, text: t ? t.textContent : '' }; });
+    ok(b2.shown && b2.paused && rt0.on && !b2.toast, `${tag} upright again: the message back, the flight stopped, the toast «${rt0.text}» shown before it gone (${b2.toast ? '«' + b2.text + '» still shown' : 'none'})`);
     await pg.tap('[data-rot-leave]');
     await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 15000 }).catch(() => {});
     ok((await ev(pg, () => window.__flight.screen)) === 'start', `${tag} «خروج» on the rotate message: the start screen`);

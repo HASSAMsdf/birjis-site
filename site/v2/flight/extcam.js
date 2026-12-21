@@ -20,6 +20,11 @@
 //        drawCockpit: draw the cockpit layer over the world (renderLayered) — only when fully in the cockpit
 //        showExterior: show exterior.js's aircraft (not in the cockpit, nor while the eye is inside the airframe)
 //   cam.mode, cam.towerEye(kin) → { eye, airport, from: "tower" | "roof" | "field" }, cam.state() / cam.setState(s)
+//   cam.setWalk(w | null, { instant }) → true   the walk-around's eye (Phase 6, M7; ق166): while set, the chase mode stands a
+//        walker at w.dist metres from w.target(kin) (a world point, called every update), on the side w.az (radians from the
+//        nose, clockwise seen from above), w.eyeH metres above the ground there, looking at the target; the drag turns the
+//        walker around the target as it turns the chase camera. A new w (another key) moves there like a mode change; null =
+//        the chase camera again. cam.walk → the key in use, or null
 //
 // Helpers (exported for the tests): lookAtQuat(eye, target, up?), slerp(a, b, t), ease(p), wrapAngle(a), chaseEye(...),
 // towerFov(P, dist, aspect).
@@ -112,6 +117,7 @@ export function createExtCam(P, opts = {}) {
   let last = null;         // the last view (the start of the next move)
   let psiS = null, lastCg = null;
   let lookYaw = 0, lookPitch = 0, resetting = false;
+  let walk = null;         // { key, target(kin), az, dist, eyeH }
 
   const aptElev = (a) => (heightAt ? heightAt(a.pos[0], a.pos[1]) : a.elev_ft * FT);
   function towerEye(kin) {
@@ -135,6 +141,15 @@ export function createExtCam(P, opts = {}) {
     if (name !== "chase") resetLook({ instant: true });
     return true;
   }
+  function setWalk(w, o = {}) {
+    if (w && (typeof w.target !== "function" || !isNum(w.az) || !isNum(w.dist) || !isNum(w.eyeH))) throw new Error("extcam: setWalk({ key, target(kin), az, dist, eyeH })");
+    const key = w ? String(w.key ?? "") : null;
+    if ((walk ? walk.key : null) === key) { if (w) Object.assign(walk, { target: w.target, az: w.az, dist: w.dist, eyeH: w.eyeH }); return true; }   // the same place: no move
+    if (last && !o.instant && !reduced) tw = { from: { eye: last.eye.slice(), quat: last.quat.slice(), fov: last.fov }, fromMode: last.mode, p: 0 };
+    walk = w ? { key, target: w.target, az: w.az, dist: w.dist, eyeH: w.eyeH } : null;
+    resetLook({ instant: true });
+    return true;
+  }
   function cycle() { const m = MODES[(MODES.indexOf(mode) + 1) % MODES.length]; setMode(m); return m; }
   function look(dx, dy) {
     if (mode !== "chase" || !isNum(dx) || !isNum(dy)) return false;
@@ -154,6 +169,14 @@ export function createExtCam(P, opts = {}) {
       return { eye: cockpitPose.eye.slice(), quat: cockpitPose.quat.slice(), fov: isNum(cockpitPose.fov) ? cockpitPose.fov : CH_FOV };
     }
     const cg = kin.pos_w;
+    if (m === "chase" && walk) {
+      // the walker: a heading from the target (north = −z, east = +x), turned by the look; the eye at a standing height
+      const tgt = walk.target(kin), az = (psiS ?? 0) + walk.az + lookYaw, D = walk.dist;
+      const eye = [tgt[0] + Math.sin(az) * D, 0, tgt[2] - Math.cos(az) * D];
+      const g = heightAt ? heightAt(eye[0], eye[2]) : tgt[1] - walk.eyeH;
+      eye[1] = g + walk.eyeH + Math.tan(clamp(lookPitch, ORBIT_PITCH[0] * D2R, ORBIT_PITCH[1] * D2R)) * D;
+      return { eye, quat: lookAtQuat(eye, tgt), fov: CH_FOV };
+    }
     if (m === "chase") {
       const tgt = [cg[0], cg[1] + AIM_UP_M, cg[2]];
       const eye = chaseEye(tgt, psiS, CH_D, CH_H, lookYaw, lookPitch);
@@ -200,7 +223,8 @@ export function createExtCam(P, opts = {}) {
 
   return {
     get mode() { return mode; },
-    setMode, cycle, look, resetLook, update, towerEye,
+    setMode, cycle, look, resetLook, update, towerEye, setWalk,
+    get walk() { return walk ? walk.key : null; },
     lookAngles() { return { yaw: lookYaw, pitch: lookPitch }; },
     state() { return { mode, lookYaw, lookPitch }; },
     setState(s = {}) { if (MODES.includes(s.mode)) { mode = s.mode; tw = null; } if (isNum(s.lookYaw)) lookYaw = s.lookYaw; if (isNum(s.lookPitch)) lookPitch = s.lookPitch; },

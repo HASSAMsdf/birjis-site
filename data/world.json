@@ -345,7 +345,7 @@
     ]
   },
   "standards": {
-    "note": "Airport marking and PAPI numbers for sim/markings.js and sim/papi.js (decisions ق108–ق111 in docs/flight-decisions.md). Each entry is {v, doc, ref, verified}: doc is a key of docs (public FAA advisory circulars, read on 2026-12-20; numbers only, sentences in our own words), ref its paragraph, table or figure. doc \"قيمة لعبة\" = a game value or our own drawing, always verified false. The unit is in the key's suffix: _ft feet, _in inches, _min minutes of arc, _deg degrees, _cd candela, _sm statute miles.",
+    "note": "Airport marking, PAPI and airfield light numbers for sim/markings.js, sim/papi.js and sim/airfield_lights.js (decisions ق108–ق111 and ق164 in docs/flight-decisions.md). Each entry is {v, doc, ref, verified}: doc is a key of docs (public FAA advisory circulars, read on 2026-12-20; numbers only, sentences in our own words), ref its paragraph, table or figure. doc \"قيمة لعبة\" = a game value or our own drawing, always verified false. The unit is in the key's suffix: _ft feet, _in inches, _min minutes of arc, _deg degrees, _cd candela, _sm statute miles.",
     "docs": {
       "5340-1M": {"title": "AC 150/5340-1M Change 1, Standards for Airport Markings (12/23/2020; errata 6/24/2025)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5340-1M-Chg-1-Airport-Markings.pdf"},
       "5340-30J": {"title": "AC 150/5340-30J, Design and Installation Details for Airport Visual Aids (2/12/2018; errata 11/17/2020)", "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/150-5340-30J.pdf"},
@@ -435,6 +435,32 @@
       "unit_h_max_in": {"v": 40, "doc": "5345-28H", "ref": "§3.2.2 item 3", "verified": true},
       "housing_color": {"v": "international orange", "doc": "5345-28H", "ref": "§3.7", "verified": true},
       "range_sm": {"v": [5, 20], "doc": "5340-30J", "ref": "§7.3.6.4.1 (effective visual range about 5 miles by day, up to 20 at night)", "verified": true}
+    },
+    "lights": {
+      "rwy_system": {"v": {"visual": "LIRL", "nonprecision": "MIRL", "precision": "HIRL"}, "doc": "5340-30J", "ref": "§2.2 (HIRL on precision instrument runways, MIRL on visual or non-precision instrument runways, LIRL on visual runways; LIRL chosen for visual runways, and a runway takes the system of its higher end, ق164)", "verified": true},
+      "edge_color": {"v": "white", "doc": "5340-30J", "ref": "§2.3.1.1.1 (LIRL); §2.3.1.1.2 item 1 (MIRL and HIRL outside the caution zone)", "verified": true},
+      "caution_color": {"v": "yellow", "doc": "5340-30J", "ref": "§2.3.1.1.2 items 2 and 4 (yellow toward the instrument approach threshold, white the other way; each instrument end has its own zone)", "verified": true},
+      "caution_systems": {"v": ["MIRL", "HIRL"], "doc": "5340-30J", "ref": "§2.3.1.1.2 (the caution zone is a MIRL and HIRL rule, never on a visual runway; LIRL is white per §2.3.1.1.1)", "verified": true},
+      "caution_ft": {"v": 2000, "doc": "5340-30J", "ref": "§2.3.1.1.2 item 1 (the last 2,000 ft of runway or half its length, whichever is less)", "verified": true},
+      "edge_offset_ft": {"v": 2, "doc": "5340-30J", "ref": "§2.3.1.2.1 items 1 and 2 (2 to 10 ft from the full-strength pavement edge; 2 ft recommended where no jets use the runway)", "verified": true},
+      "edge_spacing_max_ft": {"v": 200, "doc": "5340-30J", "ref": "§2.3.1.2.1 items 3 to 5 (uniform, symmetric, at most 200 ft, from the threshold lights)", "verified": true},
+      "edge_gap_max_ft": {"v": 400, "doc": "5340-30J", "ref": "§2.3.1.2.2 items 1 and 5 (same side across an intersection; a longer gap gets an in-pavement light)", "verified": true},
+      "thr_colors": {"v": ["green", "red"], "doc": "5340-30J", "ref": "§2.3.2.1.1 items 1 and 2 (green outward from the runway to arriving aircraft, red toward the runway)", "verified": true},
+      "thr_before_ft": {"v": 10, "doc": "5340-30J", "ref": "§2.3.2.2.1 (2 to 10 ft before the threshold, perpendicular to the centerline; 10 chosen, ق164)", "verified": true},
+      "thr_step_ft": {"v": 10, "doc": "5340-30J", "ref": "§2.3.2.2.1 items 1 and 2 (two symmetric groups, the outermost light in line with the edge lights, the others on 10 ft centers inward)", "verified": true},
+      "thr_group_n": {"v": {"visual": 3, "instrument": 4}, "doc": "5340-30J", "ref": "§2.3.2.2.1 items 5 and 6 (lights per group: visual runways 3, non-precision and precision instrument runways 4)", "verified": true},
+      "thr_group_mount": {"v": "same", "doc": "5340-30J", "ref": "§2.3.2.1.3 items 1 and 2 (a group is all elevated or all in pavement)", "verified": true},
+      "twy_color": {"v": "blue", "doc": "5340-30J", "ref": "§2.5.1", "verified": true},
+      "twy_h_in": {"v": 14, "doc": "5340-30J", "ref": "§2.5.2 (elevated taxiway fixtures at most 14 in to the light-emitting surface; the maximum drawn)", "verified": true},
+      "twy_offset_ft": {"v": 2, "doc": "5340-30J", "ref": "§2.5.3.1 (2 to 10 ft from the taxiway pavement edge, opposite lights in line; 2 chosen like the runway's, ق164)", "verified": true},
+      "twy_max_ft": {"v": [[50, 50], [100, 50], [200, 100], [null, 200]], "doc": "5340-30J", "ref": "Table 2-1 (section length up to ft, null = longer; maximum spacing ft; lights per side ⌈L/max⌉ + 1, note 2; spacing L/(N − 1))", "verified": true},
+      "twy_single_max_ft": {"v": [[50, 50], [100, 50], [200, 50], [null, 100]], "doc": "5340-30J", "ref": "Table 2-1 note 3 (single straight taxiways or aprons where only one side exists)", "verified": true},
+      "twy_rwy_clear_ft": {"v": 3, "doc": "5340-30J", "ref": "§2.5.3.3.1 items 1, 2 and 4 (the last taxiway light where its line meets the runway edge light line plus 3 ft)", "verified": true},
+      "twy_end_clear_ft": {"v": 10, "doc": "5340-30J", "ref": "§2.5.3.3.1 item 2 (the last light on the outside edge 10 ft from the closest runway end light)", "verified": true},
+      "rwy_h_in": {"v": 14, "doc": "قيمة لعبة", "ref": "the runway fixture's height is in AC 150/5345-46, not read: drawn at the taxiway maximum of 5340-30J §2.5.2", "verified": false},
+      "dedupe_ft": {"v": 10, "doc": "قيمة لعبة", "ref": "this world has no fillets: two edge lines meet at a corner, and their lights nearer than this are one light", "verified": false},
+      "lit_times": {"v": ["dusk", "night"], "doc": "قيمة لعبة", "ref": "on at dusk and at night (5340-30J §2.1: edge lights outline the usable areas in darkness and low visibility); the day haze does not light them", "verified": false},
+      "dot_rel": {"v": {"LIRL": 0.6, "MIRL": 0.8, "HIRL": 1, "MITL": 0.55}, "doc": "قيمة لعبة", "ref": "the drawn dots' brightness, relative; the candela of each system are in AC 150/5345-46, not read", "verified": false}
     }
   },
   "bounds": {"x": [-60000, 80000], "z": [-70000, 100000]}

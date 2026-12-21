@@ -19,6 +19,10 @@
 //   ext.stats() → { meshes, drawCalls, triangles, lamps, discOn, buildMs }   drawCalls = meshes drawn now (frustum aside)
 //   ext.lampWorld() → [{ key, lamp, on, w: [x, y, z] }]   the glow points' world positions and state (tests, pictures)
 //   ext.modelToWorld(kin, m) → [x, y, z]       a model point (model.js frame) in the world frame
+//   ext.anchor({ node, box?, pick }) → [x, y, z] | null   a point of model.js's named node at rest (model frame, before the merge):
+//                                                its vertices inside box [[x0, y0, z0], [x1, y1, z1]], the point of their bounding
+//                                                box that pick names (center, top, bottom, front, back, out); null: no such vertex
+//                                                (the walk-around's markers and props, sim/walkaround.js POINTS[].at)
 //   ext.noseX, ext.group, ext.root, ext.dispose()
 //
 // Merging: every visible mesh of one rigid piece (the airframe; each aileron, flap, the elevator, its trim tab, the rudder,
@@ -335,10 +339,37 @@ void main() {
     group.updateMatrixWorld(true);
     return glows.map((gl, i) => { const w = gl.c.clone().applyMatrix4(root.matrixWorld); return { key: gl.key, lamp: gl.lamp, on: gOn[i] > 0, w: [w.x, w.y, w.z] }; });
   }
+  // ---- a named node's point at rest (the walk-around): read from model.js's own meshes, kept until dispose
+  const anchors = new Map();
+  function anchor(at) {
+    if (!at || typeof at.node !== "string") throw new Error("exterior: anchor({ node, box?, pick })");
+    const key = JSON.stringify([at.node, at.box || null, at.pick || "center"]);
+    if (anchors.has(key)) { const a = anchors.get(key); return a && a.slice(); }
+    let node = null; src.traverse((o) => { if (!node && o.name === at.node) node = o; });
+    const box = new THREE.Box3(), q = new THREE.Vector3(), B0 = Array.isArray(at.box) ? at.box : null;
+    if (node) node.traverse((m) => {
+      if (!m.isMesh || !m.geometry || !m.geometry.attributes.position) return;
+      const pa = m.geometry.attributes.position;
+      for (let i = 0; i < pa.count; i++) {
+        q.fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld);
+        if (B0 && (q.x < B0[0][0] || q.y < B0[0][1] || q.z < B0[0][2] || q.x > B0[1][0] || q.y > B0[1][1] || q.z > B0[1][2])) continue;
+        box.expandByPoint(q);
+      }
+    });
+    let out = null;
+    if (!box.isEmpty()) {
+      const c = box.getCenter(new THREE.Vector3()), k = at.pick || "center";
+      if (k === "top") c.y = box.max.y; else if (k === "bottom") c.y = box.min.y; else if (k === "front") c.x = box.max.x; else if (k === "back") c.x = box.min.x;
+      else if (k === "out") c.z = Math.abs(box.max.z) >= Math.abs(box.min.z) ? box.max.z : box.min.z;
+      out = [c.x, c.y, c.z];
+    }
+    anchors.set(key, out);
+    return out && out.slice();
+  }
   const buildMs = performance.now() - t0;
   return {
     group, root, noseX, outline,
-    update, setTime, stats, lampWorld,
+    update, setTime, stats, lampWorld, anchor,
     setVisible(b) { group.visible = !!b; },
     get visible() { return group.visible; },
     get time() { return time; },
