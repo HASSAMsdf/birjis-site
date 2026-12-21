@@ -527,15 +527,31 @@ function openCockpit({ push = true } = {}) {
     if (name === "LOW VACUUM" && fdm.env().onGround && !(o.eng && o.eng.running)) return false;
     return true;
   };
+  // The toast on show keeps its parts: an annunciation that goes off while it shows leaves it (the engine started: OIL PRESSURE
+  // and LOW VOLTS go off, the toast told at master ON no longer lists them), and a toast left with nothing goes.
+  const TOAST_MS = 2600;
+  let told = null;   // { msgs, names, until }
+  const showTold = () => {
+    const parts = told.names.length ? [...told.msgs, ["تنبيه: ", { ltr: told.names }]] : told.msgs;   // the annunciations' own (Latin) names, one Latin list «A, B»
+    if (!parts.length) { told = null; S.ui.toast([]); return; }
+    S.ui.toast(parts.flatMap((m, i) => (i ? [" · ", ...m] : m)), Math.max(0, Math.round(told.until - performance.now())));   // all the news in one toast
+  };
   function toasts(events) {
-    const msgs = [], names = [];
+    const msgs = [], names = [], off = [];
     for (const ev of events) {
-      if (ev.kind === "annun") { if (ev.on && ev.name && !names.includes(ev.name) && annunToast(ev.name)) names.push(String(ev.name)); continue; }
+      if (ev.kind === "annun") {
+        const n = String(ev.name || "");
+        if (!ev.on) { off.push(n); const i = names.indexOf(n); if (i >= 0) names.splice(i, 1); }
+        else if (n && !names.includes(n) && annunToast(n)) names.push(n);
+        continue;
+      }
       const t = toastOf(ev);
       if (t) msgs.push(t);
     }
-    if (names.length) msgs.push(["تنبيه: ", { ltr: names }]);   // the annunciations' own (Latin) names, one Latin list «A, B»
-    if (msgs.length) S.ui.toast(msgs.flatMap((m, i) => (i ? [" · ", ...m] : m)));   // all of this frame's news in one toast
+    const now = performance.now();
+    if (told && now >= told.until) told = null;
+    if (msgs.length || names.length) { told = { msgs, names, until: now + TOAST_MS }; showTold(); }
+    else if (told && off.some((n) => told.names.includes(n))) { told.names = told.names.filter((n) => !off.includes(n)); showTold(); }
   }
   function view() {
     const o = sys.out, pw = o.pwr || {}, nav = o.nav || {};

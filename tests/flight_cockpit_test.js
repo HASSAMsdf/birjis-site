@@ -1605,6 +1605,26 @@ async function mfdChk(pg) {
         `${tag}: a toast's Latin names read «A, B»: each comma against the name on its left, a space before the next («${c.text}» ${JSON.stringify(c.commas)})`);
       await pu.evaluate((s) => window.__flight.sys.restore(s), snap); await pu.waitForTimeout(100);
     }
+    if (!o.touch) {   // an annunciation that goes off leaves the toast on show: master ON tells OIL PRESSURE; the engine started at once
+      // (primed, cranked until it runs, 15 s of the systems in one go), the toast no longer lists OIL PRESSURE, nor LOW VOLTS of the
+      // cranking, both off now (it kept them until its time ran out)
+      const snap = await pu.evaluate(() => window.__flight.sys.serialize());
+      await pu.evaluate(() => { const F = window.__flight; F.set('master_bat', 'OFF'); }); await pu.waitForTimeout(3000);   // the last toast has gone
+      await pu.evaluate(() => { const F = window.__flight; F.set('master_bat', 'ON'); F.set('master_alt', 'ON'); }); await pu.waitForTimeout(300);
+      const t0 = await pu.evaluate(() => document.querySelector('.fl-toast').textContent);
+      const eng = await pu.evaluate(() => {
+        const F = window.__flight, s = F.sys, run = (sec) => { for (let i = 0; i < Math.round(sec * 120); i++) s.step(1 / 120, F.env); };
+        s.set('fuel.pump', 'ON'); s.set('eng.mixture', 1); run(3); s.set('eng.mixture', 0); s.set('fuel.pump', 'OFF');
+        s.set('eng.mags', 'START'); for (let k = 0; !s.out.eng.running && k < 1200; k++) run(1 / 120);
+        s.set('eng.mixture', 1); s.release('eng.mags'); s.set('throttle', 0.3); run(15);
+        return { running: s.out.eng.running, annun: s.out.annun.slice() };
+      });
+      await pu.waitForTimeout(250);
+      const t1 = await pu.evaluate(() => { const t = document.querySelector('.fl-toast'); return { on: t.hasAttribute('data-on'), text: t.textContent }; });
+      ok(/OIL PRESSURE/.test(t0) && eng.running && !eng.annun.length && !/OIL PRESSURE|LOW VOLTS/.test(t1.text),
+        `${tag}: the engine running, the toast no longer tells the annunciations gone off (at master ON «${t0}», now ${JSON.stringify(t1)}, annunciations ${JSON.stringify(eng.annun)})`);
+      await pu.evaluate((s) => window.__flight.sys.restore(s), snap); await pu.waitForTimeout(100);
+    }
     ok(!pu._errs.length, `${tag}: no console or page error ${pu._errs.slice(0, 3).join(' | ')}`);
     await pu.context().close();
   }
