@@ -1,0 +1,323 @@
+// The missions on /c172/flight/ in Chromium (SwiftShader): Phase 6, core 1 (docs/flight-contract.md «Phase 6, core (mission
+// screens)», decisions ق170–ق176). A subscriber (stubbed /api/auth/me) at 1280x800 with the mouse, and a phone on its side
+// (844x390, touch); a visitor at 1280x800. The paid texts are stubbed with placeholder words (never the real ones):
+//   - the start screen: the cards «القمرة», «المهمات», «رحلة كاملة», «طيران حر», «دفتر الطيار» in that order; no /api/cockpit/1
+//     on the start screen
+//   - the ladder (#missions): every graded mission, only the first open on an empty logbook; the browser's back button
+//   - the briefing (#mission-m0_walkaround): the stubbed goal, three criteria with Latin numbers in <bdi>, the wind, QNH and the
+//     time of day, the aid levels (44 px), «ابدأ»; the aid level chosen is the settings' (birjis-flight-settings)
+//   - mission 0 in play (#play-m0_walkaround): the walk-around opens by itself on the exterior view; done point by point through
+//     its own cards (the covers off, the defect put right) and ended: the pilot boards, the mission ends, the debrief opens over
+//     the screen (modal): «كيف كان طيرانك؟» first, then the grade, the criteria and the stubbed tip; the logbook has the entry;
+//     «أعد» = the next attempt on the same page (no reload); «خروج» = back to the briefing; mission 1 is open on the ladder
+//   - mission 1 in play: the top bar (the phase, the item, «خذني إليه»), the checklist panel ticking by hand, «خذني إليه» = the
+//     item's card and an aid counted, the coach's hint after the item has waited (game.coach.item_wait_s, the stubbed line)
+//   - a mission's crash: the crash screen, «أعد» = attempt + 1; no logbook entry for it
+//   - free flight: a flight with the engine running goes into the logbook at «خروج» (mission "free")
+//   - the phone on its side: the top bar clear of the yoke pad and the levers, the debrief inside the screen
+//   - a visitor: four locks with /account/?buy=1, the mission addresses stay on the start screen, __flight.mission.start refused,
+//     no /api/cockpit/1
+//   - every page: no console error, no page error, no request to another host
+// Frame times under SwiftShader are not GPU numbers. Stubs: /api/auth/me, /api/progress, /api/cockpit/1.
+// usage: node tests/flight_mission_test.js  (FLIGHT_SHOTS=<dir> keeps the shots; run it under flock with the other browser tests)
+const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
+let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
+
+const ROOT = path.dirname(__dirname), SITE = path.join(ROOT, 'dist/site');
+const SHOTS = process.env.FLIGHT_SHOTS || path.join(os.tmpdir(), 'birjis-mission-shots');
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.bin': 'application/octet-stream' };
+const PAID_ME = { user: { email: 'pilot', ent: { 1: { live: true, expires_at: '2099-01-01T00:00:00Z' } } }, config: {} };
+const VISITOR = { user: null, config: {} };
+const MISSIONS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/missions.json'), 'utf8'));
+const GRADED = MISSIONS.missions.filter((m) => m.graded !== false);
+// placeholder paid texts (the real ones live only behind /api/cockpit/1): the same keys, words of no meaning
+const MODES = (() => {
+  const st = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/checklists.json'), 'utf8'));
+  const mfd = { chk_poh_en: 'Placeholder notice', chk_poh_ar: 'تنبيه تجريبي', groups: {}, lists: {}, lines: {} };
+  for (const g of st.groups) { mfd.groups[g.id] = { chk_grp_en: g.id, chk_grp_ar: 'مجموعة تجريبية' }; for (const l of g.lists) { mfd.lists[l.id] = { chk_list_en: l.id.replace(/_/g, ' '), chk_list_ar: `قائمة تجريبية ${l.id}` }; for (const it of l.items) mfd.lines[it.id] = { chk_line_en: it.id.replace(/_/g, ' '), chk_line_ar: 'بند تجريبي', chk_act_en: 'check', chk_act_ar: 'افحص' }; } }
+  const fg = { note: 'placeholder', missions: {}, coach: {} };
+  for (const m of MISSIONS.missions) fg.missions[m.id] = { fg_brief_ar: 'هدف تجريبي للمهمة', fg_brief_en: 'Placeholder goal', fg_tip_ar: 'نصيحة تجريبية', fg_tip_en: 'Placeholder tip' };
+  for (const r of ['emergency', 'stall_horn', 'vne_near', 'flap_speed', 'speed_hi', 'speed_lo', 'alt_hi', 'alt_lo', 'hdg_hi', 'hdg_lo', 'bank_hi', 'bank_lo', 'eng_hi', 'eng_lo', 'power_lo', 'agl_lo', 'item_forgotten', 'item_waiting']) fg.coach[r] = { fg_line_ar: `سطر مدرّب تجريبي ${r}`, fg_line_en: `Placeholder line ${r}` };
+  return { mfd_checklists: mfd, flight_game: fg };
+})();
+const oks = [], fails = [];
+const ok = (c, m) => (c ? oks : fails).push(m);
+const DSF = Number(process.env.SHOT_DSF) || 1;
+
+(async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
+  const srv = http.createServer((q, r) => {
+    let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+    const f = path.join(SITE, p);
+    if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+    r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
+  });
+  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  const U = `http://127.0.0.1:${srv.address().port}`;
+  const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+
+  async function open(o) {
+    const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, isMobile: !!o.touch, hasTouch: !!o.touch, deviceScaleFactor: DSF, reducedMotion: 'reduce' });
+    const pg = await ctx.newPage();
+    pg._errs = []; pg._far = []; pg._ck = 0;
+    pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
+    pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
+    pg.on('request', (q) => { const u = q.url(); if (!u.startsWith(U) && !/^(data|blob|about):/.test(u)) pg._far.push(u.slice(0, 120)); });
+    await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.paid ? PAID_ME : VISITOR) }));
+    await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
+    await pg.route('**/api/cockpit/1', (r) => { pg._ck++; return r.fulfill({ status: o.paid ? 200 : 401, contentType: 'application/json', body: o.paid ? JSON.stringify({ modes: MODES, facts: {} }) : '{"error":"signin","section":1}' }); });
+    await pg.goto(U + '/c172/flight/' + (o.hash || ''));
+    await pg.waitForFunction('window.__flight && window.__sim && document.querySelector(".fl-start")', null, { timeout: 30000 });
+    return pg;
+  }
+  const ev = (pg, f, a) => pg.evaluate(f, a);
+  const shot = (pg, name) => pg.screenshot({ path: path.join(SHOTS, name + '.png') });
+  const clean = (pg, tag) => {
+    ok(!pg._errs.length, `${tag}: no console or page error ${pg._errs.slice(0, 3).join(' | ')}`);
+    ok(!pg._far.length, `${tag}: no request to another host ${pg._far.slice(0, 3).join(' ')}`);
+  };
+  const small = (pg, sel) => ev(pg, (s) => [...document.querySelectorAll(s)].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.height < 44 || r.width < 44); }).map((e) => e.textContent.trim().slice(0, 20)), sel);
+  // the mission stack (top bar, chip, coach) inside the stage and over none of the flight controls' overlay parts
+  async function layout(pg, tag, when) {
+    const lay = await ev(pg, () => {
+      const R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
+      const hit = (a, c) => a.l < c.r && c.l < a.r && a.t < c.b && c.t < a.b;
+      const top = document.querySelector('.fl-mstack'), stage = document.querySelector('.fl-stage');
+      const others = [...document.querySelectorAll('.fl-ctl-yoke, .fl-ctl-levers, .fl-ctl-toggle, .fl-ctl-rudrow')].filter((e) => e.getBoundingClientRect().width > 0);
+      const t = R(top), s = R(stage);
+      return { top: t, inStage: t.l >= s.l && t.r <= s.r && t.t >= s.t && t.b <= s.b, overlaps: others.filter((e) => hit(t, R(e))).map((e) => e.className), n: others.length };
+    });
+    ok(lay.inStage && !lay.overlaps.length && lay.top.h > 0 && lay.n >= 3, `${tag} ${when}: the mission stack (${Math.round(lay.top.w)}x${Math.round(lay.top.h)} at ${Math.round(lay.top.l)},${Math.round(lay.top.t)}) inside the stage, over none of the ${lay.n} flight controls: ${lay.overlaps.join(', ') || 'none'}`);
+  }
+  // the mission's walk-around done through its own cards: every point opened; a cover or the defect there is acted on, else «سليم»
+  async function walkAll(pg) {
+    const pts = await ev(pg, () => window.__flight.walk.state().points.map((p) => ({ id: p.id, present: p.present })));
+    for (const p of pts) {
+      await ev(pg, (id) => window.__flight.walk.openCard(id), p.id);
+      if (p.present.length) for (const it of p.present) await pg.click(`.fl-walk-card [data-wact="${it}"]`);
+      else await pg.click('.fl-walk-card [data-wv="ok"]');
+    }
+    return pts;
+  }
+
+  // ================================================================ desktop, a subscriber
+  {
+    const tag = '1280x800';
+    const pg = await open({ w: 1280, h: 800, paid: true });
+    await pg.waitForSelector('[data-card="missions"] a[href="#missions"]', { timeout: 30000 });
+    const st = await ev(pg, () => ({ cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), locks: document.querySelectorAll('.fl-start .locked').length, ck: 0 }));
+    ok(JSON.stringify(st.cards) === JSON.stringify(['القمرة', 'المهمات', 'رحلة كاملة', 'طيران حر', 'دفتر الطيار']) && !st.locks && pg._ck === 0,
+      `${tag} start cards: ${st.cards.join(' · ')}; locks ${st.locks}; /api/cockpit/1 asked ${pg._ck} times on the start screen`);
+    await shot(pg, `m-start-${tag}`);
+
+    // ---- the ladder, by a real click
+    await pg.click('[data-card="missions"] a[href="#missions"]');
+    await pg.waitForSelector('.fl-ladder');
+    const lad = await ev(pg, () => ({ hash: location.hash, rows: [...document.querySelectorAll('.fl-mis')].map((e) => ({ id: e.dataset.mission, open: e.tagName === 'A' })), focus: document.activeElement && document.activeElement.id }));
+    ok(lad.hash === '#missions' && lad.rows.length === GRADED.length && lad.rows[0].open && lad.rows.slice(1).every((r) => !r.open) && lad.focus === 'flLadT',
+      `${tag} ladder: ${lad.rows.length} missions (${GRADED.length} graded), open: ${lad.rows.filter((r) => r.open).map((r) => r.id).join(', ')}, focus #${lad.focus}`);
+    ok(!(await small(pg, 'a.fl-mis')).length, `${tag} ladder rows are 44 px or more`);
+    await shot(pg, `m-ladder-${tag}`);
+
+    // ---- the briefing of mission 0
+    await pg.click('a.fl-mis[data-mission="m0_walkaround"]');
+    await pg.waitForSelector('.fl-brief');
+    await pg.waitForFunction('document.querySelector(".fl-br-goal") && !document.querySelector(".fl-br-goal").hasAttribute("data-placeholder")', null, { timeout: 15000 }).catch(() => {});
+    const br = await ev(pg, () => {
+      const s = document.querySelector('.fl-brief');
+      return { hash: location.hash, goal: s.querySelector('.fl-br-goal').textContent, crit: [...s.querySelectorAll('.fl-br-crit li[data-crit]')].map((l) => l.dataset.crit), wx: [...s.querySelectorAll('.fl-br-wx dd')].map((d) => d.textContent),
+        bdi: [...s.querySelectorAll('.fl-br-wx bdi, .fl-br-rule bdi')].every((x) => x.getAttribute('dir') === 'ltr'), aids: [...s.querySelectorAll('input[name=aids]')].map((i) => i.value + (i.checked ? '*' : '')), go: !!s.querySelector('[data-go]') };
+    });
+    ok(br.hash === '#mission-m0_walkaround' && br.goal === 'هدف تجريبي للمهمة' && br.crit.length === 3 && br.wx.length === 4 && /inHg/.test(br.wx[1]) && br.bdi && br.aids.length === 3 && br.aids.includes('all*') && br.go && pg._ck === 1,
+      `${tag} briefing: goal «${br.goal}», criteria ${br.crit.join(', ')}, weather ${br.wx.join(' | ')}, aids ${br.aids.join(' ')}, /api/cockpit/1 once (${pg._ck})`);
+    ok(!(await small(pg, '.fl-br-lv, .fl-brief .btn')).length, `${tag} briefing targets are 44 px or more`);
+    await shot(pg, `m-brief-${tag}`);
+    // the browser's back button: the ladder, then the start screen; forward again to the briefing
+    await pg.goBack(); await pg.waitForSelector('.fl-ladder');
+    const bk1 = await ev(pg, () => location.hash);
+    await pg.goBack(); await pg.waitForSelector('[data-card="missions"]');
+    const bk2 = await ev(pg, () => location.hash);
+    await pg.goForward(); await pg.goForward(); await pg.waitForSelector('.fl-brief');
+    const fw = await ev(pg, () => location.hash);
+    ok(bk1 === '#missions' && bk2 === '' && fw === '#mission-m0_walkaround', `${tag} back: ${bk1} → «${bk2}»; forward → ${fw}`);
+    // the aid level chosen in the briefing is the settings' own
+    await pg.click('.fl-br-lv input[value="some"]');
+    const aidSet = await ev(pg, () => JSON.parse(localStorage.getItem('birjis-flight-settings') || '{}').aids);
+    await pg.click('.fl-br-lv input[value="all"]');
+    ok(aidSet === 'some', `${tag} the aid level goes into the settings: ${aidSet}`);
+
+    // ---- mission 0 in play, by «ابدأ»
+    await ev(pg, () => { window.__mark = 7; });
+    await pg.click('[data-go]');
+    await pg.waitForFunction('window.__flight.ready && window.__flight.mission.id === "m0_walkaround"', null, { timeout: 60000 });
+    await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 60000 }).catch(() => {});
+    const p0 = await ev(pg, () => ({ hash: location.hash, st: window.__flight.mission.state(), walk: window.__flight.walk.isOpen, cam: window.__flight.state().fly.cam, own: window.__flight.walk.own(), items: window.__flight.walk.items(), attempt: window.__flight.mission.attempt, modes: document.querySelector('.fl-modesroot').hidden }));
+    ok(p0.hash === '#play-m0_walkaround' && p0.st.phase === 'preflight' && p0.walk && p0.cam === 'chase' && !p0.own && p0.items.length >= 5 && p0.attempt === 1 && p0.modes,
+      `${tag} m0 starts: ${p0.hash}, phase ${p0.st.phase}, walk-around open on the ${p0.cam} view, items ${p0.items.join(',')}, attempt ${p0.attempt}, the five modes hidden ${p0.modes}`);
+    await shot(pg, `m-walk-${tag}`);
+    const pts = await walkAll(pg);
+    const wr = await ev(pg, () => ({ res: window.__flight.walk.result(), mst: window.__flight.mission.state().walk }));
+    ok(wr.res.complete && !wr.res.missed.length && wr.mst.seen.length === 5 && !wr.mst.covers.length && wr.mst.fixed,
+      `${tag} the walk-around through its cards: ${pts.length} points, complete ${wr.res.complete}; the mission saw ${wr.mst.seen.join(',')}, covers left ${wr.mst.covers.length}, defect fixed ${wr.mst.fixed}`);
+    await pg.click('.fl-walk [data-wend]');
+    await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 });
+    const d0 = await ev(pg, () => ({ d: window.__flight.mission.debrief(), focus: document.activeElement && document.activeElement.id, paused: window.__flight.state().fly.paused, inert: [...document.querySelector('.fl-app').children].filter((c) => !c.inert).map((c) => c.className), self: document.querySelectorAll('.fl-debrief [data-self]').length }));
+    ok(d0.d.step === 'self' && d0.self === 3 && d0.focus === 'flDbT' && d0.paused && d0.inert.length === 1 && d0.inert[0] === 'fl-debrief',
+      `${tag} the debrief opens: «كيف كان طيرانك؟» with ${d0.self} answers, focus #${d0.focus}, the flight paused, not inert: ${d0.inert.join(',')}`);
+    ok(!(await small(pg, '.fl-debrief .btn')).length, `${tag} debrief buttons are 44 px or more`);
+    await shot(pg, `m-debrief-self-${tag}`);
+    await pg.click('.fl-debrief [data-self="good"]');
+    const d1 = await ev(pg, () => ({ d: window.__flight.mission.debrief(), tip: document.querySelector('.fl-db-tip').textContent, log: window.__flight.mission.logbook() }));
+    const m0s = d1.log.summary.missions.m0_walkaround;
+    ok(d1.d.step === 'result' && /^[SABC]$/.test(d1.d.grade) && d1.d.points >= 70 && d1.d.criteria.length >= 2 && /نصيحة تجريبية/.test(d1.tip) && d1.d.saved.ok && m0s && m0s.best === d1.d.grade && m0s.n === 1 && d1.d.next === 'm1_start',
+      `${tag} the debrief: grade ${d1.d.grade} (${d1.d.points}), criteria ${d1.d.criteria.map((c) => c.id + ':' + c.st).join(', ')}, the tip stubbed, logbook best ${m0s && m0s.best} n ${m0s && m0s.n}, next ${d1.d.next}`);
+    await shot(pg, `m-debrief-${tag}`);
+    // «أعد»: the next attempt on the same page
+    await pg.click('.fl-debrief [data-db-again]');
+    await pg.waitForTimeout(400);
+    const ag = await ev(pg, () => ({ mark: window.__mark, d: window.__flight.mission.debrief(), st: window.__flight.mission.state(), attempt: window.__flight.mission.attempt, paused: window.__flight.state().fly.paused, hidden: document.querySelector('.fl-debrief').hidden }));
+    ok(ag.mark === 7 && !ag.d && ag.hidden && ag.st.phase === 'preflight' && ag.attempt === 2 && !ag.paused, `${tag} «أعد» without a reload: attempt ${ag.attempt}, phase ${ag.st.phase}, running ${!ag.paused}`);
+    // «خروج» back to the briefing (attempt 2 now), the ladder has mission 1 open
+    await pg.click('[data-leave]');
+    await pg.waitForSelector('.fl-brief');
+    const ex = await ev(pg, () => ({ hash: location.hash, k: document.querySelector('.fl-br-k').textContent, focus: document.activeElement && document.activeElement.hasAttribute('data-go'), screen: window.__flight.screen }));
+    ok(ex.hash === '#mission-m0_walkaround' && /2/.test(ex.k) && ex.focus && ex.screen === 'start', `${tag} «خروج» → ${ex.hash} («${ex.k}»), focus on «ابدأ» ${ex.focus}`);
+    await pg.click('.fl-brief a[href="#missions"]');
+    await pg.waitForSelector('.fl-ladder');
+    const l2 = await ev(pg, () => [...document.querySelectorAll('a.fl-mis')].map((a) => a.dataset.mission));
+    ok(l2.join() === 'm0_walkaround,m1_start', `${tag} after a grade the ladder opens: ${l2.join(', ')}`);
+    await pg.click('.fl-sub-nav a');
+    await pg.click('[data-card="logbook"] a[href="#logbook"]');
+    await pg.waitForSelector('.fl-log');
+    const lb = await ev(pg, () => ({ hash: location.hash, text: document.querySelector('.fl-log').textContent }));
+    ok(lb.hash === '#logbook' && /الفحص الخارجي/.test(lb.text), `${tag} the logbook screen lists the mission`);
+    await shot(pg, `m-logbook-${tag}`);
+
+    // ---- mission 1: the top bar, the checklist panel, «خذني إليه», the coach
+    ok(await ev(pg, () => window.__flight.mission.start('m1_start')), `${tag} __flight.mission.start("m1_start")`);
+    await pg.waitForFunction('window.__flight.ready && window.__flight.mission.top() && window.__flight.mission.top().take', null, { timeout: 60000 }).catch(() => {});
+    const t1 = await ev(pg, () => ({ top: window.__flight.mission.top(), cur: window.__flight.mission.current(), lists: [...document.querySelectorAll('.fl-mpanel .fl-chk-game')].map((d) => d.dataset.list), ticks: document.querySelectorAll('.fl-mpanel [data-tick]').length, phase: window.__flight.mission.state().phase }));
+    ok(t1.phase === 'before_start' && /قبل/.test(t1.top.text) && t1.top.take && t1.cur && t1.lists.includes('before_start') && /بند تجريبي/.test(t1.top.text),
+      `${tag} m1: top bar «${t1.top.text.slice(0, 60)}», take ${t1.top.take}, the item ${t1.cur && t1.cur.item} (${t1.cur && t1.cur.control}), lists ${t1.lists.join(',')}, tick buttons ${t1.ticks}`);
+    ok(!(await small(pg, '.fl-mtop button, .fl-mpanel button')).length, `${tag} top bar and panel targets are 44 px or more`);
+    // a tick by hand in the panel
+    if (t1.ticks) {
+      const id = await ev(pg, () => document.querySelector('.fl-mpanel [data-tick]').dataset.tick);
+      await pg.click(`.fl-mpanel [data-tick="${id}"]`);
+      await pg.waitForTimeout(400);
+      const done = await ev(pg, (i) => { const li = document.querySelector(`.fl-mpanel li[data-item="${i}"]`); return !!li && li.hasAttribute('data-done'); }, id);
+      ok(done, `${tag} a tick by hand in the panel: ${id} done ${done}`);
+    }
+    await pg.click('.fl-mtop [data-take]');
+    await pg.waitForTimeout(500);
+    const tk = await ev(pg, () => ({ card: window.__flight.state().card, aids: window.__flight.mission.state().aids, cur: window.__flight.mission.current() }));
+    ok(tk.card === (tk.cur && tk.cur.control) && tk.aids === 1, `${tag} «خذني إليه»: the card of ${tk.card} (the item's control ${tk.cur && tk.cur.control}), aids counted ${tk.aids}`);
+    // the coach: the item has waited longer than game.coach.item_wait_s (stepped while paused)
+    await ev(pg, () => { window.__sim.pause(); window.__sim.step(120 * 25); window.__sim.resume(); });
+    await pg.waitForFunction('window.__flight.mission.top().coach', null, { timeout: 10000 }).catch(() => {});
+    const co = await ev(pg, () => window.__flight.mission.top());
+    ok(!!co.coach && /سطر مدرّب تجريبي/.test(co.coach) && co.coachCls === 'hint', `${tag} the coach's hint: «${co.coach}» (${co.coachCls})`);
+    await layout(pg, tag, 'with the coach');
+    await shot(pg, `m-play-${tag}`);
+
+    // ---- a mission's crash: «أعد» = attempt + 1, no logbook entry
+    const n0 = await ev(pg, () => window.__flight.mission.logbook().summary.total.n);
+    const a0 = await ev(pg, () => window.__flight.mission.attempt);
+    await ev(pg, () => window.__sim.setState({ agl_ft: 30, roll: 80, kias: 90 }));
+    const crashed = await pg.waitForFunction('window.__flight.state().fly.crash', null, { timeout: 60000 }).then(() => true, () => false);
+    const cs = await ev(pg, () => ({ st: window.__flight.mission.state(), n: window.__flight.mission.logbook().summary.total.n }));
+    await pg.click('.fl-crash [data-again]');
+    await pg.waitForTimeout(400);
+    const ca = await ev(pg, () => ({ attempt: window.__flight.mission.attempt, st: window.__flight.mission.state(), crash: window.__flight.state().fly.crash }));
+    ok(crashed && cs.st.over === 'failed' && cs.st.reason === 'crash' && cs.n === n0 && !ca.crash && ca.attempt === a0 + 1 && ca.st.phase === 'before_start' && !ca.st.over,
+      `${tag} crash in a mission: ${cs.st.over}/${cs.st.reason}, logbook ${n0} → ${cs.n}; «أعد» attempt ${a0} → ${ca.attempt}, phase ${ca.st.phase}`);
+    await ev(pg, () => window.__flight.leave());
+
+    // ---- free flight goes into the logbook at «خروج»
+    const nf0 = await ev(pg, () => window.__flight.mission.logbook().summary.total.n);
+    await ev(pg, () => window.__flight.fly('ramp_run'));
+    await pg.waitForFunction('window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 60000 });
+    await ev(pg, () => { window.__sim.pause(); window.__sim.step(120 * 30); window.__sim.resume(); });
+    await pg.waitForTimeout(300);
+    await pg.click('[data-leave]');
+    await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 30000 });
+    const fl = await ev(pg, () => { const l = window.__flight.mission.logbook(); return { n: l.summary.total.n, free: l.summary.missions.free || null }; });
+    ok(fl.n === nf0 + 1 && fl.free && fl.free.n === 1, `${tag} free flight in the logbook at «خروج»: flights ${nf0} → ${fl.n}, free ${JSON.stringify(fl.free)}`);
+    clean(pg, tag);
+    await pg.context().close();
+  }
+
+  // ================================================================ a phone on its side, a subscriber
+  {
+    const tag = '844x390';
+    const pg = await open({ w: 844, h: 390, paid: true, touch: true, hash: '#missions' });
+    await pg.waitForSelector('.fl-ladder', { timeout: 30000 });
+    ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the ladder does not scroll sideways`);
+    await shot(pg, `m-ladder-${tag}`);
+    await pg.tap('a.fl-mis[data-mission="m0_walkaround"]');
+    await pg.waitForSelector('.fl-brief');
+    await pg.waitForTimeout(500);
+    ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the briefing does not scroll sideways`);
+    await shot(pg, `m-brief-${tag}`);
+    await pg.tap('[data-go]');
+    await pg.waitForFunction('window.__flight.ready && window.__flight.mission.id === "m0_walkaround"', null, { timeout: 60000 });
+    await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 60000 }).catch(() => {});
+    await shot(pg, `m-walk-${tag}`);
+    await ev(pg, () => window.__flight.walk.close());
+    await pg.waitForTimeout(400);
+    // the top bar clear of the yoke pad, its column, the levers and the rudder strip; then the same with the coach speaking
+    await layout(pg, tag, 'after the walk card closes');
+    await ev(pg, () => { window.__sim.pause(); window.__sim.step(120 * 25); window.__sim.resume(); });
+    await pg.waitForFunction('window.__flight.mission.top().coach', null, { timeout: 10000 }).catch(() => {});
+    ok(!!(await ev(pg, () => window.__flight.mission.top().coach)), `${tag} the coach speaks in mission 0's walk-around phase`);
+    await layout(pg, tag, 'with the coach');
+    await shot(pg, `m-play-${tag}`);
+    // finish mission 0 through the walk-around's cards (touch) and look at the debrief
+    await ev(pg, () => window.__flight.walk.open());
+    await pg.waitForTimeout(300);
+    await walkAll(pg);
+    await pg.tap('.fl-walk [data-wend]');
+    await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 });
+    await shot(pg, `m-debrief-self-${tag}`);
+    await pg.tap('.fl-debrief [data-self="ok"]');
+    await pg.waitForTimeout(300);
+    const db = await ev(pg, () => { const r = document.querySelector('.fl-db-box').getBoundingClientRect(); return { fits: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, step: window.__flight.mission.debrief().step }; });
+    ok(db.fits && db.step === 'result', `${tag} the debrief box inside the screen (it scrolls), step ${db.step}`);
+    await shot(pg, `m-debrief-${tag}`);
+    await pg.tap(await ev(pg, () => (document.querySelector('.fl-debrief [data-db-next]') ? '.fl-debrief [data-db-next]' : '.fl-debrief [data-db-log]')));
+    await pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 30000 });
+    const after = await ev(pg, () => location.hash);
+    ok(after === '#logbook' || after === '#mission-m1_start', `${tag} from the debrief to ${after}`);
+    if (after === '#mission-m1_start') { await pg.goto(U + '/c172/flight/#logbook'); }
+    await pg.waitForSelector('.fl-log');
+    await shot(pg, `m-logbook-${tag}`);
+    clean(pg, tag);
+    await pg.context().close();
+  }
+
+  // ================================================================ a visitor
+  {
+    const tag = 'visitor';
+    const pg = await open({ w: 1280, h: 800, paid: false, hash: '#mission-m0_walkaround' });
+    await pg.waitForSelector('.fl-mlock', { timeout: 30000 });
+    const v = await ev(pg, () => ({ hash: location.hash, locks: [...document.querySelectorAll('.fl-start .locked a')].map((a) => a.getAttribute('href')), cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), start: window.__flight.mission.start('m0_walkaround'), screen: window.__flight.screen }));
+    ok(v.hash === '' && v.locks.length === 4 && v.locks.every((h) => h === '/account/?buy=1') && v.cards.length === 5 && !v.start && v.screen === 'start',
+      `${tag}: #mission-… back to the start screen, ${v.locks.length} locks → /account/?buy=1, __flight.mission.start refused`);
+    for (const h of ['#missions', '#logbook', '#play-m0_walkaround']) {
+      await ev(pg, (x) => { location.hash = x; }, h);
+      await pg.waitForTimeout(400);
+      const s = await ev(pg, () => ({ hash: location.hash, sub: document.querySelector('.fl-start') && document.querySelector('.fl-start').dataset.sub, screen: window.__flight.screen }));
+      ok(s.sub === 'start' && s.screen === 'start', `${tag}: ${h} stays on the start screen (${s.hash || '«»'})`);
+    }
+    ok(pg._ck === 0, `${tag}: no /api/cockpit/1 (${pg._ck})`);
+    await shot(pg, `m-start-${tag}`);
+    clean(pg, tag);
+    await pg.context().close();
+  }
+
+  await b.close(); srv.close();
+  for (const m of oks) console.log('ok   ' + m);
+  for (const m of fails) console.log('FAIL ' + m);
+  console.log(`${oks.length} ok, ${fails.length} failed; shots in ${SHOTS}`);
+  process.exit(fails.length ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(2); });

@@ -1747,6 +1747,45 @@ window.__flight = {
       own(on) { if (on !== undefined) { S.walkOwn = !!on; if (S.walkOwn) sync(); } return S.walkOwn; },
     };
   },
+  // the missions (Phase 6, core 1, ق170–ق176): the ladder, a mission's start on the flight screen (a subscriber's; the ladder's lock
+  // is not asked here: tests start any mission), its state, current item, events (drained; also the coach's lines), the top bar's
+  // and the coach's text, «خذني إليه», a tick by hand, the walk-around's steps straight to the mission (without the 3D walk-around),
+  // the debrief (its state; rate(k), again(), next(): its buttons, clicked) and the logbook of this browser
+  mission: {
+    list: () => MIS.map((m) => ({ id: m.id, n: m.n, title: m.title_ar, open: isOpen(m.id), unlock: m.unlock || null })),
+    start(id, o = {}) {
+      if (C) leave();
+      enter({ push: true, mission: id, attempt: o.attempt, aids: o.aids });
+      return !!(C && C.mis && C.mis.id === id);
+    },
+    get id() { return C && C.mis ? C.mis.id : null; },
+    state() { const S = C; if (!S || !S.mis) return null; S.missionDrain(); return S.hook.mission.state(); },
+    current() { const S = C; return S && S.mis && S.hook.mission.runner && !S.hook.mission.runner.over ? S.hook.mission.current() : null; },
+    events() { const S = C; if (!S || !S.mis) return []; S.missionDrain(); return S.mlog.splice(0); },
+    get attempt() { return C && C.mis ? C.attempt : null; },
+    get aids() { return C && C.mis ? C.aids : null; },
+    top() { const S = C; if (!S || !S.mis) return null; S.missionPaint(); const t = S.app.querySelector(".fl-mtop"), co = S.app.querySelector(".fl-coach"); return { text: t.textContent, take: !!t.querySelector("[data-take]"), coach: co.hidden ? null : co.textContent, coachCls: co.dataset.cls || null, panel: S.app.querySelector(".fl-mpanel").textContent }; },
+    takeMe() { const S = C; if (!S || !S.mis) return null; return S.missionTake(); },
+    tick(item) { const S = need(); const r = S.hook.mission.tick(item, "hand"); S.missionDrain(); S.missionPaint(); return r; },
+    install(item) { const S = need(); const r = S.hook.mission.install(item); S.missionDrain(); S.missionPaint(); return r; },
+    walk(area) { const S = need(); const r = S.hook.mission.walk(area); S.missionDrain(); return r; },
+    fix(item) { const S = need(); const r = S.hook.mission.fix(item); S.missionDrain(); return r; },
+    board() { const S = need(); const r = S.hook.mission.board(); S.missionDrain(); return r; },
+    abort() { const S = need(); const r = S.hook.mission.abort(); S.missionDrain(); return r; },
+    debrief() {
+      const S = C;
+      if (!S || !S.mis) return null;
+      S.missionDrain();
+      if (!S.db) return null;
+      const el = S.app.querySelector(".fl-debrief");
+      return { open: !el.hidden, step: S.db.step, self: S.db.self, grade: S.db.result ? S.db.result.grade : null, points: S.db.result ? S.db.result.points : null, saved: S.db.saved, next: S.db.next ? S.db.next.id : null,
+        criteria: [...el.querySelectorAll("[data-crit]")].map((li) => ({ id: li.dataset.crit, st: li.dataset.st })), text: el.textContent };
+    },
+    rate(k) { const S = need(); const b = S.app.querySelector(`.fl-debrief [data-self="${k}"]`); if (b) b.click(); return S.db ? S.db.step : null; },
+    again() { const S = need(); const b = S.app.querySelector(".fl-debrief [data-db-again]"); if (b) b.click(); return !S.db; },
+    next() { const S = need(); const b = S.app.querySelector(".fl-debrief [data-db-next]"); if (b) b.click(); return location.hash; },
+    logbook: () => BOOK.read(),
+  },
   leave() { leave(); return lastLeave; },
   // the flight screen's frame budget (W10; null on the other screens): the last frames' stage times (p50/p95/max ms), sim +
   // displays as run and scaled to a 60 fps frame's two steps, draw calls and triangles, the pixel ratio and its governor, the
