@@ -1916,3 +1916,16 @@ Where this differs from the F10 and test-pilot sections above, this wins.
 - Tested in `tests/sim/autopilot.test.mjs`: from the key press the VS never passes the selected value by more than
   100 fpm (700 fpm at full power: +26, was +219; five more conditions +1 to +66, were +113 to +269), and it stays within
   50 fpm from 12 s on. ALT, FLC, HDG, NAV, the gain-margin and turbulence tests are unchanged.
+
+### Landings test (L1a, ق124)
+- `landing(L, tempC, o)` also takes `o.post(ctl, t_s, fdm)`, called every step on the wheels after the IM's roll
+  controls (so it overrides them), and returns `event_list` (the fdm's event objects, with `t`) and `pitch_max_deg`.
+  Nothing else in the calibrator changed; `--check` gives the same values.
+- `tests/sim/landings.test.mjs` (about 9 s): clean = stopped, mains first, sink < `limit.sink_fps`, no tail strike, no
+  event but `touchdown` and `stall_horn`. Clean: 50 and 300 ft × FWD/MID/AFT × 0/20/40 °C (touchdown 41–48 KIAS,
+  2–7° pitch); the flare over τ 2/3/4 s from 20 ft (short-field roll) and 15 ft (normal roll: elevator 0, flaps 30,
+  brake 0.3); a late flare from 10 ft at 5–7.5 ft/s (normal roll). Crash: a stall 10 and 15 ft up (8°, 35 kt), a
+  −6°/70 kt/17 ft/s nose-first drop. Recorded misses, asserted at today's values: full back at the touchdown (tail
+  strike 8.5–10°, under `limit.sink_fps`, no crash; held with flaps 30 and no brakes: wingtip crashes at AFT 20 and
+  AFT 40 °C exactly), the 15-ft flare at AFT 20 °C with the short-field roll (a scrape > 1.5 s after the touchdown,
+  8.5–9.2°), and a nose-first 14 ft/s drop (`hard_landing`, no crash).

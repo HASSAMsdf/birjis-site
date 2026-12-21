@@ -275,7 +275,9 @@ export function takeoff(L, tempC, o = {}) {
  * approach at the trim's power, ق122), idle below IDLE_FT, the pilot's flare from FLARE_FT (vertical speed proportional
  * to the height over FLARE_TAU_S, pitch capped 1.5° under the tail strike); on the mains: full brakes, the flaps up at
  * the motor's rate, the nose let down then the wheel full back (the IM's maximum-brake technique). Distances from the
- * 50 ft point and from the touchdown. o.start_ft starts higher on the same path; o.flare_ft / o.tau_s change the flare.
+ * 50 ft point and from the touchdown. o.start_ft starts higher on the same path; o.flare_ft / o.tau_s change the flare;
+ * o.post(ctl, t_since_touchdown_s, fdm) overrides the controls on the wheels (tests/sim/landings.test.mjs). Returns also
+ * event_list (the fdm's event objects) and pitch_max_deg (the highest pitch of the run).
  */
 export function landing(L, tempC, o = {}) {
   const { P } = L;
@@ -296,7 +298,8 @@ export function landing(L, tempC, o = {}) {
   const x0 = f.env().x_m;
   let td = null, tdt = 0, stop = null, zPrev = f.env().z_m, offMax = 0;
   const ctlMax = { elevator: 0, aileron: 0, rudder: 0 };
-  const ev = [];   // every event of the run, as in takeoff()
+  const ev = [], evFull = [];   // every event of the run (kinds, and the events themselves), as in takeoff()
+  let pitchMax = -Infinity;
   for (let i = 0; i < (o.tmax_s ?? 90) * 120 && !f.crashed; i++) {
     const e = f.env(), s = f.sens();
     const out = pilot.step(H, f);
@@ -320,12 +323,14 @@ export function landing(L, tempC, o = {}) {
       ctl.brake_l = ctl.brake_r = o.brake ?? 1;
       ctl.flaps_deg = Math.max(0, ctl.flaps_deg - rate * H);
       ctl.elevator = dt < wait ? 0 : Math.min(1, (dt - wait) / pull);
+      if (o.post) o.post(ctl, dt, f);   // a test's own after-touchdown actions over the IM's (tests/sim/landings.test.mjs)
     }
     for (const k in ctlMax) ctlMax[k] = Math.max(ctlMax[k], Math.abs(ctl[k]));
     if (o.trace && i % 120 === 0) o.trace(f, ctl, !!td);
     if (e.agl_ft < IDLE_FT) throttle = 0;
     f.step(H, { ctl, eng: engQS(L, throttle, 1, e) });
-    for (const x of f.events()) { ev.push(x.kind); if (x.kind === "touchdown" && !td) { td = { ...x, x: f.env().x_m - x0 }; tdt = f.t; } }
+    for (const x of f.events()) { ev.push(x.kind); evFull.push(x); if (x.kind === "touchdown" && !td) { td = { ...x, x: f.env().x_m - x0 }; tdt = f.t; } }
+    pitchMax = Math.max(pitchMax, f.sens().pitch_deg);
     // a crash freezes the aircraft: it is not a stop (review R2)
     if (td && !f.crashed && f.env().gs_kt < 0.5) { stop = f.env().x_m - x0; break; }
   }
@@ -333,6 +338,7 @@ export function landing(L, tempC, o = {}) {
     ok: stop !== null && !f.crashed, td_kias: td ? td.kias : null, td_sink_fps: td ? td.sink_fps : null, td_pitch_deg: td ? td.pitch_deg : null, wheel: td ? td.wheel : null,
     air_ft: td ? td.x / FT : null, roll_ft: stop !== null ? (stop - td.x) / FT : null, total_ft: stop !== null ? stop / FT : null,
     crashed: f.crashed, events: ev, tail_touched: ev.includes("tail_strike"), off_max_m: offMax, ctl_max: ctlMax,
+    event_list: evFull, pitch_max_deg: pitchMax,
   };
 }
 
