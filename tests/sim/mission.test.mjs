@@ -352,6 +352,56 @@ test("no go-around in a failure's then-list without a circuit (m6, made-up snaps
   assert.equal(kinds(evs, "mission_done").length, 1);
 });
 
+test("the securing (m9's end over the real systems): secure needs the parking brake SET and the mixture at idle cut-off, stays so to the stamp, and an item undone after its tick is missed at the close (review A-2)", () => {
+  const MS = JSON.parse(JSON.stringify(MISSIONS));
+  const m9 = MS.missions.find((m) => m.id === "m9_full");
+  MS.missions.push({ ...m9, id: "end_only", start: { sys: "cold", teleport: "ramp" }, phases: ["taxi_in", "shutdown", "secure", "done"], unlock: null });
+  const go = () => {
+    const sys = createSystems(P, { controls: D.data.controls, variant: "2017-2022", seed: 1, start: "cold", env: { onGround: true, tas_ms: 0 }, avionics: D.data.avionics, world: W });
+    const m = createMission({ P, missions: MS, structure: STRUCT, world: W, controls: D.data.controls, variant: "2017-2022", id: "end_only" });
+    let t = 0;
+    const sn = (o) => ({ env: { t, x_m: PK.pos[0], z_m: PK.pos[1], hdg_deg: PK.hdg, onGround: true, gs_kt: 0, agl_ft: 0, msl_ft: 600, alt_ft: 600, vs_fpm: 0, ias_kt: 0, kcas: 0, roll_deg: 0, pitch_deg: 0, trk_deg: PK.hdg, ...o }, sys: { sw: sys.sw, out: sys.out }, events: [], nose_m: 1.5 });
+    const evs = m.begin(sn({ gs_kt: 5 }));
+    const feed = (o, s) => { for (let i = 0; i < s * 30; i++) { t += 1 / 30; evs.push(...m.update(sn(o))); } };
+    sys.set("ctl.park", "SET");
+    feed({}, 3);
+    assert.equal(m.phase, "shutdown");
+    return { sys, m, evs, feed };
+  };
+  // the brake released and the mixture pushed rich after the shutdown began: not secure, the covers refused
+  const a = go();
+  a.sys.set("ctl.park", "OFF"); a.sys.set("eng.mixture", 1);
+  a.feed({}, 4);
+  assert.equal(a.m.phase, "shutdown", "not secure with the brake off and the mixture rich");
+  assert.deepEqual(a.m.install("chocks").map((e) => e.why), ["not_secure"]);
+  a.sys.set("ctl.park", "SET"); a.sys.set("eng.mixture", 0);
+  a.feed({}, 3);
+  assert.equal(a.m.phase, "secure");
+  // released again in the secure phase: the stamp waits for it
+  a.sys.set("ctl.park", "OFF");
+  for (const it of ["chocks", "pitot_cover"]) a.m.install(it);
+  a.feed({}, 3);
+  assert.equal(a.m.phase, "secure", "no secured stamp with the brake off");
+  a.sys.set("ctl.park", "SET");
+  a.feed({}, 3);
+  const done = kinds(a.evs, "mission_done")[0];
+  assert.ok(done && done.logbook.secured, "secured once set again");
+  assert.deepEqual(critOf(done.result, "chk.securing").items.missed, []);
+  // the nav lights on again after their tick: undone, missed at the close
+  const b = go();
+  b.feed({}, 4);
+  assert.equal(b.m.phase, "secure");
+  assert.ok(b.m.checklist.state("securing").items.find((i) => i.id === "se_elec").done);
+  b.sys.set("lights.nav", "ON");
+  b.feed({}, 1);
+  assert.ok(kinds(b.evs, "item_undone").some((e) => e.item === "se_elec"), "se_elec undone");
+  for (const it of ["chocks", "pitot_cover"]) b.m.install(it);
+  b.feed({}, 3);
+  const d2 = kinds(b.evs, "mission_done")[0];
+  assert.deepEqual(critOf(d2.result, "chk.securing").items.missed, ["se_elec"]);
+  assert.ok(critOf(d2.result, "chk.securing").deducted > 0);
+});
+
 test("the taxi's way out (m2, made-up snapshots): the run-up at any hold line of the departure runway (A2 as well as A3), or skipped onto the runway with the run-up and the hold line deducted (review A-1)", () => {
   const holds = APT.hold_short.filter((h) => String(h.rwy).split("/").includes("27"));
   assert.deepEqual(holds.map((h) => h.pos), [[762, 61], [0, 61]], "A3 and A2 serve runway 27");

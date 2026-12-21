@@ -180,6 +180,36 @@ test("the close: missed (false then), unchecked (true but never reached), unknow
   assert.ok(c2.missed.includes("a") && c2.skipped.includes("a"));
 });
 
+test("a final list (structure.final_lists, the securing): a ticked item whose expect turns false is undone and waits again; the close judges the state then (review A-2)", () => {
+  const FIN = { ...JSON.parse(JSON.stringify(SYN)), final_lists: ["L2"] };
+  assert.deepEqual(runnerIssues(FIN, P), []);
+  assert.ok(runnerIssues({ ...FIN, final_lists: ["nope"] }, P).some((s) => /final_lists: unknown list nope/.test(s)));
+  assert.deepEqual(STRUCT.final_lists, ["securing"]);
+  for (const [st, undone] of [[FIN, true], [SYN, false]]) {
+    const ck = createChecklist({ structure: st, P, variant: "2017-2022" });
+    ck.phase("two");
+    run(ck, { sw: { x: "ON" } }, 0.2);
+    run(ck, { sw: { x: "OFF" } }, DWELL + 2 * H);                 // f set: ticks, the list is done
+    assert.ok(ck.state("L2").done);
+    const ev = run(ck, { sw: { x: "ON" } }, 0.5);                    // set back: undone in a final list only
+    assert.deepEqual(ids(ev, "item_undone"), undone ? ["f"] : []);
+    assert.equal(ck.state("L2").items[0].done, !undone);
+    assert.equal(ck.state("L2").cursor, undone ? "f" : null);
+    const c = kinds(ck.close("L2"), "list_closed")[0];
+    assert.deepEqual(c.missed, undone ? ["f"] : []);
+  }
+  // set again after the undo: ticks again, nothing missed
+  const ck = createChecklist({ structure: FIN, P, variant: "2017-2022" });
+  ck.phase("two");
+  run(ck, { sw: { x: "ON" } }, 0.2);
+  run(ck, { sw: { x: "OFF" } }, DWELL + 2 * H);
+  run(ck, { sw: { x: "ON" } }, 0.5);
+  const ev = run(ck, { sw: { x: "OFF" } }, DWELL + 2 * H);
+  assert.deepEqual(ids(ev, "item_done"), ["f"]);
+  assert.deepEqual(kinds(ev, "list_done").map((e) => e.list), ["L2"]);
+  assert.deepEqual(kinds(ck.close("L2"), "list_closed")[0].missed, []);
+});
+
 test("tick: refused for an auto item whose expect is false, and on a closed list; taken when it holds or cannot be told", () => {
   const ck = createChecklist({ structure: SYN, P });
   assert.equal(ck.tick("a")[0].why, "closed");

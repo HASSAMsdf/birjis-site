@@ -25,11 +25,13 @@
 //   state(listId)           { id, open, done, cursor, current, items: [{ id, auto, done, by, t, ooo, skipped, now }] }
 //   openLists() / closed() / serialize() / restore(o)
 // Every method that changes something returns the events it caused, each { kind, list, t, ... }:
-//   list_open, item_done { item, by, ooo }, out_of_order { item, expected }, item_skipped { item }, tick_refused
+//   list_open, item_done { item, by, ooo }, item_undone { item }, out_of_order { item, expected }, item_skipped { item }, tick_refused
 //   { item, why }, list_done, list_closed { missed, unchecked, unknown, unconfirmed, skipped, out_of_order }.
 //   At the close, an auto item not done is missed when its expect is false then (or it was skipped): the state is wrong;
 //   unchecked when its expect is true then (the list never got there, but the state is right: a note, no deduction);
 //   unknown when the judge cannot tell (no deduction). unconfirmed = manual items not ticked (no deduction).
+//   structure.final_lists (the securing): the lists whose state is the aircraft's last; there a ticked auto item whose
+//   expect turns false is undone (item_undone { item }) and waits again, so the close judges the state then.
 // runnerIssues(structure, P) -> problems of phases / list_acs as strings (tests).
 import { evalExpect } from "./checklists.js";
 
@@ -53,6 +55,9 @@ export function createChecklist({ structure, P, controls = null, variant = null 
   if (!P || typeof P.v !== "function") throw new Error("checklist: needs the params");
   const DWELL = P.v("score.chk_dwell_s"), ORDER_DWELL = P.v("score.chk_order_dwell_s");
   const PHASES = isObj(structure.phases) ? structure.phases : {};
+  // the lists whose state is the aircraft's last (the securing): a ticked item whose expect turns false again is undone
+  // (item_undone) and waits again, so the close judges the state then (review A-2)
+  const FINAL = new Set(Array.isArray(structure.final_lists) ? structure.final_lists : []);
   // the lists of this panel variant: { id, group, emergency, items: [{ id, auto, expect, key, idx }] }
   const LISTS = {};
   const ITEM_LIST = {};
@@ -136,11 +141,20 @@ export function createChecklist({ structure, P, controls = null, variant = null 
     S.t += h;
     const ev = [];
     for (const id of S.order) {
-      const L = LISTS[id], O = S.open[id];
-      if (O.done) continue;
+      const L = LISTS[id], O = S.open[id], fin = FINAL.has(id);
+      if (O.done && !fin) continue;
       for (const it of L.items) {
         const s = O.items[it.id];
-        if (!it.auto || s.done || s.skipped) continue;
+        if (!it.auto || s.skipped) continue;
+        if (s.done) {
+          if (!fin) continue;
+          const r = evalExpect(it.expect, sys, ctx);
+          if (r !== false) continue;
+          Object.assign(s, newItem(), { last: false, fresh: true });
+          O.done = false;
+          ev.push({ kind: "item_undone", list: id, item: it.id, t: r3(S.t) });
+          continue;
+        }
         const r = evalExpect(it.expect, sys, ctx);
         s.last = r;
         if (r === true) s.trueFor += h; else s.trueFor = 0;
@@ -239,5 +253,8 @@ export function runnerIssues(structure, P = null) {
     else if (P && !P.has(a)) out.push(`list_acs.${l.id}: ${a} is not a row of the values file`);
   }
   for (const k of Object.keys(isObj(acs) ? acs : {})) if (!ids.has(k)) out.push(`list_acs: unknown list ${k}`);
+  const fin = structure.final_lists;
+  if (fin !== undefined && !Array.isArray(fin)) out.push("final_lists: not a list");
+  for (const l of Array.isArray(fin) ? fin : []) if (!ids.has(l)) out.push(`final_lists: unknown list ${l}`);
   return out;
 }

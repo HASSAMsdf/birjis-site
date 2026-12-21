@@ -18,13 +18,14 @@
 //   climb         airborne, game.mission.climb_agl_ft up                        crosswind / base  within turn_deg of the
 //   leg's heading; downwind / approach within leg_align_deg (approach: before the threshold, final_lat_m of the centreline)
 //   landing       a touchdown (at once)                    rollout  on the wheels  taxi_in  slower than game.mission.slow_kt
-//   shutdown      stopped at a parking spot, parking brake SET                   secure  engine stopped, key OFF, master OFF
+//   shutdown      stopped at a parking spot, parking brake SET                   secure  engine stopped, mixture idle cut-off,
+//                 key OFF, master OFF, parking brake SET (still so at the done: the stamp)
 //   cruise        at the cruise altitude (its acs.nav_alt_ft low edge)           descent  game.mission.descent_nm from the
 //   destination   glide  only by a failure (its then)      go_around (from approach)  full throttle and climbing, when the
 //                 list has a crosswind or an approach to go back to (not a failure's glide-landing then-list)
 //   done          after preflight: boarded; before_taxi: the after-start list done (or after_start_max_s); before_takeoff:
 //                 lined up; climb: at the pattern altitude (acs.pattern_alt_ft low edge); rollout: slower than slow_kt;
-//                 secure: the chocks and the pitot cover put back (install)
+//                 secure: the chocks and the pitot cover put back (install), the aircraft still secured
 //
 // createMission({ P, missions, structure, world, controls, variant, id, seed, attempt, aids }) -> mission
 //   setup()            { sys: "cold" | "running" | "air" | null, teleport, park, wind: { dir_deg, kt, gust_kt, turb } | null }:
@@ -368,6 +369,13 @@ export function createMission({ P, missions, structure, world, controls = null, 
   const throttle = () => Number(SW()["eng.throttle"]) || 0;
   const running = () => !!(O().eng && O().eng.running);
 
+  // the aircraft secured (the IM's securing): the engine stopped, the mixture at idle cut-off, the magnetos, the battery and
+  // the alternator OFF, the parking brake SET (review A-2). The secure phase needs it, and so does its end (the stamp)
+  function secured() {
+    const sw = SW(), o = O();
+    return !running() && !(o.eng.rpm > 1) && sw["eng.mags"] === "OFF" && sw["elec.bat"] === "OFF" && sw["elec.alt"] === "OFF" &&
+      sw["ctl.park"] === "SET" && Number(sw["eng.mixture"]) <= V("eng.mix_cutoff_pos");
+  }
   function gate(next, prev) {
     const e = E(), sw = SW(), o = O();
     switch (next) {
@@ -387,7 +395,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
       case "rollout": return onGround();
       case "taxi_in": return onGround() && gs() < SLOW;
       case "shutdown": return onGround() && gs() < STOP && nearPark(ARR_APT) && sw["ctl.park"] === "SET";
-      case "secure": return !running() && !(o.eng.rpm > 1) && sw["eng.mags"] === "OFF" && sw["elec.bat"] === "OFF" && sw["elec.alt"] === "OFF";
+      case "secure": return secured();
       case "cruise": return !onGround() && Number.isFinite(CRUISE_FT) && e.msl_ft >= CRUISE_FT + V("acs.nav_alt_ft")[0];
       case "descent": return !!ARR_APT && Math.hypot(ARR_APT.pos[0] - e.x_m, ARR_APT.pos[1] - e.z_m) <= V("game.mission.descent_nm") * M_PER_NM;
       case "glide": return false;
@@ -397,7 +405,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
         if (prev === "before_takeoff") return onGround() && onRunway(DEP) && hdgNear(DEP.e.hdg, ALIGN) && gs() < STOP;
         if (prev === "climb") return !onGround() && e.msl_ft >= tpaOf(depApt) + V("acs.pattern_alt_ft")[0];
         if (prev === "rollout") return onGround() && gs() < SLOW;
-        if (prev === "secure") return W.install.every((x) => S.walk.installed.includes(x));
+        if (prev === "secure") return secured() && W.install.every((x) => S.walk.installed.includes(x));
         return false;
       default: return false;
     }
