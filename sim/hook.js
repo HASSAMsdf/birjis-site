@@ -52,9 +52,9 @@
 //   The coach (sim/assist.js, ق159) rides along at the mission's aid level: each drive() its lines join the mission's
 //   events as { src: "assist", kind: "coach", rule, cls, target?, ... }; a hint (aid: true) is counted (mission.aid)
 // hook.mission.walk(point) / fix(item) / board() / install(item) / tick(item) / skip(item) / abort() / end()
-// hook.mission.serialize() / restore(o)   { id, seed, attempt, aids, n, state }: with hook.serialize() of the loop, a
-//   mission continues bit for bit
-// hook.mission.active / runner           a mission running (not over) / the sim/mission.js object
+// hook.mission.serialize() / restore(o)   { id, seed, attempt, aids, n, state, assist }: with hook.serialize() of the loop,
+//   a mission and its coach continue bit for bit
+// hook.mission.active / runner / coach   a mission running (not over) / the sim/mission.js object / the sim/assist.js one
 import { trim as trimSolve } from "./trim.js";
 import { createEngine } from "./engine.js";
 import { createWind } from "./wind.js";
