@@ -164,7 +164,8 @@ async function mfdChk(pg) {
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
     pg.on('pageerror', (e) => pg._errs.push('page: ' + String(e.stack || e).slice(0, 400)));
     pg._ck = 0;
-    await pg.route('**/api/cockpit/1', (r) => { pg._ck++; return r.fulfill({ status: o.paid ? 200 : 401, contentType: 'application/json', body: JSON.stringify(o.paid ? { modes: o.modes || MODES_STUB, facts: {} } : { error: 'signin', section: 1 }) }); });
+    pg._ckDown = !!o.ckDown;   // the content function does not answer (503) while this is true
+    await pg.route('**/api/cockpit/1', (r) => { pg._ck++; if (pg._ckDown) return r.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"down"}' }); return r.fulfill({ status: o.paid ? 200 : 401, contentType: 'application/json', body: JSON.stringify(o.paid ? { modes: o.modes || MODES_STUB, facts: {} } : { error: 'signin', section: 1 }) }); });
     await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.paid ? PAID_ME : VISITOR) }));
     await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
     if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; });
@@ -1627,6 +1628,24 @@ async function mfdChk(pg) {
     }
     ok(!pu._errs.length, `${tag}: no console or page error ${pu._errs.slice(0, 3).join(' | ')}`);
     await pu.context().close();
+  }
+
+  // ---- the modes' texts come only from the server (the picture boards' «تجريبي» rows were this test's own stub): a subscriber whose
+  // /api/cockpit/1 does not answer sees «نصوص هذا الوضع للمشتركين ... لم تصل الآن» with a retry in the checklist, sim and failures modes,
+  // and no placeholder; after the retry the texts the server sends show
+  {
+    const pk = await open({ ...DESK, paid: true, ckDown: true });
+    await pk.click('[data-enter]'); await pk.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pk.waitForTimeout(300);
+    const down = {};
+    for (const m of ['check', 'sim', 'fail']) { await pk.evaluate((m) => window.__flight.mode(m), m); await pk.waitForTimeout(250); down[m] = await pk.evaluate(() => { const b = document.querySelector('.fl-modebox'); return { callout: /نصوص هذا الوضع للمشتركين/.test(b.textContent) && /لم تصل الآن/.test(b.textContent), retry: !!b.querySelector('[data-ckretry]'), stub: /تجريبي|Placeholder/.test(document.body.textContent) }; }); }
+    pk._ckDown = false;
+    await pk.evaluate(() => window.__flight.mode('check')); await pk.waitForTimeout(150);
+    await pk.click('.fl-modebox [data-ckretry]'); await pk.waitForTimeout(600);
+    const up = await pk.evaluate(() => ({ step: /خطوة تجريبية 1/.test(document.querySelector('.fl-modebox').textContent), callout: /لم تصل الآن/.test(document.querySelector('.fl-modebox').textContent) }));
+    ok(Object.values(down).every((d) => d.callout && d.retry && !d.stub) && up.step && !up.callout && pk._ck >= 2,
+      `mode texts: with no answer from the server, the checklist, sim and failures modes say the texts have not come and offer a retry, no placeholder anywhere ${JSON.stringify(down)}; after the retry the server's texts show ${JSON.stringify(up)} (${pk._ck} requests)`);
+    ok(!pk._errs.filter((e) => !/503/.test(e)).length, `mode texts: no console or page error but the 503 itself ${pk._errs.slice(0, 3).join(' | ')}`);
+    await pk.context().close();
   }
 
   // ---- no WebGL: a message with the flat cockpit's link, no error
