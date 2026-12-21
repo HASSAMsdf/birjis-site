@@ -22,7 +22,8 @@
 //            walk-around's defect and coverings, the run-up's magnetos): max (at most the limit), min (at least), or a band
 //            around a target; limitValue in place of the acs row's value when the row is a procedural item (true)
 //   chk      a checklist the runner (sim/checklist.js) closed: missed items × score.w_chk_item and items out of order ×
-//            score.w_chk_order, at most score.w_chk_cap; manual items never deduct
+//            score.w_chk_order, at most score.w_chk_cap; manual items never deduct, nor do preset items (right since the
+//            list opened, not confirmed by the pilot): both are notes, never counted as done
 //
 // createScorer({ P, criteria, ctx, listAcs }) -> scorer
 //   ctx: the mission's targets (tpa_ft, aim_ft, pattern_kias, cruise_ft, hdg_deg, entry_ft, entry_kias, entry_hdg,
@@ -294,7 +295,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     if (e.kind === "list_closed" && typeof e.list === "string") {
       const id = "chk." + e.list;
       if (!DEF[id] && chkAll) { DEF[id] = chkDef(e.list); S.crit[id] = newState(); }
-      if (DEF[id]) { const st = S.crit[id]; st.n++; st.chk.push({ missed: (e.missed || []).slice(), out_of_order: (e.out_of_order || []).slice(), unchecked: (e.unchecked || []).slice(), unconfirmed: (e.unconfirmed || []).slice() }); }
+      if (DEF[id]) { const st = S.crit[id]; st.n++; st.chk.push({ missed: (e.missed || []).slice(), out_of_order: (e.out_of_order || []).slice(), unchecked: (e.unchecked || []).slice(), unconfirmed: (e.unconfirmed || []).slice(), preset: (e.preset || []).slice() }); }
       return;
     }
     for (const [id, d] of Object.entries(DEF)) {
@@ -386,8 +387,9 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     } else if (d.kind === "chk") {
       if (!st.chk.length) return r;
       const missed = st.chk.flatMap((c) => c.missed), ooo = st.chk.flatMap((c) => c.out_of_order);
-      const notes = st.chk.flatMap((c) => [...c.unchecked, ...c.unconfirmed]);
-      r.measured = missed.length; r.limit = 0; r.items = { missed, out_of_order: ooo, unchecked: st.chk.flatMap((c) => c.unchecked), unconfirmed: st.chk.flatMap((c) => c.unconfirmed) };
+      // a preset item the pilot never confirmed (right since its list opened) is a note like an unconfirmed manual one
+      const notes = st.chk.flatMap((c) => [...c.unchecked, ...c.unconfirmed, ...(c.preset || [])]);
+      r.measured = missed.length; r.limit = 0; r.items = { missed, out_of_order: ooo, unchecked: st.chk.flatMap((c) => c.unchecked), unconfirmed: st.chk.flatMap((c) => c.unconfirmed), preset: st.chk.flatMap((c) => c.preset || []) };
       lost = Math.min(W("score.w_chk_cap"), missed.length * W("score.w_chk_item") + ooo.length * W("score.w_chk_order"));
       r.pass = !missed.length;
       r.rule_id = missed.length ? "chk_missed" : ooo.length ? "chk_order" : notes.length ? "chk_unconfirmed" : "ok";

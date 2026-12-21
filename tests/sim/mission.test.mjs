@@ -388,8 +388,12 @@ test("the securing (m9's end over the real systems): secure needs the parking br
   const done = kinds(a.evs, "mission_done")[0];
   assert.ok(done && done.logbook.secured, "secured once set again");
   assert.deepEqual(critOf(done.result, "chk.securing").items.missed, []);
-  // the nav lights on again after their tick: undone, missed at the close
+  // the nav lights on again after their tick: undone, missed at the close (set by the pilot first: an item right since
+  // the list opened is only preset, review A-4)
   const b = go();
+  b.sys.set("lights.nav", "ON");
+  b.feed({}, 1);
+  b.sys.set("lights.nav", "OFF");
   b.feed({}, 4);
   assert.equal(b.m.phase, "secure");
   assert.ok(b.m.checklist.state("securing").items.find((i) => i.id === "se_elec").done);

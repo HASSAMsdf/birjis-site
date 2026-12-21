@@ -6,7 +6,10 @@
 //   auto    an item with an expect: the runner ticks it itself once its expect has held for score.chk_dwell_s while it
 //           is the list's next auto item (its cursor). Several items already true tick one after the other at once. A
 //           cursor item seen true only briefly (the mixture at cut-off while the engine cranks, 0.3 s here) ticks when
-//           the next item then holds for the dwell: the pilot did it and moved on.
+//           the next item then holds for the dwell: the pilot did it and moved on. An item right since the list opened
+//           (never seen otherwise: nobody set it) is not ticked but preset (item_preset): it lets the cursor go on, and it
+//           is done only when the pilot confirms it (tick); at the close an unconfirmed preset item is a note (preset),
+//           not a miss; in a final list a preset item that turns wrong waits again (review A-4).
 //   manual  an item without an expect (a look, a brief, a callout): only the player ticks it (tick(id)); it never
 //           deducts (decision ق152). The MFD CHECKLIST page keeps the real unit's manual behaviour (CRG pp. 104-105):
 //           the page may pass its ENT checks of manual items here as tick(id, "mfd"), nothing more.
@@ -22,11 +25,12 @@
 //   update(sys, dt)         sys = { sw, out } (the systems' state); the runner's clock moves by dt
 //   tick(itemId, by)        a manual item (or an auto one whose expect is not false at the last update): done by "hand"
 //   skip(itemId)            the player passes an item; a skipped auto item counts as missed
-//   state(listId)           { id, open, done, cursor, current, items: [{ id, auto, done, by, t, ooo, skipped, now }] }
+//   state(listId)           { id, open, done, cursor, current, items: [{ id, auto, done, by, t, ooo, skipped, preset, now }] }
 //   openLists() / closed() / serialize() / restore(o)
 // Every method that changes something returns the events it caused, each { kind, list, t, ... }:
-//   list_open, item_done { item, by, ooo }, item_undone { item }, out_of_order { item, expected }, item_skipped { item }, tick_refused
-//   { item, why }, list_done, list_closed { missed, unchecked, unknown, unconfirmed, skipped, out_of_order }.
+//   list_open, item_done { item, by, ooo }, item_preset { item }, item_undone { item }, out_of_order { item, expected },
+//   item_skipped { item }, tick_refused { item, why }, list_done, list_closed { missed, unchecked, unknown, unconfirmed,
+//   skipped, out_of_order, preset }.
 //   At the close, an auto item not done is missed when its expect is false then (or it was skipped): the state is wrong;
 //   unchecked when its expect is true then (the list never got there, but the state is right: a note, no deduction);
 //   unknown when the judge cannot tell (no deduction). unconfirmed = manual items not ticked (no deduction).
@@ -74,7 +78,11 @@ export function createChecklist({ structure, P, controls = null, variant = null 
 
   // state: plain data (serialize). open: listId -> { via, t0, done, items: itemId -> item state }
   let S = { t: 0, open: {}, order: [], closed: [] };
-  const newItem = () => ({ done: false, by: null, t: null, ooo: false, skipped: false, trueFor: 0, fresh: false, seen: false, last: null });
+  // moved: the item's expect was seen not true (false, or not to be told) since the list opened: the pilot set it then.
+  // preset: the cursor reached it and it held the dwell, but it was right since the list opened (nobody set it): it no
+  // longer holds the cursor, but it is not done until the pilot confirms it (tick) (review A-4)
+  const newItem = () => ({ done: false, by: null, t: null, ooo: false, skipped: false, trueFor: 0, fresh: false, seen: false, last: null, moved: false, preset: false });
+  const passed = (s) => s.done || s.skipped || s.preset;
 
   function listOf(id) { const L = LISTS[id]; if (!L) throw new Error(`checklist: unknown list ${id}`); return L; }
   function open(id, via = "open") {
@@ -88,14 +96,16 @@ export function createChecklist({ structure, P, controls = null, variant = null 
   }
   function summaryOf(id) {
     const L = LISTS[id], O = S.open[id];
-    const res = { list: id, missed: [], unchecked: [], unknown: [], unconfirmed: [], skipped: [], out_of_order: [] };
+    const res = { list: id, missed: [], unchecked: [], unknown: [], unconfirmed: [], skipped: [], out_of_order: [], preset: [] };
     for (const it of L.items) {
       const s = O.items[it.id];
       if (s.skipped) res.skipped.push(it.id);
       if (s.ooo) res.out_of_order.push(it.id);
       if (s.done) continue;
       if (!it.auto) { if (!s.skipped) res.unconfirmed.push(it.id); continue; }
-      if (s.skipped || s.last === false) res.missed.push(it.id);
+      if (s.skipped) res.missed.push(it.id);
+      else if (s.preset) res.preset.push(it.id);
+      else if (s.last === false) res.missed.push(it.id);
       else if (s.last === true) res.unchecked.push(it.id);
       else res.unknown.push(it.id);
     }
@@ -119,13 +129,19 @@ export function createChecklist({ structure, P, controls = null, variant = null 
     return ev;
   }
 
-  const cursorOf = (L, O) => L.items.find((it) => it.auto && !O.items[it.id].done && !O.items[it.id].skipped) || null;
+  const cursorOf = (L, O) => L.items.find((it) => it.auto && !passed(O.items[it.id])) || null;
   const currentOf = (L, O) => L.items.find((it) => !O.items[it.id].done && !O.items[it.id].skipped) || null;
   // the earlier items with the same expect are done (or passed): only then is a repeated item judged on its own
-  const armed = (L, O, it) => L.items.every((o) => o.idx >= it.idx || o.key !== it.key || O.items[o.id].done || O.items[o.id].skipped);
+  const armed = (L, O, it) => L.items.every((o) => o.idx >= it.idx || o.key !== it.key || passed(O.items[o.id]));
   function latch(L, O, it, by, ooo) {
     const s = O.items[it.id];
-    s.done = true; s.by = by; s.t = r3(S.t); s.ooo = !!ooo;
+    // the cursor's own tick of an item nobody set: preset, not done (review A-4)
+    if (by === "auto" && !ooo && !s.moved) {
+      s.preset = true; s.t = r3(S.t);
+      for (const o of L.items) if (o.idx > it.idx && o.key === it.key) O.items[o.id].fresh = false;
+      return { kind: "item_preset", list: L.id, item: it.id, t: r3(S.t) };
+    }
+    s.done = true; s.preset = false; s.by = by; s.t = r3(S.t); s.ooo = !!ooo;
     // a later item with the same expect must see the player set it again
     for (const o of L.items) if (o.idx > it.idx && o.key === it.key) O.items[o.id].fresh = false;
     return { kind: "item_done", list: L.id, item: it.id, by, ooo: !!ooo, t: r3(S.t) };
@@ -145,7 +161,8 @@ export function createChecklist({ structure, P, controls = null, variant = null 
       if (O.done && !fin) continue;
       for (const it of L.items) {
         const s = O.items[it.id];
-        if (!it.auto || s.skipped) continue;
+        // a preset item, like a done one, was right when the list got to it; only a final list keeps judging it
+        if (!it.auto || s.skipped || (s.preset && !fin)) continue;
         if (s.done) {
           if (!fin) continue;
           const r = evalExpect(it.expect, sys, ctx);
@@ -159,6 +176,9 @@ export function createChecklist({ structure, P, controls = null, variant = null 
         s.last = r;
         if (r === true) s.trueFor += h; else s.trueFor = 0;
         if (r === false) s.fresh = true;
+        if (r !== true) s.moved = true;
+        // in a final list a preset item turned wrong waits again (the cursor comes back to it)
+        if (r === false && s.preset) { s.preset = false; s.seen = false; }
       }
       // in order: the cursor ticks once its expect has held for the dwell; the next ones follow if they already hold. A
       // cursor seen true (at an update while it was the cursor) ticks when the next auto item holds for the dwell
@@ -166,7 +186,7 @@ export function createChecklist({ structure, P, controls = null, variant = null 
         const s = O.items[c.id];
         if (s.last === true) s.seen = true;
         if (s.last === true && s.trueFor >= DWELL - 1e-9) { ev.push(latch(L, O, c, "auto", false)); continue; }
-        const n = s.seen ? L.items.find((it) => it.auto && it.idx > c.idx && !O.items[it.id].done && !O.items[it.id].skipped) : null;
+        const n = s.seen ? L.items.find((it) => it.auto && it.idx > c.idx && !passed(O.items[it.id])) : null;
         if (n && O.items[n.id].last === true && O.items[n.id].trueFor >= DWELL - 1e-9 && armed(L, O, n)) { ev.push(latch(L, O, c, "auto", false)); continue; }
         break;
       }
@@ -176,7 +196,7 @@ export function createChecklist({ structure, P, controls = null, variant = null 
         for (const it of L.items) {
           if (!it.auto || it.idx <= cur.idx) continue;
           const s = O.items[it.id];
-          if (s.done || s.skipped || !s.fresh || s.last !== true || s.trueFor < ORDER_DWELL - 1e-9 || !armed(L, O, it)) continue;
+          if (passed(s) || !s.fresh || s.last !== true || s.trueFor < ORDER_DWELL - 1e-9 || !armed(L, O, it)) continue;
           ev.push({ kind: "out_of_order", list: id, item: it.id, expected: cur.id, t: r3(S.t) });
           ev.push(latch(L, O, it, "auto", true));
         }
@@ -209,11 +229,11 @@ export function createChecklist({ structure, P, controls = null, variant = null 
   }
   function state(id) {
     const L = listOf(id), O = S.open[id];
-    if (!O) return { id, open: false, done: false, cursor: null, current: null, items: L.items.map((it) => ({ id: it.id, auto: it.auto, done: false, by: null, t: null, ooo: false, skipped: false, now: null })) };
+    if (!O) return { id, open: false, done: false, cursor: null, current: null, items: L.items.map((it) => ({ id: it.id, auto: it.auto, done: false, by: null, t: null, ooo: false, skipped: false, preset: false, now: null })) };
     const c = cursorOf(L, O), cur = currentOf(L, O);
     return {
       id, open: true, done: O.done, cursor: c ? c.id : null, current: cur ? cur.id : null,
-      items: L.items.map((it) => { const s = O.items[it.id]; return { id: it.id, auto: it.auto, done: s.done, by: s.by, t: s.t, ooo: s.ooo, skipped: s.skipped, now: it.auto ? s.last : null }; }),
+      items: L.items.map((it) => { const s = O.items[it.id]; return { id: it.id, auto: it.auto, done: s.done, by: s.by, t: s.t, ooo: s.ooo, skipped: s.skipped, preset: !!s.preset, now: it.auto ? s.last : null }; }),
     };
   }
   return {

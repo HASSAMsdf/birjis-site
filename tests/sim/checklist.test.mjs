@@ -210,6 +210,39 @@ test("a final list (structure.final_lists, the securing): a ticked item whose ex
   assert.deepEqual(kinds(ck.close("L2"), "list_closed")[0].missed, []);
 });
 
+test("an item already right when its list opened (nobody set it) is preset, not ticked: it lets the cursor on, waits for the pilot's tick, and is a note at the close (review A-4)", () => {
+  const ck = createChecklist({ structure: SYN, P });
+  ck.phase("one");
+  // x and y ON from the open (cold and dark: the switch was never touched); z set by the player
+  let ev = run(ck, { sw: { x: "ON", y: "ON", z: "OFF" } }, DWELL + 2 * H);
+  assert.deepEqual(ids(ev, "item_preset"), ["a", "b"]);
+  assert.deepEqual(ids(ev, "item_done"), [], "nothing is credited for a state nobody set");
+  let s = ck.state("L1");
+  assert.equal(s.cursor, "c", "the preset items do not hold the cursor");
+  assert.deepEqual(s.items.filter((i) => i.preset).map((i) => i.id), ["a", "b"]);
+  ev = run(ck, { sw: { x: "ON", y: "ON", z: "ON" }, out: { q: true } }, DWELL + 2 * H);
+  assert.deepEqual(ids(ev, "item_done"), ["c", "e"]);
+  assert.deepEqual(ids(ev, "item_preset"), ["d"], "d repeats a's expect: x is still the untouched ON");
+  ck.tick("m1"); ck.tick("m2");
+  assert.equal(ck.state("L1").done, false, "a preset item waits for the pilot");
+  // the pilot's tick confirms a preset item; the rest stay notes at the close, never a miss
+  assert.deepEqual(kinds(ck.tick("a"), "item_done").map((e) => [e.item, e.by]), [["a", "hand"]]);
+  // in a list that is not final a preset item is not judged again (like a done one)
+  run(ck, { sw: { x: "OFF", y: "OFF", z: "ON" }, out: { q: true } }, 1);
+  const c = kinds(ck.close("L1"), "list_closed")[0];
+  assert.deepEqual([c.missed, c.unchecked, c.preset, c.out_of_order], [[], [], ["b", "d"], []]);
+  // a final list: a preset item turned wrong waits again, and set by the pilot it ticks
+  const fin = createChecklist({ structure: { ...JSON.parse(JSON.stringify(SYN)), final_lists: ["L2"] }, P, variant: "2017-2022" });
+  fin.phase("two");
+  assert.deepEqual(ids(run(fin, { sw: { x: "OFF" } }, DWELL + 2 * H), "item_preset"), ["f"]);
+  run(fin, { sw: { x: "ON" } }, 0.5);
+  assert.equal(fin.state("L2").items[0].preset, false);
+  assert.equal(fin.state("L2").cursor, "f");
+  ev = run(fin, { sw: { x: "OFF" } }, DWELL + 2 * H);
+  assert.deepEqual(ids(ev, "item_done"), ["f"]);
+  assert.deepEqual(kinds(ev, "list_done").map((e) => e.list), ["L2"]);
+});
+
 test("tick: refused for an auto item whose expect is false, and on a closed list; taken when it holds or cannot be told", () => {
   const ck = createChecklist({ structure: SYN, P });
   assert.equal(ck.tick("a")[0].why, "closed");
@@ -228,6 +261,8 @@ test("phases close their lists; an emergency list opened by name stays open acro
   const ck = createChecklist({ structure: SYN, P });
   ck.phase("one");
   assert.deepEqual(kinds(ck.open("E1"), "list_open").map((e) => e.list), ["E1"]);
+  // w was OFF when E1 opened, then set: done (an item right since its list opened is only preset, review A-4)
+  run(ck, { sw: { w: "OFF" } }, H);
   run(ck, { sw: { x: "ON", w: "ON" } }, DWELL + 2 * H);
   let ev = ck.phase("two");
   assert.deepEqual(kinds(ev, "list_closed").map((e) => e.list), ["L1"]);
@@ -267,9 +302,11 @@ test("the real lists over the real systems: the cold start ticks the before-star
   const f = createColdFlight({ P, values: D.values, data: D.data, seed: 1 });
   const ck = createChecklist({ structure: STRUCT, P, controls: D.data.controls, variant: "2017-2022" });
   const ev = [...ck.phase(["before_start", "start"])];
-  let after = false;
+  // the after-start list opens as the engine fires (as the mission's after_start phase does), the start one stays to its end
+  let running = false, after = false;
   for (let i = 0; i < 120 * 60 && f.phase !== "taxi_out"; i++) {
     f.step();
+    if (!running && f.sys.out.eng.running) { ev.push(...ck.phase(["start", "after_start"])); running = true; }
     if (!after && f.phase === "chocks") { ev.push(...ck.phase(["after_start", "taxi"])); after = true; }
     if (f.n % 4 === 0) ev.push(...ck.update({ sw: f.sys.sw, out: f.sys.out }, 4 / 120));
   }
@@ -279,17 +316,24 @@ test("the real lists over the real systems: the cold start ticks the before-star
   for (const c of Object.values(closed)) {
     assert.deepEqual([c.missed, c.unchecked, c.unknown, c.out_of_order], [[], [], [], []], c.list);
   }
+  // cold and dark: the items already right when the lists opened (nobody set them) are preset, not ticked (review A-4)
+  assert.deepEqual(closed.before_start.preset, ["bs_brakes", "bs_cb", "bs_elec", "bs_avn", "bs_selector", "bs_shutoff"]);
+  assert.deepEqual(closed.start.preset, ["st_mix_cut"]);
+  assert.deepEqual(kinds(ev, "item_preset").map((e) => e.item), [...closed.before_start.preset, ...closed.start.preset]);
   // the start's order as the script flies it: the mixture at cut-off for only 0.3 s of cranking still counts (ق151)
   const order = kinds(ev, "item_done").filter((e) => e.list === "start").map((e) => e.item);
-  assert.deepEqual(order, ["st_mix_cut", "st_beacon", "st_master", "st_pump", "st_mix_cut2", "st_pump_off", "st_ignition", "st_mix_rich", "st_oil"]);
+  assert.deepEqual(order, ["st_beacon", "st_master", "st_pump", "st_mix_cut2", "st_pump_off", "st_ignition", "st_mix_rich", "st_oil"]);
   // the manual items wait for the player and never count against them
   assert.deepEqual(closed.start.unconfirmed, ["st_throttle", "st_prime", "st_prop"]);
   assert.ok(closed.before_start.unconfirmed.length > 0);
   // after the start: the avionics, the nav lights and the flaps are seen; the altimeters are a look (manual)
   for (let i = 0; i < 120 * 3; i++) { f.step(); if (f.n % 4 === 0) ev.push(...ck.update({ sw: f.sys.sw, out: f.sys.out }, 4 / 120)); }
   const as = ck.state("after_start");
-  assert.deepEqual(as.items.filter((i) => !i.done).map((i) => i.id), ["as_altimeters"]);
+  assert.deepEqual(as.items.filter((i) => !i.done).map((i) => i.id), ["as_flaps", "as_altimeters"]);
+  assert.deepEqual(as.items.filter((i) => i.preset).map((i) => i.id), ["as_flaps"], "the flaps were up since the cold start");
   ck.tick("as_altimeters");
+  assert.equal(ck.state("after_start").done, false, "a preset item waits for the pilot's confirmation");
+  assert.deepEqual(kinds(ck.tick("as_flaps"), "list_done").map((e) => e.list), ["after_start"]);
   assert.equal(ck.state("after_start").done, true);
   // the 2017-2022 run-up has the vacuum item, the 2023+ one does not
   assert.ok(ck.state("runup").items.some((i) => i.id === "ru_vacuum"));
