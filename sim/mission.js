@@ -240,7 +240,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
     aids: 0, live: [], failed: {}, fired: [], failures: (DEF.failures || []).map(failOf),
     walk: { seen: [], covers: coversOn, defect: DEFECT, fixed: false, boarded: false, installed: [] },
     eff: { hold: null, fail: {} }, td: false, airborne: null,
-    abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, eta: null, cp: null, xtk: 0, etaWorst: null, endPos: null,
+    abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, crs: null, eta: null, cp: null, xtk: 0, etaWorst: null, endPos: null,
     start: null, logbook: null, result: null, prog: null,
   };
 
@@ -440,7 +440,8 @@ export function createMission({ P, missions, structure, world, controls = null, 
     S.leg = i; S.cp = null;
     if (!ROUTE[i]) return;
     const a = legFrom(i), b = ROUTE[i].pos, crs = norm360(Math.atan2(b[0] - a[0], -(b[1] - a[1])) / DEG);
-    if (scorer) { scorer.target("hdg_deg", r1(crs)); scorer.phase([]); scorer.phase(["cruise"]); }
+    S.crs = r1(crs);
+    if (scorer) { scorer.target("hdg_deg", S.crs); scorer.phase([]); scorer.phase(["cruise"]); }
     const d = Math.hypot(b[0] - E().x_m, b[1] - E().z_m), v = Math.max(1, gs()) * M_PER_NM / 3600;
     S.eta = ROUTE[i].fix ? S.t + d / v : null;
   }
@@ -458,6 +459,11 @@ export function createMission({ P, missions, structure, world, controls = null, 
       startLeg(S.leg + 1);
       L = ROUTE[S.leg];
     } else if (L.fix && d <= V("game.mission.checkpoint_nm") * M_PER_NM && (!S.cp || d <= S.cp.d)) S.cp = { d, t: S.t, gs: gs() };
+    // inside the ring of a checkpoint (ahead or just passed) the aircraft is turning from one course to the next, led or
+    // begun overhead: no heading is judged there (ق196)
+    const ring = V("game.mission.checkpoint_nm") * M_PER_NM;
+    const near = [S.leg - 1, S.leg].some((i) => ROUTE[i] && ROUTE[i].fix && Math.hypot(ROUTE[i].pos[0] - E().x_m, ROUTE[i].pos[1] - E().z_m) <= ring);
+    if (scorer) scorer.target("hdg_deg", near ? null : S.crs);
     const a = legFrom(S.leg), b = L.pos, dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1;
     S.xtk = Math.max(S.xtk, Math.abs(((E().x_m - a[0]) * dz - (E().z_m - a[1]) * dx) / n));
   }

@@ -240,7 +240,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     let inside, dev, limit, mid, b = null;
     if (d.kind === "band") {
       b = bandOf(d, s);
-      if (!b) return;
+      if (!b) { st.last = null; return endRun(st, s.t); }   // no target (a turn between two courses): nothing to judge
       if (d.angle) {
         const r = wrap180(v - b.mid);
         inside = r >= b.tol[0] && r <= b.tol[1];

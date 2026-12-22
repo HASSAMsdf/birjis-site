@@ -446,6 +446,42 @@ test("the after-start list is not cut off while the pilot works on it (m1): an i
   assert.ok(!cl.missed.includes("as_avn2") && !cl.missed.includes("as_nav_lights") && items.includes("as_nav_lights"), JSON.stringify(cl));
 });
 
+// the trip (m8): the checkpoint's turn. Its passage is the closest approach inside game.mission.checkpoint_nm; a pilot who leads
+// the turn, or begins it overhead, is on neither course for its seconds: the heading is not judged inside the ring
+test("m8: a turn over the checkpoint, led or late, costs no heading: nothing is judged inside game.mission.checkpoint_nm; a wrong heading outside it is (made-up snapshots)", () => {
+  const NM = 1852, CRZ = P.v("game.mission.cruise_ft"), fix = W.intersections.find((x) => x.ident === "XKAMR").pos, to = W.airports.find((a) => a.ident === "XNKL").pos;
+  const crs2 = ((Math.atan2(to[0] - fix[0], -(to[1] - fix[1])) * 180) / Math.PI + 360) % 360;
+  const v = (110 * NM) / 3600;
+  const fly = ({ lead_m, wrong = 0 }) => {
+    const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m8_trip" });
+    const evs = m.begin(snapOf({ t: 0, x: -750, z: 0, hdg: 90 }));
+    let t = 0, x = -740, z = 0, hdg = 90, turning = false;
+    const put = (o, s) => { for (let i = 0; i < s * 4; i++) { t += 0.25; evs.push(...feed(m, [{ ...o, x, z, hdg, t }])); } };
+    put({ gs: 20, thr: 1 }, 3); x = 3000; put({ agl: 100, thr: 1, vs: 700, gs: 80 }, 3);
+    // the cruise: straight at the fix, the turn at the standard 3°/s begun lead_m before it (or after it), then direct to XNKL
+    while (t < 700 && Math.hypot(to[0] - x, to[1] - z) > 11 * NM) {
+      const d = Math.hypot(fix[0] - x, fix[1] - z);
+      if (!turning && (lead_m >= 0 ? d < lead_m : x > fix[0] - lead_m)) turning = true;
+      const g = turning ? to : d > 2000 ? fix : [fix[0] + 9999, fix[1]];
+      const want = ((Math.atan2(g[0] - x, -(g[1] - z)) * 180) / Math.PI + 360) % 360 + (!turning && x > 8000 && x < 12000 ? wrong : 0);
+      const e = ((want - hdg + 540) % 360) - 180;
+      hdg = (hdg + Math.max(-0.75, Math.min(0.75, e)) + 360) % 360;
+      x += v * 0.25 * Math.sin((hdg * Math.PI) / 180); z -= v * 0.25 * Math.cos((hdg * Math.PI) / 180); t += 0.25;
+      evs.push(...feed(m, [{ x, z, hdg, t, msl: CRZ, gs: 110, kias: 100 }]));
+    }
+    assert.ok(Math.abs(((hdg - crs2 + 540) % 360) - 180) < 8, `on the second leg (${hdg})`);
+    return { c: critOf(m.result(), "nav_hdg"), evs };
+  };
+  const [lo, hi] = P.v("acs.nav_hdg_deg");
+  for (const lead_m of [900, 400, -300]) {
+    const { c } = fly({ lead_m });
+    assert.equal(c.pass, true, `turn begun ${lead_m} m before the fix: ${JSON.stringify(c)}`);
+  }
+  const bad = fly({ lead_m: 400, wrong: hi + 10 }).c;
+  assert.deepEqual([bad.pass, bad.rule_id, bad.deducted], [false, "out_of_band", P.v("score.w_band")], "a wrong heading on the leg still costs");
+  assert.ok(lo < 0);
+});
+
 // review C-1: the mission's logbook takes its hours, air time and landings from sim/logbook.js createFlightTimer (the page's
 // logbook rule, the row game.log_min_air_s): a bounce shorter than it is air time but no landing. Before the merge the
 // mission counted every touchdown after a liftoff (2 here); it was a todo until the merge brought lane B's timer.
