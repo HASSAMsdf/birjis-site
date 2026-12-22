@@ -544,7 +544,9 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     S.ui.sheet(ids, {
       ...extra,
       sys,
-      set: (id, v) => input("set", id, v), press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
+      // in flight the yoke and the pedals of a sheet go through the flight controls (ق191): over the trimmed rest, with the auto-rudder off
+      set: (id, v) => { if (S.ctl && S.ctl.hand(id, v)) after(); else input("set", id, v); },
+      press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
       move: (id, d) => input("move", id, d),
       returnFocus: opener || null,
       onClose: () => { S.sheetSel = false; try { cockpit.setHighlight(S.selected ? [S.selected] : [], "select"); } catch {} S.dirty = true; },
