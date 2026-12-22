@@ -252,7 +252,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
     aids: 0, live: [], failed: {}, fired: [], failures: (DEF.failures || []).map(failOf),
     walk: { seen: [], covers: coversOn, defect: DEFECT, fixed: false, boarded: false, installed: [] },
     eff: { hold: null, fail: {} }, td: false, airborne: null, up: null, down: [], missed: [],
-    abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, crs: null, eta: null, cp: null, xtk: 0, etaWorst: null, endPos: null,
+    abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, crs: null, eta: null, cp: null, pass: null, away: false, xtk: 0, etaWorst: null, endPos: null,
     start: null, logbook: null, result: null, prog: null,
   };
 
@@ -303,7 +303,8 @@ export function createMission({ P, missions, structure, world, controls = null, 
     ckEv(ck.phase(def.ck));
     if (scorer) scorer.phase(def.sc);
     if (pid === "downwind") S.abeam = false;
-    if (pid === "cruise") startLeg(0);
+    if (pid === "cruise") { S.pass = null; startLeg(0); }
+    if (pid === "climb") S.away = false;
     if (pid === "runup") S.runup = { both: null, side: null, sideT: 0, checked: [] };
     ev("phase_change", { from, to: pid });
   }
@@ -478,24 +479,37 @@ export function createMission({ P, missions, structure, world, controls = null, 
   const passed = (i) => { const [a, b] = corner(i); return a + b >= 0; };
   // The checkpoint's passage is the closest approach inside checkpoint_nm (over the fix, or where the turn toward the
   // next one began); farther off, abeam of it, where the next leg is as near as this one (corner, ق216). The time of the closest
-  // approach, plus what was left at the groundspeed (abeam: along the leg), against the leg's ETA (minutes late). The
-  // next leg starts there, and the cross-track is measured against the leg being flown (the passage first).
+  // approach plus what was left at the groundspeed, or farther off the last time the fix came abeam (cp.ab; still ahead there: what is
+  // left along the leg), so a wait before it counts (ق218), against the leg's ETA (minutes late). The next leg starts there, and
+  // the cross-track is measured against the leg being flown (the passage first).
   function legTrack() {
     let L = ROUTE[S.leg];
     if (!L) return;
     const d = Math.hypot(L.pos[0] - E().x_m, L.pos[1] - E().z_m), ring = V("game.mission.checkpoint_nm") * M_PER_NM;
-    if (L.fix && (!S.cp || d <= S.cp.d)) S.cp = { d, t: S.t, gs: gs(), left: d <= ring ? d : Math.max(0, -corner(S.leg)[0]) };
+    if (L.fix) {
+      const ahead = -corner(S.leg)[0];
+      if (!S.cp || d <= S.cp.d) S.cp = { d, t: S.t, gs: gs(), left: d, ab: S.cp ? S.cp.ab : null };
+      if (ahead > 0) S.cp.ab = null; else if (!S.cp.ab) S.cp.ab = { t: S.t, gs: gs(), left: 0 };
+      if (S.cp.d > ring && passed(S.leg) && !S.cp.ab) S.cp.ab = { t: S.t, gs: gs(), left: ahead };
+    }
     if (L.fix && (S.cp.d <= ring ? d > S.cp.d : passed(S.leg))) {
-      const late = S.eta === null ? null : r1((S.cp.t + S.cp.left / (Math.max(1, S.cp.gs) * M_PER_NM / 3600) - S.eta) / 60);
+      const at = S.cp.d <= ring ? S.cp : S.cp.ab, late = S.eta === null ? null : r1((at.t + at.left / (Math.max(1, at.gs) * M_PER_NM / 3600) - S.eta) / 60);
       if (late !== null && (S.etaWorst === null || Math.abs(late) > Math.abs(S.etaWorst))) S.etaWorst = late;
       if (S.leg + 1 >= ROUTE.length) { S.cp = null; S.leg = ROUTE.length; return; }
       startLeg(S.leg + 1);
+      S.pass = [E().x_m, E().z_m];
       L = ROUTE[S.leg];
     }
     // at the corner of a checkpoint (ahead or just passed) the aircraft is turning from one course to the next, led or begun
     // overhead: no heading is judged inside its ring (ق196), nor abeam of it, with the ring's margin on both legs, nor inside the
-    // turn where both legs are beside the aircraft (ق216)
-    const near = [S.leg - 1, S.leg].some((i) => { if (!ROUTE[i] || !ROUTE[i].fix) return false; const [a, b] = corner(i); return (a >= -ring && b <= ring) || (a < 0 && b > 0); });
+    // turn where both legs are beside the aircraft (ق216). Never without an end (ق218): only inside the route's limit from the
+    // checkpoint, and once it is passed the ring's distance from where it was passed
+    const near = [S.leg - 1, S.leg].some((i) => {
+      if (!ROUTE[i] || !ROUTE[i].fix) return false;
+      const [a, b] = corner(i), p = ROUTE[i].pos, by = Math.hypot(p[0] - E().x_m, p[1] - E().z_m) <= V("acs.nav_route_nm") * M_PER_NM;
+      if (by && a < 0 && b > 0) return true;
+      return i === S.leg ? by && a >= -ring && b <= ring : !!S.pass && Math.hypot(S.pass[0] - E().x_m, S.pass[1] - E().z_m) <= ring;
+    });
     if (scorer) scorer.target("hdg_deg", near ? null : S.crs);
     const a = legFrom(S.leg), b = L.pos, dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1;
     S.xtk = Math.max(S.xtk, Math.abs(((E().x_m - a[0]) * dz - (E().z_m - a[1]) * dx) / n));
@@ -567,6 +581,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
       if (f.then) { S.list = S.list.slice(0, S.idx + 1).concat(f.then); go(S.idx + 1); }
     }
     if (S.cur === "runup") runupTrack(dt);
+    if (S.cur === "climb" && DEP && !onGround() && !hdgNear(DEP.e.hdg, LEG)) S.away = true;   // it has turned away from the runway
     if (S.cur === "cruise") legTrack();
     if (S.cur === "downwind" && !S.abeam && ARR && AIM_FT !== null) {
       // level until abeam the aim point (AFH: the descent begins there): the scorer's downwind criteria stop judging
@@ -584,20 +599,24 @@ export function createMission({ P, missions, structure, world, controls = null, 
     // before_takeoff; leaving the taxi there measures the hold line and a run-up of no magneto (exitActions)
     const skipRunup = !goAround && S.cur === "taxi" && S.list[S.idx + 1] === "runup" && S.list[S.idx + 2] === "before_takeoff" && !gate("runup", S.cur) && gate("before_takeoff", S.cur);
     // the legs passed over (ق216): down and slow from any airborne phase is the rollout; from the circuit onto the final, the approach
-    const iRoll = S.list.indexOf("rollout"), iApp = S.list.indexOf("approach");
-    const over = goAround ? 0 : ALOFT.has(S.cur) && iRoll > S.idx && S.td && gate("taxi_in", S.cur) ? iRoll
+    const iRoll = S.list.indexOf("rollout"), iApp = S.list.indexOf("approach"), iTo = S.list.indexOf("takeoff");
+    // a takeoff given up after the lift-off (ق218): straight ahead, down and slow on the departure runway again. It is no landing: the
+    // takeoff is still to be flown, and what touched down is forgotten
+    const again = !goAround && S.cur === "climb" && !S.away && iTo >= 0 && iTo < S.idx && iRoll > S.idx && S.td && onRunway(DEP) && hdgNear(DEP.e.hdg, LEG) && gate("taxi_in", S.cur);
+    const over = goAround || again ? 0 : ALOFT.has(S.cur) && iRoll > S.idx && S.td && gate("taxi_in", S.cur) ? iRoll
       : CIRCUIT.has(S.cur) && iApp > S.idx + 1 && S.list.slice(S.idx + 1, iApp).every((p) => CIRCUIT.has(p)) && gate("approach", S.cur) ? iApp : 0;
-    const want = goAround ? "go_around" : skipRunup ? "before_takeoff" : over ? S.list[over] : S.list[S.idx + 1] || null;
+    const want = goAround ? "go_around" : again ? "takeoff" : skipRunup ? "before_takeoff" : over ? S.list[over] : S.list[S.idx + 1] || null;
     // a straight-in's go-around climbs away along the final: the approach begins again once it no longer climbs at full power
     const still = S.cur === "go_around" && want === "approach" && climbAway;
-    if (want && !still && (goAround || skipRunup || gate(want, S.cur))) {
+    if (want && !still && (goAround || again || skipRunup || gate(want, S.cur))) {
       S.gateT += dt;
       if (instant(want, S.cur) || S.gateT >= DWELL - 1e-9) {
         if (goAround) {
           S.td = false;
           S.idx = S.list.indexOf(gaBack) - 1;
           enter("go_around", extraPhase("go_around"));
-        } else if (over) skipTo(over);
+        } else if (again) { S.td = false; S.down = []; go(iTo); }
+        else if (over) skipTo(over);
         else go(S.idx + (skipRunup ? 2 : 1));
       }
     } else S.gateT = 0;

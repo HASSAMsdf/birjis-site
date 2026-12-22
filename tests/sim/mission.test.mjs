@@ -624,6 +624,57 @@ test("m8: a checkpoint passed abeam, on either side and inside the route's limit
   assert.deepEqual([past.eta.rule_id, past.hdg.pass, past.route.pass], ["not_judged", true, true]);
 });
 
+// ق218, the review of ق216: the corner's rule had no outer end, so a pilot who turned the wrong way over the fix was never judged again;
+// and the time at a checkpoint passed abeam was the closest approach's, before whatever was flown between
+test("m8: over the checkpoint and then a wrong heading is warned of and costs, on every wrong side; a wait before the abeam counts in the time (made-up snapshots)", () => {
+  const NM = 1852, CRZ = P.v("game.mission.cruise_ft"), fix = W.intersections.find((x) => x.ident === "XKAMR").pos, to = W.airports.find((a) => a.ident === "XNKL").pos, v = (110 * NM) / 3600;
+  // the plan: [heading, NM] rows flown one after the other from `from`, then direct to XNKL
+  const fly = (from, plan) => {
+    const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m8_trip" }), evs = m.begin(snapOf({ t: 0, x: -750, z: 0, hdg: 90 }));
+    let t = 0, x = -740, z = 0, hdg = 90;
+    const put = (o, s) => { for (let i = 0; i < s * 4; i++) { t += 0.25; evs.push(...feed(m, [{ ...o, x, z, hdg, t }])); } };
+    put({ gs: 20, thr: 1 }, 3); [x, z] = from; put({ agl: 100, thr: 1, vs: 700, gs: 80 }, 3);
+    const step = (want) => {
+      const e = ((want - hdg + 540) % 360) - 180; hdg = (hdg + Math.max(-0.75, Math.min(0.75, e)) + 360) % 360;
+      x += v * 0.25 * Math.sin((hdg * Math.PI) / 180); z -= v * 0.25 * Math.cos((hdg * Math.PI) / 180); t += 0.25;
+      evs.push(...feed(m, [{ x, z, hdg, t, msl: CRZ, gs: 110, kias: 100 }]));
+    };
+    for (const [h, nm] of plan) for (let i = 0; i < (nm * NM) / (v * 0.25); i++) step(h);
+    while (t < 4000 && m.phase !== "descent") step(((Math.atan2(to[0] - x, -(to[1] - z)) * 180) / Math.PI + 360) % 360);
+    feed(m, [{ x, z, hdg, t: t + 0.25, msl: CRZ, gs: 110, kias: 100 }]);
+    return { warned: kinds(evs, "criterion_warn").some((e) => e.id === "nav_hdg"), hdg: critOf(m.result(), "nav_hdg"), eta: critOf(m.result(), "nav_eta") };
+  };
+  const over = [fix[0] - 6 * NM, fix[1]];
+  for (const wrong of [90, 120, 150, 180, 210, 240]) {
+    const r = fly(over, [[90, 6], [wrong, 3]]);
+    assert.deepEqual([r.warned, r.hdg.rule_id, r.hdg.deducted], [true, "out_of_band", P.v("score.w_band")], `heading ${wrong} for 3 NM after the fix: ${JSON.stringify(r.hdg)}`);
+  }
+  assert.deepEqual((({ warned, hdg }) => [warned, hdg.pass])(fly(over, [[90, 6]])), [false, true], "over the fix and direct");
+  // 1.8 NM south of the course: the same way to the abeam, once straight and once with two rounds flown 2 NM before it
+  const south = [fix[0] - 6 * NM, fix[1] + 1.8 * NM], ROUND = [[180, 1], [270, 2], [0, 1], [90, 2]];
+  const straight = fly(south, [[90, 6]]).eta, waited = fly(south, [[90, 4], ...ROUND, ...ROUND, [90, 2]]).eta;
+  assert.ok(straight.pass && Math.abs(straight.measured) <= 1, `straight: ${straight.measured} min`);
+  assert.ok(waited.pass === false && waited.measured - straight.measured > 5 && waited.measured - straight.measured < 9, `12 NM of rounds at 110 kt are about 6.5 min: ${straight.measured} → ${waited.measured}`);
+});
+
+// ق218: a hop over 50 ft and a stop on the same runway is a takeoff given up, not a landing. Before, the full flight went to its taxi back
+// and judged nothing of the circuit flown after it; the circuit mission ended at once
+test("a takeoff given up in the air, straight ahead and stopped on the runway, is flown again: the whole circuit after it is judged (m4, m9); a turn away and a landing is a landing (made-up snapshots)", () => {
+  const HOP = (f) => { TAKEOFF(f); f.at({ x: 0, z: 0, hdg: 270, gs: 55 }, "touchdown", { x_from_thr_m: 760 }); f.leg({ x: -300, z: 0, hdg: 270, gs: 0, thr: 0 }, 10); };
+  const a = legsOf("m4_pattern", { x: 750, z: 0, hdg: 270 });
+  HOP(a);
+  assert.deepEqual([a.m.phase, a.m.over], ["takeoff", null], "m4: once more");
+  TAKEOFF(a);
+  assert.equal(a.m.phase, "climb");
+  const b = legsOf("m9_full", { x: 750, z: 0, hdg: 270 }, (m) => { const o = m.serialize(); o.S.cur = "takeoff"; o.S.idx = o.S.list.indexOf("takeoff"); m.restore(o); });
+  HOP(b);
+  assert.deepEqual([b.m.phase, b.m.over], ["takeoff", null], "m9: not the taxi back");
+  const c = legsOf("m4_pattern", { x: 750, z: 0, hdg: 270 });
+  TAKEOFF(c); c.leg({ x: 0, z: -1500, hdg: 90, agl: 900, thr: 0.6 }, 20); c.leg({ x: 1500, z: 0, hdg: 270, agl: 300, thr: 0.2, vs: -500 }, 1);
+  c.at({ x: 400, z: 0, hdg: 270, gs: 50 }, "touchdown"); c.leg({ x: 0, z: 0, hdg: 270 }, 10);
+  assert.ok(c.done(), "the wrong-way circuit still ends the mission");
+});
+
 test("a go-around from a straight-in (m5d, made-up snapshots) is one go-around: the phase does not flicker back to the approach while the aircraft climbs away along the final", () => {
   const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m5d_xwind" });
   const evs = m.begin(snapOf({ t: 0, x: 6000, z: 0, hdg: 270, agl: 900 }));

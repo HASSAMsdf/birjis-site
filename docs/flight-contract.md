@@ -3410,3 +3410,10 @@ real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` i
 - A band criterion with `capture` is captured anew after a stretch without a target (only `nav_hdg` has one).
 - `mission_view.test.mjs` holds every goal line word for word: a changed word in `mission_goal.js` changes there too. The legs' names in it come from `PHASE_AR` /
   `PHASE_EN`, so the goal lines must use those.
+
+### After the last review (ق218)
+- m8: the heading's pause at a checkpoint ends `game.mission.checkpoint_nm` from the place where the leg changed (`S.pass`), and never begins
+  farther than `acs.nav_route_nm` from the checkpoint. Then `score.capture_s` as at any new target.
+- m8: the time at a checkpoint passed outside its ring is the last time it came abeam of the first leg (`S.cp.ab`), not the closest approach.
+- A takeoff given up in the air (phase `climb`, the heading never more than `game.mission.leg_align_deg` off the departure runway's, down and
+  slow on that runway, same heading) goes back to the phase `takeoff`; its touchdown is not kept. `S.away` marks a turn away: then it is a landing.
