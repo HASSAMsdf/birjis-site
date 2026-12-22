@@ -140,7 +140,7 @@ function uiIntroApply(){
   const fr=document.getElementById("idIFrame"); if(fr){ fr.style.width=w.toFixed(1)+"px"; fr.style.height=h.toFixed(1)+"px"; fr.style.borderRadius=r.toFixed(1)+"px"; fr.style.opacity=String(uiClamp(1-(p-0.9)*10,0,1)); }
   const it=document.getElementById("idIntro"); if(it){ const tx=p*(ph?180:150); it.style.setProperty("--idtx",tx.toFixed(1)+"vw"); it.style.setProperty("--idh",(h/2).toFixed(1)+"px"); it.style.opacity=String(uiClamp(1-(p-0.78)*4.5,0,1)); }
   if(tp) tp.style.setProperty("--idq",uiClamp((p-0.72)/0.28,0,1).toFixed(3));
-  try{ const sh=uiStageShiftVals(); GL.setZoomLive(uiLerp(ph?2.9:2.7,ph?1.75:1.18,e)); GL.setShift(sh[0]*e,sh[1]*e); GL.kick(); }catch(er){}
+  try{ const sh=uiStageShiftVals(); GL.setZoomLive(uiLerp(ph?2.9:2.7,ph?1.75:1.18,e)); GL.setShift(sh[0]*e,uiLerp(0.11,sh[1],e)); GL.kick(); }catch(er){}   /* 0.11: the aircraft starts above the title, not behind it */
 }
 function uiIntroSched(){ if(UIS.ra) return; UIS.ra=requestAnimationFrame(()=>{ UIS.ra=0; uiIntroApply(); }); }
 function uiIntroSetOpen(on){
@@ -161,7 +161,7 @@ function uiIntroBindEvents(){
     wheel:e=>{ if(!UIS.on||bw()) return; if(UIS.open){ if(e.deltaY<0&&atTop()) uiIntroSetOpen(false); else return; } e.preventDefault(); uiIntroAdd(e.deltaY*0.0011); },
     touchstart:e=>{ UIS.ty=e.touches&&e.touches[0]?e.touches[0].clientY:0; },
     touchmove:e=>{ if(!UIS.on||bw()||!UIS.ty) return; const y=e.touches[0].clientY, d=UIS.ty-y;
-      if(UIS.open){ if(d<-20&&atTop()) uiIntroSetOpen(false); else return; } e.preventDefault(); uiIntroAdd(d*(d<0?0.008:0.005)); UIS.ty=y; },
+      if(UIS.open){ if(d<-20&&atTop()) uiIntroSetOpen(false); else return; } if(e.cancelable) e.preventDefault(); uiIntroAdd(d*(d<0?0.008:0.005)); UIS.ty=y; },
     touchend:()=>{ UIS.ty=0; },
     keydown:e=>{ if(!UIS.on||UIS.open||bw()||e.ctrlKey||e.metaKey||e.altKey) return; const t=e.target, k=e.key;
       if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
@@ -234,7 +234,7 @@ body.uiStageOn{background:radial-gradient(58% 48% at 50% 46%,rgb(255 178 62 / .1
 .idIntro{position:fixed;inset:0;z-index:4;pointer-events:none;display:grid;place-items:center}
 html:not(.uiIntro) .idIntro,html:not(.uiIntro) .idSkip{display:none}
 .idIFrame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid rgb(255 255 255 / .22);box-shadow:0 0 90px rgb(255 178 62 / .2),inset 0 0 50px rgb(0 0 0 / .35)}
-.idIT{position:relative;display:grid;gap:2px;justify-items:center;margin:0;text-align:center;font-size:clamp(34px,8.5vw,76px);line-height:1.1;font-weight:800;color:#fff;text-shadow:0 6px 40px rgb(0 0 0 / .7)}
+.idIT{position:relative;top:calc(var(--idh,200px)*.46);display:grid;gap:2px;justify-items:center;margin:0;text-align:center;font-size:clamp(34px,8.5vw,76px);line-height:1.1;font-weight:800;color:#fff;text-shadow:0 6px 40px rgb(0 0 0 / .7)}
 .idIT span:first-child{transform:translateX(calc(var(--idtx,0vw)*-1))}
 .idIT span:last-child{transform:translateX(var(--idtx,0vw));background:linear-gradient(100deg,#FFD27A,#FF9A2E 55%,#FF6A4D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .idIDate,.idIHint{position:absolute;left:0;right:0;top:calc(50% + var(--idh,200px) + 14px);margin:0;text-align:center;font-size:13px}
@@ -243,6 +243,9 @@ html:not(.uiIntro) .idIntro,html:not(.uiIntro) .idSkip{display:none}
 .idSkip{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgb(255 255 255 / .22);background:rgb(9 9 11 / .6);color:#E8EFF8;font-size:13.5px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .idSkip:hover{background:rgb(255 255 255 / .14)}
 html.uiIntro .idIn{pointer-events:none}
+/* what later files put above the stage (the section cards, a copy's own card) waits until the intro is over: the intro is see-through, so both were read on top of each other (2026-12-22) */
+#tp>:is(.secv2,.gmCard){transition:opacity .35s var(--ease)}
+html.uiIntro #tp>:not(.idIntro,.idSkip,.idStage){visibility:hidden;opacity:0}
 html.uiIntro .idRail{display:none}
 body.uiStageOn .uiHome{position:relative;background:linear-gradient(180deg,transparent,#09090B 120px);padding-top:10px}
 @media (min-width:900px){

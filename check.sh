@@ -46,6 +46,7 @@ step pool   400 "node tests/smoke.js$SMOKE_ARGS"
 step pool    60 'node tests/no3d_test.js'
 step pool    50 'node scripts/deploy-check.mjs'   # the quick check before a publish: the package is whole, and the home page, the base pages, a lesson, a part and the 3D open at 390 and 1280 px
 step pool    40 'node tests/rescue_test.mjs'   # the friendly error page and its two buttons, the self-updating service worker, a dead host, no connection, an old visitor, a cut app page
+step pool    45 'node tests/first_open_test.js'   # the full Claude copy's first screen as a phone with a real graphics card shows it: the opening scene, no text on another, the first card can be pressed
 step pool    10 'node tests/ai_function_test.mjs'
 step pool    10 'node tests/account_test.mjs'
 step pool    60 'node tests/acct_page_test.js'
