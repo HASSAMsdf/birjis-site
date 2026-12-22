@@ -421,6 +421,31 @@ test("the brake check counts from the first movement: the toe brakes 1 s after r
   assert.equal(critOf(n.result(), "brake_check").rule_id, "brake_late");
 });
 
+test("the after-start list is not cut off while the pilot works on it (m1): an item every 25 s, then the mission ends game.mission.after_start_max_s after the last", () => {
+  const MAX = P.v("game.mission.after_start_max_s"), items = STRUCT.groups.flatMap((g) => g.lists).find((l) => l.id === "after_start").items.map((i) => i.id);
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m1_start" });
+  const at = { x: PK.pos[0], z: PK.pos[1], hdg: PK.hdg, park: "SET" };
+  const bare = (o) => { const s = snapOf(o); s.sys.sw["eng.mags"] = o.mags ?? "BOTH"; s.sys.out.eng.rpm = 900; Object.assign(s.sys.sw, { "elec.avn1": "OFF", "elec.avn2": "OFF", "lights.nav": "OFF" }, o.sw || {}); return s; };
+  const evs = m.begin(bare({ t: 0, ...at, mags: "START" }));
+  let t = 0;
+  const run = (s, o = {}) => { for (let i = 0; i < s * 4; i++) { t += 0.25; evs.push(...m.update(bare({ t, ...at, ...o }))); } };
+  run(6);
+  assert.equal(m.phase, "before_taxi");
+  // the avionics buses, the altimeters, the nav lights: 25 s each (looking for the switch), 75 s in all, over the 60 s
+  const sw = {};
+  run(25); sw["elec.avn1"] = "ON"; run(25, { sw }); sw["elec.avn2"] = "ON"; run(25, { sw });
+  assert.equal(m.phase, "before_taxi", `still open ${t} s into the mission: the pilot is working on the list`);
+  evs.push(...m.tick("as_altimeters"));
+  sw["lights.nav"] = "ON";
+  const t0 = t;
+  run(MAX + 15, { sw });
+  const done = kinds(evs, "mission_done")[0];
+  assert.ok(done, "a list left alone ends the mission");
+  assert.ok(done.t - t0 >= MAX && done.t - t0 <= MAX + 12, `ended ${done.t - t0} s after the last item (MAX ${MAX})`);
+  const cl = kinds(evs, "list_closed").find((e) => e.list === "after_start");
+  assert.ok(!cl.missed.includes("as_avn2") && !cl.missed.includes("as_nav_lights") && items.includes("as_nav_lights"), JSON.stringify(cl));
+});
+
 // review C-1: the mission's logbook takes its hours, air time and landings from sim/logbook.js createFlightTimer (the page's
 // logbook rule, the row game.log_min_air_s): a bounce shorter than it is air time but no landing. Before the merge the
 // mission counted every touchdown after a liftoff (2 here); it was a todo until the merge brought lane B's timer.

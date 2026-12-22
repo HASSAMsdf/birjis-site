@@ -23,7 +23,7 @@
 //   cruise        at the cruise altitude (its acs.nav_alt_ft low edge)           descent  game.mission.descent_nm from the
 //   destination   glide  only by a failure (its then)      go_around (from approach)  full throttle and climbing, when the
 //                 list has a crosswind or an approach to go back to (not a failure's glide-landing then-list)
-//   done          after preflight: boarded; before_taxi: the after-start list done (or after_start_max_s); before_takeoff:
+//   done          after preflight: boarded; before_taxi: the after-start list done (or no item in after_start_max_s); before_takeoff:
 //                 lined up; climb: at the pattern altitude (acs.pattern_alt_ft low edge); rollout: slower than slow_kt;
 //                 secure: the chocks and the pitot cover put back (install), the aircraft still secured
 //
@@ -241,7 +241,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
     walk: { seen: [], covers: coversOn, defect: DEFECT, fixed: false, boarded: false, installed: [] },
     eff: { hold: null, fail: {} }, td: false, airborne: null,
     abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, eta: null, cp: null, xtk: 0, etaWorst: null, endPos: null,
-    start: null, logbook: null, result: null, ckWait: { key: null, t0: 0 },
+    start: null, logbook: null, result: null, prog: null,
   };
 
   // the flight's clock for the logbook (sim/logbook.js, the page's rule too: review C-1), made at begin()
@@ -373,6 +373,13 @@ export function createMission({ P, missions, structure, world, controls = null, 
   function onFinal(R) { if (!R) return false; const p = rwyPlace(R, E().x_m, E().z_m); return p.along < 0 && Math.abs(p.off) <= FINAL_LAT && hdgNear(R.e.hdg, LEG); }
   const nearPark = (apt) => !!apt && (apt.parking || []).some((p) => Math.hypot(p.pos[0] - E().x_m, p.pos[1] - E().z_m) <= PARK_NEAR);
   const throttle = () => Number(SW()["eng.throttle"]) || 0;
+  // how long a list has stood still: the seconds since its last item was done, set or skipped, or since the phase began
+  // (ق196: the after-start list is never cut off while the pilot works on it)
+  function idleOf(list) {
+    const n = ck.state(list).items.filter((i) => i.done || i.preset || i.skipped).length;
+    if (!S.prog || S.prog.n !== n || S.prog.t < S.phaseT0) S.prog = { n, t: S.t };
+    return S.t - S.prog.t;
+  }
   const running = () => !!(O().eng && O().eng.running);
 
   // the aircraft secured (the IM's securing): the engine stopped, the mixture at idle cut-off, the magnetos, the battery and
@@ -407,7 +414,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
       case "glide": return false;
       case "done":
         if (prev === "preflight") return S.walk.boarded;
-        if (prev === "before_taxi") return ck.state("after_start").done || S.t - S.phaseT0 >= V("game.mission.after_start_max_s");
+        if (prev === "before_taxi") return ck.state("after_start").done || idleOf("after_start") >= V("game.mission.after_start_max_s");
         if (prev === "before_takeoff") return onGround() && onRunway(DEP) && hdgNear(DEP.e.hdg, ALIGN) && gs() < STOP;
         if (prev === "climb") return !onGround() && e.msl_ft >= tpaOf(depApt) + V("acs.pattern_alt_ft")[0];
         if (prev === "rollout") return onGround() && gs() < SLOW;
