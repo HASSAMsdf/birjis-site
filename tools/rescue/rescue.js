@@ -1,4 +1,5 @@
-/* Birjis rescue (tools/rescue/rescue.js, put inline in the pages by tools/mksite.py and tools/pages/build.mjs).
+/* Birjis rescue (tools/rescue/rescue.js, put inline in the pages by tools/mksite.py and tools/pages/build.mjs, and in the app's page
+   of the full Claude copy by tools/pages/review_book.mjs).
    Plain ES5: it must run in a browser too old for the app itself.
    - [data-rescue=reload] and [data-rescue=clear] buttons work on any page that has this script.
    - «مسح النسخة المحفوظة» removes the saved copies of the PAGES only (service worker, Cache Storage, the browser's copy of this page and its
@@ -23,13 +24,13 @@
     /* the network first: with no connection nothing is removed (this very page may be all the visitor has) */
     Promise.race([w.fetch(u[0],{cache:"reload",credentials:"same-origin"}),after(20000)]).then(function(r){ body=r.text().then(noop,noop); }).then(function(){
       var j=u.slice(1).map(function(s){ return w.fetch(s,{cache:"reload"}).then(noop,noop); }); j.push(body);
-      if(w.caches) j.push(w.caches.keys().then(function(k){ return Promise.all(k.map(function(n){ return w.caches["delete"](n); })); }).then(noop,noop));
-      if(navigator.serviceWorker) j.push(navigator.serviceWorker.getRegistrations().then(function(r){ return Promise.all(r.map(function(x){ return x.unregister(); })); }).then(noop,noop));
+      try{ if(w.caches) j.push(w.caches.keys().then(function(k){ return Promise.all(k.map(function(n){ return w.caches["delete"](n); })); }).then(noop,noop)); }catch(x){}   /* a closed frame throws */
+      try{ if(navigator.serviceWorker) j.push(navigator.serviceWorker.getRegistrations().then(function(r){ return Promise.all(r.map(function(x){ return x.unregister(); })); }).then(noop,noop)); }catch(x){}
       return Promise.race([Promise.all(j),after(60000)]).then(noop,noop);   /* a slow phone may need long for the fresh copy: then it goes on without waiting */
     }).then(go,function(){ busy=false; say("لم يصل الاتصال، فلم يُمسح شيء. تأكّد من الشبكة ثم أعد المحاولة."); });
   }
   function card(kind){ var t=TXT[kind]||TXT.server;
-    return '<div class="bjr"><img src="/logo.png" alt="" width="44" height="44" onerror="this.remove()"><h1 id="bjrT">'+t[0]+'</h1><p>'+t[1]+'</p>'
+    return '<div class="bjr"><img src="'+(w.birjisLogo||"/logo.png")+'" alt="" width="44" height="44" onerror="this.remove()"><h1 id="bjrT">'+t[0]+'</h1><p>'+t[1]+'</p>'
       +'<div class="bjrB"><button type="button" data-rescue="reload">إعادة التحميل</button><button type="button" class="g" data-rescue="clear">مسح النسخة المحفوظة</button></div>'
       /* the script ran and stopped part way: much of the app may still work, so the card can be closed */
       +(kind==="boot"&&typeof w.setTab==="function"?'<p><button type="button" class="t" data-rescue="close">أغلق الرسالة وأكمل</button></p>':"")
@@ -42,6 +43,6 @@
   d.addEventListener("click",function(ev){ var t=ev.target, a; while(t&&t.getAttribute&&!t.getAttribute("data-rescue")) t=t.parentNode;
     a=t&&t.getAttribute&&t.getAttribute("data-rescue"); if(a==="reload") go(); else if(a==="clear") clear(); else if(a==="close") hide(); });
   w.birjisRescue={card:card,show:show,clear:clear,go:go};
-  /* the self-updating service worker (/sw.js): it keeps no page, so nobody is left on an old version */
-  if("serviceWorker" in navigator&&w.isSecureContext) w.addEventListener("load",function(){ try{ navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(noop,noop); }catch(x){} });
+  /* the self-updating service worker (/sw.js): it keeps no page, so nobody is left on an old version. A Claude copy (BIRJIS_C172) has none */
+  if(!w.BIRJIS_C172&&"serviceWorker" in navigator&&w.isSecureContext) w.addEventListener("load",function(){ try{ navigator.serviceWorker.register("/sw.js",{updateViaCache:"none"}).then(noop,noop); }catch(x){} });
 })(window,document);

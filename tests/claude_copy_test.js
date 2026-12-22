@@ -1,13 +1,14 @@
 // dist/claude/ (tools/pages/review_book.mjs): the owner's full copy, opened as a Claude artifact shows it: inside a sandboxed
-// frame, under a content security policy that lets the page load its own files, cdnjs and Google Fonts and nothing else. Home's card opens
+// frame, under a content security policy that lets the page load its own files and nothing else (three.js and the fonts are inside index.html: when they
+// came from outside and did not arrive, the first thing a visitor saw was the «العرض ثلاثي الأبعاد غير متاح الآن» card). Home's card opens
 // flight.html; there the subscriber's screens are open with their texts and no server: the ladder, a briefing, the cockpit (a switch
 // moved by a real click), a free flight that flies; the way back opens the app's Cessna cockpit; every link of every page exists.
 // Real paid texts are on these pages, so this test prints none of them and its pictures are for the owner only.
 // Not in check.sh: dist/claude is built by hand.   usage: node tests/claude_copy_test.js [--shots DIR]
 const http = require('http'), fs = require('fs'), path = require('path'); let pw; try { pw = require('playwright'); } catch { pw = require('/opt/node22/lib/node_modules/playwright'); }
-const ROOT = path.dirname(__dirname), DIR = path.join(ROOT, 'dist/claude'), THREE = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
+const ROOT = path.dirname(__dirname), DIR = path.join(ROOT, 'dist/claude');
 const si = process.argv.indexOf('--shots'), SHOTS = si > 0 ? path.resolve(process.argv[si + 1]) : ''; if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
-const CSP = "default-src 'none'; script-src 'self' 'unsafe-inline' blob: https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; form-action 'none'";
+const CSP = "default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; form-action 'none'";
 const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock';
 const ck = require('./lib/ck_drive.cjs'), CJ = JSON.parse(fs.readFileSync(ROOT + '/data/cockpit-controls.json', 'utf8')), CONTROLS = Array.isArray(CJ) ? CJ : CJ.controls;
 const fails = [], oks = []; const ok = (c, m) => { (c ? oks : fails).push(m); console.log((c ? 'ok   ' : 'FAIL ') + m); };
@@ -34,12 +35,21 @@ const FILES = ['index.html', 'c172.html', 'lessons.html', 'flight.html'];
     r.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': CSP }); r.end(T[p]); });
   await new Promise((d) => srv.listen(0, '127.0.0.1', d)); const URL0 = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  // ---- the page arrives cut, or its script stops: the card with its two buttons; both open the app again and keep the visitor's data
+  { const whole = T['index.html'], up = whole.indexOf(';window.birjisUp=1;'); ok(up > 0 && !/cdnjs\.cloudflare|fonts\.googleapis/.test(whole), 'index.html: three.js and the fonts are inside it, and its script says that it started');
+    for (const [name, html, btn] of [['cut', whole.slice(0, whole.length >> 1), 'clear'], ['stopped', whole.slice(0, up) + ';throw new Error("probe")' + whole.slice(up), 'reload']]) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), pg = await ctx.newPage(), f = () => pg.frames().find((x) => x !== pg.mainFrame()); T['index.html'] = html;
+      await pg.goto(`${URL0}/viewer?to=index.html`); await pg.waitForTimeout(500);
+      const c = await f().evaluate(() => { const e = document.getElementById('bjRescue'); localStorage.setItem('birjis-v2-progress', 'kept'); return e && { h: e.querySelector('h1').textContent, b: [...e.querySelectorAll('.bjrB button')].map((x) => { const r = x.getBoundingClientRect(); return [x.textContent, r.height >= 44 && r.left >= 0 && r.right <= innerWidth]; }) }; });
+      ok(c && c.h === 'لم يكتمل فتح بيرجس' && c.b.map((x) => x[0]).join('|') === 'إعادة التحميل|مسح النسخة المحفوظة' && c.b.every((x) => x[1]), `index.html ${name}: the error card with its two buttons ${JSON.stringify(c)}`); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `390-error-${name}.png`) });
+      T['index.html'] = whole; await f().click(`[data-rescue=${btn}]`); let up1 = false; for (let i = 0; i < 100 && !up1; i++) { await pg.waitForTimeout(200); up1 = await f()?.evaluate('window.birjisUp===1&&!document.getElementById("bjRescue")').catch(() => false); }
+      ok(up1 && await f().evaluate("localStorage.getItem('birjis-v2-progress')") === 'kept', `index.html ${name}: «${btn}» opens the app, the saved progress stays`); await ctx.close(); } }
   for (const [w, h, touch] of [[1280, 800, false], [844, 390, true]]) {
     const at = `${w}x${h}`, ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), pg = await ctx.newPage(), errs = [], net = [];
     pg.on('pageerror', (e) => errs.push('page error: ' + String(e).slice(0, 200)));
-    pg.on('console', (m) => { if (m.type() === 'error' && !/focus-without-user-activation/.test(m.text())) errs.push('console: ' + m.text().slice(0, 200)); });
+    pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
     pg.on('request', (q) => { const u = q.url(); if (/^https?:/.test(u) && !u.startsWith(URL0 + '/') ? true : /\/api\//.test(u)) net.push(u); });
-    await pg.route('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: THREE }));
+    await pg.route(/cdnjs|fonts\.(googleapis|gstatic)/, (r) => r.abort());
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
     // (the message left out above is the browser's own, for a page in a frame that moves the focus before the first touch; the page goes on)
     const fr = () => pg.frame({ url: (u) => !u.pathname.startsWith('/viewer') && u.href.startsWith(URL0) }), file = () => new URL(fr().url()).pathname.slice(1);
@@ -94,7 +104,7 @@ const FILES = ['index.html', 'c172.html', 'lessons.html', 'flight.html'];
     ok(back && back.card === 1 && file() === 'index.html', `${at} «القمرة المسطّحة» opens the app's Cessna cockpit`); await shot('8-app-cockpit');
     // ---- the other two pages
     for (const [f, sel] of [['c172.html', '#v3d canvas'], ['lessons.html', '.rv-list a']]) { await pg.goto(`${URL0}/viewer?to=${f}`); ok(await until((q) => document.querySelector(q), sel) && await fr().evaluate(() => !!document.querySelector('a[href="flight.html"]')), `${at} ${f} opens, with the way to the game`); if (f === 'c172.html') await pg.waitForTimeout(1500); await shot(`9-${f.slice(0, -5)}`); }
-    const out = net.filter((u) => !/cdnjs\.cloudflare\.com\/ajax\/libs\/three\.js\/r128|fonts\.(googleapis|gstatic)\.com/.test(u));
+    const out = net;
     ok(!out.length, `${at} nothing asked from another host or a server ${out.slice(0, 3).join(' ')}`);
     ok(!errs.length, `${at} no console error ${[...new Set(errs)].slice(0, 5).join(' | ')}`);
     await ctx.close();

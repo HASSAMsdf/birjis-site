@@ -465,14 +465,27 @@ const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mj
 })();
 </script>
 `;
+// Nothing of this page comes from another address (2026-12-22: three.js and the fonts were asked from outside at the first moment, and where
+// they did not arrive the page opened on «العرض ثلاثي الأبعاد غير متاح الآن»): both are inside it. The same two buttons as the site's error page
+// (tools/rescue/) show when the page arrives cut or its script stops, and the sign-in card is off from the first line, so it never flashes.
+const THREE_JS = fs.readFileSync(path.join(ROOT, "node_modules/three/build/three.min.js"), "utf8"); if (/<\/script|<!--/i.test(THREE_JS)) throw new Error("claude copy: three.min.js cannot go inline");
+const RES = (f) => fs.readFileSync(path.join(ROOT, "tools/rescue", f), "utf8").trim();
+const RESCUE = `<style>${RES("rescue.css")}</style>
+<script>window.birjisLogo="data:image/png;base64,${fs.readFileSync(path.join(ROOT, "tools/site_static/logo.png")).toString("base64")}";
+${RES("rescue.js")}
+document.addEventListener("DOMContentLoaded",function(){ if(!window.birjisUp) birjisRescue.show("boot"); });</script>`;
 if (fs.existsSync(atlas)) { const page = fs.readFileSync(path.join(OUT, "atlas.html"), "utf8"), t = page.match(/<title>([^<]*)<\/title>\n/), at = page.lastIndexOf("</script>") + 9;
   if (!t) throw new Error("claude copy: atlas.html has no title");
-  const app = page.slice(0, at) + "\n" + APP_JS + page.slice(at);
+  const main = page.lastIndexOf("</script>", page.indexOf("window.BIRJIS_C172_REVIEW")); if (main < 1e6) throw new Error("claude copy: the app's script is not where it was");   // the app's script ends before the owner's texts
+  const app = page.slice(0, main).trimEnd() + "\n;window.birjisUp=1;\n" + page.slice(main, at) + "\n" + APP_JS + page.slice(at);
+  const gf = app.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n/), pre = app.match(/<link rel="preconnect"[^>]*>\n/g) || []; if (!gf || pre.length !== 2) throw new Error("claude copy: the app's font links are not where they were");
   fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: تطبيق عربي لتعلّم الطائرات بمجسّمات ثلاثية الأبعاد (سيسنا 172 و737 و747 وA380)، دروس، قمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. Arabic aircraft learning app with 3D models, lessons, a live Cessna 172 cockpit and a flight simulator game.")}
 <script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true};</script>
+${RESCUE}
 ${GM_CSS}
 ` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""],
-    ['const S = {ac:"a380", sel:null,', 'const S = {ac:"c172", sel:null,']], "index.html")); }
+    ['<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', `<script>${THREE_JS}</script>`], [pre[0], ""], [pre[1], ""], [gf[0], `<style id="bjF">${facesAll}</style>\n`],
+    ["const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};", "const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false, off:true};"], ['const S = {ac:"a380", sel:null,', 'const S = {ac:"c172", sel:null,']], "index.html")); }
 console.log(`claude copy (full, open): dist/claude/ ${fs.readdirSync(CL).map((f) => `${f} ${Math.round(fs.statSync(path.join(CL, f)).size / 1024)} KB`).join(", ")}`);
 
 // ---------- dist/one/birjis.html: the same four pages in ONE file that needs nothing else, not even the network (2026-12-22, the owner:
@@ -528,13 +541,11 @@ const OVER_JS = `<script>/* the one-file copy only (tools/pages/review_book.mjs)
 </script>
 `;
 if (fs.existsSync(atlas)) {
-  const app = fs.readFileSync(path.join(CL, "index.html"), "utf8"), three = fs.readFileSync(path.join(ROOT, "node_modules/three/build/three.min.js"), "utf8");
-  if (/<\/script|<!--/i.test(three)) throw new Error("one file: three.min.js cannot go inline");
-  const CDN = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', gf = app.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n/), pre = app.match(/<link rel="preconnect"[^>]*>\n/g) || [];
-  if (!gf || pre.length !== 2) throw new Error("one file: the app's font links are not where they were");
+  const app = fs.readFileSync(path.join(CL, "index.html"), "utf8");
   const at = app.indexOf(APP_JS); if (at < 0) throw new Error("one file: the app has no card script");
   let one = app.slice(0, at) + APP_JS + ["flight", "c172", "lessons"].map(packPage).join("\n") + "\n" + OVER_JS + app.slice(at + APP_JS.length);
-  one = swap(one, [[CDN, `<script>${three}</script>`], [pre[0], ""], [pre[1], ""], [gf[0], `<style id="bjF">${facesAll}</style>\n<style>#bjOver{position:fixed;inset:0;z-index:100000;background:#09090B;color:#fff;display:grid;place-items:center}#bjOver iframe{position:absolute;inset:0;width:100%;height:100%;border:0}html.bjOn{overflow:hidden}</style>\n`]], "birjis.html");
+  const F1 = `<style id="bjF">${facesAll}</style>\n`;   // three.js and the fonts are inside index.html already; the packed pages take the fonts from here
+  one = swap(one, [[F1, F1 + "<style>#bjOver{position:fixed;inset:0;z-index:100000;background:#09090B;color:#fff;display:grid;place-items:center}#bjOver iframe{position:absolute;inset:0;width:100%;height:100%;border:0}html.bjOn{overflow:hidden}</style>\n"]], "birjis.html");
   fs.writeFileSync(path.join(ONE, "birjis.html"), one);
   console.log(`one file: dist/one/birjis.html ${Math.round(Buffer.byteLength(one) / 1024)} KB`);
 }
