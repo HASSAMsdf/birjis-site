@@ -456,7 +456,11 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
       let r = null;
       for (let n = 0; n < 10; n++) {
         e.hidden = false; await wait(); if (e.hidden) continue;
-        const on = sight(), a = top(); e.hidden = true; const now = sight(); await wait(); if (!e.hidden) continue;
+        const on = sight(), a = top(); e.hidden = true; const now = sight(); await wait();
+        // with reduced motion base.css gives every property a 0.01 ms transition: the computed visibility changes with the next frame, and
+        // here a frame may take longer than one wait
+        for (let k = 0; k < 25 && e.hidden && sight(); k++) await wait();
+        if (!e.hidden) continue;
         r = { on, off: !sight(), now, by: top() - a, tries: n + 1 }; break;
       }
       return r;
