@@ -579,6 +579,51 @@ test("m8: a turn over the checkpoint, led or late, costs no heading: nothing is 
   assert.ok(lo < 0);
 });
 
+// R-MP-3 (ق216): the route goes on to its next leg abeam the fix too, where the two legs are equally far (the corner's bisector),
+// not only inside game.mission.checkpoint_nm. Before, a player 1.5 to 3 NM off, inside the ACS route limit the briefing shows, had the
+// whole second leg judged against the first one
+test("m8: a checkpoint passed abeam, on either side and inside the route's limit, is passed: the distance off, the heading and the time are judged against the leg being flown (made-up snapshots, R-MP-3)", (tc) => {
+  const NM = 1852, CRZ = P.v("game.mission.cruise_ft"), LIM = P.v("acs.nav_route_nm"), fix = W.intersections.find((x) => x.ident === "XKAMR").pos, to = W.airports.find((a) => a.ident === "XNKL").pos, v = (110 * NM) / 3600;
+  // off: NM to the right of the first course (outside the turn), minus: inside it; lead: the turn begun this far before abeam (NM);
+  // late: minutes lost on the first leg; wrong: this many degrees off on the second leg for a while
+  const fly = ({ off, lead = 0, late = 0, wrong = 0, from = 3000 }) => {
+    const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m8_trip" });
+    const evs = m.begin(snapOf({ t: 0, x: -750, z: 0, hdg: 90 }));
+    let t = 0, x = -740, z = 0, hdg = 90, leg2 = false, lost = late * 60;
+    const put = (o, s) => { for (let i = 0; i < s * 4; i++) { t += 0.25; evs.push(...feed(m, [{ ...o, x, z, hdg, t }])); } };
+    put({ gs: 20, thr: 1 }, 3); x = from; z = off * NM; put({ agl: 100, thr: 1, vs: 700, gs: 80 }, 3);   // the climb already beside the course
+    while (t < 1500 && m.phase !== "descent") {
+      if (!leg2 && x > fix[0] - lead * NM) leg2 = true;
+      const g = leg2 ? to : [x + 9999, off * NM];
+      const want = ((Math.atan2(g[0] - x, -(g[1] - z)) * 180) / Math.PI + 360) % 360 + (leg2 && z < -3 * NM && z > -5 * NM ? wrong : 0), e = ((want - hdg + 540) % 360) - 180;
+      hdg = (hdg + Math.max(-0.75, Math.min(0.75, e)) + 360) % 360;
+      x += v * 0.25 * Math.sin((hdg * Math.PI) / 180); z -= v * 0.25 * Math.cos((hdg * Math.PI) / 180); t += 0.25;
+      if (lost && x > 9000) { t += lost; lost = 0; }
+      evs.push(...feed(m, [{ x, z, hdg, t, msl: CRZ, gs: 110, kias: 100 }]));
+    }
+    assert.equal(m.phase, "descent");
+    feed(m, [{ x, z, hdg, t: t + 0.25, msl: CRZ, gs: 110, kias: 100 }]);
+    const r = m.result(), c = (id) => critOf(r, id);
+    tc.diagnostic(`${off} NM${lead ? `, the turn ${lead} NM early` : ""}${late ? `, ${late} min lost` : ""}${wrong ? `, ${wrong}° wrong` : ""}: ${["nav_route", "nav_hdg", "nav_eta"].map((id) => `${id} ${c(id).measured} ${c(id).rule_id}`).join(", ")}`);
+    return { route: c("nav_route"), hdg: c("nav_hdg"), eta: c("nav_eta") };
+  };
+  for (const off of [1.1, 1.5, 2, 2.5, 2.9, -1.1, -1.5, -2, -2.5]) for (const lead of off > 0 ? [0, 0.35] : [0]) {
+    const r = fly({ off, lead });
+    assert.ok(r.route.pass && r.route.measured <= Math.abs(off) + 0.05 && r.route.measured >= Math.abs(off) - 0.05, `${off} NM off: the worst distance is the aircraft's own, ${r.route.measured} NM`);
+    assert.deepEqual([r.hdg.pass, r.hdg.deducted], [true, 0], `${off} NM off, the turn ${lead} NM before abeam: the heading ${r.hdg.measured} ${r.hdg.limit}`);
+    assert.ok(r.hdg.n > 1000, "both legs' headings are judged");
+    assert.ok(r.eta.pass && Math.abs(r.eta.measured) <= 1, `${off} NM off, on time: ${r.eta.measured} min`);
+  }
+  // what is wrong still costs: too far off, a wrong heading on the second leg, the minutes lost on the way
+  const far = fly({ off: LIM + 0.5 }), hdg = fly({ off: 2, wrong: P.v("acs.nav_hdg_deg")[1] + 15 }), late = fly({ off: 2, late: P.v("acs.nav_eta_min") + 1 });
+  assert.deepEqual([far.route.pass, far.route.rule_id, far.route.measured], [false, "over_limit", LIM + 0.5]);
+  assert.deepEqual([hdg.hdg.pass, hdg.hdg.rule_id], [false, "out_of_band"], "the second leg's heading is judged against the second leg");
+  assert.ok(late.eta.pass === false && late.eta.measured > P.v("acs.nav_eta_min") && late.eta.measured < P.v("acs.nav_eta_min") + 1.6, `late by ${late.eta.measured} min`);
+  // the cruise altitude reached only after the fix: the second leg from there, and no time to a fix already behind
+  const past = fly({ off: 0.5, from: fix[0] + 2 * NM });
+  assert.deepEqual([past.eta.rule_id, past.hdg.pass, past.route.pass], ["not_judged", true, true]);
+});
+
 test("a go-around from a straight-in (m5d, made-up snapshots) is one go-around: the phase does not flicker back to the approach while the aircraft climbs away along the final", () => {
   const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m5d_xwind" });
   const evs = m.begin(snapOf({ t: 0, x: 6000, z: 0, hdg: 270, agl: 900 }));

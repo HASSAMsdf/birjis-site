@@ -242,7 +242,8 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     let inside, dev, limit, mid, b = null;
     if (d.kind === "band") {
       b = bandOf(d, s);
-      if (!b) { st.last = null; return endRun(st, s.t); }   // no target (a turn between two courses): nothing to judge
+      // no target (a turn between two courses): nothing to judge, and the next one is captured anew (ق216)
+      if (!b) { st.last = null; if (d.capture) { st.captured = false; st.t0 = s.t; } return endRun(st, s.t); }
       if (d.angle) {
         const r = wrap180(v - b.mid);
         inside = r >= b.tol[0] && r <= b.tol[1];

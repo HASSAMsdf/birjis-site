@@ -466,26 +466,36 @@ export function createMission({ P, missions, structure, world, controls = null, 
     S.crs = r1(crs);
     if (scorer) { scorer.target("hdg_deg", S.crs); scorer.phase([]); scorer.phase(["cruise"]); }
     const d = Math.hypot(b[0] - E().x_m, b[1] - E().z_m), v = Math.max(1, gs()) * M_PER_NM / 3600;
-    S.eta = ROUTE[i].fix ? S.t + d / v : null;
+    S.eta = ROUTE[i].fix && !passed(i) ? S.t + d / v : null;
   }
+  // the corner at route point i: how far (m) the aircraft is past it along the leg that ends there and along the leg that begins there.
+  // The two together reach 0 where the legs are equally far, on either side (the corner's bisector): the point is passed (ق216)
+  function corner(i) {
+    const unit = (a, b) => { const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / n, (b[1] - a[1]) / n]; };
+    const f = ROUTE[i].pos, x = E().x_m - f[0], z = E().z_m - f[1], u1 = unit(legFrom(i), f), u2 = ROUTE[i + 1] ? unit(f, ROUTE[i + 1].pos) : u1;
+    return [x * u1[0] + z * u1[1], x * u2[0] + z * u2[1]];
+  }
+  const passed = (i) => { const [a, b] = corner(i); return a + b >= 0; };
   // The checkpoint's passage is the closest approach inside checkpoint_nm (over the fix, or where the turn toward the
-  // next one began): the time then, plus what was left at the groundspeed, against the leg's ETA (minutes late). The
+  // next one began); farther off, abeam of it, where the next leg is as near as this one (corner, ق216). The time of the closest
+  // approach, plus what was left at the groundspeed (abeam: along the leg), against the leg's ETA (minutes late). The
   // next leg starts there, and the cross-track is measured against the leg being flown (the passage first).
   function legTrack() {
     let L = ROUTE[S.leg];
     if (!L) return;
-    const d = Math.hypot(L.pos[0] - E().x_m, L.pos[1] - E().z_m);
-    if (L.fix && S.cp && d > S.cp.d) {
-      const late = r1((S.cp.t + S.cp.d / (Math.max(1, S.cp.gs) * M_PER_NM / 3600) - S.eta) / 60);
-      if (S.etaWorst === null || Math.abs(late) > Math.abs(S.etaWorst)) S.etaWorst = late;
+    const d = Math.hypot(L.pos[0] - E().x_m, L.pos[1] - E().z_m), ring = V("game.mission.checkpoint_nm") * M_PER_NM;
+    if (L.fix && (!S.cp || d <= S.cp.d)) S.cp = { d, t: S.t, gs: gs(), left: d <= ring ? d : Math.max(0, -corner(S.leg)[0]) };
+    if (L.fix && (S.cp.d <= ring ? d > S.cp.d : passed(S.leg))) {
+      const late = S.eta === null ? null : r1((S.cp.t + S.cp.left / (Math.max(1, S.cp.gs) * M_PER_NM / 3600) - S.eta) / 60);
+      if (late !== null && (S.etaWorst === null || Math.abs(late) > Math.abs(S.etaWorst))) S.etaWorst = late;
       if (S.leg + 1 >= ROUTE.length) { S.cp = null; S.leg = ROUTE.length; return; }
       startLeg(S.leg + 1);
       L = ROUTE[S.leg];
-    } else if (L.fix && d <= V("game.mission.checkpoint_nm") * M_PER_NM && (!S.cp || d <= S.cp.d)) S.cp = { d, t: S.t, gs: gs() };
-    // inside the ring of a checkpoint (ahead or just passed) the aircraft is turning from one course to the next, led or
-    // begun overhead: no heading is judged there (ق196)
-    const ring = V("game.mission.checkpoint_nm") * M_PER_NM;
-    const near = [S.leg - 1, S.leg].some((i) => ROUTE[i] && ROUTE[i].fix && Math.hypot(ROUTE[i].pos[0] - E().x_m, ROUTE[i].pos[1] - E().z_m) <= ring);
+    }
+    // at the corner of a checkpoint (ahead or just passed) the aircraft is turning from one course to the next, led or begun
+    // overhead: no heading is judged inside its ring (ق196), nor abeam of it, with the ring's margin on both legs, nor inside the
+    // turn where both legs are beside the aircraft (ق216)
+    const near = [S.leg - 1, S.leg].some((i) => { if (!ROUTE[i] || !ROUTE[i].fix) return false; const [a, b] = corner(i); return (a >= -ring && b <= ring) || (a < 0 && b > 0); });
     if (scorer) scorer.target("hdg_deg", near ? null : S.crs);
     const a = legFrom(S.leg), b = L.pos, dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1;
     S.xtk = Math.max(S.xtk, Math.abs(((E().x_m - a[0]) * dz - (E().z_m - a[1]) * dx) / n));
