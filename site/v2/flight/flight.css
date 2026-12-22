@@ -46,6 +46,10 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the mode box (modes.js): classes, not style attributes, in the HTML it writes */
 .fl-modebox .fl-flush{margin-block-start:0}
 .fl-modebox .fl-qz-en{text-align:end}
+/* a slider of «محاكاة»: its name with the unit and the value on one line, the slider under them (each was a line of its own) */
+.fl-modebox .sims .field{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.fl-modebox .sims .field output{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.fl-modebox .sims .field input{flex:1 0 100%;min-inline-size:0;padding:0}
 .fl-toast bdi{white-space:nowrap}   /* a Latin name (an annunciation) is never split across two lines */
 .fl-toast bdi.fl-list{white-space:normal}   /* a list of them may wrap between two names */
 @media (orientation:landscape){
