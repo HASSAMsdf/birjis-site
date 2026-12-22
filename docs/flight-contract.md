@@ -3224,7 +3224,9 @@ step <first|pool|last> <seconds> '<command>'     one line per step: a new test i
   card closes. `.fl-walk-acts` is sticky at the card's foot, after the status line in the DOM. `showWhy()` after an action scrolls the
   reason and the status line whole above it; `openCard()` starts at the card's top.
 - A card that scrolls over the canvas keeps a ground of 98.5 % (`.fl-walk-card,.fl-radio,.fl-stage .fl-card`): with a wholly opaque
-  one Chromium counts the full length of the scrolled content as covered and leaves the canvas undrawn below the card.
+  one Chromium counts the full length of the scrolled content as covered and leaves the canvas undrawn below the card. Measured with
+  the headless Chromium at 844x390, at a device pixel ratio of 1 and of 2: 100 % of the band under the card at 100 %, 0 % at 98.5 %.
+  Only a picture of the whole page shows it: with `screenshot({ clip })` the browser draws the band.
 - `samplerSVG` / `dipstickSVG` carry `direction="ltr"`: the `dir` attribute does nothing on an `<svg>`.
 
 ### Names, news and focus (ق203)
