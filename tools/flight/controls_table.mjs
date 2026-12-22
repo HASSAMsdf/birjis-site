@@ -60,6 +60,74 @@ const NOTE_AR = {
   "MET switch, each half separately": "مفتاح الموازنة الكهربائية، كل نصف وحده",
   "flight director activation table": "جدول تشغيل موجّه الطيران",
 };
+// what the flight test saw some seconds after a control was used ("aircraft" in docs/controls-air-check.json, by its own words):
+// [kind, our words]. Only the kind "aircraft" (its motion or its engine) is told as the aircraft's own reaction; "screen", "lamp",
+// "load" (electric), "fuel" and "none" (nothing changes, as it should) are told as what they are (ق217). Words that are not here
+// stop the generator
+const CAPTURE = "يلتقط الطيار الآلي الارتفاع المختار ويثبت عليه", BUG = "بالضغط تأتي العلامة إلى الاتجاه الحالي، وبالتدوير يتبعها الطيار الآلي في HDG ويستوي عليها";
+const LIT = "يُرى مضاءً من الخارج في الليل، ولا يضيء معه ضوء آخر", MFD_OFF = "تنطفئ شاشة MFD وتبقى شاشة PFD", PFD_OFF = "مع سحب قاطع PFD الأساسي تنطفئ شاشة PFD وتبقى شاشة MFD";
+export const REACT_AR = {
+  "ALT holds the height while the flaps go down (left alone the aircraft balloons)": ["aircraft", "يبقى الارتفاع ثابتاً مع أن القلابات تنزل"],
+  "engaged in a small bank: the autopilot levels the wings": ["aircraft", "يستوي الجناحان من ميلان صغير"],
+  "APR on the ILS, 120 m to the side: joins the localizer and flies down the glide slope": ["aircraft", "تنضم إلى مسار ILS وتنزل على مسار الانحدار"],
+  "BC from the other side, 150 m off: joins and tracks the back course": ["aircraft", "تنضم إلى المسار الخلفي وتتبعه"],
+  "DN five times in VS: descends at 500 ft a minute": ["aircraft", "تنزل بالمعدل الذي ضُبط في VS"],
+  "the flight director alone shows its bars and does not steer": ["none", "تظهر أشرطة موجّه الطيران فقط، ولا يقود الطائرة"],
+  "FLC with full power: climbs at the airspeed it holds": ["aircraft", "تصعد وتثبت على السرعة المختارة"],
+  "HDG with the autopilot: turns to the bug and rolls out on it": ["aircraft", "تدور إلى علامة الاتجاه وتستوي عليها"],
+  "NAV on the VOR: turns and flies to the station along the course": ["aircraft", "تدور وتطير إلى محطة VOR على المسار"],
+  "UP in VS raises the climb a hundred feet a minute a press": ["aircraft", "يزيد معدل الصعود مع كل ضغطة في VS"],
+  "VNV with a height on the next waypoint: descends on the profile and levels there": ["aircraft", "تنزل على المسار العمودي وتستوي على ارتفاع النقطة"],
+  "VS with UP five times: climbs at 500 ft a minute": ["aircraft", "تصعد بالمعدل الذي ضُبط"],
+  "the selected altitude is captured and held": ["aircraft", CAPTURE],
+  "pulled: the airspeed and the altimeter read a little high, the aircraft itself does not move": ["none", "تقرأ السرعة والارتفاع أعلى قليلاً، والطائرة نفسها لا تتحرك"],
+  "pressed in a turn: the autopilot lets go, the aircraft goes on turning past the bug": ["aircraft", "يترك الطيار الآلي القيادة فتكمل دورانها وتتجاوز العلامة"],
+  "off with the essential PFD breaker out: the PFD goes dark, the MFD stays": ["screen", PFD_OFF],
+  "OFF: the MFD goes dark, the PFD stays": ["screen", MFD_OFF],
+  "OUT: the MFD goes dark, the PFD stays": ["screen", MFD_OFF],
+  "on at night: seen lit from outside, and only that light": ["lamp", LIT],
+  "on at night: seen lit from outside in front, and only that light": ["lamp", LIT],
+  "pulled alone the PFD lives on its second feed; with both out it goes dark": ["screen", "إذا سُحب وحده تبقى شاشة PFD على تغذيتها الثانية، ومع سحب القاطعين تنطفئ"],
+  "pulled with the autopilot on: it lets go and the bank stays": ["aircraft", "يترك الطيار الآلي القيادة ويبقى الميلان كما هو"],
+  "pulled: the flap lever moves nothing": ["none", "ذراع القلابات لا يحرّك القلابات والقاطع مسحوب"],
+  "the course knob pushed sets the course to the station, and NAV flies it": ["aircraft", "بالضغط يصير المسار نحو المحطة، ويطير عليه الطيار الآلي في NAV"],
+  "held: the pilot flies by hand, let go the autopilot holds the new attitude (without it the autopilot comes back to the old one)": ["aircraft", "يطير الطيار بيده ما دام الزر ممسوكاً، وعند تركه يثبت الطيار الآلي على الوضع الجديد"],
+  "10 degrees: the aircraft balloons and slows": ["aircraft", "ترتفع وتبطئ عند إنزال القلابات"],
+  "LEFT: only that tank empties, the engine runs on": ["fuel", "يفرغ الخزان المختار وحده والمحرك يستمر"],
+  "RIGHT: only that tank empties, the engine runs on": ["fuel", "يفرغ الخزان المختار وحده والمحرك يستمر"],
+  "closed: the engine runs on the fuel left in the line, then stops and the aircraft sinks": ["aircraft", "عند الإغلاق يستمر المحرك على ما بقي في الأنبوب ثم يقف وتنزل"],
+  "open again: the windmilling engine starts": ["aircraft", "عند الفتح يعود المحرك"],
+  "go-around: the autopilot lets go and the bars ask for the climb; engaged again with full power it flies it": ["aircraft", "يترك الطيار الآلي القيادة وتطلب الأشرطة الصعود، وعند إعادة وصله مع كامل القدرة تصعد"],
+  "pushed the bug comes to the heading; turned, the autopilot in HDG follows it and rolls out on it": ["aircraft", BUG],
+  "one magneto (L): the engine goes on with a small drop": ["aircraft", "على مغنيط واحد يستمر المحرك مع هبوط قليل في الدورات"],
+  "one magneto (R): the engine goes on with a small drop": ["aircraft", "على مغنيط واحد يستمر المحرك مع هبوط قليل في الدورات"],
+  "OFF: the engine stops, the aircraft sinks": ["aircraft", "عند الإطفاء يقف المحرك وتنزل"],
+  "the alternator half off: the battery feeds the bus and runs down, the panel warns": ["load", "البطارية تغذّي الكهرباء وتفرغ، وتظهر التنبيهات"],
+  "both masters off: the MFD goes dark, the autopilot lets go, the PFD lives on the standby battery and the engine runs on its magnetos": ["screen", "مع إطفاء المفتاحين تنطفئ شاشة MFD ويترك الطيار الآلي القيادة، وتبقى شاشة PFD على البطارية الاحتياطية والمحرك على المغنيطين"],
+  "both halves NOSE UP for a second: the wheel turns and stops when let go, the aircraft pitches up": ["aircraft", "بالنصفين معاً ترتفع المقدمة، وتقف العجلة عند الترك"],
+  "both halves NOSE DN for a second: the wheel turns and stops when let go, the aircraft pitches down": ["aircraft", "بالنصفين معاً تنخفض المقدمة، وتقف العجلة عند الترك"],
+  "idle cut-off: the engine stops, the propeller windmills and drags, the aircraft sinks": ["aircraft", "عند القطع يقف المحرك وتنزل"],
+  "rich again: the windmilling engine starts": ["aircraft", "عند الإغناء يعود المحرك"],
+  "set in the air it changes nothing": ["none", "في الجو لا تغيّر شيئاً"],
+  "set while rolling on the runway it brakes the wheels": ["aircraft", "تبطئ على المدرج"],
+  "right rudder: the nose yaws right and the ball goes left": ["aircraft", "تنحرف المقدمة مع الدفّة وتخرج كرة الانزلاق"],
+  "the toe brake in the air changes nothing": ["none", "فرامل القدم في الجو لا تغيّر شيئاً"],
+  "rolling on the runway the left toe brake slows the aircraft and swings it left": ["aircraft", "على المدرج الفرامل اليسرى تبطئها وتديرها يساراً"],
+  "both brakes slow it straight ahead": ["aircraft", "والاثنتان تبطئانها على خط مستقيم"],
+  "on: its current is on the bus; no ice in this model, so the airspeed does not change": ["load", "يسحب تياره من الكهرباء، ولا جليد في هذا النموذج فلا تتغير السرعة"],
+  "then the standby battery off: the PFD goes dark too": ["screen", "بعد إطفاء المفتاحين تنطفئ شاشة PFD أيضاً"],
+  "closed: the revolutions and the thrust fall, the aircraft slows and sinks": ["aircraft", "عند إغلاقه تبطئ وتنزل"],
+  "full: the revolutions and the thrust rise, the aircraft climbs": ["aircraft", "عند فتحه كاملاً تصعد"],
+  "the wheel nose up: the aircraft pitches up and climbs hands off": ["aircraft", "ترتفع المقدمة وتصعد والمقود متروك"],
+  "the wheel nose down: the aircraft pitches down and descends hands off": ["aircraft", "تنخفض المقدمة وتنزل والمقود متروك"],
+  "pulled the nose rises, turned right the aircraft rolls right": ["aircraft", "بسحبه ترتفع المقدمة، وبتدويره تميل"],
+};
+// the kinds of what was seen after a control: ["aircraft", ...]; and its words for the row
+export const reactKinds = (f) => (f && f.aircraft || []).map((t) => { if (!REACT_AR[t]) throw new Error(`REACT_AR has no words for "${t}"`); return REACT_AR[t][0]; });
+const reactAr = (f) => {
+  const k = reactKinds(f), say = (own) => [...new Set(f.aircraft.filter((_, i) => (k[i] === "aircraft") === own).map((t) => REACT_AR[t][1]))].join("؛ "), a = say(true), b = say(false);
+  return [a && `والطائرة نفسها تستجيب: ${a}`, b && `وأثره: ${b}`].filter(Boolean).map(bdiLatin);
+};
 const DOCS = [
   [/^CRG 190-00384-13B\s*/, () => "دليل الطيار المختصر (<bdi>CRG 190-00384-13B</bdi>)"],
   [/^IM 172S NAV III r3 Supplement (\d+)\s*/, (m) => `دليل المعلومات، الملحق ${m[1]}`],
@@ -144,8 +212,8 @@ export function buildTable() {
   L.push("# جدول عناصر قمرة سيسنا <bdi>172S</bdi> (لوحة <bdi>G1000</bdi>)", "");
   L.push("> للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.", ">");
   L.push("> ملف مولَّد: يكتبه <bdi>`node tools/flight/controls_table.mjs`</bdi> من <bdi>`data/cockpit-controls.json`</bdi> و<bdi>`docs/controls-check.json`</bdi>، فلا يُعدَّل باليد.", ">");
-  const on = (re) => op.filter((c) => FL[c.id].variants.some((v) => re.test(v))), react = op.filter((c) => FL[c.id].aircraft);
-  L.push(`> **عمود «يشتغل بالطيران؟» من صفحة الطيران نفسها** (<bdi>\`tests/flight_controls_air_test.js\`</bdi>، ونتيجته في <bdi>\`docs/controls-air-check.json\`</bdi>): كل عنصر يُشغَّل بضغطة أو سحبة حقيقية في متصفح والطائرة تطير على نموذج الطيران (كل عنصر يبدأ من نفس الحالة: ${NF.format(FLY_FT)} قدم)، ثم يُحكم على أثره بنفس حَكَم فحص القمرة. ${on(/^2017/).length} عنصراً على لوحة 2017–2022 و${on(/^2023/).length} على لوحة 2023 وما بعدها، و${on(/touch/).length} منها باللمس على شاشة بمقاس الجوال، و${react.length} فُحص معها رد فعل الطائرة نفسها بعد ثوانٍ. المتصفح على حاسبة برسم برمجي، ولم يُجرَّب على هاتف حقيقي.`, "");
+  const on = (re) => op.filter((c) => FL[c.id].variants.some((v) => re.test(v))), react = op.filter((c) => FL[c.id].aircraft), own = react.filter((c) => reactKinds(FL[c.id]).includes("aircraft"));
+  L.push(`> **عمود «يشتغل بالطيران؟» من صفحة الطيران نفسها** (<bdi>\`tests/flight_controls_air_test.js\`</bdi>، ونتيجته في <bdi>\`docs/controls-air-check.json\`</bdi>): كل عنصر يُشغَّل بضغطة أو سحبة حقيقية في متصفح والطائرة تطير على نموذج الطيران (كل عنصر يبدأ من نفس الحالة: ${NF.format(FLY_FT)} قدم)، ثم يُحكم على أثره بنفس حَكَم فحص القمرة. المنزلقات (الخانق والخليط والموازنة والصوت والإضاءة والهواء) تُسحب من مقبضها إلى طرفيها، ويُضغط معها زرّا − و+. ${on(/^2017/).length} عنصراً على لوحة 2017–2022 و${on(/^2023/).length} على لوحة 2023 وما بعدها، و${on(/touch/).length} منها باللمس على شاشة بمقاس الجوال، و${react.length} فُحص ما يحدث بعدها بثوانٍ: ${own.length} منها تستجيب لها الطائرة نفسها (حركتها أو محركها)، و${react.length - own.length} أثرها شيء آخر مكتوب في صفها (شاشة تنطفئ، ضوء يُرى من الخارج، كهرباء، وقود، أو لا تغيّر شيئاً على حركة الطائرة). المتصفح على حاسبة برسم برمجي، ولم يُجرَّب على هاتف حقيقي.`, "");
   L.push("## الأعداد", "");
   L.push("| البند | العدد |", "|---|---|");
   L.push(`| كل العناصر | ${rows.length} (نسخة 2017–2022: ${inV("2017-2022")}، نسخة 2023 وما بعدها: ${inV("2023+")}) |`);
@@ -167,7 +235,7 @@ export function buildTable() {
       const name = `${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>${c.variant ? `<br>(${ONLY[c.variant]})` : ""}${c.confirmed === false ? "<br>**يحتاج تأكيد**" : c.confirm_why ? "<br>تفصيل مفترض" : ""}`;
       const yes = (r, air) => r.ok ? (ro ? `لا يُشغَّل، ليس زراً: ${bdiLatin(factTxt(READ_ONLY_AR[c.id]))}. يعرض قراءته${air ? " بالجو" : ""}: نعم` : "نعم") : `لا: <bdi>${factTxt(r.how)}</bdi>`;
       // in flight, on the flight page: yes, with what else was tried (touch, the aircraft's own reaction), or no and why
-      const f = FL[c.id], more = f ? [f.variants.some((v) => /touch/.test(v)) ? "وباللمس على مقاس الجوال" : "", f.aircraft ? "والطائرة نفسها تستجيب كما يجب" : ""].filter(Boolean) : [];
+      const f = FL[c.id], more = f ? [f.variants.some((v) => /touch/.test(v)) ? "وباللمس على مقاس الجوال" : "", ...(f.aircraft ? reactAr(f) : [])].filter(Boolean) : [];
       const fly = ro ? yes(k.air, true) : f.ok ? `نعم${more.length ? `، ${more.join("، ")}` : ""}` : `لا: <bdi>${factTxt(f.why)}</bdi>`;
       L.push(`| ${cell(name)} | ${cell(fn(c.fn_ar))} | ${cell(yes(k.cockpit, false))} | ${cell(fly)} | ${cell(sourceAr(c.src))} |`);
     }
