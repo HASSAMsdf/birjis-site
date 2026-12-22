@@ -1531,7 +1531,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     if (!S.fly) return;
     if (S.walkUI) { if (S.walkUI.isOpen && !walkAllowed()) walkClose(); applyWalk(); syncWalkBtn(); }
     const slow = !!S.slow.slow && !S.crash && !S.rotate;
-    if (slow !== S.slowShown) { S.slowShown = slow; const b = app.querySelector("[data-slow]"); if (b) b.hidden = !slow; }
+    if (slow !== S.slowShown) { S.slowShown = slow; const b = app.querySelector("[data-slow]"); if (b) { b.hidden = !slow; if (slow) b.dataset.kept = ""; } }   // kept: its row stays, so the sheet under a finger does not jump each time it comes (ق192)
     const E = loop.env || {};
     const parts = stateParts({ crashed: !!S.crash, paused: loop.paused, rotate: !!S.rotate, onGround: !!E.onGround, park: sys.sw["ctl.park"] === "SET" });
     const sig = `${partsText(parts)}|${loop.paused}`;

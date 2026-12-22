@@ -291,14 +291,12 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
       }
       if (!w) return { why: 'no sheet' };
       if (w === 'tile') {
-        const p = await at(pg, TILE(c.id));
-        if (!p || !p.free) return { why: 'its tile is covered' };
-        await click(pg, p);
+        const cw = await clickIn(pg, TILE(c.id), 0, key, c.id);
+        if (cw) return { why: `its tile is ${cw}` };
         return (await is(g.v)) ? { via: 'tile' } : { why: `tile: ${key} ${await swv(pg, key)}, want ${g.v}` };
       }
-      const i = await posIdx(pg, c.id, kind === 'detents' ? `${g.v}°` : String(g.v)), p = i < 0 ? null : await at(pg, `${SEC(c.id)} .fl-pos .fl-big`, i);
-      if (!p || !p.free) return { why: `its ${g.v} is ${p ? 'covered' : 'missing'}` };
-      await click(pg, p);
+      const i = await posIdx(pg, c.id, kind === 'detents' ? `${g.v}°` : String(g.v)), cw = i < 0 ? 'missing' : await clickIn(pg, `${SEC(c.id)} .fl-pos .fl-big`, i, key, c.id);
+      if (cw) return { why: `its ${g.v} is ${cw}` };
       return (await is(g.v)) ? { via: 'sheet position' } : { why: `sheet: ${key} ${await swv(pg, key)}, want ${g.v}` };
     }
     return { why: `unknown gesture ${g.g}` };
@@ -441,11 +439,30 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
     // hand is
     await restore(pg); await gesture(pg, yoke, { g: 'pad', v: [0, 0.5] });
     const b0 = await swv(pg, 'ctl.yoke'), top = () => ev(pg, () => document.querySelector('.fl-sec[data-id="yoke"] .fl-pad').getBoundingClientRect().top);
-    const t0 = await top(); await ev(pg, () => { const e = document.querySelector('[data-slow]'); e.hidden = !e.hidden; }); const t1 = await top();
+    const badge = () => ev(pg, () => { const e = document.querySelector('[data-slow]'), on = e.getBoundingClientRect().height > 0; e.style.setProperty('display', on ? 'none' : 'block', 'important'); });
+    const t0 = await top(); await badge(); const t1 = await top();
     await move(pg, { x: pg._padAt.x + 1, y: pg._padAt.y + 0.25 * pg._padAt.h }); await pg.waitForTimeout(40);
     const b1 = await swv(pg, 'ctl.yoke');
-    await ev(pg, () => { const e = document.querySelector('[data-slow]'); e.hidden = !e.hidden; }); await gesture(pg, yoke, { g: 'pad', v: null });
+    await ev(pg, () => { document.querySelector('[data-slow]').style.removeProperty('display'); }); await gesture(pg, yoke, { g: 'pad', v: null });
     ok(Math.abs(t1 - t0) > 10 && Math.abs(b1[0] - b0[0]) < 0.03, `live yoke sheet: the sheet moved ${r1(t1 - t0, 1)} px under the held pad and the yoke stayed (${b0[0].toFixed(2)} → ${b1[0].toFixed(2)})`);
+    // the badge of a slow page comes and goes with the frames: once it has come, its row stays, so the buttons under a finger do not move
+    await restore(pg); await ev(pg, () => { window.__gap = 300; window.__sim.resume(); });
+    const came = await until(pg, () => !document.querySelector('[data-slow]').hidden, null, 30000);
+    await openIn(pg, byId.get('throttle'));
+    // it must be in sight, then gone from sight, and still marked hidden when measured (the page may bring it back in between: again)
+    const bd = await ev(pg, async () => {
+      const e = document.querySelector('[data-slow]'), top = () => document.querySelector('.fl-sec[data-id="throttle"] .fl-step').getBoundingClientRect().top;
+      const sight = () => { const s = getComputedStyle(e); return s.display !== 'none' && s.visibility === 'visible'; }, wait = () => new Promise((r) => setTimeout(r, 120));
+      let r = null;
+      for (let n = 0; n < 10; n++) {
+        e.hidden = false; await wait(); if (e.hidden) continue;
+        const on = sight(), a = top(); e.hidden = true; const now = sight(); await wait(); if (!e.hidden) continue;
+        r = { on, off: !sight(), now, by: top() - a, tries: n + 1 }; break;
+      }
+      return r;
+    }) || { on: false, off: false, by: NaN };
+    await ev(pg, () => { window.__gap = 0; }); await pause(pg); await closeAll(pg);
+    ok(came && bd.on && bd.off && Math.abs(bd.by) < 1, `live: the badge of a slow page goes (in sight ${bd.on}, then ${!bd.off}; try ${bd.tries}) and the sheet's buttons stay where they were (moved ${r1(bd.by, 1)} px)`);
     // the trimmed flight after a touch of the yoke's sheet: the wings stay level hands off (a yoke left at 0 rolls into a spiral)
     await restore(pg); await gesture(pg, yoke, { g: 'pad', v: [0, 0.02] }); await gesture(pg, yoke, { g: 'pad', v: null });
     const y2 = await fly(pg, 60);

@@ -225,6 +225,8 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the «slower than real time» badge (ق161): a small status line in the flight bar, its own row when the bar wraps */
 .fl-slow{flex-basis:100%;margin:0;padding-block:2px;padding-inline:10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--warn) 60%,transparent);background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--ink);font-size:13px;line-height:1.5;text-align:center;letter-spacing:0}
 .fl-slow[hidden]{display:none}
+/* once it has come in this flight its row stays: a slow page brings it and takes it away again and again, and the buttons below must not move */
+.fl-slow[hidden][data-kept]{display:block!important;visibility:hidden}
 /* the pilot's logbook (ق165, logbook_view.js): totals, a table of the missions, the last flights, the old app's rows */
 .fl-log{display:grid;gap:12px;letter-spacing:0}
 .fl-log h2{margin:0;font-size:22px}
