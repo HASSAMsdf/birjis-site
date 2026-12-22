@@ -278,6 +278,12 @@ function measuredHTML(c, P) {
   if (id.startsWith("chk.")) return isNum(c.measured) ? `${ltr(NF0.format(c.measured))} فاتك` : "—";
   if (id === "crash") return c.measured ? ltr(String(c.measured)) : "—";
   const d = CRITERIA[id] || {};
+  if (d.kind === "event" && !d.limit) {   // no limit beside it, so the row says itself what the number is (a stall has none: R-MP-5)
+    const v = span(c.measured), n = (row) => ltr(`${v} ${unitOf(P, row)}`);
+    if (v == null) return "—";
+    return id === "excursion" || id === "taxi_excursion" ? `السرعة ${n("limit.excursion_kt")} حين خرجت العجلات إلى العشب` : id === "tail_strike" ? `زاوية الأنف ${ltr(`${v}°`)}`
+      : id === "flap_overspeed" ? n("spd.vfe_10") : id === "over_g" ? n("load.pos_flaps_up") : "—";
+  }
   const u = d.kind === "band" || d.kind === "touchdown" ? unitOf(P, d.acs) : d.kind === "sink" ? unitOf(P, "limit.sink_fps") : d.kind === "brake" ? unitOf(P, "score.brake_check_s")
     : (d.kind === "max" || d.kind === "min") ? unitOf(P, Array.isArray(d.limit) ? d.limit[0] : d.limit) : d.kind === "event" && d.limit ? unitOf(P, d.limit)
     : id === "hold_short" ? "ft" : id === "nav_route" || id === "nav_eta" ? unitOf(P, d.acs) : "";
