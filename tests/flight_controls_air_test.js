@@ -456,12 +456,8 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
       let r = null;
       for (let n = 0; n < 10; n++) {
         e.hidden = false; await wait(); if (e.hidden) continue;
-        const on = sight(), a = top(); e.hidden = true; const now = sight(); await wait();
-        // with reduced motion base.css gives every property a 0.01 ms transition: the computed visibility changes with the next frame, and
-        // here a frame may take longer than one wait
-        for (let k = 0; k < 25 && e.hidden && sight(); k++) await wait();
-        if (!e.hidden) continue;
-        r = { on, off: !sight(), now, by: top() - a, tries: n + 1 }; break;
+        const on = sight(), a = top(); e.hidden = true; const now = sight(); await wait(); if (!e.hidden) continue;
+        r = { on, off: !now && !sight(), by: top() - a, tries: n + 1 }; break;   // gone at once: not one frame later (reduced motion)
       }
       return r;
     }) || { on: false, off: false, by: NaN };
@@ -704,6 +700,15 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
   const phoneB = async () => {
     if (!(runs('phone'))) return;
     const pg = await open(PHONE, OLD);
+    // a sheet opens with its buttons where they stay: the view buttons give way in the same frame, not one frame later (under the finger)
+    await ev(pg, () => { window.__sim.resume(); window.__tops = []; new MutationObserver((_, o) => {
+      const top = () => { const e = document.querySelector('.fl-sheet .fl-sec[data-id="flaps"] .fl-pos .fl-big'); return e ? Math.round(e.getBoundingClientRect().top) : null; };
+      if (top() === null) return;
+      o.disconnect(); let n = 0; const f = () => { window.__tops.push(top()); if (++n < 5) requestAnimationFrame(f); }; f();
+    }).observe(document.querySelector('.fl-dock'), { childList: true, subtree: true }); });
+    await openIn(pg, byId.get('flaps')); await until(pg, () => window.__tops.length === 5, null, 10000);
+    const tops = await ev(pg, () => window.__tops); await pause(pg); await closeAll(pg);
+    ok(tops.length === 5 && tops.every((y) => y !== null && Math.abs(y - tops[0]) < 1), `phone: a sheet opens with its buttons where they stay (top over the first five frames: ${tops.join(', ')} px)`);
     await runRows([pg], `${OLD} 844x390 touch`, firsts(inVar(OLD), (c) => `${cluster(c)}/${kindOf(c)}`), { max: 6 });
     await pg.context().close();
   };
