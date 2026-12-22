@@ -1,10 +1,10 @@
-// node --test tests/sim/ : the pure target planner of site/v2/flight/hits.js (planTargets). No DOM: the buttons themselves are
-// checked in the browser suites.
+// node --test tests/sim/ : the pure target planner of site/v2/flight/hits.js (planTargets). No DOM but for the last test, which
+// gives createHits a stand-in of the few DOM calls it makes: the buttons themselves are checked in the browser suites.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET, nearestFirst, NEAR_CAP, CLEAR_MIN, holdsSquare } from "../../site/v2/flight/hits.js";
+import { planTargets, conflict, grow, reaches, fingerOf, distToBox, targetLabel, MIN_TARGET, nearestFirst, NEAR_CAP, CLEAR_MIN, holdsSquare, createHits } from "../../site/v2/flight/hits.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const CONTROLS = JSON.parse(fs.readFileSync(ROOT + "data/cockpit-controls.json", "utf8"));
@@ -414,4 +414,49 @@ test("holdsSquare: a free square slides to the edges of the boxes over it", () =
   assert.ok(!holdsSquare(a, [{ x: 10, y: 0, w: 4, h: 44 }, { x: 30, y: 0, w: 4, h: 44 }], 24), "two posts leave strips of 10, 16 and 10 px");
   assert.ok(holdsSquare(a, [{ x: 0, y: 0, w: 44, h: 10 }, { x: 0, y: 40, w: 44, h: 4 }], 24) === true, "30 px between a top band and a bottom band");
   assert.ok(!holdsSquare({ x: 0, y: 0, w: 20, h: 44 }, [], 24), "a box narrower than the square");
+});
+
+// A key held from the scene is let go where the pointer lifts, not only over its own button (ق193), and on the key that was pressed.
+// The page's own events, on a stand-in: a target with its listeners, `window` in the capture phase before the target's own
+function fakeDom() {
+  const target = () => {
+    const on = new Map();
+    return { on, addEventListener: (t, f) => { on.set(t, [...(on.get(t) || []), f]); }, removeEventListener: (t, f) => { on.set(t, (on.get(t) || []).filter((g) => g !== f)); } };
+  };
+  const el = () => Object.assign(target(), {
+    children: [], dataset: {}, style: {}, attrs: {}, classList: { add() {}, contains: () => true }, clientWidth: 900, clientHeight: 600,
+    setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k] ?? null; }, removeAttribute(k) { delete this.attrs[k]; }, append(...c) { this.children.push(...c); },
+    contains(x) { return x === this || this.children.some((c) => c.contains(x)); }, remove() { this.gone = true; }, setPointerCapture() {},
+  });
+  const window = target(), document = { createElement: el, getElementById: () => ({}), head: el(), activeElement: null };
+  const fire = (type, at, o = {}) => {
+    const e = { type, target: at, pointerId: 1, pointerType: "mouse", button: 0, clientX: 0, clientY: 0, stopPropagation() {}, preventDefault() {}, ...o };
+    for (const f of window.on.get(type) || []) f(e);
+    for (const f of (at.on && at.on.get(type)) || []) f(e);
+  };
+  return { window, document, el, fire, left: () => [...window.on.values()].flat().length };
+}
+test("a held key is let go wherever the pointer lifts, once, and it is the key that was pressed (ق193, AIR-5)", () => {
+  const keep = { window: globalThis.window, document: globalThis.document };
+  try {
+    for (const id of ["ptt_left", "hand_mic", "ap_disc", "cws"]) {
+      assert.ok(byId.has(id), id);
+      const D = fakeDom(), log = [];
+      Object.assign(globalThis, { window: D.window, document: D.document });
+      const layer = D.el(), scene = D.el();
+      const hits = createHits(layer, { controls: [byId.get(id), ctl("other")], onDown: (k) => log.push(`down ${k}`), onUp: (k) => log.push(`up ${k}`), onActivate: () => {} });
+      const at = (x) => ({ id, x, y: 100, w: 60, h: 60, visible: true });
+      hits.layout([at(100), { id: "other", x: 500, y: 100, w: 60, h: 60, visible: true }]);
+      const btn = (k) => layer.children.find((b) => !b.gone && b.dataset.ids === k), key = btn(id), other = btn("other");
+      const held = (what, lift) => { log.length = 0; D.fire("pointerdown", key); assert.deepEqual(log, [`down ${id}`], `${what}: pressed`); lift(); assert.deepEqual(log, [`down ${id}`, `up ${id}`], `${id}: ${what}`); assert.equal(D.left(), 0, `${what}: nothing left on the window`); };
+      held("lifted over its own button", () => D.fire("pointerup", key));
+      held("lifted over the bare scene", () => D.fire("pointerup", scene));
+      held("lifted over another button", () => D.fire("pointerup", other));
+      held("the press cancelled elsewhere", () => D.fire("pointercancel", scene));
+      held("another finger lifts first: still held, then let go", () => { D.fire("pointerup", scene, { pointerId: 2 }); assert.deepEqual(log, [`down ${id}`]); D.fire("pointerup", scene); });
+      // what carries the key moves away under the finger (CWS and the yoke pulled): the same button, laid out elsewhere
+      held("its button moved away, lifted where the finger is", () => { hits.layout([at(700), { id: "other", x: 500, y: 100, w: 60, h: 60, visible: true }]); D.fire("pointerup", scene); });
+      hits.destroy();
+    }
+  } finally { for (const [k, v] of Object.entries(keep)) if (v === undefined) delete globalThis[k]; else globalThis[k] = v; }
 });
