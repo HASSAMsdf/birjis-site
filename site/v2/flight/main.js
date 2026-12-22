@@ -60,7 +60,7 @@ import { createWalkUI } from "./walkaround.js";
 import { createRadioCalls } from "../../../sim/radio_calls.js";
 import { radioCardHTML, radioLogHTML, sayText, AR as RADIO_AR } from "./radio_view.js";
 import { createMission, unlocked, resolveRef } from "../../../sim/mission.js";
-import { createLogbook } from "./logbook.js";
+import { createLogbook, notSavedText } from "./logbook.js";
 import { logbookHTML } from "./logbook_view.js";
 import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, missionName, PHASE_AR } from "./mission_view.js";
 import { goalOf } from "./mission_goal.js";
@@ -237,6 +237,7 @@ function route() {
 function nav(hash) {
   const url = location.pathname + location.search + (hash && hash !== "#" ? hash : "");
   if (location.hash !== (hash === "#" ? "" : hash)) history.pushState(null, "", url);
+  logMsg = "";
   renderStart({ top: true });
 }
 // a mission waits for the sign-in answer like free flight; a visitor (or a mission still locked) gets its briefing screen, where the
@@ -296,6 +297,7 @@ function missionCards() {
 }
 const ltrN = (n) => `<bdi dir="ltr">${nf.format(Number(n) || 0)}</bdi>`;
 let startMsg = "";   // the message above the cards (no WebGL), kept when the sign-in answer redraws them
+let logMsg = "";     // above it: a free flight the logbook could not save (ق205); gone with the next screen or flight
 let lastSub = "start";   // the start page's screen drawn last ("brief:<id>" for a briefing): a new one scrolls into view
 // which screen of the start page the address names: "start", "missions", "brief" (#mission-<id>) or "logbook"
 const subOf = (h) => (h === "#missions" ? "missions" : h === "#logbook" ? "logbook" : misHash(h, "mission") ? "brief" : "start");
@@ -331,7 +333,7 @@ ${missionCards().join("\n")}
 </div>`;
   }
   root.innerHTML = `<div class="fl-start" dir="rtl" lang="ar" data-sub="${sub}">
-${body}
+${logMsg && `<p class="fl-log-warn" role="alert">${logMsg}</p>`}${body}
 ${tools}
 </div>`;
   root.querySelector("[data-enter]")?.addEventListener("click", (e) => { e.preventDefault(); enter({ push: true }); });
@@ -1228,7 +1230,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     S.ftimer = null;
     const tm = tm0.finish(loop.t), E = loop.env || {};
     if (!(tm.hobbs_h > 0 || tm.air_s > 0)) return null;
-    try { return BOOK.record({ date: new Date().toISOString(), mission: "free", dep: S.fdep, arr: aptNear(Number(E.x_m) || 0, Number(E.z_m) || 0), times: tm, result: null, stamp: false }); } catch { return null; }
+    try { return BOOK.record({ date: new Date().toISOString(), mission: "free", dep: S.fdep, arr: aptNear(Number(E.x_m) || 0, Number(E.z_m) || 0), times: tm, result: null, stamp: false }); } catch { return { summary: {}, log: {} }; }
   }
   if (FLY) {
     S.world = createWorld({ P, world: WORLD, ground: GROUND, quality, renderer, time: S.time });
@@ -1323,7 +1325,8 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
         S.mlog.length = 0; S.coach = null; S.coachSig = null; S.mTopSig = ""; S.mPanelSig = ""; S.mPaintAt = 0;
         S.wantWalk = st.phase === "preflight";
       } else {
-        freeLogEnd();   // «أعد» of a free flight: the flight before it goes into the logbook
+        const bad = notSavedText(freeLogEnd());   // «أعد» of a free flight: the flight before it goes into the logbook
+        if (bad) { logMsg = bad; S.ui.toast([bad], TOAST_MS * 2); }
         applyStart({ hook: S.hook, loop, makeSys: (st, env) => mkSys(variant, st, env), onSys: adoptSys }, FLY);
         const E = loop.env || {};
         S.ftimer = BOOK.timer({ t: loop.t, onGround: E.onGround !== false, hobbs_h: hobbsNow() });
@@ -1686,6 +1689,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   render();
   S.last = 0;
   S.raf = requestAnimationFrame(frame);
+  logMsg = "";
   try { app.querySelector("[data-leave]").focus({ preventScroll: true }); } catch {}
   S.ready = true;
 }
@@ -1695,7 +1699,7 @@ function leave({ fromHistory = false, lost = false } = {}) {
   if (!S) return;
   C = null;
   cancelAnimationFrame(S.raf); S.raf = 0;
-  try { S.onLeave?.(); } catch {}
+  try { logMsg = notSavedText(S.onLeave?.()) || logMsg; } catch {}
   clearTimeout(S.longT);
   for (const f of S.off) try { f(); } catch {}
   try { if (S.holding) S.sys.release(S.holding); } catch {}
@@ -1723,6 +1727,8 @@ function leave({ fromHistory = false, lost = false } = {}) {
   pushed = false;
   if (lost) noGL("lost");
   else { renderStart(); try { (root.querySelector(S.mis ? "[data-go]" : S.fly ? `[data-fly="${S.fly.id}"]` : "[data-enter]") || root.querySelector("h2, [data-enter]")).focus({ preventScroll: true }); } catch {} }
+  // the note is above the cards and the player may be further down: shown once the browser's back button has put its old scroll back
+  if (logMsg) requestAnimationFrame(() => requestAnimationFrame(() => { if (logMsg && !C) root.scrollIntoView({ block: "start" }); }));
 }
 
 // ---------------------------------------------------------------- test hook (docs/flight-contract.md «Test hook»)

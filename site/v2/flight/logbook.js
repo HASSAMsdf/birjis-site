@@ -14,6 +14,13 @@ export const OLD_KEYS = { flyBest: "atlas-fly-best", xp: "birjis-xp" };
 // common.js's empty progress object (progress()): a first write when the key is missing starts from the same shape
 const NEW_PROGRESS = () => ({ lessons: {}, parts: [], badges: [], days: [] });
 
+// notSavedText(r) → what the player is told when neither the summary nor the log took the flight of record()'s answer r (ق205);
+// "" when one of them did, or when there was nothing to write (r null)
+export function notSavedText(r) {
+  if (!r || r.summary.ok || r.log.ok) return "";
+  return `تعذّر حفظ الرحلة في دفتر الطيار على هذا الجهاز${r.summary.why === "storage" || r.log.why === "storage" ? ": تخزين المتصفح ممتلئ أو محجوب" : ""}.`;
+}
+
 // createLogbook({ storage, P }) → { read, record, setStudent, timer, keys }
 //   storage: an object with getItem / setItem (localStorage by default, null where the browser blocks it: reading the property
 //   itself throws there, ق205; Node tests pass a fake). P: makeParams(values), for game.log_min_air_s (the timer's bounce limit).
