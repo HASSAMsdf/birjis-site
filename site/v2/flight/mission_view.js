@@ -26,7 +26,7 @@ const span = (x) => (Array.isArray(x) && x.length === 2 && x.every(isNum) ? `${f
 export const PHASE_AR = {
   preflight: "الفحص الخارجي", before_start: "قبل تشغيل المحرك", start: "تشغيل المحرك", before_taxi: "بعد التشغيل", taxi: "التاكسي",
   runup: "فحص المحرك قبل الإقلاع", before_takeoff: "قبل الإقلاع", takeoff: "الإقلاع", climb: "الصعود", crosswind: "الضلع العرضي",
-  downwind: "ضلع الريح الخلفية", base: "الضلع القاعدي", approach: "الاقتراب النهائي", go_around: "الإلغاء والصعود", landing: "الهبوط",
+  downwind: "الضلع الموازي", base: "الضلع الأساسي", approach: "الاقتراب النهائي", go_around: "الإلغاء والصعود", landing: "الهبوط",
   rollout: "الدحرجة بعد الهبوط", taxi_in: "التاكسي إلى الموقف", shutdown: "إيقاف المحرك", secure: "تأمين الطائرة", cruise: "الطيران المستوي",
   descent: "النزول", glide: "الانزلاق بلا محرك", done: "انتهت المهمة",
 };
@@ -151,7 +151,7 @@ export function ruleHTML(id, P, ctx = {}) {
   switch (id) {
     case "takeoff_vy": case "goaround_vy": return `السرعة ${ltr("Vy")} (${row(P, "spd.vy_sl")} عند مستوى البحر) بفرق ${tol(P, d.acs)}`;
     case "pattern_alt": return isNum(ctx.tpa_ft) ? `ارتفاع الدورة ${ltr(NF0.format(ctx.tpa_ft) + " ft")} بفرق ${tol(P, d.acs)}` : `ارتفاع الدورة بفرق ${tol(P, d.acs)}`;
-    case "pattern_spd": return `سرعة ضلع الريح الخلفية ${row(P, "game.pattern.downwind_kias")} بفرق ${tol(P, d.acs)}`;
+    case "pattern_spd": return `سرعة الضلع الموازي ${row(P, "game.pattern.downwind_kias")} بفرق ${tol(P, d.acs)}`;
     case "approach_spd": return `سرعة الاقتراب في الدليل (${ltr(span(P.v("spd.approach_flaps_full")) + " " + unitOf(P, "spd.approach_flaps_full"))} بالقلابات كاملة) بفرق ${tol(P, d.acs)}`;
     case "best_glide": return `سرعة أفضل انزلاق ${row(P, "spd.best_glide")} بفرق ${tol(P, d.acs)}`;
     case "nav_alt": return isNum(ctx.cruise_ft) ? `ارتفاع الطريق ${ltr(NF0.format(ctx.cruise_ft) + " ft")} بفرق ${tol(P, d.acs)}` : `ارتفاع الطريق بفرق ${tol(P, d.acs)}`;

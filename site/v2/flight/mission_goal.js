@@ -39,8 +39,8 @@ export function goalOf({ def, P, ctx = {}, phase, phases = null }) {
       if (next === "cruise") return [`اصعد إلى ${ltr(F.crz)} نحو ${ltr(F.fixes[0] || "")}`, `Climb to ${F.crz} toward ${F.fixes[0] || ""}`];
       if (next === "crosswind") return [`اصعد بسرعة ${ltr("Vy")}، ثم انعطف إلى الضلع العرضي`, "Climb at Vy, then turn onto the crosswind leg"];
       return [`اصعد بسرعة ${ltr("Vy")}`, "Climb at Vy"];
-    case "crosswind": return [`انعطف إلى ضلع الريح الخلفية على ارتفاع الدورة ${ltr(F.tpa)}`, `Turn onto the downwind leg at the pattern altitude, ${F.tpa}`];
-    case "downwind": return ["حاذِ نقطة الهبوط، ثم انزل وانعطف إلى الضلع القاعدي", "Pass abeam the touchdown point, then descend and turn base"];
+    case "crosswind": return [`انعطف إلى الضلع الموازي على ارتفاع الدورة ${ltr(F.tpa)}`, `Turn onto the downwind leg at the pattern altitude, ${F.tpa}`];
+    case "downwind": return ["حاذِ نقطة الهبوط، ثم انزل وانعطف إلى الضلع الأساسي", "Pass abeam the touchdown point, then descend and turn base"];
     case "base": return [`انعطف إلى الاقتراب النهائي للمدرج ${ltr(F.arr)}`, `Turn final for runway ${F.arr}`];
     case "approach": return [`اهبط على المدرج ${ltr(F.arr)}`, `Land on runway ${F.arr}`];
     case "go_around": return [`اصعد بسرعة ${ltr("Vy")}، ثم دُر وعد إلى الاقتراب النهائي للمدرج ${ltr(F.arr)}`, `Climb at Vy, then fly round to the final approach of runway ${F.arr}`];
