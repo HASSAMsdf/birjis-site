@@ -225,7 +225,9 @@ function nlBadge() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   nlBadge(); header(); syncDown(); sectionStates(); askBox(); catalog();
-  const L = $("[data-lesson]"); if (L) lessonPage(L);
-  const P = $("[data-part]"); if (P) partPage(P);
+  // the article of a lesson or part page only: the live cockpit's view buttons have a data-part of their own, and at #cockpit they are
+  // on the page before this runs
+  const L = $("article[data-lesson]"); if (L) lessonPage(L);
+  const P = $("article[data-part]"); if (P) partPage(P);
   if ($("#account")) accountPage(); if ($("#admin")) adminPage(); if ($("#journeyOnly")) journey($("#journeyOnly"));
 });
