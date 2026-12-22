@@ -79,6 +79,41 @@ test("data/missions.json: the ladder 0–9 and the free flight, every phase, cri
   for (const re of [/unknown phase warp/, /12 is not a v: reference/, /unknown criterion nonsense/, /unknown failure gremlins/]) assert.ok(iss.some((x) => re.test(x)), `${re}: ${iss.join("; ")}`);
 });
 
+// «خذني إليه» and the coach's target are the item's first control (sim/mission.js current(), sim/assist.js controlOf, the page's
+// ITEM_CTL): for an item whose expect reads a switch, that first control is the one with that switch's state key (review P6C-3:
+// bs_brakes listed the pedals first while its expect reads ctl.park, the parking brake); an item whose expect reads only the
+// systems' outputs (the RPM, the volts) keeps the control that makes or shows them
+test("every checklist item whose expect reads a switch has that switch's control first; bs_brakes takes the player to the parking brake (review P6C-3)", () => {
+  const CT = D.data.controls.controls || D.data.controls, by = new Map(CT.map((c) => [c.id, c]));
+  const sws = (e) => { const o = []; (function w(x) { if (Array.isArray(x)) x.forEach(w); else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) { if (k === "sw" && typeof v === "string") o.push(v); else w(v); } })(e); return o; };
+  const drives = (sk, sw) => (sw.endsWith("*") ? typeof sk === "string" && sk.startsWith(sw.slice(0, -1)) : sk === sw);
+  const bad = [];
+  let n = 0;
+  for (const g of STRUCT.groups) for (const l of g.lists) for (const it of l.items) {
+    const ks = sws(it.expect);
+    if (!ks.length) continue;
+    n++;
+    const c0 = by.get(it.controls[0]);
+    if (!c0 || !ks.some((k) => drives(c0.state_key, k))) bad.push(`${l.id}/${it.id}: ${it.controls[0]} (${c0 && c0.state_key}) for ${ks.join(", ")}`);
+  }
+  assert.ok(n >= 90, `${n} items read a switch`);
+  assert.deepEqual(bad, []);
+  // in a mission: the parking brake released before the start, bs_brakes waits; the top bar, «خذني إليه» and the coach's hint
+  // name the parking brake
+  const { hook } = rig();
+  hook.mission.start("m1_start", { aids: "all" });
+  hook.input({ park: "OFF" });
+  for (let i = 0; i < 60; i++) hook.step(4);
+  const cur = hook.mission.current();
+  assert.equal(cur.item, "bs_brakes");
+  assert.equal(cur.control, "parking_brake");
+  for (let i = 0; i < 30 * P.v("game.coach.item_wait_s"); i++) hook.step(4);
+  const hint = hook.mission.events().find((e) => e.kind === "coach" && e.rule === "item_waiting");
+  assert.ok(hint && hint.item === "bs_brakes", "the coach's hint about bs_brakes");
+  assert.equal(hint.target, "parking_brake");
+  assert.equal(hook.mission.takeMe().control, "parking_brake");
+});
+
 test("every mission loads through the hook: its start (systems, wind, place, parking brake) and its first phase", () => {
   const { hook, loop, fdm } = rig();
   for (const m of MISSIONS.missions) {

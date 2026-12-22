@@ -24,7 +24,7 @@
       {"id":"before_start","items":[
         {"id":"bs_brief","controls":[]},
         {"id":"bs_seats","controls":[]},
-        {"id":"bs_brakes","controls":["pedals","parking_brake"],"expect":{"sw":"ctl.park","is":"SET"}},
+        {"id":"bs_brakes","controls":["parking_brake","pedals"],"expect":{"sw":"ctl.park","is":"SET"}},
         {"id":"bs_cb","controls":["cb_alt_field","cb_xfeed_warn"],"expect":{"sw":"cb.*","is":"IN"}},
         {"id":"bs_elec","controls":["land","taxi","strobe","nav_lights","pitot_heat"],"expect":{"all":[{"sw":"lights.land","is":"OFF"},{"sw":"lights.taxi","is":"OFF"},{"sw":"lights.strobe","is":"OFF"},{"sw":"lights.nav","is":"OFF"},{"sw":"elec.pitot_heat","is":"OFF"}]}},
         {"id":"bs_avn","controls":["avn_bus1","avn_bus2"],"expect":{"all":[{"sw":"elec.avn1","is":"OFF"},{"sw":"elec.avn2","is":"OFF"}]}},
