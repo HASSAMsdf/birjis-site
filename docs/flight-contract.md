@@ -3153,3 +3153,41 @@ threshold), 1.7 ft/s, approach 64.5 kt. m5a aimed at the threshold: −878.8 ft,
 The full flight is the only mission flown end to end in the page; m2, m3, m4, m5b–d, m7 and m8 are started (briefing and first
 phase) but not flown there (m4's circuit is the circuit test's and the full flight's law). The pilot does none of the emergency
 list's items in m6 and is stopped 5 s after the failure. All numbers are SwiftShader in a headless Chromium, not a GPU or a phone.
+
+## Phase 6, core review fixes (P6C-1 to P6C-3; ق185 and «إضافة» paragraphs under ق159 and ق174)
+
+### The debrief holds the flight like the crash screen (P6C-1, ق174)
+`main.js`: while `S.db` is set (a mission's debrief is open), `S.syncRotate` keeps the flight controls off
+(`S.ctl.enable(!r && !S.crash && !S.db)`) and, turned back, focuses the debrief's heading (`dbFocus()`), not `[data-pause]`;
+`setPaused(false)` resumes only when `!S.crash && !S.rotate && !S.db` (the P key and a gamepad's pause button go through it);
+`walkClose()` enables the controls only when `!S.rotate && !S.crash && !S.db` (the debrief opened over an open walk-around).
+
+### The coach is silent while the page hides it (P6C-2, ق185)
+```js
+hook.mission.coachShown(on?) → on   // default true; kept across mission.start (the page owns it)
+a.update({ ...assistView(P, mission, snap, events), shown })   // sim/assist.js: shown false = no line
+```
+- `sim/assist.js` `update(view)`: with `view.shown === false` no line is returned (no hint, no warning), so nothing is counted
+  (`mission.aid("hint")` runs only for a line returned); the waiting item's clock (`item_wait_s`) moves forward by the time
+  hidden; the causes still due and the events' lines kept within `repeat_s` are said once the line shows again. Views
+  without `shown` (Node tests, older callers) behave as before.
+- `sim/hook.js` `drive()` passes its `coachOn` flag as `shown`.
+- `main.js` `syncCoachShown()`: `hook.mission.coachShown(!walkOpen && !radioOpen)` on opening and closing the walk-around and
+  the radio card, and once a frame in a mission (`missionFrame`). `flight.css` hides `.fl-mstack` under exactly these two cards.
+
+### The item's first control drives its check (P6C-3, ق159)
+`data/checklists.json` `before_start/bs_brakes.controls` = `["parking_brake", "pedals"]`. Invariant (tested in
+`tests/sim/mission.test.mjs`): for every item whose `expect` reads a switch (`sw`, a trailing `*` as a prefix), `controls[0]`
+has that switch's `state_key` (95 of the 108 automatic items); items reading only system outputs keep the control that makes
+or shows them. `mission.current().control`, `assist.controlOf()`, the coach's `target` and the page's `ITEM_CTL` all use
+`controls[0]`.
+
+### Tests
+- `tests/sim/mission.test.mjs` (+2): the first-control invariant and m1's `bs_brakes` → `parking_brake` (failed on the old
+  data); the 35 s walk-around in m0 with the coach hidden: 0 lines, 0 aids, then the hint 20 s after it shows (failed on the
+  old code: `item_waiting` while hidden).
+- `tests/flight_mission_test.js` (+4): 1280x800 m0 35 s of sim time in the walk-around: aids 0, no coach line; the debrief
+  through a resize to 500x800 and back, then P: controls hidden, focus in the debrief, sim time frozen; 844x390 the debrief
+  through a turn upright and back: controls hidden, focus in the debrief; m0 boarded through `__flight.mission` with the
+  walk-around still open: the walk-around closed, controls hidden. All four failed on the old build (81 ok, 4 failed).
+
