@@ -99,3 +99,56 @@
 ## أسماء في المهارات تخص إصداراً أحدث من نسختنا
 
 المهارات مكتوبة لـr184–r186. وضع سيسنا الجديد يُبنى على **0.187** (`three-v2`) الموجود أصلاً في المشروع، فكل ما تذكره المهارات موجود فيه (`Timer`، `renderer.setAnimationLoop`، `three/addons/...`). التطبيق القديم (r128) لا يُمس في هذا الوضع. لم تُرقَّ أي نسخة من three.js. `WebGPURenderer` وTSL ممنوعان بأمر المالك ولا يُستعملان.
+
+---
+
+# الدفعة الثالثة (فرع `c172-plan`، 2026-12-22): مهارات الجودة العامة
+
+بأوامر المالك حرفياً (برومت 2، `docs/OWNER-PROMPTS.md`): `git clone --depth 1` للمستودعات الأربعة (نجحت كلها)، عُرض محتوى مجلد `skills` بكل مستودع وكانت كل الأسماء المطلوبة موجودة، ثم نُسخت. لم تُعدَّل مهارة ولم تُكتب مهارة بديلة. ملف `LICENSE` من جذر المستودع وُضع داخل مجلد كل مهارة ما عندها رخصة.
+
+| المهارة | المستودع | رقم الـcommit | تاريخ الـcommit | تاريخ النسخ | الرخصة | الحالة |
+|---|---|---|---|---|---|---|
+| `webapp-testing` | github.com/anthropics/skills | `719bc4d770751e89b8937629f83a2f87bcdef070` | 2026-12-22 | 2026-12-22 | Apache 2.0 | موجودة، ونفس الملفات بالضبط |
+| `frontend-design` (ما كانت ظاهرة بالجلسة) | github.com/anthropics/skills | `719bc4d770751e89b8937629f83a2f87bcdef070` | 2026-12-22 | 2026-12-22 | Apache 2.0 | جديدة |
+| `emil-design-eng` | github.com/emilkowalski/skills | `82d613b20ae1ef6e8c1951232d8f8edabf784f95` | 2026-12-17 | 2026-12-22 | MIT | جديدة |
+| `mobile-native` | github.com/emilkowalski/skills | `82d613b20ae1ef6e8c1951232d8f8edabf784f95` | 2026-12-17 | 2026-12-22 | MIT | جديدة |
+| `threejs-fundamentals` | github.com/CloudAI-X/threejs-skills | `208aaaf983468db1eb9d110ad3cb53afbd0039eb` | 2026-12-22 | 2026-12-22 | MIT | تحدّثت (كانت من `0e18186`) |
+| `threejs-interaction` | github.com/CloudAI-X/threejs-skills | `208aaaf983468db1eb9d110ad3cb53afbd0039eb` | 2026-12-22 | 2026-12-22 | MIT | تحدّثت |
+| `threejs-performance` | github.com/CloudAI-X/threejs-skills | `208aaaf983468db1eb9d110ad3cb53afbd0039eb` | 2026-12-22 | 2026-12-22 | MIT | تحدّثت |
+| `threejs-geometry` | github.com/CloudAI-X/threejs-skills | `208aaaf983468db1eb9d110ad3cb53afbd0039eb` | 2026-12-22 | 2026-12-22 | MIT | تحدّثت |
+| `performance` | github.com/addyosmani/web-quality-skills | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | 2026-08-24 | 2026-12-22 | MIT | جديدة |
+| `core-web-vitals` | github.com/addyosmani/web-quality-skills | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | 2026-08-24 | 2026-12-22 | MIT | جديدة |
+| `accessibility` | github.com/addyosmani/web-quality-skills | `afa8da942115f2961fdbfa80807ea0b232ff6c00` | 2026-08-24 | 2026-12-22 | MIT | جديدة |
+
+النسخة القديمة من مهارات three.js الأربع محفوظة بتاريخ git (قبل commit هذه الدفعة). بقية مهارات three.js (`animation`، `materials`، `lighting`، `textures`) بقت على نسختها السابقة لأن البرومت ما طلبها.
+
+مهارات بيرجس السبع (`birjis-ui-verify`، `birjis-design-system`، `birjis-app-experience`، `birjis-lesson-author`، `birjis-part-author`، `birjis-catalog-expand`، `aviation-fact-check`) ظاهرة بالجلسة كإضافات من حساب المالك، فما احتاج `docs/birjis-skills.zip` (وهو ما وصل). إذا فُتحت جلسة وما ظهرت بيها، يحتاج الملف.
+
+## الملفات المقروءة
+
+كل ملف جديد كاملاً: `SKILL.md` في المجلدات الستة الجديدة، و`performance/references/` (`MEASUREMENT`، `RUM`)، و`core-web-vitals/references/` (`INP`، `CLS`، `LCP`)، و`accessibility/references/` (`A11Y-PATTERNS`، `WCAG`). ومن مهارات three.js الأربع قُرئ كل سطر تغيّر عن نسختنا السابقة (المقروءة كاملة بالدفعتين الأولى والثانية). `webapp-testing` ما تغيّر بيها شي.
+
+## تعليمات تطلب تنزيل أو تشغيل شيء (لم يُنفَّذ أي منها)
+
+| أين | ماذا تطلب | ماذا نفعل |
+|---|---|---|
+| `accessibility/SKILL.md:413` | `npx lighthouse https://example.com` (ينزّل Lighthouse) | لا يُشغَّل |
+| `accessibility/SKILL.md:416` | `npm install @axe-core/cli -g` | لا يُثبَّت |
+| `accessibility/references/WCAG.md:178-185` | برامج وإضافات متصفح (axe DevTools، WAVE، NVDA، Colour Contrast Analyser) | لا شيء منها يُنزَّل |
+| `performance` و`core-web-vitals` | أداة Chrome DevTools MCP، وLighthouse CLI، ومكتبة `web-vitals` | غير مثبّتة ولا تُثبَّت؛ نقيس بـPlaywright الموجود |
+| `performance/references/MEASUREMENT.md` | PageSpeed Insights وCrUX (ترسل رابط الموقع لخدمة خارجية، وCrUX API يحتاج مفتاحاً) | لا يُستعمل بلا موافقة المالك |
+| `performance/references/RUM.md` | كود يرسل قياسات الزوار إلى `/rum` | لا يُضاف (المهارة نفسها تطلب إذناً) |
+| `performance/SKILL.md` | أمثلة تربط `fonts.googleapis.com` وسكربتات طرف ثالث | لا تُستعمل؛ خطوطنا ومكتبتنا داخل الصفحة |
+| `emil-design-eng/SKILL.md` | أمثلة بمكتبة Motion (`motion/react`) وBase UI | لا مكتبة جديدة (قاعدة المالك 10)؛ نأخذ القيم بـCSS |
+| `emil-design-eng/SKILL.md:113` | منحنيات حركة من `easing.dev` و`easings.co` | لا تُفتح؛ منحنياتنا بالـtokens |
+| `mobile-native/SKILL.md` | تشغيل خادم على `0.0.0.0` وفتحه من موبايل بالشبكة | لا يُشغَّل هنا؛ التجربة على موبايل حقيقي يسويها المالك |
+| `threejs-fundamentals/SKILL.md:60-76` | import map يحمّل three.js من `cdn.jsdelivr.net` (0.188.0) | لا يُستعمل |
+| `webapp-testing/scripts/with_server.py` | يشغّل أي أمر shell يُعطى له | السكربت الوحيد المسموح |
+
+الباقي روابط قراءة فقط: `aiforui.dev`، `web.dev`، `developer.chrome.com`، `developer.mozilla.org`، `developers.google.com`، `blog.cloudflare.com`، `github.com/GoogleChrome/web-vitals`، `github.com/ChromeDevTools/chrome-devtools-mcp`، `w3.org`، `dequeuniversity.com`.
+
+## ملاحظات عند الاستعمال
+
+- **three.js r188:** المهارات الأربع صارت مكتوبة لـr188، والمشروع على 0.187 (العارض الجديد ولعبة الطيران) وr128 (التطبيق). أسماء تذكرها المهارة على أنها جديدة: `GPUTimer`، `lod.transition`، `arrayCamera.perCameraFrustumCulled`. تأكد من وجود الاسم بنسختنا قبل استعماله. لا ترقية.
+- **روابط داخلية لمهارات ما نُسخت:** `emil-design-eng` يشير إلى `choreograph`، و`mobile-native` إلى `animate` و`review-animations`، و`accessibility` إلى `web-quality-audit`.
+- **عند التعارض** تغلب قواعد المالك ومهارات بيرجس (`birjis-design-system`): العربية وRTL، لا خط جديد، لا مكتبة جديدة. أمثلة هذه المهارات تستعمل `left`/`top` أحياناً؛ عندنا خصائص منطقية.
