@@ -3191,3 +3191,39 @@ or shows them. `mission.current().control`, `assist.controlOf()`, the coach's `t
   through a turn upright and back: controls hidden, focus in the debrief; m0 boarded through `__flight.mission` with the
   walk-around still open: the walk-around closed, controls hidden. All four failed on the old build (81 ok, 4 failed).
 
+## Phase 7, lane missions (ق195–ق197)
+
+### Rules changed in sim/ (ق196; no limit changed, only when a thing is judged)
+- `brake_check` (catalogue phases `["before_taxi", "taxi"]`): counts from the first movement; `measured` = seconds from the first
+  movement to the brakes.
+- `before_taxi` of mission 1 ends `game.mission.after_start_max_s` after the after-start list's **last finished item** (or the phase's
+  start), not after the phase's start. `S.prog` replaced the unused `ckWait` in the serialized state.
+- `target.hdg_deg` of a leg is `null` inside `game.mission.checkpoint_nm` of the fix ahead or just passed; a judged run ends where the
+  target is null. `nav_route`, `nav_alt` and `nav_eta` are judged as before.
+- `go_around` after a straight-in start stays while the aircraft climbs at takeoff throttle; the approach begins again after that.
+
+### site/v2/flight/mission_goal.js (public UI labels, pure, no DOM)
+```js
+goalOf({ def, P, ctx: { tpa_ft, cruise_ft }, phase, phases? }) → [arHTML, en] | null   // null: the phase's checklist says it all
+lastPhase(def) → phase id
+planHTML({ def, P, ctx }) → "<div><dt>…</dt><dd>…</dd></div>…"   // the briefing's rows: route, cruise altitude (mission 8), where it ends
+```
+`main.js` `missionPaint()`: the goal in the top bar while no checklist item waits, always in the panel (`p.fl-mp-prog[data-goal]`).
+A new phase in `sim/mission.js` needs a line in `goalOf` (`mission_view.test.mjs` fails without one).
+
+### Flying a mission in a test
+```js
+// Node, seconds: tests/lib/node_page.mjs
+flyMission(id, plan, { seed, attempt, aids = "none", maxS, leave }) → { hook, events, S, state, end, page, C }
+// the flights and the judge, shared by Node and the page
+require("tests/lib/mission_plans.cjs") → [{ key, id, plan, grade, take: ["score.w_band", "score.w_chk_item*4"], fails: { criterion: rule }, bad }]
+require("tests/lib/mission_judge.cjs").judge({ flight, def, events, S, end: { sw, mainV, annun }, P, world }) → { checks: [[ok, message]], nums }
+```
+- `page_pilot.cjs` plan options added (all off by default, older flights unchanged): `start` also `"ramp_running" | "downwind" |
+  "hold_lineup"`; `afterStart: "careful"`; `careful`, `lineupStop`, `straight`, `xwind`, `emergency: "list"`, `trip`, `skipRunup`,
+  `short: { vy_kt, tpa_ft, cruise_ft, glide_kt }`, `track` (`S.track` rows `[t, kias, msl_ft, agl_ft, hdg, x_m, z_m, onGround, flaps,
+  rpm, gs_kt, trk]`, one per control tick).
+- The judge finds every measured value again from `S.track` and the flight model's `touchdown` / `runway_excursion` events; it reads the
+  score module's result only to compare.
+- `tests/flight_missions_fly_test.js`: 17 flights, 1280x800. `FLY_ONLY=<keys>`, `FLIGHT_SHOTS=<dir>`, `SHOT_DSF=2`, `FLY_JSON=<file>`.
+  `tests/sim/missions_flown.test.mjs`: m5d, m6, m7 in Node.
