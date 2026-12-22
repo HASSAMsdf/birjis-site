@@ -265,7 +265,7 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-log-t th,.fl-log-t td{padding-block:8px;padding-inline:10px;text-align:start;border-block-end:1px solid var(--line);white-space:nowrap}
 .fl-log-t thead th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
 .fl-log-t tbody tr:last-child>*{border-block-end:0}
-.fl-log-t tbody th{font-weight:600;white-space:normal}
+.fl-log-t tbody th{font-weight:600;white-space:normal;min-inline-size:9em}
 .fl-log-g{display:inline-grid;place-items:center;min-inline-size:28px;block-size:28px;border-radius:8px;font-family:var(--mono);font-weight:700;border:1px solid var(--line)}
 .fl-log-g-s{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);color:var(--accent)}
 .fl-log-g-a{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}

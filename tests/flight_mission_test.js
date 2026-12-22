@@ -305,6 +305,12 @@ function paidRuns() {
     ok(lb.hash === '#logbook' && /الفحص الخارجي/.test(lb.text), `${tag} the logbook screen lists the mission`);
     await shot(pg, `m-logbook-${tag}`);
     await seen(pg, tag, 'the logbook');
+    if (tag === '1280x800') {   // upright on a phone the missions' names keep two or three words a line (they were one word a line); the table scrolls
+      await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(300);
+      const nm = await ev(pg, () => { const t = document.querySelector('.fl-log-wrap'), w = [...document.querySelectorAll('.fl-log-t tbody th')].map((e) => e.getBoundingClientRect().width); return { w: Math.round(Math.min(...w)), page: document.documentElement.scrollWidth - document.documentElement.clientWidth, in: t.getBoundingClientRect().right <= innerWidth && t.getBoundingClientRect().left >= 0 }; });
+      ok(nm.w >= 120 && nm.page <= 0 && nm.in, `390x844 the logbook: the missions' column ${nm.w} px, the page scrolls sideways by ${nm.page} px`);
+      await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(300);
+    }
 
     // ---- mission 1: the top bar, the checklist panel, «خذني إليه», the coach
     ok(await ev(pg, () => window.__flight.mission.start('m1_start')), `${tag} __flight.mission.start("m1_start")`);
