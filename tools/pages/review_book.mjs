@@ -16,10 +16,16 @@
 // lessons as titles only"): index.html is the airliner app, c172.html the same viewer, lessons.html the 200 lesson titles and the 100
 // part names. No lesson text, no part card, no draft status, no report: only what the website shows to a visitor (the viewer's names
 // and functions are the site's own /c172/ data). tests/review_book_test.js checks that nothing paid reaches dist/app.
+// And dist/claude/, the full copy for the owner (2026-12-22, sent to them as HTML files; published nowhere): four pages that open from a
+// folder or as one Claude artifact. index.html is the app with the Cessna's own text (as atlas.html), c172.html the viewer, lessons.html
+// the review copy's lessons and cards, and flight.html the live cockpit and the flight game (site/v2/flight, the site's own code) with no
+// server: the two answers it asks for (who is signed in, the paid mode texts) come from the page itself. It holds the paid content, open:
+// it never goes to dist/site or dist/app, and to a link only when the owner says so.
 // Run: node tools/pages/review_book.mjs   (after npm run build; tests/review_book_test.js checks the result)
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
+import { flightData } from "./flight_data.mjs";
 import { loadFacts, factOut, loadGlossary, loadLessons, loadParts, loadCockpitModes, cockpitModesPayload } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
@@ -357,3 +363,91 @@ if (fs.existsSync(atlas)) fs.writeFileSync(path.join(APP, "index.html"), '<scrip
 console.log(`public copy: dist/app/index.html (the app), c172.html (${Math.round(Buffer.byteLength(appC172) / 1024)} KB), lessons.html (${Math.round(Buffer.byteLength(appLessons) / 1024)} KB, titles only)`);
 console.log(`review book: ${counts.lessons} lessons (${counts.drafts} drafts), ${counts.parts} part cards → dist/review/index.html (${Math.round(Buffer.byteLength(html) / 1024)} KB), c172.html (${Math.round(Buffer.byteLength(c172) / 1024)} KB, viewer script ${Math.round(js.length / 1024)} KB)`);
 console.log(`review app: dist/review/atlas.html (${atlasKB} KB) carries ${Object.keys(RV_LESSONS).length} lessons, ${Object.keys(RV_PARTS).length} part cards and ${CKM ? CKM.checklist.length : 0} checklist steps for the app (${Math.round(Object.values(REVIEW).reduce((a, p) => a + (p ? p.z.length : 0), 0) / 1024)} KB compressed)`);
+
+// ---------- dist/claude: the full copy for the owner, four pages (see the top of this file)
+const CL = path.join(ROOT, "dist/claude");
+fs.rmSync(CL, { recursive: true, force: true }); fs.mkdirSync(CL, { recursive: true });
+const swap = (text, pairs, what) => { for (const [a, b, min = 1] of pairs) { const k = text.split(a).length - 1; if (k < min) throw new Error(`claude copy: ${what} has ${k} of ${a}`); text = text.split(a).join(b); } return text; };
+const GAME = "القمرة الحيّة ولعبة الطيران", GAME_EN = "Live cockpit and flight game";
+// flight.html: the flight page's bundle, as the site builds it (tools/pages/build.mjs), in one inline script
+const flightFacts = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
+  b.onLoad({ filter: /.*/, namespace: "birjis" }, () => ({ loader: "json", contents: JSON.stringify(Object.fromEntries(Object.entries(FACTS).map(([k, f]) => [k, (({ source_id, ...x }) => x)(factOut(f))]))) })); } };
+const flightBuilt = await esbuild.build({ entryPoints: [path.join(ROOT, "site/v2/flight/main.js")], bundle: true, write: false, format: "iife", minify: true, charset: "utf8", target: ["es2020", "chrome80", "safari14"],
+  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [flightFacts, flightData(ROOT)], legalComments: "eof", logLevel: "warning" });
+// the site's addresses become this copy's pages: the flat cockpit is the app's Cockpit tab (index.html#c172-cockpit, opened by APP_JS)
+const flightJs = swap(flightBuilt.outputFiles[0].text, [['href="/c172/cockpit/"', 'href="index.html#c172-cockpit"', 2], ['href="/c172/"', 'href="c172.html"'], ['href="/account/?buy=1"', 'href="index.html"']], "the flight bundle").replace(/<\/script/gi, "<\\/script");
+if (/<!--/.test(flightJs) || /\bimport\s*\(/.test(flightJs)) throw new Error("claude copy: the flight bundle has <!-- or a dynamic import left; it must be one self-contained script");
+const CKPAY = CKM ? cockpitModesPayload(CKM) : null;
+if (!CKPAY || !CKPAY.flight_game || !CKPAY.mfd_checklists || !CKPAY.flight_walk || !CKPAY.flight_radio) throw new Error("claude copy: the flight game's texts are missing");
+const inJs = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, (c) => (c === "\u2028" ? "\\u2028" : "\\u2029"));
+// the page's two questions to the server, answered here: this copy is open (section 1), and its texts are in the page. Every other
+// /api/ call gets 503, so progress and the logbook stay in this browser
+const apiJs = `(function(){var me={user:{email:"birjis",ent:{1:{live:true,expires_at:"2099-01-01T00:00:00Z"}}},config:{}},ck=${inJs({ modes: CKPAY, facts: usedFacts(CKPAY) })},net=window.fetch;
+window.fetch=function(u){var p=typeof u==="string"?u:u&&u.url||"";if(p.indexOf("/api/")!==0)return net.apply(window,arguments);
+var a=p==="/api/auth/me"?me:p==="/api/cockpit/1"?ck:null;return Promise.resolve(new Response(JSON.stringify(a||{error:"offline"}),{status:a?200:503,headers:{"content-type":"application/json"}}));};})();`;
+const facesAll = [400, 500, 600, 700].flatMap((w) => [["arabic", AR], ["latin", LA]].map(([x, u]) => `@font-face{font-family:'IBM Plex Sans Arabic';font-weight:${w};font-display:swap;src:url(${font(`ibm-plex-sans-arabic-${x}-${w}-normal.woff2`)}) format('woff2');unicode-range:${u}}`))
+  .concat(`@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(${font("ibm-plex-mono-latin-400-normal.woff2")}) format('woff2')}`).join("\n");
+const HEAD = (title, search) => `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${title}</title>
+${search ? `<meta name="claude:search" content="${esc(search)}">\n` : ""}<meta name="robots" content="noindex">`;
+const flightHtml = `${HEAD("بيرجس: " + GAME)}
+<style>
+${facesAll}
+${css}
+${fs.readFileSync(path.join(ROOT, "site/v2/flight/flight.css"), "utf8")}
+${RV_CSS}
+.rv-fl{width:100%;box-sizing:border-box}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="rv-top"><div class="rv-in"><a class="rv-brand" href="index.html">بيرجس</a><p class="rv-note">${NOTICE}.</p></div></header>
+<main class="rv-in rv-fl" id="main">
+<h1>${GAME}</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p>
+<div id="flight" class="flight-app"></div>
+<div class="toolbar"><a class="btn ghost" href="index.html">التطبيق</a><a class="btn ghost" href="lessons.html">دروس سيسنا 172</a></div>
+<p class="disclaimer">${esc(DISCLAIMER)}</p>
+</main>
+<script>${siteData}${apiJs}</script>
+<script>${flightJs}</script>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(CL, "flight.html"), flightHtml);
+// c172.html and lessons.html: the review copy's two pages, their links inside this copy, and a way to the game
+fs.writeFileSync(path.join(CL, "c172.html"), swap(c172, [["index.html#", "lessons.html#", 101], ['"index.html"', '"lessons.html"', 2], ['href="atlas.html">التطبيق القديم</a>', `href="index.html">التطبيق</a><a class="btn" href="flight.html">${GAME}</a>`],
+  ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["القمرة التفاعلية واسأل ميسلون تشتغل بالموقع نفسه (معاينة Netlify).", ""]], "c172.html"));
+// (without the review copy's final report: it is an older report of the project, and says some parts are not in the copy it is about)
+const REP_ART = REPORT ? arts[0] : "", REP_CARD = REPORT ? (html.match(/<div class="rv-app"><p>التقرير النهائي:[\s\S]*?<\/div>\n/) || [""])[0] : "";
+if (REPORT && (!REP_CARD || html.split(REP_ART).length !== 2)) throw new Error("claude copy: the report is not where it was in the review page");
+const lessonsBody = html.slice(html.indexOf("<style>")).split(REP_ART || "\0").join("").split(REP_CARD || "\0").join(""), lessonsHead = html.slice(0, html.indexOf("<style>"));
+if (!/^<title>/.test(lessonsHead)) throw new Error("claude copy: the review page starts differently");
+fs.writeFileSync(path.join(CL, "lessons.html"), `${HEAD("بيرجس: دروس سيسنا 172")}\n` + swap(lessonsBody, [["atlas.html", "index.html"], ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["افتح التطبيق القديم", "افتح التطبيق"], ["التطبيق القديم (", "التطبيق ("], ["كصفحة ثانية بهذه النسخة", "بهذه النسخة"], [". هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).", "."], ['</style>\n<div dir="rtl" lang="ar">', '</style>\n</head>\n<body>\n<div dir="rtl" lang="ar">'],
+  ['<div class="rv-stats">', `<div class="rv-app"><p>${GAME}: كل زر بالقمرة يشتغل، ومهمات بدرجات، وطيران حر.</p><a class="btn" href="flight.html">افتحها</a></div>\n<div class="rv-stats">`]], "lessons.html") + "</body>\n</html>\n");
+// index.html: the app with the Cessna's text (atlas.html), and for this copy only a card to the game on Home and over the Cessna's Cockpit
+// and Flight tabs (the app itself is not touched: these are its own global functions, wrapped after its script). The copy is
+// open (the owner's choice) and has no accounts: ACCT.off, as for a deployment without the account function, so nothing is locked and the
+// sign-in screen that the app starts with never shows.
+const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mjs): the way to flight.html */
+(function(){ if(typeof renderTab!=="function"||typeof ilTA!=="function") return;
+  try{ ACCT.off=true; acRefresh(); acGateSync(); }catch(e){ console.error(e); }
+  function card(){ var L=ilTA; return '<section class="secv2c" data-game style="margin-block:4px 16px"><h3>'+L("${GAME}","${GAME_EN}")+'</h3><p>'+L("قمرة سيسنا 172 ثلاثية الأبعاد وكل أزرارها تشتغل، و13 مهمة بدرجات، وطيران حر، ودفتر طيار.","The Cessna 172 cockpit in 3D with every control working, 13 graded missions, free flight and a pilot's logbook.")+'</p><div class="secv2b"><a class="btn" href="flight.html">'+L("افتح القمرة والطيران","Open the cockpit and flight")+'</a></div></section>'; }
+  function put(){ try{ if((S.tab==="home"||(S.ac==="c172"&&(S.tab==="ckpt"||S.tab==="fly")))&&!$tp.querySelector("[data-game]")) $tp.insertAdjacentHTML("afterbegin",card()); }catch(e){ console.error(e); } }
+  var orig=renderTab; renderTab=function(){ orig.apply(this,arguments); put(); }; put();
+  function go(){ if(location.hash==="#c172-cockpit"&&typeof c7Cockpit==="function") c7Cockpit(); }
+  addEventListener("hashchange",go); addEventListener("load",function(){ setTimeout(go,450); });
+})();
+</script>
+`;
+if (fs.existsSync(atlas)) { const page = fs.readFileSync(path.join(OUT, "atlas.html"), "utf8"), t = page.match(/<title>([^<]*)<\/title>\n/), at = page.lastIndexOf("</script>") + 9;
+  if (!t) throw new Error("claude copy: atlas.html has no title");
+  const app = page.slice(0, at) + "\n" + APP_JS + page.slice(at);
+  fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: تطبيق عربي لتعلّم الطائرات بمجسّمات ثلاثية الأبعاد (سيسنا 172 و737 و747 وA380)، دروس، قمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. Arabic aircraft learning app with 3D models, lessons, a live Cessna 172 cockpit and a flight simulator game.")}
+<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true};</script>
+<style>#acGate{display:none!important}</style>
+` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""]], "index.html")); }
+console.log(`claude copy (full, open): dist/claude/ ${fs.readdirSync(CL).map((f) => `${f} ${Math.round(fs.statSync(path.join(CL, f)).size / 1024)} KB`).join(", ")}`);
