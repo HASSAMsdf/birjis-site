@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { makeParams } from "../../sim/params.js";
 import { unlocked, createMission } from "../../sim/mission.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, listName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -44,6 +44,25 @@ test("the ladder: every graded mission, the first open on an empty logbook, a lo
   assert.equal(kt[0], 0, "game.mission.xwind_kt starts at 0");
   assert.ok(one.includes("بلا ريح جانبية") && !one.includes(`ريح جانبية <bdi dir="ltr">0 kt</bdi>`), "m5a: no crosswind");
   assert.ok(!arDigits.test(one), "Latin digits only");
+});
+
+test("the crosswind missions share one title: where it stands alone the wind goes with it (ق203)", () => {
+  const x = MISSIONS.missions.filter((m) => m.weather && m.weather.wind), kt = P.v("game.mission.xwind_kt");
+  assert.equal(x.length, 4);
+  assert.equal(new Set(x.map((m) => m.title_ar)).size, 1, "one title");
+  for (const k of [0, 1, 2]) assert.equal(new Set(x.map((m) => missionName(P, m)[k])).size, 4, "four names: " + ["HTML", "English", "Arabic"][k]);
+  assert.ok(missionName(P, x[1])[0].endsWith(`<bdi dir="ltr">${kt[1]} kt</bdi>`) && missionName(P, x[1])[2].endsWith(`${kt[1]} kt`) && missionName(P, x[1])[1].endsWith(`${kt[1]} kt`));
+  assert.ok(/بلا ريح/.test(missionName(P, x[0])[0]) && !/0 kt/.test(missionName(P, x[0])[0]));
+  assert.deepEqual(missionName(P, def("m3_takeoff")), [def("m3_takeoff").title_ar, def("m3_takeoff").title_en, def("m3_takeoff").title_ar]);
+  // the debrief of the first of them: its own name and the next one's are not the same words
+  const h = debriefHTML({ def: x[0], result: { points: 90, grade: "B", criteria: [] }, step: "result", P, next: x[1] });
+  const heading = /<h2[^>]*>([^]*?)<\/h2>/.exec(h)[1], next = /data-db-next[^>]*>([^]*?)<\/button>/.exec(h)[1];
+  assert.ok(next.includes(`<bdi dir="ltr">${kt[1]} kt</bdi>`), next);
+  assert.notEqual(heading.replace("التقييم: ", ""), next.replace("التالي: ", ""));
+  assert.match(h, new RegExp(`data-en="Next: [^"]*, ${kt[1]} kt"`));
+  // the ladder's lock names the one before with its wind
+  const lad = ladderHTML({ missions: MISSIONS, P, summary: null, isOpen: (id) => id === "m0_walkaround" });
+  assert.ok(lad.includes(`بعد «${x[1].title_ar} <bdi dir="ltr">${kt[1]} kt</bdi>»`));
 });
 
 test("the briefing: the subscriber's goal or a placeholder, the weather, three criteria with their rows' numbers, the aids", () => {

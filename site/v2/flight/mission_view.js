@@ -101,6 +101,20 @@ export const SYS_AR = { cold: ["الطائرة باردة ومطفأة", "Cold a
 export const SELF = [["good", "طرت جيداً", "I flew well"], ["ok", "مقبول، فيه أخطاء", "Fair, some mistakes"], ["hard", "كان صعباً", "It was hard"]];
 export const GRADE_AR = { S: "ممتاز بلا مساعدة", A: "ممتاز", B: "جيد", C: "يحتاج تمريناً" };
 
+/** The crosswind a mission is flown in (its own wind row), kt; null for a mission without one */
+export function windOf(P, m) {
+  if (!P || !m || !m.weather || !m.weather.wind) return null;
+  try { const k = resolveRef(P, m.weather.wind.kt); return isNum(k) ? k : null; } catch { return null; }
+}
+/** [Arabic HTML, English text, Arabic text] of a mission's name where it stands alone (ق203): the four crosswind missions share one
+ *  title, so the wind goes with it */
+export function missionName(P, m) {
+  const k = windOf(P, m), t = String((m && m.title_ar) || ""), e = String((m && m.title_en) || "");
+  if (k == null) return [esc(t), e, t];
+  const kt = NF0.format(k) + " kt";
+  return k > 0 ? [`${esc(t)} ${ltr(kt)}`, `${e}, ${kt}`, `${t} ${kt}`] : [`${esc(t)} (بلا ريح)`, `${e}, calm`, `${t} (بلا ريح)`];
+}
+
 /** The start place of a mission, from its teleport name (sim/hook.js teleport; the numbers are the name's own). */
 export function placeOf(tp) {
   let m;
@@ -172,12 +186,12 @@ export function ladderHTML({ missions, P, summary = null, isOpen = () => true })
   const rows = list.map((m) => {
     const s = summary && summary.missions && summary.missions[m.id];
     const open = isOpen(m.id);
-    const wind = m.weather && m.weather.wind ? (() => { try { return resolveRef(P, m.weather.wind.kt); } catch { return null; } })() : null;
+    const wind = windOf(P, m);
     const sub = isNum(wind) ? (wind > 0 ? `ريح جانبية ${ltr(NF0.format(wind) + " kt")}` : "بلا ريح جانبية") : `${esc((SYS_AR[m.start && m.start.sys] || [""])[0])}${m.start && m.start.teleport ? " · " + placeOf(m.start.teleport)[0] : ""}`;
     const grade = s && s.best ? `<span class="fl-log-g fl-log-g-${s.best.toLowerCase()}" aria-label="أفضل درجة ${esc(s.best)}">${ltr(s.best)}</span>` : `<span class="fl-log-g fl-log-g-none" aria-label="بلا درجة بعد">—</span>`;
     const tries = s && s.n ? `<span class="fl-mis-n">${ltr(NF0.format(s.n))} ${s.n === 1 ? "محاولة" : "محاولات"}</span>` : "";
     const after = m.unlock && byId.get(m.unlock.after);
-    const lock = open ? "" : `<span class="fl-mis-lock"><span aria-hidden="true">🔒</span> بعد «${esc(after ? after.title_ar : m.unlock.after)}» بدرجة ${ltr(m.unlock.min_grade || "C")} أو أعلى</span>`;
+    const lock = open ? "" : `<span class="fl-mis-lock"><span aria-hidden="true">🔒</span> بعد «${after ? missionName(P, after)[0] : esc(m.unlock.after)}» بدرجة ${ltr(m.unlock.min_grade || "C")} أو أعلى</span>`;
     const inner = `<span class="fl-mis-num">${ltr(String(m.n))}</span><span class="fl-mis-txt"><span class="fl-mis-t"${en(m.title_en)}>${esc(m.title_ar)}</span><span class="fl-mis-s">${sub}</span>${lock}</span><span class="fl-mis-g">${grade}${tries}</span>`;
     return `<li>${open ? `<a class="fl-mis" href="#mission-${esc(m.id)}" data-mission="${esc(m.id)}">${inner}</a>` : `<div class="fl-mis" data-mission="${esc(m.id)}" aria-disabled="true">${inner}</div>`}</li>`;
   });
@@ -270,7 +284,8 @@ function measuredHTML(c, P) {
 /** debriefHTML({ def, result, step, self, texts, P, saved, next, crit }) → the debrief: first «كيف كان طيرانك؟», then the grade,
  *  each criterion judged (measured, limit, rule, the points it cost, «ملاحظة» when its row is not verified), one tip, the logbook */
 export function debriefHTML({ def, result, step = "self", self = null, texts = null, P, saved = null, next = null, mfd = null }) {
-  const head = `<h2 id="flDbT"${en("Debrief: " + def.title_en)}>التقييم: ${esc(def.title_ar)}</h2>`;
+  const [nmAr, nmEn] = missionName(P, def), nx = next ? missionName(P, next) : null;
+  const head = `<h2 id="flDbT"${en("Debrief: " + nmEn)}>التقييم: ${nmAr}</h2>`;
   if (step === "self") {
     return `${head}<p id="flDbD"${en("Before the grade: how did you fly?")}>قبل الدرجة: كيف كان طيرانك برأيك؟</p><div class="fl-db-self" role="group" aria-labelledby="flDbD">${SELF.map(([k, ar, e]) => `<button type="button" class="btn ghost" data-self="${k}"${en(e)}>${esc(ar)}</button>`).join("")}</div>`;
   }
@@ -292,5 +307,5 @@ export function debriefHTML({ def, result, step = "self", self = null, texts = n
   const log = saved == null ? "" : saved.ok ? `<p class="fl-db-log">كُتبت الرحلة في دفتر الطيار${saved.stamp ? ' <span class="fl-log-stamp">مختومة: الطائرة مؤمّنة</span>' : ""}.</p>` : `<p class="fl-db-log fl-log-warn">تعذّر حفظ الرحلة في دفتر الطيار على هذا الجهاز.</p>`;
   return `${head}<div class="fl-db-top"><span class="fl-db-g fl-log-g fl-log-g-${esc(String(g).toLowerCase())}" aria-label="الدرجة ${esc(g)}">${ltr(g)}</span><div><p class="fl-db-pts">${isNum(r.points) ? `${ltr(`${NF0.format(r.points)}/100`)} نقطة` : ""}${GRADE_AR[g] ? ` · ${esc(GRADE_AR[g])}` : ""}</p>${selfW ? `<p class="fl-log-note">قيّمت طيرانك: ${esc(selfW)}</p>` : ""}${r.aids ? `<p class="fl-log-note">استعملت المساعدة ${ltr(NF0.format(r.aids))} ${r.aids === 1 ? "مرة" : "مرات"}.</p>` : ""}</div></div>
 <ul class="fl-db-list">${rows || '<li class="fl-db-c" data-st="ok">لم يُقَس شيء في هذه الرحلة.</li>'}</ul>${quiet.length ? `<p class="fl-log-note">حدود الطائرة والمحرك: لم تتجاوز أياً منها (${ltr(String(quiet.length))}).</p>` : ""}${notJudged ? `<p class="fl-log-note">${ltr(String(notJudged))} ${notJudged === 1 ? "معيار لم يُقَس" : "معايير لم تُقَس"} في هذه الرحلة.</p>` : ""}
-${tip}${log}<div class="fl-db-btns"><button type="button" class="btn" data-db-again${en("Again")}>أعد</button>${next ? `<button type="button" class="btn ghost" data-db-next="${esc(next.id)}"${en("Next: " + next.title_en)}>التالي: ${esc(next.title_ar)}</button>` : `<button type="button" class="btn ghost" data-db-log${en("Logbook")}>دفتر الطيار</button>`}<button type="button" class="btn ghost" data-db-leave${en("Exit")}>خروج</button></div>`;
+${tip}${log}<div class="fl-db-btns"><button type="button" class="btn" data-db-again${en("Again")}>أعد</button>${next ? `<button type="button" class="btn ghost" data-db-next="${esc(next.id)}"${en("Next: " + nx[1])}>التالي: ${nx[0]}</button>` : `<button type="button" class="btn ghost" data-db-log${en("Logbook")}>دفتر الطيار</button>`}<button type="button" class="btn ghost" data-db-leave${en("Exit")}>خروج</button></div>`;
 }

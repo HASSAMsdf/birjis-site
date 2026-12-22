@@ -218,6 +218,9 @@ test("the view: Arabic headings, Latin numbers in <bdi dir=ltr>, escaped values,
   assert.ok(html.includes("سجل الرحلات المفصّل") && html.includes("لم يُكتب فوقه"));
   assert.ok(!/[٠-٩]/.test(html), "no Arabic-Indic digits");
   assert.ok(html.includes('<bdi dir="ltr">244</bdi>'));
+  // a crosswind mission's name carries its wind (mission_view.js missionName): Latin, isolated
+  const wind = logbookHTML({ summary: s, entries: [], legacy: [], state: {} }, { titles: { pattern: "هبوط بريح جانبية 10 kt" } });
+  assert.ok(wind.includes('هبوط بريح جانبية <bdi dir="ltr">10 kt</bdi>'));
   const empty = logbookHTML({ summary: emptySummary(), legacy: [], state: {} });
   assert.ok(empty.includes("لم تطر بعد") && !empty.includes("<table"));
   // the stylesheet: logical properties only in the logbook's rules

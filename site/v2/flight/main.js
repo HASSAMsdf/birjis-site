@@ -62,7 +62,7 @@ import { radioCardHTML, radioLogHTML, sayText, AR as RADIO_AR } from "./radio_vi
 import { createMission, unlocked, resolveRef } from "../../../sim/mission.js";
 import { createLogbook } from "./logbook.js";
 import { logbookHTML } from "./logbook_view.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, PHASE_AR } from "./mission_view.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, missionName, PHASE_AR } from "./mission_view.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -282,7 +282,7 @@ function missionCards() {
   const misBody = !GATED ? WAIT_HTML : PAID ? `<p class="fl-mc-k">أنجزت ${ltrN(done)} من ${ltrN(MIS.length)}</p><a class="btn" href="#missions" data-nav data-en="Open the missions">افتح المهمات</a>` : lockHTML("المهمات", "fl-mlock");
   const fullBody = !GATED ? WAIT_HTML : !PAID ? lockHTML("الرحلة الكاملة", "fl-mlock")
     : fullOpen ? `<a class="btn" href="#mission-${FULL_ID}" data-nav data-en="Briefing">الإيجاز</a>`
-    : `<p class="fl-mis-lock"><span aria-hidden="true">🔒</span> تُفتح بعد «${esc(after ? after.title_ar : "")}» بدرجة <bdi dir="ltr">${esc((full && full.unlock && full.unlock.min_grade) || "C")}</bdi> أو أعلى.</p><a class="btn ghost" href="#missions" data-nav>المهمات</a>`;
+    : `<p class="fl-mis-lock"><span aria-hidden="true">🔒</span> تُفتح بعد «${after ? missionName(P, after)[0] : ""}» بدرجة <bdi dir="ltr">${esc((full && full.unlock && full.unlock.min_grade) || "C")}</bdi> أو أعلى.</p><a class="btn ghost" href="#missions" data-nav>المهمات</a>`;
   const t = book ? book.summary.total : null;
   const logBody = !GATED ? WAIT_HTML : !PAID ? lockHTML("دفتر الطيار", "fl-mlock")
     : `<p class="fl-mc-k">${t && t.n ? `${ltrN(t.n)} رحلة · ${ltrN(t.landings)} هبوط` : "لم تطر بعد على هذا الجهاز"}</p><a class="btn" href="#logbook" data-nav data-en="Open the logbook">افتح الدفتر</a>`;
@@ -316,7 +316,7 @@ function renderStart(o = {}) {
     body = `${back("#", "البداية", "Start")}${ladderHTML({ missions: MISSIONS, P, summary: sum, isOpen })}`;
   } else if (sub === "logbook") {
     let book = null; try { book = BOOK.read(); } catch {}
-    const titles = Object.fromEntries(MISSIONS.missions.map((m) => [m.id, m.title_ar]));
+    const titles = Object.fromEntries(MISSIONS.missions.map((m) => [m.id, missionName(P, m)[2]]));
     body = `${back("#", "البداية", "Start")}${logbookHTML(book, { titles, order: MISSIONS.missions.map((m) => m.id) })}`;
   } else if (sub === "brief") {
     const id = misHash(location.hash, "mission"), def = misById.get(id), sets = createSettings().get(), attempt = attemptOf(id);
