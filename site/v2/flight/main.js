@@ -237,7 +237,7 @@ function route() {
 function nav(hash) {
   const url = location.pathname + location.search + (hash && hash !== "#" ? hash : "");
   if (location.hash !== (hash === "#" ? "" : hash)) history.pushState(null, "", url);
-  logMsg = "";
+  startMsg = logMsg = "";
   renderStart({ top: true });
 }
 // a mission waits for the sign-in answer like free flight; a visitor (or a mission still locked) gets its briefing screen, where the
@@ -296,7 +296,7 @@ function missionCards() {
   ];
 }
 const ltrN = (n) => `<bdi dir="ltr">${nf.format(Number(n) || 0)}</bdi>`;
-let startMsg = "";   // the message above the cards (no WebGL), kept when the sign-in answer redraws them
+let startMsg = "";   // the message above the screen's body, whichever it is (no WebGL, or its context lost: ق206), kept when the sign-in answer redraws it
 let logMsg = "";     // above it: a free flight the logbook could not save (ق205); gone with the next screen or flight
 let lastSub = "start";   // the start page's screen drawn last ("brief:<id>" for a briefing): a new one scrolls into view
 // which screen of the start page the address names: "start", "missions", "brief" (#mission-<id>) or "logbook"
@@ -309,8 +309,7 @@ function renderStart(o = {}) {
   if (sub !== "start" && !(GATED && PAID)) { if (GATED) history.replaceState(null, "", location.pathname + location.search); sub = "start"; }
   // a locked mission's briefing: the ladder, which says what opens it
   if (sub === "brief" && !isOpen(misHash(location.hash, "mission"))) { history.replaceState(null, "", location.pathname + location.search + "#missions"); sub = "missions"; }
-  const msg = startMsg;
-  const act = document.activeElement, had = root.contains(act) ? (act.hasAttribute("data-enter") ? "[data-enter]" : act.dataset.fly ? `[data-fly="${act.dataset.fly}"]` : act.dataset.mission ? `[data-mission="${act.dataset.mission}"]` : act.hasAttribute("data-go") ? "[data-go]" : null) : null;
+  const act = document.activeElement, had = root.contains(act) ? (act.hasAttribute("data-enter") ? "[data-enter]" : act.dataset.fly ? `[data-fly="${act.dataset.fly}"]` : act.dataset.mission ? `[data-mission="${act.dataset.mission}"]` : act.hasAttribute("data-go") ? "[data-go]" : act.hasAttribute("data-retry") ? "[data-retry]" : null) : null;
   const tools = '<div class="toolbar"><a class="btn ghost" href="/c172/">سيسنا 172</a><a class="btn ghost" href="/c172/cockpit/">القمرة المسطّحة</a></div>';
   const back = (href, ar, en) => `<div class="toolbar fl-sub-nav"><a class="btn ghost" href="${href}" data-nav data-en="${en}"><span class="dir-icon" aria-hidden="true">←</span> ${ar}</a></div>`;
   let body;
@@ -328,12 +327,12 @@ function renderStart(o = {}) {
     body = `${back("#missions", "كل المهمات", "All missions")}${briefHTML({ def, P, texts: GAME.texts, mfd: GAME.mfd, setup, qnh_inhg: FIELD_QNH, time: sets.time, aids: sets.aids, ctx: ctxOf(def), attempt })}`;
     if (!GAME.texts) gameTexts().then(() => { if (!C && GAME.texts && subOf(location.hash) === "brief" && misHash(location.hash, "mission") === id) renderStart(); });
   } else {
-    body = `${msg}<div class="grid fl-cards"><a class="card fl-go" href="#cockpit" data-enter><h3 data-en="Cockpit">القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشتين ونوافذهما تعمل، وصفحات الشاشة متعددة الوظائف تعمل: الخريطة وخطة الطيران والإجراءات والأقرب ومعلومات النقاط والصفحات المساعدة وصفحات المحرك.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مجاني، وبقية الأوضاع للمشتركين"}</span></a>
+    body = `<div class="grid fl-cards"><a class="card fl-go" href="#cockpit" data-enter><h3 data-en="Cockpit">القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشتين ونوافذهما تعمل، وصفحات الشاشة متعددة الوظائف تعمل: الخريطة وخطة الطيران والإجراءات والأقرب ومعلومات النقاط والصفحات المساعدة وصفحات المحرك.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مجاني، وبقية الأوضاع للمشتركين"}</span></a>
 ${missionCards().join("\n")}
 </div>`;
   }
   root.innerHTML = `<div class="fl-start" dir="rtl" lang="ar" data-sub="${sub}">
-${logMsg && `<p class="fl-log-warn" role="alert">${logMsg}</p>`}${body}
+${logMsg && `<p class="fl-log-warn" role="alert">${logMsg}</p>`}${startMsg}${body}
 ${tools}
 </div>`;
   root.querySelector("[data-enter]")?.addEventListener("click", (e) => { e.preventDefault(); enter({ push: true }); });
@@ -362,6 +361,7 @@ function noGL(why) {
     : "القمرة الحيّة تحتاج <bdi>WebGL2</bdi>، وهذا المتصفح أو الجهاز لا يوفّره الآن.";
   startMsg = `<div class="err fl-nogl" role="alert" data-why="${esc(why)}"><p>${text} جرّب <a href="/c172/cockpit/">القمرة المسطّحة</a>: فيها الأجهزة نفسها والأوضاع الخمسة.</p><button type="button" class="btn ghost" data-retry>أعد المحاولة</button></div>`;
   renderStart();
+  try { root.querySelector("[data-retry]").focus({ preventScroll: true }); root.scrollIntoView({ block: "start" }); } catch {}
 }
 function webgl2() {
   try { const c = document.createElement("canvas"); const gl = c.getContext("webgl2"); if (gl) gl.getExtension("WEBGL_lose_context")?.loseContext(); return !!gl; } catch { return false; }
@@ -1689,7 +1689,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   render();
   S.last = 0;
   S.raf = requestAnimationFrame(frame);
-  logMsg = "";
+  startMsg = logMsg = "";
   try { app.querySelector("[data-leave]").focus({ preventScroll: true }); } catch {}
   S.ready = true;
 }
