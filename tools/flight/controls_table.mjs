@@ -6,6 +6,7 @@
 // check.json, written by tests/flight_controls_air_test.js --write: real taps on the flight page while the aircraft flies, decision
 // ق194; the 10 display rows, which nobody operates, from the systems check in the air), and its source
 // made readable (document and printed page). Then «أزرار تحتاج تأكيد»: every confirmed:false row with confirm_why_ar.
+// A row whose main function is in the documents and a detail is not (confirmed with a confirm_why) says «تفصيل مفترض» under its name (ق208).
 //   node tools/flight/controls_table.mjs           writes docs/cockpit-controls-table.md
 //   node tools/flight/controls_table.mjs --check   fails when the file is stale
 // Deterministic: no time, the order of the data file inside a fixed order of areas.
@@ -154,7 +155,7 @@ export function buildTable() {
   L.push(`| يشتغل بمنطق الأنظمة بالجو | ${okA.length} من ${op.length} |`);
   L.push(`| يشتغل على صفحة الطيران والطائرة تطير | ${okF.length} من ${op.length} |`);
   L.push(`| يحتاج تأكيد (<bdi>confirmed: false</bdi>) | ${unc.length} |`, "");
-  L.push(`ومعها ${partly.length} عنصراً وظيفتهم الأساسية موثّقة لكن فيها تفصيل مفترض (مثل حدود نطاق التردد أو خطوة النقرة)، وهذا مكتوب في البيانات (<bdi>confirm_why</bdi>) ولا يجعلها «تحتاج تأكيد».`, "");
+  L.push(`ومعها ${partly.length} عنصراً وظيفتهم الأساسية موثّقة لكن فيها تفصيل مفترض (مثل حدود نطاق التردد أو خطوة النقرة أو ضغطة المقبض): تحت اسم كل واحد منها «تفصيل مفترض»، وما هو مكتوب في البيانات (<bdi>confirm_why</bdi>)، ولا يجعلها «تحتاج تأكيد».`, "");
   L.push("مفتاح <bdi>CHKLIST</bdi> بالـ<bdi>MFD</bdi> وصفحة قائمة الفحص: بلا ملف قوائم (الزائر) المفتاح باهت ولا يعمل كما يقول دليل الطيار المختصر، وللمشترك يفتح الصفحة. الفحص يحكم الحالتين، ويحكم كل مفتاح في الصفحة ومقبضي <bdi>FMS</bdi> و<bdi>ENT</bdi> و<bdi>CLR</bdi> عليها بملف بديل أسطره أرقام البنود، لا النص المدفوع (ق73).", "");
   for (const [key, title] of AREAS) {
     const list = rows.filter((c) => areaOf(c) === key);
@@ -163,7 +164,7 @@ export function buildTable() {
     L.push("| الاسم | الوظيفة | يشتغل بالقمرة؟ | يشتغل بالطيران؟ | مصدر الوظيفة |", "|---|---|---|---|---|");
     for (const c of list) {
       const k = CK[c.id], ro = c.type === "display";
-      const name = `${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>${c.variant ? `<br>(${ONLY[c.variant]})` : ""}${c.confirmed === false ? "<br>**يحتاج تأكيد**" : ""}`;
+      const name = `${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>${c.variant ? `<br>(${ONLY[c.variant]})` : ""}${c.confirmed === false ? "<br>**يحتاج تأكيد**" : c.confirm_why ? "<br>تفصيل مفترض" : ""}`;
       const yes = (r, air) => r.ok ? (ro ? `لا يُشغَّل، ليس زراً: ${bdiLatin(factTxt(READ_ONLY_AR[c.id]))}. يعرض قراءته${air ? " بالجو" : ""}: نعم` : "نعم") : `لا: <bdi>${factTxt(r.how)}</bdi>`;
       // in flight, on the flight page: yes, with what else was tried (touch, the aircraft's own reaction), or no and why
       const f = FL[c.id], more = f ? [f.variants.some((v) => /touch/.test(v)) ? "وباللمس على مقاس الجوال" : "", f.aircraft ? "والطائرة نفسها تستجيب كما يجب" : ""].filter(Boolean) : [];

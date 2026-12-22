@@ -10,6 +10,7 @@ import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { publishDrafts, loadFacts, factOut, loadGlossary, loadLessons, loadParts, freeLessonIds, visible } from "./paid.mjs";
 import { viewerValues } from "../legacy/c172_gen.mjs";   // the /c172/ viewer gets only its own rows of data/c172s-training-values.json
+import { flightData } from "./flight_data.mjs";   // the live cockpit gets data/*.json without the source notes no page code reads (ق207)
 // PAGES_OUT (tests only: security_test builds the pages with drafts into a temporary folder) replaces dist/site; it must hold an index.html and
 // a _headers file, and the assets are bundled in a folder next to it instead of build/v2
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = process.env.PAGES_OUT ? path.resolve(process.env.PAGES_OUT) : path.join(ROOT, "dist/site");
@@ -35,8 +36,8 @@ const entries = ["common.js", "viewer/main.js", "cockpit/main.js", "flight/main.
 // (with value_en / unit_en where a fact has them: paid.mjs factOut)
 const factsModule = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^birjis:facts$/ }, (a) => ({ path: a.path, namespace: "birjis" }));
   b.onLoad({ filter: /.*/, namespace: "birjis" }, () => ({ loader: "json", contents: JSON.stringify(Object.fromEntries(loadFacts().map((f) => [f.key, (({ source_id, ...x }) => x)(factOut(f))]))) })); } };
-await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, target: ["es2020", "chrome80", "safari14"],
-  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule, viewerValues(ROOT)], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
+await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir: tmp, outbase: SRC, bundle: true, format: "esm", splitting: true, minify: true, charset: "utf8", target: ["es2020", "chrome80", "safari14"],
+  alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [factsModule, viewerValues(ROOT), flightData(ROOT)], chunkNames: "chunks/[name]-[hash]", legalComments: "linked", logLevel: "warning" });
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
 for (const extra of ["viewer/poster.svg", "flight/flight.css"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
