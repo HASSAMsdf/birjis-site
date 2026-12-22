@@ -62,6 +62,12 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
   .fl-pre{font-size:14px;padding-inline:10px}
   /* a phone on its side: exactly three rows of 44 px buttons show (45vh cut the third or fourth in half, the pressed one too) */
   .fl-presets{max-block-size:calc(3 * 44px + 2 * 6px + 12px)}
+  /* the five modes in two rows, not three, so the mode's own words begin in sight under them */
+  .fl-mtabs{gap:6px 4px}
+  .fl-mtabs button{padding-inline:9px;font-size:14px}
+  /* a control's card, a list to choose from, the mixture sheet or the settings open in the side column: the view buttons give way
+     (one row, which scrolls), so the card shows more than its title */
+  .fl-app:has(> .fl-dock :is(.fl-card,.fl-sheet,.fl-ctl-sheet,.fl-set):not([hidden])) .fl-presets{max-block-size:calc(44px + 12px)}
 }
 /* ---- the flight controls (site/v2/flight/controls.js, decision ق126): the touch overlay over the stage. Its root covers the stage
    and lets every tap through; only its controls take taps, and they sit where the cockpit has no hit button (ق163): the yoke pad,

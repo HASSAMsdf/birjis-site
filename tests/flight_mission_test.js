@@ -488,6 +488,8 @@ function paidRuns() {
     await pg.tap('.fl-mtop [data-take]');
     await pg.waitForFunction(() => { const c = document.querySelector('.fl-card:not([hidden])'); return !!c && c.getBoundingClientRect().height > 40; }, null, { timeout: 20000 }).catch(() => {});
     const card0 = await ev(pg, () => { const c = document.querySelector('.fl-card:not([hidden])'); return c ? Math.round(c.getBoundingClientRect().height) : 0; });
+    const pre = await ev(pg, () => { const p = document.querySelector('.fl-presets').getBoundingClientRect(); return Math.round(p.height); });
+    ok(pre >= 44 && pre <= 57, `844x390 with the card open the view buttons take one row (${pre} px), the card has the rest`);
     await pg.tap('[data-set]'); await pg.waitForTimeout(400);
     const top = await ev(pg, () => { const f = document.querySelector('.fl-set'), r = f && f.getBoundingClientRect(), h = r && document.elementFromPoint(r.left + r.width / 2, Math.min(r.bottom, window.innerHeight) - 20); return { set: !!r, on: !!(h && h.closest('.fl-set')), card: !!document.querySelector('.fl-card:not([hidden])') }; });
     ok(card0 > 40 && top.set && top.on && !top.card, `844x390 «خذني إليه» opened a card of ${card0} px; the settings opened then are on top ${top.on}, the card left open ${top.card}`);
