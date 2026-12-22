@@ -801,8 +801,10 @@ function judgeOther(row, A, B, ctx, op) {
     case "cabin_heat": case "cabin_air": {
       const ta = oa.cabin.target_c, tb = ob.cabin.target_c;
       const heat = num(B.sw["air.cabin_heat"]);
-      if (!ob.eng.running && row.id === "cabin_heat") return near(ta, tb) ? NONE("cabin heat: engine stopped, the exhaust shroud gives no heat") : FAIL("heat without engine");
-      if (row.id === "cabin_air" && !(heat > 0 && ob.eng.running)) return near(ta, tb) ? NONE("cabin air: no heat to mix with (the cabin follows the outside air)") : FAIL("cabin air changed without heat");
+      // without heat the cabin follows the outside air, and in flight that moves a little with the height (ق190): compared with it
+      const still = near(tb - num((B.env || {}).oat_c), ta - num((A.env || {}).oat_c), 0.01);
+      if (!ob.eng.running && row.id === "cabin_heat") return still ? NONE("cabin heat: engine stopped, the exhaust shroud gives no heat") : FAIL("heat without engine");
+      if (row.id === "cabin_air" && !(heat > 0 && ob.eng.running)) return still ? NONE("cabin air: no heat to mix with (the cabin follows the outside air)") : FAIL("cabin air changed without heat");
       const want = row.id === "cabin_heat" ? Math.sign(op.dv) : -Math.sign(op.dv);
       return Math.sign(tb - ta) === want ? R(true, `${row.id === "cabin_heat" ? "cabin heat" : "fresh air"} ${op.dv > 0 ? "pulled" : "pushed"}: cabin air target ${f2(ta)} -> ${f2(tb)} °C`) : near(ta, tb) && (num(A.sw[row.state_key]) === num(B.sw[row.state_key])) ? NONE("knob at its end") : FAIL(`target ${ta} -> ${tb}`);
     }
