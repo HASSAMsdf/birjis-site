@@ -262,6 +262,7 @@ function paidRuns() {
       `${tag} the debrief opens: «كيف كان طيرانك؟» with ${d0.self} answers, focus #${d0.focus}, the flight paused, not inert: ${d0.inert.join(',')}`);
     ok(!(await small(pg, '.fl-debrief .btn')).length, `${tag} debrief buttons are 44 px or more`);
     // the debrief stays modal through a resize (review P6C-1): the window through the portrait width (the rotate message at 500x800)
+    await noRing(pg, tag, 'the debrief');
     // and back keeps the flight controls off and the focus in the debrief, and P (the pause key) does not start the flight under it
     await pg.setViewportSize({ width: 500, height: 800 }); await pg.waitForTimeout(700);
     await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(700);
@@ -368,6 +369,7 @@ function paidRuns() {
     ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the start cards do not scroll sideways`);
     await shot(pg, `m-start-${tag}`);
     await pg.tap('.fl-mcard[data-card="missions"] a[href="#missions"]');
+    await cards(pg, tag);
     await pg.waitForSelector('.fl-ladder', { timeout: 30000 });
     await cards(pg, tag);
     ok(await ev(pg, () => location.hash === '#missions'), `${tag} a tap on the missions card opens #missions`);
