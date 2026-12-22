@@ -10,6 +10,7 @@
 .fl-go:hover,.fl-go:focus-visible{border-color:var(--accent)}
 .fl-soon{opacity:.6}
 .fl-soon .chip{color:var(--muted)}
+.fl-start > .fl-log-warn{margin-block:16px}
 .fl-nogl{margin-block:16px}
 .fl-nogl p{margin:0 0 8px}
 .fl-nogl a{color:inherit;text-decoration:underline}

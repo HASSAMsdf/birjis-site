@@ -3333,3 +3333,17 @@ require("tests/lib/mission_judge.cjs").judge({ flight, def, events, S, end: { sw
   score module's result only to compare.
 - `tests/flight_missions_fly_test.js`: 17 flights, 1280x800. `FLY_ONLY=<keys>`, `FLIGHT_SHOTS=<dir>`, `SHOT_DSF=2`, `FLY_JSON=<file>`.
   `tests/sim/missions_flown.test.mjs`: m5d, m6, m7 in Node.
+
+## Phase 7, robustness fixes (ق205–ق206; audit A16-1, A16-2, A16-3, A16-5)
+- `site/v2/flight/logbook.js`: the default `storage` is `null` when reading `localStorage` throws (site storage blocked); `read()` is then
+  empty and `record()` answers `{ ok: false, why: "storage" }` twice.
+- `notSavedText(r)` → the Arabic sentence when neither place of `record()`'s answer `r` took the flight (with «تخزين المتصفح ممتلئ أو محجوب»
+  only when a `why` is `storage`), else `""` (also for `null`: nothing to record).
+- `main.js`, the start page's two messages, above the body of every sub-screen (`start`, `missions`, `brief`, `logbook`):
+  `logMsg` (`p.fl-log-warn[role=alert]`, a free flight not saved) and `startMsg` (`.fl-nogl[role=alert]`). Both are cleared by `nav()` and when
+  a 3D screen has opened. `leave()` takes the answer of `S.onLeave()`; «أعد» of a free flight also shows a toast.
+- `noGL(why, to)`: `to` = what did not open or was lost: `{ fly }`, `{ mission, attempt, aids }` or `{}` (the cockpit); `[data-retry]` calls
+  `enter({ ...to, push: true, gesture: true })`. A mission lost over its debrief passes no `attempt` (the next one). `openCockpit` pushes a history
+  entry only when the address is not already its own.
+- The scroll to `logMsg` waits two animation frames: after `history.back()` the browser puts the old scroll position back after `popstate`.
+- `MISSION_ONLY=robust node tests/flight_mission_test.js` runs only this block (844x390; four pages).
