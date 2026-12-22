@@ -357,7 +357,7 @@ function snapOf(o, events = []) {
   const elev = o.elev ?? 600, agl = o.agl ?? (o.msl !== undefined ? o.msl - elev : 0);
   return {
     env: { t: o.t, x_m: o.x, z_m: o.z, hdg_deg: o.hdg, trk_deg: o.hdg, onGround: agl <= 0, gs_kt: o.gs ?? 0, agl_ft: agl, msl_ft: o.msl ?? elev + agl, alt_ft: o.msl ?? elev + agl, vs_fpm: o.vs ?? 0, ias_kt: o.kias ?? 90, kcas: o.kias ?? 90, roll_deg: 0, pitch_deg: 0 },
-    sys: { sw: { "eng.throttle": o.thr ?? 0.6, "ctl.park": o.park ?? "OFF", "eng.mags": "BOTH", "elec.bat": "ON", "elec.alt": "ON", "eng.mixture": 1, "ctl.pedals": [0, 0, 0] }, out: { eng: { running: true, rpm: 2300, oilP: 60, cht_f: 300, oilT_f: 180, hobbs_h: 1250 + o.t / 3600 }, flaps_deg: 0, annun: [], elec: {} } },
+    sys: { sw: { "eng.throttle": o.thr ?? 0.6, "ctl.park": o.park ?? "OFF", "eng.mags": "BOTH", "elec.bat": "ON", "elec.alt": "ON", "eng.mixture": 1, "ctl.pedals": o.ped ?? [0, 0, 0] }, out: { eng: { running: true, rpm: 2300, oilP: 60, cht_f: 300, oilT_f: 180, hobbs_h: 1250 + o.t / 3600 }, flaps_deg: 0, annun: [], elec: {} } },
     events, nose_m: 1.5,
   };
 }
@@ -394,6 +394,31 @@ test("the circuit's gates and a go-around (m4, made-up snapshots): back to the c
   assert.ok(done);
   assert.equal(critOf(done.result, "goaround_vy").n > 0, true, "Vy judged in the go-around");
   assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
+});
+
+// ---------------------------------------------------------------- can the player win? (Phase 7, ق196: the missions flown to their debrief)
+// the taxi phase begins game.mission.gate_dwell_s after the aircraft moves; a pilot who checks the brakes at once, as the
+// briefing asks, has let them go again by then
+test("the brake check counts from the first movement: the toe brakes 1 s after rolling, before the taxi phase begins, are the brake check (m2)", () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m2_taxi_runup" });
+  const at = { x: PK.pos[0], z: PK.pos[1], hdg: 0 }, B = P.v("score.brake_min");
+  const evs = m.begin(snapOf({ t: 0, ...at, park: "SET" }));
+  let t = 0;
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  leg({ ...at, park: "SET" }, 2);
+  leg({ ...at, gs: 4 }, 1);
+  leg({ ...at, gs: 3, ped: [0, B, B] }, 0.75);     // still in before_taxi (the gate's dwell)
+  leg({ ...at, gs: 5 }, 14);
+  assert.equal(m.phase, "taxi");
+  const c = critOf(m.result(), "brake_check");
+  assert.deepEqual([c.pass, c.rule_id], [true, "ok"], JSON.stringify(c));
+  assert.ok(c.measured > 0 && c.measured <= 2, `measured ${c.measured} s after the first movement`);
+  assert.equal(kinds(evs, "criterion_fail").length, 0);
+  // no brakes at all: late, as before
+  const n = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m2_taxi_runup" });
+  n.begin(snapOf({ t: 0, ...at, park: "SET" }));
+  feed(n, hold({ ...at, gs: 5 }, 0, P.v("score.brake_check_s") + 4));
+  assert.equal(critOf(n.result(), "brake_check").rule_id, "brake_late");
 });
 
 // review C-1: the mission's logbook takes its hours, air time and landings from sim/logbook.js createFlightTimer (the page's
