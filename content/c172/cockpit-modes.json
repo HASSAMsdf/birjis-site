@@ -1823,8 +1823,8 @@
     "fg_tip_en": "Once the engine runs, watch the oil pressure first, and if it does not rise into the green in time, shut the engine down."
    },
    "m2_taxi_runup": {
-    "fg_brief_ar": "المحرك يعمل. افحص المكابح حين تبدأ الحركة، ثم تحرّك إلى نقطة الانتظار قبل المدرج وقف قبل خطها، ثم افحص المحرك والمغنيطين.",
-    "fg_brief_en": "The engine is running. Check the brakes as you start rolling, then taxi to the holding point before the runway and stop short of its line, then run up the engine and check both magnetos.",
+    "fg_brief_ar": "المحرك يعمل. افحص المكابح حين تبدأ الحركة، ثم تحرّك إلى نقطة الانتظار قبل المدرج وقف قبل خطها، ثم افحص المحرك والمغنيطين. بعد الفحص افتح فرامل الوقوف، واصطف على المدرج، وقف عليه: هنا تنتهي المهمة.",
+    "fg_brief_en": "The engine is running. Check the brakes as you start rolling, then taxi to the holding point before the runway and stop short of its line, then run up the engine and check both magnetos. After the run-up, release the parking brake, line up on the runway and stop there: the mission ends there.",
     "fg_tip_ar": "في فحص المغنيطين جرّب كل واحد منهما وحده، ثم ارجع إلى الاثنين معاً قبل أن تجرّب الآخر.",
     "fg_tip_en": "In the magneto check, try each one alone, then go back to both before you try the other."
    },
@@ -1877,8 +1877,8 @@
     "fg_tip_en": "The battery alone does not last long, so turn off what you do not need and plan to land soon."
    },
    "m8_trip": {
-    "fg_brief_ar": "رحلة من مرحلتين: أقلع، وتسلّق إلى ارتفاع الطيران، وطِر إلى نقطة التفتيش على المسار، ثم إلى مطار الوصول، وانزل واهبط هناك. يُقاس بُعدك عن المسار وفرق وقت وصولك إلى نقطة التفتيش.",
-    "fg_brief_en": "A two-leg trip: take off, climb to cruise altitude, fly to the checkpoint on the route, then on to the destination airport, and descend and land there. Your distance from the course and your time at the checkpoint are measured.",
+    "fg_brief_ar": "رحلة من مرحلتين: أقلع، وتسلّق إلى ارتفاع الطيران، وطِر إلى نقطة التفتيش على المسار، ثم إلى مطار الوصول. ابقَ على ارتفاع الطيران حتى تبدأ النزول قرب مطار الوصول، ثم اهبط هناك. يُقاس بُعدك عن المسار وفرق وقت وصولك إلى نقطة التفتيش.",
+    "fg_brief_en": "A two-leg trip: take off, climb to cruise altitude, fly to the checkpoint on the route, then on to the destination airport. Stay at cruise altitude until you begin the descent near the destination, then land there. Your distance from the course and your time at the checkpoint are measured.",
     "fg_tip_ar": "احسب وقت الوصول المتوقع عند بداية كل مرحلة، وصحّح الاتجاه مبكراً بدل أن تنتظر انحرافاً كبيراً.",
     "fg_tip_en": "Work out the expected arrival time at the start of each leg, and correct the heading early instead of waiting for a large deviation."
    },
