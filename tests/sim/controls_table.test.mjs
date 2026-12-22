@@ -6,7 +6,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { buildTable, fillReport, sourceAr, bdiLatin, OUT_FILE, REPORT_FILE } from "../../tools/flight/controls_table.mjs";
+import { buildTable, fillReport, sourceAr, bdiLatin, OUT_FILE, REPORT_FILE, REACT_AR, reactKinds } from "../../tools/flight/controls_table.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const C = JSON.parse(fs.readFileSync(ROOT + "data/cockpit-controls.json", "utf8")).controls;
@@ -96,6 +96,22 @@ test("docs/controls-air-check.json: every operable control was operated on the f
   for (const id of ["throttle", "mixture", "ignition", "fuel_selector", "fuel_shutoff", "flaps", "trim", "met_trim_a", "met_trim_b", "yoke", "pedals", "parking_brake", "afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt",
     "afcs_vs", "afcs_flc", "afcs_nav", "afcs_apr", "afcs_bc", "afcs_vnv", "afcs_up", "afcs_dn", "hdg", "alt_sel", "crs", "ap_disc", "cws", "ga", "pitot_heat", "alt_static", "master_bat", "master_alt", "avn_bus1", "avn_bus2",
     "cb_ess_pfd", "cb_avn1_pfd", "cb_avn2_mfd", "cb_avn2_autopilot", "nav_lights", "beacon", "strobe", "land", "taxi"]) assert.ok((FL[id].aircraft || []).length, `${id}: the aircraft's reaction`);
+});
+
+test("the flight column says what was seen, not that the aircraft responds to everything (ق217, AIR-3); and how a slider was moved (AIR-4)", () => {
+  const seen = new Set(Object.values(FL).flatMap((r) => r.aircraft || []));
+  assert.deepEqual([...seen].filter((t) => !REACT_AR[t]), [], "every sentence of the flight test has its words here");
+  assert.deepEqual(Object.keys(REACT_AR).filter((t) => !seen.has(t)), [], "and none is left over");
+  const OWN = "والطائرة نفسها تستجيب", rowOf = (id) => text.split("\n").find((l) => l.startsWith("| ") && l.split(" | ").length === 5 && l.split(" | ")[0].includes(`<bdi>${C.find((c) => c.id === id).name_en.replace(/&/g, "&amp;")}</bdi>`));
+  // nothing the aircraft does: an electric load, a dark screen, a lamp, a reading, a tank, a lever that moves nothing
+  const NOT = ["pitot_heat", "alt_static", "afcs_fd", "cb_bus1_flaps", "avn_bus1", "avn_bus2", "stby_batt", "cb_ess_pfd", "cb_avn1_pfd", "cb_avn2_mfd", "cb_bus1_avn1", "cb_bus2_avn2", "master_alt", "master_bat", "fuel_selector", "nav_lights", "beacon", "strobe", "land", "taxi"];
+  for (const id of NOT) { const l = rowOf(id); assert.ok(l, id); assert.ok(!l.includes(OWN), `${id}: ${l}`); assert.match(l, /نعم، .*وأثره: /, id); }
+  for (const id of ["throttle", "yoke", "flaps", "afcs_ap", "ap_disc", "pedals", "parking_brake"]) assert.ok(rowOf(id).includes(`${OWN}: `), id);
+  const react = Object.keys(FL).filter((id) => FL[id].aircraft), own = react.filter((id) => reactKinds(FL[id]).includes("aircraft"));
+  assert.deepEqual(react.filter((id) => !own.includes(id)).sort(), NOT.slice().sort());
+  assert.equal(text.split("\n").filter((l) => /^\| /.test(l) && l.includes(OWN)).length, own.length, "one row for each");
+  assert.ok(text.includes(`و${react.length} فُحص ما يحدث بعدها بثوانٍ: ${own.length} منها تستجيب لها الطائرة نفسها`), "the note counts only those");
+  assert.match(text, /المنزلقات .* تُسحب من مقبضها إلى طرفيها/);
 });
 
 test("no raw token and no stray pipe; English sits inside <bdi>", () => {
