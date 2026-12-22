@@ -278,6 +278,7 @@ test("a gamepad flies the yoke, the rudder, the brakes, the throttle and the fla
   assert.equal(sys.sw["ctl.flaps_cmd"], 10, "held: not again");
   assert.equal(r.action, "pause");
   const off = createInputModel({ P, controls: CONTROLS, settings: { gamepad: false } });
+  sys.set("pedals", [0, 0, 0]);   // a rudder left off the middle on the ground would spring back to it (ق215)
   assert.deepEqual(off.tick(FRAME, { sw: sys.sw, gp: gp([1, 1, 1, 1]) }).sets, []);
 });
 
@@ -420,6 +421,49 @@ test("a trimmed yoke and rudder are the rest: the pad and the strip add to them 
   apply(sys, m.pointer("yoke", "end", {}, sys.sw));
   ticks(m, sys, n);
   assert.deepEqual(sys.sw["ctl.yoke"], [0.1, -0.05]);
+});
+
+test("on the wheels the pedals' rest is the middle (R-MP-1, ق215): the trimmed rudder springs to 0, the held rudder and brake stay, a pause holds it, and the next flight starts from 0", () => {
+  const tau = P.v("input.spring_tau_s"), n = Math.ceil((tau * Math.log(1 / 0.002)) / FRAME) + 1;
+  for (const autoRudderOn of [false, true]) {
+    const { loop, hook } = rig();
+    hook.airStart();
+    hook.trim({ kias: 65, alt_ft: 3000 });
+    hook.pause();
+    const sys = loop.sys, y0 = sys.sw["ctl.yoke"].slice(), r0 = sys.sw["ctl.pedals"][0], ped = () => sys.sw["ctl.pedals"], ground = { onGround: true, slip: 0 };
+    assert.ok(Math.abs(r0) > 0.02, `the trim holds a rudder: ${r0}`);
+    const m = createInputModel({ P, controls: CONTROLS, settings: { autoRudder: autoRudderOn, yokeSens: "high" } });
+    ticks(m, sys, 30, { onGround: false, slip: 0 });
+    assert.equal(ped()[0], r0, `${autoRudderOn}: in the air the trimmed rudder stays`);
+    for (let i = 0; i < 30; i++) assert.deepEqual(m.tick(0, { sw: sys.sw, ...ground }).sets, [], "a paused page moves nothing");
+    // touchdown with the left toe brake held: the rudder glides to the middle, no jump, and the brake stays on
+    apply(sys, m.button("brakeL", true, sys.sw));
+    ticks(m, sys, 1, ground);
+    assert.ok(Math.abs(ped()[0]) < Math.abs(r0) && Math.abs(ped()[0]) > 0.8 * Math.abs(r0), `one frame: ${r0} → ${ped()[0]}`);
+    ticks(m, sys, n, ground);
+    assert.deepEqual(ped(), [0, 1, 0], `${autoRudderOn}: the middle exactly`);
+    apply(sys, m.button("brakeL", false, sys.sw));
+    assert.equal(ticks(m, sys, 30, ground).length, 0, "and quiet");
+    assert.deepEqual(sys.sw["ctl.yoke"], y0, "the yoke's rest is left alone");
+    // off again: the rest is 0 now, as after a start on the runway
+    apply(sys, m.pointer("rudder", "start", { size: 300 }, sys.sw));
+    apply(sys, m.pointer("rudder", "move", { dx: 75, size: 300 }, sys.sw));
+    assert.ok(near(ped()[0], 0.5, 1e-12), `the strip from the middle: ${ped()[0]}`);
+    apply(sys, m.pointer("rudder", "end", {}, sys.sw));
+    ticks(m, sys, n, ground);
+    assert.equal(ped()[0], 0);
+  }
+  // the strip held through the touchdown: what the player holds stays, only the trimmed flight's part goes
+  const { loop, hook } = rig();
+  hook.airStart();
+  hook.trim({ kias: 65, alt_ft: 3000 });
+  hook.pause();
+  const sys = loop.sys, r0 = sys.sw["ctl.pedals"][0], m = createInputModel({ P, controls: CONTROLS, settings: { autoRudder: true } });
+  apply(sys, m.pointer("rudder", "start", { size: 300 }, sys.sw));
+  apply(sys, m.pointer("rudder", "move", { dx: -45, size: 300 }, sys.sw));
+  assert.ok(near(sys.sw["ctl.pedals"][0], r0 - 0.3, 1e-12));
+  ticks(m, sys, n, { onGround: true, slip: 0 });
+  assert.ok(near(sys.sw["ctl.pedals"][0], -0.3, 1e-12), `held: ${sys.sw["ctl.pedals"][0]}`);
 });
 
 test("the cockpit's own sheet in flight (ق191): the yoke and the pedals held there add to the trimmed rest and go back to it; a held rudder or toe brake is not written over by the auto-rudder", () => {

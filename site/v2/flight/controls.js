@@ -177,7 +177,7 @@ export function createInputModel({ P, controls, settings = {} }) {
     out: { yoke: [0, 0], pedals: [0, 0, 0] },
     // the rest (review F6): where the yoke and the rudder go back to when the player lets go. 0 at first; a yoke or rudder set by
     // someone else while the player holds nothing (the hook's trim: the aileron and rudder of the trimmed flight; a cockpit
-    // sheet) becomes the rest, and the pad, the keys, the stick and the strip add to it
+    // sheet) becomes the rest, and the pad, the keys, the stick and the strip add to it; on the wheels the rudder's goes to 0 (ق215)
     rest: [0, 0], rudRest: 0,
   };
   const yokeCmd = () => {
@@ -326,6 +326,9 @@ export function createInputModel({ P, controls, settings = {} }) {
       adopt(sw);
       const held = (k) => [...st.keys].some((c) => { const a = KEYS[c]; return a && a[0] === k[0] && a[1] === k[1]; });
       const dir = (kind) => (held([kind, 1]) ? 1 : 0) - (held([kind, -1]) ? 1 : 0);
+      // on the wheels the pedals turn the nose wheel, so nobody's foot on them is the middle: the trimmed flight's rudder springs away
+      // (it steered the roll off the runway, ق215); what the player holds stays, and with dt 0 (paused) nothing moves
+      if (onGround && h > 0) st.rudRest = springTo(st.rudRest, h, R.tau);
       // the yoke: the pad springs unless held or locked; the keys ramp / spring
       if (!st.padOn && !st.lock) st.pad = [springTo(st.pad[0], h, R.tau), springTo(st.pad[1], h, R.tau)];
       st.keyAx = [keyAxis(st.keyAx[0], dir("pitch"), h, R.yokeRate, R.tau), keyAxis(st.keyAx[1], dir("roll"), h, R.yokeRate, R.tau)];
