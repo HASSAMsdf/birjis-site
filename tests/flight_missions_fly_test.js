@@ -110,12 +110,11 @@ const report = () => { oks.forEach((x) => console.log('ok  ', x)); fails.forEach
     await ev(() => window.__flight.mission.rate('good'));
     await frame();
     const db = await ev(() => { const d = window.__flight.mission.debrief(), g = document.querySelector('.fl-debrief .fl-db-g'); return d && { step: d.step, grade: d.grade, points: d.points, saved: d.saved, criteria: d.criteria, shown: g && g.textContent }; });
-    // marked "bad": exactly the criteria that lost points; a "note" row takes nothing (an item only the pilot can confirm, a value out
+    // marked "bad": exactly the criteria not met (the skipped run-up too, which costs nothing: its rows are not verified); a "note" row takes nothing (an item only the pilot can confirm, a value out
     // of its band for less than score.grace_s, a value whose row is not verified)
     const of = (st) => (db ? db.criteria.filter((c) => c.st === st).map((c) => c.id) : []), marked = of('bad'), notes = of('note');
     const res = (events.find((e) => e.kind === 'mission_done') || {}).result, rule = (id) => { const c = res && res.criteria.find((x) => x.id === id); return c && c.rule_id; };
-    const lost = Object.keys(flight.fails).filter((id) => n && n.lost[id]);
-    ok(fin.db0 && fin.db0.step === 'self' && db && db.step === 'result' && n && db.shown === n.grade && db.points === n.points && db.saved && db.saved.ok && JSON.stringify(marked.slice().sort()) === JSON.stringify(lost.sort()) && (flight.bad || notes.every((id) => ['chk_unconfirmed', 'brief_out'].includes(rule(id)))),
+    ok(fin.db0 && fin.db0.step === 'self' && db && db.step === 'result' && n && db.shown === n.grade && db.points === n.points && db.saved && db.saved.ok && JSON.stringify(marked.slice().sort()) === JSON.stringify(Object.keys(flight.fails).sort()) && (flight.bad || notes.every((id) => ['chk_unconfirmed', 'brief_out'].includes(rule(id)))),
       k(`the debrief: ${db && db.shown} (${db && db.points}), saved ${JSON.stringify(db && db.saved)}, not met: ${marked.join(', ') || 'none'}; notes: ${notes.map((id) => `${id} ${rule(id)}`).join(', ') || 'none'}`));
     if (flight.id === 'm2_taxi_runup' || flight.id === 'm8_trip') {
       const p = flight.id === 'm2_taxi_runup' ? 'before_takeoff' : 'cruise', g = goals[p];
