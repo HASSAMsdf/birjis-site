@@ -276,11 +276,14 @@ export function createHits(layer, opts = {}) {
     const knobDrag = () => !!onDrag && isKnob(t());
     b.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button > 0) return;
-      ptr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, dragging: false };
+      ptr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, moved: false, dragging: false, id0: single() };
       dragged = false;
       if (knobDrag()) { e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch {} }
       const id = single();
       if (id != null && onDown) onDown(id, e);
+      // the press ends where the finger lifts, not only over this button: a held key's button leaves the mouse when what carries it
+      // moves (CWS and the yoke pulled) or the pointer slides off it, and the key stayed down (ق193)
+      for (const ev of ["pointerup", "pointercancel"]) window.addEventListener(ev, lift, true);
     });
     b.addEventListener("pointermove", (e) => {
       if (!ptr || e.pointerId !== ptr.id) return;
@@ -296,11 +299,13 @@ export function createHits(layer, opts = {}) {
       if (!ptr || e.pointerId !== ptr.id) return;
       const p = ptr;
       ptr = null;
+      for (const ev of ["pointerup", "pointercancel"]) window.removeEventListener(ev, lift, true);
       dragged = p.moved;
       const id = single();
       if (p.dragging) { e.stopPropagation(); onDrag(id, { dx: 0, dy: 0, phase: "end" }, e); }
-      if (id != null && onUp) onUp(id, e);
+      if (p.id0 != null && onUp) onUp(p.id0, e);   // the element pressed: the button may stand for a group by now
     };
+    const lift = (e) => { if (!b.contains(e.target)) end(e); };
     b.addEventListener("pointerup", end);
     b.addEventListener("pointercancel", (e) => { end(e); dragged = false; });   // no click follows a cancelled press
     b.addEventListener("click", (e) => {

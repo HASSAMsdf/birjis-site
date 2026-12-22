@@ -628,7 +628,11 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     else if (sheetKind(c) === "press" && c.value === undefined) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("press", id); S.ui.feedback(); }, LONG_MS);
   }
   function onSlide() { clearTimeout(S.longT); S.longT = 0; }   // the press became a drag (a head look): no long press
-  function onUp() { clearTimeout(S.longT); S.longT = 0; if (S.holding) { const id = S.holding; S.holding = null; input("release", id); } }
+  function onUp(id, e) {
+    if (e && e.type === "pointerup" && !(e.target.closest && e.target.closest(".fl-hit"))) S.swallow = null;   // lifted off the key: no click follows
+    clearTimeout(S.longT); S.longT = 0;
+    if (S.holding) { const h = S.holding; S.holding = null; input("release", h); }
+  }
   function onHover(id) {
     S.hover = id;
     if (S.sheetSel) return;
