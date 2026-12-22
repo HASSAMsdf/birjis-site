@@ -15,9 +15,10 @@ export const OLD_KEYS = { flyBest: "atlas-fly-best", xp: "birjis-xp" };
 const NEW_PROGRESS = () => ({ lessons: {}, parts: [], badges: [], days: [] });
 
 // createLogbook({ storage, P }) → { read, record, setStudent, timer, keys }
-//   storage: an object with getItem / setItem (localStorage by default; Node tests pass a fake). P: makeParams(values), for
-//   game.log_min_air_s (the timer's bounce limit).
-export function createLogbook({ storage = (typeof localStorage !== "undefined" ? localStorage : null), P = null } = {}) {
+//   storage: an object with getItem / setItem (localStorage by default, null where the browser blocks it: reading the property
+//   itself throws there, ق205; Node tests pass a fake). P: makeParams(values), for game.log_min_air_s (the timer's bounce limit).
+const localStore = () => { try { return globalThis.localStorage || null; } catch { return null; } };
+export function createLogbook({ storage = localStore(), P = null } = {}) {
   const get = (k) => { try { return storage ? storage.getItem(k) : null; } catch { return null; } };
   const put = (k, v) => { try { if (!storage) return false; storage.setItem(k, v); return storage.getItem(k) === v; } catch { return false; } };
   const minAirS = P ? Number(P.v("game.log_min_air_s")) : null;

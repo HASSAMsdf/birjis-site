@@ -192,6 +192,14 @@ test("storage: a corrupt key is ignored and never written over; a refusing stora
   const lb4 = createLogbook({ storage: fakeStorage({}, { throwOnGet: true }), P });
   assert.equal(lb4.read().summary.total.n, 0);
   assert.doesNotThrow(() => createLogbook({ storage: null, P }).record(flightOf()));
+  // a browser that blocks site storage throws on the property itself (ق205): the default storage is none, the logbook empty
+  const had = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get() { throw new Error("SecurityError"); } });
+  try {
+    const lb5 = createLogbook({ P });
+    assert.equal(lb5.read().summary.total.n, 0);
+    assert.deepEqual(lb5.record(flightOf()).summary, { ok: false, why: "storage" });
+  } finally { if (had) Object.defineProperty(globalThis, "localStorage", had); else delete globalThis.localStorage; }
 });
 
 test("the old app's rows: only their own shapes", () => {
