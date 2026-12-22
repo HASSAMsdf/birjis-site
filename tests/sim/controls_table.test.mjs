@@ -10,6 +10,7 @@ import { buildTable, sourceAr, bdiLatin, OUT_FILE } from "../../tools/flight/con
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const C = JSON.parse(fs.readFileSync(ROOT + "data/cockpit-controls.json", "utf8")).controls;
 const CK = JSON.parse(fs.readFileSync(ROOT + "docs/controls-check.json", "utf8")).controls;
+const FL = JSON.parse(fs.readFileSync(ROOT + "docs/controls-air-check.json", "utf8")).controls;
 const { text, counts } = buildTable();
 
 test("docs/cockpit-controls-table.md is up to date (node tools/flight/controls_table.mjs)", () => {
@@ -25,17 +26,38 @@ test("one row per control, grouped by area, and the counts at the top come from 
   for (const c of C) assert.equal(rows.filter((l) => l.includes(`<bdi>${c.name_en.replace(/&/g, "&amp;")}</bdi>`)).length >= 1, true, `${c.id} is in the table`);
   const op = C.filter((c) => c.type !== "display");
   assert.deepEqual(counts, {
-    total: C.length, operable: op.length, cockpit: op.filter((c) => CK[c.id].cockpit.ok).length, air: op.filter((c) => CK[c.id].air.ok).length,
+    total: C.length, operable: op.length, cockpit: op.filter((c) => CK[c.id].cockpit.ok).length, air: op.filter((c) => CK[c.id].air.ok).length, flight: op.filter((c) => FL[c.id].ok).length,
     confirm: C.filter((c) => c.confirmed === false).length, partly: C.filter((c) => c.confirmed !== false && c.confirm_why).length,
   });
   assert.match(text, new RegExp(`\\| كل العناصر \\| ${C.length} `));
-  assert.match(text, /صفحة الطيران نفسها بعد مراحل الطيران/, "the note that the flight column is confirmed again after the flight phases");
+  assert.match(text, /عمود «يشتغل بالطيران؟» من صفحة الطيران نفسها/, "the note says the flight column comes from the flight page");
+  assert.match(text, /ولم يُجرَّب على هاتف حقيقي/, "and what was not run");
+  assert.doesNotMatch(text, /بعد مراحل الطيران/, "no promise is left of a check still to come");
+  assert.match(text, new RegExp(`\\| يشتغل على صفحة الطيران والطائرة تطير \\| ${counts.flight} من ${op.length} \\|`));
   assert.match(text, /للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة/);
   // «أزرار تحتاج تأكيد»: every confirmed:false row, with its Arabic reason
   const ur = rowsOf(unc);
   assert.equal(ur.length, counts.confirm);
   for (const c of C.filter((c) => c.confirmed === false)) assert.ok(ur.some((l) => l.includes(`<bdi>${c.name_en}</bdi>`)), `${c.id} in the confirmation list`);
   for (const l of ur) assert.match(l.split(" | ")[1], /[\u0600-\u06FF]{3}/, "the reason is in Arabic");
+});
+
+test("docs/controls-air-check.json: every operable control was operated on the flight page in flight, on every panel it is on by its own row, and works (ق194)", () => {
+  const op = C.filter((c) => c.type !== "display");
+  assert.deepEqual(Object.keys(FL).sort(), op.map((c) => c.id).sort(), "the operable rows, each once (run node tests/flight_controls_air_test.js --write)");
+  for (const c of op) {
+    const r = FL[c.id], old = r.variants.some((v) => /^2017-2022 1280x800/.test(v)), neu = r.variants.some((v) => /^2023\+/.test(v));
+    assert.ok(c.variant === "2023+" ? neu && !old : old, `${c.id}: operated on ${r.variants}`);
+    assert.ok(r.ok && !r.why, `${c.id}: ${r.why}`);
+    assert.ok(r.how.length > 10, `${c.id}: how`);
+  }
+  // one of every cluster of the panel by touch at the phone's size, and on the 2023+ panel
+  const cl = (c) => `${c.camera}/${c.group || "-"}`, all = new Set(op.map(cl));
+  for (const re of [/touch/, /^2023\+/]) assert.deepEqual([...new Set(op.filter((c) => FL[c.id].variants.some((v) => re.test(v))).map(cl))].sort(), [...all].sort(), String(re));
+  // the controls that act on the aircraft were judged by what it did
+  for (const id of ["throttle", "mixture", "ignition", "fuel_selector", "fuel_shutoff", "flaps", "trim", "met_trim_a", "met_trim_b", "yoke", "pedals", "parking_brake", "afcs_ap", "afcs_fd", "afcs_hdg_mode", "afcs_alt",
+    "afcs_vs", "afcs_flc", "afcs_nav", "afcs_apr", "afcs_bc", "afcs_vnv", "afcs_up", "afcs_dn", "hdg", "alt_sel", "crs", "ap_disc", "cws", "ga", "pitot_heat", "alt_static", "master_bat", "master_alt", "avn_bus1", "avn_bus2",
+    "cb_ess_pfd", "cb_avn1_pfd", "cb_avn2_mfd", "cb_avn2_autopilot", "nav_lights", "beacon", "strobe", "land", "taxi"]) assert.ok((FL[id].aircraft || []).length, `${id}: the aircraft's reaction`);
 });
 
 test("no raw token and no stray pipe; English sits inside <bdi>", () => {
