@@ -3276,7 +3276,14 @@ Node check judges, replayed as gestures by the flight test.
   the reactions of `react` and `lights`. The test without `--write` fails when the file is not what the run found, or a row is not ok.
 - A press may take up to 10 s to reach the systems (`LATE`; the count it must reach stays exact). A button of a sheet is aimed at again,
   once, only when it moved and nothing happened. Both are told in `note:` lines at the end of the log; speed is flight_perf_test's matter.
-- `tools/flight/controls_table.mjs` reads it for «يشتغل بالطيران؟»; `buildTable().counts.flight`.
+- Every gesture proves that what it did reached the systems (ق217): `move` = the map pointer went the way the pad was held, `pad` = the yoke
+  or the pedals are where the pad puts them on top of the rest (and let go), `foot` = that brake is 1 and the other 0, then 0. `release()`
+  gives back why a control did not let go. A new kind of gesture needs its own proof: `runRow` asks for one visible effect per row only.
+- `slide(pg, c, v)`: a slider is dragged by its thumb to one of its ends (mouse, or a finger on the phone page): half way the value must be half
+  way. Every slider row has a last scenario «dragged to both ends»; its words are not put into the file (`drag: true`).
+- `tools/flight/controls_table.mjs` reads it for «يشتغل بالطيران؟»; `buildTable().counts.flight`. `REACT_AR` gives each sentence of `aircraft` a
+  kind (`aircraft`, `screen`, `lamp`, `load`, `fuel`, `none`) and the owner's words; only `aircraft` is told as the aircraft's own reaction. A new
+  or changed sentence in `react()` stops the generator until it has its entry.
 - A new operable control in `data/cockpit-controls.json` needs `--write` again (tests/sim/controls_table.test.mjs fails without its row).
 
 ### Page changes
