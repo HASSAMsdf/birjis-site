@@ -7,8 +7,11 @@
 // ق194; the 10 display rows, which nobody operates, from the systems check in the air), and its source
 // made readable (document and printed page). Then «أزرار تحتاج تأكيد»: every confirmed:false row with confirm_why_ar.
 // A row whose main function is in the documents and a detail is not (confirmed with a confirm_why) says «تفصيل مفترض» under its name (ق208).
-//   node tools/flight/controls_table.mjs           writes docs/cockpit-controls-table.md
-//   node tools/flight/controls_table.mjs --check   fails when the file is stale
+// The same rows, written by the same functions, also fill three marked blocks of the owner's final report docs/flight-report.md
+// (<!-- gen:NAME --> ... <!-- /gen:NAME -->: controls-counts, controls-table, controls-confirm), so the two documents cannot disagree;
+// the text around the blocks is written by hand and is left alone.
+//   node tools/flight/controls_table.mjs           writes docs/cockpit-controls-table.md and the blocks of docs/flight-report.md
+//   node tools/flight/controls_table.mjs --check   fails when one of the two is stale
 // Deterministic: no time, the order of the data file inside a fixed order of areas.
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -18,6 +21,7 @@ import { loadCtx } from "./controls_check.mjs";
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (f) => JSON.parse(fs.readFileSync(ROOT + f, "utf8"));
 export const OUT_FILE = "docs/cockpit-controls-table.md";
+export const REPORT_FILE = "docs/flight-report.md";
 
 // the areas of the panel, in reading order: a group of the data (its Arabic name from "groups"), or the rows of a camera that
 // belong to no group (named here)
@@ -194,7 +198,7 @@ const ONLY = { "2017-2022": "بنسخة 2017–2022 فقط", "2023+": "بنسخ�
 export function buildTable() {
   const C = J("data/cockpit-controls.json"), V = J("data/c172s-training-values.json"), CK = J("docs/controls-check.json").controls, FL = J("docs/controls-air-check.json").controls;
   const rows = C.controls, G = C.groups || {}, AIR = loadCtx().ENVS.air, NF = new Intl.NumberFormat("en-US");
-  const fn = (s) => bdiLatin(factTxt(s, {}, V));
+  const fn = (s) => bdiLatin(factTxt(s, {}, V).replace(/%v (?=GAL)/g, "XX "));   // "%v GAL": a softkey's word with its number open; the CRG draws it XX GAL
   const areaOf = (c) => c.group || "cam:" + c.camera;
   const known = new Set(AREAS.map((a) => a[0]));
   for (const c of rows) {
@@ -214,21 +218,21 @@ export function buildTable() {
   L.push("> ملف مولَّد: يكتبه <bdi>`node tools/flight/controls_table.mjs`</bdi> من <bdi>`data/cockpit-controls.json`</bdi> و<bdi>`docs/controls-check.json`</bdi>، فلا يُعدَّل باليد.", ">");
   const on = (re) => op.filter((c) => FL[c.id].variants.some((v) => re.test(v))), react = op.filter((c) => FL[c.id].aircraft), own = react.filter((c) => reactKinds(FL[c.id]).includes("aircraft"));
   L.push(`> **عمود «يشتغل بالطيران؟» من صفحة الطيران نفسها** (<bdi>\`tests/flight_controls_air_test.js\`</bdi>، ونتيجته في <bdi>\`docs/controls-air-check.json\`</bdi>): كل عنصر يُشغَّل بضغطة أو سحبة حقيقية في متصفح والطائرة تطير على نموذج الطيران (كل عنصر يبدأ من نفس الحالة: ${NF.format(FLY_FT)} قدم)، ثم يُحكم على أثره بنفس حَكَم فحص القمرة. المنزلقات (الخانق والخليط والموازنة والصوت والإضاءة والهواء) تُسحب من مقبضها إلى طرفيها، ويُضغط معها زرّا − و+. ${on(/^2017/).length} عنصراً على لوحة 2017–2022 و${on(/^2023/).length} على لوحة 2023 وما بعدها، و${on(/touch/).length} منها باللمس على شاشة بمقاس الجوال، و${react.length} فُحص ما يحدث بعدها بثوانٍ: ${own.length} منها تستجيب لها الطائرة نفسها (حركتها أو محركها)، و${react.length - own.length} أثرها شيء آخر مكتوب في صفها (شاشة تنطفئ، ضوء يُرى من الخارج، كهرباء، وقود، أو لا تغيّر شيئاً على حركة الطائرة). المتصفح على حاسبة برسم برمجي، ولم يُجرَّب على هاتف حقيقي.`, "");
-  L.push("## الأعداد", "");
-  L.push("| البند | العدد |", "|---|---|");
-  L.push(`| كل العناصر | ${rows.length} (نسخة 2017–2022: ${inV("2017-2022")}، نسخة 2023 وما بعدها: ${inV("2023+")}) |`);
-  L.push(`| تُشغَّل (زر، مفتاح، مقبض، ذراع، قاطع) | ${op.length} |`);
-  L.push(`| تُقرأ فقط (عدادات وشاشات، ليست أزراراً) | ${rows.length - op.length} |`);
-  L.push(`| يشتغل بالقمرة | ${okC.length} من ${op.length} |`);
-  L.push(`| يشتغل بمنطق الأنظمة بالجو | ${okA.length} من ${op.length} |`);
-  L.push(`| يشتغل على صفحة الطيران والطائرة تطير | ${okF.length} من ${op.length} |`);
-  L.push(`| يحتاج تأكيد (<bdi>confirmed: false</bdi>) | ${unc.length} |`, "");
+  const countRows = ["| البند | العدد |", "|---|---|",
+    `| كل العناصر | ${rows.length} (نسخة 2017–2022: ${inV("2017-2022")}، نسخة 2023 وما بعدها: ${inV("2023+")}) |`,
+    `| تُشغَّل (زر، مفتاح، مقبض، ذراع، قاطع) | ${op.length} |`,
+    `| تُقرأ فقط (عدادات وشاشات، ليست أزراراً) | ${rows.length - op.length} |`,
+    `| يشتغل بالقمرة | ${okC.length} من ${op.length} |`,
+    `| يشتغل بمنطق الأنظمة بالجو | ${okA.length} من ${op.length} |`,
+    `| يشتغل على صفحة الطيران والطائرة تطير | ${okF.length} من ${op.length} |`,
+    `| يحتاج تأكيد (<bdi>confirmed: false</bdi>) | ${unc.length} |`];
+  L.push("## الأعداد", "", ...countRows, "");
   L.push(`ومعها ${partly.length} عنصراً وظيفتهم الأساسية موثّقة لكن فيها تفصيل مفترض (مثل حدود نطاق التردد أو خطوة النقرة أو ضغطة المقبض): تحت اسم كل واحد منها «تفصيل مفترض»، وما هو مكتوب في البيانات (<bdi>confirm_why</bdi>)، ولا يجعلها «تحتاج تأكيد».`, "");
   L.push("مفتاح <bdi>CHKLIST</bdi> بالـ<bdi>MFD</bdi> وصفحة قائمة الفحص: بلا ملف قوائم (الزائر) المفتاح باهت ولا يعمل كما يقول دليل الطيار المختصر، وللمشترك يفتح الصفحة. الفحص يحكم الحالتين، ويحكم كل مفتاح في الصفحة ومقبضي <bdi>FMS</bdi> و<bdi>ENT</bdi> و<bdi>CLR</bdi> عليها بملف بديل أسطره أرقام البنود، لا النص المدفوع (ق73).", "");
-  for (const [key, title] of AREAS) {
+  const areaTables = (h) => { const L = []; for (const [key, title] of AREAS) {
     const list = rows.filter((c) => areaOf(c) === key);
     if (!list.length) continue;
-    L.push(`## ${bdiLatin(title || G[key] || key)}`, "");
+    L.push(`${h} ${bdiLatin(title || G[key] || key)}`, "");
     L.push("| الاسم | الوظيفة | يشتغل بالقمرة؟ | يشتغل بالطيران؟ | مصدر الوظيفة |", "|---|---|---|---|---|");
     for (const c of list) {
       const k = CK[c.id], ro = c.type === "display";
@@ -240,24 +244,47 @@ export function buildTable() {
       L.push(`| ${cell(name)} | ${cell(fn(c.fn_ar))} | ${cell(yes(k.cockpit, false))} | ${cell(fly)} | ${cell(sourceAr(c.src))} |`);
     }
     L.push("");
-  }
+  } return L; };
+  L.push(...areaTables("##"));
+  const nameOf = (c) => `${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>`;
+  const confirmLead = `${unc.length} عنصراً المصدر لا يذكر وظيفتهم كاملة، فطُبّقت أقرب وظيفة منطقية، وكلها تشتغل بهذه الوظيفة بالقمرة${unc.every((c) => c.type === "display" || FL[c.id].ok) ? " وعلى صفحة الطيران" : ""}.`;
   L.push("## أزرار تحتاج تأكيد", "");
-  L.push(`${unc.length} عنصراً المصدر لا يذكر وظيفتهم كاملة، فطُبّقت أقرب وظيفة منطقية، وكلها تشتغل بهذه الوظيفة بالقمرة${unc.every((c) => c.type === "display" || FL[c.id].ok) ? " وعلى صفحة الطيران" : ""}. السبب لكل واحد:`, "");
+  L.push(`${confirmLead} السبب لكل واحد:`, "");
   L.push("| الاسم | لماذا يحتاج تأكيد |", "|---|---|");
-  for (const c of unc) L.push(`| ${cell(`${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>`)} | ${cell(fn(c.confirm_why_ar))} |`);
+  for (const c of unc) L.push(`| ${cell(nameOf(c))} | ${cell(fn(c.confirm_why_ar))} |`);
   L.push("");
-  return { text: L.join("\n"), counts: { total: rows.length, operable: op.length, cockpit: okC.length, air: okA.length, flight: okF.length, confirm: unc.length, partly: partly.length } };
+  // the blocks of the final report: the same rows and words; its confirmation list also says the function that was chosen
+  const report = {
+    "controls-counts": countRows,
+    "controls-table": areaTables("###"),
+    "controls-confirm": [`${confirmLead} لكل واحد: الوظيفة التي اخترناها، ولماذا تحتاج تأكيداً.`, "",
+      "| الاسم | الوظيفة التي اخترناها | لماذا يحتاج تأكيد |", "|---|---|---|",
+      ...unc.map((c) => `| ${cell(nameOf(c))} | ${cell(fn(c.fn_ar))} | ${cell(fn(c.confirm_why_ar))} |`)],
+  };
+  return { text: L.join("\n"), report, counts: { total: rows.length, operable: op.length, cockpit: okC.length, air: okA.length, flight: okF.length, confirm: unc.length, partly: partly.length } };
+}
+
+// docs/flight-report.md with its blocks written anew; everything outside the markers stays as it is
+export function fillReport(cur, report = buildTable().report) {
+  let out = cur;
+  for (const [name, lines] of Object.entries(report)) {
+    const open = `<!-- gen:${name} -->`, close = `<!-- /gen:${name} -->`, a = out.indexOf(open), b = out.indexOf(close);
+    if (a < 0 || b < a || out.indexOf(open, a + 1) >= 0 || out.indexOf(close, b + 1) >= 0) throw new Error(`${REPORT_FILE}: the markers ${open} and ${close} must stand in it once, in this order`);
+    out = `${out.slice(0, a + open.length)}\n\n${lines.join("\n").trim()}\n\n${out.slice(b)}`;
+  }
+  return out;
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]);
 if (isMain) {
-  const { text, counts } = buildTable();
+  const { text, report, counts } = buildTable(), read = (f) => fs.existsSync(ROOT + f) ? fs.readFileSync(ROOT + f, "utf8") : "";
+  const files = [[OUT_FILE, text], [REPORT_FILE, fillReport(read(REPORT_FILE), report)]];
   if (process.argv.includes("--check")) {
-    const cur = fs.existsSync(ROOT + OUT_FILE) ? fs.readFileSync(ROOT + OUT_FILE, "utf8") : "";
-    if (cur !== text) { console.error(`${OUT_FILE} is stale: run node tools/flight/controls_table.mjs`); process.exit(1); }
-    console.log(`${OUT_FILE}: up to date`, JSON.stringify(counts));
+    const stale = files.filter(([f, t]) => read(f) !== t).map(([f]) => f);
+    if (stale.length) { console.error(`${stale.join(" and ")}: stale, run node tools/flight/controls_table.mjs`); process.exit(1); }
+    console.log(`${OUT_FILE} and ${REPORT_FILE}: up to date`, JSON.stringify(counts));
   } else {
-    fs.writeFileSync(ROOT + OUT_FILE, text);
-    console.log(`${OUT_FILE}:`, JSON.stringify(counts));
+    for (const [f, t] of files) fs.writeFileSync(ROOT + f, t);
+    console.log(`${OUT_FILE} and ${REPORT_FILE}:`, JSON.stringify(counts));
   }
 }

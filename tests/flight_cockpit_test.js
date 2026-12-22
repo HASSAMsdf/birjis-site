@@ -67,7 +67,7 @@ const DESK = SIZES_ALL.find((o) => !o.touch);
 const NEAR_CAP = 8;   // site/v2/flight/main.js: an ad hoc cluster's sheet lists at most this many elements (plus the keys on a wheel it holds)
 const operable = (c) => c.type !== 'display';
 // how an element is found and tapped (the bar's views, its hit button, the sheet's chooser and tiles): shared with the flight test
-const { kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf } = require('./lib/ck_drive.cjs');
+const { kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf, BUSY } = require('./lib/ck_drive.cjs');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // step B6-A: the displays powered up on the navigation map, and the Latin words drawn on the MFD canvas (a spy on fillText; the
 // displays redrawn at once): { f, words(), K(), key }, key = the MFD softkey labelled CHKLIST
@@ -219,7 +219,7 @@ async function mfdChk(pg) {
   const MIN_COLOURS = 12;
   // the zoom buttons of the open sheet: [{ i, ids, label }] (one per frame: the panel's, each wheel's keys, decision ق56)
   const zoomsIn = (pg) => pg.evaluate(() => [...document.querySelectorAll('.fl-sheet [data-zoom]')].map((e) => ({ i: +e.dataset.zoom, ids: (e.dataset.zoomIds || '').split(' ').filter(Boolean), label: e.textContent.trim() })));
-  const settle = async (pg) => { await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150); };
+  const settle = async (pg) => { await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: BUSY }); await pg.waitForTimeout(150); };
   // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or "".
   // With pg._judge, the page is first put in the running state and the systems' consequence is judged too (decision ق71)
   // what the Node check sets up before an element's press (tools/flight/controls_check.mjs, its scenario), done here on the
@@ -253,7 +253,7 @@ async function mfdChk(pg) {
       // its centre is covered here, so it is not among the nearest: the sheet's zoom that frames it (ق53, ق56), then a tap on it
       const zl = pg.locator(`.fl-sheet [data-zoom-ids~="${c.id}"]`);
       await ((await zl.count()) ? zl : pg.locator('.fl-sheet [data-zoom]')).first().click();
-      await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(100);
+      await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: BUSY }); await pg.waitForTimeout(100);
       const t2 = (await targets(pg, c.id)).sort((a, b) => (b.kind === 'one') - (a.kind === 'one') || b.own - a.own)[0];
       if (!t2) return `not in the sheet of ${JSON.stringify(t.ids)}, and no button after its zoom`;
       t = t2; zoomedTo.push(c.id);
@@ -627,7 +627,7 @@ async function mfdChk(pg) {
       else {
         const sheet0 = (await st(pg)).sheet;
         await zb.click();
-        await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150);
+        await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: BUSY }); await pg.waitForTimeout(150);
         const z = await pg.evaluate((ids) => { const hs = window.__flight.hits(); return { sheet: window.__flight.state().sheet, focus: window.__flight.rig.focusIds, own: ids.map((id) => { const h = hs.find((x) => x.kind === 'one' && x.ids[0] === id); return h ? `${id} ${Math.round(h.width)}x${Math.round(h.height)}` : `${id} none`; }), small: hs.filter((h) => h.width < 43.5 || h.height < 43.5).length }; }, ids);
         await pg.screenshot({ path: path.join(SHOTS, `${tag}-b5-yoke-keys.png`) });
         ok(!z.sheet && z.own.every((x) => !x.endsWith('none')) && !z.small, `${tag} wheel keys: the zoom of their sheet gives each its own button (${z.own.join(', ')}; tapped ${t.kind} ${t.group} at ${viewName(t.view)}, sheet ${JSON.stringify(sheet0)}, framed ${JSON.stringify(z.focus)})`);

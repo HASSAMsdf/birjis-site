@@ -1,11 +1,12 @@
 // node --test tests/sim/ : step B6 (decision ق70), the owner's table of every cockpit control, docs/cockpit-controls-table.md,
 // written by tools/flight/controls_table.mjs from data/cockpit-controls.json and docs/controls-check.json. Fails when the file is
 // stale, when a control is missing from it or listed twice, and when a confirmed:false row is not in «أزرار تحتاج تأكيد».
+// The same script writes three blocks of the owner's final report, docs/flight-report.md, between <!-- gen:... --> markers.
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
-import { buildTable, sourceAr, bdiLatin, OUT_FILE, REACT_AR, reactKinds } from "../../tools/flight/controls_table.mjs";
+import { buildTable, fillReport, sourceAr, bdiLatin, OUT_FILE, REPORT_FILE, REACT_AR, reactKinds } from "../../tools/flight/controls_table.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const C = JSON.parse(fs.readFileSync(ROOT + "data/cockpit-controls.json", "utf8")).controls;
@@ -42,6 +43,41 @@ test("one row per control, grouped by area, and the counts at the top come from 
   assert.equal(ur.length, counts.confirm);
   for (const c of C.filter((c) => c.confirmed === false)) assert.ok(ur.some((l) => l.includes(`<bdi>${c.name_en}</bdi>`)), `${c.id} in the confirmation list`);
   for (const l of ur) assert.match(l.split(" | ")[1], /[\u0600-\u06FF]{3}/, "the reason is in Arabic");
+});
+
+// ---- the final report, docs/flight-report.md: its counts, table and «أزرار تحتاج تأكيد» are written by the same script ----
+const REPORT = fs.readFileSync(ROOT + REPORT_FILE, "utf8");
+const blockOf = (s, id) => s.split(`<!-- gen:${id} -->`)[1].split(`<!-- /gen:${id} -->`)[0];
+const cellsOf = (l) => l.replace(/\\\|/g, "").split("|").slice(1, -1).map((x) => x.trim());
+const dataRows = (b) => b.split("\n").filter((l) => /^\| /.test(l) && !/^\| (الاسم|البند) \|/.test(l));
+
+test("docs/flight-report.md: its three generated blocks are up to date (node tools/flight/controls_table.mjs)", () => {
+  assert.equal(fillReport(REPORT), REPORT);
+  // an edit by hand inside any block, and a lost or doubled marker, are seen
+  for (const id of ["controls-counts", "controls-table", "controls-confirm"]) {
+    const row = dataRows(blockOf(REPORT, id))[0], bad = REPORT.replace(blockOf(REPORT, id), () => blockOf(REPORT, id).replace(row, () => row + " x"));
+    assert.notEqual(bad, REPORT, `${id}: the block was changed`);
+    assert.equal(fillReport(bad), REPORT, `${id}: the script puts the row back`);
+    assert.throws(() => fillReport(REPORT.replace(`<!-- gen:${id} -->`, "")), undefined, `${id}: a lost marker`);
+    assert.throws(() => fillReport(REPORT + `\n<!-- gen:${id} -->\n`), undefined, `${id}: a second marker`);
+  }
+});
+
+test("docs/flight-report.md: every control is in its table, every confirmed:false control in «أزرار تحتاج تأكيد» with its function and reason", () => {
+  const en = (c) => `<bdi>${c.name_en.replace(/&/g, "&amp;")}</bdi>`;
+  const rows = dataRows(blockOf(REPORT, "controls-table")), conf = dataRows(blockOf(REPORT, "controls-confirm"));
+  assert.equal(rows.length, C.length, "one row per control");
+  for (const l of rows) assert.equal(cellsOf(l).length, 5, l.slice(0, 120));
+  for (const c of C) assert.ok(rows.some((l) => l.includes(en(c))), `${c.id} is in the report`);
+  assert.equal(conf.length, counts.confirm, "one row per confirmed:false control");
+  for (const c of C.filter((c) => c.confirmed === false)) assert.ok(conf.some((l) => l.includes(en(c))), `${c.id} in the report's list`);
+  for (const l of conf) {
+    const cells = cellsOf(l);
+    assert.equal(cells.length, 3, l.slice(0, 120));
+    for (const x of cells.slice(1)) assert.match(x, /[\u0600-\u06FF]{3}/, `the function and the reason in Arabic: ${l.slice(0, 120)}`);
+  }
+  assert.doesNotMatch(REPORT, /\{\{|%v/, "no raw token");
+  assert.match(REPORT, /للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة/);
 });
 
 test("docs/controls-air-check.json: every operable control was operated on the flight page in flight, on every panel it is on by its own row, and works (ق194)", () => {

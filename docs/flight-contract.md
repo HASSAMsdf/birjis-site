@@ -3292,6 +3292,10 @@ Node check judges, replayed as gestures by the flight test.
 - `[data-slow]` (ق161) gets `data-kept` when it first shows in a flight: hidden after that, its row stays (`visibility:hidden`), so the sheet
   below does not jump each time it comes and goes (ق192). `hidden` still says whether it is shown.
 - `hits.js`: a press ends where the pointer lifts, also off its button (`onUp(id, e)` gets the element that was pressed) (ق193).
+- `flight.css`, `prefers-reduced-motion: reduce`: no transitions inside `.fl-app` (ق198). base.css gives every property a 0.01 ms one, and
+  a transition shows the old value for one frame, so a sheet opened on a phone on its side jumped 100 px under the finger. Checked by the
+  `phone` block (the sheet's top over its first five frames) and the `live` block (the slow badge leaves sight at once).
+- `ck_drive.cjs` `view()` waits up to `BUSY` (30 s) for the camera; the condition is unchanged, speed is not judged there.
 
 ## Phase 7, lane missions (ق195–ق197)
 
@@ -3329,6 +3333,20 @@ require("tests/lib/mission_judge.cjs").judge({ flight, def, events, S, end: { sw
   score module's result only to compare.
 - `tests/flight_missions_fly_test.js`: 17 flights, 1280x800. `FLY_ONLY=<keys>`, `FLIGHT_SHOTS=<dir>`, `SHOT_DSF=2`, `FLY_JSON=<file>`.
   `tests/sim/missions_flown.test.mjs`: m5d, m6, m7 in Node.
+
+## Phase 7, robustness fixes (ق205–ق206; audit A16-1, A16-2, A16-3, A16-5)
+- `site/v2/flight/logbook.js`: the default `storage` is `null` when reading `localStorage` throws (site storage blocked); `read()` is then
+  empty and `record()` answers `{ ok: false, why: "storage" }` twice.
+- `notSavedText(r)` → the Arabic sentence when neither place of `record()`'s answer `r` took the flight (with «تخزين المتصفح ممتلئ أو محجوب»
+  only when a `why` is `storage`), else `""` (also for `null`: nothing to record).
+- `main.js`, the start page's two messages, above the body of every sub-screen (`start`, `missions`, `brief`, `logbook`):
+  `logMsg` (`p.fl-log-warn[role=alert]`, a free flight not saved) and `startMsg` (`.fl-nogl[role=alert]`). Both are cleared by `nav()` and when
+  a 3D screen has opened. `leave()` takes the answer of `S.onLeave()`; «أعد» of a free flight also shows a toast.
+- `noGL(why, to)`: `to` = what did not open or was lost: `{ fly }`, `{ mission, attempt, aids }` or `{}` (the cockpit); `[data-retry]` calls
+  `enter({ ...to, push: true, gesture: true })`. A mission lost over its debrief passes no `attempt` (the next one). `openCockpit` pushes a history
+  entry only when the address is not already its own.
+- The scroll to `logMsg` waits two animation frames: after `history.back()` the browser puts the old scroll position back after `popstate`.
+- `MISSION_ONLY=robust node tests/flight_mission_test.js` runs only this block (844x390; four pages).
 
 ## Phase 7, fixes B (ق207, ق208): the bundled data, the caveats of a row, the controls left out
 

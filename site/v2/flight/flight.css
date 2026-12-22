@@ -10,6 +10,7 @@
 .fl-go:hover,.fl-go:focus-visible{border-color:var(--accent)}
 .fl-soon{opacity:.6}
 .fl-soon .chip{color:var(--muted)}
+.fl-start > .fl-log-warn{margin-block:16px}
 .fl-nogl{margin-block:16px}
 .fl-nogl p{margin:0 0 8px}
 .fl-nogl a{color:inherit;text-decoration:underline}
@@ -200,6 +201,10 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-set select{min-block-size:44px;padding-inline:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit}
 .fl-set-note{margin:0;color:var(--warn);font-size:13px}
 @media (prefers-reduced-motion:reduce){.fl-ctl *,.fl-ctl-sheet *,.fl-set *{transition:none!important;animation:none!important}}
+/* reduced motion: base.css gives every property a 0.01 ms transition, and a transition shows the old value for one frame. A sheet opened
+   on a phone on its side drew its buttons 100 px too low and jumped with the next frame, a tenth of a second or more on a slow phone,
+   under the finger. No transition at all here: what changes is there in the same frame */
+@media (prefers-reduced-motion:reduce){.fl-app,.fl-app *{transition:none!important}}
 /* ---- free flight (main.js, decisions ق138–ق149) */
 /* the start screen's card: the seven starts for a subscriber, the lock for a visitor */
 .fl-free .fl-starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin-block-start:12px}

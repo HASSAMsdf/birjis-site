@@ -30,6 +30,12 @@
 //   - mission 6: the engine fails in the climb at game.mission.efato_agl_ft, the emergency list opens, the engine stops
 //   - the old app's keys atlas-fly-best and birjis-xp (seeded) show as the old app's rows and stay byte-identical; a corrupt
 //     birjis-flight-log is ignored (a mission's grade still goes into the summary) and never written over, after a reload too
+//   Phase 7, robustness (ق205–ق206; MISSION_ONLY=robust runs this block alone), at 844x390:
+//   - site storage blocked (localStorage throws): the start page with its cards, a free flight, and the note that it was not saved
+//   - storage full (setItem throws): a free flight not saved is told at «أعد» (a toast) and at «خروج» (a note in the window), and a
+//     mission's debrief says so
+//   - the 3D context lost in a mission and in a free flight: the message in the window on the screen the player lands on, and
+//     «أعد المحاولة» opens the same mission (its attempt) or the same start; the same for a deep link while there is no WebGL
 //   - every page: no console error, no page error, no request to another host
 // Frame times under SwiftShader are not GPU numbers. Stubs: /api/auth/me, /api/progress, /api/cockpit/1.
 // usage: node tests/flight_mission_test.js  (FLIGHT_SHOTS=<dir> keeps the shots; run it under flock with the other browser tests)
@@ -86,10 +92,18 @@ function paidRuns() {
   const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
+  async function end() {
+    await b.close(); srv.close();
+    for (const m of oks) console.log('ok   ' + m);
+    for (const m of fails) console.log('FAIL ' + m);
+    console.log(`${oks.length} ok, ${fails.length} failed; shots in ${SHOTS}`);
+    process.exit(fails.length ? 1 : 0);
+  }
   async function open(o) {
     const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, isMobile: !!o.touch, hasTouch: !!o.touch, deviceScaleFactor: DSF, reducedMotion: 'reduce' });
     // keys put into localStorage before the page's first script, once (a reload keeps what the page did with them)
     if (o.init) await ctx.addInitScript((kv) => { for (const [k, v] of kv) { try { if (localStorage.getItem(k) === null && !sessionStorage.getItem('seeded:' + k)) { localStorage.setItem(k, v); sessionStorage.setItem('seeded:' + k, '1'); } } catch {} } }, o.init);
+    if (o.script) await ctx.addInitScript(o.script);
     const pg = await ctx.newPage();
     pg._errs = []; pg._far = []; pg._ck = 0;
     pg.on('console', (m) => { if (m.type() === 'error') pg._errs.push('console: ' + m.text().slice(0, 300)); });
@@ -184,6 +198,91 @@ function paidRuns() {
       else await pg.click('.fl-walk-card [data-wv="ok"]');
     }
     return pts;
+  }
+
+  // ================================================================ storage blocked, storage full, the 3D context lost (ق205–ق206)
+  {
+    const flying = (pg) => pg.waitForFunction('window.__flight.ready && window.__flight.screen === "flight"', null, { timeout: 60000 });
+    const ground = (pg) => pg.waitForFunction('window.__flight.screen === "start"', null, { timeout: 30000 });
+    // a note of the start page: its words, and whether the whole of it is in the window under the sticky header
+    const note = (pg, sel) => ev(pg, (q) => {
+      const e = document.querySelector('.fl-start ' + q); if (!e) return { text: null, seen: false };
+      const r = e.getBoundingClientRect(), top = document.querySelector('.top'), hb = top ? top.getBoundingClientRect().bottom : 0;
+      return { text: e.textContent.trim(), role: e.getAttribute('role'), seen: r.height > 0 && r.top >= hb - 1 && r.bottom <= innerHeight + 1, y: Math.round(r.top) };
+    }, sel);
+    const NOT_SAVED = /تعذّر حفظ الرحلة في دفتر الطيار/;
+    // a free flight on the 3 NM final by a real click, 10 s of it
+    const final = async (pg) => { await pg.click('[data-fly="final"]'); await flying(pg); await ev(pg, () => { window.__sim.pause(); window.__sim.step(1200); }); };
+    const lose = async (pg) => { await ev(pg, () => window.__flight.renderer.getContext().getExtension('WEBGL_lose_context').loseContext()); await ground(pg); await pg.waitForTimeout(300); };
+    const block = async (tag, o, f) => { let pg = null; try { pg = await open({ w: 844, h: 390, paid: true, ...o }); await f(pg, tag); clean(pg, tag); } catch (e) { ok(false, `${tag}: ${String(e).split('\n')[0].slice(0, 200)}`); } if (pg) await pg.context().close(); };
+
+    await block('storage blocked', { script: "Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('The operation is insecure.', 'SecurityError'); } })" }, async (pg, tag) => {
+      await pg.waitForSelector('[data-fly="final"]', { timeout: 30000 });
+      ok(await ev(pg, () => document.querySelectorAll('.fl-cards > .card').length === 5), `${tag}: the start page with its five cards`);
+      await final(pg);
+      await pg.click('[data-leave]'); await ground(pg); await pg.waitForTimeout(300);
+      const n = await note(pg, '.fl-log-warn');
+      ok(NOT_SAVED.test(n.text || '') && n.seen, `${tag}: after a free flight «${n.text}», in the window ${n.seen}`);
+    });
+
+    await block('storage full', { script: "Storage.prototype.setItem = function () { throw new DOMException('full', 'QuotaExceededError'); }" }, async (pg, tag) => {
+      await pg.waitForSelector('[data-fly="final"]', { timeout: 30000 });
+      await final(pg);
+      await ev(pg, () => window.__sim.setState({ agl_ft: 30, roll: 80, kias: 90 })); await ev(pg, () => window.__sim.resume());
+      await pg.waitForFunction('window.__flight.state().fly.crash', null, { timeout: 60000 });
+      await pg.click('.fl-crash [data-again]');
+      const t = await ev(pg, () => { const e = document.querySelector('.fl-toast[data-on]'); return e ? e.textContent : null; });
+      ok(NOT_SAVED.test(t || ''), `${tag}: «أعد» of a free flight tells «${t}»`);
+      await pg.click('[data-leave]'); await ground(pg); await pg.waitForTimeout(300);
+      const n = await note(pg, '.fl-log-warn'), k = await ev(pg, () => window.__flight.mission.logbook().summary.total.n);
+      ok(k === 0 && NOT_SAVED.test(n.text || '') && n.role === 'alert' && n.seen, `${tag}: «خروج», logbook ${k}: «${n.text}», in the window ${n.seen} (at ${n.y})`);
+      await shot(pg, 'm-notsaved-844x390');
+      await pg.click('[data-card="logbook"] a[href="#logbook"]');
+      ok((await note(pg, '.fl-log-warn')).text === null, `${tag}: the note goes with the next screen`);
+      await ev(pg, () => window.__flight.mission.start('m0_walkaround')); await flying(pg);
+      await pg.waitForFunction('window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 60000 });
+      await ev(pg, () => { const M = window.__flight.mission; for (const p of M.state().walk.points) { const seen = M.walk(p).find((e) => e.kind === 'walk_seen'); for (const it of (seen && seen.items) || []) M.fix(it); } M.board(); });
+      await pg.waitForFunction('window.__flight.mission.debrief()', null, { timeout: 30000 });
+      await pg.click('.fl-debrief [data-self="good"]');
+      const d = await ev(pg, () => { const e = document.querySelector('.fl-debrief .fl-db-log'); return { text: e && e.textContent, warn: !!e && e.classList.contains('fl-log-warn'), saved: window.__flight.mission.debrief().saved }; });
+      ok(!d.saved.ok && d.warn && NOT_SAVED.test(d.text || ''), `${tag}: a mission's debrief says «${d.text}»`);
+    });
+
+    await block('3D lost', { hash: '#mission-m0_walkaround' }, async (pg, tag) => {
+      await pg.waitForSelector('[data-go]', { timeout: 30000 });
+      await ev(pg, () => window.__flight.mission.start('m0_walkaround', { attempt: 3, aids: 'none' })); await flying(pg);
+      await lose(pg);
+      const m = await note(pg, '.fl-nogl'), h = await ev(pg, () => location.hash);
+      ok(h === '#mission-m0_walkaround' && /توقّف الرسم/.test(m.text || '') && m.role === 'alert' && m.seen, `${tag} in a mission: on ${h} «${(m.text || '').slice(0, 60)}…», in the window ${m.seen} (at ${m.y})`);
+      await shot(pg, 'm-lost-mission-844x390');
+      const re = await pg.$('[data-retry]');
+      if (re) { await re.click(); await flying(pg).catch(() => {}); }
+      const r = await ev(pg, () => ({ id: window.__flight.mission.id, att: window.__flight.mission.attempt, aids: window.__flight.mission.aids, hash: location.hash }));
+      ok(r.id === 'm0_walkaround' && r.att === 3 && r.aids === 'none' && r.hash === '#play-m0_walkaround', `${tag} in a mission, «أعد المحاولة»: ${r.id} attempt ${r.att}, aids ${r.aids}, ${r.hash}`);
+      await ev(pg, () => window.__flight.leave());
+      ok(await ev(pg, () => !document.querySelector('.fl-nogl')), `${tag}: the message is gone after the mission opened again`);
+
+      await ev(pg, () => { location.hash = ''; }); await pg.waitForSelector('[data-fly="final"]', { timeout: 30000 });
+      await final(pg); await lose(pg);
+      const f = await note(pg, '.fl-nogl'), n = await ev(pg, () => window.__flight.mission.logbook().summary.total.n);
+      ok(/توقّف الرسم/.test(f.text || '') && f.seen && n === 1, `${tag} in a free flight: the message in the window ${f.seen} (at ${f.y}), the flight in the logbook (${n})`);
+      await pg.click('[data-retry]'); await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+      const s = await ev(pg, () => ({ scr: window.__flight.screen, fly: window.__flight.state().fly && window.__flight.state().fly.start, hash: location.hash }));
+      ok(s.scr === 'flight' && s.fly === 'final' && s.hash === '#fly-final', `${tag} in a free flight, «أعد المحاولة»: ${s.scr} from «${s.fly}», ${s.hash}`);
+      await pg.click('[data-leave]'); await ground(pg);
+      ok(await ev(pg, () => location.hash === '' && !document.querySelector('.fl-nogl')), `${tag}: «خروج» goes back to the start page, no message left`);
+    });
+
+    await block('no WebGL, then back', { hash: '#fly-final', script: "window.__gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) && !window.__glBack ? null : window.__gc.call(this, t, ...a); }" }, async (pg, tag) => {
+      await pg.waitForSelector('[data-retry]', { timeout: 30000 });
+      await ev(pg, () => { window.__glBack = true; });
+      await pg.click('[data-retry]'); await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+      const s = await ev(pg, () => ({ scr: window.__flight.screen, hash: location.hash }));
+      await pg.click('[data-leave]');
+      const out = await ground(pg).then(() => true, () => false);
+      ok(s.scr === 'flight' && s.hash === '#fly-final' && out, `${tag}: #fly-final, «أعد المحاولة» opens ${s.scr} ${s.hash}; one «خروج» leaves it: ${out}`);
+    });
+    if (process.env.MISSION_ONLY === 'robust') return end();
   }
 
   // ================================================================ desktop, a subscriber
@@ -719,9 +818,5 @@ function paidRuns() {
     await pg.context().close();
   }
 
-  await b.close(); srv.close();
-  for (const m of oks) console.log('ok   ' + m);
-  for (const m of fails) console.log('FAIL ' + m);
-  console.log(`${oks.length} ok, ${fails.length} failed; shots in ${SHOTS}`);
-  process.exit(fails.length ? 1 : 0);
+  await end();
 })().catch((e) => { console.error(e); process.exit(2); });
