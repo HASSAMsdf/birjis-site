@@ -1,12 +1,13 @@
 // POST /api/checkout {section, provider}: the browser sends a section id only; the price comes from config/pricing.json on the server.
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, sameOrigin, tooMany, isTester } from "../lib/acct.mjs";
+import { json, currentUser, sameOrigin, tooMany, isTester, paymentsOn } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter } from "../lib/payments/index.mjs"; import { sectionReady } from "../lib/ready.mjs";
 export const config = { path: "/api/checkout", rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 export default async (req, context) => {
   try {
     if (req.method !== "POST") return json(405, { error: "method" });
     if (!sameOrigin(req)) return json(403, { error: "origin" });
+    if (!paymentsOn()) return json(410, { error: "payments_off" });   // the owner's decision: access by activation codes (config/access.json)
     C_bind(context); const u = await currentUser(req); if (!u) return json(401, { error: "signin" });
     if (tooMany("co:" + u.id, 6, 10 * 60_000)) return json(429, { error: "slow_down" });
     const b = await req.json().catch(() => ({})); const sec = C.sectionById(b.section); if (!sec) return json(400, { error: "section" });

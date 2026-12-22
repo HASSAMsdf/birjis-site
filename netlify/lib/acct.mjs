@@ -12,9 +12,14 @@
 // concurrent change (a new password, "sign out everywhere", a month paid) is never overwritten by an older copy (security review M2).
 // Tests replace the store with globalThis.__BIRJIS_TEST_STORE (commerce.mjs memStore(): the same methods, with ETags).
 import crypto from "node:crypto";
+import ACCESS from "../../config/access.json" with { type: "json" };
 
 export const env = (k) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? "").trim();
 export const DAY = 86_400_000;
+/* the owner's decision (2026-12-22): access comes from an activation code; paying and subscribing are switched off (config/access.json).
+   The payment code stays, and answers "payments_off" until this is true. While it is off, nothing that was ever paid opens anything:
+   not the old monthly plan (isActive below), not its migration, not a section bought through a gateway (commerce.mjs isLive). */
+export const paymentsOn = () => ACCESS.payments === true || env("PAYMENTS_ENABLED") === "true";
 export const COOKIE = "birjis_s";
 const YEAR_S = 365 * 24 * 3600;
 export const SESSION_MAX_DAYS = 400;
@@ -131,7 +136,7 @@ export async function updateUser(id, fn) {
   }
   throw new Error("user write conflict");
 }
-export const isActive = (u, now = Date.now()) => !!u && (u.paidUntil || 0) > now;
+export const isActive = (u, now = Date.now()) => !!u && paymentsOn() && (u.paidUntil || 0) > now;
 const listEnv = (k, lower = true) => (lower ? env(k).toLowerCase() : env(k)).split(/[\s,;]+/).filter(Boolean);
 /* admin = the site owner (the account that redeemed the one-time owner code: u.owner, written only by the server), or an ADMIN_EMAILS
    address whose ownership is proven: the account is linked to Google (verifyGoogle checks email_verified), or its user id is listed
@@ -141,7 +146,7 @@ export const isAdmin = (u) => !!u && (u.owner === true || (listEnv("ADMIN_EMAILS
 export const isTester = (u) => !!u && (isAdmin(u) || listEnv("MOCK_TESTERS").includes(u.email));
 export function publicUser(u) {
   if (!u) return null;
-  return { email: u.email, name: u.name || "", paidUntil: u.paidUntil || 0, active: isActive(u), admin: isAdmin(u), owner: u.owner === true, google: !!u.g, password: !!u.pw };
+  return { email: u.email, name: u.name || "", paidUntil: paymentsOn() ? u.paidUntil || 0 : 0, active: isActive(u), admin: isAdmin(u), owner: u.owner === true, google: !!u.g, password: !!u.pw };
 }
 /* add whole months (30 days each) after the later of now and the current end (user = an id or a user object; returns the saved user) */
 export async function grantMonths(user, months, why) {

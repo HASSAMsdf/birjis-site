@@ -11,8 +11,9 @@ const fs = require('fs'), path = require('path'), zlib = require('zlib'), { prob
 const ROOT = path.resolve(__dirname, '../..'), rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const ls = (d) => (fs.existsSync(path.join(ROOT, d)) ? fs.readdirSync(path.join(ROOT, d)).filter((f) => f.endsWith('.json')).sort() : []);
 const MIN = 30;
-// the free lessons (the first of each module, catalog order): open to every visitor, so their English is not a probe where free lessons are public
-function freeLessons() { const s = new Set(); for (const t of ['engineer', 'pilot']) { const seen = new Set(); for (const c of rd(`content/catalog/${t}.json`)) if (!seen.has(c.module)) { seen.add(c.module); s.add(c.id); } } return s; }
+// the free lessons (none: config/access.json free_lessons false; with true the first of each module, catalog order): open to every visitor,
+// so their English is not a probe where free lessons are public
+function freeLessons() { const s = new Set(); if (rd('config/access.json').free_lessons !== true) return s; for (const t of ['engineer', 'pilot']) { const seen = new Set(); for (const c of rd(`content/catalog/${t}.json`)) if (!seen.has(c.module)) { seen.add(c.module); s.add(c.id); } } return s; }
 // what every visitor may read: the parts' functions (English too), the cockpit hotspot cards, the catalog titles, the glossary
 function publicText() {
   const a = [JSON.stringify(rd('content/c172/cockpit.json')), JSON.stringify(rd('content/catalog/engineer.json')), JSON.stringify(rd('content/catalog/pilot.json')), JSON.stringify(rd('content/catalog/parts.json'))];

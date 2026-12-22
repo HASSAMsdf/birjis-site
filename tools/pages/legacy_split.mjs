@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Takes the PAID text of the airliner library (274 lessons, sections 2 and 3) and of the airliners' sub-parts (193 detailed parts)
 // out of the website's page (dist/site/index.html) and puts it in build/paid/legacy.json, which only the content function serves to
-// entitled users. The first lesson of every book stays free in the page. The Claude copies (dist/aircraft-atlas.html, and dist/app and
+// entitled users. No lesson stays free (config/access.json free_lessons: false; with true the first of every book stays in the page). The Claude copies (dist/aircraft-atlas.html, and dist/app and
 // dist/review made from it) are not touched; build/site-unsplit/index.html keeps the page as it was before this step.
 //   hand-written lessons: the values of intro / note / quiz / eq / ref become null in the page (found with acorn, matched by title);
-//   data books (dlRegisterBook): the deflated lessons array keeps only lesson 0; the full array goes to the paid file.
+//   data books (dlRegisterBook): the deflated lessons array keeps only the free lesson, if any; the full array goes to the paid file.
 //   sub-parts (PARTS with a parent): the values of sum / comps / fast / insp become null / [] / [] / [] in the page, in every place that
 //     defines them (a subParts() record or an ED .meta record [id, ar, en, ata, sys, parent, loc, sum, comps, fast, insp, extra], a
 //     JD_DATA object, a PARTS.<id>.<field>= override). Name, ATA, system, parent and marker stay free. The text served is
@@ -15,7 +15,7 @@
 // The runtime side is src/js/186f-x_legacy_paid.js (fetches /api/legacy/lesson/... when an entitled user opens a lesson) and
 // src/js/186f1-x_legacy_paid~sub-parts.js (fetches /api/legacy/part/<aircraft>/<id> when an entitled user opens a sub-part).
 import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
-import * as acorn from "acorn"; import { c7KeysIn, isC7Book } from "./legacy_c7.mjs";
+import * as acorn from "acorn"; import { c7KeysIn, isC7Book } from "./legacy_c7.mjs"; import { freeLessons } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), SITE = path.join(ROOT, "dist/site"), PAGE = path.join(SITE, "index.html");
 let html = fs.readFileSync(PAGE, "utf8");
 if (html.includes('<head>\n<meta name="birjis-legacy" content="split">')) { console.log("legacy split: already done"); process.exit(0); }
@@ -34,7 +34,7 @@ const ast = acorn.parse(code, { ecmaVersion: "latest", sourceType: "script", all
 const str = (n) => (n && n.type === "Literal" && typeof n.value === "string" ? n.value : n && n.type === "TemplateLiteral" && !n.expressions.length ? n.quasis[0].value.cooked : null);
 const prop = (o, k) => o.properties.find((p) => p.type === "Property" && !p.computed && ((p.key.type === "Identifier" && p.key.name === k) || (p.key.type === "Literal" && p.key.value === k)));
 const byTitle = new Map(RT.hand.map((h) => [h.ar + "|" + h.en, h]));
-const edits = [], seen = new Set(), books = {};
+const edits = [], seen = new Set(), books = {}, FREE_N = freeLessons() ? 1 : 0;   // how many lessons of each book stay in the page
 // a literal's value (strings, numbers, booleans, null, arrays and objects of them); anything else -> undefined
 const lit = (n) => { if (!n) return undefined; if (n.type === "Literal") return n.value; if (n.type === "TemplateLiteral") return n.expressions.length ? undefined : n.quasis[0].value.cooked;
   if (n.type === "UnaryExpression" && n.operator === "-" && n.argument.type === "Literal" && typeof n.argument.value === "number") return -n.argument.value;
@@ -48,7 +48,7 @@ const memName = (m) => (m.computed ? str(m.property) : m.property.type === "Iden
   if (!n || typeof n.type !== "string") return;
   if (n.type === "ObjectExpression" && prop(n, "ar") && prop(n, "intro")) {
     const h = byTitle.get(str(prop(n, "ar").value) + "|" + str(prop(n, "en")?.value));
-    if (h && h.i > 0 && !seen.has(h.b + ":" + h.i)) { seen.add(h.b + ":" + h.i); for (const k of ["intro", "note", "quiz", "eq", "ref"]) { const p = prop(n, k); if (p) edits.push([p.value.start, p.value.end, "null"]); } }
+    if (h && h.i >= FREE_N && !seen.has(h.b + ":" + h.i)) { seen.add(h.b + ":" + h.i); for (const k of ["intro", "note", "quiz", "eq", "ref"]) { const p = prop(n, k); if (p) edits.push([p.value.start, p.value.end, "null"]); } }
   }
   // a sub-part record: [id, ar, en, ata, sys, parent, loc, sum, comps, fast, insp(, extra)] (subParts() and the ED .meta arrays)
   if (n.type === "ArrayExpression" && (n.elements.length === 11 || n.elements.length === 12) && PIDS.has(str(n.elements[0])) && str(n.elements[5]) != null
@@ -68,14 +68,14 @@ const memName = (m) => (m.computed ? str(m.property) : m.property.type === "Iden
   }
   if (n.type === "CallExpression" && n.callee.type === "Identifier" && n.callee.name === "dlRegisterBook" && n.arguments[0]?.type === "ObjectExpression") {
     const o = n.arguments[0], id = str(prop(o, "id")?.value), rt = RT.books[id];
-    if (id && rt && !isC7Book(id)) { const free = JSON.stringify(rt.arr.slice(0, 1)), z = zlib.deflateRawSync(Buffer.from(free, "utf8"), { level: 9 }).toString("base64");
+    if (id && rt && !isC7Book(id)) { const free = JSON.stringify(rt.arr.slice(0, FREE_N)), z = zlib.deflateRawSync(Buffer.from(free, "utf8"), { level: 9 }).toString("base64");
       const pz = prop(o, "z"), pn = prop(o, "zn"), pr = prop(o, "raw");
       if (pz) edits.push([pz.value.start, pz.value.end, JSON.stringify(z)]); if (pn) edits.push([pn.value.start, pn.value.end, String(Buffer.byteLength(free))]); if (pr) edits.push([pr.value.start, pr.value.end, JSON.stringify(free)]);
       books[id] = JSON.stringify(rt.arr); }
   }
   for (const k in n) { const v = n[k]; if (k === "parent") continue; if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object" && typeof v.type === "string") walk(v); }
 })(ast);
-const paidHand = RT.hand.filter((h) => h.i > 0), missing = paidHand.filter((h) => !seen.has(h.b + ":" + h.i));
+const paidHand = RT.hand.filter((h) => h.i >= FREE_N), missing = paidHand.filter((h) => !seen.has(h.b + ":" + h.i));
 const missingBooks = Object.keys(RT.books).filter((k) => !books[k]);
 if (missing.length || missingBooks.length) { console.error(`legacy split FAILED: ${missing.length} hand-written lessons not found as literals (${missing.slice(0, 5).map((h) => h.b + ":" + h.i).join(", ")}), books not found: ${missingBooks.join(", ")}`); process.exit(1); }
 // every sub-part of content/legacy/parts.json is defined in the page, and what the page builds is that text: the override if there is
@@ -168,6 +168,6 @@ fs.writeFileSync(path.join(ROOT, "build/paid/legacy.json"), JSON.stringify({ sec
   // leak probes for tests/security_test.mjs: a stretch of every summary, and every other line of 30+ characters that no longer occurs in the page
   parts_probes: [...new Set([...Object.values(parts).map((p) => p.sum).filter((s) => s.length > 50).map((s) => s.slice(5, 65)),
     ...Object.values(parts).flatMap((p) => [...p.comps.map((x) => x[1]), ...p.fast.map((x) => x[1]), ...p.insp]).filter((s) => s.length >= 30 && !out.includes(s))])] }));
-const bookLessons = Object.values(RT.books).reduce((a, x) => a + x.n - 1, 0);
-console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons and ${PIDS.size} sub-parts moved to the server (${edits.length} edits), ${enMoved} + ${penMoved} English translations with them (+ ${staleMoved} older dictionary copies of them removed${freeVals.size ? `, ${freeVals.size} short ones kept under keys the page still asks for` : ""}); ${Object.keys(LESSONS_COUNT(RT)).length} books keep lesson 1 free; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
+const bookLessons = Object.values(RT.books).reduce((a, x) => a + x.n - FREE_N, 0);
+console.log(`legacy split: ${paidHand.length} hand-written + ${bookLessons} data-book lessons and ${PIDS.size} sub-parts moved to the server (${edits.length} edits), ${enMoved} + ${penMoved} English translations with them (+ ${staleMoved} older dictionary copies of them removed${freeVals.size ? `, ${freeVals.size} short ones kept under keys the page still asks for` : ""}); ${Object.keys(LESSONS_COUNT(RT)).length} books, ${FREE_N ? "lesson 1 of each free" : "no free lesson"}; page ${Math.round(code.length / 1024)} KB → ${Math.round(out.length / 1024)} KB`);
 function LESSONS_COUNT(rt) { const o = {}; rt.hand.forEach((h) => (o[h.b] = 1)); Object.keys(rt.books).forEach((k) => (o[k] = 1)); return o; }

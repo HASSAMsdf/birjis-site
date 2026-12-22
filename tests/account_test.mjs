@@ -2,6 +2,7 @@
 // a fake ZainCash and a fake Anthropic API on localhost, and a Google ID token signed by a key made here. No network, no cost.
 // usage: node tests/account_test.mjs
 import http from "node:http";
+process.env.PAYMENTS_ENABLED = "true";   // the site runs on codes only (config/access.json; tests/codes_test.mjs): this file keeps the switched-off payment code honest
 import crypto from "node:crypto";
 const { memStore } = await import("../netlify/lib/commerce.mjs");
 const US = memStore(); globalThis.__BIRJIS_TEST_STORE = US;   // in memory, with ETags like Netlify Blobs (getWithMetadata + onlyIfMatch)

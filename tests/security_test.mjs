@@ -17,6 +17,7 @@ globalThis.__BIRJIS_TEST_PAID = { lessons: { E002: { id: "E002", status: "publis
     parts_en: { pitot_probe: { SbPt1234: "Paid sub-part English" } } }, facts: {}, glossary: {} };
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else if (process.argv.includes("-v")) console.log("ok  ", what); };
 const SITE = "https://birjis3.netlify.app";
+process.env.PAYMENTS_ENABLED = "true";   // the site runs on codes only (config/access.json; tests/codes_test.mjs): this file keeps the switched-off payment code honest
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex"); process.env.ADMIN_EMAILS = "owner@example.com"; process.env.PAYMENTS_MOCK = "1";
 process.env.VOUCHER_PEPPER = crypto.randomBytes(16).toString("hex"); process.env.PRICE_IQD_1 = "15000"; process.env.PRICE_IQD_2 = "22000"; process.env.SALES_ENABLED = "1,2";
 process.env.MOCK_TESTERS = "a@example.com, B@example.com;c@example.com"; process.env.ANTHROPIC_API_KEY = "test-key-not-real";   // no network: the AI checks below stop before the model call
@@ -46,7 +47,7 @@ const ua = await uid("a@example.com");
 // ---- paid content needs a session and a live entitlement for THAT section
 let r = await call(fns.content, "/api/lesson/1/E002"); ok(r.st === 401, "lesson without sign-in -> 401");
 r = await call(fns.content, "/api/part/1/wing"); ok(r.st === 401 && !JSON.stringify(r.j).includes(PART_EN_SECRET), "part card without sign-in -> 401 (no English of it either)");
-r = await call(fns.content, "/api/lesson/1/E001"); ok(r.st === 200, "free lesson (first of its unit) opens without a subscription");
+r = await call(fns.content, "/api/lesson/1/E001"); ok(r.st === 200, "a lesson the bundle marks free (none now: config/access.json) opens without a section");
 ok(JSON.stringify(r.j.sources) === JSON.stringify({ AFH: globalThis.__BIRJIS_TEST_PAID.sources.AFH }), "a lesson's answer carries the sources it cites, and no other (free lesson: AFH only)");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402 && r.j.error === "subscribers_only", "signed in without the section -> 402");
 ok(!("sources" in r.j) && !("lesson" in r.j) && !JSON.stringify(r.j).includes(EN_SECRET), "a 402 carries no lesson, no English of it and no sources");
@@ -425,7 +426,7 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
   r = await call(fns.redeem, "/api/redeem", { code: sec3 }, { cookie: S4 }); process.env.VOUCHER_PEPPER = pep;
   ok(m4.st === 400 && m4.j.error === "invalid" && v4.st === 400 && v4.j.error === "invalid" && r.st === 200, "seed code: works with no VOUCHER_PEPPER; without it a wrong code or a voucher is just invalid (not 503)");
   r = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });
-  ok(r.st === 200 && Object.keys(r.j).join(",") === "ok,section_id,expires_at" && r.j.section_id === 2, "vouchers: same answer as before (ok, section_id, expires_at) " + JSON.stringify(r.j));
+  ok(r.st === 200 && Object.keys(r.j).join(",") === "ok,kind,section_id,sections,expires_at,forever" && r.j.section_id === 2 && r.j.forever === false, "vouchers: the answer is ok, kind, section_id, sections, expires_at, forever, and nothing else " + JSON.stringify(r.j));
   // a preview has its own commerce store: a code used there still works once in production
   const prod = C.memStore(); globalThis.__BIRJIS_TEST_COMMERCE = prod; const S5 = await signup("seed5@example.com"), s5 = await uid("seed5@example.com"), S6 = await signup("seed6@example.com");
   r = await call(fns.redeem, "/api/redeem", { code: sec1 }, { cookie: S5, ctx: "production" }); const p6 = await call(fns.redeem, "/api/redeem", { code: sec1 }, { cookie: S6, ctx: "production" });
@@ -557,7 +558,7 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
     const inPreview = (await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: PV, ctx: "deploy-preview" })).j?.audit || [];
     globalThis.__BIRJIS_TEST_COMMERCE = prodStore;
     const prodAudit = await call(fns.admin2, "/api/admin2/audit", undefined, { cookie: PV, ctx: "production" }), inProd = (prodAudit.j?.audit || []).filter((a) => a.target === "preview-owner@example.com");
-    const asProd = (await C.auditList(1000)).filter((a) => a.action === "owner_claim" && a.target === "preview-owner@example.com"), written = [...(await pvStore.list("")), ...(await prodStore.list(""))];
+    const asProd = (await C.auditList(1000)).filter((a) => a.action === "owner_claim" && a.target === "preview-owner@example.com"), written = [...(await pvStore.list("")), ...(await prodStore.list(""))].filter((k) => !/^(att|lim)\//.test(k));   // the try itself is counted and logged where it was made
     globalThis.__BIRJIS_TEST_COMMERCE = cm;
     ok(r.st === 200 && r.j.owner === true && prodAudit.st === 200 && inProd.length === 1 && inProd[0].action === "owner_claim" && inProd[0].detail?.code === hOf(cP).slice(0, 16)
       && inProd[0].detail?.store === "birjis-commerce-preview" && asProd.length === 1 && inPreview.filter((a) => a.target === "preview-owner@example.com").length === 1 && !written.length,
@@ -874,7 +875,7 @@ ok(!/<script|<img|<svg|<b>|<i>|<[^>]*\son\w+=/i.test(evil) && (evil.match(/&lt;/
 const site = path.join(ROOT, "dist/site");
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]));
 const lessonFiles = ["engineer", "pilot"].flatMap((t) => { const dd = path.join(ROOT, "content/c172/lessons", t); return fs.existsSync(dd) ? fs.readdirSync(dd).map((x) => path.join(dd, x)) : []; });
-const free = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of JSON.parse(fs.readFileSync(path.join(ROOT, `content/catalog/${t}.json`)))) if (!seen.has(c.module)) { seen.add(c.module); free.add(c.id); } }
+const free = (await import("../tools/pages/paid.mjs")).freeLessonIds();   // none now (config/access.json): every lesson's text is searched for
 const lessonProbes = [];   // one sentence of every paid lesson's first text block
 let lessonEnProbes = 0;   // and one sentence of its English (text_en), once the lesson has it
 for (const lf of lessonFiles) { const L = JSON.parse(fs.readFileSync(lf)); if (free.has(L.id)) continue;
@@ -1060,8 +1061,8 @@ if (fs.existsSync(site)) {
       const ld = (id) => { const m = fs.existsSync(pageOf(id)) ? fs.readFileSync(pageOf(id), "utf8").match(/<script type="application\/ld\+json">(.*?)<\/script>/s) : null; return m ? JSON.parse(m[1]) : null; };
       const freeLd = LS.filter((L) => free.has(L.id)).map((L) => [L, ld(L.id)]), paidLd = LS.filter((L) => !free.has(L.id)).map((L) => ld(L.id)).filter(Boolean);
       ok(r.status === 0 && /drafts shown/.test(r.stdout) && paidPages >= 150 && probes.length >= 500 && ol === 0, `no paid lesson page (PUBLISH_DRAFTS=true build: ${paidPages} paid lesson pages, ${built.length} files) holds any objective of a paid lesson (${probes.length} objectives)${r.status ? " BUILD FAILED: " + String(r.stderr).slice(-300) : ""}`);
-      ok(paidLd.length === paidPages && paidLd.every((j) => j["@type"] === "LearningResource" && j.isAccessibleForFree === false && !("teaches" in j)) && freeLd.length >= 10 && freeLd.every(([L, j]) => j && j.isAccessibleForFree === true && JSON.stringify(j.teaches) === JSON.stringify(L.objectives_ar)),
-        `JSON-LD: "teaches" only on the ${freeLd.length} free lessons (their objectives, as before), on none of the ${paidLd.length} paid ones`);
+      ok(paidLd.length === paidPages && paidLd.every((j) => j["@type"] === "LearningResource" && j.isAccessibleForFree === false && !("teaches" in j)) && freeLd.length === free.size && (free.size === 0 || free.size >= 10) && freeLd.every(([L, j]) => j && j.isAccessibleForFree === true && JSON.stringify(j.teaches) === JSON.stringify(L.objectives_ar)),
+        `JSON-LD: "teaches" only on the free lessons (${freeLd.length} now), on none of the ${paidLd.length} paid ones`);
       // the same build: lesson pages at lowercase paths (Netlify answers /c172/lessons/engineer/E001/ with a 301 to .../e001/), and every
       // link, canonical, og:url and sitemap entry of a lesson uses the lowercase path of a page that exists
       const site0 = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8")).site_url.replace(/\/?$/, "/"), lp = /\/c172\/lessons\/(?:engineer|pilot)\/([^/"'#?\s<]+)\//g;

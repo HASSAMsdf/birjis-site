@@ -1,5 +1,6 @@
 // Paid content, served only to a signed-in user with a live entitlement for that section (or an admin):
-//   GET /api/lesson/:section/:id     a lesson body (+ the facts, glossary terms and sources it uses). Free lessons (first of each unit) need no entitlement.
+//   GET /api/lesson/:section/:id     a lesson body (+ the facts, glossary terms and sources it uses). No lesson is free (config/access.json free_lessons:
+//                                    false, the owner's decision); with true, the first of each unit needs no entitlement (paid.mjs sets L.free).
 //   GET /api/part/:section/:id       a detailed part card
 //   GET /api/legacy/lesson/:book/:i   the text of an airliner-library lesson (sections 2 and 3 share the library; tools/pages/legacy_split.mjs)
 //   GET /api/legacy/part/:ac/:id     the detail of an airliner sub-part (description, components, fasteners, inspection points; legacy_split.mjs):
@@ -26,7 +27,7 @@ async function allowed(req, sec) {
   if (isAdmin(u)) return { u };
   try { await migrateLegacy(u); } catch {}
   if (await hasEntitlement(u.id, sec)) return { u };
-  if ((sec === 2 || sec === 3) && isActive(u)) return { u };   // a monthly subscriber not yet migrated keeps the airliner library
+  if ((sec === 2 || sec === 3) && isActive(u)) return { u };   // a monthly subscriber not yet migrated keeps the airliner library (never while payments are off: isActive is then false)
   return { code: 402 };
 }
 export default async (req, context) => {

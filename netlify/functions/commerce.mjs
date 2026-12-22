@@ -7,14 +7,14 @@
 //   GET|PUT /api/progress                 "my journey" synced for signed-in users (merged, never overwritten)
 //   GET  /api/payments/mock/page, POST /api/payments/mock/complete   the mock gateway (PAYMENTS_MOCK=1, never in production)
 import { bindDeploy as C_bind } from "../lib/commerce.mjs";
-import { json, currentUser, sameOrigin, tooMany, isTester, keyOk } from "../lib/acct.mjs";
+import { json, currentUser, sameOrigin, tooMany, isTester, keyOk, paymentsOn } from "../lib/acct.mjs";
 import * as C from "../lib/commerce.mjs"; import { adapter, enabledProviders } from "../lib/payments/index.mjs"; import { sectionReady } from "../lib/ready.mjs";
 export const config = { path: ["/api/sections", "/api/account", "/api/payments/*", "/api/webhooks/*", "/api/progress"], rateLimit: { windowLimit: 120, windowSize: 60, aggregateBy: ["ip", "domain"] } };
 // ready:false = nothing published to sell yet in this deploy (R080): the page shows «قريباً» and checkout refuses it
 const sectionsOut = () => C.publicSections().map((s) => ({ ...s, ready: sectionReady(s.id) }));
 const ctxOf = (context) => ({ deployContext: context?.deploy?.context || process.env.CONTEXT || "" });
 // the gateways offered to this visitor (the mock one, on previews only, to the admin and the MOCK_TESTERS only; checkout.mjs enforces it)
-const providersFor = (u, ctx) => enabledProviders(ctx).filter((p) => p !== "fib" && p !== "paytabs" && (p !== "mock" || isTester(u)));
+const providersFor = (u, ctx) => !paymentsOn() ? [] : enabledProviders(ctx).filter((p) => p !== "fib" && p !== "paytabs" && (p !== "mock" || isTester(u)));
 export async function userOf(req) { const u = await currentUser(req); if (u) { try { await C.migrateLegacy(u); } catch {} } return u; }   /* marker in this store (L2) */
 const html = (status, body) => new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -37,7 +37,7 @@ export default async (req, context) => {
     }
     if (path === "/api/account") {
       const u = await userOf(req); if (!u) return json(401, { error: "signin" });
-      return json(200, { email: u.email, name: u.name || "", sections: sectionsOut(), ent: await C.entitlementsOf(u.id), payments: await C.paymentsOf(u.id),
+      return json(200, { email: u.email, name: u.name || "", sections: sectionsOut(), ent: await C.entitlementsOf(u.id), ...(paymentsOn() ? { payments: await C.paymentsOf(u.id) } : { codes_only: true }),
         notices: await C.noticesOf(u.id), progress: await C.getProgress(u.id), providers: providersFor(u, ctx) });
     }
     if (path === "/api/progress") {
@@ -48,6 +48,9 @@ export default async (req, context) => {
       const body = await req.json().catch(() => null); if (!body || typeof body !== "object") return json(400, { error: "bad_json" });
       const r = await C.mergeProgress(u.id, body); return json(r.ok ? 200 : 413, r.ok ? r.progress : { error: r.reason });
     }
+    /* payments are switched off (config/access.json): no return page, webhook, status poll or mock gateway settles anything, so none can open a
+       section. The code below stays as it is for the day the owner switches them on again */
+    if (/^\/api\/(payments|webhooks)\//.test(path) && !paymentsOn()) return json(410, { error: "payments_off" });
     if (path === "/api/payments/status") {
       const u = await userOf(req); if (!u) return json(401, { error: "signin" });
       const p = await C.getPayment(url.searchParams.get("ref") || ""); if (!p || p.user_id !== u.id) return json(404, { error: "not_found" });

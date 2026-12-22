@@ -6,7 +6,7 @@
 // Sign-in lasts a year on the device (HttpOnly cookie). A payment or an admin grant adds 30 days per month.
 import crypto from "node:crypto";
 import { migrateLegacy, entitlementsOf, bindDeploy, SECTION_IDS, priceOf, audit } from "../lib/commerce.mjs";
-import { overLimit, noteFailure, env, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
+import { overLimit, noteFailure, env, paymentsOn, db, json, hashPassword, checkPassword, makeSession, cookieHeader, currentUser, sessionUser, updateUser, publicUser, isAdmin,
   grantMonths, normEmail, loginCanon, validEmail, newId, tooMany, sameOrigin, keyOk, getListed, DAY } from "../lib/acct.mjs";
 
 export const config = {
@@ -52,7 +52,7 @@ export function readHs256(token, secret) {
   try { return JSON.parse(Buffer.from(p, "base64url").toString()); } catch { return null; }
 }
 const zcHost = () => env("ZAINCASH_BASE") || (env("ZAINCASH_ENV") === "production" ? "https://api.zaincash.iq" : "https://test.zaincash.iq");
-const zcReady = () => !!(env("ZAINCASH_MERCHANT_ID") && env("ZAINCASH_SECRET") && env("ZAINCASH_MSISDN") && +env("PRICE_IQD") >= 250);
+const zcReady = () => paymentsOn() && !!(env("ZAINCASH_MERCHANT_ID") && env("ZAINCASH_SECRET") && env("ZAINCASH_MSISDN") && +env("PRICE_IQD") >= 250);
 /* v2 sections on sale (SALES_ENABLED / config/pricing.json): the legacy monthly plan is then closed — no new monthly payment and no
    admin months, because a month would become every section through the v2 migration (security review L4, requirements R082/R091) */
 const v2Sales = () => SECTION_IDS.some((s) => priceOf(s).sales_enabled);
@@ -66,7 +66,7 @@ export default async function account(req, context) {
 
   if (path === "/api/auth/me") {
     const su = await sessionUser(req), u = su?.u;
-    const cfg = { google: env("GOOGLE_CLIENT_ID"), pay: zcReady() && !v2Sales() ? "zaincash" : "", priceIqd: +env("PRICE_IQD") || 0, v2sales: v2Sales() };
+    const cfg = { google: env("GOOGLE_CLIENT_ID"), pay: zcReady() && !v2Sales() ? "zaincash" : "", priceIqd: +env("PRICE_IQD") || 0, v2sales: v2Sales(), codes: !paymentsOn() };
     if (!u) return json(200, { user: null, config: cfg });
     let ent, changed = false;   /* v2: the sections this user owns (server-side entitlements); a monthly subscriber is migrated once (netlify/lib/commerce.mjs) */
     try { await migrateLegacy(u); ent = await entitlementsOf(u.id); } catch { ent = undefined; }   /* writes only the commerce store (L2) */
@@ -146,6 +146,7 @@ export default async function account(req, context) {
 
   /* ---- paying for a month with ZainCash ---- */
   if (path === "/api/pay/zaincash/start" && req.method === "POST") {
+    if (!paymentsOn()) return json(410, { error: "payments_off" });   /* access by activation codes: nothing starts a payment (config/access.json) */
     const u = await currentUser(req); if (!u) return json(401, { error: "signed_out" });
     if (v2Sales()) return json(410, { error: "v2_sections" });
     if (!zcReady()) return json(503, { error: "pay_off" });
@@ -162,6 +163,7 @@ export default async function account(req, context) {
     return json(200, { url: zcHost() + "/transaction/pay?id=" + encodeURIComponent(id) });
   }
   if (path === "/api/pay/zaincash/return" && req.method === "GET") {
+    if (!paymentsOn()) return new Response(null, { status: 302, headers: { location: "/account/", "cache-control": "no-store" } });
     const back = (q) => new Response(null, { status: 302, headers: { location: "/?paid=" + q, "cache-control": "no-store" } });
     const p = readHs256(url.searchParams.get("token"), env("ZAINCASH_SECRET"));
     if (!p) return back("bad");
@@ -189,6 +191,7 @@ export default async function account(req, context) {
       await audit(me.email, "legacy_users", "all", { total: keys.length });   /* the legacy tools write to the admin2 audit log too (R091) */
       return json(200, { users: users.slice(0, 200), total: keys.length });
     }
+    if (path === "/api/admin/grant" && !paymentsOn()) return json(410, { error: "payments_off" });   /* months open nothing now: codes, in /admin/ */
     if (path === "/api/admin/grant" && v2Sales()) return json(410, { error: "v2_sections" });   /* sections are granted in /admin/ (admin2) */
     const u = await find(b.email); if (!u) return json(404, { error: "no_user" });
     if (path === "/api/admin/grant") { const m = Math.round(+b.months); if (!(m >= -12 && m <= 24) || !m) return json(400, { error: "bad_months" });

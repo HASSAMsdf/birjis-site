@@ -6,7 +6,11 @@
 //   wh/<provider>/<eventId>  a processed webhook event (written onlyIfNew: a repeated event is a no-op)
 //   used/<provider>/<txn>    a gateway transaction already used to settle a payment {ref} (onlyIfNew: one transaction pays one payment)
 //   mig/<uid>                a monthly subscriber before v2 was given the migration sections in THIS store {at, paidUntil} (onlyIfNew)
-//   vch/<sha256>             voucher {section_id, duration_days, created_by, created_at, expires_at, batch, redeemed_by, redeemed_at}
+//   vch/<sha256>             activation code {sections[], section_id, duration_days (null = for ever), note, created_by, created_at, expires_at (last day
+//                            to use it, or null), batch, redeemed_by, redeemed_email, redeemed_at, until, done, revoked_at, revoked_by, revoked_reason}.
+//                            The code's text is never stored: the key is its peppered hash
+//   att/<iso>-<id>           one try to activate a code {at, user_id, email, result, code (first 8 hex of the hash), sections}; kept ATT_DAYS days
+//   lim/<uid>                the tries of a user in the last day {t: [ms, ...]} (the limit that every server instance shares)
 //   seed/<sha256>            a prepaid seed code of kind "sections" already redeemed {by: user id, at, batch, done} (onlyIfNew: one account
 //                            per code; done: true once its grants and its audit entry are written)
 //   audit/<iso>-<id>         admin action (owner claims: audit-owner/ in the accounts store)   prog/<uid>   progress
@@ -16,7 +20,7 @@
 // webhook, the return page and the reconciliation job can all race safely.
 // Tests replace the store with globalThis.__BIRJIS_TEST_COMMERCE (memStore() below).
 import crypto from "node:crypto";
-import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey, listedKeys, getListed } from "./acct.mjs";
+import { env, DAY, db as accountsDb, updateUser, keyOk, safeKey, listedKeys, getListed, paymentsOn } from "./acct.mjs";
 import { seedNorm, seedHash, asciiDigits } from "./seed.mjs";
 import { SEED_CODES } from "./seed-codes.mjs";
 import PRICING from "../../config/pricing.json" with { type: "json" };
@@ -70,20 +74,41 @@ export function priceOf(sec) {
   return { usd: p.price_usd, iqd, sales_enabled: enabled && iqd > 0, duration_days: PRICING.duration_days || 365 };
 }
 export function publicSections() {
+  if (!paymentsOn()) return SECTIONS.map(({ duration_days, ...s }) => s);   // codes only: no price, no sale, no yearly term leaves the server
   return SECTIONS.map((s) => { const p = priceOf(s.id); return { ...s, price_usd: p.usd, price_iqd: p.iqd || null, sales_enabled: p.sales_enabled, duration_days: p.duration_days }; });
 }
 
 // ---- entitlements
 const entKey = (uid, sec) => `ent/${uid}/${sec}`;
-export const isLive = (e, now = Date.now()) => !!e && e.status === "active" && Date.parse(e.expires_at) > now;
+// An entitlement keeps the list of what opened it, grants[]: {id, at, days} (days added after what is already there; null = for ever) or
+// {id, at, until} (an exact end). Its end is worked out from that list, so revoking one code takes back that code's time and nothing else.
+// While payments are off (config/access.json) only codes, prepaid seed codes and the admin's own grants count: a month or a section that
+// was paid for, and the old monthly plan's migration, open nothing (the owner: "they need a code from now on"). Nothing is deleted.
+export const FOREVER = "9999-12-31T00:00:00.000Z"; const FOREVER_MS = Date.parse(FOREVER);
+export const isForever = (iso) => Date.parse(iso) >= FOREVER_MS;
+const CODE_SOURCES = ["voucher", "seed", "admin"];
+const paidGrant = (g) => /^(pay|mig):/.test(String(g?.id));
+function grantsOf(e) {   // a record written before grants[] existed counts as one entry with its stored end, under its one applied id if it has just one
+  if (!e || e.status !== "active") return [];
+  if (Array.isArray(e.grants)) return e.grants;
+  return [{ id: !CODE_SOURCES.includes(e.source) ? "pay:old" : e.applied?.length === 1 ? e.applied[0] : "old", at: e.starts_at, until: e.expires_at }];
+}
+function endOf(grants) {   // 0 = nothing that counts
+  let t = 0;
+  for (const g of grants) if (paymentsOn() || !paidGrant(g)) t = g.until ? Math.max(t, Date.parse(g.until) || 0) : g.days === null ? FOREVER_MS : Math.max(t, Date.parse(g.at) || 0) + (Number(g.days) || 0) * DAY;
+  return Math.min(t, FOREVER_MS);
+}
+const untilOf = (e) => endOf(grantsOf(e));
+export const isLive = (e, now = Date.now()) => !!e && e.status === "active" && untilOf(e) > now;
 export async function getEntitlement(uid, sec) { return (await cdb()).get(entKey(uid, sec)); }
 export async function hasEntitlement(uid, sec, now = Date.now()) { return isLive(await getEntitlement(uid, sec), now); }
 export async function entitlementsOf(uid) {
   const db = await cdb(); const out = {};
-  for (const sec of SECTION_IDS) { const e = await db.get(entKey(uid, sec)); if (e) out[sec] = { status: e.status, expires_at: e.expires_at, source: e.source, live: isLive(e) }; }
+  for (const sec of SECTION_IDS) { const e = await db.get(entKey(uid, sec)), end = untilOf(e); if (!e || (!end && e.status === "active")) continue;   // paid for long ago: as if it were not there
+    const iso = end ? new Date(end).toISOString() : e.expires_at; out[sec] = { status: e.status, expires_at: iso, forever: !!end && isForever(iso), source: e.source, live: isLive(e) }; }
   return out;
 }
-// grant or extend: expires_at = max(expires_at, now) + days. `applyId` makes it idempotent (a payment or voucher is applied once).
+// grant or extend: expires_at = max(expires_at, now) + days; days = null opens the section for ever. `applyId` makes it idempotent (a payment or voucher is applied once).
 // applied[] keeps the last 50 other ids, and EVERY seed-code id (seed:<h16>:<section>): a seed code redeemed on this account is never
 // applied again, however many grants come after it, even when its redemption was cut short before its marker's done (security review:
 // a seed code replayed once 50 later grants pushed its id out). That is one id more per seed code redeemed on the account.
@@ -94,10 +119,10 @@ export async function grant(uid, sec, days, source, applyId, now = Date.now()) {
   for (let i = 0; i < 8; i++) {
     const cur = await db.getMeta(k), e = cur?.data;
     if (e && applyId && (e.applied || []).includes(applyId)) return { entitlement: e, already: true };
-    const base = e && e.status === "active" ? Math.max(Date.parse(e.expires_at), now) : now;
+    const grants = [...grantsOf(e), { id: applyId || `${source}:${crypto.randomBytes(4).toString("hex")}`, at: new Date(now).toISOString(), days: days === null ? null : Number(days) }];
     const ids = [...(e?.applied || []), ...(applyId ? [applyId] : [])]; let others = ids.filter((x) => !isSeedId(x)).length;
     const next = { user_id: uid, section_id: Number(sec), starts_at: e?.status === "active" && e?.starts_at ? e.starts_at : new Date(now).toISOString(),
-      expires_at: new Date(base + days * DAY).toISOString(), status: "active", source, last_payment_id: applyId || e?.last_payment_id || null,
+      expires_at: new Date(endOf(grants)).toISOString(), status: "active", source, grants, last_payment_id: applyId || e?.last_payment_id || null,
       applied: ids.filter((x) => isSeedId(x) || others-- <= 50), updated_at: new Date(now).toISOString() };
     if (await db.set(k, next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return { entitlement: next, already: false };
   }
@@ -108,8 +133,9 @@ export async function setExpiry(uid, sec, untilMs, source, reason, now = Date.no
   const db = await cdb(), k = entKey(uid, sec);
   for (let i = 0; i < 8; i++) {
     const cur = await db.getMeta(k), e = cur?.data;
+    const src = e?.source && source === "admin" && (paymentsOn() || CODE_SOURCES.includes(e.source)) ? e.source : source;
     const next = { user_id: uid, section_id: Number(sec), starts_at: e?.starts_at || new Date(now).toISOString(), expires_at: new Date(untilMs).toISOString(),
-      status: "active", source: e?.source && source === "admin" ? e.source : source, last_payment_id: e?.last_payment_id || null, applied: e?.applied || [],
+      status: "active", source: src, grants: [{ id: src === "migration" ? "mig:monthly" : CODE_SOURCES.includes(src) ? "set:exact" : "pay:exact", at: new Date(now).toISOString(), until: new Date(untilMs).toISOString() }], last_payment_id: e?.last_payment_id || null, applied: e?.applied || [],
       updated_at: new Date(now).toISOString(), note: reason || "" };
     if (await db.set(k, next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return next;
   }
@@ -119,7 +145,18 @@ export async function revoke(uid, sec, reason, now = Date.now()) {
   const db = await cdb(), k = entKey(uid, sec);
   for (let i = 0; i < 8; i++) {
     const cur = await db.getMeta(k); if (!cur) return null;
-    const next = { ...cur.data, status: "revoked", revoked_reason: String(reason || ""), updated_at: new Date(now).toISOString() };
+    const next = { ...cur.data, status: "revoked", revoked_reason: String(reason || ""), grants: [], updated_at: new Date(now).toISOString() };
+    if (await db.set(k, next, { onlyIfMatch: cur.etag })) return next;
+  }
+  throw new Error("entitlement write conflict");
+}
+// take back one grant (a revoked code): the end is worked out again from what is left; with nothing left the section closes at once
+export async function dropGrant(uid, sec, id, reason, now = Date.now()) {
+  const db = await cdb(), k = entKey(uid, sec);
+  for (let i = 0; i < 8; i++) {
+    const cur = await db.getMeta(k), e = cur?.data, all = grantsOf(e); if (!all.some((g) => g.id === id)) return e || null;
+    const grants = all.filter((g) => g.id !== id), end = endOf(grants);
+    const next = { ...e, grants, updated_at: new Date(now).toISOString(), ...(end ? { expires_at: new Date(end).toISOString() } : { status: "revoked", expires_at: new Date(now).toISOString(), revoked_reason: String(reason || "") }) };
     if (await db.set(k, next, { onlyIfMatch: cur.etag })) return next;
   }
   throw new Error("entitlement write conflict");
@@ -130,7 +167,7 @@ export async function revoke(uid, sec, reason, now = Date.now()) {
 // An old user.migratedV2 is ignored for the same reason (only v2 code, i.e. previews, ever wrote it). Grants first (they are
 // idempotent), the marker after, so a failure half-way is simply retried on the next visit.
 export async function migrateLegacy(user, _unused, now = Date.now()) {
-  if (!user || !(user.paidUntil > now)) return false;
+  if (!paymentsOn() || !user || !(user.paidUntil > now)) return false;
   const db = await cdb(), key = `mig/${user.id}`; if (await db.get(key)) return false;
   for (const sec of PRICING.migration_sections || [1]) {
     const e = await getEntitlement(user.id, sec);
@@ -234,36 +271,106 @@ export async function firstTimeEvent(provider, eventId, body) {
   return (await cdb()).set(eventKey(provider, eventId), { at: new Date().toISOString(), body: String(body || "").slice(0, 4000) }, { onlyIfNew: true });
 }
 
-// ---- vouchers: random readable codes, only their hash is stored (with a pepper from the environment)
+// ---- activation codes ("vouchers"): random readable codes, only their hash is stored (with a pepper from the environment). The owner makes
+// them in /admin/, gives one to a student, and the first account that activates it owns it for good.
 const ALPHA = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // no 0/O, 1/I/L
-export function newCode() { const b = crypto.randomBytes(12); let s = ""; for (const x of b) s += ALPHA[x % ALPHA.length]; return `BRJS-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}`; }
+export function newCode() { let s = ""; for (let i = 0; i < 12; i++) s += ALPHA[crypto.randomInt(ALPHA.length)]; return `BRJS-${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8, 12)}`; }
 export const normCode = (c) => asciiDigits(c).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^BRJS/, "");   // Arabic/Persian digits as 0-9
 export function codeHash(code) {
   const pepper = env("VOUCHER_PEPPER"); if (pepper.length < 16) throw new Error("VOUCHER_PEPPER missing");
   return crypto.createHash("sha256").update(pepper + ":" + normCode(code)).digest("hex");
 }
-export async function makeVouchers({ admin, sec, days, count, expiresAt, now = Date.now() }) {
-  if (!sectionById(sec)) throw new Error("unknown section"); count = Math.max(1, Math.min(500, count | 0)); days = Math.max(1, Math.min(730, days | 0));
-  const db = await cdb(), batch = "B" + now.toString(36).toUpperCase(), codes = [];
+export const NOTE_MAX = 80, codeNote = (s) => String(s ?? "").replace(/[\s\u0000-\u001f\u007f]+/g, " ").trim().slice(0, NOTE_MAX);
+const CODE_ID = 12, vchSections = (v) => (Array.isArray(v.sections) && v.sections.length ? v.sections : [v.section_id]);
+// a list of things read a few at a time (a page of codes is hundreds of small reads)
+async function eachOf(keys, fn, n = 25) { const out = []; for (let i = 0; i < keys.length; i += n) out.push(...(await Promise.all(keys.slice(i, i + n).map(fn)))); return out; }
+// days: 1..3650, or null = for ever. expiresAt: the last moment an unused code can be activated (ISO), or null. note: the student's name
+export async function makeVouchers({ admin, sec, sections, days, count, expiresAt, note, now = Date.now() }) {
+  const secs = [...new Set((sections || [sec]).map(Number))].filter((x) => sectionById(x)); if (!secs.length) throw new Error("unknown section");
+  count = Math.max(1, Math.min(500, count | 0)); days = days === null ? null : Math.max(1, Math.min(3650, days | 0)); if (expiresAt && !(Date.parse(expiresAt) > now)) throw new Error("bad date");
+  const db = await cdb(), batch = "B" + now.toString(36).toUpperCase(), codes = [], ids = [];
   while (codes.length < count) {
-    const code = newCode();
-    if (await db.set(`vch/${codeHash(code)}`, { section_id: Number(sec), duration_days: days, created_by: admin, created_at: new Date(now).toISOString(),
-      expires_at: expiresAt || null, batch, redeemed_by: null, redeemed_at: null }, { onlyIfNew: true })) codes.push(code);
+    const code = newCode(), h = codeHash(code);
+    if (await db.set(`vch/${h}`, { sections: secs, section_id: secs[0], duration_days: days, note: codeNote(note), created_by: admin, created_at: new Date(now).toISOString(),
+      expires_at: expiresAt ? new Date(expiresAt).toISOString() : null, batch, redeemed_by: null, redeemed_at: null }, { onlyIfNew: true })) { codes.push(code); ids.push(h.slice(0, CODE_ID)); }
   }
-  return { batch, codes };
+  return { batch, codes, ids };
 }
+// The first account that activates a code owns it. The code is claimed first (onlyIfMatch), then the sections open, then done: true is
+// written; a request cut short in between is finished by a resend from the same account (the grants are idempotent). After the grants the
+// record is read again: a code revoked at that very moment is taken back here, or by revokeVoucher, whichever comes second.
 export async function redeemVoucher(user, code, now = Date.now()) {
   const db = await cdb(); let h; try { h = codeHash(code); } catch { return { ok: false, reason: "not_configured" }; }
+  const k = `vch/${h}`, id = `vch:${h.slice(0, 16)}`, tag = h.slice(0, 8);
   for (let i = 0; i < 8; i++) {
-    const cur = await db.getMeta(`vch/${h}`); if (!cur) return { ok: false, reason: "invalid" };
-    const v = cur.data;
-    if (v.redeemed_by) return { ok: false, reason: v.redeemed_by === user.id ? "already_yours" : "used" };
-    if (v.expires_at && Date.parse(v.expires_at) < now) return { ok: false, reason: "expired" };
-    if (!(await db.set(`vch/${h}`, { ...v, redeemed_by: user.id, redeemed_at: new Date(now).toISOString() }, { onlyIfMatch: cur.etag }))) continue;
-    const g = await grant(user.id, v.section_id, v.duration_days, "voucher", `vch:${h.slice(0, 16)}`, now);
-    return { ok: true, section_id: v.section_id, expires_at: g.entitlement.expires_at };
+    const cur = await db.getMeta(k); if (!cur) return { ok: false, reason: "invalid" };
+    const v = cur.data, secs = vchSections(v), mine = v.redeemed_by === user.id, no = (reason) => ({ ok: false, reason, tag, sections: secs });
+    if (v.revoked_at) return no("revoked");
+    if (v.redeemed_by && !mine) return no("used");
+    if (mine && v.done !== false) return no("already_yours");   // done is absent on a code activated before it existed: that one is finished
+    if (!mine) {
+      if (v.expires_at && Date.parse(v.expires_at) < now) return no("expired");
+      const own = await entitlementsOf(user.id); if (secs.every((x) => own[x]?.live && own[x].forever)) return no("already_open");   // nothing to add: the code stays unused
+      if (!(await db.set(k, { ...v, redeemed_by: user.id, redeemed_email: user.email || "", redeemed_at: new Date(now).toISOString(), done: false }, { onlyIfMatch: cur.etag }))) continue;
+    }
+    const until = {}; for (const x of secs) until[x] = (await grant(user.id, x, v.duration_days ?? null, "voucher", id, now)).entitlement.expires_at;
+    for (let j = 0; j < 8; j++) {
+      const c2 = await db.getMeta(k); if (!c2) break;
+      if (c2.data.revoked_at) { for (const x of secs) await dropGrant(user.id, x, id, "code revoked", now); return no("revoked"); }
+      if (await db.set(k, { ...c2.data, until: until[secs[0]], done: true }, { onlyIfMatch: c2.etag })) break;
+    }
+    return { ok: true, kind: "code", tag, section_id: secs[0], sections: secs, expires_at: until[secs[0]], forever: isForever(until[secs[0]]) };
   }
-  return { ok: false, reason: "conflict" };
+  return { ok: false, reason: "conflict", tag };
+}
+// unused | active | revoked | expired (its last day passed before anyone used it, or the time it gave is over)
+export const codeStatus = (v, now = Date.now()) => (v.revoked_at ? "revoked" : v.redeemed_by ? (v.until && Date.parse(v.until) <= now ? "expired" : "active") : v.expires_at && Date.parse(v.expires_at) < now ? "expired" : "unused");
+const publicCode = (k, v, now) => ({ id: k.slice(4, 4 + CODE_ID), status: codeStatus(v, now), note: v.note || "", sections: vchSections(v), days: v.duration_days ?? null, batch: v.batch || "",
+  created_at: v.created_at, use_by: v.expires_at || null, student: v.redeemed_email || "", redeemed_at: v.redeemed_at || null, until: v.until || null, revoked_at: v.revoked_at || null });
+export const CODES_MAX = 3000;
+export async function listVouchers(now = Date.now()) {   // newest first
+  const db = await cdb(), keys = await db.list("vch/"), out = await eachOf(keys.slice(0, CODES_MAX), async (k) => { const v = await getListed(db, k); return v ? publicCode(k, v, now) : null; });
+  return { total: keys.length, codes: out.filter(Boolean).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || a.id.localeCompare(b.id)) };
+}
+export async function findVoucher(code, now = Date.now()) { const k = `vch/${codeHash(code)}`, v = await (await cdb()).get(k); return v ? publicCode(k, v, now) : null; }   // the row of a code the owner was sent
+async function voucherKey(id) { if (!/^[0-9a-f]{12,64}$/.test(String(id))) return null; const k = await (await cdb()).list(`vch/${id}`); return k.length === 1 ? k[0] : null; }   // by the id of the panel
+async function changeVoucher(id, fn) {
+  const db = await cdb(), k = await voucherKey(id); if (!k) return null;
+  for (let i = 0; i < 8; i++) { const cur = await db.getMeta(k); if (!cur) return null; const next = fn(cur.data); if (!next) return { k, v: cur.data, same: true }; if (await db.set(k, next, { onlyIfMatch: cur.etag })) return { k, v: next }; }
+  throw new Error("voucher write conflict");
+}
+export async function noteVoucher(id, note, now = Date.now()) { const r = await changeVoucher(id, (v) => ({ ...v, note: codeNote(note) })); return r && publicCode(r.k, r.v, now); }
+// revoke a code. Unused: nobody can activate it. Activated: what it opened closes too (dropGrant). open[] = the sections that stay open for
+// that student because of something else (another code, or a grant of the admin's), so the panel can say so.
+export async function revokeVoucher(id, admin, reason, now = Date.now()) {
+  const r = await changeVoucher(id, (v) => (v.revoked_at ? null : { ...v, revoked_at: new Date(now).toISOString(), revoked_by: admin, revoked_reason: codeNote(reason) })); if (!r) return null;
+  const open = [], uid = r.v.redeemed_by;
+  if (uid) for (const x of vchSections(r.v)) { await dropGrant(uid, x, `vch:${r.k.slice(4, 20)}`, "code revoked", now); if (await hasEntitlement(uid, x, now)) open.push(x); }
+  return { code: publicCode(r.k, r.v, now), already: !!r.same, open };
+}
+// ---- the tries: a limit shared by every server instance (the counters in acct.mjs live in one instance's memory), and a log for the owner.
+// takeTry() counts a try BEFORE the code is looked at, with a conditional write, so many requests at once cannot slip past it.
+export const TRY = { window: 15 * 60_000, max: 5, day: 20 }, ATT_DAYS = 90;
+export async function takeTry(uid, now = Date.now()) {
+  const db = await cdb(), k = `lim/${uid}`;
+  for (let i = 0; i < 12; i++) {
+    const cur = await db.getMeta(k), t = (cur?.data?.t || []).filter((x) => now - x < DAY).sort((a, b) => a - b), near = t.filter((x) => now - x < TRY.window);
+    const wait = t.length >= TRY.day ? t[t.length - TRY.day] + DAY - now : near.length >= TRY.max ? near[near.length - TRY.max] + TRY.window - now : 0;
+    if (wait > 0) return { ok: false, retry_min: Math.max(1, Math.ceil(wait / 60_000)) };
+    if (await db.set(k, { t: [...t, now] }, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return { ok: true, left: Math.max(0, Math.min(TRY.max - near.length, TRY.day - t.length) - 1) };
+  }
+  return { ok: false, retry_min: 1 };
+}
+export async function logTry(user, result, r = {}, now = Date.now()) {   // never the code itself, nor an address of the student's device
+  const at = new Date(now).toISOString();
+  await (await cdb()).set(`att/${at}-${crypto.randomBytes(4).toString("hex")}`, { at, user_id: user.id, email: user.email || "", result, code: r.tag || "", sections: r.sections || [] });
+}
+export async function listTries(limit = 200) {
+  const db = await cdb(), keys = (await db.list("att/")).slice(-limit).reverse();
+  return (await eachOf(keys, (k) => getListed(db, k))).filter(Boolean).map((a) => ({ at: a.at, email: a.email, result: a.result, code: a.code, sections: a.sections }));
+}
+export async function pruneTries(now = Date.now()) {   // the daily job
+  const db = await cdb(), old = (await db.list("att/")).filter((k) => Date.parse(k.slice(4, 28)) < now - ATT_DAYS * DAY).slice(0, 500); for (const k of old) await db.del(k); return old.length;
 }
 
 // ---- prepaid seed codes (netlify/lib/seed.mjs; hashes in seed-codes.mjs, made offline by tools/codes/seed_codes.mjs). They need no

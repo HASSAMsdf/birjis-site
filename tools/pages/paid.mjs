@@ -32,8 +32,10 @@ export function cockpitModesPayload(ck) {
   if (ck.flight_game) o.flight_game = ck.flight_game;   // the flight game's mission briefings and coach lines (Phase 6, sim/assist.js)
   return o;
 }
-// free = the first lesson of each unit (module), by catalog order
-export function freeLessonIds() { const s = new Set(); for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of rd(`content/catalog/${t}.json`)) if (!seen.has(c.module)) { seen.add(c.module); s.add(c.id); } } return s; }
+// free lessons: none (the owner's decision, config/access.json free_lessons: false: every lesson needs an activation code). With true: the
+// first lesson of each unit (module), by catalog order, and the first of each library book (legacy_split.mjs)
+export const freeLessons = () => rd("config/access.json").free_lessons === true;
+export function freeLessonIds() { const s = new Set(); if (!freeLessons()) return s; for (const t of ["engineer", "pilot"]) { const seen = new Set(); for (const c of rd(`content/catalog/${t}.json`)) if (!seen.has(c.module)) { seen.add(c.module); s.add(c.id); } } return s; }
 export const visible = (doc, drafts) => doc.status === "published" || doc.status === "reviewed" || (drafts && (doc.status === "draft" || doc.status === "needs_review"));
 export function build(e = process.env) {
   const drafts = publishDrafts(e), facts = loadFacts(), free = freeLessonIds();

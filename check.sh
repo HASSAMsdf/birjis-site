@@ -49,6 +49,7 @@ step pool    40 'node tests/rescue_test.mjs'   # the friendly error page and its
 step pool    45 'node tests/first_open_test.js'   # the full Claude copy's first screen as a phone with a real graphics card shows it: the opening scene, no text on another, the first card can be pressed
 step pool    10 'node tests/ai_function_test.mjs'
 step pool    10 'node tests/account_test.mjs'
+step pool    15 'node tests/codes_test.mjs'   # activation codes (config/access.json: no payment, no free lesson): sign up, right / wrong / used / revoked / expired code, limits, races, the owner's panel, the tries log
 step pool    60 'node tests/acct_page_test.js'
 step pool    90 'node tests/c172_test.js'
 step pool   300 'node tests/c172_app_test.js'   # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
