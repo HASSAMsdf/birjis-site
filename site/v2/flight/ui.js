@@ -695,16 +695,16 @@ export function createUI(opts = {}) {
     const dot = mk("div", "fl-dot", { "aria-hidden": "true" });
     pad.append(dot);
     const hint = mk("p", "fl-hint");
-    let nx = 0, ny = 0, ptr = null, timer = 0, hintSig = "";
+    let nx = 0, ny = 0, ptr = null, timer = 0, hintSig = "", box = null;   // box: the pad as it was pressed (see the yoke's pad below)
     const panning = () => { const m = stickMap(c, sysOf()); return !!(m && m.pan); };
     const tick = () => { const d = [Math.round(nx * 2), Math.round(ny * 2)]; if ((d[0] || d[1]) && panning()) act.move(id, d); };
     const stop = () => { clearInterval(timer); timer = 0; };
-    const at = (e) => { const r = pad.getBoundingClientRect(); nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); dotAt(); };
+    const at = (e) => { const r = box || pad.getBoundingClientRect(); nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); dotAt(); };
     const dotAt = () => { const r = pad.clientWidth / 2 - 18; dot.style.transform = `translate(${(nx * r).toFixed(1)}px,${(ny * r).toFixed(1)}px)`; };
     const centre = () => { nx = 0; ny = 0; stop(); dotAt(); };
     pad.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button > 0) return;
-      e.preventDefault(); ptr = e.pointerId; try { pad.setPointerCapture(ptr); } catch {}
+      e.preventDefault(); ptr = e.pointerId; box = pad.getBoundingClientRect(); try { pad.setPointerCapture(ptr); } catch {}
       at(e); stop(); tick(); timer = setInterval(tick, STICK_MS);
     });
     pad.addEventListener("pointermove", (e) => { if (ptr === e.pointerId) at(e); });
@@ -902,13 +902,16 @@ export function createUI(opts = {}) {
         ? "اسحب: للأعلى دفع المقود (المقدمة لتحت)، للأسفل سحبه نحوك (المقدمة لفوق)، يميناً ويساراً للميلان. يرجع للوسط حين تتركه، وتعمل الأسهم في لوحة المفاتيح."
         : "اسحب يميناً ويساراً للدفّة، وللأسفل لضغط الفرامل بالقدمين. يرجع للوسط حين تتركه، وتعمل الأسهم في لوحة المفاتيح.";
       let nx = 0, ny = 0, bl = 0, br = 0, ptr = null;
+      // the pad is measured once, at the press: when the sheet moves under a held finger (the badge of a slow page comes up above it,
+      // about 30 px), the yoke must not move with it (ق192)
+      let box = null;
       const send = () => {
         if (yoke) act.set(id, [ny, nx]);   // pitch +1 = wheel pulled (nose up, like the trim's +1), roll +1 = right
         else { const b = Math.max(0, ny); act.set(id, [nx, Math.max(b, bl), Math.max(b, br)]); }
       };
-      const at = (e) => { const r = pad.getBoundingClientRect(); nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); send(); };
+      const at = (e) => { const r = box || pad.getBoundingClientRect(); nx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))); ny = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2))); send(); };
       const centre = () => { nx = 0; ny = 0; send(); };
-      pad.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button > 0) return; e.preventDefault(); ptr = e.pointerId; try { pad.setPointerCapture(ptr); } catch {} at(e); });
+      pad.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button > 0) return; e.preventDefault(); ptr = e.pointerId; box = pad.getBoundingClientRect(); try { pad.setPointerCapture(ptr); } catch {} at(e); });
       pad.addEventListener("pointermove", (e) => { if (ptr === e.pointerId) at(e); });
       const up = (e) => { if (ptr !== e.pointerId) return; ptr = null; centre(); };
       pad.addEventListener("pointerup", up);
