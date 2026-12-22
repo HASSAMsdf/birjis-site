@@ -10,7 +10,7 @@
 //   screen (the grade, the criteria not met marked); the logbook's entry, and all of them still there after a reload;
 //   no console error, no request to another host.
 // The paid texts are placeholders (tests/lib/flight_stubs.cjs), never the real ones.
-// usage: node tests/flight_missions_fly_test.js   (about 7 minutes for some 4,900 s of flight; sim time is stepped, not waited for)
+// usage: node tests/flight_missions_fly_test.js   (about 7 minutes for 4,619 s of flight; sim time is stepped, not waited for)
 //   FLY_ONLY=m6_efato,m8_trip some flights only · FLIGHT_SHOTS=<dir> the debriefs' pictures (SHOT_DSF=2 for owner pictures) ·
 //   FLY_JSON=<file> the numbers
 const http = require('http'), fs = require('fs'), path = require('path');
