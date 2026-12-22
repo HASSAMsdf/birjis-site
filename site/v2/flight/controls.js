@@ -317,8 +317,11 @@ export function createInputModel({ P, controls, settings = {} }) {
      *  sys.sw. Springs, held keys and buttons, the gamepad and the auto-rudder → { sets, action, acted } (action: a gamepad's
      *  pause / camera press, or null; acted: the pad was used this frame, a stick past its dead zone, a trigger or a button). dt 0 (the page while the flight is paused, review F2): the springs, the key ramps, the throttle
      *  and trim rates and the auto-rudder's integrator all hold, and nothing is written; a gamepad's press still acts. */
-    tick(dt, { sw = null, onGround = true, slip = 0, gp = null } = {}) {
+    tick(dt, { sw = null, onGround = true, slip = 0, gp = null, flightDt = null } = {}) {
       const h = Math.max(0, num(dt));
+      // the auto-rudder closes a loop on the flight's own ball, so its integrator takes the time the flight takes this frame: on a slow
+      // page the steps are capped (sim/loop.js MAX_STEPS), and the frame's whole time made it swing without end at 4 frames/s (ق191)
+      const hf = flightDt === null ? h : Math.min(h, Math.max(0, num(flightDt)));
       const sets = [];
       adopt(sw);
       const held = (k) => [...st.keys].some((c) => { const a = KEYS[c]; return a && a[0] === k[0] && a[1] === k[1]; });
@@ -345,7 +348,7 @@ export function createInputModel({ P, controls, settings = {} }) {
       // the auto-rudder (settings.autoRudder): in the air, the player's rudder above it
       st.onGround = !!onGround;
       const curRud = (Array.isArray(sw && sw[T.key.pedals]) ? num(sw[T.key.pedals][0]) : 0) - st.rudRest;   // the part beyond the rest
-      const ar = autoRudder(st.ar, { slip, onGround, pilot: pilotRudder(), dt: h, cur: curRud, enabled: S.autoRudder !== false }, R.arK, R.arMax);
+      const ar = autoRudder(st.ar, { slip, onGround, pilot: pilotRudder(), dt: hf, cur: curRud, enabled: S.autoRudder !== false }, R.arK, R.arMax);
       st.ar = ar.st; st.auto = ar.out;
       sets.push(...flush());
       // the player acted on the pad this frame: a stick past its dead zone, a trigger or a button (the page's quiet start, ق162)
@@ -623,7 +626,7 @@ export function createControls(opts) {
     tick(dt, air = {}) {
       if (!alive || !enabled) return [];
       // the keyboard and a gamepad fly with the touch overlay hidden too
-      const { sets, action, acted } = model.tick(dt, { sw: swNow(), onGround: air.onGround !== false, slip: num(air.slip), gp: gamepad() });
+      const { sets, action, acted } = model.tick(dt, { sw: swNow(), onGround: air.onGround !== false, slip: num(air.slip), gp: gamepad(), flightDt: air.flightDt ?? null });
       apply(sets);
       if (acted && opts.onActed) opts.onActed();
       if (action === "pause" && opts.onPause) opts.onPause();

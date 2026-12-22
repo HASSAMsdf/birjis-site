@@ -33,7 +33,7 @@ import { createAirdata } from "../../../sim/airdata.js";
 import { createAutopilot } from "../../../sim/autopilot.js";
 import { createGround } from "../../../sim/ground.js";
 import { createNav } from "../../../sim/nav.js";
-import { createLoop, MAX_FRAME, STEP } from "../../../sim/loop.js";
+import { createLoop, MAX_FRAME, MAX_STEPS, STEP } from "../../../sim/loop.js";
 import { createSimHook } from "../../../sim/hook.js";
 import { pressureAlt, indicatedAlt, STD_INHG, RHO0, FT } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
 import { createDisplays, pokeFirst } from "./displays.js";
@@ -1559,7 +1559,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     // paused, the controls' own clocks stop with the flight (review F2): the auto-rudder would wind up on the frozen slip and a held
     // key would run the throttle or the trim; with dt 0 the springs, the key ramps and the integrator hold, while a drag (a
     // position, not a rate) and a gamepad's pause press still act
-    S.ctl.tick(loop.paused ? 0 : dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0 });
+    S.ctl.tick(loop.paused ? 0 : dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0, flightDt: loop.paused ? 0 : Math.min(dt, MAX_STEPS * STEP) });
     lap("input");
     const n = loop.advance(dt);
     S.t = loop.t;
