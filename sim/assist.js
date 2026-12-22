@@ -14,7 +14,8 @@
 //
 // createAssist({ P, level = "all", structure = null }) -> assist
 //   update(view) -> lines   view = assistView(P, mission, snap, events): { t, phase, over, onGround, agl_ft, kias,
-//                           flaps_deg, current, lists (the open checklists), edges, live, events }. Each line { src: "assist", kind: "coach", rule, cls: "warn" |
+//                           flaps_deg, current, lists (the open checklists), edges, live, events, shown? }; shown false = the
+//                           page hides the coach's line: no line, the item's waiting clock held. Each line { src: "assist", kind: "coach", rule, cls: "warn" |
 //                           "hint", t, cause, criterion?, side?, list?, item?, target?, aid }; aid = a hint (the driver
 //                           counts it: mission.aid("hint"))
 //   takeMe(current)         «خذني إليه»: the control id of the item the pilot is on (current = mission.current()), or null
@@ -140,12 +141,19 @@ export function createAssist({ P, level = "all", structure = null } = {}) {
 
   function update(v) {
     if (!isObj(v) || !Number.isFinite(v.t)) throw new Error("assist: update needs a view with its time (assistView)");
+    const dt = S.t === null ? 0 : Math.max(0, v.t - S.t);
     S.t = v.t;
     if (LEVEL === "none" || v.over) return [];
+    // the page hides the coach's line (shown: false, the walk-around's or the radio's card over the stage): nothing is said, so no
+    // hint is counted for a line the player could not see, and the item's waiting clock holds (review P6C-2); the causes still
+    // lasting and the events' lines (for repeat_s) are said once the line shows again
+    const hidden = v.shown === false;
+    if (hidden && S.wait) S.wait.t0 += dt;
     const c = due(v).filter((x) => LEVEL === "all" || x.cls === "warn");
     // the causes that ended can be said again (after repeat_s)
     const keys = new Set(c.map((x) => x.key));
     for (const k of Object.keys(S.on)) if (!keys.has(k)) delete S.on[k];
+    if (hidden) return [];
     if (S.last !== null && v.t - S.last < GAP - 1e-9) return [];
     c.sort((a, b) => COACH_RULES.indexOf(a.rule) - COACH_RULES.indexOf(b.rule));
     const pick = c.find((x) => !S.on[x.key] && !(S.said[x.key] !== undefined && v.t - S.said[x.key] < REPEAT - 1e-9));

@@ -230,6 +230,13 @@ function paidRuns() {
     ok(p0.hash === '#play-m0_walkaround' && p0.st.phase === 'preflight' && p0.walk && p0.cam === 'chase' && !p0.own && p0.items.length >= 5 && p0.attempt === 1 && p0.modes,
       `${tag} m0 starts: ${p0.hash}, phase ${p0.st.phase}, walk-around open on the ${p0.cam} view, items ${p0.items.join(',')}, attempt ${p0.attempt}, the five modes hidden ${p0.modes}`);
     await shot(pg, `m-walk-${tag}`);
+    // the walk-around at a person's pace: 35 s of flight time with its card over the coach's line, the cabin preflight's item (the
+    // battery) waiting all along: no hint said, none counted (review P6C-2: the hint fired at 20 s, unseen, and cost the S)
+    await ev(pg, () => { window.__sim.pause(); window.__sim.step(120 * 35); window.__sim.resume(); });
+    await pg.waitForTimeout(300);
+    const hw = await ev(pg, () => ({ walk: window.__flight.walk.isOpen, aids: window.__flight.mission.state().aids, coach: window.__flight.mission.events().filter((e) => e.kind === 'coach').map((e) => e.rule), cur: window.__flight.mission.current() }));
+    ok(hw.walk && hw.aids === 0 && !hw.coach.length && !!hw.cur && hw.cur.now === false,
+      `${tag} 35 s in the walk-around with the coach covered: aids ${hw.aids}, coach lines ${hw.coach.join(',') || 'none'}, the item ${hw.cur && hw.cur.item} waiting (${hw.cur && hw.cur.now})`);
     const pts = await walkAll(pg);
     const wr = await ev(pg, () => ({ res: window.__flight.walk.result(), mst: window.__flight.mission.state().walk }));
     ok(wr.res.complete && !wr.res.missed.length && wr.mst.seen.length === 5 && !wr.mst.covers.length && wr.mst.fixed,
@@ -514,6 +521,7 @@ function paidRuns() {
       await pg.screenshot({ path: path.join(SHOTS, `m-m6-fail-${tag.replace(/ /g, '-')}.png`) });
       await ev(pg, () => window.__flight.leave());
     }
+
     clean(pg, tag);
     await pg.context().close();
   }

@@ -898,6 +898,9 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     S.walk.setItems([...covers, ...d]);
     S.walkPlanted = true;
   }
+  // the coach's line is seen only with no card over the stage (flight.css hides .fl-mstack under the walk-around's and the
+  // radio's): meanwhile the hook's coach says nothing and counts no hint, and the item's waiting clock holds (review P6C-2)
+  function syncCoachShown() { try { if (S.hook && S.hook.mission) S.hook.mission.coachShown(!(S.walkUI && S.walkUI.isOpen) && !S.radioOpen); } catch {} }
   function walkOpen() {
     if (!S.walkUI || S.walkUI.isOpen || !walkAllowed()) return false;
     if (!S.walkPlanted) walkPlantFree();
@@ -909,6 +912,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     S.ctl.enable(false);
     S.extcam.setMode("chase");
     S.walkUI.open();
+    syncCoachShown();
     camChanged();
     syncWalkBtn();
     return true;
@@ -920,6 +924,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function walkClose(toSeat = true, tell = true) {
     if (!S.walkUI || !S.walkUI.isOpen) return false;
     S.walkUI.close();
+    syncCoachShown();
     if (toSeat) S.extcam.setMode("cockpit");
     S.ctl.enable(!S.rotate && !S.crash);
     camChanged();
@@ -1005,7 +1010,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     if (!S.radio || S.radioOpen) return false;
     if (S.walkUI && S.walkUI.isOpen) walkClose();
     S.ui.closeSheet(); closeSettings();
-    S.radioOpen = true; S.radioEl.hidden = false;
+    S.radioOpen = true; S.radioEl.hidden = false; syncCoachShown();
     radioContext(true);
     modesOnce().then((m) => { S.radioTexts = (m && m.flight_radio) || null; if (C === S && S.radioOpen) radioPaint(true); });
     radioPaint(true); syncRadioBtn();
@@ -1015,7 +1020,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function radioClose(focusBtn = true) {
     if (!S.radio || !S.radioOpen) return false;
     radioRelease();
-    S.radioOpen = false; S.radioEl.hidden = true; syncRadioBtn();
+    S.radioOpen = false; S.radioEl.hidden = true; syncRadioBtn(); syncCoachShown();
     if (focusBtn) try { app.querySelector("[data-radio]").focus({ preventScroll: true }); } catch {}
     return true;
   }
@@ -1164,6 +1169,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   // once a frame: the mission's events, the walk-around opened at the start of a preflight, the painting at most every MPAINT_MS
   function missionFrame(now) {
     if (!mOn()) return;
+    syncCoachShown();
     missionDrain();
     if (S.wantWalk && !S.db && !S.crash && walkAllowed()) { S.wantWalk = false; if (S.hook.mission.active && S.hook.mission.state().phase === "preflight") walkOpen(); }
     if (now - S.mPaintAt >= MPAINT_MS) { S.mPaintAt = now; missionPaint(); }

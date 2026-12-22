@@ -51,6 +51,8 @@
 // hook.mission.state() / events() (drain) / result() / logbook() / current() / takeMe() / aid(kind)
 //   The coach (sim/assist.js, ق159) rides along at the mission's aid level: each drive() its lines join the mission's
 //   events as { src: "assist", kind: "coach", rule, cls, target?, ... }; a hint (aid: true) is counted (mission.aid)
+// hook.mission.coachShown(on?) → on   the page tells whether the coach's line can be seen (false while the walk-around's or
+//   the radio's card covers it): hidden, the coach says nothing, counts no hint and the item's waiting clock holds (P6C-2)
 // hook.mission.walk(point) / fix(item) / board() / install(item) / tick(item) / skip(item) / abort() / end()
 // hook.mission.serialize() / restore(o)   { id, seed, attempt, aids, n, state, assist }: with hook.serialize() of the loop,
 //   a mission and its coach continue bit for bit
@@ -340,7 +342,9 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
   }
 
   // ---------------------------------------------------------------- missions (sim/mission.js)
-  let MS = null, AS = null, mArgs = null, mN = 0, mBuf = [], fBuf = [];
+  // coachOn: the page shows the coach's line (false while a card covers it: the walk-around's, the radio's); the coach says
+  // nothing and counts no hint meanwhile (sim/assist.js shown, review P6C-2). The page's, kept across a start
+  let MS = null, AS = null, mArgs = null, mN = 0, mBuf = [], fBuf = [], coachOn = true;
   function mNew(a) {
     if (!missions || !checklists) throw new Error("hook: this page has no missions (createSimHook({ missions, checklists }))");
     return createMission({ P, missions, structure: checklists, world: W, controls: loop.sys.controls, variant: loop.sys.variant, ...a });
@@ -379,13 +383,14 @@ export function createSimHook({ P, loop, world, makeSys, onSys, missions = null,
     if (!Array.isArray(evs)) { evs = loop.events("fdm"); for (const e of evs) fBuf.push(e); }
     const snap = missionSnap(loop, evs), mev = MS.update(snap);
     // the coach sees the frame's flight-model events (the stall horn) and the mission's (failures, checklist order)
-    const lines = AS.update(assistView(P, MS, snap, evs.concat(mev)));
+    const lines = AS.update({ ...assistView(P, MS, snap, evs.concat(mev)), shown: coachOn });
     for (const l of lines) if (l.aid) MS.aid("hint");
     return mKeep(mev.concat(lines));
   }
   const need = () => { if (!MS) throw new Error("hook: no mission (mission.start first)"); return MS; };
   const mission = {
     start: mStart, drive,
+    coachShown(on) { if (on !== undefined) coachOn = !!on; return coachOn; },
     state: () => (MS ? MS.state() : null),
     events() { const o = mBuf; mBuf = []; return o; },
     result: () => need().result(),

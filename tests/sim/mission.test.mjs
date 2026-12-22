@@ -213,6 +213,33 @@ test("the walk-around: the covers hold the aircraft and block the pitot until re
 });
 
 // ---------------------------------------------------------------- a forgotten item (the engine start)
+// the page hides the coach's line while the walk-around's (or the radio's) card is over the stage (flight.css .fl-mstack), and
+// tells the hook so (mission.coachShown): a hint the player could not see is not said and not counted, so a walk-around at a
+// person's pace (7 s a point) costs no aid; shown again, the item waits game.coach.item_wait_s before its hint (review P6C-2)
+test("the coach hidden by the page says nothing and counts no aid: a 35 s walk-around in m0 leaves aids 0; shown again, the waiting item's hint comes after item_wait_s (review P6C-2)", () => {
+  const { hook } = rig();
+  const M = hook.mission, WAIT = P.v("game.coach.item_wait_s");
+  M.start("m0_walkaround", { aids: "all", seed: 1, attempt: 1 });
+  M.events();
+  assert.equal(M.coachShown(false), false);
+  const run = (s) => { for (let i = 0; i < Math.round(s * 30); i++) hook.step(4); };
+  const coach = () => M.events().filter((e) => e.kind === "coach");
+  const said = [];
+  for (const p of M.state().walk.points) { run(7); said.push(...coach()); M.walk(p); }
+  assert.ok(M.current() && M.current().now === false, "an item is waiting (the battery of the cabin preflight)");
+  assert.deepEqual(said.map((e) => e.rule), [], "no coach line while the walk-around covers it");
+  assert.equal(M.state().aids, 0, "no aid counted for the walk-around");
+  // the line shows again: the item's clock starts from here
+  assert.equal(M.coachShown(true), true);
+  run(WAIT - 1);
+  assert.deepEqual(coach().map((e) => e.rule), [], `no hint within ${WAIT - 1} s of the line showing`);
+  run(2);
+  const h = coach();
+  assert.equal(h.length, 1);
+  assert.equal(h[0].rule, "item_waiting");
+  assert.equal(M.state().aids, 1, "the hint shown is counted");
+});
+
 // the IM's before-start and start items as tests/sim/lib/cold_flight.mjs does them, with the hook; forget: switches never set
 function startEngine(hook, loop, { forget = [] } = {}) {
   const sys = loop.sys, set = (k, v) => { if (!forget.includes(k)) sys.set(k, v); };
