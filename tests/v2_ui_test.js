@@ -258,7 +258,10 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   // cockpit (cockpit/main.js asks me() too) all ask at load; the cockpit still opens paid for a subscriber and free for a visitor
   for (const [p, who] of [['/c172/cockpit/', 'sub'], ['/c172/cockpit/', 'visitor'], ['/c172/', 'sub'], ['/c172/parts/', 'sub'], ['/b737/', 'sub'], ['/account/', 'sub'], ['/about/', 'visitor']]) {
     pg = await page(who === 'visitor' ? { me: { user: null, config: {} } } : {}); await pg.goto(U + p, { waitUntil: 'load' });
-    if (p === '/c172/cockpit/') await pg.waitForFunction('window.__ck', null, { timeout: 30000 }); await pg.waitForTimeout(2500);
+    if (p === '/c172/cockpit/') await pg.waitForFunction('window.__ck', null, { timeout: 30000 });
+    // a subscriber's chip is drawn from the answer: on a busy machine that can take longer than the 2.5 s left here for a second request
+    if (who === 'sub') await pg.waitForFunction(() => { const c = document.getElementById('acctChip'); return c && c.textContent.trim() && !/تسجيل الدخول/.test(c.textContent); }, null, { timeout: 20000 }).catch(() => {});
+    await pg.waitForTimeout(2500);
     const ck = p === '/c172/cockpit/' ? await pg.evaluate('__ck.paid') : null, chip = await pg.evaluate('(document.getElementById("acctChip")||{}).textContent||""');
     ok(pg._me === 1 && (ck === null || ck === (who === 'sub')) && (who === 'sub' ? !/تسجيل الدخول/.test(chip) : /تسجيل الدخول/.test(chip)) && !pg._errs.length,
       `${p} (${who === 'sub' ? 'a subscriber' : 'a visitor'}) makes exactly one /api/auth/me request (${pg._me})${ck === null ? '' : `, the cockpit opens ${ck ? 'paid' : 'free'}`}, chip «${chip.trim()}» ${pg._errs.join(' ')}`); await pg.close(); }
