@@ -200,6 +200,9 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the bottom sheet docked in flight (ui.js sheetRoot, ق140): it fills the dock like the card and scrolls */
 .fl-dock .fl-sheet{position:absolute;inset:0;max-block-size:none;border-radius:0;box-shadow:none;pointer-events:auto;animation:none;padding-block:10px;padding-inline:12px}
 @media (orientation:landscape){.fl-dock .fl-sheet{border-block-start:0;border-inline-end:1px solid var(--line)}}
+/* a phone on its side: the sheet of a pad (yoke, pedals, map joystick) takes the view buttons' room too, and the pad the height
+   left under its name: its whole travel is under the finger (ق192) */
+@media (orientation:landscape) and (max-height:480px){.fl-dock:has(.fl-sheet:not([hidden]) .fl-pad){grid-row:pre-start / panel-end}.fl-dock .fl-sheet:has(.fl-pad){container-type:size}.fl-dock .fl-pad{inline-size:min(260px,100cqi,max(120px,100cqb - 96px))}}
 /* the crash screen over the stage (ق148): the cause and two buttons; the bar stays in reach */
 .fl-crash{grid-area:stage;position:relative;z-index:6;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,var(--bg) 72%,transparent)}
 .fl-crash[hidden]{display:none}
