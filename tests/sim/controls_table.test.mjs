@@ -35,6 +35,8 @@ test("one row per control, grouped by area, and the counts at the top come from 
   assert.doesNotMatch(text, /بعد مراحل الطيران/, "no promise is left of a check still to come");
   assert.match(text, new RegExp(`\\| يشتغل على صفحة الطيران والطائرة تطير \\| ${counts.flight} من ${op.length} \\|`));
   assert.match(text, /للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة/);
+  // ق208: a documented function with an assumed detail says so under the name, one mark for each such row
+  assert.equal(main.split("<br>تفصيل مفترض |").length - 1, C.filter((c) => c.confirmed !== false && c.confirm_why).length);
   // «أزرار تحتاج تأكيد»: every confirmed:false row, with its Arabic reason
   const ur = rowsOf(unc);
   assert.equal(ur.length, counts.confirm);

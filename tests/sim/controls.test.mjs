@@ -98,6 +98,23 @@ test("the 30 named breakers: bus, label, loads and their own state key; the rows
   assert.ok(ROWS.find((c) => c.id === "cb_alt_field").state_key === "cb.alt_field", "ALT FIELD keeps its key (saved states)");
 });
 
+test("ق208: a text on a card never says «مقترح»; what no manual describes says so in plain words, and its row says why", () => {
+  for (const c of ROWS) {
+    assert.doesNotMatch(c.fn_ar + (c.note_ar || ""), /مقترح|الموثّق/, `${c.id}: a word of our own notes on the card`);
+    assert.doesNotMatch(c.fn_en, /\b[Pp]roposed\b/, c.id);
+    assert.equal(/في هذه المحاكاة \(الدليل لا (يصفه|يذكره)\)/.test(c.fn_ar), /In this simulation \((the manual does not describe it|not in the manual)\)/.test(c.fn_en), `${c.id}: Arabic and English say the same`);
+    if (c.fn_ar.startsWith("في هذه المحاكاة (")) assert.equal(c.confirmed, false, `${c.id}: no manual describes it, so it needs confirming`);
+    if (c.fn_ar.includes("في هذه المحاكاة (")) assert.ok(c.confirm_why, `${c.id}: confirm_why`);
+  }
+  assert.equal(ROWS.filter((c) => c.fn_ar.includes("في هذه المحاكاة (")).length, 15);
+});
+
+test("ق208: a control and its twin on the other bezel say the same about their source", () => {
+  const by = new Map(ROWS.map((c) => [c.id, c])), bad = [];
+  for (const c of ROWS) if (c.twin && (c.confirmed !== by.get(c.twin).confirmed || !!c.confirm_why !== !!by.get(c.twin).confirm_why)) bad.push(`${c.id} / ${c.twin}`);
+  assert.deepEqual(bad, []);
+});
+
 test("springs, legacy values and the dimmer's automatic end name real positions", () => {
   for (const c of ROWS) {
     if (c.momentary_to) for (const [from, to] of Object.entries(c.momentary_to)) assert.ok(c.positions.includes(from) && c.positions.includes(to), `${c.id}: ${from} -> ${to}`);

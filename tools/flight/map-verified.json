@@ -27,8 +27,8 @@
   },
   {
    "id": "nav_vol",
-   "fn_en": "Proposed: turning sets the listening volume of the NAV radio in the tuning box; pushing switches the station's Morse identifier on or off, so the pilot can confirm the station.",
-   "fn_ar": "مقترح: التدوير يضبط مستوى صوت جهاز الملاحة المختار للضبط، والضغط يشغّل أو يوقف سماع رمز مورس للمحطة ليتأكد الطيار أنها المحطة الصحيحة.",
+   "fn_en": "In this simulation (the manual does not describe it): turning sets the listening volume of the NAV radio in the tuning box; pushing switches the station's Morse identifier on or off, so the pilot can confirm the station.",
+   "fn_ar": "في هذه المحاكاة (الدليل لا يصفه): التدوير يضبط مستوى صوت جهاز الملاحة المختار للضبط، والضغط يشغّل أو يوقف سماع رمز مورس للمحطة ليتأكد الطيار أنها المحطة الصحيحة.",
    "src": "IM 172S NAV III r3 p.7-15 (PDF 209) (bezel knobs control the NAV radios, no detail); CRG 190-00384-13B p.16 (PDF 34) (NAV audio keys)",
    "confirmed": false,
    "behaviour": "Turn (existing): volume of the boxed NAV radio (keep radio.nav_vol as NAV1, add NAV2 value; 0..1, step 0.05), 'VOL nn%' shown about 1.5 s in the NAV box. Push (new input): ident on/off for the boxed radio, 'ID' tag beside its active frequency. The tuned fictional VOR/LOC (or paired DME) Morse ident is heard in the headset only when: that NAV radio is powered (NAV1: either NAV 1 ENG feed; NAV2: AVN BUS 2), the station is in range, the matching NAV1/NAV2 key on the audio panel is lit, the audio panel is powered, and ID is on. Parked: stations in range of the airport. In flight: same, range grows with height. Remove the 'simplified' flag.",
@@ -65,8 +65,8 @@
   },
   {
    "id": "com_vol",
-   "fn_en": "Proposed: turning sets the listening volume of the COM radio in the tuning box; pushing switches automatic squelch off or on, so background hiss can be heard when checking a weak station.",
-   "fn_ar": "مقترح: التدوير يضبط مستوى صوت جهاز الاتصال المختار، والضغط يوقف كاتم الضجيج التلقائي أو يعيده، فيُسمع الهسيس عند فحص محطة ضعيفة.",
+   "fn_en": "In this simulation (the manual does not describe it): turning sets the listening volume of the COM radio in the tuning box; pushing switches automatic squelch off or on, so background hiss can be heard when checking a weak station.",
+   "fn_ar": "في هذه المحاكاة (الدليل لا يصفه): التدوير يضبط مستوى صوت جهاز الاتصال المختار، والضغط يوقف كاتم الضجيج التلقائي أو يعيده، فيُسمع الهسيس عند فحص محطة ضعيفة.",
    "src": "IM 172S NAV III r3 p.7-15 (PDF 209) (bezel knobs control the COM radios, no detail)",
    "confirmed": false,
    "behaviour": "Turn (existing): volume of the boxed COM (radio.com_vol as COM1, add COM2; 0..1), 'VOL nn%' briefly. Push (new input): squelch off for the boxed COM, 'SQ' tag, steady hiss at that volume; push again = squelch on. Volume scales ATC/ATIS voices, the ELT tone on 121.5 and station noise. Needs COM power (COM1: COMM 1 on ESS; COM2: AVN BUS 2) and the audio panel. Same in flight.",
@@ -76,8 +76,8 @@
   },
   {
    "id": "com_ff",
-   "fn_en": "Swaps the COM radio in the tuning box: standby becomes active and the old active becomes standby. Proposed: holding it about 2 s puts the emergency frequency 121.500 straight into the active field.",
-   "fn_ar": "يبدّل ترددي جهاز الاتصال المختار: الاحتياطي يصير نشطاً والنشط احتياطياً. مقترح: الضغط المطوّل يضع تردد الطوارئ 121.500 في الخانة النشطة مباشرة.",
+   "fn_en": "Swaps the COM radio in the tuning box: standby becomes active and the old active becomes standby. In this simulation (not in the manual): holding it about 2 s puts the emergency frequency 121.500 straight into the active field.",
+   "fn_ar": "يبدّل ترددي جهاز الاتصال المختار: الاحتياطي يصير نشطاً والنشط احتياطياً. وفي هذه المحاكاة (الدليل لا يذكره): الضغط المطوّل يضع تردد الطوارئ 121.500 في الخانة النشطة مباشرة.",
    "src": "CRG 190-00384-13B p.16-17 (PDF 34-35); p.109 (PDF 127) for 121.500",
    "confirmed": true,
    "behaviour": "Press: swap the boxed COM active/standby; the new active is heard and, if it is the COM MIC radio, used to transmit. It also finishes auto-tuning (ENT already put a NRST or info-page frequency into standby). Hold >= 2 s [NC]: active = 121.500, old active to standby. Automatic (CRG p.109): a COM tuning failure puts 121.500 into that COM's active field; both displays failed = 121.500 active on the pilot headset. Needs COM power. Same in flight; ATC/ATIS audio follows the active frequency.",
@@ -112,8 +112,8 @@
   },
   {
    "id": "crs",
-   "fn_en": "Turns the HSI course pointer for the selected navigation source. Pushing it in GPS OBS mode points the course straight at the active waypoint. Proposed: with a VOR source, pushing centres the needle with a TO indication.",
-   "fn_ar": "يدير مؤشر المسار في مؤشر المسار الأفقي لمصدر الملاحة المختار. الضغط في وضع OBS يجعل المسار مباشرة نحو النقطة النشطة. مقترح: مع مصدر VOR يجعل الضغط الإبرة في الوسط باتجاه المحطة.",
+   "fn_en": "Turns the HSI course pointer for the selected navigation source. Pushing it in GPS OBS mode points the course straight at the active waypoint. In this simulation (not in the manual): with a VOR source, pushing centres the needle with a TO indication.",
+   "fn_ar": "يدير مؤشر المسار في مؤشر المسار الأفقي لمصدر الملاحة المختار. الضغط في وضع OBS يجعل المسار مباشرة نحو النقطة النشطة. وفي هذه المحاكاة (الدليل لا يذكره): مع مصدر VOR يجعل الضغط الإبرة في الوسط باتجاه المحطة.",
    "src": "CRG 190-00384-13B p.1 (PDF 19); IM 172S NAV III r3 p.7-18 (PDF 212)",
    "confirmed": true,
    "behaviour": "Turn: +/-1 degree per detent (faster when spun [NC]) on nav.crs_deg for VOR1/VOR2/LOC course, and for GPS only in OBS mode (otherwise the GPS course follows the active leg and turning does nothing [NC]). A selected-course readout appears upper right of the HSI and hides about 3 s after the last turn (IM 7-18). Push (new input): OBS = course to the active waypoint (CRG p.1); VOR = course to the station, needle centred, TO flag [NC]. In flight: VOR CDI deviation and AP NAV tracking use this course; LOC deviation does not depend on it.",
@@ -168,8 +168,8 @@
   },
   {
    "id": "clr",
-   "fn_en": "Erases the entry or closes the window in view: removes the timer/references window, closes information boxes, un-checks a checklist item and asks to remove a highlighted flight-plan waypoint. Proposed: holding it on the MFD returns to the Navigation Map.",
-   "fn_ar": "يمسح الإدخال أو يغلق النافذة المعروضة: يغلق نافذة المؤقت والمراجع ونوافذ المعلومات، ويلغي علامة بند في قائمة الفحص، ويسأل عن حذف نقطة مختارة من خطة الرحلة. مقترح: الضغط المطوّل في الشاشة متعددة الوظائف يرجع إلى صفحة الخريطة.",
+   "fn_en": "Erases the entry or closes the window in view: removes the timer/references window, closes information boxes, un-checks a checklist item and asks to remove a highlighted flight-plan waypoint. In this simulation (not in the manual): holding it on the MFD returns to the Navigation Map.",
+   "fn_ar": "يمسح الإدخال أو يغلق النافذة المعروضة: يغلق نافذة المؤقت والمراجع ونوافذ المعلومات، ويلغي علامة بند في قائمة الفحص، ويسأل عن حذف نقطة مختارة من خطة الرحلة. وفي هذه المحاكاة (الدليل لا يذكره): الضغط المطوّل في الشاشة متعددة الوظائف يرجع إلى صفحة الخريطة.",
    "src": "CRG 190-00384-13B p.2-3 (PDF 20-21); p.26 (PDF 44); p.41-43 (PDF 59-61); p.55-57 (PDF 73-75); p.104-105 (PDF 122-123)",
    "confirmed": true,
    "behaviour": "Press: in an edit field, erase the typed entry (old value back); else close the focused window or menu; on an FPL row: REMOVE confirmation; on a VNAV altitude: un-designate; checklist: uncheck; in pan mode: end pan [NC]. Hold >= 1 s with MFD focus: Navigation Map page [NC]. Same in flight.",
@@ -342,8 +342,8 @@
   },
   {
    "id": "aud_mkr",
-   "fn_en": "Marker-beacon key. Documented: pressing it during a recorded-message playback stops the playback. Proposed: it switches marker-beacon tones on or off, and pressing it while a tone sounds mutes that tone.",
-   "fn_ar": "مفتاح منارات الإشارة. الموثّق: الضغط عليه أثناء إعادة تشغيل رسالة مسجلة يوقفها. مقترح: يشغّل أو يوقف نغمات منارات الإشارة، والضغط أثناء النغمة يكتمها.",
+   "fn_en": "Marker-beacon key. In the manual: pressing it during a recorded-message playback stops the playback. In this simulation (not in the manual): it switches marker-beacon tones on or off, and pressing it while a tone sounds mutes that tone.",
+   "fn_ar": "مفتاح منارات الإشارة. في الدليل: الضغط عليه أثناء إعادة تشغيل رسالة مسجلة يوقفها. وفي هذه المحاكاة (الدليل لا يذكره): يشغّل أو يوقف نغمات منارات الإشارة، والضغط أثناء النغمة يكتمها.",
    "src": "CRG 190-00384-13B p.17 (PDF 35); IM 172S NAV III r3 p.7-63 (PDF 257); p.7-67 (PDF 261)",
    "confirmed": false,
    "behaviour": "Toggle audio.mkr with lamp. Passing over a fictional ILS outer/middle/inner marker lights O/M/I on the PFD whenever the audio panel (which holds the marker receiver) is powered [colours and place NC]; the matching tone pattern is heard only with MKR on [tone values to be taken from a published source]. Press while a tone sounds = mute it until the next beacon [NC]. Parked: nothing unless over a beacon; in flight on ILS approaches. Proposed label 'MKR/MUTE'. Remove 'simplified'. Audio power rule: spec section 13. Same in flight.",
@@ -411,8 +411,8 @@
   },
   {
    "id": "hdg",
-   "fn_en": "Heading knob: turning it moves the cyan heading bug on the HSI and shows the selected heading in a box that disappears about 3 seconds after you stop turning. The autopilot follows the bug in HDG mode. Pressing it puts the bug on the current heading.",
-   "fn_ar": "مقبض الاتجاه: تدويره يحرّك علامة الاتجاه السماوية على مؤشر المسار ويُظهر الاتجاه المختار في مربع يختفي بعد نحو 3 ثوانٍ من توقف التدوير. الطيار الآلي يتبع العلامة في وضع الاتجاه. الضغط عليه يضع العلامة على الاتجاه الحالي.",
+   "fn_en": "Heading knob: turning it moves the cyan heading bug on the HSI and shows the selected heading in a box that disappears about 3 seconds after you stop turning. The autopilot follows the bug in HDG mode. In this simulation (not in the manual): pressing it puts the bug on the current heading.",
+   "fn_ar": "مقبض الاتجاه: تدويره يحرّك علامة الاتجاه السماوية على مؤشر المسار ويُظهر الاتجاه المختار في مربع يختفي بعد نحو 3 ثوانٍ من توقف التدوير. الطيار الآلي يتبع العلامة في وضع الاتجاه. وفي هذه المحاكاة (الدليل لا يذكره): الضغط عليه يضع العلامة على الاتجاه الحالي.",
    "src": "IM 172S NAV III r3 p.7-18 (PDF 212); CRG 190-00384-13B p.22 (PDF 40)",
    "confirmed": true,
    "behaviour": "Turn: ap.hdg_bug_deg +/- 1 deg per detent, wraps 001-360 [step NC]. Show 'HDG nnn' box near the HSI, hide 3 s after the last turn (IM 7-18). Push: bug = current magnetic heading (sync) [NC]. In flight with AP/FD in HDG: bank toward the bug (bank limit from the AP model [NC]). Needs the PFD (heading from the attitude/heading unit); with heading invalid the bug is hidden (red X on the HSI). Same parked and in flight.",
@@ -467,10 +467,11 @@
   },
   {
    "id": "afcs_vs",
-   "fn_en": "Vertical speed mode: holds the vertical speed at the moment of the press; it can be used to climb or descend to the selected altitude. Proposed: the UP/DN keys change the target.",
-   "fn_ar": "وضع السرعة العمودية: يثبّت سرعة الصعود أو النزول لحظة الضغط، ويمكن استعماله للوصول إلى الارتفاع المختار. مقترح: مفتاحا UP وDN يغيّران الهدف.",
+   "fn_en": "Vertical speed mode: holds the vertical speed at the moment of the press; it can be used to climb or descend to the selected altitude. In this simulation (not in the manual): the UP/DN keys change the target.",
+   "fn_ar": "وضع السرعة العمودية: يثبّت سرعة الصعود أو النزول لحظة الضغط، ويمكن استعماله للوصول إلى الارتفاع المختار. وفي هذه المحاكاة (الدليل لا يذكره): مفتاحا UP وDN يغيّران الهدف.",
    "src": "CRG 190-00384-13B p.19-22 (PDF 37-40)",
    "confirmed": true,
+   "confirm_why": "Partly: that the UP and DN keys change the vertical speed reference is not in the CRG (see afcs_up); assumed from common practice.",
    "behaviour": "Press: vertical mode VS, reference = current vertical speed shown 'VS nnnn fpm'; ALTS armed automatically (captures the selected altitude). Press again: PIT [NC]. UP/DN adjust the reference [step NC]. AFCS power/PFT rule: spec section 14."
   },
   {
@@ -508,8 +509,8 @@
   },
   {
    "id": "afcs_up",
-   "fn_en": "Proposed: raises the reference of the active vertical mode: more nose up in pitch hold, more climb rate in VS, lower target speed in FLC.",
-   "fn_ar": "مقترح: يرفع هدف الوضع العمودي النشط: مقدمة أعلى في ثبات الانحدار، معدل صعود أكبر في وضع السرعة العمودية، وسرعة هدف أقل في وضع تغيير المستوى.",
+   "fn_en": "In this simulation (the manual does not describe it): raises the reference of the active vertical mode: more nose up in pitch hold, more climb rate in VS, lower target speed in FLC.",
+   "fn_ar": "في هذه المحاكاة (الدليل لا يصفه): يرفع هدف الوضع العمودي النشط: مقدمة أعلى في ثبات الانحدار، معدل صعود أكبر في وضع السرعة العمودية، وسرعة هدف أقل في وضع تغيير المستوى.",
    "src": "CRG 190-00384-13B p.19-22 (PDF 37-40) (mode table only); IM 172S NAV III r3 Supplement 3 p.S3-11 (PDF 323) (analogue, other autopilot)",
    "confirmed": false,
    "behaviour": "Press: PIT -> pitch reference up a small step; VS -> +step fpm; FLC -> -step kt (nose up = slower); ALT -> held-altitude reference up [NC]. Step values are placeholders to be confirmed (TODO-VERIFY). Holding repeats [NC]. AFCS power/PFT rule: spec section 14. Closest documented analogue (a different autopilot, the optional 2-axis unit in IM Supplement 3 p.S3-11, PDF 323): in VS each press changes the VS command by 100 fpm and holding changes it by 300 fpm per second; in ALT each press moves the held altitude by 20 ft. Use only as TODO-VERIFY placeholders.",
@@ -519,8 +520,8 @@
   },
   {
    "id": "afcs_dn",
-   "fn_en": "Proposed: lowers the reference of the active vertical mode: more nose down in pitch hold, more descent rate in VS, higher target speed in FLC.",
-   "fn_ar": "مقترح: يخفض هدف الوضع العمودي النشط: مقدمة أخفض في ثبات الانحدار، معدل نزول أكبر في وضع السرعة العمودية، وسرعة هدف أعلى في وضع تغيير المستوى.",
+   "fn_en": "In this simulation (the manual does not describe it): lowers the reference of the active vertical mode: more nose down in pitch hold, more descent rate in VS, higher target speed in FLC.",
+   "fn_ar": "في هذه المحاكاة (الدليل لا يصفه): يخفض هدف الوضع العمودي النشط: مقدمة أخفض في ثبات الانحدار، معدل نزول أكبر في وضع السرعة العمودية، وسرعة هدف أعلى في وضع تغيير المستوى.",
    "src": "CRG 190-00384-13B p.19-22 (PDF 37-40) (mode table only); IM 172S NAV III r3 Supplement 3 p.S3-11 (PDF 323) (analogue, other autopilot)",
    "confirmed": false,
    "behaviour": "Mirror of UP: PIT down a step; ALT held-altitude reference down [NC]; VS -step fpm; FLC +step kt; placeholder steps (TODO-VERIFY). AFCS power/PFT rule: spec section 14. Closest documented analogue (a different autopilot, the optional 2-axis unit in IM Supplement 3 p.S3-11, PDF 323): in VS each press changes the VS command by 100 fpm and holding changes it by 300 fpm per second; in ALT each press moves the held altitude by 20 ft. Use only as TODO-VERIFY placeholders.",
