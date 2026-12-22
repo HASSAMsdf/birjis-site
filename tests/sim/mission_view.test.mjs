@@ -95,6 +95,11 @@ test("the briefing: the subscriber's goal or a placeholder, the weather, three c
   assert.match(h2, /data-en="Placeholder goal"/);
   const h3 = briefHTML({ def: w, P, setup: su, qnh_inhg: 29.92 });
   assert.ok(h3.includes(`<bdi dir="ltr">${P.v("game.mission.xwind_kt")[2]} kt</bdi>`), "m5c's wind speed");
+  // a wind from the north is 360 on every report, never 000 (000 is calm)
+  for (const [deg, txt] of [[0, "360°"], [360, "360°"], [359.7, "360°"], [5, "005°"], [90, "090°"]]) {
+    const hw = briefHTML({ def: w, P, setup: { ...su, wind: { ...su.wind, dir_deg: deg, kt: 10 } }, qnh_inhg: 29.92 });
+    assert.ok(hw.includes(`<bdi dir="ltr">${txt}</bdi>`) && !hw.includes(">000°"), `the wind from ${deg}: ${txt}`);
+  }
 });
 
 test("the rules: every criterion a briefing can name has its numbers from the rows, no free number", () => {

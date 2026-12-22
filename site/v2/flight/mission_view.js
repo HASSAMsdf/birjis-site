@@ -208,7 +208,7 @@ export function briefHTML({ def, P, texts = null, mfd = null, setup = null, qnh_
     ? `<p class="fl-br-goal"${en(typeof fg.fg_brief_en === "string" ? fg.fg_brief_en : "")}>${bidi(fg.fg_brief_ar)}</p>`
     : `<p class="fl-br-goal fl-br-wait" data-placeholder>نص الإيجاز لم يصل من الخادم بعد. المعايير والطقس أدناه كاملة، ويمكنك البدء.</p>`;
   const w = setup && setup.wind;
-  const wind = w && isNum(w.kt) && w.kt > 0 ? `من ${ltr(String(Math.round(w.dir_deg)).padStart(3, "0") + "°")} بسرعة ${ltr(NF0.format(w.kt) + " kt")}` : "هادئة";
+  const wind = w && isNum(w.kt) && w.kt > 0 ? `من ${ltr(String(Math.round(w.dir_deg) % 360 || 360).padStart(3, "0") + "°")} بسرعة ${ltr(NF0.format(w.kt) + " kt")}` : "هادئة";
   const qnh = isNum(qnh_inhg) ? ltr(NF2.format(qnh_inhg) + " inHg") : "—";
   const [tAr, tEn] = TIME_AR[time] || TIME_AR.day;
   const st = def.start || {}, [pl] = placeOf(st.teleport), [sy] = SYS_AR[st.sys] || [""];
