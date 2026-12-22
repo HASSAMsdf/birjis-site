@@ -11,6 +11,7 @@ import { makeParams } from "../../sim/params.js";
 import { unlocked, createMission } from "../../sim/mission.js";
 import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
 import { goalOf, lastPhase } from "../../site/v2/flight/mission_goal.js";
+import { CRITERIA } from "../../sim/score.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -135,6 +136,19 @@ test("the goals: every phase that no checklist ends says what ends it; a briefin
   assert.ok(!briefHTML({ def: def("m4_pattern"), P }).includes('data-en="Route"'));
 });
 
+// R-MP-6: the bar and the goal lines called two legs of the circuit by names the course and the mission's own briefing never use
+test("the circuit's downwind and base legs have the course's names (the glossary's) in the bar, the goals and the rules (R-MP-6)", () => {
+  const G = J("content/glossary.d/P063.json"), rows = Array.isArray(G) ? G : G.terms || G.entries, ar = (id) => rows.find((x) => x.id === id).ar;
+  const dw = ar("downwind_leg"), bs = ar("base_leg"), m4 = def("m4_pattern"), plain = (h) => h.replace(/<[^>]*>/g, "");
+  assert.deepEqual([PHASE_AR.downwind, PHASE_AR.base], [dw, bs]);
+  const goal = (phase) => plain(goalOf({ def: m4, P, ctx: { tpa_ft: 1600 }, phase })[0]);
+  assert.ok(goal("crosswind").includes(dw), goal("crosswind"));
+  assert.ok(goal("downwind").includes(bs), goal("downwind"));
+  assert.ok(ruleHTML("pattern_spd", P, {}).includes(dw), ruleHTML("pattern_spd", P, {}));
+  const all = MISSIONS.missions.filter((x) => x.phases && x.phases.length).map((m) => briefHTML({ def: m, P, setup: null, qnh_inhg: 29.92, ctx: { tpa_ft: 1600, cruise_ft: 4500 } }) + m.phases.map((p) => (goalOf({ def: m, P, ctx: { tpa_ft: 1600, cruise_ft: 4500 }, phase: typeof p === "string" ? p : p.id }) || [""])[0]).join("")).join("") + Object.values(PHASE_AR).join("");
+  for (const old of ["الريح الخلفية", "الضلع القاعدي"]) assert.ok(!all.includes(old), `«${old}» is not a name of the course`);
+});
+
 test("the rules: every criterion a briefing can name has its numbers from the rows, no free number", () => {
   const ids = new Set();
   for (const m of MISSIONS.missions) for (const c of m.criteria || []) if (!String(c).startsWith("@")) ids.add(c);
@@ -206,6 +220,21 @@ test("the debrief: the self-assessment first, then the grade, the criteria sorte
   assert.match(h2, /data-db-log/);
   assert.match(h2, /fl-db-tip" data-placeholder/);
   assert.match(h2, /تعذّر حفظ الرحلة/);
+});
+
+// R-MP-5: a limit event's row used to show a bare number («48.1» for leaving the runway: the ground speed, read as a distance)
+test("the debrief's rows: every limit event says what its number is, with its unit (R-MP-5)", () => {
+  const events = Object.entries(CRITERIA).filter(([, d]) => d.kind === "event" && d.rule !== "crash").map(([id]) => id);
+  const row = (id, c) => debriefHTML({ def: def("m3_takeoff"), step: "result", P, result: { points: 75, grade: "B", criteria: [{ id, deducted: 25, verified: true, limit: null, ...c }] } }).match(/<span class="fl-db-m">(.*?)<\/span><span class="fl-db-r">/)?.[1];
+  assert.ok(events.includes("excursion") && events.includes("taxi_excursion") && events.length >= 7, events.join());
+  for (const id of events) {
+    const h = row(id, { pass: false, rule_id: "limit_event", measured: 48.1 });
+    if (id === "stall") { assert.equal(h, "—", "a stall is an event with no number (its measure is 1)"); continue; }
+    assert.match(h, /<bdi dir="ltr">48\.1(°| [^<\d]+)<\/bdi>/, `${id}: a number without its unit: ${h}`);
+    // nothing happened: no number (undefined: the aircraft's limits that were kept are folded into one line, no row)
+    assert.ok(["—", undefined].includes(row(id, { pass: true, rule_id: "ok", measured: null })), `${id}: nothing happened, nothing measured`);
+  }
+  for (const id of ["excursion", "taxi_excursion"]) assert.equal(row(id, { pass: false, rule_id: "limit_event", measured: 48.1 }), `السرعة <bdi dir="ltr">48.1 ${P.entry("limit.excursion_kt").unit}</bdi> حين خرجت العجلات إلى العشب`);
 });
 
 test("the mission screens' code reads paid fields and never writes one (the leak tripwire of tests/lib/leak.cjs)", () => {

@@ -2014,7 +2014,7 @@ modules with no import of their own; `main.js` passes them `P`, `CONTROLS` and t
   keys at 0, no stick deflection) becomes the rest, without a write. The pad, the keys and the stick add `curve(deflection)` to
   it (clamped to −1..1), the strip adds its drag, and the springs end exactly on it (a write when the command reaches the rest
   exactly). The auto-rudder holds the part beyond the rudder's rest (`cur` = the rudder now − the rest) and restarts at an
-  adoption. With a rest of 0 every number is as before.
+  adoption. With a rest of 0 every number is as before. On the wheels the rudder's rest goes to 0 (ق215, Phase 7 below).
 - The pure model, `createInputModel({ P, controls, settings }) → { travel, rates, settings, setSettings(s), pointer(zone, phase,
   { dx, dy, size }, sw), button(name, down, sw), lock(on), locked, key(code, down, mods, sw) → { sets, action, handled },
   releaseAll(), tick(dt, { sw, onGround, slip, gp }) → { sets, action }, state() }`: zones `yoke`, `rudder`, `throttle`, `trim`;
@@ -3375,3 +3375,14 @@ flightData(root) → esbuild plugin; only imports from site/v2/flight/ are chang
 The courtesy / rear dome light push switch (overhead console, IM 7-54, 7-55; the console is not drawn), the two windshield defroster knobs
 (IM 7-57, figure 7-8; no frost or fog is simulated) and the `CABIN PWR 12V` switch (switch panel, IM 7-70, 172S10103 and on). The last one is a
 real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` is powered whenever its breaker is in.
+
+## Phase 7, review fixes of the controls and the mission screens (ق215; R-MP-1, R-MP-5, R-MP-6)
+- `site/v2/flight/controls.js` `createInputModel().tick(dt, { onGround })`: while `onGround` and `dt > 0` the rudder's rest (`rudRest`, the
+  trimmed flight's rudder of an air start) springs to exactly 0 with `input.spring_tau_s`. The player's part (strip, keys, stick, sheet) and
+  the toe brakes are added as before; `dt` 0 (a paused page, where the test pilots write the pedals through `__sim.input`) moves nothing. So
+  on a live page a rudder written on the ground by anything but the flight controls goes back to the middle; hold it with `hand("pedals", …)`.
+  The yoke's rest is unchanged on the ground.
+- `mission_view.js` `measuredHTML`: a criterion of kind `event` without a `limit` names its number itself: `excursion` and `taxi_excursion` the
+  ground speed (unit of `limit.excursion_kt`), `tail_strike` the nose angle (°), `flap_overspeed` (unit of `spd.vfe_10`), `over_g` (unit of
+  `load.pos_flaps_up`); any other shows «—». A new event criterion needs its own words there (`mission_view.test.mjs` fails without them).
+- `PHASE_AR.downwind` / `.base` = the glossary's `downwind_leg` / `base_leg` (`content/glossary.d/P063.json`), checked by the same test.
