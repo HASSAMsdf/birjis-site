@@ -22,9 +22,12 @@ async function closeAll(pg) {
 const views = (pg) => pg.evaluate(() => { const meta = window.__flight.views(); return [...document.querySelectorAll('.fl-presets [data-preset]')].map((e) => {
   const m = meta.find((v) => v.name === e.dataset.preset && v.part === +e.dataset.part) || {}; return { preset: e.dataset.preset, part: +e.dataset.part, parts: m.parts || 1, of: m.of || null, label: e.textContent.trim() }; }); });
 const viewName = (v) => v.preset + (v.parts > 1 ? `-${v.part}` : '');
+// how long the page may take to answer: beside other heavy runs on the same cores (their processes go first) a page once stood still for
+// over 5 s and the wait ended the whole run. What is waited for stays the same; speed is judged by flight_perf_test alone
+const BUSY = 30000;
 async function view(pg, v) {
   await pg.click(`.fl-presets [data-preset="${v.preset}"][data-part="${v.part}"]`);
-  await pg.waitForFunction((v) => window.__flight.rig.preset === v.preset && window.__flight.rig.part === v.part && !window.__flight.rig.moving, v, { timeout: 5000 });
+  await pg.waitForFunction((v) => window.__flight.rig.preset === v.preset && window.__flight.rig.part === v.part && !window.__flight.rig.moving, v, { timeout: BUSY });
   await pg.waitForTimeout(80);   // one frame: the hit buttons follow the camera
 }
 // the views where element c is looked for: its camera's own (every part), then the views derived from it ("yoke" of "eye")
@@ -80,4 +83,4 @@ const tap = async (pg, o, p) => { if (o.touch) await pg.touchscreen.tap(p.x, p.y
 // the tile of c in the open sheet (decision ق53), or null
 const tileOf = async (pg, c) => { const l = pg.locator(`.fl-sheet .fl-tile[data-id="${c.id}"]`); return (await l.count()) ? l.first() : null; };
 
-module.exports = { kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf };
+module.exports = { kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf, BUSY };
