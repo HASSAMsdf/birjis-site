@@ -8,9 +8,9 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { makeParams } from "../../sim/params.js";
-import { unlocked, createMission } from "../../sim/mission.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
-import { goalOf, lastPhase } from "../../site/v2/flight/mission_goal.js";
+import { unlocked, createMission, trafficOf } from "../../sim/mission.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN, RULE_AR } from "../../site/v2/flight/mission_view.js";
+import { goalOf, lastPhase, LEG_MISSED_AR } from "../../site/v2/flight/mission_goal.js";
 import { CRITERIA } from "../../sim/score.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
@@ -147,6 +147,96 @@ test("the circuit's downwind and base legs have the course's names (the glossary
   assert.ok(ruleHTML("pattern_spd", P, {}).includes(dw), ruleHTML("pattern_spd", P, {}));
   const all = MISSIONS.missions.filter((x) => x.phases && x.phases.length).map((m) => briefHTML({ def: m, P, setup: null, qnh_inhg: 29.92, ctx: { tpa_ft: 1600, cruise_ft: 4500 } }) + m.phases.map((p) => (goalOf({ def: m, P, ctx: { tpa_ft: 1600, cruise_ft: 4500 }, phase: typeof p === "string" ? p : p.id }) || [""])[0]).join("")).join("") + Object.values(PHASE_AR).join("");
   for (const old of ["الريح الخلفية", "الضلع القاعدي"]) assert.ok(!all.includes(old), `«${old}» is not a name of the course`);
+});
+
+// R-MP-4 (ق216): the exact words of every mission's every phase and of its briefing's rows, their numbers read here from the values
+// file and the world, never through mission_goal.js: a wrong row, a wrong runway or the opposite instruction fails. The legs' names are
+// the ones the bar shows for the phases (PHASE_AR, PHASE_EN), so a goal and its phase cannot name one leg two ways
+test("the goals, word for word: every phase of every mission says its own instruction with its own numbers, and the briefing's rows too (R-MP-4)", () => {
+  const plain = (h) => h.replace(/<bdi dir="ltr">([^<]*)<\/bdi>/g, "$1"), raw = (id) => VALUES.values.find((r) => r.id === id).value;
+  const ft = (x) => x.toLocaleString("en-US") + " ft", low = (s) => s[0].toLowerCase() + s.slice(1);
+  const ID = (p) => (typeof p === "string" ? p : p.id), apt = (id) => WORLD.airports.find((a) => a.ident === id);
+  const CW = PHASE_AR.crosswind, DW = PHASE_AR.downwind, BS = PHASE_AR.base, E = Object.fromEntries(["crosswind", "downwind", "base"].map((k) => [k, low(PHASE_EN[k])]));
+  const slow = raw("game.mission.slow_kt"), vr = raw("spd.rotate"), glide = raw("spd.best_glide"), down = raw("game.mission.descent_nm"), crz = ft(raw("game.mission.cruise_ft"));
+  const ENDS = (g) => [`${g[0]}: هنا تنتهي المهمة`, `${g[1]}: the mission ends here`];
+  assert.equal(WORLD.airports.every((a) => a.runways.every((r) => r.ends.every((e) => e.traffic === "L"))), true, "every circuit of the world turns left: the words below say so");
+  // the lines, by the runways and the airport they name
+  const lines = (dep, arr, ap) => {
+    const tpa = ft(apt(ap).tpa_ft), top = ft(apt(ap).tpa_ft + raw("acs.pattern_alt_ft")[0]);
+    return {
+      preflight: ["دُر حول الطائرة كلها، ثم اصعد إليها", "Walk all the way round the aircraft, then climb aboard"],
+      before_taxi: ["أكمل القائمة، ثم افتح فرامل الوقوف وتحرّك", "Complete the list, then release the parking brake and taxi"],
+      after_start_end: ENDS(["أكمل قائمة ما بعد التشغيل", "Complete the after-start list"]),
+      taxi: [`تحرّك إلى خط الانتظار قبل المدرج ${dep} وقف قبله`, `Taxi to the hold-short line of runway ${dep} and stop before it`],
+      runup: [`أكمل فحص المحرك، ثم افتح فرامل الوقوف وتحرّك إلى المدرج ${dep}`, `Complete the run-up, then release the parking brake and taxi onto runway ${dep}`],
+      before_takeoff: [`اصطف على المدرج ${dep}، ثم ادفع الخانق كاملاً`, `Line up on runway ${dep}, then full throttle`],
+      lineup_end: ENDS([`اصطف على المدرج ${dep} وقف`, `Line up on runway ${dep} and stop`]),
+      takeoff: [`ارفع الأنف عند ${vr} kt واصعد`, `Raise the nose at ${vr} kt and climb`],
+      climb: ["اصعد بسرعة Vy", "Climb at Vy"],
+      climb_end: ENDS([`اصعد بسرعة Vy إلى ${top}`, `Climb at Vy to ${top}`]),
+      climb_circuit: [`اصعد بسرعة Vy، ثم انعطف يساراً إلى ${CW}`, `Climb at Vy, then turn left onto the ${E.crosswind}`],
+      climb_trip: [`اصعد إلى ${crz} نحو XKAMR`, `Climb to ${crz} toward XKAMR`],
+      crosswind: [`انعطف يساراً إلى ${DW} على ارتفاع الدورة ${tpa}`, `Turn left onto the ${E.downwind} at the pattern altitude, ${tpa}`],
+      downwind: [`حاذِ نقطة الهبوط، ثم انزل وانعطف يساراً إلى ${BS}`, `Pass abeam the touchdown point, then descend and turn left onto the ${E.base}`],
+      base: [`انعطف يساراً إلى الاقتراب النهائي للمدرج ${arr}`, `Turn left onto the final approach of runway ${arr}`],
+      approach: [`اهبط على المدرج ${arr}`, `Land on runway ${arr}`],
+      go_around: [`اصعد بسرعة Vy، ثم دُر يساراً وعد إلى الاقتراب النهائي للمدرج ${arr}`, `Climb at Vy, then turn left and fly round to the final approach of runway ${arr}`],
+      landing: [`أبطئ على الأرض إلى أقل من ${slow} kt`, `Slow down on the ground below ${slow} kt`],
+      rollout_end: ENDS([`أبطئ على الأرض إلى أقل من ${slow} kt`, `Slow down on the ground below ${slow} kt`]),
+      taxi_in: ["عد إلى الموقف، وقف، وثبّت فرامل الوقوف", "Taxi back to the ramp, stop and set the parking brake"],
+      shutdown: ["أطفئ المحرك والبطارية بالقائمة", "Shut the engine and the battery down with the list"],
+      secure: ENDS(["أعد حاجز العجلات وغطاء أنبوب البيتو", "Put the chocks and the pitot tube cover back"]),
+      cruise: [`ابقَ على ${crz}: إلى XKAMR → ${ap}، وانزل على بُعد ${down} NM من ${ap}`, `Hold ${crz}: to XKAMR → ${ap}, and descend ${down} NM from ${ap}`],
+      descent: [`انزل إلى ${ap} واصطف مع المدرج ${arr}`, `Descend to ${ap} and line up with runway ${arr}`],
+      glide: [`انزلق بسرعة ${glide} kt واهبط أمامك`, `Glide at ${glide} kt and land ahead`],
+      ends: {
+        preflight: ["حين تصعد إلى الطائرة بعد الجولة", "When you climb aboard after the walk-around"],
+        before_taxi: ["حين تكتمل قائمة ما بعد التشغيل", "When the after-start list is complete"],
+        before_takeoff: [`بعد فحص المحرك، حين تصطف على المدرج ${dep} وتقف`, `After the run-up, when you are lined up on runway ${dep} and stopped`],
+        climb: [`حين تبلغ ${top}`, `When you reach ${top}`],
+        rollout: [`بعد الهبوط، حين تبطئ إلى أقل من ${slow} kt`, `After the landing, when you slow down below ${slow} kt`],
+        secure: ["حين تؤمّن الطائرة في موقفها وتعيد الحاجز والغطاء", "When the aircraft is secured on the ramp, the chocks and the cover back on"],
+      },
+      circuit: [`كل الانعطافات إلى اليسار، على ارتفاع ${tpa}`, `All turns to the left, at ${tpa}`],
+    };
+  };
+  const L = lines("27", "27", "XSDR"), T8 = lines("09", "05", "XNKL"), LAND = { approach: L.approach, go_around: L.go_around, landing: L.landing, rollout: L.rollout_end };
+  const UP = { before_takeoff: L.before_takeoff, takeoff: L.takeoff }, ROUND = { crosswind: L.crosswind, downwind: L.downwind, base: L.base };
+  // mission → [each phase's line, the row of its end, a circuit row?]; null: the phase's checklist says it all
+  const WANT = {
+    m0_walkaround: [{ preflight: L.preflight }, "preflight"],
+    m1_start: [{ before_start: null, start: null, before_taxi: L.after_start_end }, "before_taxi"],
+    m2_taxi_runup: [{ before_taxi: L.before_taxi, taxi: L.taxi, runup: L.runup, before_takeoff: L.lineup_end }, "before_takeoff"],
+    m3_takeoff: [{ ...UP, climb: L.climb_end }, "climb"],
+    m4_pattern: [{ ...UP, climb: L.climb_circuit, ...ROUND, ...LAND }, "rollout", true],
+    ...Object.fromEntries(["a", "b", "c", "d"].map((k) => [`m5${k}_xwind`, [LAND, "rollout"]])),
+    m6_efato: [{ ...UP, climb: L.climb, glide: L.glide, landing: L.landing, rollout: L.rollout_end }, "rollout"],
+    m7_electrical: [{ downwind: L.downwind, base: L.base, ...LAND }, "rollout", true],
+    m8_trip: [{ before_takeoff: T8.before_takeoff, takeoff: T8.takeoff, climb: T8.climb_trip, cruise: T8.cruise, descent: T8.descent, approach: T8.approach, go_around: T8.go_around, landing: T8.landing, rollout: T8.rollout_end }, "rollout"],
+    m9_full: [{ preflight: L.preflight, before_start: null, start: null, before_taxi: L.before_taxi, taxi: L.taxi, runup: L.runup, ...UP, climb: L.climb_circuit, ...ROUND, approach: L.approach, go_around: L.go_around, landing: L.landing, rollout: L.landing, taxi_in: L.taxi_in, shutdown: L.shutdown, secure: L.secure }, "secure", true],
+  };
+  assert.deepEqual(Object.keys(WANT), MISSIONS.missions.filter((m) => m.graded !== false).map((m) => m.id), "every graded mission");
+  for (const [id, [say, last, circuit]] of Object.entries(WANT)) {
+    const m = def(id), a = apt((m.arr || m.dep).apt), ctx = { tpa_ft: a.tpa_ft, traffic: trafficOf(WORLD, m), ...(m.cruise_ft ? { cruise_ft: raw("game.mission.cruise_ft") } : {}) };
+    const f = (m.failures || []).find((x) => x.then), phases = m.phases.map(ID).concat(f ? f.then : []).filter((p) => p !== "done");
+    assert.deepEqual(Object.keys(say).filter((p) => p !== "go_around"), phases, `${id}: every phase has its words here`);
+    for (const [phase, words] of Object.entries(say)) {
+      const g = goalOf({ def: m, P, ctx, phase, phases: phase === "climb" && f ? m.phases.map(ID) : [...phases, "done"] });
+      assert.deepEqual(g && [plain(g[0]), g[1]], words, `${id} ${phase}`);
+    }
+    const h = plain(briefHTML({ def: m, P, ctx })), row = (en) => { const x = new RegExp(`<dt data-en="${en}">[^<]*</dt><dd data-en="([^"]*)">([^<]*)</dd>`).exec(h); return x && [x[2], x[1]]; };
+    assert.deepEqual(row("The mission ends"), (id === "m8_trip" ? T8 : L).ends[last], `${id}: where it ends`);
+    assert.deepEqual(row("Circuit"), circuit ? L.circuit : null, `${id}: the circuit's row`);
+    assert.deepEqual(row("Cruise altitude"), id === "m8_trip" ? [`${crz}، والنزول على بُعد ${down} NM من XNKL`, `${crz}, descend ${down} NM from XNKL`] : null, `${id}: the trip's altitude and descent`);
+  }
+  // a right-hand circuit says right; without the world's field nothing is said of the side
+  const R = (traffic) => ["climb", "crosswind", "downwind", "base", "go_around"].map((phase) => goalOf({ def: def("m4_pattern"), P, ctx: { tpa_ft: 1600, traffic }, phase }));
+  for (const g of R("R")) assert.ok(/ يميناً /.test(g[0]) && / right /.test(` ${g[1]} `) && !/يسار|left/.test(g.join()), g.join());
+  for (const g of R(null)) assert.ok(!/يمين|يسار|left|right|undefined|null| {2}/.test(g.join()), g.join());
+  const w2 = JSON.parse(JSON.stringify(WORLD)); w2.airports[0].runways[0].ends.find((e) => e.id === "27").traffic = "R";
+  assert.deepEqual([trafficOf(WORLD, def("m4_pattern")), trafficOf(w2, def("m4_pattern")), trafficOf(WORLD, { id: "free" })], ["L", "R", null]);
+  // the debrief has words for a leg passed over (sim/score.js leg_missed): main.js gives them to the rules' table
+  assert.ok(RULE_AR.leg_missed || (LEG_MISSED_AR.length > 10 && /RULE_AR\.leg_missed = LEG_MISSED_AR;/.test(fs.readFileSync(ROOT + "site/v2/flight/main.js", "utf8"))), "leg_missed has Arabic words");
 });
 
 test("the rules: every criterion a briefing can name has its numbers from the rows, no free number", () => {

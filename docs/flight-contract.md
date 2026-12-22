@@ -2525,7 +2525,7 @@ sc.criteria(), sc.t, sc.serialize(), sc.restore(o)
   `brief_out` (a coach note). `measured` = the worst value (of the failing stretches when it failed), `limit` = the band
   then. Rule ids: `ok`, `not_judged`, `out_of_band`, `brief_out`, `over_limit`, `limit_event`, `crash`, `hard_landing`,
   `firm_landing`, `td_short`, `td_long`, `td_off_runway`, `brake_late`, `past_hold_line`, `chk_missed`, `chk_order`,
-  `chk_unconfirmed`.
+  `chk_unconfirmed`, `leg_missed` (ق216).
 - Only a verified `acs.*` row deducts. With an unverified row the criterion still fails (`pass: false`) but `deducted: 0`,
   `coach: true`, `verified: false`.
 - Checklists: `chk.<list>` deducts `missed × score.w_chk_item + out_of_order × score.w_chk_order`, at most
@@ -3386,3 +3386,20 @@ real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` i
   ground speed (unit of `limit.excursion_kt`), `tail_strike` the nose angle (°), `flap_overspeed` (unit of `spd.vfe_10`), `over_g` (unit of
   `load.pos_flaps_up`); any other shows «—». A new event criterion needs its own words there (`mission_view.test.mjs` fails without them).
 - `PHASE_AR.downwind` / `.base` = the glossary's `downwind_leg` / `base_leg` (`content/glossary.d/P063.json`), checked by the same test.
+
+## Phase 7, mission fixes (ق216; review R-MP-2, R-MP-3, R-MP-4)
+- `sim/mission.js` `trafficOf(world, def)` → `"L" | "R" | null`: the side of the mission's circuit (the `traffic` field of its arrival runway's
+  end, else its departure's). `goalOf` / `planHTML` take it as `ctx.traffic` (`main.js` `ctxOf`); without it no side is said.
+- Legs passed over (`S.missed`): from `climb` / `crosswind` / `downwind` onto the arrival runway's final (the approach's gate, only circuit legs
+  between) → `approach`; from any airborne phase before the landing, a touchdown and then under `game.mission.slow_kt` for the gate's dwell →
+  `rollout` (then `done`, or `taxi_in`). `phase_change` jumps straight there. A touchdown (and a `runway_excursion`) heard outside the landing phases is
+  kept and given to the scorer at the rollout, unless it was on another runway than the arrival's.
+- `sim/score.js` `miss(names)`: scorer phases or criterion ids passed over; at the result their criteria with nothing judged are
+  `{ pass: false, rule_id: "leg_missed", measured: null }`, their own weight, a coach note when a row is unverified. The mission calls it once, at `done`.
+  Words: `LEG_MISSED_AR` in `mission_goal.js`, put into `mission_view.js` `RULE_AR` by `main.js`.
+- The trip's checkpoint: inside `game.mission.checkpoint_nm` as before; farther off the next leg starts where both legs are equally far (`corner(i)`: the distances past
+  the fix along both legs add up to 0), the time taken at the closest approach. `target.hdg_deg` is `null` at the corner: within the ring's length of abeam on
+  both legs, or beside both legs inside the turn. `nav_eta` is `not_judged` when the cruise began past the fix.
+- A band criterion with `capture` is captured anew after a stretch without a target (only `nav_hdg` has one).
+- `mission_view.test.mjs` holds every goal line word for word: a changed word in `mission_goal.js` changes there too. The legs' names in it come from `PHASE_AR` /
+  `PHASE_EN`, so the goal lines must use those.

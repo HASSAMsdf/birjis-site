@@ -59,11 +59,12 @@ import { createRng } from "../../../sim/rng.js";
 import { createWalkUI } from "./walkaround.js";
 import { createRadioCalls } from "../../../sim/radio_calls.js";
 import { radioCardHTML, radioLogHTML, sayText, AR as RADIO_AR } from "./radio_view.js";
-import { createMission, unlocked, resolveRef } from "../../../sim/mission.js";
+import { createMission, unlocked, resolveRef, trafficOf } from "../../../sim/mission.js";
 import { createLogbook, notSavedText } from "./logbook.js";
 import { logbookHTML } from "./logbook_view.js";
 import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, missionName, PHASE_AR } from "./mission_view.js";
-import { goalOf } from "./mission_goal.js";
+import { goalOf, LEG_MISSED_AR } from "./mission_goal.js";
+import { RULE_AR } from "./mission_view.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -145,10 +146,12 @@ const INSTALL_AR = { chocks: "ضع حواجز العجلة", pitot_cover: "ضع 
 const gradesNow = () => { try { const m = BOOK.read().summary.missions || {}; return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, v.best])); } catch { return {}; } };
 const isOpen = (id) => unlocked(MISSIONS, id, gradesNow());
 const attemptOf = (id) => { try { const m = (BOOK.read().summary.missions || {})[id]; return (m && m.n ? m.n : 0) + 1; } catch { return 1; } };
-// the place of a mission's numbers the briefing names: the pattern altitude of its airport, its cruise altitude
+RULE_AR.leg_missed = LEG_MISSED_AR;   // the debrief's words for a leg passed over (ق216)
+// the place of a mission's numbers the briefing names: the pattern altitude of its airport and the side of its circuit, its cruise altitude
 function ctxOf(def) {
   const apt = (WORLD.airports || []).find((a) => a.ident === ((def.arr && def.arr.apt) || (def.dep && def.dep.apt))) || APT;
   const o = { tpa_ft: apt && Number.isFinite(apt.tpa_ft) ? apt.tpa_ft : null };
+  o.traffic = trafficOf(WORLD, def);
   if (def.cruise_ft !== undefined) try { o.cruise_ft = resolveRef(P, def.cruise_ft); } catch {}
   return o;
 }

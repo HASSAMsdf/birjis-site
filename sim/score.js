@@ -34,6 +34,8 @@
 //   event(e)               an event of the flight model, of the systems, or of the checklist runner (list_closed)
 //   measure(id, value)     a measure criterion's value
 //   target(key, value)     a target of ctx, from here on (a new leg's heading)
+//   miss(names)            scorer phases (or criterion ids) the flight passed over: their criteria never judged are marked
+//                          leg_missed and cost their own weight (a circuit not flown, ق216)
 //   live()                 the band and limit criteria now outside, with how long: the coach warns before a deduction
 //   edges()                the band criteria of the phase at their last judged sample: { id, value, lo, hi, mid, frac,
 //                          inside } (frac = |value − mid| / half the band: 1 at the edge), for the coach (sim/assist.js)
@@ -240,7 +242,8 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     let inside, dev, limit, mid, b = null;
     if (d.kind === "band") {
       b = bandOf(d, s);
-      if (!b) { st.last = null; return endRun(st, s.t); }   // no target (a turn between two courses): nothing to judge
+      // no target (a turn between two courses): nothing to judge, and the next one is captured anew (ق216)
+      if (!b) { st.last = null; if (d.capture) { st.captured = false; st.t0 = s.t; } return endRun(st, s.t); }
       if (d.angle) {
         const r = wrap180(v - b.mid);
         inside = r >= b.tol[0] && r <= b.tol[1];
@@ -319,6 +322,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     S.crit[id].meas.push(value);
   }
   function target(key, value) { S.ctx[key] = value; }
+  function miss(names) { for (const [id, d] of Object.entries(DEF)) if (d.kind !== "event" && (names.includes(id) || d.phases.some((p) => names.includes(p)))) S.crit[id].missed = true; }
   phase([]);   // the criteria of every phase ("*") are judged from the start
 
   // ---- the result of one criterion (a pure function of its state)
@@ -334,7 +338,8 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     if (unverified.length) r.unverified = unverified;
     const W = (k) => P.v(k);
     let lost = 0;
-    if (d.kind === "band" || d.kind === "max" || d.kind === "min") {
+    if (st.missed && !st.n) { r.pass = false; r.rule_id = "leg_missed"; lost = W(d.w); }
+    else if (d.kind === "band" || d.kind === "max" || d.kind === "min") {
       if (!st.n) return r;
       const w = st.fails ? st.failWorst : st.worst;
       r.measured = r1(w.value); r.limit = Array.isArray(w.limit) ? w.limit.map(r1) : r1(w.limit);
@@ -424,7 +429,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     return out;
   }
   return {
-    phase, sample, event, measure, target, result, live, edges,
+    phase, sample, event, measure, target, miss, result, live, edges,
     criteria: () => Object.keys(DEF),
     get t() { return S.t; },
     serialize: () => clone(S),

@@ -120,6 +120,8 @@ const report = () => { oks.forEach((x) => console.log('ok  ', x)); fails.forEach
       const p = flight.id === 'm2_taxi_runup' ? 'before_takeoff' : 'cruise', g = goals[p];
       ok(g && (p === 'cruise' ? /XKAMR/.test(g.panel) && /10 NM/.test(g.panel) : /27/.test(g.text) && /هنا تنتهي المهمة/.test(g.text)), k(`the page says what ends ${p} (ق197): «${g && (p === 'cruise' ? g.panel.slice(0, 110) : g.text)}»`));
     }
+    // the side of the circuit, from the runway's own field in the world (ق216): the panel says to turn left while the aircraft climbs
+    if (flight.id === 'm4_pattern') ok(goals.climb && /انعطف يساراً/.test(goals.climb.panel), k(`the page says which way the circuit turns: «${goals.climb && goals.climb.panel.slice(0, 80)}»`));
     if (SHOTS) {
       await ev(() => { const x = document.querySelector('.fl-db-box'); if (x) x.scrollTop = 0; });
       await frame(); await pg.waitForTimeout(400);
