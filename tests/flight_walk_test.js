@@ -50,6 +50,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
   const U = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
+  const dec = await b.newPage();
   for (const sz of SIZES) {
     const tag = `${sz.w}x${sz.h}`;
     const ctx = await b.newContext({ viewport: { width: sz.w, height: sz.h }, isMobile: sz.touch, hasTouch: sz.touch, deviceScaleFactor: 2, reducedMotion: 'reduce' });
@@ -62,6 +63,14 @@ const ok = (c, m) => (c ? oks : fails).push(m);
     await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' }));
     await pg.route('**/api/cockpit/1', (r) => { ck++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ modes: STUB, facts: {} }) }); });
     const ev = (f, a) => pg.evaluate(f, a);
+    // the share of a band of the picture in the stage's own ground (#0E0E11: nothing drawn there)
+    const holeOf = async (clip) => dec.evaluate(async (d) => {
+      const im = new Image(); im.src = 'data:image/png;base64,' + d; await im.decode();
+      const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+      const p = x.getImageData(0, 0, c.width, c.height).data; let n = 0;
+      for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - 14) + Math.abs(p[i + 1] - 14) + Math.abs(p[i + 2] - 17) < 6) n++;
+      return n / (p.length / 4);
+    }, (await pg.screenshot({ clip })).toString('base64'));
     // a real press at an element's centre: the mouse, or a finger on the phone
     const press = async (x, y) => { if (sz.touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
     const pressSel = async (sel) => { const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
@@ -168,6 +177,19 @@ const ok = (c, m) => (c ? oks : fails).push(m);
           // the answer is in sight without a scroll (it was cut at the card's foot on a phone with the real texts)
           const an = await ev(() => { const q = document.querySelector('.fl-walk-card').getBoundingClientRect(); return [...document.querySelectorAll('.fl-walk-card [data-wv], .fl-walk-card [data-wact]')].map((e) => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.bottom - 4); return r.bottom <= q.bottom && r.top >= q.top && !!h && h.closest('button') === e; }); });
           ok(an.length >= 2 && an.every(Boolean), `${tag} ${p.id}: its ${an.length} answers in sight: ${an.filter(Boolean).length}`);
+          // a text longer than the card: under the card stands the scene, not a hole in it (the browser left the canvas undrawn for the
+          // whole length of the scrolled text, down to the bar and behind it)
+          if (sz.touch && p.show === 'sampler') {
+            const q = await ev(() => {
+              const c = document.querySelector('.fl-walk-card'), t = c.querySelector('[data-wcheck]'), b = document.querySelector('.fl-walk-bar');
+              c.__was = t.textContent; t.textContent = 'كلام بديل طويل '.repeat(24); c.style.boxShadow = 'none'; b.style.visibility = 'hidden';
+              const r = c.getBoundingClientRect(), k = b.getBoundingClientRect(); return { x: r.left, y: r.bottom, w: r.width, h: k.bottom - r.bottom, over: c.scrollHeight - c.clientHeight };
+            });
+            await frames(3); await pg.waitForTimeout(300);
+            const hole = await holeOf({ x: q.x + 20, y: q.y + 2, width: q.w - 40, height: q.h - 12 });
+            await ev(() => { const c = document.querySelector('.fl-walk-card'); c.querySelector('[data-wcheck]').textContent = c.__was; c.style.boxShadow = ''; document.querySelector('.fl-walk-bar').style.visibility = ''; });
+            ok(q.over > 20 && hole < 0.2, `${tag} ${p.id}: with ${q.over} px of text to scroll, ${Math.round(hole * 100)} % of the ${Math.round(q.h - 12)} px under the card is undrawn`);
+          }
           // the covers first; the defect under a cover only once the cover is off
           const wantFirst = p.items.filter((i) => ITEMS[i].kind === 'cover');
           ok(JSON.stringify(c.acts) === JSON.stringify(wantFirst.length ? wantFirst : p.items), `${tag} ${p.id}: the actions offered ${c.acts.join(', ') || 'none'}`);

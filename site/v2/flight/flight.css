@@ -317,6 +317,9 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-walk-act{background:var(--accent);color:var(--accent-ink)}
 /* the radio calls' card (Phase 6, M8, ق168): beside the flight, over the scene; the phrase is Latin, left to right, the rest Arabic */
 .fl-radio{position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:5;inline-size:min(340px,calc(100% - 16px));max-block-size:calc(100% - 16px);overflow:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:8px;padding-block:12px;padding-inline:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-align:start;letter-spacing:0;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+/* a card that scrolls over the scene never has a wholly opaque ground: Chromium takes the full length of its content for covered
+   and leaves the canvas undrawn there, a dark rectangle below the card (seen under the walk-around's card on a phone, ق202) */
+.fl-walk-card,.fl-radio,.fl-stage .fl-card{background:color-mix(in srgb,var(--panel) 98.5%,transparent)}
 .fl-radio[hidden]{display:none}
 .fl-radio-card{display:grid;gap:8px}
 .fl-radio-head{display:flex;align-items:center;gap:8px}
