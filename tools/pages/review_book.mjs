@@ -453,10 +453,12 @@ const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mj
   function card(){ var L=ilTA; return '<section class="gmCard" data-game aria-label="'+L("الجديد في بيرجس","New in Birjis")+'"><h2><span class="gmNew">'+L("جديد","New")+'</span> '+L("سيسنا 172: القمرة والطيران","Cessna 172: cockpit and flight")+'</h2><div class="gmBoxes">'
     +box("flight.html#cockpit","cockpit","ادخل القمرة الحيّة","Enter the live cockpit","كل زر ومفتاح ومقبض يشتغل","Every switch, key and knob works")
     +box("flight.html","flight","العب لعبة الطيران","Play the flight game","13 مهمة بدرجات، وطيران حر، ودفتر طيار","13 graded missions, free flight and a pilot logbook")+'</div></section>'; }
-  /* over Home, and over the Cockpit and Flight tabs whatever aircraft is on screen (the app starts on the A380) */
+  /* over Home, and over the Cockpit and Flight tabs whatever aircraft is on screen */
   function put(){ try{ if((S.tab==="home"||S.tab==="ckpt"||S.tab==="fly")&&!$tp.querySelector("[data-game]")) $tp.insertAdjacentHTML("afterbegin",card());
     var n=document.querySelector("#gmNav .uiNl"); if(n) n.textContent=ilTA("القمرة","Cockpit"); }catch(e){ console.error(e); } }
   try{ document.querySelector("#uiNav .tgs").insertAdjacentHTML("beforeend",'<a class="tg" id="gmNav" href="flight.html"><span class="uiNi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h5M15.5 12h5M12 15.5v5"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="uiNl">القمرة</span><i class="gmDot" aria-hidden="true"></i></a>'); }catch(e){ console.error(e); }
+  /* this copy opens on the Cessna (the owner's choice, 2026-12-22): the switch in the header follows */
+  [].forEach.call(document.querySelectorAll(".top .seg button[data-ac]"),function(b){ b.setAttribute("aria-pressed",b.dataset.ac===S.ac); });
   var orig=renderTab; renderTab=function(){ orig.apply(this,arguments); put(); }; put();
   function go(){ if(location.hash==="#c172-cockpit"&&typeof c7Cockpit==="function") c7Cockpit(); }
   addEventListener("hashchange",go); addEventListener("load",function(){ setTimeout(go,450); });
@@ -469,7 +471,8 @@ if (fs.existsSync(atlas)) { const page = fs.readFileSync(path.join(OUT, "atlas.h
   fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: تطبيق عربي لتعلّم الطائرات بمجسّمات ثلاثية الأبعاد (سيسنا 172 و737 و747 وA380)، دروس، قمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. Arabic aircraft learning app with 3D models, lessons, a live Cessna 172 cockpit and a flight simulator game.")}
 <script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true};</script>
 ${GM_CSS}
-` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""]], "index.html")); }
+` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""],
+    ['const S = {ac:"a380", sel:null,', 'const S = {ac:"c172", sel:null,']], "index.html")); }
 console.log(`claude copy (full, open): dist/claude/ ${fs.readdirSync(CL).map((f) => `${f} ${Math.round(fs.statSync(path.join(CL, f)).size / 1024)} KB`).join(", ")}`);
 
 // ---------- dist/one/birjis.html: the same four pages in ONE file that needs nothing else, not even the network (2026-12-22, the owner:
