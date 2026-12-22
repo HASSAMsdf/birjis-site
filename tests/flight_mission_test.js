@@ -483,6 +483,15 @@ function paidRuns() {
       judge(shown, 'with the tools');
       const bar = shown.els.find((e) => e.name === 'fl-mtop'), hits = shown.els.filter((e) => e.name === 'fl-ctl-rudrow' && e.l < bar.r && bar.l < e.r && e.t < bar.b && bar.t < e.b).length;
       ok(shown.tools && bar.r <= shown.w && bar.b <= shown.h && !hits && shown.cov === 0, `${tag} the mission's bar inside the stage, off the rudder strip; hit buttons of the panel under the overlays at their centres: ${shown.cov}`);
+      // the way out and the icons take two rows at most (three at 740x360), and the longest state beside the bar leaves the pilot's
+      // item a line of its own (it was one word a line)
+      const nar = await ev(pg, () => {
+        const rows = new Set([...document.querySelectorAll('.fl-fbar button')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)));
+        const c = document.querySelector('.fl-mstack .fl-chip'), t = c.textContent; c.textContent = 'على الأرض · فرامل الوقوف مشدودة';
+        const it = document.querySelector('.fl-mt-it').getBoundingClientRect(), b = document.querySelector('.fl-mtop').getBoundingClientRect(), q = c.getBoundingClientRect(); c.textContent = t;
+        return { rows: rows.size, item: Math.round(it.width), bar: Math.round(b.height), chip: `${Math.round(q.width)}x${Math.round(q.height)}`, small: [...document.querySelectorAll('.fl-fbar button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 43.9 || r.height < 43.9); }).length };
+      });
+      ok(nar.rows <= 2 && !nar.small && nar.item >= 90 && nar.bar <= 60, `${tag} the way out and the icons on ${nar.rows} rows, all 44 px or more; beside the longest state (${nar.chip}) the bar is ${nar.bar} px high and its item ${nar.item} px wide`);
       if (w === 844) await shot(pg, `m-final-${tag}`);
       const off = await boxes(true);
       judge(off, 'with the tools hidden');

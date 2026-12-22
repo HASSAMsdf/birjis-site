@@ -63,6 +63,10 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 }
 @media (orientation:landscape) and (max-height:480px){
   .fl-title{display:none}
+  /* the way out and the icons in one flow, two rows: the narrowest side column (240 px) gave three, and the mission's panel began under the fold */
+  .fl-app .fl-fbar{gap:4px 6px}
+  .fl-fbar .fl-fbtns{display:contents}
+  .fl-fbar .fl-back{padding-inline:12px}
   .fl-pre{font-size:14px;padding-inline:10px}
   /* a phone on its side: exactly three rows of 44 px buttons show (45vh cut the third or fourth in half, the pressed one too) */
   .fl-presets{max-block-size:calc(3 * 44px + 2 * 6px + 12px)}
@@ -480,6 +484,7 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .fl-mt-p{display:none}
   .fl-mt-take{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:13px;padding-inline:10px}
   .fl-mstack .fl-chip{flex:none;font-size:13px;padding-block:2px}
+  .fl-stage[data-cam="cockpit"] .fl-mstack .fl-chip{max-inline-size:36%;border-radius:14px;line-height:1.35}   /* a long state on two lines, not the pilot's item on three */
   .fl-coach{flex:0 1 auto;min-inline-size:0;font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
   .fl-co-t{flex:1;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .fl-mstack:has(> .fl-coach:not([hidden])) > .fl-chip,.fl-mstack:has(> .fl-coach:not([hidden])) .fl-mtop:not(:has(.fl-mt-take)),.fl-mstack:has(> .fl-coach:not([hidden])) .fl-mtop > :not(.fl-mt-take){display:none}
