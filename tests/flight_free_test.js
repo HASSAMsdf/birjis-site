@@ -405,16 +405,22 @@ let LAST_ERRS = [];
     ok(first(clk.slow) === 15 && clk.slow.slice(14).every(Boolean) && sw2.shown && sw2.slow && /أبطأ من الحقيقي/.test(sw2.text) && /slower than real time/i.test(sw2.en) && sw2.role === 'status' && sw2.inBar,
       `844x390 140 ms frames (${r1(clk.slow_s, 100)} s of flight in 2.8 s): the badge «${sw2.text}» (${sw2.en}) from frame ${first(clk.slow)} (${r1(first(clk.slow) * 0.14, 100)} s, game.slow_s) on, in the flight bar (role ${sw2.role}, inside the bar ${sw2.inBar})`);
     ok(first(back.map((x) => !x)) <= 11 && sw3.hidden && !sw3.slow, `844x390 the frames fast again: the badge gone after ${r1(first(back.map((x) => !x)) * 0.05, 100)} s (the pace is read over half a second)`);
-    // on the real clock: whatever the host's speed, the badge says what the pace was (between 0.85 and 0.95 of real time either is right)
+    // on the real clock, whatever the host's speed: the badge's own rule (sim pace over the last half second under game.slow_ratio for
+    // game.slow_s in a row, ق161), read from the frames as they came. Shown if every half second of the last 2.5 s was clearly slow, hidden
+    // if one in the last 1.5 s was clearly not, or the last; in between (within 0.05 of the ratio) either is right. The mean of the
+    // last seconds says nothing of that on a host whose pace goes up and down (ق220): the exact edges are the held clock's, above
     const live = await ev(pg, () => new Promise((done) => {
       window.__clk.free();
       const b = document.querySelector('[data-slow]'), t0 = performance.now(), log = [];
       const step = () => { const now = performance.now(); log.push([now, window.__sim.state().t, !b.hidden]); if (now - t0 < 5000 || log.length < 12) requestAnimationFrame(step); else done(log); };
       requestAnimationFrame(step);
     }));
-    { const end = live[live.length - 1], from = live.find((x) => end[0] - x[0] <= 3000), ratio = (end[1] - from[1]) / ((end[0] - from[0]) / 1000), n = live.length - 1;
-      ok(ratio >= 0.95 ? !end[2] : ratio <= 0.85 ? end[2] : true,
-        `844x390 on the real clock: ${r1(ratio, 100)} of real time over the last ${r1((end[0] - from[0]) / 1000)} s (${r1((n * 1000) / (end[0] - live[0][0]))} frames a second on this host), the badge ${end[2] ? 'shown' : 'hidden'}`); }
+    { const end = live[live.length - 1], n = live.length - 1, RATIO = 0.9, D = 0.05;
+      const pace = live.map((x, k) => { let m = k; while (m > 0 && x[0] - live[m][0] < 500) m--; return x[0] - live[m][0] >= 500 ? { ago: end[0] - x[0], r: (x[1] - live[m][1]) / ((x[0] - live[m][0]) / 1000) } : null; }).slice(0, -1).filter(Boolean);   // without the last frame: the page may not have judged it yet
+      const last = pace[pace.length - 1].r, lately = (ms) => pace.filter((x) => x.ago <= ms).map((x) => x.r), hi = Math.max(...lately(2500)), hi15 = Math.max(...lately(1500));
+      const must = hi < RATIO - D ? true : last > RATIO + D || hi15 > RATIO + D ? false : null;
+      ok(pace.length > 5 && (must === null || end[2] === must),
+        `844x390 on the real clock: the pace over half a second went ${r1(Math.min(...lately(2500)), 100)}–${r1(hi, 100)} of real time in the last 2.5 s (${r1((n * 1000) / (end[0] - live[0][0]))} frames a second on this host), the badge ${end[2] ? 'shown' : 'hidden'} (${must === null ? 'either is right' : must ? 'it must show' : 'it must not'})`); }
     // a larger phone on its side (915x412): the same, nothing under the overlay
     await pg.setViewportSize({ width: 915, height: 412 }); await pg.waitForTimeout(800);
     const rc = await reach(pg), sm2 = await small();
