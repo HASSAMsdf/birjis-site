@@ -1010,7 +1010,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function radioOpen() {
     if (!S.radio || S.radioOpen) return false;
     if (S.walkUI && S.walkUI.isOpen) walkClose();
-    S.ui.closeSheet(); closeSettings();
+    S.ui.closeSheet(); closeSettings(); hushToasts();   // the news told before the card opened are not read over it (ق203)
     S.radioOpen = true; S.radioEl.hidden = false; syncCoachShown();
     radioContext(true);
     modesOnce().then((m) => { S.radioTexts = (m && m.flight_radio) || null; if (C === S && S.radioOpen) radioPaint(true); });
@@ -1421,7 +1421,11 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function toasts(events, extra = []) {   // extra: the flight model's toasts in flight (flyNews), already parts
     if (S.fly && (S.crash || S.rotate)) { if (told) hushToasts(); return; }
     const msgs = [...extra], names = [], off = [];
+    // the standby battery taken up and let go within one frame's events (the master switched, a fast step): not news, and not a toast
+    // that says both (ق203); more than two changes: the last one
+    const sb = events.filter((ev) => ev.kind === "stby"), sbNet = sb.length % 2 ? sb[sb.length - 1] : null;
     for (const ev of events) {
+      if (ev.kind === "stby" && ev !== sbNet) continue;
       if (ev.kind === "annun") {
         const n = String(ev.name || "");
         if (!ev.on) { off.push(n); const i = names.indexOf(n); if (i >= 0) names.splice(i, 1); }
