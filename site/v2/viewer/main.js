@@ -311,7 +311,8 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
         im.data[o] = tip ? tipC.r * 255 : 150; im.data[o + 1] = tip ? tipC.g * 255 : 156; im.data[o + 2] = tip ? tipC.b * 255 : 164; im.data[o + 3] = a * 255; }
       x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; blades[1].geometry.computeBoundingSphere();
       disc = new THREE.Mesh(new THREE.CircleGeometry(blades[1].geometry.boundingSphere.radius, 48).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: THREE.DoubleSide })); disc.name = "propeller_disc"; disc.userData.fx = true; disc.visible = false; M.groups.prop.add(disc); }
-    const spin = (on) => { anim.prop = on; if (disc) { disc.visible = on; blades.forEach((m) => (m.visible = !on)); } req(); };
+    const spin = (on) => { anim.prop = on; if (!on) M.groups.prop.rotation.x = 0;   // stopped, it stands as the model has it: the shadow on the ground was made with it so
+      if (disc) { disc.visible = on; blades.forEach((m) => (m.visible = !on)); } req(); };
     let T = 0;
 
     // ---- engine lab: the engine alone, scaled, internals moving in step

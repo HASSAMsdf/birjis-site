@@ -129,6 +129,10 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const surfaces = () => ev(() => { const o = []; __v3d.scene.traverse((x) => { if (/^(aileron_[rl]|wing_flaps_[rl])$/.test(x.name)) o.push(x.rotation.z); }); o.push(__v3d.parts.elevator.rotation.z, __v3d.parts.rudder.rotation.y); return o; });
   await press("play"); await settle(600); const sf1 = await surfaces(); await set("system", "fuel"); await press("reset"); await settle(700); const sf2 = await surfaces(), menus = await ev(() => ["system", "view", "tour", "pick"].map((k) => document.querySelector(`#v3d select[data-s="${k}"]`).value).join("|"));
   ok(sf1.some((x) => Math.abs(x) > 0.005) && sf2.every((x) => x === 0) && menus === "|general||", `${name}: reset after «play» and a system: the control surfaces are at neutral and the menus show what is on (${menus})`);
+  // the propeller stops where the model has it (it used to stop anywhere, and the shadow on the ground, made before, was of another angle)
+  const propAt = () => ev(() => { let g = null; __v3d.scene.traverse((o) => { if (o.name === "propeller_blades") g = o.parent; }); return g.rotation.x; });
+  const pr0 = await propAt(); await press("play"); await settle(600); const pr1 = await propAt(); await press("play"); const pr2 = await propAt(); await press("play"); await settle(300); await press("reset"); await settle(700); const pr3 = await propAt();
+  ok(pr0 === 0 && pr1 > 0.1 && pr2 === 0 && pr3 === 0, `${name}: the propeller turns with «play» (${pr1.toFixed(2)}) and stands as it opened when it is stopped and after reset (${pr0}, ${pr2}, ${pr3})`);
   // what the second review found (fixed since): each of these failed on the code before those fixes
   const seen = (id) => ev((id) => { for (let q = __v3d.parts[id]; q; q = q.parent) if (!q.visible) return false; return true; }, id), isoText = () => ev(() => document.querySelector('#v3d .vcard [data-c="iso"]')?.textContent);
   await set("pick", "rudder"); await settle(150); await pg.click('#v3d .vcard [data-c="iso"]'); await settle(150); await set("pick", "battery"); await settle(200);
