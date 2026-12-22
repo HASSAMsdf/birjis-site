@@ -171,7 +171,35 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
     if (q && q.free && Math.hypot(q.x - p.x, q.y - p.y) > Math.min(p.w, p.h) / 4) { moved.push(`${id} ${Math.round(q.y - p.y)} px`); await click(pg, q); }
     return '';
   };
-  // one gesture on control c: { g, ... } → { via, release? } or { why }. via = the way it was reached (stored in the file)
+  // a slider taken by its thumb and dragged to v, one of its two ends: half way the value must be half way (it follows the finger), at the
+  // end it must be v, and it stays there when let go. The page is right to left, so is the slider
+  const THUMB = 16;   // px, Chromium's own thumb
+  const slide = async (pg, c, v, again = false) => {
+    const sel = `${SEC(c.id)} input.fl-range`, key = c.state_key, { min, max, step } = c.positions, p = await at(pg, sel);
+    if (!p || !p.free) return { why: `its slider is ${p ? 'covered' : 'missing'}` };
+    const rtl = await ev(pg, (s) => getComputedStyle(document.querySelector(s)).direction === 'rtl', sel), v0 = Number(await swv(pg, key)), mid = (v0 + v) / 2;
+    if (Math.abs(v0 - v) < step) return { why: `slider: ${key} is at ${v0} before the drag to ${v}` };
+    const X = (val) => p.x + (rtl ? -1 : 1) * ((val - min) / (max - min) - 0.5) * (p.w - THUMB);
+    const near = (val, tol, ms) => until(pg, ([k, w, t]) => Math.abs(Number(window.__flight.sys.sw[k]) - w) <= t, [key, val, tol], ms);
+    await down(pg, { x: X(v0), y: p.y });
+    for (let i = 1; i <= 4; i++) await move(pg, { x: X(v0 + (mid - v0) * i / 4), y: p.y });
+    const half = (ms) => near(mid, (max - min) * 0.05 + step / 2, ms);
+    if (!(await half(1500))) {   // the sheet moved between the look and the press: again, once; else a slow page has its time
+      const q = await at(pg, sel);
+      if (!again && q && Math.hypot(q.x - p.x, q.y - p.y) > p.h / 4) { moved.push(`${c.id} ${Math.round(q.y - p.y)} px`); await up(pg); return slide(pg, c, v, true); }
+      if (!(await half(LATE))) { const now = await swv(pg, key); await up(pg); return { why: `slider dragged half way to ${v}: ${key} ${r1(v0, 1000)} → ${r1(Number(now), 1000)}, want ${r1(mid, 1000)}` }; }
+    }
+    const past = 7 * (v === max ? 1 : -1) * (rtl ? -1 : 1);   // a little past the end, as a finger goes
+    for (let i = 1; i <= 4; i++) await move(pg, { x: X(mid + (v - mid) * i / 4) + past * i / 4, y: p.y });
+    const there = await near(v, 1e-9, LATE); await up(pg);
+    return there && (await near(v, 1e-9, LATE)) ? { via: pg._o.touch ? 'slider dragged with a finger' : 'slider dragged' } : { why: `slider dragged to the end: ${key} ${await swv(pg, key)}, want ${v}` };
+  };
+  // what the yoke's or the pedals' pad must make of its place [right, down] on top of the trimmed rest (ق191): [value, tolerance] each
+  const padWant = (c, rest, [x, y]) => (c.id === 'yoke' ? [[rest[0] + y, 0.03], [rest[1] + x, 0.03]] : [[rest[0] + x, 0.1], [Math.max(0, y), 0.03], [Math.max(0, y), 0.03]]).map(([v, t]) => [Math.max(-1, Math.min(1, v)), t]);
+  const padIs = ([k, w]) => { const x = window.__flight.sys.sw[k]; return w.every(([v, t], i) => Math.abs(x[i] - v) <= t); };
+  // one gesture on control c: { g, ... } → { via, release? } or { why }. via = the way it was reached (told in the log); release() gives
+  // back why the control did not let go, or nothing. Every gesture proves that what it did reached the systems: a dead part of a
+  // control must not hide behind its other parts (ق217)
   async function gesture(pg, c, g) {
     const kind = kindOf(c), key = c.state_key, nBefore = Number(await swv(pg, key));
     if (g.g === 'tap' || g.g === 'hold') {
@@ -219,11 +247,22 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
       if (!(await openIn(pg, c))) return { why: 'no sheet' };
       const p = await at(pg, `${SEC(c.id)} .fl-joy`);
       if (!p || !p.free) return { why: `its pad is ${p ? 'covered' : 'missing'}` };
-      await down(pg, { x: p.x + g.d[0] / 2 * p.w * 0.45, y: p.y + g.d[1] / 2 * p.h * 0.45 }); await pg.waitForTimeout(200); await up(pg);
-      return { via: 'pad in its sheet' };
+      const ptr = () => ev(pg, (u) => { const av = window.__flight.sys.out.av, m = u === 'mfd' ? av.mfd.map : av.pfd.inset; return m && m.pan && m.pointer ? { x: m.pointer.x_m, z: m.pointer.z_m, up: av.mfd.map.up_deg } : null; }, c.unit);
+      if (!(await until(pg, (u) => { const av = window.__flight.sys.out.av, m = u === 'mfd' ? av.mfd.map : av.pfd.inset; return !!(m && m.pan && m.pointer); }, c.unit, LATE))) return { why: 'its map is not panning' };
+      const a = await ptr();
+      await down(pg, { x: p.x + g.d[0] / 2 * p.w * 0.45, y: p.y + g.d[1] / 2 * p.h * 0.45 });
+      await reach(pg, ([u, a]) => { const av = window.__flight.sys.out.av, m = u === 'mfd' ? av.mfd.map : av.pfd.inset; return !!(m && m.pointer) && Math.hypot(m.pointer.x_m - a.x, m.pointer.z_m - a.z) > 1; }, [c.unit, a], c.id);
+      await up(pg);
+      // on the screen: right and down (the map may be turned), each way as asked
+      const b = await ptr(), t = a.up * Math.PI / 180, e = b ? b.x - a.x : 0, n = b ? a.z - b.z : 0, right = e * Math.cos(t) - n * Math.sin(t), dn = -(e * Math.sin(t) + n * Math.cos(t));
+      return right * g.d[0] > 0 && dn * g.d[1] > 0 ? { via: 'pad in its sheet' } : { why: `its pad held at ${JSON.stringify(g.d)}: the map pointer went ${r1(right, 1)} m right, ${r1(dn, 1)} m down` };
     }
     if (g.g === 'pad') {   // the yoke's or the pedals' pad: the first position presses, the next ones drag, null lets go
-      if (!g.v) { await up(pg); pg._pad = false; return { via: 'pad in its sheet' }; }
+      if (!g.v) {   // let go: the yoke is back at the trimmed rest, the brakes are off and the rudder is not where the foot held it
+        await up(pg); pg._pad = false;
+        const [rest, held] = [pg._rest, pg._held], back = await reach(pg, ([k, r, h, yoke]) => { const x = window.__flight.sys.sw[k]; return yoke ? x.every((v, i) => Math.abs(v - r[i]) <= 0.03) : x[1] === 0 && x[2] === 0 && (Math.abs(h[0]) < 0.2 || Math.abs(x[0] - r[0] - h[0]) > 0.1); }, [key, rest, held, c.id === 'yoke'], c.id);
+        return back ? { via: 'pad in its sheet' } : { why: `its pad let go: ${key} ${JSON.stringify(await swv(pg, key))}, at rest ${JSON.stringify(rest)}` };
+      }
       if (!(await openIn(pg, c))) return { why: 'no sheet' };
       // the whole pad in sight, as a player scrolls it; measured again when the page moved it meanwhile (the badge of a slow page)
       const sight = async () => { await ev(pg, (sel) => { const e = document.querySelector(sel); if (e) e.scrollIntoView({ block: 'center' }); }, `${SEC(c.id)} .fl-pad`); return at(pg, `${SEC(c.id)} .fl-pad`); };
@@ -236,16 +275,23 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
       pg._padAt = p;
       if (cut) return { why: `its pad (${Math.round(p.w)} px) is cut by the sheet: ${cut} of its 4 ends cannot be reached` };
       const q = { x: p.x + g.v[0] * p.w / 2, y: p.y + g.v[1] * p.h / 2 };
-      if (pg._pad) await move(pg, q); else { await down(pg, q); pg._pad = true; }
-      await pg.waitForTimeout(40);
-      return { via: 'pad in its sheet' };
+      const first = !pg._pad; if (first) { pg._rest = await swv(pg, key); await down(pg, q); pg._pad = true; } else await move(pg, q);
+      pg._held = g.v; await pg.waitForTimeout(40);
+      const want = padWant(c, pg._rest, g.v);
+      if (first && !g.again && !(await until(pg, padIs, [key, want], 1500))) {   // the sheet moved between the look and the press: again, once
+        const y = await ev(pg, (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return r.top + r.height / 2; }, `${SEC(c.id)} .fl-pad`);
+        if (Math.abs(y - p.y) > 4) { moved.push(`${c.id} ${Math.round(y - p.y)} px`); await up(pg); pg._pad = false; await pg.waitForTimeout(60); return gesture(pg, c, { ...g, again: true }); }
+      }
+      return (await reach(pg, padIs, [key, want], c.id)) ? { via: 'pad in its sheet' } : { why: `its pad at ${JSON.stringify(g.v)}: ${key} ${JSON.stringify(await swv(pg, key))}, want ${JSON.stringify(want.map((w) => r1(w[0], 100)))}` };
     }
     if (g.g === 'foot') {   // a toe brake button of the pedals' sheet, held
       if (!(await openIn(pg, c))) return { why: 'no sheet' };
       const p = await at(pg, `${SEC(c.id)} .fl-pos .fl-big`, g.i);
       if (!p || !p.free) return { why: `its brake button is ${p ? 'covered' : 'missing'}` };
-      await down(pg, p); await pg.waitForTimeout(40);
-      return { via: 'brake button in its sheet', release: () => up(pg) };
+      const foot = (v) => reach(pg, ([k, i, v]) => { const x = window.__flight.sys.sw[k]; return x[1 + i] === v && x[2 - i] === 0; }, [key, g.i, v], c.id), side = g.i ? 'right' : 'left';
+      await down(pg, p);
+      if (!(await foot(1))) { const x = await swv(pg, key); await up(pg); return { why: `its ${side} brake button held: ${key} ${JSON.stringify(x)}` }; }
+      return { via: 'brake button in its sheet', release: async () => { await up(pg); return (await foot(0)) ? '' : `its ${side} brake button let go: ${key} ${JSON.stringify(await swv(pg, key))}`; } };
     }
     if (g.g === 'met') {   // both halves together: the combined control of the MET sheet, held
       if (!(await openIn(pg, c))) return { why: 'no sheet' };
@@ -270,13 +316,7 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
     }
     if (g.g === 'set') {
       const is = (v) => until(pg, ([k, v]) => { const x = window.__flight.sys.sw[k]; return x === v || (typeof v === 'number' && Number(x) === v); }, [key, v]);
-      if (kind === 'slider') {   // the slider to one end with the keyboard, as a real user can
-        if (!(await openIn(pg, c))) return { why: 'no sheet' };
-        const p = await at(pg, `${SEC(c.id)} input.fl-range`);
-        if (!p || !p.free) return { why: `its slider is ${p ? 'covered' : 'missing'}` };
-        await pg.focus(`${SEC(c.id)} input.fl-range`); await pg.keyboard.press(g.v <= c.positions.min ? 'Home' : 'End');
-        return (await is(g.v)) ? { via: 'slider in its sheet' } : { why: `slider: ${key} ${await swv(pg, key)}, want ${g.v}` };
-      }
+      if (kind === 'slider') return (await openIn(pg, c)) ? slide(pg, c, g.v) : { why: 'no sheet' };
       let w = await inSheet(pg, c.id);
       if (!w) {
         const t = await button(pg, c);
@@ -341,7 +381,9 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
   async function runRow(pg, c, opt = {}) {
     const ways = [], hows = [], bad = [];
     let effect = false, steps = 0, minAlt = Infinity;
-    const list = OWN[c.id] || CC.scenarios(c, JCTX, PAGES);
+    const list = OWN[c.id] || CC.scenarios(c, JCTX, PAGES).slice();
+    // a slider: the Node steps turn it by its − and +, so its thumb is dragged too, to both ends
+    if (kindOf(c) === 'slider') list.push({ name: 'dragged to both ends', drag: true, gs: [{ g: 'set', v: c.positions.max }, { g: 'set', v: c.positions.min }] });
     for (const sc of list) {
       if (sc.states && !sc.states.includes('air')) continue;
       if (opt.max && steps >= opt.max) break;
@@ -366,7 +408,7 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
           const now = await stepSnap(pg, wait), j = CE.judge(c, from, now.a, JCTX);
           steps++; minAlt = Math.min(minAlt, now.fly.alt);
           if (!j.ok) bad.push(`${sc.name}: ${j.how}`);
-          if (j.effect) { effect = true; if (!hows.includes(noNums(j.how))) hows.push(noNums(j.how)); }
+          if (j.effect) { effect = true; if (!sc.drag && !hows.includes(noNums(j.how))) hows.push(noNums(j.how)); }   // the file's words are those of the Node check's steps
           if (now.fly.onGround || now.fly.crashed) bad.push(`${sc.name}: no longer flying (${JSON.stringify(now.fly)})`);
           return now.a;
         };
@@ -374,7 +416,7 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
         if (!ways.includes(r.via)) ways.push(r.via);
         // the selector: which tank feeds is measured from the moment it moved (the engine drew on the old one until the tap)
         if (c.id === 'fuel_selector') { const m = (await stepSnap(pg, 0)).a; A = { ...A, out: { ...A.out, fuel: m.out.fuel } }; }
-        if (r.release) { const M = await verdict(A); await resume(pg); await r.release(); await pg.waitForTimeout(30); A = await verdict(M); }
+        if (r.release) { const M = await verdict(A); await resume(pg); const kept = await r.release(); if (kept) bad.push(`${sc.name}, ${g.g}: ${kept}`); await pg.waitForTimeout(30); A = await verdict(M); }
         else A = await verdict(A);
       }
     }
