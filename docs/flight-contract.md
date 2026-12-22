@@ -3226,4 +3226,6 @@ Node check judges, replayed as gestures by the flight test.
   and the pad is `min(260px, 100cqi, max(120px, 100cqb - 96px))` (ق192). The view buttons are under that sheet: close it first.
 - `ui.js`: a `.fl-pad` is measured at the press, not on every move, so a sheet that moves under a held finger does not move the yoke,
   the pedals or the map joystick (ق192).
+- `[data-slow]` (ق161) gets `data-kept` when it first shows in a flight: hidden after that, its row stays (`visibility:hidden`), so the sheet
+  below does not jump each time it comes and goes (ق192). `hidden` still says whether it is shown.
 - `hits.js`: a press ends where the pointer lifts, also off its button (`onUp(id, e)` gets the element that was pressed) (ق193).
