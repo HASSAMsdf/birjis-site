@@ -212,13 +212,14 @@ test("the debrief: the self-assessment first, then the grade, the criteria sorte
 // R-MP-5: a limit event's row used to show a bare number («48.1» for leaving the runway: the ground speed, read as a distance)
 test("the debrief's rows: every limit event says what its number is, with its unit (R-MP-5)", () => {
   const events = Object.entries(CRITERIA).filter(([, d]) => d.kind === "event" && d.rule !== "crash").map(([id]) => id);
-  const row = (id, c) => debriefHTML({ def: def("m3_takeoff"), step: "result", P, result: { points: 75, grade: "B", criteria: [{ id, deducted: 25, verified: true, limit: null, ...c }] } }).match(/<span class="fl-db-m">(.*?)<\/span><span class="fl-db-r">/)[1];
+  const row = (id, c) => debriefHTML({ def: def("m3_takeoff"), step: "result", P, result: { points: 75, grade: "B", criteria: [{ id, deducted: 25, verified: true, limit: null, ...c }] } }).match(/<span class="fl-db-m">(.*?)<\/span><span class="fl-db-r">/)?.[1];
   assert.ok(events.includes("excursion") && events.includes("taxi_excursion") && events.length >= 7, events.join());
   for (const id of events) {
     const h = row(id, { pass: false, rule_id: "limit_event", measured: 48.1 });
     if (id === "stall") { assert.equal(h, "—", "a stall is an event with no number (its measure is 1)"); continue; }
     assert.match(h, /<bdi dir="ltr">48\.1(°| [^<\d]+)<\/bdi>/, `${id}: a number without its unit: ${h}`);
-    assert.equal(row(id, { pass: true, rule_id: "ok", measured: null }), "—", `${id}: nothing happened, nothing measured`);
+    // nothing happened: no number (undefined: the aircraft's limits that were kept are folded into one line, no row)
+    assert.ok(["—", undefined].includes(row(id, { pass: true, rule_id: "ok", measured: null })), `${id}: nothing happened, nothing measured`);
   }
   for (const id of ["excursion", "taxi_excursion"]) assert.equal(row(id, { pass: false, rule_id: "limit_event", measured: 48.1 }), `السرعة <bdi dir="ltr">48.1 ${P.entry("limit.excursion_kt").unit}</bdi> حين خرجت العجلات إلى العشب`);
 });
