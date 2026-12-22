@@ -55,11 +55,11 @@ const FILES = ['index.html', 'c172.html', 'lessons.html', 'flight.html'];
     ok(!open.gate && !open.inert && !open.on && !open.lessons && !open.parts && !open.cockpit, `${at} the app opens at once: no sign-in screen, none of its ${open.n} lessons, parts or cockpit modes locked ${JSON.stringify(open)}`);
     await shot('1-first');
     await fr().evaluate(() => setTab('home')); await pg.waitForTimeout(700); await shot('1-home');
-    const home = await fr().evaluate(() => { const c = document.querySelector('#tp [data-game], [data-game]'), a = c && c.querySelector('a'); return { n: document.querySelectorAll('[data-game]').length, href: a && a.getAttribute('href'), over: document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('[role=dialog],dialog')?.id || '' }; });
-    ok(home.n === 1 && home.href === 'flight.html', `${at} Home has one card to the game (${JSON.stringify(home)})`);
+    const home = await fr().evaluate(() => { const c = document.querySelector('#tp [data-game], [data-game]'), a = c && c.querySelector('a[href="flight.html"]'); return { n: document.querySelectorAll('[data-game]').length, href: a && a.getAttribute('href'), boxes: c ? c.querySelectorAll('.gmBox').length : 0, bar: !!document.querySelector('#gmNav[href="flight.html"]'), over: document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('[role=dialog],dialog')?.id || '' }; });
+    ok(home.n === 1 && home.href === 'flight.html' && home.boxes === 2 && home.bar, `${at} Home has one card to the game (${JSON.stringify(home)})`);
     const other = await fr().evaluate(() => { const r = {}; for (const [ac, t] of [['c172', 'fly'], ['c172', 'ckpt'], ['b737', 'fly'], ['b737', 'ckpt']]) { setAc(ac); setTab(t); r[ac + t] = document.querySelectorAll('[data-game]').length; } setTab('home'); return r; });
-    ok(JSON.stringify(other) === '{"c172fly":1,"c172ckpt":1,"b737fly":0,"b737ckpt":0}', `${at} the card is over the Cessna's Cockpit and Flight tabs only ${JSON.stringify(other)}`);
-    await fr().evaluate(() => document.querySelector('[data-game] a').click());
+    ok(JSON.stringify(other) === '{"c172fly":1,"c172ckpt":1,"b737fly":1,"b737ckpt":1}', `${at} the card is over the Cockpit and Flight tabs whatever the aircraft ${JSON.stringify(other)}`);
+    await fr().evaluate(() => document.querySelector('[data-game] a[href="flight.html"]').click());
     // ---- the game: a subscriber's screens with no server
     ok(await until(() => !!(window.__flight && window.__sim && window.__flight.paid)) && file() === 'flight.html', `${at} the card opens flight.html, open as for a subscriber`);
     ok(await until(() => document.querySelectorAll('[data-fly]').length === 7 && !document.querySelector('.locked')), `${at} the start screen: seven free starts, no lock`);

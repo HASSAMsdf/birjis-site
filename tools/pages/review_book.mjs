@@ -394,6 +394,7 @@ const HEAD = (title, search) => `<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title>
 ${search ? `<meta name="claude:search" content="${esc(search)}">\n` : ""}<meta name="robots" content="noindex">`;
+const BACK = '<a class="btn bjBack" href="index.html"><span class="dir-icon" aria-hidden="true">←</span> رجوع لبيرجس</a>';
 const flightHtml = `${HEAD("بيرجس: " + GAME)}
 <style>
 ${facesAll}
@@ -405,7 +406,7 @@ ${RV_CSS}
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="rv-top"><div class="rv-in"><a class="rv-brand" href="index.html">بيرجس</a><p class="rv-note">${NOTICE}.</p></div></header>
+<header class="rv-top"><div class="rv-in">${BACK}<a class="rv-brand" href="index.html">بيرجس</a><p class="rv-note">${NOTICE}.</p></div></header>
 <main class="rv-in rv-fl" id="main">
 <h1>${GAME}</h1><p class="muted" id="flNotice">قيم تدريبية للعبة والتعليم، ليست بيانات تشغيل ولا بديلاً عن دليل الطائرة المعتمد</p>
 <div id="flight" class="flight-app"></div>
@@ -420,23 +421,42 @@ ${RV_CSS}
 fs.writeFileSync(path.join(CL, "flight.html"), flightHtml);
 // c172.html and lessons.html: the review copy's two pages, their links inside this copy, and a way to the game
 fs.writeFileSync(path.join(CL, "c172.html"), swap(c172, [["index.html#", "lessons.html#", 101], ['"index.html"', '"lessons.html"', 2], ['href="atlas.html">التطبيق القديم</a>', `href="index.html">التطبيق</a><a class="btn" href="flight.html">${GAME}</a>`],
-  ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["القمرة التفاعلية واسأل ميسلون تشتغل بالموقع نفسه (معاينة Netlify).", ""]], "c172.html"));
+  ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ['<div class="rv-in"><a class="rv-brand"', `<div class="rv-in">${BACK}<a class="rv-brand"`], ["القمرة التفاعلية واسأل ميسلون تشتغل بالموقع نفسه (معاينة Netlify).", ""]], "c172.html"));
 // (without the review copy's final report: it is an older report of the project, and says some parts are not in the copy it is about)
 const REP_ART = REPORT ? arts[0] : "", REP_CARD = REPORT ? (html.match(/<div class="rv-app"><p>التقرير النهائي:[\s\S]*?<\/div>\n/) || [""])[0] : "";
 if (REPORT && (!REP_CARD || html.split(REP_ART).length !== 2)) throw new Error("claude copy: the report is not where it was in the review page");
 const lessonsBody = html.slice(html.indexOf("<style>")).split(REP_ART || "\0").join("").split(REP_CARD || "\0").join(""), lessonsHead = html.slice(0, html.indexOf("<style>"));
 if (!/^<title>/.test(lessonsHead)) throw new Error("claude copy: the review page starts differently");
-fs.writeFileSync(path.join(CL, "lessons.html"), `${HEAD("بيرجس: دروس سيسنا 172")}\n` + swap(lessonsBody, [["atlas.html", "index.html"], ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["افتح التطبيق القديم", "افتح التطبيق"], ["التطبيق القديم (", "التطبيق ("], ["كصفحة ثانية بهذه النسخة", "بهذه النسخة"], [". هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).", "."], ['</style>\n<div dir="rtl" lang="ar">', '</style>\n</head>\n<body>\n<div dir="rtl" lang="ar">'],
+fs.writeFileSync(path.join(CL, "lessons.html"), `${HEAD("بيرجس: دروس سيسنا 172")}\n` + swap(lessonsBody, [["atlas.html", "index.html"], ['<div class="rv-in"><a class="rv-brand"', `<div class="rv-in">${BACK}<a class="rv-brand"`], ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["افتح التطبيق القديم", "افتح التطبيق"], ["التطبيق القديم (", "التطبيق ("], ["كصفحة ثانية بهذه النسخة", "بهذه النسخة"], [". هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).", "."], ['</style>\n<div dir="rtl" lang="ar">', '</style>\n</head>\n<body>\n<div dir="rtl" lang="ar">'],
   ['<div class="rv-stats">', `<div class="rv-app"><p>${GAME}: كل زر بالقمرة يشتغل، ومهمات بدرجات، وطيران حر.</p><a class="btn" href="flight.html">افتحها</a></div>\n<div class="rv-stats">`]], "lessons.html") + "</body>\n</html>\n");
 // index.html: the app with the Cessna's text (atlas.html), and for this copy only a card to the game on Home and over the Cessna's Cockpit
 // and Flight tabs (the app itself is not touched: these are its own global functions, wrapped after its script). The copy is
 // open (the owner's choice) and has no accounts: ACCT.off, as for a deployment without the account function, so nothing is locked and the
 // sign-in screen that the app starts with never shows.
+const PICS = Object.fromEntries(["cockpit", "flight"].map((k) => [k, "data:image/jpeg;base64," + fs.readFileSync(path.join(ROOT, `tools/pages/game-${k}.jpg`)).toString("base64")]));
+const GM_CSS = `<style>#acGate{display:none!important}
+.gmCard{margin-block:4px 18px;padding:14px;border:2px solid var(--gold,#FFB03A);border-radius:18px;background:var(--panel2)}
+.gmCard h2{margin:0 0 12px;font-size:20px;line-height:1.5}.gmNew{display:inline-block;background:#FFB03A;color:#1A1204;border-radius:999px;padding:1px 12px;font-size:14px;margin-inline-end:4px}
+.gmBoxes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.gmBox{display:grid;border-radius:14px;overflow:hidden;background:#18181B;color:#fff;text-decoration:none;border:1px solid var(--line)}
+.gmBox img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover}.gmT{display:grid;gap:2px;padding:10px 14px 0}.gmT b{font-size:18px}.gmT small{color:#C9C9CF;font-size:14px;line-height:1.6}
+.gmGo{margin:10px 14px 14px;min-height:52px;display:grid;place-items:center;background:#FFB03A;color:#1A1204;border-radius:12px;font-weight:700;font-size:18px}
+.gmBox:focus-visible{outline:3px solid #6CE0F0;outline-offset:2px}.gmBox:hover .gmGo{filter:brightness(1.08)}
+#uiNav .tgs{grid-template-columns:repeat(6,minmax(0,1fr))}#uiNav #gmNav{position:relative;text-decoration:none;color:#FFB03A;font-weight:700}
+.gmDot{position:absolute;inset-block-start:4px;inset-inline-end:26%;width:8px;height:8px;border-radius:50%;background:#FF5A3C}
+@media (min-width:1000px){#uiNav .tgs{grid-template-columns:1fr}}</style>`;
 const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mjs): the way to flight.html */
 (function(){ if(typeof renderTab!=="function"||typeof ilTA!=="function") return;
+  var PIC=${JSON.stringify(PICS)};
   try{ ACCT.off=true; acRefresh(); acGateSync(); }catch(e){ console.error(e); }
-  function card(){ var L=ilTA; return '<section class="secv2c" data-game style="margin-block:4px 16px"><h3>'+L("${GAME}","${GAME_EN}")+'</h3><p>'+L("قمرة سيسنا 172 ثلاثية الأبعاد وكل أزرارها تشتغل، و13 مهمة بدرجات، وطيران حر، ودفتر طيار.","The Cessna 172 cockpit in 3D with every control working, 13 graded missions, free flight and a pilot's logbook.")+'</p><div class="secv2b"><a class="btn" href="flight.html">'+L("افتح القمرة والطيران","Open the cockpit and flight")+'</a></div></section>'; }
-  function put(){ try{ if((S.tab==="home"||(S.ac==="c172"&&(S.tab==="ckpt"||S.tab==="fly")))&&!$tp.querySelector("[data-game]")) $tp.insertAdjacentHTML("afterbegin",card()); }catch(e){ console.error(e); } }
+  function box(href,pic,ar,en,sub,subEn){ var L=ilTA; return '<a class="gmBox" href="'+href+'"><img alt="" src="'+PIC[pic]+'"><span class="gmT"><b>'+L(ar,en)+'</b><small>'+L(sub,subEn)+'</small></span><span class="gmGo">'+L("اضغط هنا","Tap here")+'</span></a>'; }
+  function card(){ var L=ilTA; return '<section class="gmCard" data-game aria-label="'+L("الجديد في بيرجس","New in Birjis")+'"><h2><span class="gmNew">'+L("جديد","New")+'</span> '+L("سيسنا 172: القمرة والطيران","Cessna 172: cockpit and flight")+'</h2><div class="gmBoxes">'
+    +box("flight.html#cockpit","cockpit","ادخل القمرة الحيّة","Enter the live cockpit","كل زر ومفتاح ومقبض يشتغل","Every switch, key and knob works")
+    +box("flight.html","flight","العب لعبة الطيران","Play the flight game","13 مهمة بدرجات، وطيران حر، ودفتر طيار","13 graded missions, free flight and a pilot logbook")+'</div></section>'; }
+  /* over Home, and over the Cockpit and Flight tabs whatever aircraft is on screen (the app starts on the A380) */
+  function put(){ try{ if((S.tab==="home"||S.tab==="ckpt"||S.tab==="fly")&&!$tp.querySelector("[data-game]")) $tp.insertAdjacentHTML("afterbegin",card());
+    var n=document.querySelector("#gmNav .uiNl"); if(n) n.textContent=ilTA("القمرة","Cockpit"); }catch(e){ console.error(e); } }
+  try{ document.querySelector("#uiNav .tgs").insertAdjacentHTML("beforeend",'<a class="tg" id="gmNav" href="flight.html"><span class="uiNi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h5M15.5 12h5M12 15.5v5"/><circle cx="12" cy="12" r="3.5"/></svg></span><span class="uiNl">القمرة</span><i class="gmDot" aria-hidden="true"></i></a>'); }catch(e){ console.error(e); }
   var orig=renderTab; renderTab=function(){ orig.apply(this,arguments); put(); }; put();
   function go(){ if(location.hash==="#c172-cockpit"&&typeof c7Cockpit==="function") c7Cockpit(); }
   addEventListener("hashchange",go); addEventListener("load",function(){ setTimeout(go,450); });
@@ -448,6 +468,70 @@ if (fs.existsSync(atlas)) { const page = fs.readFileSync(path.join(OUT, "atlas.h
   const app = page.slice(0, at) + "\n" + APP_JS + page.slice(at);
   fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: تطبيق عربي لتعلّم الطائرات بمجسّمات ثلاثية الأبعاد (سيسنا 172 و737 و747 وA380)، دروس، قمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. Arabic aircraft learning app with 3D models, lessons, a live Cessna 172 cockpit and a flight simulator game.")}
 <script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true};</script>
-<style>#acGate{display:none!important}</style>
+${GM_CSS}
 ` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""]], "index.html")); }
 console.log(`claude copy (full, open): dist/claude/ ${fs.readdirSync(CL).map((f) => `${f} ${Math.round(fs.statSync(path.join(CL, f)).size / 1024)} KB`).join(", ")}`);
+
+// ---------- dist/one/birjis.html: the same four pages in ONE file that needs nothing else, not even the network (2026-12-22, the owner:
+// the additions could not be found, and a link between separate files goes nowhere when one file is opened alone). The app is the page;
+// the other three are packed in it and open over it in a frame. Their links and addresses go through BJL/BJH, a small address and
+// history of their own (a frame without a URL cannot push states), so the game's back buttons work as on the site.
+const ONE = path.join(ROOT, "dist/one"); fs.rmSync(ONE, { recursive: true, force: true }); fs.mkdirSync(ONE, { recursive: true });
+const FRAME_JS = `(function(){var st=[{h:window.BJ_H0||"",s:null}],i=0,up=function(m){parent.postMessage(m,"*")};
+function hashOf(u){u=u==null?"":String(u);var k=u.indexOf("#");return k<0||k===u.length-1?"":u.slice(k)}
+function push(s,h){st=st.slice(0,i+1);st.push({h:h,s:s});i++}
+function fire(){setTimeout(function(){dispatchEvent(new PopStateEvent("popstate",{state:st[i].s}));dispatchEvent(new Event("hashchange"))},0)}
+window.BJL={get hash(){return st[i].h},set hash(v){v=String(v);v=hashOf(v[0]==="#"?v:"#"+v);if(v===st[i].h)return;push(null,v);fire()},pathname:"/",search:"",origin:"",href:"",reload:function(){up({bj:"go",to:window.BJ_PAGE+".html"+st[i].h})}};
+window.BJH={get state(){return st[i].s},pushState:function(s,t,u){push(s,u==null?st[i].h:hashOf(u))},replaceState:function(s,t,u){st[i]={h:u==null?st[i].h:hashOf(u),s:s}},back:function(){if(i>0){i--;fire()}else up({bj:"close"})}};
+addEventListener("message",function(e){if(e.source===parent&&e.data&&e.data.bj==="back"){if(i>0){BJH.back();up({bj:"stay"})}else up({bj:"close"})}});
+addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey)return;var h=a.getAttribute("href");
+if(h[0]==="#"){e.preventDefault();var t=h.length>1&&document.getElementById(h.slice(1));if(t){t.scrollIntoView();if(t.tabIndex<0)t.tabIndex=-1;t.focus({preventScroll:true})}else BJL.hash=h}
+else if(/^(index|c172|lessons|flight)\\.html/.test(h)){e.preventDefault();up({bj:"go",to:h})}});})();`;
+const packPage = (name) => {
+  let t = fs.readFileSync(path.join(CL, `${name}.html`), "utf8"), faces1 = name === "flight" ? facesAll : faces;
+  if (t.split(faces1).length !== 2) throw new Error(`one file: ${name}.html does not carry the fonts once`);
+  t = t.replace(faces1, () => "/*BJ-FACES*/").replace(/<script>([\s\S]*?)<\/script>/g, (_, js1) => "<script>" + js1
+    .replace(/(?<![\w$.])(?:window\.)?location\.(hash|search|pathname|reload|href|origin)\b/g, "BJL.$1").replace(/(?<![\w$.])(?:window\.)?history\.(pushState|replaceState|back|state)\b/g, "BJH.$1") + "</script>");
+  const at = t.indexOf("<head>") + 6; if (at < 6) throw new Error(`one file: ${name}.html has no head`);
+  t = t.slice(0, at) + `<script>/*BJ-START*/${FRAME_JS}</script>` + t.slice(at);
+  const raw = Buffer.from(t, "utf8"); return `<script type="text/plain" id="bjp-${name}" data-n="${raw.length}">${zlib.deflateRawSync(raw, { level: 9 }).toString("base64")}</script>`;
+};
+const OVER_JS = `<script>/* the one-file copy only (tools/pages/review_book.mjs): the packed pages, over the app */
+(function(){ var ov=null, fr=null, last=null, pushed=false;
+  function unpack(name){ var s=document.getElementById("bjp-"+name); return dlrUnz(s.textContent.trim(),+s.dataset.n).replace("/*BJ-FACES*/",function(){ return document.getElementById("bjF").textContent; }); }
+  function pause(v){ try{ if(typeof GL!=="undefined"&&GL&&GL.setPaused) GL.setPaused(v); }catch(e){} }
+  function open(name,hash){
+    if(!ov){ last=document.activeElement; ov=document.createElement("div"); ov.id="bjOver"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-label",ilTA("القمرة والطيران","Cockpit and flight")); document.body.appendChild(ov);
+      [].forEach.call(document.body.children,function(c){ if(c!==ov&&!c.inert&&!/^(SCRIPT|STYLE|LINK)$/.test(c.tagName)){ c.inert=true; c.setAttribute("data-bji",""); } });
+      document.documentElement.classList.add("bjOn"); pause(true);
+      if(!pushed) try{ history.pushState({bj:1},""); pushed=true; }catch(e){} }
+    ov.innerHTML='<p role="status">'+ilTA("جارٍ الفتح…","Opening…")+'</p>'; fr=null;
+    requestAnimationFrame(function(){ setTimeout(function(){ if(!ov) return; try{
+      var html=unpack(name).replace("/*BJ-START*/",function(){ return "window.BJ_PAGE="+JSON.stringify(name)+";window.BJ_H0="+JSON.stringify(hash||"").replace(/</g,"\\\\u003c")+";"; });
+      fr=document.createElement("iframe"); fr.title=ilTA("القمرة والطيران","Cockpit and flight"); fr.allow="fullscreen; autoplay; gamepad; screen-wake-lock"; fr.srcdoc=html;
+      fr.addEventListener("load",function(){ var p=ov&&ov.querySelector("p"); if(p) p.remove(); try{ fr.focus(); }catch(e){} }); ov.appendChild(fr);
+    }catch(e){ console.error(e); ov.innerHTML='<p role="alert">'+ilTA("تعذّر الفتح.","It could not be opened.")+' <button type="button" class="btn">'+ilTA("رجوع","Back")+'</button></p>'; ov.querySelector("button").onclick=function(){ close(); }; } },30); });
+  }
+  function close(fromBack){ if(!ov) return; ov.remove(); ov=fr=null; [].forEach.call(document.querySelectorAll("[data-bji]"),function(c){ c.inert=false; c.removeAttribute("data-bji"); });
+    document.documentElement.classList.remove("bjOn"); pause(false); if(pushed&&!fromBack){ pushed=false; try{ history.back(); }catch(e){} } pushed=false; try{ last&&last.focus({preventScroll:true}); }catch(e){} }
+  function to(h){ var m=/^(index|c172|lessons|flight)\\.html(#.*)?$/.exec(h); if(!m) return false;
+    if(m[1]!=="index") open(m[1],m[2]); else { close(); if(m[2]==="#c172-cockpit"&&typeof c7Cockpit==="function") c7Cockpit(); } return true; }
+  addEventListener("click",function(e){ var a=e.target.closest&&e.target.closest("a[href]"); if(a&&!e.ctrlKey&&!e.metaKey&&!e.button&&to(a.getAttribute("href"))) e.preventDefault(); },true);
+  addEventListener("message",function(e){ if(!fr||e.source!==fr.contentWindow||!e.data) return; var d=e.data;
+    if(d.bj==="go") to(String(d.to)); else if(d.bj==="close") close(); else if(d.bj==="stay"&&!pushed) try{ history.pushState({bj:1},""); pushed=true; }catch(x){} });
+  /* the phone's back button: one step back inside the game, or out of it from its first screen */
+  addEventListener("popstate",function(){ if(!ov) return; pushed=false; if(fr&&fr.contentWindow) fr.contentWindow.postMessage({bj:"back"},"*"); else close(true); });
+})();
+</script>
+`;
+if (fs.existsSync(atlas)) {
+  const app = fs.readFileSync(path.join(CL, "index.html"), "utf8"), three = fs.readFileSync(path.join(ROOT, "node_modules/three/build/three.min.js"), "utf8");
+  if (/<\/script|<!--/i.test(three)) throw new Error("one file: three.min.js cannot go inline");
+  const CDN = '<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', gf = app.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n/), pre = app.match(/<link rel="preconnect"[^>]*>\n/g) || [];
+  if (!gf || pre.length !== 2) throw new Error("one file: the app's font links are not where they were");
+  const at = app.indexOf(APP_JS); if (at < 0) throw new Error("one file: the app has no card script");
+  let one = app.slice(0, at) + APP_JS + ["flight", "c172", "lessons"].map(packPage).join("\n") + "\n" + OVER_JS + app.slice(at + APP_JS.length);
+  one = swap(one, [[CDN, `<script>${three}</script>`], [pre[0], ""], [pre[1], ""], [gf[0], `<style id="bjF">${facesAll}</style>\n<style>#bjOver{position:fixed;inset:0;z-index:100000;background:#09090B;color:#fff;display:grid;place-items:center}#bjOver iframe{position:absolute;inset:0;width:100%;height:100%;border:0}html.bjOn{overflow:hidden}</style>\n`]], "birjis.html");
+  fs.writeFileSync(path.join(ONE, "birjis.html"), one);
+  console.log(`one file: dist/one/birjis.html ${Math.round(Buffer.byteLength(one) / 1024)} KB`);
+}
