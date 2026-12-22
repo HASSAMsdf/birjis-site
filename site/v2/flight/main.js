@@ -297,6 +297,7 @@ function missionCards() {
 }
 const ltrN = (n) => `<bdi dir="ltr">${nf.format(Number(n) || 0)}</bdi>`;
 let startMsg = "";   // the message above the screen's body, whichever it is (no WebGL, or its context lost: ق206), kept when the sign-in answer redraws it
+let retryTo = {};    // what the message's «أعد المحاولة» opens (ق206): { fly }, { mission, attempt, aids }, {} the cockpit
 let logMsg = "";     // above it: a free flight the logbook could not save (ق205); gone with the next screen or flight
 let lastSub = "start";   // the start page's screen drawn last ("brief:<id>" for a briefing): a new one scrolls into view
 // which screen of the start page the address names: "start", "missions", "brief" (#mission-<id>) or "logbook"
@@ -339,7 +340,7 @@ ${tools}
   for (const b of root.querySelectorAll("[data-fly]")) b.addEventListener("click", () => flyWhenAllowed(b.dataset.fly, true, true));
   for (const a of root.querySelectorAll("a[data-nav], a.fl-mis[href]")) a.addEventListener("click", (e) => { e.preventDefault(); nav(a.getAttribute("href")); });
   const retry = root.querySelector("[data-retry]");
-  if (retry) retry.addEventListener("click", () => enter({ push: true }));
+  if (retry) retry.addEventListener("click", () => enter({ ...retryTo, push: true, gesture: true }));
   const go = root.querySelector("[data-go]");
   if (go) {
     const id = misHash(location.hash, "mission");
@@ -355,11 +356,12 @@ ${tools}
   }
   lastSub = key;
 }
-function noGL(why) {
-  const text = why === "lost" ? "توقّف الرسم ثلاثي الأبعاد على هذا الجهاز (فُقد سياق <bdi>WebGL</bdi>)."
+function noGL(why, to = {}) {
+  const text = why === "lost" ? "توقّف الرسم ثلاثي الأبعاد على هذا الجهاز (فُقد سياق <bdi>WebGL</bdi>)." + (to.mission ? (to.attempt ? " المحاولة التي انقطعت لم تُقيَّم." : "") + " «أعد المحاولة» يبدأ المهمة نفسها من أولها." : to.fly ? " «أعد المحاولة» يبدأ الرحلة نفسها من أولها." : "")
     : why === "init" ? "تعذّر تشغيل القمرة الحيّة على هذا الجهاز."
     : "القمرة الحيّة تحتاج <bdi>WebGL2</bdi>، وهذا المتصفح أو الجهاز لا يوفّره الآن.";
   startMsg = `<div class="err fl-nogl" role="alert" data-why="${esc(why)}"><p>${text} جرّب <a href="/c172/cockpit/">القمرة المسطّحة</a>: فيها الأجهزة نفسها والأوضاع الخمسة.</p><button type="button" class="btn ghost" data-retry>أعد المحاولة</button></div>`;
+  retryTo = to;
   renderStart();
   try { root.querySelector("[data-retry]").focus({ preventScroll: true }); root.scrollIntoView({ block: "start" }); } catch {}
 }
@@ -373,7 +375,7 @@ function enter(o = {}) {
   if (C) return;
   if (o.fly && (!PAID || !startById(STARTS, o.fly))) return;   // free flight: section 1 or an admin only (ق1, ق138)
   if (o.mission && (!PAID || !misById.has(o.mission) || misById.get(o.mission).graded === false)) return;   // a mission: the same (ق170)
-  if (!webgl2()) { noGL("webgl"); return; }
+  if (!webgl2()) { noGL("webgl", o); return; }
   try { openCockpit(o); }
   catch (e) {
     console.error("flight: the cockpit could not start", e);
@@ -384,7 +386,7 @@ function enter(o = {}) {
       for (const el of BUILD.inerted || []) el.inert = false;
       document.documentElement.classList.remove("fl-lock");
     }
-    noGL("init");
+    noGL("init", o);
   }
   BUILD = null;
 }
@@ -1683,7 +1685,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   S.rects = () => cockpit.screenRects(camera, w, h);
 
   if (!MDEF && FLY) S.onLeave = freeLogEnd;   // «خروج» of a free flight: its logbook entry
-  if (push) { history.pushState({ flight: MDEF ? "mission" : FLY ? "fly" : "cockpit" }, "", S.hash); pushed = true; }
+  if (push && location.hash !== S.hash) { history.pushState({ flight: MDEF ? "mission" : FLY ? "fly" : "cockpit" }, "", S.hash); pushed = true; }
   relayoutHits();
   if (FLY) { flyView(0); flyChrome(); }
   render();
@@ -1725,7 +1727,8 @@ function leave({ fromHistory = false, lost = false } = {}) {
   // a mission goes back to its briefing (#mission-<id>), free flight and the cockpit to the start screen
   if (!fromHistory && location.hash === S.hash) history.replaceState(null, "", location.pathname + location.search + (S.back || ""));
   pushed = false;
-  if (lost) noGL("lost");
+  // a mission lost over its debrief was graded already: the next attempt
+  if (lost) noGL("lost", S.mis ? { mission: S.mis.id, attempt: S.db ? undefined : S.attempt, aids: S.aids } : S.fly ? { fly: S.fly.id } : {});
   else { renderStart(); try { (root.querySelector(S.mis ? "[data-go]" : S.fly ? `[data-fly="${S.fly.id}"]` : "[data-enter]") || root.querySelector("h2, [data-enter]")).focus({ preventScroll: true }); } catch {} }
   // the note is above the cards and the player may be further down: shown once the browser's back button has put its old scroll back
   if (logMsg) requestAnimationFrame(() => requestAnimationFrame(() => { if (logMsg && !C) root.scrollIntoView({ block: "start" }); }));

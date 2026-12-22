@@ -34,6 +34,8 @@
 //   - site storage blocked (localStorage throws): the start page with its cards, a free flight, and the note that it was not saved
 //   - storage full (setItem throws): a free flight not saved is told at «أعد» (a toast) and at «خروج» (a note in the window), and a
 //     mission's debrief says so
+//   - the 3D context lost in a mission and in a free flight: the message in the window on the screen the player lands on, and
+//     «أعد المحاولة» opens the same mission (its attempt) or the same start; the same for a deep link while there is no WebGL
 //   - every page: no console error, no page error, no request to another host
 // Frame times under SwiftShader are not GPU numbers. Stubs: /api/auth/me, /api/progress, /api/cockpit/1.
 // usage: node tests/flight_mission_test.js  (FLIGHT_SHOTS=<dir> keeps the shots; run it under flock with the other browser tests)
@@ -244,6 +246,41 @@ function paidRuns() {
       await pg.click('.fl-debrief [data-self="good"]');
       const d = await ev(pg, () => { const e = document.querySelector('.fl-debrief .fl-db-log'); return { text: e && e.textContent, warn: !!e && e.classList.contains('fl-log-warn'), saved: window.__flight.mission.debrief().saved }; });
       ok(!d.saved.ok && d.warn && NOT_SAVED.test(d.text || ''), `${tag}: a mission's debrief says «${d.text}»`);
+    });
+
+    await block('3D lost', { hash: '#mission-m0_walkaround' }, async (pg, tag) => {
+      await pg.waitForSelector('[data-go]', { timeout: 30000 });
+      await ev(pg, () => window.__flight.mission.start('m0_walkaround', { attempt: 3, aids: 'none' })); await flying(pg);
+      await lose(pg);
+      const m = await note(pg, '.fl-nogl'), h = await ev(pg, () => location.hash);
+      ok(h === '#mission-m0_walkaround' && /توقّف الرسم/.test(m.text || '') && m.role === 'alert' && m.seen, `${tag} in a mission: on ${h} «${(m.text || '').slice(0, 60)}…», in the window ${m.seen} (at ${m.y})`);
+      await shot(pg, 'm-lost-mission-844x390');
+      const re = await pg.$('[data-retry]');
+      if (re) { await re.click(); await flying(pg).catch(() => {}); }
+      const r = await ev(pg, () => ({ id: window.__flight.mission.id, att: window.__flight.mission.attempt, aids: window.__flight.mission.aids, hash: location.hash }));
+      ok(r.id === 'm0_walkaround' && r.att === 3 && r.aids === 'none' && r.hash === '#play-m0_walkaround', `${tag} in a mission, «أعد المحاولة»: ${r.id} attempt ${r.att}, aids ${r.aids}, ${r.hash}`);
+      await ev(pg, () => window.__flight.leave());
+      ok(await ev(pg, () => !document.querySelector('.fl-nogl')), `${tag}: the message is gone after the mission opened again`);
+
+      await ev(pg, () => { location.hash = ''; }); await pg.waitForSelector('[data-fly="final"]', { timeout: 30000 });
+      await final(pg); await lose(pg);
+      const f = await note(pg, '.fl-nogl'), n = await ev(pg, () => window.__flight.mission.logbook().summary.total.n);
+      ok(/توقّف الرسم/.test(f.text || '') && f.seen && n === 1, `${tag} in a free flight: the message in the window ${f.seen} (at ${f.y}), the flight in the logbook (${n})`);
+      await pg.click('[data-retry]'); await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+      const s = await ev(pg, () => ({ scr: window.__flight.screen, fly: window.__flight.state().fly && window.__flight.state().fly.start, hash: location.hash }));
+      ok(s.scr === 'flight' && s.fly === 'final' && s.hash === '#fly-final', `${tag} in a free flight, «أعد المحاولة»: ${s.scr} from «${s.fly}», ${s.hash}`);
+      await pg.click('[data-leave]'); await ground(pg);
+      ok(await ev(pg, () => location.hash === '' && !document.querySelector('.fl-nogl')), `${tag}: «خروج» goes back to the start page, no message left`);
+    });
+
+    await block('no WebGL, then back', { hash: '#fly-final', script: "window.__gc = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) && !window.__glBack ? null : window.__gc.call(this, t, ...a); }" }, async (pg, tag) => {
+      await pg.waitForSelector('[data-retry]', { timeout: 30000 });
+      await ev(pg, () => { window.__glBack = true; });
+      await pg.click('[data-retry]'); await pg.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
+      const s = await ev(pg, () => ({ scr: window.__flight.screen, hash: location.hash }));
+      await pg.click('[data-leave]');
+      const out = await ground(pg).then(() => true, () => false);
+      ok(s.scr === 'flight' && s.hash === '#fly-final' && out, `${tag}: #fly-final, «أعد المحاولة» opens ${s.scr} ${s.hash}; one «خروج» leaves it: ${out}`);
     });
     if (process.env.MISSION_ONLY === 'robust') return end();
   }
