@@ -3329,3 +3329,31 @@ require("tests/lib/mission_judge.cjs").judge({ flight, def, events, S, end: { sw
   score module's result only to compare.
 - `tests/flight_missions_fly_test.js`: 17 flights, 1280x800. `FLY_ONLY=<keys>`, `FLIGHT_SHOTS=<dir>`, `SHOT_DSF=2`, `FLY_JSON=<file>`.
   `tests/sim/missions_flown.test.mjs`: m5d, m6, m7 in Node.
+
+## Phase 7, fixes B (ق207, ق208): the bundled data, the caveats of a row, the controls left out
+
+### tools/pages/flight_data.mjs (build time)
+```js
+DROP   // { "data/<file>.json": { top: [keys], rows: [array, [keys]] | deep: RegExp } }: the source notes the flight page goes without
+slim(rel, json) → the file as the page gets it (a new object)
+flightData(root) → esbuild plugin; only imports from site/v2/flight/ are changed
+```
+- Dropped: `condition`, `source`, `sourceUrl` of the values; `src`, `confirmed`, `confirm_why`, `confirm_why_ar`, `fn_en` of the controls; `src`,
+  `why`, `note`, `confirmed` and every `*_why`, `*_note`, `*_confirmed` of avionics.json; `about`, `frame`, `sources` at the top.
+  `P.entry(id)` in the page therefore has `id`, `value`, `unit`, `verified` only.
+- **To read a dropped field in the page or in sim/, take it off `DROP` first.** `tests/sim/bundle_data.test.mjs` fails otherwise. Data read in a
+  Node test is the whole file, so such a read would look fine there and be `undefined` in the page.
+- `tests/sim/lib/data_guard.mjs`: `guard(rel, json, onRead)` and, as a preload, the same guard under the whole Node suite (command in its head).
+- esbuild has `charset: "utf8"`: Arabic in a bundle is Arabic, not `\uXXXX` (leak.cjs reads both).
+
+### Rows of data/cockpit-controls.json
+- `confirmed: false`: no document describes the main function → «أزرار تحتاج تأكيد» (28). `confirmed: true` with `confirm_why`: the main function is
+  documented, a detail is not (61) → «تفصيل مفترض» under the name in the table.
+- What no document describes is said on the card itself: `fn_ar` starts with «في هذه المحاكاة (الدليل لا يصفه): » (the whole function) or goes on with
+  «وفي هذه المحاكاة (الدليل لا يذكره): » (a detail); `fn_en`: "In this simulation (the manual does not describe it): " / "(not in the manual): ".
+  Never «مقترح». A control and its `twin` have the same `confirmed` and both or neither a `confirm_why` (`controls.test.mjs`).
+
+### Cabin controls of the manual that are not among the 173 (ق208)
+The courtesy / rear dome light push switch (overhead console, IM 7-54, 7-55; the console is not drawn), the two windshield defroster knobs
+(IM 7-57, figure 7-8; no frost or fog is simulated) and the `CABIN PWR 12V` switch (switch panel, IM 7-70, 172S10103 and on). The last one is a
+real pilot's switch: ق208 lists what adding it takes. Until then `outlet_12v` is powered whenever its breaker is in.
