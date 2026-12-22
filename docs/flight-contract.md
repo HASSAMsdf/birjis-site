@@ -3191,3 +3191,67 @@ or shows them. `mission.current().control`, `assist.controlOf()`, the coach's `t
   through a turn upright and back: controls hidden, focus in the debrief; m0 boarded through `__flight.mission` with the
   walk-around still open: the walk-around closed, controls hidden. All four failed on the old build (81 ok, 4 failed).
 
+
+
+## Phase 7, lane «phone»: the check pool, the slow badge's test, the phone's layout and the real texts (ق200–ق204)
+
+### `check.sh` pool (ق200)
+```
+./check.sh                     every step in the order of the list, the first failure stops the run (as before)
+CHECK_JOBS=3 ./check.sh        `first` steps alone and in order, then the `pool` steps up to 3 at once (longest first), then `last`
+CHECK_ONLY=<regex> ...         a subset; never prints ALL CHECKS PASSED     CHECK_LIST=1   prints the steps     CHECK_LOGS=<dir>
+step <first|pool|last> <seconds> '<command>'     one line per step: a new test is one line, `pool`, with its usual duration
+```
+- A step in the pool must listen on port 0 and write nothing under `dist/`, `build/` or the repository. `last` is for the tests
+  that measure frame times (`flight_free_test`, `flight_perf_test`). The Node suite takes `BIRJIS_SIM_JOBS` (1 in the pool).
+- `scripts/check-3d.mjs` replaces `content/c172/model-nodes.json` in one move (two other steps read it).
+
+### The phone on its side (`flight.css`; ق201, supersedes ق163's strip and ق173's stack there)
+- `.fl-stage[data-cam]` is in the markup from the start in flight (`cockpit`), and set by `camChanged()` after. Layout rules
+  that depend on the view use it. `app.querySelector("[data-cam]")` still finds the camera button: it comes first in the page.
+- `.fl-mstack`: from the seat one row at the foot of the stage past the levers; from outside a column at the top (a row while
+  the coach speaks). `.fl-mt-it` two lines. `.fl-mt-p` («متوقف») hides while the chip has words. Taps go through the stack.
+- `.fl-ctl-rudrow` in `@container fl-ctl (max-height:520px) and (min-width:400px)`: `--crs` = where the glareshield starts,
+  `max(2*cg + clev, 50cqi - 32.5cqb)`; 400–479 px wide: under the pad; from outside at the foot. Narrower: the old full-width foot.
+- `.fl-chip`: beside the mission's bar at most 36 % of the row, on two lines when long. In free flight (`.fl-stage > .fl-chip`)
+  between the levers and the yoke pad (`--l`, `--p`); hidden while the walk-around or the radio card is open.
+- `.fl-fbtns` is `display:contents` there: the way out and the icons flow in one wrap, two rows down to a 240 px column.
+- Side column: `.fl-presets` one row while a card, a sheet or the settings is open in `.fl-dock`; the five mode tabs in two rows.
+
+### Walk-around card (`walkaround.js`; ق202)
+- `card.dataset.side` = `start | end`, the side away from the point (its anchor's share of the stage's width in the last frame).
+- In `frame()` a point that is not the open one, with its anchor under the card or within `MIN_PX / 2` of it, is hidden until the
+  card closes. `.fl-walk-acts` is sticky at the card's foot, after the status line in the DOM. `showWhy()` after an action scrolls the
+  reason and the status line whole above it; `openCard()` starts at the card's top.
+- A card that scrolls over the canvas keeps a ground of 98.5 % (`.fl-walk-card,.fl-radio,.fl-stage .fl-card`): with a wholly opaque
+  one Chromium counts the full length of the scrolled content as covered and leaves the canvas undrawn below the card. Measured with
+  the headless Chromium at 844x390, at a device pixel ratio of 1 and of 2: 100 % of the band under the card at 100 %, 0 % at 98.5 %.
+  Only a picture of the whole page shows it: with `screenshot({ clip })` the browser draws the band.
+- `samplerSVG` / `dipstickSVG` carry `direction="ltr"`: the `dir` attribute does nothing on an `<svg>`.
+
+### Names, news and focus (ق203)
+```js
+windOf(P, mission) → kt | null            missionName(P, mission) → [ar HTML, en text, ar text]   // mission_view.js; "… 10 kt"
+```
+- Used wherever a mission's title stands alone: «التالي», the debrief's heading, «تُفتح بعد…», the logbook's titles.
+- `radioOpen()` hushes the toast on show, as the walk-around already did; toasts while either card is open are fixed at the foot of the side
+  column (upright: of the screen). `stby` events of one frame are netted: an even number is no news.
+- Headings focused by script (`[tabindex="-1"]`) have no ring; controls keep theirs. A wind from the north is written 360° (only a direction of 0 was wrong before: 359.7 already rounded to 360).
+- `moreWords(n)` (mission_view.js): the criteria a briefing does not list, counted as Arabic counts (one, two, 3–10, 11 and more).
+
+### Radio card and settings (ق204)
+- `radioShowSay()` after a press on a call: scrolls `.fl-radio` by as little as shows the phrase and its meaning above the sticky
+  talk key. Tests that press inside the card scroll the element into view first (`pressSel` in `tests/flight_radio_test.js`).
+- `openSettings()` closes the control's card first. Start cards: cockpit, missions, full flight, logbook, then free flight over the row.
+
+### Tests
+- `tests/flight_mission_test.js`: the block «a phone on its side, on final» (four sizes, tools shown and hidden), `cards()`,
+  `noRing()`, the settings over an open card, the bar from outside.
+- `tests/flight_walk_test.js`: for each point its marker in sight, none for a part behind the card, the answers in sight without a
+  scroll, the dipstick's marks. `tests/flight_radio_test.js`: the phrase in sight, the news and the card.
+- `tests/flight_free_test.js`: the slow badge on a held frame clock (ق200).
+
+### Known limits
+- In a zoomed view the levers, the strip and the bar still lie over the zoomed panel («أدوات» hides all but the bar).
+- The site header's links are 33–42 px and the breadcrumb 21 px tall (`site/v2/base.css`, shared by the whole site).
+- The real texts were looked at by eye and measured on a local server; those pictures stay out of the repository.

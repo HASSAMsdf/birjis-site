@@ -2,7 +2,10 @@
    properties only; letter-spacing 0 for Arabic. The cockpit screen covers the page (position fixed) and keeps the safe areas.
    The canvas, the hit layer and the instruments are dir="ltr" (the panel is never mirrored); the bars and the modes are RTL. */
 .flight-app{min-block-size:40vh;letter-spacing:0}
+/* four cards in pairs, then free flight over the whole row with its starts side by side: no card stretched beside a tall one */
 .fl-start .fl-cards{margin-block:16px}
+@media (min-width:700px){.fl-start .fl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl-start .fl-free{grid-column:1 / -1}
 .fl-go{display:block;inline-size:100%;font:inherit;color:inherit;text-align:start;text-decoration:none;cursor:pointer}
 .fl-go:hover,.fl-go:focus-visible{border-color:var(--accent)}
 .fl-soon{opacity:.6}
@@ -43,6 +46,10 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 /* the mode box (modes.js): classes, not style attributes, in the HTML it writes */
 .fl-modebox .fl-flush{margin-block-start:0}
 .fl-modebox .fl-qz-en{text-align:end}
+/* a slider of «محاكاة»: its name with the unit and the value on one line, the slider under them (each was a line of its own) */
+.fl-modebox .sims .field{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+.fl-modebox .sims .field output{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.fl-modebox .sims .field input{flex:1 0 100%;min-inline-size:0;padding:0}
 .fl-toast bdi{white-space:nowrap}   /* a Latin name (an annunciation) is never split across two lines */
 .fl-toast bdi.fl-list{white-space:normal}   /* a list of them may wrap between two names */
 @media (orientation:landscape){
@@ -56,9 +63,19 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 }
 @media (orientation:landscape) and (max-height:480px){
   .fl-title{display:none}
+  /* the way out and the icons in one flow, two rows: the narrowest side column (240 px) gave three, and the mission's panel began under the fold */
+  .fl-app .fl-fbar{gap:4px 6px}
+  .fl-fbar .fl-fbtns{display:contents}
+  .fl-fbar .fl-back{padding-inline:12px}
   .fl-pre{font-size:14px;padding-inline:10px}
   /* a phone on its side: exactly three rows of 44 px buttons show (45vh cut the third or fourth in half, the pressed one too) */
   .fl-presets{max-block-size:calc(3 * 44px + 2 * 6px + 12px)}
+  /* the five modes in two rows, not three, so the mode's own words begin in sight under them */
+  .fl-mtabs{gap:6px 4px}
+  .fl-mtabs button{padding-inline:9px;font-size:14px}
+  /* a control's card, a list to choose from, the mixture sheet or the settings open in the side column: the view buttons give way
+     (one row, which scrolls), so the card shows more than its title */
+  .fl-app:has(> .fl-dock :is(.fl-card,.fl-sheet,.fl-ctl-sheet,.fl-set):not([hidden])) .fl-presets{max-block-size:calc(44px + 12px)}
 }
 /* ---- the flight controls (site/v2/flight/controls.js, decision ق126): the touch overlay over the stage. Its root covers the stage
    and lets every tap through; only its controls take taps, and they sit where the cockpit has no hit button (ق163): the yoke pad,
@@ -124,16 +141,27 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-ctl-rud .fl-ctl-cap{inset-inline:auto 8px;inset-block-start:50%;translate:0 -50%}
 .fl-ctl:not([data-ground]) .fl-ctl-brk{display:none}
 .fl-ctl[data-brakes*="L"] [data-hold="brakeL"],.fl-ctl[data-brakes*="R"] [data-hold="brakeR"],.fl-ctl[data-brakes="LR"] [data-hold="brakes"]{background:var(--con);border-color:var(--accent)}
-/* a short stage (a phone on its side): the bottom is the panel and the 3D yoke, so the rudder strip goes over the glareshield,
-   beside the levers and clear of the pad (its foot at 46 % of the stage's height, on the glareshield: the panel's hit buttons
-   there start further in, under the compass and the displays' bezels) */
-@container fl-ctl (max-height:520px) and (min-width:480px){
-  .fl-ctl-rudrow{inset-block-end:auto;inset-block-start:calc(46cqb - var(--ct));inset-inline-start:calc(2 * var(--cg) + var(--clev));inset-inline-end:calc(3 * var(--cg) + var(--ct) + var(--cpad));max-inline-size:300px;margin-inline:0 auto}
-  .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline-start:calc(3 * var(--cg) + var(--ct) + var(--cpad));inset-inline-end:calc(2 * var(--cg) + var(--clev));margin-inline:auto 0}
+/* a short stage (a phone on its side): from the seat the bottom is the panel and the 3D yoke, so the rudder strip goes over the
+   glareshield, beside the levers and clear of the pad (its foot at 46 % of the stage's height, on the glareshield: the panel's hit
+   buttons there start further in, under the compass and the displays' bezels), and it starts where the glareshield does: about a
+   third of the stage's height from its middle, past the windshield's post and the side window (ق201). From outside there is no
+   glareshield: the strip is at the foot, off the aircraft and the runway */
+@container fl-ctl (max-height:520px) and (min-width:400px){
+  .fl-ctl-rudrow{--crs:max(2 * var(--cg) + var(--clev),50cqi - 32.5cqb);inset-block-end:auto;inset-block-start:calc(46cqb - var(--ct));inset-inline-start:var(--crs);inset-inline-end:calc(3 * var(--cg) + var(--ct) + var(--cpad));max-inline-size:300px;margin-inline:0 auto}
+  .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline-start:calc(3 * var(--cg) + var(--ct) + var(--cpad));inset-inline-end:var(--crs);margin-inline:auto 0}
+  .fl-ctl-rud{min-inline-size:72px}
+  .fl-stage:not([data-cam="cockpit"]) .fl-ctl-rudrow,.fl-stage:not([data-cam="cockpit"]) .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-block-start:auto;inset-block-end:var(--cg);inset-inline:calc(2 * var(--cg) + var(--clev));margin-inline:auto}
 }
 @container fl-ctl (max-width:479px){
-  .fl-ctl-body{--cbot:var(--crow)}
   .fl-ctl-pad,.fl-ctl-knob{--cpad:clamp(96px,calc(33cqi - 2 * var(--cg)),140px)}   /* the pad stays in its third of the width */
+}
+/* a small phone on its side (667x375: a stage of 427 px): the strip under the pad, not beside it */
+@container fl-ctl (max-height:520px) and (min-width:400px) and (max-width:479px){
+  .fl-stage[data-cam="cockpit"] .fl-ctl-rudrow{inset-block-start:max(46cqb - var(--ct),33cqi - var(--cg) + 4px);inset-inline-end:var(--cg)}
+  .fl-stage[data-cam="cockpit"] .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline-start:var(--cg);inset-inline-end:var(--crs)}
+}
+@container fl-ctl ((max-width:399px) or ((max-width:479px) and (min-height:521px))){
+  .fl-ctl-body{--cbot:var(--crow)}
   .fl-ctl-rudrow,.fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline:var(--cg);max-inline-size:none}
 }
 /* the mixture and parking brake sheet: in the dock (ق57), over the mode panel, never over the stage */
@@ -192,7 +220,12 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-ib:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* the state chip at the top of the stage (no taps) and the toasts under it, away from the controls on the bottom edge */
 .fl-chip{position:absolute;z-index:4;inset-block-start:8px;inset-inline:0;margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 128px);padding-block:3px;padding-inline:12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;pointer-events:none;letter-spacing:0}
-.fl-chip:empty{display:none}
+.fl-chip:empty,.fl-stage:has(> :is(.fl-walk,.fl-radio):not([hidden])) > .fl-chip{display:none}   /* under a card only half of it showed */
+/* free flight on a phone on its side: between the levers and the yoke pad, not under the pad (the chip is rtl: its start is the pad's side) */
+@media (orientation:landscape) and (max-height:480px){
+  .fl-stage > .fl-chip{--p:calc(3 * 8px + 44px + clamp(104px,32vmin,176px));--l:calc(2 * 8px + 2 * 44px + 6px);inset-inline:var(--p) var(--l);max-inline-size:calc(100% - var(--p) - var(--l));font-size:13px}
+  .fl-stage:has(.fl-ctl[data-yoke="start"]) > .fl-chip{inset-inline:var(--l) var(--p)}
+}
 /* the ?perf=1 HUD (W10): Latin figures in a fixed-width face, over the stage's top inline-start corner, never in the way of a tap */
 .fl-perf{position:absolute;z-index:5;inset-block-start:8px;inset-inline-start:8px;margin:0;padding-block:4px;padding-inline:6px;border-radius:6px;background:rgba(0,0,0,.62);color:#e8f0ff;font:11px/1.35 "IBM Plex Mono",ui-monospace,monospace;white-space:pre;text-align:start;pointer-events:none;letter-spacing:0}
 .fl-perf:empty{display:none}
@@ -236,13 +269,13 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-log-t th,.fl-log-t td{padding-block:8px;padding-inline:10px;text-align:start;border-block-end:1px solid var(--line);white-space:nowrap}
 .fl-log-t thead th{color:var(--muted);font-weight:600;font-size:13px;background:var(--panel2)}
 .fl-log-t tbody tr:last-child>*{border-block-end:0}
-.fl-log-t tbody th{font-weight:600;white-space:normal}
+.fl-log-t tbody th{font-weight:600;white-space:normal;min-inline-size:9em}
 .fl-log-g{display:inline-grid;place-items:center;min-inline-size:28px;block-size:28px;border-radius:8px;font-family:var(--mono);font-weight:700;border:1px solid var(--line)}
 .fl-log-g-s{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent);color:var(--accent)}
 .fl-log-g-a{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
 .fl-log-g-b{color:var(--info);border-color:color-mix(in srgb,var(--info) 60%,transparent)}
 .fl-log-g-c{color:var(--muted)}
-.fl-log-g-none{color:var(--dim)}
+.fl-log-g-none{color:var(--muted)}
 .fl-log-stamp{display:inline-block;padding-inline:8px;border:1px dashed var(--accent);border-radius:999px;color:var(--accent);font-size:13px}
 .fl-log-bad{color:var(--bad)}
 .fl-log-note{color:var(--muted);font-size:13px}
@@ -270,21 +303,27 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-walk-end{min-block-size:44px}
 .fl-walk-bar .fl-ib:disabled{opacity:.4;cursor:default}
 .fl-walk-card{position:absolute;inset-block-start:8px;inset-inline-start:8px;inline-size:min(320px,calc(100% - 16px));max-block-size:calc(100% - 84px);overflow:auto;display:grid;gap:8px;padding-block:12px;padding-inline:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-align:start;pointer-events:auto;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.fl-walk-card[data-side="end"]{inset-inline-start:auto;inset-inline-end:8px}   /* away from the part it speaks of (walkaround.js openCard, ق202) */
 .fl-walk-card[hidden]{display:none}
 .fl-walk-head{display:flex;align-items:center;gap:8px}
 .fl-walk-head h3{margin:0;font-size:17px;flex:1}
 .fl-walk-check,.fl-walk-why,.fl-walk-st{margin:0;font-size:14px;line-height:1.6}
 .fl-walk-why{color:var(--info)}
-.fl-walk-st{color:var(--muted);min-block-size:1.6em}
+.fl-walk-st{color:var(--muted)}
+.fl-walk-st:empty{display:none}
 .fl-walk-seen{display:flex;align-items:center;gap:10px}
 .fl-walk-seen p{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
 .fl-walk-svg{flex:none;background:#fff;border-radius:10px;padding:4px}
-.fl-walk-acts{display:flex;flex-wrap:wrap;gap:6px}
+/* the answers stay in sight at the card's foot; with a long text on a short stage the words scroll above them */
+.fl-walk-acts{--wp:12px;position:sticky;inset-block-end:calc(-1 * var(--wp));display:flex;flex-wrap:wrap;gap:6px;margin-block-end:calc(-1 * var(--wp));padding-block:2px var(--wp);background:var(--panel)}
 .fl-walk-acts .btn{min-block-size:44px;min-inline-size:88px}
 .fl-walk-acts .btn[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .fl-walk-act{background:var(--accent);color:var(--accent-ink)}
 /* the radio calls' card (Phase 6, M8, ق168): beside the flight, over the scene; the phrase is Latin, left to right, the rest Arabic */
 .fl-radio{position:absolute;inset-block-start:8px;inset-inline-start:8px;z-index:5;inline-size:min(340px,calc(100% - 16px));max-block-size:calc(100% - 16px);overflow:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:8px;padding-block:12px;padding-inline:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-align:start;letter-spacing:0;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+/* a card that scrolls over the scene never has a wholly opaque ground: Chromium takes the full length of its content for covered
+   and leaves the canvas undrawn there, a dark rectangle below the card (seen under the walk-around's card on a phone, ق202) */
+.fl-walk-card,.fl-radio,.fl-stage .fl-card{background:color-mix(in srgb,var(--panel) 98.5%,transparent)}
 .fl-radio[hidden]{display:none}
 .fl-radio-card{display:grid;gap:8px}
 .fl-radio-head{display:flex;align-items:center;gap:8px}
@@ -303,7 +342,7 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-radio-k{font-weight:600;color:var(--muted)}
 .fl-radio-why{color:var(--info)}
 /* the talk key and its result stay in sight at the foot of the card while the calls above it scroll (a phone on its side) */
-.fl-radio-tx{position:sticky;inset-block-end:0;z-index:1;display:grid;gap:4px;padding-block:8px 4px;background:var(--panel)}
+.fl-radio-tx{position:sticky;inset-block-end:-12px;z-index:1;display:grid;gap:4px;padding-block:8px 4px;background:var(--panel)}
 .fl-radio-ptt{min-block-size:56px;font-size:16px;font-weight:600;background:var(--accent);color:var(--accent-ink);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .fl-radio-ptt[data-on]{background:var(--warn);border-color:var(--warn);box-shadow:inset 0 0 0 3px #fff}
 .fl-radio-st{color:var(--muted);min-block-size:1.6em}
@@ -315,7 +354,7 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-radio-li-h{color:var(--muted)}
 .fl-radio-li-en{font-family:"IBM Plex Mono",monospace;text-align:start;overflow-wrap:anywhere}
 .fl-radio-li-why{color:var(--warn)}
-@media (max-height:420px){.fl-walk-card{inline-size:min(300px,calc(100% - 16px));gap:6px;padding-block:8px}.fl-walk-head h3{font-size:15px}.fl-walk-svg{inline-size:64px;block-size:auto}}
+@media (max-height:420px){.fl-walk-card{inline-size:clamp(256px,calc(50% - 14px),300px);max-block-size:calc(100% - 78px);gap:6px;padding-block:8px;padding-inline:10px}.fl-walk-check,.fl-walk-why,.fl-walk-st,.fl-walk-seen p{line-height:1.5}.fl-walk-acts{--wp:8px;gap:4px}.fl-walk-acts .btn{min-inline-size:44px;flex:1 1 auto;padding-inline:6px;font-size:14px}.fl-walk-head h3{font-size:15px}.fl-walk-svg{inline-size:64px;block-size:auto}}
 /* the walk-around's covers still on (review B-3): their count on the walk button */
 .fl-ib[data-left]{position:relative}
 .fl-ib[data-left]::after{content:attr(data-left);position:absolute;inset-block-start:-6px;inset-inline-end:-6px;min-inline-size:18px;block-size:18px;padding-inline:4px;border-radius:9px;background:var(--warn);color:var(--bg);font-size:12px;line-height:18px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
@@ -329,8 +368,9 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-mis-lock{color:var(--muted);font-size:14px}
 .fl-sub-nav{margin-block:12px 4px}
 .fl-start[data-sub="missions"],.fl-start[data-sub="brief"],.fl-start[data-sub="logbook"]{max-inline-size:760px}
-.fl-start h2:focus{outline:none}
-.fl-start h2:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+/* a heading that takes the focus by script (a new screen, a card, the debrief: where the reading starts) is not a control: no ring
+   on it (ق203); the next Tab lands on the first control, which has its own */
+.fl-start :is(h2,h3)[tabindex="-1"]:focus,.fl-app :is(h2,h3)[tabindex="-1"]:focus{outline:none}
 /* the ladder: one row per mission (number, title and the line under it, the best grade and the attempts); a locked one is dimmed */
 .fl-ladder h2,.fl-brief h2{margin:0 0 4px;font-size:22px}
 .fl-ladder > p{margin:0 0 12px}
@@ -373,6 +413,7 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-stage:has(.fl-ctl[data-yoke="start"]) .fl-mstack{inset-inline-start:auto;inset-inline-end:8px;align-items:flex-end}
 .fl-stage:has(> .fl-walk:not([hidden])) .fl-mstack,.fl-stage:has(> .fl-radio:not([hidden])) .fl-mstack{display:none}
 .fl-mstack .fl-chip{position:static;margin:0;max-inline-size:100%}
+.fl-mstack:has(> .fl-chip:not(:empty):not([hidden])) .fl-mt-p{display:none}   /* the chip under the bar says it */
 .fl-mtop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-inline-size:100%;padding-block:6px;padding-inline:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);font-size:15px;line-height:1.45}
 .fl-mtop:empty{display:none}
 .fl-mt-ph{font-weight:700;color:var(--accent)}
@@ -386,6 +427,10 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-coach[hidden]{display:none}
 .fl-co-k{flex:none}
 .fl-app[data-mission] .fl-toast{inset-block-start:auto;inset-block-end:calc(2 * var(--ct,44px) + 16px)}
+/* while the radio card or the walk-around is open the news come at the foot of the side column (of the screen, upright), not over
+   the card's words and keys (ق203) */
+.fl-app[data-fly]:has(> .fl-stage > :is(.fl-radio,.fl-walk):not([hidden])) .fl-toast{position:fixed;inset-block-start:auto;inset-block-end:calc(8px + env(safe-area-inset-bottom));inset-inline:8px;max-inline-size:calc(100% - 16px)}
+@media (orientation:landscape){.fl-app[data-fly]:has(> .fl-stage > :is(.fl-radio,.fl-walk):not([hidden])) .fl-toast{inset-inline-end:auto;margin-inline:0;max-inline-size:calc(max(240px,min(34vw,340px)) - 16px);font-size:14px}}
 /* the start page's screens (#missions, #mission-<id>, #logbook) show from their top, below the sticky header (base.css 72px) */
 #flight{scroll-margin-block-start:72px}
 /* the side panel: the phases, the open lists, the securing's covers, the restart */
@@ -404,7 +449,6 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-debrief[hidden]{display:none}
 .fl-db-box{display:grid;gap:10px;inline-size:min(640px,100%);max-block-size:100%;overflow:auto;overscroll-behavior:contain;padding-block:18px;padding-inline:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);text-align:start}
 .fl-db-box h2{margin:0;font-size:20px}
-.fl-db-box h2:focus{outline:none}
 .fl-db-box p{margin:0}
 .fl-db-self{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
 .fl-db-self .btn{min-block-size:52px}
@@ -426,21 +470,24 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-db-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:4px}
 .fl-db-btns .btn{min-block-size:44px;min-inline-size:96px}
 @media (orientation:landscape) and (max-height:480px){
-  /* a phone on its side: the levers take the start side's height and the rudder strip sits over the glareshield (its top at
-     46 % of the stage's height less 44 px), so the stack goes past the levers, stops short of the yoke pad's column and stays
-     above the rudder strip: the top bar is one row (the phase over the item, «خذني إليه» beside them), and while the coach
-     speaks the chip steps aside (the side panel and the coach say what matters then) */
-  .fl-mstack{gap:4px;inset-inline-start:calc(2 * 8px + 2 * 44px + 6px);max-inline-size:calc(100% - (2 * 8px + 2 * 44px + 6px) - (3 * 8px + 44px) - clamp(104px,32vmin,176px))}
+  /* a phone on its side: the mission's bar goes past the levers. From the seat the bar, the chip and the coach are one row at the
+     foot, over the yokes and the pedals (ق201): the windshield stays free, the runway on final too, and the displays; taps go
+     through all but «خذني إليه». From outside they are at the top, short of the pad's column (the rudder strip has the foot). The
+     phase over the item, «خذني إليه» beside them; the chip says «متوقف»; while the coach speaks only «خذني إليه» stays, beside the
+     line (the side panel shows the phase and the item) */
+  .fl-stage[data-cam="cockpit"] .fl-mstack,.fl-mstack:has(> .fl-coach:not([hidden])){flex-direction:row;align-items:center}
+  .fl-mstack{inset-inline-start:calc(2 * 8px + 2 * 44px + 6px);max-inline-size:calc(100% - (2 * 8px + 2 * 44px + 6px) - (3 * 8px + 44px) - clamp(104px,32vmin,176px))}
   .fl-stage:has(.fl-ctl[data-yoke="start"]) .fl-mstack{inset-inline-start:auto;inset-inline-end:calc(2 * 8px + 2 * 44px + 6px)}
-  .fl-mtop{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;font-size:13px;line-height:1.35;padding-block:3px;padding-inline:10px}
-  .fl-mt-ph,.fl-mt-it,.fl-mt-p{grid-column:1}
-  .fl-mt-p{justify-self:start}
-  .fl-mt-take{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:13px;padding-inline:10px}
-  .fl-mt-it{-webkit-line-clamp:1}
-  .fl-mstack .fl-chip{font-size:13px;padding-block:2px}
-  .fl-coach{font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
+  .fl-stage[data-cam="cockpit"] .fl-mstack{inset-block-start:auto;inset-block-end:8px;max-inline-size:calc(100% - (2 * 8px + 2 * 44px + 6px) - 8px)}
+  .fl-mtop{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;min-inline-size:0;font-size:13px;line-height:1.35;padding-block:2px;padding-inline:10px}
+  .fl-mt-ph,.fl-mt-it{grid-column:1}
+  .fl-mt-p{display:none}
+  .fl-mt-take{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:13px;padding-inline:10px}
+  .fl-mstack .fl-chip{flex:none;font-size:13px;padding-block:2px}
+  .fl-stage[data-cam="cockpit"] .fl-mstack .fl-chip{max-inline-size:36%;border-radius:14px;line-height:1.35}   /* a long state on two lines, not the pilot's item on three */
+  .fl-coach{flex:0 1 auto;min-inline-size:0;font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
   .fl-co-t{flex:1;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  .fl-mstack:has(> .fl-coach:not([hidden])) > .fl-chip{display:none}
+  .fl-mstack:has(> .fl-coach:not([hidden])) > .fl-chip,.fl-mstack:has(> .fl-coach:not([hidden])) .fl-mtop:not(:has(.fl-mt-take)),.fl-mstack:has(> .fl-coach:not([hidden])) .fl-mtop > :not(.fl-mt-take){display:none}
   /* in a mission the toast stays between the levers and the yoke pad's column (each 2 x 44 px + gaps from the stage's edge), and
      the view buttons take two rows, so the side panel (the phase, the lists) keeps more than two rows of its own */
   .fl-app[data-mission] .fl-toast{inset-inline:calc(2 * 8px + 2 * 44px + 6px + 4px);max-inline-size:calc(100% - 2 * (2 * 8px + 2 * 44px + 6px + 4px))}

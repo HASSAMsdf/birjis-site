@@ -133,6 +133,19 @@ function paidRuns() {
     });
     ok(v.ok, `${tag} ${what} shows from its top: header ends at ${v.hb}, back link at ${v.back}, heading ${v.h}–${v.hbot} (window ${v.vh})`);
   }
+  // the start cards: none stretched far past its words beside a taller one (free flight, with its seven starts, has its own row)
+  async function cards(pg, tag) {
+    const c = await ev(pg, () => [...document.querySelectorAll('.fl-cards > .card')].map((e) => { const r = e.getBoundingClientRect(), last = Math.max(...[...e.children].map((x) => x.getBoundingClientRect().bottom)); return { t: e.querySelector('h3').textContent, w: Math.round(r.width), empty: Math.round(r.bottom - last - parseFloat(getComputedStyle(e).paddingBottom)) }; }));
+    ok(c.length === 5 && c.every((x) => x.empty < 120) && c[4].w >= 1.9 * c[0].w, `${tag} the start cards' empty room under their words: ${c.map((x) => x.empty).join(', ')} px; free flight ${c[4].w} px wide, the others ${c[0].w}`);
+  }
+  // a heading that took the focus by script shows no ring (ق203); the control the next Tab lands on does
+  async function noRing(pg, tag, what) {
+    const f = await ev(pg, () => { const e = document.activeElement, c = getComputedStyle(e); return { tag: e.tagName, id: e.id, ring: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 }; });
+    ok(/^H[23]$/.test(f.tag) && !f.ring, `${tag} ${what}: the focus on ${f.tag}${f.id ? '#' + f.id : ''}, a ring on it ${f.ring}`);
+    await pg.keyboard.press('Tab');
+    const n = await ev(pg, () => { const e = document.activeElement, c = getComputedStyle(e); return { tag: e.tagName, ring: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 }; });
+    ok(/^(A|BUTTON|INPUT)$/.test(n.tag) && n.ring, `${tag} ${what}: the next Tab on ${n.tag}, a ring on it ${n.ring}`);
+  }
   // a toast in a mission over none of the flight controls' overlay parts
   async function toastClear(pg, tag, when) {
     const t = await ev(pg, () => {
@@ -179,9 +192,10 @@ function paidRuns() {
     const pg = await open({ w: 1280, h: 800, paid: true });
     await pg.waitForSelector('[data-card="missions"] a[href="#missions"]', { timeout: 30000 });
     const st = await ev(pg, () => ({ cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), locks: document.querySelectorAll('.fl-start .locked').length, ck: 0 }));
-    ok(JSON.stringify(st.cards) === JSON.stringify(['القمرة', 'المهمات', 'رحلة كاملة', 'طيران حر', 'دفتر الطيار']) && !st.locks && pg._ck === 0,
+    ok(JSON.stringify(st.cards) === JSON.stringify(['القمرة', 'المهمات', 'رحلة كاملة', 'دفتر الطيار', 'طيران حر']) && !st.locks && pg._ck === 0,
       `${tag} start cards: ${st.cards.join(' · ')}; locks ${st.locks}; /api/cockpit/1 asked ${pg._ck} times on the start screen`);
     await shot(pg, `m-start-${tag}`);
+    await cards(pg, tag);
 
     // ---- the ladder, by a real click
     await pg.click('[data-card="missions"] a[href="#missions"]');
@@ -192,6 +206,7 @@ function paidRuns() {
     ok(!(await small(pg, 'a.fl-mis')).length, `${tag} ladder rows are 44 px or more`);
     await shot(pg, `m-ladder-${tag}`);
     await seen(pg, tag, 'the ladder');
+    await noRing(pg, tag, 'the ladder');
 
     // ---- the briefing of mission 0
     await pg.click('a.fl-mis[data-mission="m0_walkaround"]');
@@ -247,6 +262,7 @@ function paidRuns() {
     ok(d0.d.step === 'self' && d0.self === 3 && d0.focus === 'flDbT' && d0.paused && d0.inert.length === 1 && d0.inert[0] === 'fl-debrief',
       `${tag} the debrief opens: «كيف كان طيرانك؟» with ${d0.self} answers, focus #${d0.focus}, the flight paused, not inert: ${d0.inert.join(',')}`);
     ok(!(await small(pg, '.fl-debrief .btn')).length, `${tag} debrief buttons are 44 px or more`);
+    await noRing(pg, tag, 'the debrief');
     // the debrief stays modal through a resize (review P6C-1): the window through the portrait width (the rotate message at 500x800)
     // and back keeps the flight controls off and the focus in the debrief, and P (the pause key) does not start the flight under it
     await pg.setViewportSize({ width: 500, height: 800 }); await pg.waitForTimeout(700);
@@ -289,6 +305,12 @@ function paidRuns() {
     ok(lb.hash === '#logbook' && /الفحص الخارجي/.test(lb.text), `${tag} the logbook screen lists the mission`);
     await shot(pg, `m-logbook-${tag}`);
     await seen(pg, tag, 'the logbook');
+    if (tag === '1280x800') {   // upright on a phone the missions' names keep two or three words a line (they were one word a line); the table scrolls
+      await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(300);
+      const nm = await ev(pg, () => { const t = document.querySelector('.fl-log-wrap'), w = [...document.querySelectorAll('.fl-log-t tbody th')].map((e) => e.getBoundingClientRect().width); return { w: Math.round(Math.min(...w)), page: document.documentElement.scrollWidth - document.documentElement.clientWidth, in: t.getBoundingClientRect().right <= innerWidth && t.getBoundingClientRect().left >= 0 }; });
+      ok(nm.w >= 120 && nm.page <= 0 && nm.in, `390x844 the logbook: the missions' column ${nm.w} px, the page scrolls sideways by ${nm.page} px`);
+      await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(300);
+    }
 
     // ---- mission 1: the top bar, the checklist panel, «خذني إليه», the coach
     ok(await ev(pg, () => window.__flight.mission.start('m1_start')), `${tag} __flight.mission.start("m1_start")`);
@@ -353,6 +375,7 @@ function paidRuns() {
     await pg.waitForSelector('.fl-mcard[data-card="missions"] a[href="#missions"]', { timeout: 30000 });
     ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the start cards do not scroll sideways`);
     await shot(pg, `m-start-${tag}`);
+    await cards(pg, tag);
     await pg.tap('.fl-mcard[data-card="missions"] a[href="#missions"]');
     await pg.waitForSelector('.fl-ladder', { timeout: 30000 });
     ok(await ev(pg, () => location.hash === '#missions'), `${tag} a tap on the missions card opens #missions`);
@@ -423,6 +446,75 @@ function paidRuns() {
     await shot(pg, `m-logbook-${tag}`);
     await seen(pg, tag, 'the logbook');
     clean(pg, tag);
+    await pg.context().close();
+  }
+
+  // ================================================================ a phone on its side, on final: the windshield is free (ق201)
+  // the runway's place on the screen from the frame's own camera (__flight.flight.view, walk_view.js project) against the boxes of
+  // the mission's bar, the coach, the rudder strip and the toast
+  {
+    const { project } = await import(path.join(ROOT, 'site/v2/flight/walk_view.js'));
+    const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world.json'), 'utf8')), A = W.airports[0], rwy = A.runways.find((r) => r.ids.includes('27'));
+    const y = A.elev_ft * FT, hw = rwy.width_m / 2, corners = [rwy.a, rwy.b].flatMap(([x, z]) => [[x, y, z - hw], [x, y, z + hw]]);
+    const pg = await open({ w: 844, h: 390, touch: true, paid: true });
+    await ev(pg, () => window.__flight.mission.start('m5c_xwind'));
+    await pg.waitForFunction('window.__flight.ready && window.__flight.state().fly.world.pending === 0', null, { timeout: 90000 }).catch(() => {});
+    await ev(pg, () => window.__sim.pause());
+    for (const [w, h] of [[844, 390], [740, 360], [915, 412], [667, 375]]) {
+      const tag = `${w}x${h}`;
+      await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(900);
+      const boxes = (hideTools) => ev(pg, (hide) => {
+        const t = document.querySelector('.fl-ctl-toggle button, button.fl-ctl-toggle, .fl-ctl [data-act="toggle"]'), hidden = () => ![...document.querySelectorAll('.fl-ctl-pad')].some((e) => e.getBoundingClientRect().width > 0);
+        if (t && hidden() !== hide) t.click();
+        const st = document.querySelector('.fl-stage').getBoundingClientRect(), R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - st.left, t: r.top - st.top, r: r.right - st.left, b: r.bottom - st.top }; };
+        const F = window.__flight.flight, on = (q) => [...document.querySelectorAll(q)].filter((e) => e.getBoundingClientRect().width > 0).map((e) => ({ name: e.className.split(' ')[0], ...R(e) }));
+        return { view: { eye: F.view.eye, quat: F.view.quat, fov: F.view.fov }, w: st.width, h: st.height, cam: document.querySelector('.fl-stage').dataset.cam, tools: !hidden(), take: !!document.querySelector('.fl-mtop [data-take]'),
+          cov: [...document.querySelectorAll('.fl-hitlayer button')].filter((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!r.width || x <= st.left || x >= st.right || y <= st.top || y >= st.bottom) return false; const h = document.elementFromPoint(x, y); return !(h && h.closest('.fl-hitlayer')); }).length,
+          els: on('.fl-mtop, .fl-mstack .fl-chip, .fl-coach, .fl-ctl-rudrow, .fl-toast[data-on]'), pad: on('.fl-ctl-pad')[0] || null };
+      }, hideTools);
+      const judge = (b, when) => {
+        const ps = corners.map((c) => project(b.view, { w: b.w, h: b.h }, c)).filter((q) => q.front), rw = { l: Math.min(...ps.map((q) => q.x)), r: Math.max(...ps.map((q) => q.x)), t: Math.min(...ps.map((q) => q.y)), b: Math.max(...ps.map((q) => q.y)) };
+        const over = b.els.filter((e) => e.l < rw.r + 24 && e.r > rw.l - 24 && e.t < rw.b + 24 && e.b > rw.t - 24).map((e) => e.name);
+        const inSky = b.els.filter((e) => e.t < 0.3 * b.h).map((e) => `${e.name} at ${Math.round(e.t)}`);
+        ok(b.cam === 'cockpit' && ps.length === 4 && rw.l > 0 && rw.r < b.w && rw.t > 0 && b.els.some((e) => e.name === 'fl-mtop') && !over.length && !inSky.length,
+          `${tag} on final ${when}: the runway at ${Math.round(rw.l)}–${Math.round(rw.r)}, ${Math.round(rw.t)}–${Math.round(rw.b)} of ${Math.round(b.w)}x${Math.round(b.h)}; over it or within 24 px: ${over.join(', ') || 'none'}; above the glareshield: ${inSky.join(', ') || 'none'} (take ${b.take})`);
+      };
+      const shown = await boxes(false);
+      judge(shown, 'with the tools');
+      const bar = shown.els.find((e) => e.name === 'fl-mtop'), hits = shown.els.filter((e) => e.name === 'fl-ctl-rudrow' && e.l < bar.r && bar.l < e.r && e.t < bar.b && bar.t < e.b).length;
+      ok(shown.tools && bar.r <= shown.w && bar.b <= shown.h && !hits && shown.cov === 0, `${tag} the mission's bar inside the stage, off the rudder strip; hit buttons of the panel under the overlays at their centres: ${shown.cov}`);
+      // the way out and the icons take two rows at most (three at 740x360), and the longest state beside the bar leaves the pilot's
+      // item a line of its own (it was one word a line)
+      const nar = await ev(pg, () => {
+        const rows = new Set([...document.querySelectorAll('.fl-fbar button')].filter((e) => e.getBoundingClientRect().width > 0).map((e) => Math.round(e.getBoundingClientRect().top + e.getBoundingClientRect().height / 2)));
+        const c = document.querySelector('.fl-mstack .fl-chip'), t = c.textContent; c.textContent = 'على الأرض · فرامل الوقوف مشدودة';
+        const it = document.querySelector('.fl-mt-it').getBoundingClientRect(), b = document.querySelector('.fl-mtop').getBoundingClientRect(), q = c.getBoundingClientRect(); c.textContent = t;
+        return { rows: rows.size, item: Math.round(it.width), bar: Math.round(b.height), chip: `${Math.round(q.width)}x${Math.round(q.height)}`, small: [...document.querySelectorAll('.fl-fbar button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && (r.width < 43.9 || r.height < 43.9); }).length };
+      });
+      ok(nar.rows <= 2 && !nar.small && nar.item >= 90 && nar.bar <= 60, `${tag} the way out and the icons on ${nar.rows} rows, all 44 px or more; beside the longest state (${nar.chip}) the bar is ${nar.bar} px high and its item ${nar.item} px wide`);
+      if (w === 844) await shot(pg, `m-final-${tag}`);
+      const off = await boxes(true);
+      judge(off, 'with the tools hidden');
+      ok(!off.tools, `${tag} «أدوات» hid the tools`);
+      await boxes(false);
+    }
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(700);
+    // the settings opened while a control's card is open come over it (they opened under it)
+    await pg.tap('.fl-mtop [data-take]');
+    await pg.waitForFunction(() => { const c = document.querySelector('.fl-card:not([hidden])'); return !!c && c.getBoundingClientRect().height > 40; }, null, { timeout: 20000 }).catch(() => {});
+    const card0 = await ev(pg, () => { const c = document.querySelector('.fl-card:not([hidden])'); return c ? Math.round(c.getBoundingClientRect().height) : 0; });
+    const pre = await ev(pg, () => { const p = document.querySelector('.fl-presets').getBoundingClientRect(); return Math.round(p.height); });
+    ok(pre >= 44 && pre <= 57, `844x390 with the card open the view buttons take one row (${pre} px), the card has the rest`);
+    await pg.tap('[data-set]'); await pg.waitForTimeout(400);
+    const top = await ev(pg, () => { const f = document.querySelector('.fl-set'), r = f && f.getBoundingClientRect(), h = r && document.elementFromPoint(r.left + r.width / 2, Math.min(r.bottom, window.innerHeight) - 20); return { set: !!r, on: !!(h && h.closest('.fl-set')), card: !!document.querySelector('.fl-card:not([hidden])') }; });
+    ok(card0 > 40 && top.set && top.on && !top.card, `844x390 «خذني إليه» opened a card of ${card0} px; the settings opened then are on top ${top.on}, the card left open ${top.card}`);
+    await pg.tap('[data-set]'); await pg.waitForTimeout(200);
+    // from outside the bar's words keep a line of their own beside the chip (they were one word a line)
+    await ev(pg, () => window.__flight.flight.cycleCamera()); await pg.waitForTimeout(700);
+    const ext = await ev(pg, () => { const b = document.querySelector('.fl-mtop').getBoundingClientRect(), st = document.querySelector('.fl-stage').getBoundingClientRect(), it = document.querySelector('.fl-mt-it'); return { cam: document.querySelector('.fl-stage').dataset.cam, w: Math.round(b.width), t: Math.round(b.top - st.top), item: it ? Math.round(it.getBoundingClientRect().width) : null }; });
+    ok(ext.cam === 'chase' && ext.t < 20 && (ext.item == null || ext.item >= 90), `844x390 from outside the bar at ${ext.t} px from the top, ${ext.w} px wide, its item's line ${ext.item} px`);
+    await shot(pg, 'm-final-chase-844x390');
+    clean(pg, '844x390 final');
     await pg.context().close();
   }
 

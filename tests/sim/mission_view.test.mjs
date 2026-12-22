@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { makeParams } from "../../sim/params.js";
 import { unlocked, createMission } from "../../sim/mission.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, listName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -46,6 +46,25 @@ test("the ladder: every graded mission, the first open on an empty logbook, a lo
   assert.ok(!arDigits.test(one), "Latin digits only");
 });
 
+test("the crosswind missions share one title: where it stands alone the wind goes with it (ق203)", () => {
+  const x = MISSIONS.missions.filter((m) => m.weather && m.weather.wind), kt = P.v("game.mission.xwind_kt");
+  assert.equal(x.length, 4);
+  assert.equal(new Set(x.map((m) => m.title_ar)).size, 1, "one title");
+  for (const k of [0, 1, 2]) assert.equal(new Set(x.map((m) => missionName(P, m)[k])).size, 4, "four names: " + ["HTML", "English", "Arabic"][k]);
+  assert.ok(missionName(P, x[1])[0].endsWith(`<bdi dir="ltr">${kt[1]} kt</bdi>`) && missionName(P, x[1])[2].endsWith(`${kt[1]} kt`) && missionName(P, x[1])[1].endsWith(`${kt[1]} kt`));
+  assert.ok(/بلا ريح/.test(missionName(P, x[0])[0]) && !/0 kt/.test(missionName(P, x[0])[0]));
+  assert.deepEqual(missionName(P, def("m3_takeoff")), [def("m3_takeoff").title_ar, def("m3_takeoff").title_en, def("m3_takeoff").title_ar]);
+  // the debrief of the first of them: its own name and the next one's are not the same words
+  const h = debriefHTML({ def: x[0], result: { points: 90, grade: "B", criteria: [] }, step: "result", P, next: x[1] });
+  const heading = /<h2[^>]*>([^]*?)<\/h2>/.exec(h)[1], next = /data-db-next[^>]*>([^]*?)<\/button>/.exec(h)[1];
+  assert.ok(next.includes(`<bdi dir="ltr">${kt[1]} kt</bdi>`), next);
+  assert.notEqual(heading.replace("التقييم: ", ""), next.replace("التالي: ", ""));
+  assert.match(h, new RegExp(`data-en="Next: [^"]*, ${kt[1]} kt"`));
+  // the ladder's lock names the one before with its wind
+  const lad = ladderHTML({ missions: MISSIONS, P, summary: null, isOpen: (id) => id === "m0_walkaround" });
+  assert.ok(lad.includes(`بعد «${x[1].title_ar} <bdi dir="ltr">${kt[1]} kt</bdi>»`));
+});
+
 test("the briefing: the subscriber's goal or a placeholder, the weather, three criteria with their rows' numbers, the aids", () => {
   const d = def("m3_takeoff");
   const setup = createMission({ P, missions: MISSIONS, structure: CHECKLISTS, world: WORLD, id: d.id }).setup();
@@ -76,6 +95,11 @@ test("the briefing: the subscriber's goal or a placeholder, the weather, three c
   assert.match(h2, /data-en="Placeholder goal"/);
   const h3 = briefHTML({ def: w, P, setup: su, qnh_inhg: 29.92 });
   assert.ok(h3.includes(`<bdi dir="ltr">${P.v("game.mission.xwind_kt")[2]} kt</bdi>`), "m5c's wind speed");
+  // a wind from the north is 360 on every report, never 000 (000 is calm)
+  for (const [deg, txt] of [[0, "360°"], [360, "360°"], [359.7, "360°"], [5, "005°"], [90, "090°"]]) {
+    const hw = briefHTML({ def: w, P, setup: { ...su, wind: { ...su.wind, dir_deg: deg, kt: 10 } }, qnh_inhg: 29.92 });
+    assert.ok(hw.includes(`<bdi dir="ltr">${txt}</bdi>`) && !hw.includes(">000°"), `the wind from ${deg}: ${txt}`);
+  }
 });
 
 test("the rules: every criterion a briefing can name has its numbers from the rows, no free number", () => {
@@ -177,4 +201,9 @@ test("the mission screens' code says no sentence of the paid walk-around or radi
   }
   // the places still read as places, with their numbers in <bdi>
   for (const tp of ["final_2nm_27", "downwind_27"]) { const [ar, en] = placeOf(tp); assert.match(ar, /<bdi[^>]*>27<\/bdi>/); assert.match(en, /27/); }
+});
+
+test("the criteria not listed are counted as Arabic counts: one, two, 3 to 10, 11 and more", () => {
+  const w = (n) => moreWords(n).replace(/<[^>]*>/g, "");
+  assert.deepEqual([1, 2, 3, 10, 11].map(w), ["ومعيار آخر يظهر", "ومعياران آخران يظهران", "و3 معايير أخرى تظهر", "و10 معايير أخرى تظهر", "و11 معياراً آخر يظهر"]);
 });

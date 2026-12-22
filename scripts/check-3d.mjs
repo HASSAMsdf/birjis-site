@@ -31,7 +31,8 @@ for (const [w, h, name] of [[390, 844, "phone"], [1440, 900, "desktop"]]) {
   if (name === "phone") {
     const cat = JSON.parse(fs.readFileSync(path.join(ROOT, "content/catalog/parts.json"))).parts.map((p) => p.id), have = new Set(r.nodes);
     const missing = cat.filter((id) => !have.has(id)); console.log(`named part nodes: ${r.nodes.length}; catalog parts missing from the model: ${missing.length ? missing.join(", ") : "none"}`); if (missing.length) bad++;
-    fs.writeFileSync(path.join(ROOT, "content/c172/model-nodes.json"), JSON.stringify({ generated_by: "npm run check:3d", model: "procedural (site/v2/viewer/model.js)", nodes: r.nodes.sort(), geometry: r.geo }, null, 1) + "\n");
+    const nodes = path.join(ROOT, "content/c172/model-nodes.json"), tmp = path.join(ROOT, "build/model-nodes.json.tmp");   // one move, so a check that runs beside this one (CHECK_JOBS) never reads half a file
+    fs.mkdirSync(path.dirname(tmp), { recursive: true }); fs.writeFileSync(tmp, JSON.stringify({ generated_by: "npm run check:3d", model: "procedural (site/v2/viewer/model.js)", nodes: r.nodes.sort(), geometry: r.geo }, null, 1) + "\n"); fs.renameSync(tmp, nodes);
   }
   await pg.close();
 }

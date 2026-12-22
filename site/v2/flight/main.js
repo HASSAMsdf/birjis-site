@@ -62,7 +62,7 @@ import { radioCardHTML, radioLogHTML, sayText, AR as RADIO_AR } from "./radio_vi
 import { createMission, unlocked, resolveRef } from "../../../sim/mission.js";
 import { createLogbook } from "./logbook.js";
 import { logbookHTML } from "./logbook_view.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, PHASE_AR } from "./mission_view.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, missionName, PHASE_AR } from "./mission_view.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -282,15 +282,15 @@ function missionCards() {
   const misBody = !GATED ? WAIT_HTML : PAID ? `<p class="fl-mc-k">أنجزت ${ltrN(done)} من ${ltrN(MIS.length)}</p><a class="btn" href="#missions" data-nav data-en="Open the missions">افتح المهمات</a>` : lockHTML("المهمات", "fl-mlock");
   const fullBody = !GATED ? WAIT_HTML : !PAID ? lockHTML("الرحلة الكاملة", "fl-mlock")
     : fullOpen ? `<a class="btn" href="#mission-${FULL_ID}" data-nav data-en="Briefing">الإيجاز</a>`
-    : `<p class="fl-mis-lock"><span aria-hidden="true">🔒</span> تُفتح بعد «${esc(after ? after.title_ar : "")}» بدرجة <bdi dir="ltr">${esc((full && full.unlock && full.unlock.min_grade) || "C")}</bdi> أو أعلى.</p><a class="btn ghost" href="#missions" data-nav>المهمات</a>`;
+    : `<p class="fl-mis-lock"><span aria-hidden="true">🔒</span> تُفتح بعد «${after ? missionName(P, after)[0] : ""}» بدرجة <bdi dir="ltr">${esc((full && full.unlock && full.unlock.min_grade) || "C")}</bdi> أو أعلى.</p><a class="btn ghost" href="#missions" data-nav>المهمات</a>`;
   const t = book ? book.summary.total : null;
   const logBody = !GATED ? WAIT_HTML : !PAID ? lockHTML("دفتر الطيار", "fl-mlock")
     : `<p class="fl-mc-k">${t && t.n ? `${ltrN(t.n)} رحلة · ${ltrN(t.landings)} هبوط` : "لم تطر بعد على هذا الجهاز"}</p><a class="btn" href="#logbook" data-nav data-en="Open the logbook">افتح الدفتر</a>`;
   return [
     `<section class="card fl-mcard" data-card="missions" aria-labelledby="flMisT"><h3 id="flMisT" data-en="Missions">المهمات</h3><p class="muted">سلّم من مهمات قصيرة: الفحص الخارجي، التشغيل، التاكسي، الإقلاع، دورة المطار، الريح الجانبية، الأعطال، ورحلة بين مطارين. لكل مهمة إيجاز ومدرّب وقائمة فحص تؤشّر نفسها، وتقييم بمعايير الاختبار العملي.</p>${misBody}</section>`,
     `<section class="card fl-mcard" data-card="full" aria-labelledby="flFullT"><h3 id="flFullT" data-en="Full flight">رحلة كاملة</h3><p class="muted">${esc(full ? full.title_ar : "")}: من الجولة حول الطائرة وتشغيلها إلى الإقلاع ودورة المطار والهبوط ثم إيقافها وتأمينها، بكل القوائم.</p>${fullBody}</section>`,
-    freeCard(),
     `<section class="card fl-mcard" data-card="logbook" aria-labelledby="flLogT"><h3 id="flLogT" data-en="Pilot logbook">دفتر الطيار</h3><p class="muted">كل رحلة بساعات المحرك والطيران ومرات الهبوط، وأفضل درجة لكل مهمة، محفوظة في هذا المتصفح.</p>${logBody}</section>`,
+    freeCard(),   // last, over the whole row (flight.css): its seven starts make it much taller than the others
   ];
 }
 const ltrN = (n) => `<bdi dir="ltr">${nf.format(Number(n) || 0)}</bdi>`;
@@ -316,7 +316,7 @@ function renderStart(o = {}) {
     body = `${back("#", "البداية", "Start")}${ladderHTML({ missions: MISSIONS, P, summary: sum, isOpen })}`;
   } else if (sub === "logbook") {
     let book = null; try { book = BOOK.read(); } catch {}
-    const titles = Object.fromEntries(MISSIONS.missions.map((m) => [m.id, m.title_ar]));
+    const titles = Object.fromEntries(MISSIONS.missions.map((m) => [m.id, missionName(P, m)[2]]));
     body = `${back("#", "البداية", "Start")}${logbookHTML(book, { titles, order: MISSIONS.missions.map((m) => m.id) })}`;
   } else if (sub === "brief") {
     const id = misHash(location.hash, "mission"), def = misById.get(id), sets = createSettings().get(), attempt = attemptOf(id);
@@ -426,7 +426,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
 <label class="fl-var"><span>اللوحة</span> ${varSel}</label></div>`;
   app.innerHTML = `${bar}
 <div class="fl-presets" role="group" aria-label="زاوية النظر"></div>
-<div class="fl-stage" dir="ltr"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div>${MDEF ? `<div class="fl-mstack"><div class="fl-mtop" dir="rtl" lang="ar" role="group" aria-label="المهمة الآن"></div><div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div><p class="fl-coach" dir="rtl" lang="ar" role="status" aria-live="polite" hidden></p></div>`
+<div class="fl-stage" dir="ltr"${FLY ? ' data-cam="cockpit"' : ""}><div class="fl-hitlayer"></div><div class="fl-uiroot"></div>${MDEF ? `<div class="fl-mstack"><div class="fl-mtop" dir="rtl" lang="ar" role="group" aria-label="المهمة الآن"></div><div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div><p class="fl-coach" dir="rtl" lang="ar" role="status" aria-live="polite" hidden></p></div>`
     : FLY ? '<div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div>' : ""}</div>
 <div class="fl-panel">${MDEF ? '<section class="fl-mpanel" aria-label="المهمة"></section>' : ""}<div class="fl-modesroot"${MDEF ? " hidden" : ""}></div><p class="fl-small">${esc(P.notice)}</p></div><div class="fl-dock"></div>${MDEF ? `
 <div class="fl-debrief" role="dialog" aria-modal="true" aria-labelledby="flDbT" hidden><div class="fl-db-box"></div></div>` : ""}${FLY ? `
@@ -798,7 +798,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   // the yoke's sensitivity, invert, volume, mute, time of day, quality) and the panel's version (the cockpit's own key, not a flight setting)
   function openSettings() {
     if (S.setForm || !S.fly) return;
-    S.ui.closeSheet(); S.ctl.closeSheet();
+    S.ui.closeSheet(); S.ui.closeCard(); S.ctl.closeSheet();   // the card too: it lay over the settings, which seemed not to open
     S.setForm = settingsForm(app.querySelector(".fl-dock"), S.settings, { onClose: closeSettings });
     const el = S.setForm.el;
     el.setAttribute("role", "dialog");
@@ -996,6 +996,15 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     }
     if (force || logSig !== S.radioLogSig) { S.radioLogSig = logSig; S.radioEl.querySelector("[data-rlog]").innerHTML = radioLogHTML(log, S.radioTexts); }
   }
+  // the chosen call's phrase in sight above the talk key (ق204): on a phone the calls fill the card, and the phrase to say lay under
+  // the key; the card scrolls by as little as shows the phrase with its meaning, never past the phrase's own top
+  function radioShowSay() {
+    const el = S.radioEl, say = el.querySelector(".fl-radio-say"), tx = el.querySelector(".fl-radio-tx"), end = el.querySelector(".fl-radio-ar") || say;
+    if (!say || !tx) return;
+    const r = el.getBoundingClientRect(), a = say.getBoundingClientRect().top - r.top - 8, below = end.getBoundingClientRect().bottom + 6 - Math.min(tx.getBoundingClientRect().top, r.bottom);
+    if (below > 0) el.scrollTop += Math.min(below, a);
+    else if (a < 0) el.scrollTop += a;
+  }
   function radioPress(b) {
     if (S.radioPtt) return;
     S.radioPtt = true; S.radioTap = true; if (b) b.dataset.on = "";
@@ -1010,7 +1019,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function radioOpen() {
     if (!S.radio || S.radioOpen) return false;
     if (S.walkUI && S.walkUI.isOpen) walkClose();
-    S.ui.closeSheet(); closeSettings();
+    S.ui.closeSheet(); closeSettings(); hushToasts();   // the news told before the card opened are not read over it (ق203)
     S.radioOpen = true; S.radioEl.hidden = false; syncCoachShown();
     radioContext(true);
     modesOnce().then((m) => { S.radioTexts = (m && m.flight_radio) || null; if (C === S && S.radioOpen) radioPaint(true); });
@@ -1029,7 +1038,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function radioClick(e) {
     const b = e.target.closest("button"); if (!b || !S.radioEl.contains(b)) return;
     if ("rclose" in b.dataset) { radioClose(); return; }
-    if (b.dataset.rcall) { S.radio.select(b.dataset.rcall === S.radio.selected ? null : b.dataset.rcall); S.radioResult = null; radioPaint(true); return; }
+    if (b.dataset.rcall) { S.radio.select(b.dataset.rcall === S.radio.selected ? null : b.dataset.rcall); S.radioResult = null; radioPaint(true); radioShowSay(); return; }
     if ("rtower" in b.dataset) { S.towerOpen = !S.towerOpen; radioContext(true); S.radioResult = null; radioPaint(true); }
   }
   // ---- the mission (Phase 6, core 1, ق173–ق176): sim/mission.js through the hook on this loop (hook.mission: the page drives it
@@ -1421,7 +1430,11 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function toasts(events, extra = []) {   // extra: the flight model's toasts in flight (flyNews), already parts
     if (S.fly && (S.crash || S.rotate)) { if (told) hushToasts(); return; }
     const msgs = [...extra], names = [], off = [];
+    // the standby battery taken up and let go within one frame's events (the master switched, a fast step): not news, and not a toast
+    // that says both (ق203); more than two changes: the last one
+    const sb = events.filter((ev) => ev.kind === "stby"), sbNet = sb.length % 2 ? sb[sb.length - 1] : null;
     for (const ev of events) {
+      if (ev.kind === "stby" && ev !== sbNet) continue;
       if (ev.kind === "annun") {
         const n = String(ev.name || "");
         if (!ev.on) { off.push(n); const i = names.indexOf(n); if (i >= 0) names.splice(i, 1); }

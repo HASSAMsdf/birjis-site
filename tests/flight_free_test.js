@@ -370,25 +370,51 @@ let LAST_ERRS = [];
     const sm = await small();
     ok(ra.n > 5 && ra.hidden.length === 0 && !sm.length, `844x390: ${ra.n - ra.hidden.length} of ${ra.n} hit buttons answer at their centre (under the overlay: ${ra.hidden.join(', ') || 'none'}); controls under 44 px: ${sm.join(', ') || 'none'}`);
     await pg.screenshot({ path: path.join(SHOTS, `free-phone-landscape-844x390.png`) });
-    // ---- the «slower than real time» badge (ق161): frames made slow on purpose (each animation frame first blocks 120 ms: the loop
-    // then runs 8 steps, 67 ms of flight, in about 140 ms), then back to normal
+    // ---- the «slower than real time» badge (ق161, ق200), twice: with the test holding the frame clock (each frame comes when the test
+    // asks for it and says how long after the last one: what the badge does is then the page's own arithmetic, on any host), then on
+    // the real clock, judged against the pace the page really had
     const slowRead = () => ev(pg, () => { const b = document.querySelector('[data-slow]'), r = b.getBoundingClientRect(), bar = document.querySelector('.fl-fbar').getBoundingClientRect();
       return { slow: window.__flight.state().fly.slow, hidden: b.hidden, shown: !b.hidden && r.width > 0, text: b.textContent, en: b.dataset.en, role: b.getAttribute('role'),
         inBar: r.left >= bar.left - 1 && r.right <= bar.right + 1 && r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1, t: window.__sim.state().t }; });
-    const sw0 = await slowRead();
-    await ev(pg, () => { window.__slowOn = true; const busy = () => { if (!window.__slowOn) return; const t = performance.now(); while (performance.now() - t < 120) {} requestAnimationFrame(busy); }; requestAnimationFrame(busy); });
-    await pg.waitForTimeout(1000);
-    const sw1 = await slowRead();
-    await pg.waitForTimeout(2500);
+    await ev(pg, () => {   // the clock: requestAnimationFrame of the page keeps the callbacks, clk.run([ms, …]) plays one frame per entry
+      const c = (window.__clk = { raf: window.requestAnimationFrame, q: [], t: 0, seen: [] });
+      window.requestAnimationFrame = (f) => { c.q.push(f); return 1e9 + c.q.length; };
+      const badge = document.querySelector('[data-slow]');
+      c.run = (list) => { const out = []; for (const ms of list) { c.t += ms; for (const f of c.q.splice(0)) f(c.t); out.push(!badge.hidden); } return out; };
+      c.free = () => { window.requestAnimationFrame = c.raf; for (const f of c.q.splice(0)) c.raf.call(window, f); };
+    });
+    await pg.waitForFunction(() => window.__clk.q.length > 0, null, { timeout: 30000, polling: 50 });
+    const rep = (n, ms) => Array(n).fill(ms), first = (a) => a.indexOf(true) + 1;
+    const clk = await ev(pg, ({ warm, ...runs }) => {
+      const c = window.__clk; c.t = performance.now();
+      window.__sim.pause(); c.run([16]); window.__sim.resume();   // a pause forgets the pace before it (the frames the host gave)
+      const out = { warm: c.run(warm) };
+      for (const [k, list] of Object.entries(runs)) { const t0 = window.__sim.state().t; out[k] = c.run(list); out[k + '_s'] = window.__sim.state().t - t0; }
+      return out;
+    }, { warm: rep(12, 50),
+      real: rep(44, 50),                                        // 2.2 s at 20 frames a second: 6 steps of 1/120 s a frame, real time
+      edge: rep(32, 72),                                        // 2.3 s of 72 ms frames: 8 steps (66.7 ms), 0.93 of real time: over game.slow_ratio
+      hitch: [...rep(10, 140), ...rep(12, 50), ...rep(10, 140), ...rep(12, 50)],   // 1.4 s slow (1.9 s as the half-second window sees it), 0.6 s fine, twice: never game.slow_s in a row
+      slow: rep(20, 140) });                                    // 2.8 s of 140 ms frames: 8 steps, 0.48 of real time
     const sw2 = await slowRead();
     await pg.screenshot({ path: path.join(SHOTS, `free-slow-badge-844x390.png`) });
-    await ev(pg, () => { window.__slowOn = false; });
-    await pg.waitForTimeout(1500);
-    const sw3 = await slowRead();
-    ok(sw0.hidden && !sw0.slow && sw1.hidden, `844x390 the slow badge: hidden at the phone's own pace, and still hidden 1 s into the slow frames (the ratio must stay low for game.slow_s)`);
-    ok(sw2.shown && sw2.slow && /أبطأ من الحقيقي/.test(sw2.text) && /slower than real time/i.test(sw2.en) && sw2.role === 'status' && sw2.inBar,
-      `844x390 after 3.5 s of 120 ms frames the badge «${sw2.text}» (${sw2.en}) shows in the flight bar (role ${sw2.role}, inside the bar ${sw2.inBar}); flight time ${r1(sw2.t - sw1.t, 100)} s in 2.5 s`);
-    ok(sw3.hidden && !sw3.slow, `844x390 the frames fast again: the badge gone after 1.5 s`);
+    const back = await ev(pg, (l) => window.__clk.run(l), rep(12, 50)), sw3 = await slowRead();
+    ok(!clk.real.includes(true) && !clk.edge.includes(true) && !clk.hitch.includes(true) && Math.abs(clk.real_s - 2.2) < 0.02 && Math.abs(clk.edge_s / 2.304 - 0.926) < 0.02,
+      `844x390 the slow badge on a held clock: hidden for ${r1(clk.real_s, 100)} s of flight in 2.2 s (50 ms frames), hidden at ${r1(clk.edge_s / 2.304, 100)} of real time (72 ms frames), hidden over two slow spells of 1.4 s with a break (shown in ${[clk.real, clk.edge, clk.hitch].map((x) => x.filter(Boolean).length).join(' / ')} frames)`);
+    // the row's 2 s: the 15th frame of 140 ms is the first at or past them (14 × 0.14 = 1.96 s, 15 × 0.14 = 2.1 s)
+    ok(first(clk.slow) === 15 && clk.slow.slice(14).every(Boolean) && sw2.shown && sw2.slow && /أبطأ من الحقيقي/.test(sw2.text) && /slower than real time/i.test(sw2.en) && sw2.role === 'status' && sw2.inBar,
+      `844x390 140 ms frames (${r1(clk.slow_s, 100)} s of flight in 2.8 s): the badge «${sw2.text}» (${sw2.en}) from frame ${first(clk.slow)} (${r1(first(clk.slow) * 0.14, 100)} s, game.slow_s) on, in the flight bar (role ${sw2.role}, inside the bar ${sw2.inBar})`);
+    ok(first(back.map((x) => !x)) <= 11 && sw3.hidden && !sw3.slow, `844x390 the frames fast again: the badge gone after ${r1(first(back.map((x) => !x)) * 0.05, 100)} s (the pace is read over half a second)`);
+    // on the real clock: whatever the host's speed, the badge says what the pace was (between 0.85 and 0.95 of real time either is right)
+    const live = await ev(pg, () => new Promise((done) => {
+      window.__clk.free();
+      const b = document.querySelector('[data-slow]'), t0 = performance.now(), log = [];
+      const step = () => { const now = performance.now(); log.push([now, window.__sim.state().t, !b.hidden]); if (now - t0 < 5000 || log.length < 12) requestAnimationFrame(step); else done(log); };
+      requestAnimationFrame(step);
+    }));
+    { const end = live[live.length - 1], from = live.find((x) => end[0] - x[0] <= 3000), ratio = (end[1] - from[1]) / ((end[0] - from[0]) / 1000), n = live.length - 1;
+      ok(ratio >= 0.95 ? !end[2] : ratio <= 0.85 ? end[2] : true,
+        `844x390 on the real clock: ${r1(ratio, 100)} of real time over the last ${r1((end[0] - from[0]) / 1000)} s (${r1((n * 1000) / (end[0] - live[0][0]))} frames a second on this host), the badge ${end[2] ? 'shown' : 'hidden'}`); }
     // a larger phone on its side (915x412): the same, nothing under the overlay
     await pg.setViewportSize({ width: 915, height: 412 }); await pg.waitForTimeout(800);
     const rc = await reach(pg), sm2 = await small();

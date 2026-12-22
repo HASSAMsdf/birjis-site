@@ -161,7 +161,7 @@ test("walk_view: the projection, markers spread apart and out of the card, the d
   assert.notEqual(samplerSVG({ water: true }), samplerSVG({ water: false }));
   assert.ok(samplerSVG({ water: true }).includes("ellipse") && !samplerSVG().includes("ellipse"));
   const dip = dipstickSVG({ qt: 4, min: 5, max: 8 });
-  assert.match(dip, /MIN 5/); assert.match(dip, /MAX 8/); assert.match(dip, />4</); assert.ok(!AR.test(dip)); assert.match(dip, /dir="ltr"/);
+  assert.match(dip, /MIN 5/); assert.match(dip, /MAX 8/); assert.match(dip, />4</); assert.ok(!AR.test(dip)); assert.match(dip, / direction="ltr"/);   // the SVG attribute: dir does nothing on an <svg>
   assert.throws(() => dipstickSVG({ qt: "x", min: 5, max: 8 }), /numbers/);
 });
 

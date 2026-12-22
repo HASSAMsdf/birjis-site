@@ -59,7 +59,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
     await pg.route('**/api/cockpit/1', (r) => { ck++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ modes: STUB, facts: {} }) }); });
     const ev = (f, a) => pg.evaluate(f, a);
     const press = async (x, y) => { if (sz.touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
-    const pressSel = async (sel) => { const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
+    const pressSel = async (sel) => { await ev((q) => { const e = document.querySelector(q); if (e && e.closest('.fl-radio')) e.scrollIntoView({ block: 'center' }); }, sel); const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
     const frames = async (n = 3) => { const f0 = await ev(() => window.__flight.state().frames); await pg.waitForFunction((f) => window.__flight.state().frames >= f, f0 + n, { timeout: 30000 }).catch(() => {}); };
     const simT = () => ev(() => window.__sim.state().t);
     const shot = async (name) => { shotN++; await pg.screenshot({ path: path.join(SHOTS, `radio-${tag}-${shotN}-${name}.png`) }); };
@@ -123,6 +123,8 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       ok(s0.sel === 'taxi_req' && s0.pressed === 'true' && s0.say && s0.say.startsWith('Test call taxi_req ') && !/[{}]/.test(s0.say) && s0.say.includes('Sidra Ground') && s0.dir === 'ltr',
         `${tag} the taxi request chosen: the phrase «${s0.say}» (ltr, slots filled)`);
       ok(s0.ar.includes('نداء تجريبي taxi_req') && !/[{}]/.test(s0.ar) && s0.why.includes('سبب تجريبي taxi_req'), `${tag} its Arabic meaning and why (placeholders), slots filled`);
+      const p0 = await ev(() => { const el = document.querySelector('.fl-radio').getBoundingClientRect(), a = document.querySelector('.fl-radio-say').getBoundingClientRect(), k = document.querySelector('.fl-radio-tx').getBoundingClientRect(); return { top: Math.round(a.top - el.top), bottom: Math.round(a.bottom - el.top), key: Math.round(k.top - el.top), under: !!(document.elementFromPoint(el.left + el.width / 2, el.bottom - 5) || document.body).closest('.fl-radio-calls, .fl-radio-say, .fl-radio-ar, .fl-radio-why'), h: Math.round(el.height) }; });
+      ok(p0.top >= 0 && p0.bottom <= p0.key && !p0.under, `${tag} the phrase to say in sight above the talk key: at ${p0.top}–${p0.bottom}, the key's strip from ${p0.key} of ${p0.h} px, a call or its words peeping out under it ${p0.under}`);
       await shot('card');
       // ---- on the ATIS frequency: transmitted, not heard
       const h1 = await hold(1.4);
@@ -183,6 +185,18 @@ const ok = (c, m) => (c ? oks : fails).push(m);
         const x2 = await ev(() => ({ open: window.__flight.radio.isOpen, hidden: document.querySelector('.fl-radio').hidden }));
         ok(!x2.open && x2.hidden, `${tag} Escape closes the card`);
       }
+      // ---- the news and the card (ق203): a toast on show goes when the card opens; the news that come while it is open are read
+      // beside it, never over it
+      const news = () => ev(() => { const t = document.querySelector('.fl-toast[data-on]'), r = t && t.getBoundingClientRect(), c = document.querySelector('.fl-radio').getBoundingClientRect(); return r && r.width ? { text: t.textContent.slice(0, 60), over: r.left < c.right && c.left < r.right && r.top < c.bottom && c.top < r.bottom, inside: r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, at: [r.left, r.top, r.right, r.bottom].map(Math.round) } : null; });
+      const shown = () => pg.waitForFunction('document.querySelector(".fl-toast[data-on]")', null, { timeout: 15000, polling: 20 }).catch(() => {});
+      await pg.waitForFunction('!document.querySelector(".fl-toast[data-on]")', null, { timeout: 15000 }).catch(() => {});
+      await ev(() => { window.__flight.set('master_bat', 'OFF'); window.__flight.set('master_alt', 'OFF'); }); await shown();
+      const n0 = await ev(() => { const on = () => !!document.querySelector('.fl-toast[data-on]'), before = on(); window.__flight.radio.open(); return { before, after: on(), open: window.__flight.radio.isOpen }; });
+      ok(n0.before && n0.open && !n0.after, `${tag} a toast on show as the card opens: shown before ${n0.before}, after ${n0.after}`);
+      await ev(() => { window.__flight.set('master_bat', 'ON'); window.__flight.set('master_alt', 'ON'); }); await shown();
+      const n1 = await news();
+      ok(n1 && !n1.over && n1.inside, `${tag} news with the card open: ${n1 ? `the toast at ${n1.at}, over the card ${n1.over}, on the screen ${n1.inside}` : 'no toast'}`);
+      await shot('news');
     } catch (x) { ok(false, `${tag} threw: ${String(x && x.stack || x).slice(0, 400)}`); }
     ok(!errs.length, `${tag}: no console or page error ${errs.slice(0, 3).join(' | ')}`);
     ok(!far.length, `${tag}: no request to another host ${far.slice(0, 3).join(' ')}`);

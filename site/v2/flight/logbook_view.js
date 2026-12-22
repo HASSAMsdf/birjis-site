@@ -2,7 +2,7 @@
 // attempts, the hours and the stamp; the totals; the last flights; the old app's rows; a note for a key that could not be read.
 // No DOM needed to build it (Node tests call logbookHTML); renderLogbook(el, ...) puts it in an element. Arabic UI words are
 // here (public UI labels); every value from storage is escaped; numbers, grades, dates and identifiers are Latin in
-// <bdi dir="ltr">. The page passes the mission titles (public, data/missions.json) as { id: Arabic title }.
+// <bdi dir="ltr">. The page passes the mission titles (public, data/missions.json; mission_view.js missionName) as { id: Arabic title }.
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const NF1 = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
@@ -11,7 +11,7 @@ const hrs = (h) => ltr(NF1.format(Number(h) || 0));
 const num = (n) => ltr(NF0.format(Number(n) || 0));
 const GRADE_CLS = { S: "s", A: "a", B: "b", C: "c" };
 const grade = (g) => (g && GRADE_CLS[g] ? `<span class="fl-log-g fl-log-g-${GRADE_CLS[g]}">${ltr(g)}</span>` : `<span class="fl-log-g fl-log-g-none" aria-label="بلا درجة">—</span>`);
-const title = (titles, id) => (titles && typeof titles[id] === "string" && titles[id] ? esc(titles[id]) : `مهمة ${ltr(id)}`);
+const title = (titles, id) => (titles && typeof titles[id] === "string" && titles[id] ? esc(titles[id]).replace(/\d+ kt\b/, ltr) : `مهمة ${ltr(id)}`);   // a crosswind mission's wind, «… 10 kt»
 const stars = (n) => `<span class="fl-log-stars" aria-label="${n} من 3 نجوم">${[0, 1, 2].map((i) => `<span class="${i < n ? "on" : ""}" aria-hidden="true">★</span>`).join("")}</span>`;
 
 // the words of the old app's rows (sim/logbook.js legacyRows)

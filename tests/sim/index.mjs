@@ -1,7 +1,7 @@
 // The Node suite of the live cockpit's pure modules: every *.test.mjs in this folder.
 //
 // `node tests/sim/index.mjs` (check.sh; also `cd tests/sim && node index.mjs`) runs the files in parallel child processes
-// (node:test's run(), one process per file, cores − 1 at a time) and prints one TAP report with the usual totals; the exit
+// (node:test's run(), one process per file, cores − 1 at a time, or BIRJIS_SIM_JOBS) and prints one TAP report with the usual totals; the exit
 // code is 1 when any test fails. The tests are pure and deterministic and none shares a file with another, so the order
 // does not matter; the time does: one after the other the suite takes over 2 minutes since the F10 calibration and the
 // F12 autopilot tests (decision ق112).
@@ -23,7 +23,7 @@ if (process.env.NODE_TEST_CONTEXT || process.env.BIRJIS_SIM_SERIAL) {
   const { tap } = await import("node:test/reporters");
   const stream = run({
     files: files.map((f) => fileURLToPath(new URL(f, dir))),
-    concurrency: Math.max(1, os.availableParallelism() - 1),
+    concurrency: Number(process.env.BIRJIS_SIM_JOBS) || Math.max(1, os.availableParallelism() - 1),   // CHECK_JOBS=3 ./check.sh sets 1: the suite is one step among others
   });
   stream.on("test:fail", (ev) => {
     if (!ev.todo && !ev.skip) process.exitCode = 1;
