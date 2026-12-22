@@ -127,16 +127,27 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-ctl-rud .fl-ctl-cap{inset-inline:auto 8px;inset-block-start:50%;translate:0 -50%}
 .fl-ctl:not([data-ground]) .fl-ctl-brk{display:none}
 .fl-ctl[data-brakes*="L"] [data-hold="brakeL"],.fl-ctl[data-brakes*="R"] [data-hold="brakeR"],.fl-ctl[data-brakes="LR"] [data-hold="brakes"]{background:var(--con);border-color:var(--accent)}
-/* a short stage (a phone on its side): the bottom is the panel and the 3D yoke, so the rudder strip goes over the glareshield,
-   beside the levers and clear of the pad (its foot at 46 % of the stage's height, on the glareshield: the panel's hit buttons
-   there start further in, under the compass and the displays' bezels) */
-@container fl-ctl (max-height:520px) and (min-width:480px){
-  .fl-ctl-rudrow{inset-block-end:auto;inset-block-start:calc(46cqb - var(--ct));inset-inline-start:calc(2 * var(--cg) + var(--clev));inset-inline-end:calc(3 * var(--cg) + var(--ct) + var(--cpad));max-inline-size:300px;margin-inline:0 auto}
-  .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline-start:calc(3 * var(--cg) + var(--ct) + var(--cpad));inset-inline-end:calc(2 * var(--cg) + var(--clev));margin-inline:auto 0}
+/* a short stage (a phone on its side): from the seat the bottom is the panel and the 3D yoke, so the rudder strip goes over the
+   glareshield, beside the levers and clear of the pad (its foot at 46 % of the stage's height, on the glareshield: the panel's hit
+   buttons there start further in, under the compass and the displays' bezels), and it starts where the glareshield does: about a
+   third of the stage's height from its middle, past the windshield's post and the side window (ق201). From outside there is no
+   glareshield: the strip is at the foot, off the aircraft and the runway */
+@container fl-ctl (max-height:520px) and (min-width:400px){
+  .fl-ctl-rudrow{--crs:max(2 * var(--cg) + var(--clev),50cqi - 32.5cqb);inset-block-end:auto;inset-block-start:calc(46cqb - var(--ct));inset-inline-start:var(--crs);inset-inline-end:calc(3 * var(--cg) + var(--ct) + var(--cpad));max-inline-size:300px;margin-inline:0 auto}
+  .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline-start:calc(3 * var(--cg) + var(--ct) + var(--cpad));inset-inline-end:var(--crs);margin-inline:auto 0}
+  .fl-ctl-rud{min-inline-size:72px}
+  .fl-stage:not([data-cam="cockpit"]) .fl-ctl-rudrow,.fl-stage:not([data-cam="cockpit"]) .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-block-start:auto;inset-block-end:var(--cg);inset-inline:calc(2 * var(--cg) + var(--clev));margin-inline:auto}
 }
 @container fl-ctl (max-width:479px){
-  .fl-ctl-body{--cbot:var(--crow)}
   .fl-ctl-pad,.fl-ctl-knob{--cpad:clamp(96px,calc(33cqi - 2 * var(--cg)),140px)}   /* the pad stays in its third of the width */
+}
+/* a small phone on its side (667x375: a stage of 427 px): the strip under the pad, not beside it */
+@container fl-ctl (max-height:520px) and (min-width:400px) and (max-width:479px){
+  .fl-stage[data-cam="cockpit"] .fl-ctl-rudrow{inset-block-start:max(46cqb - var(--ct),33cqi - var(--cg) + 4px);inset-inline-end:var(--cg)}
+  .fl-stage[data-cam="cockpit"] .fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline-start:var(--cg);inset-inline-end:var(--crs)}
+}
+@container fl-ctl ((max-width:399px) or ((max-width:479px) and (min-height:521px))){
+  .fl-ctl-body{--cbot:var(--crow)}
   .fl-ctl-rudrow,.fl-ctl[data-yoke="start"] .fl-ctl-rudrow{inset-inline:var(--cg);max-inline-size:none}
 }
 /* the mixture and parking brake sheet: in the dock (ق57), over the mode panel, never over the stage */
@@ -377,6 +388,7 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-stage:has(.fl-ctl[data-yoke="start"]) .fl-mstack{inset-inline-start:auto;inset-inline-end:8px;align-items:flex-end}
 .fl-stage:has(> .fl-walk:not([hidden])) .fl-mstack,.fl-stage:has(> .fl-radio:not([hidden])) .fl-mstack{display:none}
 .fl-mstack .fl-chip{position:static;margin:0;max-inline-size:100%}
+.fl-mstack:has(> .fl-chip:not(:empty):not([hidden])) .fl-mt-p{display:none}   /* the chip under the bar says it */
 .fl-mtop{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;max-inline-size:100%;padding-block:6px;padding-inline:12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--ink);font-size:15px;line-height:1.45}
 .fl-mtop:empty{display:none}
 .fl-mt-ph{font-weight:700;color:var(--accent)}
@@ -429,21 +441,23 @@ a.fl-mis:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .fl-db-btns{display:flex;flex-wrap:wrap;gap:8px;margin-block-start:4px}
 .fl-db-btns .btn{min-block-size:44px;min-inline-size:96px}
 @media (orientation:landscape) and (max-height:480px){
-  /* a phone on its side: the levers take the start side's height and the rudder strip sits over the glareshield (its top at
-     46 % of the stage's height less 44 px), so the stack goes past the levers, stops short of the yoke pad's column and stays
-     above the rudder strip: the top bar is one row (the phase over the item, «خذني إليه» beside them), and while the coach
-     speaks the chip steps aside (the side panel and the coach say what matters then) */
-  .fl-mstack{gap:4px;inset-inline-start:calc(2 * 8px + 2 * 44px + 6px);max-inline-size:calc(100% - (2 * 8px + 2 * 44px + 6px) - (3 * 8px + 44px) - clamp(104px,32vmin,176px))}
+  /* a phone on its side: the mission's bar goes past the levers. From the seat the bar, the chip and the coach are one row at the
+     foot, over the yokes and the pedals (ق201): the windshield stays free, the runway on final too, and the displays; taps go
+     through all but «خذني إليه». From outside they are at the top, short of the pad's column (the rudder strip has the foot). The
+     phase over the item, «خذني إليه» beside them; the chip says «متوقف»; while the coach speaks only «خذني إليه» stays, beside the
+     line (the side panel shows the phase and the item) */
+  .fl-stage[data-cam="cockpit"] .fl-mstack,.fl-mstack:has(> .fl-coach:not([hidden])){flex-direction:row;align-items:center}
+  .fl-mstack{inset-inline-start:calc(2 * 8px + 2 * 44px + 6px);max-inline-size:calc(100% - (2 * 8px + 2 * 44px + 6px) - (3 * 8px + 44px) - clamp(104px,32vmin,176px))}
   .fl-stage:has(.fl-ctl[data-yoke="start"]) .fl-mstack{inset-inline-start:auto;inset-inline-end:calc(2 * 8px + 2 * 44px + 6px)}
-  .fl-mtop{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;font-size:13px;line-height:1.35;padding-block:3px;padding-inline:10px}
-  .fl-mt-ph,.fl-mt-it,.fl-mt-p{grid-column:1}
-  .fl-mt-p{justify-self:start}
-  .fl-mt-take{grid-column:2;grid-row:1 / span 3;align-self:center;font-size:13px;padding-inline:10px}
-  .fl-mt-it{-webkit-line-clamp:1}
-  .fl-mstack .fl-chip{font-size:13px;padding-block:2px}
-  .fl-coach{font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
+  .fl-stage[data-cam="cockpit"] .fl-mstack{inset-block-start:auto;inset-block-end:8px;max-inline-size:calc(100% - (2 * 8px + 2 * 44px + 6px) - 8px)}
+  .fl-mtop{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;min-inline-size:0;font-size:13px;line-height:1.35;padding-block:2px;padding-inline:10px}
+  .fl-mt-ph,.fl-mt-it{grid-column:1}
+  .fl-mt-p{display:none}
+  .fl-mt-take{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:13px;padding-inline:10px}
+  .fl-mstack .fl-chip{flex:none;font-size:13px;padding-block:2px}
+  .fl-coach{flex:0 1 auto;min-inline-size:0;font-size:13px;line-height:1.45;padding-block:5px;padding-inline:10px}
   .fl-co-t{flex:1;min-inline-size:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  .fl-mstack:has(> .fl-coach:not([hidden])) > .fl-chip{display:none}
+  .fl-mstack:has(> .fl-coach:not([hidden])) > .fl-chip,.fl-mstack:has(> .fl-coach:not([hidden])) .fl-mtop:not(:has(.fl-mt-take)),.fl-mstack:has(> .fl-coach:not([hidden])) .fl-mtop > :not(.fl-mt-take){display:none}
   /* in a mission the toast stays between the levers and the yoke pad's column (each 2 x 44 px + gaps from the stage's edge), and
      the view buttons take two rows, so the side panel (the phase, the lists) keeps more than two rows of its own */
   .fl-app[data-mission] .fl-toast{inset-inline:calc(2 * 8px + 2 * 44px + 6px + 4px);max-inline-size:calc(100% - 2 * (2 * 8px + 2 * 44px + 6px + 4px))}

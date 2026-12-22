@@ -443,6 +443,64 @@ function paidRuns() {
     await pg.context().close();
   }
 
+  // ================================================================ a phone on its side, on final: the windshield is free (ق201)
+  // the runway's place on the screen from the frame's own camera (__flight.flight.view, walk_view.js project) against the boxes of
+  // the mission's bar, the coach, the rudder strip and the toast
+  {
+    const { project } = await import(path.join(ROOT, 'site/v2/flight/walk_view.js'));
+    const W = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/world.json'), 'utf8')), A = W.airports[0], rwy = A.runways.find((r) => r.ids.includes('27'));
+    const y = A.elev_ft * FT, hw = rwy.width_m / 2, corners = [rwy.a, rwy.b].flatMap(([x, z]) => [[x, y, z - hw], [x, y, z + hw]]);
+    const pg = await open({ w: 844, h: 390, touch: true, paid: true });
+    await ev(pg, () => window.__flight.mission.start('m5c_xwind'));
+    await pg.waitForFunction('window.__flight.ready && window.__flight.state().fly.world.pending === 0', null, { timeout: 90000 }).catch(() => {});
+    await ev(pg, () => window.__sim.pause());
+    for (const [w, h] of [[844, 390], [740, 360], [915, 412], [667, 375]]) {
+      const tag = `${w}x${h}`;
+      await pg.setViewportSize({ width: w, height: h }); await pg.waitForTimeout(900);
+      const boxes = (hideTools) => ev(pg, (hide) => {
+        const t = document.querySelector('.fl-ctl-toggle button, button.fl-ctl-toggle, .fl-ctl [data-act="toggle"]'), hidden = () => ![...document.querySelectorAll('.fl-ctl-pad')].some((e) => e.getBoundingClientRect().width > 0);
+        if (t && hidden() !== hide) t.click();
+        const st = document.querySelector('.fl-stage').getBoundingClientRect(), R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - st.left, t: r.top - st.top, r: r.right - st.left, b: r.bottom - st.top }; };
+        const F = window.__flight.flight, on = (q) => [...document.querySelectorAll(q)].filter((e) => e.getBoundingClientRect().width > 0).map((e) => ({ name: e.className.split(' ')[0], ...R(e) }));
+        return { view: { eye: F.view.eye, quat: F.view.quat, fov: F.view.fov }, w: st.width, h: st.height, cam: document.querySelector('.fl-stage').dataset.cam, tools: !hidden(), take: !!document.querySelector('.fl-mtop [data-take]'),
+          cov: [...document.querySelectorAll('.fl-hitlayer button')].filter((e) => { const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!r.width || x <= st.left || x >= st.right || y <= st.top || y >= st.bottom) return false; const h = document.elementFromPoint(x, y); return !(h && h.closest('.fl-hitlayer')); }).length,
+          els: on('.fl-mtop, .fl-mstack .fl-chip, .fl-coach, .fl-ctl-rudrow, .fl-toast[data-on]'), pad: on('.fl-ctl-pad')[0] || null };
+      }, hideTools);
+      const judge = (b, when) => {
+        const ps = corners.map((c) => project(b.view, { w: b.w, h: b.h }, c)).filter((q) => q.front), rw = { l: Math.min(...ps.map((q) => q.x)), r: Math.max(...ps.map((q) => q.x)), t: Math.min(...ps.map((q) => q.y)), b: Math.max(...ps.map((q) => q.y)) };
+        const over = b.els.filter((e) => e.l < rw.r + 24 && e.r > rw.l - 24 && e.t < rw.b + 24 && e.b > rw.t - 24).map((e) => e.name);
+        const inSky = b.els.filter((e) => e.t < 0.3 * b.h).map((e) => `${e.name} at ${Math.round(e.t)}`);
+        ok(b.cam === 'cockpit' && ps.length === 4 && rw.l > 0 && rw.r < b.w && rw.t > 0 && b.els.some((e) => e.name === 'fl-mtop') && !over.length && !inSky.length,
+          `${tag} on final ${when}: the runway at ${Math.round(rw.l)}–${Math.round(rw.r)}, ${Math.round(rw.t)}–${Math.round(rw.b)} of ${Math.round(b.w)}x${Math.round(b.h)}; over it or within 24 px: ${over.join(', ') || 'none'}; above the glareshield: ${inSky.join(', ') || 'none'} (take ${b.take})`);
+      };
+      const shown = await boxes(false);
+      judge(shown, 'with the tools');
+      const bar = shown.els.find((e) => e.name === 'fl-mtop'), hits = shown.els.filter((e) => e.name === 'fl-ctl-rudrow' && e.l < bar.r && bar.l < e.r && e.t < bar.b && bar.t < e.b).length;
+      ok(shown.tools && bar.r <= shown.w && bar.b <= shown.h && !hits && shown.cov === 0, `${tag} the mission's bar inside the stage, off the rudder strip; hit buttons of the panel under the overlays at their centres: ${shown.cov}`);
+      if (w === 844) await shot(pg, `m-final-${tag}`);
+      const off = await boxes(true);
+      judge(off, 'with the tools hidden');
+      ok(!off.tools, `${tag} «أدوات» hid the tools`);
+      await boxes(false);
+    }
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(700);
+    // the settings opened while a control's card is open come over it (they opened under it)
+    await pg.tap('.fl-mtop [data-take]');
+    await pg.waitForFunction(() => { const c = document.querySelector('.fl-card:not([hidden])'); return !!c && c.getBoundingClientRect().height > 40; }, null, { timeout: 20000 }).catch(() => {});
+    const card0 = await ev(pg, () => { const c = document.querySelector('.fl-card:not([hidden])'); return c ? Math.round(c.getBoundingClientRect().height) : 0; });
+    await pg.tap('[data-set]'); await pg.waitForTimeout(400);
+    const top = await ev(pg, () => { const f = document.querySelector('.fl-set'), r = f && f.getBoundingClientRect(), h = r && document.elementFromPoint(r.left + r.width / 2, Math.min(r.bottom, window.innerHeight) - 20); return { set: !!r, on: !!(h && h.closest('.fl-set')), card: !!document.querySelector('.fl-card:not([hidden])') }; });
+    ok(card0 > 40 && top.set && top.on && !top.card, `844x390 «خذني إليه» opened a card of ${card0} px; the settings opened then are on top ${top.on}, the card left open ${top.card}`);
+    await pg.tap('[data-set]'); await pg.waitForTimeout(200);
+    // from outside the bar's words keep a line of their own beside the chip (they were one word a line)
+    await ev(pg, () => window.__flight.flight.cycleCamera()); await pg.waitForTimeout(700);
+    const ext = await ev(pg, () => { const b = document.querySelector('.fl-mtop').getBoundingClientRect(), st = document.querySelector('.fl-stage').getBoundingClientRect(), it = document.querySelector('.fl-mt-it'); return { cam: document.querySelector('.fl-stage').dataset.cam, w: Math.round(b.width), t: Math.round(b.top - st.top), item: it ? Math.round(it.getBoundingClientRect().width) : null }; });
+    ok(ext.cam === 'chase' && ext.t < 20 && (ext.item == null || ext.item >= 90), `844x390 from outside the bar at ${ext.t} px from the top, ${ext.w} px wide, its item's line ${ext.item} px`);
+    await shot(pg, 'm-final-chase-844x390');
+    clean(pg, '844x390 final');
+    await pg.context().close();
+  }
+
   // ================================================================ desktop, a subscriber with every mission open (a seeded summary)
   {
     const tag = '1280x800 missions';

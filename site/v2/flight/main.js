@@ -426,7 +426,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
 <label class="fl-var"><span>اللوحة</span> ${varSel}</label></div>`;
   app.innerHTML = `${bar}
 <div class="fl-presets" role="group" aria-label="زاوية النظر"></div>
-<div class="fl-stage" dir="ltr"><div class="fl-hitlayer"></div><div class="fl-uiroot"></div>${MDEF ? `<div class="fl-mstack"><div class="fl-mtop" dir="rtl" lang="ar" role="group" aria-label="المهمة الآن"></div><div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div><p class="fl-coach" dir="rtl" lang="ar" role="status" aria-live="polite" hidden></p></div>`
+<div class="fl-stage" dir="ltr"${FLY ? ' data-cam="cockpit"' : ""}><div class="fl-hitlayer"></div><div class="fl-uiroot"></div>${MDEF ? `<div class="fl-mstack"><div class="fl-mtop" dir="rtl" lang="ar" role="group" aria-label="المهمة الآن"></div><div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div><p class="fl-coach" dir="rtl" lang="ar" role="status" aria-live="polite" hidden></p></div>`
     : FLY ? '<div class="fl-chip" dir="rtl" lang="ar" role="status" aria-live="polite"></div>' : ""}</div>
 <div class="fl-panel">${MDEF ? '<section class="fl-mpanel" aria-label="المهمة"></section>' : ""}<div class="fl-modesroot"${MDEF ? " hidden" : ""}></div><p class="fl-small">${esc(P.notice)}</p></div><div class="fl-dock"></div>${MDEF ? `
 <div class="fl-debrief" role="dialog" aria-modal="true" aria-labelledby="flDbT" hidden><div class="fl-db-box"></div></div>` : ""}${FLY ? `
