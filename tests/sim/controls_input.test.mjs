@@ -443,13 +443,17 @@ test("the cockpit's own sheet in flight (ق191): the yoke and the pedals held th
   assert.equal(m.state().auto, 0, "the auto-rudder is off while the foot is on the pedal");
   apply(sys, m.hand("pedals", [0, 0, 0], sys.sw));
   assert.ok(Math.abs(sys.sw["ctl.pedals"][0] - r0) < 1e-9, "let go: the trimmed rudder");
-  // a toe brake held through the auto-rudder's own writes
-  apply(sys, m.hand("pedals", [0, 1, 0], sys.sw));
-  const w = ticks(m, sys, 30, air).filter(([id]) => id === "pedals");
-  assert.ok(w.length > 5, "the auto-rudder writes the pedals meanwhile");
-  assert.ok(w.every(([, v]) => v[1] === 1 && v[2] === 0), "and keeps the held brake");
-  apply(sys, m.hand("pedals", [0, 0, 0], sys.sw));
-  assert.deepEqual(sys.sw["ctl.pedals"].slice(1), [0, 0]);
+  // each toe brake held through the auto-rudder's own writes: the left one, then the right one (AIR-1: the right one was in no test)
+  for (const [side, l, r] of [["left", 1, 0], ["right", 0, 1]]) {
+    ticks(m, sys, 30, { onGround: false, slip: 0 });
+    apply(sys, m.hand("pedals", [0, l, r], sys.sw));
+    assert.deepEqual(sys.sw["ctl.pedals"].slice(1), [l, r], `the ${side} brake at once`);
+    const w = ticks(m, sys, 30, air).filter(([id]) => id === "pedals");
+    assert.ok(w.length > 5, "the auto-rudder writes the pedals meanwhile");
+    assert.ok(w.every(([, v]) => v[1] === l && v[2] === r), `and keeps the held ${side} brake`);
+    apply(sys, m.hand("pedals", [0, 0, 0], sys.sw));
+    assert.deepEqual(sys.sw["ctl.pedals"].slice(1), [0, 0], `the ${side} brake let go`);
+  }
   assert.equal(m.hand("flaps", 10, sys.sw), null, "no other control goes through it");
 });
 
