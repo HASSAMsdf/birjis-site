@@ -202,7 +202,7 @@ function paidRuns() {
       return { hash: location.hash, goal: s.querySelector('.fl-br-goal').textContent, crit: [...s.querySelectorAll('.fl-br-crit li[data-crit]')].map((l) => l.dataset.crit), wx: [...s.querySelectorAll('.fl-br-wx dd')].map((d) => d.textContent),
         bdi: [...s.querySelectorAll('.fl-br-wx bdi, .fl-br-rule bdi')].every((x) => x.getAttribute('dir') === 'ltr'), aids: [...s.querySelectorAll('input[name=aids]')].map((i) => i.value + (i.checked ? '*' : '')), go: !!s.querySelector('[data-go]') };
     });
-    ok(br.hash === '#mission-m0_walkaround' && br.goal === 'هدف تجريبي للمهمة' && br.crit.length === 3 && br.wx.length === 4 && /inHg/.test(br.wx[1]) && br.bdi && br.aids.length === 3 && br.aids.includes('all*') && br.go && pg._ck === 1,
+    ok(br.hash === '#mission-m0_walkaround' && br.goal === 'هدف تجريبي للمهمة' && br.crit.length === 3 && br.wx.length === 5 && /inHg/.test(br.wx[1]) && /تصعد إلى الطائرة/.test(br.wx[4]) && br.bdi && br.aids.length === 3 && br.aids.includes('all*') && br.go && pg._ck === 1,
       `${tag} briefing: goal «${br.goal}», criteria ${br.crit.join(', ')}, weather ${br.wx.join(' | ')}, aids ${br.aids.join(' ')}, /api/cockpit/1 once (${pg._ck})`);
     ok(!(await small(pg, '.fl-br-lv, .fl-brief .btn')).length, `${tag} briefing targets are 44 px or more`);
     await shot(pg, `m-brief-${tag}`);
