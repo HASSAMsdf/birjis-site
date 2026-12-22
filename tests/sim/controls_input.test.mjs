@@ -422,6 +422,55 @@ test("a trimmed yoke and rudder are the rest: the pad and the strip add to them 
   assert.deepEqual(sys.sw["ctl.yoke"], [0.1, -0.05]);
 });
 
+test("the cockpit's own sheet in flight (ق191): the yoke and the pedals held there add to the trimmed rest and go back to it; a held rudder or toe brake is not written over by the auto-rudder", () => {
+  const { loop, hook } = rig();
+  hook.airStart();
+  hook.trim({ kias: 70, alt_ft: 3000 });
+  hook.pause();
+  const sys = loop.sys, y0 = sys.sw["ctl.yoke"].slice(), r0 = sys.sw["ctl.pedals"][0], air = { onGround: false, slip: 0.4 };
+  const m = createInputModel({ P, controls: CONTROLS, settings: { autoRudder: true, yokeSens: "low", invertPitch: true } });
+  // the yoke: at once, no curve and no inversion (a sheet's pad shows the wheel itself), held through the frames, then the rest exactly
+  apply(sys, m.hand("yoke", [0.3, -0.5], sys.sw));
+  assert.ok(near(sys.sw["ctl.yoke"][0], y0[0] + 0.3) && near(sys.sw["ctl.yoke"][1], y0[1] - 0.5), `rest + hand: ${sys.sw["ctl.yoke"]}`);
+  ticks(m, sys, 60, { onGround: false, slip: 0 });
+  assert.ok(near(sys.sw["ctl.yoke"][1], y0[1] - 0.5), "held: it stays");
+  apply(sys, m.hand("yoke", [0, 0], sys.sw));
+  assert.deepEqual(sys.sw["ctl.yoke"], y0, "let go: the trimmed yoke, not 0");
+  // the rudder: with the ball out the auto-rudder would step on it; the held rudder stays where the foot is
+  apply(sys, m.hand("pedals", [0.6, 0, 0], sys.sw));
+  ticks(m, sys, 90, air);
+  assert.ok(near(sys.sw["ctl.pedals"][0], r0 + 0.6), `the held rudder stays: ${sys.sw["ctl.pedals"][0]}`);
+  assert.equal(m.state().auto, 0, "the auto-rudder is off while the foot is on the pedal");
+  apply(sys, m.hand("pedals", [0, 0, 0], sys.sw));
+  assert.ok(Math.abs(sys.sw["ctl.pedals"][0] - r0) < 1e-9, "let go: the trimmed rudder");
+  // a toe brake held through the auto-rudder's own writes
+  apply(sys, m.hand("pedals", [0, 1, 0], sys.sw));
+  const w = ticks(m, sys, 30, air).filter(([id]) => id === "pedals");
+  assert.ok(w.length > 5, "the auto-rudder writes the pedals meanwhile");
+  assert.ok(w.every(([, v]) => v[1] === 1 && v[2] === 0), "and keeps the held brake");
+  apply(sys, m.hand("pedals", [0, 0, 0], sys.sw));
+  assert.deepEqual(sys.sw["ctl.pedals"].slice(1), [0, 0]);
+  assert.equal(m.hand("flaps", 10, sys.sw), null, "no other control goes through it");
+});
+
+test("a slow page (4 frames/s: 0.25 s of real time, 8 steps of flight a frame, ق191): the auto-rudder runs on the flight's time and the ball settles", () => {
+  const settle = (flightDt) => {
+    const { loop, hook } = rig();
+    hook.airStart();
+    hook.trim({ kias: 90, alt_ft: 3000 });
+    hook.pause();
+    const sys = loop.sys, m = createInputModel({ P, controls: CONTROLS, settings: { autoRudder: true } });
+    let worst = 0;
+    const run = (s, from) => { for (let i = 0; i < Math.round(s * 15); i++) { apply(sys, m.tick(0.25, { sw: sys.sw, onGround: false, slip: loop.ad ? loop.ad.slip : 0, flightDt }).sets); hook.step(8); if (i >= from * 15) worst = Math.max(worst, Math.abs(loop.ad.slip)); } };
+    apply(sys, m.hand("pedals", [0.6, 0, 0], sys.sw)); run(1.5, 9);
+    apply(sys, m.hand("pedals", [0, 0, 0], sys.sw)); run(12, 7);   // 7 s after the rudder is let go
+    return worst;
+  };
+  const good = settle(8 / 120), old = settle(null);
+  assert.ok(good < 0.15, `the ball after 7 s: at most ${good.toFixed(2)}`);
+  assert.ok(old > 3 * good, `(with the whole frame's time it swings on: ${old.toFixed(2)}, against ${good.toFixed(2)})`);
+});
+
 test("a frame without time (dt 0: the page's frames while the flight is paused, review F2): held keys and the auto-rudder write nothing", () => {
   const sys = sysRunning();
   const m = createInputModel({ P, controls: CONTROLS, settings: { autoRudder: true } });

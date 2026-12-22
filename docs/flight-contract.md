@@ -3191,8 +3191,6 @@ or shows them. `mission.current().control`, `assist.controlOf()`, the coach's `t
   through a turn upright and back: controls hidden, focus in the debrief; m0 boarded through `__flight.mission` with the
   walk-around still open: the walk-around closed, controls hidden. All four failed on the old build (81 ok, 4 failed).
 
-
-
 ## Phase 7, lane «phone»: the check pool, the slow badge's test, the phone's layout and the real texts (ق200–ق204)
 
 ### `check.sh` pool (ق200)
@@ -3255,3 +3253,42 @@ windOf(P, mission) → kt | null            missionName(P, mission) → [ar HTML
 - In a zoomed view the levers, the strip and the bar still lie over the zoomed panel («أدوات» hides all but the bar).
 - The site header's links are 33–42 px and the breadcrumb 21 px tall (`site/v2/base.css`, shared by the whole site).
 - The real texts were looked at by eye and measured on a local server; those pictures stay out of the repository.
+
+## Phase 7, lane air (ق190–ق194): every control operated in real flight
+
+### tests/lib/ck_drive.cjs (shared by flight_cockpit_test.js and flight_controls_air_test.js)
+`{ kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf }`: the
+way a player finds a control (its camera's view, its own hit button, else the group's or the near sheet, then the chooser). A tap
+on a view button is a tap outside: it closes an open sheet, so open the sheet after the view is chosen.
+`tools/flight/controls_check.mjs` exports `scenarios(c, ctx, pages)`, `loadCtx()`, `maker(ctx)`, `mfdPages(make)`, `SETTLE`: the steps the
+Node check judges, replayed as gestures by the flight test.
+
+### tests/flight_controls_air_test.js
+- `node tests/flight_controls_air_test.js [--write]`. Blocks: `main` (every row of 2017-2022, 1280x800, two pages at once), `live`
+  (held yoke, rudder and toe brake while the frames run), `react` (the aircraft some seconds later), `new` (2023+), `phone` (844x390,
+  touch), `lights` (night, from outside). `AIR_BLOCKS`, `AIR_IDS`, `AIR_CASES` run a part (the file is then neither checked nor
+  written); `FLIGHT_SHOTS` = the picture folder.
+- Every scenario starts from the same serialized flight (`cruise_3000`): `__sim.restore`, the gesture live, `__sim.pause` + `step` for the
+  time the consequence needs, `CE.judge()` of `tools/flight/controls_expect.mjs`. After every step: not on the ground, not crashed; after
+  every row: no console or page error.
+- `docs/controls-air-check.json` = `{ about, controls: { id: { variants: [tag], ok, how, aircraft?: [text], why? } } }`. `variants` = the
+  panel and screen it was operated on; `how` = the effect, without what depends on the moment (numbers, flaps still moving; the way it was reached is in the log); `aircraft` =
+  the reactions of `react` and `lights`. The test without `--write` fails when the file is not what the run found, or a row is not ok.
+- A press may take up to 10 s to reach the systems (`LATE`; the count it must reach stays exact). A button of a sheet is aimed at again,
+  once, only when it moved and nothing happened. Both are told in `note:` lines at the end of the log; speed is flight_perf_test's matter.
+- `tools/flight/controls_table.mjs` reads it for «يشتغل بالطيران؟»; `buildTable().counts.flight`.
+- A new operable control in `data/cockpit-controls.json` needs `--write` again (tests/sim/controls_table.test.mjs fails without its row).
+
+### Page changes
+- `controls.js` `S.ctl.hand(id, v)` → `true` when the flight controls took it. `id` = `"yoke"` (`[pitch, roll]`) or `"pedals"`
+  (`[rudder, left brake, right brake]`), from the cockpit's own sheet; added to the trimmed rest without curve or inversion; zeros
+  let go. `main.js` `openSheet` `set` goes through it first; on the cockpit screen (no `S.ctl`) the systems are set as before (ق191).
+- `controls.js` `tick(dt, { …, flightDt })`: the auto-rudder's integrator takes `min(dt, flightDt)`, the time the flight takes in this
+  frame (`min(dt, MAX_STEPS * STEP)`, 0 while paused); without `flightDt` it takes `dt` (ق191).
+- `flight.css`: in landscape under 480 px high, the dock of a sheet with a `.fl-pad` spans `pre-start / panel-end`, the sheet is a size container
+  and the pad is `min(260px, 100cqi, max(120px, 100cqb - 96px))` (ق192). The view buttons are under that sheet: close it first.
+- `ui.js`: a `.fl-pad` is measured at the press, not on every move, so a sheet that moves under a held finger does not move the yoke,
+  the pedals or the map joystick (ق192).
+- `[data-slow]` (ق161) gets `data-kept` when it first shows in a flight: hidden after that, its row stays (`visibility:hidden`), so the sheet
+  below does not jump each time it comes and goes (ق192). `hidden` still says whether it is shown.
+- `hits.js`: a press ends where the pointer lifts, also off its button (`onUp(id, e)` gets the element that was pressed) (ق193).

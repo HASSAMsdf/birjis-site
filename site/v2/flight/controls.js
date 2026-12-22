@@ -169,6 +169,9 @@ export function createInputModel({ P, controls, settings = {} }) {
     trimHeld: { dir: 0, ms: 0 },
     gp: null, gpPrev: {},
     ar: { on: false, i: 0 }, auto: 0, onGround: true,
+    // what the cockpit's own sheet holds (ق191): the yoke [pitch, roll] and the pedals [rudder, left brake, right brake], as the
+    // finger is on its pad; zeros = let go. They add to the rest like the overlay's own pad, without its curve
+    hand: { yoke: [0, 0], pedals: [0, 0, 0] },
     // what was written last: the resting command at first, so the model writes only when the player (or the auto-rudder) moves
     // a control; a yoke or rudder set by someone else (a cockpit sheet, the hook's trim) stays until then
     out: { yoke: [0, 0], pedals: [0, 0, 0] },
@@ -180,12 +183,12 @@ export function createInputModel({ P, controls, settings = {} }) {
   const yokeCmd = () => {
     const g = st.gp || { pitch: 0, roll: 0 };
     const p = clamp(st.pad[0] + st.keyAx[0] + g.pitch, -1, 1), r = clamp(st.pad[1] + st.keyAx[1] + g.roll, -1, 1);
-    return [clamp(st.rest[0] + sgn0((S.invertPitch ? -1 : 1) * curve(p, expo)), -1, 1), clamp(st.rest[1] + sgn0(curve(r, expo)), -1, 1)];
+    return [clamp(st.rest[0] + sgn0((S.invertPitch ? -1 : 1) * curve(p, expo) + st.hand.yoke[0]), -1, 1), clamp(st.rest[1] + sgn0(curve(r, expo) + st.hand.yoke[1]), -1, 1)];
   };
-  const pilotRudder = () => clamp(st.rud + st.keyRud + (st.gp ? st.gp.rudder : 0), -1, 1);
+  const pilotRudder = () => clamp(st.rud + st.keyRud + (st.gp ? st.gp.rudder : 0) + st.hand.pedals[0], -1, 1);
   const brakes = () => {
     const g = st.gp || { brakeL: 0, brakeR: 0 }, all = st.brk.both || st.brk.key;
-    return [Math.max(all || st.brk.l ? 1 : 0, g.brakeL), Math.max(all || st.brk.r ? 1 : 0, g.brakeR)];
+    return [Math.max(all || st.brk.l ? 1 : 0, g.brakeL, st.hand.pedals[1]), Math.max(all || st.brk.r ? 1 : 0, g.brakeR, st.hand.pedals[2])];
   };
   const pedalsCmd = () => { const [l, r] = brakes(); const d = pilotRudder() + st.auto; return [clamp(st.rudRest + sgn0(d), -1, 1), l, r]; };
   // moved: past OUT_EPS, or onto / off the rest exactly (a spring ends exactly at its rest)
@@ -199,8 +202,8 @@ export function createInputModel({ P, controls, settings = {} }) {
     return sets;
   }
   // a yoke / rudder that someone else set while the player holds nothing of it becomes the rest (review F6), written by nobody
-  const yokeIdle = () => !st.padOn && !st.lock && st.pad[0] === 0 && st.pad[1] === 0 && st.keyAx[0] === 0 && st.keyAx[1] === 0 && !(st.gp && (st.gp.pitch || st.gp.roll));
-  const rudIdle = () => !st.rudOn && st.rud === 0 && st.keyRud === 0 && !(st.gp && st.gp.rudder);
+  const yokeIdle = () => !st.padOn && !st.lock && st.pad[0] === 0 && st.pad[1] === 0 && st.keyAx[0] === 0 && st.keyAx[1] === 0 && !st.hand.yoke[0] && !st.hand.yoke[1] && !(st.gp && (st.gp.pitch || st.gp.roll));
+  const rudIdle = () => !st.rudOn && st.rud === 0 && st.keyRud === 0 && !st.hand.pedals[0] && !(st.gp && st.gp.rudder);
   function adopt(sw) {
     if (!sw) return;
     const y = sw[T.key.yoke], pd = sw[T.key.pedals];
@@ -266,6 +269,16 @@ export function createInputModel({ P, controls, settings = {} }) {
       else if (name === "park") return down ? [parkToggle(sw)] : [];
       return flush();
     },
+    /** the cockpit's sheet holds the yoke ([pitch, roll]) or the pedals ([rudder, left, right brake]); zeros let go (ق191): the
+     *  yoke and the rudder go back to the rest of the trimmed flight, not to 0; a rudder held stops the auto-rudder and a brake
+     *  held stays under its writes. → sets, or null for a control the sheets do not hold through here */
+    hand(id, v, sw = null) {
+      const k = id === CTL.yoke ? "yoke" : id === CTL.pedals ? "pedals" : null;
+      if (!k || !Array.isArray(v)) return null;
+      adopt(sw);
+      st.hand[k] = st.hand[k].map((_, i) => (k === "pedals" && i > 0 ? clamp(num(v[i]), 0, 1) : clamp(num(v[i]), -1, 1)));
+      return flush();
+    },
     /** the hold lock: the pad keeps its deflection when released (on), or springs back (off) */
     lock(on) { st.lock = !!on; return flush(); },
     get locked() { return st.lock; },
@@ -304,8 +317,11 @@ export function createInputModel({ P, controls, settings = {} }) {
      *  sys.sw. Springs, held keys and buttons, the gamepad and the auto-rudder → { sets, action, acted } (action: a gamepad's
      *  pause / camera press, or null; acted: the pad was used this frame, a stick past its dead zone, a trigger or a button). dt 0 (the page while the flight is paused, review F2): the springs, the key ramps, the throttle
      *  and trim rates and the auto-rudder's integrator all hold, and nothing is written; a gamepad's press still acts. */
-    tick(dt, { sw = null, onGround = true, slip = 0, gp = null } = {}) {
+    tick(dt, { sw = null, onGround = true, slip = 0, gp = null, flightDt = null } = {}) {
       const h = Math.max(0, num(dt));
+      // the auto-rudder closes a loop on the flight's own ball, so its integrator takes the time the flight takes this frame: on a slow
+      // page the steps are capped (sim/loop.js MAX_STEPS), and the frame's whole time made it swing without end at 4 frames/s (ق191)
+      const hf = flightDt === null ? h : Math.min(h, Math.max(0, num(flightDt)));
       const sets = [];
       adopt(sw);
       const held = (k) => [...st.keys].some((c) => { const a = KEYS[c]; return a && a[0] === k[0] && a[1] === k[1]; });
@@ -332,7 +348,7 @@ export function createInputModel({ P, controls, settings = {} }) {
       // the auto-rudder (settings.autoRudder): in the air, the player's rudder above it
       st.onGround = !!onGround;
       const curRud = (Array.isArray(sw && sw[T.key.pedals]) ? num(sw[T.key.pedals][0]) : 0) - st.rudRest;   // the part beyond the rest
-      const ar = autoRudder(st.ar, { slip, onGround, pilot: pilotRudder(), dt: h, cur: curRud, enabled: S.autoRudder !== false }, R.arK, R.arMax);
+      const ar = autoRudder(st.ar, { slip, onGround, pilot: pilotRudder(), dt: hf, cur: curRud, enabled: S.autoRudder !== false }, R.arK, R.arMax);
       st.ar = ar.st; st.auto = ar.out;
       sets.push(...flush());
       // the player acted on the pad this frame: a stick past its dead zone, a trigger or a button (the page's quiet start, ق162)
@@ -372,7 +388,7 @@ const pct = (x) => `${Math.round(clamp(num(x), 0, 1) * 100)}%`;
  *  onSheet(open) (the page closes its card when the sheet opens), onActed() (a frame the gamepad was used: the page's quiet
  *  start ends, review B-2), keyTarget (window), gamepads (() => navigator.getGamepads()) }
  *  → { el, model, tick(dt, air), enable(on), enabled, show(on), shown, setSettings(s), openSheet(), closeSheet(), zones(),
- *      state(), destroy() } */
+ *      state(), hand(id, v), destroy() } */
 export function createControls(opts) {
   const { root, P, controls } = opts;
   const dock = opts.dock || root;
@@ -610,7 +626,7 @@ export function createControls(opts) {
     tick(dt, air = {}) {
       if (!alive || !enabled) return [];
       // the keyboard and a gamepad fly with the touch overlay hidden too
-      const { sets, action, acted } = model.tick(dt, { sw: swNow(), onGround: air.onGround !== false, slip: num(air.slip), gp: gamepad() });
+      const { sets, action, acted } = model.tick(dt, { sw: swNow(), onGround: air.onGround !== false, slip: num(air.slip), gp: gamepad(), flightDt: air.flightDt ?? null });
       apply(sets);
       if (acted && opts.onActed) opts.onActed();
       if (action === "pause" && opts.onPause) opts.onPause();
@@ -632,6 +648,8 @@ export function createControls(opts) {
       return list.map((x) => { const r = x.getBoundingClientRect(); return { zone: x.dataset.zone || x.dataset.act || x.dataset.hold || x.className, x: r.left - R0.left, y: r.top - R0.top, w: r.width, h: r.height }; });
     },
     state: () => model.state(),
+    /** the yoke or the pedals held on the cockpit's own sheet (ق191); false for any other control (the page sets it itself) */
+    hand(id, v) { const sets = model.hand(id, v, swNow()); if (!sets) return false; apply(sets); return true; },
     destroy() {
       alive = false;
       try { apply(model.releaseAll()); } catch {}

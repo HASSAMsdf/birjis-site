@@ -151,7 +151,8 @@ const ALL_ON = (s) => {
   s.set("elt", "ON");
 };
 
-function scenarios(row, ctx, pages) {
+// exported: tests/flight_controls_air_test.js replays the same scenarios with real taps on the flight page (decision ق190)
+export function scenarios(row, ctx, pages) {
   const id = row.id, pos = row.positions, k = row.state_key;
   const S = [];
   const add = (name, ops, setup, o = {}) => S.push({ name, ops, setup, ...o });

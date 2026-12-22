@@ -33,7 +33,7 @@ import { createAirdata } from "../../../sim/airdata.js";
 import { createAutopilot } from "../../../sim/autopilot.js";
 import { createGround } from "../../../sim/ground.js";
 import { createNav } from "../../../sim/nav.js";
-import { createLoop, MAX_FRAME, STEP } from "../../../sim/loop.js";
+import { createLoop, MAX_FRAME, MAX_STEPS, STEP } from "../../../sim/loop.js";
 import { createSimHook } from "../../../sim/hook.js";
 import { pressureAlt, indicatedAlt, STD_INHG, RHO0, FT } from "../../../sim/atmosphere.js";   // ISA: the physical constants once
 import { createDisplays, pokeFirst } from "./displays.js";
@@ -544,7 +544,9 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     S.ui.sheet(ids, {
       ...extra,
       sys,
-      set: (id, v) => input("set", id, v), press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
+      // in flight the yoke and the pedals of a sheet go through the flight controls (ق191): over the trimmed rest, with the auto-rudder off
+      set: (id, v) => { if (S.ctl && S.ctl.hand(id, v)) after(); else input("set", id, v); },
+      press: (id) => input("press", id), release: (id) => input("release", id), turn: (id, n) => input("turn", id, n),
       move: (id, d) => input("move", id, d),
       returnFocus: opener || null,
       onClose: () => { S.sheetSel = false; try { cockpit.setHighlight(S.selected ? [S.selected] : [], "select"); } catch {} S.dirty = true; },
@@ -626,7 +628,11 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     else if (sheetKind(c) === "press" && c.value === undefined) S.longT = setTimeout(() => { S.longT = 0; S.holding = id; S.swallow = id; input("press", id); S.ui.feedback(); }, LONG_MS);
   }
   function onSlide() { clearTimeout(S.longT); S.longT = 0; }   // the press became a drag (a head look): no long press
-  function onUp() { clearTimeout(S.longT); S.longT = 0; if (S.holding) { const id = S.holding; S.holding = null; input("release", id); } }
+  function onUp(id, e) {
+    if (e && e.type === "pointerup" && !(e.target.closest && e.target.closest(".fl-hit"))) S.swallow = null;   // lifted off the key: no click follows
+    clearTimeout(S.longT); S.longT = 0;
+    if (S.holding) { const h = S.holding; S.holding = null; input("release", h); }
+  }
   function onHover(id) {
     S.hover = id;
     if (S.sheetSel) return;
@@ -1538,7 +1544,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     if (!S.fly) return;
     if (S.walkUI) { if (S.walkUI.isOpen && !walkAllowed()) walkClose(); applyWalk(); syncWalkBtn(); }
     const slow = !!S.slow.slow && !S.crash && !S.rotate;
-    if (slow !== S.slowShown) { S.slowShown = slow; const b = app.querySelector("[data-slow]"); if (b) b.hidden = !slow; }
+    if (slow !== S.slowShown) { S.slowShown = slow; const b = app.querySelector("[data-slow]"); if (b) { b.hidden = !slow; if (slow) b.dataset.kept = ""; } }   // kept: its row stays, so the sheet under a finger does not jump each time it comes (ق192)
     const E = loop.env || {};
     const parts = stateParts({ crashed: !!S.crash, paused: loop.paused, rotate: !!S.rotate, onGround: !!E.onGround, park: sys.sw["ctl.park"] === "SET" });
     const sig = `${partsText(parts)}|${loop.paused}`;
@@ -1570,7 +1576,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     // paused, the controls' own clocks stop with the flight (review F2): the auto-rudder would wind up on the frozen slip and a held
     // key would run the throttle or the trim; with dt 0 the springs, the key ramps and the integrator hold, while a drag (a
     // position, not a rate) and a gamepad's pause press still act
-    S.ctl.tick(loop.paused ? 0 : dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0 });
+    S.ctl.tick(loop.paused ? 0 : dt, { onGround: E0.onGround !== false, slip: loop.ad ? loop.ad.slip : 0, flightDt: loop.paused ? 0 : Math.min(dt, MAX_STEPS * STEP) });
     lap("input");
     const n = loop.advance(dt);
     S.t = loop.t;

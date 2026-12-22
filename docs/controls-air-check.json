@@ -1,0 +1,1372 @@
+{
+ "about": "Every operable control of data/cockpit-controls.json operated with real taps and drags on /c172/flight/ while the aircraft flies on the 6-DOF model (tests/flight_controls_air_test.js --write, decisions ق190 to ق194). variants = the panel and the screen it was operated on; how = what it did (judged by tools/flight/controls_expect.mjs); aircraft = what the aircraft itself did some seconds later. Generated: do not edit.",
+ "controls": {
+  "afcs_alt": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ALT key: holds # ft (the altitude when pressed); ALT key again: back to pitch hold",
+   "aircraft": [
+    "ALT holds the height while the flaps go down (left alone the aircraft balloons)"
+   ]
+  },
+  "afcs_ap": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "AP key: autopilot engaged in ROL/PIT; AP key: autopilot disconnected (tone)",
+   "aircraft": [
+    "engaged in a small bank: the autopilot levels the wings"
+   ]
+  },
+  "afcs_apr": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "APR key on LOC1: LOC captured, GS armed; APR key again: mode cancelled; APR key on VOR2: VAPP armed",
+   "aircraft": [
+    "APR on the ILS, 120 m to the side: joins the localizer and flies down the glide slope"
+   ]
+  },
+  "afcs_bc": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "BC key on LOC1: BC captured; BC key again: mode cancelled",
+   "aircraft": [
+    "BC from the other side, 150 m off: joins and tracks the back course"
+   ]
+  },
+  "afcs_dn": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "DN in PIT: pitch_ref # -> #; DN in VS: vs_ref # -> #; DN in ALT: alt_ref # -> #",
+   "aircraft": [
+    "DN five times in VS: descends at 500 ft a minute"
+   ]
+  },
+  "afcs_fd": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "FD key: flight director on in ROL/PIT; FD key: flight director off",
+   "aircraft": [
+    "the flight director alone shows its bars and does not steer"
+   ]
+  },
+  "afcs_flc": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "FLC key: holds # kt (the airspeed when pressed); FLC key again: back to pitch hold",
+   "aircraft": [
+    "FLC with full power: climbs at the airspeed it holds"
+   ]
+  },
+  "afcs_hdg_mode": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "HDG key: heading mode on the bug (#); HDG key again: back to roll hold",
+   "aircraft": [
+    "HDG with the autopilot: turns to the bug and rolls out on it"
+   ]
+  },
+  "afcs_nav": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV key on VOR2: VOR armed; NAV key again: mode cancelled; NAV key on LOC1: LOC captured",
+   "aircraft": [
+    "NAV on the VOR: turns and flies to the station along the course"
+   ]
+  },
+  "afcs_up": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "UP in PIT: pitch_ref # -> #; UP in VS: vs_ref # -> #; UP in ALT: alt_ref # -> #",
+   "aircraft": [
+    "UP in VS raises the climb a hundred feet a minute a press"
+   ]
+  },
+  "afcs_vnv": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "VNV key: vertical path VPTH armed; VNV key again: vertical path off",
+   "aircraft": [
+    "VNV with a height on the next waypoint: descends on the profile and levels there"
+   ]
+  },
+  "afcs_vs": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "VS key: holds # fpm (the rate when pressed); VS key again: back to pitch hold",
+   "aircraft": [
+    "VS with UP five times: climbs at 500 ft a minute"
+   ]
+  },
+  "alt_sel": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ALT SEL inner: # -> # ft",
+   "aircraft": [
+    "the selected altitude is captured and held"
+   ]
+  },
+  "alt_sel_outer": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ALT SEL outer: # -> # ft",
+   "aircraft": [
+    "the selected altitude is captured and held"
+   ]
+  },
+  "alt_static": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "alternate static ON: instruments on cabin static, airspeed reads # -> # kt; alternate static OFF: instruments on outside static, airspeed reads # -> # kt",
+   "aircraft": [
+    "pulled: the airspeed and the altimeter read a little high, the aircraft itself does not move"
+   ]
+  },
+  "ap_disc": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "AP DISC: autopilot disconnected (tone); AP DISC released: trim interrupt ends; AP DISC held: trim interrupt (manual electric trim and AP blocked)",
+   "aircraft": [
+    "pressed in a turn: the autopilot lets go, the aircraft goes on turning past the bug"
+   ]
+  },
+  "aud_com1": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "MIC COM2 -> COM1 (transmits and is heard on COM1)"
+  },
+  "aud_com1_rx": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "COM1 key on: COM1 heard; COM1 key off: COM1 still heard (it is the MIC radio)"
+  },
+  "aud_com2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MIC COM1 -> COM2 (transmits and is heard on COM2)"
+  },
+  "aud_com2_rx": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "COM2 key on: COM2 heard; COM2 key off: COM2 not heard"
+  },
+  "aud_coplt": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "COPLT key on: isolation COPILOT; COPLT key off: isolation ALL"
+  },
+  "aud_dme": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "DME key on: DME audio heard; DME key off: DME audio off"
+  },
+  "aud_mkr": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MKR key on: marker audio on; MKR key off: marker audio off; MKR/MUTE during playback: playback stops (CRG p17)"
+  },
+  "aud_nav1": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV1 key on: NAV1 audio heard; NAV1 key off: NAV1 audio off"
+  },
+  "aud_nav2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV2 key on: NAV2 audio heard; NAV2 key off: NAV2 audio off"
+  },
+  "aud_pa": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PA key on: passenger address (COM MIC off); PA key off: passenger address off (MIC COM1)"
+  },
+  "aud_pilot": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PILOT key on: isolation PILOT; PILOT key off: isolation ALL"
+  },
+  "aud_play": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PLAY: block # of # played; PLAY again on the oldest block: playback stops; PLAY again: the block before (# of #)"
+  },
+  "aud_spkr": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "SPKR key on: cabin speaker on; SPKR key off: cabin speaker off"
+  },
+  "aux_jack": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "music plays; music stopped (unplugged)"
+  },
+  "avn_bus1": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "AVN BUS # OFF: dme lose power; AVN BUS # ON: dme powered",
+   "aircraft": [
+    "off with the essential PFD breaker out: the PFD goes dark, the MFD stays"
+   ]
+  },
+  "avn_bus2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "AVN BUS # OFF: mfd, xpdr, com2, audio, ap lose power; AVN BUS # ON: mfd, xpdr, com2, audio, ap powered",
+   "aircraft": [
+    "OFF: the MFD goes dark, the PFD stays"
+   ]
+  },
+  "baro": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800"
+   ],
+   "ok": true,
+   "how": "BARO: #.92IN -> #.94IN; BARO: #.94IN -> #.91IN"
+  },
+  "beacon": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "beacon off, bus load # -> # A; beacon on, bus load # -> # A",
+   "aircraft": [
+    "on at night: seen lit from outside, and only that light"
+   ]
+  },
+  "cabin_air": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "fresh air pulled: cabin air target # -> # °C; fresh air pushed: cabin air target # -> # °C"
+  },
+  "cabin_heat": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "cabin heat pulled: cabin air target # -> # °C; cabin heat pushed: cabin air target # -> # °C"
+  },
+  "cb_alt_field": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ALT FIELD OUT: alt_field lost (crew sees it); ALT FIELD IN: alt_field fed again"
+  },
+  "cb_avn1_adc_ahrs": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ADC AHRS OUT: adc lost (crew sees it), ahrs lost (crew sees it); ADC AHRS IN: adc fed again, ahrs fed again"
+  },
+  "cb_avn1_adf_dme": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ADF DME OUT: dme lost (crew sees it); ADF DME IN: dme fed again"
+  },
+  "cb_avn1_nav1_eng": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV # ENG OUT: nav1 lost (crew sees it), gps lost (crew sees it), eng lost (crew sees it); NAV # ENG IN: nav1 fed again, gps fed again, eng fed again"
+  },
+  "cb_avn1_pfd": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD OUT: pfd kept by its other breaker, pfd_fans lost; PFD IN: pfd_fans fed again; PFD OUT: pfd lost (crew sees it), pfd_fans lost",
+   "aircraft": [
+    "pulled alone the PFD lives on its second feed; with both out it goes dark"
+   ]
+  },
+  "cb_avn2_audio": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "AUDIO OUT: audio lost (crew sees it); AUDIO IN: audio fed again"
+  },
+  "cb_avn2_autopilot": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "AUTO PILOT OUT: ap lost (crew sees it), trim lost; AUTO PILOT IN: ap fed again, trim fed again",
+   "aircraft": [
+    "pulled with the autopilot on: it lets go and the bank stays"
+   ]
+  },
+  "cb_avn2_comm2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "COMM # OUT: com2 lost (crew sees it); COMM # IN: com2 fed again"
+  },
+  "cb_avn2_mfd": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD OUT: mfd lost (crew sees it); MFD IN: mfd fed again",
+   "aircraft": [
+    "OUT: the MFD goes dark, the PFD stays"
+   ]
+  },
+  "cb_avn2_nav2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV # OUT: nav2 lost (crew sees it), gps kept by its other breaker; NAV # IN: nav2 fed again; NAV # OUT: nav2 lost (crew sees it), gps lost (crew sees it)"
+  },
+  "cb_avn2_xpndr": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "XPNDR OUT: xpdr lost (crew sees it); XPNDR IN: xpdr fed again"
+  },
+  "cb_bus1_avn1": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "AVN # OUT: avn1 lost (crew sees it); AVN # IN: avn1 fed again",
+   "aircraft": [
+    "off with the essential PFD breaker out: the PFD goes dark, the MFD stays"
+   ]
+  },
+  "cb_bus1_bcn_lt": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "BCN LT OUT: beacon lost (crew sees it); BCN LT IN: beacon fed again"
+  },
+  "cb_bus1_cabin_lts_pwr": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "CABIN LTS/PWR OUT: cabin_lts lost, outlet lost; CABIN LTS/PWR IN: cabin_lts fed again, outlet fed again"
+  },
+  "cb_bus1_flaps": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "FLAPS OUT: flaps lost (crew sees it); FLAPS IN: flaps fed again",
+   "aircraft": [
+    "pulled: the flap lever moves nothing"
+   ]
+  },
+  "cb_bus1_fuel_pump": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "FUEL PUMP OUT: fuel_pump lost (crew sees it); FUEL PUMP IN: fuel_pump fed again"
+  },
+  "cb_bus1_land_lt": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "LAND LT OUT: land lost (crew sees it); LAND LT IN: land fed again"
+  },
+  "cb_bus2_avn2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "AVN # OUT: avn2 lost (crew sees it); AVN # IN: avn2 fed again",
+   "aircraft": [
+    "OUT: the MFD goes dark, the PFD stays"
+   ]
+  },
+  "cb_bus2_nav_lts": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV LTS OUT: nav_lts lost (crew sees it), map_lts lost (crew sees it); NAV LTS IN: nav_lts fed again, map_lts fed again"
+  },
+  "cb_bus2_panel_lts": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PANEL LTS OUT: panel_lts lost (crew sees it); PANEL LTS IN: panel_lts fed again"
+  },
+  "cb_bus2_pitot_heat": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PITOT HEAT OUT: pitot_heat lost (crew sees it); PITOT HEAT IN: pitot_heat fed again"
+  },
+  "cb_bus2_strobe_lts": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "STROBE LTS OUT: strobe lost (crew sees it); STROBE LTS IN: strobe fed again"
+  },
+  "cb_bus2_taxi_lt": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "TAXI LT OUT: taxi lost (crew sees it); TAXI LT IN: taxi fed again"
+  },
+  "cb_ess_adc_ahrs": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ADC AHRS OUT: adc lost (crew sees it), ahrs lost (crew sees it); ADC AHRS IN: adc fed again, ahrs fed again"
+  },
+  "cb_ess_comm1": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "COMM # OUT: com1 lost (crew sees it); COMM # IN: com1 fed again"
+  },
+  "cb_ess_nav1_eng": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV # ENG OUT: nav1 kept by its other breaker, gps kept by its other breaker, eng kept by its other breaker, ess_volts lost (crew sees it); NAV # ENG IN: ess_volts fed again; NAV # ENG OUT: nav1 lost (crew sees it), gps lost (crew sees it), eng lost (crew sees it), ess_volts lost (crew sees it)"
+  },
+  "cb_ess_pfd": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "PFD OUT: pfd lost (crew sees it); PFD IN: pfd fed again",
+   "aircraft": [
+    "pulled alone the PFD lives on its second feed; with both out it goes dark"
+   ]
+  },
+  "cb_ess_stby_batt": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800"
+   ],
+   "ok": true,
+   "how": "STDBY BATT OUT: stby_batt lost; STDBY BATT IN: stby_batt fed again"
+  },
+  "cb_ess_stby_ind_lts": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800"
+   ],
+   "ok": true,
+   "how": "STDBY IND LTS OUT: stby_ind_lts lost (crew sees it); STDBY IND LTS IN: stby_ind_lts fed again"
+  },
+  "cb_xfeed_warn": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "WARN OUT: stall_warn lost, ap_warn lost, elt_warn lost (crew sees it), main_volts lost (crew sees it), hobbs lost, starter lost, stby_batt_ctl lost, main_sense lost; WARN IN: stall_warn fed again, ap_warn fed again, elt_warn fed again, main_volts fed again, hobbs fed again, starter fed again, stby_batt_ctl fed again, main_sense fed again; WARN OUT: stall_warn lost, ap_warn lost, elt_warn lost, main_volts lost (crew sees it), hobbs lost, starter lost (crew sees it), stby_batt_ctl lost, main_sense lost"
+  },
+  "chart_light": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "control-wheel map light # -> #"
+  },
+  "clr": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD CLR: window dto closed; PFD CLR: page menu closed"
+  },
+  "com_ff": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "COM1 active/standby swapped: # <-> #"
+  },
+  "com_inner": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "COM1 standby # -> # MHz (# steps); tuning box COM1 -> COM2"
+  },
+  "com_outer": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "COM1 standby # -> # MHz (# MHz)"
+  },
+  "com_vol": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "COM1 volume # -> #; COM1 squelch off (hiss heard)"
+  },
+  "crs": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "CRS on NAV2: course # -> #; CRS push on NAV2: course # -> # (centres the needle, TO); CRS on NAV1: course # -> #",
+   "aircraft": [
+    "the course knob pushed sets the course to the station, and NAV flies it"
+   ]
+  },
+  "cws": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "CWS: flight director on in ROL/PIT; CWS held: the servos let go, the pilot flies; CWS released: the autopilot flies again, references re-synced",
+   "aircraft": [
+    "held: the pilot flies by hand, let go the autopilot holds the new attitude (without it the autopilot comes back to the old one)"
+   ]
+  },
+  "dim_displays": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "display and bezel brightness # -> #; display and bezel brightness # -> # (OFF: automatic, photocells)"
+  },
+  "dim_flood": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "standby gauge and compass lights # -> #"
+  },
+  "dim_panel": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800"
+   ],
+   "ok": true,
+   "how": "switch and breaker panel lights # -> #"
+  },
+  "dim_pedestal": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "pedestal lights # -> #"
+  },
+  "direct_to": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD D->: direct-to window opened; PFD D->: direct-to window closed"
+  },
+  "display_backup": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "DISPLAY BACKUP: reversionary mode, engine strip on the PFD; DISPLAY BACKUP off: normal PFD and MFD"
+  },
+  "elt": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ELT ON: transmits, lamp lit; ELT RESET: transmission stopped, impact switch re-armed; ELT AUTO: armed, transmits after an impact"
+  },
+  "ent": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD ENT: entry confirmed (dto)"
+  },
+  "flaps": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "flaps lever #°: flaps # -> #°",
+   "aircraft": [
+    "10 degrees: the aircraft balloons and slows"
+   ]
+  },
+  "fms_inner": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD FMS inner: moves in the dto; PFD FMS push: cursor in the window"
+  },
+  "fms_outer": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD FMS outer: moves in the dto"
+  },
+  "fpl": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD FPL: flight plan window opened; PFD FPL: flight plan window closed"
+  },
+  "fuel_pump": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "aux fuel pump on, bus load # -> # A; aux fuel pump off, bus load # -> # A"
+  },
+  "fuel_selector": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "selector LEFT: only the left tank feeds (L #, R # gal); selector RIGHT: only the right tank feeds (L #, R # gal); selector BOTH: both tanks feeds (L #, R # gal)",
+   "aircraft": [
+    "LEFT: only that tank empties, the engine runs on",
+    "RIGHT: only that tank empties, the engine runs on"
+   ]
+  },
+  "fuel_shutoff": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "fuel shutoff OFF: no fuel to the engine (it runs on the fuel in the lines); fuel shutoff ON: fuel flows to the engine",
+   "aircraft": [
+    "closed: the engine runs on the fuel left in the line, then stops and the aircraft sinks",
+    "open again: the windmilling engine starts"
+   ]
+  },
+  "ga": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "GA (in the air): AP off, go-around GA/GA, missed approach started",
+   "aircraft": [
+    "go-around: the autopilot lets go and the bars ask for the climb; engaged again with full power it flies it"
+   ]
+  },
+  "gi275_knob": {
+   "variants": [
+    "2023+ 1280x800"
+   ],
+   "ok": true,
+   "how": "GI # baro: # -> # inHg; GI # push: menu opened (battery # %); GI # knob: menu BARO UNITS -> BACK"
+  },
+  "hand_mic": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "talk switch held: COM1 transmits on # MHz; talk switch released: transmission ends"
+  },
+  "hdg": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "HDG: bug # -> #; HDG push: bug synced to the heading #",
+   "aircraft": [
+    "pushed the bug comes to the heading; turned, the autopilot in HDG follows it and rolls out on it"
+   ]
+  },
+  "ignition": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "magneto L only: rpm drop # -> #; BOTH: rpm back # -> #; magneto R only: rpm drop # -> #",
+   "aircraft": [
+    "one magneto (L): the engine goes on with a small drop",
+    "one magneto (R): the engine goes on with a small drop",
+    "OFF: the engine stops, the aircraft sinks"
+   ]
+  },
+  "joystick": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD range knob push: inset pan on; PFD range knob push: inset pan off; PFD range knob: inset map range # -> # nm"
+  },
+  "land": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "landing light on, bus load # -> # A; landing light off, bus load # -> # A",
+   "aircraft": [
+    "on at night: seen lit from outside in front, and only that light"
+   ]
+  },
+  "master_alt": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "ALT OFF: alternator off line (# -> # A), battery # A; ALT ON: alternator on line (# A), BAT ON with it",
+   "aircraft": [
+    "the alternator half off: the battery feeds the bus and runs down, the panel warns"
+   ]
+  },
+  "master_bat": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800"
+   ],
+   "ok": true,
+   "how": "BAT OFF: battery off the bus, ALT off with it, main bus # -> # V, standby battery takes ESS; BAT ON: main bus # -> # V",
+   "aircraft": [
+    "both masters off: the MFD goes dark, the autopilot lets go, the PFD lives on the standby battery and the engine runs on its magnetos"
+   ]
+  },
+  "menu": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD MENU: page menu opened; PFD MENU: page menu closed"
+  },
+  "met_trim_a": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "both MET halves NOSE UP: trim # -> #; MET released: trim stops; both MET halves NOSE DN: trim # -> #",
+   "aircraft": [
+    "both halves NOSE UP for a second: the wheel turns and stops when let go, the aircraft pitches up"
+   ]
+  },
+  "met_trim_b": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "both MET halves NOSE UP: trim # -> #; MET released: trim stops; both MET halves NOSE DN: trim # -> #",
+   "aircraft": [
+    "both halves NOSE DN for a second: the wheel turns and stops when let go, the aircraft pitches down"
+   ]
+  },
+  "mfd_baro": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "BARO: #.92IN -> #.94IN; BARO: #.94IN -> #.91IN"
+  },
+  "mfd_clr": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD CLR unchecks item #: normal/preflight_cabin item # -> normal/preflight_cabin item #; MFD CLR on GO TO NEXT CHECKLIST?: normal/preflight_cabin GO TO NEXT -> normal/preflight_cabin item #; MFD CLR: window dto closed"
+  },
+  "mfd_com_ff": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "COM1 active/standby swapped: # <-> #"
+  },
+  "mfd_com_inner": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "COM1 standby # -> # MHz (# steps); tuning box COM1 -> COM2"
+  },
+  "mfd_com_outer": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "COM1 standby # -> # MHz (# MHz)"
+  },
+  "mfd_com_vol": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "COM1 volume # -> #; COM1 squelch off (hiss heard)"
+  },
+  "mfd_crs": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "CRS on NAV2: course # -> #; CRS push on NAV2: course # -> # (centres the needle, TO); CRS on NAV1: course # -> #"
+  },
+  "mfd_direct_to": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD D->: direct-to window opened; MFD D->: direct-to window closed"
+  },
+  "mfd_ent": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD ENT checks item #: normal/preflight_cabin item # -> normal/preflight_cabin item #; MFD ENT on the last checked item: normal/preflight_cabin item # -> normal/preflight_cabin GO TO NEXT; MFD ENT on GO TO NEXT CHECKLIST?: normal/preflight_cabin GO TO NEXT -> normal/before_start item #"
+  },
+  "mfd_fms_inner": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD FMS inner #: normal/preflight_cabin item # -> normal/preflight_cabin item #; MFD FMS inner #: normal/preflight_cabin list -> normal/before_start list; MFD FMS inner #: normal/before_start list -> normal/preflight_cabin list"
+  },
+  "mfd_fms_outer": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD FMS outer #: normal/preflight_cabin item # -> normal/preflight_cabin list; MFD FMS outer #: normal/preflight_cabin list -> normal/preflight_cabin group; MFD FMS outer #: normal/preflight_cabin group -> normal/preflight_cabin list"
+  },
+  "mfd_fpl": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD FPL: page nav_map -> fpl_active; MFD FPL: page fpl_active -> nav_map"
+  },
+  "mfd_joystick": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD range knob: map range # -> # nm; MFD range knob push: map pan on; MFD range knob push: map pan off"
+  },
+  "mfd_menu": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD MENU: page menu opened; MFD MENU: page menu closed"
+  },
+  "mfd_proc": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MFD PROC: procedures window opened; MFD PROC: procedures window closed"
+  },
+  "mfd_softkey_1": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "ENGINE at top: softkey row top -> ENGINE; ENGINE at ENGINE: softkey row ENGINE -> ENGINE; ENGINE at LEAN: softkey row LEAN -> ENGINE"
+  },
+  "mfd_softkey_10": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "DCLTR at top: map_dcltr # -> #; GO BACK at USER_WPT: back to page nav_map; EXIT at CHKLIST: back to page nav_map"
+  },
+  "mfd_softkey_11": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "BACK at ENGINE: back to row top; BACK at LEAN: back to row ENGINE; BACK at SYSTEM: back to row ENGINE"
+  },
+  "mfd_softkey_12": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "CHKLIST at top: checklist page, cursor on normal/preflight_cabin item #; CHKLIST at TRAFFIC_PAGE: checklist page, cursor on normal/preflight_cabin item #; CHKLIST at TERRAIN_PAGE: checklist page, cursor on normal/preflight_cabin item #"
+  },
+  "mfd_softkey_2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "LEAN at ENGINE: softkey row ENGINE -> LEAN; LEAN at LEAN: softkey row LEAN -> LEAN; LEAN at SYSTEM: softkey row SYSTEM -> LEAN"
+  },
+  "mfd_softkey_3": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "MAP at top: softkey row top -> MAP; SYSTEM at ENGINE: softkey row ENGINE -> SYSTEM; SYSTEM at LEAN: softkey row LEAN -> SYSTEM"
+  },
+  "mfd_softkey_4": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "# GAL at GAL_REM: fuel remaining # -> # gal; TERRAIN at MAP: map_terrain false -> true; EDIT at FPL_CATALOG: the stored plan open to edit"
+  },
+  "mfd_softkey_5": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "CYL SLCT at LEAN: selected cylinder null -> #; # GAL at GAL_REM: fuel remaining # -> # gal; AIRWAYS at MAP: map_airways \"off\" -> \"all\""
+  },
+  "mfd_softkey_6": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ASSIST at LEAN: lean assist false -> true; # GAL at GAL_REM: fuel remaining # -> # gal; STANDBY at TRAFFIC_PAGE: TIS operate -> standby"
+  },
+  "mfd_softkey_7": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "RST FUEL at SYSTEM: fuel used # -> # gal; # GAL at GAL_REM: fuel remaining # -> # gal; TNA MUTE at TRAFFIC_PAGE: tis_tna_mute toggled"
+  },
+  "mfd_softkey_8": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "GAL REM at SYSTEM: softkey row SYSTEM -> GAL_REM; # GAL at GAL_REM: fuel remaining set to # gal; WPTS at TRIP_PLAN: trip planning by fpl -> wpts"
+  },
+  "mfd_softkey_9": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "# GAL at GAL_REM: fuel remaining set to # gal; FPL at TRIP_PLAN: trip planning by wpts -> fpl; MFD1 DB at SYSTEM_STATUS: status_db toggled"
+  },
+  "mixture": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "mixture leaner: fuel flow # -> # gph, # -> # rpm; mixture richer: fuel flow # -> # gph, # -> # rpm; mixture IDLE CUTOFF: fuel cut, engine stops (# -> # rpm)",
+   "aircraft": [
+    "idle cut-off: the engine stops, the propeller windmills and drags, the aircraft sinks",
+    "rich again: the windmilling engine starts"
+   ]
+  },
+  "nav_ff": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "NAV1 active/standby swapped: # <-> #"
+  },
+  "nav_inner": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NAV1 standby # -> # MHz (# steps); tuning box NAV1 -> NAV2"
+  },
+  "nav_lights": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "position lights off, bus load # -> # A; position lights on, bus load # -> # A",
+   "aircraft": [
+    "on at night: seen lit from outside, and only that light"
+   ]
+  },
+  "nav_outer": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "NAV1 standby # -> # MHz (# MHz)"
+  },
+  "nav_vol": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "NAV1 volume # -> #; NAV1 Morse ident on"
+  },
+  "outlet_12v": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "# V outlet in use: bus load # -> # A; # V outlet unplugged: bus load # -> # A"
+  },
+  "parking_brake": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "parking brake SET: both main wheel brakes held; parking brake OFF: the brakes are the toe brakes again",
+   "aircraft": [
+    "set in the air it changes nothing",
+    "set while rolling on the runway it brakes the wheels"
+   ]
+  },
+  "pedals": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "pedals: rudder #, brakes L # R #, nose wheel #° (in the air: rudder only)",
+   "aircraft": [
+    "right rudder: the nose yaws right and the ball goes left",
+    "the toe brake in the air changes nothing",
+    "rolling on the runway the left toe brake slows the aircraft and swings it left",
+    "both brakes slow it straight ahead"
+   ]
+  },
+  "pfd_alt_sel": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ALT SEL inner: # -> # ft",
+   "aircraft": [
+    "the selected altitude is captured and held"
+   ]
+  },
+  "pfd_alt_sel_outer": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ALT SEL outer: # -> # ft",
+   "aircraft": [
+    "the selected altitude is captured and held"
+   ]
+  },
+  "pfd_hdg": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "HDG: bug # -> #; HDG push: bug synced to the heading #",
+   "aircraft": [
+    "pushed the bug comes to the heading; turned, the autopilot in HDG follows it and rolls out on it"
+   ]
+  },
+  "pitot_heat": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "pitot heat on, bus load # -> # A; pitot heat off, bus load # -> # A",
+   "aircraft": [
+    "on: its current is on the bus; no ice in this model, so the airspeed does not change"
+   ]
+  },
+  "proc": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD PROC: procedures window opened; PFD PROC: procedures window closed"
+  },
+  "ptt": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "talk switch held: COM1 transmits on # MHz; talk switch released: transmission ends"
+  },
+  "ptt_left": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "talk switch held: COM1 transmits on # MHz; talk switch released: transmission ends"
+  },
+  "sb_alt_baro": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "standby altimeter: # -> # inHg (mechanical, no power)"
+  },
+  "softkey_1": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "OFF at INSET: inset map off, row top; # at CODE: code entry \"\" -> \"#\"; # at CODE: code entry \"#\" -> \"#\""
+  },
+  "softkey_10": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "TMR/REF at top: window null -> tmr; STD BARO at PFD: baro STD (# in); BKSP at CODE: code entry \"#\" -> \"\""
+  },
+  "softkey_11": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "NRST at top: window null -> nrst; BACK at INSET: back to row top; BACK at PFD: back to row top"
+  },
+  "softkey_12": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "ALERTS at top: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at INSET: alerts window/ack [null,true] -> [\"alerts\",true]; ALERTS at PFD: alerts window/ack [null,true] -> [\"alerts\",true]"
+  },
+  "softkey_2": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "INSET at top: softkey row top -> INSET; DCLTR at INSET: inset_dcltr # -> #; DFLTS at PFD: PFD settings to defaults (hsi arc -> #, brg1 nav1 -> off, brg2 nav2 -> off, wind true -> false, altMeters true -> false, baroUnit HPA -> IN)"
+  },
+  "softkey_3": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "WIND at PFD: softkey row PFD -> WIND; OPTN # at WIND: wind option #; STBY at XPDR: transponder ALT -> STBY"
+  },
+  "softkey_4": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "PFD at top: softkey row top -> PFD; TRAFFIC at INSET: inset_traffic \"off\" -> \"overlay\"; DME at PFD: dme_info false -> true"
+  },
+  "softkey_5": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "TOPO at INSET: inset_topo true -> false; BRG1 at PFD: brg1 \"off\" -> \"nav1\"; OPTN # at WIND: wind option #"
+  },
+  "softkey_6": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "CDI at top: cdi \"GPS\" -> \"NAV1\"; TERRAIN at INSET: inset_terrain false -> true; HSI FRMT at PFD: softkey row PFD -> HSI_FRMT"
+  },
+  "softkey_7": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "DME at top: window null -> dme_tune; BRG2 at PFD: brg2 \"off\" -> \"nav2\"; ARC HSI at HSI_FRMT: HSI arc"
+  },
+  "softkey_8": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "XPDR at top: softkey row top -> XPDR; CODE at XPDR: softkey row XPDR -> CODE; # at CODE: code entry \"\" -> \"#\""
+  },
+  "softkey_9": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "IDENT at top: IDENT sent (# s); ALT UNIT at PFD: softkey row PFD -> ALT_UNIT; HPA at ALT_UNIT: baro unit HPA"
+  },
+  "stby_batt": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800"
+   ],
+   "ok": true,
+   "how": "STBY BATT TEST: the TEST lamp lights (charge good); TEST released: lamp out, switch OFF; OFF: standby battery off, ESS # -> # V",
+   "aircraft": [
+    "then the standby battery off: the PFD goes dark too"
+   ]
+  },
+  "strobe": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "strobes off, bus load # -> # A; strobes on, bus load # -> # A",
+   "aircraft": [
+    "on at night: seen lit from outside, and only that light"
+   ]
+  },
+  "taxi": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "taxi light on, bus load # -> # A; taxi light off, bus load # -> # A",
+   "aircraft": [
+    "on at night: seen lit from outside in front, and only that light"
+   ]
+  },
+  "throttle": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "throttle in: # -> # rpm, # -> # gph; throttle out: # -> # rpm, # -> # gph",
+   "aircraft": [
+    "closed: the revolutions and the thrust fall, the aircraft slows and sinks",
+    "full: the revolutions and the thrust rise, the aircraft climbs"
+   ]
+  },
+  "trim": {
+   "variants": [
+    "2017-2022 1280x800"
+   ],
+   "ok": true,
+   "how": "trim wheel nose up: # -> #; trim wheel nose down: # -> #",
+   "aircraft": [
+    "the wheel nose up: the aircraft pitches up and climbs hands off",
+    "the wheel nose down: the aircraft pitches down and descends hands off"
+   ]
+  },
+  "yoke": {
+   "variants": [
+    "2017-2022 1280x800",
+    "2023+ 1280x800",
+    "2017-2022 844x390 touch"
+   ],
+   "ok": true,
+   "how": "wheel: elevator # -> #, ailerons # -> #",
+   "aircraft": [
+    "pulled the nose rises, turned right the aircraft rolls right"
+   ]
+  }
+ }
+}

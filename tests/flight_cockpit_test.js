@@ -66,15 +66,8 @@ const ONLY = process.env.FLIGHT_ONLY || '';
 const DESK = SIZES_ALL.find((o) => !o.touch);
 const NEAR_CAP = 8;   // site/v2/flight/main.js: an ad hoc cluster's sheet lists at most this many elements (plus the keys on a wheel it holds)
 const operable = (c) => c.type !== 'display';
-const kindOf = (c) => {   // the rule of ui.js sheetKind
-  const p = c.positions;
-  if (c.type === 'momentary') return 'press';
-  if ((c.type === 'toggle' || c.type === 'rotary') && Array.isArray(p)) return 'positions';
-  if (c.type === 'knob' && p && !Array.isArray(p)) return p.encoder ? 'encoder' : 'slider';
-  if (c.type === 'lever' && Array.isArray(p)) return 'detents';
-  if (c.type === 'lever' && p && Array.isArray(p.axes)) return 'pad';
-  return 'display';
-};
+// how an element is found and tapped (the bar's views, its hit button, the sheet's chooser and tiles): shared with the flight test
+const { kindOf, springOnly, sw, st, closeAll, views, viewName, view, viewsOf, targets, findTarget, throughChooser, tap, tileOf } = require('./lib/ck_drive.cjs');
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // step B6-A: the displays powered up on the navigation map, and the Latin words drawn on the MFD canvas (a spy on fillText; the
 // displays redrawn at once): { f, words(), K(), key }, key = the MFD softkey labelled CHKLIST
@@ -175,71 +168,7 @@ async function mfdChk(pg) {
     else await pg.waitForTimeout(300);
     return pg;
   }
-  const sw = (pg, key) => pg.evaluate((k) => { const v = window.__flight.sys.sw[k]; return v === undefined ? null : JSON.parse(JSON.stringify(v)); }, key);
-  const st = (pg) => pg.evaluate('window.__flight.state()');
-  async function closeAll(pg) {
-    for (let i = 0; i < 4; i++) { const s = await st(pg); if (!s.sheet && !s.card) return; await pg.keyboard.press('Escape'); await pg.waitForTimeout(60); }
-  }
-  // the views of the bar: [{ preset, part, parts, of, label }] (a preset split on a narrow screen has one button per part)
-  const views = (pg) => pg.evaluate(() => { const meta = window.__flight.views(); return [...document.querySelectorAll('.fl-presets [data-preset]')].map((e) => {
-    const m = meta.find((v) => v.name === e.dataset.preset && v.part === +e.dataset.part) || {}; return { preset: e.dataset.preset, part: +e.dataset.part, parts: m.parts || 1, of: m.of || null, label: e.textContent.trim() }; }); });
-  const viewName = (v) => v.preset + (v.parts > 1 ? `-${v.part}` : '');
-  async function view(pg, v) {
-    await pg.click(`.fl-presets [data-preset="${v.preset}"][data-part="${v.part}"]`);
-    await pg.waitForFunction((v) => window.__flight.rig.preset === v.preset && window.__flight.rig.part === v.part && !window.__flight.rig.moving, v, { timeout: 5000 });
-    await pg.waitForTimeout(80);   // one frame: the hit buttons follow the camera
-  }
   const preset = (pg, name) => view(pg, { preset: name, part: 0 });
-  // the views where element c is looked for: its camera's own (every part), then the views derived from it ("yoke" of "eye")
-  const viewsOf = async (pg, c) => { const vs = await views(pg); return [...vs.filter((v) => v.preset === c.camera), ...vs.filter((v) => v.of && v.of === c.camera)]; };
-  // a point of the hit button of `id` that no other button covers: [{ x, y, kind, ids }] (one per button, the clickable ones)
-  // The element's own projected centre comes first when a button that holds it is there (a user taps on the element; an ad hoc
-  // cluster's sheet then lists it first), else a point of the button.
-  const targets = (pg, id) => pg.evaluate((id) => {
-    window.__flight.hits();   // lays the buttons out for the current camera
-    const out = [], L = document.querySelector('.fl-hitlayer').getBoundingClientRect();
-    const own = window.__flight.rects().filter((r) => r.id === id && r.visible).map((r) => ({ x: Math.round(L.left + r.x + r.w / 2), y: Math.round(L.top + r.y + r.h / 2) }));
-    for (const el of document.querySelectorAll('.fl-hit')) {
-      if (!el.dataset.ids.split(' ').includes(id)) continue;
-      const r = el.getBoundingClientRect();
-      const fr = [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9];
-      let pt = own.find((p) => p.x >= 1 && p.y >= 1 && p.x <= innerWidth - 1 && p.y <= innerHeight - 1 && document.elementFromPoint(p.x, p.y) === el) || null;
-      const atOwn = !!pt;
-      if (!pt) for (const fy of fr) { for (const fx of fr) { const x = Math.round(r.left + r.width * fx), y = Math.round(r.top + r.height * fy); if (x < 1 || y < 1 || x > innerWidth - 1 || y > innerHeight - 1) continue; if (document.elementFromPoint(x, y) === el) { pt = { x, y }; break; } } if (pt) break; }
-      if (pt) out.push({ ...pt, own: atOwn, kind: el.dataset.kind, group: el.dataset.group || '', ids: el.dataset.ids.split(' '), w: r.width, h: r.height });
-    }
-    return out;
-  }, id);
-  // a hit button of c at one of its views, as a user finds it (no __flight.focus): { x, y, own, kind, ids, view } or null: its own
-  // button at the first view that has one, else a group button tapped at the element's own centre (own), else any group button.
-  // one: only a one-element button; prefer: look at every view for a one-element button first
-  async function findTarget(pg, c, opt = {}) {
-    let own = null, any = null;
-    for (const v of await viewsOf(pg, c)) {
-      await view(pg, v);
-      const t = await targets(pg, c.id);
-      const one = t.find((x) => x.kind === 'one');
-      if (one) return { ...one, view: v };
-      if (opt.one || !t.length) continue;
-      const at = t.find((x) => x.own);
-      if (at && !own) { own = { ...at, view: v }; if (!opt.prefer) break; }
-      if (!any) any = { ...t[0], view: v };
-    }
-    const best = own || any;
-    if (best) await view(pg, best.view);
-    return best;
-  }
-  // after a tap on a group target: a big ad hoc group opens a chooser first (one choice per element, a designated group as one
-  // choice); pick the one that holds c, like a user. Returns true when there was a chooser.
-  async function throughChooser(pg, c) {
-    if (!(await pg.locator('.fl-sheet .fl-pick').count())) return false;
-    let loc = pg.locator(`.fl-sheet .fl-sec[data-id="${c.id}"] .fl-pick`);
-    if (!(await loc.count()) && c.group) loc = pg.locator(`.fl-sheet .fl-sec[data-id="group:${c.group}"] .fl-pick`);
-    if (!(await loc.count())) return true;
-    await loc.first().scrollIntoViewIfNeeded(); await loc.first().click(); await pg.waitForTimeout(80);
-    return true;
-  }
-  const tap = async (pg, o, p) => { if (o.touch) await pg.touchscreen.tap(p.x, p.y); else await pg.mouse.click(p.x, p.y); await pg.waitForTimeout(60); };
   // the controls of the open sheet smaller than 44x44
   const smallInSheet = (pg) => pg.evaluate(() => [...document.querySelectorAll('.fl-sheet button, .fl-sheet input, .fl-sheet [tabindex]')]
     .filter((e) => e.offsetParent !== null).map((e) => { const r = e.getBoundingClientRect(); return { c: e.className, w: Math.round(r.width), h: Math.round(r.height) }; }).filter((x) => x.w < 44 || x.h < 44));
@@ -253,7 +182,6 @@ async function mfdChk(pg) {
 
   // an element whose only steady position is its rest position (every other one springs back): acting on it = holding a spring
   // position, on its own hit button (at) or on its sheet's button; it must read that position while held and spring back
-  const springOnly = (c) => kindOf(c) === 'positions' && !!c.momentary_to && c.positions.filter((p) => !(p in c.momentary_to)).length === 1;
   async function holdSpring(pg, c, at) {
     const key = c.state_key, spring = Object.keys(c.momentary_to)[0], back = c.momentary_to[spring];
     if (at) await pg.mouse.move(at.x, at.y);
@@ -292,8 +220,6 @@ async function mfdChk(pg) {
   // the zoom buttons of the open sheet: [{ i, ids, label }] (one per frame: the panel's, each wheel's keys, decision ق56)
   const zoomsIn = (pg) => pg.evaluate(() => [...document.querySelectorAll('.fl-sheet [data-zoom]')].map((e) => ({ i: +e.dataset.zoom, ids: (e.dataset.zoomIds || '').split(' ').filter(Boolean), label: e.textContent.trim() })));
   const settle = async (pg) => { await pg.waitForFunction(() => !window.__flight.rig.moving, null, { timeout: 5000 }); await pg.waitForTimeout(150); };
-  // the tile of c in the open sheet (decision ق53), or null
-  const tileOf = async (pg, c) => { const l = pg.locator(`.fl-sheet .fl-tile[data-id="${c.id}"]`); return (await l.count()) ? l.first() : null; };
   // activates element c through the cockpit (hit button, then the sheet where it has one); returns a failure text or "".
   // With pg._judge, the page is first put in the running state and the systems' consequence is judged too (decision ق71)
   // what the Node check sets up before an element's press (tools/flight/controls_check.mjs, its scenario), done here on the

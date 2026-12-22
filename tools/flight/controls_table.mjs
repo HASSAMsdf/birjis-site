@@ -2,7 +2,9 @@
 // The owner's table of every cockpit control (step B6, decision ق70): docs/cockpit-controls-table.md, in Arabic.
 // One row per control of data/cockpit-controls.json, grouped by panel area: its name (Arabic, the English label in <bdi>), its
 // function (fn_ar with the {{v:id}} tokens resolved by site/v2/flight/ui.js factTxt, the same text the cockpit card shows), whether
-// it works in the cockpit and in the air (docs/controls-check.json, written by tools/flight/controls_check.mjs), and its source
+// it works in the cockpit (docs/controls-check.json, written by tools/flight/controls_check.mjs) and in flight (docs/controls-air-
+// check.json, written by tests/flight_controls_air_test.js --write: real taps on the flight page while the aircraft flies, decision
+// ق194; the 10 display rows, which nobody operates, from the systems check in the air), and its source
 // made readable (document and printed page). Then «أزرار تحتاج تأكيد»: every confirmed:false row with confirm_why_ar.
 //   node tools/flight/controls_table.mjs           writes docs/cockpit-controls-table.md
 //   node tools/flight/controls_table.mjs --check   fails when the file is stale
@@ -118,9 +120,10 @@ export function sourceAr(src) {
   return out.join("؛ ");
 }
 
+const FLY_FT = 3000;   // tests/flight_controls_air_test.js: teleport("cruise_3000")
 const ONLY = { "2017-2022": "بنسخة 2017–2022 فقط", "2023+": "بنسخة 2023 وما بعدها فقط" };
 export function buildTable() {
-  const C = J("data/cockpit-controls.json"), V = J("data/c172s-training-values.json"), CK = J("docs/controls-check.json").controls;
+  const C = J("data/cockpit-controls.json"), V = J("data/c172s-training-values.json"), CK = J("docs/controls-check.json").controls, FL = J("docs/controls-air-check.json").controls;
   const rows = C.controls, G = C.groups || {}, AIR = loadCtx().ENVS.air, NF = new Intl.NumberFormat("en-US");
   const fn = (s) => bdiLatin(factTxt(s, {}, V));
   const areaOf = (c) => c.group || "cam:" + c.camera;
@@ -128,18 +131,20 @@ export function buildTable() {
   for (const c of rows) {
     if (!known.has(areaOf(c))) throw new Error(`${c.id}: area ${areaOf(c)} is not in AREAS`);
     if (!CK[c.id]) throw new Error(`${c.id}: not in docs/controls-check.json (run node tools/flight/controls_check.mjs)`);
+    if (c.type !== "display" && !FL[c.id]) throw new Error(`${c.id}: not in docs/controls-air-check.json (run node tests/flight_controls_air_test.js --write)`);
     if (c.type === "display" && !READ_ONLY_AR[c.id]) throw new Error(`${c.id}: a display row needs READ_ONLY_AR`);
     if (c.confirmed === false && !c.confirm_why_ar) throw new Error(`${c.id}: confirmed:false without confirm_why_ar (tools/flight/mk_controls.mjs)`);
   }
   const op = rows.filter((c) => c.type !== "display");
-  const okC = op.filter((c) => CK[c.id].cockpit.ok), okA = op.filter((c) => CK[c.id].air.ok), unc = rows.filter((c) => c.confirmed === false);
+  const okC = op.filter((c) => CK[c.id].cockpit.ok), okA = op.filter((c) => CK[c.id].air.ok), okF = op.filter((c) => FL[c.id].ok), unc = rows.filter((c) => c.confirmed === false);
   const partly = rows.filter((c) => c.confirmed !== false && c.confirm_why);
   const inV = (v) => rows.filter((c) => !c.variant || c.variant === v).length;
   const L = [];
   L.push("# جدول عناصر قمرة سيسنا <bdi>172S</bdi> (لوحة <bdi>G1000</bdi>)", "");
   L.push("> للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.", ">");
   L.push("> ملف مولَّد: يكتبه <bdi>`node tools/flight/controls_table.mjs`</bdi> من <bdi>`data/cockpit-controls.json`</bdi> و<bdi>`docs/controls-check.json`</bdi>، فلا يُعدَّل باليد.", ">");
-  L.push(`> **عمود «يشتغل بالطيران؟» اليوم من فحص منطق الأنظمة بالجو** (<bdi>\`tools/flight/controls_check.mjs\`</bdi>: على ارتفاع ${NF.format(AIR.alt_ft)} قدم وسرعة ${NF.format(AIR.gs_kt)} عقدة، المحرك يعمل والإلكترونيات شغّالة). يُعاد تأكيده على صفحة الطيران نفسها بعد مراحل الطيران.`, "");
+  const on = (re) => op.filter((c) => FL[c.id].variants.some((v) => re.test(v))), react = op.filter((c) => FL[c.id].aircraft);
+  L.push(`> **عمود «يشتغل بالطيران؟» من صفحة الطيران نفسها** (<bdi>\`tests/flight_controls_air_test.js\`</bdi>، ونتيجته في <bdi>\`docs/controls-air-check.json\`</bdi>): كل عنصر يُشغَّل بضغطة أو سحبة حقيقية في متصفح والطائرة تطير على نموذج الطيران (كل عنصر يبدأ من نفس الحالة: ${NF.format(FLY_FT)} قدم)، ثم يُحكم على أثره بنفس حَكَم فحص القمرة. ${on(/^2017/).length} عنصراً على لوحة 2017–2022 و${on(/^2023/).length} على لوحة 2023 وما بعدها، و${on(/touch/).length} منها باللمس على شاشة بمقاس الجوال، و${react.length} فُحص معها رد فعل الطائرة نفسها بعد ثوانٍ. المتصفح على حاسبة برسم برمجي، ولم يُجرَّب على هاتف حقيقي.`, "");
   L.push("## الأعداد", "");
   L.push("| البند | العدد |", "|---|---|");
   L.push(`| كل العناصر | ${rows.length} (نسخة 2017–2022: ${inV("2017-2022")}، نسخة 2023 وما بعدها: ${inV("2023+")}) |`);
@@ -147,6 +152,7 @@ export function buildTable() {
   L.push(`| تُقرأ فقط (عدادات وشاشات، ليست أزراراً) | ${rows.length - op.length} |`);
   L.push(`| يشتغل بالقمرة | ${okC.length} من ${op.length} |`);
   L.push(`| يشتغل بمنطق الأنظمة بالجو | ${okA.length} من ${op.length} |`);
+  L.push(`| يشتغل على صفحة الطيران والطائرة تطير | ${okF.length} من ${op.length} |`);
   L.push(`| يحتاج تأكيد (<bdi>confirmed: false</bdi>) | ${unc.length} |`, "");
   L.push(`ومعها ${partly.length} عنصراً وظيفتهم الأساسية موثّقة لكن فيها تفصيل مفترض (مثل حدود نطاق التردد أو خطوة النقرة)، وهذا مكتوب في البيانات (<bdi>confirm_why</bdi>) ولا يجعلها «تحتاج تأكيد».`, "");
   L.push("مفتاح <bdi>CHKLIST</bdi> بالـ<bdi>MFD</bdi> وصفحة قائمة الفحص: بلا ملف قوائم (الزائر) المفتاح باهت ولا يعمل كما يقول دليل الطيار المختصر، وللمشترك يفتح الصفحة. الفحص يحكم الحالتين، ويحكم كل مفتاح في الصفحة ومقبضي <bdi>FMS</bdi> و<bdi>ENT</bdi> و<bdi>CLR</bdi> عليها بملف بديل أسطره أرقام البنود، لا النص المدفوع (ق73).", "");
@@ -158,17 +164,20 @@ export function buildTable() {
     for (const c of list) {
       const k = CK[c.id], ro = c.type === "display";
       const name = `${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>${c.variant ? `<br>(${ONLY[c.variant]})` : ""}${c.confirmed === false ? "<br>**يحتاج تأكيد**" : ""}`;
-      const yes = (r, air) => r.ok ? (ro ? `لا يُشغَّل، ليس زراً: ${bdiLatin(factTxt(READ_ONLY_AR[c.id]))}. يعرض قراءته${air ? " بالجو" : ""}: نعم` : air ? "نعم (منطق الأنظمة بالجو)" : "نعم") : `لا: <bdi>${factTxt(r.how)}</bdi>`;
-      L.push(`| ${cell(name)} | ${cell(fn(c.fn_ar))} | ${cell(yes(k.cockpit, false))} | ${cell(yes(k.air, true))} | ${cell(sourceAr(c.src))} |`);
+      const yes = (r, air) => r.ok ? (ro ? `لا يُشغَّل، ليس زراً: ${bdiLatin(factTxt(READ_ONLY_AR[c.id]))}. يعرض قراءته${air ? " بالجو" : ""}: نعم` : "نعم") : `لا: <bdi>${factTxt(r.how)}</bdi>`;
+      // in flight, on the flight page: yes, with what else was tried (touch, the aircraft's own reaction), or no and why
+      const f = FL[c.id], more = f ? [f.variants.some((v) => /touch/.test(v)) ? "وباللمس على مقاس الجوال" : "", f.aircraft ? "والطائرة نفسها تستجيب كما يجب" : ""].filter(Boolean) : [];
+      const fly = ro ? yes(k.air, true) : f.ok ? `نعم${more.length ? `، ${more.join("، ")}` : ""}` : `لا: <bdi>${factTxt(f.why)}</bdi>`;
+      L.push(`| ${cell(name)} | ${cell(fn(c.fn_ar))} | ${cell(yes(k.cockpit, false))} | ${cell(fly)} | ${cell(sourceAr(c.src))} |`);
     }
     L.push("");
   }
   L.push("## أزرار تحتاج تأكيد", "");
-  L.push(`${unc.length} عنصراً المصدر لا يذكر وظيفتهم كاملة، فطُبّقت أقرب وظيفة منطقية، وكلها تشتغل بهذه الوظيفة بالقمرة وبمنطق الأنظمة بالجو. السبب لكل واحد:`, "");
+  L.push(`${unc.length} عنصراً المصدر لا يذكر وظيفتهم كاملة، فطُبّقت أقرب وظيفة منطقية، وكلها تشتغل بهذه الوظيفة بالقمرة${unc.every((c) => c.type === "display" || FL[c.id].ok) ? " وعلى صفحة الطيران" : ""}. السبب لكل واحد:`, "");
   L.push("| الاسم | لماذا يحتاج تأكيد |", "|---|---|");
   for (const c of unc) L.push(`| ${cell(`${bdiLatin(factTxt(c.name_ar))}<br><bdi>${factTxt(c.name_en)}</bdi>`)} | ${cell(fn(c.confirm_why_ar))} |`);
   L.push("");
-  return { text: L.join("\n"), counts: { total: rows.length, operable: op.length, cockpit: okC.length, air: okA.length, confirm: unc.length, partly: partly.length } };
+  return { text: L.join("\n"), counts: { total: rows.length, operable: op.length, cockpit: okC.length, air: okA.length, flight: okF.length, confirm: unc.length, partly: partly.length } };
 }
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === fs.realpathSync(process.argv[1]);
