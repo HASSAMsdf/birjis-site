@@ -10,6 +10,7 @@ import { createRequire } from "node:module";
 import { makeParams } from "../../sim/params.js";
 import { unlocked, createMission } from "../../sim/mission.js";
 import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
+import { goalOf, lastPhase } from "../../site/v2/flight/mission_goal.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -100,6 +101,38 @@ test("the briefing: the subscriber's goal or a placeholder, the weather, three c
     const hw = briefHTML({ def: w, P, setup: { ...su, wind: { ...su.wind, dir_deg: deg, kt: 10 } }, qnh_inhg: 29.92 });
     assert.ok(hw.includes(`<bdi dir="ltr">${txt}</bdi>`) && !hw.includes(">000°"), `the wind from ${deg}: ${txt}`);
   }
+});
+
+// ق197: the gates of sim/mission.js said to the player. The gate's own phase list decides what must have words: a phase no
+// checklist ends (its missions.json ck is empty, or the run-up's line-up) needs a line, and every briefing says where it ends
+test("the goals: every phase that no checklist ends says what ends it; a briefing says where the mission ends, and a trip its route, altitude and descent (ق197)", () => {
+  const plain = (h) => h.replace(/<[^>]*>/g, "");
+  for (const m of MISSIONS.missions.filter((x) => x.phases && x.phases.length)) {
+    const ctx = { tpa_ft: 1600, ...(m.cruise_ft ? { cruise_ft: P.v("game.mission.cruise_ft") } : {}) };
+    const f = (m.failures || []).find((x) => x.then), ids = m.phases.map((x) => (typeof x === "string" ? x : x.id));
+    for (const list of f ? [ids, ids.concat(f.then)] : [ids]) for (const phase of list) {
+      const g = goalOf({ def: m, P, ctx, phase, phases: list });
+      if (["before_start", "start", "done"].includes(phase)) { assert.equal(g, null, `${m.id} ${phase}: its list says it`); continue; }
+      assert.ok(g && plain(g[0]).length > 5 && g[1].length > 5, `${m.id} ${phase} has a goal`);
+      assert.ok(!/undefined|NaN|<bdi dir="ltr"><\/bdi>/.test(g[0] + g[1]), `${m.id} ${phase}: ${g[0]}`);
+      assert.ok(!/\d/.test(g[0].replace(/<bdi dir="ltr">[^<]*<\/bdi>/g, "")), `${m.id} ${phase}: a number outside <bdi>`);
+      assert.ok(!/[\u0600-\u06ff]/.test(g[1]), `${m.id} ${phase}: Arabic in the English`);
+      if (list[list.indexOf(phase) + 1] === "done") assert.match(g[1], phase === "preflight" ? /aboard/ : /the mission ends here/, `${m.id} ${phase}`);
+    }
+    const h = briefHTML({ def: m, P, setup: null, qnh_inhg: 29.92, ctx });
+    assert.match(h, /data-en="The mission ends">تنتهي المهمة<\/dt>/, `${m.id}: the briefing says where it ends`);
+    assert.ok(lastPhase(m), m.id);
+    for (const b of bdis(h)) assert.equal(b.attr, ' dir="ltr"', b.text);
+  }
+  // mission 2 waits for the aircraft lined up on its runway and stopped (the gate before_takeoff → done), after the run-up
+  const m2 = def("m2_taxi_runup");
+  assert.match(goalOf({ def: m2, P, phase: "before_takeoff", phases: ["before_taxi", "taxi", "runup", "before_takeoff", "done"] })[1], /Line up on runway 27 and stop/);
+  assert.match(briefHTML({ def: m2, P }), /lined up on runway 27 and stopped/);
+  // the trip: its fixes, its altitude and where the descent begins, all from the data
+  const m8 = def("m8_trip"), h8 = briefHTML({ def: m8, P, ctx: { cruise_ft: P.v("game.mission.cruise_ft") } });
+  assert.ok(h8.includes('<bdi dir="ltr">XSDR 09 → XKAMR → XNKL 05</bdi>'), h8);
+  for (const x of [P.v("game.mission.cruise_ft").toLocaleString("en-US") + " ft", P.v("game.mission.descent_nm") + " NM"]) assert.ok(h8.includes(`<bdi dir="ltr">${x}</bdi>`), x);
+  assert.ok(!briefHTML({ def: def("m4_pattern"), P }).includes('data-en="Route"'));
 });
 
 test("the rules: every criterion a briefing can name has its numbers from the rows, no free number", () => {

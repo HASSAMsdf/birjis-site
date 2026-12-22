@@ -27,7 +27,7 @@
     "preflight": {"ck":["preflight"],"sc":[]},
     "before_start": {"ck":["before_start","start"],"sc":[]},
     "start": {"ck":["start"],"sc":[]},
-    "before_taxi": {"ck":["after_start"],"sc":[]},
+    "before_taxi": {"ck":["after_start"],"sc":["before_taxi"]},
     "taxi": {"ck":["taxi"],"sc":["taxi"]},
     "runup": {"ck":["runup"],"sc":[]},
     "before_takeoff": {"ck":["takeoff"],"sc":[]},

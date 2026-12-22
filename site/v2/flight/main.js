@@ -63,6 +63,7 @@ import { createMission, unlocked, resolveRef } from "../../../sim/mission.js";
 import { createLogbook } from "./logbook.js";
 import { logbookHTML } from "./logbook_view.js";
 import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, listName, missionName, PHASE_AR } from "./mission_view.js";
+import { goalOf } from "./mission_goal.js";
 
 const P = makeParams(VALUES);
 const ROWS = CONTROLS.controls, byId = new Map(ROWS.map((c) => [c.id, c])), GROUP_NAMES = CONTROLS.groups || {};
@@ -1154,11 +1155,14 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     const M = S.hook.mission, st = M.state(), cur = st.over ? null : M.current();
     const walking = !!(S.walkUI && S.walkUI.isOpen), ws = walking ? S.walk.state() : null;
     const take = !!(cur && cur.control) && !walking && st.aid_level !== "none" && !(S.mis.aids && S.mis.aids.take_me === false);
+    // what ends this phase (ق197): in the bar when no checklist item waits there, always in the panel
+    const gdef = misById.get(st.id), g = st.over || !gdef ? null : goalOf({ def: gdef, P, ctx: ctxOf(gdef), phase: st.phase, phases: st.phases });
+    const goalHTML = g ? `<span class="fl-goal" data-en="${esc(g[1])}">${g[0]}</span>` : "";
     const topSig = JSON.stringify([st.phase, cur && cur.item, take, ws && ws.marked, loop.paused, !!GAME.mfd]);
     if (topSig !== S.mTopSig) {
       S.mTopSig = topSig;
       const keep = mTopEl.contains(document.activeElement) && document.activeElement.hasAttribute("data-take");
-      mTopEl.innerHTML = topHTML({ phase: st.phase, itemHtml: itemHTML(cur, { texts: GAME.mfd, byId, fmt: factFmt }), take, walk: ws ? { marked: ws.marked, total: ws.total } : null, paused: loop.paused });
+      mTopEl.innerHTML = topHTML({ phase: st.phase, itemHtml: itemHTML(cur, { texts: GAME.mfd, byId, fmt: factFmt }) || goalHTML, take, walk: ws ? { marked: ws.marked, total: ws.total } : null, paused: loop.paused });
       if (keep) try { (mTopEl.querySelector("[data-take]") || app.querySelector("[data-pause]")).focus({ preventScroll: true }); } catch {}
     }
     const ck = M.runner.checklist, open = ck.openLists();
@@ -1169,7 +1173,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
       S.mPanelSig = pSig;
       const a = document.activeElement, keep = a && mPanelEl.contains(a) ? (a.dataset.tick ? `[data-tick="${a.dataset.tick}"]` : a.dataset.install ? `[data-install="${a.dataset.install}"]` : "mrestart" in a.dataset ? "[data-mrestart]" : null) : null;
       const instHTML = inst.length ? `<div class="fl-mp-inst"><h4 class="fl-chk-t">قبل أن تترك الطائرة</h4>${inst.map((x) => (st.walk.installed.includes(x) ? `<p class="fl-mp-done"><span aria-hidden="true">✓</span> ${esc(INSTALL_AR[x] || x)}</p>` : `<button type="button" class="btn ghost" data-install="${esc(x)}">${esc(INSTALL_AR[x] || x)}</button>`)).join("")}</div>` : "";
-      mPanelEl.innerHTML = `${progressHTML(st)}${lists.length ? missionListsHTML(lists, { texts: GAME.mfd, label: ctlLabel, name: (id) => listName(GAME.mfd, id), facts: FACTS, values: P }) : '<p class="muted fl-mp-none">لا قائمة مفتوحة في هذه المرحلة.</p>'}${instHTML}<div class="fl-mp-btns"><button type="button" class="btn ghost" data-mrestart data-en="Restart the mission">ابدأ المهمة من جديد</button></div>`;
+      mPanelEl.innerHTML = `${progressHTML(st)}${goalHTML ? `<p class="fl-mp-prog" data-goal>${goalHTML}</p>` : ""}${lists.length ? missionListsHTML(lists, { texts: GAME.mfd, label: ctlLabel, name: (id) => listName(GAME.mfd, id), facts: FACTS, values: P }) : '<p class="muted fl-mp-none">لا قائمة مفتوحة في هذه المرحلة.</p>'}${instHTML}<div class="fl-mp-btns"><button type="button" class="btn ghost" data-mrestart data-en="Restart the mission">ابدأ المهمة من جديد</button></div>`;
       if (keep) try { (mPanelEl.querySelector(keep) || mPanelEl.querySelector("[data-tick], [data-install]") || app.querySelector("[data-pause]")).focus({ preventScroll: true }); } catch {}
     }
     const now = performance.now();

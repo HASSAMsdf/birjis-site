@@ -357,7 +357,7 @@ function snapOf(o, events = []) {
   const elev = o.elev ?? 600, agl = o.agl ?? (o.msl !== undefined ? o.msl - elev : 0);
   return {
     env: { t: o.t, x_m: o.x, z_m: o.z, hdg_deg: o.hdg, trk_deg: o.hdg, onGround: agl <= 0, gs_kt: o.gs ?? 0, agl_ft: agl, msl_ft: o.msl ?? elev + agl, alt_ft: o.msl ?? elev + agl, vs_fpm: o.vs ?? 0, ias_kt: o.kias ?? 90, kcas: o.kias ?? 90, roll_deg: 0, pitch_deg: 0 },
-    sys: { sw: { "eng.throttle": o.thr ?? 0.6, "ctl.park": o.park ?? "OFF", "eng.mags": "BOTH", "elec.bat": "ON", "elec.alt": "ON", "eng.mixture": 1, "ctl.pedals": [0, 0, 0] }, out: { eng: { running: true, rpm: 2300, oilP: 60, cht_f: 300, oilT_f: 180, hobbs_h: 1250 + o.t / 3600 }, flaps_deg: 0, annun: [], elec: {} } },
+    sys: { sw: { "eng.throttle": o.thr ?? 0.6, "ctl.park": o.park ?? "OFF", "eng.mags": "BOTH", "elec.bat": "ON", "elec.alt": "ON", "eng.mixture": 1, "ctl.pedals": o.ped ?? [0, 0, 0] }, out: { eng: { running: true, rpm: 2300, oilP: 60, cht_f: 300, oilT_f: 180, hobbs_h: 1250 + o.t / 3600 }, flaps_deg: 0, annun: [], elec: {} } },
     events, nose_m: 1.5,
   };
 }
@@ -394,6 +394,106 @@ test("the circuit's gates and a go-around (m4, made-up snapshots): back to the c
   assert.ok(done);
   assert.equal(critOf(done.result, "goaround_vy").n > 0, true, "Vy judged in the go-around");
   assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
+});
+
+// ---------------------------------------------------------------- can the player win? (Phase 7, ق196: the missions flown to their debrief)
+// the taxi phase begins game.mission.gate_dwell_s after the aircraft moves; a pilot who checks the brakes at once, as the
+// briefing asks, has let them go again by then
+test("the brake check counts from the first movement: the toe brakes 1 s after rolling, before the taxi phase begins, are the brake check (m2)", () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m2_taxi_runup" });
+  const at = { x: PK.pos[0], z: PK.pos[1], hdg: 0 }, B = P.v("score.brake_min");
+  const evs = m.begin(snapOf({ t: 0, ...at, park: "SET" }));
+  let t = 0;
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  leg({ ...at, park: "SET" }, 2);
+  leg({ ...at, gs: 4 }, 1);
+  leg({ ...at, gs: 3, ped: [0, B, B] }, 0.75);     // still in before_taxi (the gate's dwell)
+  leg({ ...at, gs: 5 }, 14);
+  assert.equal(m.phase, "taxi");
+  const c = critOf(m.result(), "brake_check");
+  assert.deepEqual([c.pass, c.rule_id], [true, "ok"], JSON.stringify(c));
+  assert.ok(c.measured > 0 && c.measured <= 2, `measured ${c.measured} s after the first movement`);
+  assert.equal(kinds(evs, "criterion_fail").length, 0);
+  // no brakes at all: late, as before
+  const n = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m2_taxi_runup" });
+  n.begin(snapOf({ t: 0, ...at, park: "SET" }));
+  feed(n, hold({ ...at, gs: 5 }, 0, P.v("score.brake_check_s") + 4));
+  assert.equal(critOf(n.result(), "brake_check").rule_id, "brake_late");
+});
+
+test("the after-start list is not cut off while the pilot works on it (m1): an item every 25 s, then the mission ends game.mission.after_start_max_s after the last", () => {
+  const MAX = P.v("game.mission.after_start_max_s"), items = STRUCT.groups.flatMap((g) => g.lists).find((l) => l.id === "after_start").items.map((i) => i.id);
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m1_start" });
+  const at = { x: PK.pos[0], z: PK.pos[1], hdg: PK.hdg, park: "SET" };
+  const bare = (o) => { const s = snapOf(o); s.sys.sw["eng.mags"] = o.mags ?? "BOTH"; s.sys.out.eng.rpm = 900; Object.assign(s.sys.sw, { "elec.avn1": "OFF", "elec.avn2": "OFF", "lights.nav": "OFF" }, o.sw || {}); return s; };
+  const evs = m.begin(bare({ t: 0, ...at, mags: "START" }));
+  let t = 0;
+  const run = (s, o = {}) => { for (let i = 0; i < s * 4; i++) { t += 0.25; evs.push(...m.update(bare({ t, ...at, ...o }))); } };
+  run(6);
+  assert.equal(m.phase, "before_taxi");
+  // the avionics buses, the altimeters, the nav lights: 25 s each (looking for the switch), 75 s in all, over the 60 s
+  const sw = {};
+  run(25); sw["elec.avn1"] = "ON"; run(25, { sw }); sw["elec.avn2"] = "ON"; run(25, { sw });
+  assert.equal(m.phase, "before_taxi", `still open ${t} s into the mission: the pilot is working on the list`);
+  evs.push(...m.tick("as_altimeters"));
+  sw["lights.nav"] = "ON";
+  const t0 = t;
+  run(MAX + 15, { sw });
+  const done = kinds(evs, "mission_done")[0];
+  assert.ok(done, "a list left alone ends the mission");
+  assert.ok(done.t - t0 >= MAX && done.t - t0 <= MAX + 12, `ended ${done.t - t0} s after the last item (MAX ${MAX})`);
+  const cl = kinds(evs, "list_closed").find((e) => e.list === "after_start");
+  assert.ok(!cl.missed.includes("as_avn2") && !cl.missed.includes("as_nav_lights") && items.includes("as_nav_lights"), JSON.stringify(cl));
+});
+
+// the trip (m8): the checkpoint's turn. Its passage is the closest approach inside game.mission.checkpoint_nm; a pilot who leads
+// the turn, or begins it overhead, is on neither course for its seconds: the heading is not judged inside the ring
+test("m8: a turn over the checkpoint, led or late, costs no heading: nothing is judged inside game.mission.checkpoint_nm; a wrong heading outside it is (made-up snapshots)", () => {
+  const NM = 1852, CRZ = P.v("game.mission.cruise_ft"), fix = W.intersections.find((x) => x.ident === "XKAMR").pos, to = W.airports.find((a) => a.ident === "XNKL").pos;
+  const crs2 = ((Math.atan2(to[0] - fix[0], -(to[1] - fix[1])) * 180) / Math.PI + 360) % 360;
+  const v = (110 * NM) / 3600;
+  const fly = ({ lead_m, wrong = 0 }) => {
+    const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m8_trip" });
+    const evs = m.begin(snapOf({ t: 0, x: -750, z: 0, hdg: 90 }));
+    let t = 0, x = -740, z = 0, hdg = 90, turning = false;
+    const put = (o, s) => { for (let i = 0; i < s * 4; i++) { t += 0.25; evs.push(...feed(m, [{ ...o, x, z, hdg, t }])); } };
+    put({ gs: 20, thr: 1 }, 3); x = 3000; put({ agl: 100, thr: 1, vs: 700, gs: 80 }, 3);
+    // the cruise: straight at the fix, the turn at the standard 3°/s begun lead_m before it (or after it), then direct to XNKL
+    while (t < 700 && Math.hypot(to[0] - x, to[1] - z) > 11 * NM) {
+      const d = Math.hypot(fix[0] - x, fix[1] - z);
+      if (!turning && (lead_m >= 0 ? d < lead_m : x > fix[0] - lead_m)) turning = true;
+      const g = turning ? to : d > 2000 ? fix : [fix[0] + 9999, fix[1]];
+      const want = ((Math.atan2(g[0] - x, -(g[1] - z)) * 180) / Math.PI + 360) % 360 + (!turning && x > 8000 && x < 12000 ? wrong : 0);
+      const e = ((want - hdg + 540) % 360) - 180;
+      hdg = (hdg + Math.max(-0.75, Math.min(0.75, e)) + 360) % 360;
+      x += v * 0.25 * Math.sin((hdg * Math.PI) / 180); z -= v * 0.25 * Math.cos((hdg * Math.PI) / 180); t += 0.25;
+      evs.push(...feed(m, [{ x, z, hdg, t, msl: CRZ, gs: 110, kias: 100 }]));
+    }
+    assert.ok(Math.abs(((hdg - crs2 + 540) % 360) - 180) < 8, `on the second leg (${hdg})`);
+    return { c: critOf(m.result(), "nav_hdg"), evs };
+  };
+  const [lo, hi] = P.v("acs.nav_hdg_deg");
+  for (const lead_m of [900, 400, -300]) {
+    const { c } = fly({ lead_m });
+    assert.equal(c.pass, true, `turn begun ${lead_m} m before the fix: ${JSON.stringify(c)}`);
+  }
+  const bad = fly({ lead_m: 400, wrong: hi + 10 }).c;
+  assert.deepEqual([bad.pass, bad.rule_id, bad.deducted], [false, "out_of_band", P.v("score.w_band")], "a wrong heading on the leg still costs");
+  assert.ok(lo < 0);
+});
+
+test("a go-around from a straight-in (m5d, made-up snapshots) is one go-around: the phase does not flicker back to the approach while the aircraft climbs away along the final", () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m5d_xwind" });
+  const evs = m.begin(snapOf({ t: 0, x: 6000, z: 0, hdg: 270, agl: 900 }));
+  let t = 0;
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  leg({ x: 3000, z: 0, hdg: 283, agl: 400, thr: 0.3, vs: -500, kias: 65 }, 4);
+  leg({ x: 2000, z: 0, hdg: 283, agl: 300, thr: 1, vs: 600, kias: 74 }, 16);  // still before the threshold, climbing away
+  leg({ x: 0, z: 0, hdg: 270, agl: 800, thr: 1, vs: 600, kias: 74 }, 5);
+  leg({ x: 0, z: 1500, hdg: 90, agl: 1000, thr: 0.5, kias: 90 }, 30);
+  leg({ x: 4000, z: 0, hdg: 283, agl: 600, thr: 0.3, vs: -500, kias: 65 }, 10);
+  assert.deepEqual(kinds(evs, "phase_change").map((e) => e.to), ["approach", "go_around", "approach"]);
+  assert.equal(critOf(m.result(), "approach_spd").pass, true, "the circuit flown between is not judged as an approach");
 });
 
 // review C-1: the mission's logbook takes its hours, air time and landings from sim/logbook.js createFlightTimer (the page's

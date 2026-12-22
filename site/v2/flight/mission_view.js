@@ -11,6 +11,7 @@
 import { CRITERIA, criterionRows } from "../../../sim/score.js";
 import { resolveRef } from "../../../sim/mission.js";
 import { esc, bidi } from "./ui.js";
+import { planHTML } from "./mission_goal.js";
 
 const NF = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 const NF0 = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
@@ -228,7 +229,7 @@ export function briefHTML({ def, P, texts = null, mfd = null, setup = null, qnh_
 <h2 id="flBrT"${en(def.title_en)}>${esc(def.title_ar)}</h2>
 <h3${en("Goal")}>الهدف</h3>${goal}
 <h3${en("Weather and start")}>الطقس والبداية</h3>
-<dl class="fl-br-wx"><div><dt${en("Wind")}>الريح</dt><dd>${wind}</dd></div><div><dt${en("Altimeter")}>الضغط <span class="fl-log-note">(${ltr("QNH")})</span></dt><dd>${qnh}</dd></div><div><dt${en("Time of day")}>الوقت</dt><dd${en(tEn)}>${esc(tAr)}</dd></div><div><dt${en("Start")}>البداية</dt><dd>${esc(sy)}${pl ? "، " + pl : ""}</dd></div></dl>
+<dl class="fl-br-wx"><div><dt${en("Wind")}>الريح</dt><dd>${wind}</dd></div><div><dt${en("Altimeter")}>الضغط <span class="fl-log-note">(${ltr("QNH")})</span></dt><dd>${qnh}</dd></div><div><dt${en("Time of day")}>الوقت</dt><dd${en(tEn)}>${esc(tAr)}</dd></div><div><dt${en("Start")}>البداية</dt><dd>${esc(sy)}${pl ? "، " + pl : ""}</dd></div>${planHTML({ def, P, ctx })}</dl>
 <h3${en("How you are graded")}>كيف تُقيَّم</h3><ul class="fl-br-crit">${crit}${extra}</ul>
 <fieldset class="fl-br-aids"><legend${en("Aids")}>المساعدة</legend>${levels}<p class="fl-log-note">الدرجة ${ltr("S")} تحتاج مهمة بلا تذكير ولا «خذني إليه».</p></fieldset>
 <div class="fl-br-btns"><button type="button" class="btn" data-go${en("Start")}>ابدأ</button><a class="btn ghost" href="#missions" data-nav${en("All missions")}>كل المهمات</a></div>

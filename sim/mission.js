@@ -23,7 +23,7 @@
 //   cruise        at the cruise altitude (its acs.nav_alt_ft low edge)           descent  game.mission.descent_nm from the
 //   destination   glide  only by a failure (its then)      go_around (from approach)  full throttle and climbing, when the
 //                 list has a crosswind or an approach to go back to (not a failure's glide-landing then-list)
-//   done          after preflight: boarded; before_taxi: the after-start list done (or after_start_max_s); before_takeoff:
+//   done          after preflight: boarded; before_taxi: the after-start list done (or no item in after_start_max_s); before_takeoff:
 //                 lined up; climb: at the pattern altitude (acs.pattern_alt_ft low edge); rollout: slower than slow_kt;
 //                 secure: the chocks and the pitot cover put back (install), the aircraft still secured
 //
@@ -240,8 +240,8 @@ export function createMission({ P, missions, structure, world, controls = null, 
     aids: 0, live: [], failed: {}, fired: [], failures: (DEF.failures || []).map(failOf),
     walk: { seen: [], covers: coversOn, defect: DEFECT, fixed: false, boarded: false, installed: [] },
     eff: { hold: null, fail: {} }, td: false, airborne: null,
-    abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, eta: null, cp: null, xtk: 0, etaWorst: null, endPos: null,
-    start: null, logbook: null, result: null, ckWait: { key: null, t0: 0 },
+    abeam: false, runup: { both: null, side: null, sideT: 0, checked: [] }, leg: 0, crs: null, eta: null, cp: null, xtk: 0, etaWorst: null, endPos: null,
+    start: null, logbook: null, result: null, prog: null,
   };
 
   // the flight's clock for the logbook (sim/logbook.js, the page's rule too: review C-1), made at begin()
@@ -373,6 +373,13 @@ export function createMission({ P, missions, structure, world, controls = null, 
   function onFinal(R) { if (!R) return false; const p = rwyPlace(R, E().x_m, E().z_m); return p.along < 0 && Math.abs(p.off) <= FINAL_LAT && hdgNear(R.e.hdg, LEG); }
   const nearPark = (apt) => !!apt && (apt.parking || []).some((p) => Math.hypot(p.pos[0] - E().x_m, p.pos[1] - E().z_m) <= PARK_NEAR);
   const throttle = () => Number(SW()["eng.throttle"]) || 0;
+  // how long a list has stood still: the seconds since its last item was done, set or skipped, or since the phase began
+  // (ق196: the after-start list is never cut off while the pilot works on it)
+  function idleOf(list) {
+    const n = ck.state(list).items.filter((i) => i.done || i.preset || i.skipped).length;
+    if (!S.prog || S.prog.n !== n || S.prog.t < S.phaseT0) S.prog = { n, t: S.t };
+    return S.t - S.prog.t;
+  }
   const running = () => !!(O().eng && O().eng.running);
 
   // the aircraft secured (the IM's securing): the engine stopped, the mixture at idle cut-off, the magnetos, the battery and
@@ -407,7 +414,7 @@ export function createMission({ P, missions, structure, world, controls = null, 
       case "glide": return false;
       case "done":
         if (prev === "preflight") return S.walk.boarded;
-        if (prev === "before_taxi") return ck.state("after_start").done || S.t - S.phaseT0 >= V("game.mission.after_start_max_s");
+        if (prev === "before_taxi") return ck.state("after_start").done || idleOf("after_start") >= V("game.mission.after_start_max_s");
         if (prev === "before_takeoff") return onGround() && onRunway(DEP) && hdgNear(DEP.e.hdg, ALIGN) && gs() < STOP;
         if (prev === "climb") return !onGround() && e.msl_ft >= tpaOf(depApt) + V("acs.pattern_alt_ft")[0];
         if (prev === "rollout") return onGround() && gs() < SLOW;
@@ -433,7 +440,8 @@ export function createMission({ P, missions, structure, world, controls = null, 
     S.leg = i; S.cp = null;
     if (!ROUTE[i]) return;
     const a = legFrom(i), b = ROUTE[i].pos, crs = norm360(Math.atan2(b[0] - a[0], -(b[1] - a[1])) / DEG);
-    if (scorer) { scorer.target("hdg_deg", r1(crs)); scorer.phase([]); scorer.phase(["cruise"]); }
+    S.crs = r1(crs);
+    if (scorer) { scorer.target("hdg_deg", S.crs); scorer.phase([]); scorer.phase(["cruise"]); }
     const d = Math.hypot(b[0] - E().x_m, b[1] - E().z_m), v = Math.max(1, gs()) * M_PER_NM / 3600;
     S.eta = ROUTE[i].fix ? S.t + d / v : null;
   }
@@ -451,6 +459,11 @@ export function createMission({ P, missions, structure, world, controls = null, 
       startLeg(S.leg + 1);
       L = ROUTE[S.leg];
     } else if (L.fix && d <= V("game.mission.checkpoint_nm") * M_PER_NM && (!S.cp || d <= S.cp.d)) S.cp = { d, t: S.t, gs: gs() };
+    // inside the ring of a checkpoint (ahead or just passed) the aircraft is turning from one course to the next, led or
+    // begun overhead: no heading is judged there (ق196)
+    const ring = V("game.mission.checkpoint_nm") * M_PER_NM;
+    const near = [S.leg - 1, S.leg].some((i) => ROUTE[i] && ROUTE[i].fix && Math.hypot(ROUTE[i].pos[0] - E().x_m, ROUTE[i].pos[1] - E().z_m) <= ring);
+    if (scorer) scorer.target("hdg_deg", near ? null : S.crs);
     const a = legFrom(S.leg), b = L.pos, dx = b[0] - a[0], dz = b[1] - a[1], n = Math.hypot(dx, dz) || 1;
     S.xtk = Math.max(S.xtk, Math.abs(((E().x_m - a[0]) * dz - (E().z_m - a[1]) * dx) / n));
   }
@@ -527,12 +540,15 @@ export function createMission({ P, missions, structure, world, controls = null, 
     // a failure's then-list without a circuit (glide, landing, rollout: the engine has failed) has nowhere to go around to:
     // there the landing goes on (review A-6)
     const gaBack = S.list.includes("crosswind") ? "crosswind" : S.list.includes("approach") ? "approach" : null;
-    const goAround = !!gaBack && (S.cur === "approach" || S.cur === "landing") && !onGround() && throttle() >= TO_THR && E().vs_fpm > 0;
+    const climbAway = !onGround() && throttle() >= TO_THR && E().vs_fpm > 0;
+    const goAround = !!gaBack && (S.cur === "approach" || S.cur === "landing") && climbAway;
     // the run-up passed over: from the taxi straight onto the departure runway (its gate from the taxi) goes on to
     // before_takeoff; leaving the taxi there measures the hold line and a run-up of no magneto (exitActions)
     const skipRunup = !goAround && S.cur === "taxi" && S.list[S.idx + 1] === "runup" && S.list[S.idx + 2] === "before_takeoff" && !gate("runup", S.cur) && gate("before_takeoff", S.cur);
     const want = goAround ? "go_around" : skipRunup ? "before_takeoff" : S.list[S.idx + 1] || null;
-    if (want && (goAround || skipRunup || gate(want, S.cur))) {
+    // a straight-in's go-around climbs away along the final: the approach begins again once it no longer climbs at full power
+    const still = S.cur === "go_around" && want === "approach" && climbAway;
+    if (want && !still && (goAround || skipRunup || gate(want, S.cur))) {
       S.gateT += dt;
       if (instant(want, S.cur) || S.gateT >= DWELL - 1e-9) {
         if (goAround) {

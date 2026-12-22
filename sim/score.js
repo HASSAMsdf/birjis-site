@@ -134,7 +134,7 @@ export const CRITERIA = {
   // the low red line of the oil pressure, once the engine has run engine.oil_press_rise_s[1] (the IM's time for it to rise)
   eng_oil_p_lo: { kind: "min", acs: "acs.unsat_safety", w: "score.w_eng_limit", phases: ALL, value: V.oilP, limit: ["oil.press_red_low", 1], skip: GROUND_LIMIT },
   // the ground (PA.II.D)
-  brake_check: { kind: "brake", acs: "acs.taxi_brake_check", w: "score.w_brake_check", phases: ["taxi"], rows: ["score.brake_check_s", "score.brake_min", "score.taxi_moving_kt"] },
+  brake_check: { kind: "brake", acs: "acs.taxi_brake_check", w: "score.w_brake_check", phases: ["before_taxi", "taxi"], rows: ["score.brake_check_s", "score.brake_min", "score.taxi_moving_kt"] },
   taxi_excursion: { kind: "event", acs: "acs.taxi_control", w: "score.w_excursion", phases: ["taxi", "taxi_in"], events: ["runway_excursion"], measure: (e) => e.gs_kt },
   hold_short: { kind: "measure", acs: "acs.taxi_hold_line", w: "score.w_hold_short", phases: ALL, max: true, limitValue: 0, rule: "past_hold_line" },
   // the walk-around (PA.II.A): the planted defect found and put right (1), no cover, tie-down or chock left on when the
@@ -240,7 +240,7 @@ export function createScorer({ P, criteria, ctx = {}, listAcs = {} } = {}) {
     let inside, dev, limit, mid, b = null;
     if (d.kind === "band") {
       b = bandOf(d, s);
-      if (!b) return;
+      if (!b) { st.last = null; return endRun(st, s.t); }   // no target (a turn between two courses): nothing to judge
       if (d.angle) {
         const r = wrap180(v - b.mid);
         inside = r >= b.tol[0] && r <= b.tol[1];
