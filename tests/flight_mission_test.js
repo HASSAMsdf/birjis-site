@@ -247,6 +247,15 @@ function paidRuns() {
     ok(d0.d.step === 'self' && d0.self === 3 && d0.focus === 'flDbT' && d0.paused && d0.inert.length === 1 && d0.inert[0] === 'fl-debrief',
       `${tag} the debrief opens: «كيف كان طيرانك؟» with ${d0.self} answers, focus #${d0.focus}, the flight paused, not inert: ${d0.inert.join(',')}`);
     ok(!(await small(pg, '.fl-debrief .btn')).length, `${tag} debrief buttons are 44 px or more`);
+    // the debrief stays modal through a resize (review P6C-1): the window through the portrait width (the rotate message at 500x800)
+    // and back keeps the flight controls off and the focus in the debrief, and P (the pause key) does not start the flight under it
+    await pg.setViewportSize({ width: 500, height: 800 }); await pg.waitForTimeout(700);
+    await pg.setViewportSize({ width: 1280, height: 800 }); await pg.waitForTimeout(700);
+    const tDb = await ev(pg, () => window.__sim.state().t);
+    await pg.keyboard.press('KeyP'); await pg.waitForTimeout(800);
+    const dz = await ev(pg, () => ({ ctl: document.querySelector('.fl-ctl').hidden, inDb: document.querySelector('.fl-debrief').contains(document.activeElement), act: document.activeElement ? document.activeElement.id || document.activeElement.tagName : null, t: window.__sim.state().t, paused: window.__flight.state().fly.paused, d: window.__flight.mission.debrief() }));
+    ok(dz.ctl && dz.inDb && dz.t === tDb && dz.paused && dz.d.open && dz.d.step === 'self',
+      `${tag} the debrief through a resize to 500x800 and back, then P: the flight controls hidden ${dz.ctl}, focus ${dz.act} in the debrief ${dz.inDb}, the flight still stopped (t ${r1(tDb, 1000)} → ${r1(dz.t, 1000)}, paused ${dz.paused})`);
     await shot(pg, `m-debrief-self-${tag}`);
     await pg.click('.fl-debrief [data-self="good"]');
     const d1 = await ev(pg, () => ({ d: window.__flight.mission.debrief(), tip: document.querySelector('.fl-db-tip').textContent, log: window.__flight.mission.logbook() }));
@@ -392,6 +401,12 @@ function paidRuns() {
     await walkAll(pg);
     await pg.tap('.fl-walk [data-wend]');
     await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 });
+    // turned upright and back with the debrief open (review P6C-1): the yoke, the levers and the brakes stay hidden behind it, the
+    // focus goes back into it, the flight stays stopped
+    await pg.setViewportSize({ width: 390, height: 844 }); await pg.waitForTimeout(800);
+    await pg.setViewportSize({ width: 844, height: 390 }); await pg.waitForTimeout(800);
+    const dr = await ev(pg, () => ({ ctl: document.querySelector('.fl-ctl').hidden, inDb: document.querySelector('.fl-debrief').contains(document.activeElement), act: document.activeElement ? document.activeElement.id || document.activeElement.tagName : null, paused: window.__flight.state().fly.paused, rot: !document.querySelector('.fl-rotate').hidden, open: window.__flight.mission.debrief().open }));
+    ok(dr.ctl && dr.inDb && dr.paused && !dr.rot && dr.open, `${tag} the debrief through a turn upright and back: the flight controls hidden ${dr.ctl}, focus ${dr.act} in the debrief ${dr.inDb}, the flight stopped ${dr.paused}`);
     await shot(pg, `m-debrief-self-${tag}`);
     await pg.tap('.fl-debrief [data-self="ok"]');
     await pg.waitForTimeout(300);
@@ -522,6 +537,26 @@ function paidRuns() {
       await ev(pg, () => window.__flight.leave());
     }
 
+    // ---- mission 0 ended (boarded straight through the mission) with the walk-around still open: the debrief closes it and the
+    //      flight controls stay off behind the debrief (review P6C-1: walkClose switched them back on)
+    {
+      await pg.waitForFunction(() => window.__flight.screen === 'start', null, { timeout: 30000 });
+      await ev(pg, () => window.__flight.mission.start('m0_walkaround'));
+      await pg.waitForFunction('window.__flight.ready && window.__flight.walk && window.__flight.walk.isOpen', null, { timeout: 60000 });
+      const wb = await ev(pg, () => {
+        const M = window.__flight.mission;
+        for (const p of M.state().walk.points) { const seen = M.walk(p).find((e) => e.kind === 'walk_seen'); for (const it of (seen && seen.items) || []) M.fix(it); }
+        const open = window.__flight.walk.isOpen;
+        M.board();
+        return { open };
+      });
+      const dOk = await pg.waitForFunction('window.__flight.mission.debrief() && window.__flight.mission.debrief().open', null, { timeout: 30000 }).then(() => true, () => false);
+      await pg.waitForTimeout(300);
+      const wc = await ev(pg, () => ({ walk: window.__flight.walk.isOpen, ctl: document.querySelector('.fl-ctl').hidden, inDb: document.querySelector('.fl-debrief').contains(document.activeElement), paused: window.__flight.state().fly.paused }));
+      ok(wb.open && dOk && !wc.walk && wc.ctl && wc.inDb && wc.paused,
+        `${tag} m0 boarded with the walk-around open: the debrief ${dOk} closed it (${!wc.walk}), the flight controls stay hidden ${wc.ctl}, focus in the debrief ${wc.inDb}, the flight stopped ${wc.paused}`);
+      await ev(pg, () => window.__flight.leave());
+    }
     clean(pg, tag);
     await pg.context().close();
   }

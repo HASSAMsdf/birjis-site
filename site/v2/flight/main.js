@@ -780,9 +780,10 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     S.dirty = true; flyChrome();
     try { app.querySelector("[data-pause]").focus({ preventScroll: true }); } catch {}
   }
+  // the crash screen, the rotate message and a mission's debrief hold the flight: no resume under them (review P6C-1)
   function setPaused(on) {
     if (on) loop.pause();
-    else if (!S.crash && !S.rotate) loop.resume();
+    else if (!S.crash && !S.rotate && !S.db) loop.resume();
     S.dirty = true;
     flyChrome();
   }
@@ -926,7 +927,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     S.walkUI.close();
     syncCoachShown();
     if (toSeat) S.extcam.setMode("cockpit");
-    S.ctl.enable(!S.rotate && !S.crash);
+    S.ctl.enable(!S.rotate && !S.crash && !S.db);   // the debrief opened over a walk-around keeps the controls off (P6C-1)
     camChanged();
     syncWalkBtn();
     const left = walkLeft();
@@ -1328,10 +1329,13 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
       if (r) { endHold(); S.ui.closeSheet(); closeSettings(); hushToasts(); if (!loop.paused) { loop.pause(); S.rotPaused = true; } }
       syncInert();
       rotEl.hidden = !r;
-      S.ctl.enable(!r && !S.crash);
-      if (!r) { if (S.rotPaused && !S.crash) loop.resume(); S.rotPaused = false; }
+      // turned back over the crash screen or a mission's debrief: the flight controls stay off and the focus goes back into
+      // that dialog (review P6C-1)
+      S.ctl.enable(!r && !S.crash && !S.db);
+      if (!r) { if (S.rotPaused && !S.crash && !S.db) loop.resume(); S.rotPaused = false; }
       S.dirty = true; S.relayout = true; flyChrome();
-      try { (r ? rotEl.querySelector("[data-rot-leave]") : app.querySelector(S.crash ? "[data-again]" : "[data-pause]")).focus({ preventScroll: true }); } catch {}
+      if (!r && S.db && !S.crash) dbFocus();
+      else try { (r ? rotEl.querySelector("[data-rot-leave]") : app.querySelector(S.crash ? "[data-again]" : "[data-pause]")).focus({ preventScroll: true }); } catch {}
     };
     if (ROT) on(ROT, "change", S.syncRotate);
     S.syncRotate();
