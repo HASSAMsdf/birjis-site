@@ -396,6 +396,103 @@ test("the circuit's gates and a go-around (m4, made-up snapshots): back to the c
   assert.equal(critOf(done.result, "touchdown_zone").measured, Math.round((162 / 0.3048 - W.standards.markings.aiming_start_ft.v) * 10) / 10);
 });
 
+// R-MP-2 (ق216): whatever way the pilot flew round, a landing with a full stop ends the mission; the legs it did not see flown are
+// marked (leg_missed, the criterion's own weight). Before: a right-hand circuit stood on the runway in the crosswind phase for ever
+const LAND = (t, o = {}) => ({ kind: "touchdown", t, sink_fps: 2, x_from_thr_m: 162, rwy: "27", cl_dev_m: 0, ...o });
+function legsOf(id, start, prep = null) {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id });
+  const evs = m.begin(snapOf({ t: 0, ...start }));
+  let t = 0;
+  if (prep) prep(m);
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  const at = (o, kind, e = {}) => { t += 0.25; evs.push(...feed(m, [{ ...o, t, events: [kind === "touchdown" ? LAND(t, e) : { kind, t, ...e }] }])); };
+  return { m, evs, leg, at, phases: () => kinds(evs, "phase_change").map((e) => e.to), done: () => kinds(evs, "mission_done")[0], rule: (id2) => { const c = critOf(m.result(), id2); return [c.pass, c.rule_id, c.deducted]; } };
+}
+const TAKEOFF = (f) => { f.leg({ x: 740, z: 0, hdg: 270, gs: 20, thr: 1 }, 3); f.leg({ x: 0, z: 0, hdg: 270, agl: 100, thr: 1, vs: 700, kias: P.v("spd.vy_sl") }, 3); };
+const ROLL = (f) => { f.at({ x: 600, z: 0, hdg: 270, gs: 55 }, "touchdown"); f.leg({ x: 400, z: 0, hdg: 270, gs: 40 }, 3); f.leg({ x: 300, z: 0, hdg: 270 }, 60); };
+const MISSED = (k) => [false, "leg_missed", P.v(k)];
+
+test("a right-hand circuit (m4, made-up snapshots) ends with its landing: the final is the approach, the legs of the left-hand circuit are marked missed (R-MP-2)", () => {
+  const f = legsOf("m4_pattern", { x: 750, z: 0, hdg: 270 });
+  TAKEOFF(f);
+  f.leg({ x: -1500, z: -200, hdg: 0, agl: 600, thr: 1 }, 30);        // to the right: the mission's crosswind leg is 180
+  f.leg({ x: -500, z: -1500, hdg: 90, agl: 1000 }, 60);
+  f.leg({ x: 2500, z: -900, hdg: 180, agl: 800, thr: 0.4 }, 20);
+  assert.equal(f.m.phase, "crosswind", "heading 180: the mission takes the right-hand base for its crosswind leg");
+  f.leg({ x: 2500, z: 0, hdg: 270, agl: 500, thr: 0.3, vs: -500, kias: 65 }, 20);
+  assert.equal(f.m.phase, "approach", "on the final of the arrival runway");
+  ROLL(f);
+  assert.deepEqual(f.phases(), ["before_takeoff", "takeoff", "climb", "crosswind", "approach", "landing", "rollout", "done"]);
+  assert.ok(f.done(), "the debrief comes");
+  assert.deepEqual(f.rule("pattern_alt"), MISSED("score.w_band"), "the downwind leg of the left-hand circuit was not flown");
+  const spd = critOf(f.done().result, "pattern_spd");
+  assert.deepEqual([spd.pass, spd.rule_id, spd.deducted, spd.coach, spd.verified], [false, "leg_missed", 0, true, false], "its row is a game value: a note (ق150)");
+  assert.equal(critOf(f.done().result, "approach_spd").rule_id, "ok", "the approach was flown and judged");
+  assert.equal(critOf(f.done().result, "touchdown_zone").n, 1);
+  assert.equal(f.done().result.points, 100 - f.done().result.criteria.reduce((a, c) => a + c.deducted, 0));
+});
+
+test("a landing with a full stop ends the mission from the climb, the crosswind leg, the downwind or a go-around, on any runway or none (m4, made-up snapshots); a touch and go does not (R-MP-2)", () => {
+  // straight ahead from the climb onto the same strip the other way: no leg of the circuit, no landing on 27
+  const a = legsOf("m4_pattern", { x: 750, z: 0, hdg: 270 });
+  TAKEOFF(a);
+  a.leg({ x: -3000, z: 300, hdg: 60, agl: 200, thr: 0.2, vs: -300, kias: P.v("spd.vy_sl") }, 5);
+  a.at({ x: -500, z: 0, hdg: 90, gs: 50 }, "touchdown", { rwy: "09" });
+  a.leg({ x: 0, z: 0, hdg: 90, gs: 30 }, 5);
+  assert.equal(a.m.phase, "climb", "still rolling");
+  a.leg({ x: 200, z: 0, hdg: 90 }, 10);
+  assert.deepEqual(a.phases().slice(-3), ["climb", "rollout", "done"]);
+  for (const id of ["pattern_alt", "approach_spd", "touchdown_zone"]) assert.deepEqual(a.rule(id), MISSED(id === "touchdown_zone" ? "score.w_touchdown" : "score.w_band"), id);
+  assert.equal(critOf(a.done().result, "takeoff_vy").rule_id, "ok", "the climb was flown");
+  // in a field from the downwind leg: the touchdown is judged where it was, the wheels' way off the runway too
+  const b = legsOf("m4_pattern", { x: 750, z: 0, hdg: 270 });
+  TAKEOFF(b);
+  b.leg({ x: -1500, z: 200, hdg: 180, agl: 600, thr: 1 }, 3); b.leg({ x: -500, z: 900, hdg: 90, agl: 1000 }, 3);
+  b.at({ x: 500, z: 900, hdg: 90, gs: 50 }, "touchdown", { rwy: null, x_from_thr_m: null });
+  b.at({ x: 520, z: 900, hdg: 90, gs: 45 }, "runway_excursion", { gs_kt: 45 });
+  b.leg({ x: 600, z: 900, hdg: 90 }, 10);
+  assert.ok(b.done());
+  assert.deepEqual(b.rule("touchdown_zone").slice(0, 2), [false, "td_off_runway"]);
+  assert.deepEqual(b.rule("excursion").slice(0, 2), [false, "limit_event"]);
+  assert.deepEqual(b.rule("approach_spd"), MISSED("score.w_band"));
+  assert.notEqual(b.rule("pattern_alt")[1], "leg_missed", "the downwind leg was flown");
+  // a touch and go from the crosswind leg, then the whole circuit: nothing ends early, nothing is marked, one landing is judged
+  const c = legsOf("m4_pattern", { x: 750, z: 0, hdg: 270 });
+  TAKEOFF(c);
+  c.leg({ x: -1500, z: 200, hdg: 180, agl: 600, thr: 1 }, 3);
+  c.at({ x: 500, z: 0, hdg: 270, gs: 60 }, "touchdown", { sink_fps: 9 });
+  c.at({ x: 300, z: 0, hdg: 270, gs: 60, agl: 1, thr: 1 }, "liftoff");
+  assert.equal(c.m.phase, "crosswind");
+  c.leg({ x: -1500, z: 200, hdg: 180, agl: 600, thr: 1 }, 15);
+  c.leg({ x: -500, z: 900, hdg: 90, msl: W.airports[0].tpa_ft }, 30); c.leg({ x: 2000, z: 700, hdg: 0, agl: 800 }, 3); c.leg({ x: 2000, z: 0, hdg: 270, agl: 500, vs: -500 }, 3);
+  ROLL(c);
+  assert.ok(c.done());
+  assert.ok(!c.done().result.criteria.some((x) => x.rule_id === "leg_missed"), "every leg was flown in the end");
+  assert.equal(critOf(c.done().result, "touchdown_sink").n, 1, "the landing, not the touch and go");
+  // after a go-around, down on the runway without its circuit
+  const d = legsOf("m5a_xwind", { x: 6000, z: 0, hdg: 270, agl: 900 });
+  d.leg({ x: 3000, z: 0, hdg: 270, agl: 400, thr: 0.3, vs: -500, kias: 65 }, 4);
+  d.leg({ x: 1000, z: 0, hdg: 270, agl: 300, thr: 1, vs: 600, kias: 74 }, 4);
+  assert.equal(d.m.phase, "go_around");
+  ROLL(d);
+  assert.ok(d.done(), "the go-around that came down");
+});
+
+test("a full stop ends the trip too (m8), goes on to the taxi back in the full flight (m9), and leaves a takeoff mission its next takeoff (m3) (made-up snapshots, R-MP-2)", () => {
+  const a = legsOf("m8_trip", { x: -750, z: 0, hdg: 90 });
+  a.leg({ x: -700, z: 0, hdg: 90, gs: 30, thr: 1 }, 3); a.leg({ x: 0, z: 0, hdg: 90, agl: 200, thr: 1, vs: 700 }, 3);
+  a.at({ x: 600, z: 0, hdg: 270, gs: 50 }, "touchdown"); a.leg({ x: 300, z: 0, hdg: 270 }, 10);
+  assert.ok(a.done());
+  for (const id of ["nav_alt", "nav_hdg", "nav_route", "nav_eta", "approach_spd"]) assert.deepEqual(a.rule(id), MISSED("score.w_band"), id);
+  assert.deepEqual(a.rule("touchdown_zone"), MISSED("score.w_touchdown"), "27 at XSDR is not the arrival runway, XNKL 05");
+  const b = legsOf("m9_full", { x: 0, z: 200, hdg: 0, park: "SET" }, (m) => { const o = m.serialize(); o.S.cur = "crosswind"; o.S.idx = o.S.list.indexOf("crosswind"); m.restore(o); });
+  b.leg({ x: -1500, z: 200, hdg: 200, agl: 600 }, 3); b.at({ x: 600, z: 0, hdg: 270, gs: 50 }, "touchdown"); b.leg({ x: 300, z: 0, hdg: 270 }, 10);
+  assert.deepEqual([b.m.phase, b.m.over], ["taxi_in", null], "the taxi back, the shutdown and the securing are still to do");
+  const c = legsOf("m3_takeoff", { x: 750, z: 0, hdg: 270 });
+  TAKEOFF(c); c.at({ x: -200, z: 0, hdg: 270, gs: 50 }, "touchdown"); c.leg({ x: -500, z: 0, hdg: 270 }, 10);
+  assert.deepEqual([c.m.phase, c.m.over], ["climb", null], "its goal is still the climb: take off again");
+});
+
 // ---------------------------------------------------------------- can the player win? (Phase 7, ق196: the missions flown to their debrief)
 // the taxi phase begins game.mission.gate_dwell_s after the aircraft moves; a pilot who checks the brakes at once, as the
 // briefing asks, has let them go again by then
