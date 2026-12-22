@@ -156,6 +156,21 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
 
   // MKR/MUTE pressed during a playback or over a marker stops the sound and does not move the key: the judge says if it did
   const MUTES = new Set(['aud_mkr']);
+  // how long a press may take to reach the systems: three browsers on four cores with software rendering once took over 2.5 s. Speed is
+  // not what this test judges (flight_perf_test does); a late press is told in the log, and what it did is judged as exactly as before
+  const LATE = 10000, late = [], moved = [];
+  const reach = async (pg, f, a, id) => { const t = Date.now(), y = await until(pg, f, a, LATE); if (y && Date.now() - t > 2500) late.push(`${id} ${((Date.now() - t) / 1000).toFixed(1)} s`); return y; };
+  // one click on a button of the sheet. The badge of a slow page comes up above the sheet and moves it 30 px, more than half a button: a
+  // tap aimed just before it misses. As a player does, it is aimed again, once, and only when the button did move and nothing happened
+  const clickIn = async (pg, sel, idx, key, id) => {
+    const v0 = await swv(pg, key), p = await at(pg, sel, idx);
+    if (!p || !p.free) return p ? 'covered' : 'missing';
+    await click(pg, p);
+    if (await until(pg, ([k, v]) => window.__flight.sys.sw[k] !== v, [key, v0], 400)) return '';
+    const q = await at(pg, sel, idx);
+    if (q && q.free && Math.hypot(q.x - p.x, q.y - p.y) > Math.min(p.w, p.h) / 4) { moved.push(`${id} ${Math.round(q.y - p.y)} px`); await click(pg, q); }
+    return '';
+  };
   // one gesture on control c: { g, ... } → { via, release? } or { why }. via = the way it was reached (stored in the file)
   async function gesture(pg, c, g) {
     const kind = kindOf(c), key = c.state_key, nBefore = Number(await swv(pg, key));
@@ -170,20 +185,19 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
         if (!p || !p.free) return { why: `its ${w} key is ${p ? 'covered' : 'missing'}` };
       }
       if (g.g === 'tap') {
-        await click(pg, p);
-        const done = c.value !== undefined ? await until(pg, ([k, v]) => window.__flight.sys.sw[k] === v, [key, c.value]) : await until(pg, ([k, n]) => Number(window.__flight.sys.sw[k]) === n, [key, nBefore + 1]);
+        if (t && t.kind === 'one') await click(pg, p); else await clickIn(pg, via === 'tile' ? TILE(c.id) : `${SEC(c.id)} .fl-press`, 0, key, c.id);
+        const done = c.value !== undefined ? await reach(pg, ([k, v]) => window.__flight.sys.sw[k] === v, [key, c.value], c.id) : await reach(pg, ([k, n]) => Number(window.__flight.sys.sw[k]) === n, [key, nBefore + 1], c.id);
         return done ? { via } : { why: `${via}: ${key} ${nBefore} → ${await swv(pg, key)} after one tap` };
       }
       await down(pg, p);
-      if (!(await until(pg, ([k, n]) => Number(window.__flight.sys.sw[k]) === n, [key, nBefore + 1]))) { await up(pg); return { why: `${via}: held, ${key} stayed ${nBefore}` }; }
+      if (!(await reach(pg, ([k, n]) => Number(window.__flight.sys.sw[k]) === n, [key, nBefore + 1], c.id))) { await up(pg); return { why: `${via}: held, ${key} stayed ${nBefore}` }; }
       return { via: via + ' held', release: () => up(pg) };
     }
     if (g.g === 'push') {
       if (!(await openIn(pg, c))) return { why: 'no sheet' };
-      const p = await at(pg, `${SEC(c.id)} .fl-push`), n0 = Number(await swv(pg, key + '.push')) || 0;
-      if (!p || !p.free) return { why: `its push button is ${p ? 'covered' : 'missing'}` };
-      await click(pg, p);
-      return (await until(pg, ([k, n]) => Number(window.__flight.sys.sw[k]) === n, [key + '.push', n0 + 1])) ? { via: 'push in its sheet' } : { why: `${key}.push stayed ${n0}` };
+      const n0 = Number(await swv(pg, key + '.push')) || 0, w = await clickIn(pg, `${SEC(c.id)} .fl-push`, 0, key + '.push', c.id);
+      if (w) return { why: `its push button is ${w}` };
+      return (await reach(pg, ([k, n]) => Number(window.__flight.sys.sw[k]) === n, [key + '.push', n0 + 1], c.id)) ? { via: 'push in its sheet' } : { why: `${key}.push stayed ${n0}` };
     }
     if (g.g === 'turn') {
       // a small turn of a knob with a button of its own: a drag up or down on it (12 px a click); else its sheet's − and +
@@ -193,15 +207,13 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
         await down(pg, t);
         for (let i = 1; i <= n; i++) await move(pg, { x: t.x, y: t.y + s * (12 * i + 2) });
         await up(pg);
-        if (await until(pg, ([k, v]) => Number(window.__flight.sys.sw[k]) === v, [key, nBefore + g.n])) return { via: 'drag on its own button' };
+        if (await reach(pg, ([k, v]) => Number(window.__flight.sys.sw[k]) === v, [key, nBefore + g.n], c.id)) return { via: 'drag on its own button' };
         return { why: `drag of ${g.n} clicks: ${key} ${nBefore} → ${await swv(pg, key)}` };
       }
       if (!(await openIn(pg, c))) return { why: 'no sheet' };
-      const p = await at(pg, `${SEC(c.id)} .fl-step`, g.n > 0 ? 1 : 0);
-      if (!p || !p.free) return { why: `its ${g.n > 0 ? '+' : '−'} is ${p ? 'covered' : 'missing'}` };
-      for (let i = 0; i < Math.abs(g.n); i++) await click(pg, p);
+      for (let i = 0; i < Math.abs(g.n); i++) { const w = await clickIn(pg, `${SEC(c.id)} .fl-step`, g.n > 0 ? 1 : 0, key, c.id); if (w) return { why: `its ${g.n > 0 ? '+' : '−'} is ${w}` }; }
       await pg.waitForTimeout(30);
-      return (await swv(pg, key)) !== nBefore ? { via: 'sheet − +' } : { why: `${key} stayed ${nBefore}` };
+      return (await reach(pg, ([k, v]) => Number(window.__flight.sys.sw[k]) !== v, [key, nBefore], c.id)) ? { via: 'sheet − +' } : { why: `${key} stayed ${nBefore}` };
     }
     if (g.g === 'move') {   // the map joystick's pad, held off the centre until the pointer has moved
       if (!(await openIn(pg, c))) return { why: 'no sheet' };
@@ -743,6 +755,8 @@ const noNums = (s) => String(s).replace(' (moving)', '').replace(/(?<![A-Za-z\d.
     else ok(fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8') === text, `${path.relative(ROOT, OUT)} is what this run found (else: --write)`);
     if (!WRITE) fs.writeFileSync(path.join(SHOTS, 'controls-air-check.json'), text);
   }
+  if (late.length) console.log(`note: a press reached the systems after more than 2.5 s (a slow machine): ${late.join(', ')}`);
+  if (moved.length) console.log(`note: aimed a second time, the sheet had moved under the tap: ${moved.join(', ')}`);
   console.log(`FLIGHT CONTROLS IN THE AIR ${fails.length ? 'FAILED' : 'OK'}: ${oks.length} ok, ${fails.length} failed, ${secs()}`);
   process.exit(fails.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });
