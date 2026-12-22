@@ -266,7 +266,7 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-log-g-a{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
 .fl-log-g-b{color:var(--info);border-color:color-mix(in srgb,var(--info) 60%,transparent)}
 .fl-log-g-c{color:var(--muted)}
-.fl-log-g-none{color:var(--dim)}
+.fl-log-g-none{color:var(--muted)}
 .fl-log-stamp{display:inline-block;padding-inline:8px;border:1px dashed var(--accent);border-radius:999px;color:var(--accent);font-size:13px}
 .fl-log-bad{color:var(--bad)}
 .fl-log-note{color:var(--muted);font-size:13px}
