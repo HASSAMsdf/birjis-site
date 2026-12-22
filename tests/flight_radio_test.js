@@ -59,7 +59,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
     await pg.route('**/api/cockpit/1', (r) => { ck++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ modes: STUB, facts: {} }) }); });
     const ev = (f, a) => pg.evaluate(f, a);
     const press = async (x, y) => { if (sz.touch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); };
-    const pressSel = async (sel) => { const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
+    const pressSel = async (sel) => { await ev((q) => { const e = document.querySelector(q); if (e && e.closest('.fl-radio')) e.scrollIntoView({ block: 'center' }); }, sel); const bb = await pg.locator(sel).first().boundingBox(); if (!bb) return false; await press(bb.x + bb.width / 2, bb.y + bb.height / 2); return true; };
     const frames = async (n = 3) => { const f0 = await ev(() => window.__flight.state().frames); await pg.waitForFunction((f) => window.__flight.state().frames >= f, f0 + n, { timeout: 30000 }).catch(() => {}); };
     const simT = () => ev(() => window.__sim.state().t);
     const shot = async (name) => { shotN++; await pg.screenshot({ path: path.join(SHOTS, `radio-${tag}-${shotN}-${name}.png`) }); };
@@ -123,6 +123,8 @@ const ok = (c, m) => (c ? oks : fails).push(m);
       ok(s0.sel === 'taxi_req' && s0.pressed === 'true' && s0.say && s0.say.startsWith('Test call taxi_req ') && !/[{}]/.test(s0.say) && s0.say.includes('Sidra Ground') && s0.dir === 'ltr',
         `${tag} the taxi request chosen: the phrase «${s0.say}» (ltr, slots filled)`);
       ok(s0.ar.includes('نداء تجريبي taxi_req') && !/[{}]/.test(s0.ar) && s0.why.includes('سبب تجريبي taxi_req'), `${tag} its Arabic meaning and why (placeholders), slots filled`);
+      const p0 = await ev(() => { const el = document.querySelector('.fl-radio').getBoundingClientRect(), a = document.querySelector('.fl-radio-say').getBoundingClientRect(), k = document.querySelector('.fl-radio-tx').getBoundingClientRect(); return { top: Math.round(a.top - el.top), bottom: Math.round(a.bottom - el.top), key: Math.round(k.top - el.top), under: !!(document.elementFromPoint(el.left + el.width / 2, el.bottom - 5) || document.body).closest('.fl-radio-calls, .fl-radio-say, .fl-radio-ar, .fl-radio-why'), h: Math.round(el.height) }; });
+      ok(p0.top >= 0 && p0.bottom <= p0.key && !p0.under, `${tag} the phrase to say in sight above the talk key: at ${p0.top}–${p0.bottom}, the key's strip from ${p0.key} of ${p0.h} px, a call or its words peeping out under it ${p0.under}`);
       await shot('card');
       // ---- on the ATIS frequency: transmitted, not heard
       const h1 = await hold(1.4);

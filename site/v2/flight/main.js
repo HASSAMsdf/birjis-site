@@ -996,6 +996,15 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
     }
     if (force || logSig !== S.radioLogSig) { S.radioLogSig = logSig; S.radioEl.querySelector("[data-rlog]").innerHTML = radioLogHTML(log, S.radioTexts); }
   }
+  // the chosen call's phrase in sight above the talk key (ق204): on a phone the calls fill the card, and the phrase to say lay under
+  // the key; the card scrolls by as little as shows the phrase with its meaning, never past the phrase's own top
+  function radioShowSay() {
+    const el = S.radioEl, say = el.querySelector(".fl-radio-say"), tx = el.querySelector(".fl-radio-tx"), end = el.querySelector(".fl-radio-ar") || say;
+    if (!say || !tx) return;
+    const r = el.getBoundingClientRect(), a = say.getBoundingClientRect().top - r.top - 8, below = end.getBoundingClientRect().bottom + 6 - Math.min(tx.getBoundingClientRect().top, r.bottom);
+    if (below > 0) el.scrollTop += Math.min(below, a);
+    else if (a < 0) el.scrollTop += a;
+  }
   function radioPress(b) {
     if (S.radioPtt) return;
     S.radioPtt = true; S.radioTap = true; if (b) b.dataset.on = "";
@@ -1029,7 +1038,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   function radioClick(e) {
     const b = e.target.closest("button"); if (!b || !S.radioEl.contains(b)) return;
     if ("rclose" in b.dataset) { radioClose(); return; }
-    if (b.dataset.rcall) { S.radio.select(b.dataset.rcall === S.radio.selected ? null : b.dataset.rcall); S.radioResult = null; radioPaint(true); return; }
+    if (b.dataset.rcall) { S.radio.select(b.dataset.rcall === S.radio.selected ? null : b.dataset.rcall); S.radioResult = null; radioPaint(true); radioShowSay(); return; }
     if ("rtower" in b.dataset) { S.towerOpen = !S.towerOpen; radioContext(true); S.radioResult = null; radioPaint(true); }
   }
   // ---- the mission (Phase 6, core 1, ق173–ق176): sim/mission.js through the hook on this loop (hook.mission: the page drives it
