@@ -3292,6 +3292,10 @@ Node check judges, replayed as gestures by the flight test.
 - `[data-slow]` (ق161) gets `data-kept` when it first shows in a flight: hidden after that, its row stays (`visibility:hidden`), so the sheet
   below does not jump each time it comes and goes (ق192). `hidden` still says whether it is shown.
 - `hits.js`: a press ends where the pointer lifts, also off its button (`onUp(id, e)` gets the element that was pressed) (ق193).
+- `flight.css`, `prefers-reduced-motion: reduce`: no transitions inside `.fl-app` (ق198). base.css gives every property a 0.01 ms one, and
+  a transition shows the old value for one frame, so a sheet opened on a phone on its side jumped 100 px under the finger. Checked by the
+  `phone` block (the sheet's top over its first five frames) and the `live` block (the slow badge leaves sight at once).
+- `ck_drive.cjs` `view()` waits up to `BUSY` (30 s) for the camera; the condition is unchanged, speed is not judged there.
 
 ## Phase 7, lane missions (ق195–ق197)
 
