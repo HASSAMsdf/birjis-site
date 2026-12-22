@@ -482,6 +482,20 @@ test("m8: a turn over the checkpoint, led or late, costs no heading: nothing is 
   assert.ok(lo < 0);
 });
 
+test("a go-around from a straight-in (m5d, made-up snapshots) is one go-around: the phase does not flicker back to the approach while the aircraft climbs away along the final", () => {
+  const m = createMission({ P, missions: MISSIONS, structure: STRUCT, world: W, id: "m5d_xwind" });
+  const evs = m.begin(snapOf({ t: 0, x: 6000, z: 0, hdg: 270, agl: 900 }));
+  let t = 0;
+  const leg = (o, s) => { const fr = hold(o, t, s); t = fr[fr.length - 1].t; evs.push(...feed(m, fr)); };
+  leg({ x: 3000, z: 0, hdg: 283, agl: 400, thr: 0.3, vs: -500, kias: 65 }, 4);
+  leg({ x: 2000, z: 0, hdg: 283, agl: 300, thr: 1, vs: 600, kias: 74 }, 16);  // still before the threshold, climbing away
+  leg({ x: 0, z: 0, hdg: 270, agl: 800, thr: 1, vs: 600, kias: 74 }, 5);
+  leg({ x: 0, z: 1500, hdg: 90, agl: 1000, thr: 0.5, kias: 90 }, 30);
+  leg({ x: 4000, z: 0, hdg: 283, agl: 600, thr: 0.3, vs: -500, kias: 65 }, 10);
+  assert.deepEqual(kinds(evs, "phase_change").map((e) => e.to), ["approach", "go_around", "approach"]);
+  assert.equal(critOf(m.result(), "approach_spd").pass, true, "the circuit flown between is not judged as an approach");
+});
+
 // review C-1: the mission's logbook takes its hours, air time and landings from sim/logbook.js createFlightTimer (the page's
 // logbook rule, the row game.log_min_air_s): a bounce shorter than it is air time but no landing. Before the merge the
 // mission counted every touchdown after a liftoff (2 here); it was a todo until the merge brought lane B's timer.
