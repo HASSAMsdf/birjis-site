@@ -64,12 +64,13 @@ export function spread(list, o = {}) {
   return ms.map((m) => ({ ...m, moved: Math.hypot(m.x - m.ax, m.y - m.ay) > LEADER_PX }));
 }
 
-// ---- the card's drawings (original, plain shapes; the numbers are the caller's, Latin, left to right)
+// ---- the card's drawings (original, plain shapes; the numbers are the caller's, Latin, left to right: direction="ltr" too, an SVG
+// takes no notice of dir and in the card's RTL its labels were anchored at their right end, over the stick and past the edge)
 const fmt = (v) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(v);
 export function samplerSVG({ water = false } = {}) {
   // a clear cup: the fuel to two thirds, a drop of water sitting at the bottom when there is water (it is heavier than fuel)
   const drop = water ? '<ellipse cx="40" cy="83" rx="17" ry="7" fill="#d8eef7" stroke="#6b8fa3" stroke-width="1.5"/><ellipse cx="34" cy="81" rx="4" ry="1.6" fill="#ffffff" opacity="0.8"/>' : "";
-  return `<svg class="fl-walk-svg" viewBox="0 0 80 100" width="80" height="100" role="img" aria-hidden="true" dir="ltr"><path d="M14 18 L66 18 L60 92 L20 92 Z" fill="#f4f6f8" stroke="#5c6b77" stroke-width="2"/><path d="M17 40 L63 40 L60 90 L20 90 Z" fill="#9ec9e6" opacity="0.85"/>${drop}<path d="M12 18 L68 18" stroke="#5c6b77" stroke-width="3" stroke-linecap="round"/></svg>`;
+  return `<svg class="fl-walk-svg" viewBox="0 0 80 100" width="80" height="100" role="img" aria-hidden="true" dir="ltr" direction="ltr"><path d="M14 18 L66 18 L60 92 L20 92 Z" fill="#f4f6f8" stroke="#5c6b77" stroke-width="2"/><path d="M17 40 L63 40 L60 90 L20 90 Z" fill="#9ec9e6" opacity="0.85"/>${drop}<path d="M12 18 L68 18" stroke="#5c6b77" stroke-width="3" stroke-linecap="round"/></svg>`;
 }
 export function dipstickSVG({ qt, min, max } = {}) {
   if (![qt, min, max].every(isNum) || max <= 0) throw new Error("walk_view: dipstickSVG({ qt, min, max }) takes numbers");
@@ -77,5 +78,5 @@ export function dipstickSVG({ qt, min, max } = {}) {
   let ticks = "";
   for (let q = 1; q <= max; q++) ticks += `<path d="M34 ${y(q).toFixed(1)} H${q === min || q === max ? 50 : 44}" stroke="#3b4650" stroke-width="${q === min || q === max ? 2 : 1}"/>`;
   const label = (q, t) => `<text x="54" y="${(y(q) + 4).toFixed(1)}" font-size="11" font-family="IBM Plex Mono, monospace" fill="#2a333b">${t} ${fmt(q)}</text>`;
-  return `<svg class="fl-walk-svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-hidden="true" dir="ltr"><rect x="30" y="${top - 4}" width="6" height="${bot - top + 8}" rx="2" fill="#c9cfd4" stroke="#5c6b77"/><rect x="30" y="${y(qt).toFixed(1)}" width="6" height="${(bot + 4 - y(qt)).toFixed(1)}" fill="#a8741a"/>${ticks}${label(max, "MAX")}${label(min, "MIN")}<text x="4" y="${(y(qt) + 4).toFixed(1)}" font-size="11" font-family="IBM Plex Mono, monospace" fill="#a8741a">${fmt(qt)}</text></svg>`;
+  return `<svg class="fl-walk-svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-hidden="true" dir="ltr" direction="ltr"><rect x="30" y="${top - 4}" width="6" height="${bot - top + 8}" rx="2" fill="#c9cfd4" stroke="#5c6b77"/><rect x="30" y="${y(qt).toFixed(1)}" width="6" height="${(bot + 4 - y(qt)).toFixed(1)}" fill="#a8741a"/>${ticks}${label(max, "MAX")}${label(min, "MIN")}<text x="4" y="${(y(qt) + 4).toFixed(1)}" font-size="11" font-family="IBM Plex Mono, monospace" fill="#a8741a">${fmt(qt)}</text></svg>`;
 }
