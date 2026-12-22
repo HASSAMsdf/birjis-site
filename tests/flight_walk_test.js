@@ -29,9 +29,13 @@ const ok = (c, m) => (c ? oks : fails).push(m);
   const W = await import(url.pathToFileURL(path.join(ROOT, 'sim/walkaround.js')).href);
   const { AREAS, POINTS, ITEMS, ITEM_IDS } = W;
   // the paid words as placeholders: the field names of content/c172/cockpit-modes.json flight_walk, the public ids of sim/walkaround.js
+  // the placeholders are as long as the paid words (a check is 34 to 148 letters, the rest 12 to 75): a card on a phone is judged with a
+  // real height
+  const LONG = ' كلمات بديلة بطول الكلام الأصلي حتى تُقاس البطاقة كما يراها الطيار على شاشة الجوال فعلاً';
+  const PH = { check: (id) => `فحص تجريبي ${id}` + LONG, ok: 'حالة تجريبية سليمة' + LONG.slice(0, 27), seen: (i) => `مشهد تجريبي ${i}` + LONG.slice(0, 27), why: (i) => `سبب تجريبي ${i}` + LONG.slice(0, 50) };
   const STUB = { flight_walk: { walk_intro_ar: 'مقدمة تجريبية', walk_intro_en: 'Placeholder intro', points: {}, items: {} } };
-  for (const p of POINTS) STUB.flight_walk.points[p.id] = { walk_check_ar: `فحص تجريبي ${p.id}`, walk_check_en: `Placeholder check ${p.id}`, walk_ok_ar: 'حالة تجريبية سليمة', walk_ok_en: 'Placeholder fine' };
-  for (const i of ITEM_IDS) STUB.flight_walk.items[i] = { walk_seen_ar: `مشهد تجريبي ${i}`, walk_seen_en: `Placeholder seen ${i}`, walk_why_ar: `سبب تجريبي ${i}`, walk_why_en: `Placeholder why ${i}` };
+  for (const p of POINTS) STUB.flight_walk.points[p.id] = { walk_check_ar: PH.check(p.id), walk_check_en: `Placeholder check ${p.id}`, walk_ok_ar: PH.ok, walk_ok_en: 'Placeholder fine' };
+  for (const i of ITEM_IDS) STUB.flight_walk.items[i] = { walk_seen_ar: PH.seen(i), walk_seen_en: `Placeholder seen ${i}`, walk_why_ar: PH.why(i), walk_why_en: `Placeholder why ${i}` };
   const COVERS = ITEM_IDS.filter((i) => ITEMS[i].kind === 'cover'), DEFECTS = ITEM_IDS.filter((i) => ITEMS[i].kind === 'defect');
   const HOLDERS = ITEM_IDS.filter((i) => ITEMS[i].effect && ITEMS[i].effect.hold), PITOT = ITEM_IDS.filter((i) => ITEMS[i].effect && ITEMS[i].effect.fail === 'pitot_blocked');
 
@@ -143,9 +147,27 @@ const ok = (c, m) => (c ? oks : fails).push(m);
             return { card: F.walk.card, shown: !el.hidden, title: el.querySelector('#flWalkT').textContent, check: el.querySelector('[data-wcheck]').textContent, svg: !!el.querySelector('[data-wseen] svg'), seen: el.querySelector('[data-wseen]').textContent,
               inside: r.left >= st.left - 0.5 && r.right <= st.right + 0.5 && r.top >= st.top - 0.5 && r.bottom <= st.bottom + 0.5, under, acts: [...el.querySelectorAll('[data-wact]')].map((e) => e.dataset.wact) };
           }, p.id);
-          ok(c.card === p.id && c.shown && c.title === p.name_ar && c.check === `فحص تجريبي ${p.id}` && c.inside && !c.under.length,
-            `${tag} ${p.id}: its card «${c.title}», the paid check words (placeholder ${c.check === `فحص تجريبي ${p.id}`}), inside the stage ${c.inside}, over no marker ${c.under.join(', ') || 'none'}`);
+          ok(c.card === p.id && c.shown && c.title === p.name_ar && c.check === PH.check(p.id) && c.inside && !c.under.length,
+            `${tag} ${p.id}: its card «${c.title}», the paid check words (placeholder ${c.check === PH.check(p.id)}), inside the stage ${c.inside}, over no marker ${c.under.join(', ') || 'none'}`);
+          // the markers beside the card stand at their parts (ق202): the ones whose part is behind the card wait for it to close, they
+          // are not lined up at its edge; the part the card speaks of is in sight
+          const mk = await ev((id) => {
+            const st = document.querySelector('.fl-stage').getBoundingClientRect(), q = document.querySelector('.fl-walk-card').getBoundingClientRect(), card = { l: q.left - st.left, r: q.right - st.left, t: q.top - st.top, b: q.bottom - st.top };
+            const lines = [...document.querySelectorAll('.fl-walk-ln')], pts = [...document.querySelectorAll('.fl-walk-pt')], N = (l, k) => Number(l.getAttribute(k));
+            const all = pts.map((e, i) => { if (e.hidden) return null; const r = e.getBoundingClientRect(), x = r.left - st.left + r.width / 2, y = r.top - st.top + r.height / 2, l = lines[i], led = l.getAttribute('visibility') === 'visible'; return { id: e.dataset.pt, x, y, ax: led ? N(l, 'x1') : x, ay: led ? N(l, 'y1') : y }; }).filter(Boolean);
+            const under = (a) => a.ax > card.l && a.ax < card.r && a.ay > card.t && a.ay < card.b;
+            return { n: all.length, behind: all.filter((a) => a.id !== id && under(a)).map((a) => a.id), own: all.find((a) => a.id === id) || null, ownUnder: all.some((a) => a.id === id && under(a)), side: document.querySelector('.fl-walk-card').dataset.side };
+          }, p.id);
+          ok(mk.own && !mk.behind.length && !mk.ownUnder, `${tag} ${p.id}: the card at the ${mk.side} side, its part in sight ${!mk.ownUnder}, ${mk.n} markers shown, none for a part behind the card (${mk.behind.join(', ') || 'none'})`);
+          if (p.id === POINTS[0].id) ok(await ev(() => { const c = document.querySelector('.fl-stage > .fl-chip'); return !!c && !c.getBoundingClientRect().width; }), `${tag} the state's chip steps aside while the walk-around is open (half of it showed beside the card)`);
           if (p.show) ok(c.svg, `${tag} ${p.id}: the ${p.show} drawing in the card`);
+          if (p.show === 'dipstick') {   // its marks beside the stick and inside the drawing (in RTL they lay over the stick)
+            const dp = await ev(() => { const s = document.querySelector('[data-wseen] svg'), r = s.getBoundingClientRect(), k = s.querySelector('rect').getBoundingClientRect(); return [...s.querySelectorAll('text')].map((t) => { const q = t.getBoundingClientRect(); return { t: t.textContent, off: q.left >= k.right || q.right <= k.left, inside: q.left >= r.left && q.right <= r.right }; }); });
+            ok(dp.length === 3 && dp.every((x) => x.off && x.inside), `${tag} ${p.id}: the dipstick's marks beside it, inside the drawing: ${dp.map((x) => `${x.t} ${x.off && x.inside}`).join(', ')}`);
+          }
+          // the answer is in sight without a scroll (it was cut at the card's foot on a phone with the real texts)
+          const an = await ev(() => { const q = document.querySelector('.fl-walk-card').getBoundingClientRect(); return [...document.querySelectorAll('.fl-walk-card [data-wv], .fl-walk-card [data-wact]')].map((e) => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.bottom - 4); return r.bottom <= q.bottom && r.top >= q.top && !!h && h.closest('button') === e; }); });
+          ok(an.length >= 2 && an.every(Boolean), `${tag} ${p.id}: its ${an.length} answers in sight: ${an.filter(Boolean).length}`);
           // the covers first; the defect under a cover only once the cover is off
           const wantFirst = p.items.filter((i) => ITEMS[i].kind === 'cover');
           ok(JSON.stringify(c.acts) === JSON.stringify(wantFirst.length ? wantFirst : p.items), `${tag} ${p.id}: the actions offered ${c.acts.join(', ') || 'none'}`);
@@ -158,7 +180,7 @@ const ok = (c, m) => (c ? oks : fails).push(m);
               await pressSel(`.fl-walk-card [data-wact="${it}"]`); await frames(3);
               const r = await ev(() => { const F = window.__flight; return { items: F.walk.state().points.flatMap((x) => x.present), ev: F.walk.events(), chocks: window.__sim.state().chocks, pitot: F.sys.out.fail.pitot_blocked, holds: F.walk.holds(), why: document.querySelector('[data-wwhy]').textContent }; });
               const gone = !r.items.includes(it), evOk = r.ev.some((e) => e.kind === 'walk_act' && e.item === it && e.point === p.id);
-              ok(gone && evOk && r.why === `سبب تجريبي ${it}`, `${tag} ${p.id}: «${it}» acted on by its button: removed ${gone}, event ${evOk}, its why shown ${r.why === `سبب تجريبي ${it}`}`);
+              ok(gone && evOk && r.why === PH.why(it), `${tag} ${p.id}: «${it}» acted on by its button: removed ${gone}, event ${evOk}, its why shown ${r.why === PH.why(it)}`);
               if (HOLDERS.includes(it)) {
                 const left = HOLDERS.filter((x) => r.items.includes(x));
                 ok(hb.chocks && r.chocks === left.length > 0, `${tag} «${it}» removed: ${left.length} holders left (${left.join(', ') || 'none'}), the loop's chocks ${hb.chocks} → ${r.chocks}`);

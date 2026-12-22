@@ -25,6 +25,7 @@ const AR = {
   done: "تم.", checked: "فُحصت", of: "من", points: "نقاط هذه المنطقة",
 };
 const D2R = Math.PI / 180;
+const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 // UI: the props' look (sizes in metres on the model, colours)
 const COVER_RED = 0xc8262b, CHOCK = 0xe2b31f, ROPE = 0xd9c08a, RING = 0x3a3f44;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -50,14 +51,14 @@ export function createWalkUI(o = {}) {
 <p class="fl-walk-prog" data-wprog></p><button type="button" class="btn ghost fl-walk-end" data-wend>${AR.end}</button></div>
 <section class="fl-walk-card" role="dialog" aria-labelledby="flWalkT" hidden><div class="fl-walk-head"><h3 id="flWalkT" tabindex="-1"></h3><button type="button" class="fl-ib" data-wclose aria-label="${AR.close}">×</button></div>
 <p class="fl-walk-check" data-wcheck></p><div class="fl-walk-seen" data-wseen></div><p class="fl-walk-why" data-wwhy hidden></p>
-<div class="fl-walk-acts" data-wacts></div><p class="fl-walk-st" data-wst role="status"></p></section>`;
+<p class="fl-walk-st" data-wst role="status"></p><div class="fl-walk-acts" data-wacts></div></section>`;
   stage.append(el);
   const ptsEl = el.querySelector(".fl-walk-pts"), linesEl = el.querySelector(".fl-walk-lines"), bar = el.querySelector(".fl-walk-bar"), card = el.querySelector(".fl-walk-card");
   const off = [];
   const on = (t, ev, fn) => { t.addEventListener(ev, fn); off.push(() => t.removeEventListener(ev, fn)); };
 
   let open = false, area = 0, cardId = null, why = null, lastFocus = null;
-  const btns = new Map();
+  const btns = new Map(), seenAt = new Map();   // seenAt: each marker's anchor on the screen in the last frame, a share of the stage's width
   for (const [i, p] of POINTS.entries()) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "fl-walk-pt"; b.dataset.pt = p.id; b.hidden = true; b.lang = "ar";
@@ -132,6 +133,12 @@ export function createWalkUI(o = {}) {
     card.querySelector("[data-wacts]").innerHTML = `${acts}<button type="button" class="btn ghost" data-wv="ok" aria-pressed="${mark === "ok"}">${AR.ok}</button><button type="button" class="btn ghost" data-wv="issue" aria-pressed="${mark === "issue"}">${AR.issue}</button>`;
     card.querySelector("[data-wst]").textContent = mark === "ok" ? AR.markedOk : mark === "issue" ? AR.markedIssue : "";
   }
+  // the reason that answers a press is read whole above the answers, also where the card scrolls (a phone on its side)
+  function showWhy() {
+    if (card.querySelector("[data-wwhy]").hidden) return;
+    const st = card.querySelector("[data-wst]"), last = st.textContent ? st : card.querySelector("[data-wwhy]");
+    card.scrollTop += Math.max(0, last.getBoundingClientRect().bottom + 4 - card.querySelector("[data-wacts]").getBoundingClientRect().top);
+  }
   function openCard(pid) {
     if (!POINTS.some((p) => p.id === pid)) return false;
     const ai = AREAS.findIndex((a) => a.id === POINTS.find((p) => p.id === pid).area);
@@ -139,8 +146,12 @@ export function createWalkUI(o = {}) {
     lastFocus = btns.get(pid);
     cardId = pid; why = null;
     for (const [id, b] of btns) b.setAttribute("aria-expanded", String(id === pid));
+    // the card on the side of the stage away from the point it speaks of (ق202): the part stays in sight beside its card
+    const at = seenAt.get(pid);
+    card.dataset.side = isNum(at) && at > 0.5 ? "end" : "start";   // the page is right to left: its start side is the right
     card.hidden = false;
     paintCard();
+    card.scrollTop = 0;
     try { card.querySelector("#flWalkT").focus({ preventScroll: true }); } catch {}
     return true;
   }
@@ -155,7 +166,7 @@ export function createWalkUI(o = {}) {
     const v = e.target.closest("[data-wv]"), a = e.target.closest("[data-wact]"), c = e.target.closest("[data-wclose]");
     if (c) return closeCard();
     if (v && cardId) { tell(walk.mark(cardId, v.dataset.wv)); paintCard(); paintBar(); }
-    if (a && cardId) { const ev = walk.act(cardId, a.dataset.wact); if (ev) { why = ev.item; tell(ev); } paintCard(); paintBar(); }
+    if (a && cardId) { const ev = walk.act(cardId, a.dataset.wact); if (ev) { why = ev.item; tell(ev); } paintCard(); paintBar(); showWhy(); }
   });
   on(el, "keydown", (e) => { if (e.key === "Escape" && cardId) { e.stopPropagation(); closeCard(); } });
 
@@ -226,15 +237,20 @@ export function createWalkUI(o = {}) {
     const ext = getExt();
     syncProps(ext, kin && kin.t);
     if (!open || !ext || !view || !kin) return;
-    const A = anchorsOf(ext), list = [];
+    const A = anchorsOf(ext), list = [], cb = box(card);
+    const M = MIN_PX / 2, under = (s) => !!cb && s.x > cb.x - M && s.x < cb.x + cb.w + M && s.y > cb.y - M && s.y < cb.y + cb.h + M;   // the card and a marker's half around it
+    seenAt.clear();
     for (const p of POINTS) {
       const b = btns.get(p.id), a = A.get(p.id);
       if (p.area !== AREAS[area].id || !a) { b.hidden = true; lines.get(p.id).setAttribute("visibility", "hidden"); continue; }
       const s = project(view, vp, ext.modelToWorld(kin, a));
-      if (!s.front) { b.hidden = true; lines.get(p.id).setAttribute("visibility", "hidden"); continue; }
+      if (s.front) seenAt.set(p.id, s.x / Math.max(1, vp.w));
+      // a point behind the open card, or so near its edge that its marker would be pushed aside, waits for the card to close (ق202):
+      // pushed out, they stood in a column at the card's edge; the card's own point keeps its marker, with its line
+      if (!s.front || (p.id !== cardId && under(s))) { b.hidden = true; lines.get(p.id).setAttribute("visibility", "hidden"); continue; }
       list.push({ id: p.id, x: s.x, y: s.y });
     }
-    const placed = spread(list, { min: MIN_PX, w: vp.w, h: vp.h, pad: MIN_PX / 2 + 4, avoid: [box(bar), box(card)].filter(Boolean) });
+    const placed = spread(list, { min: MIN_PX, w: vp.w, h: vp.h, pad: MIN_PX / 2 + 4, avoid: [box(bar), cb].filter(Boolean) });
     for (const m of placed) {
       const b = btns.get(m.id), l = lines.get(m.id);
       b.hidden = false;
