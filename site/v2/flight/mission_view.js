@@ -199,6 +199,8 @@ export function ladderHTML({ missions, P, summary = null, isOpen = () => true })
 }
 
 // ---- the briefing (ق172)
+/** the criteria not listed, counted as Arabic counts: one, two (the dual), 3 to 10 (the plural), 11 and more (the singular) */
+export const moreWords = (n) => n === 1 ? "ومعيار آخر يظهر" : n === 2 ? "ومعياران آخران يظهران" : n <= 10 ? `و${ltr(String(n))} معايير أخرى تظهر` : `و${ltr(String(n))} معياراً آخر يظهر`;
 /** briefHTML({ def, P, texts, setup, qnh_inhg, time, aids, paid, ctx }) → the briefing: the goal (paid, or a placeholder), the
  *  weather (the mission's wind from setup(), the field's QNH, the time of day of the settings), the start, the three criteria with
  *  their rules, the aid levels, «ابدأ». texts = modes.flight_game, mfd = modes.mfd_checklists (the lists' names) */
@@ -218,7 +220,7 @@ export function briefHTML({ def, P, texts = null, mfd = null, setup = null, qnh_
     const r = ruleHTML(id, P, ctx);
     return `<li data-crit="${esc(id)}"><strong${en(critEn(id))}>${critName(id, mfd)}</strong>${note}${r ? `<span class="fl-br-rule">${r}</span>` : ""}</li>`;
   }).join("");
-  const extra = (mc.more ? `<li class="fl-br-more">و${ltr(String(mc.more))} ${mc.more === 1 ? "معيار آخر" : "معايير أخرى"} تظهر في التقييم.</li>` : "")
+  const extra = (mc.more ? `<li class="fl-br-more">${moreWords(mc.more)} في التقييم.</li>` : "")
     + (mc.limits ? `<li class="fl-br-more">وحدود الطائرة والمحرك طوال المهمة: السرعة القصوى، سرعة القلابات، حمل الجاذبية، الانهيار، المحرك.</li>` : "");
   const levels = ((def.aids && def.aids.levels) || ["all", "some", "none"]).map((k) => `<label class="fl-br-lv"><input type="radio" name="aids" value="${esc(k)}"${k === aids ? " checked" : ""}> <span><strong${en((LEVEL_AR[k] || [k, k, k])[2])}>${esc((LEVEL_AR[k] || [k])[0])}</strong>: ${esc((LEVEL_AR[k] || ["", ""])[1])}</span></label>`).join("");
   return `<section class="fl-brief" aria-labelledby="flBrT">

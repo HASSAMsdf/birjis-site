@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { makeParams } from "../../sim/params.js";
 import { unlocked, createMission } from "../../sim/mission.js";
-import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
+import { ladderHTML, briefHTML, topHTML, coachHTML, progressHTML, debriefHTML, itemHTML, ruleHTML, mainCriteria, moreWords, listName, missionName, placeOf, SELF, PHASE_AR, PHASE_EN } from "../../site/v2/flight/mission_view.js";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const J = (p) => JSON.parse(fs.readFileSync(ROOT + p, "utf8"));
@@ -201,4 +201,9 @@ test("the mission screens' code says no sentence of the paid walk-around or radi
   }
   // the places still read as places, with their numbers in <bdi>
   for (const tp of ["final_2nm_27", "downwind_27"]) { const [ar, en] = placeOf(tp); assert.match(ar, /<bdi[^>]*>27<\/bdi>/); assert.match(en, /27/); }
+});
+
+test("the criteria not listed are counted as Arabic counts: one, two, 3 to 10, 11 and more", () => {
+  const w = (n) => moreWords(n).replace(/<[^>]*>/g, "");
+  assert.deepEqual([1, 2, 3, 10, 11].map(w), ["ومعيار آخر يظهر", "ومعياران آخران يظهران", "و3 معايير أخرى تظهر", "و10 معايير أخرى تظهر", "و11 معياراً آخر يظهر"]);
 });
