@@ -68,14 +68,22 @@ const FT = 0.3048;
 const r1 = (x, k = 10) => (typeof x === 'number' ? Math.round(x * k) / k : x);
 const phase0 = (m) => (typeof m.phases[0] === 'string' ? m.phases[0] : m.phases[0].id);
 // runs of the paid game texts (content/c172/cockpit-modes.json, read at run time, compared, never printed): every string of 24
-// characters or more of its game keys, cut at the radio templates' slots
+// characters or more of its game keys, cut at the radio templates' slots. Three checklist texts are word for word public ones too
+// (two control names and a phrase of a control's card), in content/c172/cockpit.json: named here by their keys, and only while that
+// public file really has them (ق219). A new one is not let through: it fails until somebody has looked at it
+const PUBLIC_TOO = ['mfd_checklists.lines.pc_alt_static.chk_line_ar', 'mfd_checklists.lines.bs_stby_test.chk_line_ar', 'mfd_checklists.lines.ru_controls.chk_act_ar'];
 function paidRuns() {
-  const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit-modes.json'), 'utf8'));
-  const out = new Set();
-  const walk = (o) => { if (typeof o === 'string') { for (const piece of o.split(/\{[^}]*\}/)) { const t = piece.trim(); if (t.length >= 24) out.add(t); } } else if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (k !== 'note' && k !== 'needs_review' && k !== 'sources') walk(v); };
-  for (const k of ['flight_game', 'flight_walk', 'flight_radio', 'mfd_checklists']) walk(J[k]);
-  return [...out];
+  const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/c172/cockpit-modes.json'), 'utf8')), pub = fs.readFileSync(path.join(ROOT, 'content/c172/cockpit.json'), 'utf8');
+  const out = new Set(), free = new Set();
+  const walk = (o, at) => {
+    if (typeof o === 'string') for (const piece of o.split(/\{[^}]*\}/)) { const t = piece.trim(); if (t.length >= 24) (PUBLIC_TOO.includes(at) && pub.includes(t) ? free : out).add(t); }
+    else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (k !== 'note' && k !== 'needs_review' && k !== 'sources') walk(v, `${at}.${k}`);
+  };
+  for (const k of ['flight_game', 'flight_walk', 'flight_radio', 'mfd_checklists']) walk(J[k], k);
+  return { runs: [...out].filter((t) => !free.has(t)), free: [...free] };   // the same words under a second key are the same words
 }
+// a script's text as the browser reads it: Arabic is found written as letters and as \uXXXX alike (before ق207 the bundles had the second)
+const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -801,7 +809,7 @@ function paidRuns() {
     ok(pg._ck === 0, `${tag}: no /api/cockpit/1 (${pg._ck})`);
     // no paid text: not in the page, not in any file of this site it loaded (the files read from dist/site, as served)
     {
-      const runs = paidRuns();
+      const { runs, free } = paidRuns();
       const urls = await ev(pg, () => [location.href, ...performance.getEntriesByType('resource').map((e) => e.name)]);
       let text = await ev(pg, () => document.documentElement.outerHTML + '\n' + document.body.innerText);
       let files = 0;
@@ -810,8 +818,11 @@ function paidRuns() {
         const f = path.join(SITE, pth);
         if (f.startsWith(SITE) && fs.existsSync(f) && fs.statSync(f).isFile() && /\.(html|js|json|css|txt)$/.test(f)) { text += '\n' + fs.readFileSync(f, 'utf8'); files++; }
       }
-      const hits = runs.filter((t) => text.includes(t)).length;
-      ok(runs.length > 50 && files > 5 && hits === 0, `${tag}: none of ${runs.length} runs of the paid game texts in the page or the ${files} files it loaded (${hits} found)`);
+      text = unescaped(text);
+      const found = (x) => runs.filter((t) => x.includes(t)).length, hits = found(text), esc = (t) => t.replace(/[^\x20-\x7e]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+      const ar = runs.filter((t) => /[\u0600-\u06ff]/.test(t));
+      ok(ar.length > 50 && ar.every((t) => found(unescaped(`x="${esc(t)}"`)) >= 1), `${tag}: the search finds each of the ${ar.length} Arabic runs written as letters or as escapes`);
+      ok(runs.length > 50 && files > 5 && hits === 0, `${tag}: none of ${runs.length} runs of the paid game texts in the page or the ${files} files it loaded (${hits} found; ${free.length} more are public names and phrases of content/c172/cockpit.json)`);
     }
     await shot(pg, `m-start-${tag}`);
     clean(pg, tag);
