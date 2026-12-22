@@ -216,7 +216,12 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-ib:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 /* the state chip at the top of the stage (no taps) and the toasts under it, away from the controls on the bottom edge */
 .fl-chip{position:absolute;z-index:4;inset-block-start:8px;inset-inline:0;margin-inline:auto;inline-size:fit-content;max-inline-size:calc(100% - 128px);padding-block:3px;padding-inline:12px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 82%,transparent);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;pointer-events:none;letter-spacing:0}
-.fl-chip:empty{display:none}
+.fl-chip:empty,.fl-stage:has(> :is(.fl-walk,.fl-radio):not([hidden])) > .fl-chip{display:none}   /* under a card only half of it showed */
+/* free flight on a phone on its side: between the levers and the yoke pad, not under the pad (the chip is rtl: its start is the pad's side) */
+@media (orientation:landscape) and (max-height:480px){
+  .fl-stage > .fl-chip{--p:calc(3 * 8px + 44px + clamp(104px,32vmin,176px));--l:calc(2 * 8px + 2 * 44px + 6px);inset-inline:var(--p) var(--l);max-inline-size:calc(100% - var(--p) - var(--l));font-size:13px}
+  .fl-stage:has(.fl-ctl[data-yoke="start"]) > .fl-chip{inset-inline:var(--l) var(--p)}
+}
 /* the ?perf=1 HUD (W10): Latin figures in a fixed-width face, over the stage's top inline-start corner, never in the way of a tap */
 .fl-perf{position:absolute;z-index:5;inset-block-start:8px;inset-inline-start:8px;margin:0;padding-block:4px;padding-inline:6px;border-radius:6px;background:rgba(0,0,0,.62);color:#e8f0ff;font:11px/1.35 "IBM Plex Mono",ui-monospace,monospace;white-space:pre;text-align:start;pointer-events:none;letter-spacing:0}
 .fl-perf:empty{display:none}
