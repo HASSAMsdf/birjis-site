@@ -296,7 +296,10 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         crank: own('c7_crankshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, C7X.a)), cam: own('c7_camshaft')[0].quaternion.angleTo(q.setFromAxisAngle(ax, C7X.a / 2)),
         pis: own('c7_piston_rings').map(m => m.position.x), rods: own('c7_connecting_rod').length, mv: L ? L.mv.size : 0, sc: own('c7_crankcase')[0].scale.x,
         other: vis.filter(id => !L || !L.set.has(id)).length, eng: new Set(vis).size, a: C7X.a }; });
-    const l1 = await lab(); await pg.waitForTimeout(350); const l2 = await lab();
+    // the second sample is taken once a piston has moved (every 350 ms, up to 3.5 s): two samples on either side of the end of a stroke sit
+    // at the same place, and on a slow host the fixed 350 ms often fell there (0.084 -> 0.088 m), a miss with the pistons sliding
+    const l1 = await lab(); let l2;
+    for (let i = 0; i < 10; i++) { await pg.waitForTimeout(350); l2 = await lab(); if (l2.pis.some((x, j) => Math.abs(x - l1.pis[j]) > 0.005)) break; }
     ok(l1.on && l1.gl && l1.pressed === 'true' && l1.box && l1.more, 'E1: the lab is on, its button pressed, «المزيد» closed, the box open, 3D on ' + JSON.stringify([l1.on, l1.gl, l1.pressed, l1.box, l1.more]));
     ok(l2.a > l1.a && l1.crank < 1e-3 && l2.crank < 1e-3, `E1: the crankshaft turns by the lab's angle (${l1.a.toFixed(2)} -> ${l2.a.toFixed(2)} rad)`);
     ok(l1.cam < 1e-3 && l2.cam < 1e-3, 'E1: the camshaft turns at half the crank\'s angle');
