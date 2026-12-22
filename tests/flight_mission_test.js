@@ -133,6 +133,19 @@ function paidRuns() {
     });
     ok(v.ok, `${tag} ${what} shows from its top: header ends at ${v.hb}, back link at ${v.back}, heading ${v.h}–${v.hbot} (window ${v.vh})`);
   }
+  // the start cards: none stretched far past its words beside a taller one (free flight, with its seven starts, has its own row)
+  async function cards(pg, tag) {
+    const c = await ev(pg, () => [...document.querySelectorAll('.fl-cards > .card')].map((e) => { const r = e.getBoundingClientRect(), last = Math.max(...[...e.children].map((x) => x.getBoundingClientRect().bottom)); return { t: e.querySelector('h3').textContent, w: Math.round(r.width), empty: Math.round(r.bottom - last - parseFloat(getComputedStyle(e).paddingBottom)) }; }));
+    ok(c.length === 5 && c.every((x) => x.empty < 120) && c[4].w >= 1.9 * c[0].w, `${tag} the start cards' empty room under their words: ${c.map((x) => x.empty).join(', ')} px; free flight ${c[4].w} px wide, the others ${c[0].w}`);
+  }
+  // a heading that took the focus by script shows no ring (ق203); the control the next Tab lands on does
+  async function noRing(pg, tag, what) {
+    const f = await ev(pg, () => { const e = document.activeElement, c = getComputedStyle(e); return { tag: e.tagName, id: e.id, ring: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 }; });
+    ok(/^H[23]$/.test(f.tag) && !f.ring, `${tag} ${what}: the focus on ${f.tag}${f.id ? '#' + f.id : ''}, a ring on it ${f.ring}`);
+    await pg.keyboard.press('Tab');
+    const n = await ev(pg, () => { const e = document.activeElement, c = getComputedStyle(e); return { tag: e.tagName, ring: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0 }; });
+    ok(/^(A|BUTTON|INPUT)$/.test(n.tag) && n.ring, `${tag} ${what}: the next Tab on ${n.tag}, a ring on it ${n.ring}`);
+  }
   // a toast in a mission over none of the flight controls' overlay parts
   async function toastClear(pg, tag, when) {
     const t = await ev(pg, () => {
@@ -179,9 +192,10 @@ function paidRuns() {
     const pg = await open({ w: 1280, h: 800, paid: true });
     await pg.waitForSelector('[data-card="missions"] a[href="#missions"]', { timeout: 30000 });
     const st = await ev(pg, () => ({ cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), locks: document.querySelectorAll('.fl-start .locked').length, ck: 0 }));
-    ok(JSON.stringify(st.cards) === JSON.stringify(['القمرة', 'المهمات', 'رحلة كاملة', 'طيران حر', 'دفتر الطيار']) && !st.locks && pg._ck === 0,
+    ok(JSON.stringify(st.cards) === JSON.stringify(['القمرة', 'المهمات', 'رحلة كاملة', 'دفتر الطيار', 'طيران حر']) && !st.locks && pg._ck === 0,
       `${tag} start cards: ${st.cards.join(' · ')}; locks ${st.locks}; /api/cockpit/1 asked ${pg._ck} times on the start screen`);
     await shot(pg, `m-start-${tag}`);
+    await cards(pg, tag);
 
     // ---- the ladder, by a real click
     await pg.click('[data-card="missions"] a[href="#missions"]');
@@ -355,6 +369,7 @@ function paidRuns() {
     await shot(pg, `m-start-${tag}`);
     await pg.tap('.fl-mcard[data-card="missions"] a[href="#missions"]');
     await pg.waitForSelector('.fl-ladder', { timeout: 30000 });
+    await cards(pg, tag);
     ok(await ev(pg, () => location.hash === '#missions'), `${tag} a tap on the missions card opens #missions`);
     ok(await ev(pg, () => document.documentElement.scrollWidth <= window.innerWidth + 1), `${tag} the ladder does not scroll sideways`);
     await shot(pg, `m-ladder-${tag}`);

@@ -289,8 +289,8 @@ function missionCards() {
   return [
     `<section class="card fl-mcard" data-card="missions" aria-labelledby="flMisT"><h3 id="flMisT" data-en="Missions">المهمات</h3><p class="muted">سلّم من مهمات قصيرة: الفحص الخارجي، التشغيل، التاكسي، الإقلاع، دورة المطار، الريح الجانبية، الأعطال، ورحلة بين مطارين. لكل مهمة إيجاز ومدرّب وقائمة فحص تؤشّر نفسها، وتقييم بمعايير الاختبار العملي.</p>${misBody}</section>`,
     `<section class="card fl-mcard" data-card="full" aria-labelledby="flFullT"><h3 id="flFullT" data-en="Full flight">رحلة كاملة</h3><p class="muted">${esc(full ? full.title_ar : "")}: من الجولة حول الطائرة وتشغيلها إلى الإقلاع ودورة المطار والهبوط ثم إيقافها وتأمينها، بكل القوائم.</p>${fullBody}</section>`,
-    freeCard(),
     `<section class="card fl-mcard" data-card="logbook" aria-labelledby="flLogT"><h3 id="flLogT" data-en="Pilot logbook">دفتر الطيار</h3><p class="muted">كل رحلة بساعات المحرك والطيران ومرات الهبوط، وأفضل درجة لكل مهمة، محفوظة في هذا المتصفح.</p>${logBody}</section>`,
+    freeCard(),   // last, over the whole row (flight.css): its seven starts make it much taller than the others
   ];
 }
 const ltrN = (n) => `<bdi dir="ltr">${nf.format(Number(n) || 0)}</bdi>`;

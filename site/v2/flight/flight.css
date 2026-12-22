@@ -2,7 +2,10 @@
    properties only; letter-spacing 0 for Arabic. The cockpit screen covers the page (position fixed) and keeps the safe areas.
    The canvas, the hit layer and the instruments are dir="ltr" (the panel is never mirrored); the bars and the modes are RTL. */
 .flight-app{min-block-size:40vh;letter-spacing:0}
+/* four cards in pairs, then free flight over the whole row with its starts side by side: no card stretched beside a tall one */
 .fl-start .fl-cards{margin-block:16px}
+@media (min-width:700px){.fl-start .fl-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl-start .fl-free{grid-column:1 / -1}
 .fl-go{display:block;inline-size:100%;font:inherit;color:inherit;text-align:start;text-decoration:none;cursor:pointer}
 .fl-go:hover,.fl-go:focus-visible{border-color:var(--accent)}
 .fl-soon{opacity:.6}
