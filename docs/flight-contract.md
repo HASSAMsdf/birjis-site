@@ -3211,6 +3211,8 @@ Node check judges, replayed as gestures by the flight test.
 - `docs/controls-air-check.json` = `{ about, controls: { id: { variants: [tag], ok, how, aircraft?: [text], why? } } }`. `variants` = the
   panel and screen it was operated on; `how` = the effect, without what depends on the moment (numbers, flaps still moving; the way it was reached is in the log); `aircraft` =
   the reactions of `react` and `lights`. The test without `--write` fails when the file is not what the run found, or a row is not ok.
+- A press may take up to 10 s to reach the systems (`LATE`; the count it must reach stays exact). A button of a sheet is aimed at again,
+  once, only when it moved and nothing happened. Both are told in `note:` lines at the end of the log; speed is flight_perf_test's matter.
 - `tools/flight/controls_table.mjs` reads it for «يشتغل بالطيران؟»; `buildTable().counts.flight`.
 - A new operable control in `data/cockpit-controls.json` needs `--write` again (tests/sim/controls_table.test.mjs fails without its row).
 
