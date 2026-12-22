@@ -24,6 +24,17 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# the service worker: compared on every visit, so a new version takes over at once
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/error.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 [[headers]]
   for = "/logo.png"
   [headers.values]

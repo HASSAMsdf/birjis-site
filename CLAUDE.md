@@ -17,7 +17,7 @@
 ## الأوامر
 | الأمر | ماذا يفعل |
 |---|---|
-| `npm run build` | `build.sh` (التطبيق) ← `mksite.py` (حزمة `dist/site`) ← `legacy_split.mjs` (نصوص مكتبة الطائرات المدفوعة وتفاصيل قطعها الفرعية تخرج من الصفحة) ← `paid.mjs` (المحتوى المدفوع إلى `build/paid/content.json` داخل دالة المحتوى فقط) ← `c7_site.mjs` (أرقام دروس وقطع سيسنا التي ينشرها هذا النشر: meta في صفحة الموقع) ← `tools/pages/build.mjs` (صفحات v2) |
+| `npm run build` | `build.sh` (التطبيق) ← `mksite.py` (حزمة `dist/site`) ← `legacy_split.mjs` (نصوص مكتبة الطائرات المدفوعة وتفاصيل قطعها الفرعية تخرج من الصفحة) ← `paid.mjs` (المحتوى المدفوع إلى `build/paid/content.json` داخل دالة المحتوى فقط) ← `c7_site.mjs` (أرقام دروس وقطع سيسنا التي ينشرها هذا النشر: meta في صفحة الموقع) ← `tools/pages/build.mjs` (صفحات v2) ← `scripts/deploy-check.mjs --files` (الحزمة سليمة وإلا يفشل البناء) |
 | `./check.sh` | بالترتيب: `c172_gen --check` ← البناء ← c172_gen_test + fly_phys_test ← validate:content ← الأسرار ← html-validate ← الروابط ← smoke ← no3d ← ai_function ← account ← acct_page ← c172 ← c172_app ← `review_book.mjs` + c172_labs ← ai ← fly_c172_d8 ← fly_c172_d9 ← regression ← security ← zaincash_v2 ← v2_ui ← check:3d ← check:cessna3d. اختبارات الإطارات حساسة للمعالج: لا تشغّل اختبارين بـPlaywright في الوقت نفسه |
 | `CHECK_JOBS=3 ./check.sh` | نفس الخطوات، ثلاث فحوص سوا (البناء أولاً وحده، وفحصا السرعة آخراً وحدهما). `CHECK_LIST=1` يطبع القائمة، `CHECK_ONLY='walk\|radio'` يشغّل جزءاً (بلا «ALL CHECKS PASSED»)، `CHECK_LOGS=<مجلد>` لسجل كل خطوة. فحص جديد = سطر `step <first\|pool\|last> <ثواني> '<أمر>'` |
 | `node tests/sim/index.mjs` | حساب لعبة الطيران بلا متصفح (الأنظمة، الطيران، الشاشات، المهمات، التقييم)؛ `BIRJIS_SIM_JOBS` عدد الملفات سوا. ملف واحد: `node --test tests/sim/<اسم>.test.mjs` |
@@ -30,6 +30,8 @@
 | `npm run test:zaincash` | محوّل زين كاش v2 مقابل بوابة وهمية محلية (OAuth2، init، inquiry، reverse، JWT العودة، webhook). الحقول `FIELDS` غير مؤكدة بعد مقابل وثائقهم |
 | `npm run check:3d` | مثلثات/draw calls للعارض + يكتب `content/c172/model-nodes.json` |
 | `npm run check:cessna3d` | عارض سيسنا قطعة قطعة (جوال وحاسبة): بطاقات القطع المئة من القائمة وبضغطة حقيقية على الصورة، الألوان السبعة، البيئات الثلاث، التفكيك، داخل الطائرة، لوحة المحرك، `?parts=wing`، سقف دقة البكسل، نوم حلقة الرسم، dispose، والكونسول؛ وما وجدته مراجعة الفرع: قطعة وحدها ثم «أظهر الكل»، نظام قطعه داخل المحرك، إضاءة القطعة المختارة مع «داخل الطائرة»، «إعادة الضبط» بعد التشغيل، وبحركة مفعّلة (بلا reduced-motion): رسمة واحدة لكل إطار، رابط درس قطعته الداخلية ليست الأولى، رجوع قطع المحرك بعد المختبر، ورجوع الصورة بعد ضياع الـWebGL context. يكتب `docs/cessna-3d-check.json` |
+| `npm run check:deploy` | الفحص السريع قبل النشر (أقل من دقيقة): الحزمة كاملة، والرئيسية والصفحات الأساسية ودرس وقطعة والمجسّم تفتح بمتصفح على 390 و1280 بلا خطأ. نصفه الأول (`--files`) آخر خطوة بـ`npm run build` فيوقف النشر على Netlify. `npm run check:live` نفسه على العنوان الرسمي بعد النشر |
+| `node tests/rescue_test.mjs` | صفحة الخطأ وزراها والـservice worker (`tools/rescue/`، للموقع فقط لا لنسخ Claude): مضيف ميت، بلا نت، زائر قديم، صفحة ناقصة، تحويلات الدخول. `sw.js` لا يحفظ أي صفحة، ولا يلمس `/api/` |
 | `npm run check:secrets` | قبل كل commit |
 | `PUBLISH_DRAFTS=true node tools/pages/build.mjs` | يُظهر المسودات (مثل deploy preview) |
 | `npm run legacy:extract` | فقط إذا تغيّرت دروس المكتبة القديمة أو تفاصيل القطع الفرعية للطائرات الكبيرة في `src/js`: يكتب `content/legacy/lessons.json` و`parts.json` (يحتاج Playwright) |

@@ -81,7 +81,18 @@ for pkg, subsets, weights in (("ibm-plex-sans-arabic", ("arabic", "latin-ext", "
             faces.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-display:swap;font-weight:{w};src:url(/vendor/fonts/{fn}) format('woff2');unicode-range:{ur}}}")
 body = body.replace(GF, '<link rel="preload" href="/vendor/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>\n'
                     '<style>/* IBM Plex, SIL Open Font License 1.1 (vendor/fonts/*-LICENSE.txt), served from this site */\n' + "\n".join(faces) + "\n</style>\n")
-page = head + body + tail
+# ---- the friendly error card, the self-updating service worker and the "did the page start" flag (tools/rescue/): the site only, never a Claude copy
+RS = {f: open(ROOT + "/tools/rescue/" + f, encoding="utf-8").read().strip() for f in ("rescue.js", "rescue.css", "error.html", "sw.js")}
+assert "</script" not in RS["rescue.js"] and "</style" not in RS["rescue.css"], "tools/rescue: a closing tag inside the inline files"
+END = "\n</script>\n"; at = body.rindex("</script>"); assert body[at:].strip() == "</script>", "src/app.html must end with the app's script"
+body = body[:at].rstrip() + "\n;window.birjisUp=1;   /* the last line ran: rescue.js shows its card when this is missing */" + END
+RESCUE = f"""<style>{RS["rescue.css"]}</style>\n<script>{RS["rescue.js"]}
+document.addEventListener("DOMContentLoaded",function(){{ if(!window.birjisUp) birjisRescue.show("boot"); }});</script>\n"""
+page = head + RESCUE + body + tail
+errpage = RS["error.html"].replace("/*RESCUE.CSS*/", RS["rescue.css"]).replace("/*RESCUE.JS*/", RS["rescue.js"]) + "\n"
+assert RS["sw.js"].count('"__ERROR_PAGE__"') == 1
+open(out + "/error.html", "w", encoding="utf-8").write(errpage)
+open(out + "/sw.js", "w", encoding="utf-8").write(RS["sw.js"].replace('"__ERROR_PAGE__"', json.dumps(errpage, ensure_ascii=False)) + "\n")
 open(out + "/index.html", "w", encoding="utf-8").write(page)
 today = datetime.date.today().isoformat()
 open(out + "/sitemap.xml", "w", encoding="utf-8").write(f'''<?xml version="1.0" encoding="UTF-8"?>

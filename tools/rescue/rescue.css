@@ -1,0 +1,11 @@
+#bjRescue{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;background:#09090B;color:#FAFAFA;font:17px/1.75 'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;text-align:start}
+#bjRescue .bjr{width:100%;max-width:420px;margin:auto}
+#bjRescue img{display:block;margin-block-end:16px;border-radius:10px}
+#bjRescue h1{margin:0 0 8px;font-size:24px;line-height:1.4;font-weight:700;color:#FAFAFA;letter-spacing:0}
+#bjRescue p{margin:0;color:#D4D4D8;font-size:17px}
+#bjRescue .bjrB{display:flex;flex-wrap:wrap;gap:12px;margin-block:24px 16px}
+#bjRescue button{flex:1 1 170px;min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #FFB23E;background:#FFB23E;color:#1A1000;font:inherit;font-weight:600;cursor:pointer}
+#bjRescue button.g{background:#09090B;color:#FAFAFA;border-color:#71717A}
+#bjRescue button.t{min-height:44px;padding:8px 0;border:0;background:none;color:#FFB23E;text-decoration:underline}
+#bjRescue button:focus-visible{outline:3px solid #5FA4EA;outline-offset:3px}
+#bjRescue .s{font-size:15px;color:#A1A1AA;min-height:1.75em}

@@ -55,6 +55,8 @@ const FONT_PRELOAD = ["ibm-plex-sans-arabic-arabic-400-normal.woff2", "ibm-plex-
 const fontFaces = () => { const f = []; for (const [w, ws] of [[400, "400"], [500, "500"], [600, "600"], [700, "700"]]) for (const [sub, ur] of [["arabic", "U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0898-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC"], ["latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"]])
   f.push(`@font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-display:swap;font-weight:${w};src:url(/vendor/fonts/ibm-plex-sans-arabic-${sub}-${ws}-normal.woff2) format('woff2');unicode-range:${ur}}`);
   f.push("@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(/vendor/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}"); return f.join(""); };
+// the error card's buttons and the service worker's registration (tools/rescue/rescue.js), inline in every page of the site
+const RESCUE = esbuild.transformSync(fs.readFileSync(path.join(ROOT, "tools/rescue/rescue.js"), "utf8"), { minify: true, target: "es5", charset: "utf8", legalComments: "none" }).code.trim();
 function page({ title, desc, p, body, jsonld, noindex, scripts = [], styles = [], ogType = "website", crumbs }) {
   const canon = URL0 + p.replace(/^\//, ""), t = title.includes("بيرجس") ? title : `${title} | بيرجس`;
   const nav = NAV.map(([h, l]) => `<a href="${h}"${(h !== "/" && p.startsWith(h)) ? ' aria-current="page"' : ""}>${l}</a>`).join("");
@@ -76,6 +78,7 @@ ${FONT_PRELOAD.map((f) => `<link rel="preload" href="/vendor/fonts/${f}" as="fon
 <style>${fontFaces()}</style>
 <link rel="stylesheet" href="${ASSET}base.css">
 ${styles.map((c) => `<link rel="stylesheet" href="${ASSET}${c}">\n`).join("")}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, "\\u003c")}</script>` : ""}
+<script>${RESCUE}</script>
 <script src="${ASSET}site-data.js" defer></script>
 <script type="module" src="${ASSET}common.js"></script>
 ${scripts.map((s) => `<script type="module" src="${ASSET}${s}"></script>`).join("\n")}
@@ -248,7 +251,10 @@ info("/refund/", "سياسة الاسترجاع", "متى وكيف يُسترج�
 
 // ---------- 404
 write("/404.html", page({ title: "الصفحة غير موجودة", desc: "هذه الصفحة غير موجودة في بيرجس.", p: "/404.html", noindex: true,
-  body: `<section class="hero" style="text-align:center"><h1>الصفحة غير موجودة</h1><p class="lead" style="margin-inline:auto">ربما تغيّر الرابط أو ما زال الدرس قيد المراجعة.</p><div class="toolbar" style="justify-content:center"><a class="btn" href="/">التطبيق</a><a class="btn ghost" href="/c172/">سيسنا 172</a><a class="btn ghost" href="/c172/lessons/">الدروس</a></div></section>` }));
+  body: `<section class="hero"><h1>الصفحة غير موجودة</h1><p class="lead">ربما تغيّر الرابط، أو ما زال الدرس قيد المراجعة، أو أن جهازك يحتفظ بنسخة قديمة من الموقع.</p>
+<div class="toolbar"><button type="button" class="btn" data-rescue="reload">إعادة التحميل</button><button type="button" class="btn ghost" data-rescue="clear">مسح النسخة المحفوظة</button></div>
+<p class="muted">تقدّمك ودفترك وتسجيل دخولك تبقى كما هي.</p><p class="muted" role="status" data-rescue-msg></p>
+<ul><li><a href="/">افتح التطبيق</a></li><li><a href="/c172/">سيسنا <bdi>172</bdi></a></li><li><a href="/c172/lessons/">قائمة الدروس</a></li></ul></section>` }));
 
 // ---------- PWA: manifest + icons (made from logo.png)
 // icons are committed in tools/pwa-icons (made once from logo.png with PIL; the Netlify build image has no PIL)

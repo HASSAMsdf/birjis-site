@@ -40,10 +40,12 @@ step pool    60 'node tests/c172_gen_test.mjs'   # those files: classic ES2018 (
 step pool    60 'node tests/fly_phys_test.js'   # the flight physics headless (vm + three r128): A380/737/747 bit-identical to tests/fly_phys_snapshots.json and fly_phys_cover.json; the c172 data, its scenarios (tests/fly_phys_c172.json) and its calibration
 step pool    20 "node scripts/validate-content.mjs --en-required ${VALIDATE_FLAGS:-}"   # all 302 Cessna files have their English: a missing *_en is an error; VALIDATE_FLAGS adds flags (--partial, --only=…, --warn)
 step pool    10 'node scripts/check-secrets.mjs'
-step pool    20 'npx html-validate dist/site/index.html dist/old-site/index.html && echo "HTML OK"'
+step pool    20 'npx html-validate dist/site/index.html dist/site/error.html dist/old-site/index.html && echo "HTML OK"'
 step pool    10 'python3 tools/check_links.py'
 step pool   400 "node tests/smoke.js$SMOKE_ARGS"
 step pool    60 'node tests/no3d_test.js'
+step pool    50 'node scripts/deploy-check.mjs'   # the quick check before a publish: the package is whole, and the home page, the base pages, a lesson, a part and the 3D open at 390 and 1280 px
+step pool    40 'node tests/rescue_test.mjs'   # the friendly error page and its two buttons, the self-updating service worker, a dead host, no connection, an old visitor, a cut app page
 step pool    10 'node tests/ai_function_test.mjs'
 step pool    10 'node tests/account_test.mjs'
 step pool    60 'node tests/acct_page_test.js'
