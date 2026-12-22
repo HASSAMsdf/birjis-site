@@ -798,7 +798,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   // the yoke's sensitivity, invert, volume, mute, time of day, quality) and the panel's version (the cockpit's own key, not a flight setting)
   function openSettings() {
     if (S.setForm || !S.fly) return;
-    S.ui.closeSheet(); S.ctl.closeSheet();
+    S.ui.closeSheet(); S.ui.closeCard(); S.ctl.closeSheet();   // the card too: it lay over the settings, which seemed not to open
     S.setForm = settingsForm(app.querySelector(".fl-dock"), S.settings, { onClose: closeSettings });
     const el = S.setForm.el;
     el.setAttribute("role", "dialog");
