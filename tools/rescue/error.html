@@ -14,7 +14,11 @@
 <main id="bjRescue"><noscript><div class="bjr"><h1>تعذّر فتح الصفحة</h1><p>فعّل <bdi>JavaScript</bdi> في متصفحك ثم أعد تحميل الصفحة.</p></div></noscript></main>
 <script>
 /* the page the service worker shows when a page of the site cannot be reached; it opens the wanted page by itself when the network is back */
-(function(){ var m=document.getElementById("bjRescue"), off=navigator.onLine===false; m.innerHTML=birjisRescue.card(off?"offline":"server"); window.addEventListener("online",function(){ setTimeout(birjisRescue.go,1000); });/* a second later: a phone says "online" before its network answers */ })();
+(function(){ var m=document.getElementById("bjRescue"), off=navigator.onLine===false; m.innerHTML=birjisRescue.card(off?"offline":"server"); 
+  /* a phone says "online" before its network answers: ask for the page first, once a second, and open it when it answers (after six tries, whatever the answer) */
+  var n=0; function wait(){ setTimeout(function(){ var next=function(){ if(++n<6) wait(); else birjisRescue.go(); };
+    if(!window.fetch){ birjisRescue.go(); return; } fetch(location.href,{cache:"reload"}).then(function(r){ if(r.status<500) birjisRescue.go(); else next(); },next); },1000); }
+  window.addEventListener("online",function(){ n=0; wait(); }); })();
 </script>
 </body>
 </html>
