@@ -19,8 +19,8 @@
      "Cessna with full tanks"
     ],
     [
-     "طالب ومدرّب لمسافة قصيرة",
-     "Student and instructor, short trip"
+     "طائرة أصغر: طالب ومدرّب لمسافة قصيرة",
+     "A smaller aircraft: student and instructor, short trip"
     ],
     [
      "مدى أطول بنفس الحمولة",
@@ -118,6 +118,10 @@
      "The shaded region is the one that meets all the requirements. The designer usually picks the highest possible wing loading (a smaller, lighter wing) with the least power (a smaller engine): the lower right corner of the allowed region."
     ],
     [
+     "سرعة الاقتراب المصحّحة",
+     "Approach speed (calibrated)"
+    ],
+    [
      "المسافة المتاحة للإقلاع فوق عائق 50 قدماً",
      "Distance available for takeoff over a 50 ft obstacle"
     ],
@@ -158,12 +162,12 @@
      "Takeoff: P/W ≥ K·(W/S) / s_TO , where s_TO is the distance available for takeoff"
     ],
     [
-     "التطواف: P/W = V·[q C_D0/(W/S) + (W/S)/(q π A e)] / (0.73·η)",
-     "Cruise: P/W = V·[q C_D0/(W/S) + (W/S)/(q π A e)] / (0.73·η)"
+     "التطواف: P/W = V·[q C_D0/(W/S) + (W/S)/(q π A e)] / (0.73·η) ، η = 0.8",
+     "Cruise: P/W = V·[q C_D0/(W/S) + (W/S)/(q π A e)] / (0.73·η) , η = 0.8"
     ],
     [
-     "الصعود: P/W = (RC + V·D/W) / η",
-     "Climb: P/W = (RC + V·D/W) / η"
+     "الصعود: P/W = (RC + V·D/W) / η_climb ، η_climb = 0.6",
+     "Climb: P/W = (RC + V·D/W) / η_climb , η_climb = 0.6"
     ],
     [
      "العلاقة مع الدفع: T/W = η·(P/W) / V",
@@ -174,12 +178,20 @@
      "The point of the Cessna 172S (about 71.5 kg per square metre and 116 watts per kilogram) lies at the corner of the allowed region. That is because we calibrated the equations on the numbers of its manual, so the lab is good for comparing the effect of each requirement, not for calculating real performance."
     ],
     [
+     "كفاءة المروحة بالمعادلات افتراض: 0.8 بالتطواف و0.6 بالصعود. والرقم 0.6 مو منشور: اخترناه حتى يمر حد الصعود من نقطة السيسنا. والمروحة الثابتة الخطوة كفاءتها بسرعة الصعود أقل مما هي بالتطواف.",
+     "The propeller efficiency in the equations is an assumption: 0.8 in cruise and 0.6 in the climb. The 0.6 is not a published figure: we chose it so that the climb limit passes through the Cessna's point. A fixed-pitch propeller is less efficient at climb speed than in cruise."
+    ],
+    [
+     "وحدات المعادلات: السرعات ومعدل الصعود بالمتر بالثانية، وW وزن بالنيوتن. فقبل التعويض اضرب حمل الجناح (kg/m²) في 9.81، واقسم القدرة على الوزن (W/kg) على 9.81.",
+     "Units in the equations: speeds and the rate of climb are in metres per second, and W is a weight in newtons. So before you substitute, multiply the wing loading (kg/m²) by 9.81 and divide the power-to-weight ratio (W/kg) by 9.81."
+    ],
+    [
      "القلابات الأقوى (C_L,max أعلى) تسمح بجناح أصغر. قلابات السيسنا بزاوية 30° ترفع أقصى معامل رفع من حوالي 1.54 إلى 1.88.",
      "Stronger flaps (a higher C_L,max) allow a smaller wing. The Cessna's flaps at 30° raise the maximum lift coefficient from about 1.54 to 1.88."
     ],
     [
-     "دليل السيسنا يكتب الرقمين بوحدات ثانية: حمل الجناح 14.7 رطل لكل قدم مربع، وحمل القدرة 14.2 رطل لكل حصان. وحمل القدرة مقلوب P/W: كلما صغر كان المحرك أقوى بالنسبة للوزن.",
-     "The Cessna's manual gives the two numbers in other units: a wing loading of 14.7 lb per square foot and a power loading of 14.2 lb per horsepower. Power loading is P/W turned upside down: the smaller it is, the stronger the engine for the weight."
+     "دليل السيسنا يكتب الرقمين بوحدات ثانية: حمل الجناح 14.7 رطل لكل قدم مربع، وحمل القدرة 14.2 رطل لكل حصان. وحمل القدرة مقلوب P/W: كلما صغر كان المحرك أقوى بالنسبة للوزن. وسرعة الاقتراب هنا مصحّحة: 1.3 × 48 عقدة (KCAS) = 62 عقدة، أما سرعات الاقتراب بالدليل فمكتوبة للطيار بالسرعة المؤشرة (KIAS).",
+     "The Cessna's manual gives the two numbers in other units: a wing loading of 14.7 lb per square foot and a power loading of 14.2 lb per horsepower. Power loading is P/W turned upside down: the smaller it is, the stronger the engine for the weight. The approach speed here is calibrated: 1.3 × 48 knots (KCAS) = 62 knots, while the approach speeds in the manual are written for the pilot as indicated airspeed (KIAS)."
     ]
    ],
    "old": [
@@ -201,8 +213,8 @@
      "Top view of a wing whose shape changes with sweep and taper, with the mean aerodynamic chord, the airspeed split into two components, and the outline of the Cessna's real wing dashed"
     ],
     [
-     "الميلان للخلف يجعل الهواء «يرى» سرعة أقل عمودية على الجناح (V·cos Λ). هذا يفيد الطائرات السريعة جداً لأنه يؤخر الموجات الصدمية، لكنه يقلل الرفع بالسرعات المنخفضة ويحتاج هيكلاً أثقل. السيسنا 172S تطوف بحوالي 119 عقدة، أقل من خُمس سرعة الصوت، فما عندها موجات صدمية، وجناحها بلا ميلان تقريباً.",
-     "Sweeping the wing back makes the air “see” a lower speed at right angles to the wing (V·cos Λ). This helps very fast aircraft because it delays shock waves, but it reduces lift at low speeds and needs a heavier structure. The Cessna 172S cruises at about 119 knots, less than a fifth of the speed of sound, so it has no shock waves, and its wing has almost no sweep."
+     "الميلان للخلف يجعل الهواء «يرى» سرعة أقل عمودية على الجناح (V·cos Λ). هذا يفيد الطائرات السريعة جداً لأنه يؤخر الموجات الصدمية، لكنه يقلل الرفع بالسرعات المنخفضة ويحتاج هيكلاً أثقل. السيسنا 172S تطوف بسرعة حقيقية حوالي 119 عقدة (على 6,000 قدم)، أقل من خُمس سرعة الصوت، فما عندها موجات صدمية، وجناحها بلا ميلان تقريباً.",
+     "Sweeping the wing back makes the air “see” a lower speed at right angles to the wing (V·cos Λ). This helps very fast aircraft because it delays shock waves, but it reduces lift at low speeds and needs a heavier structure. The Cessna 172S cruises at a true airspeed of about 119 knots (at 6,000 ft), less than a fifth of the speed of sound, so it has no shock waves, and its wing has almost no sweep."
     ],
     [
      "جناح مستطيل",
@@ -299,6 +311,14 @@
      "Engine cooling, leaks and protuberances"
     ],
     [
+     "الارتفاع الضغطي",
+     "Pressure altitude"
+    ],
+    [
+     "سرعة الاقتراب، القلابات مرفوعة",
+     "Approach speed, flaps up"
+    ],
+    [
      "حصة أكبر مساهم",
      "Largest contributor's share"
     ],
@@ -331,6 +351,10 @@
      "That is why streamlined wheel fairings exist: a bare wheel has more drag."
     ],
     [
+     "الحساب هنا كله والقلابات مرفوعة. بالاقتراب الحقيقي تنزل القلابات، وهي تزيد السحب كثيراً.",
+     "The whole calculation here is with the flaps up. On a real approach the flaps are down, and they add a lot of drag."
+    ],
+    [
      "تُستخدم لأن فروق السحب الصغيرة مهمة: سحب السيسنا بالتطواف حوالي 400 وحدة، فكل 10 وحدات تعني حوالي 2.5% منه.",
      "They are used because small differences in drag matter: the Cessna's cruise drag is about 400 counts, so every 10 counts are about 2.5% of it."
     ]
@@ -356,8 +380,8 @@
      "The position of the main wheels relative to the centre of gravity is a delicate design decision. If they are too close to the centre of gravity the aircraft may tip onto its tail, and if they are too far the nose wheel carries a lot of weight and the nose is hard to raise at takeoff."
     ],
     [
-     "يفحص المصمم ثلاثة أشياء. الأول زاوية الانقلاب الخلفي (Tip-back): لازم تكون أكبر من زاوية ضرب الذيل، حتى يلمس الذيل الأرض قبل أن يصل مركز الثقل فوق العجلات، فترجع الطائرة وحدها. الثاني حمل عجلة الأنف. الثالث زاوية الانقلاب الجانبي (Overturn): لا تتجاوز نحو 63°. المثال هنا السيسنا 172S، وأبعادها التقريبية مقاسة من رسمها بالدليل.",
-     "The designer checks three things. First, the tip-back angle: it must be greater than the tail-strike angle, so that the tail touches the ground before the centre of gravity gets above the wheels, and the aircraft falls back by itself. Second, the nose wheel load. Third, the overturn angle to the side: no more than about 63°. The example here is the Cessna 172S, with approximate dimensions measured on its drawing in the manual."
+     "يفحص المصمم ثلاثة أشياء. الأول زاوية الانقلاب الخلفي (Tip-back): لازم تكون أكبر من زاوية ضرب الذيل، حتى يلمس الذيل الأرض قبل أن يصل مركز الثقل فوق العجلات، فترجع الطائرة وحدها على عجلة الأنف. الثاني حمل عجلة الأنف. الثالث زاوية الانقلاب الجانبي (Overturn): لا تتجاوز نحو 63°. المثال هنا السيسنا 172S: مواقع عجلاتها وحدود مركز ثقلها من أرقام دليلها، وباقي الأبعاد مقاسة تقريباً من رسمها.",
+     "The designer checks three things. First, the tip-back angle: it must be greater than the tail-strike angle, so that the tail touches the ground before the centre of gravity gets above the wheels, and the aircraft settles back onto its nose wheel by itself. Second, the nose wheel load. Third, the overturn angle to the side: no more than about 63°. The example here is the Cessna 172S: the positions of its wheels and the limits of its centre of gravity are figures of its manual, and the other dimensions are measured approximately on its drawing."
     ],
     [
      "السيسنا، مركز الثقل للأمام",
@@ -373,7 +397,7 @@
     ],
     [
      "الذيل يلمس أولاً: ترجع الطائرة",
-     "The tail touches first: it falls back"
+     "Tail touches first: nose comes down again"
     ],
     [
      "مركز الثقل فوق العجلات: تقع على ذيلها",
@@ -392,28 +416,28 @@
      "tan(tail-strike) = z / d , where z is the height of the tail's lowest point and d its distance behind the main wheels"
     ],
     [
-     "مركز ثقل السيسنا مسموح يتحرك بين 41 و47.3 إنش خلف نقطة الإسناد (بوزن 2,550 رطلاً)، والمسافة بين عجلة الأنف والعجلات الرئيسية 65 إنشاً. من هذه الأرقام يطلع حمل عجلة الأنف تقريباً بين 15 و25% من الوزن: أكثر كلما كان مركز الثقل للأمام.",
-     "The Cessna's centre of gravity may be anywhere between 41 and 47.3 inches behind the datum (at 2,550 lb), and the distance between the nose wheel and the main wheels is 65 inches. These numbers give a nose wheel load of roughly 15 to 25% of the weight: more as the centre of gravity moves forward."
+     "مركز ثقل السيسنا مسموح يتحرك بين 41 و47.3 إنش خلف نقطة الإسناد (بوزن 2,550 رطلاً). العجلات الرئيسية 58.2 إنش خلف هذه النقطة، وعجلة الأنف 6.8 إنش قدّامها (جدول المعدات بالدليل)، يعني 65 إنشاً بينهما. من هذه الأرقام يطلع حمل عجلة الأنف تقريباً بين 17 و27% من الوزن: أكثر كلما كان مركز الثقل للأمام.",
+     "The Cessna's centre of gravity may be anywhere between 41 and 47.3 inches behind the datum (at 2,550 lb). The main wheels are 58.2 inches behind that point and the nose wheel is 6.8 inches ahead of it (the equipment list of the manual), so they are 65 inches apart. These numbers give a nose wheel load of roughly 17 to 27% of the weight: more as the centre of gravity moves forward."
     ],
     [
-     "قواعد البداية بكتب التصميم: حمل على عجلة الأنف حوالي 8 إلى 15%، وزاوية انقلاب خلفي 15° أو أكثر. السيسنا بهذا الحساب تطلع بين 11 و18° حسب مركز الثقل، وتبقى أكبر من زاوية ضرب الذيل بكل المواضع، وهذا هو المهم. لذلك يقبل المختبر حمل أنف حتى 25%.",
-     "The starting rules in design books: a nose wheel load of about 8 to 15% and a tip-back angle of 15° or more. In this calculation the Cessna comes out between 11 and 18° depending on the centre of gravity, always more than its tail-strike angle, and that is what matters. So the lab accepts a nose load of up to 25%."
+     "قواعد البداية بكتب التصميم: حمل على عجلة الأنف حوالي 8 إلى 15%، وزاوية انقلاب خلفي 15° أو أكثر. السيسنا بهذا الحساب تطلع بين 13 و20° حسب مركز الثقل، وتبقى أكبر من زاوية ضرب الذيل بكل المواضع، وهذا هو المهم. لذلك يقبل المختبر حمل أنف حتى 27%.",
+     "The starting rules in design books: a nose wheel load of about 8 to 15% and a tip-back angle of 15° or more. In this calculation the Cessna comes out between 13 and 20° depending on the centre of gravity, always more than its tail-strike angle, and that is what matters. So the lab accepts a nose load of up to 27%."
     ],
     [
-     "تحميل الأمتعة للخلف يقرّب مركز الثقل من العجلات الرئيسية: تصغر زاوية الانقلاب الخلفي ويخف الأنف. لهذا يوجد حد خلفي لمركز الثقل.",
-     "Loading baggage at the back moves the centre of gravity closer to the main wheels: the tip-back angle shrinks and the nose gets light. That is why the centre of gravity has an aft limit."
+     "تحميل الأمتعة للخلف يقرّب مركز الثقل من العجلات الرئيسية: تصغر زاوية الانقلاب الخلفي ويخف الأنف. لكن الحد الخلفي لمركز الثقل بالدليل سببه الأهم بالجو: كلما رجع مركز الثقل يقل استقرار الطائرة ويصعب التخلص من الانهيار.",
+     "Loading baggage at the back moves the centre of gravity closer to the main wheels: the tip-back angle shrinks and the nose gets light. But the aft limit in the manual is there mainly for flight: as the centre of gravity moves aft the aircraft becomes less stable and stall recovery gets harder."
     ],
     [
      "ارتفاع مركز الثقل هنا (1.2 م) تقدير وليس رقماً منشوراً.",
      "The height of the centre of gravity here (1.2 m) is an estimate, not a published figure."
     ],
     [
-     "السيسنا 172S واقفة على الأرض. حمل عجلة الأنف من وزنها تقريباً:",
-     "The Cessna 172S is standing on the ground. The nose wheel load as a share of its weight is about:"
+     "السيسنا 172S واقفة على الأرض بأقصى وزن (2,550 رطلاً) ومركز ثقلها ضمن الحدود. حمل عجلة الأنف من وزنها تقريباً:",
+     "The Cessna 172S is standing on the ground at maximum weight (2,550 lb) with its centre of gravity within the limits. The nose wheel load as a share of its weight is about:"
     ],
     [
-     "الأقل يضعف التوجيه على الأرض، والأكثر يصعّب رفع الأنف. والباقي على العجلتين الرئيسيتين.",
-     "Less weakens steering on the ground, and more makes the nose hard to raise. The rest is on the two main wheels."
+     "الأقل يضعف التوجيه على الأرض، والأكثر يصعّب رفع الأنف. والباقي على العجلتين الرئيسيتين. والطائرة الفارغة أنفها أثقل نسبياً: حوالي 31% بطائرة مثال التحميل بالدليل.",
+     "Less weakens steering on the ground, and more makes the nose hard to raise. The rest is on the two main wheels. An empty aircraft is heavier on the nose in proportion: about 31% for the aircraft of the manual's loading example."
     ],
     [
      "اعرض العجلات الرئيسية على الطائرة",
@@ -499,6 +523,10 @@
      "Speed reduces thrust too. Thrust comes from accelerating air backwards, and the faster the aircraft flies, the faster the air already is when it reaches the propeller, so the propeller adds less speed to it. That is why thrust is strongest when the aircraft stands at the start of the runway, and the margin is smallest when climbing at high altitude."
     ],
     [
+     "الارتفاع الضغطي",
+     "Pressure altitude"
+    ],
+    [
      "الحرارة فوق القياسية",
      "Temperature above standard"
     ],
@@ -523,8 +551,8 @@
      "Standing on the ground"
     ],
     [
-     "قدرة المحرك (تقريباً)",
-     "Engine power (approx.)"
+     "القدرة عند 2,700 دورة (تقريباً)",
+     "Power at 2,700 RPM (approx.)"
     ],
     [
      "الدفع المتاح (تقديري)",
@@ -551,20 +579,24 @@
      "Rate of climb = (T − D)·V / W"
     ],
     [
-     "المنحنيات تقدير: ضبطناها حتى يطلع معدل الصعود وأقصى سرعة قريبين من جداول الدليل (730 قدماً بالدقيقة عند سطح البحر، وحوالي 315 على 10,000 قدم). رقم الدفع والطائرة واقفة ما موجود بالدليل، فلا تأخذه كرقم رسمي.",
-     "The curves are an estimate: we adjusted them until the rate of climb and the top speed came close to the tables of the manual (730 feet per minute at sea level, and about 315 at 10,000 ft). The thrust with the aircraft standing is not in the manual, so do not take it as an official figure."
+     "المنحنيات تقدير: ضبطناها حتى يطلع معدل الصعود قريباً من جداول الدليل (730 قدماً بالدقيقة عند سطح البحر، وحوالي 315 على 10,000 قدم)، وأقصى سرعة عند سطح البحر 126 عقدة مثل الدليل. لكن بالارتفاع تطلع أقصى سرعة بالمختبر أقل من الدليل بحوالي 3 إلى 5 عقد: الدليل يعطي 124 عقدة على 8,000 قدم و123 على 10,000. رقم الدفع والطائرة واقفة ما موجود بالدليل، فلا تأخذه كرقم رسمي.",
+     "The curves are an estimate: we adjusted them until the rate of climb came close to the tables of the manual (730 feet per minute at sea level, and about 315 at 10,000 ft) and the top speed at sea level was 126 knots, as in the manual. At altitude, though, the lab's top speed comes out about 3 to 5 knots below the manual: the manual gives 124 knots at 8,000 ft and 123 at 10,000. The thrust with the aircraft standing is not in the manual, so do not take it as an official figure."
     ],
     [
      "جدول التطواف يقول نفس الشي: بـ2,700 دورة يبقى حوالي 77% من القدرة على 8,000 قدم، وحوالي 72% على 10,000 قدم.",
      "The cruise table says the same: at 2,700 RPM about 77% of the power is left at 8,000 ft, and about 72% at 10,000 ft."
     ],
     [
+     "سقف الخدمة (14,000 قدم بالدليل) هو الارتفاع اللي ينزل عنده أحسن معدل صعود إلى 100 قدم بالدقيقة. المختبر يعطي عنده حوالي 170 لأنه تقدير.",
+     "The service ceiling (14,000 ft in the manual) is the altitude where the best rate of climb falls to 100 feet per minute. The lab gives about 170 there, because it is an estimate."
+    ],
+    [
      "اليوم الحار يشبه الارتفاع: الهواء أخف، فالدفع أقل والإقلاع أطول. جرّب زر «يوم حار».",
      "A hot day is like altitude: the air is thinner, so there is less thrust and a longer takeoff. Try the “Hot day” button."
     ],
     [
-     "مروحة السيسنا خطوتها ثابتة، فكفاءتها تتغير مع السرعة. الحساب هنا بخانق مفتوح بالكامل دائماً.",
-     "The Cessna's propeller has a fixed pitch, so its efficiency changes with speed. The calculation here is always at full throttle."
+     "مروحة السيسنا خطوتها ثابتة، فكفاءتها ودورات المحرك تتغير مع السرعة. والطائرة واقفة والخانق مفتوح بالكامل يوصل المحرك 2,300 إلى 2,400 دورة فقط، فقدرته وقتها أقل من 180 حصاناً. الحساب هنا بخانق مفتوح بالكامل دائماً.",
+     "The Cessna's propeller has a fixed pitch, so its efficiency and the engine's RPM change with speed. With the aircraft standing at full throttle the engine reaches only 2,300 to 2,400 RPM, so its power then is less than 180 horsepower. The calculation here is always at full throttle."
     ],
     [
      "هواء أخف يعني احتراقاً أقل بكل دورة، فتقل قدرة المحرك ومعها دفع المروحة.",
@@ -593,8 +625,8 @@
    ],
    "pat": [
     [
-     "قدرة المحرك ≈ {0} hp",
-     "Engine power ≈ {0} hp"
+     "القدرة عند 2,700 دورة ≈ {0} hp",
+     "Power at 2,700 RPM ≈ {0} hp"
     ]
    ],
    "old": [
@@ -621,8 +653,8 @@
      "The Cessna 172S cannot carry four people, baggage and full tanks together, because the total exceeds the maximum takeoff weight (2,550 lb). The payload–range diagram shows what is possible: if you add payload you must take off fuel, one kilogram for each kilogram, and the range gets shorter."
     ],
     [
-     "الوزن الفارغ 1,663 رطلاً، ووقود الخزانات المليانة 53 غالوناً صالحة للاستعمال، يعني حوالي 318 رطلاً. يبقى للطيار والركاب والأمتعة حوالي 569 رطلاً (258 كغم). وإذا كانت الحمولة أقل من هذا فالخزانات مليانة أصلاً، والطائرة الأخف تطير أبعد قليلاً فقط. هذا الحساب يعمله الطيار قبل كل رحلة.",
-     "The empty weight is 1,663 lb, and full tanks hold 53 usable gallons, about 318 lb. About 569 lb (258 kg) is left for the pilot, passengers and baggage. If the payload is less than that the tanks are already full, and the lighter aircraft flies only a little further. The pilot does this calculation before every flight."
+     "الوزن الفارغ القياسي بالدليل 1,663 رطلاً، ووقود الخزانات المليانة 53 غالوناً صالحة للاستعمال، يعني حوالي 318 رطلاً. يبقى للطيار والركاب والأمتعة حوالي 569 رطلاً (258 كغم). وإذا كانت الحمولة أقل من هذا فالخزانات مليانة أصلاً، والطائرة الأخف تطير أبعد قليلاً فقط. هذا الحساب يعمله الطيار قبل كل رحلة، لكن بالوزن الفارغ الأساسي لطائرته هو: ياخذه من سجل الوزن والاتزان مالها. وأي تجهيز إضافي بيها يقلل الباقي للحمولة.",
+     "The standard empty weight in the manual is 1,663 lb, and full tanks hold 53 usable gallons, about 318 lb. About 569 lb (258 kg) is left for the pilot, passengers and baggage. If the payload is less than that the tanks are already full, and the lighter aircraft flies only a little further. The pilot does this calculation before every flight, but with the basic empty weight of that very aircraft, taken from its own weight and balance record. Any optional equipment in it leaves less for the payload."
     ],
     [
      "سرعة التطواف الحقيقية على 8,000 قدم",
@@ -677,8 +709,12 @@
      "Useful load = 895 lb = 406 kg"
     ],
     [
-     "المدى تقديري: من معادلة بريغيه للمروحة، وأخذنا الاستهلاك من جدول التطواف وكفاءة مروحة 0.8. الدليل يعطي حوالي 518 ميلاً بحرياً بالخزانات المليانة مع احتياط 45 دقيقة، والمختبر قريب منه.",
-     "The range is an estimate: it comes from the Breguet equation for a propeller, with the fuel consumption taken from the cruise table and a propeller efficiency of 0.8. The manual gives about 518 nautical miles with full tanks and a 45-minute reserve, and the lab is close to it."
+     "المدى تقديري: من معادلة بريغيه للمروحة، وأخذنا الاستهلاك من جدول التطواف وكفاءة مروحة 0.8. الدليل يعطي 518 ميلاً بحرياً بقدرة 75% على 8,500 قدم، و638 بقدرة 45% على 10,000 قدم، والاثنان بالخزانات المليانة مع احتياط 45 دقيقة. والمختبر قريب منهما بلا ريح.",
+     "The range is an estimate: it comes from the Breguet equation for a propeller, with the fuel consumption taken from the cruise table and a propeller efficiency of 0.8. The manual gives 518 nautical miles at 75% power at 8,500 ft, and 638 at 45% power at 10,000 ft, both with full tanks and a 45-minute reserve. The lab, with no wind, is close to both."
+    ],
+    [
+     "الحمل المفيد 895 رطلاً محسوب من أقصى وزن بالساحة، 2,558 رطلاً: 8 أرطال من الوقود تُحرق قبل الإقلاع. لهذا يبقى للحمولة مع الخزانات المليانة حوالي 569 رطلاً، لا 577.",
+     "The useful load of 895 lb is counted from the maximum ramp weight, 2,558 lb: 8 lb of fuel is burned before takeoff. That is why about 569 lb, not 577, is left for the payload with full tanks."
     ],
     [
      "الشخص محسوب 77 كغم (170 رطلاً) مثل مثال التحميل بالدليل. الأوزان الحقيقية تختلف، فاحسبها كل مرة.",
@@ -726,6 +762,10 @@
      "Cessna 172S (approximate)"
     ],
     [
+     "نسبة سماكة الطرف ÷ نسبة سماكة الجذر",
+     "Tip t/c ÷ root t/c"
+    ],
+    [
      "جناح رقيق",
      "Thin wing"
     ],
@@ -754,8 +794,8 @@
      "Their share of the box"
     ],
     [
-     "المعادلة تقديرية وتحسب الصندوق كله من الجذر إلى الطرف. الخزان الحقيقي يأخذ الجزء الداخلي فقط. الجزء الغامق بالرسم يبين حصة 56 غالوناً من الحجم، لا حدود الخزان الدقيقة.",
-     "The equation is an estimate and counts the whole box from root to tip. The real tank takes only the inner part. The solid part of the drawing shows the share of 56 gallons in the volume, not the exact limits of the tank."
+     "المعادلة تقديرية وتحسب الصندوق كله من الجذر إلى الطرف. الخزان الحقيقي يأخذ الجزء الداخلي فقط. الجزء الغامق بالرسم يبين حصة 56 غالوناً من الحجم، لا حدود الخزان الدقيقة. ونسبة السماكة 12% للسيسنا مأخوذة من عائلة مقطع الجناح، مو رقم مكتوب بالدليل.",
+     "The equation is an estimate and counts the whole box from root to tip. The real tank takes only the inner part. The solid part of the drawing shows the share of 56 gallons in the volume, not the exact limits of the tank. The Cessna's thickness ratio of 12% is taken from the family of its wing section; it is not a figure printed in the manual."
     ],
     [
      "كل خزان بالسيسنا 28 غالوناً، والصالح للاستعمال من الاثنين 53 غالوناً. والجناح فوق الجسم، فينزل الوقود إلى صمام الاختيار بالجاذبية.",
@@ -810,6 +850,10 @@
      "Just under the code C limit"
     ],
     [
+     "حرف الرمز المرجعي (حسب الباع)",
+     "Reference code letter (by span)"
+    ],
+    [
      "مجال الباع لهذا الرمز",
      "Span range for this code"
     ],
@@ -822,8 +866,8 @@
      "In reality a longer span has a second price: a heavier wing and more room in the hangar. So small aircraft do not get longer wings without a good reason."
     ],
     [
-     "الرمز فكرته بسيطة: كل المطارات تقيس بنفس الطريقة، فتعرف من الحرف إذا كان الممر والموقف يتسعان لطائرتك. لكن الطيار يبقى ينتبه لأطراف جناحه بنفسه.",
-     "The idea of the code is simple: every airport measures in the same way, so the letter tells you whether a taxiway or a stand is wide enough for your aircraft. The pilot must still watch the wing tips."
+     "الرمز فكرته بسيطة: المطارات اللي تتبع معايير الإيكاو تستعمل نفس الحروف، فيساعدك الحرف تعرف إذا كان الممر والموقف مناسبين لباع طائرتك. ومطارات أمريكا تستعمل نظاماً مشابهاً بأرقام بدل الحروف (Airplane Design Group). لكن الطيار يبقى ينتبه لأطراف جناحه بنفسه.",
+     "The idea of the code is simple: airports that follow the ICAO standards use the same letters, so the letter helps you tell whether a taxiway or a stand suits the span of your aircraft. Airports in the United States use a similar system with numbers instead of letters (Airplane Design Group). The pilot must still watch the wing tips."
     ],
     [
      "لماذا تكفي السيسنا 172S أصغر المواقف والممرات؟",
