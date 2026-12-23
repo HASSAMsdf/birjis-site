@@ -22,9 +22,9 @@ function uiRing(p,txt,label,col){
 }
 function uiLastLesson(){
   let l=null; try{ l=JSON.parse(localStorage.getItem("atlas-lrn")||"null"); }catch(e){}
-  if(l&&LESSONS[l.b]&&LESSONS[l.b][l.i]&&!LDONE.has(l.b+":"+l.i)) return {b:l.b,i:l.i,cont:true};
+  if(l&&LESSONS[l.b]&&LESSONS[l.b][l.i]&&lesOn(l.b,l.i)&&!LDONE.has(l.b+":"+l.i)) return {b:l.b,i:l.i,cont:true};
   const n=nextLessons(1)[0]; if(n) return {b:n[0],i:n[1],cont:!!l};
-  return l&&LESSONS[l.b]&&LESSONS[l.b][l.i]?{b:l.b,i:l.i,cont:true}:null;
+  return l&&LESSONS[l.b]&&LESSONS[l.b][l.i]&&lesOn(l.b,l.i)?{b:l.b,i:l.i,cont:true}:null;
 }
 function uiLessonOfDay(){
   const bs=Object.keys(LESSONS).filter(b=>LESSONS[b].length), tot=bs.reduce((a,b)=>a+LESSONS[b].length,0); if(!tot) return null;
@@ -44,7 +44,7 @@ function uiHomeHTML(){
   const stT=st?arCount(st,"يوم واحد","يومان","أيام","يوماً"):"ابدأ اليوم";
   const thumb=id=>{ const tid=thumbOf(id), s=partThumb(S.ac,tid,bestView(S.ac,tid)); return s?`<img src="${s}" alt="" loading="lazy" decoding="async">`:uiIcon.part; };
   const cont=[];
-  if(last&&L) cont.push(`<button type="button" class="uiRowC" data-uih="lesson:${last.b}:${last.i}"><span class="uiRi">${uiIcon.book}</span><span class="uiRt2"><small>${last.cont?"تابع الدرس":"ابدأ درسك"}</small><b>${esc(L.ar)}</b><em>${esc(LBOOK[last.b].ar)} · الدرس ${last.i+1}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
+  if(last&&L) cont.push(`<button type="button" class="uiRowC" data-uih="lesson:${last.b}:${last.i}"><span class="uiRi">${uiIcon.book}</span><span class="uiRt2"><small>${last.cont?"تابع الدرس":"ابدأ درسك"}</small><b>${esc(L.ar)}</b><em>${esc(LBOOK[last.b].ar)} · الدرس ${lesNo(last.b,last.i)}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   if(lp) cont.push(`<button type="button" class="uiRowC" data-uih="part:${lp}"><span class="uiRi uiRiImg">${thumb(lp)}</span><span class="uiRt2"><small>آخر قطعة فتحتها</small><b>${esc(PARTS[lp].ar)}</b><em>${esc(PARTS[lp].en||"")}</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   cont.push(`<button type="button" class="uiRowC" data-uih="go:fly"><span class="uiRi">${uiIcon.fly}</span><span class="uiRt2"><small>تدرّب</small><b>جرّب الطيران بمنظور الطيار</b><em>إقلاع وهبوط واقتراب بسيناريوهات جاهزة</em></span><span class="uiGoI">${uiIcon.go}</span></button>`);
   return `${typeof uiStageHTML==="function"?uiStageHTML():""}<div class="uiHome">

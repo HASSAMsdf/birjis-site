@@ -23,5 +23,5 @@ function srsReview(k,ok){
   stSave("srs");
 }
 const srsDue=()=>Object.keys(STUDY.srs).filter(k=>STUDY.srs[k].b<5&&STUDY.srs[k].due<=Date.now()&&srsQ(k)).sort((a,b)=>STUDY.srs[a].due-STUDY.srs[b].due);
-function srsQ(k){ const p=k.split(":"), l=LESSONS[p[0]]&&LESSONS[p[0]][+p[1]]; return l&&l.quiz&&l.quiz[+p[2]]?{l,q:l.quiz[+p[2]],b:p[0],i:+p[1]}:null; }
+function srsQ(k){ const p=k.split(":"), l=LESSONS[p[0]]&&LESSONS[p[0]][+p[1]]; return l&&lesOn(p[0],+p[1])&&l.quiz&&l.quiz[+p[2]]?{l,q:l.quiz[+p[2]],b:p[0],i:+p[1]}:null; }
 const srsOpen=()=>Object.keys(STUDY.srs).filter(k=>STUDY.srs[k].b<5&&srsQ(k));

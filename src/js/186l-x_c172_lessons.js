@@ -10,8 +10,8 @@
      "review"  the website, for a lesson this deploy does not publish yet (every draft in production): «الدرس قيد المراجعة», no request;
      "absent"  the Claude copies: the title and the lock box («على موقع بيرجس»), for everyone, the owner too (the text is not in this copy).
    The state comes first and the lock second (acLocked "lesson", 186c: every lesson is section 1, opened by a code; the build's free flag is false for all: config/access.json).
-   Counts: dlStats() and the Home totals leave out the Cessna lessons this copy does not show, so a production build keeps «274 درساً
-   من 14 كتاباً» (AMENDMENTS B5, PLAN D17).
+   Counts: dlStats() and the Home totals leave out the Cessna lessons this copy does not show, so a production build counts the
+   library alone (AMENDMENTS B5, PLAN D17), and of the library the lessons not marked hidden (lesOn, 000-visible.js).
    Labs: each lesson has one of the 40 Cessna labs (186k1-186k5: a canvas, sliders, buttons and readouts, as in the library), drawn
    only where the lesson's text is (c7lLab, c7lArt).
    Links: a lesson's «اعرض على الطائرة» and «اعرض في القمرة» act inside the app (c7lLinks, c7ShowParts 186j, c7Cockpit 186k), and
@@ -109,7 +109,8 @@ function c7lAlt(){ const en=typeof IL!=="undefined"&&IL.lang==="en";
    dictionary's number + word rule would give «100 lesson». Every such count gets its own pair (ilExtra: the same on every aircraft) */
 (function(){ const p=[]; for(let h=100;h<1000;h+=100) for(let r=0;r<3;r++) p.push([(h+r)+" درس",(h+r)+" lessons"]); ilExtra(p); })();
 /* does this copy show the lesson at all (its text inline, or published in this deploy)? Locked or not: a published lesson counts */
-function c7lShown(b,i){ const l=LESSONS[b]&&LESSONS[b][i]; if(!l||!l._c7) return true; const s=c7State("lesson",l.id); return s==="inline"||s==="fetch"; }
+ilExtra([["أنظمة الطائرة","Aircraft Systems"]]);   /* the systems book's name while the airliners are hidden (056) */
+function c7lShown(b,i){ const l=LESSONS[b]&&LESSONS[b][i]; if(!l||!l._c7) return lesOn(b,i); const s=c7State("lesson",l.id); return s==="inline"||s==="fetch"; }
 /* the Cessna lessons this copy does not show: [book, index] */
 function c7lHidden(){ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forEach((l,i)=>{ if(!c7lShown(b,i)) o.push([b,i]); })); return o; }
 (function(){
@@ -165,8 +166,8 @@ const c7lAll=()=>{ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forEach
   uiLessonOfDay=function(){ const P=JETS?[]:c7lAll(); if(!P.length) Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{ if(c7lShown(b,i)) P.push([b,i]); }));
     if(!P.length) return null; const p=P[uiHash(P.length,7)]; return {b:p[0],i:p[1]}; };
 })();
-/* [lessons, done] of a book as this copy shows it (a library book: all of them) */
-function c7lBookN(b){ const L=LESSONS[b]||[]; if(!c7lBook(b)) return [L.length,lrnDoneN(b)];
+/* [lessons, done] of a book as this copy shows it (a library book: the lessons not marked hidden, lesOn 000) */
+function c7lBookN(b){ const L=LESSONS[b]||[]; if(!c7lBook(b)) return [lesN(b),lrnDoneN(b)];
   let n=0, d=0; L.forEach((l,i)=>{ if(c7lShown(b,i)){ n++; if(LDONE.has(b+":"+i)) d++; } }); return [n,d]; }
 /* ---- one journey on the website: the app and the /c172/ pages (site/v2/common.js, birjis-v2-progress on the same origin) ----
    A Cessna lesson finished here (every quiz answer right: LDONE) is also written there as lessons[id] = {done, score:100, at}, with
@@ -421,6 +422,7 @@ document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closes
 (function(){
   const orig=lrnOpen;
   lrnOpen=function(b,i,scroll){
+    if(LESSONS[b]&&LESSONS[b][i]&&!lesOn(b,i)) [b,i]=lesNear(b,i);   /* a hidden library lesson (000-visible): the nearest shown one of its book */
     const l=LESSONS[b]&&LESSONS[b][i];
     if(!l||!l._c7){ const r=orig(b,i,scroll); c7lPick(); return r; }
     const st=c7State("lesson",l.id);

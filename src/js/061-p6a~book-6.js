@@ -95,7 +95,7 @@ LESSONS.fsc.push({
   calc(st){ Object.assign(st,pidSim(st)); },
   draw(g,W,H,st,C){
     const tau=(st.t-st.t0)%13, i=Math.min(st.out.length-1,Math.round(tau/0.02)), p=st.out[i];
-    lplane(g,W*0.22,H*0.38,Math.min(W*0.36,H*0.8),p[1],C,{flip:true,marks:(g)=>{ g.save(); g.translate(0.46,-0.02); g.rotate(-p[2]*D2R*2); g.fillStyle=C.power; g.fillRect(0,-0.006,0.06,0.012); g.restore(); }});
+    lplane(g,W*0.22,H*0.38,Math.min(W*0.36,H*0.8),p[1],C,{flip:true,marks:(g)=>{ g.save(); g.translate(0.46,S.ac==="c172"?0.023:-0.02); g.rotate(-p[2]*D2R*2); g.fillStyle=C.power; g.fillRect(0,-0.006,0.06,0.012); g.restore(); }});
     lline(g,[[W*0.02,H*0.38],[W*0.42,H*0.38]],C.line,1,[4,4]);
     const ca=-st.cmd*D2R; lline(g,[[W*0.22,H*0.38],[W*0.22+Math.cos(ca)*W*0.2,H*0.38+Math.sin(ca)*W*0.2]],C.hyd,1.6,[6,4]);
     ltx(g,"الهدف",W*0.22+Math.cos(ca)*W*0.2,H*0.38+Math.sin(ca)*W*0.2-10,{c:C.hyd,s:10,rtl:true});
@@ -128,7 +128,7 @@ LESSONS.fsc.push({
   step(st,dt){ st.ded=lease(st.ded,st.de,dt,4); },
   draw(g,W,H,st,C){
     const cx=W*0.3, cy=H*0.45, sc=Math.min(W*0.5,H*1.0), alD=st.al/D2R;
-    lplane(g,cx,cy,sc,clamp(alD,-5,20),C,{flip:true,marks:(g)=>{ g.save(); g.translate(0.47,-0.02); g.rotate(-st.ded*4); g.fillStyle=C.power; g.fillRect(0,-0.007,0.08,0.014); g.restore(); }});
+    lplane(g,cx,cy,sc,clamp(alD,-5,20),C,{flip:true,marks:(g)=>{ g.save(); g.translate(0.47,S.ac==="c172"?0.023:-0.02); g.rotate(-st.ded*4); g.fillStyle=C.power; g.fillRect(0,-0.007,0.08,0.014); g.restore(); }});
     larrow(g,cx,cy,cx,cy+H*0.22,C.ink,3,9); ltx(g,"W",cx+8,cy+H*0.2,{s:12,w:600,a:"left",m:true});
     larrow(g,cx-sc*0.04,cy,cx-sc*0.04,cy-H*0.24,C.hyd,3,9); ltx(g,"L_wing",cx-sc*0.04-6,cy-H*0.24,{c:C.hyd,s:11,a:"right",m:true});
     const tf=st.ded<0?-1:1, tx=cx-sc*0.46; larrow(g,tx,cy,tx,cy+tf*H*0.1*Math.min(1,Math.abs(st.de)*25+0.2),C.power,2.5,8); ltx(g,"قوة الذيل",tx,cy+tf*H*0.14+(tf>0?10:-10),{c:C.power,s:11,rtl:true});

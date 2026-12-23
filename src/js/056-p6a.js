@@ -13,7 +13,7 @@ const LBOOK={
   sse:{ar:"هندسة أنظمة المركبات الفضائية", en:"Spacecraft Systems Engineering", au:"Fortescue, Swinerd & Stark"},
   tof:{ar:"نظرية الطيران", en:"Theory of Flight", au:"Richard von Mises"},
   /* four practical tracks written for this site (no source book): systems, operations, navigation and weather, maintenance */
-  asy:{ar:"أنظمة الطائرة النفاثة", en:"Jet Aircraft Systems", au:"", grp:"app"},
+  asy:{ar:JETS?"أنظمة الطائرة النفاثة":"أنظمة الطائرة", en:JETS?"Jet Aircraft Systems":"Aircraft Systems", au:"", grp:"app"},
   prf:{ar:"الأداء والعمليات الجوية", en:"Flight Operations and Performance", au:"", grp:"app"},
   nav:{ar:"الملاحة والأرصاد الجوية", en:"Navigation and Meteorology", au:"", grp:"app"},
   mnt:{ar:"الصيانة والموثوقية", en:"Maintenance Engineering and Reliability", au:"", grp:"app"}
@@ -36,6 +36,11 @@ const LAC={
   b747:{n:"747-400",S:525,b:64.4,mtow:396900,e:0.84,T0:4*250e3}
 };
 function lac(){ let k="a380"; try{ k=S.ac; }catch(e){} return LAC[k]||LAC.a380; }
+/* the Cessna 172S in the lessons whose example is the Cessna (the owner's prompt 5). From content/facts/c172s.json and data/c172s-training-values.json:
+   wing area 174 ft2, span 11.0 m, maximum take-off weight 2550 lb, engine 180 BHP, best glide 68 KIAS. Derived, not printed anywhere:
+   e and cd0g from the glide (about 1.5 NM per 1000 ft at 68 KIAS and 2550 lb, propeller windmilling: L/D about 9.1), and cd0 (propeller
+   pulling) from the cruise table (2000 ft, 77 %, 118 KTAS) with an assumed propeller efficiency of 0.80 */
+const LCS={n:"Cessna 172S",S:16.17,b:11,mtow:1156.7,e:0.72,cd0:0.033,cd0g:0.051,P0:180*745.7,eta:0.8};
 
 function nf(v,d){ if(!isFinite(v)) return "—"; return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
 function sci(v,d){ d=d==null?2:d; if(!isFinite(v)) return "—"; if(v===0) return "0"; const e=Math.floor(Math.log10(Math.abs(v))), m=v/Math.pow(10,e);
@@ -72,9 +77,29 @@ function lplot(g,r,xr,yr,o){
   g.restore(); return {X,Y};
 }
 function lclip(g,r){ g.save(); g.beginPath(); g.rect(r.x,r.y,r.w,r.h); g.clip(); }
-/* side view of an airliner, nose to the left, length 1 in local units; pitch in degrees (nose up positive) */
+/* side view of the Cessna 172 in the same frame as lplane: nose to the left, the middle of the wing chord at 0 and the elevator hinge near
+   x=0.46 (where the lessons draw their marks). The outline is the measured side view of data/c172s-training-values.json (fuselage.side_profile,
+   windshield, fin, rudder, htail, gear, prop: metres behind the spinner's tip and metres above the ground); the wing profile is a sketch */
+const LC_SIDE=[[0.5,1.505,0.96],[0.81,1.555,0.8],[1.09,1.557,0.64],[1.53,1.557,0.53],[2.0,1.91,0.49],[2.5,1.95,0.49],[3.1,1.93,0.49],[3.63,1.88,0.49],[3.9,1.62,0.505],[4.15,1.3,0.52],[4.6,1.25,0.554],[5.5,1.14,0.6],[6.3,1.05,0.63],[7.13,0.954,0.65],[7.7,0.92,0.8]];
+function lcessna(g,s,C){
+  const k=0.88/8.28, X=x=>(x-2.9)*k, Y=h=>-(h-1.2)*k, poly=(P,f)=>{ g.fillStyle=f; g.beginPath(); P.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))); g.closePath(); g.fill(); g.stroke(); };
+  const body=mixC(C.panel,C.struct,0.25), w=(a,b)=>{ g.beginPath(); g.moveTo(X(a[0]),Y(a[1])); g.lineTo(X(b[0]),Y(b[1])); g.stroke(); };
+  g.strokeStyle=C.muted; g.lineJoin="round";
+  g.save(); g.lineWidth=0.012; w([1.14,0.6],[1.02,0.2]); w([2.65,0.52],[2.67,0.2]); g.restore();
+  g.fillStyle=mixC(C.panel,C.ink,0.7); [1.02,2.671].forEach((x,i)=>{ g.beginPath(); g.arc(X(x),Y(0.2),(i?0.22:0.18)*k,0,Math.PI*2); g.fill(); });
+  poly([[6.71,1.03],[7.52,2.3],[8.28,2.18],[7.72,0.95],[7.13,0.85]],mixC(C.panel,C.ctrl,0.55)); w([7.86,2.2],[7.15,0.97]);
+  poly([[0.1,1.37],[0.3,1.5],[0.5,1.5],[0.5,1.24],[0.3,1.24]],mixC(C.panel,C.struct,0.6));
+  poly(LC_SIDE.map(p=>[p[0],p[1]]).concat(LC_SIDE.slice().reverse().map(p=>[p[0],p[2]])),body);
+  g.save(); g.fillStyle=C.ink; g.globalAlpha=0.55; [[[1.6,1.55],[2.02,1.86],[2.14,1.82],[2.14,1.36]],[[2.22,1.82],[3.0,1.82],[3.0,1.3],[2.22,1.34]],[[3.09,1.76],[3.62,1.72],[3.77,1.4],[3.09,1.3]]].forEach(P=>{ g.beginPath(); P.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))); g.closePath(); g.fill(); }); g.restore();
+  g.save(); g.lineWidth=0.009; w([2.0,0.68],[2.3,1.86]); g.restore();
+  g.fillStyle=mixC(C.panel,C.struct,0.6); g.beginPath(); g.moveTo(X(2.0),Y(1.97)); g.bezierCurveTo(X(2.02),Y(2.2),X(2.7),Y(2.14),X(3.63),Y(1.92)); g.bezierCurveTo(X(2.9),Y(1.88),X(2.1),Y(1.86),X(2.0),Y(1.97)); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle=mixC(C.panel,C.struct,0.45); g.beginPath(); g.ellipse(X(7.02),Y(0.98),0.63*k,0.045*k,0,0,Math.PI*2); g.fill(); g.stroke();
+  g.save(); g.globalAlpha=0.45; g.fillStyle=C.muted; g.beginPath(); g.ellipse(X(0.36),Y(1.37),0.05*k,0.965*k,0,0,Math.PI*2); g.fill(); g.restore();
+}
+/* side view of an airliner (the Cessna above while the Cessna is the aircraft), nose to the left, length 1 in local units; pitch in degrees (nose up positive) */
 function lplane(g,cx,cy,s,pitch,C,o){
   o=o||{}; g.save(); g.translate(cx,cy); if(o.flip) g.scale(-1,1); g.rotate(pitch*D2R); g.scale(s,s); g.lineWidth=1.4/s;
+  if(S.ac==="c172"){ lcessna(g,s,C); if(o.marks) o.marks(g,s); g.restore(); return; }
   g.fillStyle=mixC(C.panel,C.struct,0.25); g.strokeStyle=C.muted;
   g.beginPath(); g.moveTo(-0.5,0.01); g.bezierCurveTo(-0.5,-0.05,-0.45,-0.06,-0.38,-0.06); g.lineTo(0.3,-0.055); g.lineTo(0.5,-0.035); g.lineTo(0.5,-0.015); g.lineTo(0.3,0.05); g.lineTo(-0.38,0.055); g.bezierCurveTo(-0.46,0.055,-0.5,0.04,-0.5,0.01); g.closePath(); g.fill(); g.stroke();
   g.fillStyle=mixC(C.panel,C.ctrl,0.55); g.beginPath(); g.moveTo(0.33,-0.05); g.lineTo(0.45,-0.22); g.lineTo(0.5,-0.22); g.lineTo(0.5,-0.03); g.closePath(); g.fill(); g.stroke();

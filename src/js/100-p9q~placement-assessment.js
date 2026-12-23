@@ -13,7 +13,7 @@ const MYAS={el:null,S:null,timer:false,prev:null,bob:null,tm:0,screen:"",res:nul
 function myAsPool(){
   if(MYAS_POOL&&MYAS_POOL.length) return MYAS_POOL; const P=[]; if(typeof LESSONS==="undefined") return P;
   Object.keys(LESSONS).forEach(b=>{ if(MYAS_SKIPB[b]) return; const arr=LESSONS[b]||[];
-    arr.forEach((l,i)=>{ if(!l||!Array.isArray(l.quiz)) return; const t=(l.ar||"")+" "+(l.en||""); let topic=MYAS_BTOPIC[b]||"aero"; if(MYAS_PROP.test(t)) topic="prop";
+    arr.forEach((l,i)=>{ if(!l||!Array.isArray(l.quiz)||!lesOn(b,i)) return; const t=(l.ar||"")+" "+(l.en||""); let topic=MYAS_BTOPIC[b]||"aero"; if(MYAS_PROP.test(t)) topic="prop";
       const pos=arr.length>1?i/(arr.length-1):0, lvl=Math.max(1,Math.min(3,Math.round((MYAS_BBASE[b]||2)+pos*.9)));
       l.quiz.forEach((q,qi)=>{ if(!q||typeof q.q!=="string"||!Array.isArray(q.o)||q.o.length<2||typeof q.a!=="number"||q.a<0||q.a>=q.o.length||MYAS_VIS.test(q.q)) return;
         P.push({id:b+":"+i+":"+qi,b,i,qi,q:q.q,o:q.o,a:q.a,why:q.why||"",topic,lvl}); }); }); });
@@ -128,7 +128,7 @@ function myAsResult(){
   mySaveProfile({level:res.lvl,assess:{score:res.pct,lvl:res.lvl,date,n:res.n,ok:res.ok,topics:Object.keys(res.topics).reduce((o,t)=>{ o[t]=res.topics[t].pct; return o; },{}),rec:rec.map(x=>({b:x.b,i:x.i}))}});
   const text=myAsReport(res,p.name,myLang()), w=MYAS.el.querySelector(".myAsW"); MYAS.text=text;
   const bars=Object.keys(res.topics).sort((a,b)=>res.topics[b].pct-res.topics[a].pct).map(t=>{ const x=res.topics[t], weak=x.pct<=40; return `<div class="myBr${weak?" weak":""}"><span>${myEsc2(myTx(MY_TOPICS[t]))}</span><span class="t"><i style="width:${Math.max(4,x.pct)}%"></i></span><span class="v">${x.ok}/${x.n} · ${x.pct}%${x.pct>=75?"":""}</span></div>`; }).join("");
-  const recH=rec.map(x=>{ const L=LESSONS[x.b]&&LESSONS[x.b][x.i], B=LBOOK[x.b]; return L?`<button type="button" data-myas="lesson:${x.b}:${x.i}"><span>${myEsc2(L.ar)}<br><small>${myEsc2(B?B.ar:"")} · ${myEsc2(myTx(MY_TOPICS[x.topic]))}</small></span><small>${myEsc2(myTx({ar:"افتح",en:"Open"}))}</small></button>`:""; }).join("");
+  const recH=rec.map(x=>{ const L=LESSONS[x.b]&&lesOn(x.b,x.i)&&LESSONS[x.b][x.i], B=LBOOK[x.b]; return L?`<button type="button" data-myas="lesson:${x.b}:${x.i}"><span>${myEsc2(L.ar)}<br><small>${myEsc2(B?B.ar:"")} · ${myEsc2(myTx(MY_TOPICS[x.topic]))}</small></span><small>${myEsc2(myTx({ar:"افتح",en:"Open"}))}</small></button>`:""; }).join("");
   w.innerHTML=myAsHead(myTx({ar:"نتيجة التقييم",en:"Assessment result"}))+`<div class="myRs"><div class="myAsC"><div class="myRsT">${myRing(res.pct/100,res.pct+"%")}<div><div class="myRsL">${myEsc2(myTx(lv))}</div><p class="myMs">${myEsc2(myTx({ar:`${res.ok} من ${res.n} إجابة صحيحة`,en:`${res.ok} of ${res.n} answers correct`}))} · ${myEsc2(myAsDate(date))}</p></div></div></div>
     <div class="myAsC"><div class="myBk"><span id="myAsBob" aria-hidden="true"></span><div class="myBkT" id="myAsTx">${myEsc2(text)}</div></div>${typeof bobSpeakBtn==="function"?`<div>${bobSpeakBtn(myTx({ar:"اسمعني",en:"Listen"}))}</div>`:""}</div>
     <div class="myAsC"><h4>${myEsc2(myTx({ar:"نقاط القوة والضعف",en:"Strengths and weaknesses"}))}</h4><div class="myBb">${bars}</div></div>

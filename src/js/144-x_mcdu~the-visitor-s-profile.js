@@ -98,7 +98,7 @@ function myHomeHTML(){
   let as;
   if(a&&a.lvl){ const lv=myLevelOf(a.lvl); as=`<section class="myCd" aria-label="${myEsc2(myTx({ar:"تقييمك",en:"Your assessment"}))}"><div class="myCh"><h3>${myEsc2(myTx({ar:"تقييمك",en:"Your assessment"}))}</h3><button type="button" class="myBt alt sm" data-my="assess">${myEsc2(myTx({ar:"أعد التقييم",en:"Retake"}))}</button></div>
       <div class="myAsR">${myRing((a.score||0)/100,Math.round(a.score||0)+"%")}<div><div class="myNm"><span>${myEsc2(myTx(lv))}</span></div><p class="myMs">${myEsc2(myAsDate(a.date))}</p></div></div>
-      ${a.rec&&a.rec.length&&typeof LESSONS!=="undefined"?`<div class="myCps" role="group" aria-label="${myEsc2(myTx({ar:"دروس مقترحة",en:"Suggested lessons"}))}">${a.rec.slice(0,3).map(x=>{ const L=LESSONS[x.b]&&LESSONS[x.b][x.i]; return L?`<button type="button" class="myCp" data-my="lesson:${x.b}:${x.i}">${myEsc2(L.ar)}</button>`:""; }).join("")}</div>`:""}</section>`; }
+      ${a.rec&&a.rec.length&&typeof LESSONS!=="undefined"?`<div class="myCps" role="group" aria-label="${myEsc2(myTx({ar:"دروس مقترحة",en:"Suggested lessons"}))}">${a.rec.slice(0,3).map(x=>{ const L=LESSONS[x.b]&&lesOn(x.b,x.i)&&LESSONS[x.b][x.i]; return L?`<button type="button" class="myCp" data-my="lesson:${x.b}:${x.i}">${myEsc2(L.ar)}</button>`:""; }).join("")}</div>`:""}</section>`; }
   else as=`<section class="myCd" aria-label="${myEsc2(myTx({ar:"تقييم المستوى",en:"Level assessment"}))}"><div class="myCh"><h3>${myEsc2(myTx({ar:"اعرف مستواك",en:"Find your level"}))}</h3></div><p class="myMs">${myEsc2(myTx({ar:"عشرة أسئلة تقريباً من دروس الموقع، ثم تقرير بنقاط القوة والضعف ودروس مقترحة.",en:"About ten questions from the site's lessons, then a report with strengths, weaknesses and suggested lessons."}))}</p><div class="myRow"><button type="button" class="myBt" data-my="assess">${myEsc2(myTx({ar:"ابدأ التقييم",en:"Start the assessment"}))}</button></div></section>`;
   return `<section class="myHm" id="myHm">${prof}${as}</section>`;
 }
@@ -129,7 +129,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest&&e.target.closest("[data-my]"); if(!b) return; const k=b.dataset.my.split(":");
   if(k[0]==="edit"){ e.preventDefault(); myProfileEdit(); }
   else if(k[0]==="assess"){ e.preventDefault(); if(typeof myAssessOpen==="function") myAssessOpen(); }
-  else if(k[0]==="go"){ e.preventDefault(); if(k[1]==="tab"){ try{ setTab(k[2]); }catch(er){} } else if(k[1]==="book"){ try{ const bk=k[2]; let i=0; const ds=LESSONS[bk]||[]; for(let j=0;j<ds.length;j++){ if(!LDONE.has(bk+":"+j)){ i=j; break; } } uiOpenLesson(bk,i); }catch(er){} } }
+  else if(k[0]==="go"){ e.preventDefault(); if(k[1]==="tab"){ try{ setTab(k[2]); }catch(er){} } else if(k[1]==="book"){ try{ const bk=k[2]; let i=0; const ds=LESSONS[bk]||[]; for(let j=0;j<ds.length;j++){ if(lesOn(bk,j)&&!LDONE.has(bk+":"+j)){ i=j; break; } } uiOpenLesson(bk,i); }catch(er){} } }
   else if(k[0]==="lesson"){ e.preventDefault(); try{ uiOpenLesson(k[1],k[2]); }catch(er){} }
 });
 document.addEventListener("my-profile",()=>myRefreshHome());

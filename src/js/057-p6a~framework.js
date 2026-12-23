@@ -2,34 +2,35 @@
 function lrnCur(){ return LESSONS[LRN.book][LRN.i]; }
 /* progress: a lesson counts as done once every quiz question in it has been answered correctly */
 const LDONE=(()=>{ try{ return new Set(JSON.parse(localStorage.getItem("atlas-lrn-done")||"[]")); }catch(e){ return new Set(); } })();
-function lrnDoneN(b){ return LESSONS[b].reduce((a,l,i)=>a+(LDONE.has(b+":"+i)?1:0),0); }
+function lrnDoneN(b){ return LESSONS[b].reduce((a,l,i)=>a+(LDONE.has(b+":"+i)&&lesOn(b,i)?1:0),0); }
 function arCount(n,one,two,few,many){ if(n===1) return one; if(n===2) return two; const m=n%100; if(n>=100&&m<=2) return n+" "+(m===0?one.split(" ")[0]:one.split(" ")[0]); return n+" "+(m>=3&&m<=10?few:many); }
 function lrnN(n){ return arCount(n,"درس واحد","درسان","دروس","درساً"); }
-function lrnBookEm(b){ const d=lrnDoneN(b), n=LESSONS[b].length; return d?`${lrnN(n)} · ${d} مكتمل`:lrnN(n); }
+function lrnBookEm(b){ const d=lrnDoneN(b), n=lesN(b); return d?`${lrnN(n)} · ${d} مكتمل`:lrnN(n); }
 /* search across every lesson in every book (Arabic letters normalised so أ/ا, ة/ه, ى/ي match) */
 const arNorm=s=>(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي");
 let LIDXC=null;
 /* a Cessna lesson this copy does not show (c7lShown, 186l) is found by its title, id and module only: its lab's description (alt) is
    text the visitor never sees there */
 function lrnSearch(q){ const w=arNorm(q).trim().split(/\s+/).filter(x=>x.length>1); if(!w.length) return null;
-  if(!LIDXC){ LIDXC=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>LIDXC.push(l._dl?dlIdxEntry(b,i):{b,i,t:arNorm(l.ar+" "+l.en),x:arNorm((l.intro||[]).join(" ")+" "+(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)?"":(l.alt||""))+(l._q?" "+l._q:"")+" "+(l.ref||""))}))); }
+  if(!LIDXC){ LIDXC=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>lesOn(b,i)&&LIDXC.push(l._dl?dlIdxEntry(b,i):{b,i,t:arNorm(l.ar+" "+l.en),x:arNorm((l.intro||[]).join(" ")+" "+(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)?"":(l.alt||""))+(l._q?" "+l._q:"")+" "+(l.ref||""))}))); }
   const out=[]; LIDXC.forEach(e=>{ let sc=0; for(const k of w){ if(e.t.includes(k)) sc+=3; else if(e.x.includes(k)) sc+=1; else return; } out.push([sc,e]); });
   return out.sort((a,b)=>b[0]-a[0]).slice(0,12).map(x=>x[1]); }
 function lrnRes(q){ const box=LRN.el&&LRN.el.querySelector("#lRes"); if(!box) return; const r=lrnSearch(q);
   if(!r){ box.hidden=true; box.innerHTML=""; return; } box.hidden=false;
-  box.innerHTML=r.length?`<p class="status">${r.length===12?"أفضل 12 نتيجة":"النتائج: "+r.length}</p>`+r.map(e=>{ const l=LESSONS[e.b][e.i]; return `<button type="button" data-go="${e.b}:${e.i}"><b>${l.ar}</b><small>${LBOOK[e.b].ar} · الدرس ${e.i+1}${LDONE.has(e.b+":"+e.i)?" · ✓":""}</small></button>`; }).join(""):`<p class="status">لا توجد دروس مطابقة. جرّب كلمة أقصر أو بالإنجليزية.</p>`; }
+  box.innerHTML=r.length?`<p class="status">${r.length===12?"أفضل 12 نتيجة":"النتائج: "+r.length}</p>`+r.map(e=>{ const l=LESSONS[e.b][e.i]; return `<button type="button" data-go="${e.b}:${e.i}"><b>${l.ar}</b><small>${LBOOK[e.b].ar} · الدرس ${lesNo(e.b,e.i)}${LDONE.has(e.b+":"+e.i)?" · ✓":""}</small></button>`; }).join(""):`<p class="status">لا توجد دروس مطابقة. جرّب كلمة أقصر أو بالإنجليزية.</p>`; }
 function lrnIdxScroll(){ const nav=LRN.el&&LRN.el.querySelector("#lIdx"), cur=nav&&nav.querySelector('[aria-current="true"]'); if(!cur||nav.scrollWidth<=nav.clientWidth+2) return;
   const a=cur.getBoundingClientRect(), b=nav.getBoundingClientRect(); nav.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2); }
 function lrnHTML(){
+  const bs=Object.keys(LBOOK).filter(b=>lesN(b)||!LESSONS[b].length);
   return `<div class="lrn">
-    ${dlrGroups().map(([g,t])=>`<h4 class="lgh">${t}</h4><div class="lbooks" role="group" aria-label="${t}">${Object.keys(LBOOK).map((b,i)=>(LBOOK[b].grp||"ref")!==g?"":`<button type="button" class="lbk" data-book="${b}" aria-pressed="${LRN.book===b}"><span class="lbn">${i+1}</span><b>${LBOOK[b].ar}</b><small>${LBOOK[b].en}</small><em>${lrnBookEm(b)}</em></button>`).join("")}</div>`).join("")}
+    ${dlrGroups().map(([g,t])=>`<h4 class="lgh">${t}</h4><div class="lbooks" role="group" aria-label="${t}">${bs.map(b=>(LBOOK[b].grp||"ref")!==g?"":`<button type="button" class="lbk" data-book="${b}" aria-pressed="${LRN.book===b}"><span class="lbn">${bs.indexOf(b)+1}</span><b>${LBOOK[b].ar}</b><small>${LBOOK[b].en}</small><em>${lrnBookEm(b)}</em></button>`).join("")}</div>`).join("")}
     <div class="lsrch" role="search"><label for="lQ">ابحث في كل الدروس</label><input id="lQ" type="search" dir="auto" enterkeyhint="search" autocomplete="off" placeholder="مثلاً: الرفع، المدار، Mach، القلاب"><div class="lres" id="lRes" hidden></div></div>
     <nav class="lidx" id="lIdx" aria-label="قائمة الدروس"></nav>
     <article class="lesson" id="lArt"></article>
     <p class="status">الشرح والرسوم هنا مكتوبة من جديد وتغطّي المواضيع الأساسية للكتاب أو المسار، وليست نقلاً لنصّ أي كتاب. للتعمّق ارجع إلى المرجع المذكور في كل درس.</p>
   </div>`;
 }
-function lrnIdx(){ return LESSONS[LRN.book].map((l,i)=>{ const dn=LDONE.has(LRN.book+":"+i); const lk=typeof acLocked==="function"&&acLocked("lesson",LRN.book,i); return `<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':''}${lk?' data-lock="1"':''}><span>${dn?"✓":i+1}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); }
+function lrnIdx(){ return LESSONS[LRN.book].map((l,i)=>{ if(!lesOn(LRN.book,i)) return ""; const dn=LDONE.has(LRN.book+":"+i); const lk=typeof acLocked==="function"&&acLocked("lesson",LRN.book,i); return `<button type="button" data-li="${i}" aria-current="${i===LRN.i}"${dn?' class="dn" title="مكتمل"':''}${lk?' data-lock="1"':''}><span>${dn?"✓":lesNo(LRN.book,i)}</span>${l.ar}${lk?AC_LOCK_ICO:""}</button>`; }).join(""); }
 /* a lesson's lab: the canvas (#lCv: lrnLoop draws it), the sliders, the toggles, presets, action and play buttons, the readouts (#lRo:
    lrnSync fills it); and its formulas. lrnArt below and the Cessna lessons' article (c7lArt, 186l) both use them, so the markup the
    handlers (lrnClick, lrnInput, lrnSync) read is the same in every lesson */
@@ -48,7 +49,7 @@ function lrnLabHTML(l){
 function lrnEqHTML(l){ return `<section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>`<div class="eq">${e}</div>`).join("")}</section>`; }
 function lrnArt(){
   const L=LESSONS[LRN.book], l=L[LRN.i];
-  return `<header class="lhd"><span class="status">الدرس ${LRN.i+1} من ${L.length} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
+  return `<header class="lhd"><span class="status">الدرس ${lesNo(LRN.book,LRN.i)} من ${lesN(LRN.book)} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
     ${l.intro.map(p=>`<p class="lintro">${p}</p>`).join("")}
     ${lrnLabHTML(l)}
     <div class="lgrid">
@@ -60,9 +61,9 @@ function lrnArt(){
     ${noteBox(lessonKey(LRN.book,LRN.i))}
     <p class="lref">المرجع للتوسّع: <span dir="ltr">${LBOOK[LRN.book].dl&&LBOOK[LRN.book].refs?LBOOK[LRN.book].refs:LBOOK[LRN.book].en+(LBOOK[LRN.book].au?" — "+LBOOK[LRN.book].au:"")}</span>، ${l.ref}</p>
     <div class="lnav">
-      <button class="btn" type="button" data-nav="-1" ${LRN.i===0?"disabled":""}>الدرس السابق</button>
+      <button class="btn" type="button" data-nav="-1" ${lesStep(LRN.book,LRN.i,-1)<0?"disabled":""}>الدرس السابق</button>
       ${l.show&&(JETS||l._c7)?`<button class="btn pri" type="button" data-show="1">${l.show.ar}</button>`:""}
-      <button class="btn" type="button" data-nav="1" ${LRN.i===L.length-1?"disabled":""}>الدرس التالي</button>
+      <button class="btn" type="button" data-nav="1" ${lesStep(LRN.book,LRN.i,1)<0?"disabled":""}>الدرس التالي</button>
     </div>`;
 }
 function lrnInit(){
@@ -113,7 +114,7 @@ function lrnClick(e){
   if(d.go){ const p=d.go.split(":"), q=LRN.el.querySelector("#lQ"); if(q) q.value=""; lrnRes(""); lrnOpen(p[0],+p[1],true); return; }
   if(d.book){ if(d.book!==LRN.book) lrnOpen(d.book,0,false); return; }
   if(d.li!==undefined){ lrnOpen(LRN.book,+d.li,false); return; }
-  if(d.nav){ const n=LRN.i+(+d.nav); if(n>=0&&n<LESSONS[LRN.book].length) lrnOpen(LRN.book,n,true); return; }
+  if(d.nav){ const n=lesStep(LRN.book,LRN.i,+d.nav); if(n>=0) lrnOpen(LRN.book,n,true); return; }
   if(d.tg){ LRN.st[d.tg]=!LRN.st[d.tg]; if(l.onSet) l.onSet(LRN.st,d.tg); lrnRecalc(); return; }
   if(d.pre!==undefined){ Object.assign(LRN.st,l.pre[+d.pre].set); if(l.onSet) l.onSet(LRN.st,"pre"); lrnRecalc(); return; }
   if(d.act){ l.act.fn(LRN.st); lrnRecalc(); return; }

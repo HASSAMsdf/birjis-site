@@ -2,7 +2,8 @@
 // the site's page (dist/site) and on the full Claude copy (dist/claude), in Arabic and in English, on a phone and on a computer: no name of
 // the A380, 747 or 737 and none of the old words for the audience in anything visible or read aloud, in every tab; no selector; the
 // airliners' tabs closed; search, counters, lesson and part of the day; the flight form; old links and old saved state that name an airliner.
-// The library's 274 lessons keep their own words until prompt 5 (the lesson opened by the Lessons tab is scanned, the others are not).
+// The library lessons about other aircraft are hidden (tests/hidden_lessons_test.js); the shown ones get their Cessna example batch by batch
+// (prompt 5): the lesson opened by the Lessons tab is scanned here, the others are not yet.
 // usage: node tests/one_aircraft_test.js      (after npm run build && node tools/pages/review_book.mjs)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json' };
@@ -37,7 +38,7 @@ const OLDSTATE = { 'atlas-fly-opts': JSON.stringify({ ac: 'a380', scn: 'approach
     // Home: the tiles count what this copy shows
     await pg.evaluate('setTab("home")'); await pg.waitForTimeout(400);
     const H = await pg.evaluate(() => ({ tiles: [...document.querySelectorAll('.uiStats [data-uicnt]')].map((x) => +x.dataset.uicnt), hero: [...document.querySelectorAll('.idHero [data-uicnt],.idSec [data-uicnt]')].map((x) => +x.dataset.uicnt), sec: document.querySelectorAll('.secv2c').length, secT: (document.querySelector('.secv2c') || {}).innerText || '', h: !!document.querySelector('.secv2h'),
-      les: Object.keys(LESSONS).reduce((a, k) => a + LESSONS[k].filter((l, i) => LBOOK[k].ac !== 'c172' || c7lShown(k, i)).length, 0), books: Object.keys(LESSONS).filter((k) => LESSONS[k].some((l, i) => LBOOK[k].ac !== 'c172' || c7lShown(k, i))).length, c7: ['c7e', 'c7p'].reduce((a, k) => a + LESSONS[k].filter((l, i) => c7lShown(k, i)).length, 0), parts: Object.keys(PARTS).filter((k) => PARTS[k].only === 'c172').length }));
+      les: Object.keys(LESSONS).reduce((a, k) => a + LESSONS[k].filter((l, i) => c7lShown(k, i)).length, 0), books: Object.keys(LESSONS).filter((k) => LESSONS[k].some((l, i) => c7lShown(k, i))).length, c7: ['c7e', 'c7p'].reduce((a, k) => a + LESSONS[k].filter((l, i) => c7lShown(k, i)).length, 0), parts: Object.keys(PARTS).filter((k) => PARTS[k].only === 'c172').length }));
     ok(H.parts === 100 && H.tiles.join() === [H.parts, H.les, H.books].join(), `${T}: the Home tiles are counted from what shows ${JSON.stringify(H.tiles)} = ${[H.parts, H.les, H.books]}`);
     ok(H.sec === 1 && !H.h && (H.c7 ? H.secT.includes(String(H.c7)) : !/\b200\b/.test(H.secT)) && H.secT.includes('100'), `${T}: one card, the Cessna's, with this copy's own numbers ${JSON.stringify(H.secT.slice(0, 120))}`);
     // the part and the lesson of the day, two years of days; the daily plan

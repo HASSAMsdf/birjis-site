@@ -4,7 +4,7 @@ function revShuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math
 function revStart(mode){
   let keys;
   if(mode==="due") keys=srsDue().slice(0,10);
-  else { const all=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{ if(LDONE.has(b+":"+i)&&l.quiz) l.quiz.forEach((q,qi)=>all.push(b+":"+i+":"+qi)); })); keys=revShuffle(all).slice(0,8); }
+  else { const all=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{ if(LDONE.has(b+":"+i)&&lesOn(b,i)&&l.quiz) l.quiz.forEach((q,qi)=>all.push(b+":"+i+":"+qi)); })); keys=revShuffle(all).slice(0,8); }
   REV.q=keys; REV.i=0; REV.ok=0; REV.done=false; REV.mode=mode; revLoad();
 }
 function revLoad(){ const k=REV.q[REV.i]; REV.cur=k?srsQ(k):null; REV.answered=false; REV.perm=REV.cur?revShuffle(REV.cur.q.o.map((_,i)=>i)):null; if(!REV.cur) REV.done=true; }

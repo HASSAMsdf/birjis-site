@@ -33,6 +33,7 @@ function ailBuild(){
   /* the Cessna books (186l) join the Cessna's index only: the airliners' index stays as it was. A Cessna lesson this copy does not show
      (c7lShown: neither its text here nor published in this deploy) is never cited or linked */
   try{ Object.keys(LESSONS).filter(b=>fam==="c172"||!(LBOOK[b]&&LBOOK[b].ac==="c172")).forEach(b=>LESSONS[b].forEach((l,i)=>{
+    if(!lesOn(b,i)) return;   /* a hidden library lesson is never cited or linked */
     if(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)) return;
     if(l._dl){ let e=null; try{ e=dlIdxEntry(b,i); }catch(er){} add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,e?e.x:"",l.en); return; }
     add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,[ailArr(l.intro).join(" "),ailArr(l.note).join(" "),ailArr(l.eq).join(" "),(l.alt||"")+(l._q?" "+l._q:""),l.ref||"",(l.quiz||[]).map(q=>q.q+" "+(q.why||"")).join(" ")].map(ailPlain).join(" "),l.en); })); }catch(e){}
