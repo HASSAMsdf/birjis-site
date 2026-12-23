@@ -275,12 +275,14 @@
   "rds:14": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Volume slider 50-1500 to about 3-15 m3, default ratio about 7; code has V=230 m/s, high-altitude viscosity and a Mach correction fixed: use about 60 m/s and low-altitude air; '8-12 airliners' band and passenger-rows text to light aircraft; recheck the 'best near 8' sentence at small Reynolds number. Keys: training-values fuselage.length_overall, fuselage.width_max; dim.length, perf.cruise_ktas (facts.d/flight). NO FACT: fuselage volume."
+   "work": "Volume slider 50-1500 to about 3-15 m3, default ratio about 7; code has V=230 m/s, high-altitude viscosity and a Mach correction fixed: use about 60 m/s and low-altitude air; '8-12 airliners' band and passenger-rows text to light aircraft; recheck the 'best near 8' sentence at small Reynolds number. Keys: training-values fuselage.length_overall, fuselage.width_max; dim.length, perf.cruise_ktas (facts.d/flight). NO FACT: fuselage volume.",
+   "done": true
   },
   "rds:15": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Code: b 34.3, S 124.6, taper 0.28 to 11, 16.2, 0.69; aileron start slider down to about 45%, default 47-95%, chord about 20%; speed 100-300 to 50-130 kt, default 100. Drop spoiler and 737 notes; aileron reversal only as a note. Keys: dim.c172_span, speed.va_2550; training-values wing.area, wing.chord_root, wing.chord_tip, aileron.span_y, aileron.chord, surf.aileron_deg (estimate, to check in the TCDS). NO FACT: published 172 roll rate."
+   "work": "Code: b 34.3, S 124.6, taper 0.28 to 11, 16.2, 0.69; aileron start slider down to about 45%, default 47-95%, chord about 20%; speed 100-300 to 50-130 kt, default 100. Drop spoiler and 737 notes; aileron reversal only as a note. Keys: dim.c172_span, speed.va_2550; training-values wing.area, wing.chord_root, wing.chord_tip, aileron.span_y, aileron.chord, surf.aileron_deg (estimate, to check in the TCDS). NO FACT: published 172 roll rate.",
+   "done": true
   },
   "mof:0": {
    "cls": "cessna",
@@ -345,7 +347,8 @@
   "mof:10": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Cruise altitude 20000-41000 to 2000-12000 ft, target 0-4000 ft (pattern altitude), GS 250-480 to 70-150 kt; plot axis 42000 to 13000 ft; quiz 1 (37,000 ft) and quiz 2 (300 kt) to 172 numbers (5,500 to 1,000 ft is about 14 NM; 120 kt gives about 600 ft/min). Replace idle glide/speed brakes/250 kt with reduced power, a partial descent rate and staying below VNO. Keys: speed.vno, perf.cruise_ktas (facts.d/flight), pattern.altitude_typical (P063); training-values av.vnav_fpa_deg. NO FACT: usual 500 ft/min descent rate."
+   "work": "Cruise altitude 20000-41000 to 2000-12000 ft, target 0-4000 ft (pattern altitude), GS 250-480 to 70-150 kt; plot axis 42000 to 13000 ft; quiz 1 (37,000 ft) and quiz 2 (300 kt) to 172 numbers (5,500 to 1,000 ft is about 14 NM; 120 kt gives about 600 ft/min). Replace idle glide/speed brakes/250 kt with reduced power, a partial descent rate and staying below VNO. Keys: speed.vno, perf.cruise_ktas (facts.d/flight), pattern.altitude_typical (P063); training-values av.vnav_fpa_deg. NO FACT: usual 500 ft/min descent rate.",
+   "done": true
   },
   "mof:11": {
    "cls": "hide",
@@ -354,22 +357,26 @@
   "mof:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Turn intro 2, quiz 2 and the presets into 'one fixed blade angle, a compromise between climb and cruise': same beta at 74 kt and at 124 kt (J about 0.44 and 0.73 at 2700 rpm); mention variable pitch as what other aircraft do. Speed 0-163 kt, D 1.93 m. Keys: prop.model, prop.diameter, prop.blades, engine.power_rpm, engine.static_rpm, speed.vy_sl; perf.cruise_ktas (facts.d/flight). NO FACT: blade angle at 75% radius or geometric pitch in inches (prop.pitch_tip_deg is an estimate)."
+   "work": "Turn intro 2, quiz 2 and the presets into 'one fixed blade angle, a compromise between climb and cruise': same beta at 74 kt and at 124 kt (J about 0.44 and 0.73 at 2700 rpm); mention variable pitch as what other aircraft do. Speed 0-163 kt, D 1.93 m. Keys: prop.model, prop.diameter, prop.blades, engine.power_rpm, engine.static_rpm, speed.vy_sl; perf.cruise_ktas (facts.d/flight). NO FACT: blade angle at 75% radius or geometric pitch in inches (prop.pitch_tip_deg is an estimate).",
+   "done": true
   },
   "mof:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "TAS 150-300 to 70-140 kt (default 90: bank about 14 deg, radius about 0.48 NM), wind +/-30 kt; plot axes 150-300 kt, 0-4 NM to 60-150 kt, 0-1 NM; say the 25 deg cap is not reached at 172 speeds (it is the fast-aircraft case in quiz 1); keep above-14,000 ft timing as a rule only. Keys: phak.standard_rate; training-values av.hold_leg_min, perf.cruise_table. NO FACT: 172 holding speed, 14,000 ft timing rule."
+   "work": "TAS 150-300 to 70-140 kt (default 90: bank about 14 deg, radius about 0.48 NM), wind +/-30 kt; plot axes 150-300 kt, 0-4 NM to 60-150 kt, 0-1 NM; say the 25 deg cap is not reached at 172 speeds (it is the fast-aircraft case in quiz 1); keep above-14,000 ft timing as a rule only. Keys: phak.standard_rate; training-values av.hold_leg_min, perf.cruise_table. NO FACT: 172 holding speed, 14,000 ft timing rule.",
+   "done": true
   },
   "mof:14": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "ROC 300-4000 to 100-900 ft/min (default 700), GS 80-250 to 50-120 kt (default 75), plot axis to match; quiz 2 (200 kt) to about 75 kt; add Vx against Vy and hot/high cases. Example: 730 ft/min at 74 kt is about 590 ft/NM (9.7%). Keys: speed.vy_sl, speed.vx_sl, speed.vy_10000; perf.roc_sl (facts.d/flight); training-values perf.max_roc_table. NO FACT: the 3.3% procedure gradient."
+   "work": "ROC 300-4000 to 100-900 ft/min (default 700), GS 80-250 to 50-120 kt (default 75), plot axis to match; quiz 2 (200 kt) to about 75 kt; add Vx against Vy and hot/high cases. Example: 730 ft/min at 74 kt is about 590 ft/NM (9.7%). Keys: speed.vy_sl, speed.vx_sl, speed.vy_10000; perf.roc_sl (facts.d/flight); training-values perf.max_roc_table. NO FACT: the 3.3% procedure gradient.",
+   "done": true
   },
   "mof:15": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Code: S 124.6, FL350, jet fuel law and Mach drag rise go; for a propeller fuel per ground km goes with D x V/(V-Vw), so equation 1 changes too. Best option: use the cruise table directly, (KTAS - wind)/GPH. Wind -40 to +50 kt, mass 800-1157 kg, speeds 60-130 kt; cost index, FMS and airline text to a student's fuel planning. Keys: training-values perf.cruise_table; fuel.usable, weight.max_takeoff_landing; perf.range_45pct, perf.cruise_8000_2700_gph (facts.d/flight). NO FACT: best-range speed."
+   "work": "Code: S 124.6, FL350, jet fuel law and Mach drag rise go; for a propeller fuel per ground km goes with D x V/(V-Vw), so equation 1 changes too. Best option: use the cruise table directly, (KTAS - wind)/GPH. Wind -40 to +50 kt, mass 800-1157 kg, speeds 60-130 kt; cost index, FMS and airline text to a student's fuel planning. Keys: training-values perf.cruise_table; fuel.usable, weight.max_takeoff_landing; perf.range_45pct, perf.cruise_8000_2700_gph (facts.d/flight). NO FACT: best-range speed.",
+   "done": true
   },
   "str:0": {
    "cls": "cessna",
@@ -849,7 +856,8 @@
   "asy:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace 'gear, flaps, rudder' and the 'pump' note with pedal -> master cylinder -> caliper (172 flaps are electric, gear fixed). Presets 'hand jack / big actuator' -> '172 brake pedal'; big-piston slider about 5-40 cm2. Keys: fluid.hydraulic, tire.main_size. NO FACT: master cylinder and caliper piston areas, pedal force."
+   "work": "Replace 'gear, flaps, rudder' and the 'pump' note with pedal -> master cylinder -> caliper (172 flaps are electric, gear fixed). Presets 'hand jack / big actuator' -> '172 brake pedal'; big-piston slider about 5-40 cm2. Keys: fluid.hydraulic, tire.main_size. NO FACT: master cylinder and caliper piston areas, pedal force.",
+   "done": true
   },
   "asy:1": {
    "cls": "hide",
@@ -863,7 +871,8 @@
   "asy:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Example becomes the avgas line from tank to engine pump. Flow slider about 0.2-1.5 L/min, line 1-6 m, viscosity below 1 cSt, readout in Pa/kPa instead of bar; drop the 5-7 m/s pressure-line limit and the fluid cooler. Keys: perf.cruise_8000_2700_gph, fuel.avgas_lb_per_gal. NO FACT: fuel line inner diameter and length, avgas viscosity."
+   "work": "Example becomes the avgas line from tank to engine pump. Flow slider about 0.2-1.5 L/min, line 1-6 m, viscosity below 1 cSt, readout in Pa/kPa instead of bar; drop the 5-7 m/s pressure-line limit and the fluid cooler. Keys: perf.cruise_8000_2700_gph, fuel.avgas_lb_per_gal. NO FACT: fuel line inner diameter and length, avgas viscosity.",
+   "done": true
   },
   "asy:4": {
    "cls": "hide",
@@ -876,37 +885,44 @@
   "asy:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Say the 172 oleo is the nose leg only, and the main legs are springs without a damper. Mass slider about 50-600 kg, stroke about 0.05-0.25 m, sink rate about 0.3-3 m/s; readouts in kN with decimals or N, and J. Keys: strut.nose_pressure, tire.nose_size, weight.max_takeoff_landing; training limit.sink_fps, gear.strut_stroke_m (both game values). NO FACT: real strut stroke, orifice, nose-gear landing load."
+   "work": "Say the 172 oleo is the nose leg only, and the main legs are springs without a damper. Mass slider about 50-600 kg, stroke about 0.05-0.25 m, sink rate about 0.3-3 m/s; readouts in kN with decimals or N, and J. Keys: strut.nose_pressure, tire.nose_size, weight.max_takeoff_landing; training limit.sink_fps, gear.strut_stroke_m (both game values). NO FACT: real strut stroke, orifice, nose-gear landing load.",
+   "done": true
   },
   "asy:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Load slider about 1-8 kN, pressure 1.5-4 bar (show psi too), width about 100-200 mm; presets '172 correct pressure' and 'low pressure'. The deflection factor 2.4 and its limits must be re-tuned (it gives under 5% at 172 loads). Do not present nitrogen as required for the 172. Keys: tire.main_size, tire.main_pressure, tire.nose_size, tire.nose_pressure, weight.max_takeoff_landing. ERROR TO FIX: Intro and quiz 2 say nitrogen is 'less affected by heat' than air. Dry nitrogen and dry air change pressure with temperature almost identically (p proportional to T, the Gay-Lussac law the lesson itself quotes). The real reasons are dryness (no water vapour) and no oxygen to feed oxidation or fire."
+   "work": "Load slider about 1-8 kN, pressure 1.5-4 bar (show psi too), width about 100-200 mm; presets '172 correct pressure' and 'low pressure'. The deflection factor 2.4 and its limits must be re-tuned (it gives under 5% at 172 loads). Do not present nitrogen as required for the 172. Keys: tire.main_size, tire.main_pressure, tire.nose_size, tire.nose_pressure, weight.max_takeoff_landing. ERROR TO FIX: Intro and quiz 2 say nitrogen is 'less affected by heat' than air. Dry nitrogen and dry air change pressure with temperature almost identically (p proportional to T, the Gay-Lussac law the lesson itself quotes). The real reasons are dryness (no water vapour) and no oxygen to feed oxidation or fire.",
+   "done": true
   },
   "asy:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Remove presets '737' and 'A380', the fan toggle, and reverser/spoilers/fuse plugs in the text and in both quiz questions; use aerodynamic braking, no riding the brakes in taxi, and rest after repeated stops. Mass about 0.8-1.2 t, speed about 15-35 m/s, brake mass a few kg, readout kJ not MJ. Keys: weight.max_takeoff_landing, speed.vs_kcas_flaps30, speed.short_approach, perf.ldg_ground_roll. NO FACT: disc mass, cooling time constant, temperature limit."
+   "work": "Remove presets '737' and 'A380', the fan toggle, and reverser/spoilers/fuse plugs in the text and in both quiz questions; use aerodynamic braking, no riding the brakes in taxi, and rest after repeated stops. Mass about 0.8-1.2 t, speed about 15-35 m/s, brake mass a few kg, readout kJ not MJ. Keys: weight.max_takeoff_landing, speed.vs_kcas_flaps30, speed.short_approach, perf.ldg_ground_roll. NO FACT: disc mass, cooling time constant, temperature limit.",
+   "done": true
   },
   "asy:9": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Defaults L 1.65 m, span 11 m; sliders L 1-3, delta 5-30 deg, span 8-15, tip offset about 0-1; presets 'pedals only' 10 deg and 'with differential brake' 30 deg; delete 'big aircraft'. The 'show steering actuator' button, the fixed 4 m and 14 m fuselage lengths and the swept-wing drawing need changing. Keys: dim.wheelbase, dim.wingspan (or dim.c172_span), steer.bungee_deg, steer.diff_brake_deg. ERROR TO FIX: Readout 'inner tip' is wrong when the turn centre lies inside the span: the code uses max(0, R - b/2). At the defaults (R 15.6, b/2 17.9, x_w 3) it shows 3.0 m; correct is sqrt((R - b/2)^2 + x_w^2) = 3.8 m. For the 172 at 30 deg it would show about 0 instead of about 2.6 m. Checked in src/js/086-p9b~book-11.js line 10."
+   "work": "Defaults L 1.65 m, span 11 m; sliders L 1-3, delta 5-30 deg, span 8-15, tip offset about 0-1; presets 'pedals only' 10 deg and 'with differential brake' 30 deg; delete 'big aircraft'. The 'show steering actuator' button, the fixed 4 m and 14 m fuselage lengths and the swept-wing drawing need changing. Keys: dim.wheelbase, dim.wingspan (or dim.c172_span), steer.bungee_deg, steer.diff_brake_deg. ERROR TO FIX: Readout 'inner tip' is wrong when the turn centre lies inside the span: the code uses max(0, R - b/2). At the defaults (R 15.6, b/2 17.9, x_w 3) it shows 3.0 m; correct is sqrt((R - b/2)^2 + x_w^2) = 3.8 m. For the 172 at 30 deg it would show about 0 instead of about 2.6 m. Checked in src/js/086-p9b~book-11.js line 10.",
+   "done": true
   },
   "asy:10": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Volume slider about 50-212 L, density at 15 C about 0.68-0.75 kg/L, results in kg not t; drop 'density sensors measure it' (and the show button and quiz 2) and say weight and balance uses 6 lb/gal; preset 'cruise -35 C' -> a mild cold value. Keys: fuel.total, fuel.usable, fuel.per_tank, fuel.avgas_lb_per_gal. NO FACT: avgas expansion coefficient."
+   "work": "Volume slider about 50-212 L, density at 15 C about 0.68-0.75 kg/L, results in kg not t; drop 'density sensors measure it' (and the show button and quiz 2) and say weight and balance uses 6 lb/gal; preset 'cruise -35 C' -> a mild cold value. Keys: fuel.total, fuel.usable, fuel.per_tank, fuel.avgas_lb_per_gal. NO FACT: avgas expansion coefficient.",
+   "done": true
   },
   "asy:11": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Tanks 0-26.5 gal or 0-72 kg, arm about 1.6 m, replace the crossfeed toggle and transfer rate with selector LEFT/BOTH/RIGHT and engine burn; time = difference / burn (not divided by 2), so quiz 1, the equation and the 'show crossfeed valve' button change; replace the hidden 60,000 kg airframe mass in the CG formula. Keys: fuel.usable_per_tank, fuel.avgas_lb_per_gal, perf.cruise_8000_2700_gph; training fuel.selector_positions, mass.fuel_y_m (unverified). NO FACT: a permitted imbalance limit. ERROR TO FIX: The lesson treats crossfeed as moving fuel from one wing tank to the other, so the difference falls at twice the rate. Opening a crossfeed valve only feeds the engines from the heavier tank, so the difference falls at the burn rate; the factor 2 is right only for true tank-to-tank transfer."
+   "work": "Tanks 0-26.5 gal or 0-72 kg, arm about 1.6 m, replace the crossfeed toggle and transfer rate with selector LEFT/BOTH/RIGHT and engine burn; time = difference / burn (not divided by 2), so quiz 1, the equation and the 'show crossfeed valve' button change; replace the hidden 60,000 kg airframe mass in the CG formula. Keys: fuel.usable_per_tank, fuel.avgas_lb_per_gal, perf.cruise_8000_2700_gph; training fuel.selector_positions, mass.fuel_y_m (unverified). NO FACT: a permitted imbalance limit. ERROR TO FIX: The lesson treats crossfeed as moving fuel from one wing tank to the other, so the difference falls at twice the rate. Opening a crossfeed valve only feeds the engines from the heavier tank, so the difference falls at the burn rate; the factor 2 is right only for true tank-to-tank transfer.",
+   "done": true
   },
   "asy:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Rename the boost pump as the auxiliary fuel pump, replace the kerosene/wide-cut toggle with avgas, altitude 0-14,000 ft (0-4.3 km), presets 'hot day, pump off/on'; the vapour-pressure formula and fuel density need an avgas version. Keys: perf.service_ceiling, fuel.avgas_lb_per_gal. NO FACT: avgas vapour pressure, auxiliary pump pressure, required inlet pressure, fuel head height."
+   "work": "Rename the boost pump as the auxiliary fuel pump, replace the kerosene/wide-cut toggle with avgas, altitude 0-14,000 ft (0-4.3 km), presets 'hot day, pump off/on'; the vapour-pressure formula and fuel density need an avgas version. Keys: perf.service_ceiling, fuel.avgas_lb_per_gal. NO FACT: avgas vapour pressure, auxiliary pump pressure, required inlet pressure, fuel head height.",
+   "done": true
   },
   "asy:13": {
    "cls": "hide",
@@ -915,7 +931,8 @@
   "asy:14": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Current slider 1-60 A, length about 1-10 m, area about 0.5-20 mm2; presets pitot heat, flap motor, landing light; say the 172's metal airframe is the return path, and keep the 115 V AC line only as a one-line contrast without large aircraft. Keys: elec.system, elec.alternator, elec.low_volts, cb.pitot_heat, cb.flaps. NO FACT: real wire gauges and lengths."
+   "work": "Current slider 1-60 A, length about 1-10 m, area about 0.5-20 mm2; presets pitot heat, flap motor, landing light; say the 172's metal airframe is the return path, and keep the 115 V AC line only as a one-line contrast without large aircraft. Keys: elec.system, elec.alternator, elec.low_volts, cb.pitot_heat, cb.flaps. NO FACT: real wire gauges and lengths.",
+   "done": true
   },
   "asy:15": {
    "cls": "hide",
@@ -928,12 +945,14 @@
   "asy:17": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default 24 V 12.75 Ah, capacity slider about 5-30 Ah, load about 2-40 A; presets 'essential load only' and 'nothing switched off'; explain the standby battery beside the main one. Keys: elec.battery, elec.stby_batt_min, elec.low_volts; training elec.battery (24 V, 12.75 Ah), sys.load_ess_a (game value). NO FACT: Peukert exponent and cold factor of this battery."
+   "work": "Default 24 V 12.75 Ah, capacity slider about 5-30 Ah, load about 2-40 A; presets 'essential load only' and 'nothing switched off'; explain the standby battery beside the main one. Keys: elec.battery, elec.stby_batt_min, elec.low_volts; training elec.battery (24 V, 12.75 Ah), sys.load_ess_a (game value). NO FACT: Peukert exponent and cold factor of this battery.",
+   "done": true
   },
   "asy:18": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Retitle from TRU to 'alternator rectifier and ripple': remove the transformer block and '115/200 V' text, let frequency follow engine speed, load up to 60 A, and use the battery as the smoothing element; the 'show TRU' button must point to the alternator. Keys: elec.system, elec.alternator, engine.tach_redline, engine.idle_rpm. NO FACT: alternator pole count and pulley ratio, filter capacitance."
+   "work": "Retitle from TRU to 'alternator rectifier and ripple': remove the transformer block and '115/200 V' text, let frequency follow engine speed, load up to 60 A, and use the battery as the smoothing element; the 'show TRU' button must point to the alternator. Keys: elec.system, elec.alternator, engine.tach_redline, engine.idle_rpm. NO FACT: alternator pole count and pulley ratio, filter capacitance.",
+   "done": true
   },
   "asy:19": {
    "cls": "hide",
@@ -958,7 +977,8 @@
   "asy:24": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Altitude slider 0-15,000 ft (default about 10,000), presets 'sea level', '172 ceiling, air' and '172 ceiling, portable oxygen'; shorten the 40,000 ft text and replace the 'crew oxygen bottle' button (the 172 has none fitted). Keys: perf.service_ceiling, aeromed.hypoxia_significant_alt, aeromed.night_vision_hypoxia_alt. NO FACT: supplemental-oxygen altitudes of 14 CFR 91.211."
+   "work": "Altitude slider 0-15,000 ft (default about 10,000), presets 'sea level', '172 ceiling, air' and '172 ceiling, portable oxygen'; shorten the 40,000 ft text and replace the 'crew oxygen bottle' button (the 172 has none fitted). Keys: perf.service_ceiling, aeromed.hypoxia_significant_alt, aeromed.night_vision_hypoxia_alt. NO FACT: supplemental-oxygen altitudes of 14 CFR 91.211.",
+   "done": true
   },
   "asy:25": {
    "cls": "hide",
@@ -967,7 +987,8 @@
   "asy:26": {
    "cls": "cessna",
    "why": "مطفأة اليد داخل مقصورة السيسنا الصغيرة: التركيز ثم التهوية",
-   "work": "Refuted. The idea is agent concentration in a closed space (c0 = m/(rho*V)) and its decay with ventilation (c = c0*e^(-lambda*t)). That is what a 172 pilot does with the portable cabin extinguisher: P096 closes the vents, uses the extinguisher, then ventilates because the agent is harmful in a small cabin, and E099 covers the same extinguisher. No equation or quiz question needs a cargo hold or a fixed bottle. To change: volume slider (10-200 m3) down to cabin size, agent mass (1-40 kg) to a hand bottle, the assumed 149 g/mol, which E099 says must come from the bottle's placard, and the 'engine fire bottle' show button. Cabin volume and agent mass need a source."
+   "work": "Refuted. The idea is agent concentration in a closed space (c0 = m/(rho*V)) and its decay with ventilation (c = c0*e^(-lambda*t)). That is what a 172 pilot does with the portable cabin extinguisher: P096 closes the vents, uses the extinguisher, then ventilates because the agent is harmful in a small cabin, and E099 covers the same extinguisher. No equation or quiz question needs a cargo hold or a fixed bottle. To change: volume slider (10-200 m3) down to cabin size, agent mass (1-40 kg) to a hand bottle, the assumed 149 g/mol, which E099 says must come from the bottle's placard, and the 'engine fire bottle' show button. Cabin volume and agent mass need a source.",
+   "done": true
   },
   "prf:0": {
    "cls": "cessna",

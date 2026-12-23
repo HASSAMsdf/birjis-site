@@ -5,9 +5,9 @@ LK("mof",{
   intro:["الطائرة تخزن طاقة بشكلين: ارتفاع (طاقة كامنة) وسرعة (طاقة حركية). مجموعهما مقسوماً على الوزن يسمى «ارتفاع الطاقة»: h + V²/2g. يستطيع الطيار تحويل أحدهما للآخر، كأن يصعد بسرعة فيفقد سرعة.",
          "القدرة الزائدة النوعية Ps = V(T − D)/W هي معدل زيادة ارتفاع الطاقة. إذا كانت موجبة تستطيع الطائرة أن تصعد أو تتسارع أو الاثنين، وإذا كانت سالبة فلا بد أن تخسر سرعة أو ارتفاعاً."],
   /* at 3000 ft and 2550 lb: 73 KIAS is 76 kt true, and T/W 0.17 with L/D 11.3 gives 627 ft/min where the manual's table has 620 (perf.time_to_climb).
-     The buttons: the climb and the glide of lesson 0 (730 ft/min; 68 KIAS is 72 kt true at 3000 ft); the cruise at 2000 ft and 118 KTAS (perf.cruise_table) with the L/D 8.4 that LCS gives there */
+     The buttons: the climb and the glide of lesson 0 (730 ft/min; 68 KIAS is 72 kt true at 3000 ft); the cruise at 2000 ft, 2500 RPM and 115 KTAS (perf.cruise_table, 73 % power: the rows above 75 % are printed for interpolation only) with the L/D 8.7 that LCS gives there */
   ctl:[{k:"h",ar:"الارتفاع",min:0,max:14000,step:100,v:3000,f:v=>nf(v,0)+" ft"},{k:"V",ar:"السرعة الحقيقية",min:45,max:160,step:1,v:76,f:v=>nf(v,0)+" kt"},{k:"tw",ar:"الدفع ÷ الوزن الآن",min:0,max:0.3,step:0.001,v:0.17,f:v=>nf(v,3)},{k:"LD",ar:"L/D الآن",min:6,max:12,step:0.1,v:11.3,f:v=>nf(v,1)}],
-  pre:[{ar:"السيسنا تصعد: 74 عقدة مؤشرة",set:{h:0,V:73,tw:0.187,LD:11.3}},{ar:"السيسنا بالتطواف: 118 عقدة حقيقية",set:{h:2000,V:118,tw:0.119,LD:8.4}},{ar:"السيسنا بلا محرك: 68 عقدة مؤشرة",set:{h:3000,V:72,tw:0,LD:9.1}}],
+  pre:[{ar:"السيسنا تصعد: 74 عقدة مؤشرة",set:{h:0,V:73,tw:0.187,LD:11.3}},{ar:"السيسنا بالتطواف: 115 عقدة حقيقية",set:{h:2000,V:115,tw:0.115,LD:8.7}},{ar:"السيسنا بلا محرك: 68 عقدة مؤشرة",set:{h:3000,V:72,tw:0,LD:9.1}}],
   calc(st){ const V=st.V/KT; st.Es=st.h+V*V/(2*G0)/0.3048; st.Ps=V*(st.tw-1/st.LD)/0.3048*60; st.ke=V*V/(2*G0)/0.3048; st.Pr=Math.round(st.Ps/10)*10||0; },
   scene(g,r,st,C){ const bx=r.x+r.w*0.02, bw=r.w*0.13, y0=r.y+r.h*0.9, top=st.Es<=4500?5000:st.Es<=9000?10000:16000, s=r.h*0.78/top, hs=st.h*s, ks=st.ke*s;
     kBox(g,bx,y0-hs,bw,hs,mixC(C.panel,C.hyd,0.5),C); kBox(g,bx,y0-hs-ks,bw,ks,mixC(C.panel,C.power,0.6),C);
@@ -106,21 +106,29 @@ LK("mof",{
   show:{ar:"اعرض شاشات القمرة على الطائرة",c7:["g1000_displays_gi275"]},
   ref:"الموضوع المقابل: الملاحة ومثلث الرياح (Wind Triangle)."
 });
+/* descent planning with the Cessna: the 3-degree rule is geometry. The pattern altitude of a propeller aircraft, usually 1000 ft above the airport: AIM 4-3-3
+   (facts.d pattern.altitude_typical). The yellow arc from 129 KIAS: speed.vno, arc.yellow; rough air 105, 98 and 90 KIAS at 2550, 2200 and 1900 lb: spd.turb_*.
+   The descent checklist: NAV III manual 4-20 */
 LK("mof",{
   ar:"تخطيط النزول: متى تبدأ الهبوط", en:"Descent planning: when to start down",
-  alt:"مقياس معدل الصعود والهبوط يعرض معدل النزول، ومقطع جانبي لمسار النزول من ارتفاع الطيران حتى المطار مع نقطة بدء النزول",
-  intro:["الطائرة النفاثة تنزل بأقل وقود إذا خففت المحركات إلى الحد الأدنى وانزلقت بزاوية ثابتة. على الطيار أن يعرف متى يبدأ: مبكراً جداً يعني طيراناً منخفضاً مكلفاً، ومتأخراً جداً يعني الحاجة للكوابح الهوائية.",
-         "القاعدة المشهورة: لمسار 3° تحتاج 3 أميال بحرية لكل 1000 قدم. ومعدل النزول المناسب ≈ السرعة الأرضية × 5 قدم/دقيقة."],
-  ctl:[{k:"alt",ar:"ارتفاع الطيران",min:20000,max:41000,step:500,v:37000,f:v=>nf(v,0)+" ft"},{k:"tgt",ar:"الارتفاع المستهدف",min:0,max:10000,step:100,v:1500,f:v=>nf(v,0)+" ft"},{k:"gs",ar:"متوسط السرعة الأرضية",min:250,max:480,step:5,v:400,f:v=>nf(v,0)+" kt"},{k:"gam",ar:"زاوية النزول",min:2,max:4,step:0.1,v:3,f:v=>nf(v,1)+"°"}],
-  calc(st){ const dh=st.alt-st.tgt, tg=Math.tan(st.gam*D2R); st.dist=dh/(6076*tg); st.rule=dh/1000*3; st.rod=st.gs*101.27*tg; st.time=dh/st.rod; },
-  scene(g,r,st,C){ const R=Math.min(r.w*0.36,r.h*0.4); kGauge(g,r.x+r.w*0.5,r.y+r.h*0.45,R,-st.rod/1000,-6,6,C,{a0:180,sw:180,step:2,minor:2,lf:v=>nf(Math.abs(v),0),label:"VS ×1000",val:"−"+nf(st.rod,0)+" ft/min"});
-    ltx(g,"صعود",r.x+r.w*0.5+R*0.7,r.y+r.h*0.45-R*0.2,{c:"#9fb0bf",s:9,rtl:true}); ltx(g,"نزول",r.x+r.w*0.5-R*0.7,r.y+r.h*0.45-R*0.2,{c:"#9fb0bf",s:9,rtl:true}); },
-  plot(st){ const d=st.dist; return {x:[0,d*1.25],y:[0,42000],xl:"المسافة إلى الهدف NM",yl:"ft",lines:[{pts:[[d*1.25,st.alt],[d,st.alt],[0,st.tgt]],c:"hyd",w:2.6}],vl:[{x:d,c:"power",t:"TOD"}],dots:[{x:d,y:st.alt,t:nf(d,0)+" NM"}]}; },
-  ro(st){ return [["نقطة بدء النزول",nf(st.dist,0)+" NM قبل الهدف"],["بقاعدة 3 لكل 1000",nf(st.rule,0)+" NM"],["معدل النزول",nf(st.rod,0)+" ft/min"],["زمن النزول",nf(st.time,1)+" min"]]; },
+  alt:"مقياس معدل الصعود والهبوط يعرض معدل النزول، وتحته السيسنا تنزل على مسار مائل، ومقطع جانبي لمسار النزول من ارتفاع الطيران حتى المطار مع نقطة بدء النزول",
+  intro:["طيار السيسنا ما ينتظر حتى يوصل فوق المطار ثم ينزل. يخفف قدرة المحرك ويبدأ النزول قبل المطار بمسافة محسوبة، حتى يوصل إلى ارتفاع دائرة المطار (عادة 1,000 قدم فوق أرض المطار) قبل أن يدخلها. إذا بدأ مبكراً طار وقتاً أطول على ارتفاع منخفض، وإذا تأخر احتاج نزولاً حاداً أو دوراناً حتى يضيّع الارتفاع.",
+         "القاعدة المشهورة: لمسار 3° تحتاج 3 أميال بحرية لكل 1000 قدم. ومعدل النزول المناسب ≈ السرعة الأرضية × 5 قدم/دقيقة. مثال: من 5,500 إلى 1,000 قدم بسرعة أرضية 110 عقدة، تبدأ قبل حوالي 14 ميلاً وتنزل حوالي 580 قدماً بالدقيقة."],
+  ctl:[{k:"alt",ar:"ارتفاع الطيران",min:3000,max:12000,step:500,v:5500,f:v=>nf(v,0)+" ft"},{k:"tgt",ar:"الارتفاع المستهدف",min:0,max:2500,step:100,v:1000,f:v=>nf(v,0)+" ft"},{k:"gs",ar:"متوسط السرعة الأرضية",min:70,max:150,step:5,v:110,f:v=>nf(v,0)+" kt"},{k:"gam",ar:"زاوية النزول",min:2,max:4,step:0.1,v:3,f:v=>nf(v,1)+"°"}],
+  pre:[{ar:"من 5,500 قدم إلى دائرة المطار",set:{alt:5500,tgt:1000,gs:110,gam:3}},{ar:"من 9,500 قدم إلى دائرة المطار",set:{alt:9500,tgt:1000,gs:110,gam:3}},{ar:"نفس النزول مع ريح خلفية 20 عقدة",set:{alt:5500,tgt:1000,gs:130,gam:3}}],
+  calc(st){ const dh=st.alt-st.tgt, tg=Math.tan(st.gam*D2R); st.dist=dh/(6076*tg); st.rule=dh/1000*3; st.rod=st.gs*101.27*tg; st.time=dh/st.rod; st.r10=Math.round(st.rod/10)*10; },
+  scene(g,r,st,C){ const R=Math.min(r.w*0.36,r.h*0.29), cx=r.x+r.w*0.5, cy=r.y+R+2; kGauge(g,cx,cy,R,-st.rod/1000,-2,2,C,{a0:20,sw:320,step:0.5,minor:5,lf:v=>String(Math.abs(Math.round(v*10)/10)),val:"−"+nf(st.r10,0)+" ft/min"});
+    ltx(g,"صعود",cx+R*0.06,cy-R*0.27,{c:"#9fb0bf",s:9,rtl:true}); ltx(g,"نزول",cx+R*0.06,cy+R*0.27,{c:"#9fb0bf",s:9,rtl:true}); ltx(g,"×1000",cx+R*0.34,cy,{c:"#c7d0d8",s:8,m:true});
+    /* the Cessna on its way down, towards the airport on the left as in the plot; the slope is drawn three times steeper than it is */
+    const x0=r.x+r.w*0.04, x1=r.x+r.w*0.96, y1=r.y+r.h*0.97, s=3*Math.tan(st.gam*D2R), sz=Math.min(r.w*0.42,150), yb=y1-10, f=(st.t*0.07)%1, x=x1-sz*0.45-(x1-x0-sz*0.9)*f, Y=q=>yb-sz*0.2-(q-x0-sz*0.45)*s;
+    lline(g,[[x0,yb],[x1,yb]],C.line,2); lline(g,[[x0+sz*0.45,Y(x0+sz*0.45)],[x1,Y(x1)]],C.hyd,1.5,[4,4]); lplane(g,x,Y(x),sz,-st.gam,C,{c7:1}); },
+  plot(st){ const d=st.dist; return {x:[0,d*1.25],y:[0,15000],yt:[0,4000,8000,12000],yf:v=>nf(v/1000,0),xl:"المسافة إلى الهدف NM",yl:"1000 ft",lines:[{pts:[[d*1.25,st.alt],[d,st.alt],[0,st.tgt]],c:"hyd",w:2.6}],vl:[{x:d,c:"power",t:"TOD"}],dots:[{x:d,y:st.alt,t:nf(d,1)+" NM"}]}; },
+  ro(st){ return [["نقطة بدء النزول",nf(st.dist,1)+" NM قبل الهدف"],["بقاعدة 3 لكل 1000",nf(st.rule,1)+" NM"],["معدل النزول",nf(st.r10,0)+" ft/min"],["زمن النزول",nf(st.time,1)+" min"]]; },
   eq:["المسافة (NM) = Δh / (6076 · tan γ)","معدل النزول (ft/min) = GS (kt) × 101.3 × tan γ","لـ 3°: المسافة ≈ 3 × Δh/1000 ، والمعدل ≈ 5 × GS"],
-  note:["في الواقع يضيف الطيار مسافة لتخفيف السرعة قبل 10000 قدم (حد 250 عقدة في دول كثيرة) وللرياح.","الحاسوب الملاحي يحسب نقطة بدء النزول تلقائياً ويعرضها على شاشة الملاحة."],
-  quiz:[{q:"من 37000 إلى 1000 قدم بمسار 3°، المسافة تقريباً:",o:["36 NM","108 NM","300 NM"],a:1,why:"3 × 36 = 108."},
-        {q:"سرعة أرضية 300 عقدة على 3°، معدل النزول تقريباً:",o:["900 ft/min","1500 ft/min","3000 ft/min"],a:1,why:"300 × 5 = 1500."}],
+  note:["الحساب بالسرعة الأرضية، لا بالمؤشرة. الريح الخلفية تزيد السرعة الأرضية، فتحتاج معدل نزول أكبر لنفس الزاوية.","ارتفاع الدائرة يختلف من مطار لآخر، فراجع معلومات المطار وأضف ارتفاع أرضه فوق سطح البحر. مثال: مطار ارتفاعه 800 قدم، دائرته عادة على 1,800.","السرعة تزيد بسهولة بالنزول، لذلك يخفف الطيار القدرة ويراقب السرعة المؤشرة. القوس الأصفر بالسيسنا 172S يبدأ من 129 عقدة، ولا تدخله إلا بهواء هادئ وبحذر. وبالهواء المضطرب لا تتجاوز 105 عقد بأقصى وزن، وأقل من هذا إذا كانت الطائرة أخف.","قائمة النزول بدليل الطائرة: القدرة أولاً، ثم الخليط إذا احتاج المحرك تعديلاً حتى يشتغل بنعومة، ثم ضبط مقاييس الارتفاع.","بعض شاشات الملاحة تحسب نقطة بدء النزول وحدها. احسبها أنت أولاً حتى تنتبه إذا كان الرقم المدخل غلط."],
+  quiz:[{q:"السيسنا تنزل من 5,500 إلى 1,000 قدم بمسار 3°، المسافة تقريباً:",o:["5 NM","14 NM","45 NM"],a:1,why:"3 × 4.5 = 13.5."},
+        {q:"سرعة أرضية 120 عقدة على 3°، معدل النزول تقريباً:",o:["300 ft/min","600 ft/min","1200 ft/min"],a:1,why:"120 × 5 = 600."}],
+  show:{ar:"اعرض شاشات القمرة على الطائرة",c7:["g1000_displays_gi275"]},
   ref:"الموضوع المقابل: أداء النزول (Descent Performance)."
 });
 LK("mof",{
@@ -148,88 +156,121 @@ LK("mof",{
   show:{ar:"اعرض العجلات والفرامل",fn:()=>lrnSel("wheels")},
   ref:"الموضوع المقابل: أداء الإقلاع مع تعطل محرك (Engine Failure on Takeoff)."
 });
+/* the Cessna's propeller: two blades, fixed pitch, 76 in = 1.93 m across (prop.diameter). The manual prints no blade angle: 22 degrees, measured from the section's
+   zero-lift line, is an estimate chosen so that the section is near its best at the cruise table's 115 KTAS and 2500 RPM (2000 ft, 73 %). Standing, 2300-2400 RPM
+   at full throttle (engine.static_rpm). 2400 RPM at 73 kt true (74 KIAS) is an estimate too: there the propeller of the flight simulator (eng.prop_cp) takes the
+   power the engine gives at that speed of rotation, 160 hp */
+const PBD=1.93;
 LK("mof",{
   ar:"عنصر شفرة المروحة: الخطوة ونسبة التقدم", en:"Propeller blade element: pitch and advance ratio",
-  alt:"مقطع شفرة مروحة بزاويته مع مثلث السرعات الدورانية والأمامية والناتجة وزاوية الهجوم، ومنحنى كفاءة المروحة مع نسبة التقدم",
+  alt:"مقطع شفرة مروحة السيسنا بزاويته مع مثلث السرعات الدورانية والأمامية والناتجة وزاوية الهجوم، ومنحنى كفاءة المقطع مع نسبة التقدم لثلاث زوايا شفرة",
   intro:["كل مقطع من شفرة المروحة جناح صغير يدور. الهواء يأتيه بمحصلة سرعتين: سرعة الدوران ωr وسرعة الطائرة V. زاوية الهجوم = زاوية الشفرة − زاوية المحصلة.",
-         "عندما تزيد سرعة الطائرة تقل زاوية الهجوم، ولذلك تحتاج المروحة «خطوة متغيرة» تزيد زاوية الشفرة مع السرعة. نسبة التقدم J = V/(nD) تلخص الحالة، والكفاءة تصل لقمتها عند J معين لكل زاوية شفرة."],
-  ctl:[{k:"V",ar:"سرعة الطيران",min:0,max:200,step:1,v:110,f:v=>nf(v,0)+" kt"},{k:"rpm",ar:"دورات المروحة",min:1500,max:2700,step:10,v:2400,f:v=>nf(v,0)+" rpm"},{k:"beta",ar:"زاوية الشفرة عند 75%",min:10,max:45,step:0.5,v:22,f:v=>nf(v,1)+"°"}],
-  pre:[{ar:"إقلاع (خطوة صغيرة)",set:{V:60,beta:14}},{ar:"طيران (خطوة كبيرة)",set:{V:130,beta:28}}],
-  calc(st){ const D=1.9, n=st.rpm/60; st.sec=V=>{ const Ut=2*Math.PI*n*0.75*D/2, phi=Math.atan2(V,Ut), al=st.beta*D2R-phi, cl=al<0.26?2*Math.PI*0.9*al:Math.max(0.6,1.47-(al-0.26)*3), cd=0.012+0.9*al*al, gm=Math.atan2(cd,Math.max(cl,1e-3)); return {phi,al,cl,cd,eta:cl>0?Math.tan(phi)/Math.tan(phi+gm):0,Ut}; };
-    const s=st.sec(st.V/KT); Object.assign(st,s); st.J=(st.V/KT)/(n*D); st.n=n; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.48, sc=r.w*0.0035, U=st.Ut*sc, Va=st.V/KT*sc*1.5;
-    lline(g,[[r.x+10,cy],[r.x+r.w-10,cy]],C.line,1,[3,3]); ltx(g,"مستوى الدوران",r.x+r.w-10,cy-10,{c:C.muted,s:9,a:"right",rtl:true});
-    const ch=r.w*0.3; kFoil(g,cx-ch*0.25*Math.cos(st.beta*D2R),cy-ch*0.25*Math.sin(st.beta*D2R)*-1,ch,st.beta,C,{m:0.03,t:0.1});
-    const ax=cx+r.w*0.18, ay=cy+r.h*0.05; larrow(g,ax+U,ay,ax,ay,C.hyd,2,7); larrow(g,ax+U,ay-Va,ax+U,ay,C.muted,2,7); larrow(g,ax+U,ay-Va,ax,ay,C.ctrl,2.5,8);
-    ltx(g,"ωr",ax+U/2,ay+12,{c:C.hyd,s:11,m:true}); ltx(g,"V",ax+U+10,ay-Va/2,{c:C.muted,s:11,a:"left",m:true}); ltx(g,"المحصلة",ax+U/2-8,ay-Va/2-8,{c:C.ctrl,s:10,a:"right",rtl:true});
-    ltx(g,"α = "+nf(st.al/D2R,1)+"°",r.x+r.w*0.2,r.y+r.h*0.9,{s:13,w:600,m:true,c:st.al<0?C.power:C.ink}); },
-  plot(st){ const D=1.9, pts=[]; for(let v=0;v<=260;v+=4){ const s=st.sec(v/KT); if(s.eta>0) pts.push([(v/KT)/(st.n*D),s.eta]); } return {x:[0,1.6],y:[0,1],xl:"J = V/(nD)",yl:"η",lines:[{pts,c:"hyd"}],dots:[{x:st.J,y:Math.max(0,st.eta),t:nf(Math.max(0,st.eta)*100,0)+"%"}]}; },
-  ro(st){ return [["نسبة التقدم J",nf(st.J,3)],["زاوية المحصلة φ",nf(st.phi/D2R,1)+"°"],["زاوية الهجوم α",nf(st.al/D2R,1)+"°"],["كفاءة المقطع",nf(Math.max(0,st.eta)*100,1)+"%"]]; },
+         "مروحة السيسنا 172S بشفرتين وزاويتها ثابتة، وهذا حل وسط بين الصعود والتطواف. بالصعود السرعة قليلة فتكون زاوية الهجوم كبيرة، وبالتطواف تزيد السرعة فتقل زاوية الهجوم وتقترب الشفرة من أحسن كفاءة. نسبة التقدم J = V/(nD) تلخص الحالة، والكفاءة تصل لقمتها عند J معين لكل زاوية شفرة."],
+  ctl:[{k:"V",ar:"سرعة الطيران الحقيقية",min:0,max:160,step:1,v:115,f:v=>nf(v,0)+" kt"},{k:"rpm",ar:"دورات المروحة",min:1500,max:2700,step:10,v:2500,f:v=>nf(v,0)+" rpm"},{k:"beta",ar:"زاوية الشفرة عند 75%",min:14,max:32,step:0.5,v:22,f:v=>nf(v,1)+"°"}],
+  pre:[{ar:"السيسنا واقفة ببداية الإقلاع",set:{V:0,rpm:2350,beta:22}},{ar:"السيسنا تصعد: 74 عقدة مؤشرة",set:{V:73,rpm:2400,beta:22}},{ar:"السيسنا بالتطواف: 115 عقدة حقيقية",set:{V:115,rpm:2500,beta:22}}],
+  calc(st){ const n=st.rpm/60; st.sec=(V,beta)=>{ const Ut=2*Math.PI*n*0.75*PBD/2, phi=Math.atan2(V,Ut), al=beta*D2R-phi, cl=al<0.26?2*Math.PI*0.9*al:Math.max(0.6,1.47-(al-0.26)*3), cd=0.012+0.9*al*al, gm=Math.atan2(cd,Math.max(cl,1e-3)); return {phi,al,cl,cd,eta:cl>0?Math.tan(phi)/Math.tan(phi+gm):0,Ut}; };
+    const s=st.sec(st.V/KT,st.beta); Object.assign(st,s); st.J=(st.V/KT)/(n*PBD); st.n=n; },
+  scene(g,r,st,C){ /* everything at the blade's leading edge P: the plane of rotation is level, the blade moves to the left and the aircraft up, both speeds to the same scale so that the angles are true */
+    const px=r.x+r.w*0.47, py=r.y+r.h*0.5, sc=r.w*0.44/205, U=st.Ut*sc, Va=st.V/KT*sc, ch=r.w*0.44, b=st.beta*D2R, e=r.w*0.4;
+    const cR=Math.min(r.w*0.13,r.h*0.13), qx=r.x+r.w-cR-4, qy=r.y+cR+4; g.strokeStyle=C.line; g.lineWidth=1; g.beginPath(); g.arc(qx,qy,cR,0,Math.PI*2); g.stroke(); g.save(); g.setLineDash([3,3]); g.strokeStyle=C.power; g.beginPath(); g.arc(qx,qy,cR*0.75,0,Math.PI*2); g.stroke(); g.restore();
+    [0,Math.PI].forEach(o=>{ const a=-(0.4+st.t*0.8)+o; lline(g,[[qx,qy],[qx+Math.cos(a)*cR,qy+Math.sin(a)*cR]],C.ink,3.5); ldot(g,qx+Math.cos(a)*cR*0.75,qy+Math.sin(a)*cR*0.75,3,C.power); }); ltx(g,"75%",qx-cR-4,qy-cR+5,{c:C.power,s:10,a:"right",m:true});
+    lline(g,[[r.x+4,py],[r.x+r.w-2,py]],C.line,1,[3,3]); ltx(g,"مستوى الدوران",r.x+r.w-2,py-9,{c:C.muted,s:9,a:"right",rtl:true});
+    if(Math.abs(st.al)>0.004){ g.save(); g.globalAlpha=0.35; g.fillStyle=st.al<0?C.power:C.fuel; g.beginPath(); g.moveTo(px,py); g.arc(px,py,e,Math.PI+st.phi,Math.PI+b,st.al<0); g.closePath(); g.fill(); g.restore(); }
+    lline(g,[[px,py],[px-Math.cos(b)*e,py-Math.sin(b)*e]],C.muted,1.2,[5,3]); kFoil(g,px,py,ch,st.beta,C,{m:0.03,t:0.1});
+    larrow(g,px-U,py-Va,px,py-Va,C.hyd,2,7); if(Va>9) larrow(g,px,py-Va,px,py,C.muted,2,7); larrow(g,px-U,py-Va,px,py,C.ctrl,2.6,8);
+    ltx(g,"ωr",px-U*0.8,py-Va-9,{c:C.hyd,s:11,m:true}); if(Va>9) ltx(g,"V",px+8,py-Va+2,{c:C.muted,s:11,a:"left",m:true}); ltx(g,"المحصلة",px-U*0.5,py+13,{c:C.ctrl,s:10,rtl:true});
+    ltx(g,"β = "+nf(st.beta,1)+"°   φ = "+nf(st.phi/D2R,1)+"°",r.x+r.w*0.5,r.y+r.h*0.86,{s:11,m:true,c:C.muted}); ltx(g,"α = β − φ = "+nf(st.al/D2R,1)+"°",r.x+r.w*0.5,r.y+r.h*0.95,{s:12,w:600,m:true,c:st.al<0||st.al>0.26?C.power:C.ink}); },
+  plot(st){ const cv=be=>{ const p=[]; for(let v=0;v<=300;v+=1){ const s=st.sec(v/KT,be); if(s.al>0) p.push([(v/KT)/(st.n*PBD),Math.max(0,s.eta)]); } p.push([0.75*Math.PI*Math.tan(be*D2R),0]); return p; };
+    return {x:[0,1.5],y:[0,1.4],xt:[0,0.5,1],yt:[0,0.25,0.5,0.75,1],xl:"J = V/(nD)",yl:"η",lines:[{pts:cv(st.beta-4),c:"muted",w:1.4,dash:[4,3]},{pts:cv(st.beta+4),c:"gear",w:1.4,dash:[4,3]},{pts:cv(st.beta),c:"hyd",w:2.4}],dots:[{x:st.J,y:Math.max(0,st.eta),t:nf(Math.max(0,st.eta)*100,0)+"%"}],
+      leg:[{c:"muted",t:"β "+nf(st.beta-4,1)+"°",dash:[4,3]},{c:"hyd",t:"β "+nf(st.beta,1)+"°"},{c:"gear",t:"β "+nf(st.beta+4,1)+"°",dash:[4,3]}]}; },
+  ro(st){ return [["نسبة التقدم J",nf(st.J,3)],["زاوية المحصلة φ",nf(st.phi/D2R,1)+"°"],["زاوية الهجوم α",nf(st.al/D2R,1)+"°"+(st.al>0.26?" (المقطع منهار)":"")],["كفاءة المقطع",st.al>0?nf(Math.max(0,st.eta)*100,1)+"%":"الهواء يدفع المروحة"]]; },
   eq:["φ = tan⁻¹(V / ωr) ، α = β − φ","J = V / (nD)","η ≈ tan φ / tan(φ + γ) ، tan γ = c_d / c_l"],
-  note:["الحساب لمقطع واحد عند 75% من نصف القطر، وهو تقريب شائع لأداء المروحة كاملة.","عند الإقلاع والسرعة صفر تكون الكفاءة صفراً بالتعريف رغم أن الدفع كبير."],
+  note:["دليل السيسنا ما يذكر زاوية الشفرة. 22° هنا تقديرية، ومقيسة من الخط اللي ينعدم عنده رفع المقطع. ودورات الصعود (2,400) تقديرية أيضاً.","الحساب لمقطع واحد عند 75% من نصف القطر، وهو تقريب شائع لأداء المروحة كاملة. كفاءة المروحة كاملة أقل من كفاءة المقطع، لأن هذا الحساب يهمل الهواء اللي تسرّعه المروحة وأطراف الشفرات. بدروس الأداء نفرض 80% بالتطواف.","عند الإقلاع والسرعة صفر تكون الكفاءة صفراً بالتعريف رغم أن الدفع كبير. والمروحة تسحب الهواء إليها، فزاوية الهجوم الحقيقية وهي واقفة أصغر من اللي بالرسم.","لأن الزاوية ثابتة، تتغير الدورات مع السرعة: 2,300 إلى 2,400 والسيسنا واقفة بكامل الخانق، والحد الأعلى 2,700. بالنزول السريع راقب الدورات وخفف الخانق.","بطائرات أخرى مروحة متغيرة الخطوة: زاوية الشفرة تصغر للإقلاع والصعود وتكبر للتطواف. الخطان المتقطعان بالمخطط يبيّنان شفرة أصغر بـ4° وأكبر بـ4°."],
   quiz:[{q:"زيادة سرعة الطائرة مع ثبات زاوية الشفرة تجعل زاوية الهجوم:",o:["تزيد","تقل","لا تتغير"],a:1,why:"φ تزيد مع V، وα = β − φ."},
-        {q:"لماذا تُستخدم المراوح متغيرة الخطوة؟",o:["لتبقى زاوية الهجوم مناسبة في كل السرعات","لتقليل الوزن","للصوت فقط"],a:0,why:"كل سرعة تحتاج زاوية شفرة مختلفة لأفضل كفاءة."}],
+        {q:"مروحة السيسنا ثابتة الخطوة. ماذا تعطيها مروحة متغيرة الخطوة لو كانت مكانها؟",o:["زاوية هجوم مناسبة في كل السرعات","وزناً أقل","صوتاً أهدأ فقط"],a:0,why:"كل سرعة تحتاج زاوية شفرة مختلفة لأفضل كفاءة، والزاوية الثابتة حل وسط."}],
+  show:{ar:"اعرض المروحة على الطائرة",c7:["propeller"]},
   ref:"الموضوع المقابل: نظرية عنصر الشفرة (Blade Element Theory)."
 });
+/* the holding pattern (AIM 5-3-8): one minute inbound up to 14,000 ft; 3 degrees per second, or a bank of 30 degrees (25 with a flight director), whichever needs the
+   least bank; at most 200 KIAS up to 6000 ft. The manual gives no holding speed for the Cessna: 90 kt true is an example.
+   The outbound time counts the wind in the two half turns as well: over the ground the pattern closes when (TAS - W)·60 = (TAS + W)·t + 2·W·(time of half a turn),
+   W being the headwind on the inbound leg; t runs from the end of the turn, which is where the AIM starts the clock only if the abeam position cannot
+   be determined. From abeam the fix: 35 s, not 26, at 90 kt with a 15 kt headwind, and 96 s, not 108, with a tailwind. The usual short formula leaves the turns out, which matters to a slow aircraft */
 LK("mof",{
   ar:"نمط الانتظار: نصف القطر والتوقيت مع الريح", en:"The holding pattern: radius and timing in wind",
-  alt:"نمط انتظار بيضوي بساقين ونصفي دائرة مع سهم الريح وطائرة تدور، ومنحنى نصف قطر الدوران مع السرعة",
-  intro:["عندما يُطلب من الطائرة الانتظار تدور في نمط بيضوي: ساق داخلية مدتها دقيقة (تحت 14000 قدم)، ونصف دائرة، وساق خارجية، ونصف دائرة. الدوران بمعدل 3° في الثانية أو بميل 25° أيهما أقل.",
-         "مع وجود ريح يعدّل الطيار زمن الساق الخارجية لتبقى الداخلية دقيقة واحدة: إذا كانت الريح أمامية في الداخلية تكون الخارجية أقصر زمناً."],
-  ctl:[{k:"tas",ar:"السرعة الحقيقية",min:150,max:300,step:5,v:220,f:v=>nf(v,0)+" kt"},{k:"bmax",ar:"أقصى ميل",min:15,max:30,step:1,v:25,f:v=>nf(v,0)+"°"},{k:"w",ar:"ريح أمامية على الساق الداخلية",min:-40,max:40,step:1,v:20,f:v=>nf(v,0)+" kt"}],
-  calc(st){ const V=st.tas/KT, b1=Math.atan(V*3*D2R/G0)/D2R; st.bank=Math.min(st.bmax,b1); st.R=V*V/(G0*Math.tan(st.bank*D2R))/1852; st.rate=G0*Math.tan(st.bank*D2R)/V/D2R; st.tout=60*(st.tas-st.w)/(st.tas+st.w); },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.48, Lin=(st.tas-st.w)/60, sc=Math.min(r.w*0.6/(Lin+2*st.R),r.h*0.6/(2*st.R)), L=Lin*sc, R=st.R*sc, per=2*L+2*Math.PI*R, d=(st.t*0.1*per)%per;
-    g.strokeStyle=C.hyd; g.lineWidth=2; g.beginPath(); g.moveTo(cx+L/2,cy+R); g.lineTo(cx-L/2,cy+R); g.arc(cx-L/2,cy,R,Math.PI/2,Math.PI*1.5); g.lineTo(cx+L/2,cy-R); g.arc(cx+L/2,cy,R,-Math.PI/2,Math.PI/2); g.stroke();
-    let x,y,a; if(d<L){ x=cx+L/2-d; y=cy+R; a=Math.PI; } else if(d<L+Math.PI*R){ const t=(d-L)/R; x=cx-L/2-Math.sin(t)*R; y=cy+Math.cos(t)*R; a=Math.PI+t; } else if(d<2*L+Math.PI*R){ x=cx-L/2+(d-L-Math.PI*R); y=cy-R; a=0; } else { const t=(d-2*L-Math.PI*R)/R; x=cx+L/2+Math.sin(t)*R; y=cy-Math.cos(t)*R; a=t; }
-    tplane(g,x,y,Math.min(30,R*0.6),a,C); ldot(g,cx-L/2,cy+R,5,C.power); ltx(g,"نقطة الانتظار",cx-L/2,cy+R+16,{c:C.power,s:10,rtl:true}); ltx(g,"الداخلية: 1 دقيقة",cx,cy+R-12,{s:10,rtl:true}); ltx(g,"الخارجية: "+nf(st.tout,0)+" ثانية",cx,cy-R+16,{s:10,rtl:true});
-    if(Math.abs(st.w)>0.5){ const s=Math.sign(st.w), ax=r.x+r.w*0.12; larrow(g,ax-s*20,r.y+r.h*0.1,ax+s*20,r.y+r.h*0.1,C.power,2.5,8); ltx(g,"الريح",ax,r.y+r.h*0.1+14,{c:C.power,s:10,rtl:true}); } },
-  plot(st){ return {x:[150,300],y:[0,4],xl:"TAS kt",yl:"R NM",curves:[{f:v=>{ const V=v/KT, b=Math.min(st.bmax,Math.atan(V*3*D2R/G0)/D2R); return V*V/(G0*Math.tan(b*D2R))/1852; },c:"hyd"}],dots:[{x:st.tas,y:st.R}]}; },
-  ro(st){ return [["الميل المستخدم",nf(st.bank,1)+"°"],["معدل الدوران",nf(st.rate,2)+"°/s"],["نصف القطر",nf(st.R,2)+" NM"],["زمن الساق الخارجية",nf(st.tout,0)+" s"]]; },
-  eq:["ميل الدوران القياسي = tan⁻¹(V·ω/g) ، ω = 3°/s","R = V² / (g tan φ)","زمن الخارجية ≈ 60 × (TAS − W)/(TAS + W) ثانية"],
-  note:["فوق 14000 قدم تكون الساق دقيقة ونصفاً، والسرعات القصوى للانتظار محددة بالارتفاع.","معادلة زمن الخارجية تقريبية وتهمل أثر الريح أثناء الدوران."],
-  quiz:[{q:"عند السرعات العالية لا تستطيع الطائرة الدوران بمعدل 3°/s لأن:",o:["الميل المطلوب أكبر من 25°","المحرك ضعيف","الريح قوية"],a:0,why:"tan φ = Vω/g يزيد مع V."},
+  alt:"مسار السيسنا فوق الأرض بنمط الانتظار: ساقان ونصفا دورة تمطّهما الريح مع سهم الريح، ومنحنى نصف قطر الدوران مع السرعة",
+  intro:["عندما يُطلب من الطائرة الانتظار تدور في نمط بيضوي: ساق داخلية نحو نقطة الانتظار مدتها دقيقة (حتى 14,000 قدم)، ونصف دورة، وساق خارجية، ونصف دورة. الدوران بمعدل 3° في الثانية أو بأقصى ميل محدد (25° أو 30°)، أيهما أقل ميلاً. السيسنا بسرعة حقيقية 90 عقدة يكفيها ميل حوالي 14°.",
+         "مع وجود ريح يعدّل الطيار زمن الساق الخارجية لتبقى الداخلية دقيقة واحدة: إذا كانت الريح أمامية في الداخلية تكون الخارجية أقصر زمناً. والسيسنا بطيئة، فتأثير نفس الريح عليها أكبر من تأثيرها على طائرة سريعة."],
+  ctl:[{k:"tas",ar:"السرعة الحقيقية",min:75,max:140,step:5,v:90,f:v=>nf(v,0)+" kt"},{k:"bmax",ar:"أقصى ميل",min:15,max:30,step:1,v:25,f:v=>nf(v,0)+"°"},{k:"w",ar:"ريح أمامية على الساق الداخلية",min:-25,max:25,step:1,v:15,f:v=>nf(v,0)+" kt"}],
+  pre:[{ar:"90 عقدة وريح أمامية 15",set:{tas:90,w:15,bmax:25}},{ar:"90 عقدة بلا ريح",set:{tas:90,w:0,bmax:25}},{ar:"90 عقدة وريح خلفية 15",set:{tas:90,w:-15,bmax:25}}],
+  calc(st){ const V=st.tas/KT, b1=Math.atan(V*3*D2R/G0)/D2R; st.bank=Math.min(st.bmax,b1); st.R=V*V/(G0*Math.tan(st.bank*D2R))/1852; st.rate=G0*Math.tan(st.bank*D2R)/V/D2R; const T=st.T=180/st.rate;
+    st.tsim=60*(st.tas-st.w)/(st.tas+st.w); st.tout=Math.max(0,((st.tas-st.w)*60-2*st.w*T)/(st.tas+st.w));
+    /* where the aircraft is over the ground s seconds after the start of the inbound leg: NM from the fix, x along the legs (it flies in towards -x, right turns), y away from the inbound leg; a: its heading */
+    st.per=60+T+st.tout+T; const R=st.R, w=st.w/3600, v=st.tas/3600, k=Math.PI/T;
+    st.pos=s=>{ if(s<60) return [(v-w)*(60-s),0,Math.PI]; s-=60; if(s<T) return [w*s-R*Math.sin(k*s),R*(1-Math.cos(k*s)),Math.PI+k*s]; s-=T; if(s<st.tout) return [w*T+(v+w)*s,2*R,0]; s-=st.tout; return [w*T+(v+w)*st.tout+R*Math.sin(k*s)+w*s,R*(1+Math.cos(k*s)),k*s]; };
+    st.path=[]; for(let i=0;i<=120;i++) st.path.push(st.pos(st.per*Math.min(i/120,0.99999))); const X=st.path.map(p=>p[0]); st.x0=Math.min(...X); st.x1=Math.max(...X); },
+  scene(g,r,st,C){ const sc=Math.min(r.w*0.86/(st.x1-st.x0),r.h*0.5/(2*st.R)), ox=r.x+r.w*0.5-(st.x0+st.x1)/2*sc, oy=r.y+r.h*0.5+st.R*sc, M=p=>[ox+p[0]*sc,oy-p[1]*sc];
+    lline(g,st.path.map(M).concat([M(st.path[0])]),C.hyd,2); const p=st.pos(((st.t*0.09)%1)*st.per), q=M(p); mofTop(g,q[0],q[1],Math.min(40,Math.max(18,st.R*sc*0.9)),p[2],C);
+    const F=M([0,0]), mx=(M([(st.tas-st.w)/60,0])[0]+F[0])/2, yt=oy-2*st.R*sc; ldot(g,F[0],F[1],5,C.power); ltx(g,"نقطة الانتظار",clamp(F[0],r.x+36,r.x+r.w-36),oy+17,{c:C.power,s:10,rtl:true}); ltx(g,"الداخلية: 1 دقيقة",r.x+r.w*0.5,oy-13,{s:10,rtl:true}); ltx(g,"الخارجية: "+nf(st.tout,0)+" ثانية",r.x+r.w*0.5,yt+14,{s:10,rtl:true});
+    if(Math.abs(st.w)>0.5){ const s=Math.sign(st.w), ax=r.x+r.w*0.16; larrow(g,ax-s*20,r.y+r.h*0.07,ax+s*20,r.y+r.h*0.07,C.power,2.5,8); ltx(g,"الريح",ax,r.y+r.h*0.07+14,{c:C.power,s:10,rtl:true}); } },
+  plot(st){ return {x:[60,150],y:[0,1.2],xt:[60,90,120],yt:[0,0.5,1],xl:"TAS kt",yl:"R NM",curves:[{f:v=>{ const V=v/KT, b=Math.min(st.bmax,Math.atan(V*3*D2R/G0)/D2R); return V*V/(G0*Math.tan(b*D2R))/1852; },c:"hyd"}],dots:[{x:st.tas,y:st.R}]}; },
+  ro(st){ return [["الميل المستخدم",nf(st.bank,1)+"°"],["معدل الدوران",nf(st.rate,2)+"°/s"],["نصف القطر",nf(st.R,2)+" NM"],["زمن الساق الخارجية (من نهاية الدوران)",nf(st.tout,0)+" s"],["بالمعادلة المختصرة (بلا ريح الدوران)",nf(st.tsim,0)+" s"]]; },
+  eq:["ميل الدوران القياسي = tan⁻¹(V·ω/g) ، ω = 3°/s","R = V² / (g tan φ)","t_out = 60 (TAS − 3W) / (TAS + W)   [s , 3°/s]","t_short = 60 (TAS − W) / (TAS + W)   [s]"],
+  note:["بالمعادلات: W الريح الأمامية على الساق الداخلية، وt_out زمن الساق الخارجية، وt_short نفس الزمن بالمعادلة المختصرة.","المعادلة المختصرة تهمل الريح أثناء الدوران. كل نصف دورة ياخذ دقيقة، وريح 15 عقدة تدفع الطائرة بيها ربع ميل بحري. بسرعة 90 عقدة يطلع الزمن بهذا الحساب 26 ثانية، والمختصرة تعطي 43. والـ26 محسوبة من نهاية الدوران: إذا بدأت التوقيت بمحاذاة نقطة الانتظار، مثل ما يقول دليل الطيارين الأمريكي AIM، يصير حوالي 35 ثانية.","بالتطبيق يطير الطيار أول ساق خارجية دقيقة واحدة، ويقيس الداخلية، ثم يعدّل الخارجية بالدورة التالية.","فوق 14,000 قدم تكون الساق دقيقة ونصفاً، لكن سقف خدمة السيسنا 172S هو 14,000 قدم، فتبقى ساقها دقيقة. والسرعة القصوى للانتظار (200 عقدة مؤشرة حتى 6,000 قدم) أعلى من كل سرعات السيسنا.","دليل السيسنا ما يحدد سرعة للانتظار، و90 عقدة هنا مثال. وبهذه السرعات ما يحتاج الدوران ميل 25° أبداً: أكثر شي حوالي 21° بسرعة 140 عقدة. وإذا صغّرت «أقصى ميل» تحت الميل المطلوب يصير الدوران أبطأ من 3° بالثانية."],
+  quiz:[{q:"طائرة سريعة (250 عقدة مثلاً) لا تستطيع بنمط الانتظار الدوران بمعدل 3°/s لأن:",o:["الميل المطلوب أكبر من 25°","المحرك ضعيف","الريح قوية"],a:0,why:"tan φ = Vω/g يزيد مع V: 250 عقدة تحتاج حوالي 34°، والسيسنا بـ90 عقدة تحتاج 14° فقط."},
         {q:"مع ريح أمامية على الساق الداخلية، الخارجية تكون:",o:["أطول زمناً","أقصر زمناً","دقيقة دائماً"],a:1,why:"الريح تساعدها في الخارجية فتقطع المسافة أسرع."}],
+  show:{ar:"اعرض شاشات القمرة على الطائرة",c7:["g1000_displays_gi275"]},
   ref:"الموضوع المقابل: الطيران المنحني والملاحة (Turning Flight, Holding)."
 });
+/* the buttons, full throttle, flaps up, 2550 lb: sea level 730 ft/min at 74 KIAS (perf.time_to_climb), 73 kt true; 4000 ft and 40 °C 495 ft/min at 73 KIAS (perf.max_roc_table),
+   72.4 KCAS (asi.cal_flaps0) = 81 kt true at the density ratio 0.795; 10,000 ft 315 ft/min at 72 KIAS (perf.time_to_climb), 71.6 KCAS = 83 kt true.
+   The standard departure needs 200 ft per NM (3.3 %), more where the procedure says so: AIM 5-2-9 */
 LK("mof",{
   ar:"ميل الصعود وتجاوز العوائق", en:"Climb gradient and obstacle clearance",
-  alt:"مقطع جانبي لمسار صعود بعد الإقلاع وعائق جبلي على مسافة، والمسار أخضر إذا تجاوزه وأحمر إذا لم يتجاوزه، ومنحنى معدل الصعود المطلوب مع السرعة الأرضية",
-  intro:["معدل الصعود (قدم في الدقيقة) لا يكفي وحده لتجاوز العوائق؛ المهم «الميل»: كم ترتفع الطائرة لكل مسافة أفقية. نفس المعدل مع سرعة أرضية أكبر يعطي ميلاً أصغر.",
-         "إجراءات المغادرة تحدد ميلاً أدنى (مثل 3.3% أو أكثر بسبب جبل). على الطيار أن يحسب معدل الصعود المطلوب من سرعته الأرضية، وتزيد الحاجة مع الريح الخلفية."],
-  ctl:[{k:"roc",ar:"معدل الصعود",min:300,max:4000,step:50,v:1500,f:v=>nf(v,0)+" ft/min"},{k:"gs",ar:"السرعة الأرضية",min:80,max:250,step:1,v:160,f:v=>nf(v,0)+" kt"},{k:"oh",ar:"ارتفاع العائق",min:100,max:3000,step:50,v:900,f:v=>nf(v,0)+" ft"},{k:"od",ar:"بُعد العائق",min:1,max:10,step:0.1,v:4,f:v=>nf(v,1)+" NM"}],
+  alt:"مقطع جانبي لمسار صعود السيسنا بعد الإقلاع وتلة على مسافة، والمسار أخضر إذا تجاوزها وأحمر إذا لم يتجاوزها، ومنحنى معدل الصعود المطلوب مع السرعة الأرضية",
+  intro:["معدل الصعود (قدم في الدقيقة) لا يكفي وحده لتجاوز العوائق؛ المهم «الميل»: كم ترتفع الطائرة لكل مسافة أفقية. نفس المعدل مع سرعة أرضية أكبر يعطي ميلاً أصغر. السيسنا 172S عند سطح البحر تصعد 730 قدماً بالدقيقة بسرعة حقيقية 73 عقدة، يعني 600 قدم لكل ميل بحري، وميلها حوالي 10%.",
+         "إجراءات المغادرة الآلية تفترض ميلاً لا يقل عن 200 قدم لكل ميل بحري (حوالي 3.3%)، وتطلب أكثر إذا كان قدامها جبل. على الطيار أن يحسب معدل الصعود المطلوب من سرعته الأرضية، وتزيد الحاجة مع الريح الخلفية."],
+  ctl:[{k:"roc",ar:"معدل الصعود",min:100,max:900,step:5,v:730,f:v=>nf(v,0)+" ft/min"},{k:"gs",ar:"السرعة الأرضية",min:50,max:120,step:1,v:73,f:v=>nf(v,0)+" kt"},{k:"oh",ar:"ارتفاع العائق",min:100,max:2000,step:50,v:1000,f:v=>nf(v,0)+" ft"},{k:"od",ar:"بُعد العائق",min:1,max:10,step:0.1,v:2.5,f:v=>nf(v,1)+" NM"}],
+  pre:[{ar:"عند سطح البحر بأقصى وزن",set:{roc:730,gs:73,oh:1000,od:2.5}},{ar:"على 4,000 قدم بيوم حار (40 °C)",set:{roc:495,gs:81,oh:1000,od:2.5}},{ar:"على 10,000 قدم",set:{roc:315,gs:83,oh:1000,od:2.5}},{ar:"سطح البحر وريح خلفية 10 عقد",set:{roc:730,gs:83,oh:1000,od:2.5}}],
   calc(st){ st.grad=st.roc/(st.gs*101.27); st.ftnm=st.roc/st.gs*60; st.req=st.oh/(st.od*6076); st.rocreq=st.req*st.gs*101.27; st.hat=st.grad*st.od*6076; st.ok=st.hat>=st.oh; },
-  scene(g,r,st,C){ const x0=r.x+r.w*0.05, y0=r.y+r.h*0.85, L=r.w*0.9, D=Math.max(st.od*1.4,3), H=Math.max(st.oh*1.5,st.hat*1.1,1000), X=d=>x0+d/D*L, Y=h=>y0-h/H*r.h*0.75;
-    lline(g,[[x0,y0],[x0+L,y0]],C.ink,2); g.fillStyle=mixC(C.panel,C.struct,0.5); g.beginPath(); g.moveTo(X(st.od-0.6),y0); g.lineTo(X(st.od),Y(st.oh)); g.lineTo(X(st.od+0.6),y0); g.closePath(); g.fill();
-    lline(g,[[X(0),y0],[X(D),Y(st.grad*D*6076)]],st.ok?C.ctrl:C.power,2.5); const f=(st.t*0.12)%1; tplane(g,X(D*f),Y(st.grad*D*f*6076),Math.min(28,r.w*0.07),-Math.atan(st.grad*4),C);
-    ltx(g,"العائق "+nf(st.oh,0)+" ft",X(st.od),Y(st.oh)-12,{s:10,rtl:true}); ltx(g,st.ok?"يتجاوز العائق بـ "+nf(st.hat-st.oh,0)+" ft":"لا يتجاوز العائق!",r.x+r.w*0.5,r.y+14,{s:12,w:600,c:st.ok?C.ctrl:C.power,rtl:true}); },
-  plot(st){ return {x:[80,250],y:[0,Math.max(4000,st.rocreq*1.2)],xl:"GS kt",yl:"ft/min المطلوب",curves:[{f:v=>st.req*v*101.27,c:"power"}],dots:[{x:st.gs,y:st.roc,c:st.ok?"ctrl":"power",t:"الحالي"}]}; },
+  scene(g,r,st,C){ const x0=r.x+r.w*0.04, y0=r.y+r.h*0.92, L=r.w*0.92, D=Math.max(st.od*1.4,3), H=Math.max(st.oh*1.35,st.grad*D*6076*1.12,800), X=d=>x0+d/D*L, Y=h=>y0-h/H*r.h*0.74, hw=D*0.17;
+    g.fillStyle=mixC(C.panel,C.struct,0.5); g.beginPath(); g.moveTo(X(st.od-hw),y0); g.lineTo(X(st.od),Y(st.oh)); g.lineTo(X(st.od+hw),y0); g.closePath(); g.fill(); lline(g,[[x0,y0],[x0+L,y0]],C.ink,2);
+    lline(g,[[X(0),y0],[X(D),Y(st.grad*D*6076)]],st.ok?C.ctrl:C.power,2.5); const f=0.12+0.76*((st.t*0.1)%1), sl=Math.atan2(y0-Y(st.grad*D*6076),L)/D2R; lplane(g,X(D*f),Y(st.grad*D*f*6076)-r.w*0.02,Math.min(r.w*0.24,110),Math.min(14,sl*0.4),C,{flip:true,c7:1});
+    ltx(g,"العائق "+nf(st.oh,0)+" ft",clamp(X(st.od),r.x+42,r.x+r.w-42),y0+11,{s:10,rtl:true}); ltx(g,st.ok?"يتجاوز العائق بـ "+nf(st.hat-st.oh,0)+" ft":"لا يتجاوز العائق!",r.x+r.w*0.5,r.y+10,{s:12,w:600,c:st.ok?C.ctrl:C.power,rtl:true}); },
+  plot(st){ return {x:[50,120],y:[0,Math.max(1000,st.rocreq*1.25)],xt:[50,75,100],xl:"GS kt",yl:"ft/min المطلوب",curves:[{f:v=>st.req*v*101.27,c:"power"}],dots:[{x:st.gs,y:st.roc,c:st.ok?"ctrl":"power",t:"الحالي"}]}; },
   ro(st){ return [["الميل الحالي",nf(st.grad*100,2)+"%"],["قدم لكل ميل بحري",nf(st.ftnm,0)+" ft/NM"],["الميل المطلوب للعائق",nf(st.req*100,2)+"%"],["معدل الصعود المطلوب",nf(st.rocreq,0)+" ft/min"]]; },
   eq:["الميل = ROC / (GS × 101.3)","قدم لكل NM = ROC × 60 / GS","ROC المطلوب = الميل × GS × 101.3"],
-  note:["في الإجراءات الحقيقية يضاف هامش فوق العائق، ويحسب الميل من نهاية المدرج.","الحساب هنا لميل ثابت، والصعود الحقيقي يتغير مع السرعة والارتفاع."],
+  note:["معدلات الصعود بالأزرار من جداول دليل السيسنا 172S بوزن 2,550 رطلاً والقلابات مرفوعة والخانق مفتوح بالكامل. لاحظ أن الارتفاع والحر يضربان مرتين: معدل الصعود يقل، والسرعة الحقيقية تزيد لنفس السرعة المؤشرة، فيقل الميل من الجهتين.","على 10,000 قدم يبقى حوالي 230 قدماً لكل ميل بحري، قريب من حد الـ200.","إذا كان العائق قريباً يصعد الطيار أولاً بسرعة أحسن زاوية (V_x)، وهي 62 عقدة مؤشرة عند سطح البحر: تعطي أكبر ارتفاع لكل ميل. وبعد العائق ينتقل إلى أحسن معدل (V_y)، وهي 74 عقدة: تعطي أكبر ارتفاع لكل دقيقة.","في الإجراءات الحقيقية يضاف هامش فوق العائق، ويحسب الميل من نهاية المدرج.","الحساب هنا لميل ثابت، والصعود الحقيقي يتغير مع السرعة والارتفاع."],
   quiz:[{q:"نفس معدل الصعود مع ريح خلفية قوية يجعل الميل:",o:["أكبر","أصغر","كما هو"],a:1,why:"السرعة الأرضية أكبر فتقطع مسافة أكبر لنفس الارتفاع."},
-        {q:"ميل 5% بسرعة أرضية 200 kt يحتاج معدل صعود حوالي:",o:["500 ft/min","1000 ft/min","2000 ft/min"],a:1,why:"0.05 × 200 × 101 ≈ 1013."}],
+        {q:"ميل 5% بسرعة أرضية 75 kt يحتاج معدل صعود حوالي:",o:["190 ft/min","380 ft/min","760 ft/min"],a:1,why:"0.05 × 75 × 101 ≈ 380."}],
   ref:"الموضوع المقابل: الصعود والإجراءات بعد الإقلاع (Climb Gradient)."
 });
+/* fuel over the ground, 6000 ft on a standard day. The power comes from the drag of LCS and a propeller efficiency of 0.80 (within 2 points of the percentages of the cruise
+   table, perf.cruise_table); the fuel flow is a straight line through all 18 rows of that table: 1.5 + 11.6·P/P0 gal/h, within 0.15 gal/h from 42 to 77 % of the power.
+   So the lab is fitted to the table. The manual prints no best-range speed. The example of the first note is the table alone: 6000 ft, 94 kt 6.7, 101 kt 7.4, 119 kt 9.9 gal/h */
+const MOFG={ft:6000,a:1.5,b:11.6};
 LK("mof",{
   ar:"الريح الأمامية وسرعة أفضل مدى", en:"Headwind and best-range speed",
-  alt:"طائرة تطير ضد ريح أمامية، ومنحنى الوقود لكل 100 كيلومتر أرضي مع السرعة بدون ريح ومع الريح، وأفضل سرعة تزيد مع الريح الأمامية",
-  intro:["ما يهم شركة الطيران هو الوقود لكل كيلومتر على الأرض، لا في الهواء. في الريح الأمامية تقل السرعة الأرضية، فيصبح البقاء وقتاً أطول في الهواء مكلفاً، ويستحق الطيران أسرع قليلاً.",
-         "في الريح الخلفية العكس: يمكن الإبطاء قليلاً لأن الريح تحمل الطائرة. لهذا يغيّر حاسوب إدارة الطيران السرعة الاقتصادية حسب الريح."],
-  ctl:[{k:"w",ar:"ريح أمامية (سالب = خلفية)",min:-100,max:150,step:5,v:120,f:v=>nf(v,0)+" kt"},{k:"m",ar:"الكتلة",min:50,max:79,step:0.5,v:68,f:v=>nf(v,1)+" t"}],
-  calc(st){ const S=124.6, k=1/(Math.PI*0.78*9.45), at=isa(35000*0.3048), W=st.m*1000*G0, tsfc=1.6e-5;
-    st.D=V=>{ const q=0.5*at.rho*V*V, CL=W/(q*S), M=V/at.a; return q*S*(0.022+k*CL*CL+(M>0.68?20*Math.pow(M-0.68,4):0)); };
-    st.fpk=(V,w)=>{ const gs=V-w/KT; return gs>5?tsfc*st.D(V)/gs*100000:NaN; };
-    const best=w=>{ let bv=1e9,bV=0; for(let V=170;V<=270;V+=0.5){ const f=st.fpk(V,w); if(f<bv){ bv=f; bV=V; } } return [bV,bv]; };
+  alt:"السيسنا تطير ضد ريح أمامية، ومنحنى الوقود لكل 100 ميل بحري على الأرض مع السرعة بدون ريح ومع الريح، وأفضل سرعة تزيد مع الريح الأمامية",
+  intro:["ما يهم الطيار هو الوقود لكل ميل على الأرض، لا في الهواء. في الريح الأمامية تقل السرعة الأرضية، فتبقى الطائرة وقتاً أطول في الهواء وتصرف وقوداً أكثر، ولهذا يستحق الطيران أسرع قليلاً.",
+         "في الريح الخلفية العكس: يمكن الإبطاء قليلاً لأن الريح تحمل الطائرة. التوفير من تغيير السرعة صغير عادة، لكن تأثير الريح على الوقود كبير، لذلك احسب وقود رحلتك على السرعة الأرضية المتوقعة."],
+  ctl:[{k:"w",ar:"ريح أمامية (سالب = خلفية)",min:-40,max:50,step:5,v:30,f:v=>nf(v,0)+" kt"},{k:"m",ar:"كتلة الطائرة",min:850,max:1157,step:1,v:1157,f:v=>nf(v,0)+" kg"}],
+  pre:[{ar:"بلا ريح",set:{w:0,m:1157}},{ar:"ريح أمامية 30 عقدة",set:{w:30,m:1157}},{ar:"ريح خلفية 30 عقدة",set:{w:-30,m:1157}},{ar:"نفس الريح الأمامية وطائرة أخف",set:{w:30,m:950}}],
+  calc(st){ const rho=isa(MOFG.ft*0.3048).rho, W=st.m*G0;
+    st.pw=v=>{ const V=v/KT, q=0.5*rho*V*V, CL=W/(q*LCS.S); return q*LCS.S*(LCS.cd0+MOF.k*CL*CL)*V/LCS.eta/LCS.P0; };   /* part of the 180 hp at v knots true */
+    st.fpk=(v,w)=>v-w>5?(MOFG.a+MOFG.b*st.pw(v))/(v-w)*100:NaN;   /* gallons for 100 NM over the ground */
+    const best=w=>{ let bv=1e9,bV=0; for(let v=60;v<=125;v+=0.25){ const f=st.fpk(v,w); if(f<bv){ bv=f; bV=v; } } return [bV,bv]; };
     [st.V0,st.f0]=best(0); [st.Vw,st.fw]=best(st.w); st.fslow=st.fpk(st.V0,st.w); st.save=(st.fslow-st.fw)/st.fslow*100; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.45; lplane(g,cx,cy,Math.min(r.w*0.6,180),0,C);
-    for(let i=0;i<8;i++){ const y=r.y+r.h*(0.15+0.1*i), s=Math.sign(st.w)||1, f=((st.t*0.4*s+i*0.17)%1+1)%1, x=r.x+(s>0?(1-f):f)*r.w; if(Math.abs(st.w)>2) larrow(g,x,y,x-s*16,y,mixC(C.power,C.panel,0.4),1.5,5); }
-    ltx(g,"أفضل سرعة: "+nf(st.Vw*KT,0)+" kt TAS",cx,r.y+r.h*0.8,{s:13,w:600,rtl:true,c:C.ctrl}); ltx(g,"بدون ريح: "+nf(st.V0*KT,0)+" kt",cx,r.y+r.h*0.9,{s:11,c:C.muted,rtl:true}); },
-  plot(st){ const lo=170*KT, hi=270*KT; return {x:[lo,hi],y:[0,Math.max(st.fpk(170,st.w),st.fpk(270,st.w),st.fpk(170,0))*1.1||800],xl:"TAS kt",yl:"kg / 100 km",curves:[{f:v=>st.fpk(v/KT,0),c:"muted",dash:[4,3]},{f:v=>st.fpk(v/KT,st.w),c:"hyd"}],dots:[{x:st.V0*KT,y:st.f0,c:"muted",r:4},{x:st.Vw*KT,y:st.fw,c:"ctrl",t:"الأفضل"}],leg:[{c:"hyd",t:"مع الريح"},{c:"muted",t:"بدون",dash:[4,3]}]}; },
-  ro(st){ return [["أفضل TAS بدون ريح",nf(st.V0*KT,0)+" kt"],["أفضل TAS مع الريح",nf(st.Vw*KT,0)+" kt"],["الوقود لكل 100 km أرضي",nf(st.fw,0)+" kg"],["التوفير مقارنة بسرعة بلا ريح",nf(Math.max(0,st.save),1)+"%"]]; },
-  eq:["الوقود لكل كيلومتر أرضي ∝ D(V) / (V − V_w)","أفضل سرعة: d/dV [ (V − V_w)/D ] = 0"],
-  note:["النموذج لطائرة بحجم 737-800 على 35000 قدم مع ارتفاع سحب الانضغاط فوق ماخ 0.68 تقريباً.","في الواقع يدخل سعر الوقت أيضاً (مؤشر التكلفة Cost Index) فتطير الشركات أسرع قليلاً من أفضل مدى."],
+  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.42;   /* the nose points to the left, so a headwind blows to the right */
+    for(let i=0;i<8;i++){ const y=r.y+r.h*(0.05+0.1*i), s=Math.sign(st.w)||1, f=((st.t*0.4+i*0.37)%1+1)%1, L=8+Math.abs(st.w)*0.4, x=r.x+(s>0?f:1-f)*(r.w-L-4)+(s>0?0:L)+2; if(Math.abs(st.w)>2) larrow(g,x,y,x+s*L,y,mixC(C.power,C.panel,0.4),1.5,5); }
+    lplane(g,cx,cy,Math.min(r.w*0.8,300),0,C,{c7:1});
+    ltx(g,"أفضل سرعة: "+nf(st.Vw,0)+" kt TAS",cx,r.y+r.h*0.86,{s:13,w:600,rtl:true,c:C.ctrl}); ltx(g,"بدون ريح: "+nf(st.V0,0)+" kt",cx,r.y+r.h*0.95,{s:11,c:C.muted,rtl:true}); },
+  plot(st){ return {x:[60,125],y:[0,Math.ceil(Math.max(st.fw,st.f0)*1.9/5)*5],xt:[60,80,100,120],xl:"TAS kt",yl:"gal / 100 NM",curves:[{f:v=>st.fpk(v,0),c:"muted",dash:[4,3]},{f:v=>st.fpk(v,st.w),c:"hyd"}],dots:[{x:st.V0,y:st.f0,c:"muted",r:4},{x:st.Vw,y:st.fw,c:"ctrl",t:"الأفضل"}],leg:[{c:"hyd",t:"مع الريح"},{c:"muted",t:"بدون",dash:[4,3]}]}; },
+  ro(st){ return [["أفضل TAS بدون ريح",nf(st.V0,0)+" kt"],["أفضل TAS مع الريح",nf(st.Vw,0)+" kt"],["الوقود لكل 100 ميل بحري على الأرض",nf(st.fw,1)+" gal"],["القدرة بهذه السرعة (تقريباً)",nf(st.pw(st.Vw)*100,0)+"%"],["التوفير مقارنة بسرعة بلا ريح",nf(Math.max(0,st.save),1)+"%"]]; },
+  eq:["الوقود لكل ميل على الأرض = FF / (V − V_w)","FF ≈ 1.5 + 11.6 · P/P₀   (gal/h)","P = D(V) · V / η","أفضل سرعة: أقل قيمة لـ FF / (V − V_w)"],
+  note:["مثال من جدول التطواف بدليل السيسنا 172S على 6,000 قدم. بلا ريح تصرف 7.1 غالون لكل 100 ميل بحري بسرعة 94 عقدة، و8.3 بسرعة 119. وضد ريح 30 عقدة تصير 101 عقدة هي الأوفر من هذه الثلاث: 10.4 غالون، مقابل 10.5 بسرعة 94 و11.1 بسرعة 119.","المختبر تقدير على 6,000 قدم بجو قياسي: حسبنا القدرة من سحب الطائرة، وضبطنا صرف الوقود على نفس جدول التطواف. الدليل ما يذكر سرعة لأفضل مدى. وتحت 42% من القدرة ما بالجدول أرقام للجو القياسي، فالمختبر يمدّ الخط.","الريح أهم من السرعة: ضد 30 عقدة يزيد الوقود لنفس المسافة حوالي 45% حتى لو طرت بأفضل سرعة. احسب هذا قبل الرحلة واترك احتياطاً.","الأسرع يوصل أبكر أيضاً، فقد يختار الطيار سرعة أعلى قليلاً من سرعة أفضل مدى ويصرف وقوداً أكثر قليلاً."],
   quiz:[{q:"في ريح أمامية قوية، أفضل سرعة للمدى:",o:["تزيد","تقل","لا تتغير"],a:0,why:"البقاء في الريح أطول مكلف، فالأسرع أفضل."},
-        {q:"لماذا يقل التوفير عندما تكون الريح خفيفة؟",o:["لأن المنحنى مسطح قرب القمة","لأن المحرك يتغير","لأن الوزن يقل"],a:0,why:"قرب أفضل سرعة يتغير الاستهلاك ببطء."}],
-  show:{ar:"اعرض المحرك",fn:()=>lrnSel("engine")},
+        {q:"لماذا يقل التوفير عندما تكون الريح خفيفة؟",o:["لأن المنحنى مسطح قرب أفضل سرعة","لأن المحرك يتغير","لأن الوزن يقل"],a:0,why:"قرب أفضل سرعة يتغير الاستهلاك ببطء."}],
+  show:{ar:"اعرض المحرك على الطائرة",c7:["engine_io360"]},
   ref:"الموضوع المقابل: المدى وأثر الرياح (Range in Wind)."
 });

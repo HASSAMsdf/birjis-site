@@ -139,10 +139,10 @@ LESSONS.mof.push({
   ar:"المروحة: نظرية الزخم", en:"Propellers: momentum (actuator-disk) theory", alt:"مروحة تدور والهواء يتسارع خلفها وينكمش أنبوب التدفق، مع أسهم السرعة قبل المروحة وبعدها",
   intro:["المروحة تشبه قرصاً رقيقاً يرفع ضغط الهواء المار خلاله، فيتسارع الهواء للخلف. نصف الزيادة في السرعة تحدث قبل القرص ونصفها بعده، لذلك ينكمش أنبوب الهواء خلف المروحة.",
          "الكفاءة المثالية تعتمد على «حمل القرص»: قرص كبير يدفع كمية هواء كبيرة بزيادة سرعة صغيرة فيكون أكفأ. مروحة السيسنا 172S بشفرتين وخطوة ثابتة، وقطرها 76 إنش (1.93 متر)."],
-  /* the thrusts are derived, the manual prints none: 2.6 kN standing (MOF.T0), 2.1 kN at 74 KIAS (0.187 W, lesson 0) and 1.35 kN in the cruise at 2000 ft, 77 % and 118 KTAS
-     (perf.cruise_table): 0.80 x 0.77 x 134.2 kW / 60.7 m/s = 1.36 kN with the propeller efficiency LCS assumes */
+  /* the thrusts are derived, the manual prints none: 2.6 kN standing (MOF.T0), 2.1 kN at 74 KIAS (0.187 W, lesson 0) and 1.3 kN in the cruise at 2000 ft, 73 % and 115 KTAS
+     (perf.cruise_table): 0.80 x 0.73 x 134.2 kW / 59.2 m/s = 1.32 kN with the propeller efficiency LCS assumes */
   ctl:[{k:"T",ar:"دفع المروحة",min:0.3,max:4,step:0.05,v:2.1,f:v=>nf(v,2)+" kN"},{k:"D",ar:"قطر المروحة",min:1.5,max:2.5,step:0.01,v:1.93,f:v=>nf(v,2)+" m ("+nf(v/0.0254,0)+" in)"},{k:"V",ar:"سرعة الطيران الحقيقية",min:0,max:70,step:0.1,v:37.7,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"h",ar:"الارتفاع",min:0,max:4260,step:30,v:0,f:v=>nf(v/1000,1)+" km ("+nf(Math.round(v/30.48)*100,0)+" ft)"}],
-  pre:[{ar:"بداية الإقلاع",set:{T:2.6,V:0,h:0,D:1.93}},{ar:"السيسنا تصعد: 74 عقدة مؤشرة",set:{T:2.1,V:37.7,h:0,D:1.93}},{ar:"السيسنا بالتطواف: 118 عقدة حقيقية",set:{T:1.35,V:60.7,h:610,D:1.93}}],
+  pre:[{ar:"بداية الإقلاع",set:{T:2.6,V:0,h:0,D:1.93}},{ar:"السيسنا تصعد: 74 عقدة مؤشرة",set:{T:2.1,V:37.7,h:0,D:1.93}},{ar:"السيسنا بالتطواف: 115 عقدة حقيقية",set:{T:1.3,V:59.2,h:610,D:1.93}}],
   init(st){ st.p=[]; st.ang=0; for(let i=0;i<150;i++) st.p.push({x:Math.random(),r:Math.random()*2-1}); },
   calc(st){ const rho=isa(st.h).rho, A=Math.PI*st.D*st.D/4, T=st.T*1000; st.A=A; st.vi=-st.V/2+Math.sqrt(st.V*st.V/4+T/(2*rho*A)); st.Vw=st.V+2*st.vi;
     st.eta=st.V>0?st.V/(st.V+st.vi):0; st.P=T*(st.V+st.vi); st.dl=T/A; st.ar=(st.V+st.vi)/(st.V+2*st.vi); st.pc=st.P/LCS.P0*100; },
