@@ -43,6 +43,45 @@
    "text_en": "In spectrometric analysis, a small portion of the sample is excited in an instrument until each element in it emits its own characteristic light, and the instrument measures the concentration of each element in parts per million (ppm, ATA 79). This method sees the very fine particles suspended in the oil, which are the wear metals produced by friction. Larger particles are trapped by the screen and the filter or settle out, so the analysis does not see them well. That is why neither method replaces the other.\n\nThe laboratory links each element to its likely sources. General examples: iron from cylinder walls, the camshaft, the lifters and the gears; aluminum from the pistons and the crankcase; copper and tin from bearings and bronze bushings; chromium from the rings or chrome-plated cylinders; and silicon, usually from dust that came in with the induction air. Lead, on the other hand, comes mostly from leaded fuel, so on its own it is not read as wear. The precise interpretation for your engine's materials comes from the laboratory and the engine manufacturer, not from these examples."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "oil_particles",
+   "caption": "ما يراه المختبر وما يبقى في المرشح",
+   "caption_en": "What the laboratory sees and what stays in the filter",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الاحتكاك يُسقط في الزيت جسيمات بأحجام مختلفة.",
+     "text_en": "Friction sheds particles of different sizes into the oil."
+    },
+    {
+     "at": 0.2,
+     "show": 0.41,
+     "text": "المصفاة تحجز القطع الكبيرة، والمرشح يحجز الأصغر، والدقيق جداً يبقى عالقاً ويدور مع الزيت.",
+     "text_en": "The screen traps the large pieces and the filter the smaller ones; the very fine ones stay suspended and go round with the oil."
+    },
+    {
+     "at": 0.44,
+     "show": 0.68,
+     "text": "أول التصريف يحمل الرواسب فتتركه، وتملأ وعاء العينة من منتصف التصريف.",
+     "text_en": "The first oil of the drain carries sediment, so you let it go and fill the sample container from the middle of the drain."
+    },
+    {
+     "at": 0.7,
+     "show": 0.85,
+     "text": "في المختبر يبعث كل عنصر ضوءاً خاصاً به، فيُقاس تركيز المعادن الدقيقة العالقة في العينة.",
+     "text_en": "In the laboratory each element gives off its own light, so the concentration of the fine metals suspended in the sample is measured."
+    },
+    {
+     "at": 0.87,
+     "show": 1,
+     "text": "ما حجزه المرشح لا يراه التحليل جيداً: تفتحه وتفرز محتواه بالمغناطيس، حديدياً وغير حديدي.",
+     "text_en": "The analysis does not see well what the filter has trapped: you open it and sort what is in it with a magnet, ferrous from nonferrous."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "oil_system",
    "caption": "عينة الزيت تمثل زيتاً دار في هذا المسار كله، أما المصفاة والمرشح فيحجزان ما هو أكبر من أن يبقى عالقاً.",

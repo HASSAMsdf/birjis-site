@@ -72,6 +72,45 @@
    "text_en": "A magneto is a small generator driven by the engine, so it does not care if the airplane's electrical power goes out. An electronic circuit, however, needs power. In the generally known designs it comes from the airplane's electrical system, which in the 172S is a {{fact:elec.system}} system, from a dedicated engine-driven generator, from a dedicated backup battery, or from a combination of these. A dual system without magnetos needs a power design that keeps the ignition going if the alternator or the battery fails.\n\nHow does the Lycoming system achieve this in new Cessna airplanes? We have not verified the details yet, so take them from your airplane's Pilot's Operating Handbook (POH) and maintenance manual and from the engine manufacturer's instructions. And ask three questions: What is the power source of each system? What is the backup if the electrical bus is lost? And how does the pilot know the backup is ready? Then the battery, its wiring and its ground connections become part of ignition safety itself."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ignition_power",
+   "caption": "انطفأت كهرباء الطائرة: من يبقى يشعل؟",
+   "caption_en": "The airplane's electrics go out: which one still fires?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "محركان يعملان. المغناطيس يولّد كهرباءه من دوران المحرك، والإلكتروني يأخذ طاقته من مصدر كهربائي.",
+     "text_en": "Two engines are running. The magneto makes its electricity from the engine's turning; the electronic system takes its power from an electrical source."
+    },
+    {
+     "at": 0.24,
+     "show": 0.42,
+     "text": "في الإلكتروني يعرف الحساس موضع عمود المرفق، وتقرر الدائرة لحظة الشرارة، ويولّد الملف الجهد العالي.",
+     "text_en": "In the electronic system the sensor knows the position of the crankshaft, the circuit decides the moment of the spark, and the coil makes the high voltage."
+    },
+    {
+     "at": 0.44,
+     "show": 0.6,
+     "text": "تنقطع كهرباء الطائرة. المغناطيس يبقى يشعل، والدائرة الإلكترونية بلا طاقة لا تشعل.",
+     "text_en": "The airplane's electrics are lost. The magneto goes on firing; an electronic circuit without power does not fire."
+    },
+    {
+     "at": 0.63,
+     "show": 0.77,
+     "text": "لذلك يحتاج النظام الإلكتروني مصدراً احتياطياً جاهزاً: مولداً خاصاً يديره المحرك أو بطارية مخصصة.",
+     "text_en": "That is why the electronic system needs a backup source that is ready: its own engine-driven generator or a dedicated battery."
+    },
+    {
+     "at": 0.78,
+     "show": 1,
+     "text": "يغذي الاحتياطي الدائرة فتعود الشرارة. ما مصدر طائرتك؟ الجواب في POH ودليل الصيانة.",
+     "text_en": "The backup feeds the circuit and the spark returns. Which source does your airplane have? The answer is in its POH and maintenance manual."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: مفتاح الإشعال (MAGNETOS في الطائرات الأقدم) والمفتاح الرئيسي وجهد الناقل في شريط مؤشرات المحرك",
    "label_en": "Show in the cockpit: the ignition switch (MAGNETOS on older airplanes), the master switch, and bus voltage on the engine indication strip",

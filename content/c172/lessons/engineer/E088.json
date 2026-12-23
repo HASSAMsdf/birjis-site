@@ -57,6 +57,45 @@
    "text_en": "In small aircraft engines the starter is a DC electric motor that turns the crankshaft directly, and PP explains that it is designed to deliver high torque as it begins to turn. At its front is a small pinion gear that moves forward during starting to engage the ring gear, which on the {{fact:engine.model}} engine is mounted on a support behind the propeller; the pinion turns the ring gear until the engine begins to fire. When the engine runs and overtakes the starter, an overrunning clutch or a disengaging mechanism keeps the engine from driving the starter at high speed, and the pinion then retracts when the starter stops.\n\nOn airplanes with magnetos, the impulse coupling (ATA 74) retards the spark during slow cranking, as in lesson E083. If it fails, the engine can kick back (turn in reverse) during starting, which shocks the starter and the ring gear and leaves broken or worn teeth."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "starter_engage",
+   "caption": "البادئ يعشّق ثم ينفصل",
+   "caption_en": "The starter engages, then lets go",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.185,
+     "text": "تدير المفتاح إلى START فيغلق المرحّل. يتقدم الترس الصغير نحو المروحة ويعشّق حلقة التروس.",
+     "text_en": "You turn the key to START and the contactor closes. The pinion moves forward, toward the propeller, and engages the ring gear."
+    },
+    {
+     "at": 0.2,
+     "show": 0.42,
+     "text": "يدير الترس الصغير الحلقة، فتدور المروحة ببطء مع عقارب الساعة كما يراها الطيار.",
+     "text_en": "The pinion turns the ring gear, and the propeller turns slowly, clockwise as the pilot sees it."
+    },
+    {
+     "at": 0.45,
+     "show": 0.63,
+     "text": "يشتعل المحرك ويسبق البادئ. القابض أحادي الاتجاه يترك الترس يدور أسرع من محرك البادئ، فلا يديره المحرك بسرعته.",
+     "text_en": "The engine fires and overtakes the starter. The overrunning clutch lets the pinion turn faster than the starter motor, so the engine does not drive the motor at its own speed."
+    },
+    {
+     "at": 0.65,
+     "show": 0.79,
+     "text": "تترك المفتاح فيعود إلى BOTH، ويفتح المرحّل، ويرتد الترس إلى الخلف.",
+     "text_en": "You let go of the key and it returns to BOTH, the contactor opens, and the pinion goes back."
+    },
+    {
+     "at": 0.83,
+     "show": 1,
+     "text": "العطل الخطر: المفتاح على BOTH لكن نقاط المرحّل ملتحمة، فيبقى البادئ معشّقاً ومتصلاً بالتيار. أطفئ المحرك حسب القائمة.",
+     "text_en": "The dangerous fault: the key is at BOTH but the contactor's contacts are welded, so the starter stays engaged and powered. Shut the engine down according to the checklist."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: البطارية ووحدة توزيع الطاقة ومحرك البادئ والمروحة التي خلفها حلقة التروس",
    "label_en": "Show on the airplane: the battery, the power distribution module, the starter motor, and the propeller with the ring gear behind it",

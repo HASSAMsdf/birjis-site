@@ -96,6 +96,45 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "double_gasket",
+   "caption": "الحلقة المزدوجة تفرغ المحرك",
+   "caption_en": "A double gasket empties the engine",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.19,
+     "text": "تفك المرشح القديم فيخرج، وتبقى حلقته المانعة ملتصقة بالقاعدة ولا تنتبه لها.",
+     "text_en": "You unscrew the old filter and it comes off, but its gasket stays stuck to the mount and you do not notice."
+    },
+    {
+     "at": 0.22,
+     "show": 0.42,
+     "text": "تركّب المرشح الجديد بحلقته فوق القديمة: حلقتان بدل واحدة.",
+     "text_en": "You install the new filter with its own gasket over the old one: two gaskets instead of one."
+    },
+    {
+     "at": 0.44,
+     "show": 0.65,
+     "text": "يشتغل المحرك فيرتفع ضغط الزيت، وتنزلق الحلقة من مكانها ويندفع الزيت خارجاً.",
+     "text_en": "The engine runs and the oil pressure rises, the gasket slips out of place and the oil bursts out."
+    },
+    {
+     "at": 0.68,
+     "show": 0.83,
+     "text": "ينخفض المستوى ثم يهبط الضغط، وقد يفرغ المحرك في دقائق. أطفئ المحرك فوراً.",
+     "text_en": "The level drops and then the pressure falls; the engine can be empty in minutes. Shut it down at once."
+    },
+    {
+     "at": 0.86,
+     "show": 1,
+     "text": "الصحيح: قاعدة نظيفة وحلقة واحدة جديدة مدهونة بالزيت. يثبت الضغط ولا تسرب.",
+     "text_en": "The right way: a clean mount and one new, oiled gasket. The pressure holds and nothing leaks."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "ماذا لو وجدت معدناً؟",
    "heading_en": "What if you find metal?",
