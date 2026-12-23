@@ -122,7 +122,7 @@ LESSONS.fsc.push({
     lclip(g,r); lline(g,st.out.map(q=>[P.X(q[0]),P.Y(q[3])]),C.hyd,1.5,[5,4]); lline(g,st.out.map(q=>[P.X(q[0]),P.Y(q[1])]),C.accent,2.3);
     g.save(); g.globalAlpha=0.12; g.fillStyle=C.hyd; g.fillRect(r.x,P.Y(st.cmd*1.02),r.w,P.Y(st.cmd*0.98)-P.Y(st.cmd*1.02)); g.restore();
     if(st.mt) lline(g,[[P.X(7),r.y],[P.X(7),r.y+r.h]],C.power,1.2,[2,4]); lline(g,[[P.X(tau),r.y],[P.X(tau),r.y+r.h]],C.muted,1,[3,3]); g.restore();
-    if(st.mt) ltx(g,"تحرّك الوزن",P.X(7)+5,r.y+r.h-10,{s:10,c:C.power,a:"left",rtl:true});
+    if(st.mt) ltx(g,"تحرّك الوزن",P.X(7),r.y-9,{s:10,c:C.power,rtl:true});
     const r2={x:r.x,y:H*0.7,w:r.w,h:H*0.17}, P2=lplot(g,r2,[0,14],[-20,20],{xt:[0,2,4,6,8,10,12,14],yt:[-20,0,20],xl:"s",yl:"دفة الارتفاع δ (°)",ylr:true});
     lline(g,[[r2.x,P2.Y(0)],[r2.x+r2.w,P2.Y(0)]],C.line,1); lline(g,st.out.map(q=>[P2.X(q[0]),P2.Y(q[2])]),C.power,1.8);
   },
@@ -155,7 +155,7 @@ LESSONS.fsc.push({
     lplane(g,cx,cy,sc,clamp(st.al/D2R-4,-5,16),C,{flip:true,c7:1,marks:(g)=>{ g.save(); g.translate(0.46,0.023); g.rotate(st.ded*2.5); g.fillStyle=C.power; g.fillRect(0,-0.007,0.08,0.014); g.restore(); }});
     larrow(g,cx,cy,cx,cy+H*0.24,C.ink,3,9); ltx(g,"W",cx+8,cy+H*0.22,{s:12,w:600,a:"left",m:true});
     larrow(g,cx-sc*0.04,cy,cx-sc*0.04,cy-H*0.26,C.hyd,3,9); ltx(g,"L",cx-sc*0.04-7,cy-H*0.23,{c:C.hyd,s:12,w:600,a:"right",m:true});
-    const tf=st.ded<0?-1:1, tx=cx-sc*0.4, ln=H*0.12*Math.min(1,Math.abs(st.ded)*8+0.2); larrow(g,tx,cy,tx,cy-tf*ln,C.power,2.5,8); ltx(g,"قوة الذيل",tx,cy-tf*ln-(tf>0?10:-12),{c:C.power,s:11,rtl:true});
+    const tf=st.ded<0?-1:1, tx=cx-sc*0.4, ln=H*0.12*Math.min(1,Math.abs(st.ded)*8+0.2); larrow(g,tx,cy,tx,cy-tf*ln,C.power,2.5,8); ltx(g,"قوة الذيل",tx,tf>0?cy+H*0.09:cy+ln+12,{c:C.power,s:11,rtl:true});
     ltx(g,low?"تحت سرعة الانهيار: الجناح لا يحمل الوزن":st.de<0?"دفة الارتفاع للأعلى":"دفة الارتفاع للأسفل",W*0.29,14,{s:11,w:600,rtl:true,c:low?C.power:C.ink});
     const r={x:W*0.64,y:24,w:W*0.33,h:H-62}, Vs=[], P=lplot(g,r,[25,80],[-20,6],{xt:[30,40,50,60,70,80],yt:[-20,-15,-10,-5,0,5],xl:"V (m/s)",yl:"δe (°)"});
     lclip(g,r); g.fillStyle=mixC(C.panel,C.power,0.18); g.fillRect(r.x,r.y,Math.max(0,P.X(st.Vs)-r.x),r.h); lline(g,[[r.x,P.Y(0)],[r.x+r.w,P.Y(0)]],C.line,1);
