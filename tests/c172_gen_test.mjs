@@ -111,7 +111,7 @@ if (DATA) {
   ok(same(D.groups, Object.fromEntries(PC.map((c) => [c.group, c.group_title_ar]))) && same(D.modules, Object.fromEntries(CAT.map((c) => [c.module, c.module_title_ar]))), "C7D.groups and C7D.modules = the catalog's titles");
   ok(D.lessons.length === 200 && D.lessons.every((r, i) => same(r, [CAT[i].id, CAT[i].track, CAT[i].module, CAT[i].title_ar, CAT[i].title_en, free.has(CAT[i].id)])),
     "C7D.lessons: the 200 catalog rows (id, track, module, titles) in catalog order");
-  ok(D.lessons.filter((r) => r[5]).length === free.size && free.size === 23, `C7D.lessons: free = the first lesson of each module, the server's own rule (${free.size})`);
+  ok(D.lessons.filter((r) => r[5]).length === free.size && free.size === 0, `C7D.lessons: free = the server's own rule, no lesson without a code (${free.size})`);
   { const H = rd("content/c172/cockpit.json").hotspots; ok(same(D.hotspots, Object.fromEntries(H.map((h) => [h.id, h.name_ar]))) && Object.keys(D.hotspots).length === H.length, `C7D.hotspots = the cockpit hotspots' Arabic names (${Object.keys(D.hotspots).length})`);
     ok(same(D.hotspots_en, Object.fromEntries(H.map((h) => [h.id, h.name_en]))), `C7D.hotspots_en = their English names (${Object.keys(D.hotspots_en).length})`); }
   ok(same(D.sources, Object.fromEntries(SRC.map((s) => [s.id, { title: s.title, url: s.url, license: s.license, ...(s.title_en ? { title_en: s.title_en } : {}) }]))) && SRC.filter((s) => /[\u0600-\u06FF]/.test(s.title)).every((s) => s.title_en && !/[\u0600-\u06FF]/.test(s.title_en)),

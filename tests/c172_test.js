@@ -86,7 +86,7 @@ fs.mkdirSync(OUT, { recursive: true });
     await done(S, tag);
   }
   // the Cessna lessons (186l) in this copy: two books after the 14 library books, TITLES ONLY for everyone, the owner too (the text is
-  // on the Birjis website); the library keeps its first 25 free lessons and its Home numbers
+  // on the Birjis website); no library lesson is free (the owner's rule: every lesson needs a code) and Home keeps its numbers
   { const S = await open(360), pg = S.pg;
     try {
       const lessons = () => pg.evaluate(() => { const lib = Object.keys(LESSONS).filter((b) => !LBOOK[b].ac), free = [];
@@ -94,8 +94,8 @@ fs.mkdirSync(OUT, { recursive: true });
         return { keys: Object.keys(LESSONS).join(), free, c7open: ['c7e', 'c7p'].reduce((a, b) => a + LESSONS[b].filter((l, i) => !acLocked('lesson', b, i)).length, 0), st: c7State('lesson', 'E001'),
           tiles: ['درس', 'كتاباً'].map((w) => [...document.querySelectorAll('[data-uicnt]')].filter((x) => x.nextElementSibling && x.nextElementSibling.textContent.trim() === w).map((x) => x.dataset.uicnt).join()) }; });
       let L = await lessons();
-      ok(L.keys === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && L.free.length === 25 && L.free[24] === 'foa:5' && L.c7open === 0 && L.st === 'absent' && L.tiles.join('|') === '274|14',
-        `lessons: the Cessna books after the 14; a visitor has the library's first 25 lessons (to foa:5), no Cessna lesson text, Home 274 / 14 ${JSON.stringify([L.free.length, L.free[24], L.c7open, L.st, L.tiles])}`);
+      ok(L.keys === 'itf,foa,rds,mof,str,fsc,aaf,ast,sse,tof,asy,prf,nav,mnt,c7e,c7p' && L.free.length === 0 && L.c7open === 0 && L.st === 'absent' && L.tiles.join('|') === '274|14',
+        `lessons: the Cessna books after the 14; a visitor has no lesson without a code, no Cessna lesson text, Home 274 / 14 ${JSON.stringify([L.free.length, L.c7open, L.st, L.tiles])}`);
       // lesson of the day, the daily plan and the journey never land on a Cessna lesson (titles only here) and keep the library's picks
       const lod = await pg.evaluate(LOD_PROBE);
       ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `lessons: lesson of the day (730 days), the daily plan and the journey offer no Cessna lesson in this copy and keep the library's picks ${JSON.stringify(lod).slice(0, 300)}`);
@@ -108,10 +108,9 @@ fs.mkdirSync(OUT, { recursive: true });
         for (const [b, i] of [['c7e', 0], ['c7p', 47]]) { const a = await art(b, i);
           ok(a.h === a.want[0] && a.en === a.want[1] && /الوحدة/.test(a.mod) && /على موقع بيرجس/.test(a.lock) && /سيسنا 172/.test(a.lock) && !a.btn && !a.body && a.n < 400,
             `lessons ${who}: ${b}:${i} shows its title, English title and module, and says the lesson is on the Birjis website, with no body and no button ${JSON.stringify([a.h, a.lock.slice(0, 60), a.n])}`);
-          // a visitor: E001 is free on the website (the first lesson of its module), its box says so; P048 is for the section's
-          // subscribers. The link's owner is told the text is in his private full copy, never «للمشتركين» (the owner's complaint)
+          // a visitor: every lesson opens with the section's code. The link's owner is told the text is in his private full copy, never «للمشتركين» (the owner's complaint)
           if (who === 'owner') ok(/نسختك الخاصة الكاملة/.test(a.lock) && /أنت صاحب هذا الرابط/.test(a.lock) && !/للمشتركين/.test(a.lock), `lessons owner: ${b}:${i} says its text is in the owner's private full copy, not «for subscribers»: ${a.lock.slice(0, 90)}`);
-          else ok(i === 0 ? /مجاني/.test(a.lock) && !/للمشتركين/.test(a.lock) : /للمشتركين/.test(a.lock) && !/مجاني/.test(a.lock), `lessons ${who}: ${b}:${i} ${i === 0 ? 'is free on the website' : 'is for subscribers'}: ${a.lock.slice(0, 80)}`); }
+          else ok(/تنفتح بكود قسمها/.test(a.lock) && !/مجاني|مشترك|اشتر/.test(a.lock), `lessons ${who}: ${b}:${i} opens with the section's code: ${a.lock.slice(0, 80)}`); }
       }
       L = await lessons(); ok(L.free.length === 274 && L.c7open === 0, `lessons owner: the whole library opens, the Cessna lessons stay titles only (${L.free.length}, ${L.c7open})`);
       await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh()');

@@ -192,7 +192,9 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       // progress shown, and each note in its own lesson
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800);
       const lib = await pg.evaluate(() => ({ at: LRN.book + ':' + LRN.i, note: (document.querySelector('#lArt .lnotebox textarea[data-note="l:foa:0"]') || {}).value || '', open: !!(document.querySelector('#lArt .lnotebox') || {}).open,
-        star: (document.querySelector('#lArt [data-star="l:foa:0"]') || { getAttribute: () => '' }).getAttribute('aria-pressed'), pill: (() => { lrnOpen('itf', 0, false); return (document.querySelector('#lIdx [data-li="0"]') || {}).className || ''; })() }));
+        star: (document.querySelector('#lArt [data-star="l:foa:0"]') || { getAttribute: () => '' }).getAttribute('aria-pressed') }));
+      await pg.evaluate("lrnOpen('itf',0,false)"); await pg.waitForFunction(() => LESSONS.itf[0].intro !== null && !document.querySelector('#lArt .lpWait'), null, { timeout: 10000 }).catch(() => {});   // its text comes from the server
+      lib.pill = await pg.evaluate(() => (LRN.book === 'itf' && document.querySelector('#lIdx [data-li="0"]') || {}).className || '');
       ok(lib.at === 'foa:0' && lib.note === NOTE_L && lib.open && lib.star === 'true' && /dn/.test(lib.pill), `R011 ${T}: atlas-lrn read: the Lessons tab reopens the last lesson foa:0 with its old note and star; itf:0 shows ✓ ${JSON.stringify(lib)}`);
       await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(400);
       const c7 = await pg.evaluate(() => ({ st: c7State('lesson', 'E001'), body: !!document.querySelector('#lArt .c7l .lbody'), note: (document.querySelector('#lArt .lnotebox textarea[data-note="l:c7e:0"]') || {}).value || '', pill: (document.querySelector('#lIdx [data-li="0"]') || {}).className || '' }));

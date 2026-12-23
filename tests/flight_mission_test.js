@@ -16,7 +16,7 @@
 //   - free flight: a flight with the engine running goes into the logbook at «خروج» (mission "free")
 //   - the phone on its side: the top bar clear of the yoke pad and the levers, the debrief inside the screen; upright, the rotate
 //     message over a mission (the flight stopped), turned again the mission goes on
-//   - a visitor: four locks with /account/?buy=1, the mission addresses stay on the start screen, __flight.mission.start refused,
+//   - a visitor: four locks with the link to the code box, the mission addresses stay on the start screen, __flight.mission.start refused,
 //     no /api/cockpit/1, and no run of the paid game texts in the page or in any file it loaded (read from
 //     content/c172/cockpit-modes.json at run time and compared, never printed)
 //   Phase 6, core 2 (decisions ق177–ق179), flown by the hook test pilot (tests/lib/page_pilot.cjs: the switches by
@@ -798,8 +798,8 @@ const unescaped = (t) => t.replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.from
     const pg = await open({ w: 1280, h: 800, paid: false, hash: '#mission-m0_walkaround' });
     await pg.waitForSelector('.fl-mlock', { timeout: 30000 });
     const v = await ev(pg, () => ({ hash: location.hash, locks: [...document.querySelectorAll('.fl-start .locked a')].map((a) => a.getAttribute('href')), cards: [...document.querySelectorAll('.fl-start .card h3')].map((h) => h.textContent.trim()), start: window.__flight.mission.start('m0_walkaround'), screen: window.__flight.screen }));
-    ok(v.hash === '' && v.locks.length === 4 && v.locks.every((h) => h === '/account/?buy=1') && v.cards.length === 5 && !v.start && v.screen === 'start',
-      `${tag}: #mission-… back to the start screen, ${v.locks.length} locks → /account/?buy=1, __flight.mission.start refused`);
+    ok(v.hash === '' && v.locks.length === 4 && v.locks.every((h) => h === '/account/?next=%2Fc172%2Fflight%2F#code') && v.cards.length === 5 && !v.start && v.screen === 'start',
+      `${tag}: #mission-… back to the start screen, ${v.locks.length} locks → the code box, __flight.mission.start refused`);
     for (const h of ['#missions', '#logbook', '#play-m0_walkaround']) {
       await ev(pg, (x) => { location.hash = x; }, h);
       await pg.waitForTimeout(400);

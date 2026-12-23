@@ -51,6 +51,7 @@ step pool    10 'node tests/ai_function_test.mjs'
 step pool    10 'node tests/account_test.mjs'
 step pool    15 'node tests/codes_test.mjs'   # activation codes (config/access.json: no payment, no free lesson): sign up, right / wrong / used / revoked / expired code, limits, races, the owner's panel, the tries log
 step pool    60 'node tests/acct_page_test.js'
+step pool   100 'node tests/codes_page_test.mjs'   # the codes from end to end in a browser with the real server functions: the owner makes one, a student signs up, wrong / right / used / revoked code, the tries limit, a batch
 step pool    90 'node tests/c172_test.js'
 step pool   300 'node tests/c172_app_test.js'   # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
 step first   10 'node tools/pages/review_book.mjs'   # the owner's private review copy (local only, never deployed): the labs test opens its app

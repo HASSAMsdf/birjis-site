@@ -184,10 +184,10 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   ok(sb.blocked && sb.n >= 60 && sb.std && !pg._errs.length, `cockpit: with storage blocked it starts and switches to the 2017–2022 standby instruments ${JSON.stringify(sb)} ${pg._errs.join(' | ')}`);
   await pg.close();
   // the paid mode texts are not in the page (content/c172/cockpit-modes.json → GET /api/cockpit/1): signed out, the lock box and no request;
-  // refused (402), «نصوص هذا الوضع للمشتركين» with a retry while the sliders and failure buttons still work; the retry loads the checklist
+  // refused (402), «نصوص هذا الوضع لم تصل بعد» with a retry while the sliders and failure buttons still work; the retry loads the checklist
   pg = await page(); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));
   await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
-  const lk = []; for (const m of ['check', 'sim', 'fail']) { await pg.evaluate((m) => __ck.setMode(m), m); lk.push(/للمشتركين في قسم سيسنا 172/.test(await pg.textContent('#ckMode')) && !(await pg.$('#ckNext, .sims, [data-f]'))); }
+  const lk = []; for (const m of ['check', 'sim', 'fail']) { await pg.evaluate((m) => __ck.setMode(m), m); lk.push(/يحتاج كود تفعيل[\s\S]*سيسنا 172/.test(await pg.textContent('#ckMode')) && !!(await pg.$('#ckMode a[href="/account/?next=%2Fc172%2Fcockpit%2F#code"]')) && !(await pg.$('#ckNext, .sims, [data-f]'))); }
   ok(lk.every(Boolean) && pg._ck === 0, `cockpit: signed out, check, sim and fail show the lock box and the page never asks for the texts (${lk}, ${pg._ck} requests)`);
   pg._errs.forEach((e) => fails.push('cockpit signed out: ' + e)); await pg.close();
   pg = await page({ ckSt: 402 }); await pg.goto(U + '/c172/cockpit/'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(300);
@@ -196,41 +196,43 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   await pg.evaluate('__ck.setMode("sim")'); const ns = await pg.evaluate('({t:document.querySelector("#ckMode").textContent, sl:document.querySelectorAll(".sims input[type=range]").length})');
   await pg.evaluate('__ck.setMode("fail")'); await pg.evaluate(() => document.querySelector('[data-f="alt_static"]').click());
   const nf = await pg.evaluate('({t:document.querySelector("#ckMode").textContent, out:document.querySelector("#failOut").textContent, on:document.querySelector("[data-f=alt_static]").getAttribute("aria-pressed")})');
-  ok(/نصوص هذا الوضع للمشتركين/.test(no.t) && !no.next && no.retry && /نصوص هذا الوضع للمشتركين/.test(ns.t) && ns.sl === 6 && !/حرّك المنزلقات/.test(ns.t) && /نصوص هذا الوضع للمشتركين/.test(nf.t) && nf.out === '' && nf.on === 'true',
-    `cockpit: refused (402), check shows «نصوص هذا الوضع للمشتركين» and a retry; sim keeps its six sliders and fail its buttons, without the texts ${JSON.stringify([no.next, no.retry, ns.sl, nf.out, nf.on])}`);
+  ok(/نصوص هذا الوضع لم تصل بعد/.test(no.t) && !no.next && no.retry && /نصوص هذا الوضع لم تصل بعد/.test(ns.t) && ns.sl === 6 && !/حرّك المنزلقات/.test(ns.t) && /نصوص هذا الوضع لم تصل بعد/.test(nf.t) && nf.out === '' && nf.on === 'true',
+    `cockpit: refused (402), check shows «نصوص هذا الوضع لم تصل بعد» and a retry; sim keeps its six sliders and fail its buttons, without the texts ${JSON.stringify([no.next, no.retry, ns.sl, nf.out, nf.on])}`);
   { let open; pg._ckSt = 200; pg._ckGate = new Promise((o) => (open = o)); await pg.evaluate('__ck.setMode("check")'); await pg.evaluate(() => document.querySelector('[data-ckretry]').click()); await pg.waitForTimeout(150);
     const wait = await pg.evaluate('!!document.querySelector("#ckWait")'); open(); await pg.waitForSelector('#ckNext', { timeout: 5000 }).catch(() => {});
     const got = await pg.evaluate('({next:!!document.querySelector("#ckNext"), t:document.querySelector("#ckMode").textContent})');
     ok(wait && got.next && /الخطوة 1 من 20/.test(got.t) && pg._ck === 2, `cockpit: the retry shows «جارٍ تحميل…» and then the checklist (${wait}, ${got.next}, ${pg._ck} requests)`); }
   pg._errs.forEach((e) => fails.push('cockpit refused: ' + e)); await pg.close();
-  // ---- account page («حسابي»): entitlements, renewal, prices in USD and IQD, reminder, code box, journey, payments
-  pg = await page(); await pg.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: ['mock'],
-    ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z', source: 'mock' } }, notices: [{ section_id: 1, days_left: 7, expires_at: '2027-12-01T00:00:00Z' }], progress: {}, payments: [{ ref: 'BRJ-X', section_id: 1, provider: 'mock', amount: 15000, currency: 'IQD', status: 'paid', created_at: '2026-12-01T00:00:00Z' }],
-    sections: [{ id: 1, name_ar: 'سيسنا 172', summary_ar: 'وقمرة G1000 NXi-style وكلاسيكية، وA-1-B.', price_usd: 10, price_iqd: 15000, sales_enabled: true }, { id: 2, name_ar: 'بوينغ 737', summary_ar: 'x', price_usd: 15, price_iqd: 0, sales_enabled: false }, { id: 3, name_ar: 'إيرباص A380 وبوينغ 747', summary_ar: 'x', price_usd: 20, price_iqd: 22000, sales_enabled: true, ready: false }] }) }));
-  await pg.goto(U + '/account/'); await pg.waitForTimeout(1500); const acc = await pg.textContent('#account');
-  ok(/مفعّل حتى/.test(acc) && /جدّد سنة/.test(acc) && /\$10/.test(acc) && /15,000 IQD/.test(acc), 'account: entitlement, renewal button, USD and IQD price');
-  ok(/تذكير التجديد/.test(acc) && /كود التفعيل|BRJS/.test(await pg.innerHTML('#account')) && /رحلتي/.test(acc) && /مدفوع/.test(acc), 'account: reminder, code box, journey, payment history');
-  ok(/البيع غير مفتوح/.test(acc), 'account: a section not on sale says so');
-  { const sum = await pg.textContent('#account [data-sec="1"] p.muted'); ok(/G1000 NXi\u2011style/.test(sum) && /A\u20111\u2011B/.test(sum) && !/\w-\w/.test(sum), 'account: a model name in a section summary does not break at its hyphen (U+2011, also «A-1-B»)'); }
-  ok(/قريباً/.test(await pg.textContent('#account [data-sec="3"]')) && !(await pg.$('[data-buy="3"]')) && !!(await pg.$('[data-buy="1"]')), 'account: a section on sale but not ready (R080) shows «قريباً» and no buy button'); pg._errs.forEach((e) => fails.push('account: ' + e)); await pg.close();
-  // ---- the code box (answers mocked; the server side is in test:security): the owner's line, a used or wrong code, a prepaid code, the owner code
-  { const acct = async (owner) => { const p = await page(); await p.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', providers: [], ent: {}, notices: [], payments: [], sections: [] }) }));
-      if (owner) await p.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, admin: true, owner: true }, config: {} }) }));
-      p._rd = { st: 400, j: { error: 'used' } }; await p.route('**/api/redeem', (r) => r.fulfill({ status: p._rd.st, contentType: 'application/json', body: JSON.stringify(p._rd.j) }));
-      await p.goto(U + '/account/'); await p.waitForSelector('#redeem'); return p; };
-    const send = async (p, st, j) => { p._rd = { st, j }; await p.evaluate(() => { document.querySelector('#redeemOut').textContent = ''; }); await p.fill('#redeem input[name=code]', 'BRJ-AAAAA-BBBBB-CCCCC-DDDDD');
-      await p.click('#redeem button'); await p.waitForFunction(() => document.querySelector('#redeemOut').textContent !== ''); return p.textContent('#redeemOut'); };
-    const iso = '2027-12-03T10:00:00.000Z', iso2 = '2028-01-02T10:00:00.000Z';
-    pg = await acct(true); ok(/صاحب الموقع: صلاحيات كاملة/.test(await pg.textContent('#account')) && !!(await pg.$('#account a[href="/admin/"]')), 'account: the site owner sees «صاحب الموقع: صلاحيات كاملة» and a link to the admin page');
-    const tu = await send(pg, 400, { error: 'used' }), ti = await send(pg, 400, { error: 'invalid' }), ty = await send(pg, 400, { error: 'already_yours' });
-    ok(/مستخدم من قبل/.test(tu) && /غير صحيح/.test(ti) && /مفعّل على حسابك/.test(ty), `account: used / wrong / already mine say so («${tu}» «${ti}» «${ty}»)`);
-    const t3 = await send(pg, 200, { ok: true, kind: 'sections', sections: [1, 2, 3], days: 365, expires_at: { 1: iso, 2: iso, 3: iso } });
-    ok(/^تم! تفعّلت الأقسام الثلاثة حتى .*2027\.$/.test(t3) && !/[٠-٩]/.test(t3), `account: a prepaid code for the three sections, with the server's date in Western digits («${t3}»)`); pg._errs.forEach((e) => fails.push('code box: ' + e)); await pg.close();
-    pg = await acct(false); const to = await send(pg, 200, { ok: true, kind: 'owner', owner: true }); ok(to === 'تم! حسابك صار حساب صاحب الموقع: صلاحيات كاملة.', `account: the owner code («${to}»)`);
-    ok(!/صاحب الموقع: صلاحيات كاملة/.test(await pg.textContent('#account').then((t) => t.replace(to, ''))), 'account: an ordinary account has no owner line'); await pg.close();
-    pg = await acct(false); const t2 = await send(pg, 200, { ok: true, kind: 'sections', sections: [1, 2], days: 365, expires_at: { 1: iso2, 2: iso } });
-    ok(/^تم! تفعّلت الأقسام: سيسنا 172 حتى .*2028، بوينغ 737 حتى .*2027\.$/.test(t2), `account: two sections with different end dates are listed by name («${t2}»)`);
-    await pg.close(); pg = await acct(false); const tv = await send(pg, 200, { ok: true, section_id: 2, expires_at: iso }); ok(/^تم! تفعّل قسم بوينغ 737 حتى .*2027\.$/.test(tv), `account: an ordinary voucher reads as before («${tv}»)`); pg._errs.forEach((e) => fails.push('code box: ' + e)); await pg.close(); }
+  // ---- account page («حسابي»): what is open and until when, what ended, what needs a code, the reminder, the journey; no price or subscription
+  const PAYWORDS = /\$|IQD|دينار|اشترك|اشتراك|مشترك|جدّد|زين كاش|طريقة الدفع|مدفوع/;
+  const SECS = [{ id: 1, name_ar: 'سيسنا 172', path: '/c172', summary_ar: 'وقمرة G1000 NXi-style وكلاسيكية، وA-1-B.', ready: false }, { id: 2, name_ar: 'بوينغ 737', path: '/b737', summary_ar: 'x' }, { id: 3, name_ar: 'إيرباص A380 وبوينغ 747', path: '/a380-b747', summary_ar: 'x' }];
+  const acctPage = async (body, user) => { const p = await page(); p._acc = body; await p.route('**/api/account', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 't@example.com', name: '', ent: {}, notices: [], progress: {}, sections: SECS, ...p._acc }) }));
+    if (user) await p.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ...user }, config: {} }) }));
+    p._rd = { st: 400, j: { error: 'used' } }; await p.route('**/api/redeem', (r) => r.fulfill({ status: p._rd.st, contentType: 'application/json', body: JSON.stringify(p._rd.j) }));
+    await p.goto(U + '/account/'); await p.waitForSelector('#redeem'); return p; };
+  pg = await acctPage({ ent: { 1: { live: true, expires_at: '2027-12-01T00:00:00Z' }, 2: { live: true, forever: true, expires_at: '9999-12-31T00:00:00.000Z' }, 3: { live: false, expires_at: '2026-05-01T00:00:00Z' } }, notices: [{ section_id: 1, days_left: 7, expires_at: '2027-12-01T00:00:00Z' }] });
+  { const acc = await pg.innerText('#account'), sec = (n) => pg.innerText(`#account [data-sec="${n}"]`);
+    ok(/مفتوح حتى .*2027/.test(await sec(1)) && /مفتوح على حسابك/.test(await sec(2)) && !/9999/.test(acc) && /انتهى في .*2026/.test(await sec(3)) && !PAYWORDS.test(await pg.innerText('body')), 'account: open until a date, open for ever, ended; no price, no subscription, no payment');
+    ok(/ينقفل بعد 7 أيام/.test(acc) && /اطلب كوداً جديداً/.test(acc) && /كود التفعيل/.test(acc) && /رحلتي/.test(acc) && !!(await pg.$('#account [data-sec="1"] a[href="/c172/"]')) && !(await pg.$('#account [data-sec="3"] a')), 'account: the reminder, the code box, the journey, a link into an open section only');
+    ok(/قيد المراجعة/.test(await sec(1)) && !/قيد المراجعة/.test(await sec(2)), 'account: a section whose lessons are not published yet says so');
+    const sum = await pg.textContent('#account [data-sec="1"] p.muted'); ok(/G1000 NXi\u2011style/.test(sum) && /A\u20111\u2011B/.test(sum) && !/\w-\w/.test(sum), 'account: a model name in a section summary does not break at its hyphen (U+2011, also «A-1-B»)'); }
+  pg._errs.forEach((e) => fails.push('account: ' + e)); await pg.close();
+  // ---- the code box (answers mocked; the server side: tests/codes_test.mjs, the whole way: tests/codes_page_test.mjs): each refusal in words, and
+  // the success lines of an activation code, a prepaid code and the owner code, on a page drawn again with what is open now
+  { const send = async (p, st, j, acc) => { p._rd = { st, j }; if (acc) p._acc = acc; await p.evaluate(() => { document.querySelector('#redeemOut').textContent = ''; document.querySelector('#codeDone')?.remove(); }); await p.fill('#redeem input[name=code]', 'BRJS-AAAA-BBBB-CCCC');
+      await p.click('#redeem button'); await p.waitForFunction(() => document.querySelector('#codeDone') || document.querySelector('#redeemOut').textContent !== ''); return p.evaluate(() => (document.querySelector('#codeDone strong') || document.querySelector('#redeemOut')).textContent); };
+    const iso = '2027-12-03T10:00:00.000Z', iso2 = '2028-01-02T10:00:00.000Z', F = '9999-12-31T00:00:00.000Z', said = {};
+    pg = await acctPage({}); for (const e of ['invalid', 'used', 'revoked', 'expired', 'already_yours', 'already_open', 'not_configured', 'signin', 'server']) said[e] = await send(pg, 400, { error: e });
+    ok(/غلط/.test(said.invalid) && /حساب ثاني/.test(said.used) && /ملغي/.test(said.revoked) && /انتهت مدة/.test(said.expired) && /مفعّل على حسابك من قبل/.test(said.already_yours) && /ما استعملنا هذا الكود/.test(said.already_open) && /غير مفعّلة بعد/.test(said.not_configured) && /سجّل الدخول/.test(said.signin) && /تعذّر التفعيل/.test(said.server) && new Set(Object.values(said)).size === 9,
+      `account: each refusal has its own words ${JSON.stringify(said)}`);
+    const l2 = await send(pg, 400, { error: 'invalid', left: 2 }), l0 = await send(pg, 400, { error: 'invalid', left: 0 }), sl = await send(pg, 429, { error: 'slow_down', retry_min: 12 }); ok(/باقي لك محاولتين/.test(l2) && /آخر محاولة/.test(l0) && /انتظر 12 دقيقة/.test(sl), `account: the tries left and the wait («${l2}» «${l0}» «${sl}»)`);
+    const OPEN1 = { ent: { 1: { live: true, forever: true, expires_at: F } } }, t1 = await send(pg, 200, { ok: true, kind: 'code', section_id: 1, sections: [1], expires_at: F, forever: true }, OPEN1);
+    ok(t1 === 'تم! انفتح قسم سيسنا 172 على حسابك.' && /مفتوح على حسابك/.test(await pg.innerText('[data-sec="1"]')) && (await pg.evaluate(() => document.activeElement.id)) === 'codeDone', `account: an activation code for ever: «${t1}», the section shows open, the answer has the focus`);
+    const t3 = await send(pg, 200, { ok: true, kind: 'sections', sections: [1, 2, 3], days: 365, expires_at: { 1: iso, 2: iso, 3: iso } }); ok(/^تم! انفتحت الأقسام الثلاثة على حسابك حتى .*2027\.$/.test(t3) && !/[٠-٩]/.test(t3), `account: a prepaid code for the three sections, with the server's date in Western digits («${t3}»)`);
+    const t2 = await send(pg, 200, { ok: true, kind: 'sections', sections: [1, 2], days: 365, expires_at: { 1: iso2, 2: iso } }); ok(/^تم! انفتحت الأقسام: سيسنا 172 حتى .*2028، بوينغ 737 حتى .*2027\.$/.test(t2), `account: two sections with different end dates are listed by name («${t2}»)`);
+    const tv = await send(pg, 200, { ok: true, section_id: 2, expires_at: iso }); ok(/^تم! انفتح قسم بوينغ 737 على حسابك حتى .*2027\.$/.test(tv), `account: an ordinary old voucher («${tv}»)`);
+    ok(!(await pg.$('#account a[href="/admin/"]')), 'account: an ordinary account has no link to the panel'); const to = await send(pg, 200, { ok: true, kind: 'owner', owner: true }); ok(to === 'تم! حسابك صار حساب صاحب الموقع: صلاحيات كاملة.', `account: the owner code («${to}»)`); pg._errs.forEach((e) => fails.push('code box: ' + e)); await pg.close();
+    pg = await acctPage({}, { admin: true, owner: true }); ok(!!(await pg.$('#account a[href="/admin/"]')), 'account: the site owner sees a link to the codes panel'); pg._errs.forEach((e) => fails.push('code box: ' + e)); await pg.close(); }
   // ---- L1: after a sign-in, ?next= goes only to a path on this site (a backslash or a tab makes a browser read another host)
   for (const [q, want] of [['/%5Cevil.example/', '/account/'], ['/%09/evil.example/', '/account/'], ['/about/', '/about/']]) {
     pg = await page(); await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":null,"config":{}}' }));

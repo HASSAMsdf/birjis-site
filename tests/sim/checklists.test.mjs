@@ -513,7 +513,7 @@ test("own words: no run of six words in a row shared with the G1000 guides on di
 });
 
 // ---------------------------------------------------------------------------------------------------- 5. the Arabic panel
-test("chk_panel: a subscriber note for free users, the Arabic lines with the check marks for subscribers", () => {
+test("chk_panel: a note on the code for a visitor, the Arabic lines with the check marks for an open section", () => {
   const tx = stubTexts();
   const u = onPage("2017-2022", tx);
   const mfd = { id: "mfd" }, sk = (lbl) => ({ id: `mfd_softkey_${u.labels().indexOf(lbl) + 1}` });
@@ -522,7 +522,7 @@ test("chk_panel: a subscriber note for free users, the Arabic lines with the che
   assert.equal(panelFor(sk("CHKLIST"), u.s), true);
   assert.equal(panelFor({ id: "mfd_ent" }, u.s), false, "ENT belongs to the panel only on the checklist page");
   const free = checklistPanel(mfd, u.s, { paid: false });
-  assert.match(free, /للمشتركين/); assert.match(free, /NO CHECKLIST FILE/);
+  assert.match(free, /تنفتح بكود قسم سيسنا 172/); assert.match(free, /NO CHECKLIST FILE/);
   assert.match(checklistPanel(mfd, u.s, { paid: true, texts: null, loading: true }), /جارٍ تحميل/);
   u.soft("CHKLIST"); toItems(u);
   u.press("mfd_ent");

@@ -875,7 +875,7 @@ async function mfdChk(pg) {
     await pv.click('[data-enter]'); await pv.waitForFunction('window.__flight.ready', null, { timeout: 60000 });
     const res = {};
     for (const m of ['explore', 'quiz', 'check', 'sim', 'fail']) { await pv.click(`.fl-mtabs [data-m="${m}"]`); await pv.waitForTimeout(100); res[m] = await pv.evaluate(() => ({ locked: !!document.querySelector('.fl-modebox .locked'), buy: (document.querySelector('.fl-modebox .locked a') || {}).getAttribute?.('href') || '' })); }
-    ok(!res.explore.locked && ['quiz', 'check', 'sim', 'fail'].every((m) => res[m].locked && res[m].buy === '/account/?buy=1'), `visitor: explore free, the four others locked with the subscribe link ${JSON.stringify(res)}`);
+    ok(!res.explore.locked && ['quiz', 'check', 'sim', 'fail'].every((m) => res[m].locked && res[m].buy === '/account/?next=%2Fc172%2Fflight%2F#code'), `visitor: explore open, the four others locked with the link to the code box ${JSON.stringify(res)}`);
     // the MFD checklists without a file (a visitor): CHKLIST dim and dead, the page (large FMS knob) says NO CHECKLIST FILE, the card says why
     {
       const m = await mfdChk(pv);
@@ -886,7 +886,7 @@ async function mfdChk(pg) {
       const w = await m.words(), K = await m.K();
       await m.f((id) => window.__flight.card(id), m.key);
       const x = await pv.evaluate(() => (document.querySelector('.fl-card [data-extra]') || {}).textContent || '');
-      ok(k0.label === 'CHKLIST' && !k0.enabled && p0 === 'nav_map' && (await m.page()) === 'checklist' && !K.available && w.includes('NO CHECKLIST FILE') && /للمشتركين/.test(x) && x.includes('NO CHECKLIST FILE'),
+      ok(k0.label === 'CHKLIST' && !k0.enabled && p0 === 'nav_map' && (await m.page()) === 'checklist' && !K.available && w.includes('NO CHECKLIST FILE') && /تنفتح بكود قسم سيسنا 172/.test(x) && x.includes('NO CHECKLIST FILE'),
         `visitor MFD checklists: CHKLIST dim (${k0.enabled}) and dead (${p0}), the page says NO CHECKLIST FILE (${w.filter((t) => /CHECKLIST/.test(t)).join(' | ')}), the card: «${x.slice(0, 60)}…»`);
       await m.f(() => { window.__flight.press('mfd_softkey_10'); for (const id of ['avn_bus1', 'avn_bus2', 'master_alt', 'master_bat']) window.__flight.set(id, 'OFF'); });
     }
@@ -1580,17 +1580,17 @@ async function mfdChk(pg) {
   }
 
   // ---- the modes' texts come only from the server (the picture boards' «تجريبي» rows were this test's own stub): a subscriber whose
-  // /api/cockpit/1 does not answer sees «نصوص هذا الوضع للمشتركين ... لم تصل الآن» with a retry in the checklist, sim and failures modes,
+  // /api/cockpit/1 does not answer sees «نصوص هذا الوضع لم تصل بعد» with a retry in the checklist, sim and failures modes,
   // and no placeholder; after the retry the texts the server sends show
   {
     const pk = await open({ ...DESK, paid: true, ckDown: true });
     await pk.click('[data-enter]'); await pk.waitForFunction('window.__flight.ready', null, { timeout: 60000 }); await pk.waitForTimeout(300);
     const down = {};
-    for (const m of ['check', 'sim', 'fail']) { await pk.evaluate((m) => window.__flight.mode(m), m); await pk.waitForTimeout(250); down[m] = await pk.evaluate(() => { const b = document.querySelector('.fl-modebox'); return { callout: /نصوص هذا الوضع للمشتركين/.test(b.textContent) && /لم تصل الآن/.test(b.textContent), retry: !!b.querySelector('[data-ckretry]'), stub: /تجريبي|Placeholder/.test(document.body.textContent) }; }); }
+    for (const m of ['check', 'sim', 'fail']) { await pk.evaluate((m) => window.__flight.mode(m), m); await pk.waitForTimeout(250); down[m] = await pk.evaluate(() => { const b = document.querySelector('.fl-modebox'); return { callout: /نصوص هذا الوضع لم تصل بعد/.test(b.textContent), retry: !!b.querySelector('[data-ckretry]'), stub: /تجريبي|Placeholder/.test(document.body.textContent) }; }); }
     pk._ckDown = false;
     await pk.evaluate(() => window.__flight.mode('check')); await pk.waitForTimeout(150);
     await pk.click('.fl-modebox [data-ckretry]'); await pk.waitForTimeout(600);
-    const up = await pk.evaluate(() => ({ step: /خطوة تجريبية 1/.test(document.querySelector('.fl-modebox').textContent), callout: /لم تصل الآن/.test(document.querySelector('.fl-modebox').textContent) }));
+    const up = await pk.evaluate(() => ({ step: /خطوة تجريبية 1/.test(document.querySelector('.fl-modebox').textContent), callout: /لم تصل بعد/.test(document.querySelector('.fl-modebox').textContent) }));
     ok(Object.values(down).every((d) => d.callout && d.retry && !d.stub) && up.step && !up.callout && pk._ck >= 2,
       `mode texts: with no answer from the server, the checklist, sim and failures modes say the texts have not come and offer a retry, no placeholder anywhere ${JSON.stringify(down)}; after the retry the server's texts show ${JSON.stringify(up)} (${pk._ck} requests)`);
     ok(!pk._errs.filter((e) => !/503/.test(e)).length, `mode texts: no console or page error but the 503 itself ${pk._errs.slice(0, 3).join(' | ')}`);
