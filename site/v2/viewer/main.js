@@ -163,7 +163,7 @@ function boot() {
 
     // ---- selection, hover, labels
     const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let selected = null, hovered = null;
-    const tag = document.createElement("div"); tag.className = "vlabel"; const labObj = new CSS2DObject(tag); labObj.center.set(0.5, 1.12); labObj.visible = false;   // the name stands over the part, not on it
+    const tag = document.createElement("div"); tag.className = "vlabel"; tag.style.transitionProperty = "none"; /* its place is measured right after it is set: reduced motion gives every element a very short transition */ const labObj = new CSS2DObject(tag); labObj.center.set(0.5, 1.12); labObj.visible = false;   // the name stands over the part, not on it
     scene.add(labObj);
     const menu = (k, v) => { const e = host.querySelector(`.vmore [data-s="${k}"]`); if (e) e.value = v; };   // a menu shows what is on, also when a tour, a click in the picture or reset changed it (choosing the option it already shows would do nothing)
     const partOf = (o) => { while (o && !o.userData.part_id) o = o.parent; return o; };
