@@ -157,6 +157,239 @@
     "الطائرات الحديثة تحسب 'الأداء الفعلي' ACTUAL NAV PERFORMANCE وتعرضه، وتنبه حين يتجاوز RNP المطلوب.",
     "السرعة 0.3 ماخ"
    ]
+  },
+  "nav:6": {
+   "en": [
+    [
+     "الشمال المغناطيسي غير الشمال الحقيقي: الفرق هو الانحراف المغناطيسي (variation) ويتغير بالمكان والزمن. المعادن والتيار الكهربائي في الطائرة تضيف انحرافاً آخر (deviation) مكتوباً على بطاقة تحت البوصلة. السلسلة المعروفة: T → V → M → D → C. وبالاتجاه المعاكس تُطرح أو تُضاف الإشارات.",
+     "Magnetic north is not true north: the difference is the magnetic variation, which changes with place and time. Metal and electric current in the aircraft add another error (deviation), written on a card below the compass. The well-known chain is T → V → M → D → C. In the opposite direction the signs are reversed."
+    ],
+    [
+     "مثال السيسنا: على الخريطة مسارك الحقيقي 90° والانحراف المغناطيسي 5° شرقاً، فتطير 85° على مؤشر الاتجاه (بلا ريح). وإذا كان انحراف البوصلة 2° شرقاً فاتبع 83° عليها.",
+     "Cessna example: on the chart your true course is 90° and the variation is 5° east, so you fly 85° on the heading indicator (no wind). If the compass deviation is 2° east, follow 83° on the compass."
+    ],
+    [
+     "H₀ هي المركبة الأفقية عند خط الاستواء المغناطيسي. في هذا النموذج يبقى منها نحو 64% عند خط عرض مغناطيسي 50°.",
+     "H₀ is the horizontal component at the magnetic equator. In this model about 64% of it is left at a magnetic latitude of 50°."
+    ],
+    [
+     "في السيسنا ذات G1000 يقيس مجسّ مغناطيسي (magnetometer) اتجاه المجال وتستعمله وحدة AHRS، فالاتجاه المعروض على الشاشة مغناطيسي.",
+     "In a Cessna with the G1000 a magnetic sensor (magnetometer) measures the direction of the field and the AHRS unit uses it, so the heading shown on the display is magnetic."
+    ],
+    [
+     "في اللوحة الكلاسيكية مؤشر الاتجاه جيروسكوب ينزاح ببطء: أعد ضبطه على البوصلة كل 15 دقيقة تقريباً، وأنت في طيران مستقيم مستوٍ وسرعة ثابتة. وفي اللوحتين تبقى البوصلة احتياطاً لا يحتاج كهرباء.",
+     "On the classic panel the heading indicator is a gyro that drifts slowly: set it to the compass again about every 15 minutes, in straight and level flight at a steady speed. On both panels the compass remains a backup that needs no electricity."
+    ]
+   ],
+   "old": [
+    "الشمال المغناطيسي غير الشمال الحقيقي: الفرق هو الانحراف المغناطيسي (variation) ويتغير بالمكان والزمن. وجود الحديد في الطائرة يضيف انحرافاً آخر (deviation) تقيسه البوصلة. السلسلة المعروفة: T → V → M → D → C. وبالاتجاه المعاكس تُطرح أو تُضاف الإشارات.",
+    "في الطائرات الحديثة يُرجع الاتجاه إلى الشمال الحقيقي بالقصور الذاتي، ويحول إلى المغناطيسي بجدول لخطوط الانحراف."
+   ]
+  },
+  "nav:8": {
+   "en": [
+    [
+     "مثال السيسنا: على 5,500 قدم تصل إلى محطة ارتفاع هوائيها 100 قدم من مسافة نحو 104 أميال بحرية. وكلما انخفضت قصر المدى بشدة: على 1,000 قدم لا يتجاوز نحو 51 ميلاً. فإذا ضعف صوت المحطة وأنت منخفض فقد يكون الصعود هو الحل. ولذلك تتوزع هوائيات الاتصال والملاحة بكثافة قرب المطارات.",
+     "Cessna example: at 5,500 feet you reach a station whose antenna is 100 feet high from about 104 nautical miles. The lower you fly the shorter the range becomes, and quickly: at 1,000 feet it is no more than about 51 miles. So if a station grows faint while you are low, climbing may be the answer. This is why communication and navigation antennas are placed densely near airports."
+    ],
+    [
+     "هذا أقصى مدى تسمح به كروية الأرض. التلال وقدرة المحطة ومداها المنشور قد تجعله أقصر.",
+     "This is the longest range the curve of the Earth allows. Hills, the station's power and its published range may make it shorter."
+    ],
+    [
+     "مدى الاتصال",
+     "Radio range"
+    ],
+    [
+     "الأفق",
+     "Horizon"
+    ],
+    [
+     "الارتفاعات مكبّرة",
+     "Heights enlarged"
+    ],
+    [
+     "اعرض شاشات G1000 على الطائرة",
+     "Show the G1000 displays on the aircraft"
+    ]
+   ],
+   "old": [
+    "طائرة على 35000 قدم تتصل بمحطة ارتفاعها 100 قدم عبر مدى يقارب 250 NM. وكلما انخفضت الطائرة قصر المدى بشدة، فمثلاً عند 1000 قدم لا يتجاوز نحو 60 NM. ولذلك تتوزع هوائيات الاتصال والملاحة بكثافة قرب المطارات."
+   ]
+  },
+  "nav:11": {
+   "en": [
+    [
+     "ثم نقدّر زمن الوصول للنقطة التالية من المسافة المتبقية: ETA = المسافة ÷ G. دقة القياس مهمة: خطأ 10 ثوانٍ يغيّر سرعة السيسنا نحو 6 عقد إذا كانت المسافة بين النقطتين 5 أميال بحرية، وأقل من عقدتين إذا كانت 20 ميلاً. لذلك تفضّل نقاط متباعدة نسبياً.",
+     "Then we estimate the time of arrival at the next point from the distance remaining: ETA = distance ÷ G. The accuracy of the timing matters: an error of 10 seconds changes the Cessna's speed by about 6 knots if the two points are 5 nautical miles apart, and by less than 2 knots if they are 20 miles apart. So points fairly far apart are preferred."
+    ],
+    [
+     "مثال السيسنا: على 8,500 قدم وبقدرة 75% سرعتها الحقيقية نحو 124 عقدة. قطعت 20 ميلاً بحرياً في 11 دقيقة، فسرعتها الأرضية 109 عقد، أي أن الريح الأمامية نحو 15 عقدة، و100 ميل باقية تحتاج 55 دقيقة.",
+     "Cessna example: at 8,500 feet and 75% power its true airspeed is about 124 knots. It covered 20 nautical miles in 11 minutes, so its ground speed is 109 knots: the headwind is about 15 knots, and the remaining 100 miles need 55 minutes."
+    ],
+    [
+     "هل القياس معقول؟",
+     "Is the measurement sensible?"
+    ],
+    [
+     "راجع التوقيت والنقطتين",
+     "Check the timing and the two points"
+    ],
+    [
+     "القياس يعتمد على سرعة حقيقية دقيقة وعلى أن المسار مستقيم. G1000 يعرض السرعة الأرضية من GPS والسرعة الحقيقية معاً، وفي اللوحة الكلاسيكية تحسب الحقيقية من السرعة المؤشرة والارتفاع والحرارة.",
+     "The measurement relies on an accurate true airspeed and on a straight track. The G1000 shows both the GPS ground speed and the true airspeed; on the classic panel you work out the true airspeed from the indicated speed, the altitude and the temperature."
+    ],
+    [
+     "تُستخدم هذه الطريقة في التدريب وفي حالات الاحتياط عند تعطل أجهزة الملاحة. ومعيار الاختبار الأمريكي للطيار الخاص أن تصل نقاط الطريق ضمن 5 دقائق من الزمن المحسوب.",
+     "This method is used in training and as a backup when navigation equipment fails. The American private pilot test standard is to reach the checkpoints within 5 minutes of the calculated time."
+    ],
+    [
+     "إذا اختلفت السرعة الأرضية عن الحقيقية بأكثر من 40 عقدة ينبّهك المختبر: قد تكون الريح قوية فعلاً، لكن الغالب خطأ في النقطة أو في التوقيت.",
+     "If the ground speed differs from the true airspeed by more than 40 knots the lab warns you: the wind may really be strong, but more often a point or the timing is wrong."
+    ]
+   ],
+   "pat": [
+    [
+     "خطأ ±{0} s يعطي ±{1} kt",
+     "±{0} s of error gives ±{1} kt"
+    ],
+    [
+     "ريح أمامية {0} kt · ETA {1} min",
+     "Headwind {0} kt · ETA {1} min"
+    ],
+    [
+     "ريح خلفية {0} kt · ETA {1} min",
+     "Tailwind {0} kt · ETA {1} min"
+    ]
+   ],
+   "old": [
+    "ثم نقدّر زمن الوصول للنقطة التالية من المسافة المتبقية: ETA = المسافة ÷ G. يتأثر هذا بدقة القياس: خطأ ثوانٍ قليلة في الزمن بين النقطتين قد يعطي خطأ بعشرات العقد إذا كان الزمن قصيراً، لذلك تفضّل نقاط متباعدة نسبياً.",
+    "القياس يعتمد على سرعة حقيقية دقيقة وعلى أن المسار مستقيم. أنظمة اليوم تعطي G من القصور الذاتي أو GPS مباشرة.",
+    "تُستخدم هذه الطريقة في التدريب وفي حالات الاحتياط عند تعطل أجهزة الملاحة."
+   ]
+  },
+  "nav:12": {
+   "en": [
+    [
+     "تزداد مسافة الاستباق بزيادة السرعة وبزيادة زاوية التغيير. لهذا يحسب جهاز الملاحة نقطة بدء الدوران مسبقاً. ولو تأخر الدوران لتجاوزت الطائرة المسار الجديد وخرجت عن الممر.",
+     "The lead distance grows with speed and with the angle of the change. That is why the navigator works out the start of the turn in advance. If the turn were late, the aircraft would overshoot the new course and leave the corridor."
+    ],
+    [
+     "مثال السيسنا: بسرعة 110 عقد وميل 17° تدور بالمعدل القياسي، أي 3° في الثانية. لتغيير المسار 70° تبدأ الدوران قبل النقطة بنحو 0.4 ميل بحري. وتظهر رسالة الانعطاف في G1000 قبل النقطة بنحو نصف ميل، فتكون جاهزاً.",
+     "Cessna example: at 110 knots with 17° of bank it turns at the standard rate, 3° per second. For a course change of 70° you begin the turn about 0.4 nautical mile before the point. The G1000's turn message appears about half a mile before the point, so you are ready."
+    ],
+    [
+     "اقتراب (70 عقدة)",
+     "Approach (70 knots)"
+    ],
+    [
+     "إبحار (124 عقدة)",
+     "Cruise (124 knots)"
+    ],
+    [
+     "الريح تغيّر شكل القوس على الأرض، فيلزم تعديل الميل أثناء الدوران. هنا الريح صفر، فالسرعة الأرضية تساوي السرعة الحقيقية.",
+     "Wind changes the shape of the arc over the ground, so the bank has to be adjusted during the turn. Here the wind is zero, so ground speed equals true airspeed."
+    ],
+    [
+     "يبدأ الدوران في هذا الرسم بميله الكامل فوراً. في الواقع يحتاج الدخول في الميل ثواني، فابدأ قبل النقطة المحسوبة بقليل.",
+     "In this drawing the turn starts at full bank at once. In reality rolling into the bank takes seconds, so begin a little before the calculated point."
+    ]
+   ],
+   "old": [
+    "تزداد مسافة الاستباق بزيادة السرعة وبزيادة زاوية التغيير. لهذا يحسب نظام إدارة الطيران الدوران مسبقاً. ولو تأخر الدوران لتجاوزت الطائرة المسار الجديد وخرجت عن الممر. ويتضمن التصميم تحديد أقصى ميل (نحو 25°) لراحة الركاب.",
+    "الريح تغيّر المسار الأرضي للقوس، فيصحح النظام الميل أثناء الدوران. هنا ريح صفر."
+   ]
+  },
+  "nav:13": {
+   "en": [
+    [
+     "يحذّر نظام الاقتراب من الأرض (TAWS/GPWS) الطيار حين يكون معدل النزول مرتفعاً بالنسبة للارتفاع أو تقترب الطائرة من تضاريس. السؤال العملي: هل يكفي الارتفاع المتبقي للتعافي؟ يحتاج الطيار وقتاً ليتفاعل (تأخر الاستجابة)، ثم تحتاج الطائرة وقتاً لتحويل النزول إلى صعود.",
+     "A ground proximity system (TAWS/GPWS) warns the pilot when the descent rate is high for the height, or when the aircraft is getting close to terrain. The practical question: is the remaining height enough to recover? The pilot needs time to react (the response delay), and then the aircraft needs time to turn the descent into a climb."
+    ],
+    [
+     "مثال السيسنا: تنزل 700 قدم في الدقيقة وتتأخر 3 ثوانٍ، فيضيع 35 قدماً أثناء التأخر و4 أقدام فقط في القوس. في الطائرة الخفيفة أكثر الضياع من التأخر، فسرعة استجابتك أهم من شدة السحب. وعند 2,000 قدم في الدقيقة تضيع 100 قدم قبل أن تبدأ المناورة.",
+     "Cessna example: descending at 700 feet per minute with a delay of 3 seconds, you lose 35 feet in the delay and only 4 feet in the arc. In a light aircraft most of the loss comes from the delay, so a quick response matters more than a hard pull. At 2,000 feet per minute, 100 feet are gone before the manoeuvre begins."
+    ],
+    [
+     "السرعة المؤشرة",
+     "Indicated airspeed"
+    ],
+    [
+     "الجناح ينهار أولاً",
+     "The wing stalls first"
+    ],
+    [
+     "السرعة لا تكفي لهذا الحمل",
+     "Too slow for this load"
+    ],
+    [
+     "أعلى حمل ممكن",
+     "Highest possible load factor"
+    ],
+    [
+     "ما يحدّه",
+     "What limits it"
+    ],
+    [
+     "حد الهيكل",
+     "Structural limit"
+    ],
+    [
+     "هذا الحساب لإيقاف النزول فقط، ولا يكفي لتجاوز تلّ أمامك: صعود السيسنا نحو 730 قدماً في الدقيقة عند مستوى البحر، ويقل مع الارتفاع والحرارة. اختر قبل الرحلة ارتفاعاً يبقيك فوق التضاريس.",
+     "This calculation is only for stopping the descent; it is not enough to clear a hill ahead. The Cessna climbs at about 730 feet per minute at sea level, and less as altitude and temperature rise. Before the flight choose an altitude that keeps you above the terrain."
+    ],
+    [
+     "أعلى حمل محسوب للوزن 2,550 رطلاً والقلابات مرفوعة: مربع نسبة السرعة المصحّحة إلى سرعة الانهيار 53 عقدة، وحد الهيكل 3.8 g. السحب القوي بسرعة بطيئة يعني انهياراً قرب الأرض.",
+     "The highest load factor is worked out for 2,550 pounds with the flaps up: the square of the ratio of calibrated airspeed to the stall speed of 53 knots, with the structural limit at 3.8 g. A hard pull at a low speed means a stall close to the ground."
+    ],
+    [
+     "خريطة التضاريس في G1000 تلوّن الأرض بالأحمر إذا كانت أعلى منك أو تحتك بأقل من 100 قدم، وبالأصفر حتى 1,000 قدم تحتك. هي عرض للمساعدة وليست إنذاراً. ونظام TAWS بالصوت ليس في كل سيسنا: راجع تجهيزات طائرتك.",
+     "The G1000's terrain map colours the ground red if it is above you or less than 100 feet below you, and yellow down to 1,000 feet below you. It is a display to help you, not a warning. A TAWS with voice alerts is not in every Cessna: check your aircraft's equipment."
+    ],
+    [
+     "عند إنذار PULL UP لا تبحث عن السبب: نفّذ فوراً مناورة الإنقاذ المكتوبة في دليل طائرتك.",
+     "On a PULL UP warning do not look for the reason: carry out at once the escape manoeuvre written in your aircraft's manual."
+    ],
+    [
+     "h₁ تزيد مع v_z، وh₂ تزيد مع مربعه.",
+     "h₁ grows with v_z, and h₂ with its square."
+    ],
+    [
+     "اعرض شاشات G1000 على الطائرة",
+     "Show the G1000 displays on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "{0} kt (القوس الأصفر)",
+     "{0} kt (yellow arc)"
+    ],
+    [
+     "يضيع في التأخر {0} ft",
+     "Lost in the delay {0} ft"
+    ],
+    [
+     "وفي القوس {0} ft",
+     "and in the arc {0} ft"
+    ],
+    [
+     "لا يكفي: ينقص {0} ft",
+     "Too low by {0} ft"
+    ],
+    [
+     "هامش خطر: {0} ft",
+     "Dangerous margin: {0} ft"
+    ],
+    [
+     "يكفي: الهامش {0} ft",
+     "Enough: margin {0} ft"
+    ]
+   ],
+   "old": [
+    "يحذّر نظام الاقتراب من الأرض (TAWS/GPWS) الطاقم حين يكون معدل النزول مرتفعاً بالنسبة للارتفاع أو تقترب الطائرة من تضاريس. السؤال العملي: هل يكفي الارتفاع المتبقي للتعافي؟ تحتاج الطائرة وقتاً لتتفاعل الطاقم (تأخر استجابة) ثم لتحويل النزول إلى صعود.",
+    "عند إنذار 'PULL UP' يطبّق الطاقم المناورة المعتمدة فوراً، وتدريبات المحاكاة تقيس زمن الاستجابة.",
+    "h₂ تتناسب مع v_z²."
+   ]
   }
  }
 }

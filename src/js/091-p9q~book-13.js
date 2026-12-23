@@ -140,17 +140,21 @@ LK("nav",{
 LK("nav",{
   ar:"البوصلة: الاتجاه الحقيقي والمغناطيسي وزاوية الميل", en:"True, magnetic and compass headings; magnetic dip",
   alt:"وردة بوصلة فيها الشمال الحقيقي والمغناطيسي والاتجاه، ومنحنى زاوية ميل المجال المغناطيسي مع خط العرض",
-  intro:["الشمال المغناطيسي غير الشمال الحقيقي: الفرق هو الانحراف المغناطيسي (variation) ويتغير بالمكان والزمن. وجود الحديد في الطائرة يضيف انحرافاً آخر (deviation) تقيسه البوصلة. السلسلة المعروفة: T → V → M → D → C. وبالاتجاه المعاكس تُطرح أو تُضاف الإشارات.",
-         "القاعدة: الشرق أقل والغرب أكثر عند الانتقال من الحقيقي إلى المغناطيسي: M = T − Var_E. أما ميل المجال المغناطيسي I فيجعل الإبرة تميل نحو الأرض: tan I = 2 tan φ_m، حيث φ_m خط العرض المغناطيسي. وهذا يضعف المركّبة الأفقية قرب القطبين فتصبح البوصلة المغناطيسية غير موثوقة."],
+  intro:["الشمال المغناطيسي غير الشمال الحقيقي: الفرق هو الانحراف المغناطيسي (variation) ويتغير بالمكان والزمن. المعادن والتيار الكهربائي في الطائرة تضيف انحرافاً آخر (deviation) مكتوباً على بطاقة تحت البوصلة. السلسلة المعروفة: T → V → M → D → C. وبالاتجاه المعاكس تُطرح أو تُضاف الإشارات.",
+         "القاعدة: الشرق أقل والغرب أكثر عند الانتقال من الحقيقي إلى المغناطيسي: M = T − Var_E. أما ميل المجال المغناطيسي I فيجعل الإبرة تميل نحو الأرض: tan I = 2 tan φ_m، حيث φ_m خط العرض المغناطيسي. وهذا يضعف المركّبة الأفقية قرب القطبين فتصبح البوصلة المغناطيسية غير موثوقة.",
+         "مثال السيسنا: على الخريطة مسارك الحقيقي 90° والانحراف المغناطيسي 5° شرقاً، فتطير 85° على مؤشر الاتجاه (بلا ريح). وإذا كان انحراف البوصلة 2° شرقاً فاتبع 83° عليها."],
+  /* a dipole field: tan I = 2 tan phi_m, and its horizontal part is H = H0 cos phi_m (H0 at the magnetic equator); the total field grows towards the poles, so cos I alone is not the share of H0 */
   ctl:[{k:"tc",ar:"المسار الحقيقي",min:0,max:359,step:1,v:90,f:v=>nf(v,0)+"°"},{k:"va",ar:"الانحراف المغناطيسي (شرق +)",min:-30,max:30,step:1,v:5,f:v=>(v>0?"E ":v<0?"W ":"")+nf(Math.abs(v),0)+"°"},{k:"dv",ar:"انحراف البوصلة (شرق +)",min:-10,max:10,step:1,v:2,f:v=>(v>0?"E ":v<0?"W ":"")+nf(Math.abs(v),0)+"°"},{k:"pm",ar:"خط العرض المغناطيسي",min:0,max:85,step:1,v:50,f:v=>nf(v,0)+"°"}],
-  calc(st){ st.mc=nvNorm(st.tc-st.va); st.ch=nvNorm(st.mc-st.dv); st.dip=Math.atan(2*Math.tan(st.pm*D2R))/D2R; st.hz=Math.cos(st.dip*D2R)/Math.cos(Math.atan(2*Math.tan(0))); st.dpf=p=>Math.atan(2*Math.tan(p*D2R))/D2R; st.hf=p=>Math.cos(st.dpf(p)*D2R)*100; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.5, R=Math.min(r.w*0.3,r.h*0.38); g.strokeStyle=C.ink; g.lineWidth=1.4; g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.stroke(); for(let i=0;i<36;i++){ const a=i*10*D2R, L=i%9===0?12:i%3===0?8:5; lline(g,[[cx+Math.sin(a)*R,cy-Math.cos(a)*R],[cx+Math.sin(a)*(R-L),cy-Math.cos(a)*(R-L)]],C.muted,1); }
-    const arrow=(deg,c,t,rr)=>{ const a=deg*D2R; larrow(g,cx,cy,cx+Math.sin(a)*R*rr,cy-Math.cos(a)*R*rr,c,2.6,9); ltx(g,t,cx+Math.sin(a)*(R*rr+14),cy-Math.cos(a)*(R*rr+14),{s:11,w:700,rtl:true,c}); };
-    arrow(0,C.hyd,"شمال حقيقي",0.92); arrow(-st.va,C.power,"شمال مغناطيسي",0.8); arrow(st.tc,C.ctrl,"مسار حقيقي",0.65); ltx(g,"M = "+nf(st.mc,0)+"°  ·  C = "+nf(st.ch,0)+"°",cx,r.y+r.h*0.06,{s:14,w:700,m:true}); ltx(g,"T "+nf(st.tc,0)+"° − Var "+nf(st.va,0)+" = M ؛ M − Dev "+nf(st.dv,0)+" = C",cx,r.y+r.h*0.94,{s:11,m:true,c:C.muted}); },
+  calc(st){ st.mc=nvNorm(st.tc-st.va); st.ch=nvNorm(st.mc-st.dv); st.dip=Math.atan(2*Math.tan(st.pm*D2R))/D2R; st.hz=Math.cos(st.pm*D2R)*100; st.dpf=p=>Math.atan(2*Math.tan(p*D2R))/D2R; },
+  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.37, R=Math.min(r.w*0.34,r.h*0.25); g.strokeStyle=C.ink; g.lineWidth=1.4; g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.stroke(); for(let i=0;i<36;i++){ const a=i*10*D2R, L=i%9===0?12:i%3===0?8:5; lline(g,[[cx+Math.sin(a)*R,cy-Math.cos(a)*R],[cx+Math.sin(a)*(R-L),cy-Math.cos(a)*(R-L)]],C.muted,1); }
+    ltopc(g,cx,cy,R*0.8,(st.tc-90)*D2R,C); const arrow=(deg,c,r0,r1)=>{ const a=deg*D2R; larrow(g,cx+Math.sin(a)*R*r0,cy-Math.cos(a)*R*r0,cx+Math.sin(a)*R*r1,cy-Math.cos(a)*R*r1,c,2.6,9); };
+    arrow(0,C.hyd,0.1,1); arrow(-st.va,C.power,0.1,0.78); arrow(st.tc,C.ctrl,0.35,1); ltx(g,"M = "+nf(st.mc,0)+"°  ·  C = "+nf(st.ch,0)+"°",cx,r.y+r.h*0.03,{s:14,w:700,m:true});
+    [[C.hyd,"شمال حقيقي"],[C.power,"شمال مغناطيسي"],[C.ctrl,"مسار حقيقي"]].forEach(([c,t],i)=>{ const y=r.y+r.h*(0.69+i*0.075); lline(g,[[cx-r.w*0.36,y],[cx-r.w*0.24,y]],c,3); ltx(g,t,cx-r.w*0.2,y,{s:11,w:600,rtl:true,a:"left",c}); });
+    ltx(g,"M = "+nf(st.tc,0)+" − ("+nf(st.va,0)+") = "+nf(st.mc,0)+"°",cx,r.y+r.h*0.92,{s:11,m:true,c:C.muted}); ltx(g,"C = "+nf(st.mc,0)+" − ("+nf(st.dv,0)+") = "+nf(st.ch,0)+"°",cx,r.y+r.h*0.985,{s:11,m:true,c:C.muted}); },
   plot(st){ return {x:[0,85],y:[0,90],xl:"خط العرض المغناطيسي °",yl:"ميل المجال °",curves:[{f:st.dpf,c:"hyd"}],dots:[{x:st.pm,y:st.dip,c:"power"}]}; },
-  ro(st){ return [["الاتجاه المغناطيسي M",nf(st.mc,0)+"°"],["اتجاه البوصلة C",nf(st.ch,0)+"°"],["ميل المجال",nf(st.dip,1)+"°"],["المركبة الأفقية نسبة",nf(st.hf(st.pm)/st.hf(0)*100,0)+" % من خط الاستواء"]]; },
-  eq:["M = T − Var(شرق +)  ،  C = M − Dev","tan I = 2 tan φ_m","H ∝ cos I"],
-  note:["القيم أعلاه نموذج ثنائي القطب مبسط للأرض؛ الخرائط الحقيقية تعتمد نموذجاً عالمياً يتغير سنوياً.","في الطائرات الحديثة يُرجع الاتجاه إلى الشمال الحقيقي بالقصور الذاتي، ويحول إلى المغناطيسي بجدول لخطوط الانحراف."],
+  ro(st){ return [["الاتجاه المغناطيسي M",nf(st.mc,0)+"°"],["اتجاه البوصلة C",nf(st.ch,0)+"°"],["ميل المجال",nf(st.dip,1)+"°"],["المركبة الأفقية نسبة",nf(st.hz,0)+" % من خط الاستواء"]]; },
+  eq:["M = T − Var(شرق +)  ،  C = M − Dev","tan I = 2 tan φ_m","H = H₀ cos φ_m"],
+  note:["القيم أعلاه نموذج ثنائي القطب مبسط للأرض؛ الخرائط الحقيقية تعتمد نموذجاً عالمياً يتغير سنوياً.","H₀ هي المركبة الأفقية عند خط الاستواء المغناطيسي. في هذا النموذج يبقى منها نحو 64% عند خط عرض مغناطيسي 50°.","في السيسنا ذات G1000 يقيس مجسّ مغناطيسي (magnetometer) اتجاه المجال وتستعمله وحدة AHRS، فالاتجاه المعروض على الشاشة مغناطيسي.","في اللوحة الكلاسيكية مؤشر الاتجاه جيروسكوب ينزاح ببطء: أعد ضبطه على البوصلة كل 15 دقيقة تقريباً، وأنت في طيران مستقيم مستوٍ وسرعة ثابتة. وفي اللوحتين تبقى البوصلة احتياطاً لا يحتاج كهرباء."],
   quiz:[{q:"من الحقيقي إلى المغناطيسي عند انحراف شرقي 5°:",o:["نطرح 5°","نجمع 5°","لا نغيّر"],a:0,why:"الشرق أقل."},
         {q:"قرب القطبين البوصلة المغناطيسية:",o:["تضعف لأن المركبة الأفقية تقل","تتحسن","لا تتغير"],a:0,why:"ميل المجال يقترب من العمودي."}],
   ref:"الموضوع: الاتجاهات والبوصلة (Compass and Variation)."
@@ -180,21 +184,22 @@ LK("nav",{
   ar:"أفق الراديو: مدى الاتصال بخط البصر", en:"Radio horizon and line-of-sight range",
   alt:"كرة أرضية مقوّسة مع هوائي أرضي وطائرة وخط بصر مماس، ومنحنى المدى مع ارتفاع الطائرة لهوائيين مختلفين",
   intro:["الإشارات عالية التردد (VHF وDME وILS) تنتقل بخط شبه مستقيم، فيحجبها انحناء الأرض. مدى الاتصال بين هوائيين ارتفاعاهما h₁ وh₂ بالقدم هو تقريباً d ≈ 1.23 (√h₁ + √h₂) ميلاً بحرياً، بعد إضافة انكسار الغلاف الجوي الذي يمدّ المدى قليلاً (نصف قطر أرض فعلي 4/3).",
-         "طائرة على 35000 قدم تتصل بمحطة ارتفاعها 100 قدم عبر مدى يقارب 250 NM. وكلما انخفضت الطائرة قصر المدى بشدة، فمثلاً عند 1000 قدم لا يتجاوز نحو 60 NM. ولذلك تتوزع هوائيات الاتصال والملاحة بكثافة قرب المطارات."],
-  ctl:[{k:"ha",ar:"ارتفاع الطائرة",min:0,max:45000,step:500,v:35000,f:v=>nf(v,0)+" ft"},{k:"hg",ar:"ارتفاع هوائي المحطة",min:0,max:600,step:10,v:100,f:v=>nf(v,0)+" ft"}],
-  pre:[{ar:"طيران منخفض",set:{ha:3000}},{ar:"ارتفاع الإبحار",set:{ha:36000}}],
+         "مثال السيسنا: على 5,500 قدم تصل إلى محطة ارتفاع هوائيها 100 قدم من مسافة نحو 104 أميال بحرية. وكلما انخفضت قصر المدى بشدة: على 1,000 قدم لا يتجاوز نحو 51 ميلاً. فإذا ضعف صوت المحطة وأنت منخفض فقد يكون الصعود هو الحل. ولذلك تتوزع هوائيات الاتصال والملاحة بكثافة قرب المطارات."],
+  /* up to 14,000 ft = perf.service_ceiling; 1.23 (sqrt 5500 + sqrt 100) = 103.5 NM; 1.23 (sqrt 1000 + sqrt 100) = 51.2 NM */
+  ctl:[{k:"ha",ar:"ارتفاع الطائرة",min:0,max:14000,step:500,v:5500,f:v=>nf(v,0)+" ft"},{k:"hg",ar:"ارتفاع هوائي المحطة",min:0,max:600,step:10,v:100,f:v=>nf(v,0)+" ft"}],
+  pre:[{ar:"طيران منخفض",set:{ha:1500}},{ar:"ارتفاع الإبحار",set:{ha:8000}}],
   calc(st){ st.rng=(a,g)=>1.23*(Math.sqrt(a)+Math.sqrt(g)); st.d=st.rng(st.ha,st.hg); st.da=1.23*Math.sqrt(st.ha); st.dg=1.23*Math.sqrt(st.hg); },
-  scene(g,r,st,C){ const R=r.w*1.1, ox=r.x+r.w*0.5, oy=r.y+r.h*0.92+R, span=clamp(st.d/260,0.1,1)*0.26;
-    g.save(); g.beginPath(); g.rect(r.x,r.y,r.w,r.h); g.clip(); g.fillStyle=mixC(C.panel,C.struct,0.35); g.beginPath(); g.arc(ox,oy,R,0,Math.PI*2); g.fill(); g.strokeStyle=C.ink; g.lineWidth=1.4; g.stroke();
-    const aG=-Math.PI/2-span, aA=-Math.PI/2+span, hgp=10+st.hg/600*26, hap=14+st.ha/45000*r.h*0.4, P=(a,h)=>[ox+Math.cos(a)*(R+h),oy+Math.sin(a)*(R+h)], g0=P(aG,0), g1=P(aG,hgp), a0=P(aA,0), a1=P(aA,hap);
-    lline(g,[g0,g1],C.ink,3); ldot(g,g1[0],g1[1],4,C.hyd); lline(g,[a0,a1],C.line,1,[2,3]); lplane(g,a1[0],a1[1]-4,0.08*r.w,0,C); lline(g,[g1,a1],C.power,1.8,[6,4]); g.restore();
-    ltx(g,"هوائي الأرض",g1[0],g1[1]-16,{s:11,rtl:true}); ltx(g,"مدى الاتصال ≈ "+nf(st.d,0)+" NM",r.x+r.w*0.5,r.y+r.h*0.1,{s:15,w:700,rtl:true}); ltx(g,nf(st.dg,0)+" + "+nf(st.da,0)+" NM",r.x+r.w*0.5,r.y+r.h*0.2,{s:12,m:true,c:C.muted}); },
-  plot(st){ return {x:[0,45000],y:[0,st.rng(45000,st.hg)*1.05],xl:"ارتفاع الطائرة ft",yl:"المدى NM",curves:[{f:a=>st.rng(a,st.hg),c:"hyd"},{f:a=>st.rng(a,10),c:"muted",dash:[5,3]}],leg:[{c:"hyd",t:"الهوائي الحالي"},{c:"muted",t:"هوائي 10 ft",dash:[5,3]}],dots:[{x:st.ha,y:st.d,c:"power"}]}; },
+  /* the line of sight is level and touches the globe at its top; the station and the aircraft are on it at distances proportional to their own horizons, so the heights drop out by themselves (enlarged) */
+  scene(g,r,st,C){ const u=r.w*0.8/(Math.sqrt(14000)+Math.sqrt(600)), L1=Math.sqrt(st.hg)*u, L2=Math.sqrt(st.ha)*u, R=r.w*0.5, y=r.y+r.h*0.52, xt=r.x+r.w*0.5-(L2-L1)/2, down=x=>{ const k=R/Math.hypot(R,x); return [xt+x*k,y+R-R*k]; }, s0=down(-L1), a0=down(L2);
+    g.save(); g.beginPath(); g.rect(r.x-6,r.y,r.w+12,r.h); g.clip(); g.fillStyle=mixC(C.panel,C.struct,0.35); g.beginPath(); g.arc(xt,y+R,R,0,Math.PI*2); g.fill(); g.strokeStyle=C.ink; g.lineWidth=1.4; g.stroke(); g.restore();
+    lline(g,[[xt+L2,y],a0],C.muted,1,[2,3]); lline(g,[s0,[xt-L1,y]],C.ink,3); g.fillStyle=C.hyd; g.beginPath(); g.moveTo(s0[0]-6,s0[1]+4); g.lineTo(xt-L1,y-7); g.lineTo(s0[0]+6,s0[1]+4); g.closePath(); g.fill(); lline(g,[[xt-L1,y],[xt+L2,y]],C.power,1.8,[6,4]); ldot(g,xt,y,3,C.power); lplane(g,xt+L2,y-5,r.w*0.17,0,C,{c7:1});
+    ltx(g,"هوائي الأرض",clamp(xt-L1,r.x+42,r.x+r.w-42),y-20,{s:11,rtl:true}); ltx(g,"الأفق",xt,y+16,{s:11,rtl:true,c:C.power}); ltx(g,"مدى الاتصال",r.x+r.w*0.5,r.y+r.h*0.03,{s:12,w:600,rtl:true}); ltx(g,nf(st.d,0)+" NM",r.x+r.w*0.5,r.y+r.h*0.115,{s:16,w:700,m:true}); ltx(g,nf(st.dg,0)+" + "+nf(st.da,0)+" NM",r.x+r.w*0.5,r.y+r.h*0.2,{s:12,m:true,c:C.muted}); ltx(g,"الارتفاعات مكبّرة",r.x+r.w*0.5,r.y+r.h*0.95,{s:11,rtl:true}); },
+  plot(st){ return {x:[0,14000],y:[0,st.rng(14000,st.hg)*1.35],xl:"ارتفاع الطائرة ft",yl:"المدى NM",xt:[0,5000,10000],xf:v=>nf(v,0),curves:[{f:a=>st.rng(a,st.hg),c:"hyd"},{f:a=>st.rng(a,10),c:"muted",dash:[5,3]}],leg:[{c:"hyd",t:"الهوائي الحالي"},{c:"muted",t:"هوائي 10 ft",dash:[5,3]}],dots:[{x:st.ha,y:st.d,c:"power"}]}; },
   ro(st){ return [["أفق الطائرة",nf(st.da,0)+" NM"],["أفق الهوائي",nf(st.dg,0)+" NM"],["المدى الكلي",nf(st.d,0)+" NM"]]; },
   eq:["d ≈ 1.23 ( √h₁ + √h₂ )   (ميل بحري ، قدم)","كل أفق: d = 1.23 √h","نصف قطر الأرض الفعلي = 4/3 R"],
-  note:["المعادلة تفترض هواءً قياسياً. الانكسار الشاذ (مثل طبقات الانقلاب الحراري) قد يزيد المدى أو يقصره أحياناً.","ترددات الرادار والملاحة قد تتجاوز الأفق قليلاً بسبب تشتت الغلاف الجوي، لكن لا يُعتمد عليه."],
+  note:["هذا أقصى مدى تسمح به كروية الأرض. التلال وقدرة المحطة ومداها المنشور قد تجعله أقصر.","المعادلة تفترض هواءً قياسياً. الانكسار الشاذ (مثل طبقات الانقلاب الحراري) قد يزيد المدى أو يقصره أحياناً.","ترددات الرادار والملاحة قد تتجاوز الأفق قليلاً بسبب تشتت الغلاف الجوي، لكن لا يُعتمد عليه."],
   quiz:[{q:"ما أثر مضاعفة ارتفاع الطائرة مرتين على أفقها؟",o:["يزداد بنسبة √2 فقط","يتضاعف","لا يتغير"],a:0,why:"d ∝ √h."},
         {q:"لماذا تُركَّب هوائيات VHF بمواضع عالية؟",o:["لزيادة أفق الراديو","لتبريدها","لتخفيف الضجيج"],a:0,why:"ترفع √h₂."}],
-  show:{ar:"اعرض هوائي VHF",fn:()=>lrnSel("ant_vhf")},
+  show:{ar:"اعرض شاشات G1000 على الطائرة",c7:["g1000_displays_gi275"]},
   ref:"الموضوع: انتشار الموجات الراديوية (Radio Wave Propagation)."
 });
