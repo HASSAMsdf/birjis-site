@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), A
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8")), SITE = path.resolve(arg("--site") || path.join(ROOT, "dist/site"));
 const LIVE = A.includes("--live") ? CFG.site_url : arg("--url"), SHOTS = arg("--shots"), fails = [], T0 = Date.now(); let n = 0;
 const ok = (c, m) => { n++; if (!c) { fails.push(m); console.log("  ✗ " + m); } return !!c; };
-const BASE = ["/", "/c172/", "/c172/lessons/", "/c172/parts/", "/c172/cockpit/", "/c172/flight/", "/b737/", "/a380-b747/", "/account/", "/about/", "/contact/", "/credits/", "/privacy/", "/terms/", "/refund/"];
+const BASE = ["/", "/c172/", "/c172/lessons/", "/c172/parts/", "/c172/cockpit/", "/c172/flight/", "/b737/", "/a380-b747/", "/account/", "/about/", "/contact/", "/credits/", "/privacy/", "/terms/"];
 
 // ---------- the package
 function files() {

@@ -1,12 +1,14 @@
 // Shared browser code of the v2 pages: who is signed in, sections owned, progress ("my journey"), the lesson/part loaders,
-// quizzes, Meyslon in context, account and admin pages. Plain ES module, no framework. Paid text arrives from /api/... only
+// quizzes, Meyslon in context, the account page (activation codes) and the door of the owner's panel (admin.js). Plain ES module, no framework. Paid text arrives from /api/... only
 // after the server checked the entitlement, and is rendered by render.mjs (everything escaped).
 import { esc, lessonBody, inline, safeNext } from "./render.mjs";
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const NF = new Intl.NumberFormat("en-US"); const DF = new Intl.DateTimeFormat("ar-IQ-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
+export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const DF = new Intl.DateTimeFormat("ar-IQ-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
 export const fmtDate = (iso) => { try { return DF.format(new Date(iso)); } catch { return iso; } };
-const SEC_NAMES = { 1: "سيسنا 172", 2: "بوينغ 737", 3: "إيرباص A380 وبوينغ 747" };
-async function api(path, opt = {}) {
+export const SEC_NAMES = { 1: "سيسنا 172", 2: "بوينغ 737", 3: "إيرباص A380 وبوينغ 747" };
+// 1 / 2 / 3-10 / 11+ in Arabic: count(3, "دقيقة واحدة", "دقيقتين", "دقائق", "دقيقة")
+export const count = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`);
+export async function api(path, opt = {}) {
   const r = await fetch(path, { credentials: "same-origin", headers: { "content-type": "application/json" }, ...opt });
   let j = null; try { j = await r.json(); } catch {}
   return { st: r.status, j };
@@ -73,19 +75,22 @@ async function lessonPage(el) {
     const ctx = { facts: r.j.facts, glossary: r.j.glossary, sources: window.BIRJIS_SOURCES || {}, diagrams: new Set(window.BIRJIS_DIAGRAMS || []), asset: window.BIRJIS_ASSET || "", partName: (p) => (window.BIRJIS_PARTS || {})[p] };
     out.innerHTML = lessonBody(r.j.lesson, ctx); bindQuiz(out, id); if (r.j.draft) $("#draftBadge")?.removeAttribute("hidden"); return;
   }
-  out.innerHTML = r.st === 401 ? lockedCard("هذا الدرس للمشتركين", "سجّل دخولك أولاً، ثم فعّل قسم سيسنا 172.", "/account/?next=" + encodeURIComponent(location.pathname), "تسجيل الدخول")
-    : r.st === 402 ? lockedCard("هذا الدرس ضمن اشتراك قسم " + SEC_NAMES[sec], "اشتراك سنوي واحد يفتح كل دروس القسم وبطاقات القطع التفصيلية والاختبارات.", "/account/?buy=" + sec, "اشترك أو فعّل كوداً")
+  out.innerHTML = r.st === 401 || r.st === 402 ? codeCard("هذا الدرس يحتاج كود تفعيل", `كود قسم ${SEC_NAMES[sec]} يفتح كل دروس القسم وبطاقات قطعه واختباراته.`, r.st === 402)
     : r.st === 404 ? `<div class="locked"><div class="lk" aria-hidden="true">✎</div><h2>الدرس قيد المراجعة</h2><p class="muted">سيُنشر بعد أن يراجعه مهندس أو طيار مؤهل.</p></div>`
     : `<p class="err">تعذّر تحميل الدرس. تأكد من الاتصال ثم <a href="">أعد المحاولة</a>.</p>`;
 }
 const lockedCard = (t, d, href, btn) => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h2>${esc(t)}</h2><p class="muted">${esc(d)}</p><a class="btn" href="${esc(href)}">${esc(btn)}</a></div>`;
 
-// ---- part page (detailed card is paid)
+// a locked page: signed out, the sign-in first (then back here); signed in, the code box, and back here once the code is active
+export const codeCard = (t, d, signedIn) => { const here = encodeURIComponent(location.pathname + location.hash);
+  return signedIn ? lockedCard(t, d, `/account/?next=${here}#code`, "عندي كود") : lockedCard(t, d + " سجّل دخولك أولاً، وبعدها اكتب الكود.", `/account/?next=${here}`, "تسجيل الدخول"); };
+
+// ---- part page (the detailed card opens with a code)
 async function partPage(el) {
   const id = el.dataset.part, out = $("#partDetail"); markPart(id);
   out.innerHTML = '<div class="skel"></div><div class="skel" style="width:70%"></div>';
   const r = await api(`/api/part/1/${encodeURIComponent(id)}`).catch(() => ({ st: 0 }));
-  if (r.st !== 200) { out.innerHTML = r.st === 401 || r.st === 402 ? lockedCard("البطاقة التفصيلية للمشتركين", "الوصف الكامل ونقاط الفحص وملاحظات الطيار والمواد والقطع ذات الصلة.", r.st === 401 ? "/account/?next=" + encodeURIComponent(location.pathname) : "/account/?buy=1", r.st === 401 ? "تسجيل الدخول" : "اشترك في قسم سيسنا 172") : r.st === 404 ? '<p class="muted">البطاقة التفصيلية قيد الإعداد.</p>' : '<p class="err">تعذّر التحميل.</p>'; return; }
+  if (r.st !== 200) { out.innerHTML = r.st === 401 || r.st === 402 ? codeCard("تفاصيل هذه القطعة تحتاج كود تفعيل", "كود قسم سيسنا 172 يفتح الوصف الكامل ونقاط الفحص وملاحظات الطيار والمواد والقطع ذات الصلة.", r.st === 402) : r.st === 404 ? '<p class="muted">البطاقة التفصيلية قيد الإعداد.</p>' : '<p class="err">تعذّر التحميل.</p>'; return; }
   const p = r.j.part, F = r.j.facts, li = (a) => (a || []).map((x) => `<li>${inline(x, F)}</li>`).join("");
   const names = window.BIRJIS_PARTS || {};
   out.innerHTML = `${p.status !== "published" && p.status !== "reviewed" ? '<p><span class="badge-draft">مسودة قيد المراجعة</span></p>' : ""}
@@ -98,64 +103,71 @@ ${p.lessons?.length ? `<h2>اعرضها في الدروس</h2><p class="chips">$
 ${p.needs_review?.length ? `<section class="review"><h2>قيد التحقق</h2><ul>${p.needs_review.map((n) => `<li>${inline(n.claim_ar, F)}</li>`).join("")}</ul></section>` : ""}`;
 }
 
-// ---- Meyslon about this page (server tier for subscribers; the page's own context is sent with the question)
+// ---- Meyslon about this page (server tier for accounts with an open section; the page's own context is sent with the question)
 function askBox() {
   const box = $("#askBox"); if (!box) return; const f = $("form", box), out = $(".ans", box);
   f.addEventListener("submit", async (e) => {
     e.preventDefault(); const q = $("textarea", f).value.trim().slice(0, 600); if (!q) return;
     out.textContent = "ميسلون يفكّر…"; const ctx = box.dataset.ctx || document.title;
     const r = await api("/api/ask", { method: "POST", body: JSON.stringify({ prompt: `سؤال طالب عن صفحة في موقع بيرجس.\nالصفحة: ${ctx}\nملخصها: ${$('meta[name="description"]')?.content || ""}\nالسؤال: ${q}\nأجب بالعربية باختصار ودقة، ونبّه أن المرجع المعتمد هو دليل الطائرة وسلطة الطيران.`, lang: "ar" }) }).catch(() => ({ st: 0 }));
-    out.textContent = r.st === 200 ? r.j.text : r.st === 402 ? "ميسلون على الخادم للمشتركين. افتح ميسلون في التطبيق للأجوبة من محتوى الموقع." : r.j?.message || "ميسلون غير متاح الآن. جرّب «اسأل ميسلون» داخل التطبيق: يجاوب من محتوى الموقع حتى بدون إنترنت.";
+    out.textContent = r.st === 200 ? r.j.text : r.st === 402 ? "ميسلون على الخادم يحتاج حساباً مفعّلاً بكود. افتح ميسلون في التطبيق للأجوبة من محتوى الموقع." : r.j?.message || "ميسلون غير متاح الآن. جرّب «اسأل ميسلون» داخل التطبيق: يجاوب من محتوى الموقع حتى بدون إنترنت.";
   });
 }
 
-// ---- section cards on hubs / home: owned or locked
+// ---- section cards on hubs / home: open or waiting for a code
+export const openTxt = (e) => (e.forever ? "مفتوح على حسابك" : `مفتوح حتى ${esc(fmtDate(e.expires_at))}`);
 async function sectionStates() {
   const cards = $$("[data-sec]"); if (!cards.length) return; const m = await me(); const ent = m.user?.ent || {};
   for (const c of cards) { const s = c.dataset.sec, st = $(".state", c); if (!st) continue;
-    if (live(ent, s)) { st.innerHTML = `<span class="chip ok">✓ مفعّل حتى ${esc(fmtDate(ent[s].expires_at))}</span>`; const b = $(".buy", c); if (b) { b.textContent = "ادخل القسم"; b.href = c.dataset.href; } }
-    else if (m.user) st.innerHTML = '<span class="chip lock">🔒 غير مفعّل</span>'; }
+    if (live(ent, s)) { st.innerHTML = `<span class="chip ok">✓ ${openTxt(ent[s])}</span>`; $(".buy", c)?.remove(); }
+    else if (m.user) st.innerHTML = '<span class="chip lock">يحتاج كود</span>'; }
 }
 
-// ---- account page
-async function accountPage() {
-  const root = $("#account"); const m = await me();
+// ---- account page: the code box, what is open, my journey. After a code the page is drawn again with the answer (no reload)
+async function accountPage(done) {
+  const root = $("#account"), m = await me();
   if (m.offline) { root.innerHTML = '<p class="err">الحسابات تعمل على الموقع المنشور فقط (تحتاج خادم الموقع).</p>'; return; }
   if (!m.user) return signinForm(root);
-  const r = await api("/api/account"); if (r.st !== 200) { root.innerHTML = '<p class="err">تعذّر تحميل الحساب.</p>'; return; }
-  const A = r.j, q = new URLSearchParams(location.search), provs = A.providers || [];
+  const r = await api("/api/account").catch(() => ({ st: 0 })); if (r.st !== 200) { root.innerHTML = '<p class="err">تعذّر تحميل الحساب. <a href="">أعد المحاولة</a></p>'; return; }
+  const A = r.j, next = new URLSearchParams(location.search).get("next");
   // a model name such as «G1000 NXi-style» or «737-800» must not break at its hyphen (U+2011 is the non-breaking hyphen)
   const nbHyphen = (t) => t.replace(/(?<=\w)-(?=\w)/g, "\u2011");
-  const row = (s) => { const e = A.ent[s.id], ok = e?.live; return `<div class="card sec" data-sec="${s.id}"><h3>${esc(s.name_ar)}</h3><p class="muted">${nbHyphen(esc(s.summary_ar))}</p>
-    <div class="price"><b>$${s.price_usd}</b><span>سنوياً${s.price_iqd ? ` · يُدفع <bdi>${NF.format(s.price_iqd)} IQD</bdi>` : ""}</span></div>
-    <p>${ok ? `<span class="chip ok">✓ مفعّل حتى ${esc(fmtDate(e.expires_at))}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">غير مفعّل</span>'}</p>
-    ${s.ready === false ? '<p class="muted">قريباً: محتوى هذا القسم قيد المراجعة، والاشتراك يفتح أول ما يُنشر.</p>' : s.sales_enabled && provs.length ? `<div class="toolbar">${provs.map((p) => `<button class="btn${p === "mock" ? " ghost" : ""}" data-buy="${s.id}" data-prov="${esc(p)}">${ok ? "جدّد سنة" : "اشترك"} · ${esc({ zaincash: "زين كاش", qicard: "كي كارد", mock: "دفع تجريبي" }[p] || p)}</button>`).join("")}</div>` : `<p class="muted">${s.sales_enabled ? "الدفع الإلكتروني غير مفعّل بعد." : "البيع غير مفتوح لهذا القسم بعد."} يمكنك التفعيل بكود.</p>`}</div>`; };
-  root.innerHTML = `<p class="muted">مسجّل باسم <bdi>${esc(A.email)}</bdi> · <a href="/" >التطبيق</a></p>
-  ${m.user.owner ? '<p><span class="chip ok">صاحب الموقع: صلاحيات كاملة</span> · <a href="/admin/">صفحة الإدارة</a></p>' : ""}
-  ${q.get("pay") ? `<p id="payMsg" class="${q.get("pay") === "paid" ? "chip ok" : "err"}" role="status">${{ paid: "تم الدفع، وتفعّل القسم. شكراً!", pending: "الدفع قيد التأكيد… نتابع تلقائياً.", failed: "لم يكتمل الدفع، ولم يُخصم شيء يفعّل القسم.", invalid: "رابط الرجوع غير صالح.", unknown: "دفعة غير معروفة." }[q.get("pay")] || ""}</p>` : ""}
-  ${(A.notices || []).length ? A.notices.map((n) => `<p class="callout warn"><strong class="ct">تذكير التجديد</strong>اشتراك ${esc(SEC_NAMES[n.section_id])} ينتهي بعد ${n.days_left} يوم (${esc(fmtDate(n.expires_at))}).</p>`).join("") : ""}
+  const row = (s) => { const e = A.ent[s.id], ok = e?.live;
+    return `<div class="card sec still" data-sec="${s.id}"><h3>${esc(s.name_ar)}</h3><p class="muted">${nbHyphen(esc(s.summary_ar))}</p>
+    <p>${ok ? `<span class="chip ok">✓ ${openTxt(e)}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">يحتاج كود</span>'}</p>
+    ${s.ready === false ? '<p class="muted">دروس هذا القسم قيد المراجعة، وتظهر هنا أول ما تُنشر.</p>' : ""}${ok ? `<a class="btn ghost" href="${esc(s.path || "/")}/">ادخل القسم</a>` : ""}</div>`; };
+  const back = done && next && safeNext(next, location.origin);
+  root.innerHTML = `<p class="muted">مسجّل باسم <bdi>${esc(A.email)}</bdi> · <a href="/">التطبيق</a>${m.user.admin ? ' · <a href="/admin/">لوحة الأكواد</a>' : ""}</p>
+  ${done ? `<p class="callout tip" role="status" tabindex="-1" id="codeDone"><strong class="ct">${esc(done)}</strong>${back && back !== "/account/" ? `<a class="btn" href="${esc(back)}">ارجع إلى صفحتك</a>` : ""}</p>` : ""}
+  ${(A.notices || []).map((n) => `<p class="callout warn"><strong class="ct">قسم ${esc(SEC_NAMES[n.section_id])} ينقفل بعد ${count(n.days_left, "يوم واحد", "يومين", "أيام", "يوم")}</strong>آخر يوم ${esc(fmtDate(n.expires_at))}. اطلب كوداً جديداً من إدارة بيرجس.</p>`).join("")}
+  <section class="card still codeBox" id="code"><h2>كود التفعيل</h2><p class="muted">اكتب الكود اللي استلمته من إدارة بيرجس. تكتبه مرة وحدة، ويبقى القسم مفتوحاً على هذا الحساب.</p>
+  <form id="redeem"><input name="code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="BRJS-XXXX-XXXX-XXXX" aria-label="كود التفعيل" aria-describedby="redeemOut" required><button class="btn">فعّل الكود</button></form><p id="redeemOut" role="alert"></p></section>
   <h2>الأقسام</h2><div class="grid">${A.sections.map(row).join("")}</div>
-  <h2>عندك كود تفعيل؟</h2><form id="redeem" class="toolbar"><input class="search" name="code" dir="ltr" autocomplete="off" spellcheck="false" placeholder="BRJ-XXXXX-XXXXX-XXXXX-XXXXX" aria-label="كود التفعيل" required><button class="btn">فعّل</button></form><p id="redeemOut" role="status"></p>
-  <h2>رحلتي</h2><div id="journey"></div>
-  <h2>سجل الدفعات</h2>${A.payments.length ? `<div class="tablewrap"><table><thead><tr><th>التاريخ</th><th>القسم</th><th>المبلغ</th><th>الطريقة</th><th>الحالة</th></tr></thead><tbody>${A.payments.map((p) => `<tr><td>${esc(fmtDate(p.created_at))}</td><td>${esc(SEC_NAMES[p.section_id])}</td><td><bdi>${NF.format(p.amount)} ${esc(p.currency)}</bdi></td><td>${esc(p.provider)}</td><td>${esc({ paid: "مدفوع", pending: "قيد التأكيد", failed: "فشل", refunded: "مُسترجع" }[p.status] || p.status)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">لا دفعات بعد.</p>'}
-  <p class="muted"><a href="/refund/">سياسة الاسترجاع</a> · <a href="/terms/">الشروط</a></p>`;
-  journey($("#journey"));
-  for (const b of $$("[data-buy]", root)) b.addEventListener("click", async () => { b.disabled = true; const x = await api("/api/checkout", { method: "POST", body: JSON.stringify({ section: +b.dataset.buy, provider: b.dataset.prov, lang: "ar" }) });
-    if (x.st === 200 && x.j.redirectUrl) location.href = x.j.redirectUrl; else { b.disabled = false; toast({ sales_disabled: "البيع غير مفتوح لهذا القسم.", section_not_ready: "محتوى هذا القسم لم يُنشر بعد.", provider: "طريقة الدفع غير متاحة.", gateway: "بوابة الدفع لم تستجب، جرّب بعد قليل.", slow_down: "محاولات كثيرة، انتظر قليلاً." }[x.j?.error] || "تعذّر بدء الدفع."); } });
-  $("#redeem").addEventListener("submit", async (e) => { e.preventDefault(); const code = e.target.code.value; const x = await api("/api/redeem", { method: "POST", body: JSON.stringify({ code }) });
-    $("#redeemOut").textContent = x.st === 200 ? redeemDone(x.j) : ({ invalid: "الكود غير صحيح. تأكد من الحروف والأرقام وجرّب مرة ثانية.", used: "هذا الكود مستخدم من قبل بحساب ثاني. كل كود يشتغل مرة وحدة.", expired: "الكود منتهي.", already_yours: "هذا الكود مفعّل على حسابك من قبل.", slow_down: "محاولات كثيرة، انتظر ربع ساعة.", not_configured: "الأكواد غير مفعّلة بعد على الموقع." }[x.j?.error] || "تعذّر التفعيل."); if (x.st === 200) setTimeout(() => location.reload(), 2500); });
-  if (q.get("ref") && q.get("pay") === "pending") { let n = 0; const tick = async () => { const s = await api("/api/payments/status?ref=" + encodeURIComponent(q.get("ref"))); if (s.j?.status === "paid") location.replace("/account/?pay=paid"); else if (s.j?.status === "failed") location.replace("/account/?pay=failed"); else if (++n < 20) setTimeout(tick, 4000); }; tick(); }
-  const buy = q.get("buy"); if (buy) $(`[data-sec="${CSS.escape(buy)}"]`, root)?.scrollIntoView({ block: "center" });
+  <h2>رحلتي</h2><div id="journey"></div>`;
+  journey($("#journey")); $("#codeDone")?.focus();
+  $("#redeem").addEventListener("submit", async (e) => { e.preventDefault(); const f = e.target, b = $("button", f), out = $("#redeemOut"); b.disabled = true; out.textContent = "";
+    const x = await api("/api/redeem", { method: "POST", body: JSON.stringify({ code: f.code.value }) }).catch(() => ({ st: 0 })); b.disabled = false;
+    if (x.st === 200) { if (x.j.kind === "owner") ME = null; return accountPage(codeDone(x.j)); }
+    out.textContent = codeError(x.j); f.code.focus(); });
+  if (location.hash === "#code" && !done) { $("#code").scrollIntoView({ block: "center" }); $("#redeem input").focus({ preventScroll: true }); }
 }
-/* the success line of the code box, from the server's answer: a voucher (one section), a prepaid code (several sections, an end date for
-   each from the server) or the owner code */
-function redeemDone(j) {
+// the answers of /api/redeem (the app says the same: src/js/186c AC_CODE)
+const CODE_ERR = { invalid: "الكود غلط. تأكد من الحروف والأرقام وجرّب مرة ثانية.", used: "هذا الكود مفعّل على حساب ثاني. كل كود لطالب واحد.", revoked: "هذا الكود ملغي. راسل إدارة بيرجس.",
+  expired: "انتهت مدة هذا الكود. اطلب كوداً جديداً من إدارة بيرجس.", already_yours: "هذا الكود مفعّل على حسابك من قبل.", already_open: "القسم مفتوح على حسابك على طول، فما استعملنا هذا الكود.",
+  not_configured: "الأكواد غير مفعّلة بعد على الموقع.", signin: "انتهى دخولك. سجّل الدخول ثم اكتب الكود." };
+function codeError(j) {
+  if (j?.error === "slow_down") return `محاولات كثيرة. انتظر ${count(Math.max(1, j.retry_min | 0 || 15), "دقيقة واحدة", "دقيقتين", "دقائق", "دقيقة")} وجرّب مرة ثانية.`;
+  const left = j?.error === "invalid" && j.left != null ? (j.left > 0 ? ` باقي لك ${count(j.left, "محاولة وحدة", "محاولتين", "محاولات", "محاولة")}.` : " هذي آخر محاولة، انتظر ربع ساعة.") : "";
+  return (CODE_ERR[j?.error] || "تعذّر التفعيل. تأكد من الاتصال وجرّب مرة ثانية.") + left;
+}
+/* the success line, from the server's answer: an activation code (its sections, for ever or until one date), a prepaid code (an end date for
+   each section) or the owner code */
+function codeDone(j) {
   if (j.kind === "owner") return "تم! حسابك صار حساب صاحب الموقع: صلاحيات كاملة.";
-  if (j.kind !== "sections") return `تم! تفعّل قسم ${SEC_NAMES[j.section_id]} حتى ${fmtDate(j.expires_at)}.`;
-  const secs = (j.sections || []).map(Number), ex = j.expires_at || {}, days = [...new Set(secs.map((s) => fmtDate(ex[s])))];
-  const all = Object.keys(SEC_NAMES).every((s) => secs.includes(+s)), names = secs.map((s) => SEC_NAMES[s]).join(" و");
-  if (days.length === 1) return all ? `تم! تفعّلت الأقسام الثلاثة حتى ${days[0]}.` : secs.length === 1 ? `تم! تفعّل قسم ${names} حتى ${days[0]}.` : `تم! تفعّلت الأقسام: ${names} حتى ${days[0]}.`;
-  return `تم! تفعّلت ${all ? "الأقسام الثلاثة" : "الأقسام"}: ${secs.map((s) => `${SEC_NAMES[s]} حتى ${fmtDate(ex[s])}`).join("، ")}.`;
+  const secs = (j.sections || [j.section_id]).map(Number), ex = j.expires_at || {}, when = (s) => (j.forever ? "" : ` حتى ${fmtDate(typeof ex === "object" ? ex[s] : ex)}`);
+  const all = Object.keys(SEC_NAMES).every((s) => secs.includes(+s)), days = new Set(secs.map(when)), names = secs.map((s) => SEC_NAMES[s]).join(" و");
+  if (days.size === 1) return secs.length === 1 ? `تم! انفتح قسم ${names} على حسابك${when(secs[0])}.` : `تم! انفتحت ${all ? "الأقسام الثلاثة" : "الأقسام: " + names} على حسابك${when(secs[0])}.`;
+  return `تم! انفتحت ${all ? "الأقسام الثلاثة" : "الأقسام"}: ${secs.map((s) => SEC_NAMES[s] + when(s)).join("، ")}.`;
 }
 function journey(el) {
   const p = progress(), done = Object.values(p.lessons).filter((x) => x.done).length;
@@ -174,30 +186,11 @@ function signinForm(root) {
     else $("#siOut").textContent = { wrong_login: "البريد أو كلمة السر غير صحيحة.", email_taken: "هذا البريد مسجّل، اضغط «دخول».", weak_password: "كلمة السر قصيرة (8 أحرف على الأقل).", bad_email: "البريد غير صحيح.", rate_limited: "محاولات كثيرة، انتظر قليلاً." }[x.j?.error] || "تعذّر الدخول."; });
 }
 
-// ---- admin page (the server checks the admin role on every call)
+// ---- the owner's panel: a file of its own (admin.js), asked for on /admin/ by an admin only. The server checks the admin on every call
 async function adminPage() {
   const root = $("#admin"), m = await me();
-  if (!m.user?.admin) { root.innerHTML = '<p class="err">هذه الصفحة للمشرف فقط.</p>'; return; }
-  const secOpts = Object.entries(SEC_NAMES).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
-  root.innerHTML = `<div class="grid">
-  <form class="card" data-act="grant"><h3>منح / تمديد</h3><label class="field">البريد<input name="email" type="email" dir="ltr" required></label><label class="field">القسم<select name="section">${secOpts}</select></label><label class="field">أيام<input name="days" type="number" value="365" min="1" max="3650"></label><button class="btn">امنح</button></form>
-  <form class="card" data-act="expiry"><h3>تاريخ انتهاء محدد</h3><label class="field">البريد<input name="email" type="email" dir="ltr" required></label><label class="field">القسم<select name="section">${secOpts}</select></label><label class="field">التاريخ<input name="date" type="date" required></label><label class="field">السبب<input name="reason" dir="auto"></label><button class="btn">احفظ</button></form>
-  <form class="card" data-act="revoke"><h3>سحب قسم</h3><label class="field">البريد<input name="email" type="email" dir="ltr" required></label><label class="field">القسم<select name="section">${secOpts}</select></label><label class="field">السبب<input name="reason" dir="auto" required></label><button class="btn">اسحب</button></form>
-  <form class="card" data-act="vouchers"><h3>أكواد تفعيل (CSV)</h3><label class="field">القسم<select name="section">${secOpts}</select></label><label class="field">العدد<input name="count" type="number" value="10" min="1" max="500"></label><label class="field">أيام<input name="days" type="number" value="365"></label><button class="btn">ولّد ونزّل</button></form>
-  </div><p id="admOut" role="status"></p>
-  <h2>بحث عن مستخدم</h2><form id="find" class="toolbar"><input class="search" name="email" type="email" dir="ltr" placeholder="email@example.com" required><button class="btn ghost">اعرض</button></form><pre id="findOut" dir="ltr" class="muted" style="white-space:pre-wrap"></pre>
-  <h2>الدفعات المعلّقة</h2><div id="pend"></div><h2>سجل الإدارة</h2><div id="aud"></div>`;
-  for (const f of $$("form[data-act]", root)) f.addEventListener("submit", async (e) => { e.preventDefault(); const b = Object.fromEntries(new FormData(f)); b.section = +b.section; if (b.days) b.days = +b.days; if (b.count) b.count = +b.count;
-    const r = await fetch("/api/admin2/" + f.dataset.act, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(b) });
-    if (f.dataset.act === "vouchers" && r.ok) { const blob = await r.blob(), a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "birjis-codes.csv" }); a.click(); $("#admOut").textContent = "نزل ملف الأكواد. احفظه: لا يمكن عرضه مرة ثانية."; return; }
-    const j = await r.json().catch(() => ({})); $("#admOut").textContent = r.ok ? "تم." : "خطأ: " + (j.error || r.status); loadLists(); });
-  $("#find").addEventListener("submit", async (e) => { e.preventDefault(); const r = await api("/api/admin2/user?email=" + encodeURIComponent(e.target.email.value)); $("#findOut").textContent = JSON.stringify(r.j, null, 2); });
-  async function loadLists() {
-    const p = await api("/api/admin2/payments?status=pending"); $("#pend").innerHTML = (p.j?.payments || []).length ? `<div class="tablewrap"><table><tbody>${p.j.payments.map((x) => `<tr><td><bdi>${esc(x.ref)}</bdi></td><td>${esc(SEC_NAMES[x.section_id])}</td><td><bdi>${NF.format(x.amount)}</bdi></td><td>${esc(x.provider)}</td><td><button class="btn ghost" data-rec="${esc(x.ref)}">إعادة المطابقة</button></td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">لا شيء.</p>';
-    for (const b of $$("[data-rec]")) b.onclick = async () => { await api("/api/admin2/reconcile", { method: "POST", body: JSON.stringify({ ref: b.dataset.rec }) }); loadLists(); };
-    const a = await api("/api/admin2/audit"); $("#aud").innerHTML = `<div class="tablewrap"><table><tbody>${(a.j?.audit || []).slice(0, 50).map((x) => `<tr><td>${esc(fmtDate(x.at))}</td><td><bdi>${esc(x.admin)}</bdi></td><td>${esc(x.action)}</td><td><bdi>${esc(x.target)}</bdi></td></tr>`).join("")}</tbody></table></div>`;
-  }
-  loadLists();
+  if (!m.user?.admin) { root.innerHTML = m.user ? '<p class="err">هذه الصفحة لصاحب الموقع فقط.</p>' : '<p class="err">هذه الصفحة لصاحب الموقع فقط. <a href="/account/?next=%2Fadmin%2F">سجّل دخولك</a></p>'; return; }
+  (await import("./admin.js")).adminPanel(root);
 }
 
 // ---- catalog filters (lessons and parts lists)

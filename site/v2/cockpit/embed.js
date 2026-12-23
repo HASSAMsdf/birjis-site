@@ -29,8 +29,8 @@ const HS = Object.fromEntries(CK.hotspots.map((h) => [h.id, h]));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 // localStorage can be missing or throw (a Claude artifact with blocked storage, a private window): every read and write is guarded
 const safeStorage = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
-const DEFAULT_LOCK_EN = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>This mode is for Cessna 172 section subscribers</h3><p class="muted">Explore is free for everyone. The quiz, checklist, simulation and failures are part of the yearly subscription.</p><a class="btn" href="/account/?buy=1">Subscribe or redeem a code</a></div>`;
-const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>هذا الوضع للمشتركين في قسم سيسنا 172</h3><p class="muted">الاستكشاف مجاني للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال ضمن الاشتراك السنوي.</p><a class="btn" href="/account/?buy=1">اشترك أو فعّل كوداً</a></div>`;
+const DEFAULT_LOCK_EN = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>This mode needs an activation code</h3><p class="muted">Explore is open to everyone. The quiz, checklist, simulation and failures open with a Cessna 172 section code.</p><a class="btn" href="/account/?next=%2Fc172%2Fcockpit%2F#code">I have a code</a></div>`;
+const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>هذا الوضع يحتاج كود تفعيل</h3><p class="muted">الاستكشاف مفتوح للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال تنفتح بكود قسم سيسنا 172.</p><a class="btn" href="/account/?next=%2Fc172%2Fcockpit%2F#code">عندي كود</a></div>`;
 const THEMES = ["light", "dark"];
 
 export function mountCockpit(root, opts = {}) {
@@ -64,7 +64,7 @@ export function mountCockpit(root, opts = {}) {
   const ptx = (o, k) => { const [v, a] = pick(o, k); return [factTxt(v, EN && !a), a ? AR : "", a]; };
   const ids = (h) => (Array.isArray(h) ? h : String(h || "").split(",")).map((x) => String(x).trim()).filter(Boolean);
   let PAID = !!opts.paid, dead = false, MODES;
-  const noTexts = typeof opts.noTextsHTML === "function" ? opts.noTextsHTML : () => `<div class="callout warn" style="margin-top:0"><strong class="ct">${t("نصوص هذا الوضع للمشتركين", "This mode's texts are for subscribers")}</strong>${t("تصل من الخادم بعد التحقق من اشتراك قسم سيسنا 172، ولم تصل الآن.", "They come from the server once the Cessna 172 section subscription is checked, and have not arrived now.")}${typeof opts.loadModes === "function" ? ` <button class="btn ghost" data-ckretry>${t("أعد المحاولة", "Try again")}</button>` : ""}</div>`;
+  const noTexts = typeof opts.noTextsHTML === "function" ? opts.noTextsHTML : () => `<div class="callout warn" style="margin-top:0"><strong class="ct">${t("نصوص هذا الوضع لم تصل بعد", "This mode's texts have not arrived yet")}</strong>${t("تصل من الخادم بعد التأكد أن قسم سيسنا 172 مفتوح على حسابك.", "They come from the server once it has checked that the Cessna 172 section is open on your account.")}${typeof opts.loadModes === "function" ? ` <button class="btn ghost" data-ckretry>${t("أعد المحاولة", "Try again")}</button>` : ""}</div>`;
   let panel = opts.panel === "classic" ? "classic" : "nxi", variant = ["2017-2022", "2023+"].includes(opts.variant) ? opts.variant : store.get("birjis-ck-var") || "2023+", modeName = "explore", HL = ids(opts.highlight);
   if (!["2017-2022", "2023+"].includes(variant)) variant = "2023+";
   const setTheme = (t) => { if (THEMES.includes(t)) root.setAttribute("data-theme", t); else root.removeAttribute("data-theme"); };

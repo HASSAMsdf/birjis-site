@@ -52,13 +52,12 @@ h3{font-size:19px;margin:1.3em 0 .4em}
 .grid{display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r2);padding:20px;transition:transform .2s,border-color .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);border-color:#3f3f46;box-shadow:var(--shadow)}
-.card h3{margin-top:.2em}
+.card h3{margin-top:.2em}.card h2{margin-top:0}.card.still:hover{transform:none;box-shadow:none;border-color:var(--line)}
 .sec .art{aspect-ratio:16/9;border-radius:var(--r);background:#0b0b0e;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;margin-block-end:14px}
 .sec .art svg{width:88%;height:auto}
-.price{display:flex;align-items:baseline;gap:8px;margin:.4em 0}.price b{font-size:30px;font-family:var(--mono)}.price span{color:var(--muted);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.4em 0}
 .chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg2);color:#D4D4D8;border-radius:999px;padding:2px 10px;font-size:13px}
-.chip.ok{border-color:rgba(82,194,138,.5);color:var(--ok)}.chip.lock{color:var(--muted)}.chip.draft{border-color:rgba(224,166,66,.55);color:var(--warn)}
+.chip.ok{border-color:rgba(82,194,138,.5);color:var(--ok)}.chip.lock{color:var(--muted)}.chip.draft{border-color:rgba(224,166,66,.55);color:var(--warn)}.chip.bad{border-color:rgba(240,112,95,.55);color:var(--bad)}
 .state{font-size:14px;margin-block-start:10px}
 /* lists of lessons and parts */
 .mods{display:grid;gap:14px}
@@ -124,9 +123,30 @@ details.check{background:var(--panel);border:1px solid var(--line);border-radius
 input,select,textarea{font:inherit}
 /* an empty dir=auto field resolves to LTR: keep its Arabic placeholder on the reading side until the user types */
 :dir(rtl)>input[dir=auto]:placeholder-shown,:dir(rtl)>textarea[dir=auto]:placeholder-shown{direction:rtl}
-.field{display:grid;gap:6px;margin:10px 0}.field input,.field select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.field{display:grid;gap:6px;margin:10px 0}.field input,.field select{width:100%;min-width:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 table{border-collapse:collapse;width:100%}th,td{text-align:start;padding:8px 10px;border-block-end:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500;font-size:14px}
 .tablewrap{overflow-x:auto}
+/* the tries and the admin log on a phone: each one is two lines (account and answer, then time and code number), not a table cut at the edge */
+@media (max-width:640px){.log table,.log tbody{display:block}.log thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.log tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding-block:10px;border-block-end:1px solid var(--line)}.log td{border:0;padding:0;min-width:0;overflow-wrap:anywhere}.log td:nth-child(1),.log td:nth-child(4){order:2;color:var(--muted);font-size:14px}}
+.bad{color:var(--bad)}.bad:empty,[role="status"]:empty,[role="alert"]:empty{margin:0}
+.lnk{min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.lnk.bad{color:var(--bad)}
+/* the code box of /account/ */
+.codeBox{max-width:560px;scroll-margin-block-start:72px}
+.codeBox form{display:grid;gap:10px}
+.codeBox input{min-height:52px;background:var(--bg);color:var(--ink);border:1px solid #71717A;border-radius:12px;padding:10px 12px;font:600 18px/1.2 var(--mono);text-align:center;text-transform:uppercase}
+.codeBox input::placeholder{color:var(--muted);font-weight:400}
+.codeBox [role="alert"]{margin-block:10px 0;color:#fecaca}
+/* the owner's panel of /admin/ */
+.adForm{display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:end}.adForm .btn{margin-block:10px;min-height:48px}
+.newCodes ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;max-height:340px;overflow:auto}.newCodes li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.code{font:600 18px/1.4 var(--mono);user-select:all;overflow-wrap:anywhere}.tag{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.tabs button{min-height:44px}
+.codes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.codes>li{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:12px 16px}.codes>li.skel{height:64px;padding:0}
+.codes p{margin:2px 0}.cM{color:var(--muted);font-size:14.5px}
+.cH{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cA{display:flex;gap:18px}.cAsk{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-block-start:8px}
+.cEdit{display:flex;flex-wrap:wrap;gap:8px;width:100%}.cEdit input{flex:1 1 180px;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid #71717A;border-radius:10px;padding:8px 12px}
 /* footer */
 .foot{margin-top:auto;border-block-start:1px solid var(--line);background:var(--bg2);padding-block:28px 34px;color:var(--muted);font-size:14px}
 .foot .cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}

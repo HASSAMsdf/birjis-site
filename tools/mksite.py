@@ -12,14 +12,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CFG = json.load(open(ROOT + "/site.config.json", encoding="utf-8"))
 URL = (sys.argv[1] if len(sys.argv) > 1 else CFG["site_url"]).rstrip("/") + "/"
 TITLE = 'بيرجس Birjis — الطائرات التفاعلية: A380 و747 و737 وسيسنا 172'
-DESC = 'بيرجس (Birjis): طائرات تفاعلية ثلاثية الأبعاد لمهندسي الطائرات وعشّاقها. فكّك A380 و747 و737 وسيسنا 172 قطعة قطعة بنموذج ثلاثي الأبعاد، وتعلّم من 274 درساً، وجرّب الطيران بنفسك. مجاني، بالعربي والإنجليزي، صُنع بيدٍ عراقية.'
-DESC_EN = 'Birjis: interactive 3D aircraft for aircraft engineers. Explore the A380, 747, 737 and Cessna 172 part by part, 274 lessons, and a flight simulator. Free, Arabic and English, made in Iraq.'
+DESC = 'بيرجس (Birjis): طائرات تفاعلية ثلاثية الأبعاد لمهندسي الطائرات وعشّاقها. فكّك A380 و747 و737 وسيسنا 172 قطعة قطعة بنموذج ثلاثي الأبعاد، وتعلّم من 274 درساً، وجرّب الطيران بنفسك. بالعربي والإنجليزي، صُنع بيدٍ عراقية.'
+DESC_EN = 'Birjis: interactive 3D aircraft for aircraft engineers. Explore the A380, 747, 737 and Cessna 172 part by part, 274 lessons, and a flight simulator. Arabic and English, made in Iraq.'
 APP_TITLE_LINE = '<title>بيرجس — الطائرات التفاعلية ثلاثية الأبعاد</title>\n'   # the app's own <title>: replaced by TITLE
-LD = '{"@context": "https://schema.org", "@type": "WebApplication", "name": "بيرجس", "alternateName": ["Birjis", "Birjis interactive aircraft", "الطائرات التفاعلية"], "url": "{URL}", "image": "{URL}logo.png", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["ar", "en"], "description": "{DESC}", "author": {"@type": "Person", "name": "حسن وليد", "alternateName": "Hassan Waleed"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}'
+LD = '{"@context": "https://schema.org", "@type": "WebApplication", "name": "بيرجس", "alternateName": ["Birjis", "Birjis interactive aircraft", "الطائرات التفاعلية"], "url": "{URL}", "image": "{URL}logo.png", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "inLanguage": ["ar", "en"], "description": "{DESC}", "author": {"@type": "Person", "name": "حسن وليد", "alternateName": "Hassan Waleed"}}'
 AI = CFG.get("ai_endpoint", "")   # Meyslon's server tier (x_ai~tiers.js reads this meta tag; the Claude artifact copy has none)
 assert not AI or (AI.startswith("/") and '"' not in AI), "ai_endpoint must be a path on the site, e.g. /api/ask"
 AI_META = f'<meta name="birjis-ai" content="{AI}">\n' if AI else ""
-AI_META += f'<meta name="birjis-acct" content="{("login" if CFG.get("login_first") else "on") if CFG.get("accounts") else "off"}">\n'   # no tag at all = the Claude copy (a preview)   # the account button and the subscription (x_acct.js); the Claude artifact copy has none: a demo
+AI_META += f'<meta name="birjis-acct" content="{("login" if CFG.get("login_first") else "on") if CFG.get("accounts") else "off"}">\n'   # no tag at all = the Claude copy (a preview)   # the account button and the activation code (x_acct.js); the Claude artifact copy has none: a demo
 esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
 src = open(ROOT + "/dist/aircraft-atlas.html", encoding="utf-8").read()
 assert src.startswith(APP_TITLE_LINE), "src/app.html must start with the app <title> line"
@@ -49,7 +49,7 @@ head = f'''<!doctype html>
 <meta name="twitter:image" content="{URL}og.png">
 {AI_META}<script type="application/ld+json">{ld}</script>
 '''
-FOOT_LINKS = " · ".join(f'<a href="{h}">{t}</a>' for h, t in [("/c172/", "سيسنا 172"), ("/b737/", "بوينغ 737"), ("/a380-b747/", "A380 و747"), ("/about/", "من نحن"), ("/contact/", "تواصل معنا"), ("/credits/", "المصادر والاعتمادات"), ("/privacy/", "الخصوصية"), ("/terms/", "الشروط"), ("/refund/", "سياسة الاسترجاع")])
+FOOT_LINKS = " · ".join(f'<a href="{h}">{t}</a>' for h, t in [("/c172/", "سيسنا 172"), ("/b737/", "بوينغ 737"), ("/a380-b747/", "A380 و747"), ("/about/", "من نحن"), ("/contact/", "تواصل معنا"), ("/credits/", "المصادر والاعتمادات"), ("/privacy/", "الخصوصية"), ("/terms/", "الشروط")])
 tail = f"\n\n<noscript><h1>بيرجس · Birjis</h1><p>{esc(DESC)}</p><p>{esc(DESC_EN)}</p><p>{FOOT_LINKS}</p></noscript>\n</body>\n</html>\n"
 out = ROOT + "/dist/site"; os.makedirs(out, exist_ok=True)
 body = src[len(APP_TITLE_LINE):-1]

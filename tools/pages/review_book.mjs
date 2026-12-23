@@ -162,7 +162,7 @@ ${RV_CSS}
 <main class="rv-in" id="main">
 <section data-v="index">
 <h1>قسم سيسنا 172</h1>
-<p class="lead">كل الدروس والقطع كما يراها المشترك، مع حالة كل درس. الأرقام بالخلفية الصفراء تأتي من جدول الحقائق، والمتقطعة منها «قيد التحقق».</p>
+<p class="lead">كل الدروس والقطع كما يراها الطالب بعد التفعيل، مع حالة كل درس. الأرقام بالخلفية الصفراء تأتي من جدول الحقائق، والمتقطعة منها «قيد التحقق».</p>
 <div class="rv-stats">
 <div><b>${n(counts.lessons)}</b><span>درساً مكتوباً من ${n(CAT.engineer.length + CAT.pilot.length)}</span></div>
 <div><b>${n(counts.parts)}</b><span>بطاقة قطعة من ${n(PCAT.length)}</span></div>
@@ -375,7 +375,7 @@ const flightFacts = { name: "birjis-facts", setup(b) { b.onResolve({ filter: /^b
 const flightBuilt = await esbuild.build({ entryPoints: [path.join(ROOT, "site/v2/flight/main.js")], bundle: true, write: false, format: "iife", minify: true, charset: "utf8", target: ["es2020", "chrome80", "safari14"],
   alias: { three: path.join(ROOT, "node_modules/three-v2/build/three.module.js") }, plugins: [flightFacts, flightData(ROOT)], legalComments: "eof", logLevel: "warning" });
 // the site's addresses become this copy's pages: the flat cockpit is the app's Cockpit tab (index.html#c172-cockpit, opened by APP_JS)
-const flightJs = swap(flightBuilt.outputFiles[0].text, [['href="/c172/cockpit/"', 'href="index.html#c172-cockpit"', 2], ['href="/c172/"', 'href="c172.html"'], ['href="/account/?buy=1"', 'href="index.html"']], "the flight bundle").replace(/<\/script/gi, "<\\/script");
+const flightJs = swap(flightBuilt.outputFiles[0].text, [['href="/c172/cockpit/"', 'href="index.html#c172-cockpit"', 2], ['href="/c172/"', 'href="c172.html"'], ['href="/account/?next=%2Fc172%2Fflight%2F#code"', 'href="index.html"', 2]], "the flight bundle").replace(/<\/script/gi, "<\\/script");
 if (/<!--/.test(flightJs) || /\bimport\s*\(/.test(flightJs)) throw new Error("claude copy: the flight bundle has <!-- or a dynamic import left; it must be one self-contained script");
 const CKPAY = CKM ? cockpitModesPayload(CKM) : null;
 if (!CKPAY || !CKPAY.flight_game || !CKPAY.mfd_checklists || !CKPAY.flight_walk || !CKPAY.flight_radio) throw new Error("claude copy: the flight game's texts are missing");

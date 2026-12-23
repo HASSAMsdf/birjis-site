@@ -24,7 +24,7 @@ export function checklistPanel(c, sys, ctx = {}) {
   const K = sys.out.av.mfd.chklist || {};
   const head = '<h4 class="fl-chk-t">قوائم الفحص على الشاشة</h4>';
   if (!paid) {
-    return `<div class="fl-chk callout">${head}<p>قوائم الفحص على الشاشة متعددة الوظائف للمشتركين في قسم سيسنا 172: قوائمنا العادية وقوائم الطوارئ بكلماتنا، سطر لاتيني على الشاشة وترجمته العربية هنا.</p>`
+    return `<div class="fl-chk callout">${head}<p>قوائم الفحص على الشاشة متعددة الوظائف تنفتح بكود قسم سيسنا 172: قوائمنا العادية وقوائم الطوارئ بكلماتنا، سطر لاتيني على الشاشة وترجمته العربية هنا.</p>`
       + '<p class="fl-muted">بدون ملف قوائم، مثل جهاز حقيقي بلا بطاقة القوائم، لا يعمل مفتاح <bdi dir="ltr">CHKLIST</bdi>، وصفحة القوائم (بالمقبض الكبير) تقول <bdi dir="ltr">NO CHECKLIST FILE</bdi>.</p></div>';
   }
   if (!texts || !K.available) {

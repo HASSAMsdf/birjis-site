@@ -271,8 +271,8 @@ function flyWhenAllowed(id, push, gesture = false) {
 // pilot's logbook. The last four are for section 1 or an admin (gate(), ق1): a visitor sees the lock with the subscribe link; before
 // the sign-in answer a waiting line. The missions, the briefing and the logbook are screens of this page (#missions,
 // #mission-<id>, #logbook); a mission in flight is the flight screen (#play-<id>).
-const WAIT_HTML = '<p class="muted" role="status">نتحقق من اشتراكك…</p>';
-const lockHTML = (what, cls = "") => `<div class="locked ${cls}"><div class="lk" aria-hidden="true">🔒</div><p>${what} للمشتركين في قسم سيسنا 172. استكشاف القمرة مجاني.</p><a class="btn" href="/account/?buy=1">اشترك أو فعّل كوداً</a></div>`;
+const WAIT_HTML = '<p class="muted" role="status">نتأكد من حسابك…</p>';
+const lockHTML = (what, cls = "") => `<div class="locked ${cls}"><div class="lk" aria-hidden="true">🔒</div><p>${what} يحتاج كود تفعيل لقسم سيسنا 172. استكشاف القمرة مفتوح للجميع.</p><a class="btn" href="/account/?next=%2Fc172%2Fflight%2F#code">عندي كود</a></div>`;
 function freeCard() {
   const body = !GATED ? WAIT_HTML
     : PAID ? `<div class="fl-starts" role="group" aria-label="من أين تبدأ الرحلة؟">${STARTS.map((st) => `<button type="button" class="fl-startbtn" data-fly="${esc(st.id)}"><span class="fl-st-t">${partsHTML(st.title, esc)}</span><span class="fl-st-n">${partsHTML(st.note, esc)}</span></button>`).join("")}</div>`
@@ -331,7 +331,7 @@ function renderStart(o = {}) {
     body = `${back("#missions", "كل المهمات", "All missions")}${briefHTML({ def, P, texts: GAME.texts, mfd: GAME.mfd, setup, qnh_inhg: FIELD_QNH, time: sets.time, aids: sets.aids, ctx: ctxOf(def), attempt })}`;
     if (!GAME.texts) gameTexts().then(() => { if (!C && GAME.texts && subOf(location.hash) === "brief" && misHash(location.hash, "mission") === id) renderStart(); });
   } else {
-    body = `<div class="grid fl-cards"><a class="card fl-go" href="#cockpit" data-enter><h3 data-en="Cockpit">القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشتين ونوافذهما تعمل، وصفحات الشاشة متعددة الوظائف تعمل: الخريطة وخطة الطيران والإجراءات والأقرب ومعلومات النقاط والصفحات المساعدة وصفحات المحرك.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مجاني، وبقية الأوضاع للمشتركين"}</span></a>
+    body = `<div class="grid fl-cards"><a class="card fl-go" href="#cockpit" data-enter><h3 data-en="Cockpit">القمرة</h3><p class="muted">قمرة ثلاثية الأبعاد بنسختي اللوحة <bdi dir="ltr">2017-2022</bdi> و<bdi dir="ltr">2023+</bdi>: المفاتيح والأذرع والمقابض والراديو والطيار الآلي بأنماطه الأساسية تعمل، والشاشات تتبع الأنظمة. مفاتيح الشاشتين ونوافذهما تعمل، وصفحات الشاشة متعددة الوظائف تعمل: الخريطة وخطة الطيران والإجراءات والأقرب ومعلومات النقاط والصفحات المساعدة وصفحات المحرك.</p><span class="chip ok">${PAID ? "كل الأوضاع مفتوحة لك" : "الاستكشاف مفتوح للجميع، وبقية الأوضاع بكود"}</span></a>
 ${missionCards().join("\n")}
 </div>`;
   }

@@ -40,7 +40,7 @@ export const BADGE_SCORE = 9;
 // a display drawn as one frame in the flat cockpit (embed.js FRAMES): a tap on a device inside the frame answers a question about the
 // display. [x0, y0, x1, y1] in panel units (1600 x 900): the PFD and MFD bezels and the audio panel as embed.js draws them.
 export const FRAME_RECTS = { pfd: [30, 80, 640, 535], mfd: [760, 80, 1370, 535], audio_panel: [650, 80, 750, 535] };
-const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>هذا الوضع للمشتركين في قسم سيسنا 172</h3><p class="muted">الاستكشاف مجاني للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال ضمن الاشتراك السنوي.</p><a class="btn" href="/account/?buy=1">اشترك أو فعّل كوداً</a></div>`;
+const DEFAULT_LOCK = () => `<div class="locked"><div class="lk" aria-hidden="true">🔒</div><h3>هذا الوضع يحتاج كود تفعيل</h3><p class="muted">الاستكشاف مفتوح للجميع. الاختبار وقائمة الفحص والمحاكاة والأعطال تنفتح بكود قسم سيسنا 172.</p><a class="btn" href="/account/?next=%2Fc172%2Fflight%2F#code">عندي كود</a></div>`;
 const safeStorage = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
 // ---- pure helpers (tests/sim/modes.test.mjs)
@@ -232,7 +232,7 @@ export function createModes(o = {}) {
   function texts() { if (TEXTS && typeof TEXTS === "object") return TEXTS; if (TEXTS === undefined && PAID && loadFn) loadTexts(); return null; }
   function loadTexts() { TEXTS = "loading"; Promise.resolve().then(() => loadFn()).then((d) => d, () => null).then((d) => { if (!dead && TEXTS === "loading") setTexts(d); }); }
   function setTexts(d) { if (dead) return; TEXTS = d && typeof d === "object" && Array.isArray(d.checklist) ? d : null; if (["check", "sim", "fail"].includes(modeName)) set(modeName); }
-  const noTexts = () => `<div class="callout warn fl-flush"><strong class="ct">نصوص هذا الوضع للمشتركين</strong>تصل من الخادم بعد التحقق من اشتراك قسم سيسنا 172، ولم تصل الآن.${loadFn ? ' <button type="button" class="btn ghost" data-ckretry>أعد المحاولة</button>' : ""}</div>`;
+  const noTexts = () => `<div class="callout warn fl-flush"><strong class="ct">نصوص هذا الوضع لم تصل بعد</strong>تصل من الخادم بعد التأكد أن قسم سيسنا 172 مفتوح على حسابك.${loadFn ? ' <button type="button" class="btn ghost" data-ckretry>أعد المحاولة</button>' : ""}</div>`;
   const waitBox = () => (TEXTS === "loading" ? '<p class="muted">جارٍ تحميل نصوص هذا الوضع…</p>' : noTexts());
 
   // ---- modes

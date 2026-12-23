@@ -326,7 +326,7 @@ export async function redeemVoucher(user, code, now = Date.now()) {
 // unused | active | revoked | expired (its last day passed before anyone used it, or the time it gave is over)
 export const codeStatus = (v, now = Date.now()) => (v.revoked_at ? "revoked" : v.redeemed_by ? (v.until && Date.parse(v.until) <= now ? "expired" : "active") : v.expires_at && Date.parse(v.expires_at) < now ? "expired" : "unused");
 const publicCode = (k, v, now) => ({ id: k.slice(4, 4 + CODE_ID), status: codeStatus(v, now), note: v.note || "", sections: vchSections(v), days: v.duration_days ?? null, batch: v.batch || "",
-  created_at: v.created_at, use_by: v.expires_at || null, student: v.redeemed_email || "", redeemed_at: v.redeemed_at || null, until: v.until || null, revoked_at: v.revoked_at || null });
+  created_at: v.created_at, use_by: v.expires_at || null, student: v.redeemed_email || "", redeemed_at: v.redeemed_at || null, until: v.until && !isForever(v.until) ? v.until : null, revoked_at: v.revoked_at || null });
 export const CODES_MAX = 3000;
 export async function listVouchers(now = Date.now()) {   // newest first
   const db = await cdb(), keys = await db.list("vch/"), out = await eachOf(keys.slice(0, CODES_MAX), async (k) => { const v = await getListed(db, k); return v ? publicCode(k, v, now) : null; });
