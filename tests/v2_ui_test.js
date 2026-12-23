@@ -1,6 +1,7 @@
 // v2 browser test: the Cessna viewer (pick a part with a real click, toolbar modes, systems, views, environments, tours, engine lab,
 // WebGL failure fallback) and the cockpit (both panels, hotspot semantics, explore card, quiz scoring, checklist, simulation, failures,
 // lesson highlight). Serves dist/site with a section-1 subscriber. usage: node tests/v2_ui_test.js
+const CNT = require('./lib/counts.cjs');
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const SITE = path.join(path.dirname(__dirname), 'dist/site');
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
@@ -20,7 +21,7 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
     pg._me = 0; await pg.route('**/api/auth/me', (r) => { pg._me++; return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(o.me || ME) }); }); await pg.route('**/api/progress', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"lessons":{},"parts":[],"badges":[],"days":[]}' })); if (o.nogl) await pg.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null; }); return pg; };
   // ---- viewer
   let pg = await page(); await pg.goto(U + '/c172/#viewer'); await pg.waitForFunction('window.__v3d', null, { timeout: 60000 }); await pg.waitForTimeout(1200);
-  ok((await pg.evaluate('__v3d.nodes().length')) === 100, 'viewer: 100 named part nodes');
+  ok((await pg.evaluate('__v3d.nodes().length')) === CNT.PARTS, 'viewer: every part of the catalog is a named node');
   const c = await pg.evaluate(() => { const r = document.querySelector('.vstage canvas').getBoundingClientRect(); return { x: r.left + r.width * 0.5, y: r.top + r.height * 0.52 }; });
   await pg.evaluate('__v3d.view("side")'); await pg.waitForTimeout(1300); await pg.mouse.click(c.x, c.y); await pg.waitForTimeout(500);
   const card = await pg.evaluate('({open:!document.querySelector(".vcard").hidden, h:(document.querySelector(".vcard h3")||{}).textContent||"", label:!!document.querySelector(".vlabel")&&getComputedStyle(document.querySelector(".vlabel")).display!=="none"&&document.querySelector(".vlabel").getBoundingClientRect().width>0})');
@@ -112,7 +113,7 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   ok(JSON.stringify(toApp) === '["افتح في التطبيق"]', `hub: «افتح في التطبيق» links the app with the Cessna picked (/?ac=c172) ${JSON.stringify(toApp)}`);
   pg._errs.forEach((e) => fails.push('hub app link: ' + e)); await pg.close();
   pg = await page({ nogl: true }); await pg.goto(U + '/c172/#viewer'); await pg.waitForTimeout(2500);
-  ok(/تعذّر تشغيل العرض/.test(await pg.textContent('#v3d')) && (await pg.evaluate('document.querySelectorAll("#viewer details .items li").length')) === 100, 'viewer: without WebGL a message, retry and the text list'); await pg.close();
+  ok(/تعذّر تشغيل العرض/.test(await pg.textContent('#v3d')) && (await pg.evaluate('document.querySelectorAll("#viewer details .items li").length')) === CNT.PARTS, 'viewer: without WebGL a message, retry and the text list'); await pg.close();
   // ---- cockpit
   pg = await page(); await pg.goto(U + '/c172/cockpit/?hl=fuel_selector'); await pg.waitForFunction('window.__ck', null, { timeout: 20000 }); await pg.waitForTimeout(500);
   const sem = await pg.evaluate(() => { const h = [...document.querySelectorAll('.hs')]; return { n: h.length, ok: h.every((x) => x.getAttribute('role') === 'button' && x.getAttribute('tabindex') === '0' && x.getAttribute('aria-label')), ltr: document.querySelector('.ck-svgwrap').getAttribute('dir'), hl: !!document.querySelector('.hs.hl[data-id="fuel_selector"]'), card: !document.getElementById('ckCard').hidden }; });

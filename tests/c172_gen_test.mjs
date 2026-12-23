@@ -30,7 +30,7 @@ import { TARGETS, generate, SPEC_ROWS, TOUR_EN, loadTours, cockpitModeSentences 
 import { lessonBody, inline, factText } from "../site/v2/render.mjs";
 import { loadFacts, loadGlossary, freeLessonIds } from "../tools/pages/paid.mjs";
 import LEAK from "./lib/leak.cjs";
-const require = createRequire(import.meta.url), acorn = require("acorn");
+const require = createRequire(import.meta.url), acorn = require("acorn"), CNT = require("./lib/counts.cjs");
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0, n = 0; const ok = (c, what) => { n++; if (!c) { fails++; console.log("FAIL", what); } else console.log("ok  ", what); };
 const PAID_FIELDS = LEAK.PAID_FIELDS;   // the paid fields and their English siblings (tests/lib/leak.cjs; *_ar's last six and *_en's: content/c172/cockpit-modes.json)
@@ -91,12 +91,12 @@ const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" 
       geo[id] = { center: r2(b.getCenter(new THREE.Vector3())), size: r2(b.getSize(new THREE.Vector3())), explode: g.userData.explode }; }
     return JSON.stringify({ rev: THREE.REVISION, parts: Object.keys(M.parts).length, meshes, tris, geo, sys: Object.keys(C7M.SYS).length, cyl: C7M.CYL.length }); })()`, ctx);
   const R = JSON.parse(r);
-  ok(R.rev === "128" && R.parts === 100 && R.meshes === 137 && R.tris === 39223 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 137 / 39,223), SYS ${R.sys}, CYL ${R.cyl}`);
+  ok(R.rev === "128" && R.parts === CNT.PARTS && R.meshes === 137 && R.tris === 39223 && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts, ${R.meshes} meshes, ${R.tris} triangles (100 / 137 / 39,223), SYS ${R.sys}, CYL ${R.cyl}`);
   const J = JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/model-nodes.json"), "utf8")).geometry, diff = [];
   for (const id of new Set([...Object.keys(J), ...Object.keys(R.geo)])) { const a = R.geo[id], b = J[id];
     if (!a || !b) { diff.push(id + (a ? " not in model-nodes.json" : " not built")); continue; }
     if (["center", "size"].some((k) => a[k].some((x, i) => Math.abs(x - b[k][i]) > 0.011)) || JSON.stringify(a.explode) !== JSON.stringify(b.explode)) diff.push(id); }
-  ok(Object.keys(J).length === 100 && !diff.length, `on r128 every part's box (0.01 m) and explode equal content/c172/model-nodes.json, the /c172/ viewer on r187 (else run npm run check:3d) ${diff.slice(0, 5).join(", ")}`); }
+  ok(Object.keys(J).length === CNT.PARTS && !diff.length, `on r128 every part's box (0.01 m) and explode equal content/c172/model-nodes.json, the /c172/ viewer on r187 (else run npm run check:3d) ${diff.slice(0, 5).join(", ")}`); }
 
 // ---- 7, 8: the data file (C7D + C7R), when that target exists
 const DATA = TARGETS.data && TARGETS.data.file;
@@ -113,11 +113,11 @@ if (DATA) {
   const keysOf = (v, p) => { if (Array.isArray(v)) return v.forEach((x) => keysOf(x, p)); if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!/^(facts|sources|groups|modules|hotspots|hotspots_en)$/.test(p) && !FIELDS.has(k)) odd.push(k); keysOf(x, k); } };
   keysOf(D, ""); ok(!paidIn.length && !odd.length && !LEAK.hitsIn(json).length, `C7D holds no paid field name and no field but its own (${[...paidIn, ...odd].slice(0, 6).join(", ")})`);
   // the texts exactly as content/ has them (the catalog is the fixed contract; these may hold the digits of a title such as «172»)
-  ok(D.parts.length === 100 && D.parts.every((r, i) => same(r.slice(0, 5), [PC[i].id, PC[i].name_ar, PC[i].name_en, PC[i].ata, PC[i].group]) && r[6] === !!PC[i].schematic && typeof r[5] === "boolean"),
-    "C7D.parts: the 100 parts in catalog order, id / names / ATA / group / schematic as content/catalog/parts.json, internal from the model");
+  ok(D.parts.length === CNT.PARTS && D.parts.every((r, i) => same(r.slice(0, 5), [PC[i].id, PC[i].name_ar, PC[i].name_en, PC[i].ata, PC[i].group]) && r[6] === !!PC[i].schematic && typeof r[5] === "boolean"),
+    "C7D.parts: every part in catalog order, id / names / ATA / group / schematic as content/catalog/parts.json, internal from the model");
   ok(same(D.groups, Object.fromEntries(PC.map((c) => [c.group, c.group_title_ar]))) && same(D.modules, Object.fromEntries(CAT.map((c) => [c.module, c.module_title_ar]))), "C7D.groups and C7D.modules = the catalog's titles");
-  ok(D.lessons.length === 200 && D.lessons.every((r, i) => same(r, [CAT[i].id, CAT[i].track, CAT[i].module, CAT[i].title_ar, CAT[i].title_en, free.has(CAT[i].id)])),
-    "C7D.lessons: the 200 catalog rows (id, track, module, titles) in catalog order");
+  ok(D.lessons.length === CNT.LESSONS && D.lessons.every((r, i) => same(r, [CAT[i].id, CAT[i].track, CAT[i].module, CAT[i].title_ar, CAT[i].title_en, free.has(CAT[i].id)])),
+    "C7D.lessons: every catalog row (id, track, module, titles) in catalog order");
   ok(D.lessons.filter((r) => r[5]).length === free.size && free.size === 0, `C7D.lessons: free = the server's own rule, no lesson without a code (${free.size})`);
   { const H = rd("content/c172/cockpit.json").hotspots; ok(same(D.hotspots, Object.fromEntries(H.map((h) => [h.id, h.name_ar]))) && Object.keys(D.hotspots).length === H.length, `C7D.hotspots = the cockpit hotspots' Arabic names (${Object.keys(D.hotspots).length})`);
     ok(same(D.hotspots_en, Object.fromEntries(H.map((h) => [h.id, h.name_en]))), `C7D.hotspots_en = their English names (${Object.keys(D.hotspots_en).length})`); }
@@ -145,7 +145,7 @@ if (DATA) {
   ok(D.specs.length === SPEC_ROWS.length && D.specs.length >= 20 && !specBad.length, `C7D.specs: ${D.specs.length} rows, each a VERIFIED fact written out as factText with its source, labels without numbers ${specBad.join(", ")}`);
   // the 2D views: every part once in each, on its layer, inside the frame
   for (const v of ["plan", "side"]) { const V = D.views[v], ids = V.r.map((r) => r[0]), inF = V.r.every((r) => r.slice(2).every((s) => s.split(" ").length >= 3 && s.split(" ").every((q) => { const [x, y] = q.split(",").map(Number); return x >= 0 && x <= V.w && y >= 0 && y <= V.h; })));
-    ok(ids.length === 100 && new Set(ids).size === 100 && V.r.every((r) => r[1] === (D.parts.find((p) => p[0] === r[0])[5] ? "int" : "ext")) && inF, `C7D.views.${v}: the 100 parts once each, on their layer (ext/int), each outline inside the ${V.w}×${V.h} frame`); }
+    ok(ids.length === CNT.PARTS && new Set(ids).size === CNT.PARTS && V.r.every((r) => r[1] === (D.parts.find((p) => p[0] === r[0])[5] ? "int" : "ext")) && inF, `C7D.views.${v}: the ${ids.length} parts once each, on their layer (ext/int), each outline inside the ${V.w}×${V.h} frame`); }
   // the guided tours: site/v2/viewer/tours.js as it is, each with its English (TOUR_EN), its parts and lesson in the catalog, a known
   // mode, no digit in a step text and no Arabic in the English
   { const T = await loadTours(), pid = new Set(PC.map((c) => c.id)), lid = new Set(CAT.map((c) => c.id)), AR = /[\u0600-\u06FF]/;

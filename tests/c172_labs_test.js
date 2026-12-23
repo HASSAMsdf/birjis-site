@@ -88,9 +88,9 @@ const writes = new Set(); let LABS = {}, MAP = {};
   ok([...writes].every((k) => ['C7LK', 'C7LAB', 'C7LAB_EN', 'C7LAB_MAP'].includes(k)) && added.every((k) => ['C7LK', 'C7LAB', 'C7LAB_EN', 'C7LAB_MAP'].includes(k)) && writes.size === 4,
     `the only globals they write are window.C7LK, C7LAB, C7LAB_EN and C7LAB_MAP ${JSON.stringify([...writes, ...added])}`);
   LABS = ctx.C7LAB || {}; MAP = ctx.C7LAB_MAP || {}; }
-{ const CAT = ['engineer', 'pilot'].flatMap((t) => JSON.parse(fs.readFileSync(`${ROOT}/content/catalog/${t}.json`, 'utf8')).map((c) => c.id));
+{ const CAT = ['engineer', 'pilot'].flatMap((t) => JSON.parse(fs.readFileSync(`${ROOT}/content/catalog/${t}.json`, 'utf8')).slice(0, 100).map((c) => c.id));   // the lessons of the brief; a lesson of an expansion has its motion in the lab's place (validate-content.mjs)
   const ids = Object.keys(MAP), AR = /[ء-ي]/;
-  ok(ids.length === 200 && JSON.stringify(ids) === JSON.stringify(CAT), `the map holds the 200 catalog lessons in catalog order (${ids.length})`);
+  ok(ids.length === 200 && JSON.stringify(ids) === JSON.stringify(CAT), `the map holds the brief's 200 lessons in catalog order (${ids.length})`);
   const bad = ids.filter((id) => { const m = MAP[id]; return !m || typeof LABS[m.lab] !== 'function' || !m.params || typeof m.params !== 'object' || !AR.test(m.alt_ar || '') || AR.test(m.alt_en || 'ا') || !/[A-Za-z]/.test(m.alt_en) || /[<>&"]/.test(m.alt_ar + m.alt_en); });
   ok(!bad.length, `every map entry names a defined lab, has params and both alt texts (Arabic / English, no HTML characters) ${bad.join(' ')}`);
   const used = new Set(ids.map((id) => MAP[id].lab)), labs = Object.keys(LABS);

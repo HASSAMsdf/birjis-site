@@ -6,6 +6,7 @@
 // shows them (a fixture built by the test from content/).
 // usage: node tests/c172_app_test.js        (after npm run build)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
+const CNT = require('./lib/counts.cjs');
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', CK_HITS = require('./lib/ck_hits.cjs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.js': 'application/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 const AIRLINER_VISIBLE = { a380: 192, b737: 202, b747: 219 };   // visible parts per airliner before the Cessna joined (must not change)
@@ -56,8 +57,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       return { key: B.key, n: ids.length, byId: ids.filter(k => (B.byId[k] || []).length > 0).length, vis: Object.keys(PARTS).filter(partVisible), gl: GLOK,
         hud: document.getElementById('hud').textContent, geo: GEO.c172, int: ids.filter(k => PARTS[k].int).length }; });
     ok(s.key === 'c172' && s.gl, 'setAc("c172") draws the Cessna with 3D on ' + JSON.stringify([s.key, s.gl]));
-    ok(s.n === 100 && s.byId === 100, `100 c7_* parts, each with meshes (${s.n} / ${s.byId})`);
-    ok(s.vis.length === 100 && s.vis.every(k => k.startsWith('c7_')), `the Cessna shows only its 100 parts (${s.vis.length})`);
+    ok(s.n === CNT.PARTS && s.byId === CNT.PARTS, `${CNT.PARTS} c7_* parts, each with meshes (${s.n} / ${s.byId})`);
+    ok(s.vis.length === CNT.PARTS && s.vis.every(k => k.startsWith('c7_')), `the Cessna shows only its ${CNT.PARTS} parts (${s.vis.length})`);
     ok(!AIRLINER.test(s.hud) && /CESSNA 172S/.test(s.hud), 'HUD names the Cessna only: ' + s.hud);
     const geoNums = [s.geo.L, s.geo.span, s.geo.H].map(v => [v.toFixed(1), v.toFixed(2), String(Math.round(v))]).flat();
     const hudNums = (s.hud.match(/[\d.,]+/g) || []).map(t => t.replace(/,/g, '')).filter(t => /\d/.test(t) && t !== '172');
@@ -680,7 +681,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     // production (every Cessna lesson a draft): the index pills' «قيد المراجعة» tooltip in English too
     await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(500); await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(500);
     const rvt = await pg.evaluate(() => { const p = [...document.querySelectorAll('#lIdx [data-rv]')]; return { n: p.length, t: [...new Set(p.map((b) => b.getAttribute('title')))] }; });
-    ok(rvt.n === 100 && rvt.t.join() === 'Under review', 'English: the 100 pills of lessons under review carry the tooltip «Under review» ' + JSON.stringify(rvt));
+    ok(rvt.n === CNT.ENG && rvt.t.join() === 'Under review', 'English: the pills of lessons under review carry the tooltip «Under review» ' + JSON.stringify(rvt));
     errs.forEach(e => ok(false, 'English: ' + e)); await ctx.close(); }
 
   // 4. the Cessna lessons in the Lessons tab as the owner's private review copy shows them (C3). The test makes the website build a
@@ -800,7 +801,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
         // every title in English, with an airliner on screen too (the airliner dictionary knows parts of some titles: «الحواجز والغطاء»)
         for (const bk of ['c7e', 'c7p']) { await pg.evaluate((bk) => lrnOpen(bk, 0, false), bk); await pg.waitForTimeout(300);
           const ar = await pg.evaluate(() => ({ ac: S.ac, n: document.querySelectorAll('#lIdx [data-li]').length, ar: [...document.querySelectorAll('#lIdx [data-li]')].filter((b) => /[\u0621-\u064A]/.test(b.textContent)).map((b) => b.textContent.slice(0, 50)) }));
-          ok(ar.ac !== 'c172' && ar.n === 100 && !ar.ar.length, `English with the ${ar.ac} on screen: the ${bk} index shows all 100 titles in English ${JSON.stringify(ar.ar.slice(0, 4))}`); }
+          ok(ar.ac !== 'c172' && ar.n === (/P/i.test(bk) ? CNT.PIL : CNT.ENG) && !ar.ar.length, `English with the ${ar.ac} on screen: the ${bk} index shows all ${ar.n} titles in English ${JSON.stringify(ar.ar.slice(0, 4))}`); }
         await pg.evaluate('lrnOpen("c7e",0,false)'); await pg.waitForTimeout(300);
         ok(/^Module E1: Systems, documents and records \(ATA 00\/05\)/.test(en.meta) && /Level: (Beginner|Intermediate|Advanced)/.test(en.meta) && /\d+ min/.test(en.meta) && /^Module E1: /.test(en.opt), 'English: the module line (with its English title), level, minutes and picker ' + JSON.stringify([en.meta, en.opt]));
         // a pilot module (no ATA chapter) has its English title too, in the article and in the index separators

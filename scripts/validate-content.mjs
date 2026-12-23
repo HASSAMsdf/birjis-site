@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // npm run validate:content — checks everything under content/ against the schemas and the rules of docs/BRIEF.md:
-// exactly 100 engineer + 100 pilot lessons + 100 parts matching the catalogs (which must match BRIEF.md verbatim), unique ids,
+// every lesson and part of the catalogs (the 100 + 100 + 100 of BRIEF.md verbatim, then the rows released from docs/C172-EXPANSION-*.md), unique ids,
 // every source / fact / glossary term / part / cockpit hotspot / lesson reference resolves, no free number with a unit
 // (numbers come from content/facts/c172s.json as {{fact:key}}), at least one U.S.-government source per lesson,
 // 500–1000 words of body, the disclaimer, no Cessna part numbers; the cockpit modes' paid texts (content/c172/cockpit-modes.json);
@@ -207,6 +207,7 @@ for (const track of ["engineer", "pilot"]) {
     for (const h of [...(L.cockpit || []), ...L.body.filter((b) => b.type === "cockpit").flatMap((b) => b.hotspots)]) if (!CK.has(h)) err(where, `unknown cockpit hotspot ${h}`);
     for (const b of L.body) if (b.type === "diagram" && !DIAG.has(b.diagram)) err(where, `unknown diagram ${b.diagram}`);
     for (const m of motionErrors(L.body)) err(where, m);
+    if (c.order > 100 && !L.body.some((b) => b.type === "motion")) err(where, "a lesson of an expansion needs its motion");
     if (L.summary_ar.length > 300) err(where, "summary_ar longer than 300 characters");
     for (const q of L.quiz) if (new Set(q.choices_ar).size !== 4) err(where, `quiz «${q.q_ar.slice(0, 30)}»: choices must differ`);
     const nrFacts = [...texts(L).join(" ").matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => FK.get(m[1])).filter((f) => f && f.status === "needs_review");
@@ -226,6 +227,8 @@ for (const c of PCAT) {
   let P; try { P = rd(`content/c172/parts/${f}`); } catch (e) { err(where, "invalid JSON: " + e.message); continue; }
   counts.parts++; check(vp, P, where);
   if (P.id !== c.id || P.no !== c.no || P.group !== c.group || P.name_ar !== c.name_ar || P.name_en !== c.name_en || P.ata !== c.ata) err(where, "id/no/group/names/ata must equal the catalog");
+  if (c.show && P.schematic) err(where, "a part of an expansion is a real shape in its place, never schematic");
+  if (c.show && !((P.pilot_notes_ar || []).length && (P.inspection_ar || []).length && (P.explode || []).some((x) => x))) err(where, "a part of an expansion needs notes for the student, what to inspect and a way out of its parent (explode)");
   if (c.schematic && P.schematic !== true) err(where, "the catalog marks this part as schematic (internal): schematic must be true");
   if (!P.schematic && !(P.mesh_nodes || []).length) err(where, "needs mesh_nodes[] or schematic:true");
   if (NODES) for (const n of P.mesh_nodes || []) if (!NODES.has(n)) err(where, `mesh node ${n} is not in the model`);
