@@ -49,7 +49,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     ok(await pg.evaluate('GLOK'), '3D is on at start');
     for (const ac of ['b737', 'b747', 'a380']) { await pg.evaluate(`setAc(${JSON.stringify(ac)})`); await pg.waitForTimeout(300);
       ok(await pg.evaluate(`Object.keys(PARTS).filter(partVisible).length`) === AIRLINER_VISIBLE[ac], `${ac}: visible parts unchanged (${AIRLINER_VISIBLE[ac]})`); }
-    ok(await pg.evaluate('uiPartsCount()===Object.keys(PARTS).length-100'), 'Home part count leaves the Cessna parts out');
+    ok(await pg.evaluate('uiPartsCount()===Object.keys(PARTS).length'), 'Home part count: every part of the aircraft shown (all four here; the Cessna alone, 100: one_aircraft_test.js)');
     let gl0 = await pg.evaluate('window.__glN');
     await pg.evaluate('setAc("c172")'); await pg.waitForTimeout(1500);
     const s = await pg.evaluate(() => { const B = GL.dbg(), ids = Object.keys(PARTS).filter(k => k.startsWith('c7_'));
