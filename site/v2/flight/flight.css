@@ -77,6 +77,8 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
   /* a control's card, a list to choose from, the mixture sheet or the settings open in the side column: the view buttons give way
      (one row, which scrolls), so the card shows more than its title */
   .fl-app:has(> .fl-dock :is(.fl-card,.fl-sheet,.fl-ctl-sheet,.fl-set):not([hidden])) .fl-presets{max-block-size:calc(44px + 12px)}
+  /* so does a mode other than the first: its question, list, sliders or failures opened below the screen, and its tab looked dead */
+  .fl-app:has(.fl-mtabs [data-m]:not([data-m="explore"])[aria-selected="true"]) .fl-presets{max-block-size:calc(44px + 12px)}
 }
 /* ---- the flight controls (site/v2/flight/controls.js, decision ق126): the touch overlay over the stage. Its root covers the stage
    and lets every tap through; only its controls take taps, and they sit where the cockpit has no hit button (ق163): the yoke pad,
@@ -127,6 +129,7 @@ html.fl-lock,html.fl-lock body{overflow:hidden;overscroll-behavior:none}
 .fl-ctl-thr,.fl-ctl-trim,.fl-ctl-rud{position:relative;overflow:hidden;border:1px solid var(--cln);border-radius:12px;background:var(--cbg)}
 .fl-ctl-thr{inline-size:var(--ct);cursor:ns-resize}
 .fl-ctl-fill{position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 45%,transparent);transform-origin:50% 100%;scale:1 var(--v,0);pointer-events:none}
+.fl-ctl-thr .fl-ctl-cap > span,.fl-ctl-trim .fl-ctl-cap > span{padding-inline:3px;border-radius:5px;background:var(--panel);color:var(--ink)}   /* readable over the fill and over the strip's lines */
 .fl-ctl-thr .fl-ctl-cap{inset-block-start:auto;inset-block-end:6px}
 .fl-ctl-thr[data-on],.fl-ctl-trim[data-on],.fl-ctl-rud[data-on]{border-color:var(--accent)}
 .fl-ctl-trimcol{display:flex;flex-direction:column;gap:6px;inline-size:var(--ct)}

@@ -377,7 +377,7 @@ export function createModes(o = {}) {
     if (!o) return;
     const R = live ? LV : S, lag = live ? LV.lag : TAU > 0;   // free flight: the aircraft's own turn rate and VSI
     const r = R.rate, chip = STD && Math.abs(Math.abs(r) - STD) < 0.3 ? ' <span class="chip ok">انعطاف بالمعدل القياسي</span>' : "";
-    const html = `معدل الانعطاف <bdi dir="ltr">${r.toFixed(1)}°/s</bdi>${chip} · <bdi>VSI</bdi> يُظهر <bdi dir="ltr">${Math.round(R.vsShown)}</bdi> من <bdi dir="ltr">${Math.round(R.vs)}</bdi> <bdi dir="ltr">ft/min</bdi>${lag ? " (يتأخر قليلاً)" : ""}`;
+    const html = `معدل الانعطاف <bdi dir="ltr">${r.toFixed(1)}°/s</bdi>${chip} · <bdi>VSI</bdi> يُظهر <bdi dir="ltr">${Math.round(R.vsShown)}</bdi> من <bdi dir="ltr">${Math.round(R.vs)} ft/min</bdi>${lag ? " (يتأخر قليلاً)" : ""}`;
     if (html !== outHtml) { outHtml = html; o.innerHTML = html; }
     const a = box.querySelector('input[data-k="alt"]'), ao = box.querySelector('[data-o="alt"] bdi');   // the altitude follows the set VS
     if (a && document.activeElement !== a) { const v = String(Math.round(S.alt / 50) * 50); if (a.value !== v) a.value = v; if (ao && ao.textContent !== v) ao.textContent = v; }

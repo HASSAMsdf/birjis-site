@@ -208,6 +208,9 @@ let C = null;            // the open cockpit screen, or null on the start screen
 let lastLeave = null;    // { start, end, same } renderer.info.memory around the last cockpit screen
 let pushed = false;      // the #cockpit / #fly-<start> history entry is ours
 const root = document.getElementById("flight");
+// a screen of this page shows from its top under the sticky header, whose height differs (one line on the site, two lines on a narrow phone in the Claude copy)
+{ const head = document.querySelector("header.top,.rv-top"), fit = () => { root.style.scrollMarginBlockStart = `${Math.ceil(head.getBoundingClientRect().height) + 10}px`; };
+  if (root && head) { fit(); try { new ResizeObserver(fit).observe(head); } catch {} } }
 const noticeEl = document.getElementById("flNotice");
 if (noticeEl && P.notice) noticeEl.textContent = P.notice;
 
@@ -424,7 +427,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   if (MDEF) app.dataset.mission = MDEF.id;
   app.setAttribute("dir", "rtl"); app.setAttribute("lang", "ar");
   app.setAttribute("role", "region"); app.setAttribute("aria-label", MDEF ? `المهمة: ${MDEF.title_ar}` : FLY ? "الطيران الحر" : "القمرة الحيّة");
-  const varSel = `<select data-var aria-label="نسخة اللوحة">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>\u2066${v}\u2069</option>`).join("")}</select>`;
+  const varSel = `<select data-var dir="ltr" aria-label="نسخة اللوحة">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>\u2066${v}\u2069</option>`).join("")}</select>`;
   // the flight bar (ق139): exit, pause and the other flight buttons; the panel's version moves into the settings
   const bar = FLY ? `<div class="fl-bar fl-fbar"><button type="button" class="btn ghost fl-back" data-leave>خروج</button>
 <h2 class="fl-title"${MDEF ? ` data-en="${esc(MDEF.title_en)}">${esc(MDEF.title_ar)}` : ' data-en="Free flight">طيران حر'}</h2>
@@ -736,6 +739,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   on(preBox, "click", (e) => {
     const b = e.target.closest("[data-preset]");
     if (!b) return;
+    if (S.walkUI && S.walkUI.isOpen) walkClose(false);   // a cockpit view leaves the walk-around, as the camera button does
     if (S.extcam && S.extcam.mode !== "cockpit") { S.extcam.setMode("cockpit"); camChanged(); }   // a view of the cockpit: back in the seat
     rig.setPreset(b.dataset.preset, { part: Number(b.dataset.part) || 0 }); S.ui.feedback();
   });

@@ -450,7 +450,7 @@ export function createCockpit(opts = {}) {
       case "glow": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.5, h * 0.13, 1));
       case "bar": return mul(T(0, h * 0.3, keyDepth - press + 0.0003), S(w * 0.42, h * 0.15, 1));
       case "test": return mul(T(0, h / 2 + 12 * k, 0.0004), S(10 * k, 10 * k, 1));
-      case "elt": return mul(RX(rockerAngle(c, st)), T(0, 0, keyDepth * 2 + 0.0004), S(8 * k, 8 * k, 1));   // the annunciator in the rocker's middle
+      case "elt": return mul(RX(rockerAngle(c, st)), T(w * 0.31, 0, keyDepth * 2 + 0.0004), S(8 * k, 8 * k, 1));   // the annunciator in the rocker, beside its name
       case "rocker": return mul(RX(rockerAngle(c, st)), S(w, h, keyDepth * 2));
       case "flip": {   // the lighter half on the protruding end (the flat cockpit's .flip), none in a 3-position switch's middle
         const a = rockerAngle(c, st); if (a === 0) return ZERO.clone();

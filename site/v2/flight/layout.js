@@ -52,7 +52,7 @@ export const LABELS = {
   ptt_left: ["PTT", 8], cws: ["CWS", 7],
   alt_static: ["ALT STAT", 8], cabin_heat: ["HEAT", 9], cabin_air: ["AIR", 9], parking_brake: ["PARK BRK", 8], fuel_shutoff: ["FUEL", 7], elt: ["ELT", 9],
   master_alt: ["ALT", 9], master_bat: ["BAT", 9], stby_batt: ["STBY BATT", 9], avn_bus1: ["BUS1", 9], avn_bus2: ["BUS2", 9], fuel_pump: ["FUEL PUMP", 8],
-  dim_displays: ["DISP", 6], dim_panel: ["PANEL", 6], dim_pedestal: ["PED", 6], dim_flood: ["STBY IND", 5], chart_light: ["CHART", 6],
+  dim_displays: ["DISP", 6, 13], dim_panel: ["PANEL", 6, 13], dim_pedestal: ["PED", 6, 13], dim_flood: ["STBY IND", 5, 13], chart_light: ["CHART", 6, 13],   // lower: the pilot looks down on these knobs, which hid their names
 };
 // breaker rows: hotspot → row label (embed.js cbRow labels); the controls file's cb_rows (bus, label, from_x, to_x) win when present
 const CB_ROWS = { cb_ess_bus: "ESS", cb_avn_bus1: "AVN1", cb_avn_bus2: "AVN2", cb_bus1: "BUS1", cb_bus2: "BUS2", cb_xfeed: "XFEED" };
@@ -320,11 +320,11 @@ export function createLayout(P, controls, opts = {}) {
       // the lighter half (the flat cockpit's .flip) is a 3D overlay on the paddles of the switch row (cockpit3d.js); a short
       // rocker (ELT) keeps it painted on its upper half, under its label
       if (h < 40) box(ctx, -w / 2 + 3, -h / 2 + 3, w - 6, h / 2 - 3, 3, COL.rockerFlip);
-      if (lab) { if (h >= 40) txt(ctx, lab[0], 0, h / 2 + 12, lab[1], COL.label); else txt(ctx, lab[0], 0, 1, lab[1], COL.keyText, w - 4); }
+      if (lab) { if (h >= 40) txt(ctx, lab[0], 0, h / 2 + 12, lab[1], COL.label); else txt(ctx, lab[0], c.id === "elt" ? -w * 0.14 : 0, 1, lab[1], COL.keyText, w - 4); }
       if (c.id === "stby_batt") circ(ctx, 0, -h / 2 - 12, 7, "#15161a", "#55585e", 1);   // the TEST lamp's socket (the lamp is a 3D light)
       return;
     }
-    if (art === "knob" || art === "knob_inner" || art === "knob_small") { circ(ctx, 0, 0, w / 2, COL.knob, COL.knobRing, 2); circ(ctx, 0, 0, (w / 2) * 0.55, COL.knobIn, COL.knobRing, 1); if (lab) txt(ctx, lab[0], 0, w / 2 + 7, lab[1], COL.label); return; }
+    if (art === "knob" || art === "knob_inner" || art === "knob_small") { circ(ctx, 0, 0, w / 2, COL.knob, COL.knobRing, 2); circ(ctx, 0, 0, (w / 2) * 0.55, COL.knobIn, COL.knobRing, 1); if (lab) txt(ctx, lab[0], 0, w / 2 + (lab[2] || 7), lab[1], COL.label); return; }
     if (art === "knob_outer") { circ(ctx, 0, 0, w / 2 + 1.5, "#1d1f23", COL.knobRing, 2); return; }
     if (art === "breaker") { circ(ctx, 0, 0, w / 2, COL.dark, COL.ring, 1); cbLines(c.label || (c.id === "cb_alt_field" ? "ALT FIELD" : "")).forEach((t, i) => txt(ctx, t, 0, h / 2 + 5 + i * 5.5, 5, COL.label, w + 3)); return; }
     if (art === "met_half") {   // one half of the manual electric trim switch on the wheel (the two move together)
@@ -359,7 +359,7 @@ export function createLayout(P, controls, opts = {}) {
     if (art === "fuel_selector") {
       circ(ctx, 0, 0, w / 2, COL.plate, COL.plateStroke, 2);
       const pos = Array.isArray(c.positions) ? c.positions : [], ang = P.has("ck.fuel_selector_deg") ? v("ck.fuel_selector_deg") : [];
-      pos.forEach((t, i) => { const a = ((ang[i] ?? 0) - 90) * D2R, word = t === "BOTH" ? "BOTH" : String(t)[0], r = t === "BOTH" ? w / 2 - 3 : w / 2 + 5; txt(ctx, word, Math.cos(a) * r, Math.sin(a) * r + (t === "BOTH" ? 0 : 3), t === "BOTH" ? 8 : 9); });
+      pos.forEach((t, i) => { const a = ((ang[i] ?? 0) - 90) * D2R, both = t === "BOTH", r = both ? w / 2 + 9 : w / 2 - 11; txt(ctx, both ? t : String(t)[0], Math.cos(a) * r, Math.sin(a) * r + (both ? 0 : 14), both ? 8 : 10); });   // BOTH above the dial, L and R inside it below the handle: at the dial's side the L fell off the pedestal
       return;
     }
     if (art === "mic") { box(ctx, -9, -h / 2 - 8, 18, 8, 2, "#1c1d20", "#555", 1); return; }   // the hanger clip

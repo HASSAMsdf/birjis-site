@@ -528,7 +528,7 @@ const CSS = `:where(.fl-ui){font-family:var(--font,system-ui,sans-serif);color:v
 :where(.fl-tile[data-lit]) .fl-tile-l{color:var(--accent,#FFB23E)}
 :where(.fl-tile[data-out]){border-color:#e5484d;background:#2a1214}
 :where(.fl-tile[data-out]) .fl-tile-s{color:#ff9a9e}
-:where(.fl-tile[data-off]){opacity:.6}
+:where(.fl-tile[data-off]){border-style:dashed;background:none}
 :where(.fl-tile[data-down]){background:var(--panel,#27272A)}
 :where(.fl-tile:focus-visible){outline:2px solid var(--accent,#FFB23E);outline-offset:2px}
 :where(.fl-push){margin-block-start:8px;min-inline-size:min(100%,240px);text-align:center}
@@ -1040,7 +1040,10 @@ export function createUI(opts = {}) {
   // transform: 100% down when the sheet opens with motion on), which put the toast over the sheet (review of B5). The observer
   // follows a sheet whose height changes while it is open (a section refreshed, the screen turned).
   function placeToast() {
-    const h = S && !sheetEl.hidden && !sheetDock ? sheetEl.offsetHeight : 0;   // a docked sheet is not under the toast
+    let h = S && !sheetEl.hidden && !sheetDock ? sheetEl.offsetHeight : 0;   // a docked sheet is not under the toast
+    // an open card docked at the foot of an upright screen: above it too (a card in the side column does not reach under the toast's middle)
+    const r = cardEl.hidden ? null : cardEl.getBoundingClientRect();
+    if (r && r.width > innerWidth * 0.6 && r.top > innerHeight * 0.3 && r.bottom > innerHeight - 90) h = Math.max(h, innerHeight - r.top);
     toastEl.style.insetBlockEnd = h > 0 ? `${Math.round(h + 8)}px` : "";
   }
   const sheetRO = typeof ResizeObserver === "function" ? new ResizeObserver(() => { if (!dead) placeToast(); }) : null;
