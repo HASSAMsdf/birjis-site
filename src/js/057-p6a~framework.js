@@ -54,6 +54,20 @@ function lrnLabHTML(l){
     </div>
     <div class="labro" id="lRo"></div>`;
 }
+/* a library lesson's formula line that is an Arabic sentence reads right to left: its Latin and number runs become left-to-right units, an arrow between
+   Arabic words points the way the line is read (ilTrans finds the English without these marks). A line with an Arabic index (P_قص) or an Arabic argument stays
+   a left-to-right formula. */
+const LRN_EQ1=/^[^A-Za-z\u0370-\u03FF\u0600-\u06FF]*[\u0600-\u06FF]/, LRN_EQ2=/[A-Za-z0-9\u0370-\u03FF)]_[\u0600-\u06FF]|[^\s(×÷+−]\([\u0600-\u06FF]/;
+function lrnEqAr(e){ e=String(e); if(LRN_EQ2.test(e)||/<\/|&\w+;/.test(e)||!(LRN_EQ1.test(e)||(e.match(/[\u0621-\u064A]{2,}/g)||[]).length>=5)) return null;
+  const ar=t=>t.replace(/⇒/g,"⇐");
+  const one=m=>{ let a=m.search(/[A-Za-z0-9\u0370-\u03FF√∛½¼∞∫∂∝≈(|\[{]/), b=m.length; if(!/[A-Za-z0-9\u0370-\u03FF½¼]/.test(m)) return ar(m); while(/[∝≈]/.test(m[a])||(a<b&&!/[A-Za-z0-9\u0370-\u03FF√∛½¼∞∫∂(|\[{]/.test(m[a]))) a++;
+    if(/[−+±-]/.test(m[a-1]||"")&&(a<2||/\s/.test(m[a-2]))) a--;
+    while(b>a&&!/[A-Za-z0-9\u0370-\u03FF²³⁴ⁿ₀-₉ᵢ%°∞½¼)|\]}]/.test(m[b-1])) b--;
+    const u=/^(\([^()=]*\))(\s*[=≈×÷≥≤∝]\s*)(.+)$/.exec(m.slice(a,b)), iso=t=>"\u2066"+t+"\u2069";   /* «معدل النزول (ft/min) = …»: the unit stays beside its word */
+    return ar(m.slice(0,a))+(u?iso(u[1])+u[2]+one(u[3]):iso(m.slice(a,b)))+ar(m.slice(b)); };
+  return e.replace(/[^\u0600-\u06FF]+/g,m=>{ const open=[], cut=[]; [...m].forEach((c,i)=>{ if(c==="(") open.push(i); else if(c===")"){ if(open.length) open.pop(); else cut.push(i); } });   /* a bracket whose pair is in another Arabic group stays outside */
+    let o="", k=0; cut.concat(open).sort((x,y)=>x-y).forEach(i=>{ o+=one(m.slice(k,i))+m[i]; k=i+1; }); return o+one(m.slice(k)); }); }
+function lrnEqLib(l){ return `<section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>{ const a=lrnEqAr(e); return a==null?`<div class="eq">${e}</div>`:`<div class="eq eqar">${a}</div>`; }).join("")}</section>`; }
 function lrnEqHTML(l){ return `<section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>`<div class="eq">${e}</div>`).join("")}</section>`; }
 /* a signed number inside an Arabic sentence keeps its sign on its left (direction isolates; the English layer drops them, ilTrans) */
 const lrnSg=h=>String(h).replace(/(^|[\s(،؛:])([-−+±]\d[\d.,]*(?:°C|°F|°|%)?)(?=[\s)،؛.:]|$)/g,(m,a,n)=>/[.,]$/.test(n)?a+"\u2066"+n.slice(0,-1)+"\u2069"+n.slice(-1):a+"\u2066"+n+"\u2069");
@@ -63,7 +77,7 @@ function lrnArt(){
     ${l.intro.map(p=>`<p class="lintro">${lrnSg(p)}</p>`).join("")}
     ${lrnLabHTML(l)}
     <div class="lgrid">
-      ${lrnEqHTML(l)}
+      ${lrnEqLib(l)}
       <section class="lnote"><h4>لاحظ</h4><ul>${l.note.map(n=>`<li>${lrnSg(n)}</li>`).join("")}</ul></section>
     </div>
     ${tutHTML()}

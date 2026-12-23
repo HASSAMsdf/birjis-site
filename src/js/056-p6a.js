@@ -80,7 +80,9 @@ function lplot(g,r,xr,yr,o){
   const fy=v=>ly?Math.log10(Math.max(v,1e-9)):v, y0=fy(yr[0]), y1=fy(yr[1]);
   const X=v=>r.x+(v-xr[0])/(xr[1]-xr[0])*r.w, Y=v=>r.y+r.h-(fy(v)-y0)/(y1-y0)*r.h;
   g.save(); g.strokeStyle=C.line; g.lineWidth=1; g.strokeRect(Math.round(r.x)+0.5,Math.round(r.y)+0.5,Math.round(r.w),Math.round(r.h));
-  (o.xt||[]).forEach(t=>{ const x=X(t); g.beginPath(); g.moveTo(x,r.y+r.h); g.lineTo(x,r.y+r.h+4); g.stroke(); ltx(g,o.xf?o.xf(t):String(t),x,r.y+r.h+12,{c:C.muted,s:10,m:true}); });
+  /* a number under the last mark of the level axis moves in when the drawing ends right after the plot (a phone) */
+  const tm=g.getTransform?g.getTransform():null, cw=tm&&g.canvas&&!tm.b&&!tm.c?(g.canvas.width-tm.e)/tm.a:Infinity;
+  (o.xt||[]).forEach(t=>{ const x=X(t), s=o.xf?o.xf(t):String(t); g.beginPath(); g.moveTo(x,r.y+r.h); g.lineTo(x,r.y+r.h+4); g.stroke(); g.save(); g.font="10px "+LM; const hw=g.measureText(s).width/2; g.restore(); ltx(g,s,Math.min(x,cw-hw-1),r.y+r.h+12,{c:C.muted,s:10,m:true}); });
   /* the numbers of the upright axis stay whole when the room on their left is narrow (a phone) */
   g.save(); g.font="10px "+LM; const yw=Math.max(1,...(o.yt||[]).map(t=>g.measureText(o.yf?o.yf(t):String(t)).width)), ys=yw>r.x-7?Math.max(7.5,10*(r.x-7)/yw):10; g.restore();
   (o.yt||[]).forEach(t=>{ const y=Y(t); g.beginPath(); g.moveTo(r.x-4,y); g.lineTo(r.x,y); g.stroke(); ltx(g,o.yf?o.yf(t):String(t),r.x-6,y,{c:C.muted,s:ys,m:true,a:"right"}); });

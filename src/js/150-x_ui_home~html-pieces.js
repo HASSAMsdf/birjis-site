@@ -55,8 +55,9 @@ function uiBodyHTML(){
   const ix=uiIndex();
   if(uiActive()){                                  /* results: flat, ranked, paginated */
     const res=uiResults(), pg=Math.min(UIP.pg,Math.max(0,Math.ceil(res.length/UI_PAGE)-1)); UIP.pg=pg;
-    const rx=UIP.q?uiRx(uiToks(UIP.q)):null, rows=res.slice(pg*UI_PAGE,(pg+1)*UI_PAGE);
-    return `<div class="uiHd"><h3>${res.length?arCount(res.length,"نتيجة واحدة","نتيجتان","نتائج","نتيجة"):"لا نتائج"}</h3></div>${rows.length?`<div class="uiList">${rows.map(r=>uiRow(r,rx)).join("")}</div>${uiPager(res.length,pg)}`:uiEmpty()}${uiLesHTML(UIP.q)}`;
+    const rx=UIP.q?uiRx(uiToks(UIP.q)):null, rows=res.slice(pg*UI_PAGE,(pg+1)*UI_PAGE), les=uiLesHTML(UIP.q);
+    if(!res.length&&les) return les+uiEmpty();   /* only lessons match: they come first, under them the word that no part does */
+    return `<div class="uiHd"><h3>${res.length?arCount(res.length,"نتيجة واحدة","نتيجتان","نتائج","نتيجة"):"لا نتائج"}</h3></div>${rows.length?`<div class="uiList">${rows.map(r=>uiRow(r,rx)).join("")}</div>${uiPager(res.length,pg)}`:uiEmpty()}${les}`;
   }
   const gl=new Set(uiGrpList().map(g=>g.id)), total=ix.list.filter(r=>gl.has(r.g)&&uiPass(r)).length;   /* (c7) what the groups below list: this family's groups (with «على هذه الطائرة» off too) */
   if(UIP.mode==="browse"){

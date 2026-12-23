@@ -95,7 +95,7 @@ function ilTrans(k,html,lv){
   const ck=lv?lv+"\u0001"+k:k, hit=IL.cache.get(ck); if(hit!==undefined) return hit===false?null:hit;
   let r=IL.d[ilH(k)]; if(r===undefined) r=null;
   if(r==null) r=ilPat(k);
-  if(r==null&&/[\u2066-\u2069\u200e\u200f\u202a-\u202e]/.test(k)){ const k2=k.replace(/[\u2066-\u2069\u200e\u200f\u202a-\u202e]/g,""); if(k2!==k) r=ilTrans(k2,html,lv); }   /* direction marks from ltx() / bidi isolates */
+  if(r==null&&/[\u2066-\u2069\u200e\u200f\u202a-\u202e⇐]/.test(k)){ const k2=k.replace(/[\u2066-\u2069\u200e\u200f\u202a-\u202e]/g,"").replace(/⇐/g,"⇒"); if(k2!==k) r=ilTrans(k2,html,lv); }   /* direction marks from ltx() / bidi isolates */
   if(r==null&&!html){
     /* "3 دروس": number + translatable word(s) or a unit */
     let m=/^(\d[\d.,]*)\s+([^\d].*)$/.exec(k);
