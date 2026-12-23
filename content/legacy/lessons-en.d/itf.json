@@ -242,6 +242,712 @@
     "الجنيحات الطرفية (Winglets) تقلّل قوة الدوامة فتزيد الكفاءة الفعلية للجناح.",
     "دوامات الطائرات الكبيرة قوية، لذلك تُفرض مسافات فصل بين الطائرات في الإقلاع والهبوط."
    ]
+  },
+  "itf:5": {
+   "en": [
+    [
+     "في الطيران المستوي الدفع المطلوب = السحب. أقصى سرعة هي اللي يتقاطع عندها الدفع المتاح مع المطلوب. والسيسنا 172S تدفعها مروحة: الدفع = قدرة المحرك × كفاءة المروحة ÷ السرعة، لذلك خط الدفع المتاح ينزل كلما زادت السرعة.",
+     "In level flight thrust required = drag. The maximum speed is where thrust available meets thrust required. A propeller drives the Cessna 172S: thrust = engine power × propeller efficiency ÷ speed, so the line of thrust available falls as the speed rises."
+    ],
+    [
+     "انزلاق بلا قدرة",
+     "Glide without power"
+    ],
+    [
+     "تطواف السيسنا",
+     "Cessna cruise"
+    ],
+    [
+     "أفضل انزلاق",
+     "Best glide"
+    ],
+    [
+     "السرعة الحقيقية (kt)",
+     "True airspeed (kt)"
+    ],
+    [
+     "انهيار",
+     "Stall"
+    ],
+    [
+     "L/D الآن",
+     "L/D now"
+    ],
+    [
+     "سرعة الانهيار الحقيقية بلا قلابات",
+     "True stall speed, flaps up"
+    ],
+    [
+     "بلا دفع: الطائرة تنزل",
+     "No thrust: the aircraft descends"
+    ],
+    [
+     "لطائرة المروحة مثل السيسنا أطول مدى يكون عند V_md نفسها، وأطول بقاء بالجو يكون أبطأ منها (حوالي 76% من V_md).",
+     "For a propeller aircraft like the Cessna, the longest range is at V_md itself, and the longest time in the air is at a lower speed (about 76% of V_md)."
+    ],
+    [
+     "الدفع المتاح يقل مع الارتفاع لأن محرك السيسنا يسحب هواء أقل كثافة، وما عنده شاحن توربيني يعوّضه.",
+     "Thrust available falls with altitude because the Cessna's engine draws in thinner air, and it has no turbocharger to make up for it."
+    ],
+    [
+     "بلا قدرة تدور المروحة من الهواء فيزيد السحب، وتنزل V_md إلى حوالي 68 عقدة عند سطح البحر بأقصى وزن. وسرعة أفضل انزلاق بدليل السيسنا 68 عقدة مؤشرة.",
+     "Without power the air turns the propeller, so the drag rises and V_md falls to about 68 knots at sea level at maximum weight. The best glide speed in the Cessna's manual is 68 knots indicated."
+    ],
+    [
+     "الدليل ما يطبع معاملات السحب ولا كفاءة المروحة. أرقام المختبر تقدير: السحب محسوب من جدول التطواف على افتراض أن كفاءة المروحة 80%، ومن سرعة أفضل انزلاق ومسافته، والدفع المتاح مضبوط على جدول التسلق. لذلك أقصى سرعة بالمختبر تقل عن الدليل كلما ارتفعت: على 10,000 قدم تطلع 117 عقدة، أقل من جدول التطواف بحوالي 6 عقد.",
+     "The manual prints neither the drag coefficients nor the propeller efficiency. The lab's numbers are an estimate: the drag is worked out from the cruise table, assuming a propeller efficiency of 80%, and from the best glide speed and distance, and the thrust available is fitted to the climb table. That is why the lab's maximum speed falls below the manual's as you go higher: at 10,000 ft it is 117 knots, about 6 knots less than the cruise table."
+    ],
+    [
+     "السيسنا تسرّع من 100 إلى 120 عقدة على نفس الارتفاع. لماذا يزيد السحب؟",
+     "The Cessna speeds up from 100 to 120 knots at the same altitude. Why does the drag rise?"
+    ],
+    [
+     "لأن السحب المستحث يكبر مع السرعة",
+     "Because induced drag grows with speed"
+    ],
+    [
+     "لأن السحب الطفيلي يكبر مع مربع السرعة",
+     "Because parasite drag grows with the square of the speed"
+    ],
+    [
+     "لأن وزن الطائرة يزيد",
+     "Because the aircraft gets heavier"
+    ],
+    [
+     "السحب الطفيلي يتناسب مع V²، فيزيد 44% بين 100 و120 عقدة. السحب المستحث يقل، لكنه صار الجزء الأصغر.",
+     "Parasite drag is proportional to V², so it rises 44% between 100 and 120 knots. Induced drag falls, but by then it is the smaller part."
+    ],
+    [
+     "كل السرعات بالمختبر حقيقية (TAS). بدليل السيسنا سرعة الانهيار بأقصى وزن والقلابات مرفوعة 53 عقدة معايرة، ويقرأها المؤشر 48 عقدة.",
+     "All the speeds in the lab are true airspeeds (TAS). In the Cessna's manual the stall speed at maximum weight with the flaps up is 53 knots calibrated, which the indicator shows as 48 knots."
+    ]
+   ],
+   "old": [
+    "في الطيران المستوي الدفع المطلوب = السحب. أقصى سرعة هي اللي يتقاطع عندها الدفع المتاح مع المطلوب. قرب ماخ 0.85 يبدأ «السحب الموجي» يرتفع بسرعة، فأضفناه بصيغة تقريبية.",
+    "للمدى الأطول تطير الطائرة النفاثة أسرع من V_md بحوالي 30%، وللبقاء أطول وقت في الجو تطير قرب V_md.",
+    "الدفع المتاح يقل مع الارتفاع لأن المحرك يبلع هواء أقل كثافة؛ معامل σ^0.75 هنا تقريب شائع للتوضيح.",
+    "لماذا يرتفع السحب بسرعة قرب ماخ 0.85–0.9؟",
+    "بسبب الاحتكاك فقط",
+    "بسبب ظهور موجات صدمية على الجناح (سحب موجي)",
+    "بسبب زيادة الوزن",
+    "يتسارع الهواء فوق الجناح ليتجاوز سرعة الصوت محلياً وتتكوّن صدمات تسبب السحب الموجي.",
+    "ΔC_D,wave ≈ 20 (M − M_cr)⁴   (تقريبي، M_cr = 0.80)"
+   ]
+  },
+  "itf:6": {
+   "en": [
+    [
+     "كم تقدر الطائرة تطير؟ معادلة بريغيه تجاوب. لطائرة المروحة مثل السيسنا بيها أربعة عوامل: كفاءة الهواء (L/D)، وكفاءة المروحة η، واستهلاك المحرك من الوقود لكل حصان بالساعة c، ونسبة الوقود من الوزن.",
+     "How far can an aircraft fly? The Breguet equation answers. For a propeller aircraft like the Cessna it has four factors: aerodynamic efficiency (L/D), propeller efficiency η, the engine's fuel use per horsepower per hour c, and the fuel fraction of the weight."
+    ],
+    [
+     "اللوغاريتم في المعادلة معناه أن الطائرة تخفّ وهي تحرق الوقود، فآخر غالون يوصلها أبعد من أول غالون. المسافات على المسار محسوبة كخط الدائرة العظمى من بغداد، للشرح فقط وليست طرقاً جوية.",
+     "The logarithm in the equation means the aircraft gets lighter as it burns fuel, so the last gallon takes it farther than the first. The distances on the track are great-circle distances from Baghdad, for explanation only; they are not air routes."
+    ],
+    [
+     "استهلاك الوقود النوعي c",
+     "Specific fuel consumption c"
+    ],
+    [
+     "تطواف 119 عقدة",
+     "Cruise at 119 knots"
+    ],
+    [
+     "تطواف أبطأ: 94 عقدة",
+     "Slower cruise: 94 knots"
+    ],
+    [
+     "تعبئة مخفّضة: 35 غالوناً",
+     "Reduced fuel: 35 gallons"
+    ],
+    [
+     "البصرة",
+     "Basra"
+    ],
+    [
+     "الكويت",
+     "Kuwait"
+    ],
+    [
+     "عمّان",
+     "Amman"
+    ],
+    [
+     "المدى بلا احتياط",
+     "Range without reserve"
+    ],
+    [
+     "بالكيلومترات",
+     "In kilometres"
+    ],
+    [
+     "مدن ضمن هذا المدى",
+     "Cities within this range"
+    ],
+    [
+     "المدى يتناسب طردياً مع L/D ومع كفاءة المروحة (هنا 80%)، وعكسياً مع استهلاك الوقود. والسرعة ما تظهر بمعادلة المروحة: تأثيرها يجي من L/D، لذلك أبعد مدى يكون عند سرعة أقل سحب.",
+     "Range is proportional to L/D and to propeller efficiency (80% here), and inversely proportional to fuel consumption. Speed does not appear in the propeller equation: it acts through L/D, so the longest range is at the minimum-drag speed."
+    ],
+    [
+     "للمقارنة: جدول التطواف بدليل السيسنا 172S على 6,000 قدم وبقدرة 73% يعطي 119 عقدة حقيقية و9.9 غالون بالساعة. يعني 53 غالوناً صالحة تكفي حوالي 5.4 ساعات و637 ميلاً بحرياً بلا احتياط. المعادلة تعطي حوالي 8% أكثر، أغلبها لأنها تحسب أن الطائرة تخفّ.",
+     "For comparison: the cruise table in the Cessna 172S manual at 6,000 ft and 73% power gives 119 knots true and 9.9 gallons per hour. So 53 usable gallons last about 5.4 hours and 637 nautical miles without reserve. The equation gives about 8% more, mostly because it counts the aircraft getting lighter."
+    ],
+    [
+     "قيم L/D واستهلاك الوقود النوعي وكفاءة المروحة هنا مو مطبوعة بدليل السيسنا: الاستهلاك محسوب من جدول التطواف، وL/D تقدير على افتراض أن كفاءة المروحة 80%.",
+     "The values of L/D, specific fuel consumption and propeller efficiency here are not printed in the Cessna's manual: the consumption is worked out from the cruise table, and L/D is an estimate that assumes a propeller efficiency of 80%."
+    ]
+   ],
+   "old": [
+    "كم تقدر الطائرة تطير؟ معادلة بريغيه تجاوب بثلاثة عوامل: كفاءة الهواء (L/D)، وكفاءة المحرك (استهلاك الوقود لكل وحدة دفع c_t)، ونسبة الوقود من الوزن. والسرعة كذلك.",
+    "اللوغاريتم في المعادلة معناه أن الطائرة تخفّ وهي تحرق الوقود، فكل كيلو وقود إضافي يعطي مسافة أقل من اللي قبله. المسافات على المسار محسوبة كخط الدائرة العظمى من بغداد.",
+    "المدى يتناسب طردياً مع L/D ومع السرعة، وعكسياً مع استهلاك الوقود.",
+    "تحسين L/D بنسبة 5% (مثل الجنيحات الطرفية) يعطي تقريباً 5% مدى إضافي."
+   ]
+  },
+  "itf:7": {
+   "en": [
+    [
+     "إذا كان مركز الثقل أمام النقطة المحايدة، الرفع الإضافي يولّد عزماً يرجّع الأنف: طائرة مستقرة. وإذا كان خلفها، العزم يزيد الانحراف: غير مستقرة. المسافة بينهما اسمها الهامش الساكن. الشريط الأخضر بالرسم حدود مركز الثقل المسموحة للسيسنا 172S.",
+     "If the CG is ahead of the neutral point, the extra lift creates a moment that brings the nose back: a stable aircraft. If it is behind, the moment increases the deviation: unstable. The distance between them is called the static margin. The green strip in the drawing shows the Cessna 172S's allowed centre of gravity limits."
+    ],
+    [
+     "الحد الأمامي بأقصى وزن",
+     "Forward limit at maximum weight"
+    ],
+    [
+     "الحد الخلفي",
+     "Aft limit"
+    ],
+    [
+     "خلف النقطة المحايدة",
+     "Behind the neutral point"
+    ],
+    [
+     "حدود السيسنا 172S",
+     "Cessna 172S limits"
+    ],
+    [
+     "ضمن الحدود بكل الأوزان",
+     "Within limits at any weight"
+    ],
+    [
+     "خارج الحدود المسموحة",
+     "Outside the allowed limits"
+    ],
+    [
+     "حدود السيسنا 172S بالفئة العادية من دليلها: المركز بين 35 و47.3 إنش خلف المرجع، يعني من 15.5% إلى 36.4% من الوتر المتوسط. وفوق 1,950 رطلاً يرجع الحد الأمامي للخلف كلما زاد الوزن، إلى أن يصير 41 إنش (25.7%) عند 2,550 رطلاً.",
+     "The Cessna 172S's normal category limits from its manual: the centre of gravity lies between 35 and 47.3 inches behind the datum, that is from 15.5% to 36.4% of the mean chord. Above 1,950 lb the forward limit moves back as the weight grows, until it is 41 inches (25.7%) at 2,550 lb."
+    ],
+    [
+     "وقود السيسنا داخل الجناح قريب من مركز الثقل، فحرقه يحرّك المركز قليلاً. راكب المقعد الخلفي والأمتعة يحرّكونه أكثر لأنهم أبعد عنه.",
+     "The Cessna's fuel is in the wing, close to the centre of gravity, so burning it moves the CG only a little. A rear-seat passenger and baggage move it more because they are farther from it."
+    ],
+    [
+     "مكان النقطة المحايدة وتأثير حجم الذيل هنا للتوضيح، وليسا من دليل الطائرة.",
+     "The place of the neutral point and the effect of tail size here are illustrative; they are not from the aircraft's manual."
+    ]
+   ],
+   "pat": [
+    [
+     "ضمن الحدود إلى وزن {0} lb",
+     "Within limits up to {0} lb"
+    ]
+   ],
+   "old": [
+    "إذا كان مركز الثقل أمام النقطة المحايدة، الرفع الإضافي يولّد عزماً يرجّع الأنف: طائرة مستقرة. وإذا كان خلفها، العزم يزيد الانحراف: غير مستقرة. المسافة بينهما اسمها الهامش الساكن.",
+    "حرق الوقود ونقل الركاب والشحن يغيّر مركز الثقل أثناء الرحلة، وبعض الطائرات تنقل الوقود بين الخزانات لضبطه."
+   ]
+  },
+  "itf:9": {
+   "en": [
+    [
+     "مقياس الارتفاع في الطائرة هو مقياس ضغط. إذا ضبطه الطيار على ضغط المطار المحوّل إلى سطح البحر (QNH) يقرأ ارتفاع المطار، وإذا ضبطه على 1013 يقرأ «الارتفاع الضغطي». من هذا الرقم تبدأ جداول الأداء بدليل السيسنا، وعليه تطير الطائرات فوق ارتفاع الانتقال.",
+     "An aircraft's altimeter is a pressure gauge. Set to the airport pressure reduced to sea level (QNH) it reads the airport elevation, and set to 1013 it reads the “pressure altitude”. The performance tables in the Cessna's manual start from this number, and aircraft above the transition altitude fly on it."
+    ],
+    [
+     "أداء الطائرة لا يتبع الارتفاع الحقيقي بل كثافة الهواء. في يوم حار يكون الهواء أخف، فتتصرف السيسنا كأنها على ارتفاع أعلى: هذا «ارتفاع الكثافة». المحرك يعطي قدرة أقل، والمروحة دفعاً أقل، والجناح يحتاج سرعة حقيقية أكبر، فيطول الإقلاع.",
+     "An aircraft's performance follows air density, not true altitude. On a hot day the air is thinner, so the Cessna behaves as if it were higher: this is “density altitude”. The engine gives less power, the propeller less thrust, and the wing needs more true airspeed, so the take-off gets longer."
+    ],
+    [
+     "أقصى قدرة لمحرك السيسنا (تقدير)",
+     "Cessna engine's maximum power (estimate)"
+    ],
+    [
+     "100% أو أكثر",
+     "100% or more"
+    ],
+    [
+     "P/P₀ ≈ 1.132 σ − 0.132 (محرك بلا شاحن توربيني)",
+     "P/P₀ ≈ 1.132 σ − 0.132 (engine without a turbocharger)"
+    ],
+    [
+     "بظهيرة صيف بغداد (48 درجة) يصل ارتفاع الكثافة إلى أكثر من 4,000 قدم رغم أن المطار قرب مستوى البحر. فيطول إقلاع السيسنا ويضعف صعودها، ولهذا يُحسب الأداء قبل كل رحلة.",
+     "On a Baghdad summer afternoon (48 degrees) the density altitude passes 4,000 ft although the airport is close to sea level. The Cessna's take-off gets longer and its climb weaker, which is why performance is worked out before every flight."
+    ],
+    [
+     "أرقام دليل السيسنا 172S عند سطح البحر بأقصى وزن: دحرجة الإقلاع من مدرج قصير (قلابات 10°، مدرج معبّد مستوٍ وجاف، بلا ريح) 925 قدماً عند حرارة 10 درجات و1,150 قدماً عند 40 درجة. وأقصى معدل صعود ينزل من 785 قدماً بالدقيقة عند صفر درجة إلى 645 عند 40. آخر عمود بالجدولين 40 درجة، فاليوم الأحر خارج الجدول.",
+     "Figures from the Cessna 172S manual at sea level and maximum weight: the short-field take-off ground roll (flaps 10°, a paved, level and dry runway, no wind) is 925 ft at a temperature of 10 degrees and 1,150 ft at 40 degrees. The maximum rate of climb falls from 785 feet per minute at zero degrees to 645 at 40. The last column of both tables is 40 degrees, so a hotter day is outside the table."
+    ],
+    [
+     "اعرض شاشات القمرة على الطائرة",
+     "Show the cockpit displays on the aircraft"
+    ]
+   ],
+   "old": [
+    "مقياس الارتفاع في الطائرة هو مقياس ضغط. إذا ضبطه الطيار على ضغط المطار المحوّل إلى سطح البحر (QNH) يقرأ ارتفاع المطار الحقيقي، وإذا ضبطه على 1013 يقرأ «الارتفاع الضغطي» الذي تستخدمه كل الطائرات فوق ارتفاع الانتقال.",
+    "أداء الطائرة لا يتبع الارتفاع الحقيقي بل كثافة الهواء. في يوم حار يكون الهواء أخف، فتتصرف الطائرة كأنها على ارتفاع أعلى: هذا «ارتفاع الكثافة». المحرك يعطي دفعاً أقل والجناح يحتاج سرعة حقيقية أكبر، فيطول الإقلاع.",
+    "في صيف بغداد يصل ارتفاع الكثافة إلى أكثر من 3000 قدم رغم أن المطار قرب مستوى البحر، ولهذا تقل الأحمال المسموحة في الظهيرة."
+   ]
+  },
+  "itf:10": {
+   "en": [
+    [
+     "السرعة الحقيقية TAS أكبر كلما صعدنا لأن الهواء أخف. فإذا صعدت السيسنا بسرعة معايرة ثابتة تزيد سرعتها الحقيقية ويزيد رقم ماخ، لكنه يبقى صغيراً: حوالي 0.2 بالتطواف. لذلك تصحيح الانضغاط عندها صغير جداً، والسرعة المكافئة تساوي المعايرة تقريباً.",
+     "True airspeed TAS grows as we climb because the air is thinner. So when the Cessna climbs at a constant calibrated airspeed its true airspeed and Mach number rise, but the Mach number stays small: about 0.2 in cruise. The compressibility correction is therefore very small for it, and equivalent airspeed is almost the same as calibrated."
+    ],
+    [
+     "اقتراب بلا قلابات",
+     "Approach, flaps up"
+    ],
+    [
+     "تطواف على 6,000 قدم",
+     "Cruise at 6,000 ft"
+    ],
+    [
+     "جدول المعايرة بدليل السيسنا 172S والقلابات مرفوعة: 50 عقدة مؤشرة تقابل 56 معايرة، و70 تقابل 70، و100 تقابل 97، و130 تقابل 127، و160 تقابل 157.",
+     "The calibration table in the Cessna 172S manual with the flaps up: 50 knots indicated is 56 calibrated, 70 is 70, 100 is 97, 130 is 127 and 160 is 157."
+    ],
+    [
+     "عند سقف خدمة السيسنا (14,000 قدم) السرعة الحقيقية أكبر من المعايرة بحوالي 24%.",
+     "At the Cessna's service ceiling (14,000 ft) true airspeed is about 24% greater than calibrated."
+    ],
+    [
+     "الطائرة تنهار عند نفس السرعة المكافئة تقريباً على أي ارتفاع (بنفس الوزن وبدون ميلان)، لذلك يطير الطيار بالمؤشرة لا بالحقيقية.",
+     "An aircraft stalls at almost the same equivalent airspeed at any altitude (at the same weight and with the wings level), so the pilot flies by indicated airspeed, not true."
+    ],
+    [
+     "السيسنا تصعد بسرعة معايرة ثابتة. سرعتها الحقيقية ورقم ماخ:",
+     "The Cessna climbs at a constant calibrated airspeed. Its true airspeed and Mach number:"
+    ],
+    [
+     "يقلّان",
+     "Both fall"
+    ],
+    [
+     "يزيدان",
+     "Both rise"
+    ],
+    [
+     "يبقيان ثابتين",
+     "Both stay constant"
+    ],
+    [
+     "الهواء يخفّ كلما صعدت فتزيد السرعة الحقيقية، وسرعة الصوت تقل مع البرودة، فيزيد رقم ماخ كذلك.",
+     "The air gets thinner as it climbs, so the true airspeed rises, and the speed of sound falls as the air gets colder, so the Mach number rises too."
+    ],
+    [
+     "مؤشر سرعة إبرته على السرعة المؤشرة، وصناديق تعرض المعايرة والمكافئة والحقيقية ورقم ماخ، ومنحنيات السرعات مع الارتفاع",
+     "An airspeed indicator with its needle on indicated airspeed, boxes showing calibrated, equivalent and true airspeed and Mach number, and curves of the speeds against altitude"
+    ]
+   ],
+   "old": [
+    "السرعة الحقيقية TAS أكبر كلما صعدنا لأن الهواء أخف. لذلك في الصعود بسرعة معايرة ثابتة يزيد رقم ماخ، وعند «ارتفاع التقاطع» يبدأ الطيار يحافظ على ماخ بدلاً من السرعة المعايرة.",
+    "على ارتفاعات الطيران قد تكون TAS ضعف CAS تقريباً.",
+    "الطائرة تنهار عند نفس السرعة المكافئة تقريباً على أي ارتفاع، لذلك يطير الطيار بالمؤشرة لا بالحقيقية.",
+    "في صعود بسرعة معايرة ثابتة، رقم ماخ:",
+    "السرعة الحقيقية تزيد وسرعة الصوت تقل مع البرودة، فيزيد ماخ."
+   ]
+  },
+  "itf:11": {
+   "en": [
+    [
+     "سلسلة NACA ذات الأرقام الأربعة طريقة قديمة وواضحة لتسمية المقطع: الرقم الأول أقصى تحدب بالنسبة المئوية من الوتر، والثاني مكانه بالأعشار، والأخيران أقصى سماكة بالنسبة المئوية. فالمقطع 2412 تحدبه 2% عند 40% وسماكته 12%، وهو من المقاطع المعروفة بالطائرات الصغيرة. لذلك نبدأ به هنا كمثال، لأن دليل السيسنا 172S ما يذكر اسم مقطع جناحها.",
+     "The NACA four-digit series is an old and clear way of naming an airfoil: the first digit is the maximum camber as a percentage of the chord, the second its position in tenths, and the last two the maximum thickness as a percentage. So the 2412 has 2% camber at 40% and is 12% thick, and it is well known on small aircraft. We start with it here as an example, because the Cessna 172S manual does not name the airfoil of its wing."
+    ],
+    [
+     "زاوية الهجوم هنا هي الزاوية بين خط الوتر والهواء، وليست زاوية أنف الطائرة مع الأفق.",
+     "The angle of attack here is the angle between the chord line and the air, not the angle of the aircraft's nose to the horizon."
+    ],
+    [
+     "إذا كان التحدب صفراً يصير الرقم الثاني صفراً كذلك، مثل 0012: مقطع متماثل ما عنده مكان تحدب.",
+     "When the camber is zero the second digit is zero too, as in 0012: a symmetric airfoil has no camber position."
+    ],
+    [
+     "أرقام NACA ما زالت شائعة في الطائرات الصغيرة. والطائرات السريعة تستخدم مقاطع أحدث مصممة بالحاسوب.",
+     "NACA numbers are still common on small aircraft. Fast aircraft use newer airfoils designed by computer."
+    ],
+    [
+     "اعرض ضلع الجناح على الطائرة",
+     "Show the wing rib on the aircraft"
+    ]
+   ],
+   "old": [
+    "سلسلة NACA ذات الأرقام الأربعة طريقة قديمة وواضحة لتسمية المقطع: الرقم الأول أقصى تحدب بالنسبة المئوية من الوتر، والثاني مكانه بالأعشار، والأخيران أقصى سماكة بالنسبة المئوية. فالمقطع 2412 تحدبه 2% عند 40% وسماكته 12%.",
+    "طائرات النقل الحديثة تستخدم مقاطع «فوق حرجة» مصممة بالحاسوب، لكن أرقام NACA ما زالت شائعة في الطائرات الصغيرة."
+   ]
+  },
+  "itf:13": {
+   "en": [
+    [
+     "لطائرة المروحة مثل السيسنا 172S نتكلم عن القدرة (الدفع × السرعة). القدرة المطلوبة كبيرة عند السرعات البطيئة بسبب السحب المستحث، وكبيرة عند السرعات العالية بسبب السحب الطفيلي، وبينهما قاع واضح.",
+     "For a propeller aircraft like the Cessna 172S we talk about power (thrust × speed). The power required is large at low speeds because of induced drag, and large at high speeds because of parasite drag, with a clear minimum between them."
+    ],
+    [
+     "كتلة الطائرة",
+     "Aircraft mass"
+    ],
+    [
+     "قدرة المحرك عند سطح البحر",
+     "Engine power at sea level"
+    ],
+    [
+     "السرعة الحقيقية kt",
+     "True airspeed kt"
+    ],
+    [
+     "أقصى قدرة للمحرك هنا",
+     "Engine's maximum here"
+    ],
+    [
+     "المفيد منها للطيران",
+     "Useful for flight"
+    ],
+    [
+     "الطيران المستوي يحتاج",
+     "Level flight needs"
+    ],
+    [
+     "تحمّل",
+     "Endurance"
+    ],
+    [
+     "مدى",
+     "Range"
+    ],
+    [
+     "أبطأ من سرعة الانهيار",
+     "Below the stall speed"
+    ],
+    [
+     "كل السرعات هنا حقيقية، والقلابات مرفوعة. والمنطقة الحمراء تحت سرعة الانهيار.",
+     "All speeds here are true airspeeds with the flaps up. The red area is below the stall speed."
+    ],
+    [
+     "المختبر تقدير مضبوط على جدول التسلق بدليل السيسنا 172S. بأقصى وزن يعطي 724 قدماً بالدقيقة عند سطح البحر والدليل يقول 730، ويعطي 291 على 10,000 قدم والدليل يقول 315. لكن أقصى سرعة بالمختبر تقل عن الدليل كلما ارتفعت: على 10,000 قدم تطلع 117 عقدة، أقل من جدول التطواف بحوالي 6 عقد.",
+     "The lab is an estimate fitted to the climb table in the Cessna 172S manual. At maximum weight it gives 724 feet per minute at sea level where the manual says 730, and 291 at 10,000 ft where the manual says 315. But the lab's maximum speed falls below the manual's as you go higher: at 10,000 ft it is 117 knots, about 6 knots less than the cruise table."
+    ],
+    [
+     "كفاءة المروحة تتغيّر مع السرعة: قليلة بالبداية، وتكبر إلى سرعة معيّنة، وبعدها تنزل، لأن مروحة السيسنا ثابتة الخطوة. لذلك خط القدرة المتاحة ما هو مستوي.",
+     "Propeller efficiency changes with speed: low at first, growing up to a certain speed and falling beyond it, because the Cessna's propeller is fixed pitch. That is why the line of power available is not level."
+    ],
+    [
+     "سرعة أطول تحمّل قريبة من سرعة الانهيار، فالطيار عملياً يطير أسرع منها شوية.",
+     "The speed for longest endurance is close to the stall speed, so in practice the pilot flies a little faster than it."
+    ],
+    [
+     "مع الارتفاع يقل الفرق بين المنحنيين حتى ينعدم عند السقف المطلق. وسقف الخدمة أوطأ منه: عنده تبقى الطائرة تصعد 100 قدم بالدقيقة، وهو 14,000 قدم للسيسنا بالدليل.",
+     "With altitude the gap between the two curves shrinks until it vanishes at the absolute ceiling. The service ceiling is lower: there the aircraft can still climb at 100 feet per minute. For the Cessna it is 14,000 ft in the manual."
+    ],
+    [
+     "اعرض المحرك على الطائرة",
+     "Show the engine on the aircraft"
+    ],
+    [
+     "عند قاع المنحنى تستهلك الطائرة أقل وقود في الساعة: هذه سرعة أطول تحمّل. أما أفضل مدى لطائرة المروحة فعند أقل سحب، أي حيث يمس خط من نقطة الصفر المنحنى. الفرق بين القدرة المتاحة والمطلوبة هو ما يصعد بالطائرة.",
+     "At the bottom of the curve the aircraft uses the least fuel per hour: this is the longest-endurance speed. The best range of a propeller aircraft, however, is at minimum drag, i.e. where a line from the zero point touches the curve. The difference between the power available and the power required is what makes the aircraft climb."
+    ],
+    [
+     "أطول بقاء في الجو لطائرة المروحة يكون عند:",
+     "The longest time in the air for a propeller aircraft is at:"
+    ],
+    [
+     "أفضل مدى لطائرة المروحة يكون عند:",
+     "The best range for a propeller aircraft is at:"
+    ],
+    [
+     "السرعة القصوى (تقريبية)",
+     "Maximum speed (approximate)"
+    ],
+    [
+     "أشرطة القدرة بالرسم محسوبة عند سرعة أقصى معدل صعود. والفرق بين أول شريطين مو كله من المروحة: أقصى قدرة للمحرك تكون عند 2,700 دورة بالدقيقة، ومع مروحة ثابتة الخطوة ما يوصل المحرك لهذه الدورات بالصعود.",
+     "The power bars in the drawing are worked out at the speed for the maximum rate of climb. The gap between the first two bars is not all the propeller's: the engine's maximum power is at 2,700 revolutions per minute, and with a fixed pitch propeller the engine does not reach those revolutions in the climb."
+    ]
+   ],
+   "pat": [
+    [
+     "أقصى قدرة للمحرك هنا {0} kW",
+     "Engine's maximum here {0} kW"
+    ],
+    [
+     "المفيد منها للطيران {0} kW",
+     "Useful for flight {0} kW"
+    ],
+    [
+     "الطيران المستوي يحتاج {0} kW",
+     "Level flight needs {0} kW"
+    ]
+   ],
+   "old": [
+    "لطائرة المروحة نتكلم عن القدرة (الدفع × السرعة). القدرة المطلوبة كبيرة عند السرعات البطيئة بسبب السحب المستحث، وكبيرة عند السرعات العالية بسبب السحب الطفيلي، وبينهما قاع واضح.",
+    "عند قاع المنحنى تستهلك الطائرة أقل وقود في الساعة: هذه سرعة أطول تحمّل. أما أفضل مدى للمروحية فعند أقل سحب، أي حيث يمس خط من نقطة الصفر المنحنى. الفرق بين القدرة المتاحة والمطلوبة هو ما يصعد بالطائرة.",
+    "الأرقام لطائرة تدريب بحجم سيسنا 172 تقريباً، وكفاءة المروحة مأخوذة ثابتة 70% للتبسيط.",
+    "مع الارتفاع يقل الفرق بين المنحنيين حتى ينعدم عند السقف المطلق.",
+    "أطول بقاء في الجو للطائرة المروحية يكون عند:",
+    "أفضل مدى للطائرة المروحية يكون عند:"
+   ]
+  },
+  "itf:15": {
+   "en": [
+    [
+     "لكل طائرة حدود أمامية وخلفية. المركز الأمامي جداً يجعل رفع الأنف صعباً ويزيد السحب، والخلفي جداً يجعل الطائرة غير مستقرة. لذلك نوزّع الركاب والأمتعة والوقود. وبالسيسنا أثر المقعد الخلفي والأمتعة كبير لأن ذراعها أطول.",
+     "Every aircraft has a forward and an aft limit. A centre of gravity too far forward makes the nose hard to raise and adds drag, and one too far aft makes the aircraft unstable. That is why we distribute the people, the baggage and the fuel. In the Cessna the rear seat and the baggage have a large effect because their arm is longer."
+    ],
+    [
+     "المقعدان الأماميان",
+     "Front seats"
+    ],
+    [
+     "المقعد الخلفي",
+     "Rear seat"
+    ],
+    [
+     "الأمتعة: المنطقة A",
+     "Baggage: area A"
+    ],
+    [
+     "الأمتعة: المنطقة B",
+     "Baggage: area B"
+    ],
+    [
+     "الوقود الصالح",
+     "Usable fuel"
+    ],
+    [
+     "أربعة أشخاص وخزانات مليانة",
+     "Four people and full tanks"
+    ],
+    [
+     "مدرّب وطالب فقط",
+     "Instructor and student only"
+    ],
+    [
+     "حمل كثير بالخلف",
+     "Heavy load in the back"
+    ],
+    [
+     "خارج الحدود: الوزن زائد",
+     "Outside limits: too heavy"
+    ],
+    [
+     "خارج الحدود: الأمتعة أكثر من 120 رطلاً",
+     "Outside limits: more than 120 lb of baggage"
+    ],
+    [
+     "خارج الحدود: المركز خلفي",
+     "Outside limits: CG too far aft"
+    ],
+    [
+     "خارج الحدود: المركز أمامي",
+     "Outside limits: CG too far forward"
+    ],
+    [
+     "أمام",
+     "Front"
+    ],
+    [
+     "خلف",
+     "Rear"
+    ],
+    [
+     "وقود",
+     "Fuel"
+    ],
+    [
+     "الوزن lb",
+     "Weight lb"
+    ],
+    [
+     "المركز بعد حرق كل الوقود",
+     "CG after burning all the fuel"
+    ],
+    [
+     "الأذرع والحدود من دليل السيسنا 172S (الفئة العادية)، مقاسة بالإنش خلف المرجع. الراكبان الأماميان 37، والمقعد الخلفي 73، والوقود 48، ومنطقتا الأمتعة 95 و123، وكلها من مخطط ترتيب التحميل بالدليل.",
+     "The arms and limits are from the Cessna 172S manual (normal category), measured in inches behind the datum. The front-seat occupants are at 37, the rear seat at 73, the fuel at 48, and the two baggage areas at 95 and 123, all from the manual's Loading Arrangements diagram."
+    ],
+    [
+     "الوزن الفارغ 1,663 رطلاً وزن قياسي من الدليل، وذراعه 38.1 مثال فقط. بكل طائرة تأخذ الرقمين من سجل وزنها هي.",
+     "The empty weight of 1,663 lb is the manual's standard weight, and its arm of 38.1 is only an example. For each aircraft you take both numbers from its own weight record."
+    ],
+    [
+     "أقصى وزن إقلاع 2,550 رطلاً. وأقصى أمتعة 120 رطلاً بالمنطقتين سوا، ومنها 50 فقط بالمنطقة B.",
+     "Maximum take-off weight is 2,550 lb. Maximum baggage is 120 lb in the two areas together, with only 50 of it in area B."
+    ],
+    [
+     "الخط المتقطع بالمخطط يبيّن حركة المركز مع حرق الوقود. وهي حركة قليلة للأمام، لأن الوقود عند 48 إنش وراء المركز شوية.",
+     "The dashed line on the chart shows how the centre of gravity moves as fuel burns. It is a small movement forward, because the fuel at 48 inches is a little behind the centre of gravity."
+    ],
+    [
+     "أربعة أشخاص وزن كل واحد 170 رطلاً مع خزانات مليانة يطلعون فوق أقصى وزن. فلازم تقلل الوقود أو الحمل.",
+     "Four people of 170 lb each with full tanks come out above the maximum weight. So you have to reduce the fuel or the load."
+    ],
+    [
+     "لماذا يُحسب الوزن ومركز الثقل مرة ثانية بلا وقود؟",
+     "Why are the weight and centre of gravity worked out a second time without fuel?"
+    ],
+    [
+     "لأن المركز يتحرك مع حرق الوقود ولازم يبقى ضمن الحدود",
+     "Because the CG moves as fuel burns and must stay within limits"
+    ],
+    [
+     "الحمل اللي داخل الحدود عند الإقلاع لازم يبقى داخلها إلى الهبوط. وبطائرات أكبر للوزن بلا وقود (ZFW) حد هيكلي كذلك، لأن الوقود داخل الجناح يخفف انحناء جذره.",
+     "A load that is within limits at take-off must stay within them until landing. On larger aircraft the zero-fuel weight (ZFW) also has a structural limit, because fuel in the wing relieves the bending at its root."
+    ],
+    [
+     "اعرض مقصورة الأمتعة على الطائرة",
+     "Show the baggage compartment on the aircraft"
+    ]
+   ],
+   "old": [
+    "لكل طائرة حدود أمامية وخلفية. المركز الأمامي جداً يجعل رفع الأنف صعباً ويزيد الاستهلاك، والخلفي جداً يجعل الطائرة غير مستقرة. لذلك يوزع الحمل بين المقصورة الأمامية والخلفية وعنابر الشحن.",
+    "الأذرع والحدود هنا أرقام تعليمية قريبة من طائرة بحجم 737-800؛ القيم الحقيقية في دليل الوزن والتوازن للطائرة.",
+    "الخط المتقطع في المخطط يبين حركة مركز الثقل مع احتراق الوقود.",
+    "لماذا يُحسب الوزن بلا وقود (ZFW)؟",
+    "لأن له حداً هيكلياً يخص جذر الجناح",
+    "الوقود في الجناح يخفف انحناء الجذر؛ بدونه يتحمّل الجذر كل الحمل."
+   ]
+  },
+  "itf:16": {
+   "en": [
+    [
+     "كتلة الطائرة",
+     "Aircraft mass"
+    ],
+    [
+     "الرفع = الضغط الديناميكي × مساحة الجناح × معامل الرفع. والضغط الديناميكي ½ρV² يساوي ½ρ₀EAS²، أي أنه يعتمد على السرعة المكافئة فقط مهما كان الارتفاع. وبسرعات السيسنا السرعة المكافئة تساوي المعايرة تقريباً، والمؤشرة قريبة منها.",
+     "Lift = dynamic pressure × wing area × lift coefficient. Dynamic pressure ½ρV² equals ½ρ₀EAS², so it depends only on equivalent airspeed, whatever the altitude. At the Cessna's speeds equivalent airspeed is almost the same as calibrated, and indicated is close to it."
+    ],
+    [
+     "لذلك إذا طارت السيسنا بنفس الوزن وبنفس السرعة المؤشرة على أي ارتفاع تحتاج نفس معامل الرفع ونفس زاوية الهجوم، وتنهار عند نفس السرعة المؤشرة تقريباً. لكن سرعتها الحقيقية فوق تكون أكبر.",
+     "So at the same weight and the same indicated airspeed, the Cessna needs the same lift coefficient and the same angle of attack at any altitude, and it stalls at almost the same indicated airspeed. But up high its true airspeed is greater."
+    ],
+    [
+     "أبطأ من سرعة الانهيار",
+     "Below the stall speed"
+    ],
+    [
+     "فوق زاوية الانهيار",
+     "Above the stall angle"
+    ],
+    [
+     "سرعة انهيار السيسنا 172S بالدليل، بأقصى وزن والقلابات مرفوعة وبدون ميلان: 53 عقدة معايرة، ويقرأها العدّاد 48 عقدة مؤشرة.",
+     "The Cessna 172S's stall speed in the manual, at maximum weight, flaps up and wings level, is 53 knots calibrated; the indicator shows it as 48 knots."
+    ],
+    [
+     "الفرق بين المؤشرة والمعايرة يجي من مكان أنبوب بيتو والفتحة الساكنة. عند 100 عقدة معايرة يقرأ العدّاد حوالي 103، وعند السرعات البطيئة يقرأ أقل من الصحيح.",
+     "The difference between indicated and calibrated comes from where the pitot tube and static port are. At 100 knots calibrated the indicator reads about 103, and at low speeds it reads less than the correct value."
+    ],
+    [
+     "إذا خفّت الطائرة أو زادت الحمولة تتغيّر سرعة الانهيار. جرّب منزلق كتلة الطائرة.",
+     "When the aircraft gets lighter or carries more, the stall speed changes. Try the aircraft mass slider."
+    ],
+    [
+     "بالطائرات السريعة على الارتفاعات العالية يتدخل الانضغاط (ماخ) ويرفع سرعة الانهيار المؤشرة قليلاً. السيسنا بطيئة فما يظهر عندها هذا.",
+     "In fast aircraft at high altitude compressibility (Mach) steps in and raises the indicated stall speed a little. The Cessna is slow, so it does not show this."
+    ],
+    [
+     "معامل الرفع الأقصى محسوب من سرعة الانهيار بالدليل، وزاوية الهجوم تقدير بجناح بلا قلابات.",
+     "The maximum lift coefficient is worked out from the manual's stall speed, and the angle of attack is an estimate for the wing with the flaps up."
+    ],
+    [
+     "السيسنا تطير بـ100 عقدة مؤشرة على سطح البحر وعلى 10,000 قدم وبنفس الوزن. زاوية الهجوم:",
+     "The Cessna flies at 100 knots indicated at sea level and at 10,000 ft, at the same weight. The angle of attack is:"
+    ],
+    [
+     "على 10,000 قدم وبنفس EAS، السرعة الحقيقية:",
+     "At 10,000 ft and the same EAS, the true airspeed is:"
+    ],
+    [
+     "أكبر بحوالي 16%",
+     "About 16% greater"
+    ],
+    [
+     "TAS = EAS/√σ، وσ هناك حوالي 0.74.",
+     "TAS = EAS/√σ, and σ there is about 0.74."
+    ]
+   ],
+   "old": [
+    "الرفع = الضغط الديناميكي × مساحة الجناح × معامل الرفع. والضغط الديناميكي ½ρV² يساوي ½ρ₀EAS²، أي أنه يعتمد على السرعة المكافئة فقط مهما كان الارتفاع.",
+    "لذلك إذا طارت الطائرة بنفس السرعة المؤشرة على أي ارتفاع تحتاج نفس معامل الرفع ونفس زاوية الهجوم، وتنهار عند نفس السرعة المؤشرة تقريباً. لكن سرعتها الحقيقية فوق تكون أكبر بكثير.",
+    "على الارتفاعات العالية يتدخل الانضغاط (ماخ) فيرتفع حد الانهيار المؤشر قليلاً، وهذا يضيّق المجال بين أبطأ وأسرع سرعة.",
+    "الأرقام لطائرة بحجم 737-800 بجناح نظيف.",
+    "طائرة تطير 250 kt مؤشرة على سطح البحر وعلى 30000 قدم، زاوية الهجوم:",
+    "على 30000 قدم وبنفس EAS، السرعة الحقيقية:",
+    "TAS = EAS/√σ، وσ هناك حوالي 0.37."
+   ]
+  },
+  "itf:17": {
+   "en": [
+    [
+     "مروحة طائرة صغيرة وأنبوب الهواء اللي يمر منها ويضيق خلفها، ومنحنى الكفاءة الدافعة مع نسبة سرعة الهواء الخارج إلى سرعة الطيران",
+     "A small aircraft's propeller with the tube of air that passes through it and narrows behind it, and a curve of propulsive efficiency against the ratio of the leaving air's speed to flight speed"
+    ],
+    [
+     "الطريقة الثانية أكفأ: الطاقة الضائعة في الهواء المتروك خلف الطائرة أقل. لهذا للسيسنا مروحة كبيرة تسرّع هواءً كثيراً بمقدار قليل. والمحرك النفاث يسرّع هواءً أقل بمقدار كبير، فيضيع أكثر عند السرعات البطيئة. ومحرك التوربوفان بينهما.",
+     "The second way is more efficient: less energy is wasted in the air left behind the aircraft. That is why the Cessna has a large propeller that speeds up a lot of air by a small amount. A turbojet speeds up less air by a large amount, so it wastes more at low speeds. A turbofan lies between the two."
+    ],
+    [
+     "قطر المروحة",
+     "Propeller diameter"
+    ],
+    [
+     "مروحة السيسنا: تطواف",
+     "Cessna propeller: cruise"
+    ],
+    [
+     "مروحة السيسنا: صعود",
+     "Cessna propeller: climb"
+    ],
+    [
+     "مروحة أصغر",
+     "Smaller propeller"
+    ],
+    [
+     "نفث ضيق وسريع",
+     "Narrow, fast jet"
+    ],
+    [
+     "سرعة الهواء الخارج Ve",
+     "Speed of the leaving air Ve"
+    ],
+    [
+     "قدرة ضائعة بالهواء الخارج",
+     "Power wasted in the leaving air"
+    ],
+    [
+     "النسبة هنا هي الحد المثالي لقرص يسرّع الهواء فقط. المروحة الحقيقية تخسر كذلك من احتكاك ريشها ومن دوران الهواء خلفها. وبدروس السيسنا هنا نفترض أن كفاءة المروحة بالتطواف 80%، وهو الرقم التقريبي بكتاب FAA للطيارين (PHAK، الفصل 5)، لأن دليل الطائرة ما يطبعها.",
+     "The figure here is the ideal limit for a disc that only speeds the air up. A real propeller also loses to the friction of its blades and to the swirl of the air behind it. In the Cessna lessons here we assume a propeller efficiency of 80% in cruise, the approximate figure in the FAA's pilot handbook (PHAK, chapter 5), because the aircraft's manual does not print it."
+    ],
+    [
+     "مروحة السيسنا 172S بريشتين وقطرها 76 إنش (1.93 م). عند 2,700 دورة بالدقيقة يتحرك طرف الريشة بحوالي 273 م/ث، يعني حوالي 0.8 من سرعة الصوت.",
+     "The Cessna 172S propeller has two blades and is 76 inches (1.93 m) across. At 2,700 revolutions per minute the blade tip moves at about 273 m/s, which is about 0.8 of the speed of sound."
+    ],
+    [
+     "تكبير المروحة له حد عملي: يزيد الوزن، ويقرّب طرف الريشة من سرعة الصوت ومن الأرض.",
+     "There is a practical limit to a larger propeller: it adds weight, and brings the blade tip closer to the speed of sound and to the ground."
+    ],
+    [
+     "اعرض المروحة على الطائرة",
+     "Show the propeller on the aircraft"
+    ],
+    [
+     "قيم الدفع بأمثلة السيسنا تقدير من درس قطبية السحب، ومو من دليل الطائرة.",
+     "The thrust values in the Cessna examples are estimates from the drag polar lesson, not from the aircraft's manual."
+    ]
+   ],
+   "old": [
+    "الطريقة الثانية أكفأ: الطاقة الضائعة في العادم أقل. لهذا كبرت مراوح المحركات الحديثة (نسبة التجاوز العالية)، والمراوح العادية أكفأ عند السرعات المنخفضة.",
+    "المروحة الضخمة تزيد السحب والوزن، ولذلك هناك حد عملي لنسبة التجاوز."
+   ]
   }
  }
 }

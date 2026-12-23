@@ -34,17 +34,20 @@
   "itf:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Big rewrite: drop the wave-drag term, its text, its equation and quiz 2; replace constant jet thrust with propeller thrust; change '30% above V_md for range' to 'the propeller aircraft's best range is at V_md'. Speed 60-330 -> 25-85 m/s, altitude to 4,300 m, C_D0 range up to about 0.04, add c172 to LAC. Use speed.best_glide, weight.max_takeoff_landing, engine.power. NO FACT: C_D0 and Oswald e (unverified fdm.* values only), wing area. Avoid repeating itf:13. ERROR TO FIX: With the Cessna selected the lab silently computes an A380 (LAC has no c172 entry, so lac() falls back to a380): 256 kN drag, 499 kN available thrust."
+   "work": "Big rewrite: drop the wave-drag term, its text, its equation and quiz 2; replace constant jet thrust with propeller thrust; change '30% above V_md for range' to 'the propeller aircraft's best range is at V_md'. Speed 60-330 -> 25-85 m/s, altitude to 4,300 m, C_D0 range up to about 0.04, add c172 to LAC. Use speed.best_glide, weight.max_takeoff_landing, engine.power. NO FACT: C_D0 and Oswald e (unverified fdm.* values only), wing area. Avoid repeating itf:13. ERROR TO FIX: With the Cessna selected the lab silently computes an A380 (LAC has no c172 entry, so lac() falls back to a380): 256 kN drag, 499 kN available thrust.",
+   "done": true
   },
   "itf:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Use the propeller form R = (eta/c)(L/D)ln(W0/W1), so 'range grows with speed' must go. Rescale fuel fraction to at most about 0.125, L/D to 6-12, speed to 45-65 m/s, and use cities within about 500 NM of Baghdad (great-circle distances to recompute); drop the winglet example. Use fuel.usable, weight.max_takeoff_landing. NO FACT in c172s.json: range, fuel weight per gallon, GPH (facts.d/flight.json perf.range, perf.range_45pct, fuel.avgas_lb_per_gal, perf.cruise_8000_2700_gph), nor L/D and specific consumption."
+   "work": "Use the propeller form R = (eta/c)(L/D)ln(W0/W1), so 'range grows with speed' must go. Rescale fuel fraction to at most about 0.125, L/D to 6-12, speed to 45-65 m/s, and use cities within about 500 NM of Baghdad (great-circle distances to recompute); drop the winglet example. Use fuel.usable, weight.max_takeoff_landing. NO FACT in c172s.json: range, fuel weight per gallon, GPH (facts.d/flight.json perf.range, perf.range_45pct, fuel.avgas_lb_per_gal, perf.cruise_8000_2700_gph), nor L/D and specific consumption.",
+   "done": true
   },
   "itf:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Mark the 172 CG limits on the slider: with MAC 58.8 in and LEMAC 25.9 in they come to about 15.5-36.4% MAC (25.7% forward limit at 2,550 lb). Remove the fuel-transfer note (not done on the 172). Use weight.max_takeoff_landing, bag.area2_max. NO FACT in c172s.json: CG limits, MAC, LEMAC (facts.d/flight.json cg.range_*; training-values cg.* verified), nor the neutral point (say it is illustrative)."
+   "work": "Mark the 172 CG limits on the slider: with MAC 58.8 in and LEMAC 25.9 in they come to about 15.5-36.4% MAC (25.7% forward limit at 2,550 lb). Remove the fuel-transfer note (not done on the 172). Use weight.max_takeoff_landing, bag.area2_max. NO FACT in c172s.json: CG limits, MAC, LEMAC (facts.d/flight.json cg.range_*; training-values cg.* verified), nor the neutral point (say it is illustrative).",
+   "done": true
   },
   "itf:8": {
    "cls": "hide",
@@ -53,17 +56,20 @@
   "itf:9": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Numbers can stay. Reword 'every aircraft above transition altitude', change 'engine thrust' to 'engine power and propeller thrust', and point the show button to the altimeter. Optional take-off example at 40 C. NO FACT in c172s.json: take-off distance (facts.d/flight.json perf.to_ground_roll needs_review; training-values perf.short_to_sl and perf.max_roc_table verified)."
+   "work": "Numbers can stay. Reword 'every aircraft above transition altitude', change 'engine thrust' to 'engine power and propeller thrust', and point the show button to the altimeter. Optional take-off example at 40 C. NO FACT in c172s.json: take-off distance (facts.d/flight.json perf.to_ground_roll needs_review; training-values perf.short_to_sl and perf.max_roc_table verified).",
+   "done": true
   },
   "itf:10": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "CAS 100-350 -> 40-163 kt, default about 100; altitude 0-41,000 -> 0-14,000 ft, default 8,000; presets approach 65, climb 75, cruise. Cut the Mach crossover text and note 1 (TAS double CAS), replace quiz 1, and show the 172 IAS to CAS table. Use speed.approach_flaps30, speed.climb_normal, speed.vne. NO FACT in c172s.json: the calibration table (facts.d/flight.json asi.kcas_*; training-values asi.cal_flaps0 verified)."
+   "work": "CAS 100-350 -> 40-163 kt, default about 100; altitude 0-41,000 -> 0-14,000 ft, default 8,000; presets approach 65, climb 75, cruise. Cut the Mach crossover text and note 1 (TAS double CAS), replace quiz 1, and show the 172 IAS to CAS table. Use speed.approach_flaps30, speed.climb_normal, speed.vne. NO FACT in c172s.json: the calibration table (facts.d/flight.json asi.kcas_*; training-values asi.cal_flaps0 verified).",
+   "done": true
   },
   "itf:11": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Sliders and presets stay; label the 2412 preset as the Cessna example and shorten the supercritical-transport note. NO FACT: the 172S airfoil has no verified source (training-values wing.airfoil 'NACA 2412 modified' is verified:false), so word it 'close to' or leave the aircraft claim out until sourced."
+   "work": "Sliders and presets stay; label the 2412 preset as the Cessna example and shorten the supercritical-transport note. NO FACT: the 172S airfoil has no verified source (training-values wing.airfoil 'NACA 2412 modified' is verified:false), so word it 'close to' or leave the aircraft claim out until sourced.",
+   "done": true
   },
   "itf:12": {
    "cls": "general",
@@ -72,7 +78,8 @@
   "itf:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Exact values: mass 600-2,500 -> about 750-1,157 kg, power 60-250 kW default 134 kW (180 BHP), AR 7.5, altitude to 14,000 ft. Fixed eta = 0.70 then gives about 1,080 ft/min at sea level against the manual's 730, so make eta vary with speed or state it. Use weight.max_takeoff_landing, engine.power, speed.best_glide, speed.vy_sl. NO FACT in c172s.json: rate of climb, top speed, wing area (facts.d/flight.json perf.roc_sl, perf.speed_max_sl, dim.wing_area), nor C_D0."
+   "work": "Exact values: mass 600-2,500 -> about 750-1,157 kg, power 60-250 kW default 134 kW (180 BHP), AR 7.5, altitude to 14,000 ft. Fixed eta = 0.70 then gives about 1,080 ft/min at sea level against the manual's 730, so make eta vary with speed or state it. Use weight.max_takeoff_landing, engine.power, speed.best_glide, speed.vy_sl. NO FACT in c172s.json: rate of climb, top speed, wing area (facts.d/flight.json perf.roc_sl, perf.speed_max_sl, dim.wing_area), nor C_D0.",
+   "done": true
   },
   "itf:14": {
    "cls": "hide",
@@ -81,17 +88,20 @@
   "itf:15": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace the loads with front seats, rear seats, baggage A and B and fuel in lb; draw the 172 envelope; rename the presets; replace quiz 2 (zero-fuel weight, not a 172S limit) and the ZFW readout. Use weight.ramp, weight.max_takeoff_landing, bag.area1_stations, bag.area1_max, bag.area2_stations, bag.area2_max, bag.total_max, fuel.usable. NO FACT in c172s.json: empty weight, CG limits, seat and fuel arms, MAC (facts.d/flight.json weight.empty_standard, cg.range_*; training-values cg.*, station.*). The empty CG is unverified everywhere."
+   "work": "Replace the loads with front seats, rear seats, baggage A and B and fuel in lb; draw the 172 envelope; rename the presets; replace quiz 2 (zero-fuel weight, not a 172S limit) and the ZFW readout. Use weight.ramp, weight.max_takeoff_landing, bag.area1_stations, bag.area1_max, bag.area2_stations, bag.area2_max, bag.total_max, fuel.usable. NO FACT in c172s.json: empty weight, CG limits, seat and fuel arms, MAC (facts.d/flight.json weight.empty_standard, cg.range_*; training-values cg.*, station.*). The empty CG is unverified everywhere.",
+   "done": true
   },
   "itf:16": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Mass 45-79 t -> 750-1,157 kg; EAS 110-340 -> 45-160 kt, default about 100; altitude 0-41,000 -> 0-14,000 ft, default 8,000 or 10,000; rewrite both quiz questions, drop note 1 (Mach margin) and the Mach readout. Use weight.max_takeoff_landing, loading.wing, speed.arc_green, speed.va_2550. NO FACT in c172s.json: wing area, KCAS stall speed (facts.d/flight.json dim.wing_area, speed.vs_kcas_flaps0)."
+   "work": "Mass 45-79 t -> 750-1,157 kg; EAS 110-340 -> 45-160 kt, default about 100; altitude 0-41,000 -> 0-14,000 ft, default 8,000 or 10,000; rewrite both quiz questions, drop note 1 (Mach margin) and the Mach readout. Use weight.max_takeoff_landing, loading.wing, speed.arc_green, speed.va_2550. NO FACT in c172s.json: wing area, KCAS stall speed (facts.d/flight.json dim.wing_area, speed.vs_kcas_flaps0).",
+   "done": true
   },
   "itf:17": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lead with the propeller: V0 25-80 m/s, thrust in N not kN, slipstream speed computed from disc area; keep one jet curve only as a neutral contrast. Use prop.diameter, prop.blades, engine.power, engine.power_rpm. NO FACT in c172s.json: cruise TAS and propeller efficiency (facts.d/flight.json perf.cruise_8000_2700_ktas, phak.prop_efficiency_range 50-87%). ERROR TO FIX: The 'ordinary propeller' preset (V0 = 150, Ve = 260 m/s) gives eta_p = 73%, below the BPR 11 fan preset (2/(1+330/230) = 82%), so the lab contradicts the lesson's own text. Ve is set far too high: actuator-disc theory for the 172 (76 in disc, about 118 KTAS, assumed 80% efficiency) gives Ve of about 68 m/s and an ideal eta of about 94%."
+   "work": "Lead with the propeller: V0 25-80 m/s, thrust in N not kN, slipstream speed computed from disc area; keep one jet curve only as a neutral contrast. Use prop.diameter, prop.blades, engine.power, engine.power_rpm. NO FACT in c172s.json: cruise TAS and propeller efficiency (facts.d/flight.json perf.cruise_8000_2700_ktas, phak.prop_efficiency_range 50-87%). ERROR TO FIX: The 'ordinary propeller' preset (V0 = 150, Ve = 260 m/s) gives eta_p = 73%, below the BPR 11 fan preset (2/(1+330/230) = 82%), so the lab contradicts the lesson's own text. Ve is set far too high: actuator-disc theory for the 172 (76 in disc, about 118 KTAS, assumed 80% efficiency) gives Ve of about 68 m/s and an ideal eta of about 94%.",
+   "done": true
   },
   "itf:18": {
    "cls": "hide",
@@ -188,32 +198,38 @@
   "rds:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Change jet A/C coefficients and the jet Breguet line to piston/propeller form (c_bhp, prop efficiency); code has V=250 m/s and crew=500 kg fixed. Sliders: range 300-1200 km, payload 100-400 kg, L/D about 7-11. Replace the A380/737/regional presets with a 172S preset. Compare the result with weight.max_takeoff_landing, fuel.usable; weight.empty_standard, perf.range (facts.d/flight), fuel.avgas_lb_per_gal (facts.d/flight). NO FACT: empty-weight regression A, C for light singles; specific fuel consumption per hp."
+   "work": "Change jet A/C coefficients and the jet Breguet line to piston/propeller form (c_bhp, prop efficiency); code has V=250 m/s and crew=500 kg fixed. Sliders: range 300-1200 km, payload 100-400 kg, L/D about 7-11. Replace the A380/737/regional presets with a 172S preset. Compare the result with weight.max_takeoff_landing, fuel.usable; weight.empty_standard, perf.range (facts.d/flight), fuel.avgas_lb_per_gal (facts.d/flight). NO FACT: empty-weight regression A, C for light singles; specific fuel consumption per hp.",
+   "done": true
   },
   "rds:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Turn the T/W axis into power loading (W/P); drop the engine-out climb curve and four-engine toggle, use take-off, normal climb, cruise and stall/approach limits; remove the A380 and 737 dots and the '575 t' readout from code. Design point: loading.wing, loading.power, engine.power, weight.max_takeoff_landing; perf.roc_sl, perf.to_50ft, speed.vs_kcas_flaps30 (facts.d/flight). W/S slider about 40-120 kg/m2, runway 300-1000 m. NO FACT: C_L,max (derive from stall speed)."
+   "work": "Turn the T/W axis into power loading (W/P); drop the engine-out climb curve and four-engine toggle, use take-off, normal climb, cruise and stall/approach limits; remove the A380 and 737 dots and the '575 t' readout from code. Design point: loading.wing, loading.power, engine.power, weight.max_takeoff_landing; perf.roc_sl, perf.to_50ft, speed.vs_kcas_flaps30 (facts.d/flight). W/S slider about 40-120 kg/m2, runway 300-1000 m. NO FACT: C_L,max (derive from stall speed).",
+   "done": true
   },
   "rds:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Area slider 100-900 to 10-30 m2; default 172: S 16.2 m2, AR about 7.5, taper about 0.69, sweep 0. Rewrite intro 2 and quiz 1 as 'why the 172 wing has no sweep'; drop or grey the critical-Mach readout; remove A380/737 presets. Print the straight-wing e formula the code already uses. Keys: dim.c172_span; training-values wing.area, wing.chord_root, wing.chord_tip, cg.mac_in. Say the real wing is constant-chord inboard, so a single trapezoid is approximate."
+   "work": "Area slider 100-900 to 10-30 m2; default 172: S 16.2 m2, AR about 7.5, taper about 0.69, sweep 0. Rewrite intro 2 and quiz 1 as 'why the 172 wing has no sweep'; drop or grey the critical-Mach readout; remove A380/737 presets. Print the straight-wing e formula the code already uses. Keys: dim.c172_span; training-values wing.area, wing.chord_root, wing.chord_tip, cg.mac_in. Say the real wing is constant-chord inboard, so a single trapezoid is approximate.",
+   "done": true
   },
   "rds:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Code: DBG has no c172 row, so the 172 silently computes as the A380; add one, replace 'engines (nacelles)' by strut, landing gear and cowl. Mach 0.08-0.25, altitude 0-4300 m. 'Transport aircraft' note and 'selected aircraft above' wording change. Keys: training-values wing.area, fuselage.length_overall, fuselage.width_max, tail.h_span, wing.thickness_ratio (unverified), strut.chord; perf.cruise_ktas (facts.d/flight). NO FACT: wetted areas, tail areas, published C_D0."
+   "work": "Code: DBG has no c172 row, so the 172 silently computes as the A380; add one, replace 'engines (nacelles)' by strut, landing gear and cowl. Mach 0.08-0.25, altitude 0-4300 m. 'Transport aircraft' note and 'selected aircraft above' wording change. Keys: training-values wing.area, fuselage.length_overall, fuselage.width_max, tail.h_span, wing.thickness_ratio (unverified), strut.chord; perf.cruise_ktas (facts.d/flight). NO FACT: wetted areas, tail areas, published C_D0.",
+   "done": true
   },
   "rds:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Sliders to 172 size: main gear aft of CG 0.1-0.8 m, CG height 0.8-1.6, nose gear ahead 0.8-1.8, track 1.5-3.5; remove 737/A380 presets and the A380 track note. Keys: dim.wheelbase, cg.range_fwd_mtow, cg.range_aft (facts.d/flight); training-values gear.wheelbase, gear.track, gear.nose_x, cg.datum_x. Warning: these give a nose load near 14-24%, so the lab's 8-15% pass mark would flag the 172 and must be reworded. NO FACT: CG height (cg.empty_h is an estimate), tail-strike angle."
+   "work": "Sliders to 172 size: main gear aft of CG 0.1-0.8 m, CG height 0.8-1.6, nose gear ahead 0.8-1.8, track 1.5-3.5; remove 737/A380 presets and the A380 track note. Keys: dim.wheelbase, cg.range_fwd_mtow, cg.range_aft (facts.d/flight); training-values gear.wheelbase, gear.track, gear.nose_x, cg.datum_x. Warning: these give a nose load near 14-24%, so the lab's 8-15% pass mark would flag the 172 and must be reworded. NO FACT: CG height (cg.empty_h is an estimate), tail-strike angle.",
+   "done": true
   },
   "rds:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Make the small-aircraft preset the default and name it 172S; narrow sliders (wing area 10-30 m2, arms 3-7 m, tail areas 1-6 m2); replace jet typical bands (0.8-1.2, 0.06-0.11) with light-single ones; drop A380 and fly-by-wire notes. Keys: dim.c172_span; training-values wing.area, cg.mac_in, tail.h_span. NO FACT: horizontal and vertical tail areas, tail arms, light-single typical coefficients."
+   "work": "Make the small-aircraft preset the default and name it 172S; narrow sliders (wing area 10-30 m2, arms 3-7 m, tail areas 1-6 m2); replace jet typical bands (0.8-1.2, 0.06-0.11) with light-single ones; drop A380 and fly-by-wire notes. Keys: dim.c172_span; training-values wing.area, cg.mac_in, tail.h_span. NO FACT: horizontal and vertical tail areas, tail arms, light-single typical coefficients.",
+   "done": true
   },
   "rds:6": {
    "cls": "hide",
@@ -222,12 +238,14 @@
   "rds:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Near-full rewrite: bypass ratio slider and T/T0 law out; use naturally aspirated piston power falling with density, and fixed-pitch propeller thrust falling with speed. Altitude 0-14000 ft, speed 0-130 kt, power 180 BHP; remove CFM56/A380/old-jet presets. Keys: engine.power, engine.power_rpm, prop.diameter; perf.cruise_8000_2700_pct_bhp, perf.cruise_10000_2700_pct_bhp, perf.service_ceiling, phak.prop_efficiency_range (facts.d/flight). NO FACT: static thrust, piston power-altitude law. ERROR TO FIX: Lab and note disagree: the note says a 737 engine gives about one fifth of take-off thrust at 35,000 ft, but the lab's own formula with its preset (BPR 5.5, M 0.78, 35,000 ft) gives about 0.29-0.30. The note is closer to real CFM56-7B cruise thrust; the sigma^0.7 model is optimistic."
+   "work": "Near-full rewrite: bypass ratio slider and T/T0 law out; use naturally aspirated piston power falling with density, and fixed-pitch propeller thrust falling with speed. Altitude 0-14000 ft, speed 0-130 kt, power 180 BHP; remove CFM56/A380/old-jet presets. Keys: engine.power, engine.power_rpm, prop.diameter; perf.cruise_8000_2700_pct_bhp, perf.cruise_10000_2700_pct_bhp, perf.service_ceiling, phak.prop_efficiency_range (facts.d/flight). NO FACT: static thrust, piston power-altitude law. ERROR TO FIX: Lab and note disagree: the note says a 737 engine gives about one fifth of take-off thrust at 35,000 ft, but the lab's own formula with its preset (BPR 5.5, M 0.78, 35,000 ft) gives about 0.29-0.30. The note is closer to real CFM56-7B cruise thrust; the sigma^0.7 model is optimistic.",
+   "done": true
   },
   "rds:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Code: replace the PRAC table (737-800, A380) with a 172S row and the jet Breguet with the propeller form or gal/h and KTAS; payload in kg, not tonnes; L/D 7-11; airline wording to a student's trip. There is no MZFW limit: use useful load and baggage limits. Keys: weight.max_takeoff_landing, weight.ramp, fuel.usable, bag.total_max; weight.empty_standard, weight.useful_load, fuel.avgas_lb_per_gal, perf.range, perf.range_45pct, perf.cruise_ktas (facts.d/flight). 53 gal x 6 = 318 lb, leaving about 577 lb."
+   "work": "Code: replace the PRAC table (737-800, A380) with a 172S row and the jet Breguet with the propeller form or gal/h and KTAS; payload in kg, not tonnes; L/D 7-11; airline wording to a student's trip. There is no MZFW limit: use useful load and baggage limits. Keys: weight.max_takeoff_landing, weight.ramp, fuel.usable, bag.total_max; weight.empty_standard, weight.useful_load, fuel.avgas_lb_per_gal, perf.range, perf.range_45pct, perf.cruise_ktas (facts.d/flight). 53 gal x 6 = 318 lb, leaving about 577 lb.",
+   "done": true
   },
   "rds:9": {
    "cls": "hide",
@@ -236,7 +254,8 @@
   "rds:10": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Area slider 20-400 to 10-30 m2, span 8-15 m; default S 16.2, b 11, taper 0.69, t/c 12%; density 0.8 to avgas (6 lb/gal, about 0.72 kg/L), readout in US gal and kg; remove 737/regional presets, 737 note and jet wording. Show that the formula (about 1.2 m3) is the whole box while the real tanks hold 56 gal (0.21 m3) in the inboard bays. Keys: fuel.total, fuel.per_tank, fuel.usable, dim.c172_span; fuel.avgas_lb_per_gal (facts.d/flight); training-values wing.area, wing.thickness_ratio (unverified)."
+   "work": "Area slider 20-400 to 10-30 m2, span 8-15 m; default S 16.2, b 11, taper 0.69, t/c 12%; density 0.8 to avgas (6 lb/gal, about 0.72 kg/L), readout in US gal and kg; remove 737/regional presets, 737 note and jet wording. Show that the formula (about 1.2 m3) is the whole box while the real tanks hold 56 gal (0.21 m3) in the inboard bays. Keys: fuel.total, fuel.per_tank, fuel.usable, dim.c172_span; fuel.avgas_lb_per_gal (facts.d/flight); training-values wing.area, wing.thickness_ratio (unverified).",
+   "done": true
   },
   "rds:11": {
    "cls": "hide",
@@ -245,7 +264,8 @@
   "rds:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default span 11 m, compare with the 15 m limit of code A and why small taxiways and stands suit it; relative induced drag against 11 m instead of 35.8 m (three places in code); draw boxes A/B/C first; remove folding-tip toggle, 737/787/777X/A380 presets, 777X quiz and A380 note. Key: dim.c172_span. NO FACT: ICAO code-letter limits (Annex 14) are not in the facts files; spans of other light aircraft for presets."
+   "work": "Default span 11 m, compare with the 15 m limit of code A and why small taxiways and stands suit it; relative induced drag against 11 m instead of 35.8 m (three places in code); draw boxes A/B/C first; remove folding-tip toggle, 737/787/777X/A380 presets, 777X quiz and A380 note. Key: dim.c172_span. NO FACT: ICAO code-letter limits (Annex 14) are not in the facts files; spans of other light aircraft for presets.",
+   "done": true
   },
   "rds:13": {
    "cls": "hide",
@@ -265,52 +285,62 @@
   "mof:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed slider 30-250 to 25-70 m/s, L/D 6-50 to 6-20 plus the glider preset, default about 9; glide distance from 3,000 ft instead of 10 km; quiz 1 (L/D 18 from 10 km) and the A380 preset become 172 cases; A330 note stays unnamed or goes. Keys: speed.best_glide, speed.vy_sl, speed.vx_sl, engine.power; perf.roc_sl (facts.d/flight), glide.nm_per_1000ft (facts.d/P095, 1.5 NM gives L/D about 9). NO FACT: thrust-to-weight (derive from ROC)."
+   "work": "Speed slider 30-250 to 25-70 m/s, L/D 6-50 to 6-20 plus the glider preset, default about 9; glide distance from 3,000 ft instead of 10 km; quiz 1 (L/D 18 from 10 km) and the A380 preset become 172 cases; A330 note stays unnamed or goes. Keys: speed.best_glide, speed.vy_sl, speed.vx_sl, engine.power; perf.roc_sl (facts.d/flight), glide.nm_per_1000ft (facts.d/P095, 1.5 NM gives L/D about 9). NO FACT: thrust-to-weight (derive from ROC).",
+   "done": true
   },
   "mof:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed slider 40-250 to 25-75 m/s, default about 50 m/s; the 2.5g transport note becomes 3.8g normal and 4.4g utility; presets: standard rate at 100 kt (about 15 deg), 45 deg steep turn, 60 deg. Keys: load.normal_pos_flaps_up, load.utility_pos_flaps_up, speed.va_2550, phak.standard_rate; phak.lf_bank_45, phak.lf_bank_60 (facts.d); training-values stall.table_fwd_cg (48 to 68 KIAS at 60 deg). ERROR TO FIX: Preset 'standard turn for a transport (25 deg, 120 m/s)' gives 2.2 deg/s by the lab's own formula, not the 3 deg/s the note defines as standard (that needs about 32.6 deg at 120 m/s). Rename or change it."
+   "work": "Speed slider 40-250 to 25-75 m/s, default about 50 m/s; the 2.5g transport note becomes 3.8g normal and 4.4g utility; presets: standard rate at 100 kt (about 15 deg), 45 deg steep turn, 60 deg. Keys: load.normal_pos_flaps_up, load.utility_pos_flaps_up, speed.va_2550, phak.standard_rate; phak.lf_bank_45, phak.lf_bank_60 (facts.d); training-values stall.table_fwd_cg (48 to 68 KIAS at 60 deg). ERROR TO FIX: Preset 'standard turn for a transport (25 deg, 120 m/s)' gives 2.2 deg/s by the lab's own formula, not the 3 deg/s the note defines as standard (that needs about 32.6 deg at 120 m/s). Rename or change it.",
+   "done": true
   },
   "mof:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Code: lac() has no c172 row and falls back to the A380; add one (LAC is also read in 060 book-5 and hudUpdate in 190), with propeller thrust falling with speed. Runway drawing minimum 3,500 m to about 600 m; C_L,max near flaps 0-10; margin note 35 ft/engine-out to the 50 ft obstacle; add a grass option. Keys: weight.max_takeoff_landing, flaps.setting_10, loading.wing; speed.rotate_normal (P076), perf.to_ground_roll, perf.to_50ft (facts.d/flight); training-values perf.short_to_sl, wing.area. NO FACT: static thrust."
+   "work": "Code: lac() has no c172 row and falls back to the A380; add one (LAC is also read in 060 book-5 and hudUpdate in 190), with propeller thrust falling with speed. Runway drawing minimum 3,500 m to about 600 m; C_L,max near flaps 0-10; margin note 35 ft/engine-out to the 50 ft obstacle; add a grass option. Keys: weight.max_takeoff_landing, flaps.setting_10, loading.wing; speed.rotate_normal (P076), perf.to_ground_roll, perf.to_50ft (facts.d/flight); training-values perf.short_to_sl, wing.area. NO FACT: static thrust.",
+   "done": true
   },
   "mof:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Thrust 1-40 to 0.3-4 kN, diameter 1.5-2.5 m with default 1.93, speed 0-70 m/s, altitude 0-4300 m; turbofan note goes or becomes one neutral line; compare ideal power with 180 BHP (134 kW). Keys: prop.diameter, prop.blades, engine.power, engine.power_rpm; phak.prop_efficiency_range, perf.cruise_ktas (facts.d/flight). NO FACT: propeller thrust (derive from power x efficiency / speed)."
+   "work": "Thrust 1-40 to 0.3-4 kN, diameter 1.5-2.5 m with default 1.93, speed 0-70 m/s, altitude 0-4300 m; turbofan note goes or becomes one neutral line; compare ideal power with 180 BHP (134 kW). Keys: prop.diameter, prop.blades, engine.power, engine.power_rpm; phak.prop_efficiency_range, perf.cruise_ktas (facts.d/flight). NO FACT: propeller thrust (derive from power x efficiency / speed).",
+   "done": true
   },
   "mof:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Code: m 66000 kg, S 124.6, C_L,max 2.4, reverse and spoiler toggles are 737-800 values; replace toggles by flaps 30 or up and hard or grass runway. Vref 1.23Vs to 1.3Vs0 (about 62 KCAS); the 60% and +15% rule is an airline planning rule, label it so or use a personal margin. Keys: speed.approach_flaps30, speed.short_approach, flaps.setting_30, weight.max_takeoff_landing; perf.ldg_ground_roll, perf.ldg_50ft, speed.vs_kcas_flaps30 (facts.d/flight); training-values perf.short_ldg_sl. NO FACT: braking coefficient."
+   "work": "Code: m 66000 kg, S 124.6, C_L,max 2.4, reverse and spoiler toggles are 737-800 values; replace toggles by flaps 30 or up and hard or grass runway. Vref 1.23Vs to 1.3Vs0 (about 62 KCAS); the 60% and +15% rule is an airline planning rule, label it so or use a personal margin. Keys: speed.approach_flaps30, speed.short_approach, flaps.setting_30, weight.max_takeoff_landing; perf.ldg_ground_roll, perf.ldg_50ft, speed.vs_kcas_flaps30 (facts.d/flight); training-values perf.short_ldg_sl. NO FACT: braking coefficient.",
+   "done": true
   },
   "mof:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Make that preset the default as 172S (W/S 72 not 68, chord 1.5, VC about 65 m/s, 3.8g); W/S slider 40-120, VC 40-90; text 2.5g/-1g to 3.8/-1.52; show VNE below VD; the plot bottom of -1.6 suits normal category only; remove 737/A380 presets. Keys: loading.wing, load.normal_pos_flaps_up, load.normal_neg_flaps_up, load.utility_pos_flaps_up, speed.va_2550, speed.va_1900, speed.vno, speed.vne; training-values cg.mac_in, limit.ultimate_factor. NO FACT: certified VC and VD."
+   "work": "Make that preset the default as 172S (W/S 72 not 68, chord 1.5, VC about 65 m/s, 3.8g); W/S slider 40-120, VC 40-90; text 2.5g/-1g to 3.8/-1.52; show VNE below VD; the plot bottom of -1.6 suits normal category only; remove 737/A380 presets. Keys: loading.wing, load.normal_pos_flaps_up, load.normal_neg_flaps_up, load.utility_pos_flaps_up, speed.va_2550, speed.va_1900, speed.vno, speed.vne; training-values cg.mac_in, limit.ultimate_factor. NO FACT: certified VC and VD.",
+   "done": true
   },
   "mof:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Altitude 0-14000 ft, TAS 150-550 to 45-160 kt, T/W 0-0.3, L/D 6-12; plot axes (150-550 kt, 0-50000 ft) and energy lines 0-16000 ft; quiz 1 to 172 numbers. Example: slowing from 120 to 68 kt is worth about 430 ft. Keys: speed.best_glide, speed.vy_sl; perf.roc_sl, perf.cruise_ktas, perf.service_ceiling (facts.d/flight); training-values perf.max_roc_table. NO FACT: T/W (derive from ROC)."
+   "work": "Altitude 0-14000 ft, TAS 150-550 to 45-160 kt, T/W 0-0.3, L/D 6-12; plot axes (150-550 kt, 0-50000 ft) and energy lines 0-16000 ft; quiz 1 to 172 numbers. Example: slowing from 120 to 68 kt is worth about 430 ft. Keys: speed.best_glide, speed.vy_sl; perf.roc_sl, perf.cruise_ktas, perf.service_ceiling (facts.d/flight); training-values perf.max_roc_table. NO FACT: T/W (derive from ROC).",
+   "done": true
   },
   "mof:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lead with the pull-up at 60-160 kt and up to 3.8g (4.4g utility): at 105 kt and 3.8g the radius is about 106 m. Keep the loop as theory with a clear 'not flown in the 172' line; replace the transport 2.5g and fighter presets and the 2.5g reference curve. Keys: load.normal_pos_flaps_up, load.utility_pos_flaps_up, speed.va_2550, speed.va_2200, speed.vne. NO FACT: approved-manoeuvres list (aerobatics prohibited)."
+   "work": "Lead with the pull-up at 60-160 kt and up to 3.8g (4.4g utility): at 105 kt and 3.8g the radius is about 106 m. Keep the loop as theory with a clear 'not flown in the 172' line; replace the transport 2.5g and fighter presets and the 2.5g reference curve. Keys: load.normal_pos_flaps_up, load.utility_pos_flaps_up, speed.va_2550, speed.va_2200, speed.vne. NO FACT: approved-manoeuvres list (aerobatics prohibited).",
+   "done": true
   },
   "mof:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Approach speed 100-180 to 55-90 kt (default 65), limit 15-40 to 5-25 kt (default 15), wind 0-30; say 15 kt is a demonstrated value, not a limitation; airlines' lower limits to flight-school limits. Keys: wind.max_demo_xwind, speed.approach_flaps30, speed.approach_noflap."
+   "work": "Approach speed 100-180 to 55-90 kt (default 65), limit 15-40 to 5-25 kt (default 15), wind 0-30; say 15 kt is a demonstrated value, not a limitation; airlines' lower limits to flight-school limits. Keys: wind.max_demo_xwind, speed.approach_flaps30, speed.approach_noflap.",
+   "done": true
   },
   "mof:9": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "TAS 100-520 to 70-140 kt (default 120), wind 0-180 to 0-50 kt, time for 100 NM instead of 1000 NM; quiz 2 (450/100 kt) to about 110/20 kt; airlines and jet streams to a there-and-back training trip; navigation computer to the G1000 wind display. Keys: perf.cruise_ktas (facts.d/flight), cockpit.pfd_unit; training-values perf.cruise_table."
+   "work": "TAS 100-520 to 70-140 kt (default 120), wind 0-180 to 0-50 kt, time for 100 NM instead of 1000 NM; quiz 2 (450/100 kt) to about 110/20 kt; airlines and jet streams to a there-and-back training trip; navigation computer to the G1000 wind display. Keys: perf.cruise_ktas (facts.d/flight), cockpit.pfd_unit; training-values perf.cruise_table.",
+   "done": true
   },
   "mof:10": {
    "cls": "cessna",
