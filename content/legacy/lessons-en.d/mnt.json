@@ -352,6 +352,394 @@
     "إشارة الشق على عمق d تتناسب تقريباً مع e^(−d/δ)، لذلك نختار تردداً يجعل δ مناسباً لعمق التفتيش. المعادن الأقل توصيلاً (التيتانيوم) تعطي δ أكبر لنفس التردد. والفولاذ المغناطيسي يعطي δ أصغر كثيراً بسبب μ_r كبيرة.",
     "يُعاير الفحص على قطعة مرجعية فيها شقوق معروفة؛ وتحدد المراجع تردداً لكل تطبيق."
    ]
+  },
+  "mnt:6": {
+   "en": [
+    [
+     "مجس فوق صوتي على جدار أنبوب من الخارج، وتحته شاشة A-scan فيها نبضة البداية وصدى عيب وصدى الجدار الخلفي، ومنحنى طول الموجة مع التردد",
+     "An ultrasonic probe on the outside of a tube wall, below it an A-scan display with the starting pulse, a flaw echo and the back-wall echo, and a curve of wavelength against frequency"
+    ],
+    [
+     "دعامة الجناح في السيسنا أنبوب من الألمنيوم، والتآكل الذي يبدأ داخله لا تراه العين. المجس يقيس سماكة الجدار من الخارج: يرسل نبضة فوق صوتية تنتقل في المعدن بسرعة v وتنعكس عند الجدار الخلفي أو عند عيب. الزمن بين الإرسال وعودة الصدى t يعطي المسافة: d = v t / 2. فإذا قصر زمن الصدى الخلفي عن جدار سليم فقد رقّ الجدار.",
+     "The wing strut of the Cessna is an aluminium tube, and the eye cannot see corrosion that starts inside it. The probe measures the thickness of the wall from the outside: it sends an ultrasonic pulse that travels in the metal at speed v and reflects at the back wall or at a flaw. The time t between sending and the return of the echo gives the distance: d = v t / 2. If the back-wall echo comes sooner than in a sound wall, the wall has become thinner."
+    ],
+    [
+     "أصغر عيب يمكن كشفه نحو نصف طول الموجة λ = v / f، لذلك ترفع الترددات العالية الحساسية للعيوب الصغيرة لكنها تضعف أسرع داخل المعدن. وفي المنطقة القريبة من المجس، وطولها N = D² f / (4 v)، تتذبذب قوة الموجة فلا يُعرف حجم العيب من قوة صداه. وصدى الجدار الرقيق قد يختفي أيضاً تحت نبضة البداية. لذلك تُفحص الجدران الرقيقة بمجس فيه وصلة تأخير، أو بمجس له بلورتان: واحدة ترسل وواحدة تستقبل.",
+     "The smallest flaw that can be found is about half the wavelength λ = v / f, so high frequencies are more sensitive to small flaws but fade faster inside the metal. In the zone near the probe, of length N = D² f / (4 v), the strength of the wave goes up and down, so the size of a flaw cannot be read from the strength of its echo. The echo of a thin wall can also be hidden under the starting pulse. That is why thin walls are inspected with a probe that has a delay line, or with a probe that has two crystals: one sends and one receives."
+    ],
+    [
+     "جدار ألمنيوم سليم",
+     "Sound aluminium wall"
+    ],
+    [
+     "رقّقه التآكل من الداخل",
+     "Thinned by corrosion inside"
+    ],
+    [
+     "فولاذ فيه عيب",
+     "Steel with a flaw"
+    ],
+    [
+     "مجس",
+     "Probe"
+    ],
+    [
+     "عيب",
+     "Flaw"
+    ],
+    [
+     "الجدار الخلفي",
+     "Back wall"
+    ],
+    [
+     "أصغر عيب",
+     "Smallest flaw"
+    ],
+    [
+     "زمن الصدى والسماكة هنا مثال، وليسا قياس دعامة السيسنا. السماكة الدنيا المقبولة ومكان القياس من دليل صيانة الطائرة.",
+     "The echo time and the thickness here are an example, not a measurement of the Cessna's strut. The smallest acceptable thickness and the place to measure come from the aircraft's maintenance manual."
+    ],
+    [
+     "سرعة الصوت في المعدن تؤخذ من معايرة على كتلة مرجعية بسماكة معروفة، لا من الجداول وحدها. ويظهر رقم المنطقة القريبة بالأحمر عندما يكون الجدار أرقّ منها.",
+     "The speed of sound in the metal comes from calibration on a reference block of known thickness, not from tables alone. The near-zone number turns red when the wall is thinner than that zone."
+    ],
+    [
+     "تُضاف مادة اقتران (جل) بين المجس والسطح لتنتقل الموجة بلا هواء.",
+     "A couplant (gel) is put between the probe and the surface so that the wave passes without air."
+    ],
+    [
+     "زمن الصدى 1 µs في ألمنيوم (6320 m/s) يعطي سماكة نحو:",
+     "An echo time of 1 µs in aluminium (6320 m/s) means a thickness of about:"
+    ]
+   ],
+   "pat": [],
+   "old": [
+    "يرسل المجس نبضة فوق صوتية تنتقل في المعدن بسرعة v وتنعكس عند الجدار الخلفي أو عند عيب. الزمن بين الإرسال وعودة الصدى t يعطي المسافة: d = v t / 2. لذلك نعرف السماكة أو عمق العيب من زمن الصدى.",
+    "أصغر عيب يمكن كشفه نحو نصف طول الموجة λ = v / f، لذلك ترفع الترددات العالية الحساسية للعيوب الصغيرة لكنها تضعف أسرع داخل المعدن. وتوجد منطقة قريبة من المجس طولها N = D² f / (4 v) لا يعطي فيها الفحص قراءة موثوقة.",
+    "السرعات المعتمدة للمعدن تؤخذ من المعايرة على كتلة مرجعية بسماكة معروفة، ولا ثقة بالجداول وحدها.",
+    "في الواقع تُضاف مادة اقتران (جل) بين المجس والسطح لتنتقل الموجة بلا هواء.",
+    "زمن الصدى 5 µs في ألمنيوم (6320 m/s) يعطي سماكة نحو:"
+   ]
+  },
+  "mnt:7": {
+   "en": [
+    [
+     "مروحة السيسنا من الألمنيوم، والألمنيوم لا يتمغنط، فلا ينفع معه الفحص بالجسيمات المغناطيسية. إذا اشتبه الفني بشق في الشفرة استعمل السائل المتغلغل، وهذا ما يقوله المرجع العام AC 43.13-1B عن مراوح الألمنيوم. نغطي السطح بسائل ملوّن منخفض التوتر السطحي، فيدخل الشقوق السطحية بقوة شعرية ضغطها p = 2γ cos θ / w (لشق عرضه w). كلما ضاق الشق قوي الضغط، لكن يطول زمن الوصول لعمق معين.",
+     "The propeller of the Cessna is aluminium, and aluminium cannot be magnetised, so magnetic particle inspection does not work on it. If the mechanic suspects a crack in a blade, penetrant is used; that is what the general reference AC 43.13-1B says about aluminium propellers. We cover the surface with a coloured liquid of low surface tension, and it enters surface cracks by capillary force with a pressure p = 2γ cos θ / w (for a crack of width w). The narrower the crack, the stronger the pressure, but the longer it takes to reach a given depth."
+    ],
+    [
+     "خط 10 دقائق على المنحنى للمقارنة فقط. التنظيف قبل الفحص وزمن المكث ونوع المظهر تحددها تعليمات صانع السائل ودليل صيانة الطائرة، لا هذه الحسبة.",
+     "The 10-minute line on the curve is only for comparison. Cleaning before the inspection, the dwell time and the type of developer are set by the instructions of the maker of the liquid and by the aircraft's maintenance manual, not by this calculation."
+    ]
+   ],
+   "pat": [],
+   "old": [
+    "الفحص بالسائل المتغلغل يكشف الشقوق السطحية: نغطي السطح بسائل ملوّن منخفض التوتر السطحي، فيدخل الشقوق بقوة شعرية ضغطها p = 2γ cos θ / w (لشق عرضه w). كلما ضاق الشق قوي الضغط، لكن يطول زمن الوصول لعمق معين.",
+    "التنظيف قبل الفحص وزمن المكث ونوع المظهر تحددها إجراءات الفحص المعتمدة، لا هذه الحسبة."
+   ]
+  },
+  "mnt:9": {
+   "en": [
+    [
+     "مجموعة من الأنظمة المتوازية يلزم عمل k منها، تتعطل واحداً بعد الآخر، ومنحنى موثوقية المجموعة مع موثوقية المكوّن",
+     "A group of parallel systems of which k must work, failing one after the other, and a curve of the reliability of the group against the reliability of one component"
+    ],
+    [
+     "محرك السيسنا مثال جاهز: فيه مغناطيسان، ولكل أسطوانة شمعتان، يغذي كل مغناطيس واحدة منهما. فإذا تعطل مغناطيس أكمل الآخر. ومضخة الوقود التي يديرها المحرك معها مضخة كهربائية احتياطية. إذا كانت موثوقية كل نظام p وكان يلزم عمل k على الأقل من n، فموثوقية المجموعة R = Σ_{i=k}^{n} C(n,i) pⁱ (1−p)^{n−i}.",
+     "The engine of the Cessna is a ready example: it has two magnetos and two spark plugs in every cylinder, one plug for each magneto. So when one magneto fails, the other keeps the engine going. And the engine-driven fuel pump has an electric pump as a standby. If the reliability of each system is p and at least k of n must work, the reliability of the group is R = Σ_{i=k}^{n} C(n,i) pⁱ (1−p)^{n−i}."
+    ],
+    [
+     "عندما يكفي نظام واحد من اثنين (k = 1، n = 2) تصبح R = 1 − (1−p)²، فيقل احتمال الفشل كثيراً. أما إن لزم عمل الكل (k = n) فتنزل الموثوقية إلى pⁿ، أي أقل من نظام واحد. والحساب يفترض أعطالاً مستقلة: الماء في الوقود يوقف المحرك مهما كان عدد المغانيط والمضخات، والمحرك نفسه واحد. لذلك يتدرب الطالب على الهبوط بلا محرك.",
+     "When one system of two is enough (k = 1, n = 2), R = 1 − (1−p)², so the probability of failure becomes much smaller. If all of them must work (k = n), the reliability falls to pⁿ, less than one system alone. The calculation assumes independent failures: water in the fuel stops the engine however many magnetos and pumps there are, and there is only one engine. That is why the student practises landing without the engine."
+    ],
+    [
+     "1 من 2: مغناطيسان",
+     "1 of 2: two magnetos"
+    ],
+    [
+     "المجموعة تعمل",
+     "The group works"
+    ],
+    [
+     "المجموعة توقفت",
+     "The group has stopped"
+    ],
+    [
+     "الفشل مقارنة بنظام واحد",
+     "Failure compared with one system"
+    ],
+    [
+     "نفسه",
+     "The same"
+    ],
+    [
+     "على المنحنى: الأخضر الترتيب الحالي، والرمادي نظام واحد، والأحمر عندما يلزم عمل الكل. وموثوقية النظام الواحد هنا مثال لكل رحلة، وليست رقماً منشوراً لقطعة في السيسنا.",
+     "On the curve: green is the present arrangement, grey is one system, and red is when all must work. The reliability of one system here is an example for each flight, not a published number for a part of the Cessna."
+    ],
+    [
+     "كهرباء السيسنا بنفس الفكرة: مولد واحد، وإذا توقف تغذي البطارية الرئيسية الأحمال، وإذا توقفت هي أيضاً تغذي البطارية الاحتياطية الأجهزة الأساسية وحدها 30 دقيقة على الأقل.",
+     "The Cessna's electricity follows the same idea: there is one alternator; if it stops, the main battery feeds the loads, and if that stops too, the standby battery feeds only the essential instruments for at least 30 minutes."
+    ],
+    [
+     "الازدواجية تنفع إذا عرفت أن الاثنين سليمان. لذلك يُفحص كل مغناطيس وحده قبل الإقلاع.",
+     "Redundancy helps if you know that both are sound. That is why each magneto is checked on its own before takeoff."
+    ],
+    [
+     "اعرض المغناطيسين على الطائرة",
+     "Show the magnetos on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "تعطل {0} من {1}",
+     "{0} of {1} failed"
+    ],
+    [
+     "أقل {0} مرة",
+     "{0} times lower"
+    ],
+    [
+     "أكثر {0} مرة",
+     "{0} times higher"
+    ]
+   ],
+   "old": [
+    "الأنظمة الحرجة في الطائرة مزدوجة أو ثلاثية: ثلاثة أنظمة هيدروليكية، وعدة مولّدات كهربائية. إذا كانت موثوقية كل نظام p وكان يلزم عمل k على الأقل من n، فموثوقية المجموعة R = Σ_{i=k}^{n} C(n,i) pⁱ (1−p)^{n−i}.",
+    "عندما يلزم نظام واحد من اثنين (k = 1، n = 2) تصبح R = 1 − (1−p)²، وتتحسن الموثوقية بنسبة كبيرة. أما إن لزم عمل الكل (k = n) فتنخفض الموثوقية إلى pⁿ. التقدير يفترض استقلال الأعطال، فلو شاركت الأنظمة سبباً واحداً (تلوث وقود مشترك مثلاً) لا ينطبق الحساب.",
+    "نفترض أعطالاً مستقلة. الأعطال ذات السبب المشترك تحتاج تصميماً يعزل الأنظمة عن بعضها (فصل مسارات الأنابيب والأسلاك).",
+    "الموثوقية تُقاس هنا لكل رحلة؛ مقاييس السلامة الحقيقية أعمق وأدق."
+   ]
+  },
+  "mnt:11": {
+   "en": [
+    [
+     "طائر يصطدم بالزجاج الأمامي للسيسنا، ومنحنى طاقة الاصطدام مع السرعة لثلاث كتل من الطيور",
+     "A bird hits the windshield of the Cessna, and curves of the impact energy against speed for three bird masses"
+    ],
+    [
+     "السيسنا تطير منخفضة حيث الطيور كثيرة، وزجاجها الأمامي لوح بلاستيكي شفاف. الطاقة الحركية لطائر كتلته m يصطدم بها بسرعة نسبية v هي E = ½ m v²، فتزيد مع مربع السرعة. وبسبب المدة القصيرة للتصادم Δt يبلغ متوسط القوة F ≈ m v / Δt، والضغط على الزجاج p = F / A حيث A مساحة التلامس.",
+     "The Cessna flies low, where there are many birds, and its windshield is a clear plastic panel. The kinetic energy of a bird of mass m that hits it at relative speed v is E = ½ m v², so it grows with the square of the speed. Because the collision lasts only a short time Δt, the average force is F ≈ m v / Δt, and the pressure on the windshield is p = F / A, where A is the contact area."
+    ],
+    [
+     "أكثر من 90 % من الضربات المُبلَّغ عنها تقع عند 3,000 قدم فوق الأرض أو أقل، كما يقول دليل الطيارين الأمريكي AIM. ونصيحته إذا قابلت طيوراً: اصعد، لأن السرب ينتشر عادة إلى أسفل والقائد أعلاه. وتخفيف السرعة يساعد كثيراً: من 105 إلى 65 عقدة تنزل الطاقة إلى نحو 38 %. أما اختبار الزجاج بطائر كتلته 1.8 kg (4 أرطال) فقاعدة لطائرات النقل الكبيرة ولا تشمل السيسنا، فلا تعتمد على زجاجها.",
+     "More than 90 % of the reported strikes happen at 3,000 feet above the ground or below, says the American pilots' manual AIM. Its advice if you meet birds: climb, because a flock usually spreads downward with the leader at the top. Slowing down helps a lot: from 105 to 65 knots the energy falls to about 38 %. The windshield test with a bird of 1.8 kg (4 lb) is a rule for large transport aircraft and does not cover the Cessna, so do not rely on its windshield."
+    ],
+    [
+     "نفسه بسرعة الاقتراب",
+     "The same one at approach speed"
+    ],
+    [
+     "فوق 129: للهواء الساكن فقط",
+     "Above 129: smooth air only"
+    ],
+    [
+     "سرعة طيران اعتيادية",
+     "Normal operating speed"
+    ],
+    [
+     "حتى سرعة المناورة 105",
+     "Up to manoeuvring speed 105"
+    ],
+    [
+     "كمية الحركة m·v",
+     "Momentum m·v"
+    ],
+    [
+     "موقع السرعة",
+     "Where the speed lies"
+    ],
+    [
+     "حساب تقريبي للتدريب: مدة التصادم ومساحة التلامس مثالان، والقوة تبلغ ذروة أعلى من المتوسط. والسرعة النسبية هنا هي سرعة الطائرة قرب سطح البحر، والطائر بطيء.",
+     "A rough training calculation: the collision time and the contact area are examples, and the force has a peak above the average. The relative speed here is the speed of the aircraft near sea level, with a slow bird."
+    ],
+    [
+     "105 عقدة سرعة المناورة عند الوزن الأقصى، و129 أقصى سرعة طيران اعتيادية، وكلتاهما مؤشرة.",
+     "105 knots is the manoeuvring speed at the maximum weight and 129 the maximum speed for normal operation; both are indicated speeds."
+    ],
+    [
+     "إذا ضرب طائر الطائرة فاهبط وافحصها قبل أن تطير ثانية: الزجاج الأمامي، وحافة الجناح والدعامة، والمروحة، وفتحات هواء المحرك.",
+     "If a bird hits the aircraft, land and inspect it before you fly again: the windshield, the leading edge of the wing and the strut, the propeller, and the air inlets of the engine."
+    ]
+   ],
+   "pat": [
+    [
+     "كمية الحركة {0} N·s",
+     "Momentum {0} N·s"
+    ],
+    [
+     "قوة متوسطة {0} kN",
+     "Average force {0} kN"
+    ],
+    [
+     "ضغط {0} MPa",
+     "Pressure {0} MPa"
+    ]
+   ],
+   "old": [
+    "الطاقة الحركية لطائر كتلته m يصطدم بالطائرة بسرعة نسبية v: E = ½ m v². تتغير بقوة مع السرعة (مربعها). وبسبب المدة القصيرة للتصادم Δt يبلغ متوسط القوة F ≈ m v / Δt، والضغط على الزجاج p = F / A حيث A مساحة التلامس.",
+    "تنص متطلبات الاعتماد على أن يتحمل الزجاج الأمامي طائراً كتلته نحو 1.8 كغم (4 رطل) بسرعة الإبحار دون اختراق، وتُختبر المحركات بطيور أخرى. الطيور غالباً ما تُصاب قرب الأرض حيث السرعة أقل وعددها أكبر، فتُراقب أنظمة المطار حركة الطيور.",
+    "القوة الفعلية تبلغ ذروة أعلى من المتوسط ثم تتراوح خلال التصادم. الاختبارات تقيس ذلك مباشرة وتُحدد قبول التصميم.",
+    "يُراعى أن تتحمل أي طائرة الاصطدام بالطائر على أجزاء مختلفة: زجاج، حافة الجناح، ذيل، ومحرك."
+   ]
+  },
+  "mnt:12": {
+   "en": [
+    [
+     "صاعقة تدخل من جناح السيسنا وتخرج من الذيل، وتحتها شريط من الجلد ملوّن حسب الحرارة، ومنحنى ارتفاع الحرارة مع سماكة الجلد لثلاث مواد",
+     "Lightning enters at the wing of the Cessna and leaves at the tail, below it a strip of skin coloured by temperature, and curves of the temperature rise against skin thickness for three materials"
+    ],
+    [
+     "إذا ضربت الصاعقة طائرة دخل التيار من نقطة، ومرّ عبر الجلد، وخرج من نقطة أخرى. جلد السيسنا ألمنيوم في معظمه، فيحمل التيار من الخارج. وتسخّن مقاومة الجلد المسار حسب مكامل الفعل ∫I²dt (بوحدة A²·s): ΔT = (AI · ρ_el) / (A_cs² · ρ_m · c) حيث A_cs مساحة مقطع المسار وρ_el المقاومية الكهربائية وρ_m c السعة الحرارية الحجمية.",
+     "If lightning strikes an aircraft, the current enters at one point, runs through the skin and leaves at another. The skin of the Cessna is mostly aluminium, so it carries the current on the outside. The resistance of the skin heats the path according to the action integral ∫I²dt (in A²·s): ΔT = (AI · ρ_el) / (A_cs² · ρ_m · c), where A_cs is the cross-section of the path, ρ_el the electrical resistivity and ρ_m c the heat capacity per volume."
+    ],
+    [
+     "الألمنيوم موصل جيد فتبقى ΔT صغيرة على طول المسار. وللمقارنة: الألياف الكربونية مقاوميتها أكبر بأكثر من 100 مرة، فترتفع حرارتها إلى مئات الدرجات أو أكثر، لذلك تُدمج شبكة نحاسية في سطح الأجزاء المركبة بالطائرات المصنوعة منها. والحرارة تتناسب عكسياً مع مربع السماكة. ومع هذا تبقى السيسنا بعيدة عن العواصف: دليل الطيارين الأمريكي AIM ينصح بالابتعاد 20 ميلاً على الأقل عن كل عاصفة رعدية شديدة، لأن البَرَد والاضطراب والبرق كلها خطر عليها.",
+     "Aluminium is a good conductor, so ΔT stays small along the path. For comparison: carbon fibre has a resistivity more than 100 times larger, so it heats by hundreds of degrees or more; that is why a copper mesh is built into the surface of composite parts on aircraft made of them. The temperature rise goes with the inverse square of the thickness. Even so, the Cessna stays away from storms: the American pilots' manual AIM advises keeping at least 20 miles from any severe thunderstorm, because hail, turbulence and lightning are all dangerous to it."
+    ],
+    [
+     "كربون بلا حماية",
+     "Carbon without protection"
+    ],
+    [
+     "كربون مع شبكة نحاسية",
+     "Carbon with copper mesh"
+    ],
+    [
+     "ألمنيوم بنصف السماكة",
+     "Aluminium, half as thick"
+    ],
+    [
+     "للمقارنة",
+     "For comparison"
+    ],
+    [
+     "للمقارنة: كربون بلا حماية",
+     "Compare: bare carbon"
+    ],
+    [
+     "للمقارنة: كربون مع نحاس",
+     "Compare: carbon with copper"
+    ],
+    [
+     "تسخين بسيط على المسار",
+     "Slight heating on the path"
+    ],
+    [
+     "التيار في الجلد",
+     "Current in the skin"
+    ],
+    [
+     "حساب مبسّط: يفترض تياراً منتظماً عبر المقطع ولا يحسب التبريد. وبعد الانصهار لا يصح الحساب، لذلك تقف القراءة عند 3,000 K. والسماكة وعرض المسار ومكامل الفعل أمثلة، وليست أرقام السيسنا.",
+     "A simplified calculation: it assumes an even current across the section and does not count cooling. Once the material melts the calculation no longer holds, so the reading stops at 3,000 K. The thickness, the width of the path and the action integral are examples, not the Cessna's numbers."
+    ],
+    [
+     "الحساب لا يشمل نقطة دخول الصاعقة ونقطة خروجها: هناك قد ينصهر المعدن وتبقى حفرة صغيرة أو ثقب. لذلك تُفحص الطائرة بعد كل ضربة قبل أن تطير ثانية.",
+     "The calculation does not cover the points where the lightning enters and leaves: there the metal may melt and leave a small pit or a hole. That is why the aircraft is inspected after every strike before it flies again."
+    ],
+    [
+     "وصلات ربط كهربائي تعبر مفصلات أسطح التحكم حتى يمر التيار فيها ولا يحرق المفصلة.",
+     "Bonding jumpers cross the hinges of the control surfaces so that the current runs through them and does not burn the hinge."
+    ]
+   ],
+   "pat": [],
+   "old": [
+    "الصاعقة تمر عبر جلد الطائرة وتخرج من نقطة أخرى. تسخّن مقاومة الجلد المسار حسب مكامل الفعل ∫I²dt (بوحدة A²·s): ΔT = (AI · ρ_el) / (A_cs² · ρ_m · c) حيث A_cs مساحة مقطع المسار وρ_el المقاومية الكهربائية وρ_m c السعة الحرارية الحجمية.",
+    "الألمنيوم موصل جيد فتبقى ΔT صغيرة. أما الألياف الكربونية فمقاوميتها أكبر بأكثر من 100 مرة، فترتفع حرارتها إلى مئات الدرجات وتحترق المادة المتماسكة، لذلك تُدمج شبكة نحاسية أو رقائق معدنية في سطح الأجزاء المركبة. وتؤثر السماكة أيضاً بمربعها.",
+    "نموذج أدياباتي: يتجاهل التبريد ويفترض تياراً منتظماً عبر المقطع، وهو أسوأ حالة. القيم تقريبية لتوضيح الاتجاه.",
+    "الحماية من الصواعق تشمل تأريضاً وأغطية وموزعات (diverters) وفحصاً بعد كل ضربة."
+   ]
+  },
+  "mnt:13": {
+   "en": [
+    [
+     "تعبئة خزان جناح السيسنا من مضخة: شحنات تسير في الخرطوم وتقل مع الزمن، وسلك ربط بين المضخة والطائرة، ومنحنى الشحنة الباقية مع توصيلية الوقود",
+     "Filling the wing tank of the Cessna from a pump: charges travel in the hose and fade with time, a bonding wire joins the pump and the aircraft, and a curve of the remaining charge against the conductivity of the fuel"
+    ],
+    [
+     "تُملأ السيسنا ببنزين الطيران 100LL من غطاء فوق كل جناح، وكل خزان يسع 28 غالوناً. حركة الوقود في الخرطوم والمرشح تولّد شحنة كهربائية ساكنة، ثم تتبدد الشحنة عبر الوقود نفسه بثابت زمني τ = ε₀ ε_r / σ، حيث ε₀ = 8.85×10⁻¹² F/m وε_r السماحية النسبية (نحو 2) وσ التوصيلية. والشحنة الباقية تتناقص أسّياً: q(t) = q₀ e^(−t/τ).",
+     "The Cessna is filled with 100LL aviation gasoline through a cap on top of each wing, and each tank holds 28 gallons. The movement of the fuel in the hose and the filter makes a static electric charge, which then drains away through the fuel itself with a time constant τ = ε₀ ε_r / σ, where ε₀ = 8.85×10⁻¹² F/m, ε_r is the relative permittivity (about 2) and σ the conductivity. The remaining charge falls exponentially: q(t) = q₀ e^(−t/τ)."
+    ],
+    [
+     "توصيلية الوقود النقي صغيرة جداً، فقد يصل τ إلى عشرات الثواني وتدخل الشحنة إلى الخزان مع الوقود. وإضافة مادة مبدّدة للشحنة ترفع التوصيلية فيقصر τ. والخطر شرارة بين الفوهة وفتحة الخزان، وهناك بخار البنزين. لذلك صِل سلك الربط من المضخة أو مركبة الوقود إلى الطائرة قبل فتح الغطاء، وأبقِ الفوهة ملامسة للفتحة أثناء التعبئة. جرّب فصل السلك وانظر إلى الفتحة.",
+     "The conductivity of pure fuel is very small, so τ can reach tens of seconds and the charge enters the tank with the fuel. Adding a static dissipator raises the conductivity, and τ becomes shorter. The danger is a spark between the nozzle and the filler opening, where there is gasoline vapour. So connect the bonding wire from the pump or the fuel truck to the aircraft before you open the cap, and keep the nozzle touching the opening while you fill. Try disconnecting the wire and look at the opening."
+    ],
+    [
+     "سلك الربط موصول",
+     "Bonding wire connected"
+    ],
+    [
+     "نسي سلك الربط",
+     "Forgot the bonding wire"
+    ],
+    [
+     "المضخة",
+     "Pump"
+    ],
+    [
+     "خزان الجناح",
+     "Wing tank"
+    ],
+    [
+     "سلك الربط",
+     "Bonding wire"
+    ],
+    [
+     "السلك موصول: لا فرق جهد",
+     "Wire connected: same potential"
+    ],
+    [
+     "بلا ربط: خطر شرارة",
+     "Not bonded: risk of a spark"
+    ],
+    [
+     "الشحنة الباقية %",
+     "Remaining charge %"
+    ],
+    [
+     "الشحنة الداخلة إلى الخزان",
+     "Charge entering the tank"
+    ],
+    [
+     "الربط الكهربائي",
+     "Electrical bonding"
+    ],
+    [
+     "موصول",
+     "Connected"
+    ],
+    [
+     "غير موصول: خطر شرارة",
+     "Not connected: risk of a spark"
+    ],
+    [
+     "التوصيلية وزمن البقاء أمثلة: لا رقم منشور لبنزين 100LL في مراجعنا، وحدود «عالية» و«متوسطة» و«منخفضة» لتقريب الفكرة فقط.",
+     "The conductivity and the time in the hose are examples: our references give no published number for 100LL gasoline, and the limits of “high”, “medium” and “low” are only there to give an idea."
+    ],
+    [
+     "سلك الربط يساوي الجهد بين الفوهة والطائرة، لكنه لا يزيل الشحنة من داخل الوقود، فتلك تحتاج إلى زمن. لذلك لا يُستعجل التدفق ولا يُحرَّك الخرطوم داخل الخزان.",
+     "The bonding wire makes the potential of the nozzle and the aircraft equal, but it does not remove the charge inside the fuel; that needs time. So the flow is not hurried and the hose is not moved about inside the tank."
+    ],
+    [
+     "ممنوع التدخين واللهب قرب التعبئة، والمفاتيح مطفأة. وبعدها يُعاد الغطاء ويُفصل السلك آخراً.",
+     "No smoking and no flames near the refuelling, and the switches are off. Afterwards the cap goes back on and the wire is disconnected last."
+    ],
+    [
+     "اعرض غطاء تعبئة الوقود",
+     "Show the fuel filler cap"
+    ]
+   ],
+   "pat": [
+    [
+     "الشحنة الباقية {0} %",
+     "Remaining charge {0} %"
+    ]
+   ],
+   "old": [
+    "تنتج حركة الوقود في الأنابيب والمرشحات شحنة كهربائية ساكنة. تتبدد الشحنة بتوصيلية الوقود بحسب ثابت زمني τ = ε₀ ε_r / σ، حيث ε₀ = 8.85×10⁻¹² F/m وε_r السماحية النسبية (نحو 2) وσ التوصيلية. الشحنة المتبقية تتناقص أسّياً: q(t) = q₀ e^(−t/τ).",
+    "وقود الطائرات النقي موصليته منخفضة جداً (أقل من 1 pS/m) فيصل τ إلى عشرات الثواني، فتتراكم شحنة قد تتسبب بشرارة داخل الخزان. تُضاف مادة مبدّدة للكهرباء الساكنة ترفع التوصيلية (50–600 pS/m) فيصبح τ جزءاً من الثانية. وتقتضي إجراءات التزود الربط الكهربائي بين الطائرة والمعدات لتجنب فرق الجهد.",
+    "النموذج يفترض شحنة متجانسة تتبدد بتوصيلية الوقود فقط، دون أثر التيارات الدوامية في الخزان.",
+    "معايير التزويد تشمل الربط والتأريض ونسب التدفق وحدوداً لإضافة المبدّد؛ هذا الدرس لتوضيح الفيزياء."
+   ]
   }
  }
 }

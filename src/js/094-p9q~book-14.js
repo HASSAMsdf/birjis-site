@@ -161,44 +161,48 @@ function fmtF(f){ return f>=1e6?nf(f/1e6,2)+" MHz":f>=1e3?nf(f/1e3,1)+" kHz":nf(
 /* ---- 7 ---- */
 LK("mnt",{
   ar:"الفحص بالموجات فوق الصوتية: السماكة والعيوب", en:"Ultrasonic thickness and flaw detection",
-  alt:"مجس فوق صوتي على قطعة معدنية وإشارة A-scan بنبضة أولية وصدى عيب وصدى الجدار الخلفي، ومنحنى طول الموجة مع التردد",
-  intro:["يرسل المجس نبضة فوق صوتية تنتقل في المعدن بسرعة v وتنعكس عند الجدار الخلفي أو عند عيب. الزمن بين الإرسال وعودة الصدى t يعطي المسافة: d = v t / 2. لذلك نعرف السماكة أو عمق العيب من زمن الصدى.",
-         "أصغر عيب يمكن كشفه نحو نصف طول الموجة λ = v / f، لذلك ترفع الترددات العالية الحساسية للعيوب الصغيرة لكنها تضعف أسرع داخل المعدن. وتوجد منطقة قريبة من المجس طولها N = D² f / (4 v) لا يعطي فيها الفحص قراءة موثوقة."],
-  ctl:[{k:"v",ar:"سرعة الصوت في المعدن",min:2000,max:6500,step:50,v:6320,f:v=>nf(v,0)+" m/s"},{k:"tm",ar:"زمن الصدى الخلفي",min:0.5,max:60,step:0.1,v:4.8,f:v=>nf(v,1)+" µs"},{k:"f",ar:"التردد",min:1,max:15,step:0.5,v:5,f:v=>nf(v,1)+" MHz"},{k:"Dp",ar:"قطر المجس",min:6,max:25,step:1,v:10,f:v=>nf(v,0)+" mm"}],
+  alt:"مجس فوق صوتي على جدار أنبوب من الخارج، وتحته شاشة A-scan فيها نبضة البداية وصدى عيب وصدى الجدار الخلفي، ومنحنى طول الموجة مع التردد",
+  intro:["دعامة الجناح في السيسنا أنبوب من الألمنيوم، والتآكل الذي يبدأ داخله لا تراه العين. المجس يقيس سماكة الجدار من الخارج: يرسل نبضة فوق صوتية تنتقل في المعدن بسرعة v وتنعكس عند الجدار الخلفي أو عند عيب. الزمن بين الإرسال وعودة الصدى t يعطي المسافة: d = v t / 2. فإذا قصر زمن الصدى الخلفي عن جدار سليم فقد رقّ الجدار.",
+         "أصغر عيب يمكن كشفه نحو نصف طول الموجة λ = v / f، لذلك ترفع الترددات العالية الحساسية للعيوب الصغيرة لكنها تضعف أسرع داخل المعدن. وفي المنطقة القريبة من المجس، وطولها N = D² f / (4 v)، تتذبذب قوة الموجة فلا يُعرف حجم العيب من قوة صداه. وصدى الجدار الرقيق قد يختفي أيضاً تحت نبضة البداية. لذلك تُفحص الجدران الرقيقة بمجس فيه وصلة تأخير، أو بمجس له بلورتان: واحدة ترسل وواحدة تستقبل."],
+  ctl:[{k:"v",ar:"سرعة الصوت في المعدن",min:2000,max:6500,step:10,v:6320,f:v=>nf(v,0)+" m/s"},{k:"tm",ar:"زمن الصدى الخلفي",min:0.3,max:6,step:0.1,v:1.2,f:v=>nf(v,1)+" µs"},{k:"f",ar:"التردد",min:1,max:15,step:0.5,v:10,f:v=>nf(v,1)+" MHz"},{k:"Dp",ar:"قطر المجس",min:3,max:15,step:1,v:6,f:v=>nf(v,0)+" mm"}],
   tog:[{k:"fl",ar:"وجود عيب",v:true}],
-  pre:[{ar:"ألمنيوم",set:{v:6320}},{ar:"فولاذ",set:{v:5900}},{ar:"تيتانيوم",set:{v:6100}}],
-  calc(st){ st.d=st.v*st.tm*1e-6/2*1000; st.lam=st.v/(st.f*1e6)*1000; st.fm=st.lam/2; st.nf=st.Dp*st.Dp*st.f*1e6/(4*st.v)/1000*1000/1000; st.nf=(st.Dp*1e-3)**2*st.f*1e6/(4*st.v)*1000; st.fd=st.d*0.42; st.tf=st.fd*2/st.v*1e3; st.lm=f=>st.v/(f*1e6)*1000; },
-  scene(g,r,st,C){ const x0=r.x+r.w*0.1, w=r.w*0.55, y0=r.y+r.h*0.28, H=r.h*0.4; g.fillStyle=mixC(C.panel,C.struct,0.55); g.strokeStyle=C.ink; g.lineWidth=1.4; g.fillRect(x0,y0,w,H); g.strokeRect(x0,y0,w,H); const px=x0+w*0.3; g.fillStyle=mixC(C.panel,C.power,0.8); g.fillRect(px-st.Dp*1.1,y0-18,st.Dp*2.2,16); g.strokeRect(px-st.Dp*1.1,y0-18,st.Dp*2.2,16);
-    if(st.fl){ g.fillStyle=C.ink; g.beginPath(); g.ellipse(px+10,y0+H*0.42,9,4,0,0,Math.PI*2); g.fill(); }
-    const ph=(st.t*0.5)%1; for(let i=0;i<3;i++){ const f=(ph+i*0.15)%1; g.strokeStyle=mixC(C.panel,C.hyd,0.9-i*0.25); g.lineWidth=2; g.beginPath(); g.moveTo(px-14,y0+H*f); g.lineTo(px+14,y0+H*f); g.stroke(); }
-    const ax=r.x+r.w*0.7, aw=r.w*0.26, ay=r.y+r.h*0.7, ah=r.h*0.4; lline(g,[[ax,ay],[ax+aw,ay]],C.ink,1.4); const T=st.tm*1.15, X=t=>ax+aw*t/T, pulse=(t0,a,c)=>lline(g,[[X(t0-0.15),ay],[X(t0-0.08),ay-ah*a],[X(t0),ay+ah*a*0.5],[X(t0+0.08),ay-ah*a*0.3],[X(t0+0.15),ay]],c,1.8); pulse(0.2,0.9,C.ink); if(st.fl) pulse(st.tf,0.5,C.power); pulse(st.tm,0.8,C.hyd); ltx(g,"A-scan",ax+aw/2,ay+14,{s:11,m:true,c:C.muted});
-    ltx(g,"d = v t / 2 = "+nf(st.d,2)+" mm",r.x+r.w*0.5,r.y+r.h*0.1,{s:15,w:700,m:true}); ltx(g,"λ = "+nf(st.lam,2)+" mm  ·  أصغر عيب ≈ "+nf(st.fm,2)+" mm  ·  المنطقة القريبة "+nf(st.nf,1)+" mm",r.x+r.w*0.5,r.y+r.h*0.92,{s:11,rtl:true,c:C.muted}); },
-  plot(st){ return {x:[1,15],y:[0,Math.max(1,st.lm(1))*1.05],xl:"التردد MHz",yl:"طول الموجة mm",curves:[{f:st.lm,c:"hyd"}],dots:[{x:st.f,y:st.lam,c:"power"}]}; },
+  pre:[{ar:"جدار ألمنيوم سليم",set:{v:6320,tm:1.2,fl:false}},{ar:"رقّقه التآكل من الداخل",set:{v:6320,tm:0.8,fl:false}},{ar:"فولاذ فيه عيب",set:{v:5900,tm:1.2,fl:true}}],
+  calc(st){ st.d=st.v*st.tm*1e-6/2*1000; st.lam=st.v/(st.f*1e6)*1000; st.fm=st.lam/2; st.nf=(st.Dp*1e-3)**2*st.f*1e6/(4*st.v)*1000; st.fd=st.d*0.42; st.tf=st.fd*2/st.v*1e3; st.lm=f=>st.v/(f*1e6)*1000; },
+  scene(g,r,st,C){ const x0=r.x+r.w*0.06, w=r.w*0.88, y0=r.y+r.h*0.3, H=clamp(8+st.d*5,11,r.h*0.24), px=x0+w*0.4, pw=clamp(st.Dp*3.2,10,48); g.strokeStyle=C.ink; g.lineWidth=1.4; g.fillStyle=mixC(C.panel,C.struct,0.55); g.fillRect(x0,y0,w,H); lline(g,[[x0,y0],[x0+w,y0]],C.ink,1.4); lline(g,[[x0,y0+H],[x0+w,y0+H]],C.hyd,2);
+    g.fillStyle=mixC(C.panel,C.power,0.8); g.fillRect(px-pw/2,y0-15,pw,13); g.strokeRect(px-pw/2,y0-15,pw,13); ltx(g,"مجس",px-pw/2-6,y0-9,{s:10,rtl:true,a:"right",c:C.muted});
+    if(st.fl){ g.fillStyle=C.power; g.beginPath(); g.ellipse(px+6,y0+H*0.42,9,2.4,0,0,Math.PI*2); g.fill(); }
+    const ph=(st.t*0.5)%1; for(let i=0;i<3;i++){ const q=((ph+i*0.13)%1)*2, f=q<1?q:2-q; lline(g,[[px-pw*0.4,y0+H*f],[px+pw*0.4,y0+H*f]],C.ctrl,1.6-i*0.4); }
+    const ax=x0, aw=w, ay=r.y+r.h*0.8, ah=r.h*0.17, T=st.tm<0.7?1:st.tm<=1.7?2:7, X=t=>ax+aw*(t/T*0.94+0.04), pulse=(t0,a,c)=>{ const x=X(t0); lline(g,[[x-5,ay],[x-2.5,ay-ah*a],[x,ay+ah*a*0.1],[x+2.5,ay-ah*a*0.3],[x+5,ay]],c,1.8); };
+    lline(g,[[ax,ay],[ax+aw,ay]],C.ink,1.2); pulse(0,1,C.ink); if(st.fl) pulse(st.tf,0.5,C.power); pulse(st.tm,0.8,C.hyd); if(st.fl) ltx(g,"عيب",X(st.tf)+2,ay-ah*0.5-9,{s:10,rtl:true,c:C.power}); ltx(g,"الجدار الخلفي",Math.min(X(st.tm)+8,ax+aw-34),ay-ah*0.8-(st.fl?20:10),{s:10,rtl:true,c:C.hyd}); ltx(g,"0",X(0),ay+13,{s:9,m:true,c:C.muted}); ltx(g,T+" µs",X(T)-8,ay+13,{s:9,m:true,c:C.muted}); ltx(g,"A-scan",ax+aw/2,ay+13,{s:10,m:true,c:C.muted});
+    ltx(g,"d = v t / 2 = "+nf(st.d,2)+" mm",r.x+r.w*0.5,r.y+r.h*0.05,{s:14,w:700,m:true}); ltx(g,"أصغر عيب: "+nf(st.fm,2)+" mm",r.x+r.w*0.5,r.y+r.h*0.135,{s:11,rtl:true,c:C.muted}); ltx(g,"المنطقة القريبة: "+nf(st.nf,1)+" mm",r.x+r.w*0.5,r.y+r.h*0.955,{s:12,w:600,rtl:true,c:st.d<st.nf?C.power:C.muted}); },
+  plot(st){ return {x:[1,15.8],xt:[5,10,15],y:[0,Math.max(1,st.lm(1))*1.05],xl:"التردد MHz",yl:"طول الموجة mm",curves:[{f:st.lm,c:"hyd"}],dots:[{x:st.f,y:st.lam,c:"power"}]}; },
   ro(st){ return [["السماكة",nf(st.d,2)+" mm"],["طول الموجة",nf(st.lam,2)+" mm"],["أصغر عيب تقريباً",nf(st.fm,2)+" mm"],["المنطقة القريبة",nf(st.nf,1)+" mm"],["عمق العيب (إن وُجد)",st.fl?nf(st.fd,1)+" mm":"—"]]; },
   eq:["d = v t / 2","λ = v / f","N = D² f / (4 v)","أصغر عيب ≈ λ / 2"],
-  note:["السرعات المعتمدة للمعدن تؤخذ من المعايرة على كتلة مرجعية بسماكة معروفة، ولا ثقة بالجداول وحدها.","في الواقع تُضاف مادة اقتران (جل) بين المجس والسطح لتنتقل الموجة بلا هواء."],
-  quiz:[{q:"زمن الصدى 5 µs في ألمنيوم (6320 m/s) يعطي سماكة نحو:",o:["15.8 mm","31.6 mm","7.9 mm"],a:0,why:"d = v t / 2."},
+  note:["زمن الصدى والسماكة هنا مثال، وليسا قياس دعامة السيسنا. السماكة الدنيا المقبولة ومكان القياس من دليل صيانة الطائرة.","سرعة الصوت في المعدن تؤخذ من معايرة على كتلة مرجعية بسماكة معروفة، لا من الجداول وحدها. ويظهر رقم المنطقة القريبة بالأحمر عندما يكون الجدار أرقّ منها.","تُضاف مادة اقتران (جل) بين المجس والسطح لتنتقل الموجة بلا هواء."],
+  quiz:[{q:"زمن الصدى 1 µs في ألمنيوم (6320 m/s) يعطي سماكة نحو:",o:["3.2 mm","6.3 mm","1.6 mm"],a:0,why:"d = v t / 2."},
         {q:"رفع التردد يجعل أصغر عيب مرئي:",o:["أصغر","أكبر","كما هو"],a:0,why:"λ أقل."}],
+  show:{ar:"اعرض دعامة الجناح على الطائرة",c7:["wing_strut"]},
   ref:"الموضوع: الفحص بالموجات فوق الصوتية (Ultrasonic Testing)."
 });
 /* ---- 8 ---- */
 LK("mnt",{
   ar:"السائل المتغلغل: الخاصية الشعرية داخل الشق", en:"Penetrant inspection and capillary action",
   alt:"شق ضيق في سطح معدني يتغلغل فيه سائل ملوّن بالخاصية الشعرية، ومنحنى زمن التغلغل مع عرض الشق",
-  intro:["الفحص بالسائل المتغلغل يكشف الشقوق السطحية: نغطي السطح بسائل ملوّن منخفض التوتر السطحي، فيدخل الشقوق بقوة شعرية ضغطها p = 2γ cos θ / w (لشق عرضه w). كلما ضاق الشق قوي الضغط، لكن يطول زمن الوصول لعمق معين.",
+  intro:["مروحة السيسنا من الألمنيوم، والألمنيوم لا يتمغنط، فلا ينفع معه الفحص بالجسيمات المغناطيسية. إذا اشتبه الفني بشق في الشفرة استعمل السائل المتغلغل، وهذا ما يقوله المرجع العام AC 43.13-1B عن مراوح الألمنيوم. نغطي السطح بسائل ملوّن منخفض التوتر السطحي، فيدخل الشقوق السطحية بقوة شعرية ضغطها p = 2γ cos θ / w (لشق عرضه w). كلما ضاق الشق قوي الضغط، لكن يطول زمن الوصول لعمق معين.",
          "زمن ملء شق بعمق L يعطيه قانون لوكاس–واشبورن للشق المستوي: t = 3 η L² / (γ w cos θ) حيث η لزوجة السائل. من أجل الكشف يُترك السائل على السطح زمناً (زمن المكث) ثم يُمسح السطح ويُرش مظهر يسحب السائل المخزون في الشق فتظهر علامة ملوّنة."],
   ctl:[{k:"w",ar:"عرض الشق",min:0.5,max:50,step:0.5,v:5,f:v=>nf(v,1)+" µm"},{k:"L",ar:"عمق الشق",min:0.2,max:5,step:0.1,v:2,f:v=>nf(v,1)+" mm"},{k:"ga",ar:"التوتر السطحي",min:20,max:40,step:1,v:28,f:v=>nf(v,0)+" mN/m"},{k:"th",ar:"زاوية التماس",min:0,max:60,step:1,v:10,f:v=>nf(v,0)+"°"},{k:"et",ar:"اللزوجة",min:2,max:20,step:0.5,v:6,f:v=>nf(v,1)+" mPa·s"}],
   pre:[{ar:"شق دقيق",set:{w:1}},{ar:"شق عريض",set:{w:40}}],
   calc(st){ const c=Math.cos(st.th*D2R); st.pc=2*st.ga*1e-3*c/(st.w*1e-6)/1000; st.twf=w=>3*st.et*1e-3*Math.pow(st.L*1e-3,2)/(st.ga*1e-3*w*1e-6*c); st.tw=st.twf(st.w); },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, y0=r.y+r.h*0.22, H=r.h*0.5, W=r.w*0.5, cw=clamp(st.w*0.9,3,26), cyc=Math.max(0.6,Math.min(6,st.tw*3)), ph=((st.t*0.6)%(cyc+1.2)), fr=clamp(ph/cyc,0,1); g.fillStyle=mixC(C.panel,C.struct,0.55); g.strokeStyle=C.ink; g.lineWidth=1.4; g.fillRect(cx-W/2,y0,W/2-cw/2,H); g.fillRect(cx+cw/2,y0,W/2-cw/2,H); g.strokeRect(cx-W/2,y0,W,H);
-    g.fillStyle=mixC(C.panel,C.power,0.75); g.fillRect(cx-cw/2,y0,cw,H*fr); g.fillRect(cx-W/2,y0-6,W,6); ltx(g,"سائل متغلغل",cx+W/2+8,y0-4,{s:11,rtl:true,a:"left",c:C.power}); lline(g,[[cx-cw/2,y0+H+10],[cx+cw/2,y0+H+10]],C.muted,1.2); ltx(g,nf(st.w,1)+" µm",cx,y0+H+24,{s:11,m:true}); lline(g,[[cx+W/2+8,y0],[cx+W/2+8,y0+H*fr]],C.hyd,2); ltx(g,nf(st.L*fr,2)+" mm",cx+W/2+14,y0+H*fr/2,{s:11,m:true,a:"left",c:C.hyd});
-    ltx(g,"ضغط شعري "+nf(st.pc,1)+" kPa",r.x+r.w*0.5,r.y+r.h*0.07,{s:14,w:700,rtl:true}); ltx(g,"زمن الملء "+(st.tw<60?nf(st.tw,2)+" s":nf(st.tw/60,1)+" min"),r.x+r.w*0.5,r.y+r.h*0.93,{s:13,w:700,rtl:true,c:st.tw>120?C.power:C.ink}); },
-  plot(st){ return {x:[0.5,50],y:[0.01,3000],log:true,xl:"عرض الشق µm",yl:"زمن الملء s",curves:[{f:st.twf,c:"hyd"}],hl:[{y:600,c:"muted",t:"10 min"}],dots:[{x:st.w,y:st.tw,c:"power"}]}; },
+  scene(g,r,st,C){ const cx=r.x+r.w*0.36, y0=r.y+r.h*0.24, H=r.h*0.48, W=r.w*0.6, cw=clamp(st.w*0.9,3,26), cyc=Math.max(0.6,Math.min(6,st.tw*3)), ph=((st.t*0.6)%(cyc+1.2)), fr=clamp(ph/cyc,0,1); g.fillStyle=mixC(C.panel,C.struct,0.55); g.strokeStyle=C.ink; g.lineWidth=1.4; g.fillRect(cx-W/2,y0,W/2-cw/2,H); g.fillRect(cx+cw/2,y0,W/2-cw/2,H); g.strokeRect(cx-W/2,y0,W,H);
+    g.fillStyle=mixC(C.panel,C.power,0.75); g.fillRect(cx-cw/2,y0,cw,H*fr); g.fillRect(cx-W/2,y0-6,W,6); ltx(g,"سائل متغلغل",cx,y0-17,{s:11,rtl:true,c:C.power}); lline(g,[[cx-cw/2,y0+H+10],[cx+cw/2,y0+H+10]],C.muted,1.2); ltx(g,nf(st.w,1)+" µm",cx,y0+H+22,{s:11,m:true}); lline(g,[[cx+W/2+8,y0],[cx+W/2+8,y0+H*fr]],C.hyd,2); ltx(g,nf(st.L*fr,2)+" mm",cx+W/2+13,y0+Math.max(H*fr/2,6),{s:10,m:true,a:"left",c:C.hyd});
+    ltx(g,"ضغط شعري "+nf(st.pc,1)+" kPa",r.x+r.w*0.5,r.y+r.h*0.06,{s:14,w:700,rtl:true}); ltx(g,"زمن الملء "+(st.tw<60?nf(st.tw,2)+" s":nf(st.tw/60,1)+" min"),r.x+r.w*0.5,r.y+r.h*0.94,{s:13,w:700,rtl:true,c:st.tw>120?C.power:C.ink}); },
+  plot(st){ return {x:[0.5,52],xt:[10,30,50],y:[0.01,3000],yt:[0.01,1,100],yf:v=>v<1?"0.01":nf(v,0),log:true,xl:"عرض الشق µm",yl:"زمن الملء s",curves:[{f:st.twf,c:"hyd"}],hl:[{y:600,c:"muted",t:"10 min"}],dots:[{x:st.w,y:st.tw,c:"power"}]}; },
   ro(st){ return [["الضغط الشعري",nf(st.pc,1)+" kPa"],["زمن ملء "+nf(st.L,1)+" mm",st.tw<60?nf(st.tw,2)+" s":nf(st.tw/60,1)+" min"],["زاوية التماس",nf(st.th,0)+"°"],["لزوجة السائل",nf(st.et,1)+" mPa·s"]]; },
   eq:["p = 2 γ cos θ / w","t = 3 η L² / (γ w cos θ)"],
-  note:["القانون للشق المستوي المثالي ويفترض سطحاً نظيفاً ومبللاً. الشقوق الحقيقية متعرجة ومعبأة بالأوساخ فيطول الزمن كثيراً.","التنظيف قبل الفحص وزمن المكث ونوع المظهر تحددها إجراءات الفحص المعتمدة، لا هذه الحسبة."],
+  note:["القانون للشق المستوي المثالي ويفترض سطحاً نظيفاً ومبللاً. الشقوق الحقيقية متعرجة ومعبأة بالأوساخ فيطول الزمن كثيراً.","خط 10 دقائق على المنحنى للمقارنة فقط. التنظيف قبل الفحص وزمن المكث ونوع المظهر تحددها تعليمات صانع السائل ودليل صيانة الطائرة، لا هذه الحسبة."],
   quiz:[{q:"شق أضيق يعطي ضغطاً شعرياً:",o:["أكبر","أقل","كما هو"],a:0,why:"p ∝ 1/w."},
         {q:"لماذا يختلف زمن الملء مع العمق؟",o:["لأنه يتناسب مع مربع العمق","خطياً","لا يختلف"],a:0,why:"t ∝ L²."}],
+  show:{ar:"اعرض المروحة على الطائرة",c7:["propeller"]},
   ref:"الموضوع: الفحص بالسوائل المتغلغلة (Liquid Penetrant Testing)."
 });
 /* ---- 9 ---- */

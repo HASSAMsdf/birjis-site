@@ -1,22 +1,26 @@
 /* ---------- Book 14: Maintenance Engineering and Reliability (2/3): redundancy, impact, lightning, fluids, trends ---------- */
 const mnC=(n,k)=>{ let r=1; for(let i=1;i<=k;i++) r=r*(n-k+i)/i; return r; };
 /* ---- 10 ---- */
+/* the Cessna: 2 magnetos and 2 plugs in each cylinder (ignition.magnetos, ignition.plugs_per_cylinder), one alternator (elec.alternator), a standby battery
+   for the essential bus only, 30 min at least (elec.stby_batt_min). The reliability of one unit is an example: no source gives it */
 LK("mnt",{
   ar:"الازدواجية: كم نظاماً نحتاج؟", en:"Redundancy: k-out-of-n reliability",
-  alt:"مجموعة من الأنظمة المتوازية يلزم عمل k منها، مع موثوقية كل نظام، ومنحنى موثوقية المجموعة مع موثوقية المكوّن",
-  intro:["الأنظمة الحرجة في الطائرة مزدوجة أو ثلاثية: ثلاثة أنظمة هيدروليكية، وعدة مولّدات كهربائية. إذا كانت موثوقية كل نظام p وكان يلزم عمل k على الأقل من n، فموثوقية المجموعة R = Σ_{i=k}^{n} C(n,i) pⁱ (1−p)^{n−i}.",
-         "عندما يلزم نظام واحد من اثنين (k = 1، n = 2) تصبح R = 1 − (1−p)²، وتتحسن الموثوقية بنسبة كبيرة. أما إن لزم عمل الكل (k = n) فتنخفض الموثوقية إلى pⁿ. التقدير يفترض استقلال الأعطال، فلو شاركت الأنظمة سبباً واحداً (تلوث وقود مشترك مثلاً) لا ينطبق الحساب."],
-  ctl:[{k:"p",ar:"موثوقية النظام الواحد",min:0.9,max:0.999,step:0.001,v:0.98,f:v=>nf(v*100,1)+" %"},{k:"n",ar:"عدد الأنظمة n",min:1,max:5,step:1,v:3,f:v=>nf(v,0)},{k:"kk",ar:"المطلوب عمله k",min:1,max:5,step:1,v:2,f:v=>nf(v,0)}],
-  pre:[{ar:"1 من 2",set:{n:2,kk:1}},{ar:"2 من 3",set:{n:3,kk:2}},{ar:"الكل مطلوب",set:{n:3,kk:3}}],
-  calc(st){ st.k2=Math.min(st.kk,st.n); st.rs=(p,n,k)=>{ let s=0; for(let i=k;i<=n;i++) s+=mnC(n,i)*Math.pow(p,i)*Math.pow(1-p,n-i); return s; }; st.R=st.rs(st.p,st.n,st.k2); st.F=1-st.R; st.imp=(1-st.p)/Math.max(st.F,1e-15); },
-  scene(g,r,st,C){ const y=r.y+r.h*0.42, n=st.n, bw=Math.min(70,r.w*0.7/n-12), x0=r.x+r.w*0.5-(n*(bw+12))/2+6, ph=Math.floor((st.t*1.2)%8); const rng=i=>Math.abs(Math.sin((ph+1)*12.9898+i*78.233)*43758.5453)%1; let ok=0; for(let i=0;i<n;i++){ const up=rng(i)<st.p||ph%3!==0; if(up) ok++; const x=x0+i*(bw+12); g.fillStyle=up?mixC(C.panel,C.hyd,0.55):mixC(C.panel,C.power,0.6); g.fillRect(x,y,bw,bw*0.7); g.strokeStyle=C.ink; g.lineWidth=1.4; g.strokeRect(x,y,bw,bw*0.7); ltx(g,up?"يعمل":"عطل",x+bw/2,y+bw*0.35,{s:12,w:700,rtl:true}); ltx(g,nf(st.p*100,1)+"%",x+bw/2,y-12,{s:10,m:true,c:C.muted}); }
-    ltx(g,"المطلوب عمل "+st.k2+" من "+n,r.x+r.w*0.5,r.y+r.h*0.14,{s:15,w:700,rtl:true}); ltx(g,"موثوقية المجموعة "+nf(st.R*100,3)+" %",r.x+r.w*0.5,r.y+r.h*0.76,{s:14,w:700,rtl:true,c:C.hyd}); ltx(g,"احتمال الفشل "+sci(st.F,2)+"  ·  تحسّن "+nf(st.imp,0)+" ×",r.x+r.w*0.5,r.y+r.h*0.88,{s:12,rtl:true,c:C.muted}); },
-  plot(st){ return {x:[0.9,0.999],y:[0.7,1.0005],xl:"موثوقية المكوّن",yl:"موثوقية المجموعة",curves:[{f:p=>p,c:"muted",dash:[4,3]},{f:p=>st.rs(p,st.n,st.k2),c:"hyd"},{f:p=>Math.pow(p,st.n),c:"power",dash:[2,3]}],leg:[{c:"muted",t:"نظام واحد",dash:[4,3]},{c:"hyd",t:"الحالي"},{c:"power",t:"الكل مطلوب",dash:[2,3]}],dots:[{x:st.p,y:st.R,c:"hyd"}]}; },
-  ro(st){ return [["موثوقية المجموعة",nf(st.R*100,4)+" %"],["احتمال الفشل",sci(st.F,2)],["مقارنة بنظام واحد",nf(st.imp,0)+" ×"],["احتمال الفشل لنظام واحد",sci(1-st.p,2)]]; },
+  alt:"مجموعة من الأنظمة المتوازية يلزم عمل k منها، تتعطل واحداً بعد الآخر، ومنحنى موثوقية المجموعة مع موثوقية المكوّن",
+  intro:["محرك السيسنا مثال جاهز: فيه مغناطيسان، ولكل أسطوانة شمعتان، يغذي كل مغناطيس واحدة منهما. فإذا تعطل مغناطيس أكمل الآخر. ومضخة الوقود التي يديرها المحرك معها مضخة كهربائية احتياطية. إذا كانت موثوقية كل نظام p وكان يلزم عمل k على الأقل من n، فموثوقية المجموعة R = Σ_{i=k}^{n} C(n,i) pⁱ (1−p)^{n−i}.",
+         "عندما يكفي نظام واحد من اثنين (k = 1، n = 2) تصبح R = 1 − (1−p)²، فيقل احتمال الفشل كثيراً. أما إن لزم عمل الكل (k = n) فتنزل الموثوقية إلى pⁿ، أي أقل من نظام واحد. والحساب يفترض أعطالاً مستقلة: الماء في الوقود يوقف المحرك مهما كان عدد المغانيط والمضخات، والمحرك نفسه واحد. لذلك يتدرب الطالب على الهبوط بلا محرك."],
+  ctl:[{k:"p",ar:"موثوقية النظام الواحد",min:0.9,max:0.999,step:0.001,v:0.98,f:v=>nf(v*100,1)+" %"},{k:"n",ar:"عدد الأنظمة n",min:1,max:5,step:1,v:2,f:v=>nf(v,0)},{k:"kk",ar:"المطلوب عمله k",min:1,max:5,step:1,v:1,f:v=>nf(v,0)}],
+  pre:[{ar:"1 من 2: مغناطيسان",set:{n:2,kk:1}},{ar:"2 من 3",set:{n:3,kk:2}},{ar:"الكل مطلوب",set:{n:3,kk:3}}],
+  calc(st){ st.k2=Math.min(st.kk,st.n); st.rs=(p,n,k)=>{ let s=0; for(let i=k;i<=n;i++) s+=mnC(n,i)*Math.pow(p,i)*Math.pow(1-p,n-i); return s; }; st.R=st.rs(st.p,st.n,st.k2); st.F=1-st.R; const q=(1-st.p)/Math.max(st.F,1e-15), t=v=>nf(v,v<10?1:0); st.cmp=Math.abs(q-1)<0.02?"نفسه":q>1?"أقل "+t(q)+" مرة":"أكثر "+t(1/q)+" مرة"; },
+  scene(g,r,st,C){ const n=st.n, gap=8, bw=Math.min(62,(r.w*0.92-gap*(n-1))/n), bh=Math.min(bw*0.8,r.h*0.17), x0=r.x+r.w*0.5-(n*bw+gap*(n-1))/2, y=r.y+r.h*0.24, dn=Math.floor(st.t/2.2+1)%(n+1), up=n-dn>=st.k2; g.lineWidth=1.4; for(let i=0;i<n;i++){ const ok=i>=dn, x=x0+i*(bw+gap); g.fillStyle=ok?mixC(C.panel,C.hyd,0.55):mixC(C.panel,C.power,0.6); g.fillRect(x,y,bw,bh); g.strokeStyle=C.ink; g.strokeRect(x,y,bw,bh); if(n>3){ const m=bh*0.2, X=x+bw/2, Y=y+bh/2; if(ok) lline(g,[[X-m*1.2,Y],[X-m*0.3,Y+m*0.9],[X+m*1.3,Y-m]],C.ink,2.2); else { lline(g,[[X-m,Y-m],[X+m,Y+m]],C.ink,2.2); lline(g,[[X-m,Y+m],[X+m,Y-m]],C.ink,2.2); } } else ltx(g,ok?"يعمل":"عطل",x+bw/2,y+bh/2,{s:12,w:700,rtl:true}); ltx(g,nf(st.p*100,1)+"%",x+bw/2,y-9,{s:n>3?9:10,m:true,c:C.muted}); }
+    ltx(g,"المطلوب عمل "+st.k2+" من "+n,r.x+r.w*0.5,r.y+r.h*0.06,{s:15,w:700,rtl:true}); ltx(g,"تعطل "+dn+" من "+n,r.x+r.w*0.5,r.y+r.h*0.49,{s:11,rtl:true,c:C.muted}); ltx(g,up?"المجموعة تعمل":"المجموعة توقفت",r.x+r.w*0.5,r.y+r.h*0.57,{s:13,w:700,rtl:true,c:up?C.hyd:C.power});
+    ltx(g,"موثوقية المجموعة",r.x+r.w*0.5,r.y+r.h*0.7,{s:11,rtl:true,c:C.muted}); ltx(g,nf(st.R*100,3)+" %",r.x+r.w*0.5,r.y+r.h*0.775,{s:14,w:700,m:true,c:C.hyd}); ltx(g,"احتمال الفشل",r.x+r.w*0.5,r.y+r.h*0.875,{s:11,rtl:true,c:C.muted}); ltx(g,sci(st.F,2),r.x+r.w*0.5,r.y+r.h*0.95,{s:14,w:700,m:true}); },
+  plot(st){ return {x:[0.9,1.005],xt:[0.9,0.95,1],y:[0.55,1.0005],yt:[0.6,0.7,0.8,0.9,1],xl:"موثوقية المكوّن",yl:"موثوقية المجموعة",curves:[{f:p=>p,c:"muted",dash:[4,3],x:[0.9,1]},{f:p=>st.rs(p,st.n,st.k2),c:"hyd",x:[0.9,1]},{f:p=>Math.pow(p,st.n),c:"power",dash:[2,3],x:[0.9,1]}],dots:[{x:st.p,y:st.R,c:"hyd"}]}; },
+  ro(st){ return [["موثوقية المجموعة",nf(st.R*100,4)+" %"],["احتمال الفشل",sci(st.F,2)],["احتمال الفشل لنظام واحد",sci(1-st.p,2)],["الفشل مقارنة بنظام واحد",st.cmp]]; },
   eq:["R = Σ_{i=k}^{n} C(n,i) pⁱ (1−p)^{n−i}","1 من 2: R = 1 − (1 − p)²","الكل: R = pⁿ"],
-  note:["نفترض أعطالاً مستقلة. الأعطال ذات السبب المشترك تحتاج تصميماً يعزل الأنظمة عن بعضها (فصل مسارات الأنابيب والأسلاك).","الموثوقية تُقاس هنا لكل رحلة؛ مقاييس السلامة الحقيقية أعمق وأدق."],
+  note:["على المنحنى: الأخضر الترتيب الحالي، والرمادي نظام واحد، والأحمر عندما يلزم عمل الكل. وموثوقية النظام الواحد هنا مثال لكل رحلة، وليست رقماً منشوراً لقطعة في السيسنا.","كهرباء السيسنا بنفس الفكرة: مولد واحد، وإذا توقف تغذي البطارية الرئيسية الأحمال، وإذا توقفت هي أيضاً تغذي البطارية الاحتياطية الأجهزة الأساسية وحدها 30 دقيقة على الأقل.","الازدواجية تنفع إذا عرفت أن الاثنين سليمان. لذلك يُفحص كل مغناطيس وحده قبل الإقلاع."],
   quiz:[{q:"أي ترتيب أعلى موثوقية؟",o:["1 من 3","3 من 3","2 من 2"],a:0,why:"يكفي نظام واحد من ثلاثة."},
         {q:"عند p = 0.99، 1 من 2 يعطي احتمال فشل:",o:["10⁻⁴","10⁻²","10⁻⁶"],a:0,why:"(1−p)² = 10⁻⁴."}],
+  show:{ar:"اعرض المغناطيسين على الطائرة",c7:["magnetos"]},
   ref:"الموضوع: الموثوقية والتكرار (Redundancy and Reliability)."
 });
 /* ---- 11 ---- */
@@ -39,67 +43,81 @@ LK("mnt",{
   ref:"الموضوع: سياسات الاستبدال المثلى (Age Replacement Policy)."
 });
 /* ---- 12 ---- */
+/* speeds: speed.va_2550, speed.vno, speed.vne (KIAS). Birds: FAA AIM 7-5-1 and 7-5-2 (over 90 % of the reported strikes at or below 3,000 ft AGL; climb).
+   The 4 lb windshield bird is a rule for transport aircraft (14 CFR 25.775), not for this one */
+const mnVA=105, mnVNO=129, mnS=(v,d)=>nf(v,Math.abs(v)<1?2:d);
 LK("mnt",{
   ar:"ضربة الطيور: الطاقة والقوة على الزجاج", en:"Bird strike energy and impact force",
-  alt:"طائر يصطدم بزجاج أمامي ويضغطه، ومنحنى طاقة الاصطدام مع السرعة لكتل مختلفة للطيور",
-  intro:["الطاقة الحركية لطائر كتلته m يصطدم بالطائرة بسرعة نسبية v: E = ½ m v². تتغير بقوة مع السرعة (مربعها). وبسبب المدة القصيرة للتصادم Δt يبلغ متوسط القوة F ≈ m v / Δt، والضغط على الزجاج p = F / A حيث A مساحة التلامس.",
-         "تنص متطلبات الاعتماد على أن يتحمل الزجاج الأمامي طائراً كتلته نحو 1.8 كغم (4 رطل) بسرعة الإبحار دون اختراق، وتُختبر المحركات بطيور أخرى. الطيور غالباً ما تُصاب قرب الأرض حيث السرعة أقل وعددها أكبر، فتُراقب أنظمة المطار حركة الطيور."],
-  ctl:[{k:"mb",ar:"كتلة الطائر",min:0.1,max:4,step:0.1,v:1.8,f:v=>nf(v,1)+" kg"},{k:"V",ar:"السرعة النسبية",min:100,max:400,step:5,v:250,f:v=>nf(v,0)+" kt"},{k:"dt",ar:"مدة التصادم",min:1,max:12,step:0.5,v:4,f:v=>nf(v,1)+" ms"},{k:"A",ar:"مساحة التلامس",min:50,max:300,step:10,v:120,f:v=>nf(v,0)+" cm²"}],
-  pre:[{ar:"طائر صغير",set:{mb:0.4}},{ar:"طائر 1.8 kg",set:{mb:1.8}},{ar:"طائر كبير سريع",set:{mb:3.6,V:300}}],
-  calc(st){ const v=st.V/KT; st.E=0.5*st.mb*v*v; st.J=st.mb*v; st.F=st.J/(st.dt*1e-3); st.p=st.F/(st.A*1e-4)/1e6; st.ef=(m,V)=>0.5*m*Math.pow(V/KT,2)/1000; st.Ek=st.E/1000; },
-  scene(g,r,st,C){ const x0=r.x+r.w*0.12, y=r.y+r.h*0.46, gx=r.x+r.w*0.62, ph=(st.t*0.5)%1, hit=ph>0.55, d=hit?Math.sin((ph-0.55)/0.45*Math.PI)*16:0; g.fillStyle=mixC(C.panel,C.hyd,0.25); g.strokeStyle=C.hyd; g.lineWidth=2; g.beginPath(); g.moveTo(gx,y-r.h*0.25); g.quadraticCurveTo(gx+d*2.2,y,gx,y+r.h*0.25); g.lineTo(gx+10,y+r.h*0.25); g.quadraticCurveTo(gx+10+d*2.2,y,gx+10,y-r.h*0.25); g.closePath(); g.fill(); g.stroke();
-    const bx=hit?gx-14+d*0.6:x0+(gx-x0-30)*(ph/0.55), s=6+st.mb*4; g.fillStyle=mixC(C.panel,C.ink,0.5); g.beginPath(); g.ellipse(bx,y,s*1.6,s,0,0,Math.PI*2); g.fill(); g.stroke(); g.strokeStyle=C.ink; g.lineWidth=1.2; g.beginPath(); g.moveTo(bx-4,y); g.lineTo(bx-s*2.6,y-s*1.2); g.lineTo(bx-s*1.4,y); g.lineTo(bx-s*2.6,y+s*1.2); g.closePath(); g.stroke(); larrow(g,x0-6,y,x0+34,y,C.power,2.4,8);
-    ltx(g,"E = "+nf(st.Ek,1)+" kJ",r.x+r.w*0.5,r.y+r.h*0.1,{s:16,w:700,m:true}); ltx(g,"قوة متوسطة "+nf(st.F/1000,0)+" kN  ·  ضغط "+nf(st.p,1)+" MPa",r.x+r.w*0.5,r.y+r.h*0.84,{s:13,w:600,rtl:true}); ltx(g,"دفع "+nf(st.J,0)+" N·s",r.x+r.w*0.5,r.y+r.h*0.93,{s:11,rtl:true,c:C.muted}); },
-  plot(st){ return {x:[100,400],y:[0,st.ef(3.6,400)*1.05],xl:"السرعة kt",yl:"الطاقة kJ",curves:[{f:v=>st.ef(0.45,v),c:"hyd"},{f:v=>st.ef(1.8,v),c:"ctrl"},{f:v=>st.ef(3.6,v),c:"power"}],leg:[{c:"hyd",t:"0.45 kg"},{c:"ctrl",t:"1.8 kg"},{c:"power",t:"3.6 kg"}],dots:[{x:st.V,y:st.Ek,c:"ink"}]}; },
-  ro(st){ return [["الطاقة الحركية",nf(st.Ek,1)+" kJ"],["الدفع m·v",nf(st.J,0)+" N·s"],["القوة المتوسطة",nf(st.F/1000,0)+" kN"],["الضغط المتوسط",nf(st.p,1)+" MPa"]]; },
+  alt:"طائر يصطدم بالزجاج الأمامي للسيسنا، ومنحنى طاقة الاصطدام مع السرعة لثلاث كتل من الطيور",
+  intro:["السيسنا تطير منخفضة حيث الطيور كثيرة، وزجاجها الأمامي لوح بلاستيكي شفاف. الطاقة الحركية لطائر كتلته m يصطدم بها بسرعة نسبية v هي E = ½ m v²، فتزيد مع مربع السرعة. وبسبب المدة القصيرة للتصادم Δt يبلغ متوسط القوة F ≈ m v / Δt، والضغط على الزجاج p = F / A حيث A مساحة التلامس.",
+         "أكثر من 90 % من الضربات المُبلَّغ عنها تقع عند 3,000 قدم فوق الأرض أو أقل، كما يقول دليل الطيارين الأمريكي AIM. ونصيحته إذا قابلت طيوراً: اصعد، لأن السرب ينتشر عادة إلى أسفل والقائد أعلاه. وتخفيف السرعة يساعد كثيراً: من 105 إلى 65 عقدة تنزل الطاقة إلى نحو 38 %. أما اختبار الزجاج بطائر كتلته 1.8 kg (4 أرطال) فقاعدة لطائرات النقل الكبيرة ولا تشمل السيسنا، فلا تعتمد على زجاجها."],
+  ctl:[{k:"mb",ar:"كتلة الطائر",min:0.1,max:4,step:0.1,v:1.8,f:v=>nf(v,1)+" kg"},{k:"V",ar:"السرعة النسبية",min:50,max:163,step:1,v:105,f:v=>nf(v,0)+" kt"},{k:"dt",ar:"مدة التصادم",min:1,max:12,step:0.5,v:5,f:v=>nf(v,1)+" ms"},{k:"A",ar:"مساحة التلامس",min:50,max:300,step:10,v:120,f:v=>nf(v,0)+" cm²"}],
+  pre:[{ar:"طائر صغير",set:{mb:0.4,V:105}},{ar:"طائر 1.8 kg",set:{mb:1.8,V:105}},{ar:"طائر كبير سريع",set:{mb:3.6,V:129}},{ar:"نفسه بسرعة الاقتراب",set:{mb:3.6,V:65}}],
+  calc(st){ const v=st.V/KT; st.E=0.5*st.mb*v*v; st.J=st.mb*v; st.F=st.J/(st.dt*1e-3); st.p=st.F/(st.A*1e-4)/1e6; st.ef=(m,V)=>0.5*m*Math.pow(V/KT,2)/1000; st.Ek=st.E/1000; st.zn=st.V>mnVNO?"فوق 129: للهواء الساكن فقط":st.V>mnVA?"سرعة طيران اعتيادية":"حتى سرعة المناورة 105"; },
+  scene(g,r,st,C){ const S=Math.min(r.w*1.9,r.h*1.75), cx=r.x+r.w*0.7, cy=r.y+r.h*0.53, wx=cx+(1.72-2.9)*0.1063*S, wy=cy-(1.68-1.2)*0.1063*S, x0=r.x+8, ph=(st.t*0.45+0.5)%1, hit=ph>0.6, s=Math.min(4+st.mb*2.2,13);
+    lplane(g,cx,cy,S,0,C,{c7:1}); const bx=hit?wx-s*1.5:x0+(wx-s*1.5-x0)*(ph/0.6), by=wy; if(hit) for(let i=0;i<7;i++){ const a=-2.6+i*0.55, q=s+4+6*((ph-0.6)/0.4); lline(g,[[wx+Math.cos(a)*q,wy+Math.sin(a)*q],[wx+Math.cos(a)*(q+8),wy+Math.sin(a)*(q+8)]],C.power,2); }
+    g.fillStyle=mixC(C.panel,C.ctrl,0.7); g.strokeStyle=C.ink; g.lineWidth=1.2; g.beginPath(); g.ellipse(bx,by,s*1.4,s*0.75,0,0,Math.PI*2); g.fill(); g.stroke(); g.beginPath(); g.moveTo(bx-s*0.5,by); g.lineTo(bx-s*0.2,by-s*1.7); g.lineTo(bx+s*0.6,by); g.closePath(); g.fill(); g.stroke(); if(!hit) larrow(g,bx+s*1.6,by,bx+s*1.6+18,by,C.power,2,7);
+    ltx(g,"E = "+mnS(st.Ek,1)+" kJ",r.x+r.w*0.5,r.y+r.h*0.05,{s:16,w:700,m:true}); ltx(g,"كمية الحركة "+nf(st.J,0)+" N·s",r.x+r.w*0.5,r.y+r.h*0.14,{s:11,rtl:true,c:C.muted}); ltx(g,"قوة متوسطة "+mnS(st.F/1000,0)+" kN",r.x+r.w*0.5,r.y+r.h*0.78,{s:13,w:700,rtl:true}); ltx(g,"ضغط "+mnS(st.p,1)+" MPa",r.x+r.w*0.5,r.y+r.h*0.865,{s:12,w:600,rtl:true}); ltx(g,st.zn,r.x+r.w*0.5,r.y+r.h*0.955,{s:11,rtl:true,c:st.V>mnVNO?C.power:C.muted}); },
+  plot(st){ return {x:[50,174],xt:[50,105,163],y:[0,st.ef(3.6,163)*1.6],xl:"السرعة kt",yl:"الطاقة kJ",curves:[{f:v=>st.ef(0.4,v),c:"hyd"},{f:v=>st.ef(1.8,v),c:"ctrl"},{f:v=>st.ef(3.6,v),c:"power"}],dots:[{x:st.V,y:st.Ek,c:"ink"}],vl:[{x:mnVA,c:"muted"}],leg:[{c:"power",t:"3.6 kg"},{c:"ctrl",t:"1.8 kg"},{c:"hyd",t:"0.4 kg"}]}; },
+  ro(st){ return [["الطاقة الحركية",mnS(st.Ek,1)+" kJ"],["كمية الحركة m·v",nf(st.J,0)+" N·s"],["القوة المتوسطة",mnS(st.F/1000,0)+" kN"],["الضغط المتوسط",mnS(st.p,1)+" MPa"],["موقع السرعة",st.zn]]; },
   eq:["E = ½ m v²","F ≈ m v / Δt","p = F / A"],
-  note:["القوة الفعلية تبلغ ذروة أعلى من المتوسط ثم تتراوح خلال التصادم. الاختبارات تقيس ذلك مباشرة وتُحدد قبول التصميم.","يُراعى أن تتحمل أي طائرة الاصطدام بالطائر على أجزاء مختلفة: زجاج، حافة الجناح، ذيل، ومحرك."],
+  note:["حساب تقريبي للتدريب: مدة التصادم ومساحة التلامس مثالان، والقوة تبلغ ذروة أعلى من المتوسط. والسرعة النسبية هنا هي سرعة الطائرة قرب سطح البحر، والطائر بطيء.","105 عقدة سرعة المناورة عند الوزن الأقصى، و129 أقصى سرعة طيران اعتيادية، وكلتاهما مؤشرة.","إذا ضرب طائر الطائرة فاهبط وافحصها قبل أن تطير ثانية: الزجاج الأمامي، وحافة الجناح والدعامة، والمروحة، وفتحات هواء المحرك."],
   quiz:[{q:"مضاعفة السرعة النسبية تضاعف الطاقة:",o:["أربع مرات","مرتين","لا تغير"],a:0,why:"E ∝ v²."},
         {q:"لماذا يزداد الخطر قرب الأرض؟",o:["كثرة الطيور رغم انخفاض السرعة","لأن الطائرة أثقل","لأن الزجاج أرق"],a:0,why:"تواجد الطيور في الارتفاعات المنخفضة."}],
-  show:{ar:"اعرض الزجاج الأمامي",fn:()=>lrnSel("window_cockpit")},
+  show:{ar:"اعرض الزجاج الأمامي",c7:["windshield"]},
   ref:"الموضوع: اصطدام الطيور (Bird Strike Certification)."
 });
 /* ---- 13 ---- */
-const mnLM=[["ألمنيوم",2.8e-8,2700,900],["ألياف كربون (بلا حماية)",1.0e-5,1600,1000],["ألياف كربون مع شبكة نحاسية",1.7e-8,8960,385]];
+/* resistivity Ω·m, density kg/m³, specific heat J/kg·K: rounded handbook values; the first row is the alloy 2024 (17 MS/m in the eddy current lesson) */
+const mnLM=[["ألمنيوم",5.8e-8,2780,875],["كربون بلا حماية",1.0e-5,1600,1000],["كربون مع شبكة نحاسية",1.7e-8,8960,385]];
 LK("mnt",{
   ar:"الصاعقة: تسخين الجلد بالتيار", en:"Lightning strike: skin heating",
-  alt:"صاعقة تضرب سطح الطائرة وتسري عبر شريط من الجلد الملون حسب الحرارة، ومنحنى ارتفاع الحرارة مع سماكة الجلد لثلاث مواد",
-  intro:["الصاعقة تمر عبر جلد الطائرة وتخرج من نقطة أخرى. تسخّن مقاومة الجلد المسار حسب مكامل الفعل ∫I²dt (بوحدة A²·s): ΔT = (AI · ρ_el) / (A_cs² · ρ_m · c) حيث A_cs مساحة مقطع المسار وρ_el المقاومية الكهربائية وρ_m c السعة الحرارية الحجمية.",
-         "الألمنيوم موصل جيد فتبقى ΔT صغيرة. أما الألياف الكربونية فمقاوميتها أكبر بأكثر من 100 مرة، فترتفع حرارتها إلى مئات الدرجات وتحترق المادة المتماسكة، لذلك تُدمج شبكة نحاسية أو رقائق معدنية في سطح الأجزاء المركبة. وتؤثر السماكة أيضاً بمربعها."],
-  ctl:[{k:"mi",ar:"مادة الجلد",min:0,max:2,step:1,v:1,f:v=>mnLM[Math.round(v)][0]},{k:"tk",ar:"سماكة الموصل",min:0.05,max:5,step:0.05,v:1.5,f:v=>nf(v,2)+" mm"},{k:"w",ar:"عرض مسار التيار",min:10,max:200,step:5,v:50,f:v=>nf(v,0)+" mm"},{k:"AI",ar:"مكامل الفعل",min:0.25,max:2,step:0.05,v:0.5,f:v=>nf(v,2)+" MA²·s"}],
-  pre:[{ar:"ألمنيوم",set:{mi:0}},{ar:"كربون بلا حماية",set:{mi:1}},{ar:"كربون مع نحاس",set:{mi:2,tk:0.1}}],
-  calc(st){ st.dTf=(mi,tk)=>{ const m=mnLM[mi], A=st.w*1e-3*tk*1e-3; return st.AI*1e6*m[1]/(A*A*m[2]*m[3]); }; st.m=mnLM[Math.round(st.mi)]; st.dT=st.dTf(Math.round(st.mi),st.tk); st.cl=st.dT<150?"آمن":st.dT<600?"تلف محتمل":"ذوبان أو احتراق"; },
-  scene(g,r,st,C){ const x0=r.x+r.w*0.1, x1=r.x+r.w*0.9, y=r.y+r.h*0.55, h=Math.max(10,st.tk*8), f=clamp(Math.log10(Math.max(st.dT,1))/3.3,0,1); g.fillStyle=mixC(C.panel,C.power,0.12+0.78*f); g.fillRect(x0,y,x1-x0,h); g.strokeStyle=C.ink; g.lineWidth=1.4; g.strokeRect(x0,y,x1-x0,h);
-    const bx=x0+(x1-x0)*0.5; const pts=[[bx+30,r.y+r.h*0.06],[bx-8,r.y+r.h*0.2],[bx+10,r.y+r.h*0.3],[bx-14,r.y+r.h*0.42],[bx,y]]; const fl=Math.sin(st.t*14)>0; lline(g,pts,fl?"#f2c200":"#fff3b0",3.4); lline(g,[[x0-6,y+h/2],[x0+10,y+h/2]],C.ink,2); larrow(g,bx,y+h/2,x1-6,y+h/2,"#f2c200",2.4,9); larrow(g,bx,y+h/2,x0+10,y+h/2,"#f2c200",2.4,9);
-    ltx(g,st.m[0]+": ΔT = "+nf(st.dT,0)+" K",r.x+r.w*0.5,r.y+r.h*0.1,{s:14,w:700,rtl:true,c:st.dT>=150?C.power:C.ink}); ltx(g,st.cl,r.x+r.w*0.5,r.y+r.h*0.9,{s:14,w:700,rtl:true,c:st.dT>=150?C.power:C.hyd}); },
-  plot(st){ return {x:[0.05,5],y:[1,1e6],log:true,xl:"سماكة الموصل mm",yl:"ΔT K",curves:[{f:t=>st.dTf(0,t),c:"hyd"},{f:t=>st.dTf(1,t),c:"power"},{f:t=>st.dTf(2,t),c:"ctrl"}],leg:[{c:"hyd",t:"ألمنيوم"},{c:"power",t:"كربون"},{c:"ctrl",t:"كربون + نحاس"}],hl:[{y:600,c:"muted",t:"600 K"}],dots:[{x:st.tk,y:Math.max(1.01,st.dT),c:"ink"}]}; },
-  ro(st){ return [["المادة",st.m[0]],["المقاومية",sci(st.m[1],1)+" Ω·m"],["ΔT",nf(st.dT,0)+" K"],["الحالة",st.cl]]; },
+  alt:"صاعقة تدخل من جناح السيسنا وتخرج من الذيل، وتحتها شريط من الجلد ملوّن حسب الحرارة، ومنحنى ارتفاع الحرارة مع سماكة الجلد لثلاث مواد",
+  intro:["إذا ضربت الصاعقة طائرة دخل التيار من نقطة، ومرّ عبر الجلد، وخرج من نقطة أخرى. جلد السيسنا ألمنيوم في معظمه، فيحمل التيار من الخارج. وتسخّن مقاومة الجلد المسار حسب مكامل الفعل ∫I²dt (بوحدة A²·s): ΔT = (AI · ρ_el) / (A_cs² · ρ_m · c) حيث A_cs مساحة مقطع المسار وρ_el المقاومية الكهربائية وρ_m c السعة الحرارية الحجمية.",
+         "الألمنيوم موصل جيد فتبقى ΔT صغيرة على طول المسار. وللمقارنة: الألياف الكربونية مقاوميتها أكبر بأكثر من 100 مرة، فترتفع حرارتها إلى مئات الدرجات أو أكثر، لذلك تُدمج شبكة نحاسية في سطح الأجزاء المركبة بالطائرات المصنوعة منها. والحرارة تتناسب عكسياً مع مربع السماكة. ومع هذا تبقى السيسنا بعيدة عن العواصف: دليل الطيارين الأمريكي AIM ينصح بالابتعاد 20 ميلاً على الأقل عن كل عاصفة رعدية شديدة، لأن البَرَد والاضطراب والبرق كلها خطر عليها."],
+  ctl:[{k:"mi",ar:"مادة الجلد",min:0,max:2,step:1,v:0,f:v=>mnLM[Math.round(v)][0]},{k:"tk",ar:"سماكة الموصل",min:0.1,max:3,step:0.1,v:0.8,f:v=>nf(v,1)+" mm"},{k:"w",ar:"عرض مسار التيار",min:10,max:200,step:5,v:50,f:v=>nf(v,0)+" mm"},{k:"AI",ar:"مكامل الفعل",min:0.25,max:2,step:0.05,v:0.5,f:v=>nf(v,2)+"×10⁶ A²·s"}],
+  pre:[{ar:"ألمنيوم",set:{mi:0,tk:0.8}},{ar:"ألمنيوم بنصف السماكة",set:{mi:0,tk:0.4}},{ar:"للمقارنة: كربون بلا حماية",set:{mi:1,tk:0.8}},{ar:"للمقارنة: كربون مع نحاس",set:{mi:2,tk:0.1}}],
+  calc(st){ st.dTf=(mi,tk)=>{ const m=mnLM[mi], A=st.w*1e-3*tk*1e-3; return st.AI*1e6*m[1]/(A*A*m[2]*m[3]); }; st.m=mnLM[Math.round(st.mi)]; st.dT=st.dTf(Math.round(st.mi),st.tk); st.dk=st.dT>3000?"> 3,000 K":mnS(st.dT,st.dT<10?1:0)+" K"; st.cl=st.dT<150?"تسخين بسيط على المسار":st.dT<500?"تلف محتمل":"ذوبان أو احتراق"; },
+  scene(g,r,st,C){ const S=Math.min(r.w*0.72,r.h*0.95), cx=r.x+r.w*0.52, cy=r.y+r.h*0.42, X=x=>cx+(x-2.9)*0.1063*S, Y=h=>cy-(h-1.2)*0.1063*S, B="#f2c200"; lplane(g,cx,cy,S,0,C,{c7:1});
+    const wx=X(1.9), wy=Y(2.25), jz=(st.t*9|0)%2?4:-4; lline(g,[[wx-16,r.y+r.h*0.19],[wx-4+jz,r.y+r.h*0.235],[wx-12,r.y+r.h*0.265],[wx,wy]],B,2.6); lline(g,[[X(7.6),Y(1.55)],[X(7.6)+8,Y(1.0)],[X(7.6)+2+jz,Y(0.5)],[X(7.6)+12,Y(-0.2)]],B,2);
+    const x0=r.x+r.w*0.06, x1=r.x+r.w*0.94, xm=(x0+x1)/2, y=r.y+r.h*0.71, h=clamp(6+st.tk*7,7,27), f=clamp(Math.log10(Math.max(st.dT,1))/3.3,0,1); g.fillStyle=mixC(C.panel,C.power,0.1+0.8*f); g.fillRect(x0,y-h/2,x1-x0,h); g.strokeStyle=C.ink; g.lineWidth=1.3; g.strokeRect(x0,y-h/2,x1-x0,h); larrow(g,x0+6,y,x1-6,y,B,2.2,8); ltx(g,"التيار في الجلد",xm,y-h/2-10,{s:10,rtl:true,c:C.muted});
+    const hot=st.dT>=150; ltx(g,st.m[0],r.x+r.w*0.5,r.y+r.h*0.05,{s:12,w:600,rtl:true}); ltx(g,"ΔT "+(st.dT>3000?"":"= ")+st.dk,r.x+r.w*0.5,r.y+r.h*0.13,{s:15,w:700,m:true,c:hot?C.power:C.ink}); ltx(g,nf(st.tk,1)+" mm × "+nf(st.w,0)+" mm",xm,y+h/2+12,{s:10,m:true,c:C.muted}); ltx(g,st.cl,r.x+r.w*0.5,r.y+r.h*0.93,{s:13,w:700,rtl:true,c:hot?C.power:C.hyd}); },
+  plot(st){ return {x:[0.1,3.12],xt:[1,2,3],y:[0.1,1e7],yt:[1,100,1e4,1e6],yf:mnP10,log:true,xl:"سماكة الموصل mm",yl:"ΔT K",curves:[{f:t=>st.dTf(0,t),c:"hyd"},{f:t=>st.dTf(1,t),c:"power"},{f:t=>st.dTf(2,t),c:"ctrl"}],leg:[{c:"power",t:"كربون"},{c:"hyd",t:"ألمنيوم"},{c:"ctrl",t:"كربون + نحاس"}],dots:[{x:st.tk,y:Math.max(0.11,st.dT),c:"ink"}]}; },
+  ro(st){ return [["المادة",st.m[0]],["المقاومية",sci(st.m[1],1)+" Ω·m"],["ΔT",st.dk],["الحالة",st.cl]]; },
   eq:["ΔT = AI · ρ_el / ( A_cs² · ρ_m · c )","AI = ∫ I² dt","A_cs = w · t"],
-  note:["نموذج أدياباتي: يتجاهل التبريد ويفترض تياراً منتظماً عبر المقطع، وهو أسوأ حالة. القيم تقريبية لتوضيح الاتجاه.","الحماية من الصواعق تشمل تأريضاً وأغطية وموزعات (diverters) وفحصاً بعد كل ضربة."],
+  note:["حساب مبسّط: يفترض تياراً منتظماً عبر المقطع ولا يحسب التبريد. وبعد الانصهار لا يصح الحساب، لذلك تقف القراءة عند 3,000 K. والسماكة وعرض المسار ومكامل الفعل أمثلة، وليست أرقام السيسنا.","الحساب لا يشمل نقطة دخول الصاعقة ونقطة خروجها: هناك قد ينصهر المعدن وتبقى حفرة صغيرة أو ثقب. لذلك تُفحص الطائرة بعد كل ضربة قبل أن تطير ثانية.","وصلات ربط كهربائي تعبر مفصلات أسطح التحكم حتى يمر التيار فيها ولا يحرق المفصلة."],
   quiz:[{q:"لماذا يحتاج الكربون إلى شبكة معدنية؟",o:["لأن مقاوميته عالية فيحترق بالتيار","لأنه أثقل","لأنه أرخص"],a:0,why:"ΔT ∝ ρ_el."},
         {q:"مضاعفة سماكة الموصل تخفض ΔT إلى:",o:["ربع القيمة","نصفها","لا تتغير"],a:0,why:"ΔT ∝ 1/A_cs²."}],
+  show:{ar:"اعرض قشرة الجناح على الطائرة",c7:["wing_skin"]},
   ref:"الموضوع: الحماية من الصواعق (Lightning Protection)."
 });
 /* ---- 14 ---- */
+/* the tank: fuel.per_tank 28 gal. No source gives the conductivity of avgas: the values of the slider are examples */
+const mnT=t=>t<1?nf(t*1000,0)+" ms":nf(t,1)+" s";
 LK("mnt",{
   ar:"الكهرباء الساكنة في الوقود: زمن الاسترخاء", en:"Static charge relaxation in fuel",
-  alt:"وقود يتدفق في خرطوم ويكتسب شحنة تتناقص مع الزمن، ومنحنى الشحنة المتبقية مع توصيلية الوقود",
-  intro:["تنتج حركة الوقود في الأنابيب والمرشحات شحنة كهربائية ساكنة. تتبدد الشحنة بتوصيلية الوقود بحسب ثابت زمني τ = ε₀ ε_r / σ، حيث ε₀ = 8.85×10⁻¹² F/m وε_r السماحية النسبية (نحو 2) وσ التوصيلية. الشحنة المتبقية تتناقص أسّياً: q(t) = q₀ e^(−t/τ).",
-         "وقود الطائرات النقي موصليته منخفضة جداً (أقل من 1 pS/m) فيصل τ إلى عشرات الثواني، فتتراكم شحنة قد تتسبب بشرارة داخل الخزان. تُضاف مادة مبدّدة للكهرباء الساكنة ترفع التوصيلية (50–600 pS/m) فيصبح τ جزءاً من الثانية. وتقتضي إجراءات التزود الربط الكهربائي بين الطائرة والمعدات لتجنب فرق الجهد."],
-  ctl:[{k:"sg",ar:"توصيلية الوقود",min:0.5,max:300,step:0.5,v:3,f:v=>nf(v,1)+" pS/m"},{k:"er",ar:"السماحية النسبية",min:1.9,max:2.3,step:0.05,v:2.1,f:v=>nf(v,2)},{k:"tr",ar:"زمن بقاء الوقود قبل الخزان",min:1,max:60,step:1,v:10,f:v=>nf(v,0)+" s"}],
-  pre:[{ar:"وقود بلا مبدّد",set:{sg:0.8}},{ar:"مع مبدّد",set:{sg:100}}],
-  calc(st){ st.tau=8.854e-12*st.er/(st.sg*1e-12); st.q=t=>Math.exp(-t/st.tau)*100; st.qr=st.q(st.tr); st.t95=3*st.tau; st.qf=s=>Math.exp(-st.tr/(8.854e-12*st.er/(s*1e-12)))*100; st.risk=st.qr>30?"شحنة عالية: خطر":st.qr>5?"متوسطة":"منخفضة"; },
-  scene(g,r,st,C){ const x0=r.x+r.w*0.08, x1=r.x+r.w*0.92, y=r.y+r.h*0.46, h=r.h*0.14; g.fillStyle=mixC(C.panel,C.fuel,0.4); g.fillRect(x0,y,(x1-x0)*0.7,h); g.strokeStyle=C.ink; g.lineWidth=1.4; g.strokeRect(x0,y,(x1-x0)*0.7,h); g.fillStyle=mixC(C.panel,C.struct,0.5); g.fillRect(x0+(x1-x0)*0.7,y-r.h*0.12,(x1-x0)*0.3,h+r.h*0.24); g.strokeRect(x0+(x1-x0)*0.7,y-r.h*0.12,(x1-x0)*0.3,h+r.h*0.24); ltx(g,"خزان",x0+(x1-x0)*0.85,y-r.h*0.16,{s:11,rtl:true});
-    const n=24; for(let i=0;i<n;i++){ const f=(st.t*0.3+i/n)%1, x=x0+(x1-x0)*0.7*f, q=Math.exp(-(f*st.tr)/st.tau); const sg=(i%2?1:-1); ldot(g,x,y+h*(0.2+0.6*((i*37)%10)/10),2.6,sg>0?C.power:C.hyd,0.2+0.8*q); }
-    if(st.qr>30&&Math.sin(st.t*10)>0.7){ lline(g,[[x0+(x1-x0)*0.72,y],[x0+(x1-x0)*0.78,y+h*0.7],[x0+(x1-x0)*0.75,y+h*0.9]],"#f2c200",2.4); }
-    ltx(g,"τ = "+(st.tau<1?nf(st.tau*1000,0)+" ms":nf(st.tau,1)+" s"),r.x+r.w*0.5,r.y+r.h*0.1,{s:16,w:700,m:true}); ltx(g,"الشحنة عند الوصول إلى الخزان "+nf(st.qr,1)+" %  ·  "+st.risk,r.x+r.w*0.5,r.y+r.h*0.86,{s:13,w:700,rtl:true,c:st.qr>30?C.power:C.ink}); },
-  plot(st){ return {x:[0.5,100],y:[0,100],xl:"التوصيلية pS/m",yl:"الشحنة المتبقية %",curves:[{f:st.qf,c:"hyd",n:300}],hl:[{y:5,c:"muted",t:"5 %"}],dots:[{x:st.sg,y:st.qr,c:"power"}]}; },
-  ro(st){ return [["الثابت الزمني τ",(st.tau<1?nf(st.tau*1000,0)+" ms":nf(st.tau,1)+" s")],["الشحنة بعد "+nf(st.tr,0)+" s",nf(st.qr,1)+" %"],["زمن التبدد إلى 5%",(st.t95<1?nf(st.t95*1000,0)+" ms":nf(st.t95,1)+" s")],["الخطر",st.risk]]; },
+  alt:"تعبئة خزان جناح السيسنا من مضخة: شحنات تسير في الخرطوم وتقل مع الزمن، وسلك ربط بين المضخة والطائرة، ومنحنى الشحنة الباقية مع توصيلية الوقود",
+  intro:["تُملأ السيسنا ببنزين الطيران 100LL من غطاء فوق كل جناح، وكل خزان يسع 28 غالوناً. حركة الوقود في الخرطوم والمرشح تولّد شحنة كهربائية ساكنة، ثم تتبدد الشحنة عبر الوقود نفسه بثابت زمني τ = ε₀ ε_r / σ، حيث ε₀ = 8.85×10⁻¹² F/m وε_r السماحية النسبية (نحو 2) وσ التوصيلية. والشحنة الباقية تتناقص أسّياً: q(t) = q₀ e^(−t/τ).",
+         "توصيلية الوقود النقي صغيرة جداً، فقد يصل τ إلى عشرات الثواني وتدخل الشحنة إلى الخزان مع الوقود. وإضافة مادة مبدّدة للشحنة ترفع التوصيلية فيقصر τ. والخطر شرارة بين الفوهة وفتحة الخزان، وهناك بخار البنزين. لذلك صِل سلك الربط من المضخة أو مركبة الوقود إلى الطائرة قبل فتح الغطاء، وأبقِ الفوهة ملامسة للفتحة أثناء التعبئة. جرّب فصل السلك وانظر إلى الفتحة."],
+  ctl:[{k:"sg",ar:"توصيلية الوقود",min:0.5,max:300,step:0.5,v:3,f:v=>nf(v,1)+" pS/m"},{k:"er",ar:"السماحية النسبية",min:1.9,max:2.3,step:0.05,v:2,f:v=>nf(v,2)},{k:"tr",ar:"زمن بقاء الوقود قبل الخزان",min:1,max:60,step:1,v:10,f:v=>nf(v,0)+" s"}],
+  tog:[{k:"bd",ar:"سلك الربط موصول",v:true}],
+  pre:[{ar:"وقود بلا مبدّد",set:{sg:0.8}},{ar:"مع مبدّد",set:{sg:100}},{ar:"نسي سلك الربط",set:{sg:3,bd:false}}],
+  calc(st){ st.tau=8.854e-12*st.er/(st.sg*1e-12); st.q=t=>Math.exp(-t/st.tau)*100; st.qr=st.q(st.tr); st.t95=3*st.tau; st.qf=s=>Math.exp(-st.tr/(8.854e-12*st.er/(s*1e-12)))*100; st.risk=st.qr>30?"عالية":st.qr>5?"متوسطة":"منخفضة"; },
+  scene(g,r,st,C){ const px=r.x+r.w*0.02, pw=r.w*0.2, py=r.y+r.h*0.5, ph=r.h*0.24, wx=r.x+r.w*0.36, ww=r.w*0.62, wy=r.y+r.h*0.43, wh=Math.min(r.h*0.2,ww*0.4), nx=wx+ww*0.36, hy=r.y+r.h*0.27, B="#f2c200";
+    g.strokeStyle=C.ink; g.lineWidth=1.4; g.fillStyle=mixC(C.panel,C.struct,0.45); g.beginPath(); g.moveTo(wx,wy+wh*0.6); g.bezierCurveTo(wx,wy+wh*0.1,wx+ww*0.2,wy,wx+ww*0.4,wy); g.quadraticCurveTo(wx+ww*0.75,wy+wh*0.15,wx+ww,wy+wh*0.8); g.lineTo(wx+ww*0.12,wy+wh); g.quadraticCurveTo(wx,wy+wh*0.95,wx,wy+wh*0.6); g.closePath(); g.fill(); g.stroke();
+    const tx=wx+ww*0.17, tw=ww*0.42, ty=wy+wh*0.2, th=wh*0.68; g.fillStyle=mixC(C.panel,C.fuel,0.15); g.fillRect(tx,ty,tw,th); g.fillStyle=mixC(C.panel,C.fuel,0.55); g.fillRect(tx,ty+th*0.3,tw,th*0.7); g.strokeRect(tx,ty,tw,th); g.fillStyle=mixC(C.panel,C.struct,0.5); g.fillRect(px,py,pw,ph); g.strokeRect(px,py,pw,ph);
+    const x1=px+pw*0.5, L=[py-hy,nx-x1,wy+wh*0.22-hy], T=L[0]+L[1]+L[2], P=f=>{ let d=f*T; if(d<L[0]) return [x1,py-d]; d-=L[0]; if(d<L[1]) return [x1+d,hy]; return [nx,hy+d-L[1]]; }; lline(g,[[x1,py],[x1,hy],[nx,hy],[nx,wy-9]],mixC(C.panel,C.fuel,0.5),9); lline(g,[[nx,wy-10],[nx,wy+wh*0.22]],C.ink,4);
+    for(let i=0;i<16;i++){ const f=(st.t*0.16+i/16)%1, a=P(f), q=Math.exp(-(f*st.tr)/st.tau); ldot(g,a[0]+(i%2?1.6:-1.6),a[1]+(i%3-1)*1.4,2.3,i%2?C.power:C.hyd,0.12+0.88*q); } for(let i=0;i<6;i++) ldot(g,tx+tw*(0.12+0.15*i),ty+th*(0.48+0.36*((i*5)%3)/2),2.3,i%2?C.power:C.hyd,0.06+0.94*st.qr/100);
+    if(st.bd){ const a=[px+pw,py+ph*0.8], b=[wx+ww*0.5,wy+wh*0.95]; g.strokeStyle=B; g.lineWidth=2; g.beginPath(); g.moveTo(a[0],a[1]); g.quadraticCurveTo((a[0]+b[0])/2+8,a[1]+16,b[0],b[1]); g.stroke(); ldot(g,b[0],b[1],3.6,B); ldot(g,a[0],a[1],3.6,B); } else { lline(g,[[px+pw,py+ph*0.8],[px+pw+7,py+ph*0.9],[px+pw+9,py+ph]],B,2); const z=(st.t*8|0)%2?2:-2; lline(g,[[nx+3,wy-7],[nx+9+z,wy-4],[nx+6,wy],[nx+13+z,wy+4]],B,2.2); }
+    ltx(g,"المضخة",px+pw/2,py+ph+11,{s:10,rtl:true,c:C.muted}); ltx(g,"خزان الجناح",wx+ww*0.72,wy-8,{s:10,rtl:true,c:C.muted}); if(st.bd) ltx(g,"سلك الربط",wx+ww*0.5,py+ph*0.8+20,{s:10,rtl:true,c:C.muted});
+    ltx(g,"τ = "+mnT(st.tau),r.x+r.w*0.5,r.y+r.h*0.05,{s:16,w:700,m:true}); ltx(g,"الشحنة الباقية "+nf(st.qr,1)+" %",r.x+r.w*0.5,r.y+r.h*0.14,{s:13,w:700,rtl:true,c:st.qr>30?C.power:C.ink}); ltx(g,st.bd?"السلك موصول: لا فرق جهد":"بلا ربط: خطر شرارة",r.x+r.w*0.5,r.y+r.h*0.94,{s:13,w:700,rtl:true,c:st.bd?C.hyd:C.power}); },
+  plot(st){ const m=st.sg>50||st.tr<3?300:50; return {x:[0.5,m*1.05],xt:[m/5,m*3/5,m],y:[0,104],yt:[0,50,100],xl:"التوصيلية pS/m",yl:"الشحنة الباقية %",curves:[{f:st.qf,c:"hyd",n:300}],hl:[{y:5,c:"muted",t:"5 %"}],dots:[{x:st.sg,y:st.qr,c:"power"}]}; },
+  ro(st){ return [["الثابت الزمني τ",mnT(st.tau)],["الشحنة بعد "+nf(st.tr,0)+" s",nf(st.qr,1)+" %"],["زمن التبدد إلى 5%",mnT(st.t95)],["الشحنة الداخلة إلى الخزان",st.risk],["الربط الكهربائي",st.bd?"موصول":"غير موصول: خطر شرارة"]]; },
   eq:["τ = ε₀ ε_r / σ","q(t) = q₀ e^(−t/τ)","زمن 5% ≈ 3 τ"],
-  note:["النموذج يفترض شحنة متجانسة تتبدد بتوصيلية الوقود فقط، دون أثر التيارات الدوامية في الخزان.","معايير التزويد تشمل الربط والتأريض ونسب التدفق وحدوداً لإضافة المبدّد؛ هذا الدرس لتوضيح الفيزياء."],
+  note:["التوصيلية وزمن البقاء أمثلة: لا رقم منشور لبنزين 100LL في مراجعنا، وحدود «عالية» و«متوسطة» و«منخفضة» لتقريب الفكرة فقط.","سلك الربط يساوي الجهد بين الفوهة والطائرة، لكنه لا يزيل الشحنة من داخل الوقود، فتلك تحتاج إلى زمن. لذلك لا يُستعجل التدفق ولا يُحرَّك الخرطوم داخل الخزان.","ممنوع التدخين واللهب قرب التعبئة، والمفاتيح مطفأة. وبعدها يُعاد الغطاء ويُفصل السلك آخراً."],
   quiz:[{q:"زيادة توصيلية الوقود تجعل τ:",o:["أقصر","أطول","كما هي"],a:0,why:"τ ∝ 1/σ."},
         {q:"لماذا يلزم ربط الطائرة بمعدات التزويد؟",o:["لمساواة الجهد وتجنب الشرر","لزيادة التدفق","لتسخين الوقود"],a:0,why:"فرق الجهد قد يولّد شرارة."}],
-  show:{ar:"اعرض لوحة التزود",fn:()=>lrnSel("refuel_panel")},
+  show:{ar:"اعرض غطاء تعبئة الوقود",c7:["fuel_filler_cap"]},
   ref:"الموضوع: الكهرباء الساكنة وسلامة التزود بالوقود (Static Electricity in Fuel)."
 });
 /* ---- 15 ---- */
