@@ -714,27 +714,32 @@
   "tof:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Light edit: default camber 3% to 2% as the 172 preset (NACA 2412-type section), plus a symmetric preset for comparison; add a line that the 172's tail balances the negative moment. NO FACT: the airfoil name and camber are only in data/c172s-training-values.json (wing.airfoil, wing.camber_ratio, unverified)."
+   "work": "Light edit: default camber 3% to 2% as the 172 preset (NACA 2412-type section), plus a symmetric preset for comparison; add a line that the 172's tail balances the negative moment. NO FACT: the airfoil name and camber are only in data/c172s-training-values.json (wing.airfoil, wing.camber_ratio, unverified).",
+   "done": true
   },
   "tof:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Retitle from soaring to gliding with the engine out. Mass slider 750..1157 kg (weight.empty_standard to weight.max_takeoff_landing), speed axis in knots, headwind in knots. Tune the polar to speed.best_glide (68 KIAS) and glide.nm_per_1000ft (1.5, about 9:1). Ballast note and quiz 2 become 'heavier aircraft: same ratio, higher speed'. Keep sailplane L/D 50-70 as a comparison. NO FACT: C_D0 and k (game values only)."
+   "work": "Retitle from soaring to gliding with the engine out. Mass slider 750..1157 kg (weight.empty_standard to weight.max_takeoff_landing), speed axis in knots, headwind in knots. Tune the polar to speed.best_glide (68 KIAS) and glide.nm_per_1000ft (1.5, about 9:1). Ballast note and quiz 2 become 'heavier aircraft: same ratio, higher speed'. Keep sailplane L/D 50-70 as a comparison. NO FACT: C_D0 and k (game values only).",
+   "done": true
   },
   "tof:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Swap the fixed constants: span dim.c172_span (11 m), chord = dim.wing_area / span (about 1.47 m), speed near speed.rotate_normal, so the starting vortex is the one left on the runway at a 172's rotation. The text needs one added sentence only. If the owner prefers, it can stay 'general' unchanged."
+   "work": "Swap the fixed constants: span dim.c172_span (11 m), chord = dim.wing_area / span (about 1.47 m), speed near speed.rotate_normal, so the starting vortex is the one left on the runway at a 172's rotation. The text needs one added sentence only. If the owner prefers, it can stay 'general' unchanged.",
+   "done": true
   },
   "tof:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Keep sliders; the default Reynolds number already fits a 172 near its stall. Name the default curve as the 172-type section and the thin one as a comparison. Add speed.vs_kias_flaps0 and stall_warning.margin (5-10 kt). Change the 3D button from slats to the wing or stall-warning inlet. NO FACT: the airfoil name (training-values only)."
+   "work": "Keep sliders; the default Reynolds number already fits a 172 near its stall. Name the default curve as the 172-type section and the thin one as a comparison. Add speed.vs_kias_flaps0 and stall_warning.margin (5-10 kt). Change the 3D button from slats to the wing or stall-warning inlet. NO FACT: the airfoil name (training-values only).",
+   "done": true
   },
   "tof:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Add a 172 preset and make it default: sweep 0, taper about 0.69, washout about 3 degrees, instead of 0.30 / 2 / 25. The 172 wing is constant chord to about half span and then tapered, so the straight-taper model needs that shape. Rename the 'typical transport' preset as a comparison; replace the slat wording. NO FACT: chords and twist exist only as estimates in data/c172s-training-values.json (wing.chord_root, wing.chord_tip, wing.incidence_root_deg, wing.incidence_tip_deg)."
+   "work": "Add a 172 preset and make it default: sweep 0, taper about 0.69, washout about 3 degrees, instead of 0.30 / 2 / 25. The 172 wing is constant chord to about half span and then tapered, so the straight-taper model needs that shape. Rename the 'typical transport' preset as a comparison; replace the slat wording. NO FACT: chords and twist exist only as estimates in data/c172s-training-values.json (wing.chord_root, wing.chord_tip, wing.incidence_root_deg, wing.incidence_tip_deg).",
+   "done": true
   },
   "tof:6": {
    "cls": "hide",
@@ -743,17 +748,20 @@
   "tof:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Aspect ratio default 8 to 7.5 from dim.wingspan and dim.wing_area, marked as the 172; keep the zero-lift angle of -2. Add a line that lowering the flaps changes the downwash on the 172 tail; dim.htail_span can label the tail. NO FACT: tail incidence (fdm.htail_incidence_deg = -2 is only a game value)."
+   "work": "Aspect ratio default 8 to 7.5 from dim.wingspan and dim.wing_area, marked as the 172; keep the zero-lift angle of -2. Add a line that lowering the flaps changes the downwash on the 172 tail; dim.htail_span can label the tail. NO FACT: tail incidence (fdm.htail_incidence_deg = -2 is only a game value).",
+   "done": true
   },
   "tof:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Flap angle 0..40 to 0..30 (flaps.settings), flap chord default about 22%. Replace 'transport aircraft use slotted flaps' by: the 172's flap is single-slotted for this reason, while its control surfaces behave like the plain flap. NO FACT: flap chord ratio (flap.chord 0.36 m and wing.chord_root 1.63 m are pixel measurements in training-values)."
+   "work": "Flap angle 0..40 to 0..30 (flaps.settings), flap chord default about 22%. Replace 'transport aircraft use slotted flaps' by: the 172's flap is single-slotted for this reason, while its control surfaces behave like the plain flap. NO FACT: flap chord ratio (flap.chord 0.36 m and wing.chord_root 1.63 m are pixel measurements in training-values).",
+   "done": true
   },
   "tof:9": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "V_REF slider 110..160 to 55..80, default within speed.approach_flaps30 (60-70) with speed.short_approach (61) as a preset; wind 0..30 kt. Replace the airliner rule (half the wind plus full gust, 5 to 20 kt) and quiz 2 by the light-aircraft rule of adding part of the gust factor, as lesson content already cites from the AFH. NO FACT: the exact fraction (commonly half the gust factor) has no key."
+   "work": "V_REF slider 110..160 to 55..80, default within speed.approach_flaps30 (60-70) with speed.short_approach (61) as a preset; wind 0..30 kt. Replace the airliner rule (half the wind plus full gust, 5 to 20 kt) and quiz 2 by the light-aircraft rule of adding part of the gust factor, as lesson content already cites from the AFH. NO FACT: the exact fraction (commonly half the gust factor) has no key.",
+   "done": true
   },
   "tof:10": {
    "cls": "hide",
@@ -762,17 +770,20 @@
   "tof:11": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Small edit in calc: W 1000 kg to weight.max_takeoff_landing (1157 kg), S 16 to dim.wing_area, and tune the no-slip descent to glide.nm_per_1000ft. Speed slider 55..90 is fine, default within speed.approach_noflap. Replace the general flap note by the 172 manual's: possible elevator oscillation in a full-rudder slip beyond flaps.setting_20. Cap sideslip where the rudder reaches its stop. NO FACT: rudder travel (surf.rudder_deg 16.2, training-values only) and the side-force coefficients."
+   "work": "Small edit in calc: W 1000 kg to weight.max_takeoff_landing (1157 kg), S 16 to dim.wing_area, and tune the no-slip descent to glide.nm_per_1000ft. Speed slider 55..90 is fine, default within speed.approach_noflap. Replace the general flap note by the 172 manual's: possible elevator oscillation in a full-rudder slip beyond flaps.setting_20. Cap sideslip where the rudder reaches its stop. NO FACT: rudder travel (surf.rudder_deg 16.2, training-values only) and the side-force coefficients.",
+   "done": true
   },
   "tof:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lab can stay as is (rectangular wing, generic presets). Add the 172 example: spins only in the utility category (weight.utility_takeoff 2200 lb, load.utility_pos_flaps_up), flaps up, recovery per its handbook; link to speed.vs_kias_flaps0. NO FACT: the utility-only and flaps-up spin limits have no key."
+   "work": "Lab can stay as is (rectangular wing, generic presets). Add the 172 example: spins only in the utility category (weight.utility_takeoff 2200 lb, load.utility_pos_flaps_up), flaps up, recovery per its handbook; link to speed.vs_kias_flaps0. NO FACT: the utility-only and flaps-up spin limits have no key.",
+   "done": true
   },
   "tof:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Rewrite for one nose propeller: its line is near the centre of gravity, so the offset is small and the nose-up pitch with power comes mostly from slipstream on the tail and nose-up trim. Offset slider about -0.5..0.5 m, speed 45..130 kt, S from dim.wing_area; go-around preset at speed.balked_landing (60 KIAS). Replace the 737 constants (242 kN, 124.6 m2, 4.17 m) and quiz 1's underslung engines. NO FACT: static thrust, vertical CG and mean chord (training-values cg.empty_h, prop.hub_h, cg.mac_in, eng.prop_ct only)."
+   "work": "Rewrite for one nose propeller: its line is near the centre of gravity, so the offset is small and the nose-up pitch with power comes mostly from slipstream on the tail and nose-up trim. Offset slider about -0.5..0.5 m, speed 45..130 kt, S from dim.wing_area; go-around preset at speed.balked_landing (60 KIAS). Replace the 737 constants (242 kN, 124.6 m2, 4.17 m) and quiz 1's underslung engines. NO FACT: static thrust, vertical CG and mean chord (training-values cg.empty_h, prop.hub_h, cg.mac_in, eng.prop_ct only).",
+   "done": true
   },
   "tof:14": {
    "cls": "general",

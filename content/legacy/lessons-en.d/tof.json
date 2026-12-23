@@ -1,0 +1,502 @@
+{
+ "lessons": {
+  "tof:1": {
+   "en": [
+    [
+     "مقطع منحنٍ 2%",
+     "2% cambered section"
+    ],
+    [
+     "مقطع متماثل",
+     "Symmetric section"
+    ],
+    [
+     "مقطع كثير الانحناء",
+     "Highly cambered section"
+    ],
+    [
+     "الضغط موزّع على الجناح، لكن يمكن استبداله بقوة واحدة تؤثر عند «مركز الضغط». المزعج أن هذا المركز يتحرك كثيراً مع زاوية الهجوم في المقاطع المنحنية، بل يهرب بعيداً عندما يقترب الرفع من الصفر. الدرس يبدأ بمقطع انحناؤه 2%، وهو مثال قريب من مقاطع الطائرات الخفيفة مثل السيسنا.",
+     "Pressure is spread over the wing, but it can be replaced by one force acting at the “centre of pressure”. The trouble is that on cambered sections this point moves a lot with the angle of attack, and it runs far away when the lift nears zero. The lesson opens with a section of 2% camber, an example close to the sections of light aircraft such as the Cessna."
+    ],
+    [
+     "العزم حول المركز الهوائي سالب للمقاطع المنحنية، أي يخفض الأنف. في السيسنا يعادله الذيل الأفقي: يدفع في الغالب للأسفل خلف مركز الثقل فيبقى الأنف في مكانه.",
+     "The moment about the aerodynamic centre is negative for cambered sections, so it lowers the nose. On the Cessna the horizontal tail balances it: it pushes down behind the centre of gravity and the nose stays in place."
+    ],
+    [
+     "اعرض الذيل الأفقي على الطائرة",
+     "Show the horizontal tail on the aircraft"
+    ]
+   ],
+   "old": [
+    "الضغط موزّع على الجناح، لكن يمكن استبداله بقوة واحدة تؤثر عند «مركز الضغط». المزعج أن هذا المركز يتحرك كثيراً مع زاوية الهجوم في المقاطع المنحنية، بل يهرب بعيداً عندما يقترب الرفع من الصفر.",
+    "العزم حول المركز الهوائي سالب للمقاطع المنحنية (يخفض الأنف)، ويعوّضه الذيل."
+   ]
+  },
+  "tof:2": {
+   "en": [
+    [
+     "منحنى معدل الهبوط مع السرعة للسيسنا والمحرك متوقف، وخط مماس يحدد أفضل سرعة، والسيسنا تنزلق فوق الأرض",
+     "Curve of sink rate against speed for the Cessna with the engine stopped, with a tangent line that marks the best speed, and the Cessna gliding over the ground"
+    ],
+    [
+     "عندما يتوقف المحرك تصير السيسنا طائرة شراعية: تنزل دائماً بالنسبة للهواء. منحنى «القطبية» يبيّن معدل الهبوط لكل سرعة. أبعد مسافة تأتي من الخط المماس للمنحنى من نقطة الأصل، وهذه سرعة أفضل انزلاق: 68 عقدة في السيسنا.",
+     "When the engine stops, the Cessna becomes a glider: it always goes down through the air. The “polar” curve gives the sink rate at each speed. The longest distance comes from the line drawn from the origin that touches the curve, and that is the best glide speed: 68 knots in the Cessna."
+    ],
+    [
+     "مع ريح معاكسة أو هواء هابط، نرسم المماس من نقطة مزاحة، فتصير السرعة المثلى أعلى: تطير أسرع لتقضي وقتاً أقل في الظروف السيئة. حرّك الريح وشاهد كيف تقصر المسافة فوق الأرض مهما اخترت من سرعة.",
+     "With a headwind or sinking air we draw the tangent from a shifted point, so the best speed becomes higher: you fly faster to spend less time in the bad conditions. Move the wind and see how the distance over the ground gets shorter whatever speed you choose."
+    ],
+    [
+     "الوزن",
+     "Weight"
+    ],
+    [
+     "السرعة المصحّحة KCAS",
+     "Calibrated airspeed KCAS"
+    ],
+    [
+     "معدل الهبوط ft/min",
+     "Sink rate ft/min"
+    ],
+    [
+     "من ارتفاع 3,000 قدم",
+     "From 3,000 ft"
+    ],
+    [
+     "المسافة من 3,000 قدم",
+     "Distance from 3,000 ft"
+    ],
+    [
+     "الوزن الأكبر يعطي نسبة L/D القصوى نفسها لكن عند سرعة أعلى. والدليل يعطي سرعة واحدة للسيسنا، 68 عقدة، فاعتمدها؛ السرعة الأقل للوزن الأخف هنا حساب نظري. الطائرات الشراعية تحمل ماء ثقل لترفع هذه السرعة في الأيام القوية.",
+     "A heavier aircraft has the same highest L/D but at a higher speed. The manual gives one speed for the Cessna, 68 knots, so use that; the lower speed for a lighter weight here is a calculation. Sailplanes carry water ballast to raise this speed on strong days."
+    ],
+    [
+     "أقل معدل هبوط يأتي دائماً عند سرعة أبطأ من سرعة أفضل انزلاق. في هذا النموذج تقع عند سرعة الانهيار نفسها، فلا تُبطئ طائرتك لتبقى أطول في الجو.",
+     "The lowest sink rate always comes at a speed below the best glide speed. In this model it falls at the stall speed itself, so do not slow your aircraft down to stay longer in the air."
+    ],
+    [
+     "السيسنا والمروحة تدور مع الهواء والقلابات مرفوعة تنزلق حوالي 9 إلى 1، أي نحو 1.5 ميل بحري لكل 1,000 قدم. الطائرات الشراعية الحديثة تصل إلى حوالي 50 إلى 70. عند توقف المحرك اتبع قائمة الطوارئ، وهذا الدرس للفهم فقط.",
+     "With the propeller windmilling and the flaps up the Cessna glides at about 9 to 1, that is about 1.5 nautical miles per 1,000 ft. Modern sailplanes reach about 50 to 70. If the engine stops, follow the emergency checklist; this lesson is only for understanding."
+    ],
+    [
+     "زيادة وزن الطائرة أثناء الانزلاق:",
+     "A heavier weight during the glide:"
+    ],
+    [
+     "اعرض المروحة على الطائرة",
+     "Show the propeller on the aircraft"
+    ]
+   ],
+   "old": [
+    "الطائرة الشراعية تنزل دائماً بالنسبة للهواء. منحنى «القطبية» يبيّن معدل الهبوط لكل سرعة. أبعد مسافة تأتي من الخط المماس للمنحنى من نقطة الأصل: هذه سرعة أفضل انزلاق.",
+    "مع ريح معاكسة أو هواء هابط، نرسم المماس من نقطة مزاحة، فتصير السرعة المثلى أعلى: تطير أسرع لتقضي وقتاً أقل في الظروف السيئة. هذه فكرة «سرعة الطيران» عند الطيارين الشراعيين.",
+    "ماء الثقل (Ballast) يزيد الوزن: نفس L/D القصوى لكن عند سرعة أعلى، مفيد في الأيام القوية.",
+    "أقل معدل هبوط (للبقاء في تيار صاعد) عند سرعة أبطأ من سرعة أفضل انزلاق.",
+    "الطائرات الشراعية الحديثة تصل L/D حوالي 50 إلى 70.",
+    "زيادة وزن الطائرة الشراعية (ماء الثقل):"
+   ]
+  },
+  "tof:3": {
+   "en": [
+    [
+     "حسب نظرية كلفن، الدوران الكلي في الهواء يبقى صفراً. فعندما يبدأ الجناح بالحركة ويتولد عليه دوران Γ («الدوامة المقيدة»)، تتكون خلفه دوامة معاكسة بنفس الشدة: «دوامة البداية». الأرقام هنا لجناح بحجم جناح السيسنا، بسرعة قريبة من سرعة رفع الأنف في الإقلاع.",
+     "By Kelvin's theorem the total circulation in the air stays zero. So when the wing starts to move and a circulation Γ builds up on it (the “bound vortex”), an opposite vortex of the same strength forms behind it: the “starting vortex”. The numbers here are for a wing the size of the Cessna's, at a speed close to the one at which the nose is raised on take-off."
+    ],
+    [
+     "Γ = ½ · V∞ · c · c_l   (V∞ = 30 m/s ، c = 1.47 m)",
+     "Γ = ½ · V∞ · c · c_l   (V∞ = 30 m/s, c = 1.47 m)"
+    ],
+    [
+     "عند إقلاع السيسنا تبقى دوامة البداية قرب المدرج حيث ارتفع أنفها، والطائرة تبتعد عنها، فتصير الحلقة «مفتوحة» عملياً.",
+     "When the Cessna takes off, the starting vortex stays near the runway where the nose was raised, and the aircraft moves away from it, so in practice the ring is “open”."
+    ],
+    [
+     "اعرض طرف الجناح على الطائرة",
+     "Show the wing tip on the aircraft"
+    ],
+    [
+     "مجموع الدوامات خلف الجناح",
+     "Sum of the vortices behind the wing"
+    ]
+   ],
+   "old": [
+    "حسب نظرية كلفن، الدوران الكلي في الهواء يبقى صفراً. فعندما يبدأ الجناح بالحركة ويتولد عليه دوران Γ («الدوامة المقيدة»)، تتكون خلفه دوامة معاكسة بنفس الشدة: «دوامة البداية».",
+    "في الطيران الحقيقي تبقى دوامة البداية على المدرج بعيداً، والحلقة «مفتوحة» عملياً."
+   ]
+  },
+  "tof:4": {
+   "en": [
+    [
+     "في المقاطع السميكة، مثل مقاطع الطائرات الخفيفة، يبدأ الانفصال من الحافة الخلفية ويتقدم تدريجياً فيكون الانهيار ناعماً. في المقاطع الرقيقة قد ينفصل الهواء فجأة من الحافة الأمامية فيسقط الرفع بشدة. وعدد رينولدز الأكبر يؤخر الانفصال قليلاً؛ هو حوالي 3 ملايين لجناح السيسنا قرب الانهيار.",
+     "On thick sections, like those of light aircraft, separation starts at the trailing edge and moves forward gradually, so the stall is gentle. On thin sections the air may separate suddenly from the leading edge and the lift drops sharply. A higher Reynolds number delays separation a little; it is about 3 million for the Cessna's wing near the stall."
+    ],
+    [
+     "الانهيار سببه زاوية الهجوم: يحدث بأي سرعة إذا تجاوزت الزاوية الحرجة، والعلاج يبدأ بخفضها. مولّدات الدوامات الصغيرة على أجنحة بعض الطائرات تخلط هواءً سريعاً داخل الطبقة المتاخمة فتؤخر الانفصال.",
+     "The cause of a stall is the angle of attack: it happens at any speed once the critical angle is passed, and the cure starts with lowering that angle. The small vortex generators on some aircraft's wings mix fast air into the boundary layer and so delay separation."
+    ],
+    [
+     "السيسنا بالوزن الأقصى وبلا قدرة وجناحاها مستويان تنهار عند 48 عقدة مؤشرة بلا قلابات و40 عقدة مع قلابات 30°. وصافرة الإنذار تبدأ قبل الانهيار بـ5 إلى 10 عقد.",
+     "At its highest weight, without power and with the wings level, the Cessna stalls at 48 knots indicated with the flaps up and at 40 knots with 30° of flap. The warning horn starts 5 to 10 knots before the stall."
+    ],
+    [
+     "اعرض الجناح على الطائرة",
+     "Show the wing on the aircraft"
+    ]
+   ],
+   "old": [
+    "في المقاطع السميكة يبدأ الانفصال من الحافة الخلفية ويتقدم تدريجياً فيكون الانهيار ناعماً. في المقاطع الرقيقة قد ينفصل الهواء فجأة من الحافة الأمامية فيسقط الرفع بشدة. وعدد رينولدز الأكبر يؤخر الانفصال قليلاً.",
+    "مولّدات الدوامات الصغيرة على أجنحة بعض الطائرات تخلط هواءً سريعاً داخل الطبقة المتاخمة فتؤخر الانفصال."
+   ]
+  },
+  "tof:5": {
+   "en": [
+    [
+     "الرفع لا يتوزع بالتساوي على الباع. الجناح المستطيل يحمل معاملاً محلياً أعلى عند الجذر، والجناح المستدق كثيراً يحمل معاملاً أعلى قرب الطرف. الجزء الذي يصل أولاً إلى أقصى معامل رفع ينهار أولاً. جناح السيسنا بين الاثنين: وتره ثابت حتى قرب نصف المسافة إلى الطرف، ثم يستدق قليلاً.",
+     "Lift is not shared equally along the span. A rectangular wing carries a higher local coefficient at the root, and a strongly tapered wing carries a higher one near the tip. The part that reaches its highest lift coefficient first stalls first. The Cessna's wing is between the two: its chord is constant to about half-way to the tip and then tapers a little."
+    ],
+    [
+     "الانهيار عند الطرف خطير لأنه يُفقد الجنيحات فعاليتها وقد يجعل الطائرة تميل فجأة. لذلك يُصمَّم جناح الطائرة الخفيفة بالتواء للأسفل عند الطرف (Washout) ليبدأ الانهيار من الجذر. وتضيف الطائرات الكبيرة شرائح أمامية خارجية.",
+     "A stall at the tip is dangerous, because the ailerons lose their effect and the aircraft may roll suddenly. So a light aircraft's wing is built with the tip twisted down (washout), to make the stall start at the root. Large aircraft add slats on the outer wing."
+    ],
+    [
+     "الجزء ذو الوتر الثابت من نصف الباع",
+     "Constant-chord part of the half span"
+    ],
+    [
+     "جناح السيسنا (تقريبي)",
+     "The Cessna's wing (approximate)"
+    ],
+    [
+     "مستدق ومائل للخلف",
+     "Tapered and swept back"
+    ],
+    [
+     "الجنيح",
+     "Aileron"
+    ],
+    [
+     "التوزيع هنا بتقريب شرنك المبسّط، ومعالجة الميلان تقريبية. أوتار جناح السيسنا مقيسة تقريباً من رسم الدليل، أما الالتواء (3 درجات) فتقدير غير مؤكد.",
+     "The distribution here uses Schrenk's simplified approximation, and the sweep is treated roughly. The chords of the Cessna's wing are measured approximately from the manual's drawing, but the twist (3 degrees) is an unconfirmed estimate."
+    ],
+    [
+     "أغلب طائرات التدريب مصممة ليبدأ الانهيار من الجذر ويتقدم نحو الطرف، فيبقى للجنيحات أثر مدة أطول. ومع ذلك يبدأ التعافي بخفض زاوية الهجوم، لا بالجنيحات.",
+     "Most training aircraft are designed so that the stall starts at the root and moves towards the tip, so the ailerons keep some effect for longer. Even so, the recovery starts by lowering the angle of attack, not with the ailerons."
+    ],
+    [
+     "اعرض الجنيح على الطائرة",
+     "Show the aileron on the aircraft"
+    ]
+   ],
+   "old": [
+    "الرفع لا يتوزع بالتساوي على الباع. الجناح المستطيل يحمل معاملاً محلياً أعلى عند الجذر، والجناح المستدق كثيراً يحمل معاملاً أعلى قرب الطرف. الجزء الذي يصل أولاً إلى أقصى معامل رفع ينهار أولاً.",
+    "الانهيار عند الطرف خطير لأنه يُفقد الجنيحات فعاليتها وقد يجعل الطائرة تميل فجأة. لذلك يُصمَّم الجناح بالتواء للأسفل عند الطرف (Washout) أو بشرائح أمامية خارجية، ليبدأ الانهيار من الجذر.",
+    "التوزيع هنا بتقريب شرنك المبسّط، ومعالجة الميلان تقريبية.",
+    "الطائرات الحديثة تجمع الاستدقاق مع التواء الطرف والشرائح الأمامية لتبقى الأطراف تعمل حتى بعد بدء الانهيار عند الجذر."
+   ]
+  },
+  "tof:7": {
+   "en": [
+    [
+     "السيسنا والقلابات مرفوعة",
+     "The Cessna, flaps up"
+    ],
+    [
+     "كأن القلابات نازلة",
+     "As if the flaps were down"
+    ],
+    [
+     "جناح قصير",
+     "Short wing"
+    ],
+    [
+     "لأن ε تزداد مع زاوية الهجوم، يتأثر الذيل بتغير الزاوية أقل مما نتوقع، بنسبة (1 − dε/dα). هذا يقلل مساهمة الذيل في الاستقرار، والجناح ذو نسبة الباع الصغيرة يرسل هواءً نازلاً أقوى. نسبة باع السيسنا حوالي 7.5.",
+     "Because ε grows with the angle of attack, the tail feels a change of angle less than we expect, by the factor (1 − dε/dα). This reduces the tail's contribution to stability, and a wing of small aspect ratio sends down stronger downwash. The Cessna's aspect ratio is about 7.5."
+    ],
+    [
+     "إنزال القلابات يزيد رفع الجناح، فيزيد الهواء النازل ويتغير الهواء الذي يصل إلى الذيل. لهذا يتغير توازن السيسنا مع كل درجة قلاب، ويعيد الطيار ضبط الموازن. في الرسم زاوية انحراف التيار مضخّمة ثلاث مرات لتُرى، وزاوية تركيب الذيل هنا رقم مثال.",
+     "Lowering the flaps increases the wing's lift, so the downwash grows and the air that reaches the tail changes. That is why the Cessna's balance changes with each step of flap and the pilot resets the trim. In the drawing the deflection angle of the flow is magnified three times so that it can be seen, and the tail's setting angle here is an example number."
+    ],
+    [
+     "اعرض الذيل الأفقي على الطائرة",
+     "Show the horizontal tail on the aircraft"
+    ]
+   ],
+   "old": [
+    "لأن ε تزداد مع زاوية الهجوم، يتأثر الذيل بتغير الزاوية أقل مما نتوقع، بنسبة (1 − dε/dα). هذا يقلل مساهمة الذيل في الاستقرار، والجناح ذو نسبة الباع الصغيرة يرسل هواءً نازلاً أقوى.",
+    "في الرسم زاوية انحراف التيار مضخّمة ثلاث مرات لتُرى."
+   ]
+  },
+  "tof:8": {
+   "en": [
+    [
+     "القلاب الذي وتره ربع وتر الجناح يعطي نحو 60% من أثر تدوير المقطع كله. لكن بعد نحو 10–15° ينفصل الهواء فوق القلاب البسيط فتقل فعاليته. لهذا قلابات السيسنا مشقوقة بشق واحد: يمر هواء من الشق إلى سطح القلاب العلوي فيؤخر انفصاله.",
+     "A flap whose chord is a quarter of the wing's gives about 60% of the effect of turning the whole section. But beyond about 10–15° the air separates over a plain flap and its effect drops. That is why the Cessna's flaps have a single slot: air passes through the slot to the flap's upper surface and delays the separation."
+    ],
+    [
+     "مواضع قلابات السيسنا هي 10° و20° و30°، ونسبة وترها هنا (22%) تقدير من الرسم. التصحيح بعد 10° تقريب تجريبي لانفصال الهواء فوق القلاب البسيط؛ القلاب المشقوق يحافظ على فعالية أعلى.",
+     "The Cessna's flap settings are 10°, 20° and 30°, and their chord ratio here (22%) is an estimate from the drawing. The correction beyond 10° is an empirical approximation of the separation over a plain flap; a slotted flap keeps a higher effectiveness."
+    ],
+    [
+     "المقطع المرسوم NACA 2412 مثال، والمنحنيات خطية لا تُظهر الانهيار. ودفة الارتفاع ودفة الاتجاه تعملان بفكرة القلاب البسيط نفسها.",
+     "The section drawn, NACA 2412, is an example, and the curves are linear and do not show the stall. The elevator and the rudder work by the same idea as the plain flap."
+    ]
+   ],
+   "old": [
+    "القلاب الذي وتره ربع وتر الجناح يعطي نحو 60% من أثر تدوير المقطع كله. لكن بعد نحو 10–15° ينفصل الهواء فوق القلاب البسيط فتقل فعاليته، ولهذا تستخدم طائرات النقل قلابات مشقوقة تعيد تنشيط الهواء.",
+    "التصحيح بعد 10° تقريب تجريبي لانفصال الهواء فوق القلاب البسيط؛ القلابات المشقوقة ومتعددة الأجزاء تحافظ على فعالية أعلى.",
+    "المقطع المرسوم NACA 2412، والمنحنيات خطية لا تُظهر الانهيار."
+   ]
+  },
+  "tof:9": {
+   "en": [
+    [
+     "وللهبّات قاعدة أخرى: يزيد الطيار سرعة الاقتراب قليلاً عندما تكون الريح هبّات. القاعدة الشائعة في الطائرات الخفيفة: أضف نصف الهبّة. إذا كانت الريح 15 عقدة وتهب إلى 25، فالهبّة 10 والإضافة 5 عقد. وكن مستعداً لزيادة القدرة في آخر مئات الأقدام.",
+     "Gusts have a rule of their own: the pilot flies the approach a little faster when the wind is gusty. The common rule for light aircraft: add half of the gust. If the wind is 15 knots gusting to 25, the gust is 10 and you add 5 knots. And be ready to add power in the last few hundred feet."
+    ],
+    [
+     "سرعة الاقتراب المختارة",
+     "Chosen approach speed"
+    ],
+    [
+     "الإضافة للهبّة",
+     "Added for the gust"
+    ],
+    [
+     "سرعة الاقتراب = السرعة المختارة + ½ الهبّة",
+     "Approach speed = chosen speed + ½ gust"
+    ],
+    [
+     "في السيسنا سرعة الاقتراب مع قلابات 30° من 60 إلى 70 عقدة مؤشرة. لا تضف أكثر من نصف الهبّة: السرعة الزائدة تطيل الطفو فوق المدرج ومسافة الهبوط. والرقم الملزم دائماً هو ما في دليل طائرتك.",
+     "In the Cessna the approach speed with 30° of flap is 60 to 70 knots indicated. Do not add more than half of the gust: extra speed lengthens the float over the runway and the landing distance. The binding figure is always the one in your aircraft's manual."
+    ],
+    [
+     "الريح 10 عقد وتهب إلى 20 عقدة. الإضافة حسب القاعدة:",
+     "The wind is 10 knots gusting to 20. By the rule you add:"
+    ],
+    [
+     "الهبّة 20 − 10 = 10، ونصفها 5.",
+     "The gust is 20 − 10 = 10, and half of it is 5."
+    ],
+    [
+     "اعرض أنبوب بيتو على الطائرة",
+     "Show the pitot tube on the aircraft"
+    ],
+    [
+     "نقص السرعة في الرسم أسوأ حالة: في نزول عادي يتوزع النقص على نحو دقيقتين، فتعوّضه زيادة قليلة في القدرة أو خفض بسيط للأنف. الخطر حين يكون التغير مفاجئاً.",
+     "The loss of speed in the drawing is the worst case: in a normal descent it is spread over about two minutes, so a little power or a slightly lower nose makes up for it. The danger is a sudden change."
+    ]
+   ],
+   "pat": [
+    [
+     "لو ثبتت السرعة الأرضية {0} kt",
+     "If ground speed stayed fixed {0} kt"
+    ]
+   ],
+   "old": [
+    "لهذا يضيف الطيارون هامشاً لسرعة الاقتراب. قاعدة شائعة في طائرات النقل: نصف الريح الثابتة مع كامل الهبّة، بحد أدنى 5 وأقصى 20 عقدة، مع الاستعداد لزيادة القدرة في آخر مئات الأقدام.",
+    "قاعدة الإضافة المعروضة شائعة في طائرات النقل، والرقم الملزم دائماً هو ما في دليل الطائرة المعنية.",
+    "ريح 20 عقدة وهبّة 10، الإضافة حسب القاعدة:",
+    "½ × 20 + 10 = 20، وهو الحد الأقصى.",
+    "V_APP = V_REF + max(5, min(20, ½ الريح + الهبّة))"
+   ]
+  },
+  "tof:11": {
+   "en": [
+    [
+     "السيسنا من فوق تطير بزاوية انزلاق عن مسارها والدفة مزاحة، ومنظر صغير من الخلف يبين الميل، ومنحنى معدل الهبوط مع زاوية الانزلاق",
+     "The Cessna from above flying at a slip angle to its path with the rudder deflected, a small view from behind that shows the bank, and a curve of sink rate against slip angle"
+    ],
+    [
+     "النتيجة نزول أشد بنفس السرعة، وهي طريقة لتصحيح الاقتراب العالي، خصوصاً والقلابات مرفوعة. الجسم المائل يولد قوة جانبية يوازنها الميل، لذلك يلزم ميل أكبر لانزلاق أكبر.",
+     "The result is a steeper descent at the same speed. It is a way to correct an approach that is too high, especially with the flaps up. The slanted fuselage makes a side force that the bank balances, so more slip needs more bank."
+    ],
+    [
+     "من الخلف",
+     "from behind"
+    ],
+    [
+     "الأرقام للسيسنا 172S بوزن 2,550 رطلاً والمحرك على الخمول والقلابات مرفوعة. النزول بلا انزلاق مضبوط على جدول الانزلاق في الدليل، أما معاملات الانزلاق الجانبي فتقريبية.",
+     "The numbers are for the Cessna 172S at 2,550 lb with the engine idling and the flaps up. The descent without slip is fitted to the manual's glide chart, while the side-slip coefficients are approximate."
+    ],
+    [
+     "دليل السيسنا ينبّه: مع قلابات أكثر من 20° قد يجعل الانزلاق الشديد دفة الارتفاع تهتز قليلاً عند بعض السرعات والزوايا ومواضع مركز الثقل، فتجنّبه. وقد يخطئ عدّاد السرعة أثناء الانزلاق، فراقب وضع الأنف. وأنهِ الانزلاق قبل ملامسة المدرج: سوِّ الجناحين وأرخِ الدفة معاً.",
+     "The Cessna's manual warns that with more than 20° of flap a steep slip may make the elevator oscillate slightly at some combinations of speed, angle and centre of gravity, so avoid it. The airspeed indicator may also be wrong during a slip, so watch the nose attitude. End the slip before touchdown: level the wings and release the rudder together."
+    ],
+    [
+     "اعرض دفة الاتجاه على الطائرة",
+     "Show the rudder on the aircraft"
+    ]
+   ],
+   "old": [
+    "النتيجة نزول أشد بنفس السرعة، وهي طريقة قديمة لتصحيح الاقتراب العالي في الطائرات بلا قلابات. الجسم المائل يولد قوة جانبية يوازنها الميل، لذلك يلزم ميل أكبر لانزلاق أكبر.",
+    "أرقام لطائرة تدريب صغيرة كتلتها نحو طن، والمعاملات تقريبية.",
+    "بعض أدلة الطائرات تمنع الانزلاق مع القلابات المنزلة لأنه قد يغير تدفق الهواء على الذيل."
+   ]
+  },
+  "tof:12": {
+   "en": [
+    [
+     "السيسنا من الخلف وجناحها يدور، والجناح النازل والصاعد بسهمي رفع مختلفين، ومنحنى معامل الرفع مع زاوية الهجوم عليه نقطتا طرفي الجناح",
+     "The Cessna from behind with its wing rolling, the descending and the rising wing with two different lift arrows, and a curve of lift coefficient against angle of attack with a point for each wing tip"
+    ],
+    [
+     "الخروج حسب دليل السيسنا: الخانق على الخمول والجنيحات محايدة، ثم دفة الاتجاه كاملة عكس الدوران، ثم المقود للأمام بسرعة حتى ينكسر الانهيار. ثبّت ذلك حتى يقف الدوران، ثم أعد الدفة للوسط واخرج من الغطسة بنعومة.",
+     "Recovery by the Cessna's manual: throttle to idle and ailerons neutral, then full rudder against the rotation, then the control wheel briskly forward until the stall is broken. Hold this until the rotation stops, then centre the rudder and come out of the dive smoothly."
+    ],
+    [
+     "الحلزون المقصود في السيسنا 172S مسموح فقط في فئة Utility: وزن الإقلاع حتى 2,200 رطل، والمقعد الخلفي وحجرة الأمتعة فارغان، والقلابات مرفوعة. وهو ممنوع في الفئة العادية، ولا تجرّبه بلا مدرّب مؤهل.",
+     "An intentional spin in the Cessna 172S is allowed only in the Utility category: take-off weight up to 2,200 lb, rear seat and baggage compartment empty, and flaps up. It is prohibited in the Normal category, and never try it without a qualified instructor."
+    ],
+    [
+     "اعرض دفة الاتجاه على الطائرة",
+     "Show the rudder on the aircraft"
+    ],
+    [
+     "النازل",
+     "Down"
+    ],
+    [
+     "الصاعد",
+     "Up"
+    ],
+    [
+     "دوران ذاتي: الدوران يزداد",
+     "Autorotation: the roll builds up"
+    ],
+    [
+     "تخميد: الدوران يضعف",
+     "Damping: the roll dies out"
+    ],
+    [
+     "بعد الانهيار ينقلب الأمر: الزاوية الأكبر تعطي رفعاً أقل، فيصبح الجناح النازل أضعف ويستمر الدوران ويتسارع. هذا «الدوران الذاتي» هو قلب الحلزون. ويبدأ الحلزون حين يجتمع الانهيار مع انعراج الأنف إلى جهة، ولهذا يبدأ الخروج منه بدفة الاتجاه كاملة عكس الدوران، وبعدها مباشرة تُقلَّل زاوية الهجوم بدفع المقود للأمام.",
+     "Beyond the stall it turns round: the larger angle gives less lift, so the descending wing becomes weaker and the roll continues and speeds up. This \"autorotation\" is the heart of the spin. A spin starts when a stall and a yaw come together, so recovery begins with full rudder against the rotation, and immediately after it the angle of attack is reduced by moving the control wheel forward."
+    ],
+    [
+     "الوزن يدفعه",
+     "The weight pushes it"
+    ]
+   ],
+   "pat": [
+    [
+     "طرف الجناح النازل α = {0}°",
+     "Descending wing tip α = {0}°"
+    ],
+    [
+     "طرف الجناح الصاعد α = {0}°",
+     "Rising wing tip α = {0}°"
+    ]
+   ],
+   "old": [
+    "بعد الانهيار ينقلب الأمر: الزاوية الأكبر تعطي رفعاً أقل، فيصبح الجناح النازل أضعف ويستمر الدوران ويتسارع. هذا «الدوران الذاتي» هو قلب الحلزون، ولهذا يبدأ الخروج منه بتقليل زاوية الهجوم.",
+    "الخروج من الحلزون يتبع دليل كل طائرة، لكن جوهره دائماً إيقاف الدوران وتقليل زاوية الهجوم.",
+    "الذيل يدفعه"
+   ]
+  },
+  "tof:13": {
+   "en": [
+    [
+     "السيسنا من الجنب وخط دفع المروحة قرب مركز الثقل وتيار هواء من المروحة إلى الذيل، ومنحنى زاوية دفة الارتفاع اللازمة للتوازن مع السرعة",
+     "The Cessna from the side with the propeller's thrust line near the centre of gravity and a stream of air from the propeller to the tail, and a curve of the elevator angle needed for balance against speed"
+    ],
+    [
+     "مروحة السيسنا في المقدمة، وخط دفعها يمر قريباً من مركز الثقل، فذراعه قصير وعزمه صغير. وفي الطائرات التي محركاتها تحت الجناح يمر الخط بعيداً تحت مركز الثقل، فيرتفع الأنف بقوة عند زيادة الدفع.",
+     "The Cessna's propeller is at the front and its thrust line passes close to the centre of gravity, so its arm is short and its moment small. On aircraft with engines under the wing the line passes far below the centre of gravity, so the nose rises strongly when thrust is added."
+    ],
+    [
+     "ومع ذلك يرتفع أنف السيسنا عند زيادة القدرة. السبب الأكبر هو تيار المروحة: هواء أسرع يصل إلى الذيل فيزيد دفعه للأسفل. والأثر أوضح عند السرعة المنخفضة، لهذا يحتاج إلغاء الهبوط بكامل القدرة إلى دفع المقود للأمام ثم ضبط الموازن.",
+     "Even so, the Cessna's nose rises when power is added. The larger cause is the propeller's slipstream: faster air reaches the tail and increases its downward push. The effect is clearest at low speed, which is why a balked landing at full power needs the control wheel pushed forward and then the trim reset."
+    ],
+    [
+     "القدرة",
+     "Power"
+    ],
+    [
+     "جزء الذيل داخل تيار المروحة",
+     "Part of the tail inside the slipstream"
+    ],
+    [
+     "إلغاء الهبوط (60 عقدة)",
+     "Balked landing (60 knots)"
+    ],
+    [
+     "تطواف",
+     "Cruise"
+    ],
+    [
+     "خط الدفع وحده",
+     "Thrust line alone"
+    ],
+    [
+     "المسافة بين الخط والمركز مكبّرة",
+     "The distance between line and centre is enlarged"
+    ],
+    [
+     "لا عزم من القدرة",
+     "No moment from the power"
+    ],
+    [
+     "دفة الارتفاع (°)",
+     "Elevator (°)"
+    ],
+    [
+     "عزم خط الدفع",
+     "Moment of the thrust line"
+    ],
+    [
+     "ΔC_m من تيار المروحة",
+     "ΔC_m from the slipstream"
+    ],
+    [
+     "ΔC_m الكلي",
+     "Total ΔC_m"
+    ],
+    [
+     "حركة دفة الارتفاع اللازمة",
+     "Elevator movement needed"
+    ],
+    [
+     "M = −T · z   (z موجب فوق مركز الثقل)",
+     "M = −T · z   (z positive above the centre of gravity)"
+    ],
+    [
+     "تيار المروحة: Δq / q = (T / A) / q",
+     "Slipstream: Δq / q = (T / A) / q"
+    ],
+    [
+     "الأرقام تقديرية. الدفع محسوب من جدول الصعود في الدليل، ومساحة الجناح 16.17 م² ووتره المتوسط 1.49 م. أما موضع خط الدفع، وحصة الذيل من التيار (f)، وعزم الذيل (C_m = 0.1) فأمثلة لتوضيح الفكرة.",
+     "The numbers are estimates. The thrust is worked out from the manual's climb table, the wing area is 16.17 m² and its mean chord 1.49 m. The position of the thrust line, the tail's share of the stream (f) and the tail moment (C_m = 0.1) are examples to make the idea clear."
+    ],
+    [
+     "في الطيران الفعلي يُزال الضغط المستمر على المقود بقرص الموازن. وعند إلغاء الهبوط يكون الموازن مضبوطاً على الاقتراب، فيرتفع الأنف أكثر: توقّع ذلك وادفع المقود.",
+     "In real flight the steady pressure on the control wheel is removed with the trim wheel. In a balked landing the trim is still set for the approach, so the nose rises more: expect it and push the wheel."
+    ],
+    [
+     "إذا مرّ خط الدفع تحت مركز الثقل، فزيادة الدفع:",
+     "If the thrust line passes below the centre of gravity, adding thrust:"
+    ],
+    [
+     "قوة دفة الارتفاع ∝ V²، والدفع لا يقل عند السرعة المنخفضة",
+     "Elevator force ∝ V², while the thrust does not fall at low speed"
+    ],
+    [
+     "اعرض دفة الارتفاع على الطائرة",
+     "Show the elevator on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "{0}° للأعلى (سحب الأنف)",
+     "{0}° up (nose-up pull)"
+    ]
+   ],
+   "old": [
+    "محركات معظم طائرات النقل معلقة تحت الجناح، أي أسفل مركز الثقل. عند زيادة الدفع يولد خط الدفع عزماً يرفع الأنف، وعند تقليله ينخفض الأنف.",
+    "الأثر أوضح عند السرعة المنخفضة، لأن قوة المصعد المضادة تعتمد على مربع السرعة. لهذا يحتاج الإجهاض بقدرة كاملة عند سرعة الاقتراب انتباهاً لدفع الأنف ثم ضبط الموازن.",
+    "أرقام قريبة من طائرة نقل متوسطة بمحركين (مساحة الجناح 124.6 m² والوتر المتوسط 4.17 m)، وفاعلية المصعد تقريبية.",
+    "في الطيران الفعلي يُزال الضغط المستمر على عصا التحكم بالموازن (Stabilizer trim).",
+    "محركات تحت مركز الثقل، زيادة الدفع:",
+    "قوة المصعد ∝ V² بينما الدفع ثابت تقريباً"
+   ]
+  }
+ }
+}
