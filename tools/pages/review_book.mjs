@@ -171,7 +171,7 @@ ${RV_CSS}
 </div>
 <div class="rv-app"><p>المجسّم الجديد لسيسنا 172 يشتغل هنا بلا خادم: 100 قطعة مسمّاة، والتفكيك، والأشعة السينية، والمقطع، والأنظمة، ومختبر المحرك، والجولات الموجّهة. اضغط أي قطعة لتفتح بطاقتها هنا.</p><a class="btn" href="c172.html">افتح المجسّم ثلاثي الأبعاد (100 قطعة)</a></div>
 ${REPORT ? `<div class="rv-app"><p>التقرير النهائي: شنو خلص بالأرقام، شلون تجرّبه، شنو نحتاج منك، والمخاطر الباقية.</p><a class="btn" href="#report">اقرأ التقرير النهائي</a></div>` : ""}
-<div class="rv-app"><p>التطبيق القديم (A380 و747 و737 وسيسنا 172، المكتبة الهندسية 274 درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
+<div class="rv-app"><p>التطبيق القديم (سيسنا 172، المكتبة الهندسية ${n(JSON.parse(fs.readFileSync(path.join(ROOT, "content/legacy/lessons.json"), "utf8")).hand.length)} درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
 <p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
 ${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="${k}"${i ? " hidden" : ""}>${lists[k].join("")}</ul>`).join("\n")}
@@ -326,7 +326,7 @@ ${RV_CSS}
 <main class="rv-in" id="main">
 <h1>دروس سيسنا 172</h1>
 <p class="lead">${n(CAT.engineer.length)} درس لمسار المهندس و${n(CAT.pilot.length)} لمسار الطيار، و${n(PCAT.length)} قطعة على المجسّم. هنا العناوين فقط: نص الدروس وبطاقات القطع الكاملة على موقع بيرجس وتنفتح بكود قسم سيسنا 172.</p>
-<div class="toolbar"><a class="btn" href="c172.html">المجسّم ثلاثي الأبعاد (100 قطعة)</a><a class="btn ghost" href="index.html">رجوع للتطبيق (737 و747 وA380)</a></div>
+<div class="toolbar"><a class="btn" href="c172.html">المجسّم ثلاثي الأبعاد (100 قطعة)</a><a class="btn ghost" href="index.html">رجوع للتطبيق</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
 <p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
 ${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="${k}"${i ? " hidden" : ""}>${tlist[k].join("")}</ul>`).join("\n")}
@@ -353,7 +353,7 @@ ${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="$
 </html>
 `;
 const appC172 = c172Page({ brand: APP_BRAND, note: `${NOTICE}.`, cardLead: "",
-  nav: '<a class="btn ghost" href="lessons.html">دروس سيسنا (العناوين)</a><a class="btn ghost" href="index.html">رجوع للتطبيق (737 و747 وA380)</a>',
+  nav: '<a class="btn ghost" href="lessons.html">دروس سيسنا (العناوين)</a><a class="btn ghost" href="index.html">رجوع للتطبيق</a>',
   partHref: (p) => `c172.html#parts=${esc(p.id)}`,
   links: 'window.BIRJIS_VIEWER_LINKS={part:function(id){return "lessons.html#part-"+String(id).replace(/_/g,"-")},lesson:function(id){return "lessons.html#"+id},ask:null,cockpit:null};',
   foot: "المجسّم أصلي مرسوم بالكود لبيرجس (بلا شعارات). القطع الداخلية مرسومة تخطيطياً للتعليم. القمرة التفاعلية وبطاقات القطع الكاملة واسأل ميسلون على موقع بيرجس." });
@@ -479,13 +479,13 @@ if (fs.existsSync(atlas)) { const page = fs.readFileSync(path.join(OUT, "atlas.h
   const main = page.lastIndexOf("</script>", page.indexOf("window.BIRJIS_C172_REVIEW")); if (main < 1e6) throw new Error("claude copy: the app's script is not where it was");   // the app's script ends before the owner's texts
   const app = page.slice(0, main).trimEnd() + "\n;window.birjisUp=1;\n" + page.slice(main, at) + "\n" + APP_JS + page.slice(at);
   const gf = app.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n/), pre = app.match(/<link rel="preconnect"[^>]*>\n/g) || []; if (!gf || pre.length !== 2) throw new Error("claude copy: the app's font links are not where they were");
-  fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: تطبيق عربي لتعلّم الطائرات بمجسّمات ثلاثية الأبعاد (سيسنا 172 و737 و747 وA380)، دروس، قمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. Arabic aircraft learning app with 3D models, lessons, a live Cessna 172 cockpit and a flight simulator game.")}
+  fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: سيسنا 172 التفاعلية لطلبة الطيران: مجسّم ثلاثي الأبعاد، ودروس، وقمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. An interactive Cessna 172 for aviation students, in Arabic: a 3D model, lessons, a live cockpit and a flight simulator game.")}
 <script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true};</script>
 ${RESCUE}
 ${GM_CSS}
 ` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""],
     ['<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', `<script>${THREE_JS}</script>`], [pre[0], ""], [pre[1], ""], [gf[0], `<style id="bjF">${facesAll}</style>\n`],
-    ["const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};", "const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false, off:true};"], ['const S = {ac:"a380", sel:null,', 'const S = {ac:"c172", sel:null,']], "index.html")); }
+    ["const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};", "const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false, off:true};"]], "index.html")); }
 console.log(`claude copy (full, open): dist/claude/ ${fs.readdirSync(CL).map((f) => `${f} ${Math.round(fs.statSync(path.join(CL, f)).size / 1024)} KB`).join(", ")}`);
 
 // ---------- dist/one/birjis.html: the same four pages in ONE file that needs nothing else, not even the network (2026-12-22, the owner:
