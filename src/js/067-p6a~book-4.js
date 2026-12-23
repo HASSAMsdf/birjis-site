@@ -1,45 +1,46 @@
 /* ---------- Book 4: Mechanics of Flight ---------- */
 LESSONS.mof.push({
   ar:"الهبوط: المسافة من 50 قدماً حتى التوقف", en:"Landing distance",
-  alt:"طائرة تنزل بزاوية 3 درجات فوق عتبة المدرج على ارتفاع 50 قدماً، ثم تلامس وتفرمل حتى التوقف، مع علامة نقطة التوقف وطول المدرج المطلوب",
-  intro:["مسافة الهبوط جزءان: جزء جوي من ارتفاع 50 قدماً فوق عتبة المدرج حتى ملامسة العجلات، وجزء أرضي من الملامسة حتى التوقف. سرعة الاقتراب المرجعية Vref تساوي تقريباً 1.23 من سرعة الانهيار في وضع الهبوط.",
-         "على الأرض تُبطئ الطائرة الفرامل (يحدّها احتكاك الإطارات بالمدرج)، والكوابح الهوائية التي تلغي الرفع فتضغط العجلات على الأرض، وعكس الدفع. المدرج المبتل أو المتجمد يقلل الاحتكاك فتطول المسافة كثيراً."],
-  ctl:[{k:"wf",ar:"الوزن (نسبة من أقصى وزن هبوط)",min:0.6,max:1,step:0.01,v:0.9,f:v=>nf(v*100,0)+"%"},{k:"mu",ar:"معامل الفرملة الفعّال",min:0.04,max:0.45,step:0.01,v:0.35,f:v=>nf(v,2)},
-       {k:"elev",ar:"ارتفاع المطار",min:0,max:2500,step:50,v:0,f:v=>nf(v,0)+" m"},{k:"wind",ar:"رياح أمامية (سالب = خلفية)",min:-10,max:30,step:1,v:0,f:v=>nf(v,0)+" kt"}],
-  tog:[{k:"rev",ar:"عكس الدفع",v:true},{k:"spl",ar:"الكوابح الهوائية",v:true}],
-  pre:[{ar:"مدرج جاف",set:{mu:0.35}},{ar:"مدرج مبتل",set:{mu:0.18}},{ar:"جليد",set:{mu:0.06}},{ar:"مطار مرتفع",set:{elev:2200,mu:0.35}}],
+  alt:"طائرة تنزل فوق عتبة المدرج على ارتفاع 50 قدماً، ثم تلامس وتفرمل حتى التوقف، مع علامة نقطة التوقف وطول المدرج مع هامش الأمان",
+  intro:["مسافة الهبوط جزءان: جزء جوي من ارتفاع 50 قدماً فوق عتبة المدرج حتى ملامسة العجلات، وجزء أرضي من الملامسة حتى التوقف. سرعة الاقتراب للمدرج القصير بدليل السيسنا 172S هي 61 عقدة مؤشرة والقلابات 30°، يعني حوالي 1.33 من سرعة الانهيار بهذا الوضع.",
+         "على الأرض تُبطئ الطائرة الفرامل، ويحدّها احتكاك الإطارات بالمدرج. ورفع القلابات بعد الملامسة يقلل الرفع، فيضغط وزن الطائرة على العجلات وتقوى الفرملة. المدرج المبتل أو المتجمد يقلل الاحتكاك فتطول المسافة كثيراً."],
+  ctl:[{k:"wf",ar:"الوزن (نسبة من أقصى وزن هبوط)",min:0.7,max:1,step:0.01,v:1,f:v=>nf(v*100,0)+"% ("+nf(v*LCS.mtow,0)+" kg)"},{k:"mu",ar:"معامل الفرملة الفعّال",min:0.04,max:0.45,step:0.01,v:0.35,f:v=>nf(v,2)},
+       {k:"elev",ar:"ارتفاع المطار",min:0,max:2438.4,step:30.48,v:0,f:v=>nf(v/0.3048,0)+" ft ("+nf(v,0)+" m)"},{k:"wind",ar:"رياح أمامية (سالب = خلفية)",min:-10,max:25,step:1,v:0,f:v=>nf(v,0)+" kt"},{k:"mg",ar:"هامش الأمان اللي تختاره",min:0,max:100,step:5,v:50,f:v=>"+"+nf(v,0)+"%"}],
+  tog:[{k:"fl",ar:"القلابات 30°",v:true},{k:"up",ar:"رفع القلابات بعد الملامسة",v:true}],
+  pre:[{ar:"مدرج جاف",set:{mu:0.35}},{ar:"مدرج مبتل",set:{mu:0.18}},{ar:"جليد",set:{mu:0.06}},{ar:"مطار مرتفع",set:{elev:1524,mu:0.35}}],
   init(st){ st.ph=0; },
-  calc(st){
-    const m=66000*st.wf, S=124.6, rho=isa(st.elev).rho, CLmax=2.4, W=m*G0;
-    st.Vs=Math.sqrt(2*W/(rho*S*CLmax)); st.Vref=1.23*st.Vs; const wnd=st.wind/KT, Vtd=0.97*st.Vref;
-    st.sAir=15.24/Math.tan(3*D2R)*0.85+(st.Vref-wnd)*1.5;
-    let V=Vtd, s=(Vtd-wnd)*2, t=2; const dt=0.05, CL=st.spl?0.1:0.6, CD=st.spl?0.16:0.09;
-    while(V-wnd>0.5&&t<200){ const q=0.5*rho*V*V, L=q*S*CL, D=q*S*CD, Tr=st.rev&&V>31?0.12*W:0; const a=(st.mu*Math.max(0,W-L)+D+Tr)/m; s+=(V-wnd)*dt; V-=a*dt; t+=dt; }
-    st.sGround=s; st.tGround=t; st.total=st.sAir+st.sGround; st.req=st.total/0.6;
+  calc(st){   /* constants: MOF (059) with their sources. The approach is power off and the flare is worked out by energy: from 50 ft at Vref to the touchdown speed, at the lift to drag ratio of the mean speed */
+    const m=LCS.mtow*st.wf, S=LCS.S, rho=isa(st.elev).rho, W=m*G0, wnd=st.wind/KT, cd0=st.fl?MOF.cd30:LCS.cd0g;
+    st.Vs=Math.sqrt(2*W/(rho*S*(st.fl?LCS.cl30:LCS.cl0))); st.Vref=MOF.rRef*st.Vs; st.Vc=st.Vref*Math.sqrt(rho/1.225); const Vtd=MOF.rTd*st.Vref, Vm=(st.Vref+Vtd)/2, CLm=2*W/(rho*S*Vm*Vm);
+    st.LD=CLm/(cd0+MOF.k*CLm*CLm*MOF.ge50); st.sAir=(15.24+(st.Vref*st.Vref-Vtd*Vtd)/(2*G0))*st.LD*(Vm-wnd)/Vm;
+    /* on the wheels the wing keeps a C_L of about 0.3 with the flaps up and 0.9 with them at 30 degrees (estimates) */
+    let V=Vtd, s=(Vtd-wnd)*2, t=2; const dt=0.05, dn=st.fl&&!st.up, CL=dn?0.9:0.3, CD=(dn?MOF.cd30:LCS.cd0g)+MOF.k*CL*CL*MOF.ge;
+    while(V-wnd>0.2&&t<200){ const q=0.5*rho*V*V, a=(st.mu*Math.max(0,W-q*S*CL)+q*S*CD)/m; s+=(V-wnd-a*dt/2)*dt; V-=a*dt; t+=dt; }
+    st.sGround=s; st.tGround=t; st.total=st.sAir+st.sGround; st.req=st.total*(1+st.mg/100);
   },
   step(st,dt){ st.ph=(st.ph+dt*0.12)%1.2; },
   draw(g,W,H,st,C){
-    const gy=H*0.74, x0=W*0.05, x1=W*0.97, span=Math.max(st.req*1.04,2600), X=d=>x0+(d+700)/(span+700)*(x1-x0), vk=Math.min(2.6,gy*0.55/55);
+    const gy=H*0.74, x0=W*0.03, x1=W*0.97, span=Math.max(st.req*1.06,600), back=Math.max(180,span*0.1), X=d=>x0+(d+back)/(span+back)*(x1-x0), vk=Math.min(2.6,gy*0.5/45), stp=span<=750?100:span<=1600?200:span<=3500?500:1000, sl=1/st.LD, e=st.sAir*sl/15.24;
     g.fillStyle=mixC(C.panel,C.ink,0.2); g.fillRect(X(0),gy,X(span)-X(0),9);
-    for(let d=0;d<=span;d+=500){ lline(g,[[X(d),gy+9],[X(d),gy+15]],C.muted,1); ltx(g,nf(d,0),X(d),gy+25,{c:C.muted,s:9,m:true}); }
-    ltx(g,"m",X(span),gy+38,{c:C.muted,s:9,m:true});
-    lline(g,[[X(-700),gy-(15.24+700*Math.tan(3*D2R))*vk],[X(0),gy-15.24*vk]],C.muted,1,[3,4]); ltx(g,"50 ft",X(0)-4,gy-15.24*vk-10,{c:C.muted,s:9,m:true,a:"right"});
-    lline(g,[[X(st.total),gy-10],[X(st.total),gy+9]],C.power,2.5); ltx(g,"التوقف",X(st.total),gy-18,{c:C.power,s:10,w:600,rtl:true});
-    lline(g,[[X(st.req),gy-34],[X(st.req),gy+9]],C.ctrl,2,[5,4]); ltx(g,"المطلوب للتخطيط",X(st.req),gy-42,{c:C.ctrl,s:10,rtl:true});
+    for(let d=0;d<=span;d+=stp){ lline(g,[[X(d),gy+9],[X(d),gy+15]],C.muted,1); if(X(d)<W-36) ltx(g,nf(d,0),X(d),gy+25,{c:C.muted,s:9,m:true}); }
+    ltx(g,"m",W-12,gy+25,{c:C.muted,s:9,m:true});
+    lline(g,[[X(-back),gy-(15.24+back*sl)*vk],[X(0),gy-15.24*vk]],C.muted,1,[3,4]); lline(g,[[X(0),gy-15.24*vk],[X(0),gy]],C.muted,1.2); ltx(g,"50 ft",X(0)-5,gy-15.24*vk*0.4,{c:C.muted,s:9,m:true,a:"right"});
+    const lab=(t,d,y,c)=>{ const x=X(d), r=x>W*0.72; ltx(g,t,r?Math.min(W-6,x+22):x,y,{c,s:10,w:600,a:r?"right":"center",rtl:true}); };
+    lline(g,[[X(st.total),gy-10],[X(st.total),gy+9]],C.power,2.5); lab("التوقف",st.total,gy-18,C.power);
+    if(st.mg>0){ lline(g,[[X(st.req),gy-34],[X(st.req),gy+9]],C.ctrl,2,[5,4]); lab("مع هامش الأمان",st.req,gy-42,C.ctrl); }
     const p=Math.min(1,st.ph); let d,hgt,pitch;
-    if(p<0.35){ const f=p/0.35; d=-700+f*(700+st.sAir); hgt=d<0?15.24-d*Math.tan(3*D2R):15.24*Math.pow(1-d/st.sAir,2); pitch=d<0?2:2+3*(d/st.sAir); }
-    else { const f=(p-0.35)/0.65, e=1-Math.pow(1-f,2); d=st.sAir+e*st.sGround; hgt=0; pitch=f<0.08?5-f*55:0.5; }
-    const sz=Math.min(W*0.08,60), sx=X(d), sy=gy-hgt*vk-sz*0.07;
-    lplane(g,sx,sy,sz,pitch,C,{flip:true});
-    if(p>=0.38&&p<0.98&&st.rev) ltx(g,"عكس الدفع",sx,sy-sz*0.35,{c:C.power,s:10,rtl:true});
+    if(p<0.4){ const f=p/0.4; d=-back+f*(back+st.sAir); hgt=d<0?15.24-d*sl:15.24*Math.pow(1-d/st.sAir,Math.max(1.2,e)); pitch=d<0?-3:-3+9*(d/st.sAir); }
+    else { const f=(p-0.4)/0.6, q=1-Math.pow(1-f,2); d=st.sAir+q*st.sGround; hgt=0; pitch=Math.max(0,6-f*60); }
+    const sz=Math.min(W*0.15,H*0.3);
+    lplane(g,X(d),gy-hgt*vk-sz*0.128,sz,pitch,C,{flip:true,c7:1});
     ltx(g,"الجوية "+nf(st.sAir,0)+" م · الأرضية "+nf(st.sGround,0)+" م",W-12,18,{s:12,w:600,a:"right",rtl:true});
   },
-  ro(st){ return [["Vref",nf(st.Vref*KT,0)+" kt"],["المسافة الجوية من 50 قدماً",nf(st.sAir,0)+" m"],["الجري على الأرض",nf(st.sGround,0)+" m ("+nf(st.tGround,0)+" s)"],["مسافة الهبوط الفعلية",nf(st.total,0)+" m"],["طول المدرج المطلوب (÷ 0.6)",nf(st.req,0)+" m"]]; },
-  eq:["V_s = √(2W / (ρ S C_L,max)) ، Vref ≈ 1.23 V_s","تباطؤ الجري: a = [μ(W − L) + D + T_rev] / m","طول المدرج للتخطيط = المسافة الفعلية ÷ 0.6"],
-  note:["قواعد التخطيط تشترط أن تتوقف الطائرة ضمن 60% من المدرج المتاح على مدرج جاف، ويُضاف 15% أخرى للمدرج المبتل.","الأرقام هنا لطائرة بحجم 737-800 ونموذج مبسّط (ثانيتان قبل بدء الفرملة، وعكس دفع حتى 60 عقدة)؛ الأرقام الفعلية من دليل أداء الطائرة."],
+  ro(st){ return [["سرعة الاقتراب Vref (مصحّحة)",nf(st.Vc*KT,0)+" KCAS"],["المسافة الجوية من 50 قدماً",nf(st.sAir,0)+" m ("+mofFt(st.sAir)+")"],["الجري على الأرض",nf(st.sGround,0)+" m ("+mofFt(st.sGround)+")"],["زمن الجري على الأرض",nf(st.tGround,0)+" s"],["مسافة الهبوط الكلية",nf(st.total,0)+" m ("+mofFt(st.total)+")"],["طول المدرج مع هامشك",nf(st.req,0)+" m ("+mofFt(st.req)+")"]]; },
+  eq:["V_s = √(2W / (ρ S C_L,max)) ، Vref = 1.33 V_s","تباطؤ الجري: a = [μ(W − L) + D] / m","طول المدرج مع الهامش = المسافة الكلية × (1 + الهامش)"],
+  note:["للمقارنة، جدول الهبوط القصير بدليل السيسنا 172S بأقصى وزن عند سطح البحر و20°C، مدرج معبّد جاف بلا ريح وأقصى فرملة: 585 قدم جري على الأرض، و1,350 قدم كلية من ارتفاع 50 قدم.","هامش الأمان تختاره أنت قبل الرحلة حسب خبرتك وحالة المدرج. الـ50% هنا مثال، مو قاعدة.","هذا نموذج مبسّط: ثانيتان قبل بدء الفرملة، والمحرك على الخمول، ومعاملات الفرملة أمثلة تقريبية. للطيران خذ المسافة من دليل طائرتك."],
   quiz:[{q:"المدرج المبتل يطيل مسافة الهبوط لأن:",o:["Vref تزيد","احتكاك الفرامل يقل","الوزن يزيد"],a:1,why:"الماء يقلل معامل الاحتكاك بين الإطار والمدرج، فتقل قوة الفرملة."},
         {q:"الرياح الأمامية:",o:["تقصّر المسافة على الأرض","تطيلها","لا تؤثر"],a:0,why:"السرعة بالنسبة للأرض أقل، فالطاقة الحركية التي يجب تبديدها أقل."}],
-  show:{ar:"اعرض الكوابح الهوائية",fn:()=>lrnSel("spoilers",1)},
+  show:{ar:"اعرض فرامل العجلات على الطائرة",c7:["disc_brake"]},
   ref:"الموضوع المقابل: أداء الهبوط (Landing Performance)."
 });
 LESSONS.mof.push({
