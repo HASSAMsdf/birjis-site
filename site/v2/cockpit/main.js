@@ -14,7 +14,7 @@ async function start() {
   const paid = !!(me && (me.admin || me.ent?.["1"]?.live));
   window.__ck = mountCockpit(root, { paid, panel: q.get("panel") === "classic" ? "classic" : "nxi", highlight: q.get("hl") || "", facts: FACTS, loadModes });
 }
-// the paid mode texts: null on 401/402, a network error or a broken answer (the mode then shows «نصوص هذا الوضع للمشتركين» and a retry)
+// the paid mode texts: null on 401/402, a network error or a broken answer (the mode then shows «نصوص هذا الوضع لم تصل بعد» and a retry)
 async function loadModes() {
   try { const r = await fetch("/api/cockpit/1", { credentials: "same-origin" }); return r.ok ? (await r.json()).modes || null : null; } catch { return null; }
 }

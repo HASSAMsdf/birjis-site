@@ -300,7 +300,7 @@ fs.rmSync(APP, { recursive: true, force: true }); fs.mkdirSync(APP, { recursive:
 const tlist = { engineer: [], pilot: [], parts: [] };
 for (const t of ["engineer", "pilot"]) { let mod = "";
   for (const c of CAT[t]) { if (c.module !== mod) { mod = c.module; tlist[t].push(`<li class="grp"><bdi>${esc(c.module)}</bdi> · ${esc(c.module_title_ar)}</li>`); }
-    tlist[t].push(`<li data-id="${c.id}"><span class="row"><span class="id">${c.id}</span><span class="t">${esc(c.title_ar)} <small class="muted"><bdi>${esc(c.title_en)}</bdi></small></span><span class="chip lock">للمشتركين</span></span></li>`); } }
+    tlist[t].push(`<li data-id="${c.id}"><span class="row"><span class="id">${c.id}</span><span class="t">${esc(c.title_ar)} <small class="muted"><bdi>${esc(c.title_en)}</bdi></small></span><span class="chip lock">تنفتح بكود</span></span></li>`); } }
 grp = "";
 for (const c of PCAT) { if (c.group !== grp) { grp = c.group; tlist.parts.push(`<li class="grp"><bdi>${esc(c.group)}</bdi> · ${esc(c.group_title_ar)}</li>`); }
   tlist.parts.push(`<li data-id="${pid(c.id)}"><a href="c172.html#parts=${esc(c.id)}"><span class="id">${String(c.no).padStart(3, "0")}</span><span class="t">${esc(c.name_ar)} <small class="muted"><bdi>${esc(c.name_en)}</bdi></small></span><span class="chip"><bdi>ATA ${esc(c.ata)}</bdi></span><span class="chip">◎ على الطائرة</span></a></li>`); }
@@ -325,7 +325,7 @@ ${RV_CSS}
 <header class="rv-top"><div class="rv-in">${APP_BRAND}<p class="rv-note">${NOTICE}.</p></div></header>
 <main class="rv-in" id="main">
 <h1>دروس سيسنا 172</h1>
-<p class="lead">${n(CAT.engineer.length)} درس لمسار المهندس و${n(CAT.pilot.length)} لمسار الطيار، و${n(PCAT.length)} قطعة على المجسّم. هنا العناوين فقط: نص الدروس وبطاقات القطع الكاملة للمشتركين في القسم 1 على موقع بيرجس.</p>
+<p class="lead">${n(CAT.engineer.length)} درس لمسار المهندس و${n(CAT.pilot.length)} لمسار الطيار، و${n(PCAT.length)} قطعة على المجسّم. هنا العناوين فقط: نص الدروس وبطاقات القطع الكاملة على موقع بيرجس وتنفتح بكود قسم سيسنا 172.</p>
 <div class="toolbar"><a class="btn" href="c172.html">المجسّم ثلاثي الأبعاد (100 قطعة)</a><a class="btn ghost" href="index.html">رجوع للتطبيق (737 و747 وA380)</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
 <p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
