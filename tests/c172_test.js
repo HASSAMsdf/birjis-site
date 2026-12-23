@@ -110,7 +110,7 @@ fs.mkdirSync(OUT, { recursive: true });
             `lessons ${who}: ${b}:${i} shows its title, English title and module, and says the lesson is on the Birjis website, with no body and no button ${JSON.stringify([a.h, a.lock.slice(0, 60), a.n])}`);
           // a visitor: every lesson opens with the section's code. The link's owner is told the text is in his private full copy, never «للمشتركين» (the owner's complaint)
           if (who === 'owner') ok(/نسختك الخاصة الكاملة/.test(a.lock) && /أنت صاحب هذا الرابط/.test(a.lock) && !/للمشتركين/.test(a.lock), `lessons owner: ${b}:${i} says its text is in the owner's private full copy, not «for subscribers»: ${a.lock.slice(0, 90)}`);
-          else ok(/تنفتح بكود قسمها/.test(a.lock) && !/مجاني|مشترك|اشتر/.test(a.lock), `lessons ${who}: ${b}:${i} opens with the section's code: ${a.lock.slice(0, 80)}`); }
+          else ok(/يحتاج كود تفعيل/.test(a.lock) && /يفتحه كود قسم سيسنا 172/.test(a.lock) && !/مجاني|مشترك|اشتر/.test(a.lock), `lessons ${who}: ${b}:${i} opens with the section's code: ${a.lock.slice(0, 80)}`); }
       }
       L = await lessons(); ok(L.free.length === 274 && L.c7open === 0, `lessons owner: the whole library opens, the Cessna lessons stay titles only (${L.free.length}, ${L.c7open})`);
       await pg.evaluate('ACCT.user={...ACCT.user,active:false,admin:false,owner:false}; acRefresh()');
@@ -139,7 +139,7 @@ fs.mkdirSync(OUT, { recursive: true });
         return { n: document.querySelectorAll('#ck7Ar').length, lock: (document.querySelector('#ck7Lock .acLock') || {}).textContent || '', foot: (document.querySelector('#tp .ck7foot') || {}).textContent || '',
           lang: r.getAttribute('lang'), dir: r.getAttribute('dir'), ar: (cl.textContent.match(/\S*[\u0600-\u06FF]\S*/g) || []).slice(0, 5), tabs: [...r.querySelectorAll('[data-m]')].map((b) => b.textContent).join('|'),
           aria: (r.querySelector('.hs[data-id="fuel_selector"]') || {}).getAttribute?.('aria-label') || '' }; });
-      ok(!e.n && e.lang === 'en' && e.dir === 'ltr' && !e.ar.length && e.tabs === 'Explore|Where is it?|Checklist|Simulation|Failures' && !/[\u0600-\u06FF]/.test(e.aria) && /for subscribers/.test(e.lock) && /Birjis website/.test(e.lock) && /trademarks of Garmin/.test(e.foot),
+      ok(!e.n && e.lang === 'en' && e.dir === 'ltr' && !e.ar.length && e.tabs === 'Explore|Where is it?|Checklist|Simulation|Failures' && !/[\u0600-\u06FF]/.test(e.aria) && /need an activation code/.test(e.lock) && /Birjis website/.test(e.lock) && /trademarks of Garmin/.test(e.foot),
         'English cockpit: its words in English, left to right, no «Arabic only» line, the lock and the footer in English ' + JSON.stringify(e).slice(0, 300));
       await pg.evaluate('CK7.m.setMode("explore"); CK7.m.highlight("fuel_selector")'); await pg.waitForTimeout(300);
       const FS_EN = !!((JSON.parse(fs.readFileSync(ROOT + '/content/c172/cockpit.json', 'utf8')).hotspots.find((h) => h.id === 'fuel_selector') || {}).desc_en || '').trim();

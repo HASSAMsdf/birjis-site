@@ -7,6 +7,7 @@ const { chromium } = require('playwright'); const http = require('http'), fs = r
 const ROOT = path.dirname(__dirname), SITE = ROOT + '/dist/site', three = fs.readFileSync(ROOT + '/node_modules/three/build/three.min.js');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.js': 'application/javascript', '.woff2': 'font/woff2' };
 const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push(what); console.log('FAIL', what); } };
+const LEG = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'build/paid/legacy.json'), 'utf8'));   // the library's texts as the build keeps them for the server
 // a 2x2 PNG for the camera
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR4nGP4z8Dwn4GBgYEBAB7mA/1tE/aCAAAAAElFTkSuQmCC', 'base64');
 (async () => {
@@ -22,7 +23,8 @@ const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAEklEQVR
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200)));
     pg.on('console', m => { if (m.type() === 'error' && !(o.allow404 && /Failed to load resource/.test(m.text()))) errs.push('console: ' + m.text().slice(0, 200)); });
     await pg.route(/fonts\.(googleapis|gstatic)\.com/, r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"t@example.com","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' }));   // a signed-in student without a subscription (the sign-in screen stays away)
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"t@example.com","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true,"ent":{"2":{"live":true,"forever":true,"expires_at":"9999-12-31T00:00:00.000Z"}}},"config":{}}' }));   // a signed-in student with a code for the 737 section: the library's lessons open (none is free), their texts from the server
+    await pg.route('**/api/legacy/lesson/**', r => { const m = r.request().url().match(/lesson\/([a-z0-9]+)\/(\d+)/), L = LEG.hand[m[1] + ':' + m[2]]; return r.fulfill({ status: L ? 200 : 404, contentType: 'application/json', body: JSON.stringify({ lesson: L, en: (LEG.en || {})[m[1] + ':' + m[2]] || {} }) }); });
     await pg.route('**/api/ask', async r => { const body = JSON.parse(r.request().postData() || '{}'); hits.push(body);
       if (B === 'ok') return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ text: body.image ? 'هذه عجلة الأنف.\nPART: gear_nose' : 'جواب الخادم: الجناح يولّد الرفع.' }) });
       if (B === '429') return r.fulfill({ status: 429, contentType: 'application/json', body: '{"error":"rate_limited"}' });

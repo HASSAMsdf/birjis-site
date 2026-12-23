@@ -28,6 +28,7 @@ for r in sorted(set(refs)):
     if r.startswith("#"):
         if len(r) > 1 and r[1:] not in ids and ('"' + r[1:] + '"') not in script: bad.append("fragment target missing: " + r)
     elif r.startswith(("data:", "mailto:", "tel:", "javascript:")): pass
+    elif r.startswith("'+"): pass   # a string of an inline script (tools/rescue/rescue.js builds its picture's address), not a link of the page
     elif r.startswith(URL):
         f = r[len(URL):].split("?")[0].split("#")[0]
         if f and not served(f): bad.append(f"points at {r} but dist/site/{f} is not in the package")
