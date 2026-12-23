@@ -13,8 +13,8 @@ export const TOURS = [
   { id: "fuel", lesson: "E074", title: "رحلة الوقود من الخزان إلى الفوهة", flow: true, steps: [
     { parts: ["fuel_tank", "fuel_filler_cap", "fuel_vent_line"], mode: "system:fuel", text: "الوقود محفوظ في خزانين داخل الجناحين، وخط التهوية يسمح للهواء بالدخول مكان الوقود المستهلك." },
     { parts: ["fuel_selector_valve", "fuel_reservoir_tank"], mode: "system:fuel", text: "ينزل الوقود بالجاذبية إلى منتقي الخزان (يساراً، يميناً، أو كلاهما)، ثم إلى خزان احتياطي صغير تحت الأرضية." },
-    { parts: ["fuel_shutoff_valve", "fuel_strainer"], mode: "system:fuel", text: "صمام القطع يفتح ويغلق التدفق كله، والمصفاة عند الجدار الناري تحجز الماء والشوائب قبل المضخات." },
-    { parts: ["aux_fuel_pump", "engine_fuel_pump"], mode: "system:fuel", text: "المضخة الكهربائية الإضافية تساعد عند التشغيل، والمضخة الميكانيكية التي يديرها المحرك تغذّيه أثناء العمل." },
+    { parts: ["aux_fuel_pump", "fuel_shutoff_valve", "fuel_strainer"], mode: "system:fuel", text: "المضخة الكهربائية الإضافية تساعد عند التشغيل، ثم صمام القطع يفتح ويغلق التدفق كله، ثم المصفاة عند الجدار الناري تحجز الماء والشوائب." },
+    { parts: ["engine_fuel_pump"], mode: "system:fuel", text: "بعد المصفاة تأتي المضخة الميكانيكية التي يديرها المحرك، وهي التي تغذّيه أثناء العمل." },
     { parts: ["fuel_air_control_unit", "fuel_distribution_valve", "fuel_injection_nozzle"], mode: "system:fuel", text: "وحدة التحكم تقيس الوقود حسب الهواء والخانق والخليط، والمشعب يوزّعه بالتساوي على فوهة لكل أسطوانة." },
   ] },
   { id: "cables", lesson: "E047", title: "من المقود إلى السطح: كابلات التحكم", steps: [

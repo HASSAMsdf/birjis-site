@@ -47,11 +47,14 @@ export function block(b, ctx) {
       return `<a class="cta show3d" href="/c172/?parts=${b.parts.map(encodeURIComponent).join(",")}${b.mode ? "&mode=" + esc(b.mode) : ""}#viewer"><span class="ic" aria-hidden="true">◎</span><span>${b.label ? I(b.label) : en ? EN.show3d : "اعرض على الطائرة"}<small>${names.map(esc).join(sep)}</small></span></a>`; }
     case "cockpit": return `<a class="cta cockpit" href="/c172/cockpit/?hl=${b.hotspots.map(encodeURIComponent).join(",")}&panel=${esc(b.panel || "nxi")}"><span class="ic" aria-hidden="true">⌖</span><span>${b.label ? I(b.label) : en ? EN.cockpit : "اعرض في القمرة"}<small>${b.hotspots.map((h) => `<bdi>${esc(ctx.hotspotName?.(h) || h)}</bdi>`).join(sep)}</small></span></a>`;
     case "check": return `<details class="check"><summary>${I(b.q_ar)}</summary><div>${paras(b.a_ar, F, en)}</div></details>`;
+    // a motion (tools/SPEC.md): the title and the steps as text; site/v2/motion/player.js turns the figure into the stage with its slider
+    case "motion": return `<figure class="motion" data-motion="${esc(b.scene)}" data-kind="${esc(b.kind)}"><figcaption>${I(b.caption)}</figcaption><ol class="mo-steps">${b.steps.map((s) => `<li data-at="${+s.at || 0}">${I(s.text)}</li>`).join("")}</ol></figure>`;
     default: return "";
   }
 }
 export const DISCLAIMER = "محتوى تعليمي فقط، وليس دليلاً معتمداً للصيانة أو الطيران. استخدم دائماً بيانات المصنّع الحالية للرقم التسلسلي لطائرتك وأنظمة سلطة الطيران في بلدك (مثل سلطة الطيران المدني العراقية).";
 export const DISCLAIMER_EN = "Educational content only, not an approved maintenance or flight manual. Always use the manufacturer's current data for your aircraft's serial number and the rules of your country's aviation authority (such as the Iraqi Civil Aviation Authority).";
+export const BLOCKS = ["text", "callout", "steps", "diagram", "show3d", "cockpit", "check", "motion"];   // the block types above (validate:content refuses any other)
 // lessonParts: the pieces of a lesson page, in page order. The legacy app (C7R) shows every piece but the quiz, which it draws in its
 // own button form; lessonBody joins them all, so the v2 pages and the review book are byte-for-byte what they were.
 export function lessonParts(L, ctx) {
@@ -64,7 +67,7 @@ export function lessonParts(L, ctx) {
   const term = (g) => (en ? `<div><dt>${esc(g.en)}</dt><dd><span lang="ar" dir="rtl">${esc(g.ar)}</span>` : `<div><dt>${esc(g.ar)}</dt><dd><bdi>${esc(g.en)}</bdi>`) + `${g.status !== "approved" ? ` <small class="muted">${T("(مقترح)", EN.proposed)}</small>` : ""}</dd></div>`;
   return {
     objectives: `<section class="objectives"><h2>${T("ستتعلم في هذا الدرس", EN.objectives)}</h2><ul>${L.objectives_ar.map((o) => `<li>${I(o)}</li>`).join("")}</ul></section>`,
-    body: `<div class="lbody">${L.body.map((b) => block(b, ctx)).join("\n")}</div>`,
+    body: `<div class="lbody">${L.body.filter((b, i) => !(b.type === "diagram" && !(ctx.diagrams || new Set()).has(b.diagram) && [L.body[i - 1], L.body[i + 1]].some((x) => x?.type === "motion"))).map((b) => block(b, ctx)).join("\n")}</div>`,
     terms: terms.length ? `<section class="terms"><h2>${T("مصطلحات الدرس", EN.terms)}</h2><dl>${terms.map(term).join("")}</dl></section>` : "",
     quiz: `<section class="quiz"><h2>${T("اختبر نفسك", EN.quiz)}</h2><form class="quizf">${quiz}<button type="submit" class="btn">${T("صحّح إجاباتي", EN.grade)}</button><output class="score" aria-live="polite"></output></form></section>`,
     // the reviewer notes stay Arabic (needs_review is not translated): in English they are marked lang="ar"

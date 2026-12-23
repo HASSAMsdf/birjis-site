@@ -86,6 +86,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "wheel_explode",
+   "caption": "العجلة الرئيسية تنفك قطعة بعد قطعة ثم ترجع",
+   "caption_en": "The main wheel comes apart piece by piece, then goes back",
+   "steps": [
+    {
+     "at": 0,
+     "text": "العجلة في مكانها تحت الغطاء الانسيابي. يُنزع الغطاء أولاً، والطائرة مرفوعة بالطريقة التي يحددها الدليل.",
+     "text_en": "The wheel is in place under its fairing. The fairing comes off first, with the aircraft raised the way the manual says."
+    },
+    {
+     "at": 0.125,
+     "text": "ننظر من الجهة الداخلية: تُفصل أجزاء المكبح الثابتة، ويبقى القرص على العجلة لأنه يدور معها. شكل المكبح هنا مبسّط.",
+     "text_en": "Seen from the inner side: the fixed brake parts are separated, and the disc stays on the wheel because it turns with it. The brake is drawn in a simple form."
+    },
+    {
+     "at": 0.25,
+     "text": "يُسحب المسمار الفاصل، ثم تُفك صامولة المحور، ثم تُسحب العجلة كاملة عن المحور.",
+     "text_en": "The cotter pin is pulled, then the axle nut comes off, then the whole wheel slides off the axle."
+    },
+    {
+     "at": 0.45,
+     "text": "قبل أي برغي: يُفرَّغ الإطار من الهواء تماماً. الضغط المحبوس يقذف نصف العجلة بعنف.",
+     "text_en": "Before any bolt: the tyre is fully deflated. Trapped pressure can throw a wheel half violently."
+    },
+    {
+     "at": 0.505,
+     "text": "تُفك براغي الربط، فينفصل النصفان ويخرج الإطار من بينهما.",
+     "text_en": "The through bolts come out, the two halves part, and the tyre comes out from between them."
+    },
+    {
+     "at": 0.67,
+     "text": "يخرج مخروط المحمل ومانع التسرب من كل نصف. الحلقة الخارجية مكبوسة وتبقى داخل النصف. هنا وقت التنظيف والفحص.",
+     "text_en": "The bearing cone and the seal come out of each half. The cup is pressed in and stays in the half. This is the time to clean and inspect."
+    },
+    {
+     "at": 0.85,
+     "text": "التركيب بعكس الترتيب، مع مسمار فاصل جديد. قيم الشد وضبط الصامولة من دليل الصيانة فقط.",
+     "text_en": "Assembly goes in the reverse order, with a new cotter pin. Torque values and the nut setting come only from the maintenance manual."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "عيوب المحامل وما تعنيه",
    "heading_en": "Bearing defects and what they mean",

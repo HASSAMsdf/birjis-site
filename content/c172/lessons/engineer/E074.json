@@ -49,6 +49,45 @@
    "caption_en": "The 172S fuel path: from the two tanks to the selector, then the reservoir tank, the auxiliary pump, the shutoff valve, the strainer, the engine-driven pump, the fuel/air control unit, the distribution valve, and the nozzles."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "fuel_flow",
+   "caption": "الوقود يمشي من الخزانين إلى الفوهات محطة بعد محطة",
+   "caption_en": "The fuel goes from the two tanks to the nozzles, station by station",
+   "steps": [
+    {
+     "at": 0,
+     "text": "في كل جناح خزان. الوقود ينزل بالجاذبية وحدها، والهواء يدخل من خط التهوية مكان ما يخرج.",
+     "text_en": "There is a tank in each wing. The fuel runs down by gravity alone, and air comes in through the vent to replace it."
+    },
+    {
+     "at": 0.15,
+     "text": "المنتقي: من الأيسر، أو من الأيمن، أو من الاثنين معاً.",
+     "text_en": "The selector: from the left, from the right, or from both together."
+    },
+    {
+     "at": 0.3,
+     "text": "الخزان الاحتياطي الصغير تحت الأرضية يبقي المضخات مغمورة بالوقود.",
+     "text_en": "The small reservoir tank under the floor keeps the pumps covered with fuel."
+    },
+    {
+     "at": 0.43,
+     "text": "المضخة الإضافية الكهربائية، ثم صمام القطع بمقبضه الأحمر، ثم المصفاة التي تحجز الشوائب والماء.",
+     "text_en": "The electric auxiliary pump, then the shutoff valve with its red knob, then the strainer that catches dirt and water."
+    },
+    {
+     "at": 0.73,
+     "text": "في جهة المحرك: المضخة التي يديرها المحرك، ثم وحدة التحكم بالوقود والهواء.",
+     "text_en": "On the engine side: the engine-driven pump, then the fuel/air control unit."
+    },
+    {
+     "at": 0.87,
+     "text": "صمام التوزيع يقسم الوقود على الفوهات، فوهة لكل أسطوانة.",
+     "text_en": "The distribution valve divides the fuel among the nozzles, one for each cylinder."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المسار خطوة خطوة",
    "heading_en": "The path step by step",

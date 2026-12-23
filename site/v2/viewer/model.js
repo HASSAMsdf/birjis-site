@@ -407,7 +407,7 @@ export function buildC172() {
   part("fuel_vent_line", [[tube([[ventP[0], ventP[1] + 0.03, ventP[2]], [ventP[0] + 0.02, ventP[1] - 0.06, ventP[2]], [ventP[0] + 0.1, ventP[1] - 0.12, ventP[2]]], 0.008, 8), sys("fuel")]], { system: "fuel", explode: [0, 0.4, -0.2] });
   const strainer = [fwS.x + 0.07, 0.8, -0.2];
   part("fuel_sampler_drain", [[merge([...[1, -1].map((s) => at(cyl(0.012, 0.012, 0.03, 8), ...wingPt(0.9 * s, 0.45, -1, 0.012))), at(cyl(0.012, 0.012, 0.03, 8), strainer[0], sectionAt(FW - 0.07).bot - 0.012, -0.12)]), M.metal]], { system: "fuel", explode: [0, -0.3, 0] });
-  const selector = [0.55, FLOOR + 0.03, 0], reservoir = [0.38, FLOOR - 0.06, 0], shutoff = [0.82, FLOOR + 0.04, 0.06], auxPump = [fwS.x + 0.08, 0.76, 0.15];
+  const selector = [0.55, FLOOR + 0.03, 0], reservoir = [0.38, FLOOR - 0.06, 0], shutoff = [0.82, FLOOR + 0.04, 0.06], auxPump = [0.6, FLOOR - 0.06, 0.12];   // the pump sits after the reservoir and before the shutoff valve (IM section 7, fuel system)
   part("fuel_selector_valve", [[at(box(0.08, 0.03, 0.08), ...selector), sys("fuel")]], { system: "fuel", internal: true, explode: [0, 0.3, 0] });
   part("fuel_shutoff_valve", [[at(cyl(0.02, 0.02, 0.05, 10), ...shutoff), sys("fuel")]], { system: "fuel", internal: true });
   part("fuel_reservoir_tank", [[at(box(0.16, 0.07, 0.14), ...reservoir), sys("fuel")]], { system: "fuel", internal: true });
@@ -417,9 +417,10 @@ export function buildC172() {
   part("fuel_air_control_unit", [[at(box(0.1, 0.07, 0.1), 0.05, -0.27, 0), sys("fuel")]], { system: "fuel", internal: true, parent: eng });
   part("fuel_distribution_valve", [[at(cyl(0.025, 0.025, 0.04, 10), 0.0, 0.15, 0), sys("fuel")]], { system: "fuel", internal: true, parent: eng });
   part("fuel_injection_nozzle", [[merge(CYL.map(([x, s]) => at(cyl(0.008, 0.008, 0.03, 6), x - 0.04, 0.05, 0.36 * s))), sys("fuel")]], { system: "fuel", internal: true, parent: eng });
-  // the fuel path (used by the fuel tour's flowing line): tanks -> selector -> reservoir -> shutoff -> strainer -> pumps -> FCU -> manifold -> nozzles
-  const fuelPath = [wingPt(-1.4, 0.45), [0.5, 1.8, -0.46], selector, reservoir, shutoff, strainer, auxPump, [EX - 0.425, EY - 0.08, -0.08], [EX + 0.05, EY - 0.27, 0], [EX, EY + 0.15, 0]];
-  const fl = new THREE.Mesh(tube(fuelPath, 0.011, 120), sys("fuel")); fl.name = "fuel_lines"; fl.userData.flowPath = fuelPath; parts.get("fuel_tank").add(fl);
+  // the fuel path (used by the fuel tour's flowing line): tanks -> selector -> reservoir -> auxiliary pump -> shutoff -> strainer -> engine pump -> FCU -> manifold -> nozzles
+  const fuelPath = [wingPt(-1.4, 0.45), [0.5, 1.8, -0.46], selector, reservoir, auxPump, shutoff, strainer, [EX - 0.425, EY - 0.08, -0.08], [EX + 0.05, EY - 0.27, 0], [EX, EY + 0.15, 0]];
+  const fuelPath2 = [wingPt(1.4, 0.45), [0.5, 1.8, 0.46], selector];   // the other tank meets it at the selector
+  const fl = new THREE.Mesh(merge([tube(fuelPath, 0.011, 120), tube(fuelPath2, 0.011, 40)]), sys("fuel")); fl.name = "fuel_lines"; fl.userData.flowPath = fuelPath; parts.get("fuel_tank").add(fl);
 
   // ===== I. induction, exhaust, cowl: the nose bowl with its two cooling inlets and the induction inlet under the spinner
   const cowlX = [...[0, 25, 50, 70, 90].map((g) => CF + LIP * (1 - Math.cos(rad(g)))), 0.62, 0.68, 0.74, 0.81, 0.88, 0.95, 1.02, 1.09, 1.15, 1.21, 1.27, FW], CG = bodyGrid(cowlX);

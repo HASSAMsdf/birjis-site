@@ -45,6 +45,45 @@
    "caption_en": "The wind triangle: the air vector (nose heading and true airspeed) combined with the wind vector gives the ground vector (ground track and groundspeed)."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "wind_triangle",
+   "caption": "المثلث يتكوّن والريح تتغير",
+   "caption_en": "The triangle forms while the wind changes",
+   "steps": [
+    {
+     "at": 0,
+     "text": "بلا ريح: المقدمة على المسار المطلوب، والسرعة الأرضية تساوي السرعة الحقيقية.",
+     "text_en": "No wind: the nose is on the desired course, and the groundspeed equals the true airspeed."
+    },
+    {
+     "at": 0.14,
+     "text": "تهب ريح من اليسار والمقدمة لم تتغير، فتنجرف الطائرة إلى يمين المسار.",
+     "text_en": "Wind comes from the left and the heading has not changed, so the aircraft drifts to the right of the course."
+    },
+    {
+     "at": 0.3,
+     "text": "متجه الهواء ومتجه الريح يعطيان متجه الأرض. الزاوية بين المقدمة والمسار الأرضي هي زاوية الانجراف.",
+     "text_en": "The air vector and the wind vector give the ground vector. The angle between the heading and the ground track is the drift angle."
+    },
+    {
+     "at": 0.5,
+     "text": "وجّه المقدمة نحو الريح فيرجع المسار الأرضي على المسار المطلوب. هذه زاوية تصحيح الريح.",
+     "text_en": "Turn the nose towards the wind and the ground track comes back onto the desired course. This is the wind correction angle."
+    },
+    {
+     "at": 0.72,
+     "text": "الريح صارت من الأمام: متجه الأرض يقصر، أي سرعة أرضية أقل.",
+     "text_en": "Now the wind is from ahead: the ground vector gets shorter, so the groundspeed is lower."
+    },
+    {
+     "at": 0.87,
+     "text": "الريح صارت من الخلف: متجه الأرض يطول، أي سرعة أرضية أكبر.",
+     "text_en": "Now the wind is from behind: the ground vector gets longer, so the groundspeed is higher."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "قواعد تفهمها بلا حساب",
    "heading_en": "Rules you understand without calculation",

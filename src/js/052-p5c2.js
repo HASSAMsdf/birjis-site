@@ -543,6 +543,17 @@ const GL = !HAS3D ? null : (()=>{
        behind the transparent canvas is filled in. */
     snap:(maxW)=>{ try{ if(ctxLost) return null; ren.render(scene,cam); const w=cvs.width, h=cvs.height, k=Math.min(1,(maxW||1600)/w), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k));
         const g2=c.getContext("2d"); g2.fillStyle="#101013"; g2.fillRect(0,0,c.width,c.height); g2.drawImage(cvs,0,0,c.width,c.height); return c; }catch(e){ return null; } },
+    /* another scene drawn by this one renderer and copied into a 2D canvas in the same task (a lesson's motion stage, 186q; tools/SPEC.md): a lesson never opens a second WebGL context.
+       Hidden view: the drawing buffer takes the stage's size (show() sizes it again); a view on screen keeps its size and is drawn again at once. false: no 3D now */
+    paintTo:(g,W,H,dpr,sc2,cam2)=>{ if(!ready||failed||ctxLost||lent||!W||!H) return false;
+      const on=host.clientWidth>0&&running; let w=Math.round(W*dpr), h=Math.round(H*dpr);
+      if(on){ const k=Math.min(1,cvs.width/w,cvs.height/h); w=Math.floor(w*k); h=Math.floor(h*k); }
+      else { const q=ren.getPixelRatio(); if(cvs.width!==w||cvs.height!==h) ren.setSize(w/q,h/q,false); w=Math.min(w,cvs.width); h=Math.min(h,cvs.height); }
+      const q=ren.getPixelRatio(); ren.setViewport(0,0,w/q,h/q); ren.setScissor(0,0,w/q,h/q); ren.setScissorTest(true);
+      try{ ren.clear(); ren.render(sc2,cam2); g.drawImage(cvs,0,cvs.height-h,w,h,0,0,W,H); }
+      finally{ ren.setScissorTest(false); ren.setViewport(0,0,cvs.width/q,cvs.height/q); if(on){ ren.render(scene,cam); } }
+      return true; },
+    envTex:()=>env?(isDark()?env.dark:env.light):null,
     setEnv:m=>{ envMode=(m==='airport'?'hangar':m); if(envMode==='hangar') ensureHangar(); applyEnvMode(); }, getEnv:()=>envMode,
     lazyHangar:v=>{ lazyHangar=!!v; }, prepHangar:()=>{ if(!airport) ensureHangar(); return !!airport; },
     lost:()=>ctxLost, hasBuild:k=>!!builds[k], prepEd:()=>{ if(B&&typeof edEnsure==="function"&&B.ed!==2){ edEnsure(B,true); sync(); } return B?B.ed:0; },

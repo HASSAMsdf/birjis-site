@@ -370,6 +370,73 @@
         "minLength": 1
        }
       }
+     },
+     {
+      "type": "object",
+      "required": [
+       "type",
+       "kind",
+       "scene",
+       "caption",
+       "steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "const": "motion"
+       },
+       "kind": {
+        "enum": [
+         "model",
+         "explode",
+         "flow",
+         "cockpit",
+         "flight",
+         "diagram"
+        ]
+       },
+       "scene": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{2,40}$"
+       },
+       "caption": {
+        "type": "string",
+        "minLength": 4,
+        "maxLength": 120
+       },
+       "caption_en": {
+        "type": "string",
+        "minLength": 1
+       },
+       "steps": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 8,
+        "items": {
+         "type": "object",
+         "required": [
+          "at",
+          "text"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "at": {
+           "type": "number",
+           "minimum": 0,
+           "exclusiveMaximum": 1
+          },
+          "text": {
+           "type": "string",
+           "minLength": 8
+          },
+          "text_en": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       }
+      }
      }
     ]
    }
