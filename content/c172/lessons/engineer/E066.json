@@ -69,6 +69,42 @@
    "text_en": "Each cylinder has two valves: the intake valve lets in the fuel-air mixture, and the exhaust valve lets out the burned gases. The camshaft opens them through the hydraulic lifter, then the pushrod, which runs inside a protective shroud tube, then the rocker arm inside the rocker box in the head, and each valve is closed by its two springs. The exhaust valve is the hottest part of the cylinder because it sits in the path of the hot gases, and it gets rid of its heat through its seat and its guide, so their condition matters to its life.\n\nAt the end of the exhaust stroke and the start of the intake stroke, both valves stay open together for a short moment. This is valve overlap, and it helps to expel the burned gases and bring in the fresh charge."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "valve_train",
+   "caption": "الكامة تدفع إلى الخارج والصمام ينفتح إلى الداخل",
+   "caption_en": "The cam pushes outward and the valve opens inward",
+   "steps": [
+    {
+     "at": 0,
+     "text": "ظهر الكامة على الرافعة: لا دفع، ونابضا الصمام يمسكانه مغلقاً على مقعده.",
+     "text_en": "The back of the cam is on the lifter: there is no push, and the valve's two springs hold it closed on its seat."
+    },
+    {
+     "at": 0.15,
+     "text": "يصل نتوء الكامة فيدفع الرافعة الهيدروليكية، وتدفع الرافعة قضيب الدفع نحو الرأس.",
+     "text_en": "The cam's lobe comes round and pushes the hydraulic lifter, and the lifter pushes the pushrod toward the head."
+    },
+    {
+     "at": 0.345,
+     "show": 0.44,
+     "text": "الذراع المتأرجحة تعكس الاتجاه: طرفها الأعلى يخرج والأسفل يدخل، فينفتح صمام العادم داخل الأسطوانة وتخرج الغازات.",
+     "text_en": "The rocker arm reverses the direction: its top end goes out and its lower end goes in, so the exhaust valve opens into the cylinder and the gases go out."
+    },
+    {
+     "at": 0.53,
+     "show": 0.7,
+     "text": "يمر النتوء فيغلق النابضان الصمام. وقبل أن يكتمل إغلاقه يبدأ صمام السحب بالانفتاح: هذا تراكب الصمامات.",
+     "text_en": "The lobe passes and the two springs close the valve. Before it is fully closed the intake valve starts to open: this is valve overlap."
+    },
+    {
+     "at": 0.77,
+     "text": "والصمام مغلق تخرج حرارته عبر مقعده ودليله إلى الرأس، لذلك تهم حالتهما لعمره.",
+     "text_en": "With the valve closed its heat leaves through its seat and its guide into the head, so their condition matters to its life."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "four_stroke_cycle",
    "caption": "الأشواط الأربعة وتوقيت الصمامين، ومنها لحظة التراكب بين شوطي العادم والسحب.",

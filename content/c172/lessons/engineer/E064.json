@@ -85,6 +85,44 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "ipc_lookup",
+   "caption": "من لوحة البيانات إلى السطر الصحيح",
+   "caption_en": "From the data plate to the right line",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "ابدأ من لوحة بيانات المحرك: الطراز الكامل، ثم رقمك التسلسلي الذي ستحتاجه بعد قليل.",
+     "text_en": "Start from the engine data plate: the full model, then your serial number, which you will need shortly."
+    },
+    {
+     "at": 0.2,
+     "show": 0.37,
+     "text": "المنظر المفكك يفصل القطع على امتداد خطوط التركيب، وعلى كل قطعة رقم فهرس.",
+     "text_en": "The exploded view separates the parts along their assembly lines, with an index number on each part."
+    },
+    {
+     "at": 0.42,
+     "show": 0.56,
+     "text": "رقم فهرس الحشوة يقودك إلى سطرها في القائمة. والإزاحة تقول إنها جزء من تجميع الأسطوانة.",
+     "text_en": "The gasket's index number leads you to its line in the list. The indent says that it is part of the cylinder assembly."
+    },
+    {
+     "at": 0.62,
+     "show": 0.79,
+     "text": "سطران لقطعة واحدة: قبل النشرة وبعدها. أنزل رقمك التسلسلي عليهما، فالسطر الذي يشمله هو سطرك.",
+     "text_en": "Two lines for one part: before the bulletin and after it. Bring your serial number down over them; the line that covers it is your line."
+    },
+    {
+     "at": 0.83,
+     "text": "دوّن رقم القطعة ومرجعه في أمر العمل، ثم اطلبها من مصدر معتمد. أما التركيب فمن الدليل لا من الكتالوج.",
+     "text_en": "Record the part number and its reference on the work order, then order it from an approved source. The installation comes from the manual, not from the catalog."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الإحلال وقابلية التبادل",
    "heading_en": "Supersession and interchangeability",

@@ -49,6 +49,45 @@
    "text_en": "It is a horizontally opposed engine that works on the four-stroke cycle. It has {{fact:engine.cylinders}} cylinders, two on each side, cooled by air through fins on the cylinders and baffles that guide the air around them. The propeller is mounted directly on the end of the crankshaft with no reduction gearbox, so it is a direct-drive engine: propeller RPM is engine RPM. Its rated power in the Information Manual is {{fact:engine.power}} at {{fact:engine.power_rpm}}.\n\nLubrication is by a wet-sump system, and the sump capacity is {{fact:oil.sump}}. The ignition is dual (ATA 74): there are {{fact:ignition.magnetos}} magnetos and {{fact:ignition.plugs_per_cylinder}} spark plugs in each cylinder, so if one system fails the other remains. According to earlier research that is still being verified, dual electronic ignition has been standard on new Skyhawk airplanes since {{fact:eis.skyhawk_standard_year}}, so on a recent airplane you may find a system other than the magneto."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "engine_name",
+   "caption": "اقرأ اسم المحرك على المحرك نفسه",
+   "caption_en": "Read the engine's name on the engine itself",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "تحت الغطاء محرك واحد له اسم مكتوب على لوحة بياناته، وكل جزء من الاسم يصف شيئاً تراه.",
+     "text_en": "Under the cowling is one engine with a name written on its data plate, and each part of the name describes something you can see."
+    },
+    {
+     "at": 0.2,
+     "show": 0.34,
+     "text": "حرف I: حقن الوقود. صمام توزيع الوقود فوق المحرك يقسم الوقود على فوهة عند كل أسطوانة، بلا كاربوريتر.",
+     "text_en": "The letter I: fuel injection. The fuel distribution valve on top of the engine divides the fuel to a nozzle at each cylinder, with no carburetor."
+    },
+    {
+     "at": 0.4,
+     "show": 0.56,
+     "text": "حرف O: أسطوانات متقابلة أفقياً. اثنتان على كل جانب من علبة المرفق، وعمود المرفق بينهما.",
+     "text_en": "The letter O: horizontally opposed cylinders. Two on each side of the crankcase, with the crankshaft between them."
+    },
+    {
+     "at": 0.6,
+     "show": 0.77,
+     "text": "الرقم يقارب سعة المحرك: الحجم الذي تكنسه المكابس كلها في شوط واحد لكل مكبس، وهو {{fact:engine.displacement}}.",
+     "text_en": "The number approximates the engine's displacement: the volume all the pistons sweep in one stroke each, which is {{fact:engine.displacement}}."
+    },
+    {
+     "at": 0.8,
+     "show": 0.95,
+     "text": "آخر الاسم يميز تشكيل الملحقات والخصائص. لذلك تقرأ الطراز كاملاً مع الرقم التسلسلي قبل أن تطلب قطعة أو تطبق نشرة.",
+     "text_en": "The end of the name identifies the configuration of accessories and features. So you read the full model with the serial number before you order a part or apply a bulletin."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "engine_layout_io360",
    "caption": "تشكيل المحرك: أسطوانات متقابلة حول علبة المرفق، والمروحة على طرف عمود المرفق، والملحقات في الخلف.",

@@ -80,6 +80,42 @@
    "text_en": "The exhaust valve: the face of a sound valve has a uniform color and uniform deposits around its circumference. An area on the edge with a different color or a crescent shape indicates a leak through which hot gas passes, and it can develop into a burned valve whose edge erodes. This is what explains the sound of air at the exhaust during the test.\n\nThe cylinder wall: in a sound cylinder the crosshatch pattern that holds the oil film is usually visible. Lengthwise scratches (cylinder scoring) indicate rubbing or a foreign object, and red spots or pits indicate corrosion (ATA 51) after a long period of inactivity.\n\nThe piston and the head: heavy black oily deposits point to oil burning, and erosion or breakage at the edge of the piston points to detonation. Look for cracks around the spark plug bushings, of which each cylinder has {{fact:ignition.plugs_per_cylinder}}, and between the two valve seats, and for any trace of a foreign object."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "borescope_look",
+   "caption": "عينك داخل الأسطوانة: من الإدخال إلى الإخراج",
+   "caption_en": "Your eye inside the cylinder: from going in to coming out",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تدير المروحة باليد حتى يقترب المكبس من أسفل مشواره، وتترك فتحة الشمعة خالية.",
+     "text_en": "You turn the propeller by hand until the piston is near the bottom of its stroke, and leave the plug hole empty."
+    },
+    {
+     "at": 0.17,
+     "text": "تُدخل المنظار برفق من فتحة الشمعة: تُظهر الشاشة جدار الأسطوانة ونمط التخشين المتقاطع.",
+     "text_en": "You insert the borescope gently through the plug hole: the screen shows the cylinder wall and its crosshatch pattern."
+    },
+    {
+     "at": 0.355,
+     "show": 0.585,
+     "text": "تثني الطرف إلى الأعلى لأن الصمامات في السقف. منطقة هلالية على حافة صمام العادم تدل على تسرب.",
+     "text_en": "You bend the tip upward because the valves are in the roof. A crescent area on the edge of the exhaust valve indicates a leak."
+    },
+    {
+     "at": 0.6,
+     "show": 0.755,
+     "text": "تُخرج المنظار بالكامل أولاً، وبعدها فقط تدير المروحة.",
+     "text_en": "You withdraw the borescope completely first, and only then turn the propeller."
+    },
+    {
+     "at": 0.795,
+     "text": "إن دارت المروحة والمنظار في الداخل يصعد المكبس فيسحق طرفه، وقد تبقى قطعة منه في الأسطوانة.",
+     "text_en": "If the propeller turns with the borescope inside, the piston comes up and crushes its tip, and a piece of it may stay in the cylinder."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشمعة التي يدخل المنظار من فتحتها، والصمامات والمكبس داخل الأسطوانة",
    "label_en": "Show on the airplane: the spark plug whose hole the borescope enters, and the valves and piston inside the cylinder",
