@@ -62,7 +62,7 @@
     "insidePartsShown": 69,
     "stats": {
      "calls": 140,
-     "triangles": 38635,
+     "triangles": 39275,
      "geometries": 149,
      "textures": 14
     }
@@ -207,7 +207,7 @@
     "insidePartsShown": 69,
     "stats": {
      "calls": 140,
-     "triangles": 38635,
+     "triangles": 39275,
      "geometries": 150,
      "textures": 25
     }
@@ -217,7 +217,7 @@
      "calls": 34,
      "triangles": 4654,
      "geometries": 151,
-     "textures": 18
+     "textures": 25
     }
    },
    "cut": [
