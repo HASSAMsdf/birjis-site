@@ -70,6 +70,11 @@ const lastScript = (h) => { const s = h.lastIndexOf("<script>") + 8, e = h.index
   if (fs.existsSync(SITE)) { const sm = lastScript(fs.readFileSync(SITE, "utf8")), serr = sm ? es2018(sm) : "no script"; ok(!serr, `dist/site/index.html: its final <script> parses at ES2018 too ${serr}`); }
   ok(html.length > 0 && Buffer.byteLength(html) < 12e6, `dist/aircraft-atlas.html is ${(Buffer.byteLength(html) / 1e6).toFixed(2)} MB (< 12 MB)`); }
 
+// ---- 3: the motions wait in the page as a text (C7MO_SRC); the script inside is held to the same rules
+{ const f = TARGETS.motion.file, ctx = vm.createContext({ console }); vm.runInContext(code[f], ctx); const src = vm.runInContext("typeof C7MO_SRC==='string'?C7MO_SRC:''", ctx), perr = src ? es2018(src) : "no text";
+  const bad = [...FORBID.filter(([re]) => re.test(src)).map(([, w]) => w), ...LEAK.tripHits(src), ...PAID_FIELDS.filter((p) => src.includes(p))]; ok(!perr && !bad.length, `${f}: the script inside its text parses at ES2018 and holds no forbidden string ${perr} ${bad.join(" | ")}`);
+  vm.runInContext(src, ctx); ok(vm.runInContext("typeof C7MO==='object'&&typeof C7MO.mountAll==='function'&&Object.keys(C7MO.SCENES).length>5", ctx), `${f}: that script gives C7MO with its scenes`); }
+
 // ---- 5: no three.js at all
 const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" + m);
 { const ctx = vm.createContext({ console }); let err = "";

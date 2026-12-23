@@ -54,8 +54,10 @@ const MO_GL={
     return true;
   }
 };
+/* the scenes are a text in the page (C7MO_SRC, 186q) until the first lesson with a motion is opened */
+function moStart(){ if(typeof C7MO==="undefined"&&typeof C7MO_SRC==="string"){ const e=document.createElement("script"); e.textContent=C7MO_SRC; document.head.appendChild(e); e.remove(); } return typeof C7MO!=="undefined"; }
 function moMount(){
-  if(typeof C7MO==="undefined"||!LRN.el) return; C7MO.sweep(); if(!LRN.el.querySelector("figure[data-motion]")) return;
+  if(!LRN.el) return; if(typeof C7MO!=="undefined") C7MO.sweep(); if(!LRN.el.querySelector("figure[data-motion]")||!moStart()) return;
   const F=(typeof C7D!=="undefined"&&C7D.facts)||{}, en=c7En();
   C7MO.mountAll(LRN.el,{scenes:C7MO.SCENES,lang:en?"en":"ar",gl:MO_GL,colours:()=>{ const c=lrnColors(); c.caution=(getComputedStyle(document.documentElement).getPropertyValue("--warn")||"").trim()||c.accent; return c; },
     fact:k=>{ const f=F[k]; return f&&f.status==="verified"?C7R.factText(f,en):""; }});
