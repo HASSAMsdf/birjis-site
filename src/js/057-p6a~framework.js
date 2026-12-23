@@ -362,86 +362,104 @@ LESSONS.itf.push({
 });
 
 /* 6. drag polar and thrust required */
-function perfD(V,st){ const ac=st.ac, q=0.5*st.rho*V*V, CL=st.Wt/(q*ac.S), M=V/st.aa, wave=M>0.8?20*Math.pow(M-0.8,4):0;
-  return {par:q*ac.S*(st.cd0+wave), ind:q*ac.S*st.k*CL*CL, CL, M}; }
+/* the propeller of the Cessna in the power labs of this book (itf 5, 9 and 13): the part of the engine's power at that height that is useful
+   power at full throttle, against the true airspeed (m/s). Not a printed figure: fitted so that the labs follow the climb table of the manual
+   (data/c172s-training-values.json perf.time_to_climb, 2550 lb: 730 ft/min at sea level and 315 at 10,000 ft; the labs give 727 and 292). It
+   is below the propeller's own efficiency (about 0.80 in the cruise table, LCS.eta), because a fixed pitch propeller at climb speed keeps the
+   engine under its rated speed. itfPow: the power left to an engine without a turbocharger at the density ratio sg (the usual estimate) */
+const ITF_PROP={m:0.76,V:72};
+function itfEta(V){ return ITF_PROP.m*(1-Math.pow(1-V/ITF_PROP.V,2)); }
+function itfPow(sg){ return 1.132*sg-0.132; }
+function perfD(V,st){ const ac=st.ac, q=0.5*st.rho*V*V, CL=st.Wt/(q*ac.S); return {par:q*ac.S*st.cd0, ind:q*ac.S*st.k*CL*CL, CL}; }
 LESSONS.itf.push({
   ar:"قطبية السحب والدفع المطلوب", en:"Drag polar and thrust required", alt:"منحنى الدفع المطلوب مع السرعة، والسحب الطفيلي والمستحث، وخط الدفع المتاح",
   intro:["السحب الكلي = سحب طفيلي (احتكاك وشكل) يزيد مع السرعة + سحب مستحث يقل مع السرعة. مجموعهم يرسم منحنى على شكل حوض، وأدنى نقطة فيه هي «سرعة أقل سحب» V_md، وعندها L/D أعلى ما يمكن.",
-         "في الطيران المستوي الدفع المطلوب = السحب. أقصى سرعة هي اللي يتقاطع عندها الدفع المتاح مع المطلوب. قرب ماخ 0.85 يبدأ «السحب الموجي» يرتفع بسرعة، فأضفناه بصيغة تقريبية."],
-  ctl:[{k:"V",ar:"السرعة الحقيقية",min:60,max:330,step:1,v:240,f:v=>nf(v,0)+" m/s"},{k:"h",ar:"الارتفاع",min:0,max:13000,step:100,v:11000,f:v=>nf(v/1000,1)+" km"},
-       {k:"w",ar:"الوزن (نسبة من أقصى وزن إقلاع)",min:0.5,max:1,step:0.01,v:0.8,f:v=>nf(v*100,0)+"%"},{k:"cd0",ar:"السحب الطفيلي C_D0",min:0.014,max:0.03,step:0.0005,v:0.016,f:v=>nf(v,4)}],
-  calc(st){ const ac=lac(), a=isa(st.h); st.ac=ac; st.rho=a.rho; st.aa=a.a; st.Wt=st.w*ac.mtow*G0; st.AR=ac.b*ac.b/ac.S; st.k=1/(Math.PI*ac.e*st.AR);
-    st.TA=ac.T0*Math.pow(a.rho/1.225,0.75); st.LDm=1/(2*Math.sqrt(st.k*st.cd0)); st.Vmd=Math.sqrt(2*st.Wt/(a.rho*ac.S))*Math.pow(st.k/st.cd0,0.25);
-    st.Vs=Math.sqrt(2*st.Wt/(a.rho*ac.S*1.45)); const d=perfD(st.V,st); st.D=d.par+d.ind; st.Mv=d.M;
-    st.Vmax=null; for(let V=330;V>st.Vmd;V-=0.5){ const x=perfD(V,st); if(x.par+x.ind<=st.TA){ st.Vmax=V; break; } } },
+         "في الطيران المستوي الدفع المطلوب = السحب. أقصى سرعة هي اللي يتقاطع عندها الدفع المتاح مع المطلوب. والسيسنا 172S تدفعها مروحة: الدفع = قدرة المحرك × كفاءة المروحة ÷ السرعة، لذلك خط الدفع المتاح ينزل كلما زادت السرعة."],
+  ctl:[{k:"V",ar:"السرعة الحقيقية",min:28,max:85,step:0.2,v:60.8,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"h",ar:"الارتفاع",min:0,max:4260,step:30,v:600,f:v=>nf(v/1000,1)+" km ("+nf(Math.round(v/30.48)*100,0)+" ft)"},
+       {k:"w",ar:"الوزن (نسبة من أقصى وزن إقلاع)",min:0.7,max:1,step:0.01,v:1,f:v=>nf(v*100,0)+"% ("+nf(v*LCS.mtow,0)+" kg)"},{k:"cd0",ar:"السحب الطفيلي C_D0",min:0.025,max:0.055,step:0.001,v:0.033,f:v=>nf(v,3)}],
+  tog:[{k:"gl",ar:"انزلاق بلا قدرة",v:false}],
+  pre:[{ar:"تطواف السيسنا",set:{V:60.8,h:600,w:1,cd0:0.033,gl:false}},{ar:"أفضل انزلاق",set:{V:35.2,h:0,w:1,cd0:0.051,gl:true}}],
+  onSet(st,k){ if(k==="gl") st.cd0=st.gl?LCS.cd0g:LCS.cd0; },   /* without power the propeller windmills: more drag */
+  calc(st){ const ac=LCS, a=isa(st.h), sg=a.rho/1.225; st.ac=ac; st.rho=a.rho; st.Wt=st.w*ac.mtow*G0; st.AR=ac.b*ac.b/ac.S; st.k=1/(Math.PI*ac.e*st.AR);
+    st.TAf=V=>st.gl?0:itfEta(V)*itfPow(sg)*ac.P0/V; st.TA=st.TAf(st.V); st.LDm=1/(2*Math.sqrt(st.k*st.cd0)); st.Vmd=Math.sqrt(2*st.Wt/(a.rho*ac.S))*Math.pow(st.k/st.cd0,0.25);
+    st.Vs=Math.sqrt(2*st.Wt/(a.rho*ac.S*ac.cl0)); const d=perfD(st.V,st); st.D=d.par+d.ind; st.LD=st.Wt/st.D;
+    st.Vmax=null; for(let V=85;V>st.Vmd;V-=0.1){ const x=perfD(V,st); if(x.par+x.ind<=st.TAf(V)){ st.Vmax=V; break; } } },
   draw(g,W,H,st,C){
-    const r={x:58,y:26,w:W-80,h:H-70}, dm=perfD(st.Vmd,st), ymax=Math.max(st.TA,dm.par+dm.ind)*1.7;
-    const P=lplot(g,r,[60,330],[0,ymax],{xt:[100,150,200,250,300],yt:[0,ymax/2,ymax].map(v=>Math.round(v/1000)*1000),yf:t=>nf(t/1000,0),xl:"السرعة الحقيقية (m/s)",xlr:true,yl:"kN"});
+    const r={x:46,y:26,w:W-62,h:H-70}, dm=perfD(st.Vmd,st), X0=52, X1=166;
+    const P=lplot(g,r,[X0,X1],[0,3800],{xt:[60,80,100,120,140,160],yt:[0,1000,2000,3000],yf:t=>nf(t,0),xl:"السرعة الحقيقية (kt)",xlr:true,yl:"N"}), X=V=>P.X(V*KT);
     lclip(g,r);
-    g.save(); g.globalAlpha=0.12; g.fillStyle=C.power; g.fillRect(r.x,r.y,Math.max(0,P.X(st.Vs)-r.x),r.h); g.restore();
-    const par=[],ind=[],tot=[]; for(let V=60;V<=330;V+=3){ const d=perfD(V,st); par.push([P.X(V),P.Y(d.par)]); ind.push([P.X(V),P.Y(d.ind)]); tot.push([P.X(V),P.Y(d.par+d.ind)]); }
-    lline(g,par,C.fuel,1.6,[5,4]); lline(g,ind,C.sys,1.6,[5,4]); lline(g,tot,C.ink,2.6);
-    lline(g,[[r.x,P.Y(st.TA)],[r.x+r.w,P.Y(st.TA)]],C.hyd,2);
-    lline(g,[[P.X(st.V),r.y],[P.X(st.V),r.y+r.h]],C.accent,1.4); ldot(g,P.X(st.V),P.Y(st.D),5+Math.sin(st.t*5),C.accent);
-    ldot(g,P.X(st.Vmd),P.Y(dm.par+dm.ind),4,C.ink);
+    g.save(); g.globalAlpha=0.16; g.fillStyle=C.power; g.fillRect(r.x,r.y,Math.max(0,X(st.Vs)-r.x),r.h); g.restore();
+    const par=[],ind=[],tot=[],av=[]; for(let V=X0/KT;V<=X1/KT+0.5;V+=0.7){ const d=perfD(V,st); par.push([X(V),P.Y(d.par)]); ind.push([X(V),P.Y(d.ind)]); tot.push([X(V),P.Y(d.par+d.ind)]); av.push([X(V),P.Y(st.TAf(V))]); }
+    lline(g,par,C.fuel,1.6,[5,4]); lline(g,ind,C.sys,1.6,[5,4]); lline(g,tot,C.ink,2.6); if(!st.gl) lline(g,av,C.hyd,2);
+    lline(g,[[X(st.V),r.y],[X(st.V),r.y+r.h]],C.accent,1.4); ldot(g,X(st.V),P.Y(st.D),5+Math.sin(st.t*5),C.accent);
+    ldot(g,X(st.Vmd),P.Y(dm.par+dm.ind),4,C.ink); if(st.Vmax) ldot(g,X(st.Vmax),P.Y(st.TAf(st.Vmax)),4,C.hyd);
     g.restore();
-    ltx(g,"V_md",P.X(st.Vmd),P.Y(dm.par+dm.ind)+14,{s:11,m:true});
-    ltx(g,"منطقة الانهيار",r.x+6,r.y+r.h-12,{c:C.power,s:10,a:"left",rtl:true});
-    const lg=[["الدفع المطلوب (السحب الكلي)",C.ink],["سحب طفيلي",C.fuel],["سحب مستحث",C.sys],["الدفع المتاح",C.hyd]];
-    lg.forEach(([t,c],i)=>{ ltx(g,t,r.x+r.w-20,r.y+14+i*16,{c,s:11,a:"right",rtl:true}); lline(g,[[r.x+r.w-14,r.y+14+i*16],[r.x+r.w-4,r.y+14+i*16]],c,2.5); });
-    ltx(g,st.ac.n,r.x+8,r.y+14,{c:C.muted,s:11,a:"left",m:true});
+    ltx(g,"V_md",X(st.Vmd),P.Y(dm.par+dm.ind)+15,{s:11,m:true,bg:C.panel}); if(st.Vmax) ltx(g,"Vmax",X(st.Vmax),P.Y(st.TAf(st.Vmax))+15,{c:C.hyd,s:11,m:true,bg:C.panel});
+    ltx(g,"انهيار",r.x+5,r.y+12,{c:C.power,s:10,a:"left",rtl:true});
+    [["الدفع المطلوب (السحب الكلي)",C.ink],["سحب طفيلي",C.fuel],["سحب مستحث",C.sys]].concat(st.gl?[]:[["الدفع المتاح",C.hyd]]).forEach(([t,c],i)=>{ const x=r.x+r.w*0.7, y=r.y+11+i*15; ltx(g,t,x-20,y,{c,s:11,a:"right",rtl:true,bg:C.panel}); lline(g,[[x-14,y],[x-4,y]],c,2.5); });
+    ltx(g,"172S",r.x+r.w,r.y-10,{c:C.muted,s:11,a:"right",m:true});
   },
-  ro(st){ return [["السحب عند السرعة الحالية",nf(st.D/1000,0)+" kN"],["الدفع المتاح (تقريبي)",nf(st.TA/1000,0)+" kN"],["ماخ",nf(st.Mv,2)],["(L/D) الأعلى",nf(st.LDm,1)],["سرعة أقل سحب V_md",nf(st.Vmd,0)+" m/s"],["سرعة الانهيار (نظيف)",nf(st.Vs,0)+" m/s"],["أقصى سرعة (تقريبية)",st.Vmax?nf(st.Vmax,0)+" m/s":"الدفع لا يكفي"]]; },
-  eq:["D = q S C_D0 + W² / (q S π e AR)","(L/D)max = 1 / (2√(k·C_D0)) ,  k = 1/(π e AR)","V_md = √(2W/(ρS)) · (k / C_D0)^¼","ΔC_D,wave ≈ 20 (M − M_cr)⁴   (تقريبي، M_cr = 0.80)"],
-  note:["عند V_md يتساوى السحب الطفيلي والمستحث.","للمدى الأطول تطير الطائرة النفاثة أسرع من V_md بحوالي 30%، وللبقاء أطول وقت في الجو تطير قرب V_md.","الدفع المتاح يقل مع الارتفاع لأن المحرك يبلع هواء أقل كثافة؛ معامل σ^0.75 هنا تقريب شائع للتوضيح."],
+  ro(st){ return [["السحب عند السرعة الحالية",nf(st.D,0)+" N"],["الدفع المتاح (تقريبي)",nf(st.TA,0)+" N"],["L/D الآن",nf(st.LD,1)],["(L/D) الأعلى",nf(st.LDm,1)],["سرعة أقل سحب V_md",nf(st.Vmd,0)+" m/s ("+nf(st.Vmd*KT,0)+" kt)"],["سرعة الانهيار بلا قلابات",nf(st.Vs,0)+" m/s ("+nf(st.Vs*KT,0)+" kt)"],["أقصى سرعة (تقريبية)",st.Vmax?nf(st.Vmax,0)+" m/s ("+nf(st.Vmax*KT,0)+" kt)":(st.gl?"بلا دفع: الطائرة تنزل":"الدفع لا يكفي")]]; },
+  eq:["D = q S C_D0 + W² / (q S π e AR)","(L/D)max = 1 / (2√(k·C_D0)) ,  k = 1/(π e AR)","V_md = √(2W/(ρS)) · (k / C_D0)^¼","T_A = η · P / V","P ≈ P₀ (1.132 σ − 0.132)"],
+  note:["عند V_md يتساوى السحب الطفيلي والمستحث.","لطائرة المروحة مثل السيسنا أطول مدى يكون عند V_md نفسها، وأطول بقاء بالجو يكون أبطأ منها (حوالي 76% من V_md).","الدفع المتاح يقل مع الارتفاع لأن محرك السيسنا يسحب هواء أقل كثافة، وما عنده شاحن توربيني يعوّضه.","بلا قدرة تدور المروحة من الهواء فيزيد السحب، وتنزل V_md إلى حوالي 68 عقدة عند سطح البحر بأقصى وزن. وسرعة أفضل انزلاق بدليل السيسنا 68 عقدة مؤشرة.","الدليل ما يطبع معاملات السحب ولا كفاءة المروحة. أرقام المختبر تقدير محسوب من جداول التطواف والتسلق ومن سرعة أفضل انزلاق."],
   quiz:[{q:"عند سرعة أقل سحب V_md:",o:["السحب الطفيلي = السحب المستحث","السحب المستحث = صفر","السرعة = سرعة الانهيار"],a:0,why:"من اشتقاق منحنى D(V) نجد أن أدنى نقطة تكون عندما يتساوى الجزءان."},
-        {q:"لماذا يرتفع السحب بسرعة قرب ماخ 0.85–0.9؟",o:["بسبب الاحتكاك فقط","بسبب ظهور موجات صدمية على الجناح (سحب موجي)","بسبب زيادة الوزن"],a:1,why:"يتسارع الهواء فوق الجناح ليتجاوز سرعة الصوت محلياً وتتكوّن صدمات تسبب السحب الموجي."}],
+        {q:"السيسنا تسرّع من 100 إلى 120 عقدة على نفس الارتفاع. لماذا يزيد السحب؟",o:["لأن السحب المستحث يكبر مع السرعة","لأن السحب الطفيلي يكبر مع مربع السرعة","لأن وزن الطائرة يزيد"],a:1,why:"السحب الطفيلي يتناسب مع V²، فيزيد 44% بين 100 و120 عقدة. السحب المستحث يقل، لكنه صار الجزء الأصغر."}],
   ref:"فصل عناصر أداء الطائرة (Elements of Airplane Performance)."
 });
 
 /* 7. Breguet range */
 function gcd(a,b){ const R=6371, f1=a[0]*D2R, f2=b[0]*D2R, dl=(b[1]-a[1])*D2R, df=f2-f1; const h=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
-const LCITY=[["الدوحة",[25.29,51.53]],["دبي",[25.25,55.36]],["إسطنبول",[41.01,28.98]],["لندن",[51.51,-0.13]],["نيويورك",[40.71,-74.01]],["سيدني",[-33.87,151.21]]].map(([n,p])=>({n,d:gcd([33.31,44.37],p)}));
+const LCITY=[["البصرة",[30.51,47.78]],["الكويت",[29.38,47.99]],["عمّان",[31.95,35.93]],["الرياض",[24.71,46.68]],["الدوحة",[25.29,51.53]],["دبي",[25.25,55.36]],["إسطنبول",[41.01,28.98]]].map(([n,p])=>({n,d:gcd([33.31,44.37],p)})).sort((a,b)=>a.d-b.d);
+/* the lab opens on a line of the manual's cruise table (data/c172s-training-values.json perf.cruise_table: 6000 ft, 2600 RPM, 73 %, 119 KTAS,
+   9.9 GPH; avgas 6 lb per gallon): c = 9.9·6/(0.73·180) = 0.452 lb per horsepower and hour, and L/D = 8.9 from the drag of lesson 6 at that
+   speed. The slower example is the line 2200 RPM, 45 %, 94 KTAS, 6.7 GPH: c = 0.496, L/D = 11.0. 53 usable gallons = 12.5 % of 2550 lb */
 LESSONS.itf.push({
   ar:"المدى ومعادلة بريغيه", en:"Range: the Breguet equation", alt:"مسار من بغداد عليه مدن على مسافات حقيقية، وشريط المدى، وطائرة تتحرك ومؤشر وقود ينقص",
-  intro:["كم تقدر الطائرة تطير؟ معادلة بريغيه تجاوب بثلاثة عوامل: كفاءة الهواء (L/D)، وكفاءة المحرك (استهلاك الوقود لكل وحدة دفع c_t)، ونسبة الوقود من الوزن. والسرعة كذلك.",
-         "اللوغاريتم في المعادلة معناه أن الطائرة تخفّ وهي تحرق الوقود، فكل كيلو وقود إضافي يعطي مسافة أقل من اللي قبله. المسافات على المسار محسوبة كخط الدائرة العظمى من بغداد."],
-  ctl:[{k:"LD",ar:"نسبة الرفع إلى السحب L/D",min:10,max:25,step:0.1,v:19,f:v=>nf(v,1)},{k:"c",ar:"استهلاك الوقود النوعي c_t",min:0.45,max:0.7,step:0.005,v:0.53,f:v=>nf(v,3)+" /h"},
-       {k:"V",ar:"سرعة التطواف",min:200,max:260,step:1,v:250,f:v=>nf(v,0)+" m/s ("+nf(v*3.6,0)+" km/h)"},{k:"ff",ar:"نسبة الوقود من وزن الإقلاع",min:0.05,max:0.45,step:0.005,v:0.38,f:v=>nf(v*100,1)+"%"}],
+  intro:["كم تقدر الطائرة تطير؟ معادلة بريغيه تجاوب. لطائرة المروحة مثل السيسنا بيها أربعة عوامل: كفاءة الهواء (L/D)، وكفاءة المروحة η، واستهلاك المحرك من الوقود لكل حصان بالساعة c، ونسبة الوقود من الوزن.",
+         "اللوغاريتم في المعادلة معناه أن الطائرة تخفّ وهي تحرق الوقود، فآخر غالون يوصلها أبعد من أول غالون. المسافات على المسار محسوبة كخط الدائرة العظمى من بغداد، للشرح فقط وليست طرقاً جوية."],
+  ctl:[{k:"LD",ar:"نسبة الرفع إلى السحب L/D",min:6,max:12,step:0.1,v:8.9,f:v=>nf(v,1)},{k:"c",ar:"استهلاك الوقود النوعي c",min:0.4,max:0.6,step:0.005,v:0.45,f:v=>nf(v,3)+" lb/(hp·h)"},
+       {k:"V",ar:"سرعة التطواف",min:45,max:65,step:0.2,v:61.2,f:v=>nf(v*KT,0)+" kt ("+nf(v*3.6,0)+" km/h)"},{k:"ff",ar:"نسبة الوقود من وزن الإقلاع",min:0.02,max:0.125,step:0.001,v:0.125,f:v=>nf(v*100,1)+"% ("+nf(v*LCS.mtow/0.45359237/6,0)+" gal)"}],
+  pre:[{ar:"تطواف 119 عقدة",set:{LD:8.9,c:0.45,V:61.2,ff:0.125}},{ar:"تطواف أبطأ: 94 عقدة",set:{LD:11,c:0.495,V:48.4,ff:0.125}},{ar:"تعبئة مخفّضة: 35 غالوناً",set:{ff:0.082}}],
   init(st){ st.tp=0; },
-  calc(st){ const c=st.c/3600; st.R=(st.V/c)*st.LD*Math.log(1/(1-st.ff))/1000; st.hrs=st.R/(st.V*3.6); },
+  calc(st){ const c=st.c*0.45359237/(745.7*3600); st.R=LCS.eta*st.LD/(c*G0)*Math.log(1/(1-st.ff))/1000; st.hrs=st.R/(st.V*3.6); },
   step(st,dt){ st.tp+=dt*0.12; if(st.tp>1.25) st.tp=0; },
   draw(g,W,H,st,C){
-    const Dm=17000, x0=W*0.05, x1=W*0.95, y=H*0.55, X=d=>x0+clamp(d/Dm,0,1)*(x1-x0);
+    const Dm=2000, x0=W*0.05, x1=W*0.95, y=H*0.55, X=d=>x0+clamp(d/Dm,0,1)*(x1-x0);
     g.save(); g.lineCap="round"; g.strokeStyle=C.line; g.lineWidth=10; g.beginPath(); g.moveTo(x0,y); g.lineTo(x1,y); g.stroke();
     g.strokeStyle=C.hyd; g.globalAlpha=0.8; g.beginPath(); g.moveTo(x0,y); g.lineTo(X(st.R),y); g.stroke(); g.restore();
-    for(let d=0;d<=Dm;d+=2000){ g.strokeStyle=C.muted; g.lineWidth=1; g.beginPath(); g.moveTo(X(d),y+9); g.lineTo(X(d),y+14); g.stroke(); ltx(g,nf(d/1000,0)+"k",X(d),y+24,{c:C.muted,s:10,m:true}); }
-    ltx(g,"km من بغداد",x1,y+40,{c:C.muted,s:10,a:"right",rtl:true});
-    LCITY.slice().sort((a,b)=>a.d-b.d).forEach((c,i)=>{ const ok=c.d<=st.R, lv=i%4, up=lv===0||lv===2, yy=up?(lv===0?y-30:y-58):(lv===1?y+52:y+80), col=ok?C.hyd:C.muted;
-      lline(g,[[X(c.d),y-(up?6:-6)],[X(c.d),up?yy+8:yy-10]],col,1);
+    LCITY.forEach((c,i)=>{ const ok=c.d<=st.R, lv=i%4, up=lv===0||lv===2, yy=up?(lv===0?y-32:y-60):(lv===1?y+52:y+80), col=ok?C.hyd:C.muted;
+      lline(g,[[X(c.d),y-(up?6:-6)],[X(c.d),up?yy+15:yy-12]],col,1);
       ltx(g,c.n,X(c.d),yy-4,{c:col,s:11,w:ok?600:400,rtl:true}); ltx(g,nf(c.d,0),X(c.d),yy+9,{c:col,s:9,m:true}); });
-    ldot(g,x0,y,5,C.ink); ltx(g,"بغداد",x0,y-20,{s:11,w:600,rtl:true});
-    const f=clamp(st.tp,0,1), px=X(st.R*f);
-    g.save(); g.translate(px,y); g.fillStyle=C.accent; g.beginPath(); g.moveTo(9,0); g.lineTo(-7,-6); g.lineTo(-4,0); g.lineTo(-7,6); g.closePath(); g.fill(); g.restore();
-    const W0=1, W1=1-st.ff, Wx=W0*Math.exp(-(st.R*f*1000)*(st.c/3600)/(st.V*st.LD)), used=(W0-Wx)/(W0-W1);
+    for(let d=0;d<=Dm;d+=250){ g.strokeStyle=C.muted; g.lineWidth=1; g.beginPath(); g.moveTo(X(d),y+9); g.lineTo(X(d),y+14); g.stroke(); if(d%500===0) ltx(g,nf(d,0),X(d),y+24,{c:C.muted,s:10,m:true,bg:C.panel}); }
+    ltx(g,"km من بغداد",x1,H-12,{c:C.muted,s:10,a:"right",rtl:true});
+    ldot(g,x0,y,5,C.ink); ltx(g,"بغداد",x0-6,y-28,{s:11,w:600,a:"left",rtl:true});
+    const f=clamp(st.tp,0,1); lplane(g,X(st.R*f)+(1-f)*10,y-10,Math.min(52,W*0.13),0,C,{flip:true,c7:1});
+    const c=st.c*0.45359237/(745.7*3600), used=(1-Math.exp(-st.R*f*1000*c*G0/(LCS.eta*st.LD)))/st.ff;
     const gx=W-W*0.24, gy=18, gw=W*0.2;
     g.strokeStyle=C.line; g.strokeRect(gx+0.5,gy+0.5,gw,12); g.fillStyle=C.fuel; g.fillRect(gx+1,gy+1,(gw-1)*clamp(1-used,0,1),11);
     ltx(g,"الوقود",gx-8,gy+6,{c:C.muted,s:11,a:"right",rtl:true});
   },
-  ro(st){ const n=LCITY.filter(c=>c.d<=st.R).map(c=>c.n); return [["المدى",nf(st.R,0)+" km"],["بالأميال البحرية",nf(st.R/1.852,0)+" nm"],["زمن الطيران",nf(st.hrs,1)+" h"],["مدن ضمن المدى",n.length?n.join("، "):"لا شيء"]]; },
-  eq:["R = (V / c_t) · (L/D) · ln(W₀ / W₁)","W₁ = W₀ (1 − نسبة الوقود)"],
-  note:["المدى يتناسب طردياً مع L/D ومع السرعة، وعكسياً مع استهلاك الوقود.","التخطيط الحقيقي يطرح وقود الاحتياط والصعود والانتظار، ويحسب الرياح؛ فالمدى الفعلي أقل من هذا الرقم.","تحسين L/D بنسبة 5% (مثل الجنيحات الطرفية) يعطي تقريباً 5% مدى إضافي."],
+  ro(st){ const n=LCITY.filter(c=>c.d<=st.R).map(c=>c.n); return [["المدى بلا احتياط",nf(st.R/1.852,0)+" NM"],["بالكيلومترات",nf(st.R,0)+" km"],["زمن الطيران",nf(st.hrs,1)+" h"],["مدن ضمن هذا المدى",n.length?n.join("، "):"لا شيء"]]; },
+  eq:["R = (η / c) · (L/D) · ln(W₀ / W₁)","W₁ = W₀ (1 − نسبة الوقود)"],
+  note:["المدى يتناسب طردياً مع L/D ومع كفاءة المروحة (هنا 80%)، وعكسياً مع استهلاك الوقود. والسرعة ما تظهر بمعادلة المروحة: تأثيرها يجي من L/D، لذلك أبعد مدى يكون عند سرعة أقل سحب.","التخطيط الحقيقي يطرح وقود الاحتياط والصعود والانتظار، ويحسب الرياح؛ فالمدى الفعلي أقل من هذا الرقم.","للمقارنة: جدول التطواف بدليل السيسنا 172S على 6,000 قدم وبقدرة 73% يعطي 119 عقدة حقيقية و9.9 غالون بالساعة. يعني 53 غالوناً صالحة تكفي حوالي 5.4 ساعات و637 ميلاً بحرياً بلا احتياط. المعادلة تعطي حوالي 8% أكثر، أغلبها لأنها تحسب أن الطائرة تخفّ."],
   quiz:[{q:"إذا تحسّنت L/D بنسبة 10% وكل شيء ثابت، المدى:",o:["يزيد حوالي 10%","يزيد حوالي 1%","لا يتغيّر"],a:0,why:"المدى يتناسب خطياً مع L/D في معادلة بريغيه."},
         {q:"لماذا يظهر اللوغاريتم في المعادلة؟",o:["لأن السرعة تتغيّر","لأن الطائرة تخفّ تدريجياً وهي تحرق الوقود","لأن الكثافة تتغيّر"],a:1,why:"الوزن يقل أثناء الرحلة، والتكامل على وزن متغيّر يعطي ln(W₀/W₁)."}],
   ref:"فصل عناصر أداء الطائرة: المدى والتحمّل (Range and Endurance)."
 });
 
 /* 8. static longitudinal stability */
+/* the Cessna's mean chord and centre of gravity limits (data/c172s-training-values.json cg.*, normal category): the chord starts 25.9 in behind
+   the datum and is 58.8 in long; the limits are 35 in (up to 1950 lb) or 41 in (at 2550 lb, a straight line between them) and 47.3 in.
+   itfMac: inches behind the datum -> percent of the mean chord. On the drawing the datum is 1.23 m behind the spinner's tip (cg.datum_x) */
+const ITF_CG={lemac:25.9,mac:58.8,f0:35,f1:41,w0:1950,w1:2550,aft:47.3,dat:1.23};
+function itfMac(i){ return (i-ITF_CG.lemac)/ITF_CG.mac*100; }
+function itfFwd(lb){ return ITF_CG.f0+(ITF_CG.f1-ITF_CG.f0)*clamp((lb-ITF_CG.w0)/(ITF_CG.w1-ITF_CG.w0),0,1); }
 LESSONS.itf.push({
   ar:"الاستقرار الطولي الساكن", en:"Static longitudinal stability", alt:"طائرة جانبية تتعرض لهبّة فترجع لوضعها إذا كان مركز الثقل أمام النقطة المحايدة",
   intro:["إذا رفعت هبّة هواء أنف الطائرة، هل ترجع وحدها؟ الجواب يعتمد على مكان مركز الثقل (CG) مقارنة بـ«النقطة المحايدة» (NP)، وهي النقطة اللي يتأثر عندها الرفع الإضافي للطائرة كلها، والذيل الأفقي هو اللي يسحبها للخلف.",
-         "إذا كان مركز الثقل أمام النقطة المحايدة، الرفع الإضافي يولّد عزماً يرجّع الأنف: طائرة مستقرة. وإذا كان خلفها، العزم يزيد الانحراف: غير مستقرة. المسافة بينهما اسمها الهامش الساكن."],
-  ctl:[{k:"h",ar:"موقع مركز الثقل (نسبة من الوتر المتوسط)",min:0.1,max:0.6,step:0.005,v:0.28,f:v=>nf(v*100,1)+"% MAC"},{k:"tail",ar:"حجم الذيل الأفقي (نسبي)",min:0.4,max:1.4,step:0.01,v:1,f:v=>nf(v,2)}],
+         "إذا كان مركز الثقل أمام النقطة المحايدة، الرفع الإضافي يولّد عزماً يرجّع الأنف: طائرة مستقرة. وإذا كان خلفها، العزم يزيد الانحراف: غير مستقرة. المسافة بينهما اسمها الهامش الساكن. الشريط الأخضر بالرسم حدود مركز الثقل المسموحة للسيسنا 172S."],
+  ctl:[{k:"h",ar:"موقع مركز الثقل (نسبة من الوتر المتوسط)",min:0.1,max:0.6,step:0.001,v:0.28,f:v=>nf(v*100,1)+"% MAC"},{k:"tail",ar:"حجم الذيل الأفقي (نسبي)",min:0.4,max:1.4,step:0.01,v:1,f:v=>nf(v,2)}],
+  pre:[{ar:"الحد الأمامي بأقصى وزن",set:{h:0.257,tail:1}},{ar:"الحد الخلفي",set:{h:0.364,tail:1}},{ar:"خلف النقطة المحايدة",set:{h:0.52,tail:1}}],
   act:{ar:"هبّة رياح",fn:st=>{ st.th=0; st.w=40; st.lost=0; }},
   init(st){ st.th=0; st.w=40; st.lost=0; },
   calc(st){ st.hn=0.25+0.22*st.tail; st.sm=st.hn-st.h; st.cma=-5.0*st.sm; },
@@ -449,28 +467,32 @@ LESSONS.itf.push({
     const n=4; for(let i=0;i<n;i++){ const h=dt/n, acc=-60*st.sm*st.th-1.8*st.w; st.w+=acc*h; st.th+=st.w*h; }
     if(Math.abs(st.th)>35){ st.th=Math.sign(st.th)*35; st.lost=2.5; } },
   draw(g,W,H,st,C){
-    const cx=W*0.42, cy=H*0.55, sc=Math.min(W*0.7,H*1.4), mac0=-0.1, macL=0.24;
+    const cx=W*0.5, cy=H*0.4, sc=Math.min(W*0.66,H*1.1), K=0.88/8.28, mac0=(ITF_CG.dat+ITF_CG.lemac*0.0254-2.9)*K, macL=ITF_CG.mac*0.0254*K;   /* the true place of the mean chord on lcessna (K: its scale) */
     lline(g,[[0,cy],[W,cy]],C.line,1,[6,6]);
-    lplane(g,cx,cy,sc,st.th,C,{marks:(g,s)=>{
-      const xc=mac0+st.h*macL, xn=mac0+st.hn*macL;
-      g.fillStyle=C.ink; g.beginPath(); g.arc(xc,0,0.016,0,Math.PI*2); g.fill(); g.fillStyle=C.panel; g.beginPath(); g.moveTo(xc,0); g.arc(xc,0,0.016,0,Math.PI/2); g.closePath(); g.fill(); g.beginPath(); g.moveTo(xc,0); g.arc(xc,0,0.016,Math.PI,Math.PI*1.5); g.closePath(); g.fill();
-      g.fillStyle=C.accent; g.beginPath(); g.moveTo(xn,-0.03); g.lineTo(xn-0.014,-0.055); g.lineTo(xn+0.014,-0.055); g.closePath(); g.fill(); }});
-    const rad=sc*0.05, xn=cx+(mac0+st.hn*macL)*sc*Math.cos(st.th*D2R), xc=cx+(mac0+st.h*macL)*sc*Math.cos(st.th*D2R);
-    ltx(g,"CG",xc,cy+rad+16,{s:11,w:600,m:true}); ltx(g,"NP",xn,cy-rad-26,{c:C.accent,s:11,w:600,m:true});
+    lplane(g,cx,cy,sc,st.th,C,{c7:1,marks:(g,s)=>{
+      const xc=mac0+st.h*macL, xn=mac0+st.hn*macL, R=0.015;
+      g.fillStyle=C.ink; g.beginPath(); g.arc(xc,0,R,0,Math.PI*2); g.fill(); g.fillStyle=C.panel; g.beginPath(); g.moveTo(xc,0); g.arc(xc,0,R,0,Math.PI/2); g.closePath(); g.fill(); g.beginPath(); g.moveTo(xc,0); g.arc(xc,0,R,Math.PI,Math.PI*1.5); g.closePath(); g.fill();
+      g.fillStyle=C.accent; g.beginPath(); g.moveTo(xn,-0.022); g.lineTo(xn-0.013,-0.05); g.lineTo(xn+0.013,-0.05); g.closePath(); g.fill(); }});
     const v=st.sm>0.005?"مستقرة: ترجع وحدها":(st.sm<-0.005?"غير مستقرة: الانحراف يكبر":"متعادلة: لا ترجع ولا تبتعد");
-    ltx(g,st.lost>0?"خرجت عن السيطرة — إعادة المحاولة":v,W-12,22,{c:st.sm>0.005?C.hyd:C.power,s:13,w:600,a:"right",rtl:true});
-    const r={x:W*0.05+24,y:H*0.7,w:W*0.2,h:H*0.22};
+    ltx(g,st.lost>0?"خرجت عن السيطرة — إعادة المحاولة":v,W-12,18,{c:st.sm>0.005?C.hyd:C.power,s:13,w:600,a:"right",rtl:true});
+    /* the mean chord, enlarged: the allowed band, the centre of gravity above it and the neutral point below */
+    const bx=W*0.4, bw=W*0.55, by=H*0.82, X=p=>bx+(p-10)/50*bw, f0=itfMac(ITF_CG.f0), a0=itfMac(ITF_CG.aft);
+    g.fillStyle=mixC(C.panel,C.ink,0.1); g.fillRect(bx,by-6,bw,12); g.fillStyle=mixC(C.panel,C.hyd,0.55); g.fillRect(X(f0),by-6,X(a0)-X(f0),12);
+    for(let p=10;p<=60;p+=10) ltx(g,p+"%",X(p),by+36,{c:C.muted,s:9,m:true});
+    const mk=(p,up,c,t)=>{ const x=X(p), s=up?-1:1; g.fillStyle=c; g.beginPath(); g.moveTo(x,by+s*7); g.lineTo(x-6,by+s*16); g.lineTo(x+6,by+s*16); g.closePath(); g.fill(); ltx(g,t,x+(up?0:10),by+s*(up?24:13),{c,s:11,w:600,m:true,a:up?"center":"left"}); };
+    mk(st.h*100,true,C.ink,"CG"); mk(st.hn*100,false,C.accent,"NP");
+    const r={x:W*0.05+16,y:H*0.7,w:W*0.2,h:H*0.17};
     const P=lplot(g,r,[-10,10],[-1,1],{xl:"α",yl:"C_M"});
     lline(g,[[r.x,P.Y(0)],[r.x+r.w,P.Y(0)]],C.line,1); lline(g,[[P.X(0),r.y],[P.X(0),r.y+r.h]],C.line,1);
-    const s=clamp(st.cma*0.08,-0.95,0.95); lline(g,[[P.X(-10),P.Y(-s)],[P.X(10),P.Y(s)]],st.sm>0?C.hyd:C.power,2.4);
+    const s=clamp(st.cma*0.3,-0.95,0.95); lline(g,[[P.X(-10),P.Y(-s)],[P.X(10),P.Y(s)]],st.sm>0?C.hyd:C.power,2.4);
   },
-  ro(st){ return [["الهامش الساكن",nf(st.sm*100,1)+"% MAC"],["النقطة المحايدة",nf(st.hn*100,1)+"% MAC"],["C_M,α",nf(st.cma,2)+" /rad"],["الحكم",st.sm>0.005?"مستقرة":(st.sm<-0.005?"غير مستقرة":"متعادلة")]]; },
+  ro(st){ const p=st.h*100, ok=p>=itfMac(ITF_CG.f0)-0.05&&p<=itfMac(ITF_CG.aft)+0.05, f=p>=itfMac(ITF_CG.f1)-0.05; return [["الهامش الساكن",nf(st.sm*100,1)+"% MAC"],["النقطة المحايدة",nf(st.hn*100,1)+"% MAC"],["C_M,α",nf(st.cma,2)+" /rad"],["الحكم",st.sm>0.005?"مستقرة":(st.sm<-0.005?"غير مستقرة":"متعادلة")],["حدود السيسنا 172S",ok?(f?"ضمن الحدود بكل الأوزان":"ضمن الحدود للأوزان الخفيفة فقط"):"خارج الحدود"]]; },
   eq:["C_M,α = −a · (h_n − h)","الهامش الساكن = h_n − h","مستقرة إذا C_M,α سالب (المنحنى نازل)"],
-  note:["ذيل أكبر أو أبعد يحرّك النقطة المحايدة للخلف فيزيد الهامش.","مركز ثقل متقدم جداً يجعل الطائرة مستقرة لكن ثقيلة على الطيار وتحتاج تقليم أكثر (سحب إضافي)؛ لهذا لمركز الثقل حدود أمامية وخلفية في ورقة التحميل.","حرق الوقود ونقل الركاب والشحن يغيّر مركز الثقل أثناء الرحلة، وبعض الطائرات تنقل الوقود بين الخزانات لضبطه."],
+  note:["ذيل أكبر أو أبعد يحرّك النقطة المحايدة للخلف فيزيد الهامش.","مركز ثقل متقدم جداً يجعل الطائرة مستقرة لكن ثقيلة على الطيار وتحتاج تقليم أكثر (سحب إضافي)؛ لهذا لمركز الثقل حدود أمامية وخلفية في ورقة التحميل.","حدود السيسنا 172S بالفئة العادية من دليلها: المركز بين 35 و47.3 إنش خلف المرجع، يعني من 15.5% إلى 36.4% من الوتر المتوسط. وفوق 1,950 رطلاً يرجع الحد الأمامي للخلف كلما زاد الوزن، إلى أن يصير 41 إنش (25.7%) عند 2,550 رطلاً.","وقود السيسنا داخل الجناح قريب من مركز الثقل، فحرقه يحرّك المركز قليلاً. راكب المقعد الخلفي والأمتعة يحرّكونه أكثر لأنهم أبعد عنه.","مكان النقطة المحايدة وتأثير حجم الذيل هنا للتوضيح، وليسا من دليل الطائرة."],
   quiz:[{q:"إذا صار مركز الثقل خلف النقطة المحايدة:",o:["الطائرة أكثر استقراراً","الطائرة غير مستقرة ساكنياً","لا يتغيّر شيء"],a:1,why:"الهامش الساكن يصبح سالباً، فأي زيادة في زاوية الهجوم تولّد عزماً يزيدها أكثر."},
         {q:"ماذا يفعل تكبير الذيل الأفقي؟",o:["يحرّك النقطة المحايدة للخلف ويزيد الاستقرار","يحرّك مركز الثقل للأمام","يقلل الرفع الكلي إلى الصفر"],a:0,why:"الذيل يضيف رفعاً بعيداً عن مركز الثقل، فتنتقل النقطة المحايدة للخلف."}],
   ref:"فصل مبادئ الاستقرار والتحكم (Principles of Stability and Control).",
-  show:{ar:"اعرض الذيل الأفقي على الطائرة",fn:()=>lrnSel("stabilizer")}
+  show:{ar:"اعرض الذيل الأفقي على الطائرة",c7:["horizontal_stabilizer"]}
 });
 
 /* 9. jet propulsion */
