@@ -207,48 +207,72 @@ LK("rds",{
   show:{ar:"اعرض المحرك",fn:()=>lrnSel("engine")},
   ref:"الموضوع المقابل: متطلبات الصعود بمحرك معطل (OEI Climb Requirements)."
 });
+/* the Cessna's fuselage, measured on the manual's three-view (fuselage.side_profile, fuselage.plan_half_width; approximate): 7.6 m from the spinner's tip to the tail, 1.3 m
+   equivalent diameter and 19 m2 wetted, the numbers of the drag build-up lesson (DBG). Between an ellipse and a box, as there, the same sections hold 4.6 m3.
+   kv, ks: the volume and the wetted area of that shape as parts of a cylinder's, so 4.6 m3 at L/D 5.8 gives back 7.6 x 1.3 m and 19 m2. The air is
+   that lesson's too: 61.2 m/s (119 kt true) at 1830 m (6000 ft) */
+const RDSF={L:7.6,D:1.3,kv:0.456,ks:0.6137,V:61.2,h:1830};
 LK("rds",{
   ar:"نسبة نحافة الجسم", en:"Fuselage fineness ratio",
-  alt:"شكل جسم يتغير بين قصير سميك وطويل نحيف بنفس الحجم، ومنحنى السحب مع نسبة النحافة",
-  intro:["لنفس الحجم الداخلي يمكن أن يكون الجسم قصيراً سميكاً أو طويلاً نحيفاً. القصير السميك سطحه أصغر لكن الهواء ينفصل خلفه فيزيد «سحب الشكل»، والطويل النحيف انسيابي لكن سطحه أكبر فيزيد الاحتكاك.",
-         "بين الحالتين نسبة طول إلى قطر تعطي أقل سحب، وفي هذا النموذج تقع قرب 8. طائرات الركاب تستخدم عادة 8 إلى 12 لأن الجسم الطويل يعطي أيضاً ذراعاً أطول للذيل فيصغر حجمه، وتتسع المقصورة لصفوف أكثر."],
-  ctl:[{k:"V",ar:"الحجم الداخلي",min:50,max:1500,step:10,v:400,f:v=>nf(v,0)+" m³"},{k:"fr",ar:"نسبة النحافة L/D",min:3,max:16,step:0.1,v:10,f:v=>nf(v,1)}],
-  calc(st){ const nu=3.9e-5, Vt=230; st.fn=f=>{ const D=Math.pow(4*st.V/(0.8*Math.PI*f),1/3), L=f*D, Re=Vt*L/nu, Cf=0.455/Math.pow(Math.log10(Re),2.58)/Math.pow(1+0.144*0.6,0.65), FF=1+60/f**3+f/400, Sw=Math.PI*D*L*0.82; return {D,L,Sw,f:Cf*FF*Sw}; };
-    const r=st.fn(st.fr); Object.assign(st,{D:r.D,L:r.L,Sw:r.Sw,fa:r.f}); let best=3,bv=1e9; for(let f=3;f<=16;f+=0.05){ const v=st.fn(f).f; if(v<bv){ bv=v; best=f; } } st.best=best; st.bv=bv; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.48, sc=Math.min(r.w*0.9/st.L,r.h*0.6/st.D*0.5), L=st.L*sc, D=st.D*sc;
-    g.fillStyle=mixC(C.panel,C.struct,0.35); g.strokeStyle=C.ink; g.lineWidth=1.5; g.beginPath(); g.moveTo(cx-L/2,cy); g.bezierCurveTo(cx-L/2,cy-D/2,cx-L/2+D*0.8,cy-D/2,cx-L/2+D*1.2,cy-D/2); g.lineTo(cx+L/2-D*1.8,cy-D/2); g.quadraticCurveTo(cx+L/2-D*0.4,cy-D/2,cx+L/2,cy-D*0.1); g.lineTo(cx+L/2,cy+D*0.05); g.quadraticCurveTo(cx+L/2-D*0.6,cy+D/2,cx+L/2-D*1.8,cy+D/2); g.lineTo(cx-L/2+D*1.2,cy+D/2); g.bezierCurveTo(cx-L/2+D*0.8,cy+D/2,cx-L/2,cy+D/2,cx-L/2,cy); g.fill(); g.stroke();
-    ltx(g,"L = "+nf(st.L,1)+" m",cx,cy+D/2+16,{s:11,m:true}); ltx(g,"D = "+nf(st.D,2)+" m",cx-L/2-4,cy-D/2-10,{s:11,m:true,a:"left"}); },
-  plot(st){ return {x:[3,16],y:[0,st.fn(3).f*1.3],xl:"L/D",yl:"مساحة السحب m²",curves:[{f:f=>st.fn(f).f,c:"hyd"}],band:[{x0:8,x1:12,c:"ctrl",a:0.12}],dots:[{x:st.best,y:st.bv,c:"ctrl",t:"أقل سحب"},{x:st.fr,y:st.fa}]}; },
-  ro(st){ return [["الطول × القطر",nf(st.L,1)+" × "+nf(st.D,2)+" m"],["مساحة السطح المبلل",nf(st.Sw,0)+" m²"],["مساحة السحب f = C_f·FF·S_wet",nf(st.fa,3)+" m²"],["أقل سحب عند L/D ≈",nf(st.best,1)]]; },
+  alt:"جسم السيسنا من الجنب يتغير بين قصير سميك وطويل نحيف بنفس الحجم، والخط المتقطع شكله الحقيقي، ومنحنى السحب مع نسبة النحافة",
+  intro:["لنفس الحجم يمكن أن يكون الجسم قصيراً سميكاً أو طويلاً نحيفاً. القصير السميك سطحه أصغر لكن الهواء ينفصل خلفه فيزيد «سحب الشكل»، والطويل النحيف انسيابي لكن سطحه أكبر فيزيد الاحتكاك.",
+         "بين الحالتين نسبة طول إلى قطر تعطي أقل سحب، وفي هذا النموذج تقع قرب 8.6. جسم السيسنا 172S طوله حوالي 7.6 متر وقطره المكافئ حوالي 1.3 متر، فنسبته حوالي 5.8. المصمم لا يختار النسبة من السحب وحده: المقصورة لازم تكفي شخصين جالسين جنب بعض، والجسم الأطول أثقل."],
+  ctl:[{k:"V",ar:"حجم الجسم كله",min:3,max:10,step:0.1,v:4.6,f:v=>nf(v,1)+" m³"},{k:"fr",ar:"نسبة النحافة L/D",min:3,max:16,step:0.1,v:5.8,f:v=>nf(v,1)}],
+  pre:[{ar:"جسم السيسنا 172S",set:{V:4.6,fr:5.8}},{ar:"أقل سحب لنفس الحجم",set:{V:4.6,fr:8.6}},{ar:"قصير سميك",set:{V:4.6,fr:3.5}},{ar:"طويل نحيف",set:{V:4.6,fr:14}}],
+  calc(st){ const at=isa(RDSF.h), nu=at.mu/at.rho; st.fn=f=>{ const D=Math.pow(4*st.V/(RDSF.kv*Math.PI*f),1/3), L=f*D, Re=RDSF.V*L/nu, Cf=0.455/Math.pow(Math.log10(Re),2.58), FF=1+60/f**3+f/400, Sw=RDSF.ks*Math.PI*D*L; return {D,L,Sw,f:Cf*FF*Sw}; };
+    const r=st.fn(st.fr); Object.assign(st,{D:r.D,L:r.L,Sw:r.Sw,fa:r.f}); let best=3,bv=1e9; for(let f=3;f<=16;f+=0.05){ const v=st.fn(f).f; if(v<bv){ bv=v; best=f; } } st.best=best; st.bv=bv;
+    st.b0=best; st.b1=best; while(st.b0>3&&st.fn(st.b0).f<bv*1.02) st.b0-=0.05; while(st.b1<16&&st.fn(st.b1).f<bv*1.02) st.b1+=0.05; },
+  scene(g,r,st,C){ /* the Cessna's side view (LC_SIDE, 0.1-7.7 m behind the spinner's tip, the middle 1.2 m up) stretched to L and D; dashed: as it is, to the same scale */
+    const Lm=Math.max(st.L,RDSF.L), sc=Math.min(r.w*0.9/Lm,r.h*0.36/(1.46*Math.max(st.D,RDSF.D)/RDSF.D)), x0=r.x+r.w*0.5-Lm*sc/2, cy=r.y+r.h*0.42, S0=[[0.1,1.37,1.37],[0.3,1.5,1.24]].concat(LC_SIDE);
+    const out=(L,D)=>{ const X=x=>x0+(x-0.1)/RDSF.L*L*sc, Y=h=>cy-(h-1.2)*D/RDSF.D*sc; return S0.map(p=>[X(p[0]),Y(p[1])]).concat(S0.slice().reverse().map(p=>[X(p[0]),Y(p[2])])); };
+    const P=out(st.L,st.D), n=S0.length; g.fillStyle=mixC(C.panel,C.struct,0.35); g.strokeStyle=C.ink; g.lineWidth=1.5; g.lineJoin="round"; g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill(); g.stroke();
+    const G=out(RDSF.L,RDSF.D); lline(g,G.concat([G[0]]),C.accent,1.2,[4,3]);
+    /* air along the back: it breaks up behind a short fat body (the 60/f^3 of the form factor) */
+    const top=u=>{ const x=x0+u*st.L*sc; for(let i=1;i<n;i++) if(x<=P[i][0]) return lerp(P[i-1][1],P[i][1],(x-P[i-1][0])/Math.max(P[i][0]-P[i-1][0],1e-6)); return P[n-1][1]; };
+    for(let i=0;i<16;i++){ const u=(i/16+st.t*0.12)%1, w=Math.max(0,(u-0.6)/0.4)*Math.min(1,60/st.fr**3/1.4)*st.D*sc*0.22; ldot(g,x0+u*st.L*sc,top(u)-6-w*(1+Math.sin(st.t*8+i*2.3)),1.7,C.hyd,0.85); }
+    const yb=cy+1.46*Math.max(st.D,RDSF.D)/RDSF.D*sc*0.5+16, xe=x0+st.L*sc; lline(g,[[x0,yb],[xe,yb]],C.muted,1.2); [x0,xe].forEach(x=>lline(g,[[x,yb-4],[x,yb+4]],C.muted,1.2));
+    ltx(g,"L = "+nf(st.L,1)+" m",r.x+r.w*0.5,yb+13,{s:11,m:true}); ltx(g,"D = "+nf(st.D,2)+" m",r.x+r.w*0.5,r.y+r.h*0.08,{s:11,m:true}); ltx(g,"الخط المتقطع: جسم السيسنا الحقيقي",r.x+r.w*0.5,r.y+r.h*0.94,{c:C.accent,s:9,rtl:true}); },
+  plot(st){ return {x:[3,16],y:[0,st.fn(3).f*1.15],xl:"L/D",yl:"مساحة السحب m²",curves:[{f:f=>st.fn(f).f,c:"hyd"}],band:[{x0:st.b0,x1:st.b1,c:"ctrl",a:0.12}],dots:[{x:st.best,y:st.bv,c:"ctrl",t:"الأقل"},{x:st.fr,y:st.fa}]}; },
+  ro(st){ return [["الطول × القطر",nf(st.L,1)+" × "+nf(st.D,2)+" m"],["مساحة السطح المبلل",nf(st.Sw,1)+" m²"],["مساحة السحب f = C_f·FF·S_wet",nf(st.fa,3)+" m²"],["أقل سحب عند L/D ≈",nf(st.best,1)],["زيادة السحب عن الأقل",nf((st.fa/st.bv-1)*100,0)+"%"]]; },
   eq:["FF = 1 + 60/f³ + f/400 (معامل الشكل)","C_f ≈ 0.455 / (log₁₀Re)^2.58","مساحة السحب = C_f · FF · S_wet"],
-  note:["الحساب للاحتكاك والشكل فقط عند ظروف الطيران، ولا يشمل الوزن وذراع الذيل اللذين يدفعان نحو النحافة.","المنطقة المظللة 8–12 هي المجال الشائع لطائرات الركاب."],
+  note:["الحساب للاحتكاك والشكل فقط، بسرعة حقيقية 119 عقدة على 6,000 قدم. لا يدخل فيه ذراع الذيل: الجسم الأطول يبعد الذيل فيكفي ذيل أصغر. ولا الوزن: الجسم الأطول والأنحف يحتاج هيكلاً أثقل.","المنطقة المظللة هي النسب اللي سحبها لا يزيد على الأقل بأكثر من 2%، من حوالي 7 إلى 11. المنحنى مسطح هناك، فعند المصمم حرية بالاختيار.","سحب جسم السيسنا بهذا النموذج أكثر من الأقل بحوالي 8%. ومساحة سحبه 0.064 متر مربع، يعني حوالي 40 وحدة سحب إذا قسمناها على مساحة الجناح، نفس رقم درس السحب الطفيلي.","الأبعاد مقاسة من رسم الطائرة بدليلها فهي تقريبية، والحجم محسوب منها. القطر المكافئ هو قطر دائرة مساحتها قريبة من مساحة أكبر مقطع بالجسم. الطول الكلي المذكور بالدليل 8.28 متر، لأنه يشمل الذيل."],
   quiz:[{q:"الجسم الطويل جداً (L/D = 16) سحبه أكبر لأن:",o:["سطحه المبلل أكبر فيزيد الاحتكاك","الهواء ينفصل خلفه","وزنه أقل"],a:0,why:"لنفس الحجم يزيد الطول مساحة السطح، والاحتكاك يتناسب معها."},
         {q:"الجسم القصير جداً سيئ لأن:",o:["معامل شكله كبير (انفصال)","سطحه كبير","ثقيل"],a:0,why:"FF = 1 + 60/f³ يكبر بسرعة عندما تقل f."}],
-  show:{ar:"اعرض الجسم الأمامي",fn:()=>lrnSel("fuse_fwd")},
+  show:{ar:"اعرض جسم الطائرة",c7:["fuselage"]},
   ref:"الموضوع المقابل: تقدير السحب وشكل الجسم (Fuselage Fineness Ratio)."
 });
 const flapTau=E=>{ const th=Math.acos(clamp(2*E-1,-1,1)); return 1-(th-Math.sin(th))/Math.PI; };
+/* the Cessna's wing and ailerons. 11 m and 16.17 m2 (LCS), taper 0.69 as in the wing geometry lesson; the ailerons from 2.60 to 5.25 m of the 5.5 m half span and 0.29 m wide,
+   measured on the manual's three-view (aileron.span_y, aileron.chord; approximate): 47 to 95 %, about a fifth of the chord. a = 5.0 per radian: 2π·AR/(AR + 2) for AR 7.5.
+   eff: the thin-aerofoil effectiveness is cut to 0.8, the assumption of the site's flight simulator (fdm.ctl_eff). Full aileron, 17.5 degrees as the mean of about 20 up and
+   15 down (surf.aileron_deg, an estimate), gives 76 degrees per second here at 100 kt and 53 at 70; the simulator gives 78 at 101 kt and 53 at 71. The manual prints no roll rate.
+   va: 105 KIAS at 2550 lb (spd.va_2550) = 102 KCAS by asi.cal_flaps0, the true airspeed at sea level. The outline of the wing: wing.*, flap.span_y, flap.chord */
+const RDSA={lam:0.69,a:5,eff:0.8,va:102};
 LK("rds",{
   ar:"تحجيم الجنيحات ومعدل الالتفاف", en:"Aileron sizing and roll rate",
-  alt:"منظر أمامي لطائرة تلتف ومنظر علوي لنصف جناح مع موضع الجنيح مظلل، ومنحنى معدل الالتفاف مع زاوية الجنيح",
-  intro:["الجنيح يغيّر الرفع قرب طرف الجناح فيولّد عزم التفاف. كلما كان أبعد عن الجسم وأعرض كان عزمه أكبر. لكن الطائرة عندما تلتف يقاومها الجناح نفسه: الجناح النازل يرى زاوية هجوم أكبر فيرتفع.",
-         "يتوازن العزمان بسرعة فتصل الطائرة إلى معدل التفاف ثابت. المصمم يختار طول الجنيح ووتره ليصل المعدل إلى المطلوب، مثل الوصول إلى ميل 30° في بضع ثوانٍ."],
-  ctl:[{k:"y1",ar:"بداية الجنيح (من نصف الباع)",min:40,max:85,step:1,v:70,f:v=>nf(v,0)+"%"},{k:"y2",ar:"نهاية الجنيح",min:60,max:100,step:1,v:95,f:v=>nf(v,0)+"%"},{k:"cf",ar:"وتر الجنيح ÷ وتر الجناح",min:0.15,max:0.35,step:0.01,v:0.25,f:v=>nf(v*100,0)+"%"},{k:"da",ar:"زاوية الجنيح",min:0,max:20,step:0.5,v:15,f:v=>nf(v,1)+"°"},{k:"V",ar:"السرعة",min:100,max:300,step:5,v:160,f:v=>nf(v,0)+" kt"}],
-  calc(st){ const b=34.3, S=124.6, lam=0.28, a=5.0, cr=2*S/(b*(1+lam)), h=b/2, y1=h*st.y1/100, y2=h*Math.max(st.y2,st.y1+5)/100, I=y=>cr*(y*y/2-(1-lam)*y**3/(3*h));
-    st.tau=flapTau(st.cf); st.cld=2*a*st.tau/(S*b)*(I(y2)-I(y1)); st.clp=-(a/12)*(1+3*lam)/(1+lam); st.p=-(st.cld/st.clp)*st.da*D2R*2*(st.V/KT)/b; st.pd=st.p/D2R; st.t30=st.pd>0.1?30/st.pd:Infinity; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.3, ph=30*D2R*Math.sin(st.t*Math.max(st.pd,0.5)/30), sp=r.w*0.42;
-    g.save(); g.translate(cx,cy); g.rotate(ph); g.strokeStyle=C.ink; g.lineWidth=3; lline(g,[[-sp,0],[sp,0]],mixC(C.panel,C.struct,0.7),5); g.fillStyle=mixC(C.panel,C.struct,0.6); g.beginPath(); g.arc(0,0,r.h*0.06,0,Math.PI*2); g.fill(); lline(g,[[0,-r.h*0.06],[0,-r.h*0.16]],mixC(C.panel,C.struct,0.8),3);
-    lline(g,[[sp*st.y1/100,0],[sp*Math.max(st.y2,st.y1+5)/100,0]],C.power,6); g.restore(); ltx(g,"منظر أمامي",cx,r.y+10,{c:C.muted,s:10,rtl:true});
-    const ry=r.y+r.h*0.62, rx=r.x+r.w*0.06, L=r.w*0.88, cR=r.h*0.26, P=(y,x)=>[rx+y*L,ry+y*cR*0.25+x*cR*(1-0.72*y)];
-    g.fillStyle=mixC(C.panel,C.struct,0.3); g.beginPath(); g.moveTo(...P(0,0)); g.lineTo(...P(1,0)); g.lineTo(...P(1,1)); g.lineTo(...P(0,1)); g.closePath(); g.fill(); g.strokeStyle=C.ink; g.lineWidth=1.2; g.stroke();
-    const a1=st.y1/100, a2=Math.max(st.y2,st.y1+5)/100; g.fillStyle=mixC(C.panel,C.power,0.6); g.beginPath(); g.moveTo(...P(a1,1-st.cf)); g.lineTo(...P(a2,1-st.cf)); g.lineTo(...P(a2,1)); g.lineTo(...P(a1,1)); g.closePath(); g.fill();
-    ltx(g,"الجنيح",P((a1+a2)/2,1)[0],P((a1+a2)/2,1)[1]+12,{c:C.power,s:10,rtl:true}); },
-  plot(st){ const k=st.pd/Math.max(st.da,0.01); return {x:[0,20],y:[0,Math.max(40,k*20*1.1)],xl:"δa (°)",yl:"°/s",curves:[{f:d=>k*d,c:"hyd"}],dots:[{x:st.da,y:st.pd,t:nf(st.pd,1)+"°/s"}]}; },
-  ro(st){ return [["فعالية الجنيح τ",nf(st.tau,3)],["C_lδa",nf(st.cld,4)+" /rad"],["C_lp (تخميد الالتفاف)",nf(st.clp,3)+" /rad"],["معدل الالتفاف",nf(st.pd,1)+" °/s"],["زمن الوصول إلى 30°",isFinite(st.t30)?nf(st.t30,1)+" s":"—"]]; },
-  eq:["C_lδa = (2 C_Lα τ / S b) ∫ c(y) y dy (على طول الجنيح)","C_lp ≈ −(C_Lα/12)(1 + 3λ)/(1 + λ)","p = −(C_lδa / C_lp) · δa · (2V/b)"],
-  note:["الجناح بأبعاد 737-800 تقريباً. الطائرات الكبيرة تستخدم أيضاً الكوابح الهوائية (spoilers) للمساعدة في الالتفاف.","الحساب يهمل التواء الجناح عند السرعة العالية، الذي قد يعكس فعل الجنيح (aileron reversal)."],
+  alt:"السيسنا من الخلف تلتف وجنيحاها يتحركان، ومنظر علوي لنصف جناحها مع موضع الجنيح مظلل، ومنحنى معدل الالتفاف مع زاوية الجنيح",
+  intro:["الجنيح يغيّر الرفع قرب طرف الجناح فيولّد عزم التفاف. كلما كان أبعد عن الجسم وأعرض كان عزمه أكبر. لكن الطائرة عندما تلتف يقاومها الجناح نفسه: الجناح النازل يرى زاوية هجوم أكبر فيزيد رفعه.",
+         "يتوازن العزمان بسرعة فتصل الطائرة إلى معدل التفاف ثابت. بالسيسنا 172S ياخذ الجنيح الجزء الخارجي من الجناح، والقلاب الجزء الداخلي. المصمم يختار طول الجنيح ووتره حتى يكفي المعدل للسيطرة على الطائرة حتى بسرعة الاقتراب القليلة، بلا ما ياخذ مكان القلاب."],
+  ctl:[{k:"y1",ar:"بداية الجنيح (من نصف الباع)",min:40,max:85,step:1,v:47,f:v=>nf(v,0)+"%"},{k:"y2",ar:"نهاية الجنيح",min:60,max:100,step:1,v:95,f:v=>nf(v,0)+"%"},{k:"cf",ar:"وتر الجنيح ÷ وتر الجناح",min:0.15,max:0.35,step:0.01,v:0.21,f:v=>nf(v*100,0)+"%"},{k:"da",ar:"زاوية الجنيح",min:0,max:20,step:0.5,v:10,f:v=>nf(v,1)+"°"},{k:"V",ar:"السرعة الحقيقية عند سطح البحر",min:55,max:130,step:5,v:100,f:v=>nf(v,0)+" kt"}],
+  pre:[{ar:"السيسنا بسرعة 100 عقدة",set:{y1:47,y2:95,cf:0.21,da:10,V:100}},{ar:"نفس الزاوية بسرعة الاقتراب 65",set:{y1:47,y2:95,cf:0.21,da:10,V:65}},{ar:"الجنيح لآخره تقريباً",set:{y1:47,y2:95,cf:0.21,da:17.5,V:100}},{ar:"جنيح أقصر: نصف الطول",set:{y1:71,y2:95,cf:0.21,da:10,V:100}}],
+  calc(st){ const b=LCS.b, S=LCS.S, lam=RDSA.lam, a=RDSA.a, cr=2*S/(b*(1+lam)), h=b/2, y1=h*st.y1/100, y2=h*Math.max(st.y2,st.y1+5)/100, I=y=>cr*(y*y/2-(1-lam)*y**3/(3*h));
+    st.tau=RDSA.eff*flapTau(st.cf); st.cld=2*a*st.tau/(S*b)*(I(y2)-I(y1)); st.clp=-(a/12)*(1+3*lam)/(1+lam); st.p=-(st.cld/st.clp)*st.da*D2R*2*(st.V/KT)/b; st.pd=st.p/D2R; st.t30=st.pd>0.1?30/st.pd:Infinity; },
+  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.27, w=Math.max(st.pd,0.5)/30, ph=30*D2R*Math.sin(st.t*w), q=Math.cos(st.t*w), sp=Math.min(r.w*0.46,r.h*0.62), a1=st.y1/100, a2=Math.max(st.y2,st.y1+5)/100;
+    /* from behind: the aileron angle follows the roll rate; rolling to the right the right one goes up and the left one down */
+    mofRear(g,cx,cy,sp,ph,C); g.save(); g.translate(cx,cy); g.rotate(ph); g.fillStyle=C.power; [1,-1].forEach(s=>{ const e=-s*q*st.da/20*sp*0.11; g.beginPath(); g.rect(Math.min(s*a1,s*a2)*sp,Math.min(0,e),(a2-a1)*sp,Math.abs(e)); g.fill(); lline(g,[[s*a1*sp,0],[s*a2*sp,0]],C.power,4); }); g.restore();
+    ltx(g,"من الخلف",r.x+4,r.y+6,{c:C.muted,s:10,a:"left",rtl:true}); if(st.V>RDSA.va) ltx(g,"أسرع من V_A: لا تحرّكه لآخره",r.x+r.w*0.5,r.y+r.h*0.51,{c:C.power,s:10,w:600,rtl:true,bg:C.panel});
+    /* half the wing from above, metres: y from the centre line, x behind the spinner's tip */
+    const k=Math.min(r.w*0.96/5.5,r.h*0.3/1.63), x0=r.x+r.w*0.5-2.75*k, ry=r.y+r.h*0.6, X=y=>x0+y*k, Z=x=>ry+(x-2)*k, te=y=>y<=2.6?3.63:3.63-0.39*(y-2.6)/2.68, le=y=>y<=2.6?2:2+0.11*(y-2.6)/2.68;
+    const area=(P,f,s)=>{ g.beginPath(); P.forEach((p,i)=>i?g.lineTo(X(p[0]),Z(p[1])):g.moveTo(X(p[0]),Z(p[1]))); g.closePath(); if(f){ g.fillStyle=f; g.fill(); } if(s){ g.strokeStyle=s; g.lineWidth=1.2; g.stroke(); } };
+    area([[0,2],[2.6,2],[5.28,2.11],[5.44,2.25],[5.44,3.2],[5.28,3.24],[2.6,3.63],[0,3.63]],mixC(C.panel,C.struct,0.3),C.ink); g.save(); g.setLineDash([3,3]); area([[0.56,3.24],[2.58,3.24],[2.58,3.62],[0.56,3.62]],null,C.muted); g.restore();
+    const n=12, U=[], D=[]; for(let i=0;i<=n;i++){ const y=Math.min(5.44,5.5*(a1+(a2-a1)*i/n)), t=te(Math.min(y,5.28)), c=t-le(Math.min(y,5.28)); U.push([y,t-st.cf*c]); D.unshift([y,t]); } area(U.concat(D),mixC(C.panel,C.power,0.6));
+    ltx(g,"الجنيح",X(Math.min(5.5*(a1+a2)/2,4.9)),Z(3.63)+11,{c:C.power,s:10,rtl:true}); ltx(g,"القلاب",X(1.1),Z(3.63)+11,{c:C.muted,s:10,rtl:true}); ltx(g,"نصف الجناح من فوق",r.x+r.w*0.5,r.y+r.h*0.97,{c:C.muted,s:10,rtl:true}); },
+  plot(st){ const k=st.pd/Math.max(st.da,0.01); return {x:[0,20],y:[0,Math.max(40,k*20*1.1)],xl:"δa (°)",yl:"°/s",curves:[{f:d=>k*d,c:"hyd"}],dots:[{x:st.da,y:st.pd,t:nf(st.pd,0)+"°/s"}]}; },
+  ro(st){ return [["فعالية الجنيح τ",nf(st.tau,3)],["C_lδa",nf(st.cld,4)+" /rad"],["C_lp (تخميد الالتفاف)",nf(st.clp,3)+" /rad"],["معدل الالتفاف (تقديري)",nf(st.pd,0)+" °/s"],["زمن 30° بهذا المعدل",isFinite(st.t30)?nf(st.t30,1)+" s":"—"]]; },
+  eq:["C_lδa = (2 C_Lα τ / S b) ∫ c(y) y dy","C_lp ≈ −(C_Lα/12)(1 + 3λ)/(1 + λ)","p = −(C_lδa / C_lp) · δa · (2V/b)"],
+  note:["الجناح بأبعاد السيسنا 172S: جنيحها من حوالي 47% إلى 95% من نصف الباع، وعرضه حوالي خُمس الوتر (قياس تقريبي من رسم الدليل). المختبر يقرّب شكل الجناح بخط مستقيم واحد من الجذر للطرف، والتكامل بأول معادلة على طول الجنيح فقط.","معدل الالتفاف هنا تقديري، والدليل ما يذكر له رقماً. فرضنا أن فعالية الجنيح 80% من النظرية، نفس فرض محاكي الطيران بالموقع. والزمن هنا بلا وقت التسارع القصير بالبداية.","سرعة المناورة V_A بالسيسنا 105 عقد مؤشرة عند 2,550 رطلاً، و90 عند 1,900. فوقها لا تحرّك الجنيح لآخره، لأن حمل الهواء عليه وعلى الجناح يكبر.","الجنيح الصاعد بالسيسنا يتحرك أكثر من النازل، تقريباً 20° مقابل 15°. هذا يقلل سحب الجناح الصاعد مقارنة بالنازل، فيقل ميل الأنف للدوران عكس جهة الالتفاف (adverse yaw). الزاوية بالمختبر متوسط الاثنين.","الحساب يهمل التواء الجناح. بالطائرات السريعة ذات الأجنحة المرنة قد يعكس هذا الالتواء فعل الجنيح (aileron reversal)."],
   quiz:[{q:"لماذا تُوضع الجنيحات قرب أطراف الجناح؟",o:["لأن ذراع العزم أطول","لأن الهواء أسرع هناك","لتقليل الوزن"],a:0,why:"العزم = القوة × البعد عن المحور."},
         {q:"ضعف السرعة مع نفس زاوية الجنيح يجعل معدل الالتفاف:",o:["نصفاً","ضعفاً","كما هو"],a:1,why:"p ∝ V في هذا النموذج."}],
-  show:{ar:"اعرض الجنيحات",fn:()=>lrnSel("aileron",1)},
+  show:{ar:"اعرض الجنيح على الطائرة",c7:["aileron"]},
   ref:"الموضوع المقابل: تحجيم أسطح التحكم (Control Surface Sizing)."
 });

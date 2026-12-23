@@ -905,6 +905,171 @@
     "للصيانة فقط",
     "الباع الكبير للطيران، والمطوي ضمن حد 65 م على الأرض."
    ]
+  },
+  "rds:14": {
+   "en": [
+    [
+     "جسم السيسنا من الجنب يتغير بين قصير سميك وطويل نحيف بنفس الحجم، والخط المتقطع شكله الحقيقي، ومنحنى السحب مع نسبة النحافة",
+     "The Cessna's fuselage from the side, changing between short and fat and long and slim for the same volume, with its real shape as a dashed line, and the curve of drag against fineness ratio"
+    ],
+    [
+     "لنفس الحجم يمكن أن يكون الجسم قصيراً سميكاً أو طويلاً نحيفاً. القصير السميك سطحه أصغر لكن الهواء ينفصل خلفه فيزيد «سحب الشكل»، والطويل النحيف انسيابي لكن سطحه أكبر فيزيد الاحتكاك.",
+     "For the same volume a fuselage can be short and fat or long and slim. The short fat one has less surface, but the air separates behind it and the form drag grows; the long slim one is streamlined, but its larger surface adds friction."
+    ],
+    [
+     "الأقل",
+     "Least"
+    ],
+    [
+     "بين الحالتين نسبة طول إلى قطر تعطي أقل سحب، وفي هذا النموذج تقع قرب 8.6. جسم السيسنا 172S طوله حوالي 7.6 متر وقطره المكافئ حوالي 1.3 متر، فنسبته حوالي 5.8. المصمم لا يختار النسبة من السحب وحده: المقصورة لازم تكفي شخصين جالسين جنب بعض، والجسم الأطول أثقل.",
+     "Between the two there is a length-to-diameter ratio with the least drag, and in this model it lies near 8.6. The fuselage of the Cessna 172S is about 7.6 m long with an equivalent diameter of about 1.3 m, so its ratio is about 5.8. The designer does not choose the ratio from drag alone: the cabin has to hold two people side by side, and a longer fuselage is heavier."
+    ],
+    [
+     "حجم الجسم كله",
+     "Volume of the whole fuselage"
+    ],
+    [
+     "جسم السيسنا 172S",
+     "The Cessna 172S fuselage"
+    ],
+    [
+     "أقل سحب لنفس الحجم",
+     "Least drag for the same volume"
+    ],
+    [
+     "قصير سميك",
+     "Short and fat"
+    ],
+    [
+     "طويل نحيف",
+     "Long and slim"
+    ],
+    [
+     "الخط المتقطع: جسم السيسنا الحقيقي",
+     "Dashed: the Cessna's real fuselage"
+    ],
+    [
+     "زيادة السحب عن الأقل",
+     "Drag above the least"
+    ],
+    [
+     "الحساب للاحتكاك والشكل فقط، بسرعة حقيقية 119 عقدة على 6,000 قدم. لا يدخل فيه ذراع الذيل: الجسم الأطول يبعد الذيل فيكفي ذيل أصغر. ولا الوزن: الجسم الأطول والأنحف يحتاج هيكلاً أثقل.",
+     "The calculation covers friction and form only, at 119 knots true at 6,000 ft. It leaves out the tail arm: a longer fuselage puts the tail farther back, so a smaller tail is enough. And it leaves out the weight: a longer, slimmer fuselage needs a heavier structure."
+    ],
+    [
+     "المنطقة المظللة هي النسب اللي سحبها لا يزيد على الأقل بأكثر من 2%، من حوالي 7 إلى 11. المنحنى مسطح هناك، فعند المصمم حرية بالاختيار.",
+     "The shaded band is the ratios whose drag is no more than 2% above the least, from about 7 to 11. The curve is flat there, so the designer has some freedom to choose."
+    ],
+    [
+     "سحب جسم السيسنا بهذا النموذج أكثر من الأقل بحوالي 8%. ومساحة سحبه 0.064 متر مربع، يعني حوالي 40 وحدة سحب إذا قسمناها على مساحة الجناح، نفس رقم درس السحب الطفيلي.",
+     "In this model the drag of the Cessna's fuselage is about 8% above the least. Its drag area is 0.064 square metres, which is about 40 drag counts when divided by the wing area, the same number as in the parasite drag lesson."
+    ],
+    [
+     "الأبعاد مقاسة من رسم الطائرة بدليلها فهي تقريبية، والحجم محسوب منها. القطر المكافئ هو قطر دائرة مساحتها قريبة من مساحة أكبر مقطع بالجسم. الطول الكلي المذكور بالدليل 8.28 متر، لأنه يشمل الذيل.",
+     "The dimensions are measured on the drawing of the aircraft in its manual, so they are approximate, and the volume is worked out from them. The equivalent diameter is that of a circle with nearly the same area as the largest section of the fuselage. The overall length printed in the manual is 8.28 m, because it includes the tail."
+    ],
+    [
+     "اعرض جسم الطائرة",
+     "Show the fuselage on the aircraft"
+    ]
+   ],
+   "old": [
+    "لنفس الحجم الداخلي يمكن أن يكون الجسم قصيراً سميكاً أو طويلاً نحيفاً. القصير السميك سطحه أصغر لكن الهواء ينفصل خلفه فيزيد «سحب الشكل»، والطويل النحيف انسيابي لكن سطحه أكبر فيزيد الاحتكاك.",
+    "بين الحالتين نسبة طول إلى قطر تعطي أقل سحب، وفي هذا النموذج تقع قرب 8. طائرات الركاب تستخدم عادة 8 إلى 12 لأن الجسم الطويل يعطي أيضاً ذراعاً أطول للذيل فيصغر حجمه، وتتسع المقصورة لصفوف أكثر.",
+    "الحساب للاحتكاك والشكل فقط عند ظروف الطيران، ولا يشمل الوزن وذراع الذيل اللذين يدفعان نحو النحافة.",
+    "المنطقة المظللة 8–12 هي المجال الشائع لطائرات الركاب."
+   ]
+  },
+  "rds:15": {
+   "en": [
+    [
+     "السيسنا من الخلف تلتف وجنيحاها يتحركان، ومنظر علوي لنصف جناحها مع موضع الجنيح مظلل، ومنحنى معدل الالتفاف مع زاوية الجنيح",
+     "The Cessna from behind, rolling with its two ailerons moving, a view from above of half its wing with the aileron's place shaded, and the curve of roll rate against aileron angle"
+    ],
+    [
+     "الجنيح يغيّر الرفع قرب طرف الجناح فيولّد عزم التفاف. كلما كان أبعد عن الجسم وأعرض كان عزمه أكبر. لكن الطائرة عندما تلتف يقاومها الجناح نفسه: الجناح النازل يرى زاوية هجوم أكبر فيزيد رفعه.",
+     "The aileron changes the lift near the wing tip and so makes a rolling moment. The farther it is from the fuselage and the wider it is, the larger its moment. But when the aircraft rolls the wing itself resists: the wing going down meets a larger angle of attack, so its lift grows."
+    ],
+    [
+     "يتوازن العزمان بسرعة فتصل الطائرة إلى معدل التفاف ثابت. بالسيسنا 172S ياخذ الجنيح الجزء الخارجي من الجناح، والقلاب الجزء الداخلي. المصمم يختار طول الجنيح ووتره حتى يكفي المعدل للسيطرة على الطائرة حتى بسرعة الاقتراب القليلة، بلا ما ياخذ مكان القلاب.",
+     "The two moments soon balance, and the aircraft settles at a steady roll rate. On the Cessna 172S the aileron takes the outer part of the wing and the flap takes the inner part. The designer chooses the length and chord of the aileron so that the rate is enough to control the aircraft even at the low approach speed, without taking the flap's place."
+    ],
+    [
+     "السرعة الحقيقية عند سطح البحر",
+     "True airspeed at sea level"
+    ],
+    [
+     "السيسنا بسرعة 100 عقدة",
+     "The Cessna at 100 knots"
+    ],
+    [
+     "نفس الزاوية بسرعة الاقتراب 65",
+     "The same angle at 65, the approach speed"
+    ],
+    [
+     "الجنيح لآخره تقريباً",
+     "Aileron nearly to its stop"
+    ],
+    [
+     "جنيح أقصر: نصف الطول",
+     "A shorter aileron: half the length"
+    ],
+    [
+     "من الخلف",
+     "from behind"
+    ],
+    [
+     "أسرع من V_A: لا تحرّكه لآخره",
+     "Above V_A: no full aileron"
+    ],
+    [
+     "القلاب",
+     "Flap"
+    ],
+    [
+     "نصف الجناح من فوق",
+     "Half the wing from above"
+    ],
+    [
+     "معدل الالتفاف (تقديري)",
+     "Roll rate (estimate)"
+    ],
+    [
+     "زمن 30° بهذا المعدل",
+     "Time for 30° at this rate"
+    ],
+    [
+     "الجناح بأبعاد السيسنا 172S: جنيحها من حوالي 47% إلى 95% من نصف الباع، وعرضه حوالي خُمس الوتر (قياس تقريبي من رسم الدليل). المختبر يقرّب شكل الجناح بخط مستقيم واحد من الجذر للطرف، والتكامل بأول معادلة على طول الجنيح فقط.",
+     "The wing has the dimensions of the Cessna 172S: its aileron runs from about 47% to 95% of the half span, and it is about a fifth of the chord wide (measured approximately on the manual's drawing). The lab simplifies the shape of the wing to one straight taper from root to tip, and the integral in the first equation runs along the aileron only."
+    ],
+    [
+     "معدل الالتفاف هنا تقديري، والدليل ما يذكر له رقماً. فرضنا أن فعالية الجنيح 80% من النظرية، نفس فرض محاكي الطيران بالموقع. والزمن هنا بلا وقت التسارع القصير بالبداية.",
+     "The roll rate here is an estimate, and the manual gives no number for it. We assumed that the aileron is 80% as effective as in theory, the same assumption as the site's flight simulator. The time here leaves out the short acceleration at the start."
+    ],
+    [
+     "سرعة المناورة V_A بالسيسنا 105 عقد مؤشرة عند 2,550 رطلاً، و90 عند 1,900. فوقها لا تحرّك الجنيح لآخره، لأن حمل الهواء عليه وعلى الجناح يكبر.",
+     "The manoeuvring speed V_A of the Cessna is 105 knots indicated at 2,550 lb, and 90 at 1,900. Above it do not move the aileron to its stop, because the air load on it and on the wing grows."
+    ],
+    [
+     "الجنيح الصاعد بالسيسنا يتحرك أكثر من النازل، تقريباً 20° مقابل 15°. هذا يقلل سحب الجناح الصاعد مقارنة بالنازل، فيقل ميل الأنف للدوران عكس جهة الالتفاف (adverse yaw). الزاوية بالمختبر متوسط الاثنين.",
+     "On the Cessna the aileron going up moves more than the one going down, about 20° against 15°. This reduces the drag of the wing going up compared with the other, so the nose has less tendency to turn against the roll (adverse yaw). The angle in the lab is the mean of the two."
+    ],
+    [
+     "الحساب يهمل التواء الجناح. بالطائرات السريعة ذات الأجنحة المرنة قد يعكس هذا الالتواء فعل الجنيح (aileron reversal).",
+     "The calculation ignores the twisting of the wing. On fast aircraft with flexible wings this twist can reverse the effect of the aileron (aileron reversal)."
+    ],
+    [
+     "اعرض الجنيح على الطائرة",
+     "Show the aileron on the aircraft"
+    ]
+   ],
+   "old": [
+    "الجنيح يغيّر الرفع قرب طرف الجناح فيولّد عزم التفاف. كلما كان أبعد عن الجسم وأعرض كان عزمه أكبر. لكن الطائرة عندما تلتف يقاومها الجناح نفسه: الجناح النازل يرى زاوية هجوم أكبر فيرتفع.",
+    "يتوازن العزمان بسرعة فتصل الطائرة إلى معدل التفاف ثابت. المصمم يختار طول الجنيح ووتره ليصل المعدل إلى المطلوب، مثل الوصول إلى ميل 30° في بضع ثوانٍ.",
+    "الجناح بأبعاد 737-800 تقريباً. الطائرات الكبيرة تستخدم أيضاً الكوابح الهوائية (spoilers) للمساعدة في الالتفاف.",
+    "الحساب يهمل التواء الجناح عند السرعة العالية، الذي قد يعكس فعل الجنيح (aileron reversal).",
+    "C_lδa = (2 C_Lα τ / S b) ∫ c(y) y dy (على طول الجنيح)"
+   ]
   }
  }
 }
