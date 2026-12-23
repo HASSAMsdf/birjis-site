@@ -988,15 +988,15 @@
      "Weight 1,900 lb"
     ],
     [
-     "مصحّحة kt",
+     "معايرة kt",
      "Calibrated kt"
     ],
     [
-     "سرعة الانهيار V_s (مصحّحة)",
+     "سرعة الانهيار V_s (معايرة)",
      "Stall speed V_s (calibrated)"
     ],
     [
-     "سرعة المناورة VA (مصحّحة)",
+     "سرعة المناورة VA (معايرة)",
      "Manoeuvring speed VA (calibrated)"
     ],
     [
@@ -1012,7 +1012,7 @@
      "4.4 g only at 2,200 lb or less"
     ],
     [
-     "النقاط الزرقاء على الرسم أرقام دليل السيسنا 172S. الحساب هنا تقديري ويطلع أعلى منها بعقدة أو عقدتين على حد 3.8g، والرقم الملزم رقم الدليل. وسرعات الشريط مصحّحة، لأن النسبة √n تصح بينها فقط: VNO عليه 126 مصحّحة، يعني 129 على المؤشر، وهي نهاية القوس الأخضر.",
+     "النقاط الزرقاء على الرسم أرقام دليل السيسنا 172S. الحساب هنا تقديري ويطلع أعلى منها بعقدة أو عقدتين على حد 3.8g، والرقم الملزم رقم الدليل. وسرعات الشريط معايرة، لأن النسبة √n تصح بينها فقط: VNO عليه 126 معايرة، يعني 129 على المؤشر، وهي نهاية القوس الأخضر.",
      "The blue dots on the plot are the figures of the Cessna 172S handbook. The calculation here is an estimate and comes out one or two knots higher at the 3.8g limit; the binding figure is the handbook's. The speeds on the strip are calibrated, because the ratio √n holds only between them: VNO on it is 126 calibrated, which is 129 on the indicator, the end of the green arc."
     ],
     [

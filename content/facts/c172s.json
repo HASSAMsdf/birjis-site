@@ -280,12 +280,12 @@
  },
  {
   "key": "tire.main_pressure",
-  "value": 38.0,
+  "value": 42.0,
   "unit": "psi",
-  "source_id": "IM",
-  "loc": "Section 8",
+  "source_id": "NAV3-IM",
+  "loc": "Section 8, p. 8-23",
   "status": "verified",
-  "note": ""
+  "note": "دليل النسخة ذات الشاشات (NAV III، 2006). دليل 2004 يكتب 38 psi لنفس المقاس"
  },
  {
   "key": "strut.nose_pressure",

@@ -79,7 +79,7 @@ LESSONS.tof.push({
   calc(st){ Object.assign(st,glider(st)); },
   step(st,dt){ st.ph+=dt*0.12; },
   draw(g,W,H,st,C){
-    const r={x:52,y:24,w:W*0.4,h:H-70}, P=lplot(g,r,[0,130],[-2000,600],{xt:[0,40,80,120],yt:[-2000,-1500,-1000,-500,0],xl:"السرعة المصحّحة KCAS",xlr:true,yl:"معدل الهبوط ft/min",ylr:true}), U=196.85;
+    const r={x:52,y:24,w:W*0.4,h:H-70}, P=lplot(g,r,[0,130],[-2000,600],{xt:[0,40,80,120],yt:[-2000,-1500,-1000,-500,0],xl:"السرعة المعايرة KCAS",xlr:true,yl:"معدل الهبوط ft/min",ylr:true}), U=196.85;
     lline(g,[[r.x,P.Y(0)],[r.x+r.w,P.Y(0)]],C.line,1); lclip(g,r); const c=[]; for(let V=st.Vs;V<=st.Vx;V+=0.5) c.push([P.X(V*KT),P.Y(-st.sink(V)*U)]); lline(g,c,C.accent,2.4);
     if(st.best){ const o=[P.X(st.wind),P.Y(st.air)], t=[P.X(st.best.V*KT),P.Y(-st.sink(st.best.V)*U)], dx=t[0]-o[0], dy=t[1]-o[1]; lline(g,[o,[o[0]+dx*1.6,o[1]+dy*1.6]],C.power,1.8); ldot(g,o[0],o[1],4,C.power); ldot(g,t[0],t[1],5,C.power); }
     ldot(g,P.X(st.ms.V*KT),P.Y(-st.ms.s*U),4,C.hyd); g.restore();

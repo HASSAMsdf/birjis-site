@@ -118,7 +118,7 @@
      "The shaded region is the one that meets all the requirements. The designer usually picks the highest possible wing loading (a smaller, lighter wing) with the least power (a smaller engine): the lower right corner of the allowed region."
     ],
     [
-     "سرعة الاقتراب المصحّحة",
+     "سرعة الاقتراب المعايرة",
      "Approach speed (calibrated)"
     ],
     [
@@ -190,7 +190,7 @@
      "Stronger flaps (a higher C_L,max) allow a smaller wing. The Cessna's flaps at 30° raise the maximum lift coefficient from about 1.54 to 1.88."
     ],
     [
-     "دليل السيسنا يكتب الرقمين بوحدات ثانية: حمل الجناح 14.7 رطل لكل قدم مربع، وحمل القدرة 14.2 رطل لكل حصان. وحمل القدرة مقلوب P/W: كلما صغر كان المحرك أقوى بالنسبة للوزن. وسرعة الاقتراب هنا مصحّحة: 1.3 × 48 عقدة (KCAS) = 62 عقدة، أما سرعات الاقتراب بالدليل فمكتوبة للطيار بالسرعة المؤشرة (KIAS).",
+     "دليل السيسنا يكتب الرقمين بوحدات ثانية: حمل الجناح 14.7 رطل لكل قدم مربع، وحمل القدرة 14.2 رطل لكل حصان. وحمل القدرة مقلوب P/W: كلما صغر كان المحرك أقوى بالنسبة للوزن. وسرعة الاقتراب هنا معايرة: 1.3 × 48 عقدة (KCAS) = 62 عقدة، أما سرعات الاقتراب بالدليل فمكتوبة للطيار بالسرعة المؤشرة (KIAS).",
      "The Cessna's manual gives the two numbers in other units: a wing loading of 14.7 lb per square foot and a power loading of 14.2 lb per horsepower. Power loading is P/W turned upside down: the smaller it is, the stronger the engine for the weight. The approach speed here is calibrated: 1.3 × 48 knots (KCAS) = 62 knots, while the approach speeds in the manual are written for the pilot as indicated airspeed (KIAS)."
     ]
    ],

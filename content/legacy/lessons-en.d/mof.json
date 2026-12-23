@@ -119,7 +119,7 @@
      "The Cessna 172S's load limit with the flaps up is 3.8g in the Normal category, and 4.4g in the Utility category under its conditions. In the Normal category the manual does not allow turns with more than 60° of bank. Before you reach the load limit, watch the stall speed, because it rises with the bank."
     ],
     [
-     "جدول الانهيار بدليل السيسنا 172S (أقصى وزن، القلابات مرفوعة، بلا قدرة): 53 عقدة مصحّحة (معايرة، KCAS) والجناح مستوٍ، و57 بميل 30°، و63 بميل 45°، و75 بميل 60°.",
+     "جدول الانهيار بدليل السيسنا 172S (أقصى وزن، القلابات مرفوعة، بلا قدرة): 53 عقدة معايرة (KCAS) والجناح مستوٍ، و57 بميل 30°، و63 بميل 45°، و75 بميل 60°.",
      "The stall table in the Cessna 172S manual (maximum weight, flaps up, power off): 53 knots calibrated (KCAS) with the wings level, 57 at 30° of bank, 63 at 45° and 75 at 60°."
     ],
     [
@@ -139,7 +139,7 @@
   "mof:2": {
    "en": [
     [
-     "أثناء الجري على المدرج تدفع المروحة الطائرة للأمام، ويقاومها السحب واحتكاك العجلات. نحسب التسارع لحظة بلحظة حتى تصل لسرعة رفع العجلات. هنا، والقلابات 10°، هي 1.13 من سرعة الانهيار بالسرعة المصحّحة (معايرة، KCAS). حسبناها من سرعة رفع العجلات بجدول الإقلاع القصير بدليل السيسنا 172S، وهي 51 عقدة مؤشرة.",
+     "أثناء الجري على المدرج تدفع المروحة الطائرة للأمام، ويقاومها السحب واحتكاك العجلات. نحسب التسارع لحظة بلحظة حتى تصل لسرعة رفع العجلات. هنا، والقلابات 10°، هي 1.13 من سرعة الانهيار بالسرعة المعايرة (KCAS). حسبناها من سرعة رفع العجلات بجدول الإقلاع القصير بدليل السيسنا 172S، وهي 51 عقدة مؤشرة.",
      "During the run along the runway the propeller pulls the aircraft forward, and drag and wheel friction resist it. We calculate the acceleration moment by moment until it reaches the lift-off speed. Here, with 10° of flap, that is 1.13 times the stall speed in calibrated airspeed (KCAS). We worked it out from the lift-off speed in the short field take-off table of the Cessna 172S manual, which is 51 knots indicated."
     ],
     [
@@ -280,7 +280,7 @@
      "An aircraft descends over the runway threshold at a height of 50 feet, then touches down and brakes to a stop, with a mark at the stopping point and at the runway length with the safety margin"
     ],
     [
-     "مسافة الهبوط جزءان: جزء جوي من ارتفاع 50 قدماً فوق عتبة المدرج حتى ملامسة العجلات، وجزء أرضي من الملامسة حتى التوقف. سرعة الاقتراب للمدرج القصير بدليل السيسنا 172S هي 61 عقدة مؤشرة والقلابات 30° بأقصى وزن. هذي حوالي 64 عقدة مصحّحة (معايرة، KCAS)، يعني 1.33 من سرعة الانهيار المصحّحة بهذا الوضع، وهي 48. لا تحسب النسبة من السرعات المؤشرة، لأن خطأ المؤشر يكبر بالسرعات القليلة. الطيار يطير 61 على المؤشر.",
+     "مسافة الهبوط جزءان: جزء جوي من ارتفاع 50 قدماً فوق عتبة المدرج حتى ملامسة العجلات، وجزء أرضي من الملامسة حتى التوقف. سرعة الاقتراب للمدرج القصير بدليل السيسنا 172S هي 61 عقدة مؤشرة والقلابات 30° بأقصى وزن. هذي حوالي 64 عقدة معايرة (KCAS)، يعني 1.33 من سرعة الانهيار المعايرة بهذا الوضع، وهي 48. لا تحسب النسبة من السرعات المؤشرة، لأن خطأ المؤشر يكبر بالسرعات القليلة. الطيار يطير 61 على المؤشر.",
      "Landing distance has two parts: an air part from a height of 50 feet over the runway threshold until the wheels touch, and a ground part from touchdown until stopping. The short field approach speed in the Cessna 172S manual is 61 knots indicated with 30° of flap at maximum weight. That is about 64 knots calibrated (KCAS), which is 1.33 times the calibrated stall speed in that configuration, 48 knots. Do not work the ratio out from indicated speeds, because the indicator's error grows at low speeds. The pilot flies 61 on the indicator."
     ],
     [
@@ -304,7 +304,7 @@
      "With safety margin"
     ],
     [
-     "سرعة الاقتراب Vref (مصحّحة)",
+     "سرعة الاقتراب Vref (معايرة)",
      "Approach speed Vref (calibrated)"
     ],
     [
@@ -320,7 +320,7 @@
      "Runway length with your margin"
     ],
     [
-     "Vref = 1.33 V_s   (سرعات مصحّحة)",
+     "Vref = 1.33 V_s   (سرعات معايرة)",
      "Vref = 1.33 V_s   (calibrated speeds)"
     ],
     [
@@ -404,11 +404,11 @@
      "VA protects against one full movement of one control. Repeated or opposite full movements can exceed the structural limit even below VA."
     ],
     [
-     "بهذا الحساب وبأقصى وزن، هبّة صاعدة 50 قدماً بالثانية عند VNO، يعني 129 عقدة مؤشرة أو 126 مصحّحة (معايرة، KCAS)، تقرّب الحمل من الحد الموجب، وهبّة نازلة بنفس القوة تتعدى الحد السالب. وبوزن 1,900 رطل تتعدى الهبّة الصاعدة الحد الموجب أيضاً. قوة الـ50 قدماً بالثانية مثال من كتب التصميم، مو رقم من دليل السيسنا.",
+     "بهذا الحساب وبأقصى وزن، هبّة صاعدة 50 قدماً بالثانية عند VNO، يعني 129 عقدة مؤشرة أو 126 معايرة (KCAS)، تقرّب الحمل من الحد الموجب، وهبّة نازلة بنفس القوة تتعدى الحد السالب. وبوزن 1,900 رطل تتعدى الهبّة الصاعدة الحد الموجب أيضاً. قوة الـ50 قدماً بالثانية مثال من كتب التصميم، مو رقم من دليل السيسنا.",
      "In this calculation, at maximum weight, a 50 ft-per-second up gust at VNO, which is 129 knots indicated or 126 calibrated (KCAS), brings the load close to the positive limit, and a down gust of the same strength passes the negative limit. At 1,900 lb the up gust passes the positive limit too. The 50 ft per second is an example from design textbooks, not a figure from the Cessna's manual."
     ],
     [
-     "الرسم تقريبي وبسرعة مكافئة عند سطح البحر. الدليل ما يذكر VC ولا VD: أخذنا VC من VNO (126 عقدة مصحّحة)، وVD بحيث تكون VNE (160 عقدة مصحّحة) 0.9 منها.",
+     "الرسم تقريبي وبسرعة مكافئة عند سطح البحر. الدليل ما يذكر VC ولا VD: أخذنا VC من VNO (126 عقدة معايرة)، وVD بحيث تكون VNE (160 عقدة معايرة) 0.9 منها.",
      "The drawing is approximate, in equivalent airspeed at sea level. The manual gives neither VC nor VD: we took VC from VNO (126 knots calibrated), and VD so that VNE (160 knots calibrated) is 0.9 of it."
     ],
     [
@@ -515,7 +515,7 @@
      "An example at sea level at 2g: at 100 knots the radius is about 270 metres, and at 120 knots about 390 metres."
     ],
     [
-     "سرعة الانهيار تزيد مع جذر معامل الحمل: للسيسنا 172S بأقصى وزن من 53 عقدة مصحّحة (معايرة، KCAS) عند 1g إلى حوالي 103 عند 3.8g. إذا سحبت المقود بقوة وأنت أبطأ، ينهار الجناح قبل حد الهيكل.",
+     "سرعة الانهيار تزيد مع جذر معامل الحمل: للسيسنا 172S بأقصى وزن من 53 عقدة معايرة (KCAS) عند 1g إلى حوالي 103 عند 3.8g. إذا سحبت المقود بقوة وأنت أبطأ، ينهار الجناح قبل حد الهيكل.",
      "More load means a higher stall speed, in proportion to the square root of n: for the Cessna 172S at maximum weight it goes from 53 knots calibrated (KCAS) at 1g to about 103 at 3.8g. If you pull hard on the yoke when slower than that, the wing stalls before the structural limit."
     ],
     [

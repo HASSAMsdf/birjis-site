@@ -366,7 +366,7 @@
      "This calculation is only for stopping the descent; it is not enough to clear a hill ahead. The Cessna climbs at about 730 feet per minute at sea level, and less as altitude and temperature rise. Before the flight choose an altitude that keeps you above the terrain."
     ],
     [
-     "أعلى حمل محسوب للوزن 2,550 رطلاً والقلابات مرفوعة: مربع نسبة السرعة المصحّحة إلى سرعة الانهيار 53 عقدة، وحد الهيكل 3.8 g. السحب القوي بسرعة بطيئة يعني انهياراً قرب الأرض.",
+     "أعلى حمل محسوب للوزن 2,550 رطلاً والقلابات مرفوعة: مربع نسبة السرعة المعايرة إلى سرعة الانهيار 53 عقدة، وحد الهيكل 3.8 g. السحب القوي بسرعة بطيئة يعني انهياراً قرب الأرض.",
      "The highest load factor is worked out for 2,550 pounds with the flaps up: the square of the ratio of calibrated airspeed to the stall speed of 53 knots, with the structural limit at 3.8 g. A hard pull at a low speed means a stall close to the ground."
     ],
     [
@@ -728,7 +728,7 @@
      "A microburst is a strong downdraft from a convective cloud, even one that looks harmless, and it hits the ground and spreads out sideways. An aircraft crossing it on the approach first meets a growing headwind, so its airspeed rises and it climbs above the path; then it enters the core of the downdraft; then the wind turns into a tailwind and its airspeed falls quickly."
     ],
     [
-     "إن بقيت السرعة الأرضية ثابتة تقريباً تتبع السرعة الهوائية تغير الريح الأمامية: V(s) = V₀ + [W(s) − W(0)]. فالتغيّر الكلي بين القمة والقاع يساوي ضعف شدة التفرق. تقترب السيسنا بسرعة قليلة، فهامشها فوق الانهيار قليل بالعقد: من 65 عقدة مؤشرة (68 مصحّحة) إلى الانهيار عند 48 مصحّحة نحو 20 عقدة فقط.",
+     "إن بقيت السرعة الأرضية ثابتة تقريباً تتبع السرعة الهوائية تغير الريح الأمامية: V(s) = V₀ + [W(s) − W(0)]. فالتغيّر الكلي بين القمة والقاع يساوي ضعف شدة التفرق. تقترب السيسنا بسرعة قليلة، فهامشها فوق الانهيار قليل بالعقد: من 65 عقدة مؤشرة (68 معايرة) إلى الانهيار عند 48 معايرة نحو 20 عقدة فقط.",
      "If the ground speed stays about constant, the airspeed follows the change of the headwind: V(s) = V₀ + [W(s) − W(0)]. So the whole change from peak to trough is twice the strength of the outflow. The Cessna approaches slowly, so its margin above the stall is small in knots: from 65 knots indicated (68 calibrated) to the stall at 48 calibrated there are only about 20 knots."
     ],
     [
@@ -772,7 +772,7 @@
      "Margin = V_min − 1.1 V_s  ,  V_s = 48 KCAS (flaps 30°)"
     ],
     [
-     "السرعات في الحساب مصحّحة (KCAS)، لأن المقارنة بسرعة الانهيار لا تصح إلا بها. العدّاد أمامك يقرأ أقل: 65 عقدة مؤشرة هي 68 مصحّحة والقلابات 30°.",
+     "السرعات في الحساب معايرة (KCAS)، لأن المقارنة بسرعة الانهيار لا تصح إلا بها. العدّاد أمامك يقرأ أقل: 65 عقدة مؤشرة هي 68 معايرة والقلابات 30°.",
      "The speeds in the calculation are calibrated (KCAS), because only they can be compared with the stall speed. The indicator in front of you reads less: 65 knots indicated is 68 calibrated with the flaps at 30°."
     ],
     [
@@ -946,7 +946,7 @@
      "Rough ice on the leading edge upsets the airflow well before it is thick, so C_Lmax falls sharply and the stall speed rises. The Cessna 172S has nothing that protects the wing or the tail from ice, and its manual forbids flight into known icing. So you keep away from ice before the flight, and if it surprises you, you get out of it at once."
     ],
     [
-     "مثال السيسنا: دخلت سحابة حرارتها −8 °C بسرعة حقيقية 110 عقدة. بعد 8 دقائق فقط يتكوّن بهذا الحساب نحو 2.5 mm من الجليد، ويخسر الجناح نحو 19% من أقصى رفعه، فترتفع سرعة الانهيار من 53 إلى نحو 59 عقدة مصحّحة. كل دقيقة انتظار تزيد الخسارة.",
+     "مثال السيسنا: دخلت سحابة حرارتها −8 °C بسرعة حقيقية 110 عقدة. بعد 8 دقائق فقط يتكوّن بهذا الحساب نحو 2.5 mm من الجليد، ويخسر الجناح نحو 19% من أقصى رفعه، فترتفع سرعة الانهيار من 53 إلى نحو 59 عقدة معايرة. كل دقيقة انتظار تزيد الخسارة.",
      "Cessna example: you entered a cloud at −8 °C at a true airspeed of 110 knots. After only 8 minutes this calculation gives about 2.5 mm of ice, and the wing loses about 19% of its maximum lift, so the stall speed rises from 53 to about 59 knots calibrated. Every minute you wait adds to the loss."
     ],
     [
@@ -970,7 +970,7 @@
      "The loss equation is an approximation made for this lab, not from the Cessna's manual, and the real effect of ice depends on its shape. FAA circular AC 91-74B says that a 30% loss from a little ice is not unusual, so the real case may be worse than this figure."
     ],
     [
-     "عند «جليد شديد» تصير سرعة الانهيار بلا قلابات نحو 71 عقدة مصحّحة، يعني داخل سرعات الاقتراب العادية للسيسنا بلا قلابات: 65 إلى 75 عقدة مؤشرة. ومع الجليد يزيد السحب أيضاً، وقد لا تكفي القدرة الكاملة لحفظ الارتفاع.",
+     "عند «جليد شديد» تصير سرعة الانهيار بلا قلابات نحو 71 عقدة معايرة، يعني داخل سرعات الاقتراب العادية للسيسنا بلا قلابات: 65 إلى 75 عقدة مؤشرة. ومع الجليد يزيد السحب أيضاً، وقد لا تكفي القدرة الكاملة لحفظ الارتفاع.",
      "With “Severe ice” the stall speed with flaps up becomes about 71 knots calibrated, which is inside the Cessna's normal approach speeds with flaps up: 65 to 75 knots indicated. Ice also adds drag, and full power may not be enough to hold height."
     ],
     [

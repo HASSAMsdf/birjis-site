@@ -10,7 +10,7 @@ For whoever writes the next batch. The list of lessons and what each one needs: 
 
 ## Numbers
 - Every Cessna number comes from `content/facts/c172s.json`, `content/facts.d/*.json` or `data/c172s-training-values.json`, or is computed from them with the formula in a code comment. Read the `condition` of each value. A value with `verified: false` or status `needs_review` is not presented as a manual figure: say «تقريباً» / «مثال» or leave it out. No source, no number.
-- Limits stay as printed (KIAS with KIAS, not converted). Say which speed it is: مؤشرة / مصحّحة / حقيقية.
+- Limits stay as printed (KIAS with KIAS, not converted). Say which speed it is: مؤشرة / معايرة / حقيقية.
 - No torque values, tensions, part numbers or wire sizes; the student is sent to the aircraft's manual.
 - `LCS` in `src/js/056-p6a.js` holds the constants of the performance labs (wing area, span, weight, drag, power, ceiling, highest C_L). A lab of a rewritten lesson reads `LCS`, never `lac()`. `lcsIas(kcas)` turns calibrated into indicated speed (flaps up). A new shared constant goes in `LCS` with its source in the comment above it; one lane at a time edits that line, so put a constant only your lesson needs in your own file.
 - Slider ranges fit the Cessna (true airspeed about 20-84 m/s, altitude 0-4,260 m), and the lesson opens on a sensible Cessna case.

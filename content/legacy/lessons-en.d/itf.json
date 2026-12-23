@@ -90,7 +90,7 @@
      "Indicated airspeed IAS"
     ],
     [
-     "السرعة المصحّحة CAS",
+     "السرعة المعايرة CAS",
      "Calibrated airspeed CAS"
     ],
     [
@@ -110,7 +110,7 @@
      "The drawing puts both openings in one tube to explain them. On the Cessna the pitot tube is under the left wing, and the static port is on the left side of the forward fuselage."
     ],
     [
-     "المؤشر نفسه عنده خطأ صغير حسب مكان الفتحات: بالسيسنا والقلابات مرفوعة، 100 عقدة مؤشرة هي 97 مصحّحة، و50 مؤشرة هي 56 مصحّحة.",
+     "المؤشر نفسه عنده خطأ صغير حسب مكان الفتحات: بالسيسنا والقلابات مرفوعة، 100 عقدة مؤشرة هي 97 معايرة، و50 مؤشرة هي 56 معايرة.",
      "The indicator itself has a small error that comes from where the openings are: on the Cessna with the flaps up, 100 knots indicated is 97 calibrated, and 50 indicated is 56 calibrated."
     ],
     [
@@ -130,7 +130,7 @@
      "Less than the true airspeed"
     ],
     [
-     "الكثافة هناك حوالي 84% من سطح البحر، فالضغط الديناميكي أصغر: السرعة المصحّحة حوالي 109 عقد، ويعرضها مؤشر السيسنا حوالي 112.",
+     "الكثافة هناك حوالي 84% من سطح البحر، فالضغط الديناميكي أصغر: السرعة المعايرة حوالي 109 عقد، ويعرضها مؤشر السيسنا حوالي 112.",
      "The density there is about 84% of sea level, so the dynamic pressure is smaller: the calibrated airspeed is about 109 knots, which the Cessna's indicator shows as about 112."
     ],
     [
@@ -164,7 +164,7 @@
      "Above 85 knots indicated: the 30° flap limit"
     ],
     [
-     "بأقصى وزن تنهار السيسنا 172S عند 53 عقدة مصحّحة (KCAS) بلا قلابات و48 والقلابات 30°. ومؤشرها يقرأ عندها 48 و40 عقدة (KIAS)، لأن خطأ القياس يكبر بالسرعات البطيئة.",
+     "بأقصى وزن تنهار السيسنا 172S عند 53 عقدة معايرة (KCAS) بلا قلابات و48 والقلابات 30°. ومؤشرها يقرأ عندها 48 و40 عقدة (KIAS)، لأن خطأ القياس يكبر بالسرعات البطيئة.",
      "At maximum weight the Cessna 172S stalls at 53 knots calibrated (KCAS) with the flaps up and 48 with 30° of flap. Its indicator then reads 48 and 40 knots (KIAS), because the measuring error grows at low speed."
     ],
     [
@@ -589,6 +589,10 @@
   "itf:13": {
    "en": [
     [
+     "القدرة المطلوبة والتحمّل لطائرة بمروحة",
+     "Power required and endurance of a propeller airplane"
+    ],
+    [
      "لطائرة المروحة مثل السيسنا 172S نتكلم عن القدرة (الدفع × السرعة). القدرة المطلوبة كبيرة عند السرعات البطيئة بسبب السحب المستحث، وكبيرة عند السرعات العالية بسبب السحب الطفيلي، وبينهما قاع واضح.",
      "For a propeller aircraft like the Cessna 172S we talk about power (thrust × speed). The power required is large at low speeds because of induced drag, and large at high speeds because of parasite drag, with a clear minimum between them."
     ],
@@ -887,6 +891,10 @@
   },
   "itf:17": {
    "en": [
+    [
+     "الكفاءة الدافعة: نفاث، ومروحي نفاث، وطائرة بمروحة",
+     "Propulsive efficiency: turbojet, turbofan and propeller"
+    ],
     [
      "مروحة طائرة صغيرة وأنبوب الهواء اللي يمر منها ويضيق خلفها، ومنحنى الكفاءة الدافعة مع نسبة سرعة الهواء الخارج إلى سرعة الطيران",
      "A small aircraft's propeller with the tube of air that passes through it and narrows behind it, and a curve of propulsive efficiency against the ratio of the leaving air's speed to flight speed"

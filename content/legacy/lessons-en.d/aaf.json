@@ -11,7 +11,7 @@
      "Slats open a slot that lets fast air over the upper surface, which delays the stall to a larger angle. The Cessna has no slats; the switch here is for comparison. Choose a flap type and compare the new curve with the original dotted one."
     ],
     [
-     "قلابات السيسنا 30° تخفض سرعة الانهيار المصحّحة من 53 إلى 48 عقدة بالوزن الأقصى. قلاب فاولر ينزلق للخلف على سكك ثم ينحني للأسفل، فيزيد مساحة الجناح أيضاً، وهو شائع في الطائرات الكبيرة.",
+     "قلابات السيسنا 30° تخفض سرعة الانهيار المعايرة من 53 إلى 48 عقدة بالوزن الأقصى. قلاب فاولر ينزلق للخلف على سكك ثم ينحني للأسفل، فيزيد مساحة الجناح أيضاً، وهو شائع في الطائرات الكبيرة.",
      "The Cessna's 30° flaps lower the calibrated stall speed from 53 to 48 knots at maximum weight. A Fowler flap slides back on tracks and then deflects down, so it also increases the wing area; it is common on large aircraft."
     ],
     [
@@ -43,7 +43,7 @@
      "Slotted flap (Cessna) + slats"
     ],
     [
-     "سرعة الانهيار المصحّحة بالوزن الأقصى",
+     "سرعة الانهيار المعايرة بالوزن الأقصى",
      "Calibrated stall speed at maximum weight"
     ],
     [
@@ -424,7 +424,7 @@
      "Clean wing"
     ],
     [
-     "سرعة الانهيار المصحّحة",
+     "سرعة الانهيار المعايرة",
      "Calibrated stall speed"
     ],
     [
@@ -449,20 +449,20 @@
   "aaf:12": {
    "en": [
     [
-     "السرعة تعتمد على ضغط الإطار: V ≈ 9√p عقدة للإطار الدوّار، و7.7√p للإطار المتوقف عند الملامسة. ضغط إطارَي السيسنا الرئيسيين 38 psi في دليل 2004، و42 في دليل النسخة ذات الشاشات، فالنتيجة حوالي 55 إلى 58 عقدة للإطار الدوّار و47 إلى 50 للمتوقف: قريبة من سرعة اللمس. والإطار الناقص الضغط ينزلق عند سرعة أقل، لذلك يهم ضغط الإطارات في الفحص.",
-     "The speed depends on the tyre pressure: V ≈ 9√p knots for a rolling tyre, and 7.7√p for a tyre that is not turning at touchdown. The Cessna's two main tyres are at 38 psi in the 2004 manual and at 42 in the manual of the version with screens, which gives about 55 to 58 knots for the rolling tyre and 47 to 50 for the one not turning: close to the touchdown speed. An under-inflated tyre hydroplanes at a lower speed, so tyre pressure matters in the inspection."
+     "السرعة تعتمد على ضغط الإطار: V ≈ 9√p عقدة للإطار الدوّار، و7.7√p للإطار المتوقف عند الملامسة. ضغط إطارَي السيسنا الرئيسيين 42 psi في دليل النسخة ذات الشاشات، و38 في دليل 2004، فالنتيجة حوالي 55 إلى 58 عقدة للإطار الدوّار و47 إلى 50 للمتوقف: قريبة من سرعة اللمس. والإطار الناقص الضغط ينزلق عند سرعة أقل، لذلك يهم ضغط الإطارات في الفحص.",
+     "The speed depends on the tyre pressure: V ≈ 9√p knots for a rolling tyre, and 7.7√p for a tyre that is not turning at touchdown. The Cessna's two main tyres are at 42 psi in the manual of the version with screens and at 38 in the 2004 manual, which gives about 55 to 58 knots for the rolling tyre and 47 to 50 for the one not turning: close to the touchdown speed. An under-inflated tyre hydroplanes at a lower speed, so tyre pressure matters in the inspection."
     ],
     [
      "على مدرج مبتل: اقترب بالسرعة الصحيحة بلا زيادة، والمس بأبطأ سرعة آمنة، وتجنّب الحركات المفاجئة. بعد نزول عجلة الأنف افرمل باعتدال ولا تقفل العجلات: إذا بدأت عجلة تنزلق فخفّف الفرامل حتى تدور من جديد. وإذا لم تنفع الفرامل فاستعن بمقاومة الهواء حتى تبطئ الطائرة. والانزلاق إذا بدأ قد يستمر إلى سرعة أقل بكثير من سرعة بدايته.",
      "On a wet runway: approach at the right speed with nothing extra, touch down at the slowest safe speed, and avoid sudden control movements. Once the nosewheel is down, brake moderately and do not lock the wheels: if a wheel starts to skid, ease the brakes until it turns again. If the brakes do not work, use air resistance until the aircraft slows down. Once hydroplaning has begun it may continue down to a speed far below the one where it started."
     ],
     [
-     "إطار السيسنا الرئيسي بضغط 38 psi، سرعة الانزلاق للإطار الدوّار تقريباً:",
-     "A Cessna main tyre at 38 psi: the hydroplaning speed of the rolling tyre is about:"
+     "إطار السيسنا الرئيسي بضغط 42 psi، سرعة الانزلاق للإطار الدوّار تقريباً:",
+     "A Cessna main tyre at 42 psi: the hydroplaning speed of the rolling tyre is about:"
     ],
     [
-     "العجلتان الرئيسيتان (38 psi)",
-     "Main wheels (38 psi)"
+     "العجلتان الرئيسيتان (42 psi)",
+     "Main wheels (42 psi)"
     ],
     [
      "عجلة الأنف (45 psi)",
@@ -517,7 +517,7 @@
      "The energy grows with the square of the speed, and so does the stopping distance. So the decision to reject is made early: watch the engine rpm, the engine gauges and the movement of the airspeed indicator at the start of the roll, and if you see anything abnormal, close the throttle and brake while you are still slow."
     ],
     [
-     "القيم تقريبية: نفرض أن التباطؤ ثابت على مدرج مستوٍ وبلا ريح، وأن الفرامل تأخذ 85% من الطاقة والباقي لمقاومة الهواء والدحرجة. هذه الحصة تقدير لمدرج جاف، وعلى مدرج زلق تأخذ الفرامل أقل منها. والسرعة هنا هي السرعة الحقيقية على المدرج: 55 عقدة على العدّاد تقابل نحو 59 عقدة مصحّحة، فالطاقة عندها أكبر بنحو 15%. مسافات الإقلاع والهبوط الحقيقية في جداول الدليل.",
+     "القيم تقريبية: نفرض أن التباطؤ ثابت على مدرج مستوٍ وبلا ريح، وأن الفرامل تأخذ 85% من الطاقة والباقي لمقاومة الهواء والدحرجة. هذه الحصة تقدير لمدرج جاف، وعلى مدرج زلق تأخذ الفرامل أقل منها. والسرعة هنا هي السرعة الحقيقية على المدرج: 55 عقدة على العدّاد تقابل نحو 59 عقدة معايرة، فالطاقة عندها أكبر بنحو 15%. مسافات الإقلاع والهبوط الحقيقية في جداول الدليل.",
      "The values are approximate: we assume constant deceleration on a level runway without wind, and that the brakes take 85% of the energy and air and rolling resistance the rest. That share is an estimate for a dry runway; on a slippery one the brakes take less. The speed here is the true speed along the runway: 55 knots indicated is about 59 knots calibrated, so the energy there is about 15% larger. The real take-off and landing distances are in the manual's tables."
     ],
     [
