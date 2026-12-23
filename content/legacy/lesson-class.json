@@ -1278,42 +1278,50 @@
   "mnt:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Torque range 5..500 -> about 5..100 N·m, marked as a neutral training number. Name a 172 job without its value. NO FACT: torque values, and the project rule forbids publishing them."
+   "work": "Torque range 5..500 -> about 5..100 N·m, marked as a neutral training number. Name a 172 job without its value. NO FACT: torque values, and the project rule forbids publishing them.",
+   "done": true
   },
   "mnt:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Example: wing strut end fitting (part wing_strut), single against double shear. Diameter 4..14 mm, load 0..40 kN; note 'SRM' -> the aircraft's maintenance manual. Keys for scale only: weight.max_takeoff_landing, load.normal_pos_flaps_up. NO FACT: bolt diameter, fitting thickness, strut load."
+   "work": "Example: wing strut end fitting (part wing_strut), single against double shear. Diameter 4..14 mm, load 0..40 kN; note 'SRM' -> the aircraft's maintenance manual. Keys for scale only: weight.max_takeoff_landing, load.normal_pos_flaps_up. NO FACT: bolt diameter, fitting thickness, strut load.",
+   "done": true
   },
   "mnt:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Sheet thickness 0.4..3 mm, default 0.8; hole 2.4..8 mm, default 3.2 (light-aircraft rivets); example part wing_skin; repair manual wording neutral. NO FACT: 172 skin thickness and rivet size."
+   "work": "Sheet thickness 0.4..3 mm, default 0.8; hole 2.4..8 mm, default 3.2 (light-aircraft rivets); example part wing_skin; repair manual wording neutral. NO FACT: 172 skin thickness and rivet size.",
+   "done": true
   },
   "mnt:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default and first preset: aluminium 2024 with steel (ib:4). Keep carbon and titanium as list options for comparison only. Text: steel bolt in an aluminium fitting instead of a carbon sheet. No numbers needed from facts."
+   "work": "Default and first preset: aluminium 2024 with steel (ib:4). Keep carbon and titanium as list options for comparison only. Text: steel bolt in an aluminium fitting instead of a carbon sheet. No numbers needed from facts.",
+   "done": true
   },
   "mnt:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Remove 'cabin pressure': the large cycle is wing loading, plus gusts and training manoeuvres and landings. Yearly rate 1,500 flights -> a training-school value. Presets renamed. Keys: load.normal_pos_flaps_up, reg.hundred_hour. NO FACT: stresses, S-N data and yearly use for the 172."
+   "work": "Remove 'cabin pressure': the large cycle is wing loading, plus gusts and training manoeuvres and landings. Yearly rate 1,500 flights -> a training-school value. Presets renamed. Keys: load.normal_pos_flaps_up, reg.hundred_hour. NO FACT: stresses, S-N data and yearly use for the 172.",
+   "done": true
   },
   "mnt:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default aluminium stays; crack depth 0..3 mm; drop or rename the titanium preset, steel preset = gear or bolt. Example part front_spar or wing_strut. NO FACT: inspection frequency and thickness."
+   "work": "Default aluminium stays; crack depth 0..3 mm; drop or rename the titanium preset, steel preset = gear or bolt. Example part front_spar or wing_strut. NO FACT: inspection frequency and thickness.",
+   "done": true
   },
   "mnt:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default echo time so the thickness is a few mm, not 15 mm; drop the titanium preset; one sentence naming a 172 use. NO FACT: part thickness."
+   "work": "Default echo time so the thickness is a few mm, not 15 mm; drop the titanium preset; one sentence naming a 172 use. NO FACT: part thickness.",
+   "done": true
   },
   "mnt:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lab stays. One sentence naming a 172 non-magnetic part to test, e.g. nose_gear_fork or a propeller. NO FACT needed."
+   "work": "Lab stays. One sentence naming a 172 non-magnetic part to test, e.g. nose_gear_fork or a propeller. NO FACT needed.",
+   "done": true
   },
   "mnt:8": {
    "cls": "general",
@@ -1322,7 +1330,8 @@
   "mnt:9": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace the opening example: two magnetos, two plugs per cylinder, alternator with main and standby battery, engine-driven and electric fuel pump. Default n=2, k=1; keep 2-of-3 as theory. Common cause: same fuel. Keys: ignition.magnetos, ignition.plugs_per_cylinder, elec.battery, elec.stby_batt_min. NO FACT: reliability of one unit."
+   "work": "Replace the opening example: two magnetos, two plugs per cylinder, alternator with main and standby battery, engine-driven and electric fuel pump. Default n=2, k=1; keep 2-of-3 as theory. Common cause: same fuel. Keys: ignition.magnetos, ignition.plugs_per_cylinder, elec.battery, elec.stby_batt_min. NO FACT: reliability of one unit.",
+   "done": true
   },
   "mnt:10": {
    "cls": "general",
@@ -1332,27 +1341,32 @@
   "mnt:11": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed 50..163 kt, default 105; bird 0.1..4 kg; preset 'large fast' 300 -> 129 kt. Say the 172 slows down and climbs; drop engine bird tests, use propeller and leading edge. Button -> part windshield. Keys: speed.va_2550, speed.vno, speed.vne. ERROR TO FIX: The text gives the 1.8 kg (4 lb) windshield test as a requirement for aircraft in general. It is a transport-category rule (Part 25, 25.775). The Part 23 windshield bird rule covers commuter category only, so it does not apply to the 172."
+   "work": "Speed 50..163 kt, default 105; bird 0.1..4 kg; preset 'large fast' 300 -> 129 kt. Say the 172 slows down and climbs; drop engine bird tests, use propeller and leading edge. Button -> part windshield. Keys: speed.va_2550, speed.vno, speed.vne. ERROR TO FIX: The text gives the 1.8 kg (4 lb) windshield test as a requirement for aircraft in general. It is a transport-category rule (Part 25, 25.775). The Part 23 windshield bird rule covers commuter category only, so it does not apply to the 172.",
+   "done": true
   },
   "mnt:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default material aluminium (mi:0), thickness 0.3..3 mm, default 0.8; keep carbon as a comparison only. Message: metal skin carries the current, the 172 still stays away from storms and is inspected after a strike. Key: facts.d wx.ts_avoid_distance. NO FACT: skin thickness."
+   "work": "Default material aluminium (mi:0), thickness 0.3..3 mm, default 0.8; keep carbon as a comparison only. Message: metal skin carries the current, the 172 still stays away from storms and is inspected after a strike. Key: facts.d wx.ts_avoid_distance. NO FACT: skin thickness.",
+   "done": true
   },
   "mnt:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Text: gasoline (100LL) instead of generic jet fuel; the 50..600 pS/m additive range is a jet fuel specification, so remove or mark it. Example: ground wire before opening the filler caps. Button -> part fuel_filler_cap. Keys: fuel.per_tank. NO FACT: conductivity of avgas."
+   "work": "Text: gasoline (100LL) instead of generic jet fuel; the 50..600 pS/m additive range is a jet fuel specification, so remove or mark it. Example: ground wire before opening the filler caps. Button -> part fuel_filler_cap. Keys: fuel.per_tank. NO FACT: conductivity of avgas.",
+   "done": true
   },
   "mnt:14": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Pressure slider 1.5..4 bar or 25..60 psi, default 38 psi main and 45 psi nose; tyre temperature up to 80 °C, default 45; preset 'hard landing' 110 -> 60. Formula fraction changes: 10 °C is about 0.12 bar here. Button -> main_wheel_tire. Keys: tire.main_pressure, tire.nose_pressure, tire.main_size, tire.nose_size."
+   "work": "Pressure slider 1.5..4 bar or 25..60 psi, default 38 psi main and 45 psi nose; tyre temperature up to 80 °C, default 45; preset 'hard landing' 110 -> 60. Formula fraction changes: 10 °C is about 0.12 bar here. Button -> main_wheel_tire. Keys: tire.main_pressure, tire.nose_pressure, tire.main_size, tire.nose_size.",
+   "done": true
   },
   "mnt:15": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Retitle to oil filter: volume 5..9 qt (default 8), particles from engine wear, flow slider for the oil pump; ISO 4406 row only as a cleanliness scale. Button -> oil_filter. Keys: oil.sump, oil.total. NO FACT: oil pump flow, filter beta. If the owner does not want a retitle: hide."
+   "work": "Retitle to oil filter: volume 5..9 qt (default 8), particles from engine wear, flow slider for the oil pump; ISO 4406 row only as a cleanliness scale. Button -> oil_filter. Keys: oil.sump, oil.total. NO FACT: oil pump flow, filter beta. If the owner does not want a retitle: hide.",
+   "done": true
   },
   "mnt:16": {
    "cls": "hide",
@@ -1361,47 +1375,56 @@
   "mnt:17": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Rename fan -> propeller balancing. Speed 600..2,700 rpm, default 2,400; mounting radius 80..200 mm; initial imbalance range lower; ideal preset recomputed. Button -> propeller or spinner. Keys: engine.power_rpm, engine.tach_redline, prop.diameter, prop.blades. NO FACT: imbalance limit and weight radius."
+   "work": "Rename fan -> propeller balancing. Speed 600..2,700 rpm, default 2,400; mounting radius 80..200 mm; initial imbalance range lower; ideal preset recomputed. Button -> propeller or spinner. Keys: engine.power_rpm, engine.tach_redline, prop.diameter, prop.blades. NO FACT: imbalance limit and weight radius.",
+   "done": true
   },
   "mnt:18": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Text: engine oil only; metals from cylinders, rings, camshaft and bearings; drop 'gearbox'. Button -> oil_filter. Time axis against engine life. Keys: oil.sump, engine.model, engine.tbo (needs_review). NO FACT: ppm limits and sampling interval."
+   "work": "Text: engine oil only; metals from cylinders, rings, camshaft and bearings; drop 'gearbox'. Button -> oil_filter. Time axis against engine life. Keys: oil.sump, engine.model, engine.tbo (needs_review). NO FACT: ppm limits and sampling interval.",
+   "done": true
   },
   "mnt:19": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Units lb and in: total near 1,663 lb, wheelbase 65 in, LEMAC 25.9 in, MAC 58.8 in. Code band 12..32 % -> 172 limits (41..47.3 in at 2,550 lb, 35 in to 1,950 lb). Preset 'single aisle' -> 172. Button -> nose_gear_strut. Keys: facts.d/flight.json weight.empty_standard, dim.wheelbase, cg.range_fwd_mtow, cg.range_fwd_1950, cg.range_aft, cg.datum; cg.lemac_in and cg.mac_in in data/c172s-training-values.json. NO FACT: nose wheel arm from the datum and wheel loads. ERROR TO FIX: Mixed reference points: x_cg = (WL+WR)L/W is measured from the NOSE WHEEL, but the readout says 'from the nose' and it is subtracted by a LEMAC labelled 'from the nose'. The %MAC is right only if both use one datum; label both 'from the nose wheel' or add the nose wheel arm."
+   "work": "Units lb and in: total near 1,663 lb, wheelbase 65 in, LEMAC 25.9 in, MAC 58.8 in. Code band 12..32 % -> 172 limits (41..47.3 in at 2,550 lb, 35 in to 1,950 lb). Preset 'single aisle' -> 172. Button -> nose_gear_strut. Keys: facts.d/flight.json weight.empty_standard, dim.wheelbase, cg.range_fwd_mtow, cg.range_fwd_1950, cg.range_aft, cg.datum; cg.lemac_in and cg.mac_in in data/c172s-training-values.json. NO FACT: nose wheel arm from the datum and wheel loads. ERROR TO FIX: Mixed reference points: x_cg = (WL+WR)L/W is measured from the NOSE WHEEL, but the readout says 'from the nose' and it is subtracted by a LEMAC labelled 'from the nose'. The %MAC is right only if both use one datum; label both 'from the nose wheel' or add the nose wheel arm.",
+   "done": true
   },
   "mnt:20": {
    "cls": "cessna",
    "why": "إصلاح أغطية العجلات وأطراف الجناح الفايبرگلاس",
-   "work": "Refuted. The hide reason is that the 172's primary structure is aluminium, but the site's own E045 teaches scarf repair of the 172's fibreglass wheel fairings and wingtips, and one of its quiz questions asks why the edges are sanded to a gradual taper. This lesson is the geometry behind that answer (tau = sigma*sin*cos, length = n*t). Only the example is a jet's: the carbon wording and the 300 MPa default. To change: glass laminate, much lower panel stress, non-structural part, taper ratio from a public source such as AC 43.13-1B."
+   "work": "Refuted. The hide reason is that the 172's primary structure is aluminium, but the site's own E045 teaches scarf repair of the 172's fibreglass wheel fairings and wingtips, and one of its quiz questions asks why the edges are sanded to a gradual taper. This lesson is the geometry behind that answer (tau = sigma*sin*cos, length = n*t). Only the example is a jet's: the carbon wording and the 300 MPa default. To change: glass laminate, much lower panel stress, non-structural part, taper ratio from a public source such as AC 43.13-1B.",
+   "done": true
   },
   "mnt:21": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lab stays (temperature, product time). Example: resealing a wing tank in a cold hangar. Button -> part fuel_tank. Key: fuel.per_tank. NO FACT: sealant cure time (keep as a training number)."
+   "work": "Lab stays (temperature, product time). Example: resealing a wing tank in a cold hangar. Button -> part fuel_tank. Key: fuel.per_tank. NO FACT: sealant cure time (keep as a training number).",
+   "done": true
   },
   "mnt:22": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Area 200..3,500 -> about 40..100 m²; hours 500..5,000 -> 50..800; replace 'fuel cost' focus by share of useful load; the 3.5 %/h burn and CO₂ factor 3.16 are jet values: remove or mark. Mention rebalancing control surfaces after painting. Keys: facts.d/flight.json weight.useful_load, dim.wing_area. NO FACT: painted area of the 172, extra burn per kg."
+   "work": "Area 200..3,500 -> about 40..100 m²; hours 500..5,000 -> 50..800; replace 'fuel cost' focus by share of useful load; the 3.5 %/h burn and CO₂ factor 3.16 are jet values: remove or mark. Mention rebalancing control surfaces after painting. Keys: facts.d/flight.json weight.useful_load, dim.wing_area. NO FACT: painted area of the 172, extra burn per kg.",
+   "done": true
   },
   "mnt:23": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Recast to the brake line: volume 0.05..1 L, pressure 5..60 bar, minutes; readout drops per minute stays; key message trapped air -> bleed the brake. Button -> brake_master_cylinder or disc_brake. Key: fluid.hydraulic. NO FACT: brake line volume and pressure. ERROR TO FIX: Text says one drop per second is about 3 L a day; with the lesson's own 0.05 mL per drop it is 86,400 x 0.05 = 4.3 L a day."
+   "work": "Recast to the brake line: volume 0.05..1 L, pressure 5..60 bar, minutes; readout drops per minute stays; key message trapped air -> bleed the brake. Button -> brake_master_cylinder or disc_brake. Key: fluid.hydraulic. NO FACT: brake line volume and pressure. ERROR TO FIX: Text says one drop per second is about 3 L a day; with the lesson's own 0.05 mL per drop it is 86,400 x 0.05 = 4.3 L a day.",
+   "done": true
   },
   "mnt:24": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Acceptance limit 0.05..0.6 mm, default lower than a thin light-aircraft skin; first and second depth scaled down; 'structural repair manual' -> the aircraft's maintenance manual. Example part wing_skin. NO FACT: skin thickness and allowed depth."
+   "work": "Acceptance limit 0.05..0.6 mm, default lower than a thin light-aircraft skin; first and second depth scaled down; 'structural repair manual' -> the aircraft's maintenance manual. Example part wing_skin. NO FACT: skin thickness and allowed depth.",
+   "done": true
   },
   "mnt:25": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Units flights -> flight hours; interval slider 50..2,000 h with a 100 h preset; growth constant scaled to match. Example: crack at a strut or spar fitting. Keys: reg.hundred_hour, reg.annual_months. NO FACT: crack growth rate and critical length."
+   "work": "Units flights -> flight hours; interval slider 50..2,000 h with a 100 h preset; growth constant scaled to match. Example: crack at a strut or spar fitting. Keys: reg.hundred_hour, reg.annual_months. NO FACT: crack growth rate and critical length.",
+   "done": true
   },
   "mnt:26": {
    "cls": "general",
