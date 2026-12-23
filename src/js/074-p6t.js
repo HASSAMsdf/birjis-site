@@ -114,8 +114,8 @@ function kPlot(g,r,p,C){
     for(let i=0;i<=n;i++){ const x=a+(b-a)*i/n, y=cv.f(x); if(isFinite(y)&&(!p.log||y>0)) pts.push([X(x),Y(y)]); else flush(); } flush(); });
   (p.lines||[]).forEach(l=>{ const pts=l.pts.filter(q=>isFinite(q[0])&&isFinite(q[1])&&(!p.log||q[1]>0)).map(q=>[X(q[0]),Y(q[1])]); if(l.fill){ g.fillStyle=mixC(C.panel,KC(l.fill,C),l.a||0.18); g.beginPath(); pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.fill(); } lline(g,pts,KC(l.c||"hyd",C),l.w||2,l.dash); });
   g.restore();
-  (p.vl||[]).forEach(v=>{ if(v.t) ltx(g,v.t,X(v.x),r.y-6,{c:KC(v.c||"muted",C),s:10,m:!kAr(v.t),rtl:kAr(v.t)}); });
-  (p.hl||[]).forEach(h=>{ if(h.t) ltx(g,h.t,r.x+r.w-4,Y(h.y)-8,{c:KC(h.c||"muted",C),s:10,a:"right",m:!kAr(h.t),rtl:kAr(h.t)}); });
+  (p.vl||[]).forEach(v=>{ if(v.t) ltx(g,v.t,X(v.x),r.y+(p.yl&&X(v.x)<r.x+r.w*0.5?9:-6),{c:KC(v.c||"muted",C),s:10,m:!kAr(v.t),rtl:kAr(v.t)}); });
+  const hY=[]; (p.hl||[]).slice().sort((a,b)=>Y(a.y)-Y(b.y)).forEach(h=>{ if(!h.t) return; let y=Y(h.y)-8; if(hY.some(q=>Math.abs(q-y)<12)) y=Y(h.y)+9+(hY.some(q=>Math.abs(q-y-17)<12)?12:0); hY.push(y); ltx(g,h.t,r.x+r.w-4,y,{c:KC(h.c||"muted",C),s:10,a:"right",m:!kAr(h.t),rtl:kAr(h.t)}); });
   (p.dots||[]).forEach(d=>{ if(!isFinite(d.x)||!isFinite(d.y)) return; const x=clamp(X(d.x),r.x,r.x+r.w), y=clamp(Y(d.y),r.y,r.y+r.h); ldot(g,x,y,d.r||5.5,KC(d.c||"power",C));
     if(d.t){ const right=x<r.x+r.w*0.6; ltx(g,d.t,x+(right?8:-8),y-11,{c:KC(d.c||"power",C),s:10,w:600,a:right?"left":"right",m:!kAr(d.t),rtl:kAr(d.t)}); } });
   (p.leg||[]).forEach((l,i)=>{ const y=r.y+12+i*15, x=r.x+r.w-6; lline(g,[[x-16,y],[x,y]],KC(l.c,C),2.4,l.dash); ltx(g,l.t,x-21,y,{c:C.ink,s:10,a:"right",rtl:kAr(l.t),m:!kAr(l.t)}); });
@@ -126,7 +126,7 @@ function LK(book,s){
   if(!s.draw) s.draw=function(g,W,H,st,C){
     const narrow=W<560, pw=s.plot?(s.pw||0.42):0;
     const sr={x:W*0.02,y:H*0.04,w:W*(1-pw)-W*0.04,h:H*0.92};
-    if(s.scene){ g.save(); if(s.plot){ g.beginPath(); g.rect(0,0,W*(1-pw)+(narrow?6:14),H); g.clip(); } s.scene(g,sr,st,C,W,H); g.restore(); }
+    if(s.scene){ g.save(); if(s.plot){ g.beginPath(); g.rect(0,0,W*(1-pw)+(narrow?6:14),H); g.clip(); } LRN.fit=narrow?W*(1-pw)+(s.plot?6:0):0; try{ s.scene(g,sr,st,C,W,H); } finally { LRN.fit=0; } g.restore(); }
     if(s.plot){ const pr={x:W*(1-pw)+(narrow?24:46),y:H*0.12,w:W*pw-(narrow?30:58),h:H*0.68}; kPlot(g,pr,s.plot(st,C),C); }
   };
   if(!s.step) s.step=()=>{};

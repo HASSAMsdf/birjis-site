@@ -49,7 +49,7 @@ LK("asy",{
   ref:"الموضوع: خصائص وقود الطائرات (Aviation Fuel Properties)."
 });
 /* ---- 12 ---- */
-/* 26.5 gal usable in each tank, 6 lb per gallon; 10 gal/h: the cruise table (8,000 ft, 2,700 RPM: 10.4); 90 lb: the largest fuel imbalance allowed with the autopilot engaged (NAV III manual, supplement 3, page S3-15); 1.6 m from the centre line to the middle of a tank is an estimate (mass.fuel_y_m) */
+/* 26.5 gal usable in each tank, 6 lb per gallon; 10 gal/h: the cruise table (6,000 ft, 2,600 RPM: 9.9); 90 lb: the largest fuel imbalance allowed with the autopilot engaged (NAV III manual, supplement 3, page S3-15); 1.6 m from the centre line to the middle of a tank is an estimate (mass.fuel_y_m) */
 LK("asy",{
   ar:"توازن الوقود بين الجناحين", en:"Lateral fuel balance and crossfeed",
   alt:"السيسنا كما يراها من يقف خلفها: خزانان في الجناح العلوي وخطان ينزلان إلى منتقي الوقود ثم إلى المحرك، وخط يبين تغيّر فرق الوقود مع الزمن",

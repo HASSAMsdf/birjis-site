@@ -59,8 +59,15 @@ const LF='"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif', LM='"IBM Plex Mo
 const LTR_RUN=/(?:[-−+±](?=[\d.]))?[A-Za-z0-9][A-Za-z0-9 .,:\/%°+\-−×·²³⁰¹⁴⁵⁶⁷⁸⁹_()=≈~₀₁₂*']*[A-Za-z0-9%°)²³₀₁₂]|[-−+±]\d/g;
 function ltx(g,s,x,y,o){ o=o||{}; if(o.rtl&&/[A-Za-z0-9]/.test(s)) s=String(s).replace(/\([^()]*[A-Za-z0-9][^()]*\)/g,m=>"\u2066"+m+"\u2069").replace(LTR_RUN,m=>"\u2066"+m+"\u2069");   /* a parenthesised Latin group "(kt)" stays one left-to-right unit */ g.save(); g.fillStyle=o.c||LRN.C.ink; g.font=(o.w||400)+" "+(o.s||12)+"px "+(o.m?LM:LF);
   g.textAlign=o.a||"center"; g.textBaseline=o.b||"middle"; g.direction=o.rtl?"rtl":"ltr"; if(o.al!=null) g.globalAlpha=o.al;
+  if(LRN.fit){ const t=g.getTransform(); if(!t.b&&!t.e&&!t.f){ const F=LRN.fit-3; let w=g.measureText(s).width; if(w>F-3){ g.font=(o.w||400)+" "+Math.max(8.5,(o.s||12)*(F-3)/w)+"px "+(o.m?LM:LF); w=g.measureText(s).width; }
+    const a=g.textAlign, L=a==="center"?x-w/2:a==="right"?x-w:x; if(L+w>F) x-=L+w-F; if(L<3&&L+w<F) x+=Math.min(3-L,F-L-w); } }   /* LRN.fit: the width of the scene's part of a narrow drawing (LK); a longer label gets smaller and comes inside it */
   if(o.bg){ const w=g.measureText(s).width+8, h=(o.s||12)+6, a=o.a||"center", f=g.fillStyle; g.fillStyle=o.bg; g.fillRect(a==="center"?x-w/2:a==="right"?x-w+4:x-4,y-h/2,w,h); g.fillStyle=f; }   /* bg: a plain ground behind the label */
   g.fillText(s,x,y); g.restore(); }
+/* a result line of parts joined by « · »: on one line when it fits in W, else each part on its own line around y (a phone). The English comes
+   from the whole line, as the dictionary has it */
+function ltxW(g,s,x,y,W,o){ const e=typeof IL!=="undefined"&&IL.lang==="en"&&typeof ilCvT==="function"?ilCvT(s):null, t=e==null?s:e, k=e==null?o:Object.assign({},o,{rtl:false}), P=t.split(/\s+·\s+/);
+  g.save(); g.font=(o.w||500)+" "+(o.s||12)+"px "+LF; const fit=P.length<2||g.measureText(t).width<=W; g.restore(); if(fit) return ltx(g,t,x,y,k);
+  const n=P.length>2&&P.length%2===1?[P.slice(0,2).join("  ·  "),...P.slice(2)]:P, lh=(o.s||12)+4; n.forEach((q,i)=>ltx(g,q,x,y+(i-(n.length-1)/2)*lh,k)); }
 function larrow(g,x1,y1,x2,y2,c,w,hd){ w=w||2; hd=hd||8; const a=Math.atan2(y2-y1,x2-x1), L=Math.hypot(x2-x1,y2-y1); if(L<2) return;
   g.save(); g.strokeStyle=c; g.fillStyle=c; g.lineWidth=w; g.lineCap="round";
   g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-Math.cos(a)*hd*0.6,y2-Math.sin(a)*hd*0.6); g.stroke();
@@ -74,7 +81,9 @@ function lplot(g,r,xr,yr,o){
   const X=v=>r.x+(v-xr[0])/(xr[1]-xr[0])*r.w, Y=v=>r.y+r.h-(fy(v)-y0)/(y1-y0)*r.h;
   g.save(); g.strokeStyle=C.line; g.lineWidth=1; g.strokeRect(Math.round(r.x)+0.5,Math.round(r.y)+0.5,Math.round(r.w),Math.round(r.h));
   (o.xt||[]).forEach(t=>{ const x=X(t); g.beginPath(); g.moveTo(x,r.y+r.h); g.lineTo(x,r.y+r.h+4); g.stroke(); ltx(g,o.xf?o.xf(t):String(t),x,r.y+r.h+12,{c:C.muted,s:10,m:true}); });
-  (o.yt||[]).forEach(t=>{ const y=Y(t); g.beginPath(); g.moveTo(r.x-4,y); g.lineTo(r.x,y); g.stroke(); ltx(g,o.yf?o.yf(t):String(t),r.x-6,y,{c:C.muted,s:10,m:true,a:"right"}); });
+  /* the numbers of the upright axis stay whole when the room on their left is narrow (a phone) */
+  g.save(); g.font="10px "+LM; const yw=Math.max(1,...(o.yt||[]).map(t=>g.measureText(o.yf?o.yf(t):String(t)).width)), ys=yw>r.x-7?Math.max(7.5,10*(r.x-7)/yw):10; g.restore();
+  (o.yt||[]).forEach(t=>{ const y=Y(t); g.beginPath(); g.moveTo(r.x-4,y); g.lineTo(r.x,y); g.stroke(); ltx(g,o.yf?o.yf(t):String(t),r.x-6,y,{c:C.muted,s:ys,m:true,a:"right"}); });
   if(o.xl) ltx(g,o.xl,r.x+r.w/2,r.y+r.h+25,{c:C.muted,s:11,rtl:!!o.xlr});
   if(o.yl) ltx(g,o.yl,r.x+2,r.y-9,{c:C.muted,s:11,a:"left",rtl:!!o.ylr});
   g.restore(); return {X,Y};
