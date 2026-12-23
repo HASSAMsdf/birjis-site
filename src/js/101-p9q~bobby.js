@@ -83,7 +83,7 @@ function bobHostShow(text,kind,ms){
    it stays where it always was (false), except the first-visit greeting (kind "greet": a hint, while Meyslon waves), which waits unseen
    (its time still runs) until a place is free. Placed again while it shows: when the page scrolls or resizes, and twice a second (a tab
    or a lesson drawn under it). Layout boxes (offset*: a fixed box's are the viewport's), not the pop-in animation's transformed ones. */
-const BOB_CAP_AVOID='button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.acLockBox,h1,h2,h3,h4,figure[data-motion],.uiEmpty,table';
+const BOB_CAP_AVOID='button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.acLockBox,h1,h2,h3,h4,figure[data-motion],.uiEmpty,table,label,#labCv,#labRo';
 function bobCapFit(){ const W=BOB.wid; if(!W) return; const c=W.cap;
   if(c.hidden){ c.style.visibility=""; clearInterval(BOB.capIv); BOB.capIv=0; return; }
   c.style.visibility=!bobCapPlace(c)&&BOB.capKind==="greet"?"hidden":""; if(!BOB.capIv) BOB.capIv=setInterval(bobCapFit,500); }

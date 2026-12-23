@@ -427,7 +427,7 @@ function openCockpit({ push = true, fly = null, gesture = false, mission = null,
   if (MDEF) app.dataset.mission = MDEF.id;
   app.setAttribute("dir", "rtl"); app.setAttribute("lang", "ar");
   app.setAttribute("role", "region"); app.setAttribute("aria-label", MDEF ? `المهمة: ${MDEF.title_ar}` : FLY ? "الطيران الحر" : "القمرة الحيّة");
-  const varSel = `<select data-var dir="ltr" aria-label="نسخة اللوحة">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>\u2066${v}\u2069</option>`).join("")}</select>`;
+  const varSel = `<select data-var dir="ltr" aria-label="نسخة اللوحة">${VARIANTS.map((v) => `<option value="${v}"${v === variant ? " selected" : ""}>${v}</option>`).join("")}</select>`;
   // the flight bar (ق139): exit, pause and the other flight buttons; the panel's version moves into the settings
   const bar = FLY ? `<div class="fl-bar fl-fbar"><button type="button" class="btn ghost fl-back" data-leave>خروج</button>
 <h2 class="fl-title"${MDEF ? ` data-en="${esc(MDEF.title_en)}">${esc(MDEF.title_ar)}` : ' data-en="Free flight">طيران حر'}</h2>

@@ -208,7 +208,9 @@ function boot() {
     }
     // the floating label never shows through the open part card, at any size and after a rotation: checked by geometry after every render
     // (the label renderer sets display on each render, so a label that no longer touches the card shows again; desktop labels away from it stay)
-    function unclutter() { if (card.hidden || tag.style.display === "none") return; const a = tag.getBoundingClientRect(), c = card.getBoundingClientRect();
+    function unclutter() { if (tag.style.display === "none") return; tag.style.marginTop = "0"; let a = tag.getBoundingClientRect();
+      { const S = stage.getBoundingClientRect(), top = (tourBox.hidden ? S.top : Math.max(S.top, tourBox.getBoundingClientRect().bottom)) + 4, b = labObj.visible ? top - a.top : 0; if (b > 0 && a.bottom > S.top - 40) { tag.style.marginTop = Math.round(b) + "px"; a = tag.getBoundingClientRect(); } }   // a name near the top edge, or under the tour's box, comes down to where it can be read
+      if (card.hidden) return; const c = card.getBoundingClientRect();
       if (a.width && a.left < c.right && a.right > c.left && a.top < c.bottom && a.bottom > c.top) tag.style.display = "none"; }
     function showCard(id) { const p = PARTS[id];
       card.innerHTML = `<button class="x" aria-label="إغلاق">×</button><h3>${p.ar}</h3><p class="muted" dir="ltr" style="text-align:end">${p.en} · ATA ${p.ata}</p>${p.schematic || P[id].userData.schematic ? '<span class="chip">تخطيطي</span> ' : ""}<span class="chip" style="--c:${SYS[P[id].userData.system] || "#888"}">${SYSNAME[P[id].userData.system] || ""}</span>
