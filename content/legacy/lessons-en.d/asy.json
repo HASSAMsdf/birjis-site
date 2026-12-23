@@ -473,6 +473,470 @@
     "تذوب عند حرارة محددة فتفرّغ الإطار تدريجياً.",
     "t = τ ln[(T₀ − T_a)/(T_حد − T_a)]"
    ]
+  },
+  "asy:9": {
+   "en": [
+    [
+     "السيسنا من فوق تدور حول مركز لحظي مع أقواس مسار العجلة الأمامية والعجلات الرئيسية وطرفي الجناح، ومنحنى نصف القطر مع زاوية التوجيه",
+     "The Cessna from above turning about an instantaneous centre, with arcs for the paths of the nosewheel, the main wheels and the two wing tips, and a curve of radius against steering angle"
+    ],
+    [
+     "عند الدوران على الأرض تدور السيسنا حول نقطة على امتداد محور العجلات الرئيسية، اسمها المركز اللحظي. زاوية العجلة الأمامية δ تحدد مكانها: نصف قطر مسار منتصف العجلات الرئيسية R = L / tan δ، حيث L المسافة بين العجلة الأمامية والرئيسية.",
+     "When it turns on the ground, the Cessna turns about a point on the line of the main-wheel axle, called the instantaneous centre. The angle of the nosewheel δ sets its place: the radius of the path of the midpoint of the main wheels is R = L / tan δ, where L is the distance between the nosewheel and the main wheels."
+    ],
+    [
+     "الدواستان وحدهما تديران العجلة الأمامية نحو 10° لكل جهة عن طريق نابض. وإذا ضغطت فرامل جهة واحدة مع الدواسة تصل إلى نحو 30°. طرف الجناح البعيد يرسم أكبر قوس، فراقبه هو لا الأنف حين تدور قرب طائرة أو حظيرة.",
+     "The pedals alone turn the nosewheel about 10° each way through a spring. If you press the brake on one side together with the pedal, it reaches about 30°. The far wing tip draws the largest arc, so watch it, not the nose, when you turn near an aircraft or a hangar."
+    ],
+    [
+     "الدواستان وحدهما",
+     "Pedals alone"
+    ],
+    [
+     "مع فرامل جهة واحدة",
+     "With one brake"
+    ],
+    [
+     "قاعدة عجلات أطول (مثال)",
+     "Longer wheelbase (example)"
+    ],
+    [
+     "في الدليل: أقل نصف قطر دوران من نقطة الدوران إلى طرف الجناح الخارجي 27 قدماً و5½ إنش، أي 8.37 م. والمعادلة عند 30° تعطي الرقم نفسه تقريباً.",
+     "In the manual the smallest turning radius from the pivot point to the outboard wing tip is 27 ft 5½ in, which is 8.37 m. The equation at 30° gives almost the same number."
+    ],
+    [
+     "النموذج يفترض دحرجة بلا انزلاق للعجلات. الانزلاق يزيد نصف القطر قليلاً.",
+     "The model assumes that the wheels roll without slipping. Slip makes the radius a little larger."
+    ],
+    [
+     "في الدوران الضيق ارفع القدرة قليلاً فقط، ولا تثبّت العجلة الداخلية تماماً بالفرامل: الدوران حول عجلة واقفة يأكل إطارها.",
+     "In a tight turn add only a little power, and do not lock the inner wheel with the brake: turning about a stopped wheel scrubs its tyre."
+    ],
+    [
+     "عند سحب الطائرة بقضيب السحب لا تُدِر عجلة الأنف أكثر من 30° لأي جهة، حتى لا تتضرر.",
+     "When towing the aircraft with the tow bar, do not turn the nosewheel more than 30° to either side, so that it is not damaged."
+    ],
+    [
+     "اعرض نابض التوجيه على الطائرة",
+     "Show the steering spring on the aircraft"
+    ]
+   ],
+   "old": [
+    "عند الدوران على الأرض تدور الطائرة حول نقطة تقع على امتداد محور العجلات الرئيسية، تسمى المركز اللحظي. العجلة الأمامية الموجّهة بزاوية δ تحدد موقع هذه النقطة: نصف قطر مسار منتصف العجلات الرئيسية R = L / tan δ، حيث L المسافة بين العجلة الأمامية والرئيسية.",
+    "الجناح البعيد يرسم قوساً أكبر بكثير، لأن طرفه يبعد عن المركز بنحو R + b/2 عرضياً وبمسافة طولية عن محور العجلات. لهذا يتحكم الطرف الخارجي بعرض الممر اللازم، وليس الأنف.",
+    "النموذج يفترض دحرجة بلا انزلاق للعجلات. الانزلاق وزاوية الانحراف الفعلية للإطارات يزيدان نصف القطر قليلاً.",
+    "لهذا تُرسم خطوط التوجيه على الأرض بحيث يبقى الأنف على الخط؛ فيتجاوز الذيل والجناح الخارجي المسار حسب الهندسة."
+   ]
+  },
+  "asy:10": {
+   "en": [
+    [
+     "بنزين السيسنا يُباع ويُقرأ بالغالون، أي بالحجم. لكن الطائرة تشعر بوزنه. والكثافة تقل مع ارتفاع الحرارة لأن الوقود يتمدد: ρ(T) = ρ₁₅·[1 − β(T − 15)]، ومعامل التمدد β للبنزين نحو 0.0012 لكل درجة (تقريباً).",
+     "The Cessna's gasoline is sold and read in gallons, that is by volume. But the aircraft feels its weight. The density falls as the temperature rises because the fuel expands: ρ(T) = ρ₁₅·[1 − β(T − 15)], and the expansion coefficient β of gasoline is about 0.0012 per degree (approximately)."
+    ],
+    [
+     "لذلك الخزان الممتلئ في صيف حار فيه كتلة أقل من الخزان نفسه في شتاء بارد. لحساب الوزن يستعمل الدليل رقماً ثابتاً: 6 أرطال لكل غالون. الفرق عن الرقم الحقيقي صغير في السيسنا، بضعة كيلوغرامات، لكنه يشرح لماذا نفرّق بين الحجم والكتلة.",
+     "So a full tank in a hot summer holds less mass than the same tank in a cold winter. To work out the weight the manual uses a fixed number: 6 pounds per gallon. The difference from the true figure is small in the Cessna, a few kilograms, but it explains why we tell volume and mass apart."
+    ],
+    [
+     "حجم الوقود في الخزانين",
+     "Fuel volume in the two tanks"
+    ],
+    [
+     "هواء بارد في الارتفاع",
+     "Cold air at altitude"
+    ],
+    [
+     "وزن الوقود الآن",
+     "Fuel weight now"
+    ],
+    [
+     "وزنه عند 15 °C",
+     "Its weight at 15 °C"
+    ],
+    [
+     "بقاعدة 6 أرطال للغالون",
+     "By the rule of 6 lb per gallon"
+    ],
+    [
+     "الفرق",
+     "Difference"
+    ],
+    [
+     "β ≈ 0.0012 / °C",
+     "β ≈ 0.0012 / °C"
+    ],
+    [
+     "معامل التمدد تقريبي. الكثافة 0.719 هي 6 أرطال لكل غالون مكتوبة بالكيلوغرام واللتر.",
+     "The expansion coefficient is approximate. The density 0.719 is 6 pounds per gallon written in kilograms and litres."
+    ],
+    [
+     "عدادات السيسنا تقيس مستوى الوقود بعوّامة داخل كل خزان وتعطي غالونات، ولا تقيس الكثافة. الطائرات الكبيرة تقيس الكثافة أيضاً لأن فرق الكتلة عندها كبير.",
+     "The Cessna's gauges measure the fuel level with a float inside each tank and give gallons; they do not measure density. Large aircraft measure the density too, because for them the difference in mass is large."
+    ],
+    [
+     "خزانان ممتلئان ببنزين بارد ثم وقفت الطائرة تحت الشمس: الوقود يتمدد وقد يخرج جزء منه من فتحة التهوية.",
+     "Two tanks filled with cold gasoline, and then the aircraft stands in the sun: the fuel expands, and some of it may come out of the vent."
+    ],
+    [
+     "قبل الطيران لا تعتمد على العداد وحده: انظر داخل الخزان وقِس المستوى.",
+     "Before flight do not rely on the gauge alone: look inside the tank and measure the level."
+    ],
+    [
+     "لماذا نحوّل الغالونات إلى أرطال قبل حساب الوزن والتوازن؟",
+     "Why do we turn gallons into pounds before working out the weight and balance?"
+    ],
+    [
+     "لأن وزن الوقود هو ما يهم الأداء ومركز الثقل",
+     "Because the weight of the fuel is what matters for performance and the centre of gravity"
+    ],
+    [
+     "لأن الغالون يتغير حجمه",
+     "Because the size of a gallon changes"
+    ],
+    [
+     "لتقليل استهلاك الوقود",
+     "To burn less fuel"
+    ],
+    [
+     "الحجم وحده لا يعطي الوزن. نضرب الغالونات في 6.",
+     "The volume alone does not give the weight. We multiply the gallons by 6."
+    ],
+    [
+     "اعرض خزان الوقود على الطائرة",
+     "Show the fuel tank on the aircraft"
+    ]
+   ],
+   "old": [
+    "الوقود يُسلَّم بالحجم لكن تُحسب الأوزان بالكتلة. كثافته تقل مع ارتفاع الحرارة لأنه يتمدد: ρ(T) = ρ₁₅·[1 − β(T − 15)]، ومعامل التمدد β لوقود الطائرات يقارب 0.0008 لكل درجة.",
+    "لذلك يعني ملء الخزان نفسه بالحجم نفسه في صيف حارّ كتلة وقود أقل منها في شتاء بارد. لهذا تقيس مجسّات الخزان كثافة الوقود فعلياً ولا تعتمد على رقم ثابت، ولهذا يُحسب الشحن بالكتلة.",
+    "معامل التمدد تقريبي. للوقود المحدد يؤخذ من مواصفاته ومن قياس المجسّ المثبّت في الخزان.",
+    "في الرحلة الباردة ترتفع الكثافة قليلاً، لكن مدى الطائرة يتحدد بالكتلة وليس بالحجم.",
+    "لماذا تقيس المجسّات الكثافة؟",
+    "لأن الكتلة هي ما يهم الأداء",
+    "لتبريد الوقود",
+    "لتقليل الحجم",
+    "الحجم وحده لا يعطي الوزن."
+   ]
+  },
+  "asy:11": {
+   "en": [
+    [
+     "السيسنا كما يراها من يقف خلفها: خزانان في الجناح العلوي وخطان ينزلان إلى منتقي الوقود ثم إلى المحرك، وخط يبين تغيّر فرق الوقود مع الزمن",
+     "The Cessna as seen by someone standing behind it: two tanks in the high wing and two lines that run down to the fuel selector and then to the engine, and a line that shows how the fuel difference changes with time"
+    ],
+    [
+     "في كل جناح من جناحي السيسنا خزان. إذا صار أحدهما أثقل، ينشأ عزم لف نحو الجهة الثقيلة، فتضطر إلى تثبيت الجنيحات بيدك طوال الطريق.",
+     "Each of the Cessna's two wings holds a tank. If one becomes heavier, a rolling moment appears towards the heavy side, and you have to hold the ailerons by hand all the way."
+    ],
+    [
+     "لا توجد في السيسنا تغذية متقاطعة ولا مضخة تنقل الوقود من خزان إلى خزان. عندك منتقٍ بثلاثة أوضاع: LEFT وBOTH وRIGHT. في الطيران المستوي ضعه على الخزان الأثقل، فيشرب المحرك منه وحده وينقص الفرق بمقدار استهلاك المحرك فقط.",
+     "The Cessna has no crossfeed and no pump that moves fuel from tank to tank. You have a selector with three positions: LEFT, BOTH and RIGHT. In level flight put it on the heavier tank, so the engine drinks from that one alone, and the difference shrinks only as fast as the engine burns."
+    ],
+    [
+     "وقود الخزان الأيسر",
+     "Fuel in the left tank"
+    ],
+    [
+     "وقود الخزان الأيمن",
+     "Fuel in the right tank"
+    ],
+    [
+     "منتقي الوقود",
+     "Fuel selector"
+    ],
+    [
+     "استهلاك المحرك",
+     "Engine fuel burn"
+    ],
+    [
+     "الأيسر أثقل، المنتقي LEFT",
+     "Left heavier, selector LEFT"
+    ],
+    [
+     "المنتقي على الخزان الخطأ",
+     "Selector on the wrong tank"
+    ],
+    [
+     "نسيته على الأيمن طويلاً",
+     "Left on RIGHT too long"
+    ],
+    [
+     "الأيسر",
+     "Left"
+    ],
+    [
+     "الأيمن",
+     "Right"
+    ],
+    [
+     "إلى المحرك",
+     "To the engine"
+    ],
+    [
+     "الفرق أكبر من الحد",
+     "Difference above the limit"
+    ],
+    [
+     "الخزان المختار فارغ",
+     "Selected tank is empty"
+    ],
+    [
+     "الفرق يكبر: بدّل المنتقي",
+     "Growing: change the selector"
+    ],
+    [
+     "الفرق ينقص",
+     "The difference is shrinking"
+    ],
+    [
+     "الفرق يبقى كما هو",
+     "The difference stays the same"
+    ],
+    [
+     "الخزانان متساويان",
+     "The tanks are equal"
+    ],
+    [
+     "فرق الوقود lb",
+     "Fuel difference lb"
+    ],
+    [
+     "الفرق بين الخزانين",
+     "Difference between the tanks"
+    ],
+    [
+     "زمن التساوي",
+     "Time to become equal"
+    ],
+    [
+     "متساويان",
+     "Equal"
+    ],
+    [
+     "لا يتساويان",
+     "Never equal"
+    ],
+    [
+     "الوقود يكفي هذا الوضع",
+     "Fuel lasts on this setting"
+    ],
+    [
+     "t = ΔV / استهلاك المحرك",
+     "t = ΔV / engine fuel burn"
+    ],
+    [
+     "في الدليل: LEFT وRIGHT للطيران المستوي فقط. ضع المنتقي على BOTH للإقلاع والصعود والهبوط، وفي الانزلاق الجانبي الطويل.",
+     "In the manual LEFT and RIGHT are for level flight only. Put the selector on BOTH for take-off, climb and landing, and in a long sideslip."
+    ],
+    [
+     "الحد 90 رطلاً في الدليل يخص الطيران والطيار الآلي يعمل: لا تشغّله والفرق أكبر منه. ذراع الخزان 1.6 م تقدير.",
+     "The 90 lb limit in the manual is for flight with the autopilot on: do not engage it with a larger difference. The tank arm of 1.6 m is an estimate."
+    ],
+    [
+     "حتى على BOTH قد لا ينقص الخزانان بالتساوي. لا تعتمد على الساعة وحدها: راقب العدادين.",
+     "Even on BOTH the two tanks may not go down equally. Do not rely on the clock alone: watch the two gauges."
+    ],
+    [
+     "إذا تركت المنتقي على خزان واحد حتى يفرغ توقف المحرك وفي الخزان الثاني وقود. بدّل قبل ذلك بوقت كافٍ.",
+     "If you leave the selector on one tank until it is empty, the engine stops with fuel still in the other tank. Change over well before that."
+    ],
+    [
+     "الطائرات الكبيرة فيها تغذية متقاطعة أو نقل بين الخزانات. إذا نقلت الوقود من خزان إلى آخر ينقص الفرق بضعف المعدل، لأن ما يخرج من جهة يدخل الأخرى.",
+     "Large aircraft have crossfeed or a transfer between tanks. If you move fuel from one tank to another, the difference shrinks at twice the rate, because what leaves one side enters the other."
+    ],
+    [
+     "الخزان الأيسر أثقل بـ5 غالونات، والمنتقي على LEFT، والمحرك يستهلك 10 غالونات في الساعة. متى يتساوى الخزانان؟",
+     "The left tank is 5 gallons heavier, the selector is on LEFT, and the engine burns 10 gallons per hour. When do the tanks become equal?"
+    ],
+    [
+     "بعد 30 دقيقة",
+     "After 30 minutes"
+    ],
+    [
+     "بعد 15 دقيقة",
+     "After 15 minutes"
+    ],
+    [
+     "بعد 60 دقيقة",
+     "After 60 minutes"
+    ],
+    [
+     "5 ÷ 10 = نصف ساعة. المحرك يحرق من الخزان الأيسر فقط، ولا يدخل الأيمن شيء.",
+     "5 ÷ 10 = half an hour. The engine burns from the left tank only, and nothing enters the right one."
+    ],
+    [
+     "اعرض منتقي الوقود على الطائرة",
+     "Show the fuel selector on the aircraft"
+    ]
+   ],
+   "old": [
+    "إذا اختلفت كتلة الوقود بين الجناحين، تنشأ عزم لف وانحراف في مركز الثقل عن المحور. تعوّض الطائرة ذلك بالجنيحات (وزيادة السحب)، وتحدد الشركة المصنّعة حداً أقصى للفرق.",
+    "نعيد التوازن بفتح صمام التغذية المتقاطعة أو بنقل الوقود، فتنتقل الكتلة من الخزان الأثقل إلى الأخف بمعدل ثابت. ينقص الفرق بمقدار ضعف المعدل في الدقيقة، لأن ما يخرج من جانب يدخل الآخر.",
+    "أرقام الحد والكتلة الكلية في المثال افتراضية؛ الحد الحقيقي يؤخذ من دليل الطائرة المعتمد.",
+    "النقل يتم عادة بإيقاف مضخة الجانب الأخف أو بفتح التغذية المتقاطعة حسب إجراء الطاقم، لا من هذا الدرس.",
+    "لو نقلنا 600 kg/min من الجناح الأثقل، فالفرق ينقص كل دقيقة بمقدار:",
+    "ما يخرج من جانب يدخل الآخر فيتضاعف الأثر.",
+    "t = Δm / (2 · معدل النقل)"
+   ]
+  },
+  "asy:12": {
+   "en": [
+    [
+     "خزان جناح ينزل منه الوقود إلى المضخة الإضافية ثم إلى مضخة المحرك، ومنحنى الضغط الفائض فوق ضغط البخار مع الارتفاع مقابل الحد المطلوب",
+     "A wing tank from which fuel runs down to the auxiliary pump and then to the engine pump, and a curve of the pressure above vapour pressure against altitude, with the required limit"
+    ],
+    [
+     "البنزين يتبخر بسهولة. إذا هبط الضغط عند مدخل مضخة المحرك إلى ضغط بخار الوقود يغلي الوقود داخل الخط وتتكون فقاعات. المضخة تضخ بخاراً بدل السائل فيضطرب التدفق. هذا هو التجويف (cavitation)، ويسمى في خطوط الوقود «انغلاق البخار». الضغط الفائض فوق ضغط البخار اسمه NPSH.",
+     "Gasoline evaporates easily. If the pressure at the inlet of the engine pump falls to the vapour pressure of the fuel, the fuel boils inside the line and bubbles form. The pump moves vapour instead of liquid, and the flow becomes unsteady. This is cavitation, and in fuel lines it is called “vapour lock”. The pressure above vapour pressure is called NPSH."
+    ],
+    [
+     "NPSH المتاح = ضغط الخزان + ضغط عمود الوقود + ضغط المضخة الإضافية − الفقد − ضغط البخار. كلما صعدت قل ضغط الجو في الخزان، وكلما سخن الخط قرب المحرك زاد ضغط البخار. لهذا في السيسنا مضخة إضافية كهربائية تحت الأرضية، تشغّلها أنت من مفتاح FUEL PUMP.",
+     "Available NPSH = tank pressure + fuel column pressure + auxiliary pump pressure − loss − vapour pressure. The higher you climb, the lower the air pressure in the tank; the hotter the line near the engine, the higher the vapour pressure. That is why the Cessna has an electric auxiliary pump under the floor, which you turn on with the FUEL PUMP switch."
+    ],
+    [
+     "حرارة الوقود في الخط",
+     "Fuel temperature in the line"
+    ],
+    [
+     "ضغط المضخة الإضافية",
+     "Auxiliary pump pressure"
+    ],
+    [
+     "المضخة الإضافية تعمل",
+     "Auxiliary pump on"
+    ],
+    [
+     "يوم معتدل",
+     "Mild day"
+    ],
+    [
+     "خط ساخن والمضخة مطفأة",
+     "Hot line, pump off"
+    ],
+    [
+     "خط ساخن والمضخة تعمل",
+     "Hot line, pump on"
+    ],
+    [
+     "المضخة الإضافية",
+     "Auxiliary pump"
+    ],
+    [
+     "فقاعات بخار",
+     "Vapour bubbles"
+    ],
+    [
+     "خطر بخار في الخط",
+     "Risk of vapour in the line"
+    ],
+    [
+     "NPSH_متاح = p_خزان + ρ g h + Δp_مضخة − Δp_فقد − p_بخار",
+     "NPSH_available = p_tank + ρ g h + Δp_pump − Δp_loss − p_vapour"
+    ],
+    [
+     "ضغط البخار تقريبي من مواصفة بنزين الطائرات، وضغط المضخة والفقد والحد المطلوب أرقام مثال. الدرس يوضح الاتجاه فقط.",
+     "The vapour pressure is approximate, from the specification of aviation gasoline; the pump pressure, the loss and the required limit are example numbers. The lesson shows the trend only."
+    ],
+    [
+     "متى يحدث؟ في الدليل: أقرب ما يكون على الأرض في الجو الحار بعد تاكسي طويل، وفي الارتفاع الأعلى من المعتاد. العلامة: مؤشر تدفق الوقود يتذبذب أكثر من 1 غالون في الساعة.",
+     "When does it happen? By the manual it is most likely on the ground in hot weather after a long taxi, and at a higher altitude than usual. The sign: the fuel flow indicator swings by more than 1 gallon per hour."
+    ],
+    [
+     "إجراء الدليل يبدأ بتشغيل FUEL PUMP ثم ضبط الخليط حتى يهدأ المحرك. اقرأه كاملاً من قائمة طائرتك.",
+     "The manual's procedure begins with the FUEL PUMP on and then the mixture adjusted until the engine runs smoothly. Read all of it in your own aircraft's checklist."
+    ],
+    [
+     "المضخة الإضافية تُستعمل أيضاً لتحضير المحرك قبل التشغيل، وإذا تعطلت مضخة المحرك. في الإقلاع والهبوط العاديين تبقى مطفأة.",
+     "The auxiliary pump is also used to prime the engine before start, and if the engine pump fails. In a normal take-off and landing it stays off."
+    ],
+    [
+     "ما فائدة المضخة الإضافية حين يظهر بخار في الخط؟",
+     "What does the auxiliary pump do when vapour appears in the line?"
+    ],
+    [
+     "اعرض مضخة الوقود الإضافية على الطائرة",
+     "Show the auxiliary fuel pump on the aircraft"
+    ]
+   ],
+   "old": [
+    "إذا هبط الضغط عند مدخل مضخة المحرك إلى ضغط بخار الوقود يغلي الوقود وتتكون فقاعات تتحطم داخل المضخة، وهذه ظاهرة التجويف (cavitation) التي تتلف المضخة وتقطع التدفق. الضغط الفائض فوق ضغط البخار يسمى NPSH.",
+    "NPSH المتاح = ضغط الخزان + ضغط ارتفاع الوقود + ضغط المضخة المعززة − الفقد − ضغط البخار. وكلما صعدت الطائرة قل الضغط الخارجي، وكلما سخن الوقود ارتفع ضغط بخاره. لهذا توضع مضخات تعزيز داخل الخزان تدفع الوقود بضغط يتجاوز المطلوب.",
+    "ضغط البخار مقدّر بمعادلة أسّية تقريبية لتوضيح الاتجاه، وليس لخصائص وقود محدد.",
+    "الوقود الأخف (واسع القطع) أشد عرضة للتجويف لأن ضغط بخاره أعلى بكثير من وقود الكيروسين.",
+    "ما فائدة مضخة التعزيز؟",
+    "NPSH_متاح = p_خزان + ρ g h + Δp_تعزيز − Δp_فقد − p_بخار"
+   ]
+  },
+  "asy:14": {
+   "en": [
+    [
+     "السلك النحاسي له مقاومة R = ρ·L/A. إذا مرّ فيه تيار I ضاع عبره جهد V = I·R وتحوّل جزء من القدرة I²R إلى حرارة. السيسنا تعمل على 28 فولت، فضياع فولت واحد محسوس في ضوء بعيد في طرف الجناح أو في محرك القلابات.",
+     "A copper wire has a resistance R = ρ·L/A. If a current I flows in it, a voltage V = I·R is lost along it, and part of the power, I²R, turns into heat. The Cessna works on 28 volts, so the loss of one volt can be noticed in a distant light at the wing tip or in the flap motor."
+    ],
+    [
+     "لخفض الهبوط نكبّر مقطع السلك أو نقصّر طوله، لكن السلك الأكبر أثقل. مرجع الصيانة العام AC 43.13-1B يسمح على نظام 28 فولت بهبوط 1 فولت لحمل يعمل باستمرار و2 فولت لحمل يعمل لحظات. والطائرات الكبيرة ترفع الجهد إلى 115 فولت متناوب ليقل التيار للقدرة نفسها.",
+     "To reduce the drop we make the wire's section larger or its length shorter, but a larger wire is heavier. The public maintenance reference AC 43.13-1B allows, on a 28-volt system, a drop of 1 volt for a load that runs all the time and 2 volts for a load that runs for moments. Large aircraft raise the voltage to 115 volts AC so that the current is smaller for the same power."
+    ],
+    [
+     "محرك القلابات (10 A)",
+     "Flap motor (10 A)"
+    ],
+    [
+     "ضوء في طرف الجناح",
+     "Wing-tip light"
+    ],
+    [
+     "سلك أرفع من اللازم",
+     "Wire that is too thin"
+    ],
+    [
+     "سلك الرجوع",
+     "Return wire"
+    ],
+    [
+     "الرجوع عبر الهيكل المعدني",
+     "Return through the metal airframe"
+    ],
+    [
+     "مقابل المرجع",
+     "Against the reference"
+    ],
+    [
+     "أكبر من 2 V",
+     "More than 2 V"
+    ],
+    [
+     "لحمل يعمل لحظات فقط",
+     "For a momentary load only"
+    ],
+    [
+     "مقبول لحمل مستمر",
+     "Fine for a continuous load"
+    ],
+    [
+     "جسم السيسنا معدني، فيُستعمل مسار رجوع للتيار: سلك واحد يذهب إلى الحمل ويعود التيار عبر الهيكل. في الهياكل المركّبة يلزم سلك رجوع، فيتضاعف الطول الفعال.",
+     "The Cessna's body is metal, so it serves as the return path of the current: one wire goes to the load, and the current comes back through the airframe. Composite airframes need a return wire, so the effective length doubles."
+    ],
+    [
+     "قاطع القلابات في السيسنا 10 أمبير. أما أطوال الأسلاك ومقاطعها هنا فأرقام مثال، والمقاس الحقيقي من مخططات الأسلاك في دليل الصيانة.",
+     "The Cessna's flap circuit breaker is 10 amperes. The lengths and sections of the wires here are example numbers; the real size comes from the wiring diagrams in the maintenance manual."
+    ],
+    [
+     "وصلة متأكسدة أو رخوة تضيف مقاومة مثل سلك رفيع: الضوء يضعف والوصلة تسخن. إذا قفز القاطع فالتيار زاد، وهذه مشكلة ثانية غير هبوط الجهد.",
+     "A corroded or loose connection adds resistance like a thin wire: the light gets dimmer and the connection heats up. If the breaker pops, the current has risen; that is another problem, not voltage drop."
+    ],
+    [
+     "اعرض صندوق توزيع الكهرباء على الطائرة",
+     "Show the power distribution box on the aircraft"
+    ]
+   ],
+   "old": [
+    "السلك النحاسي له مقاومة R = ρ·L/A، فإذا مرّ فيه تيار I هبط عبره جهد V = I·R وتحوّل جزء من القدرة I²R إلى حرارة. في أنظمة الطائرة ذات الجهد المنخفض (28 V) يؤثر هذا الهبوط كثيراً على الأجهزة البعيدة.",
+    "لخفض الهبوط نكبّر مقطع السلك أو نقصّر طوله. لكن السلك الأثقل يزيد وزن الطائرة، وعلى المصمم الموازنة. ولذلك تُرفع جهود الأنظمة الكبيرة إلى 115 V متناوب أو أكثر لتقليل التيار لنفس القدرة.",
+    "نظام الرجوع بسلك يضاعف الطول الفعال. في الهياكل المعدنية القديمة كان جسم الطائرة يستخدم كمسار رجوع، وهذا غير ممكن في الهياكل المركّبة.",
+    "أحجام الأسلاك الفعلية تحددها جداول السعة الحرارية والتجميع في دليل الأسلاك المعتمد؛ هذا الدرس يوضح الفكرة فقط."
+   ]
   }
  }
 }
