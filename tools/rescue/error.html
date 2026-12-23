@@ -14,7 +14,7 @@
 <main id="bjRescue"><noscript><div class="bjr"><h1>تعذّر فتح الصفحة</h1><p>فعّل <bdi>JavaScript</bdi> في متصفحك ثم أعد تحميل الصفحة.</p></div></noscript></main>
 <script>
 /* the page the service worker shows when a page of the site cannot be reached; it opens the wanted page by itself when the network is back */
-(function(){ var m=document.getElementById("bjRescue"), off=navigator.onLine===false; m.innerHTML=birjisRescue.card(off?"offline":"server"); window.addEventListener("online",birjisRescue.go); })();
+(function(){ var m=document.getElementById("bjRescue"), off=navigator.onLine===false; m.innerHTML=birjisRescue.card(off?"offline":"server"); window.addEventListener("online",function(){ setTimeout(birjisRescue.go,1000); });/* a second later: a phone says "online" before its network answers */ })();
 </script>
 </body>
 </html>
