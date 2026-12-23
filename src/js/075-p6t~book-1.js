@@ -55,14 +55,14 @@ LK("itf",{
 LK("itf",{
   ar:"مقاطع NACA ذات الأرقام الأربعة", en:"NACA four-digit airfoils",
   alt:"مقطع جناح NACA مرسوم مع خط التحدب وخط الوتر، ومنحنى معامل الرفع مع زاوية الهجوم مقارنة بالمقطع المتماثل",
-  intro:["سلسلة NACA ذات الأرقام الأربعة طريقة قديمة وواضحة لتسمية المقطع: الرقم الأول أقصى تحدب بالنسبة المئوية من الوتر، والثاني مكانه بالأعشار، والأخيران أقصى سماكة بالنسبة المئوية. فالمقطع 2412 تحدبه 2% عند 40% وسماكته 12%.",
+  intro:["سلسلة NACA ذات الأرقام الأربعة طريقة قديمة وواضحة لتسمية المقطع: الرقم الأول أقصى تحدب بالنسبة المئوية من الوتر، والثاني مكانه بالأعشار، والأخيران أقصى سماكة بالنسبة المئوية. فالمقطع 2412 تحدبه 2% عند 40% وسماكته 12%، وهو من المقاطع المعروفة بالطائرات الصغيرة. لذلك نبدأ به هنا كمثال، لأن دليل السيسنا 172S ما يذكر اسم مقطع جناحها.",
          "التحدب يجعل المقطع يولّد رفعاً حتى عند زاوية هجوم صفر، فتصبح «زاوية الرفع الصفري» سالبة، ويظهر عزم يدير الأنف للأسفل. السماكة لا تغيّر الرفع كثيراً في النظرية الرقيقة لكنها تؤثر على الانهيار والسحب والمتانة."],
   ctl:[{k:"m",ar:"أقصى تحدب",min:0,max:9,step:1,v:2,f:v=>nf(v,0)+"%"},{k:"p",ar:"مكان أقصى تحدب",min:1,max:9,step:1,v:4,f:v=>nf(v*10,0)+"%"},{k:"th",ar:"أقصى سماكة",min:6,max:24,step:1,v:12,f:v=>nf(v,0)+"%"},{k:"al",ar:"زاوية الهجوم",min:-6,max:12,step:0.5,v:4,f:v=>nf(v,1)+"°"}],
   pre:[{ar:"NACA 0012",set:{m:0,p:4,th:12}},{ar:"NACA 2412",set:{m:2,p:4,th:12}},{ar:"NACA 4415",set:{m:4,p:4,th:15}},{ar:"NACA 6409",set:{m:6,p:4,th:9}}],
   calc(st){ const m=st.m/100, p=st.p/10, dz=x=>m===0?0:(x<p?2*m/(p*p)*(p-x):2*m/((1-p)*(1-p))*(p-x)); let i0=0,i1=0,i2=0; const N=400;
     for(let i=0;i<N;i++){ const th=(i+0.5)/N*Math.PI, x=(1-Math.cos(th))/2, d=dz(x)*Math.PI/N; i0+=d*(Math.cos(th)-1); i1+=d*Math.cos(th); i2+=d*Math.cos(2*th); }
     st.aL0=-i0/Math.PI/D2R; const A1=2/Math.PI*i1, A2=2/Math.PI*i2; st.cm=Math.PI/4*(A2-A1); st.cl=2*Math.PI*(st.al-st.aL0)*D2R; st.rle=1.1019*(st.th/100)**2*100;
-    st.name="NACA "+st.m+st.p+String(st.th).padStart(2,"0"); },
+    st.name="NACA "+st.m+(st.m?st.p:0)+String(st.th).padStart(2,"0"); },
   scene(g,r,st,C){ const ch=r.w*0.84, ox=r.x+r.w*0.08, oy=r.y+r.h*0.55;
     const P=kFoil(g,ox,oy,ch,st.al,C,{m:st.m/100,p:st.p/10,t:st.th/100,camber:true});
     if(st.m>0){ const q=P(st.p/10,P.yc(st.p/10)); ldot(g,q[0],q[1],4,C.power); ltx(g,"أقصى تحدب",q[0],q[1]-14,{c:C.power,s:10,rtl:true}); }
@@ -72,10 +72,10 @@ LK("itf",{
     hl:[{y:0,c:"line",dash:[2,3]}],dots:[{x:st.aL0,y:0,c:"power",t:"α₀"},{x:st.al,y:st.cl,c:"accent"}],leg:[{c:"hyd",t:st.name},{c:"muted",t:"متماثل",dash:[5,4]}]}; },
   ro(st){ return [["المقطع",st.name],["زاوية الرفع الصفري",nf(st.aL0,2)+"°"],["c_l عند α",nf(st.cl,2)],["c_m حول ربع الوتر",nf(st.cm,3)],["نصف قطر الحافة الأمامية",nf(st.rle,2)+"% c"]]; },
   eq:["y_c = (m/p²)(2px − x²) قبل p ، و y_c = (m/(1−p)²)[(1−2p) + 2px − x²] بعده","α_L0 = −(1/π)∫ (dz/dx)(cos θ − 1) dθ","c_m,c/4 = (π/4)(A₂ − A₁)"],
-  note:["القيم هنا من نظرية المقطع الرقيق، وهي قريبة من الاختبار حتى قبل الانهيار بقليل.","طائرات النقل الحديثة تستخدم مقاطع «فوق حرجة» مصممة بالحاسوب، لكن أرقام NACA ما زالت شائعة في الطائرات الصغيرة."],
+  note:["القيم هنا من نظرية المقطع الرقيق، وهي قريبة من الاختبار حتى قبل الانهيار بقليل.","زاوية الهجوم هنا هي الزاوية بين خط الوتر والهواء، وليست زاوية أنف الطائرة مع الأفق.","إذا كان التحدب صفراً يصير الرقم الثاني صفراً كذلك، مثل 0012: مقطع متماثل ما عنده مكان تحدب.","أرقام NACA ما زالت شائعة في الطائرات الصغيرة. والطائرات السريعة تستخدم مقاطع أحدث مصممة بالحاسوب."],
   quiz:[{q:"ماذا يعني الرقم 12 في NACA 2412؟",o:["التحدب 12%","السماكة 12% من الوتر","زاوية الهجوم 12°"],a:1,why:"آخر رقمين هما أقصى سماكة كنسبة من الوتر."},
         {q:"زيادة التحدب تجعل زاوية الرفع الصفري:",o:["أكثر سالبية","موجبة","صفراً"],a:0,why:"المقطع المتحدب يرفع عند α = 0، فيجب خفض الأنف أكثر ليختفي الرفع."}],
-  show:{ar:"اعرض صندوق الجناح",fn:()=>lrnSel("wingbox")},
+  show:{ar:"اعرض ضلع الجناح على الطائرة",c7:["wing_rib"]},
   ref:"الموضوع المقابل: تسمية المقاطع وخصائصها (Airfoil Nomenclature)."
 });
 LK("itf",{
@@ -105,29 +105,40 @@ LK("itf",{
         {q:"لماذا يرتفع الماء في جهة قسم الاختبار؟",o:["لأن ضغطه أعلى","لأن ضغطه أقل","بسبب الحرارة"],a:1,why:"الهواء أسرع هناك فضغطه الساكن أقل."}],
   ref:"الموضوع المقابل: نفق الرياح منخفض السرعة (Low-Speed Wind Tunnels)."
 });
+/* what LK() draws for a lesson of the kit (its layout, 074-p6t.js), for the lessons below that add their own labels to the plot:
+   gives back the plot's rectangle and its scales */
+function itfKit(l,g,W,H,st,C){ const narrow=W<560, pw=l.pw||0.42, pr={x:W*(1-pw)+(narrow?24:46),y:H*0.12,w:W*pw-(narrow?30:58),h:H*0.68};
+  g.save(); g.beginPath(); g.rect(0,0,W*(1-pw)+(narrow?6:14),H); g.clip(); l.scene(g,{x:W*0.02,y:H*0.04,w:W*(1-pw)-W*0.04,h:H*0.92},st,C,W,H); g.restore();
+  return {P:kPlot(g,pr,l.plot(st,C),C),pr}; }
 LK("itf",{
   ar:"القدرة المطلوبة والتحمّل لطائرة مروحية", en:"Power required and endurance of a propeller airplane",
   alt:"منحنى القدرة المطلوبة مع السرعة وخط القدرة المتاحة، مع نقاط أقل قدرة وأفضل مدى والسرعة القصوى",
-  intro:["لطائرة المروحة نتكلم عن القدرة (الدفع × السرعة). القدرة المطلوبة كبيرة عند السرعات البطيئة بسبب السحب المستحث، وكبيرة عند السرعات العالية بسبب السحب الطفيلي، وبينهما قاع واضح.",
+  intro:["لطائرة المروحة مثل السيسنا 172S نتكلم عن القدرة (الدفع × السرعة). القدرة المطلوبة كبيرة عند السرعات البطيئة بسبب السحب المستحث، وكبيرة عند السرعات العالية بسبب السحب الطفيلي، وبينهما قاع واضح.",
          "عند قاع المنحنى تستهلك الطائرة أقل وقود في الساعة: هذه سرعة أطول تحمّل. أما أفضل مدى للمروحية فعند أقل سحب، أي حيث يمس خط من نقطة الصفر المنحنى. الفرق بين القدرة المتاحة والمطلوبة هو ما يصعد بالطائرة."],
-  ctl:[{k:"W",ar:"الكتلة",min:600,max:2500,step:10,v:1100,f:v=>nf(v,0)+" kg"},{k:"cd0",ar:"معامل السحب الطفيلي C_D0",min:0.02,max:0.05,step:0.001,v:0.032,f:v=>nf(v,3)},
-       {k:"AR",ar:"نسبة الباع",min:5,max:12,step:0.1,v:7.4,f:v=>nf(v,1)},{k:"P",ar:"قدرة المحرك",min:60,max:250,step:1,v:120,f:v=>nf(v,0)+" kW"},{k:"alt",ar:"الارتفاع",min:0,max:15000,step:500,v:3000,f:v=>nf(v,0)+" ft"}],
-  calc(st){ const S=16.2, e=0.8, rho=isa(st.alt*0.3048).rho, k=1/(Math.PI*e*st.AR), Wn=st.W*G0;
-    st.Pr=V=>0.5*rho*V**3*S*st.cd0+k*Wn*Wn/(0.5*rho*V*S); st.Vmd=Math.sqrt(2*Wn/(rho*S))*Math.pow(k/st.cd0,0.25); st.Vmp=st.Vmd/Math.pow(3,0.25);
-    st.Pa=0.7*st.P*1000; st.Pmin=st.Pr(st.Vmp); st.roc=(st.Pa-st.Pmin)/Wn; st.Vmax=st.Pa>st.Pmin?kRoot(V=>st.Pr(V)-st.Pa,st.Vmp,200):NaN; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.32, s=Math.min(r.w*0.7,r.h*0.8);
-    lplane(g,cx,cy,s,2+Math.sin(st.t*1.3)*1.2,C,{flip:true});
-    const bx=r.x+r.w*0.08, bw=r.w*0.84; kBar(g,bx,r.y+r.h*0.7,bw,12,st.Pmin/st.Pa,"ctrl",C,"أقل قدرة مطلوبة "+nf(st.Pmin/1000,0)+" kW");
-    kBar(g,bx,r.y+r.h*0.88,bw,12,1,"fuel",C,"القدرة المتاحة "+nf(st.Pa/1000,0)+" kW (كفاءة المروحة 70%)"); },
-  plot(st){ const kt=v=>v*KT; return {x:[30,220],y:[0,Math.max(st.Pa,st.Pr(200/KT))/1000*1.1],xl:"السرعة kt",yl:"kW",
-    curves:[{f:v=>st.Pr(v/KT)/1000,c:"hyd"},{f:()=>st.Pa/1000,c:"fuel",dash:[5,4]},{f:v=>st.Pr(st.Vmd)/st.Vmd*v/KT/1000,c:"muted",dash:[2,3]}],
-    dots:[{x:kt(st.Vmp),y:st.Pmin/1000,c:"ctrl",t:"تحمّل"},{x:kt(st.Vmd),y:st.Pr(st.Vmd)/1000,c:"power",t:"مدى"},...(isFinite(st.Vmax)?[{x:kt(st.Vmax),y:st.Pa/1000,c:"accent",t:"Vmax"}]:[])]}; },
-  ro(st){ return [["سرعة أطول تحمّل",nf(st.Vmp*KT,0)+" kt"],["سرعة أفضل مدى",nf(st.Vmd*KT,0)+" kt"],["السرعة القصوى",isFinite(st.Vmax)?nf(st.Vmax*KT,0)+" kt":"لا تطير أفقياً"],["أقصى معدل صعود",nf(Math.max(0,st.roc)*196.85,0)+" ft/min"]]; },
-  eq:["P_R = ½ρV³S C_D0 + 2kW² / (ρVS)","V(أقل قدرة) = V(أقل سحب) / 3^¼","معدل الصعود = (P_A − P_R) / W"],
-  note:["الأرقام لطائرة تدريب بحجم سيسنا 172 تقريباً، وكفاءة المروحة مأخوذة ثابتة 70% للتبسيط.","مع الارتفاع يقل الفرق بين المنحنيين حتى ينعدم عند السقف المطلق."],
+  ctl:[{k:"W",ar:"كتلة الطائرة",min:807,max:1157,step:10,v:1157,f:v=>nf(v,0)+" kg ("+nf(Math.round(v/4.5359237)*10,0)+" lb)"},{k:"cd0",ar:"معامل السحب الطفيلي C_D0",min:0.025,max:0.05,step:0.001,v:0.033,f:v=>nf(v,3)},
+       {k:"AR",ar:"نسبة الباع",min:5,max:12,step:0.1,v:7.5,f:v=>nf(v,1)},{k:"P",ar:"قدرة المحرك عند سطح البحر",min:60,max:200,step:1,v:134,f:v=>nf(v,0)+" kW ("+nf(v/0.7457,0)+" hp)"},{k:"alt",ar:"الارتفاع",min:0,max:14000,step:500,v:0,f:v=>nf(v,0)+" ft"}],
+  /* the Cessna's wing and drag (LCS), its engine and propeller as in itf 5 (itfPow, itfEta: fitted to the manual's climb table).
+     The rate of climb is the best over the speeds above the stall; with the manual's 1157 kg this gives 724 ft/min at sea level (table: 730)
+     and 291 at 10,000 ft (table: 315) */
+  calc(st){ const S=LCS.S, rho=isa(st.alt*0.3048).rho, sg=rho/1.225, k=1/(Math.PI*LCS.e*st.AR), Wn=st.W*G0;
+    st.Pr=V=>0.5*rho*V**3*S*st.cd0+k*Wn*Wn/(0.5*rho*V*S); st.Pe=st.P*1000*itfPow(sg); st.PaV=V=>itfEta(V)*st.Pe;
+    st.Vs=Math.sqrt(2*Wn/(rho*S*LCS.cl0)); st.Vmd=Math.sqrt(2*Wn/(rho*S))*Math.pow(k/st.cd0,0.25); const v0=st.Vmd/Math.pow(3,0.25); st.low=v0<st.Vs; st.Vmp=Math.max(v0,st.Vs); st.Pmin=st.Pr(st.Vmp);
+    let b=-1e9; st.Vy=st.Vs; for(let V=st.Vs;V<80;V+=0.2){ const x=st.PaV(V)-st.Pr(V); if(x>b){ b=x; st.Vy=V; } } st.roc=b/Wn; st.Vmax=b>0?kRoot(V=>st.Pr(V)-st.PaV(V),st.Vy,120):NaN; },
+  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.22, s=Math.min(r.w*0.72,r.h*0.8);
+    lplane(g,cx,cy,s,-2-clamp(st.roc,0,6)-Math.sin(st.t*1.3)*0.8,C,{flip:true,c7:1});
+    const bx=r.x+r.w*0.06, bw=r.w*0.88, P=st.P*1000, b=(y,p,c,t)=>kBar(g,bx,r.y+r.h*y,bw,10,p/P,c,C,t+" "+nf(p/1000,0)+" kW");
+    b(0.56,st.Pe,"fuel","المحرك هنا يعطي"); b(0.76,st.PaV(st.Vy),"accent","المروحة تعطي منها"); b(0.96,st.Pr(st.Vy),"ctrl","الطيران المستوي يحتاج"); },
+  plot(st){ const kt=v=>v*KT; return {x:[40,160],y:[0,Math.max(st.PaV(72),st.Pr(125/KT))/1000*1.12],xt:[60,100,140],xl:"السرعة الحقيقية kt",yl:"kW",
+    curves:[{f:v=>st.Pr(v/KT)/1000,c:"hyd"},{f:v=>st.PaV(v/KT)/1000,c:"accent",dash:[5,4]},{f:v=>st.Pr(st.Vmd)/st.Vmd*v/KT/1000,c:"muted",dash:[2,3]}],band:[{x0:40,x1:kt(st.Vs),c:"power"}],
+    dots:[{x:kt(st.Vmp),y:st.Pmin/1000,c:"ctrl"},{x:kt(st.Vmd),y:st.Pr(st.Vmd)/1000,c:"power"},...(isFinite(st.Vmax)?[{x:kt(st.Vmax),y:st.PaV(st.Vmax)/1000,c:"accent"}]:[])]}; },
+  draw(g,W,H,st,C){ const {P,pr}=itfKit(this,g,W,H,st,C), t=(s,V,p,dx,dy,c,m)=>ltx(g,s,clamp(P.X(V*KT)+dx,pr.x+30,pr.x+pr.w-16),clamp(P.Y(p/1000)+dy,pr.y+8,pr.y+pr.h-7),{c:C[c],s:10,w:600,m,rtl:!m,bg:C.panel});
+    t("تحمّل",st.Vmp,st.Pmin,0,17,"ctrl"); t("مدى",st.Vmd,st.Pr(st.Vmd),6,-15,"power"); if(isFinite(st.Vmax)) t("Vmax",st.Vmax,st.PaV(st.Vmax),-14,-15,"accent",true); },
+  ro(st){ return [["سرعة أطول تحمّل",st.low?"أبطأ من سرعة الانهيار":nf(st.Vmp*KT,0)+" kt"],["سرعة أفضل مدى",nf(st.Vmd*KT,0)+" kt"],["السرعة القصوى",isFinite(st.Vmax)?nf(st.Vmax*KT,0)+" kt":"لا تطير أفقياً"],["أقصى معدل صعود",nf(Math.max(0,st.roc)*196.85,0)+" ft/min"]]; },
+  eq:["P_R = ½ρV³S C_D0 + 2kW² / (ρVS)","V(أقل قدرة) = V(أقل سحب) / 3^¼","معدل الصعود = (P_A − P_R) / W","P_A = η · P"],
+  note:["كل السرعات هنا حقيقية، والقلابات مرفوعة. والمنطقة الحمراء تحت سرعة الانهيار.","المختبر تقدير مضبوط على جدول التسلق بدليل السيسنا 172S. بأقصى وزن يعطي 724 قدماً بالدقيقة عند سطح البحر والدليل يقول 730، ويعطي 291 على 10,000 قدم والدليل يقول 315.","كفاءة المروحة تتغيّر مع السرعة: قليلة بالبداية وتكبر كلما أسرعت الطائرة. لذلك خط القدرة المتاحة ما هو مستوي.","سرعة أطول تحمّل قريبة من سرعة الانهيار، فالطيار عملياً يطير أسرع منها شوية.","مع الارتفاع يقل الفرق بين المنحنيين حتى ينعدم عند السقف المطلق. وسقف خدمة السيسنا بالدليل 14,000 قدم."],
   quiz:[{q:"أطول بقاء في الجو للطائرة المروحية يكون عند:",o:["أقل سحب","أقل قدرة مطلوبة","أعلى سرعة"],a:1,why:"استهلاك الوقود يتناسب مع القدرة لمحرك المكبس."},
         {q:"أفضل مدى للطائرة المروحية يكون عند:",o:["أقل قدرة","أقل سحب، أي أكبر L/D","السرعة القصوى"],a:1,why:"الوقود لكل كيلومتر يتناسب مع P/V = D."}],
-  show:{ar:"اعرض المحرك",fn:()=>lrnSel("engine")},
+  show:{ar:"اعرض المحرك على الطائرة",c7:["engine_io360"]},
   ref:"الموضوع المقابل: القدرة المطلوبة والمتاحة (Power Required and Power Available)."
 });
 LK("itf",{
@@ -153,77 +164,91 @@ LK("itf",{
   show:{ar:"اعرض المحرك",fn:()=>lrnSel("engine")},
   ref:"الموضوع المقابل: التحمّل للطائرات النفاثة (Endurance of Jet Airplanes)."
 });
-const WB_ENV=[[8,40],[8,62],[12,79],[28,79],[33,66],[33,40]];
-function wbIn(x,y){ let c=false; for(let i=0,j=WB_ENV.length-1;i<WB_ENV.length;j=i++){ const [xi,yi]=WB_ENV[i],[xj,yj]=WB_ENV[j]; if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) c=!c; } return c; }
+/* weight and balance of the 172S, normal category (data/c172s-training-values.json): arms in inches behind the datum station.* (front seats: 37,
+   the arm of the manual's sample problem inside the seat range 32-50), fuel 6 lb per gallon, limits cg.* and weight.max_takeoff through itfFwd and
+   itfMac (057-p6a~framework.js). The empty aircraft (weight.empty_standard 1663 lb) at 38.1 in is an example, not a printed figure */
+const ITF_WB={e:1663,ea:38.1,pf:37,pa:74,cf:95,ca:125,fu:48,gal:6,max:2550,bag:120};
+const ITF_WBE=[[35,1500],[35,1950],[41,2550],[47.3,2550],[47.3,1500],[35,1500]].map(([i,w])=>[itfMac(i),w]);
 LK("itf",{
   ar:"الوزن والتوازن: مركز الثقل ونسبة الوتر المتوسط", en:"Weight and balance: CG and %MAC",
   alt:"جسم طائرة بمناطق الركاب والشحن والوقود ملوّنة حسب الحمل، ومؤشر مركز الثقل على مقياس نسبة الوتر المتوسط، ومخطط الحدود المسموحة",
   intro:["قبل كل رحلة يُحسب مكان مركز الثقل من وزن كل حمل وذراعه: الوزن × الذراع يعطي العزم، ومجموع العزوم ÷ مجموع الأوزان يعطي مكان المركز. ويُكتب كنسبة مئوية من «الوتر الهوائي المتوسط» MAC.",
-         "لكل طائرة حدود أمامية وخلفية. المركز الأمامي جداً يجعل رفع الأنف صعباً ويزيد الاستهلاك، والخلفي جداً يجعل الطائرة غير مستقرة. لذلك يوزع الحمل بين المقصورة الأمامية والخلفية وعنابر الشحن."],
-  ctl:[{k:"pf",ar:"ركاب القسم الأمامي",min:0,max:80,step:1,v:70,f:v=>nf(v,0)},{k:"pa",ar:"ركاب القسم الخلفي",min:0,max:109,step:1,v:90,f:v=>nf(v,0)},
-       {k:"cf",ar:"الشحن الأمامي",min:0,max:5000,step:50,v:2000,f:v=>nf(v,0)+" kg"},{k:"ca",ar:"الشحن الخلفي",min:0,max:6000,step:50,v:1500,f:v=>nf(v,0)+" kg"},{k:"fu",ar:"الوقود",min:0,max:20800,step:100,v:12000,f:v=>nf(v,0)+" kg"}],
-  pre:[{ar:"رحلة ممتلئة",set:{pf:80,pa:109,cf:2500,ca:3000,fu:14000}},{ar:"ركاب في الأمام فقط",set:{pf:80,pa:0,cf:3000,ca:0,fu:8000}},{ar:"ركاب في الخلف فقط",set:{pf:0,pa:109,cf:0,ca:5500,fu:6000}}],
-  calc(st){ const L=[[41400,16.0],[st.pf*85,10.5],[st.pa*85,21.5],[st.cf,9.0],[st.ca,23.5],[st.fu,16.5]]; let m=0,mo=0; L.forEach(([w,a])=>{ m+=w; mo+=w*a; });
-    st.TOW=m; st.cg=mo/m; st.mac=(st.cg-15.4)/3.96*100; const zm=m-st.fu, zmo=mo-st.fu*16.5; st.ZFW=zm; st.zmac=(zmo/zm-15.4)/3.96*100;
-    st.ok=wbIn(st.mac,st.TOW/1000)&&st.TOW<=79000&&st.ZFW<=62700; },
-  scene(g,r,st,C){ const y=r.y+r.h*0.34, x0=r.x+r.w*0.04, len=r.w*0.92, X=a=>x0+(a-1)/(38-1)*len, hh=r.h*0.16;
-    g.fillStyle=mixC(C.panel,C.struct,0.2); g.strokeStyle=C.ink; g.lineWidth=1.4; g.beginPath(); g.moveTo(X(1),y); g.quadraticCurveTo(X(1),y-hh,X(4),y-hh); g.lineTo(X(32),y-hh); g.lineTo(X(36),y-hh*2.2); g.lineTo(X(38),y-hh*2.2); g.lineTo(X(38),y-hh*0.6); g.lineTo(X(32),y+hh*0.6); g.lineTo(X(4),y+hh); g.quadraticCurveTo(X(1),y+hh,X(1),y); g.fill(); g.stroke();
-    const zone=(a0,a1,frac,c,yy,h)=>{ g.fillStyle=mixC(C.panel,KC(c,C),0.25+0.6*frac); g.fillRect(X(a0),yy,X(a1)-X(a0),h); };
-    zone(6,15,st.pf/80,"hyd",y-hh*0.85,hh*0.8); zone(16,29,st.pa/109,"hyd",y-hh*0.85,hh*0.8); zone(6,12,st.cf/5000,"gear",y+hh*0.05,hh*0.6); zone(20,28,st.ca/6000,"gear",y+hh*0.05,hh*0.6);
-    ltx(g,"ركاب",X(10.5),y-hh*0.45,{s:10,rtl:true}); ltx(g,"ركاب",X(22.5),y-hh*0.45,{s:10,rtl:true}); ltx(g,"شحن",X(9),y+hh*0.35,{s:10,rtl:true}); ltx(g,"شحن",X(24),y+hh*0.35,{s:10,rtl:true});
-    const sy=r.y+r.h*0.78, s0=r.x+r.w*0.1, sw=r.w*0.8, M=v=>s0+clamp(v,0,40)/40*sw; g.fillStyle=mixC(C.panel,C.ctrl,0.25); g.fillRect(M(8),sy-6,M(33)-M(8),12);
-    for(let v=0;v<=40;v+=10){ lline(g,[[M(v),sy+6],[M(v),sy+12]],C.muted,1); ltx(g,v+"%",M(v),sy+22,{c:C.muted,s:9,m:true}); }
-    g.fillStyle=st.ok?C.ctrl:C.power; g.beginPath(); g.moveTo(M(st.mac),sy-8); g.lineTo(M(st.mac)-7,sy-20); g.lineTo(M(st.mac)+7,sy-20); g.closePath(); g.fill(); ltx(g,"CG "+nf(st.mac,1)+"% MAC",M(st.mac),sy-30,{c:st.ok?C.ctrl:C.power,s:11,w:600,m:true}); },
-  plot(st){ return {x:[0,40],y:[38,82],xl:"% MAC",yl:"الوزن t",lines:[{pts:WB_ENV.concat([WB_ENV[0]]),c:"ctrl",fill:"ctrl"},{pts:[[st.zmac,st.ZFW/1000],[st.mac,st.TOW/1000]],c:"fuel",dash:[4,3]}],
-    hl:[{y:79,t:"MTOW",c:"power"},{y:62.7,t:"MZFW",c:"muted"}],dots:[{x:st.zmac,y:st.ZFW/1000,c:"fuel",r:4},{x:st.mac,y:st.TOW/1000,c:st.ok?"ctrl":"power"}]}; },
-  ro(st){ return [["وزن الإقلاع",nf(st.TOW/1000,1)+" t"],["الوزن بلا وقود",nf(st.ZFW/1000,1)+" t"],["مركز الثقل",nf(st.mac,1)+"% MAC"],["الحالة",st.ok?"ضمن الحدود ✓":"خارج الحدود ✗"]]; },
+         "لكل طائرة حدود أمامية وخلفية. المركز الأمامي جداً يجعل رفع الأنف صعباً ويزيد السحب، والخلفي جداً يجعل الطائرة غير مستقرة. لذلك نوزّع الركاب والأمتعة والوقود. وبالسيسنا أثر المقعد الخلفي والأمتعة كبير لأن ذراعها أطول."],
+  ctl:[{k:"pf",ar:"المقعدان الأماميان",min:0,max:440,step:10,v:340,f:v=>nf(v,0)+" lb ("+nf(v*0.45359237,0)+" kg)"},{k:"pa",ar:"المقعد الخلفي",min:0,max:400,step:10,v:170,f:v=>nf(v,0)+" lb ("+nf(v*0.45359237,0)+" kg)"},
+       {k:"cf",ar:"الأمتعة: المنطقة A",min:0,max:120,step:5,v:30,f:v=>nf(v,0)+" lb"},{k:"ca",ar:"الأمتعة: المنطقة B",min:0,max:50,step:5,v:0,f:v=>nf(v,0)+" lb"},{k:"fu",ar:"الوقود الصالح",min:0,max:53,step:1,v:53,f:v=>nf(v,0)+" gal ("+nf(v*6,0)+" lb)"}],
+  pre:[{ar:"أربعة أشخاص وخزانات مليانة",set:{pf:340,pa:340,cf:0,ca:0,fu:53}},{ar:"مدرّب وطالب فقط",set:{pf:340,pa:0,cf:0,ca:0,fu:53}},{ar:"حمل كثير بالخلف",set:{pf:120,pa:400,cf:70,ca:50,fu:10}}],
+  calc(st){ const Q=ITF_WB, L=[[Q.e,Q.ea],[st.pf,Q.pf],[st.pa,Q.pa],[st.cf,Q.cf],[st.ca,Q.ca],[st.fu*Q.gal,Q.fu]]; let m=0,mo=0; L.forEach(([w,a])=>{ m+=w; mo+=w*a; });
+    st.TOW=m; st.cg=mo/m; st.mac=itfMac(st.cg); const f=st.fu*Q.gal; st.ZFW=m-f; st.zcg=(mo-f*Q.fu)/st.ZFW; st.zmac=itfMac(st.zcg); st.fwd=itfFwd(m);
+    st.why=m>Q.max?"خارج الحدود: الوزن زائد":st.cf+st.ca>Q.bag?"خارج الحدود: الأمتعة أكثر من 120 رطلاً":st.cg>ITF_CG.aft?"خارج الحدود: المركز خلفي":st.cg<st.fwd?"خارج الحدود: المركز أمامي":""; st.ok=!st.why; },
+  /* the cabin at the scale u (pixels per inch): the loads stand under their true places in the aircraft */
+  scene(g,r,st,C){ const Q=ITF_WB, u=Math.min(r.w/190,r.h/222), X=i=>r.x+(i+32)*u, ks=u/0.0254, s=ks*8.28/0.88, y0=r.y+(r.h-206*u)/2, cy=y0+42*u, by=y0+164*u;
+    g.save(); g.beginPath(); g.rect(r.x,r.y,r.w-10,r.h); g.clip(); lplane(g,X(0)+(2.9-ITF_CG.dat)*ks,cy,s,0,C,{c7:1}); g.restore();
+    const ld=[["أمام",Q.pf,st.pf,C.hyd,0],["وقود",Q.fu,st.fu*Q.gal,C.fuel,1],["خلف",Q.pa,st.pa,C.sys,0],["A",Q.cf,st.cf,C.gear,1],["B",Q.ca,st.ca,C.gear,0]];
+    ld.forEach(([t,a,w,c,row])=>{ const h=w*0.1*u, bw=9*u; g.fillStyle=c; g.fillRect(X(a)-bw/2,by-4-h,bw,h); lline(g,[[X(a)-bw/2,by-4],[X(a)+bw/2,by-4]],c,2);
+      ltx(g,t,X(a),by-(row?54:66)*u,{c,s:10,w:600,rtl:t.length>1,m:t.length===1}); });
+    g.fillStyle=mixC(C.panel,C.ink,0.25); g.fillRect(X(0),by-3,X(140)-X(0),6); g.fillStyle=C.ctrl; g.fillRect(X(st.fwd),by-3,X(ITF_CG.aft)-X(st.fwd),6);
+    [0,70,140].forEach(v=>{ lline(g,[[X(v),by+3],[X(v),by+8]],C.muted,1); ltx(g,v+(v===140?" in":""),X(v)-(v===140?8:0),by+15,{c:C.muted,s:9,m:true}); });
+    const c=st.ok?C.ctrl:C.power, x=X(st.cg); g.fillStyle=c; g.beginPath(); g.moveTo(x,by+3); g.lineTo(x-7,by+16); g.lineTo(x+7,by+16); g.closePath(); g.fill(); ltx(g,"CG "+nf(st.cg,1)+" in",x,by+27,{c,s:11,w:600,m:true}); },
+  plot(st){ return {x:[10,42],y:[1500,2750],xt:[10,20,30,40],yt:[1500,2000,2500],yf:v=>nf(v/1000,1)+"k",xl:"% MAC",yl:"الوزن lb",lines:[{pts:ITF_WBE,c:"ctrl",fill:"ctrl"},{pts:[[st.zmac,st.ZFW],[st.mac,st.TOW]],c:"fuel",dash:[4,3]}],
+    hl:[{y:2550,c:"power"}],dots:[{x:st.zmac,y:st.ZFW,c:"fuel",r:4},{x:st.mac,y:st.TOW,c:st.ok?"ctrl":"power"}]}; },
+  ro(st){ return [["وزن الإقلاع",nf(st.TOW,0)+" lb ("+nf(st.TOW*0.45359237,0)+" kg)"],["مركز الثقل",nf(st.cg,1)+" in = "+nf(st.mac,1)+"% MAC"],["المركز بعد حرق كل الوقود",nf(st.zcg,1)+" in = "+nf(st.zmac,1)+"% MAC"],["الحالة",st.ok?"ضمن الحدود ✓":st.why]]; },
   eq:["العزم = الوزن × الذراع","CG = Σ(W·arm) / ΣW","%MAC = (CG − LEMAC) / MAC × 100"],
-  note:["الأذرع والحدود هنا أرقام تعليمية قريبة من طائرة بحجم 737-800؛ القيم الحقيقية في دليل الوزن والتوازن للطائرة.","الخط المتقطع في المخطط يبين حركة مركز الثقل مع احتراق الوقود."],
+  note:["الأذرع والحدود من دليل السيسنا 172S (الفئة العادية)، مقاسة بالإنش خلف المرجع. الراكبان الأماميان عند 37 مثل مثال الدليل، والمقعد الخلفي 74، والوقود 48، ومنطقتا الأمتعة بوسطهما 95 و125.","الوزن الفارغ 1,663 رطلاً وزن قياسي من الدليل، وذراعه 38.1 مثال فقط. بكل طائرة تأخذ الرقمين من سجل وزنها هي.","أقصى وزن إقلاع 2,550 رطلاً. وأقصى أمتعة 120 رطلاً بالمنطقتين سوا، ومنها 50 فقط بالمنطقة B.","الخط المتقطع بالمخطط يبيّن حركة المركز مع حرق الوقود. وهي حركة قليلة للأمام، لأن الوقود عند 48 إنش وراء المركز شوية.","أربعة أشخاص وزن كل واحد 170 رطلاً مع خزانات مليانة يطلعون فوق أقصى وزن. فلازم تقلل الوقود أو الحمل."],
   quiz:[{q:"مركز الثقل الخلفي جداً يجعل الطائرة:",o:["أكثر استقراراً","أقل استقراراً وأخف في التحكم","أثقل في الهبوط"],a:1,why:"الذراع بين مركز الثقل ونقطة الحياد يقل، فتضعف قدرة الطائرة على العودة."},
-        {q:"لماذا يُحسب الوزن بلا وقود (ZFW)؟",o:["لأن له حداً هيكلياً يخص جذر الجناح","لأنه يحدد سرعة الإقلاع","لأنه يساوي الوزن الفارغ"],a:0,why:"الوقود في الجناح يخفف انحناء الجذر؛ بدونه يتحمّل الجذر كل الحمل."}],
-  show:{ar:"اعرض منتصف الجسم",fn:()=>lrnSel("fuse_mid")},
+        {q:"لماذا يُحسب الوزن ومركز الثقل مرة ثانية بلا وقود؟",o:["لأن المركز يتحرك مع حرق الوقود ولازم يبقى ضمن الحدود","لأنه يحدد سرعة الإقلاع","لأنه يساوي الوزن الفارغ"],a:0,why:"الحمل اللي داخل الحدود عند الإقلاع لازم يبقى داخلها إلى الهبوط. وبطائرات أكبر للوزن بلا وقود (ZFW) حد هيكلي كذلك، لأن الوقود داخل الجناح يخفف انحناء جذره."}],
+  show:{ar:"اعرض مقصورة الأمتعة على الطائرة",c7:["baggage_compartment"]},
   ref:"الموضوع المقابل: الوزن ومركز الثقل والاستقرار (Weight and Balance)."
 });
 LK("itf",{
   ar:"الرفع والضغط الديناميكي: لماذا يطير الطيار بالمؤشرة", en:"Lift and dynamic pressure: why pilots fly indicated airspeed",
   alt:"طائرتان على ارتفاعين مختلفين بنفس زاوية الهجوم وسهمَي سرعة حقيقية مختلفي الطول، ومنحنى معامل الرفع مع السرعة المكافئة",
-  intro:["الرفع = الضغط الديناميكي × مساحة الجناح × معامل الرفع. والضغط الديناميكي ½ρV² يساوي ½ρ₀EAS²، أي أنه يعتمد على السرعة المكافئة فقط مهما كان الارتفاع.",
-         "لذلك إذا طارت الطائرة بنفس السرعة المؤشرة على أي ارتفاع تحتاج نفس معامل الرفع ونفس زاوية الهجوم، وتنهار عند نفس السرعة المؤشرة تقريباً. لكن سرعتها الحقيقية فوق تكون أكبر بكثير."],
-  ctl:[{k:"m",ar:"الكتلة",min:45,max:79,step:0.5,v:65,f:v=>nf(v,1)+" t"},{k:"eas",ar:"السرعة المكافئة EAS",min:110,max:340,step:1,v:250,f:v=>nf(v,0)+" kt"},{k:"alt",ar:"الارتفاع",min:0,max:41000,step:500,v:30000,f:v=>nf(v,0)+" ft"}],
-  calc(st){ const S=124.6, W=st.m*1000*G0, s=isa(st.alt*0.3048); st.q=0.5*1.225*(st.eas/KT)**2; st.CL=W/(st.q*S); st.al=st.CL/0.09-2; st.tas=st.eas/Math.sqrt(s.rho/1.225); st.M=st.tas/KT/s.a; st.vs=Math.sqrt(2*W/(1.225*S*1.45))*KT; },
-  scene(g,r,st,C){ const s=Math.min(r.w*0.42,r.h*0.5), pit=clamp(st.al,-2,16), x0=r.x+r.w*0.3;
-    const lv=(y,tas,lab)=>{ lplane(g,x0,y,s,pit,C,{flip:true}); larrow(g,x0+s*0.55,y,x0+s*0.55+tas/700*r.w*0.4,y,C.power,2.5,8); ltx(g,lab+" · TAS "+nf(tas,0)+" kt",r.x+r.w*0.98,y-s*0.22,{s:11,a:"right",rtl:true}); };
-    lv(r.y+r.h*0.3,st.tas,nf(st.alt,0)+" ft"); lv(r.y+r.h*0.75,st.eas,"سطح البحر");
-    ltx(g,"نفس زاوية الهجوم: "+nf(st.al,1)+"°",r.x+r.w*0.5,r.y+r.h*0.97,{s:12,w:600,c:st.CL>1.45?C.power:C.ctrl,rtl:true}); },
-  plot(st){ return {x:[100,350],y:[0,2],xl:"EAS kt",yl:"C_L",curves:[{f:v=>st.m*1000*G0/(0.5*1.225*(v/KT)**2*124.6),c:"hyd"}],hband:[{y0:1.45,y1:2,c:"power",a:0.18}],hl:[{y:1.45,t:"انهيار (نظيف)",c:"power"}],dots:[{x:st.eas,y:st.CL}]}; },
-  ro(st){ return [["الضغط الديناميكي q",nf(st.q,0)+" Pa"],["معامل الرفع C_L",nf(st.CL,3)],["زاوية الهجوم تقريباً",nf(st.al,1)+"°"],["السرعة الحقيقية",nf(st.tas,0)+" kt (M "+nf(st.M,2)+")"],["سرعة الانهيار المكافئة",nf(st.vs,0)+" kt"]]; },
+  intro:["الرفع = الضغط الديناميكي × مساحة الجناح × معامل الرفع. والضغط الديناميكي ½ρV² يساوي ½ρ₀EAS²، أي أنه يعتمد على السرعة المكافئة فقط مهما كان الارتفاع. وبسرعات السيسنا السرعة المكافئة تساوي المعايرة تقريباً، والمؤشرة قريبة منها.",
+         "لذلك إذا طارت السيسنا بنفس الوزن وبنفس السرعة المؤشرة على أي ارتفاع تحتاج نفس معامل الرفع ونفس زاوية الهجوم، وتنهار عند نفس السرعة المؤشرة تقريباً. لكن سرعتها الحقيقية فوق تكون أكبر."],
+  ctl:[{k:"m",ar:"كتلة الطائرة",min:807,max:1157,step:10,v:1157,f:v=>nf(v,0)+" kg ("+nf(Math.round(v/4.5359237)*10,0)+" lb)"},{k:"eas",ar:"السرعة المكافئة EAS",min:45,max:160,step:1,v:100,f:v=>nf(v,0)+" kt"},{k:"alt",ar:"الارتفاع",min:0,max:14000,step:500,v:10000,f:v=>nf(v,0)+" ft"}],
+  /* flaps up: 0.084 a degree from -2 degrees, the straight part of the Cessna's lift curve in itf 3 (liftCL) */
+  calc(st){ const S=LCS.S, W=st.m*G0, s=isa(st.alt*0.3048); st.q=0.5*1.225*(st.eas/KT)**2; st.CL=W/(st.q*S); st.al=st.CL/0.084-2; st.tas=st.eas/Math.sqrt(s.rho/1.225); st.vs=Math.sqrt(2*W/(1.225*S*LCS.cl0))*KT; st.stall=st.CL>LCS.cl0; },
+  scene(g,r,st,C){ const s=Math.min(r.w*0.5,r.h*0.62), pit=-clamp(st.al,-2,17), x0=r.x+r.w*0.27;
+    const lv=(y,tas,lab)=>{ lplane(g,x0,y,s,-pit,C,{flip:true,c7:1}); larrow(g,x0+s*0.55,y,x0+s*0.55+tas/200*r.w*0.42,y,C.power,2.5,8); ltx(g,lab,r.x+r.w*0.98,y-34,{c:C.muted,s:10,a:"right",rtl:kAr(lab),m:!kAr(lab)}); ltx(g,"TAS "+nf(tas,0)+" kt",r.x+r.w*0.98,y-18,{s:11,w:600,a:"right",m:true}); };
+    lv(r.y+r.h*0.26,st.tas,nf(st.alt,0)+" ft"); lv(r.y+r.h*0.69,st.eas,"سطح البحر");
+    ltx(g,st.stall?"أبطأ من سرعة الانهيار":"نفس زاوية الهجوم: "+nf(st.al,1)+"°",r.x+r.w*0.5,r.y+r.h*0.97,{s:12,w:600,c:st.stall?C.power:C.ctrl,rtl:true}); },
+  plot(st){ return {x:[45,160],y:[0,2],xt:[60,100,140],xl:"EAS kt",yl:"C_L",curves:[{f:v=>st.m*G0/(0.5*1.225*(v/KT)**2*LCS.S),c:"hyd"}],hband:[{y0:LCS.cl0,y1:2,c:"power",a:0.18}],hl:[{y:LCS.cl0,t:"انهيار (نظيف)",c:"power"}],dots:[{x:st.eas,y:st.CL}]}; },
+  ro(st){ return [["الضغط الديناميكي q",nf(st.q,0)+" Pa"],["معامل الرفع C_L",nf(st.CL,3)],["زاوية الهجوم تقريباً",st.stall?"فوق زاوية الانهيار":nf(st.al,1)+"°"],["السرعة الحقيقية",nf(st.tas,0)+" kt"],["سرعة الانهيار المكافئة",nf(st.vs,0)+" kt"]]; },
   eq:["L = q S C_L ، q = ½ρV² = ½ρ₀ EAS²","C_L = W / (q S)","TAS = EAS / √σ"],
-  note:["على الارتفاعات العالية يتدخل الانضغاط (ماخ) فيرتفع حد الانهيار المؤشر قليلاً، وهذا يضيّق المجال بين أبطأ وأسرع سرعة.","الأرقام لطائرة بحجم 737-800 بجناح نظيف."],
-  quiz:[{q:"طائرة تطير 250 kt مؤشرة على سطح البحر وعلى 30000 قدم، زاوية الهجوم:",o:["أكبر فوق","نفسها تقريباً","أصغر فوق"],a:1,why:"نفس EAS تعني نفس q ونفس C_L."},
-        {q:"على 30000 قدم وبنفس EAS، السرعة الحقيقية:",o:["أقل","نفسها","أكبر بكثير"],a:2,why:"TAS = EAS/√σ، وσ هناك حوالي 0.37."}],
+  note:["سرعة انهيار السيسنا 172S بالدليل، بأقصى وزن والقلابات مرفوعة وبدون ميلان: 53 عقدة معايرة، ويقرأها العدّاد 48 عقدة مؤشرة.","الفرق بين المؤشرة والمعايرة يجي من مكان أنبوب بيتو والفتحة الساكنة. عند 100 عقدة معايرة يقرأ العدّاد حوالي 103، وعند السرعات البطيئة يقرأ أقل من الصحيح.","إذا خفّت الطائرة أو زادت الحمولة تتغيّر سرعة الانهيار. جرّب منزلق كتلة الطائرة.","بالطائرات السريعة على الارتفاعات العالية يتدخل الانضغاط (ماخ) ويرفع سرعة الانهيار المؤشرة قليلاً. السيسنا بطيئة فما يظهر عندها هذا.","معامل الرفع الأقصى محسوب من سرعة الانهيار بالدليل، وزاوية الهجوم تقدير بجناح بلا قلابات."],
+  quiz:[{q:"السيسنا تطير بـ100 عقدة مؤشرة على سطح البحر وعلى 10,000 قدم وبنفس الوزن. زاوية الهجوم:",o:["أكبر فوق","نفسها تقريباً","أصغر فوق"],a:1,why:"نفس EAS تعني نفس q ونفس C_L."},
+        {q:"على 10,000 قدم وبنفس EAS، السرعة الحقيقية:",o:["أقل","نفسها","أكبر بحوالي 16%"],a:2,why:"TAS = EAS/√σ، وσ هناك حوالي 0.74."}],
   ref:"الموضوع المقابل: معادلة الرفع والضغط الديناميكي (Dynamic Pressure)."
 });
 LK("itf",{
   ar:"الكفاءة الدافعة: نفاث ومروحي ومروحة", en:"Propulsive efficiency: turbojet, turbofan and propeller",
-  alt:"محرك بمدخل يتغير حجمه مع كمية الهواء وعادم تتغير سرعته، ومنحنى الكفاءة الدافعة مع نسبة سرعة العادم إلى سرعة الطيران",
+  alt:"مروحة طائرة صغيرة وأنبوب الهواء اللي يمر منها ويضيق خلفها، ومنحنى الكفاءة الدافعة مع نسبة سرعة الهواء الخارج إلى سرعة الطيران",
   intro:["المحرك يولد الدفع بتسريع الهواء: الدفع = كمية الهواء في الثانية × (سرعة العادم − سرعة الطيران). يمكن تحقيق نفس الدفع بكمية قليلة تُسرّع كثيراً، أو بكمية كبيرة تُسرّع قليلاً.",
-         "الطريقة الثانية أكفأ: الطاقة الضائعة في العادم أقل. لهذا كبرت مراوح المحركات الحديثة (نسبة التجاوز العالية)، والمراوح العادية أكفأ عند السرعات المنخفضة."],
-  ctl:[{k:"V0",ar:"سرعة الطيران",min:50,max:280,step:1,v:230,f:v=>nf(v,0)+" m/s"},{k:"Ve",ar:"سرعة العادم",min:260,max:950,step:5,v:400,f:v=>nf(v,0)+" m/s"},{k:"T",ar:"الدفع المطلوب",min:20,max:300,step:5,v:120,f:v=>nf(v,0)+" kN"}],
-  pre:[{ar:"نفاث قديم",set:{Ve:900}},{ar:"مروحي BPR 5",set:{Ve:450}},{ar:"مروحي BPR 11",set:{Ve:330}},{ar:"مروحة عادية",set:{V0:150,Ve:260}}],
-  calc(st){ st.ve=Math.max(st.Ve,st.V0+5); st.eta=2/(1+st.ve/st.V0); st.md=st.T*1000/(st.ve-st.V0); st.waste=0.5*st.md*(st.ve-st.V0)**2/1e6; st.use=st.T*st.V0/1000; },
-  scene(g,r,st,C){ const cy=r.y+r.h*0.45, Din=clamp(Math.sqrt(st.md)*2.2,r.h*0.12,r.h*0.62), x0=r.x+r.w*0.08, x1=r.x+r.w*0.48;
-    g.fillStyle=mixC(C.panel,C.struct,0.35); g.strokeStyle=C.ink; g.lineWidth=1.4; g.beginPath(); g.moveTo(x0,cy-Din/2); g.lineTo(x1,cy-Din*0.42); g.lineTo(x1+r.w*0.06,cy-Din*0.2); g.lineTo(x1+r.w*0.06,cy+Din*0.2); g.lineTo(x1,cy+Din*0.42); g.lineTo(x0,cy+Din/2); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle=mixC(C.panel,C.ink,0.6); g.beginPath(); g.ellipse(x0,cy,Din*0.12,Din/2,0,0,Math.PI*2); g.fill();
-    const jl=r.w*0.42*st.ve/950, jx=x1+r.w*0.06; for(let i=0;i<14;i++){ const f=((st.t*st.ve/300+i/14)%1); ldot(g,jx+f*jl,cy+(i%3-1)*Din*0.1,2.2,C.power,1-f*0.6); }
-    for(let i=0;i<10;i++){ const f=((st.t*st.V0/300+i/10)%1); ldot(g,x0-r.w*0.07+f*r.w*0.07,cy+(i%5-2)*Din*0.18,1.8,C.hyd,0.8); }
-    ltx(g,"كمية الهواء "+nf(st.md,0)+" kg/s",(x0+x1)/2,cy+Din/2+16,{s:11,m:false,rtl:true}); ltx(g,"العادم "+nf(st.ve,0)+" m/s",jx+jl/2,cy-Din*0.3-10,{s:11,c:C.power,rtl:true}); },
-  plot(st){ return {x:[1,5],y:[0,1],xl:"Ve / V0",yl:"η_p",curves:[{f:x=>2/(1+x),c:"ctrl"}],dots:[{x:st.ve/st.V0,y:st.eta,t:nf(st.eta*100,0)+"%"}]}; },
-  ro(st){ return [["الكفاءة الدافعة",nf(st.eta*100,1)+"%"],["كمية الهواء المطلوبة",nf(st.md,0)+" kg/s"],["قدرة مفيدة T·V",nf(st.use,1)+" MW"],["طاقة ضائعة في العادم",nf(st.waste,1)+" MW"]]; },
-  eq:["T = ṁ (Ve − V₀)","η_p = 2 / (1 + Ve/V₀)","القدرة الضائعة = ½ ṁ (Ve − V₀)²"],
-  note:["الكفاءة الدافعة جزء واحد من الكفاءة الكلية؛ الجزء الآخر هو الكفاءة الحرارية للمحرك نفسه.","المروحة الضخمة تزيد السحب والوزن، ولذلك هناك حد عملي لنسبة التجاوز."],
+         "الطريقة الثانية أكفأ: الطاقة الضائعة في الهواء المتروك خلف الطائرة أقل. لهذا للسيسنا مروحة كبيرة تسرّع هواءً كثيراً بمقدار قليل. والمحرك النفاث يسرّع هواءً أقل بمقدار كبير، فيضيع أكثر عند السرعات البطيئة. والمحرك المروحي بينهما."],
+  ctl:[{k:"V0",ar:"سرعة الطيران",min:25,max:80,step:1,v:61,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"D",ar:"قطر المروحة",min:0.4,max:2.4,step:0.01,v:1.93,f:v=>nf(v,2)+" m ("+nf(v/0.0254,0)+" in)"},{k:"T",ar:"الدفع المطلوب",min:500,max:2500,step:10,v:1360,f:v=>nf(v,0)+" N"}],
+  pre:[{ar:"مروحة السيسنا: تطواف",set:{V0:61,D:1.93,T:1360}},{ar:"مروحة السيسنا: صعود",set:{V0:38,D:1.93,T:2090}},{ar:"مروحة أصغر",set:{V0:61,D:1.2,T:1360}},{ar:"نفث ضيق وسريع",set:{V0:61,D:0.4,T:1360}}],
+  /* the ideal propeller (a disc that speeds the air up, sea level density): half of the speed-up w happens in front of it, so
+     T = rho A (V0+w) 2w. The propeller is 76 in = 1.93 m across (facts.d prop.diameter). Thrust of the presets: the drag of itf 5 at 118 kt
+     and 2000 ft (1360 N), and the thrust available there at 74 kt at sea level (2090 N) */
+  calc(st){ const rA=1.225*Math.PI*st.D*st.D/4; st.w=(Math.sqrt(st.V0*st.V0+2*st.T/rA)-st.V0)/2; st.ve=st.V0+2*st.w; st.eta=2/(1+st.ve/st.V0); st.md=rA*(st.V0+st.w); st.waste=0.5*st.md*(st.ve-st.V0)**2/1000; st.use=st.T*st.V0/1000; },
+  scene(g,r,st,C){ const pm=Math.min(r.h*0.6/2.4,r.w/3.6), xd=r.x+r.w*0.34, cy=r.y+r.h*0.46, s=pm*8.28/0.88, R=st.D/2*pm, Vd=st.V0+st.w, x0=r.x, x1=r.x+r.w;
+    g.save(); g.beginPath(); g.rect(x0,r.y,r.w,r.h); g.clip(); g.globalAlpha=0.4; lplane(g,xd+(2.9-0.36)*pm,cy+(1.37-1.2)*pm,s,0,C,{c7:1}); g.restore();
+    /* the speed of the air along the tube, and the tube's half width that lets the same air through */
+    const v=x=>{ const z=(x-xd)/(0.9*pm); return st.V0+st.w*(1+z/Math.sqrt(1+z*z)); }, hw=x=>R*Math.sqrt(Vd/v(x)), up=[], dn=[]; for(let i=0;i<=40;i++){ const x=x0+(x1-x0)*i/40; up.push([x,cy-hw(x)]); dn.push([x,cy+hw(x)]); }
+    g.save(); g.globalAlpha=0.14; g.fillStyle=C.hyd; g.beginPath(); up.concat(dn.slice().reverse()).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])); g.closePath(); g.fill(); g.restore();
+    lline(g,up,C.hyd,1.4); lline(g,dn,C.hyd,1.4);
+    /* the particles: a table of the time the air needs along the tube, so that they speed up through the disc */
+    const N=40, T=[0]; for(let i=1;i<=N;i++) T.push(T[i-1]+1/v(x0+(x1-x0)*(i-0.5)/N)); for(let k=0;k<18;k++){ let t=((st.t*0.45*(st.V0/61)+k/18)%1)*T[N], i=1; while(i<N&&T[i]<t) i++; const x=x0+(x1-x0)*(i-1+(t-T[i-1])/(T[i]-T[i-1]))/N; ldot(g,x,cy+((k*7%5)-2)*0.42*hw(x),2,x<xd?C.hyd:C.power,0.9); }
+    g.fillStyle=mixC(C.panel,C.ink,0.75); g.beginPath(); g.ellipse(xd,cy,Math.max(2.5,R*0.05),R,0,0,Math.PI*2); g.fill();
+    ltx(g,"V₀ "+nf(st.V0,0)+" m/s",x0+2,r.y+12,{s:11,c:C.hyd,a:"left",m:true}); ltx(g,"Ve "+nf(st.ve,0)+" m/s",x1,r.y+12,{s:11,c:C.power,a:"right",m:true});
+    ltx(g,"كمية الهواء "+nf(st.md,0)+" kg/s",(x0+x1)/2,r.y+r.h-8,{s:11,rtl:true}); },
+  plot(st){ const q=st.ve/st.V0, m=Math.max(4,q*1.1); return {x:[1,m],y:[0,1],xt:[1,2,3,4,5,6,7,8].filter(v=>v<=m),xl:"Ve / V0",yl:"η_p",curves:[{f:x=>2/(1+x),c:"ctrl"}],dots:[{x:q,y:st.eta}]}; },
+  draw(g,W,H,st,C){ const {P,pr}=itfKit(this,g,W,H,st,C), x=P.X(st.ve/st.V0), right=x<pr.x+pr.w-40; ltx(g,nf(st.eta*100,0)+"%",x+(right?10:-4),Math.max(P.Y(st.eta)-(right?3:16),pr.y+8),{c:C.power,s:11,w:600,a:right?"left":"right",m:true}); },
+  ro(st){ return [["الكفاءة الدافعة",nf(st.eta*100,1)+"%"],["كمية الهواء المطلوبة",nf(st.md,0)+" kg/s"],["سرعة الهواء الخارج Ve",nf(st.ve,0)+" m/s"],["قدرة مفيدة T·V",nf(st.use,0)+" kW"],["قدرة ضائعة بالهواء الخارج",nf(st.waste,1)+" kW"]]; },
+  eq:["T = ṁ (Ve − V₀)","ṁ = ρ A (V₀ + Ve) / 2","η_p = 2 / (1 + Ve/V₀)","القدرة الضائعة = ½ ṁ (Ve − V₀)²"],
+  note:["الكفاءة الدافعة جزء واحد من الكفاءة الكلية؛ الجزء الآخر هو الكفاءة الحرارية للمحرك نفسه.","النسبة هنا هي الحد المثالي لقرص يسرّع الهواء فقط. المروحة الحقيقية تخسر كذلك من احتكاك ريشها ومن دوران الهواء خلفها. فكفاءة مروحة السيسنا بالتطواف حوالي 80%، وهو تقدير محسوب من جدول التطواف.","مروحة السيسنا 172S بريشتين وقطرها 76 إنش (1.93 م). عند 2,700 دورة بالدقيقة يتحرك طرف الريشة بحوالي 273 م/ث، يعني حوالي 0.8 من سرعة الصوت.","تكبير المروحة له حد عملي: يزيد الوزن، ويقرّب طرف الريشة من سرعة الصوت ومن الأرض."],
   quiz:[{q:"لنفس الدفع، المحرك ذو المروحة الكبيرة:",o:["يسرّع هواءً قليلاً كثيراً","يسرّع هواءً كثيراً قليلاً فيكون أكفأ","لا فرق"],a:1,why:"سرعة عادم أقل تعني طاقة ضائعة أقل."},
         {q:"إذا كانت سرعة العادم تساوي ضعف سرعة الطيران، الكفاءة الدافعة:",o:["50%","67%","100%"],a:1,why:"2/(1+2) = 0.67."}],
-  show:{ar:"اعرض المروحة الأمامية",fn:()=>lrnSel("eng_fan")},
+  show:{ar:"اعرض المروحة على الطائرة",c7:["propeller"]},
   ref:"الموضوع المقابل: الدفع والكفاءة الدافعة (Propulsive Efficiency)."
 });
 LK("itf",{

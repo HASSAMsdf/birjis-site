@@ -411,7 +411,7 @@ LESSONS.itf.push({
 function gcd(a,b){ const R=6371, f1=a[0]*D2R, f2=b[0]*D2R, dl=(b[1]-a[1])*D2R, df=f2-f1; const h=Math.sin(df/2)**2+Math.cos(f1)*Math.cos(f2)*Math.sin(dl/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
 const LCITY=[["البصرة",[30.51,47.78]],["الكويت",[29.38,47.99]],["عمّان",[31.95,35.93]],["الرياض",[24.71,46.68]],["الدوحة",[25.29,51.53]],["دبي",[25.25,55.36]],["إسطنبول",[41.01,28.98]]].map(([n,p])=>({n,d:gcd([33.31,44.37],p)})).sort((a,b)=>a.d-b.d);
 /* the lab opens on a line of the manual's cruise table (data/c172s-training-values.json perf.cruise_table: 6000 ft, 2600 RPM, 73 %, 119 KTAS,
-   9.9 GPH; avgas 6 lb per gallon): c = 9.9·6/(0.73·180) = 0.452 lb per horsepower and hour, and L/D = 8.9 from the drag of lesson 6 at that
+   9.9 GPH; avgas 6 lb per gallon): c = 9.9·6/(0.73·180) = 0.452 lb per horsepower and hour, and L/D = 8.9 from the drag of itf 5 at that
    speed. The slower example is the line 2200 RPM, 45 %, 94 KTAS, 6.7 GPH: c = 0.496, L/D = 11.0. 53 usable gallons = 12.5 % of 2550 lb */
 LESSONS.itf.push({
   ar:"المدى ومعادلة بريغيه", en:"Range: the Breguet equation", alt:"مسار من بغداد عليه مدن على مسافات حقيقية، وشريط المدى، وطائرة تتحرك ومؤشر وقود ينقص",
