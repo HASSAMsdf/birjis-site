@@ -710,6 +710,497 @@
     "الثقل أمام مركز الرفع يعطي عزماً مائلاً للأنف، فتوازنه قوة ذيل لأسفل.",
     "تجاوز الحد يستنفد قدرة المصعد أو الذيل."
    ]
+  },
+  "prf:22": {
+   "en": [
+    [
+     "جناح السيسنا بقلاب بزوايا مختلفة، وخطا الارتفاع بعد الإقلاع بالقلاب مرفوعاً وبقلاب 10 درجات فوق عائق 50 قدماً",
+     "The Cessna's wing with the flap at different angles, and two lines of height after takeoff, flaps up and flaps 10 degrees, over a 50 ft obstacle"
+    ],
+    [
+     "القلاب الأكبر يزيد C_Lmax فتقل سرعة الإقلاع وتقصر مسافة الجري. لكنه يزيد السحب فيقل ميل الصعود. بالسيسنا 172S الاختيار للإقلاع بين وضعين فقط: القلاب مرفوع أو 10 درجات. والوضعان 20 و30 غير معتمدين للإقلاع، فهما للاقتراب والهبوط.",
+     "More flap raises C_Lmax, so the takeoff speed falls and the ground roll gets shorter. But it adds drag, so the climb gradient falls. In the Cessna 172S the takeoff choice is between two settings only: flaps up or 10 degrees. Settings 20 and 30 are not approved for takeoff; they are for approach and landing."
+    ],
+    [
+     "ميل الصعود γ = T/W − C_D/C_L. دليل السيسنا يقول إن قلاب 10 درجات يقلل مسافة الجري والمسافة الكلية فوق عائق 50 قدماً بحوالي 10%، لذلك هو اختيار المدرج القصير. وبعد أن تتجاوز العائق ترفع القلاب ببطء وتسرّع، فيرجع الصعود أفضل.",
+     "The climb gradient is γ = T/W − C_D/C_L. The Cessna's handbook says flaps 10 degrees shorten the ground roll and the total distance over a 50 ft obstacle by about 10%, so it is the choice for a short runway. Once clear of the obstacle you raise the flaps slowly and speed up, and the climb gets better again."
+    ],
+    [
+     "مدرج قصير: قلاب 10",
+     "Short runway: flaps 10"
+    ],
+    [
+     "القلاب مرفوع",
+     "Flaps up"
+    ],
+    [
+     "قلاب 20: غير معتمد",
+     "Flaps 20: not approved"
+    ],
+    [
+     "غير معتمد للإقلاع",
+     "Not approved for takeoff"
+    ],
+    [
+     "الحد للإقلاع 10°",
+     "Takeoff limit 10°"
+    ],
+    [
+     "المسافة ft",
+     "Distance ft"
+    ],
+    [
+     "قلاب 10°",
+     "Flaps 10°"
+    ],
+    [
+     "قلاب 0°",
+     "Flaps 0°"
+    ],
+    [
+     "غير معتمد",
+     "Not approved"
+    ],
+    [
+     "مسافة الجري",
+     "Ground roll"
+    ],
+    [
+     "المسافة حتى ارتفاع 50 قدماً",
+     "Distance to a height of 50 ft"
+    ],
+    [
+     "ميل الصعود (تقديري)",
+     "Climb gradient (estimate)"
+    ],
+    [
+     "توفير قلاب 10 حتى 50 قدماً",
+     "Saved by flaps 10, to 50 ft"
+    ],
+    [
+     "المسافات تقديرية لمدرج جاف عند سطح البحر بلا ريح، وبنفس حساب درس مسافة الإقلاع بهذا الكتاب. السرعات هنا حقيقية، والرقم الملزم بجداول الأداء بالدليل.",
+     "The distances are estimates for a dry runway at sea level with no wind, worked out as in this book's takeoff distance lesson. The speeds here are true airspeeds, and the binding figures are in the handbook's performance tables."
+    ],
+    [
+     "الفرق بميل الصعود صغير بقلاب 10، لذلك يفوز بالمدرج القصير. ومع القلاب الأكبر يكبر السحب بسرعة ويضيع الصعود.",
+     "With flaps 10 the climb gradient changes little, so it wins on a short runway. With more flap the drag grows fast and the climb is lost."
+    ],
+    [
+     "جدول الإقلاع القصير بالدليل محسوب بقلاب 10 درجات: 51 عقدة مؤشرة عند الرفع و56 عند ارتفاع 50 قدماً.",
+     "The handbook's short-field takeoff table is for flaps 10 degrees: 51 knots indicated at lift-off and 56 at a height of 50 ft."
+    ],
+    [
+     "وما أثرها على ميل الصعود بعد الإقلاع؟",
+     "And what does it do to the climb gradient after takeoff?"
+    ],
+    [
+     "اعرض القلابات ومفتاحها",
+     "Show the flaps and their switch"
+    ]
+   ],
+   "pat": [
+    [
+     "مسافة الجري {0} ft",
+     "Ground roll {0} ft"
+    ],
+    [
+     "حتى 50 قدماً {0} ft",
+     "To 50 ft {0} ft"
+    ],
+    [
+     "ميل الصعود {0}%",
+     "Climb gradient {0}%"
+    ],
+    [
+     "سرعة الانهيار {0} kt",
+     "Stall speed {0} kt"
+    ],
+    [
+     "زاوية القلاب {0}°",
+     "Flap angle {0}°"
+    ]
+   ],
+   "old": [
+    "القلاب الأكبر يزيد C_Lmax فتقل سرعة الإقلاع وتقصر مسافة الجري. لكنه يزيد السحب فيقل ميل الصعود بعد تعطل محرك. لا يوجد إعداد 'أفضل' دائماً: على مدرج قصير نختار قلاباً أكبر، وعلى مدرج طويل مع عوائق بعد الإقلاع نختار قلاباً أصغر.",
+    "ميل الصعود بعد المحرك المعطل γ = T_oei/W − C_D/C_L عند V₂ = 1.2 V_s. ويشترط أن يبلغ نحو 2.4% (محركان) أو 3.0% (أربعة محركات) على الأقل. هذا الشرط وطول المدرج هما الحدّان اللذان يختار بينهما القلاب.",
+    "الأرقام المبسطة تظهر الاتجاه: القلاب يقلل V_s لكنه يرفع C_D. معادلات C_Lmax وC_D تقريبية لطائرة نموذجية.",
+    "اختيار القلاب في الواقع يتبع جداول الأداء المعتمدة وحدود الضجيج والمدرج والعوائق.",
+    "وما أثرها على ميل الصعود بمحرك معطل؟"
+   ]
+  },
+  "prf:23": {
+   "en": [
+    [
+     "أنبوب بيتو مسدود بجليد ومؤشر سرعة السيسنا بألوانه، ومنحنى السرعة المؤشرة مع الارتفاع بعد الانسداد",
+     "A pitot tube blocked by ice and the Cessna's airspeed indicator with its colours, and a curve of indicated airspeed against altitude after the blockage"
+    ],
+    [
+     "وعند الهبوط يحدث العكس ويقل المؤشر. أما إذا بقي ثقب التصريف مفتوحاً فيتسرب الضغط المحبوس وينخفض المؤشر نحو الصفر. وبسرعات السيسنا التأثير سريع: انسداد على 3,000 قدم بسرعة 75 عقدة، ثم صعود 1,000 قدم فقط، يجعل المؤشر يقرأ حوالي 160 عقدة، قريباً من الخط الأحمر 163، والطائرة باقية على 75.",
+     "In a descent the opposite happens and the reading falls. If the drain hole stays open, the trapped pressure leaks out and the reading falls towards zero. At the Cessna's speeds the effect is quick: a blockage at 3,000 ft at 75 knots, then a climb of only 1,000 ft, makes the indicator read about 160 knots, close to the red line at 163, while the aircraft is still at 75."
+    ],
+    [
+     "تغيّر الارتفاع بعد الانسداد",
+     "Altitude change since the blockage"
+    ],
+    [
+     "صعود 1,000 قدم",
+     "Climb 1,000 ft"
+    ],
+    [
+     "نزول 150 قدماً",
+     "Descend 150 ft"
+    ],
+    [
+     "نفس الارتفاع",
+     "Same altitude"
+    ],
+    [
+     "أقل من 40 kt",
+     "Below 40 kt"
+    ],
+    [
+     "التصريف مفتوح",
+     "Drain open"
+    ],
+    [
+     "التصريف مسدود",
+     "Drain blocked"
+    ],
+    [
+     "المؤشر ينزل إلى الصفر",
+     "The reading falls to zero"
+    ],
+    [
+     "المؤشرة kt",
+     "Indicated kt"
+    ],
+    [
+     "الصحيحة",
+     "Correct"
+    ],
+    [
+     "الارتفاع الآن",
+     "Altitude now"
+    ],
+    [
+     "تسرّب",
+     "Leaked out"
+    ],
+    [
+     "السرعة الصحيحة",
+     "Correct airspeed"
+    ],
+    [
+     "الحالة النموذجية: أنبوب بيتو مسدود من الخارج وثقب التصريف مسدود أيضاً. تُسخَّن أنابيب بيتو وتُغطّى على الأرض لمنع هذا. بالسيسنا ترفع الغطاء وتفحص الفتحة قبل كل رحلة، وتشغّل تسخين بيتو إذا طرت برطوبة مرئية وجو بارد. والتسخين يحمي الأنبوب فقط: الطيران بجليد معروف ممنوع على هذه الطائرة.",
+     "The model case: the pitot tube is blocked from outside and the drain hole is blocked too. Pitot tubes are heated, and covered on the ground, to prevent this. On the Cessna you take the cover off and check the opening before every flight, and switch the pitot heat on when flying in visible moisture in cold air. The heat protects the tube only: flight into known icing is prohibited for this aircraft."
+    ],
+    [
+     "إذا السرعة ما تتفق مع وضع الأنف والقدرة وصوت الهواء، لا تلاحق المؤشر: ثبّت وضع أنف وقدرة تعرفهما، وتأكد أن تسخين بيتو شغال، واتبع قائمة دليل طائرتك.",
+     "If the airspeed does not agree with the nose attitude, the power and the sound of the air, do not chase the indicator: hold an attitude and a power setting that you know, check that the pitot heat is on, and follow the checklist in your aircraft's handbook."
+    ],
+    [
+     "السرعات محسوبة بضغط الجو المعياري وبجدول معايرة مؤشر السيسنا والقلابات مرفوعة. تحت 48 عقدة ما بالجدول قيم، فالإبرة هناك تقريبية.",
+     "The speeds are worked out with standard atmospheric pressure and the calibration table of the Cessna's indicator with the flaps up. Below 48 knots the table has no values, so the needle there is approximate."
+    ]
+   ],
+   "pat": [
+    [
+     "الضغط المحبوس {0} kPa",
+     "Trapped pressure {0} kPa"
+    ],
+    [
+     "أعلى من الصحيح بـ {0} kt",
+     "Reads {0} kt too high"
+    ],
+    [
+     "أدنى من الصحيح بـ {0} kt",
+     "Reads {0} kt too low"
+    ]
+   ],
+   "old": [
+    "وعند الهبوط يحدث العكس ويقل المؤشر. أما إذا بقي ثقب التصريف مفتوحاً فيتسرب الضغط المحبوس وينخفض المؤشر نحو الصفر. الخطر هنا أن قراءة السرعة تتناقض مع بقية القرائن، فيجب تمييز العطل بالمقارنة بين المصادر واتباع إجراءات السرعة غير الموثوقة.",
+    "الحالة النموذجية: أنبوب بيتو مسدود من الخارج وثقب التصريف مسدود أيضاً. تُسخَّن أنابيب بيتو وتُغطّى على الأرض لمنع هذا.",
+    "عند ظهور اختلاف بين المؤشرات يتبع الطاقم إجراء 'السرعة غير الموثوقة': وضع دفع وميل معروفين بدل الاعتماد على السرعة."
+   ]
+  },
+  "prf:24": {
+   "en": [
+    [
+     "شريط سرعة السيسنا عليه الانهيار وسرعة المناورة ونهاية القوس الأخضر، والطائرة ترفع حملاً أكبر كلما زادت السرعة، ومنحنى VA مع الوزن",
+     "The Cessna's speed strip with the stall, the manoeuvring speed and the end of the green arc, the aircraft pulling a higher load as the speed grows, and a curve of VA against weight"
+    ],
+    [
+     "سرعة المناورة VA هي السرعة التي يصل عندها الجناح إلى انهياره قبل أن يتجاوز الحمل الأقصى المسموح. VA = V_s √n_lim، حيث V_s سرعة الانهيار وn_lim الحد الأقصى لعامل الحمل. للسيسنا 172S بالفئة العادية والقلابات مرفوعة n_lim = 3.8، فتكون VA حوالي 1.95 من سرعة الانهيار. تحتها تؤدي سحبة كاملة واحدة للمقود إلى انهيار الجناح قبل تلف الهيكل.",
+     "The manoeuvring speed VA is the speed at which the wing stalls before it can go past the highest allowed load. VA = V_s √n_lim, where V_s is the stall speed and n_lim is the load factor limit. For the Cessna 172S in the normal category with the flaps up n_lim = 3.8, so VA is about 1.95 times the stall speed. Below it, a single full pull on the yoke stalls the wing before the structure is damaged."
+    ],
+    [
+     "V_s تزداد مع الوزن (V_s ∝ √W)، فتزداد VA مع الوزن أيضاً. لذلك في طائرة خفيفة تكون VA أقل: دليل السيسنا يعطي 105 عقدة مؤشرة بوزن 2,550 رطل، و98 بوزن 2,200، و90 بوزن 1,900. وفي الهواء المضطرب انزل إلى هذه السرعة أو أقل.",
+     "V_s grows with weight (V_s ∝ √W), so VA grows with weight too. That is why VA is lower in a light aircraft: the Cessna's handbook gives 105 knots indicated at 2,550 lb, 98 at 2,200 and 90 at 1,900. In turbulent air slow down to this speed or below."
+    ],
+    [
+     "أقصى وزن 2,550 رطل",
+     "Maximum weight 2,550 lb"
+    ],
+    [
+     "وزن 2,200 رطل",
+     "Weight 2,200 lb"
+    ],
+    [
+     "وزن 1,900 رطل",
+     "Weight 1,900 lb"
+    ],
+    [
+     "مصحّحة kt",
+     "Calibrated kt"
+    ],
+    [
+     "سرعة الانهيار V_s (مصحّحة)",
+     "Stall speed V_s (calibrated)"
+    ],
+    [
+     "سرعة المناورة VA (مصحّحة)",
+     "Manoeuvring speed VA (calibrated)"
+    ],
+    [
+     "VA على المؤشر",
+     "VA on the indicator"
+    ],
+    [
+     "حد الحمل",
+     "Load limit"
+    ],
+    [
+     "4.4 g لوزن 2,200 رطل أو أقل فقط",
+     "4.4 g only at 2,200 lb or less"
+    ],
+    [
+     "النقاط الزرقاء على الرسم أرقام دليل السيسنا 172S. الحساب هنا تقديري ويطلع أعلى منها بعقدة أو عقدتين، والرقم الملزم رقم الدليل.",
+     "The blue dots on the plot are the figures of the Cessna 172S handbook. The calculation here is an estimate and comes out one or two knots higher; the binding figure is the handbook's."
+    ],
+    [
+     "حد 3.8g للفئة العادية. وحد 4.4g لفئة Utility فقط: بوزن 2,200 رطل أو أقل والمقعد الخلفي وحجرة الأمتعة فارغين. وإذا القلابات نازلة ينزل الحد إلى 3.0g.",
+     "The 3.8g limit is for the normal category. The 4.4g limit is for the utility category only: at 2,200 lb or less, with the rear seat and the baggage area empty. With the flaps down the limit falls to 3.0g."
+    ],
+    [
+     "VA = 1.95 V_s عندما n = 3.8 لأن:",
+     "VA = 1.95 V_s when n = 3.8 because:"
+    ],
+    [
+     "1.95 = ماخ",
+     "1.95 = Mach"
+    ]
+   ],
+   "pat": [
+    [
+     "VA عند هذا الوزن {0} kt",
+     "VA at this weight {0} kt"
+    ],
+    [
+     "سحبة كاملة على {0} kt: {1} g",
+     "Full pull at {0} kt: {1} g"
+    ]
+   ],
+   "old": [
+    "سرعة المناورة VA هي السرعة التي يصل عندها الجناح إلى انهياره قبل أن يتجاوز الحمل الأقصى المسموح. VA = V_s √n_lim، حيث V_s سرعة الانهيار وn_lim الحد الأقصى لعامل الحمل (نحو 2.5 g للمدنية الكبيرة). تحتها يؤدي أي تحريك كامل للمقود إلى انهيار الجناح قبل تلف الهيكل.",
+    "V_s تزداد مع الوزن (V_s ∝ √W)، فتزداد VA مع الوزن أيضاً. لذلك في طائرة خفيفة تكون VA أقل. في الاضطراب الشديد تُحدَّد سرعة خاصة للدخول (مثل 280 عقدة أو ماخ 0.76 تقريباً) تختلف عن VA، وهي تعتمد على الإجراء المعتمد.",
+    "V_A مرجع للتصميم، وليست حداً بذاته لكل تحريك للمقود؛ التحريك المنفرد الكامل للدفة ثم عكسه قد يتجاوز أحمال الذيل حتى تحت V_A.",
+    "في الطائرات الكبيرة تُعطى سرعة الاضطراب في الدليل ولا يُعتمد على V_A وحدها.",
+    "VA = 1.58 V_s عندما n = 2.5 لأن:",
+    "1.58 = ماخ"
+   ]
+  },
+  "prf:25": {
+   "en": [
+    [
+     "السيسنا ومدرج من أعلى مع سهام الريح وزاويتها، وسرعة الاقتراب مع الإضافة، ومنحنى سرعة الاقتراب مع قوة الهبّة",
+     "The Cessna and a runway from above with wind arrows and their angle, the approach speed with the additive, and a curve of approach speed against gust strength"
+    ],
+    [
+     "سرعة الاقتراب V_app تساوي سرعة الاقتراب العادية V_ref زائداً إضافة تعوّض تقلب الهبّات. القاعدة الشائعة في الطائرات الخفيفة: أضف نصف الهبّة، أي نصف الفرق بين أقصى الهبّة والريح الثابتة. مثال: ريح 15 عقدة تهب إلى 25، الفرق 10 والإضافة 5، فالاقتراب على 65 يصير 70 عقدة. تحمي هذه الإضافة من هبوط مفاجئ في السرعة عند انقطاع الهبّة.",
+     "The approach speed V_app is the normal approach speed V_ref plus an additive that makes up for the gusts. The common rule in light aircraft: add half the gust, meaning half the difference between the peak gust and the steady wind. Example: wind 15 knots gusting 25, a difference of 10 and an additive of 5, so an approach at 65 becomes 70 knots. The additive protects against a sudden loss of airspeed when a gust drops."
+    ],
+    [
+     "دليل السيسنا 172S يعطي للاقتراب العادي من 60 إلى 70 عقدة مؤشرة بقلاب 30، ومن 65 إلى 75 والقلابات مرفوعة. الريح الأمامية الثابتة تقلل السرعة الأرضية ولا تحتاج إضافة بهذه القاعدة. وللريح الجانبية احسب المركبة V_w sin θ وقارنها بـ15 عقدة، وهي أكبر ريح جانبية جُرّبت بالطائرة، وليست حداً بالدليل. وزيادة السرعة تزيد مسافة الهبوط، لذلك لا نضيف أكثر مما يلزم.",
+     "For a normal approach the Cessna 172S handbook gives 60 to 70 knots indicated with flaps 30, and 65 to 75 with the flaps up. A steady headwind lowers the ground speed and needs no additive under this rule. For a crosswind, work out the component V_w sin θ and compare it with 15 knots, the strongest crosswind demonstrated with the aircraft, which is not a limit in the handbook. More speed means a longer landing distance, so we add no more than needed."
+    ],
+    [
+     "سرعة الاقتراب العادية V_ref",
+     "Normal approach speed V_ref"
+    ],
+    [
+     "ريح 15 تهب إلى 25",
+     "Wind 15 gusting 25"
+    ],
+    [
+     "الاقتراب kt",
+     "Approach kt"
+    ],
+    [
+     "حد القلاب 85",
+     "Flap limit 85"
+    ],
+    [
+     "المركبة الجانبية مع الهبّة",
+     "Crosswind component in the gust"
+    ],
+    [
+     "مقارنة بـ15 عقدة المجرّبة",
+     "Against the demonstrated 15 kt"
+    ],
+    [
+     "أعلى منها",
+     "Above it"
+    ],
+    [
+     "ضمنها",
+     "Within it"
+    ],
+    [
+     "الفرق بين الهبّة والثابتة",
+     "Gust minus steady wind"
+    ],
+    [
+     "الإضافة",
+     "Additive"
+    ],
+    [
+     "السرعة الأرضية (تقريباً)",
+     "Ground speed (approximate)"
+    ],
+    [
+     "زيادة مسافة الهبوط (تقدير)",
+     "Longer landing distance (estimate)"
+    ],
+    [
+     "نصف الهبّة قاعدة تدريب شائعة وليست رقماً من دليل السيسنا، والرقم الملزم ما في دليل طائرتك. الشريط الأخضر على الرسم مدى الاقتراب بقلاب 30 بالدليل (60 إلى 70)، والخط الأحمر أقصى سرعة والقلاب فوق 10 درجات: 85 عقدة مؤشرة.",
+     "Half the gust is a common training rule, not a figure from the Cessna's handbook, and what is binding is your aircraft's handbook. The green band on the plot is the handbook's approach range with flaps 30 (60 to 70), and the red line is the highest speed with the flaps beyond 10 degrees: 85 knots indicated."
+    ],
+    [
+     "إذا الريح قوية أو جانبية يستعمل كثير من الطيارين قلاباً أقل. وإذا المركبة الجانبية أكثر مما تدربت عليه، اختر مدرجاً آخر أو مطاراً آخر.",
+     "In a strong wind or a crosswind many pilots use less flap. If the crosswind component is more than you have trained for, choose another runway or another airport."
+    ],
+    [
+     "السرعة الأرضية هنا سرعة الاقتراب ناقص الريح الأمامية، والفرق بين المؤشرة والحقيقية قرب سطح البحر عقدتان تقريباً وهو مهمل.",
+     "The ground speed here is the approach speed minus the headwind; the difference between indicated and true airspeed near sea level is about two knots and is ignored."
+    ],
+    [
+     "هبّة 25 kt فوق ريح ثابتة 15 kt تضيف إلى V_app:",
+     "A gust of 25 kt over a steady wind of 15 kt adds to V_app:"
+    ],
+    [
+     "الفرق بين الهبّة والثابتة 10، ونصفه 5.",
+     "The gust is 10 above the steady wind, and half of that is 5."
+    ],
+    [
+     "ما أكثر إضافة بهذه القاعدة؟",
+     "What is the most this rule adds?"
+    ],
+    [
+     "نصف الهبّة فقط",
+     "Only half the gust"
+    ],
+    [
+     "كامل سرعة الريح",
+     "The whole wind speed"
+    ],
+    [
+     "كلما أكثر أفضل",
+     "The more the better"
+    ],
+    [
+     "السرعة الزائدة تطيل الطفو فوق المدرج ومسافة الهبوط.",
+     "Extra speed makes the aircraft float longer over the runway and lengthens the landing."
+    ]
+   ],
+   "pat": [
+    [
+     "سرعة الاقتراب {0} kt",
+     "Approach speed {0} kt"
+    ],
+    [
+     "أمامية {0} · جانبية {1} kt",
+     "Head {0} · cross {1} kt"
+    ],
+    [
+     "جانبية مع الهبّة {0} kt",
+     "Crosswind in the gust {0} kt"
+    ]
+   ],
+   "old": [
+    "سرعة الاقتراب V_app تساوي V_ref (1.23 V_s في هيئة الهبوط) زائداً مضافة تعوّض تقلب الرياح. القاعدة الشائعة: نصف مركبة الريح الأمامية الثابتة، زائداً كامل الفرق بين الهبّة والريح الثابتة، بحد أدنى 5 عقد وحد أقصى 20 عقدة. تحمي هذه المضافة من هبوط مفاجئ في السرعة عند انقطاع الهبّة.",
+    "السرعة الأرضية عند الملامسة V_app − المركبة الأمامية. رياح خلفية جانبية تحتاج حساب مركبة الريح الجانبية V_w sin θ لمقارنتها بحدود الطائرة. زيادة السرعة تزيد مسافة الهبوط بنسبة مربع السرعة تقريباً، لذلك لا نضيف أكثر مما يلزم.",
+    "القاعدة هنا مثال شائع؛ كل شركة وطراز له معادلة معتمدة في الدليل. في الاقتراب إلى هبوط بهبّة جانبية يُراعى أيضاً حد الريح الجانبية المسموح.",
+    "السرعة الأرضية الأقل مع الريح الأمامية تقصّر مسافة الهبوط، لكن المضافة تمنع نقص السرعة المؤشرة عند هبة مفاجئة.",
+    "هبّة 32 kt فوق ريح ثابتة 20 kt تضيف إلى V_app:",
+    "12 kt من الهبّة",
+    "كامل الفرق بين الهبّة والثابتة.",
+    "ما الحد الأقصى للمضافة في القاعدة؟",
+    "حتى لا تزداد مسافة الهبوط كثيراً.",
+    "مضافة = max( 5 ، ½ V_w cos θ + (V_gust − V_w) ) ، بحد أقصى 20",
+    "V_app = V_ref + مضافة"
+   ]
+  },
+  "prf:26": {
+   "en": [
+    [
+     "السيسنا على مسار نزول بزاوية 3 درجات مع الارتفاع عند كل ميل بحري، ومنحنى معدل النزول مع السرعة الأرضية لزوايا مختلفة",
+     "The Cessna on a 3-degree descent path with the height at each nautical mile, and a curve of rate of descent against ground speed for different angles"
+    ],
+    [
+     "لمتابعة مسار نزول بزاوية θ بسرعة أرضية G (بالعقدة) يجب أن يكون معدل النزول V/S = G × 101.3 × tan θ قدم/دقيقة. من أجل 3° يكون تقريباً 5.3 × G، وتبسّطها القاعدة الشائعة: ضع معدل النزول = السرعة الأرضية × 5. بالسيسنا على سرعة أرضية 65 عقدة: حوالي 345 قدماً بالدقيقة، والقاعدة تعطي 325.",
+     "To follow a descent path at an angle θ at a ground speed G (in knots), the rate of descent must be V/S = G × 101.3 × tan θ ft per minute. For 3° this is about 5.3 × G, and the common rule makes it simpler: rate of descent = ground speed × 5. In the Cessna at a ground speed of 65 knots: about 345 ft per minute, and the rule gives 325."
+    ],
+    [
+     "كل ميل بحري على الأرض يعادل نزولاً قدره 6076 × tan θ قدماً، أي 318 قدماً لكل ميل عند 3°، ولهذا قاعدة 3 إلى 1 (3 أميال لكل 1000 قدم). عند ريح خلفية تزداد G فيجب زيادة معدل النزول للحفاظ على المسار. مثال: اقتراب على 65 عقدة مع ريح أمامية 10 عقد يعني سرعة أرضية حوالي 55، ومعدل نزول حوالي 290 قدماً بالدقيقة.",
+     "Each nautical mile over the ground is a descent of 6076 × tan θ ft, which is 318 ft per mile at 3°, hence the 3-to-1 rule (3 miles for each 1000 ft). With a tailwind G grows, so the rate of descent must be increased to stay on the path. Example: an approach at 65 knots with a 10-knot headwind means a ground speed of about 55 and a rate of descent of about 290 ft per minute."
+    ],
+    [
+     "بلا ريح",
+     "No wind"
+    ],
+    [
+     "ريح أمامية 10",
+     "Headwind 10"
+    ],
+    [
+     "ريح خلفية 10",
+     "Tailwind 10"
+    ],
+    [
+     "النزول ft/min",
+     "Descent ft/min"
+    ],
+    [
+     "السرعة الأرضية هي الأساس، لا المؤشرة: نفس الاقتراب على 65 عقدة يحتاج معدل نزول أقل مع ريح أمامية وأكثر مع ريح خلفية. وعند ريح تتغير مع الارتفاع يتغير المعدل اللازم.",
+     "Ground speed is what counts, not indicated airspeed: the same approach at 65 knots needs a lower rate of descent with a headwind and a higher one with a tailwind. When the wind changes with height, the rate needed changes too."
+    ],
+    [
+     "قاعدة × 5 تصلح لـ3° فقط. على مسار 4.5° اضرب بحوالي 8.",
+     "The × 5 rule works for 3° only. On a 4.5° path multiply by about 8."
+    ],
+    [
+     "دليل السيسنا يبيّن أنها بلا محرك وقلاباتها مرفوعة تنزلق حوالي 1.5 ميل بحري لكل 1,000 قدم، أي بزاوية 6° تقريباً. فمسار 3° يحتاج قدرة من المحرك طول الاقتراب.",
+     "The Cessna's handbook shows that with no engine and the flaps up it glides about 1.5 nautical miles for each 1,000 ft, an angle of about 6°. So a 3° path needs engine power all the way down."
+    ]
+   ],
+   "pat": [
+    [
+     "معدل النزول {0} ft/min",
+     "Descent rate {0} ft/min"
+    ],
+    [
+     "القاعدة G × 5 = {0} ft/min",
+     "Rule G × 5 = {0} ft/min"
+    ]
+   ],
+   "old": [
+    "لمتابعة مسار نزول بزاوية θ بسرعة أرضية G (بالعقدة) يجب أن يكون معدل النزول V/S = G × 101.3 × tan θ قدم/دقيقة. من أجل 3° يكون تقريباً 5.3 × G، وتبسّطها القاعدة الشائعة: ضع معدل النزول = السرعة الأرضية × 5.",
+    "كل ميل بحري على الأرض يعادل نزولاً قدره 6076 × tan θ قدماً، أي 318 قدماً لكل ميل عند 3°، ولهذا قاعدة 3 إلى 1 (3 أميال لكل 1000 قدم). عند ريح خلفية تزداد G فيجب زيادة معدل النزول للحفاظ على المسار.",
+    "المعدل المحسوب لمسار ثابت في الهواء الساكن. عند ريح تتغير مع الارتفاع يتغير المعدل اللازم.",
+    "سرعة الهبوط الأعلى من V_ref تعني معدل نزول أكبر؛ لذلك تضبط مثبتات الاقتراب في الطائرات الحديثة المعدل تلقائياً.",
+    "الميل لكل NM = 6076 tan θ",
+    "للمسار 3°: V/S ≈ 5.3 G"
+   ]
   }
  }
 }
