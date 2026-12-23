@@ -764,8 +764,8 @@
      "From a warm hangar into the cold"
     ],
     [
-     "الإطار الأمامي",
-     "The nose tyre"
+     "ضغط الإطار الأمامي",
+     "Nose tire pressure"
     ],
     [
      "أعلى من المضبوط: انتظر حتى يبرد",
@@ -825,8 +825,8 @@
      "The Cessna's engine oil goes round from the sump to the pump, the filter and the engine and back; the filter holds the particles, and a curve shows the particle count against time"
     ],
     [
-     "السيسنا ليس فيها نظام هيدروليك بمضخة ومرشح: السائل الهيدروليكي فيها للفرامل ودعامة العجلة الأمامية فقط. السائل الذي يدور ويُرشَّح هو زيت المحرك، والقاعدة نفسها. تقاس كفاءة المرشح بنسبة بيتا β = عدد الجسيمات قبل المرشح ÷ بعده (لحجم محدد)، والكفاءة η = 1 − 1/β: فـ β = 2 يعني 50% و β = 100 يعني 99% و β = 1000 يعني 99.9%.",
-     "The Cessna has no hydraulic system with a pump and a filter: its hydraulic fluid is only for the brakes and the nose gear strut. The fluid that goes round and is filtered is the engine oil, and the rule is the same. A filter is rated by its beta ratio β = the number of particles before the filter ÷ after it (for a given size), and the efficiency is η = 1 − 1/β: β = 2 means 50%, β = 100 means 99% and β = 1000 means 99.9%."
+     "السيسنا ليس فيها نظام هيدروليك بمضخة ومرشح: السائل الهيدروليكي فيها للفرامل ودعامة العجلة الأمامية فقط. السائل الذي يدور ويُرشَّح هو زيت المحرك، والقاعدة نفسها. تقاس كفاءة المرشح بنسبة بيتا β = عدد الجسيمات قبل المرشح ÷ بعده (لحجم محدد)، والكفاءة η = 1 − 1/β: فـ β=2 يعني 50% وβ=100 يعني 99% وβ=1000 يعني 99.9%.",
+     "The Cessna has no hydraulic system with a pump and a filter: its hydraulic fluid is only for the brakes and the nose gear strut. The fluid that goes round and is filtered is the engine oil, and the rule is the same. A filter is rated by its beta ratio β = the number of particles before the filter ÷ after it (for a given size), and the efficiency is η = 1 − 1/β: β=2 means 50%, β=100 means 99% and β=1000 means 99.9%."
     ],
     [
      "مرشح السيسنا كامل التدفق: كل الزيت الخارج من المضخة يمر به قبل أجزاء المحرك. تدخل الجسيمات بمعدل ثابت من بلى المحرك، ويمر الزيت بمعدل Q عبر المرشح، فيستقر التركيز عند C = معدل_الدخول / (Q · η). السعة 9 كوارت: 8 في الحوض وواحد في المرشح، فيمر الزيت كله بالمرشح مرة كل نصف دقيقة تقريباً في هذا المثال. ورمز ISO 4406 مقياس عام لنظافة السوائل (الرمز 14 يقارب 80–160 جسيماً/mL للأكبر من 4 µm).",
@@ -917,8 +917,8 @@
      "The Cessna's propeller is two blades that turn with their spinner at engine speed. If one side is heavier than the other it makes a centrifugal force F = m e ω² that shakes the engine and the cabin. We express this as the imbalance U = m e (in g·mm). To remove it we add a balance weight whose vector is T = m_t · r_t at a suitable angle, and the result is R = U + T (a vector sum)."
     ],
     [
-     "الحل المثالي: وزن مساوٍ في العزم ومعاكس بزاوية 180°: m_t · r_t = U وزاوية T = زاوية U + 180°. يُثبَّت الوزن على حاجز المخروط الخلفي في المواضع التي يسمح بها الصانع. نقيس الاهتزاز، ونضيف وزناً، ونقيس التغيير، ثم نصحح الزاوية والمقدار. والقوة تتناسب مع مربع الدوران: من 1,200 إلى 2,400 دورة بالدقيقة تصير أربعة أضعاف.",
-     "The ideal solution is a weight with the same moment on the opposite side, 180° away: m_t · r_t = U and angle of T = angle of U + 180°. The weight is fixed to the rear bulkhead of the spinner, in the places its maker allows. We measure the vibration, add a weight, measure the change, then correct the angle and the amount. The force goes with the square of the rotation: from 1,200 to 2,400 revolutions per minute it becomes four times as large."
+     "الحل المثالي: وزن عزمه m_t · r_t يساوي U، في الجهة المقابلة تماماً، أي بعد نصف دورة من الجهة الثقيلة. يُثبَّت الوزن على حاجز المخروط الخلفي في المواضع التي يسمح بها الصانع. نقيس الاهتزاز، ونضيف وزناً، ونقيس التغيير، ثم نصحح الزاوية والمقدار. والقوة تتناسب مع مربع الدوران: من 1,200 إلى 2,400 دورة بالدقيقة تصير أربعة أضعاف.",
+     "The ideal solution is a weight whose moment m_t · r_t equals U, exactly on the opposite side, half a turn from the heavy side. The weight is fixed to the rear bulkhead of the spinner, in the places its maker allows. We measure the vibration, add a weight, measure the change, then correct the angle and the amount. The force goes with the square of the rotation: from 1,200 to 2,400 revolutions per minute it becomes four times as large."
     ],
     [
      "الوزن في الجهة الخطأ",
@@ -1029,12 +1029,12 @@
      "The Cessna on three scales under the nose wheel and the two main wheels, with the centre of gravity worked out from the loads against the wing chord, and a curve of the centre of gravity against the nose wheel load"
     ],
     [
-     "لمعرفة الوزن الفارغ ومركز ثقله تُوزَن السيسنا على ثلاثة موازين: تحت العجلة الأمامية وتحت كل عجلة رئيسية. الوزن الكلي W = W_أمامي + W_يسار + W_يمين. وعزوم الأحمال تعطي موضع مركز الثقل خلف المرجع، وهو أسفل الوجه الأمامي للجدار الناري: x_cg = A − W_أمامي · B / W، حيث A بُعد العجلتين الرئيسيتين خلف المرجع، وB المسافة بين العجلة الأمامية والرئيسيتين.",
-     "To know the empty weight and its centre of gravity, the Cessna is weighed on three scales: one under the nose wheel and one under each main wheel. The total weight is W = W_nose + W_left + W_right. The moments of the loads give the place of the centre of gravity behind the datum, which is the lower front face of the firewall: x_cg = A − W_nose · B / W, where A is how far the main wheels are behind the datum and B the distance between the nose wheel and the main wheels."
+     "لمعرفة الوزن الفارغ ومركز ثقله تُوزَن السيسنا على ثلاثة موازين: تحت العجلة الأمامية وتحت كل عجلة رئيسية. الوزن الكلي هو مجموع القراءات الثلاث. وعزوم الأحمال تعطي موضع مركز الثقل خلف المرجع، وهو أسفل الوجه الأمامي للجدار الناري: x_cg = A − W_N · B / W، حيث W_N حمل العجلة الأمامية وA بُعد العجلتين الرئيسيتين خلف المرجع، وB المسافة بين العجلة الأمامية والرئيسيتين.",
+     "To know the empty weight and its centre of gravity, the Cessna is weighed on three scales: one under the nose wheel and one under each main wheel. The total weight is the sum of the three readings. The moments of the loads give the place of the centre of gravity behind the datum, which is the lower front face of the firewall: x_cg = A − W_N · B / W, where W_N is the load on the nose wheel, A is how far the main wheels are behind the datum and B the distance between the nose wheel and the main wheels."
     ],
     [
-     "كل المسافات تُقاس من المرجع نفسه، وإلا كان الناتج خطأً. بعدها يُحوَّل x_cg إلى نسبة من الوتر الهوائي الوسطي MAC: CG% = (x_cg − x_LEMAC) / MAC. وتر السيسنا يبدأ 25.9 إنشاً خلف المرجع وطوله 58.8 إنشاً. توزن الطائرة في حظيرة مغلقة، مستوية، والفرامل محررة، والوقود مُصرَّف، والزيت كامل، والقلابات مرفوعة. وفرق كبير بين الرئيسيتين يدل على ميل جانبي أو خطأ قراءة.",
-     "All the distances are measured from the same datum, or the result is wrong. Then x_cg is turned into a percentage of the mean aerodynamic chord MAC: CG% = (x_cg − x_LEMAC) / MAC. The Cessna's chord begins 25.9 inches behind the datum and is 58.8 inches long. The aircraft is weighed in a closed hangar, level, with the brakes released, the fuel drained, the oil full and the flaps up. A large difference between the two main wheels points to a sideways lean or a reading error."
+     "كل المسافات تُقاس من المرجع نفسه، وإلا كان الناتج خطأً. بعدها يُحوَّل x_cg إلى نسبة من الوتر الهوائي الوسطي (MAC): تُطرح منه بداية الوتر ثم يُقسم على طوله. وتر السيسنا يبدأ 25.9 إنشاً خلف المرجع وطوله 58.8 إنشاً. توزن الطائرة في حظيرة مغلقة، مستوية، والفرامل محررة، والوقود مُصرَّف، والزيت كامل، والقلابات مرفوعة. وفرق كبير بين الرئيسيتين يدل على ميل جانبي أو خطأ قراءة.",
+     "All the distances are measured from the same datum, or the result is wrong. Then x_cg is turned into a percentage of the mean aerodynamic chord (MAC): the start of the chord is taken away from it, then it is divided by the length of the chord. The Cessna's chord begins 25.9 inches behind the datum and is 58.8 inches long. The aircraft is weighed in a closed hangar, level, with the brakes released, the fuel drained, the oil full and the flaps up. A large difference between the two main wheels points to a sideways lean or a reading error."
     ],
     [
      "A: الرئيسيتان خلف المرجع",
@@ -1065,8 +1065,8 @@
      "Behind the aft limit"
     ],
     [
-     "ضمن الحدود",
-     "Within the limits"
+     "المركز ضمن الحدود",
+     "Centre within the limits"
     ],
     [
      "الأمامية",
@@ -1137,8 +1137,8 @@
      "A fibreglass panel with a patch joined on a sloping scarf, and a curve of the shear stress in the bond against the scarf ratio"
     ],
     [
-     "أغطية عجلات السيسنا وأطراف جناحها في الغالب من ألياف زجاجية، وهي أجزاء لا تحمل هيكل الطائرة. لإصلاح شق فيها تُزال المنطقة التالفة وتُصنفر حافتها بميل متدرج (scarf)، ثم تُلصق طبقات جديدة بالميل نفسه. حين يعمل اللوح بإجهاد σ، تتوزع القوة على سطح اللصق المائل بزاوية θ: إجهاد القص τ = σ sin θ cos θ والعمودي σ_n = σ sin² θ، حيث tan θ = 1/n لنسبة شطف 1:n.",
-     "The Cessna's wheel fairings and wing tips are mostly fibreglass, and they do not carry the structure of the aircraft. To repair a crack in one, the damaged area is removed and its edge is sanded to a gradual slope (a scarf), then new layers are bonded with the same slope. When the panel works at a stress σ, the force spreads over the bond surface sloped at an angle θ: the shear stress is τ = σ sin θ cos θ and the normal stress σ_n = σ sin² θ, where tan θ = 1/n for a scarf ratio 1:n."
+     "أغطية عجلات السيسنا وأطراف جناحها في الغالب من ألياف زجاجية، وهي أجزاء لا تحمل هيكل الطائرة. لإصلاح شق فيها تُزال المنطقة التالفة وتُصنفر حافتها بميل متدرج (scarf)، ثم تُلصق طبقات جديدة بالميل نفسه. حين يعمل اللوح بإجهاد σ، تتوزع القوة على سطح اللصق المائل بزاوية θ: قص τ يزحلق الوجهين أحدهما على الآخر، وإجهاد عمودي σ_n يباعد بينهما. ونسبة الشطف n هي طول الميل مقسوماً على سماكة اللوح.",
+     "The Cessna's wheel fairings and wing tips are mostly fibreglass, and they do not carry the structure of the aircraft. To repair a crack in one, the damaged area is removed and its edge is sanded to a gradual slope (a scarf), then new layers are bonded with the same slope. When the panel works at a stress σ, the force spreads over the bond surface sloped at an angle θ: a shear τ that slides the two faces over each other, and a normal stress σ_n that pulls them apart. The scarf ratio n is the length of the slope divided by the thickness of the panel."
     ],
     [
      "كلما كبرت n (أشد تدرجاً) قلّ إجهاد القص على اللاصق، لكن المنطقة المصنفرة أكبر (الطول = n × السماكة لكل جانب). المرجع العام AC 43.13-1B يذكر للثقوب الصغيرة شطفاً بنحو 50 ضعف سماكة طبقة الوجه. إجهاد الغطاء قليل، فحساب القص وحده يقبل شطفاً أقصر بكثير. لكن هذا الحساب لا يرى التقشير وتركّز الإجهاد عند الحافة، لذلك يُتبع الدليل أو المرجع لا الحساب.",
@@ -1204,6 +1204,416 @@
     "كلما كبرت n (أشد تدرجاً) قلّ إجهاد القص على اللاصق، لكن المنطقة المزالة أكبر (الطول = n × السماكة لكل جانب). تُختار نسبة شائعة 1:20 إلى 1:30 بحسب الاعتبارات الهيكلية. وإن كان القص يتجاوز مقاومة اللاصق فالإصلاح غير مقبول بتلك النسبة.",
     "نموذج مبسط لوصلة لاصقة تحت إجهاد منتظم. وصلات المركّبات الحقيقية تحتاج تحليلاً للتدرج والإجهاد التقشيري، وتُنفَّذ وفق دليل الإصلاح المعتمد.",
     "الإصلاح يتطلب عملية معالجة (cure) بحرارة وضغط مضبوطين وفحصاً بعدها بالموجات فوق الصوتية."
+   ]
+  },
+  "mnt:21": {
+   "en": [
+    [
+     "خط من مانع التسرب على وصلة في خزان جناح السيسنا يتصلب مع الزمن، ومنحنى زمن التصلب مع الحرارة",
+     "A bead of sealant on a seam of the Cessna's wing tank curing with time, and a curve of the curing time against temperature"
+    ],
+    [
+     "خزان وقود السيسنا جزء من الجناح نفسه: 28 غالوناً في كل جناح، ووصلاته مختومة بمانع تسرب. المانع يتصلب بتفاعل كيميائي يتسارع مع الحرارة. قاعدة عامة: يتضاعف معدل التفاعل لكل ارتفاع 10 °C تقريباً (Q₁₀ ≈ 2). فإذا عرفت زمن زوال اللزوجة السطحية عند 25 °C، وهو t₂₅، حسبت الزمن عند أي حرارة T بالمعادلة الأولى.",
+     "The Cessna's fuel tank is part of the wing itself: 28 gallons in each wing, and its seams are closed with sealant. The sealant cures by a chemical reaction that speeds up with heat. A general rule: the rate of the reaction doubles for about every 10 °C of rise (Q₁₀ ≈ 2). So if you know the time t₂₅ after which the surface stops being tacky at 25 °C, the first equation gives the time at any temperature T."
+    ],
+    [
+     "مثالنا ختم وصلة خزان في حظيرة حرارتها 15 °C: يطول الانتظار إلى الضعف. وفي يوم حار يقصر، ويقصر معه زمن العمل المتاح قبل أن يتصلب المانع. لذلك تُسجَّل حرارة المكان وتُتبع جداول صانع المنتج، ولا يُملأ الخزان بالوقود قبل اكتمال التصلب وفحص التسرب.",
+     "Our example is sealing a tank seam in a hangar at 15 °C: the wait doubles. On a hot day it is shorter, and so is the working time you have before the sealant sets. So the temperature of the place is recorded and the tables of the product's maker are followed, and the tank is not filled with fuel before the cure is complete and the leak check is done."
+    ],
+    [
+     "حظيرة باردة",
+     "Cold hangar"
+    ],
+    [
+     "جهة الوقود",
+     "Fuel side"
+    ],
+    [
+     "المعادلة تقريب لقاعدة Q₁₀، والأزمنة هنا أمثلة للتدريب. ورقة بيانات المنتج تعطي زمن العمل وزمن التصلب وحدود الحرارة والرطوبة، ونوع المانع من دليل الطائرة.",
+     "The equation is an approximation of the Q₁₀ rule, and the times here are training examples. The product's data sheet gives the working time, the curing time and the limits of temperature and humidity, and the kind of sealant comes from the aircraft's manual."
+    ],
+    [
+     "قبل فتح الخزان يُصرَّف الوقود ويُهوّى الخزان وتؤرَّض الطائرة. وبخار الوقود يشتعل: لا لهب ولا مدفأة ولا مسدس حراري لتسريع التصلب إلا بما يسمح به الدليل.",
+     "Before a tank is opened, the fuel is drained, the tank is ventilated and the aircraft is grounded electrically. Fuel vapour burns: no flame, heater or heat gun to speed up the cure, except what the manual allows."
+    ],
+    [
+     "اعرض خزان الوقود في الجناح",
+     "Show the fuel tank in the wing"
+    ]
+   ],
+   "pat": [
+    [
+     "السطحي بعد {0} h",
+     "Surface after {0} h"
+    ],
+    [
+     "الكامل بعد {0} h",
+     "Full after {0} h"
+    ]
+   ],
+   "old": [
+    "مانع التسرب يتصلب بتفاعل كيميائي يتسارع مع الحرارة. قاعدة عامة: يتضاعف معدل التفاعل لكل ارتفاع 10 °C تقريباً (Q₁₀ ≈ 2). فإذا كان زمن زوال اللزوجة السطحية عند 25 °C هو t₂₅ فإن t(T) = t₂₅ · Q^((25 − T)/10).",
+    "في الورشة الباردة يطول الانتظار كثيراً، وفي الحارة يقصر ويقل زمن العمل المتاح قبل أن يتصلب المانع. لذلك تُسجَّل حرارة الورشة وتُتبع جداول المصنّع للمنتج المحدد. التسريع بالتسخين يجب أن يكون ضمن الحدود المعتمدة وإلا تفسد الخواص.",
+    "المعادلة تقريب لقاعدة Q₁₀، ولا تغني عن ورقة بيانات المنتج التي تعطي زمن العمل وزمن التصلب وحدود الحرارة والرطوبة."
+   ]
+  },
+  "mnt:22": {
+   "en": [
+    [
+     "السيسنا وطبقات الطلاء على جلدها بسماكة محددة وكتلة الطلاء الكلية، ومنحنى الوقود السنوي الإضافي مع سماكة الطلاء",
+     "The Cessna and the layers of paint on its skin with a given thickness and the total mass of the paint, and a curve of the extra fuel per year against the paint thickness"
+    ],
+    [
+     "الطلاء يضيف وزناً: الكتلة m = مساحة الجلد × سماكة الطلاء الجاف × كثافته. قائمة معدات السيسنا تذكر وزن طلائها: 19.2 رطلاً، أي نحو 8.7 كغم. وفي هذا المثال مساحة 70 m² وسماكة 90 µm وكثافة 1.4 g/cm³، وهي تقديرات تعطي وزناً قريباً من ذلك. لا يبدو كثيراً لكنه يُحمل في كل رحلة.",
+     "Paint adds weight: the mass is m = skin area × dry paint thickness × its density. The Cessna's equipment list gives the weight of its paint: 19.2 lb, about 8.7 kg. This example has an area of 70 m², a thickness of 90 µm and a density of 1.4 g/cm³, estimates that give a weight close to that. It does not look like much, but it is carried on every flight."
+    ],
+    [
+     "الكلفة الأولى حمولة: عند الوزن الأقصى يأخذ كل رطل طلاء مكان رطل من الحمولة المفيدة (895 رطلاً)، و19 رطلاً تعادل نحو 3 غالونات وقود تبقى على الأرض. والكلفة الثانية وقود: الوزن الزائد يزيد المقاومة قليلاً، فتحرق السيسنا في الساعة نحو 0.8% من ذلك الوزن وقوداً (تقديرنا). لذلك يُزال الطلاء القديم قبل الجديد ولا تتراكم الطبقات، دون المساس بالحماية من التآكل.",
+     "The first cost is load: at the maximum weight every pound of paint takes the place of a pound of the useful load (895 lb), and 19 lb is about 3 gallons of fuel left on the ground. The second cost is fuel: the extra weight adds a little drag, so in an hour the Cessna burns about 0.8% of that weight as fuel (our estimate). So the old paint is removed before the new one and the layers do not pile up, without giving up the protection against corrosion."
+    ],
+    [
+     "مساحة الطلاء (تقدير)",
+     "Painted area (estimate)"
+    ],
+    [
+     "سعر الغالون (مثال)",
+     "Price of a gallon (example)"
+    ],
+    [
+     "طلاء جديد فوق القديم",
+     "New paint over the old"
+    ],
+    [
+     "الأساس",
+     "Primer"
+    ],
+    [
+     "اللون",
+     "Colour"
+    ],
+    [
+     "الجلد",
+     "Skin"
+    ],
+    [
+     "بل أربع مرات",
+     "No, four times"
+    ],
+    [
+     "وقود السنة gal",
+     "Fuel per year gal"
+    ],
+    [
+     "نسبة من الحمولة المفيدة",
+     "Share of the useful load"
+    ],
+    [
+     "وقود يبقى على الأرض عند الوزن الأقصى",
+     "Fuel left on the ground at maximum weight"
+    ],
+    [
+     "نسبة الحمولة = m / 895 lb",
+     "Share of the load = m / 895 lb"
+    ],
+    [
+     "الأرقام تقريبية ومبسطة: توزيع السماكة غير منتظم، والمساحة والكثافة والسعر أمثلة. نظام الطلاء وسماكته من دليل الطائرة وتعليمات صانع الطلاء.",
+     "The numbers are approximate and simplified: the thickness is not even, and the area, the density and the price are examples. The paint system and its thickness come from the aircraft's manual and the instructions of the paint maker."
+    ],
+    [
+     "بعد طلاء الجنيحات والرافع والدفة يُفحص توازنها: وزن صغير خلف المفصل قد يسبب الرفرفة. لا تُضاف طبقات أكثر مما وضعه الصانع أول مرة.",
+     "After the ailerons, the elevator and the rudder are painted, their balance is checked: a small weight behind the hinge can cause flutter. No more coats are added than the maker first applied."
+    ],
+    [
+     "يُحدَّث سجل الوزن والتوازن بعد الطلاء: ذراع الطلاء في الدليل 95.4 إنشاً خلف المرجع، أي خلف مركز ثقل الطائرة، فالطلاء الزائد يحرك المركز إلى الخلف.",
+     "The weight and balance record is updated after painting: the arm of the paint in the manual is 95.4 inches behind the datum, which is behind the aircraft's centre of gravity, so extra paint moves the centre aft."
+    ],
+    [
+     "لماذا يهم وزن 9 kg رغم صغره؟",
+     "Why do 9 kg matter although they are little?"
+    ],
+    [
+     "يأخذ من حمولة كل رحلة، والأثر تراكمي.",
+     "It takes from the load of every flight, and the effect adds up."
+    ],
+    [
+     "اعرض جلد الجناح والجنيح والرافع",
+     "Show the wing skin, aileron and elevator"
+    ]
+   ],
+   "pat": [
+    [
+     "كتلة الطلاء {0} kg",
+     "Paint mass {0} kg"
+    ],
+    [
+     "من الحمولة المفيدة {0} %",
+     "Of the useful load {0} %"
+    ],
+    [
+     "وقود يبقى على الأرض {0} gal",
+     "Fuel left on the ground {0} gal"
+    ],
+    [
+     "وقود إضافي بالسنة {0} gal",
+     "Extra fuel per year {0} gal"
+    ]
+   ],
+   "old": [
+    "الطلاء يضيف وزناً: الكتلة m = مساحة الجلد × سماكة الطلاء الجاف × كثافته. طائرة ممرّ واحد بسطح 900 m² وسماكة 100 µm وكثافة 1.4 g/cm³ تحمل نحو 126 كغم من الطلاء. لا يبدو كثيراً لكنه يُحمل في كل رحلة.",
+    "الوزن الإضافي يحرق وقوداً إضافياً بنسبة تقارب 3–4% من وزنه لكل ساعة طيران. وعلى ساعات التشغيل في السنة يصبح الأثر آلاف الكيلوغرامات وتكلفة وانبعاثات. لذلك تهتم الشركات بتخفيف طبقات الطلاء أو اختيار مواد أخف، دون المساس بالحماية من التآكل.",
+    "الأرقام تقريبية ومبسطة: توزيع السماكة غير منتظم، وطبقات الطلاء تختلف بحسب النظام. سماكة الطلاء المعتمدة تُحدد في دليل التشطيب لحماية السطح.",
+    "الأثر يصبح أكبر في الطائرات الكبيرة ذات الأسطح الواسعة.",
+    "لماذا يهم 126 kg رغم صغره؟",
+    "الأثر تراكمي.",
+    "CO₂ ≈ 3.16 × الوقود"
+   ]
+  },
+  "mnt:23": {
+   "en": [
+    [
+     "خط فرملة السيسنا من الأسطوانة الرئيسية إلى المكبح القرصي ومقياس ضغط يهبط مع الزمن وقطرات تسرب، ومنحنى معدل التسرب مع هبوط الضغط",
+     "The Cessna's brake line from the master cylinder to the disc brake, with a pressure gauge that falls with time and leaking drops, and a curve of the leak rate against the pressure drop"
+    ],
+    [
+     "السيسنا ليس فيها نظام هيدروليك كبير: السائل فيها للفرامل ودعامة العجلة الأمامية فقط. وخط الفرملة نظام مغلق صغير. إذا احتُجز الضغط فيه وهبط خلال مدة، يمكن تقدير حجم السائل الذي تسرب: السائل شبه غير قابل للانضغاط، فهبوط الضغط Δp مع حجم V يعني فقد حجم ΔV = V · Δp / B حيث B معامل الانضغاط الحجمي للسائل (نحو 1500 MPa).",
+     "The Cessna has no large hydraulic system: its fluid is only for the brakes and the nose gear strut. The brake line is a small closed system. If pressure is held in it and falls over a period, the volume of fluid that leaked can be estimated: the fluid can hardly be compressed, so a pressure drop Δp in a volume V means a lost volume ΔV = V · Δp / B, where B is the bulk modulus of the fluid (about 1500 MPa)."
+    ],
+    [
+     "لذلك تكفي قطرة واحدة لتُنزل ضغط خط صغير عدة bar. والهواء المحبوس يخفض B الفعلي كثيراً (المعادلة الثانية، وα نسبة الهواء من الحجم)، فيصير الهبوط نفسه يعني تسرباً أكبر. والهواء ينضغط تحت القدم فتصبح الدواسة إسفنجية، وعلاجه تنفيس الفرملة حتى يخرج سائل بلا فقاعات. ونقطة كل ثانية من التسرب تعادل نحو 4.3 لتر في اليوم.",
+     "So a single drop is enough to lower the pressure of a small line by several bar. Trapped air lowers the effective B a lot (the second equation, where α is the share of air in the volume), and the same drop in pressure then means a larger leak. Air is squeezed under the foot and the pedal feels spongy; the cure is to bleed the brake until the fluid comes out without bubbles. A leak of one drop every second is about 4.3 litres a day."
+    ],
+    [
+     "حجم خط الفرملة (مثال)",
+     "Brake line volume (example)"
+    ],
+    [
+     "الضغط المحتجز (مثال)",
+     "Held pressure (example)"
+    ],
+    [
+     "أسطوانة الدواسة",
+     "Pedal cylinder"
+    ],
+    [
+     "المكبح",
+     "Brake"
+    ],
+    [
+     "قطرة واحدة من هذا الخط:",
+     "One drop from this line"
+    ],
+    [
+     "تُنزل الضغط كله",
+     "takes all the pressure"
+    ],
+    [
+     "القطرات",
+     "Drops"
+    ],
+    [
+     "الحجم المتسرب",
+     "Leaked volume"
+    ],
+    [
+     "التسرب mL باليوم",
+     "Leak mL per day"
+    ],
+    [
+     "قطرة واحدة تُنزل الضغط",
+     "One drop lowers the pressure by"
+    ],
+    [
+     "الهواء المحبوس وتغيّر الحرارة يعطيان هبوط ضغط ظاهرياً دون تسرب حقيقي: السائل الذي سخن بالفرملة ينكمش حين يبرد. لذلك تُجرى القياسات بعد استقرار الحرارة وتفريغ الهواء.",
+     "Trapped air and a change of temperature give an apparent pressure drop with no real leak: fluid heated by braking shrinks as it cools. So the measurements are made after the temperature has settled and the air has been bled."
+    ],
+    [
+     "نقطة السائل تساوي نحو 0.05 mL تقريباً. وحجم الخط وضغطه وB هنا أمثلة: دليل معلومات السيسنا لا يعطيها.",
+     "A drop of fluid is about 0.05 mL. The volume of the line, its pressure and B are examples here: the Cessna's information manual does not give them."
+    ],
+    [
+     "السائل الذي يذكره الدليل للفرامل بمواصفة MIL-H-5606، ولا يُضاف غيره إلا بما يسمح به دليل الصيانة. وأي سائل عند المكبح أو على أرضية المقصورة تحت الدواسات يعني: لا طيران قبل أن تراه الصيانة.",
+     "The fluid the manual gives for the brakes is to the specification MIL-H-5606, and no other is added unless the maintenance manual allows it. Any fluid at the brake or on the cabin floor under the pedals means: no flight before maintenance has seen it."
+    ],
+    [
+     "اعرض أسطوانة الفرملة والمكبح",
+     "Show the brake cylinder and brake"
+    ]
+   ],
+   "pat": [
+    [
+     "نقطة كل {0} min",
+     "One drop every {0} min"
+    ],
+    [
+     "نقطة كل {0} h",
+     "One drop every {0} h"
+    ],
+    [
+     "{0} نقطة/min",
+     "{0} drops/min"
+    ],
+    [
+     "تُنزل الضغط {0} bar",
+     "takes {0} bar off the pressure"
+    ]
+   ],
+   "old": [
+    "إذا عُزل نظام هيدروليكي وهبط ضغطه خلال مدة، يمكن تقدير حجم السائل الذي تسرب: السائل شبه غير قابل للانضغاط، فهبوط الضغط Δp مع حجم V يعني فقد حجم ΔV = V · Δp / B حيث B معامل الانضغاط الحجمي للسائل (نحو 1500 MPa).",
+    "وجود هواء محبوس يخفض B الفعلي: 1/B_eff = 1/B + α/p حيث α نسبة الحجم الهوائي، فيعطي الهواء قراءة تسرب أكبر لنفس الهبوط. يقارن الفني معدل التسرب (mL/min) بحدود دليل الصيانة، ويحدد مصدره بعزل أجزاء النظام. نقطة كل ثانية من التسرب تعادل نحو 3 لتر في اليوم.",
+    "الهواء المحبوس والتمدد الحراري للسائل يعطيان هبوط ضغط ظاهري دون تسرب حقيقي؛ لذلك تُجرى القياسات بعد استقرار الحرارة وتفريغ الهواء.",
+    "نقطة السائل تساوي نحو 0.05 mL تقريباً؛ الرقم تقريبي لتقدير الحجم."
+   ]
+  },
+  "mnt:24": {
+   "en": [
+    [
+     "مقطع في جلد جناح السيسنا فيه حفرة تآكل تتعمق مع الزمن، ومنحنى عمق الحفرة مع الزمن مع نقطتي قياس وحد القبول",
+     "A section of the Cessna's wing skin with a corrosion pit that deepens with time, and a curve of the pit depth against time with two measured points and the acceptance limit"
+    ],
+    [
+     "جلد جناح السيسنا صفائح ألمنيوم رقيقة، والرطوبة تحت الطلاء وعند الوصلات تبدأ فيه حفراً صغيرة. عمق الحفر التآكلية لا ينمو خطياً بل يتباطأ غالباً مع تكوّن نواتج التآكل: d = k tⁿ مع n أقل من 1 في كثير من الحالات. بقياسين لعمق الحفرة d₁ عند t₁ وd₂ عند t₂ نقدّر n ثم k.",
+     "The Cessna's wing skin is thin aluminium sheet, and moisture under the paint and at the joints starts small pits in it. The depth of corrosion pits does not grow in a straight line; it usually slows down as corrosion products build up: d = k tⁿ, with n less than 1 in many cases. With two measurements of the pit, d₁ at t₁ and d₂ at t₂, we estimate n and then k."
+    ],
+    [
+     "ثم نتنبأ بالزمن t_lim الذي يبلغ عنده العمق حد القبول d_lim (المعادلة الأخيرة). يبيّن هذا كم الأمر مستعجل ومتى يُعاد الفحص. لكنه لا يعني ترك التآكل سنوات: ما تجده منه يُزال كله، وتُقاس السماكة الباقية وتُقارن بحد دليل الطائرة، ثم يُحمى السطح ويُطلى.",
+     "Then we predict the time t_lim at which the depth reaches the acceptance limit d_lim (the last equation). This shows how urgent the matter is and when to inspect again. It does not mean leaving corrosion for years: what you find is removed completely, the remaining thickness is measured and compared with the limit in the aircraft's manual, then the surface is protected and painted."
+    ],
+    [
+     "حد القبول (مثال)",
+     "Acceptance limit (example)"
+    ],
+    [
+     "جلد الجناح",
+     "Wing skin"
+    ],
+    [
+     "يبقى ثابتاً",
+     "Stays constant"
+    ],
+    [
+     "نوع النمو",
+     "Kind of growth"
+    ],
+    [
+     "الطلاء",
+     "Paint"
+    ],
+    [
+     "تجاوزت الحد: يُصلَح الآن",
+     "Past the limit: repair it now"
+    ],
+    [
+     "لا تبلغ الحد خلال 99 سنة",
+     "Not at the limit in 99 years"
+    ],
+    [
+     "أكثر من 99 سنة",
+     "More than 99 years"
+    ],
+    [
+     "نموذج قانون القوة يصلح لنمو الحفرة الواحدة في ظروف ثابتة؛ البيئة المتغيرة وتجديد الطلاء تغيران المعدل. والقياسان والحد هنا أمثلة، لا أرقام جلد السيسنا.",
+     "The power law model fits the growth of a single pit in steady conditions; a changing environment and new paint change the rate. The two measurements and the limit here are examples, not numbers of the Cessna's skin."
+    ],
+    [
+     "حدود القبول وإجراءات الإصلاح من دليل صيانة الطائرة لكل جزء. ما لا يذكره الدليل يُسأل عنه الصانع.",
+     "The acceptance limits and the repair procedures come from the aircraft's maintenance manual for each part. What the manual does not cover is asked of the maker."
+    ],
+    [
+     "علامات تحت الطلاء: انتفاخ أو مسحوق أبيض، خصوصاً عند الوصلات المتراكبة وحول الخزان. فتحات تصريف مفتوحة وطائرة نظيفة تبطئ التآكل.",
+     "Signs under the paint: blisters or white powder, above all at lap joints and around the tank. Open drain holes and a clean aircraft slow corrosion down."
+    ],
+    [
+     "اعرض جلد الجناح على الطائرة",
+     "Show the wing skin on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "تبلغ الحد بعد {0} سنة",
+     "At the limit after {0} years"
+    ],
+    [
+     "المتبقي {0} سنة",
+     "{0} years left"
+    ]
+   ],
+   "old": [
+    "عمق الحفر التآكلية لا ينمو خطياً بل يتباطأ غالباً مع تكوّن نواتج التآكل: d = k tⁿ مع n أقل من 1 في كثير من الحالات. بقياسين لعمق الحفرة d₁ عند t₁ وd₂ عند t₂ نقدّر n = ln(d₂/d₁)/ln(t₂/t₁) وk = d₁ / t₁ⁿ.",
+    "ثم نتنبأ بالزمن الذي يبلغ عنده العمق حد القبول d_lim: t_lim = (d_lim / k)^(1/n). يفيد هذا في جدولة الإصلاح قبل أن تتجاوز الحفرة الحد المسموح من سماكة الجلد. التقدير غير مضمون، لذلك يُكرَّر القياس ويُراعى هامش أمان وتتم إزالة التآكل وحماية السطح عند اللزوم.",
+    "نموذج قانون القوة يصلح لنمو الحفرة الواحدة في ظروف ثابتة؛ البيئة المتغيرة وتجديد الطلاء تغيران المعدل. يستخدم المهندس هامش أمان وقياساً مدعوماً بفحص.",
+    "حدود القبول وإجراءات الإصلاح من دليل الإصلاح الهيكلي لكل جزء."
+   ]
+  },
+  "mnt:25": {
+   "en": [
+    [
+     "شق عند وصلة دعامة جناح السيسنا ينمو أسّياً مع ساعات الطيران ونقاط فحص عليها احتمال الكشف، ومنحنى احتمال الكشف الكلي مع فاصل الفحص",
+     "A crack at the Cessna's wing strut fitting growing exponentially with flight hours, with inspection points marked with the probability of detection, and a curve of the total probability of detection against the inspection interval"
+    ],
+    [
+     "مثالنا شق صغير عند وصلة دعامة جناح السيسنا بالعارضة، حيث يتركز الحمل. لا يكشف الفحص كل الشقوق: احتمال الكشف POD يزداد مع حجم الشق a (المعادلة الأولى)، حيث a₅₀ الحجم الذي يُكشف باحتمال 50% وs ميل المنحنى. الشقوق الصغيرة قد تفوت في فحص واحد.",
+     "Our example is a small crack at the fitting that joins the Cessna's wing strut to the spar, where the load is concentrated. An inspection does not find every crack: the probability of detection POD grows with the crack size a (the first equation), where a₅₀ is the size found with a probability of 50% and s the slope of the curve. Small cracks can be missed in a single inspection."
+    ],
+    [
+     "الشق ينمو أسّياً تقريباً: a(t) = a₀ e^(t/τ) حتى الطول الحرج a_c. ولذلك نفحص مرات متعددة قبل بلوغه، واحتمال أن يفوتنا كل مرة هو حاصل ضرب احتمالات الفوات في الفحوص كلها. السيسنا تُفحص كل 12 شهراً، وكل 100 ساعة إذا كانت تعمل بأجر أو في تدريب بأجر. تقليل الفاصل يزيد فرص الكشف لكن يزيد التكلفة؛ وتحسين طريقة الفحص (a₅₀ أصغر) يعطي فائدة مماثلة.",
+     "A crack grows roughly exponentially: a(t) = a₀ e^(t/τ) up to the critical length a_c. So we inspect several times before it gets there, and the probability of missing it every time is the product of the probabilities of missing it at each inspection. The Cessna is inspected every 12 months, and every 100 hours if it flies for hire or in paid training. A shorter interval gives more chances of detection but costs more; a better inspection method (a smaller a₅₀) gives a similar benefit."
+    ],
+    [
+     "كل 100 ساعة",
+     "Every 100 hours"
+    ],
+    [
+     "سنوي فقط، 300 ساعة بالسنة",
+     "Annual only, 300 hours a year"
+    ],
+    [
+     "سنوي بطريقة أدق",
+     "Annual with a finer method"
+    ],
+    [
+     "نكشفه قبل الحرج باحتمال",
+     "Found before critical, probability"
+    ],
+    [
+     "لا فحص قبل الحرج",
+     "No inspection before critical"
+    ],
+    [
+     "فاصل الفحص h",
+     "Inspection interval h"
+    ],
+    [
+     "المنحنى مسنّن لأن موضع الفحص الأخير قبل الطول الحرج يتغير مع الفاصل، فقد يقع فحص متأخر فيرفع الاحتمال فجأة. النموذج يفترض استقلال الفحوص، وهو متفائل لأن العيب نفسه قد يفوت بالطريقة نفسها كل مرة.",
+     "The curve is jagged because the place of the last inspection before the critical length moves with the interval, so a late inspection can suddenly raise the probability. The model assumes that the inspections are independent, which is optimistic, because the same defect can be missed by the same method every time."
+    ],
+    [
+     "سرعة نمو الشق وطوله الحرج وa₅₀ أمثلة للتدريب، لا أرقام السيسنا. مواعيد الفحص الحقيقية من دليل الصيانة وبرنامج الفحص وتوجيهات الصلاحية.",
+     "The growth of the crack, its critical length and a₅₀ are training examples, not numbers of the Cessna. The real inspection times come from the maintenance manual, the inspection programme and the airworthiness directives."
+    ],
+    [
+     "أي شق تجده في وصلة الدعامة أو العارضة يوقف الطائرة عن الطيران حتى يُصلَح ببيانات معتمدة. وبعد هبوط قاسٍ أو اضطراب شديد لا تنتظر الموعد: افحص الآن.",
+     "Any crack you find in the strut fitting or the spar grounds the aircraft until it is repaired with approved data. After a hard landing or severe turbulence, do not wait for the date: inspect now."
+    ],
+    [
+     "اعرض دعامة الجناح والعارضة",
+     "Show the wing strut and spar"
+    ]
+   ],
+   "pat": [
+    [
+     "الطول الحرج {0} mm",
+     "Critical length {0} mm"
+    ],
+    [
+     "الفحوص قبل الحرج: {0}",
+     "Inspections before critical: {0}"
+    ]
+   ],
+   "old": [
+    "لا يكشف الفحص كل الشقوق: احتمال الكشف POD يزداد مع حجم الشق a: POD(a) = 1 / (1 + (a₅₀/a)^s) حيث a₅₀ الحجم الذي يُكشف باحتمال 50% وs ميل المنحنى. الشقوق الصغيرة قد تفوت في فحص واحد.",
+    "الشق ينمو أسّياً تقريباً: a(t) = a₀ e^(t/τ) حتى الطول الحرج a_c. ولذلك نفحص مرات متعددة قبل بلوغه، فاحتمال أن نفوته كلها = Π(1 − POD(a_i)). تقليل الفاصل يزيد فرص الكشف لكن يزيد التكلفة؛ وتحسين طريقة الفحص (a₅₀ أصغر) يعطي فائدة مماثلة.",
+    "المنحنى مسنّن لأن موضع الفحص الأخير قبل الطول الحرج يتغير مع الفاصل، فقد يقع فحص متأخر فيرفع الاحتمال فجأة. النموذج يفترض استقلال الفحوص، وهو متفائل لأن العيب نفسه قد يفوت بالطريقة نفسها كل مرة. تُدمج في الحسابات الفعلية عوامل السلامة.",
+    "فواصل الفحص المعتمدة تأتي من برنامج السلامة الهيكلية وتعتمد على بيانات النمو والتحقق التجريبي."
    ]
   }
  }
