@@ -19,8 +19,8 @@
      "The Cessna in cruise"
     ],
     [
-     "السيسنا بأفضل انزلاق",
-     "The Cessna at best glide"
+     "السيسنا بأفضل انزلاق، مستوى البحر",
+     "The Cessna at best glide, sea level"
     ],
     [
      "الفوغويد (زمن مسرّع ×10)",
@@ -37,11 +37,20 @@
     [
      "اعرض دفة الارتفاع على الطائرة",
      "Show the elevator on the aircraft"
+    ],
+    [
+     "لوحتان: على اليسار تذبذب سريع في زاوية الأنف يخمد خلال ثوانٍ، وعلى اليمين مسار طويل يرتفع وينخفض ببطء",
+     "Two panels: on the left a fast oscillation in pitch angle that damps out within seconds, and on the right a long path that rises and falls slowly"
+    ],
+    [
+     "زاوية الهجوم وزاوية الأنف",
+     "Angle of attack and pitch angle"
     ]
    ],
    "old": [
     "إذا أزعجت طائرة مستقرة عن طيرانها المستوي، ترجع عبر نمطين مختلفين جداً. «النمط القصير»: تذبذب سريع في زاوية الأنف يخمد خلال ثوانٍ قليلة. و«الفوغويد»: تبادل بطيء بين الارتفاع والسرعة، تصعد فتبطئ ثم تنزل فتسرع، بدورة تقارب دقيقة ونصف أو أكثر.",
     "اضغط «اضطراب» وشاهد الاثنين معاً. الفوغويد معروض بزمن مسرّع ×25 لأنه بطيء جداً، ودوره يقارب √2·π·U/g.",
+    "زاوية الهجوم والميلان",
     "دور الفوغويد عند 230 m/s تقريباً:",
     "100 ثانية"
    ]
@@ -49,7 +58,7 @@
   "fsc:1": {
    "en": [
     [
-     "النتائج هنا محسوبة من نموذج خطي بأربع متغيرات لطائرة خفيفة بحجم السيسنا 172S على سرعة تطوافها (64 متراً بالثانية): نحسب الجذور المميّزة للمصفوفة ونحاكي ركلة دفة. دليل الطائرة لا يطبع هذه المعاملات، فالقيم تقديرية. جرّب تقوية الاستقرار الاتجاهي (مثل ذيل عمودي أكبر)، أو تأثير الزاوية الثنائية (Dihedral).",
+     "النتائج هنا محسوبة من نموذج خطي بأربع متغيرات لطائرة خفيفة بحجم السيسنا 172S على سرعة تطوافها (64 متراً بالثانية): نحسب الجذور المميّزة للمصفوفة ونحاكي ركلة دفة. دليل الطائرة لا يطبع هذه المعاملات، فالقيم تقديرية. جرّب تقوية الاستقرار الاتجاهي (مثل ذيل عمودي أكبر)، أو تأثير الزاوية الزوجية (Dihedral).",
      "The results here come from a linear model with four variables for a light aircraft of the Cessna 172S's size at its cruise speed (64 metres per second): we find the eigenvalues of the matrix and simulate a rudder kick. The aircraft's manual does not print these coefficients, so the values are estimates. Try stronger directional stability (a bigger fin, for example), or the dihedral effect."
     ],
     [
@@ -57,7 +66,7 @@
      "The Cessna in cruise"
     ],
     [
-     "زاوية ثنائية كبيرة",
+     "زاوية زوجية كبيرة",
      "Large dihedral"
     ],
     [
@@ -73,14 +82,37 @@
      "The Cessna has a straight high wing and flies slowly, so its natural damping is enough: in this calculation the Dutch roll settles within seconds, and its autopilot moves only the ailerons and the elevator. Swept-wing jets have weaker damping, so they carry a \"yaw damper\" that moves the rudder automatically."
     ],
     [
-     "اللولبي غير المستقر ببطء مقبول عادة لأن الطيار يصححه بسهولة. الخطر داخل الغيم: بلا أفق قد لا ينتبه الطيار إلى أن الطائرة تميل، فيراقب مؤشر الموقف دائماً.",
+     "الحلزوني غير المستقر ببطء مقبول عادة لأن الطيار يصححه بسهولة. الخطر داخل الغيم: بلا أفق قد لا ينتبه الطيار إلى أن الطائرة تميل، فيراقب مؤشر الموقف دائماً.",
      "A slowly unstable spiral is usually acceptable because the pilot corrects it easily. The danger is inside cloud: with no horizon the pilot may not notice that the aircraft is banking, so the attitude indicator must be watched all the time."
+    ],
+    [
+     "الحركة الجانبية فيها ثلاثة أنماط. «الدحرجة الهولندية»: الطائرة تتأرجح يميناً ويساراً في الاتجاه والميلان معاً مثل متزلج. و«الدحرجة»: الميلان يتوقف بسرعة بعد ترك المقود. و«الحلزوني» (وهو «اللولبي» بعنوان الدرس): نمط بطيء جداً قد يجعل الطائرة تميل تدريجياً وتدخل في نزول حلزوني، وهو غير الدوران اللولبي (spin) الذي يأتي بعد الانهيار.",
+     "Lateral motion has three modes. The \"Dutch roll\": the aircraft oscillates right and left in heading and bank together, like a skater. The \"roll mode\": the bank stops quickly after the control wheel is released. And the \"spiral mode\": a very slow mode that may make the aircraft bank gradually and enter a descending spiral; it is not the spin, which comes after a stall."
+    ],
+    [
+     "تأثير الزاوية الزوجية L_β",
+     "Dihedral effect L_β"
+    ],
+    [
+     "الحلزوني",
+     "Spiral"
+    ],
+    [
+     "زيادة الزاوية الزوجية تحسّن الاستقرار الحلزوني لكنها تسوء الدحرجة الهولندية؛ والذيل الكبير بالعكس. التصميم توازن بينهما. والذيل الأكبر يزيد N_β وتخميد الانعراج N_r سوا؛ إذا كبّرت N_β وحده تسرع الدحرجة الهولندية ولا تتخمد أحسن.",
+     "Increasing the dihedral improves spiral stability but worsens the Dutch roll; a large fin does the opposite. The design is a balance between them. A bigger fin raises N_β and the yaw damping N_r together; raising N_β alone only makes the Dutch roll faster, not better damped."
+    ],
+    [
+     "انحراف بطيء يكبر مع الوقت (حلزوني غير مستقر)",
+     "A slow deviation that grows with time (unstable spiral)"
     ]
    ],
    "old": [
+    "الحركة الجانبية فيها ثلاثة أنماط. «الدحرجة الهولندية»: الطائرة تتأرجح يميناً ويساراً في الاتجاه والميلان معاً مثل متزلج. و«الدحرجة»: الميلان يتوقف بسرعة بعد ترك المقود. و«اللولبي»: نمط بطيء جداً قد يجعل الطائرة تميل تدريجياً في دوامة نازلة.",
     "النتائج هنا محسوبة فعلاً من نموذج خطي بأربع متغيرات: نحسب الجذور المميّزة للمصفوفة ونحاكي ركلة دفة. جرّب تقوية الاستقرار الاتجاهي (مثل ذيل عمودي أكبر)، أو تأثير الزاوية الثنائية (Dihedral).",
+    "زيادة الزاوية الثنائية تحسّن الاستقرار اللولبي لكنها تسوء الدحرجة الهولندية؛ والذيل الكبير بالعكس. التصميم توازن بينهما.",
     "الطائرات النفاثة ذات الأجنحة المائلة تميل لدحرجة هولندية ضعيفة التخميد، لذلك فيها «مخمّد انعراج» يحرّك الدفة تلقائياً.",
-    "اللولبي غير المستقر ببطء مقبول عادة لأن الطيار يصححه بسهولة."
+    "اللولبي غير المستقر ببطء مقبول عادة لأن الطيار يصححه بسهولة.",
+    "انحراف بطيء يكبر مع الوقت (لولبي غير مستقر)"
    ]
   },
   "fsc:2": {
@@ -136,6 +168,10 @@
     [
      "اعرض دفة الارتفاع على الطائرة",
      "Show the elevator on the aircraft"
+    ],
+    [
+     "موجب = حافتها للأعلى",
+     "positive = edge up"
     ]
    ],
    "old": [
@@ -313,11 +349,16 @@
     [
      "اعرض الجناح على الطائرة",
      "Show the wing on the aircraft"
+    ],
+    [
+     "الجناح المتقدم في الانزلاق يصير الهواء أكثر تعامداً على حافته الأمامية، فيزيد رفعه.",
+     "In a sideslip the air meets the leading wing's front edge more squarely, so it lifts more."
     ]
    ],
    "old": [
     "الميلان للخلف يعطي الأثر نفسه، والجناح المرتفع (فوق الجسم) يضيف أثراً موجباً، والمنخفض يقلله. لهذا للطائرات ذات الأجنحة المائلة والمنخفضة زاوية زوجية صغيرة، وللطائرات ذات الأجنحة المرتفعة أحياناً زاوية سالبة (anhedral).",
-    "القيم قواعد إبهام للتوضيح: كل 10° ميلان تقارب 1° زاوية زوجية عند معامل رفع متوسط."
+    "القيم قواعد إبهام للتوضيح: كل 10° ميلان تقارب 1° زاوية زوجية عند معامل رفع متوسط.",
+    "الجناح المتقدم في الانزلاق يرى سرعة عمودية أكبر فيرفع أكثر."
    ]
   },
   "fsc:7": {
@@ -355,18 +396,34 @@
      "The coefficients here are estimates for an aircraft of the Cessna's size at 124 knots true. By calculation it comes out close to the boundary, and another estimate makes it slightly unstable, so do not rely on it coming back by itself."
     ],
     [
-     "الخطر أن الحلزون يزيد السرعة: دفة الارتفاع ثابتة على سرعة 110 عقد مؤشرة، فكلما زاد الميل نزل الأنف وزادت السرعة. الخروج منه: أرجع الخانق، ثم عدّل الجناحين بالجنيحات والدفة معاً، وبعدها ارفع الأنف بهدوء. سحب المقود والجناح مائل يضيّق الحلزون ويزيد الحمل.",
-     "The danger is that the spiral builds up speed: the elevator stays set for 110 knots indicated, so the steeper the bank, the lower the nose and the higher the speed. To get out: close the throttle, then level the wings with ailerons and rudder together, and after that raise the nose gently. Pulling the control wheel while the wings are banked tightens the spiral and increases the load."
+     "الخطر أن الحلزون يزيد السرعة: دفة الارتفاع ثابتة على سرعة 110 عقد مؤشرة، فكلما زاد الميل نزل الأنف وزادت السرعة، وممكن تعبر حد الميل للفئة العادية (60°) وسرعة 163 عقدة التي لا تُتجاوز أبداً (الخط الأحمر، VNE). الخروج منه: أرجع الخانق، ثم عدّل الجناحين بالجنيحات والدفة معاً، وبعدها ارفع الأنف بهدوء. هذا الترتيب العام؛ الإجراء الكامل بقسم الطوارئ بدليل طائرتك، وداخل الغيم يختلف استعمال الدفة من نسخة لنسخة. سحب المقود والجناح مائل يضيّق الحلزون ويزيد الحمل.",
+     "The danger is that the spiral builds up speed: the elevator stays set for 110 knots indicated, so the steeper the bank, the lower the nose and the higher the speed, and it can pass the Normal category's bank limit (60°) and 163 knots, the speed never to be exceeded (the red line, VNE). To get out: close the throttle, then level the wings with ailerons and rudder together, and after that raise the nose gently. This is the general order; the full procedure is in the emergency section of your aircraft's manual, and inside cloud the use of the rudder differs between editions. Pulling the control wheel while the wings are banked tightens the spiral and increases the load."
     ],
     [
      "اعرض الذيل العمودي على الطائرة",
      "Show the fin on the aircraft"
+    ],
+    [
+     "أثر الزاوية الزوجية |C_lβ| (لكل راديان)",
+     "Dihedral effect |C_lβ| (per radian)"
+    ],
+    [
+     "ثبات ديك الريح C_nβ (لكل راديان)",
+     "Weathercock stability C_nβ (per radian)"
     ]
    ],
    "pat": [
     [
      "{0} kt (القوس الأصفر)",
      "{0} kt (yellow arc)"
+    ],
+    [
+     "{0} kt (فوق الخط الأحمر 163)",
+     "{0} kt (above the red line, 163)"
+    ],
+    [
+     "{0}° (فوق حد 60°)",
+     "{0}° (above the 60° limit)"
     ]
    ],
    "old": [
@@ -381,8 +438,8 @@
      "The flight mode bar changes from VS to ALTS and then ALT, an attitude indicator shows the nose angle, and a curve of altitude over time closes on the target"
     ],
     [
-     "بالسيسنا 172S يكون «ALTS» أبيض أثناء الصعود، يعني مستعداً فقط. عند الاقتراب من الارتفاع المختار يصير أخضر (التقاط)، ثم يظهر «ALT» عند المسك. مصطلح التخميد هنا (كسب معدل الصعود) يمنع التجاوز.",
-     "In the Cessna 172S \"ALTS\" is white during the climb, which means it is only armed. Close to the selected altitude it turns green (capture), and then \"ALT\" appears when the altitude is held. The damping term here (the climb-rate gain) prevents the overshoot."
+     "بالسيسنا 172S اللي طيارها الآلي مدمج بشاشاتها يكون «ALTS» أبيض أثناء الصعود، يعني مستعداً فقط. عند الاقتراب من الارتفاع المختار يصير أخضر (التقاط)، ثم يظهر «ALT» عند المسك. مصطلح التخميد هنا (كسب معدل الصعود) يمنع التجاوز.",
+     "In a Cessna 172S whose autopilot is integrated with its displays, \"ALTS\" is white during the climb, which means it is only armed. Close to the selected altitude it turns green (capture), and then \"ALT\" appears when the altitude is held. The damping term here (the climb-rate gain) prevents the overshoot."
     ],
     [
      "كسب متوازن",
@@ -405,8 +462,8 @@
      "Time to settle within 5 ft"
     ],
     [
-     "θ_c = K_h (h_c − h) − K_ḣ ḣ (محدودة بـ ±5°)",
-     "θ_c = K_h (h_c − h) − K_ḣ ḣ (limited to ±5°)"
+     "γ_c = K_h (h_c − h) − K_ḣ ḣ (محدودة بـ ±5°)",
+     "γ_c = K_h (h_c − h) − K_ḣ ḣ (limited to ±5°)"
     ],
     [
      "السرعة هنا ثابتة على 80 عقدة حقيقية، والصعود محدود بحوالي 700 قدم بالدقيقة، قريب من أقصى صعود للسيسنا عند مستوى سطح البحر (730 بالدليل). والسيسنا ما بيها خانق آلي: الطيار يضبط القدرة ويراقب السرعة، لأن الطيار الآلي يرفع الأنف حتى يحافظ على الارتفاع ولو نقصت السرعة.",
@@ -427,6 +484,10 @@
     [
      "اعرض شاشات القمرة",
      "Show the cockpit displays"
+    ],
+    [
+     "الزاوية المحسوبة بهذا المختبر هي زاوية مسار الصعود γ. الأنف الحقيقي θ أعلى منها بزاوية الهجوم α، حوالي 3 درجات على 80 عقدة بالتقدير، فيبقى الأنف مرفوعاً قليلاً حتى بالطيران المستوي.",
+     "The angle computed in this lab is the angle of the climb path, γ. The real nose angle θ sits above it by the angle of attack α, about 3 degrees at 80 knots by estimate, so the nose stays slightly high even in level flight."
     ]
    ],
    "old": [
@@ -534,10 +595,15 @@
     [
      "اعرض شاشات القمرة",
      "Show the cockpit displays"
+    ],
+    [
+     "المؤشر يبين مكان الحزمة بالنسبة للطائرة: إذا كانت الطائرة فوق الحزمة ينزل المعيّن. المعيّن الأخضر لحزمة ILS، والأرجواني لمسار GPS.",
+     "The indicator shows where the beam is relative to the aircraft: if the aircraft is above the beam the diamond goes down. The green diamond is the ILS beam, a magenta one is a GPS path."
     ]
    ],
    "old": [
-    "حزمة الانحدار في نظام الهبوط الآلي ILS زاوية (3° عادة) لا ارتفاع. مؤشر الانحراف على شاشة الطيار يقيس الانحراف الزاوي، وكل نقطة تقارب 0.35°."
+    "حزمة الانحدار في نظام الهبوط الآلي ILS زاوية (3° عادة) لا ارتفاع. مؤشر الانحراف على شاشة الطيار يقيس الانحراف الزاوي، وكل نقطة تقارب 0.35°.",
+    "المؤشر يبين مكان الحزمة بالنسبة للطائرة: إذا كانت الطائرة فوق الحزمة ينزل المعيّن."
    ]
   },
   "fsc:13": {
