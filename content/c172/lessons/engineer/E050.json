@@ -50,6 +50,43 @@
    "text_en": "The same pedals are also connected to the steering arm on the nosewheel, but through the steering bungee rather than a rigid rod. The bungee is a cylinder containing springs that let the link lengthen and shorten slightly under load.\n\nAccording to the Information Manual, pedal pressure alone turns the nosewheel about {{fact:steer.bungee_deg}} on each side of center. If the pilot also brakes the main wheel on the side of the turn, which is differential braking, the turn increases to as much as {{fact:steer.diff_brake_deg}} on each side.\n\nWhy a spring unit? Because it lets the nosewheel turn further than the pedals command when braking is added, and it reduces how much ground shock reaches the pilot's feet. In flight, when the nose gear strut extends, the nose gear centering cam returns the wheel to center; the bungee then stretches or compresses, and the rudder moves freely without turning the wheel. That way the wheel touches down straight."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "pedal_steering",
+   "caption": "دواسة واحدة تحرّك الدفة والعجلة الأمامية",
+   "caption_en": "One pedal moves the rudder and the nosewheel",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تدفع الدواسة اليمنى: تتحرك الحافة الخلفية للدفة إلى اليمين، ويدير النابض العجلة الأمامية نحو {{fact:steer.bungee_deg}}.",
+     "text_en": "You push the right pedal: the rudder's trailing edge moves to the right, and the bungee turns the nosewheel about {{fact:steer.bungee_deg}}."
+    },
+    {
+     "at": 0.21,
+     "show": 0.4,
+     "text": "تفرمل العجلة الرئيسية اليمنى أيضاً: يزداد الانعطاف حتى {{fact:steer.diff_brake_deg}}، ويتمدد النابض لأن العجلة دارت أكثر مما طلبت الدواسة.",
+     "text_en": "You also brake the right main wheel: the turn grows to as much as {{fact:steer.diff_brake_deg}}, and the bungee stretches because the wheel has turned further than the pedal asked."
+    },
+    {
+     "at": 0.42,
+     "show": 0.57,
+     "text": "ترفع قدمك عن المكبح وتعيد الدواستين إلى الوسط، فتعود الدفة والعجلة مستقيمتين.",
+     "text_en": "You release the brake and center the pedals, and the rudder and the wheel come back straight."
+    },
+    {
+     "at": 0.59,
+     "show": 0.74,
+     "text": "بعد الإقلاع تمتد دعامة الأنف، فتمسك حدبة التوسيط العجلة في الوسط.",
+     "text_en": "After takeoff the nose strut extends, and the centering cam holds the wheel in the center."
+    },
+    {
+     "at": 0.76,
+     "text": "الآن تحرّك الدواستان الدفة وحدها: ينضغط النابض أو يتمدد، والعجلة تبقى مستقيمة حتى الهبوط.",
+     "text_en": "Now the pedals move only the rudder: the bungee compresses or stretches, and the wheel stays straight until landing."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الدواسات ونابض التوجيه ودعامة العجلة الأمامية ودفة الاتجاه",
    "label_en": "Show on the airplane: the pedals, the steering bungee, the nose gear strut and the rudder",

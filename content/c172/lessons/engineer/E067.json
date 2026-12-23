@@ -68,8 +68,8 @@
     },
     {
      "at": 0.2,
-     "text": "يدخل الهواء ببطء من ثقب شمعة الإشعال حتى يقرأ المقياس الأول {{fact:compression.test_pressure}}.",
-     "text_en": "Air enters slowly through the spark plug hole until the first gauge reads {{fact:compression.test_pressure}}."
+     "text": "يدخل الهواء ببطء من ثقب شمعة الإشعال حتى يصل المقياس الأول إلى الضغط المنظم للجهاز.",
+     "text_en": "Air enters slowly through the spark plug hole until the first gauge reaches the tester's regulated pressure."
     },
     {
      "at": 0.4,

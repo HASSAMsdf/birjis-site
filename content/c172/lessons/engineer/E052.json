@@ -62,6 +62,49 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "cable_inspect",
+   "caption": "السلك المقطوع يختبئ عند البكرة",
+   "caption_en": "The broken wire hides at the pulley",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الكابل ساكن، والجزء الذي تراه سليم. لكن الجزء الملتف على البكرة مخفي عنك.",
+     "text_en": "The cable is still, and the part you see is sound. But the part wrapped around the pulley is hidden from you."
+    },
+    {
+     "at": 0.19,
+     "show": 0.36,
+     "text": "ترخي الضغط وتحرّك أداة التحكم، فتدور البكرة ويخرج الجزء المخفي أمام عينك.",
+     "text_en": "You release the pressure and move the control. The pulley turns and the hidden part comes out in front of you."
+    },
+    {
+     "at": 0.39,
+     "show": 0.575,
+     "text": "تمرّر قطعة قماش على الكابل، لا يدك العارية: يعلق القماش بالسلك المقطوع.",
+     "text_en": "You run a cloth along the cable, not your bare hand: the cloth snags on the broken wire."
+    },
+    {
+     "at": 0.6,
+     "show": 0.74,
+     "text": "تثني الكابل برفق عند الموضع المشكوك فيه، فتظهر أطراف الأسلاك المقطوعة.",
+     "text_en": "You bend the cable gently at the suspect spot, and the ends of the broken wires show."
+    },
+    {
+     "at": 0.77,
+     "show": 0.88,
+     "text": "ثم تبحث عن السبب: تآكل في جانب واحد من مجرى البكرة يعني أنها غير محاذية للكابل.",
+     "text_en": "Then you look for the cause: wear on one side of the pulley groove means the pulley is out of line with the cable."
+    },
+    {
+     "at": 0.9,
+     "text": "تُصحَّح المحاذاة حسب الدليل، وإلا تلف الكابل الجديد بالطريقة نفسها.",
+     "text_en": "The alignment is corrected according to the manual, or the new cable will be damaged the same way."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "البكرات تحكي القصة",
    "heading_en": "The pulleys tell the story",

@@ -65,6 +65,19 @@ node tools/motion/look.cjs E067 E048 --out <your folder>      # about 5 s flat, 
 
 It checks the block, the facts, both languages, the names (cut, on each other, too small, at five sizes over the whole run) and that the picture is the same when dragged back; and it draws a sheet: a phone in Arabic at every step's resting place, and a wide stage in English. `--p 0.1,0.2,0.3` draws other places. **Open the sheet and look at it**, then ask: does the picture alone show the idea? Does each step's picture say what its words say? Is each direction right? Is anything crossing a name, hidden, tiny, or empty? Is the stage full? Fix and look again until it is good.
 
+**What the first 37 reviews had to fix most**, so check these yourself before you finish:
+
+- Two steps that rest on the same picture: each step must leave something new to see.
+- The cause is missing: something slips, stops or fails and neither the picture nor the words say why.
+- Red used for normal heat or for a part that works. Red is only danger, a fault or a warning.
+- A name written on the thing it names, over a crack, a needle or a gauge, or pointing at the wrong thing.
+- A name that differs from the lesson's own term for the part (read the Arabic text, `content/glossary.json`, `content/c172/parts/<part>.json`).
+- A turning or flow arrow that no source gives. Leave the arrow out, or find the source.
+- The wide stage: the drawing small in the middle, or cut at the right edge. Look at the wide pictures too.
+- A picture that shows a thing the step does not mention, or the step names three things and the picture shows one.
+
+A scene that is not in `scenes/index.js` yet gives "unknown scene" in `validate:content`; that is expected while you work (the list is written afterwards by `node tools/motion/index.mjs`).
+
 ## The parts of the 3D aircraft
 
 Centre and size in metres (forward, up, right); all pieces of a part together, so a part on both wings has its centre in the middle (use `cam.side`). `explode` is the direction it leaves in, in the app's axes (right, up, back), 0 = it stays.

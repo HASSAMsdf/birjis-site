@@ -66,6 +66,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "rig_travel",
+   "caption": "ضبط سطح واحد بالترتيب",
+   "caption_en": "Rigging one surface in order",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "تضع أداة التحكم والسطح في الوضع المحايد، وتثبّتهما بدبابيس الضبط.",
+     "text_en": "You put the control and the surface in the neutral position and lock them with rigging pins."
+    },
+    {
+     "at": 0.17,
+     "show": 0.39,
+     "text": "تدير وصلات الشد فيشتد الكابلان، حتى يصل المقياس إلى الشد الذي يعطيه جدول الحرارة في الدليل.",
+     "text_en": "You turn the turnbuckles and the cables tighten, until the gauge reaches the tension given by the temperature chart in the manual."
+    },
+    {
+     "at": 0.41,
+     "show": 0.51,
+     "text": "تزيل الدبابيس وتصفّر المنقلة والسطح ما زال محايداً.",
+     "text_en": "You remove the pins and zero the protractor while the surface is still neutral."
+    },
+    {
+     "at": 0.52,
+     "show": 0.63,
+     "text": "تحرّك السطح إلى مصدّه وتقرأ الزاوية: توقف هنا قبل القيمة المعتمدة، فالمدى ناقص.",
+     "text_en": "You move the surface to its stop and read the angle: here it stopped before the approved value, so the travel is short."
+    },
+    {
+     "at": 0.65,
+     "show": 0.78,
+     "text": "تضبط المصدّ حتى يطابق المدى القيمة المعتمدة. المصدّ يحدد المدى، لا الكابل.",
+     "text_en": "You adjust the stop until the travel matches the approved value. The stop limits the travel, not the cable."
+    },
+    {
+     "at": 0.8,
+     "text": "تقيس الاتجاه الآخر، وتؤمّن وصلات الشد، ثم تتأكد أن السطح يتحرك بحرية وفي الاتجاه الصحيح إلى مصدّيه.",
+     "text_en": "You measure the other direction, secure the turnbuckles, then check that the surface moves freely and in the correct direction to both stops."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "أدوات قياس المدى",
    "heading_en": "Travel measuring tools",

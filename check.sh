@@ -62,7 +62,10 @@ step pool    25 'node tests/hidden_lessons_test.js'   # the library lessons abou
 step pool    75 'node tests/one_aircraft_test.js'   # the site shows the Cessna 172 alone and speaks to aviation students (src/js/000-visible.js): no airliner in any tab, page, search, counter, old link or old saved state
 step pool     8 'node --test tests/motion_scenes.test.mjs'   # the lessons' motions (tools/SPEC.md) without a browser: the same place on the slider always gives the same picture, labels in both languages
 step pool   100 'node tests/ui_faults_test.js'   # the faults of the owner's UI tour (docs/UI-FAULTS.md) stay fixed: site pages, app, flight page
-step pool   170 'node tests/motion_test.js'   # the same in a browser: the six lessons on a phone and a desktop, drag, play, steps, keys, reduced motion, the lessons copy
+step pool   120 'MOTION_PART=phone,desk node tests/motion_test.js'   # the same in a browser: six lessons, one of each kind, on a phone and a desktop: drag, play, steps, keys
+step pool    90 'MOTION_PART=calm,copy,labels,view node tests/motion_test.js'   # reduced motion, the lessons copy, every name of every flat scene, the 3D view after a motion
+step pool    90 'MOTION_PART=sweepa node tests/motion_test.js'   # every lesson with a motion opened once: the odd ones on a phone in Arabic,
+step pool    90 'MOTION_PART=sweepb node tests/motion_test.js'   # the even ones on a desktop in English
 step pool   300 'node tests/c172_labs_test.js'   # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 step pool    90 'node tests/ai_test.js'
 step pool   200 'node tests/fly_c172_d8_test.js'   # the Cessna's flight companions: missions («الثلاث» unchanged + «اهبط بالسيسنا»), texts, ATC, over-G, piston sound, ar and en

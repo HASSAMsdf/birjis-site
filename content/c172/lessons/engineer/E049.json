@@ -49,6 +49,43 @@
    "text_en": "The tab is a small surface on the trailing edge of one of the two elevator halves. It is not moved by the control wheel but by the trim wheel on the pedestal between the seats, with an indicator next to it that shows the tab position.\n\nThe sixth chapter of the Pilot's Handbook of Aeronautical Knowledge explains the principle: to hold the elevator in the nose-up position, that is with its trailing edge up, the tab moves down. The air presses on the lowered tab, pushing the elevator trailing edge up and holding it there without the pilot holding the wheel. Trim relieves the pressure on the pilot's hand; it does not increase the elevator's authority.\n\nTrim wheel movement reaches the tab through cables that end at the trim tab actuator, a screw mechanism that converts rotation into the push and pull of a rod connected to the tab. The screw mechanism holds the tab in place, so air pressure cannot move it.\n\nIn G1000 NXi-style airplanes equipped with an autopilot (ATA 22), an electric trim motor can drive the same system, and the pilot disconnects it with the A/P TRIM DISC button on the control wheel."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "trim_tab",
+   "caption": "اللسان ينزل فتبقى الدفة مرفوعة بلا يدك",
+   "caption_en": "The tab goes down and holds the elevator up without your hand",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تسحب عجلة التحكم فترتفع الحافة الخلفية للدفة: القوة تدفع الذيل إلى الأسفل، فيرتفع الأنف.",
+     "text_en": "You pull the control wheel and the elevator's trailing edge rises: the force pushes the tail down, so the nose comes up."
+    },
+    {
+     "at": 0.2,
+     "show": 0.41,
+     "text": "تدير عجلة الموازنة نحو رفع الأنف فينزل اللسان، ويضغط الهواء عليه من الأسفل، فيخفّ الحمل على يدك.",
+     "text_en": "You turn the trim wheel toward nose-up and the tab goes down. The air presses on it from below, and the load on your hand drops."
+    },
+    {
+     "at": 0.43,
+     "show": 0.56,
+     "text": "زال الحمل: اللسان وحده يمسك الدفة مرفوعة، والأنف باقٍ في مكانه.",
+     "text_en": "The load is gone: the tab alone holds the elevator up, and the nose stays where it is."
+    },
+    {
+     "at": 0.6,
+     "show": 0.75,
+     "text": "الآن مع لسان رُكّب معكوساً: تسحب من جديد، والحمل على يدك كما كان.",
+     "text_en": "Now with a tab assembled the wrong way round: you pull again, and the load on your hand is as before."
+    },
+    {
+     "at": 0.77,
+     "text": "تدير عجلة الموازنة الدورة نفسها فيرتفع اللسان بدل أن ينزل، ويزداد الحمل. لذلك تفحص اتجاه اللسان بعد كل عمل.",
+     "text_en": "You turn the trim wheel the same way, but the tab goes up instead of down and the load grows. That is why you check the tab's direction after any work."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: دفة الارتفاع ولسان موازنتها على المثبت الأفقي",
    "label_en": "Show on the airplane: the elevator and its trim tab on the horizontal stabilizer",

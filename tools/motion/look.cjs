@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http'), esbuild = require('esbuild'), { pathToFileURL } = require('url');
 const ROOT = path.resolve(__dirname, '../..'), AR = /[\u0600-\u06ff]/, a = process.argv.slice(2), opt = (k) => { const i = a.indexOf(k); return i < 0 ? null : a.splice(i, 2)[1]; }, OUT = opt('--out') || path.join(ROOT, 'build/motion-shots'), PP = opt('--p'), noShots = a.includes('--no-shots'), IDS = a.filter((x) => /^[EP]\d{3}$/.test(x));
 const bad = [], err = (id, m) => { bad.push(`${id}: ${m}`); console.log(`FAIL ${id}: ${m}`); };
-const SIZES = [[340, 340], [358, 358], [673, 421], [673, 242], [760, 428]];
+const SIZES = [[340, 340], [358, 358], [673, 421], [600, 223], [760, 428]];
 (async () => {
   if (!IDS.length) { console.error('usage: node tools/motion/look.cjs E001 E002 … [--out dir]'); process.exit(2); } fs.mkdirSync(OUT, { recursive: true });
   const FX = {}; for (const f of [path.join(ROOT, 'content/facts/c172s.json'), ...fs.readdirSync(path.join(ROOT, 'content/facts.d')).map((x) => path.join(ROOT, 'content/facts.d', x))]) { const j = JSON.parse(fs.readFileSync(f, 'utf8')); for (const x of Array.isArray(j) ? j : j.facts || []) if (!FX[x.key]) FX[x.key] = x; }

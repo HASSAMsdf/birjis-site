@@ -54,6 +54,43 @@
    "text_en": "Control cable: a steel wire rope made of many strands of fine wire. A cable pulls but cannot push, so each surface works with two cables in a closed loop: one pulls in one direction and the other pulls in the opposite direction. At each end of the cable are swaged terminals that attach to bellcranks or to turnbuckles.\n\nPulley: a grooved wheel that the cable wraps around to change direction. A guard around it keeps the cable from jumping out of the groove when the cable goes slack.\n\nFairlead: a piece of soft material that guides the cable through a bulkhead or rib. It keeps the cable from rubbing against metal and changes its direction by only a small angle.\n\nBellcrank: a lever that pivots about an axis, takes in motion from one direction and passes it out in another; it often converts cable movement into the push and pull of a rod.\n\nPush-pull rod: a rigid tube with threaded ends that transmits motion in both directions. Its end has an inspection hole that shows whether the threaded end is screwed in far enough.\n\nTorque tube: a tube that transmits motion by rotating about its own axis, such as the tube that joins the two halves of the elevator.\n\nTurnbuckle: a barrel with a right-hand thread at one end and a left-hand thread at the other, used to adjust cable tension and then secured with safety wire (ATA 20) or a locking clip.\n\nControl stop: a rigid stop that limits the maximum travel of the surface or of the cockpit control."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "cable_loop",
+   "caption": "لماذا كابلان؟ من عجلة التحكم إلى الجنيح",
+   "caption_en": "Why two cables? From the control wheel to the aileron",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تدير العجلة إلى اليمين: يسحب الكابل الذراع الزاوي، فيدفع الذراع القضيب ويرتفع الجنيح الأيمن.",
+     "text_en": "You turn the wheel to the right: the cable pulls the bellcrank, the bellcrank pushes the rod, and the right aileron rises."
+    },
+    {
+     "at": 0.2,
+     "show": 0.35,
+     "text": "تعيد العجلة: الكابل لا يدفع، بل يرتخي، فيبقى الجنيح مكانه.",
+     "text_en": "You turn the wheel back: a cable cannot push, it goes slack, and the aileron stays where it is."
+    },
+    {
+     "at": 0.38,
+     "show": 0.61,
+     "text": "الكابل الثاني يغلق الحلقة: تدير العجلة إلى اليسار فيسحب هو، وينزل الجنيح.",
+     "text_en": "The second cable closes the loop: you turn the wheel to the left, this one pulls, and the aileron goes down."
+    },
+    {
+     "at": 0.64,
+     "show": 0.8,
+     "text": "البكرة تغيّر اتجاه الكابل، والذراع الزاوي يحوّل سحبه إلى دفع وسحب في القضيب.",
+     "text_en": "The pulley changes the cable's direction, and the bellcrank turns its pull into the push and pull of the rod."
+    },
+    {
+     "at": 0.84,
+     "text": "تزيد الدوران فيصل الذراع إلى المصدّ: هنا تنتهي الحركة، مهما ضغطت.",
+     "text_en": "You turn further and the bellcrank reaches the stop: the travel ends here, however hard you push."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الكابلات والبكرات والأذرع ووصلات الشد في مسار التحكم",
    "label_en": "Show on the airplane: the cables, pulleys, bellcranks and turnbuckles in the control run",

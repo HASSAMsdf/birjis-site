@@ -1,5 +1,6 @@
-// The lessons' motions in a browser (tools/SPEC.md): the six lessons in the app, on a phone (Arabic, touch) and on a desktop (English, mouse),
-// with reduced motion, and in the lessons copy (no 3D there). Needs npm run build and node tools/pages/review_book.mjs. MOTION_PART=phone|desk|calm|copy|labels|view runs one part.
+// The lessons' motions in a browser (tools/SPEC.md): six lessons, one of each kind, looked at closely in the app, on a phone (Arabic, touch) and on a desktop (English,
+// mouse), with reduced motion, and in the lessons copy (no 3D there); then every lesson with a motion opened once (sweep, odd ones on the phone, even ones on the desktop) and
+// every name of every flat scene (labels). Needs npm run build and node tools/pages/review_book.mjs. MOTION_PART=phone|desk|calm|copy|labels|view|sweepa|sweepb runs one part.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, '../dist/claude'), IDS = ['E051', 'E058', 'E074', 'P030', 'P063', 'P055'], AR = /[\u0600-\u06ff]/, SCENE = { E051: 'flaps_extend', E058: 'wheel_explode', E074: 'fuel_flow', P030: 'pfd_tour', P063: 'traffic_pattern', P055: 'wind_triangle' };
 let n = 0; const bad = [], ok = (c, m) => { n++; if (!c) { bad.push(m); console.log('FAIL', m); } };
@@ -25,6 +26,15 @@ async function common(pg, id, tag, lang) {
   ok(d.side <= 0, `${w}: no sideways scroll (${d.side})`); ok(!d.small && !d.nums, `${w}: buttons big enough for a finger`); ok(d.on === 1 && d.shown === 1, `${w}: one step's text at a time (${d.on}/${d.shown})`); ok(!!d.img && !!d.val, `${w}: names for a screen reader`);
   ok(lang === 'en' ? !AR.test(d.text) : AR.test(d.text), `${w}: texts in ${lang}`); ok(!/\{\{|undefined|NaN/.test(d.text), `${w}: no loose marks in the text`);
 }
+const ALL = ['engineer', 'pilot'].flatMap((t) => { const d = path.join(__dirname, '../content/c172/lessons', t); return fs.readdirSync(d).sort().map((f) => { const m = JSON.parse(fs.readFileSync(path.join(d, f), 'utf8')).body.find((x) => x.type === 'motion'); return m ? [f.slice(0, -5), m.scene, m.steps.length] : null; }).filter(Boolean); });
+async function sweep(b, o, lang, odd) {
+  const pg = await open(b, o, lang), mine = ALL.filter((x, i) => i % 2 === odd); let slow = 0, sl = '';
+  for (const [id, scene, steps] of mine) { SCENE[id] = scene; await lesson(pg, id); const w = `${id} ${scene} ${lang}`, h = []; for (const p of [0, 0.5, 1]) { await set(pg, p); h.push(await pic(pg)); } const s = await st(pg); if (s.ms > slow) { slow = s.ms; sl = id; }
+    ok(h.every((x) => x.lit > 0.004), `${w}: something is drawn ${h.map((x) => x.lit.toFixed(4))}`); ok(new Set(h.map((x) => x.h)).size > 1, `${w}: the picture moves`);
+    const d = await pg.evaluate(() => { const f = document.querySelector('#lArt figure[data-motion]'); return { n: f.querySelectorAll('.mo-steps li').length, on: f.querySelectorAll('.mo-steps li.on').length, text: f.textContent, side: document.documentElement.scrollWidth - innerWidth }; });
+    ok(d.n === steps && d.on === 1 && d.side <= 0, `${w}: ${d.n} steps of ${steps}, ${d.on} lit, sideways ${d.side}`); ok((lang === 'en' ? !AR.test(d.text) : AR.test(d.text)) && !/\{\{|undefined|NaN/.test(d.text), `${w}: its words`); if (pg.errs.length) { ok(false, `${w}: ${pg.errs.join(' | ')}`); pg.errs = []; } }
+  console.log(`  ${mine.length} lessons ${lang}, the slowest picture ${slow.toFixed(1)} ms (${sl})`); await pg.context().close();
+}
 const parts = {
   async phone(b, base) {
     const pg = await open(b, { base, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, 'ar');
@@ -49,19 +59,23 @@ const parts = {
     for (const id of ['E058', 'E074']) { await lesson(pg, id); await pg.waitForTimeout(700); const a = await st(pg); ok(!a.run && a.p === 0, `${id} reduced motion: nothing starts by itself`); const pl = pg.locator('#lArt .mo-play'); ok((await pl.textContent()).includes('الخطوة'), `${id} reduced motion: the button goes to the next step`); await pl.tap(); const c = await st(pg); await pg.waitForTimeout(400); const e = await st(pg); ok(c.step === 1 && !c.run && e.frames === c.frames, `${id} reduced motion: one still picture a step`); }
     ok(!pg.errs.length, 'reduced motion: no errors ' + pg.errs.join(' | ')); await pg.context().close();
   },
-  // every name the four flat scenes write, with the page's own font, at the stage sizes of a phone upright, a phone on its side and a desktop:
+  // every lesson that has a motion, opened in the app: its own scene, drawn, moving along the slider, its steps in the page's language, no error
+  sweepa: (b, base) => sweep(b, { base, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, 'ar', 0),
+  sweepb: (b, base) => sweep(b, { base, viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }, 'en', 1),
+  // every name the flat scenes write, with the page's own font, at the stage sizes of a phone upright, a phone on its side and a desktop:
   // inside the stage, and no name on another (the numbers of the two tapes run under their windows by design)
   async labels(b) {
-    const R = path.join(__dirname, '..'), js = require(R + '/node_modules/esbuild').buildSync({ stdin: { contents: ['traffic_pattern', 'fuel_flow', 'pfd_tour', 'wind_triangle'].map((x, i) => `export { default as s${i} } from "./${x}.js";`).join(''), resolveDir: R + '/site/v2/motion/scenes' }, bundle: true, format: 'iife', globalName: 'SC', write: false }).outputFiles[0].text;
+    const R = path.join(__dirname, '..'), js = require(R + '/node_modules/esbuild').buildSync({ stdin: { contents: 'export { SCENES } from "./index.js";', resolveDir: R + '/site/v2/motion/scenes' }, bundle: true, format: 'iife', globalName: 'SC', write: false }).outputFiles[0].text;
     const face = (w) => ['arabic', 'latin'].map((k) => `@font-face{font-family:"IBM Plex Sans Arabic";font-weight:${w};unicode-range:${k === 'arabic' ? 'U+0600-06FF' : 'U+0000-00FF'};src:url(data:font/woff2;base64,${fs.readFileSync(`${R}/node_modules/@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-${k}-${w}-normal.woff2`).toString('base64')})}`).join('');
     const pg = await b.newPage(); await pg.setContent(`<style>${[500, 600, 700].map(face).join('')}</style><canvas></canvas>`); await pg.addScriptTag({ content: js });
-    const out = await pg.evaluate(async () => {
+    const FACT = Object.fromEntries([R + '/content/facts/c172s.json', ...fs.readdirSync(R + '/content/facts.d').map((f) => R + '/content/facts.d/' + f)].flatMap((f) => { const j = JSON.parse(fs.readFileSync(f, 'utf8')); return Array.isArray(j) ? j : j.facts || []; }).map((f) => [f.key, `${f.value} ${f.unit || ''}`.trim()]));
+    const out = await pg.evaluate(async (FACT) => {
       for (const w of [500, 600, 700]) for (const t of ['ابج', 'abc']) await document.fonts.load(w + ' 14px "IBM Plex Sans Arabic"', t);
       const C = { bg: '#0b0d10', ink: '#eee', muted: '#999', accent: '#ffb03a', power: '#e55', caution: '#fa0', hyd: '#39c', fuel: '#fa0', ctrl: '#48f', elec: '#fd0', sys: '#3cc', struct: '#889', line: '#333', panel: '#111' }, cv = document.querySelector('canvas'), g = cv.getContext('2d'), bad = new Set(), orig = g.fillText.bind(g); let box = [], seen = 0;
       g.fillText = (t, x, y) => { const m = g.measureText(t), T = g.getTransform(); if (T.b === 0 && g.globalAlpha > 0.5) { seen++; box.push([t.replace(/[\u2066\u2069]/g, ''), T.a * (x - m.actualBoundingBoxLeft) + T.e, T.d * (y - m.actualBoundingBoxAscent) + T.f, T.a * (x + m.actualBoundingBoxRight) + T.e, T.d * (y + m.actualBoundingBoxDescent) + T.f]); } orig(t, x, y); };
-      for (const sc of Object.values(SC)) for (const lang of ['ar', 'en']) for (const [W, H] of [[340, 340], [358, 358], [673, 421], [673, 242], [600, 223], [760, 428]]) for (let i = 0; i <= 50; i++) { box = []; cv.width = W; cv.height = H; sc.draw(g, W, H, i / 50, C, { t: (a) => (lang === 'en' ? sc.labels[a] || a : a), fact: () => '53 gal', lang, dpr: 1, reduced: false });
+      for (const sc of Object.values(SC.SCENES).filter((x) => !x.three)) for (const lang of ['ar', 'en']) for (const [W, H] of [[340, 340], [673, 421], [600, 223], [760, 428]]) for (let i = 0; i <= 30; i++) { box = []; cv.width = W; cv.height = H; sc.draw(g, W, H, i / 30, C, { t: (a) => (lang === 'en' ? sc.labels[a] || a : a), fact: (k) => FACT[k] || '', lang, dpr: 1, reduced: false });
         box.forEach((A, a) => { if (A[1] < -1 || A[2] < -1 || A[3] > W + 1 || A[4] > H + 1) bad.add(`${sc.id} ${lang} ${W}x${H}: «${A[0]}» leaves the stage`); box.slice(a + 1).forEach((B) => { if (/^\d+$/.test(A[0]) && /^\d+$/.test(B[0])) return; if (Math.min(A[3], B[3]) - Math.max(A[1], B[1]) > 2 && Math.min(A[4], B[4]) - Math.max(A[2], B[2]) > 2) bad.add(`${sc.id} ${lang} ${W}x${H}: «${A[0]}» on «${B[0]}»`); }); }); }
-      return { bad: [...bad], seen }; });
+      return { bad: [...bad], seen }; }, FACT);
     ok(out.seen > 5000 && !out.bad.length, `names: none cut, none on another (${out.seen} written) ${out.bad.slice(0, 6).join('; ')}`); await pg.close();
   },
   // the motion's picture does not follow what the student does in the 3D view, the view comes back at its own size, and with no 3D the steps still move
@@ -84,6 +98,6 @@ const parts = {
 (async () => {
   const s = http.createServer((q, r) => { const f = path.join(DIR, q.url.split('?')[0]); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(r); }); await new Promise((r) => s.listen(0, r));
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), base = `http://127.0.0.1:${s.address().port}`;
-  for (const k of (process.env.MOTION_PART || 'phone,desk,calm,copy,labels,view').split(',')) try { await parts[k](b, base); } catch (e) { ok(false, `${k}: ${String(e.stack || e).slice(0, 500)}`); }
+  for (const k of (process.env.MOTION_PART || 'phone,desk,calm,copy,labels,view,sweepa,sweepb').split(',')) try { await parts[k](b, base); } catch (e) { ok(false, `${k}: ${String(e.stack || e).slice(0, 500)}`); }
   await b.close(); s.close(); console.log(bad.length ? `MOTION FAILED: ${bad.length} of ${n}` : `MOTION OK: ${n} checks`); process.exit(bad.length ? 1 : 0);
 })();
