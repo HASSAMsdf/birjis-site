@@ -174,16 +174,16 @@
      "When two different metals touch and water or salty moisture collects on them, a small electric cell forms. The metal with the more negative potential (the less noble one) becomes the anode and dissolves, and the other becomes the cathode. Corrosion grows with the potential difference ΔE, and with a cathode area that is large compared with the anode. The airframe of the Cessna is aluminium, with steel bolts and copper wire terminals in it, so the idea applies to it directly."
     ],
     [
-     "يفتح الدرس على طرف سلك من النحاس الأصفر مثبت على ألمنيوم: فرق الجهد كبير، والألمنيوم هو الذي يذوب. أما الفولاذ الكربوني والألمنيوم 2024 فجهداهما متقاربان في هذا الجدول، فالخلية بينهما ضعيفة، لكن الفولاذ يصدأ بنفسه إذا زالت عنه طبقة الكادميوم التي تحميه. الوقاية: طلاء، ومانع تسرب يُبعد الماء، وعزل بين المعدنين. وإذا لزم معدنان فليكن الأنبل هو القطعة الصغيرة، لا العكس.",
-     "The lesson opens on a brass wire terminal fixed to aluminium: the potential difference is large, and it is the aluminium that dissolves. Carbon steel and aluminium 2024 have potentials close to each other in this table, so the cell between them is weak, but the steel rusts by itself once the cadmium layer that protects it is gone. Prevention: paint, a sealant that keeps the water out, and insulation between the two metals. And if two metals are needed, let the nobler one be the small piece, not the other way round."
+     "يفتح الدرس على طرف سلك من النحاس مثبت على ألمنيوم: فرق الجهد كبير، والألمنيوم هو الذي يذوب. أما الفرق بين الفولاذ الكربوني والألمنيوم 2024 فأصغر كثيراً، لكنهما معدنان مختلفان، والألمنيوم هو الذي يتآكل إذا بقي بينهما ماء. لذلك يُطلى مسمار الفولاذ بالكادميوم: هو أقل نبلاً من الاثنين في هذا الجدول، فيذوب بدلاً منهما، وإذا زال صدئ الفولاذ أيضاً. الوقاية: طلاء، ومانع تسرب يُبعد الماء، وعزل بين المعدنين. وإذا لزم معدنان فليكن الأنبل هو القطعة الصغيرة، لا العكس.",
+     "The lesson opens on a copper wire terminal fixed to aluminium: the potential difference is large, and it is the aluminium that dissolves. The difference between carbon steel and aluminium 2024 is much smaller, but they are still two different metals, and it is the aluminium that corrodes if water stays between them. That is why a steel bolt is plated with cadmium: it is less noble than both of them in this table, so it dissolves in their place, and once it is gone the steel rusts too. Prevention: paint, a sealant that keeps the water out, and insulation between the two metals. And if two metals are needed, let the nobler one be the small piece, not the other way round."
     ],
     [
      "نسبة المساحة (مهبط إلى مصعد)",
      "Area ratio (cathode to anode)"
     ],
     [
-     "نحاس أصفر على ألمنيوم",
-     "Brass on aluminium"
+     "نحاس على ألمنيوم",
+     "Copper on aluminium"
     ],
     [
      "مسمار فولاذ في ألمنيوم",
@@ -192,10 +192,6 @@
     [
      "لا خلية: معدن واحد",
      "No cell: one metal"
-    ],
-    [
-     "قليل: الجهدان متقاربان",
-     "Low: the potentials are close"
     ],
     [
      "التيار في الماء",
@@ -210,8 +206,8 @@
      "Cathode ÷ anode area"
     ],
     [
-     "جهود المعادن تقريبية في ماء البحر، وتتغير بالسبيكة وحالة السطح والطلاء. والمعدل النسبي للمقارنة فقط، وليس سرعة تآكل حقيقية.",
-     "The potentials are approximate values in sea water, and change with the alloy, the state of the surface and the coating. The relative rate is only for comparison; it is not a real speed of corrosion."
+     "جهود المعادن من الجدول 4-1 في المرجع العام AC 43-4B، مقيسة في محلول ملحي. أما التيتانيوم وألياف الكربون فليسا فيه، وقيمتاهما تقريبيتان. وتتغير الجهود بالسبيكة وحالة السطح والطلاء. والمعدل النسبي للمقارنة فقط، وليس سرعة تآكل حقيقية، ودرجة الخطر مأخوذة منه لتقريب الفكرة.",
+     "The potentials are from Table 4-1 of the general reference AC 43-4B, measured in a salt solution. Titanium and carbon fibre are not in it, and their two values are approximate. The potentials change with the alloy, the state of the surface and the coating. The relative rate is only for comparison; it is not a real speed of corrosion, and the grade of the danger is taken from it to give the idea."
     ],
     [
      "عند الفحص ابحث عن مسحوق أبيض أو انتفاخ في الطلاء حول مسمار أو طرف سلك، خصوصاً إذا كانت الطائرة تقف قرب البحر. ألياف الكربون والتيتانيوم في القائمة للمقارنة فقط.",
@@ -220,6 +216,10 @@
     [
      "اعرض جسم الطائرة",
      "Show the fuselage"
+    ],
+    [
+     "نحاس",
+     "Copper"
     ]
    ],
    "pat": [
@@ -318,6 +318,10 @@
      "A test coil above a metal surface, eddy currents that weaken with depth, a crack below the surface, and a curve of skin depth against frequency"
     ],
     [
+     "يمر في الملف تيار متناوب فيولّد مجالاً مغناطيسياً متغيراً، وهذا المجال يولّد في المعدن تيارات دوامية تقل كثافتها مع العمق أسّياً: J(z) = J₀ e^(−z/δ). عمق النفاذ δ = 1 / √(π f μ σ) حيث f التردد وμ النفاذية المغناطيسية وσ التوصيلية. تردد أعلى يعني فحصاً أدق للسطح لكنه أقل عمقاً.",
+     "An alternating current in the coil makes a changing magnetic field, and that field induces eddy currents in the metal, whose density falls exponentially with depth: J(z) = J₀ e^(−z/δ). The penetration depth is δ = 1 / √(π f μ σ) where f is the frequency, μ the magnetic permeability and σ the conductivity. A higher frequency means a more accurate inspection of the surface but with less depth."
+    ],
+    [
      "مثال من السيسنا: شق يبدأ عند ثقب برشام في العارضة الأمامية، تحت قشرة الجناح. إشارة الشق على عمق d تتناسب تقريباً مع e^(−d/δ)، لذلك التردد العالي يرى سطح القشرة فقط، والتردد الأقل يصل إلى الطبقة التي تحتها. المعادن الأقل توصيلاً (مثل التيتانيوم) تعطي δ أكبر لنفس التردد. والفولاذ المغناطيسي يعطي δ أصغر كثيراً لأن μ_r كبيرة.",
      "An example from the Cessna: a crack that starts at a rivet hole in the front spar, under the wing skin. The signal of a crack at depth d goes roughly as e^(−d/δ), so a high frequency sees only the surface of the skin, and a lower one reaches the layer below it. Metals that conduct less (such as titanium) give a larger δ at the same frequency. Magnetic steel gives a much smaller δ because μ_r is large."
     ],
@@ -349,6 +353,7 @@
     ]
    ],
    "old": [
+    "تُحدِث الملفات تياراً متناوباً يولّد في المعدن تيارات دوامية تقل كثافتها مع العمق أسّياً: J(z) = J₀ e^(−z/δ). عمق النفاذ δ = 1 / √(π f μ σ) حيث f التردد وμ النفاذية المغناطيسية وσ التوصيلية. تردد أعلى يعني فحصاً أدق للسطح لكنه أقل عمقاً.",
     "إشارة الشق على عمق d تتناسب تقريباً مع e^(−d/δ)، لذلك نختار تردداً يجعل δ مناسباً لعمق التفتيش. المعادن الأقل توصيلاً (التيتانيوم) تعطي δ أكبر لنفس التردد. والفولاذ المغناطيسي يعطي δ أصغر كثيراً بسبب μ_r كبيرة.",
     "يُعاير الفحص على قطعة مرجعية فيها شقوق معروفة؛ وتحدد المراجع تردداً لكل تطبيق."
    ]
@@ -477,8 +482,8 @@
      "On the curve: green is the present arrangement, grey is one system, and red is when all must work. The reliability of one system here is an example for each flight, not a published number for a part of the Cessna."
     ],
     [
-     "كهرباء السيسنا بنفس الفكرة: مولد واحد، وإذا توقف تغذي البطارية الرئيسية الأحمال، وإذا توقفت هي أيضاً تغذي البطارية الاحتياطية الأجهزة الأساسية وحدها 30 دقيقة على الأقل.",
-     "The Cessna's electricity follows the same idea: there is one alternator; if it stops, the main battery feeds the loads, and if that stops too, the standby battery feeds only the essential instruments for at least 30 minutes."
+     "كهرباء السيسنا بنفس الفكرة: مولد واحد، وإذا توقف تغذي البطارية الرئيسية الأحمال. وفي النسخة ذات الشاشات (NAV III)، إذا توقفت هي أيضاً تغذي البطارية الاحتياطية الأجهزة الأساسية وحدها 30 دقيقة على الأقل.",
+     "The Cessna's electricity follows the same idea: there is one alternator, and if it stops, the main battery feeds the loads. In the version with screens (NAV III), if that stops too, the standby battery feeds only the essential instruments for at least 30 minutes."
     ],
     [
      "الازدواجية تنفع إذا عرفت أن الاثنين سليمان. لذلك يُفحص كل مغناطيس وحده قبل الإقلاع.",
@@ -660,8 +665,8 @@
      "The Cessna is filled with 100LL aviation gasoline through a cap on top of each wing, and each tank holds 28 gallons. The movement of the fuel in the hose and the filter makes a static electric charge, which then drains away through the fuel itself with a time constant τ = ε₀ ε_r / σ, where ε₀ = 8.85×10⁻¹² F/m, ε_r is the relative permittivity (about 2) and σ the conductivity. The remaining charge falls exponentially: q(t) = q₀ e^(−t/τ)."
     ],
     [
-     "توصيلية الوقود النقي صغيرة جداً، فقد يصل τ إلى عشرات الثواني وتدخل الشحنة إلى الخزان مع الوقود. وإضافة مادة مبدّدة للشحنة ترفع التوصيلية فيقصر τ. والخطر شرارة بين الفوهة وفتحة الخزان، وهناك بخار البنزين. لذلك صِل سلك الربط من المضخة أو مركبة الوقود إلى الطائرة قبل فتح الغطاء، وأبقِ الفوهة ملامسة للفتحة أثناء التعبئة. جرّب فصل السلك وانظر إلى الفتحة.",
-     "The conductivity of pure fuel is very small, so τ can reach tens of seconds and the charge enters the tank with the fuel. Adding a static dissipator raises the conductivity, and τ becomes shorter. The danger is a spark between the nozzle and the filler opening, where there is gasoline vapour. So connect the bonding wire from the pump or the fuel truck to the aircraft before you open the cap, and keep the nozzle touching the opening while you fill. Try disconnecting the wire and look at the opening."
+     "توصيلية الوقود النقي صغيرة جداً، فقد يصل τ إلى عشرات الثواني وتدخل الشحنة إلى الخزان مع الوقود. وإضافة مادة مبدّدة للشحنة ترفع التوصيلية فيقصر τ. هذه المادة شأن مورّد الوقود، أما الطيار والفني فلا يضيفان إلى الوقود إلا ما يسمح به دليل الطائرة. والخطر شرارة بين الفوهة وفتحة الخزان، وهناك بخار البنزين. لذلك صِل سلك الربط من المضخة أو مركبة الوقود إلى الطائرة قبل فتح الغطاء، وأبقِ الفوهة ملامسة للفتحة أثناء التعبئة. جرّب فصل السلك وانظر إلى الفتحة.",
+     "The conductivity of pure fuel is very small, so τ can reach tens of seconds and the charge enters the tank with the fuel. Adding a static dissipator raises the conductivity, and τ becomes shorter. That additive is the fuel supplier's business: the pilot and the mechanic add nothing to the fuel except what the aircraft's manual allows. The danger is a spark between the nozzle and the filler opening, where there is gasoline vapour. So connect the bonding wire from the pump or the fuel truck to the aircraft before you open the cap, and keep the nozzle touching the opening while you fill. Try disconnecting the wire and look at the opening."
     ],
     [
      "سلك الربط موصول",
@@ -1183,6 +1188,10 @@
     [
      "اعرض غطاء العجلة وطرف الجناح",
      "Show the wheel fairing and wing tip"
+    ],
+    [
+     "القص وحده مقبول، والمرجع نحو 50",
+     "Shear alone OK; reference: about 50"
     ]
    ],
    "pat": [
