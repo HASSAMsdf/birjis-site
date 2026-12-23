@@ -1,0 +1,357 @@
+{
+ "lessons": {
+  "mnt:0": {
+   "en": [
+    [
+     "مفتاح عزم بوصلة تمديد على مسمار من مسامير المروحة، وسهم القوة والذراع الفعلي، ومنحنى زيادة العزم مع طول الوصلة لثلاث زوايا",
+     "A torque wrench with an extension on one of the propeller bolts, the force arrow and the effective arm, and curves of the extra torque against the length of the extension for three angles"
+    ],
+    [
+     "مسامير المروحة في السيسنا تُشدّ بمفتاح عزم. المفتاح معايَر على طوله L، أي أنه يقرأ T = F · L حيث F قوة يدك على المقبض. إذا ركّبت وصلة طولها E على استقامة المفتاح صار الذراع الفعلي L + E، فيصل إلى المسمار عزم أكبر مما تقرأ: T_فعلي = T_قراءة (L + E)/L.",
+     "The propeller bolts of the Cessna are tightened with a torque wrench. The wrench is calibrated for its own length L: it reads T = F · L, where F is the force of your hand on the grip. If you fit an extension of length E in line with the wrench, the effective arm becomes L + E, and the bolt gets more torque than you read: T_actual = T_reading (L + E)/L."
+    ],
+    [
+     "للوصول إلى العزم المطلوب اضبط المفتاح على T_ضبط = T_هدف · L / (L + E cos θ)، حيث θ زاوية الوصلة مع محور المفتاح. بلا هذا التصحيح يُشدّ المسمار أكثر من اللازم، وقد تتلف أسنانه أو ينكسر. لذلك يطلب المرجع العام للصيانة AC 43.13-1B تعديل الضبط كلما غيّرت القطعة المضافة طول المفتاح.",
+     "To reach the required torque, set the wrench to T_set = T_target · L / (L + E cos θ), where θ is the angle of the extension to the axis of the wrench. Without this correction the bolt is tightened too much, and its threads may be damaged or it may break. That is why the general maintenance reference AC 43.13-1B asks for the setting to be adjusted whenever an adapter changes the length of the wrench."
+    ],
+    [
+     "العزم المطلوب (رقم للتدريب)",
+     "Required torque (a practice number)"
+    ],
+    [
+     "بلا تصحيح",
+     "Without correction"
+    ],
+    [
+     "أرقام الدرس كلها للتدريب، وليست لمسمار محدد في السيسنا. العزم المطلوب وطريقة الشدّ يؤخذان من دليل صيانة الطائرة.",
+     "All the numbers of the lesson are for practice, not for any particular bolt of the Cessna. The required torque and the way to tighten come from the aircraft's maintenance manual."
+    ],
+    [
+     "قِس L من مكان يدك على المقبض إلى مركز رأس المفتاح. والوصلة العمودية (90°) لا تغيّر العزم لأن cos 90° = 0.",
+     "Measure L from the place of your hand on the grip to the centre of the wrench head. An extension at a right angle (90°) does not change the torque, because cos 90° = 0."
+    ],
+    [
+     "من نفس المرجع العام: عايِر المفتاح مرة في السنة على الأقل، وبعد كل سقوط. وإذا كانت الصامولة تقاوم الدوران قبل أن تلامس السطح فأضف عزم الاحتكاك هذا إلى العزم المطلوب.",
+     "From the same general reference: calibrate the wrench at least once a year, and after every drop. And if the nut resists turning before it touches the surface, add that friction torque to the required torque."
+    ]
+   ],
+   "pat": [
+    [
+     "زيادة {0} %",
+     "{0} % too much"
+    ]
+   ],
+   "old": [
+    "مفتاح العزم يُعايَر على أساس ذراع محدد L: يقرأ العزم T = F · L حيث F القوة على المقبض. عند إضافة وصلة تمديد طولها E على استقامة المفتاح يصبح الذراع الفعلي L + E، فيكون العزم المطبّق على المسمار أكبر من القراءة: T_فعلي = T_قراءة (L + E)/L.",
+    "لتحقيق العزم المطلوب نضبط المفتاح على T_ضبط = T_هدف · L / (L + E cos θ) حيث θ زاوية الوصلة مع محور المفتاح (cos θ تأخذ الاتجاه في الحسبان). إهمال هذا التصحيح قد يؤدي إلى شد زائد وتلف المسمار أو الصامولة؛ ولهذا تنص إجراءات الصيانة على استخدام معادلة التصحيح أو أدوات معايرة مناسبة.",
+    "الأمثلة بوحدات SI. بعض المفاتيح تُعاير بوصلات خاصة تُدرج تعليمات المصنّع في بطاقة المعايرة.",
+    "وصلة عمودية (90°) لا تغيّر العزم لأن cos 90° = 0، لكن الوضع العملي قد يتطلب الحرص."
+   ]
+  },
+  "mnt:1": {
+   "en": [
+    [
+     "مسمار يربط طرف دعامة الجناح بوصلتها، مع مستويات القص وسهمي الشد، ومنحنى سعة القص وسعة الضغط مع قطر المسمار",
+     "A bolt joins the end of the wing strut to its fitting, with the shear planes and the two pulling arrows, and curves of shear capacity and bearing capacity against the bolt diameter"
+    ],
+    [
+     "طرف دعامة الجناح في السيسنا مثبت بمسمار يمر في وصلة، وفي الطيران تُشدّ الدعامة فيحمل المسمار. قد تفشل الوصلة بقص المسمار نفسه، أو بسحق جدار الثقب (ضغط الحمل bearing)، أو بانخلاع حافة الثقب. سعة القص P_s = n · τ · (π d²/4) حيث n عدد مستويات القص: 1 إذا تراكبت قطعتان، و2 إذا دخلت قطعة بين قطعتين. وسعة الضغط P_b = σ_b · d · t حيث t سماكة القطعة التي يضغط عليها المسمار (الوسطى في القص المزدوج).",
+     "The end of the Cessna's wing strut is held by a bolt through a fitting, and in flight the strut is pulled, so the bolt carries load. The joint can fail by shearing the bolt itself, by crushing the wall of the hole (bearing), or by tearing out the edge of the hole. The shear capacity is P_s = n · τ · (π d²/4), where n is the number of shear planes: 1 if two pieces overlap, and 2 if one piece goes between two. The bearing capacity is P_b = σ_b · d · t, where t is the thickness of the piece the bolt presses on (the middle one in double shear)."
+    ],
+    [
+     "السعة الفعلية هي الأقل بينهما. زيادة القطر ترفع القص بمربع القطر، وترفع الضغط بنسبة القطر نفسها، فعند قطر كبير يصبح الضغط هو الحاكم. والقص المزدوج يضاعف سعة القص ولا يغيّر سعة الضغط، لذلك يفيد عندما يكون المسمار هو الحلقة الأضعف. جرّب «قص مفرد» ثم «قص مزدوج»: المسمار نفسه والحمل نفسه.",
+     "The real capacity is the smaller of the two. A larger diameter raises the shear capacity with the square of the diameter and the bearing capacity only in proportion, so with a large bolt bearing governs. Double shear doubles the shear capacity and does not change the bearing capacity, so it helps when the bolt is the weaker link. Try “Single shear” and then “Double shear”: the same bolt and the same load."
+    ],
+    [
+     "سماكة القطعة",
+     "Thickness of the piece"
+    ],
+    [
+     "قطعة سميكة",
+     "Thick piece"
+    ],
+    [
+     "ضغط الثقب",
+     "Bearing"
+    ],
+    [
+     "وصلة الجسم",
+     "Fuselage fitting"
+    ],
+    [
+     "طرف الدعامة",
+     "Strut end"
+    ],
+    [
+     "القطر والسماكة والمقاومة والحمل أرقام للتدريب، وبلا معامل أمان. للمقياس فقط: عند الوزن الأقصى 2,550 رطلاً وحد الحمل 3.8 g (الفئة العادية والقلابات مرفوعة) يحمل جناحا السيسنا معاً نحو 43 kN. أما حصة الدعامة من هذا الحمل فليست في مراجعنا.",
+     "The diameter, thickness, strengths and load are practice numbers, without a safety factor. For scale only: at the maximum weight of 2,550 lb and the load limit of 3.8 g (normal category, flaps up) the two wings of the Cessna carry about 43 kN together. The strut's share of that load is not in our references."
+    ],
+    [
+     "المسمار يُختار بنوعه وطوله من وثائق صانع الطائرة، ولا يُبدَّل بمسمار يشبهه.",
+     "The bolt is chosen by type and length from the aircraft maker's documents, and is never replaced by one that only looks like it."
+    ],
+    [
+     "اعرض دعامة الجناح على الطائرة",
+     "Show the wing strut on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "سعة القص {0} kN",
+     "Shear capacity {0} kN"
+    ],
+    [
+     "سعة الضغط {0} kN",
+     "Bearing capacity {0} kN"
+    ]
+   ],
+   "old": [
+    "وصلة المسمار تفشل بإحدى طرق: قص المسمار نفسه، أو سحق جدار الثقب (ضغط الحمل bearing)، أو قص الحافة، أو شد المسمار. سعة القص P_s = n · τ · (π d²/4) حيث n عدد مستويات القص (1 للقص المفرد و2 للمزدوج). وسعة الضغط P_b = σ_b · d · t حيث t أقل سماكة للصفيحة.",
+    "السعة الفعلية هي الأقل بينهما. زيادة القطر ترفع القص بمربعه والضغط خطياً، فعند قطر كبير يصبح الضغط هو الحاكم. والقص المزدوج يضاعف سعة القص دون تغيير الضغط، لذلك يفيد حين يكون المسمار نفسه هو الحلقة الأضعف.",
+    "القيم أمثلة بلا معاملات أمان؛ التصميم الحقيقي يضيف عوامل ويراعي الشد والعزم الانحنائي ووجود الفلزات المختلفة.",
+    "اختيار المسمار يتم من كتيب الهياكل (SRM) وليس من هذه الحسبة."
+   ]
+  },
+  "mnt:2": {
+   "en": [
+    [
+     "ثقب برشام بقرب حافة صفيحة، مع خطي القص نحو الحافة وسهم الحمل، ومنحنى سعة الانخلاع وسعة الضغط مع النسبة e/D",
+     "A rivet hole near the edge of a sheet, with the two shear lines towards the edge and the load arrow, and curves of tear-out capacity and bearing capacity against the ratio e/D"
+    ],
+    [
+     "قشرة جناح السيسنا صفائح رقيقة من سبائك الألمنيوم مثبتة بصفوف من البراشيم. إذا كان ثقب البرشام قريباً من حافة الصفيحة فقد تنخلع القطعة التي بين الثقب والحافة، بقصها على خطين متوازيين: P_حافة = 2 (e − D/2) t τ_u. وسعة الضغط على جدار الثقب P_ضغط = σ_br D t. والأصغر بينهما هو الذي يحكم.",
+     "The wing skin of the Cessna is thin sheets of aluminium alloy held by rows of rivets. If a rivet hole is close to the edge of the sheet, the piece between the hole and the edge can tear out, sheared along two parallel lines: P_edge = 2 (e − D/2) t τ_u. The bearing capacity of the wall of the hole is P_bearing = σ_br D t. The smaller of the two governs."
+    ],
+    [
+     "نعبّر عن القرب من الحافة بالنسبة e/D، وعندما تصغر تنخفض السعة بسرعة. المرجع العام للصيانة AC 43.13-1B يطلب أولاً أن تطابق مسافات البنية الأصلية. وإذا كان في متانة البنية الأصلية شك فهو يعطي حداً أدنى لصف واحد من البراشيم: مسافة الحافة ضعفا القطر، والتباعد بين البراشيم ثلاثة أضعافه. بهذا يحكم الضغط ولا تنخلع الحافة.",
+     "Closeness to the edge is given by the ratio e/D, and when it gets small the capacity falls quickly. The general maintenance reference AC 43.13-1B first asks you to match the distances of the original structure. If the strength of the original structure is in doubt, it gives a minimum for a single row of rivets: an edge distance of twice the diameter, and a spacing of three times the diameter. In this way bearing governs and the edge does not tear out."
+    ],
+    [
+     "انخلاع",
+     "Tear-out"
+    ],
+    [
+     "ضغط الثقب",
+     "Bearing"
+    ],
+    [
+     "يحكم الضغط من",
+     "Bearing governs from"
+    ],
+    [
+     "حافة الصفيحة",
+     "Edge of the sheet"
+    ],
+    [
+     "القاعدة 2D أكبر من النسبة الحرجة في هذا الحساب (نحو 1.6)، والفرق يعوّض عيوب الثقب وخطأ القياس.",
+     "The 2D rule is larger than the critical ratio of this calculation (about 1.6), and the difference covers flaws of the hole and errors of measurement."
+    ],
+    [
+     "قطر البرشام وسماكة الصفيحة والمقاومات هنا أمثلة، وليست أرقام السيسنا. أي إصلاح يتبع دليل صيانة الطائرة.",
+     "The rivet diameter, the sheet thickness and the strengths here are examples, not the Cessna's numbers. Any repair follows the aircraft's maintenance manual."
+    ],
+    [
+     "اعرض قشرة الجناح على الطائرة",
+     "Show the wing skin on the aircraft"
+    ]
+   ],
+   "pat": [],
+   "old": [
+    "عندما يكون الثقب قريباً من الحافة قد تنخلع قطعة الصفيحة بين الثقب والحافة بقصها على مستويين متوازيين: P_قص-حافة = 2 (e − D/2) t τ_u. وسعة الضغط على جدار الثقب P_ضغط = σ_br D t. ما دام الأول أكبر يحكم الضغط، وإلا ينخلع الحافة قبل أن يصل الضغط حده.",
+    "مسافة الحافة e تُعبّر عنها النسبة e/D. عند نسبة صغيرة تنخفض السعة بسرعة. تتبنى قواعد التصميم نسبة دنيا نحو 2 (ثقوب المسامير في الألمنيوم)، لتكون السعة محكومة بالضغط فيتحمل الجدار بدل انخلاع الحافة. ولهذا لا يُسمح بتقريب الثقوب من الحواف في الإصلاحات.",
+    "القاعدة الشائعة 2D مقبولة لأن النسبة الحرجة قريبة منها لمعظم السبائك، ولتعوّض عيوب الثقوب.",
+    "التعديلات على الإصلاح تتبع حدود دليل الإصلاح الهيكلي بشأن المسافات الدنيا."
+   ]
+  },
+  "mnt:3": {
+   "en": [
+    [
+     "معدنان متلامسان فوقهما قطرة ماء، الأقل نبلاً يذوب، وسهم التيار داخل الماء، ومنحنى معدل التآكل النسبي مع نسبة مساحة المهبط إلى المصعد",
+     "Two metals in contact with a drop of water on them, the less noble one dissolves, an arrow of the current inside the water, and a curve of the relative corrosion rate against the ratio of cathode area to anode area"
+    ],
+    [
+     "عندما يتلامس معدنان مختلفان ويجتمع عليهما ماء أو رطوبة مالحة تتكون خلية كهربائية صغيرة. المعدن صاحب الجهد الأكثر سلبية (الأقل نبلاً) يصير مصعداً ويذوب، والآخر يصير مهبطاً. ويزداد التآكل مع فرق الجهد ΔE، ومع كبر مساحة المهبط بالنسبة إلى المصعد. هيكل السيسنا من الألمنيوم، وفيه مسامير فولاذ وأطراف أسلاك نحاسية، فالفكرة تخصها مباشرة.",
+     "When two different metals touch and water or salty moisture collects on them, a small electric cell forms. The metal with the more negative potential (the less noble one) becomes the anode and dissolves, and the other becomes the cathode. Corrosion grows with the potential difference ΔE, and with a cathode area that is large compared with the anode. The airframe of the Cessna is aluminium, with steel bolts and copper wire terminals in it, so the idea applies to it directly."
+    ],
+    [
+     "يفتح الدرس على طرف سلك من النحاس الأصفر مثبت على ألمنيوم: فرق الجهد كبير، والألمنيوم هو الذي يذوب. أما الفولاذ الكربوني والألمنيوم 2024 فجهداهما متقاربان في هذا الجدول، فالخلية بينهما ضعيفة، لكن الفولاذ يصدأ بنفسه إذا زالت عنه طبقة الكادميوم التي تحميه. الوقاية: طلاء، ومانع تسرب يُبعد الماء، وعزل بين المعدنين. وإذا لزم معدنان فليكن الأنبل هو القطعة الصغيرة، لا العكس.",
+     "The lesson opens on a brass wire terminal fixed to aluminium: the potential difference is large, and it is the aluminium that dissolves. Carbon steel and aluminium 2024 have potentials close to each other in this table, so the cell between them is weak, but the steel rusts by itself once the cadmium layer that protects it is gone. Prevention: paint, a sealant that keeps the water out, and insulation between the two metals. And if two metals are needed, let the nobler one be the small piece, not the other way round."
+    ],
+    [
+     "نسبة المساحة (مهبط إلى مصعد)",
+     "Area ratio (cathode to anode)"
+    ],
+    [
+     "نحاس أصفر على ألمنيوم",
+     "Brass on aluminium"
+    ],
+    [
+     "مسمار فولاذ في ألمنيوم",
+     "Steel bolt in aluminium"
+    ],
+    [
+     "لا خلية: معدن واحد",
+     "No cell: one metal"
+    ],
+    [
+     "قليل: الجهدان متقاربان",
+     "Low: the potentials are close"
+    ],
+    [
+     "التيار في الماء",
+     "Current in the water"
+    ],
+    [
+     "إلكترونات في المعدن",
+     "Electrons in the metal"
+    ],
+    [
+     "مساحة المهبط ÷ المصعد",
+     "Cathode ÷ anode area"
+    ],
+    [
+     "جهود المعادن تقريبية في ماء البحر، وتتغير بالسبيكة وحالة السطح والطلاء. والمعدل النسبي للمقارنة فقط، وليس سرعة تآكل حقيقية.",
+     "The potentials are approximate values in sea water, and change with the alloy, the state of the surface and the coating. The relative rate is only for comparison; it is not a real speed of corrosion."
+    ],
+    [
+     "عند الفحص ابحث عن مسحوق أبيض أو انتفاخ في الطلاء حول مسمار أو طرف سلك، خصوصاً إذا كانت الطائرة تقف قرب البحر. ألياف الكربون والتيتانيوم في القائمة للمقارنة فقط.",
+     "During an inspection look for white powder or blistered paint around a bolt or a wire terminal, above all if the aircraft is parked near the sea. Carbon fibre and titanium are in the list only for comparison."
+    ],
+    [
+     "اعرض جسم الطائرة",
+     "Show the fuselage"
+    ]
+   ],
+   "pat": [
+    [
+     "المعدل النسبي {0}",
+     "Relative rate {0}"
+    ]
+   ],
+   "old": [
+    "عندما يتلامس معدنان مختلفان بوجود إلكتروليت (رطوبة أو ماء مالح) يتكون عنصر كهروكيميائي: المعدن ذو الجهد الأكثر سلبية (الأقل نبلاً) يكون المصعد ويذوب، والأنبل مهبط. ويزداد معدل التآكل مع فرق الجهد ΔE وكلما كبرت مساحة المهبط نسبة إلى المصعد.",
+    "لهذا يُتجنب مسمار ألمنيوم صغير على صفيحة كربون كبيرة، ويُستخدم مسمار نبيل صغير على سطح مصعدي كبير (التيار موزع)، وتُعزل المعادن بمانع تسرب أو طلاء أو أغطية بلاستيكية. الألياف الكربونية نبيلة جداً، لذا تحتاج الفلزات المتصلة بها حماية خاصة.",
+    "جهود المعادن تقريبية في ماء البحر نسبة لمرجع قياسي، وتتغير بالسبيكة والسطح؛ المعدل النسبي هنا مقياس مقارنة وليس سرعة تآكل فعلية.",
+    "الحماية: عزل كهربائي، مانع تسرب، طلاء، تراكب معدني بينهما مثل الأنودة، وتصميم الصرف بحيث لا يبقى الماء."
+   ]
+  },
+  "mnt:4": {
+   "en": [
+    [
+     "ثلاثة أعمدة تبيّن حصة كل نوع من الدورات في تلف الكلال لكل رحلة، ومنحنى S–N وعليه نقاط الإجهاد الثلاث",
+     "Three columns with the share of each kind of cycle in the fatigue damage of one flight, and an S–N curve with the three stress points on it"
+    ],
+    [
+     "في كل رحلة يُحمَّل هيكل السيسنا ويُفرَّغ مرات كثيرة. الدورة الكبيرة هي أرض–جو–أرض: الجناح بلا رفع على الأرض، ثم يحمل وزن الطائرة في الجو. ومعها دورات أصغر من الهبّات، ودورات من المنعطفات وتمارين التدريب والهبوط. كل مستوى إجهاد S له عمر N حسب منحنى S–N: N = 10⁶ (S₀/S)ᵐ حيث S₀ الإجهاد الذي يتحمله المعدن مليون دورة.",
+     "On every flight the structure of the Cessna is loaded and unloaded many times. The large cycle is ground–air–ground: the wing has no lift on the ground, then carries the weight of the aircraft in the air. With it come smaller cycles from gusts, and cycles from turns, training manoeuvres and the landing. Each stress level S has a life N from the S–N curve: N = 10⁶ (S₀/S)ᵐ, where S₀ is the stress the metal stands for a million cycles."
+    ],
+    [
+     "تقول قاعدة ماينر إن التلف يتراكم بالجمع: D = Σ n_i / N_i، ويُتوقع الفشل عند D = 1. فعدد الرحلات حتى الفشل = 1 ÷ تلف الرحلة الواحدة، ثم نقسمه على معامل تشتت لأن العينات تختلف كثيراً. والإجهاد العالي يهيمن لأن N تقل بقوة m. مثال: منعطف مستوٍ بميل 60° يحمّل الجناح 2 g، أي ضعف الطيران المستقيم، وعند m = 8 يعني ضعف الإجهاد عمراً أقصر 256 مرة.",
+     "Miner's rule says that damage simply adds up: D = Σ n_i / N_i, and failure is expected at D = 1. So the number of flights to failure = 1 ÷ the damage of one flight, and we then divide it by a scatter factor because specimens differ a lot. High stress dominates because N falls with the power m. Example: a level turn at 60° of bank loads the wing to 2 g, twice straight flight, and at m = 8 twice the stress means a life 256 times shorter."
+    ],
+    [
+     "إجهاد المنعطفات والهبّات الأكبر (6 دورات)",
+     "Stress of turns and larger gusts (6 cycles)"
+    ],
+    [
+     "رحلات الطائرة في السنة (مثال)",
+     "Flights of the aircraft in a year (example)"
+    ],
+    [
+     "رحلات هادئة",
+     "Calm flights"
+    ],
+    [
+     "تدريب مكثف وهبّات قوية",
+     "Hard training and strong gusts"
+    ],
+    [
+     "الكبيرة",
+     "Large"
+    ],
+    [
+     "هبّات ×40",
+     "Gusts ×40"
+    ],
+    [
+     "منعطفات ×6",
+     "Turns ×6"
+    ],
+    [
+     "العمر المسموح بالسنوات",
+     "Allowed life in years"
+    ],
+    [
+     "الإجهادات وعدد الدورات وS₀ = 120 MPa ومعامل التشتت وعدد الرحلات في السنة كلها أمثلة، وليست بيانات السيسنا. والقاعدة الخطية تتجاهل ترتيب الأحمال والإجهاد المتوسط.",
+     "The stresses, the number of cycles, S₀ = 120 MPa, the scatter factor and the flights in a year are all examples, not data of the Cessna. The linear rule ignores the order of the loads and the mean stress."
+    ],
+    [
+     "في الواقع لا تطير الطائرة على هذا الرقم بل على الفحوص. القاعدة الأمريكية 14 CFR 91.409 تطلب فحصاً سنوياً، وفحصاً كل 100 ساعة إذا كانت الطائرة تنقل أشخاصاً بأجر أو يُدرَّس عليها بأجر. ومعها تعليمات الصانع وتوجيهات الصلاحية. وبعد هبوط قاسٍ أو اضطراب شديد تُفحص قبل الرحلة التالية.",
+     "In practice the aircraft does not fly on this number but on its inspections. The American rule 14 CFR 91.409 asks for an annual inspection, and for one every 100 hours if the aircraft carries people for hire or is used to teach for hire. With it come the maker's instructions and the airworthiness directives. And after a hard landing or severe turbulence it is inspected before the next flight."
+    ],
+    [
+     "اعرض عارضة الجناح ودعامته",
+     "Show the wing spar and strut"
+    ]
+   ],
+   "pat": [
+    [
+     "العمر {0} رحلة",
+     "Life {0} flights"
+    ],
+    [
+     "المسموح {0} رحلة",
+     "Allowed {0} flights"
+    ]
+   ],
+   "old": [
+    "في كل رحلة تمر الطائرة بدورات إجهاد مختلفة: دورة كبيرة واحدة (أرض–جو–أرض: ضغط المقصورة وتحميل الجناح) وعدد كبير من دورات الهبّات الأصغر. كل مستوى يحمل عمراً N_i حسب منحنى S–N: N = 10⁶ (S₀/S)ᵐ حيث S₀ إجهاد التحمل عند مليون دورة.",
+    "تقول قاعدة ماينر إن التلف الجزئي يتراكم خطياً: D = Σ n_i / N_i، ويحدث الفشل عند D = 1. إذن عدد الرحلات حتى الفشل = 1 / D لكل رحلة. ثم يُقسم على معامل تشتت (3 إلى 5) لضمان الأمان، وهو العمر المسموح. الإجهاد الأعلى يهيمن على التلف لأن N تقل بقوة m.",
+    "القاعدة الخطية تتجاهل أثر ترتيب الأحمال والإجهاد المتوسط. مصمّمو الهياكل يستخدمون بيانات اختبار وطيفاً مفصلاً.",
+    "S₀ = 120 MPa مثال ثابت هنا؛ حدود عمر الهيكل تأتي من برنامج السلامة الهيكلية للمصنّع."
+   ]
+  },
+  "mnt:5": {
+   "en": [
+    [
+     "ملف فحص فوق سطح معدني وتيارات دوامية تضعف مع العمق، وشق تحت السطح، ومنحنى عمق النفاذ مع التردد",
+     "A test coil above a metal surface, eddy currents that weaken with depth, a crack below the surface, and a curve of skin depth against frequency"
+    ],
+    [
+     "مثال من السيسنا: شق يبدأ عند ثقب برشام في العارضة الأمامية، تحت قشرة الجناح. إشارة الشق على عمق d تتناسب تقريباً مع e^(−d/δ)، لذلك التردد العالي يرى سطح القشرة فقط، والتردد الأقل يصل إلى الطبقة التي تحتها. المعادن الأقل توصيلاً (مثل التيتانيوم) تعطي δ أكبر لنفس التردد. والفولاذ المغناطيسي يعطي δ أصغر كثيراً لأن μ_r كبيرة.",
+     "An example from the Cessna: a crack that starts at a rivet hole in the front spar, under the wing skin. The signal of a crack at depth d goes roughly as e^(−d/δ), so a high frequency sees only the surface of the skin, and a lower one reaches the layer below it. Metals that conduct less (such as titanium) give a larger δ at the same frequency. Magnetic steel gives a much smaller δ because μ_r is large."
+    ],
+    [
+     "ألمنيوم: شق سطحي",
+     "Aluminium: surface crack"
+    ],
+    [
+     "ألمنيوم: شق تحت القشرة",
+     "Aluminium: crack under the skin"
+    ],
+    [
+     "شق",
+     "Crack"
+    ],
+    [
+     "يُعاير الجهاز على قطعة مرجعية من نفس المعدن فيها شقوق معروفة. والأعماق والترددات هنا أمثلة: مكان الفحص وتردده وموعده من تعليمات الفحص لتلك القطعة في وثائق الطائرة.",
+     "The instrument is calibrated on a reference piece of the same metal with known cracks in it. The depths and frequencies here are examples: where to inspect, at what frequency and when come from the inspection instructions for that part in the aircraft's documents."
+    ],
+    [
+     "اعرض العارضة الأمامية",
+     "Show the front spar"
+    ]
+   ],
+   "pat": [
+    [
+     "عمق الشق {0} mm",
+     "Crack depth {0} mm"
+    ]
+   ],
+   "old": [
+    "إشارة الشق على عمق d تتناسب تقريباً مع e^(−d/δ)، لذلك نختار تردداً يجعل δ مناسباً لعمق التفتيش. المعادن الأقل توصيلاً (التيتانيوم) تعطي δ أكبر لنفس التردد. والفولاذ المغناطيسي يعطي δ أصغر كثيراً بسبب μ_r كبيرة.",
+    "يُعاير الفحص على قطعة مرجعية فيها شقوق معروفة؛ وتحدد المراجع تردداً لكل تطبيق."
+   ]
+  }
+ }
+}
