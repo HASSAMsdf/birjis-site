@@ -1,3 +1,6 @@
 # URLs of earlier packages keep working: they now open the current page
 /birjis.html  /  301
 /loader.html  /  301
+# the pages of the sections the site does not show (content/sections.json "visible": false). Without «!»: a page that exists wins
+/b737/*  /c172/  302
+/a380-b747/*  /c172/  302

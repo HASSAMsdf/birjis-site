@@ -73,9 +73,11 @@ export function priceOf(sec) {
   const iqd = envIqd || (Number.isInteger(p.price_iqd) && p.price_iqd > 0 ? p.price_iqd : 0);
   return { usd: p.price_usd, iqd, sales_enabled: enabled && iqd > 0, duration_days: PRICING.duration_days || 365 };
 }
+// only the sections the site shows (content/sections.json "visible"). A hidden one keeps its id, codes and entitlements: SECTION_IDS has them all
 export function publicSections() {
-  if (!paymentsOn()) return SECTIONS.map(({ duration_days, ...s }) => s);   // codes only: no price, no sale, no yearly term leaves the server
-  return SECTIONS.map((s) => { const p = priceOf(s.id); return { ...s, price_usd: p.usd, price_iqd: p.iqd || null, sales_enabled: p.sales_enabled, duration_days: p.duration_days }; });
+  const shown = SECTIONS.filter((s) => s.visible !== false).map(({ visible, ...s }) => s);
+  if (!paymentsOn()) return shown.map(({ duration_days, ...s }) => s);   // codes only: no price, no sale, no yearly term leaves the server
+  return shown.map((s) => { const p = priceOf(s.id); return { ...s, price_usd: p.usd, price_iqd: p.iqd || null, sales_enabled: p.sales_enabled, duration_days: p.duration_days }; });
 }
 
 // ---- entitlements

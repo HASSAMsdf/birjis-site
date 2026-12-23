@@ -10,12 +10,16 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), A
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "site.config.json"), "utf8")), SITE = path.resolve(arg("--site") || path.join(ROOT, "dist/site"));
 const LIVE = A.includes("--live") ? CFG.site_url : arg("--url"), SHOTS = arg("--shots"), fails = [], T0 = Date.now(); let n = 0;
 const ok = (c, m) => { n++; if (!c) { fails.push(m); console.log("  ✗ " + m); } return !!c; };
-const BASE = ["/", "/c172/", "/c172/lessons/", "/c172/parts/", "/c172/cockpit/", "/c172/flight/", "/b737/", "/a380-b747/", "/account/", "/about/", "/contact/", "/credits/", "/privacy/", "/terms/"];
+const BASE = ["/", "/c172/", "/c172/lessons/", "/c172/parts/", "/c172/cockpit/", "/c172/flight/", "/account/", "/about/", "/contact/", "/credits/", "/privacy/", "/terms/"];
 
 // ---------- the package
 function files() {
   const at = (p) => path.join(SITE, p.endsWith("/") ? p + "index.html" : p), has = (p) => fs.existsSync(at(p)) && fs.statSync(at(p)).size > 0, rd = (p) => fs.readFileSync(at(p), "utf8");
   if (!ok(has("/"), "index.html is missing or empty")) return;
+  // a section the site does not show (content/sections.json "visible": false) has no page, no line in the sitemap and no name in the head
+  const HID = JSON.parse(fs.readFileSync(path.join(ROOT, "content/sections.json"), "utf8")).filter((s) => s.visible === false), RX = /A380|\b7[34]7\b|Boeing|Airbus|بوينغ|إيرباص/;
+  for (const s of HID) { ok(!fs.existsSync(path.join(SITE, s.path)), `${s.path}/ is a hidden section and has a page`); ok(!rd("/sitemap.xml").includes(s.path + "/"), `${s.path}/ is hidden and is in the sitemap`); ok(rd("/_redirects").includes(s.path + "/*"), `${s.path}/ is hidden and its old links lead nowhere`); }
+  if (HID.length) { ok(!RX.test(rd("/").split("</head>")[0].replace(/<style>[\s\S]*?<\/style>/g, "")), "the app's head names a hidden aircraft"); ok(!RX.test(rd("/manifest.webmanifest")), "the manifest names a hidden aircraft"); }
   for (const p of [...BASE, "/404.html", "/error.html", "/sw.js", "/_headers", "/_redirects", "/sitemap.xml", "/robots.txt", "/manifest.webmanifest", "/logo.png"]) ok(has(p), `${p} is missing or empty`);
   if (fails.length) return;
   // the app's page: whole, every script compiles, and the line that says "I started" is the last one

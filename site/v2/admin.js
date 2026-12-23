@@ -2,7 +2,9 @@
 // tries. Nothing here decides anything: every call is checked on the server (netlify/functions/admin2.mjs), and the server keeps only the hash
 // of a code, so a code's text is on this screen once, right after it is made, and nowhere else.
 import { esc } from "./render.mjs";
-import { $, $$, api, SEC_NAMES, count, fmtDate } from "./common.js";
+import { $, $$, api, SEC_NAMES as SHOWN_NAMES, count, fmtDate } from "./common.js";
+// two hidden sections open the same thing (the library's lessons): the owner's panel tells them apart by their number
+const SEC_NAMES = Object.fromEntries(Object.entries(SHOWN_NAMES).map(([k, v]) => [k, Object.values(SHOWN_NAMES).filter((x) => x === v).length > 1 ? `${v} (قسم ${k})` : v]));
 
 const DT = new Intl.DateTimeFormat("ar-IQ-u-nu-latn", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" });
 const when = (iso) => { try { return DT.format(new Date(iso)); } catch { return iso; } };

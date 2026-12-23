@@ -17,6 +17,10 @@
    "path"
   ],
   "properties": {
+   "visible": {
+    "type": "boolean",
+    "description": "false = the site shows no page, link, name or number of this section (the owner, 2026-12-23). Its id, codes and entitlements stay. Absent = shown"
+   },
    "id": {
     "enum": [
      1,

@@ -5,7 +5,9 @@ import { esc, lessonBody, inline, safeNext } from "./render.mjs";
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const DF = new Intl.DateTimeFormat("ar-IQ-u-nu-latn", { year: "numeric", month: "long", day: "numeric" });
 export const fmtDate = (iso) => { try { return DF.format(new Date(iso)); } catch { return iso; } };
-export const SEC_NAMES = { 1: "سيسنا 172", 2: "بوينغ 737", 3: "إيرباص A380 وبوينغ 747" };
+// sections 2 and 3 are the airliners': the site shows none (content/sections.json "visible": false), and what their codes still open is the library's lessons
+export const SEC_NAMES = { 1: "سيسنا 172", 2: "دروس المكتبة", 3: "دروس المكتبة" };
+export const secNames = (l) => [...new Set(l.map((s) => SEC_NAMES[s] || s))].join(" و");
 // 1 / 2 / 3-10 / 11+ in Arabic: count(3, "دقيقة واحدة", "دقيقتين", "دقائق", "دقيقة")
 export const count = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : `${n} ${n % 100 >= 3 && n % 100 <= 10 ? few : many}`);
 export async function api(path, opt = {}) {
@@ -135,14 +137,17 @@ async function accountPage(done) {
   const row = (s) => { const e = A.ent[s.id], ok = e?.live;
     return `<div class="card sec still" data-sec="${s.id}"><h3>${esc(s.name_ar)}</h3><p class="muted">${nbHyphen(esc(s.summary_ar))}</p>
     <p>${ok ? `<span class="chip ok">✓ ${openTxt(e)}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">يحتاج كود</span>'}</p>
-    ${s.ready === false ? '<p class="muted">دروس هذا القسم قيد المراجعة، وتظهر هنا أول ما تُنشر.</p>' : ""}${ok ? `<a class="btn ghost" href="${esc(s.path || "/")}/">ادخل القسم</a>` : ""}</div>`; };
+    ${s.ready === false ? '<p class="muted">دروس هذا القسم قيد المراجعة، وتظهر هنا أول ما تُنشر.</p>' : ""}${ok ? `<a class="btn ghost" href="${esc(/\?/.test(s.path || "") ? s.path : (s.path || "") + "/")}">ادخل القسم</a>` : ""}</div>`; };
   const back = done && next && safeNext(next, location.origin);
+  // a hidden section that a code opened earlier still shows, once, by what it opens
+  const hid = Object.keys(A.ent || {}).map(Number).filter((k) => !A.sections.some((s) => s.id === k)).sort((a, b) => !!A.ent[b].live - !!A.ent[a].live)[0];
+  const cards = hid ? [...A.sections, { id: hid, name_ar: SEC_NAMES[hid], summary_ar: "الدروس العامة بهندسة الطائرات وصيانتها والطيران، داخل التطبيق.", path: "/?tab=learn" }] : A.sections;
   root.innerHTML = `<p class="muted">مسجّل باسم <bdi>${esc(A.email)}</bdi> · <a href="/">التطبيق</a>${m.user.admin ? ' · <a href="/admin/">لوحة الأكواد</a>' : ""}</p>
   ${done ? `<p class="callout tip" role="status" tabindex="-1" id="codeDone"><strong class="ct">${esc(done)}</strong>${back && back !== "/account/" ? `<a class="btn" href="${esc(back)}">ارجع إلى صفحتك</a>` : ""}</p>` : ""}
   ${(A.notices || []).map((n) => `<p class="callout warn"><strong class="ct">قسم ${esc(SEC_NAMES[n.section_id])} ينقفل بعد ${count(n.days_left, "يوم واحد", "يومين", "أيام", "يوم")}</strong>آخر يوم ${esc(fmtDate(n.expires_at))}. اطلب كوداً جديداً من إدارة بيرجس.</p>`).join("")}
   <section class="card still codeBox" id="code"><h2>كود التفعيل</h2><p class="muted">اكتب الكود اللي استلمته من إدارة بيرجس. تكتبه مرة وحدة، ويبقى القسم مفتوحاً على هذا الحساب.</p>
   <form id="redeem"><input name="code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="BRJS-XXXX-XXXX-XXXX" aria-label="كود التفعيل" aria-describedby="redeemOut" required><button class="btn">فعّل الكود</button></form><p id="redeemOut" role="alert"></p></section>
-  <h2>الأقسام</h2><div class="grid">${A.sections.map(row).join("")}</div>
+  <h2>الأقسام</h2><div class="grid">${cards.map(row).join("")}</div>
   <h2>رحلتي</h2><div id="journey"></div>`;
   journey($("#journey")); $("#codeDone")?.focus();
   $("#redeem").addEventListener("submit", async (e) => { e.preventDefault(); const f = e.target, b = $("button", f), out = $("#redeemOut"); b.disabled = true; out.textContent = "";
@@ -166,9 +171,9 @@ function codeDone(j) {
   if (j.kind === "owner") return "تم! حسابك صار حساب صاحب الموقع: صلاحيات كاملة.";
   const secs = (j.sections || [j.section_id]).map(Number), ex = j.expires_at || {}, end = (s) => (typeof ex === "object" ? ex[s] : ex);
   const when = (s) => (j.forever || Date.parse(end(s)) >= Date.parse("9999-12-31") ? "" : ` حتى ${fmtDate(end(s))}`);
-  const all = Object.keys(SEC_NAMES).every((s) => secs.includes(+s)), days = new Set(secs.map(when)), names = secs.map((s) => SEC_NAMES[s]).join(" و");
-  if (days.size === 1) return secs.length === 1 ? `تم! انفتح قسم ${names} على حسابك${when(secs[0])}.` : `تم! انفتحت ${all ? "الأقسام الثلاثة" : "الأقسام: " + names} على حسابك${when(secs[0])}.`;
-  return `تم! انفتحت ${all ? "الأقسام الثلاثة" : "الأقسام"}: ${secs.map((s) => SEC_NAMES[s] + when(s)).join("، ")}.`;
+  const days = new Set(secs.map(when)), one = new Set(secs.map((s) => SEC_NAMES[s])).size === 1;
+  if (days.size === 1) return one ? `تم! انفتح قسم ${secNames(secs)} على حسابك${when(secs[0])}.` : `تم! انفتحت الأقسام: ${secNames(secs)} على حسابك${when(secs[0])}.`;
+  return `تم! انفتحت الأقسام: ${[...new Set(secs.map((s) => SEC_NAMES[s] + when(s)))].join("، ")}.`;
 }
 function journey(el) {
   const p = progress(), done = Object.values(p.lessons).filter((x) => x.done).length;
