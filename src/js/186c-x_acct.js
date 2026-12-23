@@ -141,7 +141,7 @@ function acCodeDone(r){ if(r.kind==="owner") return ilTA("تم! حسابك صا�
   return ilTA("تم! ","Done! ")+(same?ilTA(`${l.length>1?"انفتحت الأقسام":"انفتح قسم"} ${acSecNames(l)} على حسابك`,`${acSecNames(l)} ${l.length>1?"are":"is"} open on your account`)+end(l[0])
     :ilTA("انفتح على حسابك: ","Open on your account: ")+l.map(n=>acSecNames([n])+end(n)).join(ilTA("، ",", ")))+"."; }
 const acErr=c=>{ const m=AC_ERR[c]; return m?ilTA(m[0],m[1]):ilTA("صار خطأ. حاول مرة ثانية.","Something went wrong. Try again."); };
-const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-GB":"ar-IQ",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ return new Date(t).toISOString().slice(0,10); } };
+const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-GB":"ar-IQ-u-nu-latn",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ return new Date(t).toISOString().slice(0,10); } };
 
 /* the sections open on an account now: [{id, forever, until}] (user.ent, from the server) */
 const acOpenSecs=u=>Object.entries(u&&u.ent||{}).filter(([,e])=>e&&e.live).map(([id,e])=>({id:+id,forever:!!e.forever,until:e.expires_at}));
