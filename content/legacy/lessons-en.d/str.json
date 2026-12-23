@@ -99,8 +99,8 @@
      "The limits +3.8g and −1.52g are for the normal category with the flaps up. The Cessna's structure is designed for 1.5 times the limit, and this is a margin for the design, not room for the pilot: do not exceed the limit."
     ],
     [
-     "غير محسوب هنا: وزن الجناح نفسه (يخفف الأحمال قليلاً)، والرفع على الذيل، وفتل الجناح.",
-     "Not included here: the weight of the wing itself (it eases the loads a little), the lift of the tail, and the twisting of the wing."
+     "غير محسوب هنا: وزن الجناح نفسه (يخفف الأحمال قليلاً)، والرفع على الذيل، وفتل الجناح، والضغط على طول الجزء الداخلي من الجناح: الدعامة المائلة المشدودة تسحبه نحو الجسم بمقدار F·cos θ.",
+     "Not included here: the weight of the wing itself (it eases the loads a little), the lift of the tail, the twisting of the wing, and the compression along the inner part of the wing: the sloping strut, in tension, pulls it toward the fuselage by F·cos θ."
     ],
     [
      "في جناح السيسنا المدعوم، أين يكون عزم الانحناء أكبر؟",
@@ -129,6 +129,10 @@
     [
      "وزن الوقود داخل الجناح يعطي عزماً حول الجذر معاكساً لعزم الرفع، فتحتاج الدعامة شداً أقل عند نفس الوزن الكلي.",
      "The weight of the fuel inside the wing gives a moment about the root opposite to that of the lift, so the strut needs less pull at the same total weight."
+    ],
+    [
+     "افترضنا الوقود موزعاً بالتساوي من الجذر إلى الدعامة. لو كان أقرب إلى الجذر لقلّ تخفيف الحمل عن الرقم المعروض.",
+     "We assumed the fuel spread evenly from the root to the strut. If it were closer to the root, the load relief would be smaller than the number shown."
     ],
     [
      "اعرض الجناح والدعامة على الطائرة",
@@ -185,6 +189,10 @@
      "A dent or a bend in the strut is dangerous even when it is small: a tube that is already bent buckles at a lower load than this calculation. Do not judge it by eye; show it to a maintenance technician."
     ],
     [
+     "العمود المتوسط، بين القصير والطويل، يفشل بحمل أقل من الحسابين معاً (في ألمنيوم هذا المثال عند نحافة أقل من 67 تقريباً)، فالرقم هنا متفائل. مثلاً: إذا كان طرفا الأنبوب مثبتين (K=0.5) وبقيت مقاساته الأولى، فالحمل المعروض أعلى بنحو الربع من معادلة جونسون المستعملة للأعمدة المتوسطة.",
+     "A medium column, between the short and the long one, fails at a lower load than both calculations (for the aluminium of this example, at a slenderness below about 67), so the number here is optimistic. For example, if both ends of the tube are fixed (K=0.5) and it keeps its first sizes, the load shown is about a quarter higher than the Johnson formula, which is used for medium columns."
+    ],
+    [
      "اعرض دعامة الجناح على الطائرة",
      "Show the wing strut on the aircraft"
     ]
@@ -201,8 +209,8 @@
      "If the wall is cut in one place (an open section), the torsional stiffness collapses by thousands of times or more, because the shear is forced to circulate within the thickness of the thin wall only. Turn on “open section” and watch the difference."
     ],
     [
-     "في السيسنا يلتوي الجناح لما ينزل القلاب أو يتحرك الجُنيح، والصندوق الذي يقاوم الالتواء هو العارضتان مع الجلد بينهما. المقاسات والعزم هنا مثال بحجم طائرة خفيفة، وليست من دليلها.",
-     "On the Cessna the wing twists when the flap goes down or the aileron moves, and the box that resists the twist is the two spars with the skin between them. The sizes and the torque here are an example of light-aircraft size, not figures from its manual."
+     "في السيسنا يلتوي الجناح لما ينزل القلاب أو يتحرك الجُنيح، والصندوق الذي يقاوم الالتواء هو العارضتان مع الجلد بينهما. والعارضة الخلفية في السيسنا لا تمتد على طول الجناح كله (دليل الطائرة، القسم 7)، فلا يصل هذا الصندوق إلى الطرف. المقاسات والعزم هنا مثال بحجم طائرة خفيفة، وليست من دليلها.",
+     "On the Cessna the wing twists when the flap goes down or the aileron moves, and the box that resists the twist is the two spars with the skin between them. The Cessna's rear spar does not run the whole length of the wing (aircraft manual, section 7), so this box does not reach the tip. The sizes and the torque here are an example of light-aircraft size, not figures from its manual."
     ],
     [
      "الالتواء مكبّر للتوضيح · طول الصندوق 5 m",
@@ -213,8 +221,12 @@
      "Cut-outs break the closed path, so their edges are reinforced: the cabin doors in the fuselage, and the inspection openings under the wing. So refit the inspection covers with all their screws."
     ],
     [
-     "في المقطع المفتوح يظهر أحياناً إجهاد أعلى بكثير مما تتحمله أي سبيكة: معناه أن المقطع لا يستطيع حمل هذا العزم أصلاً.",
-     "With the open section the stress is sometimes far higher than any alloy can take: it means that this section cannot carry the torque at all."
+     "في المقطع المفتوح يظهر أحياناً إجهاد أعلى بكثير مما تتحمله أي سبيكة، والتواء غير واقعي: معناه أن المقطع لا يستطيع حمل هذا العزم أصلاً.",
+     "With the open section the stress is sometimes far higher than any alloy can take, and the twist is not realistic: it means that this section cannot carry the torque at all."
+    ],
+    [
+     "صلابة المفتوح أقل بـ",
+     "Open section less stiff by"
     ],
     [
      "اعرض العارضتين وجلد الجناح على الطائرة",
@@ -289,8 +301,8 @@
      "In the 1950s aircraft crashed because of fatigue cracks that started at the corners of almost square openings in the fuselage. The lesson that stays: the corners of every opening are rounded, and a crack is assumed to be possible and is looked for before it becomes dangerous."
     ],
     [
-     "السيسنا تُفحص فحصاً سنوياً كل 12 شهراً. وإذا كانت تنقل ركاباً بأجرة، أو يقدّمها المدرب أو المدرسة لتدريب مأجور، فكل 100 ساعة طيران أيضاً (القاعدة الأمريكية 91.409). وفي دليل الصيانة فحوص خاصة للهيكل بفتراتها.",
-     "The Cessna has an annual inspection every 12 months. If it carries passengers for hire, or the instructor or the school provides it for paid training, it is also inspected every 100 flight hours (US rule 91.409). The maintenance manual also has special inspections of the structure, each with its interval."
+     "السيسنا تُفحص فحصاً سنوياً كل 12 شهراً. وإذا كانت تنقل ركاباً بأجرة، أو يقدّمها المدرب أو المدرسة لتدريب مأجور، فكل 100 ساعة طيران أيضاً (القاعدة الأمريكية 91.409). وقد يحدد دليل الصيانة أيضاً فحوصاً خاصة للهيكل بفتراتها.",
+     "The Cessna has an annual inspection every 12 months. If it carries passengers for hire, or the instructor or the school provides it for paid training, it is also inspected every 100 flight hours (US rule 91.409). The maintenance manual may also set special inspections of the structure, each with its interval."
     ],
     [
      "طائرتا سيسنا طارتا نفس عدد الساعات: الأولى دورات قصيرة حول المطار، والثانية رحلات طويلة هادئة. لماذا تتعب وصلات جناح الأولى أسرع؟",
@@ -334,8 +346,8 @@
      "Pull in the second direction too (half of the first)"
     ],
     [
-     "لهذا تكون فتحات الأضلاع دائرية وحوافها مثنية، وزوايا الأبواب والنوافذ مستديرة، ويُقوّى اللوح حول الفتحات الكبيرة.",
-     "This is why the holes in the ribs are round with flanged edges, the corners of the doors and windows are rounded, and the plate is reinforced around large openings."
+     "لهذا تكون فتحات الأضلاع دائرية، وزوايا الأبواب والنوافذ مستديرة، ويُقوّى اللوح حول الفتحات الكبيرة. أما ثني حواف فتحات الأضلاع فلسبب آخر: يعيد الصلابة إلى الصفيحة الرقيقة.",
+     "This is why the holes in the ribs are round, the corners of the doors and windows are rounded, and the plate is reinforced around large openings. The edges of the rib holes are flanged for another reason: the flange gives the thin sheet its stiffness back."
     ],
     [
      "الشق يشبه ثقباً بيضوياً رفيعاً جداً (a كبيرة و b صغيرة جداً)، فتركيز الإجهاد عند طرفه هائل؛ لذلك يُثقب طرف الشق أحياناً (Stop-drill) لإيقاف نموه، مثلاً في الأغطية الانسيابية. أما القطع الحاملة فلا يكفيها هذا: يُتبع دليل الصيانة.",
@@ -344,6 +356,10 @@
     [
      "أي شكل فتحة أفضل في صفيحة محمّلة؟",
      "Which shape of opening is better in a loaded plate?"
+    ],
+    [
+     "بيضوي عرضي على الحمل",
+     "Elliptical across the load"
     ],
     [
      "اعرض أضلاع الجناح وجلده على الطائرة",
@@ -413,8 +429,8 @@
      "The thickness and the stiffener spacing here are an example of light-aircraft size, not the Cessna's figures. Notice that thin skin buckles at a small stress."
     ],
     [
-     "فوق حد الخضوع لا تصح المعادلة المرنة، ولذلك قُطع المنحنى عند 345 MPa. والجلد الرقيق ينبعج عادة قبل هذا الحد بكثير.",
-     "Above the yield limit the elastic equation is not valid, which is why the curve is cut at 345 MPa. Thin skin usually buckles long before this limit."
+     "فوق حد الخضوع لا تصح المعادلة المرنة، ولذلك قُطع المنحنى عند 345 MPa للضغط، ونحو 200 MPa للقص لأن المعدن يخضع في القص عند إجهاد أقل، نحو 58% من حده في الشد. والجلد الرقيق ينبعج عادة قبل هذا الحد بكثير.",
+     "Above the yield limit the elastic equation is not valid, which is why the curve is cut at 345 MPa for compression, and at about 200 MPa for shear because the metal yields in shear at a lower stress, about 58% of its limit in tension. Thin skin usually buckles long before this limit."
     ],
     [
      "وجدتَ تجعداً في جلد مخروط ذيل السيسنا وهي واقفة على الأرض:",
@@ -437,6 +453,12 @@
      "Show the stringers and the wing skin on the aircraft"
     ]
    ],
+   "pat": [
+    [
+     "{0} MPa (محدود بالخضوع)",
+     "{0} MPa (limited by yield)"
+    ]
+   ],
    "old": [
     "في القص يكون الحد أعلى قليلاً (k ≈ 5.35 بدل 4). بعض الألواح في جسم الطائرة يُسمح لها بالتموّج تحت القص وتستمر في حمل الحمل كحقل شد، ولهذا قد ترى تموجاً خفيفاً في جلد طائرة على الأرض وهو طبيعي ضمن حدود الدليل.",
     "فوق حد الخضوع لا تصح المعادلة المرنة، ولذلك قُطع المنحنى عند 345 MPa.",
@@ -457,8 +479,20 @@
      "Positive limit 3.8g"
     ],
     [
-     "سماكة جناح السيسنا نحو 0.2 m عند أسمك مكان، فاخترنا للصندوق 0.18 m. أما المساحات فمثال للشرح: كل عصب عادي 0.5 سم²، ونقاط الزوايا تمثل أغطية العارضتين.",
-     "The Cessna's wing is about 0.2 m thick at its thickest place, so we chose 0.18 m for the box. The areas are only an example for the explanation: each ordinary stiffener is 0.5 cm², and the corner points stand for the spar caps."
+     "نقدّر سماكة جناح السيسنا بنحو 0.2 m عند أسمك مكان (ليس رقماً من دليلها)، فاخترنا للصندوق 0.18 m. أما المساحات فمثال للشرح: كل عصب عادي 0.5 سم²، ونقاط الزوايا تمثل أغطية العارضتين.",
+     "We estimate the Cessna's wing at about 0.2 m thick at its thickest place (not a figure from its manual), so we chose 0.18 m for the box. The areas are only an example for the explanation: each ordinary stiffener is 0.5 cm², and the corner points stand for the spar caps."
+    ],
+    [
+     "تحت الضغط",
+     "In compression"
+    ],
+    [
+     "هامش الضغط / الشد (مثال)",
+     "Compression / tension margin (example)"
+    ],
+    [
+     "الحد التصميمي للضغط عادة أقل من الشد بسبب انبعاج الألواح والأعصاب. والهامش هنا محسوب بحدّين مفترضين (345 MPa للضغط و420 MPa للشد) ولمساحات هذا المثال، ولا يدخل فيه انبعاج الجلد: ليس هامش الطائرة.",
+     "The design limit for compression is usually lower than for tension because of panel and stiffener buckling. The margin here is calculated with two assumed limits (345 MPa for compression and 420 MPa for tension) and for the areas of this example, and skin buckling is not in it: it is not the aircraft's margin."
     ],
     [
      "اعرض العارضتين وجلد الجناح على الطائرة",
@@ -467,7 +501,8 @@
    ],
    "old": [
     "الرفع يثني الجناح للأعلى فينضغط الجلد العلوي ويُشد السفلي. لهذا يصنع الجلد العلوي من سبيكة قوية بالضغط (7075 مثلاً) والسفلي من سبيكة متحملة للكلال (2024).",
-    "مساحة كل عصب عادي 8 سم² هنا، ونقاط الزوايا تمثل أغطية الصاريين."
+    "مساحة كل عصب عادي 8 سم² هنا، ونقاط الزوايا تمثل أغطية الصاريين.",
+    "الحد التصميمي للضغط عادة أقل من الشد بسبب انبعاج الألواح والأعصاب."
    ]
   },
   "str:12": {
@@ -514,8 +549,8 @@
      "Stress range on each cycle Δσ"
     ],
     [
-     "الفحص السنوي للسيسنا (كل 12 شهراً) وفحص 100 ساعة محسوبان بالزمن وساعات الطيران. أما الفحوص الخاصة للهيكل ففتراتها مكتوبة في دليل الصيانة وتوجيهات الصلاحية.",
-     "The Cessna's annual inspection (every 12 months) and the 100-hour inspection are counted in time and flight hours. The special inspections of the structure have their intervals written in the maintenance manual and in the airworthiness directives."
+     "الفحص السنوي للسيسنا (كل 12 شهراً) وفحص 100 ساعة محسوبان بالزمن وساعات الطيران. أما الفحوص الخاصة للهيكل، إن وُجدت، ففتراتها في دليل الصيانة وتوجيهات الصلاحية.",
+     "The Cessna's annual inspection (every 12 months) and the 100-hour inspection are counted in time and flight hours. The special inspections of the structure, if there are any, have their intervals in the maintenance manual and in the airworthiness directives."
     ],
     [
      "اعرض دعامة الجناح والعارضة الأمامية على الطائرة",
@@ -528,6 +563,10 @@
   },
   "str:14": {
    "en": [
+    [
+     "إذا زُيّت برغي قيمة عزمه محددة لبرغي جاف يزيد الشد المسبق كثيراً وقد يتجاوز حد الخضوع. لهذا انتبه لما يقوله دليل الصيانة: هل السن جاف أم مزيّت، وبأي مادة. وإذا لم يذكر الدليل تزييتاً، فالقاعدة العامة في AC 43.13-1B أن يكون السن نظيفاً وجافاً.",
+     "If a bolt is lubricated whose torque value is specified for a dry bolt, the preload rises a lot and may exceed the yield limit. So look at what the maintenance manual says: is the thread dry or lubricated, and with which material. If the manual does not mention lubrication, the general rule in AC 43.13-1B is a clean and dry thread."
+    ],
     [
      "في السيسنا تنطبق هذه الفكرة على براغي المروحة والعجلات ووصلات دعامة الجناح وقاعدة المحرك. الأرقام هنا عامة للشرح: لا تأخذ منها عزماً لأي برغي، فالقيمة الصحيحة في دليل الصيانة فقط.",
      "On the Cessna this idea applies to the bolts of the propeller, the wheels, the wing strut fittings and the engine mount. The numbers here are general, for the explanation: do not take a torque for any bolt from them; the right value is only in the maintenance manual."
@@ -542,13 +581,16 @@
      "{0}% ✗ تجاوز الخضوع",
      "{0}% ✗ beyond yield"
     ]
+   ],
+   "old": [
+    "إذا زُيّت برغي قيمة عزمه محددة لبرغي جاف يزيد الشد المسبق كثيراً وقد يتجاوز حد الخضوع. لهذا يحدد دليل الصيانة دائماً هل القيمة لسن جاف أو مزيّت، وبأي مادة."
    ]
   },
   "str:15": {
    "en": [
     [
-     "الجناح عارضة لها تردد طبيعي تهتز عنده بسهولة. يعتمد على الصلابة (EI) والكتلة لكل متر والطول: الجناح الأطول والأثقل يهتز أبطأ. نحسبه هنا كعارضة مثبتة من الجذر بطول نصف باع السيسنا (5.5 m). وهذا تبسيط: دعامة الجناح تسنده، فيكون تردده الحقيقي أعلى.",
-     "The wing is a beam with a natural frequency at which it vibrates easily. It depends on the stiffness (EI), the mass per metre and the length: a longer and heavier wing vibrates more slowly. Here we calculate it as a beam fixed at the root, as long as half the Cessna's span (5.5 m). This is a simplification: the strut supports the wing, so its real frequency is higher."
+     "الجناح عارضة لها تردد طبيعي تهتز عنده بسهولة. يعتمد على الصلابة (EI) والكتلة لكل متر والطول: الجناح الأطول والأثقل يهتز أبطأ. نحسبه هنا كعارضة مثبتة من الجذر بطول نصف باع السيسنا (5.5 m). وهذا تبسيط: دعامة الجناح تسنده، فيكون تردده أعلى من هذا الحساب لنفس الصلابة والكتلة.",
+     "The wing is a beam with a natural frequency at which it vibrates easily. It depends on the stiffness (EI), the mass per metre and the length: a longer and heavier wing vibrates more slowly. Here we calculate it as a beam fixed at the root, as long as half the Cessna's span (5.5 m). This is a simplification: the strut supports the wing, so for the same stiffness and mass its frequency is higher than this calculation."
     ],
     [
      "إذا أُثير الجناح بتردد قريب من تردده الطبيعي تكبر الاهتزازات كثيراً: الرنين. محرك السيسنا عند 2,700 دورة في الدقيقة يدور 45 مرة في الثانية (45 Hz)، وريشتا المروحة تمران 90 مرة، والأسطوانات الأربع تشتعل 90 مرة أيضاً. هذا أعلى بكثير من التردد الأول للجناح، لكنه قد يقترب من تردد لوح صغير أو كتيفة أو أنبوب، فيتشقق من الاهتزاز.",
@@ -571,8 +613,8 @@
      "Two blades passing, 90 Hz"
     ],
     [
-     "أسرع بكثير من تردد الجناح",
-     "Far above the wing's frequency"
+     "أسرع بكثير من التردد الأول",
+     "Far above the first frequency"
     ],
     [
      "الأرقام مثال لعارضة منتظمة، وليست تردداً مقاساً لجناح السيسنا. الجناح الحقيقي مستدق وتسنده دعامة ويحمل الوقود، فتُحسب أنماط اهتزازه بالعناصر المحدودة وتُقاس في اختبار اهتزاز أرضي.",
@@ -585,6 +627,10 @@
     [
      "قاعدة محرك السيسنا فيها وسائد مطاطية تعزل اهتزاز المحرك عن الهيكل. الوسادة التالفة أو البرغي الرخو يزيدان الاهتزاز الذي يصل إلى الهيكل.",
      "The Cessna's engine mount has rubber isolators that keep the engine's vibration away from the structure. A damaged isolator or a loose bolt increases the vibration that reaches the structure."
+    ],
+    [
+     "الحساب والمخطط هنا للنمط الأول فقط. للجناح أنماط أعلى قد تقترب من 45 أو 90 Hz، فالتضخيم القريب من الصفر عندهما لا يعني أن الجناح لا يهتز أبداً من المحرك أو المروحة.",
+     "The calculation and the chart here are for the first mode only. The wing has higher modes that may come close to 45 or 90 Hz, so an amplification near zero at those two does not mean that the wing never vibrates from the engine or the propeller."
     ],
     [
      "اعرض الجناح والدعامة على الطائرة",
