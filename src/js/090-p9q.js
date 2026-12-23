@@ -47,24 +47,29 @@ LK("prf",{
 });
 /* ---- 21 ---- */
 const pfTail={a380:{mac:12.3,St:205,lt:30.5},b737:{mac:3.96,St:32.8,lt:16.6},b747:{mac:8.3,St:136,lt:29}};
+/* the Cessna's tail as in lesson rds "Tail volume coefficients" (measured on the three-view drawing): 3.5 m2, its quarter chord 4.6 m behind the wing's; the mean chord 58.8 in = 1.49 m (ITF_CG) */
+const PRF_TAIL={mac:ITF_CG.mac*0.0254,St:3.5,lt:4.6};
 LK("prf",{
   ar:"ضبط الذيل الأفقي: علاقته بمركز الثقل", en:"Stabiliser trim and centre of gravity",
-  alt:"منظر جانبي لطائرة بنقطة مركز الثقل ومركز الرفع وسهم قوة الذيل، ومنحنى زاوية الذيل المطلوبة مع موقع مركز الثقل",
-  intro:["لكي تبقى الطائرة متزنة لحظة الإقلاع يجب أن تصبح العزوم حول مركز الثقل صفراً: رفع الجناح عند مركزه الهوائي يعطي عزماً يتعلق بموقع الثقل، وعزم الجناح الدافع للأنف إلى الأسفل، والذيل يضيف قوة رأسية بذراع طويل. قوة الذيل المطلوبة L_t = [W (x_cg − x_ac) + C_m q S c̄] / l_t.",
-         "عندما يتقدم مركز الثقل يحتاج الذيل إلى قوة نحو الأسفل أكبر، وعندما يتأخر يحتاج قوة نحو الأعلى. تحدد زاوية الذيل المطلوبة α_t = L_t / (q S_t a_t). لهذا يضبط الطيارون ضبط الذيل قبل الإقلاع حسب مركز الثقل في ورقة التحميل، ولذلك لا يسمح بخروج المركز عن الحدود."],
-  ctl:[{k:"cg",ar:"مركز الثقل",min:8,max:40,step:0.5,v:22,f:v=>nf(v,1)+" %MAC"},{k:"wf",ar:"الوزن كنسبة من MTOW",min:0.6,max:1,step:0.01,v:0.9,f:v=>nf(v,2)},{k:"V",ar:"سرعة الدوران",min:120,max:200,step:1,v:150,f:v=>nf(v,0)+" kt"},{k:"cm",ar:"عزم الجناح C_m",min:-0.25,max:-0.05,step:0.01,v:-0.12,f:v=>nf(v,2)}],
-  calc(st){ const a=lac(), T=pfTail[S&&S.ac||"a380"]||pfTail.a380; st.T=T; st.q=0.5*1.225*Math.pow(st.V/KT,2); st.W=st.wf*a.mtow*G0; st.at=3.4; st.Lt=cg=>(st.W*(cg-25)/100*T.mac+st.cm*st.q*a.S*T.mac)/T.lt; st.Ltv=st.Lt(st.cg); st.al=cg=>st.Lt(cg)/(st.q*T.St*st.at)/D2R; st.alv=st.al(st.cg); st.dx=(st.cg-25)/100*T.mac; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, y=r.y+r.h*0.46, s=Math.min(r.w*0.8,r.h*1.4); lplane(g,cx,y,s,0,C); const wa=cx-0.05*s, cgp=wa+(st.cg-25)/100*s*0.07;
-    ldot(g,wa,y+s*0.03,4,C.hyd); ltx(g,"مركز الرفع",wa,y+s*0.12,{s:10,rtl:true,c:C.hyd}); ldot(g,cgp,y+s*0.03,6,C.power); ltx(g,"مركز الثقل "+nf(st.cg,0)+"%",cgp,y+s*0.19,{s:11,w:600,rtl:true,c:C.power});
-    larrow(g,cgp,y+s*0.03,cgp,y+s*0.03+clamp(st.W/9e6*40,12,70),C.ink,2,7); const tx=cx+0.44*s, ln=clamp(Math.abs(st.Ltv)/st.W*s*7+8,8,s*0.2); larrow(g,tx,y+s*0.03,tx,y+s*0.03+(st.Ltv>0?-ln:ln),st.Ltv>0?C.hyd:C.power,2.4,8);
-    ltx(g,"قوة الذيل "+nf(st.Ltv/1000,1)+" kN "+(st.Ltv>=0?"لأعلى":"لأسفل"),r.x+r.w*0.5,r.y+r.h*0.1,{s:13,w:700,rtl:true}); ltx(g,"زاوية الذيل المطلوبة "+nf(st.alv,2)+"°",r.x+r.w*0.5,r.y+r.h*0.9,{s:13,w:600,rtl:true,c:C.muted}); },
-  plot(st){ return {x:[8,40],y:[-10,10],xl:"مركز الثقل MAC%",yl:"زاوية الذيل °",curves:[{f:st.al,c:"hyd"}],hl:[{y:0,c:"muted",t:""}],vl:[{x:12,c:"power",t:"حد أمامي مثال"},{x:32,c:"power",t:"حد خلفي مثال"}],band:[{x0:8,x1:12,c:"power",a:0.1},{x0:32,x1:40,c:"power",a:0.1}],dots:[{x:st.cg,y:clamp(st.alv,-10,10),c:"power"}]}; },
-  ro(st){ return [["الضغط الديناميكي",nf(st.q,0)+" Pa"],["بعد مركز الثقل عن الرفع",nf(st.dx,2)+" m"],["قوة الذيل",nf(st.Ltv/1000,1)+" kN"],["زاوية الذيل",nf(st.alv,2)+"°"],["ذراع الذيل",nf(st.T.lt,1)+" m"]]; },
+  alt:"السيسنا من الجنب بسهم قوة الذيل، وتحتها وتر الجناح مكبّراً عليه مركز الثقل ومركز الرفع والحدود المسموحة، ومنحنى قوة الذيل المطلوبة مع موقع مركز الثقل",
+  intro:["لكي تبقى الطائرة متزنة يجب أن تصبح العزوم حول مركز الثقل صفراً: رفع الجناح عند مركزه الهوائي يعطي عزماً يتعلق بموقع الثقل، ومقطع الجناح نفسه يميل بالأنف إلى الأسفل (C_m سالب)، والذيل يضيف قوة رأسية بذراع طويل. قوة الذيل المطلوبة L_t = [W (x_cg − x_ac) + C_m q S c̄] / l_t.",
+         "عندما يتقدم مركز الثقل يحتاج الذيل إلى قوة نحو الأسفل أكبر، وعندما يتأخر تقل هذه القوة أو تنقلب نحو الأعلى. ذيل السيسنا 172S الأفقي ثابت: الطيار يصنع القوة بدفة الارتفاع، ولسان الموازنة عليها يمسك هذه القوة بدل يده. لهذا يضبط عجلة الموازنة على علامة الإقلاع قبل كل إقلاع، ويحسب مركز الثقل من ورقة التحميل ويتأكد أنه داخل الحدود."],
+  ctl:[{k:"cg",ar:"مركز الثقل",min:12,max:42,step:0.5,v:30,f:v=>nf(v,1)+" %MAC"},{k:"wf",ar:"الوزن (نسبة من أقصى وزن)",min:0.65,max:1,step:0.01,v:1,f:v=>nf(v*100,0)+"% ("+nf(v*2550,0)+" lb)"},{k:"V",ar:"سرعة الطيران",min:55,max:120,step:1,v:75,f:v=>nf(v,0)+" kt"},{k:"cm",ar:"عزم الجناح C_m (مثال)",min:-0.15,max:-0.03,step:0.01,v:-0.05,f:v=>nf(v,2)}],
+  pre:[{ar:"الحد الأمامي بأقصى وزن",set:{cg:26,wf:1}},{ar:"الحد الخلفي",set:{cg:36,wf:1}},{ar:"مركز ثقل متقدم ووزن خفيف",set:{cg:20,wf:0.8}},{ar:"خارج الحد الخلفي",set:{cg:41,wf:1}}],
+  calc(st){ const T=PRF_TAIL; st.T=T; st.q=0.5*1.225*Math.pow(st.V/KT,2); st.W=st.wf*LCS.mtow*G0; st.at=3.4; st.Lt=cg=>(st.W*(cg-25)/100*T.mac+st.cm*st.q*LCS.S*T.mac)/T.lt; st.Ltv=st.Lt(st.cg); st.alv=st.Ltv/(st.q*T.St*st.at)/D2R; st.inch=ITF_CG.lemac+st.cg/100*ITF_CG.mac; st.fw=itfMac(itfFwd(st.wf*2550)); st.af=itfMac(ITF_CG.aft); st.in=st.cg>=st.fw-0.3&&st.cg<=st.af+0.1; },
+  scene(g,r,st,C){ const cx=r.x+r.w*0.48, y=r.y+r.h*0.36, s=Math.min(r.w*0.92,r.h*1.1), c=st.Ltv>=0?C.hyd:C.power, tx=cx+0.438*s, ln=clamp(Math.abs(st.Ltv)/600*r.h*0.2,7,r.h*0.24)*(1+0.06*Math.sin(st.t*3)), ty=y+0.02*s; lplane(g,cx,y,s,0,C,{c7:1}); larrow(g,tx,st.Ltv>=0?ty-6:ty+6,tx,st.Ltv>=0?ty-6-ln:ty+6+ln,c,3,9);
+    ltx(g,"قوة الذيل "+nf(Math.abs(st.Ltv),0)+" N "+(st.Ltv>=0?"لأعلى":"لأسفل"),r.x+r.w*0.5,r.y+r.h*0.04,{s:13,w:700,rtl:true,c});
+    /* the mean chord, enlarged: the allowed band for this weight, the lift at 25 % and the centre of gravity */
+    const bx=r.x+r.w*0.05, bw=r.w*0.9, by=r.y+r.h*0.76, X=p=>bx+(p-10)/35*bw; g.fillStyle=mixC(C.panel,C.ink,0.1); g.fillRect(bx,by-6,bw,12); g.fillStyle=mixC(C.panel,C.hyd,0.55); g.fillRect(X(st.fw),by-6,X(st.af)-X(st.fw),12);
+    const mk=(p,q,col,t)=>{ const x=X(p); g.fillStyle=col; g.beginPath(); g.moveTo(x,by+q*7); g.lineTo(x-6,by+q*16); g.lineTo(x+6,by+q*16); g.closePath(); g.fill(); prfLab(g,r,t,x,by+q*25,{s:11,w:600,rtl:true,c:col}); }; mk(st.cg,-1,st.in?C.ink:C.power,"مركز الثقل "+nf(st.cg,0)+"%"); mk(25,1,C.ctrl,"مركز الرفع");
+    ltx(g,st.in?"داخل الحدود":"خارج الحدود المسموحة",r.x+r.w*0.5,r.y+r.h*0.96,{s:12,w:600,rtl:true,c:st.in?C.hyd:C.power}); },
+  plot(st){ const m=Math.max(300,Math.abs(st.Lt(12)),Math.abs(st.Lt(42)))*1.08; return {x:[12,42],y:[-m,m],xt:[15,25,35],xl:"مركز الثقل MAC%",yl:"قوة الذيل N",curves:[{f:st.Lt,c:"ctrl"}],hl:[{y:0,c:"muted",t:""}],band:[{x0:st.fw,x1:st.af,c:"hyd",a:0.22}],leg:[{c:"hyd",t:"المسموح"}],dots:[{x:st.cg,y:st.Ltv,c:st.in?"hyd":"power"}]}; },
+  ro(st){ return [["مركز الثقل عن المرجع",nf(st.inch,1)+" in"],["الحدود بهذا الوزن",nf(itfFwd(st.wf*2550),1)+" – 47.3 in"],["الضغط الديناميكي",nf(st.q,0)+" Pa"],["قوة الذيل",nf(st.Ltv,0)+" N ("+nf(st.Ltv/4.448,0)+" lb)"],["زاوية هجوم الذيل المكافئة",nf(st.alv,2)+"°"],["ذراع الذيل (تقريبي)",nf(st.T.lt,1)+" m"]]; },
   eq:["L_t = [ W (x_cg − x_ac) + C_m q S c̄ ] / l_t","α_t = L_t / (q S_t a_t)"],
-  note:["الحدود الأمامية والخلفية في الرسم أمثلة لا تخص طائرة بعينها. الحدود الفعلية في دليل الطائرة وتتغير مع الوزن.","النموذج يهمل تأثير الهواء النازل خلف الجناح وفعالية المصعد، ويستخدم a_t = 3.4 لكل راديان."],
-  quiz:[{q:"عند تقدم مركز الثقل، الذيل يحتاج:",o:["قوة أكبر نحو الأسفل","قوة نحو الأعلى","لا شيء"],a:0,why:"الثقل أمام مركز الرفع يعطي عزماً مائلاً للأنف، فتوازنه قوة ذيل لأسفل."},
-        {q:"لماذا توجد حدود لمركز الثقل؟",o:["حتى يبقى الذيل قادراً على الموازنة والتحكم","لتوفير الوقود فقط","للراحة"],a:0,why:"تجاوز الحد يستنفد قدرة المصعد أو الذيل."}],
-  show:{ar:"اعرض محرك الذيل الأفقي",fn:()=>lrnSel("ths_actuator")},
+  note:["الشريط الأخضر حدود السيسنا 172S بالفئة العادية من دليلها: الحد الخلفي 47.3 إنش خلف المرجع، والأمامي 35 إنش لحد 1,950 رطلاً ثم يتأخر حتى 41 إنش عند 2,550 رطلاً.","قوة الذيل تقدير تقريبي: مساحة الذيل 3.5 م² وذراعه 4.6 م مقيسان من رسم الطائرة، وC_m قيمة مثال تكبر مع إنزال القلابات. والنموذج يهمل البدن والهواء النازل خلف الجناح ودفع المروحة، ويستخدم a_t = 3.4 لكل راديان.","الحد الأمامي حتى تبقى دفة الارتفاع قادرة على رفع الأنف، والحد الخلفي حتى تبقى الطائرة مستقرة وتخرج من الانهيار."],
+  quiz:[{q:"عند تقدم مركز الثقل، الذيل يحتاج:",o:["قوة أكبر نحو الأسفل","قوة نحو الأعلى","لا شيء"],a:0,why:"الثقل أمام مركز الرفع يميل بالأنف إلى الأسفل، فتوازنه قوة ذيل نحو الأسفل."},
+        {q:"لماذا توجد حدود لمركز الثقل؟",o:["حتى يبقى الذيل قادراً على الموازنة والتحكم","لتوفير الوقود فقط","للراحة"],a:0,why:"تجاوز الحد يستنفد قدرة دفة الارتفاع، أو يفقد الطائرة استقرارها."}],
+  show:{ar:"اعرض لسان الموازنة وعجلته",c7:["elevator_trim_tab","trim_wheel_indicator"]},
   ref:"الموضوع: الاتزان الطولي والتحكم بالموازنة (Longitudinal Trim)."
 });
 /* ---- 22 ---- */

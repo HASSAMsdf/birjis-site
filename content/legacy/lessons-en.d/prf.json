@@ -351,6 +351,365 @@
     "نصف قطر الدوران R = V² / (g tan φ). عند الجو الأعلى والسرعة الأكبر يزداد R، ولذلك يُراعى بُعد العوائق عند تصميم مسارات الاقتراب. وكلما زاد الميل ارتفع عامل الحمل 1/cos φ.",
     "في الطائرات الكبيرة تحدد أنظمة الطيار الآلي زاوية ميل أقصاها 25° عادة لراحة الركاب."
    ]
+  },
+  "prf:10": {
+   "en": [
+    [
+     "أربعة مصابيح على جانب المدرج بألوان أبيض وأحمر تتغير مع زاوية الاقتراب، والسيسنا تنزل على خط الرؤية نحو العتبة، ومنحنى الارتفاع مع المسافة",
+     "Four lamps beside the runway in white and red that change with the approach angle, the Cessna coming down the line of sight to the threshold, and a curve of height against distance"
+    ],
+    [
+     "تُضبط الوحدات الأربع على θ − 30′ وθ − 10′ وθ + 10′ وθ + 30′، أي ‎±0.5° و‎±0.167° حول المسار. فتغيّر 0.33° فقط يغيّر عدد الأحمر. عند 1.5 ميل بحري تعادل هذه الزاوية نحو 53 قدماً، لذا يرى الطيار انحرافه بدقة قبل الهبوط. السيسنا 172S على مسار 3° وبسرعة أرضية 65 عقدة تنزل حوالي 345 قدماً بالدقيقة.",
+     "The four units are set to θ − 30′, θ − 10′, θ + 10′ and θ + 30′, which is ±0.5° and ±0.167° about the path. A change of only 0.33° changes the number of reds. At 1.5 nautical miles this angle is about 53 ft, so the pilot sees a deviation precisely before landing. The Cessna 172S on a 3° path at a ground speed of 65 knots comes down at about 345 ft per minute."
+    ],
+    [
+     "منخفض جداً",
+     "Very low"
+    ],
+    [
+     "البعد عن العتبة NM",
+     "To threshold NM"
+    ],
+    [
+     "معدل النزول المناسب بسرعة 65 kt",
+     "Descent rate needed at 65 kt"
+    ],
+    [
+     "الدرس يستخدم المسافة على الأفقي ولا يحتسب ارتفاع عين الطيار فوق العجلات. بالطائرات الصغيرة هذا الفرق قليل.",
+     "The lesson uses the horizontal distance and does not count the height of the pilot's eye above the wheels. In small aircraft this difference is small."
+    ],
+    [
+     "زاوية 3° تعطي ميلاً نحو 318 قدماً لكل ميل بحري، وهذا ما تبنى عليه قاعدة 3 إلى 1. فمن ارتفاع دورة المطار المعتاد، 1,000 قدم فوق الأرض، تلتقي بمسار 3° على بُعد حوالي 3.1 ميل بحري.",
+     "A 3° angle gives a slope of about 318 ft per nautical mile, which is what the 3-to-1 rule is built on. From the usual traffic pattern height, 1,000 ft above the ground, you meet a 3° path about 3.1 nautical miles out."
+    ]
+   ],
+   "pat": [
+    [
+     "أعلى من المسار {0} ft",
+     "{0} ft above the path"
+    ],
+    [
+     "أدنى من المسار {0} ft",
+     "{0} ft below the path"
+    ],
+    [
+     "زاوية الرؤية {0}°",
+     "Sight angle {0}°"
+    ]
+   ],
+   "old": [
+    "تُضبط الوحدات الأربع على θ − 30′ وθ − 10′ وθ + 10′ وθ + 30′، أي ‎±0.5° و‎±0.167° حول المسار. فتغيّر 0.33° فقط يغيّر عدد الأحمر. عند 3 NM تعادل هذه الزاوية نحو 100 قدم، لذا يرى الطيار انحرافه بدقة قبل الهبوط.",
+    "الدرس يستخدم المسافة على الأفقي ولا يحتسب ارتفاع عين الطيار فوق العجلات. المسار الفعلي يؤخذ عند عجلات الطائرة، فتُضبط الاقتراب حسب نوع الطائرة.",
+    "زاوية 3° تعطي ميلاً نحو 318 قدماً لكل ميل بحري، وهذا ما تبنى عليه قاعدة 3 إلى 1."
+   ]
+  },
+  "prf:11": {
+   "en": [
+    [
+     "منظر علوي للسيسنا وطائرة دخيلة متقاربتين مع اتجاه كل منهما ومساره، ومنحنى المسافة بينهما مع الزمن وعلامتا تنبيه جهاز TCAS",
+     "The Cessna and an intruder from above, closing, with the heading and track of each, and a curve of the distance between them against time with the two TCAS alert marks"
+    ],
+    [
+     "جهاز TCAS بطائرات النقل يقيس زمن التقارب tau = المدى ÷ معدل الاقتراب. إن كان tau أقل من نحو 40 ثانية يصدر تنبيه مرور (TA)، وإن بلغ نحو 25 ثانية يصدر تنبيه حل (RA) يطلب مناورة رأسية. هذه الأرقام تقريبية وتختلف بحسب الارتفاع. السيسنا 172S ما بيها جهاز يعطيك أمر المناورة: عينك هي الأساس، ونفس الحساب يبيّن كم ثانية عندك.",
+     "The TCAS of transport aircraft measures the closing time tau = range ÷ closure rate. If tau is below about 40 seconds it gives a traffic advisory (TA), and at about 25 seconds a resolution advisory (RA) that asks for a vertical manoeuvre. These numbers are approximate and vary with altitude. The Cessna 172S has no device that orders a manoeuvre: your eyes come first, and the same calculation shows how many seconds you have."
+    ],
+    [
+     "هندسة التقاء المسارين تُحسب بالحركة النسبية: موقع الدخيل r وسرعته النسبية v. أقرب اقتراب عند t = −(r·v)/|v|² والمسافة عنده |r + v t|. قد تكون المسافة كبيرة فلا خطر رغم أن tau صغير. والعلامة المهمة لعينك: إذا بقيت الطائرة الثانية بنفس المكان على الزجاج وهي تكبر، فأنتما على مسار اصطدام.",
+     "The geometry of two tracks is worked out with relative motion: the intruder's position r and its relative velocity v. The closest approach is at t = −(r·v)/|v|², and the distance there is |r + v t|. The distance may be large, so there is no danger although tau is small. The sign that matters to your eyes: if the other aircraft stays at the same place on the windshield while it grows, you are on a collision course."
+    ],
+    [
+     "عرض جناحه على مسطرة بيدك الآن",
+     "Its wing on a ruler in your hand, now"
+    ],
+    [
+     "ونفس العرض قبل 25 ثانية من اللقاء",
+     "The same width 25 seconds before meeting"
+    ],
+    [
+     "بجهاز TCAS: تنبيه TA بعد",
+     "With TCAS: TA alert in"
+    ],
+    [
+     "بجهاز TCAS: تنبيه RA بعد",
+     "With TCAS: RA alert in"
+    ],
+    [
+     "خطا TA وRA على الرسم يبيّنان متى ينبّه جهاز TCAS بطائرة نقل، وأمر RA يُنفَّذ فوراً حتى لو خالف تعليمات المراقبة. وإذا شاشة طائرتك تعرض حركة الطائرات القريبة فهي مساعدة فقط: مو كل طائرة تظهر عليها.",
+     "The TA and RA lines on the plot show when the TCAS of a transport aircraft alerts, and an RA order is followed at once even if it goes against air traffic control. If the display of your aircraft shows nearby traffic, it is only a help: not every aircraft appears on it."
+    ],
+    [
+     "للبحث بالعين قسّم السماء إلى قطاعات صغيرة، تقريباً 10 درجات لكل حركة، وتوقف عند كل قطاع ثانية على الأقل، لأن العين ما تلتقط هدفاً وهي تتحرك.",
+     "To search with your eyes, divide the sky into small sectors, about 10 degrees for each movement, and stop at each sector for at least a second, because the eye does not pick up a target while it moves."
+    ],
+    [
+     "عرض الجناح محسوب لطائرة باعها 11 متراً ومسطرة على بُعد 60 سنتيمتراً من عينك. لاحظ كيف تبقى نقطة صغيرة أغلب الوقت ثم تكبر بآخر ثوانٍ. الدرس يعرض المسار الأفقي فقط بلا فرق ارتفاع.",
+     "The wing width is worked out for an aircraft with a span of 11 metres and a ruler 60 centimetres from your eye. Notice how it stays a small dot most of the time and then grows in the last seconds. The lesson shows the horizontal track only, with no height difference."
+    ],
+    [
+     "اعرض الزجاج الأمامي والشاشات",
+     "Show the windshield and the displays"
+    ]
+   ],
+   "pat": [
+    [
+     "أقرب اقتراب {0} NM بعد {1} s",
+     "Closest {0} NM in {1} s"
+    ]
+   ],
+   "old": [
+    "يقيس TCAS زمن التقارب tau = المدى ÷ معدل الاقتراب. إن كان tau أقل من نحو 40 ثانية يصدر تنبيه مرور (TA)، وإن بلغ نحو 25 ثانية يصدر تنبيه حل (RA) يطلب مناورة رأسية. هذه الأرقام تقريبية وتختلف بحسب الارتفاع.",
+    "هندسة التقاء المسارين تُحسب بالحركة النسبية: موقع الدخيل r وسرعته النسبية v. أقرب اقتراب عند t = −(r·v)/|v|² والمسافة عنده |r + v t|. قد تكون المسافة كبيرة فلا خطر رغم أن tau صغير، ولذلك يضيف النظام مرشّحات إضافية.",
+    "الدرس يعرض هندسة المسار الأفقي فقط. TCAS الحقيقي يستخدم أيضاً الارتفاع ومعدل الصعود ويحدد المناورة الرأسية المناسبة.",
+    "نصيحة: عند صدور RA يجب الاستجابة فوراً وفقاً للإجراء المعتمد، حتى لو خالف تعليمات المراقبة."
+   ]
+  },
+  "prf:16": {
+   "en": [
+    [
+     "منظر جانبي للسيسنا عند ارتفاع القرار على مسار 3 درجات مع خط الرؤية فوق أنفها ومدى الرؤية وصف أضواء الاقتراب حتى العتبة",
+     "Side view of the Cessna at decision height on a 3-degree path, with the line of sight over its nose, the visual range and the row of approach lights up to the threshold"
+    ],
+    [
+     "عند الاقتراب بجهاز ILS يصل الطيار إلى ارتفاع القرار DH: يرى المراجع البصرية فيتابع الهبوط، وإلا يلغي. ما يراه يعتمد على زاوية القطع من القمرة (الأنف ولوحة العدادات يحجبان ما تحت زاوية معينة)، وعلى زاوية ميل الأنف، وعلى مدى الرؤية على المدرج RVR.",
+     "On an ILS approach the pilot reaches the decision height DH: with the visual references in sight the landing goes on, otherwise the pilot goes around. What is seen depends on the cockpit cut-off angle (the nose and the instrument panel hide everything below a certain angle), on the pitch of the nose, and on the runway visual range RVR."
+    ],
+    [
+     "أقرب نقطة على الأرض يمكن رؤيتها تبعد d = ارتفاع العين / tan(زاوية القطع − الميل). وما يبعد عن ذلك حتى RVR هو المقطع البصري. مسار النزول 3° يعبر العتبة على ارتفاع نحو 50 قدماً، فعند ارتفاع قرار 200 قدم تكون العتبة أمامك بنحو 870 متراً. أضواء الاقتراب تمتد عادة نحو 900 م قبل العتبة؛ وكلما رأى الطيار عدداً أكبر منها كان قرار المتابعة أوضح.",
+     "The nearest point on the ground that can be seen is at d = eye height / tan(cut-off angle − pitch). What lies beyond it, as far as the RVR, is the visual segment. The 3° glide path crosses the threshold at a height of about 50 ft, so at a decision height of 200 ft the threshold is about 870 metres ahead. Approach lights usually reach about 900 m before the threshold; the more of them the pilot sees, the clearer the decision to continue."
+    ],
+    [
+     "زاوية القطع من القمرة (مثال)",
+     "Cockpit cut-off angle (example)"
+    ],
+    [
+     "زاوية ميل الأنف (+ للأعلى)",
+     "Nose pitch (+ up)"
+    ],
+    [
+     "عند الحد",
+     "At the minimum"
+    ],
+    [
+     "العتبة",
+     "Threshold"
+    ],
+    [
+     "تحت الحد: ألغِ الاقتراب",
+     "Below minimum: go around"
+    ],
+    [
+     "مراجع قليلة: ألغِ",
+     "Few references: go around"
+    ],
+    [
+     "الزمن حتى العتبة بسرعة 70 kt",
+     "Time to the threshold at 70 kt"
+    ],
+    [
+     "تحت حد مدى الرؤية",
+     "Below the visual range minimum"
+    ],
+    [
+     "d_عتبة = (DH − 50 ft) / tan 3°",
+     "d_threshold = (DH − 50 ft) / tan 3°"
+    ],
+    [
+     "زاوية القطع 17° وميل الأنف مثالان للتوضيح، لأن دليل السيسنا ما يعطيهما: ارتفاع المقعد وطول الطيار يغيّران الزاوية. وحد 550 متراً مثال شائع لاقتراب ILS العادي، والحد الفعلي مكتوب على خريطة الاقتراب.",
+     "The 17° cut-off angle and the nose pitch are examples to explain the idea, because the Cessna's handbook does not give them: the seat height and the pilot's height change the angle. The 550-metre minimum is a common example for an ordinary ILS approach, and the real one is written on the approach chart."
+    ],
+    [
+     "زاوية الميل تزداد حين تبطؤ السرعة، فتقلّ الرؤية القريبة ويتحرك المقطع البصري بعيداً. وإنزال القلابات يخفض الأنف فتتحسن الرؤية القريبة.",
+     "The pitch grows as the speed falls, so the near view shrinks and the visual segment moves away. Lowering the flaps lowers the nose, which improves the near view."
+    ]
+   ],
+   "pat": [
+    [
+     "أضواء ظاهرة: {0}",
+     "Lights in sight: {0}"
+    ],
+    [
+     "أقرب نقطة مرئية {0} m",
+     "Nearest point in sight {0} m"
+    ],
+    [
+     "المقطع البصري {0} m",
+     "Visual segment {0} m"
+    ]
+   ],
+   "old": [
+    "عند الاقتراب بجهاز ILS يصل الطيار إلى ارتفاع القرار DH: يرى المراجع البصرية فيتابع الهبوط، وإلا يلغي. ما يراه يعتمد على زاوية القطع من القمرة (الجسم يحجب ما تحت زاوية معينة)، وعلى نزول الأنف (زاوية الميل)، وعلى مدى الرؤية على المدرج RVR.",
+    "أقرب نقطة على الأرض يمكن رؤيتها تبعد d = ارتفاع العين / tan(زاوية القطع − الميل). وما يبعد عن ذلك حتى RVR هو المقطع البصري. أضواء الاقتراب تمتد عادة نحو 900 م قبل العتبة؛ وكلما رأى الطيار عدداً أكبر منها كان قرار المتابعة أوضح.",
+    "زاوية الميل تزداد حين تبطؤ السرعة، فتقلّ الرؤية القريبة ويتحرك المقطع البصري بعيداً.",
+    "d_عتبة = DH / tan 3°"
+   ]
+  },
+  "prf:17": {
+   "en": [
+    [
+     "السيسنا فوق أرض فيها تل، مع الارتفاع المؤشر والارتفاع الحقيقي والفرق بينهما من البرد ومن ضبط الضغط، ومنحنى الخطأ مع الحرارة",
+     "The Cessna over ground with a hill, with the indicated height, the true height and the difference between them from cold and from the pressure setting, and a curve of the error against temperature"
+    ],
+    [
+     "مقياس الارتفاع الضغطي يفترض هواءً قياسياً. إن كان الهواء أبرد من المعياري يكون عمود الهواء أقصر، فيكون الارتفاع الحقيقي أقل مما يُظهره المقياس. التقدير: الخطأ ≈ H × (ΔT / T) حيث ΔT انخفاض الحرارة عن المعيارية. مثال: السيسنا على 1,000 قدم مؤشرة فوق مطار حرارته −20°C ارتفاعها الحقيقي حوالي 880 قدماً.",
+     "The pressure altimeter assumes standard air. If the air is colder than standard, the column of air is shorter, so the true height is less than the instrument shows. The estimate: error ≈ H × (ΔT / T), where ΔT is how far the temperature is below standard. Example: the Cessna at 1,000 ft indicated above an airport at −20°C is really at about 880 ft."
+    ],
+    [
+     "خطأ آخر يأتي من ضبط الضغط: إذا كان الضغط الحقيقي أقل من المضبوط، فالمقياس يُظهر أعلى من الحقيقة بنحو 27 قدماً لكل hPa ('من الضغط العالي إلى المنخفض احذر الأرض'). وبإنشات الزئبق، وهي وحدة الضبط بشاشة السيسنا: كل 0.01 inHg تعادل حوالي 10 أقدام، فضبط أعلى بـ0.30 يعني أنك أوطأ بحوالي 300 قدم. وهذان الخطآن يتجمعان قرب الأرض في الطقس البارد، فيقلّ هامش العوائق.",
+     "Another error comes from the pressure setting: if the real pressure is lower than the one set, the altimeter reads higher than the truth by about 27 ft for each hPa ('from high to low, look out below'). In inches of mercury, the unit set on the Cessna's display, each 0.01 inHg is about 10 ft, so a setting 0.30 too high means you are about 300 ft lower. The two errors add up near the ground in cold weather, so the margin over obstacles shrinks."
+    ],
+    [
+     "خطأ الحرارة",
+     "Temperature error"
+    ],
+    [
+     "قاعدة 1,000 قدم لكل إنش زئبق تقريبية، والحساب هنا (27 قدماً لكل hPa) يعطي حوالي 914 قدماً، فلا تستغرب الفرق القليل.",
+     "The rule of 1,000 ft for each inch of mercury is approximate, and the calculation here (27 ft for each hPa) gives about 914 ft, so do not be surprised by the small difference."
+    ]
+   ],
+   "pat": [
+    [
+     "الفرق {0} ft",
+     "Difference {0} ft"
+    ],
+    [
+     "حرارة {0} ft · ضغط {1} ft",
+     "Temperature {0} ft · pressure {1} ft"
+    ],
+    [
+     "انحراف الحرارة {0} °C",
+     "Temperature off standard {0} °C"
+    ],
+    [
+     "المؤشر {0} ft",
+     "Indicated {0} ft"
+    ],
+    [
+     "الحقيقي {0} ft",
+     "True {0} ft"
+    ]
+   ],
+   "old": [
+    "مقياس الارتفاع الضغطي يفترض هواءً قياسياً. إن كان الهواء أبرد من المعياري يكون عمود الهواء أقصر، فيكون الارتفاع الحقيقي أقل مما يُظهره المقياس. التقدير: الخطأ ≈ H × (ΔT / T) حيث ΔT انخفاض الحرارة عن المعيارية.",
+    "خطأ آخر يأتي من ضبط الضغط: إذا كان الضغط الحقيقي أقل من المضبوط، فالمقياس يُظهر أعلى من الحقيقة بنحو 27 قدماً لكل hPa ('من الضغط العالي إلى المنخفض احذر الأرض'). وهذان الخطآن يتجمعان قرب الأرض في الطقس البارد، فيقلّ هامش العوائق."
+   ]
+  },
+  "prf:20": {
+   "en": [
+    [
+     "السيسنا من الجنب بسهم قوة الذيل، وتحتها وتر الجناح مكبّراً عليه مركز الثقل ومركز الرفع والحدود المسموحة، ومنحنى قوة الذيل المطلوبة مع موقع مركز الثقل",
+     "The Cessna from the side with an arrow for the tail force, and below it the wing chord enlarged, with the centre of gravity, the centre of lift and the allowed limits, and a curve of the tail force needed against the centre of gravity"
+    ],
+    [
+     "لكي تبقى الطائرة متزنة يجب أن تصبح العزوم حول مركز الثقل صفراً: رفع الجناح عند مركزه الهوائي يعطي عزماً يتعلق بموقع الثقل، ومقطع الجناح نفسه يميل بالأنف إلى الأسفل (C_m سالب)، والذيل يضيف قوة رأسية بذراع طويل. قوة الذيل المطلوبة L_t = [W (x_cg − x_ac) + C_m q S c̄] / l_t.",
+     "For the aircraft to stay balanced, the moments about the centre of gravity must be zero: the wing's lift at its aerodynamic centre gives a moment that depends on where the weight is, the wing section itself pitches the nose down (C_m is negative), and the tail adds a vertical force with a long arm. The tail force needed is L_t = [W (x_cg − x_ac) + C_m q S c̄] / l_t."
+    ],
+    [
+     "عندما يتقدم مركز الثقل يحتاج الذيل إلى قوة نحو الأسفل أكبر، وعندما يتأخر تقل هذه القوة أو تنقلب نحو الأعلى. ذيل السيسنا 172S الأفقي ثابت: الطيار يصنع القوة بدفة الارتفاع، ولسان الموازنة عليها يمسك هذه القوة بدل يده. لهذا يضبط عجلة الموازنة على علامة الإقلاع قبل كل إقلاع، ويحسب مركز الثقل من ورقة التحميل ويتأكد أنه داخل الحدود.",
+     "When the centre of gravity moves forward the tail needs more downward force, and when it moves aft this force shrinks or turns upward. The horizontal stabilizer of the Cessna 172S is fixed: the pilot makes the force with the elevator, and the trim tab on it holds the force instead of the pilot's hand. That is why the trim wheel is put on its takeoff mark before every takeoff, and why the pilot works out the centre of gravity on the loading sheet and checks that it is inside the limits."
+    ],
+    [
+     "الوزن (نسبة من أقصى وزن)",
+     "Weight (share of the maximum)"
+    ],
+    [
+     "سرعة الطيران",
+     "Airspeed"
+    ],
+    [
+     "عزم الجناح C_m (مثال)",
+     "Wing moment C_m (example)"
+    ],
+    [
+     "مركز ثقل متقدم ووزن خفيف",
+     "Forward centre of gravity, light"
+    ],
+    [
+     "خارج الحد الخلفي",
+     "Behind the aft limit"
+    ],
+    [
+     "داخل الحدود",
+     "Inside the limits"
+    ],
+    [
+     "خارج الحدود المسموحة",
+     "Outside the allowed limits"
+    ],
+    [
+     "مركز الرفع",
+     "Centre of lift"
+    ],
+    [
+     "قوة الذيل N",
+     "Tail force N"
+    ],
+    [
+     "المسموح",
+     "allowed"
+    ],
+    [
+     "مركز الثقل عن المرجع",
+     "Centre of gravity from the datum"
+    ],
+    [
+     "الحدود بهذا الوزن",
+     "Limits at this weight"
+    ],
+    [
+     "زاوية هجوم الذيل المكافئة",
+     "Equivalent tail angle of attack"
+    ],
+    [
+     "ذراع الذيل (تقريبي)",
+     "Tail arm (approximate)"
+    ],
+    [
+     "الشريط الأخضر حدود السيسنا 172S بالفئة العادية من دليلها: الحد الخلفي 47.3 إنش خلف المرجع، والأمامي 35 إنش لحد 1,950 رطلاً ثم يتأخر حتى 41 إنش عند 2,550 رطلاً.",
+     "The green band is the Cessna 172S normal category limits from its handbook: the aft limit is 47.3 in behind the datum, and the forward limit is 35 in up to 1,950 lb and then moves aft to 41 in at 2,550 lb."
+    ],
+    [
+     "قوة الذيل تقدير تقريبي: مساحة الذيل 3.5 م² وذراعه 4.6 م مقيسان من رسم الطائرة، وC_m قيمة مثال تكبر مع إنزال القلابات. والنموذج يهمل البدن والهواء النازل خلف الجناح ودفع المروحة، ويستخدم a_t = 3.4 لكل راديان.",
+     "The tail force is a rough estimate: the tail area of 3.5 m² and its arm of 4.6 m are measured from the aircraft's drawing, and C_m is an example value that grows when the flaps go down. The model ignores the fuselage, the downwash behind the wing and the propeller's thrust, and uses a_t = 3.4 per radian."
+    ],
+    [
+     "الحد الأمامي حتى تبقى دفة الارتفاع قادرة على رفع الأنف، والحد الخلفي حتى تبقى الطائرة مستقرة وتخرج من الانهيار.",
+     "The forward limit keeps the elevator able to raise the nose, and the aft limit keeps the aircraft stable and able to recover from a stall."
+    ],
+    [
+     "الثقل أمام مركز الرفع يميل بالأنف إلى الأسفل، فتوازنه قوة ذيل نحو الأسفل.",
+     "Weight ahead of the centre of lift pitches the nose down, and a downward tail force balances it."
+    ],
+    [
+     "تجاوز الحد يستنفد قدرة دفة الارتفاع، أو يفقد الطائرة استقرارها.",
+     "Beyond the limit the elevator runs out of power, or the aircraft loses its stability."
+    ],
+    [
+     "اعرض لسان الموازنة وعجلته",
+     "Show the trim tab and its wheel"
+    ]
+   ],
+   "pat": [
+    [
+     "قوة الذيل {0} N لأعلى",
+     "Tail force {0} N up"
+    ],
+    [
+     "قوة الذيل {0} N لأسفل",
+     "Tail force {0} N down"
+    ],
+    [
+     "مركز الثقل {0}%",
+     "Centre of gravity {0}%"
+    ]
+   ],
+   "old": [
+    "لكي تبقى الطائرة متزنة لحظة الإقلاع يجب أن تصبح العزوم حول مركز الثقل صفراً: رفع الجناح عند مركزه الهوائي يعطي عزماً يتعلق بموقع الثقل، وعزم الجناح الدافع للأنف إلى الأسفل، والذيل يضيف قوة رأسية بذراع طويل. قوة الذيل المطلوبة L_t = [W (x_cg − x_ac) + C_m q S c̄] / l_t.",
+    "عندما يتقدم مركز الثقل يحتاج الذيل إلى قوة نحو الأسفل أكبر، وعندما يتأخر يحتاج قوة نحو الأعلى. تحدد زاوية الذيل المطلوبة α_t = L_t / (q S_t a_t). لهذا يضبط الطيارون ضبط الذيل قبل الإقلاع حسب مركز الثقل في ورقة التحميل، ولذلك لا يسمح بخروج المركز عن الحدود.",
+    "الحدود الأمامية والخلفية في الرسم أمثلة لا تخص طائرة بعينها. الحدود الفعلية في دليل الطائرة وتتغير مع الوزن.",
+    "النموذج يهمل تأثير الهواء النازل خلف الجناح وفعالية المصعد، ويستخدم a_t = 3.4 لكل راديان.",
+    "الثقل أمام مركز الرفع يعطي عزماً مائلاً للأنف، فتوازنه قوة ذيل لأسفل.",
+    "تجاوز الحد يستنفد قدرة المصعد أو الذيل."
+   ]
   }
  }
 }

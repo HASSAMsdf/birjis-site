@@ -1,6 +1,8 @@
 /* ---------- Book 12: Flight Operations and Performance (1/3): fuel, routes, cost, runway ---------- */
 /* a label kept inside the scene: x is moved until the whole text (in the page's language) fits */
 const prfLab=(g,r,t,x,y,o)=>{ g.save(); g.font=(o.w||400)+" "+(o.s||12)+"px "+(o.m?LM:LF); const h=g.measureText(ilT(t)).width/2+3; g.restore(); ltx(g,t,clamp(x,r.x+h,r.x+r.w-h-6),y,o); };
+/* a number that may be negative, with its unit, inside an Arabic label: the minus stays before the number */
+const prfN=(v,d,u)=>"\u2066"+nf(v,d)+" "+u+"\u2069";
 /* the Cessna's take-off as in lesson mof 2, with the same constants (MOF, 059): the roll by steps of 0.05 s, then to 50 ft by energy. w: weight / 2,550 lb; el: metres; dT: °C above the standard day; fl: flaps at 10 degrees;
    hw: headwind in knots, by the manual's own correction of both distances (perf.wind_corr_head, perf.wind_corr_tail: 10 % less for each 9 kt, 10 % more for each 2 kt from behind); sl: slope in %, only the part of the weight along the runway (the manual gives no figure) */
 function prfTo(o){ const I=isa(o.el), Ta=I.T+(o.dT||0), rho=I.p/(RAIR*Ta), sig=rho/1.225, S=LCS.S, W=o.w*LCS.mtow*G0, m=W/G0, Vs=Math.sqrt(2*W/(rho*S*(o.fl?MOF.cl10:LCS.cl0))), Vl=(o.fl?MOF.rLof:MOF.rLofU)*Vs, cd0=LCS.cd0+(o.fl?MOF.cd10:0), CDg=cd0+MOF.k*0.36*MOF.ge, T=v=>MOF.T0*sig*(1-MOF.kv*v), hw=o.hw||0, kw=hw>=0?1-0.1*hw/9:1-0.1*hw/2;
@@ -46,12 +48,13 @@ LK("prf",{
   ctl:[{k:"D",ar:"طول المسار",min:100,max:500,step:10,v:300,f:v=>nf(v,0)+" NM"},{k:"tas",ar:"السرعة الحقيقية",min:90,max:124,step:1,v:110,f:v=>nf(v,0)+" kt"},{k:"W",ar:"الريح الخلفية نحو الوجهة",min:-40,max:40,step:5,v:15,f:v=>nf(v,0)+" kt"},{k:"E",ar:"مدة الوقود المتاحة",min:2,max:6.5,step:0.25,v:5,f:v=>nf(v,2)+" h"}],
   pre:[{ar:"بلا رياح",set:{W:0}},{ar:"ريح خلفية قوية",set:{W:30}},{ar:"ريح أمامية قوية",set:{W:-30}}],
   calc(st){ st.go=st.tas+st.W; st.gr=st.tas-st.W; st.etp=st.D*st.gr/(st.go+st.gr); st.tetp=st.etp/st.go; st.pnr=st.E*st.go*st.gr/(st.go+st.gr); st.pnrIn=st.pnr<st.D; st.etpf=w=>st.D*(st.tas-w)/(2*st.tas); },
-  scene(g,r,st,C){ const x0=r.x+r.w*0.12, x1=r.x+r.w*0.88, y=r.y+r.h*0.47, X=d=>x0+(x1-x0)*d/st.D; lline(g,[[x0,y],[x1,y]],C.ink,2); [x0,x1].forEach((x,i)=>{ ldot(g,x,y,6,C.ink); prfLab(g,r,i?"الوجهة B":"المصدر A",x,y-27,{s:11,w:600,rtl:true}); });
+  scene(g,r,st,C){ const x0=r.x+r.w*0.12, x1=r.x+r.w*0.88, y=r.y+r.h*0.47, X=d=>x0+(x1-x0)*d/st.D; lline(g,[[x0,y],[x1,y]],C.ink,2); [x0,x1].forEach((x,i)=>{ ldot(g,x,y,6,C.ink); });
     const mk=(d,t,c,dy)=>{ lline(g,[[X(d),y],[X(d),y+dy]],KC(c,C),1.4,[3,3]); ldot(g,X(d),y,7,KC(c,C)); prfLab(g,r,t,X(d),y+dy+(dy>0?14:-14),{s:12,w:600,rtl:true,c:KC(c,C)}); };
     mk(st.etp,"نقطة التساوي "+nf(st.etp,0)+" NM","hyd",-40); if(st.pnrIn) mk(st.pnr,"نقطة اللاعودة "+nf(st.pnr,0)+" NM","power",42);
+    [x0,x1].forEach((x,i)=>prfLab(g,r,i?"الوجهة B":"المصدر A",x,y-27,{s:11,w:600,rtl:true,bg:C.panel}));
     ltopc(g,X(st.D*((st.t*0.07)%1)),y,Math.min(26,r.w*0.13),0,C);
     const wa=clamp(st.W/40,-1,1); if(Math.abs(st.W)>1) for(let i=0;i<5;i++){ const f=(st.t*0.25+i/5)%1, x=x0+(x1-x0)*f; larrow(g,x,r.y+r.h*0.14,x+Math.sign(wa)*(10+22*Math.abs(wa)),r.y+r.h*0.14,C.muted,1.5,6); }
-    ltx(g,"ريح "+nf(st.W,0)+" kt",r.x+r.w*0.5,r.y+r.h*0.06,{s:11,rtl:true,c:C.muted}); ltx(g,"زمن حتى التساوي "+nf(st.tetp*60,0)+" min",r.x+r.w*0.5,r.y+r.h*0.88,{s:12,rtl:true}); },
+    ltx(g,"ريح "+prfN(st.W,0,"kt"),r.x+r.w*0.5,r.y+r.h*0.06,{s:11,rtl:true,c:C.muted}); ltx(g,"زمن حتى التساوي "+nf(st.tetp*60,0)+" min",r.x+r.w*0.5,r.y+r.h*0.88,{s:12,rtl:true}); },
   plot(st){ return {x:[-40,40],y:[0,st.D],xt:[-30,0,30],xl:"الريح الخلفية kt",yl:"البعد عن A NM",curves:[{f:st.etpf,c:"hyd"}],hl:[{y:st.D/2,c:"muted",t:"المنتصف"}],dots:[{x:st.W,y:st.etp,c:"power"}]}; },
   ro(st){ return [["السرعة الأرضية للمتابعة",nf(st.go,0)+" kt"],["السرعة الأرضية للعودة",nf(st.gr,0)+" kt"],["بعد نقطة التساوي عن A",nf(st.etp,0)+" NM"],["نقطة اللاعودة",st.pnrIn?nf(st.pnr,0)+" NM":"أبعد من الوجهة: لا توجد"]]; },
   eq:["G_out = TAS + W   ،   G_ret = TAS − W","d_ETP = D · G_ret / (G_out + G_ret)","d_PNR = E · G_out · G_ret / (G_out + G_ret)","E = (الوقود الصالح − التاكسي − الاحتياطي) / الاستهلاك بالساعة"],
