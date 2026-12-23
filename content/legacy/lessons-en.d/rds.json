@@ -1,0 +1,439 @@
+{
+ "lessons": {
+  "rds:0": {
+   "en": [
+    [
+     "أول سؤال في تصميم أي طائرة: كم سيكون وزنها عند الإقلاع؟ الوزن = الحمولة (الطيار والركاب والأمتعة) + الوقود + الوزن الفارغ. الوقود يُحسب من مراحل المهمة (إقلاع، صعود، تطواف، احتياط)، والوزن الفارغ نسبة من الوزن الكلي مأخوذة من طائرة مشابهة. هنا أخذناها من السيسنا 172S: 1,663 رطلاً فارغة من أصل 2,550 رطلاً، يعني حوالي 65%.",
+     "The first question in the design of any aircraft: how much will it weigh at takeoff? Weight = payload (pilot, passengers and baggage) + fuel + empty weight. The fuel is calculated from the stages of the mission (takeoff, climb, cruise, reserve), and the empty weight is a fraction of the total weight taken from a similar aircraft. Here we took it from the Cessna 172S: 1,663 lb empty out of 2,550 lb, about 65%."
+    ],
+    [
+     "المشكلة أن الوزن الفارغ يعتمد على الوزن الكلي اللي نبحث عنه، فنخمّن ونكرر الحساب حتى يتقارب الجواب. شاهد النقاط في الأسفل وهي تتقارب. الدرس يفتح على رحلة تشبه السيسنا بخزانات مليانة: حوالي 960 كم مع احتياط 45 دقيقة. زِد المدى أو الحمولة وراقب الوزن.",
+     "The problem is that the empty weight depends on the total weight we are looking for, so we guess and repeat the calculation until the answer converges. Watch the points at the bottom as they converge. The lesson opens on a trip like the Cessna's with full tanks: about 960 km with a 45-minute reserve. Increase the range or the payload and watch the weight."
+    ],
+    [
+     "الحمولة (الطيار والركاب والأمتعة)",
+     "Payload (pilot, passengers and baggage)"
+    ],
+    [
+     "السيسنا بخزانات مليانة",
+     "Cessna with full tanks"
+    ],
+    [
+     "طالب ومدرّب لمسافة قصيرة",
+     "Student and instructor, short trip"
+    ],
+    [
+     "مدى أطول بنفس الحمولة",
+     "Longer range, same payload"
+    ],
+    [
+     "احتياط",
+     "Reserve"
+    ],
+    [
+     "أقصى وزن إقلاع للسيسنا 172S",
+     "Cessna 172S maximum takeoff weight"
+    ],
+    [
+     "W_e/W₀ ≈ 0.65 (W₀ / 1157)^−0.18   (تمر بنقطة السيسنا)",
+     "W_e/W₀ ≈ 0.65 (W₀ / 1157)^−0.18   (passes through the Cessna's point)"
+    ],
+    [
+     "تطواف بمروحة: W₃/W₂ = exp(−R·c·g / (η·L/D))",
+     "Cruise with a propeller: W₃/W₂ = exp(−R·c·g / (η·L/D))"
+    ],
+    [
+     "احتياط 45 دقيقة: W₄/W₃ = exp(−V·t·c·g / (η·L/D))",
+     "45-minute reserve: W₄/W₃ = exp(−V·t·c·g / (η·L/D))"
+    ],
+    [
+     "زيادة المدى ترفع الوزن بأكثر من وزن الوقود الإضافي: الوقود يحتاج هيكلاً يحمله، والهيكل الأثقل يحتاج وقوداً أكثر.",
+     "More range raises the weight by more than the extra fuel: the fuel needs structure to carry it, and the heavier structure needs more fuel."
+    ],
+    [
+     "كل تحسين صغير في L/D أو في استهلاك المحرك يخفض وزن الإقلاع. لهذا مثلاً يهتم المصمم بأغطية العجلات وبسطح أملس.",
+     "Every small improvement in L/D or in the engine's consumption lowers the takeoff weight. That is one reason designers care about wheel fairings and a smooth skin."
+    ],
+    [
+     "الحساب تقديري: استهلاك المحرك محسوب من جدول التطواف بدليل السيسنا، وكفاءة المروحة 0.8 والأس −0.18 مفترضان. والوقود غير الصالح للاستعمال محسوب ضمن الوزن الفارغ.",
+     "The calculation is an estimate: the engine's consumption is worked out from the cruise table of the Cessna's manual, while the propeller efficiency of 0.8 and the exponent −0.18 are assumed. The unusable fuel is counted in the empty weight."
+    ],
+    [
+     "بنفس الحمولة، ضاعفنا مدى التصميم من 600 إلى 1,200 كم. وزن الإقلاع:",
+     "With the same payload we doubled the design range from 600 to 1,200 km. The takeoff weight:"
+    ],
+    [
+     "يزيد بأكثر من وزن الوقود الإضافي وحده",
+     "Rises by more than the weight of the extra fuel alone"
+    ],
+    [
+     "الطائرة تحتاج وقوداً أكثر، وهيكلاً أثقل يحمله، ووقوداً يحمل الهيكل. جرّبها بالمختبر: مع حمولة 258 كغم الوقود يزيد حوالي 90 كغم، والوزن الكلي حوالي 190 كغم.",
+     "The aircraft needs more fuel, a heavier structure to carry it, and fuel to carry the structure. Try it in the lab: with a 258 kg payload the fuel rises by about 90 kg and the total weight by about 190 kg."
+    ]
+   ],
+   "pat": [
+    [
+     "وزن الإقلاع W₀ = {0} kg",
+     "Takeoff weight W₀ = {0} kg"
+    ],
+    [
+     "فارغ {0} kg",
+     "Empty {0} kg"
+    ],
+    [
+     "وقود {0} kg",
+     "Fuel {0} kg"
+    ],
+    [
+     "حمولة {0} kg",
+     "Payload {0} kg"
+    ]
+   ],
+   "old": [
+    "أول سؤال في تصميم أي طائرة: كم سيكون وزنها عند الإقلاع؟ الوزن = الطاقم + الحمولة + الوقود + الوزن الفارغ. الوقود يُحسب من مراحل المهمة (إقلاع، صعود، تطواف، انتظار، هبوط)، والوزن الفارغ نسبة من الوزن الكلي مأخوذة من إحصاءات طائرات مشابهة.",
+    "المشكلة أن الوزن الفارغ يعتمد على الوزن الكلي اللي نبحث عنه، فنخمّن ونكرر الحساب حتى يتقارب الجواب. شاهد النقاط في الأسفل وهي تتقارب، وجرّب تزيد المدى: الوزن يكبر بسرعة لأن الوقود الإضافي نفسه يحتاج وقوداً لحمله.",
+    "زيادة المدى ترفع الوزن بشكل متسارع: كل طن وقود إضافي يحتاج هيكلاً أثقل ووقوداً إضافياً لحمله.",
+    "تحسين L/D أو استهلاك المحرك بنسبة صغيرة يخفض وزن الإقلاع كثيراً، لهذا تهتم الشركات بالأجنحة الكفؤة والمحركات الجديدة.",
+    "إذا ضاعفنا المدى، وزن الإقلاع:",
+    "يزيد أكثر من الضعف أحياناً بسبب تأثير الوقود المتراكم",
+    "العلاقة غير خطية: الوقود يزيد أُسّياً مع المدى، والوزن الفارغ يكبر معه.",
+    "W_e/W₀ ≈ A·W₀^C   (نقل نفاث: A = 1.02 ، C = −0.06 ، W₀ بالباوند)",
+    "تطواف: W₃/W₂ = exp(−R·c / (V·L/D))",
+    "انتظار: W₄/W₃ = exp(−E·c / (L/D)max)",
+    "W_f/W₀ = 1.06 (1 − W_x/W₀)   (6% احتياط ووقود محبوس)"
+   ]
+  },
+  "rds:1": {
+   "en": [
+    [
+     "منحنيات القيود للإقلاع والتطواف والصعود وسرعة الاقتراب، والمنطقة المسموحة، ونقطة التصميم ونقطة السيسنا 172S",
+     "Constraint curves for takeoff, cruise, climb and approach speed, the allowed region, the design point and the point of the Cessna 172S"
+    ],
+    [
+     "قرار مبكر مهم: كم نضع من قوة المحرك لكل كيلوغرام، وكم وزناً نحمّل على كل متر مربع من الجناح (W/S)؟ بالطائرة النفاثة نقيس الأول بالدفع ÷ الوزن (T/W). وبطائرة المروحة مثل السيسنا نقيسه بالقدرة ÷ الوزن (P/W)، لأن محركها يعطي قدرة والمروحة تحوّلها إلى دفع. كل متطلب أداء يرسم حداً: مسافة الإقلاع، ومعدل الصعود، والتطواف، وسرعة الاقتراب للهبوط.",
+     "An important early decision: how much engine do we fit for each kilogram, and how much weight do we put on each square metre of wing (W/S)? On a jet the first one is measured as thrust ÷ weight (T/W). On a propeller aircraft like the Cessna it is measured as power ÷ weight (P/W), because its engine gives power and the propeller turns it into thrust. Each performance requirement draws a limit: takeoff distance, rate of climb, cruise, and approach speed for landing."
+    ],
+    [
+     "المنطقة المظللة هي اللي تحقق كل المتطلبات. المصمم عادةً يختار أعلى حمل جناح ممكن (جناح أصغر وأخف) بأقل قدرة (محرك أصغر)، أي الزاوية السفلية اليمنى من المنطقة المسموحة.",
+     "The shaded region is the one that meets all the requirements. The designer usually picks the highest possible wing loading (a smaller, lighter wing) with the least power (a smaller engine): the lower right corner of the allowed region."
+    ],
+    [
+     "المسافة المتاحة للإقلاع فوق عائق 50 قدماً",
+     "Distance available for takeoff over a 50 ft obstacle"
+    ],
+    [
+     "متطلبات السيسنا 172S",
+     "Cessna 172S requirements"
+    ],
+    [
+     "مدرج قصير",
+     "Short runway"
+    ],
+    [
+     "صعود أسرع",
+     "Faster climb"
+    ],
+    [
+     "بلا قلابات",
+     "No flaps"
+    ],
+    [
+     "نقطة التصميم P/W",
+     "Design point P/W"
+    ],
+    [
+     "مساحة الجناح لوزن 1,157 كغم",
+     "Wing area for 1,157 kg"
+    ],
+    [
+     "قدرة المحرك لوزن 1,157 كغم",
+     "Engine power for 1,157 kg"
+    ],
+    [
+     "الاقتراب: W/S ≤ ½ρ (V_app/1.3)² C_L,max",
+     "Approach: W/S ≤ ½ρ (V_app/1.3)² C_L,max"
+    ],
+    [
+     "الإقلاع: P/W ≥ K·(W/S) / s_TO ، و s_TO المسافة المتاحة للإقلاع",
+     "Takeoff: P/W ≥ K·(W/S) / s_TO , where s_TO is the distance available for takeoff"
+    ],
+    [
+     "التطواف: P/W = V·[q C_D0/(W/S) + (W/S)/(q π A e)] / (0.73·η)",
+     "Cruise: P/W = V·[q C_D0/(W/S) + (W/S)/(q π A e)] / (0.73·η)"
+    ],
+    [
+     "الصعود: P/W = (RC + V·D/W) / η",
+     "Climb: P/W = (RC + V·D/W) / η"
+    ],
+    [
+     "العلاقة مع الدفع: T/W = η·(P/W) / V",
+     "Link with thrust: T/W = η·(P/W) / V"
+    ],
+    [
+     "نقطة السيسنا 172S (حوالي 71.5 كغم لكل متر مربع و116 واط لكل كيلوغرام) تقع عند زاوية المنطقة المسموحة. هذا لأننا عايرنا المعادلات على أرقام دليلها، فالمختبر يفيد لمقارنة أثر كل متطلب، لا لحساب أداء حقيقي.",
+     "The point of the Cessna 172S (about 71.5 kg per square metre and 116 watts per kilogram) lies at the corner of the allowed region. That is because we calibrated the equations on the numbers of its manual, so the lab is good for comparing the effect of each requirement, not for calculating real performance."
+    ],
+    [
+     "القلابات الأقوى (C_L,max أعلى) تسمح بجناح أصغر. قلابات السيسنا بزاوية 30° ترفع أقصى معامل رفع من حوالي 1.54 إلى 1.88.",
+     "Stronger flaps (a higher C_L,max) allow a smaller wing. The Cessna's flaps at 30° raise the maximum lift coefficient from about 1.54 to 1.88."
+    ],
+    [
+     "دليل السيسنا يكتب الرقمين بوحدات ثانية: حمل الجناح 14.7 رطل لكل قدم مربع، وحمل القدرة 14.2 رطل لكل حصان. وحمل القدرة مقلوب P/W: كلما صغر كان المحرك أقوى بالنسبة للوزن.",
+     "The Cessna's manual gives the two numbers in other units: a wing loading of 14.7 lb per square foot and a power loading of 14.2 lb per horsepower. Power loading is P/W turned upside down: the smaller it is, the stronger the engine for the weight."
+    ]
+   ],
+   "old": [
+    "قرار مبكر مهم: كم دفعاً نضع لكل كيلوغرام (T/W)، وكم وزناً نحمّل على كل متر مربع من الجناح (W/S)؟ كل متطلب أداء يرسم حداً: مسافة الإقلاع، والصعود بمحرك معطّل، والتطواف، وسرعة الاقتراب للهبوط.",
+    "المنطقة المظللة هي اللي تحقق كل المتطلبات. المصمم عادةً يختار أعلى حمل جناح ممكن (جناح أصغر وأخف) بأقل دفع (محركات أصغر)، أي الزاوية السفلية اليمنى من المنطقة المسموحة.",
+    "نقطتا A380 و737 قريبتان من حدود القيود، لأن أي هامش زائد يعني وزناً ووقوداً ضائعاً.",
+    "القلابات الأقوى (C_L,max أعلى) تسمح بجناح أصغر، وهذا سبب تعقيد أنظمة القلابات في طائرات النقل.",
+    "الطائرة ذات المحركين تحتاج T/W أعلى لأن فقدان محرك يعني فقدان نصف الدفع، أما في الرباعية فالربع فقط.",
+    "الاقتراب: W/S ≤ ½ρ (V_app/1.3)² C_L,max / 0.85",
+    "الإقلاع: T/W ≥ (W/S) / (σ · C_L,TO · TOP) ,  BFL ≈ 37.5·TOP (ft)",
+    "التطواف: T/W = [q C_D0/(W/S) + (W/S)/(q π A e)] / lapse",
+    "الصعود (محرك معطّل): T/W ≥ N/(N−1) · (G + 1/(L/D))"
+   ]
+  },
+  "rds:2": {
+   "en": [
+    [
+     "منظر علوي لجناح يتغير شكله مع الميلان والتدبيب، مع الوتر الهوائي المتوسط وتحليل سرعة الهواء إلى مركبتين، وحدود جناح السيسنا الحقيقي منقّطة",
+     "Top view of a wing whose shape changes with sweep and taper, with the mean aerodynamic chord, the airspeed split into two components, and the outline of the Cessna's real wing dashed"
+    ],
+    [
+     "الميلان للخلف يجعل الهواء «يرى» سرعة أقل عمودية على الجناح (V·cos Λ). هذا يفيد الطائرات السريعة جداً لأنه يؤخر الموجات الصدمية، لكنه يقلل الرفع بالسرعات المنخفضة ويحتاج هيكلاً أثقل. السيسنا 172S تطوف بحوالي 119 عقدة، أقل من خُمس سرعة الصوت، فما عندها موجات صدمية، وجناحها بلا ميلان تقريباً.",
+     "Sweeping the wing back makes the air “see” a lower speed at right angles to the wing (V·cos Λ). This helps very fast aircraft because it delays shock waves, but it reduces lift at low speeds and needs a heavier structure. The Cessna 172S cruises at about 119 knots, less than a fifth of the speed of sound, so it has no shock waves, and its wing has almost no sweep."
+    ],
+    [
+     "جناح مستطيل",
+     "Rectangular wing"
+    ],
+    [
+     "باع أطول بنفس المساحة",
+     "Longer span, same area"
+    ],
+    [
+     "نفس الجناح بميلان 25°",
+     "Same wing with 25° of sweep"
+    ],
+    [
+     "منقّط أخضر: جناح السيسنا الحقيقي",
+     "Green dashes: the Cessna's real wing"
+    ],
+    [
+     "الرفع الباقي بنفس السرعة (cos²Λ)",
+     "Lift left at the same speed (cos²Λ)"
+    ],
+    [
+     "e ≈ 1.78 (1 − 0.045 AR^0.68) − 0.64   (جناح بلا ميلان)",
+     "e ≈ 1.78 (1 − 0.045 AR^0.68) − 0.64   (wing without sweep)"
+    ],
+    [
+     "التدبيب حوالي 0.3 يقرّب الرفع من الإهليلجي ويخفف وزن الجذر، لكن التدبيب الزائد يجعل الأطراف تنهار أولاً. تدبيب السيسنا قليل: حوالي 0.69.",
+     "A taper ratio of about 0.3 brings the lift close to elliptical and lightens the root, but too much taper makes the tips stall first. The Cessna's wing has little taper: about 0.69."
+    ],
+    [
+     "جناح السيسنا الحقيقي وتره ثابت بالجزء الداخلي (حوالي 1.63 م)، وبعده يضيق إلى حوالي 1.13 م قرب الطرف. الرسم هنا يقرّبه بخط مستقيم واحد من الجذر للطرف، ومع هذا يطلع الوتر المتوسط 1.49 م، نفس اللي بدليلها (58.8 إنش).",
+     "The Cessna's real wing has a constant chord on its inner part (about 1.63 m), then narrows to about 1.13 m near the tip. The drawing here simplifies it to one straight line from root to tip, and even so the mean chord comes out at 1.49 m, the same as in its manual (58.8 in)."
+    ],
+    [
+     "لماذا جناح السيسنا 172S بلا ميلان تقريباً؟",
+     "Why does the wing of the Cessna 172S have almost no sweep?"
+    ],
+    [
+     "لأن الميلان يزيد الرفع عند الإقلاع",
+     "Because sweep increases lift at takeoff"
+    ],
+    [
+     "لأنها بعيدة عن سرعة الموجات الصدمية، فالميلان يكلّفها رفعاً ووزناً بلا فائدة",
+     "Because it is far below the speed of shock waves, so sweep would cost it lift and weight for nothing"
+    ],
+    [
+     "لأن الجناح المائل أخف",
+     "Because a swept wing is lighter"
+    ],
+    [
+     "الميلان يفيد قرب سرعة الصوت. السيسنا تطوف بأقل من خُمسها، فالجناح المستقيم أخف ويرفع أحسن بالسرعات المنخفضة.",
+     "Sweep helps near the speed of sound. The Cessna cruises at less than a fifth of it, so a straight wing is lighter and lifts better at low speeds."
+    ]
+   ],
+   "old": [
+    "الميلان للخلف يجعل الهواء «يرى» سرعة أقل عمودية على الجناح (V·cos Λ)، فتتأخر الموجات الصدمية ويقدر الجناح يطير قرب ماخ 0.85. لكن الجناح المائل أثقل، وكفاءته أقل في السرعات المنخفضة.",
+    "التدبيب حوالي 0.3 يقرّب الرفع من الإهليلجي ويخفف وزن الجذر، لكن التدبيب الزائد يجعل الأطراف تنهار أولاً.",
+    "ميلان الجناح يدفع الهواء على السطح نحو الأطراف، وهذا يزيد خطر انهيار الأطراف؛ لهذا تُضاف أسوار وموانع.",
+    "لماذا تُمال أجنحة طائرات النقل النفاثة للخلف؟",
+    "لزيادة الرفع عند الإقلاع",
+    "لتأخير الموجات الصدمية بتقليل مركبة السرعة العمودية على الجناح",
+    "الجناح يتأثر بالسرعة العمودية عليه V·cos Λ، فيتأخر ظهور الصدمات.",
+    "e ≈ 4.61(1 − 0.045 AR^0.68)(cos Λ_LE)^0.15 − 3.1   (ميلان أكبر من 30°)"
+   ]
+  },
+  "rds:3": {
+   "en": [
+    [
+     "دعامتا الجناح",
+     "Wing struts"
+    ],
+    [
+     "العجلات الثابتة",
+     "Fixed landing gear"
+    ],
+    [
+     "تبريد وتسرب ونتوءات",
+     "Cooling, leaks and protuberances"
+    ],
+    [
+     "منظر علوي للسيسنا تتلوّن أجزاؤها حسب نصيبها من السحب، وأشرطة تبيّن عدد وحدات السحب لكل جزء",
+     "Top view of the Cessna with its parts coloured by their share of the drag, and bars showing the drag counts of each part"
+    ],
+    [
+     "السحب الطفيلي C_D0 ما يُقاس بالحدس؛ المصمم يحسبه لكل جزء على حدة: احتكاك سطحه (يعتمد على رينولدز)، ومعامل الشكل (السماكة والنحافة)، والتداخل مع الأجزاء المجاورة، ثم يجمع الكل نسبةً إلى مساحة الجناح.",
+     "Parasite drag C_D0 is not judged by feel; the designer calculates it for each part separately: its skin friction (which depends on Reynolds number), a form factor (thickness and slenderness), and interference with neighbouring parts, then adds everything up relative to the wing area."
+    ],
+    [
+     "النتيجة تقاس عادة بـ«وحدات سحب» (Drag counts)، والوحدة = 0.0001. بالسيسنا 172S الجناح والجسم أكبر الأسطح، لكن العجلات الثابتة ودعامتي الجناح تأخذ حصة واضحة رغم صغرها، لأنها واقفة بوجه الهواء طول الرحلة.",
+     "The result is usually given in “drag counts”, and one count = 0.0001. On the Cessna 172S the wing and the fuselage are the largest surfaces, but the fixed landing gear and the two wing struts take a clear share although they are small, because they stand in the airflow for the whole flight."
+    ],
+    [
+     "تبريد المحرك والتسرب والنتوءات",
+     "Engine cooling, leaks and protuberances"
+    ],
+    [
+     "حصة أكبر مساهم",
+     "Largest contributor's share"
+    ],
+    [
+     "للمقارنة: C_D0 من جدول التطواف",
+     "For comparison: C_D0 from the cruise table"
+    ],
+    [
+     "C_D0 = Σ C_f · FF · Q · S_wet / S_ref  + العجلات + نتوءات",
+     "C_D0 = Σ C_f · FF · Q · S_wet / S_ref  + landing gear + protuberances"
+    ],
+    [
+     "C_f = 0.455 / (log₁₀ Re)^2.58   (طبقة مضطربة، سرعة منخفضة)",
+     "C_f = 0.455 / (log₁₀ Re)^2.58   (turbulent layer, low speed)"
+    ],
+    [
+     "FF_جناح = 1 + 0.6/(x/c)_m · (t/c) + 100(t/c)⁴",
+     "FF_wing = 1 + 0.6/(x/c)_m · (t/c) + 100(t/c)⁴"
+    ],
+    [
+     "العجلات: C_D0 = C_D · A_frontal / S_ref   (C_D = 0.3 افتراض)",
+     "Landing gear: C_D0 = C_D · A_frontal / S_ref   (C_D = 0.3 is an assumption)"
+    ],
+    [
+     "الجمع هنا تقديري: الأبعاد مقاسة من رسم الطائرة بدليلها، ومعامل سحب العجلات مفترض. ومن سرعات جدول التطواف (مع كفاءة مروحة مفترضة 0.8) يطلع C_D0 حوالي 0.033، أعلى من مجموع القطع: الفرق من هواء تبريد المحرك والفتحات والهوائيات والبراشيم والتداخل بين القطع. حرّك المنزلق الأخير وشوف كم لازم تضيف حتى تصلها.",
+     "The sum here is an estimate: the dimensions are measured on the drawing of the aircraft in its manual, and the drag coefficient of the landing gear is assumed. The speeds of the cruise table (with an assumed propeller efficiency of 0.8) give a C_D0 of about 0.033, more than the sum of the parts: the difference comes from the engine's cooling air, gaps, antennas, rivets and interference between parts. Move the last slider and see how much you must add to reach it."
+    ],
+    [
+     "أغطية العجلات الانسيابية موجودة لهذا السبب: العجلة المكشوفة تسحب أكثر.",
+     "That is why streamlined wheel fairings exist: a bare wheel has more drag."
+    ],
+    [
+     "تُستخدم لأن فروق السحب الصغيرة مهمة: سحب السيسنا بالتطواف حوالي 400 وحدة، فكل 10 وحدات تعني حوالي 2.5% منه.",
+     "They are used because small differences in drag matter: the Cessna's cruise drag is about 400 counts, so every 10 counts are about 2.5% of it."
+    ]
+   ],
+   "old": [
+    "السحب الطفيلي C_D0 ما يُقاس بالحدس؛ المصمم يحسبه لكل جزء على حدة: احتكاك سطحه (يعتمد على رينولدز وماخ)، ومعامل الشكل (السماكة والنحافة)، والتداخل مع الأجزاء المجاورة، ثم يجمع الكل نسبةً إلى مساحة الجناح.",
+    "النتيجة تقاس عادة بـ«وحدات سحب» (Drag counts)، والوحدة = 0.0001. الأجزاء الكبيرة المبللة (الجناح والجسم) تأخذ حصة الأسد، والطائرة المختارة في الأعلى.",
+    "الجناح والجسم معاً يشكّلان غالباً أكثر من ثلثي السحب الطفيلي لطائرة النقل.",
+    "تُستخدم لأن فروق السحب الصغيرة مهمة: 10 وحدات قد تعني نحو 3% من السحب الكلي.",
+    "C_D0 = Σ C_f · FF · Q · S_wet / S_ref  + تسرب ونتوءات",
+    "C_f = 0.455 / [(log₁₀ Re)^2.58 · (1 + 0.144 M²)^0.65]   (مضطرب)",
+    "FF_جناح = [1 + 0.6/(x/c)_m · (t/c) + 100(t/c)⁴] · [1.34 M^0.18 (cos Λ)^0.28]"
+   ]
+  },
+  "rds:4": {
+   "en": [
+    [
+     "منظر جانبي للسيسنا على عجلاتها تدور للخلف حول العجلات الرئيسية حتى يلامس ذيلها الأرض، مع مركز الثقل وزاوية الانقلاب الخلفي، ومنظر علوي لمثلث العجلات",
+     "Side view of the Cessna on its wheels, rotating backwards about the main wheels until its tail touches the ground, with the centre of gravity and the tip-back angle, and a top view of the wheel triangle"
+    ],
+    [
+     "مكان العجلات الرئيسية بالنسبة لمركز الثقل قرار تصميمي دقيق. إذا كانت قريبة جداً من مركز الثقل قد تنقلب الطائرة على ذيلها، وإذا كانت بعيدة جداً تحمل عجلة الأنف وزناً كبيراً ويصعب رفع الأنف عند الإقلاع.",
+     "The position of the main wheels relative to the centre of gravity is a delicate design decision. If they are too close to the centre of gravity the aircraft may tip onto its tail, and if they are too far the nose wheel carries a lot of weight and the nose is hard to raise at takeoff."
+    ],
+    [
+     "يفحص المصمم ثلاثة أشياء. الأول زاوية الانقلاب الخلفي (Tip-back): لازم تكون أكبر من زاوية ضرب الذيل، حتى يلمس الذيل الأرض قبل أن يصل مركز الثقل فوق العجلات، فترجع الطائرة وحدها. الثاني حمل عجلة الأنف. الثالث زاوية الانقلاب الجانبي (Overturn): لا تتجاوز نحو 63°. المثال هنا السيسنا 172S، وأبعادها التقريبية مقاسة من رسمها بالدليل.",
+     "The designer checks three things. First, the tip-back angle: it must be greater than the tail-strike angle, so that the tail touches the ground before the centre of gravity gets above the wheels, and the aircraft falls back by itself. Second, the nose wheel load. Third, the overturn angle to the side: no more than about 63°. The example here is the Cessna 172S, with approximate dimensions measured on its drawing in the manual."
+    ],
+    [
+     "السيسنا، مركز الثقل للأمام",
+     "Cessna, centre of gravity forward"
+    ],
+    [
+     "السيسنا، مركز الثقل للخلف",
+     "Cessna, centre of gravity aft"
+    ],
+    [
+     "عجلات متقاربة وطائرة عالية",
+     "Narrow wheels, tall aircraft"
+    ],
+    [
+     "الذيل يلمس أولاً: ترجع الطائرة",
+     "The tail touches first: it falls back"
+    ],
+    [
+     "مركز الثقل فوق العجلات: تقع على ذيلها",
+     "CG above the wheels: it tips over"
+    ],
+    [
+     "الجانبي",
+     "Sideways"
+    ],
+    [
+     "زاوية ضرب الذيل (تقريبية)",
+     "Tail-strike angle (approximate)"
+    ],
+    [
+     "tan(tail-strike) = z / d ، و z ارتفاع أوطأ نقطة بالذيل و d بعدها خلف العجلات الرئيسية",
+     "tan(tail-strike) = z / d , where z is the height of the tail's lowest point and d its distance behind the main wheels"
+    ],
+    [
+     "مركز ثقل السيسنا مسموح يتحرك بين 41 و47.3 إنش خلف نقطة الإسناد (بوزن 2,550 رطلاً)، والمسافة بين عجلة الأنف والعجلات الرئيسية 65 إنشاً. من هذه الأرقام يطلع حمل عجلة الأنف تقريباً بين 15 و25% من الوزن: أكثر كلما كان مركز الثقل للأمام.",
+     "The Cessna's centre of gravity may be anywhere between 41 and 47.3 inches behind the datum (at 2,550 lb), and the distance between the nose wheel and the main wheels is 65 inches. These numbers give a nose wheel load of roughly 15 to 25% of the weight: more as the centre of gravity moves forward."
+    ],
+    [
+     "قواعد البداية بكتب التصميم: حمل على عجلة الأنف حوالي 8 إلى 15%، وزاوية انقلاب خلفي 15° أو أكثر. السيسنا بهذا الحساب تطلع بين 11 و18° حسب مركز الثقل، وتبقى أكبر من زاوية ضرب الذيل بكل المواضع، وهذا هو المهم. لذلك يقبل المختبر حمل أنف حتى 25%.",
+     "The starting rules in design books: a nose wheel load of about 8 to 15% and a tip-back angle of 15° or more. In this calculation the Cessna comes out between 11 and 18° depending on the centre of gravity, always more than its tail-strike angle, and that is what matters. So the lab accepts a nose load of up to 25%."
+    ],
+    [
+     "تحميل الأمتعة للخلف يقرّب مركز الثقل من العجلات الرئيسية: تصغر زاوية الانقلاب الخلفي ويخف الأنف. لهذا يوجد حد خلفي لمركز الثقل.",
+     "Loading baggage at the back moves the centre of gravity closer to the main wheels: the tip-back angle shrinks and the nose gets light. That is why the centre of gravity has an aft limit."
+    ],
+    [
+     "ارتفاع مركز الثقل هنا (1.2 م) تقدير وليس رقماً منشوراً.",
+     "The height of the centre of gravity here (1.2 m) is an estimate, not a published figure."
+    ],
+    [
+     "السيسنا 172S واقفة على الأرض. حمل عجلة الأنف من وزنها تقريباً:",
+     "The Cessna 172S is standing on the ground. The nose wheel load as a share of its weight is about:"
+    ],
+    [
+     "الأقل يضعف التوجيه على الأرض، والأكثر يصعّب رفع الأنف. والباقي على العجلتين الرئيسيتين.",
+     "Less weakens steering on the ground, and more makes the nose hard to raise. The rest is on the two main wheels."
+    ],
+    [
+     "اعرض العجلات الرئيسية على الطائرة",
+     "Show the main wheels on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "زاوية ضرب الذيل {0}°",
+     "Tail-strike angle {0}°"
+    ]
+   ],
+   "old": [
+    "مكان العجلات الرئيسية بالنسبة لمركز الثقل قرار تصميمي دقيق. إذا كانت قريبة جداً من مركز الثقل قد تنقلب الطائرة على ذيلها عند تحميل الجزء الخلفي، وإذا كانت بعيدة جداً تحمل عجلة الأنف وزناً كبيراً ويصعب رفع الأنف عند الإقلاع.",
+    "يقيس المصمم ثلاثة أشياء: زاوية الانقلاب الخلفي (Tip-back) يجب أن تكون أكبر من زاوية ضرب الذيل ولا تقل عن 15° تقريباً، وزاوية الانقلاب الجانبي (Overturn) يجب ألا تتجاوز نحو 63°، وعجلة الأنف تحمل عادة بين 8 و15% من الوزن.",
+    "أثناء تحميل الطائرات الكبيرة تُوضع أحياناً دعامة تحت الذيل، لأن نقل الحمولة إلى الخلف قد يقلب الطائرة شبه الفارغة.",
+    "المسافة الواسعة بين عجلات A380 (أكثر من 14 م) تُبقي زاوية الانقلاب الجانبي صغيرة رغم ارتفاع مركز ثقلها.",
+    "الحمل الطبيعي على عجلة الأنف تقريباً:",
+    "الأقل يضعف التوجيه على الأرض، والأكثر يصعّب رفع الأنف."
+   ]
+  }
+ }
+}

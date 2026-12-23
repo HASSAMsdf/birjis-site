@@ -1,46 +1,52 @@
 /* ---------- Book 3: Aircraft Design ---------- */
+/* the side of the Cessna 172 without its wheels (the lesson moves them): the outlines of lcessna (p6a), drawn through P(x,h), metres behind the
+   spinner's tip and metres above the ground as it stands */
+function rdsSide(g,P,C,m){ const poly=(A,f)=>{ g.fillStyle=f; g.beginPath(); A.forEach((p,i)=>i?g.lineTo(...P(p[0],p[1])):g.moveTo(...P(p[0],p[1]))); g.closePath(); g.fill(); g.stroke(); };
+  g.strokeStyle=C.ink; g.lineWidth=1.2; g.lineJoin="round"; poly([[6.71,1.03],[7.52,2.3],[8.28,2.18],[7.72,0.95],[7.13,0.85]],mixC(C.panel,C.ctrl,0.5)); poly([[0.1,1.37],[0.3,1.5],[0.5,1.5],[0.5,1.24],[0.3,1.24]],mixC(C.panel,C.struct,0.6));
+  poly(LC_SIDE.map(p=>[p[0],p[1]]).concat(LC_SIDE.slice().reverse().map(p=>[p[0],p[2]])),mixC(C.panel,C.struct,0.25));
+  [[[1.6,1.55],[2.02,1.86],[2.14,1.82],[2.14,1.36]],[[2.22,1.82],[3.0,1.82],[3.0,1.3],[2.22,1.34]],[[3.09,1.76],[3.62,1.72],[3.77,1.4],[3.09,1.3]]].forEach(A=>poly(A,mixC(C.panel,C.ink,0.45)));
+  poly([[2,1.97],[2.3,2.1],[2.7,2.08],[3.63,1.92],[2.7,1.88],[2.1,1.88]],mixC(C.panel,C.struct,0.6)); lline(g,[P(2.0,0.68),P(2.3,1.86)],C.muted,1.6); lline(g,[P(6.4,0.98),P(7.65,0.98)],C.ink,Math.max(2.5,0.09*m)); lline(g,[P(0.36,0.42),P(0.36,2.33)],C.muted,1.6); }
+/* the Cessna: the wheelbase is printed in the manual (65 in) and the centre of gravity runs from 41 to 47.3 in behind the datum at 2550 lb;
+   where the datum and the nose wheel are (x = 1.23 and 1.02 m) and the track are measured on its three-view, so a and dx are approximate: dx
+   0.40 m at the forward limit, 0.24 m at the aft one. The height of the centre of gravity is an estimate (RDSC.cgh). The tail's lowest point is
+   at x = 7.13 m, 0.65 m above the ground: the tail-strike angle is computed from it */
 LESSONS.rds.push({
   ar:"تصميم عجلات الهبوط: زوايا الانقلاب وضرب الذيل", en:"Landing-gear layout: tip-back, tail-strike and overturn",
-  alt:"منظر جانبي لطائرة على عجلاتها تدور للخلف حول العجلات الرئيسية حتى يلامس ذيلها الأرض، مع مركز الثقل وزاوية الانقلاب الخلفي، ومنظر علوي لمثلث العجلات",
-  intro:["مكان العجلات الرئيسية بالنسبة لمركز الثقل قرار تصميمي دقيق. إذا كانت قريبة جداً من مركز الثقل قد تنقلب الطائرة على ذيلها عند تحميل الجزء الخلفي، وإذا كانت بعيدة جداً تحمل عجلة الأنف وزناً كبيراً ويصعب رفع الأنف عند الإقلاع.",
-         "يقيس المصمم ثلاثة أشياء: زاوية الانقلاب الخلفي (Tip-back) يجب أن تكون أكبر من زاوية ضرب الذيل ولا تقل عن 15° تقريباً، وزاوية الانقلاب الجانبي (Overturn) يجب ألا تتجاوز نحو 63°، وعجلة الأنف تحمل عادة بين 8 و15% من الوزن."],
-  ctl:[{k:"dx",ar:"العجلات الرئيسية خلف مركز الثقل",min:0.3,max:6,step:0.05,v:1.4,f:v=>nf(v,2)+" m"},{k:"h",ar:"ارتفاع مركز الثقل عن الأرض",min:1.5,max:8,step:0.05,v:2.8,f:v=>nf(v,2)+" m"},
-       {k:"a",ar:"عجلة الأنف أمام مركز الثقل",min:6,max:40,step:0.1,v:14.2,f:v=>nf(v,1)+" m"},{k:"tr",ar:"المسافة بين العجلات الرئيسية",min:2,max:16,step:0.1,v:5.7,f:v=>nf(v,1)+" m"},
-       {k:"ts",ar:"زاوية ضرب الذيل",min:7,max:16,step:0.1,v:11,f:v=>nf(v,1)+"°"}],
-  pre:[{ar:"737-800 (تقريبي)",set:{dx:1.4,h:2.8,a:14.2,tr:5.7,ts:11}},{ar:"A380 (تقريبي)",set:{dx:2.6,h:6.2,a:30,tr:14.3,ts:13}},{ar:"عجلات قريبة جداً",set:{dx:0.5,h:3,a:14,tr:5.7,ts:11}}],
+  alt:"منظر جانبي للسيسنا على عجلاتها تدور للخلف حول العجلات الرئيسية حتى يلامس ذيلها الأرض، مع مركز الثقل وزاوية الانقلاب الخلفي، ومنظر علوي لمثلث العجلات",
+  intro:["مكان العجلات الرئيسية بالنسبة لمركز الثقل قرار تصميمي دقيق. إذا كانت قريبة جداً من مركز الثقل قد تنقلب الطائرة على ذيلها، وإذا كانت بعيدة جداً تحمل عجلة الأنف وزناً كبيراً ويصعب رفع الأنف عند الإقلاع.",
+         "يفحص المصمم ثلاثة أشياء. الأول زاوية الانقلاب الخلفي (Tip-back): لازم تكون أكبر من زاوية ضرب الذيل، حتى يلمس الذيل الأرض قبل أن يصل مركز الثقل فوق العجلات، فترجع الطائرة وحدها. الثاني حمل عجلة الأنف. الثالث زاوية الانقلاب الجانبي (Overturn): لا تتجاوز نحو 63°. المثال هنا السيسنا 172S، وأبعادها التقريبية مقاسة من رسمها بالدليل."],
+  ctl:[{k:"dx",ar:"العجلات الرئيسية خلف مركز الثقل",min:0.1,max:0.8,step:0.01,v:0.32,f:v=>nf(v,2)+" m"},{k:"h",ar:"ارتفاع مركز الثقل عن الأرض",min:0.8,max:1.6,step:0.01,v:1.2,f:v=>nf(v,2)+" m"},
+       {k:"a",ar:"عجلة الأنف أمام مركز الثقل",min:0.8,max:1.8,step:0.01,v:1.33,f:v=>nf(v,2)+" m"},{k:"tr",ar:"المسافة بين العجلات الرئيسية",min:1.5,max:3.5,step:0.01,v:2.57,f:v=>nf(v,2)+" m"}],
+  pre:[{ar:"السيسنا، مركز الثقل للأمام",set:{dx:0.4,h:1.2,a:1.25,tr:2.57}},{ar:"السيسنا، مركز الثقل للخلف",set:{dx:0.24,h:1.2,a:1.41,tr:2.57}},{ar:"عجلات قريبة جداً",set:{dx:0.12,h:1.2,a:1.33,tr:2.57}},{ar:"عجلات متقاربة وطائرة عالية",set:{dx:0.45,h:1.6,a:1.2,tr:1.6}}],
   init(st){ st.ph=0; },
-  calc(st){ st.tip=Math.atan(st.dx/st.h)/D2R; st.nose=st.dx/(st.a+st.dx)*100; const y=st.a*(st.tr/2)/Math.hypot(st.a+st.dx,st.tr/2); st.over=Math.atan(st.h/y)/D2R;
-    st.okTip=st.tip>=Math.max(15,st.ts); st.okNose=st.nose>=8&&st.nose<=15; st.okOver=st.over<=63; },
+  calc(st){ st.xm=1.02+st.a+st.dx; st.ts=Math.atan(Math.max(0.05,0.65+st.h-RDSC.cgh)/(7.13-st.xm))/D2R;
+    st.tip=Math.atan(st.dx/st.h)/D2R; st.nose=st.dx/(st.a+st.dx)*100; const y=st.a*(st.tr/2)/Math.hypot(st.a+st.dx,st.tr/2); st.over=Math.atan(st.h/y)/D2R;
+    st.okTip=st.tip>st.ts; st.okNose=st.nose>=8&&st.nose<=25; st.okOver=st.over<=63; },
   step(st,dt){ st.ph+=dt; },
   draw(g,W,H,st,C){
-    const gy=H*0.8, Lt=1.05*st.a+6, xN=-(st.dx+st.a+3), d=clamp(0.3*st.a+0.5,2.5,10), sc=Math.min(W*0.6/(Lt-xN),H*0.5/(st.h+d*1.6)), mx=W*0.05-xN*sc;
-    lline(g,[[8,gy],[W*0.66,gy]],C.line,2);
-    const rock=Math.max(0,Math.sin(st.ph*0.9))*Math.min(st.ts,st.tip)*D2R;
-    const yb=Math.max(0.5,st.h-d/2), yt=yb+d, R=d/2, tsT=Math.tan(st.ts*D2R), xT=Lt*0.8, zT=xT*tsT, zE=Math.min(Lt*tsT+0.15*R,yt-0.2*R);
-    const P=(x,y)=>[x*sc,-y*sc];
-    g.save(); g.translate(mx,gy); g.rotate(rock);
-    g.fillStyle=mixC(C.panel,C.struct,0.25); g.strokeStyle=C.ink; g.lineWidth=1.4;
-    g.beginPath(); g.moveTo(...P(xN,yb+R*0.9)); g.quadraticCurveTo(...P(xN,yt),...P(xN+R*1.6,yt)); g.lineTo(...P(Lt*0.78,yt)); g.lineTo(...P(Lt*0.93,yt+d*1.3)); g.lineTo(...P(Lt,yt+d*1.3)); g.lineTo(...P(Lt,yt-0.3*R));
-    g.lineTo(...P(Lt,zE)); g.lineTo(...P(xT,zT)); g.lineTo(...P(1,yb)); g.lineTo(...P(xN+R*1.6,yb)); g.quadraticCurveTo(...P(xN,yb),...P(xN,yb+R*0.9)); g.closePath(); g.fill(); g.stroke();
-    const xn=-(st.dx+st.a);
-    lline(g,[P(0,0.5),P(0,yb+0.2)],C.gear,3); ldot(g,0,-0.5*sc,Math.max(4,0.55*sc),C.gear); lline(g,[P(xn,0.4),P(xn,yb+0.2)],C.gear,2.5); ldot(g,xn*sc,-0.4*sc,Math.max(3,0.4*sc),C.gear);
-    const cg=P(-st.dx,st.h); ldot(g,cg[0],cg[1],6,C.power); ltx(g,"CG",cg[0],cg[1]-13,{c:C.power,s:11,w:600,m:true});
-    lline(g,[[0,0],cg],C.power,1.5,[4,3]); lline(g,[[0,0],[0,cg[1]]],C.muted,1,[3,3]);
+    const m=Math.min(W*0.62/8.4,H*0.19), gy=H*0.8, mx=W*0.02+st.xm*m, up=st.h-RDSC.cgh, P=(x,z)=>[(x-st.xm)*m,-(z+up)*m], w=(x,z)=>[(x-st.xm)*m,-z*m];
+    lline(g,[[6,gy],[W*0.67,gy]],C.line,2);
+    const top=Math.min(st.ts,st.tip), rock=Math.max(0,Math.sin(st.ph*0.9))*top;
+    g.save(); g.translate(mx,gy); g.rotate(rock*D2R);
+    lline(g,[w(st.xm,0.22),P(st.xm-0.02,0.62)],C.gear,3); lline(g,[w(1.02,0.18),P(1.12,0.6)],C.gear,2.5);
+    rdsSide(g,P,C,m); ldot(g,...w(st.xm,0.22),0.22*m,C.gear); ldot(g,...w(1.02,0.18),0.18*m,C.gear);
+    const cg=w(1.02+st.a,st.h); lline(g,[[0,0],cg],C.power,1.6,[4,3]); lline(g,[[0,0],[0,cg[1]-8]],C.ink,1.2,[3,3]); ldot(g,cg[0],cg[1],5.5,C.power);
     g.restore();
-    ltx(g,"زاوية الانقلاب الخلفي "+nf(st.tip,1)+"°",W*0.33,gy+20,{c:st.okTip?C.ctrl:C.power,s:12,w:600,rtl:true});
-    if(rock>0.02) ltx(g,"الطائرة تدور للخلف حول العجلات الرئيسية",W*0.33,18,{c:C.muted,s:11,rtl:true});
-    const ox=W*0.84, oy=H*0.52, s2=Math.min(W*0.13/(st.tr/2+1),H*0.34/(st.a+st.dx));
+    ltx(g,"CG",mx-Math.cos(rock*D2R)*st.dx*m+Math.sin(rock*D2R)*st.h*m-15,gy-st.h*m-Math.sin(rock*D2R)*st.dx*m,{c:C.power,s:11,w:600,m:true,bg:C.panel});
+    ltx(g,"زاوية الانقلاب الخلفي "+nf(st.tip,1)+"°",W*0.33,gy+17,{c:st.okTip?C.ctrl:C.power,s:12,w:600,rtl:true}); ltx(g,"زاوية ضرب الذيل "+nf(st.ts,1)+"°",W*0.33,gy+36,{c:C.muted,s:11,rtl:true});
+    if(rock>top*0.6) ltx(g,st.okTip?"الذيل يلمس أولاً: ترجع الطائرة":"مركز الثقل فوق العجلات: تقع على ذيلها",W*0.33,H*0.1,{c:st.okTip?C.ctrl:C.power,s:11,w:600,rtl:true});
+    const ox=W*0.84, s2=Math.min(W*0.13/(st.tr/2),H*0.42/(st.a+st.dx)), oy=H*0.24+st.a*s2;
     const N=[ox,oy-st.a*s2], Lm=[ox-st.tr/2*s2,oy+st.dx*s2], Rm=[ox+st.tr/2*s2,oy+st.dx*s2];
     g.fillStyle=mixC(C.panel,C.gear,0.12); g.beginPath(); g.moveTo(...N); g.lineTo(...Lm); g.lineTo(...Rm); g.closePath(); g.fill(); lline(g,[N,Lm,Rm,N],C.gear,1.5);
     [N,Lm,Rm].forEach(p=>ldot(g,p[0],p[1],4,C.gear)); ldot(g,ox,oy,5,C.power);
-    ltx(g,"منظر علوي",ox,H-12,{c:C.muted,s:10,rtl:true}); ltx(g,"الجانبي "+nf(st.over,1)+"°",ox,18,{c:st.okOver?C.ctrl:C.power,s:12,w:600,rtl:true});
+    ltx(g,"منظر علوي",ox,Lm[1]+20,{c:C.muted,s:10,rtl:true}); ltx(g,"الجانبي "+nf(st.over,1)+"°",ox,H*0.1,{c:st.okOver?C.ctrl:C.power,s:12,w:600,rtl:true});
   },
-  ro(st){ return [["زاوية الانقلاب الخلفي",nf(st.tip,1)+"° "+(st.okTip?"✓":"✗ (المطلوب ≥ "+nf(Math.max(15,st.ts),1)+"°)")],["حمل عجلة الأنف",nf(st.nose,1)+"% "+(st.okNose?"✓":"✗ (8–15%)")],["زاوية الانقلاب الجانبي",nf(st.over,1)+"° "+(st.okOver?"✓":"✗ (≤ 63°)")]]; },
-  eq:["tan(tip-back) = Δx / h_cg","حمل الأنف ÷ W = Δx / (a + Δx)","tan(overturn) = h_cg / y ، و y أقصر مسافة من CG إلى الخط الواصل بين عجلة الأنف والعجلة الرئيسية"],
-  note:["أثناء تحميل الطائرات الكبيرة تُوضع أحياناً دعامة تحت الذيل، لأن نقل الحمولة إلى الخلف قد يقلب الطائرة شبه الفارغة.","المسافة الواسعة بين عجلات A380 (أكثر من 14 م) تُبقي زاوية الانقلاب الجانبي صغيرة رغم ارتفاع مركز ثقلها."],
+  ro(st){ return [["زاوية الانقلاب الخلفي",nf(st.tip,1)+"° "+(st.okTip?"✓":"✗")],["زاوية ضرب الذيل (تقريبية)",nf(st.ts,1)+"°"],["حمل عجلة الأنف",nf(st.nose,1)+"% "+(st.okNose?"✓":"✗ (8–25%)")],["زاوية الانقلاب الجانبي",nf(st.over,1)+"° "+(st.okOver?"✓":"✗ (≤ 63°)")]]; },
+  eq:["tan(tip-back) = Δx / h_cg","tan(tail-strike) = z / d ، و z ارتفاع أوطأ نقطة بالذيل و d بعدها خلف العجلات الرئيسية","حمل الأنف ÷ W = Δx / (a + Δx)","tan(overturn) = h_cg / y ، و y أقصر مسافة من CG إلى الخط الواصل بين عجلة الأنف والعجلة الرئيسية"],
+  note:["مركز ثقل السيسنا مسموح يتحرك بين 41 و47.3 إنش خلف نقطة الإسناد (بوزن 2,550 رطلاً)، والمسافة بين عجلة الأنف والعجلات الرئيسية 65 إنشاً. من هذه الأرقام يطلع حمل عجلة الأنف تقريباً بين 15 و25% من الوزن: أكثر كلما كان مركز الثقل للأمام.","قواعد البداية بكتب التصميم: حمل على عجلة الأنف حوالي 8 إلى 15%، وزاوية انقلاب خلفي 15° أو أكثر. السيسنا بهذا الحساب تطلع بين 11 و18° حسب مركز الثقل، وتبقى أكبر من زاوية ضرب الذيل بكل المواضع، وهذا هو المهم. لذلك يقبل المختبر حمل أنف حتى 25%.","تحميل الأمتعة للخلف يقرّب مركز الثقل من العجلات الرئيسية: تصغر زاوية الانقلاب الخلفي ويخف الأنف. لهذا يوجد حد خلفي لمركز الثقل.","ارتفاع مركز الثقل هنا (1.2 م) تقدير وليس رقماً منشوراً."],
   quiz:[{q:"إذا قرّبت العجلات الرئيسية من مركز الثقل:",o:["يزيد حمل الأنف","تقل زاوية الانقلاب الخلفي ويسهل انقلاب الطائرة على ذيلها","تزيد زاوية الانقلاب الخلفي"],a:1,why:"tan(tip-back) = Δx/h، فتصغير Δx يصغّر الزاوية."},
-        {q:"الحمل الطبيعي على عجلة الأنف تقريباً:",o:["1–3%","8–15%","40–50%"],a:1,why:"الأقل يضعف التوجيه على الأرض، والأكثر يصعّب رفع الأنف."}],
-  show:{ar:"اعرض العجلات الرئيسية",fn:()=>lrnSel("gear_main",0)},
+        {q:"السيسنا 172S واقفة على الأرض. حمل عجلة الأنف من وزنها تقريباً:",o:["1–3%","15–25%","40–50%"],a:1,why:"الأقل يضعف التوجيه على الأرض، والأكثر يصعّب رفع الأنف. والباقي على العجلتين الرئيسيتين."}],
+  show:{ar:"اعرض العجلات الرئيسية على الطائرة",c7:["main_gear_strut","main_wheel_tire"]},
   ref:"الموضوع المقابل: تصميم جهاز الهبوط وترتيبه (Landing Gear and Subsystems)."
 });
 LESSONS.rds.push({
