@@ -55,6 +55,7 @@ step pool   100 'node tests/codes_page_test.mjs'   # the codes from end to end i
 step pool    90 'node tests/c172_test.js'
 step pool   300 'node tests/c172_app_test.js'   # the Cessna as the fourth aircraft of the legacy app: 3D, cards, tabs, X-ray, 2D, switching without a new WebGL context
 step first   10 'node tools/pages/review_book.mjs'   # the owner's private review copy (local only, never deployed): the labs test opens its app
+step pool    75 'node tests/one_aircraft_test.js'   # the site shows the Cessna 172 alone and speaks to aviation students (src/js/000-visible.js): no airliner in any tab, page, search, counter, old link or old saved state
 step pool   300 'node tests/c172_labs_test.js'   # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 step pool    90 'node tests/ai_test.js'
 step pool   200 'node tests/fly_c172_d8_test.js'   # the Cessna's flight companions: missions («الثلاث» unchanged + «اهبط بالسيسنا»), texts, ATC, over-G, piston sound, ar and en

@@ -19,7 +19,7 @@ fs.mkdirSync(OUT, { recursive: true });
     if (!(f.startsWith(SITE) || f === UNSPLIT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
     r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
-  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const b = require('./lib/all_aircraft.cjs')(await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }));   // with the hidden airliners too: their sub-part cards
   async function open(me, o = {}) {
     const ctx = o.ctx || await b.newContext({ viewport: { width: o.w || 400, height: 820 }, serviceWorkers: 'block' }), pg = await ctx.newPage(), errs = [];
     pg.on('pageerror', e => errs.push('page error: ' + String(e).slice(0, 200)));

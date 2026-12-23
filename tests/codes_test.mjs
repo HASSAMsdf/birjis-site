@@ -36,7 +36,7 @@ const MIN = 60_000, DAY = 864e5;
 // ---- the shipped state: no price, no payment, no free lesson
 { const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, "config/access.json"), "utf8")); ok(cfg.payments === false && cfg.free_lessons === false, "config/access.json: payments off, no free lesson");
   const { freeLessonIds } = await import("../tools/pages/paid.mjs"); ok(freeLessonIds().size === 0, "the build marks no Cessna lesson free");
-  let r = await call(F.commerce, "/api/sections"); ok(r.st === 200 && r.j.sections.length === 3 && !/price|iqd|sales|duration/.test(r.t) && !r.j.providers.length, "/api/sections: three sections, no price, no sale, no payment provider", r.j);
+  let r = await call(F.commerce, "/api/sections"); ok(r.st === 200 && r.j.sections.map((s) => s.id).join() === "1" && !/visible/.test(r.t) && !/price|iqd|sales|duration/.test(r.t) && !r.j.providers.length, "/api/sections: the one section the site shows, no price, no sale, no payment provider", r.j);
   const S = await signup("off@example.com");
   for (const [f, p, b] of [["checkout", "/api/checkout", { section: 1, provider: "mock" }], ["commerce", "/api/webhooks/mock", { ref: "BRJ-X" }], ["commerce", "/api/payments/status?ref=x"], ["commerce", "/api/payments/return/mock?ref=x"], ["commerce", "/api/payments/mock/page?ref=x"], ["account", "/api/pay/zaincash/start", {}]]) {
     r = await call(F[f], p, b, { cookie: S }); ok(r.st === 410, `payments are off: ${p} -> 410`, [r.st, r.j]); }

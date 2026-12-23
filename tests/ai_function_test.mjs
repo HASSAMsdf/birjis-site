@@ -70,7 +70,7 @@ ok(last && last.body.max_tokens === 3000, "max_tokens 3000");
 ok(last && (last.headers["x-api-key"] === "test-key-not-real" || last.headers["authorization"] === "Bearer test-key-not-real"), "key sent by the server only " + JSON.stringify({k: last.headers["x-api-key"], a: last.headers["authorization"]}));
 ok(last && typeof last.body.system === "string" && /only help with learning about aircraft/.test(last.body.system), "system prompt keeps the topic");
 { const S = last.body.system;   // C: the prompt describes Birjis as it is now (sections), keeps the safety wording, answers in Arabic
-  ok(/Cessna 172 section/.test(S) && /Boeing 737 section/.test(S) && /A380 \+ Boeing 747 section/.test(S) && !/three aircraft|free educational/.test(S), "system prompt: the Cessna 172, 737 and A380 + 747 sections, not 'a free site about three aircraft'");
+  ok(/Cessna 172 section/.test(S) && /engineering library/.test(S) && /for aviation students/.test(S) && /the one aircraft the site shows/.test(S) && !/737|747|A380|Boeing|Airbus|three aircraft|free educational/.test(S), "system prompt: the Cessna 172 section and the engineering library, for aviation students, and no airliner named");
   ok(/education only, not for operating or maintaining a real aircraft/.test(S) && /no operational or maintenance authority/.test(S) && /Never invent numbers/.test(S) && /Answer in Arabic/.test(S), "system prompt: educational only, no operational/maintenance authority, no invented numbers, Arabic answers"); }
 ok(last && !("thinking" in last.body), "thinking not set (adaptive by default)");
 

@@ -19,7 +19,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
     if (!f.startsWith(SITE) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end('not found'); }
     r.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const URL = `http://127.0.0.1:${srv.address().port}/`;
-  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const b = require('./lib/all_aircraft.cjs')(await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }));   // with the hidden airliners too
   const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   for (const [w, h, dev] of [[390, 844, 'mobile'], [1440, 900, 'desktop']]) {
@@ -38,9 +38,9 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
     try {
       await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(2000);
       ok(await pg.evaluate('document.documentElement.getAttribute("data-theme")==="dark"||document.body.className.includes("dark")||localStorage.getItem("atlas-theme")==="dark"'), `${T}: saved theme key still read`);
-      // the Home parts tiles keep counting the airliner library only (the Cessna's 100 parts are counted on its own pages)
+      // the Home parts tiles count the parts of the aircraft the app shows (partShown): the airliners' 234 and the Cessna's 100 with this test's list
       const pc = await pg.evaluate('[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()==="قطعة").map(b=>b.dataset.uicnt)');
-      ok(pc.length > 0 && pc.every(v => v === '234'), `${T}: Home parts tiles say 234 (${pc.join(',')})`);
+      ok(pc.length > 0 && pc.every(v => v === '334'), `${T}: Home parts tiles say 334 (${pc.join(',')})`);
       // the lessons and books tiles keep the library's numbers on a production build: the Cessna books (186l) are drafts here, so this
       // deploy shows none of their lessons (AMENDMENTS B5, PLAN D17)
       const lt = await pg.evaluate('["درس","كتاباً"].map(w=>[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()===w).map(b=>b.dataset.uicnt))');
@@ -72,7 +72,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       await pg.evaluate('select(Object.keys(PARTS).filter(id=>partVisible(id))[2])'); await pg.waitForTimeout(900);
       ok(await pg.evaluate('!document.getElementById("card").hidden'), `${T}: part card opens`); await shot('04-part-card');
       const cb = await pg.evaluate('[...document.querySelectorAll("#card button")].map(b=>b.textContent.trim())');
-      for (const want of ['فكّ القطعة', 'تشغيل الحركة', 'اسأل المهندس']) ok(cb.some(t => t.includes(want)), `${T}: part card button «${want}»`);
+      for (const want of ['فكّ القطعة', 'تشغيل الحركة', 'اسأل ميسلون']) ok(cb.some(t => t.includes(want)), `${T}: part card button «${want}»`);
       ok(cb.length >= 6, `${T}: part card has its buttons and related parts (${cb.length})`);
       await pg.evaluate('(document.querySelector("#card .uiGrab")||{click(){}}).click()'); await pg.waitForTimeout(700); await shot('04b-part-details');
       // learn: a lesson

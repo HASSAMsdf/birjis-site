@@ -134,7 +134,7 @@ r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, 
   globalThis.__BIRJIS_TEST_PAID = { ...full, publish_drafts: false, parts: {}, lessons: { E001: { id: "E001", status: "published", free: true }, E003: { id: "E003", status: "draft", free: false } } };
   r = await call(fns.checkout, "/api/checkout", { section: 1, provider: "mock" }, { cookie: R8 }); ok(r.st === 409 && r.j.error === "section_not_ready", "R080: no published Cessna lesson or part -> checkout 409 section_not_ready");
   r = await call(fns.commerce, "/api/sections", undefined, { cookie: R8 }); const rd = Object.fromEntries(r.j.sections.map((x) => [x.id, x.ready]));
-  ok(r.st === 200 && rd[1] === false && rd[2] === true && rd[3] === true, "R080: /api/sections reports section 1 ready:false, the library sections ready " + JSON.stringify(rd));
+  ok(r.st === 200 && rd[1] === false && Object.keys(rd).join() === "1", "R080: /api/sections reports section 1 ready:false, and lists no hidden section " + JSON.stringify(rd));
   r = await call(fns.commerce, "/api/account", undefined, { cookie: R8 }); ok(r.j.sections.find((x) => x.id === 1).ready === false, "R080: /api/account carries ready:false too");
   globalThis.__BIRJIS_TEST_PAID = { ...globalThis.__BIRJIS_TEST_PAID, publish_drafts: true };   // a preview bundle built with drafts shows them, so it may sell them
   r = await call(fns.commerce, "/api/sections"); ok(r.j.sections.find((x) => x.id === 1).ready === true, "R080: a drafts bundle (preview) counts its drafts");

@@ -136,12 +136,12 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
       ok(await pg.evaluate('(b=>!!b&&b.dataset.secac==="c172"&&b.textContent.trim()==="افتح في التطبيق")(document.querySelector(".secv2c .secv2b>*"))'), `${T}: section-1 Home card opens the Cessna in the app first`);
       await pg.click('.secv2c [data-secac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&S.tab==="parts"', null, { timeout: 30000 }).catch(() => {});
       ok(await pg.evaluate('S.ac==="c172"&&S.tab==="parts"&&location.pathname.endsWith("/atlas.html")'), `${T}: «افتح في التطبيق» on the section-1 card picks the Cessna and opens Parts`);
-      // the strip is redrawn on every account change ("acct": the preview sign-in, the owner check); its airliner buttons must still work after that
-      await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600); await pg.evaluate('acRefresh()'); await pg.evaluate('document.querySelector("[data-secac=b737]").click()'); await pg.waitForTimeout(900);
-      ok(await pg.evaluate('document.querySelectorAll(".secv2").length<=1&&S.ac==="b737"&&S.tab==="parts"'), `${T}: after an account change the redrawn section-2 card button still opens the 737 in the viewer`);
-      // the 172 button of the selector picks the Cessna inside the app (no other page)
-      await pg.click('.top .seg [data-ac="c172"]'); await pg.waitForFunction('S.ac==="c172"&&(!GLOK||(GL.dbg()&&GL.dbg().key==="c172"))', null, { timeout: 30000 }); await pg.waitForTimeout(600);
-      ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===100&&!document.querySelector(".c7")'), `${T}: the 172 button picks the Cessna inside the app, with its 100 parts`);
+      // the strip is redrawn on every account change ("acct": the preview sign-in, the owner check); its button must still work after that
+      await pg.evaluate('setTab("home")'); await pg.waitForTimeout(600); await pg.evaluate('acRefresh()'); await pg.evaluate('document.querySelector("[data-secac=c172]").click()'); await pg.waitForTimeout(900);
+      ok(await pg.evaluate('document.querySelectorAll(".secv2").length<=1&&document.querySelectorAll(".secv2c").length===1&&S.ac==="c172"&&S.tab==="parts"'), `${T}: after an account change there is one section card, the Cessna's, and its redrawn button still opens the viewer`);
+      // one aircraft: no selector to pick it from (000-visible.js)
+      await pg.waitForFunction('S.ac==="c172"&&(!GLOK||(GL.dbg()&&GL.dbg().key==="c172"))', null, { timeout: 30000 }); await pg.waitForTimeout(600);
+      ok(await pg.evaluate('location.pathname.endsWith("/atlas.html")&&Object.keys(PARTS).filter(partVisible).length===100&&!document.querySelector(".c7")&&document.querySelector(".top .seg").hidden'), `${T}: the app is on the Cessna, with its 100 parts and no aircraft selector`);
       // the Cessna's text is in this copy: every Cessna item reads "inline", nothing is locked, nothing is asked of a server
       ok(await pg.evaluate('acC7Full()&&!!C7_INLINE.lessons&&!!C7_INLINE.parts&&!!C7_INLINE.ckmodes&&["E001","E002","P100"].every((x)=>c7State("lesson",x)==="inline")&&c7State("part","propeller")==="inline"&&!acLocked("lesson","c7e",1)&&!acLocked("part","c7_propeller")&&!acLocked("cockpit","check")'), `${T}: the review payload fills C7_INLINE; every Cessna lesson, card and cockpit mode is "inline" and open`);
       // every Cessna lesson is readable here: the lesson of the day and the daily plan may offer them, the journey lists both books
@@ -244,7 +244,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
         r.writeHead(200, { 'content-type': T0['.html'] }); r.end(body); });
       await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const U = `http://127.0.0.1:${srv.address().port}/`, local = (u) => u.startsWith(U);
       const appOk = (S, T) => { S.errs.forEach((e) => fails.push(`${T}: ${e}`)); const ext = S.net.filter((u) => !local(u)); ok(ext.every((u) => /cdnjs\.cloudflare\.com|fonts\.(googleapis|gstatic)\.com/.test(u)), `${T}: no host but the artifact's (cdnjs, Google Fonts) ${[...new Set(ext)].slice(0, 3).join(' ')}`); };
-      // the app: 737, 747, 172 and A380 open in the viewer; the Cessna card links the model and the titles, and its model link opens c172.html
+      // the app: the Cessna alone, a hidden airliner never opens; the Cessna card links the model and the titles, and its model link opens c172.html
       { const S = await open(1280, 800, U, { app: true }), pg = S.pg, T = 'public app';
         try {
           await pg.waitForFunction('typeof setTab==="function"&&typeof setAc==="function"&&!!document.querySelector(\'.top .seg [data-ac="c172"]\')', null, { timeout: 30000 }); await pg.waitForTimeout(1200);
@@ -253,7 +253,7 @@ const fails = [], oks = []; const ok = (c, m) => (c ? oks : fails).push(m);
           const lod = await pg.evaluate(LOD_PROBE);
           ok(!lod.bad.length && lod.same === 730 && !lod.c7.length && !lod.planBad.length && !lod.planC7.length && lod.dash === 0, `${T}: lesson of the day (730 days), the daily plan and the journey offer no Cessna lesson (titles only here) and keep the library's picks ${JSON.stringify(lod).slice(0, 200)}`);
           const acs = []; for (const ac of ['b737', 'b747', 'c172', 'a380']) { await pg.evaluate((a) => { setAc(a); setTab('parts'); }, ac); await pg.waitForTimeout(900); acs.push(await pg.evaluate('S.ac')); }
-          ok(JSON.stringify(acs) === '["b737","b747","c172","a380"]' && !(await pg.evaluate('!!document.getElementById("c7Btn")')), `${T}: the 737, the 747, the Cessna 172 and the A380 each open in the viewer, no separate Cessna button ${JSON.stringify(acs)}`);
+          ok(JSON.stringify(acs) === '["c172","c172","c172","c172"]' && !(await pg.evaluate('!!document.getElementById("c7Btn")')), `${T}: asking for the 737, the 747 or the A380 keeps the Cessna in the viewer, no separate Cessna button ${JSON.stringify(acs)}`);
           await pg.evaluate('setTab("home")'); await pg.waitForTimeout(800);
           const card = await pg.evaluate('[...(document.querySelector(".secv2c")||document.body).querySelectorAll("a.btn")].map((a)=>a.getAttribute("href"))');
           ok(JSON.stringify(card) === '["c172.html","lessons.html"]' && await pg.evaluate('!!document.querySelector(".secv2c .secv2b>[data-secac=c172]:first-child")'), `${T}: section-1 Home card opens the Cessna in the app, and links the model and the titles ${JSON.stringify(card)}`);
