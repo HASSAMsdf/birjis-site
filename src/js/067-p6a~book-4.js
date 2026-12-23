@@ -46,36 +46,39 @@ LESSONS.mof.push({
 LESSONS.mof.push({
   ar:"مخطط V-n: حدود السرعة والحمل", en:"The V-n diagram",
   alt:"مخطط معامل الحمل مقابل السرعة: منحنى الانهيار وخط الحمل الأقصى وسرعة الغوص وخطوط الهبّات، ونقطة تتحرك داخل الحدود",
-  intro:["لكل طائرة «غلاف» مسموح. عند السرعات المنخفضة يحد الانهيار معامل الحمل، وعند السرعات الأعلى تحدّه متانة الهيكل (2.5g موجباً و−1g سالباً لطائرات النقل)، وسرعة الغوص التصميمية VD هي الحد الأقصى للسرعة.",
-         "يتقاطع منحنى الانهيار مع خط 2.5g عند «سرعة المناورة» VA: تحتها لا يمكن تجاوز حد الهيكل بحركة العصا لأن الجناح ينهار أولاً. وتُضاف خطوط الهبّات الهوائية لأن الاضطراب يغيّر زاوية الهجوم فجأة."],
-  ctl:[{k:"ws",ar:"حمل الجناح W/S",min:40,max:800,step:5,v:560,f:v=>nf(v,0)+" kg/m²"},{k:"cl",ar:"أقصى معامل رفع (نظيف)",min:1.1,max:1.8,step:0.01,v:1.45,f:v=>nf(v,2)},
-       {k:"cbar",ar:"الوتر المتوسط",min:1,max:12,step:0.1,v:4,f:v=>nf(v,1)+" m"},{k:"vc",ar:"سرعة الطيران التصميمية VC (مكافئة)",min:50,max:200,step:1,v:175,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"nl",ar:"حد الحمل الموجب",min:2.5,max:6,step:0.1,v:2.5,f:v=>nf(v,1)+" g"}],
-  pre:[{ar:"طائرة نقل (737)",set:{ws:560,cl:1.45,cbar:4,vc:175,nl:2.5}},{ar:"A380 (تقريبي)",set:{ws:650,cl:1.5,cbar:12,vc:175,nl:2.5}},{ar:"طائرة صغيرة",set:{ws:68,cl:1.6,cbar:1.5,vc:65,nl:3.8}}],
+  intro:["لكل طائرة «غلاف» مسموح. عند السرعات المنخفضة يحد الانهيار معامل الحمل، وعند السرعات الأعلى تحدّه متانة الهيكل. للسيسنا 172S والقلابات مرفوعة: 3.8g موجباً و−1.52g سالباً بالفئة العادية (Normal)، و4.4g و−1.76g بفئة Utility. وينتهي المخطط عند سرعة الغوص التصميمية VD، لكن الطيار لا يتجاوز VNE وهي قبلها.",
+         "يتقاطع منحنى الانهيار مع خط الحمل الأقصى عند «سرعة المناورة» VA: تحتها ينهار الجناح قبل أن تتجاوز سحبة واحدة للمقود حد الهيكل. وتُضاف خطوط الهبّات الهوائية لأن الاضطراب يغيّر زاوية الهجوم فجأة."],
+  /* W/S 71.5 kg/m2: 14.7 lb/sq ft (loading.wing), 53.3 at 1900 lb. The mean chord 1.49 m (cg.mac_in 58.8 in). C_L,max: LCS.cl0.
+     VC and VD are not in the manual. VC: the 126 KCAS of spd.vno_kcas (64.8 m/s). VD: 1.41 VC, so that the 160 KCAS of spd.vne_kcas are 0.9 VD. The lift slope 4.81 per
+     radian is the 0.084 per degree of the first book's lift lesson. The gust lines: 50 ft/s at VC and 25 ft/s at VD with the usual alleviation factor */
+  ctl:[{k:"ws",ar:"حمل الجناح W/S",min:40,max:120,step:0.5,v:71.5,f:v=>nf(v,1)+" kg/m²"},{k:"cl",ar:"أقصى معامل رفع (نظيف)",min:1.1,max:1.8,step:0.01,v:1.54,f:v=>nf(v,2)},
+       {k:"cbar",ar:"الوتر المتوسط",min:1,max:2.5,step:0.05,v:1.5,f:v=>nf(v,2)+" m"},{k:"vc",ar:"سرعة الطيران التصميمية VC (مكافئة)",min:40,max:90,step:0.1,v:64.8,f:v=>nf(v,1)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"nl",ar:"حد الحمل الموجب",min:2.5,max:6,step:0.1,v:3.8,f:v=>nf(v,1)+" g"}],
+  pre:[{ar:"السيسنا بأقصى وزن: 2,550 رطل",set:{ws:71.5,cl:1.54,cbar:1.5,vc:64.8,nl:3.8}},{ar:"السيسنا أخف: 1,900 رطل",set:{ws:53.5,cl:1.54,cbar:1.5,vc:64.8,nl:3.8}},{ar:"للمقارنة: حمل جناح أكبر",set:{ws:110,cl:1.54,cbar:1.5,vc:64.8,nl:3.8}}],
   init(st){ st.ph=0; },
-  calc(st){ const rho=1.225, w=st.ws*G0, a=5.5; st.Vs=Math.sqrt(2*w/(rho*st.cl)); st.Va=st.Vs*Math.sqrt(st.nl); st.Vd=1.25*st.vc;
+  calc(st){ const rho=1.225, w=st.ws*G0, a=4.81; st.Vs=Math.sqrt(2*w/(rho*st.cl)); st.Va=st.Vs*Math.sqrt(st.nl); st.Vd=1.41*st.vc; st.Vne=0.9*st.Vd; st.nn=-0.4*st.nl;
     const mu=2*st.ws/(rho*st.cbar*a), Kg=0.88*mu/(5.3+mu); st.Kg=Kg; st.gust=V=>1+rho*15.24*V*a*Kg/(2*w); st.ngc=st.gust(st.vc); st.ngd=1+(st.ngc-1)*0.5*st.Vd/st.vc; },
   step(st,dt){ st.ph+=dt*0.25; },
   draw(g,W,H,st,C){
-    const r={x:W*0.1,y:H*0.1,w:W*0.84,h:H*0.72}, vmax=st.Vd*1.06, nmax=Math.max(st.nl,st.ngc)+0.6;
-    const stp=vmax>150?50:20, xt=[]; for(let v=0;v<=vmax;v+=stp) xt.push(v);
-    const P=lplot(g,r,[0,vmax],[-1.6,nmax],{xt,yt:[-1,0,1,2,3,4,5,6].filter(v=>v<=nmax),xl:"السرعة المكافئة (m/s)",xlr:true,yl:"n (g)"});
-    const pos=[]; for(let V=0;V<=st.Va;V+=st.Va/60) pos.push([P.X(V),P.Y(Math.min(st.nl,(V/st.Vs)**2))]);
-    const neg=[], Vn=st.Vs*Math.sqrt(1/0.8); for(let V=0;V<=Vn;V+=Vn/40) neg.push([P.X(V),P.Y(Math.max(-1,-0.8*(V/st.Vs)**2))]);
-    const env=[...pos,[P.X(st.Va),P.Y(st.nl)],[P.X(st.Vd),P.Y(st.nl)],[P.X(st.Vd),P.Y(0)],[P.X(st.vc),P.Y(-1)],[P.X(Vn),P.Y(-1)],...neg.slice().reverse()];
+    const r={x:W*0.1,y:H*0.13,w:W*0.84,h:H*0.69}, vmax=st.Vd*1.06, nmax=Math.max(st.nl,st.ngc)+0.6, nmin=Math.min(st.nn,2-st.ngc)-0.8;
+    const xt=[]; for(let v=0;v<=vmax*KT;v+=50) xt.push(v); const yt=[]; for(let n=Math.ceil(nmin);n<=nmax;n++) yt.push(n);
+    const Q=lplot(g,r,[0,vmax*KT],[nmin,nmax],{xt,yt,xl:"السرعة المكافئة (kt)",xlr:true,yl:"n (g)"}), P={X:v=>Q.X(v*KT),Y:Q.Y};
+    const Vp=Math.min(st.Va,st.Vd), pos=[]; for(let i=0;i<=60;i++){ const V=Vp*i/60; pos.push([P.X(V),P.Y(Math.min(st.nl,(V/st.Vs)**2))]); }
+    const neg=[], Vn=Math.min(st.vc,st.Vs*Math.sqrt(-st.nn/0.8)); for(let i=0;i<=40;i++){ const V=Vn*i/40; neg.push([P.X(V),P.Y(Math.max(st.nn,-0.8*(V/st.Vs)**2))]); }   /* the wing upside down: about 0.8 of the lift (an example) */
+    const env=[...pos]; if(st.Va<st.Vd) env.push([P.X(st.Vd),P.Y(st.nl)]); env.push([P.X(st.Vd),P.Y(0)],[P.X(st.vc),neg[40][1]],...neg.slice().reverse());
     g.fillStyle=mixC(C.panel,C.ctrl,0.16); g.beginPath(); env.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.fill();
     lline(g,env.concat([env[0]]),C.ctrl,2);
     lline(g,[[P.X(0),P.Y(1)],[P.X(st.vc),P.Y(st.ngc)],[P.X(st.Vd),P.Y(st.ngd)]],C.power,1.4,[6,4]); lline(g,[[P.X(0),P.Y(1)],[P.X(st.vc),P.Y(2-st.ngc)],[P.X(st.Vd),P.Y(2-st.ngd)]],C.power,1.4,[6,4]);
     lline(g,[[P.X(0),P.Y(1)],[P.X(vmax),P.Y(1)]],C.line,1,[2,4]);
-    [["VS",st.Vs],["VA",st.Va],["VC",st.vc],["VD",st.Vd]].forEach(([l,v],i)=>{ lline(g,[[P.X(v),P.Y(-1.6)],[P.X(v),P.Y(nmax)]],C.line,1,[2,4]); ltx(g,l,P.X(v),r.y-6-(i%2)*10,{c:C.muted,s:10,m:true}); });
+    [["VS",st.Vs],["VA",st.Va],["VC",st.vc],["VNE",st.Vne],["VD",st.Vd]].filter(q=>q[1]<=vmax).sort((p,q)=>p[1]-q[1]).forEach(([l,v],i)=>{ const c=l==="VNE"?C.power:C.line; lline(g,[[P.X(v),r.y+r.h],[P.X(v),r.y]],c,l==="VNE"?1.6:1,l==="VNE"?null:[2,4]); ltx(g,l,P.X(v),r.y-7-(i%2)*12,{c:l==="VNE"?C.power:C.muted,s:10,m:true}); });
     const V=st.Vs+(st.vc-st.Vs)*(0.5+0.45*Math.sin(st.ph)), nlim=Math.min(st.nl,(V/st.Vs)**2), sw=Math.sin(st.ph*2.3), n=1+(nlim-1)*0.85*Math.max(0,sw)-0.6*Math.max(0,-sw);
     ldot(g,P.X(V),P.Y(n),6,C.accent);
-    ltx(g,"خطوط الهبّات",P.X(st.vc)-6,P.Y(st.ngc)-12,{c:C.power,s:10,a:"right",rtl:true});
+    ltx(g,"خطوط الهبّات",P.X(st.vc)-8,P.Y(2-st.ngc)+9,{c:C.power,s:10,a:"right",rtl:true,bg:C.panel});
   },
-  ro(st){ return [["سرعة الانهيار VS (1g)",nf(st.Vs*KT,0)+" kt"],["سرعة المناورة VA",nf(st.Va*KT,0)+" kt"],["سرعة الغوص VD ≈ 1.25 VC",nf(st.Vd*KT,0)+" kt"],["حمل الهبّة عند VC",nf(st.ngc,2)+" g"]]; },
+  ro(st){ return [["سرعة الانهيار VS (1g)",nf(st.Vs*KT,0)+" kt"],["سرعة المناورة VA",nf(st.Va*KT,0)+" kt"],["سرعة الغوص VD ≈ 1.41 VC",nf(st.Vd*KT,0)+" kt"],["VNE ≈ 0.9 VD",nf(st.Vne*KT,0)+" kt"],["حمل الهبّة عند VC",nf(st.ngc,2)+" g"]]; },
   eq:["على منحنى الانهيار: n = ½ ρ V² C_L,max / (W/S)","V_A = V_S · √n_limit","هبّة: Δn = ρ₀ U_de V a K_g / (2 W/S) ، و K_g = 0.88μ/(5.3+μ)"],
-  note:["لطائرات النقل حد الحمل الموجب 2.5g تقريباً، والهيكل مصمم ليتحمّل 1.5 ضعف هذا الحد دون انهيار (معامل الأمان).","الطائرة الأخف (W/S أصغر) تتأثر بالهبّات أكثر، لذلك ترتج الطائرات الصغيرة أكثر في الاضطراب.","السرعات هنا مكافئة عند سطح البحر، وسرعة الهبّة 50 قدماً/ثانية عند VC."],
-  quiz:[{q:"تحت سرعة المناورة VA، سحب العصا بقوة يؤدي إلى:",o:["كسر الجناح","انهيار الجناح قبل بلوغ حد الحمل","لا شيء"],a:1,why:"عند السرعة المنخفضة يبلغ الجناح أقصى رفع قبل أن يصل الحمل إلى حد الهيكل."},
+  note:["الهيكل مصمم ليتحمّل 1.5 ضعف حد الحمل دون انهيار (معامل الأمان)، لكن حد الطيار هو حد الحمل نفسه. وإذا القلابات نازلة، حد السيسنا الموجب ينزل إلى 3.0g.","سرعة المناورة بدليل السيسنا 172S: 105 عقدة مؤشرة بوزن 2,550 رطل، و98 بوزن 2,200، و90 بوزن 1,900. تقل كلما خف الوزن لأن سرعة الانهيار تقل.","VA تحمي من حركة واحدة كاملة بمقود واحد. الحركات الكاملة المتكررة أو المتعاكسة ممكن تتجاوز حد الهيكل حتى تحت VA.","الطائرة الأخف (W/S أصغر) تتأثر بالهبّات أكثر، لذلك ترتج الطائرات الصغيرة أكثر في الاضطراب.","بهذا الحساب وبأقصى وزن، هبّة صاعدة 50 قدماً بالثانية عند 126 عقدة تقرّب الحمل من الحد الموجب، وهبّة نازلة بنفس القوة تتعدى الحد السالب. لهذا السرعات فوق VNO، يعني 129 عقدة مؤشرة، للهواء الهادئ فقط.","الرسم تقريبي وبسرعة مكافئة عند سطح البحر. الدليل ما يذكر VC ولا VD: أخذنا VC من VNO (126 عقدة مصحّحة)، وVD بحيث تكون VNE (160 عقدة مصحّحة) 0.9 منها."],
+  quiz:[{q:"تحت سرعة المناورة VA، سحب المقود بقوة يؤدي إلى:",o:["كسر الجناح","انهيار الجناح قبل بلوغ حد الحمل","لا شيء"],a:1,why:"عند السرعة المنخفضة يبلغ الجناح أقصى رفع قبل أن يصل الحمل إلى حد الهيكل."},
         {q:"لماذا تتأثر الطائرات ذات حمل الجناح المنخفض بالهبّات أكثر؟",o:["لأن Δn يتناسب عكسياً مع W/S","لأنها أبطأ","لأن أجنحتها أقصر"],a:0,why:"نفس التغيّر في الرفع يُقسم على وزن أقل لكل متر مربع."}],
-  show:{ar:"اعرض صندوق الجناح",fn:()=>lrnSel("wingbox",1)},
+  show:{ar:"اعرض عارضة الجناح ودعامته على الطائرة",c7:["front_spar","wing_strut"]},
   ref:"الموضوع المقابل: غلاف الطيران ومخطط V-n (Flight Envelope, V-n Diagram)."
 });

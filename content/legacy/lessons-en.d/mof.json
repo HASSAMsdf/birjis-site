@@ -322,6 +322,255 @@
     "تباطؤ الجري: a = [μ(W − L) + D + T_rev] / m",
     "طول المدرج للتخطيط = المسافة الفعلية ÷ 0.6"
    ]
+  },
+  "mof:5": {
+   "en": [
+    [
+     "لكل طائرة «غلاف» مسموح. عند السرعات المنخفضة يحد الانهيار معامل الحمل، وعند السرعات الأعلى تحدّه متانة الهيكل. للسيسنا 172S والقلابات مرفوعة: 3.8g موجباً و−1.52g سالباً بالفئة العادية (Normal)، و4.4g و−1.76g بفئة Utility. وينتهي المخطط عند سرعة الغوص التصميمية VD، لكن الطيار لا يتجاوز VNE وهي قبلها.",
+     "Every aircraft has a permitted “envelope”. At low speeds the stall limits the load factor, and at higher speeds the strength of the structure does. For the Cessna 172S with the flaps up: 3.8g positive and −1.52g negative in the Normal category, and 4.4g and −1.76g in the Utility category. The diagram ends at the design dive speed VD, but the pilot never exceeds VNE, which comes before it."
+    ],
+    [
+     "يتقاطع منحنى الانهيار مع خط الحمل الأقصى عند «سرعة المناورة» VA: تحتها ينهار الجناح قبل أن تتجاوز سحبة واحدة للمقود حد الهيكل. وتُضاف خطوط الهبّات الهوائية لأن الاضطراب يغيّر زاوية الهجوم فجأة.",
+     "The stall curve meets the maximum load line at the “manoeuvring speed” VA: below it the wing stalls before a single pull on the yoke can exceed the structural limit. Gust lines are added because turbulence changes the angle of attack suddenly."
+    ],
+    [
+     "السيسنا بأقصى وزن: 2,550 رطل",
+     "Cessna at maximum weight: 2,550 lb"
+    ],
+    [
+     "السيسنا أخف: 1,900 رطل",
+     "A lighter Cessna: 1,900 lb"
+    ],
+    [
+     "للمقارنة: حمل جناح أكبر",
+     "To compare: a higher wing loading"
+    ],
+    [
+     "السرعة المكافئة (kt)",
+     "Equivalent airspeed (kt)"
+    ],
+    [
+     "سرعة الغوص VD ≈ 1.41 VC",
+     "Dive speed VD ≈ 1.41 VC"
+    ],
+    [
+     "الهيكل مصمم ليتحمّل 1.5 ضعف حد الحمل دون انهيار (معامل الأمان)، لكن حد الطيار هو حد الحمل نفسه. وإذا القلابات نازلة، حد السيسنا الموجب ينزل إلى 3.0g.",
+     "The structure is designed to take 1.5 times the load limit without failing (the safety factor), but the pilot's limit is the load limit itself. With the flaps down, the Cessna's positive limit drops to 3.0g."
+    ],
+    [
+     "سرعة المناورة بدليل السيسنا 172S: 105 عقدة مؤشرة بوزن 2,550 رطل، و98 بوزن 2,200، و90 بوزن 1,900. تقل كلما خف الوزن لأن سرعة الانهيار تقل.",
+     "The manoeuvring speed in the Cessna 172S manual: 105 knots indicated at 2,550 lb, 98 at 2,200 and 90 at 1,900. It falls as the weight falls because the stall speed falls."
+    ],
+    [
+     "VA تحمي من حركة واحدة كاملة بمقود واحد. الحركات الكاملة المتكررة أو المتعاكسة ممكن تتجاوز حد الهيكل حتى تحت VA.",
+     "VA protects against one full movement of one control. Repeated or opposite full movements can exceed the structural limit even below VA."
+    ],
+    [
+     "بهذا الحساب وبأقصى وزن، هبّة صاعدة 50 قدماً بالثانية عند 126 عقدة تقرّب الحمل من الحد الموجب، وهبّة نازلة بنفس القوة تتعدى الحد السالب. لهذا السرعات فوق VNO، يعني 129 عقدة مؤشرة، للهواء الهادئ فقط.",
+     "In this calculation, at maximum weight, a 50 ft-per-second up gust at 126 knots brings the load close to the positive limit, and a down gust of the same strength passes the negative limit. That is why speeds above VNO, 129 knots indicated, are for smooth air only."
+    ],
+    [
+     "الرسم تقريبي وبسرعة مكافئة عند سطح البحر. الدليل ما يذكر VC ولا VD: أخذنا VC من VNO (126 عقدة مصحّحة)، وVD بحيث تكون VNE (160 عقدة مصحّحة) 0.9 منها.",
+     "The drawing is approximate, in equivalent airspeed at sea level. The manual gives neither VC nor VD: we took VC from VNO (126 knots calibrated), and VD so that VNE (160 knots calibrated) is 0.9 of it."
+    ],
+    [
+     "تحت سرعة المناورة VA، سحب المقود بقوة يؤدي إلى:",
+     "Below the manoeuvring speed VA, pulling hard on the yoke leads to:"
+    ],
+    [
+     "اعرض عارضة الجناح ودعامته على الطائرة",
+     "Show the wing spar and strut on the aircraft"
+    ]
+   ],
+   "old": [
+    "لكل طائرة «غلاف» مسموح. عند السرعات المنخفضة يحد الانهيار معامل الحمل، وعند السرعات الأعلى تحدّه متانة الهيكل (2.5g موجباً و−1g سالباً لطائرات النقل)، وسرعة الغوص التصميمية VD هي الحد الأقصى للسرعة.",
+    "يتقاطع منحنى الانهيار مع خط 2.5g عند «سرعة المناورة» VA: تحتها لا يمكن تجاوز حد الهيكل بحركة العصا لأن الجناح ينهار أولاً. وتُضاف خطوط الهبّات الهوائية لأن الاضطراب يغيّر زاوية الهجوم فجأة.",
+    "لطائرات النقل حد الحمل الموجب 2.5g تقريباً، والهيكل مصمم ليتحمّل 1.5 ضعف هذا الحد دون انهيار (معامل الأمان).",
+    "السرعات هنا مكافئة عند سطح البحر، وسرعة الهبّة 50 قدماً/ثانية عند VC.",
+    "تحت سرعة المناورة VA، سحب العصا بقوة يؤدي إلى:"
+   ]
+  },
+  "mof:6": {
+   "en": [
+    [
+     "السيسنا تصعد: 74 عقدة مؤشرة",
+     "Cessna climbing: 74 knots indicated"
+    ],
+    [
+     "السيسنا بالتطواف: 118 عقدة حقيقية",
+     "Cessna in cruise: 118 knots true"
+    ],
+    [
+     "السيسنا بلا محرك: 68 عقدة مؤشرة",
+     "Cessna without its engine: 68 knots indicated"
+    ],
+    [
+     "مثال بالسيسنا: إذا نزلت سرعتها من 120 إلى 68 عقدة وهي تصعد بلا قدرة إضافية، تكسب حوالي 430 قدم. هذا أعلى رقم ممكن، لأن السحب ياخذ جزءاً من الطاقة.",
+     "An example with the Cessna: if its speed drops from 120 to 68 knots while it climbs without extra power, it gains about 430 ft. That is the most possible, because drag takes some of the energy."
+    ],
+    [
+     "للمقارنة: جدول الصعود بدليل السيسنا 172S يعطي 620 قدم بالدقيقة على 3,000 قدم بأقصى وزن. الدفع وL/D بالأزرار قيم تقديرية حسبناها من أداء الطائرة.",
+     "To compare: the climb table in the Cessna 172S manual gives 620 ft per minute at 3,000 ft at maximum weight. The thrust and L/D of the buttons are estimates worked out from the aircraft's performance."
+    ],
+    [
+     "السيسنا على 3,000 قدم بسرعة حقيقية 120 عقدة، ارتفاع طاقتها تقريباً:",
+     "The Cessna is at 3,000 ft at a true airspeed of 120 knots. Its energy height is about:"
+    ],
+    [
+     "V²/2g ≈ 640 ft عند 120 kt.",
+     "V²/2g ≈ 640 ft at 120 kt."
+    ],
+    [
+     "اعرض المحرك على الطائرة",
+     "Show the engine on the aircraft"
+    ]
+   ],
+   "old": [
+    "طائرة على 20000 قدم بسرعة 400 عقدة، ارتفاع طاقتها تقريباً:",
+    "V²/2g ≈ 7000 ft عند 400 kt."
+   ]
+  },
+  "mof:7": {
+   "en": [
+    [
+     "الحلقة هنا حساب نظري فقط، والسيسنا 172S ما تطير حلقات: حد حملها 3.8g بالفئة العادية (Normal) و4.4g بفئة Utility، يعني أقل من 6g. لهذا الرسم يخلّي السيسنا تسوي بداية الصعود بس، وباقي الدائرة نقطة تكمّل الفكرة.",
+     "The loop here is only a calculation, and the Cessna 172S does not fly loops: its load limit is 3.8g in the Normal category and 4.4g in the Utility category, which is less than 6g. So in the drawing the Cessna only does the start of the pull-up, and a dot completes the rest of the circle to finish the idea."
+    ],
+    [
+     "السرعة الحقيقية عند الدخول",
+     "True airspeed at entry"
+    ],
+    [
+     "100 عقدة و2g",
+     "100 knots and 2g"
+    ],
+    [
+     "أسرع بنفس الحمل: 120 عقدة",
+     "Faster at the same load: 120 knots"
+    ],
+    [
+     "حد الفئة العادية: 3.8g",
+     "The Normal category limit: 3.8g"
+    ],
+    [
+     "أبطأ من سرعة الانهيار بهذا الحمل",
+     "Slower than the stall speed at this load"
+    ],
+    [
+     "سرعة الانهيار بهذا الحمل",
+     "Stall speed at this load"
+    ],
+    [
+     "الحلقة ما تكتمل: السرعة بالقمة قليلة",
+     "No full loop: too slow at the top"
+    ],
+    [
+     "مثال عند سطح البحر بحمل 2g: بسرعة 100 عقدة نصف القطر حوالي 270 متر، وبسرعة 120 عقدة حوالي 390 متر.",
+     "An example at sea level at 2g: at 100 knots the radius is about 270 metres, and at 120 knots about 390 metres."
+    ],
+    [
+     "سرعة الانهيار تزيد مع جذر معامل الحمل: للسيسنا 172S بأقصى وزن من 53 عقدة مصحّحة عند 1g إلى حوالي 103 عند 3.8g. إذا سحبت المقود بقوة وأنت أبطأ، ينهار الجناح قبل حد الهيكل.",
+     "The stall speed rises with the square root of the load factor: for the Cessna 172S at maximum weight from 53 knots calibrated at 1g to about 103 at 3.8g. If you pull hard on the yoke when slower than that, the wing stalls before the structural limit."
+    ]
+   ],
+   "old": [
+    "طائرات النقل لا تقوم بالحلقات؛ حد الحمل 2.5g يجعل نصف القطر كبيراً جداً."
+   ]
+  },
+  "mof:8": {
+   "en": [
+    [
+     "دليل السيسنا 172S يذكر 15 عقدة كأقوى ريح جانبية مُثبتة بالتجربة في الإقلاع والهبوط، ويقول إنها ليست حداً تشغيلياً. قاعدة سريعة: عند 30° المركبة الجانبية نصف الريح، وعند 45° حوالي 70%، وعند 60° حوالي 90%.",
+     "The Cessna 172S manual gives 15 knots as the strongest crosswind demonstrated in take-off and landing, and says it is not an operating limit. A quick rule: at 30° the crosswind component is half the wind, at 45° about 70%, and at 60° about 90%."
+    ],
+    [
+     "سرعة الاقتراب الحقيقية",
+     "True approach speed"
+    ],
+    [
+     "حدك أنت للريح الجانبية",
+     "Your own crosswind limit"
+    ],
+    [
+     "ريح 20 عقدة بزاوية 30°",
+     "A 20-knot wind at 30°"
+    ],
+    [
+     "15 عقدة من الجنب تماماً",
+     "15 knots straight across"
+    ],
+    [
+     "ريح قوية بزاوية 60°",
+     "A strong wind at 60°"
+    ],
+    [
+     "رقم الـ15 عقدة «مُثبت بالتجربة»، يعني أقوى ريح جانبية جرّبوا بيها الطائرة، وليس حداً هيكلياً. المدرسة أو الطيار يختار حداً أقل حسب الخبرة وحالة المدرج.",
+     "The 15 knots is “demonstrated”, i.e. the strongest crosswind the aircraft was tried in, and not a structural limit. The school or the pilot chooses a lower limit for the experience and the state of the runway."
+    ],
+    [
+     "سرعة الاقتراب العادية للسيسنا 172S والقلابات 30° هي من 60 إلى 70 عقدة مؤشرة. كلما كانت أبطأ، احتاجت زاوية تصحيح أكبر لنفس الريح.",
+     "The Cessna 172S's normal approach speed with 30° of flap is 60 to 70 knots indicated. The slower it is, the larger the correction angle it needs for the same wind."
+    ],
+    [
+     "اعرض دفة الاتجاه على الطائرة",
+     "Show the rudder on the aircraft"
+    ]
+   ],
+   "old": [
+    "لكل طائرة حد مُثبت للرياح الجانبية في دليل الطيران. قاعدة سريعة: عند 30° المركبة الجانبية نصف الريح، وعند 45° حوالي 70%، وعند 60° حوالي 90%.",
+    "الحد في دليل الطيران «مُثبت بالتجربة» وليس دائماً حداً هيكلياً، وشركات الطيران تضع حدوداً أقل للمدرج المبتل."
+   ]
+  },
+  "mof:9": {
+   "en": [
+    [
+     "الريح الأمامية تبطئ السرعة الأرضية والخلفية تزيدها. لذلك تختلف مدة الرحلة نفسها ذهاباً وإياباً، ويختلف الوقود اللي تحتاجه. السيسنا أبطأ من الطائرات الكبيرة، فنفس الريح تأثر عليها أكثر.",
+     "A headwind lowers the ground speed and a tailwind raises it. So the time of the same trip differs out and back, and so does the fuel it needs. The Cessna is slower than large aircraft, so the same wind affects it more."
+    ],
+    [
+     "ريح أمامية 20 عقدة",
+     "20-knot headwind"
+    ],
+    [
+     "ريح خلفية 20 عقدة",
+     "20-knot tailwind"
+    ],
+    [
+     "ريح جانبية 20 عقدة",
+     "20-knot crosswind"
+    ],
+    [
+     "زمن 100 NM",
+     "Time for 100 NM"
+    ],
+    [
+     "مثال: 100 ميل بحري ذهاباً ضد ريح 20 عقدة ثم رجوعاً معها، بسرعة حقيقية 120 عقدة: 60 دقيقة ثم 43 دقيقة. المجموع 103 دقائق، وبلا ريح 100 دقيقة. يعني الريح ما تتعادل بالذهاب والرجوع.",
+     "An example: 100 nautical miles out against a 20-knot wind, then back with it, at 120 knots true: 60 minutes, then 43 minutes. The total is 103 minutes, and with no wind it is 100. So the wind does not cancel out over the trip there and back."
+    ],
+    [
+     "شاشة الطيران الأساسية (PFD) بالسيسنا 172S بيها زر WIND يعرض الريح اللي تحسبها الطائرة وهي طايرة.",
+     "The Cessna 172S's primary flight display (PFD) has a WIND button that shows the wind the aircraft works out in flight."
+    ],
+    [
+     "السيسنا TAS 110 kt وريح أمامية مباشرة 20 kt، السرعة الأرضية:",
+     "The Cessna has a TAS of 110 kt and a direct headwind of 20 kt. Its ground speed is:"
+    ],
+    [
+     "اعرض شاشات القمرة على الطائرة",
+     "Show the cockpit displays on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "اتجاه الأنف {0}",
+     "Heading {0}"
+    ]
+   ],
+   "old": [
+    "الريح الأمامية تبطئ السرعة الأرضية والخلفية تزيدها. لذلك تختلف مدة الرحلة نفسها ذهاباً وإياباً، وتختار شركات الطيران مسارات تستفيد من التيارات النفاثة.",
+    "الحاسوب الملاحي في الطائرة يحل هذا المثلث باستمرار ويعرض الريح على شاشة الملاحة.",
+    "طائرة TAS 450 kt وريح أمامية مباشرة 100 kt، السرعة الأرضية:"
+   ]
   }
  }
 }
