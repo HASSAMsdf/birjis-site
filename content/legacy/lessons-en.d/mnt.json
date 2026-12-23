@@ -740,6 +740,471 @@
     "النموذج يفترض شحنة متجانسة تتبدد بتوصيلية الوقود فقط، دون أثر التيارات الدوامية في الخزان.",
     "معايير التزويد تشمل الربط والتأريض ونسب التدفق وحدوداً لإضافة المبدّد؛ هذا الدرس لتوضيح الفيزياء."
    ]
+  },
+  "mnt:14": {
+   "en": [
+    [
+     "إطار السيسنا الرئيسي على الأرض ملوّن حسب حرارته، وبجانبه مقياس الضغط، ومنحنى الضغط مع حرارة الإطار",
+     "The Cessna's main tyre on the ground, coloured by its temperature, with a pressure gauge beside it, and a curve of the pressure against the tyre temperature"
+    ],
+    [
+     "الإطار غاز محصور بحجم ثابت تقريباً، فيتبع ضغطه المطلق حرارته المطلقة: p₂/p₁ = T₂/T₁ (الحرارة بالكلفن، والضغط المطلق = ضغط المقياس + 14.7 psi). ضغط إطار السيسنا الأمامي 45 psi، والرئيسي 42 psi في دليل النسخة ذات الشاشات و38 في دليل 2004. خذ الرقم من دليل طائرتك.",
+     "A tyre is a gas closed in an almost constant volume, so its absolute pressure follows its absolute temperature: p₂/p₁ = T₂/T₁ (temperature in kelvin, and absolute pressure = gauge pressure + 14.7 psi). The Cessna's nose tyre is kept at 45 psi, and the main tyre at 42 psi in the manual of the version with screens and at 38 in the 2004 manual. Take the number from the manual of your aircraft."
+    ],
+    [
+     "الفرملة تسخّن الإطار فيرتفع ضغطه، ومن يضبطه وهو ساخن يجده ناقصاً حين يبرد. وفي الشتاء إطار ضُبط في حظيرة دافئة ينزل ضغطه حين تخرج الطائرة إلى البرد. لذلك افحص الضغط والإطار بارد، في المكان الذي ستطير منه. الضغط الناقص يزيد انبطاح الإطار وبلاه، والزائد قد يضر الطائرة ومن يقف قربها.",
+     "Braking heats the tyre and its pressure rises, and whoever sets it hot finds it low when it has cooled. In winter, a tyre set in a warm hangar loses pressure when the aircraft goes out into the cold. So check the pressure with the tyre cold, in the place you will fly from. Too little pressure flattens the tyre more and wears it faster, and too much can harm the aircraft and whoever stands near it."
+    ],
+    [
+     "بعد فرملة قوية",
+     "After hard braking"
+    ],
+    [
+     "من حظيرة دافئة إلى البرد",
+     "From a warm hangar into the cold"
+    ],
+    [
+     "الإطار الأمامي",
+     "The nose tyre"
+    ],
+    [
+     "أعلى من المضبوط: انتظر حتى يبرد",
+     "Above the set value: let it cool"
+    ],
+    [
+     "أقل من المضبوط: يحتاج نفخاً",
+     "Below the set value: add air"
+    ],
+    [
+     "كما ضُبط",
+     "As it was set"
+    ],
+    [
+     "ضغط المقياس psi",
+     "Gauge pressure psi"
+    ],
+    [
+     "p_مطلق = p_مقياس + 14.7 psi",
+     "p_absolute = p_gauge + 14.7 psi"
+    ],
+    [
+     "الحساب لغاز مثالي وحجم ثابت؛ الإطار الحقيقي يتمدد قليلاً مع الضغط والحرارة. وحرارات الإطار هنا أمثلة، والانبطاح في الرسم للتوضيح.",
+     "The calculation is for an ideal gas and a constant volume; a real tyre expands a little with pressure and temperature. The tyre temperatures here are examples, and the flattening in the drawing is only to show the idea."
+    ],
+    [
+     "لا تُنقص هواء إطار ساخن: انتظر حتى يبرد ثم افحص. دليل معلومات السيسنا يعطي ضغطاً واحداً لكل إطار بلا جدول حرارة.",
+     "Never let air out of a hot tyre: wait until it has cooled, then check it. The Cessna's information manual gives one pressure for each tyre, with no temperature table."
+    ],
+    [
+     "يُفضَّل النيتروجين لنفخ الإطارات، والأوكسجين ممنوع. وعند النفخ قف أمام العجلة أو خلفها، لا إلى جانبها.",
+     "Nitrogen is preferred for inflating tyres, and oxygen is forbidden. When you inflate one, stand in front of the wheel or behind it, not beside it."
+    ],
+    [
+     "اعرض العجلة والإطار الرئيسي",
+     "Show the main wheel and tyre"
+    ]
+   ],
+   "pat": [
+    [
+     "مضبوط على {0} psi",
+     "Set to {0} psi"
+    ]
+   ],
+   "old": [
+    "الإطار غاز محصور بحجم ثابت تقريباً، فيتبع ضغطه المطلق درجة حرارته المطلقة: p₂/p₁ = T₂/T₁ (درجات كلفن وضغط مطلق = ضغط المقياس + 1.013 bar). لذلك يرتفع ضغط الإطار الساخن بعد الهبوط أو الإقلاع، ويهبط في الطقس البارد.",
+    "عند فحص الضغط يجب أن يكون الإطار بارداً (بالحرارة المحيطة). وفي الجو الحار أو البارد يُضبط الضغط المقاس حسب جدول التصحيح لحرارة المكان: p_ضبط = p_أسمي_مطلق × T_محيط / T_مرجع − 1.013. إهمال الحرارة يجعل الضغط ناقصاً في الشتاء، فيزداد انحناء الإطار ويسخن.",
+    "الحساب لغاز مثالي وحجم ثابت؛ الإطار الحقيقي يتمدد قليلاً مع الضغط والحرارة.",
+    "يمنع ضبط ضغط الإطار الساخن (قبل التبريد)؛ يؤخذ ضغط الإطار البارد وفق جدول الطراز.",
+    "p_مطلق = p_مقياس + 1.013"
+   ]
+  },
+  "mnt:15": {
+   "en": [
+    [
+     "زيت محرك السيسنا يدور من الحوض إلى المضخة ثم المرشح ثم المحرك ويعود، والمرشح يحجز الجسيمات، ومنحنى تركيز الجسيمات مع الزمن",
+     "The Cessna's engine oil goes round from the sump to the pump, the filter and the engine and back; the filter holds the particles, and a curve shows the particle count against time"
+    ],
+    [
+     "السيسنا ليس فيها نظام هيدروليك بمضخة ومرشح: السائل الهيدروليكي فيها للفرامل ودعامة العجلة الأمامية فقط. السائل الذي يدور ويُرشَّح هو زيت المحرك، والقاعدة نفسها. تقاس كفاءة المرشح بنسبة بيتا β = عدد الجسيمات قبل المرشح ÷ بعده (لحجم محدد)، والكفاءة η = 1 − 1/β: فـ β = 2 يعني 50% و β = 100 يعني 99% و β = 1000 يعني 99.9%.",
+     "The Cessna has no hydraulic system with a pump and a filter: its hydraulic fluid is only for the brakes and the nose gear strut. The fluid that goes round and is filtered is the engine oil, and the rule is the same. A filter is rated by its beta ratio β = the number of particles before the filter ÷ after it (for a given size), and the efficiency is η = 1 − 1/β: β = 2 means 50%, β = 100 means 99% and β = 1000 means 99.9%."
+    ],
+    [
+     "مرشح السيسنا كامل التدفق: كل الزيت الخارج من المضخة يمر به قبل أجزاء المحرك. تدخل الجسيمات بمعدل ثابت من بلى المحرك، ويمر الزيت بمعدل Q عبر المرشح، فيستقر التركيز عند C = معدل_الدخول / (Q · η). السعة 9 كوارت: 8 في الحوض وواحد في المرشح، فيمر الزيت كله بالمرشح مرة كل نصف دقيقة تقريباً في هذا المثال. ورمز ISO 4406 مقياس عام لنظافة السوائل (الرمز 14 يقارب 80–160 جسيماً/mL للأكبر من 4 µm).",
+     "The Cessna's filter is a full flow one: all the oil that leaves the pump goes through it before the parts of the engine. Particles enter at a constant rate from the wear of the engine, and the oil goes through the filter at a rate Q, so the count settles at C = entry_rate / (Q · η). The capacity is 9 quarts: 8 in the sump and one in the filter, so in this example all the oil goes through the filter about once every half minute. The ISO 4406 code is a general scale of how clean a fluid is (code 14 is about 80–160 particles/mL larger than 4 µm)."
+    ],
+    [
+     "تدفق المضخة (مثال)",
+     "Pump flow (example)"
+    ],
+    [
+     "الزيت في الحوض",
+     "Oil in the sump"
+    ],
+    [
+     "محرك يبلى أسرع",
+     "An engine that wears faster"
+    ],
+    [
+     "المحرك",
+     "Engine"
+    ],
+    [
+     "المرشح",
+     "Filter"
+    ],
+    [
+     "المضخة",
+     "Pump"
+    ],
+    [
+     "الحوض",
+     "Sump"
+    ],
+    [
+     "الزمن s",
+     "Time s"
+    ],
+    [
+     "القيمة المستقرة",
+     "Settled value"
+    ],
+    [
+     "يمر الزيت كله بالمرشح كل",
+     "All the oil goes through the filter every"
+    ],
+    [
+     "نموذج صندوق واحد مخلوط يتجاهل توزيع الأحجام وانسداد المرشح مع الزمن. تدفق المضخة وβ ومعدل دخول الجسيمات أمثلة: لا رقم منشور لها في مراجعنا.",
+     "A model of one well mixed box: it leaves out the spread of sizes and the slow clogging of the filter. The pump flow, β and the rate at which particles enter are examples: our references give no published number for them."
+    ],
+    [
+     "رمز ISO هنا مقياس لفهم الفكرة وليس حداً لزيت المحرك. نستخدم 80 جسيماً/mL كبداية للرمز 14 والمضاعفة لكل رمز، وهي قاعدة تقريبية للتعليم.",
+     "The ISO code here is a scale to follow the idea, not a limit for engine oil. We take 80 particles/mL as the start of code 14 and double it for each code, an approximate rule for teaching."
+    ],
+    [
+     "يُغيَّر الزيت والمرشح أول مرة بعد أول 25 ساعة من عمر المحرك، ثم في المواعيد التي يحددها صانعه. ويُفتح المرشح القديم ويُفتَّش عن المعدن. ولا يُشغَّل المحرك بأقل من 5 كوارت.",
+     "The oil and the filter are changed for the first time after the first 25 hours of the engine's life, and then at the times its maker gives. The old filter is cut open and searched for metal. And the engine is never run with less than 5 quarts."
+    ],
+    [
+     "اعرض مرشح الزيت على الطائرة",
+     "Show the oil filter on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "يستقر عند {0} في كل mL",
+     "Settles at {0} in each mL"
+    ],
+    [
+     "رمز ISO التقريبي {0}",
+     "Approximate ISO code {0}"
+    ]
+   ],
+   "old": [
+    "الجسيمات الصغيرة تخرّب المضخات والصمامات. تقاس كفاءة المرشح بنسبة بيتا β = عدد الجسيمات قبل المرشح ÷ بعده (لحجم محدد). كفاءته η = 1 − 1/β: فـ β = 2 يعني 50% و β = 100 يعني 99% و β = 1000 يعني 99.9%.",
+    "في نظام مغلق تدخل الجسيمات بمعدل ثابت (من الأختام والمشغلات)، ويمر سائل بمعدل Q عبر المرشح، فيستقر التركيز عند C = معدل_الدخول / (Q · η). تُصنَّف نظافة السائل برمز ISO 4406 المبني على عدد الجسيمات في كل مللتر (الرمز 14 يقارب 80–160 جسيماً/mL للأكبر من 4 µm).",
+    "نموذج صندوق واحد مخلوط يتجاهل توزيع الأحجام وتفريغ المرشح. الحدود المقبولة في دليل الصيانة.",
+    "لرمز ISO نستخدم 80 جسيم/mL كحد لرمز 14 والمضاعفة لكل رمز، وهي قاعدة تقريبية للتعليم."
+   ]
+  },
+  "mnt:17": {
+   "en": [
+    [
+     "مروحة السيسنا من الأمام وفوقها متجه الخلل الابتدائي ومتجه وزن الموازنة والمتجه المحصّل، ومنحنى الخلل المتبقي مع زاوية وزن الموازنة",
+     "The Cessna's propeller from the front with the vector of the first imbalance, the vector of the balance weight and their sum, and a curve of the remaining imbalance against the angle of the balance weight"
+    ],
+    [
+     "مروحة السيسنا ريشتان تدوران مع مخروطهما بسرعة المحرك. إذا كان جانب أثقل من الآخر ولّد قوة طاردة F = m e ω² تهز المحرك والمقصورة. نعبّر عن ذلك بالخلل U = m e (بوحدة g·mm). لإزالته نضيف وزن موازنة متجهه T = m_t · r_t على زاوية مناسبة، فتصبح المحصلة R = U + T (جمع متجهات).",
+     "The Cessna's propeller is two blades that turn with their spinner at engine speed. If one side is heavier than the other it makes a centrifugal force F = m e ω² that shakes the engine and the cabin. We express this as the imbalance U = m e (in g·mm). To remove it we add a balance weight whose vector is T = m_t · r_t at a suitable angle, and the result is R = U + T (a vector sum)."
+    ],
+    [
+     "الحل المثالي: وزن مساوٍ في العزم ومعاكس بزاوية 180°: m_t · r_t = U وزاوية T = زاوية U + 180°. يُثبَّت الوزن على حاجز المخروط الخلفي في المواضع التي يسمح بها الصانع. نقيس الاهتزاز، ونضيف وزناً، ونقيس التغيير، ثم نصحح الزاوية والمقدار. والقوة تتناسب مع مربع الدوران: من 1,200 إلى 2,400 دورة بالدقيقة تصير أربعة أضعاف.",
+     "The ideal solution is a weight with the same moment on the opposite side, 180° away: m_t · r_t = U and angle of T = angle of U + 180°. The weight is fixed to the rear bulkhead of the spinner, in the places its maker allows. We measure the vibration, add a weight, measure the change, then correct the angle and the amount. The force goes with the square of the rotation: from 1,200 to 2,400 revolutions per minute it becomes four times as large."
+    ],
+    [
+     "الوزن في الجهة الخطأ",
+     "The weight on the wrong side"
+    ],
+    [
+     "ضمن حد المثال",
+     "Within the example limit"
+    ],
+    [
+     "حد المثال",
+     "Example limit"
+    ],
+    [
+     "القياس الحقيقي والمحرك يعمل: حساس اهتزاز قرب المروحة، وعلامة على إحدى الريشتين تعطي الزاوية، وجهاز يحسب الوزن وموضعه. الخلل ونصف القطر وحد 500 g·mm هنا أمثلة، والحد المقبول من تعليمات صانع المروحة والجهاز.",
+     "The real measurement is made with the engine running: a vibration sensor near the propeller, a mark on one of the blades that gives the angle, and an instrument that works out the weight and its place. The imbalance, the radius and the limit of 500 g·mm here are examples; the accepted limit comes from the instructions of the propeller maker and of the instrument."
+    ],
+    [
+     "لا تُبرد ريشة ولا تُثقب لتخفيفها: يُضاف وزن على الجهة الخفيفة. وقبل الموازنة تُفحص الريشتان وتتبعهما والمخروط، لأن ريشة منحنية أو مخروطاً يتمايل يسبب اهتزازاً لا يعالجه وزن.",
+     "A blade is never filed or drilled to make it lighter: a weight is added on the light side. Before balancing, the blades, their track and the spinner are checked, because a bent blade or a wobbling spinner makes a vibration that no weight can cure."
+    ],
+    [
+     "اعرض المروحة والمخروط",
+     "Show the propeller and spinner"
+    ]
+   ],
+   "pat": [
+    [
+     "المتبقي {0} g·mm",
+     "Remaining {0} g·mm"
+    ],
+    [
+     "قوة تهز المحرك {0} N",
+     "Force shaking the engine {0} N"
+    ],
+    [
+     "الوزن الأفضل {0} g عند {1}°",
+     "Best weight {0} g at {1}°"
+    ]
+   ],
+   "old": [
+    "الكتلة غير المتوازنة في العضو الدوّار تولّد قوة طاردة F = m e ω² تهز المحرك. تُعبَّر عنها بالخلل U = m e (بوحدة g·mm). لإزالتها نضيف وزن موازنة متجهه T = m_t · r_t على زاوية مناسبة، فتصبح المحصلة R = U + T (جمع متجهات).",
+    "الحل المثالي: وزن مساوٍ في العزم ومعاكس بزاوية 180°: m_t · r_t = U وزاوية T = زاوية U + 180°. نقيس الاهتزاز، ونجرّب وزناً، ونقيس التغيير، ثم نصحح الزاوية والمقدار. القوة تتناسب مع مربع سرعة الدوران، فاهتزاز الخلل نفسه يزداد بسرعة مع N.",
+    "القياس الحقيقي يتم بمتحسسات اهتزاز وعلامة طور، ويُحسب الوزن والزاوية من استجابة عدة تشغيلات تجريبية. الحدود المقبولة في دليل المحرك.",
+    "إزالة الكتلة (حفر) أو إضافة وزن على الجهة الأخرى تعطي نتيجة متكافئة."
+   ]
+  },
+  "mnt:18": {
+   "en": [
+    [
+     "قنينة عينة من زيت محرك السيسنا فيها جسيمات، ومنحنى تركيز معدن البلى مع ساعات التشغيل وخط حد التحكم العلوي ونقطة الإنذار",
+     "A sample bottle of the Cessna's engine oil with particles in it, and a curve of the wear metal against the running hours with the upper control limit and the alarm point"
+    ],
+    [
+     "يمر زيت محرك السيسنا على المحامل والأسطوانات وعمود الكامات ثم يعود إلى الحوض ومعه جسيمات معدنية دقيقة من البلى. تُؤخذ عينة عند تغيير الزيت، ويقيس المختبر تركيز كل معدن (جزء في المليون ppm): الحديد مثلاً من الأسطوانات وعمود الكامات والتروس، والنحاس من المحامل والجلب، والألمنيوم من المكابس. القيمة المرجعية من الفترة الأولى المستقرة: متوسط m وانحراف معياري s. وحد التحكم العلوي UCL = m + 3s.",
+     "The oil of the Cessna's engine passes the bearings, the cylinders and the camshaft, then returns to the sump with fine metal particles from wear. A sample is taken at an oil change, and the laboratory measures how much of each metal it holds (parts per million, ppm): iron, for example, from the cylinders, the camshaft and the gears, copper from the bearings and bushings, and aluminium from the pistons. The reference comes from the first steady period: a mean m and a standard deviation s. The upper control limit is UCL = m + 3s."
+    ],
+    [
+     "في هذا الدرس يصدر الإنذار حين تتجاوز قراءتان متتاليتان الحد. زيادة بطيئة في التركيز (بلى طبيعي) تختلف عن قفزة مفاجئة قد تدل على عطل ناشئ في محمل أو أسطوانة أو عمود الكامات. وكلما كان الضجيج أقل قلّ زمن كشف القفزة. لا تحكم من عينة واحدة: الاتجاه هو المهم، ومعه ما تجده في المرشح.",
+     "In this lesson the alarm is given when two readings in a row pass the limit. A slow rise (normal wear) is different from a sudden jump, which can point to a fault starting in a bearing, a cylinder or the camshaft. The smaller the noise, the sooner a jump is found. Never judge from one sample: the trend is what matters, together with what you find in the filter."
+    ],
+    [
+     "قبل القفزة: الارتفاع البطيء وحده",
+     "Before the jump: the slow rise alone"
+    ],
+    [
+     "من الارتفاع البطيء وحده",
+     "From the slow rise alone"
+    ],
+    [
+     "بيانات المختبر هنا مولّدة وثابتة لكل إعداد حتى تتكرر النتيجة، وعينة كل 50 ساعة مثال. في الواقع تُحلَّل عدة معادن معاً (حديد ونحاس وألمنيوم وغيرها) لتحديد المصدر.",
+     "The laboratory data here are made up and fixed for each setting so that the result repeats, and a sample every 50 hours is an example. In reality several metals are analysed together (iron, copper, aluminium and others) to find the source."
+    ],
+    [
+     "حدود الإنذار الفعلية يعطيها المختبر وصانع المحرك لكل معدن وطراز. والمخطط ينبه الفني، والقرار يحتاج أدلة أخرى مثل محتوى المرشح وفحص الانضغاط.",
+     "The real alarm limits are given by the laboratory and the engine maker for each metal and model. The chart warns the technician; the decision needs other evidence, such as what is in the filter and a compression test."
+    ],
+    [
+     "الزيت الجديد الذي تضيفه بين تغييرين يخفف التركيز، فاكتب للمختبر كم أضفت وكم ساعة عمل هذا الزيت. والجسيمات الكبيرة لا يراها التحليل جيداً: ابحث عنها في المرشح والمصفاة.",
+     "New oil added between two changes dilutes the sample, so write to the laboratory how much you added and how many hours this oil has run. The analysis does not see large particles well: look for them in the filter and the screen."
+    ]
+   ],
+   "pat": [
+    [
+     "عينة عند {0} h",
+     "Sample at {0} h"
+    ],
+    [
+     "الإنذار عند {0} h",
+     "Alarm at {0} h"
+    ],
+    [
+     "بعد {0} h من بدء القفزة",
+     "{0} h after the jump began"
+    ]
+   ],
+   "old": [
+    "يحمل زيت المحرك وصندوق التروس جسيمات معدنية دقيقة من البلى، وتقاس تراكيزها (جزء في المليون ppm) من عينات دورية. القيمة المرجعية تُستنتج من الفترة الأولى المستقرة: متوسط m وانحراف معياري s. حد التحكم العلوي UCL = m + 3s.",
+    "الإنذار يصدر حين تتجاوز قراءتان متتاليتان الحد، أو حين يرتفع الاتجاه بوضوح. زيادة بطيئة في التركيز (بلى طبيعي) تختلف عن قفزة مفاجئة تدل على عطل ناشئ في محمل أو تروس. وكلما كان الضجيج أقل قلّ زمن كشف القفزة.",
+    "بيانات الضجيج ثابتة لكل إعداد حتى تتكرر النتيجة. في الواقع تُحلَّل عدة معادن معاً (حديد ونحاس وفضة وغيرها) لتحديد المصدر.",
+    "حدود الإنذار الفعلية تحددها شركة المحرك لكل معدن وطراز، وتُستخدم المخططات لتنبيه المهندس لا لاتخاذ قرار منفرد."
+   ]
+  },
+  "mnt:19": {
+   "en": [
+    [
+     "السيسنا على ثلاثة موازين تحت العجلة الأمامية والعجلتين الرئيسيتين، ومركز الثقل محسوب من الأحمال نسبة لوتر الجناح، ومنحنى مركز الثقل مع حمل العجلة الأمامية",
+     "The Cessna on three scales under the nose wheel and the two main wheels, with the centre of gravity worked out from the loads against the wing chord, and a curve of the centre of gravity against the nose wheel load"
+    ],
+    [
+     "لمعرفة الوزن الفارغ ومركز ثقله تُوزَن السيسنا على ثلاثة موازين: تحت العجلة الأمامية وتحت كل عجلة رئيسية. الوزن الكلي W = W_أمامي + W_يسار + W_يمين. وعزوم الأحمال تعطي موضع مركز الثقل خلف المرجع، وهو أسفل الوجه الأمامي للجدار الناري: x_cg = A − W_أمامي · B / W، حيث A بُعد العجلتين الرئيسيتين خلف المرجع، وB المسافة بين العجلة الأمامية والرئيسيتين.",
+     "To know the empty weight and its centre of gravity, the Cessna is weighed on three scales: one under the nose wheel and one under each main wheel. The total weight is W = W_nose + W_left + W_right. The moments of the loads give the place of the centre of gravity behind the datum, which is the lower front face of the firewall: x_cg = A − W_nose · B / W, where A is how far the main wheels are behind the datum and B the distance between the nose wheel and the main wheels."
+    ],
+    [
+     "كل المسافات تُقاس من المرجع نفسه، وإلا كان الناتج خطأً. بعدها يُحوَّل x_cg إلى نسبة من الوتر الهوائي الوسطي MAC: CG% = (x_cg − x_LEMAC) / MAC. وتر السيسنا يبدأ 25.9 إنشاً خلف المرجع وطوله 58.8 إنشاً. توزن الطائرة في حظيرة مغلقة، مستوية، والفرامل محررة، والوقود مُصرَّف، والزيت كامل، والقلابات مرفوعة. وفرق كبير بين الرئيسيتين يدل على ميل جانبي أو خطأ قراءة.",
+     "All the distances are measured from the same datum, or the result is wrong. Then x_cg is turned into a percentage of the mean aerodynamic chord MAC: CG% = (x_cg − x_LEMAC) / MAC. The Cessna's chord begins 25.9 inches behind the datum and is 58.8 inches long. The aircraft is weighed in a closed hangar, level, with the brakes released, the fuel drained, the oil full and the flaps up. A large difference between the two main wheels points to a sideways lean or a reading error."
+    ],
+    [
+     "A: الرئيسيتان خلف المرجع",
+     "A: main wheels behind the datum"
+    ],
+    [
+     "B: المسافة بين الأمامية والرئيسية",
+     "B: nose wheel to main wheels"
+    ],
+    [
+     "السيسنا فارغة",
+     "The Cessna empty"
+    ],
+    [
+     "محمّلة إلى 2,550 رطلاً",
+     "Loaded to 2,550 lb"
+    ],
+    [
+     "فوق الوزن الأقصى 2,550 lb",
+     "Above the maximum weight, 2,550 lb"
+    ],
+    [
+     "أمام الحد الأمامي",
+     "Ahead of the forward limit"
+    ],
+    [
+     "خلف الحد الخلفي",
+     "Behind the aft limit"
+    ],
+    [
+     "ضمن الحدود",
+     "Within the limits"
+    ],
+    [
+     "الأمامية",
+     "Nose"
+    ],
+    [
+     "الرئيسيتان",
+     "Mains"
+    ],
+    [
+     "المرجع",
+     "Datum"
+    ],
+    [
+     "حمل العجلة الأمامية lb",
+     "Nose wheel load lb"
+    ],
+    [
+     "بعد مركز الثقل خلف المرجع",
+     "Centre of gravity behind the datum"
+    ],
+    [
+     "الحدود عند هذا الوزن",
+     "Limits at this weight"
+    ],
+    [
+     "x_cg = A − W_N · B / W   (من المرجع)",
+     "x_cg = A − W_N · B / W   (from the datum)"
+    ],
+    [
+     "حدود الفئة العادية خلف المرجع: الأمامي 35 إنشاً حتى 1,950 رطلاً ثم يزيد بخط مستقيم إلى 41 عند 2,550، والخلفي 47.3. هذه الحدود للطائرة المحمّلة للطيران، والوزنة تعطي الوزن الفارغ ومركزه، ومنهما يبدأ حساب كل رحلة.",
+     "Limits of the normal category behind the datum: the forward one is 35 inches up to 1,950 lb, then rises in a straight line to 41 at 2,550 lb, and the aft one is 47.3. These limits are for the aircraft loaded to fly; the weighing gives the empty weight and its centre, and the calculation of every flight starts from them."
+    ],
+    [
+     "أحمال الموازين هنا محسوبة من الوزن الفارغ القياسي 1,663 رطلاً، وليست وزنة طائرة حقيقية. والمسافتان A وB تُقاسان على الطائرة نفسها بخيط شاقول، لأن الإطار والدعامة يغيّرانهما قليلاً.",
+     "The scale loads here are worked out from the standard empty weight of 1,663 lb; they are not the weighing of a real aircraft. The distances A and B are measured on the aircraft itself with a plumb line, because the tyre and the strut change them a little."
+    ],
+    [
+     "قبل القراءة تُنفخ الإطارات بضغطها الصحيح وتُصفَّر الموازين، وبعدها يُطرح وزن كل مسند فوق الميزان. وفرق كبير بين الرئيسيتين يستدعي فحص استواء الطائرة والموازين.",
+     "Before the reading, the tyres are inflated to their correct pressure and the scales are set to zero; afterwards the weight of every support on a scale is taken away. A large difference between the main wheels calls for a check of the level and of the scales."
+    ],
+    [
+     "(x − LEMAC) / MAC، وكلها من المرجع نفسه.",
+     "(x − LEMAC) / MAC, all from the same datum."
+    ],
+    [
+     "اعرض دعامة العجلة الأمامية",
+     "Show the nose gear strut"
+    ]
+   ],
+   "pat": [
+    [
+     "الوزن {0} lb",
+     "Weight {0} lb"
+    ]
+   ],
+   "old": [
+    "لمعرفة الوزن الفارغ ومركز الثقل تُوزَن الطائرة على ثلاث نقاط (العجلة الأمامية والعجلتان الرئيسيتان) بجهاز خلايا أحمال أو بمنصات. الوزن الكلي W = W_أمامي + W_يسار + W_يمين. وعزم الأحمال حول العجلة الأمامية يعطي موضع مركز الثقل: x_cg = (W_يسار + W_يمين)· L / W حيث L المسافة بين العجلة الأمامية والرئيسية.",
+    "يحول x_cg إلى نسبة من الوتر الهوائي الوسطي MAC: CG% = (x_cg − x_LEMAC) / MAC. ويجب أن تقع في حدود دليل الوزن والتوازن. فرق الأحمال بين الرئيسيتين يدل على ميل جانبي أو خطأ قراءة. تتم الوزنة داخل حظيرة مغلقة، والطائرة مستوية، وبوضع السوائل المحدد.",
+    "الحدود 12–32% أمثلة للرسم فقط، والحدود الفعلية في دليل الطائرة وتتغير مع الوزن. الوزنة تتطلب تصحيح الصفر وأوزان الرافعات والسوائل.",
+    "فرق كبير بين الرئيسيتين يستدعي فحص مستوى الطائرة وخلايا الأحمال."
+   ]
+  },
+  "mnt:20": {
+   "en": [
+    [
+     "لوح من الألياف الزجاجية فيه رقعة مشطوفة بنسبة ميل، ومنحنى إجهاد القص في طبقة اللصق مع نسبة الشطف",
+     "A fibreglass panel with a patch joined on a sloping scarf, and a curve of the shear stress in the bond against the scarf ratio"
+    ],
+    [
+     "أغطية عجلات السيسنا وأطراف جناحها في الغالب من ألياف زجاجية، وهي أجزاء لا تحمل هيكل الطائرة. لإصلاح شق فيها تُزال المنطقة التالفة وتُصنفر حافتها بميل متدرج (scarf)، ثم تُلصق طبقات جديدة بالميل نفسه. حين يعمل اللوح بإجهاد σ، تتوزع القوة على سطح اللصق المائل بزاوية θ: إجهاد القص τ = σ sin θ cos θ والعمودي σ_n = σ sin² θ، حيث tan θ = 1/n لنسبة شطف 1:n.",
+     "The Cessna's wheel fairings and wing tips are mostly fibreglass, and they do not carry the structure of the aircraft. To repair a crack in one, the damaged area is removed and its edge is sanded to a gradual slope (a scarf), then new layers are bonded with the same slope. When the panel works at a stress σ, the force spreads over the bond surface sloped at an angle θ: the shear stress is τ = σ sin θ cos θ and the normal stress σ_n = σ sin² θ, where tan θ = 1/n for a scarf ratio 1:n."
+    ],
+    [
+     "كلما كبرت n (أشد تدرجاً) قلّ إجهاد القص على اللاصق، لكن المنطقة المصنفرة أكبر (الطول = n × السماكة لكل جانب). المرجع العام AC 43.13-1B يذكر للثقوب الصغيرة شطفاً بنحو 50 ضعف سماكة طبقة الوجه. إجهاد الغطاء قليل، فحساب القص وحده يقبل شطفاً أقصر بكثير. لكن هذا الحساب لا يرى التقشير وتركّز الإجهاد عند الحافة، لذلك يُتبع الدليل أو المرجع لا الحساب.",
+     "The larger n is (a more gradual slope), the lower the shear stress in the adhesive, but the sanded area is larger (length = n × thickness on each side). The general reference AC 43.13-1B gives, for small holes, a scarf of about 50 times the thickness of the face ply. The stress in a fairing is low, so the shear calculation alone would accept a much shorter scarf. But this calculation does not see peeling and the stress peak at the edge, so follow the manual or the reference, not the calculation."
+    ],
+    [
+     "شطف حاد وإجهاد عالٍ",
+     "Steep scarf and high stress"
+    ],
+    [
+     "القديم",
+     "Old"
+    ],
+    [
+     "الرقعة",
+     "Patch"
+    ],
+    [
+     "القص مقبول",
+     "The shear is acceptable"
+    ],
+    [
+     "أقل n بحساب القص وحده",
+     "Smallest n, by the shear alone"
+    ],
+    [
+     "طول الشطف لكل جانب",
+     "Scarf length per side"
+    ],
+    [
+     "نموذج مبسط لوصلة لاصقة تحت إجهاد منتظم، والإجهاد والسماكة ومقاومة اللاصق أمثلة للتدريب. نوع القماش والراتنج وعدد الطبقات وطول الشطف من دليل الطائرة، أو من المرجع العام حيث يُقبل لجزء غير حامل.",
+     "A simple model of a bonded joint under an even stress; the stress, the thickness and the strength of the adhesive are training examples. The kind of cloth and resin, the number of layers and the length of the scarf come from the aircraft's manual, or from the general reference where it is accepted for a part that carries no structural load."
+    ],
+    [
+     "يتصلب الراتنج بالزمن والحرارة اللذين يحددهما صانعه، تحت ضغط خفيف من أكياس رمل أو كيس تفريغ. بعدها يُفحص الإصلاح بالنظر وبالنقر: الصوت المكتوم يدل على انفصال.",
+     "The resin cures in the time and at the temperature its maker gives, under light pressure from sand bags or a vacuum bag. Afterwards the repair is checked by eye and by tapping: a dull sound points to a separation."
+    ],
+    [
+     "غبار الألياف والراتنج يؤذي الرئتين والجلد والعينين: كمامة مناسبة ونظارة وقفازات.",
+     "The dust of the fibres and the resin harms the lungs, the skin and the eyes: a suitable mask, goggles and gloves."
+    ],
+    [
+     "اعرض غطاء العجلة وطرف الجناح",
+     "Show the wheel fairing and wing tip"
+    ]
+   ],
+   "pat": [
+    [
+     "الشطف 1 : {0}",
+     "Scarf 1 : {0}"
+    ],
+    [
+     "اللاصق يتحمل {0} MPa",
+     "The adhesive carries {0} MPa"
+    ],
+    [
+     "القص كبير: زِد n إلى {0}",
+     "Too much shear: raise n to {0}"
+    ]
+   ],
+   "old": [
+    "في إصلاح الألياف الكربونية تُزال المنطقة التالفة بقطع مائل (scarf) ثم تُلصق رقعة مماثلة بنفس الميل. حين يعمل اللوح بإجهاد σ، تتوزع القوة على سطح اللصق المائل بزاوية θ: إجهاد القص τ = σ sin θ cos θ والعمودي σ_n = σ sin² θ، حيث tan θ = 1/n لنسبة شطف 1:n.",
+    "كلما كبرت n (أشد تدرجاً) قلّ إجهاد القص على اللاصق، لكن المنطقة المزالة أكبر (الطول = n × السماكة لكل جانب). تُختار نسبة شائعة 1:20 إلى 1:30 بحسب الاعتبارات الهيكلية. وإن كان القص يتجاوز مقاومة اللاصق فالإصلاح غير مقبول بتلك النسبة.",
+    "نموذج مبسط لوصلة لاصقة تحت إجهاد منتظم. وصلات المركّبات الحقيقية تحتاج تحليلاً للتدرج والإجهاد التقشيري، وتُنفَّذ وفق دليل الإصلاح المعتمد.",
+    "الإصلاح يتطلب عملية معالجة (cure) بحرارة وضغط مضبوطين وفحصاً بعدها بالموجات فوق الصوتية."
+   ]
   }
  }
 }

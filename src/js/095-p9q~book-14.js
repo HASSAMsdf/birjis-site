@@ -121,44 +121,61 @@ LK("mnt",{
   ref:"الموضوع: الكهرباء الساكنة وسلامة التزود بالوقود (Static Electricity in Fuel)."
 });
 /* ---- 15 ---- */
+/* pressures: main tyre 6.00-6 at 42 psi and nose tyre 5.00-5 at 45 psi (172S NAV III manual, section 8, landing gear servicing table; the 2004 manual
+   prints 38 for the main tyre). Nitrogen, the danger beside the tyre, too much and too little pressure: FAA AC 43.13-1B, 9-15 and 9-16.
+   No source gives a tyre temperature: those on the sliders are examples */
+const mnPA=14.696, mnSg=(v,d)=>(v>=0?"+":"−")+nf(Math.abs(v),d);
 LK("mnt",{
   ar:"ضغط الإطار والحرارة: قانون الغاز", en:"Tyre pressure and temperature",
-  alt:"إطار ساخن بعد الهبوط وحرارته على الألوان، ومنحنى الضغط مع درجة حرارة الإطار",
-  intro:["الإطار غاز محصور بحجم ثابت تقريباً، فيتبع ضغطه المطلق درجة حرارته المطلقة: p₂/p₁ = T₂/T₁ (درجات كلفن وضغط مطلق = ضغط المقياس + 1.013 bar). لذلك يرتفع ضغط الإطار الساخن بعد الهبوط أو الإقلاع، ويهبط في الطقس البارد.",
-         "عند فحص الضغط يجب أن يكون الإطار بارداً (بالحرارة المحيطة). وفي الجو الحار أو البارد يُضبط الضغط المقاس حسب جدول التصحيح لحرارة المكان: p_ضبط = p_أسمي_مطلق × T_محيط / T_مرجع − 1.013. إهمال الحرارة يجعل الضغط ناقصاً في الشتاء، فيزداد انحناء الإطار ويسخن."],
-  ctl:[{k:"ps",ar:"الضغط المضبوط (مقياس)",min:8,max:20,step:0.1,v:15,f:v=>nf(v,1)+" bar"},{k:"Ts",ar:"حرارة الضبط",min:-20,max:50,step:1,v:20,f:v=>nf(v,0)+" °C"},{k:"Tn",ar:"حرارة الإطار الآن",min:-30,max:150,step:1,v:90,f:v=>nf(v,0)+" °C"}],
-  pre:[{ar:"بعد هبوط قوي",set:{Tn:110}},{ar:"مطار شتوي",set:{Ts:-15,Tn:-15}}],
-  calc(st){ const pa=1.01325; st.pf=(T)=>(st.ps+pa)*(T+273.15)/(st.Ts+273.15)-pa; st.pn=st.pf(st.Tn); st.dp=st.pn-st.ps; st.rise=st.pf(st.Ts+10)-st.ps; st.pset=(Ta)=>(st.ps+pa)*(Ta+273.15)/(293.15)-pa; st.p20=st.pset(st.Ts); },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.34, cy=r.y+r.h*0.48, R=Math.min(r.w*0.2,r.h*0.34), f=clamp((st.Tn+30)/180,0,1); g.fillStyle=mixC(C.panel,C.power,0.12+0.7*f); g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.fill(); g.strokeStyle=C.ink; g.lineWidth=2; g.stroke(); g.fillStyle=mixC(C.panel,C.struct,0.7); g.beginPath(); g.arc(cx,cy,R*0.55,0,Math.PI*2); g.fill(); g.stroke(); for(let i=0;i<10;i++){ const a=i*Math.PI/5+st.t*(st.Tn>60?0.6:0.2); lline(g,[[cx+Math.cos(a)*R*0.56,cy+Math.sin(a)*R*0.56],[cx+Math.cos(a)*R*0.98,cy+Math.sin(a)*R*0.98]],C.muted,1); }
-    ltx(g,nf(st.Tn,0)+" °C",cx,cy,{s:15,w:700,m:true}); kGauge(g,r.x+r.w*0.72,cy,Math.min(r.w*0.14,r.h*0.24),st.pn,0,30,C,{step:5,labels:true,label:"bar",val:nf(st.pn,1)+" bar"}); ltx(g,"ضبط "+nf(st.ps,1)+" bar عند "+nf(st.Ts,0)+" °C",r.x+r.w*0.5,r.y+r.h*0.08,{s:12,rtl:true,c:C.muted}); ltx(g,"الضغط الآن "+nf(st.pn,2)+" bar  ("+(st.dp>=0?"+":"")+nf(st.dp,2)+")",r.x+r.w*0.5,r.y+r.h*0.92,{s:13,w:700,rtl:true}); },
-  plot(st){ return {x:[-30,150],y:[0,Math.max(20,st.pf(150))*1.05],xl:"حرارة الإطار °C",yl:"الضغط المقياس bar",curves:[{f:st.pf,c:"hyd"}],hl:[{y:st.ps,c:"muted",t:"المضبوط"}],dots:[{x:st.Tn,y:st.pn,c:"power"}]}; },
-  ro(st){ return [["الضغط الآن",nf(st.pn,2)+" bar"],["الفرق عن المضبوط",nf(st.dp,2)+" bar"],["ارتفاع كل 10 °C",nf(st.rise,2)+" bar"],["نسبة الارتفاع",nf(st.dp/st.ps*100,0)+" %"]]; },
-  eq:["p₂ / p₁ = T₂ / T₁   (مطلق)","p_مطلق = p_مقياس + 1.013","كل 10 °C ≈ 3.4 % من الضغط المطلق"],
-  note:["الحساب لغاز مثالي وحجم ثابت؛ الإطار الحقيقي يتمدد قليلاً مع الضغط والحرارة.","يمنع ضبط ضغط الإطار الساخن (قبل التبريد)؛ يؤخذ ضغط الإطار البارد وفق جدول الطراز."],
+  alt:"إطار السيسنا الرئيسي على الأرض ملوّن حسب حرارته، وبجانبه مقياس الضغط، ومنحنى الضغط مع حرارة الإطار",
+  intro:["الإطار غاز محصور بحجم ثابت تقريباً، فيتبع ضغطه المطلق حرارته المطلقة: p₂/p₁ = T₂/T₁ (الحرارة بالكلفن، والضغط المطلق = ضغط المقياس + 14.7 psi). ضغط إطار السيسنا الأمامي 45 psi، والرئيسي 42 psi في دليل النسخة ذات الشاشات و38 في دليل 2004. خذ الرقم من دليل طائرتك.",
+         "الفرملة تسخّن الإطار فيرتفع ضغطه، ومن يضبطه وهو ساخن يجده ناقصاً حين يبرد. وفي الشتاء إطار ضُبط في حظيرة دافئة ينزل ضغطه حين تخرج الطائرة إلى البرد. لذلك افحص الضغط والإطار بارد، في المكان الذي ستطير منه. الضغط الناقص يزيد انبطاح الإطار وبلاه، والزائد قد يضر الطائرة ومن يقف قربها."],
+  ctl:[{k:"ps",ar:"الضغط المضبوط (مقياس)",min:25,max:60,step:1,v:42,f:v=>nf(v,0)+" psi"},{k:"Ts",ar:"حرارة الضبط",min:-20,max:50,step:1,v:20,f:v=>nf(v,0)+" °C"},{k:"Tn",ar:"حرارة الإطار الآن",min:-30,max:80,step:1,v:45,f:v=>nf(v,0)+" °C"}],
+  pre:[{ar:"بعد فرملة قوية",set:{ps:42,Ts:20,Tn:70}},{ar:"من حظيرة دافئة إلى البرد",set:{ps:42,Ts:20,Tn:-10}},{ar:"الإطار الأمامي",set:{ps:45,Ts:20,Tn:45}}],
+  calc(st){ st.pf=T=>(st.ps+mnPA)*(T+273.15)/(st.Ts+273.15)-mnPA; st.pn=st.pf(st.Tn); st.dp=st.pn-st.ps; st.rise=st.pf(st.Ts+10)-st.ps; st.stt=st.dp>0.5?"أعلى من المضبوط: انتظر حتى يبرد":st.dp<-0.5?"أقل من المضبوط: يحتاج نفخاً":"كما ضُبط"; },
+  scene(g,r,st,C){ const R=Math.min(r.w*0.22,r.h*0.21), cx=r.x+r.w*0.27, gy=r.y+r.h*0.7, fl=R*clamp(0.09*42/Math.max(st.pn,8),0.04,0.34), cy=gy-R+fl, a=Math.acos(clamp((gy-cy)/R,-1,1)), f=clamp((st.Tn+30)/110,0,1);
+    lline(g,[[r.x+r.w*0.01,gy],[r.x+r.w*0.99,gy]],C.muted,1.6); g.fillStyle=mixC(C.panel,C.power,0.1+0.7*f); g.strokeStyle=C.ink; g.lineWidth=2; g.beginPath(); g.arc(cx,cy,R,Math.PI/2+a,Math.PI/2-a+Math.PI*2); g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle=C.muted; g.lineWidth=1; [0.9,0.8].forEach(k=>{ g.beginPath(); g.arc(cx,cy,R*k,Math.PI*0.75,Math.PI*2.25); g.stroke(); }); const rr=R*0.46; g.fillStyle=mixC(C.panel,C.struct,0.75); g.strokeStyle=C.ink; g.lineWidth=1.5; g.beginPath(); g.arc(cx,cy,rr,0,Math.PI*2); g.fill(); g.stroke(); g.beginPath(); g.arc(cx,cy,rr*0.36,0,Math.PI*2); g.stroke(); for(let i=0;i<3;i++){ const b=-Math.PI/2+i*Math.PI*2/3; ldot(g,cx+Math.cos(b)*rr*0.68,cy+Math.sin(b)*rr*0.68,rr*0.1,C.ink); }
+    kGauge(g,r.x+r.w*0.74,cy-R*0.1,Math.min(r.w*0.2,r.h*0.17),st.pn,0,100,C,{step:20,labels:true,val:nf(st.pn,1)+" psi"});
+    ltx(g,nf(st.Tn,0)+" °C",cx,gy+15,{s:13,w:700,m:true,c:mixC(C.ink,C.power,f)}); ltx(g,"مضبوط على "+nf(st.ps,0)+" psi",r.x+r.w*0.5,r.y+r.h*0.05,{s:12,rtl:true,c:C.muted}); ltx(g,mnSg(st.dp,1)+" psi",r.x+r.w*0.5,r.y+r.h*0.145,{s:16,w:700,m:true}); ltx(g,st.stt,r.x+r.w*0.5,r.y+r.h*0.92,{s:12,w:700,rtl:true,c:Math.abs(st.dp)>0.5?C.power:C.hyd}); },
+  plot(st){ return {x:[-30,86],xt:[-20,30,80],y:[0,Math.max(60,st.pf(80)*1.06)],xl:"حرارة الإطار °C",yl:"ضغط المقياس psi",curves:[{f:st.pf,c:"hyd"}],hl:[{y:st.ps,c:"muted",t:"المضبوط"}],dots:[{x:st.Tn,y:st.pn,c:"power"}]}; },
+  ro(st){ return [["الضغط الآن",nf(st.pn,1)+" psi"],["الفرق عن المضبوط",mnSg(st.dp,1)+" psi"],["ارتفاع كل 10 °C",nf(st.rise,1)+" psi"],["نسبة الارتفاع",mnSg(st.dp/st.ps*100,0)+" %"],["الحالة",st.stt]]; },
+  eq:["p₂ / p₁ = T₂ / T₁   (مطلق)","p_مطلق = p_مقياس + 14.7 psi","كل 10 °C ≈ 3.4 % من الضغط المطلق"],
+  note:["الحساب لغاز مثالي وحجم ثابت؛ الإطار الحقيقي يتمدد قليلاً مع الضغط والحرارة. وحرارات الإطار هنا أمثلة، والانبطاح في الرسم للتوضيح.","لا تُنقص هواء إطار ساخن: انتظر حتى يبرد ثم افحص. دليل معلومات السيسنا يعطي ضغطاً واحداً لكل إطار بلا جدول حرارة.","يُفضَّل النيتروجين لنفخ الإطارات، والأوكسجين ممنوع. وعند النفخ قف أمام العجلة أو خلفها، لا إلى جانبها."],
   quiz:[{q:"كل 10 °C زيادة في حرارة الإطار ترفع الضغط المطلق نحو:",o:["3.4%","10%","0.1%"],a:0,why:"10/293 ≈ 3.4%."},
         {q:"لماذا نقيس الضغط والإطار بارد؟",o:["لأن الحرارة ترفع القراءة","لأن المقياس لا يعمل","لتوفير الوقت"],a:0,why:"ضغط الإطار الساخن أعلى من الحقيقي البارد."}],
-  show:{ar:"اعرض مستشعر ضغط الإطار",fn:()=>lrnSel("tire_pressure_sensor")},
+  show:{ar:"اعرض العجلة والإطار الرئيسي",c7:["main_wheel_tire","nose_wheel_tire"]},
   ref:"الموضوع: صيانة الإطارات (Tyre Servicing)."
 });
 /* ---- 16 ---- */
+/* the engine oil: 8 qt in the sump and 1 in the filter, 5 qt at least to run (oil.sump, oil.total, oil.min_operate); a full flow filter after the pump and the
+   cooler, first change after 25 hours, then at the engine maker's times (172S manual, sections 7 and 8). No source gives the flow of the pump, the beta of
+   the filter or the wear particles: those on the sliders are examples */
+const mnQT=0.946353;
 LK("mnt",{
   ar:"مرشح الهيدروليك: نسبة بيتا ونظافة السائل", en:"Hydraulic filter beta ratio and fluid cleanliness",
-  alt:"سائل يمر بمرشح بنسبة بيتا معينة وتركيز الجسيمات الذي يستقر مع الزمن، ومنحنى تركيز الجسيمات مع نسبة بيتا",
-  intro:["الجسيمات الصغيرة تخرّب المضخات والصمامات. تقاس كفاءة المرشح بنسبة بيتا β = عدد الجسيمات قبل المرشح ÷ بعده (لحجم محدد). كفاءته η = 1 − 1/β: فـ β = 2 يعني 50% و β = 100 يعني 99% و β = 1000 يعني 99.9%.",
-         "في نظام مغلق تدخل الجسيمات بمعدل ثابت (من الأختام والمشغلات)، ويمر سائل بمعدل Q عبر المرشح، فيستقر التركيز عند C = معدل_الدخول / (Q · η). تُصنَّف نظافة السائل برمز ISO 4406 المبني على عدد الجسيمات في كل مللتر (الرمز 14 يقارب 80–160 جسيماً/mL للأكبر من 4 µm)."],
-  ctl:[{k:"lb",ar:"لوغاريتم β",min:0.3,max:3,step:0.05,v:2,f:v=>"β = "+nf(Math.pow(10,v),0)},{k:"Q",ar:"تدفق المرشح",min:5,max:100,step:1,v:40,f:v=>nf(v,0)+" L/min"},{k:"ing",ar:"دخول الجسيمات",min:0.1,max:100,step:0.1,v:4,f:v=>nf(v,1)+" مليون/min"},{k:"V",ar:"حجم النظام",min:20,max:400,step:5,v:120,f:v=>nf(v,0)+" L"}],
-  pre:[{ar:"مرشح ضعيف β=2",set:{lb:0.3}},{ar:"مرشح ممتاز β=1000",set:{lb:3}}],
-  calc(st){ st.be=Math.pow(10,st.lb); st.eff=1-1/st.be; st.cf=b=>st.ing*1e6/(st.Q*1000*(1-1/b)); st.Css=st.cf(st.be); st.tau=st.V/(st.Q*st.eff); st.iso=Math.max(0,14+Math.floor(Math.log2(Math.max(st.Css,1)/80))); st.Ct=t=>st.Css*(1-Math.exp(-t/st.tau)); st.t95=3*st.tau; },
-  scene(g,r,st,C){ const y=r.y+r.h*0.46, x0=r.x+r.w*0.08, x1=r.x+r.w*0.92, mid=(x0+x1)/2; g.fillStyle=mixC(C.panel,C.hyd,0.35); g.fillRect(x0,y-8,mid-x0-20,16); g.fillRect(mid+20,y-8,x1-mid-20,16); kBox(g,mid-20,y-22,40,44,mixC(C.panel,C.struct,0.6),C,"",{}); ltx(g,"مرشح",mid,y-32,{s:11,rtl:true});
-    const nIn=Math.min(40,Math.round(st.Css/6)+6), nOut=Math.round(nIn*(1-st.eff)*1.0)+1; for(let i=0;i<nIn;i++){ const f=(st.t*0.3+i/nIn)%1, x=x0+(mid-x0-20)*f, yy=y+(((i*37)%10)/10-0.5)*12; ldot(g,x,yy,2.2,C.ink,0.8); } for(let i=0;i<nOut;i++){ const f=(st.t*0.3+i/nOut)%1, x=mid+20+(x1-mid-20)*f, yy=y+(((i*53)%10)/10-0.5)*12; ldot(g,x,yy,2.2,C.power,0.9); }
-    ltx(g,"كفاءة المرشح "+nf(st.eff*100,2)+" %",r.x+r.w*0.5,r.y+r.h*0.1,{s:14,w:700,rtl:true}); ltx(g,"الاستقرار "+nf(st.Css,0)+" جسيم/mL  ·  رمز ISO ≈ "+nf(st.iso,0),r.x+r.w*0.5,r.y+r.h*0.78,{s:13,w:700,rtl:true,c:st.iso>17?C.power:C.ink}); ltx(g,"زمن بلوغ 95% = "+nf(st.t95,0)+" min",r.x+r.w*0.5,r.y+r.h*0.9,{s:12,rtl:true,c:C.muted}); },
-  plot(st){ const T=Math.max(10,st.tau*6); return {x:[0,T],y:[0,Math.max(10,st.Css*1.1)],xl:"الزمن min",yl:"جسيم/mL",curves:[{f:st.Ct,c:"hyd"}],hl:[{y:st.Css,c:"muted",t:"الاستقرار"}]}; },
-  ro(st){ return [["نسبة بيتا",nf(st.be,0)],["الكفاءة",nf(st.eff*100,2)+" %"],["التركيز المستقر",nf(st.Css,0)+" /mL"],["رمز ISO التقريبي",nf(st.iso,0)],["ثابت الزمن",nf(st.tau,1)+" min"]]; },
+  alt:"زيت محرك السيسنا يدور من الحوض إلى المضخة ثم المرشح ثم المحرك ويعود، والمرشح يحجز الجسيمات، ومنحنى تركيز الجسيمات مع الزمن",
+  intro:["السيسنا ليس فيها نظام هيدروليك بمضخة ومرشح: السائل الهيدروليكي فيها للفرامل ودعامة العجلة الأمامية فقط. السائل الذي يدور ويُرشَّح هو زيت المحرك، والقاعدة نفسها. تقاس كفاءة المرشح بنسبة بيتا β = عدد الجسيمات قبل المرشح ÷ بعده (لحجم محدد)، والكفاءة η = 1 − 1/β: فـ β = 2 يعني 50% و β = 100 يعني 99% و β = 1000 يعني 99.9%.",
+         "مرشح السيسنا كامل التدفق: كل الزيت الخارج من المضخة يمر به قبل أجزاء المحرك. تدخل الجسيمات بمعدل ثابت من بلى المحرك، ويمر الزيت بمعدل Q عبر المرشح، فيستقر التركيز عند C = معدل_الدخول / (Q · η). السعة 9 كوارت: 8 في الحوض وواحد في المرشح، فيمر الزيت كله بالمرشح مرة كل نصف دقيقة تقريباً في هذا المثال. ورمز ISO 4406 مقياس عام لنظافة السوائل (الرمز 14 يقارب 80–160 جسيماً/mL للأكبر من 4 µm)."],
+  ctl:[{k:"lb",ar:"لوغاريتم β",min:0.3,max:3,step:0.05,v:1,f:v=>"β = "+nf(Math.pow(10,v),0)},{k:"Q",ar:"تدفق المضخة (مثال)",min:5,max:40,step:1,v:20,f:v=>nf(v,0)+" L/min"},{k:"ing",ar:"دخول الجسيمات",min:0.1,max:100,step:0.1,v:4,f:v=>nf(v,1)+" مليون/min"},{k:"V",ar:"الزيت في الحوض",min:5,max:8,step:0.5,v:8,f:v=>nf(v,1)+" qt"}],
+  pre:[{ar:"مرشح ضعيف β=2",set:{lb:0.3}},{ar:"مرشح ممتاز β=1000",set:{lb:3}},{ar:"محرك يبلى أسرع",set:{ing:40}}],
+  calc(st){ st.be=Math.pow(10,st.lb); st.eff=1-1/st.be; st.cf=b=>st.ing*1e6/(st.Q*1000*(1-1/b)); st.Css=st.cf(st.be); st.VL=(st.V+1)*mnQT; st.tau=st.VL/(st.Q*st.eff)*60; st.tc=st.VL/st.Q*60; st.iso=Math.max(0,13+Math.ceil(Math.log2(Math.max(st.Css,0.02)/80))); st.Ct=t=>st.Css*(1-Math.exp(-t/st.tau)); st.t95=3*st.tau; },
+  scene(g,r,st,C){ const X=f=>r.x+r.w*f, Y=f=>r.y+r.h*f, oil=mixC(C.panel,C.fuel,0.55), xl=X(0.13), yp=Y(0.34), f0=X(0.3), f1=X(0.52), e0=X(0.64), e1=X(0.94), xr=X(0.79), ys=Y(0.63), yb=Y(0.78), P=[[xl,ys],[xl,yp],[f0,yp]];
+    lline(g,P,oil,9); lline(g,[[f1,yp],[e0,yp]],oil,9); lline(g,[[xr,Y(0.47)],[xr,ys+4]],oil,9);
+    kBox(g,X(0.03),ys,r.w*0.91,yb-ys,C.panel,C,"",{}); const h=(yb-ys-3)*(0.35+0.6*(st.V-5)/3); g.fillStyle=oil; g.fillRect(X(0.03)+1.5,yb-1.5-h,r.w*0.91-3,h);
+    kBox(g,e0,Y(0.24),e1-e0,Y(0.47)-Y(0.24),mixC(C.panel,C.struct,0.55),C,"المحرك",{}); kBox(g,f0,yp-20,f1-f0,40,mixC(C.panel,C.struct,0.35),C,"",{}); const z=[]; for(let i=0;i<=8;i++) z.push([f0+(f1-f0)*(0.3+i*0.05),yp+(i%2?15:-15)]); lline(g,z,C.ctrl,1.6);
+    g.fillStyle=mixC(C.panel,C.struct,0.8); g.strokeStyle=C.ink; g.lineWidth=1.3; g.beginPath(); g.arc(xl,Y(0.5),11,0,Math.PI*2); g.fill(); g.stroke(); const w=st.t*4; [0,2.09,4.19].forEach(k=>lline(g,[[xl,Y(0.5)],[xl+Math.cos(w+k)*8,Y(0.5)+Math.sin(w+k)*8]],C.ink,1.6));
+    const n=Math.round(clamp(4+st.Css/16,4,30)), L=[ys-yp,f0-xl], T=L[0]+L[1], nO=Math.round(n*(1-st.eff)*(e0-f1)/T); for(let i=0;i<n;i++){ const d=((st.t*0.22+i/n)%1)*T, j=((i*37)%10)/10*5-2.5; ldot(g,d<L[0]?xl+j:xl+d-L[0],d<L[0]?ys-d:yp+j,1.9,C.ink,0.9); ldot(g,X(0.08)+((i*53)%97)/97*r.w*0.81,yb-4-((i*29)%31)/31*(h-6),1.6,C.ink,0.75); }
+    for(let i=0;i<nO;i++){ const f=(st.t*0.5+i/Math.max(nO,1))%1; ldot(g,f1+(e0-f1)*f,yp+((i*37)%10)/10*5-2.5,1.9,C.ink,0.9); } const cg=Math.round(st.eff*14); for(let i=0;i<cg;i++) ldot(g,f0+4+(i%2)*4,yp-15+i*2.3,1.6,C.power); for(let i=0;i<4;i++){ const f=(st.t*0.35+i/4)%1; ldot(g,xr+(i%2?2:-2),Y(0.47)+(ys-Y(0.47))*f,1.9,C.power,0.9); }
+    ltx(g,"كفاءة المرشح "+nf(st.eff*100,st.eff>0.989?1:0)+" %",X(0.5),Y(0.05),{s:14,w:700,rtl:true}); ltx(g,"المرشح",(f0+f1)/2,yp-31,{s:11,rtl:true}); ltx(g,"المضخة",xl+16,Y(0.5),{s:10,rtl:true,a:"left",c:C.muted}); ltx(g,"الحوض",X(0.5),yb+11,{s:10,rtl:true,c:C.muted});
+    ltx(g,"يستقر عند "+nf(st.Css,0)+" في كل mL",X(0.5),Y(0.905),{s:12,w:700,rtl:true}); ltx(g,"رمز ISO التقريبي "+nf(st.iso,0),X(0.5),Y(0.98),{s:11,rtl:true,c:C.muted}); },
+  plot(st){ const T=Math.max(60,st.tau*5); return {x:[0,T*1.06],xt:kTicks(0,T,3),y:[0,Math.max(10,st.Css*1.15)],xl:"الزمن s",yl:"جسيم/mL",curves:[{f:st.Ct,c:"hyd"}],hl:[{y:st.Css,c:"muted",t:"القيمة المستقرة"}]}; },
+  ro(st){ return [["نسبة بيتا",nf(st.be,0)],["الكفاءة",nf(st.eff*100,1)+" %"],["التركيز المستقر",nf(st.Css,0)+" /mL"],["رمز ISO التقريبي",nf(st.iso,0)],["يمر الزيت كله بالمرشح كل",nf(st.tc,0)+" s"],["ثابت الزمن",nf(st.tau,0)+" s"]]; },
   eq:["η = 1 − 1/β","C_ss = معدل_الدخول / (Q · η)","C(t) = C_ss (1 − e^(−t/τ)) ،  τ = V / (Q η)"],
-  note:["نموذج صندوق واحد مخلوط يتجاهل توزيع الأحجام وتفريغ المرشح. الحدود المقبولة في دليل الصيانة.","لرمز ISO نستخدم 80 جسيم/mL كحد لرمز 14 والمضاعفة لكل رمز، وهي قاعدة تقريبية للتعليم."],
+  note:["نموذج صندوق واحد مخلوط يتجاهل توزيع الأحجام وانسداد المرشح مع الزمن. تدفق المضخة وβ ومعدل دخول الجسيمات أمثلة: لا رقم منشور لها في مراجعنا.","رمز ISO هنا مقياس لفهم الفكرة وليس حداً لزيت المحرك. نستخدم 80 جسيماً/mL كبداية للرمز 14 والمضاعفة لكل رمز، وهي قاعدة تقريبية للتعليم.","يُغيَّر الزيت والمرشح أول مرة بعد أول 25 ساعة من عمر المحرك، ثم في المواعيد التي يحددها صانعه. ويُفتح المرشح القديم ويُفتَّش عن المعدن. ولا يُشغَّل المحرك بأقل من 5 كوارت."],
   quiz:[{q:"β = 100 تعني كفاءة:",o:["99%","90%","100%"],a:0,why:"1 − 1/100."},
         {q:"زيادة تدفق المرشح تخفض التركيز المستقر لأن:",o:["السائل يُنظَّف بمعدل أكبر","المرشح أنظف","الجسيمات أقل"],a:0,why:"C_ss ∝ 1/Q."}],
-  show:{ar:"اعرض مرشحات الهيدروليك",fn:()=>lrnSel("hyd_filters")},
+  show:{ar:"اعرض مرشح الزيت على الطائرة",c7:["oil_filter","oil_pump"]},
   ref:"الموضوع: تلوث السوائل الهيدروليكية (Hydraulic Fluid Contamination)."
 });
 /* ---- 17 ---- */
@@ -183,23 +200,29 @@ LK("mnt",{
   ref:"الموضوع: مراقبة حالة المحرك (Engine Condition Monitoring)."
 });
 /* ---- 18 ---- */
+/* propeller: 2 blades (prop.blades), 2,700 rpm at most (engine.tach_redline). Track, spinner wobble and vibration: FAA AC 43.13-1B, 8-107 to 8-109. No source gives an
+   imbalance, a radius for the weight or a limit for this propeller: those of the lab are examples (mnUL is the example of a limit) */
+const mnUL=500;
 LK("mnt",{
   ar:"موازنة المروحة: جمع متجهات الخلل", en:"Fan balancing by vector addition",
-  alt:"مخطط قطبي لمتجه الخلل الابتدائي ومتجه وزن الموازنة والمتجه المحصّل، ومنحنى الخلل المتبقي مع زاوية وزن الموازنة",
-  intro:["الكتلة غير المتوازنة في العضو الدوّار تولّد قوة طاردة F = m e ω² تهز المحرك. تُعبَّر عنها بالخلل U = m e (بوحدة g·mm). لإزالتها نضيف وزن موازنة متجهه T = m_t · r_t على زاوية مناسبة، فتصبح المحصلة R = U + T (جمع متجهات).",
-         "الحل المثالي: وزن مساوٍ في العزم ومعاكس بزاوية 180°: m_t · r_t = U وزاوية T = زاوية U + 180°. نقيس الاهتزاز، ونجرّب وزناً، ونقيس التغيير، ثم نصحح الزاوية والمقدار. القوة تتناسب مع مربع سرعة الدوران، فاهتزاز الخلل نفسه يزداد بسرعة مع N."],
-  ctl:[{k:"U0",ar:"الخلل الابتدائي",min:5000,max:40000,step:500,v:20000,f:v=>nf(v,0)+" g·mm"},{k:"a0",ar:"زاوية الخلل",min:0,max:359,step:1,v:40,f:v=>nf(v,0)+"°"},{k:"mt",ar:"وزن الموازنة",min:0,max:200,step:1,v:60,f:v=>nf(v,0)+" g"},{k:"at",ar:"زاوية الوزن",min:0,max:359,step:1,v:90,f:v=>nf(v,0)+"°"},{k:"rt",ar:"نصف قطر التثبيت",min:100,max:300,step:5,v:150,f:v=>nf(v,0)+" mm"},{k:"N",ar:"سرعة الدوران",min:1500,max:5000,step:50,v:3500,f:v=>nf(v,0)+" rpm"}],
-  pre:[{ar:"الحل المثالي",set:{mt:133,at:220}},{ar:"بلا وزن",set:{mt:0}}],
-  calc(st){ const ux=st.U0*Math.cos(st.a0*D2R), uy=st.U0*Math.sin(st.a0*D2R); st.mtq=(m,a)=>{ const tx=m*st.rt*Math.cos(a*D2R), ty=m*st.rt*Math.sin(a*D2R); return Math.hypot(ux+tx,uy+ty); }; st.res=st.mtq(st.mt,st.at); st.w=2*Math.PI*st.N/60; st.F=st.res*1e-6*st.w*st.w; st.F0=st.U0*1e-6*st.w*st.w; st.mid=st.U0/st.rt; st.aid=(st.a0+180)%360; st.ok=st.res<1500; st.tx=st.mt*st.rt*Math.cos(st.at*D2R); st.ty=st.mt*st.rt*Math.sin(st.at*D2R); st.ux=ux; st.uy=uy; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.5, R=Math.min(r.w*0.3,r.h*0.34), sc=R/Math.max(st.U0,st.mt*st.rt,st.res,1000); g.strokeStyle=C.line; g.lineWidth=1; [0.33,0.66,1].forEach(f=>{ g.beginPath(); g.arc(cx,cy,R*f,0,Math.PI*2); g.stroke(); }); lline(g,[[cx-R,cy],[cx+R,cy]],C.line,1); lline(g,[[cx,cy-R],[cx,cy+R]],C.line,1); const P=(x,y)=>[cx+x*sc,cy-y*sc];
-    larrow(g,cx,cy,P(st.ux,st.uy)[0],P(st.ux,st.uy)[1],C.power,2.8,10); ltx(g,"U",P(st.ux,st.uy)[0]+10,P(st.ux,st.uy)[1]-8,{s:13,w:700,m:true,c:C.power}); const tp=P(st.ux+st.tx,st.uy+st.ty); lline(g,[P(st.ux,st.uy),tp],C.hyd,2.4); larrow(g,P(st.ux,st.uy)[0],P(st.ux,st.uy)[1],tp[0],tp[1],C.hyd,2.4,9); ltx(g,"T",(P(st.ux,st.uy)[0]+tp[0])/2+10,(P(st.ux,st.uy)[1]+tp[1])/2-8,{s:13,w:700,m:true,c:C.hyd}); larrow(g,cx,cy,tp[0],tp[1],C.ink,2.8,10); ltx(g,"R",tp[0]+10,tp[1]-8,{s:13,w:700,m:true});
-    const a=st.t*st.w*0.002; ldot(g,cx+Math.cos(a)*R*1.12,cy-Math.sin(a)*R*1.12,3,C.muted); ltx(g,"المتبقي "+nf(st.res,0)+" g·mm  ·  قوة "+nf(st.F,0)+" N",r.x+r.w*0.5,r.y+r.h*0.07,{s:13,w:700,rtl:true,c:st.ok?C.hyd:C.power}); ltx(g,st.ok?"المروحة متزنة":"غير متزنة: الحل الأمثل "+nf(st.mid,0)+" g عند "+nf(st.aid,0)+"°",r.x+r.w*0.5,r.y+r.h*0.94,{s:13,w:700,rtl:true,c:st.ok?C.hyd:C.power}); },
-  plot(st){ return {x:[0,360],y:[0,Math.max(st.U0*2,st.res*1.1)],xl:"زاوية وزن الموازنة °",yl:"المتبقي g·mm",curves:[{f:a=>st.mtq(st.mt,a),c:"hyd",n:300}],hl:[{y:1500,c:"power",t:"مقبول"}],dots:[{x:st.at,y:st.res,c:"ink"}]}; },
+  alt:"مروحة السيسنا من الأمام وفوقها متجه الخلل الابتدائي ومتجه وزن الموازنة والمتجه المحصّل، ومنحنى الخلل المتبقي مع زاوية وزن الموازنة",
+  intro:["مروحة السيسنا ريشتان تدوران مع مخروطهما بسرعة المحرك. إذا كان جانب أثقل من الآخر ولّد قوة طاردة F = m e ω² تهز المحرك والمقصورة. نعبّر عن ذلك بالخلل U = m e (بوحدة g·mm). لإزالته نضيف وزن موازنة متجهه T = m_t · r_t على زاوية مناسبة، فتصبح المحصلة R = U + T (جمع متجهات).",
+         "الحل المثالي: وزن مساوٍ في العزم ومعاكس بزاوية 180°: m_t · r_t = U وزاوية T = زاوية U + 180°. يُثبَّت الوزن على حاجز المخروط الخلفي في المواضع التي يسمح بها الصانع. نقيس الاهتزاز، ونضيف وزناً، ونقيس التغيير، ثم نصحح الزاوية والمقدار. والقوة تتناسب مع مربع الدوران: من 1,200 إلى 2,400 دورة بالدقيقة تصير أربعة أضعاف."],
+  ctl:[{k:"U0",ar:"الخلل الابتدائي",min:500,max:8000,step:100,v:4000,f:v=>nf(v,0)+" g·mm"},{k:"a0",ar:"زاوية الخلل",min:0,max:359,step:1,v:40,f:v=>nf(v,0)+"°"},{k:"mt",ar:"وزن الموازنة",min:0,max:100,step:1,v:15,f:v=>nf(v,0)+" g"},{k:"at",ar:"زاوية الوزن",min:0,max:359,step:1,v:150,f:v=>nf(v,0)+"°"},{k:"rt",ar:"نصف قطر التثبيت",min:80,max:200,step:5,v:150,f:v=>nf(v,0)+" mm"},{k:"N",ar:"سرعة الدوران",min:600,max:2700,step:50,v:2400,f:v=>nf(v,0)+" rpm"}],
+  pre:[{ar:"الحل المثالي",set:{U0:4000,a0:40,rt:150,mt:27,at:220}},{ar:"بلا وزن",set:{mt:0}},{ar:"الوزن في الجهة الخطأ",set:{U0:4000,a0:40,rt:150,mt:27,at:40}}],
+  calc(st){ const ux=st.U0*Math.cos(st.a0*D2R), uy=st.U0*Math.sin(st.a0*D2R); st.mtq=(m,a)=>{ const tx=m*st.rt*Math.cos(a*D2R), ty=m*st.rt*Math.sin(a*D2R); return Math.hypot(ux+tx,uy+ty); }; st.res=st.mtq(st.mt,st.at); st.w=2*Math.PI*st.N/60; st.F=st.res*1e-6*st.w*st.w; st.F0=st.U0*1e-6*st.w*st.w; st.mid=st.U0/st.rt; st.aid=(st.a0+180)%360; st.ok=st.res<mnUL; st.tx=st.mt*st.rt*Math.cos(st.at*D2R); st.ty=st.mt*st.rt*Math.sin(st.at*D2R); st.ux=ux; st.uy=uy; },
+  scene(g,r,st,C){ const cx=r.x+r.w*0.5, cy=r.y+r.h*0.5, R=Math.min(r.w*0.31,r.h*0.27), sc=R*0.94/Math.max(st.U0,st.mt*st.rt,st.res,1000), P=(x,y)=>[cx+x*sc,cy-y*sc];
+    g.fillStyle=mixC(C.panel,C.struct,0.3); g.strokeStyle=C.muted; g.lineWidth=1.1; [1,-1].forEach(d=>{ g.beginPath(); g.moveTo(cx+d*R*0.3,cy-6); g.quadraticCurveTo(cx+d*R*1.1,cy-15,cx+d*r.w*0.42,cy-7); g.quadraticCurveTo(cx+d*r.w*0.45,cy,cx+d*r.w*0.42,cy+4); g.quadraticCurveTo(cx+d*R*0.9,cy+9,cx+d*R*0.3,cy+6); g.closePath(); g.fill(); g.stroke(); });
+    g.fillStyle=C.panel; g.strokeStyle=C.muted; g.lineWidth=1.3; g.beginPath(); g.arc(cx,cy,R,0,Math.PI*2); g.fill(); g.stroke(); g.strokeStyle=C.line; g.lineWidth=1; [0.33,0.66].forEach(f=>{ g.beginPath(); g.arc(cx,cy,R*f,0,Math.PI*2); g.stroke(); }); lline(g,[[cx-R,cy],[cx+R,cy]],C.line,1); lline(g,[[cx,cy-R],[cx,cy+R]],C.line,1); ltx(g,"0°",cx+R+9,cy-17,{s:9,m:true,c:C.muted}); ltx(g,"90°",cx,cy-R-9,{s:9,m:true,c:C.muted});
+    const rim=(a,c)=>ldot(g,cx+Math.cos(a*D2R)*R,cy-Math.sin(a*D2R)*R,4.5,c), lab=(a,b,t,c)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy); if(l<14) return; ltx(g,t,(a[0]+b[0])/2-dy/l*11,(a[1]+b[1])/2+dx/l*11,{s:13,w:700,m:true,c}); }; rim(st.a0,C.power); if(st.mt>0) rim(st.at,C.hyd);
+    const o=[cx,cy], u=P(st.ux,st.uy), e=P(st.ux+st.tx,st.uy+st.ty); larrow(g,cx,cy,u[0],u[1],C.power,2.8,10); if(st.mt>0){ larrow(g,u[0],u[1],e[0],e[1],C.hyd,2.4,9); larrow(g,cx,cy,e[0],e[1],C.ink,2.8,10); } lab(o,u,"U",C.power); if(st.mt>0){ lab(u,e,"T",C.hyd); const l=Math.hypot(e[0]-cx,e[1]-cy); if(l>20) ltx(g,"R",cx+(e[0]-cx)*0.62+(e[1]-cy)/l*11,cy+(e[1]-cy)*0.62-(e[0]-cx)/l*11,{s:13,w:700,m:true}); }
+    ltx(g,"المتبقي "+nf(st.res,0)+" g·mm",r.x+r.w*0.5,r.y+r.h*0.04,{s:14,w:700,rtl:true,c:st.ok?C.hyd:C.power}); ltx(g,"قوة تهز المحرك "+nf(st.F,0)+" N",r.x+r.w*0.5,r.y+r.h*0.125,{s:12,rtl:true}); ltx(g,st.ok?"ضمن حد المثال":"الوزن الأفضل "+nf(st.mid,0)+" g عند "+nf(st.aid,0)+"°",r.x+r.w*0.5,r.y+r.h*0.95,{s:13,w:700,rtl:true,c:st.ok?C.hyd:C.power}); },
+  plot(st){ return {x:[0,385],xt:[0,180,360],y:[0,(st.U0+st.mt*st.rt)*1.08],xl:"زاوية وزن الموازنة °",yl:"المتبقي g·mm",curves:[{f:a=>a>360?NaN:st.mtq(st.mt,a),c:"hyd",n:300}],hl:[{y:mnUL,c:"power",t:"حد المثال"}],dots:[{x:st.at,y:st.res,c:"ink"}]}; },
   ro(st){ return [["الخلل الابتدائي",nf(st.U0,0)+" g·mm"],["المتبقي",nf(st.res,0)+" g·mm"],["القوة الطاردة المتبقية",nf(st.F,0)+" N"],["قوة بلا موازنة",nf(st.F0,0)+" N"],["الحل الأمثل",nf(st.mid,0)+" g عند "+nf(st.aid,0)+"°"]]; },
   eq:["R = U + T   (جمع متجهات)","T = m_t r_t ∠ θ_t","F = R · 10⁻⁶ · ω²"],
-  note:["القياس الحقيقي يتم بمتحسسات اهتزاز وعلامة طور، ويُحسب الوزن والزاوية من استجابة عدة تشغيلات تجريبية. الحدود المقبولة في دليل المحرك.","إزالة الكتلة (حفر) أو إضافة وزن على الجهة الأخرى تعطي نتيجة متكافئة."],
+  note:["القياس الحقيقي والمحرك يعمل: حساس اهتزاز قرب المروحة، وعلامة على إحدى الريشتين تعطي الزاوية، وجهاز يحسب الوزن وموضعه. الخلل ونصف القطر وحد 500 g·mm هنا أمثلة، والحد المقبول من تعليمات صانع المروحة والجهاز.","لا تُبرد ريشة ولا تُثقب لتخفيفها: يُضاف وزن على الجهة الخفيفة. وقبل الموازنة تُفحص الريشتان وتتبعهما والمخروط، لأن ريشة منحنية أو مخروطاً يتمايل يسبب اهتزازاً لا يعالجه وزن."],
   quiz:[{q:"لموازنة خلل زاويته 40° نضع الوزن عند:",o:["220°","40°","90°"],a:0,why:"معاكس بزاوية 180°."},
         {q:"مضاعفة سرعة الدوران تضاعف قوة الخلل:",o:["أربع مرات","مرتين","لا تغيرها"],a:0,why:"F ∝ ω²."}],
-  show:{ar:"اعرض شفرات المروحة",fn:()=>lrnSel("eng_fan_blades")},
+  show:{ar:"اعرض المروحة والمخروط",c7:["propeller","spinner"]},
   ref:"الموضوع: موازنة الأجزاء الدوّارة (Rotor Balancing)."
 });
