@@ -142,8 +142,8 @@
      "Fuel column pressure (0.5 m)"
     ],
     [
-     "تدفق البداية هو استهلاك التطواف في جدول الدليل: 10.4 غالون في الساعة عند 8,000 قدم و2,700 دورة، أي 0.66 لتر في الدقيقة. أما قطر الخط وطوله ولزوجة البنزين وفرق الارتفاع 0.5 متر فأرقام مثال.",
-     "The starting flow is the cruise consumption in the manual's table: 10.4 gallons per hour at 8,000 ft and 2,700 RPM, which is 0.66 litres per minute. The bore and length of the line, the viscosity of the gasoline and the 0.5 metre height difference are example numbers."
+     "تدفق البداية هو استهلاك التطواف في جدول الدليل: 9.9 غالون في الساعة عند 6,000 قدم و2,600 دورة (73% من القدرة)، أي 0.62 لتر في الدقيقة. أما قطر الخط وطوله ولزوجة البنزين وفرق الارتفاع 0.5 متر فأرقام مثال.",
+     "The starting flow is the cruise consumption in the manual's table: 9.9 gallons per hour at 6,000 ft and 2,600 RPM (73% power), which is 0.62 litres per minute. The bore and length of the line, the viscosity of the gasoline and the 0.5 metre height difference are example numbers."
     ],
     [
      "الخط الحقيقي فيه منتقٍ ومصفاة وصمامات، وكل واحد منها يضيف فقداً لم نحسبه هنا. المصفاة المسدودة تشبه خطاً أضيق: يقل الضغط عند المضخة وقد يضعف التدفق. لذلك تُسحب عينة وقود من نقاط التصريف قبل الطيران.",
@@ -945,8 +945,8 @@
      "If the alternator fails in the air, the equipment is left on the battery alone. The Cessna's main battery is 24 volts with a capacity of 12.75 ampere-hours. The larger the current, the less the battery really gives, and Peukert's equation estimates it: t = H · (C / (I·H))ᵏ."
     ],
     [
-     "لهذا أول شيء تفعله هو تقليل الحمل: أطفئ كل ما لا تحتاجه، فيطول الزمن بنسبة أكبر من نسبة نقص التيار. والبرد يبطئ التفاعل الكيميائي فتنقص السعة المتاحة.",
-     "So the load has to come down early: switch off everything that you do not need, and the time grows by more than the current shrinks. Cold slows the chemical reaction, so less capacity is available."
+     "لهذا إذا لم يرجع المولّد بعد إجراء الإعادة من القائمة، قلّل الحمل فوراً: أطفئ كل ما لا تحتاجه، فيطول الزمن بنسبة أكبر من نسبة نقص التيار. والبرد يبطئ التفاعل الكيميائي فتنقص السعة المتاحة.",
+     "So if the checklist's reset steps do not bring the alternator back, cut the load at once: switch off everything that you do not need, and the time grows by more than the current shrinks. Cold slows the chemical reaction, so less capacity is available."
     ],
     [
      "سعة البطارية",

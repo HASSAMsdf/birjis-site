@@ -49,7 +49,7 @@ LK("asy",{
   ref:"الموضوع: خصائص وقود الطائرات (Aviation Fuel Properties)."
 });
 /* ---- 12 ---- */
-/* 26.5 gal usable in each tank, 6 lb per gallon; 10 gal/h: the cruise table (8,000 ft, 2,700 RPM: 10.4); 90 lb: the largest fuel imbalance allowed with the autopilot engaged (NAV III manual, supplement 3, page S3-14); 1.6 m from the centre line to the middle of a tank is an estimate (mass.fuel_y_m) */
+/* 26.5 gal usable in each tank, 6 lb per gallon; 10 gal/h: the cruise table (8,000 ft, 2,700 RPM: 10.4); 90 lb: the largest fuel imbalance allowed with the autopilot engaged (NAV III manual, supplement 3, page S3-15); 1.6 m from the centre line to the middle of a tank is an estimate (mass.fuel_y_m) */
 LK("asy",{
   ar:"توازن الوقود بين الجناحين", en:"Lateral fuel balance and crossfeed",
   alt:"السيسنا كما يراها من يقف خلفها: خزانان في الجناح العلوي وخطان ينزلان إلى منتقي الوقود ثم إلى المحرك، وخط يبين تغيّر فرق الوقود مع الزمن",
@@ -205,7 +205,7 @@ LK("asy",{
   ar:"تفريغ البطارية وزمن التشغيل الطارئ", en:"Battery discharge and emergency endurance",
   alt:"بطارية بخلايا تتفرغ تدريجياً ومنحنى زمن التشغيل مع تيار الحمل بمقياس لوغاريتمي مقابل حد 30 دقيقة",
   intro:["إذا تعطل المولّد في الجو تبقى الأجهزة على البطارية وحدها. بطارية السيسنا الرئيسية 24 فولت وسعتها 12.75 أمبير ساعة. كلما زاد التيار قلّ ما تعطيه البطارية فعلياً، وتقدّر ذلك معادلة بوكرت: t = H · (C / (I·H))ᵏ.",
-         "لهذا أول شيء تفعله هو تقليل الحمل: أطفئ كل ما لا تحتاجه، فيطول الزمن بنسبة أكبر من نسبة نقص التيار. والبرد يبطئ التفاعل الكيميائي فتنقص السعة المتاحة."],
+         "لهذا إذا لم يرجع المولّد بعد إجراء الإعادة من القائمة، قلّل الحمل فوراً: أطفئ كل ما لا تحتاجه، فيطول الزمن بنسبة أكبر من نسبة نقص التيار. والبرد يبطئ التفاعل الكيميائي فتنقص السعة المتاحة."],
   ctl:[{k:"C",ar:"سعة البطارية",min:5,max:30,step:0.25,v:12.75,f:v=>nf(v,2)+" Ah"},{k:"I",ar:"تيار الحمل",min:2,max:40,step:1,v:20,f:v=>nf(v,0)+" A"},{k:"kp",ar:"أس بوكرت",min:1,max:1.35,step:0.01,v:1.12,f:v=>nf(v,2)},{k:"Tc",ar:"حرارة البطارية",min:-20,max:40,step:1,v:20,f:v=>nf(v,0)+" °C"}],
   pre:[{ar:"لم تُطفئ شيئاً (مثال)",set:{C:12.75,I:30,Tc:20}},{ar:"الضروري فقط (مثال)",set:{C:12.75,I:10,Tc:20}},{ar:"الضروري فقط والبطارية باردة",set:{C:12.75,I:10,Tc:-15}}],
   calc(st){ st.ft=st.Tc>=20?1:Math.max(0.4,1-0.008*(20-st.Tc)); st.Ce=st.C*st.ft; st.tf=I=>60*Math.pow(st.Ce/I,st.kp); st.te=st.tf(st.I); st.ok=st.te>=30; st.th=st.tf(st.I/2)/st.te; },

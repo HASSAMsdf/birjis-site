@@ -713,8 +713,8 @@
      "The Cessna climbing: 74 knots indicated"
     ],
     [
-     "السيسنا بالتطواف: 118 عقدة حقيقية",
-     "The Cessna cruising: 118 knots true"
+     "السيسنا بالتطواف: 115 عقدة حقيقية",
+     "The Cessna cruising: 115 knots true"
     ],
     [
      "الهواء يدفع المروحة",
@@ -808,6 +808,10 @@
      "90 knots, 15-knot tailwind"
     ],
     [
+     "زمن الساق الخارجية (من نهاية الدوران)",
+     "Outbound leg time (from the end of the turn)"
+    ],
+    [
      "بالمعادلة المختصرة (بلا ريح الدوران)",
      "By the short formula (no wind in the turns)"
     ],
@@ -816,8 +820,8 @@
      "In the equations W is the headwind on the inbound leg, t_out the time of the outbound leg, and t_short the same time by the short formula."
     ],
     [
-     "المعادلة المختصرة تهمل الريح أثناء الدوران. كل نصف دورة ياخذ دقيقة، وريح 15 عقدة تدفع الطائرة بيها ربع ميل بحري. بسرعة 90 عقدة يطلع الزمن الصحيح 26 ثانية، والمختصرة تعطي 43.",
-     "The short formula leaves out the wind during the turns. Each half turn takes a minute, in which a 15-knot wind moves the aircraft a quarter of a nautical mile. At 90 knots the right time comes to 26 seconds, while the short formula gives 43."
+     "المعادلة المختصرة تهمل الريح أثناء الدوران. كل نصف دورة ياخذ دقيقة، وريح 15 عقدة تدفع الطائرة بيها ربع ميل بحري. بسرعة 90 عقدة يطلع الزمن بهذا الحساب 26 ثانية، والمختصرة تعطي 43. والـ26 محسوبة من نهاية الدوران: إذا بدأت التوقيت بمحاذاة نقطة الانتظار، مثل ما يقول دليل الطيارين الأمريكي AIM، يصير حوالي 35 ثانية.",
+     "The short formula leaves out the wind during the turns. Each half turn takes a minute, in which a 15-knot wind moves the aircraft a quarter of a nautical mile. At 90 knots this calculation gives 26 seconds, while the short formula gives 43. The 26 is counted from the end of the turn: if you start the clock abeam the holding fix, as the US Aeronautical Information Manual (AIM) says, it becomes about 35 seconds."
     ],
     [
      "بالتطبيق يطير الطيار أول ساق خارجية دقيقة واحدة، ويقيس الداخلية، ثم يعدّل الخارجية بالدورة التالية.",
@@ -828,8 +832,8 @@
      "Above 14,000 ft the leg is a minute and a half, but the Cessna 172S's service ceiling is 14,000 ft, so its leg stays one minute. And the maximum holding speed (200 knots indicated up to 6,000 ft) is above every speed the Cessna flies."
     ],
     [
-     "دليل السيسنا ما يحدد سرعة للانتظار، و90 عقدة هنا مثال. وبهذه السرعات ما توصل إلى ميل 25° إلا إذا صغّرت «أقصى ميل».",
-     "The Cessna's manual gives no holding speed; the 90 knots here is an example. And at these speeds you do not reach 25° of bank unless you lower “Maximum bank”."
+     "دليل السيسنا ما يحدد سرعة للانتظار، و90 عقدة هنا مثال. وبهذه السرعات ما يحتاج الدوران ميل 25° أبداً: أكثر شي حوالي 21° بسرعة 140 عقدة. وإذا صغّرت «أقصى ميل» تحت الميل المطلوب يصير الدوران أبطأ من 3° بالثانية.",
+     "The Cessna's manual gives no holding speed; the 90 knots here is an example. And at these speeds the turn never needs 25° of bank: about 21° at most, at 140 knots. If you lower “Maximum bank” below the bank needed, the turn becomes slower than 3° per second."
     ],
     [
      "طائرة سريعة (250 عقدة مثلاً) لا تستطيع بنمط الانتظار الدوران بمعدل 3°/s لأن:",
@@ -962,8 +966,8 @@
      "An example from the cruise table of the Cessna 172S manual, at 6,000 ft. With no wind it burns 7.1 gallons per 100 nautical miles at 94 knots and 8.3 at 119. Against a 30-knot wind, 101 knots becomes the cheapest of these three: 10.4 gallons, against 10.5 at 94 knots and 11.1 at 119."
     ],
     [
-     "المختبر تقدير على 6,000 قدم بجو قياسي: حسبنا القدرة من سحب الطائرة، وضبطنا صرف الوقود على نفس جدول التطواف. الدليل ما يذكر سرعة لأفضل مدى. وتحت 42% من القدرة ما بالجدول أرقام، فالمختبر يمدّ الخط.",
-     "The lab is an estimate at 6,000 ft on a standard day: we worked out the power from the aircraft's drag and fitted the fuel flow to that same cruise table. The manual gives no speed for best range. And below 42% power the table has no numbers, so the lab extends the line."
+     "المختبر تقدير على 6,000 قدم بجو قياسي: حسبنا القدرة من سحب الطائرة، وضبطنا صرف الوقود على نفس جدول التطواف. الدليل ما يذكر سرعة لأفضل مدى. وتحت 42% من القدرة ما بالجدول أرقام للجو القياسي، فالمختبر يمدّ الخط.",
+     "The lab is an estimate at 6,000 ft on a standard day: we worked out the power from the aircraft's drag and fitted the fuel flow to that same cruise table. The manual gives no speed for best range. And below 42% power the table has no numbers for a standard day, so the lab extends the line."
     ],
     [
      "الريح أهم من السرعة: ضد 30 عقدة يزيد الوقود لنفس المسافة حوالي 45% حتى لو طرت بأفضل سرعة. احسب هذا قبل الرحلة واترك احتياطاً.",
