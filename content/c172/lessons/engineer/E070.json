@@ -62,6 +62,35 @@
    "text_en": "The baffles are aluminum sheets mounted on the engine around the cylinders. Between and below the cylinders are small baffles that force the air to wrap around the barrel and the head, so it does not pass straight through the space between them. A single missing or broken baffle raises the temperature of one particular cylinder.\n\nOn the upper edges of the baffles are flexible strips, the baffle seals, that close the gap between the baffle and the cowling. The seal must bend toward the high-pressure side, that is, into the area above the cylinders, so the air presses it against the cowling and makes it seal better. If it bends outward, the air pushes it away from the cowling and opens the gap. This happens most often when the upper cowling is reinstalled in a hurry."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "cooling_baffles",
+   "caption": "الهواء المحبوس يبرّد، والهواء المتسرب لا يبرّد",
+   "caption_en": "Trapped air cools; leaking air does not",
+   "steps": [
+    {
+     "at": 0,
+     "text": "يدخل الهواء من فتحتي الغطاء الأماميتين، فتحبسه الحواجز وموانعها فوق الأسطوانات ويرتفع ضغطه هناك.",
+     "text_en": "Air enters through the two front openings of the cowling; the baffles and their seals trap it above the cylinders, and its pressure rises there."
+    },
+    {
+     "at": 0.22,
+     "text": "فرق الضغط يدفع الهواء إلى أسفل عبر الزعانف، والحواجز بين الأسطوانات تلفّه حولها، ثم يخرج من أسفل مؤخرة الغطاء.",
+     "text_en": "The pressure difference pushes the air down through the fins; the baffles between the cylinders wrap it around them, and it leaves at the bottom rear of the cowling."
+    },
+    {
+     "at": 0.46,
+     "text": "المانع المنثني نحو الضغط العالي يضغطه الهواء على الغطاء، فيزيد إحكامه.",
+     "text_en": "A seal bent toward the high pressure is pressed against the cowling by the air, so it seals better."
+    },
+    {
+     "at": 0.7,
+     "text": "وإن انثنى إلى الخارج دفعه الهواء بعيداً عن الغطاء: يتسرب الهواء من الفجوة وترتفع حرارة الأسطوانة القريبة.",
+     "text_en": "If it is bent outward, the air pushes it away from the cowling: air leaks through the gap, and the nearby cylinder runs hotter."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الغطاء",
    "heading_en": "The cowling",

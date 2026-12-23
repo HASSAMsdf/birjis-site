@@ -57,6 +57,43 @@
    "text_en": "The pressure drop at the venturi and the evaporation of the fuel cool the air a great deal, so carburetor icing can form in humid air even with a moderate outside temperature, as the seventh chapter of the PHAK explains. The remedy is carburetor heat: a knob near the throttle that switches the induction air to air heated around the exhaust. The 172S has no carburetor; instead it has an alternate air door that opens if the filter becomes blocked.\n\nFor the engineer this means additional items: the carburetor heat air box and its door, the cable travel so the door closes and opens fully, the heat shroud around the exhaust, and the condition of the filter, because heated air does not normally pass through the filter. The carburetor itself needs to be inspected for leaks, for its security and for the condition of its connections, and it is maintained according to its manufacturer's instructions."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "gravity_carburetor",
+   "caption": "من مضختين إلى الجاذبية والمكربن",
+   "caption_en": "From two pumps to gravity and a carburetor",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "في 172S مضختان، واحدة يديرها المحرك وأخرى كهربائية إضافية، تعطيان نظام الحقن وقوداً تحت ضغط.",
+     "text_en": "The 172S has two pumps, one driven by the engine and an electric auxiliary one, which give the injection system fuel under pressure."
+    },
+    {
+     "at": 0.2,
+     "show": 0.38,
+     "text": "في 172N/P لا توجد مضختان: ينزل الوقود بالجاذبية من خزاني الجناحين إلى مكربن تحت المحرك.",
+     "text_en": "The 172N/P has neither pump: the fuel comes down by gravity from the two wing tanks to a carburetor under the engine."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "العوامة تحفظ مستوى الوقود، والاختناق يخفض ضغط الهواء فيسحب الوقود من الفوهة.",
+     "text_en": "The float keeps the fuel level, and the venturi lowers the air pressure and so draws the fuel from the nozzle."
+    },
+    {
+     "at": 0.6,
+     "text": "في الهواء الرطب يبرد المجرى عند الاختناق، فيتكون الجليد ويضيق الطريق على الخليط.",
+     "text_en": "In humid air the passage gets cold at the venturi, so ice forms and narrows the way for the mixture."
+    },
+    {
+     "at": 0.8,
+     "text": "تسحب تسخين المكربن فتتحول البوابة: يدخل هواء مسخّن حول العادم، لا يمر بالمرشح، ويذيب الجليد.",
+     "text_en": "You pull carburetor heat and the door changes over: air heated around the exhaust comes in, without passing through the filter, and melts the ice."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: أجزاء الحقن والمضخات وباب الهواء البديل في 172S، وهي ما لا تجده في 172N/P",
    "label_en": "Show on the airplane: the injection parts, the pumps and the alternate air door of the 172S, which you will not find on the 172N/P",

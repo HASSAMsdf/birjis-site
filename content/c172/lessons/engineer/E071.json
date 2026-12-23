@@ -92,6 +92,37 @@
    "text_en": "Roughness on one magneto only: usually a fouled spark plug (ATA 74) or an ignition lead on the side that magneto feeds. An exhaust gas temperature that drops in one particular cylinder points you to it. The leaning procedure the airplane's manual describes may clear lead deposits; otherwise the spark plugs are removed, cleaned and inspected.\n\nNo drop at all when a magneto is selected: its ground lead (P-lead) may be broken, so it is a hot (ungrounded) magneto that can still fire with the switch OFF. No one touches the propeller until it is repaired.\n\nA rough idle that improves at higher RPM: it may be an air leak in the induction system that leans the mixture at idle, or a partly clogged injector nozzle that runs one cylinder lean, so its exhaust gas temperature rises.\n\nLow static RPM: check the air filter and the alternate air door, both magnetos, and the condition of the cylinders with a compression test as in lesson E067."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "runup_faults",
+   "caption": "ماذا يقول لك هبوط الدورات؟",
+   "caption_en": "What the RPM drop tells you",
+   "steps": [
+    {
+     "at": 0,
+     "text": "المفتاح على BOTH: يشعل المغناطيسان معاً، ولكل واحد منهما شمعة في كل أسطوانة.",
+     "text_en": "The switch is on BOTH: the two magnetos fire together, and each one has a spark plug in every cylinder."
+    },
+    {
+     "at": 0.19,
+     "show": 0.38,
+     "text": "تختار R فيُؤرَّض المغناطيس الأيسر ويعمل الأيمن وحده: هبوط قليل ضمن حد دليل الطائرة أمر طبيعي.",
+     "text_en": "You select R: the left magneto is grounded and the right one works alone. A small drop, within the limit in the airplane's manual, is normal."
+    },
+    {
+     "at": 0.44,
+     "show": 0.66,
+     "text": "تختار L فيهبط المحرك كثيراً ويخشن: شمعة متسخة على جهة الأيسر، والأسطوانة التي تهبط حرارة عادمها تدلك عليها.",
+     "text_en": "You select L and the engine drops a lot and runs rough: a fouled plug on the left magneto's side, and the cylinder whose exhaust gas temperature drops points you to it."
+    },
+    {
+     "at": 0.75,
+     "text": "عطل آخر: تختار R ولا تهبط الدورات إطلاقاً، لأن السلك الأرضي للأيسر مقطوع فبقي يشعل. لا يلمس أحد المروحة حتى يُصلح.",
+     "text_en": "Another fault: you select R and the RPM does not drop at all, because the left magneto's ground lead is broken and it keeps firing. No one touches the propeller until it is repaired."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: أنظمة الإشعال والوقود والسحب التي يقسّم إليها التشخيص",
    "label_en": "Show on the airplane: the ignition, fuel and induction systems into which troubleshooting divides the engine",

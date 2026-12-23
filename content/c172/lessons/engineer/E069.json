@@ -49,6 +49,38 @@
    "text_en": "Many Lycoming opposed engines use a Dynafocal mount (ATA 71): the isolators are installed at an angle, so that their axes meet approximately at the engine's center of gravity. The engine then vibrates about its center of gravity, and less vibration reaches the structure. That is why the orientation of each isolator and the order of its parts matter at installation: an isolator installed upside down or in the wrong place changes the behavior of the whole engine. The type of mount on your airplane and the arrangement of its isolators come from the Maintenance Manual and the parts catalog."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "engine_mount",
+   "caption": "كيف تحمل القاعدة المحرك وتعزل اهتزازه؟",
+   "caption_en": "How the mount carries the engine and isolates its vibration",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تحمل القاعدة وزن المحرك، وعبرها تمر قوة الدفع ورد فعل العزم الذي يحاول تدوير الطائرة عكس المروحة.",
+     "text_en": "The mount carries the engine's weight, and through it pass the thrust and the torque reaction that tries to roll the airplane opposite to the propeller."
+    },
+    {
+     "at": 0.24,
+     "show": 0.4,
+     "text": "لا يُربط المحرك بالأنابيب مباشرة: بينهما عوازل اهتزاز، كل عازل مطاط مربوط بأجزاء معدنية يسمح بحركة صغيرة.",
+     "text_en": "The engine is not attached to the tubes directly: between them are vibration isolators, each one rubber bonded to metal parts that allows a small movement."
+    },
+    {
+     "at": 0.46,
+     "show": 0.64,
+     "text": "في القاعدة ديناميكية البؤرة تلتقي محاور العوازل تقريباً عند مركز ثقل المحرك، فيهتز حوله ويصل إلى الهيكل اهتزاز أقل.",
+     "text_en": "In the Dynafocal mount the axes of the isolators meet approximately at the engine's center of gravity, so it vibrates about it and less vibration reaches the structure."
+    },
+    {
+     "at": 0.75,
+     "text": "حين تهبط العوازل ينزل المحرك ويميل: يضيق الفراغ خلف مخروط المروحة من الأسفل، ويلامس العادم فتحة الغطاء. الميل هنا مكبّر للتوضيح.",
+     "text_en": "When the isolators sag, the engine drops and tilts: the gap behind the spinner narrows at the bottom, and the exhaust touches the cowling opening. The tilt here is enlarged to make it clear."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: قاعدة المحرك بين الجدار الناري والمحرك",
    "label_en": "Show on the airplane: the engine mount between the firewall and the engine",
