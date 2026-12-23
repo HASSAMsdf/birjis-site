@@ -99,6 +99,15 @@ function lcessna(g,s,C){
   g.fillStyle=mixC(C.panel,C.struct,0.45); g.beginPath(); g.ellipse(X(7.02),Y(0.98),0.63*k,0.045*k,0,0,Math.PI*2); g.fill(); g.stroke();
   g.save(); g.globalAlpha=0.45; g.fillStyle=C.muted; g.beginPath(); g.ellipse(X(0.36),Y(1.37),0.05*k,0.965*k,0,0,Math.PI*2); g.fill(); g.restore();
 }
+/* the Cessna from above, nose along +x turned by ang (radians), overall length s px (metres from the same measured rows: fuselage.plan_half_width, wing, tail) */
+function ltopc(g,x,y,s,ang,C){
+  const k=s/8.28, X=v=>(3.0-v)*k, Y=v=>v*k, poly=(P,f)=>{ g.fillStyle=f; g.beginPath(); P.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1]))); P.slice().reverse().forEach(p=>g.lineTo(X(p[0]),Y(-p[1]))); g.closePath(); g.fill(); g.stroke(); };
+  g.save(); g.translate(x,y); g.rotate(ang); g.strokeStyle=C.ink; g.lineWidth=1.1; g.lineJoin="round";
+  poly([[6.55,0],[6.75,0.3],[6.95,1.7],[7.7,1.7],[7.75,0]],mixC(C.panel,C.struct,0.5));
+  poly([[0.1,0],[0.5,0.41],[1.33,0.525],[2.0,0.555],[3.4,0.555],[4.63,0.405],[5.88,0.26],[7.13,0.1],[8.1,0.05],[8.1,0]],mixC(C.panel,C.struct,0.3));
+  poly([[2.0,0],[2.0,2.6],[2.11,5.45],[3.24,5.45],[3.63,2.6],[3.63,0]],mixC(C.panel,C.struct,0.6));
+  g.beginPath(); g.moveTo(X(0.36),Y(-0.96)); g.lineTo(X(0.36),Y(0.96)); g.stroke(); g.restore();
+}
 /* side view of an airliner (the Cessna above while the Cessna is the aircraft), nose to the left, length 1 in local units; pitch in degrees (nose up positive) */
 function lplane(g,cx,cy,s,pitch,C,o){
   o=o||{}; g.save(); g.translate(cx,cy); if(o.flip) g.scale(-1,1); g.rotate(pitch*D2R); g.scale(s,s); g.lineWidth=1.4/s;

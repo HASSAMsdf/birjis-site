@@ -500,27 +500,32 @@
   "aaf:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Flap slider 0..40 to 0..30 in 10 degree steps (flaps.settings, flaps.max), default device 'slotted' marked as the 172's. Replace the A380/737 Fowler note. Label the slat toggle 'not on the 172' and point the 3D button at the flaps only. Compare the stall-speed cut with speed.vs_kcas_flaps0 / _flaps30 (53 to 48 KCAS, facts.d) or speed.arc_green / speed.arc_white. NO FACT: the 172's CLmax and flap type as a key."
+   "work": "Flap slider 0..40 to 0..30 in 10 degree steps (flaps.settings, flaps.max), default device 'slotted' marked as the 172's. Replace the A380/737 Fowler note. Label the slat toggle 'not on the 172' and point the 3D button at the flaps only. Compare the stall-speed cut with speed.vs_kcas_flaps0 / _flaps30 (53 to 48 KCAS, facts.d) or speed.arc_green / speed.arc_white. NO FACT: the 172's CLmax and flap type as a key.",
+   "done": true
   },
   "aaf:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace the jet thrust law (1-0.45M) and the T0 of lac() with propeller power P_A = eta x BHP falling with density (engine.power, phak.prop_efficiency_range). Weight as a share of weight.max_takeoff_landing; C_D0 slider about 0.025..0.04; altitude axis to about 5 km, drop 'time to 10 km'. Check against perf.roc_sl (730 ft/min), perf.service_ceiling (14000 ft), speed.vy_sl, speed.vy_10000. Replace quiz 2 (step climb) and the pressurisation/buffet note. NO FACT: C_D0 and Oswald e (only game values in data/c172s-training-values.json)."
+   "work": "Replace the jet thrust law (1-0.45M) and the T0 of lac() with propeller power P_A = eta x BHP falling with density (engine.power, phak.prop_efficiency_range). Weight as a share of weight.max_takeoff_landing; C_D0 slider about 0.025..0.04; altitude axis to about 5 km, drop 'time to 10 km'. Check against perf.roc_sl (730 ft/min), perf.service_ceiling (14000 ft), speed.vy_sl, speed.vy_10000. Replace quiz 2 (step climb) and the pressurisation/buffet note. NO FACT: C_D0 and Oswald e (only game values in data/c172s-training-values.json).",
+   "done": true
   },
   "aaf:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "The readout 'actual height for A380' comes from lac(), which has no c172 entry and falls back to A380: add one (dim.c172_span or dim.wingspan, dim.wing_area). The high wing never gets to h/b 0.03: on its wheels it is about 0.18 (wing.chord_line_h 1.93 m, training-values only), so start the slider near 0.15 or mark that point. Tie floating to speed.approach_flaps30. Keep the ekranoplan note as a comparison. NO FACT: wing height above ground."
+   "work": "The readout 'actual height for A380' comes from lac(), which has no c172 entry and falls back to A380: add one (dim.c172_span or dim.wingspan, dim.wing_area). The high wing never gets to h/b 0.03: on its wheels it is about 0.18 (wing.chord_line_h 1.93 m, training-values only), so start the slider near 0.15 or mark that point. Tie floating to speed.approach_flaps30. Keep the ekranoplan note as a comparison. NO FACT: wing height above ground.",
+   "done": true
   },
   "aaf:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Make the 172 the Light follower and highlight its bar. Neutralise preset names (A380, 777, 737-800) to Super / Heavy / Medium. Light preset becomes the 172: weight.max_takeoff_landing (1.157 t), dim.c172_span, speed.approach_flaps30; lower slider minimums to 1 t and 25 m/s. Can add wake.low_approach_interval (P067). NO FACT: the ICAO separation miles and the 136 t limit; also verify Super to Heavy, 6 NM in the code (I recall a newer ICAO table with 5 NM, not checked)."
+   "work": "Make the 172 the Light follower and highlight its bar. Neutralise preset names (A380, 777, 737-800) to Super / Heavy / Medium. Light preset becomes the 172: weight.max_takeoff_landing (1.157 t), dim.c172_span, speed.approach_flaps30; lower slider minimums to 1 t and 25 m/s. Can add wake.low_approach_interval (P067). NO FACT: the ICAO separation miles and the 136 t limit; also verify Super to Heavy, 6 NM in the code (I recall a newer ICAO table with 5 NM, not checked).",
+   "done": true
   },
   "aaf:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Large rewrite: SAR = V / fuel flow, shown as NM per gallon; for a propeller best range is at maximum L/D, not maximum V/D. Drop Mach, Mdd and the compressibility term. Altitude slider 2000..12000 ft, mass up to weight.max_takeoff_landing. Example: perf.cruise_8000_2700_ktas / _gph (124 KTAS, 10.4 gal/hr), perf.cruise_10000_2700_ktas / _gph, and perf.range against perf.range_45pct (518 and 638 NM). Replace quiz 2 and the step-climb note. NO FACT: drag polar."
+   "work": "Large rewrite: SAR = V / fuel flow, shown as NM per gallon; for a propeller best range is at maximum L/D, not maximum V/D. Drop Mach, Mdd and the compressibility term. Altitude slider 2000..12000 ft, mass up to weight.max_takeoff_landing. Example: perf.cruise_8000_2700_ktas / _gph (124 KTAS, 10.4 gal/hr), perf.cruise_10000_2700_ktas / _gph, and perf.range against perf.range_45pct (518 and 638 NM). Replace quiz 2 and the step-climb note. NO FACT: drag polar.",
+   "done": true
   },
   "aaf:6": {
    "cls": "hide",
@@ -537,7 +542,8 @@
   "aaf:9": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Remove 'leading edges heated by engine bleed air': the 172 has no wing anti-ice, only pitot heat (cb.pitot_heat) and windshield defrost, and known icing is prohibited (POH, stated in existing 172 lessons). Change the 'anti-ice on' toggle to 'frost removed before flight'. Point the 3D button from slats to the wing leading edge. Turn the percentage into knots from speed.vs_kcas_flaps0. NO FACT: the sandpaper-roughness 20-30% figure has no key."
+   "work": "Remove 'leading edges heated by engine bleed air': the 172 has no wing anti-ice, only pitot heat (cb.pitot_heat) and windshield defrost, and known icing is prohibited (POH, stated in existing 172 lessons). Change the 'anti-ice on' toggle to 'frost removed before flight'. Point the 3D button from slats to the wing leading edge. Turn the percentage into knots from speed.vs_kcas_flaps0. NO FACT: the sandpaper-roughness 20-30% figure has no key.",
+   "done": true
   },
   "aaf:10": {
    "cls": "hide",
@@ -550,12 +556,14 @@
   "aaf:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Pressure slider 30..230 to 20..60 with default tire.main_pressure (38 psi gives about 55 kt spinning, 47 kt locked); presets main 38, nose tire.nose_pressure (45 psi), under-inflated 25. Ground-speed slider 20..80. Quiz 2 (737 at 200 psi) becomes a 38 psi tyre, about 55 kt. Point out that this is just below speed.approach_flaps30."
+   "work": "Pressure slider 30..230 to 20..60 with default tire.main_pressure (38 psi gives about 55 kt spinning, 47 kt locked); presets main 38, nose tire.nose_pressure (45 psi), under-inflated 25. Ground-speed slider 20..80. Quiz 2 (737 at 200 psi) becomes a 38 psi tyre, about 55 kt. Point out that this is just below speed.approach_flaps30.",
+   "done": true
   },
   "aaf:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Mass from weight.max_takeoff_landing (1.157 t), speed slider 20..70 kt with default speed.rotate_normal (55 KIAS), 2 brakes, steel discs instead of carbon. Energy is about 0.46 MJ. Remove the 737 and A380 presets, replace quiz 2 (fuse plugs) and use lower speeds in quiz 1; add perf.ldg_ground_roll. NO FACT: brake disc mass and steel specific heat, so without a source show energy only, not temperature."
+   "work": "Mass from weight.max_takeoff_landing (1.157 t), speed slider 20..70 kt with default speed.rotate_normal (55 KIAS), 2 brakes, steel discs instead of carbon. Energy is about 0.46 MJ. Remove the 737 and A380 presets, replace quiz 2 (fuse plugs) and use lower speeds in quiz 1; add perf.ldg_ground_roll. NO FACT: brake disc mass and steel specific heat, so without a source show energy only, not temperature.",
+   "done": true
   },
   "aaf:14": {
    "cls": "hide",
@@ -564,7 +572,8 @@
   "aaf:15": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace 'larger, slower fans' by propeller tip speed (prop.diameter, engine.power_rpm) and lower climb rpm. Distance default at pattern height (pattern.altitude_typical, 1000 ft). Reduce the source slider 90..130 dB (default 115 is a jet). NO FACT: the 172S noise level (the certificated figure printed in its handbook) must be sourced; until then keep the source level generic."
+   "work": "Replace 'larger, slower fans' by propeller tip speed (prop.diameter, engine.power_rpm) and lower climb rpm. Distance default at pattern height (pattern.altitude_typical, 1000 ft). Reduce the source slider 90..130 dB (default 115 is a jet). NO FACT: the 172S noise level (the certificated figure printed in its handbook) must be sourced; until then keep the source level generic.",
+   "done": true
   },
   "ast:0": {
    "cls": "hide",

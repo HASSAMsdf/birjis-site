@@ -1,0 +1,639 @@
+{
+ "lessons": {
+  "aaf:1": {
+   "en": [
+    [
+     "الجناح المصمم للتطواف السريع لا يعطي رفعاً كافياً للهبوط البطيء. الحل: أجزاء متحركة تغيّر شكله. القلابات الخلفية تزيد الانحناء (وبعضها المساحة)، فيرتفع منحنى الرفع كله. قلابات السيسنا 172S مشقوقة بشق واحد، ومواضعها 10° و20° و30°.",
+     "A wing designed for fast cruise does not give enough lift for a slow landing. The answer: moving parts that change its shape. Trailing-edge flaps increase the camber (and some of them the area), so the whole lift curve moves up. The Cessna 172S has single-slot flaps with settings of 10°, 20° and 30°."
+    ],
+    [
+     "الشرائح الأمامية (Slats) تفتح شقاً يمر منه هواء سريع فوق السطح العلوي، فتؤخر الانهيار لزاوية أكبر. السيسنا ليس فيها شرائح، والزر هنا للمقارنة. اختر نوع القلاب وقارن المنحنى الجديد بالمنحنى الأصلي المنقّط.",
+     "Slats open a slot that lets fast air over the upper surface, which delays the stall to a larger angle. The Cessna has no slats; the switch here is for comparison. Choose a flap type and compare the new curve with the original dotted one."
+    ],
+    [
+     "قلابات السيسنا 30° تخفض سرعة الانهيار المصحّحة من 53 إلى 48 عقدة بالوزن الأقصى. قلاب فاولر ينزلق للخلف على سكك ثم ينحني للأسفل، فيزيد مساحة الجناح أيضاً، وهو شائع في الطائرات الكبيرة.",
+     "The Cessna's 30° flaps lower the calibrated stall speed from 53 to 48 knots at maximum weight. A Fowler flap slides back on tracks and then deflects down, so it also increases the wing area; it is common on large aircraft."
+    ],
+    [
+     "أقصى معامل رفع للسيسنا هنا محسوب من سرعات الانهيار المنشورة لوضع بلا قلابات ولـ30°، وقيمة 20° تقديرية بينها. شكل المنحنى والأجهزة الأخرى نماذج للتوضيح، وسرعة الانهيار المعروضة لها افتراضية.",
+     "The Cessna's maximum lift coefficient here is computed from the published stall speeds without flaps and at 30°, and the 20° value is an estimate between them. The shape of the curve and the other devices are models for illustration, and the stall speed shown for them is hypothetical."
+    ],
+    [
+     "شرائح أمامية (ليست في السيسنا)",
+     "Leading-edge slats (not on the Cessna)"
+    ],
+    [
+     "قلاب مشقوق (السيسنا)",
+     "Slotted flap (Cessna)"
+    ],
+    [
+     "بدون قلاب + شرائح",
+     "No flap + slats"
+    ],
+    [
+     "قلاب بسيط + شرائح",
+     "Plain flap + slats"
+    ],
+    [
+     "قلاب فاولر + شرائح",
+     "Fowler flap + slats"
+    ],
+    [
+     "قلاب مشقوق (السيسنا) + شرائح",
+     "Slotted flap (Cessna) + slats"
+    ],
+    [
+     "سرعة الانهيار المصحّحة بالوزن الأقصى",
+     "Calibrated stall speed at maximum weight"
+    ],
+    [
+     "اعرض القلابات على الطائرة",
+     "Show the flaps on the aircraft"
+    ],
+    [
+     "القلاب المشقوق والمتعدد الشقوق يمرّر هواءً سريعاً من تحت الجناح للسطح العلوي للقلاب فيؤخر انفصاله.",
+     "A slotted or multi-slotted flap lets fast air pass from below the wing to the upper surface of the flap, which delays its separation."
+    ]
+   ],
+   "pat": [
+    [
+     "{0} (بدون قلاب 1.54)",
+     "{0} (1.54 without flaps)"
+    ]
+   ],
+   "old": [
+    "الجناح المصمم للتطواف السريع لا يعطي رفعاً كافياً للهبوط البطيء. الحل: أجزاء متحركة تغيّر شكله. القلابات الخلفية تزيد الانحناء (وبعضها المساحة)، فيرتفع منحنى الرفع كله.",
+    "الشرائح الأمامية (Slats) تفتح شقاً يمر منه هواء سريع فوق السطح العلوي، فتؤخر الانهيار لزاوية أكبر. اختر نوع القلاب وقارن المنحنى الجديد بالمنحنى الأصلي المنقّط.",
+    "القلاب المشقوق والمتعدد الشقوق يمرّر هواءً سريعاً من تحت الجناح للسطح العلوي للقلاب فيمنع انفصاله.",
+    "قلابات فاولر في A380 و737 تنزلق للخلف وتنزل معاً، لذلك ترى «سكك» القلابات تحت الجناح.",
+    "القيم هنا نموذجية للتوضيح؛ الأرقام الدقيقة تأتي من اختبارات النفق والطيران."
+   ]
+  },
+  "aaf:2": {
+   "en": [
+    [
+     "معدل الصعود = (الدفع − السحب) × السرعة ÷ الوزن، أي «القدرة الزائدة» لكل وحدة وزن. مع الارتفاع تقل قدرة محرك السيسنا لأن الهواء أخف، بينما تزيد القدرة المطلوبة قليلاً، فيقل معدل الصعود حتى يصير صفراً عند «السقف المطلق».",
+     "Rate of climb = (thrust − drag) × speed ÷ weight, the “excess power” per unit of weight. With altitude the Cessna's engine gives less power because the air is thinner, while the power required grows slightly, so the rate of climb falls until it is zero at the “absolute ceiling”."
+    ],
+    [
+     "«السقف العملي» هو الارتفاع اللي يبقى فيه معدل الصعود 100 قدم/دقيقة. الصعود يبطئ كثيراً مع الارتفاع: في جدول الدليل تصل السيسنا إلى 6,000 قدم في حوالي 10 دقائق، وتحتاج 10 دقائق ثانية للأربعة آلاف قدم التالية.",
+     "The “service ceiling” is the altitude where the rate of climb is still 100 ft/min. The climb slows a lot with altitude: in the manual's table the Cessna reaches 6,000 ft in about 10 minutes, and needs another 10 minutes for the next four thousand feet."
+    ],
+    [
+     "بالوزن الأقصى والجو القياسي يعطي الدليل 730 قدم/دقيقة عند سطح البحر (بسرعة 74 عقدة مؤشرة) وسقفاً عملياً 14,000 قدم. المختبر تقدير مضبوط على جدول الصعود، فلا تخطط به رحلة. والدليل يعطي أرقام الصعود لوزن 2,550 رطلاً فقط؛ ما يظهر لوزن أخف حساب نظري، وقد يعطي سقفاً أعلى من المنشور.",
+     "At maximum weight on a standard day the manual gives 730 ft/min at sea level (at 74 knots indicated) and a service ceiling of 14,000 ft. The lab is an estimate fitted to the climb table, so do not plan a flight with it. The manual gives climb figures only for 2,550 lb; what the lab shows for a lighter weight is a calculation, and it can give a ceiling above the published one."
+    ],
+    [
+     "الحر يقلل الصعود: في جدول الدليل عند 8,000 قدم ارتفاع ضغطي بالوزن الأقصى، المعدل 405 قدم/دقيقة عند 0 °C و285 عند 40 °C.",
+     "Heat reduces the climb: in the manual's table at 8,000 ft pressure altitude and maximum weight the rate is 405 ft/min at 0 °C and 285 at 40 °C."
+    ],
+    [
+     "القدرة المتاحة هنا نموذج بسيط: قدرة المحرك تقل مع نسبة الكثافة σ، وكفاءة المروحة الثابتة الخطوة تزيد مع السرعة حتى سرعة التطواف.",
+     "The power available here is a simple model: engine power falls with the density ratio σ, and the efficiency of the fixed-pitch propeller rises with speed up to cruise speed."
+    ],
+    [
+     "لماذا تصعد السيسنا أسرع وتصل أعلى عندما تكون أخف؟",
+     "Why does the Cessna climb faster and higher when it is lighter?"
+    ],
+    [
+     "لأنها تحتاج قدرة أقل، فتبقى قدرة زائدة أكبر لكل وحدة وزن",
+     "Because it needs less power, so more excess power is left per unit of weight"
+    ],
+    [
+     "الوزن الأقل يقلل السحب المستحث فتقل القدرة المطلوبة، والقدرة الزائدة تُقسم على وزن أصغر: معدل الصعود يزيد والسقف يرتفع.",
+     "Less weight means less induced drag and less power required, and the excess power is divided by a smaller weight: the rate of climb grows and the ceiling rises."
+    ],
+    [
+     "قدرة المحرك المستخدمة",
+     "Engine power used"
+    ],
+    [
+     "الوزن",
+     "Weight"
+    ],
+    [
+     "السيسنا بالوزن الأقصى",
+     "Cessna at maximum weight"
+    ],
+    [
+     "طالب وحده ونصف الوقود",
+     "Student alone, half fuel"
+    ],
+    [
+     "معدل الصعود ft/min",
+     "Rate of climb ft/min"
+    ],
+    [
+     "زمن الصعود إلى 10,000 قدم",
+     "Time to climb to 10,000 ft"
+    ],
+    [
+     "لا تصل",
+     "Not reached"
+    ],
+    [
+     "السقف المطلق: RC_max = 0 ,  العملي: RC_max = 100 ft/min",
+     "Absolute ceiling: RC_max = 0 ,  service: RC_max = 100 ft/min"
+    ],
+    [
+     "معدل الصعود عند سطح البحر (تقديري)",
+     "Rate of climb at sea level (estimated)"
+    ],
+    [
+     "أفضل سرعة صعود عند سطح البحر (تقديري)",
+     "Best climb speed at sea level (estimated)"
+    ],
+    [
+     "من جدول الدليل",
+     "From the manual"
+    ]
+   ],
+   "old": [
+    "معدل الصعود = (الدفع − السحب) × السرعة ÷ الوزن، أي «القدرة الزائدة» لكل وحدة وزن. مع الارتفاع يقل الدفع المتاح أسرع مما يقل السحب، فيقل معدل الصعود حتى يصير صفراً عند «السقف المطلق».",
+    "«السقف العملي» هو الارتفاع اللي يبقى فيه معدل الصعود 0.5 m/s (100 قدم/دقيقة). الصعود يبطئ كثيراً قرب السقف، فنصف الوقت أحياناً يُصرف على آخر بضعة كيلومترات.",
+    "السقف المعتمد لطائرات النقل غالباً يحدده الضغط الهيكلي للمقصورة أو هامش الاهتزاز (Buffet)، وليس الدفع فقط؛ لهذا قد يختلف عن هذا التقدير.",
+    "الطائرة الأخف تصعد أسرع وتصل أعلى، لذلك تصعد طائرات النقل على مراحل («Step climb») كلما حرقت وقوداً.",
+    "الدفع المتاح هنا تقريب بسيط (σ^0.75) يكفي لإظهار الاتجاهات.",
+    "لماذا تصعد طائرات النقل على مراحل أثناء الرحلة؟",
+    "لأنها تخفّ مع حرق الوقود فيرتفع ارتفاعها الأمثل",
+    "الوزن الأقل يعني ارتفاعاً أمثل أعلى، فترتفع الطائرة تدريجياً.",
+    "T_A ≈ T₀ · σ^0.75 · (1 − 0.45 M)   (تقريب للمحرك التوربوفاني)",
+    "السقف المطلق: RC_max = 0 ,  العملي: RC_max = 0.5 m/s"
+   ]
+  },
+  "aaf:3": {
+   "en": [
+    [
+     "رياضياً نتخيّل دوامات «مرآة» تحت الأرض تعاكس الأصلية. لهذا تطفو الطائرة قليلاً قبل الهبوط، وتسارع بسهولة أكبر قبل الإقلاع. المنحنى هنا يعطي الأرقام نفسها تقريباً التي يذكرها كتاب PHAK: انخفاض 23.5% عند ربع الباع و47.6% عند عُشر الباع.",
+     "Mathematically we imagine “mirror” vortices below the ground, opposite to the real ones. This is why the aircraft floats a little before landing and accelerates more easily before take-off. The curve here gives nearly the same numbers as the PHAK handbook: 23.5% less at a quarter of the span and 47.6% less at a tenth of the span."
+    ],
+    [
+     "التأثير ملحوظ فقط عندما يكون الارتفاع أقل من حوالي نصف الباع. جناح السيسنا عالٍ: حتى وعجلاتها على المدرج يبقى ارتفاعه حوالي 0.18 من الباع، فيكون الانخفاض حوالي الثلث.",
+     "The effect is noticeable only when the height is less than about half the span. The Cessna is a high-wing aircraft: even with its wheels on the runway the wing is still about 0.18 of the span above it, so the reduction is about a third."
+    ],
+    [
+     "الطائرة «تطفو» عند التسوية فوق المدرج إذا كانت سرعتها زائدة، لأن السحب قلّ فجأة. لذلك اقترب بالسرعة الصحيحة: 60 إلى 70 عقدة مؤشرة بقلابات 30°.",
+     "The aircraft “floats” in the flare over the runway if it has extra speed, because the drag dropped suddenly. So approach at the right speed: 60 to 70 knots indicated with 30° flaps."
+    ],
+    [
+     "انتبه في الإقلاع: تأثير الأرض قد يرفع الطائرة قبل سرعة الإقلاع الموصى بها، فلا ترفعها قبل سرعتها. وإذا تركت الأرض مبكراً (من مدرج ليّن مثلاً) فابقَ قريباً من المدرج حتى تصل سرعة الصعود، وإلا فقد ترجع إلى المدرج أو تقترب من الانهيار عندما تخرج من تأثير الأرض.",
+     "Take care on take-off: ground effect can lift the aircraft before the recommended take-off speed, so do not pull it off early. If it does leave the ground early (from a soft field, for example), stay close to the runway until you reach climb speed, or it may settle back or come near the stall when it leaves ground effect."
+    ],
+    [
+     "العجلات على المدرج",
+     "Wheels on the runway"
+    ],
+    [
+     "التسوية قبل اللمس",
+     "Flare before touchdown"
+    ],
+    [
+     "ارتفاع نصف الباع",
+     "Height of half a span"
+    ],
+    [
+     "ارتفاع جناح السيسنا عن الأرض",
+     "Height of the Cessna's wing above the ground"
+    ],
+    [
+     "تقريب ماكورميك الأبسط (يعطي انخفاضاً أقل: 28% عند h/b = 0.1): φ = (16 h/b)² / (1 + (16 h/b)²)",
+     "McCormick's simpler approximation (gives a smaller reduction: 28% at h/b = 0.1): φ = (16 h/b)² / (1 + (16 h/b)²)"
+    ],
+    [
+     "حوالي نصفه",
+     "About half of it"
+    ],
+    [
+     "حسب المعادلة φ = 1 − e^(−2.48 × 0.2^0.768) ≈ 0.51، وكتاب PHAK يذكر انخفاضاً قدره 47.6%.",
+     "By the equation φ = 1 − e^(−2.48 × 0.2^0.768) ≈ 0.51, and the PHAK handbook gives a reduction of 47.6%."
+    ],
+    [
+     "اعرض طرف الجناح على الطائرة",
+     "Show the wingtip on the aircraft"
+    ]
+   ],
+   "old": [
+    "رياضياً نتخيّل دوامات «مرآة» تحت الأرض تعاكس الأصلية. لهذا تطفو الطائرة قليلاً قبل الهبوط، وتسارع بسهولة أكبر قبل الإقلاع. معادلة ماكورميك تعطي نسبة الانخفاض.",
+    "التأثير ملحوظ فقط عندما يكون الارتفاع أقل من حوالي نصف الباع.",
+    "الطائرة «تطفو» عند التسوية فوق المدرج إذا كانت سرعتها زائدة، لأن السحب قلّ فجأة.",
+    "حوالي 72%"
+   ]
+  },
+  "aaf:4": {
+   "en": [
+    [
+     "الدوامتان تنزلان ببطء وتضعفان مع الوقت. لذلك تفصل المراقبة الجوية بالرادار بين الطائرات حسب فئة الوزن. السيسنا من الفئة الخفيفة (Light)، فتبقى أثناء الاقتراب 5 أميال بحرية خلف الطائرة المتوسطة، و6 خلف الثقيلة، و8 خلف فئة Super.",
+     "The two vortices sink slowly and weaken with time. So radar controllers separate aircraft by weight category. The Cessna is in the Light category, so on approach it stays 5 nautical miles behind a Medium aircraft, 6 behind a Heavy and 8 behind a Super."
+    ],
+    [
+     "الفئة الحقيقية تُحدَّد بأقصى وزن إقلاع: Light حتى 7 أطنان، وMedium فوقها، وHeavy من 136 طناً، وفئة Super لأضخم الطائرات. هنا تُقدَّر من الكتلة للتوضيح.",
+     "The real category is set by the maximum take-off weight: Light up to 7 tonnes, Medium above that, Heavy from 136 tonnes, and Super for the very largest aircraft. Here it is estimated from the mass for illustration."
+    ],
+    [
+     "إذا كنت تتبع طائرة كبيرة بالنظر فالمسافة مسؤوليتك: ابقَ على مسارها أو فوقه، والمس بعد نقطة ملامستها. وعند الإقلاع خلفها لاحظ نقطة رفع أنفها (Rotation)، وارفع أنف طائرتك قبلها، ثم ابقَ فوق مسار صعودها حتى تنعطف بعيداً عن أثرها.",
+     "If you follow a large aircraft visually, the distance is your responsibility: stay at or above its path, and touch down beyond its touchdown point. When taking off behind it, note its rotation point, rotate before that point, then stay above its climb path until you turn clear of its wake."
+    ],
+    [
+     "فئة Super",
+     "Super category"
+    ],
+    [
+     "ثقيلة (Heavy)",
+     "Heavy"
+    ],
+    [
+     "متوسطة (Medium)",
+     "Medium"
+    ],
+    [
+     "سيسنا 172S (Light)",
+     "Cessna 172S (Light)"
+    ],
+    [
+     "مسافة السيسنا خلف كل فئة",
+     "Cessna's distance behind each"
+    ],
+    [
+     "مسافة السيسنا خلفها",
+     "The Cessna's distance behind it"
+    ],
+    [
+     "اعرض طرف الجناح على الطائرة",
+     "Show the wingtip on the aircraft"
+    ],
+    [
+     "في الرياح الجانبية الخفيفة قد تبقى إحدى الدوامتين فوق منطقة اللمس مدة أطول. وأكثر ما يحتاج الحذر ريح خفيفة مائلة من الخلف، لأنها تدفع الدوامات إلى منطقة اللمس.",
+     "In a light crosswind one of the two vortices may stay over the touchdown zone for longer. A light quartering tailwind needs the most caution, because it carries the vortices into the touchdown zone."
+    ],
+    [
+     "الجناح الذي يولّد رفعاً يترك خلفه دوامتين قويتين تدوران عكس بعضهما. قوتهما (الدوران Γ) تزيد مع وزن الطائرة وتقل مع سرعتها وباعها، لذلك أقوى الدوامات تتركها الطائرة الثقيلة البطيئة وقلاباتها مرفوعة، وأكثر ما تقابلها قرب الإقلاع والاقتراب.",
+     "A wing that makes lift leaves two strong vortices behind it, turning in opposite directions. Their strength (the circulation Γ) grows with the aircraft's weight and falls with its speed and span, so the strongest vortices come from an aircraft that is heavy, slow and has its flaps up, and you meet them most often around take-off and approach."
+    ],
+    [
+     "لا تطير هكذا: زد السرعة أو الباع",
+     "Cannot fly like this: raise the speed or the span"
+    ],
+    [
+     "3 NM = الحد الأدنى للرادار قرب المطار",
+     "3 NM = usual radar minimum near the airport"
+    ],
+    [
+     "(بالميل البحري)",
+     "(nautical miles)"
+    ]
+   ],
+   "old": [
+    "الجناح الذي يولّد رفعاً يترك خلفه دوامتين قويتين تدوران عكس بعضهما. قوتهما (الدوران Γ) تزيد مع وزن الطائرة وتقل مع سرعتها وباعها، لذلك تترك الطائرة الثقيلة البطيئة عند الاقتراب أقوى الدوامات.",
+    "الدوامتان تنزلان ببطء (بضعة أمتار في الثانية) وتضعفان مع الوقت. لذلك تفصل المراقبة الجوية بين الطائرات حسب فئة الوزن: خلف A380 مثلاً يجب أن تبقى الطائرة المتوسطة على بعد 7 أميال بحرية أثناء الاقتراب.",
+    "الفئة الحقيقية تُحدَّد بأقصى وزن إقلاع (Heavy من 136 طناً فأكثر)، وفئة Super خاصة بـA380؛ هنا تُقدَّر من الكتلة للتوضيح.",
+    "في الرياح الجانبية الخفيفة قد تبقى إحدى الدوامتين فوق المدرج مدة أطول، وهي أخطر حالة."
+   ]
+  },
+  "aaf:5": {
+   "en": [
+    [
+     "منحنى الأميال لكل غالون مقابل السرعة الحقيقية، مع نقطة أفضل مدى ونقطة الطيران بعيد المدى، والسيسنا من فوق تطير وخزان وقود يفرغ",
+     "Curve of miles per gallon against true airspeed, with the best-range point and the long-range cruise point, and the Cessna from above flying while a fuel tank empties"
+    ],
+    [
+     "المدى النوعي (SAR) هو المسافة لكل وحدة وقود: السرعة مقسومة على استهلاك الوقود. في السيسنا نقيسه بالأميال البحرية لكل غالون. المحرك المكبسي يستهلك الوقود بحسب القدرة، لذلك يكون أفضل مدى قريباً من سرعة أقل سحب (أكبر L/D) وأعلى منها قليلاً.",
+     "Specific range (SAR) is the distance per unit of fuel: speed divided by fuel flow. For the Cessna we measure it in nautical miles per gallon. A piston engine burns fuel according to its power, so best range is near the minimum-drag speed (highest L/D) and slightly above it."
+    ],
+    [
+     "فوق هذه السرعة يزيد السحب الطفيلي بسرعة فيهبط المدى. لكن المنحنى مسطح قرب القمة: سرعة أعلى بحوالي 7 عقد تخسر 1% فقط من المدى وتكسب وقتاً. النقاط على الرسم من جدول التطواف في الدليل.",
+     "Above this speed parasite drag grows quickly and the range drops. But the curve is flat near its top: about 7 knots faster loses only 1% of the range and saves time. The dots on the graph are from the manual's cruise table."
+    ],
+    [
+     "النموذج مضبوط على جدول التطواف في الدليل (2,550 رطلاً، جو قياسي، خليط مُفقَر)، وأرقامه أقل من الجدول بحدود 3%. فوق 75% من القدرة يوجب الدليل خليطاً غنياً، فيكون الاستهلاك أعلى مما يظهر هنا. خطط رحلتك من الجدول نفسه، ومعه احتياط الوقود.",
+     "The model is fitted to the manual's cruise table (2,550 lb, standard day, leaned mixture) and reads up to about 3% below it. Above 75% power the manual requires a rich mixture, so the real fuel flow is higher than shown here. Plan your flight from the table itself, with a fuel reserve."
+    ],
+    [
+     "مثال من الجدول على 6,000 قدم: 119 عقدة تستهلك 9.9 غالون بالساعة (حوالي 12.0 ميلاً لكل غالون)، و94 عقدة تستهلك 6.7 (حوالي 14.0). أبطأ، لكن أبعد بنفس الوقود.",
+     "An example from the table at 6,000 ft: 119 knots burns 9.9 gallons an hour (about 12.0 miles per gallon), and 94 knots burns 6.7 (about 14.0). Slower, but farther on the same fuel."
+    ],
+    [
+     "الوزن",
+     "Weight"
+    ],
+    [
+     "السرعة الحقيقية KTAS",
+     "True airspeed KTAS"
+    ],
+    [
+     "ميل بحري لكل غالون",
+     "Nautical miles per gallon"
+    ],
+    [
+     "من جدول الدليل",
+     "From the manual"
+    ],
+    [
+     "سرعة أفضل مدى",
+     "Best-range speed"
+    ],
+    [
+     "استهلاك الوقود عند LRC",
+     "Fuel flow at LRC"
+    ],
+    [
+     "عند 119 عقدة",
+     "At 119 knots"
+    ],
+    [
+     "SAR = V / استهلاك الوقود",
+     "SAR = V / fuel flow"
+    ],
+    [
+     "القدرة = D · V / η ,  η ≈ 0.80",
+     "Power = D · V / η ,  η ≈ 0.80"
+    ],
+    [
+     "طائرة بمروحة (حالة مثالية): أفضل مدى عند أكبر L/D",
+     "Propeller aircraft (ideal case): best range at the highest L/D"
+    ],
+    [
+     "لماذا لا يطير الطيار عادةً بسرعة أفضل مدى تماماً؟",
+     "Why does a pilot not usually fly at exactly the best-range speed?"
+    ],
+    [
+     "لماذا يقل ما تقطعه السيسنا بكل غالون عند السرعة العالية؟",
+     "Why does the Cessna cover less distance per gallon at high speed?"
+    ],
+    [
+     "لأن السحب الطفيلي يزيد مع مربع السرعة",
+     "Because parasite drag grows with the square of the speed"
+    ],
+    [
+     "لأن الوقود يصير أثقل",
+     "Because the fuel gets heavier"
+    ],
+    [
+     "لأن المروحة تتوقف عن الدفع",
+     "Because the propeller stops giving thrust"
+    ],
+    [
+     "القدرة المطلوبة تزيد أسرع بكثير من السرعة، فيزيد استهلاك الوقود لكل ميل.",
+     "The power required grows much faster than the speed, so more fuel is burned for every mile."
+    ],
+    [
+     "اعرض المحرك على الطائرة",
+     "Show the engine on the aircraft"
+    ],
+    [
+     "فوق 75% قدرة",
+     "Above 75% power"
+    ],
+    [
+     "الارتفاع الضغطي",
+     "Pressure altitude"
+    ]
+   ],
+   "old": [
+    "المدى النوعي (SAR) هو المسافة لكل كيلوغرام وقود: السرعة مقسومة على استهلاك الوقود. ولأن الاستهلاك يتناسب مع السحب، يكون أفضل مدى للطائرة النفاثة عند أكبر قيمة لـV/D، وهي أسرع من سرعة أقل سحب.",
+    "قرب سرعة الصوت يبدأ «ارتفاع سحب الانضغاط» فيهبط المدى بسرعة. لذلك تطير الشركات عادة بسرعة أعلى قليلاً من أفضل مدى (Long Range Cruise) تخسر فيها 1% من المدى وتكسب وقتاً.",
+    "النموذج لطائرة بحجم 737-800 بمعاملات تقريبية؛ أرقام التشغيل الفعلية من دليل الأداء.",
+    "مع احتراق الوقود تخف الطائرة فيرتفع الارتفاع الأمثل، لذلك تصعد الطائرات على مراحل أثناء الرحلات الطويلة (Step climb).",
+    "لماذا لا تطير الشركات بسرعة أفضل مدى تماماً؟",
+    "ما الذي يحد السرعة الاقتصادية القصوى للنفاثات؟",
+    "ارتفاع سحب الانضغاط قرب سرعة الصوت",
+    "الموجات الصدمية على الجناح ترفع السحب بسرعة فوق M_crit.",
+    "للنفاثة: أفضل مدى عند أكبر V/D",
+    "ارتفاع سحب الانضغاط: ΔC_D ≈ 20 (M − M_crit)⁴ ، و M_crit ≈ M_dd − 0.108"
+   ]
+  },
+  "aaf:9": {
+   "en": [
+    [
+     "لهذا لا تقلع السيسنا وعلى جناحها أو ذيلها صقيع أو ثلج أو جليد، حتى لو كان قليلاً: يُزال في الفحص الخارجي. وليس في السيسنا 172S نظام يمنع الجليد على الجناح؛ فيها تسخين لأنبوب بيتو وهواء دافئ للزجاج الأمامي فقط، ودليلها يمنع الطيران في جليد معروف.",
+     "So the Cessna does not take off with frost, snow or ice on its wing or tail, even a little: it is removed during the preflight inspection. The Cessna 172S has no system that prevents ice on the wing; it has only pitot heat and warm air for the windshield, and its manual prohibits flight into known icing."
+    ],
+    [
+     "الأرقام توضيحية. نشرة FAA رقم AC 91-74B تذكر أن نقص أقصى رفع بنسبة 30% من جليد قليل نسبياً ليس غريباً، وأن قرون الجليد الكبيرة قد تنقصه 40 إلى 50% وتزيد سحب مقطع الجناح 200% أو أكثر.",
+     "The numbers are for illustration. FAA circular AC 91-74B says that losing 30% of the maximum lift from a relatively small amount of ice is not unusual, and that large ice horns may take away 40 to 50% and increase the drag of the wing section by 200% or more."
+    ],
+    [
+     "سرعة الانهيار هنا بالوزن الأقصى وبلا قلابات. ومع الجليد لا تعتمد على صافرة الانهيار: قد يبدأ الانهيار قبل أن تصفر.",
+     "The stall speed here is at maximum weight without flaps. With ice, do not rely on the stall horn: the stall may begin before it sounds."
+    ],
+    [
+     "قارن بجناح نظيف",
+     "Compare with a clean wing"
+    ],
+    [
+     "جناح نظيف",
+     "Clean wing"
+    ],
+    [
+     "سرعة الانهيار المصحّحة",
+     "Calibrated stall speed"
+    ],
+    [
+     "اعرض الجناح على الطائرة",
+     "Show the wing on the aircraft"
+    ],
+    [
+     "زيادة سحب المقطع تقريباً",
+     "Approximate increase in section drag"
+    ],
+    [
+     "حتى طبقة رقيقة من الجليد أو الصقيع تخرب انسياب الهواء قرب الحافة الأمامية. يقل أقصى معامل رفع، ويحدث الانهيار عند زاوية أصغر، ويزيد السحب. وقد لا تنبه أجهزة التحذير المضبوطة على الجناح النظيف.",
+     "Even a thin layer of ice or frost spoils the airflow near the leading edge. The highest lift coefficient falls, the stall comes at a smaller angle, and the drag rises. Warning devices set for the clean wing may give no warning."
+    ]
+   ],
+   "old": [
+    "حتى طبقة رقيقة من الجليد أو الصقيع تخرب انسياب الهواء قرب الحافة الأمامية. يقل أقصى معامل رفع، وتحدث الانهيار عند زاوية أصغر، ويزيد السحب. وقد لا تنبه أجهزة التحذير المضبوطة على الجناح النظيف.",
+    "لهذا لا تقلع الطائرة وعلى جناحها صقيع، وتُرش بسوائل إزالة الجليد قبل الإقلاع في الشتاء. وفي الطيران تسخّن أنظمة منع الجليد الحواف الأمامية بالهواء الساخن من المحرك.",
+    "الأرقام توضيحية؛ الاختبارات بيّنت أن خشونة تشبه ورق الصنفرة قد تخفض أقصى رفع بنسبة 20–30%."
+   ]
+  },
+  "aaf:12": {
+   "en": [
+    [
+     "السرعة تعتمد على ضغط الإطار: V ≈ 9√p عقدة للإطار الدوّار، و7.7√p للإطار المتوقف عند الملامسة. ضغط إطارَي السيسنا الرئيسيين 38 psi في دليل 2004، و42 في دليل النسخة ذات الشاشات، فالنتيجة حوالي 55 إلى 58 عقدة للإطار الدوّار و47 إلى 50 للمتوقف: قريبة من سرعة اللمس. والإطار الناقص الضغط ينزلق عند سرعة أقل، لذلك يهم ضغط الإطارات في الفحص.",
+     "The speed depends on the tyre pressure: V ≈ 9√p knots for a rolling tyre, and 7.7√p for a tyre that is not turning at touchdown. The Cessna's two main tyres are at 38 psi in the 2004 manual and at 42 in the manual of the version with screens, which gives about 55 to 58 knots for the rolling tyre and 47 to 50 for the one not turning: close to the touchdown speed. An under-inflated tyre hydroplanes at a lower speed, so tyre pressure matters in the inspection."
+    ],
+    [
+     "على مدرج مبتل: اقترب بالسرعة الصحيحة بلا زيادة، والمس بأبطأ سرعة آمنة، وتجنّب الحركات المفاجئة. بعد نزول عجلة الأنف افرمل باعتدال ولا تقفل العجلات: إذا بدأت عجلة تنزلق فخفّف الفرامل حتى تدور من جديد. وإذا لم تنفع الفرامل فاستعن بمقاومة الهواء حتى تبطئ الطائرة. والانزلاق إذا بدأ قد يستمر إلى سرعة أقل بكثير من سرعة بدايته.",
+     "On a wet runway: approach at the right speed with nothing extra, touch down at the slowest safe speed, and avoid sudden control movements. Once the nosewheel is down, brake moderately and do not lock the wheels: if a wheel starts to skid, ease the brakes until it turns again. If the brakes do not work, use air resistance until the aircraft slows down. Once hydroplaning has begun it may continue down to a speed far below the one where it started."
+    ],
+    [
+     "إطار السيسنا الرئيسي بضغط 38 psi، سرعة الانزلاق للإطار الدوّار تقريباً:",
+     "A Cessna main tyre at 38 psi: the hydroplaning speed of the rolling tyre is about:"
+    ],
+    [
+     "العجلتان الرئيسيتان (38 psi)",
+     "Main wheels (38 psi)"
+    ],
+    [
+     "عجلة الأنف (45 psi)",
+     "Nose wheel (45 psi)"
+    ],
+    [
+     "إطار ناقص الضغط (25 psi)",
+     "Under-inflated tyre (25 psi)"
+    ],
+    [
+     "اعرض العجلات على الطائرة",
+     "Show the wheels on the aircraft"
+    ],
+    [
+     "دوّار ‎9√p‎",
+     "rolling 9√p"
+    ],
+    [
+     "متوقف ‎7.7√p‎",
+     "not turning 7.7√p"
+    ],
+    [
+     "مدرج جاف",
+     "Dry runway"
+    ],
+    [
+     "فرملة أضعف على البلل",
+     "Weaker braking on the wet surface"
+    ],
+    [
+     "الإطار ما زال يلامس المدرج",
+     "Tyre still touching the runway"
+    ]
+   ],
+   "old": [
+    "السرعة تعتمد على ضغط الإطار: V ≈ 9√p عقدة للإطار الدوّار، و7.7√p للإطار المتوقف عند الملامسة. لهذا يهم ضغط الإطارات في الصيانة: الإطار الناقص الضغط ينزلق عند سرعة أقل.",
+    "إطار 737 بضغط 200 psi، سرعة الانزلاق للإطار الدوّار تقريباً:"
+   ]
+  },
+  "aaf:13": {
+   "en": [
+    [
+     "عجلة وقرص فرامل وشريط يبيّن طاقة كل فرامل، ومنحنى الطاقة مع السرعة عند بدء الفرملة",
+     "A wheel with its brake disc and a bar showing the energy of each brake, and a curve of energy against speed when braking begins"
+    ],
+    [
+     "عند إلغاء الإقلاع يجب أن تمتص الفرامل معظم الطاقة الحركية للطائرة: ½mV². السيسنا بوزنها الأقصى عند 55 عقدة (قرب سرعة رفع الأنف) تحمل حوالي 0.46 ميغاجول، يتحول معظمها إلى حرارة في قرصَي الفرامل على العجلتين الرئيسيتين.",
+     "When a take-off is rejected the brakes must absorb most of the aircraft's kinetic energy: ½mV². At its maximum weight and 55 knots (near the speed for raising the nose) the Cessna carries about 0.46 megajoules, most of which turns into heat in the two brake discs on the main wheels."
+    ],
+    [
+     "الطاقة تزيد مع مربع السرعة، ومسافة التوقف كذلك. لذلك يُتخذ قرار الإلغاء مبكراً: راقب دورات المحرك وعدّادات المحرك وحركة مؤشر السرعة في أول الدحرجة، وإذا رأيت شيئاً غير طبيعي أغلق الخانق وافرمل وأنت ما زلت بطيئاً.",
+     "The energy grows with the square of the speed, and so does the stopping distance. So the decision to reject is made early: watch the engine rpm, the engine gauges and the movement of the airspeed indicator at the start of the roll, and if you see anything abnormal, close the throttle and brake while you are still slow."
+    ],
+    [
+     "القيم تقريبية: نفرض أن التباطؤ ثابت على مدرج مستوٍ وبلا ريح، وأن الفرامل تأخذ 85% من الطاقة والباقي لمقاومة الهواء والدحرجة. هذه الحصة تقدير لمدرج جاف، وعلى مدرج زلق تأخذ الفرامل أقل منها. والسرعة هنا هي السرعة الحقيقية على المدرج: 55 عقدة على العدّاد تقابل نحو 59 عقدة مصحّحة، فالطاقة عندها أكبر بنحو 15%. مسافات الإقلاع والهبوط الحقيقية في جداول الدليل.",
+     "The values are approximate: we assume constant deceleration on a level runway without wind, and that the brakes take 85% of the energy and air and rolling resistance the rest. That share is an estimate for a dry runway; on a slippery one the brakes take less. The speed here is the true speed along the runway: 55 knots indicated is about 59 knots calibrated, so the energy there is about 15% larger. The real take-off and landing distances are in the manual's tables."
+    ],
+    [
+     "بعد فرملة قوية دع الفرامل تبرد قبل أن تفرمل مرة ثانية، ولا تشدّ فرامل الوقوف وهي ساخنة، وافحص القرص والبطانات قبل الرحلة التالية.",
+     "After hard braking let the brakes cool before you brake again, do not set the parking brake while they are hot, and inspect the disc and linings before the next flight."
+    ],
+    [
+     "في عجلات الطائرات الثقيلة سدادات تذوب عند حرارة محددة (fuse plugs) فتفرغ الإطار بأمان قبل أن ينفجر.",
+     "The wheels of heavy aircraft have plugs that melt at a set temperature (fuse plugs) and let the tyre deflate safely before it bursts."
+    ],
+    [
+     "السيسنا ألغت إقلاعها عند 55 عقدة بدل 40. طاقة الفرامل تزيد تقريباً:",
+     "The Cessna rejects its take-off at 55 knots instead of 40. The brake energy grows by about:"
+    ],
+    [
+     "لماذا يُتخذ قرار إلغاء الإقلاع مبكراً؟",
+     "Why is the decision to reject a take-off made early?"
+    ],
+    [
+     "لأن الطاقة ومسافة التوقف تزيدان مع مربع السرعة",
+     "Because energy and stopping distance grow with the square of the speed"
+    ],
+    [
+     "لأن الفرامل لا تعمل فوق 40 عقدة",
+     "Because the brakes do not work above 40 knots"
+    ],
+    [
+     "لأن الوقود يقل بسرعة",
+     "Because the fuel runs down quickly"
+    ],
+    [
+     "كل عقدة زيادة تكلّف طاقة ومسافة أكثر من التي قبلها.",
+     "Every extra knot costs more energy and distance than the one before it."
+    ],
+    [
+     "الوزن",
+     "Weight"
+    ],
+    [
+     "التباطؤ",
+     "Deceleration"
+    ],
+    [
+     "إلغاء مبكر (40 عقدة)",
+     "Early reject (40 knots)"
+    ],
+    [
+     "عند رفع الأنف (55 عقدة)",
+     "At rotation (55 knots)"
+    ],
+    [
+     "مدرج زلق",
+     "Slippery runway"
+    ],
+    [
+     "مسافة التوقف بهذا التباطؤ",
+     "Stopping distance at this deceleration"
+    ],
+    [
+     "زمن التوقف",
+     "Stopping time"
+    ],
+    [
+     "اعرض الفرامل على الطائرة",
+     "Show the brakes on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "طاقة كل فرامل {0}",
+     "Energy per brake {0}"
+    ]
+   ],
+   "old": [
+    "عند رفض الإقلاع بسرعة عالية يجب أن تمتص الفرامل معظم الطاقة الحركية للطائرة: ½mV². لطائرة بحجم 737 عند 140 عقدة تقارب 180 ميغاجول، تتحول إلى حرارة في أقراص الكربون.",
+    "إذا ارتفعت الحرارة كثيراً تذوب سدادات خاصة في العجلات (fuse plugs) لتفرغ الإطارات بأمان بدل أن تنفجر. لهذا توجد جداول تبريد للفرامل، ومراقبة لحرارتها، وحدود لطاقة الفرامل في دليل الأداء.",
+    "القيم تقريبية؛ قدرة الفرامل الحقيقية وأوقات التبريد في دليل الأداء للطائرة.",
+    "بعد هبوط ثقيل أو رفض إقلاع تُترك الطائرة بعيداً عن الناس حتى تبرد الفرامل، وقد يُطلب فحصها.",
+    "رفع سرعة رفض الإقلاع من 100 إلى 140 عقدة يزيد طاقة الفرامل تقريباً:",
+    "وظيفة سدادات الانصهار (fuse plugs):",
+    "تفريغ الإطار بأمان قبل أن ينفجر من الحرارة",
+    "قياس الضغط",
+    "تذوب عند حرارة محددة.",
+    "ΔT ≈ E_brake / (m_hs · c) ، c ≈ 1.2 kJ/kg·K للكربون"
+   ]
+  },
+  "aaf:15": {
+   "en": [
+    [
+     "المقياس لوغاريتمي: زيادة 10 ديسيبل تُسمع كأنها ضعف الصوت تقريباً. وفي طائرة مثل السيسنا يأتي جزء كبير من الضجيج من المروحة، ويزيد مع سرعة طرفها: عند 2,700 دورة في الدقيقة يتحرك الطرف بحوالي 273 م/ث، وعند 2,400 بحوالي 243 م/ث. لذلك يساعد الصعود المبكر والابتعاد عن الأحياء، واختيار دورات أقل في التطواف ضمن حدود الدليل. أما الإقلاع والصعود فبكامل الخانق.",
+     "The scale is logarithmic: 10 decibels more is heard as roughly twice as loud. In an aircraft like the Cessna a large part of the noise comes from the propeller and grows with its tip speed: at 2,700 revolutions a minute the tip moves at about 273 m/s, and at 2,400 about 243 m/s. So it helps to climb early, stay away from houses, and choose a lower rpm in cruise within the manual's limits. Take-off and climb are made at full throttle."
+    ],
+    [
+     "دليل السيسنا 172S يذكر مستوى ضجيج الشهادة وهو 75.1 dB(A) بطريقة القياس القياسية، ويوصي بالطيران على 2,000 قدم على الأقل فوق المناطق الحساسة للضجيج إذا سمح الجو. المستوى على 100 م في هذا المختبر رقم مثال، وليس من الدليل.",
+     "The Cessna 172S manual gives a certification noise level of 75.1 dB(A), measured by the standard method, and advises flying at least 2,000 feet above noise-sensitive areas, weather permitting. The level at 100 m in this lab is an example number, not from the manual."
+    ],
+    [
+     "ارتفاع دائرة المطار (1,000 قدم)",
+     "Traffic pattern height (1,000 ft)"
+    ],
+    [
+     "ارتفاع 2,000 قدم",
+     "Height of 2,000 ft"
+    ],
+    [
+     "اعرض المروحة على الطائرة",
+     "Show the propeller on the aircraft"
+    ],
+    [
+     "لا يُسمع",
+     "Not audible"
+    ]
+   ],
+   "old": [
+    "المقياس لوغاريتمي: زيادة 10 ديسيبل تُسمع كأنها ضعف الصوت تقريباً. لهذا تقلل المطارات الضجيج بإجراءات صعود حادة ومسارات تبتعد عن الأحياء، وتقلله المحركات بمراوح أكبر وأبطأ."
+   ]
+  }
+ }
+}
