@@ -48,12 +48,15 @@ await esbuild.build({ entryPoints: entries.map((f) => path.join(SRC, f)), outdir
 fs.copyFileSync(path.join(SRC, "base.css"), path.join(tmp, "base.css"));
 if (DIAGRAMS.length) { fs.mkdirSync(path.join(tmp, "diagrams"), { recursive: true }); for (const d of DIAGRAMS) fs.copyFileSync(path.join(SRC, "diagrams", d + ".svg"), path.join(tmp, "diagrams", d + ".svg")); }
 for (const extra of ["viewer/poster.svg", "flight/flight.css"]) if (fs.existsSync(path.join(SRC, extra))) { fs.mkdirSync(path.dirname(path.join(tmp, extra)), { recursive: true }); fs.copyFileSync(path.join(SRC, extra), path.join(tmp, extra)); }
-const SITE_DATA = { sources: Object.fromEntries(SOURCES.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])), parts: partName, diagrams: DIAGRAMS,
+// the official accounts, [name, address]: empty until the owner gives the addresses (the footer and /contact/ then say nothing about them)
+const SOCIAL = [];
+const SITE_DATA = { hotspots: Object.fromEntries(rd("content/c172/cockpit.json").hotspots.map((h) => [h.id, h.name_ar])), live: [...CAT.engineer, ...CAT.pilot].map((c) => c.id).filter((id) => lessonVisible(id)), google: !!CFG.google_client_id,
+  sources: Object.fromEntries(SOURCES.map((s) => [s.id, { title: s.title, url: s.url, license: s.license }])), parts: partName, diagrams: DIAGRAMS,
   modules: Object.fromEntries(["engineer", "pilot"].flatMap((t) => [...new Set(CAT[t].map((c) => c.module))].map((m) => [m, CAT[t].filter((c) => c.module === m).map((c) => c.id)]))) };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const H = crypto.createHash("sha256"); for (const f of walk(tmp).sort()) H.update(path.relative(tmp, f) + fs.readFileSync(f)); H.update(JSON.stringify(SITE_DATA));
 const HASH = H.digest("hex").slice(0, 10), ASSET = `/v2/${HASH}/`;
-fs.writeFileSync(path.join(tmp, "site-data.js"), `window.BIRJIS_SOURCES=${JSON.stringify(SITE_DATA.sources)};window.BIRJIS_PARTS=${JSON.stringify(SITE_DATA.parts)};window.BIRJIS_DIAGRAMS=${JSON.stringify(SITE_DATA.diagrams)};window.BIRJIS_MODULES=${JSON.stringify(SITE_DATA.modules)};window.BIRJIS_ASSET=${JSON.stringify(ASSET)};`);
+fs.writeFileSync(path.join(tmp, "site-data.js"), `window.BIRJIS_SOURCES=${JSON.stringify(SITE_DATA.sources)};window.BIRJIS_PARTS=${JSON.stringify(SITE_DATA.parts)};window.BIRJIS_DIAGRAMS=${JSON.stringify(SITE_DATA.diagrams)};window.BIRJIS_MODULES=${JSON.stringify(SITE_DATA.modules)};window.BIRJIS_ASSET=${JSON.stringify(ASSET)};window.BIRJIS_HOTSPOTS=${JSON.stringify(SITE_DATA.hotspots)};window.BIRJIS_LIVE=${JSON.stringify(SITE_DATA.live)};window.BIRJIS_GOOGLE=${SITE_DATA.google};`);
 fs.rmSync(path.join(OUT, "v2"), { recursive: true, force: true }); fs.rmSync(path.join(OUT, "c172"), { recursive: true, force: true }); /* every page under /c172/ is made below: a lesson page left by an earlier drafts build must not stay */ fs.cpSync(tmp, path.join(OUT, "v2", HASH), { recursive: true });
 
 // ---------- page shell
@@ -96,15 +99,14 @@ ${scripts.map((s) => `<script type="module" src="${ASSET}${s}"></script>`).join(
 <header class="top"><div class="wrap"><a class="brand" href="/" aria-label="بيرجس، الصفحة الرئيسية للتطبيق"><img src="/logo.png" alt="" width="30" height="30"><span>بيرجس</span></a>
 <nav class="nav" aria-label="الأقسام">${nav}</nav><a class="acct" id="acctChip" href="/account/">تسجيل الدخول</a></div></header>
 <main id="main"><div class="wrap">
-${crumbs ? `<nav class="crumbs" aria-label="مسار الصفحة">${crumbs.map(([h, l], i) => (i < crumbs.length - 1 ? `<a href="${h}">${esc(l)}</a><span class="sep" aria-hidden="true">‹</span>` : `<span aria-current="page">${esc(l)}</span>`)).join("")}</nav>` : ""}
+${crumbs ? `<nav class="crumbs" aria-label="مسار الصفحة">${crumbs.map(([h, l], i) => (i < crumbs.length - 1 ? `<a href="${h}">${esc(l)}</a><span class="sep" aria-hidden="true">›</span>` : `<span aria-current="page">${esc(l)}</span>`)).join("")}</nav>` : ""}
 ${body}
 </div></main>
 <footer class="foot"><div class="wrap"><div class="cols">
 <div><strong style="color:var(--ink)">بيرجس</strong><p>${JETS ? "تعلّم هندسة صيانة الطائرات والطيران بالعربية، بمجسّمات ثلاثية الأبعاد وقمرة تفاعلية." : "سيسنا 172 لطلبة الطيران بالعربية: مجسّم ثلاثي الأبعاد ودروس وقمرة تفاعلية."}</p></div>
 <div><strong>الموقع</strong><ul><li><a href="/about/">من نحن</a></li><li><a href="/contact/">تواصل معنا</a></li><li><a href="/credits/">المصادر والاعتمادات</a></li></ul></div>
 <div><strong>السياسات</strong><ul><li><a href="/privacy/">الخصوصية</a></li><li><a href="/terms/">الشروط</a></li></ul></div>
-<div><strong>تابعنا</strong><ul><li><a href="/contact/#social">إنستغرام · تيليغرام · تيك توك</a></li></ul></div>
-</div><p class="legal">${esc(NOT_AFFILIATED)}<br>${esc(NOTICE)}.</p></div></footer>
+${SOCIAL.length ? `<div><strong>تابعنا</strong><ul>${SOCIAL.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a></li>`).join("")}</ul></div>\n` : ""}</div><p class="legal">${esc(NOT_AFFILIATED)}<br>${esc(NOTICE)}.</p></div></footer>
 </body>
 </html>
 `;
@@ -151,7 +153,7 @@ ${entries.includes("flight/main.js") ? '<a class="card rv" style="--i:4;text-dec
 // ---------- lessons catalog + pages
 const catBody = ["engineer", "pilot"].map((t) => { const mods = [...new Set(CAT[t].map((c) => c.module))];
   return `<div data-track="${t}" id="${t}"${t === "pilot" ? " hidden" : ""}><div class="mods">${mods.map((m, mi) => { const items = CAT[t].filter((c) => c.module === m);
-    return `<details class="mod"${mi === 0 ? " open" : ""}><summary><span class="chip"><bdi>${m}</bdi></span>${esc(items[0].module_title_ar)}</summary><ul class="items">${items.map((c) => {
+    return `<details class="mod"${mi === 0 ? " open" : ""}><summary><span class="chip"><bdi>${m}</bdi></span><span>${inline(items[0].module_title_ar)}</span></summary><ul class="items">${items.map((c) => {
       const L = LESSONS[c.id], vis = lessonVisible(c.id), tag = FREE.has(c.id) ? '<span class="chip ok">مجاني</span>' : '<span class="chip lock">يحتاج كود</span>';
       const st = !L ? '<span class="chip lock">قيد الإعداد</span>' : !vis ? '<span class="chip draft">قيد المراجعة</span>' : L.status === "draft" ? '<span class="chip draft">مسودة</span>' : "";
       return vis ? `<li data-done="${c.id}"><a href="${lessonUrl(c.id)}"><span class="id">${c.id}</span><span class="t">${esc(c.title_ar)}</span>${st}${tag}</a></li>`
@@ -165,7 +167,7 @@ add("/c172/lessons/", page({ title: "دروس سيسنا 172: مسار المه�
 for (const t of ["engineer", "pilot"]) CAT[t].forEach((c, i) => {
   if (!lessonVisible(c.id)) return; const L = LESSONS[c.id], free = FREE.has(c.id), url = lessonUrl(c.id);
   const prev = CAT[t][i - 1], next = CAT[t][i + 1];
-  const ctx = { facts: FACTS, glossary: GLOSS, sources: SITE_DATA.sources, diagrams: new Set(DIAGRAMS), asset: ASSET, partName: (p) => partName[p] };
+  const ctx = { facts: FACTS, glossary: GLOSS, sources: SITE_DATA.sources, diagrams: new Set(DIAGRAMS), asset: ASSET, partName: (p) => partName[p], hotspotName: (h) => SITE_DATA.hotspots[h] };
   const meta = [TRACK[t], `<bdi>${c.module}</bdi> · ${esc(c.module_title_ar)}`, LEVEL[L.level], `${L.duration_min} دقيقة`, ...(L.ata || []).map((a) => `<bdi>ATA ${esc(a)}</bdi>`), ...(L.acs || []).map((a) => `<bdi>ACS ${esc(a)}</bdi>`)];
   add(url, page({ title: `${c.title_ar} (${c.id})`, desc: L.summary_ar, p: url, ogType: "article",
     crumbs: [["/c172/", "سيسنا 172"], ["/c172/lessons/", "الدروس"], [`/c172/lessons/#${t}`, TRACK[t]], [url, c.id]],
@@ -238,10 +240,10 @@ if (SHOWN(3)) add("/a380-b747/cockpit/", page({ title: "قمرتا A380 و747-40
 add("/account/", page({ title: "حسابي", desc: "كود التفعيل، والأقسام المفتوحة على حسابك، ورحلتك التعليمية.", p: "/account/", noindex: true, body: `<h1>حسابي</h1><div id="account"><div class="skel"></div></div>` }));
 PUBLIC.pop();
 add("/admin/", page({ title: "لوحة الأكواد", desc: "أكواد التفعيل: توليدها وحالتها وإلغاؤها وسجل المحاولات.", p: "/admin/", noindex: true, body: `<h1>لوحة الأكواد</h1><div id="admin"><div class="skel"></div></div>` })); PUBLIC.pop();
-const srcList = (lic) => SOURCES.filter((s) => s.license === lic && s.url).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank"><bdi>${esc(s.id)}</bdi> — <bdi>${esc(s.title)}</bdi></a></li>`).join("");
+const srcList = (lic) => SOURCES.filter((s) => s.license === lic && s.url).map((s) => `<li><a href="${esc(s.url)}" rel="noopener nofollow" target="_blank"><bdi>${esc(s.id)}</bdi>${s.title !== s.id ? ` — <bdi>${esc(s.title)}</bdi>` : s.publisher ? ` — <bdi>${esc(s.publisher)}</bdi>` : ""}</a></li>`).join("");
 const info = (p, title, desc, html) => add(p, page({ title, desc, p, body: `<div class="prose"><h1>${esc(title)}</h1>${html}</div>` }), "0.3");
 info("/credits/", "المصادر والاعتمادات", "مصادر محتوى بيرجس وتراخيص الخطوط والمكتبات والمجسّمات.", `<p>${esc(NOT_AFFILIATED)}</p>
-<h2>مصادر حكومية عامة (تُترجم وتُكيَّف مع ذكر المصدر)</h2><p class="muted">أعمال حكومية أمريكية بلا حقوق نشر (17 U.S.C. §105).</p><ul>${srcList("us-gov-public-domain")}</ul>
+<h2>مصادر حكومية عامة (تُترجم وتُكيَّف مع ذكر المصدر)</h2><p class="muted">أعمال حكومية أمريكية بلا حقوق نشر (<bdi>17 U.S.C. §105</bdi>).</p><ul>${srcList("us-gov-public-domain")}</ul>
 <h2>مراجع للحقائق فقط</h2><p class="muted">وثائق محمية: أخذنا منها حقائق وأرقاماً وأسماء فقط وأعدنا صياغتها بكلماتنا، بلا نسخ لنصوص أو جداول أو أشكال أو قوائم فحص.</p><ul>${srcList("copyrighted-facts-only")}</ul>
 <h2>المجسّمات ثلاثية الأبعاد</h2><p>${JETS ? "مجسّمات بيرجس الحالية (سيسنا 172، 737-800، 747-400، A380) أصلية مرسومة بالكود" : "مجسّم سيسنا 172 في بيرجس أصلي مرسوم بالكود"}، بلا شعارات أو علامات تسجيل. عند إضافة أي مجسّم بترخيص CC BY سيُذكر هنا مؤلفه ورابطه والتعديلات.</p>
 <h2>البرمجيات والخطوط</h2><ul><li><bdi>three.js</bdi> — رخصة MIT.</li><li>خط <bdi>IBM Plex Sans Arabic</bdi> و<bdi>IBM Plex Mono</bdi> — رخصة SIL Open Font License 1.1 (<a href="/vendor/fonts/ibm-plex-sans-arabic-LICENSE.txt">النص</a>).</li></ul>`);
@@ -249,10 +251,10 @@ info("/about/", "من نحن", "بيرجس: موقع عربي لتعليم هن�
 // the owner's contact, the same one the app's «منو بيرجس؟» section shows (src/js/098-p9q~ab.js), read here so it is kept in one place
 const AB = Object.fromEntries([...fs.readFileSync(path.join(ROOT, "src/js/098-p9q~ab.js"), "utf8").matchAll(/\b(AB_PHONE|AB_TEL|AB_MAIL)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 const contactWays = [AB.AB_MAIL && `<li>البريد: <a href="mailto:${esc(AB.AB_MAIL)}"><bdi>${esc(AB.AB_MAIL)}</bdi></a></li>`, AB.AB_PHONE && `<li>الهاتف: <a href="tel:${esc(AB.AB_TEL || AB.AB_PHONE)}"><bdi>${esc(AB.AB_PHONE)}</bdi></a></li>`].filter(Boolean).join("");
-info("/contact/", "تواصل معنا", "طرق التواصل مع فريق بيرجس.", `<p>لطلب كود تفعيل، أو سؤال عن كودك، أو تصحيح معلومة في درس:</p>${contactWays ? `<ul>${contactWays}</ul>` : ""}<p>وحسابات بيرجس الرسمية:</p><ul id="social"><li>إنستغرام: <span class="muted">(يضيف المالك الرابط)</span></li><li>تيليغرام: <span class="muted">(يضيف المالك الرابط)</span></li><li>تيك توك: <span class="muted">(يضيف المالك الرابط)</span></li></ul><p>وجدت خطأً تقنياً في درس؟ اذكر رقم الدرس (مثل <bdi>E014</bdi>) والجملة، وسنراجعه مع مهندس مؤهل.</p>`);
+info("/contact/", "تواصل معنا", "طرق التواصل مع فريق بيرجس.", `<p>لطلب كود تفعيل، أو سؤال عن كودك، أو تصحيح معلومة في درس:</p>${contactWays ? `<ul>${contactWays}</ul>` : ""}${SOCIAL.length ? `<p>وحسابات بيرجس الرسمية:</p><ul id="social">${SOCIAL.map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a></li>`).join("")}</ul>` : ""}<p>وجدت خطأً تقنياً في درس؟ اذكر رقم الدرس (مثل <bdi>E014</bdi>) والجملة، وسنراجعه مع مهندس مؤهل.</p>`);
 const draftNote = '<p class="callout warn"><strong class="ct">مسودة</strong>هذه الصفحة مسودة يراجعها مالك الموقع (ويُفضّل مستشار قانوني).</p>';
 info("/privacy/", "سياسة الخصوصية", "ما الذي يحفظه بيرجس عنك وكيف.", `${draftNote}<h2>ما نحفظه</h2><ul><li>بريدك الإلكتروني واسمك (إن أدخلته) وكلمة سر مشفّرة بطريقة لا يمكن عكسها (scrypt)، أو معرّف حساب Google إن دخلت به.</li><li>الأقسام المفتوحة على حسابك وتواريخها، والأكواد التي فعّلتها.</li><li>سجل محاولات إدخال الكود (الوقت والحساب والنتيجة، بلا نص الكود) لمدة 90 يوماً، لحماية الأكواد من التخمين.</li><li>تقدّمك في الدروس إن كنت مسجّلاً.</li></ul><h2>على جهازك</h2><p>ملاحظاتك ورسوماتك في «الدفتر» وتسجيلاتك تبقى على جهازك ولا تُرفع. الكاميرا والمايكروفون لا يعملان إلا بضغطك.</p><h2>ميسلون</h2><p>إن سألت ميسلون على الخادم يُرسل سؤالك (وصورة الكاميرا إن أرفقتها) لمزوّد الذكاء الاصطناعي للإجابة فقط.</p><h2>الحذف</h2><p>راسلنا لحذف حسابك وبياناتك.</p>`);
-info("/terms/", "الشروط", "شروط استخدام بيرجس وأكواد التفعيل.", `${draftNote}<ul><li>بيرجس محتوى تعليمي فقط، وليس دليلاً معتمداً للصيانة أو الطيران. ${esc(DISCLAIMER)}</li><li>كل قسم ينفتح بكود تفعيل من إدارة بيرجس. الكود لطالب واحد، ويرتبط بأول حساب يفعّله، ولا يُنقل إلى حساب آخر.</li><li>يحق لإدارة بيرجس إلغاء كود نُشر أو أُعطي لأكثر من شخص.</li><li>الحساب شخصي، ولا تشارك بيانات دخولك.</li><li>لا يجوز نسخ الدروس أو إعادة نشرها.</li><li>قد نحدّث المحتوى ونصحّحه باستمرار.</li></ul>`);
+info("/terms/", "الشروط", "شروط استخدام بيرجس وأكواد التفعيل.", `${draftNote}<ul><li>${esc(DISCLAIMER)}</li><li>كل قسم ينفتح بكود تفعيل من إدارة بيرجس. الكود لطالب واحد، ويرتبط بأول حساب يفعّله، ولا يُنقل إلى حساب آخر.</li><li>يحق لإدارة بيرجس إلغاء كود نُشر أو أُعطي لأكثر من شخص.</li><li>الحساب شخصي، ولا تشارك بيانات دخولك.</li><li>لا يجوز نسخ الدروس أو إعادة نشرها.</li><li>قد نحدّث المحتوى ونصحّحه باستمرار.</li></ul>`);
 
 // ---------- 404
 write("/404.html", page({ title: "الصفحة غير موجودة", desc: "هذه الصفحة غير موجودة في بيرجس.", p: "/404.html", noindex: true,

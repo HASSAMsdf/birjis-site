@@ -32,7 +32,8 @@ const CKM = JSON.parse(fs.readFileSync(path.join(path.dirname(__dirname), 'conte
   await pg.evaluate('document.querySelector(".vbar [data-a=more]").click()'); for (const [s, v] of [['view', 'inside'], ['system', 'fuel'], ['env', 'hangar'], ['env', 'sky'], ['paint', '2'], ['tour', 'fuel']]) { await pg.evaluate(([s, v]) => { const e = document.querySelector(`.vmore [data-s="${s}"]`); e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); }, [s, v]); await pg.waitForTimeout(700); }
   ok(await pg.evaluate('!document.querySelector(".vtour").hidden && /رحلة الوقود/.test(document.querySelector(".vtour").textContent)'), 'viewer: guided tour (fuel) runs');
   { const tl = await pg.evaluate('(document.querySelector(".vtour a[href*=\\"/c172/lessons/\\"]")||{getAttribute(){return ""}}).getAttribute("href")');
-    ok(tl === '/c172/lessons/engineer/e074/', `viewer: the fuel tour links its lesson at the lowercase path (Netlify 301s an uppercase one): ${tl}`); }
+    const live = fs.existsSync(path.join(SITE, 'c172/lessons/engineer/e074/index.html'));   // a lesson this deploy does not publish has no page: then no link either
+    ok(tl === (live ? '/c172/lessons/engineer/e074/' : ''), `viewer: the fuel tour links its lesson at the lowercase path, and only when its page is published (${live}): «${tl}»`); }
   // the arrows as drawn on the RTL page: «التالي» points left (onward in Arabic), «السابق» right (.dir-icon mirrors the English arrow)
   const arrows = await pg.evaluate(() => [...document.querySelectorAll('.vtour [data-t] .dir-icon')].map((e) => { const m = getComputedStyle(e).transform, flip = /^matrix\(-1/.test(m);
     const pt = { '→': 'right', '←': 'left' }[e.textContent.trim()]; return e.closest('[data-t]').dataset.t + ':' + (flip ? { right: 'left', left: 'right' }[pt] : pt); }).join(' '));

@@ -19,7 +19,7 @@ export async function api(path, opt = {}) {
 // section cards and the cockpit (cockpit/main.js), which all ask at load, share the same request
 let ME = null;
 export function me() {
-  return ME || (ME = api("/api/auth/me").then((r) => (r.st === 200 && r.j ? r.j : { user: null, offline: r.st === 404 }), () => ({ user: null, offline: true })));
+  return ME || (ME = api("/api/auth/me").then((r) => (r.st === 200 && r.j ? r.j : { user: null, offline: r.st === 404 }), () => ({ user: null, offline: true, net: true })));
 }
 const live = (ent, s) => !!ent?.[s]?.live;
 
@@ -74,7 +74,7 @@ async function lessonPage(el) {
   out.innerHTML = '<div class="skel"></div><div class="skel" style="width:80%"></div><div class="skel" style="width:60%"></div>';
   let r; try { r = await api(`/api/lesson/${sec}/${encodeURIComponent(id)}`); } catch { r = { st: 0 }; }
   if (r.st === 200) {
-    const ctx = { facts: r.j.facts, glossary: r.j.glossary, sources: window.BIRJIS_SOURCES || {}, diagrams: new Set(window.BIRJIS_DIAGRAMS || []), asset: window.BIRJIS_ASSET || "", partName: (p) => (window.BIRJIS_PARTS || {})[p] };
+    const ctx = { facts: r.j.facts, glossary: r.j.glossary, sources: window.BIRJIS_SOURCES || {}, diagrams: new Set(window.BIRJIS_DIAGRAMS || []), asset: window.BIRJIS_ASSET || "", partName: (p) => (window.BIRJIS_PARTS || {})[p], hotspotName: (h) => (window.BIRJIS_HOTSPOTS || {})[h] };
     out.innerHTML = lessonBody(r.j.lesson, ctx); bindQuiz(out, id); if ($("figure[data-motion]", out)) import("./motion/page.js").then((m) => m.mountMotions(out, { facts: r.j.facts })).catch(() => {}); if (r.j.draft) $("#draftBadge")?.removeAttribute("hidden"); return;
   }
   out.innerHTML = r.st === 401 || r.st === 402 ? codeCard("هذا الدرس يحتاج كود تفعيل", `كود قسم ${SEC_NAMES[sec]} يفتح كل دروس القسم وبطاقات قطعه واختباراته.`, r.st === 402)
@@ -128,6 +128,7 @@ async function sectionStates() {
 // ---- account page: the code box, what is open, my journey. After a code the page is drawn again with the answer (no reload)
 async function accountPage(done) {
   const root = $("#account"), m = await me();
+  if (m.net) { root.innerHTML = '<p class="err">لا يوجد اتصال بالخادم. تأكد من الإنترنت.</p><button type="button" class="btn">أعد المحاولة</button>'; $("button", root).onclick = () => location.reload(); return; }
   if (m.offline) { root.innerHTML = '<p class="err">الحسابات تعمل على الموقع المنشور فقط (تحتاج خادم الموقع).</p>'; return; }
   if (!m.user) return signinForm(root);
   const r = await api("/api/account").catch(() => ({ st: 0 })); if (r.st !== 200) { root.innerHTML = '<p class="err">تعذّر تحميل الحساب. <a href="">أعد المحاولة</a></p>'; return; }
@@ -189,11 +190,11 @@ function signinForm(root) {
   root.innerHTML = `<div class="card" style="max-width:440px"><h2 style="margin-top:0">تسجيل الدخول</h2><form id="si"><label class="field">البريد الإلكتروني<input name="email" type="email" dir="ltr" autocomplete="email" required></label>
   <label class="field">كلمة السر<input name="password" type="password" dir="ltr" autocomplete="current-password" minlength="8" required></label>
   <div class="toolbar"><button class="btn" name="go" value="login">دخول</button><button class="btn ghost" name="go" value="register">حساب جديد</button></div><p id="siOut" role="status" class="muted"></p></form>
-  <p class="muted">الدخول يبقى محفوظاً على هذا الجهاز سنة كاملة. يمكنك أيضاً الدخول بـGoogle من <a href="/">التطبيق</a>.</p></div>`;
-  $("#si").addEventListener("submit", async (e) => { e.preventDefault(); const go = e.submitter?.value || "login", f = e.target;
-    const x = await api("/api/auth/" + go, { method: "POST", body: JSON.stringify({ email: f.email.value, password: f.password.value, name: "" }) });
+  <p class="muted">الدخول يبقى محفوظاً على هذا الجهاز سنة كاملة.${window.BIRJIS_GOOGLE ? ' يمكنك أيضاً الدخول بـGoogle من <a href="/">التطبيق</a>.' : ""}</p></div>`;
+  $("#si").addEventListener("submit", async (e) => { e.preventDefault(); const go = e.submitter?.value || "login", f = e.target; $("#siOut").textContent = "";
+    const x = await api("/api/auth/" + go, { method: "POST", body: JSON.stringify({ email: f.email.value, password: f.password.value, name: "" }) }).catch(() => ({ st: 0, j: { error: "net" } }));
     if (x.st === 200 || x.st === 201) location.href = safeNext(next, location.origin);   // a new account answers 201 Created
-    else $("#siOut").textContent = { wrong_login: "البريد أو كلمة السر غير صحيحة.", email_taken: "هذا البريد مسجّل، اضغط «دخول».", weak_password: "كلمة السر قصيرة (8 أحرف على الأقل).", bad_email: "البريد غير صحيح.", rate_limited: "محاولات كثيرة، انتظر قليلاً." }[x.j?.error] || "تعذّر الدخول."; });
+    else $("#siOut").textContent = { net: "لا يوجد اتصال بالخادم. تأكد من الإنترنت وحاول مرة ثانية.", wrong_login: "البريد أو كلمة السر غير صحيحة.", email_taken: "هذا البريد مسجّل، اضغط «دخول».", weak_password: "كلمة السر قصيرة (8 أحرف على الأقل).", bad_email: "البريد غير صحيح.", rate_limited: "محاولات كثيرة، انتظر قليلاً." }[x.j?.error] || "تعذّر الدخول."; });
 }
 
 // ---- the owner's panel: a file of its own (admin.js), asked for on /admin/ by an admin only. The server checks the admin on every call
@@ -204,9 +205,23 @@ async function adminPage() {
 }
 
 // ---- catalog filters (lessons and parts lists)
+// the search compares letters only: without vowel marks, with أإآ as ا, ة as ه and ى as ي
+const plain = (t) => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f\u0640\u064b-\u065f\u0670]/g, "").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim();
 function catalog() {
-  const tabs = $$(".tabs [role=tab]"); for (const t of tabs) t.addEventListener("click", () => { tabs.forEach((x) => x.setAttribute("aria-selected", String(x === t))); $$("[data-track]").forEach((p) => (p.hidden = p.dataset.track !== t.dataset.for)); });
-  const s = $("#q"); if (s) s.addEventListener("input", () => { const v = s.value.trim().toLowerCase(); $$(".items li").forEach((li) => (li.hidden = v && !li.textContent.toLowerCase().includes(v))); });
+  const tabs = $$(".tabs [role=tab]"); let find = () => {}; for (const t of tabs) t.addEventListener("click", () => { tabs.forEach((x) => x.setAttribute("aria-selected", String(x === t))); $$("[data-track]").forEach((p) => (p.hidden = p.dataset.track !== t.dataset.for)); find(); });
+  const s = $("#q");
+  if (s) { // while a word is typed only the units that hold a match show, open; an emptied box puts every unit back as it was
+    const out = document.createElement("p"); out.className = "muted qout"; out.setAttribute("role", "status"); s.parentNode.after(out);
+    const mods = $$(".mod").map((m) => ({ m, open: m.open, items: $$(".items li", m).map((li) => ({ li, t: plain(li.textContent) })) })); let was = false;
+    const count = (n) => (n === 1 ? "نتيجة واحدة" : n === 2 ? "نتيجتان" : n < 11 ? `${n} نتائج` : `${n} نتيجة`);
+    find = () => { const v = plain(s.value); let here = 0; const away = {};
+      if (v && !was) mods.forEach((x) => (x.open = x.m.open));
+      for (const { m, open, items } of mods) { let n = 0; for (const { li, t } of items) { const hit = !v || t.includes(v); li.hidden = !hit; if (hit) n++; }
+        m.hidden = !n; if (v) m.open = n > 0; else if (was) m.open = open;
+        const tr = m.closest("[data-track]"); if (tr?.hidden) away[tr.dataset.track] = (away[tr.dataset.track] || 0) + n; else here += n; }
+      was = !!v; out.textContent = !v ? "" : here ? count(here) : "لا توجد نتيجة هنا. جرّب كلمة أقصر أو الاسم بالإنجليزي.";
+      if (v) for (const [k, n] of Object.entries(away)) if (n) { const t = tabs.find((x) => x.dataset.for === k), b = document.createElement("button"); b.type = "button"; b.className = "btn ghost"; b.textContent = `${count(n)} في ${t.textContent.replace(/\s*\(.*/, "")}`; b.onclick = () => t.click(); out.append(" ", b); } };
+    s.addEventListener("input", find); }
   const p = progress(); $$("[data-done]").forEach((li) => { if (p.lessons[li.dataset.done]?.done) li.querySelector(".t")?.insertAdjacentHTML("beforeend", ' <span class="chip ok">✓</span>'); });
 }
 

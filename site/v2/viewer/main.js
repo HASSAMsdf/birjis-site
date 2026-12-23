@@ -15,7 +15,8 @@ import { TOURS } from "./tours.js";
 const host = document.getElementById("v3d");
 // where the viewer's links go: the site's pages by default. A copy without the site (the owner's review copy, tools/pages/review_book.mjs)
 // sets window.BIRJIS_VIEWER_LINKS to its own views; a link set to null is not shown (the cockpit and Meyslon need the site).
-const LINK = { part: (id) => `/c172/parts/${id}/`, ask: (id) => `/c172/parts/${id}/#askBox`, lesson: (id) => `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id.toLowerCase()}/`, cockpit: "/c172/cockpit/", ...(window.BIRJIS_VIEWER_LINKS || {}) };
+const LINK = { part: (id) => `/c172/parts/${id}/`, ask: (id) => `/c172/parts/${id}/#askBox`, lesson: (id) => (window.BIRJIS_LIVE && !window.BIRJIS_LIVE.includes(id) ? "" : `/c172/lessons/${id[0] === "E" ? "engineer" : "pilot"}/${id.toLowerCase()}/`),   // no link to a lesson this deploy does not publish
+   cockpit: "/c172/cockpit/", ...(window.BIRJIS_VIEWER_LINKS || {}) };
 // deep links: ?parts=a,b&mode=xray (the site) or the same in the hash, #parts=a,b&mode=xray (a copy where only the hash is safe to use);
 // a hash with parts= wins, so a new hash on an open page shows its parts
 const param = (k) => new URLSearchParams(/[#&]parts=/.test(location.hash) ? location.hash.slice(1) : location.search).get(k);
@@ -162,7 +163,8 @@ function boot() {
 
     // ---- selection, hover, labels
     const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(); let selected = null, hovered = null;
-    const tag = document.createElement("div"); tag.className = "vlabel"; const labObj = new CSS2DObject(tag); labObj.visible = false; scene.add(labObj);
+    const tag = document.createElement("div"); tag.className = "vlabel"; const labObj = new CSS2DObject(tag); labObj.center.set(0.5, 1.12); labObj.visible = false;   // the name stands over the part, not on it
+    scene.add(labObj);
     const menu = (k, v) => { const e = host.querySelector(`.vmore [data-s="${k}"]`); if (e) e.value = v; };   // a menu shows what is on, also when a tour, a click in the picture or reset changed it (choosing the option it already shows would do nothing)
     const partOf = (o) => { while (o && !o.userData.part_id) o = o.parent; return o; };
     const visibleChain = (o) => { for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
@@ -194,7 +196,7 @@ function boot() {
         if (through === "pane" && !(g.userData.seen || g === P.g1000_displays_gi275)) return first;
         return hit; }
       return first; }
-    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = new THREE.Box3().setFromObject(g, true); labObj.position.copy(point || b.getCenter(new THREE.Vector3())); labObj.visible = true; req(); }
+    function label(g, point) { const p = PARTS[g.userData.part_id]; if (!p) return; tag.innerHTML = `<b>${p.ar}</b><small dir="ltr">${p.en}</small>`; const b = new THREE.Box3().setFromObject(g, true); labObj.position.copy(point || b.getCenter(new THREE.Vector3()).setY(b.max.y)); labObj.visible = true; req(); }
     function select(id, { focus = true } = {}) {
       selected = id ? P[id] : null; menu("pick", id || ""); if (outline) outline.selectedObjects = selected ? [selected] : [];
       if (!selected) { card.hidden = true; labObj.visible = false; show(); relight(); return; }
@@ -223,8 +225,18 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
     let framed = null;   // the camera move a lesson link with mode=explode waits for: made once the parts have moved apart, where they end up
     function tween(ms, f, done) { if (RM || ms <= 0) { f(1); done?.(); req(); return; } const t0 = performance.now(), tw = { f, done, t0, ms }; tweens.add(tw); wake(); }
     function flyTo(pos, target, ms = 900) { const p0 = camera.position.clone(), t0 = controls.target.clone(); tween(ms, (k) => { camera.position.lerpVectors(p0, pos, k); controls.target.lerpVectors(t0, target, k); controls.update(); }); }
+    // on a phone the part card (at the foot) and the tour box (at the top) cover much of the stage: a part is framed in the part left between them
+    function open() { const s = stage.getBoundingClientRect(); if (!s.height || s.width >= 720) return null; const y = (v) => Math.min(1, Math.max(0, (v - s.top) / s.height));
+      const a = tourBox.hidden ? 0 : y(tourBox.getBoundingClientRect().bottom), b = y((card.hidden ? host.querySelector(".vbar") : card).getBoundingClientRect().top); return b - a > 0.15 ? [a, b] : null; }
     function fit(groups, k = 1.6) { const b = new THREE.Box3(); groups.forEach((g) => b.expandByObject(g, true)); if (b.isEmpty()) return; const c = b.getCenter(new THREE.Vector3()), r = Math.max(0.35, b.getSize(new THREE.Vector3()).length() / 2);
-      const dir = camera.position.clone().sub(controls.target).normalize(); const d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
+      const dir = camera.position.clone().sub(controls.target).normalize(); let d = Math.min(18, Math.max(1.4, (r * k) / Math.sin((camera.fov * Math.PI) / 360))); const o = open();
+      if (o) { d = Math.min(18, d * Math.max(1, 1.1 / (k * (o[1] - o[0])))); const up = dir.clone().cross(new THREE.Vector3(0, 1, 0).cross(dir)).normalize(), low = 0.3 - c.y - dir.y * d;
+        const m = (o[0] + o[1] - 1) * d * Math.tan((camera.fov * Math.PI) / 360) * up.y; c.addScaledVector(up, Math.max(m, Math.min(0, low)) / up.y); }   // never under the ground
+      // a phone on its side: the card stands beside the part, which is framed in the width that is left
+      const S = stage.getBoundingClientRect(), cr = !o && S.height < 420 && !card.hidden ? card.getBoundingClientRect() : null;
+      if (cr && cr.width < S.width * 0.6) { const right = cr.left - S.left > S.right - cr.right, mid = right ? (cr.left - S.left) / 2 : (cr.right - S.left + S.width) / 2, side = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
+        c.addScaledVector(side, -((mid / S.width) * 2 - 1) * d * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect); }
+      flyTo(c.clone().add(dir.multiplyScalar(d)), c); }
     const VIEWS = { general: [[8.8, 4.8, -12.2], [-1.3, 1.0, 0]], front: [[10, 1.6, 0], [0, 1.2, 0]], side: [[-1.4, 1.6, -12], [-1.4, 1.2, 0]], top: [[-1.5, 17, 0.01], [-1.5, 1, 0]], inside: [CABIN.eye, CABIN.look] };
     // a standard view is framed for the stage it is drawn on. On a tall phone stage the side view cut off the nose and the tail and the top view the wing
     // tips (the picture boards): where the aircraft as it is shown does not fit between the stage's edges and the tool bar, the camera steps back along the
@@ -377,13 +389,13 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       if (s.mode.startsWith("system:")) system(s.mode.slice(7)); else if (s.mode === "normal") { system(""); setMode("xray", false); }
       if (selected) select(null);   // only the parts of the step are lit: a part chosen before the tour gives up its light and its card
       const sp = s.parts.map((p) => P[p]).filter(Boolean); room(sp); if (s.mode === "normal" && sp.some((g) => g.userData.internal && !visibleChain(g))) setMode("xray", true);
-      linked.clear(); sp.forEach((g) => linked.add(g)); show(); relight(); fit(sp, 1.3);
+      linked.clear(); sp.forEach((g) => linked.add(g)); show(); relight();
       label(P[s.parts[0]]); anim.fuel = !!t.flow;
-      tourBox.innerHTML = `<p class="muted">${t.title} · ${i + 1}/${t.steps.length}</p><p>${s.text}</p><div class="toolbar"><button class="btn ghost" data-t="prev" ${i ? "" : "disabled"}><span class="dir-icon" aria-hidden="true">←</span> السابق</button><button class="btn" data-t="next">${i < t.steps.length - 1 ? 'التالي <span class="dir-icon" aria-hidden="true">→</span>' : "إنهاء"}</button><a class="btn ghost" href="${escH(LINK.lesson(t.lesson))}">الدرس <bdi>${t.lesson}</bdi></a><button class="btn ghost" data-t="x">خروج</button></div>`;
-      tourBox.querySelector('[data-t="prev"]').onclick = () => step(i - 1); tourBox.querySelector('[data-t="next"]').onclick = () => (i < t.steps.length - 1 ? step(i + 1) : tour("")); tourBox.querySelector('[data-t="x"]').onclick = () => { host.querySelector('[data-s="tour"]').value = ""; tour(""); }; req(); }
+      tourBox.innerHTML = `<p class="muted">${t.title} · ${i + 1}/${t.steps.length}</p><p>${s.text}</p><div class="toolbar"><button class="btn ghost" data-t="prev" ${i ? "" : "disabled"}><span class="dir-icon" aria-hidden="true">←</span> السابق</button><button class="btn" data-t="next">${i < t.steps.length - 1 ? 'التالي <span class="dir-icon" aria-hidden="true">→</span>' : "إنهاء"}</button>${LINK.lesson(t.lesson) ? `<a class="btn ghost" href="${escH(LINK.lesson(t.lesson))}">الدرس <bdi>${t.lesson}</bdi></a>` : ""}<button class="btn ghost" data-t="x">خروج</button></div>`;
+      tourBox.querySelector('[data-t="prev"]').onclick = () => step(i - 1); tourBox.querySelector('[data-t="next"]').onclick = () => (i < t.steps.length - 1 ? step(i + 1) : tour("")); tourBox.querySelector('[data-t="x"]').onclick = () => { host.querySelector('[data-s="tour"]').value = ""; tour(""); }; fit(sp, 1.3); req(); }
 
     // ---- toolbar and menus
-    const more = host.querySelector(".vmore");
+    const more = host.querySelector(".vmore"), shut = () => { more.hidden = true; host.querySelector('[data-a="more"]').setAttribute("aria-expanded", "false"); };   // the panel lies where the tour box (and on a phone the part card) opens
     host.querySelector(".vbar").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a, on = b.getAttribute("aria-pressed") !== "true";
       if (a === "reset") { if (mode.tour) tour(""); if (mode.lab) lab(false); select(null);
         if (mode.explode || Object.values(P).some((g) => g.position.distanceToSquared(g.userData.base) > 1e-6)) setMode("explode", false);   // a part taken out with «فكّ القطعة» goes home too
@@ -396,7 +408,7 @@ ${p.fn ? `<p>${escH(p.fn)}</p>` : ""}<div class="toolbar"><a class="btn" href="$
       else if (a === "full") { if (document.fullscreenElement) document.exitFullscreen(); else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(() => wrap.classList.toggle("vfull")); else wrap.classList.toggle("vfull"); setTimeout(size, 200); } });
     more.addEventListener("change", (e) => { const s = e.target.dataset.s, v = e.target.value;
       if (s === "view") view(v); else if (s === "system") system(v); else if (s === "env") { setEnv(v); relight(true); } else if (s === "paint") { mats.paint.color.set(PAINTS[v][1]); mats.plastic.color.copy(mats.paint.color); relight(true); }
-      else if (s === "tour") tour(v); else if (s === "pick") { if (v) select(v); } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
+      else if (s === "tour") { if (v) shut(); tour(v); } else if (s === "pick") { if (v) { if (stage.clientWidth < 720) shut(); select(v); } } else if (s === "q") { try { localStorage.setItem("birjis-v3d-q", v); } catch {} location.hash = "viewer"; location.reload(); } });
     canvas.addEventListener("keydown", (e) => { const k = e.key, r = 0.08; const off = camera.position.clone().sub(controls.target), sph = new THREE.Spherical().setFromVector3(off);
       if (k === "ArrowLeft") sph.theta -= r; else if (k === "ArrowRight") sph.theta += r; else if (k === "ArrowUp") sph.phi = Math.max(0.15, sph.phi - r); else if (k === "ArrowDown") sph.phi = Math.min(controls.maxPolarAngle, sph.phi + r);
       else if (k === "+" || k === "=") sph.radius = Math.max(controls.minDistance, sph.radius * 0.9); else if (k === "-") sph.radius = Math.min(controls.maxDistance, sph.radius * 1.1); else if (k === "Escape") { select(null); return; } else return;
