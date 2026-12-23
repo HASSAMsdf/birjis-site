@@ -1,0 +1,246 @@
+{
+ "lessons": {
+  "foa:0": {
+   "en": [
+    [
+     "عدد رينولدز الكبير يعني أن الطبقة الملاصقة للسطح تتحول من صفائحية منتظمة إلى مضطربة بعد مسافة قصيرة. وعدد ماخ يحدد هل الانضغاط مهم، وهل ستظهر موجات صدمية. جناح السيسنا في التطواف: رينولدز حوالي 5.4 مليون وماخ حوالي 0.18، فيُعامَل الهواء حوله كأنه لا ينضغط.",
+     "A large Reynolds number means the layer next to the surface changes from smooth laminar to turbulent after a short distance. The Mach number decides whether compressibility matters and whether shock waves appear. The Cessna's wing in cruise: Reynolds about 5.4 million and Mach about 0.18, so the air around it is treated as if it did not compress."
+    ],
+    [
+     "عدد رينولدز لجناح السيسنا في التطواف حوالي 5.4 مليون، ونموذج النفق الصغير هنا أقل منه بحوالي 13 مرة؛ لذلك تُستعمل أنفاق كبيرة أو مضغوطة أو مبرّدة لمطابقة الواقع.",
+     "The Reynolds number of the Cessna's wing in cruise is about 5.4 million, and the small tunnel model here has about 13 times less; so large, pressurised or cooled tunnels are used to match reality."
+    ],
+    [
+     "جناح السيسنا في التطواف",
+     "Cessna wing in cruise"
+    ],
+    [
+     "السيسنا في الاقتراب",
+     "Cessna on approach"
+    ],
+    [
+     "طائرة من ورق",
+     "Paper aeroplane"
+    ]
+   ],
+   "old": [
+    "عدد رينولدز الكبير يعني أن الطبقة الملاصقة للسطح تتحول من صفائحية منتظمة إلى مضطربة بعد مسافة قصيرة. وعدد ماخ يحدد هل الانضغاط مهم، وهل ستظهر موجات صدمية.",
+    "عدد رينولدز لجناح A380 في التطواف بعشرات الملايين، بينما نموذج النفق الصغير قد يكون أقل بمئة مرة؛ لذلك الأنفاق الكبيرة المضغوطة أو المبرّدة مطلوبة لمطابقة الواقع."
+   ]
+  },
+  "foa:2": {
+   "en": [
+    [
+     "النتيجة أنيقة: معامل الرفع يزيد بمعدل 2π لكل راديان من زاوية الهجوم، والانحناء يزيح المنحنى للأعلى. الخطوط هنا محسوبة فعلياً من 40 دوامة على الوتر. جرّب زرّي السيسنا: بالوزن الأقصى يحتاج جناحها معامل رفع حوالي 0.37 في التطواف على 6,000 قدم وحوالي 0.93 عند أفضل انزلاق.",
+     "The result is elegant: the lift coefficient grows by 2π per radian of angle of attack, and camber shifts the curve up. The lines here are really computed from 40 vortices on the chord. Try the two Cessna buttons: at maximum weight its wing needs a lift coefficient of about 0.37 in cruise at 6,000 ft and about 0.93 at best glide."
+    ],
+    [
+     "ميل الرفع 2π لكل راديان يعني حوالي 0.11 لكل درجة؛ المقاطع الحقيقية أقل قليلاً بسبب السماكة واللزوجة. والجناح الكامل أقل من ذلك بوضوح لأن باعه محدود، فزاوية هجوم السيسنا الحقيقية أكبر من الزاوية هنا.",
+     "A lift slope of 2π per radian is about 0.11 per degree; real sections are slightly lower because of thickness and viscosity. The whole wing is clearly lower than that because its span is finite, so the Cessna's real angle of attack is larger than the angle here."
+    ],
+    [
+     "البداية هنا بانحناء 2%، وهو شائع في أجنحة الطائرات الخفيفة. النظرية تفترض هواءً بلا لزوجة، فلا تُظهر الانهيار.",
+     "The lesson opens with 2% camber, which is common in light aircraft wings. The theory assumes air without viscosity, so it does not show the stall."
+    ],
+    [
+     "تطواف السيسنا",
+     "Cessna in cruise"
+    ],
+    [
+     "أفضل انزلاق للسيسنا",
+     "Cessna at best glide"
+    ],
+    [
+     "اعرض الجناح على الطائرة",
+     "Show the wing on the aircraft"
+    ]
+   ],
+   "old": [
+    "النتيجة أنيقة: معامل الرفع يزيد بمعدل 2π لكل راديان من زاوية الهجوم، والانحناء يزيح المنحنى للأعلى. الخطوط هنا محسوبة فعلياً من 40 دوامة على الوتر.",
+    "ميل الرفع 2π لكل راديان يعني حوالي 0.11 لكل درجة؛ المقاطع الحقيقية أقل قليلاً بسبب السماكة واللزوجة."
+   ]
+  },
+  "foa:3": {
+   "en": [
+    [
+     "هنا نحل المعادلة فعلياً (20 حداً من متسلسلة فورييه) لجناح مستقيم مدبّب. أقل سحب مستحث يكون عندما يأخذ الرفع شكلاً إهليلجياً، ونسبة تدبيب حوالي 0.3 إلى 0.4 تقترب منه. البداية هنا قريبة من جناح السيسنا في التطواف: نسبة باع حوالي 7.5 وتدبيب تقريبي 0.7.",
+     "Here the equation is really solved (20 terms of a Fourier series) for a straight tapered wing. The least induced drag comes when the lift takes an elliptical shape, and a taper ratio of about 0.3 to 0.4 comes close to it. The lesson opens close to the Cessna's wing in cruise: aspect ratio about 7.5 and an approximate taper of 0.7."
+    ],
+    [
+     "جناح السيسنا غير متراجع للخلف، فتناسبه هذه الطريقة. وتره ثابت قرب الجسم ثم يستدق نحو الطرف، فالتدبيب 0.7 هنا تقريب. والكفاءة المحسوبة هنا للجناح وحده، بلا جسم ولا لزوجة، فهي أعلى من كفاءة الطائرة كلها. الأجنحة المتراجعة تحتاج نظريات أوسع (طرق الشبكة الدوامية).",
+     "The Cessna's wing is not swept back, so this method suits it. Its chord is constant near the body and then narrows toward the tip, so the taper of 0.7 here is an approximation. The efficiency computed here is for the wing alone, without a fuselage or viscosity, so it is higher than for the whole aircraft. Swept wings need wider theories (vortex-lattice methods)."
+    ],
+    [
+     "جناح السيسنا تقريباً",
+     "Cessna wing (approx.)"
+    ],
+    [
+     "اعرض الجناح على الطائرة",
+     "Show the wing on the aircraft"
+    ]
+   ],
+   "old": [
+    "هنا نحل المعادلة فعلياً (20 حداً من متسلسلة فورييه) لجناح مستقيم مدبّب. أقل سحب مستحث يكون عندما يأخذ الرفع شكلاً إهليلجياً، ونسبة تدبيب حوالي 0.3 إلى 0.4 تقترب منه.",
+    "الأجنحة المتراجعة الحقيقية تحتاج نظريات أوسع (طرق الشبكة الدوامية)، لكن الفكرة نفسها."
+   ]
+  },
+  "foa:8": {
+   "en": [
+    [
+     "في البداية تكون الطبقة صفائحية ورقيقة، وبعد مسافة تصبح مضطربة: أسمك، ومقطع السرعة فيها أكثر امتلاءً، والاحتكاك أعلى، لكنها تقاوم الانفصال أفضل. الارتفاع في الرسم مكبّر كثيراً لتظهر الطبقة. البداية هنا بطول وتر جناح السيسنا (حوالي متر ونصف) وسرعة تطوافها: حسب هذا التقدير تصل سماكة الطبقة عند الحافة الخلفية إلى حوالي 2.4 سم.",
+     "At first the layer is laminar and thin; after some distance it becomes turbulent: thicker, with a fuller velocity profile and higher friction, but it resists separation better. The height in the drawing is greatly enlarged so that the layer can be seen. The lesson opens with the length of the Cessna's wing chord (about one and a half metres) and its cruise speed: by this estimate the layer is about 2.4 cm thick at the trailing edge."
+    ],
+    [
+     "الطبقة المضطربة احتكاكها أعلى، لكنها تخلط هواءً سريعاً قرب السطح فتقاوم الانفصال؛ لهذا لكرة الغولف نُقَر صغيرة.",
+     "A turbulent layer has higher friction, but it mixes fast air down to the surface and so resists separation; that is why a golf ball has small dimples."
+    ],
+    [
+     "«الأجنحة ذات التدفق الصفائحي» تحاول تأخير التحول لتقليل الاحتكاك، وهي حساسة جداً للأوساخ والحشرات. وعلى أي جناح، ومنه جناح السيسنا، الخشونة على الحافة الأمامية تقدّم التحول وتزيد السحب، والصقيع يقلل الرفع أيضاً: لا تقلع وعلى الجناح صقيع.",
+     "“Laminar-flow wings” try to delay transition to cut friction, and they are very sensitive to dirt and insects. On any wing, the Cessna's included, roughness on the leading edge moves transition forward and adds drag, and frost also reduces lift: do not take off with frost on the wing."
+    ],
+    [
+     "العلاقات هنا للوح مستوٍ بدون تدرج ضغط وبهواء سطح البحر؛ على الجناح الحقيقي التدرج الضغطي يغيّر النتائج.",
+     "The relations here are for a flat plate without a pressure gradient, in sea-level air; on a real wing the pressure gradient changes the results."
+    ],
+    [
+     "جناح السيسنا في التطواف",
+     "Cessna wing in cruise"
+    ],
+    [
+     "جناح السيسنا في الاقتراب",
+     "Cessna wing on approach"
+    ],
+    [
+     "الطول الكلي للسيسنا",
+     "Cessna overall length"
+    ]
+   ],
+   "old": [
+    "في البداية تكون الطبقة صفائحية ورقيقة، وبعد مسافة تصبح مضطربة: أسمك، ومقطع السرعة فيها أكثر امتلاءً، والاحتكاك أعلى، لكنها تقاوم الانفصال أفضل. الارتفاع في الرسم مكبّر كثيراً لتظهر الطبقة.",
+    "الطبقة المضطربة احتكاكها أعلى، لكنها تخلط هواءً سريعاً قرب السطح فتقاوم الانفصال؛ لهذا لكرة الغولف نتوءات.",
+    "«الأجنحة ذات التدفق الصفائحي» تحاول تأخير التحول لتقليل الاحتكاك، وهي حساسة جداً للأوساخ والحشرات.",
+    "العلاقات هنا للوح مستوٍ بدون تدرج ضغط؛ على الجناح الحقيقي التدرج الضغطي يغيّر النتائج."
+   ]
+  },
+  "foa:13": {
+   "en": [
+    [
+     "نجده من تقاطع منحنيين: أقل معامل ضغط على المقطع (يزداد سالبية مع ماخ بتصحيح الانضغاط) ومعامل الضغط الذي يقابل السرعة الصوتية محلياً. بعد الحرج تظهر منطقة فوق صوتية تنتهي بصدمة، ويبدأ السحب يرتفع. جناح السيسنا بعيد جداً عن هذا (ماخ حوالي 0.18 في التطواف)، لكن طرف مروحتها ليس بعيداً: قطرها 1.93 م، وعند 2,700 دورة في الدقيقة يتحرك طرفها من الدوران وحده بحوالي 273 م/ث، أي ماخ 0.80 عند سطح البحر.",
+     "We find it where two curves cross: the lowest pressure coefficient on the section (more negative with Mach through the compressibility correction) and the pressure coefficient that matches sonic speed locally. Beyond the critical value a supersonic region appears, ends in a shock, and drag starts to rise. The Cessna's wing is very far from this (Mach about 0.18 in cruise), but its propeller tip is not: the diameter is 1.93 m, and at 2,700 revolutions a minute the tip moves at about 273 m/s from rotation alone, Mach 0.80 at sea level."
+    ],
+    [
+     "لهذا تكون ريشة المروحة رقيقة قرب طرفها، ولا تنفع زيادة الدورات بلا حد: فوق الحرج يزيد السحب والضجيج وتقل كفاءة المروحة. مقطع ريشة السيسنا غير مذكور هنا، فالمقاطع الثلاثة أمثلة عامة. والصدمة المرسومة تخص مقطع المثال، ولا تعني أن على ريشة السيسنا صدمة. ودورات محركها لا تتجاوز 2,700 في الدقيقة، لذلك يحمرّ الرقم فوقها.",
+     "That is why a propeller blade is thin near its tip, and why turning it ever faster does not help: beyond the critical value drag and noise rise and the propeller's efficiency falls. The Cessna's blade section is not given here, so the three sections are general examples. The shock drawn belongs to the example section and does not mean the Cessna's blade has a shock. Its engine is limited to 2,700 revolutions a minute, so the number turns red above that."
+    ],
+    [
+     "رقم ماخ للمقطع",
+     "Mach number of the section"
+    ],
+    [
+     "سرعة طرف المروحة عند 2,700 rpm",
+     "Propeller tip speed at 2,700 rpm"
+    ],
+    [
+     "اعرض المروحة على الطائرة",
+     "Show the propeller on the aircraft"
+    ],
+    [
+     "مروحة السيسنا",
+     "Cessna propeller"
+    ],
+    [
+     "دورات مروحة السيسنا لهذا الماخ (سطح البحر)",
+     "Cessna propeller speed for this Mach (sea level)"
+    ],
+    [
+     "المنحنى المتقطع تصحيح براندتل–غلاورت الأبسط، والأخضر كارمان–تسيين الأدق.",
+     "The dashed curve is the simpler Prandtl–Glauert correction, and the green one is Kármán–Tsien, the more accurate."
+    ],
+    [
+     "مقطع جناح تظهر فوقه منطقة فوق صوتية وموجة صدمية عندما يتجاوز رقم ماخ القيمة الحرجة، ومنحنيا معامل الضغط الأدنى ومعامل الضغط الصوتي يتقاطعان، ومروحة السيسنا تدور تحته",
+     "A wing section with a supersonic region and a shock wave above it when the Mach number passes the critical value, the curves of minimum and sonic pressure coefficient crossing, and the Cessna's propeller turning below it"
+    ],
+    [
+     "التصحيح لا يصلح فوق الحرج",
+     "The correction does not hold above critical"
+    ]
+   ],
+   "old": [
+    "نجده من تقاطع منحنيين: أقل معامل ضغط على المقطع (يزداد سالبية مع ماخ بتصحيح الانضغاط) ومعامل الضغط الذي يقابل السرعة الصوتية محلياً. بعد الحرج تظهر منطقة فوق صوتية تنتهي بصدمة، ويبدأ السحب يرتفع.",
+    "المنحنى المتقطع تصحيح براندتل–غلاورت الأبسط، والأزرق كارمان–تسيين الأدق.",
+    "طائرات النقل تطير قليلاً فوق الحرج؛ المقاطع فوق الحرجة تجعل الصدمة ضعيفة فيتأخر ارتفاع السحب."
+   ]
+  },
+  "foa:14": {
+   "en": [
+    [
+     "الفرق يكبر مع مربع السرعة. في تطواف السيسنا (سرعة حقيقية 119 عقدة) هو حوالي درجتين فقط، لكنه يهم قرب الصفر: قد يقرأ المجس +1 والهواء حوله تحت الصفر. وتكوّن الجليد يُقدَّر بالحرارة الحقيقية.",
+     "The difference grows with the square of the speed. In the Cessna's cruise (119 kt true airspeed) it is only about two degrees, but it matters near zero: the probe may read +1 while the air around it is below freezing. Ice formation is judged by the real temperature."
+    ],
+    [
+     "المجس الحقيقي له «معامل استرداد» أقل قليلاً من 1، والقيم هنا مثالية. دليل السيسنا 172S يعرّف OAT بأنها حرارة الهواء الساكنة، فلا تطرح الفرق منها مرة ثانية. والشاشة المرسومة هنا مثال عام، وليست شاشة السيسنا.",
+     "A real probe has a “recovery factor” slightly below 1; the values here are ideal. The Cessna 172S manual defines OAT as the static air temperature, so do not subtract the difference from it again. The display drawn here is a general example, not the Cessna's."
+    ],
+    [
+     "مفتاح PITOT HEAT في السيسنا يسخّن أنبوب بيتو، فلا تفترض أن مجس الحرارة مسخّن أيضاً.",
+     "The PITOT HEAT switch in the Cessna heats the pitot tube, so do not assume the temperature probe is heated too."
+    ],
+    [
+     "السرعة الحقيقية",
+     "True airspeed"
+    ],
+    [
+     "تطواف السيسنا",
+     "Cessna in cruise"
+    ],
+    [
+     "أفضل انزلاق (68 KIAS على 3,000 قدم)",
+     "Best glide (68 KIAS at 3,000 ft)"
+    ],
+    [
+     "السيسنا في التطواف بسرعة حقيقية 119 عقدة (61 م/ث): TAT أعلى من SAT بحوالي:",
+     "The Cessna in cruise at 119 kt true airspeed (61 m/s): TAT is higher than SAT by about:"
+    ],
+    [
+     "المجس يقرأ TAT = +1 °C وأنت بسرعة حقيقية 119 عقدة قرب غيوم ممطرة. ماذا تستنتج؟",
+     "The probe reads TAT = +1 °C and you are flying at 119 kt true airspeed near rain clouds. What do you conclude?"
+    ],
+    [
+     "الهواء الحقيقي حوالي −1 °C، فاحذر الجليد وابتعد عن الرطوبة المرئية",
+     "The real air is about −1 °C, so beware of ice and stay away from visible moisture"
+    ],
+    [
+     "لا خطر جليد لأن القراءة فوق الصفر",
+     "No ice danger, because the reading is above zero"
+    ],
+    [
+     "المجس عاطل",
+     "The probe has failed"
+    ],
+    [
+     "SAT = 1 − 1.9 ≈ −0.9 °C. الجليد على الهيكل يحتاج رطوبة مرئية وحرارة قرب الصفر أو تحته، والحكم يكون بالحرارة الساكنة. توقّع الجليد في الرطوبة المرئية عندما تكون الحرارة بين +2 و−10 °C (دليل AIM)، والطيران في جليد معروف ممنوع على السيسنا 172S.",
+     "SAT = 1 − 1.9 ≈ −0.9 °C. Ice on the airframe needs visible moisture and a temperature near or below freezing, and it is judged by the static temperature. Expect ice in visible moisture when the temperature is between +2 and −10 °C (the AIM), and flight into known icing is prohibited in the Cessna 172S."
+    ],
+    [
+     "اعرض شاشات القمرة على الطائرة",
+     "Show the cockpit displays on the aircraft"
+    ],
+    [
+     "مجس درجة حرارة كلية على جسم الطائرة يتباطأ الهواء داخله فيسخن، وشاشة تعرض TAT وSAT، ومنحنى ارتفاع الحرارة مع السرعة الحقيقية",
+     "A total-temperature probe on the aircraft's body where the air slows down and warms up, a display showing TAT and SAT, and a curve of temperature rise against true airspeed"
+    ]
+   ],
+   "old": [
+    "الفرق يكبر مع مربع رقم ماخ: عند ماخ 0.8 يقارب 27 درجة. هذا مهم للطيار لأن حرارة الوقود في الخزانات تقترب من TAT في الرحلات الطويلة، ولأن تكوّن الجليد يُقدَّر بالحرارة الحقيقية.",
+    "المجس الحقيقي له «معامل استرداد» أقل قليلاً من 1، والقيم هنا مثالية.",
+    "المجس مسخّن كهربائياً ليمنع الجليد، والتسخين على الأرض قد يرفع القراءة قليلاً.",
+    "على 35000 قدم وماخ 0.8، TAT أعلى من SAT بحوالي:",
+    "لماذا يهتم الطيار بـ TAT في الرحلات الطويلة جداً؟",
+    "لأن حرارة الوقود تقترب منها وقد يتجمد",
+    "لأنها تحدد السرعة",
+    "لأنها تحدد الوزن",
+    "الوقود في الأجنحة يبرد نحو TAT؛ إذا اقترب من حد التجمد يزيد الطيار السرعة أو ينزل."
+   ]
+  }
+ }
+}

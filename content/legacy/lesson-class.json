@@ -100,7 +100,8 @@
   "foa:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed 5-300 -> 5-85 m/s, chord 0.1-12 -> 0.1-2 m (default 1.49), altitude to 4,300 m; preset 'Cessna wing in cruise' (Re about 5-6 million, Mach about 0.19) replaces the A380, and note 1's 'hundred times' becomes about ten to fifteen. Use speed.vne. NO FACT in c172s.json: chord/MAC and cruise TAS (training-values cg.mac_in 58.8 in verified; facts.d/flight.json perf.cruise_8000_2700_ktas)."
+   "work": "Speed 5-300 -> 5-85 m/s, chord 0.1-12 -> 0.1-2 m (default 1.49), altitude to 4,300 m; preset 'Cessna wing in cruise' (Re about 5-6 million, Mach about 0.19) replaces the A380, and note 1's 'hundred times' becomes about ten to fifteen. Use speed.vne. NO FACT in c172s.json: chord/MAC and cruise TAS (training-values cg.mac_in 58.8 in verified; facts.d/flight.json perf.cruise_8000_2700_ktas).",
+   "done": true
   },
   "foa:1": {
    "cls": "general",
@@ -109,12 +110,14 @@
   "foa:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Ranges and defaults already fit; add one line linking the 2% camber default to a small-aircraft section. The lab's parabolic camber peaks at 50% chord and gives -2.29 deg, against -2.08 deg for NACA 2412 in itf:11. NO FACT: the 172S airfoil (training-values wing.airfoil is verified:false)."
+   "work": "Ranges and defaults already fit; add one line linking the 2% camber default to a small-aircraft section. The lab's parabolic camber peaks at 50% chord and gives -2.29 deg, against -2.08 deg for NACA 2412 in itf:11. NO FACT: the 172S airfoil (training-values wing.airfoil is verified:false).",
+   "done": true
   },
   "foa:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default AR 8 -> 7.5; add a Cessna taper preset (about 0.7); change note 3 to say the 172 wing is unswept so the method applies; tie washout to root-first stall and aileron control. NO FACT: taper and washout (training-values wing.chord_root/chord_tip and wing.incidence_* are verified:false); span and area are not verified in c172s.json (training-values wing.span, wing.area verified)."
+   "work": "Default AR 8 -> 7.5; add a Cessna taper preset (about 0.7); change note 3 to say the 172 wing is unswept so the method applies; tie washout to root-first stall and aileron control. NO FACT: taper and washout (training-values wing.chord_root/chord_tip and wing.incidence_* are verified:false); span and area are not verified in c172s.json (training-values wing.span, wing.area verified).",
+   "done": true
   },
   "foa:4": {
    "cls": "hide",
@@ -135,7 +138,8 @@
   "foa:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Air speed 1-250 -> 1-85 m/s, plate length 0.1-10 -> 0.1-8 m (default about 1.5 m chord); add a 172 line on a clean leading edge. Use speed.vne. NO FACT in c172s.json: wing chord and fuselage length (training-values cg.mac_in, fuselage.length_overall verified). ERROR TO FIX: Note 1 says a golf ball has 'نتوءات' (bumps). It has dimples, so the word should be 'نُقَر' or 'تجاويف'; the turbulent-layer argument itself is right."
+   "work": "Air speed 1-250 -> 1-85 m/s, plate length 0.1-10 -> 0.1-8 m (default about 1.5 m chord); add a 172 line on a clean leading edge. Use speed.vne. NO FACT in c172s.json: wing chord and fuselage length (training-values cg.mac_in, fuselage.length_overall verified). ERROR TO FIX: Note 1 says a golf ball has 'نتوءات' (bumps). It has dimples, so the word should be 'نُقَر' or 'تجاويف'; the turbulent-layer argument itself is right.",
+   "done": true
   },
   "foa:9": {
    "cls": "general",
@@ -156,12 +160,14 @@
   "foa:13": {
    "cls": "cessna",
    "why": "طرف مروحة السيسنا يقترب من سرعة الصوت، لا جناحها",
-   "work": "The wing never gets there, but the propeller tip does. A 76 in propeller at 2,700 RPM gives a tip speed of 273 m/s, Mach 0.80 at sea level (ISA), and about 0.85 when a cruise speed of about 63 m/s at 8,000 ft is added. That is above the lab's own critical Mach of 0.72 for its default section, so the idea (local air reaches Mach 1 before the body does) is real on a 172. The lab is a bare section (NACA 0012, thick, thin) with a 0.3-0.95 slider that already covers it; only one note line mentions transport aircraft. The 172 tip section's Cp is not known, so keep the generic presets. If the propeller example is not wanted, use 'general' rather than 'hide'."
+   "work": "The wing never gets there, but the propeller tip does. A 76 in propeller at 2,700 RPM gives a tip speed of 273 m/s, Mach 0.80 at sea level (ISA), and about 0.85 when a cruise speed of about 63 m/s at 8,000 ft is added. That is above the lab's own critical Mach of 0.72 for its default section, so the idea (local air reaches Mach 1 before the body does) is real on a 172. The lab is a bare section (NACA 0012, thick, thin) with a 0.3-0.95 slider that already covers it; only one note line mentions transport aircraft. The 172 tip section's Cp is not known, so keep the generic presets. If the propeller example is not wanted, use 'general' rather than 'hide'.",
+   "done": true
   },
   "foa:14": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Rewrite: Mach 0-0.95 -> speed 0-163 kt, altitude 0-43,000 -> 0-14,000 ft; replace the cold-fuel text and both quiz questions with icing judgement near 0 C; remove the heated-probe note. Use speed.vne, cb.pitot_heat (contrast only). NO FACT: the 172S OAT probe type, heating or correction in the G1000; cruise TAS is only in facts.d/flight.json (perf.cruise_8000_2700_ktas). ERROR TO FIX: At 35,000 ft ISA (218.8 K) and Mach 0.8 the rise is 0.2 x 0.64 x 218.8 = 28.0 K. The intro says 27 degrees and the quiz's correct option is '27 C', while its own explanation says 28 K."
+   "work": "Rewrite: Mach 0-0.95 -> speed 0-163 kt, altitude 0-43,000 -> 0-14,000 ft; replace the cold-fuel text and both quiz questions with icing judgement near 0 C; remove the heated-probe note. Use speed.vne, cb.pitot_heat (contrast only). NO FACT: the 172S OAT probe type, heating or correction in the G1000; cruise TAS is only in facts.d/flight.json (perf.cruise_8000_2700_ktas). ERROR TO FIX: At 35,000 ft ISA (218.8 K) and Mach 0.8 the rise is 0.2 x 0.64 x 218.8 = 28.0 K. The intro says 27 degrees and the quiz's correct option is '27 C', while its own explanation says 28 K.",
+   "done": true
   },
   "foa:15": {
    "cls": "hide",

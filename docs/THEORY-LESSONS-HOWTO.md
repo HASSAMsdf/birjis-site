@@ -26,6 +26,7 @@ For whoever writes the next batch. The list of lessons and what each one needs: 
 - Never use `ilExtra` for a lesson's text: that would leave paid text in the public page.
 
 ## The loop (about 10 seconds)
+In a fresh folder run `npm run build` once first (30 seconds).
 ```
 npm run lessons:quick                                             # build, extract the paid texts, English, the Claude copies, check the pairs
 node tests/cessna_lessons_test.js rds:0,rds:1                     # your lessons: readings, drawing, English, the button
