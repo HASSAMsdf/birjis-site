@@ -34,7 +34,7 @@
 .uiCard:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
 .uiCard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .uiTh{aspect-ratio:4/3;border-radius:var(--r);background:var(--thumb-bg);display:grid;place-items:center;overflow:hidden}
-.uiTh img{width:100%;height:100%;object-fit:contain}
+.uiTh{position:relative}.uiTh img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .uiCard b{font-size:14px;font-weight:600;line-height:1.4;padding-inline:4px}
 .uiCard small{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;padding-inline:4px}
 .uiBrowse{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:start;padding:16px 18px;border-radius:var(--r-xl);border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 18%,var(--panel)),var(--panel) 65%);color:var(--ink);box-shadow:var(--sh2);margin-top:6px;min-height:76px;transition:transform var(--dur1) var(--ease)}

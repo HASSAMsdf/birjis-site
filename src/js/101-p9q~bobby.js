@@ -78,12 +78,12 @@ function bobHostShow(text,kind,ms){
   BOB.capKind=text?kind:""; bobCapFit();
   clearTimeout(BOB.capT); if(text&&ms) BOB.capT=setTimeout(()=>bobHostShow("",""),ms);
 }
-/* the corner bubble covers no control (a button, a link, a field, a tab, the lesson's lock box) and no heading under it: above Meyslon as
+/* the corner bubble covers no control (a button, a link, a field, a tab, the lesson's lock box), no heading, no motion, no table and no empty-list message under it: above Meyslon as
    before when that place is free, else higher up the same edge, then narrower (240, then 200 px, more lines). With no free place at all
    it stays where it always was (false), except the first-visit greeting (kind "greet": a hint, while Meyslon waves), which waits unseen
    (its time still runs) until a place is free. Placed again while it shows: when the page scrolls or resizes, and twice a second (a tab
    or a lesson drawn under it). Layout boxes (offset*: a fixed box's are the viewport's), not the pop-in animation's transformed ones. */
-const BOB_CAP_AVOID='button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.acLockBox,h1,h2,h3,h4';
+const BOB_CAP_AVOID='button,a[href],input,select,textarea,summary,[role="button"],[role="tab"],.acLockBox,h1,h2,h3,h4,figure[data-motion],.uiEmpty,table';
 function bobCapFit(){ const W=BOB.wid; if(!W) return; const c=W.cap;
   if(c.hidden){ c.style.visibility=""; clearInterval(BOB.capIv); BOB.capIv=0; return; }
   c.style.visibility=!bobCapPlace(c)&&BOB.capKind==="greet"?"hidden":""; if(!BOB.capIv) BOB.capIv=setInterval(bobCapFit,500); }

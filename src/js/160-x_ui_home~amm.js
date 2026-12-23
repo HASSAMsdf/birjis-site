@@ -103,7 +103,7 @@ function ammStruct(){
       <p class="status">الفصل 32 = عجلات الهبوط، والقسم 41 = العجلات والفرامل، و601 = فحص. ترقيم الفصول موحّد بين الشركات حسب مواصفة ATA iSpec 2200، ${JETS?"فالفصل 32 هو عجلات الهبوط في إيرباص وبوينغ معاً.":"فالفصل 32 هو عجلات الهبوط في كل دليل يتبعها."}</p>
       <div class="pblk">${PAGE_BLOCKS.map(([a,b])=>`<div><b dir="ltr">${a}</b><span>${esc(b)}</span></div>`).join("")}</div></div>
     <h3 class="ammh">فصول ATA — اضغط فصلاً لترى قطعه على النموذج</h3>
-    <div class="atagrid">${ATA_CH.map(([n,t])=>{ const ps=partsOf(n); return `<button type="button" class="ata${ps.length?"":" none"}" data-ata="${n}" ${ps.length?"":"aria-disabled=\"true\""}><b dir="ltr">${n}</b><span>${esc(t)}</span>${ps.length?`<em>${ps.length} قطعة</em>`:""}</button>`; }).join("")}</div>
+    <div class="atagrid">${ATA_CH.map(([n,t])=>{ const ps=partsOf(n); return `<button type="button" class="ata${ps.length?"":" none"}" data-ata="${n}" ${ps.length?"":"aria-disabled=\"true\""}><b dir="ltr">${n}</b><span>${esc(t)}</span>${ps.length?`<em>${arCount(ps.length,"قطعة واحدة","قطعتان","قطع","قطعة")}</em>`:""}</button>`; }).join("")}</div>
     <div id="ataOut" class="status" aria-live="polite"></div>`;
 }
 function ammTasks(){
@@ -145,7 +145,7 @@ function ammMount(root){
     if(e.target.closest("[data-ar]")){ delete AMMS.done[AMMS.task]; ammSave(); renderTab(); return; }
     const a=e.target.closest("[data-ata]"); if(a&&!a.classList.contains("none")){ const ch=a.dataset.ata, ids=Object.keys(PARTS).filter(partVisible).filter(id=>(PARTS[id].ata||"").match(/\d+/g)&&PARTS[id].ata.match(/\d+/g).indexOf(ch)>=0);
       el.querySelector("#ataOut").innerHTML=`الفصل ${ch}: `+ids.map(id=>`<button type="button" class="btn sm" data-ash="${id}" data-asa="">${esc(PARTS[id].ar)}</button>`).join(" ");
-      el.querySelectorAll("[data-ata]").forEach(b=>b.setAttribute("aria-pressed",b===a)); return; }
+      el.querySelectorAll("[data-ata]").forEach(b=>b.setAttribute("aria-pressed",b===a)); el.querySelector("#ataOut").scrollIntoView({block:"center",behavior:reduced()?"auto":"smooth"}); return; }   /* the parts are written under the whole grid: bring them into sight */
   });
   el.addEventListener("change",e=>{
     const c=e.target.closest("[data-as]"); if(!c) return; const d=AMMS.done[AMMS.task]||(AMMS.done[AMMS.task]={});

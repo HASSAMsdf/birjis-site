@@ -43,7 +43,7 @@ function secV2Bind(el){ if(el) el.querySelectorAll("[data-secac]").forEach(b=>b.
     if(!root.querySelector(".secv2")){ root.insertAdjacentHTML("afterbegin",secV2HTML()); secV2Bind(root.querySelector(".secv2")); } }catch(e){ console.error(e); } };
   /* Home is drawn before /api/auth/me answers, so the cards are redrawn whenever the account changes (acRefresh sends "acct": the
      answer itself, sign-in, sign-out, the owner check): «مفتوح» / «عندي كود» follow the account without re-rendering Home */
-  document.addEventListener("acct",()=>{ try{ const o=document.querySelector(".secv2"); if(!o) return; o.insertAdjacentHTML("afterend",secV2HTML()); const n=o.nextElementSibling; o.remove(); secV2Bind(n); }catch(e){ console.error(e); } });
+  ["acct","il-lang"].forEach(ev=>document.addEventListener(ev,()=>{ try{ const o=document.querySelector(".secv2"); if(!o) return; o.insertAdjacentHTML("afterend",secV2HTML()); const n=o.nextElementSibling; o.remove(); secV2Bind(n); }catch(e){ console.error(e); } }));
   /* deep links from the section pages (/c172/ «افتح في التطبيق» is /?ac=c172): the aircraft, then Parts or the ?tab given with it */
   addEventListener("load",()=>setTimeout(()=>{ try{ const q=new URLSearchParams(location.search), ac=q.get("ac"), tab=q.get("tab"), t=tab&&document.querySelector(`[data-tab="${CSS.escape(tab)}"]`)?tab:null;
     if(ac==="c172"&&t==="ckpt"&&typeof c7Cockpit==="function") c7Cockpit(q.get("hl"),q.get("panel"));

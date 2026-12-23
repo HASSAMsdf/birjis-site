@@ -263,7 +263,8 @@ const IL_CSS_EN=`html[lang="en"]{--font-ar:system-ui,-apple-system,"Segoe UI",Ro
 html[lang="en"] body{letter-spacing:0}
 html[lang="en"] .ilBtn{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
 html[lang="en"] .hint,html[lang="en"] .dock,html[lang="en"] .bobmenu,html[lang="en"] .bobcap,html[lang="en"] .bobfcap{direction:ltr}
-html[lang="en"] [data-il-dup]{display:none!important}
+html[lang="en"] [data-il-dup],html[lang="en"] .uiDay>b+small[dir=ltr],html[lang="en"] .fxcard>b+span{display:none!important}
+html[lang="en"] .card{direction:ltr;inset-inline-end:auto;inset-inline-start:14px}
 html[lang="en"] :is(p,li,h1,h2,h3,h4,h5,td,th,label,summary,dd,dt,small,em,.status,.en){unicode-bidi:plaintext}
 html[lang="en"] .uiPeekBack svg,html[lang="en"] .uiGoI svg,html[lang="en"] .uiGo,html[lang="en"] .uiBk svg{transform:scaleX(-1)}
 html[lang="en"] .uiCl{animation-name:uiDriftR}

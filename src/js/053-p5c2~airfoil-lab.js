@@ -87,7 +87,7 @@ function labDraw(){
   ctx.fillText("الهواء يدخل من اليسار",12,H-14);
   ctx.strokeStyle=mut; ctx.beginPath(); ctx.moveTo(14,30); ctx.lineTo(70,30); ctx.lineTo(62,25); ctx.moveTo(70,30); ctx.lineTo(62,35); ctx.stroke();
   /* alert when the angle is past the critical value */
-  if(Math.abs(LAB.A)>14){ ctx.fillStyle="#C0392B"; ctx.direction="rtl"; ctx.textAlign="right"; ctx.fillText("تجاوزت الزاوية الحرجة: ينفصل الهواء عن السطح",W-12,22); }
+  if(Math.abs(LAB.A)>14){ const t="تجاوزت الزاوية الحرجة: ينفصل الهواء عن السطح"; ctx.direction="rtl"; ctx.textAlign="right"; const tw=ctx.measureText(t).width; ctx.fillStyle="#A93226"; ctx.fillRect(W-20-tw,4,tw+16,26); ctx.fillStyle="#fff"; ctx.fillText(t,W-12,22); }   /* on a plate of its own: the air streaks run behind it */
 }
 function labReadout(){
   const el=document.getElementById("labRo"); if(!el) return;

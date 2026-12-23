@@ -15,7 +15,7 @@ function uiPartsHTML(){
 }
 function uiFiltHTML(){
   const ch=(attr,on,txt,dot)=>`<button type="button" class="uiCh" ${attr} aria-pressed="${on}">${dot?`<i class="uiDot" style="--c:var(--${dot})"></i>`:""}${txt}</button>`;
-  const sys=`<div class="uiFr" role="group" aria-label="تصفية حسب النظام">${ch('data-uisys=""',!UIP.sys,"كل الأنظمة")}${Object.keys(SYS).map(k=>ch(`data-uisys="${k}"`,UIP.sys===k,esc(uiShort(k)),k)).join("")}</div>`;
+  const sys=`<div class="uiFr" role="group" aria-label="تصفية حسب النظام">${ch('data-uisys=""',!UIP.sys,"كل الأنظمة")}${Object.keys(SYS).filter(k=>UIP.sys===k||uiIndex().list.some(r=>PARTS[r.id].sys===k&&partVisible(r.id))).map(k=>ch(`data-uisys="${k}"`,UIP.sys===k,esc(uiShort(k)),k)).join("")}</div>`;
   const lv=`<div class="uiFr" role="group" aria-label="المستوى والخيارات"><span class="uiSeg" role="group" aria-label="المستوى">${[0,1,2,3].map(i=>ch(`data-uilv="${i}"`,UIP.lv===i,i?UI_LVN[i]:"كل المستويات")).join("")}</span>`
     +(AC_VIS.length>1?ch('data-uitog="here"',UIP.here,"على هذه الطائرة"):"")+ch('data-uitog="int"',UIP.int,"داخلية")+ch('data-uitog="fav"',UIP.fav,"★ المفضلة")
     +(UIP.par&&PARTS[UIP.par]?`<button type="button" class="uiCh uiPar" data-uipar="" aria-label="إلغاء تصفية القطع التابعة">ضمن: ${esc(PARTS[UIP.par].short||PARTS[UIP.par].ar)} <b aria-hidden="true">×</b></button>`:"")
@@ -36,7 +36,10 @@ function uiPager(total,pg){
   const n=Math.ceil(total/UI_PAGE); if(n<=1) return "";
   return `<nav class="uiPg" aria-label="التنقل بين الصفحات"><button type="button" class="uiCh" data-uipg="${pg-1}"${pg<=0?" disabled":""}>السابق</button><span>${pg+1} / ${n}</span><button type="button" class="uiCh" data-uipg="${pg+1}"${pg>=n-1?" disabled":""}>التالي</button></nav>`;
 }
+ilExtra([["لا توجد قطع في المفضلة بعد","No favourite parts yet"],["اضغط ★ في بطاقة أي قطعة حتى تظهر هنا.","Press ★ on any part's card to see it here."],["نتيجة واحدة","1 result"],["نتيجتان","2 results"],["قطعة واحدة","1 part"],["قطعتان","2 parts"],
+  ["ابحث: الاسم بالعربي أو الإنجليزي، أو رقم ATA","Search: name or ATA number"],...[3,4,5,6,7,8,9,10].flatMap(n=>[[`${n} نتائج`,`${n} results`],[`${n} قطع`,`${n} parts`]])]);
 function uiEmpty(){
+  if(UIP.fav&&!UIP.q&&!UIP.sys&&!UIP.lv) return `<div class="uiEmpty"><b>لا توجد قطع في المفضلة بعد</b><p>اضغط ★ في بطاقة أي قطعة حتى تظهر هنا.</p><button type="button" class="btn" data-uiclear>مسح البحث والتصفية</button></div>`;
   return `<div class="uiEmpty"><b>لا توجد قطع مطابقة</b><p>جرّب كلمة أقصر أو بالإنجليزية، أو أزل بعض عوامل التصفية.</p>${uiActive()?'<button type="button" class="btn" data-uiclear>مسح البحث والتصفية</button>':""}</div>`;
 }
 function uiGridHTML(){
@@ -49,7 +52,7 @@ function uiBodyHTML(){
   if(uiActive()){                                  /* results: flat, ranked, paginated */
     const res=uiResults(), pg=Math.min(UIP.pg,Math.max(0,Math.ceil(res.length/UI_PAGE)-1)); UIP.pg=pg;
     const rx=UIP.q?uiRx(uiToks(UIP.q)):null, rows=res.slice(pg*UI_PAGE,(pg+1)*UI_PAGE);
-    return `<div class="uiHd"><h3>${res.length?`${res.length} نتيجة`:"لا نتائج"}</h3></div>${rows.length?`<div class="uiList">${rows.map(r=>uiRow(r,rx)).join("")}</div>${uiPager(res.length,pg)}`:uiEmpty()}`;
+    return `<div class="uiHd"><h3>${res.length?arCount(res.length,"نتيجة واحدة","نتيجتان","نتائج","نتيجة"):"لا نتائج"}</h3></div>${rows.length?`<div class="uiList">${rows.map(r=>uiRow(r,rx)).join("")}</div>${uiPager(res.length,pg)}`:uiEmpty()}`;
   }
   const gl=new Set(uiGrpList().map(g=>g.id)), total=ix.list.filter(r=>gl.has(r.g)&&uiPass(r)).length;   /* (c7) what the groups below list: this family's groups (with «على هذه الطائرة» off too) */
   if(UIP.mode==="browse"){

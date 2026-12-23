@@ -36,7 +36,7 @@ function abCss(){ if(AB_CSS) return; AB_CSS=true; const st=document.createElemen
 .abTl{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .abTl li{display:grid;justify-items:center;gap:6px;text-align:center;font-size:12.5px;line-height:1.35;color:#C9D8F0}
 .abTl b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 17px/1 var(--font-mono,monospace);color:#0B1A2D;background:linear-gradient(135deg,#FFE2A6,#F0A53A);box-shadow:0 6px 14px -6px rgb(240 165 58 / .8)}
-.abTl li:last-child b{background:linear-gradient(135deg,#9CC8FF,#3D7FD6);color:#fff}
+.abTl li:last-child b{background:linear-gradient(135deg,#9CC8FF,#5E9BE8)}
 .abTx p{margin:0 0 14px;font-size:16px;line-height:2;color:#E3ECF8;overflow-wrap:anywhere}
 .abTx p:first-child::first-letter{font-size:1.25em;color:#F6C46A}
 .abE .abTx p{line-height:1.8}

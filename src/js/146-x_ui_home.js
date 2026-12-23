@@ -147,7 +147,7 @@ function uiHomeMount(root){
 .uiRt2{display:grid;gap:1px;min-width:0}
 .uiRt2 small{font-size:12px;color:var(--signal);font-weight:600}
 .uiRt2 b{font-size:15px;font-weight:600;line-height:1.45}
-.uiRt2 em{font-style:normal;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uiRt2 em{font-style:normal;font-size:12.5px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .uiGoI svg{width:20px;height:20px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .uiQuick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media (min-width:760px){.uiQuick{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -166,7 +166,7 @@ function uiHomeMount(root){
 .uiDay{display:grid;gap:6px;align-content:start;padding:14px;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--panel);box-shadow:var(--sh1);position:relative}
 .uiDk{justify-self:start;font-size:11.5px;font-weight:600;color:var(--gold-ink);background:linear-gradient(180deg,var(--gold),var(--gold2));border-radius:999px;padding:2px 10px}
 .uiDi{height:120px;border-radius:var(--r);background:var(--thumb-bg);display:grid;place-items:center;overflow:hidden}
-.uiDi img{width:100%;height:100%;object-fit:contain}
+.uiDi{grid-template-rows:100%}.uiDi img{width:100%;height:100%;min-height:0;object-fit:contain}
 .uiDi svg{width:44px;height:44px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .uiDay b{font-size:16px;font-weight:600;line-height:1.45}
 .uiDay small{font-size:12.5px;color:var(--muted);text-align:start}
