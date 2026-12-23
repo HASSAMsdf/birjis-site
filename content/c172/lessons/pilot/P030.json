@@ -77,21 +77,25 @@
     },
     {
      "at": 0.12,
+     "show": 0.22,
      "text": "الموقف في الوسط: رمز الطائرة ثابت والأفق يتحرك خلفه، والقطعة تحت المثلث تبين الانزلاق.",
      "text_en": "The attitude in the middle: the aircraft symbol stays still and the horizon moves behind it. The bar under the triangle shows slip."
     },
     {
      "at": 0.31,
-     "text": "السرعة على اليسار: القيمة في المربع، والألوان حدود الشريط، والخط الأرجواني يتنبأ بالسرعة بعد ثوانٍ.",
-     "text_en": "The speed on the left: the value in the box, the colours of the limits on the tape, and the magenta line that predicts the speed a few seconds ahead."
+     "show": 0.42,
+     "text": "السرعة على اليسار: القيمة في المربع، والألوان على الشريط حدود السرعة، والخط الأرجواني يتنبأ بالسرعة بعد ثوانٍ.",
+     "text_en": "The speed on the left: the value in the box, the coloured bands on the tape for the speed limits, and the magenta line that predicts the speed a few seconds ahead."
     },
     {
      "at": 0.49,
+     "show": 0.58,
      "text": "الارتفاع على اليمين: السماوي هو الارتفاع الذي اخترته أنت، والمؤشر بجانبه للسرعة العمودية.",
      "text_en": "The altitude on the right: cyan is the altitude you selected, and the pointer beside it is the vertical speed."
     },
     {
      "at": 0.67,
+     "show": 0.78,
      "text": "الاتجاه في الأسفل: الدائرة تدور، والعلامة السماوية هدفك، والأرجواني مسار GPS وانحرافك عنه.",
      "text_en": "The heading at the bottom: the rose turns, the cyan bug is your target, and magenta is the GPS course and your deviation from it."
     },

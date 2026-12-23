@@ -39,7 +39,7 @@ export default {
       else for (const q of nx) { g.beginPath(); g.moveTo(q - 5 * z, ny - 1); g.lineTo(q + 5 * z, ny - 1); g.lineTo(q, ny + 11 * z); g.closePath(); g.fillStyle = on ? c : C.panel; g.fill(); g.strokeStyle = e; g.stroke();
         if (on) for (let i = 0; i < 3; i++) { const v = (p * 26 + i / 3) % 1; g.fillStyle = alpha(c, 1 - v); g.beginPath(); g.arc(q + (i - 1) * 5 * z * v, ny + (12 + v * 12) * z, 1.4 * z, 0, PI2); g.fill(); } }
       const o = { s: fs, w: me ? 700 : 500, c: me ? C.accent : on ? C.ink : C.muted, bg: alpha(C.bg, 0.85), mw: Math.min(W * 0.3, 150) };
-      if (k === "sel") label(g, env.t(NAME[k]), x - r - 8, y + 4, { ...o, a: "right" }); else if (k === "dis") label(g, env.t(NAME[k]), x, y + r * 0.72 + fs * 0.85, o); else if (k === "noz") label(g, env.t(NAME[k]), (nx[1] + nx[2]) / 2, ny - fs * 1.25, o); else label(g, env.t(NAME[k]), x, y + (k === "str" ? r * 0.9 : r) + fs * 0.85, o); }
+      if (k === "sel") label(g, env.t(NAME[k]), x - r - 8, y + 4, { ...o, a: "right" }); else if (k === "dis") { const y1 = y + r * 0.72 + fs * 0.85; if (y1 + fs * 0.8 < H) label(g, env.t(NAME[k]), x, y1, o); else label(g, env.t(NAME[k]), x - r * 0.72 - 9, y + fs * 0.45, { ...o, a: "right" }); }   /* a low stage: beside it, not under it */ else if (k === "noz") label(g, env.t(NAME[k]), (nx[1] + nx[2]) / 2, ny - fs * 1.25, o); else label(g, env.t(NAME[k]), x, y + (k === "str" ? r * 0.9 : r) + fs * 0.85, o); }
     label(g, env.t("الجدار الناري"), X(0.5), fy, { s: Math.max(11, fs - 1), c: C.muted, bg: C.bg });
   },
 };

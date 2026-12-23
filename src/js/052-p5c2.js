@@ -13,7 +13,7 @@ const GL = !HAS3D ? null : (()=>{
   const env={}, builds={}, sph={theta:Math.PI-0.75,phi:1.12,r:100}, tgt=new V3(), goal={t:new V3(),r:100,on:false};
   const ray=new THREE.Raycaster(), mouse=new THREE.Vector2(), ptrs=new Map();
   const pulled={}; let pulledTgt={};
-  const animV={}, animPlay={}, spinA={}, dmO=new THREE.Object3D(), hAx=new THREE.Vector3(), hQ=new THREE.Quaternion(); let lastNow=0, lastDoor=-1, shX=0, shY=0;
+  const animV={}, animPlay={}, spinA={}, spinT={}, dmO=new THREE.Object3D(), hAx=new THREE.Vector3(), hQ=new THREE.Quaternion(); let lastNow=0, lastDoor=-1, shX=0, shY=0;
   let flowObj=null, flowOn=false, flowKey=null, vgoal=null, camEase=0.12;
   const PULLK=0.24;
   /* (v31) syncI() asks for the system colours once per material (hundreds of getComputedStyle calls on every hover change): cached for a moment, and a copy is returned because callers change it */
@@ -427,7 +427,7 @@ const GL = !HAS3D ? null : (()=>{
         } else if(an.t==="move"){ const k=u.mvk!==undefined?u.mvk:(an.unit==="ln"?B.engLn:rc); mx=an.vec[0]*k*v; my=an.vec[1]*k*v; mz=an.vec[2]*k*v; }
         else if(an.t==="spin"){
           const mkOK=!an.mk||(m.material&&m.material.userData.mk===an.mk);
-          spinA[id]=(spinA[id]||0)+dt*an.spd*v;
+          if(spinT[id]!==sec){ spinT[id]=sec; spinA[id]=(spinA[id]||0)+dt*an.spd*v; }   /* one angle for the part per picture: counted per mesh, the propeller's red tips turned away from its blades */
           if(mkOK){ if(an.ax==="z") rz=spinA[id]; else if(an.ax==="y") ry=spinA[id]; else rx=spinA[id]; }
         }
         else if(an.t==="breathe"){ sc=1+an.amp*v*(0.6+0.4*Math.sin(sec*2)); }
@@ -489,7 +489,9 @@ const GL = !HAS3D ? null : (()=>{
     if(shX||shY){ const W=host.clientWidth, Hh=host.clientHeight; cam.setViewOffset(W,Hh,-shX*W,shY*Hh,W,Hh); } else cam.clearViewOffset();
     cam.updateProjectionMatrix(); cam.lookAt(tgt);
   }
+  let stale=false;   /* paintTo gave the drawing buffer a lesson's size: the view takes its own back before it draws again */
   function step(){
+    if(stale&&host.clientWidth>1){ stale=false; resize(); }
     let ch=dirty;
     if(goal.on){ tgt.lerp(goal.t,camEase); sph.r+=(goal.r-sph.r)*camEase; if(tgt.distanceTo(goal.t)<0.03&&Math.abs(goal.r-sph.r)<0.03) goal.on=false; ch=true; }
     if(vgoal){ let da=vgoal.theta-sph.theta; da=Math.atan2(Math.sin(da),Math.cos(da)); sph.theta+=da*camEase*1.15; sph.phi+=(vgoal.phi-sph.phi)*camEase*1.15;
@@ -548,7 +550,7 @@ const GL = !HAS3D ? null : (()=>{
     paintTo:(g,W,H,dpr,sc2,cam2)=>{ if(!ready||failed||ctxLost||lent||!W||!H) return false;
       const on=host.clientWidth>0&&running; let w=Math.round(W*dpr), h=Math.round(H*dpr);
       if(on){ const k=Math.min(1,cvs.width/w,cvs.height/h); w=Math.floor(w*k); h=Math.floor(h*k); }
-      else { const q=ren.getPixelRatio(); if(cvs.width!==w||cvs.height!==h) ren.setSize(w/q,h/q,false); w=Math.min(w,cvs.width); h=Math.min(h,cvs.height); }
+      else { const q=ren.getPixelRatio(); if(cvs.width!==w||cvs.height!==h) { ren.setSize(w/q,h/q,false); stale=true; } w=Math.min(w,cvs.width); h=Math.min(h,cvs.height); }
       const q=ren.getPixelRatio(); ren.setViewport(0,0,w/q,h/q); ren.setScissor(0,0,w/q,h/q); ren.setScissorTest(true);
       try{ ren.clear(); ren.render(sc2,cam2); g.drawImage(cvs,0,cvs.height-h,w,h,0,0,W,H); }
       finally{ ren.setScissorTest(false); ren.setViewport(0,0,cvs.width/q,cvs.height/q); if(on){ ren.render(scene,cam); } }

@@ -32,8 +32,10 @@
 {"type":"show3d","label":"اعرض على الطائرة: …","parts":["fuel_tank","fuel_selector_valve"],"mode":"focus|xray|explode|cutaway|system"}
 {"type":"cockpit","label":"اعرض في القمرة: …","panel":"nxi|classic","hotspots":["fuel_selector"]}
 {"type":"check","q_ar":"سؤال تفكير سريع","a_ar":"الجواب"}
+{"type":"motion","kind":"model|explode|flow|cockpit|flight|diagram","scene":"<id مسجّل في site/v2/motion/scenes>","caption":"…","steps":[{"at":0,"show":0.12,"text":"…"},{"at":0.2,"text":"…"},{"at":0.5,"text":"…"}]}
 ```
 - كل درس فيه **show3d واحدة على الأقل** إن كان للموضوع قطعة على الطائرة، و**cockpit** إن كان له جهاز أو مفتاح. دروس اللوائح البحتة قد لا تحتاج.
+- **motion** واحدة على الأكثر بالدرس، والعقد الكامل في `tools/SPEC.md`: `at` بداية الخطوة، و`show` أين تقف الصورة لما يضغط الطالب الخطوة.
 - النص **نص عادي** فقط: بلا HTML وبلا Markdown (لا `**` ولا `#`). الموقع ينظّف ويعرض.
 
 ## اللغة

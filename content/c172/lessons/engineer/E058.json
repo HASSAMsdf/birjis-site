@@ -66,8 +66,9 @@
    "title_en": "Removal, cleaning and inspection (for understanding; the exact procedure comes from the maintenance manual)",
    "items": [
     "ارفع الطائرة بالطريقة والأدوات التي يحددها الدليل، وأزل غطاء العجلة الانسيابي إن وُجد.",
+    "فرّغ الإطار من الهواء تماماً قبل أن تلمس صامولة المحور: قد تكون الصامولة الشيء الوحيد الذي يمسك عجلة متشققة.",
     "في العجلة الرئيسية افصل أجزاء المكبح بالطريقة المحددة، ثم أزل المسمار الفاصل (Cotter pin, ATA 20) وصامولة المحور واسحب العجلة.",
-    "فرّغ الإطار من الهواء تماماً قبل فك براغي الربط، ثم افصل النصفين.",
+    "حرّر حافتي الإطار من الجنط والبراغي ما زالت مشدودة، ثم فك براغي الربط وافصل النصفين، وأخرج الإطار والأنبوب الداخلي.",
     "أخرج المخروطين وموانع التسرب، ونظّفها بالمذيب المعتمد، وجففها بالهواء دون أن تدير المحمل به.",
     "افحص البكرات والمخروط والحلقة الخارجية تحت إضاءة جيدة، وافحص نصفي العجلة بحثاً عن الشقوق والتآكل (Corrosion, ATA 51)، خصوصاً عند مقعد الإطار وحول ثقوب البراغي.",
     "إن شككت في شق فطبّق الفحص غير الإتلافي (Nondestructive inspection, ATA 51) الذي يحدده الدليل، كالسائل النافذ أو التيارات الدوامية.",
@@ -76,8 +77,9 @@
    ],
    "items_en": [
     "Jack the airplane using the method and equipment the manual specifies, and remove the wheel fairing if there is one.",
+    "Deflate the tire completely before you touch the axle nut: the nut may be the only thing holding a cracked wheel together.",
     "On the main wheel, disconnect the brake parts by the specified method, then remove the cotter pin (ATA 20) and the axle nut and pull off the wheel.",
-    "Deflate the tire completely before removing the through-bolts, then separate the two halves.",
+    "Free both tire beads from the rim while the through-bolts are still tight, then remove the bolts, separate the two halves, and take out the tire and its inner tube.",
     "Remove the two cones and the seals, clean them with the approved solvent, and dry them with air without letting the air spin the bearing.",
     "Inspect the rollers, the cone and the cup under good lighting, and inspect both wheel halves for cracks and corrosion (ATA 51), especially at the tire bead seat and around the bolt holes.",
     "If you suspect a crack, apply the nondestructive inspection that the manual specifies, such as liquid penetrant or eddy current.",
@@ -94,38 +96,45 @@
    "steps": [
     {
      "at": 0,
+     "show": 0.12,
      "text": "العجلة في مكانها تحت الغطاء الانسيابي. يُنزع الغطاء أولاً، والطائرة مرفوعة بالطريقة التي يحددها الدليل.",
      "text_en": "The wheel is in place under its fairing. The fairing comes off first, with the aircraft raised the way the manual says."
     },
     {
      "at": 0.125,
+     "show": 0.215,
+     "text": "قبل صامولة المحور وقبل أي برغي: يُفرَّغ الإطار من الهواء تماماً. الصامولة قد تكون الشيء الوحيد الذي يمسك عجلة متشققة، والضغط المحبوس يقذف نصفها بعنف.",
+     "text_en": "Before the axle nut and before any bolt: the tire is fully deflated. The nut may be all that holds a cracked wheel together, and trapped pressure can throw a half violently."
+    },
+    {
+     "at": 0.23,
+     "show": 0.3,
      "text": "ننظر من الجهة الداخلية: تُفصل أجزاء المكبح الثابتة، ويبقى القرص على العجلة لأنه يدور معها. شكل المكبح هنا مبسّط.",
      "text_en": "Seen from the inner side: the fixed brake parts are separated, and the disc stays on the wheel because it turns with it. The brake is drawn in a simple form."
     },
     {
-     "at": 0.25,
+     "at": 0.355,
+     "show": 0.55,
      "text": "يُسحب المسمار الفاصل، ثم تُفك صامولة المحور، ثم تُسحب العجلة كاملة عن المحور.",
      "text_en": "The cotter pin is pulled, then the axle nut comes off, then the whole wheel slides off the axle."
     },
     {
-     "at": 0.45,
-     "text": "قبل أي برغي: يُفرَّغ الإطار من الهواء تماماً. الضغط المحبوس يقذف نصف العجلة بعنف.",
-     "text_en": "Before any bolt: the tyre is fully deflated. Trapped pressure can throw a wheel half violently."
+     "at": 0.562,
+     "show": 0.715,
+     "text": "تُحرَّر حافتا الإطار من الجنط والبراغي ما زالت مشدودة، ثم تُفك براغي الربط، فينفصل النصفان ويخرج الإطار والأنبوب الداخلي من بينهما.",
+     "text_en": "The tire beads are freed from the rim while the bolts are still tight, then the through-bolts come out, the two halves part, and the tire and its inner tube come out from between them."
     },
     {
-     "at": 0.505,
-     "text": "تُفك براغي الربط، فينفصل النصفان ويخرج الإطار من بينهما.",
-     "text_en": "The through bolts come out, the two halves part, and the tyre comes out from between them."
-    },
-    {
-     "at": 0.67,
+     "at": 0.73,
+     "show": 0.83,
      "text": "يخرج مخروط المحمل ومانع التسرب من كل نصف. الحلقة الخارجية مكبوسة وتبقى داخل النصف. هنا وقت التنظيف والفحص.",
      "text_en": "The bearing cone and the seal come out of each half. The cup is pressed in and stays in the half. This is the time to clean and inspect."
     },
     {
-     "at": 0.85,
-     "text": "التركيب بعكس الترتيب، مع مسمار فاصل جديد. قيم الشد وضبط الصامولة من دليل الصيانة فقط.",
-     "text_en": "Assembly goes in the reverse order, with a new cotter pin. Torque values and the nut setting come only from the maintenance manual."
+     "at": 0.86,
+     "show": 1,
+     "text": "التركيب بعكس الترتيب، إلا النفخ: بعد شد البراغي وقبل تركيب العجلة على المحور، داخل قفص أمان. المسمار الفاصل جديد، وقيم الشد وضبط الصامولة من دليل الصيانة فقط.",
+     "text_en": "Assembly goes in the reverse order, except the inflation: after the bolts are torqued and before the wheel goes on the axle, inside a safety cage. The cotter pin is new, and torque values and the nut setting come only from the maintenance manual."
     }
    ]
   },
@@ -141,8 +150,8 @@
    "tone": "safety",
    "title": "طاقتان مخزنتان",
    "title_en": "Two kinds of stored energy",
-   "text": "تدوير المحمل الجاف بالهواء المضغوط قد يدفعه إلى سرعة عالية بلا تزييت فيتلف سطحه، وقد يتفكك فتتطاير البكرات. أمسكه بإحكام ووجّه الهواء دون أن يدور. والعجلة المنقسمة والإطار منفوخ تخزن طاقة تكفي لقذف نصفها بعنف عند فك البراغي، ففرّغ الإطار دائماً قبل ذلك. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد.",
-   "text_en": "Spinning a dry bearing with compressed air can drive it to high speed without lubrication, damaging its surfaces, and it can fly apart and throw the rollers. Hold it firmly and direct the air at it without letting it spin. A split wheel with an inflated tire stores enough energy to throw one of its halves violently when the bolts are removed, so always deflate the tire first. This lesson is for educational use only; follow the approved maintenance manual."
+   "text": "تدوير المحمل الجاف بالهواء المضغوط قد يدفعه إلى سرعة عالية بلا تزييت فيتلف سطحه، وقد يتفكك فتتطاير البكرات. أمسكه بإحكام ووجّه الهواء دون أن يدور. والعجلة المنقسمة والإطار منفوخ تخزن طاقة تكفي لقذف نصفها بعنف عند فك صامولة المحور أو البراغي، ففرّغ الإطار دائماً قبل ذلك. هذا الدرس تعليمي؛ اتبع دليل الصيانة المعتمد.",
+   "text_en": "Spinning a dry bearing with compressed air can drive it to high speed without lubrication, damaging its surfaces, and it can fly apart and throw the rollers. Hold it firmly and direct the air at it without letting it spin. A split wheel with an inflated tire stores enough energy to throw one of its halves violently when the axle nut or the bolts are removed, so always deflate the tire first. This lesson is for educational use only; follow the approved maintenance manual."
   },
   {
    "type": "text",
@@ -162,8 +171,8 @@
    "type": "text",
    "heading": "أخطاء شائعة",
    "heading_en": "Common mistakes",
-   "text": "أولاً: فك براغي العجلة والإطار منفوخ.\n\nثانياً: إضافة شحم إلى محمل قديم دون تنظيفه وفحصه.\n\nثالثاً: خلط أنواع الشحم أو استعمال شحم غير معتمد.\n\nرابعاً: إعادة استعمال المسمار الفاصل القديم.\n\nخامساً: غسل العجلات بماء عالي الضغط يدفع الماء خلف الموانع.",
-   "text_en": "First: removing the wheel bolts while the tire is inflated.\n\nSecond: adding grease to an old bearing without cleaning and inspecting it.\n\nThird: mixing grease types or using an unapproved grease.\n\nFourth: reusing the old cotter pin.\n\nFifth: washing the wheels with high-pressure water that forces water past the seals."
+   "text": "أولاً: فك صامولة المحور أو براغي العجلة والإطار منفوخ.\n\nثانياً: إضافة شحم إلى محمل قديم دون تنظيفه وفحصه.\n\nثالثاً: خلط أنواع الشحم أو استعمال شحم غير معتمد.\n\nرابعاً: إعادة استعمال المسمار الفاصل القديم.\n\nخامساً: غسل العجلات بماء عالي الضغط يدفع الماء خلف الموانع.",
+   "text_en": "First: removing the axle nut or the wheel bolts while the tire is inflated.\n\nSecond: adding grease to an old bearing without cleaning and inspecting it.\n\nThird: mixing grease types or using an unapproved grease.\n\nFourth: reusing the old cotter pin.\n\nFifth: washing the wheels with high-pressure water that forces water past the seals."
   },
   {
    "type": "text",

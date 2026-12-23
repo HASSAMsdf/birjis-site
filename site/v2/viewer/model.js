@@ -407,7 +407,7 @@ export function buildC172() {
   part("fuel_vent_line", [[tube([[ventP[0], ventP[1] + 0.03, ventP[2]], [ventP[0] + 0.02, ventP[1] - 0.06, ventP[2]], [ventP[0] + 0.1, ventP[1] - 0.12, ventP[2]]], 0.008, 8), sys("fuel")]], { system: "fuel", explode: [0, 0.4, -0.2] });
   const strainer = [fwS.x + 0.07, 0.8, -0.2];
   part("fuel_sampler_drain", [[merge([...[1, -1].map((s) => at(cyl(0.012, 0.012, 0.03, 8), ...wingPt(0.9 * s, 0.45, -1, 0.012))), at(cyl(0.012, 0.012, 0.03, 8), strainer[0], sectionAt(FW - 0.07).bot - 0.012, -0.12)]), M.metal]], { system: "fuel", explode: [0, -0.3, 0] });
-  const selector = [0.55, FLOOR + 0.03, 0], reservoir = [0.38, FLOOR - 0.06, 0], shutoff = [0.82, FLOOR + 0.04, 0.06], auxPump = [0.6, FLOOR - 0.06, 0.12];   // the pump sits after the reservoir and before the shutoff valve (IM section 7, fuel system)
+  const selector = [0.55, FLOOR + 0.03, 0], reservoir = [0.38, FLOOR - 0.06, 0], shutoff = [fwS.x - 0.12, FLOOR - 0.03, 0.06], auxPump = [fwS.x - 0.24, FLOOR - 0.06, 0.12];   // the order: reservoir, pump, shutoff valve, strainer (IM section 7, fuel system). The pump is 9.5 in aft of the firewall (NAV III manual, section 6, item 28-01-R); the valve between it and the firewall is an estimate (TODO-VERIFY)
   part("fuel_selector_valve", [[at(box(0.08, 0.03, 0.08), ...selector), sys("fuel")]], { system: "fuel", internal: true, explode: [0, 0.3, 0] });
   part("fuel_shutoff_valve", [[at(cyl(0.02, 0.02, 0.05, 10), ...shutoff), sys("fuel")]], { system: "fuel", internal: true });
   part("fuel_reservoir_tank", [[at(box(0.16, 0.07, 0.14), ...reservoir), sys("fuel")]], { system: "fuel", internal: true });

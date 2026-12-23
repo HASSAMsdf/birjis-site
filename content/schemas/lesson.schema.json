@@ -425,6 +425,11 @@
            "minimum": 0,
            "exclusiveMaximum": 1
           },
+          "show": {
+           "type": "number",
+           "exclusiveMinimum": 0,
+           "maximum": 1
+          },
           "text": {
            "type": "string",
            "minLength": 8

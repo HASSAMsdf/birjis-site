@@ -60,26 +60,31 @@
     },
     {
      "at": 0.2,
+     "show": 0.28,
      "text": "انعطاف إلى اليسار: الضلع المستعرض عمودي على المدرج، والطائرة ما زالت تصعد.",
      "text_en": "A left turn: the crosswind leg is at a right angle to the runway, and the aircraft is still climbing."
     },
     {
      "at": 0.34,
+     "show": 0.46,
      "text": "الضلع الموازي على ارتفاع الدائرة، والريح من الخلف. القادم من الخارج يدخل بزاوية عند منتصف هذا الضلع.",
      "text_en": "The downwind leg at pattern altitude, with the wind behind. Traffic arriving from outside joins at an angle, at the middle of this leg."
     },
     {
      "at": 0.5,
+     "show": 0.57,
      "text": "محاذاة نقطة الملامسة: تخفيف القدرة وبدء النزول.",
      "text_en": "Abeam the touchdown point: reduce power and start down."
     },
     {
      "at": 0.68,
+     "show": 0.74,
      "text": "الضلع الأساسي: ابحث عن أي طائرة على الاقتراب النهائي قبل أن تنعطف.",
      "text_en": "The base leg: look for any aircraft on final before you turn."
     },
     {
      "at": 0.8,
+     "show": 0.95,
      "text": "الاقتراب النهائي على خط المدرج وعكس الريح حتى الملامسة.",
      "text_en": "Final approach on the runway line, into the wind, down to touchdown."
     }

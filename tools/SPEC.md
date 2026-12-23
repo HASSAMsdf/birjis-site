@@ -14,6 +14,7 @@ One motion component for every lesson: a stage, a scrub slider the student drags
 
 - `kind`: `model` (a moving part of the 3D aircraft), `explode` (take apart and put together), `flow` (a system's flow), `cockpit` (a panel or a display), `flight` (a flight path), `diagram` (a moving drawing).
 - `scene`: an id registered in `site/v2/motion/scenes/`; its registered kind must equal `kind`.
+- A step may carry `show` (above its own `at`, not past the next step's): where the picture stands when the student presses the step, so that it shows what the text says is done. Without it the step stands just before the next one begins, the last step at the end.
 - `steps`: 3 to 8. `at` rises from 0 and stays below 1. The text says what the student sees at that moment; at most 40 words. A step's text is shown whether or not the motion runs, so the block teaches without JavaScript, without WebGL and with reduced motion.
 - A `diagram` block without a drawing yet, directly beside a motion, is not shown: the motion is the drawing (`render.mjs`).
 - Every number with a unit is `{{fact:key}}`, as everywhere. Caption and step texts are paid text: they live only in the lesson file, never in scene code. Scene code holds ids, geometry and labels of one or two words (Arabic and English pairs).
@@ -44,15 +45,16 @@ export default {
 ## 3. The player (`site/v2/motion/player.js`)
 
 - `mount(figure, {scenes, colours, fact, lang, gl})` turns the static figure of `render.mjs` into the player and returns `{destroy, seek, play, pause, state}`. The app and the site's pages use this one file; `tools/legacy/c172_gen.mjs` bundles it for the app (`src/js/186q-x_c172_motion.gen.js`, global `C7MO`; mounted by `186r`), and `site/v2/motion/page.js` mounts it on pages without the 3D view.
-- Controls: play / pause, restart, slider (native `input[type=range]`, 0..1000, works by touch, mouse and keyboard; `aria-valuetext` says the current step). Pressing a step moves there.
+- Controls: play / pause, restart, slider (native `input[type=range]`, 0..1000, works by touch, mouse and keyboard; `aria-valuetext` says the current step). Pressing a step stands at that step's result (`show`).
 - It draws only when something changed: no animation frame is asked for while paused, off screen, or on a hidden tab. One motion plays at a time.
 - It plays by itself once, the first time it is well inside the window, and stops at the end. Touching the slider pauses it.
 - `prefers-reduced-motion: reduce`: nothing plays by itself and nothing glides; the play button becomes «الخطوة التالية» and jumps from step to step. The slider works as usual.
-- No WebGL, or the 3D view lost: the steps stay, with one line that says why the picture is missing and the link to the part.
+- No 3D for good (no WebGL, or a page without the app's view): the figure goes flat: no empty stage, one line that says why, the steps stay and the button becomes «الخطوة التالية».
+- The 3D view still starting, or its context lost for a moment: one line says so, the clock does not run on, and the picture is tried again every 0.4 s while the stage is in sight.
 
 ## 4. Checks
 
-`tests/motion_test.js` (browser, 390 and 1280, Arabic and English): every scene at p = 0, .25, .5, .75, 1 forwards and backwards gives the same picture; drag, play, pause, restart, step press, keyboard; reduced motion; no frame asked for while paused; load time and frame time; no console error. `tests/motion_scenes.test.mjs` (Node, fake canvas): purity, labels with English, no text outside the stage. `tests/security_test.mjs`: no caption or step text in `dist/site` or `dist/app`.
+`tests/motion_test.js` (browser, 390 in Arabic and 1280 in English): every scene at p = 0, .25, .5, .75, 1 forwards and backwards gives the same picture; drag, play, pause, restart, step press, keyboard; reduced motion; no frame asked for while paused; the names of the flat scenes at six stage sizes in both languages (none cut, none on another); the flap steps stand at their settings; the picture does not follow the 3D view's cutaway, and the view keeps its own shape; a page without 3D; no console error. It prints the time to the first picture and the time a picture takes, without a limit (software drawing). `tests/motion_scenes.test.mjs` (Node, fake canvas): purity, labels with English, no text outside the stage. `tests/security_test.mjs`: no caption or step text in `dist/site` or `dist/app`.
 
 ## 5. What was there before, and what this sits on
 

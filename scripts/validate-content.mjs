@@ -174,6 +174,7 @@ function motionErrors(body, scenes = SCENES) {
   for (const b of M) { const s = scenes[b.scene], at = (b.steps || []).map((x) => x.at);
     if (!s) out.push(`motion: unknown scene ${b.scene} (site/v2/motion/scenes)`); else if (s.kind !== b.kind) out.push(`motion: scene ${b.scene} is ${s.kind}, the block says ${b.kind}`);
     if (at[0] !== 0 || at.some((x, i) => i && !(x > at[i - 1]))) out.push(`motion: steps must rise from 0 (${at.join(", ")})`);
+    (b.steps || []).forEach((x, i) => { if (x.show != null && !(x.show > x.at && x.show <= (at[i + 1] ?? 1.0001) - 0.0001)) out.push(`motion: step ${i + 1} stands at ${x.show}, outside its own stretch (${x.at} to ${at[i + 1] ?? 1})`); });
     for (const x of b.steps || []) if (words(x.text) > 40) out.push(`motion: a step has ${words(x.text)} words (40 at most): «${x.text.slice(0, 40)}»`);
     if (s) for (const k of s.facts || []) if (!FK.has(k)) out.push(`motion: scene ${b.scene} draws an unknown fact ${k}`); }
   return out;
@@ -181,6 +182,7 @@ function motionErrors(body, scenes = SCENES) {
 { const S = { a_b: { kind: "flow", facts: [] } }, st = (...a) => a.map((at) => ({ at, text: "نص الخطوة" })), T = (b, re, what) => { const m = motionErrors(b, S); if (re ? !m.some((x) => re.test(x)) : m.length) err("validate-content self-test", `the motion check: ${what}`); };
   const g = { type: "motion", scene: "a_b", kind: "flow", steps: st(0, 0.3, 0.6) };
   T([g], null, "flagged a good block"); T([{ ...g, scene: "zzz" }], /unknown scene/, "missed an unknown scene"); T([{ ...g, kind: "model" }], /the block says/, "missed a wrong kind"); T([{ ...g, steps: st(0, 0.6, 0.3) }], /must rise/, "missed steps out of order");
+  T([{ ...g, steps: st(0, 0.3, 0.6).map((x, i) => (i === 1 ? { ...x, show: 0.7 } : x)) }], /outside its own stretch/, "missed a step that stands in the next one"); T([{ ...g, steps: st(0, 0.3, 0.6).map((x, i) => ({ ...x, show: [0.2, 0.5, 1][i] })) }], null, "flagged good standing points");
   T([g, g], /one at most/, "missed a second motion"); T([{ type: "zoom" }], /unknown to/, "missed an unknown block type"); }
 
 // ---- lessons

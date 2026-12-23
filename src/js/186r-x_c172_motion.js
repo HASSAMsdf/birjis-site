@@ -14,7 +14,7 @@ function mo3Air(B){
     const q=new THREE.Mesh(m.geometry,m.material); q.matrixAutoUpdate=true; sc.add(q); A.ms.push({q,u,m0:m.material,id:u.id.replace(/^c7_/,""),P:u.P||[0,0,0]}); });
   return MO3.air=A;
 }
-function mo3Mat(A,m0,how){ const k=m0.uuid+"|"+how; let m=A.mats[k]; if(m) return m; m=m0.clone(); m.envMap=null; m.userData={};
+function mo3Mat(A,m0,how){ const k=m0.uuid+"|"+how; let m=A.mats[k]; if(m) return m; m=m0.clone(); m.envMap=null; m.userData={}; m.clippingPlanes=null; m.clipShadows=false; if(m.emissive) m.emissive.setRGB(0,0,0);   /* neither the cutaway nor the highlight of the 3D view */
   if(m0.userData.base) try{ m.color.set(m0.userData.base); }catch(e){}
   if(how==="ghost"){ m.transparent=true; m.opacity=0.13; m.depthWrite=false; } else { m.transparent=false; m.opacity=1; m.depthWrite=true; }
   if(how[0]==="#"){ m.color.set(how); m.emissive&&m.emissive.set(how); m.emissiveIntensity=0.1; }
@@ -38,9 +38,9 @@ function mo3Box(A,ids,side){ const b=new THREE.Box3(), t=new THREE.Box3(), set=n
 function mo3Cam(cam,ctr,size,dir,k,W,H){ cam.aspect=W/H; const half=Math.tan(cam.fov*Math.PI/360), r=Math.max(size.y/2/half,Math.max(size.x,size.z)/2/half/cam.aspect,size.length()*0.42/half/Math.max(1,cam.aspect))*(k||1.1);
   cam.position.copy(ctr).addScaledVector(dir.normalize(),r+Math.min(size.x,size.z)/2); cam.near=Math.max(0.02,r/60); cam.far=r*12+40; cam.up.set(0,1,0); cam.lookAt(ctr); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true); }
 const MO_GL={
-  /* true drawn, "wait" the 3D view is still starting, false no 3D on this device */
+  /* true drawn, "wait" the 3D view is still starting, "lost" its context is gone for a moment, false no 3D on this device */
   paint(g,W,H,s,p,C,env){
-    if(typeof THREE==="undefined"||typeof GL==="undefined"||!GLOK) return false; const B=GL.dbg&&GL.dbg(); if(GL.lost&&GL.lost()) return false; if(!B||!B.c7) return "wait";
+    if(typeof THREE==="undefined"||typeof GL==="undefined"||!GLOK) return false; const B=GL.dbg&&GL.dbg(); if(GL.lost&&GL.lost()) return "lost"; if(!B||!B.c7) return "wait";
     let sc, cam, at; const W0=W, H0=H, bx=s.rect?s.rect(W,H):[0,0,W,H]; W=bx[2]; H=bx[3];   /* the part of the stage the 3D picture takes (the rest is the scene's own drawing) */
     if(s.three==="aircraft"){ const A=mo3Air(B), v=s.view(p,C); mo3Pose(A,v); sc=A.sc; cam=A.cam; cam.fov=v.cam.fov||30;
       if(!A.fit) A.fit={}; const key=s.id+"|"+(v.cam.key||""); let F=A.fit[key]; if(!F){ const b=mo3Box(A,v.cam.fit,v.cam.side); F=A.fit[key]={c:b.getCenter(new THREE.Vector3()),s:b.getSize(new THREE.Vector3())}; }   /* framed once, at the first pose seen from p = 0: the picture does not swim while the part moves */
@@ -49,7 +49,7 @@ const MO_GL={
     else { let R=MO3.prop[s.id]; if(!R){ sc=new THREE.Scene(); mo3Lights(sc); const o=s.build(THREE); sc.add(o.root); R=MO3.prop[s.id]={sc,cam:new THREE.PerspectiveCamera(30,1.6,0.01,100),o}; }
       sc=R.sc; cam=R.cam; const v=s.pose(R.o,p); sc.updateMatrixWorld(true); cam.fov=v.fov||30; cam.aspect=W/H; const t=new THREE.Vector3().fromArray(v.target), k=Math.max(1,1.6/cam.aspect); cam.position.fromArray(v.pos).sub(t).multiplyScalar(k).add(t); cam.near=0.01; cam.far=60; cam.up.set(0,1,0); cam.lookAt(t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
       at=id=>{ const o=R.o.at&&R.o.at[id]; return o?o.getWorldPosition(new THREE.Vector3()):null; }; }
-    g.save(); g.translate(bx[0],bx[1]); const okp=GL.paintTo(g,W,H,env.dpr||1,sc,cam); g.restore(); if(!okp) return false;
+    g.save(); g.translate(bx[0],bx[1]); const okp=GL.paintTo(g,W,H,env.dpr||1,sc,cam); g.restore(); if(!okp) return "wait";
     if(s.over){ const e=Object.assign({},env,{at:(id,side)=>{ const q=at(id,side); if(!q) return null; q.project(cam); return [bx[0]+(q.x+1)/2*W,bx[1]+(1-q.y)/2*H]; }}); s.over(g,W0,H0,p,C,e); }
     return true;
   }
