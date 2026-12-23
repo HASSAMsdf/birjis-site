@@ -1,5 +1,7 @@
 // Smoke test of the deploy package (dist/site): every section is opened in Arabic and English at 360 px and 1280 px.
 // It FAILS on any console error or uncaught page error, on a section that does not open or stays empty, and when the 3D view does not start.
+// The airliners are hidden (src/js/000-visible.js), so their three tabs are not among the sections; a last pass shows them, as the kept
+// content must stay sound: those tabs on the 737 and one A380 flight.
 // It only WARNS (listed at the end) about horizontal overflow: fixing those is the mobile step of the plan.
 // usage: node tests/smoke.js [--quick]     (after ./build.sh && python3 tools/mksite.py; three.js and the fonts are served locally, no network)
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
@@ -30,7 +32,8 @@ const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 
       if (SELFHOSTED && await pg.evaluate('document.fonts.ready.then(()=>[...document.fonts].some(f=>f.family.includes("IBM Plex Sans Arabic")&&f.status==="loaded"))') !== true) fails.push(`${tag}: the self-hosted Arabic font did not load`);
       if (st.lang !== lang) fails.push(`${tag}: <html lang> is "${st.lang}"`); if (!st.three || !st.gl) fails.push(`${tag}: the 3D view did not start (three ${st.three}, WebGL ${st.gl})`);
       flush('load');
-      const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))]');
+      const tabs = await pg.evaluate('[...new Set([...document.querySelectorAll("[data-tab]")].map(e=>e.dataset.tab))].filter(t=>typeof TAB_HIDE==="undefined"||!TAB_HIDE.includes(t))');
+      if (tabs.length < 16) fails.push(`${tag}: only ${tabs.length} sections to open (${tabs})`);
       for (const t of tabs) {
         try { await pg.evaluate(`setTab(${JSON.stringify(t)})`); } catch (e) { fails.push(`${tag}: section "${t}" threw: ${String(e).slice(0, 160)}`); continue; }   // go on with the other sections
         await pg.waitForTimeout(quick ? 350 : 700);
@@ -66,6 +69,15 @@ const SELFHOSTED = fs.existsSync(SITE + '/vendor/three-r128.min.js');   // step 
     if (SELFHOSTED && ext.length) fails.push(`${tag}: requests to other hosts: ${[...new Set(ext.map(u => u.split('/').slice(0, 3).join('/')))].join(' ')}`);
     console.log(`${tag}: done`); await ctx.close();
   }
+  // the kept airliners, shown for this pass only
+  { const tag = 'all aircraft', ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage();
+    pg.on('pageerror', e => fails.push(`${tag}: page error: ${String(e).slice(0, 200)}`)); pg.on('console', m => { if (m.type() === 'error') fails.push(`${tag}: console: ${m.text().slice(0, 200)}`); });
+    await pg.addInitScript(() => { window.BIRJIS_VIS = ['a380', 'b747', 'b737', 'c172']; });
+    await pg.route('**/api/auth/me', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"user":{"email":"t@example.com","name":"","paidUntil":0,"active":false,"admin":false,"google":false,"password":true},"config":{}}' }));
+    try { await pg.goto(URL, { waitUntil: 'load' }); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"', null, { timeout: 30000 }); await pg.waitForTimeout(1500); await pg.evaluate('setAc("b737")'); await pg.waitForTimeout(700);
+      for (const t of ['mat', 'ctl', 'sim']) { await pg.evaluate(`setTab("${t}")`); await pg.waitForTimeout(700); const r = await pg.evaluate('({tab:S.tab,n:document.getElementById("tp").innerText.trim().length})'); if (r.tab !== t || r.n < 20) fails.push(`${tag}: section "${t}" did not open ${JSON.stringify(r)}`); else opened++; }
+      if (!quick) { await pg.evaluate('setTab("fly"); FLY.opts.ac="a380"; FLY.opts.scn="takeoff"; FLY.opts.hints=false; document.querySelector("#flyGo").click()'); await pg.waitForTimeout(3000); if (!(await pg.evaluate('FLY.on===true&&FLY.key==="a380"&&!!FLY.s'))) fails.push(`${tag}: the A380 flight did not start`); await pg.evaluate('flyStop()'); await pg.waitForTimeout(500); }
+    } catch (e) { fails.push(`${tag}: ${String(e).slice(0, 200)}`); } console.log(`${tag}: done`); await ctx.close(); }
   await b.close(); srv.close();
   warns.forEach(x => console.log('WARN', x)); fails.forEach(x => console.log('FAIL', x));
   console.log(fails.length ? `SMOKE FAILED: ${fails.length} problem(s)` : `SMOKE OK: ${opened} section openings, 0 console errors, ${warns.length} warning(s)`); process.exit(fails.length ? 1 : 0);
