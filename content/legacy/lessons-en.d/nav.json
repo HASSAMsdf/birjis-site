@@ -1,0 +1,162 @@
+{
+ "lessons": {
+  "nav:0": {
+   "en": [
+    [
+     "مثال السيسنا: محطتان بينهما 60 ميلاً بحرياً. في G1000 اضبط تردد المحطة الأولى، واختر VOR1 بمفتاح CDI، ثم أدر مقبض CRS حتى تتوسط الإبرة ومؤشر الاتجاه على FROM: الرقم المختار هو الإشعاع الذي أنت عليه. كرّر ذلك مع المحطة الثانية على VOR2. حافة المقياس تعني انحرافاً بنحو 10°، فالإبرة القريبة من الوسط تبقي الخطأ في حدود درجة أو درجتين.",
+     "Cessna example: two stations 60 nautical miles apart. On the G1000 tune the first station, choose VOR1 with the CDI key, then turn the CRS knob until the needle is centred with the TO/FROM pointer on FROM: the selected number is the radial you are on. Repeat with the second station on VOR2. The edge of the scale means about 10° off, so a needle close to the centre keeps the error to a degree or two."
+    ],
+    [
+     "قريباً من الخط بين المحطتين",
+     "Near the line between the stations"
+    ],
+    [
+     "موقع السيسنا",
+     "Cessna position"
+    ],
+    [
+     "الإشعاعان لا يتقاطعان",
+     "The radials do not cross"
+    ],
+    [
+     "أقل ارتفاع لالتقاط المحطتين",
+     "Lowest altitude to receive both"
+    ],
+    [
+     "أعلى من سقف السيسنا",
+     "Above the Cessna's ceiling"
+    ],
+    [
+     "الاتجاهات هنا من الشمال الحقيقي للتبسيط. في الواقع يُقاس الإشعاع من الشمال المغناطيسي عند المحطة، فارسمه من وردة البوصلة المطبوعة حولها على الخريطة.",
+     "The directions here are from true north, to keep it simple. In reality a radial is measured from magnetic north at the station, so draw it from the compass rose printed around the station on the chart."
+    ],
+    [
+     "أقل ارتفاع هنا من خط البصر فوق أرض مستوية فقط. التلال ترفعه، ولكل محطة مدى منشور قد يكون أقصر.",
+     "The lowest altitude here comes only from line of sight over flat ground. Hills raise it, and each station has a published range that may be shorter."
+    ]
+   ],
+   "old": [
+    "الاتجاهات هنا حقيقية (north true). في الاستخدام الفعلي تُضاف تصحيحات الانحراف المغناطيسي للمحطة."
+   ]
+  },
+  "nav:1": {
+   "en": [
+    [
+     "الخطأ صغير ما دامت المسافة كبيرة، ويكبر كلما اقتربت من المحطة: السيسنا على 8,000 قدم فوق المحطة مباشرة يقرأ جهازها 1.3 ميل بحري، مع أن المسافة الأرضية صفر. وإذا كنت على بعد ميل بحري لكل 1,000 قدم من ارتفاعك فالخطأ أقل من 1.5%.",
+     "The error is small while the distance is large, and grows as you get closer to the station: at 8,000 feet directly over the station the Cessna's unit reads 1.3 nautical miles although the ground distance is zero. If you are one nautical mile away for every 1,000 feet of your height, the error is less than 1.5%."
+    ],
+    [
+     "المسافة التي يعطيها GPS في G1000 أفقية وليست مائلة. لذلك قد يختلف الرقمان قرب المحطة من غير أن يكون أحدهما معطلاً. وجهاز DME ليس في كل سيسنا: راجع قائمة تجهيزات طائرتك.",
+     "The distance the GPS gives on the G1000 is horizontal, not slant. So near the station the two numbers can differ without either of them being faulty. Not every Cessna has a DME: check your aircraft's equipment list."
+    ],
+    [
+     "قوس DME يُطار على قراءة الجهاز نفسها. على قوس 10 أميال وارتفاع 5,000 قدم يكون الفرق عن المسافة الأرضية 0.03 ميل فقط، فلا أثر له في السيسنا.",
+     "A DME arc is flown on the unit's own reading. On a 10-mile arc at 5,000 feet the difference from the ground distance is only 0.03 mile, so it does not matter in the Cessna."
+    ]
+   ],
+   "pat": [
+    [
+     "الجهاز يقرأ {0} NM",
+     "The DME reads {0} NM"
+    ],
+    [
+     "المسافة على الأرض {0} NM",
+     "Over the ground {0} NM"
+    ]
+   ],
+   "old": [
+    "الخطأ صغير ما دامت المسافة كبيرة، ويصبح كبيراً عند الاقتراب من المحطة أو الطيران على ارتفاع عالٍ: فوق المحطة مباشرة يقرأ الجهاز الارتفاع نفسه (6 NM عند 36000 قدم تقريباً). لذلك يحسب الحاسوب المسافة الأرضية أحياناً لتصحيح هذا.",
+    "عند قوس DME بمسافة ثابتة يلزم أخذ الارتفاع بالحسبان لكي يتطابق مسار الطائرة مع القوس الأرضي المطلوب."
+   ]
+  },
+  "nav:2": {
+   "en": [
+    [
+     "مثال السيسنا: سرعة الاقتراب بقلابات كاملة من 60 إلى 70 عقدة مؤشرة، وبلا قلابات من 65 إلى 75. بسرعة أرضية 65 عقدة يبقى على 5 أميال بحرية نحو 4.6 دقيقة حتى العتبة، وعلى ميل واحد أقل من دقيقة. لذلك ثبّت الطائرة على المسار مبكراً، ثم صحّح تصحيحات صغيرة نحو الإبرة: إذا كنت يمين المسار مالت الإبرة إلى اليسار.",
+     "Cessna example: the approach speed is 60 to 70 knots indicated with full flaps, and 65 to 75 with the flaps up. At a ground speed of 65 knots about 4.6 minutes remain to the threshold from 5 nautical miles, and less than a minute from one mile. So settle on the course early, then make small corrections towards the needle: if you are right of course, the needle moves left."
+    ],
+    [
+     "الانحراف الجانبي (يمين +)",
+     "Lateral offset (right +)"
+    ],
+    [
+     "جهة الإبرة",
+     "Needle side"
+    ],
+    [
+     "في الوسط",
+     "Centred"
+    ],
+    [
+     "إلى اليسار",
+     "To the left"
+    ],
+    [
+     "إلى اليمين",
+     "To the right"
+    ],
+    [
+     "على الحافة اليسرى",
+     "At the left edge"
+    ],
+    [
+     "على الحافة اليمنى",
+     "At the right edge"
+    ],
+    [
+     "الزمن حتى العتبة",
+     "Time to the threshold"
+    ],
+    [
+     "البعد عن العتبة NM",
+     "Distance to go NM"
+    ]
+   ],
+   "pat": [
+    [
+     "عرض المسار هنا ≈ {0} m",
+     "Course width here ≈ {0} m"
+    ]
+   ]
+  },
+  "nav:3": {
+   "en": [
+    [
+     "في السيسنا يأخذ G1000 موقعه من مستقبلات GPS فيه. أربعة أقمار تكفي لموقع ثلاثي الأبعاد مع الوقت، لكن رقابة السلامة (RAIM) تحتاج قمراً خامساً على الأقل، لأنها تكشف القمر المعطوب بمقارنة القياسات الزائدة. والهندسة السيئة (PDOP كبير) تضعف هذا الكشف.",
+     "In the Cessna the G1000 takes its position from its own GPS receivers. Four satellites are enough for a three-dimensional position with time, but integrity monitoring (RAIM) needs at least a fifth, because it finds a faulty satellite by comparing the extra measurements. Poor geometry (a large PDOP) weakens this detection."
+    ],
+    [
+     "اعرض شاشات G1000 على الطائرة",
+     "Show the G1000 displays on the aircraft"
+    ]
+   ],
+   "old": [
+    "الطائرات تستخدم رقابة سلامة (RAIM) تكشف قمراً معطوباً بحسب اتفاق قياسات الأقمار الزائدة."
+   ]
+  },
+  "nav:5": {
+   "en": [
+    [
+     "مثال السيسنا: خطأ الطيران FTE هو بُعدك أنت عن الخط، وتقرأه من إبرة المسار في G1000. قرب المطار تعني حافة المقياس نحو 1 NM، فإذا وقفت الإبرة عند نصفه فأنت على نحو 0.5 NM من الخط. وفي الطريق بين المطارات يكون المقياس أوسع: نحو 2 NM.",
+     "Cessna example: the flight technical error, FTE, is how far you yourself are from the line, and you read it from the course needle on the G1000. Near the airport the edge of the scale means about 1 NM, so with the needle halfway out you are about 0.5 NM from the line. En route between airports the scale is wider: about 2 NM."
+    ],
+    [
+     "أخطاء FTE في المثالين (0.03 و0.25 NM) مفترضة للمقارنة بين الطيار الآلي والطيران اليدوي، وليست أرقاماً من دليل السيسنا.",
+     "The FTE errors in the two examples (0.03 and 0.25 NM) are assumed, to compare the autopilot with hand flying; they are not figures from the Cessna's manual."
+    ],
+    [
+     "طائرات النقل الحديثة تحسب أداءها الملاحي الفعلي وتنبّه حين يتجاوز RNP المطلوب. في السيسنا راقب تنبيهات سلامة إشارة GPS على الشاشة، وما يُسمح لطائرتك بطيرانه مكتوب في ملحق الملاحة بدليلها.",
+     "Modern transport aircraft compute their actual navigation performance and warn when it exceeds the required RNP. In the Cessna watch the GPS integrity alerts on the display; what your aircraft is allowed to fly is written in the navigation supplement of its manual."
+    ],
+    [
+     "البقاء على بعد 0.3 NM من الطائرات الأخرى",
+     "Staying 0.3 NM away from other aircraft"
+    ]
+   ],
+   "old": [
+    "الطائرات الحديثة تحسب 'الأداء الفعلي' ACTUAL NAV PERFORMANCE وتعرضه، وتنبه حين يتجاوز RNP المطلوب.",
+    "السرعة 0.3 ماخ"
+   ]
+  }
+ }
+}
