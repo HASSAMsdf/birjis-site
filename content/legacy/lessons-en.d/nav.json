@@ -390,6 +390,523 @@
     "عند إنذار 'PULL UP' يطبّق الطاقم المناورة المعتمدة فوراً، وتدريبات المحاكاة تقيس زمن الاستجابة.",
     "h₂ تتناسب مع v_z²."
    ]
+  },
+  "nav:14": {
+   "en": [
+    [
+     "السيسنا على ارتفاعها المخطط قرب خط قاعدة السحابة، وكتلة هواء تصعد، ومنحنيان لحرارة المحيط وحرارة الكتلة مع الارتفاع",
+     "The Cessna at its planned height near the line of the cloud base, a parcel of air rising, and two curves of the temperature of the surroundings and of the parcel with height"
+    ],
+    [
+     "إذا كانت الكتلة الصاعدة أدفأ من محيطها تستمر في الصعود (جو غير مستقر) وتنمو سحب ركامية. قاعدة السحابة تُقدّر بـ 125 م، يعني نحو 400 قدم، لكل درجة بين حرارة الكتلة T ونقطة الندى: z_قاعدة ≈ 125 (T − T_d). وإن كان Γ أقل من نحو 5.5 فالجو مستقر ويمنع التيارات الصاعدة.",
+     "If the rising parcel is warmer than its surroundings it keeps rising (unstable air) and cumulus clouds grow. The cloud base is estimated at 125 m, about 400 feet, for each degree between the parcel's temperature T and the dew point: z_base ≈ 125 (T − T_d). If Γ is below about 5.5, the air is stable and holds rising currents down."
+    ],
+    [
+     "مثال السيسنا: الفرق عند المطار 8 °C والكتلة الصاعدة أدفأ من الهواء بدرجة، فالقاعدة نحو 3,700 قدم فوق المطار. تخطط أن تطير على 3,000 قدم فوق المطار، فتبقى تحتها. ولو كان الفرق درجتين فقط لنزلت القاعدة إلى نحو 1,200 قدم، ويجب أن تغيّر الخطة.",
+     "Cessna example: the spread at the airport is 8 °C and the rising parcel is one degree warmer than the air, so the base is about 3,700 feet above the airport. You plan to fly 3,000 feet above the airport, so you stay under it. If the spread were only two degrees, the base would come down to about 1,200 feet, and you would have to change the plan."
+    ],
+    [
+     "ارتفاعك المخطط فوق المطار",
+     "Your planned height above the airport"
+    ],
+    [
+     "غيم واطئ",
+     "Low cloud"
+    ],
+    [
+     "الكتلة تتوقف قبلها",
+     "The parcel stops below it"
+    ],
+    [
+     "سقف السيسنا",
+     "Cessna's ceiling"
+    ],
+    [
+     "كتلة صاعدة",
+     "Rising parcel"
+    ],
+    [
+     "عاصفة محتملة: ابتعد عنها",
+     "Possible storm: stay away"
+    ],
+    [
+     "خطتك فوق القاعدة: غيّرها",
+     "Plan is above the base: change it"
+    ],
+    [
+     "قاعدة السحابة فوق المطار",
+     "Cloud base above the airport"
+    ],
+    [
+     "بالقدم",
+     "In feet"
+    ],
+    [
+     "بُعدك عن القاعدة",
+     "Your distance from the base"
+    ],
+    [
+     "فوقها",
+     "Above it"
+    ],
+    [
+     "فرق الكتلة عن الندى",
+     "Parcel's spread above the dew point"
+    ],
+    [
+     "z_قاعدة ≈ 125 (T − T_d)   (م)  ،  T حرارة الكتلة الصاعدة",
+     "z_base ≈ 125 (T − T_d)   (m)  ,  T is the rising parcel's temperature"
+    ],
+    [
+     "T_كتلة = T − 9.8 z/1000 (قبل التكاثف)",
+     "T_parcel = T − 9.8 z/1000 (before condensation)"
+    ],
+    [
+     "تقرير METAR يكتب الحرارة ونقطة الندى بدرجات صحيحة، فقد يخطئ هذا التقدير بنحو 400 قدم. إذا أعطى التقرير سقفاً مقيساً فخذ المقيس.",
+     "A METAR gives the temperature and the dew point in whole degrees, so this estimate can be wrong by about 400 feet. If the report gives a measured ceiling, use the measured one."
+    ],
+    [
+     "القاعدة هنا فوق سطح المطار، ومقياس الارتفاع يقرأ فوق مستوى البحر: أضف ارتفاع المطار. والقاعدة الأمريكية الأساسية للطيران بالرؤية مثلاً تطلب 500 قدم على الأقل تحت الغيم؛ اتبع قانون بلدك.",
+     "The base here is above the airport's surface, while the altimeter reads above sea level: add the airport's elevation. The basic American rule for visual flight, for example, asks for at least 500 feet below cloud; follow your own country's law."
+    ],
+    [
+     "الجو غير المستقر يولّد اضطراباً وسحباً ركامية قد تصير عواصف رعدية. قممها أعلى بكثير من سقف السيسنا، 14,000 قدم، فلا تقدر أن تمر فوقها، ولا تمر تحتها ولا بين الخلايا: ابتعد عنها.",
+     "Unstable air makes turbulence and cumulus clouds that can turn into thunderstorms. Their tops are far above the Cessna's ceiling of 14,000 feet, so you cannot go over them, and you do not go under them or between the cells: stay away from them."
+    ],
+    [
+     "إذا قال المختبر إن الكتلة تتوقف قبل التكاثف فهذا لا يضمن سماء صافية: الجبهات والجبال ترفع الهواء أيضاً.",
+     "If the lab says the parcel stops before condensation, that does not guarantee a clear sky: fronts and mountains lift air too."
+    ],
+    [
+     "قبل رحلة بالسيسنا: الحرارة في المطار 26 °C ونقطة الندى 18 °C. قاعدة السحب الركامية فوق المطار نحو:",
+     "Before a flight in the Cessna: the temperature at the airport is 26 °C and the dew point 18 °C. The base of cumulus clouds above the airport is about:"
+    ],
+    [
+     "الفرق 8 °C، و125 × 8 = 1000 m، يعني نحو 3,300 قدم.",
+     "The spread is 8 °C, and 125 × 8 = 1000 m, about 3,300 feet."
+    ]
+   ],
+   "pat": [
+    [
+     "القاعدة {0} ft",
+     "Base {0} ft"
+    ],
+    [
+     "القمة {0} ft",
+     "Top {0} ft"
+    ],
+    [
+     "الجو: {0}",
+     "Air: {0}"
+    ],
+    [
+     "قريب من الغيم: {0} ft فقط",
+     "Close to the cloud: only {0} ft"
+    ],
+    [
+     "تحت القاعدة بـ {0} ft",
+     "{0} ft below the base"
+    ],
+    [
+     "{0} ft تحتها",
+     "{0} ft below it"
+    ]
+   ],
+   "old": [
+    "إذا كانت الكتلة الصاعدة أدفأ من محيطها تستمر في الصعود (جو غير مستقر) وتنمو سحب ركامية. قاعدة السحابة تقدر بـ 125 م لكل درجة فرق بين الحرارة ونقطة الندى: z_قاعدة ≈ 125 (T − T_d). وإن كان Γ أقل من نحو 5.5 فالجو مستقر ويمنع التيارات الصاعدة.",
+    "الحمل الحراري يولّد اضطراباً وسحب ركامية حتى ارتفاعات كبيرة، ويتجنبها الطاقم.",
+    "فرق 8 °C بين الحرارة ونقطة الندى يعطي قاعدة سحابة نحو:",
+    "z_قاعدة ≈ 125 (T − T_d)   (م)",
+    "T_كتلة = T₀ − 9.8 z/1000 (قبل التكاثف)"
+   ]
+  },
+  "nav:15": {
+   "en": [
+    [
+     "السيسنا ترجع إلى المطار بعد الغروب والضباب يتكوّن فوق المدرج مع نزول الحرارة نحو نقطة الندى، ومنحنى الرطوبة النسبية مع الزمن",
+     "The Cessna returning to the airport after sunset while fog forms over the runway as the temperature falls towards the dew point, and a curve of relative humidity with time"
+    ],
+    [
+     "عندما تبرد الأرض ليلاً تقترب حرارة الهواء من نقطة الندى فترتفع الرطوبة حتى 100%، ويتكوّن الضباب في ليال هادئة صافية. عندها تنزل الرؤية ولا يمكن الهبوط بالرؤية. يتوقع المنبئون ذلك من الفرق T − T_d ومعدل التبريد، ويراقب الطيارون الفرق: إذا صار 2 °C أو أقل فالضباب قريب.",
+     "As the ground cools at night the air temperature comes close to the dew point, the humidity rises to 100%, and fog forms on calm, clear nights. The visibility then drops and a visual landing is not possible. Forecasters predict this from the spread T − T_d and the cooling rate, and pilots watch the spread: when it is 2 °C or less, fog is near."
+    ],
+    [
+     "مثال السيسنا: الحرارة عند الغروب 14 °C والندى 10 °C، والهواء يبرد درجة كل ساعة. تخطط أن ترجع بعد الغروب بساعتين ونصف: وقتها يبقى الفرق 1.5 °C فقط، ويصل الهواء إلى التشبع بعد الغروب بأربع ساعات. فإما أن ترجع أبكر، أو تجهّز مطاراً بديلاً ووقوداً يكفيه.",
+     "Cessna example: at sunset the temperature is 14 °C and the dew point 10 °C, and the air cools one degree every hour. You plan to return two and a half hours after sunset: by then only 1.5 °C of spread is left, and the air reaches saturation four hours after sunset. So either return earlier, or have an alternate airport ready and enough fuel to reach it."
+    ],
+    [
+     "حرارة الهواء عند الغروب",
+     "Air temperature at sunset"
+    ],
+    [
+     "رجوعك بعد الغروب",
+     "Your return after sunset"
+    ],
+    [
+     "رجوع أبكر",
+     "Return earlier"
+    ],
+    [
+     "ضباب محتمل عند رجوعك",
+     "Fog possible at your return"
+    ],
+    [
+     "الزمن بعد الغروب h",
+     "Time after sunset h"
+    ],
+    [
+     "الرطوبة عند الغروب",
+     "Humidity at sunset"
+    ],
+    [
+     "الفرق عند رجوعك",
+     "Spread at your return"
+    ],
+    [
+     "الرطوبة عند رجوعك",
+     "Humidity at your return"
+    ],
+    [
+     "فرق 2 °C أو أقل في تقارير الطقس (METAR) مؤشر مبكر للضباب. ويُكتب FG إذا نزلت الرؤية عن كيلومتر واحد تقريباً، والقاعدة الأمريكية الأساسية للطيران بالرؤية مثلاً تطلب 3 أميال برية، نحو 5 km.",
+     "A spread of 2 °C or less in weather reports (METAR) is an early sign of fog. FG is written when the visibility falls below about one kilometre, and the basic American rule for visual flight, for example, asks for 3 statute miles, about 5 km."
+    ],
+    [
+     "الحساب هنا مبسط: التبريد ليس منتظماً، ونقطة الندى نفسها تتغير خلال الليل، والأرض قرب الماء أرطب من المطار. «خطر قليل» لا يعني عدم وجود خطر: اقرأ توقع TAF وراقب التقارير أثناء الرحلة.",
+     "The calculation here is simplified: the cooling is not steady, the dew point itself changes during the night, and ground near water is damper than the airport. \"Low risk\" does not mean no risk: read the TAF forecast and follow the reports during the flight."
+    ],
+    [
+     "الضباب الخفيف قد يبان شفافاً وأنت فوقه، ثم تختفي رؤية المدرج أمامك عند التسوية. إذا لم تر المدرج بوضوح في الاقتراب فألغِ الهبوط واذهب إلى المطار البديل.",
+     "Thin fog can look transparent from above, and then the runway disappears in front of you in the flare. If you do not see the runway clearly on the approach, go around and fly to the alternate airport."
+    ],
+    [
+     "تريد أن ترجع بالسيسنا بعد الغروب. أي ظرف يرفع احتمال الضباب؟",
+     "You want to return in the Cessna after sunset. Which condition makes fog more likely?"
+    ]
+   ],
+   "pat": [
+    [
+     "بعد الغروب بـ {0} h",
+     "{0} h after sunset"
+    ]
+   ],
+   "old": [
+    "عندما تبرد الأرض ليلاً تقترب حرارة الهواء من نقطة الندى فترتفع الرطوبة حتى 100%، ويتكوّن الضباب في ليال هادئة صافية. ينخفض مدى الرؤية فيه فتتعطل العمليات. يتوقع المنبئون ذلك من الفرق T − T_d ومعدل التبريد، وتنبّه الطائرات حين يكون الفرق ضمن 2 °C.",
+    "فرق 2 °C أو أقل على المدرج مؤشر مبكر للضباب في تقارير الطقس (METAR).",
+    "أي ظرف يرفع احتمال الضباب؟"
+   ]
+  },
+  "nav:16": {
+   "en": [
+    [
+     "خريطة طقس بخطوط متساوية الضغط حول منخفض، والريح تدور عكس عقارب الساعة، وطائرتا سيسنا متجهتان شرقاً: واحدة مع الريح وواحدة عكسها، ومنحنى سرعة الريح مع خط العرض",
+     "A weather map with isobars around a low, the wind turning anticlockwise, and two Cessnas heading east: one with the wind and one against it, and a curve of wind speed with latitude"
+    ],
+    [
+     "مثال السيسنا: على 6,000 قدم وبسرعة حقيقية 119 عقدة، ريح 29 عقدة تجعل سرعتك الأرضية 148 عقدة معها و90 عقدة عكسها. مسافة 100 ميل بحري تأخذ 41 دقيقة ذهاباً مع الريح و66 دقيقة رجوعاً عكسها، فاحسب وقود الرجوع قبل الذهاب.",
+     "Cessna example: at 6,000 feet and a true airspeed of 119 knots, a wind of 29 knots gives a ground speed of 148 knots with it and 90 knots against it. A distance of 100 nautical miles takes 41 minutes out with the wind and 66 minutes back against it, so work out the fuel for the return before you leave."
+    ],
+    [
+     "السرعة الحقيقية للسيسنا",
+     "Cessna's true airspeed"
+    ],
+    [
+     "لا تصل",
+     "Never arrives"
+    ],
+    [
+     "عكس الريح: لا تتقدم",
+     "Against it: no progress"
+    ],
+    [
+     "ريح شديدة: أجّل الرحلة",
+     "Strong wind: put the flight off"
+    ],
+    [
+     "السرعة الأرضية للسيسنا",
+     "The Cessna's ground speed"
+    ],
+    [
+     "سرعة السيسنا",
+     "Cessna's speed"
+    ],
+    [
+     "السرعة الأرضية مع الريح",
+     "Ground speed with the wind"
+    ],
+    [
+     "السرعة الأرضية عكس الريح",
+     "Ground speed against the wind"
+    ],
+    [
+     "لا تتقدم",
+     "No progress"
+    ],
+    [
+     "زمن 100 NM مع الريح",
+     "Time for 100 NM with the wind"
+    ],
+    [
+     "زمن 100 NM عكس الريح",
+     "Time for 100 NM against the wind"
+    ],
+    [
+     "السرعة الأرضية = السرعة الحقيقية ± V",
+     "Ground speed = true airspeed ± V"
+    ],
+    [
+     "الريح الجيوستروفية تقدير للريح العلوية. قرب الأرض يخفضها الاحتكاك وتتجه قليلاً نحو الضغط المنخفض، وحول المنخفضات المنحنية تضاف قوة طاردة، فتكون الريح الفعلية أضعف من هذا الحساب.",
+     "The geostrophic wind is an estimate of the wind aloft. Near the ground friction slows it and turns it a little towards the low pressure, and around a curved low a centrifugal force is added, so the real wind is weaker than this calculation."
+    ],
+    [
+     "في الطيران شمال خط الاستواء: إذا كان المنخفض على يسارك فالريح خلفك، وإذا كان على يمينك فهي أمامك. الخريطة تبين طائرتين تتجهان شرقاً في الحالتين.",
+     "Flying north of the equator: if the low is on your left, the wind is behind you, and if it is on your right, the wind is against you. The map shows two aircraft heading east in the two cases."
+    ],
+    [
+     "سرعة 119 عقدة من جدول التطواف في الدليل: 6,000 قدم و2,600 دورة في الدقيقة، بالوزن الأقصى والجو القياسي. للتخطيط استعمل توقع الرياح العلوية المنشور، لا هذا الحساب.",
+     "The speed of 119 knots is from the manual's cruise table: 6,000 feet and 2,600 revolutions per minute, at the maximum weight in the standard atmosphere. For planning use the published winds-aloft forecast, not this calculation."
+    ],
+    [
+     "قرب خط الاستواء لا يصح التوازن الجيوستروفي، ولهذا يبدأ المختبر من خط العرض 20°. ومع التدرج الكبير عند العروض المنخفضة يعطي الحساب ريحاً أقوى من الواقع.",
+     "Near the equator the geostrophic balance does not hold, so the lab starts at latitude 20°. With a large gradient at low latitudes the calculation gives a stronger wind than the real one."
+    ],
+    [
+     "على خريطة الطقس تتقارب الخطوط متساوية الضغط على مسارك. الريح على ارتفاع السيسنا:",
+     "On the weather map the isobars are close together along your route. The wind at the Cessna's altitude is:"
+    ]
+   ],
+   "pat": [
+    [
+     "مع الريح: {0} kt",
+     "With the wind: {0} kt"
+    ],
+    [
+     "عكس الريح: {0} kt",
+     "Against it: {0} kt"
+    ]
+   ],
+   "old": [
+    "الريح الجيوستروفية تقدير للريح العلوية. قرب الأرض يخفضها الاحتكاك وتتجه قليلاً نحو الضغط المنخفض، وحول المنخفضات المنحنية تضاف قوة طاردة.",
+    "عند خطوط عرض أقل من نحو 10° لا يصح التوازن الجيوستروفي.",
+    "تقارب الخطوط متساوية الضغط يعني ريحاً:"
+   ]
+  },
+  "nav:17": {
+   "en": [
+    [
+     "عمود هواء هابط يتفرق على الأرض والسيسنا تقترب على مسار يمر خلاله، ومنحنى الريح الأمامية والسرعة الهوائية على طول المسار",
+     "A column of sinking air spreading over the ground and the Cessna approaching on a path through it, and curves of the headwind and the airspeed along the path"
+    ],
+    [
+     "الانفجار الهابط تيار هابط قوي من سحابة عاصفة يصطدم بالأرض ويتفرق منها أفقياً. الطائرة التي تعبره على مسار الاقتراب تواجه أولاً ريحاً أمامية متزايدة فتزداد سرعتها الهوائية وترتفع فوق المسار، ثم تدخل قلب التيار الهابط، ثم تنقلب الريح إلى خلفية فتنزل سرعتها الهوائية بسرعة.",
+     "A microburst is a strong downdraft from a storm cloud that hits the ground and spreads out sideways. An aircraft crossing it on the approach first meets a growing headwind, so its airspeed rises and it climbs above the path; then it enters the core of the downdraft; then the wind turns into a tailwind and its airspeed falls quickly."
+    ],
+    [
+     "إن بقيت السرعة الأرضية ثابتة تقريباً تتبع السرعة الهوائية تغير الريح الأمامية: V(s) = V₀ + [W(s) − W(0)]. فالتغيّر الكلي بين القمة والقاع يساوي ضعف شدة التفرق. تقترب السيسنا بسرعة قليلة، فهامشها فوق الانهيار قليل بالعقد: من 65 عقدة مؤشرة (68 مصحّحة) إلى الانهيار عند 48 مصحّحة نحو 20 عقدة فقط.",
+     "If the ground speed stays about constant, the airspeed follows the change of the headwind: V(s) = V₀ + [W(s) − W(0)]. So the whole change from peak to trough is twice the strength of the outflow. The Cessna approaches slowly, so its margin above the stall is small in knots: from 65 knots indicated (68 calibrated) to the stall at 48 calibrated there are only about 20 knots."
+    ],
+    [
+     "ولا تقدر السيسنا أن تتسلق خارج التيار الهابط: أقصى صعودها نحو 730 قدماً في الدقيقة عند مستوى البحر، والتيار الهابط قد يبلغ 6,000 قدم في الدقيقة. لذلك لا تقترب من مطار قربه عاصفة، وإذا واجهت قص ريح في الاقتراب فأعطِ القدرة كاملة وألغِ الهبوط فوراً.",
+     "Nor can the Cessna climb out of the downdraft: its best climb is about 730 feet per minute at sea level, while the downdraft can reach 6,000 feet per minute. So do not approach an airport with a storm near it, and if you meet wind shear on the approach, give it full power at once and go around."
+    ],
+    [
+     "سرعة الاقتراب المؤشرة",
+     "Indicated approach speed"
+    ],
+    [
+     "أقل من سرعة الانهيار",
+     "Below the stall speed"
+    ],
+    [
+     "هامش السرعة غير كافٍ: خطر",
+     "Margin too small: danger"
+    ],
+    [
+     "الانهيار 48",
+     "Stall 48"
+    ],
+    [
+     "السرعة الهوائية",
+     "Airspeed"
+    ],
+    [
+     "السرعة قبل الانفجار",
+     "Speed before the microburst"
+    ],
+    [
+     "يحدث النزول خلال",
+     "The drop takes"
+    ],
+    [
+     "ألغِ الاقتراب",
+     "Go around"
+    ],
+    [
+     "الهامش = V_min − 1.1 V_s  ،  V_s = 48 KCAS (قلابات 30°)",
+     "Margin = V_min − 1.1 V_s  ,  V_s = 48 KCAS (flaps 30°)"
+    ],
+    [
+     "السرعات في الحساب مصحّحة (KCAS)، لأن المقارنة بسرعة الانهيار لا تصح إلا بها. العدّاد أمامك يقرأ أقل: 65 عقدة مؤشرة هي 68 مصحّحة والقلابات 30°.",
+     "The speeds in the calculation are calibrated (KCAS), because only they can be compared with the stall speed. The indicator in front of you reads less: 65 knots indicated is 68 calibrated with the flaps at 30°."
+    ],
+    [
+     "النموذج يفترض سرعة أرضية ثابتة وعدم تدخل الطيار، ولا يحسب نزول الطائرة مع التيار الهابط. الواقع أسوأ: السرعة والارتفاع ينقصان معاً. فالهامش الموجب هنا لا يعني أن العبور آمن.",
+     "The model assumes a constant ground speed and no action by the pilot, and it leaves out the aircraft sinking with the downdraft. Reality is worse: speed and height are lost together. So a positive margin here does not mean that flying through is safe."
+    ],
+    [
+     "يذكر دليل AIM الأمريكي أن الريح المتفرقة قد تبلغ 45 عقدة لكل جهة، أي تغيراً قدره 90 عقدة. زر «انفجار شديد» يبين ذلك: لا توجد سرعة اقتراب للسيسنا تكفيه.",
+     "The American AIM says the outflow can reach 45 knots on each side, a change of 90 knots. The \"Severe microburst\" button shows this: no approach speed of the Cessna is enough for it."
+    ],
+    [
+     "ليس في السيسنا جهاز ينذر بقص الريح. العلامات: عاصفة أو مطر متدلٍّ لا يصل الأرض، حلقة غبار على الأرض، أو سرعة تزيد فجأة في الاقتراب من غير سبب. لا تنقص القدرة عند هذه الزيادة: النقص يأتي بعدها.",
+     "The Cessna has no instrument that warns of wind shear. The signs: a storm, or rain hanging from a cloud without reaching the ground, a ring of dust on the ground, or a sudden rise in airspeed on the approach for no reason. Do not reduce power at that rise: the loss comes after it."
+    ],
+    [
+     "بعض المطارات الكبيرة عندها أنظمة تكشف قص الريح ويبلغك البرج بها. إذا سمعت Microburst Alert فلا تقترب ولا تقلع: يزول أغلبها خلال 15 دقيقة، وقد يتبعها غيرها.",
+     "Some large airports have systems that detect wind shear, and the tower tells you. If you hear Microburst Alert, do not approach and do not take off: most are over within 15 minutes, and others may follow."
+    ],
+    [
+     "أخطر ما يحدث للسيسنا إذا دخلت الانفجار الهابط أثناء الاقتراب:",
+     "The most dangerous thing that happens to the Cessna if it enters a microburst on the approach:"
+    ]
+   ],
+   "pat": [
+    [
+     "تغير السرعة بين القمة والقاع {0} kt",
+     "Airspeed change {0} kt"
+    ],
+    [
+     "الهامش {0} kt: ألغِ الاقتراب",
+     "Margin {0} kt: go around"
+    ]
+   ],
+   "old": [
+    "الانفجار الهابط تيار هابط قوي من سحابة عاصفة يصطدم بالأرض ويتفرق منها أفقياً. الطائرة التي تعبره على مسار الاقتراب تواجه أولاً ريحاً أمامية متزايدة (تزداد سرعتها الهوائية فتميل لمتابعة الارتفاع فوق المسار)، ثم تنعكس الريح في القلب إلى خلفية قوية بينما تتحرك الطائرة خلف قلب التيار الهابط.",
+    "إن بقيت السرعة الأرضية ثابتة تقريباً تتبع السرعة الهوائية تغير الريح الأمامية: IAS(x) = V₀ + [W(x) − W(0)]. فالتغيّر الكلي بين القمة والقاع يساوي ضعف شدة التفرق. إن كان ذلك أكبر من هامش السرعة فوق الانهيار (مضافاً إليه خسارة الرفع بسبب الهبوط) تصبح الحالة خطرة، ولذلك تُلغى الطائرات اقترابها أو تتحدى الإنذار.",
+    "النموذج يفترض سرعة أرضية ثابتة وعدم تدخل الطاقم. في الواقع يزيد الطيار الدفع ويغيّر الميل، كما يهبط الهواء بسرعة تضيف خسارة ارتفاع.",
+    "أنظمة كشف قص الريح تعطي إنذاراً حين يتجاوز تغيّر الريح حداً معيناً، وتتبع الطواقم إجراء الإنقاذ المعتمد.",
+    "أخطر ما يحدث في الانفجار الهابط أثناء الاقتراب:",
+    "الهامش = IAS_min − 1.1 V_s"
+   ]
+  },
+  "nav:18": {
+   "en": [
+    [
+     "السيسنا تتلقى هبّة صاعدة من تحتها، ومنحنى عامل الحمل مع السرعة المؤشرة مقابل حد الحمل وحد الانهيار",
+     "The Cessna meeting an up gust from below, and a curve of the load factor with indicated airspeed against the load limit and the stall limit"
+    ],
+    [
+     "مثال السيسنا بالوزن الأقصى: هبّة 50 قدماً في الثانية عند 105 عقدة مؤشرة ترفع الحمل إلى نحو 3.3 g، تحت الحد 3.8. ونفس الهبّة عند 129 عقدة توصله إلى الحد تقريباً، ولو جاءت نازلة لتجاوزت الحد السالب −1.52. لهذا يوصي الدليل بألا تزيد في الهواء المضطرب على 105 عقدة بوزن 2,550 رطلاً، و98 بوزن 2,200، و90 بوزن 1,900.",
+     "Cessna example at the maximum weight: a gust of 50 feet per second at 105 knots indicated raises the load to about 3.3 g, below the limit of 3.8. The same gust at 129 knots brings it about to the limit, and if it came downwards it would go past the negative limit of −1.52. That is why the manual recommends that in turbulent air you do not go above 105 knots at 2,550 pounds, 98 at 2,200 and 90 at 1,900."
+    ],
+    [
+     "وزن السيسنا",
+     "Weight of the Cessna"
+    ],
+    [
+     "أخف: 2,200 رطل",
+     "Lighter: 2,200 lb"
+    ],
+    [
+     "نفس الهبّة عند 129 عقدة",
+     "The same gust at 129 kt"
+    ],
+    [
+     "حد الهيكل 3.8 g",
+     "Structural limit 3.8 g"
+    ],
+    [
+     "تتجاوز حد الهيكل: خفف السرعة",
+     "Over the limit: slow down"
+    ],
+    [
+     "الجناح ينهار قبل هذا الحمل",
+     "The wing stalls before this load"
+    ],
+    [
+     "أسرع من توصية الدليل",
+     "Faster than the manual advises"
+    ],
+    [
+     "داخل الحدين بهذه الهبّة",
+     "Inside both limits in this gust"
+    ],
+    [
+     "السرعة المؤشرة KIAS",
+     "Indicated airspeed KIAS"
+    ],
+    [
+     "مع الهبّة",
+     "With the gust"
+    ],
+    [
+     "حد 3.8 g",
+     "Limit 3.8 g"
+    ],
+    [
+     "عامل الحمل مع هبّة صاعدة",
+     "Load factor in an up gust"
+    ],
+    [
+     "مع هبّة نازلة",
+     "In a down gust"
+    ],
+    [
+     "ينهار الجناح عند",
+     "The wing stalls at"
+    ],
+    [
+     "أقصى سرعة للاضطراب بهذا الوزن",
+     "Highest speed in turbulence at this weight"
+    ],
+    [
+     "الانهيار: n = (V_e / V_s)²",
+     "Stall: n = (V_e / V_s)²"
+    ],
+    [
+     "الصيغة تصميمية ومبسطة، وهبّة 15.2 m/s (50 قدماً في الثانية) مثال من قواعد التصميم وليست رقماً من دليل السيسنا. النتائج تقديرية، والحد الذي تلتزم به هو سرعة الدليل. وداخل العواصف الرعدية قد تأتي هبّات أقوى، فسرعة الاضطراب لا تجعل العاصفة آمنة: ابتعد عنها.",
+     "The formula is a simplified design one, and the gust of 15.2 m/s (50 feet per second) is an example from the design rules, not a figure from the Cessna's manual. The results are estimates; the limit you keep to is the manual's speed. Inside thunderstorms the gusts can be stronger, so the turbulence speed does not make a storm safe: stay away from it."
+    ],
+    [
+     "حد الحمل للسيسنا في الفئة العادية والقلابات مرفوعة: +3.8 و−1.52 g. وإذا كانت القلابات نازلة فالحد الموجب 3.0 g فقط، فلا تطر في الاضطراب بقلابات نازلة.",
+     "The Cessna's load limit in the normal category with the flaps up: +3.8 and −1.52 g. With the flaps down the positive limit is only 3.0 g, so do not fly in turbulence with the flaps down."
+    ],
+    [
+     "الخط المتقطع في المنحنى هو حد الانهيار: عند سرعة قليلة ينهار الجناح قبل أن يبلغ الحمل. لهذا لا تخفف أكثر مما يلزم: ابقَ قرب سرعة الاضطراب وليس قرب الانهيار.",
+     "The dashed line on the graph is the stall limit: at a low speed the wing stalls before it reaches the load. So do not slow down more than you need: stay near the turbulence speed, not near the stall."
+    ],
+    [
+     "في الاضطراب خفف القدرة، وثبّت الميل والجناحين مستويين، واقبل تغيّر الارتفاع. لا تلاحق الارتفاع بسحب قوي: حملك يضاف إلى حمل الهبّة.",
+     "In turbulence reduce power, hold the attitude and the wings level, and accept changes of altitude. Do not chase the altitude with a hard pull: your load is added to the gust's."
+    ],
+    [
+     "بين الأوزان الثلاثة المطبوعة في الدليل يحسب المختبر السرعة بالتناسب.",
+     "Between the three weights printed in the manual the lab works the speed out in proportion."
+    ],
+    [
+     "خفضت سرعة السيسنا من 129 إلى 105 عقدة قبل الاضطراب. هذا:",
+     "You slowed the Cessna from 129 to 105 knots before the turbulence. This:"
+    ],
+    [
+     "السيسنا بوزنها الأقصى بدل وزن خفيف، لنفس الهبّة ونفس السرعة، تكون Δn:",
+     "The Cessna at its maximum weight instead of a light one, for the same gust and the same speed: Δn is"
+    ]
+   ],
+   "pat": [
+    [
+     "مع هبّة صاعدة: {0} g",
+     "Up gust: {0} g"
+    ],
+    [
+     "ومع هبّة نازلة: {0} g",
+     "Down gust: {0} g"
+    ]
+   ],
+   "old": [
+    "الصيغة تصميمية من معايير الجناح المرن المبسطة، وتعطي عامل حمل تصميمياً لهبّة 15.2 m/s عند V_C. الأحمال الفعلية تعتمد على التصميم.",
+    "حد الحمل 2.5 g مثال شائع لطائرة النقل؛ الدليل المعتمد لكل طائرة هو المرجع.",
+    "خفض السرعة المكافئة في الاضطراب:",
+    "تحميل جناح أكبر (طائرة أثقل) يجعل Δn:"
+   ]
   }
  }
 }
