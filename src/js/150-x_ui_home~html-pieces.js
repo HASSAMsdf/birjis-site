@@ -47,12 +47,16 @@ function uiGridHTML(){
   return `<div class="uiGrid">${ids.map(id=>{ const p=PARTS[id], tid=thumbOf(id), v=bestView(S.ac,tid), src=partThumb(S.ac,tid,v);
     return `<button type="button" class="uiCard" data-pick="${id}" aria-pressed="${id===S.sel}"><span class="uiTh">${src?`<img src="${src}" alt="" loading="lazy" decoding="async">`:""}</span><b>${esc(p.short||p.ar)}</b><small><i class="uiDot" style="--c:var(--${p.sys})"></i>${esc(uiShort(p.sys))}</small></button>`; }).join("")}</div>`;
 }
+/* the search box of the home screen promises parts and lessons: the lessons that match the words are listed under the parts */
+ilExtra([["دروس مطابقة","Matching lessons"]]);
+function uiLesHTML(q){ const r=q&&typeof lrnSearch==="function"?lrnSearch(q):null; if(!r||!r.length) return "";
+  return `<div class="uiHd"><h3>دروس مطابقة</h3></div><div class="lres uiLres">${r.slice(0,6).map(e=>`<button type="button" data-uiles="${e.b}:${e.i}"><b>${esc(LESSONS[e.b][e.i].ar)}</b><small>${esc(LBOOK[e.b].ar)} · الدرس ${lesNo(e.b,e.i)}</small></button>`).join("")}</div>`; }
 function uiBodyHTML(){
   const ix=uiIndex();
   if(uiActive()){                                  /* results: flat, ranked, paginated */
     const res=uiResults(), pg=Math.min(UIP.pg,Math.max(0,Math.ceil(res.length/UI_PAGE)-1)); UIP.pg=pg;
     const rx=UIP.q?uiRx(uiToks(UIP.q)):null, rows=res.slice(pg*UI_PAGE,(pg+1)*UI_PAGE);
-    return `<div class="uiHd"><h3>${res.length?arCount(res.length,"نتيجة واحدة","نتيجتان","نتائج","نتيجة"):"لا نتائج"}</h3></div>${rows.length?`<div class="uiList">${rows.map(r=>uiRow(r,rx)).join("")}</div>${uiPager(res.length,pg)}`:uiEmpty()}`;
+    return `<div class="uiHd"><h3>${res.length?arCount(res.length,"نتيجة واحدة","نتيجتان","نتائج","نتيجة"):"لا نتائج"}</h3></div>${rows.length?`<div class="uiList">${rows.map(r=>uiRow(r,rx)).join("")}</div>${uiPager(res.length,pg)}`:uiEmpty()}${uiLesHTML(UIP.q)}`;
   }
   const gl=new Set(uiGrpList().map(g=>g.id)), total=ix.list.filter(r=>gl.has(r.g)&&uiPass(r)).length;   /* (c7) what the groups below list: this family's groups (with «على هذه الطائرة» off too) */
   if(UIP.mode==="browse"){

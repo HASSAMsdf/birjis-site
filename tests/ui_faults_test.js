@@ -1,5 +1,5 @@
 // the faults of the UI tour (docs/UI-FAULTS.md) stay fixed: each block names the fault it guards. After `npm run build` and
-// `node tools/pages/review_book.mjs`. usage: node tests/ui_faults_test.js [site|app|flight]
+// `node tools/pages/review_book.mjs`. usage: node tests/ui_faults_test.js [site|app|learn|flight]
 const { chromium } = require('playwright'); const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.dirname(__dirname), only = process.argv[2] || process.env.UI_PART || '';
 const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.bin': 'application/octet-stream' };
@@ -56,6 +56,26 @@ const serve = (dir) => new Promise((done) => { const s = http.createServer((q, r
     const cd = await pg.evaluate(() => { const c = document.getElementById('card'), v = c.closest('.view').getBoundingClientRect(), r = c.getBoundingClientRect(), i = c.querySelector('.cfig img'), g = c.querySelector('.cfig').getBoundingClientRect(); return { dir: getComputedStyle(c).direction, left: r.left - v.left < v.right - r.right, img: !i || i.getBoundingClientRect().bottom <= g.bottom + 1 }; });
     ok(cd.dir === 'ltr' && cd.left && cd.img, `part card in English reads left to right, at its place, its picture whole ${JSON.stringify(cd)}`); await shut(pg, 'app 1280px');
   };
+  // the lessons part of the app: what a tap opens is on the screen, the home's search finds lessons, the glossary finds its lessons, one language on a page
+  const learn = async () => {
+    const pg = await open(C + '/index.html', 390, 844); await pg.waitForFunction('typeof setTab==="function"&&typeof S!=="undefined"&&typeof LESSONS!=="undefined"'); await pg.evaluate(() => { try { BW.open && bwClose(); } catch (e) {} });
+    const E = (f, a) => pg.evaluate(f, a), top = () => E(() => { const t = document.querySelector('.tabs'), b = t && getComputedStyle(t).position === 'sticky' ? t.getBoundingClientRect().bottom : 0, h = document.querySelector('#lArt h3').getBoundingClientRect(); return [Math.round(b), Math.round(h.top), innerHeight]; }), seen = (r) => r[1] >= r[0] - 1 && r[1] < r[2] * 0.6;
+    const go = async (f, a, what) => { await E(f, a); await pg.waitForTimeout(900); const r = await top(); ok(seen(r), `${what}: the lesson's title is on the screen, under the tab bar (bar ${r[0]}, title ${r[1]} of ${r[2]})`); };
+    await E('setTab("learn")'); await pg.waitForTimeout(400); await go(() => document.querySelectorAll('[data-book]')[1].click(), 0, 'a book card'); await go(() => document.querySelector('#lArt [data-nav="1"]').click(), 0, 'next lesson');
+    await E('window.scrollTo(0,0);setTab("home")'); await go(() => uiOpenLesson('itf', 3), 0, 'a lesson from the home screen'); await E('window.scrollTo(0,0);setTab("home")'); await go(() => c7OpenLesson('E002'), 0, 'a Cessna lesson from a link');
+    const dir = await E(() => { const s = document.querySelector('select[data-c7mod]'); return s && getComputedStyle(s).direction; }); ok(dir === 'rtl', `Cessna units list reads right to left (${dir})`);
+    await E('window.scrollTo(0,0);setTab("home")'); await E(() => document.querySelector('[data-uih=search]').click()); await pg.waitForTimeout(300); await pg.fill('#uiPq', 'الغلاف الجوي القياسي'); await pg.waitForTimeout(500);
+    const hit = await E(() => { const b = document.querySelector('[data-uiles]'); return b && b.textContent; }); ok(/الغلاف الجوي القياسي/.test(hit || ''), `home search finds a lesson by its title (${hit})`); await go(() => document.querySelector('[data-uiles]').click(), 0, 'a lesson from the search');
+    const gl = await E(() => { const no = GLOSS.filter((g) => !glossFind(g)).map((g) => g.en); return { n: GLOSS.length, no }; }); console.log(`note glossary: ${gl.n - gl.no.length} of ${gl.n} terms have lessons; none for: ${gl.no.join(' | ')}`);
+    ok(gl.no.length <= 45, `glossary: "find its lessons" finds the lessons of every term that has some (${gl.no.length} without: airliner and airport terms)`); await E('window.scrollTo(0,0);setTab("gloss")'); await E(() => [...document.querySelectorAll('[data-gfind]')].find((b) => /الستول/.test(b.dataset.gfind)).click()); await pg.waitForTimeout(900);
+    const gr = await E(() => { const r = document.querySelector('#lRes'), b = r.querySelector('[data-go]'); return [!r.hidden && !!b, b ? Math.round(b.getBoundingClientRect().top) : -1, innerHeight]; }); ok(gr[0] && gr[1] > 0 && gr[1] < gr[2] * 0.7, `glossary: a term's lessons are on the screen (${gr})`);
+    await E(() => { setTab('gloss'); const g = GLOSS.find((x) => !glossFind(x)); [...document.querySelectorAll('[data-gfind]')].find((b) => b.dataset.gfind === g.ar).click(); }); ok(await E(() => S.tab === 'gloss' && /لا يوجد درس/.test(document.querySelector('[data-gfind]:disabled').textContent)), 'glossary: a term without a lesson says so in its place');
+    ok(await E(async () => { const o = dlrUnz(C7_INLINE.lessons.z, C7_INLINE.lessons.n), p = dlrUnz(C7_INLINE.parts.z, C7_INLINE.parts.n); return /"lessons"/.test(o) && !/"needs_review":\s*\[/.test(o + p); }), 'the open copy holds none of the notes the reviewers wrote');
+    await E('setTab("ask")'); await pg.waitForTimeout(200); ok(/\S/.test(await E(() => document.querySelector('#tp [data-aimode]').textContent)), 'assistant: the line that says how it answers is written before the first question');
+    ok(await E(() => ailPlain('manufacturer&#39;s') === "manufacturer's"), 'tutor: an apostrophe is an apostrophe'); const sg = await E(() => lrnSg('بين +23.44° و −8 °C.')); ok(/\u2066\+23\.44°\u2069/.test(sg) && /\u2066−8\u2069/.test(sg), 'lesson text: a sign stays on the left of its number');
+    const left = []; for (const t of ['home', 'ckpt', 'fly', 'dash']) { await E((x) => { setTab(x); ilSetLang('en'); }, t); await pg.waitForTimeout(500); await E(() => ilSetLang('ar')); await pg.waitForTimeout(400); const x = await E(() => [...document.querySelectorAll('#tp b,#tp h2,#tp h3,#tp .gmGo,#gmNav .uiNl')].filter((e) => !e.closest('[data-il-skip],bdi,[dir=ltr]') && e.offsetParent && !/[\u0600-\u06ff]/.test(e.textContent) && /[a-z]{3} [a-z]{2}/i.test(e.textContent)).map((e) => e.textContent.trim())); if (x.length) left.push(t + ': ' + x.join(' | ')); }
+    ok(!left.length, `back to Arabic: no English heading or button is left (${left.join(' ; ').slice(0, 300)})`); await shut(pg, 'app lessons 390px');
+  };
   const flight = async () => {
     let pg = await open(C + '/flight.html#missions'); await pg.waitForSelector('#flight h2'); await pg.waitForTimeout(700);
     const hd = await pg.evaluate(() => { const h = document.querySelector('.rv-top').getBoundingClientRect(), x = document.querySelector('#flight button, #flight a').getBoundingClientRect(); return [Math.round(h.bottom), Math.round(x.top)]; }); ok(hd[1] >= hd[0], `missions 390px: the back button stands below the header (${hd})`); await shut(pg, 'missions');
@@ -63,6 +83,6 @@ const serve = (dir) => new Promise((done) => { const s = http.createServer((q, r
     for (const m of ['quiz', 'check', 'sim', 'fail']) { const y = await pg.evaluate((k) => { document.querySelector(`.fl-mtabs [data-m=${k}]`).click(); return new Promise((r) => setTimeout(() => { const x = document.querySelector('.fl-modebox').getBoundingClientRect(); r(Math.round(innerHeight - x.top)); }, 250)); }, m); ok(y > 90, `cockpit on a phone on its side: the mode «${m}» opens in sight (${y} px of it)`); }
     await shut(pg, 'cockpit 844x390');
   };
-  for (const [k, f] of Object.entries({ site, app, flight })) if (!only || only.split(',').includes(k)) await f();
+  for (const [k, f] of Object.entries({ site, app, learn, flight })) if (!only || only.split(',').includes(k)) await f();
   await b.close(); sS.close(); sC.close(); console.log(fails.length ? `UI FAULTS FAILED: ${fails.length}` : 'UI FAULTS OK'); process.exit(fails.length ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

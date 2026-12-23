@@ -20,7 +20,7 @@ function ailTok(s){
     if(AIL_STOP.has(w)) return; const t=ailStem(w); if(t.length>1&&!AIL_STOP.has(t)) out.push(t); });
   return out;
 }
-const ailPlain=h=>String(h==null?"":h).replace(/<[^>]*>/g," ").replace(/&[a-z]+;/g," ").replace(/\s+/g," ").trim();
+const ailPlain=h=>String(h==null?"":h).replace(/<[^>]*>/g," ").replace(/&#(\d{2,5});/g,(m,n)=>String.fromCharCode(+n)).replace(/&[a-z]+;/g," ").replace(/\s+/g," ").trim();
 const ailArr=x=>Array.isArray(x)?x:(x?[x]:[]);
 function ailCount(toks){ const m=new Map(); toks.forEach(t=>m.set(t,(m.get(t)||0)+1)); return m; }
 function ailBuild(){

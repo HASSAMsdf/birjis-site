@@ -330,6 +330,8 @@ function ilRerender(){
   try{ if(typeof bobWidgetSync==="function") bobWidgetSync(); }catch(e){}
   try{ if(typeof uiThemeSync==="function") uiThemeSync(); }catch(e){}
   try{ if(typeof uiGrabSync==="function") uiGrabSync(); }catch(e){}
+  /* pages written once in the language of the moment (ilTA in their cards and forms): drawn again where the reader is */
+  try{ if((S.tab==="home"||S.tab==="fly"||S.tab==="dash")&&!(typeof FLY!=="undefined"&&FLY&&FLY.s)){ const y=window.scrollY; renderTab(); window.scrollTo(0,y); } }catch(e){}
 }
 /* AI prompts stay Arabic in the source; with the English site every prompt gets a reply-language instruction (a Proxy keeps sample.limits() etc.) */
 const IL_AI_EN="\n\n[Reply language: English. The student's site is in English, so write the whole answer in clear, simple English even though the instructions above are in Arabic. Keep every other rule above (length limit, no invented numbers or values). The answer may be read aloud, so use short plain sentences.]";

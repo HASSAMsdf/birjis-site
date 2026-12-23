@@ -11,7 +11,7 @@ const arNorm=s=>(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").repla
 let LIDXC=null;
 /* a Cessna lesson this copy does not show (c7lShown, 186l) is found by its title, id and module only: its lab's description (alt) is
    text the visitor never sees there */
-function lrnSearch(q){ const w=arNorm(q).trim().split(/\s+/).filter(x=>x.length>1); if(!w.length) return null;
+function lrnSearch(q){ const w=arNorm(q).split(/[\s()،؛,;:\/«»"]+/).filter(x=>x.length>1); if(!w.length) return null;
   if(!LIDXC){ LIDXC=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>lesOn(b,i)&&LIDXC.push(l._dl?dlIdxEntry(b,i):{b,i,t:arNorm(l.ar+" "+l.en),x:arNorm((l.intro||[]).join(" ")+" "+(l._c7&&typeof c7lShown==="function"&&!c7lShown(b,i)?"":(l.alt||""))+(l._q?" "+l._q:"")+" "+(l.ref||""))}))); }
   const out=[]; LIDXC.forEach(e=>{ let sc=0; for(const k of w){ if(e.t.includes(k)) sc+=3; else if(e.x.includes(k)) sc+=1; else return; } out.push([sc,e]); });
   return out.sort((a,b)=>b[0]-a[0]).slice(0,12).map(x=>x[1]); }
@@ -20,6 +20,14 @@ function lrnRes(q){ const box=LRN.el&&LRN.el.querySelector("#lRes"); if(!box) re
   box.innerHTML=r.length?`<p class="status">${r.length===12?"أفضل 12 نتيجة":"النتائج: "+r.length}</p>`+r.map(e=>{ const l=LESSONS[e.b][e.i]; return `<button type="button" data-go="${e.b}:${e.i}"><b>${l.ar}</b><small>${LBOOK[e.b].ar} · الدرس ${lesNo(e.b,e.i)}${LDONE.has(e.b+":"+e.i)?" · ✓":""}</small></button>`; }).join(""):`<p class="status">لا توجد دروس مطابقة. جرّب كلمة أقصر أو بالإنجليزية.</p>`; }
 function lrnIdxScroll(){ const nav=LRN.el&&LRN.el.querySelector("#lIdx"), cur=nav&&nav.querySelector('[aria-current="true"]'); if(!cur||nav.scrollWidth<=nav.clientWidth+2) return;
   const a=cur.getBoundingClientRect(), b=nav.getBoundingClientRect(); nav.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2); }
+/* brings a part of the lessons page (the open lesson, unless told otherwise) to the top of the screen, under the sticky tab bar (the article's
+   entrance animation moves its box a little: offsets ignore it) */
+function lrnReveal(sel){ const a=LRN.el&&LRN.el.querySelector(sel||"#lArt"); if(!a) return; let off=8;
+  try{ const tb=document.querySelector(".tabs"), r=tb&&tb.getBoundingClientRect(), cs=tb&&getComputedStyle(tb); if(r&&cs.position==="sticky"&&r.height&&r.height<innerHeight/3) off+=r.height+(parseFloat(cs.top)||0); }catch(e){}
+  let y=0; for(let n=a;n;n=n.offsetParent) y+=n.offsetTop;
+  try{ window.scrollTo({top:Math.max(0,y-off),behavior:reduced()?"auto":"smooth"}); }catch(e){ try{ a.scrollIntoView(); }catch(e2){} } }
+/* a lesson opened from another page (home, plan, placement test, assistant) starts at its title, not at the top of the lessons page */
+function lrnGo(b,i){ try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i:+i})); }catch(e){} LRN.book=b; LRN.i=+i; setTab("learn"); setTimeout(()=>lrnReveal(),0); }
 function lrnHTML(){
   const bs=Object.keys(LBOOK).filter(b=>lesN(b)||!LESSONS[b].length);
   return `<div class="lrn">
@@ -47,17 +55,19 @@ function lrnLabHTML(l){
     <div class="labro" id="lRo"></div>`;
 }
 function lrnEqHTML(l){ return `<section class="leq"><h4>المعادلات</h4>${l.eq.map(e=>`<div class="eq">${e}</div>`).join("")}</section>`; }
+/* a signed number inside an Arabic sentence keeps its sign on its left (direction isolates; the English layer drops them, ilTrans) */
+const lrnSg=h=>String(h).replace(/(^|[\s(،؛:])([-−+±]\d[\d.,]*(?:°C|°F|°|%)?)(?=[\s)،؛.:]|$)/g,(m,a,n)=>/[.,]$/.test(n)?a+"\u2066"+n.slice(0,-1)+"\u2069"+n.slice(-1):a+"\u2066"+n+"\u2069");
 function lrnArt(){
   const L=LESSONS[LRN.book], l=L[LRN.i];
   return `<header class="lhd"><span class="status">الدرس ${lesNo(LRN.book,LRN.i)} من ${lesN(LRN.book)} · ${LBOOK[LRN.book].ar}</span><div class="lhrow"><h3>${l.ar}</h3>${starBtn(lessonKey(LRN.book,LRN.i))}</div><span class="len">${l.en}</span></header>
-    ${l.intro.map(p=>`<p class="lintro">${p}</p>`).join("")}
+    ${l.intro.map(p=>`<p class="lintro">${lrnSg(p)}</p>`).join("")}
     ${lrnLabHTML(l)}
     <div class="lgrid">
       ${lrnEqHTML(l)}
-      <section class="lnote"><h4>لاحظ</h4><ul>${l.note.map(n=>`<li>${n}</li>`).join("")}</ul></section>
+      <section class="lnote"><h4>لاحظ</h4><ul>${l.note.map(n=>`<li>${lrnSg(n)}</li>`).join("")}</ul></section>
     </div>
     ${tutHTML()}
-    <section class="lquiz"><h4>اختبر نفسك</h4>${l.quiz.map((q,qi)=>`<div class="lq"><p>${q.q}</p><div class="lqo">${q.o.map((o,oi)=>`<button class="btn" type="button" data-q="${qi}" data-o="${oi}">${o}</button>`).join("")}</div><p class="lqa" id="lqa${qi}" aria-live="polite"></p></div>`).join("")}</section>
+    <section class="lquiz"><h4>اختبر نفسك</h4>${l.quiz.map((q,qi)=>`<div class="lq"><p>${lrnSg(q.q)}</p><div class="lqo">${q.o.map((o,oi)=>`<button class="btn" type="button" data-q="${qi}" data-o="${oi}">${lrnSg(o)}</button>`).join("")}</div><p class="lqa" id="lqa${qi}" aria-live="polite"></p></div>`).join("")}</section>
     ${noteBox(lessonKey(LRN.book,LRN.i))}
     <p class="lref">المرجع للتوسّع: <span dir="ltr">${LBOOK[LRN.book].dl&&LBOOK[LRN.book].refs?LBOOK[LRN.book].refs:LBOOK[LRN.book].en+(LBOOK[LRN.book].au?" — "+LBOOK[LRN.book].au:"")}</span>، ${l.ref}</p>
     <div class="lnav">
@@ -80,13 +90,13 @@ function lrnOpen(b,i,scroll){
   if(typeof acLocked==="function"&&acLocked("lesson",b,i)){   /* a lesson that needs a code (x_acct.js): its title and the way in, nothing else */
     const l=LESSONS[b][i]; art.innerHTML=`<header class="lhd"><h3>${esc(l.ar)}</h3><p class="en">${esc(l.en||"")}</p></header><div class="acLockBox">${acLockHTML("lesson")}</div>`; LRN.cv=null;
     try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}
-    if(scroll&&art.scrollIntoView) art.scrollIntoView({behavior:"smooth",block:"start"}); return;
+    if(scroll) lrnReveal(); return;
   }
   art.innerHTML=lrnArt(); art.style.animation="none"; void art.offsetWidth; art.style.animation="";
   LRN.cv=el.querySelector("#lCv"); lrnSync();
   try{ tutInit(el); }catch(e){ console.error(e); }
   try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}
-  if(scroll){ const a=el.querySelector("#lArt"); if(a&&a.scrollIntoView) a.scrollIntoView({behavior:"smooth",block:"start"}); }
+  if(scroll) lrnReveal();
 }
 function lrnSync(){
   const l=lrnCur(), st=LRN.st, el=LRN.el; if(!el) return;
@@ -112,7 +122,8 @@ function lrnClick(e){
   if(d.lv){ tutLevel(d.lv); return; }
   if(d.why!==undefined){ tutWhy(+d.why,+d.o2); return; }
   if(d.go){ const p=d.go.split(":"), q=LRN.el.querySelector("#lQ"); if(q) q.value=""; lrnRes(""); lrnOpen(p[0],+p[1],true); return; }
-  if(d.book){ if(d.book!==LRN.book) lrnOpen(d.book,0,false); return; }
+  if(d.book){ if(d.book!==LRN.book) lrnOpen(d.book,0,false);   /* the book's list, with its first lesson under it; a list taller than a third of the screen: the lesson itself */
+    const ix=LRN.el.querySelector("#lIdx"); lrnReveal(ix&&ix.getBoundingClientRect().height<innerHeight/3?"#lIdx":"#lArt"); return; }
   if(d.li!==undefined){ lrnOpen(LRN.book,+d.li,false); return; }
   if(d.nav){ const n=lesStep(LRN.book,LRN.i,+d.nav); if(n>=0) lrnOpen(LRN.book,n,true); return; }
   if(d.tg){ LRN.st[d.tg]=!LRN.st[d.tg]; if(l.onSet) l.onSet(LRN.st,d.tg); lrnRecalc(); return; }
@@ -123,7 +134,7 @@ function lrnClick(e){
     const q=l.quiz[+d.q], ok=(+d.o)===q.a, wrap=b.closest(".lq");
     wrap.querySelectorAll("button").forEach(x=>x.classList.remove("ok","no"));
     b.classList.add(ok?"ok":"no"); if(!ok){ const c=wrap.querySelector('[data-o="'+q.a+'"]'); if(c) c.classList.add("ok"); }
-    const a=wrap.querySelector(".lqa"); if(a) a.textContent=(ok?"صحيح. ":"ليس تماماً. ")+q.why;
+    const a=wrap.querySelector(".lqa"); if(a) a.textContent=(ok?"صحيح. ":"ليس تماماً. ")+lrnSg(q.why);
     { let w=wrap.querySelector(".lwhy"); if(!ok&&typeof SAMPLE!=="undefined"&&SAMPLE){ if(!w){ w=document.createElement("button"); w.type="button"; w.className="btn lwhy"; wrap.appendChild(w); } w.dataset.why=d.q; w.dataset.o2=d.o; w.textContent="اشرح لي أين أخطأت"; } else if(w) w.remove(); }
     LRN.qok=LRN.qok||{}; if(ok) LRN.qok[+d.q]=1; try{ srsAnswer(LRN.book,LRN.i,+d.q,ok); }catch(x){}
     const key=LRN.book+":"+LRN.i; if(!LDONE.has(key)&&l.quiz.every((_,qi)=>LRN.qok[qi])){ LDONE.add(key); try{ dayAct("l"); }catch(x){} try{ lvAward("l","lesson:"+key,20); }catch(x){} try{ localStorage.setItem("atlas-lrn-done",JSON.stringify([...LDONE])); }catch(e){}
@@ -154,7 +165,7 @@ function lrnMount(root){
   el.addEventListener("click",lrnClick); el.addEventListener("input",lrnInput);
   el.addEventListener("keydown",e=>{ if(e.target.id!=="lQ") return; if(e.key==="Escape"){ e.target.value=""; lrnRes(""); } else if(e.key==="Enter"){ const f=el.querySelector("#lRes [data-go]"); if(f){ e.preventDefault(); f.click(); } } });
   lrnOpen(LRN.book,LRN.i,false);
-  if(LRN.pendingQ){ const q=el.querySelector("#lQ"); if(q){ q.value=LRN.pendingQ; lrnRes(LRN.pendingQ); } LRN.pendingQ=""; }
+  if(LRN.pendingQ){ const q=el.querySelector("#lQ"); if(q){ q.value=LRN.pendingQ; lrnRes(LRN.pendingQ); setTimeout(()=>lrnReveal(".lsrch"),0); } LRN.pendingQ=""; }
   if(!LRN.run){ LRN.run=true; LRN.last=0; LRN.raf=requestAnimationFrame(lrnLoop); }
 }
 function lrnStop(){ LRN.run=false; if(LRN.raf) cancelAnimationFrame(LRN.raf); LRN.raf=0; LRN.cv=null; LRN.el=null; }

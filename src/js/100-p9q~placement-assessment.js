@@ -76,7 +76,7 @@ function myAsCss(){
 .myOps{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 .myOp{display:flex;align-items:center;gap:10px;text-align:start;min-height:48px;padding:8px 14px;border-radius:14px;border:1.5px solid var(--line,#d3dce4);background:var(--panel2,var(--panel,#fff));color:inherit;font:inherit;font-size:15px;line-height:1.7;cursor:pointer;overflow-wrap:anywhere}
 .myOp:hover:not([disabled]){border-color:var(--accent,#1f5fbf)}.myOp i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:12.5px;opacity:.75}
-.myOp.ok{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,var(--panel,#fff))}.myOp.no{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--panel,#fff))}.myOp[disabled]{cursor:default}
+.myOp.ok{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 14%,var(--panel,#fff))}.myOp.no{border-color:#c0392b;background:color-mix(in srgb,#c0392b 12%,var(--panel,#fff))}.myOp[disabled]{cursor:default;opacity:1}
 .myFb{border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.8;border:1px solid var(--line,#d3dce4);background:color-mix(in srgb,var(--accent,#1f5fbf) 7%,var(--panel,#fff))}.myFb b{display:block}
 .myTm{font-size:13px;color:var(--muted,#566574)}.myTm.lo{color:#c0392b;font-weight:700}
 .myRs{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
@@ -96,7 +96,7 @@ function myAsIntro(){
   MYAS.screen="intro"; const nm=myName(), pool=myAsPool(), tt=myTx({ar:"تقييم المستوى",en:"Level assessment"});
   MYAS.el.querySelector(".myAsW").innerHTML=myAsHead(tt)+`<div class="myAsC"><p class="myAsQ" style="font-weight:500">${myEsc2(nm?myTx({ar:`أهلاً يا ${myIso(nm)}! `,en:`Hello, ${myIso(nm)}! `}):"")}${myEsc2(myTx({ar:"عشرة أسئلة تقريباً من دروس الموقع. تبدأ متوسطة، وتصعب إذا أجبت صحيحاً وتسهل إذا أخطأت. بعدها تقرير بمستواك ونقاط القوة والضعف ودروس مقترحة.",en:"About ten questions from the site's lessons. They start at medium difficulty, get harder when you answer correctly and easier when you don't. Then a report with your level, strengths, weaknesses and suggested lessons."}))}</p>
     <p class="myMs">${myEsc2(myTx({ar:"لا يؤثّر التقييم على تقدّمك في الدروس، ولا يغادر شيء متصفحك.",en:"The assessment does not affect your lesson progress, and nothing leaves your browser."}))}</p>
-    <label class="myRow" style="gap:10px;cursor:pointer"><input type="checkbox" id="myAsTm" ${MYAS.timer?"checked":""} style="width:20px;height:20px"><span>${myEsc2(myTx({ar:"مؤقّت لكل سؤال (٤٥ ثانية)",en:"Timer for each question (45 s)"}))}</span></label>
+    <label class="myRow" style="gap:10px;cursor:pointer"><input type="checkbox" id="myAsTm" ${MYAS.timer?"checked":""} style="width:20px;height:20px"><span>${myEsc2(myTx({ar:"مؤقّت لكل سؤال (45 ثانية)",en:"Timer for each question (45 s)"}))}</span></label>
     <div class="myRow"><button type="button" class="myBt" data-myas="start"${pool.length<4?" disabled":""}>${myEsc2(myTx({ar:"ابدأ",en:"Start"}))}</button><button type="button" class="myBt alt" data-myas="close">${myEsc2(myTx({ar:"لاحقاً",en:"Later"}))}</button></div>${pool.length<4?`<p class="myMs">${myEsc2(myTx({ar:"لا توجد أسئلة كافية في الدروس المحمّلة.",en:"There are not enough questions in the loaded lessons."}))}</p>`:""}</div>`;
   const f=MYAS.el.querySelector("[data-myas=start]"); if(f) try{ f.focus(); }catch(e){}
 }

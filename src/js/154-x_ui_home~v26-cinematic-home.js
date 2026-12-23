@@ -4,6 +4,7 @@
    Only when WebGL works and the user has not asked for reduced motion; otherwise the plain dashboard Home is shown (x_ui_home.js).
    The same #view element is used for the stage and for the "plane" destination, so the scene is borrowed (environment "stage") and handed back. ---------- */
 /* the page speaks of the Cessna 172, the one aircraft of the site (000-visible.js, the owner's decision 2026-12-23), to aviation students */
+ilExtra([["اسحب للأعلى لتكبير الطائرة","Swipe up to enlarge the aircraft"],["مرّر للأسفل لتكبير الطائرة","Scroll down to enlarge the aircraft"]]);
 ilExtra([["بيرجس — سيسنا 172 التفاعلية لطلبة الطيران","Birjis — Interactive Cessna 172 for Aviation Students"],["BIRJIS · سيسنا 172 التفاعلية","BIRJIS · Interactive Cessna 172"],
   ["نموذج ثلاثي الأبعاد لطائرة سيسنا 172، لطلبة الطيران. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.","A 3D model of the Cessna 172, for aviation students. Take it apart, look inside, learn each part with simple lessons, then fly it yourself."],
   ["دوّر الطائرة بإصبعك وقرّب من أي جزء: الأجنحة والذيل والمحرك والعجلات. اضغط على القطعة وتطلع لك بطاقتها بالتفاصيل.","Spin the aircraft with your finger and zoom in on any part: the wings, the tail, the engine and the wheels. Tap a part and its card opens with the details."],
@@ -48,7 +49,7 @@ function uiStageHTML(){
   const go=(a,t,pri)=>`<button type="button" class="idBtn${pri?" pri":""}" data-uih="${a}">${t}</button>`;
   const intro=`<div class="idIntro" id="idIntro" aria-hidden="true"><div class="idIFrame" id="idIFrame"></div>
     <h2 class="idIT"><span id="idIT1">افتح الطائرة</span><span id="idIT2">قطعة قطعة</span></h2>
-    <p class="idIDate" id="idIDate">BIRJIS · سيسنا 172 التفاعلية</p><p class="idIHint" id="idIHint">اسحب للأسفل لتكبير الطائرة</p></div>
+    <p class="idIDate" id="idIDate">BIRJIS · سيسنا 172 التفاعلية</p><p class="idIHint" id="idIHint">${matchMedia("(pointer:coarse)").matches?"اسحب للأعلى لتكبير الطائرة":"مرّر للأسفل لتكبير الطائرة"}</p></div>
   <button type="button" class="idSkip" id="idSkip">تخطّي المقدمة</button>`;
   return `${intro}<div class="idStage" id="idStage">
   <section class="idHero" data-ch="hero" aria-label="البداية"><div class="idIn">

@@ -22,6 +22,7 @@ function uiPartsMount(root){
   inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ clearTimeout(uiT); uiSetQ(inp.value); const id=uiFirst(); if(id&&partVisible(id)) select(id); inp.blur(); } });
   P.addEventListener("click",e=>{
     const t=e.target.closest("button"); if(!t||!P.contains(t)) return;
+    if(t.dataset.uiles){ const p=t.dataset.uiles.split(":"); lrnGo(p[0],p[1]); return; }
     if(t.id==="uiPclr"){ inp.value=""; uiSetQ(""); inp.focus(); return; }
     if(t.dataset.pick){
       const id=t.dataset.pick;

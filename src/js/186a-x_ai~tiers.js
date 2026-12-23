@@ -118,7 +118,7 @@ function aiGo(go){
   try{
     if(k==="part"&&PARTS[v]){ if(!partVisible(v)) setAc(partAc(v)); setTab("parts"); select(v);   /* (c7) a part of another aircraft (a c7_* part from an airliner) switches the aircraft first */
       const el=document.getElementById("view"); if(el&&el.scrollIntoView) el.scrollIntoView({behavior:"smooth",block:"start"}); }
-    else if(k==="lesson"){ const q=v.split(":"), b=q[0], i=+q[1]; if(!LESSONS[b]||!LESSONS[b][i]) return; try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){} LRN.book=b; LRN.i=i; setTab("learn"); const a=document.getElementById("lArt"); if(a&&a.scrollIntoView) a.scrollIntoView({behavior:"smooth",block:"start"}); }
+    else if(k==="lesson"){ const q=v.split(":"), b=q[0], i=+q[1]; if(!LESSONS[b]||!LESSONS[b][i]) return; lrnGo(b,i); }
     else if(k==="lsearch"){ LRN.pendingQ=v; setTab("learn"); }
     else if(k==="gloss"){ GL_Q.q=v; GL_Q.cat="all"; setTab("gloss"); }
     else if(k==="amm"&&JETS&&AMM_TASKS.some(t=>t.id===v)){ AMMS.view="tasks"; AMMS.task=v; setTab("amm"); }

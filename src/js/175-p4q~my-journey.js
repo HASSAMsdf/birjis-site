@@ -41,8 +41,8 @@ function dashHTML(){
 function dashMount(root){
   const el=root.querySelector(".dash"); if(!el) return;
   el.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const d=b.dataset;
-    if(d.dgo){ const p=d.dgo.split(":"); try{ localStorage.setItem("atlas-lrn",JSON.stringify({b:p[0],i:+p[1]})); }catch(x){} setTab("learn"); return; }
-    if(d.dbook){ try{ localStorage.setItem("atlas-lrn",JSON.stringify({b:d.dbook,i:0})); }catch(x){} setTab("learn"); return; }
+    if(d.dgo){ const p=d.dgo.split(":"); lrnGo(p[0],p[1]); return; }
+    if(d.dbook){ lrnGo(d.dbook,0); return; }
     if(d.dpart){ setTab("parts"); select(d.dpart); return; }
     if(d.dgoto){ setTab(d.dgoto); return; }
     if(d.dgoal){ STUDY.goal=+d.dgoal; stSave("goal"); renderTab(); return; }

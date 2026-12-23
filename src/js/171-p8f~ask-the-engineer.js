@@ -13,7 +13,7 @@ const BOOKS = [
   {t:"Airplane Flying Handbook (FAA-H-8083-3C)", a:"Federal Aviation Administration (الولايات المتحدة)", lvl:"مدخل / مجاني", topic:"أساسيات الطيران والأداء والتحكم.", why:"مفيد لمن يريد الجانب الطياري إلى جانب الهندسي.", url:"https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook"}
 ];
 function booksHTML(){
-  return `<div class="books">${BOOKS.map(b=>`<article class="book"><b>${esc(b.t)}</b><span class="status">${esc(b.a)} · ${esc(b.lvl)}</span><p>${esc(b.topic)}</p><p class="status">${esc(b.why)}</p><a class="btn" href="${esc(b.url||gbUrl(b.isbn))}" target="_blank" rel="noopener noreferrer">صفحة الكتاب ↗</a></article>`).join("")}</div>
+  return `<div class="books">${BOOKS.map(b=>`<article class="book"><b>${esc(b.t)}</b><span class="status">${/[\u0600-\u06ff]/.test(b.a)?esc(b.a):"\u2066"+esc(b.a)+"\u2069"} · ${esc(b.lvl)}</span><p>${esc(b.topic)}</p><p class="status">${esc(b.why)}</p><a class="btn" href="${esc(b.url||gbUrl(b.isbn))}" target="_blank" rel="noopener noreferrer">صفحة الكتاب ↗</a></article>`).join("")}</div>
   <p class="status" style="margin-top:12px">الكتب بالإنجليزية. تحقّق من أحدث طبعة قبل الشراء. الكتب المرجعية الفنية الدقيقة مثل دليل الصيانة (AMM) تأتي من الشركة المصنعة وليست من هذه القائمة.</p>`;
 }
 const SUGGEST_GEN=["ما الفرق بين الفلاب والسبويلر؟","لماذا تحتاج الطائرة إلى عجلة أنف؟","كيف يعمل نظام الهيدروليك باختصار؟","لماذا يُدار الجناح بزاوية حتى يرفع الطائرة؟"];
@@ -63,7 +63,7 @@ async function chatSend(text){
   }finally{ CHAT.busy=false; st.textContent=""; chatRender(); try{ bobMood(a.text&&a.text.length>20?"happy":"idle",2600); }catch(e){} }
 }
 function askMount(root){
-  chatRender(); try{ bobAvatarMount(root); }catch(e){}
+  chatRender(); try{ aiModeSync(); }catch(e){} try{ bobAvatarMount(root); }catch(e){}
   root.querySelector("#chMsgs").addEventListener("click",e=>{ const b=e.target.closest("[data-bobspk]"); if(!b) return; const m=CHAT.msgs[+b.dataset.bobspk]; if(m) bobRead(m.text,b); });
   root.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>chatSend(b.dataset.q)));
   root.querySelector("#chForm").addEventListener("submit",e=>{ e.preventDefault(); const i=root.querySelector("#chIn"); const v=i.value; i.value=""; chatSend(v); });

@@ -84,7 +84,7 @@ function uiHomeHTML(){
   ${typeof abHTML==="function"?abHTML():""}
   </div>`;
 }
-function uiOpenLesson(b,i){ try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i:+i})); }catch(e){} setTab("learn"); }
+function uiOpenLesson(b,i){ lrnGo(b,i); }
 function uiHomeMount(root){
   const box=root.querySelector("#uiHeroBob");
   if(box){ let ok=false; if(typeof bobMount==="function"){ try{ UIH.bob=bobMount(box,{size:112,view:"full"}); ok=!!UIH.bob; }catch(e){ UIH.bob=null; } }

@@ -56,7 +56,7 @@ function lrnColors(){
 
 /* canvas helpers */
 const LF='"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif', LM='"IBM Plex Mono",ui-monospace,Consolas,monospace';
-const LTR_RUN=/[A-Za-z0-9][A-Za-z0-9 .,:\/%°+\-−×·²³⁰¹⁴⁵⁶⁷⁸⁹_()=≈~₀₁₂*']*[A-Za-z0-9%°)²³₀₁₂]/g;
+const LTR_RUN=/(?:[-−+±](?=[\d.]))?[A-Za-z0-9][A-Za-z0-9 .,:\/%°+\-−×·²³⁰¹⁴⁵⁶⁷⁸⁹_()=≈~₀₁₂*']*[A-Za-z0-9%°)²³₀₁₂]|[-−+±]\d/g;
 function ltx(g,s,x,y,o){ o=o||{}; if(o.rtl&&/[A-Za-z0-9]/.test(s)) s=String(s).replace(/\([^()]*[A-Za-z0-9][^()]*\)/g,m=>"\u2066"+m+"\u2069").replace(LTR_RUN,m=>"\u2066"+m+"\u2069");   /* a parenthesised Latin group "(kt)" stays one left-to-right unit */ g.save(); g.fillStyle=o.c||LRN.C.ink; g.font=(o.w||400)+" "+(o.s||12)+"px "+(o.m?LM:LF);
   g.textAlign=o.a||"center"; g.textBaseline=o.b||"middle"; g.direction=o.rtl?"rtl":"ltr"; if(o.al!=null) g.globalAlpha=o.al;
   if(o.bg){ const w=g.measureText(s).width+8, h=(o.s||12)+6, a=o.a||"center", f=g.fillStyle; g.fillStyle=o.bg; g.fillRect(a==="center"?x-w/2:a==="right"?x-w+4:x-4,y-h/2,w,h); g.fillStyle=f; }   /* bg: a plain ground behind the label */

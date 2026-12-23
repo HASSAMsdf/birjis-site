@@ -283,6 +283,11 @@ const REVIEW = {
     sources: Object.fromEntries([...rvSrc].filter((x) => SOURCES[x]).sort().map((x) => [x, SOURCES[x]])) }),
   parts: zpay({ parts: RV_PARTS, facts: usedFacts(RV_PARTS) }),
   ckmodes: CKM ? zpay(cockpitModesPayload(CKM)) : null };   // the lessons, cards and modes with their English (*_en): this private copy has it all
+// the full open copy is read by students: without the reviewers' own notes (needs_review: file names, questions to the owner), as on the
+// website; a value that is not verified still says «قيد التحقق» in its place
+const noNotes = (o) => Object.fromEntries(Object.entries(o).map(([k, { needs_review, ...d }]) => [k, d]));
+const OPEN = { lessons: zpay({ lessons: noNotes(RV_LESSONS), facts: usedFacts(RV_LESSONS), glossary: Object.fromEntries([...rvTerms].filter((t) => GLOSS[t]).sort().map((t) => [t, { ar: GLOSS[t].ar, en: GLOSS[t].en, status: GLOSS[t].status }])),
+    sources: Object.fromEntries([...rvSrc].filter((x) => SOURCES[x]).sort().map((x) => [x, SOURCES[x]])) }), parts: zpay({ parts: noNotes(RV_PARTS), facts: usedFacts(RV_PARTS) }) };
 const rvJs = (p) => (p ? `{n:${p.n},z:"${p.z}"}` : "null");
 const RV_SCRIPT = `<script>/* the owner's private review copy only (tools/pages/review_book.mjs): the Cessna 172 lessons, detailed part cards and cockpit mode texts for the app */
 window.BIRJIS_C172_REVIEW={lessons:${rvJs(REVIEW.lessons)},parts:${rvJs(REVIEW.parts)},ckmodes:${rvJs(REVIEW.ckmodes)}};
@@ -429,7 +434,7 @@ fs.writeFileSync(path.join(CL, "c172.html"), swap(c172, [["index.html#", "lesson
 // (without the review copy's final report: it is an older report of the project, and says some parts are not in the copy it is about)
 const REP_ART = REPORT ? arts[0] : "", REP_CARD = REPORT ? (html.match(/<div class="rv-app"><p>التقرير النهائي:[\s\S]*?<\/div>\n/) || [""])[0] : "";
 if (REPORT && (!REP_CARD || html.split(REP_ART).length !== 2)) throw new Error("claude copy: the report is not where it was in the review page");
-const lessonsBody = html.slice(html.indexOf("<style>")).split(REP_ART || "\0").join("").split(REP_CARD || "\0").join(""), lessonsHead = html.slice(0, html.indexOf("<style>"));
+const lessonsBody = html.slice(html.indexOf("<style>")).split(REP_ART || "\0").join("").split(REP_CARD || "\0").join("").replace(/<section class="review">[\s\S]*?<\/section>/g, ""), lessonsHead = html.slice(0, html.indexOf("<style>"));
 if (!/^<title>/.test(lessonsHead)) throw new Error("claude copy: the review page starts differently");
 fs.writeFileSync(path.join(CL, "lessons.html"), `${HEAD("بيرجس: دروس سيسنا 172")}\n` + swap(lessonsBody, [["atlas.html", "index.html"], ['<div class="rv-in"><a class="rv-brand"', `<div class="rv-in">${BACK}<a class="rv-brand"`], ["بيرجس <small>نسخة المراجعة</small>", "بيرجس"], ["افتح التطبيق القديم", "افتح التطبيق"], ["التطبيق القديم (", "التطبيق ("], ["كصفحة ثانية بهذه النسخة", "بهذه النسخة"], [". هذه نسخة خاصة للمالك تعرض كل المحتوى (حتى المدفوع والمسودات).", "."], ['</style>\n<div dir="rtl" lang="ar">', '</style>\n</head>\n<body>\n<div dir="rtl" lang="ar">'],
   ['<div class="rv-stats">', `<div class="rv-app"><p>${GAME}: كل زر بالقمرة يشتغل، ومهمات بدرجات، وطيران حر.</p><a class="btn" href="flight.html">افتحها</a></div>\n<div class="rv-stats">`]], "lessons.html") + "</body>\n</html>\n");
@@ -465,6 +470,7 @@ const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mj
   /* this copy opens on the Cessna (the owner's choice, 2026-12-22): the switch in the header follows */
   [].forEach.call(document.querySelectorAll(".top .seg button[data-ac]"),function(b){ b.setAttribute("aria-pressed",b.dataset.ac===S.ac); });
   var orig=renderTab; renderTab=function(){ orig.apply(this,arguments); put(); }; put();
+  document.addEventListener("il-lang",function(){ var g=$tp.querySelector("[data-game]"); if(g) g.remove(); put(); });   /* the card and the button in the new language */
   function go(){ if(location.hash==="#c172-cockpit"&&typeof c7Cockpit==="function") c7Cockpit(); }
   addEventListener("hashchange",go); addEventListener("load",function(){ setTimeout(go,450); });
 })();
@@ -490,7 +496,8 @@ ${RESCUE}
 ${GM_CSS}
 ` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""],
     ['<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>', `<script>${THREE_JS}</script>`], [pre[0], ""], [pre[1], ""], [gf[0], `<style id="bjF">${facesAll}</style>\n`],
-    ["const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};", "const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false, off:true};"]], "index.html")); }
+    ["const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false};", "const ACCT={on:false, user:null, cfg:{}, ready:null, loaded:false, off:true};"],
+    [rvJs(REVIEW.lessons), rvJs(OPEN.lessons)], [rvJs(REVIEW.parts), rvJs(OPEN.parts)]], "index.html")); }
 console.log(`claude copy (full, open): dist/claude/ ${fs.readdirSync(CL).map((f) => `${f} ${Math.round(fs.statSync(path.join(CL, f)).size / 1024)} KB`).join(", ")}`);
 
 // ---------- dist/one/birjis.html: the same four pages in ONE file that needs nothing else, not even the network (2026-12-22, the owner:

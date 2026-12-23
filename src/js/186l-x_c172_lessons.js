@@ -224,7 +224,7 @@ function c7lFrame(b,i,html,scroll){
   el.querySelector("#lIdx").innerHTML=lrnIdx(); lrnIdxScroll(); c7lPick();
   const art=el.querySelector("#lArt"); art.innerHTML=c7lHead(b,i,false)+html; LRN.cv=null;
   try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}
-  if(scroll&&art.scrollIntoView) art.scrollIntoView({behavior:"smooth",block:"start"});
+  if(scroll) lrnReveal();
 }
 /* ---- the lesson's text in this copy ----
    The review copy: C7_INLINE.lessons (186j), written by tools/pages/review_book.mjs alone, opened once. Accepted forms: an object
@@ -333,7 +333,7 @@ function c7OpenLesson(id){
   try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}
   LRN.book=b; LRN.i=i; setTab("learn");   /* lrnMount opens the last lesson: this one */
   if(LRN.el&&(LRN.book!==b||LRN.i!==i)) lrnOpen(b,i,false);
-  const a=LRN.el&&LRN.el.querySelector("#lArt"); if(a&&a.scrollIntoView) try{ a.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"}); }catch(e){}
+  lrnReveal();
   return true;
 }
 /* one listener for the three kinds of Cessna link, wherever they are drawn (the lesson article, the part card). A link with a real
@@ -454,17 +454,14 @@ function c7lPick(){
   L.forEach((l,i)=>{ if(!mods.length||mods[mods.length-1][0]!==l.mod) mods.push([l.mod,i,l]); });
   const note=sts.every(s=>s==="review")?c7lNote("allrev"):sts.every(s=>s==="absent")?c7lNote("site"):"";
   w.hidden=false;
-  w.innerHTML=`${note}<label class="c7pk"><span>${C7L_TXT.pick[0]}</span><select dir="auto" data-c7mod="1" data-il-skip>${mods.map(([m,i,l])=>`<option value="${i}"${m===cur?" selected":""}>${IL.lang==="en"?esc(c7lModEn(m)):esc(m)+" · "+l.modT}</option>`).join("")}</select></label>`;
+  w.innerHTML=`${note}<label class="c7pk"><span>${C7L_TXT.pick[0]}</span><select dir="${IL.lang==="en"?"ltr":"rtl"}" data-c7mod="1" data-il-skip>${mods.map(([m,i,l])=>`<option value="${i}"${m===cur?" selected":""}>${IL.lang==="en"?esc(c7lModEn(m)):esc(m)+" · "+l.modT}</option>`).join("")}</select></label>`;
 }
 document.addEventListener("change",e=>{ const s=e.target; if(!s||!s.matches||!s.matches("select[data-c7mod]")||!LRN.el||!LRN.el.contains(s)) return; const i=+s.value; if(LESSONS[LRN.book]&&LESSONS[LRN.book][i]){ lrnOpen(LRN.book,i,false); c7lReveal(); } });
 /* a Cessna book's index is long (100 lessons and their module separators: on a wide screen a grid taller than the screen), so the lesson
    a pill opens can sit far below it. After a pill or the picker opens a lesson, its article is brought into view when its top is not in
    the upper part of the screen (on a phone the index is one strip just above it, so nothing moves) */
 function c7lReveal(){ const a=LRN.el&&LRN.el.querySelector("#lArt"); if(!a||!a.getBoundingClientRect) return; const t=a.getBoundingClientRect().top;
-  if(t>=0&&t<=innerHeight*0.6) return;
-  let off=8; try{ const tb=document.querySelector(".tabs"), r=tb&&tb.getBoundingClientRect(); if(r&&getComputedStyle(tb).position==="sticky"&&r.bottom>0&&r.bottom<innerHeight/3) off+=r.bottom; }catch(e){}   /* under the sticky tab bar */
-  let y=0; for(let n=a;n;n=n.offsetParent) y+=n.offsetTop;   /* (the article's entrance animation moves its box a little: offsets ignore it) */
-  try{ window.scrollTo({top:Math.max(0,y-off),behavior:reduced()?"auto":"smooth"}); }catch(e){ try{ a.scrollIntoView(); }catch(e2){} } }
+  if(t>=0&&t<=innerHeight*0.6) return; lrnReveal(); }   /* (057: under the sticky tab bar) */
 /* (capture: the library's own click handler draws the index again, so the pill is gone from the page once it has run) */
 document.addEventListener("click",e=>{ const x=e.target.closest&&e.target.closest("#lIdx [data-li]"); if(!x||!LRN.el||!LRN.el.contains(x)||!c7lBook(LRN.book)) return; setTimeout(c7lReveal,0); },true);
 /* the module line, picker and separators are written per language, and so is the canvas's alt text: draw the open Cessna lesson
