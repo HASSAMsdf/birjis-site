@@ -70,6 +70,44 @@
    "text_en": "In its common form, the shimmy damper is a small cylinder filled with fluid, with a piston inside that has a narrow orifice. One end is attached to a fixed part of the strut and the other end to the part that turns with the wheel. When the wheel turns slowly, the fluid passes easily through the orifice and you hardly feel any resistance. Rapid, repeated movement, however, leaves the fluid no time to pass, so strong resistance builds up that dissipates the energy of the oscillation and stops it. It is the same idea as in the air/oil strut: fluid passing through a narrow orifice turns motion into heat.\n\nThe Airframe Handbook also describes fluid-free dampers that rely on a rubber element rubbing against the cylinder wall; they are installed on some light airplanes as an approved alternative. The hydraulic damper on Cessna airplanes is usually filled with the same {{fact:fluid.hydraulic}} fluid used in the brakes and the nose strut; this is still being verified. The type of damper on your airplane and how to service it come from the maintenance manual and the parts catalog."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "shimmy_damper",
+   "caption": "المخمد يقاوم الحركة السريعة فقط",
+   "caption_en": "The damper resists only fast movement",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.115,
+     "text": "تدور العجلة ببطء، فيمر السائل عبر الفتحة الضيقة بسهولة ولا تكاد تشعر بمقاومة.",
+     "text_en": "The wheel turns slowly, so the fluid passes through the orifice easily and you hardly feel any resistance."
+    },
+    {
+     "at": 0.245,
+     "show": 0.298,
+     "text": "تهتز العجلة بسرعة: لا وقت للسائل ليمر، فيرتفع ضغطه أمام المكبس وتنشأ مقاومة كبيرة.",
+     "text_en": "The wheel shakes fast: the fluid has no time to pass, so its pressure rises ahead of the piston and a large resistance builds up."
+    },
+    {
+     "at": 0.36,
+     "show": 0.49,
+     "text": "كل حركة تفقد جزءاً من طاقتها حرارةً، فيصغر التذبذب ثم يتوقف.",
+     "text_en": "Every movement loses part of its energy as heat, so the oscillation shrinks and then stops."
+    },
+    {
+     "at": 0.515,
+     "show": 0.745,
+     "text": "المخمد نفسه وهو فارغ: المكبس يتحرك بلا مقاومة، ولا شيء يبدد الطاقة، فيزداد الاهتزاز.",
+     "text_en": "The same damper when empty: the piston moves without resistance, nothing dissipates the energy, and the shimmy grows."
+    },
+    {
+     "at": 0.775,
+     "text": "لا تكتفِ بتعبئة المخمد. ابحث عن السبب: خلوص في ذراع منع الدوران، أو إطار غير سليم، أو تثبيت مرتخٍ.",
+     "text_en": "Do not stop at refilling the damper. Look for the cause: play in the torque link, a tire in poor condition, or a loose mounting."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "landing_gear_172",
    "caption": "جهاز الهبوط الثلاثي في 172: الدعامة الأمامية تحمل نابض التوجيه ومخمد الاهتزاز وشوكة العجلة.",

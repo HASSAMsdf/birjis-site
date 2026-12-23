@@ -61,6 +61,44 @@
    "text_en": "According to the Information Manual, the main tire size is {{fact:tire.main_size}} and its pressure is {{fact:tire.main_pressure}}. Each wheel carries a disc brake, fed by a hydraulic line clamped along the strut.\n\nWheel alignment means the direction the wheel points when viewed from above, that is, whether it toes in or toes out, and its tilt (camber) when viewed from the front. On a spring-steel strut the alignment changes with load because the strut flexes, so it is set using the method and the load that the maintenance manual specifies, usually with shims placed between the axle and the strut. Any bend in the strut changes the alignment, and the first sign is uneven tire wear: one edge worn, or wear at a slant."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "spring_leg",
+   "caption": "هبوط عنيف: الدعامة تخزن ثم تعيد",
+   "caption_en": "A hard landing: the strut stores, then gives back",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.115,
+     "text": "تنظر إلى الطائرة من الخلف: تنزل بسرعة، والدعامتان بلا حمل ولا طاقة فيهما بعد.",
+     "text_en": "You look at the airplane from behind: it comes down fast, and the struts carry no load and hold no energy yet."
+    },
+    {
+     "at": 0.13,
+     "show": 0.32,
+     "text": "تلامس العجلتان الأرض، فتنثني الدعامتان إلى الخارج والأعلى وتخزنان طاقة الهبوط كما يفعل النابض.",
+     "text_en": "The wheels touch the ground, and the struts flex outward and upward and store the landing energy as a spring does."
+    },
+    {
+     "at": 0.35,
+     "show": 0.5,
+     "text": "تعيد الدعامتان معظم الطاقة ولا تبددانها، فترتد الطائرة عن المدرج.",
+     "text_en": "The struts give most of the energy back instead of dissipating it, and the airplane bounces off the runway."
+    },
+    {
+     "at": 0.62,
+     "show": 0.75,
+     "text": "إذا كان الهبوط عنيفاً فقد يبقى في الدعامة انحناء صغير، فتميل العجلة عن وضعها.",
+     "text_en": "If the landing was hard, a slight bend may stay in the strut, and the wheel tilts out of its position."
+    },
+    {
+     "at": 0.77,
+     "text": "بعد أسابيع يظهر الأثر: تتآكل الحافة الداخلية للإطار وحدها، فتعرف أن الدعامة انحنت.",
+     "text_en": "Weeks later the sign appears: only the inner edge of the tire wears, and you know that the strut has bent."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "landing_gear_172",
    "caption": "جهاز الهبوط الثلاثي في 172: دعامتان رئيسيتان نابضيتان ودعامة أمامية ممتصة للصدمات.",

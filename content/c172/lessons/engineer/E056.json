@@ -83,6 +83,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "strut_service",
+   "caption": "ماذا يحدث داخل الدعامة أثناء الخدمة",
+   "caption_en": "What happens inside the strut during servicing",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.135,
+     "text": "الدعامة هابطة والمكبس بالكاد يظهر. ترفع وزن الطائرة عن العجلة الأمامية، فتمتد الدعامة بما بقي فيها من هواء.",
+     "text_en": "The strut is low and the piston barely shows. You take the airplane's weight off the nosewheel, and the strut extends with the air left in it."
+    },
+    {
+     "at": 0.16,
+     "show": 0.27,
+     "text": "تفتح صمام الهواء ببطء ووجهك بعيد عنه، حتى يفرغ الضغط كله.",
+     "text_en": "You open the air valve slowly with your face away from it, until all the pressure is gone."
+    },
+    {
+     "at": 0.33,
+     "show": 0.485,
+     "text": "تضغط الدعامة بالكامل، ثم تزيل الصمام وتملأ بالسائل {{fact:fluid.hydraulic}} حتى المستوى الذي يحدده الدليل.",
+     "text_en": "You compress the strut fully, then remove the valve and fill with {{fact:fluid.hydraulic}} fluid to the level the manual specifies."
+    },
+    {
+     "at": 0.505,
+     "show": 0.59,
+     "text": "يبقى هواء محبوس في السائل. تحرّك الدعامة امتداداً وانضغاطاً حتى يخرج، ثم تكمل السائل.",
+     "text_en": "Air stays trapped in the fluid. You extend and compress the strut until it comes out, then top up the fluid."
+    },
+    {
+     "at": 0.72,
+     "show": 0.86,
+     "text": "تركّب الصمام وتنفخ حتى {{fact:strut.nose_pressure}}، والدعامة ممتدة بلا حمل: السائل في الأسفل والهواء فوقه.",
+     "text_en": "You install the valve and inflate to {{fact:strut.nose_pressure}} with the strut extended and unloaded: the fluid is below and the air above it."
+    },
+    {
+     "at": 0.87,
+     "text": "تنزل الطائرة، فينضغط الهواء ويحمل الوزن. تفحص التسرب والامتداد وتسجّل الخدمة.",
+     "text_en": "You lower the airplane; the air is compressed and carries the weight. You check for leaks and the extension, and record the servicing."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "الضغط المخزن",

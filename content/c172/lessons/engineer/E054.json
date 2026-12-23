@@ -91,6 +91,44 @@
    "text_en": "Strong wind slams the surfaces against their stops while the airplane is parked, damaging the stops and the hinges. The Information Manual describes a simple lock: a shaped steel rod carrying a red flag. The rod is inserted through two aligned holes, one in the tube of the pilot's control wheel and the other in the shaft collar fixed to the panel, locking rotation and push-pull together.\n\nThe internal lock holds only the ailerons and the elevator. The rudder is not locked by it; in strong winds, the external rudder gust lock (ATA 10) is installed. As for the flag, its job is to be seen: it carries a warning to remove the lock before starting the engine, and it is placed so that it catches the pilot's eye at the ignition switch."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "yoke_lock",
+   "caption": "قضيب واحد يقفل حركتين، ويترك الثالثة",
+   "caption_en": "One rod locks two movements and leaves the third",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.075,
+     "text": "تدير العجلة فيدور الأنبوب، وخلف اللوحة يُسحب كابلا الجنيحين: واحد إلى هنا والآخر إلى هناك.",
+     "text_en": "You turn the wheel and the tube turns; behind the panel the aileron cables are pulled, one this way and the other that way."
+    },
+    {
+     "at": 0.21,
+     "show": 0.28,
+     "text": "تسحب العجلة ثم تدفعها، فينزلق الأنبوب ويحرّك الذراع في الأسفل مع كابلات دفة الارتفاع.",
+     "text_en": "You pull the wheel, then push it. The tube slides and moves the arm below it with the elevator cables."
+    },
+    {
+     "at": 0.43,
+     "show": 0.59,
+     "text": "تطابق ثقب الأنبوب مع ثقب الإطار وتُدخل قضيب القفل: لا دوران ولا سحب ولا دفع.",
+     "text_en": "You line up the hole in the tube with the hole in the collar and insert the lock rod: no turning, no pulling, no pushing."
+    },
+    {
+     "at": 0.61,
+     "show": 0.78,
+     "text": "تهبّ الريح: يبقى الجنيحان ودفة الارتفاع في مكانهما، لكن دفة الاتجاه تتأرجح. لها قفل خارجي خاص بها.",
+     "text_en": "The wind blows: the ailerons and the elevator stay in place, but the rudder swings. It has an external lock of its own."
+    },
+    {
+     "at": 0.82,
+     "text": "قبل تشغيل المحرك تزيل القفل، ثم تحرّك كل أداة إلى نهايتيها وتتأكد من اتجاه كل سطح.",
+     "text_en": "Before starting the engine you remove the lock, then move every control to both ends and check the direction of every surface."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "القفل يُزال، ثم يُفحص التحكم",

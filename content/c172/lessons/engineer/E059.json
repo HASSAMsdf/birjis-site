@@ -35,6 +35,44 @@
    "text_en": "A training airplane lands many times a day, and its main tire meets the runway before it is turning, so it is dragged across the asphalt for a moment until it spins up to the airplane's speed. An underinflated tire flexes more than it was designed to and heats up, and it may slip around the wheel and tear off the inner tube's valve stem. An overinflated tire has less grip and wears in the center. The tire is the most frequently replaced part of the landing gear (ATA 32), and it is also the first thing that tells you about the condition of what is above it."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "tire_landing",
+   "caption": "الهبوط كما تعيشه العجلة الرئيسية",
+   "caption_en": "A landing as the main wheel lives it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.09,
+     "text": "في الجو العجلة لا تدور، والمدرج يقترب منها بسرعة الطائرة.",
+     "text_en": "In the air the wheel is not turning, and the runway comes at it at the airplane's speed."
+    },
+    {
+     "at": 0.13,
+     "show": 0.19,
+     "text": "لحظة التلامس يُسحب الإطار على الأسفلت، حتى تلحق العجلة بسرعة الطائرة.",
+     "text_en": "At touchdown the tire is dragged across the asphalt until the wheel spins up to the airplane's speed."
+    },
+    {
+     "at": 0.35,
+     "show": 0.52,
+     "text": "إن كان الضغط ناقصاً ينثني الإطار أكثر، وقد يدور على العجلة عند الفرملة: تفترق علامة الانزلاق ويُجرّ صمام الأنبوب معه.",
+     "text_en": "If the pressure is low the tire flexes more and may slip around the wheel when you brake: the slippage mark parts, and the tube's valve stem is dragged with it."
+    },
+    {
+     "at": 0.6,
+     "show": 0.785,
+     "text": "فرملة شديدة تقفل العجلة، فتنزلق على موضع واحد من المداس وتبريه.",
+     "text_en": "Heavy braking locks the wheel, so it skids on one place of the tread and rubs it away."
+    },
+    {
+     "at": 0.8,
+     "text": "حين تدور العجلة من جديد تبقى البقعة المسطحة في مكانها من الإطار، وتعود مع كل دورة.",
+     "text_en": "When the wheel turns again the flat spot stays at its place on the tire and comes back with every turn."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المقاس والضغط في 172S",
    "heading_en": "Size and pressure on the 172S",

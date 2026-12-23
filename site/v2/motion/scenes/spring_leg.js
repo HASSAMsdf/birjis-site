@@ -1,0 +1,30 @@
+// E055: a hard landing seen from behind: the steel legs spread out and up and store the energy, then give it back and the aircraft bounces; a leg that stays a little bent tilts its wheel (its foot
+// outwards), and the inner edge of the tyre wears.
+import { cl, seg, lerp, alpha, mix, split, tags, fit, line, arrow, curve, poly, box, disc, bar, lens, run, at, D2R } from "../draw.js";
+const off = (p) => 17 - 23 * seg(p, 0, 0.24) + 15 * seg(p, 0.36, 0.5) - 10 * seg(p, 0.51, 0.59) + 1 * seg(p, 0.59, 0.62);   // the body's height over its place at rest: -6 the hardest, over 5 the wheels are off the ground
+export default {
+  id: "spring_leg", kind: "diagram", dur: 20,
+  labels: { "الطاقة في النابض": "Energy in the spring", "الدعامة": "Strut", "انحناء باقٍ": "Stays bent", "الحافة الداخلية": "Inner edge", "ارتداد": "Bounce", "إلى الخارج والأعلى": "Out and up", "العجلة اليسرى": "Left wheel" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const [A, B] = split(W, H, 0.66), wide = B[0] > 0, T = tags(g, W, H, C, env), F = fit(A, 84, 64, 0), { s, P } = F, h = off(p), load = cl((5 - h) / 5, 0, 3), bent = seg(p, 0.64, 0.71), wear = seg(p, 0.78, 0.97), gy = 60, q = (l) => l.map((e) => P(...e));
+    g.save(); g.beginPath(); g.rect(...A); g.clip(); run(g, A[0], P(0, gy)[1], A[2], C, A[1] + A[3] - P(0, gy)[1] + 2);
+    const by = (y) => y + 4 - h, steel = mix(C.struct, C.ink, 0.35), skin = mix(C.panel, C.struct, 0.42), edge = mix(C.panel, C.ink, 0.6);
+    // one leg: k -1 the left one. d how far it is loaded (1 at rest); the foot goes out and up as it bends, and the wheel tilts with it
+    const leg = (k, d, ghost) => { const ax = 17.5 + 3.4 * d, y = gy - 6.2 - Math.max(0, h - 5), tilt = k * -(d - 1) * 7 * D2R, root = [42 + k * 7, by(34)], foot = [42 + k * ax, y], m = [42 + k * (7 + (ax - 7) * 0.66), lerp(root[1], y, 0.2 + 0.1 * (2 - d))], pts = []; for (let i = 0; i <= 14; i++) { const u = i / 14; pts.push([0, 1].map((j) => (1 - u) ** 2 * root[j] + 2 * u * (1 - u) * m[j] + u * u * foot[j])); }
+      if (ghost) { line(g, q(pts), alpha(C.ink, 0.6), 1.6, { dash: [4, 4] }); return; } const hot = k < 0 && bent > 0.3 ? C.accent : load > 1.2 ? C.accent : steel; line(g, q(pts), hot, 2 * s); at(...P(foot[0] + k * 2.2, y), tilt, () => { box(g, -2.6 * s, -6.2 * s, 5.2 * s, 12.4 * s, 2.2 * s, mix(C.bg, C.struct, 0.35), C.ink, 1.6); box(g, -2.9 * s, -2.6 * s, 5.8 * s, 5.2 * s, 1.2 * s, skin, edge, 1.2); }, g); return P(...foot); };
+    // the aircraft behind its legs
+    poly(g, q([[24, by(22)], [60, by(22)], [60, by(23.4)], [24, by(23.4)]]), skin, edge); for (const k of [-1, 1]) line(g, q([[42 + k * 8.4, by(29)], [42 + k * 36, by(8)]]), edge, 0.9 * s); poly(g, q([[-14, by(3.5)], [42, by(7.4)], [98, by(3.5)], [98, by(5.7)], [42, by(11)], [-14, by(5.7)]]), skin, edge); poly(g, curve(q([[34.5, by(10)], [33, by(17)], [33, by(27)], [36, by(34.5)], [42, by(36.5)], [48, by(34.5)], [51, by(27)], [51, by(17)], [49.5, by(10)]]), 5), skin, edge, 1.8);
+    if (bent > 0.05) leg(-1, 1, true); const R = leg(1, load), L = leg(-1, load + 1.35 * bent);
+    const v = seg(p, 0.02, 0.05) - seg(p, 0.16, 0.2) - (seg(p, 0.38, 0.41) - seg(p, 0.51, 0.53)); if (Math.abs(v) > 0.1) { const y = by(23), d = 6 * v; arrow(g, ...P(42, y - d), ...P(42, y + d), C.accent, 4, 13); }
+    if (load > 1.5) for (const [k, f] of [[-1, L], [1, R]]) arrow(g, f[0] + k * 9 * s, f[1] + 1 * s, f[0] + k * 14.5 * s, f[1] - 5.5 * s, C.accent, 3, 10);
+    g.restore(); T.keep([...P(33, by(10)), 18 * s, 27 * s]); for (const f of [L, R]) T.keep([f[0] - 5 * s, f[1] - 6 * s, 10 * s, 13 * s]);
+    if (p < 0.2) T("الدعامة", ...P(27, by(41)), { at: "lt", d: 10, c: C.ink }); if (load > 1.5) T("إلى الخارج والأعلى", ...P(42, 54), { at: "c", d: 0, c: C.accent }); if (p > 0.4 && p < 0.53) T("ارتداد", ...P(42, 52), { at: "c", d: 0, c: C.accent }); if (bent > 0.6) T("انحناء باقٍ", ...P(42, 51), { at: "c", d: 0, c: C.accent });
+    // below (or beside): the energy that the legs hold, and the left wheel close
+    line(g, wide ? [[B[0], 12], [B[0], H - 12]] : [[12, B[1]], [W - 12, B[1]]], C.line, 1); const e = cl(((load / 2.2) ** 2) * (p > 0.6 ? 0.9 : 1), 0, 1), r = wide ? Math.min(B[2] * 0.3, H * 0.25) : B[3] * 0.4, c = wide ? [B[0] + B[2] * 0.5, H * 0.36] : [W * 0.76, B[1] + B[3] * 0.47], bw = wide ? B[2] * 0.7 : W * 0.42, bx = wide ? B[0] + B[2] * 0.15 : 18, yb = wide ? H * 0.8 : B[1] + B[3] * 0.16;
+    bar(g, bx, yb, bw, 18, e, C, { c: C.accent }); T.keep([bx, yb, bw, 18]); T.keep([c[0] - r, c[1] - r, 2 * r, 2 * r]); T("الطاقة في النابض", bx + bw / 2, yb + 18, { at: "b", d: 5, c: C.ink });
+    const tl = (load + 1.35 * bent - 1) * 7 * D2R, z = r / 9; lens(g, ...c, r, C, () => { const G = c[1] + 5.6 * z; if (h <= 5) { g.fillStyle = mix(C.panel, C.struct, 0.55); g.fillRect(c[0] - r, G, 2 * r, r); } line(g, [[c[0], c[1] - r], [c[0], G]], alpha(C.ink, 0.45), 1.3, { dash: [4, 4] });
+      at(c[0], c[1] - 1.2 * z - (h > 5 ? Math.min(3, (h - 5) * 0.6) * z : 0), tl, () => { const w = 1.7 * wear; poly(g, curve([[-3.4, -5.4], [-2.4, -7], [2.4, -7], [3.4, -5.4], [3.4, 4.6 - w], [2.6 - w * 1.2, 6.8 - w * 0.12], [-2.4, 6.9], [-3.4, 5.2]].map((m) => [m[0] * z, m[1] * z]), 4), mix(C.bg, C.struct, 0.42), C.ink, 1.8); for (const x of [-1.7, 0, 1.7]) line(g, [[x * z, -6.8 * z], [x * z, (6.6 - (x > 1 ? w * 1.1 : 0)) * z]], alpha(C.bg, 0.8), 2); for (let i = 0; i < 5; i++) { const y = ((i / 5 + (p > 0.76 ? p * 14 : 0)) % 1) * 12 - 6; line(g, [[-3.2 * z, y * z], [-1.7 * z, y * z]], alpha(C.bg, 0.6), 1.4); line(g, [[1.7 * z, y * z], [3.2 * z, y * z]], alpha(C.bg, 0.6), 1.4); } if (wear > 0.05) line(g, [[3.5 * z, (4.2 - w) * z], [(3.1 - w * 0.6) * z, (5.9 - w * 0.5) * z], [(2.2 - w) * z, 6.9 * z]], C.accent, 4); if (bent > 0.1) line(g, [[0, -6.4 * z], [0, 5.4 * z]], C.accent, 2.4); }, g); });
+    if (wear > 0.25) T("الحافة الداخلية", c[0] + (wide ? 0 : -r), wide ? c[1] + r : c[1] + 5.4 * z, { at: wide ? "b" : "l", d: 6, c: C.accent }); else T("العجلة اليسرى", c[0] + (wide ? 0 : -r), wide ? c[1] + r : c[1] + 5.4 * z, { at: wide ? "b" : "l", d: 6, c: C.muted });
+  },
+};
