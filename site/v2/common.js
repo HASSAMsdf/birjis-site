@@ -160,11 +160,12 @@ function codeError(j) {
   const left = j?.error === "invalid" && j.left != null ? (j.left > 0 ? ` باقي لك ${count(j.left, "محاولة وحدة", "محاولتين", "محاولات", "محاولة")}.` : " هذي آخر محاولة، انتظر ربع ساعة.") : "";
   return (CODE_ERR[j?.error] || "تعذّر التفعيل. تأكد من الاتصال وجرّب مرة ثانية.") + left;
 }
-/* the success line, from the server's answer: an activation code (its sections, for ever or until one date), a prepaid code (an end date for
-   each section) or the owner code */
+/* the success line, from the server's answer: an activation code or a prepaid code (an end date for each section, or one for all; the year 9999 = for ever)
+   or the owner code */
 function codeDone(j) {
   if (j.kind === "owner") return "تم! حسابك صار حساب صاحب الموقع: صلاحيات كاملة.";
-  const secs = (j.sections || [j.section_id]).map(Number), ex = j.expires_at || {}, when = (s) => (j.forever ? "" : ` حتى ${fmtDate(typeof ex === "object" ? ex[s] : ex)}`);
+  const secs = (j.sections || [j.section_id]).map(Number), ex = j.expires_at || {}, end = (s) => (typeof ex === "object" ? ex[s] : ex);
+  const when = (s) => (j.forever || Date.parse(end(s)) >= Date.parse("9999-12-31") ? "" : ` حتى ${fmtDate(end(s))}`);
   const all = Object.keys(SEC_NAMES).every((s) => secs.includes(+s)), days = new Set(secs.map(when)), names = secs.map((s) => SEC_NAMES[s]).join(" و");
   if (days.size === 1) return secs.length === 1 ? `تم! انفتح قسم ${names} على حسابك${when(secs[0])}.` : `تم! انفتحت ${all ? "الأقسام الثلاثة" : "الأقسام: " + names} على حسابك${when(secs[0])}.`;
   return `تم! انفتحت ${all ? "الأقسام الثلاثة" : "الأقسام"}: ${secs.map((s) => SEC_NAMES[s] + when(s)).join("، ")}.`;

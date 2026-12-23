@@ -424,7 +424,7 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
   const pep = process.env.VOUCHER_PEPPER; delete process.env.VOUCHER_PEPPER; const S4 = await signup("seed4@example.com");
   const m4 = await call(fns.redeem, "/api/redeem", { code: SD.newSeedCode() }, { cookie: S4 }), v4 = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });
   r = await call(fns.redeem, "/api/redeem", { code: sec3 }, { cookie: S4 }); process.env.VOUCHER_PEPPER = pep;
-  ok(m4.st === 400 && m4.j.error === "invalid" && v4.st === 400 && v4.j.error === "invalid" && r.st === 200, "seed code: works with no VOUCHER_PEPPER; without it a wrong code or a voucher is just invalid (not 503)");
+  ok(m4.st === 400 && m4.j.error === "invalid" && v4.st === 503 && v4.j.error === "not_configured" && r.st === 200, "seed code: works with no VOUCHER_PEPPER; without it a wrong code is just invalid, and an activation code is never called wrong (503)");
   r = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });
   ok(r.st === 200 && Object.keys(r.j).join(",") === "ok,kind,section_id,sections,expires_at,forever" && r.j.section_id === 2 && r.j.forever === false, "vouchers: the answer is ok, kind, section_id, sections, expires_at, forever, and nothing else " + JSON.stringify(r.j));
   // a preview has its own commerce store: a code used there still works once in production

@@ -136,8 +136,10 @@ function acCodeMsg(r){
   return ilTA(m[0],m[1])+(r.error==="invalid"&&r.left!=null?" "+(r.left>0?ilTA(`باقي لك ${arCount(r.left,"محاولة وحدة","محاولتين","محاولات","محاولة")}.`,`${r.left} ${r.left===1?"try":"tries"} left.`):ilTA("هذي آخر محاولة، انتظر ربع ساعة.","That was the last try; wait 15 minutes.")):""); }
 const acSecNames=l=>l.map(n=>{ const x=SEC_V2.find(v=>v.id===+n); return x?ilTA(x.ar,x.en):n; }).join(ilTA(" و"," and "));
 function acCodeDone(r){ if(r.kind==="owner") return ilTA("تم! حسابك صار حساب صاحب الموقع.","Done! Your account is now the site owner's.");
-  const l=r.sections||[r.section_id], ex=r.expires_at&&typeof r.expires_at==="object"?r.expires_at[l[0]]:r.expires_at;
-  return ilTA(`تم! ${l.length>1?"انفتحت الأقسام":"انفتح قسم"} ${acSecNames(l)} على حسابك`,`Done! ${acSecNames(l)} ${l.length>1?"are":"is"} open on your account`)+(r.forever||!ex?"":ilTA(" حتى "," until ")+acDate(ex))+"."; }
+  /* an end for each section, or one for all; the year 9999 = for ever. One date for all of them is said once, else each section with its own */
+  const l=r.sections||[r.section_id], ex=r.expires_at||{}, at=n=>typeof ex==="object"?ex[n]:ex, end=n=>r.forever||!at(n)||Date.parse(at(n))>=Date.parse("9999-12-31")?"":ilTA(" حتى "," until ")+acDate(at(n)), same=l.every(n=>end(n)===end(l[0]));
+  return ilTA("تم! ","Done! ")+(same?ilTA(`${l.length>1?"انفتحت الأقسام":"انفتح قسم"} ${acSecNames(l)} على حسابك`,`${acSecNames(l)} ${l.length>1?"are":"is"} open on your account`)+end(l[0])
+    :ilTA("انفتح على حسابك: ","Open on your account: ")+l.map(n=>acSecNames([n])+end(n)).join(ilTA("، ",", ")))+"."; }
 const acErr=c=>{ const m=AC_ERR[c]; return m?ilTA(m[0],m[1]):ilTA("صار خطأ. حاول مرة ثانية.","Something went wrong. Try again."); };
 const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-GB":"ar-IQ",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ return new Date(t).toISOString().slice(0,10); } };
 

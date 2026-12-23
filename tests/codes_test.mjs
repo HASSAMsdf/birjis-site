@@ -155,9 +155,55 @@ r = await call(F.admin2, "/api/admin2/codes/revoke", { id: c.id }, { cookie: ADM
   ok((await lesson(V)).st === 200, "a code activated before today still counts");
   r = await call(F.admin2, "/api/admin2/grant", { email: "stud2@example.com", section: 3, days: null }, { cookie: ADM }); ok(r.st === 200 && r.j.ent["3"].forever, "the owner can open a section without a code, for ever", r.j); }
 
+// ---- the security review of the codes (2026-12-23), each finding held by a check
+{ const login = async (email) => call(F.account, "/api/auth/login", { email, password: "correct-horse-1" }), near = (iso, d) => Math.abs(Date.parse(iso) - (Date.now() + d * DAY)) < 5 * MIN, revoke = (id) => call(F.admin2, "/api/admin2/codes/revoke", { id }, { cookie: ADM });
+  const mk = async (email) => { const ck = await signup(email); return [ck, await uid(email)]; };
+  // 1. every answer that signs a student in names the open sections
+  { const e = "again@example.com", [ck] = await mk(e); c = await code1(); await redeem(c.code, ck); r = await login(e); ok(r.st === 200 && r.j.user.ent?.["1"]?.live && r.j.user.id, "signing in again answers with the open sections", r.j.user);
+    r = await call(F.admin2, "/api/admin2/user?email=" + e, undefined, { cookie: ADM }); const q = await call(F.account, "/api/admin/find", { email: e }, { cookie: ADM }); ok(q.st === 200 && q.j.user.ent["1"].live, "...and the owner's search in the app shows them", q.j); }
+  // 2. a revoke that is cut short: the panel says revoked, and the section closes at the next look, the daily job, or a second revoke
+  for (const how of ["the panel's list", "the daily job", "a second revoke"]) { const [ck, id] = await mk(`cut${how.length}@example.com`); c = await code1(); await redeem(c.code, ck); const set = cm.set;
+    cm.set = async (k, ...x) => { if (k === `ent/${id}/1`) throw new Error("test: store down"); return set.call(cm, k, ...x); }; const a = await revoke(c.id); cm.set = set;
+    const open = (await lesson(ck)).st; if (how === "the panel's list") await list(); else if (how === "the daily job") await daily(); else await revoke(c.id);
+    ok(a.st === 500 && open === 200 && (await lesson(ck)).st === 402 && (await row(c.id)).status === "revoked", `a revoke cut short is finished by ${how}`, [a.st, open]); }
+  { // the other order: the activation dies after its grant, and the revoke came in between
+    const [ck, id] = await mk("cutgrant@example.com"); c = await code1(); const set = cm.set, key = [...cm.m.keys()].find((x) => x.startsWith("vch/" + c.id)); let on = true;
+    cm.set = async (k, ...x) => { if (on && k === `ent/${id}/1`) { on = false; await revoke(c.id); const w = await set.call(cm, k, ...x); cm.getMeta2 = cm.getMeta; cm.getMeta = async (q, ...y) => { if (q === key) throw new Error("test: store down"); return cm.getMeta2(q, ...y); }; return w; } return set.call(cm, k, ...x); };
+    const a = await redeem(c.code, ck); cm.set = set; cm.getMeta = cm.getMeta2; delete cm.getMeta2; const open = (await lesson(ck)).st, b = await redeem(c.code, ck);
+    ok(a.st === 500 && open === 200 && b.j.error === "revoked" && (await lesson(ck)).st === 402, "an activation cut short and revoked meanwhile closes when the student sends it again", [a.st, open, b.j]); }
+  // 3. records from before this change
+  { const iso = (d) => new Date(Date.now() + d * DAY).toISOString(), plant = (id, x) => cm.set(`ent/${id}/1`, { user_id: id, section_id: 1, starts_at: iso(-10), expires_at: iso(100), status: "active", updated_at: iso(-10), ...x });
+    const [a, ia] = await mk("mixed1@example.com"); await plant(ia, { source: "migration", applied: ["seed:0123456789abcdef:1"] }); ok((await lesson(a)).st === 200, "a prepaid code, then a month paid after it: the code still counts");
+    const [b, ib] = await mk("mixed2@example.com"); await plant(ib, { source: "voucher", applied: ["vch:aaaaaaaaaaaaaaaa", "vch:bbbbbbbbbbbbbbbb"] }); await C.dropGrant(ib, 1, "vch:aaaaaaaaaaaaaaaa", "t"); const mid = (await lesson(b)).st; await C.dropGrant(ib, 1, "vch:bbbbbbbbbbbbbbbb", "t");
+    ok(mid === 200 && (await lesson(b)).st === 402, "two old codes on one section: it closes when both are revoked", mid); }
+  // 4. revoking after the owner set an exact end
+  { const e = "exact@example.com", [ck] = await mk(e); c = await code1(); await redeem(c.code, ck); await call(F.admin2, "/api/admin2/expiry", { email: e, section: 1, date: new Date(Date.now() + 200 * DAY).toISOString() }, { cookie: ADM });
+    const w1 = await row(c.id), mid = (await lesson(ck)).st; r = await revoke(c.id); ok(mid === 200 && near(w1.until, 200) && !r.j.open.length && (await lesson(ck)).st === 402, "an exact end set by the owner: the list shows it, and revoking the code still closes the section", [mid, w1, r.j]); }
+  // 5. the dates: one for each section in the answer, and the status in the list from what is open now
+  { const e = "dates@example.com", [ck, id] = await mk(e); await redeem((await code1()).code, ck); c = await code1({ sections: [1, 2, 3], days: 30 }); r = await redeem(c.code, ck);
+    ok(r.st === 200 && r.j.forever === false && C.isForever(r.j.expires_at[1]) && near(r.j.expires_at[2], 30) && near(r.j.expires_at[3], 30), "30 days for all sections, one of them open for ever already: each section with its own date", r.j);
+    ok(near((await row(c.id)).until, 30) && (await C.listVouchers(Date.now() + 40 * DAY)).codes.find((x) => x.id === c.id).status === "expired", "...and on day 40 the list says the code is over");
+    const [k2] = await mk("two@example.com"), a = await code1({ days: 30 }), b = await code1({ days: 60 }); await redeem(a.code, k2); await redeem(b.code, k2); const was = (await row(b.id)).until; await revoke(a.id); const now = await row(b.id);
+    ok(near(was, 90) && near(now.until, 60) && now.status === "active" && (await C.listVouchers(Date.now() + 70 * DAY)).codes.find((x) => x.id === b.id).status === "expired", "the first of two codes revoked: the second one's end moves with it", [was, now]);
+    await call(F.admin2, "/api/admin2/revoke", { email: "two@example.com", section: 1, reason: "t" }, { cookie: ADM }); ok((await row(b.id)).status === "revoked", "the owner closes the section by e-mail: its code is not shown as active");
+    // 9. closing a section that was open for ever: it ended now, not in the year 9999
+    r = await call(F.admin2, "/api/admin2/revoke", { email: e, section: 1, reason: "t" }, { cookie: ADM }); ok(!r.j.ent["1"].live && near(r.j.ent["1"].expires_at, 0) && !r.j.ent["1"].forever, "a for-ever section closed by e-mail: ended today", r.j.ent["1"]); }
+  // 6. a batch when the store fails half-way: the codes that were kept are on the screen
+  { const set = cm.set; let k = 0; cm.set = async (q, ...x) => { if (q.startsWith("vch/") && ++k === 60) throw new Error("test: store down"); return set.call(cm, q, ...x); }; const was = (await cm.list("vch/")).length;
+    r = await make({ section: 1, count: 100 }); cm.set = set; const kept = (await cm.list("vch/")).length - was; ok(r.st === 200 && r.j.codes.length === kept && kept > 0 && kept < 100 && r.j.short === 100 - kept, "a batch cut short: every code that was kept is in the answer, with how many are missing", [r.st, kept, r.j.short]);
+    cm.set = async () => { throw new Error("test: store down"); }; r = await make({ section: 1, count: 3 }); cm.set = set; ok(r.st === 500, "no code kept at all -> an error", r.st); r = await make({ section: 1, count: 500 }); ok(r.st === 200 && new Set(r.j.codes.map((x) => x.code)).size === 500 && r.j.short === 0, "500 codes at once"); }
+  // 7. a whole class on one Wi-Fi: everybody signs up and activates; wrong codes from one address still stop at 20
+  { const ip = "10.8.8.8", many = (await make({ section: 1, count: 30 })).j.codes; let good = 0; for (let i = 0; i < 30; i++) { const q = await call(F.account, "/api/auth/register", { email: `class${i}@example.com`, password: "correct-horse-1" }, { ip }); if (q.st !== 201) continue;
+      if ((await redeem(many[i].code, "birjis_s=" + /^birjis_s=([^;]*)/.exec(q.sc)[1], { ip })).st === 200) good++; } ok(good === 30, "30 students on one address sign up and activate 30 codes", good); }
+  // 8. the reminders: only while they are true, once for each section, with the days left today
+  { const [ck, id] = await mk("remind@example.com"); c = await code1({ days: 30 }); await redeem(c.code, ck); await daily(Date.now() + MIN); await daily(Date.now() + 23 * DAY + MIN); const acc = async () => (await call(F.commerce, "/api/account", undefined, { cookie: ck })).j.notices; const a = await acc(), b = await C.noticesOf(id, Date.now() + 25 * DAY + MIN);
+    ok(a.length === 1 && a[0].days_left === 30 && b.length === 1 && b[0].days_left === 5, "one reminder for a section, with the days left today", [a, b]);
+    await redeem((await code1()).code, ck); ok((await acc()).length === 0, "...and none after a code opened it for ever"); }
+}
+
 // ---- the server without its secret says so, and nothing in the page's files holds a code or a price
 { const p = process.env.VOUCHER_PEPPER; process.env.VOUCHER_PEPPER = ""; r = await make({ section: 1, count: 1 }); const Q = await signup("nopepper@example.com"), q = await redeem("BRJS-AAAA-BBBB-CCCC", Q); process.env.VOUCHER_PEPPER = p;
-  ok(r.st === 503 && r.j.error === "not_configured" && q.st >= 400 && !q.j.ok, "without VOUCHER_PEPPER: no code is made or accepted", [r.st, q.st, q.j]);
+  ok(r.st === 503 && r.j.error === "not_configured" && q.st === 503 && q.j.error === "not_configured", "without VOUCHER_PEPPER: no code is made, and a student's code is not called wrong", [r.st, q.st, q.j]);
   ok(acct.paymentsOn() === false, "payments are off here");
   const site = path.join(ROOT, "dist/site"); if (fs.existsSync(site)) { const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
     const files = walk(site).filter((f) => /\.(html|js|css|json|webmanifest|xml|txt)$/.test(f)); let code = [], pay = [];

@@ -88,10 +88,16 @@ export const FOREVER = "9999-12-31T00:00:00.000Z"; const FOREVER_MS = Date.parse
 export const isForever = (iso) => Date.parse(iso) >= FOREVER_MS;
 const CODE_SOURCES = ["voucher", "seed", "admin"];
 const paidGrant = (g) => /^(pay|mig):/.test(String(g?.id));
-function grantsOf(e) {   // a record written before grants[] existed counts as one entry with its stored end, under its one applied id if it has just one
+// A record written before grants[] existed says only its end and the ids applied to it, not the days each one gave. Every code id becomes an
+// entry with that stored end, so the section stays open for a student who had a code (also when a month was paid after it) until the last
+// of those codes is revoked; an admin's own grant (it has no id) and anything paid are entries of their own.
+function grantsOf(e) {
   if (!e || e.status !== "active") return [];
   if (Array.isArray(e.grants)) return e.grants;
-  return [{ id: !CODE_SOURCES.includes(e.source) ? "pay:old" : e.applied?.length === 1 ? e.applied[0] : "old", at: e.starts_at, until: e.expires_at }];
+  const ids = e.applied || [], codes = ids.filter((x) => /^(vch|seed):/.test(String(x))), out = [...codes], paid = !CODE_SOURCES.includes(e.source);
+  if (paid || ids.some((x) => paidGrant({ id: x }))) out.push("pay:old");
+  if (e.source === "admin" || (!paid && !codes.length)) out.push("old");
+  return out.map((id) => ({ id, at: e.starts_at, until: e.expires_at }));
 }
 function endOf(grants) {   // 0 = nothing that counts
   let t = 0;
@@ -99,6 +105,7 @@ function endOf(grants) {   // 0 = nothing that counts
   return Math.min(t, FOREVER_MS);
 }
 const untilOf = (e) => endOf(grantsOf(e));
+export const endsAt = (e) => new Date(untilOf(e)).toISOString();
 export const isLive = (e, now = Date.now()) => !!e && e.status === "active" && untilOf(e) > now;
 export async function getEntitlement(uid, sec) { return (await cdb()).get(entKey(uid, sec)); }
 export async function hasEntitlement(uid, sec, now = Date.now()) { return isLive(await getEntitlement(uid, sec), now); }
@@ -128,14 +135,18 @@ export async function grant(uid, sec, days, source, applyId, now = Date.now()) {
   }
   throw new Error("entitlement write conflict");
 }
-// set an exact end date (migration, admin shortening). Never extends past `until` for a shortening.
+// set an exact end date (migration, admin shortening). Never extends past `until` for a shortening. The codes that opened the section keep their
+// ids under the new date, so revoking one still closes what it opened; a migrated month is one entry more, after what is already there.
 export async function setExpiry(uid, sec, untilMs, source, reason, now = Date.now()) {
   const db = await cdb(), k = entKey(uid, sec);
   for (let i = 0; i < 8; i++) {
     const cur = await db.getMeta(k), e = cur?.data;
     const src = e?.source && source === "admin" && (paymentsOn() || CODE_SOURCES.includes(e.source)) ? e.source : source;
+    const was = grantsOf(e).filter((g) => paymentsOn() || !paidGrant(g)), end = { at: new Date(now).toISOString(), until: new Date(untilMs).toISOString() };
+    const grants = src === "migration" ? [...was.filter((g) => g.id !== "mig:monthly"), { id: "mig:monthly", ...end }]
+      : was.length ? was.map((g) => ({ id: g.id, ...end })) : [{ id: CODE_SOURCES.includes(src) ? "set:exact" : "pay:exact", ...end }];
     const next = { user_id: uid, section_id: Number(sec), starts_at: e?.starts_at || new Date(now).toISOString(), expires_at: new Date(untilMs).toISOString(),
-      status: "active", source: src, grants: [{ id: src === "migration" ? "mig:monthly" : CODE_SOURCES.includes(src) ? "set:exact" : "pay:exact", at: new Date(now).toISOString(), until: new Date(untilMs).toISOString() }], last_payment_id: e?.last_payment_id || null, applied: e?.applied || [],
+      status: "active", source: src, grants, last_payment_id: e?.last_payment_id || null, applied: e?.applied || [],
       updated_at: new Date(now).toISOString(), note: reason || "" };
     if (await db.set(k, next, cur ? { onlyIfMatch: cur.etag } : { onlyIfNew: true })) return next;
   }
@@ -145,7 +156,7 @@ export async function revoke(uid, sec, reason, now = Date.now()) {
   const db = await cdb(), k = entKey(uid, sec);
   for (let i = 0; i < 8; i++) {
     const cur = await db.getMeta(k); if (!cur) return null;
-    const next = { ...cur.data, status: "revoked", revoked_reason: String(reason || ""), grants: [], updated_at: new Date(now).toISOString() };
+    const next = { ...cur.data, status: "revoked", expires_at: new Date(Math.min(Date.parse(cur.data.expires_at) || now, now)).toISOString(), revoked_reason: String(reason || ""), grants: [], updated_at: new Date(now).toISOString() };
     if (await db.set(k, next, { onlyIfMatch: cur.etag })) return next;
   }
   throw new Error("entitlement write conflict");
@@ -288,13 +299,14 @@ async function eachOf(keys, fn, n = 25) { const out = []; for (let i = 0; i < ke
 export async function makeVouchers({ admin, sec, sections, days, count, expiresAt, note, now = Date.now() }) {
   const secs = [...new Set((sections || [sec]).map(Number))].filter((x) => sectionById(x)); if (!secs.length) throw new Error("unknown section");
   count = Math.max(1, Math.min(500, count | 0)); days = days === null ? null : Math.max(1, Math.min(3650, days | 0)); if (expiresAt && !(Date.parse(expiresAt) > now)) throw new Error("bad date");
-  const db = await cdb(), batch = "B" + now.toString(36).toUpperCase(), codes = [], ids = [];
-  while (codes.length < count) {
-    const code = newCode(), h = codeHash(code);
+  const db = await cdb(), batch = "B" + now.toString(36).toUpperCase(), made = []; let err = null; codeHash("");   // no pepper: stop before the first write
+  const one = async () => { const code = newCode(), h = codeHash(code);
     if (await db.set(`vch/${h}`, { sections: secs, section_id: secs[0], duration_days: days, note: codeNote(note), created_by: admin, created_at: new Date(now).toISOString(),
-      expires_at: expiresAt ? new Date(expiresAt).toISOString() : null, batch, redeemed_by: null, redeemed_at: null }, { onlyIfNew: true })) { codes.push(code); ids.push(h.slice(0, CODE_ID)); }
-  }
-  return { batch, codes, ids };
+      expires_at: expiresAt ? new Date(expiresAt).toISOString() : null, batch, redeemed_by: null, redeemed_at: null }, { onlyIfNew: true })) made.push([code, h.slice(0, CODE_ID)]); };
+  // 25 at a time. A code's text exists only in this answer, so a store that fails half-way still gives the owner the codes it did keep
+  while (made.length < count && !err) for (const r of await Promise.allSettled(Array.from({ length: Math.min(25, count - made.length) }, one))) if (r.status === "rejected") err = r.reason;
+  if (!made.length) throw err;
+  return { batch, codes: made.map((x) => x[0]), ids: made.map((x) => x[1]), short: count - made.length };
 }
 // The first account that activates a code owns it. The code is claimed first (onlyIfMatch), then the sections open, then done: true is
 // written; a request cut short in between is finished by a resend from the same account (the grants are idempotent). After the grants the
@@ -305,7 +317,7 @@ export async function redeemVoucher(user, code, now = Date.now()) {
   for (let i = 0; i < 8; i++) {
     const cur = await db.getMeta(k); if (!cur) return { ok: false, reason: "invalid" };
     const v = cur.data, secs = vchSections(v), mine = v.redeemed_by === user.id, no = (reason) => ({ ok: false, reason, tag, sections: secs });
-    if (v.revoked_at) return no("revoked");
+    if (v.revoked_at) { if (mine) for (const x of secs) await dropGrant(user.id, x, id, "code revoked", now); return no("revoked"); }   // mine: an activation cut short after its grant, then revoked
     if (v.redeemed_by && !mine) return no("used");
     if (mine && v.done !== false) return no("already_yours");   // done is absent on a code activated before it existed: that one is finished
     if (!mine) {
@@ -317,19 +329,31 @@ export async function redeemVoucher(user, code, now = Date.now()) {
     for (let j = 0; j < 8; j++) {
       const c2 = await db.getMeta(k); if (!c2) break;
       if (c2.data.revoked_at) { for (const x of secs) await dropGrant(user.id, x, id, "code revoked", now); return no("revoked"); }
-      if (await db.set(k, { ...c2.data, until: until[secs[0]], done: true }, { onlyIfMatch: c2.etag })) break;
+      if (await db.set(k, { ...c2.data, done: true }, { onlyIfMatch: c2.etag })) break;
     }
-    return { ok: true, kind: "code", tag, section_id: secs[0], sections: secs, expires_at: until[secs[0]], forever: isForever(until[secs[0]]) };
+    return { ok: true, kind: "code", tag, section_id: secs[0], sections: secs, expires_at: until, forever: secs.every((x) => isForever(until[x])) };
   }
   return { ok: false, reason: "conflict", tag };
 }
-// unused | active | revoked | expired (its last day passed before anyone used it, or the time it gave is over)
-export const codeStatus = (v, now = Date.now()) => (v.revoked_at ? "revoked" : v.redeemed_by ? (v.until && Date.parse(v.until) <= now ? "expired" : "active") : v.expires_at && Date.parse(v.expires_at) < now ? "expired" : "unused");
-const publicCode = (k, v, now) => ({ id: k.slice(4, 4 + CODE_ID), status: codeStatus(v, now), note: v.note || "", sections: vchSections(v), days: v.duration_days ?? null, batch: v.batch || "",
-  created_at: v.created_at, use_by: v.expires_at || null, student: v.redeemed_email || "", redeemed_at: v.redeemed_at || null, until: v.until && !isForever(v.until) ? v.until : null, revoked_at: v.revoked_at || null });
+const grantId = (k) => `vch:${k.slice(4, 20)}`;
+// what an activated code gives now, read from the student's sections (never a date copied when it was activated: another code may have been
+// revoked since, or the owner changed the end). null = none of its sections is open through it any more; else its own last moment (ms):
+// where another code keeps a section open for ever, the end is the one of its other sections
+async function codeEnd(k, v) {
+  const ends = [];
+  for (const x of vchSections(v)) { const g = grantsOf(await getEntitlement(v.redeemed_by, x)), i = g.findIndex((y) => y.id === grantId(k)); if (i >= 0) ends.push(endOf(g.slice(0, i + 1))); }
+  const timed = ends.filter((t) => t < FOREVER_MS); return !ends.length ? null : v.duration_days != null && timed.length ? Math.max(...timed) : Math.max(...ends);
+}
+// status: unused | active | revoked (the code, or the owner closed what it opened) | expired (its last day passed before anyone used it, or the time it gave is over)
+async function publicCode(k, v, now) {
+  const end = v.redeemed_by && !v.revoked_at ? await codeEnd(k, v) : 0;
+  const status = v.revoked_at ? "revoked" : v.redeemed_by ? (end === null ? (v.done === false ? "active" : "revoked") : end <= now ? "expired" : "active") : v.expires_at && Date.parse(v.expires_at) < now ? "expired" : "unused";
+  return { id: k.slice(4, 4 + CODE_ID), status, note: v.note || "", sections: vchSections(v), days: v.duration_days ?? null, batch: v.batch || "",
+    created_at: v.created_at, use_by: v.expires_at || null, student: v.redeemed_email || "", redeemed_at: v.redeemed_at || null, until: end && end < FOREVER_MS ? new Date(end).toISOString() : null, revoked_at: v.revoked_at || null };
+}
 export const CODES_MAX = 3000;
 export async function listVouchers(now = Date.now()) {   // newest first
-  const db = await cdb(), keys = await db.list("vch/"), out = await eachOf(keys.slice(0, CODES_MAX), async (k) => { const v = await getListed(db, k); return v ? publicCode(k, v, now) : null; });
+  const db = await cdb(), keys = await db.list("vch/"), out = await eachOf(keys.slice(0, CODES_MAX), async (k) => { const v = await getListed(db, k); if (!v) return null; await finishRevoke(k, v, now); return publicCode(k, v, now); });
   return { total: keys.length, codes: out.filter(Boolean).sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)) || a.id.localeCompare(b.id)) };
 }
 export async function findVoucher(code, now = Date.now()) { const k = `vch/${codeHash(code)}`, v = await (await cdb()).get(k); return v ? publicCode(k, v, now) : null; }   // the row of a code the owner was sent
@@ -342,11 +366,25 @@ async function changeVoucher(id, fn) {
 export async function noteVoucher(id, note, now = Date.now()) { const r = await changeVoucher(id, (v) => ({ ...v, note: codeNote(note) })); return r && publicCode(r.k, r.v, now); }
 // revoke a code. Unused: nobody can activate it. Activated: what it opened closes too (dropGrant). open[] = the sections that stay open for
 // that student because of something else (another code, or a grant of the admin's), so the panel can say so.
+//
+// revoked_at is written first and the sections close after it, so a store that fails in between leaves a revoked code whose section is still
+// open. `closed` says the closing is finished: until then the panel's list, the daily job and a second revoke each finish it. An activation
+// that was cut short (done: false) may still write its grant while it runs, so its revoke counts as finished only ten minutes after it began.
+async function finishRevoke(k, v, now) {
+  if (!v.revoked_at || v.closed || !v.redeemed_by) return;
+  try { for (const x of vchSections(v)) await dropGrant(v.redeemed_by, x, grantId(k), "code revoked", now);
+    if (v.done !== false || now - Date.parse(v.redeemed_at) > 10 * 60_000) await changeVoucher(k.slice(4), (c) => (c.closed ? null : { ...c, closed: true }));
+  } catch (e) { console.warn("revoke not finished:", String(e?.message || e).slice(0, 80)); }   // the next look tries again
+}
+export async function finishRevokes(now = Date.now()) {   // the daily job
+  const db = await cdb(); let n = 0; for (const k of await db.list("vch/")) { const v = await getListed(db, k); if (v?.revoked_at && !v.closed && v.redeemed_by) { await finishRevoke(k, v, now); n++; } } return n;
+}
 export async function revokeVoucher(id, admin, reason, now = Date.now()) {
   const r = await changeVoucher(id, (v) => (v.revoked_at ? null : { ...v, revoked_at: new Date(now).toISOString(), revoked_by: admin, revoked_reason: codeNote(reason) })); if (!r) return null;
   const open = [], uid = r.v.redeemed_by;
-  if (uid) for (const x of vchSections(r.v)) { await dropGrant(uid, x, `vch:${r.k.slice(4, 20)}`, "code revoked", now); if (await hasEntitlement(uid, x, now)) open.push(x); }
-  return { code: publicCode(r.k, r.v, now), already: !!r.same, open };
+  if (uid) for (const x of vchSections(r.v)) { await dropGrant(uid, x, grantId(r.k), "code revoked", now); if (await hasEntitlement(uid, x, now)) open.push(x); }
+  await finishRevoke(r.k, r.v, now);
+  return { code: await publicCode(r.k, r.v, now), already: !!r.same, open };
 }
 // ---- the tries: a limit shared by every server instance (the counters in acct.mjs live in one instance's memory), and a log for the owner.
 // takeTry() counts a try BEFORE the code is looked at, with a conditional write, so many requests at once cannot slip past it.
@@ -429,11 +467,12 @@ async function seedDone(store, k) {
   }
 }
 // POST /api/redeem: a peppered voucher first (only when VOUCHER_PEPPER is set), then the seed codes. Both misses answer the same
-// "invalid", so the answer never says which kind of code was tried.
+// "invalid", so the answer never says which kind of code was tried. Without the pepper no activation code can be looked up: one written
+// like ours (BRJS-…) answers "not_configured" instead.
 export async function redeemCode(user, code, now = Date.now(), list = SEED_CODES) {
   let v = null;
   if (env("VOUCHER_PEPPER").length >= 16) { v = await redeemVoucher(user, code, now); if (v.reason !== "invalid") return v; }
-  return (await redeemSeed(user, code, now, list)) || v || { ok: false, reason: "invalid" };
+  return (await redeemSeed(user, code, now, list)) || v || { ok: false, reason: /^BRJS/i.test(asciiDigits(code).replace(/[^A-Za-z0-9]/g, "")) ? "not_configured" : "invalid" };   // no pepper: an activation code may well be right, so never "wrong"
 }
 
 // ---- audit log and progress
@@ -465,5 +504,11 @@ export async function mergeProgress(uid, inc) {
   }
   return { ok: false, reason: "conflict" };
 }
-// renewal reminders (written by the daily job, read by the page)
-export async function noticesOf(uid) { const db = await cdb(); const out = []; for (const k of await db.list(`note/${uid}/`)) out.push(await getListed(db, k)); return out.filter(Boolean); }
+// reminders before a section closes (written by the daily job, read by the page): one for each section, only while its end is still the one the
+// reminder was written for (another code may have opened it for longer since), with the days left today
+export async function noticesOf(uid, now = Date.now()) {
+  const db = await cdb(), out = new Map();
+  for (const k of await db.list(`note/${uid}/`)) { const n = await getListed(db, k); if (!n || out.has(n.section_id)) continue;
+    const e = await getEntitlement(uid, n.section_id); if (isLive(e, now) && endsAt(e) === n.expires_at) out.set(n.section_id, { ...n, days_left: Math.ceil((Date.parse(n.expires_at) - now) / DAY) }); }
+  return [...out.values()];
+}

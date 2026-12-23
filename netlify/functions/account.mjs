@@ -14,7 +14,10 @@ export const config = {
   rateLimit: { windowLimit: 40, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };
 
-const signedIn = async (u, req, status = 200) => json(status, { user: publicUser(u) }, { "set-cookie": cookieHeader(makeSession(u), req) });
+/* the student with the sections open now: every answer that signs somebody in says them too (security review: it did not, so a student whose
+   code was already active met locked lessons until the page was opened again). Undefined when the store cannot be read: the page asks /me again */
+const entOf = async (u) => { try { await migrateLegacy(u); return { ent: await entitlementsOf(u.id) }; } catch { return {}; } };   /* a monthly subscriber is migrated once (netlify/lib/commerce.mjs); writes only the commerce store (L2) */
+const signedIn = async (u, req, status = 200) => json(status, { user: { ...publicUser(u), id: u.id, ...(await entOf(u)) } }, { "set-cookie": cookieHeader(makeSession(u), req) });
 async function body(req) { try { const b = await req.json(); return b && typeof b === "object" ? b : {}; } catch { return {}; } }
 async function saveNew(store, u) { await store.set("u/" + u.id, u); await store.set("e/" + u.email, { id: u.id }); if (u.g) await store.set("g/" + u.g, { id: u.id }); }
 
@@ -68,16 +71,16 @@ export default async function account(req, context) {
     const su = await sessionUser(req), u = su?.u;
     const cfg = { google: env("GOOGLE_CLIENT_ID"), pay: zcReady() && !v2Sales() ? "zaincash" : "", priceIqd: +env("PRICE_IQD") || 0, v2sales: v2Sales(), codes: !paymentsOn() };
     if (!u) return json(200, { user: null, config: cfg });
-    let ent, changed = false;   /* v2: the sections this user owns (server-side entitlements); a monthly subscriber is migrated once (netlify/lib/commerce.mjs) */
-    try { await migrateLegacy(u); ent = await entitlementsOf(u.id); } catch { ent = undefined; }   /* writes only the commerce store (L2) */
+    let changed = false; const ent = await entOf(u);   /* v2: the sections this user owns (server-side entitlements) */
     if (Date.now() - (u.last || 0) > DAY) { u.last = Date.now(); changed = true; }   /* "last seen" to the day: most page loads write nothing */
     /* written only if nothing changed the record since it was read (M2: an older copy must never undo a password change or a sign-out
        everywhere); on a conflict the newer record wins and this small update is simply skipped */
     if (changed) { try { await store.set("u/" + u.id, u, { onlyIfMatch: su.etag }); } catch {} }
-    return json(200, { user: { ...publicUser(u), id: u.id, ...(ent ? { ent } : {}) }, config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
+    return json(200, { user: { ...publicUser(u), id: u.id, ...ent }, config: cfg }, { "set-cookie": cookieHeader(makeSession(u), req) });   /* sliding: another year */
   }
   if (path === "/api/auth/register" && req.method === "POST") {
-    if (tooMany("reg:" + ip, 5, 3600_000)) return json(429, { error: "rate_limited" });
+    if (tooMany("reg:" + ip, 40, 3600_000))   /* a whole class signs up on one Wi-Fi: every lesson needs an account now */
+      return json(429, { error: "rate_limited" });
     const b = await body(req), email = normEmail(b.email), pw = String(b.password || "");
     if (!validEmail(email)) return json(400, { error: "bad_email" });
     if (pw.length < 8 || pw.length > 200) return json(400, { error: "weak_password" });
@@ -199,8 +202,8 @@ export default async function account(req, context) {
       if (m < 0) return json(200, { user: publicUser(await updateUser(u.id, (x) => { x.paidUntil = Math.max(0, (x.paidUntil || 0) + m * 30 * DAY); })) });
       return json(200, { user: publicUser(await grantMonths(u.id, m, "admin " + me.email)) }); }
     if (path === "/api/admin/reset") { const tmp = crypto.randomBytes(6).toString("base64url"), hash = hashPassword(tmp); await audit(me.email, "legacy_reset", u.email);
-      return json(200, { user: publicUser(await updateUser(u.id, (x) => { x.pw = hash; x.sv = (x.sv || 0) + 1; })), password: tmp }); }
-    if (path === "/api/admin/find") { await audit(me.email, "legacy_find", u.email); return json(200, { user: publicUser(u), log: (u.log || []).slice(-10) }); }
+      return json(200, { user: { ...publicUser(await updateUser(u.id, (x) => { x.pw = hash; x.sv = (x.sv || 0) + 1; })), ...(await entOf(u)) }, password: tmp }); }
+    if (path === "/api/admin/find") { await audit(me.email, "legacy_find", u.email); return json(200, { user: { ...publicUser(u), ...(await entOf(u)) }, log: (u.log || []).slice(-10) }); }
   }
   return json(404, { error: "not_found" });
 }

@@ -54,8 +54,8 @@ export default async (req, context) => {
       if (b.use_by && !(useBy > Date.now())) return json(400, { error: "date" });
       let r; try { r = await C.makeVouchers({ admin: me.email, sections: secs, days, count, note: b.note, expiresAt: useBy ? new Date(useBy).toISOString() : null }); }
       catch (e) { if (e.message.includes("PEPPER")) return json(503, { error: "not_configured" }); throw e; }
-      await C.audit(me.email, "codes_make", r.batch, { count, sections: secs, days, ids: r.ids.slice(0, 20) });
-      return json(200, { batch: r.batch, sections: [...new Set(secs)], codes: r.codes.map((code, i) => ({ code, id: r.ids[i] })) });
+      await C.audit(me.email, "codes_make", r.batch, { count: r.codes.length, asked: count, sections: secs, days, ids: r.ids.slice(0, 20) });
+      return json(200, { batch: r.batch, sections: [...new Set(secs)], short: r.short, codes: r.codes.map((code, i) => ({ code, id: r.ids[i] })) });
     }
     if (path === "/api/admin2/codes/find") { let c; try { c = await C.findVoucher(String(b.code || "").slice(0, 200)); } catch (e) { if (e.message.includes("PEPPER")) return json(503, { error: "not_configured" }); throw e; }
       return c ? json(200, { code: c }) : json(404, { error: "no_code" }); }

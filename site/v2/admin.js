@@ -50,7 +50,7 @@ export function adminPanel(root) {
     b.disabled = false; if (r.st !== 200) { $("#mkErr").textContent = say(r); return; }
     const L = r.j.codes, one = L.length === 1;
     out.innerHTML = `<div class="callout tip newCodes"><strong class="ct">${one ? "الكود جاهز" : `الأكواد جاهزة (${L.length})`}${note ? `: <bdi>${esc(note)}</bdi>` : ""}</strong>
-      <p>انسخ ${one ? "الكود" : "الأكواد"} هسه: ما ${one ? "ينعرض" : "تنعرض"} مرة ثانية، لأن الموقع يحفظ أثر الكود وليس نصه.</p>
+      ${r.j.short ? `<p class="bad">انقطع الاتصال بالمخزن: انعمل ${count(L.length, "كود واحد", "كودين", "أكواد", "كوداً")} من ${L.length + r.j.short}. ولّد الباقي بعد شوي.</p>` : ""}<p>انسخ ${one ? "الكود" : "الأكواد"} هسه: ما ${one ? "ينعرض" : "تنعرض"} مرة ثانية، لأن الموقع يحفظ أثر الكود وليس نصه.</p>
       <ol>${L.map((c) => `<li><bdi dir="ltr" class="code">${esc(c.code)}</bdi><button type="button" class="btn ghost" data-copy="${esc(c.code)}">انسخ</button></li>`).join("")}</ol>
       ${one ? "" : `<div class="toolbar"><button type="button" class="btn" data-copy="${esc(L.map((c) => c.code).join("\n"))}">انسخ الكل</button><button type="button" class="btn ghost" data-csv>نزّل ملف</button></div>`}</div>`;
     out.onclick = async (ev) => { const t = ev.target.closest("button"); if (!t) return;
