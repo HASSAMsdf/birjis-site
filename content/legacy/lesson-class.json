@@ -1131,22 +1131,26 @@
   "nav:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Light: cut station spacing to about 30..120 NM (default 60) so it fits line-of-sight at 172 altitudes. Add one line on reading the radial on the G1000 CDI. Keys: facts.d nav.vor_freq_band, nav.vor_cdi_full_scale."
+   "work": "Light: cut station spacing to about 30..120 NM (default 60) so it fits line-of-sight at 172 altitudes. Add one line on reading the radial on the G1000 CDI. Keys: facts.d nav.vor_freq_band, nav.vor_cdi_full_scale.",
+   "done": true
   },
   "nav:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Altitude slider 0..14,000 ft, default 8,000. Text: replace '6 NM at 36,000 ft' with the reading overhead at 8,000 ft (1.3 NM). Preset DME arc h 20,000 -> 5,000. Say GPS distance on the G1000 is not slant range. Key: facts.d/flight.json perf.service_ceiling. NO FACT: whether the 172S has DME fitted (optional equipment)."
+   "work": "Altitude slider 0..14,000 ft, default 8,000. Text: replace '6 NM at 36,000 ft' with the reading overhead at 8,000 ft (1.3 NM). Preset DME arc h 20,000 -> 5,000. Say GPS distance on the G1000 is not slant range. Key: facts.d/flight.json perf.service_ceiling. NO FACT: whether the 172S has DME fitted (optional equipment).",
+   "done": true
   },
   "nav:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Light: add a 172 example (approach speed gives the time left to correct). Keys: speed.approach_noflap, speed.approach_flaps30. Sliders can stay."
+   "work": "Light: add a 172 example (approach speed gives the time left to correct). Keys: speed.approach_noflap, speed.approach_flaps30. Sliders can stay.",
+   "done": true
   },
   "nav:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lab stays. One sentence tying PDOP and RAIM to the G1000 receivers. The 'show GPS antenna' button (ant_gps) has no matching card among the 100 Cessna parts: drop it or point to g1000_displays_gi275. Key: facts.d gps.min_sats_3d."
+   "work": "Lab stays. One sentence tying PDOP and RAIM to the G1000 receivers. The 'show GPS antenna' button (ant_gps) has no matching card among the 100 Cessna parts: drop it or point to g1000_displays_gi275. Key: facts.d gps.min_sats_3d.",
+   "done": true
   },
   "nav:4": {
    "cls": "hide",
@@ -1155,12 +1159,14 @@
   "nav:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Keep the RNP slider and presets (precise autopilot / hand flying). Name the 172 as the example, replace the Mach distractor in quiz 2. Keys: facts.d nav.gps_cdi_enroute, nav.gps_cdi_terminal. NO FACT: typical FTE of the 172 autopilot and of hand flying."
+   "work": "Keep the RNP slider and presets (precise autopilot / hand flying). Name the 172 as the example, replace the Mach distractor in quiz 2. Keys: facts.d nav.gps_cdi_enroute, nav.gps_cdi_terminal. NO FACT: typical FTE of the 172 autopilot and of hand flying.",
+   "done": true
   },
   "nav:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lab ranges stay. Note 1: replace 'true north from inertial' with the G1000 magnetometer/AHRS and the standby compass; analogue version: realign the heading indicator. Key: phak.hi_realign. ERROR TO FIX: Readout 'horizontal component = 39 % of the equator' is wrong. Code uses cos(dip)/cos(0), which is H as a share of the LOCAL total field. In the lesson's dipole model H/H_equator = cos φ_m = cos 50° = 64 %. Either show 64 % or relabel as '39 % of the local field'. 'H ∝ cos I' has the same flaw (total field also changes)."
+   "work": "Lab ranges stay. Note 1: replace 'true north from inertial' with the G1000 magnetometer/AHRS and the standby compass; analogue version: realign the heading indicator. Key: phak.hi_realign. ERROR TO FIX: Readout 'horizontal component = 39 % of the equator' is wrong. Code uses cos(dip)/cos(0), which is H as a share of the LOCAL total field. In the lesson's dipole model H/H_equator = cos φ_m = cos 50° = 64 %. Either show 64 % or relabel as '39 % of the local field'. 'H ∝ cos I' has the same flaw (total field also changes).",
+   "done": true
   },
   "nav:7": {
    "cls": "general",
@@ -1169,7 +1175,8 @@
   "nav:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Aircraft altitude 0..14,000 ft, default 5,500; preset 'cruise' 36,000 -> 8,000, low flight 3,000 -> 1,500. Rewrite the '35,000 ft ... 250 NM' sentence. VHF antenna button (ant_vhf) needs a Cessna target or removal. Key: facts.d/flight.json perf.service_ceiling. ERROR TO FIX: Text says about 60 NM at 1,000 ft; the lesson's own formula with the 100 ft station antenna gives 1.23(√1000+√100) = 51 NM."
+   "work": "Aircraft altitude 0..14,000 ft, default 5,500; preset 'cruise' 36,000 -> 8,000, low flight 3,000 -> 1,500. Rewrite the '35,000 ft ... 250 NM' sentence. VHF antenna button (ant_vhf) needs a Cessna target or removal. Key: facts.d/flight.json perf.service_ceiling. ERROR TO FIX: Text says about 60 NM at 1,000 ft; the lesson's own formula with the 100 ft station antenna gives 1.23(√1000+√100) = 51 NM.",
+   "done": true
   },
   "nav:9": {
    "cls": "hide",
@@ -1183,47 +1190,56 @@
   "nav:11": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "TAS 60..140 kt, default 124; fix distance 5..60 NM, default 20; time 3..40 min, default 10; remaining 10..500 NM, default 100; redo both presets and the plot x-range (fixed 3..25). Keys: facts.d/flight.json perf.cruise_8000_2700_ktas, perf.range. ERROR TO FIX: The two error readouts are inconsistent: effect on G is the half spread (±5 kt), effect on ETA is the full spread (ds early to ds late), so 1.0 min is shown where the matching value is about ±0.5 min (300 NM at 423.5 vs 418.6 kt)."
+   "work": "TAS 60..140 kt, default 124; fix distance 5..60 NM, default 20; time 3..40 min, default 10; remaining 10..500 NM, default 100; redo both presets and the plot x-range (fixed 3..25). Keys: facts.d/flight.json perf.cruise_8000_2700_ktas, perf.range. ERROR TO FIX: The two error readouts are inconsistent: effect on G is the half spread (±5 kt), effect on ETA is the full spread (ds early to ds late), so 1.0 min is shown where the matching value is about ±0.5 min (300 NM at 423.5 vs 418.6 kt).",
+   "done": true
   },
   "nav:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Ground speed 60..160 kt, default 110; bank 10..30, default 18; presets approach 70 kt / cruise 124 kt; the plot x-range is hard-coded 120..480. Replace 'flight management system' and 'passenger comfort'. Keys: phak.standard_rate, speed.approach_noflap, facts.d/flight.json perf.cruise_8000_2700_ktas. NO FACT: autopilot bank limit."
+   "work": "Ground speed 60..160 kt, default 110; bank 10..30, default 18; presets approach 70 kt / cruise 124 kt; the plot x-range is hard-coded 120..480. Replace 'flight management system' and 'passenger comfort'. Keys: phak.standard_rate, speed.approach_noflap, facts.d/flight.json perf.cruise_8000_2700_ktas. NO FACT: autopilot bank limit.",
+   "done": true
   },
   "nav:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Descent 300..2,000 ft/min, default 700; speed 60..163 kt, default 100; load factor up to 3.8 g with a stall-limited warning; height default 300 ft; 'crew' -> pilot. The gear proximity sensor button is wrong: remove or point to g1000_displays_gi275. Keys: load.normal_pos_flaps_up, speed.vne, speed.va_2550. NO FACT: which terrain alerting option the 172S has."
+   "work": "Descent 300..2,000 ft/min, default 700; speed 60..163 kt, default 100; load factor up to 3.8 g with a stall-limited warning; height default 300 ft; 'crew' -> pilot. The gear proximity sensor button is wrong: remove or point to g1000_displays_gi275. Keys: load.normal_pos_flaps_up, speed.vne, speed.va_2550. NO FACT: which terrain alerting option the 172S has.",
+   "done": true
   },
   "nav:14": {
    "cls": "cessna",
    "why": "قاعدة الغيوم من الحرارة ونقطة الندى: حساب يومي لطالب السيسنا",
-   "work": "Cloud base from the temperature/dew-point spread (125 m per degree; the default gives 3,281 ft) and stable against unstable air is an everyday go/no-go calculation for a VFR 172 pilot, and weather is named in the 'cessna' definition. The example is natural: cloud base against planned cruising altitude, and convective tops far above the 172's 14,000 ft ceiling. nav:0, nav:3 and nav:6 were classed cessna although their labs have no aircraft number either. Confidence: fairly high. ERROR TO FIX: Lab inconsistency: the parcel starts 2 °C warmer than the surface air, so its spread is 10 °C and the lesson's own 125 m/°C rule gives 1,250 m, but the base is computed from 8 °C (1,000 m)."
+   "work": "Cloud base from the temperature/dew-point spread (125 m per degree; the default gives 3,281 ft) and stable against unstable air is an everyday go/no-go calculation for a VFR 172 pilot, and weather is named in the 'cessna' definition. The example is natural: cloud base against planned cruising altitude, and convective tops far above the 172's 14,000 ft ceiling. nav:0, nav:3 and nav:6 were classed cessna although their labs have no aircraft number either. Confidence: fairly high. ERROR TO FIX: Lab inconsistency: the parcel starts 2 °C warmer than the surface air, so its spread is 10 °C and the lesson's own 125 m/°C rule gives 1,250 m, but the base is computed from 8 °C (1,000 m).",
+   "done": true
   },
   "nav:15": {
    "cls": "cessna",
    "why": "توقّع الضباب قبل الرجوع: حساب يومي لطالب السيسنا",
-   "work": "The temperature/dew-point spread, the time to fog after sunset and the '2 degrees or less in the METAR' warning are what a 172 student uses before an evening or early-morning flight. A Cessna example is natural (will the field fog in before the planned return?) and needs no new aircraft number. It should be treated like nav:14 and the other weather lessons already classed cessna (nav:17, 19, 22, 26). Confidence: medium to high. ERROR TO FIX: Text says 'aircraft warn when the spread is within 2 °C'. No aircraft system does that; it should say pilots and forecasters watch for it."
+   "work": "The temperature/dew-point spread, the time to fog after sunset and the '2 degrees or less in the METAR' warning are what a 172 student uses before an evening or early-morning flight. A Cessna example is natural (will the field fog in before the planned return?) and needs no new aircraft number. It should be treated like nav:14 and the other weather lessons already classed cessna (nav:17, 19, 22, 26). Confidence: medium to high. ERROR TO FIX: Text says 'aircraft warn when the spread is within 2 °C'. No aircraft system does that; it should say pilots and forecasters watch for it.",
+   "done": true
   },
   "nav:16": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Altitude 0..14,000 ft, default 8,000; preset 'flight altitude' 35,000 -> 8,000. Add one readout or sentence comparing the wind with 172 cruise TAS. Keys: facts.d/flight.json perf.cruise_8000_2700_ktas, perf.service_ceiling. Could also stay 'general' with only the preset changed."
+   "work": "Altitude 0..14,000 ft, default 8,000; preset 'flight altitude' 35,000 -> 8,000. Add one readout or sentence comparing the wind with 172 cruise TAS. Keys: facts.d/flight.json perf.cruise_8000_2700_ktas, perf.service_ceiling. Could also stay 'general' with only the preset changed.",
+   "done": true
   },
   "nav:17": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Approach speed 60..85 kt, default 65; wind strength default 15..20, presets 8 and 30. Code sets Vs = V0/1.23: use the 172's own stall speed. Replace 'thrust' by power. Keys: speed.approach_flaps30, speed.approach_noflap, speed.short_approach, facts.d/flight.json speed.vs_kias_flaps30. ERROR TO FIX: Safety wording: the intro ends 'aircraft cancel the approach or defy the warning' (تتحدى الإنذار). Correct is go around or fly the approved escape manoeuvre; the lesson's own note says so."
+   "work": "Approach speed 60..85 kt, default 65; wind strength default 15..20, presets 8 and 30. Code sets Vs = V0/1.23: use the 172's own stall speed. Replace 'thrust' by power. Keys: speed.approach_flaps30, speed.approach_noflap, speed.short_approach, facts.d/flight.json speed.vs_kias_flaps30. ERROR TO FIX: Safety wording: the intro ends 'aircraft cancel the approach or defy the warning' (تتحدى الإنذار). Correct is go around or fly the approved escape manoeuvre; the lesson's own note says so.",
+   "done": true
   },
   "nav:18": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Add 172 geometry to lac(). Ve 50..163 kt, default 105; altitude 0..14,000; code limit st.lim 2.5 -> 3.8 g; weight 0.65..1; preset 250 kt -> 98; note 2 '2.5 g transport' -> 3.8 g. Keys: loading.wing, weight.max_takeoff_landing, speed.va_2550, speed.va_2200, speed.va_1900, speed.vno, load.normal_pos_flaps_up, facts.d/flight.json dim.wing_area, dim.wingspan. At 129 kt a 15.2 m/s gust gives about 3.8 g by this formula: good example."
+   "work": "Add 172 geometry to lac(). Ve 50..163 kt, default 105; altitude 0..14,000; code limit st.lim 2.5 -> 3.8 g; weight 0.65..1; preset 250 kt -> 98; note 2 '2.5 g transport' -> 3.8 g. Keys: loading.wing, weight.max_takeoff_landing, speed.va_2550, speed.va_2200, speed.va_1900, speed.vno, load.normal_pos_flaps_up, facts.d/flight.json dim.wing_area, dim.wingspan. At 129 kt a 15.2 m/s gust gives about 3.8 g by this formula: good example.",
+   "done": true
   },
   "nav:19": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed 60..163 kt, default 110; show the new stall speed in KCAS from the 172's clean value. Text: the 172 leaves icing, it has only pitot heat, defroster and alternate air. Ice detector button -> pitot_static or remove. Keys: facts.d/flight.json speed.vs_kcas_flaps0; cb.pitot_heat, induction.alt_air_power_loss. NO FACT: the known-icing limitation statement (IM Section 2)."
+   "work": "Speed 60..163 kt, default 110; show the new stall speed in KCAS from the 172's clean value. Text: the 172 leaves icing, it has only pitot heat, defroster and alternate air. Ice detector button -> pitot_static or remove. Keys: facts.d/flight.json speed.vs_kcas_flaps0; cb.pitot_heat, induction.alt_air_power_loss. NO FACT: the known-icing limitation statement (IM Section 2).",
+   "done": true
   },
   "nav:20": {
    "cls": "general",
@@ -1236,7 +1252,8 @@
   "nav:22": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Text: 'thrust' -> engine power and propeller; note 2 uses a jet rule σ^0.8, replace by a piston power statement. Add a readout for 172 ground roll or climb rate. Keys: engine.power, facts.d/flight.json perf.roc_sl, perf.to_ground_roll, perf.to_50ft; tables perf.max_roc_table and perf.short_to_sl in data/c172s-training-values.json."
+   "work": "Text: 'thrust' -> engine power and propeller; note 2 uses a jet rule σ^0.8, replace by a piston power statement. Add a readout for 172 ground roll or climb rate. Keys: engine.power, facts.d/flight.json perf.roc_sl, perf.to_ground_roll, perf.to_50ft; tables perf.max_roc_table and perf.short_to_sl in data/c172s-training-values.json.",
+   "done": true
   },
   "nav:23": {
    "cls": "general",
@@ -1249,12 +1266,14 @@
   "nav:25": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Flight time 0.5..6 h, default 2.5; default zones one hour apart; rewrite quiz 1 with a 172 flight; drop crew-pairing and jet-lag emphasis. Keys: facts.d/flight.json perf.endurance, perf.endurance_45pct. If left untouched it could be 'general'."
+   "work": "Flight time 0.5..6 h, default 2.5; default zones one hour apart; rewrite quiz 1 with a 172 flight; drop crew-pairing and jet-lag emphasis. Keys: facts.d/flight.json perf.endurance, perf.endurance_45pct. If left untouched it could be 'general'.",
+   "done": true
   },
   "nav:26": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Sliders stay (atmosphere). Show the vertical current in ft/min (already computed, st.fpm) next to the 172 climb rate, and base the severity label on it. Keys: facts.d/flight.json perf.roc_sl, perf.service_ceiling."
+   "work": "Sliders stay (atmosphere). Show the vertical current in ft/min (already computed, st.fpm) next to the 172 climb rate, and base the severity label on it. Keys: facts.d/flight.json perf.roc_sl, perf.service_ceiling.",
+   "done": true
   },
   "mnt:0": {
    "cls": "cessna",
