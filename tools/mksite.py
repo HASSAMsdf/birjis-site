@@ -55,9 +55,9 @@ tail = f"\n\n<noscript><h1>بيرجس · Birjis</h1><p>{esc(DESC)}</p><p>{esc(DE
 out = ROOT + "/dist/site"; os.makedirs(out, exist_ok=True)
 body = src[len(APP_TITLE_LINE):-1]
 # a real document: the app fragment starts with head content (meta, fonts, one <style>) and goes on with the page markup
-CUT = '</style>\n\n<div class="uiSky"'
+CUT = '</style>\n\n<div class="glPoster bootW"'
 assert body.count(CUT) == 1, "src/app.html: the end of the <style> block must be followed by the first page element"
-body = body.replace(CUT, '</style>\n</head>\n<body>\n<div class="uiSky"')
+body = body.replace(CUT, CUT.replace("</style>\n\n", "</style>\n</head>\n<body>\n"))
 
 # ---- self-hosted three.js and fonts (step 3): the site needs no other host. The Claude artifact copy keeps cdnjs + Google Fonts.
 VEND = out + "/vendor"; shutil.rmtree(VEND, ignore_errors=True); os.makedirs(VEND + "/fonts")

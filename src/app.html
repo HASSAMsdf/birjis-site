@@ -1107,8 +1107,16 @@ html.nlBadge .acGate{inset-block-end:var(--nl-badge-h);padding-block-end:16px}
 html.nlBadge.acGateOn body::after{content:"";position:fixed;inset-inline:0;inset-block-end:0;block-size:var(--nl-badge-h);z-index:100001;background:var(--sky2,var(--bg));border-block-start:1px solid var(--line)}
 html.nlBadge .bwW,html.nlBadge .myAs{padding-block-end:max(16px,env(safe-area-inset-bottom),var(--nl-badge-h))}
 html.nlBadge .lvSh{padding-block-end:max(24px,env(safe-area-inset-bottom),var(--nl-badge-h))}
+/* until the first screen is drawn (190-p4s~start.js): the header, the bottom bar and one waiting sign in the middle. Before 2026-12-23 the
+   aircraft tab's empty frame stood here for as long as the script loaded, and the page then jumped to Home. Hidden, not taken out: the
+   start-up code measures these boxes */
+html.boot .uiSky,html.boot .uiShowView,html.boot .view,html.boot .tabs,html.boot .uiMain,html.boot footer{visibility:hidden}
+.glPoster.bootW{display:none}
+html.boot .glPoster.bootW{display:grid;position:fixed;background:none;pointer-events:none}
 </style>
 
+<div class="glPoster bootW" role="status" dir="rtl" lang="ar"><svg class="glPosterIc" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 6c3 0 5 4 5 10v24l47 28v8L65 62v26l15 12v6l-20-5-20 5v-6l15-12V62L8 76v-8l47-28V16c0-6 2-10 5-10z"/></svg><span class="glPosterT">جارٍ تجهيز المجسّم…</span><i class="glPosterBar" aria-hidden="true"></i></div>
+<script>document.documentElement.classList.add("boot"); setTimeout(function(){ document.documentElement.classList.remove("boot"); },20000);</script>
 <div class="uiSky" aria-hidden="true"><i class="uiCl uiCl1"></i><i class="uiCl uiCl2"></i><i class="uiCl uiCl3"></i><i class="uiSt"></i></div>
 <div class="app" dir="rtl" lang="ar">
   <header class="top">

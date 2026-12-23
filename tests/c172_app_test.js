@@ -554,8 +554,8 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       await pg.evaluate(`setAc(${JSON.stringify(ac0)})`); await pg.waitForTimeout(600);
       ok(Object.values(en).every((x) => x.fit && x.lbl >= 4) && Object.values(ar).every((x) => x.fit && x.lbl === 6 && x.cls === 'dock'), 'the dock fits the view at 1280 px: English drops labels from the end, Arabic keeps all six ' + JSON.stringify({ en, ar })); }
     // the dictionary replayed with every registered pair: no pair may replace an existing translation, except two older ones
-    // (both from before the Cessna joined the app)
-    const OLD = ['المجسّم ثلاثي الأبعاد', 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.'];
+    // (both from before the Cessna joined the app) and the search box's hint: the older English is 383 px wide and a phone's box has 296
+    const OLD = ['المجسّم ثلاثي الأبعاد', 'للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.', 'ابحث: الاسم بالعربي أو الإنجليزي، أو رقم ATA'];
     const ov = await pg.evaluate(() => { const j = JSON.parse(dlrUnz(ILDATA.z, ILDATA.n)), d = Object.assign({}, j.d || {}), out = [];
       (IL.extra || []).forEach(p => { const h = ilH(ilC(p[0])); if (h in d && d[h] !== p[1]) out.push(p[0]); d[h] = p[1]; });
       setAc('a380'); const air = C7_EN.filter(([ar]) => { const h = ilH(ilC(ar)); return h in d && ilT(ar) !== d[h]; }).map(p => p[0]);

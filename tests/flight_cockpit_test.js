@@ -1407,12 +1407,13 @@ async function mfdChk(pg) {
       ok(same(sh, ['stby_batt']), `${tag}: the card's control button opens the element's sheet ${JSON.stringify(sh)}`);
       await closeAll(pu);
     }
-    // the panel selector: «2023+» read «+2023» in the right-to-left bar (an <option> holds no element, so its text sits between
-    // LRI and PDI); the values the page and the tests use stay «2023+» and «2017-2022»
+    // the panel selector: «2023+» read «+2023» in the right-to-left bar, so the list itself runs left to right (dir="ltr") and its
+    // options hold the plain value; the values the page and the tests use stay «2023+» and «2017-2022»
     {
-      const v = await pu.evaluate(() => [...document.querySelectorAll('.fl-bar [data-var] option')].map((x) => [x.value, x.text]));
-      ok(v.length === 2 && v.every(([val, t]) => t === `\u2066${val}\u2069`) && v.map((x) => x[0]).join() === '2023+,2017-2022',
-        `${tag}: the panel selector's options are isolated left-to-right runs ${JSON.stringify(v)}`);
+      const v = await pu.evaluate(() => { const s = document.querySelector('.fl-bar [data-var]');
+        return { dir: getComputedStyle(s).direction, o: [...s.options].map((x) => [x.value, x.text, getComputedStyle(x).direction]) }; });
+      ok(v.dir === 'ltr' && v.o.length === 2 && v.o.every(([val, t, d]) => t === val && d === 'ltr') && v.o.map((x) => x[0]).join() === '2023+,2017-2022',
+        `${tag}: the panel selector and its options run left to right ${JSON.stringify(v)}`);
     }
     // a Latin run inside an Arabic line is isolated (<bdi>, ui.js bidi): a bracket after it no longer jumps to the far end of the
     // line («(AVN BUS 2 (2» on the breaker card). By character rects: «(» left of «A», «)» right of the last «2», on one line

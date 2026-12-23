@@ -48,3 +48,6 @@ function hudUpdate(){ const h=$("#hud"); if(!h) return; const g=GEO[S.ac], l=(ty
   h.innerHTML=`<span><b>${S.ac==="a380"?"AIRBUS A380-800":S.ac==="b747"?"BOEING 747-400":"BOEING 737-800"}</b></span><span>SPAN ${g.span} m</span><span>LENGTH ${g.L} m</span>${l?`<span>MTOW ${nf(l.mtow/1000,0)} t</span>`:""}`; }
 try{ if(matchMedia("(max-width:640px)").matches) $("#q").placeholder="ابحث"; }catch(e){}
 hudUpdate(); applyFlat(); setTab("home"); syncDock();
+/* the first screen is there: the waiting sign goes (html.boot, src/app.html). A copy that adds to Home after this script (BIRJIS_C172.hold,
+   tools/pages/review_book.mjs) takes it away itself, so its cards do not push the page down in front of the reader */
+if(!(window.BIRJIS_C172&&window.BIRJIS_C172.hold)) document.documentElement.classList.remove("boot");

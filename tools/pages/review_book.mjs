@@ -456,7 +456,7 @@ const GM_CSS = `<style>#acGate{display:none!important}
 @media (min-width:1000px){#uiNav .tgs{grid-template-columns:1fr}}</style>`;
 const GRADED = JSON.parse(fs.readFileSync(path.join(ROOT, "data/missions.json"), "utf8")).missions.filter((m) => m.graded !== false).length;
 const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mjs): the way to flight.html */
-(function(){ if(typeof renderTab!=="function"||typeof ilTA!=="function") return;
+try{ (function(){ if(typeof renderTab!=="function"||typeof ilTA!=="function") return;
   var PIC=${JSON.stringify(PICS)};
   try{ ACCT.off=true; acRefresh(); acGateSync(); }catch(e){ console.error(e); }
   function box(href,pic,ar,en,sub,subEn){ var L=ilTA; return '<a class="gmBox" href="'+href+'"><img alt="" src="'+PIC[pic]+'"><span class="gmT"><b>'+L(ar,en)+'</b><small>'+L(sub,subEn)+'</small></span><span class="gmGo">'+L("اضغط هنا","Tap here")+'</span></a>'; }
@@ -473,7 +473,7 @@ const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mj
   document.addEventListener("il-lang",function(){ var g=$tp.querySelector("[data-game]"); if(g) g.remove(); put(); });   /* the card and the button in the new language */
   function go(){ if(location.hash==="#c172-cockpit"&&typeof c7Cockpit==="function") c7Cockpit(); }
   addEventListener("hashchange",go); addEventListener("load",function(){ setTimeout(go,450); });
-})();
+})(); }finally{ document.documentElement.classList.remove("boot"); }   /* Home and its card are shown together (190-p4s~start.js: hold) */
 </script>
 `;
 // Nothing of this page comes from another address (2026-12-22: three.js and the fonts were asked from outside at the first moment, and where
@@ -491,7 +491,7 @@ if (fs.existsSync(atlas)) { const page = fs.readFileSync(path.join(OUT, "atlas.h
   const app = page.slice(0, main).trimEnd() + "\n;window.birjisUp=1;\n" + page.slice(main, at) + "\n" + APP_JS + page.slice(at);
   const gf = app.match(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>\n/), pre = app.match(/<link rel="preconnect"[^>]*>\n/g) || []; if (!gf || pre.length !== 2) throw new Error("claude copy: the app's font links are not where they were");
   fs.writeFileSync(path.join(CL, "index.html"), `${HEAD(t[1], "بيرجس: سيسنا 172 التفاعلية لطلبة الطيران: مجسّم ثلاثي الأبعاد، ودروس، وقمرة قيادة تفاعلية، ولعبة طيران بمهمات ودرجات. An interactive Cessna 172 for aviation students, in Arabic: a 3D model, lessons, a live cockpit and a flight simulator game.")}
-<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true};</script>
+<script>window.BIRJIS_C172={hub:"c172.html",lessons:"lessons.html",flight:"flight.html",full:true,hold:true};</script>
 ${RESCUE}
 ${GM_CSS}
 ` + swap(app, [['<!doctype html>\n<meta charset="utf-8">\n<script>window.BIRJIS_C172={hub:"c172.html",lessons:"index.html",full:true};</script>\n', ""], [t[0], ""], ['<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n', ""],
