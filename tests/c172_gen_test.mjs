@@ -44,9 +44,10 @@ const es2018 = (code) => { try { acorn.parse(code, { ecmaVersion: 2018, sourceTy
 
 // ---- 1, 2: fresh, listed, in the page
 const man = fs.readFileSync(path.join(ROOT, "src/manifest.txt"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
-const onDisk = fs.readdirSync(path.join(ROOT, "src/js")).filter((f) => f.endsWith(".gen.js")).map((f) => "src/js/" + f).sort();
+const OTHER = ["src/js/000-visible~lessons.gen.js"];   // written and checked by tools/legacy/lesson_class.mjs (the first step of check.sh)
+const onDisk = fs.readdirSync(path.join(ROOT, "src/js")).filter((f) => f.endsWith(".gen.js")).map((f) => "src/js/" + f).filter((f) => !OTHER.includes(f)).sort();
 const files = Object.values(TARGETS).map((t) => t.file).sort();
-ok(JSON.stringify(onDisk) === JSON.stringify(files), `every src/js/*.gen.js has a generator target, and every target's file exists (${files.join(", ")})`);
+ok(JSON.stringify(onDisk) === JSON.stringify(files), `every src/js/*.gen.js but the lesson classes' has a generator target, and every target's file exists (${files.join(", ")})`);
 const PAGE = path.join(ROOT, "dist/aircraft-atlas.html"), html = fs.existsSync(PAGE) ? fs.readFileSync(PAGE, "utf8") : "";
 const code = {};
 for (const [name, t] of Object.entries(TARGETS)) {
