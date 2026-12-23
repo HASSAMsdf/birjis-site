@@ -422,7 +422,8 @@ const SC = await import("../netlify/lib/seed-codes.mjs"), SD = await import("../
   ok(miss.every((x) => x === "invalid") && r.st === 429 && !(await cm.get("seed/" + hOf(sec3))), "seed code: a wrong code -> invalid and counted as an attempt (then 429) " + miss.join(","));
   // no Netlify setting needed: without VOUCHER_PEPPER a seed code works and a wrong code is still just "invalid"; vouchers are unchanged
   const pep = process.env.VOUCHER_PEPPER; delete process.env.VOUCHER_PEPPER; const S4 = await signup("seed4@example.com");
-  const m4 = await call(fns.redeem, "/api/redeem", { code: SD.newSeedCode() }, { cookie: S4 }), v4 = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });
+  let bad4 = SD.newSeedCode(); while (/^BRJS/.test(bad4.replace(/[^A-Z0-9]/g, ""))) bad4 = SD.newSeedCode();   // BRJ-S… reads as an activation code (BRJS-…): 503 by design, so one run in 32 failed here
+  const m4 = await call(fns.redeem, "/api/redeem", { code: bad4 }, { cookie: S4 }), v4 = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });
   r = await call(fns.redeem, "/api/redeem", { code: sec3 }, { cookie: S4 }); process.env.VOUCHER_PEPPER = pep;
   ok(m4.st === 400 && m4.j.error === "invalid" && v4.st === 503 && v4.j.error === "not_configured" && r.st === 200, "seed code: works with no VOUCHER_PEPPER; without it a wrong code is just invalid, and an activation code is never called wrong (503)");
   r = await call(fns.redeem, "/api/redeem", { code: codes[2] }, { cookie: S4 });

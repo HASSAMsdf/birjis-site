@@ -374,17 +374,20 @@
   "str:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Drop 'engines hung on the wing', 'fuselage fuel burned first' and the A380 break-test note. The 172 wing is strut-braced: bending peaks at the strut point, not the root, so the lab beam, the root readouts and quiz 1 must be redone (stWing in 186k3 already models this). wingLoads() falls back to A380 data for the Cessna: replace. n slider -1..2.5 to -1.52..3.8, presets 1 g / 3.8 g / -1.52 g, readouts in kN and kN·m, plus a strut-force readout. Keys: load.normal_pos_flaps_up, load.normal_neg_flaps_up, weight.max_takeoff_landing, fuel.per_tank, dim.c172_span; strut point y = 2.55 m from strut.top in the training values (pixel measurement). NO FACT: wing structural weight. ERROR TO FIX: The note says the A380 wing was bent to 1.5 times the limit load; the 2006 static test wing failed at about 1.45, before reaching 1.5 (public reports, from memory). The sentence goes anyway."
+   "work": "Drop 'engines hung on the wing', 'fuselage fuel burned first' and the A380 break-test note. The 172 wing is strut-braced: bending peaks at the strut point, not the root, so the lab beam, the root readouts and quiz 1 must be redone (stWing in 186k3 already models this). wingLoads() falls back to A380 data for the Cessna: replace. n slider -1..2.5 to -1.52..3.8, presets 1 g / 3.8 g / -1.52 g, readouts in kN and kN·m, plus a strut-force readout. Keys: load.normal_pos_flaps_up, load.normal_neg_flaps_up, weight.max_takeoff_landing, fuel.per_tank, dim.c172_span; strut point y = 2.55 m from strut.top in the training values (pixel measurement). NO FACT: wing structural weight. ERROR TO FIX: The note says the A380 wing was bent to 1.5 times the limit load; the 2006 static test wing failed at about 1.45, before reaching 1.5 (public reports, from memory). The sentence goes anyway.",
+   "done": true
   },
   "str:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Use the wing strut as the example: in tension in flight, in compression on the ground, so a dent matters. Default length 2.4 m, pinned ends (length from strut.top and strut.bottom in the training values, pixel measurement). Lower the default load below 40 kN; swap the titanium preset for steel tube (engine mount). Key: load.normal_neg_flaps_up. NO FACT: strut wall thickness, alloy and load."
+   "work": "Use the wing strut as the example: in tension in flight, in compression on the ground, so a dent matters. Default length 2.4 m, pinned ends (length from strut.top and strut.bottom in the training values, pixel measurement). Lower the default load below 40 kN; swap the titanium preset for steel tube (engine mount). Key: load.normal_neg_flaps_up. NO FACT: strut wall thickness, alloy and load.",
+   "done": true
   },
   "str:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Text is nearly neutral; add aileron and flap loads twisting the 172 wing, and the doors and inspection openings as cut-outs. Ranges to light-aircraft size: torque 1..200 to about 0.1..10 kN·m, box height default about 0.2 m (root chord 1.63 m x 12 %, training values wing.chord_root and wing.thickness_ratio), skin 1..10 mm to about 0.4..2 mm. NO FACT: skin gauge, spar spacing, real torque."
+   "work": "Text is nearly neutral; add aileron and flap loads twisting the 172 wing, and the doors and inspection openings as cut-outs. Ranges to light-aircraft size: torque 1..200 to about 0.1..10 kN·m, box height default about 0.2 m (root chord 1.63 m x 12 %, training values wing.chord_root and wing.thickness_ratio), skin 1..10 mm to about 0.4..2 mm. NO FACT: skin gauge, spar spacing, real torque.",
+   "done": true
   },
   "str:3": {
    "cls": "hide",
@@ -394,17 +397,20 @@
   "str:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Change the cycle from pressurisation to ground-air-ground, gust, manoeuvre and landing loads; the hot spot from a window corner to a bolt hole in the wing-strut fitting. Rename the hoop-stress slider and the Kt and 'window corner' readouts, replace presets 737 / A380 / sharp window with e.g. circuit training / cross-country / sharp notch, rewrite quiz 1 (life by flights because of cabin pressure), change the show button. Comet may stay as history. Keys: reg.annual_months, reg.hundred_hour. NO FACT: 172 stress level or fatigue life; keep the curve labelled illustrative."
+   "work": "Change the cycle from pressurisation to ground-air-ground, gust, manoeuvre and landing loads; the hot spot from a window corner to a bolt hole in the wing-strut fitting. Rename the hoop-stress slider and the Kt and 'window corner' readouts, replace presets 737 / A380 / sharp window with e.g. circuit training / cross-country / sharp notch, rewrite quiz 1 (life by flights because of cabin pressure), change the show button. Comet may stay as history. Keys: reg.annual_months, reg.hundred_hour. NO FACT: 172 stress level or fatigue life; keep the curve labelled illustrative.",
+   "done": true
   },
   "str:5": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace the 'cabin pressure' toggle and the pressurised-fuselage sentence with a neutral two-direction load. Example: rivet holes, wing inspection openings, lightening holes in ribs, stop-drilled cracks in fairings. Slider ranges can stay. NO FACT: real 172 skin stress (label 90 MPa as an example)."
+   "work": "Replace the 'cabin pressure' toggle and the pressurised-fuselage sentence with a neutral two-direction load. Example: rivet holes, wing inspection openings, lightening holes in ribs, stop-drilled cracks in fairings. Slider ranges can stay. NO FACT: real 172 skin stress (label 90 MPa as an example).",
+   "done": true
   },
   "str:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace 787 / A350 with the 172: aluminium alloy airframe, spring-steel main gear legs, steel-tube engine mount, composite wheel fairings (already in the main_gear_strut and wheel_fairing part cards and the materials lessons). Titanium stays as a general comparison. Lab is ratio-only, no range change. NO FACT needed for numbers; the exact alloy of each 172 part has no fact key."
+   "work": "Replace 787 / A350 with the 172: aluminium alloy airframe, spring-steel main gear legs, steel-tube engine mount, composite wheel fairings (already in the main_gear_strut and wheel_fairing part cards and the materials lessons). Titanium stays as a general comparison. Lab is ratio-only, no range change. NO FACT needed for numbers; the exact alloy of each 172 part has no fact key.",
+   "done": true
   },
   "str:7": {
    "cls": "general",
@@ -413,12 +419,14 @@
   "str:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Example: 172 tailcone and wing skin panels, where wrinkles are a sign of overload or hard landing to check against the manual. Skin slider 0.8..4 to about 0.4..2 mm with a thinner default; stress range 0..300 can shrink; point the show button to the tailcone or wing skin. NO FACT: skin gauge and stringer spacing."
+   "work": "Example: 172 tailcone and wing skin panels, where wrinkles are a sign of overload or hard landing to check against the manual. Skin slider 0.8..4 to about 0.4..2 mm with a thinner default; stress range 0..300 can shrink; point the show button to the tailcone or wing skin. NO FACT: skin gauge and stringer spacing.",
+   "done": true
   },
   "str:9": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Moment slider 0..3000 to about 0..20 kN·m (feed it from the reworked str:0), box height 0.3..1.2 to about 0.1..0.4 m (root chord 1.63 m x 12 %, training values), cap area 10..80 to about 1..10 cm², fewer stringers and a smaller fixed stringer area. Say bending peaks at the strut, not the root; make '7075 upper / 2024 lower' a general remark, not a 172 claim. Keys: load.normal_pos_flaps_up, weight.max_takeoff_landing. NO FACT: cap area, alloys."
+   "work": "Moment slider 0..3000 to about 0..20 kN·m (feed it from the reworked str:0), box height 0.3..1.2 to about 0.1..0.4 m (root chord 1.63 m x 12 %, training values), cap area 10..80 to about 1..10 cm², fewer stringers and a smaller fixed stringer area. Say bending peaks at the strut, not the root; make '7075 upper / 2024 lower' a general remark, not a 172 claim. Keys: load.normal_pos_flaps_up, weight.max_takeoff_landing. NO FACT: cap area, alloys.",
+   "done": true
   },
   "str:10": {
    "cls": "general",
@@ -431,47 +439,56 @@
   "str:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace 'SRM' with the 172's maintenance manual and AC 43.13-1B. Set defaults to thin light-aircraft sheet and small rivets (e.g. sheet about 0.8 mm, rivet about 3.2 mm; slider minimum of sheet to about 0.4 mm); show wing or tailcone skin. NO FACT: real 172 skin gauge and rivet size, so label them examples."
+   "work": "Replace 'SRM' with the 172's maintenance manual and AC 43.13-1B. Set defaults to thin light-aircraft sheet and small rivets (e.g. sheet about 0.8 mm, rivet about 3.2 mm; slider minimum of sheet to about 0.4 mm); show wing or tailcone skin. NO FACT: real 172 skin gauge and rivet size, so label them examples.",
+   "done": true
   },
   "str:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Move the crack from a window to a bolt hole in the wing-strut or spar fitting, found by eddy current; call the slider 'stress range per cycle' and drop the window show button. Keys: reg.annual_months, reg.hundred_hour as the 172's calendar and hour intervals. NO FACT: 172 stress range or special inspection intervals; keep the constants labelled illustrative."
+   "work": "Move the crack from a window to a bolt hole in the wing-strut or spar fitting, found by eddy current; call the slider 'stress range per cycle' and drop the window show button. Keys: reg.annual_months, reg.hundred_hour as the 172's calendar and hour intervals. NO FACT: 172 stress range or special inspection intervals; keep the constants labelled illustrative.",
+   "done": true
   },
   "str:14": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Text is already neutral; add propeller, wheel and strut bolts as examples, and change the show button from the engine pylon to engine_mount or wing_strut. Sliders may stay generic. NO FACT and none allowed: project rules forbid real torque values, so point to the maintenance manual."
+   "work": "Text is already neutral; add propeller, wheel and strut bolts as examples, and change the show button from the engine pylon to engine_mount or wing_strut. Sliders may stay generic. NO FACT and none allowed: project rules forbid real torque values, so point to the maintenance manual.",
+   "done": true
   },
   "str:15": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Half-span slider 5..40 with default 17 to about 3..8 with default 5.5 m (dim.c172_span); lower EI and mass per metre by one to two orders; widen excitation to about 100 Hz so engine and propeller order can be shown (engine.power_rpm, engine.cylinders, prop.blades). Drop 'carries engines'; say the strut stiffens the wing, so the plain cantilever is a simplification. NO FACT: EI, mass per metre, measured wing frequency."
+   "work": "Half-span slider 5..40 with default 17 to about 3..8 with default 5.5 m (dim.c172_span); lower EI and mass per metre by one to two orders; widen excitation to about 100 Hz so engine and propeller order can be shown (engine.power_rpm, engine.cylinders, prop.blades). Drop 'carries engines'; say the strut stiffens the wing, so the plain cantilever is a simplification. NO FACT: EI, mass per metre, measured wing frequency.",
+   "done": true
   },
   "fsc:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed slider 60..260 to about 25..85 m/s, default 64 (124 KTAS); L/D 8..25 to about 5..15, default about 9. Period becomes about 29 s, so change 'minute and a half', quiz 2 (230 m/s, 100 s) and the x25 time scale. Keys: speed.best_glide in c172s.json; perf.cruise_ktas (facts.d/flight) and glide.nm_per_1000ft (facts.d/P095, gives L/D about 9.1) are needs_review, not in c172s.json. NO FACT: short-period frequency and damping."
+   "work": "Speed slider 60..260 to about 25..85 m/s, default 64 (124 KTAS); L/D 8..25 to about 5..15, default about 9. Period becomes about 29 s, so change 'minute and a half', quiz 2 (230 m/s, 100 s) and the x25 time scale. Keys: speed.best_glide in c172s.json; perf.cruise_ktas (facts.d/flight) and glide.nm_per_1000ft (facts.d/P095, gives L/D about 9.1) are needs_review, not in c172s.json. NO FACT: short-period frequency and damping.",
+   "done": true
   },
   "fsc:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "The code fixes U0 = 200 m/s: set about 60 m/s (perf.cruise_ktas in facts.d/flight, needs_review). Rename the 'yaw damper on' preset to 'more yaw damping' and keep the swept-wing jet note only as a contrast, or replace it with the 172's high wing and spiral dive in cloud. NO FACT: stability derivatives (training values hold only game values)."
+   "work": "The code fixes U0 = 200 m/s: set about 60 m/s (perf.cruise_ktas in facts.d/flight, needs_review). Rename the 'yaw damper on' preset to 'more yaw damping' and keep the swept-wing jet note only as a contrast, or replace it with the 172's high wing and spiral dive in cloud. NO FACT: stability derivatives (training values hold only game values).",
+   "done": true
   },
   "fsc:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Small: name the 172S autopilot (roll and pitch, with automatic pitch trim, no autothrottle). The model limits the elevator to 20 degrees; 172 travel is only an estimate in the training values (surf.elevator_deg). Lab ranges stay. NO FACT: real servo gains, limits or time constant; keep them labelled illustrative."
+   "work": "Small: name the 172S autopilot (roll and pitch, with automatic pitch trim, no autothrottle). The model limits the elevator to 20 degrees; 172 travel is only an estimate in the training values (surf.elevator_deg). Lab ranges stay. NO FACT: real servo gains, limits or time constant; keep them labelled illustrative.",
+   "done": true
   },
   "fsc:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed 70..260 to about 25..80 m/s, altitude 0..12000 m to 0..14,000 ft, readout 'A380' to the Cessna 172S, wing area and weight from the 172. Replace 'whole tailplane moves' and the show button with the fixed stabiliser and elevator trim tab. Keys: weight.max_takeoff_landing, loading.wing; facts.d/flight dim.wing_area, perf.service_ceiling, cg.range_fwd_mtow, cg.range_aft (needs_review); cg.lemac_in and cg.mac_in in the training values. NO FACT: static margin, neutral point, lift and moment slopes."
+   "work": "Speed 70..260 to about 25..80 m/s, altitude 0..12000 m to 0..14,000 ft, readout 'A380' to the Cessna 172S, wing area and weight from the 172. Replace 'whole tailplane moves' and the show button with the fixed stabiliser and elevator trim tab. Keys: weight.max_takeoff_landing, loading.wing; facts.d/flight dim.wing_area, perf.service_ceiling, cg.range_fwd_mtow, cg.range_aft (needs_review); cg.lemac_in and cg.mac_in in the training values. NO FACT: static margin, neutral point, lift and moment slopes.",
+   "done": true
   },
   "fsc:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace the twin-engine fin-sizing note with the 172's own cases: crosswind, propeller slipstream and P-factor. Key: wind.max_demo_xwind. Lab ranges can stay. NO FACT: fin area, tail volume and Cn-beta (only pixel-measured fin points in the training values)."
+   "work": "Replace the twin-engine fin-sizing note with the 172's own cases: crosswind, propeller slipstream and P-factor. Key: wind.max_demo_xwind. Lab ranges can stay. NO FACT: fin area, tail volume and Cn-beta (only pixel-measured fin points in the training values).",
+   "done": true
   },
   "fsc:5": {
    "cls": "hide",
@@ -480,12 +497,14 @@
   "fsc:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Make the 172 the default: straight wing, high position, dihedral about 1.7 degrees. Rename the training preset to the Cessna 172, and turn the 737 and cargo presets into unnamed 'low swept wing' and 'high swept wing' comparisons. NO FACT: dihedral exists only as an estimate (wing.dihedral_deg 1.7 in the training values)."
+   "work": "Make the 172 the default: straight wing, high position, dihedral about 1.7 degrees. Rename the training preset to the Cessna 172, and turn the 737 and cargo presets into unnamed 'low swept wing' and 'high swept wing' comparisons. NO FACT: dihedral exists only as an estimate (wing.dihedral_deg 1.7 in the training values).",
+   "done": true
   },
   "fsc:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Text and lab are neutral; add the 172 case: bank grows, nose drops, speed runs to the yellow arc and Vne; level the wings first, then ease out. Keys: speed.arc_yellow, speed.vne. NO FACT: Cl-beta, Cn-beta and time to double; keep the constants labelled simplified."
+   "work": "Text and lab are neutral; add the 172 case: bank grows, nose drops, speed runs to the yellow arc and Vne; level the wings first, then ease out. Keys: speed.arc_yellow, speed.vne. NO FACT: Cl-beta, Cn-beta and time to double; keep the constants labelled simplified.",
+   "done": true
   },
   "fsc:8": {
    "cls": "general",
@@ -498,22 +517,26 @@
   "fsc:10": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace ALT* with ALTS, then ALT, in text, quiz 1, drawing and alt text (ALTS is already in lesson P034). Speed 150 to about 64 m/s in the code and note; cap the climb at the 172's rate, so the 10 degree attitude limit must shrink; say the pilot sets power because there is no autothrottle. Keys (needs_review, facts.d/flight): perf.cruise_ktas, perf.roc_sl. NO FACT: real autopilot gains and pitch limits."
+   "work": "Replace ALT* with ALTS, then ALT, in text, quiz 1, drawing and alt text (ALTS is already in lesson P034). Speed 150 to about 64 m/s in the code and note; cap the climb at the 172's rate, so the 10 degree attitude limit must shrink; say the pilot sets power because there is no autothrottle. Keys (needs_review, facts.d/flight): perf.cruise_ktas, perf.roc_sl. NO FACT: real autopilot gains and pitch limits.",
+   "done": true
   },
   "fsc:11": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed 150..480 to about 60..140 kt, default 124; bank limit default to the 172's standard-rate turn. Replace the 450 kt / 6 NM note with a 172 case (124 kt and 22 degrees give about 0.55 NM), and passenger comfort with smoothness. Keys: phak.standard_rate; perf.cruise_ktas (facts.d/flight, needs_review). NO FACT: autopilot bank limit (afcs.bank_max_deg 22 is a game value)."
+   "work": "Speed 150..480 to about 60..140 kt, default 124; bank limit default to the 172's standard-rate turn. Replace the 450 kt / 6 NM note with a 172 case (124 kt and 22 degrees give about 0.55 NM), and passenger comfort with smoothness. Keys: phak.standard_rate; perf.cruise_ktas (facts.d/flight, needs_review). NO FACT: autopilot bank limit (afcs.bank_max_deg 22 is a game value).",
+   "done": true
   },
   "fsc:12": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Add the 172 case: at approach speed on a 3 degree path the descent is about 5 x groundspeed, i.e. about 350 ft/min at 70 kt. Keys: speed.approach_noflap, speed.approach_flaps30. Ranges stay. NO FACT: G1000 glideslope full scale (av.gs_dev_deg_full 0.7 is a game value). ERROR TO FIX: Intro calls ILS «نظام الهبوط الآلي» (automatic landing system); ILS is the Instrument Landing System, «نظام الهبوط بالأجهزة». Automatic landing is a separate function that the 172 does not have."
+   "work": "Add the 172 case: at approach speed on a 3 degree path the descent is about 5 x groundspeed, i.e. about 350 ft/min at 70 kt. Keys: speed.approach_noflap, speed.approach_flaps30. Ranges stay. NO FACT: G1000 glideslope full scale (av.gs_dev_deg_full 0.7 is a game value). ERROR TO FIX: Intro calls ILS «نظام الهبوط الآلي» (automatic landing system); ILS is the Instrument Landing System, «نظام الهبوط بالأجهزة». Automatic landing is a separate function that the 172 does not have.",
+   "done": true
   },
   "fsc:13": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed 120..320 to about 45..160 kt, zero-tab trim speed 220 to about 90 kt, 'stick' to control wheel. Keep the 'large aircraft trim the whole tailplane' note as a contrast. Mention that the tab goes down for nose up. Keys: speed.arc_green, speed.best_glide, speed.vne. NO FACT: static margin and stick force; tab travel is only an estimate (surf.trim_tab_deg)."
+   "work": "Speed 120..320 to about 45..160 kt, zero-tab trim speed 220 to about 90 kt, 'stick' to control wheel. Keep the 'large aircraft trim the whole tailplane' note as a contrast. Mention that the tab goes down for nose up. Keys: speed.arc_green, speed.best_glide, speed.vne. NO FACT: static margin and stick force; tab travel is only an estimate (surf.trim_tab_deg).",
+   "done": true
   },
   "fsc:14": {
    "cls": "hide",
@@ -949,12 +972,14 @@
   "prf:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Units to gal and GPH. Distance 50-500 NM (default 200), burn 6.5-10.5 GPH (9), TAS 90-124 kt (110), wind +/-40, alternate 20-100 NM, final reserve 30-60 min, taxi 1.4 gal. The calc clamps ground speed at 150 kt minimum: lower it to about 50. Bar labels in t become gal; presets become short and long C172 legs. Replace 'airlines' wording. Example: does the sum fit in fuel.usable? Keys: fuel.usable, fuel.usable_per_tank, weight.ramp, facts.d reg.vfr_reserve_day / reg.vfr_reserve_night and fuel.avgas_lb_per_gal; training perf.cruise_table and fuel.climb_allowance_gal. NO FACT in c172s.json: cruise GPH and KTAS, and the 1.4 gal taxi allowance (training file only). ERROR TO FIX: The sum that includes taxi fuel is called 'take-off fuel' (وقود الإقلاع) and equated to block fuel. Block (ramp) fuel includes taxi; take-off fuel = block fuel - taxi fuel. The C172 data show the same split: weight.ramp 2558 lb against weight.max_takeoff_landing 2550 lb."
+   "work": "Units to gal and GPH. Distance 50-500 NM (default 200), burn 6.5-10.5 GPH (9), TAS 90-124 kt (110), wind +/-40, alternate 20-100 NM, final reserve 30-60 min, taxi 1.4 gal. The calc clamps ground speed at 150 kt minimum: lower it to about 50. Bar labels in t become gal; presets become short and long C172 legs. Replace 'airlines' wording. Example: does the sum fit in fuel.usable? Keys: fuel.usable, fuel.usable_per_tank, weight.ramp, facts.d reg.vfr_reserve_day / reg.vfr_reserve_night and fuel.avgas_lb_per_gal; training perf.cruise_table and fuel.climb_allowance_gal. NO FACT in c172s.json: cruise GPH and KTAS, and the 1.4 gal taxi allowance (training file only). ERROR TO FIX: The sum that includes taxi fuel is called 'take-off fuel' (وقود الإقلاع) and equated to block fuel. Block (ramp) fuel includes taxi; take-off fuel = block fuel - taxi fuel. The C172 data show the same split: weight.ramp 2558 lb against weight.max_takeoff_landing 2550 lb.",
+   "done": true
   },
   "prf:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Route 100-500 NM (default 300), TAS 90-124 kt (110), wind +/-40 (15), endurance 2-6.5 h (4.5); presets +/-30 kt. Delete the note on one failed engine's altitude and the ocean-route note; use a leg over desert or water with few airfields. Endurance = fuel.usable / cruise GPH minus reserve. Keys: fuel.usable, facts.d perf.endurance, perf.range, perf.cruise_ktas, reg.vfr_reserve_day; training perf.cruise_table."
+   "work": "Route 100-500 NM (default 300), TAS 90-124 kt (110), wind +/-40 (15), endurance 2-6.5 h (4.5); presets +/-30 kt. Delete the note on one failed engine's altitude and the ocean-route note; use a leg over desert or water with few airfields. Endurance = fuel.usable / cruise GPH minus reserve. Keys: fuel.usable, facts.d perf.endurance, perf.range, perf.cruise_ktas, reg.vfr_reserve_day; training perf.cruise_table.",
+   "done": true
   },
   "prf:2": {
    "cls": "hide",
@@ -975,17 +1000,20 @@
   "prf:6": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Lab uses lac(), which has no C172 row and falls back to the A380: add one (174 sq ft, 11 m, 2550 lb) with propeller thrust falling with speed instead of T0*rho^0.8, or tune it to the handbook table. Runway 300-1200 m, wind -10..20 kt, elevation 0-2500 m, weight 0.75-1; weight readout in lb, not t. Replace 'airlines' and the engine-out note. Example: short field at 2550 lb, flaps 10. Keys: weight.max_takeoff_landing, engine.power, speed.short_takeoff_50ft, flaps.setting_10, facts.d perf.to_ground_roll, perf.to_50ft, dim.wing_area; training perf.short_to_sl. NO FACT: distances at elevation (sea-level rows only), slope effect."
+   "work": "Lab uses lac(), which has no C172 row and falls back to the A380: add one (174 sq ft, 11 m, 2550 lb) with propeller thrust falling with speed instead of T0*rho^0.8, or tune it to the handbook table. Runway 300-1200 m, wind -10..20 kt, elevation 0-2500 m, weight 0.75-1; weight readout in lb, not t. Replace 'airlines' and the engine-out note. Example: short field at 2550 lb, flaps 10. Keys: weight.max_takeoff_landing, engine.power, speed.short_takeoff_50ft, flaps.setting_10, facts.d perf.to_ground_roll, perf.to_50ft, dim.wing_area; training perf.short_to_sl. NO FACT: distances at elevation (sea-level rows only), slope effect.",
+   "done": true
   },
   "prf:7": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Add a C172 row to lac() (falls back to the A380) and drop the 0.85 MTOW landing factor: C172 landing weight = take-off weight. Runway 300-1200 m, excess speed 0-15 kt, tailwind 0-10 kt; set CLmax from the flaps-30 stall speed. Remove reverse thrust and spoilers; present 1.67/1.15 as the airline dispatch rule and let the student add his own margin. Example: 61 KIAS, full flaps, 575 ft roll, 1335 ft from 50 ft. Keys: speed.short_approach, speed.approach_flaps30, weight.max_takeoff_landing, facts.d perf.ldg_ground_roll, perf.ldg_50ft, speed.vs_kcas_flaps30; training perf.short_ldg_sl. NO FACT: a recommended margin for private flights."
+   "work": "Add a C172 row to lac() (falls back to the A380) and drop the 0.85 MTOW landing factor: C172 landing weight = take-off weight. Runway 300-1200 m, excess speed 0-15 kt, tailwind 0-10 kt; set CLmax from the flaps-30 stall speed. Remove reverse thrust and spoilers; present 1.67/1.15 as the airline dispatch rule and let the student add his own margin. Example: 61 KIAS, full flaps, 575 ft roll, 1335 ft from 50 ft. Keys: speed.short_approach, speed.approach_flaps30, weight.max_takeoff_landing, facts.d perf.ldg_ground_roll, perf.ldg_50ft, speed.vs_kcas_flaps30; training perf.short_ldg_sl. NO FACT: a recommended margin for private flights.",
+   "done": true
   },
   "prf:8": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Speed slider 60-130 kt (default 100, bank 15); presets approach 65 kt and cruise about 118 kt instead of 140/450. Replace the note about large aircraft limiting bank to 25 deg. Example: 100 kt needs about 15.4 deg, the V/10+7 rule gives 17. Keys: phak.standard_rate, speed.approach_flaps30, load.normal_pos_flaps_up; training perf.cruise_table for cruise KTAS."
+   "work": "Speed slider 60-130 kt (default 100, bank 15); presets approach 65 kt and cruise about 118 kt instead of 140/450. Replace the note about large aircraft limiting bank to 25 deg. Example: 100 kt needs about 15.4 deg, the V/10+7 rule gives 17. Keys: phak.standard_rate, speed.approach_flaps30, load.normal_pos_flaps_up; training perf.cruise_table for cruise KTAS.",
+   "done": true
   },
   "prf:9": {
    "cls": "hide",
@@ -994,12 +1022,14 @@
   "prf:10": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Light change: distance 0.3-5 NM (default 1.5), height 50-1600 ft (default 478 ft for 3 deg), presets rescaled (570 / 478 / 380 ft). Shorten the note on eye height above the wheels: small on a C172. Example: C172 on final at 65 KIAS with the pattern at 1000 ft AGL. Keys: speed.approach_flaps30, facts.d pattern.altitude_typical."
+   "work": "Light change: distance 0.3-5 NM (default 1.5), height 50-1600 ft (default 478 ft for 3 deg), presets rescaled (570 / 478 / 380 ft). Shorten the note on eye height above the wheels: small on a C172. Example: C172 on final at 65 KIAS with the pattern at 1000 ft AGL. Keys: speed.approach_flaps30, facts.d pattern.altitude_typical.",
+   "done": true
   },
   "prf:11": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Retitle to closure time and closest approach (see-and-avoid and G1000 traffic). Own speed 60-125 kt (100), intruder 60-250 (120), range 1-10 NM (4); presets rescaled. Rework the RA line, readout, plot mark and the note 'obey the RA', or keep them as 'what the airliner has'. Remove the 'show TCAS antenna' button. Keys: facts.d scan.dwell_min, scan.eye_movement_max; training perf.cruise_table. NO FACT: G1000 TIS traffic-alert threshold (av.tis_ta_nm is a game value)."
+   "work": "Retitle to closure time and closest approach (see-and-avoid and G1000 traffic). Own speed 60-125 kt (100), intruder 60-250 (120), range 1-10 NM (4); presets rescaled. Rework the RA line, readout, plot mark and the note 'obey the RA', or keep them as 'what the airliner has'. Remove the 'show TCAS antenna' button. Keys: facts.d scan.dwell_min, scan.eye_movement_max; training perf.cruise_table. NO FACT: G1000 TIS traffic-alert threshold (av.tis_ta_nm is a game value).",
+   "done": true
   },
   "prf:12": {
    "cls": "hide",
@@ -1020,12 +1050,14 @@
   "prf:16": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "DH 200-400 ft (no 50-200: a C172 has no low-visibility autoland), RVR 550-1500 m, nose pitch about -3..5 deg with a lower default for a flap approach. Presets: 300 m becomes 'below minimums, go around'. Example: C172 at DH at 65-75 KIAS. Keys: speed.approach_noflap, speed.approach_flaps30. NO FACT: C172 cockpit cut-off angle, eye height, approach pitch attitude, category I minimum RVR. ERROR TO FIX: Distance to the threshold = DH/tan 3 deg (1,163 m at 200 ft) is wrong: that is the distance to where the glide path meets the ground. The path crosses the threshold at about 50 ft, so the threshold is about (200-50) ft / tan 3 deg = 872 m ahead. Known from the standard ILS threshold crossing height; the 50 ft has no key in the project."
+   "work": "DH 200-400 ft (no 50-200: a C172 has no low-visibility autoland), RVR 550-1500 m, nose pitch about -3..5 deg with a lower default for a flap approach. Presets: 300 m becomes 'below minimums, go around'. Example: C172 at DH at 65-75 KIAS. Keys: speed.approach_noflap, speed.approach_flaps30. NO FACT: C172 cockpit cut-off angle, eye height, approach pitch attitude, category I minimum RVR. ERROR TO FIX: Distance to the threshold = DH/tan 3 deg (1,163 m at 200 ft) is wrong: that is the distance to where the glide path meets the ground. The path crosses the threshold at about 50 ft, so the threshold is about (200-50) ft / tan 3 deg = 872 m ahead. Known from the standard ILS threshold crossing height; the 50 ft has no key in the project.",
+   "done": true
   },
   "prf:17": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Mostly keep. Show the setting in inHg beside hPa (G1000 setting), and a C172 example: indicated pattern height 1000 ft on a very cold day, or a setting 0.30 inHg too high = about 300 ft lower than shown. Keys: facts.d isa.sl_press_inhg, isa.sl_press_hpa, isa.press_lapse, isa.temp_lapse, pattern.altitude_typical."
+   "work": "Mostly keep. Show the setting in inHg beside hPa (G1000 setting), and a C172 example: indicated pattern height 1000 ft on a very cold day, or a setting 0.30 inHg too high = about 300 ft lower than shown. Keys: facts.d isa.sl_press_inhg, isa.sl_press_hpa, isa.press_lapse, isa.temp_lapse, pattern.altitude_typical.",
+   "done": true
   },
   "prf:18": {
    "cls": "hide",
@@ -1038,7 +1070,8 @@
   "prf:20": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Add C172 rows to pfTail and lac() (both fall back to the A380). CG 15-37 %MAC, from limits 35 / 41 / 47.3 in with LEMAC 25.9 and MAC 58.8 in (about 15.5, 25.7 and 36.4 %); speed 50-120 kt (55); tail force in N or lb. Text: the stabiliser is fixed and the pilot sets the elevator trim tab to TAKEOFF; the button shows the trim tab, not a stabiliser motor. Keys: weight.max_takeoff_landing, facts.d cg.range_fwd_mtow, cg.range_fwd_1950, cg.range_aft, speed.rotate_normal, dim.htail_span; training cg.lemac_in, cg.mac_in. NO FACT: tail area, tail arm, wing C_m."
+   "work": "Add C172 rows to pfTail and lac() (both fall back to the A380). CG 15-37 %MAC, from limits 35 / 41 / 47.3 in with LEMAC 25.9 and MAC 58.8 in (about 15.5, 25.7 and 36.4 %); speed 50-120 kt (55); tail force in N or lb. Text: the stabiliser is fixed and the pilot sets the elevator trim tab to TAKEOFF; the button shows the trim tab, not a stabiliser motor. Keys: weight.max_takeoff_landing, facts.d cg.range_fwd_mtow, cg.range_fwd_1950, cg.range_aft, speed.rotate_normal, dim.htail_span; training cg.lemac_in, cg.mac_in. NO FACT: tail area, tail arm, wing C_m.",
+   "done": true
   },
   "prf:21": {
    "cls": "hide",
@@ -1047,27 +1080,32 @@
   "prf:22": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Flap slider 0-10 deg (steps 0 and 10), with 20 and 30 shown as not approved for take-off; weight 0.75-1. Add a C172 row to lac() and all-engine climb; replace the 'engine-out gradient' curve, readouts and quiz 2 with climb after take-off and a 50 ft obstacle; delete V2 and the engine count. Presets: short field flaps 10, normal flaps 0. Keys: flaps.setting_10, speed.short_takeoff_50ft, speed.vx_sl, speed.vy_sl, facts.d flaps.takeoff_max, speed.vs_kcas_flaps0, speed.vs_kcas_flaps10, perf.to_ground_roll, perf.roc_sl. NO FACT: flaps-0 take-off distance, climb rate with flaps 10."
+   "work": "Flap slider 0-10 deg (steps 0 and 10), with 20 and 30 shown as not approved for take-off; weight 0.75-1. Add a C172 row to lac() and all-engine climb; replace the 'engine-out gradient' curve, readouts and quiz 2 with climb after take-off and a 50 ft obstacle; delete V2 and the engine count. Presets: short field flaps 10, normal flaps 0. Keys: flaps.setting_10, speed.short_takeoff_50ft, speed.vx_sl, speed.vy_sl, facts.d flaps.takeoff_max, speed.vs_kcas_flaps0, speed.vs_kcas_flaps10, perf.to_ground_roll, perf.roc_sl. NO FACT: flaps-0 take-off distance, climb rate with flaps 10.",
+   "done": true
   },
   "prf:23": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Altitudes 0-14,000 ft, IAS 60-129 kt; default blocked at 3,000 ft at 75 kt, and a current-altitude slider within +/-1,500 ft in 50 ft steps: at C172 speed a 1,000 ft climb already reads about 160 kt, near VNE. Mention pitot heat, the cover on the ground, and flying known power and attitude; quote no airline procedure. Keys: cb.pitot_heat, speed.climb_normal, speed.vno, speed.vne, facts.d perf.service_ceiling."
+   "work": "Altitudes 0-14,000 ft, IAS 60-129 kt; default blocked at 3,000 ft at 75 kt, and a current-altitude slider within +/-1,500 ft in 50 ft steps: at C172 speed a 1,000 ft climb already reads about 160 kt, near VNE. Mention pitot heat, the cover on the ground, and flying known power and attitude; quote no airline procedure. Keys: cb.pitot_heat, speed.climb_normal, speed.vno, speed.vne, facts.d perf.service_ceiling.",
+   "done": true
   },
   "prf:24": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Add a C172 row to lac(). Weight 0.65-1; load limit 3.0-4.4 g (default 3.8); CLmax default about 1.54 (from VS 53 KCAS); altitude 0-14,000 ft (3,000). Replace '2.5 g large civil', the quiz item 1.58 with root 3.8 = 1.95, and the '280 kt or M 0.76' turbulence speed with 'slow to VA or below'. Example: 105 / 98 / 90 KIAS at 2550 / 2200 / 1900 lb. Keys: speed.va_2550, speed.va_2200, speed.va_1900, load.normal_pos_flaps_up, load.utility_pos_flaps_up, weight.max_takeoff_landing, facts.d speed.vs_kcas_flaps0."
+   "work": "Add a C172 row to lac(). Weight 0.65-1; load limit 3.0-4.4 g (default 3.8); CLmax default about 1.54 (from VS 53 KCAS); altitude 0-14,000 ft (3,000). Replace '2.5 g large civil', the quiz item 1.58 with root 3.8 = 1.95, and the '280 kt or M 0.76' turbulence speed with 'slow to VA or below'. Example: 105 / 98 / 90 KIAS at 2550 / 2200 / 1900 lb. Keys: speed.va_2550, speed.va_2200, speed.va_1900, load.normal_pos_flaps_up, load.utility_pos_flaps_up, weight.max_takeoff_landing, facts.d speed.vs_kcas_flaps0.",
+   "done": true
   },
   "prf:25": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Vref 55-75 kt (default 65), wind 0-25, gust 0-35 with a C172 cap; change the rule to the light-aircraft one (half the gust difference) and quiz 1 and 2 with it; crosswind preset near 15 kt, compared with the demonstrated value. Remove '1.23 Vs' and 'every airline'. Keys: speed.approach_flaps30, speed.approach_noflap, speed.short_approach, wind.max_demo_xwind, speed.vfe_10_30. NO FACT: the half-gust rule and 1.3 VS0 (need an FAA Airplane Flying Handbook source)."
+   "work": "Vref 55-75 kt (default 65), wind 0-25, gust 0-35 with a C172 cap; change the rule to the light-aircraft one (half the gust difference) and quiz 1 and 2 with it; crosswind preset near 15 kt, compared with the demonstrated value. Remove '1.23 Vs' and 'every airline'. Keys: speed.approach_flaps30, speed.approach_noflap, speed.short_approach, wind.max_demo_xwind, speed.vfe_10_30. NO FACT: the half-gust rule and 1.3 VS0 (need an FAA Airplane Flying Handbook source).",
+   "done": true
   },
   "prf:26": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Ground speed 45-110 kt (default 65: about 345 ft/min, quick rule 325); presets headwind 55 and tailwind 75; keep the angle slider to 6 deg. Drop the note on modern aircraft holding the rate automatically. Example: flaps 30 final at 65 KIAS, headwind 10 kt. Keys: speed.approach_flaps30, speed.approach_noflap."
+   "work": "Ground speed 45-110 kt (default 65: about 345 ft/min, quick rule 325); presets headwind 55 and tailwind 75; keep the angle slider to 6 deg. Drop the note on modern aircraft holding the rate automatically. Example: flaps 30 final at 65 KIAS, headwind 10 kt. Keys: speed.approach_flaps30, speed.approach_noflap.",
+   "done": true
   },
   "nav:0": {
    "cls": "cessna",
