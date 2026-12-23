@@ -20,6 +20,8 @@ function flyCockpitHide(){
 function flyCockpitShow(){ FLY.hidden.forEach(o=>{ o.layers.set(0); delete o.userData.fhid; }); FLY.hidden=[]; }
 /* how far the head turns in the cockpit: to the side window (the frame scrolls with the look, x_fly_fx.js fgCockpitDraw) and no further, a little up and down */
 function flyLookLim(){ const cv=FLY.ren&&FLY.ren.domElement, W=(cv&&cv.clientWidth)||800, H=(cv&&cv.clientHeight)||400, ppr=(H/2)/Math.tan(((FLY.cam&&FLY.cam.fov)||72)*Math.PI/360); return {yaw:Math.min(1.6,W/ppr),up:0.5,dn:-0.55,ppr}; }
-try{ const o=JSON.parse(localStorage.getItem("atlas-fly-opts")||"null"); if(o) Object.assign(FLY.opts,o); }catch(e){}
-if(!acVis(FLY.opts.ac)) FLY.opts.ac=AC_VIS[0];   /* the default (the A380) or a saved choice of a hidden aircraft: the flight form opens on a shown one (000-visible.js) */
+/* a hidden aircraft (the default A380, or a saved choice: 000-visible.js) gives way to a shown one. The saved aircraft and its start are kept
+   beside the new ones as «was», so the first tap in the form does not lose them, and they come back when that aircraft is shown again */
+try{ const o=JSON.parse(localStorage.getItem("atlas-fly-opts")||"null"); if(o){ if(o.was&&acVis(o.was.ac)){ Object.assign(o,o.was); delete o.was; } else if(o.ac&&!acVis(o.ac)) o.was={ac:o.ac,scn:o.scn}; Object.assign(FLY.opts,o); } }catch(e){}
+if(!acVis(FLY.opts.ac)) FLY.opts.ac=AC_VIS[0];
 const flySaveOpts=()=>{ try{ localStorage.setItem("atlas-fly-opts",JSON.stringify(FLY.opts)); }catch(e){} };

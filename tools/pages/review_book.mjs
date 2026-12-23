@@ -75,8 +75,8 @@ PCAT.forEach((c, i) => {
   lists.parts.push(`<li><a href="#${pid(c.id)}"><span class="id">${String(c.no).padStart(3, "0")}</span><span class="t">${esc(c.name_ar)} <small class="muted"><bdi>${esc(c.name_en)}</bdi></small></span><span class="chip"><bdi>ATA ${esc(c.ata)}</bdi></span></a></li>`);
   if (P) { counts.parts++; counts.nr += (P.needs_review || []).length; }
   arts.push(`<article class="lesson" data-v="${pid(c.id)}" hidden>
-<p class="crumbs"><a href="#">الفهرس</a> / القطع / ${c.no} من 100</p>
-<h1>${esc(c.name_ar)}</h1><p class="en"><bdi>${esc(c.name_en)}</bdi> · <bdi>ATA ${esc(c.ata)}</bdi> · القطعة ${c.no} من 100</p>
+<p class="crumbs"><a href="#">الفهرس</a> / القطع / ${c.no} من ${PCAT.length}</p>
+<h1>${esc(c.name_ar)}</h1><p class="en"><bdi>${esc(c.name_en)}</bdi> · <bdi>ATA ${esc(c.ata)}</bdi> · القطعة ${c.no} من ${PCAT.length}</p>
 <div class="meta"><span class="chip">${esc(c.group_title_ar.replace(/،.*$/, ""))}</span>${c.schematic ? '<span class="chip">تخطيطي (داخلية)</span>' : ""}${c.verify ? '<span class="chip draft">قيد التحقق</span>' : ""}</div>
 <a class="cta show3d" href="c172.html#parts=${esc(c.id)}"><span class="ic" aria-hidden="true">◎</span><span>اعرضها على الطائرة<small>${esc(c.name_ar)}</small></span></a>
 ${!P ? '<p class="muted">البطاقة التفصيلية لم تُكتب بعد.</p>' : `${P.status !== "published" && P.status !== "reviewed" ? '<p><span class="badge-draft">مسودة قيد المراجعة</span></p>' : ""}
@@ -169,7 +169,7 @@ ${RV_CSS}
 <div><b>${n(counts.drafts)}</b><span>درساً بحالة مسودة (تنتظر مراجعة بشرية)</span></div>
 <div><b>${n(counts.nr)}</b><span>نقطة «قيد التحقق» داخل المحتوى</span></div>
 </div>
-<div class="rv-app"><p>المجسّم الجديد لسيسنا 172 يشتغل هنا بلا خادم: 100 قطعة مسمّاة، والتفكيك، والأشعة السينية، والمقطع، والأنظمة، ومختبر المحرك، والجولات الموجّهة. اضغط أي قطعة لتفتح بطاقتها هنا.</p><a class="btn" href="c172.html">افتح المجسّم ثلاثي الأبعاد (100 قطعة)</a></div>
+<div class="rv-app"><p>المجسّم الجديد لسيسنا 172 يشتغل هنا بلا خادم: ${n(PCAT.length)} قطعة مسمّاة، والتفكيك، والأشعة السينية، والمقطع، والأنظمة، ومختبر المحرك، والجولات الموجّهة. اضغط أي قطعة لتفتح بطاقتها هنا.</p><a class="btn" href="c172.html">افتح المجسّم ثلاثي الأبعاد (${n(PCAT.length)} قطعة)</a></div>
 ${REPORT ? `<div class="rv-app"><p>التقرير النهائي: شنو خلص بالأرقام، شلون تجرّبه، شنو نحتاج منك، والمخاطر الباقية.</p><a class="btn" href="#report">اقرأ التقرير النهائي</a></div>` : ""}
 <div class="rv-app"><p>التطبيق القديم (سيسنا 172، المكتبة الهندسية ${n(JSON.parse(fs.readFileSync(path.join(ROOT, "content/legacy/lessons.json"), "utf8")).hand.length)} درساً، القمرة، الطيران، ميسلون) موجود كاملاً كصفحة ثانية بهذه النسخة.</p><a class="btn" href="atlas.html">افتح التطبيق القديم</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
@@ -240,7 +240,7 @@ ${RV_CSS}
 <header class="rv-top"><div class="rv-in">${o.brand}<p class="rv-note">${o.note}</p></div></header>
 <main class="rv-in rv-c7" id="main">
 <h1>مجسّم سيسنا 172 ثلاثي الأبعاد</h1>
-<p class="lead">100 قطعة مسمّاة: اضغط أي جزء لتعرف اسمه ووظيفته${o.cardLead}. الشريط فيه التفكيك، وداخل الطائرة، والمقطع، والحركات، وتدفق الهواء، ومختبر المحرك، و«⋯» للأنظمة والجولات واختيار قطعة.</p>
+<p class="lead">${n(PCAT.length)} قطعة مسمّاة: اضغط أي جزء لتعرف اسمه ووظيفته${o.cardLead}. الشريط فيه التفكيك، وداخل الطائرة، والمقطع، والحركات، وتدفق الهواء، ومختبر المحرك، و«⋯» للأنظمة والجولات واختيار قطعة.</p>
 <div class="toolbar">${o.nav}</div>
 <section id="viewer" class="viewer" aria-label="مجسّم سيسنا 172 ثلاثي الأبعاد"><div id="v3d" class="v3d" data-autostart data-parts="${esc(JSON.stringify(PCAT.map((p) => [p.id, p.name_ar, p.name_en, p.ata, p.group, p.schematic, PARTS[p.id]?.function_ar?.replace(/\{\{[^}]+\}\}/g, "") || ""])))}">
 <div class="poster"><p class="muted" style="text-align:center">نموذج تعليمي تخطيطي · اسحب للتدوير · اضغط على أي جزء</p><p style="text-align:center"><button class="btn" id="v3dStart">ابدأ العرض ثلاثي الأبعاد</button></p></div></div>
@@ -326,7 +326,7 @@ ${RV_CSS}
 <main class="rv-in" id="main">
 <h1>دروس سيسنا 172</h1>
 <p class="lead">${n(CAT.engineer.length)} درس لمسار المهندس و${n(CAT.pilot.length)} لمسار الطيار، و${n(PCAT.length)} قطعة على المجسّم. هنا العناوين فقط: نص الدروس وبطاقات القطع الكاملة على موقع بيرجس وتنفتح بكود قسم سيسنا 172.</p>
-<div class="toolbar"><a class="btn" href="c172.html">المجسّم ثلاثي الأبعاد (100 قطعة)</a><a class="btn ghost" href="index.html">رجوع للتطبيق</a></div>
+<div class="toolbar"><a class="btn" href="c172.html">المجسّم ثلاثي الأبعاد (${n(PCAT.length)} قطعة)</a><a class="btn ghost" href="index.html">رجوع للتطبيق</a></div>
 <div class="rv-tabs" role="tablist"><button role="tab" aria-selected="true" data-for="engineer">دروس المهندس (${CAT.engineer.length})</button><button role="tab" aria-selected="false" data-for="pilot">دروس الطيار (${CAT.pilot.length})</button><button role="tab" aria-selected="false" data-for="parts">القطع (${PCAT.length})</button></div>
 <p><input id="q" class="search" type="search" placeholder="ابحث بالعنوان أو الرقم…" aria-label="ابحث في الدروس والقطع" dir="auto"></p>
 ${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="${k}"${i ? " hidden" : ""}>${tlist[k].join("")}</ul>`).join("\n")}
@@ -445,6 +445,7 @@ const GM_CSS = `<style>#acGate{display:none!important}
 #uiNav .tgs{grid-template-columns:repeat(6,minmax(0,1fr))}#uiNav #gmNav{position:relative;text-decoration:none;color:#FFB03A;font-weight:700}
 .gmDot{position:absolute;inset-block-start:4px;inset-inline-end:26%;width:8px;height:8px;border-radius:50%;background:#FF5A3C}
 @media (min-width:1000px){#uiNav .tgs{grid-template-columns:1fr}}</style>`;
+const GRADED = JSON.parse(fs.readFileSync(path.join(ROOT, "data/missions.json"), "utf8")).missions.filter((m) => m.graded !== false).length;
 const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mjs): the way to flight.html */
 (function(){ if(typeof renderTab!=="function"||typeof ilTA!=="function") return;
   var PIC=${JSON.stringify(PICS)};
@@ -452,7 +453,7 @@ const APP_JS = `<script>/* the full Claude copy only (tools/pages/review_book.mj
   function box(href,pic,ar,en,sub,subEn){ var L=ilTA; return '<a class="gmBox" href="'+href+'"><img alt="" src="'+PIC[pic]+'"><span class="gmT"><b>'+L(ar,en)+'</b><small>'+L(sub,subEn)+'</small></span><span class="gmGo">'+L("اضغط هنا","Tap here")+'</span></a>'; }
   function card(){ var L=ilTA; return '<section class="gmCard" data-game aria-label="'+L("الجديد في بيرجس","New in Birjis")+'"><h2><span class="gmNew">'+L("جديد","New")+'</span> '+L("سيسنا 172: القمرة والطيران","Cessna 172: cockpit and flight")+'</h2><div class="gmBoxes">'
     +box("flight.html#cockpit","cockpit","ادخل القمرة الحيّة","Enter the live cockpit","كل زر ومفتاح ومقبض يشتغل","Every switch, key and knob works")
-    +box("flight.html","flight","العب لعبة الطيران","Play the flight game","13 مهمة بدرجات، وطيران حر، ودفتر طيار","13 graded missions, free flight and a pilot logbook")+'</div></section>'; }
+    +box("flight.html","flight","العب لعبة الطيران","Play the flight game","${GRADED} مهمة بدرجات، وطيران حر، ودفتر طيار","${GRADED} graded missions, free flight and a pilot logbook")+'</div></section>'; }
   /* over Home, and over the Cockpit and Flight tabs whatever aircraft is on screen */
   function put(){ try{ if((S.tab==="home"||S.tab==="ckpt"||S.tab==="fly")&&!$tp.querySelector("[data-game]")) $tp.insertAdjacentHTML("afterbegin",card());
     var n=document.querySelector("#gmNav .uiNl"); if(n) n.textContent=ilTA("القمرة","Cockpit"); }catch(e){ console.error(e); } }

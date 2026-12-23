@@ -139,12 +139,16 @@ async function accountPage(done) {
     <p>${ok ? `<span class="chip ok">✓ ${openTxt(e)}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">يحتاج كود</span>'}</p>
     ${s.ready === false ? '<p class="muted">دروس هذا القسم قيد المراجعة، وتظهر هنا أول ما تُنشر.</p>' : ""}${ok ? `<a class="btn ghost" href="${esc(/\?/.test(s.path || "") ? s.path : (s.path || "") + "/")}">ادخل القسم</a>` : ""}</div>`; };
   const back = done && next && safeNext(next, location.origin);
-  // a hidden section that a code opened earlier still shows, once, by what it opens
-  const hid = Object.keys(A.ent || {}).map(Number).filter((k) => !A.sections.some((s) => s.id === k)).sort((a, b) => !!A.ent[b].live - !!A.ent[a].live)[0];
+  // a hidden section that a code opened earlier still shows, once, by what it opens: 2 and 3 are both the library, and either one opens all of
+  // it, so it is open until the later end, and only that end is worth a reminder
+  const ent = A.ent || {}, endOf = (k) => (!ent[k] ? 0 : ent[k].forever ? 8.64e15 : Date.parse(ent[k].expires_at) || 0), last = (l) => l.sort((a, b) => !!ent[b].live - !!ent[a].live || endOf(b) - endOf(a))[0];
+  const hid = last(Object.keys(ent).map(Number).filter((k) => !A.sections.some((s) => s.id === k)));
+  const same = (id) => last(Object.keys(ent).filter((k) => SEC_NAMES[k] === SEC_NAMES[id]));
+  const soon = [...new Map((A.notices || []).filter((n) => endOf(same(n.section_id)) <= Date.parse(n.expires_at)).map((n) => [SEC_NAMES[n.section_id], n])).values()];
   const cards = hid ? [...A.sections, { id: hid, name_ar: SEC_NAMES[hid], summary_ar: "الدروس العامة بهندسة الطائرات وصيانتها والطيران، داخل التطبيق.", path: "/?tab=learn" }] : A.sections;
   root.innerHTML = `<p class="muted">مسجّل باسم <bdi>${esc(A.email)}</bdi> · <a href="/">التطبيق</a>${m.user.admin ? ' · <a href="/admin/">لوحة الأكواد</a>' : ""}</p>
   ${done ? `<p class="callout tip" role="status" tabindex="-1" id="codeDone"><strong class="ct">${esc(done)}</strong>${back && back !== "/account/" ? `<a class="btn" href="${esc(back)}">ارجع إلى صفحتك</a>` : ""}</p>` : ""}
-  ${(A.notices || []).map((n) => `<p class="callout warn"><strong class="ct">قسم ${esc(SEC_NAMES[n.section_id])} ينقفل بعد ${count(n.days_left, "يوم واحد", "يومين", "أيام", "يوم")}</strong>آخر يوم ${esc(fmtDate(n.expires_at))}. اطلب كوداً جديداً من إدارة بيرجس.</p>`).join("")}
+  ${soon.map((n) => `<p class="callout warn"><strong class="ct">قسم ${esc(SEC_NAMES[n.section_id])} ينقفل بعد ${count(n.days_left, "يوم واحد", "يومين", "أيام", "يوم")}</strong>آخر يوم ${esc(fmtDate(n.expires_at))}. اطلب كوداً جديداً من إدارة بيرجس.</p>`).join("")}
   <section class="card still codeBox" id="code"><h2>كود التفعيل</h2><p class="muted">اكتب الكود اللي استلمته من إدارة بيرجس. تكتبه مرة وحدة، ويبقى القسم مفتوحاً على هذا الحساب.</p>
   <form id="redeem"><input name="code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="60" placeholder="BRJS-XXXX-XXXX-XXXX" aria-label="كود التفعيل" aria-describedby="redeemOut" required><button class="btn">فعّل الكود</button></form><p id="redeemOut" role="alert"></p></section>
   <h2>الأقسام</h2><div class="grid">${cards.map(row).join("")}</div>
@@ -176,8 +180,8 @@ function codeDone(j) {
   return `تم! انفتحت الأقسام: ${[...new Set(secs.map((s) => SEC_NAMES[s] + when(s)))].join("، ")}.`;
 }
 function journey(el) {
-  const p = progress(), done = Object.values(p.lessons).filter((x) => x.done).length;
-  el.innerHTML = `<div class="chips"><span class="chip">دروس مكتملة: <bdi>${done}</bdi></span><span class="chip">قطع مكتشفة: <bdi>${p.parts.length}</bdi> / 100</span><span class="chip">أيام تعلّم: <bdi>${p.days.length}</bdi></span></div>
+  const p = progress(), done = Object.values(p.lessons).filter((x) => x.done).length, all = Object.keys(window.BIRJIS_PARTS || {}).length;
+  el.innerHTML = `<div class="chips"><span class="chip">دروس مكتملة: <bdi>${done}</bdi></span><span class="chip">قطع مكتشفة: <bdi>${p.parts.length}</bdi>${all ? ` / ${all}` : ""}</span><span class="chip">أيام تعلّم: <bdi>${p.days.length}</bdi></span></div>
   <p class="chips">${Object.entries(BADGES).map(([k, v]) => `<span class="chip ${p.badges.includes(k) ? "ok" : "lock"}">${p.badges.includes(k) ? "★" : "☆"} ${esc(v)}</span>`).join("")}</p>`;
 }
 function signinForm(root) {

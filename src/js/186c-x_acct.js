@@ -135,17 +135,20 @@ function acCodeMsg(r){
   const m=AC_CODE[r.error]; if(!m) return acErr(r.error);
   return ilTA(m[0],m[1])+(r.error==="invalid"&&r.left!=null?" "+(r.left>0?ilTA(`باقي لك ${arCount(r.left,"محاولة وحدة","محاولتين","محاولات","محاولة")}.`,`${r.left} ${r.left===1?"try":"tries"} left.`):ilTA("هذي آخر محاولة، انتظر ربع ساعة.","That was the last try; wait 15 minutes.")):""); }
 /* a section of a hidden aircraft (000-visible.js) goes by what it still opens on the site: the library lessons */
-const acSecNames=l=>[...new Set(l.map(n=>{ const x=SEC_V2.find(v=>v.id===+n); return x?acVis(x.ac)?ilTA(x.ar,x.en):ilTA("دروس المكتبة","The library lessons"):n; }))].join(ilTA(" و"," and "));
+const acSecNames=l=>[...new Set(l.map(n=>{ const x=SEC_V2.find(v=>v.id===+n); return x?acVis(x.ac)?ilTA(x.ar,x.en):ilTA("دروس المكتبة","Library lessons"):n; }))].join(ilTA(" و"," and "));
 function acCodeDone(r){ if(r.kind==="owner") return ilTA("تم! حسابك صار حساب صاحب الموقع.","Done! Your account is now the site owner's.");
   /* an end for each section, or one for all; the year 9999 = for ever. One date for all of them is said once, else each section with its own */
   const l=r.sections||[r.section_id], ex=r.expires_at||{}, at=n=>typeof ex==="object"?ex[n]:ex, end=n=>r.forever||!at(n)||Date.parse(at(n))>=Date.parse("9999-12-31")?"":ilTA(" حتى "," until ")+acDate(at(n)), same=l.every(n=>end(n)===end(l[0])), many=new Set(l.map(n=>acSecNames([n]))).size>1;
-  return ilTA("تم! ","Done! ")+(same?ilTA(`${many?"انفتحت الأقسام:":"انفتح قسم"} ${acSecNames(l)} على حسابك`,`${acSecNames(l)} ${many||l.length>1?"are":"is"} open on your account`)+end(l[0])
+  return ilTA("تم! ","Done! ")+(same?ilTA(`${many?"انفتحت الأقسام:":"انفتح قسم"} ${acSecNames(l)} على حسابك`,`Open on your account: ${acSecNames(l)}`)+end(l[0])
     :ilTA("انفتح على حسابك: ","Open on your account: ")+[...new Set(l.map(n=>acSecNames([n])+end(n)))].join(ilTA("، ",", ")))+"."; }
 const acErr=c=>{ const m=AC_ERR[c]; return m?ilTA(m[0],m[1]):ilTA("صار خطأ. حاول مرة ثانية.","Something went wrong. Try again."); };
 const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-GB":"ar-IQ-u-nu-latn",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ return new Date(t).toISOString().slice(0,10); } };
 
 /* the sections open on an account now: [{id, forever, until}] (user.ent, from the server) */
 const acOpenSecs=u=>Object.entries(u&&u.ent||{}).filter(([,e])=>e&&e.live).map(([id,e])=>({id:+id,forever:!!e.forever,until:e.expires_at}));
+/* the same, one row for each name: the hidden sections 2 and 3 are both «the library lessons» and either one opens all of them (acLocked), so
+   the library is open until the later of the two ends */
+const acOpenRows=u=>{ const m=new Map(); acOpenSecs(u).forEach(x=>{ const n=acSecNames([x.id]), o=m.get(n); if(!o||!o.forever&&(x.forever||Date.parse(x.until)>Date.parse(o.until))) m.set(n,x); }); return [...m.values()]; };
 
 /* ---- the header button and the dialog ---- */
 function acBtnSync(){
@@ -184,7 +187,7 @@ function acRender(msg){
       <p class="acSw">${acMode==="new"?`${L("عندك حساب؟","Have an account?")} <button type="button" class="lnk" data-acm="login">${L("سجّل دخولك","Sign in")}</button>`:`${L("ما عندك حساب؟","No account?")} <button type="button" class="lnk" data-acm="new">${L("أنشئ حساباً","Create one")}</button>`}</p>
       <p class="status">${L("يبقى دخولك محفوظاً على هذا الجهاز سنة. نحفظ بريدك لحسابك فقط، وكلمة السر تُحفظ مشفّرة. تقدّمك بالدروس يبقى على جهازك.","You stay signed in on this device for a year. We keep your email only for your account; the password is stored hashed. Your lesson progress stays on your device.")}</p>`;
   } else {
-    const op=acOpenSecs(u), st=u.owner?L("صاحب الموقع: صلاحيات كاملة","Site owner: full permissions"):u.admin?L("مدير الموقع: كل الأقسام مفتوحة لك","Site admin: every section is open to you")
+    const op=acOpenRows(u), st=u.owner?L("صاحب الموقع: صلاحيات كاملة","Site owner: full permissions"):u.admin?L("مدير الموقع: كل الأقسام مفتوحة لك","Site admin: every section is open to you")
       :op.length?op.map(x=>`<span>✓ ${esc(acSecNames([x.id]))}: ${x.forever?L("مفتوح على طول","open for good"):L("مفتوح حتى ","open until ")+esc(acDate(x.until))}</span>`).join(""):L("ما عندك قسم مفتوح بعد. اكتب الكود اللي استلمته.","No section is open yet. Enter the code you were given.");
     const code=u.admin||u.owner?"":`<form class="acForm acCodeF" data-acf="code"><label>${L("كود التفعيل","Activation code")}<input name="code" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="60" placeholder="BRJS-XXXX-XXXX-XXXX"></label><button type="submit" class="btn pri">${L("فعّل الكود","Activate")}</button></form>`;
     /* the Claude copy's owner (acOwnerCheck: no server, no account). The site's owner (the owner code, the server sets user.owner) gets the

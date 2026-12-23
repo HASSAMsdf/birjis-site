@@ -79,14 +79,14 @@ document.addEventListener("il-lang",()=>{ if(acGateEl) acGateRender(); acBannerS
 /* ---- a reminder in the last five days of a section opened for a limited time (most codes open it for good) ---- */
 function acBannerSync(){
   let b=document.getElementById("acBan"); const u=ACCT.user, now=Date.now();
-  const e=ACCT.on&&u&&!u.admin?acOpenSecs(u).filter(x=>!x.forever&&Date.parse(x.until)-now<=5*864e5).sort((a,c)=>Date.parse(a.until)-Date.parse(c.until))[0]:null, key=e?e.id+" "+e.until:"";
+  const e=ACCT.on&&u&&!u.admin?acOpenRows(u).filter(x=>!x.forever&&Date.parse(x.until)-now<=5*864e5).sort((a,c)=>Date.parse(a.until)-Date.parse(c.until))[0]:null, key=e?e.id+" "+e.until:"";
   let shut=""; try{ shut=sessionStorage.getItem("birjis-acban")||""; }catch(er){}
   if(!e||shut===key){ if(b) b.remove(); return; }
   if(!b){ b=document.createElement("div"); b.id="acBan"; b.className="acBan"; b.setAttribute("role","status");
     b.addEventListener("click",ev=>{ const t=ev.target.closest("button"); if(t&&t.dataset.acbx){ try{ sessionStorage.setItem("birjis-acban",b.dataset.key||""); }catch(er){} b.remove(); } });
     const top=document.querySelector(".top"); (top&&top.parentNode?top.parentNode:document.body).insertBefore(b,top?top.nextSibling:document.body.firstChild); }
   const days=Math.max(1,Math.ceil((Date.parse(e.until)-now)/864e5)), n=acSecNames([e.id]);
-  acDir(b); b.dataset.key=key; b.innerHTML=`<span>${esc(ilTA(`قسم ${n} ينقفل بعد ${acDaysTxt(days)}. اطلب كوداً جديداً من إدارة بيرجس.`,`The ${n} section closes in ${acDaysTxt(days)}. Ask Birjis for a new code.`))}</span><button type="button" class="btn pri" data-accode="1">${acL("عندي كود","I have a code")}</button><button type="button" class="x" data-acbx="1" aria-label="${acL("إخفاء التذكير","Hide the reminder")}">×</button>`;
+  acDir(b); b.dataset.key=key; b.innerHTML=`<span>${esc(ilTA(`قسم ${n} ينقفل بعد ${acDaysTxt(days)}. اطلب كوداً جديداً من إدارة بيرجس.`,`${n}: closes in ${acDaysTxt(days)}. Ask Birjis for a new code.`))}</span><button type="button" class="btn pri" data-accode="1">${acL("عندي كود","I have a code")}</button><button type="button" class="x" data-acbx="1" aria-label="${acL("إخفاء التذكير","Hide the reminder")}">×</button>`;
 }
 
 /* start: the button, the sign-in screen at once when nobody is remembered on this device, who is signed in (async) */
