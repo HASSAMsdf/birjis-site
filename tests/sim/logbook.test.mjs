@@ -207,8 +207,14 @@ test("storage: a corrupt key is ignored and never written over; a refusing stora
 });
 
 test("the old app's rows: only their own shapes", () => {
-  assert.deepEqual(legacyRows({ flyBest: '{"st":3,"sink":120}' }), [{ id: "old_best_landing", stars: 3, sink_fpm: 120 }]);
-  for (const bad of ['{"st":4,"sink":1}', '{"st":1.5,"sink":1}', '{"st":1,"sink":-3}', '"x"', "null", "{"]) assert.deepEqual(legacyRows({ flyBest: bad }), [], bad);
+  const CX = '{"aw":{"c7land:c172":1}}', best = { id: "old_best_landing", stars: 3, sink_fpm: 120 };
+  assert.deepEqual(legacyRows({ flyBestC172: '{"st":3,"sink":120}' }), [best]);
+  for (const bad of ['{"st":4,"sink":1}', '{"st":1.5,"sink":1}', '{"st":1,"sink":-3}', '"x"', "null", "{"]) assert.deepEqual(legacyRows({ flyBestC172: bad }), [], bad);
+  // the mixed records of the old app (atlas-fly-best, land:): the Cessna's only when no airliner landed on this device
+  assert.deepEqual(legacyRows({ flyBest: '{"st":3,"sink":120}' }), []);
+  assert.deepEqual(legacyRows({ flyBest: '{"st":3,"sink":120}', xp: CX }), [best, { id: "old_cessna_landing" }]);
+  assert.deepEqual(legacyRows({ flyBest: '{"st":3,"sink":120}', xp: '{"aw":{"c7land:c172":1,"landac:b737":1,"land:1":1,"land:2":1}}' }), [{ id: "old_cessna_landing" }]);
+  assert.deepEqual(legacyRows({ flyBestC172: '{"st":3,"sink":120}', flyBest: '{"st":1,"sink":500}', xp: '{"aw":{"c7land:c172":1,"landac:b737":1}}' }), [best, { id: "old_cessna_landing" }]);
   assert.deepEqual(legacyRows({ xp: '{"aw":{"landac:a380":1,"c7land:c172":0}}' }), []);
   assert.deepEqual(legacyRows({ xp: '{"aw":{"c7land:c172":1}}' }), [{ id: "old_cessna_landing" }]);
   assert.deepEqual(legacyRows({}), []);

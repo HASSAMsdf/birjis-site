@@ -14,8 +14,9 @@
 // game.log_min_air_s (a bounce, a hop) adds air time but no landing; a landing counts once the flight goes on after it (a
 // touch-and-go) or ends without a crash.
 // The old app's keys are read here only as raw strings and are never written: atlas-fly-best = { st: stars 0..3, sink: fpm }
-// (src/js/168-p8f~per-frame.js flyScore, the best landing of any aircraft), birjis-xp = { f, l, m, aw: { key: 1 } }
-// (src/js/140-x_fly_gate~lv.js; aw["c7land:c172"] = a Cessna landing, aw["land:<time>"] = one landing of any aircraft).
+// (src/js/168-p8f~per-frame.js flyScore, the best landing of any aircraft), atlas-fly-best-c172 = the same for the Cessna alone,
+// birjis-xp = { f, l, m, aw: { key: 1 } } (src/js/140-x_fly_gate~lv.js; aw["c7land:c172"] = a Cessna landing, aw["landac:<key>"] =
+// an airliner's landing, aw["land:<time>"] = one landing of any aircraft).
 
 export const LOG_V = 1;
 export const LOG_MAX = 200;        // detailed entries kept in birjis-flight-log (the plan, ق21)
@@ -196,22 +197,28 @@ export function parseProgress(raw) {
 }
 
 // ---- the old app's rows («من التطبيق القديم»), read only ----
-// legacyRows({ flyBest, xp }) → [{ id, ... }]: raw strings of atlas-fly-best and birjis-xp (null when absent); a key that does
-// not parse or does not have the old app's shape gives no row (and is never written).
-export function legacyRows({ flyBest = null, xp = null } = {}) {
+// legacyRows({ flyBestC172, flyBest, xp }) → [{ id, ... }]: raw strings of atlas-fly-best-c172, atlas-fly-best and birjis-xp (null when
+// absent); a key that does not parse or does not have the old app's shape gives no row (and is never written).
+// Only the Cessna's rows (the owner, 2026-12-23: the site shows the Cessna alone). atlas-fly-best and the land: marks mix every
+// aircraft of the old app, so they are shown only when the marks say that all of this device's landings were the Cessna's: a
+// c7land: mark and no landac: one (landac: = an airliner's landing).
+export function legacyRows({ flyBestC172 = null, flyBest = null, xp = null } = {}) {
   const rows = [];
-  try {
-    const b = flyBest == null ? null : JSON.parse(flyBest);
-    if (isObj(b) && Number.isInteger(b.st) && b.st >= 0 && b.st <= 3 && isNum(b.sink) && b.sink >= 0 && b.sink < 1e5)
-      rows.push({ id: "old_best_landing", stars: b.st, sink_fpm: Math.round(b.sink) });
-  } catch { /* ignored: a corrupt old key gives no row */ }
-  try {
-    const x = xp == null ? null : JSON.parse(xp);
-    if (isObj(x) && isObj(x.aw)) {
-      if (x.aw["c7land:c172"]) rows.push({ id: "old_cessna_landing" });
-      const n = Object.keys(x.aw).filter((k) => k.startsWith("land:") && x.aw[k]).length;
-      if (n > 0) rows.push({ id: "old_landings", n });
-    }
-  } catch { /* ignored */ }
+  let aw = {};
+  try { const x = xp == null ? null : JSON.parse(xp); if (isObj(x) && isObj(x.aw)) aw = x.aw; } catch { /* ignored */ }
+  const has = (pre) => Object.keys(aw).some((k) => k.startsWith(pre) && aw[k]);
+  const onlyCessna = has("c7land:") && !has("landac:");
+  const best = (raw) => {
+    try {
+      const b = raw == null ? null : JSON.parse(raw);
+      return isObj(b) && Number.isInteger(b.st) && b.st >= 0 && b.st <= 3 && isNum(b.sink) && b.sink >= 0 && b.sink < 1e5
+        ? { id: "old_best_landing", stars: b.st, sink_fpm: Math.round(b.sink) } : null;
+    } catch { return null; }   // a corrupt old key gives no row
+  };
+  const b = best(flyBestC172) || (onlyCessna ? best(flyBest) : null);
+  if (b) rows.push(b);
+  if (aw["c7land:c172"]) rows.push({ id: "old_cessna_landing" });
+  const n = onlyCessna ? Object.keys(aw).filter((k) => k.startsWith("land:") && aw[k]).length : 0;
+  if (n > 0) rows.push({ id: "old_landings", n });
   return rows;
 }

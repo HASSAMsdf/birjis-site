@@ -16,9 +16,9 @@ const stars = (n) => `<span class="fl-log-stars" aria-label="${n} من 3 نجو�
 
 // the words of the old app's rows (sim/logbook.js legacyRows)
 function legacyLine(r) {
-  if (r.id === "old_best_landing") return `أفضل هبوط سجّلته: ${stars(r.stars)} بمعدل نزول ${num(r.sink_fpm)} قدم/دقيقة <span class="fl-log-note">(أي طائرة)</span>`;
+  if (r.id === "old_best_landing") return `أفضل هبوط سجّلته: ${stars(r.stars)} بمعدل نزول ${num(r.sink_fpm)} قدم/دقيقة`;
   if (r.id === "old_cessna_landing") return "هبطت بالسيسنا مرة على الأقل";
-  if (r.id === "old_landings") return `عدد مرات الهبوط المسجّلة: ${num(r.n)} <span class="fl-log-note">(كل الطائرات)</span>`;
+  if (r.id === "old_landings") return `عدد مرات الهبوط المسجّلة: ${num(r.n)}`;
   return null;
 }
 const CORRUPT = { progress: "ملف التقدّم المحفوظ على هذا الجهاز", flight: "ملخص الدفتر المحفوظ على هذا الجهاز", log: "سجل الرحلات المفصّل على هذا الجهاز" };

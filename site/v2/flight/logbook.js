@@ -1,7 +1,7 @@
 // The pilot's logbook in this browser's storage (Phase 6, M6; decisions ق12, ق21, ق165; the pure rules in sim/logbook.js).
 //   birjis-v2-progress  field `flight` only: the summary (the other fields belong to common.js and are kept as they are)
 //   birjis-flight-log   { v: 1, entries: [...] }: the detailed log, local only, at most LOG_MAX entries
-//   atlas-fly-best, birjis-xp: the old app's keys, READ ONLY («من التطبيق القديم» rows); never written, never removed
+//   atlas-fly-best-c172, atlas-fly-best, birjis-xp: the old app's keys, READ ONLY («من التطبيق القديم» rows); never written, never removed
 // Every read and write is in try/catch. A stored value that does not parse or does not have its shape is «corrupt»: it is
 // ignored and never written over (the flight still records what it can elsewhere, and read() says which key is corrupt).
 // The dates come from the caller (new Date().toISOString() on the page); nothing here reads a clock.
@@ -10,7 +10,7 @@ import { createFlightTimer, buildEntry, addFlight, addEntry, setStudent as withS
 
 export const PROGRESS_KEY = "birjis-v2-progress";
 export const LOG_KEY = "birjis-flight-log";
-export const OLD_KEYS = { flyBest: "atlas-fly-best", xp: "birjis-xp" };
+export const OLD_KEYS = { flyBestC172: "atlas-fly-best-c172", flyBest: "atlas-fly-best", xp: "birjis-xp" };
 // common.js's empty progress object (progress()): a first write when the key is missing starts from the same shape
 const NEW_PROGRESS = () => ({ lessons: {}, parts: [], badges: [], days: [] });
 
@@ -35,7 +35,7 @@ export function createLogbook({ storage = localStore(), P = null } = {}) {
     const pr = parseProgress(get(PROGRESS_KEY)), lg = parseStored(get(LOG_KEY), checkLog);
     return {
       summary: pr.value || emptySummary(), entries: lg.value ? lg.value.entries.slice() : [],
-      legacy: legacyRows({ flyBest: get(OLD_KEYS.flyBest), xp: get(OLD_KEYS.xp) }),
+      legacy: legacyRows({ flyBestC172: get(OLD_KEYS.flyBestC172), flyBest: get(OLD_KEYS.flyBest), xp: get(OLD_KEYS.xp) }),
       state: { progress: pr.progress, flight: pr.flight, log: lg.state }, caps: { log: LOG_MAX, last: LAST_N },
     };
   }
