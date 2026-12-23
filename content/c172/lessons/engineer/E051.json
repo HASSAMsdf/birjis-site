@@ -57,6 +57,35 @@
    "text_en": "With the flaps at {{fact:flaps.setting_10}}, do not exceed {{fact:speed.vfe_10}}. At the larger settings, up to {{fact:flaps.setting_30}}, do not exceed {{fact:speed.vfe_10_30}}. These are the Information Manual figures, for training; refer to your airplane's POH. Exceeding them loads the tracks, rollers and rods beyond what they were designed for, so if a pilot reports an exceedance, an inspection according to the maintenance manual is required."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "flaps_extend",
+   "caption": "القلابة تنزل موقعاً بعد موقع وينفتح الشق",
+   "caption_en": "The flap comes down setting by setting and the slot opens",
+   "steps": [
+    {
+     "at": 0,
+     "text": "القلابات مرفوعة: سطح القلابة يكمّل سطح الجناح، والشق مغلق.",
+     "text_en": "Flaps up: the flap continues the wing's surface and the slot is closed."
+    },
+    {
+     "at": 0.1,
+     "text": "الموقع الأول: تتحرك القلابة إلى الخلف وإلى الأسفل معاً، فيبدأ الشق بالانفتاح.",
+     "text_en": "First setting: the flap moves aft and down together, and the slot begins to open."
+    },
+    {
+     "at": 0.42,
+     "text": "الموقع الثاني: يمر هواء من أسفل الجناح عبر الشق إلى سطح القلابة العلوي، فيبقى الجريان ملتصقاً به.",
+     "text_en": "Second setting: air from below the wing passes through the slot onto the flap's upper surface and keeps the flow attached to it."
+    },
+    {
+     "at": 0.72,
+     "text": "الموقع الأقصى: أكبر انحناء للجناح وأكبر مقاومة. قارن القلابتين: يجب أن تنزلا معاً بالمقدار نفسه.",
+     "text_en": "Full setting: the most camber and the most drag. Compare the two flaps: they must come down together by the same amount."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: القلابات ومسار تحريكها بين الجناحين",
    "label_en": "Show on the airplane: the flaps and their drive path between the two wings",

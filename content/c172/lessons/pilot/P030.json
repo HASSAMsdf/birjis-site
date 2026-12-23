@@ -64,6 +64,45 @@
    "text_en": "The display is arranged in the familiar T shape of the classic panel, so your scanning habits come with you: the attitude indicator in the center, across the full width of the display; to its left, the airspeed indicator tape; to its right, the altimeter tape with the vertical speed indicator (VSI) beside it; and below the center, the horizontal situation indicator (HSI) with its compass rose."
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "pfd_tour",
+   "caption": "جولة في الشاشة منطقة بعد منطقة وهي تتحرك",
+   "caption_en": "A tour of the display, area by area, while it moves",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الشاشة كلها مرسومة بشكل مبسّط، والزمن هنا أسرع من الحقيقة حتى ترى الأشرطة تتحرك.",
+     "text_en": "The whole display, drawn in a simple form. Time runs faster than real life here so that you can see the tapes move."
+    },
+    {
+     "at": 0.12,
+     "text": "الموقف في الوسط: رمز الطائرة ثابت والأفق يتحرك خلفه، والقطعة تحت المثلث تبين الانزلاق.",
+     "text_en": "The attitude in the middle: the aircraft symbol stays still and the horizon moves behind it. The bar under the triangle shows slip."
+    },
+    {
+     "at": 0.31,
+     "text": "السرعة على اليسار: القيمة في المربع، والألوان حدود الشريط، والخط الأرجواني يتنبأ بالسرعة بعد ثوانٍ.",
+     "text_en": "The speed on the left: the value in the box, the colours of the limits on the tape, and the magenta line that predicts the speed a few seconds ahead."
+    },
+    {
+     "at": 0.49,
+     "text": "الارتفاع على اليمين: السماوي هو الارتفاع الذي اخترته أنت، والمؤشر بجانبه للسرعة العمودية.",
+     "text_en": "The altitude on the right: cyan is the altitude you selected, and the pointer beside it is the vertical speed."
+    },
+    {
+     "at": 0.67,
+     "text": "الاتجاه في الأسفل: الدائرة تدور، والعلامة السماوية هدفك، والأرجواني مسار GPS وانحرافك عنه.",
+     "text_en": "The heading at the bottom: the rose turns, the cyan bug is your target, and magenta is the GPS course and your deviation from it."
+    },
+    {
+     "at": 0.87,
+     "text": "إذا فقدت الشاشة مصدر السرعة يختفي الشريط وتظهر علامة X حمراء. انظر إلى الجهاز الاحتياطي.",
+     "text_en": "If the display loses its source of speed, the tape goes and a red X appears. Look at the standby instrument."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: عناصر شاشة الطيران الرئيسية",
    "label_en": "Show in the cockpit: the elements of the primary flight display",

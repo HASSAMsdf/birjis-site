@@ -26,6 +26,7 @@ import fs from "node:fs"; import path from "node:path"; import zlib from "node:z
 import * as esbuild from "esbuild";
 import { esc, lessonBody, inline, DISCLAIMER } from "../../site/v2/render.mjs";
 import { flightData } from "./flight_data.mjs";
+import { sceneFacts } from "../../site/v2/motion/page.js";
 import { loadFacts, factOut, loadGlossary, loadLessons, loadParts, loadCockpitModes, cockpitModesPayload } from "./paid.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.."), OUT = path.join(ROOT, "dist/review");
 const rd = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
@@ -148,6 +149,8 @@ a[aria-disabled="true"]{opacity:.7;cursor:default}
 [data-v="report"] a,[data-v="report"] code{overflow-wrap:anywhere;word-break:break-word}
 .rv-app{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-block:8px 18px}
 .rv-app p{margin:0;flex:1 1 260px;min-width:0;color:var(--muted);font-size:14px}`;
+// the lessons' motions (site/v2/motion, tools/SPEC.md): the 2D scenes run in this copy, a 3D one points to the app
+const MO_JS = `var BJMO_FACTS=${JSON.stringify(Object.fromEntries(sceneFacts().filter((k) => FACTS[k]).map((k) => [k, factOut(FACTS[k])]))).replace(/</g, "\\u003c")};` + (await esbuild.build({ entryPoints: [path.join(ROOT, "site/v2/motion/page.js")], bundle: true, write: false, format: "iife", globalName: "BJMO", minify: true, charset: "utf8", target: ["es2018", "chrome80", "safari14"], logLevel: "warning" })).outputFiles[0].text.replace(/<\/script/gi, "<\\/script");
 const html = `<title>بيرجس: نسخة المراجعة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex">
@@ -180,6 +183,7 @@ ${["engineer", "pilot", "parts"].map((k, i) => `<ul class="rv-list" data-list="$
 ${arts.join("\n")}
 </main>
 </div>
+<script>${MO_JS}</script>
 <script>
 (function(){
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
@@ -189,7 +193,7 @@ ${arts.join("\n")}
   function show(){ var h=location.hash.slice(1), views=$$("main > [data-v]"), el=null;
     try{ h=decodeURIComponent(h); }catch(e){}
     views.forEach(function(v){ if(v.dataset.v===h) el=v; }); if(!el) el=views[0];
-    views.forEach(function(v){ v.hidden=v!==el; }); window.scrollTo({top:0,left:0,behavior:"instant"}); }
+    views.forEach(function(v){ v.hidden=v!==el; }); window.scrollTo({top:0,left:0,behavior:"instant"}); if(window.BJMO) BJMO.mountMotions(el,{facts:BJMO_FACTS}); }
   addEventListener("hashchange",show); show();
   $$(".rv-tabs [data-for]").forEach(function(b){ b.addEventListener("click",function(){ tab=b.dataset.for;
     $$(".rv-tabs [data-for]").forEach(function(x){ x.setAttribute("aria-selected",x===b?"true":"false"); }); filter(); }); });

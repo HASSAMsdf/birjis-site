@@ -60,6 +60,8 @@ step pool    40 'node tests/cessna_lessons_test.js'   # every library lesson rew
 step pool     1 'node tools/legacy/lessons_en.mjs --check'   # every text of a rewritten library lesson has its English (content/legacy/lessons-en.d), and no pair is of a text that has gone
 step pool    25 'node tests/hidden_lessons_test.js'   # the library lessons about other aircraft are hidden by a mark: none deleted or moved, in no list, count, search, quiz, plan or answer, the saved progress kept
 step pool    75 'node tests/one_aircraft_test.js'   # the site shows the Cessna 172 alone and speaks to aviation students (src/js/000-visible.js): no airliner in any tab, page, search, counter, old link or old saved state
+step pool     8 'node --test tests/motion_scenes.test.mjs'   # the lessons' motions (tools/SPEC.md) without a browser: the same place on the slider always gives the same picture, labels in both languages
+step pool   120 'node tests/motion_test.js'   # the same in a browser: the six lessons on a phone and a desktop, drag, play, steps, keys, reduced motion, the lessons copy
 step pool   300 'node tests/c172_labs_test.js'   # the labs of the 200 Cessna lessons: the files, the contract, each lesson's lab drawn in Arabic and in English
 step pool    90 'node tests/ai_test.js'
 step pool   200 'node tests/fly_c172_d8_test.js'   # the Cessna's flight companions: missions («الثلاث» unchanged + «اهبط بالسيسنا»), texts, ATC, over-G, piston sound, ar and en

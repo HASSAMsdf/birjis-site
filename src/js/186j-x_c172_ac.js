@@ -376,7 +376,8 @@ function c7EnObj(o){
   for(const k of Object.keys(o)){ if(C7_ENSKIP[k]||/_en$/.test(k)) continue; const v=o[k], e=o[c7EnKey(k)];
     if(typeof v==="string"){ if(!C7_ARX.test(v)) continue; if(typeof e!=="string"||!e.trim()) return null; r[k]=e; }
     else if(Array.isArray(v)&&v.length&&v.every(x=>typeof x==="string")){ if(!v.some(x=>C7_ARX.test(x))) continue;
-      if(!Array.isArray(e)||e.length!==v.length||e.some(x=>typeof x!=="string"||!x.trim())) return null; r[k]=e.slice(); } }
+      if(!Array.isArray(e)||e.length!==v.length||e.some(x=>typeof x!=="string"||!x.trim())) return null; r[k]=e.slice(); }
+    else if(Array.isArray(v)&&v.length&&v.every(x=>x&&typeof x==="object")){ const q=v.map(c7EnObj); if(q.some(x=>!x)) return null; r[k]=q; } }   /* a motion's steps: each its own text and English */
   return r;
 }
 /* AMENDMENTS B1 in the app: a number shown to the student comes from a VERIFIED fact. The card's text (from /api/part/1, or the

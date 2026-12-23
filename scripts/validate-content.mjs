@@ -13,6 +13,7 @@
 // --en-required or EN_REQUIRED=1 (a missing English text is an error)
 import fs from "node:fs"; import path from "node:path"; import { execFileSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
+import { BLOCKS } from "../site/v2/render.mjs"; import { SCENES } from "../site/v2/motion/scenes/index.js";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}`));
 const PARTIAL = !!arg("partial"), ONLY = (arg("only")?.split("=")[1] || "").split(",").filter(Boolean), WARN = !!arg("warn");
@@ -72,7 +73,7 @@ const ALLOW = [/فحص(?:ي)?\s(?:ال)?100\s?ساعة/g, /100[\-\s]hour/gi, /\b
 const plain = (s) => { let t = s.replace(/\{\{fact:[^}]+\}\}/g, " FACT ").replace(/\{\{v:[^}]+\}\}/g, " VALUE "); for (const T of TITLES) t = t.split(T).join(" TITLE "); for (const r of ALLOW) t = t.replace(r, " OK "); return t; };
 const PN = /\bP\/N\b|\b\d{7}-\d{1,3}\b|\b0\d{6}\b/;
 function texts(o, out = [], key = "") {
-  if (typeof o === "string") { if (!/^(id|track|module|status|updated|type|tone|diagram|panel|mode|level|reviewed_by|loc)$/.test(key)) out.push([key, o]); }
+  if (typeof o === "string") { if (!/^(id|track|module|status|updated|type|tone|diagram|panel|mode|level|reviewed_by|loc|scene|kind)$/.test(key)) out.push([key, o]); }
   else if (Array.isArray(o)) o.forEach((x) => texts(x, out, key)); else if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) if (!/^(title_ar|title_en|name_ar|name_en|sources|facts_used|key_terms|parts|cockpit|hotspots|related|lessons|mesh_nodes|ata|acs|camera|explode|id)$/.test(k)) texts(v, out, k);
   return out;
 }
@@ -164,6 +165,24 @@ function enParity(doc, where, { err: E = err, warn: W = warn, required = EN_REQU
     err("validate-content self-test", "the English check must refuse a cited fact whose value or unit is Arabic words, and accept it with value_en / unit_en"); }
 if (fs.existsSync(ckFile) && !ONLY.length) for (const h of rd("content/c172/cockpit.json").hotspots) enParity(h, `c172/cockpit.json ${h.id}`);
 
+// ---- motion blocks (tools/SPEC.md): the scene exists and is of the block's kind, the steps rise from 0, one motion a lesson, short steps;
+// and no block of a type render.mjs does not know (it would vanish from the page without a word)
+function motionErrors(body, scenes = SCENES) {
+  const out = [], M = body.filter((b) => b.type === "motion");
+  for (const b of body) if (!BLOCKS.includes(b.type)) out.push(`block type ${b.type} is unknown to site/v2/render.mjs: it would not be shown`);
+  if (M.length > 1) out.push(`${M.length} motion blocks (one at most)`);
+  for (const b of M) { const s = scenes[b.scene], at = (b.steps || []).map((x) => x.at);
+    if (!s) out.push(`motion: unknown scene ${b.scene} (site/v2/motion/scenes)`); else if (s.kind !== b.kind) out.push(`motion: scene ${b.scene} is ${s.kind}, the block says ${b.kind}`);
+    if (at[0] !== 0 || at.some((x, i) => i && !(x > at[i - 1]))) out.push(`motion: steps must rise from 0 (${at.join(", ")})`);
+    for (const x of b.steps || []) if (words(x.text) > 40) out.push(`motion: a step has ${words(x.text)} words (40 at most): «${x.text.slice(0, 40)}»`);
+    if (s) for (const k of s.facts || []) if (!FK.has(k)) out.push(`motion: scene ${b.scene} draws an unknown fact ${k}`); }
+  return out;
+}
+{ const S = { a_b: { kind: "flow", facts: [] } }, st = (...a) => a.map((at) => ({ at, text: "نص الخطوة" })), T = (b, re, what) => { const m = motionErrors(b, S); if (re ? !m.some((x) => re.test(x)) : m.length) err("validate-content self-test", `the motion check: ${what}`); };
+  const g = { type: "motion", scene: "a_b", kind: "flow", steps: st(0, 0.3, 0.6) };
+  T([g], null, "flagged a good block"); T([{ ...g, scene: "zzz" }], /unknown scene/, "missed an unknown scene"); T([{ ...g, kind: "model" }], /the block says/, "missed a wrong kind"); T([{ ...g, steps: st(0, 0.6, 0.3) }], /must rise/, "missed steps out of order");
+  T([g, g], /one at most/, "missed a second motion"); T([{ type: "zoom" }], /unknown to/, "missed an unknown block type"); }
+
 // ---- lessons
 const vl = schema("lesson"); const counts = { engineer: 0, pilot: 0, parts: 0 };
 for (const track of ["engineer", "pilot"]) {
@@ -179,12 +198,13 @@ for (const track of ["engineer", "pilot"]) {
     if (track === "engineer" && !(L.ata || []).length) err(where, "engineer lessons need ata[]"); if (track === "pilot" && !("acs" in L)) err(where, "pilot lessons need acs[]");
     common(L, where); claimRules(L, where, warn, err); enParity(L, where);
     if (!(L.sources || []).some((s) => SID.get(s.id)?.license === "us-gov-public-domain")) err(where, "needs at least one U.S.-government public source");
-    const arBody = texts(L.body).filter(([k]) => !k.endsWith("_en")).map((x) => x[1]).join(" ");   // the Arabic body (its English is not counted)
+    const arBody = texts(L.body.filter((b) => b.type !== "motion")).filter(([k]) => !k.endsWith("_en")).map((x) => x[1]).join(" ");   // the Arabic body (its English is not counted)
     const bodyWords = words(arBody); if (bodyWords < 500 || bodyWords > 1000) err(where, `body has ${bodyWords} words (500–1000)`);
     for (const t of L.key_terms || []) if (!GID.has(t)) err(where, `key_terms: unknown glossary term ${t}`);
     for (const p of [...(L.parts || []), ...L.body.filter((b) => b.type === "show3d").flatMap((b) => b.parts)]) if (!PID.has(p)) err(where, `unknown part ${p}`);
     for (const h of [...(L.cockpit || []), ...L.body.filter((b) => b.type === "cockpit").flatMap((b) => b.hotspots)]) if (!CK.has(h)) err(where, `unknown cockpit hotspot ${h}`);
     for (const b of L.body) if (b.type === "diagram" && !DIAG.has(b.diagram)) err(where, `unknown diagram ${b.diagram}`);
+    for (const m of motionErrors(L.body)) err(where, m);
     if (L.summary_ar.length > 300) err(where, "summary_ar longer than 300 characters");
     for (const q of L.quiz) if (new Set(q.choices_ar).size !== 4) err(where, `quiz «${q.q_ar.slice(0, 30)}»: choices must differ`);
     const nrFacts = [...texts(L).join(" ").matchAll(/\{\{fact:([^}]+)\}\}/g)].map((m) => FK.get(m[1])).filter((f) => f && f.status === "needs_review");

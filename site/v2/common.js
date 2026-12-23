@@ -75,7 +75,7 @@ async function lessonPage(el) {
   let r; try { r = await api(`/api/lesson/${sec}/${encodeURIComponent(id)}`); } catch { r = { st: 0 }; }
   if (r.st === 200) {
     const ctx = { facts: r.j.facts, glossary: r.j.glossary, sources: window.BIRJIS_SOURCES || {}, diagrams: new Set(window.BIRJIS_DIAGRAMS || []), asset: window.BIRJIS_ASSET || "", partName: (p) => (window.BIRJIS_PARTS || {})[p] };
-    out.innerHTML = lessonBody(r.j.lesson, ctx); bindQuiz(out, id); if (r.j.draft) $("#draftBadge")?.removeAttribute("hidden"); return;
+    out.innerHTML = lessonBody(r.j.lesson, ctx); bindQuiz(out, id); if ($("figure[data-motion]", out)) import("./motion/page.js").then((m) => m.mountMotions(out, { facts: r.j.facts })).catch(() => {}); if (r.j.draft) $("#draftBadge")?.removeAttribute("hidden"); return;
   }
   out.innerHTML = r.st === 401 || r.st === 402 ? codeCard("هذا الدرس يحتاج كود تفعيل", `كود قسم ${SEC_NAMES[sec]} يفتح كل دروس القسم وبطاقات قطعه واختباراته.`, r.st === 402)
     : r.st === 404 ? `<div class="locked"><div class="lk" aria-hidden="true">✎</div><h2>الدرس قيد المراجعة</h2><p class="muted">سيُنشر بعد أن يراجعه مهندس أو طيار مؤهل.</p></div>`

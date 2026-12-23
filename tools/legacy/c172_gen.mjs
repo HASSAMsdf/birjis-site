@@ -43,6 +43,7 @@
 //                     cable run apart, a bent run cut into straighter lengths, overlapping solids joined), largest first
 //          No glossary: content/glossary.json is not published on the website (no file, page or bundle of dist/site holds it), so the
 //          lesson's terms come with the lesson (content.mjs already returns them; the review payload carries them in C5).
+//   motion src/js/186q-x_c172_motion.gen.js  C7MO: the lessons' motion player and its scenes (site/v2/motion/, tools/SPEC.md)
 //   cockpit src/js/186i-x_c172_ck.gen.js  BIRJIS_CK172 = {mount(host, opts)}: the /c172/cockpit/ page's own cockpit (site/v2/cockpit/
 //          embed.js mountCockpit, with instruments.js and content/c172/cockpit.json) for the app's Cockpit tab (186k-x_c172_cockpit.js).
 //          mount attaches an open shadow root to host (the app's .card, .tabs and .hs rules would break the panel in the light DOM) and
@@ -138,6 +139,9 @@ async function iife(globalName, contents, plugins = []) {
 }
 const header = (target, from, what) => `/* ---------- Cessna 172: ${what} (GENERATED, do not edit) ----------\n   Made by tools/legacy/c172_gen.mjs --target ${target} from ${from}. After editing that, run: node tools/legacy/c172_gen.mjs\n   (check.sh runs it with --check; tests/c172_gen_test.mjs checks the result). */\n`;
 
+// the lessons' motion player and its scenes (tools/SPEC.md): C7MO = {mount, mountAll, sweep, SCENES}. A 3D scene gets the app's own THREE (r128) as an argument
+const motionCode = async () => header("motion", "site/v2/motion (player.js, kit.js, scenes/)", "the lessons' motion player and its scenes (C7MO)")
+  + await iife("C7MO", 'export { mount, mountAll, sweep } from "./site/v2/motion/player.js"; export { SCENES } from "./site/v2/motion/scenes/index.js";', [viewerValues()]);
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
   + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128, viewerValues()]);
 
@@ -755,6 +759,7 @@ export const TARGETS = {
   model: { file: "src/js/186g-x_c172_model.gen.js", build: modelCode },
   data: { file: "src/js/186h-x_c172_data.gen.js", build: dataCode },
   cockpit: { file: "src/js/186i-x_c172_ck.gen.js", build: cockpitCode, check: cockpitCheck },
+  motion: { file: "src/js/186q-x_c172_motion.gen.js", build: motionCode },
   flight: { file: "src/js/161b-x_fly_c172.gen.js", build: flightCode },
 };
 
