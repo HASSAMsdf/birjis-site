@@ -434,6 +434,433 @@
     "الحمل الطبيعي على عجلة الأنف تقريباً:",
     "الأقل يضعف التوجيه على الأرض، والأكثر يصعّب رفع الأنف."
    ]
+  },
+  "rds:5": {
+   "en": [
+    [
+     "منظر علوي للسيسنا بمساحات الجناح والذيل وذراع الذيل، ومقياسان لمعامل حجم الذيل الأفقي والعمودي وعليهما علامة السيسنا 172S",
+     "Top view of the Cessna with its wing and tail areas and the tail arm, and two gauges for the horizontal and vertical tail volume coefficients with the Cessna 172S marked on both"
+    ],
+    [
+     "الطائرات المتشابهة لها معاملات متقاربة، لذلك يبدأ المصمم من معامل طائرة تشبه طائرته. للسيسنا 172S يطلع الأفقي حوالي 0.67 والعمودي حوالي 0.04 (أبعاد ذيلها مقاسة من الرسم، فهي تقريبية). والذيل الأبعد (ذراع أطول) يكفيه مساحة أصغر.",
+     "Similar aircraft have similar coefficients, so the designer starts from the coefficient of an aircraft like the one being designed. For the Cessna 172S the horizontal one comes out at about 0.67 and the vertical one at about 0.04 (its tail was measured on the drawing, so they are approximate). A tail further back (a longer arm) can be smaller."
+    ],
+    [
+     "السيسنا 172S (تقريبي)",
+     "Cessna 172S (approximate)"
+    ],
+    [
+     "ذيل أبعد وأصغر",
+     "Smaller tail, further back"
+    ],
+    [
+     "ذيل صغير",
+     "Small tail"
+    ],
+    [
+     "العلامة: السيسنا 172S",
+     "Mark: Cessna 172S"
+    ],
+    [
+     "مساحة الأفقي لمعامل السيسنا 0.67",
+     "Horizontal area for the Cessna's 0.67"
+    ],
+    [
+     "مساحة العمودي لمعامل السيسنا 0.04",
+     "Vertical area for the Cessna's 0.04"
+    ],
+    [
+     "المعامل نقطة بداية فقط؛ بعده تأتي حسابات الاستقرار والتحكم الدقيقة. وأبعاد ذيل السيسنا هنا مقاسة من رسمها، فلا تأخذها كأرقام رسمية.",
+     "The coefficient is only a starting point; the detailed stability and control calculations come after it. The tail dimensions of the Cessna here are measured on its drawing, so do not take them as official figures."
+    ],
+    [
+     "ذراع الذيل يُقاس من الجناح، لكن قدرة الذيل الفعلية على إرجاع الأنف تنقص كلما رجع مركز الثقل للخلف. لهذا بدليل السيسنا حد خلفي: 47.3 إنش خلف نقطة الإسناد.",
+     "The tail arm is measured from the wing, but the tail's real power to bring the nose back falls as the centre of gravity moves aft. That is why the Cessna's manual has an aft limit: 47.3 inches behind the datum."
+    ]
+   ],
+   "old": [
+    "الطائرات المتشابهة لها معاملات متقاربة، لذلك يبدأ المصمم من القيمة المعتادة لنوع الطائرة. لطائرات النقل النفاثة يكون الأفقي غالباً بين 0.8 و1.2 والعمودي بين 0.06 و0.11 تقريباً. والذيل الأبعد (ذراع أطول) يكفيه مساحة أصغر.",
+    "المعامل نقطة بداية فقط؛ بعده تأتي حسابات الاستقرار والتحكم الدقيقة. معاملات A380 هنا أقل من المعتاد، وهذا متوقع مع التحكم الإلكتروني.",
+    "الطائرات ذات التحكم الإلكتروني (Fly-by-wire) قد تقبل ذيلاً أصغر من المعتاد لأن الحاسوب يساعد في الاستقرار، فتوفّر وزناً وسحباً."
+   ]
+  },
+  "rds:7": {
+   "en": [
+    [
+     "السيسنا وأمام مروحتها سهم دفع يقصر مع الارتفاع والسرعة، وشريطان لكثافة الهواء وقدرة المحرك، ومنحنيات الدفع مع السرعة لثلاثة ارتفاعات",
+     "The Cessna with a thrust arrow ahead of its propeller that shortens with altitude and speed, two bars for air density and engine power, and curves of thrust against speed for three altitudes"
+    ],
+    [
+     "قدرة 180 حصاناً المكتوبة لمحرك السيسنا 172S هي بـ2,700 دورة بالدقيقة وبهواء سطح البحر. محركها يتنفس الهواء مباشرة بلا شاحن، فكلما ارتفعت صار الهواء أخف ودخل الأسطوانات هواء أقل، فتقل القدرة ويقل معها الدفع.",
+     "The 180 horsepower quoted for the engine of the Cessna 172S is at 2,700 RPM in sea-level air. Its engine breathes the air directly, without a supercharger, so the higher you climb the thinner the air and the less of it enters the cylinders; power falls and thrust falls with it."
+    ],
+    [
+     "والسرعة تقلل الدفع أيضاً. الدفع يأتي من تسريع الهواء للخلف، وكلما طارت الطائرة أسرع وصل الهواء إلى المروحة وهو سريع أصلاً، فتزيده المروحة سرعة أقل. لذلك أقوى دفع يكون والطائرة واقفة ببداية المدرج، وأقل فائض يكون عند الصعود بالارتفاع العالي.",
+     "Speed reduces thrust too. Thrust comes from accelerating air backwards, and the faster the aircraft flies, the faster the air already is when it reaches the propeller, so the propeller adds less speed to it. That is why thrust is strongest when the aircraft stands at the start of the runway, and the margin is smallest when climbing at high altitude."
+    ],
+    [
+     "الحرارة فوق القياسية",
+     "Temperature above standard"
+    ],
+    [
+     "واقفة ببداية المدرج",
+     "Standing at the start of the runway"
+    ],
+    [
+     "صعود من سطح البحر",
+     "Climb from sea level"
+    ],
+    [
+     "تطواف على 8,000 قدم",
+     "Cruise at 8,000 ft"
+    ],
+    [
+     "قرب سقف الخدمة",
+     "Near the service ceiling"
+    ],
+    [
+     "وهي واقفة على الأرض",
+     "Standing on the ground"
+    ],
+    [
+     "قدرة المحرك (تقريباً)",
+     "Engine power (approx.)"
+    ],
+    [
+     "الدفع المتاح (تقديري)",
+     "Available thrust (estimate)"
+    ],
+    [
+     "نسبته إلى الدفع وهي واقفة",
+     "Share of the standing thrust"
+    ],
+    [
+     "معدل الصعود الممكن (تقديري)",
+     "Possible rate of climb (estimate)"
+    ],
+    [
+     "أبطأ من سرعة الانهيار",
+     "Slower than the stall speed"
+    ],
+    [
+     "الدفع لا يكفي لطيران مستوٍ",
+     "Not enough thrust for level flight"
+    ],
+    [
+     "معدل الصعود = (T − D)·V / W",
+     "Rate of climb = (T − D)·V / W"
+    ],
+    [
+     "المنحنيات تقدير: ضبطناها حتى يطلع معدل الصعود وأقصى سرعة قريبين من جداول الدليل (730 قدماً بالدقيقة عند سطح البحر، وحوالي 315 على 10,000 قدم). رقم الدفع والطائرة واقفة ما موجود بالدليل، فلا تأخذه كرقم رسمي.",
+     "The curves are an estimate: we adjusted them until the rate of climb and the top speed came close to the tables of the manual (730 feet per minute at sea level, and about 315 at 10,000 ft). The thrust with the aircraft standing is not in the manual, so do not take it as an official figure."
+    ],
+    [
+     "جدول التطواف يقول نفس الشي: بـ2,700 دورة يبقى حوالي 77% من القدرة على 8,000 قدم، وحوالي 72% على 10,000 قدم.",
+     "The cruise table says the same: at 2,700 RPM about 77% of the power is left at 8,000 ft, and about 72% at 10,000 ft."
+    ],
+    [
+     "اليوم الحار يشبه الارتفاع: الهواء أخف، فالدفع أقل والإقلاع أطول. جرّب زر «يوم حار».",
+     "A hot day is like altitude: the air is thinner, so there is less thrust and a longer takeoff. Try the “Hot day” button."
+    ],
+    [
+     "مروحة السيسنا خطوتها ثابتة، فكفاءتها تتغير مع السرعة. الحساب هنا بخانق مفتوح بالكامل دائماً.",
+     "The Cessna's propeller has a fixed pitch, so its efficiency changes with speed. The calculation here is always at full throttle."
+    ],
+    [
+     "هواء أخف يعني احتراقاً أقل بكل دورة، فتقل قدرة المحرك ومعها دفع المروحة.",
+     "Thinner air means less combustion in every revolution, so the engine's power falls and the propeller's thrust with it."
+    ],
+    [
+     "السيسنا تتسارع على المدرج والخانق مفتوح بالكامل. دفع المروحة:",
+     "The Cessna is accelerating on the runway at full throttle. The propeller's thrust:"
+    ],
+    [
+     "يقل مع زيادة السرعة",
+     "Falls as the speed rises"
+    ],
+    [
+     "يزيد مع زيادة السرعة",
+     "Rises as the speed rises"
+    ],
+    [
+     "الهواء يصل إلى المروحة أسرع، فتقل الزيادة التي تعطيها المروحة لسرعته، ويقل الدفع.",
+     "The air reaches the propeller faster, so the propeller adds less speed to it, and the thrust falls."
+    ],
+    [
+     "اعرض المروحة والمحرك",
+     "Show the propeller and the engine"
+    ]
+   ],
+   "pat": [
+    [
+     "قدرة المحرك ≈ {0} hp",
+     "Engine power ≈ {0} hp"
+    ]
+   ],
+   "old": [
+    "الدفع المكتوب في مواصفات المحرك هو دفعه ثابتاً على الأرض. في الجو يقل كثيراً: الهواء أخف فيدخل المحرك كتلة أقل، والسرعة تقلل الفرق بين سرعة العادم وسرعة الطيران.",
+    "المحرك ذو نسبة التجاوز العالية يخسر دفعاً أكثر مع السرعة. لذلك قد يكون الشرط الأصعب على المصمم هو الدفع في الطيران أو الصعود عند الارتفاع العالي، لا الإقلاع.",
+    "هذا نموذج تقريبي للتصميم الأولي؛ منحنيات المحرك الحقيقية من الشركة المصنعة وتعتمد على الحرارة أيضاً.",
+    "في الطيران على 35000 قدم يكون الدفع المتاح من محرك 737 حوالي خُمس دفع الإقلاع.",
+    "الدفع يتناسب مع كتلة الهواء المار.",
+    "المحرك ذو نسبة التجاوز العالية مع زيادة السرعة:",
+    "يخسر دفعاً أكثر نسبياً",
+    "يخسر أقل",
+    "سرعة عادمه منخفضة فيقترب الفرق Ve − V₀ من الصفر أسرع.",
+    "c يزيد مع نسبة التجاوز (هنا 0.15 + 0.05·BPR)"
+   ]
+  },
+  "rds:8": {
+   "en": [
+    [
+     "عمود يبين الوزن الفارغ والحمولة والوقود مقارنة بأقصى وزن إقلاع للسيسنا، ومخطط الحمولة مقابل المدى",
+     "A column showing the empty weight, payload and fuel against the Cessna's maximum takeoff weight, and the diagram of payload against range"
+    ],
+    [
+     "لا تستطيع السيسنا 172S أن تحمل أربعة أشخاص وأمتعة وخزانات مليانة معاً، لأن المجموع يتجاوز أقصى وزن إقلاع (2,550 رطلاً). مخطط الحمولة والمدى يبين الممكن: إذا زدت الحمولة لازم تنقص الوقود كيلوغراماً مقابل كل كيلوغرام، فيقصر المدى.",
+     "The Cessna 172S cannot carry four people, baggage and full tanks together, because the total exceeds the maximum takeoff weight (2,550 lb). The payload–range diagram shows what is possible: if you add payload you must take off fuel, one kilogram for each kilogram, and the range gets shorter."
+    ],
+    [
+     "الوزن الفارغ 1,663 رطلاً، ووقود الخزانات المليانة 53 غالوناً صالحة للاستعمال، يعني حوالي 318 رطلاً. يبقى للطيار والركاب والأمتعة حوالي 569 رطلاً (258 كغم). وإذا كانت الحمولة أقل من هذا فالخزانات مليانة أصلاً، والطائرة الأخف تطير أبعد قليلاً فقط. هذا الحساب يعمله الطيار قبل كل رحلة.",
+     "The empty weight is 1,663 lb, and full tanks hold 53 usable gallons, about 318 lb. About 569 lb (258 kg) is left for the pilot, passengers and baggage. If the payload is less than that the tanks are already full, and the lighter aircraft flies only a little further. The pilot does this calculation before every flight."
+    ],
+    [
+     "سرعة التطواف الحقيقية على 8,000 قدم",
+     "True cruise speed at 8,000 ft"
+    ],
+    [
+     "وقود الاحتياط",
+     "Reserve fuel"
+    ],
+    [
+     "الطيار وحده",
+     "The pilot alone"
+    ],
+    [
+     "ثلاثة أشخاص و27 كغم أمتعة",
+     "Three people and 27 kg of baggage"
+    ],
+    [
+     "أربعة أشخاص بلا أمتعة",
+     "Four people, no baggage"
+    ],
+    [
+     "أربعة أشخاص و50 كغم أمتعة",
+     "Four people and 50 kg of baggage"
+    ],
+    [
+     "تطواف أبطأ",
+     "Slower cruise"
+    ],
+    [
+     "الحمولة kg",
+     "Payload kg"
+    ],
+    [
+     "الوقود لا يكفي حتى للاحتياط",
+     "Not even enough fuel for the reserve"
+    ],
+    [
+     "أبعد مدى (الطيار وحده)",
+     "Longest range (pilot alone)"
+    ],
+    [
+     "R = (η / (c g)) (L/D) ln(W₀/W₁) − الاحتياط",
+     "R = (η / (c g)) (L/D) ln(W₀/W₁) − reserve"
+    ],
+    [
+     "الوقود = min(سعة الخزانات ، الحمل المفيد − الحمولة)",
+     "Fuel = min(tank capacity , useful load − payload)"
+    ],
+    [
+     "الحمل المفيد = 895 lb = 406 kg",
+     "Useful load = 895 lb = 406 kg"
+    ],
+    [
+     "المدى تقديري: من معادلة بريغيه للمروحة، وأخذنا الاستهلاك من جدول التطواف وكفاءة مروحة 0.8. الدليل يعطي حوالي 518 ميلاً بحرياً بالخزانات المليانة مع احتياط 45 دقيقة، والمختبر قريب منه.",
+     "The range is an estimate: it comes from the Breguet equation for a propeller, with the fuel consumption taken from the cruise table and a propeller efficiency of 0.8. The manual gives about 518 nautical miles with full tanks and a 45-minute reserve, and the lab is close to it."
+    ],
+    [
+     "الشخص محسوب 77 كغم (170 رطلاً) مثل مثال التحميل بالدليل. الأوزان الحقيقية تختلف، فاحسبها كل مرة.",
+     "Each person is counted as 77 kg (170 lb), as in the manual's loading example. Real weights differ, so work them out every time."
+    ],
+    [
+     "ثلاثة حدود تراقبها معاً: أقصى وزن إقلاع، وحد الأمتعة 120 رطلاً (54 كغم)، ومركز الثقل. الدرس هنا يحسب الوزن فقط.",
+     "Watch three limits together: maximum takeoff weight, the baggage limit of 120 lb (54 kg), and the centre of gravity. This lesson calculates weight only."
+    ],
+    [
+     "الوقود = أقصى وزن − الوزن الفارغ − الحمولة. مع أربعة أشخاص وأمتعة يبقى للوقود أقل بكثير من سعة الخزانات.",
+     "Fuel = maximum weight − empty weight − payload. With four people and baggage, much less than the tanks' capacity is left for fuel."
+    ],
+    [
+     "اعرض خزان الوقود",
+     "Show the fuel tank"
+    ]
+   ],
+   "old": [
+    "لا تستطيع الطائرة أن تحمل أقصى حمولة وأقصى وقود معاً، لأن المجموع يتجاوز أقصى وزن إقلاع. مخطط الحمولة والمدى يبين ما الممكن: بأقصى حمولة يمتلئ ما تبقى من الوزن بالوقود، وبعد ذلك كل طن وقود إضافي يعني طن حمولة أقل.",
+    "عند امتلاء الخزانات لا يمكن زيادة الوقود، فإذا قللنا الحمولة تخف الطائرة وتطير أبعد قليلاً فقط. هذا المخطط هو أول ما تنظر إليه شركة الطيران عند اختيار طائرة لخط معين.",
+    "الأوزان من الأرقام المنشورة تقريباً، والمدى من معادلة بريغيه بلا حساب الصعود والهبوط، فهو أعلى قليلاً من الواقع.",
+    "الراكب محسوب 100 كغم مع أمتعته.",
+    "الوقود = MTOW − MZFW، وغالباً أقل من سعة الخزانات.",
+    "الوقود = min(سعة الخزانات ، MTOW − OEW − الحمولة)",
+    "10% من الوقود احتياطي في هذا الحساب"
+   ]
+  },
+  "rds:10": {
+   "en": [
+    [
+     "منظر علوي لنصف جناح بين صاريتيه صندوق فاتح وجزء ملوّن بحجم خزان السيسنا، ومنحنى حجم الصندوق مع نسبة سماكة الجذر",
+     "Top view of half a wing with a light box between its two spars and a solid part the size of the Cessna's tank, and the curve of the box volume against root thickness ratio"
+    ],
+    [
+     "وقود السيسنا 172S كله في الأجنحة: خزان داخل كل جناح قرب الجسم، بين الصاري الأمامي والصاري الخلفي. والفراغ بين الصاريين يتناسب مع مساحة الجناح ووتره وسماكته، لذلك الجناح الأسمك والأعرض وتراً يتسع لوقود أكثر.",
+     "All the fuel of the Cessna 172S is in its wings: a tank inside each wing near the fuselage, between the front spar and the rear spar. The space between the spars grows with the wing's area, chord and thickness, so a thicker wing with a longer chord holds more fuel."
+    ],
+    [
+     "يقدّر المصمم الحجم بمعادلة بسيطة، ثم يتأكد أنه يكفي للمدى المطلوب. إذا لم يكفِ يضيف خزاناً في الجسم أو يعيد التفكير في الجناح. بالسيسنا الفراغ أكبر بكثير من الحاجة: المعادلة تعطي حوالي 310 غالونات للصندوق كله، والخزانان الحقيقيان 56 غالوناً فقط.",
+     "The designer estimates the volume with a simple equation, then checks that it is enough for the required range. If not, a tank is added in the fuselage or the wing is reconsidered. On the Cessna the space is much larger than needed: the equation gives about 310 gallons for the whole box, while the two real tanks hold only 56 gallons."
+    ],
+    [
+     "السيسنا 172S (تقريبي)",
+     "Cessna 172S (approximate)"
+    ],
+    [
+     "جناح رقيق",
+     "Thin wing"
+    ],
+    [
+     "جناح أصغر وأرفع",
+     "Smaller, thinner wing"
+    ],
+    [
+     "خزانا السيسنا: 56 gal",
+     "The Cessna's tanks: 56 gal"
+    ],
+    [
+     "حجم الصندوق (الجناحان)",
+     "Box volume (both wings)"
+    ],
+    [
+     "وقود يملأ الصندوق (0.72 kg/L)",
+     "Fuel to fill the box (0.72 kg/L)"
+    ],
+    [
+     "خزانا السيسنا الحقيقيان",
+     "The Cessna's real tanks"
+    ],
+    [
+     "حصتهما من الصندوق",
+     "Their share of the box"
+    ],
+    [
+     "المعادلة تقديرية وتحسب الصندوق كله من الجذر إلى الطرف. الخزان الحقيقي يأخذ الجزء الداخلي فقط. الجزء الغامق بالرسم يبين حصة 56 غالوناً من الحجم، لا حدود الخزان الدقيقة.",
+     "The equation is an estimate and counts the whole box from root to tip. The real tank takes only the inner part. The solid part of the drawing shows the share of 56 gallons in the volume, not the exact limits of the tank."
+    ],
+    [
+     "كل خزان بالسيسنا 28 غالوناً، والصالح للاستعمال من الاثنين 53 غالوناً. والجناح فوق الجسم، فينزل الوقود إلى صمام الاختيار بالجاذبية.",
+     "Each of the Cessna's tanks holds 28 gallons, and 53 gallons of the two are usable. The wing is above the cabin, so the fuel flows down to the selector valve by gravity."
+    ],
+    [
+     "ليش ما يملؤون الصندوق كله؟ لأن وزن الوقود يأكل من الحمولة: 53 غالوناً تزن حوالي 318 رطلاً، وهي أكثر من ثلث الحمل المفيد (895 رطلاً).",
+     "Why not fill the whole box? Because the weight of the fuel eats into the payload: 53 gallons weigh about 318 lb, more than a third of the useful load (895 lb)."
+    ],
+    [
+     "اعرض خزان الوقود",
+     "Show the fuel tank"
+    ]
+   ],
+   "pat": [
+    [
+     "الصندوق كله ≈ {0} gal",
+     "Whole box ≈ {0} gal"
+    ]
+   ],
+   "old": [
+    "معظم وقود الطائرات النفاثة في الأجنحة، داخل الصندوق بين الصاري الأمامي والخلفي. حجم هذا الصندوق يتناسب مع مساحة الجناح ووتره وسماكته، لذلك الجناح الأسمك والأعرض وتراً يتسع لوقود أكثر.",
+    "يقدّر المصمم الحجم بمعادلة بسيطة، ثم يتأكد أنه يكفي للمدى المطلوب. إذا لم يكفِ يضيف خزاناً في الجسم أو يعيد التفكير في الجناح.",
+    "المعادلة تقديرية وتشمل الصندوق بين الصاريين تقريباً؛ الحجم القابل للاستخدام أقل قليلاً.",
+    "737-800 تحمل نحو 26 ألف لتر، جزء منها في خزان مركزي داخل صندوق الجناح المار عبر الجسم."
+   ]
+  },
+  "rds:12": {
+   "en": [
+    [
+     "ثلاثة مواقف بعروض مختلفة حسب رمز الحرف وفيها طائرة بشكل السيسنا بحجم الباع المختار، ومنحنى السحب المستحث مع الباع",
+     "Three parking stands of different widths by code letter, with an aircraft shaped like the Cessna drawn at the chosen span, and the curve of induced drag against span"
+    ],
+    [
+     "الباع الأكبر يقلل السحب المستحث ويوفر الوقود، لكن المطارات تصمم ممراتها ومواقفها حسب رمز يعتمد على الباع: الرمز A للباع الأقل من 15 م، وB من 15 إلى أقل من 24 م، وC من 24 إلى أقل من 36 م، وبعدها D وE وF للطائرات الأكبر.",
+     "A larger span reduces induced drag and saves fuel, but airports design their taxiways and stands by a code that depends on span: code A for spans under 15 m, B from 15 to under 24 m, C from 24 to under 36 m, and then D, E and F for larger aircraft."
+    ],
+    [
+     "السيسنا 172S باعها 11 م، يعني ضمن الرمز A، فتكفيها أصغر المواقف والممرات. ولو زاد المصمم الباع كثيراً يقل السحب المستحث، لكن الطائرة تنتقل إلى رمز أكبر ولا تدخل المواقف الصغيرة. لذلك يحاول المصممون أن يبقوا تحت حد الرمز.",
+     "The Cessna 172S has a span of 11 m, so it is in code A, and the smallest stands and taxiways are enough for it. If the designer made the span much longer the induced drag would fall, but the aircraft would move to a larger code and would not fit the small stands. So designers try to stay under the limit of a code."
+    ],
+    [
+     "تحت حد الرمز A مباشرة",
+     "Just under the code A limit"
+    ],
+    [
+     "ضعف باع السيسنا",
+     "Twice the Cessna's span"
+    ],
+    [
+     "تحت حد الرمز C مباشرة",
+     "Just under the code C limit"
+    ],
+    [
+     "مجال الباع لهذا الرمز",
+     "Span range for this code"
+    ],
+    [
+     "السحب المستحث مقارنة بباع 11 م (نفس الرفع)",
+     "Induced drag compared with an 11 m span (same lift)"
+    ],
+    [
+     "بالواقع الباع الأطول له ثمن ثانٍ: جناح أثقل، ومكان أكبر بالهنجر. لهذا الطائرات الصغيرة لا تطوّل أجنحتها بلا حساب.",
+     "In reality a longer span has a second price: a heavier wing and more room in the hangar. So small aircraft do not get longer wings without a good reason."
+    ],
+    [
+     "الرمز فكرته بسيطة: كل المطارات تقيس بنفس الطريقة، فتعرف من الحرف إذا كان الممر والموقف يتسعان لطائرتك. لكن الطيار يبقى ينتبه لأطراف جناحه بنفسه.",
+     "The idea of the code is simple: every airport measures in the same way, so the letter tells you whether a taxiway or a stand is wide enough for your aircraft. The pilot must still watch the wing tips."
+    ],
+    [
+     "لماذا تكفي السيسنا 172S أصغر المواقف والممرات؟",
+     "Why are the smallest stands and taxiways enough for the Cessna 172S?"
+    ],
+    [
+     "لأن باعها 11 م، أقل من حد الرمز A وهو 15 م",
+     "Because its span is 11 m, less than the code A limit of 15 m"
+    ],
+    [
+     "لأن وزنها قليل",
+     "Because it is light"
+    ],
+    [
+     "لأن سرعتها قليلة",
+     "Because it is slow"
+    ],
+    [
+     "حرف الرمز يعتمد على الباع، لا على الوزن أو السرعة. وباع السيسنا أقل من حد أصغر رمز بحوالي 4 أمتار.",
+     "The code letter depends on span, not on weight or speed. The Cessna's span is about 4 metres below the limit of the smallest code."
+    ]
+   ],
+   "pat": [
+    [
+     "الباع {0} m",
+     "Span {0} m"
+    ]
+   ],
+   "old": [
+    "الباع الأكبر يقلل السحب المستحث ويوفر الوقود، لكن المطارات مقسمة إلى رموز حسب الباع: الرمز C حتى 36 م (مثل 737 وA320)، E حتى 65 م (مثل 777 و787)، وF حتى 80 م (مثل A380).",
+    "الطائرة التي تتجاوز حد رمزها لا تدخل البوابات والممرات المصممة له. لذلك تصمم الشركات أجنحة طويلة تقف عند الحد تماماً، أو أطرافاً قابلة للطي كما في 777X.",
+    "الرمز F جاء أساساً مع A380، وكثير من المطارات وسّعت ممراتها لاستقباله.",
+    "لماذا أطراف 777X قابلة للطي؟",
+    "لتدخل بوابات الرمز E على الأرض مع باع أكبر في الجو",
+    "للصيانة فقط",
+    "الباع الكبير للطيران، والمطوي ضمن حد 65 م على الأرض."
+   ]
   }
  }
 }

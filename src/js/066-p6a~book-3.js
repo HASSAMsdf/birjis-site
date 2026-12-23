@@ -49,39 +49,41 @@ LESSONS.rds.push({
   show:{ar:"اعرض العجلات الرئيسية على الطائرة",c7:["main_gear_strut","main_wheel_tire"]},
   ref:"الموضوع المقابل: تصميم جهاز الهبوط وترتيبه (Landing Gear and Subsystems)."
 });
+/* the Cessna: span, area and mean chord (58.8 in) are printed in the manual; the tail is measured on its three-view, so it is approximate:
+   horizontal area 3.5 m2 with its quarter chord 4.6 m behind the wing's; vertical area above the fuselage 1.5 m2, 4.8 m behind */
 LESSONS.rds.push({
   ar:"معاملات حجم الذيل", en:"Tail volume coefficients",
-  alt:"منظر علوي لطائرة بمساحات الجناح والذيل وذراع الذيل، ومقياسان لمعامل حجم الذيل الأفقي والعمودي مع النطاق المعتاد لطائرات النقل",
+  alt:"منظر علوي للسيسنا بمساحات الجناح والذيل وذراع الذيل، ومقياسان لمعامل حجم الذيل الأفقي والعمودي وعليهما علامة السيسنا 172S",
   intro:["في التصميم الأولي يُحدَّد حجم الذيل من «معامل الحجم»: مساحة الذيل مضروبة في بعده عن الجناح، مقسومة على مساحة الجناح ووتره (أو باعه في حالة الذيل العمودي). كلما زاد المعامل زادت قدرة الذيل على إعادة الطائرة إلى وضعها.",
-         "الطائرات المتشابهة لها معاملات متقاربة، لذلك يبدأ المصمم من القيمة المعتادة لنوع الطائرة. لطائرات النقل النفاثة يكون الأفقي غالباً بين 0.8 و1.2 والعمودي بين 0.06 و0.11 تقريباً. والذيل الأبعد (ذراع أطول) يكفيه مساحة أصغر."],
-  ctl:[{k:"Sw",ar:"مساحة الجناح",min:15,max:900,step:1,v:124.6,f:v=>nf(v,0)+" m²"},{k:"c",ar:"الوتر المتوسط للجناح",min:1,max:14,step:0.05,v:3.96,f:v=>nf(v,2)+" m"},
-       {k:"b",ar:"باع الجناح",min:8,max:80,step:0.1,v:34.3,f:v=>nf(v,1)+" m"},{k:"Lh",ar:"ذراع الذيل الأفقي",min:3,max:40,step:0.1,v:17.7,f:v=>nf(v,1)+" m"},
-       {k:"Sh",ar:"مساحة الذيل الأفقي",min:2,max:220,step:0.5,v:32.8,f:v=>nf(v,1)+" m²"},{k:"Lv",ar:"ذراع الذيل العمودي",min:3,max:40,step:0.1,v:16.5,f:v=>nf(v,1)+" m"},{k:"Sv",ar:"مساحة الذيل العمودي",min:1,max:140,step:0.5,v:26.4,f:v=>nf(v,1)+" m²"}],
-  pre:[{ar:"737-800 (تقريبي)",set:{Sw:124.6,c:3.96,b:34.3,Lh:17.7,Sh:32.8,Lv:16.5,Sv:26.4}},{ar:"A380 (تقريبي)",set:{Sw:845,c:12.0,b:79.8,Lh:31,Sh:205.6,Lv:29,Sv:122.3}},{ar:"طائرة صغيرة (تقريبي)",set:{Sw:16.2,c:1.5,b:11,Lh:4.6,Sh:3.4,Lv:4.9,Sv:1.7}}],
+         "الطائرات المتشابهة لها معاملات متقاربة، لذلك يبدأ المصمم من معامل طائرة تشبه طائرته. للسيسنا 172S يطلع الأفقي حوالي 0.67 والعمودي حوالي 0.04 (أبعاد ذيلها مقاسة من الرسم، فهي تقريبية). والذيل الأبعد (ذراع أطول) يكفيه مساحة أصغر."],
+  ctl:[{k:"Sw",ar:"مساحة الجناح",min:10,max:30,step:0.1,v:16.2,f:v=>nf(v,1)+" m²"},{k:"c",ar:"الوتر المتوسط للجناح",min:1,max:2.2,step:0.01,v:1.49,f:v=>nf(v,2)+" m"},
+       {k:"b",ar:"باع الجناح",min:8,max:15,step:0.1,v:11,f:v=>nf(v,1)+" m"},{k:"Lh",ar:"ذراع الذيل الأفقي",min:3,max:7,step:0.1,v:4.6,f:v=>nf(v,1)+" m"},
+       {k:"Sh",ar:"مساحة الذيل الأفقي",min:1,max:6,step:0.1,v:3.5,f:v=>nf(v,1)+" m²"},{k:"Lv",ar:"ذراع الذيل العمودي",min:3,max:7,step:0.1,v:4.8,f:v=>nf(v,1)+" m"},{k:"Sv",ar:"مساحة الذيل العمودي",min:0.5,max:4,step:0.1,v:1.5,f:v=>nf(v,1)+" m²"}],
+  pre:[{ar:"السيسنا 172S (تقريبي)",set:{Sw:16.2,c:1.49,b:11,Lh:4.6,Sh:3.5,Lv:4.8,Sv:1.5}},{ar:"ذيل أبعد وأصغر",set:{Lh:6.2,Sh:2.6,Lv:6.4,Sv:1.1}},{ar:"ذيل صغير",set:{Sh:1.8,Sv:0.7}}],
   init(st){ st.th=0; st.om=0; st.kick=0; },
-  calc(st){ st.ch=st.Lh*st.Sh/(st.c*st.Sw); st.cv=st.Lv*st.Sv/(st.b*st.Sw); st.Shreq=1.0*st.c*st.Sw/st.Lh; st.Svreq=0.09*st.b*st.Sw/st.Lv; },
-  step(st,dt){ const w=2.2*Math.sqrt(Math.max(0.02,st.cv/0.09)), z=0.18*Math.min(2,st.cv/0.09); st.kick-=dt; if(st.kick<=0){ st.om=0.9; st.kick=5; } st.om+=(-w*w*st.th-2*z*w*st.om)*dt; st.th=clamp(st.th+st.om*dt,-0.8,0.8); },
+  calc(st){ st.ch=st.Lh*st.Sh/(st.c*st.Sw); st.cv=st.Lv*st.Sv/(st.b*st.Sw); st.Shreq=RDSC.ch*st.c*st.Sw/st.Lh; st.Svreq=RDSC.cv*st.b*st.Sw/st.Lv; },
+  step(st,dt){ const r=st.cv/RDSC.cv, w=2.2*Math.sqrt(Math.max(0.1,r)), z=0.18*Math.min(2,r); st.kick-=dt; if(st.kick<=0){ st.om=0.9; st.kick=5; } st.om+=(-w*w*st.th-2*z*w*st.om)*dt; st.th=clamp(st.th+st.om*dt,-0.8,0.8); },
   draw(g,W,H,st,C){
-    const cx=W*0.3, Lf=st.Lh+st.c*1.6, s=Math.min(W*0.5/st.b,H*0.7/Lf), cy=H*0.12+st.c*s*0.5;
-    const wb=st.b*s/2, wc=st.Sw/st.b*s, tb=Math.sqrt(st.Sh*4)*s/2, tc=st.Sh/Math.sqrt(st.Sh*4)*s, ty=st.Lh*s;
-    g.save(); g.translate(cx,cy); g.rotate(st.th*0.25);
-    g.fillStyle=mixC(C.panel,C.ink,0.15); g.fillRect(-Math.max(2,s*1.8),-wc*0.9,Math.max(4,s*3.6),ty+tc*1.1);
-    g.fillStyle=mixC(C.panel,C.struct,0.3); g.strokeStyle=C.ink; g.lineWidth=1.3;
-    g.beginPath(); g.moveTo(0,-wc*0.4); g.lineTo(wb,wc*0.25); g.lineTo(wb,wc*0.6); g.lineTo(0,wc*0.7); g.lineTo(-wb,wc*0.6); g.lineTo(-wb,wc*0.25); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle=mixC(C.panel,C.ctrl,0.35); g.beginPath(); g.moveTo(0,ty-tc*0.6); g.lineTo(tb,ty+tc*0.2); g.lineTo(tb,ty+tc*0.6); g.lineTo(-tb,ty+tc*0.6); g.lineTo(-tb,ty+tc*0.2); g.closePath(); g.fill(); g.stroke();
-    g.fillStyle=C.hyd; g.fillRect(-Math.max(1.5,s*0.4),ty-tc*1.1-st.Sv/st.Sh*tc*0.4,Math.max(3,s*0.8),tc*1.5);
+    const cx=W*0.29, s=Math.min(W*0.54/st.b,H*0.84/(st.Lh+4)), cy=H*0.08+2.2*s, wc=st.Sw/st.b*s, wb=st.b*s/2, ar=3.4, tb=Math.sqrt(st.Sh*ar)*s/2, tc=Math.sqrt(st.Sh/ar)*s, ty=st.Lh*s, vy=st.Lv*s, vc=Math.sqrt(st.Sv/1.3)*s;
+    const sh=(P,f)=>{ g.fillStyle=f; g.beginPath(); P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); P.slice().reverse().forEach(p=>g.lineTo(-p[0],p[1])); g.closePath(); g.fill(); g.stroke(); }, end=Math.max(ty+tc*0.75,vy+vc*0.75);
+    g.save(); g.translate(cx,cy); g.rotate(st.th*0.25); g.strokeStyle=C.ink; g.lineWidth=1.3; g.lineJoin="round";
+    lline(g,[[-0.965*s,-2*s],[0.965*s,-2*s]],C.muted,2);
+    sh([[0,ty-tc*0.25],[tb,ty-tc*0.05],[tb,ty+tc*0.75],[0,ty+tc*0.75]],mixC(C.panel,C.ctrl,0.4));
+    sh([[0,-2.2*s],[0.13*s,-1.85*s],[0.41*s,-1.8*s],[0.52*s,-1*s],[0.555*s,0],[0.5*s,wc],[0.05*s,end]],mixC(C.panel,C.struct,0.25));
+    sh([[0,-wc*0.25],[wb*0.48,-wc*0.27],[wb,-wc*0.18],[wb,wc*0.52],[wb*0.48,wc*0.76],[0,wc*0.76]],mixC(C.panel,C.struct,0.4));
+    g.fillStyle=C.hyd; g.beginPath(); g.ellipse(0,vy+vc*0.25,Math.max(2,0.08*s),vc*0.5,0,0,Math.PI*2); g.fill();
     g.restore();
-    const lx=cx-Math.min(wb*0.5,W*0.08); lline(g,[[lx,cy],[lx,cy+ty]],C.power,1.5,[4,3]); ltx(g,"L_HT",lx-6,cy+ty*0.5,{c:C.power,s:11,m:true,a:"right"});
-    const bar=(y,v,lo,hi,mx,lbl)=>{ const x0=W*0.62, w=W*0.34; g.fillStyle=mixC(C.panel,C.ink,0.07); g.fillRect(x0,y,w,14); g.fillStyle=mixC(C.panel,C.ctrl,0.45); g.fillRect(x0+w*lo/mx,y,w*(hi-lo)/mx,14);
-      ldot(g,x0+w*Math.min(v,mx)/mx,y+7,6,v>=lo&&v<=hi?C.ctrl:C.power); ltx(g,lbl+" = "+nf(v,3),x0+w,y-12,{s:12,w:600,a:"right",m:true}); };
-    bar(H*0.3,st.ch,0.8,1.2,1.6,"c_HT"); bar(H*0.6,st.cv,0.06,0.11,0.16,"c_VT");
-    ltx(g,"الشريط الملوّن: المدى المعتاد لطائرات النقل",W*0.96,H*0.82,{c:C.muted,s:10,a:"right",rtl:true});
+    const lx=cx-Math.min(wb*0.62,W*0.15); lline(g,[[lx,cy],[lx,cy+ty]],C.power,1.5,[4,3]); ldot(g,lx,cy,2.5,C.power); ldot(g,lx,cy+ty,2.5,C.power); ltx(g,"L_HT",lx-5,cy+ty*0.55,{c:C.power,s:11,m:true,a:"right"});
+    const bar=(y,v,ref,mx,lbl)=>{ const x0=W*0.62, w=W*0.35, X=q=>x0+w*Math.min(q,mx)/mx; g.fillStyle=mixC(C.panel,C.ink,0.1); g.fillRect(x0,y,w,14); g.fillStyle=mixC(C.panel,C.ctrl,0.5); g.fillRect(x0,y,X(v)-x0,14); g.fillStyle=C.accent; g.fillRect(X(ref)-1.5,y-4,3,22);
+      ltx(g,lbl+" = "+nf(v,3),x0+w,y-14,{s:12,w:600,a:"right",m:true}); ltx(g,"172S",clamp(X(ref),x0+14,x0+w-14),y+28,{c:C.accent,s:10,m:true}); };
+    bar(H*0.26,st.ch,RDSC.ch,1.4,"c_HT"); bar(H*0.58,st.cv,RDSC.cv,0.1,"c_VT");
+    ltx(g,"العلامة: السيسنا 172S",W*0.97,H*0.86,{c:C.muted,s:11,a:"right",rtl:true});
   },
-  ro(st){ return [["معامل الذيل الأفقي c_HT",nf(st.ch,3)],["معامل الذيل العمودي c_VT",nf(st.cv,3)],["مساحة الأفقي لمعامل 1.0",nf(st.Shreq,1)+" m²"],["مساحة العمودي لمعامل 0.09",nf(st.Svreq,1)+" m²"]]; },
+  ro(st){ return [["معامل الذيل الأفقي c_HT",nf(st.ch,3)],["معامل الذيل العمودي c_VT",nf(st.cv,3)],["مساحة الأفقي لمعامل السيسنا 0.67",nf(st.Shreq,1)+" m²"],["مساحة العمودي لمعامل السيسنا 0.04",nf(st.Svreq,1)+" m²"]]; },
   eq:["c_HT = L_HT · S_HT / (c̄_W · S_W)","c_VT = L_VT · S_VT / (b_W · S_W)","S_HT = c_HT · c̄_W · S_W / L_HT"],
-  note:["المعامل نقطة بداية فقط؛ بعده تأتي حسابات الاستقرار والتحكم الدقيقة. معاملات A380 هنا أقل من المعتاد، وهذا متوقع مع التحكم الإلكتروني.","في الرسم تتأرجح الطائرة بعد كل هبّة: كلما زاد معامل الذيل العمودي عادت أسرع وبتأرجح أقل.","الطائرات ذات التحكم الإلكتروني (Fly-by-wire) قد تقبل ذيلاً أصغر من المعتاد لأن الحاسوب يساعد في الاستقرار، فتوفّر وزناً وسحباً."],
+  note:["المعامل نقطة بداية فقط؛ بعده تأتي حسابات الاستقرار والتحكم الدقيقة. وأبعاد ذيل السيسنا هنا مقاسة من رسمها، فلا تأخذها كأرقام رسمية.","في الرسم تتأرجح الطائرة بعد كل هبّة: كلما زاد معامل الذيل العمودي عادت أسرع وبتأرجح أقل.","ذراع الذيل يُقاس من الجناح، لكن قدرة الذيل الفعلية على إرجاع الأنف تنقص كلما رجع مركز الثقل للخلف. لهذا بدليل السيسنا حد خلفي: 47.3 إنش خلف نقطة الإسناد."],
   quiz:[{q:"إذا ضاعفت ذراع الذيل الأفقي مع ثبات المعامل، المساحة المطلوبة:",o:["تتضاعف","تنقص إلى النصف","لا تتغيّر"],a:1,why:"S_HT = c_HT c̄ S_W / L_HT، فالمساحة تتناسب عكسياً مع الذراع."},
         {q:"معامل الذيل العمودي يُقسم على:",o:["الوتر المتوسط","باع الجناح","طول الجسم"],a:1,why:"الذيل العمودي يقاوم الانعراج، والطول المرجعي لعزم الانعراج هو الباع."}],
-  show:{ar:"اعرض الذيل الأفقي",fn:()=>lrnSel("stabilizer")},
+  show:{ar:"اعرض الذيل الأفقي على الطائرة",c7:["horizontal_stabilizer","vertical_stabilizer"]},
   ref:"الموضوع المقابل: التحجيم الأولي للأسطح الخلفية (Tail Volume Coefficient)."
 });
