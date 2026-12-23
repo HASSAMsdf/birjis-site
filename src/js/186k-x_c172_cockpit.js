@@ -10,7 +10,7 @@
        "fetch"  the website: GET /api/cockpit/1 (section 1 or an admin), asked only once the account has answered and opens them, once a
                 session; they are not a draft document, so every deploy serves them (tools/pages/paid.mjs) and no visibility meta applies;
        "inline" the owner's private review copy (BIRJIS_C172.full): C7_INLINE.ckmodes (186j), when tools/pages/review_book.mjs puts it there;
-       "absent" the Claude copies: never asked; those modes say «نصوص هذا الوضع على موقع بيرجس للمشتركين».
+       "absent" the Claude copies: never asked; those modes say «نصوص هذا الوضع على موقع بيرجس».
    - It follows the app's theme (data-theme on <html>) and the app's language: in English it is mounted with lang "en" (embed.js: its
      words in English, each hotspot's and mode's text from its *_en sibling) and mounted again on a language change with what it showed
      (the panel and variant, the mode with its checklist step or quiz, the open card, the lit hotspots, the sliders and failures, the
@@ -52,10 +52,10 @@ function ck7Loader(){
 /* (inside the cockpit's shadow root, which the English layer does not reach: written in the language on screen) */
 const ck7NoTexts=()=>IL.lang==="en"?(c7OwnerAbsent()
   ?`<div class="callout warn" style="margin-top:0"><strong class="ct">This mode's texts are in your private copy</strong>You own this link: the checklist steps and the simulation and failure explanations are in your private full copy of Birjis, not in this public link.</div>`
-  :`<div class="callout warn" style="margin-top:0"><strong class="ct">This mode's texts are on the Birjis website, for subscribers</strong>The checklist steps and the simulation and failure explanations come from the Birjis website's server to Cessna 172 section subscribers, and are not in this copy.</div>`)
+  :`<div class="callout warn" style="margin-top:0"><strong class="ct">This mode's texts are on the Birjis website</strong>The checklist steps and the simulation and failure explanations come from the Birjis website's server to an account activated with a Cessna 172 section code, and are not in this copy.</div>`)
   :c7OwnerAbsent()
   ?`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع في نسختك الخاصة</strong>أنت صاحب هذا الرابط: خطوات قائمة الفحص وشرح المحاكاة والأعطال في نسختك الخاصة الكاملة من بيرجس، وليست في هذا الرابط العام.</div>`
-  :`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع على موقع بيرجس للمشتركين</strong>خطوات قائمة الفحص وشرح المحاكاة والأعطال تصل من خادم موقع بيرجس لمشتركي قسم سيسنا 172، وليست في هذه النسخة.</div>`;
+  :`<div class="callout warn" style="margin-top:0"><strong class="ct">نصوص هذا الوضع على موقع بيرجس</strong>خطوات قائمة الفحص وشرح المحاكاة والأعطال تصل من خادم موقع بيرجس لحساب مفعّل بكود قسم سيسنا 172، وليست في هذه النسخة.</div>`;
 /* the light-DOM lock box, slotted into the cockpit's mode box */
 function ck7Lock(){ const l=document.getElementById("ck7Lock"); if(l) l.innerHTML=acLockHTML("cockpit",AC_SEC.c172); return '<slot name="lock"></slot>'; }
 /* English: while the cockpit shows a text without its English (embed.js onArabic), it says so once, above it */

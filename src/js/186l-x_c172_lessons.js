@@ -1,7 +1,7 @@
 /* ---------- Cessna 172: its 200 lessons as two books of the Lessons tab (prefix c7l) ----------
    The catalog (C7D.lessons, 186h: id, track, module, titles, the build's free flag) becomes two books after the 14 library books:
    LBOOK.c7e (engineer, E001–E100) and LBOOK.c7p (pilot, P001–P100), group «سيسنا 172». They are appended, never inserted, so every
-   walk of Object.keys(LESSONS) (the Claude copies' first 25 free lessons, lesson of the day, tests) meets the library first, as before.
+   walk of Object.keys(LESSONS) (lesson of the day, tests) meets the library first, as before.
    Progress keys are the app's own: c7e:<i> / c7p:<i> in catalog order (the catalog is a fixed contract, catalog_from_brief.py --check).
    A lesson's TEXT is never in this file or in the page: it lives in one place per copy (c7State, 186j):
      "inline"  the owner's private review copy (BIRJIS_C172.full): C7_INLINE.lessons, written by tools/pages/review_book.mjs only;
@@ -9,7 +9,7 @@
                (c7lGet / c7lFetch below: 200 the text, 404 «قيد المراجعة», 401 sign in, 402 the lock, no answer «أعد المحاولة»);
      "review"  the website, for a lesson this deploy does not publish yet (every draft in production): «الدرس قيد المراجعة», no request;
      "absent"  the Claude copies: the title and the lock box («على موقع بيرجس»), for everyone, the owner too (the text is not in this copy).
-   The state comes first and the lock second (acLocked "lesson", 186c: the first lesson of each module is free, the rest section 1).
+   The state comes first and the lock second (acLocked "lesson", 186c: every lesson is section 1, opened by a code; the build's free flag is false for all: config/access.json).
    Counts: dlStats() and the Home totals leave out the Cessna lessons this copy does not show, so a production build keeps «274 درساً
    من 14 كتاباً» (AMENDMENTS B5, PLAN D17).
    Labs: each lesson has one of the 40 Cessna labs (186k1-186k5: a canvas, sliders, buttons and readouts, as in the library), drawn
@@ -26,7 +26,7 @@ const C7L_TXT={
   rev:["الدرس قيد المراجعة: يُنشر نصّه بعد أن يراجعه مهندس أو طيار مؤهل.","This lesson is under review: its text is published once a qualified engineer or pilot has checked it."],
   rvT:["قيد المراجعة","Under review"],   /* the title (tooltip) of an index pill whose lesson this deploy does not publish yet */
   allrev:["دروس هذا الكتاب قيد المراجعة: عناوينها هنا، ونصوصها تُنشر بعد أن يراجعها مهندس أو طيار مؤهل.","This book's lessons are under review: their titles are here, and their texts are published once a qualified engineer or pilot has checked them."],
-  site:["نصوص دروس سيسنا 172 على موقع بيرجس لمشتركي قسمها، وهذه النسخة فيها العناوين فقط.","The Cessna 172 lessons' texts are on the Birjis website for its section's subscribers; this copy has their titles only."],
+  site:["نصوص دروس سيسنا 172 على موقع بيرجس وتنفتح بكود قسمها، وهذه النسخة فيها العناوين فقط.","The Cessna 172 lessons' texts are on the Birjis website and open with its section's code; this copy has their titles only."],
   pick:["الوحدة","Module"],
   lv:["المستوى","Level"], beginner:["مبتدئ","Beginner"], intermediate:["متوسط","Intermediate"], advanced:["متقدم","Advanced"],
   min:["دقيقة","min"],
@@ -191,10 +191,10 @@ document.addEventListener("click",e=>{ if(!c7En()||!e.target||!e.target.closest)
 function c7lNote(k){ return `<p class="status c7lst" role="note">${C7L_TXT[k][0]}</p>`; }
 function c7lLock(){ return `<div class="acLockBox">${acLockHTML("lesson",AC_SEC.c172)}</div>`; }
 /* a Cessna lesson in a copy without its text (the Claude copies): the lock box says it is on the Birjis website; a lesson the website
-   gives free (the first of each module) says it is free there, not that it is for subscribers */
+   gives free (none now: config/access.json) says it is free there */
 const C7L_FREE=[["هذا الدرس مجاني.","This lesson is free."],["نصّه كاملاً على موقع بيرجس، وهذه النسخة فيها عناوين دروس سيسنا 172 فقط.","Its full text is on the Birjis website; this copy has the Cessna 172 lessons' titles only."],
   ["أنت صاحب هذا الرابط.","You own this link."],["نص دروس سيسنا 172 ومختبراتها في نسختك الخاصة الكاملة من بيرجس. هذا الرابط العام فيه العناوين فقط، والنص كاملاً على موقع بيرجس.","The Cessna 172 lessons' text and labs are in your private full copy of Birjis. This public link has the titles only; the full text is on the Birjis website."]];
-/* the link's owner (c7LinkOwner, 186j) is told where his texts are, never that the lesson is for subscribers */
+/* the link's owner (c7LinkOwner, 186j) is told where his texts are, never that the lesson needs a code */
 function c7lAbsent(l){ const T=k=>esc(ilTA(C7L_FREE[k][0],C7L_FREE[k][1]));
   if(c7LinkOwner()) return `<div class="acLockBox"><span class="acLock c7lfree c7lown" role="note" dir="auto"><b>${T(2)}</b> <span>${T(3)}</span></span></div>`;
   if(!l||!l.free) return c7lLock();
@@ -377,10 +377,10 @@ ${rev?P.review:""}</div>
 /* ---- the website: a lesson this deploy publishes (c7State "fetch": its id is in the birjis-c7l meta, and no other id is ever asked
    for, AMENDMENTS B6) comes from /api/lesson/1/<id> (netlify/functions/content.mjs: {lesson, facts, glossary, sources, draft}).
    This session keeps each answer: 200 the text (c7lFill: it stays in the stub), 404 «الدرس قيد المراجعة» (a {} or not_found body;
-   never «أعد المحاولة», no buy button), 401 sign in, 402 the section-1 lock (buy=1). The first 402 reloads the account once
-   (acLoad, then acRefresh opens the lesson again): the server knew better, e.g. an old monthly subscriber not moved to the sections
-   yet, or a section that ended; the next 402 is kept. A 401/402 is kept only for the account it answered (a sign-in or a payment
-   asks again). No answer, a 5xx or a 200 without the lesson: «أعد المحاولة», as 186f does for the library. */
+   never «أعد المحاولة», no code button), 401 sign in, 402 the section-1 lock. The first 402 reloads the account once
+   (acLoad, then acRefresh opens the lesson again): the server knew better, e.g. a section that ended or a code that was
+   revoked; the next 402 is kept. A 401/402 is kept only for the account it answered (a sign-in or an
+   activated code asks again). No answer, a 5xx or a 200 without the lesson: «أعد المحاولة», as 186f does for the library. */
 const C7L_NET={res:{}, busy:{}, re:0};
 function c7lWho(){ const u=ACCT.user; return u?[u.email||"",u.active?1:0,u.admin?1:0,JSON.stringify(u.ent||{})].join("|"):""; }
 function c7lAns(st){ const T=k=>C7L_TXT[k][0];

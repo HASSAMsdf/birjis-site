@@ -40,7 +40,7 @@ const AI_NOTE={
   bLimit:"خادم الموقع مشغول بطلبات كثيرة الآن، فأجبتك من محتوى الموقع.",
   bOff:"خادم الذكاء الاصطناعي غير مفعّل في هذا النشر، فأجبتك من محتوى الموقع.",
   bFail:"تعذّر الوصول إلى خادم الموقع (الشبكة؟)، فأجبتك من محتوى الموقع.",
-  bSub:"ميسلون على خادم الموقع للمشتركين، فأجبتك من محتوى الموقع.",
+  bSub:"ميسلون على خادم الموقع يحتاج حساباً مفعّلاً بكود، فأجبتك من محتوى الموقع.",
   bDay:"وصلت لحد أسئلة ميسلون على الخادم لليوم، فأجبتك من محتوى الموقع."
 };
 async function aiTryA(p,o){
@@ -133,7 +133,7 @@ ilExtra([
   [AI_NOTE.bLimit,"The site's server has too many requests right now, so I answered from the site's content."],
   [AI_NOTE.bOff,"The AI server is not switched on in this deployment, so I answered from the site's content."],
   [AI_NOTE.bFail,"The site's server could not be reached (network?), so I answered from the site's content."],
-  [AI_NOTE.bSub,"Meyslon on the site's server is for subscribers, so I answered from the site's content."],
+  [AI_NOTE.bSub,"Meyslon on the site's server needs an account activated with a code, so I answered from the site's content."],
   [AI_NOTE.bDay,"You reached today's limit of questions to Meyslon on the site's server, so I answered from the site's content."],
   ["افتح في الموقع","Open in the site"],
   ["اختر القطعة يدوياً","Pick the part yourself"],

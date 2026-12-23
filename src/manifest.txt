@@ -189,7 +189,7 @@ js/186-p4s~ai.js
 js/186a-x_ai~tiers.js
 js/186b-x_ai~local.js
 js/186c-x_acct.js
-js/186d-x_acct~plans.js
+js/186d-x_acct~signin.js
 js/186e-x_sections.js
 js/186f-x_legacy_paid.js
 js/186f1-x_legacy_paid~sub-parts.js

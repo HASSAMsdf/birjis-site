@@ -343,7 +343,7 @@ function c7State(kind,id){
   return "absent";
 }
 /* the owner of a Claude link (Claude says so: ACCT.owner, or an owner account) reading a copy without the Cessna's texts: they are in
-   his private full copy, so a box says that instead of «للمشتركين» or «على الموقع» only */
+   his private full copy, so a box says that instead of «يحتاج كود» or «على الموقع» only */
 function c7LinkOwner(){ return !!(ACCT.owner||(ACCT.user&&ACCT.user.owner)); }
 function c7OwnerAbsent(){ return c7LinkOwner()&&c7State("lesson","E001")==="absent"; }
 const C7C_TXT={

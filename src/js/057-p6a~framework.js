@@ -76,7 +76,7 @@ function lrnOpen(b,i,scroll){
   el.querySelectorAll("[data-book]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.book===b));
   el.querySelector("#lIdx").innerHTML=lrnIdx(); lrnIdxScroll();
   const art=el.querySelector("#lArt");
-  if(typeof acLocked==="function"&&acLocked("lesson",b,i)){   /* a lesson for subscribers (x_acct.js): its title and the way in, nothing else */
+  if(typeof acLocked==="function"&&acLocked("lesson",b,i)){   /* a lesson that needs a code (x_acct.js): its title and the way in, nothing else */
     const l=LESSONS[b][i]; art.innerHTML=`<header class="lhd"><h3>${esc(l.ar)}</h3><p class="en">${esc(l.en||"")}</p></header><div class="acLockBox">${acLockHTML("lesson")}</div>`; LRN.cv=null;
     try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){}
     if(scroll&&art.scrollIntoView) art.scrollIntoView({behavior:"smooth",block:"start"}); return;

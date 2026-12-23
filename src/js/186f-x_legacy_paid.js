@@ -1,7 +1,7 @@
 /* ---------- v2: the airliner library's paid text lives on the server (prefix lp) ----------
-   tools/pages/legacy_split.mjs blanks intro / note / quiz / eq / ref of every lesson but the first of each book in the WEBSITE page
+   tools/pages/legacy_split.mjs blanks intro / note / quiz / eq / ref of every lesson in the WEBSITE page
    (the Claude copy keeps everything). When an entitled user opens such a lesson, the text is fetched from /api/legacy/lesson/<book>/<i>
-   (netlify/functions/content.mjs checks section 2 or 3, or a monthly subscriber before v2) and put back into LESSONS before drawing. */
+   (netlify/functions/content.mjs checks section 2 or 3) and put back into LESSONS before drawing. */
 const LP={busy:new Set()};
 const lpNeeds=(b,i)=>{ const l=LESSONS[b]&&LESSONS[b][i]; return !!(ACCT.v2&&l&&l.intro===null&&!acC7Book(b)); };   /* the Cessna books (186l) are never the library's */
 /* the English of a paid lesson left the page's dictionary too: it comes with the lesson ({hash: english}) and is merged into IL.d
@@ -21,7 +21,7 @@ ilExtra([["جارٍ تحميل الدرس…","Loading the lesson…"],["تعذ�
 (function(){
   const orig=lrnOpen;
   lrnOpen=function(b,i,scroll){
-    if(!lpNeeds(b,i)||(typeof acLocked==="function"&&acLocked("lesson",b,i))) return orig(b,i,scroll);   /* free, already here, or locked: as before */
+    if(!lpNeeds(b,i)||(typeof acLocked==="function"&&acLocked("lesson",b,i))) return orig(b,i,scroll);   /* already here, or locked: as before */
     const art=LRN.el&&LRN.el.querySelector("#lArt"); const key=b+":"+i; LRN.book=b; LRN.i=i;
     if(art) art.innerHTML=`<header class="lhd"><h3>${esc(LESSONS[b][i].ar)}</h3><p class="en">${esc(LESSONS[b][i].en||"")}</p></header><p class="lpWait">${esc(ilTA("جارٍ تحميل الدرس…","Loading the lesson…"))}</p>`;
     if(LP.busy.has(key)) return; LP.busy.add(key);

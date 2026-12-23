@@ -2,8 +2,8 @@
    tools/pages/legacy_split.mjs empties the detail of the airliners' 193 sub-parts (PARTS with a parent) in the WEBSITE page: sum becomes
    null and comps / fast / insp become []. Their name, ATA, system, parent and marker on the model stay. The Claude copies keep everything,
    so nothing here runs there (their sum is never null).
-   When a reader who may see a sub-part (acLocked "part", 186c: the section of the aircraft on screen, 737 → 2, A380 / 747 → 3, an admin
-   or an old monthly subscriber) opens one, its card says «جارٍ تحميل تفاصيل القطعة…», the detail is fetched from
+   When a reader who may see a sub-part (acLocked "part", 186c: the section of the aircraft on screen, 737 → 2, A380 / 747 → 3, or an
+   admin) opens one, its card says «جارٍ تحميل تفاصيل القطعة…», the detail is fetched from
    /api/legacy/part/<aircraft>/<id> (netlify/functions/content.mjs decides again, private, no-store), put back into PARTS with its English
    (lpEn, 186f: those translations left the page's dictionary too) and the card is drawn again. A failure says so with «أعد المحاولة»; a
    401 asks for a sign-in (186j's [data-c7signin] button); a 402 (the section ended on the server) reloads the account once, then shows
