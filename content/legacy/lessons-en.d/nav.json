@@ -3,8 +3,8 @@
   "nav:0": {
    "en": [
     [
-     "مثال السيسنا: محطتان بينهما 60 ميلاً بحرياً. في G1000 اضبط تردد المحطة الأولى، واختر VOR1 بمفتاح CDI، ثم أدر مقبض CRS حتى تتوسط الإبرة ومؤشر الاتجاه على FROM: الرقم المختار هو الإشعاع الذي أنت عليه. كرّر ذلك مع المحطة الثانية على VOR2. حافة المقياس تعني انحرافاً بنحو 10°، فالإبرة القريبة من الوسط تبقي الخطأ في حدود درجة أو درجتين.",
-     "Cessna example: two stations 60 nautical miles apart. On the G1000 tune the first station, choose VOR1 with the CDI key, then turn the CRS knob until the needle is centred with the TO/FROM pointer on FROM: the selected number is the radial you are on. Repeat with the second station on VOR2. The edge of the scale means about 10° off, so a needle close to the centre keeps the error to a degree or two."
+     "مثال السيسنا: محطتان بينهما 60 ميلاً بحرياً. في G1000 اضبط تردد المحطة الأولى، واختر VOR1 بمفتاح CDI، ثم أدر مقبض CRS حتى تتوسط الإبرة ومؤشر الاتجاه على FROM: الرقم المختار هو الإشعاع الذي أنت عليه. كرّر ذلك مع المحطة الثانية على VOR2. حافة المقياس تعني انحرافاً بنحو 10°، فالإبرة القريبة من الوسط تبقي خطأ القراءة صغيراً. ويبقى معه خطأ المحطة، نحو ±1°، وخطأ المستقبل: فحصه يسمح بفرق حتى ±4° على الأرض و±6° في الجو.",
+     "Cessna example: two stations 60 nautical miles apart. On the G1000 tune the first station, choose VOR1 with the CDI key, then turn the CRS knob until the needle is centred with the TO/FROM pointer on FROM: the selected number is the radial you are on. Repeat with the second station on VOR2. The edge of the scale means about 10° off, so a needle close to the centre keeps the reading error small. The station's error, about ±1°, and the receiver's error remain: the receiver check allows a difference of up to ±4° on the ground and ±6° in the air."
     ],
     [
      "قريباً من الخط بين المحطتين",
@@ -122,8 +122,8 @@
   "nav:3": {
    "en": [
     [
-     "في السيسنا يأخذ G1000 موقعه من مستقبلات GPS فيه. أربعة أقمار تكفي لموقع ثلاثي الأبعاد مع الوقت، لكن رقابة السلامة (RAIM) تحتاج قمراً خامساً على الأقل، لأنها تكشف القمر المعطوب بمقارنة القياسات الزائدة. والهندسة السيئة (PDOP كبير) تضعف هذا الكشف.",
-     "In the Cessna the G1000 takes its position from its own GPS receivers. Four satellites are enough for a three-dimensional position with time, but integrity monitoring (RAIM) needs at least a fifth, because it finds a faulty satellite by comparing the extra measurements. Poor geometry (a large PDOP) weakens this detection."
+     "في السيسنا يأخذ G1000 موقعه من مستقبلات GPS فيه. أربعة أقمار تكفي لموقع ثلاثي الأبعاد مع الوقت، أما رقابة السلامة (RAIM) فتقارن القياسات الزائدة: تحتاج خمسة أقمار على الأقل، أو أربعة مع مقياس الارتفاع، لتكشف وجود خطأ. ومعرفة القمر المعطوب واستبعاده تحتاج ستة، أو خمسة مع مقياس الارتفاع. والهندسة السيئة (PDOP كبير) تضعف هذا الكشف.",
+     "In the Cessna the G1000 takes its position from its own GPS receivers. Four satellites are enough for a three-dimensional position with time, but integrity monitoring (RAIM) compares the extra measurements: it needs at least five satellites, or four and the altimeter, to detect that something is wrong. To identify the faulty satellite and exclude it takes six, or five and the altimeter. Poor geometry (a large PDOP) weakens this detection."
     ],
     [
      "اعرض شاشات G1000 على الطائرة",
@@ -137,8 +137,8 @@
   "nav:5": {
    "en": [
     [
-     "مثال السيسنا: خطأ الطيران FTE هو بُعدك أنت عن الخط، وتقرأه من إبرة المسار في G1000. قرب المطار تعني حافة المقياس نحو 1 NM، فإذا وقفت الإبرة عند نصفه فأنت على نحو 0.5 NM من الخط. وفي الطريق بين المطارات يكون المقياس أوسع: نحو 2 NM.",
-     "Cessna example: the flight technical error, FTE, is how far you yourself are from the line, and you read it from the course needle on the G1000. Near the airport the edge of the scale means about 1 NM, so with the needle halfway out you are about 0.5 NM from the line. En route between airports the scale is wider: about 2 NM."
+     "مثال السيسنا: خطأ الطيران FTE هو بُعدك أنت عن الخط، وتقرأه من إبرة المسار في G1000. قرب المطار تعني حافة المقياس نحو 1 NM، فإذا وقفت الإبرة عند نصفه فأنت على نحو 0.5 NM من الخط. وفي الطريق بين المطارات يكون المقياس أوسع: نحو 2 NM في الأجهزة التي تدعم WAAS، ونحو 5 NM في الأقدم.",
+     "Cessna example: the flight technical error, FTE, is how far you yourself are from the line, and you read it from the course needle on the G1000. Near the airport the edge of the scale means about 1 NM, so with the needle halfway out you are about 0.5 NM from the line. En route between airports the scale is wider: about 2 NM in units with WAAS, and about 5 NM in older ones."
     ],
     [
      "أخطاء FTE في المثالين (0.03 و0.25 NM) مفترضة للمقارنة بين الطيار الآلي والطيران اليدوي، وليست أرقاماً من دليل السيسنا.",
@@ -220,8 +220,8 @@
   "nav:11": {
    "en": [
     [
-     "ثم نقدّر زمن الوصول للنقطة التالية من المسافة المتبقية: ETA = المسافة ÷ G. دقة القياس مهمة: خطأ 10 ثوانٍ يغيّر سرعة السيسنا نحو 6 عقد إذا كانت المسافة بين النقطتين 5 أميال بحرية، وأقل من عقدتين إذا كانت 20 ميلاً. لذلك تفضّل نقاط متباعدة نسبياً.",
-     "Then we estimate the time of arrival at the next point from the distance remaining: ETA = distance ÷ G. The accuracy of the timing matters: an error of 10 seconds changes the Cessna's speed by about 6 knots if the two points are 5 nautical miles apart, and by less than 2 knots if they are 20 miles apart. So points fairly far apart are preferred."
+     "ثم نقدّر الزمن اللازم للنقطة التالية من المسافة المتبقية: ETE = المسافة ÷ G. وساعة الوصول ETA = الوقت الآن + ETE. دقة القياس مهمة: خطأ 10 ثوانٍ يغيّر سرعة السيسنا نحو 6 عقد إذا كانت المسافة بين النقطتين 5 أميال بحرية، وأقل من عقدتين إذا كانت 20 ميلاً. لذلك تفضّل نقاط متباعدة نسبياً.",
+     "Then we estimate the time needed to the next point from the distance remaining: ETE = distance ÷ G. The clock time of arrival is ETA = time now + ETE. The accuracy of the timing matters: an error of 10 seconds changes the Cessna's speed by about 6 knots if the two points are 5 nautical miles apart, and by less than 2 knots if they are 20 miles apart. So points fairly far apart are preferred."
     ],
     [
      "مثال السيسنا: على 8,500 قدم وبقدرة 75% سرعتها الحقيقية نحو 124 عقدة. قطعت 20 ميلاً بحرياً في 11 دقيقة، فسرعتها الأرضية 109 عقد، أي أن الريح الأمامية نحو 15 عقدة، و100 ميل باقية تحتاج 55 دقيقة.",
@@ -244,8 +244,24 @@
      "This method is used in training and as a backup when navigation equipment fails. The American private pilot test standard is to reach the checkpoints within 5 minutes of the calculated time."
     ],
     [
-     "إذا اختلفت السرعة الأرضية عن الحقيقية بأكثر من 40 عقدة ينبّهك المختبر: قد تكون الريح قوية فعلاً، لكن الغالب خطأ في النقطة أو في التوقيت.",
-     "If the ground speed differs from the true airspeed by more than 40 knots the lab warns you: the wind may really be strong, but more often a point or the timing is wrong."
+     "إذا اختلفت السرعة الأرضية عن الحقيقية بأكثر من 40 عقدة ينبّهك المختبر: راجع النقطتين والتوقيت، وقارن بالسرعة الأرضية في G1000 وبالمقطع التالي. وقد تكون الريح قوية فعلاً، فإلى أن تتأكد احسب الوقود على السرعة الأرضية الأقل.",
+     "If the ground speed differs from the true airspeed by more than 40 knots the lab warns you: check the two points and the timing, and compare with the G1000's ground speed and with the next leg. The wind may really be strong, so until you are sure, plan the fuel on the lower ground speed."
+    ],
+    [
+     "الزمن إلى الوجهة ETE",
+     "Time to the destination, ETE"
+    ],
+    [
+     "أثره على ETE",
+     "Its effect on ETE"
+    ],
+    [
+     "ETE = D_متبقية / G × 60",
+     "ETE = D_remaining / G × 60"
+    ],
+    [
+     "ETA = الوقت الآن + ETE",
+     "ETA = time now + ETE"
     ]
    ],
    "pat": [
@@ -254,18 +270,19 @@
      "±{0} s of error gives ±{1} kt"
     ],
     [
-     "ريح أمامية {0} kt · ETA {1} min",
-     "Headwind {0} kt · ETA {1} min"
+     "ريح أمامية {0} kt · ETE {1} min",
+     "Headwind {0} kt · ETE {1} min"
     ],
     [
-     "ريح خلفية {0} kt · ETA {1} min",
-     "Tailwind {0} kt · ETA {1} min"
+     "ريح خلفية {0} kt · ETE {1} min",
+     "Tailwind {0} kt · ETE {1} min"
     ]
    ],
    "old": [
     "ثم نقدّر زمن الوصول للنقطة التالية من المسافة المتبقية: ETA = المسافة ÷ G. يتأثر هذا بدقة القياس: خطأ ثوانٍ قليلة في الزمن بين النقطتين قد يعطي خطأ بعشرات العقد إذا كان الزمن قصيراً، لذلك تفضّل نقاط متباعدة نسبياً.",
     "القياس يعتمد على سرعة حقيقية دقيقة وعلى أن المسار مستقيم. أنظمة اليوم تعطي G من القصور الذاتي أو GPS مباشرة.",
-    "تُستخدم هذه الطريقة في التدريب وفي حالات الاحتياط عند تعطل أجهزة الملاحة."
+    "تُستخدم هذه الطريقة في التدريب وفي حالات الاحتياط عند تعطل أجهزة الملاحة.",
+    "ETA = D_متبقية / G × 60"
    ]
   },
   "nav:12": {
@@ -275,8 +292,8 @@
      "The lead distance grows with speed and with the angle of the change. That is why the navigator works out the start of the turn in advance. If the turn were late, the aircraft would overshoot the new course and leave the corridor."
     ],
     [
-     "مثال السيسنا: بسرعة 110 عقد وميل 17° تدور بالمعدل القياسي، أي 3° في الثانية. لتغيير المسار 70° تبدأ الدوران قبل النقطة بنحو 0.4 ميل بحري. وتظهر رسالة الانعطاف في G1000 قبل النقطة بنحو نصف ميل، فتكون جاهزاً.",
-     "Cessna example: at 110 knots with 17° of bank it turns at the standard rate, 3° per second. For a course change of 70° you begin the turn about 0.4 nautical mile before the point. The G1000's turn message appears about half a mile before the point, so you are ready."
+     "مثال السيسنا: بسرعة 110 عقد وميل 17° تدور بالمعدل القياسي، أي 3° في الثانية. لتغيير المسار 70° تبدأ الدوران قبل النقطة بنحو 0.4 ميل بحري. هذا في الطيران اليدوي. أما إذا كان الطيار الآلي KAP 140 يتبع GPS فهو يبدأ الدوران بنفسه: يقول الدليل إن ذلك يكون عادة قبل النقطة بنحو 0.5 ميل بحري، ويتغير مع السرعة الأرضية ومقدار تغيّر الاتجاه.",
+     "Cessna example: at 110 knots with 17° of bank it turns at the standard rate, 3° per second. For a course change of 70° you begin the turn about 0.4 nautical mile before the point. That is for flying by hand. When the KAP 140 autopilot follows the GPS it starts the turn itself: the manual says this is usually about 0.5 nautical mile before the point, and that it changes with ground speed and with the size of the heading change."
     ],
     [
      "اقتراب (70 عقدة)",
@@ -293,6 +310,16 @@
     [
      "يبدأ الدوران في هذا الرسم بميله الكامل فوراً. في الواقع يحتاج الدخول في الميل ثواني، فابدأ قبل النقطة المحسوبة بقليل.",
      "In this drawing the turn starts at full bank at once. In reality rolling into the bank takes seconds, so begin a little before the calculated point."
+    ],
+    [
+     "مدة الدوران",
+     "Time in the turn"
+    ]
+   ],
+   "pat": [
+    [
+     "R = {0} NM · مدة الدوران {1} s",
+     "R = {0} NM · turn time {1} s"
     ]
    ],
    "old": [
@@ -343,12 +370,12 @@
      "The highest load factor is worked out for 2,550 pounds with the flaps up: the square of the ratio of calibrated airspeed to the stall speed of 53 knots, with the structural limit at 3.8 g. A hard pull at a low speed means a stall close to the ground."
     ],
     [
-     "خريطة التضاريس في G1000 تلوّن الأرض بالأحمر إذا كانت أعلى منك أو تحتك بأقل من 100 قدم، وبالأصفر حتى 1,000 قدم تحتك. هي عرض للمساعدة وليست إنذاراً. ونظام TAWS بالصوت ليس في كل سيسنا: راجع تجهيزات طائرتك.",
-     "The G1000's terrain map colours the ground red if it is above you or less than 100 feet below you, and yellow down to 1,000 feet below you. It is a display to help you, not a warning. A TAWS with voice alerts is not in every Cessna: check your aircraft's equipment."
+     "خريطة التضاريس في G1000 تلوّن الأرض بالأحمر إذا كانت أعلى منك أو تحتك بأقل من 100 قدم، وبالأصفر حتى 1,000 قدم تحتك. هي عرض للمساعدة وليست إنذاراً، ويمنع الدليل الاعتماد عليها وسيلة أساسية لتجنّب التضاريس: الابتعاد عن الأرض مسؤولية الطيار دائماً. ونظام TAWS بالصوت ليس في كل سيسنا: راجع تجهيزات طائرتك.",
+     "The G1000's terrain map colours the ground red if it is above you or less than 100 feet below you, and yellow down to 1,000 feet below you. It is a display to help you, not a warning, and the manual prohibits using it as the primary means of avoiding terrain: keeping clear of the ground is always the pilot's responsibility. A TAWS with voice alerts is not in every Cessna: check your aircraft's equipment."
     ],
     [
-     "عند إنذار PULL UP لا تبحث عن السبب: نفّذ فوراً مناورة الإنقاذ المكتوبة في دليل طائرتك.",
-     "On a PULL UP warning do not look for the reason: carry out at once the escape manoeuvre written in your aircraft's manual."
+     "إذا كان في طائرتك جهاز TAWS فاقرأ ملحقه قبل الطيران. وعند إنذار PULL UP لا تبحث عن السبب: نفّذ فوراً مناورة الإنقاذ المكتوبة في ذلك الملحق.",
+     "If your aircraft has a TAWS, read its supplement before you fly. On a PULL UP warning do not look for the reason: carry out at once the escape manoeuvre written in that supplement."
     ],
     [
      "h₁ تزيد مع v_z، وh₂ تزيد مع مربعه.",
@@ -602,8 +629,8 @@
      "A weather map with isobars around a low, the wind turning anticlockwise, and two Cessnas heading east: one with the wind and one against it, and a curve of wind speed with latitude"
     ],
     [
-     "مثال السيسنا: على 6,000 قدم وبسرعة حقيقية 119 عقدة، ريح 29 عقدة تجعل سرعتك الأرضية 148 عقدة معها و90 عقدة عكسها. مسافة 100 ميل بحري تأخذ 41 دقيقة ذهاباً مع الريح و66 دقيقة رجوعاً عكسها، فاحسب وقود الرجوع قبل الذهاب.",
-     "Cessna example: at 6,000 feet and a true airspeed of 119 knots, a wind of 29 knots gives a ground speed of 148 knots with it and 90 knots against it. A distance of 100 nautical miles takes 41 minutes out with the wind and 66 minutes back against it, so work out the fuel for the return before you leave."
+     "مثال السيسنا: على 6,000 قدم وبسرعة حقيقية 119 عقدة، ريح 29 عقدة تجعل سرعتك الأرضية 148 عقدة معها و90 عقدة عكسها. مسافة 100 ميل بحري تأخذ نحو 41 دقيقة ذهاباً مع الريح ونحو 66 دقيقة رجوعاً عكسها، فاحسب وقود الرجوع قبل الذهاب.",
+     "Cessna example: at 6,000 feet and a true airspeed of 119 knots, a wind of 29 knots gives a ground speed of 148 knots with it and 90 knots against it. A distance of 100 nautical miles takes about 41 minutes out with the wind and about 66 minutes back against it, so work out the fuel for the return before you leave."
     ],
     [
      "السرعة الحقيقية للسيسنا",
@@ -697,8 +724,8 @@
      "A column of sinking air spreading over the ground and the Cessna approaching on a path through it, and curves of the headwind and the airspeed along the path"
     ],
     [
-     "الانفجار الهابط تيار هابط قوي من سحابة عاصفة يصطدم بالأرض ويتفرق منها أفقياً. الطائرة التي تعبره على مسار الاقتراب تواجه أولاً ريحاً أمامية متزايدة فتزداد سرعتها الهوائية وترتفع فوق المسار، ثم تدخل قلب التيار الهابط، ثم تنقلب الريح إلى خلفية فتنزل سرعتها الهوائية بسرعة.",
-     "A microburst is a strong downdraft from a storm cloud that hits the ground and spreads out sideways. An aircraft crossing it on the approach first meets a growing headwind, so its airspeed rises and it climbs above the path; then it enters the core of the downdraft; then the wind turns into a tailwind and its airspeed falls quickly."
+     "الانفجار الهابط تيار هابط قوي من سحابة ركامية، حتى لو بدت غير خطيرة، يصطدم بالأرض ويتفرق منها أفقياً. الطائرة التي تعبره على مسار الاقتراب تواجه أولاً ريحاً أمامية متزايدة فتزداد سرعتها الهوائية وترتفع فوق المسار، ثم تدخل قلب التيار الهابط، ثم تنقلب الريح إلى خلفية فتنزل سرعتها الهوائية بسرعة.",
+     "A microburst is a strong downdraft from a convective cloud, even one that looks harmless, and it hits the ground and spreads out sideways. An aircraft crossing it on the approach first meets a growing headwind, so its airspeed rises and it climbs above the path; then it enters the core of the downdraft; then the wind turns into a tailwind and its airspeed falls quickly."
     ],
     [
      "إن بقيت السرعة الأرضية ثابتة تقريباً تتبع السرعة الهوائية تغير الريح الأمامية: V(s) = V₀ + [W(s) − W(0)]. فالتغيّر الكلي بين القمة والقاع يساوي ضعف شدة التفرق. تقترب السيسنا بسرعة قليلة، فهامشها فوق الانهيار قليل بالعقد: من 65 عقدة مؤشرة (68 مصحّحة) إلى الانهيار عند 48 مصحّحة نحو 20 عقدة فقط.",
@@ -754,7 +781,7 @@
     ],
     [
      "يذكر دليل AIM الأمريكي أن الريح المتفرقة قد تبلغ 45 عقدة لكل جهة، أي تغيراً قدره 90 عقدة. زر «انفجار شديد» يبين ذلك: لا توجد سرعة اقتراب للسيسنا تكفيه.",
-     "The American AIM says the outflow can reach 45 knots on each side, a change of 90 knots. The \"Severe microburst\" button shows this: no approach speed of the Cessna is enough for it."
+     "The American AIM says the outflow can reach 45 knots on each side, a change of 90 knots. The \"Strong microburst\" button shows this: no approach speed of the Cessna is enough for it."
     ],
     [
      "ليس في السيسنا جهاز ينذر بقص الريح. العلامات: عاصفة أو مطر متدلٍّ لا يصل الأرض، حلقة غبار على الأرض، أو سرعة تزيد فجأة في الاقتراب من غير سبب. لا تنقص القدرة عند هذه الزيادة: النقص يأتي بعدها.",
@@ -819,8 +846,8 @@
      "Over the limit: slow down"
     ],
     [
-     "الجناح ينهار قبل هذا الحمل",
-     "The wing stalls before this load"
+     "الجناح ينهار عند هذا الحمل",
+     "The wing stalls at this load"
     ],
     [
      "أسرع من توصية الدليل",
@@ -944,7 +971,7 @@
     ],
     [
      "عند «جليد شديد» تصير سرعة الانهيار بلا قلابات نحو 71 عقدة مصحّحة، يعني داخل سرعات الاقتراب العادية للسيسنا بلا قلابات: 65 إلى 75 عقدة مؤشرة. ومع الجليد يزيد السحب أيضاً، وقد لا تكفي القدرة الكاملة لحفظ الارتفاع.",
-     "With “Severe icing” the stall speed with flaps up becomes about 71 knots calibrated, which is inside the Cessna's normal approach speeds with flaps up: 65 to 75 knots indicated. Ice also adds drag, and full power may not be enough to hold height."
+     "With “Severe ice” the stall speed with flaps up becomes about 71 knots calibrated, which is inside the Cessna's normal approach speeds with flaps up: 65 to 75 knots indicated. Ice also adds drag, and full power may not be enough to hold height."
     ],
     [
      "في السيسنا تسخين لأنبوب بيتو، وهواء دافئ للزجاج الأمامي، وهواء بديل للمحرك إذا انسد مدخل الهواء، وتنقص معه القدرة نحو 10% عند الخانق الكامل. هذه تساعدك على الخروج فقط، ولا تسمح لك بالطيران في الجليد.",
@@ -955,12 +982,12 @@
      "Thin shapes gather the drops faster than the wing does, and the horizontal tail is one of them. If you see ice on the wing, the tail has more."
     ],
     [
-     "القطرات السائلة أكثر ما تكون قرب الصفر، وتحت −20 °C أغلب السحب بلورات جليد. والمختبر لا يحسب هذا النقص. والمطر المتجمد يقع تحت السحابة أيضاً، فلا تحتاج أن تدخلها حتى يتجمد الجناح.",
-     "Liquid drops are most plentiful near zero, and below −20 °C most clouds are ice crystals. The lab does not work out that drop. Freezing rain also falls below the cloud, so the wing can ice up without your entering one."
+     "يبدأ الحساب هنا من الصفر، لكن دليل AIM يقول: توقّع الجليد في السحاب أو المطر من +2 حتى −10 °C. القطرات السائلة أكثر ما تكون قرب الصفر، وتحت −20 °C أغلب السحب بلورات جليد. والمختبر لا يحسب هذا النقص. والمطر المتجمد يقع تحت السحابة أيضاً، فلا تحتاج أن تدخلها حتى يتجمد الجناح.",
+     "The calculation here starts at zero, but the AIM says to expect ice in cloud or rain from +2 down to −10 °C. Liquid drops are most plentiful near zero, and below −20 °C most clouds are ice crystals. The lab leaves this decrease out. Freezing rain also falls below the cloud, so the wing can ice up without your entering one."
     ],
     [
-     "إذا بدأ الجليد: شغّل تسخين بيتو، وارجع من حيث أتيت أو انزل إلى هواء أدفأ إذا سمحت الأرض، واطلب المساعدة من المراقبة، واتبع قائمة الجليد في فصل الطوارئ بدليل طائرتك. ولا تنتظر صافرة الانهيار: قد يبدأ الانهيار قبلها.",
-     "If ice starts to form: switch on the pitot heat, go back the way you came or go down to warmer air if the ground allows it, ask the controllers for help, and follow the icing checklist in the emergency section of your airplane's manual. Do not wait for the stall horn: the stall may begin before it sounds."
+     "إذا بدأ الجليد: شغّل تسخين بيتو، وارجع من حيث أتيت أو غيّر ارتفاعك إلى هواء أدفأ، ولا تنزل إلا إذا سمحت الأرض. والهواء الأدفأ ليس دائماً تحتك: في المطر المتجمد يكون فوقك. واطلب المساعدة من المراقبة، واتبع قائمة الجليد في فصل الطوارئ بدليل طائرتك. ولا تنتظر صافرة الانهيار: قد يبدأ الانهيار قبلها.",
+     "If ice starts to form: switch on the pitot heat, go back the way you came or change altitude to warmer air, and descend only if the ground allows it. Warmer air is not always below you: in freezing rain it is above. Ask the controllers for help, and follow the icing checklist in the emergency section of your airplane's manual. Do not wait for the stall horn: the stall may begin before it sounds."
     ],
     [
      "ماذا يحدث لسرعة انهيار السيسنا عند تراكم الجليد؟",
@@ -969,6 +996,18 @@
     [
      "اعرض أنبوب بيتو وفتحات الزجاج على الطائرة",
      "Show the pitot tube and the windshield outlets on the aircraft"
+    ],
+    [
+     "قرب الصفر: الجليد ممكن",
+     "Near zero: ice is possible"
+    ],
+    [
+     "هواء دافئ: لا جليد",
+     "Warm air: no ice"
+    ],
+    [
+     "ابتعد عن السحاب والمطر",
+     "Keep out of cloud and rain"
     ]
    ],
    "pat": [
@@ -1031,8 +1070,8 @@
      "Engine power (estimate)"
     ],
     [
-     "زيادة السرعة الحقيقية لنفس المؤشرة",
-     "Rise in true airspeed for the same indicated"
+     "فرق السرعة الحقيقية لنفس المؤشرة",
+     "Change in true airspeed for the same indicated"
     ],
     [
      "أقصى صعود من الجدول",
@@ -1269,7 +1308,7 @@
     ],
     [
      "النموذج يقرب موجة جبلية ثابتة بمعامل رنين تجريبي؛ الأمواج الفعلية تتأثر بتغير الريح مع الارتفاع وبتضاريس معقدة. لا تستعمل أرقامه لتقرر أن الطيران آمن.",
-     "The model is close to a steady mountain wave with an empirical resonance factor; real waves change with the wind at each height and with complicated ground. Do not use its figures to decide that a flight is safe."
+     "The model approximates a steady mountain wave with an empirical resonance factor; real waves change with the wind at each height and with complicated ground. Do not use its figures to decide that a flight is safe."
     ],
     [
      "ينصح دليل الطيارين AIM من FAA بألا تطير طائرة خفيفة في الجبال إذا زادت الريح على ارتفاعك عن 35 ميلاً في الساعة (نحو 30 عقدة)، ويذكر أن تياراً هابطاً من 1,500 إلى 2,000 قدم في الدقيقة خلف الجبل ليس نادراً. هذا ضعف أقصى صعود للسيسنا عند سطح البحر (730) أو أكثر.",
