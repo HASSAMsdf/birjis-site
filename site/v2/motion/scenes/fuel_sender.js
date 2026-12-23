@@ -1,0 +1,31 @@
+// E082: the float's arm moves a wiper along a resistor, the electronics turn it into a reading. Zero while fuel is left, a float that sticks, a loose connector, an open circuit.
+import { cl, seg, lerp, alpha, mix, split, fit, z1, tags, line, poly, disc, box, path, cross, label, screen, arrow } from "../draw.js";
+export default {
+  id: "fuel_sender", kind: "diagram", dur: 24,
+  labels: { "العوامة": "Float", "المقاومة": "Resistor", "المنزلق": "Wiper", "غير قابل للاستعمال": "Unusable fuel", "ذراع عالق": "Stuck arm", "موصل مرتخٍ": "Loose connector", "دائرة مفتوحة": "Open circuit", "الوقود في الخزان": "Fuel in the tank", "القراءة": "Reading" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const [A, B] = split(W, H, 0.66), wide = B[0] > 0, z = z1(W, H), T = tags(g, W, H, C, env), F = fit(A, 330, 210, 6), s = F.s, P = F.P, L = (q, c, w) => line(g, q.map((v) => P(...v)), c, w * s);
+    // what is in the tank, where the float is, what the wire carries
+    const lvl = lerp(lerp(0.88, 0.1, seg(p, 0.03, 0.38)), 0.8, seg(p, 0.47, 0.6)), stuck = seg(p, 0.43, 0.46) * (1 - seg(p, 0.655, 0.67)), fl = lerp(p < 0.47 ? lvl : 0.1, 0.8, seg(p, 0.66, 0.72)), loose = seg(p, 0.75, 0.77), open = p > 0.9, rd = (v) => cl((v - 0.1) / 0.86, 0, 1), shake = loose && !open ? 0.5 + 0.5 * Math.sin(p * 330) : 0, read = open ? null : loose ? rd(fl) * lerp(1, 0.12, shake) : rd(fl);
+    // the tank with its fuel
+    const x0 = 116, x1 = 322, y0 = 24, y1 = 178, Y = (v) => lerp(y1 - 6, y0 + 10, v), tk = [[x0, y0 + 8], [x0 + 40, y0], [x1 - 14, y0 + 6], [x1, y0 + 20], [x1, y1], [x0, y1]].map((q) => P(...q)); poly(g, tk, C.panel); g.save(); g.beginPath(); tk.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); g.clip(); const f0 = P(x0, Y(lvl)), f1 = P(x1, y1); g.fillStyle = alpha(C.fuel, 0.42); g.fillRect(f0[0], f0[1], f1[0] - f0[0], f1[1] - f0[1]); const u = P(x0, Y(0.1)); g.fillStyle = alpha(C.fuel, 0.4); g.fillRect(u[0], u[1], f1[0] - u[0], f1[1] - u[1]); line(g, [f0, [f1[0], f0[1]]], C.fuel, 2.2 * s); g.restore(); poly(g, tk, null, C.muted, 2.2); if (lvl > 0.13) L([[x0 + 4, Y(0.1)], [x1 - 4, Y(0.1)]], alpha(C.ink, 0.35), 1.2);
+    // the sender: the arm turns in the tank's wall, the wiper outside slides along the resistor
+    const px = x0, py = 100, R = 116, r = 58, a = Math.asin(cl((Y(fl) - py) / R, -0.95, 0.95)), fx = px + Math.cos(a) * R, fy = py + Math.sin(a) * R, q = (k, t) => [px - Math.cos(t) * k, py - Math.sin(t) * k], rz = []; for (let i = 0; i <= 26; i++) rz.push(q(r + (i % 2 ? 5 : -5), lerp(-0.78, 0.78, i / 26))); L(rz, C.ink, 2.2);
+    const hot = stuck > 0.5 ? C.accent : C.ink; L([[px, py], [fx, fy]], hot, 3.4); L([[px, py], q(r + 3, a)], C.accent, 4); disc(g, ...P(...q(r + 1, a)), 5 * s, C.accent); box(g, ...P(px - 9, py - 15), 18 * s, 30 * s, 3, mix(C.panel, C.struct, 0.7), C.ink, 1.3); disc(g, ...P(px, py), 4.4 * s, stuck > 0.5 ? C.accent : C.ink); box(g, ...P(fx - 15, fy - 8), 30 * s, 16 * s, 8 * s, mix(C.panel, C.ink, 0.75), hot, 1.8);
+    // the wires: the resistor in series with the display (through the connector), the wiper to ground
+    const n = q(r, 0.78), ex = px - 14; L([[px - 6, py + 12], [ex, py + 20], [ex, 194]], loose ? C.accent : C.muted, 2.4); for (const i of [0, 1, 2]) L([[ex - 9 + 3 * i, 194 + 4 * i], [ex + 9 - 3 * i, 194 + 4 * i]], loose ? C.accent : C.muted, 2);
+    const S = wide ? [B[0] + B[2] * 0.1, B[1] + B[3] * 0.3, B[2] * 0.8, B[3] * 0.36] : [B[0] + B[2] * 0.2, B[1] + B[3] * 0.2, B[2] * 0.6, B[3] * 0.62], w0 = P(...n), sig = open ? C.line : C.sys;
+    const route = wide ? [w0, [w0[0], 10], [S[0] + S[2] / 2, 10], [S[0] + S[2] / 2, S[1] - 7]] : [w0, [w0[0], P(0, 8)[1]], [P(4, 0)[0], P(0, 8)[1]], [P(4, 0)[0], S[1] + S[3] / 2], [S[0] - 7, S[1] + S[3] / 2]], w = path(route), cu = wide ? 0.5 : 0.62, c0 = w.at(cu), gap = loose * (open ? 0.05 : 0.02 + 0.02 * shake); line(g, w.part(0, cu - gap), loose ? C.accent : C.sys, 3 * z); line(g, w.part(cu + gap, 1), loose && !open ? alpha(C.sys, 1 - 0.8 * shake) : sig, 3 * z);
+    if (!open) for (let i = 0; i < 10; i++) { const v = (i / 10 + p * 7) % 1; if (loose && v > cu - gap && shake > 0.5) continue; const m = w.at(v); disc(g, m.x, m.y, 2.2 * z, mix(C.sys, C.ink, 0.5)); }
+    for (const d of [-1, 1]) { const m = w.at(cu + d * (gap + 6 / w.len * z)); g.save(); g.translate(m.x, m.y); g.rotate(m.a); box(g, -6 * z, -6 * z, 12 * z, 12 * z, 2, mix(C.panel, loose ? C.accent : C.struct, 0.75), C.ink, 1.1); g.restore(); }
+    // the display
+    screen(g, ...S, C); const bx = S[0] + S[2] * 0.1, bw = S[2] * 0.8, yy = S[1] + S[3] * 0.62; line(g, [[bx, yy], [bx + bw, yy]], "#FFFFFF", 2.4); for (let i = 0; i <= 4; i++) line(g, [[bx + bw * i / 4, yy], [bx + bw * i / 4, yy - 7 * z]], "#FFFFFF", 1.6); label(g, "0", bx, yy + 12 * z, { s: T.fs, mono: true, c: "#FFFFFF" }); label(g, "F", bx + bw, yy + 12 * z, { s: T.fs, mono: true, c: "#FFFFFF" });
+    if (read == null) { for (const d of [0, 1]) line(g, [[bx, S[1] + (d ? S[3] - 6 : 6)], [bx + bw, S[1] + (d ? 6 : S[3] - 6)]], C.power, 4 * z); } else { if (loose) for (const v of [0.12, 0.38, 0.7, 1]) { const X = bx + bw * rd(fl) * v; poly(g, [[X - 8 * z, yy - 21 * z], [X + 8 * z, yy - 21 * z], [X, yy - 6 * z]], "rgba(255,255,255,0.22)"); } const X = bx + bw * read; poly(g, [[X - 8 * z, yy - 21 * z], [X + 8 * z, yy - 21 * z], [X, yy - 6 * z]], read < 0.02 ? C.accent : "#FFFFFF"); }
+    T.keep([S[0] - 8, S[1] - 8, S[2] + 16, S[3] + 16]); T.keep([...P(fx - 16, fy - 9), 32 * s, 18 * s]); T.keep([...P(px - 12, py - 18), 24 * s, 36 * s]);
+    if (p < 0.3) { T("العوامة", ...P(fx, fy), { at: "tb", d: 13 * s }); T("المقاومة", ...P(...q(r + 6, 0.35)), { at: "l", d: 3, mw: 56 * s }); T("المنزلق", ...P(58, 164), { at: "c", c: C.accent }); T("القراءة", S[0] + S[2] * (wide ? 0.5 : 1), S[1] + S[3] * (wide ? 1 : 0.5), { at: wide ? "b" : "r", d: 10, c: C.muted }); }
+    else if (p < 0.43) { T("غير قابل للاستعمال", ...P(258, Y(0.1)), { at: "t", d: 8 * s, c: C.fuel }); }
+    else if (p < 0.66) { T("ذراع عالق", ...P((px + fx) / 2 + 8, (py + fy) / 2), { at: "r", d: 14 * s, c: C.accent }); if (p > 0.55) T("الوقود في الخزان", ...P(230, Y(lvl)), { at: "bt", d: 6, c: C.fuel }); }
+    else if (loose) T(open ? "دائرة مفتوحة" : "موصل مرتخٍ", c0.x, c0.y, { at: wide ? "b" : "rb", d: 14 * z, c: open ? C.power : C.accent });
+  },
+};

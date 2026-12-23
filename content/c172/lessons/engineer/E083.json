@@ -57,6 +57,45 @@
    "text_en": "The Aviation Maintenance Technician Handbook—Powerplant explains the high-tension magneto as follows. A permanent magnet rotates between pole shoes, so the field changes in an iron core that carries two coils: a primary coil of a few turns of heavy wire, and a secondary coil of many turns of fine wire. Current flows in the primary coil through the closed breaker points. When this current reaches its peak, the cam suddenly opens the points, the field collapses rapidly, and a very high voltage is induced in the secondary coil. The magneto capacitor, or condenser, connected across the points, prevents arcing between them and speeds up the collapse of the field. The distributor then directs the high voltage to the correct lead in the harness according to the firing order.\n\nThe instant the points open relative to the position of the rotating magnet is called the E-gap, and it is the internal timing. If it is off, the spark weakens even when the timing to the engine is correct."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "magneto_spark",
+   "caption": "الشرارة تولد لحظة تفتح النقاط",
+   "caption_en": "The spark is made at the moment the points open",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.26,
+     "text": "يدور المغناطيس بين القطبين فيتغير المجال في القلب الحديدي، ويكبر التيار في الملف الأساسي عبر النقاط المغلقة.",
+     "text_en": "The magnet turns between the pole shoes, the field in the iron core changes, and the current in the primary coil grows through the closed points."
+    },
+    {
+     "at": 0.27,
+     "show": 0.41,
+     "text": "عند أقصى التيار تفتح الحدبة النقاط: ينهار المجال، ويتولد في الملف الثانوي جهد عالٍ يصنع الشرارة.",
+     "text_en": "When the current is greatest the cam opens the points: the field collapses, and the secondary coil makes the high voltage of the spark."
+    },
+    {
+     "at": 0.43,
+     "show": 0.58,
+     "text": "وفي كل فتحة تالية يوجّه الموزّع الجهد إلى السلك التالي في الحزمة.",
+     "text_en": "At each following opening the distributor sends the voltage to the next lead of the harness."
+    },
+    {
+     "at": 0.6,
+     "show": 0.8,
+     "text": "المفتاح على OFF: السلك الأرضي يصل الملف الأساسي بالأرض. تفتح النقاط ولا ينقطع التيار، فلا شرارة.",
+     "text_en": "The switch is at OFF: the P-lead connects the primary coil to ground. The points open but the current is not cut, so there is no spark."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "انقطع السلك الأرضي: المفتاح على OFF والمغناطيس يشعل. عامل المروحة كأنها حية.",
+     "text_en": "The P-lead is broken: the switch is at OFF and the magneto still fires. Treat the propeller as live."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "وصلة الدفع والسلك الأرضي",
    "heading_en": "Impulse coupling and P-lead",

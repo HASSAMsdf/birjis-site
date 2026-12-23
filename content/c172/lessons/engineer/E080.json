@@ -96,6 +96,45 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "muffler_crack",
+   "caption": "ماذا يخفي غلاف التسخين؟",
+   "caption_en": "What does the heat shroud hide?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "الكاتم وغلاف التسخين مركّب عليه: من الخارج كل شيء يبدو سليماً.",
+     "text_en": "The muffler with the heat shroud installed: from the outside everything looks sound."
+    },
+    {
+     "at": 0.17,
+     "show": 0.38,
+     "text": "داخل الغلاف يمر هواء خارجي على جدار الكاتم الحار فيسخن، ثم يذهب إلى المقصورة.",
+     "text_en": "Inside the shroud, outside air passes over the hot muffler wall, is heated, and goes to the cabin."
+    },
+    {
+     "at": 0.41,
+     "show": 0.58,
+     "text": "شق في هذا الجدار يُدخل العادم إلى هواء التدفئة: أول أكسيد الكربون يصل إلى المقصورة بلا لون ولا رائحة.",
+     "text_en": "A crack in this wall lets exhaust into the heating air: carbon monoxide reaches the cabin, with no color and no smell."
+    },
+    {
+     "at": 0.61,
+     "show": 0.82,
+     "text": "بعد أن يبرد العادم تماماً تنزع الغلاف، فترى الشق وحوله ترسبات رمادية فاتحة تركها الغاز.",
+     "text_en": "Once the exhaust has cooled completely you remove the shroud and see the crack, with the light gray deposits the gas has left around it."
+    },
+    {
+     "at": 0.84,
+     "show": 1,
+     "text": "وإذا طلب الدليل اختبار تسرب: هواء بضغط منخفض من الداخل ومحلول صابون من الخارج، والفقاعات تدل على الموضع.",
+     "text_en": "And if the manual calls for a leak test: low-pressure air inside, soap solution outside, and the bubbles show the place."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "غاز بلا لون ولا رائحة",

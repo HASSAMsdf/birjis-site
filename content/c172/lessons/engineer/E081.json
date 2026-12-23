@@ -63,6 +63,45 @@
    "text_en": "Besides the two knobs, there are adjustable fresh-air vents near the cabin ceiling, which take their air from inlets in the wings; the occupant opens, closes and aims them by hand, independently of the heating.\n\nDefogging works on a simple principle: fog on the inside of the windshield is moisture in the cabin air condensing on cold glass, when the glass temperature is below the dew point of that air. The defroster directs warm air onto the inside surface of the windshield, raising its temperature above the dew point, so the fog clears. But it does not remove ice from the outside surface, and it is not a system for flight in icing conditions.\n\nIn the 172S, air from the manifold reaches the two defrost outlets at the base of the windshield through two ducts, and each outlet has a small knob that moves a sliding valve to adjust the amount of air coming out of it. The temperature of this air is set by the cabin heat and cabin air knobs. So a closed valve cuts off the air to the windshield even though the heating is working; check it before you suspect the system."
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "windshield_defog",
+   "caption": "كيف يزول الضباب عن الزجاج؟",
+   "caption_en": "How does the fog leave the windshield?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "الضباب من الداخل: رطوبة هواء المقصورة تكاثفت على زجاج أبرد من نقطة الندى.",
+     "text_en": "The fog is on the inside: moisture in the cabin air has condensed on glass colder than the dew point."
+    },
+    {
+     "at": 0.14,
+     "show": 0.36,
+     "text": "تسحب مقبض التدفئة فيفتح صمام الجدار الناري ويصل الهواء الدافئ إلى الأرضية. الزجاج يبقى ضبابياً، لأن صمامي فتحتيه مغلقان.",
+     "text_en": "You pull the cabin heat knob: the firewall valve opens and warm air reaches the floor. The glass stays fogged, because the valves of its two outlets are closed."
+    },
+    {
+     "at": 0.39,
+     "show": 0.67,
+     "text": "تفتح صمامي الفتحتين: يصعد الهواء الدافئ على السطح الداخلي للزجاج فيسخن، ويزول الضباب من الأسفل إلى الأعلى.",
+     "text_en": "You open the valves of the two outlets: warm air rises over the inside of the glass and warms it, and the fog clears from the bottom up."
+    },
+    {
+     "at": 0.69,
+     "show": 0.84,
+     "text": "الجليد الذي يتكوّن على السطح الخارجي لا يزيله الهواء الدافئ. هذا مزيل ضباب، وليس نظاماً للطيران في ظروف التجمد.",
+     "text_en": "Ice that forms on the outside surface is not removed by the warm air. This is a defroster, not a system for flight in icing conditions."
+    },
+    {
+     "at": 0.86,
+     "show": 1,
+     "text": "تدفع المقبض فيُغلق الصمام بإحكام وينقطع الهواء الدافئ. الصمام الذي لا يُغلق يُصلح قبل الطيران.",
+     "text_en": "You push the knob in: the valve closes tightly and the warm air stops. A valve that does not close is repaired before flight."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض التدفئة ومقبض الهواء",
    "label_en": "Show in the cockpit: the cabin heat knob and the cabin air knob",

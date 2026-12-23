@@ -42,6 +42,39 @@
    "text_en": "A spark plug has a threaded metal shell, a ceramic insulator, a center electrode that receives the high voltage from the harness, and one or more ground electrodes on the shell. The spark jumps the spark plug gap between the electrodes. Aircraft spark plugs are shielded: the top end is a metal shell to which the shielded harness lead connects.\n\nThere are two common types: the massive-electrode plug, with thick ground electrodes, and the fine-wire plug, with thin electrodes of precious metals, which lasts longer and fouls less but is more expensive and more sensitive to impact.\n\nThe heat range of a spark plug is its ability to carry heat away from the insulator tip. A hot plug retains more heat and so burns off deposits, but in a hot-running engine it can cause preignition. A cold plug carries heat away quickly, but in an engine that runs cool it fouls. That is why only the types the engine manufacturer approves for this engine are installed."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "plug_heat",
+   "caption": "المدى الحراري: من أين تخرج حرارة الطرف؟",
+   "caption_en": "Heat range: how does the heat leave the tip?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.18,
+     "text": "الاحتراق يسخّن طرف العازل في الشمعتين، ولا مخرج للحرارة إلا عبر العازل إلى جسم الشمعة ثم رأس الأسطوانة.",
+     "text_en": "Combustion heats the insulator tip of both plugs, and the only way out is through the insulator to the shell and then the cylinder head."
+    },
+    {
+     "at": 0.2,
+     "show": 0.42,
+     "text": "الشمعة الساخنة طريقها طويل فيبقى طرفها حاراً، والباردة طريقها قصير فتصرف الحرارة بسرعة.",
+     "text_en": "The hot plug has a long path, so its tip stays hot. The cold plug has a short one and carries the heat away quickly."
+    },
+    {
+     "at": 0.44,
+     "show": 0.65,
+     "text": "محرك بارد التشغيل: الساخنة تحرق ترسباتها، والباردة لا تقدر فتتسخ.",
+     "text_en": "An engine that runs cool: the hot plug burns off its deposits, the cold plug cannot, and it fouls."
+    },
+    {
+     "at": 0.68,
+     "show": 1,
+     "text": "محرك حار: طرف الساخنة يتوهج وقد يشعل الخليط قبل الشرارة. لذلك تركّب النوع المعتمد لهذا المحرك فقط.",
+     "text_en": "An engine that runs hot: the hot plug's tip glows and can light the mixture before the spark. So you install only the type approved for this engine."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الشمعات في رؤوس الأسطوانات وأسلاك الحزمة إليها",
    "label_en": "Show on the airplane: the spark plugs in the cylinder heads and the harness leads to them",

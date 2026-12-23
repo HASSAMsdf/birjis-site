@@ -43,6 +43,45 @@
    "text_en": "The handbook mentions several types: a simple sight glass, a mechanical float that moves a needle directly, an electrical system with a float and a resistor, and the capacitance system in large airplanes. In a capacitance-type fuel quantity system, long probes inside the tank act as capacitors: because fuel and air differ in their electrical properties, the capacitance changes with the level, and the system can give the fuel's mass, not only its volume.\n\nThe 172S, however, uses a float-type fuel quantity transmitter: a float on an arm inside the tank rises and falls with the fuel and moves a wiper along a variable resistor. The resistance changes with the level, and the airplane's electronics read this resistance and convert it into gallons shown on the engine indication strip, or move the two needles of the dual gauge on the analog panel."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "fuel_sender",
+   "caption": "من العوامة إلى القراءة، وأين تكذب",
+   "caption_en": "From the float to the reading, and where it goes wrong",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.24,
+     "text": "ينزل الوقود فتنزل العوامة، ويدور الذراع، ويتحرك المنزلق على المقاومة. الإلكترونيات تحوّل المقاومة إلى قراءة.",
+     "text_en": "The fuel goes down and the float with it, the arm turns, and the wiper moves along the resistor. The electronics turn the resistance into a reading."
+    },
+    {
+     "at": 0.3,
+     "show": 0.42,
+     "text": "القراءة صفر والخزان ليس جافاً: يبقى في الخزانين معاً {{fact:fuel.unusable}} غير قابلة للاستعمال.",
+     "text_en": "The reading is zero and the tank is not dry: {{fact:fuel.unusable}} of unusable fuel remain in the two tanks combined."
+    },
+    {
+     "at": 0.44,
+     "show": 0.63,
+     "text": "تعبّئ الخزان والقراءة لا تتغير: الذراع عالق أو العوامة تالفة.",
+     "text_en": "You fill the tank and the reading does not change: the arm is stuck or the float is damaged."
+    },
+    {
+     "at": 0.65,
+     "show": 0.85,
+     "text": "تحرر الذراع فصحّت القراءة، ثم صارت تقفز: افحص الموصل والأسلاك والتأريض.",
+     "text_en": "The arm is freed and the reading is right, and then it starts to jump: inspect the connector, the wiring and the ground."
+    },
+    {
+     "at": 0.9,
+     "show": 1,
+     "text": "علامة بيانات غير صالحة: غالباً دائرة مفتوحة. افحص الأسلاك قبل المرسل.",
+     "text_en": "An invalid-data mark: usually an open circuit. Check the wiring before the transmitter."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الخزانان المدمجان في الجناحين والشاشات التي تعرض الكمية",
    "label_en": "Show on the airplane: the two integral tanks in the wings and the displays that show the quantity",
