@@ -216,7 +216,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
   // v2: the airliner library's paid text comes from the server (tools/pages/legacy_split.mjs); a section-2 subscriber gets it, a free user sees the lock
   if (fs.existsSync(ROOT + '/build/paid/legacy.json') && fs.readFileSync(SITE + '/index.html', 'utf8').includes('<meta name="birjis-legacy" content="split">')) {
     const LEG = JSON.parse(fs.readFileSync(ROOT + '/build/paid/legacy.json', 'utf8'));
-    const SUB = { 2: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, PASSES = [['subscriber', SUB], ['free user', {}]];
+    const SUB = { 2: { live: true, expires_at: '2027-12-01T00:00:00Z' } }, CES = { 1: { live: true, forever: true, expires_at: '9999-12-31T00:00:00.000Z' } }, PASSES = [['subscriber', SUB], ['Cessna code', CES], ['free user', {}]];   // the Cessna's code opens the library too
     if (Object.keys(LEG.en || {}).length) PASSES.push(['subscriber in English', SUB, 'en']);   // the lesson's English left the page's dictionary and comes with it
     for (const [who, ent, lang] of PASSES) {
       const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
@@ -226,11 +226,11 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       if (lang === 'en') { await pg.evaluate('ilSetLang("en")'); await pg.waitForTimeout(1500); }
       await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(800); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1500);
       const st = await pg.evaluate('({intro:Array.isArray(LESSONS[Object.keys(LESSONS)[0]][3].intro), lock:!!document.querySelector("#lArt .acLock"), text:document.querySelector("#lArt").innerText.length})');
-      if (ent === SUB) ok(st.intro && !st.lock && st.text > 300, `v2 ${who}: paid library lesson fetched from the server and shown (${st.text} chars)`);
+      if (ent !== PASSES[2][1]) ok(st.intro && !st.lock && st.text > 300, `v2 ${who}: paid library lesson fetched from the server and shown (${st.text} chars)`);
       if (lang === 'en') { const key = (await pg.evaluate('Object.keys(LESSONS)[0]')) + ':3', want = Object.values((LEG.en || {})[key] || {}).filter((s) => s.length > 40 && !/[<&]/.test(s));
         const txt = await pg.evaluate('document.querySelector("#lArt").innerText.replace(/\\s+/g," ")'), shown = want.filter((s) => txt.includes(s.replace(/\s+/g, ' ').slice(0, 40)));
         ok(want.length && shown.length >= Math.ceil(want.length / 2), `v2 ${who}: the lesson's English came from the server and is shown (${shown.length}/${want.length} long sentences)`); }
-      if (ent !== SUB) ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
+      if (ent === PASSES[2][1]) ok(!st.intro && st.lock, `v2 ${who}: paid library lesson locked, its text is not in the page`);
       errs.forEach((e) => fails.push(`v2 ${who}: ${e}`)); if (SHOTS) await pg.screenshot({ path: `${SHOTS}/mobile-09-library-${lang === 'en' ? 'paid-en' : ent === SUB ? 'paid' : 'locked'}.png` }); await ctx.close();
     }
     // the airliners' sub-parts (legacy_split.mjs): their detail left the page. A section-2 subscriber who opens a 737 sub-part gets it from
@@ -279,7 +279,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
     }
     // one section map (186c AC_SEC, 186e SEC_V2): the page's map = content/sections.json, and no price is in the page; the sub-part lock of a
     // student without a code names the section of the aircraft on screen only (737 → section 2, A380 → section 3) with «عندي كود»; a
-    // library lesson's lock names both airliner sections
+    // library lesson's lock names all three sections
     { const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } }), pg = await ctx.newPage(), errs = []; pg.on('pageerror', (e) => errs.push(String(e)));
       await pg.route('**/api/auth/me', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: { ...ME.user, ent: {} }, config: {} }) }));
       try {
@@ -298,7 +298,7 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
         }
         await pg.evaluate('setTab("learn")'); await pg.waitForTimeout(600); await pg.evaluate('lrnOpen(Object.keys(LESSONS)[0],3)'); await pg.waitForTimeout(1200);
         const LL = await pg.evaluate('(()=>{const l=document.querySelector("#lArt .acLock"); return l?l.textContent.replace(/\\s+/g," "):""})()');
-        ok(/737/.test(LL) && /A380/.test(LL) && !PAY.test(LL), `sections: a library lesson's lock still names both airliner sections «${LL.slice(0, 120)}»`);
+        ok(/سيسنا 172/.test(LL) && /737/.test(LL) && /A380/.test(LL) && !PAY.test(LL), `sections: a library lesson's lock names every section, any of which opens it «${LL.slice(0, 120)}»`);
         // a Cessna lesson (186l): none is free (config/access.json); all are section 1, whose lock names that section alone, with «عندي كود»
         const C7 = await pg.evaluate('({free:["c7e","c7p"].reduce((a,b)=>a+LESSONS[b].filter((l,i)=>!acLocked("lesson",b,i)).length,0), f0:acLocked("lesson","c7e",0), l1:acLocked("lesson","c7e",1), h:(()=>{const d=document.createElement("div"); d.innerHTML=acLockHTML("lesson",AC_SEC.c172); const l=d.querySelector(".acLock"); return {t:l.textContent.replace(/\\s+/g," "), code:!!l.querySelector("[data-accode]")}; })()})');
         ok(C7.free === 0 && C7.f0 && C7.l1 && C7.h.code && !PAY.test(C7.h.t) && !/737|A380/.test(C7.h.t), `sections: without a code no Cessna lesson is open, the first of a module neither; the lock names section 1 alone ${JSON.stringify(C7)}`);

@@ -76,7 +76,7 @@ r = await redeem("  " + A.code.toLowerCase().replace(/-/g, " ") + " ", S1);
 ok(r.st === 200 && r.j.ok && r.j.forever === true && r.j.section_id === 1 && r.j.sections.join() === "1" && !("tag" in r.j), "the right code, typed in small letters with spaces -> open for ever", r.j);
 r = await lesson(S1); ok(r.st === 200 && r.t.includes(TEXT) && r.cc === "private, no-store", "after the code: the lesson's text comes, private, no-store");
 r = await call(F.content, "/api/part/1/wing", undefined, { cookie: S1 }); ok(r.st === 200 && r.t.includes(CARD), "...and the part card");
-r = await call(F.content, "/api/legacy/lesson/itf/0", undefined, { cookie: S1 }); ok(r.st === 402, "...but not another section's library");
+r = await call(F.content, "/api/legacy/lesson/itf/0", undefined, { cookie: S1 }); ok(r.st === 200 && r.t.includes(LIB) && r.cc === "private, no-store", "...and the library's lessons (the owner's decision, 2026-12-23)");
 r = await call(F.account, "/api/auth/me", undefined, { cookie: S1 }); ok(r.j.user.ent["1"].live && r.j.user.ent["1"].forever && !r.j.user.ent["2"], "the account shows section 1 open for ever, and no other", r.j.user.ent);
 w = await row(A.id); ok(w.status === "active" && w.student === "stud1@example.com" && w.redeemed_at && isFinite(Date.parse(w.redeemed_at)), "the list: active, by that student", w);
 ok(await C.hasEntitlement(u1, 1, Date.now() + 300 * 365 * DAY), "for ever means for ever");

@@ -2,7 +2,8 @@
 //   GET /api/lesson/:section/:id     a lesson body (+ the facts, glossary terms and sources it uses). No lesson is free (config/access.json free_lessons:
 //                                    false, the owner's decision); with true, the first of each unit needs no entitlement (paid.mjs sets L.free).
 //   GET /api/part/:section/:id       a detailed part card
-//   GET /api/legacy/lesson/:book/:i   the text of an airliner-library lesson (sections 2 and 3 share the library; tools/pages/legacy_split.mjs)
+//   GET /api/legacy/lesson/:book/:i   the text of a library lesson (tools/pages/legacy_split.mjs): the code of any section opens it, the Cessna's too
+//                                    (the owner's decision, 2026-12-23)
 //   GET /api/legacy/part/:ac/:id     the detail of an airliner sub-part (description, components, fasteners, inspection points; legacy_split.mjs):
 //                                    the section of that aircraft (b737 → 2, a380 / b747 → 3, content/sections.json), on an aircraft the
 //                                    part shows on (its `only`), for an entitled user or an admin
@@ -17,6 +18,8 @@ const json = (s, o) => j0(s, o, { "cache-control": "private, no-store" });
 const paid = () => globalThis.__BIRJIS_TEST_PAID || BUNDLE;
 // the section that sells each airliner (= content/sections.json "aircraft", the page's AC_SEC); a sub-part is read on one aircraft
 const LP_SEC = { b737: 2, a380: 3, b747: 3 };
+// the sections that open a library lesson: 2 and 3, which it was sold with, and 1 (the Cessna, the only aircraft shown)
+const libSecs = (P) => [...new Set([1, ...(P.legacy?.sections || [2, 3])])];
 const onlyHas = (o, ac) => !o || (Array.isArray(o) ? o.includes(ac) : o === ac);   // = jbOnlyHas in the page (src/js/002-p2g.js)
 const own = (o, k) => !!o && typeof o === "object" && Object.prototype.hasOwnProperty.call(o, k);
 // the sources a lesson cites ({title, url, license} by id, the public content/sources.json): only the ids in its own sources list
@@ -34,7 +37,7 @@ export default async (req, context) => {
   try {
     C_bind(context); const lg = new URL(req.url).pathname.match(/^\/api\/legacy\/lesson\/([a-z0-9]{1,12})\/(\d{1,3})$/);
     if (lg) { if (req.method !== "GET") return json(405, { error: "method" }); const P = paid(), L = P.legacy?.hand?.[`${lg[1]}:${lg[2]}`]; if (!L) return json(404, { error: "not_found" });
-      if (!(await anyOf(req, P.legacy.sections || [2, 3]))) { const u = await currentUser(req); return json(u ? 402 : 401, { error: u ? "subscribers_only" : "signin", sections: P.legacy.sections || [2, 3] }); }
+      if (!(await anyOf(req, libSecs(P)))) { const u = await currentUser(req); return json(u ? 402 : 401, { error: u ? "subscribers_only" : "signin", sections: libSecs(P) }); }
       return json(200, { lesson: L, en: P.legacy.en?.[`${lg[1]}:${lg[2]}`] || {} }); }   // en: the lesson's English translations (left the page's dictionary)
     const lq = new URL(req.url).pathname.match(/^\/api\/legacy\/part\/(b737|a380|b747)\/([a-z0-9_]{1,60})$/);
     if (lq) { if (req.method !== "GET") return json(405, { error: "method" }); const P = paid(), [, ac, id] = lq, D = own(P.legacy?.parts, id) ? P.legacy.parts[id] : null;
@@ -59,5 +62,5 @@ export default async (req, context) => {
     return json(200, { part: p, facts: factsOf(p, P) });
   } catch (e) { console.error("content", e?.message); return json(500, { error: "server" }); }
 };
-// a legacy lesson listed in sections 2 and 3 opens with either
+// a library lesson opens with any of its sections (libSecs)
 async function anyOf(req, secs) { for (const s of secs || []) if ((await allowed(req, s)).u) return true; return false; }

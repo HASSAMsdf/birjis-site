@@ -28,7 +28,7 @@ fs.mkdirSync(OUT, { recursive: true });
     await pg.route('**/api/auth/login', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ user: o.loginAs || U() }) }));
     await pg.route('**/api/auth/register', r => r.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ user: U({ active: false, paidUntil: 0, email: 'new@example.com' }) }) }));
     pg._red = []; await pg.route('**/api/redeem', r => { const c = r.request().postDataJSON().code; pg._red.push(c); const a = o.codes(c); if (a.me) me = a.me; r.fulfill({ status: a.st, contentType: 'application/json', body: JSON.stringify(a.j) }); });
-    if (o.split) await pg.route('**/api/legacy/**', r => { const live = me && (me.admin || Object.entries(me.ent || {}).some(([k, e]) => k > 1 && e.live)); pg._leg = (pg._leg || 0) + 1;
+    if (o.split) await pg.route('**/api/legacy/**', r => { const live = me && (me.admin || Object.entries(me.ent || {}).some(([, e]) => e.live)); pg._leg = (pg._leg || 0) + 1;
       r.fulfill({ status: live ? 200 : 402, contentType: 'application/json', body: JSON.stringify(live ? { lesson: { intro: ['نص الدرس من الخادم'], secs: [], quiz: [] } } : { error: 'subscribers_only' }) }); });
     if (o.owner !== undefined) await pg.addInitScript(own => { window.claude = { use: async n => n === 'user' ? { isOwner: async () => own } : null }; }, o.owner);   // Claude's viewer: who is looking
     if (o.split) await pg.route(u => u.pathname === '/', r => r.fulfill({ status: 200, contentType: TYPES['.html'], body: fs.readFileSync(SITE + '/index.html', 'utf8') }));   // the website's page as published (v2, split)

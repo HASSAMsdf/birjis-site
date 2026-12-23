@@ -57,9 +57,9 @@ r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(
 ok(r.j.lesson.body[0].text_en === EN_SECRET, "...with its English (text_en): the app shows it in English mode");
 ok(r.j.sources && Object.keys(r.j.sources).join() === "PHAK" && r.j.sources.PHAK.title === "FAA-H-8083-25C" && Object.getPrototypeOf(r.j.sources) === Object.prototype, `/api/lesson/1: sources holds only the lesson's own ids that exist (PHAK; not AFH or IM, not an unknown id, not __proto__) ${JSON.stringify(Object.keys(r.j.sources || {}))}`);
 r = await call(fns.content, "/api/part/1/wing", undefined, { cookie: A }); ok(r.st === 200 && r.j.part.description_en === PART_EN_SECRET, "section 1 entitlement opens a detailed part card, its English (description_en) with it");
-r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 402 && !JSON.stringify(r.j).includes("Paid library English"), "section 1 does NOT open the airliner library (sections 2/3), nor its English");
+r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 200 && r.j.en?.AbCd1234 === "Paid library English", "section 1 opens the library's lessons too, with their English (the owner's decision, 2026-12-23)");
 r = await call(fns.content, "/api/legacy/lesson/itf/3"); ok(r.st === 401, "airliner library without sign-in -> 401");
-await C.setExpiry(ua, 1, Date.now() - 1000, "admin", "test expired");
+await C.setExpiry(ua, 1, Date.now() - 1000, "admin", "test expired"); r = await call(fns.content, "/api/legacy/lesson/itf/3", undefined, { cookie: A }); ok(r.st === 402 && r.j.sections.join() === "1,2,3" && !JSON.stringify(r.j).includes("Paid library English"), "...and an expired section 1 does not -> 402");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "expired entitlement is refused");
 await C.grant(ua, 1, 30, "admin", null); await C.revoke(ua, 1, "test");
 r = await call(fns.content, "/api/lesson/1/E002", undefined, { cookie: A }); ok(r.st === 402, "revoked entitlement is refused");

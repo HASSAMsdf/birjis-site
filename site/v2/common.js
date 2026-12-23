@@ -134,17 +134,17 @@ async function accountPage(done) {
   const A = r.j, next = new URLSearchParams(location.search).get("next");
   // a model name such as «G1000 NXi-style» or «737-800» must not break at its hyphen (U+2011 is the non-breaking hyphen)
   const nbHyphen = (t) => t.replace(/(?<=\w)-(?=\w)/g, "\u2011");
-  const row = (s) => { const e = A.ent[s.id], ok = e?.live;
+  const row = (s) => { const e = s.id > 1 ? A.ent[best(s.id)] : A.ent[s.id], ok = e?.live;
     return `<div class="card sec still" data-sec="${s.id}"><h3>${esc(s.name_ar)}</h3><p class="muted">${nbHyphen(esc(s.summary_ar))}</p>
     <p>${ok ? `<span class="chip ok">✓ ${openTxt(e)}</span>` : e ? `<span class="chip lock">انتهى في ${esc(fmtDate(e.expires_at))}</span>` : '<span class="chip lock">يحتاج كود</span>'}</p>
     ${s.ready === false ? '<p class="muted">دروس هذا القسم قيد المراجعة، وتظهر هنا أول ما تُنشر.</p>' : ""}${ok ? `<a class="btn ghost" href="${esc(/\?/.test(s.path || "") ? s.path : (s.path || "") + "/")}">ادخل القسم</a>` : ""}</div>`; };
   const back = done && next && safeNext(next, location.origin);
-  // a hidden section that a code opened earlier still shows, once, by what it opens: 2 and 3 are both the library, and either one opens all of
-  // it, so it is open until the later end, and only that end is worth a reminder
+  // a hidden section that a code opened earlier still shows, once, by what it opens: 2 and 3 are both the library, which opens with any
+  // section, the Cessna's too (content.mjs libSecs), so it is open until the latest end, and only that end is worth a reminder
   const ent = A.ent || {}, endOf = (k) => (!ent[k] ? 0 : ent[k].forever ? 8.64e15 : Date.parse(ent[k].expires_at) || 0), last = (l) => l.sort((a, b) => !!ent[b].live - !!ent[a].live || endOf(b) - endOf(a))[0];
   const hid = last(Object.keys(ent).map(Number).filter((k) => !A.sections.some((s) => s.id === k)));
-  const same = (id) => last(Object.keys(ent).filter((k) => SEC_NAMES[k] === SEC_NAMES[id]));
-  const soon = [...new Map((A.notices || []).filter((n) => endOf(same(n.section_id)) <= Date.parse(n.expires_at)).map((n) => [SEC_NAMES[n.section_id], n])).values()];
+  const best = (id) => last(Object.keys(ent).filter((k) => SEC_NAMES[k] === SEC_NAMES[id] || (id > 1 && +k === 1)));
+  const soon = [...new Map((A.notices || []).filter((n) => endOf(best(n.section_id)) <= Date.parse(n.expires_at)).map((n) => [SEC_NAMES[n.section_id], n])).values()];
   const cards = hid ? [...A.sections, { id: hid, name_ar: SEC_NAMES[hid], summary_ar: "الدروس العامة بهندسة الطائرات وصيانتها والطيران، داخل التطبيق.", path: "/?tab=learn" }] : A.sections;
   root.innerHTML = `<p class="muted">مسجّل باسم <bdi>${esc(A.email)}</bdi> · <a href="/">التطبيق</a>${m.user.admin ? ' · <a href="/admin/">لوحة الأكواد</a>' : ""}</p>
   ${done ? `<p class="callout tip" role="status" tabindex="-1" id="codeDone"><strong class="ct">${esc(done)}</strong>${back && back !== "/account/" ? `<a class="btn" href="${esc(back)}">ارجع إلى صفحتك</a>` : ""}</p>` : ""}

@@ -16,18 +16,18 @@ const acCache=v=>{ try{ if(v===undefined) return JSON.parse(localStorage.getItem
 /* a deployment without the account function (a drag-and-drop of dist/site) unlocks everything rather than locking students out with no way in */
 const acPaid=()=>{ if(!ACCT.on) return false; if(ACCT.off) return true; if(ACCT.user) return !!(ACCT.user.active||ACCT.user.admin);
   if(!ACCT.loaded||ACCT.net){ const c=acCache(); return !!(c&&c.u>Date.now()); } return false; };
-/* v2 (site package with <meta name="birjis-legacy" content="split">): three sections, each opened by a code. The airliner library is shared by
-   sections 2 and 3, and the detailed sub-parts need the section of the aircraft on screen (2 = 737, 3 = A380/747). */
+/* v2 (site package with <meta name="birjis-legacy" content="split">): three sections, each opened by a code. The library's lessons open
+   with any of the three (the owner's decision, 2026-12-23), and the airliners' detailed sub-parts need the section of the aircraft on screen (2 = 737, 3 = A380/747). */
 ACCT.v2=!!document.querySelector('meta[name="birjis-legacy"]');
 const acSecLive=n=>!!(ACCT.user&&ACCT.user.ent&&ACCT.user.ent[n]&&ACCT.user.ent[n].live);
 /* one section map: which section opens each aircraft (= content/sections.json "aircraft"; tests/regression.js compares them). The section
-   of an item comes from the item: a Cessna book or part (LBOOK[b].ac / PARTS[id].only "c172") is section 1 whatever is on screen; the
-   airliner library is shared by sections 2 and 3 ([2,3]); an airliner sub-part belongs to the section of the airliner on screen. */
-const AC_SEC={c172:1,b737:2,a380:3,b747:3};
+   of an item comes from the item: a Cessna book or part (LBOOK[b].ac / PARTS[id].only "c172") is section 1 whatever is on screen; a
+   library lesson opens with any section (AC_LIB, = content.mjs libSecs); an airliner sub-part belongs to the section of the airliner on screen. */
+const AC_SEC={c172:1,b737:2,a380:3,b747:3}, AC_LIB=[1,2,3];
 const acC7Book=b=>!!(typeof LBOOK!=="undefined"&&LBOOK[b]&&LBOOK[b].ac==="c172");
 const acC7Part=id=>!!(typeof PARTS!=="undefined"&&PARTS[id]&&PARTS[id].only==="c172");
 function acSecOf(kind,a){
-  if(kind==="lesson") return acC7Book(a)?1:[2,3];
+  if(kind==="lesson") return acC7Book(a)?1:AC_LIB;
   if(kind==="part"){ if(acC7Part(a)) return 1; const s=AC_SEC[typeof S!=="undefined"&&S.ac]; return s>1?s:3; }
   if(kind==="cockpit") return AC_SEC.c172;   /* only the Cessna's cockpit has locked modes (186k); the airliners' stay free */
   return AC_SEC[a]||0;   /* any other kind: a = the aircraft */
@@ -46,21 +46,21 @@ function acLocked(kind,a,b){
   if(kind==="part"&&acC7Part(a)) return !acC7Full()&&!acSecLive(1);
   /* the Cessna cockpit (186k), a = its mode: explore is free; the quiz, checklist, simulation and failures are section 1, in every copy */
   if(kind==="cockpit") return a!=="explore"&&!acC7Full()&&!acSecLive(AC_SEC.c172);
-  if(ACCT.v2){ if(kind==="lesson") return !acSecLive(2)&&!acSecLive(3); if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent)&&!acSecLive(typeof S!=="undefined"&&S.ac==="b737"?2:3); return false; }
+  if(ACCT.v2){ if(kind==="lesson") return !AC_LIB.some(acSecLive); if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent)&&!acSecLive(typeof S!=="undefined"&&S.ac==="b737"?2:3); return false; }
   if(kind==="lesson") return true;
   if(kind==="part") return !!(PARTS[a]&&PARTS[a].parent);
   return false;
 }
 const AC_LOCK_ICO=`<svg class="acLk" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 /* the lock box: what is locked, which section's code opens it, and «عندي كود» (the account window, or sign-in first). sec = 1, 2 or 3 names
-   that one section; [2,3] (the airliner library, the default for a lesson) names both airliner sections. Without sec: acSecOf(kind) of what
+   that one section; AC_LIB (a library lesson, the default for a lesson) says the Cessna's code, or any section's when the airliners show. Without sec: acSecOf(kind) of what
    is on screen. The Claude copies have no server to check a code, so their box has no button. dir="auto": the box takes the direction of
    its own text, so an English lock reads left to right inside the card, which stays RTL. */
 const AC_LOCK={lesson:["هذا الدرس يحتاج كود تفعيل.","This lesson needs an activation code."],cockpit:["الاختبار وقائمة الفحص والمحاكاة والأعطال تحتاج كود تفعيل.","The quiz, checklist, simulation and failures need an activation code."],
   part:["تفاصيل هذه القطعة تحتاج كود تفعيل.","The details of this part need an activation code."],
   how:["تكتب الكود مرة وحدة، ويبقى القسم مفتوح على حسابك.","You enter the code once, and the section stays open on your account."],
   prev:["هذه نسخة معاينة، والأكواد تتفعّل على موقع بيرجس.","This is a preview copy; codes are activated on the Birjis website."]};
-const acLockSec=x=>[`يفتحه كود قسم ${x.ar}.`,`The ${x.en} section's code opens it.`], AC_LOCK_LIB=JETS?["يفتحه كود قسم بوينغ 737 أو قسم A380 و747.","The code of the Boeing 737 section or of the A380 + 747 section opens it."]:["يفتحه كود دروس المكتبة.","The library lessons' code opens it."];
+const acLockSec=x=>[`يفتحه كود قسم ${x.ar}.`,`The ${x.en} section's code opens it.`], AC_LOCK_LIB=JETS?["يفتحه كود أي قسم: سيسنا 172 أو بوينغ 737 أو A380 و747.","The code of any section opens it: Cessna 172, Boeing 737, or A380 + 747."]:["يفتحه كود قسم سيسنا 172.","The Cessna 172 section's code opens it."];
 function acLockHTML(kind,sec){
   const T=p=>esc(ilTA(p[0],p[1])), s=sec==null?acSecOf(kind,kind==="part"&&typeof S!=="undefined"?S.sel:null):sec, x=Array.isArray(s)?null:SEC_V2.find(v=>v.id===s&&acVis(v.ac));
   return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${T(AC_LOCK[kind]||AC_LOCK.part)}</b> <span>${T(x?acLockSec(x):AC_LOCK_LIB)} ${T(ACCT.v2?AC_LOCK.how:AC_LOCK.prev)}</span>${ACCT.v2?` <button type="button" class="btn pri" data-accode="1">${esc(ilTA("عندي كود","I have a code"))}</button>`:""}</span>`;
@@ -146,9 +146,9 @@ const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-
 
 /* the sections open on an account now: [{id, forever, until}] (user.ent, from the server) */
 const acOpenSecs=u=>Object.entries(u&&u.ent||{}).filter(([,e])=>e&&e.live).map(([id,e])=>({id:+id,forever:!!e.forever,until:e.expires_at}));
-/* the same, one row for each name: the hidden sections 2 and 3 are both «the library lessons» and either one opens all of them (acLocked), so
-   the library is open until the later of the two ends */
-const acOpenRows=u=>{ const m=new Map(); acOpenSecs(u).forEach(x=>{ const n=acSecNames([x.id]), o=m.get(n); if(!o||!o.forever&&(x.forever||Date.parse(x.until)>Date.parse(o.until))) m.set(n,x); }); return [...m.values()]; };
+/* the same, one row for each name: the hidden sections 2 and 3 are both «the library lessons», and those open with any section (acLocked), so
+   the library's row says the latest of the three ends */
+const acOpenRows=u=>{ const m=new Map(); const l=acOpenSecs(u), end=x=>x.forever?8.64e15:Date.parse(x.until), c=l.find(x=>x.id===AC_SEC.c172); l.forEach(x=>{ const n=acSecNames([x.id]), s=SEC_V2.find(v=>v.id===x.id); if(c&&s&&!acVis(s.ac)&&end(c)>end(x)) x={id:x.id,forever:c.forever,until:c.until}; const o=m.get(n); if(!o||end(x)>end(o)) m.set(n,x); }); return [...m.values()]; };
 
 /* ---- the header button and the dialog ---- */
 function acBtnSync(){

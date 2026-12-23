@@ -1,7 +1,7 @@
 /* ---------- v2: the airliner library's paid text lives on the server (prefix lp) ----------
    tools/pages/legacy_split.mjs blanks intro / note / quiz / eq / ref of every lesson in the WEBSITE page
    (the Claude copy keeps everything). When an entitled user opens such a lesson, the text is fetched from /api/legacy/lesson/<book>/<i>
-   (netlify/functions/content.mjs checks section 2 or 3) and put back into LESSONS before drawing. */
+   (netlify/functions/content.mjs: any section's code opens it) and put back into LESSONS before drawing. */
 const LP={busy:new Set()};
 const lpNeeds=(b,i)=>{ const l=LESSONS[b]&&LESSONS[b][i]; return !!(ACCT.v2&&l&&l.intro===null&&!acC7Book(b)); };   /* the Cessna books (186l) are never the library's */
 /* the English of a paid lesson left the page's dictionary too: it comes with the lesson ({hash: english}) and is merged into IL.d
