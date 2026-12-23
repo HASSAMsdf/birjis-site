@@ -1,5 +1,6 @@
 /* ---------- aircraft and search ---------- */
-function setAc(ac){
+function setAc(ac){   /* a hidden aircraft (an old link, a saved choice) opens the first shown one */
+  if(!acVis(ac)) ac=AC_VIS[0];
   if(typeof acOvrApply==="function") acOvrApply(ac);   /* (v30) aircraft-specific card wording */
   S.ac=ac; S.pull=new Set(); S.exT=0; S.ex=0; S.playAll=false; $("#bView").value="three";
   if(GLOK && S.sel) GL.setPlay(meshOf(S.sel),false);
@@ -19,12 +20,20 @@ function glLostUI(lost){
   else { if(b) b.hidden=true; glPoster(true,"جارٍ تجهيز المجسّم…"); try{ GL.kick(); }catch(e){} }
 }
 function setAcSoft(ac,then){   /* then: what to do once the aircraft is set (open one of its parts) */
+  if(!acVis(ac)) return;
   if(ac===S.ac||!GLOK||(typeof GL.hasBuild==="function"&&GL.hasBuild(ac))){ setAc(ac); if(then) then(); return; }
   $$(".top .seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.ac===ac));
   glPoster(true,"جارٍ تجهيز المجسّم…");
   requestAnimationFrame(()=>setTimeout(()=>{ try{ setAc(ac); if(then) then(); }catch(e){ console.error(e); glFirstFrame(); } },20));
 }
-$$(".seg button").forEach(b=>b.addEventListener("click",()=>setAcSoft(b.dataset.ac)));
+/* the selector in the header: the markup has the Cessna only and stays hidden while one aircraft is shown; a shown airliner adds its button */
+(function(){
+  const g=document.querySelector(".top .seg"); if(!g) return;
+  const J=[["a380","Airbus","A380"],["b747","Boeing","747"],["b737","Boeing","737"]].filter(x=>acVis(x[0]));
+  g.insertAdjacentHTML("afterbegin",J.map(x=>`<button type="button" data-ac="${x[0]}" aria-pressed="false"><span class="uiLg">${x[1]} </span>${x[2]}</button>`).join(""));
+  g.hidden=AC_VIS.length<2;
+  g.querySelectorAll("button").forEach(b=>{ b.hidden=!acVis(b.dataset.ac); b.setAttribute("aria-pressed",b.dataset.ac===S.ac); b.addEventListener("click",()=>setAcSoft(b.dataset.ac)); });
+})();
 /* the header search box and the library's own search box share one query (x_ui_parts.js) */
 $("#q").addEventListener("input",e=>{ uiSetQ(e.target.value); });
 $("#q").addEventListener("keydown",e=>{

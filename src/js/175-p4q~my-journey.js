@@ -1,4 +1,5 @@
 /* ---------- my journey ---------- */
+ilExtra([["ملاحظة محفوظة","A saved note"]]);
 function totalLessons(){ return Object.keys(LESSONS).reduce((a,b)=>a+LESSONS[b].length,0); }
 function totalDone(){ return Object.keys(LESSONS).reduce((a,b)=>a+lrnDoneN(b),0); }
 function nextLessons(n){
@@ -15,8 +16,9 @@ function dashHTML(){
   const tot=totalLessons(), dn=totalDone(), td=STUDY.days[today()]||{l:0,r:0}, due=srsDue().length, st=streak(), plan=nextLessons(Math.max(1,STUDY.goal)), weak=weakBooks();
   const books=Object.keys(LBOOK).map(b=>{ const nd=typeof c7lBookN==="function"?c7lBookN(b):[LESSONS[b].length,lrnDoneN(b)], n=nd[0], d=nd[1]; if(!n&&LBOOK[b].ac==="c172") return "";   /* (c7) a Cessna book counts the lessons this copy shows, and is left out while it shows none (186l) */
     return `<button type="button" class="dbk" data-dbook="${b}"><span><b>${LBOOK[b].ar}</b><small>${d} من ${n}</small></span><i style="--w:${n?Math.round(d/n*100):0}%"></i></button>`; }).join("");
-  const favs=[...STUDY.fav].map(k=>{ const p=k.split(":"); if(p[0]==="l"&&LESSONS[p[1]]&&LESSONS[p[1]][+p[2]]) return `<button type="button" class="dfav" data-dgo="${p[1]}:${p[2]}"><span>★</span>${LESSONS[p[1]][+p[2]].ar}<small>${LBOOK[p[1]].ar}</small></button>`; if(p[0]==="p"&&PARTS[p[1]]) return `<button type="button" class="dfav" data-dpart="${p[1]}"><span>★</span>${PARTS[p[1]].ar}<small>قطعة</small></button>`; return ""; }).join("");
-  const notes=Object.keys(STUDY.notes).map(k=>{ const p=k.split(":"), t=STUDY.notes[k], ttl=p[0]==="l"?(LESSONS[p[1]]&&LESSONS[p[1]][+p[2]]?LESSONS[p[1]][+p[2]].ar:""):(PARTS[p[1]]?PARTS[p[1]].ar:""); if(!ttl) return ""; return `<div class="dnote"><b>${esc(ttl)}</b><p>${esc(t.length>160?t.slice(0,160)+"…":t)}</p><button type="button" class="chip" data-${p[0]==="l"?"dgo":"dpart"}="${p[0]==="l"?p[1]+":"+p[2]:p[1]}">افتح</button> <button type="button" class="chip" data-dnoteX="${esc(k)}">احذف</button></div>`; }).join("");
+  const favs=[...STUDY.fav].map(k=>{ const p=k.split(":"); if(p[0]==="l"&&LESSONS[p[1]]&&LESSONS[p[1]][+p[2]]) return `<button type="button" class="dfav" data-dgo="${p[1]}:${p[2]}"><span>★</span>${LESSONS[p[1]][+p[2]].ar}<small>${LBOOK[p[1]].ar}</small></button>`; if(p[0]==="p"&&PARTS[p[1]]&&partShown(p[1])) return `<button type="button" class="dfav" data-dpart="${p[1]}"><span>★</span>${PARTS[p[1]].ar}<small>قطعة</small></button>`; return ""; }).join("");
+  /* a note on a part of an aircraft the site does not show keeps its text here, under a neutral title and without «افتح» */
+  const notes=Object.keys(STUDY.notes).map(k=>{ const p=k.split(":"), t=STUDY.notes[k], off=p[0]!=="l"&&!!PARTS[p[1]]&&!partShown(p[1]), ttl=off?"ملاحظة محفوظة":p[0]==="l"?(LESSONS[p[1]]&&LESSONS[p[1]][+p[2]]?LESSONS[p[1]][+p[2]].ar:""):(PARTS[p[1]]?PARTS[p[1]].ar:""); if(!ttl) return ""; return `<div class="dnote"><b>${esc(ttl)}</b><p>${esc(t.length>160?t.slice(0,160)+"…":t)}</p>${off?"":`<button type="button" class="chip" data-${p[0]==="l"?"dgo":"dpart"}="${p[0]==="l"?p[1]+":"+p[2]:p[1]}">افتح</button>`} <button type="button" class="chip" data-dnoteX="${esc(k)}">احذف</button></div>`; }).join("");
   return `<div class="dash">
     <div class="dtop">
       <div class="dcard"><div class="dring">${ring(tot?dn/tot:0)}<b>${tot?Math.round(dn/tot*100):0}%</b></div><div><b>${dn} من ${tot}</b><small>درساً مكتملاً</small></div></div>

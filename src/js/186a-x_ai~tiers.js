@@ -121,7 +121,7 @@ function aiGo(go){
     else if(k==="lesson"){ const q=v.split(":"), b=q[0], i=+q[1]; if(!LESSONS[b]||!LESSONS[b][i]) return; try{ localStorage.setItem("atlas-lrn",JSON.stringify({b,i})); }catch(e){} LRN.book=b; LRN.i=i; setTab("learn"); const a=document.getElementById("lArt"); if(a&&a.scrollIntoView) a.scrollIntoView({behavior:"smooth",block:"start"}); }
     else if(k==="lsearch"){ LRN.pendingQ=v; setTab("learn"); }
     else if(k==="gloss"){ GL_Q.q=v; GL_Q.cat="all"; setTab("gloss"); }
-    else if(k==="amm"&&AMM_TASKS.some(t=>t.id===v)){ AMMS.view="tasks"; AMMS.task=v; setTab("amm"); }
+    else if(k==="amm"&&JETS&&AMM_TASKS.some(t=>t.id===v)){ AMMS.view="tasks"; AMMS.task=v; setTab("amm"); }
   }catch(e){ console.error(e); }
 }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-aigo]"); if(b){ e.preventDefault(); aiGo(b.dataset.aigo); } });
@@ -139,5 +139,8 @@ ilExtra([
   ["اختر القطعة يدوياً","Pick the part yourself"],
   ["— اختر قطعة —","— choose a part —"],
   ["التعرّف على الصور يحتاج Claude (داخل الصفحة أو عبر خادم الموقع)، وهو غير متاح الآن. اختر القطعة من القائمة وسأشرحها لك من محتوى الموقع.","Recognising photos needs Claude (inside the page or through the site's server), and it is not available right now. Pick the part from the list and I will explain it from the site's content."],
-  ["صوّر قطعة من طائرة أو محرك أو معدات أرضية، والمهندس الذكي يتعرّف عليها ويشرحها لك. وإذا ما توفّر الذكاء الاصطناعي، اختر القطعة يدوياً.","Photograph a part of an aircraft, an engine or ground equipment and the AI engineer identifies and explains it. Without AI, pick the part yourself."]
+  ["صوّر قطعة من طائرة أو محرك أو معدات أرضية، وميسلون يتعرّف عليها ويشرحها لك. وإذا ما توفّر الذكاء الاصطناعي، اختر القطعة يدوياً.","Photograph a part of an aircraft, an engine or ground equipment and Maysaloon identifies and explains it. Without AI, pick the part yourself."],
+  ["اسأل ميسلون عن هذه القطعة","Ask Maysaloon about this part"],
+  ["اكتب سؤالك لميسلون...","Type your question for Maysaloon..."],
+  ["اسأل ميسلون شيئاً عن هذه الصورة...","Ask Maysaloon something about this photo..."]
 ]);

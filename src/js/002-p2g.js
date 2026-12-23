@@ -26,9 +26,14 @@ function partLoc(id,ac){
   return v;
 }
 /* two families: the Cessna shows only its own parts (only:"c172"); the airliners never show those and keep their own `only` rule */
-const partVisible=id=>{ const p=PARTS[id]; return !!p&&(S.ac==="c172"?p.only==="c172":(p.only!=="c172"&&jbOnlyHas(p.only,S.ac))); };
-/* the aircraft that shows a part: its own family first (a generic airliner part seen from the Cessna opens on the A380) */
-function partAc(id){ const p=PARTS[id]; if(!p) return S.ac; if(p.only==="c172") return "c172"; if(p.only) return jbOnlyFirst(p.only); return S.ac==="c172"?"a380":S.ac; }
+const partOn=(id,ac)=>{ const p=PARTS[id]; return !!p&&(ac==="c172"?p.only==="c172":(p.only!=="c172"&&jbOnlyHas(p.only,ac))); };
+const partVisible=id=>partOn(id,S.ac);
+/* does the part belong to an aircraft the site shows (000-visible.js)? Every list, search and count of parts asks this first */
+const partShown=id=>AC_VIS.some(ac=>partOn(id,ac));
+/* the aircraft that shows a part: its own family first (a generic airliner part seen from the Cessna opens on the A380); never a hidden
+   aircraft: a part of none of the shown ones leaves the aircraft as it is */
+function partAc(id){ const p=PARTS[id]; if(!p||!partShown(id)) return S.ac; if(p.only==="c172") return "c172";
+  const ac=p.only?jbOnlyFirst(p.only):S.ac==="c172"?"a380":S.ac; return acVis(ac)?ac:AC_VIS.find(a=>partOn(id,a)); }
 
 subParts([
 /* ---- sensors and probes (ATA 34, 30) ---- */

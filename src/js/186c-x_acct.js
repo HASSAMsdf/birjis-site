@@ -60,9 +60,9 @@ const AC_LOCK={lesson:["هذا الدرس يحتاج كود تفعيل.","This l
   part:["تفاصيل هذه القطعة تحتاج كود تفعيل.","The details of this part need an activation code."],
   how:["تكتب الكود مرة وحدة، ويبقى القسم مفتوح على حسابك.","You enter the code once, and the section stays open on your account."],
   prev:["هذه نسخة معاينة، والأكواد تتفعّل على موقع بيرجس.","This is a preview copy; codes are activated on the Birjis website."]};
-const acLockSec=x=>[`يفتحه كود قسم ${x.ar}.`,`The ${x.en} section's code opens it.`], AC_LOCK_LIB=["يفتحه كود قسم بوينغ 737 أو قسم A380 و747.","The code of the Boeing 737 section or of the A380 + 747 section opens it."];
+const acLockSec=x=>[`يفتحه كود قسم ${x.ar}.`,`The ${x.en} section's code opens it.`], AC_LOCK_LIB=JETS?["يفتحه كود قسم بوينغ 737 أو قسم A380 و747.","The code of the Boeing 737 section or of the A380 + 747 section opens it."]:["يفتحه كود دروس المكتبة.","The library lessons' code opens it."];
 function acLockHTML(kind,sec){
-  const T=p=>esc(ilTA(p[0],p[1])), s=sec==null?acSecOf(kind,kind==="part"&&typeof S!=="undefined"?S.sel:null):sec, x=Array.isArray(s)?null:SEC_V2.find(v=>v.id===s);
+  const T=p=>esc(ilTA(p[0],p[1])), s=sec==null?acSecOf(kind,kind==="part"&&typeof S!=="undefined"?S.sel:null):sec, x=Array.isArray(s)?null:SEC_V2.find(v=>v.id===s&&acVis(v.ac));
   return `<span class="acLock" role="note" dir="auto">${AC_LOCK_ICO}<b>${T(AC_LOCK[kind]||AC_LOCK.part)}</b> <span>${T(x?acLockSec(x):AC_LOCK_LIB)} ${T(ACCT.v2?AC_LOCK.how:AC_LOCK.prev)}</span>${ACCT.v2?` <button type="button" class="btn pri" data-accode="1">${esc(ilTA("عندي كود","I have a code"))}</button>`:""}</span>`;
 }
 /* the part card (showCard, p4s): name, ATA and picture stay; description, components, fasteners and inspection are locked.
@@ -134,12 +134,13 @@ function acCodeMsg(r){
   if(r.error==="slow_down"){ const n=Math.max(1,r.retry_min|0||15); return ilTA(`محاولات كثيرة. انتظر ${arCount(n,"دقيقة واحدة","دقيقتين","دقائق","دقيقة")} وجرّب مرة ثانية.`,`Too many tries. Wait ${n} minute${n===1?"":"s"} and try again.`); }
   const m=AC_CODE[r.error]; if(!m) return acErr(r.error);
   return ilTA(m[0],m[1])+(r.error==="invalid"&&r.left!=null?" "+(r.left>0?ilTA(`باقي لك ${arCount(r.left,"محاولة وحدة","محاولتين","محاولات","محاولة")}.`,`${r.left} ${r.left===1?"try":"tries"} left.`):ilTA("هذي آخر محاولة، انتظر ربع ساعة.","That was the last try; wait 15 minutes.")):""); }
-const acSecNames=l=>l.map(n=>{ const x=SEC_V2.find(v=>v.id===+n); return x?ilTA(x.ar,x.en):n; }).join(ilTA(" و"," and "));
+/* a section of a hidden aircraft (000-visible.js) goes by what it still opens on the site: the library lessons */
+const acSecNames=l=>[...new Set(l.map(n=>{ const x=SEC_V2.find(v=>v.id===+n); return x?acVis(x.ac)?ilTA(x.ar,x.en):ilTA("دروس المكتبة","The library lessons"):n; }))].join(ilTA(" و"," and "));
 function acCodeDone(r){ if(r.kind==="owner") return ilTA("تم! حسابك صار حساب صاحب الموقع.","Done! Your account is now the site owner's.");
   /* an end for each section, or one for all; the year 9999 = for ever. One date for all of them is said once, else each section with its own */
-  const l=r.sections||[r.section_id], ex=r.expires_at||{}, at=n=>typeof ex==="object"?ex[n]:ex, end=n=>r.forever||!at(n)||Date.parse(at(n))>=Date.parse("9999-12-31")?"":ilTA(" حتى "," until ")+acDate(at(n)), same=l.every(n=>end(n)===end(l[0]));
-  return ilTA("تم! ","Done! ")+(same?ilTA(`${l.length>1?"انفتحت الأقسام":"انفتح قسم"} ${acSecNames(l)} على حسابك`,`${acSecNames(l)} ${l.length>1?"are":"is"} open on your account`)+end(l[0])
-    :ilTA("انفتح على حسابك: ","Open on your account: ")+l.map(n=>acSecNames([n])+end(n)).join(ilTA("، ",", ")))+"."; }
+  const l=r.sections||[r.section_id], ex=r.expires_at||{}, at=n=>typeof ex==="object"?ex[n]:ex, end=n=>r.forever||!at(n)||Date.parse(at(n))>=Date.parse("9999-12-31")?"":ilTA(" حتى "," until ")+acDate(at(n)), same=l.every(n=>end(n)===end(l[0])), many=new Set(l.map(n=>acSecNames([n]))).size>1;
+  return ilTA("تم! ","Done! ")+(same?ilTA(`${many?"انفتحت الأقسام:":"انفتح قسم"} ${acSecNames(l)} على حسابك`,`${acSecNames(l)} ${many||l.length>1?"are":"is"} open on your account`)+end(l[0])
+    :ilTA("انفتح على حسابك: ","Open on your account: ")+[...new Set(l.map(n=>acSecNames([n])+end(n)))].join(ilTA("، ",", ")))+"."; }
 const acErr=c=>{ const m=AC_ERR[c]; return m?ilTA(m[0],m[1]):ilTA("صار خطأ. حاول مرة ثانية.","Something went wrong. Try again."); };
 const acDate=t=>{ try{ return new Date(t).toLocaleDateString(IL.lang==="en"?"en-GB":"ar-IQ-u-nu-latn",{year:"numeric",month:"long",day:"numeric"}); }catch(e){ return new Date(t).toISOString().slice(0,10); } };
 

@@ -15,6 +15,7 @@ const uiIcon={
   flame:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg>'
 };
 function uiHomeStop(){ try{ if(UIH.bob&&UIH.bob.destroy) UIH.bob.destroy(); }catch(e){} UIH.bob=null; cancelAnimationFrame(UIH.cnt); }
+ilExtra([["قطع وتفكيك","Parts and disassembly"]]);
 function uiRing(p,txt,label,col){
   const r=28, c=2*Math.PI*r;
   return `<div class="uiRg"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" class="uiRgT"/><circle cx="36" cy="36" r="${r}" class="uiRgV" style="stroke:${col};stroke-dasharray:${(c*Math.min(1,Math.max(0,p))).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 36)"/></svg><b>${txt}</b><small>${label}</small></div>`;
@@ -65,7 +66,7 @@ function uiHomeHTML(){
   <p class="uiEduNote" role="note"><b>للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة.</b></p>
   <section class="uiSec"><h3 class="uiH3">تابع</h3><div class="uiConts">${cont.join("")}</div></section>
   <section class="uiSec"><h3 class="uiH3">ابدأ من هنا</h3><div class="uiQuick">
-    <button type="button" class="uiQ" data-uih="go:parts"><span class="uiQi">${uiIcon.part}</span><b>المجسّم ثلاثي الأبعاد</b><small>قطع وتفكيك ومواد</small></button>
+    <button type="button" class="uiQ" data-uih="go:parts"><span class="uiQi">${uiIcon.part}</span><b>المجسّم ثلاثي الأبعاد</b><small>${TAB_HIDE.includes("mat")?"قطع وتفكيك":"قطع وتفكيك ومواد"}</small></button>
     <button type="button" class="uiQ" data-uih="go:learn"><span class="uiQi">${uiIcon.book}</span><b>الدروس</b><small>من الأساس للمتقدم</small></button>
     <button type="button" class="uiQ" data-uih="go:fly"><span class="uiQi">${uiIcon.fly}</span><b>طيران</b><small>منظور الطيار</small></button>
     <button type="button" class="uiQ" data-uih="go:ckpt"><span class="uiQi">${uiIcon.cockpit}</span><b>قمرة القيادة</b><small>كل زر بمكانه</small></button>
@@ -94,7 +95,7 @@ function uiHomeMount(root){
     else if(k==="lesson") uiOpenLesson(p[1],p[2]);
     else if(k==="part"){ setTab("parts"); select(p[1]); }
     else if(k==="xray"){ setTab("parts"); if(!S.xray){ const x=document.getElementById("bXray"); if(x) x.click(); } }
-    else if(k==="eng"){ setTab("parts"); select("eng_fan"); }
+    else if(k==="eng"){ setTab("parts"); select(S.ac==="c172"?engIds()[0]:"eng_fan"); }
     else if(k==="search"){ setTab("parts"); setTimeout(()=>{ const i=document.getElementById("uiPq"); if(i) i.focus(); },60); }
   });
   /* count-up of the stat tiles */

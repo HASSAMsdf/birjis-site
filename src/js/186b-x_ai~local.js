@@ -37,7 +37,7 @@ function ailBuild(){
     if(l._dl){ let e=null; try{ e=dlIdxEntry(b,i); }catch(er){} add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,e?e.x:"",l.en); return; }
     add("lesson",b+":"+i,"lesson:"+b+":"+i,l.ar,[ailArr(l.intro).join(" "),ailArr(l.note).join(" "),ailArr(l.eq).join(" "),(l.alt||"")+(l._q?" "+l._q:""),l.ref||"",(l.quiz||[]).map(q=>q.q+" "+(q.why||"")).join(" ")].map(ailPlain).join(" "),l.en); })); }catch(e){}
   try{ GLOSS.forEach((g,i)=>add("gloss",i,"gloss:"+g.en,g.ar,g.d,g.en)); }catch(e){}
-  try{ AMM_TASKS.forEach(t=>add("amm",t.id,"amm:"+t.id,t.ar,[t.reason,t.zone,(t.warn||[]).join(" "),(t.caut||[]).join(" ")].join(" "),t.en)); }catch(e){}
+  try{ if(JETS) AMM_TASKS.forEach(t=>add("amm",t.id,"amm:"+t.id,t.ar,[t.reason,t.zone,(t.warn||[]).join(" "),(t.caut||[]).join(" ")].join(" "),t.en)); }catch(e){}
   const df=new Map(), pre=new Map();
   D.forEach(d=>{ new Set([...d.ti.keys(),...d.bo.keys()]).forEach(t=>{ df.set(t,(df.get(t)||0)+1); }); });
   df.forEach((n,t)=>{ if(t.length<4) return; const k=t.slice(0,4); let a=pre.get(k); if(!a) pre.set(k,a=[]); a.push(t); });

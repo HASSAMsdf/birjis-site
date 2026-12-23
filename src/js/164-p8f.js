@@ -21,4 +21,5 @@ function flyCockpitShow(){ FLY.hidden.forEach(o=>{ o.layers.set(0); delete o.use
 /* how far the head turns in the cockpit: to the side window (the frame scrolls with the look, x_fly_fx.js fgCockpitDraw) and no further, a little up and down */
 function flyLookLim(){ const cv=FLY.ren&&FLY.ren.domElement, W=(cv&&cv.clientWidth)||800, H=(cv&&cv.clientHeight)||400, ppr=(H/2)/Math.tan(((FLY.cam&&FLY.cam.fov)||72)*Math.PI/360); return {yaw:Math.min(1.6,W/ppr),up:0.5,dn:-0.55,ppr}; }
 try{ const o=JSON.parse(localStorage.getItem("atlas-fly-opts")||"null"); if(o) Object.assign(FLY.opts,o); }catch(e){}
+if(!acVis(FLY.opts.ac)) FLY.opts.ac=AC_VIS[0];   /* the default (the A380) or a saved choice of a hidden aircraft: the flight form opens on a shown one (000-visible.js) */
 const flySaveOpts=()=>{ try{ localStorage.setItem("atlas-fly-opts",JSON.stringify(FLY.opts)); }catch(e){} };

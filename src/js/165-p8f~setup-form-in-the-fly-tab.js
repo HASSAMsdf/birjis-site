@@ -12,7 +12,7 @@ function flyHTML(){
     <p class="status">قيادة الطائرة بمنظور القمرة أو من الخارج. اضبط الأجواء والمساعدات ثم ابدأ. تشتغل بالمس على الجوال (يفضّل أفقياً) أو بلوحة المفاتيح.</p>
     ${typeof fkAptHTML==="function"?fkAptHTML(o.apt):""}
     ${typeof faDestHTML==="function"?faDestHTML():""}
-    <div class="fsec"><h4>الطائرة</h4><div class="chips">${chip("ac","a380","Airbus A380")}${chip("ac","b747","Boeing 747")}${chip("ac","b737","Boeing 737")}${chip("ac","c172","Cessna 172")}</div></div>
+    ${AC_VIS.length>1?`<div class="fsec"><h4>الطائرة</h4><div class="chips">${[["a380","Airbus A380"],["b747","Boeing 747"],["b737","Boeing 737"],["c172","Cessna 172"]].filter(x=>acVis(x[0])).map(x=>chip("ac",x[0],x[1])).join("")}</div></div>`:""}
     <div class="fsec"><h4>السيناريو</h4><div class="fscn">${FLY_SCN.map(k=>`<button type="button" class="fsc" data-fo="scn" data-fv="${k}" aria-pressed="${o.scn===k}"><b>${FPH_SCN[k].ar}</b><small>${FPH_SCN[k].d}</small></button>`).join("")}</div></div>
     <div class="fsec"><h4>الوقت</h4><div class="chips">${Object.keys(FW_TIMES).map(k=>chip("time",k,FW_TIMES[k].ar)).join("")}</div></div>
     <div class="fsec"><h4>الحمولة</h4><div class="chips">${chip("load","pax","ركاب")}${chip("load","cargo","شحن (كارجو)")}</div>${typeof fplHTML==="function"?fplHTML():""}</div>

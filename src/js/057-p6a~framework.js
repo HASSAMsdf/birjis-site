@@ -61,7 +61,7 @@ function lrnArt(){
     <p class="lref">المرجع للتوسّع: <span dir="ltr">${LBOOK[LRN.book].dl&&LBOOK[LRN.book].refs?LBOOK[LRN.book].refs:LBOOK[LRN.book].en+(LBOOK[LRN.book].au?" — "+LBOOK[LRN.book].au:"")}</span>، ${l.ref}</p>
     <div class="lnav">
       <button class="btn" type="button" data-nav="-1" ${LRN.i===0?"disabled":""}>الدرس السابق</button>
-      ${l.show?`<button class="btn pri" type="button" data-show="1">${l.show.ar}</button>`:""}
+      ${l.show&&(JETS||l._c7)?`<button class="btn pri" type="button" data-show="1">${l.show.ar}</button>`:""}
       <button class="btn" type="button" data-nav="1" ${LRN.i===L.length-1?"disabled":""}>الدرس التالي</button>
     </div>`;
 }

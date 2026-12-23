@@ -3,15 +3,16 @@ const TAB_ID = {home:"t-home",parts:"t-parts",learn:"t-learn",dash:"t-dash",revi
 /* two levels: four groups, each with its own tabs (a tab belongs to the group written in the markup) */
 const TAB_GROUP = {}; $$(".tsub [data-tab]").forEach(b=>{ TAB_GROUP[b.dataset.tab]=b.dataset.g; });
 function setTab(name){
+  if(TAB_HIDE.indexOf(name)>=0) name="parts";   /* a tab of the hidden airliners (000-visible.js): an old link or button to it opens the parts */
   S.tab=name; const g=TAB_GROUP[name]||"plane"; (S.gtab=S.gtab||{})[g]=name;
   uiDest(g,name);
-  $$(".tsub [data-tab]").forEach(b=>{ const on=b.dataset.tab===name; b.hidden=b.dataset.g!==g; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; });
+  $$(".tsub [data-tab]").forEach(b=>{ const on=b.dataset.tab===name; b.hidden=b.dataset.g!==g||TAB_HIDE.indexOf(b.dataset.tab)>=0; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; });
   $tp.setAttribute("aria-labelledby", TAB_ID[name]);
   const cur=document.querySelector(`.tsub [data-tab="${name}"]`); if(cur&&cur.scrollIntoView&&cur.parentNode.scrollWidth>cur.parentNode.clientWidth+2){ try{ cur.scrollIntoView({block:"nearest",inline:"center"}); }catch(e){} }
   renderTab();
 }
 $$(".tsub [data-tab]").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
-$$(".tgs .tg").forEach(b=>b.addEventListener("click",()=>{ const g=b.dataset.g; if(TAB_GROUP[S.tab]===g){ try{ window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"}); }catch(e){} return; } const last=S.gtab&&S.gtab[g]; const first=document.querySelector(`.tsub [data-g="${g}"]`).dataset.tab; setTab(last||first); }));
+$$(".tgs .tg").forEach(b=>b.addEventListener("click",()=>{ const g=b.dataset.g; if(TAB_GROUP[S.tab]===g){ try{ window.scrollTo({top:0,behavior:reduced()?"auto":"smooth"}); }catch(e){} return; } const last=S.gtab&&S.gtab[g]; const first=[...document.querySelectorAll(`.tsub [data-g="${g}"]`)].map(x=>x.dataset.tab).find(t=>TAB_HIDE.indexOf(t)<0); setTab(last||first); }));
 function renderTab(){
   labStop(); lrnStop(); ckStop(); camStop(); uiHomeStop(); if(S.tab!=="notes"&&typeof nbLeave==="function") nbLeave();
   if(S.tab==="home"){

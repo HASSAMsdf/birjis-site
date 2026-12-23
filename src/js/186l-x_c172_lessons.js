@@ -119,6 +119,7 @@ function c7lHidden(){ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forE
   totalLessons=function(){ return oT()-c7lHidden().length; };
   totalDone=function(){ return oD()-c7lHidden().filter(([b,i])=>LDONE.has(b+":"+i)).length; };
 })();
+dlrHeader();   /* the header's line again (107): it now counts the Cessna's shown lessons too */
 /* ---- the companions: Meyslon in a Cessna lesson, and the lists that pick lessons by themselves ----
    Meyslon (074): the tutor shows with the lesson's text, so with its lab: «اقترح تجربة» suggests an experiment with the lab's own
    sliders and buttons (tutSnap reads them); «اشرح القراءات الآن» stays off for now. His box and every prompt keep the lines below,
@@ -148,13 +149,20 @@ function c7lTutOn(){ try{ const l=lrnCur(); return !!(l&&l._c7); }catch(e){ retu
    library books, the same day hash. The journey's per-book list counts the shown lessons only (c7lBookN, 175). Home's «continue»
    card (uiLastLesson, 146) does not offer the last lesson opened when it is a Cessna lesson this copy does not show (only its title
    and «on the Birjis website» or «under review»): it offers the daily plan's next lesson, as it does once the last one is done. */
+/* The owner's decision (2026-12-23): while the Cessna is the one aircraft of the site (JETS false, 000-visible.js), the daily plan and the
+   lesson of the day come from its own lessons: the plan goes on from the last Cessna lesson opened, else from the first one. The 14
+   library books stay in the lessons tab, the search and the counts. A copy that shows no Cessna lesson, or a student who finished them
+   all, gets the walk over the library as before. */
+const c7lAll=()=>{ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forEach((l,i)=>{ if(c7lShown(b,i)) o.push([b,i]); })); return o; };
 (function(){
   const oN=nextLessons, oL=uiLastLesson;
-  nextLessons=function(n){ const h=c7lHidden().length; return h?oN(n+h).filter(([b,i])=>c7lShown(b,i)).slice(0,n):oN(n); };
+  const plan=n=>{ const A=c7lAll(); if(JETS||!A.length) return []; let l=null; try{ l=JSON.parse(localStorage.getItem("atlas-lrn")||"null"); }catch(e){}
+    const at=l?Math.max(0,A.findIndex(([b,i])=>b===l.b&&i===l.i)):0; return A.slice(at).concat(A.slice(0,at)).filter(([b,i])=>!LDONE.has(b+":"+i)).slice(0,n); };
+  nextLessons=function(n){ const P=plan(n); if(P.length) return P; const h=c7lHidden().length; return h?oN(n+h).filter(([b,i])=>c7lShown(b,i)).slice(0,n):oN(n); };
   uiLastLesson=function(){ let l=null; try{ l=JSON.parse(localStorage.getItem("atlas-lrn")||"null"); }catch(e){}
     if(l&&LESSONS[l.b]&&LESSONS[l.b][l.i]&&!c7lShown(l.b,l.i)){ const n=nextLessons(1)[0]; return n?{b:n[0],i:n[1],cont:true}:null; }
     return oL(); };
-  uiLessonOfDay=function(){ const P=[]; Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{ if(c7lShown(b,i)) P.push([b,i]); }));
+  uiLessonOfDay=function(){ const P=JETS?[]:c7lAll(); if(!P.length) Object.keys(LESSONS).forEach(b=>LESSONS[b].forEach((l,i)=>{ if(c7lShown(b,i)) P.push([b,i]); }));
     if(!P.length) return null; const p=P[uiHash(P.length,7)]; return {b:p[0],i:p[1]}; };
 })();
 /* [lessons, done] of a book as this copy shows it (a library book: all of them) */

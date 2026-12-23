@@ -39,7 +39,7 @@ function axSweep(){
     const app=document.querySelector(".app"); if(app) axLevels(app);
     document.querySelectorAll('[role="dialog"]').forEach(d=>{ if(!d.hidden&&d.getClientRects().length) axLevels(d); });
     const cv=document.querySelector("#gl canvas");
-    if(cv){ const b=document.querySelector('.seg [data-ac][aria-pressed="true"]'), nm=b?b.textContent.replace(/\s+/g," ").trim():"", en=typeof myLang==="function"&&myLang()==="en";
+    if(cv){ const nm=(typeof S!=="undefined"&&AC[S.ac]&&AC[S.ac].name)||"", en=typeof myLang==="function"&&myLang()==="en";
       cv.setAttribute("role","img"); cv.setAttribute("aria-label",(en?"3D model of the aircraft: ":"نموذج ثلاثي الأبعاد للطائرة: ")+nm); }
   }catch(e){}
 }

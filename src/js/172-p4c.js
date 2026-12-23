@@ -14,7 +14,7 @@ function camIcon(){ return `<svg class="ico" viewBox="0 0 24 24" width="20" heig
 function camHTML(){
   return `<div class="cam">
     ${typeof bobAvatarHTML==="function"?`<div class="bobhd">${bobAvatarHTML(72,"bust")}<div><b>ميسلون يشرح لك القطعة</b><small>صوّر قطعة وسأتعرّف عليها وأشرحها. اضغط «اسمعني» لأقرأ لك الشرح بصوتي.</small></div></div>`:""}
-    <p class="status" id="camNote">صوّر قطعة من طائرة أو محرك أو معدات أرضية، والمهندس الذكي يتعرّف عليها ويشرحها لك. وإذا ما توفّر الذكاء الاصطناعي، اختر القطعة يدوياً.</p>
+    <p class="status" id="camNote">صوّر قطعة من طائرة أو محرك أو معدات أرضية، وميسلون يتعرّف عليها ويشرحها لك. وإذا ما توفّر الذكاء الاصطناعي، اختر القطعة يدوياً.</p>
     <div class="camact">
       <label class="btn pri camtake" for="camIn">${camIcon()}<span>صوّر قطعة</span></label><input id="camIn" type="file" accept="image/*" capture="environment" hidden>
       <label class="btn" for="camPick"><span>اختر صورة من جهازك</span></label><input id="camPick" type="file" accept="image/*" hidden>
@@ -25,7 +25,7 @@ function camHTML(){
     <div class="chips" id="camQ" role="group" aria-label="اسأل عن الصورة" hidden>${CAM_Q.map(([k,t])=>`<button type="button" class="chip" data-cq="${k}">${t}</button>`).join("")}</div>
     <div class="msgs" id="camMsgs" aria-live="polite"></div>
     <div class="camopen" id="camOpen" hidden></div>
-    <form class="chform" id="camForm" hidden><label class="sr" for="camTx">سؤال عن الصورة</label><textarea dir="auto" id="camTx" rows="2" maxlength="600" placeholder="اسأل المهندس شيئاً عن هذه الصورة..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
+    <form class="chform" id="camForm" hidden><label class="sr" for="camTx">سؤال عن الصورة</label><textarea dir="auto" id="camTx" rows="2" maxlength="600" placeholder="اسأل ميسلون شيئاً عن هذه الصورة..."></textarea><button class="btn pri" type="submit">اسأل</button></form>
     <p class="status" id="camSt"></p>
     ${aiModeHTML()}
     <p class="status">للتعلّم فقط: لا يمكن الحكم على صلاحية قطعة للطيران من صورة. أي قرار فعلي يرجع إلى دليل الصيانة المعتمد (AMM) وإلى فنّي مرخّص.</p>

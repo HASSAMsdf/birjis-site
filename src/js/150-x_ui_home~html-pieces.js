@@ -17,7 +17,7 @@ function uiFiltHTML(){
   const ch=(attr,on,txt,dot)=>`<button type="button" class="uiCh" ${attr} aria-pressed="${on}">${dot?`<i class="uiDot" style="--c:var(--${dot})"></i>`:""}${txt}</button>`;
   const sys=`<div class="uiFr" role="group" aria-label="تصفية حسب النظام">${ch('data-uisys=""',!UIP.sys,"كل الأنظمة")}${Object.keys(SYS).map(k=>ch(`data-uisys="${k}"`,UIP.sys===k,esc(uiShort(k)),k)).join("")}</div>`;
   const lv=`<div class="uiFr" role="group" aria-label="المستوى والخيارات"><span class="uiSeg" role="group" aria-label="المستوى">${[0,1,2,3].map(i=>ch(`data-uilv="${i}"`,UIP.lv===i,i?UI_LVN[i]:"كل المستويات")).join("")}</span>`
-    +ch('data-uitog="here"',UIP.here,"على هذه الطائرة")+ch('data-uitog="int"',UIP.int,"داخلية")+ch('data-uitog="fav"',UIP.fav,"★ المفضلة")
+    +(AC_VIS.length>1?ch('data-uitog="here"',UIP.here,"على هذه الطائرة"):"")+ch('data-uitog="int"',UIP.int,"داخلية")+ch('data-uitog="fav"',UIP.fav,"★ المفضلة")
     +(UIP.par&&PARTS[UIP.par]?`<button type="button" class="uiCh uiPar" data-uipar="" aria-label="إلغاء تصفية القطع التابعة">ضمن: ${esc(PARTS[UIP.par].short||PARTS[UIP.par].ar)} <b aria-hidden="true">×</b></button>`:"")
     +(uiActive()?`<button type="button" class="uiCh uiClear" data-uiclear>مسح الكل</button>`:"")+`</div>`;
   return sys+lv;

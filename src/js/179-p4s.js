@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 const esc = t => String(t).replace(/[&<>"]/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 let GLOK = HAS3D;
-const S = {ac:"a380", sel:null, xray:false, flow:false, livery:"classic", ex:0, exT:0, pull:new Set(), tab:"parts", q:"", playAll:false};
+const S = {ac:AC_VIS[0], sel:null, xray:false, flow:false, livery:"classic", ex:0, exT:0, pull:new Set(), tab:"parts", q:"", playAll:false};
 const INT_ONLY = new Set(["fuel","hyd","packs","avionics","apu","eng_core"]);
 /* a sub-part (no mesh of its own) lights up its parent mesh part and gets a marker at its computed location */
 const meshOf = id => (typeof edHas==="function"&&edHas(id))?id:((PARTS[id]&&PARTS[id].parent)||id);   /* a part with detailed geometry (m_ed737.js) is its own mesh */

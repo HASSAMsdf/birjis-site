@@ -3,14 +3,16 @@
         myHomeHTML() (the Home cards), myProfileEdit() (the edit sheet), myIso(s) (bidi-isolate a name), myTopics, myLevels.
    Written for the welcome flow (x_brand.js), the Home screen (x_ui_home.js), the AI prompts (a one-line user context) and the assessment (x_assess.js). */
 const MY_PK="birjis-profile", MY_PSKIP="birjis-profile-skip";
+/* the site speaks to aviation students (the owner, 2026-12-23): the fields are a student's. The keys stay (saved in birjis-profile):
+   «student», the general one of before, still loads and shows but is no longer offered (old). hiAr "" = greeted by name only */
 const MY_ROLES=[
-  {k:"eng",ar:"مهندس طيران",en:"Aircraft engineer",hiAr:"مهندس",hiEn:"Engineer {n}",tipAr:"سأركّز معك على الهياكل والصيانة ودليل الصيانة.",tipEn:"I'll focus with you on structures, maintenance and the maintenance manual.",
+  {k:"eng",ar:"طالب هندسة طيران",en:"Aircraft engineering student",hiAr:"",hiEn:"{n}",tipAr:"سأركّز معك على الهياكل والصيانة ودليل الصيانة.",tipEn:"I'll focus with you on structures, maintenance and the maintenance manual.",
    sug:[{t:{ar:"هياكل الطائرات",en:"Aircraft structures"},a:"book:str"},{t:{ar:"دليل الصيانة AMM",en:"Maintenance manual (AMM)"},a:"tab:amm"},{t:{ar:"الصيانة والموثوقية",en:"Maintenance and reliability"},a:"book:mnt"}]},
-  {k:"tech",ar:"فنّي صيانة",en:"Maintenance technician",hiAr:"فنّي",hiEn:"{n}",tipAr:"سأركّز معك على الصيانة ودليل الصيانة والمثبتات.",tipEn:"I'll focus with you on maintenance, the maintenance manual and fasteners.",
+  {k:"tech",ar:"طالب صيانة",en:"Maintenance student",hiAr:"",hiEn:"{n}",tipAr:"سأركّز معك على الصيانة ودليل الصيانة والمثبتات.",tipEn:"I'll focus with you on maintenance, the maintenance manual and fasteners.",
    sug:[{t:{ar:"دليل الصيانة AMM",en:"Maintenance manual (AMM)"},a:"tab:amm"},{t:{ar:"الصيانة والموثوقية",en:"Maintenance and reliability"},a:"book:mnt"},{t:{ar:"أنظمة الطائرة",en:"Aircraft systems"},a:"book:asy"}]},
-  {k:"student",ar:"طالب",en:"Student",hiAr:"طالب",hiEn:"{n}",tipAr:"سنبدأ من الأساسيات خطوة خطوة.",tipEn:"We'll start from the fundamentals, step by step.",
+  {k:"student",old:1,ar:"طالب",en:"Student",hiAr:"طالب",hiEn:"{n}",tipAr:"سنبدأ من الأساسيات خطوة خطوة.",tipEn:"We'll start from the fundamentals, step by step.",
    sug:[{t:{ar:"مدخل إلى الطيران",en:"Introduction to flight"},a:"book:itf"},{t:{ar:"الدروس",en:"Lessons"},a:"tab:learn"},{t:{ar:"اسأل ميسلون",en:"Ask Maysaloon"},a:"tab:ask"}]},
-  {k:"pilot",ar:"طيّار",en:"Pilot",hiAr:"كابتن",hiEn:"Captain {n}",tipAr:"سأركّز معك على الأداء والملاحة والطيران.",tipEn:"I'll focus with you on performance, navigation and flying.",
+  {k:"pilot",ar:"طالب طيران",en:"Student pilot",hiAr:"",hiEn:"{n}",tipAr:"سأركّز معك على الأداء والملاحة والطيران.",tipEn:"I'll focus with you on performance, navigation and flying.",
    sug:[{t:{ar:"الأداء والعمليات",en:"Flight operations and performance"},a:"book:prf"},{t:{ar:"الملاحة والأرصاد",en:"Navigation and meteorology"},a:"book:nav"},{t:{ar:"جرّب الطيران",en:"Try flying"},a:"tab:fly"}]},
   {k:"fan",ar:"هاوٍ",en:"Enthusiast",hiAr:"عاشق الطيران",hiEn:"{n}",tipAr:"جولة حول الطائرة وتجربة طيران، ثم نتعمّق إذا أحببت.",tipEn:"A tour around the aircraft and a flight, then we go deeper if you like.",
    sug:[{t:{ar:"جولة بين القطع",en:"Tour the parts"},a:"tab:parts"},{t:{ar:"جرّب الطيران",en:"Try flying"},a:"tab:fly"},{t:{ar:"قمرة القيادة",en:"The cockpit"},a:"tab:ckpt"}]}
@@ -45,7 +47,7 @@ function myProfileSkip(on){ try{ if(on===false) localStorage.removeItem(MY_PSKIP
 function myHelloText(lang,hi){
   const p=myProfile(), n=p&&p.name?myIso(p.name):"", r=p&&p.role?myRoleOf(p.role):null; if(!n) return hi;
   if(lang==="en") return hi+", "+(r?r.hiEn.replace("{n}",n):n);
-  return hi+" يا "+n+(r?"، "+r.hiAr:"");
+  return hi+" يا "+n+(r&&r.hiAr?"، "+r.hiAr:"");
 }
 /* the Home hero title for a known visitor ("" for an unknown one: the caller keeps its own text) */
 function myHeroTitle(arGreet){
@@ -115,7 +117,7 @@ function myProfileEdit(open){
       el.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); myProfileEdit(false); } else if(e.key==="Enter"&&e.target.id==="myEdN"){ e.preventDefault(); el.querySelector("[data-mye=save]").click(); } },true); }
     const p=myProfile()||{}; MY_SH.role=p.role||""; MY_SH.prev=document.activeElement;
     MY_SH.el.querySelector(".myShP").innerHTML=`<h3 id="mySht">${myEsc2(myTx({ar:"ملفك",en:"Your profile"}))}</h3><label class="myMs" for="myEdN">${myEsc2(myTx({ar:"الاسم",en:"Name"}))}</label><input class="myIn" id="myEdN" maxlength="24" autocomplete="given-name" value="${myEsc2(p.name||"")}" placeholder="${myEsc2(myTx({ar:"اكتب اسمك",en:"Type your name"}))}">
-      <div class="myMs">${myEsc2(myTx({ar:"الاختصاص",en:"Field"}))}</div><div class="myCps" role="group" aria-label="${myEsc2(myTx({ar:"الاختصاص",en:"Field"}))}">${MY_ROLES.map(r=>`<button type="button" class="myCp" data-mye="role" data-v="${r.k}" aria-pressed="${r.k===MY_SH.role}">${myEsc2(myTx(r))}</button>`).join("")}</div>
+      <div class="myMs">${myEsc2(myTx({ar:"الاختصاص",en:"Field"}))}</div><div class="myCps" role="group" aria-label="${myEsc2(myTx({ar:"الاختصاص",en:"Field"}))}">${MY_ROLES.filter(r=>!r.old||r.k===MY_SH.role).map(r=>`<button type="button" class="myCp" data-mye="role" data-v="${r.k}" aria-pressed="${r.k===MY_SH.role}">${myEsc2(myTx(r))}</button>`).join("")}</div>
       <div class="myRow"><button type="button" class="myBt" data-mye="save">${myEsc2(myTx({ar:"حفظ",en:"Save"}))}</button><button type="button" class="myBt alt" data-mye="cancel">${myEsc2(myTx({ar:"إلغاء",en:"Cancel"}))}</button>${p.name||p.role||p.assess?`<button type="button" class="myBt alt" data-mye="del">${myEsc2(myTx({ar:"حذف بياناتي",en:"Delete my data"}))}</button>`:""}</div>
       <p class="myMs">${myEsc2(myTx({ar:"لا يغادر شيء من هذا متصفحك: يُحفظ على هذا الجهاز فقط.",en:"None of this leaves your browser: it is stored on this device only."}))}</p>`;
     MY_SH.el.hidden=false; const f=MY_SH.el.querySelector("#myEdN"); if(f) try{ f.focus(); }catch(e){}

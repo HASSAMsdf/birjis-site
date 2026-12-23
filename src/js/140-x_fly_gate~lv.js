@@ -31,20 +31,21 @@ const LV_MS=[
   {id:"les1",ic:"b",xp:15,goal:1,pre:"lesson:",ar:"خلّص أول درس",en:"Finish your first lesson"},
   {id:"land1",ic:"p",xp:15,goal:1,pre:"land:",ar:"أول هبوط",en:"Your first landing"},
   {id:"smooth",ic:"p",xp:25,goal:1,pre:"smooth:",ar:"هبوط ناعم (أقل من 300 قدم بالدقيقة)",en:"A smooth landing (under 300 fpm)"},
-  {id:"cargo1",ic:"c",xp:20,goal:1,pre:"cargo:",ar:"طير رحلة شحن جوي واهبط",en:"Fly and land a cargo flight"},
+  /* jet:1 = only an airliner flight can finish it: not listed while the site shows none (000-visible.js); the marks and the XP earned stay */
+  {id:"cargo1",jet:1,ic:"c",xp:20,goal:1,pre:"cargo:",ar:"طير رحلة شحن جوي واهبط",en:"Fly and land a cargo flight"},
   {id:"les5",ic:"b",xp:30,goal:5,pre:"lesson:",ar:"خلّص 5 دروس",en:"Finish 5 lessons"},
   {id:"land3",ic:"p",xp:30,goal:3,pre:"land:",ar:"اهبط 3 مرات",en:"Land 3 times"},
-  {id:"trip1",ic:"t",xp:40,goal:1,pre:"trip:",ar:"أول رحلة من مطار لمطار",en:"Your first trip between airports"},
-  {id:"allac",ic:"p",xp:50,goal:3,pre:"landac:",ar:"اهبط بالطيارات الثلاث",en:"Land all three aircraft"},
+  {id:"trip1",jet:1,ic:"t",xp:40,goal:1,pre:"trip:",ar:"أول رحلة من مطار لمطار",en:"Your first trip between airports"},
+  {id:"allac",jet:1,ic:"p",xp:50,goal:3,pre:"landac:",ar:"اهبط بالطيارات الثلاث",en:"Land all three aircraft"},
   /* (c7) the Cessna's own landing mission: its landings mark c7land: (168 flyScore), never landac:, so «الثلاث» above keeps the
      airliners' progress exactly as it was */
   {id:"c7land",ic:"p",xp:30,goal:1,pre:"c7land:",ar:"اهبط بالسيسنا",en:"Land the Cessna"},
   {id:"les15",ic:"b",xp:60,goal:15,pre:"lesson:",ar:"خلّص 15 درس",en:"Finish 15 lessons"},
-  {id:"trip3",ic:"t",xp:60,goal:3,pre:"trip:",ar:"3 رحلات بين المطارات",en:"3 trips between airports"},
+  {id:"trip3",jet:1,ic:"t",xp:60,goal:3,pre:"trip:",ar:"3 رحلات بين المطارات",en:"3 trips between airports"},
   {id:"les40",ic:"b",xp:120,goal:40,pre:"lesson:",ar:"خلّص 40 درس",en:"Finish 40 lessons"}
 ];
 function lvCheck(quiet){ const d=lvLoad(); LV_MS.forEach(m=>{ if(!d.aw["m:"+m.id]&&lvCount(d,m.pre)>=m.goal) lvAward("m","m:"+m.id,m.xp,quiet); }); }
-function lvMissions(){ const d=lvLoad(); return LV_MS.map(m=>({m,p:Math.min(m.goal,lvCount(d,m.pre)),done:!!d.aw["m:"+m.id]})); }
+function lvMissions(){ const d=lvLoad(); return LV_MS.filter(m=>JETS||!m.jet).map(m=>({m,p:Math.min(m.goal,lvCount(d,m.pre)),done:!!d.aw["m:"+m.id]})); }
 /* lessons finished before the levels existed count too (once, quietly) */
 function lvBackfill(){ try{ if(typeof LDONE!=="undefined"&&LDONE&&LDONE.forEach) LDONE.forEach(k=>lvAward("l","lesson:"+k,20,true)); }catch(e){} }
 let LV_CSS=false;
@@ -103,7 +104,7 @@ function lvRender(){
 <section class="lvHero"><div class="lvRing" style="--p:${pc}"><div><small>${en?"Level":"المستوى"}</small><b>${i.level}</b></div></div>
 <div><h3>${lvT(i.name)}</h3><p>${lvX(i.xp+" XP")}</p><div class="lvBig" role="progressbar" aria-label="${en?"Progress to the next level":"التقدّم للمستوى الجاي"}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><i style="width:${pc}%"></i></div>
 <p>${en?`${i.next} XP to level ${i.level+1}`:`باقي ${lvX(i.next+" XP")} للمستوى ${i.level+1}`}</p></div></section>
-<div class="lvHow" aria-label="${en?"How to earn XP":"شلون تجمع XP"}"><span>${en?"Lesson":"درس"} <b>${lvX("+20")}</b></span><span>${en?"Landing":"هبوط"} <b>${lvX("+10…20")}</b></span><span>${en?"Trip between airports":"رحلة بين مطارين"} <b>${lvX("+40")}</b></span><span>${en?"Mission":"مهمة"} <b>${lvX("+XP")}</b></span></div>
+<div class="lvHow" aria-label="${en?"How to earn XP":"شلون تجمع XP"}"><span>${en?"Lesson":"درس"} <b>${lvX("+20")}</b></span><span>${en?"Landing":"هبوط"} <b>${lvX("+10…20")}</b></span>${JETS?`<span>${en?"Trip between airports":"رحلة بين مطارين"} <b>${lvX("+40")}</b></span>`:""}<span>${en?"Mission":"مهمة"} <b>${lvX("+XP")}</b></span></div>
 <h4 class="lvH4">${en?"Missions":"المهام"}</h4>
 <ul class="lvList">${ms.map(x=>`<li class="lvM${x.done?" done":""}"><span class="ic" aria-hidden="true">${x.done?"✓":LV_IC[x.m.ic]||"⭐"}</span><span class="tx"><b>${lvT(x.m)}</b><span class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="${x.m.goal}" aria-valuenow="${x.p}"><i style="width:${Math.round(x.p/x.m.goal*100)}%"></i></span></span><span class="rw">${lvX("+"+x.m.xp+" XP")}<small>${x.done?(en?"Done":"خلصت"):lvX(x.p+"/"+x.m.goal)}</small></span></li>`).join("")}</ul></div>`;
 }

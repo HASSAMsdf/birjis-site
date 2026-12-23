@@ -1,4 +1,5 @@
 # concatenation order of the inline script (build.sh). One file per line.
+js/000-visible.js
 js/001-p2a.js
 js/002-p2g.js
 js/003-p2g~sub-parts.js

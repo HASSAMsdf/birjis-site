@@ -78,12 +78,16 @@ const AMM_TASKS=[
   proc:[["افتح باب لوحة التزود",["fuel",null]],["أدخل الكمية المطلوبة واختر الوضع الآلي",null],["وصّل خرطوم الوقود وابدأ الضخ",null],["راقب كمية الخزانات حتى التوقف التلقائي",null],["افصل الخرطوم وأغلق الأغطية",null]],
   close:["افصل كابل التأريض في النهاية","سجّل الكمية والكثافة","أغلق باب لوحة التزود"],insp:false}];
 
+/* the general guide's own wording while the airliners are hidden (Arabic, English) */
+const AMM_GEN=[["شرح تعليمي لأسلوب الـAMM وشروطه، وليس مأخوذاً من دليل معتمد ولا يصلح للعمل على طائرة حقيقية. القيم والعزوم والحدود تؤخذ دائماً من الـAMM المعتمد للطائرة نفسها بآخر مراجعة.","An educational explanation of the approach and conditions of the AMM. It is not taken from an approved manual and is not suitable for work on a real aircraft. Values, torques and limits must always be taken from the approved AMM for the same aircraft, at the latest revision."],
+  ["الفصل 32 = عجلات الهبوط، والقسم 41 = العجلات والفرامل، و601 = فحص. ترقيم الفصول موحّد بين الشركات حسب مواصفة ATA iSpec 2200، فالفصل 32 هو عجلات الهبوط في كل دليل يتبعها.","Chapter 32 = landing gear, section 41 = wheels and brakes, and 601 = inspection. Chapter numbering is standardised across companies under the ATA iSpec 2200 specification, so chapter 32 is the landing gear in every manual that follows it."]];
+ilExtra(AMM_GEN);
 function ammHTML(){
-  const v=AMMS.view;
+  const v=!JETS&&AMMS.view==="tasks"?"rules":AMMS.view;   /* the training cards are airliner tasks: not shown while the site has no airliner (000-visible.js); atlas-amm keeps what was ticked */
   return `<div class="amm">
     <div class="ammhead"><div><h2>دليل الصيانة AMM</h2><p class="status">Aircraft Maintenance Manual — الدليل الذي تُنفّذ به كل أعمال الصيانة على ${esc(AC[S.ac].name)}.</p></div>
-      <div class="seg ammseg" role="group" aria-label="أقسام الدليل">${[["rules","شروط استخدامه"],["struct","بنية الدليل"],["tasks","بطاقات المهام"]].map(([k,t])=>`<button type="button" data-av="${k}" aria-pressed="${v===k}">${t}</button>`).join("")}</div></div>
-    <p class="ammnote">بطاقات تدريبية تشرح أسلوب الـAMM وشروطه، وليست مأخوذة من دليل معتمد ولا تصلح للعمل على طائرة حقيقية. القيم والعزوم والحدود تؤخذ دائماً من الـAMM المعتمد للطائرة نفسها بآخر مراجعة.</p>
+      <div class="seg ammseg" role="group" aria-label="أقسام الدليل">${[["rules","شروط استخدامه"],["struct","بنية الدليل"],["tasks","بطاقات المهام"]].filter(x=>JETS||x[0]!=="tasks").map(([k,t])=>`<button type="button" data-av="${k}" aria-pressed="${v===k}">${t}</button>`).join("")}</div></div>
+    <p class="ammnote">${JETS?"بطاقات تدريبية تشرح أسلوب الـAMM وشروطه، وليست مأخوذة من دليل معتمد ولا تصلح للعمل على طائرة حقيقية. القيم والعزوم والحدود تؤخذ دائماً من الـAMM المعتمد للطائرة نفسها بآخر مراجعة.":AMM_GEN[0][0]}</p>
     <div id="ammBody">${v==="rules"?ammRules():v==="struct"?ammStruct():ammTasks()}</div></div>`;
 }
 function ammRules(){
@@ -96,7 +100,7 @@ function ammStruct(){
   const partsOf=ch=>parts.filter(id=>(PARTS[id].ata||"").match(/\d+/g)&&PARTS[id].ata.match(/\d+/g).indexOf(ch)>=0);
   return `<div class="ammtn"><h3 class="ammh">كيف يُقرأ رقم المهمة</h3>
       <div class="tnum" dir="ltr"><span><b>32</b><i>الفصل ATA</i></span><span>-</span><span><b>41</b><i>القسم</i></span><span>-</span><span><b>00</b><i>الموضوع</i></span><span>-</span><span><b>601</b><i>نوع العمل (Page block)</i></span></div>
-      <p class="status">الفصل 32 = عجلات الهبوط، والقسم 41 = العجلات والفرامل، و601 = فحص. ترقيم الفصول موحّد بين الشركات حسب مواصفة ATA iSpec 2200، فالفصل 32 هو عجلات الهبوط في إيرباص وبوينغ معاً.</p>
+      <p class="status">الفصل 32 = عجلات الهبوط، والقسم 41 = العجلات والفرامل، و601 = فحص. ترقيم الفصول موحّد بين الشركات حسب مواصفة ATA iSpec 2200، ${JETS?"فالفصل 32 هو عجلات الهبوط في إيرباص وبوينغ معاً.":"فالفصل 32 هو عجلات الهبوط في كل دليل يتبعها."}</p>
       <div class="pblk">${PAGE_BLOCKS.map(([a,b])=>`<div><b dir="ltr">${a}</b><span>${esc(b)}</span></div>`).join("")}</div></div>
     <h3 class="ammh">فصول ATA — اضغط فصلاً لترى قطعه على النموذج</h3>
     <div class="atagrid">${ATA_CH.map(([n,t])=>{ const ps=partsOf(n); return `<button type="button" class="ata${ps.length?"":" none"}" data-ata="${n}" ${ps.length?"":"aria-disabled=\"true\""}><b dir="ltr">${n}</b><span>${esc(t)}</span>${ps.length?`<em>${ps.length} قطعة</em>`:""}</button>`; }).join("")}</div>

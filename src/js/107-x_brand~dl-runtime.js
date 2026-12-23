@@ -75,8 +75,9 @@ function dlRegisterBook(b){
   dlrHeader();
 }
 function dlStats(){ let books=0,lessons=0,dlBooks=0,dlLessons=0; Object.keys(LESSONS).forEach(k=>{ const n=LESSONS[k].length; if(!n) return; books++; lessons+=n; if(LBOOK[k]&&LBOOK[k].dl){ dlBooks++; dlLessons+=n; } }); return {books,lessons,dlBooks,dlLessons}; }
-/* "274 درساً من 14 كتاباً" in the header: only the two numbers change */
-function dlrHeader(){ try{ const el=document.querySelector(".brand .sub"); if(!el) return; const s=dlStats(); el.textContent=el.textContent.replace(/\d+(\s*درس\S*\s+من\s+)\d+/,s.lessons+"$1"+s.books); }catch(e){} }
+/* the line under the name in the header, with the lessons and books this copy shows. Called again once the Cessna's books are in (186l) */
+function dlrHeader(){ try{ const el=document.querySelector(".brand .sub"); if(!el) return; const s=dlStats(), ar=`سيسنا 172 لطلبة الطيران · نموذج ثلاثي الأبعاد · ${lrnN(s.lessons)} من ${arCount(s.books,"كتاب واحد","كتابين","كتب","كتاباً")}`;
+  el.textContent=ar; ilExtra([[ar,`Cessna 172 for aviation students · 3D model · ${s.lessons} lessons in ${s.books} books`]]); }catch(e){} }
 /* the lesson groups shown by the old book list: the two hand-written ones, then the data groups that have a book */
 function dlrGroups(){ const g=[["ref","دروس مبنية على كتب مرجعية"],["app","مسارات تطبيقية للطيار والمهندس"]];
   try{ Object.keys(DL_GROUPS||{}).forEach(k=>{ if(Object.keys(LBOOK).some(b=>LBOOK[b].grp===k&&LESSONS[b]&&LESSONS[b].length)) g.push([k,DL_GROUPS[k]]); }); }catch(e){} return g; }

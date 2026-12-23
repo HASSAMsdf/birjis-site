@@ -33,8 +33,11 @@ function flyScore(t,crash){
   if(crash){ const why=FLY.crashSeen==="hard"?"هبوط عنيف جداً تجاوز تحمّل جهاز الهبوط.":FLY.crashSeen==="belly"?"لمست الطائرة المدرج وعجلاتها غير منزلة.":FLY.crashSeen==="overrun"?"خرجت الطائرة من نهاية المدرج.":"حدث تحطّم.";
     html=`<h3>تحطّمت الطائرة</h3><p>${why}</p><div class="fsbtn"><button type="button" class="btn pri" data-fs="again">أعد المحاولة</button><button type="button" class="btn" data-fs="exit">رجوع</button></div>`; }
   else if(sc){ const grade=sc.sink<150?"ممتاز":sc.sink<300?"جيد جداً":sc.sink<500?"جيد":sc.sink<700?"هبوط ثقيل":"هبوط عنيف";
-    let best=null; try{ best=JSON.parse(localStorage.getItem("atlas-fly-best")||"null"); }catch(e){}
-    const total=sc.st; if(!best||total>best.st||(total===best.st&&sc.sink<best.sink)){ best={st:total,sink:Math.round(sc.sink)}; try{ localStorage.setItem("atlas-fly-best",JSON.stringify(best)); }catch(e){} }
+    /* the Cessna keeps its own record, atlas-fly-best-c172; atlas-fly-best holds the best landing of any aircraft and is never changed by a
+       Cessna flight. It starts the Cessna's record only when every landing marked on this device is the Cessna's (birjis-xp, 140) */
+    const c7b=typeof c7Fly==="function"&&c7Fly(), bk=c7b?"atlas-fly-best-c172":"atlas-fly-best";
+    let best=null; try{ best=JSON.parse(localStorage.getItem(bk)||"null"); if(!best&&c7b){ const d=lvLoad(); if(!lvCount(d,"landac:")&&lvCount(d,"c7land:")&&lvCount(d,"land:")>1) best=JSON.parse(localStorage.getItem("atlas-fly-best")||"null"); } }catch(e){}
+    const total=sc.st; if(!best||total>best.st||(total===best.st&&sc.sink<best.sink)){ best={st:total,sink:Math.round(sc.sink)}; try{ localStorage.setItem(bk,JSON.stringify(best)); }catch(e){} }
     html=`<h3>هبطت بسلام</h3><div class="stars" aria-label="${sc.st} من 3 نجوم">${[0,1,2].map(i=>`<span class="${i<sc.st?"on":""}">★</span>`).join("")}</div>
       <ul><li>معدل النزول عند اللمس: <b>${Math.round(sc.sink)} قدم/دقيقة</b> (${grade})</li><li>الانحراف عن خط المنتصف: <b>${sc.off.toFixed(1)} م</b></li><li>مكان اللمس بعد بداية المدرج: <b>${Math.round(sc.td)} م</b> (المثالي بين 150 و900)</li><li>سرعة اللمس: <b>${Math.round(sc.ias)} kt</b></li></ul>
       <p class="status">أفضل نتيجة لك: ${best.st} نجوم، بمعدل نزول ${best.sink} قدم/دقيقة.</p>

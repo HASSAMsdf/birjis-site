@@ -1,7 +1,7 @@
 /* ---------- welcome texts ({ar,en} pairs) ---------- */
 const BW_UI={
   start:{ar:"ابدأ مع ميسلون",en:"Start with Maysaloon"}, enter:{ar:"ادخل إلى بيرجس",en:"Enter Birjis"}, skip:{ar:"تخطّي",en:"Skip"},
-  tag:{ar:"طائرات تفاعلية ثلاثية الأبعاد",en:"Interactive 3D aircraft"}, dlg:{ar:"ترحيب من ميسلون",en:"Welcome from Maysaloon"}, lang:{ar:"اللغة",en:"Language"},
+  tag:{ar:"سيسنا 172 تفاعلية ثلاثية الأبعاد",en:"An interactive 3D Cessna 172"}, dlg:{ar:"ترحيب من ميسلون",en:"Welcome from Maysaloon"}, lang:{ar:"اللغة",en:"Language"},
   replay:{ar:"أعد ترحيب ميسلون",en:"Replay Maysaloon's welcome"}
 };
 const BW_HI={ m:{ar:"صباح الخير",en:"Good morning"}, a:{ar:"هلا بيك",en:"Good afternoon"}, e:{ar:"مساء الخير",en:"Good evening"}, n:{ar:"هلا بيك، سهرانين",en:"Hello, night owl"} };

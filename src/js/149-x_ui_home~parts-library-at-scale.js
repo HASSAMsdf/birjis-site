@@ -38,7 +38,7 @@ function uiChName(ch){ try{ const m=ATA_CH.find(a=>a[0]===ch); if(m) return m[1]
 const uiGrpOf=id=>UI_GRP.find(g=>g.id===id)||UI_GRP7.find(g=>g.id===id)||UI_GRP[UI_GRP.length-1];
 /* one flat index over PARTS: normalised search fields, ATA chapter, group, level; rebuilt only when the number of parts changes */
 function uiIndex(){
-  const ks=Object.keys(PARTS);
+  const ks=Object.keys(PARTS).filter(partShown);   /* only the parts of the aircraft the site shows (000-visible.js): the search, the lists and every count follow */
   if(UIX&&UIX.n===ks.length) return UIX;
   const chg={}; UI_GRP.forEach(g=>g.ata.forEach(a=>{ chg[a]=g.id; }));
   const list=ks.map(id=>{ const p=PARTS[id], m=(p.ata||"").match(/\d+/), ch=m?m[0]:"";

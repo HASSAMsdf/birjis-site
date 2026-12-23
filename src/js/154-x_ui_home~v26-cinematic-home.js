@@ -3,8 +3,14 @@
    (continue, shortcuts, daily picks) and the stage fades out and stops rendering.
    Only when WebGL works and the user has not asked for reduced motion; otherwise the plain dashboard Home is shown (x_ui_home.js).
    The same #view element is used for the stage and for the "plane" destination, so the scene is borrowed (environment "stage") and handed back. ---------- */
-/* four aircraft since the Cessna 172 joined the selector (A380, 747, 737, 172); the old three-aircraft line keeps its pair in ILDATA */
-ilExtra([["نموذج ثلاثي الأبعاد لأربع طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.","A 3D model of four real aircraft. Take them apart, look inside, learn each part with simple lessons, then fly them yourself."]]);
+/* the page speaks of the Cessna 172, the one aircraft of the site (000-visible.js, the owner's decision 2026-12-23), to aviation students */
+ilExtra([["بيرجس — سيسنا 172 التفاعلية لطلبة الطيران","Birjis — Interactive Cessna 172 for Aviation Students"],["BIRJIS · سيسنا 172 التفاعلية","BIRJIS · Interactive Cessna 172"],
+  ["نموذج ثلاثي الأبعاد لطائرة سيسنا 172، لطلبة الطيران. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.","A 3D model of the Cessna 172, for aviation students. Take it apart, look inside, learn each part with simple lessons, then fly it yourself."],
+  ["دوّر الطائرة بإصبعك وقرّب من أي جزء: الأجنحة والذيل والمحرك والعجلات. اضغط على القطعة وتطلع لك بطاقتها بالتفاصيل.","Spin the aircraft with your finger and zoom in on any part: the wings, the tail, the engine and the wheels. Tap a part and its card opens with the details."],
+  ["قلب الطائرة: الأسطوانات والمكابس وعمود المرفق والمروحة. شغّل الحركات وتابع كيف يتحرك كل جزء ويشتغل مع غيره.","The heart of the aircraft: the cylinders, the pistons, the crankshaft and the propeller. Run the motions and follow how each part moves and works with the others."],
+  ["كل زر ومفتاح بمكانه. تعلّم شنو يسوي كل جهاز قدامك، على اللوحة الزجاجية أو الكلاسيكية.","Every button and switch in its place. Learn what each instrument in front of you does, on the glass panel or the classic one."],
+  ["اقلع من المدرج، تكلّم مع المراقب الجوي، واهبط بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.","Take off from the runway, talk to the air traffic controller, and land by hand from the pilot's view, with airports, weather, night and day."],
+  ["أسلاك التحكم","Control cables"],["الأسطوانات","Cylinders"],["المكابس","Pistons"],["عمود المرفق","Crankshaft"],["مروحة الطائرة","Propeller"],["الأجهزة الكلاسيكية","Classic instruments"],["قوائم الفحص","Checklists"]]);
 const UIS={on:false,ch:"",cur:"hero",env0:null,xr0:false,io:null,sc:null,dim:false,raf:0,p:0,open:true,seen:false,ty:0,hand:null,ra:0};
 const UIS_CH={
   hero:{xray:false,spin:true,view:"three"},
@@ -14,7 +20,7 @@ const UIS_CH={
   cock:{xray:false,focus:"cock"},
   fly:{xray:false,env:"sky",view:"front"}
 };
-const UIS_LIST=[["hero","البداية"],["out","من الخارج"],["in","من الداخل"],["eng","المحركات"],["cock","قمرة القيادة"],["fly","الطيران"]];
+const UIS_LIST=[["hero","البداية"],["out","من الخارج"],["in","من الداخل"],["eng","المحرك"],["cock","قمرة القيادة"],["fly","الطيران"]];
 const uiSPhone=()=>matchMedia("(max-width:700px)").matches;
 /* software rendering (SwiftShader, llvmpipe, ...) would make a full-screen scene crawl, so the plain dashboard Home is used there.
    ?stage=1 forces the stage on (screenshots, tests of the stage itself), ?stage=0 or localStorage birjis-stage=0 forces it off. */
@@ -42,23 +48,23 @@ function uiStageHTML(){
   const go=(a,t,pri)=>`<button type="button" class="idBtn${pri?" pri":""}" data-uih="${a}">${t}</button>`;
   const intro=`<div class="idIntro" id="idIntro" aria-hidden="true"><div class="idIFrame" id="idIFrame"></div>
     <h2 class="idIT"><span id="idIT1">افتح الطائرة</span><span id="idIT2">قطعة قطعة</span></h2>
-    <p class="idIDate" id="idIDate">BIRJIS · الطائرات التفاعلية</p><p class="idIHint" id="idIHint">اسحب للأسفل لتكبير الطائرة</p></div>
+    <p class="idIDate" id="idIDate">BIRJIS · سيسنا 172 التفاعلية</p><p class="idIHint" id="idIHint">اسحب للأسفل لتكبير الطائرة</p></div>
   <button type="button" class="idSkip" id="idSkip">تخطّي المقدمة</button>`;
   return `${intro}<div class="idStage" id="idStage">
   <section class="idHero" data-ch="hero" aria-label="البداية"><div class="idIn">
-    <span class="idEy">BIRJIS · الطائرات التفاعلية</span>
+    <span class="idEy">BIRJIS · سيسنا 172 التفاعلية</span>
     <h2 class="idH">افتح الطائرة <em>قطعة قطعة</em></h2>
-    <p class="idSub">نموذج ثلاثي الأبعاد لأربع طائرات حقيقية. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.</p>
+    <p class="idSub">نموذج ثلاثي الأبعاد لطائرة سيسنا 172، لطلبة الطيران. فكّكها، شوف داخلها، وتعلّم كل جزء بدروس بسيطة، وبعدها حلّق بها بنفسك.</p>
     <div class="idCta">${go("go:parts","ابدأ الاستكشاف",true)}${go("go:fly","حلّق الآن")}</div>
     ${cont}
-    <div class="idSt"><div><b data-uicnt="${parts}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div><div><b data-uicnt="4">0</b><span>طائرات</span></div></div>
+    <div class="idSt"><div><b data-uicnt="${parts}">0</b><span>قطعة</span></div><div><b data-uicnt="${ds.lessons}">0</b><span>درس</span></div></div>
     <div class="idScroll" aria-hidden="true"><i></i><span>اسحب للأسفل</span></div>
   </div></section>
-  ${card("out","01","من الخارج","دوّر الطائرة بإصبعك وقرّب من أي جزء: الأجنحة والذيل والمحركات وجهاز الهبوط. اضغط على القطعة وتطلع لك بطاقتها بالتفاصيل.",["الأجنحة","الذيل","المحركات","جهاز الهبوط"],go("go:parts","افتح المجسّم",true))}
-  ${card("in","02","من الداخل","بضغطة وحدة تختفي الجلدة وتبين الهياكل والأنظمة تحتها: الأضلاع والخزانات والأنابيب والأسلاك. فكّك القطع وشوف مكان كل شي.",["الهيكل","الوقود","الهيدروليك","الكهرباء"],go("xray","داخل الطائرة",true))}
-  ${card("eng","03","المحركات","قلب الطائرة: المروحة والضاغط وغرفة الاحتراق والتوربين. شغّل الحركات وتابع كيف يتحرك كل جزء ويشتغل مع غيره.",["المروحة","الضاغط","الاحتراق","التوربين"],go("eng","قطع المحرك",true))}
-  ${card("cock","04","قمرة القيادة","كل زر ومفتاح بمكانه الحقيقي. شغّل المحركات بمفاتيح الكابتن وتعلّم شنو يسوي كل جهاز قدامك.",["الشاشات","الطيار الآلي","المحركات","الإنذارات"],go("go:ckpt","ادخل القمرة",true))}
-  ${card("fly","05","حلّق بها","اقلع من البوابة، تكلّم مع المراقب الجوي، واهبط بالطيار الآلي أو بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.",["المطارات","المراقب الجوي","الطقس","الليل"],go("go:fly","ابدأ الطيران",true))}
+  ${card("out","01","من الخارج","دوّر الطائرة بإصبعك وقرّب من أي جزء: الأجنحة والذيل والمحرك والعجلات. اضغط على القطعة وتطلع لك بطاقتها بالتفاصيل.",["الأجنحة","الذيل","المحرك","العجلات"],go("go:parts","افتح المجسّم",true))}
+  ${card("in","02","من الداخل","بضغطة وحدة تختفي الجلدة وتبين الهياكل والأنظمة تحتها: الأضلاع والخزانات والأنابيب والأسلاك. فكّك القطع وشوف مكان كل شي.",["الهيكل","الوقود","أسلاك التحكم","الكهرباء"],go("xray","داخل الطائرة",true))}
+  ${card("eng","03","المحرك","قلب الطائرة: الأسطوانات والمكابس وعمود المرفق والمروحة. شغّل الحركات وتابع كيف يتحرك كل جزء ويشتغل مع غيره.",["الأسطوانات","المكابس","عمود المرفق","مروحة الطائرة"],go("eng","قطع المحرك",true))}
+  ${card("cock","04","قمرة القيادة","كل زر ومفتاح بمكانه. تعلّم شنو يسوي كل جهاز قدامك، على اللوحة الزجاجية أو الكلاسيكية.",["الشاشات","الأجهزة الكلاسيكية","الطيار الآلي","قوائم الفحص"],go("go:ckpt","ادخل القمرة",true))}
+  ${card("fly","05","حلّق بها","اقلع من المدرج، تكلّم مع المراقب الجوي، واهبط بيدك بمنظور الطيار، بمطارات وطقس وليل ونهار.",["المطارات","المراقب الجوي","الطقس","الليل"],go("go:fly","ابدأ الطيران",true))}
   </div>
   <nav class="idRail" aria-label="فصول الصفحة">${UIS_LIST.map(([k,t])=>`<button type="button" data-idgo="${k}" aria-label="${t}"><i></i></button>`).join("")}</nav>
   <div class="idDashTop" id="idDashTop"><span>لوحتك</span></div>`;

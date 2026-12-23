@@ -43,7 +43,7 @@ function acGateRender(msg){
   acGateEl.innerHTML=`<div class="acGateC">
     <div class="acGateBr"><span class="acGateLg">${logo}</span><span class="acGateWd">${word||"بيرجس"}<small dir="ltr">BIRJIS</small></span></div>
     <h1 id="acGateT">${nw?acL("أنشئ حسابك","Create your account"):acL("سجّل دخولك لتبدأ","Sign in to start")}</h1>
-    <p class="acGateSub">${acL("طائرات تفاعلية ثلاثية الأبعاد، ودروس، ومحاكي طيران. تسجّل مرة وحدة ويبقى دخولك محفوظاً على هذا الجهاز.","Interactive 3D aircraft, lessons and a flight simulator. Sign in once and you stay signed in on this device.")}</p>
+    <p class="acGateSub">${acL("سيسنا 172 تفاعلية ثلاثية الأبعاد لطلبة الطيران، ودروس، ومحاكي طيران. تسجّل مرة وحدة ويبقى دخولك محفوظاً على هذا الجهاز.","An interactive 3D Cessna 172 for aviation students, lessons and a flight simulator. Sign in once and you stay signed in on this device.")}</p>
     ${ACCT.preview?`<p class="acPv">${acL("نسخة معاينة على Claude: الحساب هنا يُحفظ على هذا الجهاز فقط ولا تُحفظ كلمة السر. الدخول والأكواد على موقع بيرجس.","Preview copy on Claude: the account here is kept on this device only and no password is stored. Real sign-in and codes are on the Birjis website.")}</p>`:""}
     ${msg?`<p class="acMsg" role="alert">${esc(msg)}</p>`:""}
     ${!ACCT.loaded?`<p class="status" aria-live="polite">${acL("لحظة…","One moment…")}</p>`:""}
@@ -55,7 +55,7 @@ function acGateRender(msg){
       <button type="submit" class="btn pri">${nw?acL("أنشئ الحساب وابدأ","Create the account and start"):acL("دخول","Sign in")}</button>
     </form>
     <p class="acSw">${nw?`${acL("عندك حساب؟","Have an account?")} <button type="button" class="lnk" data-acgm="login">${acL("سجّل دخولك","Sign in")}</button>`:`${acL("أول مرة هنا؟","First time here?")} <button type="button" class="lnk" data-acgm="new">${acL("أنشئ حساباً مجانياً","Create a free account")}</button>`}</p>
-    <p class="acGateFree">${acL("الحساب مجاني، وبيه المجسّمات وأسماء القطع. الدروس وتفاصيل القطع تنفتح بكود تفعيل تستلمه من إدارة بيرجس.","The account is free, with the 3D models and the names of the parts. The lessons and the details of the parts open with an activation code from Birjis.")}</p>
+    <p class="acGateFree">${acL("الحساب مجاني، وبيه المجسّم وأسماء القطع. الدروس وتفاصيل القطع تنفتح بكود تفعيل تستلمه من إدارة بيرجس.","The account is free, with the 3D model and the names of the parts. The lessons and the details of the parts open with an activation code from Birjis.")}</p>
     <div class="acGateFt"><div class="acLangSw" role="group" aria-label="${acL("لغة الموقع","Site language")}"><button type="button" data-acglang="ar" lang="ar" aria-pressed="${IL.lang!=="en"}">العربية</button><button type="button" data-acglang="en" lang="en" aria-pressed="${IL.lang==="en"}">English</button></div>
       <p class="status">${acL("للاستخدام التعليمي فقط، وليس للتشغيل أو الصيانة. نحفظ بريدك لحسابك فقط، وكلمة السر تُحفظ مشفّرة.","For educational use only, not for operation or maintenance. We keep your email only for your account; the password is stored hashed.")}</p>
       ${acSitePages()?`<nav class="acGateLinks" aria-label="${acL("السياسات","Policies")}"><a href="/privacy/">${acL("الخصوصية","Privacy")}</a><a href="/terms/">${acL("الشروط","Terms")}</a></nav>`:""}</div>

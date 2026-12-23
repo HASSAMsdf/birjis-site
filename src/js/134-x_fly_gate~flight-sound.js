@@ -114,6 +114,7 @@ function ffSndSay(key){
 const FFS_TEST=[["boeing","Boeing 737 / 747",[["alt","تنبيه الارتفاع"],["ap","فصل الطيار الآلي 737"],["ap747","فصل الطيار الآلي 747"],["caution","تنبيه عام (Master caution)"],["gear","بوق إعدادات الإقلاع / العجلات"],["warning","تحذير رئيسي"]]],
   ["airbus","Airbus A380",[["alt","تنبيه الارتفاع"],["ap","فصل الطيار الآلي"],["caution","تنبيه عام (Master caution)"],["warning","تحذير رئيسي (Master warning)"]]]];
 function ffSndTestHTML(){
+  if(!JETS) return "";   /* every sound in the list is an airliner's (000-visible.js) */
   return `<details class="fsec fsnd"><summary>اختبار أصوات الإنذارات</summary><p class="status">اضغط لتسمع الصوت وقارنه بالأصل (بدون بدء الطيران).</p>`+FFS_TEST.map(g=>`<h4>${g[1]}</h4><div class="chips">${g[2].map(x=>`<button type="button" class="chip" data-fsnd="${g[0]}:${x[0]}">${x[1]}</button>`).join("")}</div>`).join("")+`</details>`;
 }
 function ffSndTest(fam,name){

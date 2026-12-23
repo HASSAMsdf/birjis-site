@@ -12,8 +12,8 @@ const C7_GRP_EN={A:"Airframe",B:"Doors, windows and cabin",C:"Empennage (tail gr
   M:"Instruments, avionics and safety"};
 /* a verified fact as text ("180 BHP"), or "" (a fact that waits for review is never shown) */
 function c7Fact(k){ try{ const f=C7D.facts[k]; return f&&f.status==="verified"?C7R.factText(f):""; }catch(e){ return ""; } }
-/* parts of the Home tiles and the cinematic Home: the airliner library's count (the Cessna's parts are not added to it; AMENDMENTS B5) */
-function uiPartsCount(){ return Object.keys(PARTS).filter(id=>PARTS[id].only!=="c172").length; }
+/* parts of the Home tiles and the cinematic Home: the parts of the aircraft the site shows (the Cessna's 100 while it is the only one) */
+function uiPartsCount(){ return Object.keys(PARTS).filter(partShown).length; }
 /* the Cessna's English (c7Extra in place of ilExtra): a Cessna text whose Arabic the dictionary already translates otherwise (the
    airliners' «مخروط المروحة» is "Fan spinner", «دوران المروحة» "Fan rotation") keeps that English, and the Cessna's applies only while the
    Cessna is on screen (C7_ALT); every other Cessna pair joins the dictionary. So the A380, 747 and 737 read in English exactly as before.
@@ -315,7 +315,7 @@ c7Extra(Object.keys(C7A_TXT).map(k=>C7A_TXT[k]));
     root.onclick=e=>{ const b=e.target.closest&&e.target.closest("[data-c7tab]"); if(b) setTab(b.dataset.c7tab); }; };
   /* AMM tab: the training tasks are the airliners' */
   const oA=ammHTML;
-  ammHTML=function(){ const h=oA(); return S.ac==="c172"?h.replace('<p class="ammnote">',`<p class="ammnote c7note" role="note">${C7A_TXT.amm[0]}</p><p class="ammnote">`):h; };
+  ammHTML=function(){ const h=oA(); return S.ac==="c172"&&JETS?h.replace('<p class="ammnote">',`<p class="ammnote c7note" role="note">${C7A_TXT.amm[0]}</p><p class="ammnote">`):h; };
   /* fly tab: the Cessna flies since D7 (186m: its setup, panels, HUD and coach), so the A6 note and the refusal of a saved c172
      choice are gone; flyN and flyX stay in C7A_TXT with their English (no translation is deleted), unused */
 })();

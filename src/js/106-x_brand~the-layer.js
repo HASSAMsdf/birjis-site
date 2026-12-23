@@ -87,7 +87,7 @@ function bwRender(){
   const spk=el.querySelector(".bwSpk"); if(spk){ spk.innerHTML=bwSpkIco; spk.setAttribute("aria-label",BW_Q.listen[l]); spk.title=BW_Q.listen[l]; }
   const fm=el.querySelector(".bwFm"), nf=fm.querySelector(".bwNmF"), rl=fm.querySelector(".bwRl"); fm.hidden=!(stp==="name"||stp==="role"); nf.hidden=stp!=="name"; rl.hidden=stp!=="role";
   if(stp==="name"){ el.querySelector("label[for=bwNm]").textContent=BW_Q.name[l]; el.querySelector("#bwNm").placeholder=BW_Q.namePh[l]; el.querySelector(".bwNx").textContent=BW_Q.next[l]; }
-  if(stp==="role"&&typeof MY_ROLES!=="undefined"){ rl.setAttribute("aria-label",BW_Q.field[l]); rl.innerHTML=MY_ROLES.map(r=>`<button type="button" data-bwr="${r.k}">${r[l]}</button>`).join(""); }
+  if(stp==="role"&&typeof MY_ROLES!=="undefined"){ rl.setAttribute("aria-label",BW_Q.field[l]); rl.innerHTML=MY_ROLES.filter(r=>!r.old).map(r=>`<button type="button" data-bwr="${r.k}">${r[l]}</button>`).join(""); }
   fm.querySelector(".bwPv").textContent=fm.hidden?"":BW_Q.privacy[l];
   const ls=el.querySelector(".bwLs"); ls.hidden=!BW.pick||(!!stp&&stp!=="name"); ls.setAttribute("aria-label",bwT("lang"));
   ls.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.bwl===l)));
@@ -198,7 +198,7 @@ function bwStepText(s,l){
   if(s==="offer") return BW_Q.offer[l];
   const r=p&&p.role&&typeof myRoleOf==="function"?myRoleOf(p.role):null;   /* hello */
   if(l==="en") return `Welcome, ${r?r.hiEn.replace("{n}",n):n}! ${r?r.tipEn:""}`.trim();
-  return `هلا بيك يا ${n}${r?"، "+r.hiAr:""}! ${r?r.tipAr:""}`.trim();
+  return `هلا بيك يا ${n}${r&&r.hiAr?"، "+r.hiAr:""}! ${r?r.tipAr:""}`.trim();
 }
 function bwFlowNeeded(){ try{ return typeof mySaveProfile==="function"&&!bwKnown()&&!bwSkipped(); }catch(e){ return false; } }   /* no name yet: ask it, unless "later" was pressed in the last half day */
 function bwFlowStart(){ if(!BW.open||BW.step||!bwFlowNeeded()) return false; bwStep("name"); return true; }
