@@ -62,7 +62,7 @@ function lrnArt(){
     <p class="lref">المرجع للتوسّع: <span dir="ltr">${LBOOK[LRN.book].dl&&LBOOK[LRN.book].refs?LBOOK[LRN.book].refs:LBOOK[LRN.book].en+(LBOOK[LRN.book].au?" — "+LBOOK[LRN.book].au:"")}</span>، ${l.ref}</p>
     <div class="lnav">
       <button class="btn" type="button" data-nav="-1" ${lesStep(LRN.book,LRN.i,-1)<0?"disabled":""}>الدرس السابق</button>
-      ${l.show&&(JETS||l._c7)?`<button class="btn pri" type="button" data-show="1">${l.show.ar}</button>`:""}
+      ${l.show&&(JETS||l._c7||l.show.c7)?`<button class="btn pri" type="button" data-show="1">${l.show.ar}</button>`:""}
       <button class="btn" type="button" data-nav="1" ${lesStep(LRN.book,LRN.i,1)<0?"disabled":""}>الدرس التالي</button>
     </div>`;
 }
@@ -130,7 +130,7 @@ function lrnClick(e){
       LRN.el.querySelector("#lIdx").innerHTML=lrnIdx(); const bk=LRN.el.querySelector('[data-book="'+LRN.book+'"] em'); if(bk) bk.textContent=lrnBookEm(LRN.book); }
     return;
   }
-  if(d.show&&l.show){ lrnShow(l.show.fn); }
+  if(d.show&&l.show){ lrnShow(l.show.c7?()=>c7ShowParts(l.show.c7):l.show.fn); }   /* show.c7: parts of the Cessna (a lesson whose example is the Cessna) */
 }
 function lrnLoop(ts){
   if(!LRN.run) return;
@@ -171,29 +171,31 @@ LESSONS.itf.push({
   ar:"الغلاف الجوي القياسي", en:"The standard atmosphere", alt:"منحنيات الحرارة والضغط والكثافة مع الارتفاع، وعمود هواء تقل جزيئاته كلما ارتفعت",
   intro:["أداء الطائرة يعتمد على الهواء اللي تطير فيه: كثافته وضغطه وحرارته. ولأن الجو الحقيقي يتغيّر كل يوم، يستخدم المهندسون «جواً قياسياً» (ISA) كمرجع ثابت لمقارنة الطائرات والمحركات وحساب الأداء.",
          "حتى ارتفاع 11 كم تنخفض الحرارة بمعدل ثابت (6.5 درجة لكل كيلومتر)، وبعدها تثبت عند ‎−56.5°C‎ في الستراتوسفير السفلى. أما الضغط والكثافة فينخفضان بسرعة طول الطريق. حرّك الارتفاع وراقب عدد الجزيئات في نفس الحجم."],
-  ctl:[{k:"h",ar:"الارتفاع",min:0,max:20000,step:100,v:11000,f:v=>nf(v/1000,1)+" km"}],
+  ctl:[{k:"h",ar:"الارتفاع",min:0,max:20000,step:10,v:1830,f:v=>nf(v/1000,1)+" km ("+nf(Math.round(v/30.48)*100,0)+" ft)"}],
   init(st){ st.p=[]; for(let i=0;i<260;i++) st.p.push({x:Math.random(),y:Math.random(),vx:Math.random()-0.5,vy:Math.random()-0.5}); },
   calc(st){ st.a=isa(st.h); },
   step(st,dt){ st.p.forEach(q=>{ q.x+=q.vx*dt*0.3; q.y+=q.vy*dt*0.3; if(q.x<0||q.x>1) q.vx*=-1; if(q.y<0||q.y>1) q.vy*=-1; q.x=clamp(q.x,0,1); q.y=clamp(q.y,0,1); }); },
   draw(g,W,H,st,C){
-    const r={x:46,y:22,w:W*0.6-56,h:H-60};
+    const r={x:46,y:26,w:W*0.6-56,h:H-64};
     const P=lplot(g,r,[0,1.1],[0,20],{xt:[0,0.5,1],yt:[0,5,10,15,20],yf:t=>t+" km",xl:"النسبة إلى قيمة سطح البحر",xlr:true});
     lline(g,[[r.x,P.Y(11)],[r.x+r.w,P.Y(11)]],C.muted,1,[4,4]); ltx(g,"التروبوبوز",r.x+r.w-6,P.Y(11)-9,{c:C.muted,s:10,a:"right",rtl:true});
+    lline(g,[[r.x,P.Y(LCS.ceil/1000)],[r.x+r.w,P.Y(LCS.ceil/1000)]],C.struct,1.2,[2,3]); ltx(g,"سقف خدمة السيسنا",r.x+5,P.Y(LCS.ceil/1000)-8,{c:C.struct,s:10,w:600,a:"left",rtl:true});
     [["T",C.power,h=>isa(h).T/288.15,19],["p",C.ctrl,h=>isa(h).p/101325,16.5],["ρ",C.hyd,h=>isa(h).rho/1.225,14]].forEach(([n,c,f,yl])=>{
       const pts=[]; for(let h=0;h<=20000;h+=250) pts.push([P.X(f(h)),P.Y(h/1000)]); lline(g,pts,c,2.4);
       ldot(g,P.X(f(st.h)),P.Y(st.h/1000),5,c); ltx(g,n,P.X(f(yl*1000))+12,P.Y(yl),{c,s:13,w:600,m:true});
     });
     lline(g,[[r.x,P.Y(st.h/1000)],[r.x+r.w,P.Y(st.h/1000)]],C.accent,1.2);
-    const cx=W*0.64, cw=W*0.32, cy=22, ch=H-60;
+    const cx=W*0.64, cw=W*0.32, cy=26, ch=H-64;
     g.strokeStyle=C.line; g.lineWidth=1; g.strokeRect(cx+0.5,cy+0.5,cw,ch);
     const n=Math.round(st.p.length*st.a.rho/1.225);
     for(let i=0;i<n;i++){ const q=st.p[i]; ldot(g,cx+5+q.x*(cw-10),cy+5+q.y*(ch-10),2.3,C.ctrl,0.85); }
-    ltx(g,"هواء في نفس الحجم: "+n+" جزيء من 260",cx+cw/2,H-24,{c:C.muted,s:11,rtl:true});
+    if(st.h<LCS.ceil+15) lplane(g,cx+cw/2,cy+ch*0.52+Math.sin(st.t*1.3)*3,cw*0.72,2,C,{c7:1}); else ltx(g,"فوق سقف السيسنا",cx+cw/2,cy+ch*0.5,{c:C.power,s:12,w:600,rtl:true,bg:C.panel});
+    ltx(g,"هواء في نفس الحجم: "+n+" جزيء من 260",cx+cw,cy-11,{c:C.muted,s:11,a:"right",rtl:true});
   },
-  ro(st){ const a=st.a; return [["درجة الحرارة",nf(a.T,1)+" K ("+nf(a.T-273.15,1)+"°C)"],["الضغط",nf(a.p/1000,2)+" kPa"],["الكثافة",nf(a.rho,3)+" kg/m³"],["نسبة الكثافة σ",nf(a.rho/1.225,3)],["سرعة الصوت",nf(a.a,1)+" m/s"]]; },
+  ro(st){ const a=st.a; return [["درجة الحرارة",nf(a.T,1)+" K ("+nf(a.T-273.15,1)+"°C)"],["الضغط",nf(a.p/1000,2)+" kPa"],["الكثافة",nf(a.rho,3)+" kg/m³"],["نسبة الكثافة σ",nf(a.rho/1.225,3)],["سرعة الصوت",nf(a.a,1)+" m/s"],["السيسنا 172S",st.h<LCS.ceil+15?"ضمن سقف خدمتها (14,000 ft)":"فوق سقف خدمتها (14,000 ft)"]]; },
   eq:["T = 288.15 − 0.0065·h   (0 → 11 km)","p = p₀ (T / T₀)^5.256","T = 216.65 K ,  p = p₁₁ · e^(−g(h − 11000)/(R·T))   (11 → 20 km)","ρ = p / (R·T) ,  R = 287 J/(kg·K)","a = √(γ·R·T) ,  γ = 1.4"],
-  note:["على ارتفاع التطواف (10 إلى 12 كم) كثافة الهواء حوالي ثلث قيمتها عند سطح البحر، فالطائرة تحتاج سرعة حقيقية أعلى لتولّد نفس الرفع.","سرعة الصوت تعتمد على الحرارة فقط، لذلك ثابتة في طبقة الستراتوسفير السفلى.","هذا جو «قياسي»؛ في يوم حار تقل الكثافة فتطول مسافة الإقلاع ويقل دفع المحرك."],
-  quiz:[{q:"تقريباً كم تبلغ كثافة الهواء على ارتفاع 11 كم مقارنة بسطح البحر؟",o:["90%","60%","30%","5%"],a:2,why:"عند 11 كم الكثافة ≈ 0.364 kg/m³ مقابل 1.225 عند سطح البحر، أي حوالي 30%."},
+  note:["السيسنا 172S على 6,000 قدم تطير بهواء كثافته حوالي 84% من سطح البحر، وعند سقف خدمتها (14,000 قدم) حوالي 65%. فكلما ارتفعت احتاجت سرعة حقيقية أعلى لتولّد نفس الرفع.","سرعة الصوت تعتمد على الحرارة فقط، لذلك ثابتة في طبقة الستراتوسفير السفلى.","هذا جو «قياسي»؛ في يوم حار تقل الكثافة، فتقل قدرة محرك السيسنا ودفع مروحتها، وتطول مسافة الإقلاع."],
+  quiz:[{q:"السيسنا عند سقف خدمتها (14,000 قدم): تقريباً كم كثافة الهواء مقارنة بسطح البحر؟",o:["95%","65%","30%","5%"],a:1,why:"عند 14,000 قدم (حوالي 4.3 كم) الكثافة ≈ 0.796 kg/m³ مقابل 1.225 عند سطح البحر، أي حوالي 65%."},
         {q:"لماذا تبقى سرعة الصوت ثابتة بين 11 و20 كم في هذا النموذج؟",o:["لأن الضغط ثابت","لأن درجة الحرارة ثابتة","لأن الكثافة ثابتة"],a:1,why:"a = √(γRT) تعتمد على الحرارة فقط، والحرارة ثابتة 216.65 K في تلك الطبقة."}],
   ref:"فصل الغلاف الجوي القياسي (The Standard Atmosphere)."
 });
@@ -203,13 +205,14 @@ function vA(x,ar){ const b=(x>0.3&&x<0.7)?0.5*(1+Math.cos(2*Math.PI*(x-0.5)/0.4)
 LESSONS.itf.push({
   ar:"الاستمرارية وبرنولي", en:"Continuity and Bernoulli's equation", alt:"أنبوب فنتوري يتسارع فيه الهواء في العنق وينخفض الضغط كما تبيّنه أعمدة السائل",
   intro:["الهواء لا يختفي ولا يتكدّس: الكتلة الداخلة لأنبوب تساوي الخارجة. فإذا ضاقت المساحة لازم السرعة تزيد (معادلة الاستمرارية).",
-         "وعلى طول خط الانسياب، إذا زادت السرعة نقص الضغط (معادلة برنولي). أنبوب فنتوري يوضّح الاثنين: الهواء يتسارع في العنق، وعمود السائل فوق العنق يرتفع أقل لأن الضغط هناك أقل."],
+         "وعلى طول خط الانسياب، إذا زادت السرعة نقص الضغط (معادلة برنولي). أنبوب فنتوري يوضّح الاثنين: الهواء يتسارع في العنق، والضغط هناك أقل. العمودان بالرسم مقياسا ضغط: كلما كان العمود أقصر، كان الضغط أقل."],
   ctl:[{k:"V1",ar:"سرعة الدخول V₁",min:10,max:80,step:1,v:30,f:v=>nf(v,0)+" m/s"},{k:"ar",ar:"نسبة مساحة العنق A₂/A₁",min:0.3,max:1,step:0.01,v:0.5,f:v=>nf(v,2)}],
+  pre:[{ar:"السيسنا بالاقتراب (65 عقدة)",set:{V1:33}},{ar:"السيسنا بالتطواف (118 عقدة)",set:{V1:61}}],
   init(st){ st.p=[]; for(let i=0;i<160;i++) st.p.push({x:Math.random(),s:Math.random()*1.8-0.9}); },
   calc(st){ st.V2=st.V1/st.ar; st.dp=0.5*1.225*(st.V2*st.V2-st.V1*st.V1); st.M2=st.V2/340.3; },
   step(st,dt){ st.p.forEach(q=>{ q.x+=dt*0.09*(st.V1/30)/vA(q.x,st.ar); if(q.x>1){ q.x-=1; q.s=Math.random()*1.8-0.9; } }); },
   draw(g,W,H,st,C){
-    const x0=W*0.05, x1=W*0.95, cy=H*0.7, h0=H*0.19, X=x=>x0+x*(x1-x0);
+    const x0=W*0.05, x1=W*0.95, cy=H*0.665, h0=H*0.19, X=x=>x0+x*(x1-x0);
     const top=[], bot=[]; for(let i=0;i<=100;i++){ const x=i/100, A=vA(x,st.ar); top.push([X(x),cy-h0*A]); bot.push([X(x),cy+h0*A]); }
     g.fillStyle=C.bg; g.beginPath(); top.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); bot.slice().reverse().forEach(p=>g.lineTo(p[0],p[1])); g.closePath(); g.fill();
     lline(g,top,C.ink,2); lline(g,bot,C.ink,2);
@@ -220,7 +223,7 @@ LESSONS.itf.push({
       const sx=X(xx), wy=cy-h0*vA(xx,st.ar), hh=Math.max(4,hb-dp*kp);
       g.fillStyle=C.panel; g.strokeStyle=C.muted; g.lineWidth=1.2; g.fillRect(sx-6,H*0.06,12,wy-H*0.06); g.strokeRect(sx-6,H*0.06,12,wy-H*0.06);
       g.save(); g.globalAlpha=0.65; g.fillStyle=C.ctrl; g.fillRect(sx-5,wy-hh,10,hh); g.restore();
-      ltx(g,lb,sx,cy+h0+16,{s:13,w:600,m:true}); ltx(g,"V = "+nf(V,0)+" m/s",sx,cy+h0+32,{c:C.muted,s:11,m:true});
+      ltx(g,lb,sx,cy+h0+13,{s:13,w:600,m:true}); ltx(g,"V = "+nf(V,0)+" m/s",sx,cy+h0+28,{c:C.muted,s:11,m:true});
     });
     const ya=cy-h0-hb, yb=cy-h0*st.ar-Math.max(4,hb-st.dp*kp);
     lline(g,[[X(0.13)+10,ya],[X(0.5)-10,ya]],C.muted,1,[3,3]);
@@ -229,7 +232,7 @@ LESSONS.itf.push({
   },
   ro(st){ return [["السرعة في العنق V₂",nf(st.V2,1)+" m/s"],["فرق الضغط Δp",nf(st.dp,0)+" Pa"],["الضغط في العنق",nf((101325-st.dp)/1000,2)+" kPa"],["ماخ في العنق",nf(st.M2,2)],["افتراض عدم الانضغاط",st.M2<=0.3?"مقبول":"غير دقيق (M فوق 0.3)"]]; },
   eq:["ρ·A₁·V₁ = ρ·A₂·V₂   ⇒   V₂ = V₁·A₁/A₂","p₁ + ½ρV₁² = p₂ + ½ρV₂²","Δp = p₁ − p₂ = ½ρ(V₂² − V₁²)"],
-  note:["برنولي بهذا الشكل يصلح لتدفق بطيء (ماخ أقل من 0.3 تقريباً) وبدون احتكاك وعلى نفس خط الانسياب.","بعض الطائرات الخفيفة القديمة استخدمت أنبوب فنتوري خارج الهيكل لتوليد شفط يشغّل أجهزة الجيروسكوب.","فوق الجناح يتسارع الهواء وينخفض الضغط بنفس المبدأ، لكن سبب التسارع هو شكل الجناح وزاوية الهجوم، وليس فكرة أن الجزيئات «لازم تلتقي» عند الحافة الخلفية."],
+  note:["برنولي بهذا الشكل يصلح لتدفق بطيء (ماخ أقل من 0.3 تقريباً) وبدون احتكاك وعلى نفس خط الانسياب. أقصى سرعة مسموحة للسيسنا 172S (163 عقدة مؤشرة) أقل من ماخ 0.25 عند سطح البحر، فالشرط متحقق للهواء القادم إليها.","بعض الطائرات الخفيفة القديمة استخدمت أنبوب فنتوري خارج الهيكل لتوليد شفط يشغّل أجهزة الجيروسكوب.","فوق جناح السيسنا يتسارع الهواء وينخفض الضغط بنفس المبدأ، لكن سبب التسارع هو شكل الجناح وزاوية الهجوم، وليس فكرة أن الجزيئات «لازم تلتقي» عند الحافة الخلفية."],
   quiz:[{q:"إذا صارت المساحة نصف ما كانت، كم تصير السرعة؟",o:["نصف","نفسها","ضعف","أربعة أضعاف"],a:2,why:"من الاستمرارية A₁V₁ = A₂V₂، فنصف المساحة يعني ضعف السرعة."},
         {q:"ماذا يحدث للضغط في عنق الأنبوب؟",o:["يرتفع","ينخفض","لا يتغيّر"],a:1,why:"السرعة أعلى في العنق، وحسب برنولي ينخفض الضغط بمقدار ½ρ(V₂² − V₁²)."}],
   ref:"فصل الديناميكا الهوائية الأساسية (Basic Aerodynamics)."
@@ -237,17 +240,21 @@ LESSONS.itf.push({
 
 /* 3. pitot tube and airspeed */
 const PIT={m:0.08};
+/* the Cessna's calibrated airspeed (kt) as its indicator shows it: the airspeed calibration table of the manual, flaps up, normal static source
+   (data/c172s-training-values.json asi.cal_flaps0), with the stall speed (53 KCAS = 48 KIAS) below it */
+const LCS_CAL=[[48,53],[50,56],[60,62],[70,70],[80,78],[90,87],[100,97],[110,107],[120,117],[130,127],[140,137],[150,147],[160,157]];
+function lcsIas(c){ const T=LCS_CAL, n=T.length; let i=1; while(i<n-1&&c>T[i][1]) i++; const a=T[i-1], b=T[i]; return a[0]+(c-a[1])*(b[0]-a[0])/(b[1]-a[1]); }
 function pitIn(x,y){ const ay=Math.abs(y); return ay+PIT.m*Math.atan2(ay,x)<PIT.m*Math.PI; }
 function pitVel(x,y){ const r2=x*x+y*y+1e-6; return [1+PIT.m*x/r2, PIT.m*y/r2]; }
 LESSONS.itf.push({
   ar:"أنبوب بيتو وقياس السرعة", en:"Pitot tube and airspeed", alt:"الهواء يتوقف عند فتحة أنبوب بيتو، ومؤشر السرعة يقرأ السرعة المؤشرة",
-  intro:["الطائرة ما تقيس سرعتها مباشرة؛ تقيس فرق ضغط. فتحة أنبوب بيتو الأمامية يتوقف عندها الهواء فتحسّ «الضغط الكلي»، والفتحات الجانبية تحسّ «الضغط الساكن». الفرق بينهما مرتبط بالسرعة.",
-         "لأن الفرق يعتمد على كثافة الهواء، السرعة اللي يقرأها مؤشر السرعة (IAS) على ارتفاع عالٍ أقل بكثير من السرعة الحقيقية (TAS). جرّب ترفع الارتفاع مع إبقاء السرعة الحقيقية ثابتة."],
-  ctl:[{k:"V",ar:"السرعة الحقيقية TAS",min:40,max:260,step:1,v:230,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"h",ar:"الارتفاع",min:0,max:13000,step:100,v:11000,f:v=>nf(v/1000,1)+" km"}],
+  intro:["الطائرة ما تقيس سرعتها مباشرة؛ تقيس فرق ضغط. فتحة أنبوب بيتو الأمامية يتوقف عندها الهواء فتحسّ «الضغط الكلي»، والفتحة الجانبية تحسّ «الضغط الساكن». الفرق بينهما مرتبط بالسرعة.",
+         "لأن الفرق يعتمد على كثافة الهواء، كلما ارتفعت بنفس السرعة الحقيقية (TAS) نزلت السرعة اللي يقرأها مؤشر السرعة (IAS). جرّب ترفع الارتفاع مع إبقاء السرعة الحقيقية ثابتة، وراقب مؤشر السيسنا وألوانه."],
+  ctl:[{k:"V",ar:"السرعة الحقيقية TAS",min:28,max:84,step:0.2,v:61.2,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"h",ar:"الارتفاع",min:0,max:4260,step:30,v:1830,f:v=>nf(v/1000,1)+" km ("+nf(Math.round(v/30.48)*100,0)+" ft)"}],
   init(st){ st.p=[]; for(let i=0;i<170;i++) st.p.push({x:-0.9+Math.random()*2.9,y:Math.random()*1.1-0.55,h:[]}); },
   calc(st){ const a=isa(st.h); st.at=a; st.M=st.V/a.a; st.q=0.5*a.rho*st.V*st.V; st.qc=a.p*(Math.pow(1+0.2*st.M*st.M,3.5)-1);
-    st.cas=340.294*Math.sqrt(5*(Math.pow(st.qc/101325+1,2/7)-1)); st.eas=st.V*Math.sqrt(a.rho/1.225); },
-  step(st,dt){ const k=dt*0.55*(0.4+st.V/260);
+    st.cas=340.294*Math.sqrt(5*(Math.pow(st.qc/101325+1,2/7)-1)); st.eas=st.V*Math.sqrt(a.rho/1.225); st.ias=lcsIas(st.cas*KT); },
+  step(st,dt){ const k=dt*0.55*(0.4+st.V/84);
     st.p.forEach(q=>{ const v1=pitVel(q.x,q.y), v2=pitVel(q.x+v1[0]*k/2,q.y+v1[1]*k/2); q.h.push([q.x,q.y]); if(q.h.length>7) q.h.shift();
       q.x+=v2[0]*k; q.y+=v2[1]*k; if(q.x>2||Math.abs(q.y)>0.6||pitIn(q.x,q.y)){ q.x=-0.9; q.y=Math.random()*1.1-0.55; q.h=[]; } }); },
   draw(g,W,H,st,C){
@@ -259,91 +266,99 @@ LESSONS.itf.push({
     up.forEach((p,i)=>i?g.lineTo(SX(p[0]),SY(p[1])):g.moveTo(SX(p[0]),SY(p[1]))); up.slice().reverse().forEach(p=>g.lineTo(SX(p[0]),SY(-p[1]))); g.closePath(); g.fill(); g.stroke();
     ldot(g,SX(-PIT.m),SY(0),4,C.power); const sp=up.reduce((b,p)=>Math.abs(p[0]-1.2)<Math.abs(b[0]-1.2)?p:b,up[0]);
     ldot(g,SX(sp[0]),SY(sp[1]),3.5,C.hyd); ldot(g,SX(sp[0]),SY(-sp[1]),3.5,C.hyd);
-    ltx(g,"ضغط كلي p₀",SX(-PIT.m),SY(0)-22,{c:C.power,s:11,rtl:true}); ltx(g,"ضغط ساكن p",SX(sp[0]),SY(sp[1])-14,{c:C.hyd,s:11,rtl:true});
-    const dx=W*0.8, dy=H*0.47, R=Math.min(W*0.16,H*0.38);
+    ltx(g,"ضغط كلي p₀",SX(-PIT.m),SY(0)-24,{c:C.power,s:11,rtl:true,bg:C.panel}); ltx(g,"ضغط ساكن p",SX(sp[0]),SY(sp[1])-14,{c:C.hyd,s:11,rtl:true,bg:C.panel});
+    const dx=W*0.8, dy=H*0.45, R=Math.min(W*0.16,H*0.36);
     g.fillStyle=C.bg; g.strokeStyle=C.ink; g.lineWidth=2; g.beginPath(); g.arc(dx,dy,R,0,Math.PI*2); g.fill(); g.stroke();
-    const ang=kt=>(-225+clamp(kt,0,400)/400*270)*D2R;
-    for(let kt=0;kt<=400;kt+=25){ const a=ang(kt), m=kt%100===0; g.strokeStyle=C.ink; g.lineWidth=m?2:1; g.beginPath(); g.moveTo(dx+Math.cos(a)*R*(m?0.8:0.88),dy+Math.sin(a)*R*(m?0.8:0.88)); g.lineTo(dx+Math.cos(a)*R*0.96,dy+Math.sin(a)*R*0.96); g.stroke();
-      if(m) ltx(g,String(kt),dx+Math.cos(a)*R*0.64,dy+Math.sin(a)*R*0.64,{s:10,m:true}); }
-    const ias=st.cas*KT, a=ang(ias); larrow(g,dx,dy,dx+Math.cos(a)*R*0.82,dy+Math.sin(a)*R*0.82,C.power,3,10); ldot(g,dx,dy,4,C.ink);
-    ltx(g,"IAS "+nf(ias,0)+" kt",dx,dy+R*0.38,{s:12,w:600,m:true}); ltx(g,"TAS "+nf(st.V*KT,0)+" kt",dx,dy+R+16,{c:C.muted,s:11,m:true});
+    const ang=kt=>(-225+clamp(kt,0,200)/200*270)*D2R, arc=(a,b,q,w,c)=>{ g.strokeStyle=c; g.lineWidth=w; g.beginPath(); g.arc(dx,dy,R*q,ang(a),ang(b)); g.stroke(); };
+    arc(48,129,0.92,R*0.09,C.hyd); arc(129,163,0.92,R*0.09,C.fuel); arc(40,85,0.83,R*0.07,C.ink);   /* the speed arcs of the 172S: green 48-129, yellow 129-163, white 40-85 KIAS, red line 163 */
+    for(let kt=0;kt<=200;kt+=10){ const a=ang(kt), m=kt%40===0; g.strokeStyle=C.ink; g.lineWidth=m?2:1; g.beginPath(); g.moveTo(dx+Math.cos(a)*R*(m?0.76:0.86),dy+Math.sin(a)*R*(m?0.76:0.86)); g.lineTo(dx+Math.cos(a)*R*0.96,dy+Math.sin(a)*R*0.96); g.stroke();
+      if(m) ltx(g,String(kt),dx+Math.cos(a)*R*0.61,dy+Math.sin(a)*R*0.61,{s:10,m:true}); }
+    { const a=ang(163); g.strokeStyle=C.power; g.lineWidth=3.5; g.beginPath(); g.moveTo(dx+Math.cos(a)*R*0.74,dy+Math.sin(a)*R*0.74); g.lineTo(dx+Math.cos(a)*R*0.99,dy+Math.sin(a)*R*0.99); g.stroke(); }
+    const ias=st.ias, a=ang(ias); larrow(g,dx,dy,dx+Math.cos(a)*R*0.8,dy+Math.sin(a)*R*0.8,C.accent,3,10); ldot(g,dx,dy,4,C.ink);
+    ltx(g,"IAS "+nf(ias,0)+" kt",dx,dy+R+15,{s:12,w:600,m:true}); ltx(g,"TAS "+nf(st.V*KT,0)+" kt",dx,dy+R+31,{c:C.muted,s:11,m:true});
   },
-  ro(st){ return [["السرعة المؤشرة IAS ≈ CAS",nf(st.cas*KT,0)+" kt"],["السرعة الحقيقية TAS",nf(st.V*KT,0)+" kt"],["السرعة المكافئة EAS",nf(st.eas*KT,0)+" kt"],["ماخ",nf(st.M,3)],["الضغط الديناميكي q",nf(st.q/1000,2)+" kPa"],["p₀ − p (انضغاطي)",nf(st.qc/1000,2)+" kPa"]]; },
+  ro(st){ return [["السرعة المؤشرة IAS",st.ias<48?"أقل من 48 kt":nf(st.ias,0)+" kt"],["السرعة المصحّحة CAS",nf(st.cas*KT,0)+" kt"],["السرعة الحقيقية TAS",nf(st.V*KT,0)+" kt"],["السرعة المكافئة EAS",nf(st.eas*KT,0)+" kt"],["ماخ",nf(st.M,3)],["الضغط الديناميكي q",nf(st.q/1000,2)+" kPa"],["p₀ − p (انضغاطي)",nf(st.qc/1000,2)+" kPa"]]; },
   eq:["p₀ − p = ½ρV²   (سرعة منخفضة)","p₀ / p = (1 + (γ−1)/2 · M²)^(γ/(γ−1))   (دون صوتي مع الانضغاط)","EAS = TAS·√σ","CAS = a₀·√(5[((p₀ − p)/p_sl + 1)^(2/7) − 1])"],
-  note:["على ارتفاع 11 كم وسرعة حقيقية 230 m/s، المؤشر يقرأ حوالي 258 kt بينما الطائرة تتحرك فعلياً بحوالي 447 kt.","الرفع يعتمد على الضغط الديناميكي، فالطيار يعتمد على السرعة المؤشرة لسرعات الانهيار والهبوط بغض النظر عن الارتفاع.","انسداد فتحة بيتو (جليد أو حشرات) يعطي قراءات سرعة خاطئة، لذلك الأنابيب مدفأة وتُفحص قبل كل رحلة."],
-  quiz:[{q:"على ارتفاع 11 كم والطائرة تطير 230 م/ث حقيقية، مؤشر السرعة يقرأ:",o:["أكثر من السرعة الحقيقية","نفس السرعة الحقيقية","أقل بكثير من السرعة الحقيقية"],a:2,why:"الكثافة هناك حوالي 30% من سطح البحر، فالضغط الديناميكي أصغر والمؤشر المعاير على سطح البحر يقرأ أقل."},
-        {q:"لماذا يعتمد الطيار على السرعة المؤشرة لتجنب الانهيار؟",o:["لأنها تساوي السرعة الأرضية","لأنها مرتبطة بالضغط الديناميكي الذي يحدد الرفع","لأنها لا تتأثر بالارتفاع أبداً"],a:1,why:"الرفع = q·S·C_L، والسرعة المؤشرة تعكس q مباشرة، فسرعة الانهيار المؤشرة تبقى تقريباً ثابتة."}],
+  note:["على 6,000 قدم وبسرعة حقيقية 119 عقدة (من جدول التطواف بدليل السيسنا 172S)، المؤشر يقرأ حوالي 112 عقدة.","الرفع يعتمد على الضغط الديناميكي، فالطيار يعتمد على السرعة المؤشرة لسرعات الانهيار والهبوط بغض النظر عن الارتفاع.","انسداد فتحة بيتو (جليد أو حشرات) يعطي قراءات سرعة خاطئة، لذلك أنبوب السيسنا مدفأ وتُفحص فتحته قبل كل رحلة.","الرسم يجمع الفتحتين بأنبوب واحد للشرح. بالسيسنا أنبوب بيتو تحت الجناح الأيسر، وفتحة الضغط الساكن على الجانب الأيسر من مقدمة جسم الطائرة.","المؤشر نفسه عنده خطأ صغير حسب مكان الفتحات: بالسيسنا والقلابات مرفوعة، 100 عقدة مؤشرة هي 97 مصحّحة، و50 مؤشرة هي 56 مصحّحة."],
+  quiz:[{q:"السيسنا على 6,000 قدم وسرعتها الحقيقية 119 عقدة. مؤشر السرعة يقرأ:",o:["أكثر من السرعة الحقيقية","نفس السرعة الحقيقية","أقل من السرعة الحقيقية"],a:2,why:"الكثافة هناك حوالي 84% من سطح البحر، فالضغط الديناميكي أصغر: السرعة المصحّحة حوالي 109 عقد، ويعرضها مؤشر السيسنا حوالي 112."},
+        {q:"لماذا يعتمد الطيار على السرعة المؤشرة لتجنب الانهيار؟",o:["لأنها تساوي السرعة الأرضية","لأنها مرتبطة بالضغط الديناميكي الذي يحدد الرفع","لأنها لا تتأثر بالارتفاع أبداً"],a:1,why:"الرفع = q·S·C_L، والسرعة المؤشرة تعكس q مباشرة، فسرعة الانهيار المؤشرة تبقى تقريباً ثابتة مهما كان الارتفاع، بنفس الوزن وبدون ميلان."}],
   ref:"فصل الديناميكا الهوائية الأساسية: قياس سرعة الهواء (Measurement of Airspeed).",
-  show:{ar:"اعرض الإلكترونيات على الطائرة",fn:()=>lrnSel("avionics")}
+  show:{ar:"اعرض أنبوب بيتو على الطائرة",c7:["pitot_static"]}
 });
 
 /* 4. lift equation and stall */
-function liftCL(st){ const f=st.fl, a0=-2, k=0.09, dc=f?0.9:0, as=f?12:14, cmax=k*(as-a0)+dc;
+/* the Cessna 172S wing: the highest C_L comes from the manual's stall speeds (LCS.cl0, LCS.cl30); the slope 0.084 per degree is that of a
+   wing of aspect ratio 7.5 with a 0.11 per degree section, and the stall angles are the ones that go with them (approximate) */
+function liftCL(st){ const f=st.fl, a0=-2, k=0.084, cmax=f?LCS.cl30:LCS.cl0, as=f?14:16.3, dc=cmax-k*(as-a0);
   const cl=st.al<=as?k*(st.al-a0)+dc:Math.max(cmax*0.62,cmax-0.07*(st.al-as)); return {cl,cmax,as,stall:st.al>as}; }
 LESSONS.itf.push({
   ar:"معادلة الرفع والانهيار", en:"Lift, angle of attack and stall", alt:"طائرة جانبية مع سهم الرفع وسهم الوزن، والهواء ينفصل فوق الجناح عند الانهيار",
   intro:["الرفع يكبر مع مربع السرعة، ومع كثافة الهواء ومساحة الجناح ومعامل الرفع C_L. ومعامل الرفع يزيد مع زاوية الهجوم بشكل شبه خطي، إلى أن يصل الجناح لزاوية حرجة.",
-         "بعد الزاوية الحرجة ينفصل الهواء عن السطح العلوي وينهار الرفع: هذا هو «الانهيار» (Stall). القلابات (Flaps) ترفع أقصى معامل رفع، فتخفض سرعة الانهيار للإقلاع والهبوط. القيم هنا تقريبية لجناح نقل حديث، والطائرة هي المختارة في الأعلى."],
-  ctl:[{k:"V",ar:"السرعة الحقيقية",min:50,max:260,step:1,v:80,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"al",ar:"زاوية الهجوم α",min:-4,max:20,step:0.5,v:6,f:v=>nf(v,1)+"°"},
-       {k:"h",ar:"الارتفاع",min:0,max:13000,step:100,v:0,f:v=>nf(v/1000,1)+" km"},{k:"w",ar:"الوزن (نسبة من أقصى وزن إقلاع)",min:0.5,max:1,step:0.01,v:0.75,f:v=>nf(v*100,0)+"%"}],
-  tog:[{k:"fl",ar:"القلابات منزلة",v:true}],
+         "بعد الزاوية الحرجة ينفصل الهواء عن السطح العلوي وينهار الرفع: هذا هو «الانهيار» (Stall). القلابات (Flaps) ترفع أقصى معامل رفع، فتخفض سرعة الانهيار للإقلاع والهبوط. المثال سيسنا 172S: أقصى معامل رفع محسوب من سرعات الانهيار بدليلها، أما ميل المنحنى وزاوية الانهيار فتقريبيان."],
+  ctl:[{k:"V",ar:"السرعة الحقيقية",min:20,max:84,step:0.5,v:33,f:v=>nf(v,0)+" m/s ("+nf(v*KT,0)+" kt)"},{k:"al",ar:"زاوية الهجوم α",min:-4,max:20,step:0.5,v:4,f:v=>nf(v,1)+"°"},
+       {k:"h",ar:"الارتفاع",min:0,max:4260,step:30,v:0,f:v=>nf(v/1000,1)+" km ("+nf(Math.round(v/30.48)*100,0)+" ft)"},{k:"w",ar:"الوزن (نسبة من أقصى وزن إقلاع)",min:0.7,max:1,step:0.01,v:1,f:v=>nf(v*100,0)+"% ("+nf(v*LCS.mtow,0)+" kg)"}],
+  tog:[{k:"fl",ar:"القلابات 30°",v:true}],
   init(st){ st.oy=0; },
-  calc(st){ const ac=lac(), a=isa(st.h), c=liftCL(st); st.ac=ac; st.rho=a.rho; st.q=0.5*a.rho*st.V*st.V; Object.assign(st,c);
+  calc(st){ const ac=LCS, a=isa(st.h), c=liftCL(st); st.ac=ac; st.vfe=st.fl&&st.V*Math.sqrt(a.rho/1.225)*KT>86.5; st.rho=a.rho; st.q=0.5*a.rho*st.V*st.V; Object.assign(st,c);
     st.L=st.q*ac.S*c.cl; st.Wt=st.w*ac.mtow*G0; st.ratio=st.L/st.Wt; st.Vs=Math.sqrt(2*st.Wt/(a.rho*ac.S*c.cmax)); },
-  step(st,dt,W,H){ st.oy+=(clamp(st.ratio-1,-0.5,0.5)*H*0.3-st.oy)*dt*1.5; },
+  step(st,dt,W,H){ st.oy+=(clamp(st.ratio-1,-0.5,0.5)*H*0.2-st.oy)*dt*1.5; },
   draw(g,W,H,st,C){
-    const off=(st.t*st.V*1.4)%60;
+    const off=(st.t*st.V*3)%60;
     for(let i=0;i<9;i++){ const y=H*0.1+i*H*0.1; g.save(); g.strokeStyle=C.ctrl; g.globalAlpha=0.35; g.lineWidth=1.4; g.setLineDash([26,34]); g.lineDashOffset=-off; g.beginPath(); g.moveTo(0,y); g.lineTo(W,y); g.stroke(); g.restore(); }
-    const cx=W*0.45, cy=H*0.55-st.oy, sc=Math.min(W*0.62,H*1.25);
+    const cx=W*0.45, cy=H*0.58-st.oy, sc=Math.min(W*0.62,H*1.25);
     if(st.stall){ g.save(); g.strokeStyle=C.power; g.globalAlpha=0.7; g.lineWidth=1.6;
       for(let j=0;j<5;j++){ g.beginPath(); for(let x=0;x<W*0.42;x+=6){ const y=cy-sc*0.03-j*10+Math.sin(x*0.08+st.t*9+j)*5*(1+x/120); x?g.lineTo(cx+x,y):g.moveTo(cx+x,y); } g.stroke(); } g.restore(); }
-    lplane(g,cx,cy,sc,st.al,C);
-    const lw=clamp(st.ratio,0,2.2)*H*0.2;
-    larrow(g,cx,cy,cx,cy-lw,C.hyd,4,12); larrow(g,cx,cy,cx,cy+H*0.2,C.power,4,12);
-    ltx(g,"L = "+nf(st.L/1000,0)+" kN",cx+12,cy-lw+4,{c:C.hyd,s:12,w:600,a:"left",m:true}); ltx(g,"W = "+nf(st.Wt/1000,0)+" kN",cx+12,cy+H*0.2-4,{c:C.power,s:12,w:600,a:"left",m:true});
-    const s=st.stall?"انهيار: الهواء انفصل فوق الجناح":(st.ratio>1.03?"الرفع أكبر من الوزن: تصعد":(st.ratio<0.97?"الرفع أقل من الوزن: تهبط":"طيران مستوٍ: الرفع = الوزن"));
-    ltx(g,s,W-12,22,{c:st.stall?C.power:C.ink,s:13,w:600,a:"right",rtl:true});
-    ltx(g,st.ac.n,12,22,{c:C.muted,s:12,a:"left",m:true});
+    lplane(g,cx,cy,sc,st.al,C,{c7:1});
+    const lw=clamp(st.ratio,0,2.2)*H*0.155;
+    larrow(g,cx,cy,cx,cy-lw,C.hyd,4,12); larrow(g,cx,cy,cx,cy+H*0.155,C.power,4,12);
+    ltx(g,"L = "+nf(st.L/1000,1)+" kN",cx+12,cy-lw+4,{c:C.hyd,s:12,w:600,a:"left",m:true}); ltx(g,"W = "+nf(st.Wt/1000,1)+" kN",cx+12,cy+H*0.155-2,{c:C.power,s:12,w:600,a:"left",m:true});
+    const s=st.stall?"انهيار: الهواء انفصل فوق الجناح":(st.ratio>1.03?"الرفع أكبر من الوزن: تتسارع للأعلى":(st.ratio<0.97?"الرفع أقل من الوزن: تتسارع للأسفل":"طيران مستوٍ: الرفع = الوزن"));
+    ltx(g,s,W-12,18,{c:st.stall?C.power:C.ink,s:13,w:600,a:"right",rtl:true});
+    if(st.vfe) ltx(g,"أسرع من 85 عقدة مؤشرة: حد القلابات بزاوية 30°",W-12,H-14,{c:C.fuel,s:12,w:600,a:"right",rtl:true});
+    ltx(g,"172S",12,H-14,{c:C.muted,s:12,a:"left",m:true});
   },
-  ro(st){ return [["معامل الرفع C_L",nf(st.cl,2)],["الضغط الديناميكي q",nf(st.q/1000,2)+" kPa"],["الرفع / الوزن",nf(st.ratio,2)],["أقصى C_L",nf(st.cmax,2)],["سرعة الانهيار",nf(st.Vs,0)+" m/s ("+nf(st.Vs*KT,0)+" kt)"],["زاوية الانهيار",nf(st.as,0)+"°"]]; },
+  ro(st){ return [["معامل الرفع C_L",nf(st.cl,2)],["الضغط الديناميكي q",nf(st.q/1000,2)+" kPa"],["الرفع / الوزن",nf(st.ratio,2)],["أقصى C_L",nf(st.cmax,2)],["سرعة الانهيار الحقيقية",nf(st.Vs,0)+" m/s ("+nf(st.Vs*KT,0)+" kt)"],["زاوية الانهيار",nf(st.as,0)+"°"]]; },
   eq:["L = ½ ρ V² S C_L","C_L ≈ a (α − α_L=0)   قبل الانهيار","V_s = √(2W / (ρ S C_L,max))"],
-  note:["ضاعف السرعة تجد الرفع صار أربعة أضعاف، لأن الرفع يتناسب مع V².","أنزل القلابات تلاحظ أن سرعة الانهيار تقل، لهذا تُستخدم في الإقلاع والهبوط.","عند ارتفاع أعلى تقل الكثافة فتزيد سرعة الانهيار الحقيقية، بينما سرعة الانهيار المؤشرة تبقى تقريباً نفسها."],
+  note:["ضاعف السرعة تجد الرفع صار أربعة أضعاف، لأن الرفع يتناسب مع V².","أنزل القلابات تلاحظ أن سرعة الانهيار تقل، لهذا تُستخدم في الإقلاع والهبوط. هنا القلابات بزاوية 30° مثل الهبوط، أما بالإقلاع فدليل السيسنا ما يسمح بأكثر من 10°.","عند ارتفاع أعلى تقل الكثافة فتزيد سرعة الانهيار الحقيقية، بينما سرعة الانهيار المؤشرة تبقى تقريباً نفسها.","بأقصى وزن تنهار السيسنا 172S عند 53 عقدة مصحّحة (KCAS) بلا قلابات و48 والقلابات 30°. ومؤشرها يقرأ عندها 48 و40 عقدة (KIAS)، لأن خطأ القياس يكبر بالسرعات البطيئة.","صافرة الانهيار بالسيسنا تبدأ قبل الانهيار بـ5 إلى 10 عقد."],
   quiz:[{q:"إذا تضاعفت السرعة مع بقاء كل شيء ثابتاً، الرفع يصير:",o:["ضعفين","أربعة أضعاف","نصف","نفسه"],a:1,why:"L ∝ V²، فمضاعفة السرعة تضرب الرفع في 4."},
-        {q:"لماذا تُنزل القلابات عند الهبوط؟",o:["لزيادة السرعة","لرفع C_L,max وخفض سرعة الانهيار","لتقليل الوزن"],a:1,why:"القلابات تزيد انحناء الجناح ومساحته فيرتفع أقصى معامل رفع، فتطير الطائرة ببطء أكثر بأمان."}],
+        {q:"لماذا تُنزل القلابات عند الهبوط؟",o:["لزيادة السرعة","لرفع C_L,max وخفض سرعة الانهيار","لتقليل الوزن"],a:1,why:"القلابات تزيد انحناء الجناح فيرتفع أقصى معامل رفع، فتطير الطائرة ببطء أكثر بأمان."}],
   ref:"فصل المقاطع والأجنحة (Airfoils, Wings, and Other Aerodynamic Shapes).",
-  show:{ar:"اعرض القلابات على الطائرة",fn:()=>lrnSel("flaps",1)}
+  show:{ar:"اعرض القلابات على الطائرة",c7:["wing_flaps"]}
 });
 
 /* 5. finite wing and induced drag */
 LESSONS.itf.push({
   ar:"الجناح المحدود والسحب المستحث", en:"Finite wings and induced drag", alt:"منظر خلفي للجناح يبيّن دوامتي الطرفين وسهام الهواء الهابط، ومنحنى السحب المستحث",
   intro:["تحت الجناح الضغط أعلى من فوقه، فيلتفّ الهواء حول الطرفين من الأسفل للأعلى ويكوّن دوامتين خلف الطائرة. هذه الدوامات تدفع الهواء خلف الجناح للأسفل (Downwash).",
-         "الهواء الهابط يميل اتجاه الرفع قليلاً للخلف، فيظهر سحب إضافي اسمه «السحب المستحث». يقل كلما زادت نسبة الباع (AR)، أي الجناح الطويل النحيف، وهذا سبب أجنحة الطائرات الشراعية الطويلة."],
-  ctl:[{k:"AR",ar:"نسبة الباع AR",min:4,max:30,step:0.1,v:7.5,f:v=>nf(v,1)},{k:"e",ar:"كفاءة الباع e",min:0.6,max:1,step:0.01,v:0.85,f:v=>nf(v,2)},{k:"CL",ar:"معامل الرفع C_L",min:0,max:1.5,step:0.01,v:0.5,f:v=>nf(v,2)}],
-  pre:[{ar:"A380 (AR ≈ 7.5)",set:{AR:7.5}},{ar:"737-800 (AR ≈ 10.3)",set:{AR:10.3}},{ar:"طائرة شراعية (AR ≈ 25)",set:{AR:25}}],
+         "الهواء الهابط يميل اتجاه الرفع قليلاً للخلف، فيظهر سحب إضافي اسمه «السحب المستحث». يقل كلما زادت نسبة الباع (AR)، أي الجناح الطويل النحيف، وهذا سبب أجنحة الطائرات الشراعية الطويلة. جناح السيسنا 172S باعه 11 متراً ومساحته 16.2 متراً مربعاً، يعني نسبة باعه حوالي 7.5."],
+  ctl:[{k:"AR",ar:"نسبة الباع AR",min:4,max:30,step:0.1,v:7.5,f:v=>nf(v,1)},{k:"e",ar:"كفاءة الباع e",min:0.6,max:1,step:0.01,v:0.85,f:v=>nf(v,2)},{k:"CL",ar:"معامل الرفع C_L",min:0,max:1.5,step:0.01,v:0.33,f:v=>nf(v,2)}],
+  pre:[{ar:"السيسنا بالتطواف",set:{AR:7.5,CL:0.33}},{ar:"السيسنا بالاقتراب",set:{AR:7.5,CL:0.95}},{ar:"طائرة شراعية (AR ≈ 25)",set:{AR:25}}],
   init(st){ st.v=[]; for(let s=-1;s<=1;s+=2) for(let i=0;i<70;i++) st.v.push({s,r:0.12+Math.random()*0.9,a:Math.random()*6.283}); },
   calc(st){ const k=1/(Math.PI*st.e*st.AR); st.CDi=st.CL*st.CL*k; st.ai=st.CL*k/D2R; st.a3=0.11/(1+57.3*0.11/(Math.PI*st.e*st.AR)); st.ref=st.CL*st.CL/(Math.PI*st.e*7.5); },
   step(st,dt){ const w=3.2*(st.CL/0.5+0.05)*(7.5/st.AR); st.v.forEach(p=>{ p.a+=p.s*dt*w/(p.r+0.25); }); },
   draw(g,W,H,st,C){
     const L=W*0.06, R=W*0.54, cy=H*0.42, cx=(L+R)/2, Rv=H*0.2;
     ltx(g,"منظر من خلف الطائرة",cx,16,{c:C.muted,s:11,rtl:true});
-    lline(g,[[L,cy],[R,cy]],C.ink,4); g.fillStyle=mixC(C.panel,C.struct,0.35); g.beginPath(); g.arc(cx,cy,H*0.07,0,Math.PI*2); g.fill(); g.strokeStyle=C.ink; g.lineWidth=1.5; g.stroke();
+    { const m=(R-L)/11, Z=h=>cy-(h-1.95)*m, X=y=>cx+y*m, fill=(P,f)=>{ g.fillStyle=f; g.beginPath(); P.forEach((p,k)=>k?g.lineTo(X(p[0]),Z(p[1])):g.moveTo(X(p[0]),Z(p[1]))); g.closePath(); g.fill(); g.stroke(); };   /* the Cessna from behind (metres: the wing on top, its struts, the tail and the wheels) */
+      g.strokeStyle=C.ink; g.lineWidth=1.2; lline(g,[[X(-0.45),Z(0.6)],[X(-1.28),Z(0.3)]],C.muted,2); lline(g,[[X(0.45),Z(0.6)],[X(1.28),Z(0.3)]],C.muted,2);
+      [-1.28,1.28].forEach(y=>{ g.fillStyle=C.muted; g.fillRect(X(y)-0.09*m,Z(0.44),0.18*m,0.44*m); }); lline(g,[[X(-0.51),Z(0.68)],[X(-2.55),Z(1.84)]],C.muted,2); lline(g,[[X(0.51),Z(0.68)],[X(2.55),Z(1.84)]],C.muted,2);
+      fill([[-0.55,1.3],[-0.45,1.93],[0.45,1.93],[0.55,1.3],[0.45,0.6],[-0.45,0.6]],mixC(C.panel,C.struct,0.35)); lline(g,[[L,cy],[R,cy]],C.ink,4); lline(g,[[X(-1.7),Z(0.95)],[X(1.7),Z(0.95)]],C.struct,3); lline(g,[[X(0),Z(1)],[X(0),Z(2.6)]],C.struct,3); }
     st.v.forEach(p=>{ const tx=p.s>0?R:L, x=tx+Math.cos(p.a)*p.r*Rv, y=cy-Math.sin(p.a)*p.r*Rv*0.85; ldot(g,x,y,2.1,C.sys,clamp(0.25+st.CL,0.25,0.95)); });
-    for(let i=1;i<=5;i++){ const x=L+(R-L)*i/6; if(Math.abs(x-cx)<H*0.09) continue; larrow(g,x,cy+H*0.1,x,cy+H*0.1+clamp(st.ai*10,4,H*0.32),C.ctrl,2,7); }
+    for(let i=1;i<=5;i++){ const x=L+(R-L)*i/6; if(Math.abs(x-cx)<H*0.09) continue; larrow(g,x,cy+H*0.15,x,cy+H*0.15+clamp(st.ai*10,4,H*0.27),C.ctrl,2,7); }
     ltx(g,"هواء هابط (Downwash)",cx,H-16,{c:C.ctrl,s:11,rtl:true});
     const r={x:W*0.64,y:24,w:W*0.33,h:H-64};
     const P=lplot(g,r,[0,1.5],[0,0.12],{xt:[0,0.5,1,1.5],yt:[0,0.04,0.08,0.12],yf:t=>t.toFixed(2),xl:"C_L",yl:"C_Di"});
     const cur=[], ref=[]; for(let c=0;c<=1.5;c+=0.03){ cur.push([P.X(c),P.Y(Math.min(0.12,c*c/(Math.PI*st.e*st.AR)))]); ref.push([P.X(c),P.Y(Math.min(0.12,c*c/(Math.PI*st.e*7.5)))]); }
     lline(g,ref,C.muted,1.5,[5,4]); lline(g,cur,C.accent,2.5); ldot(g,P.X(st.CL),P.Y(Math.min(0.12,st.CDi)),5,C.accent);
-    ltx(g,"منقّط: AR = 7.5",r.x+r.w-4,r.y+12,{c:C.muted,s:10,a:"right",rtl:true});
+    ltx(g,"منقّط: السيسنا (AR = 7.5)",r.x+r.w-4,r.y+12,{c:C.muted,s:10,a:"right",rtl:true});
   },
-  ro(st){ return [["السحب المستحث C_Di",nf(st.CDi,4)],["زاوية الهواء الهابط α_i",nf(st.ai,2)+"°"],["ميل الرفع للجناح المحدود",nf(st.a3,3)+" /°"],["مقارنة مع AR 7.5",st.ref>0?nf(st.CDi/st.ref*100,0)+"%":"—"]]; },
+  ro(st){ return [["السحب المستحث C_Di",nf(st.CDi,4)],["زاوية الهواء الهابط α_i",nf(st.ai,2)+"°"],["ميل الرفع للجناح المحدود",nf(st.a3,3)+" /°"],["مقارنة مع جناح السيسنا (AR 7.5)",st.ref>0?nf(st.CDi/st.ref*100,0)+"%":"—"]]; },
   eq:["C_Di = C_L² / (π e AR)","α_i = C_L / (π e AR)   (راديان)","a = a₀ / (1 + 57.3·a₀ / (π e AR))   (لكل درجة)","AR = b² / S"],
-  note:["السحب المستحث أكبر ما يكون بالسرعة المنخفضة، لأن C_L عالٍ (الإقلاع والهبوط والصعود).","الجنيحات الطرفية (Winglets) تقلّل قوة الدوامة فتزيد الكفاءة الفعلية للجناح.","دوامات الطائرات الكبيرة قوية، لذلك تُفرض مسافات فصل بين الطائرات في الإقلاع والهبوط."],
+  note:["السحب المستحث أكبر ما يكون بالسرعة المنخفضة، لأن C_L عالٍ (الإقلاع والهبوط والصعود).","الجنيحات الطرفية (Winglets) ببعض الطائرات تقلّل قوة الدوامة فتزيد الكفاءة الفعلية للجناح. جناح السيسنا 172S بلا جنيحات طرفية.","دوامات الطائرات الكبيرة قوية، وخطرها أكبر على طائرة خفيفة مثل السيسنا تطير خلفها. لذلك يفصل المراقب الجوي بين الطائرات بمسافات في الإقلاع والهبوط، والطيار اللي يتبع طائرة بالنظر مسؤول عن مسافته بنفسه."],
   quiz:[{q:"أي جناح عنده سحب مستحث أقل عند نفس C_L ونفس e؟",o:["AR = 6","AR = 10","AR = 25"],a:2,why:"C_Di = C_L²/(π e AR)، فكلما زادت AR قلّ السحب المستحث."},
         {q:"متى يكون السحب المستحث أكبر؟",o:["بالسرعة العالية","بالسرعة المنخفضة وزاوية هجوم كبيرة","لا يتغيّر مع السرعة"],a:1,why:"بالسرعة المنخفضة يحتاج الجناح C_L كبيراً، والسحب المستحث يتناسب مع C_L²."}],
   ref:"فصل المقاطع والأجنحة: الجناح المحدود والسحب المستحث (Finite Wings, Induced Drag).",
-  show:{ar:"اعرض طرف الجناح وتدفق الهواء",fn:()=>{ lrnFlowOn(); lrnSel("wingtip"); }}
+  show:{ar:"اعرض طرف الجناح على الطائرة",c7:["wingtip"]}
 });
 
 /* 6. drag polar and thrust required */

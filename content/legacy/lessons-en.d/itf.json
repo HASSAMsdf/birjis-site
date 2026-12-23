@@ -1,0 +1,247 @@
+{
+ "lessons": {
+  "itf:0": {
+   "en": [
+    [
+     "سقف خدمة السيسنا",
+     "Cessna service ceiling"
+    ],
+    [
+     "فوق سقف السيسنا",
+     "Above the Cessna's ceiling"
+    ],
+    [
+     "السيسنا 172S",
+     "Cessna 172S"
+    ],
+    [
+     "ضمن سقف خدمتها (14,000 ft)",
+     "Within its service ceiling (14,000 ft)"
+    ],
+    [
+     "فوق سقف خدمتها (14,000 ft)",
+     "Above its service ceiling (14,000 ft)"
+    ],
+    [
+     "السيسنا 172S على 6,000 قدم تطير بهواء كثافته حوالي 84% من سطح البحر، وعند سقف خدمتها (14,000 قدم) حوالي 65%. فكلما ارتفعت احتاجت سرعة حقيقية أعلى لتولّد نفس الرفع.",
+     "At 6,000 ft the Cessna 172S flies in air with about 84% of the sea-level density, and at its service ceiling (14,000 ft) about 65%. The higher it goes, the more true airspeed it needs for the same lift."
+    ],
+    [
+     "هذا جو «قياسي»؛ في يوم حار تقل الكثافة، فتقل قدرة محرك السيسنا ودفع مروحتها، وتطول مسافة الإقلاع.",
+     "This is a “standard” atmosphere; on a hot day the density is lower, so the Cessna's engine gives less power, its propeller less thrust, and the take-off run gets longer."
+    ],
+    [
+     "السيسنا عند سقف خدمتها (14,000 قدم): تقريباً كم كثافة الهواء مقارنة بسطح البحر؟",
+     "The Cessna is at its service ceiling (14,000 ft): roughly what is the air density compared with sea level?"
+    ],
+    [
+     "عند 14,000 قدم (حوالي 4.3 كم) الكثافة ≈ 0.796 kg/m³ مقابل 1.225 عند سطح البحر، أي حوالي 65%.",
+     "At 14,000 ft (about 4.3 km) the density is ≈ 0.796 kg/m³ against 1.225 at sea level, about 65%."
+    ]
+   ],
+   "old": [
+    "على ارتفاع التطواف (10 إلى 12 كم) كثافة الهواء حوالي ثلث قيمتها عند سطح البحر، فالطائرة تحتاج سرعة حقيقية أعلى لتولّد نفس الرفع.",
+    "هذا جو «قياسي»؛ في يوم حار تقل الكثافة فتطول مسافة الإقلاع ويقل دفع المحرك.",
+    "تقريباً كم تبلغ كثافة الهواء على ارتفاع 11 كم مقارنة بسطح البحر؟",
+    "عند 11 كم الكثافة ≈ 0.364 kg/m³ مقابل 1.225 عند سطح البحر، أي حوالي 30%."
+   ]
+  },
+  "itf:1": {
+   "en": [
+    [
+     "السيسنا بالاقتراب (65 عقدة)",
+     "Cessna on approach (65 kt)"
+    ],
+    [
+     "السيسنا بالتطواف (118 عقدة)",
+     "Cessna in cruise (118 kt)"
+    ],
+    [
+     "برنولي بهذا الشكل يصلح لتدفق بطيء (ماخ أقل من 0.3 تقريباً) وبدون احتكاك وعلى نفس خط الانسياب. أقصى سرعة مسموحة للسيسنا 172S (163 عقدة مؤشرة) أقل من ماخ 0.25 عند سطح البحر، فالشرط متحقق للهواء القادم إليها.",
+     "Bernoulli in this form holds for slow flow (Mach below about 0.3), without friction and along the same streamline. The Cessna 172S's never-exceed speed (163 knots indicated) is below Mach 0.25 at sea level, so the condition holds for the air coming at it."
+    ],
+    [
+     "فوق جناح السيسنا يتسارع الهواء وينخفض الضغط بنفس المبدأ، لكن سبب التسارع هو شكل الجناح وزاوية الهجوم، وليس فكرة أن الجزيئات «لازم تلتقي» عند الحافة الخلفية.",
+     "Over the Cessna's wing the air speeds up and the pressure falls by the same principle, but the cause is the wing's shape and angle of attack, not the idea that the particles “must meet again” at the trailing edge."
+    ],
+    [
+     "وعلى طول خط الانسياب، إذا زادت السرعة نقص الضغط (معادلة برنولي). أنبوب فنتوري يوضّح الاثنين: الهواء يتسارع في العنق، والضغط هناك أقل. العمودان بالرسم مقياسا ضغط: كلما كان العمود أقصر، كان الضغط أقل.",
+     "And along a streamline, when the speed rises the pressure falls (Bernoulli's equation). A venturi tube shows both: the air speeds up in the throat, and the pressure there is lower. The two columns in the drawing are pressure gauges: the shorter the column, the lower the pressure."
+    ]
+   ],
+   "old": [
+    "وعلى طول خط الانسياب، إذا زادت السرعة نقص الضغط (معادلة برنولي). أنبوب فنتوري يوضّح الاثنين: الهواء يتسارع في العنق، وعمود السائل فوق العنق يرتفع أقل لأن الضغط هناك أقل.",
+    "برنولي بهذا الشكل يصلح لتدفق بطيء (ماخ أقل من 0.3 تقريباً) وبدون احتكاك وعلى نفس خط الانسياب.",
+    "فوق الجناح يتسارع الهواء وينخفض الضغط بنفس المبدأ، لكن سبب التسارع هو شكل الجناح وزاوية الهجوم، وليس فكرة أن الجزيئات «لازم تلتقي» عند الحافة الخلفية."
+   ]
+  },
+  "itf:2": {
+   "en": [
+    [
+     "الطائرة ما تقيس سرعتها مباشرة؛ تقيس فرق ضغط. فتحة أنبوب بيتو الأمامية يتوقف عندها الهواء فتحسّ «الضغط الكلي»، والفتحة الجانبية تحسّ «الضغط الساكن». الفرق بينهما مرتبط بالسرعة.",
+     "An aircraft does not measure its speed directly; it measures a pressure difference. Air comes to rest at the pitot tube's front opening, which senses the “total pressure”, and the side opening senses the “static pressure”. The difference between them depends on speed."
+    ],
+    [
+     "لأن الفرق يعتمد على كثافة الهواء، كلما ارتفعت بنفس السرعة الحقيقية (TAS) نزلت السرعة اللي يقرأها مؤشر السرعة (IAS). جرّب ترفع الارتفاع مع إبقاء السرعة الحقيقية ثابتة، وراقب مؤشر السيسنا وألوانه.",
+     "Because the difference depends on air density, the higher you go at the same true airspeed (TAS), the lower the speed the airspeed indicator shows (IAS). Raise the altitude with the true airspeed held, and watch the Cessna's indicator and its colours."
+    ],
+    [
+     "السرعة المؤشرة IAS",
+     "Indicated airspeed IAS"
+    ],
+    [
+     "السرعة المصحّحة CAS",
+     "Calibrated airspeed CAS"
+    ],
+    [
+     "أقل من 48 kt",
+     "Below 48 kt"
+    ],
+    [
+     "على 6,000 قدم وبسرعة حقيقية 119 عقدة (من جدول التطواف بدليل السيسنا 172S)، المؤشر يقرأ حوالي 112 عقدة.",
+     "At 6,000 ft and 119 knots true (from the cruise table in the Cessna 172S manual), the indicator reads about 112 knots."
+    ],
+    [
+     "انسداد فتحة بيتو (جليد أو حشرات) يعطي قراءات سرعة خاطئة، لذلك أنبوب السيسنا مدفأ وتُفحص فتحته قبل كل رحلة.",
+     "A blocked pitot opening (ice or insects) gives false airspeed readings, so the Cessna's tube is heated and its opening is checked before every flight."
+    ],
+    [
+     "الرسم يجمع الفتحتين بأنبوب واحد للشرح. بالسيسنا أنبوب بيتو تحت الجناح الأيسر، وفتحة الضغط الساكن على الجانب الأيسر من مقدمة جسم الطائرة.",
+     "The drawing puts both openings in one tube to explain them. On the Cessna the pitot tube is under the left wing, and the static port is on the left side of the forward fuselage."
+    ],
+    [
+     "المؤشر نفسه عنده خطأ صغير حسب مكان الفتحات: بالسيسنا والقلابات مرفوعة، 100 عقدة مؤشرة هي 97 مصحّحة، و50 مؤشرة هي 56 مصحّحة.",
+     "The indicator itself has a small error that comes from where the openings are: on the Cessna with the flaps up, 100 knots indicated is 97 calibrated, and 50 indicated is 56 calibrated."
+    ],
+    [
+     "السيسنا على 6,000 قدم وسرعتها الحقيقية 119 عقدة. مؤشر السرعة يقرأ:",
+     "The Cessna is at 6,000 ft with a true airspeed of 119 knots. The airspeed indicator reads:"
+    ],
+    [
+     "أكثر من السرعة الحقيقية",
+     "More than the true airspeed"
+    ],
+    [
+     "نفس السرعة الحقيقية",
+     "The same as the true airspeed"
+    ],
+    [
+     "أقل من السرعة الحقيقية",
+     "Less than the true airspeed"
+    ],
+    [
+     "الكثافة هناك حوالي 84% من سطح البحر، فالضغط الديناميكي أصغر: السرعة المصحّحة حوالي 109 عقد، ويعرضها مؤشر السيسنا حوالي 112.",
+     "The density there is about 84% of sea level, so the dynamic pressure is smaller: the calibrated airspeed is about 109 knots, which the Cessna's indicator shows as about 112."
+    ],
+    [
+     "اعرض أنبوب بيتو على الطائرة",
+     "Show the pitot tube on the aircraft"
+    ],
+    [
+     "الرفع = q·S·C_L، والسرعة المؤشرة تعكس q مباشرة، فسرعة الانهيار المؤشرة تبقى تقريباً ثابتة مهما كان الارتفاع، بنفس الوزن وبدون ميلان.",
+     "Lift = q·S·C_L, and the indicated airspeed reflects q directly, so the indicated stall speed stays almost the same at any altitude, for the same weight and with the wings level."
+    ]
+   ],
+   "old": [
+    "الطائرة ما تقيس سرعتها مباشرة؛ تقيس فرق ضغط. فتحة أنبوب بيتو الأمامية يتوقف عندها الهواء فتحسّ «الضغط الكلي»، والفتحات الجانبية تحسّ «الضغط الساكن». الفرق بينهما مرتبط بالسرعة.",
+    "لأن الفرق يعتمد على كثافة الهواء، السرعة اللي يقرأها مؤشر السرعة (IAS) على ارتفاع عالٍ أقل بكثير من السرعة الحقيقية (TAS). جرّب ترفع الارتفاع مع إبقاء السرعة الحقيقية ثابتة.",
+    "على ارتفاع 11 كم وسرعة حقيقية 230 m/s، المؤشر يقرأ حوالي 258 kt بينما الطائرة تتحرك فعلياً بحوالي 447 kt.",
+    "انسداد فتحة بيتو (جليد أو حشرات) يعطي قراءات سرعة خاطئة، لذلك الأنابيب مدفأة وتُفحص قبل كل رحلة.",
+    "على ارتفاع 11 كم والطائرة تطير 230 م/ث حقيقية، مؤشر السرعة يقرأ:",
+    "أقل بكثير من السرعة الحقيقية",
+    "الكثافة هناك حوالي 30% من سطح البحر، فالضغط الديناميكي أصغر والمؤشر المعاير على سطح البحر يقرأ أقل.",
+    "الرفع = q·S·C_L، والسرعة المؤشرة تعكس q مباشرة، فسرعة الانهيار المؤشرة تبقى تقريباً ثابتة."
+   ]
+  },
+  "itf:3": {
+   "en": [
+    [
+     "بعد الزاوية الحرجة ينفصل الهواء عن السطح العلوي وينهار الرفع: هذا هو «الانهيار» (Stall). القلابات (Flaps) ترفع أقصى معامل رفع، فتخفض سرعة الانهيار للإقلاع والهبوط. المثال سيسنا 172S: أقصى معامل رفع محسوب من سرعات الانهيار بدليلها، أما ميل المنحنى وزاوية الانهيار فتقريبيان.",
+     "Past the critical angle the air separates from the upper surface and lift collapses: this is the “stall”. Flaps raise the maximum lift coefficient, so they lower the stall speed for take-off and landing. The example is the Cessna 172S: the maximum lift coefficient is worked out from the stall speeds in its manual, while the slope of the curve and the stall angle are approximate."
+    ],
+    [
+     "أسرع من 85 عقدة مؤشرة: حد القلابات بزاوية 30°",
+     "Above 85 knots indicated: the 30° flap limit"
+    ],
+    [
+     "بأقصى وزن تنهار السيسنا 172S عند 53 عقدة مصحّحة (KCAS) بلا قلابات و48 والقلابات 30°. ومؤشرها يقرأ عندها 48 و40 عقدة (KIAS)، لأن خطأ القياس يكبر بالسرعات البطيئة.",
+     "At maximum weight the Cessna 172S stalls at 53 knots calibrated (KCAS) with the flaps up and 48 with 30° of flap. Its indicator then reads 48 and 40 knots (KIAS), because the measuring error grows at low speed."
+    ],
+    [
+     "صافرة الانهيار بالسيسنا تبدأ قبل الانهيار بـ5 إلى 10 عقد.",
+     "The Cessna's stall warning horn starts 5 to 10 knots before the stall."
+    ],
+    [
+     "الرفع أكبر من الوزن: تتسارع للأعلى",
+     "Lift is greater than weight: accelerating upward"
+    ],
+    [
+     "الرفع أقل من الوزن: تتسارع للأسفل",
+     "Lift is less than weight: accelerating downward"
+    ],
+    [
+     "القلابات 30°",
+     "Flaps 30°"
+    ],
+    [
+     "سرعة الانهيار الحقيقية",
+     "True stall speed"
+    ],
+    [
+     "أنزل القلابات تلاحظ أن سرعة الانهيار تقل، لهذا تُستخدم في الإقلاع والهبوط. هنا القلابات بزاوية 30° مثل الهبوط، أما بالإقلاع فدليل السيسنا ما يسمح بأكثر من 10°.",
+     "Lower the flaps and the stall speed falls, which is why they are used for take-off and landing. Here the flaps are at 30°, as for landing; for take-off the Cessna's manual allows no more than 10°."
+    ],
+    [
+     "القلابات تزيد انحناء الجناح فيرتفع أقصى معامل رفع، فتطير الطائرة ببطء أكثر بأمان.",
+     "Flaps increase the wing's camber, so the maximum lift coefficient rises and the aircraft can safely fly more slowly."
+    ]
+   ],
+   "old": [
+    "بعد الزاوية الحرجة ينفصل الهواء عن السطح العلوي وينهار الرفع: هذا هو «الانهيار» (Stall). القلابات (Flaps) ترفع أقصى معامل رفع، فتخفض سرعة الانهيار للإقلاع والهبوط. القيم هنا تقريبية لجناح نقل حديث، والطائرة هي المختارة في الأعلى.",
+    "أنزل القلابات تلاحظ أن سرعة الانهيار تقل، لهذا تُستخدم في الإقلاع والهبوط.",
+    "القلابات تزيد انحناء الجناح ومساحته فيرتفع أقصى معامل رفع، فتطير الطائرة ببطء أكثر بأمان."
+   ]
+  },
+  "itf:4": {
+   "en": [
+    [
+     "السيسنا بالتطواف",
+     "Cessna in cruise"
+    ],
+    [
+     "السيسنا بالاقتراب",
+     "Cessna on approach"
+    ],
+    [
+     "الهواء الهابط يميل اتجاه الرفع قليلاً للخلف، فيظهر سحب إضافي اسمه «السحب المستحث». يقل كلما زادت نسبة الباع (AR)، أي الجناح الطويل النحيف، وهذا سبب أجنحة الطائرات الشراعية الطويلة. جناح السيسنا 172S باعه 11 متراً ومساحته 16.2 متراً مربعاً، يعني نسبة باعه حوالي 7.5.",
+     "The downwash tilts the lift slightly backwards, which appears as extra drag called “induced drag”. It falls as the aspect ratio (AR) grows, that is with a long slender wing, which is why gliders have long wings. The Cessna 172S's wing has a span of 11 metres and an area of 16.2 square metres, so its aspect ratio is about 7.5."
+    ],
+    [
+     "منقّط: السيسنا (AR = 7.5)",
+     "Dashed: Cessna (AR = 7.5)"
+    ],
+    [
+     "مقارنة مع جناح السيسنا (AR 7.5)",
+     "Compared with the Cessna's wing (AR 7.5)"
+    ],
+    [
+     "الجنيحات الطرفية (Winglets) ببعض الطائرات تقلّل قوة الدوامة فتزيد الكفاءة الفعلية للجناح. جناح السيسنا 172S بلا جنيحات طرفية.",
+     "Winglets on some aircraft weaken the vortex and so raise the wing's effective efficiency. The Cessna 172S's wing has no winglets."
+    ],
+    [
+     "دوامات الطائرات الكبيرة قوية، وخطرها أكبر على طائرة خفيفة مثل السيسنا تطير خلفها. لذلك يفصل المراقب الجوي بين الطائرات بمسافات في الإقلاع والهبوط، والطيار اللي يتبع طائرة بالنظر مسؤول عن مسافته بنفسه.",
+     "The vortices of large aircraft are strong, and more dangerous to a light aircraft like the Cessna flying behind them. That is why air traffic control keeps aircraft apart on take-off and landing, and a pilot following another aircraft by sight is responsible for their own spacing."
+    ],
+    [
+     "اعرض طرف الجناح على الطائرة",
+     "Show the wing tip on the aircraft"
+    ]
+   ],
+   "old": [
+    "الهواء الهابط يميل اتجاه الرفع قليلاً للخلف، فيظهر سحب إضافي اسمه «السحب المستحث». يقل كلما زادت نسبة الباع (AR)، أي الجناح الطويل النحيف، وهذا سبب أجنحة الطائرات الشراعية الطويلة.",
+    "الجنيحات الطرفية (Winglets) تقلّل قوة الدوامة فتزيد الكفاءة الفعلية للجناح.",
+    "دوامات الطائرات الكبيرة قوية، لذلك تُفرض مسافات فصل بين الطائرات في الإقلاع والهبوط."
+   ]
+  }
+ }
+}

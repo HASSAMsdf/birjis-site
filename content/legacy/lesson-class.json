@@ -4,27 +4,32 @@
   "itf:0": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Default altitude 11 km -> about 2,400 m (8,000 ft); keep the wide slider for the theory but mark the 172 ceiling on it. Rewrite note 1 (cruise at 10-12 km, density one third) for 8,000-10,000 ft. NO FACT in c172s.json: service ceiling and cruise altitude (facts.d/flight.json perf.service_ceiling, perf.cruise_8000_2700_ktas, both needs_review; training-values perf.ceiling verified)."
+   "work": "Default altitude 11 km -> about 2,400 m (8,000 ft); keep the wide slider for the theory but mark the 172 ceiling on it. Rewrite note 1 (cruise at 10-12 km, density one third) for 8,000-10,000 ft. NO FACT in c172s.json: service ceiling and cruise altitude (facts.d/flight.json perf.service_ceiling, perf.cruise_8000_2700_ktas, both needs_review; training-values perf.ceiling verified).",
+   "done": true
   },
   "itf:1": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "No jet wording and the 10-80 m/s slider already fits. Add one line: at Vne (speed.vne, 163 KIAS) the 172 is near Mach 0.25 at sea level, so incompressible Bernoulli holds. If the vacuum gyro is mentioned use vac.normal; do not claim the 172S has an external venturi (no source)."
+   "work": "No jet wording and the 10-80 m/s slider already fits. Add one line: at Vne (speed.vne, 163 KIAS) the 172 is near Mach 0.25 at sea level, so incompressible Bernoulli holds. If the vacuum gyro is mentioned use vac.normal; do not claim the 172S has an external venturi (no source).",
+   "done": true
   },
   "itf:2": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "TAS slider 40-260 -> about 20-85 m/s, default about 64 m/s; altitude 0-13,000 -> 0-4,300 m, default 2,400 m. Rewrite note 1, quiz 1 and the EAS/Mach readouts. Use speed.vne, speed.arc_green, cb.pitot_heat (heat is a switch). NO FACT in c172s.json: cruise TAS (facts.d/flight.json perf.cruise_8000_2700_ktas needs_review; training-values perf.cruise_table verified)."
+   "work": "TAS slider 40-260 -> about 20-85 m/s, default about 64 m/s; altitude 0-13,000 -> 0-4,300 m, default 2,400 m. Rewrite note 1, quiz 1 and the EAS/Mach readouts. Use speed.vne, speed.arc_green, cb.pitot_heat (heat is a switch). NO FACT in c172s.json: cruise TAS (facts.d/flight.json perf.cruise_8000_2700_ktas needs_review; training-values perf.cruise_table verified).",
+   "done": true
   },
   "itf:3": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Add a c172 row to LAC (src/js/056-p6a.js) and Cessna values in liftCL; speed 50-260 -> 20-85 m/s, altitude to 4,300 m, remove 'modern transport wing'. Use weight.max_takeoff_landing, loading.wing, flaps.settings, speed.arc_white and speed.arc_green (their lower ends are the stall speeds). NO FACT in c172s.json: wing area, KCAS stall speeds (facts.d/flight.json dim.wing_area, speed.vs_kcas_flaps0/10/30), CLmax (derive it from Vs in KCAS). ERROR TO FIX: The text says the numbers are for 'the aircraft selected above', but LAC has no c172 entry and lac() falls back to the A380. A Cessna student therefore sees an A380 result: stall 62 m/s (120 kt) at 75% weight. The 172S stalls at 48 KCAS with flaps 30 and 53 KCAS clean (training-values stall.table_fwd_cg, verified)."
+   "work": "Add a c172 row to LAC (src/js/056-p6a.js) and Cessna values in liftCL; speed 50-260 -> 20-85 m/s, altitude to 4,300 m, remove 'modern transport wing'. Use weight.max_takeoff_landing, loading.wing, flaps.settings, speed.arc_white and speed.arc_green (their lower ends are the stall speeds). NO FACT in c172s.json: wing area, KCAS stall speeds (facts.d/flight.json dim.wing_area, speed.vs_kcas_flaps0/10/30), CLmax (derive it from Vs in KCAS). ERROR TO FIX: The text says the numbers are for 'the aircraft selected above', but LAC has no c172 entry and lac() falls back to the A380. A Cessna student therefore sees an A380 result: stall 62 m/s (120 kt) at 75% weight. The 172S stalls at 48 KCAS with flaps 30 and 53 KCAS clean (training-values stall.table_fwd_cg, verified).",
+   "done": true
   },
   "itf:4": {
    "cls": "cessna",
    "why": "الفكرة تنطبق على السيسنا، والأرقام أرقامها",
-   "work": "Replace the A380 and 737-800 presets with 'Cessna 172S (AR about 7.5)' and keep the glider; the 'compare with AR 7.5' readout becomes 'compare with the Cessna'. Wake note: a light aircraft behind a heavy one. The 172S has no winglets, so keep that note generic. NO FACT in c172s.json: wing area and verified span (dim.c172_span is needs_review; training-values wing.span and wing.area verified)."
+   "work": "Replace the A380 and 737-800 presets with 'Cessna 172S (AR about 7.5)' and keep the glider; the 'compare with AR 7.5' readout becomes 'compare with the Cessna'. Wake note: a light aircraft behind a heavy one. The 172S has no winglets, so keep that note generic. NO FACT in c172s.json: wing area and verified span (dim.c172_span is needs_review; training-values wing.span and wing.area verified).",
+   "done": true
   },
   "itf:5": {
    "cls": "cessna",

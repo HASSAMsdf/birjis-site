@@ -39,8 +39,9 @@ function lac(){ let k="a380"; try{ k=S.ac; }catch(e){} return LAC[k]||LAC.a380; 
 /* the Cessna 172S in the lessons whose example is the Cessna (the owner's prompt 5). From content/facts/c172s.json and data/c172s-training-values.json:
    wing area 174 ft2, span 11.0 m, maximum take-off weight 2550 lb, engine 180 BHP, best glide 68 KIAS. Derived, not printed anywhere:
    e and cd0g from the glide (about 1.5 NM per 1000 ft at 68 KIAS and 2550 lb, propeller windmilling: L/D about 9.1), and cd0 (propeller
-   pulling) from the cruise table (2000 ft, 77 %, 118 KTAS) with an assumed propeller efficiency of 0.80 */
-const LCS={n:"Cessna 172S",S:16.17,b:11,mtow:1156.7,e:0.72,cd0:0.033,cd0g:0.051,P0:180*745.7,eta:0.8};
+   pulling) from the cruise table (2000 ft, 77 %, 118 KTAS) with an assumed propeller efficiency of 0.80; cl0 and cl30, the highest C_L with
+   the flaps up and at 30 degrees, from the stall speeds at that weight (53 and 48 KCAS). ceil: the service ceiling, 14,000 ft */
+const LCS={n:"Cessna 172S",S:16.17,b:11,mtow:1156.7,e:0.72,cd0:0.033,cd0g:0.051,P0:180*745.7,eta:0.8,cl0:1.54,cl30:1.88,ceil:4267};
 
 function nf(v,d){ if(!isFinite(v)) return "—"; return v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}); }
 function sci(v,d){ d=d==null?2:d; if(!isFinite(v)) return "—"; if(v===0) return "0"; const e=Math.floor(Math.log10(Math.abs(v))), m=v/Math.pow(10,e);
@@ -57,7 +58,9 @@ function lrnColors(){
 const LF='"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif', LM='"IBM Plex Mono",ui-monospace,Consolas,monospace';
 const LTR_RUN=/[A-Za-z0-9][A-Za-z0-9 .,:\/%°+\-−×·²³⁰¹⁴⁵⁶⁷⁸⁹_()=≈~₀₁₂*']*[A-Za-z0-9%°)²³₀₁₂]/g;
 function ltx(g,s,x,y,o){ o=o||{}; if(o.rtl&&/[A-Za-z0-9]/.test(s)) s=String(s).replace(/\([^()]*[A-Za-z0-9][^()]*\)/g,m=>"\u2066"+m+"\u2069").replace(LTR_RUN,m=>"\u2066"+m+"\u2069");   /* a parenthesised Latin group "(kt)" stays one left-to-right unit */ g.save(); g.fillStyle=o.c||LRN.C.ink; g.font=(o.w||400)+" "+(o.s||12)+"px "+(o.m?LM:LF);
-  g.textAlign=o.a||"center"; g.textBaseline=o.b||"middle"; g.direction=o.rtl?"rtl":"ltr"; if(o.al!=null) g.globalAlpha=o.al; g.fillText(s,x,y); g.restore(); }
+  g.textAlign=o.a||"center"; g.textBaseline=o.b||"middle"; g.direction=o.rtl?"rtl":"ltr"; if(o.al!=null) g.globalAlpha=o.al;
+  if(o.bg){ const w=g.measureText(s).width+8, h=(o.s||12)+6, a=o.a||"center", f=g.fillStyle; g.fillStyle=o.bg; g.fillRect(a==="center"?x-w/2:a==="right"?x-w+4:x-4,y-h/2,w,h); g.fillStyle=f; }   /* bg: a plain ground behind the label */
+  g.fillText(s,x,y); g.restore(); }
 function larrow(g,x1,y1,x2,y2,c,w,hd){ w=w||2; hd=hd||8; const a=Math.atan2(y2-y1,x2-x1), L=Math.hypot(x2-x1,y2-y1); if(L<2) return;
   g.save(); g.strokeStyle=c; g.fillStyle=c; g.lineWidth=w; g.lineCap="round";
   g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-Math.cos(a)*hd*0.6,y2-Math.sin(a)*hd*0.6); g.stroke();
@@ -99,7 +102,7 @@ function lcessna(g,s,C){
 /* side view of an airliner (the Cessna above while the Cessna is the aircraft), nose to the left, length 1 in local units; pitch in degrees (nose up positive) */
 function lplane(g,cx,cy,s,pitch,C,o){
   o=o||{}; g.save(); g.translate(cx,cy); if(o.flip) g.scale(-1,1); g.rotate(pitch*D2R); g.scale(s,s); g.lineWidth=1.4/s;
-  if(S.ac==="c172"){ lcessna(g,s,C); if(o.marks) o.marks(g,s); g.restore(); return; }
+  if(o.c7||S.ac==="c172"){ lcessna(g,s,C); if(o.marks) o.marks(g,s); g.restore(); return; }
   g.fillStyle=mixC(C.panel,C.struct,0.25); g.strokeStyle=C.muted;
   g.beginPath(); g.moveTo(-0.5,0.01); g.bezierCurveTo(-0.5,-0.05,-0.45,-0.06,-0.38,-0.06); g.lineTo(0.3,-0.055); g.lineTo(0.5,-0.035); g.lineTo(0.5,-0.015); g.lineTo(0.3,0.05); g.lineTo(-0.38,0.055); g.bezierCurveTo(-0.46,0.055,-0.5,0.04,-0.5,0.01); g.closePath(); g.fill(); g.stroke();
   g.fillStyle=mixC(C.panel,C.ctrl,0.55); g.beginPath(); g.moveTo(0.33,-0.05); g.lineTo(0.45,-0.22); g.lineTo(0.5,-0.22); g.lineTo(0.5,-0.03); g.closePath(); g.fill(); g.stroke();

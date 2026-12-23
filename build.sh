@@ -14,4 +14,5 @@ mkdir -p "$(dirname "$OUT")"
   grep -v '^\s*#' src/manifest.txt | grep -v '^\s*$' | while IFS= read -r f; do cat "src/$f"; echo; done
   echo "</script>"
 } > "$OUT"
+node tools/legacy/lessons_en.mjs "$OUT"   # the English of the rewritten library lessons joins the page's dictionary
 echo "built $OUT ($(wc -c < "$OUT") bytes)"
