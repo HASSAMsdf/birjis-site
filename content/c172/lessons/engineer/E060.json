@@ -68,6 +68,46 @@
    "text_en": "The master cylinder is a small foot-operated pump: a cylinder with a piston and seals, together with a small fluid reservoir. With the pedal released, the piston sits in a position that opens the compensating port between the cylinder and the reservoir. This port makes up fluid as the linings wear and the caliper piston has to move further, and it lets excess fluid return to the reservoir when the fluid expands with heat. When the pedal is pressed, the piston first closes the port and then builds pressure.\n\nThat is why, if the port is blocked, or the piston does not return fully to the end of its stroke, pressure may stay trapped in the line, so the brake drags and heats up. According to the Information Manual, the approved fluid for the brakes and the nose strut is {{fact:fluid.hydraulic}}, a petroleum-based fluid. Do not mix it with a fluid of another type, because the seals are designed for one type and may swell or be damaged by another."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "disc_brake",
+   "caption": "من قدمك إلى جانبي القرص",
+   "caption_en": "From your foot to both sides of the disc",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الدواسة حرة: فتحة التعويض مفتوحة بين الأسطوانة والخزان، والبطانتان بعيدتان عن القرص فيدور بحرية.",
+     "text_en": "Pedal released: the compensating port is open between the cylinder and the reservoir, and both linings are clear of the disc, so it turns freely.",
+     "show": 0.1
+    },
+    {
+     "at": 0.14,
+     "text": "تضغط أعلى الدواسة: يغلق المكبس الفتحة أولاً، ثم يبني الضغط في الخط.",
+     "text_en": "You press the top of the pedal: the piston first closes the port, then builds pressure in the line."
+    },
+    {
+     "at": 0.34,
+     "text": "الضغط يدفع مكبس الكالبر، فتصل البطانة الأولى إلى القرص.",
+     "text_en": "The pressure pushes the caliper piston, and the first lining reaches the disc."
+    },
+    {
+     "at": 0.48,
+     "text": "القرص لا يتحرك جانبياً، فينزلق الكالبر على مسمار التثبيت ويجلب البطانة الثانية: القرص مضغوط من الجانبين.",
+     "text_en": "The disc does not move sideways, so the caliper slides on its anchor bolt and brings the second lining in: the disc is squeezed from both sides."
+    },
+    {
+     "at": 0.66,
+     "text": "ترفع قدمك: يعود المكبس وتنفتح الفتحة، ويرتد السائل فتبتعد البطانتان.",
+     "text_en": "You lift your foot: the piston returns and the port opens, the fluid flows back and the linings move clear."
+    },
+    {
+     "at": 0.82,
+     "text": "إن انسدت الفتحة قد يبقى ضغط محبوس بعد رفع القدم: البطانتان تحتكان بالقرص فيسخن.",
+     "text_en": "If the port is blocked, pressure may stay trapped after you lift your foot: the linings drag on the disc and it heats up."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الأعراض وأسبابها",
    "heading_en": "Symptoms and their causes",

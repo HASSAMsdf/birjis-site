@@ -42,6 +42,40 @@
    "text_en": "According to the Information Manual, the parking brake handle is below the left side of the instrument panel. To set it, the pilot first presses the tops of both pedals, that is, the toe brakes, then pulls the handle aft and rotates it down until it stays in place, and then lifts both feet. To release it, the pilot rotates the handle back to its original position and pushes it in. Then, before taxiing, the pilot makes sure that the airplane moves freely and that the handle is fully in.\n\nThe order of the steps matters: the pedals are what build the braking pressure, and the handle holds what they built. That is why pulling the handle without pressing the pedals is not enough."
   },
   {
+   "type": "motion",
+   "kind": "cockpit",
+   "scene": "parking_brake",
+   "caption": "الدواستان تبنيان الضغط والمقبض يحفظه",
+   "caption_en": "The pedals build the pressure, the handle holds it",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تضغط أعلى الدواستين أولاً: السائل يندفع في الخط ويرتفع الضغط عند المكبح.",
+     "text_en": "You press the tops of both pedals first: fluid is pushed through the line and the pressure at the brake rises."
+    },
+    {
+     "at": 0.19,
+     "text": "وقدماك ضاغطتان تسحب المقبض إلى الخلف، ثم تديره إلى الأسفل حتى يثبت.",
+     "text_en": "With your feet still pressing, you pull the handle aft, then rotate it down until it stays in place."
+    },
+    {
+     "at": 0.42,
+     "text": "ترفع قدميك: الضغط الذي بنته الدواستان يبقى محفوظاً، والطائرة ممسوكة.",
+     "text_en": "You lift your feet: the pressure the pedals built stays held, and the airplane is held."
+    },
+    {
+     "at": 0.55,
+     "text": "مع الوقت قد يضعف الضغط، فتحرك الريح الطائرة. لذلك توضع الحواجز أمام العجلات وخلفها.",
+     "text_en": "With time the pressure may weaken and the wind moves the airplane. That is why chocks go in front of and behind the wheels."
+    },
+    {
+     "at": 0.77,
+     "text": "الخطأ: سحب المقبض وحده بلا دواسات. لا يوجد ضغط ليحفظه، فتتحرك الطائرة عند تشغيل المحرك.",
+     "text_en": "The mistake: pulling the handle alone, without the pedals. There is no pressure to hold, so the airplane moves when the engine starts."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: مقبض فرامل الوقوف في لوحة NXi",
    "label_en": "Show in the cockpit: the parking brake handle on the NXi panel",

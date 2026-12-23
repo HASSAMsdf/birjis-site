@@ -43,6 +43,44 @@
    "text_en": "The nosewheel is mounted on an axle between the two arms of the fork, and the fork is at the bottom of the sliding part of the shock strut (ATA 32). The torque link connects it to the upper part, keeping it aligned with the strut and passing the steering to it, and the steering bungee and the shimmy damper work with it, as in lesson E057.\n\nThere are three kinds of load on the fork: vertical, from the weight and the landing; lateral, from turning, crosswinds and towing; and repeated, from vibration and potholes. The repeated load is what produces metal fatigue (ATA 51): a small crack starts at a stress concentration, such as a sharp corner, a corrosion pit or a scratch, then grows with every loading until the remaining metal breaks. The thirteenth chapter of the Airframe Handbook explains that landing gear inspection focuses on these cracks, on corrosion and on deformation."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "fork_fatigue",
+   "caption": "كيف يكبر شق صغير حتى ينكسر المعدن",
+   "caption_en": "How a small crack grows until the metal breaks",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "مع كل هبوط تدفع الأرض العجلة الأمامية إلى الأعلى، وتحمل الشوكة هذا الحمل ثم ترتاح.",
+     "text_en": "At every landing the ground pushes the nosewheel up; the fork takes that load, then rests."
+    },
+    {
+     "at": 0.18,
+     "show": 0.3,
+     "text": "عند حفرة تآكل أو خدش أو زاوية حادة تتزاحم خطوط القوة: هذا تركيز الإجهاد، ومنه يبدأ الشق.",
+     "text_en": "At a corrosion pit, a scratch or a sharp corner the lines of force crowd together: this is the stress concentration, and the crack starts there."
+    },
+    {
+     "at": 0.34,
+     "show": 0.605,
+     "text": "كل تحميل يفتح الشق قليلاً فينمو، ولا يرجع حين يزول الحمل. وما بقي من المعدن يصغر.",
+     "text_en": "Every loading opens the crack a little and it grows, and it does not go back when the load is gone. The metal that is left gets smaller."
+    },
+    {
+     "at": 0.62,
+     "show": 0.8,
+     "text": "حين لا يكفي ما بقي ينكسر دفعة واحدة: يسقط الأنف، وقد تضرب المروحة الأرض.",
+     "text_en": "When what is left is not enough it breaks all at once: the nose drops, and the propeller may strike the ground."
+    },
+    {
+     "at": 0.83,
+     "text": "وقت اكتشافه هنا: شوكة نظيفة وعدسة وإضاءة. خط صدأ رفيع علامة تستحق الفحص غير الإتلافي.",
+     "text_en": "This is the time to find it: a clean fork, a magnifying glass and a light. A thin line of rust is a sign that calls for nondestructive inspection."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: شوكة العجلة الأمامية والدعامة ووصلات التوجيه",
    "label_en": "Show on the airplane: the nose gear fork, the strut and the steering linkage",
