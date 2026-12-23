@@ -109,7 +109,6 @@ function c7lAlt(){ const en=typeof IL!=="undefined"&&IL.lang==="en";
    dictionary's number + word rule would give «100 lesson». Every such count gets its own pair (ilExtra: the same on every aircraft) */
 (function(){ const p=[]; for(let h=100;h<1000;h+=100) for(let r=0;r<3;r++) p.push([(h+r)+" درس",(h+r)+" lessons"]); ilExtra(p); })();
 /* does this copy show the lesson at all (its text inline, or published in this deploy)? Locked or not: a published lesson counts */
-ilExtra([["أنظمة الطائرة","Aircraft Systems"]]);   /* the systems book's name while the airliners are hidden (056) */
 function c7lShown(b,i){ const l=LESSONS[b]&&LESSONS[b][i]; if(!l||!l._c7) return lesOn(b,i); const s=c7State("lesson",l.id); return s==="inline"||s==="fetch"; }
 /* the Cessna lessons this copy does not show: [book, index] */
 function c7lHidden(){ const o=[]; ["c7e","c7p"].forEach(b=>(LESSONS[b]||[]).forEach((l,i)=>{ if(!c7lShown(b,i)) o.push([b,i]); })); return o; }
