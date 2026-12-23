@@ -611,7 +611,7 @@
     ],
     [
      "لا تصل",
-     "Never arrives"
+     "Not reached"
     ],
     [
      "عكس الريح: لا تتقدم",
@@ -906,6 +906,407 @@
     "حد الحمل 2.5 g مثال شائع لطائرة النقل؛ الدليل المعتمد لكل طائرة هو المرجع.",
     "خفض السرعة المكافئة في الاضطراب:",
     "تحميل جناح أكبر (طائرة أثقل) يجعل Δn:"
+   ]
+  },
+  "nav:19": {
+   "en": [
+    [
+     "السيسنا داخل سحابة باردة، وتحتها مقطع جناحها وعلى حافته الأمامية جليد يزداد مع الزمن، ومنحنى خسارة الرفع مع الزمن",
+     "The Cessna inside a cold cloud, with a section of its wing below it and ice growing on the leading edge with time, and a curve of the loss of lift with time"
+    ],
+    [
+     "الجليد الخشن على الحافة الأمامية يفسد انسياب الهواء قبل أن يبلغ سماكة كبيرة، فتهبط C_Lmax بشدة وتزداد سرعة الانهيار. وليس في السيسنا 172S ما يحمي الجناح أو الذيل من الجليد، ودليلها يمنع الطيران في جليد معروف. لذلك تبتعد عن الجليد قبل الرحلة، وإذا فاجأك تخرج منه فوراً.",
+     "Rough ice on the leading edge upsets the airflow well before it is thick, so C_Lmax falls sharply and the stall speed rises. The Cessna 172S has nothing that protects the wing or the tail from ice, and its manual forbids flight into known icing. So you keep away from ice before the flight, and if it surprises you, you get out of it at once."
+    ],
+    [
+     "مثال السيسنا: دخلت سحابة حرارتها −8 °C بسرعة حقيقية 110 عقدة. بعد 8 دقائق فقط يتكوّن بهذا الحساب نحو 2.5 mm من الجليد، ويخسر الجناح نحو 19% من أقصى رفعه، فترتفع سرعة الانهيار من 53 إلى نحو 59 عقدة مصحّحة. كل دقيقة انتظار تزيد الخسارة.",
+     "Cessna example: you entered a cloud at −8 °C at a true airspeed of 110 knots. After only 8 minutes this calculation gives about 2.5 mm of ice, and the wing loses about 19% of its maximum lift, so the stall speed rises from 53 to about 59 knots calibrated. Every minute you wait adds to the loss."
+    ],
+    [
+     "سرعة الانهيار بلا قلابات",
+     "Stall speed, flaps up"
+    ],
+    [
+     "راقب الحرارة: قد تنزل",
+     "Watch the temperature"
+    ],
+    [
+     "حرارة تجمّد: لا تدخل السحابة",
+     "Freezing: keep out of the cloud"
+    ],
+    [
+     "جليد: اخرج منه الآن",
+     "Ice: get out of it now"
+    ],
+    [
+     "معادلة الخسارة تقريب لهذا المختبر وليست من دليل السيسنا، وأثر الجليد الفعلي يعتمد على شكله. نشرة FAA رقم AC 91-74B تذكر أن خسارة 30% من جليد قليل ليست غريبة، فقد يكون الواقع أسوأ من هذا الرقم.",
+     "The loss equation is an approximation made for this lab, not from the Cessna's manual, and the real effect of ice depends on its shape. FAA circular AC 91-74B says that a 30% loss from a little ice is not unusual, so the real case may be worse than this figure."
+    ],
+    [
+     "عند «جليد شديد» تصير سرعة الانهيار بلا قلابات نحو 71 عقدة مصحّحة، يعني داخل سرعات الاقتراب العادية للسيسنا بلا قلابات: 65 إلى 75 عقدة مؤشرة. ومع الجليد يزيد السحب أيضاً، وقد لا تكفي القدرة الكاملة لحفظ الارتفاع.",
+     "With “Severe icing” the stall speed with flaps up becomes about 71 knots calibrated, which is inside the Cessna's normal approach speeds with flaps up: 65 to 75 knots indicated. Ice also adds drag, and full power may not be enough to hold height."
+    ],
+    [
+     "في السيسنا تسخين لأنبوب بيتو، وهواء دافئ للزجاج الأمامي، وهواء بديل للمحرك إذا انسد مدخل الهواء، وتنقص معه القدرة نحو 10% عند الخانق الكامل. هذه تساعدك على الخروج فقط، ولا تسمح لك بالطيران في الجليد.",
+     "The Cessna has pitot heat, warm air for the windshield, and alternate air for the engine if the air inlet is blocked, which costs about 10% of the power at full throttle. These only help you to get out. They do not allow you to fly in ice."
+    ],
+    [
+     "الأجسام الرفيعة تجمع القطرات أسرع من الجناح، ومنها الذيل الأفقي. فإذا رأيت الجليد على الجناح فالذيل عليه جليد أكثر.",
+     "Thin shapes gather the drops faster than the wing does, and the horizontal tail is one of them. If you see ice on the wing, the tail has more."
+    ],
+    [
+     "القطرات السائلة أكثر ما تكون قرب الصفر، وتحت −20 °C أغلب السحب بلورات جليد. والمختبر لا يحسب هذا النقص. والمطر المتجمد يقع تحت السحابة أيضاً، فلا تحتاج أن تدخلها حتى يتجمد الجناح.",
+     "Liquid drops are most plentiful near zero, and below −20 °C most clouds are ice crystals. The lab does not work out that drop. Freezing rain also falls below the cloud, so the wing can ice up without your entering one."
+    ],
+    [
+     "إذا بدأ الجليد: شغّل تسخين بيتو، وارجع من حيث أتيت أو انزل إلى هواء أدفأ إذا سمحت الأرض، واطلب المساعدة من المراقبة، واتبع قائمة الجليد في فصل الطوارئ بدليل طائرتك. ولا تنتظر صافرة الانهيار: قد يبدأ الانهيار قبلها.",
+     "If ice starts to form: switch on the pitot heat, go back the way you came or go down to warmer air if the ground allows it, ask the controllers for help, and follow the icing checklist in the emergency section of your airplane's manual. Do not wait for the stall horn: the stall may begin before it sounds."
+    ],
+    [
+     "ماذا يحدث لسرعة انهيار السيسنا عند تراكم الجليد؟",
+     "What happens to the Cessna's stall speed as ice builds up?"
+    ],
+    [
+     "اعرض أنبوب بيتو وفتحات الزجاج على الطائرة",
+     "Show the pitot tube and the windshield outlets on the aircraft"
+    ]
+   ],
+   "pat": [
+    [
+     "سرعة الانهيار {0} KCAS",
+     "Stall speed {0} KCAS"
+    ],
+    [
+     "خسارة الرفع {0} %",
+     "Lift lost {0} %"
+    ],
+    [
+     "سماكة الجليد {0} mm",
+     "Ice {0} mm thick"
+    ]
+   ],
+   "old": [
+    "الجليد الخشن على الحافة الأمامية يفسد انسياب الهواء قبل أن يبلغ سماكة كبيرة، فتهبط C_Lmax بشدة وتزداد سرعة الانهيار. لهذا تُحمى الأجنحة بالتسخين أو الأغطية المتمددة ويُمنع الطيران في الجليد الشديد دون حماية، ويجب أن تتجاوز السرعة الانهيار بهامش أكبر.",
+    "معادلة الخسارة تجريبية تقريبية مبنية على سلوك الجليد الخشن على الحافة الأمامية؛ أثر الجليد الفعلي يعتمد على شكله وعلى المقطع.",
+    "الطيران في ظروف الجليد يتطلب نظام حماية يعمل بإجراء، ومراقبة أجهزة كشف الجليد.",
+    "ماذا يحدث لسرعة الانهيار عند تراكم الجليد؟"
+   ]
+  },
+  "nav:22": {
+   "en": [
+    [
+     "ثلاثة أعمدة لارتفاع المطار والارتفاع الضغطي والارتفاع الكثافي في يوم حار، والسيسنا فوق العمود الثالث، ومنحنى الارتفاع الكثافي مع الحرارة",
+     "Three columns for the airport's height, the pressure altitude and the density altitude on a hot day, with the Cessna above the third column, and a curve of density altitude with temperature"
+    ],
+    [
+     "الأداء كله مرتبط بالكثافة، فمطار منخفض في يوم حار جداً يتصرف كأنه مطار مرتفع كثيراً: تنقص قدرة المحرك ودفع المروحة، ويزداد طول الجري، وتنقص سرعة الصعود. ولذلك يحسب الطيار DA قبل الإقلاع في الصيف الحار.",
+     "All performance depends on density, so a low airport on a very hot day behaves like a much higher one: the engine's power and the propeller's thrust fall, the ground roll grows and the rate of climb falls. That is why the pilot works out DA before taking off in a hot summer."
+    ],
+    [
+     "مثال السيسنا: مطار ارتفاعه 1,500 قدم، وQNH يساوي 1006، والحرارة 38 °C. الارتفاع الضغطي نحو 1,700 قدم، والكثافي نحو 4,800. يعطي المحرك نحو 85% من قدرته (تقدير)، وأقصى صعود من جدول الدليل بالوزن الأقصى نحو 580 قدماً في الدقيقة، بدل 730 عند سطح البحر في يوم قياسي.",
+     "Cessna example: an airport at 1,500 feet, a QNH of 1006 and a temperature of 38 °C. The pressure altitude is about 1,700 feet and the density altitude about 4,800. The engine gives about 85% of its power (an estimate), and the best climb in the manual's table at maximum weight is about 580 feet per minute, instead of 730 at sea level on a standard day."
+    ],
+    [
+     "هواء أكثف من سطح البحر",
+     "Denser than at sea level"
+    ],
+    [
+     "كثافي",
+     "Density"
+    ],
+    [
+     "ضغطي",
+     "Pressure"
+    ],
+    [
+     "أعلى من سقف السيسنا: لا تقلع",
+     "Above the Cessna's ceiling: no take-off"
+    ],
+    [
+     "خارج جدول الصعود في الدليل",
+     "Outside the manual's climb table"
+    ],
+    [
+     "قدرة المحرك (تقدير)",
+     "Engine power (estimate)"
+    ],
+    [
+     "زيادة السرعة الحقيقية لنفس المؤشرة",
+     "Rise in true airspeed for the same indicated"
+    ],
+    [
+     "أقصى صعود من الجدول",
+     "Best climb from the table"
+    ],
+    [
+     "خارج الجدول",
+     "Outside the table"
+    ],
+    [
+     "قدرة المحرك هنا تقدير مبسط لمحرك بلا شاحن توربيني. أما الصعود فمن جدول الدليل: الوزن الأقصى، قلابات مرفوعة، خانق كامل، وبين الأرقام المطبوعة يحسب المختبر بالتناسب.",
+     "The engine power here is a simplified estimate for an engine without a turbocharger. The climb is from the manual's table: maximum weight, flaps up, full throttle; between the printed figures the lab works in proportion."
+    ],
+    [
+     "آخر عمود في الجدول 40 °C. في يوم أحر لا يعطيك الدليل رقماً، فلا تخمّن: انتظر ساعة أبرد أو يوماً آخر.",
+     "The last column of the table is 40 °C. On a hotter day the manual gives you no figure, so do not guess: wait for a cooler hour or another day."
+    ],
+    [
+     "دحرجة الإقلاع تطول أيضاً. من جدول المدرج القصير عند سطح البحر (الوزن الأقصى، قلابات 10°، مدرج معبّد مستوٍ وجاف، بلا ريح): 860 قدماً عند 0 °C و1,150 قدماً عند 40 °C.",
+     "The take-off roll grows as well. From the short field table at sea level (maximum weight, flaps 10°, paved, level and dry runway, no wind): 860 feet at 0 °C and 1,150 feet at 40 °C."
+    ],
+    [
+     "سرعة الإقلاع والاقتراب المؤشرة لا تتغير مع الحرارة، لكن السرعة الحقيقية تزيد، فتطول الدحرجة في الإقلاع والهبوط.",
+     "The indicated take-off and approach speeds do not change with temperature, but the true speed rises, so both the take-off roll and the landing roll grow."
+    ],
+    [
+     "قبل إقلاع السيسنا في يوم حار جداً يكون الارتفاع الكثافي:",
+     "Before the Cessna takes off on a very hot day, the density altitude is:"
+    ],
+    [
+     "ماذا يعني DA عالٍ لإقلاع السيسنا؟",
+     "What does a high DA mean for the Cessna's take-off?"
+    ],
+    [
+     "الكثافة أقل، فتقل قدرة المحرك ودفع المروحة، وتحتاج سرعة حقيقية أكبر.",
+     "The density is lower, so the engine's power and the propeller's thrust fall, and it needs a higher true speed."
+    ]
+   ],
+   "pat": [
+    [
+     "كأن المطار على {0} ft",
+     "As if at {0} ft"
+    ],
+    [
+     "كثافة {0} % · قدرة ≈ {1} %",
+     "Density {0} % · power ≈ {1} %"
+    ],
+    [
+     "أقصى صعود {0} ft/min",
+     "Best climb {0} ft/min"
+    ]
+   ],
+   "old": [
+    "الأداء كله مرتبط بالكثافة، فمطار منخفض في يوم حار جداً يتصرف كأنه مطار مرتفع كثيراً: ينقص الدفع ويزداد طول الجري وتنقص سرعة الصعود. ولذلك يحسب الطيار DA قبل الإقلاع في الصيف الحار.",
+    "تقديرات الدفع التقريبية هنا تعتمد σ^0.8 وهي مبسطة.",
+    "في يوم حار جداً يكون الارتفاع الكثافي:",
+    "ماذا يعني DA عالٍ للإقلاع؟",
+    "الكثافة أقل فالدفع والرفع أقل.",
+    "PA ≈ h_مطار + 27 (1013.25 − QNH)"
+   ]
+  },
+  "nav:25": {
+   "en": [
+    [
+     "ساعتان لمدينتي الانطلاق والوصول بفرق التوقيت، والسيسنا تطير بينهما، ومنحنى وقت الوصول المحلي مع مدة الرحلة",
+     "Two clocks for the cities of departure and arrival with their time offsets, the Cessna flying between them, and a curve of the local arrival time with the length of the flight"
+    ],
+    [
+     "إن تجاوز الناتج 24 ساعة فالوصول في اليوم التالي، وإن نقص عن صفر ففي اليوم السابق (عبور خط التاريخ).",
+     "If the result is over 24 hours, you arrive the next day; if it is below zero, the day before (crossing the date line)."
+    ],
+    [
+     "مثال السيسنا: تقلع 15:30 من مدينة توقيتها UTC+3، وتطير 2.5 ساعة إلى مدينة توقيتها UTC+4. تصل 19:00 بتوقيت الوجهة، بينما ساعة يدك على توقيت المنطلق تقول 18:00. إذا كانت الشمس تغرب هناك 18:30 فأنت تهبط بعد الغروب.",
+     "Cessna example: it takes off at 15:30 from a city on UTC+3 and flies 2.5 hours to a city on UTC+4. It arrives at 19:00 by the destination's time, while your watch, still on the departure time, says 18:00. If the sun sets there at 18:30, you are landing after sunset."
+    ],
+    [
+     "رحلة إلى الشرق",
+     "Flight to the east"
+    ],
+    [
+     "رحلة إلى الغرب",
+     "Flight to the west"
+    ],
+    [
+     "وصول بعد منتصف الليل",
+     "Arrival after midnight"
+    ],
+    [
+     "نفس اليوم",
+     "same day"
+    ],
+    [
+     "اليوم التالي",
+     "next day"
+    ],
+    [
+     "اليوم السابق",
+     "the day before"
+    ],
+    [
+     "بعد يومين",
+     "two days later"
+    ],
+    [
+     "قبل يومين",
+     "two days before"
+    ],
+    [
+     "رحلة طويلة: خطط للتزود بالوقود",
+     "Long flight: plan a fuel stop"
+    ],
+    [
+     "فرق الساعتين المحليتين ليس زمن الرحلة",
+     "Clock change is not flight time"
+    ],
+    [
+     "فرق الساعتين المحليتين",
+     "Difference of the two local clocks"
+    ],
+    [
+     "زمن الرحلة الحقيقي",
+     "Real flight time"
+    ],
+    [
+     "احسب الوقود من زمن الرحلة، أي من الفرق بين الوقتين بـ UTC، لا من فرق الساعتين المحليتين. في الرحلة إلى الغرب تقلع 09:00 وتصل 10:30 بالساعات المحلية، فتبدو ساعة ونصفاً، لكن المحرك اشتغل 2.5 ساعة.",
+     "Work out the fuel from the flight time, that is from the difference between the two times in UTC, not from the two local clocks. On the flight to the west you leave at 09:00 and arrive at 10:30 by the local clocks, which looks like an hour and a half, but the engine ran for 2.5 hours."
+    ],
+    [
+     "تبقى السيسنا في الجو نحو 4.3 ساعات عند قدرة 75% على ارتفاع 8,500 قدم وبخزانين مملوءين، مع احتياطي 45 دقيقة (رقم تقريبي للتعلم). رحلة أطول من ذلك تحتاج قدرة أقل أو هبوطاً للتزود بالوقود. الخط الأحمر في المنحنى يبيّن هذا الحد.",
+     "The Cessna stays in the air for about 4.3 hours at 75% power at 8,500 feet with full tanks and a 45 minute reserve (an approximate figure for learning). A longer flight needs less power or a stop for fuel. The red line on the graph marks this limit."
+    ],
+    [
+     "يعتمد الطيران على UTC لتجنب اللبس في الأيام والمواعيد: تقارير الطقس للمطارات مثلاً أوقاتها بـ UTC وبجانبها الحرف Z.",
+     "Aviation uses UTC to avoid confusion over days and times: airport weather reports, for example, give their times in UTC with the letter Z."
+    ],
+    [
+     "تقلع السيسنا 15:30 محلياً من مدينة بفرق UTC+3، وتطير 2.5 ساعة إلى مدينة بفرق UTC+4. وقت الوصول المحلي:",
+     "The Cessna takes off at 15:30 local time from a city on UTC+3 and flies 2.5 hours to a city on UTC+4. The local arrival time is:"
+    ],
+    [
+     "15.5 − 3 + 2.5 + 4 = 19، أي 19:00.",
+     "15.5 − 3 + 2.5 + 4 = 19, that is 19:00."
+    ]
+   ],
+   "pat": [
+    [
+     "الوصول: نفس اليوم",
+     "Arrival: same day"
+    ],
+    [
+     "الوصول: اليوم التالي",
+     "Arrival: next day"
+    ],
+    [
+     "الوصول: اليوم السابق",
+     "Arrival: the day before"
+    ],
+    [
+     "الوصول: بعد يومين",
+     "Arrival: two days later"
+    ],
+    [
+     "الوصول: قبل يومين",
+     "Arrival: two days before"
+    ]
+   ],
+   "old": [
+    "إن تجاوز الناتج 24 ساعة فالوصول في اليوم التالي، وإن نقص عن صفر ففي اليوم السابق (عبور خط التاريخ). تفيد هذه الحسابات في ترتيب الطاقم والصيانة، ومعرفة فرق الإيقاع البيولوجي: يحتاج الجسم نحو يوم لكل ساعة فرق.",
+    "تعتمد جداول الطيران على UTC لتجنب اللبس في الأيام والمواعيد.",
+    "طائرة تقلع 22:30 محلياً بفرق UTC+3، وتطير 9.75 ساعة إلى مدينة بفرق UTC−5. وقت الوصول المحلي:",
+    "00:15 في اليوم التالي",
+    "17:15 في اليوم نفسه",
+    "22:30 في اليوم نفسه",
+    "22.5 − 3 + 9.75 − 5 = 24.25 ساعة، أي 00:15 من اليوم التالي."
+   ]
+  },
+  "nav:26": {
+   "en": [
+    [
+     "ريح تعبر جبلاً فتتكون موجات في الهواء المستقر خلفه، والسيسنا في التيار الهابط خلف القمة، ومنحنى سرعة التيار الرأسي مع سرعة الريح",
+     "Wind crossing a mountain makes waves in the stable air behind it, with the Cessna in the downdraft behind the top, and a curve of the vertical current with wind speed"
+    ],
+    [
+     "سعة الموجة تكون أكبر حين يتوافق طول الموجة مع عرض الجبل (k a ≈ 1)، وسرعة التيار الرأسي تقارب w = N · A. تتراوح الموجات المتطورة بين تيار صاعد وهابط مئات الأقدام في الدقيقة أو أكثر، وتتكون تحتها دوارات (rotors) شديدة الاضطراب قرب الأرض. لذلك يُتجنب الطيران خلف الجبال في ريح قوية.",
+     "The wave is largest when its length suits the width of the mountain (k a ≈ 1), and the vertical current is about w = N · A. Developed waves swing between updrafts and downdrafts of hundreds of feet per minute or more, and very turbulent rotors form beneath them near the ground. That is why flight behind mountains in a strong wind is avoided."
+    ],
+    [
+     "مثال السيسنا: ريح 35 عقدة فوق جبل ارتفاعه نحو 3,900 قدم. يحسب هذا المختبر تياراً هابطاً نحو 430 قدماً في الدقيقة خلف القمة، وأقصى صعود للسيسنا هناك بالوزن الأقصى نحو 600. فالتيار وحده يأكل أكثر من ثلثي صعودها، والتيار الحقيقي قد يكون أقوى بكثير.",
+     "Cessna example: a 35 knot wind over a mountain about 3,900 feet high. This lab works out a downdraft of about 430 feet per minute behind the top, and the Cessna's best climb there at maximum weight is about 600. So the current alone takes more than two thirds of its climb, and the real current may be much stronger."
+    ],
+    [
+     "جبل عالٍ وريح قوية",
+     "High mountain, strong wind"
+    ],
+    [
+     "دوّار",
+     "Rotor"
+    ],
+    [
+     "لا تعبر الجبل في هذه الريح",
+     "Do not cross in this wind"
+    ],
+    [
+     "ابقَ بعيداً عن الجهة الخلفية للجبل",
+     "Keep away from the lee side"
+    ],
+    [
+     "التيار الهابط ft/min",
+     "Downdraft ft/min"
+    ],
+    [
+     "صعود السيسنا",
+     "Cessna's climb"
+    ],
+    [
+     "أقصى صعود للسيسنا عند القمة",
+     "Cessna's best climb at the top's height"
+    ],
+    [
+     "شدة التيار الهابط",
+     "Downdraft strength"
+    ],
+    [
+     "أقوى من صعود السيسنا",
+     "Stronger than the Cessna's climb"
+    ],
+    [
+     "يأكل نصف صعودها أو أكثر",
+     "Takes half its climb or more"
+    ],
+    [
+     "أقل من نصف صعودها",
+     "Less than half its climb"
+    ],
+    [
+     "النموذج يقرب موجة جبلية ثابتة بمعامل رنين تجريبي؛ الأمواج الفعلية تتأثر بتغير الريح مع الارتفاع وبتضاريس معقدة. لا تستعمل أرقامه لتقرر أن الطيران آمن.",
+     "The model is close to a steady mountain wave with an empirical resonance factor; real waves change with the wind at each height and with complicated ground. Do not use its figures to decide that a flight is safe."
+    ],
+    [
+     "ينصح دليل الطيارين AIM من FAA بألا تطير طائرة خفيفة في الجبال إذا زادت الريح على ارتفاعك عن 35 ميلاً في الساعة (نحو 30 عقدة)، ويذكر أن تياراً هابطاً من 1,500 إلى 2,000 قدم في الدقيقة خلف الجبل ليس نادراً. هذا ضعف أقصى صعود للسيسنا عند سطح البحر (730) أو أكثر.",
+     "The FAA's Aeronautical Information Manual (AIM) advises against flying a light aircraft in the mountains when the wind at your height is over 35 miles per hour (about 30 knots), and says that a downdraft of 1,500 to 2,000 feet per minute behind a mountain is not uncommon. That is twice the Cessna's best climb at sea level (730) or more."
+    ],
+    [
+     "صعود السيسنا يضعف كلما ارتفع الجبل: من جدول الدليل بالوزن الأقصى نحو 730 قدماً في الدقيقة عند سطح البحر في يوم قياسي، ونحو 315 عند 10,000 قدم. وفي يوم حار أقل.",
+     "The Cessna's climb weakens as the mountain gets higher: from the manual's table at maximum weight, about 730 feet per minute at sea level on a standard day and about 315 at 10,000 feet. On a hot day it is less."
+    ],
+    [
+     "علامات الموجات: غيوم عدسية، ورياح سطحية متغيرة قرب المطارات الجبلية. إذا رأيتها فأجّل الرحلة أو اختر طريقاً بعيداً عن الجبل.",
+     "Signs of waves: lens-shaped clouds, and changing surface winds near mountain airports. If you see them, put the flight off or choose a route well away from the mountain."
+    ],
+    [
+     "السيسنا قرب الجبل، والريح صارت أقوى والجو ثابت. طول الموجة يصير:",
+     "The Cessna is near the mountain, the wind has grown stronger and the air is as stable as before. The wavelength becomes:"
+    ],
+    [
+     "λ ∝ U. وتذكّر: ريح أقوى خلف الجبل تعني أن تبتعد، لا أن تعبر.",
+     "λ ∝ U. And remember: a stronger wind behind a mountain means keep away, do not cross."
+    ]
+   ],
+   "pat": [
+    [
+     "تيار هابط ≈ {0} ft/min",
+     "Downdraft ≈ {0} ft/min"
+    ],
+    [
+     "أقصى صعود للسيسنا {0} ft/min",
+     "Cessna's best climb {0} ft/min"
+    ]
+   ],
+   "old": [
+    "سعة الموجة تكون أكبر حين يتوافق طول الموجة مع عرض الجبل (k a ≈ 1)، وسرعة التيار الرأسي تقارب w = N · A. تتراوح الموجات المتطورة بين تيار صاعد وهابط مئات الأقدام في الدقيقة، وتتكون تحتها دوارات (rotors) شديدة الاضطراب قرب الأرض. لذلك يُتجنب الطيران خلف الجبال في ريح قوية.",
+    "النموذج يقرب موجة جبلية ثابتة بمعامل رنين تجريبي؛ الأمواج الفعلية تتأثر بتغير الريح مع الارتفاع وبتضاريس معقدة.",
+    "علامات الموجات: غيوم عدسية، ورياح سطحية متغيرة قرب المطارات الجبلية.",
+    "ريح أقوى مع جو ثابت تجعل طول الموجة:"
    ]
   }
  }
