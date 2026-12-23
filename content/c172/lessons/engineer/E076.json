@@ -65,6 +65,38 @@
    "text_en": "Chapter Two of the Powerplant Handbook and Chapter Fourteen of the Airframe Handbook explain that fuel pumps on small engines are usually positive-displacement pumps: each cycle moves a fixed volume, as in the rotary vane pump, whose sliding vanes push fuel from the inlet to the outlet, or the diaphragm pump, in which a flexible diaphragm moves.\n\nA pump like this delivers more fuel than the engine needs most of the time, so if the outlet were closed the pressure would rise without limit. That is why it has a pressure relief valve that returns the excess to the inlet side so the pressure stays within its limits. The engine-driven pump also usually has a bypass valve that lets fuel coming from the auxiliary pump flow around it while it is stopped, as during priming before starting. The pump types used in the 172S and their pressures come from the parts catalog and the maintenance manual, not from this lesson."
   },
   {
+   "type": "motion",
+   "kind": "flow",
+   "scene": "vane_pump",
+   "caption": "داخل مضخة ريشية: التجاوز والضخ والتنفيس",
+   "caption_en": "Inside a vane pump: bypass, pumping and relief",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.24,
+     "text": "في التحضير المحرك واقف والمضخة الإضافية تعمل: يفتح الوقود صمام التجاوز ويمر حول المضخة المتوقفة.",
+     "text_en": "During priming the engine is stopped and the auxiliary pump runs: the fuel opens the bypass valve and flows around the stopped pump."
+    },
+    {
+     "at": 0.3,
+     "show": 0.5,
+     "text": "يدور المحرك وتُطفأ الإضافية: تحمل الريش المنزلقة حجماً محدداً من الوقود من المدخل إلى المخرج في كل دورة.",
+     "text_en": "The engine turns and the auxiliary pump is off: the sliding vanes carry a fixed volume of fuel from the inlet to the outlet in each turn."
+    },
+    {
+     "at": 0.55,
+     "show": 0.71,
+     "text": "المضخة تعطي أكثر مما يحتاجه المحرك، فيرفع الضغط صمام التنفيس ويعود الزائد إلى جهة المدخل.",
+     "text_en": "The pump delivers more than the engine needs, so the pressure lifts the relief valve and the excess returns to the inlet side."
+    },
+    {
+     "at": 0.79,
+     "text": "إن تعطلت مضخة المحرك تشغّل الإضافية بديلاً عنها، ويصل الوقود عبر صمام التجاوز.",
+     "text_en": "If the engine-driven pump fails, you turn on the auxiliary pump in its place, and the fuel gets through by the bypass valve."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "التحضير وخطر الإغراق",
    "heading_en": "Priming and the flooding hazard",

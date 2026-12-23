@@ -1,0 +1,39 @@
+// E077: the fuel/air control unit cut open, after figures 2-31 and 2-36 of the FAA Powerplant Handbook. The venturi's low pressure and the impact pressure pull the air diaphragm to the left and
+// the ball valve open; the fuel pressures on the fuel diaphragm push back. The metered fuel goes to the distribution valve, whose spring shuts all four lines at once at idle cutoff.
+import { cl, seg, lerp, alpha, mix, split, fit, z1, tags, path, line, poly, disc, box, spring, arrow, curve, at, fade, D2R } from "../draw.js";
+export default {
+  id: "fuel_servo", kind: "diagram", dur: 22,
+  labels: { "الخانق": "Throttle valve", "الفنتوري": "Venturi", "حجاب الهواء": "Air diaphragm", "الصمام الكروي": "Ball valve", "الخليط": "Mixture", "صمام التوزيع": "Distribution valve", "هواء": "Air", "من المضخة": "From the pump", "قوة الهواء": "Air force", "قوة الوقود": "Fuel force" },
+  facts: [],
+  draw(g, W, H, p, C, env) {
+    const wide = W / H > 1.35, [A, B] = split(W, H, wide ? 0.66 : 0.68), z = z1(W, H), T = tags(g, W, H, C, env), F = fit(A, 102, 69, 5), { P, s } = F, Q = (a) => a.map((v) => P(...v)), c = C.fuel, met = mix(c, C.ink, 0.45);
+    const thr = 0.28 + 0.72 * seg(p, 0.25, 0.42), cut = seg(p, 0.76, 0.82), stop = seg(p, 0.82, 0.95), air = thr * (1 - 0.94 * stop), bal = seg(p, 0.48, 0.55), k = (420 * Math.min(p, 0.9) + 900 * cl(p - 0.28, 0, 0.62) * seg(p, 0.28, 0.44)) * z, kf = Math.min(k, 804 * z), wall = mix(C.panel, C.struct, 0.55), fl = 1 - cut, m = 0.4 + 3.4 * air;
+    const flow = (pts, a, col, kk, w = 1.3 + 1.1 * thr, gap = 15, len = 0) => { if (a < 0.03) return; const q = path(Q(pts)), n = Math.max(1, Math.round(q.len / (gap * z))); for (let i = 0; i < n; i++) { const u = (i / n + kk / q.len) % 1; if (len) line(g, q.part(u, Math.min(1, u + len * z / q.len)), alpha(col, a), w * z); else { const v = q.at(u); disc(g, v.x, v.y, w * z, alpha(col, a)); } } }, tube = (pts, col, w = 2.6) => line(g, Q(pts), col, w * s, { cap: "butt" });
+    // the throttle body: air comes in at the bottom, speeds up in the venturi and passes the throttle valve
+    const L = [[63, 1], [63, 24], [69.5, 36], [69.5, 41], [64, 54], [61, 60]], Rr = L.map(([x, y]) => [156 - x, y]); poly(g, Q([...curve(L, 5), ...curve(Rr, 5).reverse()]), alpha(C.sys, 0.12 + 0.12 * air)); for (const e of [L, Rr]) line(g, Q(curve(e, 5)), wall, 3 * s);
+    for (const [i, x] of [68, 73, 78, 83, 88].entries()) { const n = 78 + (x - 78) * 0.55; flow(curve([[x, 66], [x, 57], [n, 40], [x, 24], [x, 3]], 5), (0.35 + 0.6 * thr) * (1 - stop), C.sys, k + i * 17, 2, 34, 8 + 14 * thr); }
+    const ta = lerp(12, 80, (thr - 0.28) / 0.72) * D2R, tv = [Math.cos(ta) * 13, Math.sin(ta) * 13]; line(g, Q([[78 - tv[0], 13 + tv[1]], [78 + tv[0], 13 - tv[1]]]), p > 0.24 && p < 0.46 ? C.accent : C.ink, 1.7 * s); disc(g, ...P(78, 13), 1.7 * s, C.ink);
+    // the two air lines over the top: venturi suction to the left chamber, impact pressure to the right of the air diaphragm
+    const suc = alpha(C.muted, 0.85), imp = C.sys; tube([[69, 38.5], [60.6, 38.5], [60.6, 3], [12, 3], [12, 16]], suc, 1.7); tube([[72, 55], [57, 55], [57, 8], [23.4, 8], [23.4, 16]], imp, 1.7); line(g, Q([[72, 54.4], [72, 58.6]]), imp, 1.7 * s);
+    // the regulator: four chambers
+    box(g, ...P(3, 13), 51 * s, 38 * s, 3 * s, wall, C.muted, 1.4); const ch = (a, b, f) => { const u = P(a, 16.5); g.fillStyle = f; g.fillRect(u[0], u[1], (b - a) * s, 31 * s); }; ch(6, 18, mix(C.bg, C.muted, 0.16)); ch(18, 28.6, mix(C.bg, C.sys, 0.3 + 0.22 * air)); ch(31.4, 41, mix(C.bg, c, 0.62)); ch(41, 50.6, mix(C.bg, c, 0.3 + 0.12 * (1 - thr)));
+    // fuel: from the pump to the inlet chamber, and through the mixture valve and the metering jet to the chamber with the ball
+    tube([[0, 60], [47, 60], [47, 46]], alpha(c, 0.55), 3); tube([[35, 60], [35, 46]], alpha(c, 0.55), 3); for (const d of [-1, 1]) poly(g, Q([[47 + d * 1.6, 51.5], [47 + d * 0.7, 53.2], [47 + d * 1.6, 55]]), C.ink); flow([[0, 60], [47, 60], [47, 46], [50, 32]], fl, met, kf);
+    const mx = P(41, 60), ma = cut * Math.PI / 2; disc(g, ...mx, 4.6 * s, wall, p > 0.725 ? C.accent : C.ink, 1.8); line(g, [[mx[0] - Math.cos(ma) * 3.4 * s, mx[1] - Math.sin(ma) * 3.4 * s], [mx[0] + Math.cos(ma) * 3.4 * s, mx[1] + Math.sin(ma) * 3.4 * s]], cut < 0.6 ? c : C.accent, 2.3 * s);
+    // the outlet, the ball on its stem, the two diaphragms
+    const out = wide ? [[50, 32], [54, 32], [54, 66.5], [(B[0] - F.ox) / s, 66.5]] : [[50, 32], [54, 32], [54, 69]]; line(g, Q([[50.6, 32], ...out.slice(1)]), alpha(met, 0.2 + 0.35 * fl), 3 * s, { cap: "butt" }); flow(out, fl, met, kf);
+    const dia = (x, col, hot) => line(g, Q(curve([[x, 16.5], [x - m * 0.35, 20], [x - m, 26], [x - m, 38], [x - m * 0.35, 44], [x, 47.5]], 5)), hot ? C.accent : col, 1.5 * s); line(g, Q([[17 - m, 32], [49.4 - m, 32]]), C.ink, 1.5 * s); dia(18.6, C.ink, p < 0.46); dia(41.6, C.ink, bal > 0.3 && p < 0.72);
+    poly(g, Q([[50.4, 26], [52, 26], [52, 30.4], [50.4, 29]]), C.ink); poly(g, Q([[50.4, 38], [52, 38], [52, 33.6], [50.4, 35]]), C.ink); disc(g, ...P(49.7 - m, 32), 2.3 * s, C.accent, C.ink, 1.2);
+    // the two forces on the stem
+    const fA = P(16.4 - m, 24), fB = P(38, 24); if (cut < 0.9) fade(g, 1 - cut, () => { arrow(g, fA[0] + 1 * s, fA[1], fA[0] + (1 - 3 - 5 * thr) * s, fA[1], C.accent, 3.2 * z, 9 * z); if (bal > 0.05) arrow(g, fB[0] - 5.4 * s, fB[1], fB[0] + (-4 + 6 * thr) * s * bal, fB[1], C.ink, 3.2 * z, 9 * z); });
+    // the distribution valve and the four nozzle lines, in its own units (on a phone turned over: the fuel then comes from above, straight down from the unit)
+    const Y = B[1] + B[3] * (wide ? 0.5 : 0.44), X = wide ? B[0] + B[2] * 0.5 : P(54, 0)[0], u = Math.min(B[2] / 52, B[3] / (wide ? 50 : 27)), dn = wide ? 1 : -1, D = Math.abs(P(0, wide ? 66.5 : 69)[1] - Y) / u, o = 2.8 * fl, on = p > 0.72 ? C.accent : C.ink, pale = alpha(met, 0.2 + 0.35 * fl);
+    at(X, Y, 0, () => { g.scale(u, u * dn); const inl = wide ? [[-B[2] / 2 / u, D], [0, D], [0, 3]] : [[0, D], [0, 3]], ny = wide ? 17 : 8, nx = wide ? 19 : 22, FL = (q, r) => { if (fl < 0.03) return; const w = path(q), n = Math.max(1, Math.round(w.len * u / (15 * z))); for (let i = 0; i < n; i++) { const v = w.at((i / n + kf / u / w.len) % 1); disc(g, v.x, v.y, r * z / u, alpha(met, fl)); } };
+      line(g, inl, pale, 3 * s / u, { cap: "butt" }); for (const a of [-1, 1]) for (const b of [-1, 1]) { const ln = [[a * 6, b * 1.2], [a * 12, b * 1.2], [a * 12, b * ny], [a * nx, b * ny]]; line(g, ln, pale, 1.1); FL(ln, 1.6); box(g, a * nx - 1.6, b * ny - 1.5, 3.2, 3, 0.4, C.struct, C.ink, 1 / u); if (fl > 0.03) for (let i = 0; i < 9; i++) { const t = (kf / 60 + i / 9) % 1; disc(g, a * (nx + 2 + t * 3.6), b * ny + (i % 3 - 1) * t * 1.8, 1.3 * z / u, alpha(met, fl * (1 - t))); } }
+      box(g, -6.5, -6.5, 13, 13, 2, wall, C.muted, 1.5 / u); g.fillStyle = mix(C.bg, c, 0.45); g.fillRect(-6.5, -2, 13, 4); g.fillRect(-2, 1, 4, 5.6); FL(inl, 2); spring(g, 0, -6, 0, 0.6 - o, 3, 2, on, 1.8 * z / u); g.fillStyle = on; g.fillRect(-4.8, 0.4 - o, 9.6, 1.6); }, g);
+    // names
+    T.keep([...P(66, 20), 24 * s, 30 * s]); T.keep([X - 6.5 * u, Y - 6.5 * u, 13 * u, 13 * u]); T("صمام التوزيع", X, Y - dn * 6.5 * u, { at: wide ? "tT" : "bB", d: 4, c: on });
+    if (p < 0.24) { T("الفنتوري", ...P(78, 38), { at: "c" }); T("هواء", ...P(88, 62), { at: "rbt", d: 4, c: C.sys }); T("حجاب الهواء", ...P(14, 47), { at: "b", d: 2, c: C.accent }); } else if (p < 0.47) { T("الخانق", ...P(78, 20), { at: "b", d: 3, c: C.accent }); T("قوة الهواء", ...P(14, 47), { at: "b", d: 2, c: C.accent }); T("الصمام الكروي", ...P(46, 42), { at: "c", c: C.ink }); } else if (p < 0.72) { T("قوة الهواء", ...P(12, 43), { at: "c", c: C.accent }); T("قوة الوقود", ...P(38, 43), { at: "c" }); } else T("الخليط", mx[0], mx[1] + 4.6 * s, { at: "bl", d: 2, c: C.accent });
+    if (p > 0.47) T("من المضخة", ...P(2, 56), { at: "r", d: 0, c: C.muted });
+  },
+};

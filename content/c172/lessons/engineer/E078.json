@@ -102,6 +102,43 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "nozzle_backflow",
+   "caption": "انسداد الفوهة وتنظيفها بهواء عكس التدفق",
+   "caption_en": "A clogged nozzle, and cleaning it with air against the flow",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تضبط الفتحة المعايَرة كمية الوقود، ويدخل الهواء من الثقوب ويمتزج به فيخرج رذاذاً ناعماً.",
+     "text_en": "The calibrated restrictor sets the amount of fuel; air enters through the holes and mixes with it, so it comes out as a fine spray."
+    },
+    {
+     "at": 0.23,
+     "show": 0.43,
+     "text": "تضيّق الرواسب الفتحة: يقل الوقود ويضعف الرذاذ، فترتفع حرارة عادم تلك الأسطوانة حين يكون الخليط على الجهة الغنية.",
+     "text_en": "Deposits narrow the restrictor: there is less fuel and a weaker spray, so that cylinder's exhaust temperature rises when the mixture is on the rich side."
+    },
+    {
+     "at": 0.46,
+     "show": 0.62,
+     "text": "تفك الفوهة وتنقعها في المذيب الذي يعتمده الصانع، ولا تدخل سلكاً في الفتحة أبداً.",
+     "text_en": "You remove the nozzle and soak it in the solvent the manufacturer approves, and you never push a wire into the orifice."
+    },
+    {
+     "at": 0.68,
+     "show": 0.775,
+     "text": "تنفخ هواءً نظيفاً عكس اتجاه التدفق الطبيعي، فتخرج الرواسب من حيث دخلت.",
+     "text_en": "You blow clean air in the direction opposite to normal flow, so the deposits go out the way they came in."
+    },
+    {
+     "at": 0.85,
+     "text": "تعيد الفوهة إلى أسطوانتها نفسها، ثم تشغّل المحرك وتقارن حرارة العادم بما سجلته قبل العمل.",
+     "text_en": "You put the nozzle back in its own cylinder, then run the engine and compare the exhaust temperature with what you recorded before the work."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "فحص التدفق",
    "heading_en": "Flow check",

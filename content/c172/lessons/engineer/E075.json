@@ -85,6 +85,40 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "fuel_sampling",
+   "caption": "أين يختبئ الماء، وكيف تكشفه الكأس؟",
+   "caption_en": "Where the water hides, and how the cup reveals it",
+   "steps": [
+    {
+     "at": 0,
+     "text": "الماء أثقل من الوقود، فينزل قطرات ويستقر في أسفل الخزان فوق صمام التصريف.",
+     "text_en": "Water is heavier than fuel, so it goes down as droplets and settles at the bottom of the tank, above the drain valve."
+    },
+    {
+     "at": 0.23,
+     "text": "تضغط الكأس على الصمام فيخرج الماء أولاً. ارفعها أمام الضوء: طبقة ماء في الأسفل، وحد واضح، والوقود الأزرق فوقه.",
+     "text_en": "You press the cup against the valve and the water comes out first. Hold it up to the light: a layer of water at the bottom, a clear line, and the blue fuel above it."
+    },
+    {
+     "at": 0.46,
+     "text": "كرر من النقطة نفسها: في كل مرة ماء أقل، حتى تخرج عينة نظيفة تماماً.",
+     "text_en": "Repeat from the same point: less water each time, until a completely clean sample comes out."
+    },
+    {
+     "at": 0.68,
+     "text": "على أرض مائلة يتجمع الماء بعيداً عن الصمام، فتخرج العينة نظيفة والماء ما زال في الخزان.",
+     "text_en": "On sloping ground the water collects away from the valve, so the sample comes out clean while the water is still in the tank."
+    },
+    {
+     "at": 0.83,
+     "text": "أكمل بقية النقاط: الجناحين والخزان الاحتياطي والمصفاة. ماء في واحدة منها يعني أن تكرر من كل النقاط حتى تصفو.",
+     "text_en": "Go on to the remaining points: both wings, the reservoir tank and the strainer. Water in any of them means repeating from every point until they are clean."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "warn",
    "title": "اللون وحده لا يكفي",

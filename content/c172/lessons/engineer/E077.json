@@ -64,6 +64,35 @@
    "text_en": "In the system common on Lycoming horizontally opposed engines, all of the induction air passes through the throttle body inside the unit, which contains a venturi and small tubes facing the airflow. The difference between the impact air pressure and the low venturi pressure is a force that grows as more air enters, and it acts on a diaphragm inside the unit. The fuel force acts on another diaphragm: the difference between the fuel pressure before and after the metering jet. The two diaphragms balance each other through a ball valve that opens and closes, so the fuel pressure difference across the metering jet keeps following the amount of air. This is how fuel increases when air increases, without the pilot calculating anything.\n\nThe throttle moves the air valve, and the idle fuel valve is linked to it. The mixture control changes the flow area to the metering jet, leaning or enriching the mixture, and at the end of its travel is idle cutoff, which stops all fuel flow and is the normal way to shut down the engine. This is a description of the principle; the type of unit in the 172S and the details of its passages come from the parts catalog and its manufacturer's instructions."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "fuel_servo",
+   "caption": "الهواء يفتح الصمام والوقود يوازنه",
+   "caption_en": "The air opens the valve and the fuel balances it",
+   "steps": [
+    {
+     "at": 0,
+     "text": "يمر هواء السحب عبر الفنتوري فينخفض ضغطه هناك، والفرق بينه وبين ضغط الهواء المصطدم يعمل على حجاب الهواء.",
+     "text_en": "The induction air passes through the venturi, where its pressure drops; the difference between that and the impact air pressure acts on the air diaphragm."
+    },
+    {
+     "at": 0.24,
+     "text": "تفتح الخانق فيزيد الهواء ويكبر الفرق: يسحب الحجاب الصمام الكروي فيفتحه، فيمر وقود أكثر.",
+     "text_en": "You open the throttle, the airflow increases and the difference grows: the diaphragm pulls the ball valve open, and more fuel passes."
+    },
+    {
+     "at": 0.47,
+     "text": "فرق ضغط الوقود قبل فتحة القياس وبعدها يدفع الحجاب الثاني بالعكس، فيتوازن الصمام ويتبع الوقود كمية الهواء.",
+     "text_en": "The difference in fuel pressure before and after the metering jet pushes the second diaphragm the opposite way, so the valve balances and the fuel follows the amount of air."
+    },
+    {
+     "at": 0.72,
+     "text": "تسحب الخليط إلى قطع الخمول: يتوقف الوقود، ويغلق نابض صمام التوزيع خطوط الفوهات الأربع معاً.",
+     "text_en": "You pull the mixture to idle cutoff: the fuel stops, and the spring in the distribution valve closes all four nozzle lines at once."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "صمام التوزيع",
    "heading_en": "The distribution valve",

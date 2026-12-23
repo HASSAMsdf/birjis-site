@@ -69,6 +69,45 @@
    "text_en": "What if the filter is blocked by ice, snow or a plastic bag? The air box has an alternate air door. It stays closed in normal operation; if the filter becomes blocked, the engine's suction behind it increases and opens the door, so air enters from inside the engine cowling. The Information Manual states that when the door opens, full-throttle power drops by about {{fact:induction.alt_air_power_loss}}, because this air is warmer and less dense and does not benefit from the ram air effect at the inlet.\n\nInjection prevents carburetor ice, but it does not prevent impact ice, which builds up on the inlet and the filter in cold precipitation, as the PHAK explains. The alternate air door is what keeps the engine breathing then. And because the air that comes in through it is unfiltered, a door that does not close tightly lets dust in on every ground run."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "alternate_air",
+   "caption": "المرشح ينسد فيفتح الباب البديل",
+   "caption_en": "The filter is blocked and the alternate door opens",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.21,
+     "text": "الهواء يمر في المرشح ثم الصندوق ثم وحدة الوقود والهواء، والغبار يبقى على وجه المرشح.",
+     "text_en": "Air passes through the filter, the box and the fuel/air unit, and the dust stays on the face of the filter."
+    },
+    {
+     "at": 0.26,
+     "show": 0.4,
+     "text": "يغطي الجليد المرشح فينقطع الهواء وتهبط القدرة، ويزداد شفط المحرك خلفه.",
+     "text_en": "Ice covers the filter and cuts off the air. The power falls, and the engine's suction behind the filter increases."
+    },
+    {
+     "at": 0.43,
+     "show": 0.6,
+     "text": "يفتح الشفط الباب البديل إلى الداخل، فيدخل هواء دافئ من تحت الغطاء وتعود القدرة، لكنها أقل بنحو {{fact:induction.alt_air_power_loss}} بكامل الخانق.",
+     "text_en": "The suction pulls the alternate door open inwards. Warm air from under the cowling comes in and the power returns, but at full throttle it is lower by about {{fact:induction.alt_air_power_loss}}."
+    },
+    {
+     "at": 0.66,
+     "show": 0.88,
+     "text": "زال الجليد والمرشح نظيف، لكن الباب لا يُحكم الغلق: يدخل منه الغبار في كل تشغيل أرضي.",
+     "text_en": "The ice is gone and the filter is clean, but the door does not close tightly: dust comes in through it on every ground run."
+    },
+    {
+     "at": 0.91,
+     "show": 1,
+     "text": "تجد الغبار خلف المرشح فتعرف. الباب السليم يعود ويُغلق بإحكام على مانعه.",
+     "text_en": "Dust behind the filter tells you. A sound door returns and closes tightly against its seal."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: الخانق ودورات المحرك في شريط المؤشرات",
    "label_en": "Show in the cockpit: the throttle and engine RPM on the indication strip",
