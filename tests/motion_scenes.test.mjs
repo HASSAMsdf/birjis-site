@@ -6,7 +6,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."), T
 const C = { bg: "#09090B", panel: "#111114", ink: "#FAFAFA", muted: "#A1A1AA", line: "#27272A", accent: "#FFB23E", power: "#F0705F", caution: "#E0A642", fuel: "#5FA4EA", hyd: "#52C28A", ctrl: "#5FA4EA", sys: "#3CC4C6", struct: "#8A8F98" };
 const FACTS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, "content/facts/c172s.json"), "utf8")).map((f) => [f.key, `${f.value} ${f.unit || ""}`]));
 // a canvas that writes down what is done to it
-function pad() { const ops = [], text = [], st = { font: "14px x" }; const g = new Proxy(st, { get(o, k) { if (k in o) return o[k]; if (k === "measureText") return (t) => ({ width: String(t).length * 7, actualBoundingBoxAscent: 9, actualBoundingBoxDescent: 3 });
+function pad() { const ops = [], text = [], st = { font: "14px x", globalAlpha: 1 }; const g = new Proxy(st, { get(o, k) { if (k in o) return o[k]; if (k === "measureText") return (t) => ({ width: String(t).length * 7, actualBoundingBoxAscent: 9, actualBoundingBoxDescent: 3 });
     if (k === "canvas") return { width: 700, height: 700 }; if (k === "createLinearGradient" || k === "createRadialGradient") return () => ({ addColorStop() {} });
     return (...a) => { for (const v of a) if (typeof v === "number" && !Number.isFinite(v)) throw new Error(`${String(k)}(${a})`); if (k === "fillText" || k === "strokeText") text.push(String(a[0])); ops.push([k, ...a.map((v) => (typeof v === "number" ? Math.round(v * 1e6) / 1e6 : String(v)))].join(" ")); }; },
   set(o, k, v) { if (typeof v === "number" && !Number.isFinite(v)) throw new Error(`${String(k)} = ${v}`); o[k] = v; ops.push(`${String(k)}=${v}`); return true; } }); return { g, ops, text }; }

@@ -46,13 +46,14 @@ const es2018 = (code) => { try { acorn.parse(code, { ecmaVersion: 2018, sourceTy
 const man = fs.readFileSync(path.join(ROOT, "src/manifest.txt"), "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
 const OTHER = ["src/js/000-visible~lessons.gen.js"];   // written and checked by tools/legacy/lesson_class.mjs (the first step of check.sh)
 const onDisk = fs.readdirSync(path.join(ROOT, "src/js")).filter((f) => f.endsWith(".gen.js")).map((f) => "src/js/" + f).filter((f) => !OTHER.includes(f)).sort();
-const files = Object.values(TARGETS).map((t) => t.file).sort();
+const files = Object.values(TARGETS).filter((t) => !t.module).map((t) => t.file).sort();
 ok(JSON.stringify(onDisk) === JSON.stringify(files), `every src/js/*.gen.js but the lesson classes' has a generator target, and every target's file exists (${files.join(", ")})`);
 const PAGE = path.join(ROOT, "dist/aircraft-atlas.html"), html = fs.existsSync(PAGE) ? fs.readFileSync(PAGE, "utf8") : "";
 const code = {};
 for (const [name, t] of Object.entries(TARGETS)) {
   const f = t.file, now = fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), "utf8") : ""; code[f] = now;
   ok(now && now === (await generate(name)), `${f}: fresh (equals a new build of --target ${name}; else run node tools/legacy/c172_gen.mjs)`);
+  if (t.module) continue;   // a module of site/v2 (the outlines the motions draw): no piece of the page
   const at = man.indexOf(f.replace(/^src\//, ""));
   ok(at >= 0 && man.lastIndexOf(f.replace(/^src\//, "")) === at && at < man.indexOf("js/190-p4s~start.js"), `${f}: listed once in src/manifest.txt, before the boot (190)`);
   ok(html.includes(now), `${f}: dist/aircraft-atlas.html holds it as it is now (else run ./build.sh)`);

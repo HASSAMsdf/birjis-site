@@ -68,6 +68,44 @@
    "text_en": "Keep the wing low during the flare and adjust the correction continuously: the wind may change near the ground, and the lower airspeed needs larger control movements for the same effect. The upwind main wheel touches first, then the other, then the nosewheel. What matters at the moment of touchdown: no sideways drift, and the airplane's longitudinal axis parallel to the runway.\n\nAfter touchdown do not let go of the control wheel: increase the deflection into the wind gradually as you slow down, until it reaches full travel, and keep the centerline with the pedals. Lower the nosewheel gently, and watch where your pedals are at the moment it touches, because they steer the nosewheel (lesson P026). Keep positioning the control wheel for the wind during the rollout (lesson P073)."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "crosswind_landing",
+   "caption": "هبوط والريح من اليسار",
+   "caption_en": "Landing with the wind from the left",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.24,
+     "text": "في الاقتراب يتجه الأنف نحو الريح بزاوية تصحيح، والمسار يبقى على امتداد المدرج.",
+     "text_en": "On the approach the nose points into the wind at a crab angle, and the track stays on the extended runway line."
+    },
+    {
+     "at": 0.3,
+     "show": 0.5,
+     "text": "قبل التسوية تخفض الجناح من جهة الريح، وتوازي المحور مع المدرج بالدواسة المعاكسة.",
+     "text_en": "Before the round out you lower the upwind wing and line the nose up with the runway using opposite rudder."
+    },
+    {
+     "at": 0.55,
+     "show": 0.65,
+     "text": "تلامس العجلة الرئيسية من جهة الريح أولاً، بلا انجراف جانبي.",
+     "text_en": "The upwind main wheel touches first, with no sideways drift."
+    },
+    {
+     "at": 0.68,
+     "show": 0.77,
+     "text": "ثم تنزل العجلة الرئيسية الأخرى، وبعدها عجلة الأنف بلطف.",
+     "text_en": "Then the other main wheel comes down, and after it the nosewheel, gently."
+    },
+    {
+     "at": 0.79,
+     "text": "مع التباطؤ تزيد انحراف الجنيح نحو الريح حتى آخره، وتحفظ خط الوسط بالدواستين.",
+     "text_en": "As you slow down you increase the aileron into the wind to its full travel, and keep the centerline with the pedals."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: الجنيحات ودفة الاتجاه والقلابات وجهاز الهبوط",
    "label_en": "Show on the airplane: the ailerons, the rudder, the flaps and the landing gear",

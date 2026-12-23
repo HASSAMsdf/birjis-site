@@ -16,7 +16,7 @@ export const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return `rgb(${x.
 const FA = '"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif', FM = '"IBM Plex Mono",ui-monospace,Consolas,monospace';
 const AR = /[\u0600-\u06FF]/;
 // a label. o: s size (11 at least), c colour, w weight, a align (canvas x: left | center | right), mono, bg a ground behind it, mw most width
-// (the text shrinks to it, never under 11 px). Latin inside an Arabic label keeps its own direction. Returns the box [x, y, w, h].
+// (the text shrinks to it, never under 11 px), dry true only measures. Latin inside an Arabic label keeps its own direction. Returns the box [x, y, w, h].
 export function label(g, t, x, y, o = {}) {
   t = String(t); const ar = AR.test(t), a = o.a || "center"; let s = Math.max(11, o.s || 13);
   const font = (z) => `${o.w || 500} ${z}px ${o.mono ? FM : FA}`;
@@ -24,6 +24,7 @@ export function label(g, t, x, y, o = {}) {
   const shown = ar ? t.replace(/[A-Za-z0-9][A-Za-z0-9 .,:/%°+\-–−]*/g, (m) => { const e = m.replace(/\s+$/, ""); return "\u2066" + e + "\u2069" + m.slice(e.length); }) : t;
   let w = g.measureText(shown).width; if (o.mw && w > o.mw) { s = Math.max(11, s * o.mw / w); g.font = font(s); w = g.measureText(shown).width; }
   const h = s * 1.5, x0 = a === "center" ? x - w / 2 : a === "right" ? x - w : x;
+  if (o.dry) { g.restore(); return [x0 - 5, y - h / 2, w + 10, h]; }   // only its box
   if (o.bg) { g.fillStyle = o.bg; rr(g, x0 - 5, y - h / 2, w + 10, h, 5); g.fill(); }
   g.fillStyle = o.c || "#888"; g.fillText(shown, x, y + s * 0.04); g.restore();
   return [x0 - 5, y - h / 2, w + 10, h];

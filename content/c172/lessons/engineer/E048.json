@@ -42,6 +42,38 @@
    "text_en": "The two ailerons sit on the trailing edges of the wings, near the tips. When the pilot turns the wheel to the right, the right aileron rises and the left one goes down. The lowered aileron increases the camber of the airfoil and so increases lift on the left wing; the raised one reduces lift on the right wing, so the airplane rolls to the right about its longitudinal axis.\n\nThe sixth chapter of the Pilot's Handbook of Aeronautical Knowledge explains a side effect of this: the wing whose lift increases also produces more induced drag, so it lags back and turns the airplane's nose opposite to the direction of the turn. This is adverse yaw, and the pilot corrects it with the rudder to keep the flight coordinated."
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "aileron_roll",
+   "caption": "الجنيحان يتعاكسان فتميل الطائرة",
+   "caption_en": "The ailerons move opposite each other and the airplane rolls",
+   "steps": [
+    {
+     "at": 0,
+     "text": "تدير العجلة إلى اليمين: يرتفع الجنيح الأيمن وينزل الأيسر.",
+     "text_en": "You turn the wheel to the right: the right aileron rises and the left one goes down."
+    },
+    {
+     "at": 0.22,
+     "show": 0.46,
+     "text": "الجناح الذي نزل جنيحه يعطي رفعاً أكبر، فتميل الطائرة إلى اليمين.",
+     "text_en": "The wing whose aileron went down makes more lift, so the airplane rolls to the right."
+    },
+    {
+     "at": 0.5,
+     "show": 0.65,
+     "text": "تعيد العجلة إلى الوسط فيتساوى الرفع، ثم تعيد الجناحين إلى الاستواء.",
+     "text_en": "You bring the wheel back to the center and the lift evens out, then you level the wings."
+    },
+    {
+     "at": 0.67,
+     "show": 0.9,
+     "text": "تديرها إلى اليسار: ينعكس كل شيء، وتميل الطائرة إلى اليسار.",
+     "text_en": "You turn it to the left: everything is reversed, and the airplane rolls to the left."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "control_surfaces",
    "caption": "أسطح التحكم الرئيسية: الجنيحان للدوران حول المحور الطولي، ودفة الارتفاع للميل، ودفة الاتجاه للانعراج.",

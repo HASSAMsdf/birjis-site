@@ -55,6 +55,47 @@
    "caption_en": "The test is performed with the piston at top dead center at the end of the compression stroke, when both the intake and exhaust valves are closed."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "compression_test",
+   "caption": "الاختبار خطوة بخطوة: أين يذهب الهواء؟",
+   "caption_en": "The test step by step: where does the air go?",
+   "steps": [
+    {
+     "at": 0,
+     "text": "يصل المكبس إلى النقطة الميتة العليا في شوط الانضغاط، والصمامان مغلقان.",
+     "text_en": "The piston reaches top dead center on the compression stroke, with both valves closed."
+    },
+    {
+     "at": 0.2,
+     "text": "يدخل الهواء ببطء من ثقب شمعة الإشعال حتى يقرأ المقياس الأول {{fact:compression.test_pressure}}.",
+     "text_en": "Air enters slowly through the spark plug hole until the first gauge reads {{fact:compression.test_pressure}}."
+    },
+    {
+     "at": 0.4,
+     "text": "الأسطوانة المحكمة تحبس الهواء، فتتقارب القراءتان.",
+     "text_en": "A tight cylinder holds the air, so the two readings are close."
+    },
+    {
+     "at": 0.55,
+     "show": 0.66,
+     "text": "تسرب من صمام العادم: يهبط المقياس الثاني، ويُسمع الهواء عند أنبوب العادم.",
+     "text_en": "A leak at the exhaust valve: the second gauge drops, and the air is heard at the exhaust pipe."
+    },
+    {
+     "at": 0.71,
+     "show": 0.82,
+     "text": "تسرب من صمام السحب: يُسمع الهواء عند مدخل الهواء.",
+     "text_en": "A leak at the intake valve: the air is heard at the air inlet."
+    },
+    {
+     "at": 0.86,
+     "text": "تسرب حول الحلقات: ينزل الهواء إلى علبة المرفق، ويُسمع عند متنفسها.",
+     "text_en": "A leak past the rings: the air goes down into the crankcase and is heard at its breather."
+    }
+   ]
+  },
+  {
    "type": "steps",
    "title": "خطوات الاختبار باختصار",
    "title_en": "The test steps in brief",

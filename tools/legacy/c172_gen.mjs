@@ -139,9 +139,13 @@ async function iife(globalName, contents, plugins = []) {
 }
 const header = (target, from, what) => `/* ---------- Cessna 172: ${what} (GENERATED, do not edit) ----------\n   Made by tools/legacy/c172_gen.mjs --target ${target} from ${from}. After editing that, run: node tools/legacy/c172_gen.mjs\n   (check.sh runs it with --check; tests/c172_gen_test.mjs checks the result). */\n`;
 
+// the outlines of the aircraft (site/v2/motion/air172.js, made below from the 3D model) are already in the app's data: the bundle reads C7D.views instead of a second copy
+const airFromData = { name: "c7-air", setup(b) { b.onLoad({ filter: /site[\\/]v2[\\/]motion[\\/]air172\.js$/ }, () => ({ loader: "js", contents: 'export const VIEWS=(typeof C7D!=="undefined"&&C7D.views)||null;' })); } };
+const airCode = async () => { const V = views(JSON.parse(await modelPoints()), rd("content/catalog/parts.json").parts);
+  return header("air", "the v2 model", "the aircraft's outlines from the side (nose to the left, ground line gy) and from above (nose up) for the lessons' motions (site/v2/motion/draw.js)") + "export const VIEWS=" + JSON.stringify(V) + ";\n"; };
 // the lessons' motion player and its scenes (tools/SPEC.md): C7MO = {mount, mountAll, sweep, SCENES}. A 3D scene gets the app's own THREE (r128) as an argument
 const motionCode = async () => header("motion", "site/v2/motion (player.js, kit.js, scenes/)", "the lessons' motion player and its scenes (C7MO)")
-  + await iife("C7MO", 'export { mount, mountAll, sweep } from "./site/v2/motion/player.js"; export { SCENES } from "./site/v2/motion/scenes/index.js";', [viewerValues()]);
+  + await iife("C7MO", 'export { mount, mountAll, sweep } from "./site/v2/motion/player.js"; export { SCENES } from "./site/v2/motion/scenes/index.js";', [viewerValues(), airFromData]);
 const modelCode = async () => header("model", "site/v2/viewer/model.js", "the v2 model on the app's three r128 (prefix C7M)")
   + await iife("C7M", 'export { buildC172, SYS, CYL } from "./site/v2/viewer/model.js";', [r128, viewerValues()]);
 
@@ -759,6 +763,7 @@ export const TARGETS = {
   model: { file: "src/js/186g-x_c172_model.gen.js", build: modelCode },
   data: { file: "src/js/186h-x_c172_data.gen.js", build: dataCode },
   cockpit: { file: "src/js/186i-x_c172_ck.gen.js", build: cockpitCode, check: cockpitCheck },
+  air: { file: "site/v2/motion/air172.js", build: airCode, module: true /* read by site/v2, not a piece of the app's page */ },
   motion: { file: "src/js/186q-x_c172_motion.gen.js", build: motionCode },
   flight: { file: "src/js/161b-x_fly_c172.gen.js", build: flightCode },
 };
