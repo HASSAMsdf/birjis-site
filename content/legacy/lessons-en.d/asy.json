@@ -937,6 +937,338 @@
     "نظام الرجوع بسلك يضاعف الطول الفعال. في الهياكل المعدنية القديمة كان جسم الطائرة يستخدم كمسار رجوع، وهذا غير ممكن في الهياكل المركّبة.",
     "أحجام الأسلاك الفعلية تحددها جداول السعة الحرارية والتجميع في دليل الأسلاك المعتمد؛ هذا الدرس يوضح الفكرة فقط."
    ]
+  },
+  "asy:17": {
+   "en": [
+    [
+     "إذا تعطل المولّد في الجو تبقى الأجهزة على البطارية وحدها. بطارية السيسنا الرئيسية 24 فولت وسعتها 12.75 أمبير ساعة. كلما زاد التيار قلّ ما تعطيه البطارية فعلياً، وتقدّر ذلك معادلة بوكرت: t = H · (C / (I·H))ᵏ.",
+     "If the alternator fails in the air, the equipment is left on the battery alone. The Cessna's main battery is 24 volts with a capacity of 12.75 ampere-hours. The larger the current, the less the battery really gives, and Peukert's equation estimates it: t = H · (C / (I·H))ᵏ."
+    ],
+    [
+     "لهذا أول شيء تفعله هو تقليل الحمل: أطفئ كل ما لا تحتاجه، فيطول الزمن بنسبة أكبر من نسبة نقص التيار. والبرد يبطئ التفاعل الكيميائي فتنقص السعة المتاحة.",
+     "So the load has to come down early: switch off everything that you do not need, and the time grows by more than the current shrinks. Cold slows the chemical reaction, so less capacity is available."
+    ],
+    [
+     "سعة البطارية",
+     "Battery capacity"
+    ],
+    [
+     "لم تُطفئ شيئاً (مثال)",
+     "Nothing switched off (example)"
+    ],
+    [
+     "الضروري فقط (مثال)",
+     "Essentials only (example)"
+    ],
+    [
+     "الضروري فقط والبطارية باردة",
+     "Essentials only, cold battery"
+    ],
+    [
+     "إذا نزل التيار إلى النصف",
+     "If the current is halved"
+    ],
+    [
+     "الخط الأبيض: 30 دقيقة",
+     "White mark: 30 minutes"
+    ],
+    [
+     "السعة من دليل السيسنا. أما التيارات وأس بوكرت وعامل الحرارة فأرقام مثال: البطارية القديمة أو غير المشحونة تماماً تعطي أقل.",
+     "The capacity is from the Cessna's manual. The currents, the Peukert exponent and the temperature factor are example numbers: an old battery, or one that is not fully charged, gives less."
+    ],
+    [
+     "العلامة: يضيء LOW VOLTS حين ينزل الجهد تحت 24.5 فولت. جرّب إجراء إعادة المولّد مرة واحدة من القائمة، فإذا عاد الضوء فالمشكلة باقية: قلّل الحمل واهبط بأقرب وقت مناسب.",
+     "The sign: LOW VOLTS lights up when the voltage falls below 24.5 volts. Try the checklist steps that bring the alternator back once; if the light returns, the fault is still there: cut the load and land as soon as is practical."
+    ],
+    [
+     "في النسخة ذات الشاشات بطارية احتياطية منفصلة تغذي الأجهزة الضرورية 30 دقيقة على الأقل. هي غير الرقم المحسوب هنا، وعند 20 فولت لا يبقى فيها شيء يُذكر.",
+     "The version with screens has a separate standby battery that feeds the essential equipment for at least 30 minutes. It is not the figure computed here, and at 20 volts almost nothing is left in it."
+    ],
+    [
+     "وفّر من البطارية الرئيسية لآخر الرحلة: القلابات وضوء الهبوط يحتاجانها.",
+     "Save some of the main battery for the end of the flight: the flaps and the landing light need it."
+    ],
+    [
+     "اعرض البطارية الرئيسية على الطائرة",
+     "Show the main battery on the aircraft"
+    ]
+   ],
+   "old": [
+    "البطارية تعطي طاقتها عبر تفاعل كيميائي، وسعتها تُقاس بالأمبير ساعة عند معدل تفريغ مرجعي. كلما زاد التيار كثيراً عن المعدل المرجعي قلّ ما تعطيه فعلياً، وتقدّر ذلك معادلة بوكرت: t = H · (C / (I·H))ᵏ.",
+    "البرد يبطئ التفاعل فتنخفض السعة المتاحة. وبسبب ذلك تُحسب بطارية الطوارئ بحيث تغذي الأجهزة الأساسية مدة محددة (مثل 30 دقيقة) حتى في أسوأ الظروف المتوقعة.",
+    "معامل الحرارة تقريبي ويختلف بحسب نوع البطارية. البطاريات الليثيومية والنيكل–كادميوم تختلف في أسّ بوكرت وفي استجابتها للبرد.",
+    "الحمل المحسوب يشمل الأجهزة الأساسية فقط؛ إغلاق الأحمال غير الضرورية يطيل المدة كثيراً."
+   ]
+  },
+  "asy:18": {
+   "en": [
+    [
+     "مخطط كتلي من مولّد ثم مقوّم ثم بطارية إلى 28 فولت، وموجة الخرج المقوّمة مع التموّج بلا بطارية ومعها",
+     "A block diagram from an alternator to a rectifier to a battery and 28 volts, and the rectified output wave with its ripple without the battery and with it"
+    ],
+    [
+     "كل أجهزة السيسنا تعمل بتيار مستمر 28 فولت، لكن أي مولّد دوّار يصنع تياراً متناوباً. في الطائرات الكبيرة وحدة منفصلة اسمها TRU تخفض الجهد وتقوّمه. في السيسنا لا توجد TRU: ستة صمامات ثنائية (دايودات) داخل المولّد نفسه تقوّم الأطوار الثلاثة، فيخرج ست نبضات في كل دورة كهربائية.",
+     "All of the Cessna's equipment runs on 28 volts DC, but any rotating generator makes alternating current. In large aircraft a separate unit called a TRU lowers the voltage and rectifies it. The Cessna has no TRU: six diodes inside the alternator itself rectify the three phases, and six pulses come out in every electrical cycle."
+    ],
+    [
+     "المولّد يدور بحزام من المحرك، فتردده f يتبع دورات المحرك. الخرج المقوّم وحده يتموّج نحو 14% بين الذروة والقاع. البطارية موصولة على الخط نفسه فتملأ الفراغ بين النبضات، ويصير التموّج أصغر: ΔV ≈ I / (6 f · C).",
+     "A belt from the engine turns the alternator, so its frequency f follows the engine RPM. The rectified output alone ripples by about 14% between peak and trough. The battery is connected to the same line and fills the gaps between the pulses, so the ripple becomes smaller: ΔV ≈ I / (6 f · C)."
+    ],
+    [
+     "دورات المحرك",
+     "Engine RPM"
+    ],
+    [
+     "تنعيم البطارية (مكثف مكافئ)",
+     "Battery smoothing (as a capacitor)"
+    ],
+    [
+     "تطواف",
+     "Cruise"
+    ],
+    [
+     "المحرك على الهدوء",
+     "Engine at idle"
+    ],
+    [
+     "بلا بطارية (للمقارنة)",
+     "No battery (for comparison)"
+    ],
+    [
+     "بلا بطارية",
+     "Without battery"
+    ],
+    [
+     "مع البطارية",
+     "With battery"
+    ],
+    [
+     "تردد المولّد f",
+     "Alternator frequency f"
+    ],
+    [
+     "التموّج بلا بطارية",
+     "Ripple without battery"
+    ],
+    [
+     "التموّج الآن",
+     "Ripple now"
+    ],
+    [
+     "من قدرة المولّد 60 A",
+     "Of the alternator's 60 A"
+    ],
+    [
+     "V_dc ≈ 0.955 V_pk  (بلا بطارية)",
+     "V_dc ≈ 0.955 V_pk  (without battery)"
+    ],
+    [
+     "ΔV_بلا بطارية = V_pk (1 − cos 30°)",
+     "ΔV_no battery = V_pk (1 − cos 30°)"
+    ],
+    [
+     "ΔV ≈ I / (6 f C)",
+     "ΔV ≈ I / (6 f C)"
+    ],
+    [
+     "المولّد يعطي حتى 60 أمبير عند 28 فولت. أما عدد الأقطاب ونسبة البكرتين وتمثيل البطارية بمكثف فأرقام مثال، فلا تأخذ التردد رقماً لطائرتك.",
+     "The alternator gives up to 60 amperes at 28 volts. The number of poles, the pulley ratio and the battery treated as a capacitor are example values, so do not take the frequency as a figure for your aircraft."
+    ],
+    [
+     "المحاكاة مثالية: لا هبوط جهد في الدايودات، ومنظّم الجهد يثبّت المتوسط دائماً. في الحقيقة، والمحرك على دورات منخفضة مع حمل كبير، قد يضيء LOW VOLTS لأن المولّد لا يلحق.",
+     "The simulation is ideal: the diodes lose no voltage, and the voltage regulator always holds the average. In reality, with the engine at low RPM and a large load, LOW VOLTS may light up because the alternator cannot keep up."
+    ],
+    [
+     "الدايودات تتلف من الحرارة ومن عكس قطبي البطارية. دايود تالف يحذف نبضات فيكبر التموّج، وقد يُسمع صفيراً في السماعة يتغير مع دورات المحرك.",
+     "Diodes are damaged by heat and by connecting the battery the wrong way round. A failed diode takes pulses away, so the ripple grows, and it may be heard as a whine in the headset that changes with the engine RPM."
+    ],
+    [
+     "ماذا يحدث للتموّج إذا ارتفع تيار الحمل وبقيت البطارية نفسها؟",
+     "What happens to the ripple if the load current rises and the battery stays the same?"
+    ],
+    [
+     "اعرض المولّد على الطائرة",
+     "Show the alternator on the aircraft"
+    ]
+   ],
+   "old": [
+    "معظم أجهزة الطائرة الإلكترونية تحتاج تياراً مستمراً بجهد 28 V تقريباً، بينما المولّد يعطي 115/200 V متناوب. تخفض وحدة TRU الجهد بمحوّل ثم تقوّم الأطوار الثلاثة بستة صمامات، فيصير الخرج ست نبضات في كل دورة، وتردده 6 f.",
+    "الخرج المقوّم غير المرشّح له تموّج يقارب 14% بين الذروة والقاع. يضيف مكثف الخرج سحباً للتيار بين النبضات فيقل التموّج إلى ΔV ≈ I / (6 f · C). تموّج أقل يعني أجهزة أهدأ وبطاريات أطول عمراً.",
+    "المحاكاة مثالية: لا مقاومة محوّل ولا انخفاض صمام، والتحكم في الجهد غير مدرج. الغرض بيان أثر التردد والمكثف على التموّج.",
+    "في الطائرات الحقيقية تُقاس جودة التيار المستمر بتموّجه أيضاً، وتراقب الأنظمة ذلك حفاظاً على الأجهزة.",
+    "ماذا يحدث للتموّج إذا ارتفع تيار الحمل مع بقاء المكثف؟",
+    "ΔV_بلا مرشح = V_pk (1 − cos 30°)",
+    "ΔV_بمكثف ≈ I / (6 f C)"
+   ]
+  },
+  "asy:24": {
+   "en": [
+    [
+     "رئتان وسيسنا على سلّم ارتفاع، ومنحنى ضغط الأكسجين في الحويصلات مع الارتفاع للهواء العادي وللنسبة المختارة مع حد 12,000 قدم",
+     "Lungs and a Cessna on an altitude scale, and a curve of the oxygen pressure in the alveoli against altitude for ordinary air and for the chosen fraction, with the 12,000 ft limit"
+    ],
+    [
+     "نسبة الأكسجين في الهواء ثابتة (21%) في كل ارتفاع تصله السيسنا، لكن ضغطه الجزئي ينخفض مع الضغط الكلي، وهو ما يهم الجسم. ضغط الأكسجين في الحويصلات بالكيلوباسكال: P_A = F_O₂ (p − 6.3) − P_CO₂ / 0.8، حيث 6.3 ضغط بخار الماء، وP_CO₂ ضغط ثاني أكسيد الكربون في الحويصلات.",
+     "The oxygen fraction of the air is constant (21%) at every altitude the Cessna reaches, but its partial pressure falls with the total pressure, and that is what matters to the body. The oxygen pressure in the alveoli in kilopascals is P_A = F_O₂ (p − 6.3) − P_CO₂ / 0.8, where 6.3 is the pressure of water vapour and P_CO₂ is the pressure of carbon dioxide in the alveoli."
+    ],
+    [
+     "مقصورة السيسنا غير مضغوطة: ارتفاعك هو ارتفاع الطائرة نفسه. فوق 12,000 قدم يبدأ الحكم والذاكرة والانتباه بالضعف، وقد لا تشعر بذلك. رفع نسبة الأكسجين بقناع أو أنبوب أنفي محمول يعوّض نقص الضغط، فتصير كأنك على ارتفاع أقل.",
+     "The Cessna's cabin is not pressurised: your altitude is the altitude of the aircraft itself. Above 12,000 ft judgment, memory and alertness begin to weaken, and you may not feel it. A higher oxygen fraction from a portable mask or nasal tube makes up for the lost pressure, as if you were at a lower altitude."
+    ],
+    [
+     "مستوى البحر",
+     "Sea level"
+    ],
+    [
+     "سقف السيسنا، هواء عادي",
+     "Cessna ceiling, ordinary air"
+    ],
+    [
+     "سقف السيسنا، أكسجين محمول (مثال)",
+     "Cessna ceiling, portable oxygen (example)"
+    ],
+    [
+     "الأكسجين كافٍ",
+     "Enough oxygen"
+    ],
+    [
+     "الرؤية الليلية تضعف",
+     "Night vision weakens"
+    ],
+    [
+     "الحكم والذاكرة يضعفان",
+     "Judgment and memory weaken"
+    ],
+    [
+     "P_A kPa",
+     "P_A kPa"
+    ],
+    [
+     "مستوى البحر أو أفضل",
+     "Sea level or better"
+    ],
+    [
+     "P_CO₂ ≈ 5.3 kPa عند مستوى البحر، ويقل مع الارتفاع",
+     "P_CO₂ ≈ 5.3 kPa at sea level, and falls with altitude"
+    ],
+    [
+     "حد 12,000 ft ≈ 7.1 kPa",
+     "12,000 ft limit ≈ 7.1 kPa"
+    ],
+    [
+     "المعادلة تقريب شائع للحويصلات. الأرقام الفعلية تختلف من شخص إلى آخر، والتدخين والتعب يجعلان الأعراض تبدأ أبكر.",
+     "The equation is a common approximation for the alveoli. The real figures differ from person to person, and smoking and fatigue make the symptoms begin earlier."
+    ],
+    [
+     "دليل الطيارين الأمريكي AIM: الرؤية الليلية تضعف من 5,000 قدم، والحكم والذاكرة والانتباه بين 12,000 و15,000. وينصح بالأكسجين فوق 10,000 نهاراً و5,000 ليلاً.",
+     "The American pilots' manual AIM: night vision weakens from 5,000 ft, and judgment, memory and alertness between 12,000 and 15,000. It advises oxygen above 10,000 by day and 5,000 at night."
+    ],
+    [
+     "القاعدة الأمريكية: الطاقم يستعمل الأكسجين بعد 30 دقيقة بين 12,500 و14,000 قدم، وفوراً فوق 14,000. قواعد بلدك قد تختلف.",
+     "The American rule: the crew uses oxygen after 30 minutes between 12,500 and 14,000 ft, and at once above 14,000. The rules of your country may differ."
+    ],
+    [
+     "سقف السيسنا العملي 14,000 قدم، فهي تصل إلى هذه الارتفاعات. إذا شعرت بصداع أو نشوة أو بطء تفكير فانزل فوراً.",
+     "The Cessna's service ceiling is 14,000 ft, so it does reach these altitudes. If you feel a headache, euphoria or slow thinking, descend at once."
+    ],
+    [
+     "ما أثر قناع الأكسجين عند ارتفاع عالٍ؟",
+     "What does an oxygen mask do at a high altitude?"
+    ],
+    [
+     "نسبة الأكسجين F_O₂ تصير أكبر من 21%.",
+     "The oxygen fraction F_O₂ becomes larger than 21%."
+    ],
+    [
+     "اعرض الشاشات التي تقرأ منها الارتفاع",
+     "Show the screens where you read the altitude"
+    ]
+   ],
+   "old": [
+    "نسبة الأكسجين في الهواء ثابتة (21%) حتى ارتفاعات عالية، لكن ضغطه الجزئي ينخفض مع الضغط الكلي، وهو ما يهم الجسم. ضغط الأكسجين في الحويصلات: P_A = F_O₂ (p − 6.3) − P_CO₂ / 0.8 بالكيلوباسكال، حيث 6.3 ضغط بخار الماء، وP_CO₂ ضغط ثاني أكسيد الكربون في الحويصلات وهو نحو 5.3 عند مستوى البحر ويهبط إلى نحو 2.7 مع فرط التنفس على الارتفاع.",
+    "رفع نسبة الأكسجين بالقناع يعوّض نقص الضغط: عند 40000 قدم يعطي الأكسجين الكامل ضغطاً حويصلياً يعادل الهواء العادي على ارتفاع نحو 10000 قدم. وتحت 8 kPa تقريباً يبدأ نقص الأكسجة الخطير.",
+    "المعادلة تقريب شائع للحويصلات؛ القيم الفعلية تختلف بحسب التنفس والتأقلم. فوق نحو 40000 قدم لا يكفي الأكسجين الكامل بلا ضغط إضافي في القناع.",
+    "الأكسجين المخزّن محدود زمنياً، فهو لتغطية الهبوط وليس للبقاء على ارتفاع.",
+    "ما أثر قناع الأكسجين الكامل عند ارتفاع عالٍ؟",
+    "F_O₂ تقترب من 1.",
+    "P_CO₂ ≈ 5.3 → 2.7 kPa بفرط التنفس",
+    "نقص الأكسجة تقريباً عند P_A < 8 kPa"
+   ]
+  },
+  "asy:26": {
+   "en": [
+    [
+     "مقصورة السيسنا من الجنب وفيها مطفأة يد بين المقعدين، ومنحنى تركيز عامل الإطفاء يتناقص مع الزمن مقابل التركيز اللازم",
+     "The Cessna's cabin from the side with a hand extinguisher between the seats, and a curve of the agent concentration falling with time against the required concentration"
+    ],
+    [
+     "في السيسنا مطفأة يد واحدة على الأرضية بين المقعدين الأماميين. فيها غاز مسيّل (هالون 1211 في دليل النسخة ذات الشاشات). إذا أُفرغت في مقصورة صغيرة مغلقة صار تركيز الغاز عالياً: c₀ ≈ (m / ρ) / V، حيث ρ = p·M/(R·T) كثافة العامل كغاز.",
+     "The Cessna has one hand extinguisher on the floor between the front seats. It holds a liquefied gas (Halon 1211 in the manual of the version with screens). If it is emptied into a small closed cabin, the gas concentration becomes high: c₀ ≈ (m / ρ) / V, where ρ = p·M/(R·T) is the density of the agent as a gas."
+    ],
+    [
+     "بعدها يتناقص التركيز مع تبديل الهواء: c(t) = c₀ e^(−λ t). وهنا مطلبان متعاكسان: والنار مشتعلة تريد هواءً قليلاً ليبقى العامل، فتغلق منافذ التهوية. وبعد أن تنطفئ تريد هواءً كثيراً، لأن الغازات الناتجة مؤذية، فتفتح التهوية فوراً.",
+     "After that the concentration falls as the air is exchanged: c(t) = c₀ e^(−λ t). Two needs pull in opposite directions here. While the fire burns you want little air, so that the agent stays, and you close the vents. Once it is out you want a lot of air, because the gases produced are harmful, and you open the ventilation at once."
+    ],
+    [
+     "حجم المقصورة",
+     "Cabin volume"
+    ],
+    [
+     "حرارة المقصورة",
+     "Cabin temperature"
+    ],
+    [
+     "المنافذ مغلقة",
+     "Vents closed"
+    ],
+    [
+     "تهوية بعد الإطفاء",
+     "Ventilation after the fire"
+    ],
+    [
+     "نصف المطفأة فقط",
+     "Only half the bottle"
+    ],
+    [
+     "زمن خروج 90% من الغاز",
+     "Time for 90% of the gas to leave"
+    ],
+    [
+     "لا يخرج",
+     "It does not leave"
+    ],
+    [
+     "كتلة العامل والتركيز اللازم ومعدل تبديل الهواء أرقام مثال، وحجم المقصورة 2.5 م³ محسوب تقريباً من أبعادها الداخلية. الحساب يفترض خلطاً كاملاً.",
+     "The mass of the agent, the required concentration and the air exchange rate are example numbers, and the cabin volume of 2.5 m³ is worked out roughly from its inside dimensions. The calculation assumes complete mixing."
+    ],
+    [
+     "مطفأة اليد لا تملأ المقصورة لتنجح: وجّه الغاز نحو قاعدة اللهب من حافته القريبة، وحرّك الفوهة بسرعة يميناً ويساراً. تفرغ في نحو 8 ثوانٍ، فلا تضيّعها.",
+     "A hand extinguisher does not work by filling the cabin: aim the gas at the base of the flames from their near edge, and move the nozzle quickly from side to side. It empties in about 8 seconds, so do not waste it."
+    ],
+    [
+     "تحذير الدليل: هوِّ المقصورة فوراً بعد نجاح الإطفاء، لتقليل الغازات الناتجة من تحلل العامل بالحرارة. تأكد أولاً أن النار انطفأت فعلاً.",
+     "The manual's warning: air the cabin at once after the fire has been put out, to reduce the gases that form when heat breaks the agent down. First make sure that the fire is really out."
+    ],
+    [
+     "قبل كل طيران: مؤشر المطفأة في القوس الأخضر ومسمار الأمان في مكانه. نوع العامل وكميته يختلفان من طائرة إلى أخرى: اقرأ لوحة المطفأة.",
+     "Before every flight: the extinguisher's gauge is in the green arc and the safety pin is in place. The type and amount of agent differ from one aircraft to another: read the extinguisher's placard."
+    ],
+    [
+     "لماذا تدخل حرارة المقصورة في حساب التركيز؟",
+     "Why does the cabin temperature enter the concentration?"
+    ],
+    [
+     "اعرض أدوات تهوية المقصورة على الطائرة",
+     "Show the cabin ventilation controls on the aircraft"
+    ]
+   ],
+   "old": [
+    "لإخماد حريق في حيّز مغلق نحقن عاملاً غازياً حتى يبلغ تركيزه حجماً معيّناً. التركيز الأولي c₀ ≈ (m / ρ_بخار) / V، حيث ρ_بخار = p·M/(R·T) كثافة العامل كغاز. يعتمد التركيز اللازم على الوقود والحيّز.",
+    "بعد الحقن يتسرب العامل مع تبديل الهواء في الحيّز: c(t) = c₀ e^(−λ t). لإبقاء النار مطفأة يلزم أن يبقى التركيز فوق الحد مدة كافية لتبريد الأسطح، ولهذا تُحسب كمية العامل بحيث تعطي تركيزاً يزيد عن اللازم بهامش، وتُستخدم ثانية احتياطية بمعدل أبطأ في بعض الأنظمة.",
+    "العامل المفترض غاز كتلته المولية 149 g/mol كمثال عام. أنواع العوامل وتركيزاتها تتبع المواصفة المعتمدة لكل منظومة.",
+    "التركيز يتجانس في الحيّز تدريجياً، أما الحساب هنا فيفترض خلطاً كاملاً.",
+    "لماذا يلزم التقدير عند حرارة الحيّز؟"
+   ]
   }
  }
 }

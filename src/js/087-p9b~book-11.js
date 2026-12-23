@@ -1,26 +1,31 @@
 /* ---------- Book 11: Jet Aircraft Systems (3/3): rectifiers, air systems, oxygen, evacuation, fire ---------- */
 /* ---- 19 ---- */
+/* the alternator's rating is 60 A at 28 V (elec.alternator), idle about 600 and the red line 2,700 RPM. Six pole pairs, a pulley ratio of 3 and the battery counted as a capacitor are example values: f = N × 3 / 60 × 6. The peak voltage is set in three passes so that the true mean is the regulated voltage */
 LK("asy",{
   ar:"محوّل التيار TRU: التقويم والتموّج", en:"Transformer rectifier unit and ripple",
-  alt:"مخطط كتلي من محوّل ثم مقوّم ثم مرشح إلى 28 فولت، وموجة الخرج المقوّمة مع التموّج قبل المرشح وبعده",
-  intro:["معظم أجهزة الطائرة الإلكترونية تحتاج تياراً مستمراً بجهد 28 V تقريباً، بينما المولّد يعطي 115/200 V متناوب. تخفض وحدة TRU الجهد بمحوّل ثم تقوّم الأطوار الثلاثة بستة صمامات، فيصير الخرج ست نبضات في كل دورة، وتردده 6 f.",
-         "الخرج المقوّم غير المرشّح له تموّج يقارب 14% بين الذروة والقاع. يضيف مكثف الخرج سحباً للتيار بين النبضات فيقل التموّج إلى ΔV ≈ I / (6 f · C). تموّج أقل يعني أجهزة أهدأ وبطاريات أطول عمراً."],
-  ctl:[{k:"f",ar:"تردد المولّد",min:300,max:800,step:10,v:400,f:v=>nf(v,0)+" Hz"},{k:"Iz",ar:"تيار الحمل",min:5,max:100,step:1,v:50,f:v=>nf(v,0)+" A"},{k:"Cm",ar:"مكثف المرشح",min:0,max:20,step:0.5,v:10,f:v=>nf(v,1)+" mF"},{k:"Vd",ar:"جهد الخرج المستهدف",min:24,max:30,step:0.5,v:28,f:v=>nf(v,1)+" V"}],
-  calc(st){ const fr=6*st.f, Vpk=st.Vd/0.955, T=1/st.f, dt=T/1200, N=Math.round(2.2*T/dt); st.rect=[]; st.filt=[]; let v=0; const C=st.Cm*1e-3; const e=t=>{ const a=((t*st.f*6)%1+1)%1; return Vpk*Math.cos((a-0.5)*Math.PI/3); };
-    for(let i=0;i<N;i++){ const t=i*dt, et=e(t); v=C>0?Math.max(et,v-st.Iz/C*dt):et; if(i%6===0){ st.rect.push([t*1000,et]); st.filt.push([t*1000,v]); } }
-    const last=st.filt.filter(p=>p[0]>T*1000*1.1), vs=last.map(p=>p[1]); st.vmax=Math.max(...vs); st.vmin=Math.min(...vs); st.rpp=st.vmax-st.vmin; st.mean=(st.vmax+st.vmin)/2; st.rpct=st.rpp/st.mean*100; st.fr=fr; st.Vpk=Vpk; st.Pd=st.Iz*st.mean; st.Vpp0=Vpk*(1-Math.cos(Math.PI/6)); },
-  scene(g,r,st,C){ const y=r.y+r.h*0.4, bw=r.w*0.2, bh=r.h*0.2, xs=[r.x+r.w*0.04,r.x+r.w*0.28,r.x+r.w*0.52,r.x+r.w*0.76], tx=["محوّل","مقوّم","مرشح","28 V"], cl=["struct","power","hyd","fuel"];
-    xs.forEach((x,i)=>{ kBox(g,x,y,bw,bh,mixC(C.panel,KC(cl[i],C),0.35),C,tx[i],{s:12}); if(i<3) larrow(g,x+bw,y+bh/2,xs[i+1],y+bh/2,C.muted,1.6,6); });
-    ltx(g,"115/200 V · "+nf(st.f,0)+" Hz",xs[0]+bw/2,y-14,{s:11,m:true}); ltx(g,"تموّج "+nf(st.rpct,1)+" %",xs[2]+bw/2,y+bh+18,{s:12,w:600,rtl:true,c:st.rpct>5?C.power:C.ink}); ltx(g,nf(st.mean,1)+" V · "+nf(st.Pd/1000,2)+" kW",xs[3]+bw/2,y+bh+18,{s:11,m:true});
-    const wy=r.y+r.h*0.78, ww=r.w*0.84, wx=r.x+r.w*0.08, hh=r.h*0.1; const ph=(st.t*0.6)%1; lline(g,[[wx,wy+hh],[wx+ww,wy+hh]],C.line,1);
-    lline(g,st.rect.map(p=>[wx+p[0]/(st.rect[st.rect.length-1][0])*ww,wy+hh-(p[1]/st.Vpk)*hh]),C.muted,1.2); lline(g,st.filt.map(p=>[wx+p[0]/(st.filt[st.filt.length-1][0])*ww,wy+hh-(p[1]/st.Vpk)*hh]),C.power,2); ldot(g,wx+ww*ph,wy+hh-(st.filt[Math.floor(ph*(st.filt.length-1))][1]/st.Vpk)*hh,3.5,C.ink); },
-  plot(st){ return {x:[0,st.rect[st.rect.length-1][0]],y:[0,st.Vpk*1.08],xl:"الزمن ms",yl:"الجهد V",lines:[{pts:st.rect,c:"muted",w:1.2},{pts:st.filt,c:"power",w:2.2}],leg:[{c:"muted",t:"قبل المرشح"},{c:"power",t:"بعد المرشح"}],hl:[{y:st.mean,c:"hyd",t:"المتوسط"}]}; },
-  ro(st){ return [["تردد التموّج 6 f",nf(st.fr,0)+" Hz"],["التموّج قبل المرشح",nf(st.Vpp0,2)+" V"],["التموّج بعد المرشح",nf(st.rpp,2)+" V"],["نسبة التموّج",nf(st.rpct,1)+" %"],["الجهد المتوسط",nf(st.mean,2)+" V"]]; },
-  eq:["V_dc ≈ 0.955 V_pk","ΔV_بلا مرشح = V_pk (1 − cos 30°)","ΔV_بمكثف ≈ I / (6 f C)"],
-  note:["المحاكاة مثالية: لا مقاومة محوّل ولا انخفاض صمام، والتحكم في الجهد غير مدرج. الغرض بيان أثر التردد والمكثف على التموّج.","في الطائرات الحقيقية تُقاس جودة التيار المستمر بتموّجه أيضاً، وتراقب الأنظمة ذلك حفاظاً على الأجهزة."],
+  alt:"مخطط كتلي من مولّد ثم مقوّم ثم بطارية إلى 28 فولت، وموجة الخرج المقوّمة مع التموّج بلا بطارية ومعها",
+  intro:["كل أجهزة السيسنا تعمل بتيار مستمر 28 فولت، لكن أي مولّد دوّار يصنع تياراً متناوباً. في الطائرات الكبيرة وحدة منفصلة اسمها TRU تخفض الجهد وتقوّمه. في السيسنا لا توجد TRU: ستة صمامات ثنائية (دايودات) داخل المولّد نفسه تقوّم الأطوار الثلاثة، فيخرج ست نبضات في كل دورة كهربائية.",
+         "المولّد يدور بحزام من المحرك، فتردده f يتبع دورات المحرك. الخرج المقوّم وحده يتموّج نحو 14% بين الذروة والقاع. البطارية موصولة على الخط نفسه فتملأ الفراغ بين النبضات، ويصير التموّج أصغر: ΔV ≈ I / (6 f · C)."],
+  ctl:[{k:"N",ar:"دورات المحرك",min:600,max:2700,step:50,v:2400,f:v=>nf(v,0)+" RPM"},{k:"Iz",ar:"تيار الحمل",min:5,max:60,step:1,v:30,f:v=>nf(v,0)+" A"},{k:"Cm",ar:"تنعيم البطارية (مكثف مكافئ)",min:0,max:20,step:0.5,v:10,f:v=>nf(v,1)+" mF"},{k:"Vd",ar:"جهد الخرج المستهدف",min:24,max:30,step:0.5,v:28,f:v=>nf(v,1)+" V"}],
+  pre:[{ar:"تطواف",set:{N:2400,Iz:30,Cm:10}},{ar:"المحرك على الهدوء",set:{N:600,Iz:30,Cm:10}},{ar:"بلا بطارية (للمقارنة)",set:{N:2400,Iz:30,Cm:0}}],
+  calc(st){ st.f=st.N*3/60*6; const f=st.f, T=1/f, dt=T/600, N=Math.round(3*T/dt), C=st.Cm*1e-3; let Vpk=st.Vd/0.955;
+    for(let q=0;q<3;q++){ st.rect=[]; st.filt=[]; let v=0, s=0, n=0, hi=0, lo=1e9; for(let i=0;i<N;i++){ const t=i*dt, a=(i/100)%1, et=Vpk*Math.cos((a-0.5)*Math.PI/3); v=C>0?Math.max(et,v-st.Iz/C*dt):et; if(i>=600){ s+=v; n++; hi=Math.max(hi,v); lo=Math.min(lo,v); } if(i>=600&&i%4===0){ st.rect.push([(t-T)*1000,et]); st.filt.push([(t-T)*1000,v]); } }
+      st.mean=s/n; st.vmax=hi; st.vmin=lo; st.Vpk=Vpk; if(q<2) Vpk*=st.Vd/st.mean; }
+    st.rpp=st.vmax-st.vmin; st.rpct=st.rpp/st.mean*100; st.fr=6*f; st.Pd=st.Iz*st.mean; st.Vpp0=st.Vpk*(1-Math.cos(Math.PI/6)); },
+  scene(g,r,st,C){ const y=r.y+r.h*0.16, bw=r.w*0.232, bh=r.h*0.15, xs=[0,0.256,0.512,0.768].map(q=>r.x+r.w*q), tx=["مولّد","مقوّم","بطارية",nf(st.Vd,0)+" V"], cl=["struct","power","hyd","fuel"], a=st.t*st.N/400;
+    xs.forEach((x,i)=>{ kBox(g,x,y,bw,bh,mixC(C.panel,KC(i===2&&!st.Cm?"muted":cl[i],C),i===2&&!st.Cm?0.12:0.35),C,tx[i],{s:i<3?9:11,tc:i===2&&!st.Cm?"muted":"ink"}); if(i<3) lline(g,[[x+bw,y+bh/2],[xs[i+1],y+bh/2]],C.ink,2); });
+    lline(g,[[xs[0]+bw/2-Math.cos(a)*9,y-12-Math.sin(a)*9],[xs[0]+bw/2+Math.cos(a)*9,y-12+Math.sin(a)*9]],C.struct,3); ldot(g,xs[0]+bw/2,y-12,2.4,C.ink);
+    ltx(g,"f = "+nf(st.f,0)+" Hz",xs[0],y+bh+16,{s:11,m:true,a:"left",c:C.muted}); ltx(g,nf(st.mean,1)+" V · "+nf(st.Pd/1000,2)+" kW",xs[3]+bw,y+bh+16,{s:11,m:true,a:"right",c:C.muted});
+    ltx(g,"تموّج "+nf(st.rpct,1)+" %",r.x+r.w*0.5,y+bh+42,{s:13,w:600,rtl:true,c:st.rpct>5?C.power:C.ink});
+    const wx=r.x, ww=r.w, wb=r.y+r.h*0.92, hh=r.h*0.24, v0=st.Vd-5, X=t=>wx+t/st.rect[st.rect.length-1][0]*ww, Y=v=>wb-clamp((v-v0)/8,0,1)*hh, ph=(st.t*0.25)%1, k=Math.floor(ph*(st.filt.length-1));
+    lline(g,[[wx,wb],[wx+ww,wb]],C.muted,1); lline(g,st.rect.map(p=>[X(p[0]),Y(p[1])]),C.muted,1.2); lline(g,st.filt.map(p=>[X(p[0]),Y(p[1])]),C.power,2.2); ldot(g,X(st.filt[k][0]),Y(st.filt[k][1]),3.5,C.ink); },
+  plot(st){ return {x:[0,st.rect[st.rect.length-1][0]],y:[st.Vd-8,st.Vd+12],xl:"الزمن ms",yl:"الجهد V",lines:[{pts:st.rect,c:"muted",w:1.2},{pts:st.filt,c:"power",w:2.2}],leg:[{c:"muted",t:"بلا بطارية"},{c:"power",t:"مع البطارية"},{c:"hyd",t:"المتوسط",dash:[4,4]}],hl:[{y:st.mean,c:"hyd"}]}; },
+  ro(st){ return [["تردد المولّد f",nf(st.f,0)+" Hz"],["تردد التموّج 6 f",nf(st.fr,0)+" Hz"],["التموّج بلا بطارية",nf(st.Vpp0,2)+" V"],["التموّج الآن",nf(st.rpp,2)+" V ("+nf(st.rpct,1)+" %)"],["الجهد المتوسط",nf(st.mean,2)+" V"],["من قدرة المولّد 60 A",nf(st.Iz/60*100,0)+" %"]]; },
+  eq:["V_dc ≈ 0.955 V_pk  (بلا بطارية)","ΔV_بلا بطارية = V_pk (1 − cos 30°)","ΔV ≈ I / (6 f C)"],
+  note:["المولّد يعطي حتى 60 أمبير عند 28 فولت. أما عدد الأقطاب ونسبة البكرتين وتمثيل البطارية بمكثف فأرقام مثال، فلا تأخذ التردد رقماً لطائرتك.","المحاكاة مثالية: لا هبوط جهد في الدايودات، ومنظّم الجهد يثبّت المتوسط دائماً. في الحقيقة، والمحرك على دورات منخفضة مع حمل كبير، قد يضيء LOW VOLTS لأن المولّد لا يلحق.","الدايودات تتلف من الحرارة ومن عكس قطبي البطارية. دايود تالف يحذف نبضات فيكبر التموّج، وقد يُسمع صفيراً في السماعة يتغير مع دورات المحرك."],
   quiz:[{q:"لماذا يكون تموّج مقوّم الأطوار الثلاثة أقل من الطور الواحد؟",o:["لأن نبضاته ست في الدورة وأقرب إلى القيمة العظمى","لأنه أسخن","لأن جهده أعلى"],a:0,why:"النبضات المتقاربة تترك هبوطاً أصغر بين كل نبضة والتي تليها."},
-        {q:"ماذا يحدث للتموّج إذا ارتفع تيار الحمل مع بقاء المكثف؟",o:["يزداد","يقل","لا يتغير"],a:0,why:"ΔV ≈ I/(6 f C)."}],
-  show:{ar:"اعرض محوّلات التيار",fn:()=>lrnSel("tru")},
+        {q:"ماذا يحدث للتموّج إذا ارتفع تيار الحمل وبقيت البطارية نفسها؟",o:["يزداد","يقل","لا يتغير"],a:0,why:"ΔV ≈ I/(6 f C)."}],
+  show:{ar:"اعرض المولّد على الطائرة",c7:["alternator_belt","battery"]},
   ref:"الموضوع: وحدات المحوّل المقوّم (Transformer Rectifier Units)."
 });
 /* ---- 20 ---- */
@@ -139,24 +144,28 @@ LK("asy",{
   ref:"الموضوع: فقدان ضغط المقصورة والنزول الطارئ (Rapid Decompression)."
 });
 /* ---- 25 ---- */
+/* 14,000 ft: the service ceiling (perf.ceiling). The states follow the FAA's AIM 8-1-2: night vision from 5,000 ft, judgment, memory and alertness from 12,000 ft. The equivalent altitude is the one at which ordinary air gives the same alveolar oxygen pressure */
 LK("asy",{
   ar:"الأكسجين: الضغط الجزئي والقناع", en:"Oxygen partial pressure and the mask",
-  alt:"رئتان ومنحنى ضغط الأكسجين في الحويصلات مع الارتفاع للهواء العادي وللقناع بأكسجين كامل مع حد الخطر",
-  intro:["نسبة الأكسجين في الهواء ثابتة (21%) حتى ارتفاعات عالية، لكن ضغطه الجزئي ينخفض مع الضغط الكلي، وهو ما يهم الجسم. ضغط الأكسجين في الحويصلات: P_A = F_O₂ (p − 6.3) − P_CO₂ / 0.8 بالكيلوباسكال، حيث 6.3 ضغط بخار الماء، وP_CO₂ ضغط ثاني أكسيد الكربون في الحويصلات وهو نحو 5.3 عند مستوى البحر ويهبط إلى نحو 2.7 مع فرط التنفس على الارتفاع.",
-         "رفع نسبة الأكسجين بالقناع يعوّض نقص الضغط: عند 40000 قدم يعطي الأكسجين الكامل ضغطاً حويصلياً يعادل الهواء العادي على ارتفاع نحو 10000 قدم. وتحت 8 kPa تقريباً يبدأ نقص الأكسجة الخطير."],
-  ctl:[{k:"ft",ar:"ارتفاع المقصورة",min:0,max:50000,step:500,v:30000,f:v=>nf(v,0)+" ft"},{k:"fo",ar:"نسبة الأكسجين المستنشق",min:21,max:100,step:1,v:21,f:v=>nf(v,0)+" %"}],
-  pre:[{ar:"هواء عادي",set:{fo:21}},{ar:"قناع طوارئ",set:{fo:100}}],
-  calc(st){ const FT=0.3048; st.PA=(h,f)=>{ const p=isa(h*FT).p/1000, pc=Math.max(2.7,5.3-2.6*h/25000); return f/100*(p-6.3)-pc/0.8; }; st.p=isa(st.ft*FT).p/1000; st.pa=st.PA(st.ft,st.fo); st.p0=st.PA(0,21); st.pct=st.pa/st.p0*100; st.eqa=kRoot(h=>st.PA(h,21)-st.pa,-2000,50000); st.ok=st.pa>=8; },
-  scene(g,r,st,C){ const cx=r.x+r.w*0.3, cy=r.y+r.h*0.46, s=Math.min(r.w*0.16,r.h*0.3), br=0.5+0.5*Math.sin(st.t*2.2); [-1,1].forEach(sg=>{ g.fillStyle=mixC(C.panel,st.ok?C.hyd:C.power,0.25+0.4*Math.min(1,st.pct/100)); g.beginPath(); g.ellipse(cx+sg*s*0.55,cy,s*(0.42+0.05*br),s*(0.7+0.07*br),sg*0.08,0,Math.PI*2); g.fill(); g.strokeStyle=C.ink; g.lineWidth=1.3; g.stroke(); });
-    lline(g,[[cx,cy-s*0.9],[cx,cy-s*0.2]],C.ink,3); ltx(g,"P_A = "+nf(st.pa,1)+" kPa",cx,cy+s*0.95,{s:13,w:700,m:true,c:st.ok?C.ink:C.power}); ltx(g,nf(st.pct,0)+" % من مستوى البحر",cx,cy+s*1.25,{s:11,rtl:true,c:C.muted});
-    ltx(g,"يكافئ هواء عادياً عند "+nf(Math.max(0,st.eqa),0)+" ft",r.x+r.w*0.5,r.y+r.h*0.08,{s:12,w:600,rtl:true}); kBar(g,r.x+r.w*0.1,r.y+r.h*0.88,r.w*0.8,10,st.pa/14,st.ok?"hyd":"power",C,"حد الخطر 8 kPa"); },
-  plot(st){ return {x:[0,50000],y:[-2,15],xl:"ارتفاع المقصورة ft",yl:"P_A kPa",curves:[{f:h=>st.PA(h,21),c:"muted"},{f:h=>st.PA(h,st.fo),c:"hyd"},{f:h=>st.PA(h,100),c:"power",dash:[5,4]}],leg:[{c:"muted",t:"هواء عادي"},{c:"hyd",t:"النسبة الحالية"},{c:"power",t:"100 %",dash:[5,4]}],hband:[{y0:-2,y1:8,c:"power",a:0.1}],dots:[{x:st.ft,y:st.pa,c:st.ok?"hyd":"power"}]}; },
-  ro(st){ return [["الضغط الكلي",nf(st.p,1)+" kPa"],["ضغط الأكسجين في الحويصلات",nf(st.pa,1)+" kPa"],["نسبة من مستوى البحر",nf(st.pct,0)+" %"],["الارتفاع المكافئ بالهواء",nf(Math.max(0,st.eqa),0)+" ft"],["الحالة",st.ok?"فوق حد الخطر":"نقص أكسجة خطير"]]; },
-  eq:["P_A = F_O₂ (p − 6.3) − P_CO₂ / 0.8   (kPa)","P_CO₂ ≈ 5.3 → 2.7 kPa بفرط التنفس","نقص الأكسجة تقريباً عند P_A < 8 kPa"],
-  note:["المعادلة تقريب شائع للحويصلات؛ القيم الفعلية تختلف بحسب التنفس والتأقلم. فوق نحو 40000 قدم لا يكفي الأكسجين الكامل بلا ضغط إضافي في القناع.","الأكسجين المخزّن محدود زمنياً، فهو لتغطية الهبوط وليس للبقاء على ارتفاع."],
+  alt:"رئتان وسيسنا على سلّم ارتفاع، ومنحنى ضغط الأكسجين في الحويصلات مع الارتفاع للهواء العادي وللنسبة المختارة مع حد 12,000 قدم",
+  intro:["نسبة الأكسجين في الهواء ثابتة (21%) في كل ارتفاع تصله السيسنا، لكن ضغطه الجزئي ينخفض مع الضغط الكلي، وهو ما يهم الجسم. ضغط الأكسجين في الحويصلات بالكيلوباسكال: P_A = F_O₂ (p − 6.3) − P_CO₂ / 0.8، حيث 6.3 ضغط بخار الماء، وP_CO₂ ضغط ثاني أكسيد الكربون في الحويصلات.",
+         "مقصورة السيسنا غير مضغوطة: ارتفاعك هو ارتفاع الطائرة نفسه. فوق 12,000 قدم يبدأ الحكم والذاكرة والانتباه بالضعف، وقد لا تشعر بذلك. رفع نسبة الأكسجين بقناع أو أنبوب أنفي محمول يعوّض نقص الضغط، فتصير كأنك على ارتفاع أقل."],
+  ctl:[{k:"ft",ar:"الارتفاع الضغطي",min:0,max:15000,step:500,v:10000,f:v=>nf(v,0)+" ft"},{k:"fo",ar:"نسبة الأكسجين المستنشق",min:21,max:60,step:1,v:21,f:v=>nf(v,0)+" %"}],
+  pre:[{ar:"مستوى البحر",set:{ft:0,fo:21}},{ar:"سقف السيسنا، هواء عادي",set:{ft:14000,fo:21}},{ar:"سقف السيسنا، أكسجين محمول (مثال)",set:{ft:14000,fo:35}}],
+  calc(st){ const FT=0.3048; st.PA=(h,f)=>{ const p=isa(h*FT).p/1000, pc=Math.max(2.7,5.3-2.6*h/25000); return f/100*(p-6.3)-pc/0.8; }; st.p=isa(st.ft*FT).p/1000; st.pa=st.PA(st.ft,st.fo); st.p0=st.PA(0,21); st.p12=st.PA(12000,21); st.pct=st.pa/st.p0*100; st.eqa=st.pa>=st.p0?0:kRoot(h=>st.PA(h,21)-st.pa,0,30000);
+    st.lv=st.eqa>=11950?2:st.eqa>4950?1:0; st.msg=["الأكسجين كافٍ","الرؤية الليلية تضعف","الحكم والذاكرة يضعفان"][st.lv]; },
+  scene(g,r,st,C){ const cx=r.x+r.w*0.27, cy=r.y+r.h*0.42, s=Math.min(r.w*0.17,r.h*0.27), br=0.5+0.5*Math.sin(st.t*(1.8+st.lv*0.5)), col=[C.hyd,C.fuel,C.power][st.lv]; [-1,1].forEach(sg=>{ g.fillStyle=mixC(C.panel,col,0.3+0.35*Math.min(1,st.pct/100)); g.beginPath(); g.ellipse(cx+sg*s*0.55,cy,s*(0.42+0.05*br),s*(0.7+0.07*br),sg*0.08,0,Math.PI*2); g.fill(); g.strokeStyle=C.ink; g.lineWidth=1.3; g.stroke(); });
+    lline(g,[[cx,cy-s*0.95],[cx,cy-s*0.2]],C.ink,3); if(st.fo>21) for(let i=0;i<4;i++){ const f=(st.t*0.6+i/4)%1; ldot(g,cx+(i%2?2.5:-2.5),cy-s*(1.25-f*0.9),2.2,C.ctrl,0.9*(1-f*0.5)); }
+    ltx(g,"P_A = "+nf(st.pa,1)+" kPa",cx,cy+s*1.08,{s:12,w:700,m:true,c:st.lv===2?C.power:C.ink}); ltx(g,nf(st.pct,0)+" % من مستوى البحر",cx,cy+s*1.08+18,{s:10,rtl:true,c:C.muted});
+    const ax=r.x+r.w*0.97, yb=r.y+r.h*0.78, yt=r.y+r.h*0.17, Y=h=>yb-(yb-yt)*h/15000; lline(g,[[ax,yb],[ax,yt]],C.muted,1.4); [0,5000,10000,15000].forEach(h=>lline(g,[[ax-5,Y(h)],[ax,Y(h)]],C.muted,1.4)); ltx(g,"15,000 ft",ax,yt-9,{s:9,m:true,a:"right",c:C.muted}); lline(g,[[ax-r.w*0.4,Y(12000)],[ax,Y(12000)]],C.power,1,[3,3]); lplane(g,ax-r.w*0.21,Y(st.ft)-3,r.w*0.3,0,C,{c7:1}); g.fillStyle=mixC(C.panel,C.hyd,0.5); g.fillRect(ax-r.w*0.4,yb+8,r.w*0.42,3);
+    ltx(g,st.eqa>0?"يكافئ هواء عادياً عند "+nf(st.eqa,0)+" ft":"مستوى البحر أو أفضل",r.x+r.w*0.5,r.y+r.h*0.02,{s:10.5,w:600,rtl:true}); ltx(g,st.msg,r.x+r.w*0.5,r.y+r.h*0.95,{s:12,w:600,rtl:true,c:col}); },
+  plot(st){ return {x:[0,15000],y:[0,Math.max(18,st.fo>21?st.PA(0,st.fo)*1.25:0)],xt:[0,5000,10000],xl:"الارتفاع ft",yl:"P_A kPa",curves:[{f:h=>st.PA(h,21),c:"muted"}].concat(st.fo>21?[{f:h=>st.PA(h,st.fo),c:"hyd"}]:[]),leg:[{c:"muted",t:"هواء عادي"},{c:"power",t:"12,000 ft",dash:[4,4]}].concat(st.fo>21?[{c:"hyd",t:"النسبة الحالية"}]:[]),hband:[{y0:0,y1:st.p12,c:"power",a:0.12}],hl:[{y:st.p12,c:"power"}],dots:[{x:st.ft,y:st.pa,c:["hyd","fuel","power"][st.lv]}]}; },
+  ro(st){ return [["الضغط الكلي",nf(st.p,1)+" kPa"],["ضغط الأكسجين في الحويصلات",nf(st.pa,1)+" kPa"],["نسبة من مستوى البحر",nf(st.pct,0)+" %"],["الارتفاع المكافئ بالهواء",st.eqa>0?nf(st.eqa,0)+" ft":"مستوى البحر أو أفضل"],["الحالة",st.msg]]; },
+  eq:["P_A = F_O₂ (p − 6.3) − P_CO₂ / 0.8   (kPa)","P_CO₂ ≈ 5.3 kPa عند مستوى البحر، ويقل مع الارتفاع","حد 12,000 ft ≈ 7.1 kPa"],
+  note:["المعادلة تقريب شائع للحويصلات. الأرقام الفعلية تختلف من شخص إلى آخر، والتدخين والتعب يجعلان الأعراض تبدأ أبكر.","دليل الطيارين الأمريكي AIM: الرؤية الليلية تضعف من 5,000 قدم، والحكم والذاكرة والانتباه بين 12,000 و15,000. وينصح بالأكسجين فوق 10,000 نهاراً و5,000 ليلاً.","القاعدة الأمريكية: الطاقم يستعمل الأكسجين بعد 30 دقيقة بين 12,500 و14,000 قدم، وفوراً فوق 14,000. قواعد بلدك قد تختلف.","سقف السيسنا العملي 14,000 قدم، فهي تصل إلى هذه الارتفاعات. إذا شعرت بصداع أو نشوة أو بطء تفكير فانزل فوراً."],
   quiz:[{q:"لماذا يقل الأكسجين الذي يستفيد منه الجسم رغم ثبات نسبة 21%؟",o:["لأن الضغط الكلي يهبط فيهبط الضغط الجزئي","لأن النسبة تتغير","لأن الحرارة ترتفع"],a:0,why:"الضغط الجزئي = النسبة × الضغط الكلي."},
-        {q:"ما أثر قناع الأكسجين الكامل عند ارتفاع عالٍ؟",o:["يرفع الضغط الجزئي للأكسجين","يخفض الضغط","لا أثر"],a:0,why:"F_O₂ تقترب من 1."}],
-  show:{ar:"اعرض أسطوانة أكسجين الطاقم",fn:()=>lrnSel("oxygen_crew")},
+        {q:"ما أثر قناع الأكسجين عند ارتفاع عالٍ؟",o:["يرفع الضغط الجزئي للأكسجين","يخفض الضغط","لا أثر"],a:0,why:"نسبة الأكسجين F_O₂ تصير أكبر من 21%."}],
+  show:{ar:"اعرض الشاشات التي تقرأ منها الارتفاع",c7:["g1000_displays_gi275"]},
   ref:"الموضوع: فسيولوجيا الطيران والأكسجين (Aviation Physiology)."
 });
 /* ---- 26 ---- */
@@ -182,23 +191,28 @@ LK("asy",{
   ref:"الموضوع: متطلبات الإخلاء الطارئ (Emergency Evacuation)."
 });
 /* ---- 27 ---- */
+/* 165.4 g/mol: Halon 1211 (CBrClF2), the agent named on page 7-71 of the NAV III manual; the bottle weighs 4.8 lb in all (equipment list 26-01-S). 2.5 m3 is computed from the cabin's inside dimensions (figure 6-6). The mass of agent, the air changes and the required 5 % are example values */
 LK("asy",{
   ar:"الإطفاء: تركيز العامل ومدة الاحتفاظ به", en:"Fire suppression: agent concentration and hold time",
-  alt:"حيّز شحن مغلق يُحقن فيه عامل إطفاء غازي ومنحنى تركيزه يتناقص مع الزمن مقابل التركيز اللازم",
-  intro:["لإخماد حريق في حيّز مغلق نحقن عاملاً غازياً حتى يبلغ تركيزه حجماً معيّناً. التركيز الأولي c₀ ≈ (m / ρ_بخار) / V، حيث ρ_بخار = p·M/(R·T) كثافة العامل كغاز. يعتمد التركيز اللازم على الوقود والحيّز.",
-         "بعد الحقن يتسرب العامل مع تبديل الهواء في الحيّز: c(t) = c₀ e^(−λ t). لإبقاء النار مطفأة يلزم أن يبقى التركيز فوق الحد مدة كافية لتبريد الأسطح، ولهذا تُحسب كمية العامل بحيث تعطي تركيزاً يزيد عن اللازم بهامش، وتُستخدم ثانية احتياطية بمعدل أبطأ في بعض الأنظمة."],
-  ctl:[{k:"m",ar:"كتلة العامل",min:1,max:40,step:0.5,v:22,f:v=>nf(v,1)+" kg"},{k:"Vv",ar:"حجم الحيّز",min:10,max:200,step:5,v:60,f:v=>nf(v,0)+" m³"},{k:"lam",ar:"معدل تبديل الهواء",min:0,max:6,step:0.1,v:0.3,f:v=>nf(v,1)+" /h"},{k:"cr",ar:"التركيز اللازم",min:2,max:8,step:0.1,v:5,f:v=>nf(v,1)+" %"},{k:"Tk",ar:"حرارة الحيّز",min:-20,max:60,step:1,v:20,f:v=>nf(v,0)+" °C"}],
-  calc(st){ const M=0.149, rho=101325*M/(8.314*(st.Tk+273.15)); st.c0=st.m/rho/st.Vv*100; st.cf=t=>st.c0*Math.exp(-st.lam*t/60); st.th=st.c0>st.cr?(st.lam>0?60*Math.log(st.c0/st.cr)/st.lam:Infinity):0; st.ok=st.c0>=st.cr; st.mn=st.cr/100*st.Vv*rho; },
-  scene(g,r,st,C){ const x0=r.x+r.w*0.08, w=r.w*0.84, y0=r.y+r.h*0.26, h=r.h*0.34, tm=(st.t*2.4)%60, c=st.cf(tm), f=clamp(c/Math.max(st.c0,1e-6),0,1); g.fillStyle=mixC(C.panel,C.struct,0.2); g.fillRect(x0,y0,w,h); g.strokeStyle=C.ink; g.lineWidth=1.4; g.strokeRect(x0,y0,w,h);
-    g.fillStyle=mixC(C.panel,c>=st.cr?C.hyd:C.power,0.1+0.55*f); g.fillRect(x0+2,y0+2,w-4,h-4); for(let i=0;i<30;i++){ const px=x0+((i*53+st.t*10)%w), py=y0+((i*31)%h); ldot(g,px,py,2+f*1.6,C.ink,0.15+0.5*f); }
-    kBox(g,x0+w*0.04,y0-30,28,24,mixC(C.panel,C.power,0.5),C,"",{}); ltx(g,"قارورة "+nf(st.m,1)+" kg",x0+w*0.04+14,y0-38,{s:11,rtl:true}); lline(g,[[x0+w*0.04+14,y0-6],[x0+w*0.04+14,y0+10]],C.power,3);
-    ltx(g,"التركيز بعد "+nf(tm,0)+" دقيقة : "+nf(c,2)+" %",x0+w/2,y0+h+24,{s:13,w:600,rtl:true,c:c>=st.cr?C.ink:C.power}); ltx(g,st.ok?"يتجاوز التركيز اللازم":"أقل من اللازم",x0+w/2,y0+h+46,{s:12,rtl:true,c:st.ok?C.hyd:C.power}); },
-  plot(st){ return {x:[0,60],y:[0,Math.max(st.c0*1.1,st.cr*1.2)],xl:"الزمن min",yl:"التركيز %",curves:[{f:st.cf,c:"hyd"}],hl:[{y:st.cr,c:"power",t:"اللازم"}],dots:[{x:0,y:st.c0,c:"hyd"}].concat(isFinite(st.th)&&st.th>0&&st.th<60?[{x:st.th,y:st.cr,c:"power",t:nf(st.th,0)+" min"}]:[])}; },
-  ro(st){ return [["التركيز الأولي",nf(st.c0,2)+" %"],["زمن الاحتفاظ بالتركيز اللازم",st.ok?(isFinite(st.th)?nf(st.th,0)+" min":"غير محدود"):"لا يبلغ"],["أقل كتلة للتركيز اللازم",nf(st.mn,1)+" kg"],["الحالة",st.ok?"كافٍ":"غير كافٍ"]]; },
+  alt:"مقصورة السيسنا من الجنب وفيها مطفأة يد بين المقعدين، ومنحنى تركيز عامل الإطفاء يتناقص مع الزمن مقابل التركيز اللازم",
+  intro:["في السيسنا مطفأة يد واحدة على الأرضية بين المقعدين الأماميين. فيها غاز مسيّل (هالون 1211 في دليل النسخة ذات الشاشات). إذا أُفرغت في مقصورة صغيرة مغلقة صار تركيز الغاز عالياً: c₀ ≈ (m / ρ) / V، حيث ρ = p·M/(R·T) كثافة العامل كغاز.",
+         "بعدها يتناقص التركيز مع تبديل الهواء: c(t) = c₀ e^(−λ t). وهنا مطلبان متعاكسان: والنار مشتعلة تريد هواءً قليلاً ليبقى العامل، فتغلق منافذ التهوية. وبعد أن تنطفئ تريد هواءً كثيراً، لأن الغازات الناتجة مؤذية، فتفتح التهوية فوراً."],
+  ctl:[{k:"m",ar:"كتلة العامل",min:0.2,max:2,step:0.1,v:1.1,f:v=>nf(v,1)+" kg"},{k:"Vv",ar:"حجم المقصورة",min:1.5,max:5,step:0.1,v:2.5,f:v=>nf(v,1)+" m³"},{k:"lam",ar:"معدل تبديل الهواء",min:0,max:2,step:0.05,v:0.1,f:v=>nf(v,2)+" /min"},{k:"cr",ar:"التركيز اللازم",min:2,max:8,step:0.1,v:5,f:v=>nf(v,1)+" %"},{k:"Tk",ar:"حرارة المقصورة",min:0,max:45,step:1,v:20,f:v=>nf(v,0)+" °C"}],
+  pre:[{ar:"المنافذ مغلقة",set:{m:1.1,lam:0.1}},{ar:"تهوية بعد الإطفاء",set:{m:1.1,lam:1.2}},{ar:"نصف المطفأة فقط",set:{m:0.5,lam:0.1}}],
+  calc(st){ const M=0.1654, rho=101325*M/(8.314*(st.Tk+273.15)); st.rho=rho; st.c0=st.m/rho/st.Vv*100; st.cf=t=>st.c0*Math.exp(-st.lam*t); st.th=st.c0>st.cr?(st.lam>0?Math.log(st.c0/st.cr)/st.lam:Infinity):0; st.t90=st.lam>0?Math.log(10)/st.lam:Infinity; st.ok=st.c0>=st.cr; st.mn=st.cr/100*st.Vv*rho; },
+  scene(g,r,st,C){ const x0=r.x+r.w*0.02, w=r.w*0.96, y0=r.y+r.h*0.2, h=r.h*0.44, tm=(st.t*0.5)%10, c=st.cf(tm), f=clamp(c/8,0,1), P=()=>{ g.beginPath(); g.moveTo(x0,y0+h*0.95); g.lineTo(x0,y0+h*0.5); g.lineTo(x0+w*0.1,y0+h*0.46); g.lineTo(x0+w*0.27,y0); g.lineTo(x0+w*0.78,y0); g.lineTo(x0+w,y0+h*0.4); g.lineTo(x0+w,y0+h*0.95); g.closePath(); };
+    P(); g.fillStyle=mixC(C.panel,C.struct,0.2); g.fill(); g.save(); P(); g.clip(); g.globalAlpha=0.12+0.6*f; g.fillStyle=c>=st.cr?C.hyd:C.fuel; g.fillRect(x0,y0,w,h); g.globalAlpha=1; const n=Math.round(6+26*f); for(let i=0;i<n;i++){ const u=(i*0.7549+st.t*(0.02+0.12*st.lam))%1, px=x0+u*w, py=y0+h*(0.12+0.8*((i*0.5698)%1))+Math.sin(st.t+i)*3; ldot(g,px,py,1.8,C.ink,0.55); } g.restore();
+    P(); g.strokeStyle=C.ink; g.lineWidth=1.5; g.stroke(); lline(g,[[x0+w*0.1,y0+h*0.46],[x0+w*0.27,y0]],C.ctrl,3);
+    [0.42,0.72].forEach(q=>{ const sx=x0+w*q, sy=y0+h*0.66; g.fillStyle=mixC(C.panel,C.struct,0.75); g.strokeStyle=C.ink; g.lineWidth=1.1; g.fillRect(sx,sy,w*0.15,h*0.1); g.strokeRect(sx,sy,w*0.15,h*0.1); g.beginPath(); g.moveTo(sx+w*0.12,sy); g.lineTo(sx+w*0.16,sy-h*0.36); g.lineTo(sx+w*0.2,sy-h*0.36); g.lineTo(sx+w*0.15,sy+h*0.1); g.closePath(); g.fill(); g.stroke(); });
+    const bx=x0+w*0.35, by=y0+h*0.95; g.fillStyle=C.power; g.fillRect(bx-5,by-h*0.24,10,h*0.24); g.strokeRect(bx-5,by-h*0.24,10,h*0.24); g.fillStyle=C.ink; g.fillRect(bx-3,by-h*0.29,6,h*0.05); if(tm<0.9) for(let i=0;i<6;i++){ const q=(st.t*1.6+i/6)%1; ldot(g,bx-6-q*w*0.2,by-h*0.27+Math.sin(i*2)*q*8,2+q*2,C.ink,0.8*(1-q)); }
+    if(st.lam>=0.5) for(let i=0;i<3;i++){ const q=(st.t*0.8+i/3)%1; larrow(g,x0+w*(0.8+0.12*q),y0-3-10*q,x0+w*(0.84+0.12*q),y0-9-10*q,C.ctrl,1.6,5); }
+    ltx(g,"قارورة "+nf(st.m,1)+" kg",r.x+r.w*0.5,r.y+r.h*0.06,{s:11,rtl:true,c:C.muted}); ltx(g,"التركيز بعد "+nf(tm,1)+" دقيقة : "+nf(c,1)+" %",r.x+r.w*0.5,y0+h+22,{s:11,w:600,rtl:true,c:c>=st.cr?C.hyd:C.ink}); ltx(g,c>=st.cr?"يتجاوز التركيز اللازم":"أقل من اللازم",r.x+r.w*0.5,y0+h+42,{s:11,w:600,rtl:true,c:c>=st.cr?C.hyd:C.muted}); },
+  plot(st){ return {x:[0,10],y:[0,Math.max(st.c0*1.15,st.cr*1.25)],xl:"الزمن min",yl:"التركيز %",curves:[{f:st.cf,c:"hyd"}],hl:[{y:st.cr,c:"power",t:"اللازم"}],dots:[{x:0,y:st.c0,c:"hyd"}].concat(isFinite(st.th)&&st.th>0&&st.th<10?[{x:st.th,y:st.cr,c:"power"}]:[])}; },
+  ro(st){ return [["التركيز الأولي",nf(st.c0,1)+" %"],["زمن الاحتفاظ بالتركيز اللازم",st.ok?(isFinite(st.th)?nf(st.th,1)+" min":"غير محدود"):"لا يبلغ"],["أقل كتلة للتركيز اللازم",nf(st.mn,2)+" kg"],["زمن خروج 90% من الغاز",isFinite(st.t90)?nf(st.t90,1)+" min":"لا يخرج"],["الحالة",st.ok?"كافٍ":"غير كافٍ"]]; },
   eq:["ρ = p M / (R T)","c₀ = m / (ρ V)","c(t) = c₀ e^(−λ t)","t_احتفاظ = ln(c₀/c_لازم) / λ"],
-  note:["العامل المفترض غاز كتلته المولية 149 g/mol كمثال عام. أنواع العوامل وتركيزاتها تتبع المواصفة المعتمدة لكل منظومة.","التركيز يتجانس في الحيّز تدريجياً، أما الحساب هنا فيفترض خلطاً كاملاً."],
-  quiz:[{q:"لماذا يلزم التقدير عند حرارة الحيّز؟",o:["كثافة بخار العامل تتغير مع الحرارة","لأن الحجم يتغير","لأن الكتلة تتغير"],a:0,why:"ρ = pM/RT."},
+  note:["كتلة العامل والتركيز اللازم ومعدل تبديل الهواء أرقام مثال، وحجم المقصورة 2.5 م³ محسوب تقريباً من أبعادها الداخلية. الحساب يفترض خلطاً كاملاً.","مطفأة اليد لا تملأ المقصورة لتنجح: وجّه الغاز نحو قاعدة اللهب من حافته القريبة، وحرّك الفوهة بسرعة يميناً ويساراً. تفرغ في نحو 8 ثوانٍ، فلا تضيّعها.","تحذير الدليل: هوِّ المقصورة فوراً بعد نجاح الإطفاء، لتقليل الغازات الناتجة من تحلل العامل بالحرارة. تأكد أولاً أن النار انطفأت فعلاً.","قبل كل طيران: مؤشر المطفأة في القوس الأخضر ومسمار الأمان في مكانه. نوع العامل وكميته يختلفان من طائرة إلى أخرى: اقرأ لوحة المطفأة."],
+  quiz:[{q:"لماذا تدخل حرارة المقصورة في حساب التركيز؟",o:["كثافة بخار العامل تتغير مع الحرارة","لأن الحجم يتغير","لأن الكتلة تتغير"],a:0,why:"ρ = pM/RT."},
         {q:"أي تغيير يطيل زمن الاحتفاظ بالتركيز؟",o:["تقليل معدل تبديل الهواء","زيادة التسرب","تقليل كتلة العامل"],a:0,why:"c تتناقص أسّياً بمعدل λ."}],
-  show:{ar:"اعرض قارورة إطفاء المحرك",fn:()=>lrnSel("fire_bottle_eng")},
+  show:{ar:"اعرض أدوات تهوية المقصورة على الطائرة",c7:["cabin_heat_air_controls"]},
   ref:"الموضوع: أنظمة الإطفاء في الطائرات (Fire Protection)."
 });
