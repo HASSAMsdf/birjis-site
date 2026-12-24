@@ -1,0 +1,30 @@
+[
+ {
+  "id": "vsi_trend",
+  "en": "Trend (vertical speed)",
+  "ar": "الميل",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ الكلمة من عنوان الدرس في الكتالوج، ومعناها اتجاه التغيّر لا ميلان الجناحين"
+ },
+ {
+  "id": "vsi_rate",
+  "en": "Rate of climb or descent",
+  "ar": "المعدل (معدل الصعود أو النزول)",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "vsi_lag",
+  "en": "Lag (of an instrument)",
+  "ar": "التأخر",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"
+ },
+ {
+  "id": "calibrated_leak",
+  "en": "Calibrated leak (restricted orifice)",
+  "ar": "فتحة معايرة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ كما في الدرس P028"
+ }
+]

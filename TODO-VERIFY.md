@@ -656,3 +656,27 @@
 - [ ] **نص `P074`:** يگول حدود هبوط المغنيط بعدها تتأكد، وملف الأرقام حاطها `verified`؛ الصياغة قديمة.
 - [ ] **`E099`:** فرق «مقاوم للنار» و«مانع للنار» انراجع مقابل نص الدرس بس.
 - [ ] **مقياس الميلان بالجهاز الاحتياطي (GI 275):** دليل NAV III ص 7-16 يثبت طريقة شاشة الطيران الرئيسية؛ ماكو مصدر مفتوح لضبط الجهاز الاحتياطي.
+
+## دروس التوسعة E119–E137 وP121–P140: ما تركه المراجع المستقل مفتوحاً (2026-12-24)
+
+ملاحظات المراجع بالإنجليزي كما كتبها. لا رقم منها معروض في درس.
+
+- **E119:** A person should confirm the reason given for pulling toward the fixed jaw: GEN gives only the rule, and the statics are the writer's own (I recomputed them and they hold). The two ex.lead_nut facts stay needs_review.
+- **E120:** The exact screw and nutplate types on the 172S are not in the pages read.
+- **E123:** Confirm the word 'clearance' for the 12-15 degree angle. AF p. 4-17 gives a 135 degree split point for aluminum bits against 118 in GEN p. 11-12; the lesson calls 118 the common one.
+- **E124:** Three facts stay needs_review. Checking the head with a fingernail or straightedge is shop practice with no page.
+- **E125:** The 172S propeller maker's own blending limits were not read. Soft vise jaws and separate files for aluminum are shop practice.
+- **E126:** Whether the 172S cylinder head has a bushing or a wire insert, and whether the engine maker allows an insert repair, is not in the pages read. The handbooks disagree on the bushing metal; the lesson says steel or bronze. Handbook misprint: GEN p. 11-14 prints 1/8 in as 0.0125; the lesson does not use it.
+- **E128:** Not this lesson's file: in the 3D model the battery sits to the right of the centre line, but IM p. 7-29 and NAV3-IM p. 7-43 put it on the left forward side of the firewall.
+- **P121:** Handbook slip, for information: PHAK p. 5-18 says the fuselage weight acts 'like a pendulum'. The lesson rightly rejects this, because the weight acts through the center of gravity.
+- **P123:** Handbook slip, for information: PHAK p. 5-23 words the relation between centrifugal force and radius wrongly. The lesson does not use it.
+- **P125:** The two FAA books disagree: AFH p. 12-4 puts the lift of the slotted flap below that of the split flap, while PHAK p. 6-8 and 6-9 put it above. The lesson follows PHAK. A human reviewer should confirm this choice.
+- **P126:** Handbook slip, for information: the caption of PHAK Figure 6-20 (p. 6-11) says 'Tab up - elevator up' for nose-up trim. The tab goes down, as the lesson says.
+- **P128:** Handbook slips, for information: PHAK p. 8-3 speaks of a wafer evacuated 'to an internal pressure of 29.92 inHg', and p. 8-6 calls 30.56 a 'lower' setting. The lesson does not repeat them.
+- **P131:** The catalogue title says «منسق الدوران» while the glossary term used in the text is «منسق الانعطاف». The older lesson P109 still calls the roll pointer «مؤشر الميلان», which P131 now keeps for the ball.
+- **P132:** The glossary word «حلقة التعليق» (gimbal) needs a human yes; it is used only in this lesson.
+- **P135:** IM p. 7-20 prints the tachometer green arc from 1900 to 2400 RPM, while IM p. 2-6 prints 2100 to 2500 RPM at sea level. The lesson gives no number for the arc, so it is not affected.
+- **P136:** IFH p. 6-26 says that some airplanes project ten seconds; the NAV III manual gives no number for the 172S. The lesson uses the PHAK value of six seconds.
+- **P137:** The place and form of the lights in the 172S (left of the compass, standard since 2016) rest on the older verified entry in cockpit.json (CAP172S). No library page used here shows them.
+- **E127:** لوحة ظلال العدد مأخوذة من FAA AC 150/5210-24 صفحة 12، وهي غير مضافة بعد إلى `content/sources.json`. علامة كل أداة واسم من أخذها بلا صفحة.
+- **المجسم، البطارية:** المجسم يضعها يمين خط المنتصف، والدليلان (IM صفحة 7-29 وNAV III صفحة 7-43) يضعانها في الجهة الأمامية اليسرى من جدار النار. تُصحّح مع دفعة القطع التالية.

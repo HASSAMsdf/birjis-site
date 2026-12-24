@@ -1,0 +1,23 @@
+[
+ {
+  "id": "tool_control",
+  "en": "Tool control",
+  "ar": "ضبط العدد",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ مكان لكل أداة وعدّ قبل العمل وبعده."
+ },
+ {
+  "id": "shadow_board",
+  "en": "Shadow board",
+  "ar": "لوحة الظلال",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ لوحة رُسم عليها شكل كل أداة خلفها."
+ },
+ {
+  "id": "consumables",
+  "en": "Consumables",
+  "ar": "المواد المستهلكة",
+  "status": "needs_review",
+  "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)؛ خرق وسلك ودبابيس تُستعمل مرة وتُرمى."
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {"id": "alternating_current", "en": "Alternating current (AC)", "ar": "التيار المتناوب", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "sine_wave", "en": "Sine wave", "ar": "الموجة الجيبية", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "ac_cycle", "en": "Cycle", "ar": "الدورة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "frequency", "en": "Frequency", "ar": "التردد", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "period", "en": "Period", "ar": "الزمن الدوري", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "peak_value", "en": "Peak value", "ar": "قيمة الذروة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "effective_value", "en": "Effective value (RMS)", "ar": "القيمة الفعّالة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "phase_difference", "en": "Phase difference", "ar": "فرق الطور", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "three_phase", "en": "Three-phase", "ar": "ثلاثي الطور", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"},
+ {"id": "oscilloscope", "en": "Oscilloscope", "ar": "راسم الإشارة", "ata": "24", "status": "needs_review", "note": "اقتراح حتى يُطابَق مع المعجم الموحد (ALECSO/ACAO)"}
+]

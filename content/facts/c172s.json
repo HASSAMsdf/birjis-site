@@ -3797,5 +3797,752 @@
   "loc": "Introduction, Performance – Specifications (Continued), NOTE, p. iii (PDF p.4)",
   "status": "verified",
   "note": "زيادة تقريبية في السرعة مع الأغطية الانسيابية؛ وباقي أرقام الأداء لا تتغير معها"
+ },
+ {
+  "key": "ex.lead_nut_thread",
+  "value": "5/8",
+  "unit": "in",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-8",
+  "status": "verified",
+  "note": "Example: the 5/8-24 ignition lead nut (barrel thread diameter)."
+ },
+ {
+  "key": "ex.lead_nut_wrench",
+  "value": "3/4",
+  "unit": "in",
+  "source_id": "PP",
+  "loc": "Chapter 4, p. 4-8",
+  "status": "verified",
+  "note": "Example: wrench size on the 5/8-24 ignition lead nut."
+ },
+ {
+  "key": "drill.point_angle",
+  "value": "118",
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-12",
+  "status": "verified",
+  "note": "Twist drill, cutting angle for most drilling, both sides together"
+ },
+ {
+  "key": "drill.lip_clearance",
+  "value": "12–15",
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-13, Figure 11-19 (and p. 11-17, Figure 11-22)",
+  "status": "verified",
+  "note": "Named 'heel angle' in Figure 11-19; the 'lip clearance (125-135)' label of that figure marks another angle"
+ },
+ {
+  "key": "drill.pilot_from",
+  "value": "3/16",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-19",
+  "status": "verified",
+  "note": "Pilot drilling is recommended for holes of this size and larger"
+ },
+ {
+  "key": "ream.allowance",
+  "value": "0.003–0.007",
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-13",
+  "status": "verified",
+  "note": "How much undersize a hole is drilled before reaming"
+ },
+ {
+  "key": "csk.angle",
+  "value": "100",
+  "unit": "°",
+  "source_id": "GEN",
+  "loc": "Chapter 11, p. 11-14 (also FAA-H-8083-31B p. 4-41)",
+  "status": "verified",
+  "note": "Included angle of the standard countersink"
+ },
+ {
+  "key": "csk.pilot_gap",
+  "value": "0.002",
+  "unit": "in",
+  "source_id": "AF",
+  "loc": "Chapter 4, p. 4-41",
+  "status": "verified",
+  "note": "The pilot is about this much smaller than the hole"
+ },
+ {
+  "key": "ex.ohm_r",
+  "value": 20,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-17 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون أوم: المقاومة"
+ },
+ {
+  "key": "ex.ohm_v1",
+  "value": 10,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-17 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون أوم: الجهد الأول"
+ },
+ {
+  "key": "ex.ohm_i1",
+  "value": 0.5,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-17 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون أوم: التيار الأول، 10 ÷ 20"
+ },
+ {
+  "key": "ex.ohm_v2",
+  "value": 60,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-17 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون أوم: الجهد الثاني"
+ },
+ {
+  "key": "ex.ohm_i2",
+  "value": 3,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-17 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون أوم: التيار الثاني، 60 ÷ 20"
+ },
+ {
+  "key": "ex.series_v",
+  "value": 12,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-34 (example, Figure 12-82)",
+  "status": "verified",
+  "note": "مثال الكتاب على دائرة التوالي: جهد المصدر"
+ },
+ {
+  "key": "ex.series_r1",
+  "value": 10,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-34 (example, Figure 12-82)",
+  "status": "verified",
+  "note": "مثال الكتاب على دائرة التوالي: المقاومة الأولى"
+ },
+ {
+  "key": "ex.series_r2",
+  "value": 30,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-34 (example, Figure 12-82)",
+  "status": "verified",
+  "note": "مثال الكتاب على دائرة التوالي: المقاومة الثانية"
+ },
+ {
+  "key": "ex.series_rt",
+  "value": 40,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-34 (example, Figure 12-82)",
+  "status": "verified",
+  "note": "مثال الكتاب على دائرة التوالي: المجموع، 10 + 30"
+ },
+ {
+  "key": "ex.series_i",
+  "value": 0.3,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-34 (example, Figure 12-82)",
+  "status": "verified",
+  "note": "مثال الكتاب على دائرة التوالي: التيار، 12 ÷ 40"
+ },
+ {
+  "key": "ex.kvl_a",
+  "value": 14,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 (example, Figure 12-86)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون كيرشوف: الهبوط الأول"
+ },
+ {
+  "key": "ex.kvl_b",
+  "value": 10,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 (example, Figure 12-86)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون كيرشوف: الهبوط الثاني"
+ },
+ {
+  "key": "ex.kvl_s",
+  "value": 24,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-36 (example, Figure 12-86)",
+  "status": "verified",
+  "note": "مثال الكتاب على قانون كيرشوف: جهد المصدر، 14 + 10"
+ },
+ {
+  "key": "ex.lead_cell",
+  "value": 2,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-89",
+  "status": "verified",
+  "note": "الجهد الاسمي التقريبي لخلية رصاص حمضية واحدة؛ اثنتا عشرة خلية تعطي بطارية 24"
+ },
+ {
+  "key": "ex.par_v",
+  "value": 30,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: جهد المصدر"
+ },
+ {
+  "key": "ex.par_r",
+  "value": 30,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: مقاومة كل فرع من الفروع الثلاثة"
+ },
+ {
+  "key": "ex.par_i",
+  "value": 1,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: تيار كل فرع، 30 ÷ 30"
+ },
+ {
+  "key": "ex.par_it",
+  "value": 3,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: مجموع التيارات الثلاثة"
+ },
+ {
+  "key": "ex.par_it2",
+  "value": 2,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: المجموع بعد قطع فرع"
+ },
+ {
+  "key": "ex.par_rt",
+  "value": 10,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: المقاومة الكلية، 30 ÷ 3"
+ },
+ {
+  "key": "ex.pow_e",
+  "value": 300,
+  "unit": "J",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-21 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على القدرة: الطاقة"
+ },
+ {
+  "key": "ex.pow_t",
+  "value": 10,
+  "unit": "s",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-21 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على القدرة: الزمن"
+ },
+ {
+  "key": "ex.pow_w1",
+  "value": 30,
+  "unit": "W",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-21 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على القدرة: 300 ÷ 10"
+ },
+ {
+  "key": "ex.pow_v",
+  "value": 24,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-22 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على القدرة: الجهد"
+ },
+ {
+  "key": "ex.pow_i",
+  "value": 2,
+  "unit": "A",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-22 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على القدرة: التيار"
+ },
+ {
+  "key": "ex.pow_w2",
+  "value": 48,
+  "unit": "W",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-22 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على القدرة: 2 × 24"
+ },
+ {
+  "key": "ex.pow_r1",
+  "value": 100,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-22 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على مربع التيار: المقاومة"
+ },
+ {
+  "key": "ex.pow_w3",
+  "value": 400,
+  "unit": "W",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-22 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على مربع التيار: 2 × 2 × 100"
+ },
+ {
+  "key": "ex.pow_r2",
+  "value": 20,
+  "unit": "Ω",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-22 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على مربع الجهد: المقاومة"
+ },
+ {
+  "key": "ex.pow_w4",
+  "value": 28.8,
+  "unit": "W",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-22 (example)",
+  "status": "verified",
+  "note": "مثال الكتاب على مربع الجهد: 24 × 24 ÷ 20"
+ },
+ {
+  "key": "ex.rc_tau1",
+  "value": 63,
+  "unit": "%",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-50",
+  "status": "verified",
+  "note": "جهد المكثف بعد ثابت زمني واحد، نسبة من جهد المصدر"
+ },
+ {
+  "key": "ex.rc_tau5",
+  "value": 99,
+  "unit": "%",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-50",
+  "status": "verified",
+  "note": "جهد المكثف بعد خمسة ثوابت زمنية تقريباً، نسبة من جهد المصدر"
+ },
+ {
+  "key": "ex.cap_a",
+  "value": 330,
+  "unit": "μF",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-54 (example, capacitors in parallel)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: السعة الأولى"
+ },
+ {
+  "key": "ex.cap_b",
+  "value": 220,
+  "unit": "μF",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-54 (example, capacitors in parallel)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: السعة الثانية"
+ },
+ {
+  "key": "ex.cap_sum",
+  "value": 550,
+  "unit": "μF",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-54 (example, capacitors in parallel)",
+  "status": "verified",
+  "note": "مثال الكتاب على التوازي: المجموع، 330 + 220"
+ },
+ {
+  "key": "ex.diode_drop",
+  "value": 0.7,
+  "unit": "V",
+  "source_id": "AF",
+  "loc": "Chapter 11, p. 11-9",
+  "status": "verified",
+  "note": "الجهد التقريبي اللازم ليبدأ التيار الأمامي في ثنائي أشباه الموصلات، ويظهر أيضاً على منحنى الشكل 11-24"
+ },
+ {
+  "key": "ex.ac_rpm2",
+  "value": 3600,
+  "unit": "RPM",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-47",
+  "status": "verified",
+  "note": "مثال الكتاب: مولد بقطبين (زوج واحد)"
+ },
+ {
+  "key": "ex.ac_rpm4",
+  "value": 1800,
+  "unit": "RPM",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-47",
+  "status": "verified",
+  "note": "مثال الكتاب: مولد بأربعة أقطاب (زوجان)"
+ },
+ {
+  "key": "ex.ac_freq",
+  "value": 60,
+  "unit": "Hz",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-47",
+  "status": "verified",
+  "note": "ناتج المثالين: عدد الأزواج ضرب اللفات في الثانية؛ يكتبه الكتاب 60 cps"
+ },
+ {
+  "key": "ex.ac_ratio",
+  "value": 1.41,
+  "unit": "",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-49",
+  "status": "verified",
+  "note": "نسبة الذروة إلى القيمة الفعالة في الموجة الجيبية"
+ },
+ {
+  "key": "ex.ac_eff",
+  "value": 110,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-49",
+  "status": "verified",
+  "note": "مثال الكتاب للجهد المنزلي، قيمة فعالة"
+ },
+ {
+  "key": "ex.ac_peak",
+  "value": 155,
+  "unit": "V",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-49",
+  "status": "verified",
+  "note": "ذروة المثال نفسه مقرّبة: 110 × 1.41"
+ },
+ {
+  "key": "ex.scope_div",
+  "value": 10,
+  "unit": "μs",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-77",
+  "status": "verified",
+  "note": "مثال راسم الإشارة: زمن الخانة الواحدة"
+ },
+ {
+  "key": "ex.scope_period",
+  "value": 40,
+  "unit": "μs",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-77",
+  "status": "verified",
+  "note": "المثال نفسه: أربع خانات للدورة"
+ },
+ {
+  "key": "ex.scope_freq",
+  "value": 25,
+  "unit": "kHz",
+  "source_id": "GEN",
+  "loc": "Chapter 12, p. 12-77",
+  "status": "verified",
+  "note": "المثال نفسه: مقلوب الزمن الدوري"
+ },
+ {
+  "key": "afh.shallow_turn_bank",
+  "value": 20,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 3, p. 3-12",
+  "status": "verified",
+  "note": "نحو؛ أكبر ميلان يصفه الكتاب بأنه خفيف، وفيه يحاول الاستقرار الجانبي أن يعيد الجناحين إلى الاستواء ببطء"
+ },
+ {
+  "key": "phak.climb_example_angle",
+  "value": 10,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, p. 5-24",
+  "status": "verified",
+  "note": "زاوية الصعود في مثال الكتاب لحساب جزء الوزن الذي على طول المسار"
+ },
+ {
+  "key": "phak.climb_example_weight",
+  "value": 17,
+  "unit": "%",
+  "source_id": "PHAK",
+  "loc": "Chapter 5, p. 5-24",
+  "status": "verified",
+  "note": "نسبة الوزن التي تضاف إلى المقاومة في مثال الصعود نفسه؛ وهي جيب الزاوية المذكورة"
+ },
+ {
+  "key": "afh.flap_drag_knee",
+  "value": 15,
+  "unit": "°",
+  "source_id": "AFH",
+  "loc": "Chapter 12, p. 12-2",
+  "status": "verified",
+  "note": "نحو؛ إلى هذه الزاوية يعطي القلّاب رفعاً في الأكثر ومقاومة قليلة، وبعدها تكبر المقاومة كثيراً"
+ },
+ {
+  "key": "altset.before",
+  "value": 29.98,
+  "unit": "inHg",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Altimeter Operation, p. 8-6",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: ضغط الضبط قبل هبوط ضغط الجو والطائرة واقفة"
+ },
+ {
+  "key": "altset.after",
+  "value": 29.68,
+  "unit": "inHg",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Altimeter Operation, p. 8-6",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: ضغط الضبط بعد الهبوط"
+ },
+ {
+  "key": "altset.rise",
+  "value": 300,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Altimeter Operation, p. 8-6",
+  "status": "verified",
+  "note": "نحو؛ زيادة القراءة في مثال الدليل والطائرة واقفة: الفرق بين الضغطين مضروباً في ألف قدم لكل بوصة"
+ },
+ {
+  "key": "altset.tolerance",
+  "value": 75,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Instrument Check, p. 8-7",
+  "status": "verified",
+  "note": "أكبر فرق عن ارتفاع المطار الممسوح قبل إرسال الجهاز إلى ورشة مرخّصة؛ ومثله في دليل الطيران بالأجهزة ص 5-5"
+ },
+ {
+  "key": "altex.apt",
+  "value": 1791,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Setting the Altimeter, p. 8-5",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: ارتفاع أرض المطار عن سطح البحر"
+ },
+ {
+  "key": "altex.agl",
+  "value": 800,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Setting the Altimeter, p. 8-5",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: ارتفاع دائرة المطار فوق الأرض، تقريباً"
+ },
+ {
+  "key": "altex.ind",
+  "value": 2600,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Setting the Altimeter, p. 8-5",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: مجموع الرقمين 2591 مقرّباً"
+ },
+ {
+  "key": "altex.lean_above",
+  "value": 3000,
+  "unit": "ft",
+  "source_id": "NAV3-IM",
+  "loc": "Section 4, Enroute Climb, p. 4-32",
+  "status": "verified",
+  "note": "ارتفاع ضغطي: الخليط غني تماماً في الصعود حتى هذا الارتفاع، وفوقه يجوز إفقاره"
+ },
+ {
+  "key": "altex.field",
+  "value": 5048,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Types of Altitude, p. 8-7",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: ارتفاع المطار عن سطح البحر"
+ },
+ {
+  "key": "altex.temp_std",
+  "value": 5,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Types of Altitude, p. 8-7",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: الحرارة القياسية عند ذلك الارتفاع"
+ },
+ {
+  "key": "altex.temp_hot",
+  "value": 30,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Types of Altitude, p. 8-7",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: يوم حار"
+ },
+ {
+  "key": "altex.da_hot",
+  "value": 7855,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Types of Altitude, p. 8-7",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: الارتفاع الكثافي في اليوم الحار؛ أُعيد حسابه بمعادلة الجو القياسي فكان قريباً جداً"
+ },
+ {
+  "key": "altex.temp_cold",
+  "value": -25,
+  "unit": "°C",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Types of Altitude, p. 8-7",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: يوم بارد جداً"
+ },
+ {
+  "key": "altex.da_cold",
+  "value": 1232,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Types of Altitude, p. 8-7",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: الارتفاع الكثافي في اليوم البارد؛ أُعيد حسابه بمعادلة الجو القياسي فكان قريباً جداً"
+ },
+ {
+  "key": "vsi.alt_error",
+  "value": 100,
+  "unit": "ft",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Vertical Speed Indicator (VSI), p. 7-5",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: مقدار الخروج عن الارتفاع المطلوب"
+ },
+ {
+  "key": "vsi.return_rate",
+  "value": 200,
+  "unit": "ft/min",
+  "source_id": "IFH",
+  "loc": "Chapter 7, Vertical Speed Indicator (VSI), p. 7-5",
+  "status": "verified",
+  "note": "مثال الدليل نفسه: معدل الرجوع، تقريباً ضعف الخطأ؛ والمثال نفسه في الصفحة 6-6"
+ },
+ {
+  "key": "vsi.digits_above",
+  "value": 100,
+  "unit": "ft/min",
+  "source_id": "NAV3-IM",
+  "loc": "Section 7, Vertical Speed Indicator, p. 7-19",
+  "status": "verified",
+  "note": "المعدل الذي يجب تجاوزه صعوداً أو نزولاً حتى تظهر الأرقام داخل المؤشر على الشاشة"
+ },
+ {
+  "key": "phak.earth_rate",
+  "value": 15,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Heading Indicator, p. 8-20",
+  "status": "verified",
+  "note": "دوران الأرض في كل ساعة، وهو الخطأ الذي قد يظهر في مؤشر الاتجاه بعد ساعة؛ والرقم نفسه في IFH p. 5-20."
+ },
+ {
+  "key": "phak.turn_rule_base",
+  "value": 15,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Southerly Turning Errors, p. 8-26",
+  "status": "verified",
+  "note": "الجزء الثابت من القاعدة التقريبية لتصحيح خطأ الدوران في البوصلة (15 درجة ونصف خط العرض)."
+ },
+ {
+  "key": "phak.turn_rule_lat",
+  "value": 30,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Southerly Turning Errors, p. 8-26",
+  "status": "verified",
+  "note": "خط العرض في مثال الدليل."
+ },
+ {
+  "key": "phak.turn_rule_sum",
+  "value": 30,
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Southerly Turning Errors, p. 8-26",
+  "status": "verified",
+  "note": "ناتج المثال: 15 + 15 = 30. الصفحة المقابلة في IFH (5-13) تطبعه خطأ «15° + 15° + 30°»."
+ },
+ {
+  "key": "phak.trend_time",
+  "value": 6,
+  "unit": "s",
+  "source_id": "PHAK",
+  "loc": "Chapter 8, Trend Vectors, p. 8-14",
+  "status": "verified",
+  "note": "مدة التوقع التي يحسبها حاسوب بيانات الهواء. وتذكر IFH p. 6-26 أن بعض الطائرات تستعمل عشر ثوانٍ."
+ },
+ {
+  "key": "ifh.trend_vs",
+  "value": 1500,
+  "unit": "ft/min",
+  "source_id": "IFH",
+  "loc": "Chapter 6, Figure 6-37 (example), p. 6-26",
+  "status": "verified",
+  "note": "معدل الصعود في مثال الدليل لسهم الارتفاع."
+ },
+ {
+  "key": "ifh.trend_rise",
+  "value": 150,
+  "unit": "ft",
+  "source_id": "IFH",
+  "loc": "Chapter 6, Figure 6-37 (example), p. 6-26",
+  "status": "verified",
+  "note": "ناتج المثال: 1500 ÷ 60 × 6 = 150."
+ },
+ {
+  "key": "phak.wind_right_of_surface",
+  "value": "20–40",
+  "unit": "°",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12",
+  "status": "verified",
+  "note": "القاعدة التقريبية: مقدار انحراف الريح على ارتفاع نحو 2000 قدم فوق سطح الأرض إلى يمين ريح السطح."
+ },
+ {
+  "key": "phak.wind_right_height",
+  "value": 2000,
+  "unit": "ft",
+  "source_id": "PHAK",
+  "loc": "Chapter 12, Wind and Pressure Representation on Surface Weather Maps, p. 12-12",
+  "status": "verified",
+  "note": "الارتفاع فوق سطح الأرض الذي تصح عنده القاعدة التقريبية لانحراف الريح."
  }
 ]

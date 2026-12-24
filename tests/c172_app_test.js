@@ -78,7 +78,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
       ok(lk.col.every(Boolean) && lk.std, 'E5: on the default livery the Cessna wears the /c172/ model\'s own paint, stripes, glass, metal and rubber (plain standard materials) ' + JSON.stringify(lk.col));
       ok(lk.gold && lk.back, 'E5: another livery still paints the Cessna\'s skin and stripes, and the default one gives the model\'s colours back');
       ok(lk.side && lk.glass, 'E5: both faces drawn (the inward-facing stripes and windows show) and the glass opaque in its own tint');
-      ok(lk.decal === 'c7_cabin_door|c7dark c7_cabin_door|glass c7_cowling_baffling|c7dark c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
+      ok(lk.decal === 'c7_cabin_door|c7dark c7_cowling_baffling|c7dark c7_door_window|glass c7_fuselage|acc c7_fuselage|c7dark c7_fuselage|stripe c7_rudder|acc c7_windshield|glass' && lk.off, 'E5: the stripes, windows, seams and inlets laid on the skin use a polygon offset: ' + lk.decal);
       ok([...new Set(lk.glow.split(' '))].sort().join(' ') === 'c7_beacon_light c7_courtesy_light c7_g1000_displays_gi275 c7_landing_taxi_lights c7_navigation_lights c7_strobe_lights c7_tail_light', 'E5: the displays glow, as on /c172/, and so do the lights (tail light, beacon, landing lights, navigation lights and strobes): ' + lk.glow); }
     // R031: the viewer's quality: three levels; «تلقائي» by default (high on a desktop, medium on a phone), stepping down on a device that
     // cannot keep up; a level picked by hand (#bQual in «المزيد») kept as picked in atlas-q3d; nothing drawn while nothing moves
@@ -126,7 +126,7 @@ const fails = []; let n = 0; const ok = (c, what) => { n++; if (!c) { fails.push
     for (const id of ['c7_wing', 'c7_crankcase', 'c7_g1000_displays_gi275']) { await pg.evaluate(`select(${JSON.stringify(id)})`); await pg.waitForTimeout(500);
       const c = await pg.evaluate(() => ({ open: !document.getElementById('card').hidden, t: document.getElementById('card').innerText, fig: !!document.querySelector('#cFig img'), xray: S.xray }));
       ok(c.open && c.fig && !AIRLINER.test(c.t), `${id}: card opens with a drawing and names no airliner`);
-      if (id === 'c7_wing') { await pg.waitForTimeout(1200); ok(await hangarBlocks(pg, 'c7_wing_skin') === 0, 'the focused wing: no hangar mesh between the camera and it'); }
+      if (id === 'c7_wing') { await pg.waitForTimeout(1200); await pg.waitForFunction('!GL.camState().goalOn', null, { timeout: 15000 }).catch(() => {}); ok(await hangarBlocks(pg, 'c7_wing_skin') === 0, 'the focused wing: no hangar mesh between the camera and it'); }
       ok(c.xray === (id === 'c7_crankcase'), `${id}: X-ray ${c.xray ? 'on' : 'off'} by itself (internal parts only)`); }
     ok(await pg.evaluate('!document.getElementById("c7ArNote")'), 'Arabic Cessna card: no «Arabic only» note');
     { const t = await pg.evaluate('(document.querySelector("#uiCardMeta .c7grp")||{}).textContent'); ok(t === 'المجموعة M · الأجهزة والإلكترونيات والسلامة', 'Arabic group badge keeps its space and order: ' + t); }

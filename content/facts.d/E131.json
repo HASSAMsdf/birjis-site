@@ -1,8 +1,0 @@
-[
- {"key": "ex.par_v", "value": 30, "unit": "V", "source_id": "GEN", "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)", "status": "needs_review", "note": "مثال الكتاب على التوازي: جهد المصدر"},
- {"key": "ex.par_r", "value": 30, "unit": "Ω", "source_id": "GEN", "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)", "status": "needs_review", "note": "مثال الكتاب على التوازي: مقاومة كل فرع من الفروع الثلاثة"},
- {"key": "ex.par_i", "value": 1, "unit": "A", "source_id": "GEN", "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)", "status": "needs_review", "note": "مثال الكتاب على التوازي: تيار كل فرع، 30 ÷ 30"},
- {"key": "ex.par_it", "value": 3, "unit": "A", "source_id": "GEN", "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)", "status": "needs_review", "note": "مثال الكتاب على التوازي: مجموع التيارات الثلاثة"},
- {"key": "ex.par_it2", "value": 2, "unit": "A", "source_id": "GEN", "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)", "status": "needs_review", "note": "مثال الكتاب على التوازي: المجموع بعد قطع فرع"},
- {"key": "ex.par_rt", "value": 10, "unit": "Ω", "source_id": "GEN", "loc": "Chapter 12, p. 12-85 (example, open branch in a parallel circuit)", "status": "needs_review", "note": "مثال الكتاب على التوازي: المقاومة الكلية، 30 ÷ 3"}
-]

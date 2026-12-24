@@ -70,8 +70,8 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const drawn = () => ev(() => { __v3d.controls.update(); __v3d.stats(); });
   const look = async (id, views) => { await drawn(); let pt = await ev(pointFor, id); for (const w of views) { if (pt) break; await ev((w) => __v3d.view(w), w); await drawn(); pt = await ev(pointFor, id); }
     if (!pt) { if (views.length) { await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); await drawn(); } for (let k = 0; k < 24 && !pt; k++) { await orbit(k); pt = await ev(pointFor, id); }
-      // a small part is drawn when it is big enough on the screen: on a phone a reader pinches closer first, to 3 m from what the camera looks at
-      if (!pt && views.length) await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); for (let k = 0; views.length && k < 24 && !pt; k++) { await orbit(k, 3); pt = await ev(pointFor, id); } } return pt; };
+      // a small part is drawn when it is big enough on the screen: on a phone a reader pinches closer first, to 5 or 4 m from what the camera looks at
+      if (!pt && views.length) await ev((id) => { __v3d.select(id); __v3d.select(null); }, id); for (const near of [5, 4]) for (let k = 0; views.length && k < 24 && !pt; k++) { await orbit(k, near); pt = await ev(pointFor, id); } } return pt; };
   const noShape = [], noClick = [], how = { normal: [], xray: [], lab: [] }; let listed = 0, clicked = 0;
   for (const p of CAT) {
     await xray(false); await set("pick", p.id); await settle(120); let c = await cardOf();

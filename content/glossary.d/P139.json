@@ -1,0 +1,16 @@
+[
+ {
+  "id": "ridge",
+  "en": "Ridge",
+  "ar": "امتداد المرتفع",
+  "status": "needs_review",
+  "note": "لسان طويل من الضغط المرتفع (PHAK 12-12، AWH 25-7)."
+ },
+ {
+  "id": "trough",
+  "en": "Trough",
+  "ar": "الأخدود الجوي",
+  "status": "needs_review",
+  "note": "لسان طويل من الضغط المنخفض (PHAK 12-12، AWH 25-7)."
+ }
+]
