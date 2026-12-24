@@ -41,7 +41,8 @@ const { LOD_PROBE } = require('./lib/lod_probe.cjs');   // lesson of the day, th
       ok(await pg.evaluate('document.documentElement.getAttribute("data-theme")==="dark"||document.body.className.includes("dark")||localStorage.getItem("atlas-theme")==="dark"'), `${T}: saved theme key still read`);
       // the Home parts tiles count the parts of the aircraft the app shows (partShown): the airliners' 234 and the Cessna's 100 with this test's list
       const pc = await pg.evaluate('[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()==="قطعة").map(b=>b.dataset.uicnt)');
-      ok(pc.length > 0 && pc.every(v => v === '334'), `${T}: Home parts tiles say 334 (${pc.join(',')})`);
+      const all = String(234 + JSON.parse(fs.readFileSync(path.join(__dirname, '../content/catalog/parts.json'), 'utf8')).parts.length);   // the three airliners' 234 parts and the Cessna's catalogue
+      ok(pc.length > 0 && pc.every(v => v === all), `${T}: Home parts tiles say ${all} (${pc.join(',')})`);
       // the lessons and books tiles keep the library's numbers on a production build: the Cessna books (186l) are drafts here, so this
       // deploy shows none of their lessons (AMENDMENTS B5, PLAN D17)
       const lt = await pg.evaluate('["درس","كتاباً"].map(w=>[...document.querySelectorAll("[data-uicnt]")].filter(b=>b.nextElementSibling&&b.nextElementSibling.textContent.trim()===w).map(b=>b.dataset.uicnt))');
