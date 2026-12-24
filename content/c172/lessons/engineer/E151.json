@@ -1,0 +1,293 @@
+{
+ "id": "E151",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 151,
+ "title_ar": "كيف يبرد الهواء المحرك",
+ "title_en": "How an engine is cooled by air",
+ "ata": [
+  "75",
+  "72"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تقول أين تذهب حرارة الوقود المحترق.",
+  "أن تشرح لماذا للأسطوانة زعانف كثيرة رقيقة.",
+  "أن تعدّد ثلاثة أضرار للحرارة الزائدة، وضرراً للبرودة الزائدة.",
+  "أن تعرف ماذا يستطيع الطيار أن يغيّر في تبريد السيسنا، وماذا يستطيع الفني."
+ ],
+ "objectives_en": [
+  "Say where the heat of the burned fuel goes.",
+  "Explain why a cylinder has many thin fins.",
+  "List three kinds of harm from too much heat, and one from too little.",
+  "Know what the pilot can change in the cooling of the Cessna, and what the technician can."
+ ],
+ "summary_ar": "ربع حرارة الوقود تقريباً يصير عملاً، والباقي يجب أن يخرج. بعضه مع العادم، وبعضه مع الزيت، والباقي عبر زعانف تضاعف سطح الأسطوانة وهواء يمر بينها.",
+ "summary_en": "About a quarter of the heat of the fuel becomes work, and the rest must get out. Some leaves with the exhaust, some with the oil, and the rest through fins that multiply the surface of the cylinder and air that passes between them.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "نار داخل علبة معدن",
+   "heading_en": "A fire inside a metal can",
+   "text": "غالون واحد من بنزين الطيران فيه حرارة تكفي ليغلي {{fact:ex.boil_water}} من الماء. ومحرك السيسنا يحرق في الطيران السريع نحو {{fact:perf.cruise_8000_2700_gph}}، أي غالوناً كل ست دقائق تقريباً. ومع ذلك يعود المحرك سليماً بعد كل رحلة. أين ذهبت كل هذه الحرارة؟\n\nالدرس E070 يشرح كيف تقود الحواجز الهواء في هذه الطائرة. هنا نسأل ما قبله: كيف تنتقل الحرارة من النار إلى الهواء، ولماذا تبدو الأسطوانة كلها زعانف؟",
+   "text_en": "One gallon of aviation gasoline holds enough heat to boil {{fact:ex.boil_water}} of water. In fast cruise the engine of the Cessna burns about {{fact:perf.cruise_8000_2700_gph}}, which is a gallon about every six minutes. Yet the engine comes back unharmed from every flight. Where did all this heat go?\n\nLesson E070 explains how the baffles guide the air on this aircraft. Here we ask what comes before it: how does the heat get from the fire to the air, and why does a cylinder look like nothing but fins?"
+  },
+  {
+   "type": "text",
+   "heading": "ميزانية الحرارة",
+   "heading_en": "The heat budget",
+   "text": "اقسم حرارة الوقود كما تقسم راتباً. الجزء الأكبر يخرج من العادم: {{fact:heat.exhaust}}. وجزء يصير قدرة تدير المروحة: {{fact:heat.power}}. وجزء تأخذه زعانف الأسطوانات: {{fact:heat.fins}}. وجزء أصغر يأخذه الزيت: {{fact:heat.oil}}.\n\nالأرقام تقريبية لمحرك مكبسي عام، وليست قياساً لمحرك 172S. لكن الفكرة ثابتة: لا يستطيع المهندس أن يمنع هذه الحرارة. يستطيع فقط أن يفتح لها طريقاً أسرع من طريق دخولها. وإن ضاق أحد الطرق زاد الحمل على الباقي.",
+   "text_en": "Divide the heat of the fuel as you divide a salary. The biggest part leaves through the exhaust: {{fact:heat.exhaust}}. A part becomes power that turns the propeller: {{fact:heat.power}}. A part is taken by the fins of the cylinders: {{fact:heat.fins}}. And a smaller part is taken by the oil: {{fact:heat.oil}}.\n\nThe numbers are approximate, for a piston engine in general; they are not a measurement of the 172S engine. But the idea is fixed: the engineer cannot prevent this heat. He can only open a way out that is faster than the way in. And if one of the ways narrows, the load on the others grows."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا الزعانف؟",
+   "heading_en": "Why fins?",
+   "text": "تمر الحرارة من الغاز إلى جدار الأسطوانة (Cylinder)، ومنه بالتوصيل إلى الخارج، ثم يأخذها الهواء بالحمل (راجع الدرس E106). الحلقة الضعيفة هي الأخيرة: الهواء يأخذ القليل من كل سنتيمتر يلمسه. فالحل أن تعطيه سنتيمترات أكثر.\n\nزعانف التبريد (Cooling fins) صفائح رقيقة من معدن الأسطوانة نفسه. كل زعنفة لها وجهان يلمسان الهواء. يشبّه كتاب المحركات الأمر هكذا: أسطوانة محرك كبير بحجم إبريق، وزعانفها تعطيها سطح برميل. وهي كثيرة رقيقة لا قليلة سميكة، لأن المهم هو السطح لا وزن المعدن.",
+   "text_en": "The heat passes from the gas to the cylinder wall, from there by conduction to the outside, and then the air takes it by convection (see lesson E106). The weak link is the last one: the air takes only a little from each square centimeter that it touches. So the solution is to give it more square centimeters.\n\nCooling fins are thin plates of the metal of the cylinder itself. Each fin has two faces that touch the air. The powerplant handbook compares it like this: the cylinder of a large engine is the size of a jug, and its fins give it the surface of a barrel. They are many and thin, not few and thick, because what matters is the surface, not the weight of the metal."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "fins_grow",
+   "caption": "أسطوانة نائمة على جنبها كما هي في السيسنا، والهواء ينزل من فوقها. عدد الزعانف والألوان للتوضيح.",
+   "caption_en": "A cylinder lying on its side, as it is in the Cessna, with the air coming down over it. The number of fins and the colors are only to make it clear.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "أسطوانة ملساء: سطحها صغير، فتتجمع الحرارة فيها ويصعد المؤشر إلى الأحمر.",
+     "text_en": "A smooth cylinder: its surface is small, so heat collects in it and the gauge climbs into the red."
+    },
+    {
+     "at": 0.2,
+     "show": 0.38,
+     "text": "تنمو الزعانف: المعدن نفسه، لكن السطح الذي يلمس الهواء صار أضعافاً.",
+     "text_en": "The fins grow: the same metal, but the surface that touches the air is now many times larger."
+    },
+    {
+     "at": 0.42,
+     "show": 0.58,
+     "text": "يندفع الهواء من فوق بين الزعانف، فيسخن ويحمل الحرارة إلى أسفل.",
+     "text_en": "Air is pushed from above between the fins; it gets hot and carries the heat down."
+    },
+    {
+     "at": 0.64,
+     "show": 0.78,
+     "text": "زعانف مكسورة في مكان واحد: الحرارة لا تجد مخرجاً هناك، فتظهر بقعة ساخنة.",
+     "text_en": "Fins broken in one place: the heat finds no way out there, and a hot spot appears."
+    },
+    {
+     "at": 0.84,
+     "show": 1,
+     "text": "والعكس: زعانف سليمة ونزول طويل بقدرة قليلة. النار ضعيفة والهواء قوي، فيبرد المحرك أكثر من اللازم.",
+     "text_en": "And the opposite: sound fins and a long descent with little power. The fire is weak and the air is strong, so the engine gets too cold."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "سطح كبير لا يكفي وحده",
+   "heading_en": "A large surface is not enough by itself",
+   "text": "ضع يدك قرب مدفأة في غرفة بلا هواء: الهواء حولها يسخن ثم يقف. وكذلك الأسطوانة. الهواء الواقف بين الزعانف يصير بحرارة المعدن فلا يأخذ منه شيئاً. لا بد أن يذهب ويأتي غيره.\n\nلهذا يحتاج التبريد إلى شرطين معاً: هواء يتحرك، وهواء قريب. الهواء السريع الذي يمر بعيداً عن الأسطوانة يضيع. فتأتي الحواجز لتضغطه على الزعانف وتمنع بقاء جيوب ساخنة لا تتحرك.",
+   "text_en": "Put your hand near a heater in a room without moving air: the air around it gets hot and then stands still. It is the same with the cylinder. Air standing between the fins becomes as hot as the metal and takes nothing more from it. It has to go, and other air has to come.\n\nSo cooling needs two conditions together: air that moves, and air that is close. Fast air that passes far from the cylinder is wasted. The baffles press it against the fins and keep hot pockets from standing still."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يفعل الحر، وماذا يفعل البرد؟",
+   "heading_en": "What does heat do, and what does cold do?",
+   "text": "الحرارة الزائدة تضر من ثلاث جهات. تسخّن الخليط فيشتعل قبل وقته، وهذا احتراق غير طبيعي (راجع الدرس E146). وتضعف المعدن وتقصّر عمره. وتخفف الزيت حتى ينقطع غشاؤه (راجع الدرس E150).\n\nوالبرودة الزائدة تضر أيضاً. في محرك بارد لا يتبخر الوقود جيداً ولا يتوزع بالتساوي، ويثقل الزيت. لهذا تُسخّن المحرك قبل الإقلاع، ولا تنزل نزولاً طويلاً بقدرة الخمول. المطلوب حرارة مناسبة، لا أقل حرارة ممكنة.",
+   "text_en": "Too much heat does harm in three ways. It heats the mixture, which then ignites before its time: this is abnormal burning (see lesson E146). It weakens the metal and shortens its life. And it thins the oil until its film breaks (see lesson E150).\n\nToo much cold does harm too. In a cold engine the fuel does not evaporate well or spread evenly, and the oil gets thick. This is why you warm the engine before takeoff, and do not make a long descent at idle power. What you want is the right temperature, not the lowest possible one."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي في يدك؟",
+   "heading_en": "What is in your hands?",
+   "text": "في 172S يدخل هواء التبريد من فتحتين في مقدمة الغطاء، ويخرج من فتحة في أسفل مؤخرته. ولا بوابات يفتحها الطيار. فماذا يبقى له؟ ثلاثة أشياء: السرعة، فهي تدفع الهواء. والقدرة، فهي مصدر الحرارة. والخليط الغني عند القدرة العالية، فالوقود الزائد يبرّد (راجع الدرس E147).\n\nأما الفني ففي يده الطريق نفسه: زعانف نظيفة سليمة، وحواجز في مكانها، وغطاء مغلق جيداً. طين أو عش بين الزعانف يفعل ما يفعله كسرها.",
+   "text_en": "On the 172S the cooling air enters through two openings in the front of the cowling and leaves through an opening at the bottom of its rear. There are no flaps for the pilot to open. So what is left for him? Three things: speed, because it pushes the air. Power, because it is the source of the heat. And a rich mixture at high power, because the extra fuel cools (see lesson E147).\n\nThe technician holds the path itself: clean, sound fins, baffles in their place, and a cowling that is well closed. Mud or a nest between the fins does what breaking them does."
+  },
+  {
+   "type": "show3d",
+   "label": "مدخل الهواء والأسطوانة والحاجز بين الأسطوانات والمخرج",
+   "label_en": "The air inlet, the cylinder, the baffle between the cylinders and the outlet",
+   "parts": [
+    "cooling_air_inlet",
+    "cylinder_assembly",
+    "intercylinder_baffle",
+    "cooling_air_outlet"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "حرارة الأسطوانات والزيت على شريط المؤشرات",
+   "label_en": "Cylinder and oil temperature on the indicator strip",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "زعنفة مكسورة ليست خدشاً",
+   "title_en": "A broken fin is not a scratch",
+   "text": "شق صغير في زعنفة قد يُقبل أو يُوقَف انتشاره، والحافة الحادة تُنعَّم بالمبرد. لكن مساحة مكسورة كبيرة في مكان واحد تصنع بقعة ساخنة (Hot spot)، وقد تعني تبديل الأسطوانة. الحد يحدده دليل صانع المحرك. لا تقدّره بعينك.",
+   "text_en": "A small crack in a fin may be accepted, or stopped from growing, and a sharp edge is smoothed with a file. But a large broken area in one place makes a hot spot, and may mean replacing the cylinder. The limit is set by the manual of the engine maker. Do not judge it by eye."
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرتان متماثلتان تصعدان بالقدرة نفسها. الأولى أسرع قليلاً وأقل انحداراً. أيهما أبرد محركاً، ولماذا؟",
+   "q_en": "Two identical aircraft climb with the same power. The first is a little faster and climbs less steeply. Which engine is cooler, and why?",
+   "a_ar": "الأولى. الهواء يدخل أسرع ويأخذ حرارة أكثر في كل دقيقة، ومصدر الحرارة هو نفسه.",
+   "a_en": "The first. The air comes in faster and takes more heat every minute, while the source of the heat is the same."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الهواء وحده يبرّد المحرك.» العادم يخرج أكبر حصة، والزيت يأخذ حصة، والوقود الزائد يساعد.\n\n«الزعانف للزينة أو لتقوية الأسطوانة.» وظيفتها السطح.\n\n«نزعت الغطاء فالمحرك يبرد أفضل.» العكس: بلا غطاء وحواجز يهرب الهواء حول الأسطوانات ولا يمر بين زعانفها.",
+   "text_en": "\"Air alone cools the engine.\" The exhaust carries out the biggest share, the oil takes a share, and extra fuel helps.\n\n\"The fins are for looks or to strengthen the cylinder.\" Their job is surface.\n\n\"I took off the cowling, so the engine cools better.\" The opposite: without the cowling and the baffles the air escapes around the cylinders and does not pass between their fins."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الحرارة تدخل المحرك أسرع مما يحولها إلى عمل، فلا بد لها من طرق خروج: العادم، والزعانف، والزيت. الزعانف تضاعف السطح، والهواء السريع بينها يحمل الحرارة بعيداً. احفظ الاثنين: السطح والهواء.",
+   "text_en": "Heat enters the engine faster than it becomes work, so it needs ways out: the exhaust, the fins and the oil. The fins multiply the surface, and fast air between them carries the heat away. Look after both: the surface and the air."
+  }
+ ],
+ "key_terms": [
+  "cooling_fins",
+  "heat_budget",
+  "engine_hot_spot",
+  "cylinder",
+  "cooling_baffle",
+  "cowling",
+  "cylinder_head_temperature",
+  "convection",
+  "conduction",
+  "oil_cooler"
+ ],
+ "facts_used": [
+  "ex.boil_water",
+  "heat.exhaust",
+  "heat.fins",
+  "heat.oil",
+  "heat.power",
+  "perf.cruise_8000_2700_gph"
+ ],
+ "parts": [
+  "cooling_air_inlet",
+  "cylinder_assembly",
+  "intercylinder_baffle",
+  "cooling_air_outlet"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "أين تذهب أكبر حصة من حرارة الوقود في محرك مكبسي؟",
+   "q_en": "Where does the biggest share of the heat of the fuel go in a piston engine?",
+   "choices_ar": [
+    "إلى الزيت",
+    "مع غازات العادم",
+    "إلى المروحة",
+    "إلى الزعانف"
+   ],
+   "choices_en": [
+    "Into the oil",
+    "Out with the exhaust gas",
+    "To the propeller",
+    "To the fins"
+   ],
+   "answer": 1,
+   "explain_ar": "العادم أولاً، ثم القدرة، ثم الزعانف، ثم الزيت.",
+   "explain_en": "The exhaust first, then power, then the fins, then the oil."
+  },
+  {
+   "q_ar": "لماذا الزعانف كثيرة ورقيقة؟",
+   "q_en": "Why are the fins many and thin?",
+   "choices_ar": [
+    "لتخفيف صوت المحرك",
+    "لتحمل وزن الغطاء",
+    "لتخزين الحرارة",
+    "لزيادة السطح الذي يلمس الهواء"
+   ],
+   "choices_en": [
+    "To quiet the engine",
+    "To carry the weight of the cowling",
+    "To store heat",
+    "To increase the surface that touches the air"
+   ],
+   "answer": 3,
+   "explain_ar": "الهواء يأخذ الحرارة من السطح. وجهان لكل زعنفة يعنيان سطحاً أكبر بقليل من المعدن.",
+   "explain_en": "Air takes heat from the surface. Two faces on each fin mean more surface with little metal."
+  },
+  {
+   "q_ar": "ماذا تتوقع حول مكان انكسرت فيه زعانف كثيرة؟",
+   "q_en": "What do you expect around a place where many fins are broken?",
+   "choices_ar": [
+    "بقعة ساخنة",
+    "بقعة باردة",
+    "ضغط زيت أعلى",
+    "لا شيء"
+   ],
+   "choices_en": [
+    "A hot spot",
+    "A cold spot",
+    "Higher oil pressure",
+    "Nothing"
+   ],
+   "answer": 0,
+   "explain_ar": "السطح نقص هناك، فتخرج حرارة أقل من المكان نفسه.",
+   "explain_en": "The surface is smaller there, so less heat leaves from that place."
+  },
+  {
+   "q_ar": "أي من هذه في يد طيار 172S لتبريد المحرك في الصعود؟",
+   "q_en": "Which of these can a 172S pilot use to cool the engine in a climb?",
+   "choices_ar": [
+    "فتح بوابات الغطاء",
+    "زيادة السرعة بخفض الأنف قليلاً",
+    "تغيير خطوة المروحة",
+    "إيقاف مضخة الزيت"
+   ],
+   "choices_en": [
+    "Opening the cowl flaps",
+    "More speed, by lowering the nose a little",
+    "Changing the pitch of the propeller",
+    "Stopping the oil pump"
+   ],
+   "answer": 1,
+   "explain_ar": "لا بوابات غطاء ولا خطوة متغيرة في هذه الطائرة. السرعة تدفع هواءً أكثر.",
+   "explain_en": "This aircraft has no cowl flaps and no variable pitch. Speed pushes more air."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, Engine Cooling Systems, pp. 6-32 to 6-37, Figures 6-50, 6-55 and 6-56; Chapter 1, p. 1-35, Figure 1-42"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Cooling System, p. 7-36"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "حصص الحرارة في محرك مكبسي عام: العادم {{fact:heat.exhaust}}، والقدرة {{fact:heat.power}}، والزعانف {{fact:heat.fins}}، والزيت {{fact:heat.oil}}.",
+   "reason": "Proposed facts heat.* (facts.d/E151.json), read in PP Figure 1-42, p. 1-35. Page 6-1 of the same book gives oil a much larger share of the cooling (\"up to 50 percent\"); the figure is used here. To be confirmed by a second reader."
+  },
+  {
+   "claim_ar": "غالون واحد من بنزين الطيران يكفي ليغلي {{fact:ex.boil_water}} من الماء.",
+   "reason": "Proposed fact ex.boil_water (facts.d/E151.json), the handbook's own comparison, read in PP p. 6-32; to be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

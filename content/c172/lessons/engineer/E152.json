@@ -1,0 +1,295 @@
+{
+ "id": "E152",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 152,
+ "title_ar": "أساسيات المروحة: الخطوة والزاوية والانزلاق",
+ "title_en": "Propeller basics: pitch, angle and slip",
+ "ata": [
+  "61"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح لماذا الشفرة جناح يدور، ولماذا هي ملتوية.",
+  "أن تفرّق بين زاوية الشفرة والخطوة.",
+  "أن تفرّق بين الخطوة الهندسية والفعلية وتقول ما الانزلاق.",
+  "أن تشرح لماذا مروحة السيسنا حل وسط."
+ ],
+ "objectives_en": [
+  "Explain why a blade is a rotating wing, and why it is twisted.",
+  "Tell blade angle and pitch apart.",
+  "Tell geometric and effective pitch apart, and say what slip is.",
+  "Explain why the propeller of the Cessna is a compromise."
+ ],
+ "summary_ar": "المروحة تتقدم في الهواء كما يتقدم البرغي في الخشب، لكن الهواء يفلت منها قليلاً. الخطوة الهندسية ما كانت ستقطعه بلا انزلاق، والفعلية ما قطعته حقاً، والفرق هو الانزلاق.",
+ "summary_en": "A propeller advances through the air as a screw advances through wood, but the air gives way a little. Geometric pitch is what it would travel with no slip, effective pitch is what it really travels, and the difference is the slip.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "برغي في الهواء",
+   "heading_en": "A screw in the air",
+   "text": "أدر برغياً في خشبة لفة واحدة فيدخل مسافة ثابتة. اللفة الثانية تعطي المسافة نفسها. الآن انظر إلى مروحة السيسنا والطائرة واقفة بقدرة كاملة على المكابح: تدور آلاف اللفات ولا تتقدم متراً. وبعد دقائق، في الطيران المستوي، تتقدم الطائرة في كل لفة مسافة معتبرة. المروحة هي هي. فما الذي تغيّر؟\n\nالجواب في ثلاث كلمات: الزاوية، والخطوة، والانزلاق. ومنها تفهم لماذا يبدو المحرك مرتاحاً في الطيران السريع ومتعباً في أول الإقلاع.",
+   "text_en": "Turn a screw in a piece of wood once, and it goes in a fixed distance. The second turn gives the same distance. Now look at the propeller of the Cessna while the aircraft stands at full power on its brakes: it makes thousands of turns and does not advance one meter. A few minutes later, in level flight, the aircraft advances a good distance with every turn. The propeller is the same. So what changed?\n\nThe answer is in three words: angle, pitch and slip. They tell you why the engine seems at ease in fast flight and labors at the start of the takeoff."
+  },
+  {
+   "type": "text",
+   "heading": "الشفرة جناح يدور",
+   "heading_en": "A blade is a rotating wing",
+   "text": "اقطع شفرة المروحة بالعرض كما تقطع رغيفاً، فترى مقطعاً انسيابياً (Airfoil) كمقطع الجناح: حافة أمامية سميكة، وظهر محدب إلى الأمام، ووجه شبه مسطح نحو الطيار. حين تدور الشفرة تلاقي الهواء بزاوية، فيقل الضغط أمامها ويزيد خلفها، وتنتج قوة. قوة الجناح ترفع، وقوة الشفرة تسحب إلى الأمام: هي قوة الدفع (Thrust).\n\nوزاوية الشفرة (Blade angle) هي الزاوية بين وتر المقطع ومستوى الدوران. في مروحة السيسنا هذه الزاوية ثابتة من المصنع: لا تتغير في الطيران.",
+   "text_en": "Cut a propeller blade across, as you slice a loaf, and you see an airfoil like that of a wing: a thick leading edge, a cambered back toward the front, and a nearly flat face toward the pilot. When the blade turns it meets the air at an angle; the pressure drops in front of it and rises behind it, and a force appears. The force of a wing lifts; the force of a blade pulls forward: it is thrust.\n\nBlade angle is the angle between the chord of the section and the plane of rotation. On the propeller of the Cessna this angle is fixed at the factory: it does not change in flight."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا الشفرة ملتوية؟",
+   "heading_en": "Why is the blade twisted?",
+   "text": "انظر إلى الشفرة من طرفها نحو المحور: الزاوية كبيرة قرب المحور وصغيرة عند الطرف. السبب في السرعة. في اللفة الواحدة يقطع الطرف دائرة كبيرة، ويقطع الجزء القريب من المحور دائرة صغيرة، في الزمن نفسه. الطرف أسرع بكثير.\n\nلو كانت الزاوية واحدة على طول الشفرة لعمل جزء وأفسد جزء. فيُدار المقطع تدريجياً حتى تلاقي كل قطعة الهواء بزاوية هجوم (Angle of attack) صغيرة متقاربة. هذا الالتواء مقصود، وليس انحناء من ضربة.",
+   "text_en": "Look along the blade from its tip toward the hub: the angle is large near the hub and small at the tip. The reason is speed. In one turn the tip travels a big circle, and the part near the hub a small one, in the same time. The tip is much faster.\n\nIf the angle were the same along the whole blade, one part would work and another would spoil it. So the section is turned little by little until every piece meets the air at a small and similar angle of attack. This twist is intended; it is not a bend from a strike."
+  },
+  {
+   "type": "text",
+   "heading": "الخطوة والانزلاق",
+   "heading_en": "Pitch and slip",
+   "text": "الخطوة (Propeller pitch) مسافة، لا زاوية: كم تتقدم المروحة في لفة واحدة. ولها قيمتان. الخطوة الهندسية (Geometric pitch) هي ما كانت ستقطعه لو كان الهواء صلباً كالخشب. والخطوة الفعلية (Effective pitch) هي ما قطعته حقاً. والفرق بينهما انزلاق المروحة (Propeller slip):\n\nالخطوة الهندسية − الخطوة الفعلية = الانزلاق.\n\nوالاسم لا يعني عيباً. بلا انزلاق لا زاوية هجوم، وبلا زاوية هجوم يكاد الدفع يختفي. الشفرة تحتاج إلى قليل من الانزلاق لتعمل، والكثير منه هدر.\n\nوكيف تعرف الخطوة الفعلية؟ اقسم المسافة التي تقطعها الطائرة في دقيقة على عدد اللفات في تلك الدقيقة.",
+   "text_en": "Propeller pitch is a distance, not an angle: how far the propeller advances in one turn. It has two values. The geometric pitch is what it would travel if the air were solid like wood. The effective pitch is what it really travelled. The difference between them is the propeller slip:\n\nGeometric pitch − effective pitch = slip.\n\nThe name does not mean a defect. Without slip there is no angle of attack, and without an angle of attack thrust almost disappears. The blade needs a little slip to work; a lot of it is waste.\n\nAnd how do you find the effective pitch? Divide the distance that the aircraft travels in a minute by the number of turns in that minute."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "one_turn_advance",
+   "caption": "لفة واحدة في كل مرة، والطائرة تتقدم نحو اليسار. في الدائرة مقطع الشفرة والهواء القادم إليه. الزوايا والمسافات للتوضيح.",
+   "caption_en": "One turn each time, with the aircraft advancing to the left. In the circle, the blade section and the air coming to it. Angles and distances are only illustrative.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "تخيّل الهواء صلباً كالخشب: لفة واحدة تتقدم بالمروحة خطوتها الهندسية كاملة.",
+     "text_en": "Imagine the air solid like wood: one turn moves the propeller forward by its full geometric pitch."
+    },
+    {
+     "at": 0.21,
+     "show": 0.4,
+     "text": "طيران سريع في هواء حقيقي: اللفة نفسها تتقدم أقل قليلاً. ما نقص هو الانزلاق.",
+     "text_en": "Fast flight in real air: the same turn advances a little less. What is missing is the slip."
+    },
+    {
+     "at": 0.44,
+     "show": 0.62,
+     "text": "صعود بطيء: التقدم أقل والانزلاق أكبر، فتكبر زاوية الهجوم على الشفرة.",
+     "text_en": "A slow climb: less advance and more slip, so the angle of attack of the blade grows."
+    },
+    {
+     "at": 0.66,
+     "show": 0.84,
+     "text": "واقفة على المدرج: تدور ولا تتقدم. كل الخطوة انزلاق، والهواء يندفع إلى الخلف.",
+     "text_en": "Standing on the runway: it turns and does not advance. The whole pitch is slip, and the air rushes back."
+    },
+    {
+     "at": 0.9,
+     "show": 1,
+     "text": "قارن: مروحة واحدة وخطوة هندسية واحدة. كلما أبطأت الطائرة قصرت الخطوة الفعلية وكبرت زاوية الهجوم.",
+     "text_en": "Compare: one propeller and one geometric pitch. The slower the aircraft, the shorter the effective pitch and the larger the angle of attack."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "مروحة السيسنا: حل وسط",
+   "heading_en": "The propeller of the Cessna: a compromise",
+   "text": "مروحة 172S قطعة واحدة من سبيكة ألمنيوم مطروقة، بشفرتين، قطرها {{fact:prop.diameter}} وخطوتها ثابتة. ما معنى ثابتة هنا؟ أن الخطوة الهندسية لا تتغير. أما الفعلية فتتغير كل لحظة مع سرعتك ودوراتك.\n\nلهذا تكون المروحة ثابتة الخطوة (Fixed-pitch propeller) في أحسن حالها عند سرعة واحدة ودورات واحدة. خطوة صغيرة تعطي إقلاعاً وصعوداً أقوى وتخسر في الطيران السريع. وخطوة كبيرة تفعل العكس. والصانع يختار بينهما. ويضع كتاب PHAK كفاءة المراوح بين {{fact:phak.prop_efficiency_range}}، حسب مقدار الانزلاق.\n\nمقابل هذه الخسارة تربح بساطة: لا ذراع للمروحة في القمرة، ولا آلية في المحور تحتاج إلى صيانة.",
+   "text_en": "The propeller of the 172S is one piece of forged aluminum alloy with two blades, a diameter of {{fact:prop.diameter}} and a fixed pitch. What does fixed mean here? That the geometric pitch does not change. The effective pitch changes every moment with your speed and your RPM.\n\nThis is why a fixed-pitch propeller is at its best at one speed and one RPM. A small pitch gives a stronger takeoff and climb and loses in fast flight. A large pitch does the opposite. The maker chooses between them. The PHAK puts the efficiency of propellers at {{fact:phak.prop_efficiency_range}}, depending on how much they slip.\n\nIn return for this loss you gain simplicity: no propeller lever in the cockpit, and no mechanism in the hub to maintain."
+  },
+  {
+   "type": "show3d",
+   "label": "المروحة ومخروطها: انظر إلى التواء الشفرة",
+   "label_en": "The propeller and its spinner: look at the twist of the blade",
+   "parts": [
+    "propeller",
+    "propeller_tip",
+    "spinner"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "الخانق وعداد الدورات: لا ذراع لخطوة المروحة",
+   "label_en": "The throttle and the RPM indicator: there is no propeller pitch lever",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "رقمان على المروحة",
+   "title_en": "Two numbers on a propeller",
+   "text": "كثير من المراوح الثابتة يُعرَّف برقمين: القطر، ثم الخطوة، وكلاهما بالبوصة. الأول تقيسه بشريط القياس، والثاني لا تراه: هو المسافة النظرية في لفة واحدة. لا تستبدل مروحة بأخرى لأن القطر متشابه؛ المروحة تُصمَّم لمحرك معين وطائرة معينة معاً.",
+   "text_en": "Many fixed propellers are described by two numbers: the diameter, then the pitch, both in inches. You can measure the first with a tape; the second you cannot see: it is the theoretical distance in one turn. Do not replace one propeller with another because the diameter is similar; a propeller is designed for a given engine and a given aircraft together."
+  },
+  {
+   "type": "check",
+   "q_ar": "أين الانزلاق أكبر: في بداية الإقلاع بالخانق الكامل، أم في الطيران المستوي السريع؟",
+   "q_en": "Where is the slip larger: at the start of the takeoff at full throttle, or in fast level flight?",
+   "a_ar": "في بداية الإقلاع. الطائرة تكاد لا تتقدم، فالخطوة الفعلية قريبة من الصفر، والخطوة الهندسية كما هي.",
+   "a_en": "At the start of the takeoff. The aircraft hardly advances, so the effective pitch is near zero while the geometric pitch is unchanged."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الخطوة هي زاوية الشفرة.» يستعملهما الناس كأنهما واحد لأن إحداهما تتبع الأخرى. لكن الزاوية بالدرجات، والخطوة مسافة.\n\n«انزلاق المروحة عطل.» هو جزء من عملها، وليس له علاقة بانزلاق الطائرة في المنعطف.\n\n«الشفرة منحنية، إذاً أصابها شيء.» الالتواء المنتظم تصميم. الذي يقلقك هو شفرة تختلف عن أختها. فحصها في الدرسين E089 وE090.\n\n«دورات أكثر دفع أكثر دائماً.» في نزول سريع ترتفع الدورات لأن الهواء يخفف الحمل عن الشفرة، راجع الدرس P135.",
+   "text_en": "\"Pitch is the blade angle.\" People use them as if they were one, because one follows the other. But the angle is in degrees, and pitch is a distance.\n\n\"Propeller slip is a fault.\" It is part of its work, and has nothing to do with the slip of the aircraft in a turn.\n\n\"The blade is curved, so something hit it.\" An even twist is design. What should worry you is a blade that differs from its sister. Its inspection is in lessons E089 and E090.\n\n\"More RPM is always more thrust.\" In a fast descent the RPM rises because the air takes load off the blade; see lesson P135."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الشفرة جناح يدور، ملتوٍ لأن طرفه أسرع من جذره. الزاوية بالدرجات، والخطوة مسافة في اللفة. الهندسية ناقص الفعلية يساوي الانزلاق. ومروحة السيسنا خطوتها الهندسية ثابتة، فكفاءتها أحسن ما تكون عند سرعة ودورات واحدة.",
+   "text_en": "A blade is a rotating wing, twisted because its tip is faster than its root. The angle is in degrees; pitch is a distance per turn. Geometric minus effective equals slip. And the propeller of the Cessna has a fixed geometric pitch, so its efficiency is best at one speed and one RPM."
+  }
+ ],
+ "key_terms": [
+  "propeller",
+  "blade_angle",
+  "propeller_pitch",
+  "geometric_pitch",
+  "effective_pitch",
+  "propeller_slip",
+  "fixed_pitch_propeller",
+  "airfoil",
+  "angle_of_attack",
+  "thrust"
+ ],
+ "facts_used": [
+  "phak.prop_efficiency_range",
+  "prop.diameter"
+ ],
+ "parts": [
+  "propeller",
+  "propeller_tip",
+  "spinner"
+ ],
+ "cockpit": [
+  "throttle",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الخطوة الهندسية؟",
+   "q_en": "What is geometric pitch?",
+   "choices_ar": [
+    "الزاوية بين الوتر ومستوى الدوران",
+    "المسافة التي قطعتها الطائرة فعلاً في لفة",
+    "المسافة في لفة واحدة لو لم يكن هناك انزلاق",
+    "قطر المروحة"
+   ],
+   "choices_en": [
+    "The angle between the chord and the plane of rotation",
+    "The distance the aircraft really travelled in one turn",
+    "The distance in one turn if there were no slip",
+    "The diameter of the propeller"
+   ],
+   "answer": 2,
+   "explain_ar": "الأولى زاوية الشفرة، والثانية الخطوة الفعلية.",
+   "explain_en": "The first is the blade angle, and the second is the effective pitch."
+  },
+  {
+   "q_ar": "لماذا زاوية الشفرة أصغر عند الطرف؟",
+   "q_en": "Why is the blade angle smaller at the tip?",
+   "choices_ar": [
+    "لأن الطرف أسرع من الأجزاء القريبة من المحور",
+    "لأن المعدن هناك أرق",
+    "لأن الطرف لا ينتج دفعاً",
+    "لتقليل صدأ الطرف"
+   ],
+   "choices_en": [
+    "Because the tip is faster than the parts near the hub",
+    "Because the metal is thinner there",
+    "Because the tip makes no thrust",
+    "To reduce rust at the tip"
+   ],
+   "answer": 0,
+   "explain_ar": "الالتواء يحفظ زاوية هجوم متقاربة على طول الشفرة.",
+   "explain_en": "The twist keeps a similar angle of attack along the blade."
+  },
+  {
+   "q_ar": "الطائرة واقفة على المكابح بقدرة كاملة. كم الخطوة الفعلية؟",
+   "q_en": "The aircraft stands on its brakes at full power. What is the effective pitch?",
+   "choices_ar": [
+    "تساوي الخطوة الهندسية",
+    "نصف الهندسية",
+    "أكبر من الهندسية",
+    "صفر"
+   ],
+   "choices_en": [
+    "Equal to the geometric pitch",
+    "Half the geometric pitch",
+    "Larger than the geometric pitch",
+    "Zero"
+   ],
+   "answer": 3,
+   "explain_ar": "لا تقدم، فكل الخطوة انزلاق.",
+   "explain_en": "No advance, so the whole pitch is slip."
+  },
+  {
+   "q_ar": "ما الذي يبقى ثابتاً في مروحة 172S طول الرحلة؟",
+   "q_en": "What stays the same on the propeller of the 172S for the whole flight?",
+   "choices_ar": [
+    "الخطوة الفعلية",
+    "زاوية الشفرة",
+    "الانزلاق",
+    "زاوية هجوم الشفرة"
+   ],
+   "choices_en": [
+    "The effective pitch",
+    "The blade angle",
+    "The slip",
+    "The angle of attack of the blade"
+   ],
+   "answer": 1,
+   "explain_ar": "الزاوية من المصنع. والباقي يتغير مع السرعة والدورات.",
+   "explain_en": "The angle comes from the factory. The rest changes with speed and RPM."
+  },
+  {
+   "q_ar": "مروحة صُممت بخطوة أصغر. أين تتوقع أن تكون أفضل؟",
+   "q_en": "A propeller is designed with a smaller pitch. Where do you expect it to be better?",
+   "choices_ar": [
+    "في الطيران السريع",
+    "في الهبوط",
+    "في الإقلاع والصعود",
+    "في كل السرعات"
+   ],
+   "choices_en": [
+    "In fast flight",
+    "In landing",
+    "In takeoff and climb",
+    "At every speed"
+   ],
+   "answer": 2,
+   "explain_ar": "الخطوة الصغيرة تناسب السرعة البطيئة. لا خطوة ثابتة تناسب كل السرعات.",
+   "explain_en": "A small pitch suits a low speed. No fixed pitch suits every speed."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, Basic Propeller Principles, pp. 5-28 to 5-30, Figures 5-43 to 5-46; Chapter 7, pp. 7-4 to 7-5"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 7, pp. 7-2 to 7-5, Figures 7-4 to 7-7"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Propeller, p. 7-36"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

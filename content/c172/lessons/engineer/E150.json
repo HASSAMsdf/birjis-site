@@ -1,0 +1,302 @@
+{
+ "id": "E150",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 150,
+ "title_ar": "لزوجة الزيت ودرجاته",
+ "title_en": "Oil viscosity and grades",
+ "ata": [
+  "79",
+  "12"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تعرّف اللزوجة وتشرح كيف تغيّرها الحرارة.",
+  "أن تقرأ درجة على عبوة زيت طيران وتقول ماذا تعني وماذا لا تعني.",
+  "أن تشرح كيف يتصرف الزيت متعدد الدرجات بارداً وحاراً.",
+  "أن تعرف من يقرر درجة الزيت في السيسنا."
+ ],
+ "objectives_en": [
+  "Define viscosity and explain how temperature changes it.",
+  "Read a grade on a can of aviation oil and say what it means and what it does not.",
+  "Explain how multigrade oil behaves when cold and when hot.",
+  "Know what decides the oil grade for the Cessna."
+ ],
+ "summary_ar": "الزيت البارد ثقيل يصل متأخراً، والحار خفيف قد ينقطع غشاؤه. رقم الدرجة يصف هذا الثقل فقط، لا جودة الزيت. ومتعدد الدرجات يتصرف بارداً كزيت خفيف، وحاراً كزيت ثقيل.",
+ "summary_en": "Cold oil is thick and arrives late; hot oil is thin and its film may break. The grade number describes only this thickness, not the quality of the oil. Multigrade oil behaves like a light oil when cold and like a heavy one when hot.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "صباح بارد ومحرك لا يريد أن يدور",
+   "heading_en": "A cold morning and an engine that does not want to turn",
+   "text": "شتاء، والطائرة باتت في الساحة. تدير المفتاح فتدور المروحة بثقل، كأن أحداً يمسكها. وحين يشتغل المحرك يتأخر مؤشر ضغط الزيت في الصعود. البطارية سليمة. ما تغيّر هو الزيت: صار في الليل ثقيلاً كالعسل البارد.\n\nهذه الثواني غالية. يذكر كتاب المحركات أن بدء التشغيل قد يصنع حتى {{fact:oil.start_wear}} من البلى المعتاد في المحرك، لأن الأجزاء تتحرك قبل أن يصلها الزيت.",
+   "text_en": "It is winter, and the aircraft spent the night on the ramp. You turn the key and the propeller turns heavily, as if someone were holding it. When the engine starts, the oil pressure gauge is slow to rise. The battery is fine. What changed is the oil: overnight it became as thick as cold honey.\n\nThese seconds are expensive. The powerplant handbook says that starting may cause up to {{fact:oil.start_wear}} of the normal wear of an engine, because the parts move before the oil reaches them."
+  },
+  {
+   "type": "text",
+   "heading": "اللزوجة: كم يقاوم السائل الجريان",
+   "heading_en": "Viscosity: how much a liquid resists flowing",
+   "text": "اللزوجة (Viscosity) هي مقاومة السائل للجريان. العسل لزوجته عالية، والماء لزوجته منخفضة. ولزوجة الزيت ليست ثابتة: كلما سخن خف، وكلما برد ثقل. ونقول هنا «ثقيل» و«خفيف» عن اللزوجة، لا عن الوزن.\n\nوللمحرك عدوان متعاكسان. زيت ثقيل جداً وهو بارد: يصعب على البادئ (Starter) أن يدير المحرك، ويصل الزيت إلى المحامل متأخراً. وزيت خفيف جداً وهو حار: ينقطع غشاء الزيت (Oil film) تحت الحمل فيلمس المعدن المعدن (راجع الدرس E149). الزيت الصحيح خفيف بما يكفي ليجري في البرد، وثقيل بما يكفي ليحمل في الحر.",
+   "text_en": "Viscosity is the resistance of a liquid to flowing. Honey has a high viscosity, and water a low one. The viscosity of oil is not fixed: the hotter it gets, the thinner it is, and the colder, the thicker.\n\nThe engine has two opposite enemies. Oil that is too thick when cold: the starter finds it hard to turn the engine, and the oil reaches the bearings late. And oil that is too thin when hot: the oil film breaks under load, and metal touches metal (see lesson E149). The right oil is thin enough to flow in the cold, and thick enough to carry the load in the heat."
+  },
+  {
+   "type": "text",
+   "heading": "ماذا يقول الرقم؟",
+   "heading_en": "What does the number say?",
+   "text": "الدرجة (Grade) رقم يصف اللزوجة عند حرارة اختبار: رقم أكبر، زيت أثقل. وتجد على العبوات نظامين للشيء نفسه. الرقم التجاري للطيران يقارب ضعف رقم SAE: زيت 80 يقابل SAE 40، وزيت 100 يقابل SAE 50. فلا تظن أن زيت 100 أثقل مرتين من زيت 50. هي اللزوجة نفسها في نظامين.\n\nوحرف W له معنيان. بعد رقم SAE، كما في 20W، يعني أن الزيت يصلح للبرد (Winter). وقبل رقم الطيران، كما في W100، يعني أن الزيت مشتت عديم الرماد (Ashless dispersant oil).\n\nولاحظ ما لا يقوله الرقم: لا يخبرك عن الجودة، ولا عن نوع الزيت. زيتان بالرقم نفسه قد يكون أحدهما معتمداً لمحركك والآخر لا.",
+   "text_en": "The grade is a number that describes the viscosity at a test temperature: a bigger number, a thicker oil. On the cans you find two systems for the same thing. The commercial aviation number is about twice the SAE number: grade 80 corresponds to SAE 40, and grade 100 to SAE 50. So do not think that grade 100 is twice as thick as SAE 50. It is the same viscosity in two systems.\n\nThe letter W has two meanings. After an SAE number, as in 20W, it means that the oil is suitable for the cold (winter). Before an aviation number, as in W100, it means that the oil is ashless dispersant.\n\nAnd note what the number does not say: it tells you nothing about quality, or about the type of oil. Of two oils with the same number, one may be approved for your engine and the other not."
+  },
+  {
+   "type": "text",
+   "heading": "مؤشر اللزوجة ومتعدد الدرجات",
+   "heading_en": "Viscosity index and multigrade oil",
+   "text": "كل زيت يخف بالحرارة، لكن بعضها يخف كثيراً وبعضها قليلاً. مؤشر اللزوجة (Viscosity index) يقيس ذلك: مؤشر عالٍ يعني تغيّراً أقل بين البرد والحر.\n\nالزيت أحادي الدرجة (Monograde oil) له رقم واحد، مثل 50. والزيت متعدد الدرجات (Multigrade oil) له رقمان، مثل 20W-50: وهو بارد يجري كزيت خفيف درجته 20W، وحين يسخن يحمل كزيت درجته 50.\n\nانتبه إلى الفهم الخاطئ هنا: لا يصير أثقل حين يسخن. هو يخف كغيره، لكنه يخف أقل. بدأ أخف من زيت 50 في البرد، والتقى به في الحر.",
+   "text_en": "Every oil gets thinner with heat, but some get much thinner and some only a little. The viscosity index measures this: a high index means a smaller change between cold and hot.\n\nA monograde oil has one number, such as 50. A multigrade oil has two, such as 20W-50: when cold it flows like a light oil of grade 20W, and when hot it carries the load like an oil of grade 50.\n\nBeware of the wrong idea here: it does not become thicker when it gets hot. It gets thinner like any other, but less so. It started thinner than a grade 50 oil in the cold, and met it in the heat."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "ball_three_oils",
+   "caption": "كرات متساوية تسقط في ثلاثة زيوت. سرعة الكرة تعني لزوجة أقل. السرعات للمقارنة فقط.",
+   "caption_en": "Equal balls fall through three oils. A faster ball means a lower viscosity. The speeds are only for comparison.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.06,
+     "text": "ثلاثة أنابيب باردة وثلاث كرات متساوية: زيت 20W، وزيت 20W-50، وزيت 50.",
+     "text_en": "Three cold tubes and three equal balls: a 20W oil, a 20W-50 oil and a grade 50 oil."
+    },
+    {
+     "at": 0.12,
+     "show": 0.34,
+     "text": "في البرد: الكرتان في 20W و20W-50 تصلان معاً، وكرة 50 ما زالت في الطريق.",
+     "text_en": "In the cold: the balls in 20W and 20W-50 arrive together, and the ball in grade 50 is still on its way."
+    },
+    {
+     "at": 0.4,
+     "show": 0.52,
+     "text": "ترفع الحرارة وتعيد الكرات إلى فوق. الزيوت الثلاثة صارت أخف.",
+     "text_en": "You raise the temperature and lift the balls again. All three oils are thinner now."
+    },
+    {
+     "at": 0.56,
+     "show": 0.67,
+     "text": "في الحر: كرة 20W تسبق، وكرتا 20W-50 و50 تنزلان معاً.",
+     "text_en": "In the heat: the 20W ball is ahead, and the balls in 20W-50 and 50 go down together."
+    },
+    {
+     "at": 0.8,
+     "show": 1,
+     "text": "النتيجة: 50 بطيء في البرد، و20W ضعيف في الحر، ومتعدد الدرجات نجح في الاثنين.",
+     "text_en": "The result: 50 is slow in the cold, 20W is weak in the heat, and the multigrade passed both."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يحتاج محرك الطائرة إلى زيت ثقيل؟",
+   "heading_en": "Why does an aircraft engine need a thick oil?",
+   "text": "محرك مبرَّد بالهواء مثل محرك السيسنا أجزاؤه كبيرة، ومن معادن مختلفة تتمدد كل واحدة بمقدار. لذلك تُترك بينها خلوصات (Clearances) أوسع حتى لا تنحشر وهي حارة. والخلوص الواسع يحتاج إلى زيت أثقل ليملأه. ثم إن حرارة التشغيل عالية، والضغط على المحامل عالٍ، وكلاهما يطرد الزيت الخفيف. وزيت السيارات ليس في قائمة الدليل، فلا تضعه في هذا المحرك ولو كان جديداً وغالياً.",
+   "text_en": "An air-cooled engine like that of the Cessna has big parts, made of different metals that each expand by its own amount. So wider clearances are left between them, to keep them from jamming when hot. And a wide clearance needs a thicker oil to fill it. Besides, the operating temperature is high and the pressure on the bearings is high, and both drive out a thin oil. This is why the oil of your car does not suit this engine, even if it is new and expensive."
+  },
+  {
+   "type": "text",
+   "heading": "من يقرر في السيسنا؟",
+   "heading_en": "What decides on the Cessna?",
+   "text": "ليس الذوق ولا السعر. دليل 172S يعطي الدرجة حسب حرارة الجو: رقم أكبر للأيام الحارة، وأصغر للباردة، ويقبل متعدد الدرجات في كل الحرارات. وفيه أيضاً نوع الزيت: معدني صرف في ساعات المحرك الأولى، ثم مشتت عديم الرماد بعدها. خذ الدرجة والمواصفة من الدليل ومن منشور صانع المحرك، لا من هذا الدرس.\n\nوحتى الزيت الصحيح له حد في البرد الشديد. عندها تسخّن المحرك والزيت قبل التشغيل (Engine preheat)، راجع الدرس P072.",
+   "text_en": "Neither taste nor price. The manual of the 172S gives the grade by the outside temperature: a bigger number for hot days and a smaller one for cold days, and it accepts multigrade oil at all temperatures. It also gives the type of oil: straight mineral oil in the first hours of the engine, then ashless dispersant oil. Take the grade and the specification from the manual and from the publication of the engine maker, not from this lesson.\n\nEven the right oil has a limit in severe cold. Then you preheat the engine and the oil before starting; see lesson P072."
+  },
+  {
+   "type": "show3d",
+   "label": "عند غطاء التعبئة تقرأ المستوى وتضيف الدرجة الصحيحة",
+   "label_en": "At the filler cap you read the level and add the right grade",
+   "parts": [
+    "oil_filler_dipstick",
+    "oil_access_door",
+    "oil_pump",
+    "oil_cooler"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "بعد التشغيل راقب ضغط الزيت حتى يصعد",
+   "label_en": "After starting, watch the oil pressure until it rises",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "قبل أن تصب",
+   "title_en": "Before you pour",
+   "text": "اقرأ على العبوة ثلاثة أشياء لا واحداً: المواصفة، والدرجة، والنوع. ثم اقرأ سجل الطائرة لتعرف ماذا في الحوض الآن. لا تخلط من رأسك، فالإضافة تُسجَّل، راجع الدرس E026.",
+   "text_en": "Read three things on the can, not one: the specification, the grade and the type. Then read the record of the aircraft to know what is in the sump now. Do not mix by guessing; what you add is recorded, see lesson E026."
+  },
+  {
+   "type": "check",
+   "q_ar": "عبوة مكتوب عليها W100 وأخرى SAE 50. هل الزيتان مختلفان في اللزوجة؟",
+   "q_en": "One can says W100 and another SAE 50. Do the two oils differ in viscosity?",
+   "a_ar": "لا، الدرجتان متقابلتان. الذي يخبرك به الحرف W هنا هو النوع: مشتت عديم الرماد. وعلى العبوة الثانية تبحث عن النوع في مكان آخر.",
+   "a_en": "No, the two grades correspond. What the letter W tells you here is the type: ashless dispersant. On the second can you look for the type somewhere else."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الأثقل يحمي أكثر.» الأثقل في البرد يصل متأخراً، والبلى يحدث قبل وصوله.\n\n«المؤشر يقول ضغطاً عالياً، إذاً التزييت ممتاز.» الزيت البارد الثقيل يرفع الضغط لأنه لا يجري بسهولة. الضغط ليس كمية.\n\n«متعدد الدرجات خلطة من زيت 20 وزيت 50.» لا. أساسه زيت عالي مؤشر اللزوجة، ومعه إضافات تقلل تغيّره بالحرارة.",
+   "text_en": "\"Thicker protects more.\" In the cold the thicker oil arrives late, and the wear happens before it arrives.\n\n\"The gauge shows high pressure, so lubrication is excellent.\" Cold, thick oil raises the pressure because it does not flow easily. Pressure is not quantity.\n\n\"Multigrade is a mix of a 20 oil and a 50 oil.\" No. Its base is an oil with a high viscosity index, with additives that reduce its change with heat."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "اللزوجة مقاومة الجريان، والحرارة تنقصها. الرقم يصف اللزوجة وحدها. ومتعدد الدرجات خفيف في البرد كرقمه الصغير، ويحمل في الحر كرقمه الكبير. والاختيار من دليل الطائرة حسب حرارة الجو.",
+   "text_en": "Viscosity is the resistance to flowing, and heat reduces it. The number describes viscosity alone. A multigrade oil is as thin in the cold as its small number, and carries the load in the heat like its big number. And the choice comes from the manual of the aircraft, by the outside temperature."
+  }
+ ],
+ "key_terms": [
+  "viscosity",
+  "oil_grade",
+  "viscosity_index",
+  "monograde_oil",
+  "multigrade_oil",
+  "oil_film",
+  "ashless_dispersant_oil",
+  "engine_break_in",
+  "engine_preheat"
+ ],
+ "facts_used": [
+  "oil.start_wear"
+ ],
+ "parts": [
+  "oil_filler_dipstick",
+  "oil_access_door",
+  "oil_pump",
+  "oil_cooler"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ماذا يحدث للزوجة الزيت حين يسخن؟",
+   "q_en": "What happens to the viscosity of oil when it gets hot?",
+   "choices_ar": [
+    "تنقص فيخف الزيت",
+    "تزيد فيثقل الزيت",
+    "تبقى كما هي",
+    "تتبع لون الزيت"
+   ],
+   "choices_en": [
+    "It drops and the oil gets thinner",
+    "It rises and the oil gets thicker",
+    "It stays the same",
+    "It follows the color of the oil"
+   ],
+   "answer": 0,
+   "explain_ar": "كل الزيوت تخف بالحرارة، ومنها متعدد الدرجات. الفرق في المقدار.",
+   "explain_en": "All oils get thinner with heat, multigrade too. The difference is in how much."
+  },
+  {
+   "q_ar": "زيت 20W-50 وهو بارد يشبه أي زيت؟",
+   "q_en": "When cold, which oil does 20W-50 resemble?",
+   "choices_ar": [
+    "زيت 50",
+    "زيت 100",
+    "زيت 20W",
+    "زيت 70"
+   ],
+   "choices_en": [
+    "A grade 50 oil",
+    "A grade 100 oil",
+    "A 20W oil",
+    "A grade 70 oil"
+   ],
+   "answer": 2,
+   "explain_ar": "الرقم الأول مع W للبرد، والثاني للحرارة العالية.",
+   "explain_en": "The first number, with the W, is for the cold; the second is for high temperature."
+  },
+  {
+   "q_ar": "ماذا يخبرك الرقم 50 على عبوة SAE 50؟",
+   "q_en": "What does the number 50 tell you on a can of SAE 50?",
+   "choices_ar": [
+    "أن الزيت أجود من 40",
+    "اللزوجة فقط",
+    "أن الزيت معتمد لكل محرك",
+    "كم ساعة يبقى صالحاً"
+   ],
+   "choices_en": [
+    "That the oil is better than 40",
+    "The viscosity only",
+    "That the oil is approved for every engine",
+    "How many hours it lasts"
+   ],
+   "answer": 1,
+   "explain_ar": "الدرجة لا تصف الجودة ولا النوع ولا الاعتماد. هذه تقرؤها في المواصفة.",
+   "explain_en": "The grade does not describe quality, type or approval. You read those in the specification."
+  },
+  {
+   "q_ar": "ما خطر زيت أخف من اللازم في محرك حار؟",
+   "q_en": "What is the danger of an oil that is too thin in a hot engine?",
+   "choices_ar": [
+    "يتأخر في الوصول إلى المحامل",
+    "يتجمد في المبرّد",
+    "يثقل على البادئ",
+    "ينقطع غشاؤه تحت الحمل فيتلامس المعدن"
+   ],
+   "choices_en": [
+    "It is late in reaching the bearings",
+    "It freezes in the cooler",
+    "It loads the starter",
+    "Its film breaks under load and metal touches metal"
+   ],
+   "answer": 3,
+   "explain_ar": "الثلاثة الأولى مشكلات الزيت الثقيل البارد.",
+   "explain_en": "The first three are problems of cold, thick oil."
+  },
+  {
+   "q_ar": "أين تجد درجة الزيت لطائرة 172S في يوم حار؟",
+   "q_en": "Where do you find the oil grade for a 172S on a hot day?",
+   "choices_ar": [
+    "على عبوة أقرب بائع",
+    "في جدول دليل الطائرة حسب حرارة الجو",
+    "في لون الزيت القديم",
+    "في عدد ساعات الطيار"
+   ],
+   "choices_en": [
+    "On the can of the nearest shop",
+    "In the table of the aircraft manual, by outside temperature",
+    "In the color of the old oil",
+    "In the hours of the pilot"
+   ],
+   "answer": 1,
+   "explain_ar": "الدليل يربط الدرجة بمدى حرارة الجو، ومعه منشور صانع المحرك للمواصفة.",
+   "explain_en": "The manual links the grade to a range of outside temperature, with the engine maker's publication for the specification."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-2 to 6-3, Figure 6-3"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 8, Oil: Oil Specification and Recommended Viscosity for Temperature Range, p. 8-15"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "بدء التشغيل قد يصنع حتى {{fact:oil.start_wear}} من البلى المعتاد في المحرك.",
+   "reason": "Proposed fact oil.start_wear (facts.d/E150.json), read in PP p. 6-3 (\"up to\"); to be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

@@ -1,0 +1,311 @@
+{
+ "id": "E149",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 149,
+ "title_ar": "ماذا يفعل الزيت: خمس وظائف",
+ "title_en": "What the oil does: five jobs",
+ "ata": [
+  "79",
+  "72"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تعدّد وظائف الزيت الخمس وتذكر لكل منها مكاناً في محرك السيسنا.",
+  "أن تشرح كيف يباعد غشاء الزيت بين سطحين يتحركان.",
+  "أن تربط كل علامة، من حرارة أو ضغط أو لون أو صدأ، بالوظيفة التي ضعفت.",
+  "أن تفسّر لماذا تضر الأسابيع الطويلة بلا طيران بالمحرك."
+ ],
+ "objectives_en": [
+  "List the five jobs of the oil and name a place in the engine of the Cessna for each.",
+  "Explain how a film of oil keeps two moving surfaces apart.",
+  "Connect each sign (temperature, pressure, color or rust) with the job that became weak.",
+  "Explain why long weeks without flying harm the engine."
+ ],
+ "summary_ar": "الزيت لا يزيّت فقط. الغشاء نفسه يباعد المعادن، ويحمل حرارتها، ويسد طريق الغاز حول المكبس، وينقل الأوساخ إلى المرشح، ويحمي المعدن بعد أن يقف المحرك.",
+ "summary_en": "Oil does not only lubricate. The same film keeps metals apart, carries away their heat, closes the way of the gas around the piston, takes dirt to the filter, and protects the metal after the engine stops.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "سائل واحد وخمس وظائف",
+   "heading_en": "One liquid, five jobs",
+   "text": "كل محرك يموت بسرعة بلا زيت، وأكثر الطلاب يظنون السبب واحداً: الاحتكاك. الحقيقة أن للزيت خمس وظائف، يؤدي أكثرها في اللحظة نفسها، وفي المكان نفسه أحياناً. إن عرفتها فهمت لماذا يقرأ الفني الزيت كما يقرأ الطبيب الدم.\n\nطريق الزيت في محرك السيسنا، من الحوض إلى المضخة إلى المبرّد والمرشح، في الدرس E086. هنا نسأل سؤالاً آخر: ماذا يفعل حين يصل؟",
+   "text_en": "Any engine dies quickly without oil, and most students think there is one reason: friction. In fact the oil has five jobs, and it does most of them at the same moment, sometimes in the same place. Once you know them, you understand why a technician reads the oil as a doctor reads blood.\n\nThe way of the oil in the engine of the Cessna, from the sump to the pump to the cooler and the filter, is in lesson E086. Here we ask another question: what does it do when it gets there?"
+  },
+  {
+   "type": "text",
+   "heading": "الأولى: التزييت",
+   "heading_en": "First: lubrication",
+   "text": "المس سطحاً مصقولاً فتحسبه أملس. تحت المجهر هو نتوءات صغيرة. إذا انزلق معدن على معدن اصطدمت النتوءات، فتسخن وتنكسر: هذا احتكاك وبلى (راجع الدرس E105).\n\nغشاء الزيت (Oil film) طبقة رقيقة تدخل بين السطحين فلا يتلامسان. يبقى احتكاك صغير داخل الزيت نفسه، وهو أقل بكثير. والغشاء وسادة أيضاً: كل احتراق فوق المكبس (Piston) ضربة على ذراع التوصيل وعلى محمله حول عمود المرفق (Crankshaft)، والزيت يمتصها. على الزيت أن يتحمل الضربة ولا يُعصر من مكانه.",
+   "text_en": "Touch a polished surface and you think it is smooth. Under a microscope it is small peaks. When metal slides on metal the peaks hit each other, get hot and break: this is friction and wear (see lesson E105).\n\nThe oil film is a thin layer that gets between the two surfaces, so they do not touch. A small friction remains inside the oil itself, and it is much less. The film is also a cushion: every firing above the piston is a blow on the connecting rod and on its bearing around the crankshaft, and the oil absorbs it. The oil must take the blow without being squeezed out of its place."
+  },
+  {
+   "type": "text",
+   "heading": "الثانية: التبريد",
+   "heading_en": "Second: cooling",
+   "text": "الهواء يبرّد زعانف الأسطوانات من الخارج. لكن هواء التبريد لا يصل إلى المكبس، ولا إلى محامل عمود المرفق. الزيت يصل: يأخذ الحرارة من المكابس وجدران الأسطوانات، ثم يتركها في مبرّد الزيت (Oil cooler). في 172S المبرّد على الحاجز الخلفي الأيمن للمحرك.\n\nلهذا تراقب حرارة الزيت كما تراقب ضغطه. حدها الأعلى في هذه الطائرة {{fact:oil.temp_max_f}}.",
+   "text_en": "Air cools the fins of the cylinders from outside. But the cooling air does not reach the piston, or the bearings of the crankshaft. Oil does: it takes heat from the pistons and the cylinder walls, then leaves it in the oil cooler. On the 172S the cooler is on the right rear baffle of the engine.\n\nThis is why you watch the oil temperature as you watch its pressure. Its upper limit on this aircraft is {{fact:oil.temp_max_f}}."
+  },
+  {
+   "type": "text",
+   "heading": "الثالثة والرابعة: الإحكام والتنظيف",
+   "heading_en": "Third and fourth: sealing and cleaning",
+   "text": "بين المكبس وجدار الأسطوانة فراغ صغير تغلقه حلقات المكبس. لكن معدناً على معدن لا يغلق تماماً. غشاء الزيت يملأ ما بقي، فيبقى غاز الاحتراق فوق المكبس حيث يدفع. إن ضعف هذا الإحكام (Sealing) تسرّب الغاز إلى علبة المرفق (Crankcase)، ونقصت القدرة.\n\nوالزيت ينظّف أيضاً: يلتقط الجسيمات الصغيرة ويحملها معه إلى المرشح. الزيت المشتت عديم الرماد (Ashless dispersant oil) يبقيها معلقة فيه حتى يصيدها المرشح، أو تخرج مع الزيت عند تبديله. لكنه ليس صابوناً: لا يزيل رواسب التصقت من قبل. وما يمسكه المرشح يخبرك بحال المحرك، راجع الدرس E087.",
+   "text_en": "Between the piston and the cylinder wall there is a small gap that the piston rings close. But metal on metal does not close completely. The oil film fills what is left, so the combustion gas stays above the piston, where it pushes. If this sealing becomes weak, gas leaks into the crankcase and power drops.\n\nThe oil also cleans: it picks up small particles and carries them to the filter. Ashless dispersant oil keeps them floating in it until the filter catches them, or until they leave with the oil when it is changed. But it is not a soap: it does not remove deposits that have already stuck. And what the filter catches tells you the state of the engine; see lesson E087."
+  },
+  {
+   "type": "text",
+   "heading": "الخامسة: الحماية بعد التوقف",
+   "heading_en": "Fifth: protection after shutdown",
+   "text": "أوقفت المحرك. يبقى على الأجزاء غشاء زيت رقيق يفصل المعدن عن الهواء الرطب، فيمنع الصدأ والتآكل (Corrosion). لكنه ينزل ويضعف مع الوقت. لذلك تتآكل الأجزاء الداخلية في طائرة تقف أسابيع، ولو كان زيتها جديداً ومستواه كاملاً. دليل الطائرة يوصي بساعة طيران متصلة على الأقل والزيت ساخن، مرة كل {{fact:oil.fly_every}} أو أقل. وللتوقف الأطول إجراء حفظ خاص، راجع الدرس E024.",
+   "text_en": "You have stopped the engine. A thin film of oil stays on the parts and separates the metal from the damp air, so it prevents rust and corrosion. But it runs down and weakens with time. This is why the inside of an engine corrodes in an aircraft that stands for weeks, even if its oil is new and its level is full. The manual of the aircraft recommends at least one continuous hour of flight with hot oil, once every {{fact:oil.fly_every}} or less. A longer stop has its own preservation procedure; see lesson E024."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "film_five_jobs",
+   "caption": "مكان واحد مكبّر جداً: حلقة المكبس وجدار الأسطوانة. سماكة الغشاء والنتوءات مبالغ فيها.",
+   "caption_en": "One place, greatly enlarged: the piston ring and the cylinder wall. The thickness of the film and the peaks are exaggerated.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "بلا زيت: نتوءات الحلقة تصطدم بنتوءات الجدار، فتسخن وتنكسر.",
+     "text_en": "Without oil: the peaks of the ring hit the peaks of the wall, get hot and break."
+    },
+    {
+     "at": 0.16,
+     "show": 0.29,
+     "text": "تزييت: يدخل الغشاء بين السطحين فيتباعدان، ولا يتلامس المعدن.",
+     "text_en": "Lubrication: the film gets between the two surfaces and they move apart; metal no longer touches metal."
+    },
+    {
+     "at": 0.34,
+     "show": 0.46,
+     "text": "تبريد: تنتقل حرارة المكبس إلى الزيت، ويحملها وهو ينزل.",
+     "text_en": "Cooling: the heat of the piston passes into the oil, and the oil carries it down."
+    },
+    {
+     "at": 0.52,
+     "show": 0.63,
+     "text": "إحكام: يضغط الغاز من فوق، والغشاء يسد ما تركته الحلقة.",
+     "text_en": "Sealing: the gas presses from above, and the film closes what the ring left open."
+    },
+    {
+     "at": 0.68,
+     "show": 0.79,
+     "text": "تنظيف: يلتقط الزيت جسيمات عالقة ويأخذها معه نحو المرشح.",
+     "text_en": "Cleaning: the oil picks up particles and takes them with it toward the filter."
+    },
+    {
+     "at": 0.84,
+     "show": 1,
+     "text": "حماية: المحرك واقف، وقطرات الرطوبة تبقى فوق الغشاء ولا تبلغ المعدن.",
+     "text_en": "Protection: the engine is stopped, and drops of moisture stay on the film and do not reach the metal."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "حيث يعمل الزيت: عمود المرفق وذراع التوصيل والحلقات، ثم المبرّد والمرشح",
+   "label_en": "Where the oil works: crankshaft, connecting rod and rings, then the cooler and the filter",
+   "parts": [
+    "crankshaft",
+    "connecting_rod",
+    "piston_rings",
+    "oil_cooler",
+    "oil_filter"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "cockpit",
+   "label": "ضغط الزيت وحرارته يخبرانك عن وظيفتين",
+   "label_en": "Oil pressure and temperature tell you about two of the jobs",
+   "panel": "nxi",
+   "hotspots": [
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ العلامة، ثم اسأل: أي وظيفة ضعفت؟",
+   "title_en": "Read the sign, then ask: which job became weak?",
+   "items": [
+    "برادة معدنية في المرشح: التزييت. غشاء انقطع في مكان ما، فأكل معدن معدناً.",
+    "حرارة زيت عالية وضغطه سليم: التبريد. ابدأ بمبرّد الزيت وطريق الهواء إليه.",
+    "دخان وزيت كثير من فتحة تهوية علبة المرفق (Crankcase breather): الإحكام. غاز يتسرب حول الحلقات ويدفع الزيت.",
+    "زيت يسودّ بعد ساعات قليلة من تبديله: التنظيف مشغول. اسأل من أين تأتي الجسيمات.",
+    "صدأ على جدار أسطوانة: الحماية. كم وقفت الطائرة؟"
+   ],
+   "items_en": [
+    "Metal chips in the filter: lubrication. A film broke somewhere, and metal ate metal.",
+    "High oil temperature with normal pressure: cooling. Start with the oil cooler and the way of the air to it.",
+    "Smoke and much oil from the crankcase breather: sealing. Gas leaks past the rings and pushes the oil out.",
+    "Oil that turns black a few hours after it is changed: cleaning is busy. Ask where the particles come from.",
+    "Rust on a cylinder wall: protection. How long did the aircraft stand?"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "زيت أقل يعني وظائف أقل",
+   "title_en": "Less oil means less of every job",
+   "text": "حوض محرك 172S يسع {{fact:oil.sump}}، ولا يُشغَّل بأقل من {{fact:oil.min_operate}}. الكمية القليلة تدور أسرع وتبرد أقل، فتسخن وتخف. إذا هبط الضغط وصعدت الحرارة معاً فلا تنتظر: هذه علامة على زيت ينقص.",
+   "text_en": "The sump of the 172S engine holds {{fact:oil.sump}}, and the engine is not run on less than {{fact:oil.min_operate}}. A small quantity goes round more often and cools less, so it gets hot and thin. If the pressure drops and the temperature rises together, do not wait: this is a sign of oil running out."
+  },
+  {
+   "type": "check",
+   "q_ar": "وجد الفني صدأ على جدار أسطوانة في طائرة لم تطر منذ أشهر. أي وظيفة من الخمس ضعفت؟",
+   "q_en": "The technician found rust on a cylinder wall in an aircraft that had not flown for months. Which of the five jobs became weak?",
+   "a_ar": "الحماية من التآكل. الغشاء الذي بقي بعد الإيقاف نزل عن الجدار، فوصلت الرطوبة إلى المعدن.",
+   "a_en": "Protection from corrosion. The film left after shutdown ran down the wall, and moisture reached the metal."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«زيت أسود يعني زيتاً فاسداً.» السواد قد يعني أنه ينظّف: يحمل الجسيمات بدلاً من أن يتركها. الحكم لساعات التشغيل وللتحليل، لا للون وحده.\n\n«الهواء يبرّد المحرك والزيت يزيّته.» الاثنان يبرّدان، كل واحد حيث يصل.\n\n«أشغّل المحرك دقيقتين كل أسبوع فأحميه.» التوصية ساعة طيران متصلة والزيت ساخن، ولا يُحسب فيها الدرج والإقلاع والهبوط. دقيقتان على الأرض ليستا بديلاً.",
+   "text_en": "\"Black oil means bad oil.\" Black may mean that it is cleaning: it carries the particles instead of leaving them. The running hours and the analysis decide, not the color alone.\n\n\"Air cools the engine and oil lubricates it.\" Both of them cool, each where it can reach.\n\n\"I run the engine for two minutes every week, so I protect it.\" The recommendation is one continuous hour of flight with hot oil, not counting taxi, takeoff and landing. Two minutes on the ground do not replace it."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "خمس وظائف في غشاء واحد: يزيّت، ويبرّد، ويُحكم، وينظّف، ويحمي. قد تجد كتاباً يعدّها ستاً لأنه يفصل الوسادة عن التزييت. العدد لا يهم. المهم أن تسأل عند كل علامة: أي وظيفة تتكلم؟",
+   "text_en": "Five jobs in one film: it lubricates, cools, seals, cleans and protects. You may find a book that counts six, because it separates the cushion from lubrication. The count does not matter. What matters is to ask at every sign: which job is speaking?"
+  }
+ ],
+ "key_terms": [
+  "oil_film",
+  "friction",
+  "ashless_dispersant_oil",
+  "oil_cooler",
+  "full_flow_oil_filter",
+  "compression_ring",
+  "crankcase",
+  "crankshaft",
+  "corrosion",
+  "engine_preservation"
+ ],
+ "facts_used": [
+  "oil.fly_every",
+  "oil.min_operate",
+  "oil.sump",
+  "oil.temp_max_f"
+ ],
+ "parts": [
+  "crankshaft",
+  "connecting_rod",
+  "piston_rings",
+  "oil_cooler",
+  "oil_filter"
+ ],
+ "cockpit": [
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي يفعله غشاء الزيت بين سطحين يتحركان؟",
+   "q_en": "What does an oil film do between two moving surfaces?",
+   "choices_ar": [
+    "يلصقهما ببعض",
+    "يصقلهما حتى يصيرا أملسين تماماً",
+    "يبقيهما متباعدين فلا يتلامس المعدن",
+    "يبطئ حركتهما"
+   ],
+   "choices_en": [
+    "It sticks them together",
+    "It polishes them until they are perfectly smooth",
+    "It keeps them apart so that metal does not touch metal",
+    "It slows their motion"
+   ],
+   "answer": 2,
+   "explain_ar": "النتوءات تبقى، لكن الزيت يملأ ما بينها. يبقى احتكاك صغير داخل الزيت وحده.",
+   "explain_en": "The peaks stay, but the oil fills what is between them. Only a small friction inside the oil remains."
+  },
+  {
+   "q_ar": "كيف تخرج حرارة المكبس في محرك مبرَّد بالهواء؟",
+   "q_en": "How does the heat of the piston get out of an air-cooled engine?",
+   "choices_ar": [
+    "يأخذ الزيت قسماً مهماً منها ويتركه في المبرّد",
+    "يهب الهواء على المكبس مباشرة",
+    "لا تخرج أبداً",
+    "تخرج مع الوقود السائل"
+   ],
+   "choices_en": [
+    "The oil takes an important part of it and leaves it in the cooler",
+    "Air blows directly on the piston",
+    "It never gets out",
+    "It leaves with the liquid fuel"
+   ],
+   "answer": 0,
+   "explain_ar": "هواء التبريد خارج الأسطوانة. الزيت هو الذي يلمس المكبس من الداخل.",
+   "explain_en": "The cooling air is outside the cylinder. It is the oil that touches the piston from inside."
+  },
+  {
+   "q_ar": "زيت مشتت عديم الرماد في محرك قديم فيه رواسب ملتصقة. ماذا يفعل بها؟",
+   "q_en": "Ashless dispersant oil goes into an old engine with stuck deposits. What does it do to them?",
+   "choices_ar": [
+    "يذيبها كالصابون في يوم واحد",
+    "يحوّلها إلى وقود",
+    "يجعلها تلمع",
+    "لا يزيلها، بل يبقي الجسيمات الجديدة معلقة فيه"
+   ],
+   "choices_en": [
+    "It dissolves them like soap in one day",
+    "It turns them into fuel",
+    "It makes them shine",
+    "It does not remove them; it keeps new particles floating in it"
+   ],
+   "answer": 3,
+   "explain_ar": "التشتيت غير التنظيف بالصابون: يمنع التجمع الجديد ولا يقلع القديم.",
+   "explain_en": "Dispersing is not washing with soap: it prevents new build-up and does not strip off the old."
+  },
+  {
+   "q_ar": "هبط ضغط الزيت وارتفعت حرارته معاً في الطيران. ما أول ما تفكر فيه؟",
+   "q_en": "In flight the oil pressure drops and its temperature rises together. What do you think of first?",
+   "choices_ar": [
+    "المؤشران يبدّلان مكانيهما",
+    "كمية الزيت تنقص",
+    "الجو بارد",
+    "الخليط غني جداً"
+   ],
+   "choices_en": [
+    "The two gauges have changed places",
+    "The quantity of oil is dropping",
+    "The air is cold",
+    "The mixture is too rich"
+   ],
+   "answer": 1,
+   "explain_ar": "زيت قليل يبرد أقل فيسخن، ويخف، وقد لا يصل إلى المضخة. تصرّف فوراً حسب قائمة الطائرة.",
+   "explain_en": "A little oil cools less, so it gets hot and thin, and it may not reach the pump. Act at once, following the aircraft's checklist."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 6, pp. 6-1 to 6-3, Figures 6-1 and 6-2"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, Oil Systems, p. 7-16"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Engine Lubrication System, p. 7-34; Section 8, Flyable Storage, p. 8-13"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "التوصية بالطيران مرة كل {{fact:oil.fly_every}} أو أقل، ساعة متصلة والزيت ساخن.",
+   "reason": "Proposed fact oil.fly_every (facts.d/E149.json), read in NAV3-IM Section 8, Flyable Storage, p. 8-13; to be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

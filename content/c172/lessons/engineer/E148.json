@@ -1,0 +1,306 @@
+{
+ "id": "E148",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 148,
+ "title_ar": "الكفاءة الحجمية والارتفاع",
+ "title_en": "Volumetric efficiency and altitude",
+ "ata": [
+  "72",
+  "73"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تعرّف الكفاءة الحجمية بأنها امتلاء الأسطوانات مقارنة بمرجع ثابت.",
+  "أن تشرح لماذا يسحب المحرك الحجم نفسه في الارتفاع لكن قدرته تنقص.",
+  "أن تعدّد ما ينقص الامتلاء والطائرة على الأرض.",
+  "أن تربط هبوط الدورات عند الخانق الكامل بنقص الهواء."
+ ],
+ "objectives_en": [
+  "Define volumetric efficiency as how full the cylinders are compared with a fixed reference.",
+  "Explain why the engine draws the same volume at altitude but makes less power.",
+  "List what makes the cylinders less full with the aircraft on the ground.",
+  "Connect lower RPM at full throttle with a lack of air."
+ ],
+ "summary_ar": "المحرك مضخة هواء: إزاحته ثابتة، لكن ما يملأها يتغير. الخانق والأنابيب والحرارة والصمامات والارتفاع كلها تقرر كم من الهواء دخل، والهواء الذي دخل يقرر القدرة.",
+ "summary_en": "An engine is an air pump: its displacement is fixed, but what fills it changes. The throttle, the pipes, heat, the valves and altitude all decide how much air came in, and the air that came in decides the power.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "المحرك نفسه، ويوم مختلف",
+   "heading_en": "The same engine, a different day",
+   "text": "طيار يشتكي: «في مطارنا القريب من البحر كان المحرك قوياً. أخذنا الطائرة إلى مطار في الجبل، والخانق كامل، والقدرة ضعيفة. ماذا انكسر؟». يفحص الفني المحرك فلا يجد شيئاً مكسوراً. الأسطوانات لم تصغر، والشمعات بخير. الذي تغيّر هو الهواء الذي يملأ الأسطوانات.\n\nعند دورات معينة، يتبع المحرك قاعدة بسيطة: كلما دخله هواء أكثر أعطى قدرة أكبر. فاسأل دائماً: كم من الهواء دخل؟",
+   "text_en": "A pilot complains: \"At our airport near the sea the engine was strong. We took the aircraft to an airport in the mountains, with full throttle, and the power is weak. What broke?\" The technician checks the engine and finds nothing broken. The cylinders did not shrink and the plugs are fine. What changed is the air that fills the cylinders.\n\nAt a given RPM the engine follows a simple rule: the more air that enters it, the more power it gives. So always ask: how much air came in?"
+  },
+  {
+   "type": "text",
+   "heading": "حجم ثابت، وشحنة تتغير",
+   "heading_en": "A fixed volume, a charge that changes",
+   "text": "عرفت في الدرس E143 إزاحة المكابس (Piston displacement): الحجم الذي تمسحه المكابس، وهو في محرك السيسنا {{fact:engine.displacement}}. هذا الحجم لا يتغير أبداً. لكن كم من الهواء يدخله؟ الشحنة (Charge) هي ما دخل الأسطوانات فعلاً في شوط السحب.\n\nالكفاءة الحجمية (Volumetric efficiency) تقارن الاثنين: حجم الشحنة، بعد أن نحوّله إلى كثافة الهواء القياسي عند سطح البحر، على إزاحة المكابس. المرجع القياسي {{fact:isa.sl_temp_c}} و{{fact:isa.sl_press_inhg}}. لو ملأ الهواء القياسي كل الإزاحة تماماً لكانت الكفاءة مئة في المئة. ومحرك يسحب الهواء بنفسه يبقى تحتها عادة.",
+   "text_en": "In lesson E143 you met piston displacement: the volume that the pistons sweep; in the engine of the Cessna it is {{fact:engine.displacement}}. This volume never changes. But how much air enters it? The charge is what really came into the cylinders in the intake stroke.\n\nVolumetric efficiency compares the two: the volume of the charge, after we convert it to the density of standard air at sea level, over the piston displacement. The standard reference is {{fact:isa.sl_temp_c}} and {{fact:isa.sl_press_inhg}}. If standard air filled the whole displacement exactly, the efficiency would be one hundred percent. An engine that draws the air in by itself normally stays below it."
+  },
+  {
+   "type": "text",
+   "heading": "ما الذي يضيّق الطريق على الأرض؟",
+   "heading_en": "What narrows the way on the ground?",
+   "text": "الهواء لا يدخل مجاناً. المكبس (Piston) ينزل فيهبط الضغط فوقه، وضغط الجو يدفع الهواء إلى الداخل. كل عائق في الطريق يترك الأسطوانة أقل امتلاءً:\n\nالخانق (Throttle) المفتوح جزئياً. وأنابيب سحب طويلة رفيعة، وانحناءات حادة. وهواء سحب ساخن، فالحار أقل كثافة. ورأس أسطوانة ساخن جداً، لأنه يسخّن الشحنة وهي تدخل. وعادم لم يخرج كله فيأخذ مكاناً. وتوقيت صمامات خاطئ (راجع الدرس E145).\n\nوفي السيسنا مثال تراه بيدك: إذا انسد مرشح الهواء ينفتح باب الهواء البديل (Alternate air door)، فيسحب المحرك هواءً دافئاً من داخل غطاء المحرك. يذكر الدليل أن القدرة عندئذ تنقص نحو {{fact:induction.alt_air_power_loss}} والخانق كامل. راجع الدرس E079.",
+   "text_en": "Air does not come in for free. The piston goes down, the pressure above it drops, and the pressure of the atmosphere pushes the air in. Every obstacle on the way leaves the cylinder less full:\n\nA throttle that is only partly open. Long, thin intake pipes, and sharp bends. Hot intake air, because hot air is less dense. A cylinder head that is too hot, because it heats the charge as it enters. Exhaust gas that did not all leave and takes up room. And wrong valve timing (see lesson E145).\n\nThe Cessna has an example you can touch: if the air filter is blocked, the alternate air door opens, and the engine draws warm air from inside the cowling. The manual says that power then drops by about {{fact:induction.alt_air_power_loss}} at full throttle. See lesson E079."
+  },
+  {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "same_stroke",
+   "caption": "المكبس يمسح المسافة نفسها في كل مرة. النقاط هواء، والأوعية للمقارنة لا للقراءة.",
+   "caption_en": "The piston sweeps the same distance every time. The dots are air, and the jars are for comparing, not for reading values.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "سطح البحر والخانق كامل: ينزل المكبس فتمتلئ الأسطوانة، وتنتقل الشحنة إلى الوعاء الأول.",
+     "text_en": "Sea level, full throttle: the piston goes down, the cylinder fills, and the charge goes to the first jar."
+    },
+    {
+     "at": 0.25,
+     "show": 0.45,
+     "text": "الشوط نفسه والخانق نصف مغلق: يعبر هواء أقل، فالوعاء الثاني أقل امتلاءً بكثير.",
+     "text_en": "The same stroke with the throttle half closed: less air gets past, so the second jar is much less full."
+    },
+    {
+     "at": 0.5,
+     "show": 0.7,
+     "text": "الخانق كامل والهواء ساخن من باب الهواء البديل: النقاط متباعدة، وتنقص الشحنة قليلاً.",
+     "text_en": "Full throttle with hot air from the alternate air door: the dots are farther apart, and the charge is a little smaller."
+    },
+    {
+     "at": 0.75,
+     "show": 1,
+     "text": "في الارتفاع الخانق كامل والهواء بارد، لكنه خفيف: الشوط لم يتغير، والشحنة نقصت.",
+     "text_en": "At altitude the throttle is full open and the air is cold, but thin: the stroke has not changed, and the charge is smaller."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثم تصعد",
+   "heading_en": "Then you climb",
+   "text": "محرك السيسنا يسحب هواءه بلا شاحن (Naturally aspirated). فلا يستطيع أن يجعل الضغط في أنابيبه أعلى من ضغط الجو خارج الطائرة. وضغط الجو ينقص نحو {{fact:isa.press_lapse}}. يبقى الشوط كما هو، ويبقى الحجم كما هو، لكن كل شحنة أخف من التي قبلها.\n\nكم أخف؟ مثال كتاب معارف الطيار: عند {{fact:ve.alt}} قد لا يعطي محرك من هذا النوع إلا نحو {{fact:ve.power}} من قدرته عند سطح البحر. ويستمر النقص حتى ارتفاع لا يبقى فيه من القدرة ما يكفي لصعود عادي. هذا هو سقف الخدمة (Service ceiling)، وهو في هذه الطائرة {{fact:perf.service_ceiling}}.\n\nالشاحن (Supercharger) يحل هذا بضغط الهواء قبل دخوله، فيمكن أن يمتلئ المحرك بأكثر من مئة في المئة. ولا شاحن في 172S.",
+   "text_en": "The engine of the Cessna is naturally aspirated: it draws its air without a supercharger. So it cannot make the pressure in its pipes higher than the pressure of the atmosphere outside. And the pressure of the atmosphere drops by about {{fact:isa.press_lapse}}. The stroke stays the same and the volume stays the same, but each charge is lighter than the one before.\n\nHow much lighter? The example in the pilot's handbook: at {{fact:ve.alt}} an engine of this kind may give only about {{fact:ve.power}} of its sea-level power. The loss goes on up to an altitude where there is not enough power left for a normal climb. This is the service ceiling; on this aircraft it is {{fact:perf.service_ceiling}}.\n\nA supercharger solves this by compressing the air before it enters, so the engine can be more than one hundred percent full. The 172S has no supercharger."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الهواء نقص، فماذا عن الوقود؟",
+   "title_en": "There is less air; what about the fuel?",
+   "text": "إن بقي الوقود كما هو والهواء ينقص صار الخليط غنياً أكثر فأكثر. لذلك يُفقَر الخليط مع الصعود، ولذلك يطلب الدليل ضبطه قبل الإقلاع من مطار مرتفع. راجع الدرسين E147 وP019.",
+   "text_en": "If the fuel stays the same while the air drops, the mixture gets richer and richer. This is why the mixture is leaned in a climb, and why the manual asks you to set it before takeoff from a high airport. See lessons E147 and P019."
+  },
+  {
+   "type": "show3d",
+   "label": "طريق الهواء: المرشح، وعلبة الهواء، ووحدة التحكم، وأنبوب السحب، والصمامات",
+   "label_en": "The way of the air: filter, air box, control unit, intake pipe and valves",
+   "parts": [
+    "induction_air_filter",
+    "air_box",
+    "fuel_air_control_unit",
+    "intake_pipe",
+    "valves"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "cockpit",
+   "label": "الخانق يفتح الطريق، والدورات تقول كم دخل",
+   "label_en": "The throttle opens the way, and the RPM says how much came in",
+   "panel": "nxi",
+   "hotspots": [
+    "throttle",
+    "eis_strip"
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "كيف يستعمل الفني هذا؟",
+   "heading_en": "How does the technician use this?",
+   "text": "مروحة السيسنا ثابتة الخطوة، فلا مؤشر لضغط السحب فيها. الدليل على الهواء هو الدورات: والطائرة واقفة والخانق كامل يجب أن تقع في المدى {{fact:engine.static_rpm}} (راجع الدرس E063). فإن جاءت أقل، فقبل أن تتهم الأسطوانات فكّر في الهواء: مرشح متسخ، أو باب هواء بديل لا يغلق، أو خانق لا يبلغ نهايته، أو صمام لا يفتح كفاية. وانتبه إلى حرارة اليوم وارتفاع المطار، فهما يغيّران الهواء بلا أي عطل.",
+   "text_en": "The propeller of the Cessna has a fixed pitch, so there is no gauge for intake pressure. The evidence of the air is the RPM: with the aircraft standing still and full throttle it must lie in the range {{fact:engine.static_rpm}} (see lesson E063). If it is lower, think of the air before you blame the cylinders: a dirty filter, an alternate air door that does not close, a throttle that does not reach its end, or a valve that does not open enough. And mind the heat of the day and the altitude of the airport; they change the air with no fault at all."
+  },
+  {
+   "type": "check",
+   "q_ar": "سخّن الهواء الداخل ولم يتغير شيء آخر. هل تتغير إزاحة المكابس أم الكفاءة الحجمية؟",
+   "q_en": "The air coming in is heated and nothing else changes. Does the piston displacement change, or the volumetric efficiency?",
+   "a_ar": "الكفاءة الحجمية. الإزاحة من شكل المحرك فلا تتغير. الهواء الحار أقل كثافة، فتقل كتلة الشحنة.",
+   "a_en": "The volumetric efficiency. Displacement belongs to the shape of the engine, so it does not change. Hot air is less dense, so the mass of the charge is smaller."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المحرك يسحب حجماً أقل في الارتفاع.» يسحب الحجم نفسه، والهواء فيه أخف.\n\n«الهواء في الارتفاع بارد، والبارد أكثف، فالمحرك أقوى.» البرودة تساعد قليلاً، لكن هبوط الضغط أكبر منها بكثير.\n\n«كفاءة أقل تعني محركاً تالفاً.» قد تعني خانقاً مغلقاً أو يوماً حاراً. وانتبه: بعض الكتب تقارن الشحنة بالهواء الخارجي لا بهواء سطح البحر. عندها يصف الرقم مجرى السحب وحده، ولا يُظهر أثر الارتفاع. اسأل عن المرجع قبل أن تقارن رقمين.",
+   "text_en": "\"The engine draws a smaller volume at altitude.\" It draws the same volume, and the air in it is lighter.\n\n\"The air at altitude is cold, and cold air is denser, so the engine is stronger.\" The cold helps a little, but the drop in pressure is much larger.\n\n\"Lower efficiency means a damaged engine.\" It may mean a closed throttle or a hot day. And take care: some books compare the charge with the outside air, not with sea-level air. Then the number describes the intake path only, and does not show the effect of altitude. Ask for the reference before you compare two numbers."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الإزاحة ثابتة والشحنة تتغير. الكفاءة الحجمية تقول كم امتلأت الأسطوانات مقارنة بهواء قياسي. كل عائق أو حرارة أو ارتفاع ينقص الشحنة، والقدرة تتبع الشحنة. فابدأ البحث عن قدرة ضائعة من طريق الهواء.",
+   "text_en": "Displacement is fixed and the charge changes. Volumetric efficiency says how full the cylinders are compared with standard air. Every obstacle, heat or altitude reduces the charge, and power follows the charge. So begin the search for lost power on the way of the air."
+  }
+ ],
+ "key_terms": [
+  "volumetric_efficiency",
+  "intake_charge",
+  "piston_displacement",
+  "naturally_aspirated",
+  "supercharger",
+  "throttle",
+  "air_density",
+  "induction_system",
+  "service_ceiling",
+  "static_rpm"
+ ],
+ "facts_used": [
+  "engine.displacement",
+  "engine.static_rpm",
+  "induction.alt_air_power_loss",
+  "isa.press_lapse",
+  "isa.sl_press_inhg",
+  "isa.sl_temp_c",
+  "perf.service_ceiling",
+  "ve.alt",
+  "ve.power"
+ ],
+ "parts": [
+  "induction_air_filter",
+  "air_box",
+  "fuel_air_control_unit",
+  "intake_pipe",
+  "valves"
+ ],
+ "cockpit": [
+  "throttle",
+  "eis_strip"
+ ],
+ "quiz": [
+  {
+   "q_ar": "ما الذي تقارنه الكفاءة الحجمية؟",
+   "q_en": "What does volumetric efficiency compare?",
+   "choices_ar": [
+    "الشحنة الداخلة بإزاحة المكابس",
+    "القدرة على الدافع بالقدرة في الأسطوانات",
+    "وزن الهواء بوزن الوقود",
+    "حجم الأسطوانة قبل الضغط وبعده"
+   ],
+   "choices_en": [
+    "The charge that came in with the piston displacement",
+    "Power on the shaft with power in the cylinders",
+    "The weight of air with the weight of fuel",
+    "The cylinder volume before and after compression"
+   ],
+   "answer": 0,
+   "explain_ar": "هي كم امتلأ الحجم الذي مسحته المكابس. البقية: الكفاءة الميكانيكية، ونسبة الخليط، ونسبة الانضغاط.",
+   "explain_en": "It is how full the volume swept by the pistons became. The others are mechanical efficiency, mixture ratio and compression ratio."
+  },
+  {
+   "q_ar": "لماذا تضعف قدرة محرك السيسنا في الارتفاع والخانق كامل؟",
+   "q_en": "Why does the engine of the Cessna lose power at altitude with full throttle?",
+   "choices_ar": [
+    "لأن المكابس تقصّر شوطها",
+    "لأن الوقود يتجمد",
+    "لأن الحجم نفسه يحمل هواءً أخف",
+    "لأن المروحة تغيّر خطوتها"
+   ],
+   "choices_en": [
+    "Because the pistons shorten their stroke",
+    "Because the fuel freezes",
+    "Because the same volume carries lighter air",
+    "Because the propeller changes its pitch"
+   ],
+   "answer": 2,
+   "explain_ar": "الشوط والحجم ثابتان. ضغط الجو أقل، فكتلة الشحنة أقل.",
+   "explain_en": "The stroke and the volume are fixed. The pressure of the atmosphere is lower, so the mass of the charge is smaller."
+  },
+  {
+   "q_ar": "أي من هذه يزيد امتلاء الأسطوانة؟",
+   "q_en": "Which of these makes the cylinder fuller?",
+   "choices_ar": [
+    "هواء سحب أسخن",
+    "أنبوب سحب أضيق",
+    "خانق نصف مغلق",
+    "خانق مفتوح كاملاً وهواء بارد"
+   ],
+   "choices_en": [
+    "Hotter intake air",
+    "A narrower intake pipe",
+    "A half-closed throttle",
+    "A fully open throttle and cold air"
+   ],
+   "answer": 3,
+   "explain_ar": "الطريق المفتوح والهواء الكثيف يملآن الأسطوانة. الثلاثة الأخرى في قائمة ما ينقص الكفاءة.",
+   "explain_en": "An open path and dense air fill the cylinder. The other three are on the list of what reduces the efficiency."
+  },
+  {
+   "q_ar": "انفتح باب الهواء البديل في 172S. ماذا تتوقع عند الخانق الكامل؟",
+   "q_en": "The alternate air door of the 172S is open. What do you expect at full throttle?",
+   "choices_ar": [
+    "قدرة أعلى لأن الطريق أقصر",
+    "نقصاً في القدرة نحو {{fact:induction.alt_air_power_loss}}",
+    "توقف المحرك فوراً",
+    "لا أثر أبداً"
+   ],
+   "choices_en": [
+    "More power because the path is shorter",
+    "A power loss of about {{fact:induction.alt_air_power_loss}}",
+    "The engine stops at once",
+    "No effect at all"
+   ],
+   "answer": 1,
+   "explain_ar": "الهواء من داخل الغطاء أدفأ، فشحنته أخف. والمحرك يستمر، وهذه فائدة الباب.",
+   "explain_en": "The air from inside the cowling is warmer, so its charge is lighter. The engine keeps running, and that is the use of the door."
+  },
+  {
+   "q_ar": "ما الذي يسمح للكفاءة الحجمية بأن تتجاوز مئة في المئة؟",
+   "q_en": "What allows volumetric efficiency to go above one hundred percent?",
+   "choices_ar": [
+    "شاحن يضغط الهواء قبل الدخول",
+    "مرشح هواء جديد",
+    "يوم بارد جداً في الجبل",
+    "مروحة أكبر"
+   ],
+   "choices_en": [
+    "A supercharger that compresses the air before it enters",
+    "A new air filter",
+    "A very cold day in the mountains",
+    "A bigger propeller"
+   ],
+   "answer": 0,
+   "explain_ar": "الشاحن يضغط الهواء فوق ضغط الجو، فيدخل في الحجم نفسه أكثر مما يحمله الهواء القياسي. ولا شاحن في 172S.",
+   "explain_en": "A supercharger raises the pressure above that of the atmosphere, so the same volume holds more than standard air would. The 172S has no supercharger."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 1, pp. 1-35 to 1-36; Chapter 3, p. 3-3; Chapter 10, p. 10-35"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 7, pp. 7-12 to 7-13, Figure 7-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Air Induction System, p. 7-35"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "مثال كتاب معارف الطيار: نحو {{fact:ve.power}} من قدرة سطح البحر عند {{fact:ve.alt}} لمحرك بلا شاحن.",
+   "reason": "Proposed facts ve.alt and ve.power (facts.d/E148.json), the handbook's own example for a typical engine, read in PHAK p. 7-12; it is not a figure of the 172S. To be confirmed by a second reader."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
