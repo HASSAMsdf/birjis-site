@@ -62,6 +62,44 @@
    "text_en": "In Classes C and D, communication is considered established when the controller responds using your aircraft's call sign, even if they say \"stand by.\" If they respond without your call sign, communication has not yet been established. Class B, however, you do not enter until you hear an explicit clearance to enter."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "airspace_call",
+   "caption": "أي رد يفتح لك المجال؟",
+   "caption_en": "Which reply opens the airspace to you?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.165,
+     "text": "تطير تحت رف الفئة C: أنت خارجها، ولا يلزمك أن تتصل بمراقبتها.",
+     "text_en": "You fly under the Class C shelf: you are outside it, and you do not need to contact its controllers."
+    },
+    {
+     "at": 0.18,
+     "show": 0.335,
+     "text": "تنادي قبل القلب، فيأتي الرد بلا نداء طائرتك: الاتصال لم يُقم بعد، فتبقى خارجها.",
+     "text_en": "You call before the core, and the reply comes without your call sign: communication is not established yet, so you stay outside."
+    },
+    {
+     "at": 0.36,
+     "show": 0.54,
+     "text": "تنادي ثانية، فيرد المراقب بنداء طائرتك ولو قال «انتظر»: صار الاتصال قائماً وتدخل.",
+     "text_en": "You call again, and the controller answers with your call sign, even if it is \"stand by\": communication is established and you enter."
+    },
+    {
+     "at": 0.56,
+     "show": 0.76,
+     "text": "الفئة B كعكة مقلوبة تتسع كلما ارتفعت: الرد نفسه بنداء طائرتك لا يكفي هنا، فتبقى خارجها.",
+     "text_en": "Class B is an upside-down cake that widens as it rises: the same reply with your call sign is not enough here, so you stay outside."
+    },
+    {
+     "at": 0.78,
+     "text": "لا تدخلها حتى تسمع تصريحاً صريحاً بالدخول.",
+     "text_en": "You do not enter it until you hear an explicit clearance to enter."
+    }
+   ]
+  },
+  {
    "type": "cockpit",
    "label": "اعرض في القمرة: أدوات الاتصال اللاسلكي باتجاهين، والخريطة التي ترسم حدود المجالات",
    "label_en": "Show in the cockpit: the two-way radio communication controls, and the map that draws the airspace boundaries",

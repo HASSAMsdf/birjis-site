@@ -62,6 +62,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "cloud_clearance",
+   "caption": "المسافة حول السحابة، ولماذا نتركها",
+   "caption_en": "The space around a cloud, and why we leave it",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.12,
+     "text": "الحد الأساسي: تمر تحت السحابة وتترك بينك وبينها المسافة المطلوبة، وهي أصغر المسافات الثلاث.",
+     "text_en": "The basic minimum: you pass below the cloud and leave the required distance to it, the smallest of the three distances."
+    },
+    {
+     "at": 0.18,
+     "show": 0.305,
+     "text": "أفقياً تترك أكبر مسافة، فلا تقترب من جانب السحابة بل تنحرف قبل الحد.",
+     "text_en": "Horizontally you leave the greatest distance, so you do not come near the side of the cloud but turn away before the limit."
+    },
+    {
+     "at": 0.35,
+     "show": 0.45,
+     "text": "فوق السحابة تترك مسافة أكبر مما تتركه تحتها.",
+     "text_en": "Above the cloud you leave a greater distance than you leave below it."
+    },
+    {
+     "at": 0.51,
+     "show": 0.61,
+     "text": "والسبب: طائرة بالقواعد الآلية قد تخرج من السحابة فجأة، والمسافة تعطيك وقتاً لتراها وتتجنبها.",
+     "text_en": "The reason: an airplane under instrument rules may come out of the cloud suddenly, and the distance gives you time to see it and avoid it."
+    },
+    {
+     "at": 0.67,
+     "show": 0.8,
+     "text": "في الارتفاع العالي تكبر المسافة تحت السحابة وتكبر أفقياً أكثر بكثير.",
+     "text_en": "At high altitude the distance below the cloud grows, and the horizontal one grows much more."
+    },
+    {
+     "at": 0.86,
+     "text": "هذا أقل ما يُسمح به لا هامش أمان: ضع حدك الشخصي أبعد، وعد مبكراً.",
+     "text_en": "This is the least that is allowed, not a safety margin: set your own minimum farther out, and turn back early."
+    }
+   ]
+  },
+  {
    "type": "diagram",
    "diagram": "airspace_classes",
    "caption": "حدود الطقس تتبع فئات المجال الجوي: قرب المطارات المزدحمة وفي الارتفاع العالي تتغير الرؤية والبعد عن السحب المطلوبان.",

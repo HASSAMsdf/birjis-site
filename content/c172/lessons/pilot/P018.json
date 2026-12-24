@@ -87,6 +87,50 @@
    "text_en": "The two front seats move forward and aft on the seat rails, and a locking pin that engages one of the holes in the rail holds each seat in place. If the pin is not fully engaged, or the holes are worn, the seat may slide backward on takeoff, when the nose rises and acceleration pushes you back.\n\nAn airworthiness bulletin from Australia's aviation authority addresses this problem in Cessna airplanes: checking the lock before every flight, maintaining the rails, and the status of modifications made to them. After adjusting your seat, try to push it forward and back with your body to make sure it is secure."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "seat_slide",
+   "caption": "المسمار في الثقب: ماذا يحدث إن لم يدخل؟",
+   "caption_en": "The pin in the hole: what happens if it is not in?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "المقعد يبدو ثابتاً، لكن مسمار القفل واقف بين ثقبين من سكة المقعد ولم يدخل.",
+     "text_en": "The seat looks fixed, but the locking pin stands between two holes of the seat rail and has not gone in."
+    },
+    {
+     "at": 0.18,
+     "show": 0.38,
+     "text": "عند الإقلاع يدفعك التسارع ورفع الأنف إلى الخلف، فينزلق المقعد وأنت عليه.",
+     "text_en": "On takeoff the acceleration and the raised nose push you back, and the seat slides with you on it."
+    },
+    {
+     "at": 0.4,
+     "show": 0.57,
+     "text": "تتمسك يدك بالمقود فتسحبه، فيرتفع الأنف أكثر والطائرة بطيئة قرب الأرض.",
+     "text_en": "Your hand holds on to the control wheel and pulls it, so the nose rises further while the airplane is slow and close to the ground."
+    },
+    {
+     "at": 0.6,
+     "show": 0.735,
+     "text": "على الأرض وقبل التشغيل: تحرّك المقعد على السكة حتى يدخل المسمار في الثقب.",
+     "text_en": "On the ground, before engine start: you move the seat along the rail until the pin goes into the hole."
+    },
+    {
+     "at": 0.75,
+     "show": 0.785,
+     "text": "تدفع المقعد بجسمك إلى الأمام والخلف: لا يتحرك، فالقفل ثابت.",
+     "text_en": "You push the seat forward and back with your body: it does not move, so the lock holds."
+    },
+    {
+     "at": 0.87,
+     "text": "الإقلاع نفسه الآن: يرتفع الأنف، والمقعد يبقى في مكانه، ويدك لا تسحب المقود.",
+     "text_en": "The same takeoff now: the nose rises, the seat stays in its place, and your hand does not pull the wheel."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "الأحزمة وأحزمة الكتف",
    "heading_en": "Seat belts and shoulder harnesses",

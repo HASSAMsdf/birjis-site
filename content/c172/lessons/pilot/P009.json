@@ -76,6 +76,44 @@
    "text_en": "Under the FAA model there are three rules for the minimum safe altitude, except when necessary for takeoff or landing:\n\nAnywhere: an altitude that allows you, if the engine fails, to make an emergency landing without undue hazard to people or property on the ground. In a single-engine airplane such as the 172S, this means always knowing where you would land, gliding at the best glide speed of {{fact:speed.best_glide}}.\n\nOver a congested area, such as cities, villages and open-air assemblies of people: {{fact:msa.congested_height}} above the highest obstacle within a horizontal radius of {{fact:msa.congested_radius}} of the aircraft.\n\nOver other areas: {{fact:msa.other_height}} above the surface. Over open water or sparsely populated areas, do not come closer than {{fact:msa.sparse_distance}} to any person, vessel, vehicle or structure.\n\nAs for your family's village, it is a congested area; descending to wave is a violation, and a real danger from wires, obstacles and a possible engine failure."
   },
   {
+   "type": "motion",
+   "kind": "flight",
+   "scene": "safe_height",
+   "caption": "الحد الأدنى الآمن يتغير مع ما حولك",
+   "caption_en": "The minimum safe altitude changes with what is around you",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "فوق الحقول يُحسب الحد الأدنى من سطح الأرض تحتك، وأنت تطير فوقه.",
+     "text_en": "Over the fields the minimum is measured from the surface below you, and you fly above it."
+    },
+    {
+     "at": 0.2,
+     "show": 0.42,
+     "text": "القرية منطقة مأهولة: يقفز الحد عند حافتها، فترتفع أنت قبل أن تصل إليها.",
+     "text_en": "The village is a congested area: the minimum jumps at its edge, so you climb before you reach it."
+    },
+    {
+     "at": 0.44,
+     "show": 0.58,
+     "text": "يُحسب الحد من أعلى عائق داخل الدائرة حولك: البرج خارج القرية وليس تحتك، ومع ذلك يرفعه.",
+     "text_en": "The minimum is measured from the highest obstacle inside the circle around you: the mast is outside the village and not below you, yet it raises it."
+    },
+    {
+     "at": 0.62,
+     "show": 0.8,
+     "text": "فوق المياه المفتوحة العبرة بالمسافة: لا تقترب من القارب أكثر مما تسمح به القاعدة، من أي جهة.",
+     "text_en": "Over open water it is the distance that counts: do not come closer to the boat than the rule allows, from any side."
+    },
+    {
+     "at": 0.84,
+     "text": "وفي كل مكان: إن توقف المحرك فارتفاعك يوصلك إلى مكان هبوط بلا خطر على الناس.",
+     "text_en": "And everywhere: if the engine stops, your altitude takes you to a landing place without danger to people."
+    }
+   ]
+  },
+  {
    "type": "callout",
    "tone": "safety",
    "title": "الطيران المنخفض للاستعراض",
