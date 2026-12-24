@@ -99,6 +99,50 @@
    ]
   },
   {
+   "type": "motion",
+   "kind": "model",
+   "scene": "inop_day_night",
+   "caption": "السؤال نفسه نهاراً وليلاً",
+   "caption_en": "The same question by day and at night",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "نهار صافٍ. تشغّل تسخين البيتو من مفتاحه، والأنبوب تحت الجناح الأيسر لا يسخن.",
+     "text_en": "A clear day. You turn on the pitot heat at its switch, and the tube under the left wing does not heat up."
+    },
+    {
+     "at": 0.16,
+     "show": 0.45,
+     "text": "تسأل المصادر الأربعة واحداً بعد الآخر: هل يلزم لهذه الرحلة؟ وفي مثالنا تجيب كلها «لا».",
+     "text_en": "You ask the four sources one after another: is it required for this flight? In our example they all answer \"no\"."
+    },
+    {
+     "at": 0.465,
+     "show": 0.615,
+     "text": "قبل الطيران يُسحب القاطع فيُعطَّل النظام، وتوضع لوحة «معطل» على المفتاح.",
+     "text_en": "Before flight the circuit breaker is pulled, which deactivates the system, and an \"INOPERATIVE\" placard goes on the switch."
+    },
+    {
+     "at": 0.63,
+     "show": 0.745,
+     "text": "تقرر أن العطل لا يشكل خطراً على هذه الرحلة، فتطير نهاراً بعيداً عن السحب والرطوبة المرئية قرب التجمد.",
+     "text_en": "You determine that the failure is not a hazard to this flight, and you fly by day, away from clouds and visible moisture near freezing temperatures."
+    },
+    {
+     "at": 0.76,
+     "show": 0.9,
+     "text": "وليلاً ضوء الموقع الأيسر مطفأ: المصدر الأول وحده يجيب «نعم»، وهذا يكفي لتبقى على الأرض.",
+     "text_en": "At night the left position light is dark: the first source alone answers \"yes\", and that is enough to keep you on the ground."
+    },
+    {
+     "at": 0.915,
+     "text": "حتى يُصلح الضوء، فتعود الطائرة صالحة لهذه الرحلة.",
+     "text_en": "Until the light is repaired, and the airplane is airworthy for this flight again."
+    }
+   ]
+  },
+  {
    "type": "show3d",
    "label": "اعرض على الطائرة: أنبوب بيتو المسخّن، وطرف الجناح حيث أضواء الموقع، وجهاز ELT",
    "label_en": "Show on the airplane: the heated pitot tube, the wingtip where the position lights are, and the ELT",

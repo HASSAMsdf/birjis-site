@@ -62,6 +62,50 @@
    "text_en": "Recent flight experience (currency) is a requirement for carrying passengers, not for flying solo. To act as pilot in command (PIC) carrying passengers under the FAA model, you must have made at least {{fact:reg.pax_currency_landings}} takeoffs and landings within the preceding {{fact:reg.pax_currency_days}}, as the sole manipulator of the flight controls, in an aircraft of the same category and class. In a tailwheel airplane, the landings must be to a full stop.\n\nTo carry passengers at night, you need the same number of takeoffs and landings to a full stop, during the night period that begins {{fact:reg.night_currency_offset}} after sunset and ends the same amount of time before sunrise. If your currency has lapsed, fly solo or with an instructor until you regain it."
   },
   {
+   "type": "motion",
+   "kind": "diagram",
+   "scene": "recent_landings",
+   "caption": "المدة تتحرك معك: هل ما زالت هبوطاتك داخلها؟",
+   "caption_en": "The period moves with you: are your landings still inside it?",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.15,
+     "text": "تنظر من اليوم إلى الخلف: العدد المطلوب من الإقلاعات والهبوطات داخل المدة، فيجوز أن تحمل ركاباً.",
+     "text_en": "You look back from today: the required number of takeoffs and landings is inside the period, so you may carry passengers."
+    },
+    {
+     "at": 0.17,
+     "show": 0.38,
+     "text": "تمر أيام بلا طيران، فتبتعد الهبوطات القديمة وتخرج من المدة: ينقص العدد ويبقى الركاب على الأرض.",
+     "text_en": "Days pass without flying, so the old landings move away and leave the period: the number falls short and the passengers stay on the ground."
+    },
+    {
+     "at": 0.4,
+     "show": 0.53,
+     "text": "تطير منفرداً، فالحداثة شرط لحمل الركاب لا للطيران وحدك.",
+     "text_en": "You fly solo, because recent experience is a requirement for carrying passengers, not for flying alone."
+    },
+    {
+     "at": 0.55,
+     "show": 0.665,
+     "text": "كل إقلاع وهبوط تجريه وأنت وحدك على أدوات التحكم يدخل المدة من جهة اليوم.",
+     "text_en": "Every takeoff and landing you make as the sole manipulator of the controls enters the period at today's end."
+    },
+    {
+     "at": 0.68,
+     "show": 0.8,
+     "text": "اكتمل العدد من جديد، فيعود الركاب إلى الطائرة.",
+     "text_en": "The number is complete again, so the passengers come back to the airplane."
+    },
+    {
+     "at": 0.82,
+     "text": "أما ليلاً فلا تُحسب إلا هبوطات الفترة الليلية حتى التوقف الكامل، فيبقى الركاب على الأرض حتى تجريها.",
+     "text_en": "At night only full-stop landings in the night period count, so the passengers stay on the ground until you make them."
+    }
+   ]
+  },
+  {
    "type": "text",
    "heading": "المراجعة الدورية للطيران",
    "heading_en": "The flight review",
