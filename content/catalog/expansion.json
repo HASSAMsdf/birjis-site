@@ -1,5 +1,5 @@
 {
- "note": "The ids of docs/C172-EXPANSION-*.md that are in the catalogs, in the order they were released. Append only.",
+ "note": "The ids of docs/C172-EXPANSION-*.md that are in the catalogs, in the order they were released. Append only; checked: passed by an independent reviewer; blocked: {id: reason}; last and next: the batches, for docs/C172-EXPANSION-PROGRESS.md (tools/expansion_status.mjs).",
  "lessons": [],
  "parts": [
   "wing_root_fairing",
@@ -47,5 +47,9 @@
   "wheel_bearing",
   "tire_valve",
   "nose_strut_piston"
- ]
+ ],
+ "checked": [],
+ "blocked": {},
+ "last": "لا شيء بعد.",
+ "next": "45 قطعة: الجناح والمحرك والذيل والعجلات."
 }

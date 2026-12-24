@@ -1232,5 +1232,320 @@
   "loc": "",
   "status": "prior_research",
   "note": "في 747-400"
+ },
+ {
+  "key": "unit.inch_mm",
+  "value": 25.4,
+  "unit": "mm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "إنش واحد"
+ },
+ {
+  "key": "unit.inch_cm",
+  "value": 2.54,
+  "unit": "cm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "إنش واحد"
+ },
+ {
+  "key": "unit.foot_inches",
+  "value": 12,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم واحد"
+ },
+ {
+  "key": "unit.foot_cm",
+  "value": 30.48,
+  "unit": "cm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم واحد"
+ },
+ {
+  "key": "unit.meter_feet",
+  "value": 3.28,
+  "unit": "ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-4",
+  "status": "verified",
+  "note": "متر واحد"
+ },
+ {
+  "key": "unit.mm_inch",
+  "value": 0.0394,
+  "unit": "in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "مليمتر واحد"
+ },
+ {
+  "key": "unit.sqft_sqin",
+  "value": 144,
+  "unit": "sq in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم مربع واحد"
+ },
+ {
+  "key": "unit.sqin_sqcm",
+  "value": 6.45,
+  "unit": "sq cm",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "إنش مربع واحد"
+ },
+ {
+  "key": "unit.cuft_cuin",
+  "value": 1728,
+  "unit": "cu in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "قدم مكعب واحد"
+ },
+ {
+  "key": "unit.gallon_quarts",
+  "value": 4,
+  "unit": "qt",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "غالون أمريكي واحد"
+ },
+ {
+  "key": "unit.gallon_liters",
+  "value": 3.785,
+  "unit": "L",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "غالون أمريكي واحد"
+ },
+ {
+  "key": "unit.gallon_cuin",
+  "value": 231,
+  "unit": "cu in",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "غالون أمريكي واحد"
+ },
+ {
+  "key": "unit.quart_liters",
+  "value": 0.9463,
+  "unit": "L",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "كوارت واحد"
+ },
+ {
+  "key": "unit.liter_gallons",
+  "value": 0.264,
+  "unit": "gal",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "لتر واحد"
+ },
+ {
+  "key": "unit.pound_kg",
+  "value": 0.4536,
+  "unit": "kg",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "رطل واحد"
+ },
+ {
+  "key": "unit.pound_ounces",
+  "value": 16,
+  "unit": "oz",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "رطل واحد"
+ },
+ {
+  "key": "unit.kg_pounds",
+  "value": 2.2,
+  "unit": "lb",
+  "source_id": "GEN",
+  "loc": "Figure 3-23, p. 3-22",
+  "status": "verified",
+  "note": "كيلوغرام واحد"
+ },
+ {
+  "key": "unit.pound_newtons",
+  "value": 4.448,
+  "unit": "N",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-4",
+  "status": "verified",
+  "note": "قوة رطل واحد"
+ },
+ {
+  "key": "unit.hp_ftlb_s",
+  "value": 550,
+  "unit": "ft-lb/s",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6",
+  "status": "verified",
+  "note": "حصان واحد"
+ },
+ {
+  "key": "unit.hp_ftlb_min",
+  "value": 33000,
+  "unit": "ft-lb/min",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6",
+  "status": "verified",
+  "note": "حصان واحد"
+ },
+ {
+  "key": "unit.hp_watts",
+  "value": 746,
+  "unit": "W",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-6; Chapter 12, p. 12-21",
+  "status": "verified",
+  "note": "حصان واحد"
+ },
+ {
+  "key": "unit.btu_ftlb",
+  "value": 778,
+  "unit": "ft-lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-19",
+  "status": "verified",
+  "note": "وحدة حرارية بريطانية واحدة"
+ },
+ {
+  "key": "unit.psi_inhg",
+  "value": 2.04,
+  "unit": "inHg",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "psi واحد"
+ },
+ {
+  "key": "unit.psi_mbar",
+  "value": 68.9,
+  "unit": "mbar",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "psi واحد"
+ },
+ {
+  "key": "atm.sl_psi",
+  "value": 14.7,
+  "unit": "psi",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "ضغط الجو القياسي عند سطح البحر"
+ },
+ {
+  "key": "atm.sl_mmhg",
+  "value": 760,
+  "unit": "mmHg",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "ضغط الجو القياسي عند سطح البحر"
+ },
+ {
+  "key": "isa.sl_press_inhg",
+  "value": 29.92,
+  "unit": "inHg",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-22",
+  "status": "verified",
+  "note": "ضغط الجو القياسي عند سطح البحر"
+ },
+ {
+  "key": "temp.water_freeze_c",
+  "value": 0,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "تجمد الماء النقي"
+ },
+ {
+  "key": "temp.water_boil_c",
+  "value": 100,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "غليان الماء النقي في الظروف القياسية"
+ },
+ {
+  "key": "temp.water_freeze_f",
+  "value": 32,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "تجمد الماء النقي"
+ },
+ {
+  "key": "temp.water_boil_f",
+  "value": 212,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21",
+  "status": "verified",
+  "note": "غليان الماء النقي في الظروف القياسية"
+ },
+ {
+  "key": "temp.abs_zero_c",
+  "value": -273,
+  "unit": "°C",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-21, Figure 5-31",
+  "status": "verified",
+  "note": "الصفر المطلق (مقرّب)"
+ },
+ {
+  "key": "temp.abs_zero_f",
+  "value": -460,
+  "unit": "°F",
+  "source_id": "GEN",
+  "loc": "Figure 5-31, p. 5-22",
+  "status": "verified",
+  "note": "الصفر المطلق (مقرّب)"
+ },
+ {
+  "key": "water.density",
+  "value": 62.4,
+  "unit": "lb/cu ft",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-2",
+  "status": "verified",
+  "note": "كثافة الماء"
+ },
+ {
+  "key": "avgas.heat",
+  "value": 18900,
+  "unit": "BTU/lb",
+  "source_id": "GEN",
+  "loc": "Chapter 5, p. 5-19",
+  "status": "verified",
+  "note": "الطاقة الحرارية في رطل من وقود الطيران"
  }
 ]

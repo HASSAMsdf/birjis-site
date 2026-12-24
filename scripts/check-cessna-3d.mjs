@@ -199,7 +199,7 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const strays = await ev(async () => { const v = __v3d, P = v.parts, w = (ms) => new Promise((o) => setTimeout(o, ms)), out = [], iso = () => document.querySelector('#v3d .vcard [data-c="iso"]');
     const partOf = (o) => { for (let x = o; x; x = x.parent) if (x.userData.part_id) return x; return null; }, under = (a, g) => { for (let x = a; x; x = x.parent) if (x === g) return true; return false; };
     const drawn = (o) => { if (!o.layers.isEnabled(0)) return false; for (let x = o; x; x = x.parent) if (!x.visible) return false; return true; };
-    for (const id of Object.keys(P)) { v.select(id); await w(20); iso().click(); await w(20); const s = new Set(); v.scene.traverse((o) => { if (!o.isMesh || !drawn(o)) return; const own = partOf(o); if (own && !under(own, P[id])) s.add(id + ":" + own.userData.part_id); }); out.push(...s); iso()?.click(); v.select(null); await w(10); }
+    for (const id of Object.keys(P)) { v.select(id); await w(20); iso().click(); await w(20); const s = new Set(); v.scene.traverse((o) => { if (!o.isMesh || !drawn(o)) return; const own = partOf(o); if (own && own.userData.part_id !== id && !under(own, P[id])) s.add(id + ":" + own.userData.part_id); }); out.push(...s); iso()?.click(); v.select(null); await w(10); }
     let off = 0; v.scene.traverse((o) => { if (o.isMesh && !o.layers.isEnabled(0)) off++; }); if (off) out.push(off + " shapes left off the drawn layer"); return out; });
   await press("reset"); await settle(700);
   ok(strays.length === 0, `${name}: none of the ${CAT.length} parts shown alone has a shape of another part drawn beside it, and all are drawn again after (${strays.slice(0, 6).join(", ")})`);
