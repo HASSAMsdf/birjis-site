@@ -1,0 +1,288 @@
+{
+ "id": "E153",
+ "track": "engineer",
+ "section": 1,
+ "module": "E16",
+ "order": 153,
+ "title_ar": "القوى على المروحة الدوّارة",
+ "title_en": "Forces on a turning propeller",
+ "ata": [
+  "61"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تسمي القوى الخمس على المروحة الدوّارة وتذكر اتجاه كل واحدة.",
+  "أن تعرف أيها الأكبر، وأي عزمي الالتواء أقوى.",
+  "أن تشرح لماذا يتركز الإجهاد قرب المحور وعلى وجه الشفرة.",
+  "أن تربط هذه القوى بخطورة حزّ صغير."
+ ],
+ "objectives_en": [
+  "Name the five forces on a rotating propeller and give the direction of each.",
+  "Know which one is the largest, and which of the two twisting moments is stronger.",
+  "Explain why stress is concentrated near the hub and on the blade face.",
+  "Link these forces to the danger of a small nick."
+ ],
+ "summary_ar": "خمس قوى تعمل على كل شفرة معاً: الطاردة تشدها إلى الخارج وهي الأكبر، والدفع يثنيها إلى الأمام، ومقاومة الهواء تثنيها عكس الدوران، وعزمان يلويانها في اتجاهين متعاكسين.",
+ "summary_en": "Five forces act on every blade together: centrifugal force pulls it outward and is the largest, thrust bends it forward, air resistance bends it against the rotation, and two moments twist it in opposite directions.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حزّ بحجم حبة عدس",
+   "heading_en": "A nick the size of a lentil",
+   "text": "يمر فني بإصبعه على شفرة سيسنا فيجد حزّاً صغيراً. الطيار مستعجل: «خدش كهذا على جناحي لا يوقفك، فلماذا على المروحة؟» الجواب ليس في حجم الحزّ، بل في ما يشد المعدن من حوله.\n\nالمروحة تبدو صلبة لا تتغير. لكنها وهي تدور تُشد وتنثني وتلتوي في وقت واحد، قليلاً لا تراه العين. في هذا الدرس نفصل هذه القوى واحدة واحدة، ثم نجمعها عند الحزّ.",
+   "text_en": "A technician runs his finger along the blade of a Cessna and finds a small nick. The pilot is in a hurry: \"A scratch like this on my wing would not stop you, so why on the propeller?\" The answer is not in the size of the nick, but in what pulls the metal around it.\n\nThe propeller looks solid and unchanging. But while it turns it is pulled, bent and twisted at the same time, too little for the eye to see. In this lesson we take these forces apart one by one, and then put them together at the nick."
+  },
+  {
+   "type": "text",
+   "heading": "الأكبر: القوة الطاردة",
+   "heading_en": "The largest: centrifugal force",
+   "text": "القوة الطاردة (Centrifugal force) تحاول أن ترمي الشفرة بعيداً عن المحور. عرفتها في الدرس E110، ومنه القاعدة: ضاعف الدورات تصير القوة أربعة أمثال. مروحة السيسنا تدور مع عمود المرفق مباشرة حتى {{fact:engine.power_rpm}}، فلا قوة أخرى عليها تقترب من هذه.\n\nوأين تكون أشد؟ عند الجذر. المعدن هناك يمسك الشفرة كلها، أما المعدن قرب الطرف فلا يمسك إلا القطعة الصغيرة التي بعده.",
+   "text_en": "Centrifugal force tries to throw the blade away from the hub. You met it in lesson E110, and the rule from there: double the RPM and the force becomes four times as large. The propeller of the Cessna turns directly with the crankshaft, up to {{fact:engine.power_rpm}}, so no other force on it comes near this one.\n\nAnd where is it strongest? At the root. The metal there holds the whole blade, while the metal near the tip holds only the small piece beyond it."
+  },
+  {
+   "type": "text",
+   "heading": "قوتان تثنيان الشفرة",
+   "heading_en": "Two forces that bend the blade",
+   "text": "انحناء الدفع (Thrust bending): الشفرة تسحب الطائرة إلى الأمام، والمحور يمسكها من جذرها. فينثني طرفها إلى الأمام، كعصا صيد تشدها سمكة.\n\nانحناء العزم (Torque bending): الهواء يقاوم حركة الشفرة. المحرك يدير الجذر، والهواء يؤخر الطرف. فينثني الطرف عكس اتجاه الدوران.\n\nلا تخلط بينهما: الأول إلى الأمام مع اتجاه الطيران، والثاني في مستوى الدوران نفسه وعكسه.",
+   "text_en": "Thrust bending: the blade pulls the aircraft forward, and the hub holds it by its root. So its tip bends forward, like a fishing rod pulled by a fish.\n\nTorque bending: the air resists the movement of the blade. The engine turns the root, and the air holds the tip back. So the tip bends against the direction of rotation.\n\nDo not mix them up: the first is forward, in the direction of flight; the second lies in the plane of rotation itself, and against it."
+  },
+  {
+   "type": "text",
+   "heading": "عزمان يلويان الشفرة",
+   "heading_en": "Two moments that twist the blade",
+   "text": "عزم الالتواء الهوائي (Aerodynamic twisting moment): مركز ضغط الهواء على الشفرة يقع أمام محور التوائها، فيدفع الحافة الأمامية ويحاول أن يزيد زاوية الشفرة.\n\nعزم الالتواء الطارد (Centrifugal twisting moment): القوة الطاردة تحاول أن تبسط الشفرة في مستوى الدوران، فتنقص زاويتها. وهو الأقوى من الاثنين.\n\nفي المراوح متغيرة الخطوة تُستعمل هذه القوى لتحريك الشفرة في المحور. أما مروحة السيسنا فقطعة واحدة خطوتها ثابتة: لا شيء يدور في محورها، والمعدن نفسه يحمل الالتواء (راجع الدرس E152).",
+   "text_en": "Aerodynamic twisting moment: the center of the air pressure on the blade lies in front of the axis about which it twists, so it pushes the leading edge and tries to increase the blade angle.\n\nCentrifugal twisting moment: centrifugal force tries to flatten the blade into the plane of rotation, so it reduces the angle. It is the stronger of the two.\n\nOn variable-pitch propellers these forces are used to move the blade in the hub. The propeller of the Cessna, however, is one piece with a fixed pitch: nothing turns in its hub, and the metal itself carries the twist (see lesson E152)."
+  },
+  {
+   "type": "text",
+   "heading": "أين يتجمع الإجهاد؟",
+   "heading_en": "Where does the stress collect?",
+   "text": "اجمع ما رأيت. الطاردة تشد الشفرة كلها. وانحناء الدفع إلى الأمام يمط الوجه الخلفي، المواجه للطيار، ويضغط الظهر الأمامي. فوجه الشفرة (Blade face) عليه شدان فوق بعضهما: شد القوة الطاردة وشد الانحناء. وأكبر القوى قرب المحور.\n\nالآن ضع الحزّ هناك. القوى التي كانت تتوزع على سطح أملس تتزاحم عند قاع الحزّ. ومع كل لفة، وكل إقلاع، يتكرر الشد. هكذا يبدأ شق، والشق في المروحة قد ينتهي بانفصال قطعة من الشفرة. لذلك لا يُقبل «خدش بسيط» بلا قياس، ومعالجته في الدرسين E089 وE090.",
+   "text_en": "Add up what you saw. Centrifugal force pulls the whole blade. Forward thrust bending stretches the rear face, toward the pilot, and squeezes the front, the blade back. So the blade face carries two pulls on top of each other: that of the centrifugal force and that of the bending. And the forces are greatest near the hub.\n\nNow put the nick there. The forces that were spread over a smooth surface crowd together at the bottom of the nick. With every turn and every takeoff the pull is repeated. This is how a crack starts, and a crack in a propeller may end with a piece of the blade coming off. So \"just a scratch\" is not accepted without measuring, and how it is treated is in lessons E089 and E090."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "blade_five_pulls",
+   "caption": "مروحة بشفرتين كمروحة السيسنا. الشكل الشفاف هو الشفرة بلا حمل. الانحناء والالتواء مكبّران كثيراً حتى تراهما.",
+   "caption_en": "A two-blade propeller like that of the Cessna. The transparent shape is the blade without load. The bending and twisting are greatly enlarged so that you can see them.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "القوة الطاردة: كلما دارت المروحة أسرع شدّت الشفرتين بعيداً عن المحور. هي الأكبر.",
+     "text_en": "Centrifugal force: the faster the propeller turns, the more it pulls the blades away from the hub. It is the largest."
+    },
+    {
+     "at": 0.2,
+     "show": 0.32,
+     "text": "من الجنب، ومقدمة الطائرة إلى اليسار: الدفع يثني الطرفين إلى الأمام.",
+     "text_en": "From the side, with the nose of the aircraft to the left: thrust bends the tips forward."
+    },
+    {
+     "at": 0.38,
+     "show": 0.5,
+     "text": "من مقعد الطيار: تدور مع عقارب الساعة، ومقاومة الهواء تؤخر الطرفين عكس الدوران.",
+     "text_en": "From the pilot's seat: it turns clockwise, and air resistance holds the tips back against the rotation."
+    },
+    {
+     "at": 0.56,
+     "show": 0.66,
+     "text": "انظر من فوق الطرف: ضغط الهواء يلوي الشفرة نحو زاوية أكبر.",
+     "text_en": "Look from above the tip: air pressure twists the blade toward a larger angle."
+    },
+    {
+     "at": 0.71,
+     "show": 0.82,
+     "text": "والقوة الطاردة تلويها نحو زاوية أصغر، وتغلب لأنها الأقوى.",
+     "text_en": "And centrifugal force twists it toward a smaller angle, and wins because it is stronger."
+    },
+    {
+     "at": 0.9,
+     "show": 1,
+     "text": "كلها معاً، في كل لحظة. وأكبر الإجهاد قرب المحور، حيث اللون المضيء.",
+     "text_en": "All of them together, at every moment. The stress is greatest near the hub, where the color glows."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "الشفرتان والمخروط: ابدأ من الجذر وامشِ إلى الطرف",
+   "label_en": "The blades and the spinner: start at the root and go to the tip",
+   "parts": [
+    "propeller",
+    "propeller_tip",
+    "spinner",
+    "crankshaft"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "الصلابة ضرورية أيضاً",
+   "title_en": "Stiffness is needed too",
+   "text": "لا يكفي أن تكون الشفرة قوية. إن كانت لينة أكثر من اللازم فقد يلتوي طرفها ذهاباً وإياباً بسرعة كبيرة: هذه الرفرفة (Flutter)، وتُسمع كصوت مميز يظنه كثيرون صوت العادم. وهي تُضعف الشفرة حتى تنكسر. ترقيق الشفرة بتسوية زائدة عن الحد يغيّر صلابتها، وهذا من أسباب حدود التسوية.",
+   "text_en": "It is not enough for the blade to be strong. If it is too flexible, its tip may twist back and forth very fast: this is flutter, and it is heard as a distinctive sound that many take for the exhaust. It weakens the blade until it breaks. Thinning a blade by dressing it beyond the limit changes its stiffness; this is one reason why dressing has limits."
+  },
+  {
+   "type": "check",
+   "q_ar": "أي وجه من الشفرة أكثر إجهاداً في الطيران: الأمامي المحدب أم الخلفي شبه المسطح؟ ولماذا؟",
+   "q_en": "Which side of the blade is under more tension in flight: the cambered front or the nearly flat rear? And why?",
+   "a_ar": "الخلفي. الدفع يثني الشفرة إلى الأمام فيمط الخلف، والقوة الطاردة تضيف شداً فوقه.",
+   "a_en": "The rear. Thrust bends the blade forward and stretches the rear, and centrifugal force adds a pull on top of it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«الدفع هو أكبر قوة على الشفرة.» الطاردة هي الأكبر، حتى والطائرة واقفة على المكابح.\n\n«العزم يثني الشفرة مع الدوران.» المحرك يدير الجذر، والهواء يؤخر الطرف، فالانحناء عكس الدوران.\n\n«الشفرة ثابتة الخطوة فلا يلويها شيء.» العزمان موجودان، والمعدن هو الذي يقاوم.\n\n«نصف الدورات نصف القوة.» القوة الطاردة تتبع مربع الدورات: نصف الدورات ربع القوة.",
+   "text_en": "\"Thrust is the largest force on the blade.\" Centrifugal force is the largest, even when the aircraft stands on its brakes.\n\n\"Torque bends the blade with the rotation.\" The engine turns the root and the air holds the tip back, so the bend is against the rotation.\n\n\"The blade has a fixed pitch, so nothing twists it.\" Both moments are there, and it is the metal that resists.\n\n\"Half the RPM, half the force.\" Centrifugal force follows the square of the RPM: half the RPM, a quarter of the force."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "خمس قوى: طاردة إلى الخارج وهي الأكبر، ودفع يثني إلى الأمام، وعزم يثني عكس الدوران، والتواء هوائي نحو زاوية أكبر، والتواء طارد أقوى منه نحو زاوية أصغر. تجتمع قرب المحور وعلى وجه الشفرة، وهناك يكون الحزّ أخطر.",
+   "text_en": "Five forces: centrifugal, outward and the largest; thrust, bending forward; torque, bending against the rotation; aerodynamic twisting toward a larger angle; and centrifugal twisting, stronger than it, toward a smaller angle. They come together near the hub and on the blade face, and there a nick is most dangerous."
+  }
+ ],
+ "key_terms": [
+  "centrifugal_force",
+  "thrust_bending",
+  "torque_bending",
+  "aerodynamic_twisting_moment",
+  "centrifugal_twisting_moment",
+  "blade_angle",
+  "blade_face",
+  "flutter",
+  "propeller"
+ ],
+ "facts_used": [
+  "engine.power_rpm"
+ ],
+ "parts": [
+  "propeller",
+  "propeller_tip",
+  "spinner",
+  "crankshaft"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما أكبر قوة تقع على مروحة دوّارة؟",
+   "q_en": "What is the largest force on a rotating propeller?",
+   "choices_ar": [
+    "انحناء الدفع",
+    "وزن الشفرة",
+    "انحناء العزم",
+    "القوة الطاردة"
+   ],
+   "choices_en": [
+    "Thrust bending",
+    "The weight of the blade",
+    "Torque bending",
+    "Centrifugal force"
+   ],
+   "answer": 3,
+   "explain_ar": "هي الأكبر، وتكبر مع مربع الدورات.",
+   "explain_en": "It is the largest, and it grows with the square of the RPM."
+  },
+  {
+   "q_ar": "في أي اتجاه يثني الدفع طرف الشفرة؟",
+   "q_en": "In which direction does thrust bend the tip of the blade?",
+   "choices_ar": [
+    "إلى الأمام",
+    "إلى الخلف نحو الطيار",
+    "عكس الدوران",
+    "نحو المحور"
+   ],
+   "choices_en": [
+    "Forward",
+    "Back toward the pilot",
+    "Against the rotation",
+    "Toward the hub"
+   ],
+   "answer": 0,
+   "explain_ar": "الشفرة تسحب والمحور يمسك، فيتقدم الطرف.",
+   "explain_en": "The blade pulls and the hub holds, so the tip goes forward."
+  },
+  {
+   "q_ar": "عزما الالتواء يتعاكسان. ما النتيجة؟",
+   "q_en": "The two twisting moments oppose each other. What is the result?",
+   "choices_ar": [
+    "يتساويان دائماً فلا التواء",
+    "يغلب الهوائي نحو زاوية أكبر",
+    "يغلب الطارد نحو زاوية أصغر",
+    "يكسران الشفرة في كل رحلة"
+   ],
+   "choices_en": [
+    "They are always equal, so there is no twist",
+    "The aerodynamic one wins, toward a larger angle",
+    "The centrifugal one wins, toward a smaller angle",
+    "They break the blade on every flight"
+   ],
+   "answer": 2,
+   "explain_ar": "عزم الالتواء الطارد أكبر من الهوائي.",
+   "explain_en": "The centrifugal twisting moment is greater than the aerodynamic one."
+  },
+  {
+   "q_ar": "لماذا يقاوم المعدن وحده الالتواء في مروحة السيسنا؟",
+   "q_en": "Why does the metal alone resist the twist on the propeller of the Cessna?",
+   "choices_ar": [
+    "لأن المروحة خشبية",
+    "لأنها قطعة واحدة لا تدور شفرتها في المحور",
+    "لأن المخروط يثبتها",
+    "لأن الدورات قليلة"
+   ],
+   "choices_en": [
+    "Because the propeller is wooden",
+    "Because it is one piece and its blades do not turn in the hub",
+    "Because the spinner holds it",
+    "Because the RPM is low"
+   ],
+   "answer": 1,
+   "explain_ar": "لا آلية خطوة في محورها، فلا شيء غير المعدن يحمل العزم.",
+   "explain_en": "There is no pitch mechanism in its hub, so nothing but the metal carries the moment."
+  },
+  {
+   "q_ar": "أين يكون الإجهاد أكبر على الشفرة؟",
+   "q_en": "Where is the stress on the blade greatest?",
+   "choices_ar": [
+    "عند الطرف",
+    "في الوسط تماماً",
+    "متساوٍ في كل مكان",
+    "قرب المحور"
+   ],
+   "choices_en": [
+    "At the tip",
+    "Exactly in the middle",
+    "The same everywhere",
+    "Near the hub"
+   ],
+   "answer": 3,
+   "explain_ar": "الجذر يحمل ما تشد به الشفرة كلها وما تنثني به.",
+   "explain_en": "The root carries the pull and the bending of the whole blade."
+  }
+ ],
+ "sources": [
+  {
+   "id": "PP",
+   "loc": "Chapter 7, pp. 7-3 to 7-4, Figure 7-8"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 5, Centrifugal Force, pp. 5-17 to 5-18"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Propeller, p. 7-36"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

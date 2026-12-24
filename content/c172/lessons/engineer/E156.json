@@ -1,0 +1,311 @@
+{
+ "id": "E156",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 156,
+ "title_ar": "الانسيابيات والتغطيات: لماذا تُغطى الوصلات",
+ "title_en": "Fairings, fillets and why joints are covered",
+ "ata": [
+  "51",
+  "32",
+  "57"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تعرّف الغطاء الانسيابي وتقول ما الذي لا يفعله.",
+  "أن تشرح لماذا تكون الوصلة بالذات أسوأ مكان في الهواء.",
+  "أن تجد أغطية السيسنا الانسيابية وتقول ما تحت كل منها.",
+  "أن تصف كيف تُرفع وتُعاد دون أن تترك خلفك مشكلة."
+ ],
+ "objectives_en": [
+  "Define a fairing and say what it does not do.",
+  "Explain why a joint, of all places, is the worst one for the air.",
+  "Find the fairings of the Cessna and say what lies under each.",
+  "Describe how they are taken off and put back without leaving a problem behind."
+ ],
+ "summary_ar": "الغطاء الانسيابي يعطي الوصلة شكلاً يمر حوله الهواء بهدوء، ولا يحمل عنها شيئاً. ولهذا ثمن: ما تحته لا يُرى. فالفني يرفعه، وينظر، وينظف، ثم يعيده كاملاً.",
+ "summary_en": "A fairing gives a joint a shape that the air passes smoothly, and carries none of its load. There is a price: what lies under it cannot be seen. So the technician takes it off, looks, cleans, and puts it back complete.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "أين ذهبت البراغي؟",
+   "heading_en": "Where did the bolts go?",
+   "text": "قف تحت جناح السيسنا وانظر حيث تلتقي الدعامة بالجناح. هذه من أهم وصلات الطائرة، ومع ذلك لا ترى برغياً واحداً. ترى قشرة ناعمة تتسع حتى تلامس الجناح.\n\nهذه القشرة غطاء انسيابي (Fairing). قطعة عملها أن تصنع سطحاً ناعماً، أو التقاءً ناعماً بين سطحين. وحين يملأ الغطاء ركناً بين سطحين فيجعله مدوّراً يسمى أيضاً حشوة انسيابية (Fillet).",
+   "text_en": "Stand under the wing of the Cessna and look where the strut meets the wing. This is one of the most important joints on the aircraft, and yet you do not see a single bolt. You see a smooth shell that widens until it touches the wing.\n\nThis shell is a fairing: a part whose job is to make a smooth surface, or a smooth junction between two surfaces. When it fills a corner between two surfaces and makes it round, it is also called a fillet."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا الوصلة بالذات؟",
+   "heading_en": "Why the joint, of all places?",
+   "text": "الوصلة أسوأ مكان في الهواء لسببين. فيها حواف ورؤوس براغٍ وفراغات، وهذا شكل يترك خلفه دوامات. وفيها يلتقي جزءان، فيصطدم التيار الذي يمر على الأول بالتيار الذي يمر على الثاني. ويكون هذا أسوأ ما يكون حين يلتقي السطحان بزاوية قائمة.\n\nشرح الدرس P116 هذين النوعين من المقاومة من جهة الطيار. والعلاج واحد: مقدمة مدوّرة، وذيل طويل، وركن بلا زاوية.\n\nوفي طائرة عجلاتها ثابتة مثل السيسنا يصير الأمر أهم، لأن الأجزاء المكشوفة تبقى في الهواء طوال الرحلة. طي العجلات حل آخر، لكن آليته ثقيلة، ووزنها في طائرة خفيفة بطيئة أغلى من المقاومة التي توفرها. فيكفي الغطاء.",
+   "text_en": "A joint is the worst place in the air for two reasons. It has edges, bolt heads and gaps, and such a shape leaves swirls behind it. And two parts meet there, so the stream passing over the first collides with the stream passing over the second. This is at its worst when the two surfaces meet at a right angle.\n\nLesson P116 explained these two kinds of drag from the pilot's side. The cure is one: a round front, a long tail, and a corner with no angle in it.\n\nOn an aircraft with fixed wheels, like the Cessna, this matters more, because the exposed parts stay in the air for the whole flight. Retracting the wheels is another cure, but its mechanism is heavy, and on a light, slow aircraft that weight costs more than the drag it saves. So a fairing is enough."
+  },
+  {
+   "type": "callout",
+   "tone": "warn",
+   "title": "شكل لا قوة",
+   "title_en": "Shape, not strength",
+   "text": "الغطاء الانسيابي لا يثبّت الجناح ولا الدعامة. لا تستند إليه، ولا تحكم على الوصلة من شكله. وصلة متعبة قد تختفي تحت غطاء لامع، وغطاء مشقوق قد يكون تحته كل شيء سليماً. لا تعرف حتى ترفعه.",
+   "text_en": "A fairing does not hold the wing or the strut. Do not lean on it, and do not judge the joint by its looks. A tired joint may hide under a shiny cover, and under a cracked cover everything may be sound. You do not know until you take it off."
+  },
+  {
+   "type": "steps",
+   "title": "جولة على أغطية السيسنا",
+   "title_en": "A tour of the fairings on the Cessna",
+   "items": [
+    "العجلات الثلاث: أغطيتها تجهيز قياسي في هذه الطائرة. تحتها الإطار والفرامل وأطراف المحور. ويقدّر الدليل ما تكسبه الطائرة بأغطية السرعة (Speed fairings) بنحو {{fact:im.fairings_gain}}.",
+    "ساق العجلة الرئيسية: أنبوب مستدير، والمستدير شكل سيئ في الهواء. الغطاء يعطيه ذيلاً.",
+    "طرفا الدعامة: غطاء علوي عند الجناح، وغطاء سفلي عند الجسم قرب الباب. تحتهما وصلتان تحملان الجناح.",
+    "جذر الجناح: شريط يسد الفراغ بين الجناح والجسم، ويُرفع للوصول إلى وصلات الجناح."
+   ],
+   "items_en": [
+    "The three wheels: their fairings are standard equipment on this aircraft. Under them are the tire, the brake and the ends of the axle. The manual puts the gain from the speed fairings at about {{fact:im.fairings_gain}}.",
+    "The main gear leg: a round tube, and round is a poor shape in the air. The fairing gives it a tail.",
+    "The two ends of the strut: an upper fairing at the wing, and a lower one at the fuselage near the door. Under them are two joints that carry the wing.",
+    "The wing root: a strip that closes the gap between wing and fuselage, and is taken off to reach the wing attachments."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "ثمن الغطاء: لا ترى ما تحته",
+   "heading_en": "The price of a cover: you cannot see under it",
+   "text": "الغطاء ليس محكماً كالخزان. يدخل من حافته ماء وتراب، ثم يبقيان. التراب يمسك الرطوبة على المعدن، والرطوبة تبدأ التآكل (Corrosion). في الخارج طلاء نظيف، وفي الداخل بداية ضرر.\n\nوخلف العادم الأمر أشد: رواسب الاحتراق أكّالة، وتتجمع في الشقوق وتحت الأغطية حيث لا يصل الغسل. لذلك تطلب كتب الصيانة رفع الأغطية هناك والنظر تحتها.\n\nوأغطية العجلات لها مشكلة خاصة: تمتلئ طيناً أو ثلجاً. ويطلب دليل السيسنا النظر فيها قبل الطيران بعد العمل من أرض كهذه.",
+   "text_en": "A fairing is not sealed like a tank. Water and dirt get in at its edge, and then they stay. The dirt holds moisture against the metal, and moisture starts corrosion. Outside there is clean paint; inside, the beginning of damage.\n\nBehind the exhaust it is worse: the deposits of combustion are corrosive, and they gather in crevices and under fairings where washing does not reach. So the maintenance books ask for the fairings there to be taken off and the area under them to be inspected.\n\nWheel fairings have a problem of their own: they fill with mud or snow. The manual of the Cessna asks for them to be checked before flight after working from such ground."
+  },
+  {
+   "type": "show3d",
+   "label": "الأغطية الانسيابية",
+   "label_en": "The fairings",
+   "parts": [
+    "strut_fairing_upper",
+    "strut_fairing_lower",
+    "wing_root_fairing",
+    "wheel_fairing",
+    "nose_wheel_fairing",
+    "gear_leg_fairing"
+   ],
+   "mode": "focus"
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "under_the_fairing",
+   "caption": "فوق: الطرف العلوي لدعامة السيسنا. وتحت: مقطع مبسّط في الوصلة نفسها، منظور إليه من أسفل الجناح.",
+   "caption_en": "Above: the upper end of the Cessna strut. Below: a simplified section through the same joint, seen from under the wing.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "وصلة بلا غطاء: الهواء يضرب الحواف والبرغي، فيدور خلفها ويسحب الطائرة إلى الخلف.",
+     "text_en": "A joint without a fairing: the air strikes the edges and the bolt, swirls behind them, and holds the aircraft back."
+    },
+    {
+     "at": 0.22,
+     "show": 0.4,
+     "text": "ركّب الغطاء: مقدمة مدوّرة وذيل طويل. الهواء يلتقي بهدوء، والوصلة ما زالت تحمل وحدها.",
+     "text_en": "Fit the fairing: a round front and a long tail. The air closes smoothly, and the joint still carries the load alone."
+    },
+    {
+     "at": 0.45,
+     "show": 0.68,
+     "text": "تمر الأشهر: يدخل ماء وتراب من الحافة ويبقيان على المعدن، والغطاء من الخارج نظيف.",
+     "text_en": "Months pass: water and dirt get in at the edge and stay on the metal, while the fairing looks clean from outside."
+    },
+    {
+     "at": 0.74,
+     "show": 1,
+     "text": "ارفع الغطاء وقت الفحص ونظّف: يظهر التآكل وهو صغير، قبل أن يأكل من الوصلة.",
+     "text_en": "Take the fairing off at the inspection and clean: the corrosion shows while it is small, before it eats into the joint."
+    }
+   ]
+  },
+  {
+   "type": "steps",
+   "title": "ارفع وانظر وأعد",
+   "title_en": "Take off, look, put back",
+   "items": [
+    "قبل الرفع انظر من الخارج: خط داكن يخرج من الحافة، ومسمار ناقص، وشق حول ثقب، وطلاء مصقول من الاحتكاك.",
+    "ارفعه كما تطلب بطاقة العمل. ضع مساميره في علبة باسمه، فأطوالها قد تختلف من مكان إلى مكان.",
+    "نظّف وجفف، ثم افحص الوصلة: البراغي وتأمينها، والتآكل، والشقوق.",
+    "عدّ عدتك وخرقك قبل الإغلاق، راجع الدرس E127.",
+    "أعده بكل مساميره، وهزّه بيدك. الغطاء الذي يتحرك يوسّع ثقوبه، ثم ينفصل."
+   ],
+   "items_en": [
+    "Before taking it off, look from outside: a dark streak leaving the edge, a missing screw, a crack around a hole, paint polished by rubbing.",
+    "Take it off as the work card asks. Put its screws in a box with its name, because their lengths may differ from place to place.",
+    "Clean and dry, then inspect the joint: the bolts and their locking, corrosion, and cracks.",
+    "Count your tools and rags before closing; see lesson E127.",
+    "Put it back with all its screws, and shake it with your hand. A fairing that moves widens its own holes, and then comes off."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "طائرة 172S ستعمل أسبوعاً من أرض طينية، ورُفعت أغطية عجلاتها. ماذا يتغير غير الشكل؟",
+   "q_en": "A 172S is going to work for a week from muddy ground, and its wheel fairings have been taken off. What changes besides the looks?",
+   "a_ar": "تنقص السرعة قليلاً، ومعها المدى. ويتغير الوزن الفارغ ومركز الثقل قليلاً، لأن الأغطية مذكورة في قائمة المعدات بوزن وذراع. لذلك يُسجَّل نزعها ولا يبقى كلاماً بين الفني والطيار.",
+   "a_en": "The speed drops a little, and the range with it. The empty weight and the center of gravity change a little too, because the fairings are in the equipment list with a weight and an arm. So their removal is recorded, and does not stay a word between the technician and the pilot."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«مسمار واحد ناقص لا يهم.» الهواء يبدأ من هناك: يرفع الحافة ويهزها. وقائمة أكثر أخطاء الصيانة تكراراً فيها أغطية لم تُثبَّت.\n\n«أسد الحافة كلها حتى لا يدخل ماء.» قد تحبس الماء الذي في الداخل. اتبع دليل الصيانة.\n\n«أملأ الشق بمعجون.» الشق يكبر تحت المعجون، وإصلاح الأغطية المركبة له طريقته، راجع الدرس E045.\n\n«كل ما برز من الجسم غطاء.» الزعنفة الظهرية أمام الذيل العمودي سطح يساند الثبات، لا غطاء يُفك.",
+   "text_en": "\"One missing screw does not matter.\" The air starts there: it lifts the edge and shakes it. The list of the most common maintenance errors includes covers that were not secured.\n\n\"I will seal the whole edge so that no water gets in.\" You may trap the water that is already inside. Follow the maintenance manual.\n\n\"I will fill the crack with putty.\" The crack grows under the putty, and composite fairings have their own way of repair; see lesson E045.\n\n\"Everything that sticks out of the fuselage is a fairing.\" The dorsal fin ahead of the vertical tail is a surface that helps stability, not a cover to take off."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الغطاء الانسيابي للهواء، والوصلة تحته للحمل. مكانه حيث يلتقي جزءان أو حيث يبقى جزء مستدير في الهواء. وكل غطاء يخفي شيئاً: ارفعه في وقته، ونظّف، وافحص، وأعده بكل مساميره.",
+   "text_en": "The fairing is for the air, and the joint under it is for the load. Its place is where two parts meet, or where a round part stays in the air stream. And every fairing hides something: take it off when it is due, clean, inspect, and put it back with all its screws."
+  }
+ ],
+ "key_terms": [
+  "fairing",
+  "fillet",
+  "interference_drag",
+  "form_drag",
+  "wing_strut",
+  "corrosion"
+ ],
+ "facts_used": [
+  "im.fairings_gain"
+ ],
+ "parts": [
+  "strut_fairing_upper",
+  "strut_fairing_lower",
+  "wing_root_fairing",
+  "wheel_fairing",
+  "nose_wheel_fairing",
+  "gear_leg_fairing",
+  "dorsal_fin",
+  "wing_strut"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما عمل الغطاء الانسيابي عند طرف الدعامة؟",
+   "q_en": "What is the job of the fairing at the end of the strut?",
+   "choices_ar": [
+    "يحمل نصف وزن الجناح",
+    "يصنع التقاءً ناعماً للهواء",
+    "يمنع الدعامة من الدوران",
+    "يبرّد الوصلة"
+   ],
+   "choices_en": [
+    "It carries half the weight of the wing",
+    "It makes a smooth junction for the air",
+    "It stops the strut from rotating",
+    "It cools the joint"
+   ],
+   "answer": 1,
+   "explain_ar": "شكل لا قوة. الحمل تنقله الوصلة وبراغيها.",
+   "explain_en": "Shape, not strength. The load goes through the joint and its bolts."
+  },
+  {
+   "q_ar": "متى تكون مقاومة التداخل بين سطحين أكبر؟",
+   "q_en": "When is the interference drag between two surfaces greatest?",
+   "choices_ar": [
+    "حين يكونان نظيفين",
+    "حين تكون الطائرة واقفة",
+    "حين يكون الركن مدوّراً",
+    "حين يلتقيان بزاوية قائمة"
+   ],
+   "choices_en": [
+    "When they are clean",
+    "When the aircraft is parked",
+    "When the corner is rounded",
+    "When they meet at a right angle"
+   ],
+   "answer": 3,
+   "explain_ar": "لهذا يملأ الغطاء الركن ويجعله منحنى.",
+   "explain_en": "This is why the fairing fills the corner and makes it a curve."
+  },
+  {
+   "q_ar": "ترى خطاً داكناً يخرج من حافة غطاء الدعامة العلوي. ماذا تفعل؟",
+   "q_en": "You see a dark streak leaving the edge of the upper strut fairing. What do you do?",
+   "choices_ar": [
+    "أرفع الغطاء وأفحص الوصلة",
+    "أمسحه وأكمل",
+    "أدهن الغطاء من جديد",
+    "أسد الحافة بمانع تسرب"
+   ],
+   "choices_en": [
+    "Take off the fairing and inspect the joint",
+    "Wipe it and carry on",
+    "Repaint the fairing",
+    "Seal the edge with sealant"
+   ],
+   "answer": 0,
+   "explain_ar": "الخط خرج من مكان لا تراه. قد يكون ماءً وتراباً، وقد يكون وصلة تتحرك.",
+   "explain_en": "The streak came out of a place you cannot see. It may be water and dirt, or it may be a joint that moves."
+  },
+  {
+   "q_ar": "لماذا تكتفي طائرة مثل السيسنا بالأغطية ولا تطوي عجلاتها؟",
+   "q_en": "Why does an aircraft like the Cessna make do with fairings instead of retracting its wheels?",
+   "choices_ar": [
+    "لأن الطي ممنوع على الطائرات الخفيفة",
+    "لأن العجلات الثابتة بلا مقاومة",
+    "لأن وزن آلية الطي يكلفها أكثر مما توفره",
+    "لأن الأغطية تحمل جزءاً من الهبوط"
+   ],
+   "choices_en": [
+    "Because retraction is forbidden on light aircraft",
+    "Because fixed wheels have no drag",
+    "Because the weight of the mechanism costs it more than it saves",
+    "Because the fairings carry part of the landing"
+   ],
+   "answer": 2,
+   "explain_ar": "في الطائرة الخفيفة البطيئة يغلب ضرر الوزن. وكلما زادت السرعة انقلب الحساب.",
+   "explain_en": "On a light, slow aircraft the harm of the weight wins. As speed grows, the balance turns."
+  },
+  {
+   "q_ar": "أي من هذه ليس غطاءً انسيابياً؟",
+   "q_en": "Which of these is not a fairing?",
+   "choices_ar": [
+    "شريط جذر الجناح",
+    "غطاء العجلة الأمامية",
+    "الزعنفة الظهرية",
+    "غطاء ساق العجلة"
+   ],
+   "choices_en": [
+    "The strip at the wing root",
+    "The cover of the nose wheel",
+    "The dorsal fin",
+    "The cover of the gear leg"
+   ],
+   "answer": 2,
+   "explain_ar": "الزعنفة الظهرية من بنية الذيل، وتساند الثبات الاتجاهي.",
+   "explain_en": "The dorsal fin belongs to the tail structure, and helps directional stability."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, pp. 1-7, 1-10, 1-15 to 1-16 (Figure 1-33) and 1-34; Chapter 13, pp. 13-5 to 13-6; Glossary, p. G-15"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 5, p. 5-6, Figures 5-7 and 5-8"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 8, pp. 8-11 to 8-12; Chapter 14, p. 14-28"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 6, paragraph 6-64, p. 6-15"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Introduction, p. iii; Section 4, p. 4-25; Section 7, p. 7-22"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

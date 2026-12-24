@@ -1,0 +1,290 @@
+{
+ "id": "E154",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 154,
+ "title_ar": "الإجهادات الخمسة في الهيكل",
+ "title_en": "The five stresses in an airframe",
+ "ata": [
+  "51"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تفرّق بين الإجهاد والانفعال.",
+  "أن تعرّف الإجهادات الخمسة وتعطي لكل واحد مثالاً من السيسنا.",
+  "أن تشرح لماذا الانحناء شد وضغط معاً.",
+  "أن تنظر إلى ضرر فتقول أي إجهاد قد يكون سببه."
+ ],
+ "objectives_en": [
+  "Tell stress and strain apart.",
+  "Define the five stresses and give an example of each from the Cessna.",
+  "Explain why bending is tension and compression together.",
+  "Look at damage and say which stress may have caused it."
+ ],
+ "summary_ar": "كل حمل على الطائرة يصل إلى المعدن بواحدة أو أكثر من خمس طرق: شد، وضغط، والتواء، وقص، وانحناء. من يعرف الطريقة يعرف أين ينظر، ولماذا لا يغيّر شيئاً في الإصلاح.",
+ "summary_en": "Every load on an aircraft reaches the metal in one or more of five ways: tension, compression, torsion, shear and bending. Whoever knows the way knows where to look, and why a repair must not change anything.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "قطعة واحدة وحملان",
+   "heading_en": "One part, two loads",
+   "text": "انظر إلى دعامة جناح السيسنا والطائرة واقفة في الساحة. ماذا تفعل الآن؟ تسند الجناح ووقوده من تحت. وبعد عشر دقائق، والطائرة تصعد، ماذا تفعل الدعامة نفسها؟ تمسك الجناح حتى لا يرتفع عن الطائرة. كانت مضغوطة فصارت مشدودة. لم يتغير المعدن ولا شكله. تغيّر نوع الإجهاد.\n\nذكر الدرس E038 الإجهادات الخمسة في سطر. هنا نأخذها واحداً واحداً، ونضع كل واحد على قطعة تعرفها.",
+   "text_en": "Look at the wing strut of the Cessna while it stands on the ramp. What is it doing now? It props up the wing and its fuel from below. Ten minutes later, with the aircraft climbing, what does the same strut do? It holds the wing so that it does not rise away from the aircraft. It was in compression, and now it is in tension. Neither the metal nor its shape has changed. The kind of stress has changed.\n\nLesson E038 mentioned the five stresses in one line. Here we take them one by one, and put each on a part that you know."
+  },
+  {
+   "type": "text",
+   "heading": "إجهاد أم انفعال؟",
+   "heading_en": "Stress or strain?",
+   "text": "شد قطعة مطاط. هي تقاومك من داخلها: هذا الإجهاد (Stress). وهي تطول: هذا الانفعال (Strain). الأول مقاومة، والثاني مقدار تغيّر الشكل. يخلط الناس بين الكلمتين، وهما ليستا شيئاً واحداً.\n\nوكل معدن يتغير شكله تحت أي حمل، مهما كان قوياً ومهما كان الحمل خفيفاً. جناح السيسنا يفعل ذلك في كل رحلة. إن بقي الحمل ضمن الحد عاد المعدن إلى شكله.\n\nويُقاس الإجهاد بقسمة الحمل على مساحة المقطع. الحمل نفسه على نصف المساحة إجهاد مضاعف. لهذا يخيفنا التآكل: الحمل لم يزد، لكن المعدن الذي يحمله نقص.",
+   "text_en": "Stretch a piece of rubber. It resists you from inside: this is stress. And it gets longer: this is strain. The first is a resistance; the second is how much the shape changes. People mix up the two words, but they are not the same thing.\n\nEvery metal changes shape under any load, however strong it is and however light the load. The wing of the Cessna does this on every flight. If the load stays within the limit, the metal goes back to its shape.\n\nStress is measured by dividing the load by the area of the cross-section. The same load on half the area is double the stress. This is why corrosion frightens us: the load has not grown, but the metal that carries it has shrunk."
+  },
+  {
+   "type": "steps",
+   "title": "خمسة إجهادات على طائرة واحدة",
+   "title_en": "Five stresses on one aircraft",
+   "items": [
+    "الشد (Tension) يحاول أن يفصل القطعة ويطيلها. مثاله الدعامة في الطيران، وكابل التحكم دائماً: الكابل يُشد فقط، ولا يستطيع أن يدفع.",
+    "الضغط (Compression) يحاول أن يقصّرها ويسحقها. مثاله الدعامة والطائرة واقفة. والقطعة الطويلة النحيفة قد تنبعج قبل أن تُسحق، ولهذا يهم أن تبقى الدعامة مستقيمة.",
+    "الالتواء (Torsion) يحاول أن يفتلها. مثاله قاعدة المحرك: المحرك يدير المروحة في اتجاه، فيحاول هو أن يدور في الآخر.",
+    "القص (Shear) يحاول أن يزلق طبقة على طبقة مجاورة. مثاله البراشيم والبراغي: صفيحتان تُشدان في اتجاهين، والبرشامة بينهما تقاوم القطع.",
+    "الانحناء (Bending) ليس إجهاداً جديداً، بل اثنان معاً: جهة تُشد وجهة تُضغط. مثاله ساق العجلة الرئيسية عند الهبوط، وعارضة الجناح."
+   ],
+   "items_en": [
+    "Tension tries to pull a part apart and make it longer. Examples: the strut in flight, and a control cable always: a cable can only be pulled, and it cannot push.",
+    "Compression tries to shorten and crush it. Example: the strut while the aircraft is parked. A long, thin part may buckle before it is crushed, so it matters that the strut stays straight.",
+    "Torsion tries to twist it. Example: the engine mount. The engine turns the propeller one way, so it tries to turn the other way itself.",
+    "Shear tries to slide one layer over the next. Examples: rivets and bolts. Two sheets are pulled in opposite directions, and the rivet between them resists being cut.",
+    "Bending is not a new stress but two together: one side is stretched and the other squeezed. Examples: the main gear leg at landing, and the wing spar."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "stress_five_places",
+   "caption": "القطعة العاملة مضيئة على الطائرة، ومعدنها مكبّر ومبالغ في تغيّر شكله. البرتقالي يُشد، والأزرق يُضغط.",
+   "caption_en": "The part at work glows on the aircraft; its metal is enlarged and its change of shape exaggerated. Orange is stretched, blue is squeezed.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "في الطيران يرفع الهواء الجناح فتُشد الدعامة: معدنها يطول قليلاً ويرقّ.",
+     "text_en": "In flight the air lifts the wing and the strut is in tension: its metal gets a little longer and thinner."
+    },
+    {
+     "at": 0.2,
+     "show": 0.34,
+     "text": "وعلى الأرض ينزل وزن الجناح على الدعامة نفسها فتُضغط: تقصر ويغلظ وسطها.",
+     "text_en": "On the ground the weight of the wing presses on the same strut: it gets shorter and thicker in the middle."
+    },
+    {
+     "at": 0.4,
+     "show": 0.54,
+     "text": "المروحة تدور في اتجاه فيحاول المحرك أن يفتل قاعدته في الاتجاه الآخر: التواء.",
+     "text_en": "The propeller turns one way, so the engine tries to twist its mount the other way: torsion."
+    },
+    {
+     "at": 0.6,
+     "show": 0.74,
+     "text": "صفيحتان من قشرة الجناح تُشدان في اتجاهين، والبرشامة بينهما تقاوم القطع: قص.",
+     "text_en": "Two sheets of the wing skin are pulled in opposite directions, and the rivet between them resists being cut: shear."
+    },
+    {
+     "at": 0.81,
+     "show": 1,
+     "text": "عند الهبوط ترفع الأرض العجلة فتنثني الساق: أسفلها يُشد وأعلاها يُضغط. هذا الانحناء.",
+     "text_en": "At landing the ground pushes the wheel up and the leg bends: its lower side is stretched and its upper side squeezed. This is bending."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "قطع الدرس على الطائرة",
+   "label_en": "The parts of the lesson on the aircraft",
+   "parts": [
+    "wing_strut",
+    "control_cable",
+    "engine_mount",
+    "wing_skin",
+    "main_gear_strut",
+    "front_spar"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "لماذا يهم الفني، والمصمم قد حسب كل شيء؟",
+   "heading_en": "Why does it matter to the technician, when the designer has worked everything out?",
+   "text": "لأن الإصلاح قد يغيّر الحساب. يقول كتاب هيكل الطائرة إن كل جزء من الجناح والجسم، وكل ضلع ووصلة، حُسب له حمله. والمصمم يفضّل أن يجعل القطع تُشد أو تُضغط من طرفيها، لا أن تُحمَّل من جنبها فتنحني.\n\nضع برغياً أصغر في وصلة قص، أو اثقب ثقباً في الشفة التي تُشد من العارضة، أو اترك دعامة فيها انبعاج. في كل حالة غيّرت طريق الحمل، والطائرة لا تخبرك.\n\nوالقطعة الواحدة قد تحمل أكثر من إجهاد. قشرة الجناح مثلاً تُضغط في الطيران من فوق لأن الجناح ينحني إلى أعلى، وتقاوم الفتل في الوقت نفسه.",
+   "text_en": "Because a repair can change the calculation. The airframe handbook says that every piece of the wing and the fuselage, and every rib and fitting, was planned for its load. And the designer prefers parts to be pulled or pushed at their ends, not loaded from the side so that they bend.\n\nPut a smaller bolt in a shear joint, drill a hole in the stretched cap of a spar, or leave a strut with a dent in it. In each case you have changed the path of the load, and the aircraft does not tell you.\n\nOne part may carry more than one stress. The skin of the wing, for example, is squeezed on top in flight because the wing bends upward, and it resists twisting at the same time."
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "اقرأ الضرر كأثر",
+   "title_en": "Read damage as a track",
+   "text": "برشامة مال رأسها أو حولها غبار داكن: قص زاد أو وصلة تتحرك. تجاعيد مائلة في القشرة: قص أو التواء. قطعة مستقيمة صارت مقوّسة: ضغط أو حمل من الجنب. شق في الجهة الخارجية من انثناء: شد. الأثر يدلك على الحمل الذي مر من هنا، ثم تبحث إلى أين ذهب بعد ذلك. والحكم لدليل الصيانة.",
+   "text_en": "A rivet with a tilted head or dark dust around it: too much shear, or a joint that moves. Slanting wrinkles in the skin: shear or torsion. A straight part that has become bowed: compression, or a load from the side. A crack on the outer side of a bend: tension. The track hints at the load that passed here; then you look for where it went next. The maintenance manual decides."
+  },
+  {
+   "type": "check",
+   "q_ar": "تثني مسطرة بلاستيكية بيديك حتى تنكسر. من أي جهة يبدأ الشق؟",
+   "q_en": "You bend a plastic ruler with your hands until it breaks. On which side does the crack start?",
+   "a_ar": "غالباً من الجهة الخارجية، المحدّبة. هناك يُشد البلاستيك، والشد يفتح الشق. الجهة الداخلية مضغوطة، والضغط يغلقه.",
+   "a_en": "Usually on the outer, convex side. There the plastic is in tension, and tension opens a crack. The inner side is in compression, which closes it."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«المعدن القوي لا يتغير شكله.» كل معدن يتغير شكله تحت أي حمل. السؤال كم، وهل يعود.\n\n«الدعامة تسند الجناح دائماً.» تسنده على الأرض، وتشده في الطيران.\n\n«البرغي يعمل بالشد فقط.» كثير من براغي الطائرة وبراشيمها تعمل بالقص.\n\n«الأقوى أفضل دائماً.» قطعة أصلب من الأصل تسحب الحمل إليها، وتتعب جاراتها.",
+   "text_en": "\"Strong metal does not change shape.\" Every metal changes shape under any load. The question is how much, and whether it goes back.\n\n\"The strut always props up the wing.\" It props it up on the ground, and holds it down in flight.\n\n\"A bolt works only in tension.\" Many bolts and rivets on an aircraft work in shear.\n\n\"Stronger is always better.\" A part stiffer than the original draws the load to itself, and tires its neighbors."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الإجهاد مقاومة من داخل المعدن، والانفعال تغيّر شكله. خمسة أنواع: شد يطيل، وضغط يقصّر، والتواء يفتل، وقص يزلق، وانحناء يجمع الشد والضغط. اسأل عن كل قطعة: كيف تحمل الآن؟ وكيف تحمل في الطيران؟",
+   "text_en": "Stress is a resistance from inside the metal, and strain is the change of its shape. Five kinds: tension lengthens, compression shortens, torsion twists, shear slides, and bending joins tension and compression. Ask about every part: how does it carry its load now? And how does it carry it in flight?"
+  }
+ ],
+ "key_terms": [
+  "stress",
+  "strain",
+  "tension_stress",
+  "compression_stress",
+  "torsion_stress",
+  "shear_stress",
+  "bending_stress",
+  "wing_strut",
+  "spar",
+  "stressed_skin"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_strut",
+  "control_cable",
+  "engine_mount",
+  "wing_skin",
+  "main_gear_strut",
+  "front_spar"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "ما الانفعال؟",
+   "q_en": "What is strain?",
+   "choices_ar": [
+    "مقدار تغيّر شكل المادة تحت الحمل",
+    "مقاومة المادة من داخلها",
+    "وزن القطعة",
+    "الحمل الخارجي نفسه"
+   ],
+   "choices_en": [
+    "How much the shape of the material changes under load",
+    "The resistance of the material from inside",
+    "The weight of the part",
+    "The outside load itself"
+   ],
+   "answer": 0,
+   "explain_ar": "المقاومة الداخلية هي الإجهاد.",
+   "explain_en": "The resistance from inside is stress."
+  },
+  {
+   "q_ar": "أي إجهاد في دعامة جناح السيسنا والطائرة واقفة في الساحة؟",
+   "q_en": "Which stress is in the wing strut of the Cessna while it stands on the ramp?",
+   "choices_ar": [
+    "الشد",
+    "القص",
+    "الضغط",
+    "الالتواء"
+   ],
+   "choices_en": [
+    "Tension",
+    "Shear",
+    "Compression",
+    "Torsion"
+   ],
+   "answer": 2,
+   "explain_ar": "تسند الجناح ووقوده من تحت. وفي الطيران تصير مشدودة.",
+   "explain_en": "It props up the wing and its fuel from below. In flight it is in tension."
+  },
+  {
+   "q_ar": "ممَّ يتكوّن الانحناء؟",
+   "q_en": "What is bending made of?",
+   "choices_ar": [
+    "من قص والتواء",
+    "من شد في جهة وضغط في الأخرى",
+    "من ضغط فقط",
+    "من شد فقط"
+   ],
+   "choices_en": [
+    "Shear and torsion",
+    "Tension on one side and compression on the other",
+    "Compression only",
+    "Tension only"
+   ],
+   "answer": 1,
+   "explain_ar": "الجهة الخارجية من الانثناء تطول، والداخلية تقصر.",
+   "explain_en": "The outer side of the bend gets longer, and the inner side shorter."
+  },
+  {
+   "q_ar": "صفيحتان مبرشمتان تُشدان في اتجاهين. أي إجهاد على البرشامة؟",
+   "q_en": "Two riveted sheets are pulled in opposite directions. Which stress is on the rivet?",
+   "choices_ar": [
+    "الالتواء",
+    "الضغط",
+    "الانحناء",
+    "القص"
+   ],
+   "choices_en": [
+    "Torsion",
+    "Compression",
+    "Bending",
+    "Shear"
+   ],
+   "answer": 3,
+   "explain_ar": "كل صفيحة تحاول أن تأخذ نصف البرشامة معها.",
+   "explain_en": "Each sheet tries to take half of the rivet with it."
+  },
+  {
+   "q_ar": "أكل التآكل نصف مساحة مقطع قطعة، والحمل لم يتغير. ماذا حدث للإجهاد؟",
+   "q_en": "Corrosion has eaten half the cross-section of a part, and the load is unchanged. What happened to the stress?",
+   "choices_ar": [
+    "صار الضعف",
+    "صار النصف",
+    "لم يتغير",
+    "اختفى"
+   ],
+   "choices_en": [
+    "It doubled",
+    "It halved",
+    "It did not change",
+    "It disappeared"
+   ],
+   "answer": 0,
+   "explain_ar": "الإجهاد حمل مقسوم على مساحة. نصف المساحة يعني ضعف الإجهاد.",
+   "explain_en": "Stress is load divided by area. Half the area means double the stress."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, Major Structural Stresses, pp. 1-5 to 1-7, Figure 1-14"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 3, p. 3-4"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Airframe, p. 7-5"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

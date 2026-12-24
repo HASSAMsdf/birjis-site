@@ -1,0 +1,279 @@
+{
+ "id": "E155",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 155,
+ "title_ar": "الجمالوني والأحادي وشبه الأحادي: مقارنة",
+ "title_en": "Truss, monocoque and semi-monocoque compared",
+ "ata": [
+  "51",
+  "53"
+ ],
+ "level": "beginner",
+ "duration_min": 9,
+ "objectives_ar": [
+  "أن تجيب عن سؤال واحد لكل بنية: من يحمل إذا نُزع الغطاء؟",
+  "أن تشرح لماذا يثبت المثلث ويميل المربع، وكيف تقوم القشرة بعمل القُطر.",
+  "أن تقارن البنى الثلاث في الوزن والشكل واحتمال الضرر.",
+  "أن تسمّي البنية في كل منطقة من السيسنا."
+ ],
+ "objectives_en": [
+  "Answer one question for each kind of structure: who carries the load if the cover is taken off?",
+  "Explain why a triangle holds and a square leans, and how the skin does the work of a diagonal.",
+  "Compare the three structures in weight, shape and tolerance of damage.",
+  "Name the kind of structure in each zone of the Cessna."
+ ],
+ "summary_ar": "ثلاث طرق لبناء هيكل خفيف: أنابيب في مثلثات، أو قشرة وحدها، أو قشرة يسندها هيكل رفيع. السيسنا من النوع الثالث، وفيها قطعة صغيرة من النوع الأول.",
+ "summary_en": "There are three ways to build a light structure: tubes in triangles, a shell on its own, or a skin held by a slim frame. The Cessna is of the third kind, with one small piece of the first.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "لو نزعنا الغطاء؟",
+   "heading_en": "What if we took the cover off?",
+   "text": "تخيل أنك تنزع غطاء طائرة كله، ثم تعلّق حملاً على ذيلها. هل يبقى الذيل في مكانه؟\n\nالجواب ليس واحداً. في نوع من الطائرات لا يحدث شيء. وفي نوع آخر لا يبقى ذيل أصلاً. وفي السيسنا يبقى هيكل رفيع، لكنه يميل.\n\nعرّفك الدرس E038 على الأنواع الثلاثة، وأراك كيف يؤثر الانبعاج في كل واحد. هنا نقارنها، ونمشي على 172S منطقة بعد منطقة.",
+   "text_en": "Imagine taking the whole cover off an aircraft, and then hanging a load on its tail. Does the tail stay in place?\n\nThere is no single answer. On one kind of aircraft nothing happens. On another there is no tail left at all. On the Cessna a slim frame remains, but it leans.\n\nLesson E038 introduced the three kinds, and showed you what a dent does to each. Here we compare them, and walk over the 172S zone by zone."
+  },
+  {
+   "type": "text",
+   "heading": "الجملوني: المثلث لا يميل",
+   "heading_en": "Truss: a triangle does not lean",
+   "text": "اصنع مربعاً من أربعة عيدان ومفاصل، ثم ادفعه من جنبه. يميل فوراً. ضع عوداً خامساً من زاوية إلى زاوية: صار مثلثين، ولم يعد يميل. هذه كل فكرة البنية الجملونية (Truss structure)، ويسميها بعضهم الجمالون.\n\nفي الطائرات القديمة والخفيفة تُلحم أنابيب فولاذية في إطار كهذا. كل أنبوب يُشد أو يُضغط من طرفيه. ثم يُغطى الإطار بالقماش. القماش يصنع الشكل ولا يحمل الهيكل.\n\nعيبها الشكل: الإطار مستطيل، والهواء يمر أسهل حول شكل مستدير أملس. لذلك تُضاف فوقه قطع خفيفة لا عمل لها إلا أن تعطي الغطاء شكلاً أنعم.",
+   "text_en": "Make a square of four sticks with hinged corners, then push it from the side. It leans at once. Put a fifth stick from corner to corner: now it is two triangles, and it no longer leans. This is the whole idea of the truss structure.\n\nIn older and lighter aircraft, steel tubes are welded into a frame like this. Each tube is pulled or pushed at its ends. The frame is then covered with fabric. The fabric makes the shape and does not carry the structure.\n\nIts drawback is the shape: the frame is rectangular, and air passes more easily around a round, smooth shape. So light pieces are added over it whose only job is to give the cover a smoother shape."
+  },
+  {
+   "type": "text",
+   "heading": "الأحادي: القشرة كل شيء",
+   "heading_en": "Monocoque: the shell is everything",
+   "text": "البنية الأحادية القشرة (Monocoque) أنبوب واسع رقيق الجدار. في داخله إطارات تحفظ الاستدارة، لكن الجدار هو الذي يحمل.\n\nمثالها علبة مشروب من الألومنيوم. وهي سليمة تحمل ضغطاً كبيراً على طرفيها. اضغط جنبها بإصبعك أولاً، فتنهار تحت حمل أقل بكثير.\n\nمشكلتها الوزن: لكي تكفي القشرة وحدها يجب أن تكون سميكة، والسميك ثقيل.",
+   "text_en": "A monocoque structure is a wide tube with a thin wall. Frames inside it keep it round, but it is the wall that carries the load.\n\nAn example is an aluminum drink can. Undamaged, it takes a large push on its two ends. Press its side with your finger first, and it collapses under far less.\n\nIts problem is weight: for the shell to be enough on its own it has to be thick, and thick is heavy."
+  },
+  {
+   "type": "text",
+   "heading": "شبه الأحادي: القشرة هي القُطر",
+   "heading_en": "Semi-monocoque: the skin is the diagonal",
+   "text": "البنية شبه الأحادية القشرة (Semi-monocoque) تأخذ من الاثنتين. حواجز عرضية، ومقويات طولية رفيعة تمر عليها، فتصنع شبكة مربعات. المربع وحده يميل كما رأيت. لكن هنا لا نضع عوداً خامساً، بل نبرشم عليه صفيحة. الصفيحة تمسك الزوايا الأربع معاً، فتقوم بعمل القُطر.\n\nوالمعروف يُرد: المقويات تسند الصفيحة الرقيقة فلا تتجعد. لذلك تكفي قشرة رقيقة وخفيفة.\n\nوالحمل يجد أكثر من طريق. لهذا يتحمل هذا النوع ضرراً محدوداً دون أن ينهار كله. ومعظم الطائرات الحديثة مبنية هكذا.",
+   "text_en": "A semi-monocoque structure takes from both. Crosswise bulkheads, with slim stringers running along them, make a grid of squares. A square on its own leans, as you saw. But here we do not add a fifth stick; we rivet a sheet over it. The sheet holds the four corners together, and so does the work of the diagonal.\n\nThe favor is returned: the stringers support the thin sheet so that it does not wrinkle. That is why a thin, light skin is enough.\n\nThe load also has more than one path. So this kind can stand limited damage without collapsing as a whole. Most modern aircraft are built this way."
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "cover_off_test",
+   "caption": "تجربة واحدة على البنى الثلاث: ننزع الغطاء وننظر أين يذهب الحمل. الميل في الرسم مبالغ فيه.",
+   "caption_en": "One test on the three structures: we take the cover off and see where the load goes. The lean in the drawing is exaggerated.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.17,
+     "text": "قاعدة محرك السيسنا أنابيب في مثلثات. ارفع الغطاء عنها: لا يتغير شيء، فالمثلث لا يميل.",
+     "text_en": "The engine mount of the Cessna is tubes in triangles. Lift the cover off: nothing changes, because a triangle does not lean."
+    },
+    {
+     "at": 0.21,
+     "show": 0.37,
+     "text": "علبة المشروب أحادية القشرة. انزع جدارها فلا يبقى ما يحمل، ويسقط الحمل.",
+     "text_en": "A drink can is a monocoque. Take its wall away, and nothing is left to carry: the load falls."
+    },
+    {
+     "at": 0.41,
+     "show": 0.57,
+     "text": "ذيل السيسنا بلا قشرته: تبقى الحواجز والمقويات الطولية، لكن مربعاتها تميل تحت الحمل.",
+     "text_en": "The tailcone of the Cessna without its skin: the bulkheads and stringers remain, but their squares lean under the load."
+    },
+    {
+     "at": 0.61,
+     "show": 0.77,
+     "text": "أعد القشرة: تمسك زوايا كل مربع فيستقيم الذيل. القشرة والهيكل يحملان معاً.",
+     "text_en": "Put the skin back: it holds the corners of every square and the tailcone straightens. Skin and frame carry together."
+    },
+    {
+     "at": 0.81,
+     "show": 1,
+     "text": "على 172S كلها: الجسم والجناح والذيل بقشرة تحمل، وقاعدة المحرك جملون صغير.",
+     "text_en": "Over the whole 172S: fuselage, wing and tail have a skin that carries, and the engine mount is a small truss."
+    }
+   ]
+  },
+  {
+   "type": "show3d",
+   "label": "الهيكل تحت القشرة",
+   "label_en": "The frame under the skin",
+   "parts": [
+    "fuselage",
+    "tailcone_bulkhead",
+    "stringer",
+    "front_spar",
+    "wing_rib",
+    "engine_mount"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "السيسنا منطقة بعد منطقة",
+   "title_en": "The Cessna, zone by zone",
+   "items": [
+    "أمام الجدار الناري: قاعدة المحرك، أنابيب فولاذية ملحومة. هذا جملون. الأغطية حولها للهواء، لا لحمل المحرك.",
+    "المقصورة: فتحات كبيرة للأبواب والنوافذ، والفتحة لا تحمل. لذلك تمر الأحمال في أعضاء قوية: عوارض عابرة في السقف يُثبت عليها الجناح، وحواجز عند قوائم الأبواب تستقبل الدعامتين والعجلات الرئيسية.",
+    "مخروط الذيل: أوضح مثال لشبه الأحادي. حواجز ومقويات وقشرة.",
+    "الجناح: عارضة أمامية وأخرى خلفية، وأضلاع، ومقويات، وفوقها قشرة ألومنيوم. وتسنده دعامة من الخارج.",
+    "الذيل الأفقي والعمودي: عوارض وأضلاع تلتف حولها القشرة."
+   ],
+   "items_en": [
+    "Ahead of the firewall: the engine mount, welded steel tubes. This is a truss. The cowling around it is there for the air, not to carry the engine.",
+    "The cabin: large openings for doors and windows, and an opening carries nothing. So the loads pass through strong members: carry-through spars in the roof, to which the wings attach, and bulkheads at the door posts, which take the struts and the main gear.",
+    "The tailcone: the clearest example of semi-monocoque. Bulkheads, stringers and skin.",
+    "The wing: a front and a rear spar, ribs and stringers, with an aluminum skin over them. A strut holds it from outside.",
+    "The horizontal and vertical tail: spars and ribs with the skin wrapped around them."
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "info",
+   "title": "البنية ليست كلمة واحدة للطائرة كلها",
+   "title_en": "One word does not cover the whole aircraft",
+   "text": "قد تجد في جسم طائرة واحدة منطقة من نوع ومنطقة من نوع آخر. لذلك لا تسأل «ما نوع هذه الطائرة؟» بل «من يحمل في هذا المكان؟».",
+   "text_en": "One fuselage may have one kind of structure in one area and another kind elsewhere. So do not ask \"what kind is this aircraft?\" but \"who carries the load in this place?\""
+  },
+  {
+   "type": "check",
+   "q_ar": "ثقب صغير في الغطاء بحجم واحد: مرة في قماش طائرة جملونية، ومرة في قشرة ذيل السيسنا. لماذا لا يُعاملان بالطريقة نفسها؟",
+   "q_en": "A small hole of the same size in the cover: once in the fabric of a truss aircraft, and once in the skin of the Cessna tailcone. Why are they not treated the same way?",
+   "a_ar": "القماش يصنع الشكل، فالثقب فيه مشكلة هواء وماء وتلف ينتشر. أما قشرة السيسنا فتحمل، فالثقب فيها يقطع طريق حمل، ويحتاج إصلاحاً يعيد القوة لا الشكل فقط، راجع الدرس E044.",
+   "a_en": "Fabric makes the shape, so a hole in it is a problem of air, water and spreading damage. The skin of the Cessna carries load, so a hole in it cuts a load path, and needs a repair that restores strength and not only shape; see lesson E044."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«شبه أحادي تعني نصف سماكة.» تعني أن القشرة لا تحمل وحدها.\n\n«الجملون بنية قديمة انتهت.» هو في مقدمة كل 172S، بين المحرك والجدار الناري.\n\n«المقويات الطولية تحمل، والقشرة تغطي.» بلا قشرة تميل المربعات كلها.\n\n«يتحمل الضرر، إذن يمكن أن ينتظر.» يتحمل حتى تصل إلى الأرض وتقيّمه، لا حتى الفحص القادم.",
+   "text_en": "\"Semi-monocoque means half the thickness.\" It means that the skin does not carry alone.\n\n\"The truss is an old structure that is finished.\" It is at the front of every 172S, between the engine and the firewall.\n\n\"The stringers carry, and the skin covers.\" Without the skin, all the squares lean.\n\n\"It tolerates damage, so it can wait.\" It tolerates it until you are on the ground and assess it, not until the next inspection."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "الجملون يحمل بالمثلثات والغطاء للشكل. الأحادي يحمل بقشرته وحدها، فيخاف الانبعاج ويثقل. وشبه الأحادي يجمع قشرة رقيقة وهيكلاً رفيعاً، كل واحد يمسك الآخر. السيسنا شبه أحادية القشرة، وقاعدة محركها جملون.",
+   "text_en": "The truss carries with its triangles, and the cover is for shape. The monocoque carries with its shell alone, so it fears dents and grows heavy. The semi-monocoque joins a thin skin and a slim frame, each holding the other. The Cessna is a semi-monocoque, and its engine mount is a truss."
+  }
+ ],
+ "key_terms": [
+  "truss_structure",
+  "monocoque",
+  "semi_monocoque",
+  "stressed_skin",
+  "stringer",
+  "bulkhead",
+  "engine_mount",
+  "spar"
+ ],
+ "facts_used": [],
+ "parts": [
+  "engine_mount",
+  "fuselage",
+  "tailcone_bulkhead",
+  "stringer",
+  "front_spar",
+  "wing_rib",
+  "wing_skin",
+  "firewall"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يوضع في الجملون أنبوب مائل من زاوية إلى زاوية؟",
+   "q_en": "Why does a truss have a slanting tube from corner to corner?",
+   "choices_ar": [
+    "ليعطي الغطاء شكلاً مستديراً",
+    "ليمر فيه الوقود",
+    "ليصير المربع مثلثين فلا يميل",
+    "ليثبت عليه القماش"
+   ],
+   "choices_en": [
+    "To give the cover a round shape",
+    "To carry fuel inside it",
+    "To turn the square into two triangles so that it does not lean",
+    "To fasten the fabric to it"
+   ],
+   "answer": 2,
+   "explain_ar": "المثلث لا يتغير شكله ما لم يتغير طول أحد أضلاعه.",
+   "explain_en": "A triangle does not change shape unless one of its sides changes length."
+  },
+  {
+   "q_ar": "ما المشكلة الكبرى في البنية الأحادية القشرة؟",
+   "q_en": "What is the greatest problem of a monocoque structure?",
+   "choices_ar": [
+    "القشرة وحدها تحمل، فتحتاج سماكة ووزناً",
+    "لا يمكن أن تكون مستديرة",
+    "أنابيبها تصدأ",
+    "لا تحمل ضغطاً على طرفيها"
+   ],
+   "choices_en": [
+    "The shell carries alone, so it needs thickness and weight",
+    "It cannot be round",
+    "Its tubes rust",
+    "It cannot take a push on its ends"
+   ],
+   "answer": 0,
+   "explain_ar": "حفظ القوة مع وزن مقبول هو صعوبتها، ولهذا جاءت المقويات الطولية.",
+   "explain_en": "Keeping it strong at an acceptable weight is the difficulty; this is why stringers were added."
+  },
+  {
+   "q_ar": "في مخروط ذيل السيسنا، ما الذي يمنع مربعات الهيكل من الميل؟",
+   "q_en": "In the tailcone of the Cessna, what stops the squares of the frame from leaning?",
+   "choices_ar": [
+    "وزن الذيل",
+    "كابلات التحكم",
+    "الطلاء",
+    "القشرة المبرشمة عليها"
+   ],
+   "choices_en": [
+    "The weight of the tail",
+    "The control cables",
+    "The paint",
+    "The skin riveted to them"
+   ],
+   "answer": 3,
+   "explain_ar": "الصفيحة تمسك زوايا المربع الأربع معاً، فتعمل عمل القُطر.",
+   "explain_en": "The sheet holds the four corners of the square together, and so works as the diagonal."
+  },
+  {
+   "q_ar": "أي جزء من 172S بنية جملونية؟",
+   "q_en": "Which part of the 172S is a truss structure?",
+   "choices_ar": [
+    "مخروط الذيل",
+    "قاعدة المحرك",
+    "الجناح",
+    "الذيل العمودي"
+   ],
+   "choices_en": [
+    "The tailcone",
+    "The engine mount",
+    "The wing",
+    "The vertical tail"
+   ],
+   "answer": 1,
+   "explain_ar": "أنابيب فولاذية ملحومة في مثلثات، تحمل المحرك دون غطاء.",
+   "explain_en": "Steel tubes welded in triangles, which carry the engine without any cover."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, Fuselage, pp. 1-7 to 1-9, Figures 1-15 to 1-17"
+  },
+  {
+   "id": "PHAK",
+   "loc": "Chapter 3, pp. 3-3 to 3-4 and 3-8 to 3-9, Figures 3-5 and 3-14"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 7, Airframe, pp. 7-5 to 7-6"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

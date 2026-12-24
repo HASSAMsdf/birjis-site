@@ -1,0 +1,305 @@
+{
+ "id": "E157",
+ "track": "engineer",
+ "section": 1,
+ "module": "E17",
+ "order": 157,
+ "title_ar": "ألواح الوصول وفتحات الفحص",
+ "title_en": "Access panels and inspection openings",
+ "ata": [
+  "51",
+  "06"
+ ],
+ "level": "beginner",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن تشرح لماذا تُترك فتحات في هيكل حامل، ولماذا لا تضعفه.",
+  "أن تفرّق بين غطاء يسد فقط ولوح يحمل.",
+  "أن تعطي أمثلة من السيسنا على باب خدمة وفتحة فحص.",
+  "أن تفتح لوحاً وتنظر وتغلقه دون أن تترك شيئاً أو تنسى شيئاً."
+ ],
+ "objectives_en": [
+  "Explain why openings are left in a load-carrying structure, and why they do not weaken it.",
+  "Tell a plate that only closes from a panel that carries load.",
+  "Give examples from the Cessna of a service door and an inspection opening.",
+  "Open a panel, look, and close it without leaving or forgetting anything."
+ ],
+ "summary_ar": "الجناح صندوق مغلق، والعيوب تختبئ في الأماكن المغلقة. لوح الوصول باب صغير إلى مكان محدد. من يعرف ماذا خلفه وكيف يعيده لا يترك وراءه إلا سطحاً أملس.",
+ "summary_en": "The wing is a closed box, and faults hide in closed places. An access panel is a small door to one particular place. Whoever knows what is behind it, and how to put it back, leaves nothing behind but a smooth surface.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "كابل لا يراه أحد",
+   "heading_en": "A cable that nobody sees",
+   "text": "تدير عجلة القيادة في السيسنا فيتحرك الجنيح في طرف الجناح. بينهما كابل يمر داخل الجناح، ويصل إلى ذراع زاوي (Bellcrank) يحرك الجنيح. كيف تعرف أن الكابل سليم؟\n\nلا يمكنك أن تفكك الجناح في كل فحص. ولا يمكنك أن تحكم من الخارج. لذلك ترك المصمم في القشرة فتحات صغيرة في الأماكن المهمة، وغطى كل واحدة بلوح وصول (Access panel).",
+   "text_en": "You turn the control wheel of the Cessna, and the aileron near the wing tip moves. Between them a cable runs inside the wing to a bellcrank that moves the aileron. How do you know that the cable is sound?\n\nYou cannot take the wing apart at every inspection. And you cannot judge from outside. So the designer left small openings in the skin at the important places, and covered each with an access panel."
+  },
+  {
+   "type": "text",
+   "heading": "أبواب بأحجام مختلفة",
+   "heading_en": "Doors of different sizes",
+   "text": "الفتحات ليست نوعاً واحداً. باب الخدمة صغير وله مفصل، لأنك تفتحه كثيراً. في السيسنا باب في أعلى غطاء المحرك من اليمين لمقياس الزيت، وباب على اليسار قرب الجدار الناري لمقبس الكهرباء الخارجية.\n\nوفتحة الفحص غطاؤها مثبت بمسامير، لأنك تفتحها وقت الفحص فقط. مثالها أغطية السطح السفلي لجناح السيسنا.\n\nوفي الطائرات الأكبر ألواح كبيرة تخرج منها قطعة كاملة، أو يدخل منها إنسان. ولا تنسَ أن غطاء المحرك والأغطية الانسيابية أبواب أيضاً: ترفعها فترى ما تحتها، راجع الدرس E156.\n\nولماذا أكثرها تحت الجناح؟ لأن السطح العلوي يحتاج أن يبقى أملس قدر الإمكان، فأي نتوء عليه يضر الرفع أكثر.",
+   "text_en": "The openings are not all of one kind. A service door is small and has a hinge, because you open it often. On the Cessna there is a door on the top right of the cowling for the oil dipstick, and one on the left near the firewall for the external power receptacle.\n\nAn inspection opening has a plate held by screws, because you open it only at inspections. The plates in the lower surface of the Cessna wing are an example.\n\nLarger aircraft have big panels through which a whole component comes out, or a person goes in. And do not forget that the cowling and the fairings are doors too: you take them off and see what is under them; see lesson E156.\n\nWhy are most of them under the wing? Because the upper surface needs to stay as smooth as possible, since a bump there harms the lift more."
+  },
+  {
+   "type": "text",
+   "heading": "ثقب في قشرة حاملة؟",
+   "heading_en": "A hole in a skin that carries load?",
+   "text": "قشرة الجناح تحمل، والثقب يقطع طريق الحمل. فكيف يسمح المصمم به؟ يضع حول الفتحة لوح تقوية (Doubler)، إطاراً من صفيحة إضافية يلتف الحمل عبره.\n\nثم يختار واحداً من اثنين. غطاء يسد الفتحة فقط: الحمل كله في الإطار، والغطاء يمنع الهواء والماء. أو لوح محمَّل (Stressed panel): الغطاء نفسه يكمل القشرة ويحمل نصيبه. في الثاني كل مسمار جزء من الهيكل، ونقص واحد يغيّر توزيع الحمل.\n\nأنت لا تعرف النوع بالنظر. لذلك قاعدة واحدة للاثنين: المسامير كلها، وبالنوع والطول المكتوبين.",
+   "text_en": "The skin of the wing carries load, and a hole cuts the path of the load. So how does the designer allow it? He puts a doubler around the opening, a frame of extra sheet through which the load goes round.\n\nThen he chooses one of two. A plate that only closes the opening: all the load is in the frame, and the plate keeps out air and water. Or a stressed panel: the plate itself completes the skin and carries its share. In the second, every screw is part of the structure, and one missing screw changes the way the load is shared.\n\nYou cannot tell the kind by looking. So there is one rule for both: all the screws, of the type and length that are written."
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "لا تفتح باباً جديداً",
+   "title_en": "Do not cut a new door",
+   "text": "قد يبدو قطع فتحة صغيرة أسهل من الوصول الطويل. لكنها قطع في هيكل. لا تُضاف فتحة فحص إلا إذا سمح بها دليل صيانة الطائرة، وبالتقوية التي يحددها.",
+   "text_en": "Cutting a small opening may look easier than the long way in. But it is a cut in a structure. An inspection opening is added only if the maintenance manual of the aircraft permits it, and with the reinforcement that it specifies."
+  },
+  {
+   "type": "show3d",
+   "label": "أغطية الفحص وما خلفها",
+   "label_en": "The inspection plates and what is behind them",
+   "parts": [
+    "wing_inspection_plate",
+    "oil_access_door",
+    "bellcrank",
+    "control_cable",
+    "wing_rib",
+    "external_power_receptacle"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "look_through_hole",
+   "caption": "فوق: أغطية الفحص تحت الجناح الأيسر على المجسّم. وتحت: مقطع مبسّط في فتحة واحدة، وما تراه العين منها.",
+   "caption_en": "Above: the inspection plates under the left wing of the model. Below: a simplified section through one opening, and what the eye sees through it.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.14,
+     "text": "الجناح صندوق مغلق. من الخارج ترى القشرة وغطاءها، ولا ترى الذراع ولا الكابل.",
+     "text_en": "The wing is a closed box. From outside you see the skin and its plate, but neither the bellcrank nor the cable."
+    },
+    {
+     "at": 0.19,
+     "show": 0.35,
+     "text": "فك الغطاء وضع مساميره في علبته. ترى الآن ما فوق الفتحة مباشرة، ولا شيء غيره.",
+     "text_en": "Take off the plate and put its screws in their box. Now you see what is right above the opening, and nothing else."
+    },
+    {
+     "at": 0.4,
+     "show": 0.56,
+     "text": "أدخل المرآة: تحني نظرك إلى الجانب، فيظهر تآكل ما كنت لتراه.",
+     "text_en": "Put in the mirror: it bends your sight to the side, and corrosion shows that you would not have seen."
+    },
+    {
+     "at": 0.6,
+     "show": 0.77,
+     "text": "عالج التآكل، ثم أخرج كل ما دخل قبل الإغلاق: خرقة منسية قد تعلق بالكابل وتوقف الجنيح.",
+     "text_en": "Treat the corrosion, then take out everything that went in before you close: a forgotten rag may catch on the cable and stop the aileron."
+    },
+    {
+     "at": 0.82,
+     "show": 1,
+     "text": "أعد الغطاء إلى فتحته بكل مساميره: العلبة فارغة، والسطح أملس كما كان.",
+     "text_en": "Put the plate back on its own opening with all its screws: the box is empty, and the surface is as smooth as before."
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "أي لوح؟",
+   "heading_en": "Which panel?",
+   "text": "الجناح الواحد فيه أغطية متشابهة، وكل واحد خلفه شيء آخر. يبدأ العمل إذن من الكتاب لا من المفك: دليل الصيانة يقول أي لوح يوصلك إلى القطعة، وفيه رسم بمكانه. والصانع يختار طريقة ترقيم ألواحه، وقد يدل الرقم على جهة اليمين أو اليسار.\n\nوإن رفعت غطاءين متشابهين فلا تبدّل بينهما. ثقوبهما متقاربة لا متطابقة، والغطاء المزاح يشد مساميره من الجنب. ضع على كل غطاء شريطاً لاصقاً باسمه.",
+   "text_en": "One wing has plates that look alike, and behind each there is something different. So the work starts from the book and not from the screwdriver: the maintenance manual says which panel leads to the component, and has a drawing of its place. The manufacturer chooses how to number the panels, and the number may show the right or the left side.\n\nIf you take off two similar plates, do not exchange them. Their holes are close but not identical, and a plate that is out of line pulls its screws sideways. Put a piece of tape with its name on each plate."
+  },
+  {
+   "type": "steps",
+   "title": "افتح وانظر وأغلق",
+   "title_en": "Open, look, close",
+   "items": [
+    "قبل الفك انظر إلى حافة الغطاء: خط زيت أو سائل يخرج منها دليل يمحوه التنظيف. صوّره.",
+    "فك المسامير كما في الدرس E120. المثبت السريع (Quick-release fastener) يكفيه ربع دورة.",
+    "انظر بمصباح ومرآة. وحين لا تصل العين استعمل المنظار الداخلي (Borescope).",
+    "عدّ العدة والخرق والمسامير، ثم انظر نظرة أخيرة إلى الداخل.",
+    "ابدأ كل المسامير بيدك قبل أن تشد أي واحد منها. خلف القشرة صواميل ألواح ثابتة (Nutplate)، وبعضها يتحرك قليلاً حتى يلتقي بالمسمار.",
+    "مرّ بيدك على السطح: لا حافة مرفوعة ولا رأس بارز."
+   ],
+   "items_en": [
+    "Before removing it, look at the edge of the plate: a streak of oil or fluid leaving it is evidence that cleaning wipes away. Photograph it.",
+    "Remove the screws as in lesson E120. A quick-release fastener needs only a quarter of a turn.",
+    "Look with a light and a mirror. When the eye cannot reach, use a borescope.",
+    "Count the tools, rags and screws, then take a last look inside.",
+    "Start all the screws by hand before you tighten any of them. Behind the skin are nutplates, and some of them can move a little so as to line up with the screw.",
+    "Run your hand over the surface: no raised edge and no head standing out."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "أعدت غطاء فتحة تحت الجناح، فوجدت مسماراً أطول قليلاً من الباقي لكنه «يدخل». لماذا لا تستعمله؟",
+   "q_en": "You are refitting a plate under the wing, and find a screw a little longer than the others, but it \"goes in\". Why do you not use it?",
+   "a_ar": "لأن طرفه يمتد خلف القشرة إلى مكان لا تراه. قد يلمس كابلاً أو أنبوباً، فيحكه في كل حركة. ما يهم ليس أن يدخل، بل إلى أين يصل.",
+   "a_en": "Because its end reaches behind the skin into a place you cannot see. It may touch a cable or a line and rub it at every movement. What matters is not that it goes in, but where it ends."
+  },
+  {
+   "type": "text",
+   "heading": "ودور الطيار؟",
+   "heading_en": "And the pilot?",
+   "text": "دليل السيسنا يطلب من الطيار أن يتأكد من ثبات أغطية الفحص كلها بعد كل فحص دوري. السبب بسيط: في ذلك اليوم فُتحت كلها. وعدم تثبيت الألواح والأغطية واحد من أكثر أخطاء الصيانة تكراراً. فالطيار عين ثانية، ولا تغني عن الأولى.",
+   "text_en": "The manual of the Cessna asks the pilot to check that all the inspection plates are secure after every periodic inspection. The reason is simple: on that day they were all opened. And leaving panels and covers unsecured is one of the most common maintenance errors. So the pilot is a second pair of eyes, which does not replace the first."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة",
+   "heading_en": "Common mistakes",
+   "text": "«سأفتح الأغطية السهلة فقط.» الفحص السنوي وفحص 100 ساعة يطلبان فتح كل ما يلزم، راجع الدرس E011.\n\n«رأيت الداخل.» رأيت ما فوق الفتحة. وماذا عن الجانب؟\n\n«أربعة مسامير تكفي الآن.» و«الآن» تصير شهراً.\n\n«كل 172S فيها لوح في هذا المكان.» الفتحات تختلف بين الطرازات. لا تصدق الصور ولا الذاكرة، بل دليل صيانة هذه الطائرة برقمها.",
+   "text_en": "\"I will open only the easy plates.\" The annual and the 100-hour inspection ask for everything necessary to be opened; see lesson E011.\n\n\"I have seen the inside.\" You have seen what is above the opening. And what about the side?\n\n\"Four screws are enough for now.\" And \"now\" becomes a month.\n\n\"Every 172S has a panel in this place.\" Openings differ between models. Do not trust pictures or memory, but the maintenance manual for this aircraft by its serial number."
+  },
+  {
+   "type": "text",
+   "heading": "الخلاصة",
+   "heading_en": "Summary",
+   "text": "لوح الوصول باب إلى مكان محدد. القشرة حول الفتحة مقوّاة، والغطاء قد يحمل أو لا يحمل، فأعده دائماً بكل مساميره. اعرف اللوح من الدليل، وانظر بالمرآة لا بالعين وحدها، ولا تغلق قبل أن تعدّ.",
+   "text_en": "An access panel is a door to one particular place. The skin around the opening is reinforced, and the plate may or may not carry load, so always refit it with all its screws. Know the panel from the manual, look with the mirror and not with the eye alone, and do not close before you count."
+  }
+ ],
+ "key_terms": [
+  "access_panel",
+  "bellcrank",
+  "doubler",
+  "stressed_panel",
+  "quick_release_fastener",
+  "nutplate",
+  "borescope"
+ ],
+ "facts_used": [],
+ "parts": [
+  "wing_inspection_plate",
+  "oil_access_door",
+  "external_power_receptacle",
+  "bellcrank",
+  "control_cable",
+  "wing_rib",
+  "wing_skin"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "لماذا يوضع لوح تقوية حول فتحة الفحص؟",
+   "q_en": "Why is a doubler put around an inspection opening?",
+   "choices_ar": [
+    "ليمر الحمل حول الفتحة",
+    "ليصير الغطاء أسهل فتحاً",
+    "ليمنع دخول الضوء",
+    "ليزيد وزن الجناح"
+   ],
+   "choices_en": [
+    "So that the load passes around the opening",
+    "To make the plate easier to open",
+    "To keep the light out",
+    "To make the wing heavier"
+   ],
+   "answer": 0,
+   "explain_ar": "القشرة تحمل، والفتحة تقطع الطريق. الإطار يعيد وصله.",
+   "explain_en": "The skin carries load, and the opening cuts the path. The frame joins it again."
+  },
+  {
+   "q_ar": "ما الذي يميّز اللوح المحمَّل؟",
+   "q_en": "What sets a stressed panel apart?",
+   "choices_ar": [
+    "له مفصل دائماً",
+    "يُفتح قبل كل رحلة",
+    "يحمل جزءاً من حمل القشرة",
+    "مصنوع من البلاستيك"
+   ],
+   "choices_en": [
+    "It always has a hinge",
+    "It is opened before every flight",
+    "It carries part of the load of the skin",
+    "It is made of plastic"
+   ],
+   "answer": 2,
+   "explain_ar": "لذلك كل مسمار فيه جزء من الهيكل.",
+   "explain_en": "So every screw in it is part of the structure."
+  },
+  {
+   "q_ar": "نظرت من فتحة الفحص بمصباح فقط ولم ترَ عيباً. ما الذي ما زلت لا تعرفه؟",
+   "q_en": "You looked through the inspection opening with a light only, and saw no fault. What do you still not know?",
+   "choices_ar": [
+    "لون القشرة",
+    "حال ما هو بعيد عن الفتحة إلى الجانب",
+    "عدد المسامير",
+    "هل الغطاء مفتوح"
+   ],
+   "choices_en": [
+    "The color of the skin",
+    "The condition of what lies to the side, away from the opening",
+    "The number of screws",
+    "Whether the plate is open"
+   ],
+   "answer": 1,
+   "explain_ar": "العين ترى مخروطاً ضيقاً فوق الفتحة. المرآة أو المنظار الداخلي يصل إلى الباقي.",
+   "explain_en": "The eye sees a narrow cone above the opening. A mirror or a borescope reaches the rest."
+  },
+  {
+   "q_ar": "متى يطلب دليل السيسنا من الطيار التأكد من ثبات أغطية الفحص كلها؟",
+   "q_en": "When does the manual of the Cessna ask the pilot to check that all the inspection plates are secure?",
+   "choices_ar": [
+    "بعد كل غسيل",
+    "حين يتغير الطقس",
+    "عند تغيير الزيت فقط",
+    "بعد الفحص الدوري"
+   ],
+   "choices_en": [
+    "After every wash",
+    "When the weather changes",
+    "Only at an oil change",
+    "After a periodic inspection"
+   ],
+   "answer": 3,
+   "explain_ar": "في الفحص الدوري تُفتح الأغطية، فهناك يُنسى المسمار.",
+   "explain_en": "The plates are opened at the periodic inspection, so that is when a screw is forgotten."
+  },
+  {
+   "q_ar": "من أين تعرف أي لوح يوصلك إلى قطعة معينة؟",
+   "q_en": "How do you know which panel leads to a particular component?",
+   "choices_ar": [
+    "من دليل صيانة الطائرة",
+    "من صورة لطائرة أخرى",
+    "بفتح الألواح كلها بالترتيب",
+    "من لون الغطاء"
+   ],
+   "choices_en": [
+    "From the maintenance manual of the aircraft",
+    "From a picture of another aircraft",
+    "By opening all the panels in turn",
+    "From the color of the plate"
+   ],
+   "answer": 0,
+   "explain_ar": "الصانع يرقّم الألواح بطريقته، ويعطي رسوماً بأماكنها.",
+   "explain_en": "The manufacturer numbers the panels in his own way, and gives drawings of their places."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 1, Access and Inspection Panels, pp. 1-38 to 1-39; Chapter 2, pp. 2-62 to 2-63; Chapter 4, Inspection Openings, p. 4-108"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 7, pp. 7-64 to 7-65 and 7-68; Chapter 8, p. 8-11; Chapter 10, pp. 10-1 and 10-13; Chapter 14, p. 14-28"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 4, p. 4-24; Section 7, pp. 7-34 and 7-52"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
