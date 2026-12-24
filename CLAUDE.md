@@ -37,6 +37,7 @@
 | `node tests/rescue_test.mjs` | صفحة الخطأ وزراها والـservice worker (`tools/rescue/`، للموقع فقط لا لنسخ Claude): مضيف ميت، بلا نت، زائر قديم، صفحة ناقصة، تحويلات الدخول. `sw.js` لا يحفظ أي صفحة، ولا يلمس `/api/` |
 | `node tests/one_aircraft_test.js` | ماكو أي طائرة نفاثة ولا خطاب قديم للجمهور بأي تبويب أو صفحة (عربي وإنجليزي، 390 و1280)، والبحث والعدادات ودرس اليوم وقطعة اليوم والروابط القديمة والتقدّم القديم. بعد `npm run build` و`node tools/pages/review_book.mjs`. فحوص الطائرات النفاثة نفسها تلف المتصفح بـ`tests/lib/all_aircraft.cjs` حتى تشوف الأربع |
 | `node tests/first_open_test.js` | أول شاشة برابط Claude (`dist/claude`) مثل موبايل بكارت رسوم حقيقي. باقي الفحوص ترسم بلا كارت، والتطبيق وقتها يتخطى المقدمة، فلا تشوفها. لازم ينجح قبل كل نشر على الرابط |
+| نشر رابط Claude | `node tools/pages/review_book.mjs` يكتب `dist/claude`: أربع صفحات، وأربعة ملفات برمجة لصفحة التطبيق باسم فيه علامة محتواها (`three`، `data`، `app`، `lessons`). انشر **كل** الملفات بـ`mode: replace` حتى ما تبقى ملفات قديمة. ولا ملف فوق 9 ميغا: صفحة 9.8 ميغا ما انراجعت، والناس من بره ما كدروا يفتحونها (2026-12-24)؛ جواب كل نشر يقول إذا النسخة اللي قبلها ما انراجعت، فاقراه |
 | `npm run check:secrets` | قبل كل commit |
 | `PUBLISH_DRAFTS=true node tools/pages/build.mjs` | يُظهر المسودات (مثل deploy preview) |
 | `npm run legacy:extract` | فقط إذا تغيّرت دروس المكتبة القديمة أو تفاصيل القطع الفرعية للطائرات الكبيرة في `src/js`: يكتب `content/legacy/lessons.json` و`parts.json` (يحتاج Playwright) |

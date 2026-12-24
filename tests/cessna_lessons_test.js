@@ -9,7 +9,7 @@ const ROOT = path.dirname(__dirname), D = path.join(ROOT, 'dist/claude'), C = JS
 const IDS = process.argv[2] ? process.argv[2].split(',') : Object.keys(C).filter((k) => C[k].done), JET = 'A380|\\b747\\b|\\b737\\b|Airbus|Boeing|بوينغ|بوينج|إيرباص|ايرباص';
 let ok = 0; const bad = [], warn = []; const check = (c, m) => { if (c) ok++; else { bad.push(m); console.log('  FAIL', m); } };
 (async () => {
-  const srv = http.createServer((q, r) => { let p = q.url.split('?')[0]; if (p === '/') p = '/index.html'; const f = path.join(D, p); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(r); });
+  const srv = http.createServer((q, r) => { let p = q.url.split('?')[0]; if (p === '/') p = '/index.html'; const f = path.join(D, p); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': /\.js$/.test(f) ? 'text/javascript' : 'text/html; charset=utf-8' }); fs.createReadStream(f).pipe(r); });
   await new Promise((o) => srv.listen(0, '127.0.0.1', o)); const b = await chromium.launch();
   await Promise.all(['ar', 'en'].map(async (lang) => {
     const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), pg = await c.newPage(); let errs = [];

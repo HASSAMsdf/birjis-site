@@ -25,7 +25,7 @@ const OVER = `(() => { const T = [], w = document.createTreeWalker(document.body
     const x = Math.min(p.right, q.right) - Math.max(p.left, q.left), y = Math.min(p.bottom, q.bottom) - Math.max(p.top, q.top); if (x > 3 && y > 0.3 * Math.min(p.height, q.height)) out.push([a, b]); }
   return { texts: T.length, over: out }; })()`;
 (async () => {
-  const srv = http.createServer((q, r) => { const f = path.join(root, path.basename(q.url.split(/[?#]/)[0]) || 'index.html'); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); r.end(fs.readFileSync(f)); });
+  const srv = http.createServer((q, r) => { const f = path.join(root, path.basename(q.url.split(/[?#]/)[0]) || 'index.html'); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': /\.js$/.test(f) ? 'text/javascript' : 'text/html; charset=utf-8' }); r.end(fs.readFileSync(f)); });
   await new Promise((d) => srv.listen(0, '127.0.0.1', d)); const URL0 = `http://127.0.0.1:${srv.address().port}/`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   for (const [w, h, touch] of [[390, 844, true], [1280, 800, false]]) {

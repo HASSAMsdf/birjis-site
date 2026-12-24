@@ -1,5 +1,5 @@
 // dist/claude/ (tools/pages/review_book.mjs): the owner's full copy, opened as a Claude artifact shows it: inside a sandboxed
-// frame, under a content security policy that lets the page load its own files and nothing else (three.js and the fonts are inside index.html: when they
+// frame, under a content security policy that lets the page load its own files and nothing else (three.js and the fonts are files of this copy: when they
 // came from outside and did not arrive, the first thing a visitor saw was the «العرض ثلاثي الأبعاد غير متاح الآن» card). Home's card opens
 // flight.html; there the subscriber's screens are open with their texts and no server: the ladder, a briefing, the cockpit (a switch
 // moved by a real click), a free flight that flies; the way back opens the app's Cessna cockpit; every link of every page exists.
@@ -13,13 +13,18 @@ const SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-
 const ck = require('./lib/ck_drive.cjs'), CJ = JSON.parse(fs.readFileSync(ROOT + '/data/cockpit-controls.json', 'utf8')), CONTROLS = Array.isArray(CJ) ? CJ : CJ.controls;
 const fails = [], oks = []; const ok = (c, m) => { (c ? oks : fails).push(m); console.log((c ? 'ok   ' : 'FAIL ') + m); };
 const FILES = ['index.html', 'c172.html', 'lessons.html', 'flight.html'];
+// the heavy scripts of index.html, each named with a mark of its contents (review_book.mjs splitPage): inside the page they made it too big to be reviewed
+const JS = ['three', 'data', 'app', 'lessons'];
 (async () => {
   for (const f of FILES) if (!fs.existsSync(path.join(DIR, f))) { console.log(`FAIL dist/claude/${f} missing: run node tools/pages/review_book.mjs`); process.exit(1); }
   // ---- the files
   const T = Object.fromEntries(FILES.map((f) => [f, fs.readFileSync(path.join(DIR, f), 'utf8')]));
-  ok(fs.readdirSync(DIR).sort().join() === [...FILES].sort().join(), `dist/claude holds its four pages only`);
+  const all = fs.readdirSync(DIR), js = JS.map((n) => all.find((f) => new RegExp(`^${n}\\.[0-9a-f]{10}\\.js$`).test(f)) || n + ' missing'); for (const f of js) T[f] = all.includes(f) ? fs.readFileSync(path.join(DIR, f), 'utf8') : '';
+  ok(all.slice().sort().join() === [...FILES, ...js].sort().join(), `dist/claude holds its four pages and the four scripts of index.html only`);
+  ok([...T['index.html'].matchAll(/<script src="([^"]+)" onerror="birjisMiss=1"><\/script>/g)].map((m) => m[1]).join() === js.join() && js.every((f) => require('crypto').createHash('sha256').update(T[f]).digest('hex').slice(0, 10) === f.split('.')[1]), 'index.html asks for its four scripts in their order, and each name is the mark of its contents');
+  for (const f of js) { const mb = Buffer.byteLength(T[f]) / 1e6; ok(mb > 0.4 && mb < 9, `${f}: ${mb.toFixed(2)} MB (under 9: a file of 9.8 MB could not be reviewed)`); ok(!/[\w.+-]+@(gmail|hotmail|outlook|yahoo)\.\w+|BRJ-(?!XXXXX)[A-Z0-9]{5}-|sk-ant-|SESSION_SECRET\s*=/.test(T[f].replace(/^const AB_PHONE=.*$/m, '')), `${f}: no private address, voucher code or key`); }
   for (const f of FILES) {
-    const mb = Buffer.byteLength(T[f]) / 1e6; ok(mb < 15 && T[f].startsWith('<!doctype html>\n<html lang="ar" dir="rtl">'), `${f}: a whole page, ${mb.toFixed(2)} MB (limit 16)`);
+    const mb = Buffer.byteLength(T[f]) / 1e6; ok(mb < (f === 'index.html' ? 1.5 : 9) && T[f].startsWith('<!doctype html>\n<html lang="ar" dir="rtl">'), `${f}: a whole page, ${mb.toFixed(2)} MB (limit ${f === 'index.html' ? 1.5 : 9})`);
     const markup = T[f].replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').replace(/<style>[\s\S]*?<\/style>/g, '');
     const local = [...markup.matchAll(/\bhref="([^"]*)"/g)].map((m) => m[1]).filter((h) => !/^(https?:|data:|#|mailto:)/.test(h));
     const bad = [...new Set(local.filter((h) => !FILES.includes(h.split(/[#?]/)[0])))]; ok(!bad.length, `${f}: its ${local.length} links to pages stay in this copy ${bad.slice(0, 5).join(' ')}`);
@@ -31,18 +36,18 @@ const FILES = ['index.html', 'c172.html', 'lessons.html', 'flight.html'];
   for (const f of FILES) ok(!/نسخة خاصة للمالك|نسخة المراجعة<\/small>/.test(T[f]), `${f}: does not call itself a private or a review copy`);
   const srv = http.createServer((q, r) => { const p = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1);
     if (p === 'viewer') { const to = new URL(q.url, 'http://x').searchParams.get('to'); r.writeHead(200, { 'content-type': 'text/html' }); return r.end(`<!doctype html><style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%;display:block}</style><iframe id="f" sandbox="${SANDBOX}" allow="fullscreen" src="/${to}"></iframe>`); }
-    if (!FILES.includes(p)) { r.writeHead(404); return r.end(); }
-    r.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'content-security-policy': CSP }); r.end(T[p]); });
+    if (T[p] == null) { r.writeHead(404); return r.end(); }
+    r.writeHead(200, { 'content-type': js.includes(p) ? 'text/javascript' : 'text/html; charset=utf-8', 'content-security-policy': CSP }); r.end(T[p]); });
   await new Promise((d) => srv.listen(0, '127.0.0.1', d)); const URL0 = `http://127.0.0.1:${srv.address().port}`;
   const b = await pw.chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   // ---- the page arrives cut, or its script stops: the card with its two buttons; both open the app again and keep the visitor's data
-  { const whole = T['index.html'], up = whole.indexOf(';window.birjisUp=1;'); ok(up > 0 && !/cdnjs\.cloudflare|fonts\.googleapis/.test(whole), 'index.html: three.js and the fonts are inside it, and its script says that it started');
-    for (const [name, html, btn] of [['cut', whole.slice(0, whole.length >> 1), 'clear'], ['stopped', whole.slice(0, up) + ';throw new Error("probe")' + whole.slice(up), 'reload']]) {
-      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), pg = await ctx.newPage(), f = () => pg.frames().find((x) => x !== pg.mainFrame()); T['index.html'] = html;
-      await pg.goto(`${URL0}/viewer?to=index.html`); await pg.waitForTimeout(500);
+  { const page = T['index.html'], [three, data, app, texts] = js, up = T[app].indexOf(';window.birjisUp=1;'); ok(up > 0 && !js.concat('index.html').some((f) => /cdnjs\.cloudflare|fonts\.googleapis/.test(T[f])), 'index.html: three.js and the fonts come from this copy, and its script says that it started');
+    for (const [name, file, html, btn] of [['cut', 'index.html', page.slice(0, page.length >> 1), 'clear'], ['stopped', app, T[app].slice(0, up) + ';throw new Error("probe")' + T[app].slice(up), 'reload'], ['with half of its script', app, T[app].slice(0, T[app].length >> 1), 'reload'], ...[three, data, app, texts].map((f) => [`without ${f.split('.')[0]}.js`, f, null, 'reload'])]) {
+      const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), pg = await ctx.newPage(), f = () => pg.frames().find((x) => x !== pg.mainFrame()), whole = T[file]; T[file] = html;
+      await pg.goto(`${URL0}/viewer?to=index.html`); await f().waitForSelector('#bjRescue', { timeout: 30000 }).catch(() => {}); await pg.waitForTimeout(300);
       const c = await f().evaluate(() => { const e = document.getElementById('bjRescue'); localStorage.setItem('birjis-v2-progress', 'kept'); return e && { h: e.querySelector('h1').textContent, b: [...e.querySelectorAll('.bjrB button')].map((x) => { const r = x.getBoundingClientRect(); return [x.textContent, r.height >= 44 && r.left >= 0 && r.right <= innerWidth]; }) }; });
-      ok(c && c.h === 'لم يكتمل فتح بيرجس' && c.b.map((x) => x[0]).join('|') === 'إعادة التحميل|مسح النسخة المحفوظة' && c.b.every((x) => x[1]), `index.html ${name}: the error card with its two buttons ${JSON.stringify(c)}`); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `390-error-${name}.png`) });
-      T['index.html'] = whole; await f().click(`[data-rescue=${btn}]`); let up1 = false; for (let i = 0; i < 100 && !up1; i++) { await pg.waitForTimeout(200); up1 = await f()?.evaluate('window.birjisUp===1&&!document.getElementById("bjRescue")').catch(() => false); }
+      ok(c && c.h === 'لم يكتمل فتح بيرجس' && c.b.map((x) => x[0]).join('|') === 'إعادة التحميل|مسح النسخة المحفوظة' && c.b.every((x) => x[1]), `index.html ${name}: the error card with its two buttons ${JSON.stringify(c)}`); if (SHOTS) await pg.screenshot({ path: path.join(SHOTS, `390-error-${name.replace(/\W+/g, '-')}.png`) });
+      T[file] = whole; await f().click(`[data-rescue=${btn}]`); let up1 = false; for (let i = 0; i < 100 && !up1; i++) { await pg.waitForTimeout(200); up1 = await f()?.evaluate('window.birjisUp===1&&!document.getElementById("bjRescue")').catch(() => false); }
       ok(up1 && await f().evaluate("localStorage.getItem('birjis-v2-progress')") === 'kept', `index.html ${name}: «${btn}» opens the app, the saved progress stays`); await ctx.close(); } }
   for (const [w, h, touch] of [[1280, 800, false], [844, 390, true]]) {
     const at = `${w}x${h}`, ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch }), pg = await ctx.newPage(), errs = [], net = [];
