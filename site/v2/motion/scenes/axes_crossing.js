@@ -9,7 +9,7 @@ const dir = (p) => { const k = seg(p, 0.27, 0.36); return [lerp(0.85, 0, k), ler
 let asp = 1.25; const rect = (W, H) => { asp = W / H / 0.8; return [0, 0, W, H * 0.8]; }, K = (p) => { const a = Math.max(1, asp / 1.25); return lerp((p < 0.6 ? 0.92 : 0.99) * a ** 0.6, 0.42 * a, near(p)); };
 export default {
   id: "axes_crossing", kind: "model", dur: 26, three: "aircraft", labels: L, facts: [], rect,
-  view: (p, C) => ({ anim: { elevator: 0.5 - 0.5 * seg(p, 0.92, 0.97) }, ghost: "rest", solid: near(p) > 0.5 ? ["seats_rails"] : [], glow: p > 0.86 ? { horizontal_stabilizer: C.accent, elevator: C.accent } : {}, cam: { fit: ["wing_skin"], dir: dir(p), k: K(p), fov: FOV } }),
+  view: (p, C) => ({ anim: { elevator: 0.5 - 0.5 * seg(p, 0.92, 0.97) }, ghost: "rest", solid: near(p) > 0.5 ? ["pilot_seat", "front_passenger_seat", "rear_seat", "seats_rails"] : [], glow: p > 0.86 ? { horizontal_stabilizer: C.accent, elevator: C.accent } : {}, cam: { fit: ["wing_skin"], dir: dir(p), k: K(p), fov: FOV } }),
   over(g, W, H, p, C, env) {
     const z = z1(W, H), T = tags(g, W, H, C, env), hh = rect(W, H)[3], half = Math.tan(FOV * D2R / 2), d0 = dir(p), dn = Math.hypot(...d0), d = d0.map((v) => v / dn), D = Math.max(0.1455 / half, 5.28 / half / asp, 10.69 * 0.42 / half / Math.max(1, asp)) * K(p) + 0.815, m = Math.hypot(d[0], d[2]), R = [d[2] / m, 0, -d[0] / m], U = [-d[1] * d[0] / m, m, -d[1] * d[2] / m], s = hh / 2 / half;
     // the place of a point (forward, up, right) in metres on the picture

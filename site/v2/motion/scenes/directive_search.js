@@ -1,7 +1,7 @@
 // E006: one search by the aircraft's model lights only the airframe. The engine, the propeller and each installed appliance are searched for themselves; the emergency transmitter in the tail has a directive the
 // first search never showed. Its time runs on two measures, and the one that ends first is the due point.
 import { cl, seg, lerp, alpha, mix, split, z1, tags, label, line, box, bar, doc, tick, cross, lens, disc, fade } from "../draw.js";
-const ENG = ["crankcase", "cylinder_assembly", "rocker_box_cover", "oil_sump_screen", "accessory_housing", "intake_pipe", "magnetos"], AIR = ["fuselage", "wing", "wing_skin", "wingtip", "aileron", "wing_flaps", "wing_strut", "horizontal_stabilizer", "elevator", "vertical_stabilizer", "rudder", "cabin_door", "windshield", "main_gear_strut", "main_wheel_tire", "wheel_fairing", "nose_gear_strut", "nose_gear_fork", "nose_wheel_tire"];
+const ENG = ["crankcase", "cylinder_assembly", "rocker_box_cover", "oil_sump_screen", "accessory_housing", "intake_pipe", "magnetos"], AIR = ["fuselage", "wing_skin", "wingtip", "aileron", "wing_flaps", "wing_strut", "horizontal_stabilizer", "elevator", "vertical_stabilizer", "rudder", "cabin_door", "windshield", "main_gear_strut", "main_wheel_tire", "wheel_fairing", "nose_gear_strut", "nose_gear_fork", "nose_wheel_tire"];
 const AT = [0.02, 0.18, 0.32, 0.46], NM = ["الهيكل", "المحرك", "المروحة", "الأجهزة"], two = (W, H) => (W > H * 2.2 ? split(W, H, 0.56) : [[0, 0, W, H * 0.54], [0, H * 0.54, W, H * 0.46]]), all = (l, v) => Object.fromEntries(l.map((i) => [i, v]));
 export default {
   id: "directive_search", kind: "model", dur: 28, three: "aircraft",
