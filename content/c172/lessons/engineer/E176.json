@@ -1,0 +1,336 @@
+{
+ "id": "E176",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 176,
+ "title_ar": "خطوط الرسم ومساقطه ومقاطعه",
+ "title_en": "Drawing lines, views and sections",
+ "ata": [
+  "20"
+ ],
+ "level": "intermediate",
+ "duration_min": 11,
+ "objectives_ar": [
+  "أن يميّز خطوط الرسم من عرضها ونمط شرطاتها، ومنها خط الوضع البديل وخط الكسر.",
+  "أن يعرف أين يقع كل مسقط على الورقة ولماذا.",
+  "أن يقرأ المقطع الكامل ونصف المقطع والمقطع المُدار والمقطع المنقول.",
+  "أن يقرأ رسماً جديداً بترتيب ثابت."
+ ],
+ "objectives_en": [
+  "Tell the lines of a drawing apart by their width and pattern of dashes, including the phantom line and the break line.",
+  "Know where each view stands on the sheet, and why.",
+  "Read a full section, a half section, a revolved section and a removed section.",
+  "Read a new drawing in a fixed order."
+ ],
+ "summary_ar": "كيف تبني شكل القطعة في ذهنك من ورقة: عرض كل خط ومعناه، وأماكن المساقط، ومتى يحتاج الرسام إلى مقطع، وكيف تربط المقطع بخط قطعه.",
+ "summary_en": "How to build the shape of a part in your mind from a sheet: the width and meaning of each line, the places of the views, when the draftsman needs a section, and how to tie the section to its cutting-plane line.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "حين يعتمد الثقب على خط",
+   "heading_en": "When a hole depends on a line",
+   "text": "تخيل أنك ستصنع صفيحة تقوية صغيرة لبدن 172S، ومعك ورقة عليها خطوط فقط. إن قرأت حافة مخفية كأنها حافة ظاهرة، ثقبت الوجه الخطأ. وإن قرأت بروزاً كأنه ثقب، أفسدت القطعة.\n\nعرفت في الدرس E035 أنواع الرسومات وجدول العنوان وأشهر الخطوط. هنا تتعلم كيف تبني الشكل في ذهنك من الخطوط والمساقط والمقاطع معاً.",
+   "text_en": "Imagine that you are going to make a small reinforcing plate for the fuselage of a 172S, and all you have is a sheet with lines on it. If you read a hidden edge as a visible one, you drill the wrong face. If you read a raised boss as a hole, you spoil the part.\n\nIn lesson E035 you met the kinds of drawings, the title block and the most common lines. Here you learn to build the shape in your mind from the lines, the views and the sections together."
+  },
+  {
+   "type": "text",
+   "heading": "عرض الخط يتكلم",
+   "heading_en": "The width of a line speaks",
+   "text": "تُرسم الخطوط بثلاث درجات من السُّمك: رفيع ومتوسط وسميك. ما تراه عينك من حواف القطعة يُرسم بخط متصل سميك، فيبرز الشكل أولاً. والحافة التي يغطيها سطح آخر تُرسم بشرطات متوسطة السُّمك. وما يساعدك على الفهم، مثل خط المركز وخط البعد والتظليل، يُرسم رفيعاً حتى لا ينافس الشكل.\n\nأما خط القطع (Cutting-plane line) فهو أعرض الخطوط كلها، لأنه أمر: هنا قُطعت القطعة، فابحث عن المقطع.",
+   "text_en": "Lines are drawn in three widths: thin, medium and thick. The edges of the part that your eye can see are drawn as a thick solid line, so the shape stands out first. An edge that another surface covers is drawn with dashes of medium width. What only helps you to understand, such as the centerline, the dimension line and the hatching, is drawn thin so that it does not compete with the shape.\n\nThe cutting-plane line is the widest of all, because it is an order: the part was cut here, so look for the section."
+  },
+  {
+   "type": "steps",
+   "title": "خطوط تلتقي بها على الورقة",
+   "title_en": "Lines you will meet on the sheet",
+   "items": [
+    "خط الحافة المخفية (Hidden line): شرطات قصيرة متساوية. الحافة موجودة، لكن سطحاً آخر يغطيها.",
+    "خط المركز (Centerline): شرطات طويلة وقصيرة بالتناوب، تمر في وسط الثقب أو محور القطعة.",
+    "خط الوضع البديل (Phantom line): شرطة طويلة ثم شرطتان قصيرتان. يرسم وضعاً آخر للقطعة نفسها، أو مكان قطعة غير مرسومة. هكذا قد يُرسم قلاب مرفوع ومعه وضعه وهو منزل.",
+    "خط الكسر (Break line): يقول إن جزءاً من الطول حُذف من الرسم. الكسر القصير خط سميك متموج يُرسم باليد، والطويل خط رفيع مستقيم فيه زوايا حادة.",
+    "خط الامتداد (Extension line) وخط البعد (Dimension line): الأول يخرج من الحافة بعد فراغ صغير، والثاني يصل بين خطي امتداد وفي طرفيه سهمان.",
+    "الخط الدال (Leader line): سهم واحد يربط ملاحظة أو رقماً بمكانه."
+   ],
+   "items_en": [
+    "Hidden line: short, even dashes. The edge is there, but another surface covers it.",
+    "Centerline: long and short dashes in turn, through the middle of a hole or along the axis of the part.",
+    "Phantom line: one long dash, then two short ones. It draws another position of the same part, or the place of a part that is not drawn. A flap may be drawn up, together with its lowered position, in this way.",
+    "Break line: it says that a piece of the length was left out of the drawing. A short break is a thick wavy freehand line, a long one is a thin straight line with zigzags.",
+    "Extension line and dimension line: the first leaves the edge after a small gap, the second joins two extension lines and has an arrowhead at each end.",
+    "Leader line: a single arrowhead that ties a note or a number to its place."
+   ]
+  },
+  {
+   "type": "text",
+   "heading": "صندوق شفاف يُفتح",
+   "heading_en": "A clear box that opens out",
+   "text": "ضع القطعة في ذهنك داخل صندوق شفاف، وقف أمام كل وجه من أوجهه وانظر إليه مباشرة. ما تراه على الوجه هو المسقط (View). وحين تفتح الصندوق وتبسطه على الورقة، تقع المساقط في أماكن ثابتة: العلوي فوق الأمامي، والأيمن إلى يمينه. هذا هو الإسقاط المتعامد (Orthographic projection).\n\nوهذا الترتيب اسمه إسقاط الزاوية الثالثة (Third-angle projection)، وهو المعتاد في الرسومات الأمريكية. وقد يأتيك رسم من بلد آخر بإسقاط الزاوية الأولى (First-angle projection): فيه العلوي تحت الأمامي، والأيمن إلى يساره. فابحث في جدول العنوان عن اسم الطريقة أو رمزها قبل أن تقرأ.\n\nللصندوق ستة أوجه، لكن الرسام يختار ما يلزم فقط. وقطعة رقيقة ثابتة السُّمك، مثل حشية أو رقاقة ضبط، يكفيها مسقط واحد وملاحظة تعطي سُمكها.\n\nجرّب ذلك على رسم المساقط الثلاثة في القسم الأول من دليل 172S. باع الجناحين {{fact:dim.wingspan}} مكتوب عند المسقط الأمامي، وباع الذيل الأفقي {{fact:dim.htail_span}} عند العلوي، وطول الطائرة {{fact:dim.length}} عند الجانبي في الصفحة التالية. لا يحمل مسقط واحد كل شيء. والمسقط العلوي مرسوم فوق الأمامي تماماً، فطرف الجناح في أحدهما فوق طرفه في الآخر.",
+   "text_en": "Put the part, in your mind, inside a clear box and look straight at each of its faces. What you see on a face is a view. When you open the box and lay it flat on the sheet, the views fall in fixed places: the top view above the front view, the right side view to its right. This is orthographic projection.\n\nThis placing is called third-angle projection, and it is the usual one on U.S. drawings. A drawing from another country may use first-angle projection: there the top view is below the front view and the right side view is to its left. So look for the name of the method or its symbol in the title block before you read.\n\nThe box has six faces, but the draftsman chooses only what is needed. A thin part of constant thickness, such as a gasket or a shim, needs only one view and a note that gives its thickness.\n\nTry it on the three-view drawing in the first section of the 172S manual. The wingspan, {{fact:dim.wingspan}}, is written at the front view, the span of the horizontal tail, {{fact:dim.htail_span}}, at the top view, and the length of the aircraft, {{fact:dim.length}}, at the side view on the next page. No single view carries everything. And the top view is drawn exactly above the front view, so a wing tip in one stands over the same tip in the other."
+  },
+  {
+   "type": "text",
+   "heading": "المقطع: حين لا يكفي الخارج",
+   "heading_en": "The section: when the outside is not enough",
+   "text": "كل المساقط تنظر من الخارج. فإذا كان السر في الداخل، قطع الرسام القطعة في خياله ورسم وجه القطع. هذا هو المقطع (Sectional view)، ووجهه مظلَّل بخطوط مائلة رفيعة. وله صور:\n\nالمقطع الكامل يقطع القطعة كلها. ونصف المقطع (Half section) يقطع حتى المحور فقط، فترى الداخل في نصف والخارج في النصف الآخر، وهو يناسب القطع المتناظرة.\n\nوالمقطع المُدار (Revolved section) يُرسم فوق المسقط نفسه، في المكان الذي قُطع فيه. والمقطع المنقول (Removed section) هو نفسه، لكنه يوضع إلى الجنب، وقد يُكبَّر ليتضح. وحرفان متشابهان، مثل B-B، يربطانه بخط قطعه.",
+   "text_en": "All views look from the outside. If the secret is inside, the draftsman cuts the part in his imagination and draws the cut face. This is the sectional view, and its face is hatched with thin sloping lines. It comes in several forms:\n\nA full section cuts the whole part. A half section cuts only as far as the axis, so you see the inside in one half and the outside in the other; it suits symmetrical parts.\n\nA revolved section is drawn on the view itself, at the place where the cut was made. A removed section is the same thing, but it is put to one side and may be enlarged to make it clear. Two matching letters, such as B-B, tie it to its cutting-plane line."
+  },
+  {
+   "type": "motion",
+   "kind": "explode",
+   "scene": "rod_sections",
+   "caption": "ذراع يقطعها الرسام مرتين. ما لا يقوله المسقط الأمامي ولا الجانبي يقوله وجه القطع.",
+   "caption_en": "A rod that the draftsman cuts twice. What neither the front view nor the side view tells, the cut face tells.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.1,
+     "text": "ذراع توصيل من الأمام: حلقتان وساق، وفي الساق مجرى. كم عمقه؟ هذا المسقط لا يقول.",
+     "text_en": "A connecting rod from the front: two rings and a shank, and a groove in the shank. How deep is it? This view does not say."
+    },
+    {
+     "at": 0.13,
+     "show": 0.29,
+     "text": "أدرها إلى الجنب. حافة الساق تغطي المجرى، فيُرسم شرطات قصيرة فقط.",
+     "text_en": "Turn it sideways. The edge of the shank covers the groove, so it is drawn only as short dashes."
+    },
+    {
+     "at": 0.34,
+     "show": 0.43,
+     "text": "خط القطع B-B يعبر الساق. والسهمان في طرفيه يقولان إلى أي جهة تنظر.",
+     "text_en": "The cutting plane B-B crosses the shank. The two arrows at its ends say which way you look."
+    },
+    {
+     "at": 0.45,
+     "show": 0.56,
+     "text": "أزل الجزء السفلي وانظر مع السهمين. وجه القطع حرف H: مجرى في كل جهة وجدار رقيق بينهما.",
+     "text_en": "Take the lower piece away and look along the arrows. The cut face is an H: a groove on each side and a thin wall between them."
+    },
+    {
+     "at": 0.58,
+     "show": 0.68,
+     "text": "على الورقة يدور الوجه ربع دورة فوق المسقط نفسه، وتُظلَّل مادته. هذا مقطع مُدار.",
+     "text_en": "On the sheet the face turns a quarter turn on the view itself, and its material is hatched. This is a revolved section."
+    },
+    {
+     "at": 0.71,
+     "show": 0.785,
+     "text": "أو يُنقل إلى الجنب ويُكبَّر، والحرفان B-B يربطانه بمكانه. هذا مقطع منقول.",
+     "text_en": "Or it is moved aside and enlarged, and the letters B-B tie it to its place. This is a removed section."
+    },
+    {
+     "at": 0.8,
+     "text": "قطع ثانٍ عند A-A: الحرف نفسه لكنه أصغر. إذن الساق تضيق نحو الطرف الصغير.",
+     "text_en": "A second cut at A-A: the same letter, but smaller. So the shank narrows toward the small end."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "tip",
+   "title": "دائرة واحدة ومعنيان",
+   "title_en": "One circle, two meanings",
+   "text": "الدائرة في مسقط واحد قد تكون ثقباً وقد تكون بروزاً. لا تحكم قبل أن تنظر إلى المسقط المجاور: الثقب يظهر فيه حافة مخفية داخل القطعة، والبروز يظهر حافة ظاهرة خارجة منها.",
+   "text_en": "A circle in one view may be a hole, and it may be a raised boss. Do not judge before you look at the neighbouring view: there a hole shows as a hidden edge inside the part, and a boss shows as a visible edge standing out of it."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: ذراع التوصيل داخل المحرك",
+   "label_en": "Show on the aircraft: the connecting rod inside the engine",
+   "parts": [
+    "connecting_rod"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "steps",
+   "title": "اقرأ رسماً لم تره من قبل",
+   "title_en": "Read a drawing you have never seen",
+   "items": [
+    "رقم الرسم واسم القطعة والطراز، ثم آخر حرف تعديل، ثم التجميع الذي تدخل فيه القطعة.",
+    "مرّ بعينك على كل المساقط لتأخذ فكرة عامة عن الشكل.",
+    "اختر مسقطاً واحداً وادرسه، وعُد إلى جاره عند كل خط لا تفهمه.",
+    "ابحث عن خطوط القطع وحروفها، واقرأ كل مقطع مع اتجاه سهميه.",
+    "ثم اقرأ الأبعاد والملاحظات. الأبعاد وتفاوتاتها موضوع الدرس E177."
+   ],
+   "items_en": [
+    "The drawing number, the name of the part and the model, then the latest change letter, then the next assembly the part goes into.",
+    "Run your eye over all the views to get a general idea of the shape.",
+    "Choose one view and study it, and go back to its neighbour at every line you do not understand.",
+    "Look for the cutting-plane lines and their letters, and read each section in the direction of its arrows.",
+    "Then read the dimensions and the notes. Dimensions and their tolerances are the subject of lesson E177."
+   ]
+  },
+  {
+   "type": "check",
+   "q_ar": "الرسم يعرض ضلع الجناح الأيسر، وفي جدول العنوان رقم ثانٍ للقطعة المقابلة. أين رسم الضلع الأيمن؟",
+   "q_en": "The drawing shows a left wing rib, and the title block has a second number for the opposite part. Where is the drawing of the right rib?",
+   "a_ar": "لا رسم منفصلاً له. القطعتان المتقابلتان تُرسم منهما اليسرى، واليمنى صورتها في المرآة، ويميزها رقم آخر بعد الشرطة. فاعكس الشكل، ولا تنسخه كما هو.",
+   "a_en": "It has no drawing of its own. Of two opposite parts the left one is drawn; the right one is its mirror image and is told apart by another number after the dash. So mirror the shape, do not copy it as it is."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول أن تحكم على الشكل من مسقط واحد. والثاني أن تخلط بين خط المركز وخط الوضع البديل: عُدّ الشرطات القصيرة، واحدة أم اثنتين. والثالث أن تقرأ المقطع عكس سهميه، فينقلب اليمين يساراً. والرابع أن تكتب على رسم معتمد أو تغيّره: هذا لمن خُوّل ذلك، ومع توقيع وتاريخ.\n\nالخلاصة: عرض الخط يقول لك ما نوعه، والمساقط أماكنها ثابتة وتقرأ معاً، والمقطع يكشف ما لا يراه الخارج، والسهمان يقولان من أين تنظر.",
+   "text_en": "The first mistake is to judge the shape from one view. The second is to confuse the centerline with the phantom line: count the short dashes, one or two. The third is to read a section against its arrows, so that right becomes left. The fourth is to write on an approved drawing or change it: that is for those who are authorized, with a signature and a date.\n\nIn short: the width of a line tells you its kind, the views have fixed places and are read together, the section shows what the outside cannot, and the two arrows say where you look from."
+  }
+ ],
+ "key_terms": [
+  "orthographic_projection",
+  "third_angle_projection",
+  "first_angle_projection",
+  "sectional_view",
+  "revolved_section",
+  "removed_section",
+  "half_section",
+  "cutting_plane_line",
+  "hidden_line",
+  "phantom_line",
+  "break_line",
+  "title_block",
+  "connecting_rod"
+ ],
+ "facts_used": [
+  "dim.wingspan",
+  "dim.htail_span",
+  "dim.length"
+ ],
+ "parts": [
+  "connecting_rod"
+ ],
+ "cockpit": [],
+ "quiz": [
+  {
+   "q_ar": "خط من شرطة طويلة ثم شرطتين قصيرتين يحيط بمكان بجانب القطعة. ما معناه؟",
+   "q_en": "A line of one long dash and then two short ones runs round a place beside the part. What does it mean?",
+   "choices_ar": [
+    "حافة مخفية خلف سطح",
+    "وضع آخر للقطعة، أو مكان قطعة غير مرسومة",
+    "محور ثقب",
+    "مكان القطع"
+   ],
+   "choices_en": [
+    "An edge hidden behind a surface",
+    "Another position of the part, or the place of a part that is not drawn",
+    "The axis of a hole",
+    "The place of the cut"
+   ],
+   "answer": 1,
+   "explain_ar": "هذا خط الوضع البديل. خط المركز فيه شرطة قصيرة واحدة بين كل طويلتين.",
+   "explain_en": "This is the phantom line. A centerline has a single short dash between two long ones."
+  },
+  {
+   "q_ar": "أين تبحث عن المسقط العلوي؟",
+   "q_en": "Where do you look for the top view?",
+   "choices_ar": [
+    "فوق المسقط الأمامي وعلى خط واحد معه",
+    "في أي مكان فارغ من الورقة",
+    "داخل جدول العنوان",
+    "على ظهر الورقة دائماً"
+   ],
+   "choices_en": [
+    "Above the front view and in line with it",
+    "In any empty place on the sheet",
+    "Inside the title block",
+    "Always on the back of the sheet"
+   ],
+   "answer": 0,
+   "explain_ar": "المساقط تقع حيث يضعها الصندوق حين يُفتح، فتتقابل الحواف نفسها.",
+   "explain_en": "The views fall where the box puts them when it opens, so the same edges line up."
+  },
+  {
+   "q_ar": "ترى دائرة في المسقط العلوي. كيف تعرف أهي ثقب أم بروز؟",
+   "q_en": "You see a circle in the top view. How do you know whether it is a hole or a boss?",
+   "choices_ar": [
+    "الدائرة ثقب دائماً",
+    "أقيس قطرها على الورقة",
+    "أسأل عن مادة القطعة",
+    "أنظر إلى المسقط المجاور"
+   ],
+   "choices_en": [
+    "A circle is always a hole",
+    "I measure its diameter on the paper",
+    "I ask what the part is made of",
+    "I look at the neighbouring view"
+   ],
+   "answer": 3,
+   "explain_ar": "خط واحد يقول إن السطح تغيّر، والمسقط الآخر يقول كيف تغيّر.",
+   "explain_en": "One line says that the surface changes; the other view says how it changes."
+  },
+  {
+   "q_ar": "ما الفرق بين المقطع المُدار والمقطع المنقول؟",
+   "q_en": "What is the difference between a revolved and a removed section?",
+   "choices_ar": [
+    "الأول للقطع اليسرى والثاني لليمنى",
+    "الأول بلا تظليل دائماً",
+    "الأول يُرسم فوق المسقط، والثاني يوضع إلى جنبه",
+    "لا فرق، هما اسمان لشيء واحد"
+   ],
+   "choices_en": [
+    "The first is for left parts, the second for right parts",
+    "The first never has hatching",
+    "The first is drawn on the view, the second is put beside it",
+    "None, they are two names for one thing"
+   ],
+   "answer": 2,
+   "explain_ar": "كلاهما وجه القطع نفسه. النقل يخفف الازدحام ويسمح بالتكبير.",
+   "explain_en": "Both are the same cut face. Moving it aside clears the view and lets it be enlarged."
+  },
+  {
+   "q_ar": "حشية رقيقة ثابتة السُّمك. ما أقل رسم يكفيها؟",
+   "q_en": "A thin gasket of constant thickness. What is the least drawing that is enough for it?",
+   "choices_ar": [
+    "ستة مساقط",
+    "مسقط واحد وملاحظة تعطي السُّمك",
+    "ثلاثة مساقط ومقطع",
+    "صورة فوتوغرافية"
+   ],
+   "choices_en": [
+    "Six views",
+    "One view and a note that gives the thickness",
+    "Three views and a section",
+    "A photograph"
+   ],
+   "answer": 1,
+   "explain_ar": "المسقط الثاني لن يضيف إلا السُّمك، والملاحظة تعطيه بكلمات.",
+   "explain_en": "A second view would add only the thickness, and the note gives it in words."
+  }
+ ],
+ "sources": [
+  {
+   "id": "GEN",
+   "loc": "Chapter 4, p. 4-2 (sectional views, half and revolved sections; only authorized persons change a drawing), p. 4-3 (removed sections, left and right parts), p. 4-7 (Figures 4-7 and 4-8), p. 4-8 (Figure 4-9, sections A-A and B-B of a rod), p. 4-9 (orthographic projection, six views), p. 4-11 (one-view drawings), p. 4-16 (three widths, centerlines), p. 4-17 (dimension, extension, sectioning and phantom lines), p. 4-18 (break, leader, hidden and outline lines), p. 4-19 (cutting-plane lines, order of reading a drawing, circle as a hole or a boss), p. 4-21 (Figures 4-24 and 4-25)"
+  },
+  {
+   "id": "NAV3-IM",
+   "loc": "Section 1, Figure 1-1, p. 1-3 and p. 1-4 (three-view drawing of the 172S: which dimension stands at which view)"
+  },
+  {
+   "id": "PP",
+   "loc": "Chapter 1, p. 1-9 (connecting rods made in an I or H cross-sectional shape)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "اسم إسقاط الزاوية الثالثة، وأنه المعتاد في الرسومات الأمريكية، ومكان المساقط في إسقاط الزاوية الأولى، ومكان الرمز في جدول العنوان.",
+   "reason": "GEN p. 4-9 shows the placing (top view above, right side view at the right) but does not name the method and does not speak of first-angle drawings. The names come from general drawing practice (ASME Y14.3 in the United States) and from a web search, not from a page of the library."
+  },
+  {
+   "claim_ar": "هكذا قد يُرسم قلاب مرفوع ومعه وضعه وهو منزل.",
+   "reason": "An example of the lesson for the use GEN p. 4-17 gives the phantom line (alternate position of a part); it is not a drawing seen in a 172S manual."
+  },
+  {
+   "claim_ar": "الثقب يظهر في المسقط المجاور حافة مخفية، والبروز يظهر حافة ظاهرة.",
+   "reason": "Follows from the definitions of GEN p. 4-18 and p. 4-19 (Figure 4-30); if the neighbouring view is a section, the hole shows as a visible edge."
+  },
+  {
+   "claim_ar": "ساق ذراع التوصيل في الحركة لها مقطع بشكل الحرف H.",
+   "reason": "GEN Figure 4-9 (p. 4-8) and PP p. 1-9 show and name this shape for rods; the rod of the 172S engine itself must be read in its manufacturer's documents."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}

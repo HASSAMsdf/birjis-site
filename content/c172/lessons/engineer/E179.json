@@ -1,0 +1,317 @@
+{
+ "id": "E179",
+ "track": "engineer",
+ "section": 1,
+ "module": "E19",
+ "order": 179,
+ "title_ar": "الفحص المستقل لأداة تحكم",
+ "title_en": "Independent check of a flight control",
+ "ata": [
+  "27"
+ ],
+ "level": "intermediate",
+ "duration_min": 10,
+ "objectives_ar": [
+  "أن يشرح لماذا لا يكتشف من قام بالعمل خطأه بسهولة.",
+  "أن يجري مع زميل فحص الاتجاه والمدى من المقصورة وعند السطح.",
+  "أن يعدّد ما ينظر إليه الفاحص الثاني قبل إغلاق الألواح.",
+  "أن يرفض التوقيع على فحص لم يقم به."
+ ],
+ "objectives_en": [
+  "Explain why the one who did the work does not easily find his own mistake.",
+  "Carry out with a colleague the check of direction and travel, from the cabin and at the surface.",
+  "List what the second person looks at before the panels are closed.",
+  "Refuse to sign for a check he did not make."
+ ],
+ "summary_ar": "كابل معكوس يتحرك بنعومة الكابل الصحيح، ومن وصله يفحصه بالظن نفسه. لذلك ينظر شخص ثانٍ لم يقم بالعمل، من خارج الطائرة، ويقول الاتجاه بصوت مسموع قبل أن تُغلق الألواح.",
+ "summary_en": "A crossed cable moves as smoothly as a correct one, and the one who connected it checks it with the same belief. So a second person who did not do the work looks from outside the aircraft and says the direction aloud before the panels are closed.",
+ "body": [
+  {
+   "type": "text",
+   "heading": "عمل سليم في نظر صاحبه",
+   "heading_en": "Good work in the eyes of the one who did it",
+   "text": "استبدل فني كابل دفة الارتفاع (Elevator) في طائرة 172S. شدّه، وجلس في المقصورة، وسحب عجلة التحكم (Control wheel). الحركة ناعمة وتصل إلى نهايتها. كتب «سليم» وأراد أن يغلق الألواح.\n\nمرّت زميلته قرب الذيل وقالت: «أنت تسحب، والدفة تنزل!». الكابلان موصولان بالعكس. لو طارت هكذا لسحب الطيار ليرفع الأنف فانخفض.\n\nما فعلته الزميلة مصادفةً يجب أن يكون خطوة مقصودة. هذا هو الفحص المستقل (Independent check): شخص مؤهل ثانٍ، لم يقم بالعمل، يفحصه من جديد.",
+   "text_en": "A technician replaced an elevator cable on a 172S. He tensioned it, sat in the cabin and pulled the control wheel. The movement was smooth and reached its end. He wrote \"good\" and wanted to close the panels.\n\nHis colleague was passing by the tail and said: \"You are pulling, and the elevator goes down!\" The two cables were connected the wrong way round. Had it flown like this, the pilot would have pulled to raise the nose, and it would have dropped.\n\nWhat the colleague did by chance must be a planned step. This is the independent check: a second qualified person, who did not do the work, checks it afresh."
+  },
+  {
+   "type": "text",
+   "heading": "لماذا لا يكفي من قام بالعمل؟",
+   "heading_en": "Why is the one who did the work not enough?",
+   "text": "ليس لأنه مهمل. من أنهى العمل يعرف ما أراد أن يفعله، فترى عينه المراد لا الموجود. ومن وصل الكابل معكوساً وهو يظنه صحيحاً سيفحصه بالظن نفسه.\n\nومن يجلس في المقصورة يشعر بأن الحركة حرة وكاملة، لكن يده لا تخبره بالاتجاه. الكابل المعكوس ينزلق بنعومة الكابل الصحيح. وأدوات التحكم هي أخطر مكان لهذا الخطأ، فقد لا يظهر إلا بعد أن تترك العجلات الأرض.",
+   "text_en": "Not because he is careless. The one who finished the job knows what he meant to do, so his eye sees what was meant and not what is there. The one who connected a cable the wrong way round and believes it is right will check it with the same belief.\n\nAnd the one who sits in the cabin feels that the movement is free and full, but his hand does not tell him the direction. A crossed cable slides as smoothly as a correct one. The flight controls are the most dangerous place for this mistake, for it may not show until the wheels have left the ground."
+  },
+  {
+   "type": "steps",
+   "title": "كيف يجري الفحص على دفة الارتفاع",
+   "title_en": "How the check is done on the elevator",
+   "items": [
+    "الثاني يقرأ أولاً ما فُكّ وما رُكّب من بطاقة العمل ودليل الصيانة، لا من كلام زميله وحده.",
+    "ينظر من الألواح المفتوحة: مسار الكابل على بكراته، والأطراف في أماكنها، ولا أداة منسية.",
+    "واحد في المقصورة وواحد عند الذيل. تُحرّك الدفة بأداة التحكم من المقصورة، لا بدفع السطح باليد.",
+    "من في المقصورة يقول «أسحب»، ومن عند الذيل يقول ما يراه: «ترتفع». ثم الدفع. لا يكفي أن يقول «تتحرك».",
+    "تصل الدفة إلى مصدّيها (Stops) بلا احتكاك. وتُعاد الحركة من العجلة الثانية.",
+    "ينظر الثاني إلى تأمين كل ما فُكّ: وصلات الشد (Turnbuckles)، وأطراف القضبان، والصواميل والمسامير.",
+    "يوقّع كل منهما على ما فعله هو، ثم تُغلق الألواح."
+   ],
+   "items_en": [
+    "The second person first reads what was removed and fitted, from the task card and the maintenance manual, not only from what the colleague says.",
+    "He looks in through the open panels: the cable runs on its pulleys, the ends are in their places, and no tool is left behind.",
+    "One is in the cabin and one at the tail. The elevator is moved by the control in the cabin, not by pushing the surface by hand.",
+    "The one in the cabin says \"I pull\", and the one at the tail says what he sees: \"it goes up\". Then the push. \"It moves\" is not enough.",
+    "The elevator reaches both its stops without rubbing. The movement is repeated from the second wheel.",
+    "The second person looks at the safetying of everything that was undone: turnbuckles, rod ends, nuts and bolts.",
+    "Each signs for what he himself did, and then the panels are closed."
+   ]
+  },
+  {
+   "type": "motion",
+   "kind": "model",
+   "scene": "say_direction",
+   "caption": "من في المقصورة يشعر بالحركة، ومن عند الذيل يرى اتجاهها. رسم الكابلين مبسّط.",
+   "caption_en": "The one in the cabin feels the movement; the one at the tail sees its direction. The two cables are drawn simply.",
+   "steps": [
+    {
+     "at": 0,
+     "show": 0.2,
+     "text": "بعد استبدال كابل دفة الارتفاع يسحب الفني العجلة. الحركة حرة وتصل إلى المصدّ. لكن لا أحد ينظر إلى الذيل.",
+     "text_en": "After an elevator cable is replaced the technician pulls the wheel. It moves freely and reaches the stop. But nobody looks at the tail."
+    },
+    {
+     "at": 0.22,
+     "show": 0.42,
+     "text": "زميل لم يقم بالعمل يقف عند الذيل ويقول ما يراه: نزلت! والسحب يجب أن يرفعها.",
+     "text_en": "A colleague who did not do the work stands at the tail and says what he sees: it went down! And a pull must raise it."
+    },
+    {
+     "at": 0.45,
+     "show": 0.635,
+     "text": "السبب أن كل كابل على طرف الآخر. يتحركان بنعومة، لكنهما يديران الدفة بالعكس. فيُعاد كل كابل إلى طرفه.",
+     "text_en": "The reason: each cable is on the other's end. They move smoothly, but they turn the elevator the opposite way. Each cable is put back on its own end."
+    },
+    {
+     "at": 0.65,
+     "show": 0.81,
+     "text": "يُعاد الفحص كله، لا نصفه. إلى الخلف فترتفع، وإلى الأمام فتنزل.",
+     "text_en": "The whole check is repeated, not half of it. Back, and it goes up; forward, and it goes down."
+    },
+    {
+     "at": 0.835,
+     "text": "ثم تمر عين الثاني على التأمين. وصلة شد بلا سلك أمان! تُؤمّن قبل أن تُغلق الألواح.",
+     "text_en": "Then the second person's eye goes over the safetying. A turnbuckle without safety wire! It is safetied before the panels are closed."
+    }
+   ]
+  },
+  {
+   "type": "cockpit",
+   "label": "جرّب في القمرة: عجلة التحكم",
+   "label_en": "Try it in the cockpit: the control wheel",
+   "panel": "nxi",
+   "hotspots": [
+    "control_wheel"
+   ]
+  },
+  {
+   "type": "callout",
+   "tone": "safety",
+   "title": "«حرة» لا تعني «صحيحة»",
+   "title_en": "\"Free\" does not mean \"correct\"",
+   "text": "قل الاتجاه بصوت مسموع: العجلة إلى الخلف، فترتفع الحافة الخلفية لدفة الارتفاع. العجلة إلى اليسار، فيرتفع الجنيح (Aileron) الأيسر وينزل الأيمن. الدواسة اليمنى، فتتحرك دفة الاتجاه (Rudder) إلى اليمين.",
+   "text_en": "Say the direction aloud: wheel back, and the trailing edge of the elevator goes up. Wheel left, and the left aileron goes up and the right one down. Right pedal, and the rudder moves to the right."
+  },
+  {
+   "type": "text",
+   "heading": "ما حدث حين نقص الفحص",
+   "heading_en": "What happened when the check fell short",
+   "text": "يروي كتاب الفني العام الأمريكي حادثتين.\n\nفي الأولى استُبدل كابل موازنة دفة الارتفاع، ولم يكن الفحص بعد العمل كافياً. كانت الموازنة معكوسة، ففقد الطياران السيطرة بعد الإقلاع وماتا. ومن الأسباب أيضاً أن الطاقم لم يتبع قائمة الفحص. وكان رسم أسطوانة الكابل في دليل الصيانة نفسه خاطئاً. لذلك لا يكفي أن يوافق العمل الرسم، بل يجب أن يتحرك السطح في الاتجاه الصحيح.\n\nوفي الثانية انعكست أسلاك أداة التحكم عند أحد الطيارين. وفُحصت الأدوات قبل الخروج من الحظيرة، لكن من مقعد الطيار الآخر وحده. فاجأ العطل الطاقم بعد الإقلاع، وأنقذهم المقعد السليم. لذلك تُحرَّك الأدوات من المقعدين كليهما.",
+   "text_en": "The U.S. general maintenance handbook tells of two events.\n\nIn the first an elevator trim cable was replaced, and the check after the work was not good enough. The trim was reversed; the two pilots lost control after takeoff and died. Another cause was that the crew did not follow the checklist. And the picture of the cable drum in the maintenance manual itself was wrong. So it is not enough that the work agrees with the picture; the surface must move in the correct direction.\n\nIn the second the wires of one pilot's control were crossed. The controls were checked before the aircraft left the hangar, but only from the other pilot's seat. The fault surprised the crew after takeoff, and the good seat saved them. That is why the controls are moved from both seats."
+  },
+  {
+   "type": "show3d",
+   "label": "اعرض على الطائرة: دفة الارتفاع وكابلات التحكم ووصلات الشد",
+   "label_en": "Show on the aircraft: the elevator, the control cables and the turnbuckles",
+   "parts": [
+    "elevator",
+    "control_cable",
+    "turnbuckle"
+   ],
+   "mode": "xray"
+  },
+  {
+   "type": "text",
+   "heading": "متى يُطلب؟",
+   "heading_en": "When is it asked for?",
+   "text": "بعض بطاقات العمل تكتب: فحص مزدوج (Duplicate inspection)، أي إن العمل والفحص يجب أن يقوم بهما شخصان. وفي طائرة صغيرة قد لا تجد هذا السطر، لكن كتاب هيكل الطائرة يعدّ العين الثانية ممارسة جيدة بعد كل ضبط لأدوات التحكم. أما الإلزام ومن هو المؤهل للفحص والتوقيع، فتحدده السلطة ونظام ورشتك. في العراق ارجع إلى سلطة الطيران المدني العراقية.\n\nوإن كنت وحدك فلا تخترع شخصاً ثانياً على الورق. اترك الطائرة موسومة بأن العمل لم يكتمل حتى يأتي.",
+   "text_en": "Some job cards say: duplicate inspection, meaning that the work and the inspection must be done by two persons. On a small aircraft you may not find that line, but the airframe handbook counts a second set of eyes as good practice after any rigging of the controls. Whether it is mandatory, and who is qualified to check and sign, is set by the authority and by the system of your workshop. In Iraq, go by the Iraqi Civil Aviation Authority.\n\nAnd if you are alone, do not invent a second person on paper. Leave the aircraft tagged as work not complete until one comes."
+  },
+  {
+   "type": "check",
+   "q_ar": "طلب منك زميلك أن توقّع خانة الفحص، وقال: «فحصتها مرتين، وقّع فقط». ماذا تفعل؟",
+   "q_en": "Your colleague asks you to sign the inspection box and says: \"I checked it twice, just sign.\" What do you do?",
+   "a_ar": "لا أوقّع على ما لم أره. أطلب أن تبقى الألواح مفتوحة، ونعيد الحركة معاً، هو في المقصورة وأنا عند الذيل. فحصه مرتين ليس فحصاً مستقلاً.",
+   "a_en": "I do not sign for what I have not seen. I ask that the panels stay open, and we repeat the movement together, he in the cabin and I at the tail. His checking twice is not an independent check."
+  },
+  {
+   "type": "text",
+   "heading": "أخطاء شائعة وخلاصة",
+   "heading_en": "Common mistakes and summary",
+   "text": "الخطأ الأول أن يفحص الثاني وهو يسمع شرح الأول، فيرى ما قيل له. والثاني أن يُحرّك السطح باليد من الخارج، فلا تُفحص الحلقة كلها. والثالث أن يُقال «تتحرك» بلا اتجاه. والرابع أن يُصلح الخطأ ثم لا يُعاد الفحص من أوله.\n\nالخلاصة: شخص لم يقم بالعمل، ينظر من مكان آخر، ويبدأ من الدليل. يقول الاتجاه بصوت مسموع، ويفحص المدى والتأمين، ثم يوقّع. وبعد ذلك يبقى فحص الطيار قبل الإقلاع حاجزاً أخيراً، لا بديلاً.",
+   "text_en": "The first mistake is that the second person checks while listening to the first one's explanation, and so sees what he was told. The second is to move the surface by hand from outside, so that the whole loop is not checked. The third is to say \"it moves\" without a direction. The fourth is to correct the fault and then not repeat the check from its beginning.\n\nIn short: someone who did not do the work looks from another place and starts from the manual. He says the direction aloud, checks the travel and the safetying, and then signs. After that the pilot's check before takeoff remains a last barrier, not a replacement."
+  }
+ ],
+ "key_terms": [
+  "independent_check",
+  "elevator",
+  "access_panel",
+  "control_cable",
+  "turnbuckle",
+  "control_stop",
+  "free_and_correct",
+  "functional_check",
+  "rigging",
+  "maintenance_manual",
+  "task_card",
+  "trim_tab"
+ ],
+ "facts_used": [],
+ "parts": [
+  "elevator",
+  "control_cable",
+  "turnbuckle"
+ ],
+ "cockpit": [
+  "control_wheel"
+ ],
+ "quiz": [
+  {
+   "q_ar": "من يصلح للفحص المستقل؟",
+   "q_en": "Who is suitable for the independent check?",
+   "choices_ar": [
+    "الفني نفسه بعد استراحة",
+    "أي شخص قريب من الطائرة",
+    "شخص مؤهل لم يقم بالعمل",
+    "المالك، لأنه يدفع"
+   ],
+   "choices_en": [
+    "The same technician after a break",
+    "Anyone near the aircraft",
+    "A qualified person who did not do the work",
+    "The owner, because he pays"
+   ],
+   "answer": 2,
+   "explain_ar": "العين التي لم تقم بالعمل لا تحمل ظن من قام به.",
+   "explain_en": "An eye that did not do the work does not carry the belief of the one who did."
+  },
+  {
+   "q_ar": "سُحبت العجلة إلى الخلف فنزلت الحافة الخلفية لدفة الارتفاع بحرية وإلى نهايتها. ما الحكم؟",
+   "q_en": "The wheel is pulled back and the trailing edge of the elevator goes down, freely and to its end. What is the verdict?",
+   "choices_ar": [
+    "خطأ في الاتجاه، والطائرة لا تطير",
+    "سليمة، فالحركة حرة",
+    "سليمة، فالمدى كامل",
+    "يُضبط ذلك بعجلة الموازنة"
+   ],
+   "choices_en": [
+    "The direction is wrong, and the aircraft does not fly",
+    "Good, for the movement is free",
+    "Good, for the travel is full",
+    "It is corrected with the trim wheel"
+   ],
+   "answer": 0,
+   "explain_ar": "السحب يجب أن يرفع الحافة الخلفية. الحرية والمدى لا يكشفان العكس.",
+   "explain_en": "Pulling must raise the trailing edge. Freedom and travel do not reveal a reversal."
+  },
+  {
+   "q_ar": "لماذا تُحرّك الدفة من المقصورة لا باليد من الخارج؟",
+   "q_en": "Why is the elevator moved from the cabin and not by hand from outside?",
+   "choices_ar": [
+    "لأن السطح ساخن",
+    "لتُفحص الحلقة كلها من العجلة إلى السطح",
+    "لأن ذلك أسرع",
+    "لا فرق بينهما"
+   ],
+   "choices_en": [
+    "Because the surface is hot",
+    "So that the whole loop is checked, from the wheel to the surface",
+    "Because it is faster",
+    "There is no difference"
+   ],
+   "answer": 1,
+   "explain_ar": "دفع السطح لا يثبت أن العجلة تأمره بالاتجاه الصحيح.",
+   "explain_en": "Pushing the surface does not prove that the wheel commands it in the correct direction."
+  },
+  {
+   "q_ar": "وافق العمل رسم الدليل تماماً. هل يغني ذلك عن فحص الاتجاه؟",
+   "q_en": "The work agrees exactly with the picture in the manual. Does that replace the check of the direction?",
+   "choices_ar": [
+    "نعم، فالدليل لا يخطئ",
+    "نعم، إذا كان الفني خبيراً",
+    "نعم، في الطائرات الصغيرة",
+    "لا، فقد وقعت حادثة وكان الرسم نفسه خاطئاً"
+   ],
+   "choices_en": [
+    "Yes, the manual is never wrong",
+    "Yes, if the technician is an expert",
+    "Yes, on small aircraft",
+    "No, there was an accident in which the picture itself was wrong"
+   ],
+   "answer": 3,
+   "explain_ar": "الحكم الأخير لحركة السطح نفسه.",
+   "explain_en": "The last word belongs to the movement of the surface itself."
+  },
+  {
+   "q_ar": "وجد الفاحص الخطأ فصُحّح. ما الخطوة التالية؟",
+   "q_en": "The inspector found the fault and it was corrected. What is the next step?",
+   "choices_ar": [
+    "تُغلق الألواح وتطير",
+    "يُفحص الكابل الذي صُحّح وحده",
+    "يُعاد الفحص من أوله",
+    "يُترك الأمر لفحص الطيار"
+   ],
+   "choices_en": [
+    "The panels are closed and it flies",
+    "Only the corrected cable is checked",
+    "The check is repeated from its beginning",
+    "It is left to the pilot's check"
+   ],
+   "answer": 2,
+   "explain_ar": "التصحيح عمل جديد، والعمل الجديد يحتاج فحصاً كاملاً.",
+   "explain_en": "A correction is new work, and new work needs a full check."
+  }
+ ],
+ "sources": [
+  {
+   "id": "AF",
+   "loc": "Chapter 2, p. 2-39 (after the connection the surfaces move in the proper direction), p. 2-52 (move the surfaces from the flight deck, stops, both control positions; a second set of eyes on the safetying of turnbuckles, rod ends, nuts and bolts), p. 2-63 (look for tools before closing)"
+  },
+  {
+   "id": "GEN",
+   "loc": "Chapter 14, p. 14-30 (Figure 14-32: crossed pins and a check from one seat only; Figure 14-35: work and inspection by two persons), p. 14-32 (Figure 14-37: trim cable replaced, inadequate functional check, wrong picture of the drum), p. 14-16 and 14-17 (tag unfinished work; have others check your work; never sign for what was not checked)"
+  },
+  {
+   "id": "AC43.13",
+   "loc": "Chapter 7, paragraph 7-149, p. 7-37, and paragraph 7-153, p. 7-39 (check of the turnbuckles and their safetying after rigging)"
+  },
+  {
+   "id": "AFH",
+   "loc": "Chapter 2, p. 2-21 (flight controls checked through their full range before takeoff)"
+  }
+ ],
+ "disclaimer": true,
+ "status": "draft",
+ "needs_review": [
+  {
+   "claim_ar": "شخص مؤهل ثانٍ لم يقم بالعمل.",
+   "reason": "The books in the library say \"a second set of eyes\" and \"two persons\"; that the second must not have done the work follows from this, but no page defines the independent check or the qualification."
+  },
+  {
+   "claim_ar": "الإلزام يحدده النظام المحلي.",
+   "reason": "The Iraqi rule on independent inspection of controls was not in the library."
+  },
+  {
+   "claim_ar": "تسلسل الفحص على دفة الارتفاع.",
+   "reason": "The order is general practice built from AF p. 2-39 and 2-52; the 172S maintenance manual was not opened."
+  }
+ ],
+ "reviewed_by": null,
+ "updated": "2026-12-24"
+}
