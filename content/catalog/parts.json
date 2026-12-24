@@ -2024,7 +2024,7 @@
    "verify": false,
    "schematic": false,
    "show": "EXT",
-   "parent": "baggage_compartment"
+   "parent": "fuselage"
   },
   {
    "no": 142,
@@ -2038,7 +2038,7 @@
    "verify": false,
    "schematic": false,
    "show": "EXT",
-   "parent": "baggage_compartment"
+   "parent": "baggage_door"
   },
   {
    "no": 143,
@@ -2052,7 +2052,7 @@
    "verify": false,
    "schematic": false,
    "show": "EXT",
-   "parent": "fuselage"
+   "parent": "wing_skin"
   },
   {
    "no": 169,
@@ -2109,34 +2109,6 @@
    "schematic": false,
    "show": "EXT",
    "parent": "elevator"
-  },
-  {
-   "no": 173,
-   "id": "tailcone_cap",
-   "group": "Q",
-   "group_title_ar": "الذيل من الخارج",
-   "name_en": "Tailcone cap",
-   "name_ar": "غطاء مؤخرة الجسم",
-   "ata": "53",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "EXT",
-   "parent": "fuselage"
-  },
-  {
-   "no": 174,
-   "id": "stabilizer_fairing",
-   "group": "Q",
-   "group_title_ar": "الذيل من الخارج",
-   "name_en": "Stabilizer-to-fuselage fairing",
-   "name_ar": "الغطاء الانسيابي بين المثبت والجسم",
-   "ata": "55",
-   "note": "",
-   "verify": false,
-   "schematic": false,
-   "show": "EXT",
-   "parent": "horizontal_stabilizer"
   },
   {
    "no": 190,

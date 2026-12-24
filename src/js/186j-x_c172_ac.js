@@ -179,7 +179,7 @@ function c7BuildAircraft(opt){
   const PL=0.35, pgC={};
   const pgDir=q=>{ const k=q.userData.part_id; if(!pgC[k]){ const e=exOf(q); pgC[k]=e.lengthSq()>1e-12?e.normalize().multiplyScalar(PL):new T.Vector3(0,PL,0); } return pgC[k]; };
   const pgOf=(o,pid)=>{ const r=[]; for(let q=pOf(o)||M.parts[pid];q;q=q.parent){ const k=q.userData&&q.userData.part_id; if(k&&PARTS["c7_"+k]){ const v=pgDir(q); r.push(["c7_"+k,v.x,v.y,v.z]); } } return r; };
-  const W=new T.Matrix4(), riders=[], small=[];
+  const W=new T.Matrix4(), riders=[], small=[], decal=[];
   M.root.traverse(o=>{
     if(!o.isMesh) return;
     let pid=o.userData.part; if(!M.parts[pid]) pid=o.name==="panel_body"?"g1000_displays_gi275":null;   /* the panel body carries the displays */
@@ -187,7 +187,7 @@ function c7BuildAircraft(opt){
     const lay=P.int?"int":"ext", mat=B.mat(id,mkOf(pid,o.material),lay,C7_DECAL.test(o.name)), pg=pgOf(o,pid), pv=pivOf(o), own=pv&&pOf(pv);
     pieces(o,pid,o.geometry.clone().applyMatrix4(W.multiplyMatrices(A,o.matrixWorld))).forEach(([g,d])=>{
       const m=new T.Mesh(g,mat), u={id,layer:lay,mirror:false,dir:[d.x,d.y,d.z],child:false,piv:null,hinge:null,nl:false,pg};
-      m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m);
+      m.userData=u; (B.byId[id]=B.byId[id]||[]).push(m); if(/_stripe$|_seams$|^cowl_belly$/.test(o.name)) decal.push(m);
       if(M.parts[pid]&&M.parts[pid].userData.detail){ g.computeBoundingBox(); small.push([m,g.boundingBox.getCenter(new T.Vector3()),M.parts[pid].userData.focus[3],pg.map(q=>q[0])]); }
       if(own&&own.userData.part_id!==pid){ riders.push([m,"c7_"+own.userData.part_id,pv.userData.side===-1]); return; }   /* the trim tab turns with the elevator */
       if(pv){ const w=new T.Vector3().setFromMatrixPosition(pv.matrixWorld).applyMatrix4(A), ax=(pv.userData.hinge==="y"?new T.Vector3(0,1,0):new T.Vector3(0,0,1)).transformDirection(pv.matrixWorld).transformDirection(ROT);
@@ -214,7 +214,8 @@ function c7BuildAircraft(opt){
   B.c7Near={}; Object.keys(M.parts).forEach(id=>{ const f=M.parts[id].userData.detail&&M.parts[id].userData.focus; if(f) B.c7Near["c7_"+id]=[new T.Vector3(f[0],f[1],f[2]).applyMatrix4(A),f[3]]; });
   B.c7Small=(cam,h,s)=>{ const k=h/(2*Math.tan(cam.fov*Math.PI/360)), near=q=>q.some(i=>i===s.sel||(s.grp&&s.grp.indexOf(i)>=0)||(s.isolate&&s.isolate.has(i))||(s.pulled&&s.pulled.has(i)));
     const L=rows.filter(r=>{ if(!r.m.visible||(r.m.layers.mask&2)) return false; r.near=near(r.q); r.at.copy(r.c).applyMatrix4(r.m.matrixWorld); return true; }); C7M.chooseSmall(L,cam,k,sv);
-    L.forEach(r=>{ if(r.on) r.m.layers.enable(0); else r.m.layers.disable(0); }); };
+    L.forEach(r=>{ if(r.on) r.m.layers.enable(0); else r.m.layers.disable(0); });
+    decal.forEach(m=>{ if(m.layers.mask&2) return; if(s.layer==="int") m.layers.disable(0); else m.layers.enable(0); }); };   /* the painted stripes and seam lines: an X-ray that looks through the skin does not draw them */
   /* a group part without meshes of its own (the engine) answers for its parts' meshes */
   Object.keys(kids).forEach(id=>{ const k="c7_"+id; if(!B.byId[k]) B.byId[k]=[].concat.apply([],kids[id].map(q=>B.byId[q]||[])); });
   return B;

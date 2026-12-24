@@ -252,9 +252,9 @@ O. الجسم من الخارج
 138 | door_handle_exterior | Exterior door handle | مقبض الباب الخارجي | 52 | EXT | cabin_door
 139 | door_stop | Door stop | مصد الباب | 52 | EXT | cabin_door
 140 | door_seal | Door seal | حشوة إحكام الباب | 52 | EXT | cabin_door
-141 | baggage_door | Baggage door | باب الأمتعة | 52 | EXT | baggage_compartment
-142 | baggage_door_latch | Baggage door latch and lock | مزلاج باب الأمتعة وقفله | 52 | EXT | baggage_compartment
-143 | com_antenna | COM antenna | هوائي الاتصال | 23 | EXT | fuselage
+141 | baggage_door | Baggage door | باب الأمتعة | 52 | EXT | fuselage
+142 | baggage_door_latch | Baggage door latch and lock | مزلاج باب الأمتعة وقفله | 52 | EXT | baggage_door
+143 | com_antenna | COM antenna | هوائي الاتصال | 23 | EXT | wing_skin
 144 | gps_antenna | GPS antenna | هوائي GPS | 34 | EXT | fuselage
 145 | transponder_antenna | Transponder antenna | هوائي جهاز المستجيب | 34 | EXT | fuselage
 146 | marker_antenna | Marker beacon antenna | هوائي منارات العلامة | 34 | EXT | fuselage

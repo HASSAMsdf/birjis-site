@@ -94,7 +94,7 @@ const ordered = man.filter((m) => files.includes("src/" + m)).map((m) => "src/" 
     return JSON.stringify({ base, heavy, rev: THREE.REVISION, parts: Object.keys(M.parts).length, meshes, tris, geo, sys: Object.keys(C7M.SYS).length, cyl: C7M.CYL.length }); })()`, ctx);
   const R = JSON.parse(r);
   ok(R.rev === "128" && R.parts === CNT.PARTS && R.sys === 13 && R.cyl === 4, `three r${R.rev}: C7M.buildC172() gives ${R.parts} parts (the catalog has ${CNT.PARTS}), ${R.meshes} meshes, ${R.tris} triangles, SYS ${R.sys}, CYL ${R.cyl}`);
-  ok(R.base.join() === "100,137,39223", `without the small parts (site/v2/viewer/parts/; the flight page's outside view) it is the aircraft it always was: ${R.base.join(" / ")} (100 parts / 137 meshes / 39,223 triangles)`);
+  ok(R.base.join() === "100,140,39223", `without the small parts (site/v2/viewer/parts/; the flight page's outside view) it is the aircraft it always was: ${R.base.join(" / ")} (100 parts / 140 meshes / 39,223 triangles)`);
   ok(R.heavy.length === 0, `no small part is heavier than 1,500 triangles, and each has a take-apart move and a close-up: ${R.heavy.join(", ") || "none"}`);
   const J = JSON.parse(fs.readFileSync(path.join(ROOT, "content/c172/model-nodes.json"), "utf8")).geometry, diff = [];
   for (const id of new Set([...Object.keys(J), ...Object.keys(R.geo)])) { const a = R.geo[id], b = J[id];

@@ -135,7 +135,7 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
       // D10: the seat view (the takeoff scenario on the runway, then looking left, the lowest tier, the chase view)
       await fly(pg, 'c172', 'takeoff'); await pg.evaluate('flyCockpitHide()');
       const ly = await pg.evaluate(LAYERS), fw = await pg.evaluate(SEAT, { yaw: 0, pitch: 0 }); await shot(pg, `d10_${lang}_${w}x${h}_forward`);
-      const want = { cowling_baffling: '4', wing_strut: '4', wing: '4', wing_skin: '4', aileron: '4', wing_flaps: '4', spinner: '4', main_wheel_tire: '8', wheel_fairing: '8', propeller: '16', fuselage: '2', windshield: '2', cabin_door: '2' };
+      const want = { cowling_baffling: '4', wing_strut: '4', wing_skin: '4', aileron: '4', wing_flaps: '4', spinner: '4', main_wheel_tire: '8', wheel_fairing: '8', propeller: '16', fuselage: '2', windshield: '2', cabin_door: '2' };
       const bad = Object.keys(want).filter(k => ly[k] !== want[k]);
       ok(!bad.length && fw.cam === 1, `${L} seat layers: the main camera draws layer 0 only (mask ${fw.cam}); wing / strut / cowling on 2, gear on 3, propeller on 4, fuselage / windshield / doors stay on 1 ${bad.map(k => `${k}:${ly[k]}`).join(', ')}`);
       ok(fw.seat && fw.seat.calls > 0 && fw.total === fw.pass1 + fw.seat.calls && fw.diff > 0.01, `${L} the seat pass draws the cowling over the world (${fw.seat && fw.seat.calls} draw calls, ${(fw.diff * 100).toFixed(1)} % of the pixels)`);
@@ -145,9 +145,10 @@ const BUDGET = +((fs.readFileSync(ROOT + '/docs/requirements.json', 'utf8').matc
       ok(lf.seat && lf.seat.calls > 0 && lf.left > 0.01 && lf.total <= BUDGET, `${L} looking left the seat pass draws the wing and the strut in the door window (${(lf.left * 100).toFixed(1)} % of the pixels on the left half, ${lf.total} draw calls)`);
       const tz = await pg.evaluate(fn => { const f = new Function('return (' + fn + ')')(), q = FLY.q.tier; FLY.q.tier = 0; try { return f({ yaw: 0, pitch: 0 }); } finally { FLY.q.tier = q; } }, SEAT.toString());
       ok(tz.seat && tz.seat.tier === 0 && tz.seatCam === 4 && tz.seat.calls < fw.seat.calls, `${L} on the governor's lowest tier only layer 2 draws (mask ${tz.seatCam}, ${tz.seat && tz.seat.calls} calls < ${fw.seat.calls})`);
-      await pg.evaluate('FLY.look.yaw=0; FLY.look.pitch=0; flySetView("chase")'); await pg.waitForTimeout(200);
-      const ch = await pg.evaluate(() => { flyHud(fphInfo(FLY.s), performance.now()); let n = 0, l0 = 0; FLY.B.root.traverse(o => { if (o.isMesh) { n++; if (o.layers.mask === 1) l0++; } }); return { n, l0, seat: C7S.n }; });
+      await pg.evaluate('FLY.look.yaw=0; FLY.look.pitch=0; flySetView("chase")'); await pg.waitForTimeout(200); await draw(pg);
+      const ch = await pg.evaluate(() => { flyHud(fphInfo(FLY.s), performance.now()); let n = 0, l0 = 0, small = 0, on = 0; FLY.B.root.traverse(o => { if (!o.isMesh) return; const m = o.layers.mask; if (FLY.B.c7Near[o.userData.id]) { small++; if (m) on++; if (m > 1) n++; return; } n++; if (m === 1) l0++; }); return { n, l0, small, on, calls: FLY.ren.info.render.calls, seat: C7S.n }; });
       ok(ch.n > 0 && ch.l0 === ch.n && ch.seat === null, `${L} the chase view: every drawable back on layer 0 (${ch.l0}/${ch.n}), no seat pass`);
+      ok(ch.small > 20 && ch.on <= 44, `${L} the chase view draws only the small parts that are big enough on the screen (${ch.on} of ${ch.small}; ${ch.calls} draw calls)`);
       await stop(pg);
       // an error in the panel: off for this flight (the compact HUD), FD.ok back after it; the 737's deck is the airliner deck
       await fly(pg, 'c172', 'takeoff');

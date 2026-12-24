@@ -283,8 +283,9 @@ export function buildC172({ detail = true } = {}) {
   const HALF = d("wing.span") / 2, tipL = (side, back) => { const p = wingPt(ZE * side, 0.2 + back, 0); return ball(0.04, 0.022, (HALF - TIPZ + 0.03) / 2, p[0], wingAt(TIPZ).y + 0.01, ((TIPZ - 0.03 + HALF) / 2) * side); };
   part("wingtip", [[merge([tipG(1), tipG(-1)]), M.paint], [tipL(1, 0), M.light_green, "nav_light_r"], [tipL(-1, 0), M.light_red, "nav_light_l"], [merge([tipL(1, 0.2), tipL(-1, 0.2)]), M.light_white, "strobes"]], { system: "structure", explode: [0, 0, 0.3], parent: wing });
   // struts: from the lower side of the body to the wing's underside, a streamlined section with a fairing at each end
+  const onSkin = (g, s) => { const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const z = halfAt(sectionAt(mx(0) - P.getX(i)), P.getY(i)); if (P.getZ(i) * s < z) P.setZ(i, z * s); } return g; };   // nothing of it stands inside the cabin: it starts at the skin
   const ST = d("strut.top"), SB = d("strut.bottom"), strutG = (s) => { const a = [mx(SB[0]) - 0.02, SB[2], SB[1] * s], b = wingPt(ST[1] * s, (WX - mx(ST[0])) / wingAt(ST[1]).c, -1, -0.01), e = [d("strut.chord") / 2, d("strut.thickness") / 2];
-    return merge([sweep(steps(0, 1, 4).map((k) => [0, 1, 2].map((i) => lerp(a[i], b[i], k))), e, [1, 0, 0], 12), ball(0.1, 0.04, 0.05, a[0], a[1] + 0.01, a[2] + 0.02 * s), ball(0.1, 0.035, 0.05, b[0], b[1] + 0.01, b[2])]); };
+    return onSkin(merge([sweep(steps(0, 1, 4).map((k) => [0, 1, 2].map((i) => lerp(a[i], b[i], k))), e, [1, 0, 0], 12), ball(0.1, 0.04, 0.05, a[0], a[1] + 0.01, a[2] + 0.02 * s), ball(0.1, 0.035, 0.05, b[0], b[1] + 0.01, b[2])]), s); };
   part("wing_strut", [[merge([strutG(1), strutG(-1)]), M.paint]], { system: "structure", explode: [0, -0.2, 0] });
   const ringAt = (X, k = 0.96) => { const s = sectionAt(X); return at(new THREE.TorusGeometry(1, 0.03 / Math.max(s.hw, 0.1), 6, 24), s.x, (s.top + s.bot) / 2, 0, 0, HP, 0, s.hw * k, ((s.top - s.bot) / 2) * k, 1); };
   part("tailcone_bulkhead", [[merge([4.9, 5.9, 6.9].map((X) => ringAt(X, 0.9))), sys("structure")]], { system: "structure", schematic: true, internal: true });
@@ -413,10 +414,10 @@ export function buildC172({ detail = true } = {}) {
   part("oil_cooler", [[at(box(0.03, 0.14, 0.2), -0.43, 0.06, 0.28), sys("oil")]], { system: "oil", internal: true, parent: eng });
   part("oil_cooler_bypass_valve", [[at(cyl(0.015, 0.015, 0.05, 8), -0.4, 0.1, 0.2), sys("oil")]], { system: "oil", internal: true, parent: eng });
 
-  // ===== H. fuel (tanks in the wings, lines to the engine)
-  const tankG = (s) => foil(steps(0.78, 2.45, 2).map((z) => wingSt(z, s, { c0: 0.27, c1: 0.62, t: AF.t * 0.8 })), { n: 5 });
+  // ===== H. fuel (tanks in the wings, lines to the engine). How far out the tank bay reaches and where the filler cap is: measured on Figure 1-1 of the NAV III manual (p. 1-3, seen from above)
+  const tankG = (s) => foil(steps(0.64, 1.83, 2).map((z) => wingSt(z, s, { c0: 0.27, c1: 0.62, t: AF.t * 0.8 })), { n: 5 });
   part("fuel_tank", [[merge([tankG(1), tankG(-1)]), sys("fuel")]], { system: "fuel", internal: true, explode: [0, 0.5, 0] });
-  part("fuel_filler_cap", [[merge([1, -1].map((s) => at(cyl(0.04, 0.04, 0.016, 14), ...wingPt(1.9 * s, 0.3, 1, 0.004)))), M.metal]], { system: "fuel", explode: [0, 0.6, 0] });
+  part("fuel_filler_cap", [[merge([1, -1].map((s) => at(cyl(0.04, 0.04, 0.016, 14), ...wingPt(0.88 * s, 0.25, 1, 0.004)))), M.metal]], { system: "fuel", explode: [0, 0.6, 0] });
   const ventP = wingPt(-2.29, 0.46, -1);   // behind the top of the strut (IM section 7: near the wing strut; its place across is measured on Figure 1-1)
   part("fuel_vent_line", [[tube([[ventP[0], ventP[1] + 0.03, ventP[2]], [ventP[0] + 0.02, ventP[1] - 0.06, ventP[2]], [ventP[0] + 0.1, ventP[1] - 0.12, ventP[2]]], 0.008, 8), sys("fuel")]], { system: "fuel", explode: [0, 0.4, -0.2] });
   const strainer = [fwS.x + 0.07, 0.8, -0.2];

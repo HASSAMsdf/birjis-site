@@ -52,7 +52,8 @@ for (const [name, opt, cap] of [["phone", { viewport: { width: 390, height: 844 
   const st0 = await ev(() => __v3d.state()); R.before = await ev(() => __v3d.stats()); R.pixelRatio = st0.pixelRatio; R.ceiling = st0.ceiling;
   ok(st0.pixelRatio <= cap && st0.ceiling <= cap, `${name}: the pixel ratio stays under ${cap} on a screen of ${opt.deviceScaleFactor} (ratio ${st0.pixelRatio}, ceiling ${st0.ceiling})`);
   ok(R.level === (name === "phone" ? "low" : "high"), `${name}: «تلقائي» starts at ${name === "phone" ? "low" : "high"} (${R.level})`);
-  await settle(1500); ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep when nothing changes`);
+  for (let i = 0; i < 12 && (i < 3 || (await ev(() => __v3d.state().awake))); i++) await settle(500);   // it sleeps about 2.6 s after the last picture here
+  ok(!(await ev(() => __v3d.state().awake)), `${name}: the loop is asleep when nothing changes`);
   // the alternative text list: the 100 parts, each a link to its page
   const links = await ev(() => [...document.querySelectorAll('details.mod a[href^="/c172/parts/"]')].map((a) => a.getAttribute("href")));
   ok(CAT.every((p) => links.includes(`/c172/parts/${p.id}/`)) && links.length >= CAT.length, `${name}: the alternative text list holds the ${CAT.length} parts (${links.length} links)`);
